@@ -1,15 +1,16 @@
 /**
  * THE OFFLINE STORE, ON A PHONE THAT KEEPS IT (DIRECT-63, 12-24; the lead: "it lives on in players' phones"). Two shipping builds, one address, one phone (a real folder for its cache and its store).
- *   BASE_PATH=/Sloths-Adventure-/ npx vite build --outDir <old|new>; node tools/perf/storecheck.mjs <old dist> <new dist> [--only new,flight,gone,away,cut] [--shot dir]
+ *   BASE_PATH=/Sloths-Adventure-/ npx vite build --outDir <old|new>; node tools/perf/storecheck.mjs <old dist> <new dist> [--only new,flight,gone,away,cut,little] [--shot dir]
  *   new     the old game's store is full; the new game is published; he opens the page, and once more: he gets the new one, no blank page, every file a page asks for is its own build's, and the old store's files are gone
  *   flight  the store is full and the line is dead: the title, the map, a level never opened, a guardian: every picture there, not one request failed
  *   gone    the line is slow, a level is left halfway under its title card: the store still fills
  *   away    the page falls asleep right after its last 'hold' (an app put away: no timer of it runs): the store still fills
  *   cut     the line dies while the store fills, comes back, and he opens the game again: the store still fills
+ *   little  the phone has room for 40 MB only, a fifth of the store: the game starts and plays from the net, twice, and says nothing about it
  * Exit 1 on the first thing that is not so.
  */
 import http from 'node:http'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { createRequire } from 'node:module';
-const { chromium } = createRequire(import.meta.url)('playwright'); const A = process.argv.slice(2), opt = (k, d) => { const i = A.indexOf(`--${k}`); return i >= 0 ? A.splice(i, 2)[1] : d; }, only = opt('only', 'new,flight,gone,away,cut').split(','), shot = opt('shot', ''), [OLD, NEW] = A.map((d) => path.resolve(d)), BASE = '/Sloths-Adventure-/', sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const { chromium } = createRequire(import.meta.url)('playwright'); const A = process.argv.slice(2), opt = (k, d) => { const i = A.indexOf(`--${k}`); return i >= 0 ? A.splice(i, 2)[1] : d; }, only = opt('only', 'new,flight,gone,away,cut,little').split(','), shot = opt('shot', ''), [OLD, NEW] = A.map((d) => path.resolve(d)), BASE = '/Sloths-Adventure-/', sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const MIME = { html: 'text/html', js: 'text/javascript', css: 'text/css', webp: 'image/webp', png: 'image/png', json: 'application/json', woff2: 'font/woff2', mp3: 'audio/mpeg', webm: 'video/webm', svg: 'image/svg+xml', webmanifest: 'application/manifest+json' };
 let dist = OLD, dead = false, bps = Infinity, log = [], bad = 0; const socks = new Set();
 const srv = http.createServer((q, r) => { if (dead) { q.socket.destroy(); return; } const rel = decodeURIComponent(new URL(q.url, 'http://x').pathname).replace(BASE, '') || 'index.html', f = path.join(dist, rel), row = { rel, sw: /sw\.js/.test(q.headers.referer ?? ''), code: 200, at: Date.now() }; log.push(row); if (!fs.existsSync(f) || !fs.statSync(f).isFile()) { row.code = 404; r.writeHead(404); r.end(); return; }
@@ -53,5 +54,11 @@ if (only.includes('away')) {
 }
 if (only.includes('cut')) {
   dist = NEW; bps = 4000000; const q = await phone(); await q.p.goto(url); await title(q.p); await q.p.waitForTimeout(6000); const before = (await state(q.p)).n; cutLine(true); await sleep(8000); cutLine(false); bps = Infinity; say(before > 0 && before < wants(NEW).length, `the line dies with ${before} files in the store`); await q.p.goto(url); say(await title(q.p), '   it is back, he opens the game again: the title stands'); const f = await full(q.p, NEW); say(f.ok, `   the store fills: ${f.want} files, ${f.sec} s`); await q.shut();
+}
+if (only.includes('little')) {
+  dist = NEW; bps = Infinity; const q = await phone(), errs = [], asks = []; q.p.on('pageerror', (e) => errs.push(e.message.slice(0, 160))); q.p.on('dialog', (d) => { asks.push(d.message()); void d.dismiss(); }); const cdp = await q.b.newCDPSession(q.p); await cdp.send('Storage.overrideQuotaForOrigin', { origin: new URL(url).origin, quotaSize: 40e6 });
+  for (let k = 1; k <= 2; k++) { log = []; await q.p.goto(url); say(await title(q.p), `a phone with room for 40 MB, visit ${k}: the title stands`); await q.p.waitForTimeout(15000); const s = await state(q.p), room = await q.p.evaluate(() => navigator.storage.estimate()), n = log.filter((r) => r.sw).length; say(s.active !== 'activated' && n > (k === 1 ? 20 : 0) /* (what it got the first time it keeps, and is refused sooner) */, `   the store asked for ${n} files, was refused and is not in use (${s.n} files, ${Math.round(room.usage / 1e6)} of ${Math.round(room.quota / 1e6)} MB)`);
+    for (const id of k === 1 ? ['1-3'] : ['7-5', '3-10']) { await open(q.p, id); say(await stand(q.p), `   ${id}: he stands in it, from the net`); await q.p.waitForTimeout(3000); if (shot) await q.p.screenshot({ path: path.join(shot, `little-${id}.jpg`), type: 'jpeg' }); const words = await q.p.evaluate(() => document.body.innerText.match(/[^\n]*(storage|quota|offline|not enough|no room|memory is|error|failed)[^\n]*/gi)); say(!words, `   no word on the screen about it (${words ?? ''})`); await q.p.goto(url); await title(q.p); } }
+  const bigs = log.filter((r) => r.code === 404).length; say(!asks.length && !errs.length && !bigs, `no pop-up, no error on the page (${[...asks, ...errs].slice(0, 2)})`); await q.shut();
 }
 srv.close(); console.log(bad ? `${bad} NOT SO` : 'the offline store: all of it so'); process.exit(bad ? 1 : 0);
