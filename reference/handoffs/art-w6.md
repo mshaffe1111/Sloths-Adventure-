@@ -1,4 +1,4 @@
-# ART-W6: turnover, 12-25, 5:50 PM ET
+# ART-W6: turnover, 12-25, 5:42 PM ET
 
 Branch `t-art-w6` only. Everything $0, nothing bought, no Hugging Face tool. Each picture goes to its level's helper as ONE commit on their newest hash; my branch only carries it ("take that hash, never the carrier").
 
