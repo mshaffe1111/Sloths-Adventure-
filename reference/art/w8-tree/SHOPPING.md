@@ -6,6 +6,8 @@ Nothing was bought or made for this. The stills are the gray toy (70942893ba4e27
 - `who-we-own.jpg`: the three animals, pose by pose, and the nest.
 - `paint.py` writes the script that paints the page; `sheet.py` makes the sheet (it needs the folder that `lids.py` of ENG-W6HERD writes: branch t-eng-w6herd, reference/art/w8-sleepers).
 
+**The lead's word, 12-24:** the tree yes, both ways up; 8-7's seven in the nest yes; the three animals **not as we own them**: at phone size they are small and have no face, and on her back the ocelot looks hurt. They are made new after the gray ones (big awake eyes, big ears). First the ocelot's four: `PROMPTS-OCELOT.md`. So the lines below that count our own tayra, ocelot and harpy as done no longer hold, and the list grows if the four do: every pose of all three is then a new picture. The lead decides after the four.
+
 ## Who they are
 The same three as in gray, all ours from World 1 on: **tayra, ocelot, harpy**. None of them is in 8-7. My proposal for the nest at the top: **8-7's own seven** (ENG-W6HERD's, painted already); the one he carries up through the doors is "the smallest of the seven" (tiptoe.ts). My proposal: the pangolin pup. In gray they are still seven plain heads; the lead decides.
 
