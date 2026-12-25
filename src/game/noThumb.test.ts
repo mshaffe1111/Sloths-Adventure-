@@ -11,10 +11,13 @@ const all = (d: string): string[] => readdirSync(d, { withFileTypes: true }).fla
 const files = all(SRC).map((f) => f.slice(SRC.length));
 /** a picture of a thumb or a finger asked for by name, painted by a function of its own, or listed in a sheet */
 const DRAWN = [/['"`](?:ghost|pale|white)?-?(?:thumb|finger)s?['"`]\s*,/i, /\b(?:draw|paint|put|show)(?:Ghost)?(?:Thumb|Finger)s?\s*\(\s*(?:ctx|c|g)\b/, /^\s*(?:thumb|finger)s?\s*(?:\((?:g|ctx|c)\b|:\s*\{\s*w\s*:)/m, /private (?:ghost|thumbShows)\s*\(/];
+/** one function by its name, looked at 12-25: 8-7's `ghost` is POKEY himself, pale, hanging across the gap he could go to. Only this one line is let by; anything else in that file is read like everywhere */
+const POKEY_PALE: Record<string, string> = { 'game/pieces/sleepwalkPiece.ts': 'private ghost(c: G, to: Gap, a: number)' };
+const read = (f: string): string => { const code = readFileSync(SRC + f, 'utf8'), his = POKEY_PALE[f]; if (!his) return code; assert.equal(code.split(his).length, 2, `${f}: the one line let by is there, once`); return code.replace(his, ''); };
 export const drawsThumb = (code: string): boolean => DRAWN.some((r) => r.test(code));
 
 test('no piece, level or toy draws a thumb, and there is no picture of one', () => {
-  const bad = files.filter((f) => /\.tsx?$/.test(f) && !/\.test\.tsx?$/.test(f) && /^(game|toy)\//.test(f) && !THEIR_OWN.has(f) && drawsThumb(readFileSync(SRC + f, 'utf8')));
+  const bad = files.filter((f) => /\.tsx?$/.test(f) && !/\.test\.tsx?$/.test(f) && /^(game|toy)\//.test(f) && !THEIR_OWN.has(f) && drawsThumb(read(f)));
   assert.deepEqual(bad, []);
   assert.deepEqual(files.filter((f) => /^assets\//.test(f) && /(^|[/_-])(thumb|finger|tap-?hand|gesture)s?[._-]/i.test(f)), [], 'no such picture is shipped');
   // (World 7's sheets: stone hands again)
