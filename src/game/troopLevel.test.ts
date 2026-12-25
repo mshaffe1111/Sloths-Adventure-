@@ -49,13 +49,12 @@ test('lost over the dark: a heart the first time at a bough, none the second, an
   assert.deepEqual(hearts, [full - 1, full - 1]);
 });
 
-test('both have him: a slow thumb wins it as well as a quick one, and one that flicks at nobody helps the other', () => {
+test('both have him: a slow thumb wins it as well as a quick one, and one that flicks at nobody loses nothing by it', () => {
   const play = (react: number) => { const g = new TugRun({ x: 0, y: 0 }, 1, 4); let due = -1, was = false, t = 0; for (; t < 30 && !g.won; t += 1 / 30) { if (g.asks && !was && due < 0) due = t + react; was = g.asks; const flick = due >= 0 && t >= due; if (flick) due = -1; g.step(1 / 30, flick); } return g.won ? t : Infinity; };
   assert.ok(play(0.25) < 7, `quick: ${play(0.25)}`); assert.ok(play(0.6) < 12, `slow: ${play(0.6)}`); assert.ok(play(0.7) < 16, `very slow: ${play(0.7)}`);
   // (nobody is stuck in it: who only ever flicks wrong, and who never flicks at all)
   const stuck = (flick: (g: TugRun, f: number) => boolean) => { const g = new TugRun({ x: 0, y: 0 }, 1, 4); let f = 0; for (; f < 1200 && !g.won; f++) g.step(1 / 30, flick(g, f)); return g.won ? f / 30 : Infinity; };
   assert.ok(stuck((g, f) => f % 20 === 0 && !g.asks && g.phase < -0.5) < 20, 'always wrong'); assert.ok(stuck(() => false) < 20, 'never');
-  const g = new TugRun({ x: 0, y: 0 }, 1, 4); g.heaves = 2; g.phase = -2; assert.equal(g.step(1 / 30, true), 'lost'); assert.equal(g.heaves, 1);
 });
 
 test('the find: the pale one lifts only who comes to her a second time, thrown high and late; on to its bough, over solid ground', () => {
@@ -98,4 +97,30 @@ test('a stolen one: he hangs where he hung till she above has him by both paws, 
   for (let s = dt; s < CHAIN.grabs - 1e-6; s += dt) { c.step(dt, false, t += dt); assert.equal(c.n, long); }
   let last = c.n; for (let s = 0; s < CHAIN.shrinks + 0.1; s += dt) { c.step(dt, false, t += dt); assert.ok(last - c.n <= dt / CHAIN.shrinks + 1e-6 && c.n <= last); last = c.n; }
   assert.equal(c.n, c.on + 1);
+});
+
+test('the tug answers his thumb: every flick yanks him a hand over to his friend at once, called for or not, and the pale one draws him back more slowly; hers she keeps some of; nobody flicking, it ends by itself', () => {
+  for (const wins of [2, 3, 4]) for (const phase of [-2.4, -1.2, 0.1, 1.2, 2.6]) {
+    const g = new TugRun({ x: 0, y: 0 }, 1, wins); for (let i = 0; i < 12; i++) g.step(1 / 30, false); g.phase = phase; for (let i = 0; i < 6; i++) g.step(1 / 30, false); g.phase = phase;
+    const x0 = g.at().x, what = g.step(1 / 30, true); let near = x0, f = 1; for (let k = 1; k < 7; k++) { g.step(1 / 30, false); if (g.at().x < near) { near = g.at().x; f = k + 1; } }
+    assert.ok(x0 - near > 26 && f <= 7, `wins ${wins}, phase ${phase}: ${what}, ${Math.round(x0 - near)} px in ${f} frames`); assert.equal(g.gains, -1, 'he looks to his friend');
+    if (g.won) continue; let back = 0; while (g.pull > 0) { g.step(1 / 30, false); back++; } assert.ok(back / 30 > 0.35, `drawn back in ${back / 30} s`); if (what === 'yank') assert.equal(g.heaves, 0);
+  }
+  const g = new TugRun({ x: 0, y: 0 }, 1, 4); let t = 0; for (; t < 20 && !g.won; t += 1 / 30) g.step(1 / 30, false); assert.ok(t > 7 && t < 12, `nobody flicks: ${t.toFixed(1)} s`);
+});
+
+test('the whole chain has flown: the log and its boughs stay where they were, and the four go on out of the picture, not in one frame', () => {
+  const src = readFileSync(new URL('./pieces/troopPiece.ts', import.meta.url), 'utf8');
+  assert.ok(!/chains\.delete/.test(src), 'a chain that has flown keeps its boughs'); assert.ok(/if \(this\.gone\) this\.farewell\(/.test(src));
+  const { r, t } = start(4), q = t as unknown as { gone: null | { t: number }; whole: unknown; chains: Map<number, ChainRun> }; let seen = 0, due = -1, was = false;
+  for (let f = 0; f < 2400 && !q.gone; f++) { const ask = t.cue, press = f === due; if (ask && !was) due = f + 9; was = ask; r.frame({ press, right: t.by < 0 && !t.fly }); if (q.whole) seen++; }
+  assert.ok(seen > 20 && q.gone, 'they flew, and he is down'); assert.ok([...q.chains.values()].some((c) => c.gone));
+});
+
+test('where only a lean gets him on, it is said in words: after a while of only hanging there, at once if he has fallen, and never while his thumb is over', () => {
+  const { r, t } = start(5), q = t as unknown as { falls: number; best: number; idle: number; take(i: number, x: number, y: number, d: number): void }, i = rows.findIndex((m) => m.does), m = rows[i];
+  const hangs = (falls: number) => { q.take(i, m.x + 40, m.y + 130, 1); q.falls = falls; q.best = 99; };
+  hangs(0); r.frame({}); assert.equal(t.tells, null); let f = 0; for (; f < 120 && !t.tells; f++) r.frame({}); assert.equal(t.tells, 'Hold to a side: wider!'); assert.ok(f > 40, `after ${f} frames`);
+  r.frame({ right: true }); r.frame({ right: true }); assert.equal(t.tells, null, 'he does it: no word');
+  hangs(1); r.frame({}); r.frame({}); assert.equal(t.tells, 'Hold to a side: wider!', 'he has fallen from here: at once');
 });

@@ -1,4 +1,5 @@
 /** 8-3's monkeys in gray (ENG-W5E): rounds, two arms, and the eyes. A stand-in for paint; the eyes are what the level is read by. */
+import { FONT_UI } from './fonts.ts';
 import { paintBough, painted, paintMonkey } from './troopPaint.ts';
 export interface MonkeyLook { /** how it hangs out (rad) */ a: number; /** its hands up and its eyes wide, 0..1 */ up: number; open: boolean; has?: boolean; /** she hangs from no bough of her own */ bare?: boolean; /** her arms stretched this much further (px) */ long?: number; /** one hand over her mouth, shaking with laughter (1); both hands, she can no more (2) */ laughs?: number; /** (in paint: troopPaint.ts Grip) who she is, where in the world, and what she holds, in her own turned px */ key?: string; wx?: number; wy?: number; hold?: readonly [{ x: number; y: number }, { x: number; y: number }]; /** the way it looks */ lx: number; ly: number; ox?: number; oy?: number; back?: boolean; rest: number; t: number; i: number }
 const ARM = 144;
@@ -29,7 +30,7 @@ export function drawMonkey(ctx: CanvasRenderingContext2D, m: { x: number; y: num
   if (o.back) { ctx.strokeStyle = '#3a3436'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-28, 58); ctx.lineTo(-4, 68); ctx.moveTo(28, 58); ctx.lineTo(4, 68); ctx.stroke(); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 88, 10, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke(); }
   // (the hand over her mouth: her head is upside down, so the mouth is over the eyes; and the eyes are two happy arches)
   if (ha >= 0.5) { ctx.strokeStyle = ctx.fillStyle = '#c9c3c1'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(-14, 52); ctx.quadraticCurveTo(-42, 74, -4, 95); if (ha >= 2) { ctx.moveTo(14, 52); ctx.quadraticCurveTo(42, 74, 4, 95); } ctx.stroke(); ctx.beginPath(); ctx.arc(-1, 95, 10, 0, 7); ctx.fill(); }
-  if (!open) { const u = (o.t * 0.5 + o.i * 0.3) % 1; ctx.fillStyle = '#c9c3d0'; ctx.globalAlpha *= 1 - u; ctx.font = '700 20px sans-serif'; ctx.fillText('z', 30 + u * 12, 70 - u * 34); }
+  if (!open) { const u = (o.t * 0.5 + o.i * 0.3) % 1; ctx.fillStyle = '#c9c3d0'; ctx.globalAlpha *= 1 - u; ctx.font = `700 20px ${FONT_UI}`; ctx.fillText('z', 30 + u * 12, 70 - u * 34); }
   ctx.restore();
 }
 /** one of the babies: a ball with eyes and four little arms; `turn` as it flies */
