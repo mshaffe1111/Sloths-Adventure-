@@ -2,7 +2,7 @@
 **One sentence a child says:** "They come where I call, but so do the moths, so I have to be gone."
 Toy: on Matt's phone; with the sleeper it is `?fixture=woodsleep`. **All "new" below is paper, not in a hand; nothing of it is built before he has played.**
 
-**Law, not one line of it changes:** his tap is a call. Who hears it comes, little ones and moths alike. Up on a bough it can cost nobody anything. Dot calls too, in her sleep, but only up on a bough, and she carries further than he does. Nobody follows by himself. Asleep, a little one hears nobody, and no moth takes her.
+**Law, not one line of it changes:** his tap is a call. Who hears it comes, little ones and moths alike. Up on a bough it can cost nobody anything. Dot calls too, in her sleep, but only up on a bough, and she carries further than he does. Nobody follows by himself. Asleep, a little one hears nobody, and no moth takes her. A thumb held against a sleeping moth: twice it shoves him, then it turns over in its sleep and he walks by (the lead, 12-24). So the ground is open to him alone; the little ones still need his call from a good place.
 
 ## The clock: 2:00, honest
 My script's hand that knows the level takes about 1:03 with the sleeper and 1:20 with the last stretch as well, W8-PITCH-2 1:21 with the sleeper. A child will take longer; nobody has measured one. So the new parts must bring a full minute, and none of it may be waiting.
