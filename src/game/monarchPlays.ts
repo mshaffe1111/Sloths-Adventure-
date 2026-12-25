@@ -65,7 +65,7 @@ export function monarchPlay(h: MonarchHand, setting: 'normal' | 'easy' = 'normal
 }
 
 /** ROUND TWO: up to the flower over him, lets go at a feather, over the dream's boughs to the flower she hangs by, and lets go again */
-export function monarchTwo(h: { at: number; late: number; seed?: number; /** he goes on so long the wrong way first (s) */ lost?: number; /** he goes for the flower behind her back, by the long road */ far?: boolean; /** he stands about so long by her before he goes to the flower (s) */ dawdles?: number; /** he hops too soon, by up to so many px, by his own dice */ slop?: number }, setting: 'normal' | 'easy' = 'normal', most = 150, watch?: (t: number, m: MonarchPiece['m'], p: { x: number; y: number; grounded: boolean }, D: DreamPiece, pad: Pad) => void) {
+export function monarchTwo(h: { at: number; late: number; seed?: number; /** he goes on so long the wrong way first (s) */ lost?: number; /** he goes for the flower behind her back, by the long road */ far?: boolean; /** he stands about so long by her before he goes to the flower (s) */ dawdles?: number; /** he hops too soon, by up to so many px, by his own dice */ slop?: number }, setting: 'normal' | 'easy' = 'normal', most = 150, watch?: (t: number, m: MonarchPiece['m'], p: { x: number; y: number; grounded: boolean }, D: DreamPiece, pad: Pad) => void, /** after she has read her last page, till the round is over */ after?: (q: MonarchPiece, p: { x: number; y: number }) => void) {
   const sim = chairToy(MONARCH_TWO, monarchTwoLayout, setting), P = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces, q = P.find((k) => k.kind === 'monarch') as unknown as MonarchPiece, D = P.find((k) => k.kind === 'dream') as unknown as DreamPiece, m = q.m, p = sim.p;
   let climb: number | null = null, due = -1, hop = 0, hold = 0, asleep = 0, gone = 0, idle = 0, seed = h.seed ?? 1, soon = 0, low = 0, was = 0; let pickAt = 0; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; const B = D.row.blooms, dreams: number[] = [];
   for (let i = 0; i < most * 30 && m.mode !== 'won'; i++) {
@@ -101,6 +101,7 @@ export function monarchTwo(h: { at: number; late: number; seed?: number; /** he 
     if (p.grounded && D.world === 'dream') { const y = p.y - m.row.floor; if (y > 150 && was <= 150) low++; was = y; }
     watch?.(t, m, p, D, pad);
   }
+  if (after && m.mode === 'won') { let done = false; (sim.e as unknown as { pieceHost: { wins: () => void } }).pieceHost.wins = () => { done = true; }; for (let i = 0; i < 150 && !done; i++) { sim.frame({}); after(q, p); } }
   return { won: m.mode === 'won', t: q.log.at(-1)?.t ?? 0, pages: m.pages, comes: m.count.comes, taken: m.count.taken, misses: m.misses, dared: m.count.dared, falls: D.falls, low, moved: q.log.filter((e) => e.what === 'moves').length, dreams: dreams.map((s) => +s.toFixed(1)), hurts: q.log.filter((e) => e.what === 'hurt').length, log: q.log };
 }
 
@@ -113,6 +114,26 @@ export function flickOff(after: number): boolean {
   if (!D.hangs) throw new Error('no flower'); for (let i = 0; i < after; i++) sim.frame({});
   sim.frame({ press: true, jump: true, up: true }); for (let i = 0; i < 4; i++) sim.frame({ jump: true });
   return !D.hangs;
+}
+
+/** ROUND TWO, in the dream: he runs right and hops once, begun `dx` px from a flower (negative: before it): does it catch him? */
+export function hopPast(dx: number): boolean {
+  const sim = chairToy(MONARCH_TWO, monarchTwoLayout, 'normal'), D = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((k) => k.kind === 'dream') as unknown as DreamPiece, touch = (n: number) => { (sim.e as unknown as { input: { touchesDown: number } }).input.touchesDown = n; }, F = D.row.blooms[2];
+  touch(0); for (let i = 0; i < 30 * 5 && D.world === 'awake'; i++) sim.frame({});
+  touch(1); for (let i = 0; i < 30; i++) sim.frame({});
+  // (on the long road's height nothing hangs: he is put on the flower's own bough, its left end, and runs)
+  const b = D.row.dream.find((q) => q[0] < F.x && q[0] + q[2] > F.x)!; Object.assign(sim.p, { x: Math.max(b[0] + 4, F.x + dx - 90), y: b[1], vx: 0, vy: 0, grounded: true }); D.hangs = null;
+  let hopped = false; for (let i = 0; i < 60; i++) { const now = !hopped && sim.p.x >= F.x + dx; if (now) hopped = true; sim.frame(now ? { right: true, press: true, jump: true, up: true } : { right: true, jump: hopped }); if (D.hangs) return true; if (hopped && sim.p.grounded && sim.p.x > F.x + dx + 60) return false; }
+  return false;
+}
+/** ROUND THREE: he hangs himself up, and flicks again so many frames after: does he let go? */
+export function flickDrops(after: number): boolean {
+  const sim = chairToy(MONARCH_THREE, monarchThreeLayout, 'normal'), m = ((sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((k) => k.kind === 'monarch') as unknown as MonarchPiece).m as MonarchRound;
+  (sim.e as unknown as { input: { touchesDown: number } }).input.touchesDown = 1; for (let i = 0; i < 6; i++) sim.frame({});
+  while (sim.p.x < m.stop(0).x - 10) sim.frame({ right: true });
+  sim.frame({ press: true, jump: true, up: true }); for (let i = 0; i < 60 && m.hold === null; i++) sim.frame({ jump: true });
+  if (m.hold === null) throw new Error('no perch'); for (let i = 0; i < after; i++) sim.frame({});
+  sim.frame({ press: true, jump: true, up: true }); let off = false; for (let i = 0; i < 4; i++) { sim.frame({ jump: true }); off ||= m.hold === null; } return off;
 }
 
 /** ROUND THREE: he sleeps till he has seen her round, chooses a stop, goes there, hangs himself up, and shuts his eyes on a beat */
@@ -142,12 +163,12 @@ export function monarchThree(h: RoundHand, setting: 'normal' | 'easy' = 'normal'
       else { const now = h.at === 0 || (h.at === 4 ? m.dares() : m.tohim && m.up >= h.at); if (now && due < 0) due = t + h.late; if (left || (due >= 0 && t >= due)) { left = true; thumb = false; } }
     } else {
       left = false; due = -1; waits = 0;
-      const Q = m.stop(to), up = Q.row === 1, rise = F - p.y, onA = p.y <= A + 2 && p.x < 960;
+      const Q = m.stop(to), up = Q.row === 1, rise = F - p.y, high = rise > 100 && p.x < 1000;
       // (she has been there: he looks again)
       if (m.mode === 'hangs' && m.k === to && h.stays === undefined) to = null;
       let x = Q.x;
-      if (up && !onA) { x = rise < 20 ? 1540 : 700; if (rise < 20 && p.x > 1500) left = false; if (rise < 20 && p.x > 1420 && p.x < 1560) x = 700; if (rise < 20 && p.x < 1420) x = 1600; if (p.grounded && !hop && p.x < 1560 && (rise < 20 ? p.x > 1440 : rise < 90 ? p.x < 1350 : rise < 150 ? p.x < 1160 : p.x < 960)) { hop = 5; hold = 6; } }
-      else if (!up && onA) x = 1040; else if (!up && rise > 100 && Q.x < 960 && p.x > 900) x = 1540;
+      if (up && rise < 170) { x = rise < 20 ? (p.x < 1150 ? 1330 : p.x < 1290 ? 420 : 1260) : 420; if (p.grounded && !hop && p.x < 1290 && (rise < 20 ? p.x > 1160 : rise < 90 ? p.x < 1070 : p.x < 880)) { hop = 5; hold = 6; } }
+      else if (!up && high && Q.x < 960) x = 140;
       pad = Math.abs(x - p.x) < 12 ? {} : x > p.x ? { right: true } : { left: true };
       if (x === Q.x && Math.abs(Q.x - p.x) < 70 && p.grounded && !hop) { hop = 5; hold = 7; }
     }

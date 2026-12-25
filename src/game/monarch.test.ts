@@ -6,7 +6,7 @@ import { DOT_SAYS, Monarch, MONARCH, PAGES } from './monarch.ts';
 import { MONARCH_TWO, monarchTwoLayout, ROUND_ROW, TWO_ROW, WOOD_ROW } from './direct/monarchHarness.ts';
 import { MonarchRound, ROUND } from './monarchRound.ts';
 import { DREAM } from './dream.ts';
-import { flickOff, monarchPlay, monarchThree, monarchToy, monarchTwo, type MonarchHand } from './monarchPlays.ts';
+import { flickDrops, flickOff, hopPast, monarchPlay, monarchThree, monarchToy, monarchTwo, type MonarchHand } from './monarchPlays.ts';
 
 const HAND: MonarchHand = { at: 3, late: 0.3, shut: 2.2, climbs: true };
 const glass = (t: ReturnType<typeof monarchToy>, on: boolean) => { (t.sim.e as unknown as { input: { touchesDown: number } }).input.touchesDown = on ? 1 : 0; };
@@ -185,7 +185,7 @@ test('round two: she looks up, and touches no sleeper; who opens his eyes just t
     const m = new Monarch(TWO_ROW, easy), q = TWO_ROW.perches[1], him = { x: TWO_ROW.start, y: TWO_ROW.floor, grounded: true }; m.spared = true; m.pages = 1;
     const go = (secs: number, thumb: boolean, on: boolean, until = '') => { for (let i = 0; i < secs * 30; i++) { const out = m.step(1 / 30, him, thumb, 1, { on, woke: null, hangs: true }); if (out.includes(until as never)) return i / 30; assert.ok(!on || !out.includes('taken')); } return -1; };
     go(4, false, true); assert.ok(m.mode === 'hangs' && m.perch === q && m.ear === -1);
-    for (const [x, y] of [[q.x + 150, 30], [q.x + 280, 0], [q.x - 150, 340], [q.x - 400, 0]]) { him.x = x; him.y = TWO_ROW.floor + y; go(1.5, true, true); assert.equal(m.stir, 0, `${x} ${y}`); }
+    for (const [x, y] of [[q.x + 150, 30], [q.x + 280, 0], [q.x - 150, 340], [q.x, 340], [q.x - 400, 0]]) { him.x = x; him.y = TWO_ROW.floor + y; go(1.5, true, true); assert.equal(m.stir, 0, `${x} ${y}`); }
     him.x = q.x - 150; him.y = TWO_ROW.floor; const at = go(8, true, true, 'looks'); assert.ok(Math.abs(at - MONARCH.stirs[easy ? 'easy' : 'normal']) < 0.1, `${at}`);
     if (!wakes) { const t = go(4, true, true, 'moves'); assert.ok(Math.abs(t - MONARCH.looks) < 0.1 && !m.looks && !m.stir); go(6, true, true); continue; }
     assert.ok(go(1, true, false, 'comes') >= 0 && m.near(him) > 700 && m.up >= 1); assert.ok(go(4, true, false, 'taken') > 1.6);
@@ -212,8 +212,31 @@ test('round two: from the second page on a leap that a plain running hop does no
 
 // ---- round three: be there first
 test('round three: he looks, goes where she is going to be, hangs himself up and shuts his eyes; white is two pages; who stays at one place all the time wins too, slowly', () => {
-  for (const h of [{ on: 1, at: 3, late: 0.3 }, { on: 2, at: 3, late: 0.3 }, { on: 1, at: 0, late: 0.3 }, { on: 1, at: 1, late: 0.5 }, { on: 0, at: 0, late: 0.3, stays: 0 }, { on: 0, at: 0, late: 0.3, stays: 3 }]) for (const s of ['normal', 'easy'] as const) { const r = monarchThree(h, s, 110); assert.ok(r.won && r.taken === 0 && r.hurts === 0, `${s} ${JSON.stringify(h)} ${JSON.stringify({ ...r, log: 0 })}`); }
+  for (const h of [{ on: 1, at: 3, late: 0.3 }, { on: 2, at: 3, late: 0.3 }, { on: 1, at: 0, late: 0.3 }, { on: 1, at: 1, late: 0.5 }, { on: 0, at: 0, late: 0.3, stays: 0 }, { on: 0, at: 0, late: 0.3, stays: 2 }]) for (const s of ['normal', 'easy'] as const) { const r = monarchThree(h, s, 110); assert.ok(r.won && r.taken === 0 && r.hurts === 0, `${s} ${JSON.stringify(h)} ${JSON.stringify({ ...r, log: 0 })}`); }
   const plain = monarchThree({ on: 1, at: 3, late: 0.3 }), white = monarchThree({ on: 1, at: 4, late: 0.2 }); assert.ok(white.won && white.dared >= 1 && white.t < plain.t - 5, `${white.t} ${plain.t}`);
+});
+test('round three: once round is 10 s at most; who jumps up beside her hangs there and is not taken; a second flick at once does not let go, a later one does; "Be there first." once', () => {
+  for (const easy of [false, true]) {
+    const at: number[] = [], m = new MonarchRound(ROUND_ROW, easy), away = { x: 1240, y: ROUND_ROW.floor, grounded: true }; for (let i = 0; i < 30 * 40; i++) if (m.step(1 / 30, away, true, 1).includes('hangs') && m.k === 0) at.push(i / 30);
+    assert.ok(at.length > 2 && at[1] - at[0] <= 10.3, `${at}`);
+    for (const eta of [0.5, 0]) { const n = new MonarchRound(ROUND_ROW, easy), q = n.stop(1), him = { x: q.x + 40, y: q.y + 92, grounded: false }; n.spared = true; while (eta ? !(n.mode === 'comes' && n.k === 1 && n.eta <= eta) : !(n.mode === 'hangs' && n.k === 1)) n.step(1 / 30, away, true, 1); let told = 0;
+      for (let i = 0; i < 30 * 8; i++) { const out = n.step(1 / 30, him, true, 1); assert.ok(!out.includes('taken') && n.hold === 1, `${eta} ${i / 30}`); if (n.tells) { told++; n.tells = false; } } assert.equal(told, 1); }
+  }
+  { const n = new MonarchRound(ROUND_ROW, false), far = { x: 1000, y: ROUND_ROW.floor + 2000, grounded: true }, at: number[] = []; for (let i = 0; i < 30 * 45; i++) { n.step(1 / 30, far, true, 1); if (n.tells) { n.tells = false; at.push(i / 30); } } assert.ok(at.length === 2 && at[0] > 9 && at[0] < 13, `${at}`); }
+  assert.ok(!flickDrops(5) && !flickDrops(11) && flickDrops(22));
+});
+test('round three: the prize is seen: shut early, from her second reading on (Easy: the first) a second page is out and goes back; never on the last page, nor when he dared; a sleeper who hangs is never asked for his thumb', () => {
+  const seen: string[] = []; for (const s of ['normal', 'easy'] as const) { let was = ''; monarchThree({ on: 0, at: 0, late: 0.3, stays: 0 }, s, 90, (_t, R) => { if (R.mode === 'reads' && was !== 'reads') seen.push(`${s} ${R.pages} ${R.teases}`); was = R.mode; }); }
+  assert.deepEqual(seen, ['normal 0 false', 'normal 1 true', 'normal 2 false', 'easy 0 true', 'easy 1 false']);
+  let two = 0; monarchThree({ on: 0, at: 4, late: 0.2, stays: 0 }, 'normal', 40, (_t, R) => { if (R.mode === 'reads' && R.gives > 1) { two++; assert.ok(!R.teases); } }); assert.ok(two > 30);
+});
+test('round two: only a flick into a flower catches it, a hop past it does not; what she hears is half a round of 300 px, the long road under her is outside', () => {
+  assert.ok(hopPast(-70) && hopPast(0) && !hopPast(-150) && !hopPast(60));
+  const q = TWO_ROW.perches[1]; for (let x = -300; x <= 300; x += 20) assert.ok(Math.hypot(x, TWO_ROW.floor + 340 - 45 - q.y - MONARCH.head) > MONARCH.hears);
+});
+test('the second seam: about three seconds, no word, he stays where he hangs and she is off without him', () => {
+  let over = 0, x = 0, seen = 0; monarchTwo({ at: 3, late: 0.95 }, 'normal', 60, () => {}, (q, p) => { over = (q as unknown as { over: number }).over; x ||= p.x; assert.ok(Math.abs(p.x - x) < 2 && !(q as unknown as { word: object | null }).word); seen++; });
+  assert.ok(over > 2.7 && over < 3.5 && seen > 60, `${over} ${seen}`);
 });
 test('round three: eyes open at her perch, and she takes him, the first time for nothing, on Easy never a heart; he never wins so, and is never stuck', () => {
   const r = monarchThree({ on: 1, at: 9, late: 0 }, 'normal', 80), e = monarchThree({ on: 1, at: 9, late: 0 }, 'easy', 60);

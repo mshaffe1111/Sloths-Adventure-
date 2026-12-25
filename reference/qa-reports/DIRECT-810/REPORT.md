@@ -66,7 +66,9 @@ f1, f2, f3: lets go at that feather. "lost": visits without a page.
 4. `pieceSounds.test.ts` is red in this tree, not by 8-10: three sounds of 8-2's dreamPiece have no line in its list (nor at 2a7f723b1).
 
 # The seam: from round one into round two
-**Not seen by a person yet.** `the-seam-upright.jpg` (its first picture has Dot's first line in it only because the script jumped straight to page three). Page three read, they hang there a moment; she lets go of the bough, turns over, takes him up in her feet, asleep, and is off with him; it goes dark; round two opens with her bringing him down, hanging him into the first flower, and going up again. 2.1 s and 1.0 s, no word, and then he has his hands. The same when she has carried him in round two: into the flower. Round one alone ends with her carrying him off. From round two to three there is still a plain cut.
+**Not seen by a person yet.** `the-seam-upright.jpg` (its first picture has Dot's first line in it only because the script jumped straight to page three). Page three read, they hang there a moment; she lets go of the bough, turns over, takes him up in her feet, asleep, and is off with him; it goes dark; round two opens with her bringing him down, hanging him into the first flower, and going up again. 2.1 s and 1.0 s, no word, and then he has his hands. The same when she has carried him in round two: into the flower. Round one alone ends with her carrying him off.
+
+**From round two into round three** (`the-second-seam-upright.jpg`): not the same again. Page six read, she yawns, looks at him, misses the bough with one foot, swings, has it again; then she is off, without him. He hangs there, wakes by himself, and the dark is one step thinner, and stays so in round three. 3.1 s, no word.
 
 **Her wings** (`monarchHum.ts`): a soft fan of air every 0.42 s while she is on them, louder the nearer; hanging or reading, none. Loudest 0.4 s: -35 dB right beside him, her hum there -26, a plain effect about -18. In `her-hum-one-meeting.mp3` with the hum. Nobody has heard them.
 
@@ -76,13 +78,14 @@ f1, f2, f3: lets go at that feather. "lost": visits without a page.
 1. **It begins with him hanging in the first flower**, and begins there again after she has carried him or he lost his last heart. 
 2. **Awake, no dotted outlines.** Most of the fireflies sit along the dream's boughs; nothing else hints.
 3. **A flick within half a second of catching a flower does nothing.** After that he hops off as before.
-4. **Which flower to wake in.** She hangs between two flowers, three places in all. Three bows show which side she listens to: the side he comes from.
-   - **The near flower**: the short road, with its one leap from the second place on. She stirs as he comes: the bows fill in 2.8 s (Easy 4.4). He is awake before that, and has the page.
+4. **Which flower to wake in.** She hangs between two flowers, three places in all. How far she hears is drawn, before he is in it: half a round, 300 px from her head, on the side he comes from, her ears turned that way. Rings of sound run out from her and end at its edge. The long road under her, and all that is behind her, lies outside it, and the drawing is the rule to the pixel.
+   - **The near flower**: the short road, with its one leap from the second place on. She stirs as he comes: it fills from her outward in 2.8 s (Easy 4.4). He is awake before that, and has the page.
    - **The far one is behind her back**: down, along the long road under her, up the stair. She hears nothing. About 3 s longer.
    - Slipping past right under her does not help: once she stirs, her ears go with him.
    - **She looks up**: asleep, she touches nobody. She goes on to the next place 2 s later. Who opens his eyes just then has her coming at him from 740 px (the first visit of a page starts at 1,350).
    - Letting go before the second feather sends her to the far end.
 5. The circle that opens is not touched.
+6. **Only a flick into a flower catches it**: one begun within 85 px of it and not moving away. A hop past it, or a fall, does not (W8-PITCH-1: it grabbed them by accident).
 
 8 hands a row, each with its own late thumb (0.25 to 0.67 s) and dice:
 ```
@@ -100,41 +103,30 @@ easy near, stands 2  won 8/8 median 32 s | she looks up 0 taken 0 hearts 0
 8-2's piece has one new line, off for 8-2: `bare` on its row, no outlines awake (`dream.ts`, `dreamPiece.ts`). The rest is done from 8-10's side.
 
 # Round three: be there first
-**Not fun yet: the same.** Pictures: `round-three-upright.jpg`, `round-three-sideways.jpg`. `src/game/monarchRound.ts`.
+**Not fun yet by its own tester: W8-PITCH-1 said "not yet, by small things" of the version before this one, and "Nobody is beaten. Don't touch it." of the ending.** This is the version after their notes. Pictures: `round-three-upright.jpg`, `round-three-sideways.jpg`. `src/game/monarchRound.ts`.
 
-She stops for him no more: she flies her round, always the same, five perches (Easy four), 4.3 s from one to the next (Easy 4.8). Awake he only hears her pass. **Eyes shut he sees the round, and her on it.** So he goes where she is going to be, hangs himself up there, upside down, and shuts his eyes.
-- **Dot's four beats count her last seconds, and only when it is HIS perch she is coming to.** So they tell him he chose right. Shut in time: she hangs up beside him. At white: two pages. Open: she takes him (a heart, on Easy none; the first time nothing).
-- Awake again, a gold ring stands where he saw her going and runs out as she comes there; out of the picture it is at its edge.
-- Twice round without a page, and he sees her light with his eyes open too.
-- After the ninth page she yawns, shuts her eyes, and the fireflies come and sit down on her. The built scene would begin there.
+She stops for him no more: she flies her round, always the same. Awake he only hears her pass. **Eyes shut he sees the round, and her on it.** So he goes where she is going to be, hangs himself up there, upside down, and shuts his eyes. Dot's four beats count her last seconds, and only when it is HIS perch she is coming to. Shut: she hangs up beside him. At white: two pages. Open: she takes him (a heart, on Easy none; the first time nothing).
 
-One play a row ("next, beat 3": goes for her very next stop, shuts his eyes at the third beat):
+What the notes changed:
+1. **The "put your thumb here" dot never shows while he hangs.** It told them to open their eyes there, and cost two hearts.
+2. **"Be there first."**, Dot, at the first miss: she lands without him while he is within 380 px, or he jumps up beside her, or she lands three times running and he hangs nowhere (then again every seven, if that goes on). If his eyes are shut the line waits till they open. And who jumps up beside her takes hold and hangs there; who took hold less than 1 s before she lands is not taken.
+3. **A second flick within half a second of taking hold does nothing.**
+4. **The prize is seen.** Shut early, a second page sticks out of her book on the open side and both boxes on the bar glow; she reads the one, and the other goes back, slowly. From her second reading on; on Easy, which has only two pages, at the first. Never on the last page. No text.
+5. **Once round is 10 s, not 21**: three perches, 3.3 s from one to the next, the wood smaller round them. The one after the next is easily reached, the next one hardly.
+6. **The upright map** stands in the middle and uses 62 % of the height.
+
+One play a row ("after, 3": goes for the stop after her next one, shuts his eyes at the third beat):
 ```
-normal next, beat 3       --- 149 s pages 1 taken 1 hearts 1 dared 0 longest wait 1.5
-normal one after, 3       WON 52 s pages 3 taken 0 hearts 0 dared 0 longest wait 4.1
-normal two after, 3       WON 56 s pages 3 taken 0 hearts 0 dared 0 longest wait 11.2
-normal next, white        --- 149 s pages 2 taken 1 hearts 1 dared 1 longest wait 1.6
-normal after, white       WON 31 s pages 3 taken 0 hearts 0 dared 1 longest wait 4.3
-normal after, at once     WON 52 s pages 3 taken 0 hearts 0 dared 0 longest wait 4.1
-normal never shuts        --- 149 s pages 0 taken 14 hearts 14 dared 0 longest wait 4.3
-normal stays at 4         WON 73 s pages 3 taken 0 hearts 0 dared 0 longest wait 20.3
-normal stays at 0, white  WON 35 s pages 3 taken 0 hearts 0 dared 1 longest wait 20.4
-easy next, beat 3       WON 25 s pages 2 taken 0 hearts 0 dared 0 longest wait 1.9
-easy one after, 3       WON 30 s pages 2 taken 0 hearts 0 dared 0 longest wait 5.6
-easy two after, 3       WON 39 s pages 2 taken 0 hearts 0 dared 0 longest wait 14.2
-easy next, white        WON 12 s pages 2 taken 0 hearts 0 dared 1 longest wait 2
-easy after, white       WON 16 s pages 2 taken 0 hearts 0 dared 1 longest wait 5.1
-easy after, at once     WON 30 s pages 2 taken 0 hearts 0 dared 0 longest wait 5.6
-easy never shuts        --- 150 s pages 0 taken 13 hearts 0 dared 0 longest wait 4.9
-easy stays at 4         --- 147 s pages 0 taken 0 hearts 0 dared 0 longest wait 0
-easy stays at 0, white  WON 12 s pages 2 taken 0 hearts 0 dared 1 longest wait 4.4
+normal next, beat 3       --- 149 s pages 1 taken 0 hearts 0
+normal one after, 3       WON 36 s  hearts 0 longest wait 5.5
+normal stays, 3           WON 46 s  hearts 0 longest wait 6.5
+normal after, white       WON 27 s  hearts 0 two pages once
+normal stays, at once     WON 40 s  hearts 0 longest wait 9
+normal never shuts        --- 150 s taken 13 hearts 13
+easy one after, 3         WON 24 s  hearts 0
+easy stays, at once       WON 27 s  hearts 0
 ```
-- Always grabbing the very next stop fails on Normal: there is no time to get up a bough. The one after is the way; white saves twenty seconds.
-- Who hangs at one place all the time and sleeps wins too, slowly: a one-thumb child can. ("stays at 4" on Easy has no fourth stop: the hand's fault, not the round's.)
-
-**One finger on the built page, all three rounds in one go, no heart lost:** sideways, Normal, daring: 30 + 32 + 31 s. Upright, Easy: 23 + 30 + 30 s. Round three upright, Normal, third beat: 52 s (before the last changes to its looks).
-
-## For the lead
-1. **Words, for your yes:** two ruled pages are over 12 words. I cut and added nothing: 8-7 "Seven walked over him, and then the bird." 8-9 "The bird slept, and he did not. I had nothing to write."
-2. The whole guardian is about a minute and a half for a hand that knows it; the plan says three minutes. A person will take longer; how much, only a person can say.
-3. Not in: her wingbeats, "Rest a thumb to sleep", the built opening and the built last scene. Nothing of it heard, nothing measured on a phone.
+**Not sure:**
+- **My hands are quicker than the 1:10 the lead asked for the plain way**; they never hesitate. A person will say.
+- Who always runs for her very next perch still never wins on Normal: he comes too late every time. "Be there first." is for him.
+- Staying at one perch wins, about as fast as moving. A one-thumb child needs it; it also means nobody has to climb.

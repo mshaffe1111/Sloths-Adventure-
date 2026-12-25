@@ -12,7 +12,7 @@ const srv = http.createServer((q, r) => { const f = path.join(dist, decodeURICom
 await new Promise((r) => srv.listen(0, '127.0.0.1', r));
 const [w, h] = how === 'up' ? [390, 844] : [844, 390], b = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] }), ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: true, hasTouch: true }), page = await ctx.newPage();
 let bad = 0; page.on('pageerror', (e) => { bad++; console.log('PAGE ERROR', e.message.slice(0, 300)); });
-await page.goto(`http://127.0.0.1:${srv.address().port}/${num('round', 1) > 1 || rest.includes('both') ? '#all' : ''}`);
+await page.goto(`http://127.0.0.1:${srv.address().port}/`);
 const ready = () => page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 60000 }); await ready();
 if (set === 'easy') { await page.click('.mt-chip'); await page.click('text=Easy'); await page.waitForTimeout(300); await ready(); }
 if (num('round', 1) > 1) { await page.click('.mt-chip'); await page.click(num('round', 1) === 2 ? 'text=Round two' : 'text=Round three'); await page.waitForTimeout(300); await ready(); }
@@ -36,10 +36,10 @@ for (;;) {
     if (to === null) { await up(); if (s.off >= 2.5) { to = (s.known + num('on', 1)) % s.stops.length; console.log('  ', s.t.toFixed(1), 'she goes to', s.known, 'he to', to); } else await wait(20); continue; }
     if (s.hold === to) { if (s.tohim && s.up >= FEATHER) { if (on) { await wait(LATE); await up(); } } else if (on && dir) await steer(0); await wait(16); continue; }
     await down(); if (s.hold !== null) { await flick(); continue; }
-    const Q = s.stops[to], rise = s.floor - s.y, high = Q.row === 1, onA = rise > 230 && s.x < 960; let x = Q.x;
+    const Q = s.stops[to], rise = s.floor - s.y, high = Q.row === 1; let x = Q.x;
     if (s.mode === 'hangs' && s.k === to) { to = null; continue; }
-    if (high && !onA) { x = rise < 20 && (s.x < 1420 || s.x > 1600) ? 1540 : 700; if (rise < 20 && s.x < 1420) x = 1620; if (s.g && s.x < 1600 && (rise < 20 ? s.x > 1440 && s.x < 1520 : rise < 90 ? s.x < 1370 : rise < 150 ? s.x < 1180 : s.x < 980)) { await steer(-1); await flick(); continue; } }
-    else if (!high && onA) x = 1040; else if (!high && rise > 100 && Q.x < 960 && s.x > 900) x = 1560;
+    if (high && rise < 170) { x = rise < 20 ? (s.x < 1150 ? 1340 : s.x > 1300 ? 1260 : 420) : 420; if (s.g && s.x < 1300 && (rise < 20 ? s.x > 1150 && s.x < 1240 : rise < 90 ? s.x < 1090 : s.x < 900)) { await steer(-1); await flick(); continue; } }
+    else if (!high && rise > 100 && s.x < 1000 && Q.x < 960) x = 130;
     const d = x - s.x; if (Math.abs(d) > 20) await steer(Math.sign(d)); if (x === Q.x && Math.abs(d) < 75 && s.g) await flick(); await wait(12); continue;
   }
   if (s.two) { // round two: the flower over him, lets go at the feather, over the dream to the flower she hangs by, lets go
@@ -70,4 +70,4 @@ for (;;) {
   }
   if (!on && s.mode !== 'reads' && s.mode !== 'carries') await down(); if (dir) await steer(0); await wait(20);
 }
-await wait(1480); await shot('after'); if (rest.some((r) => r === 'round=3' || r === 'both')) { await wait(2600); await shot('ending'); } if (last.startsWith('won')) { const ok = await page.waitForSelector('.mt-over', { timeout: 9000 }).then(() => 'yes', () => 'NO'); console.log('THE LEVEL ENDS:', ok); await shot('over'); } if (bad) process.exitCode = 1; await b.close(); srv.close();
+await wait(1480); await shot('after'); if (rest.some((r) => r === 'round=3' || r === 'both')) { await wait(2600); await shot('ending'); } if (last.startsWith('won') && rest.some((r) => r === 'round=3' || r === 'both')) { const ok = await page.waitForSelector('.mt-over', { timeout: 9000 }).then(() => 'yes', () => 'NO'); console.log('THE LEVEL ENDS:', ok); await shot('over'); } if (bad) process.exitCode = 1; await b.close(); srv.close();

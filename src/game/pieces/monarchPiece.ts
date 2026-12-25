@@ -14,18 +14,26 @@ import { drawHeroSprite } from '../heroSprite.ts';
 import type { DreamPiece } from './dreamPiece.ts';
 import { DOT_SAYS, Monarch, MONARCH, PAGES, type MonarchEvent, type MonarchRow } from '../monarch.ts';
 
-import { MonarchRound } from '../monarchRound.ts';
+import { MonarchRound, ROUND } from '../monarchRound.ts';
 
 type Ctx = CanvasRenderingContext2D;
 const C = { dark: '20,22,40', fur: '#5e5e78', head: '#6d6d88', snout: '#8c8ca6', wing: '#4a4a60', ink: '#23232f', eye: '#f7f0d8', gold: '#ffd98a', page: '#fffdf2', line: 'rgba(226, 214, 255, 0.8)', dot: '#57b9c9', word: '#fffbe8', light: '#ffe9a0' };
 /** a place out of a number, 0 to 1: no rows */
 const scatter = (i: number): number => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
 /** her third page is read: so long they hang there yet, she takes him, she is off with him; and into round two: down with him to the flower, and up again without him (s) */
+/** so near under a flower must his flick begin (px) */
+const INTO = 85;
+/** THE SECOND SEAM (the lead, 12-24): her sixth page read, she yawns, looks at him, misses the bough with one foot, and is off without him; he wakes by himself and looks after her (s) */
+const ALONE = { yawns: 0.3, looks: 1.1, slips: 1.45, off: 2.05, ends: 3.1 } as const;
+/** how dark it is outside his light, round by round: it gets thin */
+const DARK = [0.9, 0.9, 0.72] as const;
 const SEAM = { rests: 0.7, takes: 0.5, off: 0.9, down: 1, up: 0.7 } as const;
+/** round three, he shut them early: two pages stick out of her book; she turns the one, and puts the other back, slowly: from when, how long (s) */
+const TEASE = { back: 1, slow: 1.3 } as const;
 /** how far his own light reaches, whole and at all (px) */
 const LIGHT = { whole: 105, all: 215 } as const;
 /** `reads`: so many sheets in her hands; `turns`: how far the page she turns is over (0 to 1) */
-type Look = { open: number; flap: number; shut?: boolean; /** her mouth, 0 to 1 */ yawn?: number; reads?: number; turns?: number; f: 1 | -1 };
+type Look = { open: number; flap: number; shut?: boolean; /** her mouth, 0 to 1 */ yawn?: number; reads?: number; turns?: number; /** her ears turned, to that side (-1 to 1) */ ears?: number; f: 1 | -1 };
 
 export class MonarchPiece implements StagePiece {
   readonly kind = 'monarch';
@@ -67,6 +75,15 @@ export class MonarchPiece implements StagePiece {
   private dreams: DreamPiece | null = null; private read = 0;
   /** round two begins, and begins again, with him hanging in the first flower: she sets him down in it */
   private sets = false;
+  /** ONLY A FLICK INTO A FLOWER CATCHES IT (W8-PITCH-1: hopping past one grabbed him): where his last hop began, and which way he was going */
+  private hop: { x: number; dir: number } | null = null; private vy = 0;
+  private flicks(p: PlayerState, _t: number) {
+    const D = this.dreams; if (!D) return;
+    D.may ??= (i) => { const f = D.row.blooms[i], h = this.hop; return !!h && Math.abs(f.x - h.x) < INTO && (f.x - h.x) * h.dir > -30; };
+    if (p.grounded) this.hop = null;
+    else if (p.vy < -250 && this.vy > p.vy + 150) this.hop = { x: p.x, dir: Math.abs(p.vx) < 40 ? 0 : Math.sign(p.vx) };
+    this.vy = p.grounded ? 0 : p.vy;
+  }
   /** he dreams: that world is all there is */
   private get off() { return !!this.dreams && this.dreams.world !== 'awake'; }
   private say(text: string, secs: number) { this.word = { text, left: secs, t: 0 }; }
@@ -76,7 +93,7 @@ export class MonarchPiece implements StagePiece {
     if (first) this.age += dt;
     if (this.row.from && !this.told.whisper) { this.told = { whisper: true, now: true }; this.shuts = this.woke = true; host.flagAt?.(this.row.start, this.row.floor); if (!this.r3) m.spared = true; } // (only round one teaches; round three turns the rule round, so its first time costs nothing either)
     if (!this.told.whisper && this.age > 0.7) { this.told.whisper = true; this.say(DOT_SAYS.whisper, 3.5); host.flagAt?.(this.row.start, this.row.floor); }
-    if (this.word) { this.word.t += dt; if ((this.word.left -= dt) <= 0) this.word = null; }
+    if (this.word && this.lids < 0.5) { this.word.t += dt; if ((this.word.left -= dt) <= 0) this.word = null; } // (asleep nobody reads: the line waits)
     if (this.brings !== null) {
       this.brings += dt; const D = (this.dreams ??= host.dreamer?.() ?? null);
       if (this.brings < SEAM.down) { if (D) { D.hangs = { i: 0, t: 0, bend: 0 }; D.off = 0; } sound.monarchHums(0.7, 1, 0, 1); return; }
@@ -93,6 +110,8 @@ export class MonarchPiece implements StagePiece {
       if (D) for (; this.read < D.log.length; this.read++) if (D.log[this.read].what === 'awake') woke = D.log[this.read].at;
     }
     for (const e of m.step(dt, { x: p.x, y: p.y, grounded: p.grounded }, thumb, p.facing as 1 | -1, this.dreams ? { on: this.off, woke, hangs: !!this.dreams.hangs } : undefined)) this.does(e, host);
+    if (this.r3?.tells) { this.r3.tells = false; this.say(DOT_SAYS.first, 3); }
+    this.flicks(p, host.t);
     // (four beats, even, each a note higher: one, two, three, and white)
     const white = m.dares({ x: p.x, y: p.y, grounded: p.grounded }) && m.off === 0; if (white && !this.white) sound.playRoadStep(12); this.white = m.mode === 'comes' && (this.white || white);
     // (the first time of all: at the second feather, and only then)
@@ -106,7 +125,7 @@ export class MonarchPiece implements StagePiece {
     for (const s of this.sheets) { s.y += 46 * dt; s.x += Math.sin(host.t * 3 + s.p) * 30 * dt; }
     this.sheets = this.sheets.filter((s) => s.y < this.row.floor - 6);
     if (this.page && m.mode !== 'reads' && (this.page.left -= dt) <= 0) this.page = null;
-    if (m.mode === 'won' && (this.over += dt) >= (this.r3 ? 6.4 : this.row.from ? 2.6 : SEAM.rests + SEAM.takes + SEAM.off)) { host.wins?.(20000 + 2000 * p.hp); }
+    if (m.mode === 'won' && (this.over += dt) >= (this.r3 ? 6.4 : this.row.from ? ALONE.ends : SEAM.rests + SEAM.takes + SEAM.off)) { host.wins?.(20000 + 2000 * p.hp); }
     // (the tune sinks with his lids, half at 0.6 s, all of it asleep; on a flower with its ring, and in the dream it stays down)
     sound.sinkMusic(m.has ? 0 : this.off ? 1 : Math.max(m.off > 0.1 ? this.lids : 0, D?.through() ?? 0));
     if (p.hp > 0) { const h = m.hum({ x: p.x, y: p.y, grounded: p.grounded }); sound.monarchHums(h.level, h.close, h.side, this.taking > 0 ? 1 : m.wings({ x: p.x, y: p.y, grounded: p.grounded })); }
@@ -138,12 +157,14 @@ export class MonarchPiece implements StagePiece {
     else if (e === 'page') this.sheets.push({ x: m.x + 20, y: m.y + 90, p: m.pages });
   }
   /** (and the flick that brought him into a flower does not throw him out of it again: half a second) */
-  holdsHim() { const h = this.dreams?.hangs; return this.bringing || this.m.has || (!!h && h.t < 0.5) || this.fresh.holds(); }
+  holdsHim() { const h = this.dreams?.hangs, R = this.r3; return this.bringing || this.m.has || (!!h && h.t < 0.5) || (!!R && R.hold !== null && R.held < ROUND.keeps) || this.fresh.holds(); }
   /** (asked before the pieces step: the heart goes first, and only then is he carried, or the last one costs him nothing) */
   hurts() { const h = this.hurt; this.hurt = null; return h; }
   /** nobody strikes anybody here: a tap only turns her page, and a thumb that rests on the glass only keeps his eyes open (ENG-W6BASKET's hook) */
   takesTap() { this.m.turn(); }
   private get bringing() { return this.brings !== null && this.brings < SEAM.down; }
+  /** the second seam: how long it has gone (s), or -1 */
+  private get alone() { return this.m.mode === 'won' && !!this.row.flowers ? this.over : -1; }
   /** where his feet are as she sets him down: on the floor, or hanging in the first flower */
   private lands() { const D = this.dreams; return D ? D.row.blooms[0].y + DREAM.arm : this.row.floor; }
   /** how far she has him off, after the third page: 0, not yet; to 1, she has him in her feet; to 2, gone */
@@ -193,13 +214,13 @@ export class MonarchPiece implements StagePiece {
     else host.frame({ x0: p.x - 170, x1: p.x + 170, y0: p.y - 330, y1: p.y + 60, rate: 3 });
   }
   /** so many boxes of the bar glow now: what he would get for letting go this moment, or has coming to him */
-  glows(host: { player: { x: number; y: number; grounded: boolean } }): number { const m = this.m; return m.dares(host.player) ? Math.min(2, m.rest) : m.mode === 'reads' || (m.out && (m.mode === 'hangs' || m.mode === 'breath')) ? Math.min(m.gives, m.rest) : 0; }
+  glows(host: { player: { x: number; y: number; grounded: boolean } }): number { const m = this.m; if (this.r3?.teases && m.mode === 'reads') return m.t < TEASE.back + 0.6 ? 2 : 1; return m.dares(host.player) ? Math.min(2, m.rest) : m.mode === 'reads' || (m.out && (m.mode === 'hangs' || m.mode === 'breath')) ? Math.min(m.gives, m.rest) : 0; }
   far() { return this.m.pages / this.m.need; }
 
   /** him: asleep on his feet, his eyes shut; and upside down beside her, his feet on the bough */
   drawHero(c: Ctx, host: PieceHost): boolean {
     const p = host.player, m = this.m;
-    if (m.mode === 'reads' || m.mode === 'won' || this.held !== null) { this.hung(c, m.off > 0.2 || this.taking > 0 ? { ...p, sleepy: { droop: 3, seat: null } } : p, host.t, p.x, p.y - 92, this.swing); return true; }
+    if (m.mode === 'reads' || m.mode === 'won' || this.held !== null) { this.hung(c, m.off > 0.2 || this.taking > 0 || (this.alone >= 0 && this.alone < ALONE.off + 0.2) ? { ...p, sleepy: { droop: 3, seat: null } } : p, host.t, p.x, p.y - 92, this.swing); return true; }
     if (this.bringing) return drawHeroSprite(c, { ...p, noShadow: true, sleepy: { droop: 3, seat: null } }, host.t);
     if (this.dreams?.hangs || this.off || m.has || m.off < 0.2 || !p.grounded) return false;
     return drawHeroSprite(c, { ...p, sleepy: { droop: 3, seat: null } }, host.t);
@@ -220,28 +241,47 @@ export class MonarchPiece implements StagePiece {
   /** twigs where she can hang; her, where his light reaches her */
   private wood(c: Ctx, host: PieceHost) {
     const m = this.m, p = host.player;
-    if (this.off) { if (m.perch && !m.has) this.upside(c, m.x, m.y, { open: m.mode === 'settles' ? 0.9 : m.looks ? 0.75 : 0.3 * m.stir, flap: host.t * (m.looks ? 5 : 9), reads: m.mode === 'hangs' && !m.looks ? m.gives : 0, turns: m.stir > 0 ? 0 : this.turning(host.t), f: m.ear }); return; }
+    if (this.off) { if (m.perch && !m.has) this.upside(c, m.x, m.y, { open: m.mode === 'settles' ? 0.9 : m.looks ? 0.75 : 0.3 * m.stir, flap: host.t * (m.looks ? 5 : 9), reads: m.mode === 'hangs' && !m.looks ? m.gives : 0, turns: m.stir > 0 ? 0 : this.turning(host.t), ears: m.ear, f: m.ear }); return; }
     c.strokeStyle = '#46464e'; c.lineWidth = 6;
     for (const q of this.row.perches) { c.beginPath(); c.moveTo(q.x - 16, q.y); c.lineTo(q.x - 9, q.y + 9); c.lineTo(q.x + 9, q.y + 9); c.lineTo(q.x + 16, q.y); c.stroke(); }
     if (m.mode === 'carries') { this.her(c, m.x, m.y, { open: 1, flap: host.t * 9, f: -m.side as 1 | -1 }); return; }
     if (this.brings !== null) { const u = Math.max(0, (this.brings - SEAM.down) / SEAM.up); this.her(c, this.bringing ? p.x : this.row.start, (this.bringing ? p.y : this.lands()) - 88 - 460 * u * u, { open: 1, flap: host.t * 9, f: 1 }); }
     // (she lets go of the bough, turns over, and has him)
     if (this.taking > 0) { const T = Math.min(1, this.taking), e = T * T * (3 - 2 * T), q = m.perch!, x = q.x + (p.x - q.x) * e, y = q.y + (p.y - 88 - q.y) * e; c.save(); c.translate(x, y); c.rotate(Math.PI * (1 - e)); this.her(c, 0, 0, { open: e, flap: host.t * 9, f: -this.side as 1 | -1 }); c.restore(); return; }
-    if (m.mode === 'reads' || m.mode === 'won') { this.upside(c, m.perch!.x, m.perch!.y, { open: 0, flap: 0, reads: m.mode === 'reads' ? m.gives : 0, f: this.side, shut: !!this.r3 && m.mode === 'won' && this.over > 1.4, yawn: this.r3 && m.mode === 'won' ? Math.max(0, Math.sin(Math.PI * Math.min(1, Math.max(0, (this.over - 0.4) / 1.4)))) : 0 }); return; }
+    const A = this.alone;
+    if (A >= 0) {
+      const q = m.perch!, to = -this.side, yawn = Math.max(0, Math.sin(Math.PI * Math.max(0, Math.min(1, (A - ALONE.yawns) / (ALONE.looks - ALONE.yawns))))), look = this.side;
+      if (A < ALONE.off) {
+        // (one foot misses: she swings from the other, and has it again)
+        const s = Math.max(0, Math.min(1, (A - ALONE.slips) / (ALONE.off - ALONE.slips))), sw = Math.sin(Math.PI * s) * Math.cos(s * 9) * 0.42 * to;
+        c.save(); c.translate(q.x - 7 * to, q.y); c.rotate(sw); c.translate(7 * to, 10 * Math.sin(Math.PI * s)); this.upside(c, 0, 0, { open: s > 0 ? 0.35 * Math.sin(Math.PI * s) : 0, flap: host.t * 14, yawn, f: look, shut: yawn > 0.4 }); c.restore(); return;
+      }
+      const u = (A - ALONE.off) / (ALONE.ends - ALONE.off), e = Math.min(1, u * 3); c.save(); c.translate(q.x + to * 640 * u * u, q.y + 150 * e - 330 * u * u); c.rotate(Math.PI * to * (1 - e)); /* (away from him) */ this.her(c, 0, 0, { open: e, flap: host.t * 9, f: to as 1 | -1 }); c.restore(); return;
+    }
+    if (m.mode === 'reads' || m.mode === 'won') { if (this.r3?.teases && m.mode === 'reads') this.tease(c, m.perch!.x, m.perch!.y, m.t); this.upside(c, m.perch!.x, m.perch!.y, { open: 0, flap: 0, reads: m.mode === 'reads' ? m.gives : 0, f: this.side, shut: !!this.r3 && m.mode === 'won' && this.over > 1.4, yawn: this.r3 && m.mode === 'won' ? Math.max(0, Math.sin(Math.PI * Math.min(1, Math.max(0, (this.over - 0.4) / 1.4)))) : 0 }); return; }
     if (this.r3 && m.mode !== 'stands') return; // (on the wing, and tired: awake he never sees her)
     if (m.mode === 'stands') { const u = Math.min(1, m.t * 4, (MONARCH.stands - m.t) * 4), s = -p.facing; this.her(c, p.x + s * (62 + (1 - u) * 170), p.y - 34 + Math.sin(host.t * 4) * 4, { open: 0.75, flap: host.t * 5, f: -s as 1 | -1 }); return; }
     // (eyes open he cannot see her, near as she may hang: only once he has seen her asleep)
     if ((m.mode === 'breath' || m.mode === 'hangs') && m.perch && m.seen) this.upside(c, m.perch.x, m.perch.y, { open: m.mode === 'breath' ? Math.max(m.out ? 0 : 0.6, Math.max(0, (m.t / m.breath - 0.35) / 0.65) * 0.8) : 0, flap: 0, reads: m.out ? m.gives : 0, f: p.x < m.perch.x ? -1 : 1 });
     if (m.mode === 'leaves' && m.perch) { const u = m.t / MONARCH.leaves; this.her(c, m.perch.x + m.side * u * 300, m.perch.y + 60 - u * 30, { open: 1, flap: host.t * 9, f: m.side }); }
   }
+  /** THE PRIZE HE DID NOT GET: a second page sticks out past her, on the side where he does not hide it; she reads the one, and the other goes back, slowly */
+  private tease(c: Ctx, x: number, y: number, t: number) {
+    const u = Math.max(0, Math.min(1, (t - TEASE.back) / TEASE.slow)), e = u * u * (3 - 2 * u); if (u >= 1) return;
+    const s = -this.side, wag = u > 0 ? 0 : Math.sin(t * 7) * 0.08;
+    c.save(); c.translate(x + s * (40 - 34 * e), y + 74 + 4 * e); c.rotate(s * (0.42 - 0.42 * e) + wag); c.scale(1.35, 1.35);
+    c.shadowColor = C.gold; c.shadowBlur = 0; c.fillStyle = C.gold; c.globalAlpha = 0.8 * (1 - u); c.beginPath(); c.roundRect(-22, -17, 44, 34, 6); c.fill(); c.globalAlpha = 1; this.sheet(c, 0, 0, 0); c.restore();
+  }
   /** the one thing that is alive in his sleep: she turns her page, by itself: half a second after the dark opens, and every few seconds from then on */
   private turning(t: number) { const u = (t % 3.6) / 0.6; return u >= 0 && u < 1 ? u : 0; }
+  /** thinner by one step after the sixth page */
+  private get night() { const k = Math.floor(this.row.from / 3), u = this.alone < 0 ? 0 : Math.max(0, Math.min(1, (this.alone - ALONE.off) / 0.8)); return k === 1 ? DARK[1] + (DARK[2] - DARK[1]) * u : DARK[k]; }
   /** his own small light, and the dark round it */
   private dark(c: Ctx, host: PieceHost) {
     if (this.off) return;
     const v = host.view, p = host.player, m = this.m, wide = m.has || m.mode === 'stands' || this.brings !== null ? 110 : 0, x = p.x, y = p.y - 60;
     const g = c.createRadialGradient(x, y, LIGHT.whole + wide, x, y, LIGHT.all + wide);
-    g.addColorStop(0, `rgba(${C.dark},0)`); g.addColorStop(1, `rgba(${C.dark},${(0.9 * (1 - (this.dreams?.through() ?? 0) ** 0.5)).toFixed(3)})`);
+    g.addColorStop(0, `rgba(${C.dark},0)`); g.addColorStop(1, `rgba(${C.dark},${(this.night * (1 - (this.dreams?.through() ?? 0) ** 0.5)).toFixed(3)})`);
     c.fillStyle = g; c.fillRect(v.x - 40, v.y - 40, v.w + 80, v.h + 80);
   }
   private glow(c: Ctx, host: PieceHost) {
@@ -307,21 +347,21 @@ export class MonarchPiece implements StagePiece {
     c.save(); c.translate(X, Y - 28); c.scale(0.4, 0.4); this.upside(c, 0, 0, { open: 0, flap: 0, f: 1 }); c.restore();
     c.save(); c.translate(X, Y); c.rotate(a); c.fillStyle = C.gold; c.beginPath(); c.moveTo(38, -9); c.lineTo(52, 0); c.lineTo(38, 9); c.fill(); c.restore();
   }
-  /** WHICH FLOWER? Her ears: three bows on the side she listens to, as far as she hears; one after another they fill as she stirs. Behind her there are none */
+  /** WHICH FLOWER? How far she hears, and on which side: half a round from her head, just as far as the rule has it (monarch.ts hears). Rings of sound run out from her ear and end at its edge; what lies
+   *  under it, and behind her, is plainly outside. As she stirs it fills from her outward; full, she looks up */
   private hearing(c: Ctx, x: number, y: number, t: number) {
-    const m = this.m, u = m.looks ? 3 : m.stir * 3, a = m.ear > 0 ? 0 : Math.PI;
-    for (let i = 0; i < 3; i++) {
-      const r = 105 + i * 62, full = Math.max(0, Math.min(1, u - i)), beat = 0.5 + 0.5 * Math.sin(t * 3 - i * 0.9), white = m.looks || (u > 2 && i === 2);
-      c.globalAlpha = 0.3 + 0.2 * beat; c.strokeStyle = '#ffffff'; c.lineWidth = 5; c.beginPath(); c.arc(x, y, r, a - 0.46, a + 0.46); c.stroke();
-      if (full > 0) { c.globalAlpha = 1; c.strokeStyle = C.ink; c.lineWidth = 15; c.beginPath(); c.arc(x, y, r, a - 0.46 * full, a + 0.46 * full); c.stroke(); c.strokeStyle = white ? '#ffffff' : C.gold; c.lineWidth = 9; c.beginPath(); c.arc(x, y, r, a - 0.46 * full, a + 0.46 * full); c.stroke(); }
-    }
+    const m = this.m, R = MONARCH.hears, a = m.ear > 0 ? -Math.PI / 2 : Math.PI / 2, half = (r: number) => { c.beginPath(); c.arc(x, y, r, a, a + Math.PI); }, white = m.looks || m.stir > 0.66;
+    c.fillStyle = '#ffffff'; c.globalAlpha = 0.1; half(R); c.closePath(); c.fill();
+    if (m.stir > 0) { c.globalAlpha = 0.3; c.fillStyle = white ? '#ffffff' : C.gold; half(R * (m.looks ? 1 : m.stir)); c.closePath(); c.fill(); }
+    for (let i = 0; i < 3; i++) { const u = (t * 0.45 + i / 3) % 1; c.globalAlpha = 0.5 * Math.min(1, u * 5); c.strokeStyle = '#ffffff'; c.lineWidth = 4 - 2 * u; half(50 + (R - 50) * u); c.stroke(); }
+    c.globalAlpha = 0.9; c.strokeStyle = white ? '#ffffff' : C.gold; c.lineWidth = m.stir > 0 ? 7 : 4; half(R); c.stroke();
     c.globalAlpha = 1;
   }
   /** ROUND TWO, in his dream: she hangs by a flower and reads, a ring round her for how long yet; and where she is out of the picture, at its edge, on her side, with her notes */
   private where(c: Ctx, host: PieceHost) {
     const m = this.m, v = host.view, t = host.t; if (!m.perch || m.has) return;
     const left = m.mode === 'hangs' ? Math.max(0, 1 - m.t / (MONARCH.readsOn[m.easy ? 'easy' : 'normal'] + (m.misses >= MONARCH.help.after ? 6 : 0))) : 1, x = m.x, y = m.y + 62, out = x < v.x + 20 ? -1 : x > v.x + v.w - 20 ? 1 : 0;
-    if (!out && m.mode === 'hangs') this.hearing(c, x, y + 26, t);
+    if (m.mode === 'hangs' && x > v.x - 320 && x < v.x + v.w + 320) this.hearing(c, x, m.y + MONARCH.head, t);
     if (!out) { c.strokeStyle = C.gold; c.lineWidth = 6; c.beginPath(); c.ellipse(x, y, 52, 82, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * left); c.stroke(); for (let i = 0; i < 3; i++) { const u = (t * 0.4 + i / 3) % 1; this.note(c, x + 62 + u * 26, y + 10 - u * 60, 22, 1 - u); } return; }
     const X = out < 0 ? v.x + 44 : v.x + v.w - 44, Y = Math.max(v.y + 150, Math.min(v.y + v.h * 0.6, y));
     c.fillStyle = 'rgba(38,32,58,0.85)'; c.beginPath(); c.arc(X, Y, 32, 0, 7); c.fill(); c.strokeStyle = C.gold; c.lineWidth = 6; c.beginPath(); c.arc(X, Y, 32, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * left); c.stroke();
@@ -338,7 +378,8 @@ export class MonarchPiece implements StagePiece {
     // HOW: a thumb that lifts off the glass, where his own would lie: from "Now. Shut." till she is there, at every coming till he has once let go in time, and never again
     if (this.told.now && !this.shuts && (this.m.mode === 'stands' || (this.m.mode === 'comes' && this.m.up >= 2))) this.thumb(c, v.w / 2, v.h * 0.82, host.t - (this.shows ??= host.t)); else this.shows = null;
     // (he sleeps on: a thumb opens them. Sooner the first time; and again whenever nothing has happened for 4 s)
-    if (this.dream >= 1 && this.m.off > (this.woke ? 6 : 3.2)) { const u = (host.t * 0.8) % 1; c.globalAlpha = 1 - u; c.strokeStyle = C.word; c.lineWidth = 5; c.beginPath(); c.arc(v.w / 2, v.h * 0.82, 14 + 26 * u, 0, 7); c.stroke(); c.globalAlpha = 0.8; c.fillStyle = C.word; c.beginPath(); c.arc(v.w / 2, v.h * 0.82, 12, 0, 7); c.fill(); c.globalAlpha = 1; }
+    // (round three: never while he hangs at a perch: shut is right there)
+    if (this.dream >= 1 && this.held === null && this.m.off > (this.woke ? 6 : 3.2)) { const u = (host.t * 0.8) % 1; c.globalAlpha = 1 - u; c.strokeStyle = C.word; c.lineWidth = 5; c.beginPath(); c.arc(v.w / 2, v.h * 0.82, 14 + 26 * u, 0, 7); c.stroke(); c.globalAlpha = 0.8; c.fillStyle = C.word; c.beginPath(); c.arc(v.w / 2, v.h * 0.82, 12, 0, 7); c.fill(); c.globalAlpha = 1; }
   }
   /** since when the picture of the thumb stands there (s) */
   private shows: number | null = null;
@@ -355,7 +396,7 @@ export class MonarchPiece implements StagePiece {
     const v = host.view, R = this.row, m = this.m, p = host.player, t = host.t, tall = v.h > v.w;
     // (she is drawn where she is, and as she is: hung up, or still on the wing far off, wings open, no page: not yet)
     const R3 = this.r3, hung = !R3 && m.perch && (m.mode === 'settles' || m.mode === 'hangs' || m.mode === 'breath'), end = p.x + (p.x - R.x0 > R.x1 - p.x ? -1 : 1) * 640, q = hung || R3 ? { x: m.x, y: m.y } : { x: Math.max(R.x0 + 80, Math.min(R.x1 - 80, end)) + Math.sin(t * 0.8) * 60, y: R.boughs[0].y - 40 + Math.cos(t * 1.1) * 14 };
-    const across = R3 ? R.x1 - R.x0 + 60 : Math.min(R.x1 - R.x0 + 60, Math.max(tall ? 1150 : 1900, Math.abs(q.x - p.x) + 420)), k = v.w / across, ky = tall ? k * (R3 ? 2.9 : 1.75) : k * 1.15, mid = Math.max(R.x0 - 30 + across / 2, Math.min(R.x1 + 30 - across / 2, (p.x + q.x) / 2)), top = Math.min(...R.boughs.map((o) => o.y)), X = (x: number) => v.w / 2 + (x - mid) * k, Y = (y: number) => v.h * (tall ? 0.46 : 0.5) + (y - (R.floor + top) / 2) * ky, big = Math.min(1, (tall ? 2 : 1.7) * k);
+    const across = R3 ? R.x1 - R.x0 + 60 : Math.min(R.x1 - R.x0 + 60, Math.max(tall ? 1150 : 1900, Math.abs(q.x - p.x) + 420)), k = v.w / across, ky = tall ? (R3 ? (0.62 * v.h) / (R.floor - R.boughs.reduce((o, q) => Math.min(o, q.y), R.floor) + 90) : k * 1.75) : k * 1.15, mid = Math.max(R.x0 - 30 + across / 2, Math.min(R.x1 + 30 - across / 2, (p.x + q.x) / 2)), top = Math.min(...R.boughs.map((o) => o.y)), X = (x: number) => v.w / 2 + (x - mid) * k, Y = (y: number) => v.h * (tall ? (R3 ? 0.53 : 0.46) : 0.5) + (y - (R.floor + top) / 2) * ky, big = Math.min(1, (tall ? 2 : 1.7) * k);
     c.globalAlpha = a; c.fillStyle = '#05060c'; c.fillRect(0, 0, v.w, v.h);
     const point = (x: number, y: number, r: number, al: number, f: string) => { c.globalAlpha = a * al; c.fillStyle = f; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
     const line = (x0: number, x1: number, y: number, r: number) => { const n = Math.max(2, Math.round((x1 - x0) / 36)); for (let i = 0; i <= n; i++) if (X(x0 + ((x1 - x0) * i) / n) > -4 && X(x0 + ((x1 - x0) * i) / n) < v.w + 4) point(X(x0 + ((x1 - x0) * i) / n), Y(y), r, 0.55 + 0.25 * Math.sin(t * 1.5 + i + y), C.light); };
@@ -386,7 +427,7 @@ export class MonarchPiece implements StagePiece {
   private el(c: Ctx, x: number, y: number, r: number, s: number, f: string, o?: string) { c.fillStyle = f; c.beginPath(); c.ellipse(x, y, r, s, 0, 0, 7); c.fill(); if (o) { c.strokeStyle = o; c.lineWidth = 2; c.stroke(); } }
   private poly(c: Ctx, ps: ReadonlyArray<readonly [number, number]>, f: string, o?: string) { c.fillStyle = f; c.beginPath(); ps.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); c.fill(); if (o) { c.strokeStyle = o; c.lineWidth = 2; c.stroke(); } }
   /** hanging from (x, y), head down */
-  private upside(c: Ctx, x: number, y: number, o: Look) { c.save(); c.translate(x, y); c.rotate(Math.PI); c.translate(-x, -y); this.her(c, x, y, { ...o, f: -o.f as 1 | -1 }); c.restore(); }
+  private upside(c: Ctx, x: number, y: number, o: Look) { c.save(); c.translate(x, y); c.rotate(Math.PI); c.translate(-x, -y); this.her(c, x, y, { ...o, ears: -(o.ears ?? 0), f: -o.f as 1 | -1 }); c.restore(); }
   /** upright, her feet at (x, y); `open`: her wings */
   private her(c: Ctx, x: number, y: number, o: Look) {
     const s = o.open, Y = (h: number) => y - h;
@@ -396,7 +437,7 @@ export class MonarchPiece implements StagePiece {
     }
     this.el(c, x, Y(50), 22, 36, C.fur, C.ink);
     c.strokeStyle = '#3a3a4c'; c.lineWidth = 5; for (const k of [-7, 7]) { c.beginPath(); c.moveTo(x + k, Y(16)); c.lineTo(x + k, Y(1)); c.stroke(); }
-    for (const k of [-1, 1]) this.poly(c, [[x + k * 6, Y(108)], [x + k * 20, Y(134)], [x + k * 22, Y(100)]], C.fur, C.ink);
+    for (const k of [-1, 1]) this.poly(c, [[x + k * 6, Y(108)], [x + k * 20 + (o.ears ?? 0) * 20, Y(134 - 6 * Math.abs(o.ears ?? 0))], [x + k * 22, Y(100)]], C.fur, C.ink);
     this.el(c, x, Y(97), 22, 19, C.head, C.ink); this.el(c, x, Y(91), 11, 8, C.snout);
     if (o.yawn) this.el(c, x, Y(88), 6, 1 + 8 * o.yawn, C.ink);
     for (const k of [-8, 8]) {

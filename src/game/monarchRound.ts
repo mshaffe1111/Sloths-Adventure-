@@ -9,10 +9,16 @@
 import { Monarch, MONARCH, type Dreams, type Him, type MonarchEvent, type MonarchRow } from './monarch.ts';
 
 export const ROUND = {
-  /** from one perch to the next, and how long she hangs there (s): never 5 s for whoever goes to the next one */
-  flies: { normal: 3.4, easy: 3.7 }, rests: { normal: 0.9, easy: 1.1 },
-  /** the four beats, so long before she is there (s): as even, and as long before her hands, as in round one */
-  beats: [3.1, 2.3, 1.5], dare: 0.7,
+  /** from one perch to the next, and how long she hangs there (s): once round is 10 s, no more, for whoever stays where he missed her (W8-PITCH-1: 21 s was a wait) */
+  flies: { normal: 2.9, easy: 2.9 }, rests: { normal: 0.4, easy: 0.4 },
+  /** the four beats, so long before she is there (s): even, as in round one */
+  beats: [2.8, 2.1, 1.4], dare: 0.7,
+  /** he has a bough only since so long as she lands: he came too late, she takes nobody who is just coming (s) */
+  late: 1,
+  /** a second flick so soon after he took hold does not let go (s) */
+  keeps: 0.5,
+  /** she lands without him: so near he was going for her (px), or she lands so many times running and he hangs nowhere: "Be there first."; and again, if that goes on, every so many */
+  miss: 380, misses: 3, again: 7,
   /** the first of all sets out after (s) */
   begins: 1.6,
   /** let go of a perch, he does not take hold again for (s) */
@@ -31,6 +37,12 @@ export class MonarchRound extends Monarch {
   /** times round since the last page */
   rounds = 0;
   private free = 0;
+  /** he has hung here for so long (s) */
+  held = 0;
+  /** Dot has to say it, once: he goes to where she is */
+  tells = false; private lands = 0; private told = false;
+  /** times she has read by him; and this time a second page sticks out of her book, which she will put back: he shut them early */
+  visits = 0; teases = false;
   private lifted = Infinity;
   constructor(row: MonarchRow, easy: boolean) { super(row, easy); const q = this.stop(this.stops.length - 1); this.x = q.x; this.y = q.y; }
   get stops(): readonly number[] { return this.row.round![this.easy ? 'easy' : 'normal']; }
@@ -51,12 +63,13 @@ export class MonarchRound extends Monarch {
   }
   /** a flick: he lets go of the bough */
   drops() { this.hold = null; this.free = ROUND.free; }
-  /** the stop he has hopped up to; not the one she hangs at: there is no room */
+  /** the stop he has hopped up to: beside her too, if she hangs there: he takes hold, and does not fall past her */
   catches(him: Him): number | null {
     const B = MONARCH.beside; if (him.grounded || this.free > 0 || this.has) return null;
-    for (let i = 0; i < this.stops.length; i++) { const q = this.stop(i), under = him.y - q.y; if (Math.abs(him.x - q.x) < B.across && under > B.under[0] && under < B.under[1] && !(this.mode === 'hangs' && this.k === i)) return i; }
+    for (let i = 0; i < this.stops.length; i++) { const q = this.stop(i), under = him.y - q.y; if (Math.abs(him.x - q.x) < B.across && under > B.under[0] && under < B.under[1]) return i; }
     return null;
   }
+  private missed() { if (!this.told) this.told = this.tells = true; }
   private sails() { this.k = (this.k + 1) % this.stops.length; if (!this.k) this.rounds++; this.fly(); }
   private fly() { this.from = { x: this.x, y: this.y }; this.up = 0; this.count.comes++; this.go('comes'); }
 
@@ -66,7 +79,7 @@ export class MonarchRound extends Monarch {
     this.off = this.has || thumb ? 0 : this.off + dt;
     if (was < MONARCH.half && this.half) out.push('half');
     if (was < MONARCH.asleep && this.asleep) out.push('asleep');
-    if (this.hold === null) this.hold = this.catches(him);
+    if (this.hold === null) { this.hold = this.catches(him); this.held = 0; if (this.hold !== null) { this.lands = 0; if (this.mode === 'hangs' && this.k === this.hold) this.missed(); } } else this.held += dt;
     if (!was && this.off > 0) this.lifted = this.tohim ? this.eta : Infinity;
     if (this.asleep) this.known = this.mode === 'comes' ? this.k : (this.k + 1) % this.stops.length;
     switch (this.mode) {
@@ -77,10 +90,11 @@ export class MonarchRound extends Monarch {
         if (this.tohim) { const n = ROUND.beats.filter((b) => this.eta <= b).length; if (n > this.up) { this.up = n; out.push('feather'); } }
         if (u < 1) break;
         this.x = q.x; this.y = q.y; this.perch = q;
-        if (this.hold !== this.k) { this.go('hangs'); out.push('hangs'); break; }
-        if (this.half) { this.gives = this.lifted <= ROUND.dare ? Math.min(2, this.rest) : 1; if (this.gives > 1) this.count.dared++; this.misses = 0; this.rounds = 0; this.go('reads'); out.push('beside'); break; }
+        if (this.hold !== this.k) { if (this.hold === null && ++this.lands % ROUND.again === ROUND.misses) this.tells = this.told = true; else if (this.near(him) < ROUND.miss) this.missed(); this.go('hangs'); out.push('hangs'); break; }
+        if (this.half) { this.gives = this.lifted <= ROUND.dare ? Math.min(2, this.rest) : 1; if (this.gives > 1) this.count.dared++; this.misses = 0; this.rounds = 0; this.teases = this.gives === 1 && this.rest > 1 && (++this.visits > 1 || this.easy); this.go('reads'); out.push('beside'); break; }
         // (his thumb is off, his eyes not yet half shut: she hovers there, and may not take him)
         if (this.off > 0) { this.t = this.flies; break; }
+        if (this.held < ROUND.late) { this.missed(); this.go('hangs'); out.push('hangs'); break; }
         if (!this.spared) { this.spared = true; this.hold = null; this.free = 2; this.go('stands'); out.push('stands'); break; }
         this.count.taken++; this.misses++; this.hold = null; this.from = { x: him.x, y: him.y }; this.go('carries'); out.push('taken');
         if (this.misses === MONARCH.help.after) out.push('help');
@@ -91,7 +105,7 @@ export class MonarchRound extends Monarch {
       case 'reads':
         if (this.t < MONARCH.reads) break;
         this.pages++; out.push('page');
-        if (this.pages >= this.need) { this.go('won'); out.push('won'); } else if (--this.gives > 0) { this.go('reads'); out.push('beside'); } else { this.drops(); out.push('leaves'); this.sails(); }
+        if (this.pages >= this.need) { this.go('won'); out.push('won'); } else if (--this.gives > 0) { this.teases = false; this.go('reads'); out.push('beside'); } else { this.drops(); out.push('leaves'); this.sails(); }
         break;
       case 'carries': if (this.t >= MONARCH.carries) { out.push('down'); this.sails(); } break;
     }

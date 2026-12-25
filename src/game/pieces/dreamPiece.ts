@@ -45,6 +45,8 @@ export class DreamPiece implements StagePiece {
   private wash = 0;
   private from: { x: number; y: number } = { x: 0, y: 0 };
 
+  /** (8-10, DIRECT-65) whoever owns this piece may say which flower takes him, now; unset, each does */
+  may: ((i: number) => boolean) | null = null;
   constructor(readonly row: DreamLaid, host: PieceHost, private readonly out: readonly [number, number], /** the level's door is there only while he is awake */ private readonly doorIs: (there: boolean) => void) {
     this.fresh = new FreshThumb(host);
     if (row.hill) asleep();
@@ -153,7 +155,7 @@ export class DreamPiece implements StagePiece {
     } else {
       if (p.grounded) { this.free = 0; if (host.standingOnId >= 0 && host.standingOnId !== this.row.tapirId) this.spent = -1; }
       // (no flower grows in the beetle's dream: his own eyelid is the way out)
-      const i = this.world === 'hill' || this.free > 0 || p.vy < -430 ? -1 : b.findIndex((q, k) => k !== this.spent && (q.beetle ? !this.woke : !p.grounded) && Math.abs(q.x - p.x) < DREAM.near && p.y - (q.y + DREAM.arm) > -DREAM.above && p.y - (q.y + DREAM.arm) < DREAM.below);
+      const i = this.world === 'hill' || this.free > 0 || p.vy < -430 ? -1 : b.findIndex((q, k) => k !== this.spent && (!this.may || this.may(k)) && (q.beetle ? !this.woke : !p.grounded) && Math.abs(q.x - p.x) < DREAM.near && p.y - (q.y + DREAM.arm) > -DREAM.above && p.y - (q.y + DREAM.arm) < DREAM.below);
       if (i >= 0) { this.hang(host, i); sound.playVineGrab(); }
       else if (p.y > this.row.mist) {
         // (the mist sets him back on the last bough he stood on in this world. Has he stood on none since the door, he woke, or slept, over nothing: he hangs on that flower again as he came to it)

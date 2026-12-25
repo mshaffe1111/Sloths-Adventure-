@@ -59,22 +59,22 @@ export function monarchTwoLayout(_s: Setting): DirectLayout {
   return { width: W2, height: Y + 920, spawn: { x: TWO_ROW.start, floor: Y }, exit: { x: W2 - 30, floor: 100 }, gray: 'night', ownLight: true, beats: [{ name: 'the way over is only there for a sleeper', x0: 0, x1: W2, floors: [], dreams: TWO, monarch: TWO_ROW }] };
 }
 
-/** ROUND THREE (monarchRound.ts): her round, five perches. A long bough on the left with another over it, a stair up to it from the middle, and a short bough on the right. In her order: right; left, up; left,
- *  up, at the end; under that; and under the first */
+/** ROUND THREE (monarchRound.ts): her round, three perches, in her order: right, from the floor; up in the middle, from the top of the stair; left, under the lower bough, from the floor: down to it through the hole at the
+ *  wood's left end. From each the one after the next is easily reached in time, and the next one hardly */
 export const MONARCH_THREE = '8-72';
-const W3 = 2160, boughs3: MonarchRow['boughs'] = [
-  { x0: 60, x1: 900, y: A, thick: THICK, row: 0 }, { x0: 1640, x1: 2100, y: A, thick: THICK, row: 0 }, { x0: 60, x1: 1100, y: B, thick: THICK, row: 1 },
-  ...([[906, 1106, 177], [1098, 1302, 118], [1294, 1494, 59]] as const).map(([x0, x1, up]) => ({ x0, x1, y: F - up, thick: 18, row: 2 })),
+const W3 = 1700, boughs3: MonarchRow['boughs'] = [
+  { x0: 260, x1: 620, y: A, thick: THICK, row: 0 }, { x0: 1280, x1: 1640, y: A, thick: THICK, row: 0 }, { x0: 260, x1: 900, y: B, thick: THICK, row: 1 },
+  ...([[626, 826, 177], [818, 1018, 118], [1010, 1210, 59]] as const).map(([x0, x1, up]) => ({ x0, x1, y: F - up, thick: 18, row: 2 })),
 ];
 export const ROUND_ROW: MonarchRow = {
-  from: 6, x0: 60, x1: 2100, floor: F, start: 1540, boughs: boughs3,
-  perches: [{ x: 1880, y: A + THICK, row: 0 }, { x: 720, y: B + THICK, row: 1 }, { x: 250, y: B + THICK, row: 1 }, { x: 250, y: A + THICK, row: 0 }, { x: 700, y: A + THICK, row: 0 }],
-  round: { normal: [0, 1, 2, 3, 4], easy: [0, 1, 3, 4] },
+  from: 6, x0: 60, x1: 1640, floor: F, start: 1240, boughs: boughs3,
+  perches: [{ x: 1440, y: A + THICK, row: 0 }, { x: 710, y: B + THICK, row: 1 }, { x: 400, y: A + THICK, row: 0 }],
+  round: { normal: [0, 1, 2], easy: [0, 1, 2] },
 };
 export function monarchThreeLayout(_s: Setting): DirectLayout {
   const block = (x0: number, x1: number, y: number, thin?: number): Floor => ({ x0, x1, y, style: 'moss_stone', ...(thin ? { thin } : {}) });
   return {
     width: W3, height: F + 420, spawn: { x: ROUND_ROW.start, floor: F }, exit: { x: W3 - 20, floor: 100 }, gray: 'night', ownLight: true,
-    beats: [{ name: 'be there first', x0: 0, x1: W3, floors: [block(0, W3, F), block(0, 60, 100, F - 100), block(2100, W3, 100, F - 100), ...boughs3.map((q) => block(q.x0, q.x1, q.y, q.thick))], monarch: ROUND_ROW }],
+    beats: [{ name: 'be there first', x0: 0, x1: W3, floors: [block(0, W3, F), block(0, 60, 100, F - 100), block(1640, W3, 100, F - 100), ...boughs3.map((q) => block(q.x0, q.x1, q.y, q.thick))], monarch: ROUND_ROW }],
   };
 }

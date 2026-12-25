@@ -37,8 +37,8 @@ export const MONARCH = {
   settles: 0.4, leaves: 0.8, gone: 0.35, stands: 1.8, reads: 3, carries: 1.5,
   /** round two: she reads so long by one flower, then she moves on to the next (s); never by a flower nearer to him than this (px); eyes open somewhere else, and she is off so soon (s) */
   readsOn: { normal: 18, easy: 24 }, other: 250, off: 0.7,
-  /** she hears him so near across, and no further down than this under her floor (px); so long, and she looks up; quiet again, it is gone in `calms`; she looks round so long before she goes on (s); woken then, he has her so near (px) */
-  hears: 300, deep: 200, stirs: { normal: 2.8, easy: 4.4 }, calms: 1.6, looks: 2, woken: 740,
+  /** she hears him so far from her head, on the side of her ears: half a round, and it is drawn just so (px); so long, and she looks up; quiet again, it is gone in `calms`; she looks round so long before she goes on (s); woken then, he has her so near (px) */
+  hears: 300, head: 122, stirs: { normal: 2.8, easy: 4.4 }, calms: 1.6, looks: 2, woken: 740,
   /** the third page: she stays away so much longer while he is not up there yet (s) */
   climbs: 2.4,
   /** she hums far off at the start till he has had time to look round (s) */
@@ -54,7 +54,7 @@ export const PAGES: readonly string[] = ['She held the light for him. He thought
   'He put the jar down. The lights went up to bed.', 'He jumped on the moon. It was a moth. He apologised.', 'He landed. I did not hear it. I am a bat.',
   'Seven walked over him, and then the bird.', 'He tucked them all in. One of them twice.', 'The bird slept, and he did not. I had nothing to write.'];
 /** Dot (w8-boss.md: her whisper, ruled; "Now. Shut.", the lead after DIRECT-64's cold play; the tip, ruled) */
-export const DOT_SAYS = { whisper: "I'm up. I'm up. Shut your eyes. I've got this one.", now: 'Now. Shut.', tip: 'She only stops when your eyes are shut.' } as const;
+export const DOT_SAYS = { whisper: "I'm up. I'm up. Shut your eyes. I've got this one.", now: 'Now. Shut.', tip: 'She only stops when your eyes are shut.', /** round three, the first time he goes to where she is (the lead, 12-24) */ first: 'Be there first.' } as const;
 
 /** a place under a bough where she can hang: its middle, the bough's underside, which row (0 the lower) */
 export interface Perch { x: number; y: number; row: number }
@@ -220,7 +220,7 @@ export class Monarch {
       this.up = MONARCH.feathers.filter((f) => this.near(him) < f).length; this.go('comes'); out.push('comes'); return true;
     }
     if (!dream?.on) return false;
-    const dx = him.x - this.perch!.x, near = Math.abs(dx) <= MONARCH.hears && him.y < this.row.floor + MONARCH.deep && (this.stir > 0 || (dx < 0 ? -1 : 1) === this.ear), was = this.stir;
+    const dx = him.x - this.perch!.x, near = Math.hypot(dx, him.y - 45 - this.perch!.y - MONARCH.head) <= MONARCH.hears && (this.stir > 0 || (dx < 0 ? -1 : 1) === this.ear), was = this.stir;
     this.stir = Math.max(0, Math.min(1, this.stir + (near ? dt / (MONARCH.stirs[this.easy ? 'easy' : 'normal'] + (this.misses >= MONARCH.help.after ? 1 : 0)) : -dt / MONARCH.calms)));
     if (this.stir > 0) { this.ear = dx < 0 ? -1 : 1; if (!was) out.push('stirs'); }
     if (this.stir >= 1) { this.looks = true; this.t = 0; this.gives = 1; out.push('looks'); }
