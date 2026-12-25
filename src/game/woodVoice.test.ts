@@ -61,6 +61,11 @@ for (const s of ['normal', 'easy'] as const) {
       assert.equal(q.r.p.y, W1.up, `second flick ${second} frames on, from ${short} px before the edge: ${q.r.p.x}`); assert.equal(q.did('word'), n + 1);
     }
   }));
+  test(`${s}: he misses the far branch and comes down between: from there he gets up on it by the low bough beyond, she calls, and all three come through`, () => onWood(s, WOOD_ALL_TOY, (q) => {
+    const step = W1.far[1] + 97; q.W.speak(-9000, 0, true); q.wait(0.5); q.W.kids.forEach((k, i) => Object.assign(k, { x: 2020 - 28 * i, to: 2020, mode: 'sits', leaf: 2, asleep: false })); q.r.stand(2330, F); q.wait(0.5); assert.equal(q.did('word'), 0);
+    q.to(step); q.wait(0.3); q.hop(1); assert.equal(q.r.p.y, STEP, 'up on the low bough'); q.f({ left: true, jump: true, press: true }); for (let i = 0; i < 8; i++) q.f({ left: true, jump: true }); q.until(() => q.r.p.grounded, { left: true }, 2); assert.equal(q.r.p.y, W1.up, `and on the far one: ${q.r.p.x}`);
+    assert.ok(q.until(() => q.did('word') === 1, {}, 1)); q.r.stand(2980, STEP); q.wait(4.5); assert.ok(q.W.kids.every((k) => k.x > W1.far[0]) && q.W.caught === 0, q.W.kids.map((k) => k.mode + Math.round(k.x)).join(' '));
+  }));
   test(`${s}: he stands too long where she has spoken and a moth pushes him off the high branch: she sleeps through that fall, and nobody is taken for it; the next loud one counts again`, () => onWood(s, ONE, (q) => {
     q.W.speak(-9000, 0, true); q.wait(0.5); Object.assign(q.W.kids[0], { x: 2020, to: 2020, leaf: 2 }); q.r.stand(W1.far[1] - 40, W1.up); q.wait(0.3); const n = q.did('word'); q.hop(2); assert.equal(q.did('word'), n + 1); assert.ok(q.until(() => q.did('shoved') > 0, {}, 3)); q.until(() => q.r.p.grounded && q.r.p.y > W1.up); q.wait(3); assert.equal(q.did('word'), n + 1, 'she slept through it'); assert.equal(q.W.caught, 0);
     q.until(() => q.W.moths.every((m) => m.at === 'home')); q.r.stand(W1.far[1] - 40, W1.up); q.wait(0.3); q.hop(2); assert.equal(q.did('word'), n + 2);
