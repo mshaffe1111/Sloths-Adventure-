@@ -2,6 +2,12 @@
 **No person has played it.** W8-PITCH-2 played the gray level (5c6d893e3, YES) and the paint up to the mountain (a4fd3bd15: hops YES, paint not yet, for dark patches in the rock; they are gone).
 Toy: `python3 tools/testlink/build.py --toy w82`. The paint: `reference/art/w8-blooms/NOTE.md`. $0.
 
+## The level check walks both worlds (4:29 PM ET, 12-25)
+
+- The full tests on a8ba60895 went red in four places (stopped at 3,277 passed): a wrong font in a gray label, and three where the general level check took 8-2 for one world and found no way to the door. No exception was made: **the check learned it** (`dreamCheck.ts`, as `waysCheck.ts` for 7-8's tower).
+- New, and true of the whole level on both settings: **from every floor he can stand on, awake or asleep, there is a way to the door**, wherever the tapir lies. Proven red by planting: a pit in each world, twelve flowers taken away, the tapir, his eyelid, the boughs of the tree, a petal in the wrong world and one in the rock.
+- What it does not judge: time, and that the tapir turns over. Those stay with the hands that play it.
+
 ## Looked at on the screen: who is lost, and the stars (3:41 PM ET, 12-25)
 
 - `who-is-lost.jpg`: Dot's three lines, both ways up. **They had never been said:** on Tips, the setting a child has, the game lets only a key that begins `struggle:lost` through, and mine did not. The test asks the setting now.

@@ -6,7 +6,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import type { Collectible, Platform } from '../types.ts';
 import { sound } from '../audio.ts';
 import { FreshThumb, setBackX } from '../freshThumb.ts';
-import { breathe, count, DREAM, HILL, letGo, petals, TAPIR, under, type Bloom, type Bough, type DreamLaid, type World } from '../dream.ts';
+import { bedAt, breathe, count, DREAM, HILL, letGo, lyingAt, petals, TAPIR, under, type Bloom, type Bough, type DreamLaid, type World } from '../dream.ts';
 
 import { FONT_DISPLAY, FONT_UI } from '../fonts.ts';
 import type { DotLight } from '../dotLight.ts';
@@ -265,21 +265,11 @@ export class DreamPiece implements StagePiece {
     sound.playLand(0.5);
     this.log.push({ t: host.t, what: to === 'awake' ? 'awake' : to === 'hill' ? 'the beetle dreams' : 'asleep', at: i });
   }
-  /** which way it lies at (x, y) with its nose on the bough and not in the rock (1, -1; as it swam in, if both will do); 0: there is no room */
-  private lying(x: number, y: number): 1 | -1 | 0 {
-    const all = [...this.row.awake, ...this.row.both], S = 8, holds = (u: number) => all.some((o) => Math.abs(o[1] - y) < 3 && u >= o[0] - S && u <= o[0] + o[2] + S);
-    const free = (d: number) => holds(x + d * TAPIR.nose) && holds(x - d * TAPIR.rump) && holds(x + (d * TAPIR.nose) / 2) && !all.some((o) => o[3] !== undefined && o[1] < y - 10 && o[1] + o[3] > y - TAPIR.h + 30 && (d > 0 ? o[0] > x && o[0] < x + TAPIR.nose - 6 : o[0] + o[2] < x && o[0] + o[2] > x - TAPIR.nose + 6));
-    const f = this.tapir!.face; return free(f) ? f : free(-f) ? ((-f) as 1 | -1) : 0;
-  }
+  private lying(x: number, y: number): 1 | -1 | 0 { return lyingAt([...this.row.awake, ...this.row.both], x, y, this.tapir!.face); }
   /** where it will lie if he wakes at this flower */
   private spot(i: number): [number, number] {
-    const t = this.tapir!, q = this.row.blooms[i], r = this.row, near = this.met && this.eats === null && Math.abs(t.x - q.x) < 1000 && Math.abs(t.y - q.y) < 1000, x = near ? q.x : this.at?.x ?? t.x, y = under([...r.awake, ...r.both], x, near ? q.y + 60 : t.y - 60);
-    const all = [...r.awake, ...r.both];
-    // (his nose, too, needs a place to lie: on a bough too short for all of him he does not lie down)
-    if (y !== null) for (let d = 0; d <= 64; d += 4) for (const u of d ? [x - d, x + d] : [x]) if (this.lying(u, y)) return [u, y];
-    // (nothing under it there that holds him: on the nearest bough there is that does, never back where the level began, or he had lost it for good)
-    const L = TAPIR.rump + TAPIR.nose, fits = all.filter((o) => o[2] >= L - 24), c = (o: Bough) => Math.max(o[0] - x, x - o[0] - o[2], 0) + 0.5 * Math.abs(o[1] - t.y), o = fits.reduce((a, b) => (c(b) < c(a) ? b : a));
-    const at = Math.max(o[0] + TAPIR.rump, Math.min(o[0] + o[2] - TAPIR.rump, x)); for (let d = 0; d <= 64; d += 4) for (const u of [at - d, at + d]) if (this.lying(u, o[1])) return [u, o[1]]; return [at, o[1]];
+    const t = this.tapir!, q = this.row.blooms[i], near = this.met && this.eats === null && Math.abs(t.x - q.x) < 1000 && Math.abs(t.y - q.y) < 1000;
+    return bedAt([...this.row.awake, ...this.row.both], near ? q.x : this.at?.x ?? t.x, near ? q.y + 60 : t.y - 60, t.y, t.face);
   }
   /** where it lies there is no room for him: whoever would be in it is on its back (woken by a low flower; it has turned over on to him; set back on the ground under it) */
   private upOn(host: PieceHost, more = 0) { const t = this.tapir, p = host.player; if (this.world === 'awake' && t && !this.hangs && this.over === 0 && Math.abs(p.x - t.x) < TAPIR.w / 2 + more && p.y > t.y - TAPIR.h + 6 && p.y < t.y + 10) Object.assign(p, { y: t.y - TAPIR.h - this.up() - 2, vy: Math.max(0, p.vy) }); }
@@ -637,7 +627,7 @@ export class DreamPiece implements StagePiece {
     c.fillStyle = '#c94f3d'; c.beginPath(); c.ellipse(x, y, 13, 19, 0.2, 0, 7); c.fill();
     c.fillStyle = '#2b2228'; c.beginPath(); c.arc(x - 3, y - 19, 8, 0, 7); c.fill(); c.fillRect(x - 1, y - 17, 2, 34);
     if (woke) { c.fillStyle = '#ffffff'; c.beginPath(); c.arc(x - 5, y - 20, 3.4, 0, 7); c.arc(x + 1, y - 21, 3.4, 0, 7); c.fill(); }
-    else { const u = (host.t * 0.5) % 1; c.fillStyle = `rgba(230, 230, 240, ${(0.8 * (1 - u)).toFixed(2)})`; c.font = '700 15px sans-serif'; c.fillText('z', x + 14 + u * 14, y - 24 - u * 34); }
+    else { const u = (host.t * 0.5) % 1; c.fillStyle = `rgba(230, 230, 240, ${(0.8 * (1 - u)).toFixed(2)})`; c.font = `700 15px ${FONT_UI}`; c.fillText('z', x + 14 + u * 14, y - 24 - u * 34); }
   }
   /** beside the door, in the dark, once it has made room: two huge orange eyes (8-3's) */
   private eyes(c: Ctx) {

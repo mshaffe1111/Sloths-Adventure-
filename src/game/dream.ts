@@ -95,3 +95,19 @@ export function under(list: readonly Bough[], x: number, y: number): number | nu
   for (const [a, t, w] of list) if (x >= a - 4 && x <= a + w + 4 && t >= y - 4 && (best === null || t < best)) best = t;
   return best;
 }
+
+/** which way the tapir lies at (x, y) with its nose on the bough and not in the rock (1, -1; `face`, as it swam in, if both will do); 0: there is no room. `all`: the boughs he stands on awake, and what is there in both worlds */
+export function lyingAt(all: readonly Bough[], x: number, y: number, face: 1 | -1): 1 | -1 | 0 {
+  const S = 8, holds = (u: number) => all.some((o) => Math.abs(o[1] - y) < 3 && u >= o[0] - S && u <= o[0] + o[2] + S);
+  const free = (d: number) => holds(x + d * TAPIR.nose) && holds(x - d * TAPIR.rump) && holds(x + (d * TAPIR.nose) / 2) && !all.some((o) => o[3] !== undefined && o[1] < y - 10 && o[1] + o[3] > y - TAPIR.h + 30 && (d > 0 ? o[0] > x && o[0] < x + TAPIR.nose - 6 : o[0] + o[2] < x && o[0] + o[2] > x - TAPIR.nose + 6));
+  return free(face) ? face : free(-face) ? ((-face) as 1 | -1) : 0;
+}
+/** where it lies down who wakes over x: on the first bough under (x, from) that holds all of it, or the nearest there is that does (`now`: how high it is) */
+export function bedAt(all: readonly Bough[], x: number, from: number, now: number, face: 1 | -1): [number, number] {
+  const y = under(all, x, from), lying = (u: number, v: number) => lyingAt(all, u, v, face);
+  // (his nose, too, needs a place to lie: on a bough too short for all of him he does not lie down)
+  if (y !== null) for (let d = 0; d <= 64; d += 4) for (const u of d ? [x - d, x + d] : [x]) if (lying(u, y)) return [u, y];
+  // (nothing under it there that holds him: on the nearest bough there is that does, never back where the level began, or he had lost it for good)
+  const L = TAPIR.rump + TAPIR.nose, fits = all.filter((o) => o[2] >= L - 24), c = (o: Bough) => Math.max(o[0] - x, x - o[0] - o[2], 0) + 0.5 * Math.abs(o[1] - now), o = fits.reduce((a, b) => (c(b) < c(a) ? b : a));
+  const at = Math.max(o[0] + TAPIR.rump, Math.min(o[0] + o[2] - TAPIR.rump, x)); for (let d = 0; d <= 64; d += 4) for (const u of [at - d, at + d]) if (lying(u, o[1])) return [u, o[1]]; return [at, o[1]];
+}
