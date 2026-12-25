@@ -1,0 +1,17 @@
+bend.py on the real page, upright, by READ-1's th.mjs: 7032 = World 7's 281897ead, 7031 = b9fda3391 (the first hash with the cure)
+7032 upright thumb lands at 110 | runs right, flicks 60 up in 64 ms, bends home by .. and stays; px on in 0.7 s: 0: +194; 20: +193; 36: +194; 50: +193; 65: +194; 80: +193;
+7032 upright thumb lands at 110 | runs right, flicks 60 up in 96 ms, bends home by .. and stays; px on in 0.7 s: 0: +194; 20: +184; 36: +194; 50: +184; 65: +194; 80: +184;
+7032 upright thumb lands at 110 | runs right, flicks 60 up in 144 ms, bends home by .. and stays; px on in 0.7 s: 0: +193; 20: +185; 36: +170 STOPPED; 50: +193; 65: +185; 80: +193;
+7032 upright thumb lands at 110 | runs right, flicks 60 up in 208 ms, bends home by .. and stays; px on in 0.7 s: 0: +194; 20: +194; 36: +149 STOPPED; 50: +151 STOPPED; 65: +151 STOPPED; 80: +151 STOPPED;
+7032 upright thumb lands at 240 | runs right, flicks 60 up in 64 ms, bends home by .. and stays; px on in 0.7 s: 0: +193; 20: +184; 36: +193; 50: +184; 65: +193; 80: +184;
+7032 upright thumb lands at 240 | runs right, flicks 60 up in 96 ms, bends home by .. and stays; px on in 0.7 s: 0: +184; 20: +184; 36: +184; 50: +194; 65: +194; 80: +194;
+7032 upright thumb lands at 240 | runs right, flicks 60 up in 144 ms, bends home by .. and stays; px on in 0.7 s: 0: +194; 20: +194; 36: +170 STOPPED; 50: +194; 65: +185; 80: +185;
+7032 upright thumb lands at 240 | runs right, flicks 60 up in 208 ms, bends home by .. and stays; px on in 0.7 s: 0: +193; 20: +193; 36: +149 STOPPED; 50: +149 STOPPED; 65: +149 STOPPED; 80: +151 STOPPED;
+7031 upright thumb lands at 110 | runs right, flicks 60 up in 64 ms, bends home by .. and stays; px on in 0.7 s: 0: +193; 20: +193; 36: +193; 50: +193; 65: +184; 80: +193;
+7031 upright thumb lands at 110 | runs right, flicks 60 up in 96 ms, bends home by .. and stays; px on in 0.7 s: 0: +184; 20: +194; 36: +203; 50: +194; 65: +203; 80: +194;
+7031 upright thumb lands at 110 | runs right, flicks 60 up in 144 ms, bends home by .. and stays; px on in 0.7 s: 0: +194; 20: +193; 36: +194; 50: +185; 65: +194; 80: +194;
+7031 upright thumb lands at 110 | runs right, flicks 60 up in 208 ms, bends home by .. and stays; px on in 0.7 s: 0: +184; 20: +193; 36: +193; 50: +184; 65: +193; 80: +160 STOPPED;
+7031 upright thumb lands at 240 | runs right, flicks 60 up in 64 ms, bends home by .. and stays; px on in 0.7 s: 0: +203; 20: +193; 36: +194; 50: +193; 65: +194; 80: +193;
+7031 upright thumb lands at 240 | runs right, flicks 60 up in 96 ms, bends home by .. and stays; px on in 0.7 s: 0: +194; 20: +194; 36: +193; 50: +194; 65: +193; 80: +194;
+7031 upright thumb lands at 240 | runs right, flicks 60 up in 144 ms, bends home by .. and stays; px on in 0.7 s: 0: +194; 20: +185; 36: +193; 50: +194; 65: +193; 80: +194;
+7031 upright thumb lands at 240 | runs right, flicks 60 up in 208 ms, bends home by .. and stays; px on in 0.7 s: 0: +194; 20: +194; 36: +203; 50: +184; 65: +184; 80: +193;

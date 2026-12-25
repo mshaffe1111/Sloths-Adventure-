@@ -1,4 +1,4 @@
-READ-1's page script a1page.py on th.mjs (its clock stands still between steps). old = e23be3af57 (ports 7002, 7004), new = caf71f989f (7011, 7013). The first two cells of 7013 at x 250 were the level still loading: asked again after it had, 12 of 12 jump and go right (+130 to +167).
+READ-1's page script a1page.py on th.mjs, measured on caf71f989f (7011, 7013) beside e23be3af57 (7002, 7004); not repeated on the final hash, where tools/qa/upAndOver.mjs plays the same strokes (page-upright.txt, page-sideways.txt). The first two cells of 7013 at x 250 were the level still loading: asked again after it had, 12 of 12 jump and go right
 == upright
 7002 finger starts at x 120 | px sideways in the air: up 48ms wait 0 lean 80ms: +157; up 48ms wait 60 lean 80ms: +139; up 48ms wait 150 lean 34ms: +112; up 48ms wait 250 lean 34ms: +93; up 96ms wait 0 lean 80ms: +148; up 96ms wait 150 lean 34ms: +102;
 7002 finger starts at x 195 | px sideways in the air: up 48ms wait 0 lean 80ms: +0; up 48ms wait 60 lean 80ms: +0; up 48ms wait 150 lean 34ms: +0; up 48ms wait 250 lean 34ms: +93; up 96ms wait 0 lean 80ms: no jump; up 96ms wait 150 lean 34ms: +157;
