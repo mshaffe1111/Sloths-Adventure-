@@ -396,3 +396,12 @@ test('ONE WITH WINGS and no nest: bumped three times, down again she yawns and g
     Object.assign(w, { mode: 'stroll', up: 3, x: r.x + 420, y: boughY(r, 3), d: 1 }); for (let k = 0; k < 3; k++) { assert.deepEqual(bump(3, w.x).filter((e) => e !== 'startled'), ['flutter']); let g = 0; for (; g < 60 && w.up < 0; g++) t.step(DT, FAR); assert.equal(w.mode, 'stroll'); } let s = 0; for (; s < 4 && (w.mode as string) !== 'over'; s += DT) t.step(DT, FAR); assert.ok((w.mode as string) === 'over' && s > 0.6 && s < 2.5, `${s}`); }
   const { t } = light(), b = t.beasts[2], r = t.r, low = t.hollowAt(0, 1)!; Object.assign(b, { mode: 'over', t: 9, up: -1, x: r.x + 480, y: boughY(r, 1) + 40, vx: 0, vy: 0 }); let g = 0; for (let f = 0; f < 40; f++) { t.step(DT, FAR); g = Math.max(g, low.glow); } assert.ok(b.up === 0 && g > 1);
 });
+
+test('PUSHED AWAY FROM A BED CLOSE BY she rolls into it, past his feet, whichever side he comes from; from further off she goes the way he pushes; a full one never takes her; on the ground too', () => {
+  for (const up of [0, 3]) for (const [x, full, into] of [[40, false, true], [95, false, true], [104, false, false], [70, true, false]] as const) {
+    const { t } = light(), b = t.beasts[2], r = t.r, y = boughY(r, up); t.beasts.forEach((q) => { if (q !== b) q.mode = 'bed'; }); const e = up ? -1 : 1, X = (k: number) => (e < 0 ? r.x + k : r.x + r.w - k), h = t.hollowAt(up, e)!; if (full) h.full = 0;
+    Object.assign(b, { mode: 'over', t: 9, up, x: X(x), y, vx: 0, vy: 0, turned: true }); let him = b.x + e * 40;
+    for (let f = 0; f < 24; f++) { him -= e * 285 * DT; t.step(DT, { x: him, y, vx: -e * 285, vy: 0, grounded: true, steer: -e as -1 | 1 }); }
+    assert.equal((b.mode as string) === 'bed' && h.full === 2, into, `storey ${up}, ${x} px from it${full ? ', full' : ''}: ${b.mode}, ${Math.round((b.x - r.x))}`);
+  }
+});

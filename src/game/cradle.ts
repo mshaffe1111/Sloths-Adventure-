@@ -30,11 +30,12 @@ export interface NestRow { /** its middle, and the storey it hangs at */ x: numb
 export class Cradle {
   th = 0; om = 0; private rest = 0; private hot = 0; private quiet: number = NEST.each; /** "Again!": left to be read (s) */ says = 0; /** who says it */ who = 3; /** shoves so far */ shoves = 0;
   constructor(/** the liana's upper end */ readonly x: number, readonly y: number) {}
+  /** a light in it, from the first bump by its harpy till she lies (0 to 1) */ lit = 0; private lights = false; /** what it goes toward */ get shines(): boolean { return this.lights; }
   /** its harpy has looked at it once */ shown = false; private sways = 0;
   /** it swings by itself: a little (0, before he has touched anything), and as she sits tired, for the first time, the second, and from the third till she is over */
   nods(k: number) { this.om = (this.th < 0 ? -1 : 1) * NEST.nod; this.quiet = 0; this.sways = k > 0 ? NEST.sways[Math.min(k, NEST.sways.length) - 1] : 0; if (k >= NEST.sways.length) this.long = true; }
   /** a bump sent its harpy up: it swings, wide, there, look. (A little stir nobody saw: W8-PITCH-1 bumped her 20 times and never thought of the nest) */
-  stir() { if (this.swing < NEST.most * 0.6) this.om = (this.om < 0 ? -1 : 1) * NEST.answers; this.quiet = 0; if (++this.bumps >= NEST.enough) this.nods(NEST.sways.length); }
+  stir() { this.lights = true; if (this.swing < NEST.most * 0.6) this.om = (this.om < 0 ? -1 : 1) * NEST.answers; this.quiet = 0; if (++this.bumps >= NEST.enough) this.nods(NEST.sways.length); }
   private bumps = 0;
   /** has it swung enough, by him or by itself as she sat tired, to get her? A bump's own swing does not; after `enough` of them it swings on by itself */
   get gets(): boolean { return this.shoves > 0 || this.long; }
@@ -49,7 +50,7 @@ export class Cradle {
     if (Math.abs(this.th) > NEST.most) { this.th = Math.sign(this.th) * NEST.most; this.om *= 0.4; }
     if (this.swing < 0.008) this.th = this.om = 0;
     this.rest = Math.max(0, this.rest - dt); this.says = Math.max(0, this.says - dt); this.hot = Math.max(0, this.hot - dt / NEST.cools);
-    this.quiet += dt;
+    this.quiet += dt; if (this.lights) this.lit = Math.min(1, this.lit + dt * 5);
     if (this.sways > 0) { this.sways -= dt; if (this.swing < 0.13 && Math.abs(this.th) < 0.03) this.om = (this.om < 0 ? -1 : 1) * NEST.nod; }
     if (him && !this.shoves && this.quiet > NEST.each && this.swing < NEST.rocks && Math.abs(him.x - this.x) < NEST.near && Math.abs(him.y - this.y - NEST.over) < 170) { this.om = NEST.stirs; this.quiet = 0; }
     if (!him || this.rest > 0 || Math.hypot(him.vx, him.vy) < 40) return false;

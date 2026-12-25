@@ -71,10 +71,23 @@ test('THE NEST ANSWERS A BUMP: she is sent up, it swings wide, and as she is dow
   for (const easy of [false, true]) for (const [up, x] of [[1, 220], [1, 60], [2, 440], [2, 60]]) {
     const t = new NightTree(TREES.crown, easy), b = t.beasts[2], r = t.r; t.beasts.slice(0, 2).forEach((q, i) => { const h = t.hollows[i]; Object.assign(q, { mode: 'bed', hollow: i, x: h.x, y: h.y, up: -1 }); h.full = i; });
     Object.assign(b, { mode: 'stroll', up, x: r.x + x, y: r.floor - up * TREE.storey, d: 1 }); t.nest!.shown = true; const out: TreeEvent[] = []; t.bump(up, b.x, out); assert.ok(out.some((e) => e.what === 'flutter'));
-    let wide = 0, looks = 0, first = -1; for (let f = 0; f < 90; f++) { t.step(DT, FAR); wide = Math.max(wide, Math.abs(t.nest!.th)); if (b.look > 0 && b.up > 0) { looks += DT; if (first < 0) first = f * DT; } }
+    let wide = 0, looks = 0, first = -1, held = 0; for (let f = 0; f < 90; f++) { t.step(DT, FAR); wide = Math.max(wide, Math.abs(t.nest!.th)); const peers = b.peer > 0 && b.up > 0 && b.hop < 0; if (peers) { held += DT; assert.equal(b.d, t.nest!.x < b.x ? -1 : 1, 'to the nest'); } if ((b.look > 0 || peers) && b.up > 0) { looks += DT; if (first < 0) first = f * DT; } }
+    assert.ok(held > TREE.peers - 0.1, `her head up at it for ${held.toFixed(1)}`); assert.ok(t.nest!.shines && t.nest!.lit === 1);
     assert.ok(wide > 0.25, `it swings ${wide.toFixed(2)}`); assert.ok(first >= 0 && first < 1.5 && looks > 0.6, `${easy} ${up} ${x}: she looks after ${first.toFixed(1)} for ${looks.toFixed(1)}`);
     // (he goes on bumping her, a bump each 1.5 s or 3 s: not by a bump, but by the nest she looks at, longer each time, and soon enough)
     for (const each of [45, 90]) { const q = new NightTree(TREES.crown, easy), c = q.beasts[2]; q.beasts.slice(0, 2).forEach((z, i) => { const h = q.hollows[i]; Object.assign(z, { mode: 'bed', hollow: i, x: h.x, y: h.y, up: -1 }); h.full = i; h.t = 9; }); Object.assign(c, { mode: 'stroll', up, x: r.x + x, y: r.floor - up * TREE.storey, d: 1 });
       let n = 0, end = -1, third = -1; for (let f = 0; f < 40 * 30 && end < 0; f++) { if (f % each === 0 && c.up > 0 && !q.hears(c.up, c.x).length) { const o: TreeEvent[] = []; q.bump(c.up, c.x, o); if (o.some((z) => z.what === 'flutter')) n++; if (n === NEST.enough && third < 0) third = f * DT; } const o = q.step(DT, FAR).out.filter((z) => z.who === 2); if (o.some((z) => z.what === 'over')) { end = f * DT; assert.ok(o.some((z) => z.what === 'lulled'), 'by the nest'); } } assert.ok(third >= 0 && end > third && end - third < 3.5, `${easy} ${up} ${x}, a bump each ${each / 30} s: ${n} bumps, asleep after ${end.toFixed(0)}`); }
+  }
+});
+
+test('A BUMP NEAR HER COUNTS: beside her, or in the middle of a hop, the nest swings, and lights up from the first; three of them and she is over within 4 s, by the nest; and one on the other bough is nothing to her', () => {
+  for (const easy of [false, true]) for (const how of ['beside', 'in a hop'] as const) {
+    const t = new NightTree(TREES.crown, easy), b = t.beasts[2], r = t.r; t.beasts.slice(0, 2).forEach((q, i) => { const h = t.hollows[i]; Object.assign(q, { mode: 'bed', hollow: i, x: h.x, y: h.y, up: -1 }); h.full = i; h.t = 9; });
+    Object.assign(b, { mode: 'stroll', up: 1, x: r.x + 60, y: r.floor - TREE.storey, d: 1, sat: -9 }); t.nest!.shown = true; assert.ok(!t.nest!.shines); t.bump(1, r.x + 500, []); assert.ok(!t.nest!.shines && b.peer === 0);
+    let n = 0, third = -1, end = -1; for (let f = 0; f < 30 * 30 && end < 0; f++) {
+      if (n < 3 && b.up > 0 && (how === 'beside' ? b.hop < 0 && b.peer <= 0 : b.hop > 0.2)) { const o: TreeEvent[] = []; t.bump(b.up, b.x + (how === 'beside' ? TREE.on + 25 : 0), o); assert.ok(!o.some((e) => e.what === 'over')); assert.ok(t.nest!.shines); if (++n === 3) third = f * DT; }
+      if (t.step(DT, FAR).out.some((e) => e.who === 2 && e.what === 'lulled')) end = f * DT;
+    }
+    assert.ok(third >= 0 && end > third && end - third < 4, `${easy} ${how}: ${n} bumps, the third at ${third.toFixed(1)}, over at ${end.toFixed(1)}`);
   }
 });
