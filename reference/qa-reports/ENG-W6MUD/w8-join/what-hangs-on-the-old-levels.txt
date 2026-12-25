@@ -1,0 +1,18 @@
+{"8-1":{"type":"sprint","target":1,"enemies":"","coll":"flower104 exit_totem1 heart8","gen2":true,"w":37579,"h":900},
+"8-2":{"type":"harvest","target":62,"enemies":"ocelot","coll":"flower107 exit_totem1 heart7 find1","gen2":true,"w":29337,"h":900},
+"8-3":{"type":"vine_runner","target":1,"enemies":"ocelot","coll":"flower131 exit_totem1 heart6 find1","gen2":true,"w":35579,"h":900},
+"8-4":{"type":"sprint","target":1,"enemies":"","coll":"flower63 exit_totem1 heart7","gen2":false,"w":35753,"h":1800},
+"8-5":{"type":"vine_runner","target":1,"enemies":"tayra","coll":"flower91 exit_totem1 heart6 find1","gen2":true,"w":30957,"h":900},
+"8-6":{"type":"sprint","target":1,"enemies":"boa","coll":"flower149 exit_totem1 heart6 find1","gen2":true,"w":35949,"h":900},
+"8-7":{"type":"ascent","target":1,"enemies":"tayra snake ocelot jaguar harpy eagle","coll":"flower37 exit_totem1","gen2":false,"w":3900,"h":9860},
+"8-8":{"type":"purge","target":18,"enemies":"ocelot tayra harpy","coll":"flower82 exit_totem1 heart5 find1","gen2":true,"w":27535,"h":900},
+"8-9":{"type":"gauntlet","target":23,"enemies":"jaguar boa","coll":"flower78 exit_totem1 heart5","gen2":true,"w":30655,"h":900},
+"8-10":{"type":"boss_lair","target":1,"enemies":"","coll":"heart2","gen2":false,"w":2600,"h":900}}
+== collectible: ONLY in 8-1..8-9: none || first world moves: powerup_magnet: first 8 -> 9
+== platform: ONLY in 8-1..8-9: none || first world moves: none
+== row: ONLY in 8-1..8-9: lantern84 (8-4) || first world moves: dress: first 8 -> 9
+== proto: ONLY in 8-1..8-9: lantern (8-4) || first world moves: none
+== find: ONLY in 8-1..8-9: w8_note (8-2) | w8_snail (8-3) | w8_keepsake (8-5) | w8_pocket (8-6) | w8_book (8-8) || first world moves: none
+== enemy: ONLY in 8-1..8-9: none || first world moves: tayra: first 8 -> 9 | harpy: first 8 -> 9
+== art: ONLY in 8-1..8-9: none || first world moves: none
+== hint: ONLY in 8-1..8-9: Sleeping bats. Nowhere to hide: go while they doze. (8-1) | Careful! It's a long way down. (8-1 8-2 8-3 8-5 8-6 8-8 8-9) | Dark ahead. Stay near the fireflies. (8-1) | A sleeping boa. Hop right over it! (8-1) | Bats! Hide while they're looking. Go when they sleep. (8-2) | Your jar is fading. That flower glows! (8-4) | Moths! They want your light. (8-4) | Let them go, Pokey. Look up! (8-4) | Too far! Jump twice, then hold to glide. (8-6) | The shrine's shut. Drive the hunters off first! (8-8) | A harpy! It slides, then stomps. Jump clear. (8-8) | The shrine's shut. Fight through to open it. (8-9) || first world moves: none

@@ -1,0 +1,11 @@
+W1 COUNTS builds 80 (head 80) stages 10 unchanged 10/10 moved 0 stages moved [] parts []
+W2 COUNTS builds 80 (head 80) stages 10 unchanged 10/10 moved 0 stages moved [] parts []
+W3 COUNTS builds 80 (head 80) stages 10 unchanged 10/10 moved 0 stages moved [] parts []
+W4 COUNTS builds 80 (head 80) stages 10 unchanged 10/10 moved 0 stages moved [] parts []
+W5 COUNTS builds 80 (head 80) stages 10 unchanged 10/10 moved 0 stages moved [] parts []
+W6 COUNTS builds 80 (head 80) stages 10 unchanged 10/10 moved 0 stages moved [] parts []
+W7 COUNTS builds 80 (head 80) stages 10 unchanged 10/10 moved 0 stages moved [] parts []
+W8 COUNTS builds 80 (head 80) stages 10 unchanged 10/10 moved 0 stages moved [] parts []
+W9 COUNTS builds 80 (head 80) stages 10 unchanged 10/10 moved 0 stages moved [] parts []
+W10 COUNTS builds 80 (head 80) stages 10 unchanged 10/10 moved 0 stages moved [] parts []
+LOCKEND
