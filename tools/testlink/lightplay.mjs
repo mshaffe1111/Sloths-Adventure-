@@ -1,7 +1,7 @@
 /**
  * 8-5's side trial "MOTHS GO TO LIGHT" PLAYED ON THE BUILT PAGE, by touch (ENG-W5F; as alongplay.mjs): python3 tools/testlink/build.py --toy w85, then
  *   node tools/testlink/lightplay.mjs <out dir> [--as sees|guesses|mash|holds] [--petal] [--wide] [--react 300] [--seed 1] [--limit 90] [--shots --every 9]
- * `sees`: lets go as she carries him up and over the lamp, half his reaction late, give or take 0.1 s; `--petal`: at the second lamp a little earlier. `guesses`: a first go, lets go at any moment of the circle.
+ * `sees`: lets go as she carries him up and over the lamp (at the last one, which she goes round the other way: up its far side), half his reaction late, give or take 0.1 s; `--petal`: at the second lamp a little earlier. `guesses`: a first go, lets go at any moment of the circle.
  * `mash`: flicks all the time. `holds`: never lets go.
  */
 import fs from 'node:fs';
@@ -29,7 +29,7 @@ if (!(await page.evaluate(() => { const b = [...document.querySelectorAll('.ft-p
 for (let i = 0; i < 30; i++) { await page.clock.runFor(100); await sleep(20); }
 const see = () => page.evaluate(() => {
   const e = window.__toy.engine(), p = e.player, q = e.pieces.find((z) => z.kind === 'mothLight'), f = e.platforms.map((z) => [z.x, z.x + z.width, z.y, z.height]);
-  return { t: e.t ?? 0, x: p.x, y: p.y, vx: p.vx, g: !!p.grounded, has: q.has, a: Number.isNaN(q.a) ? null : q.a, at: q.at, mx: q.m.x, my: q.m.y, mode: q.m.mode, f, got: q.got.map((z) => z > 0), log: q.log.map((l) => [l.what, Math.round(l.x), Math.round(l.y), l.a === undefined ? '' : Math.round(l.a * 180 / Math.PI)]), done: !!document.querySelector('.ft-again') };
+  return { t: e.t ?? 0, x: p.x, y: p.y, vx: p.vx, g: !!p.grounded, has: q.has, round: Number.isNaN(q.a) ? null : (Math.abs(q.a - Math.PI) * 180) / Math.PI, other: q.lamps[q.at]?.dir === -1, tall: (72 * innerWidth) / e.camera.viewportWidth, at: q.at, mx: q.m.x, my: q.m.y, mode: q.m.mode, f, got: q.got.map((z) => z > 0), log: q.log.map((l) => [l.what, Math.round(l.x), Math.round(l.y), l.a === undefined ? '' : Math.round((Math.abs(l.a - Math.PI) * 180) / Math.PI)]), done: !!document.querySelector('.ft-again') };
 });
 let r = Number(arg('seed', 1)) * 7919 + 13; const rnd = () => (r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296;
 const cdp = await ctx.newCDPSession(page), T = { x: W * 0.5, y: H * 0.74, home: W * 0.5, down: false }, AS = arg('as', 'sees');
@@ -41,7 +41,7 @@ const lean = async (d) => { /* (deaf after a quick flick, W8-PITCH-1's README: w
 const lift = async () => { if (T.down) { T.down = false; await send('touchEnd'); await wait(); } };
 const flick = async (d) => { await lift(); T.down = true; T.x = T.home; T.y = H * 0.76; await send('touchStart'); await wait(); if (d) { T.x += 30 * d; await send('touchMove'); await wait(); } for (let k = 0; k < 3; k++) { T.y -= 20; T.x += 2 * d; await send('touchMove'); await wait(); } };
 const slide = async (d) => { const to = T.home + 64 * d, by = to - T.x; T.x += Math.sign(by) * Math.min(9, Math.abs(by)); await send('touchMove'); };
-const as = AS, late = react / 1000, need = () => (as === 'guesses' ? 180 + rnd() * 360 : (has('petal') && s.at === 1 && !s.got[0] ? 215 : 255) + (rnd() - 0.5) * 2 * 16);
+const as = AS, late = react / 1000, need = () => (as === 'guesses' ? rnd() * 360 : (s.other ? 205 : has('petal') && s.at === 1 && !s.got[0] ? 60 : 88) + (rnd() - 0.5) * 2 * 16);
 let s = await see(), told = 0, aim = 0, held = false; const W0 = 360 / 2.2;
 while (played < limit && !s.done) {
   s = seen.at(-1) ?? s; const o = seen[Math.max(0, seen.length - 1 - Math.round(react / STEP))] ?? s;
@@ -50,14 +50,16 @@ while (played < limit && !s.done) {
   if (s.has) {
     if (!held) { held = true; aim = need(); await lift(); }
     // (he follows her round with his eyes: her place on the circle is no surprise, only his thumb is half his reaction late)
-    if (as !== 'holds' && s.a !== null && o.has) { let d = (s.a * 180) / Math.PI; const at = ((d - 180) % 360) + 180; if (at >= aim + W0 * (late / 2 - 0.1) && at < aim + 70) { await flick(1); continue; } }
+    if (as !== 'holds' && s.round !== null && o.has) { const at = s.round % 360; if (at >= aim + W0 * (late / 2 - 0.1) && at < aim + 70) { await flick(1); continue; } }
     await wait(); continue;
   }
   held = false;
+  // (she comes after him: he only looks)
+  if (!s.g && s.log.at(-1)?.[0] === 'after') { await lift(); await wait(); continue; }
   await lean(1); await wait();
 }
 s = await see();
 for (; told < s.log.length; told++) console.log(`${(played / 1000).toFixed(1).padStart(5)} s  ${s.log[told].join(' ')}`);
 const n = (w) => s.log.filter((l) => l[0] === w).length;
-console.log(`light, ${as}, react ${react} ${has('wide') ? 'sideways' : 'upright'}: ${s.done ? 'OVER' : 'NOT over'} in ${(played / 1000).toFixed(1)} s, let go ${n('off')}, fell ${n('fell')}, caught again ${n('take') - n('fell') - n('over')}, petal ${s.got[0] ? 'yes' : 'no'}${errors.length ? `, ERRORS ${errors[0]}` : ''}`);
+console.log(`light, ${as}, react ${react} ${has('wide') ? 'sideways' : 'upright'}: ${s.done ? 'OVER' : 'NOT over'} in ${(played / 1000).toFixed(1)} s, let go ${n('off')}, fell ${n('fell')}, she came after him ${n('after')}, caught again ${n('take') - n('fell') - n('over') - n('after')}, he is at least ${Math.round(Math.min(...seen.filter((z) => z.g).map((z) => z.tall)))} px tall on the ground and ${Math.round(Math.min(...seen.filter((z) => !z.g).map((z) => z.tall)))} in the air, petal ${s.got[0] ? 'yes' : 'no'}${errors.length ? `, ERRORS ${errors[0]}` : ''}`);
 await browser.close(); server.close(); process.exit(errors.length ? 1 : 0);

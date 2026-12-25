@@ -33,7 +33,7 @@ const see = () => page.evaluate(() => {
   const e = window.__toy.engine(), p = e.player, q = e.pieces.find((z) => z.kind === 'moth'), ends = e.platforms.map((z) => z.x + z.width).sort((a, b) => a - b);
   let i = q.moths.findIndex((m) => p.x < m.row.x1 + 20); if (q.on) i = q.moths.indexOf(q.on); const m = q.moths[i] ?? q.moths[q.moths.length - 1];
   return { t: e.gameTime, x: p.x, y: p.y, vx: p.vx, g: !!p.grounded, on: !!q.on, petalsGot: q.got.flat().filter((z) => z > 0).length, stand: q.stand ? q.stand.t : -1, petals: m.row.lift?.petals ?? [], got: (q.got[q.moths.indexOf(m)] ?? []).filter((z) => z > 0).length, hung: q.on ? m.t : 0, i, mx: m.x, my: m.y, mv: m.vx, mode: m.mode, bud: m.row.buds[m.bud] ?? null, kicks: m.kicks, enough: m.row.enough ?? 99, buds: m.row.buds.map((b, k) => ({ x: b.x, near: b.near ?? 42, spent: m.spent[k] })),
-    far: m.row.x1 + 40, edge: ends.find((z) => z > p.x) ?? ends[ends.length - 1], stands: !!q.stops?.(), waits: !!q.holdsHim?.(), al: q.along ? { has: q.along.has, t: q.along.m.t, mx: q.along.m.x, mode: q.along.m.mode, row: q.along.m.row.x, petals: q.along.m.row.petals.map((z, k) => ({ x: z.x, got: q.along.got[k] > 0 })), f: e.platforms.map((z) => [z.x, z.x + z.width, z.height]) } : null, all: (q.got ?? []).flat().filter((z) => z > 0).length, moon: q.moon ? q.moon.t : NaN, hearts: p.hp, lives: e.lives, log: q.log.map((l) => [l.what, +l.t.toFixed(1), Math.round(l.x), Math.round(l.y)]), done: !!document.querySelector('.ft-again') };
+    far: m.row.x1 + 40, edge: ends.find((z) => z > p.x) ?? ends[ends.length - 1], stands: !!q.stops?.(), waits: !!q.holdsHim?.(), al: q.along ? { has: q.along.has, t: q.along.m.t, mx: q.along.m.x, mode: q.along.m.mode, row: q.along.m.row.x, petals: q.along.m.row.petals.map((z, k) => ({ x: z.x, got: q.along.got[k] > 0 })), f: e.platforms.map((z) => [z.x, z.x + z.width, z.height]) } : null, all: (q.got ?? []).flat().filter((z) => z > 0).length, moon: q.moon ? q.moon.t : NaN, li: q.light ? { has: q.light.has, at: q.light.at, got: q.light.got.map((z) => z > 0), round: Number.isNaN(q.light.a) ? null : (Math.abs(q.light.a - Math.PI) * 180) / Math.PI, other: q.light.lamps[q.light.at]?.dir === -1, last: q.light.log.at(-1)?.what } : null, hearts: p.hp, lives: e.lives, log: q.log.map((l) => [l.what, +l.t.toFixed(1), Math.round(l.x), Math.round(l.y)]), done: !!document.querySelector('.ft-again') };
 });
 let r = Number(arg('seed', 1)) * 7919 + 13; const rnd = () => (r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296;
 const cdp = await ctx.newCDPSession(page), T = { x: W * 0.5, y: H * 0.74, home: W * 0.5, down: false };
@@ -61,6 +61,21 @@ async function along(s, o, late) {
   if (a.has === 'no' && s.g) { if (s.x > e1 + 100) { await next(1); return; } if ((o.al ?? a).mode !== 'wait') { if (T.down && a.mx < s.x + 400) { await lift(); } else if (a.mx > s.x + 60 && edge > 90) { await next(1); return; } await wait(); return; } const d = a.mx - s.x; if (Math.abs(d) < 20) { await lift(); await wait(); return; } if (d > 0 && ((edge > 0 && edge < 34) || (near > 0 && near < 50))) { await flick(1); return; } if (d < 0 && at && s.x - at[0] < 40) { await flick(-1); return; } await next(Math.sign(d)); return; }
   await next(1);
 }
+/** she flies round a light with him (as lightplay.mjs `sees`) */
+const Q = { held: false, aim: 0 };
+async function light(s, o, late) {
+  const a = s.li;
+  if (a.has) {
+    if (!Q.held) { Q.held = true; Q.aim = (a.other ? 205 : has('petals') && a.at === 1 && !a.got[0] ? 60 : 88) + (rnd() - 0.5) * 32; await lift(); }
+    const at = (a.round ?? 0) % 360, from = Q.aim + (360 / 2.2) * (late / 2 - 0.1);
+    if (a.round !== null && o.li?.has && at >= from && at < Q.aim + 70) { await flick(1); return; }
+    await wait(); return;
+  }
+  Q.held = false;
+  if (!s.g && a.last === 'after') { await lift(); await wait(); return; }
+  if (s.g && T.y < H * 0.72) await lift();
+  await lean(1); await wait();
+}
 let s = await see(), wish = 0.35 + rnd() * 0.5, err = (rnd() - 0.5) * 44, told = 0; const missed = {};
 while (played < limit && !s.done) {
   s = seen.at(-1) ?? s; const o = seen.length ? old() : s, late = react / 1000;
@@ -68,6 +83,7 @@ while (played < limit && !s.done) {
   if (s.moon >= 0 || s.stands) { await lift(); await wait(); continue; }
   if (s.g && s.waits && o.waits) { await lift(); await wait(); continue; }
   if (s.al && !has('mash')) { await along(s, o, late); continue; }
+  if (s.li && !has('mash')) { await light(s, o, late); continue; }
   if (s.g && s.waits && o.waits) { await lift(); await wait(); continue; }
   if (s.g) {
     wish = 0.35 + rnd() * 0.5; err = (rnd() - 0.5) * 44;
