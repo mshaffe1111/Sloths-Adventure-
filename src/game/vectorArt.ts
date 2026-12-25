@@ -1075,7 +1075,7 @@ export function drawCollectible(
     //  two bars)
     ctx.save();
     ctx.translate(0, -bobY - 86);
-    drawGateAura(ctx, world, time, item.isLocked ? 0.45 : 1);
+    drawGateAura(ctx, world, time, item.isLocked ? 0.45 : 0.2 + 0.8 * (item.lit ?? 1));
     ctx.restore();
   }
 
@@ -1259,7 +1259,7 @@ export function drawCollectible(
     case 'exit_totem': {
       // the sanctuary door stands still (it must not bob with the pickups); see sanctuaryDoor.ts
       ctx.translate(0, -bobY);
-      drawSanctuaryDoor(ctx, time, !!item.isLocked, item.missing, world, !!item.touched, !!item.here, item.under);
+      drawSanctuaryDoor(ctx, time, !!item.isLocked, item.missing, world, !!item.touched, !!item.here, item.under, item.lit);
       break;
     }
   }

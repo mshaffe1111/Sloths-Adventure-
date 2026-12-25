@@ -34,19 +34,21 @@ export function ToyPage({ toy }: { toy: Toy }) {
   const [later, setLater] = React.useState<string | null>(null); const [told, setTold] = React.useState(true);
   const [rests, setRests] = React.useState(false);
   const [here, setHere] = React.useState(!toy.here);
+  /** Dot's help, said when he is lost: here a line, for there is no Dot */
+  const [says, setSays] = React.useState('');
   const [muted, setMuted] = React.useState(sound.isMuted);
 
   const ends = React.useRef(0);
   const start = React.useCallback(() => {
     if (!canvas.current) return;
     engine.current?.stop();
-    window.clearTimeout(ends.current); setOpen(false); setDone(false); setRests(false); setTold(true);
+    window.clearTimeout(ends.current); setOpen(false); setDone(false); setRests(false); setTold(true); setSays('');
     setDifficulty(easy.current ? 'easy' : 'normal');
     const n = seed.current++, none = () => {};
     DIRECT_LEVELS[toy.id] = { id: toy.id, layouts: [{ normal: toy.lay(kind.current, 'normal', n), easy: toy.lay(kind.current, 'easy', n) }] };
     input.clearAll();
     engine.current = new GameEngine(canvas.current, { ...threadFixtureLevel(toy.id), unlocked: true }, input, {
-      onProgressUpdate: none, onDefeat: () => start(), onGuide: none, onFatal: none, onVictory: () => { ends.current = window.setTimeout(() => setDone(true), 1800); }, // (he goes in at the door first: nothing lies over that, READ-1 12-25)
+      onProgressUpdate: none, onDefeat: () => start(), onGuide: (text: string, seconds: number, _passed?: boolean, o?: { lost?: unknown }) => { if (o?.lost && text) { setSays(text); window.setTimeout(() => setSays((q) => (q === text ? '' : q)), seconds * 1000); } }, onFatal: none, onVictory: () => { ends.current = window.setTimeout(() => setDone(true), 1800); }, // (he goes in at the door first: nothing lies over that, READ-1 12-25)
     } as unknown as ConstructorParameters<typeof GameEngine>[3]);
     // (every picture first, as the game's title card waits for them: without it a painted toy began on its gray stand-ins, on a phone for as long as the pictures took. A gray toy has none to wait for)
     const made = engine.current, stem = stageBackdropStem(toy.id), late = new Promise<void>((ok) => setTimeout(ok, WAITS));
@@ -72,6 +74,7 @@ export function ToyPage({ toy }: { toy: Toy }) {
       {!done && !rests && <ControlSwitch inputEngine={input} world={7} />}
       <button type="button" className="ft-chip" aria-label="Switch" aria-expanded={open} onClick={() => setOpen(!open)}>•••</button>
       {((told && here) || later) && !done && !rests && !open && <p className={toy.aside ? 'ft-line ft-aside' : 'ft-line'}>{later ?? toy.line}</p>}
+      {says && !done && !open && <p className="ft-line">{says}</p>}
       {open && (
         <div className="ft-pick" role="dialog" aria-label="The toy">
           <div className="ft-row">

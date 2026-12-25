@@ -42,7 +42,7 @@ test("a stage's own end is its goal card's words, where nothing is counted; ever
   const vines = Object.entries(STAGE_PLAN).flatMap(([w, row]) => row.flatMap((s, i) => (s.type === 'vine_runner' && !s.end ? [[+w, i + 1]] : [])));
   assert.ok(vines.some(([w, m]) => card(w, m) === 'This stage: swing to the end'), 'the runs of vines that are left keep their words');
   assert.equal(card(6, 8), 'This stage: climb to the top');
-  assert.deepEqual(Object.entries(STAGE_PLAN).flatMap(([w, row]) => row.flatMap((s, i) => (s.end ? [`${w}-${i + 1}`] : []))), ['6-7', '7-1', '7-3', '7-4', '7-5', '7-6', '7-7', '7-9', '8-3', '8-6', '8-7', '8-8']);
+  assert.deepEqual(Object.entries(STAGE_PLAN).flatMap(([w, row]) => row.flatMap((s, i) => (s.end ? [`${w}-${i + 1}`] : []))), ['6-7', '7-1', '7-3', '7-4', '7-5', '7-6', '7-7', '7-9', '8-1', '8-3', '8-6', '8-7', '8-8']);
 });
 
 /** he goes from stop to stop (px, his run 250 px/s); how many times he is called stuck */

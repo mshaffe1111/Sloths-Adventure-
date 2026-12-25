@@ -4,7 +4,7 @@
  * Nine builders write in this file at once: put your two lines in the place of your own two notes and leave every other line as it is, and no two of you ever clash.
  */
 import type { DirectLevel } from './lay.ts';
-// (8-1's import, ENG-W5T)
+import { LEVEL_81 } from './level81.ts';
 
 // (8-2's import, DIRECT-65)
 
@@ -25,7 +25,7 @@ import { LEVEL_88 } from './level88.ts';
 // (8-10's import, DIRECT-65)
 
 export const WORLD_8: readonly DirectLevel[] = [
-  // (8-1: LEVEL_81, here)
+  LEVEL_81,
 
   // (8-2: LEVEL_82, here)
 

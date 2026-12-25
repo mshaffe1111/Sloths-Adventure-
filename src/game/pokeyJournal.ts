@@ -127,7 +127,7 @@ export const STAGE_LINES: Record<string, string> = {
   '7-10': 'The Golem called me fast. It took him a while to say it. I made him say it twice.',
   'S-1': "Thornbark fought exactly like me, only meaner. I'd always wondered what I look like angry. Not great.",
   // World 8 · Twilight Treetops
-  '8-1': "Tiptoed past a boa asleep on the branch. I didn't wake him. I know exactly how that feels.",
+  '8-1': "The sun went to bed and the leaves went with it. Somebody held the last ones open for me. I didn't see who.",
   '8-2': 'Picked night blooms by firefly light. They only open after dark. I respect a flower that keeps my hours.',
   '8-3': "Some monkeys threw me across the night. I've never been so fast. Nobody asked me.",
   '8-4': 'Carried a jar of fireflies through the dark. It kept going dim. The flowers helped. So did not dawdling, for once.',
