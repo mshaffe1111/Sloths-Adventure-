@@ -62,3 +62,12 @@ export function drawCrustW9(g: G, x: number, y: number, w: number, state: 'whole
   if (state !== 'broken') { stampW9(g, state === 'whole' ? 'crust' : 'crust-cracked', x, y - up, w, (state === 'whole' ? 28.3 : 23.7) * k); return true; }
   for (const s of [-1, 1] as const) { g.save(); g.translate(x + w / 2 + s * (w / 4 + 7 * u), y - up + 14 * k + 26 * u * u); g.rotate(s * 0.34 * u); stampW9(g, s < 0 ? 'crust-broken-l' : 'crust-broken-r', -27 * k, -14 * k, (s < 0 ? 54 : 56) * k, 29 * k); g.restore(); } return true;
 }
+/** one of the big ones, flat on his back, his belly's middle at x, on the ground at y; `way` 1: his head to the right. `k`: how full his belly is now (1: as he lies, he breathes a little), `dent`: how far it gives
+ *  in its middle under him who lands on it (px). His back, then the belly alone, then his near legs before it: three pictures, one place */
+export function drawJaguarBack(g: G, x: number, y: number, way: 1 | -1, k: number, dent: number): void {
+  const W = 262, MX = 124, GR = 122; g.save(); g.translate(x, y); g.scale(way, 1); stampW9(g, 'jag-back', -MX, -GR);
+  // (it gives where he lands and swells beside it; each slice leans as the line does there, so that its edge meets the next one's)
+  if (dent < 0.6) stampW9(g, 'jag-belly', -MX, -GR * k, W, GR * k, 0, W, GR);
+  else { const top = (q: number) => 1 - (dent * Math.exp(-((q / 27) ** 2)) - dent * 0.3 * Math.exp(-(((Math.abs(q) - 50) / 15) ** 2))) / 60; for (let i = 0, N = 44, w = W / N; i < N; i++) { const a = i * w, f0 = top(a - MX) * k, f1 = top(a + w - MX) * k; g.save(); g.transform(1, (-60 * (f1 - f0)) / w, 0, 1, a - MX, 0); stampW9(g, 'jag-belly', 0, -GR * f0, w + 0.6, GR * f0, a, w, GR); g.restore(); } }
+  stampW9(g, 'jag-legs', -MX, -GR + dent * 0.12); g.restore();
+}

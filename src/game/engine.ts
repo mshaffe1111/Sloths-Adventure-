@@ -1849,7 +1849,7 @@ export class GameEngine {
     // (nor a tall piece on a trolley rail's landings, w5Kit.ts RAIL.clear: ENG-W5G)
     const cars = this.proto?.w5?.trolleys;
     // (nothing grows on hot ground: what lives says where it is cool, World 9; ART-W6 for the lead, 12-25)
-    const baked = this.currentStage.gray ? [] : this.currentStage.hotGround ?? [];
+    const baked = this.currentStage.gray ? [] : [...(this.currentStage.hotGround ?? []), ...(this.currentStage.stick?.basin ? [this.currentStage.stick.basin].map((q) => ({ x0: q.x - 172, x1: q.x + 172, y: q.y })) : [])]; // (nor in the basin)
     setBarren(baked);
     if (this.proto?.dress && baked.length) this.proto.dress = this.proto.dress.filter((d) => !isBarren(d.x, d.b, 20));
     if (this.proto?.dress && cars?.some((q) => q.rail)) this.proto.dress = this.proto.dress.filter((d) => dressSize(d.n).h <= RAIL.low || !onLanding(cars, d.x, d.b));
