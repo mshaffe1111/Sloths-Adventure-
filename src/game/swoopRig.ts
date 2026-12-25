@@ -3,7 +3,8 @@
  * by both hands from two thin stems. Shut, it is a furled umbrella held in both his hands AHEAD of him, its point first, while he dives after it (the lead, 12-24: never along his back); thrown open it snaps past its size, the leaf is yanked
  * first and he swings through after it. Only the look: the rules and the touch line (his feet at f.y) are swoop.ts's. The leaf is a gray toy's STAND-IN, drawn by code in its final shape.
  */
-import { drawRopePose, type RopePose } from './heroRope.ts';
+import { drawRopePose, ROPE_K, type RopePose } from './heroRope.ts';
+import { drawDotOnHead, type DotDoes } from './swoopDot.ts';
 import type { Flight } from './swoop.ts';
 import { canopyReady, paintCanopy } from './swoopLeafArt.ts';
 
@@ -11,6 +12,8 @@ import { canopyReady, paintCanopy } from './swoopLeafArt.ts';
 const HANG = 97, LEAF = { rib: 80, top: [104, 70], out: [0.085, 1.13] } as const;
 /** his body under the leaf: how quick it swings and how soon it is still (rad/s, share), how far it trails his way through the air (share), and how far past his size the leaf snaps */
 const SWING = { quick: 10.5, damp: 0.4, trail: 0.5, snap: 0.3 } as const;
+/** where Dot sits, seen from his grip in his own picture (px of the sheet), and how that place is turned: on top of his head, and, head first, on the back of it, which is up then */
+const TOP: Record<RopePose, readonly [number, number, number]> = { f1: [-6, 19, -0.05], f6: [-47, 24, -0.4], t56: [-56, 27, -0.3] }, BACK = [-66, 44, -1.75] as const;
 /** the leaf furls over him this long before he tips over (s) */
 const FURL = 0.1;
 /** the picture he needs over his feet: himself and the leaf (px) */
@@ -96,12 +99,19 @@ export class SwoopRig {
     const p: RopePose = this.spin < -2.2 && this.swing < 0.8 ? 't56' : this.swing < -0.16 ? 'f6' : 'f1';
     if (p !== this.pose && this.since > 0.12) { this.pose = p; this.since = 0; }
   }
+  /** she on his head, and what she does; null: she is not there */
+  dot: DotDoes | null = 'sits';
   /** him and the leaf; false until his pictures have loaded */
   draw(ctx: CanvasRenderingContext2D, x: number, y: number, t: number): boolean {
     // his hands: over him as he hangs; ahead of him as he dives, the shut leaf out before them; on the way from the one to the other as it is thrown open
     const big = 1 + SWING.snap * Math.sin(Math.min(1, this.snap) * Math.PI * 0.5) * (this.open > 0.6 ? 1 : 0), up = this.hung * this.hung * (3 - 2 * this.hung), R = HANG - 34, gx = x + (1 - up) * R * Math.sin(this.swing), gy = y - 34 - R * (up + (1 - up) * Math.cos(this.swing));
     const pose: RopePose = this.head ? 'f6' : this.pose, apart = pose === 'f1' ? 15 : 3, tilt = this.head ? this.swing : this.lean + (this.swing - this.lean) * (1 - up) * 0.5;
     ctx.save(); ctx.translate(gx, gy); ctx.rotate(tilt + (this.head ? 0 : Math.sin(t * 2.1) * 0.03)); if (this.head) ctx.translate(0, 38); ctx.scale(big, big); drawCanopy(ctx, this.open, apart / big, this.snap > 0 ? Math.sin(t * 40) : 0.3 * Math.sin(t * 5), this.swing - tilt); ctx.restore();
-    return drawRopePose(ctx, pose, gx, gy, this.swing);
+    const drawn = drawRopePose(ctx, pose, gx, gy, this.swing);
+    if (drawn && this.dot) {
+      const a = TOP[pose], b = BACK, u = this.head ? 1 - up : 0, dx = (a[0] + (b[0] - a[0]) * u) * ROPE_K, dy = (a[1] + (b[1] - a[1]) * u) * ROPE_K, c = Math.cos(this.swing), s = Math.sin(this.swing);
+      drawDotOnHead(ctx, gx + dx * c - dy * s, gy + dx * s + dy * c, this.swing + a[2] + (b[2] - a[2]) * u, this.head && up < 0.5 ? 'dives' : this.dot, t);
+    }
+    return drawn;
   }
 }

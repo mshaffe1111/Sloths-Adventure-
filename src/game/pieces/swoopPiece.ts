@@ -20,6 +20,7 @@ import { shadowAt, shadowWay, type WayPoint } from '../swoopShadow.ts';
 import { footReady } from '../swoopFoot.ts';
 import { skyReady } from '../swoopSky.ts';
 import { dozerReady } from '../swoopDozer.ts';
+import { dotReady } from '../swoopDot.ts';
 import { mastReady } from '../swoopMast.ts';
 import { canopyReady } from '../swoopLeafArt.ts';
 import { breathReady } from '../swoopBreathArt.ts';
@@ -173,7 +174,7 @@ export class SwoopPiece implements StagePiece {
   exit() { notes(DOOR); }
   settle() { if (!this.gray) { this.pictures(); warmTreetops(this.row); } warmHeroRope(); }
   /** every picture of the flight is asked for as it is made, so that whoever starts the level can wait for them all (stageReady.ts, ToyPage.tsx): asked for as each is first drawn, gray stand-ins stood in the paint till it came */
-  private pictures() { hemReady(); skyReady(); sleepersReady(); dozerReady(); greatReady(); farReady(); breathReady(); canopyReady(); mastReady(); if (this.row.foot) footReady(); }
+  private pictures() { hemReady(); skyReady(); sleepersReady(); dozerReady(); greatReady(); farReady(); breathReady(); canopyReady(); dotReady(); mastReady(); if (this.row.foot) footReady(); }
   step(dt: number, host: PieceHost) {
     // (he is wide awake, and quiet: no great yawn, arms up and mouth open, among a hundred who sleep)
     stayAwake(host.t);
@@ -464,6 +465,7 @@ export class SwoopPiece implements StagePiece {
       if (this.part === 'lays') { const q = this.smallest(); drawLaidLeaf(ctx, f.x + 17, f.y - 26, q.x, q.y, Math.min(1, (host.t - this.since) / ENDS.over), host.t, this.gray ? 0.7 : 0.86); }
       const o = this.other();
       this.comes = o ? Math.min(1, this.comes + 1 / 18) : 0;
+      this.rig.dot = this.gray ? null : o ? 'side' : 'sits'; // (Dot sees the second shadow, and says nothing)
       if (o) { this.wings += ((o.held ? 1 : 0) - this.wings) * 0.35; const g = ctx.globalAlpha; ctx.globalAlpha = g * this.comes; drawBigShadow(ctx, this.tops, o.x, this.tops.at(o.x) - o.y, this.wings, host.t, v, this.gray ? undefined : this.row); ctx.globalAlpha = g; }
       if (this.done && !this.way) return;
       // (standing he holds it furled by its stalk, like an umbrella)
