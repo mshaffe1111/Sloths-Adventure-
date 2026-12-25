@@ -87,6 +87,16 @@ All 123 ways of drawing a piece, old code against new on a real page: every one 
 
 **The lists must be recorded AFTER this change**: until then every level's list still names both boss sheets and not the new one, and nothing is gained.
 
-**Left, the biggest**: his sound pack `takes.mp3`, 1.1 MB, is fetched first of all. Without it (one run each) 4-3 opens at 27.0 and 6-2 at 28.2 s, 4 s sooner. His own steps, jumps, landings, swishes and taps are 131 KB of it. Cut in two, those first and the rest once he stands, would keep his sounds and win most of the 4 s. Not built: the lead's word.
+**His sound pack in two** (the lead's yes, 12-25; a commit of its own). `takes.mp3` (1.1 MB) came before a level's own floor. Now `takes-his.mp3` (459 KB): what he does or meets with his own body in the first ten seconds (steps, jumps, landings, climbing, vines, gliding, splashes, hurt, pickups, his blows landing, taps on buttons) and two warnings (thorns, the rock about to fall). `takes-rest.mp3` (636 KB) once nobody needs the line, before the music. No sound is touched: the same 278 takes, byte for byte (`tools/audio/sfxv1/pack.py --again`).
+
+| from Play to standing, three times | one pack | two packs |
+|---|---|---|
+| 4-3 | 31.0, 31.0, 31.0 s | 27.5, 29.5, 29.9 s |
+| 6-2 | 32.5, 33.0, 32.5 s | 28.7, 28.6, 28.3 s |
+| 7-1 | 28.5, 28.5, 28.5 s | 25.9, 26.0, 25.7 s |
+| a brand-new player's 1-1, from Start | 32.6, 33.0, 32.9 s | 29.9, 29.7, 29.8 s |
+
+The rest is in 7 to 11 s after he stands. **The price: the level's music starts 15 to 18 s after he stands, before 6 to 9 s** (from the tap 4 s later). Music first would give 9 s for it, and 15 to 18 s for the rest of the sounds.
+A sound that is not in is silent, never late: a test with the real loader, and listened to in the shipped build with the second half held back (31 sounds of his started, each with its recording). That found one that WAS late, older than this: the forest's calls fell due while their recordings were on the way, were saved up, and came all in one breath (`ambience.ts`). Cured, with a test that is red on the old code.
 
 **chunkcheck.mjs** reads the folder it is given on the line and names it; before, it passed over it without a word and read ./dist.
