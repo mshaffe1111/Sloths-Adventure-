@@ -24,6 +24,13 @@ const S = DREAM_SHEET, mod = (a: number, b: number) => ((a % b) + b) % b;
 /** is it all in? */
 export const painted = (): boolean => { const a = S.load(), b = pic(FAR), c = pic(MID); return a && !!b && !!c; };
 
+/** FROM ONE COLOUR DOWN INTO ANOTHER, made once and stretched: no gradient is made in a frame (tools/perf/limits.json: two at the most) */
+const ramps = new Map<string, HTMLCanvasElement>();
+function ramp(c: G, from: string, to: string, x: number, y: number, w: number, h: number, /** only from here to here of it (0 to 1) */ a = 0, b = 1, /** all of the change is over so far down */ done = 1) {
+  const key = `${from}|${to}`; let q = ramps.get(key);
+  if (!q) { q = document.createElement('canvas'); q.width = 2; q.height = 256; const g = q.getContext('2d'); if (g) { const f = g.createLinearGradient(0, 0, 0, 256); f.addColorStop(0, from); f.addColorStop(done, to); f.addColorStop(1, to); g.fillStyle = f; g.fillRect(0, 0, 2, 256); } ramps.set(key, q); }
+  if (w > 0 && h > 0) c.drawImage(q, 0, a * 256, 2, Math.max(0.5, (b - a) * 256), x, y, w, h);
+}
 /** a column that meets itself, from `top` on, `w` wide: only what is seen of it */
 function run(c: G, n: Part, v: View, x: number, w: number, top: number, low: number) {
   const p = S.part(n); if (!p) return;
@@ -49,12 +56,12 @@ function bank(c: G, v: View, n: Part, x0: number, y: number, near: string) {
   const at = y + p.h * 0.72;
   for (let x = v.x - 40 - mod(v.x - 40 - x0, p.w); x < v.x + v.w + 40; x += p.w) c.drawImage(p.c, x, y, p.w + 1, p.h);
   if (at > v.y + v.h + 40) return;
-  const g = c.createLinearGradient(0, at, 0, y + p.h); g.addColorStop(0, `rgba(${near}, 0)`); g.addColorStop(1, `rgb(${near})`); c.fillStyle = g; c.fillRect(v.x - 40, at, v.w + 80, v.y + v.h + 80 - at);
+  ramp(c, `rgba(${near}, 0)`, `rgb(${near})`, v.x - 40, at, v.w + 80, p.h * 0.28); const foot = v.y + v.h + 40 - y - p.h; if (foot > 0) { c.fillStyle = `rgb(${near})`; c.fillRect(v.x - 40, y + p.h - 0.5, v.w + 80, foot + 0.5); }
 }
 /** behind everything. `ground`: where the forest's floor is, so that the wood sinks away as he climbs */
 export function sky(c: G, v: View, t: number, side: Side, ground: number) {
   if (side === 'dream') {
-    const g = c.createLinearGradient(0, v.y, 0, v.y + v.h); g.addColorStop(0, '#5c4aa0'); g.addColorStop(1, '#b08ed6'); c.fillStyle = g; c.fillRect(v.x - 40, v.y - 40, v.w + 80, v.h + 80);
+    ramp(c, '#5c4aa0', '#b08ed6', v.x - 40, v.y - 40, v.w + 80, v.h + 80);
     for (let k = 0; k < 8; k++) S.put(c, 'star', v.x + mod(k * 0.37 * v.w + 90 - v.x * 0.1 + t * 3, v.w + 120) - 60, v.y + mod(50 + k * 137 + k * k * 29 - v.y * 0.08, v.h * 0.62), false, 0.42 + 0.2 * (k % 3) + 0.05 * Math.sin(t * 0.9 + k * 1.7), 0.66 + 0.24 * Math.sin(t * 0.7 + k * 2.1));
     bank(c, v, 'cloud0', v.x * 0.84 + 300 - t * 4, v.y + v.h * 0.55, '176, 152, 226');
     bank(c, v, 'cloud1', v.x * 0.72 - 900 + t * 5, v.y + v.h * 0.68, '208, 190, 244');
@@ -79,35 +86,36 @@ function seenSides(q: Bough, all: readonly Bough[]): readonly [number, number] {
   const low = q[1] + q[3]!, by = (x: number, right: boolean) => { let y = low; for (const o of all) if (o !== q && o[3] !== undefined && Math.abs((right ? o[0] : o[0] + o[2]) - x) < 4 && o[1] < y && o[1] + o[3] > q[1] + 40) y = Math.max(q[1], o[1]); return y; };
   sides.set(q, (s = [by(q[0], false), by(q[0] + q[2], true)])); return s;
 }
-function wood(c: G, v: View, xa: number, xb: number, ya: number, yb: number, dark: CanvasGradient) {
+function wood(c: G, v: View, xa: number, xb: number, ya: number, yb: number, top: number) {
   const p = S.part('wall'), x0 = Math.max(xa, v.x - 40), x1 = Math.min(xb, v.x + v.w + 40), y0 = Math.max(ya, v.y - 40), y1 = Math.min(yb, v.y + v.h + 40); if (!p || x1 <= x0 || y1 <= y0) return;
   const k = p.c.width / p.w;
   for (let ty = Math.floor(y0 / p.h) * p.h; ty < y1; ty += p.h) for (let tx = Math.floor(x0 / p.w) * p.w; tx < x1; tx += p.w) {
     const u0 = Math.max(tx, x0), u1 = Math.min(tx + p.w, x1), w0 = Math.max(ty, y0), w1 = Math.min(ty + p.h, y1);
     c.drawImage(p.c, (u0 - tx) * k, (w0 - ty) * k, (u1 - u0) * k, (w1 - w0) * k, u0, w0, u1 - u0 + 0.5, w1 - w0 + 0.5);
   }
-  c.fillStyle = dark; c.fillRect(x0, y0, x1 - x0, y1 - y0);
+  // (and deeper down it is darker)
+  ramp(c, 'rgba(5, 9, 26, 0.12)', 'rgba(5, 9, 26, 0.84)', x0, y0, x1 - x0, y1 - y0, (y0 - top) / 4600, (y1 - top) / 4600, 420 / 4600);
 }
 /** the edge of the other world as it grows: light, and no line drawn with a compass */
 export function rim(c: G, x: number, y: number, r: number) {
-  const n = Math.min(34, r * 0.6), g = c.createRadialGradient(x, y, r - n, x, y, r + n); for (const [k, a] of [[0, 0], [0.3, 0.1], [0.44, 0.42], [0.5, 0.95], [0.56, 0.42], [0.7, 0.1], [1, 0]] as const) g.addColorStop(k, `rgba(255, 240, 206, ${a})`);
-  c.strokeStyle = g; c.lineWidth = 2 * n; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.stroke();
+  // (many thin breaths of light, one over the other)
+  c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); for (let k = 9; k >= 0; k--) { c.lineWidth = 3 + 0.55 * k * k; c.strokeStyle = `rgba(255, 240, 206, ${k ? 0.05 + 0.006 * (9 - k) : 0.75})`; c.stroke(); }
 }
 /** whatever is thick: a stump, a trunk, or an old giant, its moon side lit and the rest gone into the dark */
 export function thick(c: G, v: View, q: Bough, all: readonly Bough[], side: Side) {
   const [x, y, w] = q, h = q[3]!, low = y + h, D = side === 'dream';
   if (w <= 330) run(c, D ? 'stumpD' : 'stumpA', v, x - 4, w + 8, y, low);
   else {
-    const [l, r] = seenSides(q, all), g = c.createLinearGradient(0, y, 0, y + 420); g.addColorStop(0, 'rgba(5, 9, 26, 0.12)'); g.addColorStop(1, 'rgba(5, 9, 26, 0.84)');
+    const [l, r] = seenSides(q, all);
     // (where a side is seen its painted edge stands out a little past the wood; below that the wood goes to the end)
-    wood(c, v, x + (l > y ? 10 : 0), x + w - (r > y ? 10 : 0), y, low, g); if (l > y && l < low) wood(c, v, x, x + 10, l, low, g); if (r > y && r < low) wood(c, v, x + w - 10, x + w, r, low, g);
+    wood(c, v, x + (l > y ? 10 : 0), x + w - (r > y ? 10 : 0), y, low, y); if (l > y && l < low) wood(c, v, x, x + 10, l, low, y); if (r > y && r < low) wood(c, v, x + w - 10, x + w, r, low, y);
     if (l > y) run(c, 'left', v, x - 4, 158, y, l);
     if (r > y) run(c, 'right', v, x + w - 154, 158, y, r);
     // (down where a neighbour begins to hide it, it goes into the dark, and is not cut off)
-    for (const [e, x0] of [[l, x], [r, x + w - 156]] as const) if (e > y + 40 && e < low) { const f = c.createLinearGradient(0, e - 170, 0, e); f.addColorStop(0, 'rgba(8, 13, 34, 0)'); f.addColorStop(1, 'rgba(8, 13, 34, 0.94)'); c.fillStyle = f; c.fillRect(x0, Math.max(y, e - 170), 156, Math.min(170, e - y)); }
+    for (const [e, x0] of [[l, x], [r, x + w - 156]] as const) if (e > y + 40 && e < low) ramp(c, 'rgba(8, 13, 34, 0)', 'rgba(8, 13, 34, 0.94)', x0, Math.max(y, e - 170), 156, Math.min(170, e - y));
   }
   strip(c, D ? 'mossD' : 'mossA', v, x - 4, w + 8, y);
-  if (low < v.y + v.h + 40) { const g = c.createLinearGradient(0, low - 130, 0, low), n = D ? '60, 44, 120' : '4, 7, 22'; g.addColorStop(0, `rgba(${n}, 0)`); g.addColorStop(1, `rgba(${n}, ${D ? 0.5 : 0.75})`); c.fillStyle = g; c.fillRect(x + 1, low - 130, w - 2, 130); strip(c, D ? 'mossD' : 'mossA', v, x - 4, w + 8, low - 12, true); }
+  if (low < v.y + v.h + 40) { const n = D ? '60, 44, 120' : '4, 7, 22'; ramp(c, `rgba(${n}, 0)`, `rgba(${n}, ${D ? 0.5 : 0.75})`, x + 1, low - 130, w - 2, 130); strip(c, D ? 'mossD' : 'mossA', v, x - 4, w + 8, low - 12, true); }
 }
 function slices(c: G, n: Part, x: number, y: number, w: number) {
   const p = S.part(n); if (!p) return;
@@ -126,10 +134,17 @@ export function bough(c: G, q: Bough, trees: ReadonlyArray<readonly [number, num
 /** NOT YET: the next one of the other side that he can reach, a breath of it, its own painted outline */
 export function faint(c: G, q: Bough, seenFrom: Side, a: number) { const was = c.globalAlpha; c.globalAlpha = was * a; slices(c, seenFrom === 'awake' ? 'faintA' : 'faintD', q[0], q[1], q[2]); c.globalAlpha = was; }
 
+const stems: Partial<Record<Side, HTMLCanvasElement | null>> = {};
+function stalk(edge: string, body: string): HTMLCanvasElement | null {
+  const q = document.createElement('canvas'), g = q.getContext('2d'); q.width = 80; q.height = 580; if (!g) return null; g.scale(2, 2); g.lineCap = 'round';
+  for (const [w, rgb] of [[9, edge], [4.5, body]] as const) { const f = g.createLinearGradient(0, 0, 0, 240); f.addColorStop(0, `rgba(${rgb}, 0)`); f.addColorStop(1, `rgb(${rgb})`); g.strokeStyle = f; g.lineWidth = w; g.beginPath(); g.moveTo(26, 0); g.bezierCurveTo(32, 90, 14, 200, 20, 284); g.stroke(); }
+  return q;
+}
 /** its stem: dusky violet, or pale lilac: not green, or somebody climbs it */
 export function stem(c: G, x: number, y: number, bx: number, side: Side) {
-  const D = side === 'dream', top = y - 300, line = (w: number, rgb: string) => { const g = c.createLinearGradient(0, top, 0, y - 60); g.addColorStop(0, `rgba(${rgb}, 0)`); g.addColorStop(1, `rgb(${rgb})`); c.strokeStyle = g; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(x + 6, top); c.bezierCurveTo(x + 12, y - 210, x - 6, y - 100, bx, y - 18); c.stroke(); };
-  line(9, D ? '120, 100, 176' : '34, 26, 62'); line(4.5, D ? '214, 200, 246' : '116, 92, 156');
+  const D = side === 'dream', q = stems[side] ?? (stems[side] = stalk(D ? '120, 100, 176' : '34, 26, 62', D ? '214, 200, 246' : '116, 92, 156')); if (!q) return;
+  // (bent by his thumb: it leans)
+  c.save(); c.transform(1, 0, (bx - x) / 284, 1, x, y - 300); c.drawImage(q, -20, 0, 40, 290); c.restore();
 }
 /** `o`: how wide it stands, 0 a bud; `big`: he hangs in it */
 export function flower(c: G, x: number, y: number, o: number, big: boolean, warm: number, t: number) {
