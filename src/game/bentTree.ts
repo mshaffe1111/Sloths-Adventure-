@@ -18,6 +18,8 @@ export interface BentTreeRow {
   breath?: true;
   /** the floor he stands on by it (x0..x1): thrown onto that, he hops to the tree by himself */
   ledge?: { x0: number; x1: number };
+  /** AN OLD TREE, thick and stiff: it gives to a thumb less, and the breath alone does not move it. Only who HOLDS it bent as the breath begins has the breath with him: it takes hold then */
+  old?: true;
   /** he sees the whole day from here, far below (bentDayLook.ts): the picture opens on it once, as he comes, till he pulls */
   day?: true;
   /** thrown onto here (world x), the level is done (a stage that ends by itself) */
@@ -52,11 +54,14 @@ export function pullOf(dx: number, dy: number, facing: 1 | -1): Bend | null {
   if (len < BENT.dead) return null;
   return { k: Math.min(1, (len - BENT.dead) / (BENT.pull - BENT.dead)), side: Math.abs(dx) < 6 ? (-facing as -1 | 1) : dx < 0 ? -1 : 1 };
 }
+/** an old tree: the thumb's full bend is this much of another's; the breath, if he held it as that began, adds this much; held: bent at least so far (of a full pull). Bent `tired` times for nothing its wood
+ *  is tired, and the breath has hold of it whenever he pulls: a thumb that never holds still gets on, too */
+export const OLD = { gives: 0.8, adds: 0.65, held: 0.45, tired: 5 } as const;
 /** a tree's leaves take him out of the air when he comes this near their middle, which is this far over the tip (px, from his middle, `mid` over his feet) */
-export const CROWN = { r: 60, over: 14, mid: 36 } as const;
-/** a pull and the breath together: one bend */
-export function withBreath(p: Bend, breath: number): Bend {
-  const s = p.side * p.k - BREATH.adds * breath;
+export const CROWN = { r: 60, over: 14, mid: 36, /** an old tree's is wider */ old: 20 } as const;
+/** a pull and the breath together: one bend. An old tree: `took`, the breath had hold of it as it began */
+export function withBreath(p: Bend, breath: number, old = false, took = false): Bend {
+  const s = old ? p.side * p.k * OLD.gives - (took ? OLD.adds * breath : 0) : p.side * p.k - BREATH.adds * breath;
   return { k: Math.abs(s), side: s < 0 ? -1 : 1 };
 }
 /** the tip, bent (from the foot) */

@@ -33,7 +33,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([n,
   const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: thumb === 'look' ? 2 : 1, isMobile: true, hasTouch: true }), page = await ctx.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message.slice(0, 200)));
   const c = await ctx.newCDPSession(page), send = (type, pts) => c.send('Input.dispatchTouchEvent', { type, touchPoints: pts });
-  const st = () => page.evaluate(() => { const e = window.__toy.engine(), q = e.pieces.find((z) => z.kind === 'bentTree'), r = q.at, i = q.rows.indexOf(r), m = !r ? null : q.rows[i + 1] ?? (r.mouth ? { x: r.mouth.x, floor: r.mouth.y } : r.goal && { x: (r.goal.x0 + r.goal.x1) / 2, floor: r.goal.floor }); return { mouth: !!r?.mouth, tells: !!document.querySelector('.ft-line'), t: e.gameTime, x: Math.round(e.player.x), y: Math.round(e.player.y), state: q.state, tree: i, breath: r?.breath ? q.breath({ t: e.gameTime }, r) : 0, dx: m ? m.x - r.x : 0, up: m ? r.floor - m.floor : 0, k: q.bend.k, shots: q.shots, misses: q.misses, smoke: !!q.smoke, zoom: e.zoom, sees: m ? (m.x - e.camera.x) * e.zoom > 0 && (m.x - e.camera.x) * e.zoom < innerWidth && (m.floor - e.camera.y) * e.zoom > 40 && (r.floor - e.camera.y) * e.zoom < innerHeight : true, whole: (e.player.y - 84 - e.camera.y) * e.zoom > 0 && (e.player.y - e.camera.y) * e.zoom < innerHeight && (e.player.x - 30 - e.camera.x) * e.zoom > 0 && (e.player.x + 30 - e.camera.x) * e.zoom < innerWidth, done: !!document.querySelector('.ft-again') }; });
+  const st = () => page.evaluate(() => { const e = window.__toy.engine(), q = e.pieces.find((z) => z.kind === 'bentTree'), r = q.at, i = q.rows.indexOf(r), m = !r ? null : q.rows[i + 1] ?? (r.mouth ? { x: r.mouth.x, floor: r.mouth.y } : r.goal && { x: (r.goal.x0 + r.goal.x1) / 2, floor: r.goal.floor }); return { mouth: !!r?.mouth, old: !!r?.old, wind: q.wind, tells: !!document.querySelector('.ft-line'), t: e.gameTime, x: Math.round(e.player.x), y: Math.round(e.player.y), state: q.state, tree: i, breath: r?.breath ? q.breath({ t: e.gameTime }, r) : 0, dx: m ? m.x - r.x : 0, up: m ? r.floor - m.floor : 0, k: q.bend.k, shots: q.shots, misses: q.misses, smoke: !!q.smoke, zoom: e.zoom, sees: m ? (m.x - e.camera.x) * e.zoom > 0 && (m.x - e.camera.x) * e.zoom < innerWidth && (m.floor - e.camera.y) * e.zoom > 40 && (r.floor - e.camera.y) * e.zoom < innerHeight : true, whole: (e.player.y - 84 - e.camera.y) * e.zoom > 0 && (e.player.y - e.camera.y) * e.zoom < innerHeight && (e.player.x - 30 - e.camera.x) * e.zoom > 0 && (e.player.x + 30 - e.camera.x) * e.zoom < innerWidth, done: !!document.querySelector('.ft-again') }; });
   let cut = 0, looks = 0;
   const until = async (f, s, what) => { for (const end = Date.now() + s * 1000; Date.now() < end; await page.waitForTimeout(12)) { const q = await st(); if (q.state === 'on' || q.state === 'flies') { looks++; if (!q.whole) cut++; } if (f(q)) return q; } throw new Error(`${what}: ${JSON.stringify(await st())}`); };
   const shot = (k) => page.screenshot({ path: path.join(out, `${n}-${thumb}-${k}.jpg`), type: 'jpeg', quality: 84 });
@@ -60,8 +60,11 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([n,
       // (what it knows of this tree: too short under lo, too long over hi)
       const w = (know[q.tree] ??= { lo: 0.1, hi: 1.5, want: 0.55 + 0.25 * Math.min(1, q.up / 400), n: 0 }), wild = thumb === 'wild', side = Math.sign(-q.dx);
       // (at the mouth out of habit as at the tree before: with the breath out; spat back, it tries the other half)
-      const habit = q.mouth && !wild, waits = !wild && (habit || ((thumb !== 'child' || q.misses >= 2) && w.want > 1));
+      const habit = q.mouth && !wild, waits = !wild && (habit || q.old || ((thumb !== 'child' || q.misses >= 2) && w.want > 1));
       if (habit) w.want = 1;
+      // (at the old tree out of habit too: it sees the wind blow, pulls, lets go. After a miss the late one, after two the child, has seen that it gives nothing so, and holds the pull till the wind comes)
+      const holds = q.old && !wild && w.n >= (thumb === 'child' ? 2 : 1);
+      if (q.old && !wild) { w.want = 1.4; if (!holds) await until((z) => z.breath > 0.3, 8, 'the wind'); else await until((z) => z.breath <= 0, 8, 'before the wind'); }
       const hand = wild ? 0.2 + roll() * 1.1 : Math.min(1, w.want) * (thumb === 'child' ? 1 + off() * 0.15 : 1 + off() * 0.05), len = 20 + hand * 130, slope = wild ? roll() * 1.3 : 0.5 + off() * (thumb === 'child' ? 0.4 : 0.15);
       const from = { x: W * (side < 0 ? 0.72 : 0.28), y: H * 0.42, id: 1 }, to = (u) => ({ ...from, x: from.x + side * (wild && roll() < 0.12 ? -1 : 1) * Math.cos(slope) * len * u, y: from.y + Math.sin(slope) * len * u });
       const steps = wild ? 4 : 9;
@@ -81,7 +84,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([n,
       if (thumb === 'look') await shot(`${String(i).padStart(2, '0')}c-down`);
       const made = !s.fell && (!!s.caught || Math.abs(s.y + q.up) < 8); if (s.caught) fine++; w.n++;
       says.push(`${q.tree + 1}:${s.k.toFixed(2)}${s.caught ? '*' : made ? '+' : s.fell ? '-' : '='}`);
-      if (!made && !wild) { const far = over !== null && over > Math.abs(q.dx); if (far) w.hi = Math.min(w.hi, s.k); else w.lo = Math.max(w.lo, s.k); if (w.hi - w.lo < 0.06) { w.lo = Math.max(0.1, w.lo - 0.2); w.hi = Math.min(1.5, w.hi + 0.2); } w.want = Math.min(1.36, far ? (w.lo + w.hi) / 2 : Math.max((w.lo + Math.min(w.hi, w.lo + 0.45)) / 2, w.lo + 0.1)); }
+      if (!made && !wild && !q.old) { const far = over !== null && over > Math.abs(q.dx); if (far) w.hi = Math.min(w.hi, s.k); else w.lo = Math.max(w.lo, s.k); if (w.hi - w.lo < 0.06) { w.lo = Math.max(0.1, w.lo - 0.2); w.hi = Math.min(1.5, w.hi + 0.2); } w.want = Math.min(1.36, far ? (w.lo + w.hi) / 2 : Math.max((w.lo + Math.min(w.hi, w.lo + 0.45)) / 2, w.lo + 0.1)); }
       await page.waitForTimeout(wild ? 60 : 250);
     }
     const q = await st(); await shot('99-done');

@@ -15,7 +15,8 @@ export const STEPS = [
   { dx: 165, up: 260 }, // not all the way
   { dx: 260, up: 260, breath: true }, // nearly all the way; and up there the mountain breathes
   { dx: 250, up: 260, breath: true }, // any moment will do, each with its own pull
-  { dx: 310, up: 450, breath: true, back: 118 }, // no thumb alone
+  { dx: 310, up: 450, breath: true, back: 118, old: true, front: 410 }, // no thumb alone; and up there stands an old tree: his own ledge reaches under the way on, so a short throw costs nothing
+  { dx: 330, up: 455, breath: true, back: 96 }, // held bent as the breath begins, and only then
 ] as const;
 /** a tree's ledge: this far out to the side it is pulled to (the leaf that marks his last pull lies on it), this far to the other */
 export const LEDGE = { back: 158, front: 72 } as const;
@@ -23,7 +24,7 @@ export const LEVEL = { far: 380, start: 1500, foot: 2900, /** and the mouth, fro
 /** the sketch's trees, the ground up */
 export function bentLevelTrees(): BentTreeRow[] {
   const L = LEVEL, rows: BentTreeRow[] = [{ x: L.start, floor: L.foot, far: L.far, ledge: { x0: L.start - 200, x1: L.start + 80 } }];
-  for (const s of STEPS) { const b = rows[rows.length - 1], x = b.x + s.dx; rows.push({ x, floor: b.floor - s.up, far: L.far, ledge: { x0: x - ('back' in s ? s.back : LEDGE.back), x1: x + LEDGE.front }, ...('breath' in s ? { breath: true as const } : {}) }); }
+  for (const s of STEPS) { const b = rows[rows.length - 1], x = b.x + s.dx; rows.push({ x, floor: b.floor - s.up, far: L.far, ledge: { x0: x - ('back' in s ? s.back : LEDGE.back), x1: x + ('front' in s ? s.front : LEDGE.front) }, ...('breath' in s ? { breath: true as const } : {}), ...('old' in s ? { old: true as const } : {}) }); }
   const e = rows[rows.length - 1];
   e.day = true;
   e.mouth = { x: e.x + L.mouth.dx, y: e.floor - L.mouth.up };

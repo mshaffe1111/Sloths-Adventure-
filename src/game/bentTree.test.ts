@@ -1,7 +1,7 @@
 /** the bent tree (bentTree.ts, ENG-STEPFOOT): its one rule, and that nobody is stuck on it, in the real engine */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BENT, BREATH, BREATH_ROUND, bendFor, breathAt, landsAt, pullOf, throwOf, tipAt, withBreath, type BentTreeRow } from './bentTree.ts';
+import { BENT, BREATH, BREATH_ROUND, OLD, bendFor, breathAt, landsAt, pullOf, throwOf, tipAt, withBreath, type BentTreeRow } from './bentTree.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { BENT_ROW as T, BENT_TOY, bentLevelTrees, bentToyLayout } from './direct/bentTreeHarness.ts';
 import type { Setting } from './direct/lay.ts';
@@ -55,13 +55,15 @@ test('the breath bends the tree the way it blows, and adds to his pull: out thro
 });
 /** the ledge after tree `i` */
 const nextOf = (i: number) => { const rows = bentLevelTrees(), r = rows[i], n = rows[i + 1]; return { r, n, dx: n.x - r.x, up: r.floor - n.floor }; };
-const LAST = bentLevelTrees().length - 1;
+const LAST = bentLevelTrees().length - 1, OLDEST = bentLevelTrees().findIndex((q) => q.old), LONE = OLDEST - 1;
 type Toy = ReturnType<typeof toy>;
 const now = (t: Toy) => breathAt((t.sim.e as unknown as { gameTime: number }).gameTime + 1 / 30);
 /** set him on tree `i` */
 const put = (t: Toy, i: number) => { const r = bentLevelTrees()[i], p = t.e.player as unknown as { x: number; y: number; vx: number; vy: number; grounded: boolean }; if (t.P.state !== 'off') t.P.respawn((t.sim.e as unknown as { pieceHost: never }).pieceHost); Object.assign(p, { x: r.x, y: r.floor, vx: 0, vy: 0, grounded: true }); t.until(() => t.P.state === 'on' && t.P.at!.x === r.x, 60, `on tree ${i + 1}`); return r; };
+const r_old = (i: number) => i === OLDEST;
 /** pull `k` of the way back (to the left), wait for `when` of the breath, let go; what came of it */
-const shoot = (t: Toy, k: number, when: (b: number) => boolean = () => true) => {
+const shoot = (t: Toy, k: number, when: (b: number) => boolean = () => true, /** and pulls only once the breath is so */ from: (b: number) => boolean = () => true) => {
+  t.until(() => from(now(t)), 200, 'to pull');
   const was = t.P.shots.length, px = BENT.dead + k * (BENT.pull - BENT.dead);
   t.P.thumb.down(1, 300, 300, 0); t.P.thumb.move(1, 300 - px, 300); t.sim.frame();
   t.until(() => when(now(t)), 200, 'the moment'); t.P.thumb.up(1, 900);
@@ -73,6 +75,7 @@ for (const setting of ['normal', 'easy'] as const) {
     const t = toy('level', setting);
     t.walk(1);
     for (let i = 0; i < LAST; i++) {
+      if (i === OLDEST) { t.until(() => t.P.state === 'on', 120, 'on the old tree'); const s = shoot(t, 1, (b) => b > 0.9, (b) => b < 0); assert.ok(!s.fell && s.y < -400, `old: ${s.x},${s.y}`); continue; }
       const { r, dx, up } = nextOf(i), mid = (bendFor(r, dx, up, 1.4) ?? bendFor(r, dx - 60, up))!, /* (a ledge a full pull gets onto, if not to its middle) */ want = { ...mid, k: bendFor(r, dx - 60, up)!.k < 0.95 ? Math.min(mid.k, 0.97) : mid.k };
       t.until(() => t.P.state === 'on' && t.P.at!.x === r.x, 120, `on tree ${i + 1}`);
       // (the thumb gives what the bend still wants with the breath of this moment, once that is a thumb's pull)
@@ -93,14 +96,14 @@ test('the leaves of the next tree take him out of the air: a throw that comes th
   const t = toy('level');
   for (let i = 0; i < LAST; i++) {
     let caught = 0, stood = 0, row = '';
-    for (let k = 0.3; k <= 1; k += 0.05) { const r = put(t, i), s = shoot(t, k, (b) => !r.breath || b > 0.9); row += s.caught ? 'C' : s.fell ? '.' : 'L'; if (s.caught) { caught++; assert.equal(t.P.at!.x, nextOf(i).n.x); assert.equal(t.P.state, 'on'); } else if (!s.fell) stood++; }
-    console.log('tree', i + 1, row); assert.ok(caught >= 2 && stood >= 1, `tree ${i + 1}: ${row}`);
+    for (let k = 0.3; k <= 1.001; k += 0.05) { const r = put(t, i), s = r.old ? shoot(t, k, (b) => b > 0.85 + (k - 0.3) / 7, (b) => b < 0) : shoot(t, k, (b) => !r.breath || b > 0.9); row += s.caught ? 'C' : s.fell || s.y > -100 ? '.' : 'L'; if (s.caught) { caught++; assert.equal(t.P.at!.x, nextOf(i).n.x); assert.equal(t.P.state, 'on'); } else if (!s.fell && s.y < -100) stood++; }
+    console.log('tree', i + 1, row); assert.ok(caught >= (r_old(i) ? 1 : 2) && stood >= 1, `tree ${i + 1}: ${row}`);
   }
 });
 test('the ledge that wants the breath: no pull gets there without it, in its leaves or on its floor', () => {
   const t = toy('level');
-  for (let k = 0.4; k <= 1.001; k += 0.05) { put(t, LAST - 1); const s = shoot(t, k, (b) => b === 0); assert.ok(s.fell || s.y >= 0, `pull ${k.toFixed(2)}: ${s.x},${s.y}`); }
-  put(t, LAST - 1); assert.ok(!shoot(t, 1, (b) => b > 0.95).fell, 'with it, he does');
+  for (let k = 0.4; k <= 1.001; k += 0.05) { put(t, LONE); const s = shoot(t, k, (b) => b === 0); assert.ok(s.fell || s.y >= 0, `pull ${k.toFixed(2)}: ${s.x},${s.y}`); }
+  put(t, LONE); assert.ok(!shoot(t, 1, (b) => b > 0.95).fell, 'with it, he does');
 });
 test('at the mouth: against the breath, or in the still, he is spat back onto his tree, any pull; with it, any pull takes him in', () => {
   const t = toy('level'), hp = t.e.player.hp;
@@ -129,4 +132,23 @@ test('no jump, double jump or leaf gets him up a step, on Easy, from the lip or 
   }
   console.log('# highest', Math.round(top)); assert.ok(top > 90, `he did jump (${Math.round(top)})`);
   assert.ok(top < 230, `${Math.round(top)} px`);
+});
+test('the old tree: the breath alone does not move it, nor help who pulls once it blows; held as it begins it has hold of it, and he is up there. A short throw lands on his own ledge, and he is on the tree again', () => {
+  const t = toy('level'), hp = t.e.player.hp; put(t, OLDEST);
+  let most = 0; for (let i = 0; i < 140; i++) { t.sim.frame(); most = Math.max(most, t.P.bend.k); }
+  assert.ok(most < 0.3, `it bent by itself: ${most}`);
+  // (pulled in the middle of it, as the tree before taught him; and let go in the still)
+  for (const [when, from] of [[(b: number) => b > 0.9, (b: number) => b > 0.5], [(b: number) => b === 0, (b: number) => b === 0]] as const) {
+    put(t, OLDEST); const s = shoot(t, 1, when, from);
+    assert.ok(Math.abs(s.k - OLD.gives) < 0.02 && !s.fell && Math.abs(s.y) < 3, `bend ${s.k}, at ${s.x},${s.y}`);
+    t.until(() => t.P.state === 'on' && t.P.at!.old === true, 60, 'on it again, at once');
+  }
+  assert.equal(t.e.player.hp, hp);
+  put(t, OLDEST); const s = shoot(t, 1, (b) => b > 0.9, (b) => b < 0);
+  assert.ok(s.k > 1.35 && s.y < -400, `held: bend ${s.k}, at ${s.x},${s.y}`);
+});
+test('the old tree tires: after five throws for nothing the breath has hold of it whenever he pulls, so a thumb that never holds still gets on', () => {
+  const t = toy('level'); put(t, OLDEST);
+  for (let i = 0; i < OLD.tired; i++) { shoot(t, 0.7, (b) => b > 0.5, (b) => b > 0.3); t.until(() => t.P.state === 'on', 60, 'on it again'); }
+  const s = shoot(t, 1, (b) => b > 0.9, (b) => b > 0.5); assert.ok(s.k > 1.3 && s.y < -400, `bend ${s.k}, at ${s.x},${s.y}`);
 });
