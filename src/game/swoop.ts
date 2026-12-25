@@ -242,6 +242,8 @@ export interface Crown {
   spring?: number;
   /** A TREE THAT BREATHES (swoopBreath.ts): hollow, and full of sleepers. While they breathe out, an open leaf over it is carried up so high over the crown (px). Nobody there wakes: he may stand on its rim */
   breath?: number;
+  /** THE QUIET PLACE (8-6's level page, part 8): he is set down here (`rest`), and in the tree beyond the lit window is near. Stands he still, so does somebody (swoopQuiet.ts) */
+  quiet?: true;
   /** a dead top out of the wood over this crown, so far along and so high over it (px): the find is up there */
   mast?: readonly [number, number];
 }

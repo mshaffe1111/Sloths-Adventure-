@@ -10,6 +10,7 @@ import { bedsOn, crestsOf, keepOf, newFlight, riseOf, SWOOP, swoopFaults, swoopS
 import { AHEAD, shadowAt, wayOver } from './swoopShadow.ts';
 import { SwoopPiece } from './pieces/swoopPiece.ts';
 import { BREATH, Lungs } from './swoopBreath.ts';
+import { inWindow, QUIET } from './swoopQuiet.ts';
 import type { PieceHost } from './stagePiece.types.ts';
 import { swoopRow } from './direct/swoopHarness.ts';
 import { seen } from '../../tools/inspect/swoopSeen.ts';
@@ -268,6 +269,25 @@ test('the leaves brushed beside a nest wake it', () => {
   q.crest = n.dip; Object.assign(q.f, { x: n.x - 20, y: q.tops.at(n.x - 20) - 30, vx: 100, vy: 500, mode: 'dive' });
   for (let i = 0; i < 6; i++) { q.step(DT, host); host.t += DT; }
   assert.ok(q.woken === 1 && q.lost === 1);
+});
+
+test('the quiet place, the highest crown there is: stands he still, his thumb off, so does somebody, turns to him, and is gone; moves he, they walk on; and no second shadow while he stands there', () => {
+  const at = WHOLE.waves.findIndex((w) => w.crown?.quiet) + 1, c = crestsOf(WHOLE); assert.ok(at === WHOLE.shadow && c.every((k, i) => i === at || k.y > c[at].y + 30));
+  const stand = (thumb: (t: number) => boolean, most = 6) => {
+    const q = new SwoopPiece(WHOLE), host = hostAt(); q.crest = at; Object.assign(q.f, { mode: 'perch', x: c[at].x - 40, y: c[at].y, vx: 0, vy: 0, stale: true, rested: true }); q.thumb.down(1);
+    while (host.t < most) { if (thumb(host.t)) q.thumb.down(1); else q.thumb.up(1); q.step(DT, host); host.t += DT; if (q.f.mode === 'perch' && q.crest === at) assert.equal(q.other(), null); }
+    return { q, t: host.t };
+  };
+  // (he comes down with his thumb on the glass: only from when he lifts it)
+  const { q } = stand((t) => t < 0.4), at0 = q.watcher.seen; assert.ok(at0 > 0.4 + QUIET.still - 0.1 && at0 < 0.4 + QUIET.still + 0.1 && q.f.mode === 'perch', `noticed at ${at0.toFixed(2)}`);
+  const w = (n: number) => inWindow(at0 + n, at0), Q = QUIET, walks = inWindow(at0 - DT, at0);
+  assert.ok(walks.steps && walks.turned === 0 && Math.abs(w(0).at - walks.at) < 0.02, 'no jump in its step');
+  const looks = w(Q.stops + Q.turns + 0.05); assert.ok(!looks.steps && looks.turned === 1 && looks.there === 1 && w(Q.stops + Q.turns + Q.looks - 0.05).at === looks.at, 'it stands, and looks');
+  assert.ok([Q.stops + Q.turns + Q.looks + Q.goes + 0.05, 60, 6000].every((n) => w(n).there === 0), 'and does not come back');
+  // (nor is it there before he has been up here)
+  { const p = new SwoopPiece(WHOLE), host = hostAt(); p.crest = at - 1; Object.assign(p.f, { mode: 'glide', x: c[at].x - 60, y: c[at].y - 90, vx: 200, vy: 40 }); p.step(DT, host); assert.ok(p.crest === at - 1 && p.other() === null); }
+  // on at once, or before it has noticed: then he has seen nothing but somebody who walks; and the second shadow comes with him
+  for (const on of [0.3, 0.9]) { const { q: p, t } = stand((s) => s > on, on + 0.9); assert.ok(Number.isNaN(p.watcher.seen) && p.f.mode !== 'perch' && inWindow(t, p.watcher.seen).there === 1 && p.other(), `on after ${on} s: ${p.f.mode}`); }
 });
 
 test('the way on: his legs are his own till he takes the leaf at the brink, then his thumbs are the flight\'s; the first step is over solid ground: whatever his thumb does there, he loses nothing', () => {

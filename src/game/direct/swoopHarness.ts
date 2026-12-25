@@ -35,9 +35,11 @@ const WHOLE: readonly Wave[] = [
   // up on a warm breath, three times
   ...TREES,
   // a bed between two families
-  { air: 420, deep: 360, up: -130, crown: { flat: [170, 300], land: true, sleepers: [-140, -94, 168, 214, 260], spring: 480 } }, { ...HIGH, up: 120 },
+  { air: 420, deep: 360, up: -130, crown: { flat: [170, 300], land: true, sleepers: [-140, -94, 168, 214, 260], spring: 480 } },
+  // THE QUIET PLACE, the highest crown of all, the window near; and only then the second shadow
+  { ...HIGH, up: 200, crown: { flat: [100, 50], land: true, rest: true, quiet: true } },
   // the second shadow: a long one, two short ones
-  { air: 590, deep: 500, up: 10, crown: { flat: [70, 50] } }, { air: 390, deep: 370, up: -50, crown: { flat: [44, 60] } }, { air: 400, deep: 350, up: -40, crown: { flat: [90, 70], land: true, rest: true, spring: 35 } },
+  { air: 580, deep: 500, up: -40, crown: { flat: [70, 50] } }, { air: 390, deep: 370, up: -50, crown: { flat: [44, 60] } }, { air: 400, deep: 350, up: -65, crown: { flat: [90, 70], land: true, rest: true, spring: 35 } },
   // the longest fall, one low bough, nine asleep, room for one
   { air: 145, deep: 30, up: -470, crown: { flat: [150, 436], land: true, sleepers: [-124, -76, 128, 174, 220, 266, 312, 358, 404], small: 128 } },
 ];

@@ -14,6 +14,7 @@ interface Got { f: Flight; path: WayPoint[]; ok: boolean; /** over the next cres
 function tryWave(f0: Flight, fold: number, drop: number, to: Crest, row: SwoopRow, c: readonly Crest[], i: number, T: Treetops, bed: readonly [number, number] | null, leap: number): Got {
   const f = { ...f0 }, ev: SwoopEvent[] = [], path: WayPoint[] = [], dip = dipOf(row, c, i), nest = row.waves[i].nest ?? [];
   let foldT = -1, t = 0;
+  const in_ = to.sleepers?.length ? 12 : -4; // (a crown with nobody on it: its very edge too)
   while (t < 9) {
     if (foldT < 0 && f.mode !== 'perch' && f.x >= fold) foldT = t;
     const held = foldT < 0 || t - foldT >= drop - 1e-6;
@@ -21,7 +22,7 @@ function tryWave(f0: Flight, fold: number, drop: number, to: Crest, row: SwoopRo
     swoopStep(f, held, T, DT, ev, leap); t += DT;
     path.push({ t, x: f.x, y: f.y, held, mode: f.mode });
     if (f.y > T.at(f.x) - 4 && nest.some((n) => Math.abs(f.x - dip.x - n) < SLEEPER.near)) return { f, path, ok: false, by: 0 };
-    if (f.mode === 'down' || (f.mode === 'perch' && t > 0.1)) { const at = bed ? Math.abs(f.x - to.x - (bed[0] + bed[1]) / 2) : 1e9; return { f, path, ok: f.mode === 'perch' && !!bed && f.x - to.x > bed[0] + 12 && f.x - to.x < bed[1] - 12, by: -at }; }
+    if (f.mode === 'down' || (f.mode === 'perch' && t > 0.1)) { const at = bed ? Math.abs(f.x - to.x - (bed[0] + bed[1]) / 2) : 1e9; return { f, path, ok: f.mode === 'perch' && !!bed && f.x - to.x > bed[0] + in_ && f.x - to.x < bed[1] - in_, by: -at }; }
     if (!bed && f.x >= to.x) return { f, path, ok: f.y < to.y - 12, by: to.y - f.y };
     if (bed && f.x > to.x + to.flat[1]) return { f, path, ok: false, by: -1e9 };
   }

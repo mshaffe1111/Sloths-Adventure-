@@ -11,6 +11,7 @@ import { drawLeafBit } from '../leafSprites.ts';
 import { warmHeroRope } from '../heroRope.ts';
 import { drawBreath, drawMast, Lungs } from '../swoopBreath.ts';
 import { drawCanopy, RIG_OVER, SwoopRig } from '../swoopRig.ts';
+import { drawNearWindow, QUIET, type Watcher } from '../swoopQuiet.ts';
 import { darkAt, drawFoot, drawGrowingLeaf, drawLaidLeaf, ENDS } from '../swoopEnds.ts';
 import { bedsOn, crestsOf, dipOf, leapFrom, newFlight, SLEEPER, SWOOP, swoopStep, treetopsOf, type Crest, type Flight, type SwoopEvent, type SwoopRow, type Treetops } from '../swoop.ts';
 import { shadowAt, shadowWay, type WayPoint } from '../swoopShadow.ts';
@@ -100,6 +101,10 @@ export class SwoopPiece implements StagePiece {
   part: 'walks' | 'takes' | 'flies' | 'lays' | 'foot' = 'flies';
   private since = 0;
   private ranIn = false;
+  /** the quiet place: how long he has stood there still, his thumb off, and since when the one in the window has noticed (game time) */
+  readonly watcher: Watcher = { still: 0, seen: NaN };
+  /** how far the second shadow has come in (0 to 1): it is not there while he stands in the quiet place */
+  private comes = 0;
   private back: { t: number; x: number; y: number; stays: boolean; lies: number; flies: number; /** a gust has him, the leaf open */ gust: boolean; up: boolean } | null = null;
   private readonly rig = new SwoopRig();
   private t = 0;
@@ -159,6 +164,7 @@ export class SwoopPiece implements StagePiece {
     // (nobody hangs there for ever: missed the last gap this often, and he need not even let go: over the middle of it the leaf sets him down)
     if (!this.back && this.nearBy() && this.missed >= AGAIN.enough && (f.mode === 'glide' || f.mode === 'rise') && f.x > this.past - 70) f.mode = 'settle';
     // (dim till it is time; one swell to let go, as he comes to where he should; dim; one swell to open. "Here" is not "now": W8-PITCH-2)
+    if (this.crests[this.crest].quiet && Number.isNaN(this.watcher.seen)) { const w = this.watcher; w.still = f.mode === 'perch' && !held && !this.back ? w.still + dt : 0; if (w.still >= QUIET.still) w.seen = host.t; }
     { const c = this.crests[this.crest], on = f.x - c.x - c.flat[1], calls = !this.back && this.nearBy() && this.missed >= CALL.after && f.mode !== 'settle' && (f.mode === 'dive' || !f.dropped), now = f.mode === 'dive' ? on > 0 && this.tops.at(f.x) - f.y < CALL.low : f.mode !== 'perch' && on > CALL.at[0] && on < CALL.at[1]; this.call += ((calls ? (now ? 1 : CALL.dim) : 0) - this.call) * Math.min(1, dt / CALL.swells); }
     // ── how he lies in the air, and how far the leaf is open
     if (!this.back) this.rig.step(dt, f, null);
@@ -302,8 +308,8 @@ export class SwoopPiece implements StagePiece {
     if (this.done || this.part === 'walks' || this.part === 'foot' || (this.f.mode === 'perch' && !this.back)) return false;
     return this.rig.draw(ctx, this.f.x, this.f.y, this.t);
   }
-  /** the second shadow as he is now, or null: it is not here yet, or gone */
-  other(): WayPoint | null { return this.way && Number.isNaN(this.up) && this.crest >= this.row.shadow! - 1 && this.f.x > this.way[0].x - 260 && Number.isNaN(this.home) && !this.back ? shadowAt(this.way, this.f.x) : null; }
+  /** the second shadow as he is now, or null: it is not here yet, or gone. From a quiet place on only once he is in the air again: the window first, then the shadow */
+  other(): WayPoint | null { return this.way && Number.isNaN(this.up) && this.crest >= this.row.shadow! - (this.crests[this.row.shadow!].quiet ? 0 : 1) && this.f.x > this.way[0].x - 260 && Number.isNaN(this.home) && !this.back && !(this.crests[this.crest].quiet && this.f.mode === 'perch') ? shadowAt(this.way, this.f.x) : null; }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, f = this.f, last = this.crests[this.crests.length - 1];
     if (layer === 'screen') { const a = this.dark(); if (a > 0) { ctx.fillStyle = `rgba(13, 15, 20, ${a.toFixed(3)})`; ctx.fillRect(0, 0, v.w, v.h); } return; }
@@ -313,6 +319,7 @@ export class SwoopPiece implements StagePiece {
       // (seen only from up here: the higher he swoops the more of it)
       if (this.way && this.crests[this.peak - 1]) drawWindow(ctx, this.crests[this.peak], f.x - this.crests[this.peak - 1].x, this.crests[this.peak - 1].y - f.y, host.t, this.gray);
       if (this.way) { drawMoonStone(ctx, last.x + 40, last.y, v, this.gray); drawHanging(ctx, last.x + 78, last.y, host.t - this.up, host.t - this.home, Number.isNaN(this.home) ? NaN : f.x); drawGap(ctx, last, v, this.call); }
+      for (const c of this.crests) if (c.quiet && c.x + 700 > v.x && c.x < v.x + v.w + 200) drawNearWindow(ctx, c, host.t, this.watcher, this.gray);
       for (const m of this.masts) if (m.x > v.x - 90 && m.x < v.x + v.w + 90) drawMast(ctx, m.x, m.y, m.foot, host.t - m.found, this.gray);
       if (layer === 'under') return;
     }
@@ -327,7 +334,8 @@ export class SwoopPiece implements StagePiece {
       if (this.part !== 'walks') for (let i = this.crest + 1; i < this.crests.length; i++) { const c = this.crests[i]; if ((c.land || i === this.crests.length - 1) && c.y > v.y + v.h - 6) { drawMistShadow(ctx, c, v); break; } }
       const at = this.soonOver(); drawMistSleepers(ctx, this.asleep.filter((q) => q.dip === at), v);
       const o = this.other();
-      if (o) { this.wings += ((o.held ? 1 : 0) - this.wings) * 0.35; drawBigShadow(ctx, this.tops, o.x, this.tops.at(o.x) - o.y, this.wings, host.t, v); }
+      this.comes = o ? Math.min(1, this.comes + 1 / 18) : 0;
+      if (o) { this.wings += ((o.held ? 1 : 0) - this.wings) * 0.35; const g = ctx.globalAlpha; ctx.globalAlpha = g * this.comes; drawBigShadow(ctx, this.tops, o.x, this.tops.at(o.x) - o.y, this.wings, host.t, v); ctx.globalAlpha = g; }
       if (this.done && !this.way) return;
       // (standing he holds it furled by its stalk, like an umbrella)
       if (f.mode === 'perch' && !this.back && this.part !== 'walks' && this.part !== 'lays') { ctx.save(); ctx.translate(f.x + 17, f.y - 26); ctx.rotate(0.12); ctx.scale(0.86, 0.86); drawCanopy(ctx, this.rig.open, 1.5); ctx.restore(); }

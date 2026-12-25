@@ -3,6 +3,18 @@
 On Matt's phone: the fifth hash, 7:16 PM, code `2a9d450144951fb69a2edbb18e5c0d0ad9dd1605` on t-eng-swim. The section just below is newer and not on his phone. Page: `python3 tools/testlink/build.py --toy w86`. It opens on the PLAIN GRAY SKETCH (no paint, no bar, no hearts); the switch has six empty waves, landing alone, on and on, and the whole flight on the painted wood for the workshop.
 Pictures: `last-bed.webp` (from the last crest to the end, both ways up), `dips-sideways.webp` (the two dips with sleepers, the phone turned), `sketch-upright.webp`, `sketch-sideways.webp`, `whole-upright.webp` (painted, the big shadow still a butterfly in it), `parachute.jpg`. Numbers: `hands.txt`.
 
+## The quiet place, in gray (9:20 PM)
+In every whole flight on the switch. Pictures: `quiet-place.webp`. Code: `swoopQuiet.ts`.
+- **The highest crown of the wood,** and from there on every crown is lower. He is set down there. In the tree across the gap the lit window, as high as his own eyes: somebody walks up and down in it, eleven steps, a turn, eleven back.
+- **He stands still, his thumb off, for 1.1 s: so does somebody.** The figure ends its step, turns, comes up to the pane, looks out for 1.9 s, steps aside. The window stays lit and empty, and nobody comes back to it. Two points on its head; nothing says who.
+- **He flies straight on: nobody has noticed him,** they walk on. A test asks both.
+- **The second shadow is not there before he has left this crown.** First the window, then the shadow. Until now it came in on the way up to it.
+- **Sideways the time bar hung over the window;** it is 100 px lower than first drawn, and clear of it both ways up.
+- **The waves after it are tuned anew,** because the shadow's own way had come out with less room: a slow hand lost 14 tries behind it in 20 flights, now 1. The flight was changed, not the test. 40 flights a hand, all there: 0.3 s 0 lost in the middle and 3 at most in 9 of 10, 0.5 s 1 and 3.
+- **Time, honestly:** it adds 2 s for who flies on and about 6 s for who stands and looks; I had guessed 14. Start to door on the page 1:42 with two tries lost, flying straight on. Without a loss about 1:29, or 1:34 with the look.
+- The window is painted by nobody yet: in the painted flight it is the same drawing on a dark tree.
+- Tests: swoop 33, one new; with five neighbours 117 pass, 0 fail. A wider sweep was begun and stopped by me before it told anything: the last whole one is from 874195194.
+
 ## The painted trial, flown whole (9:07 PM)
 On the switch: "All of it, on the painted wood" (8-64), from the brink to the door. Strips: `painted-upright.webp`, `painted-sideways.webp`: twelve moments of one flight each way up, by my hand of numbers (0.3 s late, two tries lost). With ART-W6's crowns and squirrels (9f466022e).
 - **The sea sky is in the engine now** (`w8glide`, far and sky; its middle strip is empty), for this toy only. Clouds over the horizon only; under it the sea, and on it the moon's light. Made by `tools/art/w8/glidesky.py`.
