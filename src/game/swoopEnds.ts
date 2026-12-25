@@ -9,8 +9,10 @@ import { drawCanopy } from './swoopRig.ts';
 export const ENDS = {
   /** he takes the leaf: looks up at it, and the picture opens to the flight's width (s) */
   takes: 0.9,
-  /** the thumb he ran in with still lies there so long after: it is a hold (s) */
-  means: 1.6,
+  /** he takes it as soon as he is under it, this far before the stalk (px), and steps up to that */
+  under: 78,
+  /** the thumb he ran in with still lies there, though it never stirs: so long after he took the leaf it is a hold (s) */
+  means: 1.3,
   /** HE LAYS IT OVER THE SMALLEST ONE, slowly: it opens in his paw, goes over, and from this share on sinks down on it; it settles, and he looks a moment (s) */
   over: 2.4,
   sinks: 0.66,

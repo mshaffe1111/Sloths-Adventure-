@@ -26,6 +26,7 @@ export class AnyFinger implements ThumbReader {
   private readonly on = new Set<number>();
   private readonly ran = new Set<number>();
   running = false;
+  readonly wantsOld = true as const;
   get held(): boolean { return this.on.size > 0; }
   /** is a thumb there that has lain there since before */
   get lies(): boolean { return this.ran.size > 0; }
@@ -59,6 +60,8 @@ const FOUND = [12, 19] as const;
 /** ... he is down on the last bed; he is at the door; and they are awake: two notes too near each other, low */
 const HOME = [0, 7, 12] as const, DOOR = [7, 12, 16] as const, WOKE = [-5, -4] as const;
 const notes = (all: readonly number[]): void => { for (const n of all) sound.playRoadStep(n); };
+/** LOST IN THE SAME VALLEY so often, air rises out of it, so much; and after so many more, all of it (swoop.ts SWOOP.air; W8-PITCH-2 lost 25 in one valley, the lead: "quietly") */
+const AIR = { after: 3, some: 0.65, all: 5 } as const;
 /** he is up on a dead top if he comes this near its middle, at most this much under its tip or over it (px), and not faster up than this (px/s) */
 const MAST = { wide: 58, short: 45, over: 45, fast: 420 } as const;
 /** somebody asleep: where, on which crown (or in which wave's dip), and when he woke */
@@ -165,6 +168,8 @@ export class SwoopPiece implements StagePiece {
       return;
     }
     for (const q of this.lungs) { const was = q.out; q.step(dt, f.mode !== 'perch' && q.i === this.crest + 1 ? q.c.x - q.c.flat[0] - f.x : null, q.over(f.x)); if (q.out && (!was || q.t === 0) && q.over(f.x)) sound.playSleepersBreathe(); }
+    // (what is seen of it: now and then a leaf that goes up)
+    { const a = this.tops.air = this.airOver(); if (a && f.x > a.x0 - 60 && f.x < a.x1 && Math.floor(host.t * 30) % Math.round(7 / a.k) === 0 && this.bits.length < 30) { const n = Math.floor(host.t * 30), x = Math.max(a.x0, Math.min(a.x1, f.x + 40 + ((n * 37) % 130) - 50)); this.bits.push({ x, y: this.tops.at(x) - 8, vx: 8 - (n % 5) * 5, vy: -150 - 130 * a.k, at: host.t, c: n, r: n }); } }
     const wasY = f.y;
     this.out.length = 0;
     const under = f.y > this.tops.at(f.x) - 6;
@@ -205,13 +210,13 @@ export class SwoopPiece implements StagePiece {
   private onFoot(host: PieceHost): boolean {
     const f = this.f, p = host.player, c = this.crests[0], t = host.t - this.since;
     if (this.part === 'walks') {
-      if (p.x < this.grows - 26 || (!p.grounded && p.x < c.x + c.flat[1] - 20)) return true;
+      if (p.x < this.grows - ENDS.under || (!p.grounded && p.x < c.x + c.flat[1] - 20)) return true;
       Object.assign(f, { x: Math.min(p.x, c.x + c.flat[1] - 22), y: c.y, vx: 0, vy: 0, mode: 'perch', stale: true }); this.part = 'takes'; this.since = host.t; sound.playVineGrab(); this.throwLeaves(host.t, 5, 0.5);
       this.took = true; this.thumb.running = true; host.thumbs?.(this.thumb); return true;
     }
     if (this.part === 'takes') {
       // (whatever thumb comes down from now on is a hold, and he is off as soon as the leaf is his: the one he ran in with may lie there, or lift, or be another one. Nobody waits for it)
-      f.stale = false;
+      f.stale = false; f.x += Math.max(0, Math.min(this.grows - 24 - f.x, 150 / 30));
       if (t < ENDS.takes) return true;
       this.part = 'flies'; return false;
     }
@@ -280,6 +285,13 @@ export class SwoopPiece implements StagePiece {
     this.sentBack++;
     if (free) return;
     this.lost++; this.missed++; host.fell?.();
+  }
+  /** the air that rises out of the valley he is over: over who sleeps there always a little; and after so many falls in the same one, out of any */
+  private airOver(): Treetops['air'] {
+    const w = this.row.waves[this.crest], a = this.crests[this.crest], b = this.crests[this.crest + 1]; if (!w || !b || this.nearBy()) return undefined;
+    // (behind a tree that breathes the breath helps first, and a miss there may have cost nothing: so counted by how often he came back, and one later)
+    const n = a.breath ? this.backs - 1 : this.missed, k = Math.max(w.warm ?? 0, n >= AIR.all ? 1 : n >= AIR.after ? AIR.some : 0);
+    return k > 0 ? { k, x0: a.x + a.flat[1] + 10, x1: b.x - b.flat[0] + 10, top: b.y } : undefined;
   }
   /** the next bed lies straight under this crest: he is thrown back to its very edge, so that he may let go again at once */
   private nearBy(): boolean { const w = this.row.waves[this.crest]; return !!w && w.air < 360; }

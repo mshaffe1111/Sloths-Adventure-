@@ -61,6 +61,9 @@ export const SWOOP = {
   off: 230,
   /** the breath over, the leaf spills: he sinks this much faster for so long (share, s), if he does not let go: who only floats comes down short of the next crown */
   spills: [1.35, 1],
+  /** AIR THAT RISES OUT OF A VALLEY he has fallen into again and again (the piece says where and how much, Treetops.air): folded he falls so much less fast (share, at 1), and this near the leaves (px) no faster
+   *  than this (px/s), so that a late thumb is in time; and the leaf open, it carries him so far over the next crown's leaves (px) */
+  air: { slows: 0.22, near: 190, most: 270, over: 60 },
   inside: 18,
   dared: 115,
 } as const;
@@ -92,7 +95,7 @@ export interface Flight {
   stale: boolean;
 }
 /** the treetops: the height of the leaves at x, and how steep they are there */
-export interface Treetops { at(x: number): number; slope(x: number): number; /** is this a crown, level, where he may stand */ crown(x: number): boolean; /** the last one of all: opened over it from ever so high the leaf sets him down, there is nowhere further to swoop to */ last?(x: number): boolean; /** a crown to rest on: sailing over it he is set down */ rests?(x: number): boolean; /** the middle of the one free place on the last crown, between those who sleep there (x) */ free?: number; /** warm breath from below: an open leaf is carried up here this fast (px/s; 0: none) */ lift?(x: number, y: number): number; /** and on so slowly that it comes to the crown's edge as the breath ends (px/s) */ drift?(x: number): number; /** the hill's near side is bare here: nobody slides up over it */ bare?(x: number, y: number): boolean }
+export interface Treetops { /** rising air from x0 to x1, `k` how much (0 to 1), out of a valley with a crown `top` high (y) beyond it */ air?: { k: number; x0: number; x1: number; top: number }; at(x: number): number; slope(x: number): number; /** is this a crown, level, where he may stand */ crown(x: number): boolean; /** the last one of all: opened over it from ever so high the leaf sets him down, there is nowhere further to swoop to */ last?(x: number): boolean; /** a crown to rest on: sailing over it he is set down */ rests?(x: number): boolean; /** the middle of the one free place on the last crown, between those who sleep there (x) */ free?: number; /** warm breath from below: an open leaf is carried up here this fast (px/s; 0: none) */ lift?(x: number, y: number): number; /** and on so slowly that it comes to the crown's edge as the breath ends (px/s) */ drift?(x: number): number; /** the hill's near side is bare here: nobody slides up over it */ bare?(x: number, y: number): boolean }
 /** what happened this step */
 export type SwoopEvent = { what: 'fold' | 'open' | 'catch' | 'top' | 'leap' | 'soft' | 'thump' | 'flank' | 'climb'; v: number };
 
@@ -141,9 +144,10 @@ export function swoopStep(f: Flight, held: boolean, T: Treetops, dt: number, out
   else if (f.mode !== 'glide') f.spill = 0;
   else f.spill = Math.max(0, f.spill - dt);
   // ── the way he goes
+  const air = T.air && T.air.k > 0 && f.x > T.air.x0 && f.x < T.air.x1 ? T.air : undefined;
   if (f.mode === 'dive') {
-    const warm = T.last?.(f.x) && !T.rests?.(f.x), most = warm ? S.warm[1] : S.most;
-    f.vy = f.vy > most ? Math.max(most, f.vy - 2600 * dt) : Math.min(most, f.vy + ((warm ? S.warm[0] : S.fall) / (T.crown(f.x) ? kind : 1)) * (f.vy < 0 ? 1.5 : 1 - Math.pow(f.vy / most, 3)) * dt);
+    const warm = T.last?.(f.x) && !T.rests?.(f.x), near = air ? Math.max(0, Math.min(1, 1.35 * (1 - (T.at(f.x) - f.y) / S.air.near))) * air.k : 0, most = warm ? S.warm[1] : air ? S.most * (1 - S.air.slows * air.k) * (1 - near) + S.air.most * near : S.most;
+    f.vy = f.vy > most ? Math.max(most, f.vy - (air ? 7000 : 2600) * dt) : Math.min(most, f.vy + ((warm ? S.warm[0] : S.fall) / (T.crown(f.x) ? kind : 1)) * (f.vy < 0 ? 1.5 : 1 - Math.pow(f.vy / most, 3)) * dt);
     f.vx += (S.across - f.vx) * Math.min(1, S.settle * dt);
   } else if (f.mode === 'turn') {
     let v = Math.hypot(f.vx, f.vy), a = Math.atan2(f.vy, f.vx);
@@ -151,7 +155,7 @@ export function swoopStep(f: Flight, held: boolean, T: Treetops, dt: number, out
     // (what the turn takes or gives, it takes evenly all the way round)
     v *= k; f.left /= k; a = Math.max(to, a - go);
     f.vx = v * Math.cos(a); f.vy = v * Math.sin(a);
-    if (a <= to + 1e-6) f.mode = 'rise';
+    if (a <= to + 1e-6) { f.mode = 'rise'; if (air) f.vy = Math.min(f.vy, -Math.sqrt(2 * S.rise * Math.max(0, f.y - air.top + S.air.over)) * (0.8 + 0.2 * air.k)); }
   } else if (f.mode === 'rise') {
     f.vy += S.rise * (-f.vy < S.hang[1] ? S.hang[0] : 1) * dt;
     f.vx += ((free === undefined ? S.cruise : bears) - f.vx) * Math.min(1, (free === undefined ? 1.8 : 4) * dt);
@@ -249,7 +253,7 @@ export interface Crown {
 }
 /** A WAVE: so much air between his crown and the next (px, edge to edge, a basin not counted), its dip this deep under the lower of the two, and the next this much higher (px; under 0, lower).
  *  NO TWO ALIKE IN A ROW: a narrow shallow one wants a short fold, a wide deep one a long one, so no steady beat fits them and he has to look */
-export interface Wave { air: number; deep: number; up: number; /** the crown it comes to */ crown?: Crown; /** who sleeps in the dip, each one's middle from its bottom: leaves brushed beside one wake them all */ nest?: readonly number[]; /** its bottom is level this far to each side (unset: 0): room to sweep across over a nest */ basin?: number }
+export interface Wave { air: number; deep: number; up: number; /** the crown it comes to */ crown?: Crown; /** who sleeps in the dip, each one's middle from its bottom: leaves brushed beside one wake them all */ nest?: readonly number[]; /** its bottom is level this far to each side (unset: 0): room to sweep across over a nest */ basin?: number; /** warm air rises out of it from the first (0 to 1; SWOOP.air): over who sleeps there, and where he is still learning */ warm?: number }
 /** ONE FLIGHT OVER THE TREETOPS, as a level lays it (direct/lay.ts Beat.swoop): from the tree he stands on at (x, y), wave by wave to the one he comes down on */
 export interface SwoopRow {
   x: number;

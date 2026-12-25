@@ -68,6 +68,30 @@ export function person(o: Person, seed: number, follows = false): Hand {
     return down;
   };
 }
+/** A HAND THAT NEVER LEARNS (as W8-PITCH-2 flew the page, 12-24; the lead: "that hand is my measure for an ordinary child"): it lets go when it sees him over the edge and opens when it sees him `opens` px over
+ *  the bottom of the dip, and each time its thumb comes that much later, anything from `from` to `to` s, however often it goes wrong. Over a bed it reckons with the middle of its own lateness, as anybody does
+ *  who can see where he will come down */
+export function neverLearns(from: number, to: number, seed: number, opens = 250): Hand {
+  const r = rng(seed * 104729 + 11), mean = (from + to) / 2, late = () => from + (to - from) * r();
+  let down = false, want = false, due = -1, wait = 0.5, folded = -1;
+  const say = (w: boolean, t: number) => { want = w; due = t + late(); };
+  return (q, t) => {
+    const f = q.f, c = q.crests;
+    if (f.mode === 'perch' || f.mode === 'down') { due = -1; folded = q.crest - 1; if (f.mode === 'down' || f.stale) { down = false; wait = t + 0.35; } else if (t > wait && breathes(q, mean)) down = true; return down; }
+    if (due >= 0 && t >= due) { down = want; due = -1; }
+    if (due >= 0) return down;
+    const next = c.findIndex((k, z) => z > q.crest && (k.land || z === c.length - 1)), L = next === q.crest + 1 ? c[next] : undefined;
+    if (L) {
+      const b = bed(L), mid = L.x + (b[0] + b[1]) / 2, x = f.x + SWOOP.cruise * mean, h = L.y - f.y - f.vy * mean;
+      if (down && f.mode === 'glide' && h > 0 && f.x > L.x - L.flat[0] - 330) { const drop = x + (SWOOP.across + 20) * Math.sqrt((2 * Math.max(0, h - 40)) / SWOOP.fall) + 14, sail = x + (h / SWOOP.sink) * SWOOP.cruise; if (drop >= mid && sail > mid + 34) { say(false, t); return down; } }
+      if (!down && f.mode === 'dive' && f.x > L.x - L.flat[0] - 60) { const v = f.vy + SWOOP.fall * mean; if (L.y - f.y - ((f.vy + v) / 2) * mean < 95 + v * 0.03) say(true, t); return down; }
+    }
+    let j = 0; c.forEach((k, z) => { if (k.x + k.flat[1] - 48 <= f.x + 5) j = z; });
+    if (down && j > folded && j < c.length - 1 && f.x > c[j].x + c[j].flat[1] && f.x < c[j].x + c[j].flat[1] + 330 && (f.mode === 'glide' || f.mode === 'rise') && !(L && bottomless(q, j))) { folded = j; say(false, t); }
+    else if (!down && f.mode === 'dive' && bottom(q, f.x) - f.y < opens) say(true, t);
+    return down;
+  };
+}
 /** standing on the rim of a tree that breathes he waits till he has seen them begin to breathe out */
 const breathes = (q: SwoopPiece, late: number): boolean => { const l = q.lungs.find((k) => k.i === q.crest); return !l || q.f.y < l.c.y - 20 || (l.out && l.t >= late && l.t < late + 0.35); };
 const bed = (c: SwoopPiece['crests'][number]): [number, number] => bedsOn(c).reduce((a, b) => (b[1] - b[0] > a[1] - a[0] ? b : a));

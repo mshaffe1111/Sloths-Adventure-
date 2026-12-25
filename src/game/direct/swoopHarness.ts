@@ -28,18 +28,19 @@ const TREES: readonly Wave[] = [
   { air: 600, deep: 450, up: 120, crown: { flat: [110, 130], mast: [-230, 270] } },
 ];
 const WHOLE: readonly Wave[] = [
-  { ...SIX[0], deep: 450 }, { ...SIX[1], air: 470 }, FAMILY, HIGH,
-  // sleepers at the bottom of the dips: up again over their heads. By the first crown the bough throws him to a window is lit
-  { air: 420, deep: 345, up: -20, nest: [-20, 24], basin: 80, crown: { flat: [50, 64] } }, { air: 440, deep: 460, up: -40, crown: { flat: [46, 54] } },
-  { air: 440, deep: 360, up: -20, nest: [0], basin: 80, crown: { flat: [76, 60] } },
+  // (a little warm air rises here for everybody, while he learns: the lead, 12-24, after a hand 0.3 s late that lost 22 in 152 s)
+  { ...SIX[0], deep: 450, warm: 0.3 }, { ...SIX[1], air: 470, warm: 0.3 }, { ...FAMILY, warm: 0.3 }, { ...HIGH, warm: 0.3 },
+  // sleepers at the bottom of the dips: up again over their heads, on the warm air that rises from them. By the first crown the bough throws him to a window is lit
+  { air: 420, deep: 345, up: -20, nest: [-20, 24], basin: 80, warm: 0.7, crown: { flat: [50, 64] } }, { air: 440, deep: 460, up: -40, warm: 0.3, crown: { flat: [46, 54] } },
+  { air: 440, deep: 360, up: -20, nest: [0], basin: 80, warm: 0.7, crown: { flat: [76, 60] } },
   // up on a warm breath, three times
   ...TREES,
   // a bed between two families
   { air: 420, deep: 360, up: -130, crown: { flat: [170, 300], land: true, sleepers: [-140, -94, 168, 214, 260], spring: 480 } },
   // THE QUIET PLACE, the highest crown of all, the window near; and only then the second shadow
   { ...HIGH, up: 200, crown: { flat: [100, 50], land: true, rest: true, quiet: true } },
-  // the second shadow: a long one, two short ones
-  { air: 580, deep: 500, up: -40, crown: { flat: [70, 50] } }, { air: 390, deep: 370, up: -50, crown: { flat: [44, 60] } }, { air: 400, deep: 350, up: -65, crown: { flat: [90, 70], land: true, rest: true, spring: 35 } },
+  // the second shadow: a long one, two short ones, a little warm air in each: who follows it misses nothing
+  { air: 580, deep: 500, up: -40, warm: 0.35, crown: { flat: [70, 50] } }, { air: 400, deep: 380, up: -70, warm: 0.35, crown: { flat: [44, 60] } }, { air: 400, deep: 350, up: -65, warm: 0.35, crown: { flat: [90, 70], land: true, rest: true, spring: 35 } },
   // the longest fall, one low bough, nine asleep, room for one
   { air: 145, deep: 30, up: -470, crown: { flat: [150, 436], land: true, sleepers: [-124, -76, 128, 174, 220, 266, 312, 358, 404], small: 128 } },
 ];

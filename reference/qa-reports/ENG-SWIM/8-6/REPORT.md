@@ -3,6 +3,18 @@
 On Matt's phone: the fifth hash, 7:16 PM, code `2a9d450144951fb69a2edbb18e5c0d0ad9dd1605` on t-eng-swim. The section just below is newer and not on his phone. Page: `python3 tools/testlink/build.py --toy w86`. It opens on the PLAIN GRAY SKETCH (no paint, no bar, no hearts); the switch has six empty waves, landing alone, on and on, and the whole flight on the painted wood for the workshop.
 Pictures: `last-bed.webp` (from the last crest to the end, both ways up), `dips-sideways.webp` (the two dips with sleepers, the phone turned), `sketch-upright.webp`, `sketch-sideways.webp`, `whole-upright.webp` (painted, the big shadow still a butterfly in it), `parachute.jpg`. Numbers: `hands.txt`.
 
+## No valley holds anybody; and a thumb that lies quite still (9:59 PM)
+The lead, after W8-PITCH-2 lost 22 in 152 s with a thumb 0.22 to 0.38 s late and did not get home: that hand is the measure for an ordinary child; through any valley within 6 tries, and home in one play.
+- **Their hand is a tool now** (`neverLearns`, tools/inspect/swoopPeople.ts): it lets go over the edge, opens when it sees him a fixed height over the bottom, each time that much too late, and never learns. On the code before it stood in the valley after the first rest, or in the one with the first sleepers, for the whole five minutes, as they did.
+- **Air rises out of a valley he has fallen into three times,** all of it after five: folded he falls more slowly near the leaves, and opened it carries him over the next crown. A few leaves go up with it; nothing else tells of it. Behind a breathing tree it comes one try later, after the trees' own help. The trees' numbers are as they were.
+- **A little of it for everybody:** in the first four waves (0.3 of it), over the two dips with sleepers (0.7: warm air rises from who sleeps there, as over the last bed), and behind the second shadow (0.35).
+- **Measured, 24 flights each:** 0.22 to 0.38 s late, opening 200, 225 or 250 px over the bottom: all 72 home, never more than 5 lost in one valley; lost in the middle 23, 13 and 9; 196, 161 and 131 s. 0.1 to 0.26 s late: 0 to 1 lost in the middle, 3 at most.
+- **People who look are hardly helped:** ordinary hand 0 lost in the middle and 3 at most in 9 of 10, slow hand 1 and 2.
+- **The price:** 27 of 289 steady beats now get through the whole flight in three minutes (11 before), with 5 to 17 tries lost, none under 118 s; at random 1 of 100 (before: 0).
+- **A thumb that was down before he took the leaf and never stirs is known at once** now (the touch layer tells a mode that asks for it, `wantsOld`; no other mode asks), and 0.4 s after the leaf is his it is a hold. On the built page with a sent finger that never moves, the running one and a second one, both ways up: he flies.
+- He takes the leaf as soon as he is under it (52 px earlier) and steps up to the stalk.
+- Tests: 38 files 367 pass, 0 fail (one new, for that hand).
+
 ## Nobody is woken: he is quiet, and World 8's plants are off (9:52 PM)
 The lead on `ending.webp`: he stands there as if he were shouting. Pictures: `ending.webp` (new, gray and painted).
 - **It was a yawn,** the big one he does when he has stood still for four seconds. The game never counted his flying as moving, so he yawned the moment he came down, on any crown. He stays awake and quiet all through 8-6 now, and turns to the little one as the leaf comes down on it.

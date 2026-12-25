@@ -21,6 +21,7 @@ import { seen } from '../../tools/inspect/swoopSeen.ts';
 import type { Person } from '../../tools/inspect/swoopPeople.ts';
 import { onBreath } from '../../tools/inspect/swoopBreathSeen.ts';
 import { chance, clock, flyWith, HOLDS, NEVER, PEOPLE, person, windowOf } from '../../tools/inspect/swoopHands.ts';
+import { neverLearns } from '../../tools/inspect/swoopPeople.ts';
 
 const DT = 1 / 30, SIX = swoopRow('six'), WHOLE = swoopRow('whole'), LAND = swoopRow('land'), AIR = swoopRow('breath');
 const hostAt = (): PieceHost & { t: number } => ({ t: 0, player: {}, shake() {}, fell() {}, respawnAt() {}, thumbs() {} }) as unknown as PieceHost & { t: number };
@@ -225,6 +226,13 @@ test('people get there: an ordinary hand and a slow one; behind the second shado
   }
 });
 
+test('no valley holds anybody: a hand 0.22 to 0.38 s late that never learns is through each within six tries, and home (W8-PITCH-2 lost 25 in one; the lead: "that hand is my measure for an ordinary child")', () => {
+  for (const opens of [200, 225, 250]) for (let s = 1; s <= 8; s++) { const f = flyWith(WHOLE, neverLearns(0.22, 0.38, s, opens), 300); assert.ok(f.done && f.fell.every((n) => n <= 5), `opens ${opens}, hand ${s}: ${f.done ? 'home' : 'not home'}, ${f.fell.join(' ')}`); }
+  for (const opens of [200, 225, 250]) { const f = flyWith(WHOLE, neverLearns(0.25, 0.25, 1, opens), 300); assert.ok(f.done && f.fell.every((n) => n <= 5), `always 0.25 s, opens ${opens}: ${f.fell.join(' ')}`); }
+  // (the air is there only where he is, and only as much as he needs: at the first try over an empty dip in the second half, none)
+  const q = new SwoopPiece(WHOLE), host = hostAt(); q.crest = 7; Object.assign(q.f, { mode: 'glide', x: q.crests[7].x + 100, y: q.crests[7].y - 80, vx: 170, vy: 95 }); q.step(DT, host); assert.equal(q.tops.air, undefined);
+});
+
 test('the second shadow goes by HIS place: half a second on along a way that is true, whatever the clock says; and it folds before he should', () => {
   const way = wayOver(WHOLE, WHOLE.shadow)!, c = crestsOf(WHOLE), end = way[way.length - 1], bed = bedsOn(c[c.length - 1]).reduce((a, b) => (b[1] - b[0] > a[1] - a[0] ? b : a));
   assert.ok(end.mode === 'perch' && end.x > c[c.length - 1].x + bed[0] && end.x < c[c.length - 1].x + bed[1], 'it ends on the bed');
@@ -320,6 +328,7 @@ test('the first hold with the leaf in his paw flies him, however his thumbs come
     let leapt = NaN, folded = NaN;
     for (let t = -1; t < most; t += DT) {
       while (todo.length && todo[0][2] <= t + 1e-6) { const [w, id] = todo.shift()!, x = 90 + id * 200 + (w === 'move' ? 60 + t * 3 : 0); if (w === 'down') g.down(id, x, 700, t * 1000); else if (w === 'move') g.move(id, x, 700, t * 1000); else g.up(id, x, 700, t * 1000); }
+      if (g.active) g.tick(t * 1000);
       if (t >= -1e-6) p.x = row.x + 10;
       q.step(DT, host); host.t += DT;
       if (Number.isNaN(leapt) && q.log.some((e) => e.what === 'leap')) leapt = t; if (Number.isNaN(folded) && q.log.some((e) => e.what === 'fold')) folded = t;
@@ -334,7 +343,8 @@ test('the first hold with the leaf in his paw flies him, however his thumbs come
   at(fly([...run, ['down', 1, 1.4], ['up', 0, 3]]), 1.4, 'the other thumb, the first still lying there');
   at(fly([...run, ['move', 0, 0.4], ['down', 1, 1.3], ['move', 0, 1.5]]), 1.3, 'the other thumb, the first trembling');
   const two = fly([...run, ['move', 0, 0.4], ['down', 1, 1.3], ['move', 0, 1.8], ['move', 0, 2], ['up', 1, 2.2]]); assert.ok(Math.abs(two.folded - 2.2) < 0.12, `the other thumb lifts: he falls, whatever the first does (${two.folded.toFixed(2)})`);
-  const held = fly([...run, ['move', 0, 0.4], ['move', 0, 1], ['move', 0, 2], ['up', 0, 2.6]]); at(held, ENDS.means, 'it never lifts: a good while after it is a hold'); assert.ok(Math.abs(held.folded - 2.6) < 0.12);
+  const held = fly([...run, ['move', 0, 0.4], ['move', 0, 1], ['move', 0, 2], ['up', 0, 2.6]]); at(held, ENDS.means, 'it never lifts: 0.4 s after the leaf is his it is a hold');
+  assert.ok(ENDS.means <= ENDS.takes + 0.41); at(fly(run), ENDS.means, 'it never lifts, and never stirs'); at(fly([['down', 0, -0.9], ['move', 0, -0.8], ['up', 0, -0.4], ['down', 1, -0.1]]), ENDS.means, 'another one, pressed a moment before the leaf, and it never stirs'); assert.ok(Math.abs(held.folded - 2.6) < 0.12);
   assert.ok(Number.isNaN(fly([...run, ['move', 0, 0.4], ['up', 0, 0.7]]).leapt), 'nobody presses: he stands');
 });
 test('the way off: the leaf is laid over the smallest one, it goes dark, he is set down once at the foot of the wood with his thumbs his own again; the door ends it, not the flight', () => {

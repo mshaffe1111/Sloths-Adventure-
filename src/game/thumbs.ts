@@ -15,6 +15,8 @@ export interface ThumbReader {
   /** it lifted, or the browser took it away */
   up(id: number, t: number): void;
   reset(): void;
+  /** it wants to know at once of every finger that lies on the glass as it takes them, though none of them moves (`down` with `old`, at the next frame). Not said: with its next move, as ever (ENG-SWIM) */
+  readonly wantsOld?: true;
   /** it reads four ways and a tap and nothing else: the drawn pad shows that (PadController.tsx) */
   readonly four?: true;
 }

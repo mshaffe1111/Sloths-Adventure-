@@ -901,6 +901,8 @@ export class TouchGestures {
   /** call a few times a second while any finger is down: drives holds and undecided fingers that stopped moving */
   tick(t: number) {
     this.now = t;
+    const o = this.owner();
+    if (o?.wantsOld && this.fingers.size) { const lie = [...this.fingers.values()]; this.fingers.clear(); this.restate(); for (const f of lie) { this.owned.add(f.id); o.down(f.id, f.x, f.y, t, true); } }
     // a straight flick's climb has run its course (a steering thumb still climbing says so again on its next move)
     if (t >= this.flickClimbUntil) {
       this.flickClimbUntil = NaN;
