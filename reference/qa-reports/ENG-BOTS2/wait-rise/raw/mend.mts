@@ -1,0 +1,6 @@
+// mend.mts <part> <parts>: 2-2 child Normal seeds 1-40: the mend against waitRise off, breath on; and breath off with waitRise as it is, mended, off
+import fs from 'node:fs'; const [part, parts] = process.argv.slice(2); const S='/tmp/claude-0/s/827842345022/scratchpad/', W = `${S}pa/`;
+await import(W+'src/game/headlessDom.ts'); const { CAST_BOTS } = await import(W+'tools/inspect/castBots.ts'); const F: any = await import(W+'tools/inspect/firsttimer.ts');
+const J: any[] = []; for (let s = 1; s <= 40; s++) for (const m of ['asis', 'mend', 'off', 'B asis', 'B mend', 'B off']) J.push([s, m]);
+for (const [s, m] of J.filter((_, i) => i % +parts! === +part!)) { F.PAD_SKILL.waitRise = !m.endsWith('off'); F.PAD_SKILL.breath = !m.startsWith('B'); (globalThis as any).MEND = m.endsWith('mend'); let h = 0; const r = F.firstTimer('2-2', s, CAST_BOTS.child.normal, { cap: 1200, dotSetting: true, onFrame: (q: any) => { h = (h * 31 + Math.round(q.p.x * 64) + Math.round(q.p.y * 64) * 7) | 0; } });
+  fs.appendFileSync(`${S}mend.${part}.jsonl`, JSON.stringify({ seed: s, m, end: r.end, time: r.time, frames: h, lives: r.harms.filter((x: any) => x.kind === 'life').length, rescues: r.rescues }) + '\n'); }

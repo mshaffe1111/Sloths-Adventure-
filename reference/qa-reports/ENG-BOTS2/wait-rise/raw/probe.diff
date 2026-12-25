@@ -1,0 +1,23 @@
+diff --git a/tools/inspect/firsttimer.ts b/tools/inspect/firsttimer.ts
+index 4960406d64..618dde3eee 100644
+--- a/tools/inspect/firsttimer.ts
++++ b/tools/inspect/firsttimer.ts
+@@ -8097,7 +8097,7 @@ export class FirstTimerRun {
+       //  pad's: waiting it out waited his own pad under, barBots kid Normal seed 8 on the lit caps. Bar pads only: a breathing row is
+       //  turned to meet him just risen (breathAim.ts) and its wait is tuned to that; on 2-2 the same read cost the child (padRide.test's
+       //  waitRise plant, seed 1: as many lives with the skill as without))
+-      const inStep = BAR_SKILL.inStep && !!here.pad?.bar && !!next.pad.bar && here.pad.clock === next.pad.clock && (here.pad.shift ?? 0) === (next.pad.shift ?? 0);
++      const inStep = BAR_SKILL.inStep && ((globalThis as any).MEND ? !!here.pad && here.pad.by === 'beat' && next.pad.by === 'beat' : !!here.pad?.bar && !!next.pad.bar) && !!here.pad && here.pad.clock === next.pad.clock && (here.pad.shift ?? 0) === (next.pad.shift ?? 0);
+       if (!s.solid || (s.tell > 0 && !inStep)) ready = false;
+     }
+     // (CROSS-ON-THE-BREATH: from a floor that stays, the run of beat pads to the next floor that stays, and the breath left to cross it)
+@@ -8118,6 +8118,9 @@ export class FirstTimerRun {
+       const left = r.phase === 'off' ? r.left + warn : r.phase === 'warn' ? r.left : 0;
+       if (!Number.isFinite(across) || r.phase !== 'off' || left < across / PAD_FAIR.pace + PAD_FAIR.react - DT) ready = false;
+     }
++    { const W = (globalThis as any).WR; if (W && next.pad) { const s = shows(next), inS = BAR_SKILL.inStep && !!here.pad?.bar && !!next.pad.bar && here.pad.clock === next.pad.clock && (here.pad.shift ?? 0) === (next.pad.shift ?? 0); const rise = !s.solid || (s.tell > 0 && !inS);
++      let br = false; if (this.padSeen < 0 && next.pad?.by === 'beat' && here.pad?.by !== 'beat') { if (toEdge > stand) br = true; else { const row = this.sim.platforms.filter((q) => Math.abs(q.y - p.y) < 90 && (dir > 0 ? q.x >= edgeX - 4 : q.x + q.width <= edgeX + 4)).sort((a, b) => (dir > 0 ? a.x - b.x : b.x - a.x)); let to = NaN; for (const q of row) if (q.pad?.by !== 'beat') { to = dir > 0 ? q.x : q.x + q.width; break; } const across = Math.abs(to - edgeX), r = e.clock.read(next.pad.clock, next.pad.shift), def = (((this.sim.stage as any).clocks ?? []) as any[]).find((c) => c.id === next!.pad!.clock), stretch = who.setting === 'easy' ? Math.max(1, def?.easyStretch ?? 1) : 1, warn = (def?.phases.find((ph: any) => ph.name === 'warn')?.seconds ?? 0) * stretch, left = r.phase === 'off' ? r.left + warn : r.phase === 'warn' ? r.left : 0; br = !Number.isFinite(across) || r.phase !== 'off' || left < across / PAD_FAIR.pace + PAD_FAIR.react - DT; } }
++      W({ self: this, same: !!here.pad && here.pad.clock === next.pad.clock && (here.pad.shift ?? 0) === (next.pad.shift ?? 0), hereTell: shows(here).tell, hereUp: shows(here).solid, t, x: Math.round(p.x), next: next.id, by: next.pad.by, on: next.pad.on, hereBy: here.pad ? here.pad.by ?? 'pad' : 'stays', here: here.id, rise, down: !s.solid, tell: s.tell, br, seen: this.padSeen >= 0, atEdge: toEdge <= stand, toEdge: Math.round(toEdge) }); } }
+     if (!ready) { this.padSeen = -1; return approach(); }
+     // (from a floor that stays, he goes after his own reaction to it being ready; on a pad he is already going)
+     if (!here.pad) {

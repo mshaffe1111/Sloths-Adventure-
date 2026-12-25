@@ -1,0 +1,101 @@
+diff --git a/tools/inspect/padRide.test.ts b/tools/inspect/padRide.test.ts
+index fb8541b34c..6c8e981e4f 100644
+--- a/tools/inspect/padRide.test.ts
++++ b/tools/inspect/padRide.test.ts
+@@ -18,7 +18,7 @@ import test from 'node:test';
+ import assert from 'node:assert/strict';
+ import { padFaults } from '../../src/game/gen2/rideLay.ts';
+ import { PAD_SKILL } from './firsttimer.ts';
+-import { crossed, fixtureSeed, padRun, padStage, told, TOY_PADS, type ToyPad } from './padToys.ts';
++import { crossed, fixtureSeed, leaves, padRun, padStage, told, TOY_PADS, type ToyPad } from './padToys.ts';
+ import type { Setting, Tier } from './tierBots.ts';
+ 
+ const RUNS: Array<[Tier, Setting]> = [['middle', 'normal'], ['middle', 'easy'], ['child', 'normal'], ['child', 'easy']];
+@@ -65,6 +65,30 @@ for (const row of Object.keys(TOY_PADS) as ToyPad[]) {
+   });
+ }
+ 
++// (WAIT-FOR-THE-RISE proved by what it does, not by lives lost later: with CROSS-ON-THE-BREATH off on both sides, does he leave the bank at a
++//  pad that is under? Breath asks for the pad up AND time left to cross, so with it on waitRise never holds him alone at a floor that stays
++//  (2-2 child Normal, seeds 1-40: 297 hops, no frame), and pad to pad it stands him on his own sinking pad (240 of 240 in the water within
++//  1 s). Measured on 5006833d8c, 40 runs: 1 run with the skill leaves at a pad under, 22 without; over these 16: 0 and 7.
++//  reference/qa-reports/ENG-BOTS2/wait-rise/README.md)
++test('planted: with waitRise off (breath off with and without it), the rise pond has bots leave the bank at a pad that is under', () => {
++  const seed = fixtureSeed('rise');
++  const under = () => {
++    const at: string[] = [];
++    for (const [tier, setting] of RUNS) for (let v = 1; v <= PLANT_VARIANTS; v++) if (leaves('rise', tier, setting, seed, v).down > 0) at.push(`${tier} ${setting} v${v}`);
++    return at;
++  };
++  PAD_SKILL.breath = false;
++  try {
++    const on = under();
++    PAD_SKILL.waitRise = false;
++    const off = under();
++    assert.ok(off.length >= on.length + 4, `runs that left the bank at a pad under: with waitRise ${on.length} (${on.join(', ')}), without ${off.length} (${off.join(', ')})`);
++  } finally {
++    PAD_SKILL.waitRise = true;
++    PAD_SKILL.breath = true;
++  }
++});
++
+ // (ENG-PLANT-CI session 12, R-165.432 re-plant at the SAME bar, the lead's ruling (A): from CI-14 bfbe09494 on (bisected: green through
+ //  CI-13) the rise fixture's plant has no live case: on CI-15 0ec009b4d, middle / child / expert, both settings, variants 1-40, waitRise
+ //  on and off, 200 runs, none crossed on and failed off (CI-14 reads the latch afresh at the stone, the fresh read waits for the rise).
+diff --git a/tools/inspect/padToys.ts b/tools/inspect/padToys.ts
+index 7ff012940f..f4c7463dc1 100644
+--- a/tools/inspect/padToys.ts
++++ b/tools/inspect/padToys.ts
+@@ -13,7 +13,8 @@ import { cfg as toyCfg, kit as toyKit, meadow } from '../../src/game/gen2/toyWor
+ import { w2Finish } from '../../src/game/gen2/worlds/w2.ts';
+ import type { Gen2Stage, SectionTemplate, WorldKit } from '../../src/game/gen2/types.ts';
+ import type { LevelConfig } from '../../src/game/types.ts';
+-import { runTier, type Setting, type Tier, type TierRun } from './tierBots.ts';
++import { padShows } from '../../src/game/pieces/padPiece.ts';
++import { runTier, type Setting, type Tier, type TierOpts, type TierRun } from './tierBots.ts';
+ 
+ /** the toys' pad rows (data, the toys' own: the 2-2 builder tunes World 2's W2_PADS, never these) */
+ export const TOY_PADS = {
+@@ -63,7 +64,7 @@ export function fixtureSeed(row: ToyPad): number {
+ }
+ 
+ /** a tier's run over a pond fixture, rolled the game's way (the listed row, the planted list, World 2's finish) */
+-export function padRun(row: ToyPad, tier: Tier, setting: Setting, seed: number, variant = 1): TierRun {
++export function padRun(row: ToyPad, tier: Tier, setting: Setting, seed: number, variant = 1, opts: TierOpts = {}): TierRun {
+   const kit = kitFor(row);
+   const st = buildGen2Stage({ config: cfg, kit, seed, difficulty: 'normal' });
+   const dict: string[] = [];
+@@ -71,13 +72,32 @@ export function padRun(row: ToyPad, tier: Tier, setting: Setting, seed: number,
+   return withTestStage({ [ID]: { kit: () => kit, world: (s, _sq, d) => w2Finish(s as never, d) as typeof s, seeds: [] } }, () => {
+     const undo = plantSeedList(ID, { dict, seeds: [seed], plans: [packed] });
+     try {
+-      return withFixtureConfig(cfg, () => runTier(tier, setting, variant, ID));
++      return withFixtureConfig(cfg, () => runTier(tier, setting, variant, ID, opts));
+     } finally {
+       undo();
+     }
+   });
+ }
+ 
++/** a run's take-offs from a floor that stays at a pad that is under (down) or still shivering, and at one that is up */
++export function leaves(row: ToyPad, tier: Tier, setting: Setting, seed: number, variant: number): { up: number; shiver: number; down: number } {
++  const c = { up: 0, shiver: 0, down: 0 };
++  let last: RealPlay['platforms'][number] | null = null;
++  padRun(row, tier, setting, seed, variant, { onFrame: (sim) => {
++    const p = sim.p, from = last;
++    if (from && !from.pad && !p.grounded && p.x > from.x + from.width - 120) {
++      const edge = from.x + from.width;
++      const next = sim.platforms.filter((q) => q !== from && Math.abs(q.y - from.y) < 70 && q.x > edge + 1 && q.x < edge + 190).sort((a, b) => a.x - b.x)[0];
++      if (next?.pad) {
++        const s = padShows(next) ?? { solid: !next.broken, tell: 0 };
++        c[!s.solid ? 'down' : s.tell > 0 ? 'shiver' : 'up']++;
++      }
++    }
++    last = p.grounded ? sim.platforms.find((q) => q.id === sim.standingOn) ?? null : null;
++  } });
++  return c;
++}
++
+ /** the real engine on a pond fixture, rolled the game's way as padRun rolls it (FIX-284: the breath-aim toy drives it by hand) */
+ export function padPlay<T>(row: ToyPad, seed: number, fn: (r: RealPlay) => T, setting: Setting = 'normal'): T {
+   const kit = kitFor(row);

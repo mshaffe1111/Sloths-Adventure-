@@ -1,0 +1,405 @@
+{"stage":"2-2","bot":"kid","set":"normal","seed":1,"end":"shrine","c":{"stays>weight hops":7,"weight>weight hops":8,"stays>beat hops":6,"stays>beat with breath down":195,"stays>beat with breath shiver":129,"beat>beat hops":6}}
+{"stage":"2-2","bot":"kid","set":"normal","seed":5,"end":"shrine","c":{"stays>weight hops":7,"weight>weight hops":8,"stays>beat hops":6,"stays>beat with breath shiver":84,"stays>beat with breath down":141,"beat>beat hops":6,"beat>beat ALONE same clock shiver":12}}
+{"stage":"2-2","bot":"kid","set":"normal","seed":9,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":8,"stays>beat with breath shiver":124,"stays>beat with breath down":190,"beat>beat hops":7}}
+{"stage":"2-2","bot":"kid","set":"normal","seed":13,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":9,"stays>beat with breath shiver":136,"stays>beat with breath down":186,"beat>beat hops":9,"beat>beat ALONE same clock shiver":17}}
+{"stage":"2-2","bot":"kid","set":"normal","seed":17,"end":"shrine","c":{"stays>weight hops":8,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":90,"stays>beat with breath down":124,"beat>beat hops":6}}
+{"stage":"2-2","bot":"kid","set":"easy","seed":1,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath down":159,"beat>beat hops":6,"stays>beat with breath shiver":89}}
+{"stage":"2-2","bot":"kid","set":"easy","seed":5,"end":"shrine","c":{"stays>weight hops":7,"weight>weight hops":8,"stays>beat hops":7,"stays>beat with breath shiver":141,"stays>beat with breath down":162,"beat>beat hops":7}}
+{"stage":"2-2","bot":"kid","set":"easy","seed":9,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":110,"stays>beat with breath down":153,"beat>beat hops":6}}
+{"stage":"2-2","bot":"kid","set":"easy","seed":13,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":107,"stays>beat with breath down":161,"beat>beat hops":6}}
+{"stage":"2-2","bot":"kid","set":"easy","seed":17,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath down":146,"beat>beat hops":6,"stays>beat with breath shiver":79}}
+{"stage":"2-2","bot":"adult","set":"normal","seed":1,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":81,"stays>beat with breath down":126,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"normal","seed":5,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":110,"stays>beat with breath down":174,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"normal","seed":9,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":95,"stays>beat with breath down":150,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"normal","seed":13,"end":"shrine","c":{"stays>weight hops":7,"weight>weight hops":7,"stays>beat hops":6,"stays>beat with breath down":153,"stays>beat with breath shiver":92,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"normal","seed":17,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":94,"stays>beat with breath down":146,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"easy","seed":1,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":95,"stays>beat with breath down":162,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"easy","seed":5,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":121,"stays>beat with breath down":162,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"easy","seed":9,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":108,"stays>beat with breath down":146,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"easy","seed":13,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":108,"stays>beat with breath down":162,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"easy","seed":17,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":94,"stays>beat with breath down":158,"beat>beat hops":6}}
+{"stage":"2-2","bot":"child","set":"normal","seed":1,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":5,"stays>beat hops":6,"stays>beat with breath down":261,"stays>beat with breath shiver":219,"beat>beat hops":5}}
+{"stage":"2-2","bot":"child","set":"normal","seed":5,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":8,"stays>beat with breath shiver":207,"stays>beat with breath down":274,"beat>beat hops":7}}
+{"stage":"2-2","bot":"child","set":"normal","seed":9,"end":"shrine","c":{"stays>weight hops":12,"weight>weight hops":17,"stays>beat hops":6,"stays>beat with breath down":216,"stays>beat with breath shiver":181,"beat>beat hops":6}}
+{"stage":"2-2","bot":"child","set":"normal","seed":13,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":8,"stays>beat with breath shiver":217,"stays>beat with breath down":267,"beat>beat hops":8}}
+{"stage":"2-2","bot":"child","set":"normal","seed":17,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":180,"stays>beat with breath down":193,"beat>beat hops":6}}
+{"stage":"2-2","bot":"child","set":"easy","seed":1,"end":"shrine","c":{"stays>weight hops":10,"weight>weight hops":10,"stays>beat hops":6,"stays>beat with breath shiver":142,"stays>beat with breath down":172,"beat>beat hops":5}}
+{"stage":"2-2","bot":"child","set":"easy","seed":5,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":187,"stays>beat with breath down":200,"beat>beat hops":6}}
+{"stage":"2-2","bot":"child","set":"easy","seed":9,"end":"shrine","c":{"stays>weight hops":7,"weight>weight hops":8,"stays>beat hops":7,"stays>beat with breath shiver":182,"stays>beat with breath down":189,"beat>beat hops":6}}
+{"stage":"2-2","bot":"child","set":"easy","seed":13,"end":"shrine","c":{"stays>weight hops":7,"weight>weight hops":7,"stays>beat hops":8,"stays>beat with breath down":266,"stays>beat with breath shiver":186,"beat>beat hops":7}}
+{"stage":"2-2","bot":"child","set":"easy","seed":17,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":5,"stays>beat hops":6,"stays>beat with breath shiver":153,"stays>beat with breath down":162,"beat>beat hops":6}}
+{"stage":"2-2","bot":"middle","set":"normal","seed":1,"end":"shrine","c":{"stays>weight hops":7,"weight>weight hops":7,"stays>beat hops":6,"stays>beat with breath shiver":99,"stays>beat with breath down":126,"beat>beat hops":4}}
+{"stage":"2-2","bot":"middle","set":"normal","seed":5,"end":"shrine","c":{"stays>weight hops":7,"weight>weight hops":7,"stays>beat hops":6,"stays>beat with breath shiver":131,"stays>beat with breath down":180,"beat>beat hops":5,"beat>beat ALONE same clock shiver":16}}
+{"stage":"2-2","bot":"middle","set":"normal","seed":9,"end":"shrine","c":{"stays>weight hops":7,"weight>weight hops":8,"stays>beat hops":6,"stays>beat with breath shiver":117,"stays>beat with breath down":144,"beat>beat hops":4}}
+{"stage":"2-2","bot":"middle","set":"normal","seed":13,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":7,"stays>beat with breath shiver":123,"stays>beat with breath down":151,"beat>beat hops":5,"beat>beat ALONE same clock shiver":15}}
+{"stage":"2-2","bot":"middle","set":"normal","seed":17,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":7,"stays>beat with breath shiver":117,"stays>beat with breath down":170,"beat>beat hops":7,"beat>beat ALONE same clock shiver":10}}
+{"stage":"2-2","bot":"middle","set":"easy","seed":1,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":5,"stays>beat hops":6,"stays>beat with breath shiver":158,"stays>beat with breath down":162,"beat>beat hops":4}}
+{"stage":"2-2","bot":"middle","set":"easy","seed":5,"end":"shrine","c":{"stays>weight hops":7,"weight>weight hops":8,"stays>beat hops":7,"stays>beat with breath shiver":109,"stays>beat with breath down":153,"beat>beat hops":7}}
+{"stage":"2-2","bot":"middle","set":"easy","seed":9,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":161,"stays>beat with breath down":189,"beat>beat hops":6}}
+{"stage":"2-2","bot":"middle","set":"easy","seed":13,"end":"shrine","c":{"stays>weight hops":7,"weight>weight hops":8,"stays>beat hops":6,"stays>beat with breath shiver":150,"stays>beat with breath down":180,"beat>beat hops":5}}
+{"stage":"2-2","bot":"middle","set":"easy","seed":17,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath down":154,"beat>beat hops":6,"stays>beat with breath shiver":59}}
+{"stage":"2-2","bot":"expert","set":"normal","seed":1,"end":"shrine","c":{"stays>weight hops":7,"weight>weight hops":7,"stays>beat hops":6,"stays>beat with breath down":138,"stays>beat with breath shiver":90,"beat>beat hops":5}}
+{"stage":"2-2","bot":"expert","set":"normal","seed":5,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath down":129,"stays>beat with breath shiver":94,"beat>beat hops":5}}
+{"stage":"2-2","bot":"expert","set":"normal","seed":9,"end":"shrine","c":{"stays>weight hops":8,"weight>weight hops":10,"stays>beat hops":6,"stays>beat with breath shiver":91,"stays>beat with breath down":130,"beat>beat hops":3}}
+{"stage":"2-2","bot":"expert","set":"normal","seed":13,"end":"shrine","c":{"stays>weight hops":10,"weight>weight hops":14,"stays>beat hops":6,"stays>beat with breath shiver":110,"stays>beat with breath down":163,"beat>beat hops":6}}
+{"stage":"2-2","bot":"expert","set":"normal","seed":17,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath down":125,"stays>beat with breath shiver":107,"beat>beat hops":5}}
+{"stage":"2-3","bot":"kid","set":"normal","seed":1,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"kid","set":"normal","seed":5,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"kid","set":"easy","seed":4,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"adult","set":"normal","seed":3,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"adult","set":"easy","seed":2,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"child","set":"normal","seed":1,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"child","set":"normal","seed":5,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"child","set":"easy","seed":4,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"middle","set":"normal","seed":3,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"middle","set":"easy","seed":2,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"expert","set":"normal","seed":1,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"expert","set":"normal","seed":5,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-9","bot":"kid","set":"normal","seed":4,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"kid","set":"normal","seed":8,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"kid","set":"easy","seed":2,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"kid","set":"easy","seed":6,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"kid","set":"easy","seed":10,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"adult","set":"normal","seed":4,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"adult","set":"normal","seed":8,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"adult","set":"easy","seed":2,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"adult","set":"easy","seed":6,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"adult","set":"easy","seed":10,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"child","set":"normal","seed":4,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"child","set":"normal","seed":8,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":3}}
+{"stage":"2-9","bot":"child","set":"easy","seed":2,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":2}}
+{"stage":"2-9","bot":"child","set":"easy","seed":6,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":2}}
+{"stage":"2-9","bot":"child","set":"easy","seed":10,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"middle","set":"normal","seed":4,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":3}}
+{"stage":"2-9","bot":"middle","set":"normal","seed":8,"end":"shrine","c":{"stays>weight hops":2,"weight>weight hops":4}}
+{"stage":"2-9","bot":"middle","set":"easy","seed":2,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":3}}
+{"stage":"2-9","bot":"middle","set":"easy","seed":6,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"middle","set":"easy","seed":10,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":3}}
+{"stage":"2-9","bot":"expert","set":"normal","seed":4,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":3}}
+{"stage":"2-9","bot":"expert","set":"normal","seed":8,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"3-4","bot":"kid","set":"normal","seed":2,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath down":65,"stays>beat with breath shiver":58,"beat>beat hops":3}}
+{"stage":"3-4","bot":"kid","set":"normal","seed":6,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":29,"stays>beat with breath down":28,"beat>beat hops":3}}
+{"stage":"3-4","bot":"kid","set":"normal","seed":10,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":86,"stays>beat with breath down":85,"stays>beat ALONE shiver":1,"beat>beat hops":3}}
+{"stage":"3-4","bot":"kid","set":"easy","seed":4,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":37,"stays>beat with breath down":66,"beat>beat hops":3}}
+{"stage":"3-4","bot":"kid","set":"easy","seed":8,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":33,"stays>beat with breath down":64,"beat>beat hops":3}}
+{"stage":"3-4","bot":"adult","set":"normal","seed":2,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath down":70,"stays>beat with breath shiver":58,"beat>beat hops":3}}
+{"stage":"3-4","bot":"adult","set":"normal","seed":6,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":29,"stays>beat with breath down":28,"beat>beat hops":3}}
+{"stage":"3-4","bot":"adult","set":"normal","seed":10,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":29,"stays>beat with breath down":29,"beat>beat hops":3}}
+{"stage":"3-4","bot":"adult","set":"easy","seed":4,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":34,"stays>beat with breath down":66,"beat>beat hops":3}}
+{"stage":"3-4","bot":"adult","set":"easy","seed":8,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":42,"stays>beat with breath down":66,"beat>beat hops":3}}
+{"stage":"3-4","bot":"child","set":"normal","seed":2,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath down":159,"stays>beat with breath shiver":140,"beat>beat hops":3}}
+{"stage":"3-4","bot":"child","set":"normal","seed":6,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath down":154,"stays>beat with breath shiver":125,"beat>beat hops":3}}
+{"stage":"3-4","bot":"child","set":"normal","seed":10,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":140,"stays>beat with breath down":165,"beat>beat hops":3}}
+{"stage":"3-4","bot":"child","set":"easy","seed":4,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath down":110,"stays>beat with breath shiver":99,"beat>beat hops":2}}
+{"stage":"3-4","bot":"child","set":"easy","seed":8,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":155,"stays>beat with breath down":166,"beat>beat hops":3}}
+{"stage":"3-4","bot":"middle","set":"normal","seed":2,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":87,"stays>beat with breath down":85,"beat>beat hops":3}}
+{"stage":"3-4","bot":"middle","set":"normal","seed":6,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":78,"stays>beat with breath down":85,"beat>beat hops":2}}
+{"stage":"3-4","bot":"middle","set":"normal","seed":10,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":87,"stays>beat with breath down":85,"beat>beat hops":3}}
+{"stage":"3-4","bot":"middle","set":"easy","seed":4,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath down":76,"stays>beat with breath shiver":52,"beat>beat hops":3}}
+{"stage":"3-4","bot":"middle","set":"easy","seed":8,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath down":77,"stays>beat with breath shiver":66,"beat>beat hops":2}}
+{"stage":"3-4","bot":"expert","set":"normal","seed":2,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":86,"stays>beat with breath down":85,"stays>beat ALONE shiver":1,"beat>beat hops":3}}
+{"stage":"3-4","bot":"expert","set":"normal","seed":6,"end":"shrine","c":{"stays>beat hops":3,"stays>beat with breath shiver":115,"stays>beat with breath down":114,"beat>beat hops":3}}
+{"stage":"3-4","bot":"expert","set":"normal","seed":10,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":87,"stays>beat with breath down":85,"beat>beat hops":3}}
+{"stage":"2-2","bot":"kid","set":"normal","seed":2,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":90,"stays>beat with breath down":111,"beat>beat hops":6}}
+{"stage":"2-2","bot":"kid","set":"normal","seed":6,"end":"shrine","c":{"stays>weight hops":7,"weight>weight hops":8,"stays>beat hops":6,"stays>beat with breath shiver":97,"stays>beat with breath down":125,"beat>beat hops":6}}
+{"stage":"2-2","bot":"kid","set":"normal","seed":10,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath down":137,"stays>beat with breath shiver":91,"beat>beat hops":6,"beat>beat ALONE same clock shiver":7}}
+{"stage":"2-2","bot":"kid","set":"normal","seed":14,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":92,"stays>beat with breath down":118,"beat>beat hops":6}}
+{"stage":"2-2","bot":"kid","set":"normal","seed":18,"end":"shrine","c":{"stays>weight hops":8,"weight>weight hops":10,"stays>beat hops":6,"stays>beat with breath shiver":90,"stays>beat with breath down":133,"beat>beat hops":6}}
+{"stage":"2-2","bot":"kid","set":"easy","seed":2,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"beat>beat hops":6,"stays>beat with breath down":123,"stays>beat with breath shiver":88}}
+{"stage":"2-2","bot":"kid","set":"easy","seed":6,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":88,"stays>beat with breath down":135,"beat>beat hops":6}}
+{"stage":"2-2","bot":"kid","set":"easy","seed":10,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":105,"stays>beat with breath down":128,"beat>beat hops":6}}
+{"stage":"2-2","bot":"kid","set":"easy","seed":14,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath down":120,"beat>beat hops":6,"stays>beat with breath shiver":61}}
+{"stage":"2-2","bot":"kid","set":"easy","seed":18,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":118,"stays>beat with breath down":164,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"normal","seed":2,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":81,"stays>beat with breath down":137,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"normal","seed":6,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":85,"stays>beat with breath down":124,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"normal","seed":10,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":101,"stays>beat with breath down":143,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"normal","seed":14,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath down":147,"stays>beat with breath shiver":105,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"normal","seed":18,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":76,"stays>beat with breath down":139,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"easy","seed":2,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":106,"stays>beat with breath down":162,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"easy","seed":6,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":112,"stays>beat with breath down":158,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"easy","seed":10,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":116,"stays>beat with breath down":162,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"easy","seed":14,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":124,"stays>beat with breath down":162,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"easy","seed":18,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":95,"stays>beat with breath down":160,"beat>beat hops":6}}
+{"stage":"2-2","bot":"child","set":"normal","seed":2,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":119,"stays>beat with breath down":186,"beat>beat hops":6}}
+{"stage":"2-2","bot":"child","set":"normal","seed":6,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":7,"stays>beat with breath shiver":176,"stays>beat with breath down":253,"beat>beat hops":7,"beat>beat ALONE same clock shiver":10}}
+{"stage":"2-2","bot":"child","set":"normal","seed":10,"end":"shrine","c":{"stays>weight hops":12,"weight>weight hops":18,"stays>beat hops":8,"stays>beat with breath shiver":195,"stays>beat with breath down":239,"beat>beat hops":6}}
+{"stage":"2-2","bot":"child","set":"normal","seed":14,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":146,"stays>beat with breath down":207,"beat>beat hops":5}}
+{"stage":"2-2","bot":"child","set":"normal","seed":18,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":7,"stays>beat with breath shiver":162,"stays>beat with breath down":210,"beat>beat hops":7}}
+{"stage":"2-2","bot":"child","set":"easy","seed":2,"end":"shrine","c":{"stays>weight hops":7,"weight>weight hops":8,"stays>beat hops":6,"stays>beat with breath shiver":192,"stays>beat with breath down":216,"beat>beat hops":6}}
+{"stage":"2-2","bot":"child","set":"easy","seed":6,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":5,"stays>beat hops":8,"beat>beat hops":7,"beat>beat ALONE same clock shiver":24,"stays>beat with breath down":214,"stays>beat with breath shiver":172}}
+{"stage":"2-2","bot":"child","set":"easy","seed":10,"end":"shrine","c":{"stays>weight hops":7,"weight>weight hops":7,"stays>beat hops":7,"stays>beat with breath shiver":87,"stays>beat with breath down":171,"beat>beat hops":6,"beat>beat ALONE same clock shiver":18}}
+{"stage":"2-2","bot":"child","set":"easy","seed":14,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":183,"stays>beat with breath down":216,"beat>beat hops":6}}
+{"stage":"2-2","bot":"child","set":"easy","seed":18,"end":"shrine","c":{"stays>weight hops":7,"weight>weight hops":6,"stays>beat hops":7,"stays>beat with breath shiver":81,"stays>beat with breath down":155,"beat>beat hops":7}}
+{"stage":"2-2","bot":"middle","set":"normal","seed":2,"end":"shrine","c":{"stays>weight hops":8,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":105,"stays>beat with breath down":144,"beat>beat hops":4}}
+{"stage":"2-2","bot":"middle","set":"normal","seed":6,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":5,"stays>beat hops":6,"stays>beat with breath shiver":112,"stays>beat with breath down":144,"beat>beat hops":6}}
+{"stage":"2-2","bot":"middle","set":"normal","seed":10,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath down":179,"stays>beat with breath shiver":110,"beat>beat hops":5}}
+{"stage":"2-2","bot":"middle","set":"normal","seed":14,"end":"shrine","c":{"stays>weight hops":7,"weight>weight hops":8,"stays>beat hops":7,"stays>beat with breath down":153,"stays>beat with breath shiver":113,"beat>beat hops":4}}
+{"stage":"2-2","bot":"middle","set":"normal","seed":18,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":100,"stays>beat with breath down":137,"beat>beat hops":4}}
+{"stage":"2-2","bot":"middle","set":"easy","seed":2,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":5,"stays>beat hops":6,"stays>beat with breath shiver":125,"stays>beat with breath down":140,"beat>beat hops":6}}
+{"stage":"2-2","bot":"middle","set":"easy","seed":6,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":89,"stays>beat with breath down":135,"beat>beat hops":5}}
+{"stage":"2-2","bot":"middle","set":"easy","seed":10,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":7,"beat>beat hops":6,"stays>beat with breath down":155,"stays>beat with breath shiver":118}}
+{"stage":"2-2","bot":"middle","set":"easy","seed":14,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":7,"beat>beat hops":5,"stays>beat with breath shiver":43,"stays>beat with breath down":122,"beat>beat ALONE same clock shiver":17}}
+{"stage":"2-2","bot":"middle","set":"easy","seed":18,"end":"shrine","c":{"stays>weight hops":7,"weight>weight hops":8,"stays>beat hops":6,"stays>beat with breath shiver":143,"stays>beat with breath down":162,"beat>beat hops":6}}
+{"stage":"2-2","bot":"expert","set":"normal","seed":2,"end":"shrine","c":{"stays>weight hops":8,"weight>weight hops":10,"stays>beat hops":8,"stays>beat with breath shiver":87,"stays>beat with breath down":143,"beat>beat hops":6}}
+{"stage":"2-2","bot":"expert","set":"normal","seed":6,"end":"shrine","c":{"stays>weight hops":7,"weight>weight hops":8,"stays>beat hops":6,"stays>beat with breath shiver":101,"stays>beat with breath down":139,"beat>beat hops":6}}
+{"stage":"2-2","bot":"expert","set":"normal","seed":10,"end":"shrine","c":{"stays>weight hops":7,"weight>weight hops":8,"stays>beat hops":8,"stays>beat with breath shiver":141,"stays>beat with breath down":224,"beat>beat hops":4}}
+{"stage":"2-2","bot":"expert","set":"normal","seed":14,"end":"shrine","c":{"stays>weight hops":9,"weight>weight hops":8,"stays>beat hops":6,"stays>beat with breath shiver":107,"stays>beat with breath down":135,"beat>beat hops":5}}
+{"stage":"2-2","bot":"expert","set":"normal","seed":18,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":7,"stays>beat with breath shiver":93,"stays>beat with breath down":141,"beat>beat hops":6,"beat>beat ALONE same clock shiver":18}}
+{"stage":"2-3","bot":"kid","set":"normal","seed":2,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"kid","set":"easy","seed":1,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"kid","set":"easy","seed":5,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"adult","set":"normal","seed":4,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"adult","set":"easy","seed":3,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"child","set":"normal","seed":2,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"child","set":"easy","seed":1,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"child","set":"easy","seed":5,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"middle","set":"normal","seed":4,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"middle","set":"easy","seed":3,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"expert","set":"normal","seed":2,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-9","bot":"kid","set":"normal","seed":1,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"kid","set":"normal","seed":5,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"kid","set":"normal","seed":9,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"kid","set":"easy","seed":3,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"kid","set":"easy","seed":7,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"adult","set":"normal","seed":1,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"adult","set":"normal","seed":5,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"adult","set":"normal","seed":9,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"adult","set":"easy","seed":3,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"adult","set":"easy","seed":7,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"child","set":"normal","seed":1,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"child","set":"normal","seed":5,"end":"shrine","c":{"stays>weight hops":2,"weight>weight hops":8}}
+{"stage":"2-9","bot":"child","set":"normal","seed":9,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"child","set":"easy","seed":3,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":2}}
+{"stage":"2-9","bot":"child","set":"easy","seed":7,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"middle","set":"normal","seed":1,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"middle","set":"normal","seed":5,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"middle","set":"normal","seed":9,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":2}}
+{"stage":"2-9","bot":"middle","set":"easy","seed":3,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":2}}
+{"stage":"2-9","bot":"middle","set":"easy","seed":7,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":3}}
+{"stage":"2-9","bot":"expert","set":"normal","seed":1,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":3}}
+{"stage":"2-9","bot":"expert","set":"normal","seed":5,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":3}}
+{"stage":"2-9","bot":"expert","set":"normal","seed":9,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"3-4","bot":"kid","set":"normal","seed":3,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath down":66,"stays>beat with breath shiver":58,"beat>beat hops":3}}
+{"stage":"3-4","bot":"kid","set":"normal","seed":7,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath down":69,"stays>beat with breath shiver":58,"beat>beat hops":3}}
+{"stage":"3-4","bot":"kid","set":"easy","seed":1,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":36,"stays>beat with breath down":66,"beat>beat hops":3}}
+{"stage":"3-4","bot":"kid","set":"easy","seed":5,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":37,"stays>beat with breath down":66,"beat>beat hops":3}}
+{"stage":"3-4","bot":"kid","set":"easy","seed":9,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":34,"stays>beat with breath down":66,"beat>beat hops":3}}
+{"stage":"3-4","bot":"adult","set":"normal","seed":3,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath down":70,"stays>beat with breath shiver":58,"beat>beat hops":3}}
+{"stage":"3-4","bot":"adult","set":"normal","seed":7,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath down":69,"stays>beat with breath shiver":58,"beat>beat hops":3}}
+{"stage":"3-4","bot":"adult","set":"easy","seed":1,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":43,"stays>beat with breath down":66,"beat>beat hops":3}}
+{"stage":"3-4","bot":"adult","set":"easy","seed":5,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":43,"stays>beat with breath down":66,"beat>beat hops":3}}
+{"stage":"3-4","bot":"adult","set":"easy","seed":9,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":43,"stays>beat with breath down":66,"beat>beat hops":3}}
+{"stage":"3-4","bot":"child","set":"normal","seed":3,"end":"shrine","c":{"stays>beat hops":3,"stays>beat with breath shiver":169,"stays>beat with breath down":174,"beat>beat hops":4}}
+{"stage":"3-4","bot":"child","set":"normal","seed":7,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":197,"stays>beat with breath down":203,"beat>beat hops":3}}
+{"stage":"3-4","bot":"child","set":"easy","seed":1,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath down":107,"stays>beat with breath shiver":99,"beat>beat hops":3}}
+{"stage":"3-4","bot":"child","set":"easy","seed":5,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":99,"stays>beat with breath down":120,"beat>beat hops":3}}
+{"stage":"3-4","bot":"child","set":"easy","seed":9,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":132,"stays>beat with breath down":133,"beat>beat hops":3}}
+{"stage":"3-4","bot":"middle","set":"normal","seed":3,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":58,"stays>beat with breath down":57,"beat>beat hops":3}}
+{"stage":"3-4","bot":"middle","set":"normal","seed":7,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":58,"stays>beat with breath down":83,"beat>beat hops":3}}
+{"stage":"3-4","bot":"middle","set":"easy","seed":1,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath down":75,"stays>beat with breath shiver":66,"beat>beat hops":2}}
+{"stage":"3-4","bot":"middle","set":"easy","seed":5,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath down":77,"stays>beat with breath shiver":66,"beat>beat hops":2}}
+{"stage":"3-4","bot":"middle","set":"easy","seed":9,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":99,"stays>beat with breath down":100,"beat>beat hops":3}}
+{"stage":"3-4","bot":"expert","set":"normal","seed":3,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath down":60,"stays>beat with breath shiver":29,"beat>beat hops":3}}
+{"stage":"3-4","bot":"expert","set":"normal","seed":7,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":87,"stays>beat with breath down":85,"beat>beat hops":2}}
+{"stage":"2-2","bot":"kid","set":"normal","seed":3,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":7,"stays>beat with breath shiver":128,"stays>beat with breath down":163,"beat>beat hops":7}}
+{"stage":"2-2","bot":"kid","set":"normal","seed":7,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":7,"stays>beat with breath shiver":109,"stays>beat with breath down":173,"beat>beat hops":7}}
+{"stage":"2-2","bot":"kid","set":"normal","seed":11,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":7,"stays>beat with breath shiver":90,"stays>beat with breath down":120,"beat>beat hops":7,"beat>beat ALONE same clock shiver":18}}
+{"stage":"2-2","bot":"kid","set":"normal","seed":15,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath down":154,"stays>beat with breath shiver":116,"beat>beat hops":6}}
+{"stage":"2-2","bot":"kid","set":"normal","seed":19,"end":"shrine","c":{"stays>weight hops":9,"weight>weight hops":8,"stays>beat hops":8,"stays>beat with breath shiver":112,"stays>beat with breath down":158,"beat>beat hops":8}}
+{"stage":"2-2","bot":"kid","set":"easy","seed":3,"end":"shrine","c":{"stays>weight hops":7,"weight>weight hops":8,"stays>beat hops":6,"stays>beat with breath down":138,"beat>beat hops":6,"stays>beat with breath shiver":100}}
+{"stage":"2-2","bot":"kid","set":"easy","seed":7,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":7,"stays>beat with breath down":123,"beat>beat hops":7,"stays>beat with breath shiver":54}}
+{"stage":"2-2","bot":"kid","set":"easy","seed":11,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":148,"stays>beat with breath down":162,"beat>beat hops":6}}
+{"stage":"2-2","bot":"kid","set":"easy","seed":15,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":81,"stays>beat with breath down":123,"beat>beat hops":6,"beat>beat ALONE same clock shiver":1}}
+{"stage":"2-2","bot":"kid","set":"easy","seed":19,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":162,"stays>beat with breath down":162,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"normal","seed":3,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath down":164,"stays>beat with breath shiver":108,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"normal","seed":7,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":85,"stays>beat with breath down":124,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"normal","seed":11,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath down":125,"stays>beat with breath shiver":75,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"normal","seed":15,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":95,"stays>beat with breath down":150,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"normal","seed":19,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":90,"stays>beat with breath down":125,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"easy","seed":3,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":119,"stays>beat with breath down":162,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"easy","seed":7,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":101,"stays>beat with breath down":160,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"easy","seed":11,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath down":139,"beat>beat hops":6,"stays>beat with breath shiver":67}}
+{"stage":"2-2","bot":"adult","set":"easy","seed":15,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":94,"stays>beat with breath down":154,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"easy","seed":19,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":116,"stays>beat with breath down":162,"beat>beat hops":6}}
+{"stage":"2-2","bot":"child","set":"normal","seed":3,"end":"shrine","c":{"stays>weight hops":8,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":162,"stays>beat with breath down":189,"beat>beat hops":6}}
+{"stage":"2-2","bot":"child","set":"normal","seed":7,"end":"shrine","c":{"stays>weight hops":8,"weight>weight hops":5,"stays>beat hops":7,"stays>beat with breath shiver":150,"stays>beat with breath down":216,"beat>beat hops":6,"beat>beat ALONE same clock shiver":7}}
+{"stage":"2-2","bot":"child","set":"normal","seed":11,"end":"shrine","c":{"stays>weight hops":7,"weight>weight hops":7,"stays>beat hops":10,"stays>beat with breath shiver":261,"stays>beat with breath down":307,"beat>beat hops":10,"beat>beat ALONE same clock shiver":27}}
+{"stage":"2-2","bot":"child","set":"normal","seed":15,"end":"shrine","c":{"stays>weight hops":10,"weight>weight hops":11,"stays>beat hops":6,"stays>beat with breath shiver":152,"stays>beat with breath down":192,"beat>beat hops":4}}
+{"stage":"2-2","bot":"child","set":"normal","seed":19,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":7,"stays>beat with breath shiver":216,"stays>beat with breath down":242,"beat>beat hops":7}}
+{"stage":"2-2","bot":"child","set":"easy","seed":3,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":5,"stays>beat hops":6,"stays>beat with breath shiver":203,"stays>beat with breath down":216,"beat>beat hops":5}}
+{"stage":"2-2","bot":"child","set":"easy","seed":7,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":161,"stays>beat with breath down":189,"beat>beat hops":6}}
+{"stage":"2-2","bot":"child","set":"easy","seed":11,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":5,"stays>beat hops":6,"stays>beat with breath shiver":135,"stays>beat with breath down":152,"beat>beat hops":5}}
+{"stage":"2-2","bot":"child","set":"easy","seed":15,"end":"shrine","c":{"stays>weight hops":8,"weight>weight hops":10,"stays>beat hops":8,"stays>beat with breath down":216,"beat>beat hops":7,"stays>beat with breath shiver":130}}
+{"stage":"2-2","bot":"child","set":"easy","seed":19,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":154,"stays>beat with breath down":209,"beat>beat hops":5}}
+{"stage":"2-2","bot":"middle","set":"normal","seed":3,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":5,"stays>beat hops":6,"stays>beat with breath down":137,"stays>beat with breath shiver":91,"beat>beat hops":5}}
+{"stage":"2-2","bot":"middle","set":"normal","seed":7,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":5,"stays>beat hops":8,"stays>beat with breath down":198,"stays>beat with breath shiver":132,"beat>beat hops":8,"beat>beat ALONE same clock shiver":10}}
+{"stage":"2-2","bot":"middle","set":"normal","seed":11,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":7,"stays>beat with breath shiver":137,"stays>beat with breath down":157,"beat>beat hops":5}}
+{"stage":"2-2","bot":"middle","set":"normal","seed":15,"end":"shrine","c":{"stays>weight hops":7,"weight>weight hops":7,"stays>beat hops":6,"stays>beat with breath down":152,"stays>beat with breath shiver":97,"beat>beat hops":6,"beat>beat ALONE same clock shiver":11}}
+{"stage":"2-2","bot":"middle","set":"normal","seed":19,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":7,"stays>beat with breath shiver":165,"stays>beat with breath down":224,"beat>beat hops":6}}
+{"stage":"2-2","bot":"middle","set":"easy","seed":3,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":7,"beat>beat hops":6,"stays>beat with breath shiver":109,"stays>beat with breath down":162}}
+{"stage":"2-2","bot":"middle","set":"easy","seed":7,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":5,"stays>beat hops":6,"stays>beat with breath shiver":148,"stays>beat with breath down":162,"beat>beat hops":5}}
+{"stage":"2-2","bot":"middle","set":"easy","seed":11,"end":"shrine","c":{"stays>weight hops":7,"weight>weight hops":8,"stays>beat hops":6,"stays>beat with breath shiver":129,"stays>beat with breath down":135,"beat>beat hops":6}}
+{"stage":"2-2","bot":"middle","set":"easy","seed":15,"end":"shrine","c":{"stays>weight hops":9,"weight>weight hops":11,"stays>beat hops":6,"stays>beat with breath shiver":92,"stays>beat with breath down":159,"beat>beat hops":5}}
+{"stage":"2-2","bot":"middle","set":"easy","seed":19,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":159,"stays>beat with breath down":162,"beat>beat hops":4}}
+{"stage":"2-2","bot":"expert","set":"normal","seed":3,"end":"shrine","c":{"stays>weight hops":7,"weight>weight hops":7,"stays>beat hops":7,"stays>beat with breath down":139,"stays>beat with breath shiver":108,"beat>beat hops":6}}
+{"stage":"2-2","bot":"expert","set":"normal","seed":7,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":112,"stays>beat with breath down":178,"beat>beat hops":5}}
+{"stage":"2-2","bot":"expert","set":"normal","seed":11,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":9,"stays>beat with breath shiver":128,"stays>beat with breath down":181,"beat>beat hops":9}}
+{"stage":"2-2","bot":"expert","set":"normal","seed":15,"end":"shrine","c":{"stays>weight hops":8,"weight>weight hops":9,"stays>beat hops":7,"stays>beat with breath shiver":145,"stays>beat with breath down":170,"beat>beat hops":6}}
+{"stage":"2-2","bot":"expert","set":"normal","seed":19,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":90,"stays>beat with breath down":122,"beat>beat hops":6}}
+{"stage":"2-3","bot":"kid","set":"normal","seed":3,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"kid","set":"easy","seed":2,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"adult","set":"normal","seed":1,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"adult","set":"normal","seed":5,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"adult","set":"easy","seed":4,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"child","set":"normal","seed":3,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"child","set":"easy","seed":2,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"middle","set":"normal","seed":1,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"middle","set":"normal","seed":5,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"middle","set":"easy","seed":4,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"expert","set":"normal","seed":3,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-9","bot":"kid","set":"normal","seed":2,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"kid","set":"normal","seed":6,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"kid","set":"normal","seed":10,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"kid","set":"easy","seed":4,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"kid","set":"easy","seed":8,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"adult","set":"normal","seed":2,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"adult","set":"normal","seed":6,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"adult","set":"normal","seed":10,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"adult","set":"easy","seed":4,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"adult","set":"easy","seed":8,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"child","set":"normal","seed":2,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":8}}
+{"stage":"2-9","bot":"child","set":"normal","seed":6,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"child","set":"normal","seed":10,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":3}}
+{"stage":"2-9","bot":"child","set":"easy","seed":4,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":3}}
+{"stage":"2-9","bot":"child","set":"easy","seed":8,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":3}}
+{"stage":"2-9","bot":"middle","set":"normal","seed":2,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":3}}
+{"stage":"2-9","bot":"middle","set":"normal","seed":6,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":3}}
+{"stage":"2-9","bot":"middle","set":"normal","seed":10,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"middle","set":"easy","seed":4,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"middle","set":"easy","seed":8,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"expert","set":"normal","seed":2,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"expert","set":"normal","seed":6,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"expert","set":"normal","seed":10,"end":"shrine","c":{"stays>weight hops":3,"weight>weight hops":11}}
+{"stage":"3-4","bot":"kid","set":"normal","seed":4,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath down":65,"stays>beat with breath shiver":58,"beat>beat hops":3}}
+{"stage":"3-4","bot":"kid","set":"normal","seed":8,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":29,"stays>beat with breath down":28,"beat>beat hops":3}}
+{"stage":"3-4","bot":"kid","set":"easy","seed":2,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":33,"stays>beat with breath down":64,"beat>beat hops":3}}
+{"stage":"3-4","bot":"kid","set":"easy","seed":6,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":33,"stays>beat with breath down":65,"beat>beat hops":3}}
+{"stage":"3-4","bot":"kid","set":"easy","seed":10,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":33,"stays>beat with breath down":62,"beat>beat hops":3}}
+{"stage":"3-4","bot":"adult","set":"normal","seed":4,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath down":69,"stays>beat with breath shiver":58,"beat>beat hops":3}}
+{"stage":"3-4","bot":"adult","set":"normal","seed":8,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath down":69,"stays>beat with breath shiver":58,"beat>beat hops":3}}
+{"stage":"3-4","bot":"adult","set":"easy","seed":2,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":42,"stays>beat with breath down":66,"beat>beat hops":3}}
+{"stage":"3-4","bot":"adult","set":"easy","seed":6,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":42,"stays>beat with breath down":66,"beat>beat hops":3}}
+{"stage":"3-4","bot":"adult","set":"easy","seed":10,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":39,"stays>beat with breath down":66,"beat>beat hops":3}}
+{"stage":"3-4","bot":"child","set":"normal","seed":4,"end":"shrine","c":{"stays>beat hops":4,"stays>beat with breath shiver":197,"stays>beat with breath down":203,"beat>beat hops":6}}
+{"stage":"3-4","bot":"child","set":"normal","seed":8,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath down":212,"stays>beat with breath shiver":197,"beat>beat hops":3}}
+{"stage":"3-4","bot":"child","set":"easy","seed":2,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath down":109,"stays>beat with breath shiver":99,"beat>beat hops":3}}
+{"stage":"3-4","bot":"child","set":"easy","seed":6,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":131,"stays>beat with breath down":133,"stays>beat ALONE shiver":1,"beat>beat hops":3}}
+{"stage":"3-4","bot":"child","set":"easy","seed":10,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath down":110,"stays>beat with breath shiver":99,"beat>beat hops":2}}
+{"stage":"3-4","bot":"middle","set":"normal","seed":4,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":58,"stays>beat with breath down":83,"beat>beat hops":3}}
+{"stage":"3-4","bot":"middle","set":"normal","seed":8,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":62,"stays>beat with breath down":85,"beat>beat hops":3}}
+{"stage":"3-4","bot":"middle","set":"easy","seed":2,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":99,"stays>beat with breath down":100,"beat>beat hops":2}}
+{"stage":"3-4","bot":"middle","set":"easy","seed":6,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":99,"stays>beat with breath down":100,"beat>beat hops":2}}
+{"stage":"3-4","bot":"middle","set":"easy","seed":10,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":99,"stays>beat with breath down":100,"beat>beat hops":1}}
+{"stage":"3-4","bot":"expert","set":"normal","seed":4,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":87,"stays>beat with breath down":85,"beat>beat hops":3}}
+{"stage":"3-4","bot":"expert","set":"normal","seed":8,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath down":69,"stays>beat with breath shiver":36,"beat>beat hops":2}}
+{"stage":"2-2","bot":"kid","set":"normal","seed":4,"end":"shrine","c":{"stays>weight hops":8,"weight>weight hops":10,"stays>beat hops":9,"stays>beat with breath shiver":150,"stays>beat with breath down":209,"beat>beat hops":8}}
+{"stage":"2-2","bot":"kid","set":"normal","seed":8,"end":"shrine","c":{"stays>weight hops":7,"weight>weight hops":7,"stays>beat hops":6,"stays>beat with breath down":153,"stays>beat with breath shiver":112,"beat>beat hops":6}}
+{"stage":"2-2","bot":"kid","set":"normal","seed":12,"end":"shrine","c":{"stays>weight hops":8,"weight>weight hops":9,"stays>beat hops":7,"stays>beat with breath shiver":129,"stays>beat with breath down":166,"beat>beat hops":6}}
+{"stage":"2-2","bot":"kid","set":"normal","seed":16,"end":"shrine","c":{"stays>weight hops":8,"weight>weight hops":10,"stays>beat hops":6,"stays>beat with breath down":126,"stays>beat with breath shiver":94,"beat>beat hops":6}}
+{"stage":"2-2","bot":"kid","set":"normal","seed":20,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":92,"stays>beat with breath down":128,"beat>beat hops":6}}
+{"stage":"2-2","bot":"kid","set":"easy","seed":4,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath down":129,"beat>beat hops":6,"stays>beat with breath shiver":80}}
+{"stage":"2-2","bot":"kid","set":"easy","seed":8,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath down":155,"beat>beat hops":6,"stays>beat with breath shiver":125}}
+{"stage":"2-2","bot":"kid","set":"easy","seed":12,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":92,"stays>beat with breath down":159,"beat>beat hops":6}}
+{"stage":"2-2","bot":"kid","set":"easy","seed":16,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":109,"stays>beat with breath down":156,"beat>beat hops":6}}
+{"stage":"2-2","bot":"kid","set":"easy","seed":20,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath down":145,"beat>beat hops":6,"stays>beat with breath shiver":73,"beat>beat ALONE same clock shiver":27}}
+{"stage":"2-2","bot":"adult","set":"normal","seed":4,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":96,"stays>beat with breath down":144,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"normal","seed":8,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":106,"stays>beat with breath down":171,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"normal","seed":12,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":91,"stays>beat with breath down":126,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"normal","seed":16,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath down":152,"stays>beat with breath shiver":104,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"normal","seed":20,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath down":152,"stays>beat with breath shiver":104,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"easy","seed":4,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":110,"stays>beat with breath down":162,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"easy","seed":8,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":125,"stays>beat with breath down":158,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"easy","seed":12,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":136,"stays>beat with breath down":162,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"easy","seed":16,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":75,"stays>beat with breath down":155,"beat>beat hops":6}}
+{"stage":"2-2","bot":"adult","set":"easy","seed":20,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":93,"stays>beat with breath down":161,"beat>beat hops":6}}
+{"stage":"2-2","bot":"child","set":"normal","seed":4,"end":"shrine","c":{"stays>weight hops":7,"weight>weight hops":8,"stays>beat hops":10,"stays>beat with breath shiver":219,"stays>beat with breath down":299,"beat>beat hops":10,"beat>beat ALONE same clock shiver":35}}
+{"stage":"2-2","bot":"child","set":"normal","seed":8,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath down":248,"stays>beat with breath shiver":205,"beat>beat hops":6}}
+{"stage":"2-2","bot":"child","set":"normal","seed":12,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":7,"stays>beat with breath shiver":168,"stays>beat with breath down":196,"beat>beat hops":6}}
+{"stage":"2-2","bot":"child","set":"normal","seed":16,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":128,"stays>beat with breath down":190,"beat>beat hops":5}}
+{"stage":"2-2","bot":"child","set":"normal","seed":20,"end":"shrine","c":{"stays>weight hops":7,"weight>weight hops":8,"stays>beat hops":8,"stays>beat with breath shiver":198,"stays>beat with breath down":286,"beat>beat hops":8,"beat>beat ALONE same clock shiver":9}}
+{"stage":"2-2","bot":"child","set":"easy","seed":4,"end":"shrine","c":{"stays>weight hops":7,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":147,"stays>beat with breath down":191,"beat>beat hops":5}}
+{"stage":"2-2","bot":"child","set":"easy","seed":8,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":113,"stays>beat with breath down":184,"beat>beat hops":5}}
+{"stage":"2-2","bot":"child","set":"easy","seed":12,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":5,"stays>beat hops":7,"stays>beat with breath shiver":145,"stays>beat with breath down":207,"beat>beat hops":5}}
+{"stage":"2-2","bot":"child","set":"easy","seed":16,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":7,"stays>beat with breath shiver":114,"stays>beat with breath down":162,"beat>beat hops":7}}
+{"stage":"2-2","bot":"child","set":"easy","seed":20,"end":"shrine","c":{"stays>weight hops":8,"weight>weight hops":10,"stays>beat hops":6,"stays>beat with breath down":204,"beat>beat hops":6,"stays>beat with breath shiver":158}}
+{"stage":"2-2","bot":"middle","set":"normal","seed":4,"end":"shrine","c":{"stays>weight hops":7,"weight>weight hops":7,"stays>beat hops":6,"stays>beat with breath shiver":124,"stays>beat with breath down":162,"beat>beat hops":6}}
+{"stage":"2-2","bot":"middle","set":"normal","seed":8,"end":"shrine","c":{"stays>weight hops":7,"weight>weight hops":8,"stays>beat hops":6,"stays>beat with breath shiver":130,"stays>beat with breath down":181,"beat>beat hops":4}}
+{"stage":"2-2","bot":"middle","set":"normal","seed":12,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":132,"stays>beat with breath down":174,"beat>beat hops":5}}
+{"stage":"2-2","bot":"middle","set":"normal","seed":16,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":114,"stays>beat with breath down":147,"beat>beat hops":5}}
+{"stage":"2-2","bot":"middle","set":"normal","seed":20,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":5,"stays>beat hops":6,"stays>beat with breath shiver":105,"stays>beat with breath down":180,"beat>beat hops":5}}
+{"stage":"2-2","bot":"middle","set":"easy","seed":4,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath down":151,"beat>beat hops":6,"stays>beat with breath shiver":86}}
+{"stage":"2-2","bot":"middle","set":"easy","seed":8,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":145,"stays>beat with breath down":162,"beat>beat hops":5}}
+{"stage":"2-2","bot":"middle","set":"easy","seed":12,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":5,"stays>beat hops":6,"stays>beat with breath shiver":135,"stays>beat with breath down":179,"beat>beat hops":4}}
+{"stage":"2-2","bot":"middle","set":"easy","seed":16,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath down":151,"beat>beat hops":6,"stays>beat with breath shiver":124}}
+{"stage":"2-2","bot":"middle","set":"easy","seed":20,"end":"shrine","c":{"stays>weight hops":8,"weight>weight hops":9,"stays>beat hops":6,"stays>beat with breath shiver":135,"stays>beat with breath down":169,"beat>beat hops":5}}
+{"stage":"2-2","bot":"expert","set":"normal","seed":4,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath down":136,"stays>beat with breath shiver":103,"beat>beat hops":3}}
+{"stage":"2-2","bot":"expert","set":"normal","seed":8,"end":"shrine","c":{"stays>weight hops":7,"weight>weight hops":8,"stays>beat hops":6,"stays>beat with breath shiver":83,"stays>beat with breath down":128,"beat>beat hops":5}}
+{"stage":"2-2","bot":"expert","set":"normal","seed":12,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":5,"stays>beat hops":6,"stays>beat with breath down":162,"stays>beat with breath shiver":91,"beat>beat hops":4}}
+{"stage":"2-2","bot":"expert","set":"normal","seed":16,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":5,"stays>beat hops":6,"stays>beat with breath shiver":108,"stays>beat with breath down":140,"beat>beat hops":4}}
+{"stage":"2-2","bot":"expert","set":"normal","seed":20,"end":"shrine","c":{"stays>weight hops":6,"weight>weight hops":6,"stays>beat hops":6,"stays>beat with breath shiver":120,"stays>beat with breath down":143,"beat>beat hops":4}}
+{"stage":"2-3","bot":"kid","set":"normal","seed":4,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"kid","set":"easy","seed":3,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"adult","set":"normal","seed":2,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"adult","set":"easy","seed":1,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"adult","set":"easy","seed":5,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"child","set":"normal","seed":4,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"child","set":"easy","seed":3,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"middle","set":"normal","seed":2,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"middle","set":"easy","seed":1,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"middle","set":"easy","seed":5,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-3","bot":"expert","set":"normal","seed":4,"end":"shrine","c":{"stays>weight hops":1}}
+{"stage":"2-9","bot":"kid","set":"normal","seed":3,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"kid","set":"normal","seed":7,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"kid","set":"easy","seed":1,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"kid","set":"easy","seed":5,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"kid","set":"easy","seed":9,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"adult","set":"normal","seed":3,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"adult","set":"normal","seed":7,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"adult","set":"easy","seed":1,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"adult","set":"easy","seed":5,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"adult","set":"easy","seed":9,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"child","set":"normal","seed":3,"end":"shrine","c":{"stays>weight hops":2,"weight>weight hops":8}}
+{"stage":"2-9","bot":"child","set":"normal","seed":7,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"child","set":"easy","seed":1,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":3}}
+{"stage":"2-9","bot":"child","set":"easy","seed":5,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":2}}
+{"stage":"2-9","bot":"child","set":"easy","seed":9,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"middle","set":"normal","seed":3,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"middle","set":"normal","seed":7,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"middle","set":"easy","seed":1,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"middle","set":"easy","seed":5,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":3}}
+{"stage":"2-9","bot":"middle","set":"easy","seed":9,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"expert","set":"normal","seed":3,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":4}}
+{"stage":"2-9","bot":"expert","set":"normal","seed":7,"end":"shrine","c":{"stays>weight hops":1,"weight>weight hops":3}}
+{"stage":"3-4","bot":"kid","set":"normal","seed":1,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath down":67,"stays>beat with breath shiver":58,"beat>beat hops":3}}
+{"stage":"3-4","bot":"kid","set":"normal","seed":5,"end":"shrine","c":{"stays>beat hops":3,"stays>beat with breath shiver":58,"stays>beat with breath down":57,"beat>beat hops":5}}
+{"stage":"3-4","bot":"kid","set":"normal","seed":9,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":29,"stays>beat with breath down":28,"beat>beat hops":3}}
+{"stage":"3-4","bot":"kid","set":"easy","seed":3,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":33,"stays>beat with breath down":55,"beat>beat hops":3}}
+{"stage":"3-4","bot":"kid","set":"easy","seed":7,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":39,"stays>beat with breath down":66,"beat>beat hops":3}}
+{"stage":"3-4","bot":"adult","set":"normal","seed":1,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":29,"stays>beat with breath down":30,"beat>beat hops":3}}
+{"stage":"3-4","bot":"adult","set":"normal","seed":5,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath down":69,"stays>beat with breath shiver":58,"beat>beat hops":3}}
+{"stage":"3-4","bot":"adult","set":"normal","seed":9,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath down":69,"stays>beat with breath shiver":58,"beat>beat hops":3}}
+{"stage":"3-4","bot":"adult","set":"easy","seed":3,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":44,"stays>beat with breath down":66,"beat>beat hops":3}}
+{"stage":"3-4","bot":"adult","set":"easy","seed":7,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":45,"stays>beat with breath down":66,"beat>beat hops":3}}
+{"stage":"3-4","bot":"child","set":"normal","seed":1,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":141,"stays>beat with breath down":145,"beat>beat hops":3}}
+{"stage":"3-4","bot":"child","set":"normal","seed":5,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":169,"stays>beat with breath down":174,"beat>beat hops":3}}
+{"stage":"3-4","bot":"child","set":"normal","seed":9,"end":"shrine","c":{"stays>beat hops":3,"stays>beat with breath down":271,"stays>beat with breath shiver":252,"beat>beat hops":5}}
+{"stage":"3-4","bot":"child","set":"easy","seed":3,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":99,"stays>beat with breath down":100,"beat>beat hops":3}}
+{"stage":"3-4","bot":"child","set":"easy","seed":7,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath down":142,"stays>beat with breath shiver":131,"stays>beat ALONE shiver":1,"beat>beat hops":2}}
+{"stage":"3-4","bot":"middle","set":"normal","seed":1,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":87,"stays>beat with breath down":85,"beat>beat hops":2}}
+{"stage":"3-4","bot":"middle","set":"normal","seed":5,"end":"shrine","c":{"stays>beat hops":3,"stays>beat with breath shiver":115,"stays>beat with breath down":114,"beat>beat hops":4}}
+{"stage":"3-4","bot":"middle","set":"normal","seed":9,"end":"shrine","c":{"stays>beat hops":4,"stays>beat with breath shiver":143,"stays>beat with breath down":143,"beat>beat hops":5}}
+{"stage":"3-4","bot":"middle","set":"easy","seed":3,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath down":66,"stays>beat with breath shiver":33,"beat>beat hops":1}}
+{"stage":"3-4","bot":"middle","set":"easy","seed":7,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":99,"stays>beat with breath down":100,"beat>beat hops":3}}
+{"stage":"3-4","bot":"expert","set":"normal","seed":1,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":87,"stays>beat with breath down":85,"beat>beat hops":2}}
+{"stage":"3-4","bot":"expert","set":"normal","seed":5,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":87,"stays>beat with breath down":85,"beat>beat hops":3}}
+{"stage":"3-4","bot":"expert","set":"normal","seed":9,"end":"shrine","c":{"stays>beat hops":2,"stays>beat with breath shiver":87,"stays>beat with breath down":85,"beat>beat hops":2}}
