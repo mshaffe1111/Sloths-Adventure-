@@ -1,0 +1,249 @@
+diff --git a/src/game/breathAim.ts b/src/game/breathAim.ts
+index eefb6b4961..c111c75d4b 100644
+--- a/src/game/breathAim.ts
++++ b/src/game/breathAim.ts
+@@ -15,6 +15,12 @@
+  * the respawn clip drowned on its second try). Nothing else on the clock moves (1-4's pods, 1-6's vine snakes are no floor that goes;
+  * a snap stone's bar is a floor that stays and bites, read by its creak: INT-13b).
+  *
++ * AND FOR WHO KEEPS DROWNING THERE (BREATH_HELP; the lead, 12-25). The breath as laid has room for a run over the pads, and for no more than
++ * about 0.35 s of standing on each: a child who looks for 0.3 s on every pad was just too late at the last one, and since every try meets the
++ * same whole breath, he was too late there every time (2-2's first breathing pond on Normal, on the page, upright and sideways: 10 falls of 10
++ * tries, in 12 plays of 12; reference/qa-reports/ENG-BOTS2/beat-pond/README.md). So the row counts his falls: after the 2nd its pads stay up
++ * longer, after the 4th longer still. Until then nothing is changed. Easy's breath is already that long: it gets nothing more.
++ *
+  * Pure (no canvas, no engine, no stage ids): what is a breathing row and where it stands come from the platforms.
+  */
+ import type { StageClock } from './clock.ts';
+@@ -29,6 +35,30 @@ export const BREATH_AIM = {
+   lead: 0.1,
+ } as const;
+ 
++export const BREATH_HELP = {
++  /** after this many put-backs at one row its pads stay up `more` times as long, until the stage starts again (the last that fits) */
++  steps: [{ after: 2, more: 1.5 }, { after: 4, more: 2 }],
++  /** a fall this far from one of its pads at the most is a fall at that row (px: the widest hop onto it, PAD_FAIR.reach) */
++  near: 160,
++} as const;
++
++/** a platform that is a pad of a breathing row (breathsAhead says which are not) */
++const breathes = (q: Platform): q is Platform & { pad: NonNullable<Platform['pad']> } => q.pad?.by === 'beat' && q.pad.on !== 'bites' && !q.pad.bar;
++
++/** the clock of the breathing row he fell at, x the place he fell; null: at none */
++export function breathFellAt(platforms: readonly Platform[], x: number): string | null {
++  let best: string | null = null, off: number = BREATH_HELP.near;
++  for (const q of platforms) {
++    if (!breathes(q)) continue;
++    const d = Math.max(q.x - x, x - (q.x + q.width), 0);
++    if (d <= off) { best = q.pad.clock; off = d; }
++  }
++  return best;
++}
++
++/** how many times as long the pads of a row stay up after `falls` put-backs there (1: as laid) */
++export const breathMore = (falls: number): number => BREATH_HELP.steps.reduce((m, s) => (falls >= s.after ? s.more : m), 1);
++
+ /** a row aimed at a put-back, watched until he arrives: its clock, where its mark is, when he was put back and the soonest he could come */
+ export interface BreathWatch { clock: string; mark: number; from: number; soonest: number }
+ 
+@@ -39,7 +69,7 @@ export function breathsAhead(platforms: readonly Platform[], fromX: number, reac
+     // (a snap stone, pad { by: 'beat', on: 'bites' } (rideLay.ts, ENG-25b), is a floor that stays and bites on four, never a row that
+     // breathes: its bar is the stage's own, read by its creak, and is never moved: INT-13b, breathAim.test.ts 'a SNAP STONE row')
+     // (nor a pad that keeps the stage bar, Pad.bar: a lit cap on a tempo stage is on the stage's ONE, never re-aligned at a put-back, ENG-34A)
+-    if (q.pad?.by !== 'beat' || q.pad.on === 'bites' || q.pad.bar) continue;
++    if (!breathes(q)) continue;
+     const dist = q.x - fromX;
+     if (dist < 0 || dist > reach) continue;
+     const had = near.get(q.pad.clock);
+diff --git a/src/game/breathHelp.test.ts b/src/game/breathHelp.test.ts
+new file mode 100644
+index 0000000000..90cbd565e0
+--- /dev/null
++++ b/src/game/breathHelp.test.ts
+@@ -0,0 +1,104 @@
++// THE BREATHING PONDS AND WHO KEEPS DROWNING THERE (breathAim.ts BREATH_HELP; the lead, 12-25; reference/qa-reports/ENG-BOTS2/beat-pond/README.md).
++// On 2-2's ponds a child who looks 0.3-0.5 s on each pad was too late at the last one, every time: each put-back hands him the same breath.
++// Now a row counts his falls: after the 2nd its pads stay up longer, after the 4th longer still; until then it breathes as laid.
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import './headlessDom.ts';
++import { BREATH_HELP, breathFellAt, breathMore } from './breathAim.ts';
++import { beatDef } from './beat.ts';
++import { stageClock } from './clock.ts';
++import { setDifficulty } from './difficulty.ts';
++import { RealPlay } from './realPlay.ts';
++import type { Pad } from './realPlay.ts';
++import type { Platform } from './types.ts';
++
++const DT = 1 / 30;
++const row = beatDef('row', 3, 0.6, 0.6, 1.5); // up 1.8, shiver 0.6, under 0.6
++const lengths = (c: ReturnType<typeof stageClock>) => {
++  const n: Record<string, number> = {};
++  for (let i = 0; i < 4800; i++) { c.seek(i / 100); const p = c.read('row').phase; n[p] = (n[p] ?? 0) + 1; }
++  return n;
++};
++
++test('rest: only the time the pads are up grows; the shiver and the time under stay, and align still finds the rise', () => {
++  const c = stageClock([row], false);
++  c.rest('row', 2);
++  const n = lengths(c); // ten whole breaths of 4.8 s
++  assert.ok(Math.abs(n.off / n.on - 6) < 0.3 && Math.abs(n.warn / n.on - 1) < 0.1, JSON.stringify(n));
++  c.align('row', 100);
++  c.seek(100);
++  assert.deepEqual([c.read('row').phase, +c.read('row').left.toFixed(2)], ['off', 3.6]);
++  // (and the moment it is changed, wherever in its breath, nothing jumps: the same phase, as far into it)
++  for (let k = 0; k < 40; k++) {
++    const q = stageClock([row], false);
++    q.align('row', 7.3);
++    q.seek(20 + k * 0.17);
++    const a = q.read('row'), [ph, into] = [a.phase, a.into];
++    q.rest('row', k % 2 ? 1.5 : 2);
++    const b = q.read('row');
++    assert.ok(b.phase === ph && Math.abs(b.into - into) < 1e-6, `at ${k}: ${ph} ${into} became ${b.phase} ${b.into}`);
++  }
++  const again = stageClock([row], false);
++  again.rest('row', 2);
++  again.rest('row', 1);
++  assert.deepEqual(lengths(again), lengths(stageClock([row], false)), 'and 1 is as laid');
++});
++
++test('the count: a fall within a hop of a breathing pad is that row\'s; a snap stone, a lit cap and a pad that sinks under him are none', () => {
++  const pad = (id: number, x: number, p: object): Platform => ({ id, x, y: 600, width: 130, height: 12, type: 'moving', pad: { by: 'beat', look: 'small', ...p } } as Platform);
++  const P = [pad(1, 1000, { clock: 'a' }), pad(2, 1200, { clock: 'a' }), pad(3, 1600, { clock: 'b' }), pad(4, 3000, { clock: 'snap', on: 'bites' }), pad(5, 4000, { clock: 'cap', bar: true }), pad(6, 5000, { clock: 'w', by: 'weight' })];
++  assert.deepEqual([900, 1165, 1390, 1560, 800, 3050, 4050, 5050].map((x) => breathFellAt(P, x)), ['a', 'a', 'a', 'b', null, null, null, null]);
++  assert.deepEqual([0, 1, 2, 3, 4, 9].map(breathMore), [1, 1, 1.5, 1.5, 2, 2]);
++});
++
++/** 2-2's first breathing pond by the game's own touch, from the bank: at each lip and on each pad he stands `look` s, then hops on. His falls till he is over (at most 10), and how long the phase is that he lands in, on the first pad, try by try */
++function pond(look: number, setting: 'normal' | 'easy' = 'normal'): { falls: number; ups: number[] } {
++  setDifficulty(setting);
++  const sim = new RealPlay('2-2', 1), e = sim.e as any, p = sim.p, ups: number[] = [];
++  sim.useRealInput(undefined, true);
++  sim.safe = false;
++  delete e.loseLife;
++  const beats = sim.platforms.filter((q) => q.pad?.by === 'beat'), clock = beats[2].pad!.clock, pads = beats.filter((q) => q.pad!.clock === clock).sort((a, b) => a.x - b.x);
++  assert.equal(pads.length, 4, 'two pads, an island, two pads');
++  const floors = sim.platforms.filter((q) => q.type === 'solid' || pads.includes(q)), under = floors.filter((q) => q.x <= pads[0].x - 250 && q.x + q.width >= pads[0].x - 250).sort((a, b) => a.y - b.y)[0];
++  sim.stand(pads[0].x - 250, under.y);
++  p.invincibleTimer = 0;
++  e.checkpoint = { x: p.x, y: p.y };
++  const end = pads[3].x + pads[3].width + 90;
++  let falls = 0, stood = 0, on: Platform | undefined, to: Platform | undefined, was = 0;
++  for (let n = 0; n < 200 * 30 && falls < 10; n++) {
++    const lost = e.statLivesLost as number;
++    if (lost > was) { was = lost; falls++; e.lives = 3; on = to = undefined; }
++    if (p.grounded && p.x > end) break;
++    let pad: Pad = {};
++    if (p.grounded && !e.down) {
++      const here = floors.find((q) => q.id === sim.standingOn);
++      if (here !== on) { if (here && pads.indexOf(here) === 0) ups.push(+(e.clock.read(clock).into + e.clock.read(clock).left).toFixed(2)); on = here; stood = 0; }
++      const lip = here ? here.x + here.width - p.x : 0, next = floors.filter((q) => here && q.x > here.x + here.width + 10 && q.x < here.x + here.width + 160 && Math.abs(q.y - p.y) < 70).sort((a, b) => a.x - b.x)[0];
++      if (!here || !next || (!here.pad && lip > 40)) pad = { right: true };
++      else if ((stood += DT) > look) { pad = { right: true, press: true, jump: true }; to = next; }
++    } else if (to) pad = p.x + p.vx * 0.2 < to.x + to.width * (to.pad ? 0.55 : 0.3) ? { right: true, jump: p.vy < -400 } : {};
++    sim.frame(pad);
++  }
++  setDifficulty('normal');
++  return { falls, ups };
++}
++
++test('2-2\'s first breathing pond: who looks 0.3 to 0.5 s on each pad is over after 4 falls at the most; planted: without the help he falls ten times and is not over', () => {
++  for (const look of [0.3, 0.4, 0.5]) { const q = pond(look); assert.ok(q.falls <= 4, `${look} s on each pad: ${q.falls} falls`); }
++  const steps = BREATH_HELP.steps as unknown as Array<{ after: number; more: number }>, kept = steps.map((s) => s.after);
++  try {
++    for (const s of steps) s.after = Infinity;
++    assert.equal(pond(0.4).falls, 10, 'the breath as laid, every time');
++  } finally {
++    steps.forEach((s, i) => { s.after = kept[i]; });
++  }
++});
++
++test('until his second fall the pond breathes as laid, and who keeps moving never sees it change; on Easy nothing changes at all', () => {
++  const slow = pond(0.4);
++  assert.ok(slow.falls >= 2, JSON.stringify(slow));
++  assert.deepEqual(slow.ups.slice(0, 3), [1.8, 1.8, 2.7], 'how long the first pad stays up, try by try');
++  assert.ok(pond(0).falls <= 1);
++  assert.ok(pond(0.4, 'easy').falls === 0);
++});
+diff --git a/src/game/clock.ts b/src/game/clock.ts
+index 46cd1045c8..a5bdc1228f 100644
+--- a/src/game/clock.ts
++++ b/src/game/clock.ts
+@@ -142,10 +142,17 @@ export interface StageClock {
+    * cycle moves, from now on, until the stage starts again. Used only while the screen is dark (a respawn's closed iris).
+    */
+   align(id: ClockId, at: number, shift?: number): void;
++  /**
++   * From now on each quiet stretch ('off') of this beat lasts `more` times as long as laid (1: as laid); its warning and its 'on' keep their
++   * lengths. It goes on from the very moment of its cycle it is in, so nothing on it is seen to jump: a breathing row's pads only stay up
++   * longer (breathAim.ts BREATH_HELP).
++   */
++  rest(id: ClockId, more: number): void;
+ }
+ 
+ export function stageClock(defs: readonly ClockDef[], easy: boolean): StageClock {
+   const beats = new Map(defs.map((d) => [d.id, beatOf(d, easy)]));
++  const byId = new Map(defs.map((d) => [d.id, d]));
+   /** each aligned beat's move through its cycle (s; align) */
+   const moved = new Map<ClockId, number>();
+   let t = 0;
+@@ -158,6 +165,16 @@ export function stageClock(defs: readonly ClockDef[], easy: boolean): StageClock
+       if (!b) throw new Error(`no clock named ${id} in this stage`);
+       return beatAt(b, t + (moved.get(id) ?? 0), shift);
+     },
++    rest: (id, more) => {
++      const d = byId.get(id), was = beats.get(id);
++      if (!d || !was) throw new Error(`no clock named ${id} in this stage`);
++      const b = beatOf({ ...d, phases: d.phases.map((p) => (p.name === 'off' ? { ...p, seconds: p.seconds * more } : p)) as unknown as ClockDef['phases'] }, easy);
++      const now = beatAt(was, t + (moved.get(id) ?? 0));
++      let at = Math.min(now.into, b.seconds[now.index]);
++      for (let i = 0; i < now.index; i++) at += b.seconds[i];
++      beats.set(id, b);
++      moved.set(id, cyclePos(at, -(t + b.offset), b.period));
++    },
+     align: (id, at, shift = 0) => {
+       const b = beats.get(id);
+       if (!b) throw new Error(`no clock named ${id} in this stage`);
+diff --git a/src/game/engine.ts b/src/game/engine.ts
+index 55ab2a58e7..252b4c0253 100644
+--- a/src/game/engine.ts
++++ b/src/game/engine.ts
+@@ -337,7 +337,7 @@ import { W2_FRAMES } from './w2PropsData.ts';
+ import { drawEdgeMarks, drawThingMark, edgeMarks, safeInsets, stillMarks, thingMark, type EdgeMark, type MarkView, type ThingMark } from './edgeMarker.ts';
+ import { cardTrail } from './dotCardHit.ts';
+ import { lineFaces, type Face } from './followFaces.ts';
+-import { aimBreaths, noteArrivals, type BreathWatch } from './breathAim.ts';
++import { aimBreaths, breathFellAt, breathMore, noteArrivals, type BreathWatch } from './breathAim.ts';
+ import type { PodCost } from './podfall.ts';
+ import { raceEndLine } from './pacer.ts';
+ import { fallPriceAt, LedgeMemory } from './fallPrice.ts'; // ENG-W5T
+@@ -832,6 +832,8 @@ export class GameEngine {
+    *  aimed and not yet reached */
+   private readonly breathLags = new Map<string, number>();
+   private breathWatch: BreathWatch[] = [];
++  /** his put-backs at each breathing row, by its clock (breathAim.ts BREATH_HELP) */
++  private readonly breathFalls = new Map<string, number>();
+   /** the stage's bar and its phrases (phrase.ts; ENG-34A, the ONE CLOCK): made at the start of a stage with a tempo, stepped right after
+    *  the clock, told of every put-back. null on a stage with no tempo */
+   private bar: BarRun | null = null;
+@@ -1776,6 +1778,7 @@ export class GameEngine {
+     // the stage's beats (beat.ts, clock.ts): every hazard on a beat reads them; the game's time is kept
+     this.clock = beatClock(st.clocks ?? [], this.easy, this.clock.time());
+     this.breathLags.clear();
++    this.breathFalls.clear();
+     this.breathWatch = [];
+     // (the stage's bar on that same clock, and its listening ledges: phrase.ts)
+     this.bar = st.tempo ? new BarRun(st.tempo, this.easy, st.ledges ?? []) : null;
+@@ -7643,6 +7646,12 @@ export class GameEngine {
+ 
+   /** a put-back off 1-1 at world x: counted at its piece; at the 3rd, Dot's taught line for it, once (after a lost life: `later`) */
+   private rungPutBack(fx: number, later = false) {
++    const breath = this.easy ? null : breathFellAt(this.platforms, fx);
++    if (breath) {
++      const n = (this.breathFalls.get(breath) ?? 0) + 1;
++      this.breathFalls.set(breath, n);
++      if (breathMore(n) > breathMore(n - 1)) this.clock.rest(breath, breathMore(n));
++    }
+     const rung = this.rung;
+     // (no help in a boss fight: Dot's lines there are the fight's own)
+     if (!rung || (this.boss && !this.boss.defeated)) return;

@@ -1,0 +1,32 @@
+normal side think 0 ms wait play 1: OVER, 0 falls 
+normal side think 0 ms wait play 2: OVER, 0 falls 
+normal side think 0 ms wait play 3: OVER, 0 falls 
+cards seen [] errors []
+normal side think 300 ms nowait play 1: OVER, 2 falls 13479 13472
+normal side think 300 ms nowait play 2: OVER, 2 falls 13290 13485
+normal side think 300 ms nowait play 3: OVER, 0 falls 
+cards seen ["DotThis river's deep. Don't touch the water!","Dot+1This river's deep. Don't touch the water!"] errors []
+normal side think 300 ms wait play 1: OVER, 2 falls 13471 13471
+normal side think 300 ms wait play 2: OVER, 0 falls 
+normal side think 300 ms wait play 3: OVER, 0 falls 
+cards seen ["DotThis river's deep. Don't touch the water!","Dot+1This river's deep. Don't touch the water!"] errors []
+normal side think 500 ms nowait play 1: OVER, 4 falls 14241 13288 13480 14256
+normal side think 500 ms nowait play 2: OVER, 1 falls 13463
+normal side think 500 ms nowait play 3: OVER, 1 falls 13288
+cards seen ["DotThat spot again. Slow down and look first.Skip tips"] errors []
+normal up think 0 ms wait play 1: OVER, 0 falls 
+normal up think 0 ms wait play 2: OVER, 0 falls 
+normal up think 0 ms wait play 3: OVER, 0 falls 
+cards seen [] errors []
+normal up think 300 ms nowait play 1: OVER, 2 falls 13479 13464
+normal up think 300 ms nowait play 2: OVER, 2 falls 13290 13485
+normal up think 300 ms nowait play 3: OVER, 0 falls 
+cards seen ["DotThis river's deep. Don't touch the water!","DotThat spot again. Slow down and look first.Skip tips"] errors []
+normal up think 300 ms wait play 1: OVER, 2 falls 13471 13485
+normal up think 300 ms wait play 2: OVER, 0 falls 
+normal up think 300 ms wait play 3: OVER, 0 falls 
+cards seen ["DotThis river's deep. Don't touch the water!","Dot+1This river's deep. Don't touch the water!"] errors []
+normal up think 500 ms wait play 1: OVER, 2 falls 13489 13473
+normal up think 500 ms wait play 2: OVER, 0 falls 
+normal up think 500 ms wait play 3: OVER, 0 falls 
+cards seen ["DotThis river's deep. Don't touch the water!","Dot+1This river's deep. Don't touch the water!"] errors []

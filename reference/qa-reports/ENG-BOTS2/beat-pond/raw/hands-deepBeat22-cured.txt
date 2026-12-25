@@ -1,0 +1,12 @@
+normal seed 1 | waits for the rise 0.3 late, stops 0 on each pad: stands 0.13 s, over 20/20, falls first try over 20, mean 0.00, median 0, most 0, 4+ 0, 10+ 0
+normal seed 1 | waits for the rise 0.3 late, stops 0.2 on each pad: stands 0.37 s, over 20/20, falls first try over 20, mean 0.00, median 0, most 0, 4+ 0, 10+ 0
+normal seed 1 | waits for the rise 0.3 late, stops 0.3 on each pad: stands 0.47 s, over 20/20, falls first try over 18, mean 0.10, median 0, most 1, 4+ 0, 10+ 0
+normal seed 1 | waits for the rise 0.3 late, stops 0.4 on each pad: stands 0.50 s, over 20/20, falls first try over 9, mean 0.90, median 1, most 2, 4+ 0, 10+ 0
+normal seed 1 | waits for the rise 0.3 late, stops 0.5 on each pad: stands 0.57 s, over 20/20, falls first try over 4, mean 1.55, median 2, most 2, 4+ 0, 10+ 0
+normal seed 1 | waits for the rise 0.3 late, stops 0.6 on each pad: stands 0.60 s, over 20/20, falls first try over 1, mean 1.90, median 2, most 2, 4+ 0, 10+ 0
+normal seed 1 | does not wait, stops 0 on each pad: stands 0.13 s, over 20/20, falls first try over 0, mean 1.00, median 1, most 1, 4+ 0, 10+ 0
+normal seed 1 | does not wait, stops 0.2 on each pad: stands 0.27 s, over 20/20, falls first try over 0, mean 1.45, median 1, most 2, 4+ 0, 10+ 0
+normal seed 1 | does not wait, stops 0.3 on each pad: stands 0.37 s, over 20/20, falls first try over 0, mean 2.00, median 2, most 2, 4+ 0, 10+ 0
+normal seed 1 | does not wait, stops 0.4 on each pad: stands 0.47 s, over 20/20, falls first try over 0, mean 2.00, median 2, most 2, 4+ 0, 10+ 0
+normal seed 1 | does not wait, stops 0.5 on each pad: stands 0.57 s, over 20/20, falls first try over 0, mean 2.00, median 2, most 2, 4+ 0, 10+ 0
+normal seed 1 | does not wait, stops 0.6 on each pad: stands 0.67 s, over 20/20, falls first try over 0, mean 2.30, median 2, most 3, 4+ 0, 10+ 0

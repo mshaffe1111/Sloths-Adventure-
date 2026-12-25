@@ -1,0 +1,32 @@
+normal up think 0 ms wait play 1: OVER, 0 falls 
+normal up think 0 ms wait play 2: OVER, 0 falls 
+normal up think 0 ms wait play 3: OVER, 0 falls 
+cards seen [] errors []
+normal up think 300 ms wait play 1: not over, 10 falls 13471 13485 13461 13485 13461 13464 13471 13480 13471 13461
+normal up think 300 ms wait play 2: not over, 10 falls 13471 13471 13471 13471 13461 13461 13461 13480 13471 13461
+normal up think 300 ms wait play 3: not over, 10 falls 13461 13471 13480 13485 13485 13480 13480 13480 13480 13485
+cards seen ["DotThis river's deep. Don't touch the water!","Dot+1This river's deep. Don't touch the water!","Dot+2This river's deep. Don't touch the water!","Dot+1Flick up when it swings close.Skip tips","DotThat spot again. Slow down and look first."] errors []
+normal up think 300 ms nowait play 1: not over, 10 falls 13479 13472 13479 13480 13472 13480 13464 13480 13479 13471
+normal up think 300 ms nowait play 2: not over, 10 falls 14256 13276 13480 13464 13485 13472 13461 13479 13485 13463
+normal up think 300 ms nowait play 3: not over, 10 falls 14250 13273 13471 13479 13494 13479 13461 13472 13471 13480
+cards seen ["DotThis river's deep. Don't touch the water!","Dot+1This river's deep. Don't touch the water!","Dot+2This river's deep. Don't touch the water!","Dot+1Flick up when it swings close.Skip tips","DotThat spot again. Slow down and look first."] errors []
+easy up think 300 ms wait play 1: OVER, 0 falls 
+easy up think 300 ms wait play 2: OVER, 0 falls 
+easy up think 300 ms wait play 3: OVER, 0 falls 
+cards seen [] errors []
+normal side think 0 ms wait play 1: OVER, 0 falls 
+normal side think 0 ms wait play 2: OVER, 0 falls 
+normal side think 0 ms wait play 3: OVER, 0 falls 
+cards seen [] errors []
+normal side think 300 ms wait play 1: not over, 10 falls 13461 13461 13471 13471 13485 13461 13480 13485 13485 13485
+normal side think 300 ms wait play 2: not over, 10 falls 13485 13480 13461 13461 13461 13461 13461 13461 13471 13480
+normal side think 300 ms wait play 3: not over, 10 falls 13461 13471 13471 13461 13471 13471 13480 13471 13480 13485
+cards seen ["DotThis river's deep. Don't touch the water!","Dot+2This river's deep. Don't touch the water!","Dot+1Flick up when it swings close.Skip tips","DotThat spot again. Slow down and look first."] errors []
+normal side think 300 ms nowait play 1: not over, 10 falls 13454 13472 13479 13480 13472 13485 13464 13485 13479 13471
+normal side think 300 ms nowait play 2: not over, 10 falls 14250 13276 13480 13454 13485 13472 13461 13479 13485 13480
+normal side think 300 ms nowait play 3: not over, 10 falls 14250 13292 13461 13464 13494 13479 13485 13472 13471 13494
+cards seen ["DotThis river's deep. Don't touch the water!","Dot+1This river's deep. Don't touch the water!","Dot+2This river's deep. Don't touch the water!","Dot+1Flick up when it swings close.Skip tips","DotThat spot again. Slow down and look first."] errors []
+easy side think 300 ms wait play 1: OVER, 0 falls 
+easy side think 300 ms wait play 2: OVER, 0 falls 
+easy side think 300 ms wait play 3: OVER, 0 falls 
+cards seen [] errors []
