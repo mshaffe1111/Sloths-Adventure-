@@ -73,6 +73,7 @@ function letGo(h: Held) {
   h.img.onerror = null;
   const sh = sheets.get(h.url);
   if (sh?.img === h.img) dropSheet(h.url, sh);
+  if (h.img.complete === false) h.img.src = ''; // (still on its way: it stops there. `=== false`: a sheet cut small is a canvas by now, keepSmall)
   try {
     h.forget();
   } catch {
@@ -212,6 +213,14 @@ export function warmSheets(urls: readonly string[], ctx: CanvasRenderingContext2
     }
   }
   return n;
+}
+
+/** a picture nobody wants any more: if it is still on its way it stops there (a story closed at its first picture went on fetching 6 MB of its cast, and the title card of the level behind it waited for them: DIRECT-63, 12-24) */
+export function stopLoad(im: HTMLImageElement | null | undefined): void {
+  if (!im || im.complete) return;
+  im.onload = im.onerror = null;
+  for (const [u, s] of sheets) if (s.img === im) dropSheet(u, s);
+  im.src = '';
 }
 
 /** every sheet asked for that has not loaded yet: what a stage about to start still waits for, whoever asked (stageReady.ts) */
