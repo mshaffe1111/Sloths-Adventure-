@@ -332,8 +332,8 @@ export class SleepwalkPiece implements StagePiece {
     }
     // (a wall is asked for: two lights stay and blink in the opening he has to stand in; and over the row he has to turn)
     if (r.idle > SIGN && row) for (let k = 0; k < 3; k++) { const a = host.t * 2.2 + k * 2.1, x = q.who.x + Math.cos(a) * 26, y = q.y - 74 + Math.sin(a * 1.3) * 6; c.globalAlpha = 0.45 + 0.55 * Math.abs(Math.sin(host.t * 3 + k)); dot(c, x, y, 8, 'rgba(246,216,96,.5)'); dot(c, x, y, 3.8, '#f0c020'); c.globalAlpha = 1; }
-    // (one asleep at a gap, and he is by: it yawns toward him)
-    if (r.idle > SIGN && r instanceof GroundWalk && q.who.how === 'waits') { const w = q.who, s = Math.sign(p.x - w.x) || 1, o = Math.max(0, Math.sin(host.t * 1.6)); dot(c, w.x + (w.dir * 2 + s * 4) * BIG, w.y - 21 * BIG, 2 + 2.6 * o, '#7b3b34', 1 + 4.6 * o); }
+    // (one asleep at a gap, and he is by: it yawns toward him; in its own paint the "mm..." says it, for there its mouth is not where the gray one had it)
+    if (!own && r.idle > SIGN && r instanceof GroundWalk && q.who.how === 'waits') { const w = q.who, s = Math.sign(p.x - w.x) || 1, o = Math.max(0, Math.sin(host.t * 1.6)); dot(c, w.x + (w.dir * 2 + s * 4) * BIG, w.y - 21 * BIG, 2 + 2.6 * o, '#7b3b34', 1 + 4.6 * o); }
     const h = r.hangs; if (this.still < LEAD || r.idle < SIGN) return;
     // (the picture: himself, faint, where he is needed, if that is on this floor)
     if (end && p.grounded && Math.abs(q.y - p.y) >= 20 && Math.abs(q.y - p.y) < 220) this.stander(c, host, q); // (a floor off: himself in the opening, and her words; no bridge that nobody asks for)
