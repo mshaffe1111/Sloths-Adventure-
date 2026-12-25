@@ -1,0 +1,73 @@
+/** 8-3 laid as a level (ENG-W5E; direct/troopHarness.ts troopLevelLayout): what the level has over the toy: nobody is lost for what another did, a heart once at each bough, the find on purpose only, and the smallest one */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import './headlessDom.ts';
+import { moments, onward, type MonkeyRow } from './troop.ts';
+import { smallRun, smallStep, SMALLEST } from './smallest.ts';
+import { TROOP_TOY, troopLevelLayout, troopPartLayout } from './direct/troopHarness.ts';
+import { chairToy } from './direct/chairsToy.ts';
+import type { TroopPiece } from './pieces/troopPiece.ts';
+
+const L = troopLevelLayout('normal').beats[0], rows = L.troop!.monkeys, awake: MonkeyRow[] = rows.map((m) => ({ ...m, dozes: undefined }));
+const start = (part: number) => { const r = chairToy(TROOP_TOY, (s) => troopPartLayout(s, part, true), 'normal'); return { r, t: r.e.pieces.find((q: { kind: string }) => q.kind === 'troop') as unknown as TroopPiece }; };
+
+test('from every pair of hands in the level somebody he may go to can be reached, and long enough for a thumb', () => {
+  awake.forEach((m, i) => {
+    if (m.sits || m.asleep || m.back || m.chain) return;
+    const on = onward(awake, i).filter((k) => !awake[k].back), best = Math.max(0, ...[0, 1].flatMap((lean) => moments(awake, i, lean).filter(([w]) => on.includes(w)).map(([, a, b]) => b - a)));
+    assert.ok(best >= (onward(awake, i).some((k) => awake[k].back) ? 0.14 : 0.27), `monkey ${i + 1}: ${best.toFixed(2)} s`);
+  });
+});
+
+test('the last climb: a plain throw goes to the other troop every time, and only a leaned one over them', () => {
+  const over = awake.map((m, i) => i).filter((i) => i > 36 && awake[i + 1]?.back && awake[i].to?.[0] === 2);
+  assert.equal(over.length, 2);
+  for (const i of over) { const on = moments(awake, i, 0).filter(([, a]) => a < 0.6).map(([w]) => w); assert.deepEqual([...new Set(on)], [i + 1], `monkey ${i + 1} plain`); assert.ok(moments(awake, i, 1).some(([w, a, b]) => w === i + 2 && b - a > 0.25), `monkey ${i + 1} leaned`); }
+});
+
+test('whom the pale one tosses him back to has him, though her eyes were shut that moment', () => {
+  const i = rows.findIndex((m, k) => m.dozes && rows[k + 1]?.back && onward(rows, k).includes(k + 1));
+  assert.ok(i > 0);
+  for (let wait = 0; wait < 12; wait++) {
+    const { r, t } = start(6), pale = t.row.monkeys[i + 1], take = t as unknown as { take(i: number, x: number, y: number, d: number): void; from: number };
+    for (let f = 0; f < 4 + wait * 6; f++) r.frame({});
+    take.take(i, rows[i].x, rows[i].y + 150, 1); take.from = i; take.take(i + 1, pale.x, pale.y + 150, 1); take.from = i;
+    for (let f = 0; f < 60 && t.log.filter((l) => l.what === 'back').length < 1; f++) r.frame({});
+    for (let f = 0; f < 45 && t.by < 0; f++) r.frame({});
+    assert.equal(t.by, i, `after ${wait * 6} frames`);
+  }
+});
+
+test('lost over the dark: a heart the first time at a bough, none the second, and set down on it', () => {
+  const { r, t } = start(5), hearts: number[] = [], full = r.p.hp, h = L.troop!.rests![3];
+  for (let f = 0; f < 30; f++) r.frame({});
+  for (let n = 1; n <= 2; n++) { Object.assign(r.p, { x: h.x1 + 200, y: h.y + 340, vx: 0, vy: 300, grounded: false }); for (let f = 0; f < 50; f++) r.frame({}); hearts.push(r.p.hp); assert.equal(t.log.filter((l) => l.what === 'set').length, n); assert.ok(Math.abs(r.p.y - h.y) < 6 && Math.abs(r.p.x - h.at) < 40, `at ${r.p.x}, ${r.p.y}`); }
+  assert.deepEqual(hearts, [full - 1, full - 1]);
+});
+
+test('the find: the pale one lifts only who comes to her a second time, thrown high and late; on to its bough, over solid ground', () => {
+  const i = rows.findIndex((m) => m.lifts), up = rows[i].lifts!, floors = L.floors!;
+  const bough = floors.find((f) => f.y === up.y && up.x > f.x0 && up.x < f.x1)!, under = floors.find((f) => f.y > up.y && f.x0 <= bough.x0 && f.x1 >= bough.x1 && f.y < up.y + 900);
+  assert.ok(bough && under, 'he comes down again on to a bough');
+  assert.ok(L.finds!.some((q) => q.floor === up.y && q.x > bough.x0 && q.x < bough.x1));
+  const play = (late: boolean) => {
+    const { r, t } = start(3); let was = 0, cue = -1, last = -99;
+    for (let f = 0; f < 900; f++) {
+      const ph = (t as unknown as { phase: number }).phase, at = late ? 1.3 : 0.35, first = rows[i - 2]; if (t.by !== i - 2) cue = -1; else if (t.cue && cue < 0) cue = f;
+      const press = f - last > 12 && (t.by === i - 1 ? was < at && ph >= at && ph < 3 : t.by === i - 2 && cue >= 0 && f - cue === 11); if (press) last = f; was = ph;
+      r.frame({ press, right: t.by < 0 && !t.fly && r.p.x < first.x - 8, left: t.by < 0 && !t.fly && r.p.x > first.x + 8 });
+      if (t.by < 0 && !t.fly && r.p.grounded && t.log.some((l) => l.what === 'back')) return { y: r.p.y, backs: t.log.filter((l) => l.what === 'back').length };
+    }
+    return { y: NaN, backs: -1 };
+  };
+  const a = play(true), b = play(false);
+  assert.ok(Math.abs(a.y - up.y) < 6 && a.backs === 2, `late: ${JSON.stringify(a)}`);
+  assert.ok(b.y > up.y + 200 && b.backs === 1, `early: ${JSON.stringify(b)}`);
+});
+
+test('the smallest one comes to who stands still, looks, and goes home again; never to who walks on, and never twice', () => {
+  const q = { x: 1000 }, dt = 1 / 30, run = (calm: (t: number) => boolean) => { const r = smallRun(q), seen = new Set<string>(); for (let t = 0; t < 14; t += dt) { smallStep(r, q, 800, calm(t), dt); seen.add(r.part); } return { r, seen }; };
+  const still = run(() => true); assert.deepEqual([...still.seen], ['peeps', 'comes', 'looks', 'back']); assert.equal(still.r.part, 'peeps'); assert.equal(still.r.x, q.x);
+  assert.deepEqual([...run(() => false).seen], ['peeps']);
+  assert.ok(!run((t) => t < SMALLEST.still + 0.3).seen.has('looks'), 'he walks off: she turns back');
+});
