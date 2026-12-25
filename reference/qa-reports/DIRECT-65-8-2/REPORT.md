@@ -85,3 +85,13 @@ By touch on this version, all won, no fall, no page error: upright 88 s (find), 
 3. **While it eats it never comes.** Not done. Next step: after about 4 s it looks up, licks, and comes after him, the fruit gone for that dream; where the fruit makes it his step (`step`) decide whether it stays: there he wakes sooner than 4 s only if he knows.
 4. **On the giant a hop with a sideways push flies past the next ledge.** Halfway up there is a catching ledge now, for the last step only. Next step: the ledges on his left side wider, or a lip.
 Never checked for 8-2: the full test suite, the slow performance gates, a phone, the sounds by ear.
+
+---
+# 12-25, the three open points (11:50 AM ET)
+**Nobody has played this yet.**
+1. **Standing still never costs him the way he has chosen.** The two treats on the last stretches are smelled from nearer (260 and 200 px, not 300), and the last one hangs further on. A hand that stands 0.5, 0.7, 1.2, 2 or 3 s on every bough gets it past both.
+2. **It does not eat for ever.** After 4 s it turns its head, licks for 0.9 s and comes; that fruit is gone till his next dream (`it-looks-up-licks-and-comes.jpg`; his hanging pose is left over from the script that put him there). At a fruit that makes it his step the 4 s run only while he stands and waits: on his way to the flower, and hanging there, he does not lose his step.
+3. **The giant catches a sideways hop.** The line of his back holds him, the lower ledges are wider to the right. 528 hops of every kind from every ledge: 135 dropped him more than 170 px, up to 602; now 11 do, at most 231. The last ledges have no visible edge in the gray where he is held: paint has to show his fur there.
+
+On the engine 68 plays, all won, 75 to 112 s; 120 lost hands, all got to the end. By touch 4 plays, all won: upright 87 s, sideways 99 and 103 s (2 falls in the last), Easy upright 99 s.
+Never checked for 8-2: the full test suite, the slow performance gates, a phone, the sounds by ear.
