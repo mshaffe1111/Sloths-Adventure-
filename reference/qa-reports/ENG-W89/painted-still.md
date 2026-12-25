@@ -5,15 +5,15 @@
 ## RULED by the lead, 12-25, 11:44 AM: the little ones are jaguar cubs
 Three of them, from 3-9's cub. **One of the three IS that cub, free now: said only by a worn ring of fur at its neck, never in words;** the other two have clean necks. `little-ones-1-jaguar-{up,side,near}.webp`; the two others I looked at, side by side: `little-ones-three.webp`.
 
-**Twelve poses for $0** out of its own seven frames (`cub-poses.webp`; at phone size in the wood: `cub-poses-phone.webp`; tool: `tools/art/w8/cubs.py`): waits, waits with the worn ring, hears something, leans with its eyes shut, asleep, ducks, trodden flat, three running steps, stands, carried. Trial cuts, not yet game art: small seams at the neck of the leap, the stride and the standing one.
+**Twelve poses for $0** out of its own seven frames (`cub-poses.webp`; at phone size in the wood: `cub-poses-phone.webp`; tool: `tools/art/w8/cubs.py`): waits, waits with the worn ring, hears something, leans with its eyes shut, asleep, ducks, trodden flat, two running steps, a crouch, stands, carried. Necks drawn anew, the worn ring a narrow dark band (12-25, noon). Trial cuts, not yet in the game's sheets.
 **Cannot be cut, to buy (about 32 cents each, an estimate; nothing bought):**
 | Picture | Why |
 |---|---|
 | Waves at the little door | No frame has a paw up |
-| Gathered in the middle of the leap, all four paws under it | The run has a leap and a stride, nothing between: it will hop, not gallop |
+| Not yet: gathered in the middle of the leap, all four paws under it | Filmed 12-25 (`cub-run-two.webp`): leap and stride alone, the leap tipped up and then down, bound along like a kitten. With the crouch between (`cub-run-asked.webp`) it sits down in the middle of its run: that one is out. Decide when it runs in the game |
 | Only if the lead misses it: a paw at its ear | "Hears something" now looks up with its head tilted, which reads without a paw |
 
-So lines 6 to 13 of the old list below fall away: **about $0.64 to $0.96 instead of $2.56.**
+So lines 6 to 13 of the old list below fall away: **about $0.32 to $0.96 instead of $2.56.**
 
 ## Next step
 2. **The arch cut flat in World 8's ground** (`src/assets/ground/w8.webp`): mine to cure for World 8.
