@@ -1,0 +1,10 @@
+up 8/8  read whole 8/8  (7.5 to 12.9 s)  x 380 | Nobody here but me and the gray. I'm very brave with nobody.
+up 4/4  read whole 4/4  (5.5 to 5.5 s)  x 10028 | I'll go first. Don't watch me do it.
+up 4/4  read whole 4/4  (6 to 6 s)  x 14492 on roof:open:bright | You can't see me in this. I'm still here.
+up 4/4  read whole 0/4  (0 to 0 s)  x 22928 on roof:stuck | I'm helping.
+up 4/4  read whole 4/4  (4 to 4 s)  x 23588 on roof:noon | There it is.
+up 4/4  read whole 4/4  (5.5 to 5.5 s)  x 9902 | I'll go first. Don't watch me do it.
+up 4/4  read whole 4/4  (6 to 6 s)  x 14380 on roof:open:bright | You can't see me in this. I'm still here.
+up 4/4  read whole 0/4  (0 to 0 s)  x 22686 on roof:stuck | I'm helping.
+up 4/4  read whole 4/4  (4 to 4 s)  x 23332 on roof:noon | There it is.
+EXIT 0

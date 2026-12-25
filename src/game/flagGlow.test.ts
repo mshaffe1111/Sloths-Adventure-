@@ -17,7 +17,7 @@ import assert from 'node:assert/strict';
   decode() { return { then: (ok: () => void) => ok() }; }
 };
 
-const { drawAura, drawFlagAura, drawGateAura } = await import('./readable.ts');
+const { drawAura, drawFlagAura, drawGateAura, drawSoftAura } = await import('./readable.ts');
 const { SKY_HOURS } = await import('./skyHours.ts');
 const { RealPlay } = await import('./realPlay.ts');
 const { generateAllLevels, WORLDS_DATA } = await import('./worldsData.ts');
@@ -39,10 +39,13 @@ function noting() {
 const both = noting();
 drawAura(both.ctx, 'take', 1, 30, 40, 0);
 const [POOL, RIM] = both.pics;
-/** and World 5's and World 6's: one soft light round the flag, no ring (the lead, 12-23: at night the ring was the brightest thing in the picture) */
+/** and World 5's and 6's: one soft light round the whole flag, no ring (the lead, 12-23: a broken plate; and at night the ring was the brightest thing there) */
 const one = noting();
 drawFlagAura(one.ctx, 6, 0, 0, 1);
 const [SOFT] = one.pics;
+const lace = noting();
+drawSoftAura(lace.ctx, 66, 84, 0);
+assert.ok(SOFT && lace.pics.length === 1 && lace.pics[0] === SOFT, 'the two worlds share the one picture');
 
 type Flag = { x: number; y: number; reached: boolean; post?: unknown };
 type Eng = {

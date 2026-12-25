@@ -20,7 +20,6 @@
 import type { GeneratedStage } from './stageGenerator.ts';
 import type { Collectible, InputState, LevelConfig, Platform } from './types.ts';
 
-export const SLIDE_STAGE_ID = '7-4';
 
 // ───────────────────────── the slide's numbers ─────────────────────────
 
@@ -606,6 +605,39 @@ export interface SlideRow {
   flag: { x: number; floor: number };
   /** the course's roll (1: today's) */
   seed?: number;
+  /** stretches of the course this level leaves out, for each setting (s from its start, [from, to], in order): what comes after moves up. Unset: the whole course. Checked: cutFaults */
+  cuts?: { normal: SlideCuts; easy: SlideCuts };
+  /** petals of the level's own (DIRECT-58): so many s before the course ends, and the lane (0 left, 1 middle, 2 right). Checked: ownPetalFaults */
+  petals?: { normal: OwnPetals; easy: OwnPetals };
+}
+type OwnPetals = ReadonlyArray<{ before: number; lane: 0 | 1 | 2 }>;
+/** the course with a level's own petals on it */
+export function withPetals(c: SlideCourse, own: OwnPetals = []): SlideCourse {
+  return own.length ? { ...c, petals: [...c.petals, ...own.map((q) => ({ z: Math.round((c.length - q.before * c.speed) * 10) / 10, x: (q.lane - 1) * SLIDE.lane, y: 0.35 }))].sort((a, b) => a.z - b.z) } : c;
+}
+/** what can't be right about them, in words: too late to be seen in the white at the end, off the course, within half a second of a thing in that lane */
+export function ownPetalFaults(c: SlideCourse, own: OwnPetals): string[] {
+  return own.flatMap((q) => { const z = c.length - q.before * c.speed, on = c.obstacles.find((o) => (o.kind === 'gap' || o.lanes.includes(q.lane)) && z > o.z - 0.5 * c.speed && z < o.z + o.len + 0.5 * c.speed), who = `${c.easy ? 'Easy' : 'Normal'}: the petal ${q.before} s before the slide's end`; return [...(q.before >= 1.5 && z > 0 ? [] : [`${who}: 1.5 s or more, and on the slide`]), ...(on ? [`${who}: within half a second of a ${on.kind}`] : [])]; });
+}
+export type SlideCuts = ReadonlyArray<readonly [number, number]>;
+/** the course without these stretches (DIRECT-58, the lead 12-23: 7-4's slide at half its length, its first lesson of each kind and its best stretch kept). A flag in one stands at the join */
+export function cutCourse(c: SlideCourse, cuts: SlideCuts = []): SlideCourse {
+  if (!cuts.length) return c;
+  const spans = cuts.map(([a, b]) => [a * c.speed, b * c.speed] as const), out = (z: number) => spans.some(([a, b]) => z >= a && z < b);
+  const to = (z: number) => Math.round((z - spans.reduce((m, [a, b]) => m + Math.max(0, Math.min(z, b) - a), 0)) * 10) / 10, kept = <T extends { z: number }>(L: T[]) => L.filter((q) => !out(q.z)).map((q) => ({ ...q, z: to(q.z) }));
+  return { ...c, length: to(c.length), obstacles: kept(c.obstacles), petals: kept(c.petals), lines: kept(c.lines), flags: [...new Set(c.flags.map(to))], sections: c.sections.map((q) => ({ ...q, z0: to(q.z0), z1: to(q.z1) })).filter((q) => q.z1 > q.z0) };
+}
+/** what can't be right about them, in words: out of order; through a thing; a first of its kind gone, or without its line; what checkSlide asks of any course */
+export function cutFaults(c: SlideCourse, cuts: SlideCuts): string[] {
+  const bad: string[] = [], who = c.easy ? 'Easy' : 'Normal', t = (z: number) => z / c.speed;
+  cuts.forEach(([a, b], i) => {
+    if (!(a < b) || a < (i ? cuts[i - 1][1] : 0) || b > t(c.length) - 6) bad.push(`${who}: the cut ${a} to ${b} s: from, to, in order, and not the light at its end`);
+    for (const o of c.obstacles) for (const e of [a, b]) if (e > t(o.z) - 0.3 && e < t(o.z + o.len) + 0.3) bad.push(`${who}: the cut at ${e} s goes through a ${o.kind} at ${t(o.z).toFixed(1)} s, or within 0.3 s of it`);
+  });
+  const q = cutCourse(c, cuts);
+  for (const o of c.obstacles.filter((k) => k.taught)) if (!q.obstacles.some((k) => k.taught && k.kind === o.kind)) bad.push(`${who}: the first ${o.kind} is cut, and it is the one that teaches`);
+  for (const l of c.lines) if (!q.lines.some((k) => k.id === l.id)) bad.push(`${who}: his line '${l.text}' is cut`);
+  return [...bad, ...checkSlide(q).map((w) => `${who}: ${w}`)];
 }
 /** a break is this wide (px); the hall runs on past it at least so far, or he would see its end; the hidden floor so far under it, and how thick */
 const BREAK = { least: 300, most: 600, past: 360, under: 380, thick: 60 } as const;
@@ -627,12 +659,16 @@ export function slideFaults(r: SlideRow, platforms: readonly Platform[], world: 
   if (!topAt(platforms, r.flag.x, r.flag.floor)) bad.push(`no floor under its flag (x ${r.flag.x}, y ${r.flag.floor})`);
   if (r.out.x < 0 || r.out.x > world.width || r.out.y < 0 || r.out.y > world.height) bad.push(`he comes out at (${r.out.x}, ${r.out.y}), outside the world`);
   if (platforms.some((p) => p.type === 'solid' && r.out.x > p.x && r.out.x < p.x + p.width && r.out.y > p.y && r.out.y - 84 < p.y + p.height)) bad.push(`he comes out inside something solid (x ${r.out.x}, y ${r.out.y})`);
+  if (r.cuts) bad.push(...cutFaults(buildCourse(r.seed ?? 1, false), r.cuts.normal), ...cutFaults(buildCourse(r.seed ?? 1, true), r.cuts.easy));
+  if (r.petals) for (const easy of [false, true]) bad.push(...ownPetalFaults(cutCourse(buildCourse(r.seed ?? 1, easy), r.cuts?.[easy ? 'easy' : 'normal']), r.petals[easy ? 'easy' : 'normal']));
   return bad;
 }
+/** the row's own course: cut, and with its own petals */
+const courseOf = (r: SlideRow, easy: boolean): SlideCourse => withPetals(cutCourse(buildCourse(r.seed ?? 1, easy), r.cuts?.[easy ? 'easy' : 'normal']), r.petals?.[easy ? 'easy' : 'normal']);
 /** the row as the engine runs it: `ids`, its two pieces that go */
 export function slideOf(r: SlideRow, ids: number[]): SlideStage {
   const seed = r.seed ?? 1;
-  return { seed, breaks: { ...r.breaks }, crumbleIds: ids, crumbleX: r.breaks.x0 + 40, outAt: { ...r.out }, chamberFlag: { x: r.flag.x, y: r.flag.floor }, normal: buildCourse(seed, false), easy: buildCourse(seed, true) };
+  return { seed, breaks: { ...r.breaks }, crumbleIds: ids, crumbleX: r.breaks.x0 + 40, outAt: { ...r.out }, chamberFlag: { x: r.flag.x, y: r.flag.floor }, normal: courseOf(r, false), easy: courseOf(r, true) };
 }
 
 /** what the engine needs about the slide that is not a platform: the crumble, the chute's two courses, the chamber */
@@ -656,66 +692,4 @@ export function slideSeconds(c: SlideCourse): number {
   const crumble = 3;
   const chamber = (CHAMBER_EXIT - CHAMBER_X0) / 285 + 3;
   return Math.round(hall + crumble + c.length / c.speed + SLIDE.outro + chamber);
-}
-
-/**
- * 7-4 as a hand-built stage: the side-on hall (a few blocks to hop), the floor that crumbles, a catch floor deep under it (he never
- * falls out of the stage, whatever happens), and the chamber at the bottom. The slide itself is `slide` (the engine hands over to it).
- */
-export function buildSlideStage(config: LevelConfig, seed = 1): GeneratedStage & { proto: import('./protoStage.ts').ProtoExtras } {
-  const P: Platform[] = [];
-  const C: Collectible[] = [];
-  let pid = 1, cid = 1;
-  const G = HALL_G;
-  const plat = (x0: number, x1: number, y: number, h = 90, style: Platform['style'] = 'ruin') => {
-    const p: Platform = { id: pid++, x: x0, y, width: x1 - x0, height: h, type: 'solid', style };
-    P.push(p);
-    return p;
-  };
-  const flower = (x: number, y: number) => C.push({ id: cid++, type: 'flower', botanicalVariant: 'orchid', x, y, collected: false, bobPhase: (x * 0.031) % 6.28 });
-  // the hall: the floor, broken around three blocks to hop (they stand down into the floor), petals over each
-  plat(-200, 900, G);
-  plat(900, 1080, G - 70, 160); // a fallen block
-  plat(1080, 1800, G);
-  plat(1800, 1990, G - 90, 180);
-  plat(1990, 2600, G);
-  plat(2600, 2760, G - 70, 160);
-  plat(2760, CRUMBLE_X0, G);
-  for (const x of [990, 1895, 2680]) for (let i = -1; i <= 1; i++) flower(x + i * 50, G - 170 - (i === 0 ? 30 : 0));
-  for (let x = 400; x < 800; x += 80) flower(x, G - 40);
-  // the floor that crumbles (two pieces), the hall's floor running on past it (he never gets there: the floor goes under him first)
-  const row: SlideRow = { breaks: { x0: CRUMBLE_X0, x1: CRUMBLE_X1, y: G }, out: { x: CHAMBER_X0 + 30, y: G - 300 }, flag: { x: CHAMBER_X0 + 260, floor: G }, seed };
-  const own = slideSlabs(row, P), [c1, c2] = own.goes.map((q) => { const p: Platform = { id: pid++, ...q }; P.push(p); return p; });
-  plat(CRUMBLE_X1, CRUMBLE_X1 + 900, G);
-  P.push({ id: pid++, ...own.under });
-  // the chamber at the bottom: the chute's mouth high in its left wall, a walk with two steps, the shrine
-  plat(CHAMBER_X0 - 160, CHAMBER_X0, G - 520, 610); // its left wall (the chute's mouth is in it)
-  const floor = plat(CHAMBER_X0, 6200, G);
-  plat(6200, 6380, G - 80, 170);
-  plat(6380, 7000, G);
-  plat(7000, 7160, G - 80, 170);
-  plat(7160, SLIDE_LEVEL_W, G);
-  for (let x = 5500; x < 6100; x += 90) flower(x, G - 40);
-  C.push({ id: cid++, type: 'exit_totem', x: CHAMBER_EXIT, y: G - 30, collected: false, bobPhase: 0 });
-  const cfg: LevelConfig = { ...config, objectiveType: 'sprint', levelWidth: SLIDE_LEVEL_W, levelHeight: SLIDE_LEVEL_H };
-  const slide = slideOf(row, [c1.id, c2.id]);
-  return {
-    config: cfg,
-    trees: [],
-    platforms: P,
-    vines: [],
-    ropes: [],
-    enemies: [],
-    boss: null,
-    collectibles: C,
-    spawnX: 220,
-    spawnY: G,
-    exitTotemX: CHAMBER_EXIT,
-    exitTotemY: G,
-    checkpoints: [{ x: slide.chamberFlag.x, y: G, reached: false }],
-    // (the level check can't see the slide: the crumble leads on to the chamber's floor)
-    links: [c1, c2].map((c) => ({ from: c.id, to: floor.id })),
-    meta: { attempt: seed, chunks: [], width: SLIDE_LEVEL_W, timing: { layoutSeconds: slideSeconds(slide.normal), decorSeconds: 0, route: SLIDE_LEVEL_W } },
-    proto: { hints: [], covers: [], beats: [[0, CRUMBLE_X0, 'hall'], [CRUMBLE_X0, CRUMBLE_X1, 'crumble'], [CHAMBER_X0, SLIDE_LEVEL_W, 'chamber']], slide },
-  };
 }

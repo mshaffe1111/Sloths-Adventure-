@@ -3,7 +3,9 @@
  * face, fast asleep; plain stone never budges, so a child sees from the door what will move. The body turns as it rolls, its face with it, and when it lies
  * still the face comes upright again by itself. A shut eye is a line, an open one a round hole with light in it (faceArt.ts). Flat fills, nothing made a frame.
  */
-import type { NapLook, RollerLook } from './roller.ts';
+import { HEAD, type NapLook, type RollerLook } from './roller.ts';
+import { stoneSleeper, stoneStander } from './sleeperStone.ts';
+import { stoneHollow } from './heavyStone.ts';
 
 const INK = '#26262b', EDGE = '#5b5b63', BODY = '#a6a6ae', TOP = '#c9c9cf', RAISED = '#bcbcc4', LIGHT = '#fffbe8';
 
@@ -54,6 +56,9 @@ export function drawRoller(ctx: CanvasRenderingContext2D, x: number, y: number, 
   if (nap) ctx.scale(1 - 0.02 * nap.air + 0.05 * nap.gone, 1 + 0.06 * nap.air - 0.07 * nap.gone);
   ctx.rotate(little ? look.rock * 1.6 : look.rock);
   ctx.translate(-px, -half - up);
+  // (one eye, the one on his side, opens; it looks at him, then up and away: it thinks)
+  const gx0 = him.x - cx, gy0 = him.y - (y + half), far = Math.max(1, Math.hypot(gx0, gy0)), gx = (gx0 / far) * look.at + side * -0.5 * (1 - look.at), gy = (gy0 / far) * look.at - 0.9 * (1 - look.at);
+  if (stoneSleeper(ctx, size, little, look, turn, face, side, gx, gy, nap)) { ctx.restore(); return; }
   ctx.save();
   ctx.rotate(turn);
   block(ctx, half, corner); ctx.fillStyle = BODY; ctx.fill();
@@ -69,8 +74,6 @@ export function drawRoller(ctx: CanvasRenderingContext2D, x: number, y: number, 
   const k = size / 80, r = 9.5 * k * (little ? 1.15 : 1), ex = 17 * k, ey = -5 * k, s = look.swell;
   ctx.fillStyle = RAISED;
   for (const d of [-1, 1]) { ctx.beginPath(); ctx.ellipse(d * 24 * k, 13 * k, (7 + 2 * s) * k, (5 + 2 * s) * k, 0, 0, Math.PI * 2); ctx.fill(); }
-  // (one eye, the one on his side, opens; it looks at him, then up and away: it thinks)
-  const gx0 = him.x - cx, gy0 = him.y - (y + half), far = Math.max(1, Math.hypot(gx0, gy0)), gx = (gx0 / far) * look.at + side * -0.5 * (1 - look.at), gy = (gy0 / far) * look.at - 0.9 * (1 - look.at);
   for (const d of [-1, 1] as const) {
     const open = d === side ? look.near : look.far;
     ctx.fillStyle = TOP; ctx.fillRect(d * ex - r - 2 * k, ey - r - (6 + 4 * open + 2 * s + 5 * look.yawn - 4 * look.squeeze * (1 - look.yawn)) * k, 2 * r + 4 * k, 4 * k);
@@ -101,6 +104,7 @@ export function drawSigh(ctx: CanvasRenderingContext2D, x: number, y: number, d:
 }
 /** the near rim of its hollow, in front of it: it lies IN the floor */
 export function drawRim(ctx: CanvasRenderingContext2D, x: number, floor: number, half: number) {
+  if (stoneHollow(ctx, x, floor, half, true)) return;
   ctx.fillStyle = EDGE; ctx.beginPath(); ctx.moveTo(x - half - 26, floor + 7); ctx.lineTo(x - half - 3, floor + 7); ctx.quadraticCurveTo(x, floor + 25, x + half + 3, floor + 7); ctx.lineTo(x + half + 26, floor + 7); ctx.lineTo(x + half + 26, floor + 40); ctx.lineTo(x - half - 26, floor + 40); ctx.closePath(); ctx.fill();
 }
 
@@ -117,6 +121,7 @@ export function drawSlip(ctx: CanvasRenderingContext2D, x: number, floor: number
 
 /** the little one's hollow: a dish carved round, worn smooth; and the wall that goes down */
 export function drawHollow(ctx: CanvasRenderingContext2D, x: number, floor: number, half: number) {
+  if (stoneHollow(ctx, x, floor, half)) return;
   ctx.fillStyle = EDGE; ctx.fillRect(x - half - 26, floor, 2 * half + 52, 40);
   ctx.fillStyle = TOP; ctx.fillRect(x - half - 26, floor, 26, 7); ctx.fillRect(x + half, floor, 26, 7);
   ctx.fillStyle = '#d9d9de'; ctx.beginPath(); ctx.arc(x, floor + 12 - half, half + 3, 0.05, Math.PI - 0.05); ctx.closePath(); ctx.save(); ctx.clip(); ctx.fillRect(x - half - 4, floor - 1, 2 * half + 8, 16); ctx.restore();
@@ -126,9 +131,11 @@ export function drawWorn(ctx: CanvasRenderingContext2D, x: number, floor: number
   ctx.fillStyle = '#d3d3d8'; ctx.beginPath(); ctx.moveTo(x - w / 2, floor); ctx.quadraticCurveTo(x, floor + 22, x + w / 2, floor); ctx.fill();
   ctx.fillStyle = '#b4b4bc'; ctx.beginPath(); ctx.moveTo(x - w / 2 + 8, floor); ctx.quadraticCurveTo(x, floor + 10, x + w / 2 - 8, floor); ctx.fill();
 }
-/** a slope over the fine stair he walks on */
+/** a slope over the fine stair he walks on, and the earth under the thin end of the floor it goes down from (roller.ts HEAD) */
 export function drawSlope(ctx: CanvasRenderingContext2D, q: { x0: number; x1: number; y0: number; y1: number }) {
-  ctx.fillStyle = '#74747c'; ctx.beginPath(); ctx.moveTo(q.x0, q.y0); ctx.lineTo(q.x1, q.y1); ctx.lineTo(q.x1, Math.max(q.y0, q.y1) + 420); ctx.lineTo(q.x0, Math.max(q.y0, q.y1) + 420); ctx.closePath(); ctx.fill();
+  const foot = Math.max(q.y0, q.y1) + 900, down = q.y1 > q.y0;
+  ctx.fillStyle = '#74747c'; ctx.beginPath(); ctx.moveTo(q.x0, q.y0); ctx.lineTo(q.x1, q.y1); ctx.lineTo(q.x1, foot); ctx.lineTo(q.x0, foot); ctx.closePath(); ctx.fill();
+  ctx.fillRect(down ? q.x0 - HEAD - 1 : q.x1 - 1, Math.min(q.y0, q.y1) + 9, HEAD + 2, foot - Math.min(q.y0, q.y1) - 9);
   ctx.strokeStyle = '#8e8e97'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(q.x0, q.y0 + 4); ctx.lineTo(q.x1, q.y1 + 4); ctx.stroke();
 }
 /** a way up on to a ledge: a hanging vine with leaves, gray */
@@ -147,6 +154,7 @@ export function drawMoss(ctx: CanvasRenderingContext2D, x0: number, x1: number, 
 }
 export function drawGate(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, foot: number) {
   if (foot - y < 2) return;
+  if (stoneStander(ctx, x + w / 2, y, foot)) return;
   ctx.fillStyle = EDGE; ctx.fillRect(x, y, w, foot - y);
   ctx.fillStyle = '#74747c'; ctx.fillRect(x + 3, y + 3, w - 6, foot - y - 3);
 }

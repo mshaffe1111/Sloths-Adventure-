@@ -50,3 +50,56 @@ RED   the wall does not wait for its breath | 2 | not ok 47 - on foot, up its vi
 RED   it sinks away from under him | 1 | not ok 50 - home: it turns over once, breathes in, and the wall goes down on its one long breath out
 RED   asleep, it is still a wall | 2 | not ok 47 - on foot, up its vines, by three hands: every room to its open wall; and twelve pushes at; not ok 5
 RED   it turns half over | 1 | not ok 50 - home: it turns over once, breathes in, and the wall goes down on its one long breath out
+-- the right one stirs, the way off a vine (6:08 PM ET): two were green at first, their tests mended
+RED   nobody counts his wrong pushes | 2 | not ok 53 - normal: the right one stirs: after two wrong pushes from one place the stone that is 
+RED   the count never begins again | 2 | not ok 53 - normal: the right one stirs: after two wrong pushes from one place the stone that is ne
+RED   it looks the wrong way | 2 | not ok 53 - normal: the right one stirs: after two wrong pushes from one place the stone that is nex; not
+RED   it lies down over its hollow and is not home | 1 | not ok 51 - let go a little short of its hollow, it settles into it, and is home
+RED   a leap flies over the ledge | 1 | not ok 49 - off a vine beside a ledge a leap toward it lands on it, not over it: thumb to the side a
+RED   a leap at a full ledge goes under it | 1 | not ok 49 - off a vine beside a ledge a leap toward it lands on it, not over it: thumb to t
+RED   on Normal it stirs after one
+RED   the step off is as far out as a leap
+-- the door (6:35 PM ET)
+RED   the door takes his work at once | 4 | not ok 59 - normal: he asks for it again himself: out by the door he came in
+RED   he stays out, and nothing begins again | 2 | not ok 59 - normal: he asks for it again himself: out by the door he 
+RED   three short times add up to a breath | 2 | not ok 59 - normal: he asks for it again himself: out by the door he ca
+RED   on Easy it is no longer than on Normal | 1 | not ok 60 - easy: he asks for it again himself: out by the door he ca
+-- the arms (6:58 PM ET); a seventh stayed green: the line it broke did nothing, and is gone
+RED   against the wall nothing happens | 2 | not ok 5 - normal: he runs on past the hands and stands anywhere 
+RED   it closes for nobody | 4 | not ok 3 - normal: he does nothing after the shove: it gets there by itself, 
+RED   half way over, it does not wait for him | 2 | not ok 9 - normal: he stands on the stone, in the way of t
+RED   he comes down inside the hand | 1 | not ok 11 - a restless one, sixty times over: he runs, hops, stands 
+RED   it stops at the open hand | 11 | not ok 1 - normal: he is there, behind the hand: the bump, two seconds 
+RED   he can not lean it out again | 11 | not ok 1 - normal: he is there, behind the hand: the bump, two secon
+-- the curtain and the lit word (7:20 PM ET)
+RED   he goes back and the curtain hangs half gone | 2
+RED   it goes before he has seen the hands | 2
+RED   painted over by the backdrop | 1
+RED   on Easy it waits no longer than on Normal | 1
+RED   it says it every frame | 1
+RED   it does not wait | 3
+RED   no moment comes with it | 2
+RED   a moment nobody knows is let by | 1
+-- near on its own floor (7:35 PM ET)
+RED  near looks at x only -> litWord.test 4
+RED  a hop is only 40 px -> litWord.test 4
+RED  the floor under the slab is another one -> litWord.test 1, 2, 4
+-- on his nose, and big ones only (8:22 PM ET)
+RED  he falls at the arms too -> stoneArms.test
+RED  he never lies still -> roller.test, on his nose
+RED  a hop does not get him up -> roller.test, on foot; on a slope; on his nose
+RED  set down elsewhere, he is pulled back -> roller.test, caught half way down
+RED  a room of big ones may have a wall -> roller.test, laid wrong
+-- walls and stones hold a double jump (8:42 PM ET)
+RED  walls 290 high -> roller.test, nobody jumps over
+RED  the wall at a hole's edge without its guard -> one hop short; between it and the wall
+RED  a stone at a hole's edge without its guard -> one hop short (green at first: the test broke off at 70 px up)
+RED  no head bump under a stone on a thin ledge -> nobody jumps over
+RED  no lift on to its back beside the wall -> between it and the wall
+-- the little one's run (9:03 PM ET)
+RED  it stops as the thumb goes; RED  it rolls through him; RED  no look before the breath; RED  the view stays where it was; RED  he falls on Pokey -> roller.test, the little one's run
+-- the laugh whole only once a room (9:06 PM ET)
+RED  always whole; RED  always the full breath before it; RED  in again, not new -> roller.test, the laugh is whole only the first time
+-- he glides too (9:31 PM ET)
+RED  down over a stone's shoulder, into its face -> roller.test, one hop short (green at first: he came from too near above)
+RED  no turn at the wall (9:48 PM ET) -> roller.test, the little one's run

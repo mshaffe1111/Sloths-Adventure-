@@ -15,6 +15,8 @@ import { PHRASE_VOICE, type PhraseName } from './phrases.ts';
 import { Ambience, type AmbientType } from './ambience.ts';
 import { FarBell } from './farBell.ts'; // (ENG-W6MUD)
 import { StoneBreath } from './stoneBreath.ts'; // (ENG-W6MUD)
+import { maySay, stoneSaid, type StoneSay } from './stoneVoice.ts'; // (ENG-W5T)
+import { WaterRun } from './waterRun.ts'; // (ENG-W5T)
 import { COMBO_WINDOW, nextVariant } from './combat.ts';
 import { AudioCore, SFX_BUS } from './core.ts';
 import type { KeyInfo } from './music.ts';
@@ -30,6 +32,7 @@ import { DrumSchedule, type DrumBeat, type DrumKind } from './drum.ts';
 import { taiko, woodblock } from './instruments.ts';
 import { CueClock, HUM_LEVEL, SOFT_TONE, humVoice, type HumBuses } from './humVoice.ts';
 import { HumPointVoice } from './humPointVoice.ts';
+import { lineFree } from './line.ts';
 import { STINGS } from './stingers.ts';
 import { busLevels, DEFAULT_MUSIC, DEFAULT_SFX } from './volumeCurve.ts';
 
@@ -103,6 +106,7 @@ export class Conductor {
   private amb: Ambience | null = null;
   private bell: FarBell | null = null; // (ENG-W6MUD)
   private breath: StoneBreath | null = null; // (ENG-W6MUD)
+  private water: WaterRun | null = null; // (ENG-W5T)
   private loops: LoopPlayer | null = null;
   private timer: ReturnType<typeof setInterval> | null = null;
 
@@ -193,6 +197,7 @@ export class Conductor {
           // (through the quiet places' own gain, quietBus.ts: the music can sink away and nothing else with it)
           this.quietBus = new QuietBus(core, this.wantQuiet);
           this.loops = new LoopPlayer(ctx, this.quietBus.input, m.manifest, m.musicUrl);
+          this.loops.line = lineFree;
           if (this.wantTheme) this.startTheme(this.wantTheme, this.wantOpts, true);
         })
         .catch(() => {});
@@ -239,7 +244,7 @@ export class Conductor {
       .then((m) => {
         const need = new Set<string>();
         for (const n of STORY_STING_NAMES) for (const v of stingVoices(n)) for (const g of m.VOICE_GROUPS[v] ?? []) if (!core.orch.has(g)) need.add(g);
-        return need.size ? m.loadOrch(core, need) : undefined;
+        return need.size ? m.loadOrch(core, need, true) : undefined;
       })
       .catch(() => {});
   }
@@ -309,7 +314,8 @@ export class Conductor {
     void loops.play(rec, fade, !!opts.restart).then(() => {
       if (!opts.form || loops.playing !== rec) return;
       this.aheadTimer = setTimeout(() => {
-        if (loops.playing === rec) loops.prefetch(AFTER_STAGE);
+        // (and only once the line is nobody's: 1 MB, and he has the whole level to play before it is heard)
+        if (loops.playing === rec) void lineFree().then(() => { if (loops.playing === rec) loops.prefetch(AFTER_STAGE); });
       }, (fade + 1) * 1000);
     });
   }
@@ -327,7 +333,7 @@ export class Conductor {
         for (const n of Object.keys(STINGS)) for (const v of stingVoices(n)) voices.add(v);
         const need = new Set<string>();
         for (const v of voices) for (const g of m.VOICE_GROUPS[v] ?? []) need.add(g);
-        return m.loadOrch(core, need);
+        return m.loadOrch(core, need, true);
       })
       .catch(() => {});
   }
@@ -422,6 +428,23 @@ export class Conductor {
   breathOut(key: string, side: number) { this.breathing()?.out(key, side); }
   /** every breath over now: a put-back, another level */
   cutBreath() { this.breath?.stop(); }
+  private readonly saidAt = new Map<StoneSay, number>();
+  /** a stone that is somebody says something without a word (stoneVoice.ts; ENG-W5T): the giant's laugh, beat by beat, his waking, a small one's grumble. His voice not here yet: it is fetched, and this once is silent */
+  stoneSays(say: StoneSay, beat = 0) {
+    const core = this.core;
+    if (!core || this.muted || core.ctx.state !== 'running') return;
+    const now = core.ctx.currentTime;
+    if (!maySay(say, now, this.saidAt)) return;
+    this.saidAt.set(say, now);
+    if (!voiceReady('golem')) void import('./voice.ts').then((m) => m.loadVoices(core, ['golem'])).catch(() => {});
+    for (const q of stoneSaid(say, beat)) playSyllable(core, 'golem', q, 1, q.at);
+    if (say === 'ha') this.speechDip(0.5);
+  }
+  /** water runs down beside him, `wide` px of it, `near` 0..1, on this side (-1..1): asked again and again while it does, silent by itself when nobody asks (waterRun.ts; ENG-W5T). No sound: nothing */
+  waterRuns(wide: number, near: number, side: number) {
+    const core = this.core;
+    if (core && !this.muted && core.ctx.state === 'running') (this.water ??= new WaterRun(core)).at(wide, near, side);
+  }
   private breathing(): StoneBreath | null {
     const core = this.core;
     return !core || this.muted || core.ctx.state !== 'running' ? null : (this.breath ??= new StoneBreath(core));
@@ -451,6 +474,11 @@ export class Conductor {
     playRec(core, recForPuzzle(kind));
   }
 
+  /** a recorded effect, softer and to one side: how far off a thing is */
+  far(fx: string, db: number, pan: number) {
+    const core = this.core;
+    if (core && !this.muted && core.ctx?.state === 'running') playRec(core, { fx, db }, { pan });
+  }
   fx(name: string, arg?: number) {
     const core = this.core;
     if (!core || this.muted || !core.ctx || core.ctx.state !== 'running') return;

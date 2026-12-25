@@ -70,7 +70,7 @@ test('one breath, however many things he does in it: in from the first, out once
     const { r, it } = open();
     sound.breathIn = (k: string, u: number, left: number) => { assert.equal(k, 'golem'); assert.ok(u > -1e-6 && u < 1 && left > 0); heard.push(['in', it.t, left]); }; sound.breathOut = () => { heard.push(['out', it.t, 0]); };
     run(r, 5); r.frame({ punch: true }); run(r, 20); r.frame({ punch: true }); run(r, 20); r.frame(HOP); run(r, 100);
-    assert.deepEqual({ ...it.count, oofs: 0 }, { hops: 1, punches: 2, copied: 3, oofs: 0 });
+    assert.deepEqual({ ...it.count, oofs: 0, scratched: 0 }, { hops: 1, punches: 2, copied: 3, oofs: 0, scratched: 0 });
     assert.equal(heard.filter((q) => q[0] === 'out').length, 1);
     assert.equal(heard.at(-1)![0], 'out');
     const ins = heard.filter((q) => q[0] === 'in');
@@ -85,7 +85,7 @@ test('with the breath switched off the hand does the very same', () => {
 });
 
 test('he stands where he was: it lands on him, he rolls over and is up in 0.7 s, and it costs him nothing', () => {
-  const { r, p, H, it } = open(), hearts = (r.e as unknown as { player: { health: number } }).player.health;
+  const { r, p, H, it } = open(), hearts = r.p.hp;
   run(r, 5); r.frame(HOP); while (!it.count.copied) r.frame();
   assert.equal(it.count.oofs, 1);
   const swings = (r.e as unknown as { swingId: number }).swingId;
@@ -97,7 +97,7 @@ test('he stands where he was: it lands on him, he rolls over and is up in 0.7 s,
   r.frame({ left: true, ...HOP }); run(r, 34, { left: true }); assert.equal(it.count.hops, 2);
   run(r, 12, { right: true });
   run(r, 4, { left: true }); const y = p.x; run(r, 6, { left: true }); assert.ok(p.x < y - 20, 'and is his own again');
-  assert.equal((r.e as unknown as { player: { health: number } }).player.health, hearts);
+  assert.equal(r.p.hp, hearts);
   assert.ok(H.told.some((q) => q.what === 'Oof!'));
 });
 
@@ -120,6 +120,40 @@ test('a hop remembered where he took off (the sheet\'s open question) comes back
     while (!it.count.copied) r.frame();
     assert.ok(Math.abs(it.hand.x - x) < 14 && Math.abs(p.x - x) > 60);
   } finally { CopyHandPiece.off = false; }
+});
+
+test('HE SCRATCHES HIS BELLY: he has done his first thing and stands a second; a breath after him the hand scratches the giant\'s, as long as he did, with no print and no harm (DIRECT-65)', () => {
+  for (const [s, breath] of [['normal', 2], ['easy', 2.5]] as const) {
+    const { r, H, it } = open(s), when = (what: string) => H.told.find((q) => q.what === what)?.t;
+    run(r, 200); assert.equal(when('he scratches'), undefined, 'not before he has done anything');
+    // (he goes out of the way of what will come, and stands there)
+    r.frame({ punch: true }); run(r, 16, { left: true }); for (let x = Infinity; Math.abs(r.p.x - x) > 0.2;) { x = r.p.x; r.frame(); }
+    const t0 = it.t; let at = 0, busy = 0;
+    run(r, Math.round((1 + breath + 9) * 30), {}, () => { if (it.hand.act === 'scratch') { busy++; at ||= it.t; assert.equal(it.todo.length, 0); assert.ok(it.belly.y < R.floor - 60); } });
+    assert.ok(Math.abs(when('he scratches')! - t0 - COPY.stands) < 0.07, `${s}: he scratches ${(when('he scratches')! - t0).toFixed(2)} s after`);
+    assert.ok(Math.abs(at - when('he scratches')! - breath) < 0.04, `${s}: the hand ${(at - when('he scratches')!).toFixed(2)} s after him`);
+    assert.ok(Math.abs(busy / 30 - COPY.scratch) < 0.07, `for ${(busy / 30).toFixed(2)} s`);
+    assert.deepEqual([it.count.scratched, it.count.copied, it.count.punches + it.count.hops, it.prints.length], [1, 1, 1, 0], 'once in a stand, and it is no hop and no punch');
+  }
+});
+
+test('he scratches short, so does the hand; he does something new, and it leaves off at once and is there in time; it never scratches while a thing is due', () => {
+  const { r, H, it } = open(), until = (fn: () => boolean) => { let n = 0; while (!fn() && n++ < 400) r.frame(); assert.ok(n < 400); };
+  run(r, 5); r.frame({ punch: true }); run(r, 16, { left: true }); until(() => H.told.some((q) => q.what === 'he scratches'));
+  // (a third of a second of it, and he walks off)
+  run(r, 10); run(r, 14, { right: true }); let busy = 0; run(r, 75, {}, () => { if (it.hand.act === 'scratch') busy++; });
+  assert.ok(busy >= 8 && busy <= 13, `the hand scratched ${busy} frames for his ten`);
+  // (he stands again, and as it scratches he hops)
+  until(() => it.hand.act === 'scratch'); run(r, 6); r.frame(HOP); until(() => it.count.hops === 1);
+  assert.notEqual(it.hand.act, 'scratch', 'it leaves off the moment he lands');
+  const was = it.count.copied; run(r, 62, {}, () => assert.ok(!(it.hand.act === 'scratch' && it.todo.length))); assert.equal(it.count.copied, was + 1);
+});
+
+test('it turns round after him, a breath later', () => {
+  const { r, it } = open(), faced: number[] = [];
+  run(r, 5); r.frame({ punch: true }); run(r, 80); run(r, 3, { left: true }); run(r, 4); run(r, 3, { right: true }); run(r, 4); run(r, 3, { left: true });
+  run(r, 80, {}, () => { if (faced.at(-1) !== it.hand.f) faced.push(it.hand.f); });
+  assert.deepEqual(faced.slice(-3), [-1, 1, -1]);
 });
 
 test('the whole room is seen upright, its walls with it, and the camera keeps to it', () => {
@@ -148,4 +182,18 @@ test('it is drawn in every state without a broken number, and the canvas is left
     look(); run(r, 5); r.frame(HOP); run(r, 100, {}, look); r.frame({ punch: true }); run(r, 70, {}, look); run(r, 40, { right: true }, look); run(r, 40, { up: true }, look); run(r, 80, {}, look);
     assert.ok(calls > 5000 && H.it.count.oofs > 0);
   }
+});
+
+test('the slab: he walks up on it and off it, and it is no hop; when it breaks the hand stands on the floor', () => {
+  const { r, p, it, H } = open(), S = R.slab, ys: number[] = [];
+  run(r, 5, { left: true });
+  for (let n = 0; n < 200 && p.x > S.x - S.w / 2 - 20; n++) { r.frame({ left: true }); ys.push(p.y); if (Math.abs(p.x - S.x) < S.w / 2 - 30) assert.ok(Math.abs(p.y - (R.floor - S.h)) < 1, `on it at ${p.x.toFixed(0)}: ${(R.floor - p.y).toFixed(0)}`); }
+  assert.ok(Math.min(...ys) < R.floor - S.h + 1); for (let n = 0; n < 200 && p.x < S.x + S.w / 2 + 20; n++) r.frame({ right: true }); run(r, 10); assert.ok(Math.abs(p.y - R.floor) < 1, 'and down again');
+  assert.equal(it.count.hops, 0);
+  const ground = (it as unknown as { ground: (x: number) => number }).ground;
+  assert.equal(ground(S.x), R.floor - S.h);
+  for (const q of (r.e as unknown as { platforms: Array<{ x: number; y: number; width: number; broken?: boolean }> }).platforms) if (q.y < R.floor && q.y > R.floor - 60) q.broken = true;
+  assert.equal(ground(S.x), R.floor);
+  // (and thrown on his back by something else: his thumb is dead, and it is no deed)
+  H.tumble(1); const x = p.x, n = it.count.hops; run(r, 15, { left: true, ...HOP }); assert.ok(p.x > x + 20, `sent ${(p.x - x).toFixed(0)}`); assert.equal(it.count.hops, n);
 });

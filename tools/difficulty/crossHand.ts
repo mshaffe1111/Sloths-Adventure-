@@ -14,18 +14,20 @@ export const NEAREST = [4, 2, 6, 0, 8], ACROSS = [0, 2, 4, 6, 8];
 export interface CrossPlay { done: boolean; seconds: number; chips: number; /** put out by a third chip */ outs: number; wet: number; polite: number; /** chips at each chair, first to last */ at: number[]; order: number[] }
 const DT = 1 / 30;
 
-export function cross(spec: CrossSpec, who: Who, seed: number, order: readonly number[] = NEAREST, cap = 240): CrossPlay {
-  const g = new CrossGame(spec, seed), r = dice(seed + 500), H = CROSS_HANDS[who], at = spec.chairs.map(() => 0);
-  let t = 0, outs = 0, wet = 0, polite = 0, ready = 0, blind = r() < H.sloppy;
+/** a hand on this picture: asked once a step, the way he flicks now, or nothing */
+export function crossHand(g: CrossGame, who: Who, seed: number, order: readonly number[] = NEAREST): (dt: number) => Way | null {
+  const spec = g.spec, r = dice(seed + 500), H = CROSS_HANDS[who];
+  let t = 0, ready = 0, blind = r() < H.sloppy;
   // (does it look good to be there: what is there now, and what a shadow or a ripple says is coming)
   const dark = (x: number, y: number) => {
     const l = g.lane(y);
-    if (!l) return false;
+    if (!l) return g.pool(x, y);
     if (!l.water) return g.foot(l, x) || g.shadow(l, x);
     return !g.holds(l, x) || (l.t >= g.beat(l) - spec.shadow && !g.foot(l, x, 1));
   };
   type Go = [Way, number, number];
-  for (; t < cap && !g.done; t += DT) {
+  return (dt) => {
+    if (g.done) return null;
     const h = g.him, chair = order[g.squares.length], l = g.lane(h.y);
     let say: Way | null = null;
     if (h.state === 'in' && h.hop >= 1 && t >= ready) {
@@ -50,10 +52,38 @@ export function cross(spec: CrossSpec, who: Who, seed: number, order: readonly n
         else if (side) { if (h.y === 2) want.splice(0, 9, side); else if (bank && r() < 0.6 && !spec.banks) want.unshift(side); else want.push(side); }
         if (!bank && dark(h.x, h.y)) want.push(to('down'));
       }
+      // (a landing in place of the last bank: he must read which way the rows carry him. DIRECT-61's hand for 7-3's second carving: row 3 carries left, row 2 right)
+      const q = g.landings.find((z) => z.y === 4), lo = g.landings.find((z) => z.y === 6), land = q ? Array.from({ length: q.x1 - q.x0 + 1 }, (_, k) => q.x0 + k).filter((x) => x !== spec.eleventh?.x) : null;
+      if (land && !g.still) {
+        want.length = 0;
+        const side: Way = chair > h.x ? 'right' : 'left', aim = Math.max(land[0], Math.min(land.at(-1)!, chair)), say2 = (...w: Way[]) => want.push(...w.map(to));
+        if (h.y === 1) { if (h.x === chair) say2('up'); else { say2(side); if (g.stood > 0.9 || h.x < 1) say2('down'); } }
+        else if (h.y === 2) { if (h.x >= chair) say2('up', 'left'); else { say2('right'); if (h.x >= 7) say2('up', 'left', 'down'); } }
+        else if (h.y === 3) { say2(h.x > chair + 1 ? 'left' : 'up'); if (h.x <= 1) say2('up', 'right', 'down'); }
+        else if (h.y === 4) { say2('up'); if (h.x !== chair) say2(side); }
+        else if (lo && h.y > 4) {
+          // (two landings: on to the lower one, along it to the end nearest the upper one, then beside the feet to that)
+          const near = Math.max(lo.x0, Math.min(lo.x1, aim)), on = h.x >= lo.x0 && h.x <= lo.x1, dir = (x: number): Way => (x > h.x ? 'right' : 'left');
+          if (h.y === 8 && !on) say2(dir(near));
+          else if (h.y >= 7) { if (on) say2('up'); if (h.x !== near) say2(dir(near)); if (h.y === 7) say2('down', 'left', 'right'); }
+          else if (h.y === 6) { if (h.x !== near) say2(dir(near)); say2('up'); }
+          else { if (land.includes(h.x)) say2('up'); if (h.x !== aim) say2(dir(aim)); if (dark(h.x, h.y)) { if (on) say2('down'); say2('left', 'right'); } }
+        }
+        else { if (h.y === 6 && !land.includes(h.x)) say2(aim > h.x ? 'right' : 'left'); else say2('up'); if (h.x !== aim) say2(aim > h.x ? 'right' : 'left'); if (l && dark(h.x, h.y)) say2('down'); }
+      }
       const go = want.find(([, x, y]) => (y === 0 || (x >= 0 && x <= 8)) && g.free(x, y) && !(spec.eleventh?.x === x && spec.eleventh.y === y) && (blind || !dark(x, y)));
       if (go) { say = go[0]; blind = r() < H.sloppy; ready = t + 0.15 + H.react * (0.6 + r() * 0.8); }
     }
-    for (const e of g.step(DT, say)) { if (e === 'chip') at[g.squares.length]++; if (e === 'put-out') outs++; if (e === 'splash') wet++; if (e === 'polite') polite++; }
+    t += dt;
+    return say;
+  };
+}
+
+export function cross(spec: CrossSpec, who: Who, seed: number, order: readonly number[] = NEAREST, cap = 240): CrossPlay {
+  const g = new CrossGame(spec, seed), hand = crossHand(g, who, seed, order), at = spec.chairs.map(() => 0);
+  let t = 0, outs = 0, wet = 0, polite = 0;
+  for (; t < cap && !g.done; t += DT) {
+    for (const e of g.step(DT, hand(DT))) { if (e === 'chip') at[g.squares.length]++; if (e === 'put-out') outs++; if (e === 'splash') wet++; if (e === 'polite') polite++; }
   }
   return { done: g.done, seconds: t, chips: g.hurt, outs, wet, polite, at, order: g.squares.map((q) => q.x) };
 }

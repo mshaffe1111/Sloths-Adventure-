@@ -85,9 +85,12 @@ import { basketBotStep } from './basketSkill.ts'; // (ENG-W6BASKET)
 import { clawBotStep } from './clawSkill.ts'; // (ENG-W6CLAW)
 import { mudBotStep } from './mudSkill.ts'; // (ENG-W6MUD)
 import { tideBotStep, TIDE_SKILL } from './tideSkill.ts'; // [ENG-W6TIDE]
+import { waysBotStep } from './waysSkill.ts'; // (ENG-BOTS2)
 import { tideDeck, tideStops, tideWay } from './tideWay.ts'; // [ENG-W6TIDE]
 import { firefliesBotStep, notIn } from './firefliesSkill.ts'; // (ENG-W6LIGHTS)
 import { herdBotStep } from './herdSkill.ts'; // (ENG-W6HERD)
+import { pictureBotStep } from './pictureSkill.ts'; // (ENG-W6LIGHTS)
+import { chairBotStep } from './chairSkill.ts'; // (ENG-W6LIGHTS)
 import type { OpenWaterPiece } from '../../src/game/pieces/openWaterPiece.ts'; // (ENG-SWIM)
 import type { FruitTree } from '../../src/game/w4Play.ts';
 import { airStep, ASSIST, blockBeside, canGrabSwing, lipHasRoom, WALL_H, DOUBLE_RISE, FORGIVE, secondJumpV, JUMP_RISE, PHYS, SWING, reachJump, reachJumpHeld, TIMED, pressLaunches, groundStep, takeOffStep, vineAmp, vinePeriod, LAND_HALF } from '../../src/game/physics.ts';
@@ -963,6 +966,10 @@ export class Progress {
   /** follow him: true when he got further than he has been since he came back */
   step(p: Pt & { hanging?: boolean }): boolean {
     if (!this.pts.length) return false;
+    // (DIRECT-56: hanging under a marked root his place is on it, not on the storey under him; half way round he has not moved)
+    const c = p as { clawStill?: number; clawTurn?: number };
+    if (c.clawTurn !== undefined) return false;
+    if (c.clawStill !== undefined) p = { x: p.x, y: p.y - 124, hanging: true };
     let bi = this.cur, bd = this.d(this.cur, p);
     const lo = Math.max(this.floor, this.pinFloor, this.cur - 25), hi = this.cap(Math.min(this.pts.length - 1, this.cur + 40));
     for (let i = lo; i <= hi; i++) {
@@ -9094,6 +9101,8 @@ export class FirstTimerRun {
     if (((this.e.w5 as { rude?: { view: { under: number } } | null } | null | undefined)?.rude?.view.under ?? -1) >= 0) { this.roomSteps = null; return null; }
     const rooms = (this.e.w5 as { rooms?: W5Rooms | null } | null | undefined)?.rooms;
     const p = this.sim.p;
+    // (DIRECT-56: where there are marked roots and no rooms the Claw's skill and the tide's know the way; the small steps took him back, over and over)
+    if (!rooms && (this.sim.stage as { clawRoots?: readonly unknown[] }).clawRoots?.length) { this.roomSteps = null; return null; }
     if (!MOON_SKILL.steps || (!rooms && !this.leaps.some((q) => p.x > Math.min(q.x0, q.x1) - LEAP.most && p.x < Math.max(q.x0, q.x1) + LEAP.most)) || rooms?.crowd || p.climbing || p.hanging || p.isVineSwinging) { this.roomSteps = null; return null; }
     const r = rooms?.row.rooms[rooms.at];
     const toward = (x: number, near: number): Pad => (x - p.x > near ? { right: true } : p.x - x > near ? { left: true } : {});
@@ -9289,7 +9298,9 @@ export class FirstTimerRun {
     const lunch = basketBotStep(this); if (lunch) { if (lunch.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(lunch.pad); } // two in one basket (basketSkill.ts, ENG-W6BASKET)
     const mud = mudBotStep(this); if (mud) return this.thumbOn(mud); // soft mud (mudSkill.ts, ENG-W6MUD)
     const tide = tideBotStep(this); if (tide) { if (tide.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(tide.pad); } // water that moves, and the wheels that move it (tideSkill.ts, ENG-W6TIDE)
+    const ways = waysBotStep(this); if (ways) { this.rudeUntil = this.t + 1; if (ways.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(ways.pad); } // the tower with two ways up (waysSkill.ts, ENG-BOTS2)
     const herd = herdBotStep(this); if (herd) { if (herd.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(herd.pad); } // the neighbours' backs and the herd (herdSkill.ts, ENG-W6HERD)
+    const pic = pictureBotStep(this) ?? chairBotStep(this); if (pic) { this.rudeUntil = this.t + 1; if (pic.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(pic.pad); } // a carving he goes into, and the chairs that come of it (pictureSkill.ts, chairSkill.ts, ENG-W6LIGHTS)
     const moon = this.moonPad(); // ENG-W5H
     if (moon) return this.thumbOn(moon); // ENG-W5H
     const step = this.roomPad(); // ENG-W5H

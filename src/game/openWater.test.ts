@@ -20,7 +20,7 @@ import { MUD_TOY, SWIM_ROW, SWIM_TOY, SWIM_TOYS, twoRow, TWO_WATERS_TOY } from '
 import { aboveGray, GRAY_ANKLE, GRAY_HOLD, GRAY_UNDER, graySwum, MUD, mudStart, mudStep, OPEN_FEEL, poolOf, swimView, type OpenWaterRow } from './openWater.ts';
 import { SWIM, swimStep, type CalmPool, type SwimState } from './swim.ts';
 import { validateStage } from './levelCheck.ts';
-import { paintWater, shore, topRuns, WATER_FRAMES, type WaterFrame } from './openWaterArt.ts';
+import { drawClearBody, drawClearSteps, openUnder, paintWater, shore, topRuns, WATER_FRAMES, type WaterFrame } from './openWaterArt.ts';
 import { setDifficulty } from './difficulty.ts';
 import { FORGIVE, PHYS } from './physics.ts';
 import { LedgeMemory } from './fallPrice.ts';
@@ -254,6 +254,19 @@ test('the mud costs only in full gray, the same price; he is back on the last ro
     assert.equal(w.front(0), undefined, 'clear again');
     assert.ok(r.p.y < TOP, `on dry wood, at ${Math.round(r.p.x)},${Math.round(r.p.y)}`);
   });
+  // (put back on a deck past its point, where it would start at once: he may stand there as long as he likes, and it comes only when he has moved. It came on under him, and his next leap
+  //  cost him another heart: 6-4, READ-2)
+  onToy(MUD_TOY, () => {
+    const r = new RealPlay(MUD_TOY, 1), w = water(r), row = w.rows.find((q) => q.mud)!, x = row.x0 + 420, hp = r.p.hp;
+    (row.mud as { at: number }).at = row.mud!.from === 'left' ? x - 200 : x + 200;
+    r.e.platforms = [...r.platforms, { id: 99002, x: x - 200, y: row.y - 30, width: 400, height: 24, type: 'solid' } as Platform];
+    r.stand(x, row.y - 30);
+    w.respawn((r.e as unknown as { pieceHost: never }).pieceHost);
+    run(r, 600, {});
+    assert.ok(w.front(w.rows.indexOf(row)) === undefined && r.p.hp === hp, 'twenty seconds where he was put back, and no gray');
+    run(r, 12, { right: true });
+    assert.ok(w.front(w.rows.indexOf(row)) !== undefined, 'he has moved: it comes');
+  });
   // (a shelf he waded on under the water, and no other ground since: his last rest, not the shelf)
   const st = layDirect(threadFixtureLevel(SWIM_TOY), lay(SWIM_TOY)('normal'), 'normal'), shelf = st.platforms.find((p) => p.bed)!;
   const mem = new LedgeMemory(st.platforms);
@@ -473,4 +486,35 @@ test('a tree that stands in the water is no bed, however tall: the floor under i
   const stump = (more: Partial<Platform>) => bedsOf(pool, [floor, P(2, 890, 4900, 80, 210, more)]).map((b) => [b.w0, b.w1, b.y]);
   assert.deepEqual(stump({ art: 'claw' }), [[0, 2300, 5110]]);
   assert.ok(stump({}).length > 1, 'a rock of the same size has its own sand');
+});
+
+test('the veil goes on in under a bank\'s lip inside a water, from the higher floor down to the lower, and nowhere else (6-4, READ-2: dark boxes with ruled sides)', () => {
+  const at: number[][] = [], ctx = { fillStyle: '', fillRect: (...q: number[]) => { at.push(q); } } as unknown as CanvasRenderingContext2D;
+  const bed = (w0: number, w1: number, y: number) => ({ x0: w0, x1: w1, w0, w1, y }), v = { x0: 0, x1: 2000, y0: 600, y1: 1200 };
+  drawClearSteps(ctx, { kind: 'clear', x0: 0, x1: 2000, y: 700, bed: 1100 }, [bed(0, 500, 800), bed(500, 900, 1100), bed(900, 1400, 850), bed(1400, 2000, 840)], v);
+  assert.deepEqual(at, [[430, 808, 70, 300], [900, 858, 70, 250]]);
+});
+
+test('under a wreck that hangs in the water there is no bank: no second veil at its end (6-4, SCOUT-W6: a pale box round the hull\'s post)', () => {
+  const at: number[][] = [], ctx = { fillStyle: '', fillRect: (...q: number[]) => { at.push(q); } } as unknown as CanvasRenderingContext2D;
+  const bed = (w0: number, w1: number, y: number, more: { top?: number } = {}) => ({ x0: w0, x1: w1, w0, w1, y, ...more }), v = { x0: 0, x1: 2000, y0: 600, y1: 1500 };
+  const beds = [bed(0, 700, 1310), bed(700, 1500, 970), bed(1500, 2000, 1390)], under = bed(700, 1500, 1400, { top: 978 });
+  drawClearSteps(ctx, { kind: 'clear', x0: 0, x1: 2000, y: 820, bed: 1560 }, beds, v);
+  assert.equal(at.length, 2, 'a floor that stands on the ground: its two lips');
+  at.length = 0;
+  drawClearSteps(ctx, { kind: 'clear', x0: 0, x1: 2000, y: 820, bed: 1560 }, [...beds, under], v);
+  assert.deepEqual(at, [], 'the same deck with water under it');
+});
+
+test('a water\'s picture runs on under its bank only down to where the bank\'s earth ends (6-7, SCOUT-W6: a flat blue block in the open cellar beside the ditch)', () => {
+  const P = (x: number, y: number, width: number, height: number) => ({ x, y, width, height, type: 'solid' as const }), ditch = { x0: 300, x1: 700, bed: 1760 };
+  const beds = [P(300, 1590, 100, 1300), P(400, 1760, 300, 1200)], right = P(700, 1500, 400, 1400);
+  assert.equal(openUnder(ditch, 1516, [...beds, right, P(0, 1500, 300, 1400)]), undefined, 'whole earth at both ends: as ever');
+  assert.equal(openUnder(ditch, 1516, [...beds, right, P(0, 1500, 150, 1400), P(150, 1500, 150, 1400)]), undefined, 'two floors side by side are whole');
+  const thin = openUnder(ditch, 1516, [...beds, right, P(256, 1500, 44, 1400), P(0, 1500, 256, 190)]);
+  assert.ok(thin?.l !== undefined && thin.l > 1650 && thin.l < 1690 && thin.r === undefined, `a cellar under the left one from 1690 on: ${JSON.stringify(thin)}`);
+  const at: number[][] = [], ctx = { drawImage: (...q: number[]) => { at.push(q.slice(-4)); }, fillRect: () => {} } as unknown as CanvasRenderingContext2D;
+  drawClearBody(ctx, { kind: 'clear', ...ditch, y: 1516, past: thin }, { x0: 0, x1: 1200, y0: 1300, y1: 2000 });
+  assert.ok(at.length > 1);
+  for (const [x, y, , h] of at) assert.ok(x >= 299 || y + h <= 1690, `drawn from x ${x} down to ${y + h}`);
 });

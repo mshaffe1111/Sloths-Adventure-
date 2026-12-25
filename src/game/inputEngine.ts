@@ -61,6 +61,8 @@ export class InputEngine {
   public onRope = false;
   /** the engine says he holds a climbable net (net.ts): there a slide climbs any way, across as well as up and down, both at once */
   public onNet = false;
+  /** the engine says he holds a wall of a hall he dug (dugHall.ts): there, and on no tree or vine, a short plain push sideways counts */
+  public onDug = false;
   /** the engine says he stands inside a bush (or fern) a watcher's stretch hides him in: there a slide down hides him even mid-run */
   public inCover = false;
   /** the engine says, every frame: a mega punch can start (it is not cooling down), so a held thumb only announces one that will happen */
@@ -73,10 +75,20 @@ export class InputEngine {
     this.clearAll();
     reader?.reset();
     this.thumbs = reader;
+    this.onThumbs?.(reader);
   }
+  /** the drawn pad registers here: somebody owns the thumbs from now on, or (null) nobody does (PadController.tsx) */
+  public onThumbs: ((reader: ThumbReader | null) => void) | null = null;
   /** a carved picture's way now (pictures/pictureRun.ts): its thumb's (FourWay), else the keys' or the pad's, the newest one held */
   private keyWay: FourWayDir | null = null;
   private keyWas = 0;
+  /** a tap in a carved picture, or a punch on the keys or a pad, used up by the asking */
+  public pictureTap(thumb: FourWay): boolean {
+    const q = thumb.readTap() || this.state.punchPressed;
+    this.state.punchPressed = false;
+    this.punchBufferTimer = 0;
+    return q;
+  }
   public pictureWay(thumb: FourWay): FourWayDir | null {
     const s = this.state, on = { left: s.left, right: s.right, up: s.up, down: s.down };
     let mask = 0;

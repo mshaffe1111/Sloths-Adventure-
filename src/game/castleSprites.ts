@@ -101,9 +101,10 @@ export function castlePainted(n: number): boolean {
 
 /**
  * paints castle `n` over a w x h picture, and `top` more above it upright (it overscans the bottom so a lifted picture never shows a gap). `t` drifts it very slowly.
+ * `tall`, upright: the first line of the picture the screen shows and the ground they stand on. The painting is fitted between the two: over the whole tall picture (till 12-24) its castle was off the top, and only rock was left.
  * Returns false when the painted castle is off or not loaded yet.
  */
-export function drawCastleBackdrop(ctx: CanvasRenderingContext2D, n: number, w: number, h: number, t: number, top = 0): boolean {
+export function drawCastleBackdrop(ctx: CanvasRenderingContext2D, n: number, w: number, h: number, t: number, top = 0, tall?: { from: number; floor: number }): boolean {
   if (!castlePainted(n)) return false;
   const b = built[n]!;
   const info = CASTLES[n] ?? { name: '', x: 0.5 };
@@ -114,11 +115,12 @@ export function drawCastleBackdrop(ctx: CanvasRenderingContext2D, n: number, w: 
   ctx.drawImage(b.bg, -w * 0.5, -h * 0.3 - top, w * 2, h * 1.8 + top);
   // the painting: the picture's height (upright, with the room above it: `top`, storyArt.ts drawStoryScene, or its top edge showed as a
   // hard line across the sky), castle centred at 0.64 of the width, with a slow push
-  const sc = (top > 0 ? (h * 1.02 + top) * 1.02 : h * 0.95) / b.h * (1 + 0.012 * Math.sin(t * 0.12));
+  const foot = tall ? tall.floor + (tall.floor - tall.from) * 0.1 : h * 1.02;
+  const sc = (tall ? foot - tall.from : top > 0 ? (h * 1.02 + top) * 1.02 : h * 0.95) / b.h * (1 + 0.012 * Math.sin(t * 0.12));
   const dw = b.w * sc;
   const dh = b.h * sc;
   const x0 = w * 0.64 - info.x * dw + Math.sin(t * 0.09) * 6;
-  ctx.drawImage(b.fg, x0, h * 1.02 - dh, dw, dh);
+  ctx.drawImage(b.fg, x0, foot - dh, dw, dh);
   ctx.restore();
   return true;
 }

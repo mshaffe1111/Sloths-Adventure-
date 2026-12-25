@@ -53,10 +53,10 @@ test('DUST ON HIS FEET: he shivers, a present drops and rolls off along the floo
   });
 });
 
-test('A knock is for the nearest he faces: not for one behind him, nor one over 70 px off', () => {
+test('A knock is for the nearest he faces: not for one behind him, nor one over 95 px off', () => {
   onToy('normal', () => {
     const at = (x: number, face: 1 | -1) => { const q = play(); q.put(x, face); q.r.frame({ punch: true }); q.go(0.2); return q.piece.log.filter((e) => e.what === 'heard').map((e) => e.who); };
-assert.deepEqual([at(HALL.dusty + 45, -1), at(HALL.dusty + 65, 1), at(HALL.dusty + 35, 1), at(HALL.first - 90, -1), at(HALL.second - 80, 1)], [[DUSTY], [FIRST], [], [DUSTY], []]);
+assert.deepEqual([at(HALL.dusty + 45, -1), at(HALL.dusty + 65, 1), at(HALL.dusty + 21, 1), at(HALL.first - 90, -1), at(HALL.second - 88, 1), at(HALL.second - 105, 1)], [[DUSTY], [FIRST], [FIRST], [DUSTY], [SECOND], []]);
     // (two before him: the nearer, whichever was laid first)
     for (const xs of [[100, 160], [160, 100]]) assert.equal(xs[new Sentries(xs.map((x) => ({ x, floor: 800 })), false).near(92, 800, 1)], 100);
   });
@@ -98,6 +98,28 @@ test('ON A PIECE that sinks and comes up he goes with it and stays on it; a step
   // (Pokey steps off it as it is down: he does not climb out after him)
   for (let i = 0; i < 60; i++) { lift.y += 2; m.step(1 / 30, { x: 480, y: lift.y }, P); } run(m, 3, { x: 100, y: 800 }, P); assert.ok(m.men[0].x >= 300 && m.men[0].y === lift.y);
   for (const [h, over] of [[12, true], [20, false]] as const) { const S = [floor(1, 0, 300, 800), floor(2, 300, 700, 800 - h)], q = up([{ x: 100, floor: 800 }]); run(q, 5, { x: 600, y: 800 - h }, S); assert.equal(q.men[0].x > 320, over, `a step of ${h}: he is at ${q.men[0].x}`); if (over) assert.equal(q.men[0].y, 800 - h); }
+});
+
+test('Pokey in the air is still somebody to walk after: a hop, however high, does not stop them; a floor over them does', () => {
+  const P = [floor(1, 0, 900, 800)], m = up([{ x: 100, floor: 800 }]); run(m, 0.2, { x: 200, y: 800 }, P); const x = m.men[0].x; for (let i = 0; i < 45; i++) m.step(1 / 30, { x: 600, y: 640, grounded: false }, P); assert.ok(m.men[0].x > x + 150, `he has come ${(m.men[0].x - x).toFixed(0)} px`);
+  const n = up([{ x: 100, floor: 800 }]); for (let i = 0; i < 60; i++) n.step(1 / 30, { x: 600, y: 640, grounded: true }, P); assert.equal(n.men[0].x, 100);
+});
+
+test('A TILE IS NO PLACE TO STAND: Pokey stops so near past it that his friend\'s place would be on it: on it already he walks on over; before it, he stays before it as long as Pokey may be walking on; has he stood there a second, he comes over', () => {
+  const P = [floor(1, 0, 900, 800)], tiles = [{ x0: 300, x1: 410, floor: 800, gone: false }];
+  for (const [x, ends] of [[340, 428], [250, 282]] as const) { const m = up([{ x, floor: 800 }]); m.tiles = tiles; run(m, SENTRY.patient - 0.05, { x: 425, y: 800 }, P); assert.ok(Math.abs(m.men[0].x - ends) < 7, `from ${x} he stands at ${m.men[0].x.toFixed(0)}, not ${ends}`); }
+});
+
+test('NOBODY IS LEFT BEHIND A TILE: wherever behind it Pokey stands and waits, one, two or three friends all come over it, one at a time, and stand on sound floor, none in another; both ways round; with a hole, another tile or a doorway right after it too (DIRECT-63, the lead 12-24)', () => {
+  const tile = { x0: 300, x1: 410, floor: 800, gone: false }, bad: string[] = [];
+  for (const dir of [1, -1] as const) for (const [what, room, more] of [['open floor', 500, []], ['its floor ends', 90, []], ['another tile', 500, [{ x0: 500, x1: 600, floor: 800, gone: false }]]] as const) for (const n of [1, 2, 3]) for (let off = 0; off <= 150; off += 5) {
+    if (off > room - 12 || (more.length && off > 88)) continue; const at = (x: number) => (dir > 0 ? x : 710 - x), flip = (t: { x0: number; x1: number; floor: number; gone: boolean }) => (dir > 0 ? { ...t } : { ...t, x0: 710 - t.x1, x1: 710 - t.x0 });
+    const P = [dir > 0 ? floor(1, -400, 410 + room, 800) : floor(1, 300 - room, 1110, 800)], m = up(Array.from({ length: n }, (_, i) => ({ x: at(250 - 32 * i), floor: 800 }))); m.tiles = [tile, ...more].map(flip); const T = m.tiles[0], X = at(410 + off); let most = 0;
+    for (let i = 0; i < 30 * 12; i++) { run(m, 1 / 30, { x: X, y: 800 }, P); most = Math.max(most, m.men.filter((q) => q.x > T.x0 - 5 && q.x < T.x1 + 5).length); }
+    const x = m.men.map((q) => q.x), over = x.every((q) => (q - at(410)) * dir > 12), sound = x.every((q) => !m.tiles!.some((t) => q > t.x0 - 10 && q < t.x1 + 10) && (q - at(410 + room)) * dir < 0), s = [...x].sort((a, b) => a - b), apart = s.every((q, i) => !i || q - s[i - 1] > 15), was = [...x]; run(m, 2, { x: X, y: 800 }, P);
+    if (!over || !sound || !apart || most > 1 || m.men.some((q, i) => Math.abs(q.x - was[i]) > 1)) bad.push(`${what}, ${dir}, ${n} friends, he is ${off} px behind it: ${x.map((q) => ((q - at(410)) * dir).toFixed(0))}, ${most} on it at once`);
+  }
+  assert.deepEqual(bad, []);
 });
 
 test('THREE ON ONE PIECE with him: shoved up closer when the last lacks a little, never nearer than 22 px', () => {

@@ -5,7 +5,9 @@ import { layDirect } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { CLIMB_THREE, climbPlaces, climbToyLayout } from './direct/climbStonesHarness.ts';
 import { SNEEZE_TOY, sneezePlaces, sneezeToyLayout } from './direct/sneezeHarness.ts';
-import { validateStage } from './levelCheck.ts';
+import { validateStage, walkUnderSlots } from './levelCheck.ts';
+import { LEVEL_72 } from './direct/level72.ts';
+import { generateAllLevels } from './worldsData.ts';
 import { climbView, throwReach } from './climbView.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import type { DirectLayout } from './direct/lay.ts';
@@ -46,3 +48,27 @@ test('what it credits a throw with is never more than the engine flies: thumb he
 });
 
 test('a stage with neither is handed back untouched', () => { const s = { platforms: [] }; assert.equal(climbView(s), s); });
+
+/** 7-2 in its own place in the world, as the check sees it (its stones at all their places) */
+const seen72 = (s: 'normal' | 'easy') => climbView(layDirect({ ...generateAllLevels().find((l) => l.id === '7-2')! } as never, LEVEL_72.layouts[0][s], s));
+const joints = (st: object): string[] => walkUnderSlots(st as never).map((t) => /at x=(\d+).* y(\d+), the next/.exec(t)!.slice(1).join(' '));
+test('a stone that leaves by itself is no ledge he walks in under: 7-2, where a hold always comes to him again (off72.ts, 294 times off on purpose); still ledges in the same places are named, every one', () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const st = seen72(s);
+    assert.deepEqual(joints(st), [], s);
+    const still = joints({ ...st, platforms: st.platforms.map((p) => ({ ...p, leaves: undefined })) });
+    assert.ok(still.length >= 6, `${s}: ${still.join(', ')}`);
+  }
+});
+test('and only where a hold does come: two stones side by side over a floor, a place of theirs within a flick over it, or not; a wrong one that stays home is none; nor is a floor he never comes to', () => {
+  const P = (id: number, x0: number, x1: number, y: number, more: object = {}, height = 26) => ({ id, x: x0, y, width: x1 - x0, height, type: 'solid', ...more }), stone = { leaves: true };
+  const n = (...more: object[]) => joints({ config: { id: 'toy', worldIndex: 7 }, direct: true, platforms: [P(1, 400, 484, 1000, stone), P(2, 488, 572, 918, stone), P(5, 300, 384, 1120, stone), ...more] }).length;
+  const floor = (y: number) => P(3, 200, 900, y, {}, 200);
+  assert.equal(n(floor(1300), P(4, 500, 584, 1210, stone)), 0, 'its place 90 over the floor');
+  assert.equal(n(floor(1300), P(4, 500, 584, 1200, stone)), 1, '100 over it: more than a flick');
+  assert.equal(n(floor(1300)), 1, 'none over it');
+  assert.equal(n(floor(1300), P(4, 500, 584, 1210, { leaves: 'home' })), 1, 'one that stays home');
+  assert.equal(n(P(4, 500, 584, 1210, stone)), 1, 'no floor that stays');
+  assert.equal(n(floor(1300), P(4, 700, 784, 1210, stone)), 0, 'at the other side of the shaft: he walks there');
+  assert.equal(n(floor(1300), P(4, 500, 584, 1216, stone)), 1, 'from the place he falls onto the next one is 96 up');
+});

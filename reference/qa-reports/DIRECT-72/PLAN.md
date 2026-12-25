@@ -5,6 +5,26 @@
 MEASURED = on that page by practice hands, with physics.ts's own hop numbers. It is not the engine, and **nobody here can say how the rhythm feels under a thumb.** That is Matt's.
 The heart is SCOUT-W7's first idea, "the same stones, over and over"; the turn is mine. We agreed on it: his page and this plan are the same level.
 
+## AS BUILT (Wed 12-23, 7:50 PM ET). Where the paper below differs, this holds
+The level is `src/game/direct/level72.ts`, its tests `src/game/directLevel72.test.ts`; not registered yet (toy 7-52; page `build.py --toy climb`). Matt picked the idea at 5:43 PM; the lead accepted the level, and at 7:44 PM its look.
+- **Sixteen storeys**: 1 to 6 the first wall, a garden of six sills outside, 7 to 16 the second wall; the great bird on its gate is the door and flies him past the whole climb in 9 s.
+- **Noses** on 6, 12 and 15. On 15 the sneeze sets him on a shelf (READ-2 found that before, asked in the wrong order, it threw him on the nose for ever).
+- **A miss** costs a heart only from storey 7 on, only from over 200 px, never on Easy, never after a sneeze.
+- **Forks** on 9, 11, 13, 14, 16 (Easy: 11, 16): a cross stone across the water from the right one, as high, leading nowhere; after two wrong tries (Easy one) the right one stirs. All are the first hop off the floor: higher the fall would cost a heart, and a first stone in the middle of the shaft (needed for a fork at the second hop) made a slow child miss 8.5 times on 16 instead of 0.5.
+- **How high he is** shows in the water (50 px wide at the foot, 264 at the top), in what stands beside the shaft, and in one painted thing of its own on 14 storeys (6 has the great face, 16 the great water).
+- **Counted** (`tools/difficulty/climb72.ts`, 40 climbs, second wall, the wrong stone taken half the time; `level/forks-*.txt`): ordinary hand 91 s, 1.0 miss, 0.1 heart; slow child 133 s, 4.3 misses, 2.5 hearts.
+- **Played by touch on the built page** (`tools/testlink/climbplay.mjs`, aaf429a51), path to top, without the ride: upright 130.5 s, sideways 163.4 s.
+- **OPEN, for later (ENG-W6LIGHTS, 10:22 PM, their bots; the lead has it, 7-2 stays as passed)**: a light tap on the Jump BUTTON rises 62 px, the stones stand 80 to 95 over each other. A child who never learns to hold it longer loses about 13 hits and lives a run on Normal instead of 1.2, and needs twice as long; on Easy only time. My thumb (`climbplay`, `climb72`) always flicks and so never saw it. `reference/qa-reports/ENG-W6LIGHTS/bots/JUMP-BUTTON.md` on t-eng-w6lights, 9ece93507.
+### What the look taught
+- A bank open on both sides must be about 200 px wide or more: narrower, its two broken edges cross and nothing is painted, though he still bumps into it.
+- A bank right under another's corner gets no painted edge; let it stand out a hand (16 px).
+- NEVER MORE THAN 4 S WITH NOTHING TO DO (ENG-BOTS2's pace test, 12-24): two heaves of old paving to hop on (the first bird sleeps on the first) and a worn hollow to hop out of, level72.ts GROUND_72 `heaved`, `worn`, `heavedB`.
+- A rock face with a ruler's cut: the painter takes its side for closed when ANY higher bank begins at that very x, or one rests on it. Lay its foot as a piece of its own, 4 px in and 6 px under, and a carved course over the joint. The garden's ground runs 70 px in under the second wall for the same reason.
+- The roots painted into the old wall (temple-walls.webp) are thin and gray-brown now: tools/art/w7/dimroots.py.
+- EASY WAITS FOR HIM (the lead, 12-24; ENG-BOTS2 measured that over 2.4 s of thinking nobody got up): a stone stays 7 s under his feet on Easy (climbStones.ts STONE.stayEasy); hopped off, it goes on as quick as ever. Counted with `climb72.ts --easy --think 3.5`: up every time, no heart. Normal goes by the breath, to the frame.
+- A way up stands clear in front of the wall's corner (vineTop.ts CLIMB_CLEAR, 26 px; handMade.test.ts asks it) and is drawn in green leaf (climbStone.ts, ART-W6). Nothing brown hangs beside it: what is green and leafy is the way up, nothing else looks like one (the lead, 12-24; look/garden-vine.jpg).
+- Where the first stone of a storey stands, a wall must be beside it.
+
 ## The game
 - **The green water** runs down inside the wall, narrow, in the middle, from foot to top. It does nothing to him. World 4's water pushes, carries and hides; ours only runs, and it runs **out of a nose.**
 - **Up the shaft, beside the water, three stones with faces:** few hops, quick, and the petals. **Behind the wall, a stair of heavy beams:** in by a lit door on every floor, to the far end, up by a foothold, all the way back, up. Never a double hop, nothing that gives. On some beams a stone bird sleeps at the far end: who runs at once has its petal. Windows show him the stones; the higher ones he can step through.

@@ -243,8 +243,8 @@ test('THE RAFT THAT DRIFTS: it goes once he is in its basket and still, never be
       { const { r, k, n, f } = fresh(); till(r, () => n.phase === 'look'); let d = 1; till(r, () => { d = -d; return !!k.caught; }, { right: true }, 1.2); till(r, () => !k.caught); run(r, 0.1);
         assert.ok(k.worn === n.raft!.basket && f.x < T.x0 + 12 && Math.abs(r.p.x - f.x - 70) < 4 && r.p.hp === hp0 - (s === 'easy' ? 0 : 1), `${s}: him at ${Math.round(r.p.x)}, the raft at ${Math.round(f.x)}`);
         till(r, () => f.x > T.x1 - 142, {}, 9); assert.ok(k.worn, 'and over'); }
-      // (out of it half way: the gray, what gray costs, and it is back)
-      { const { r, k, n, f } = fresh(); till(r, () => f.x > T.x0 + 400); r.frame({ press: true, jump: true, right: true }); put(r, f.x + 210, T.floor - 40); till(r, () => r.p.x < T.x0 && r.p.grounded, {}, 4);
+      // (out of it half way, nobody looking: the gray, what gray costs, and it is back. In a look he is caught in the air instead, one price: ONE MISTAKE, ONE HEART)
+      { const { r, k, n, f } = fresh(); till(r, () => f.x > T.x0 + 300 && n.phase === 'free' && n.since >= 0 && n.since < 0.3); r.frame({ press: true, jump: true, right: true }); put(r, f.x + 210, T.floor - 40); till(r, () => r.p.x < T.x0 && r.p.grounded, {}, 4);
         assert.ok(r.p.x < T.x0 + 8 && r.p.grounded && f.x === T.x0 && !k.worn && n.raft!.basket.x === T.x0 + 70, `${s}: him at ${Math.round(r.p.x)}, the raft at ${Math.round(f.x)}`); }
       // (it has gone without him: home it comes)
       { const { r, f } = fresh(); till(r, () => f.x > T.x0 + 300); put(r, T.x0 - 60, T.floor - 4); till(r, () => f.x === T.x0, {}, 5); }
@@ -696,14 +696,14 @@ test('THE OTTER ASLEEP WITH A PETAL ON HIS NOSE: walking by, over his feet or st
   bad((n, L) => { L.beats[6].floors!.push({ x0: n.x - 60, x1: n.x + 60, y: 770 - 150 }); }, /less than 200 px over him/); bad((n, L) => { L.beats[6].naps!.push({ ...n, x: n.x + 90 }); }, /another sleeps on top of him/);
 });
 
-test('THE LONG RUN (dash): on Normal 680 px in the open fit between two looks with 0.4 s or more left, by the real run; the next basket is in the picture while he sits; Easy keeps the plain rule', () => {
+test('THE LONG RUN (dash): on Normal 680 px in the open fit between two looks with 0.2 s or more left by the sum, more by the real run; the next basket is in the picture while he sits; Easy keeps the plain rule', () => {
   const D = DASH_AT; setDifficulty('normal');
   onToy(DASH_TOY, () => {
     const r = new RealPlay(DASH_TOY, 1), k = piece(r), n = k.rows[0], e = r.e as unknown as { camFrame: { x0: number; x1: number; wide?: number } | null }; r.safe = false;
     put(r, D.first, 730); till(r, () => !!k.worn && r.p.grounded, {}, 2); till(r, () => r.p.x > D.lip - 14, { right: true }, 12);
     // (he sits a look out at the lip; the picture holds him and the far basket)
     till(r, () => n.phase === 'look'); till(r, () => n.phase === 'free');
-    assert.ok(e.camFrame && e.camFrame.x0 <= r.p.x - 40 && e.camFrame.x1 >= D.next + 40 && e.camFrame.wide === DASH.wide, JSON.stringify(e.camFrame));
+    assert.ok(e.camFrame && e.camFrame.x0 < r.p.x && e.camFrame.x1 > D.next && e.camFrame.wide === DASH.wide, JSON.stringify(e.camFrame));
     // (a late thumb, and off: a run, a hop at each lip)
     run(r, DASH.thumb); let t = DASH.thumb, near = false; const tops = [[1100, 1200], [1304, 1420]];
     while (!(k.worn && r.p.x > D.next - 60) && t < 6) { const lip = r.p.grounded && [D.lip, ...tops.map((q) => q[1])].some((x) => x - r.p.x < 16 && x - r.p.x > -14); r.frame({ right: true, jump: lip || near, press: lip }); near = lip || (near && r.p.vy < 0); t += 1 / 30; }
@@ -712,9 +712,50 @@ test('THE LONG RUN (dash): on Normal 680 px in the open fit between two looks wi
   });
   const lay = (s: Setting, f: (r: LunchRow) => void) => () => { const L = dashToyLayout(s); f(L.beats[0].lunch![0]); layDirect(threadFixtureLevel(DASH_TOY), L, s); };
   for (const s of BOTH) assert.doesNotThrow(lay(s, () => {}));
+  assert.doesNotThrow(lay('normal', (r) => { (r as unknown as { at: number[] }).at = [D.first, D.next + 70]; }), 'a run of 750 px, as 6-5 lays two');
   assert.throws(lay('normal', (r) => { delete r.dash; }), /the next one is 680 px on: over 333, further than he gets between two looks on Normal/);
-  assert.throws(lay('normal', (r) => { (r as unknown as { at: number[] }).at = [D.first, D.next + 40]; }), /the next one is 720 px on: over 697, which leaves him 0.4 s on Normal/);
+  assert.throws(lay('normal', (r) => { (r as unknown as { at: number[] }).at = [D.first, D.next + 80]; }), /the next one is 760 px on: over 752, which leaves him 0.2 s on Normal/);
   assert.throws(lay('easy', (r) => { (r as unknown as { at: number[] }).at = [D.first, D.next]; }), /the next one is 680 px on: over 616, further than he gets between two looks on Easy/);
+});
+
+test('ONE MISTAKE, ONE HEART, with no thumb on the glass after it: fallen in the gray among the lights, caught in the air over a gap, on the pillars and on the long run', () => {
+  const lives = (r: RealPlay) => (r.e as unknown as { lives: number }).lives;
+  /** drops him at x, `up` px over the floor, and lets go for ten seconds: how many hearts, where he stands, how often he was caught */
+  const alone = (id: string, x: number, up: number, i: number, wait: (k: BasketPiece) => boolean, vy = 0) => {
+    const r = new RealPlay(id, 1), k = piece(r), row = k.rows[i].row; r.safe = false; put(r, row.sweep ? row.x0 - 60 : row.x0 + 20, 730); run(r, 0.4); till(r, () => wait(k), {}, 14);
+    const hp = r.p.hp, n = lives(r); Object.assign(r.p, { x, y: 770 - up, vx: 0, vy, grounded: false, invincibleTimer: 0 }); let caught = 0, was = false, down = 1e9; for (let f = 0; f < 300; f++) { r.frame({}); if (k.caught && !was) caught++; was = !!k.caught; if (k.caught) down = Math.min(down, 770 - r.p.y); }
+    return { lost: hp - r.p.hp + 9 * (n - lives(r)), x: r.p.x, caught, down, bank: row.x0 - 30 };
+  };
+  setDifficulty('normal');
+  onToy(TRICKS_TOY, () => {
+    const F = tricksRow('normal').f, gaps = [F.tops[0][1] + 26, F.tops[1][1] + 28];
+    // (into the gray at either gap, whichever way the light lies)
+    for (const x of gaps) for (const side of [-1, 1]) { const q = alone(TRICKS_TOY, x, -40, 5, (k) => k.rows[5].lights![0].lit === side && !Number.isNaN(k.rows[5].clock), 300); assert.ok(q.lost === 1 && Math.abs(q.x - q.bank) < 20, `fallen at ${x}: ${q.lost} hearts, he stands at ${Math.round(q.x)}, the bank is ${q.bank}, caught ${q.caught}`); }
+    // (caught in the air over a gap that is lit)
+    for (const [x, side] of [[gaps[0], -1], [gaps[1], 1]] as const) { const q = alone(TRICKS_TOY, x, 170, 5, (k) => { const l = k.rows[5].lights![0]; return l.lit === side && l.ears < 0 && !Number.isNaN(k.rows[5].clock); }, -200); assert.ok(q.caught === 1 && q.lost === 1 && q.down > 0 && Math.abs(q.x - q.bank) < 20, `caught over ${x}: ${q.caught} times, ${q.lost} hearts, ${Math.round(q.down)} px over the floor at the lowest, at ${Math.round(q.x)}`); }
+  });
+  onToy(DASH_TOY, () => {
+    // (over the long run's first gap as the look comes; and fallen in it in free time)
+    const c = alone(DASH_TOY, 1250, 170, 0, (k) => k.rows[0].phase === 'look' && k.rows[0].s > 0.1, -200); assert.ok(c.caught === 1 && c.lost === 1, `caught over the gap: ${c.caught} times, ${c.lost} hearts`);
+    const f = alone(DASH_TOY, 1250, -40, 0, (k) => k.rows[0].phase === 'free' && k.rows[0].clock > 0.2, 300); assert.ok(f.lost === 1, `fallen on the long run: ${f.lost} hearts, caught ${f.caught}`);
+  });
+});
+
+test('PUT BACK ON A LONG RUN he can win it: caught out in the open, he is back at the lip with his basket on, and whenever he sets off he gets the whole time that follows a look', () => {
+  const D = DASH_AT; setDifficulty('normal');
+  onToy(DASH_TOY, () => {
+    const lips = [D.lip, 1200, 1420];
+    for (let late = 0; late <= 60; late += 5) {
+      const r = new RealPlay(DASH_TOY, 1), k = piece(r), n = k.rows[0]; r.safe = false; put(r, D.first, 730); till(r, () => !!k.worn && r.p.grounded, {}, 2); till(r, () => r.p.x > D.lip - 14, { right: true }, 12); till(r, () => n.phase === 'look');
+      // (out of his basket in the middle of the look: caught)
+      till(r, () => !!k.caught, { right: true, jump: true, press: true }, 2); till(r, () => !k.caught, {}, 4); run(r, 0.3); assert.ok(k.worn && r.p.x < D.lip + 20 && Number.isNaN(n.clock), `he sits at ${r.p.x.toFixed(0)}, and nobody looks till he moves`); const hp = r.p.hp;
+      for (let i = 0; i < late; i++) r.frame({}); let t = 0, near = false; while (!k.caught && !(k.worn && r.p.x > D.next - 60) && t < 6) { const lip = r.p.grounded && lips.some((x) => x - r.p.x < 16 && x - r.p.x > -14); r.frame({ right: true, jump: lip || near, press: lip }); near = lip || (near && r.p.vy < 0); t += 1 / 30; }
+      assert.ok(!k.caught && k.worn && r.p.x > D.next - 60 && r.p.hp === hp, `off ${(late / 30).toFixed(2)} s after he is back: ${k.caught ? 'caught again' : 'not home'} at ${r.p.x.toFixed(0)}, ${t.toFixed(2)} s`);
+    }
+    // (by the clock, from his hop out of it to the next look: a run of the longest that may be laid needs all of it. The toy's own is 70 px shorter)
+    const r = new RealPlay(DASH_TOY, 1), k = piece(r), n = k.rows[0]; r.safe = false; put(r, D.first, 730); till(r, () => !!k.worn && r.p.grounded, {}, 2); till(r, () => r.p.x > D.lip - 14, { right: true }, 12); till(r, () => n.phase === 'look'); till(r, () => !!k.caught, { right: true, jump: true, press: true }, 2); till(r, () => !k.caught, {}, 4); run(r, 0.3);
+    till(r, () => !Number.isNaN(n.clock), { press: true, jump: true }, 1); let t = 0; while ((n.phase as string) !== 'look' && t < 6) { r.frame({}); t += 1 / 30; } assert.ok(Math.abs(t - n.t.free - n.t.ears) < 0.1, `${t.toFixed(2)} s from his hop to the look: after a look it is ${(n.t.free + n.t.ears).toFixed(2)}`);
+  });
 });
 
 test('WHAT THE LIGHT LIES ON: each floor under it on its own top, the water between them faint, nothing at his feet, on a floor over his lamp or past its reach', () => {
