@@ -304,6 +304,7 @@ export class DreamPiece implements StagePiece {
     }
     if (w !== 'hill') { this.fruit(c, host, w); this.beast(c, host, w); }
     this.door(c, w);
+    if (this.row.bare && w === 'awake') return;
     // (what is only in the other world: dotted, and it breathes. NOT YET, it says; nobody takes it for ground: the lead's own fall, 12-24)
     const br = Math.sin(host.t * 2.2);
     c.save();

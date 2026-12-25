@@ -1,7 +1,7 @@
 /**
  * HOW NEAR DO YOU LET HER COME? GRAY (8-10's round one; monarch.ts, pieces/monarchPiece.ts; DIRECT-65): `window.__play('8-70')`, `?fixture=monarch`, or its own page (tools/testlink/build.py
  * --toy w810); in no world's list. A toy HARNESS (generalitycheck.ts exempts *Harness.ts).
- *   ROUND TWO, `monarchTwoLayout` ('8-71', `?fixture=monarch2`): a drop, four flowers over it, a stump under each; what lies between them is only there in the dream (8-2's piece, dream.ts).
+ *   ROUND TWO, `monarchTwoLayout` ('8-71', `?fixture=monarch2`): a drop, three places over it, two flowers to each; what lies between them is only there in the dream (8-2's piece, dream.ts).
  *   ROUND ONE: one long floor of branches between two trunks; over it a bough in three parts, and over that one more. Up to the first by three steps in each gap, and down again through it. A perch every 105 px
  *   or so along their undersides.
  */
@@ -31,31 +31,29 @@ export function monarchLayout(_s: Setting): DirectLayout {
   };
 }
 
-/** round two: his flowers, 620 px apart, too far to hop; the limb over each that she hangs from, a little to the right of it */
+/** round two: three places she hangs at, 920 px apart, each between two flowers over one bough; from place to place it is too far to hop */
 export const MONARCH_TWO = '8-71';
-const Y = 1400, FLOWERS = [420, 1040, 1660, 2280] as const, W2 = 2760, LIMB = 24, limb = (x: number) => [x - 30, Y - 256, 230, LIMB] as const;
-/** the stairs up out of the long road under a leap, `x` its middle */
-const under = (x: number): DreamRow['dream'] => [-1, 1].flatMap((s) => [[262, 236], [184, 346], [108, 236]].map(([up, out]) => [x + s * out - 66, Y + up, 132] as const));
+const Y = 1400, PLACES = [440, 1360, 2280] as const, BY = 150, FLOWERS = PLACES.flatMap((x) => [x - BY, x + BY]), W2 = 2660, LIMB = 24, limb = (x: number) => [x - 115, Y - 256, 230, LIMB] as const;
+/** the stairs up out of the long road, under the outer half of each flower's bough: up through it, and he stands under the flower. `x` the flower, `s` its side of her */
+const under = (x: number, s: number): DreamRow['dream'] => ([[262, 74], [184, -28], [108, 74]] as const).map(([up, out]) => [x + s * out - 62, Y + up, 124] as const);
 const PADS: DreamRow['dream'] = [
-  /* (under a flower he only passes, long enough to come down on from it, whichever way he goes) */
-  ...FLOWERS.map((x) => [x - 140, Y + 30, 280] as const),
-  /* between the first two one bough, 100 px of hole on each side: a running hop lands on it from the left and from the right (at 70 and 95 px long hands flew over them) */
-  [658, Y + 20, 144],
-  /* then TWO ROADS: the short one is a leap of 230 px, a running hop is 200: he has to use the last of the bough, or hop twice; then the same one step up. The long one is far under them: down, along, and up
-     again by a stair that turns, one at either end. Who misses the leap lands on it: that costs him seconds, and nothing else */
-  [900, Y + 340, 1520], [1410, Y + 20, 114], ...under(1350), [2012, Y - 26, 130], ...under(1970),
+  /* (under each flower, long enough to come down on from it; between the two of one place 120 px of hole, right under her) */
+  ...PLACES.flatMap((x) => [[x - 290, Y + 30, 230], [x + 60, Y + 30, 230]] as const),
+  /* TWO ROADS from place to place. The short one: the first time one bough, 100 px of hole on each side (a running hop lands on it from the left and from the right); then a leap of 210 px (a running hop is 200: he has to use the
+     last of the bough, or hop twice). It leads to the near flower. The long one is far under all of it: down, on past her, and up a stair behind her back. Who misses the leap lands on it: that costs him seconds, and nothing else */
+  [730 + 98, Y + 20, 144], [1650 + 212, Y - 26, 130], [60, Y + 340, W2 - 120], ...PLACES.flatMap((x) => [...under(x - BY, -1), ...under(x + BY, 1)]),
 ];
 const TWO: DreamRow = {
-  both: [[0, 100, 60, 2400], [W2 - 60, 100, 60, 2400], ...FLOWERS.map(limb)],
-  awake: [[60, Y, 460], [950, Y, 200], [1570, Y, 200], [2190, Y, 510]],
-  dream: PADS,
+  both: [[0, 100, 60, 2400], [W2 - 60, 100, 60, 2400], ...PLACES.map(limb)],
+  awake: [[60, Y, PLACES[0] + 195], [PLACES[1] - 255, Y, 510], [PLACES[2] - 255, Y, W2 - 60 - PLACES[2] + 255]],
+  dream: PADS, bare: true, opens: 0,
   blooms: FLOWERS.map((x) => ({ x, y: Y - 160 })),
   mist: Y + 640,
 };
 export const TWO_ROW: MonarchRow = {
-  from: 3, flowers: true, x0: 60, x1: W2 - 60, floor: Y, start: 300,
-  boughs: [...TWO.awake.map(([x, y, w]) => ({ x0: x, x1: x + w, y, thick: 30, row: 0 })), ...FLOWERS.map(limb).map(([x, y, w]) => ({ x0: x, x1: x + w, y, thick: LIMB, row: 1 }))],
-  perches: FLOWERS.map((x) => ({ x: x + 110, y: Y - 256 + LIMB, row: 0 })),
+  from: 3, flowers: 2, x0: 60, x1: W2 - 60, floor: Y, start: FLOWERS[0],
+  boughs: [...TWO.awake.map(([x, y, w]) => ({ x0: x, x1: x + w, y, thick: 30, row: 0 })), ...PLACES.map(limb).map(([x, y, w]) => ({ x0: x, x1: x + w, y, thick: LIMB, row: 1 }))],
+  perches: PLACES.map((x) => ({ x, y: Y - 256 + LIMB, row: 0 })),
 };
 export function monarchTwoLayout(_s: Setting): DirectLayout {
   return { width: W2, height: Y + 920, spawn: { x: TWO_ROW.start, floor: Y }, exit: { x: W2 - 30, floor: 100 }, gray: 'night', ownLight: true, beats: [{ name: 'the way over is only there for a sleeper', x0: 0, x1: W2, floors: [], dreams: TWO, monarch: TWO_ROW }] };

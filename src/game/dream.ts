@@ -19,6 +19,8 @@ export interface DreamRow {
   /** boughs of the one world, of the other, and what is there in both (trunks, the ground) */
   awake: readonly Bough[]; dream: readonly Bough[]; both: readonly Bough[];
   blooms: readonly Bloom[];
+  /** (8-10's round two, DIRECT-65) awake, nothing is drawn of the boughs that are only in the dream */
+  bare?: true;
   /** he begins hanging on this bloom, no thumb needed */
   opens?: number;
   tapir?: { x: number; floor: number };

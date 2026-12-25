@@ -1,5 +1,5 @@
 /**
- * THE MONARCH BY A FINGER (8-10's gray toy; DIRECT-65): node tools/testlink/monarchshoot.mjs <out dir> [up|side] [normal|easy] [feather=3; 4: he dares, till Dot hides her eyes] [late=0.3] [shut=2.3] [below] [strip] [round=1; 2, 3: only that one] [both: all three, one after the other] [on=1: round three, so many stops past her next]
+ * THE MONARCH BY A FINGER (8-10's gray toy; DIRECT-65): node tools/testlink/monarchshoot.mjs <out dir> [up|side] [normal|easy] [feather=3; 4: he dares, till Dot hides her eyes] [late=0.3] [shut=2.3] [below] [strip] [round=1; 2, 3: only that one] [both: all three, one after the other] [on=1: round three, so many stops past her next] [far: round two, the flower behind her back] [idle: round two, he dreams and stands] [stays=1: round two, so long he stands about by her (s)]
  * On the built page (build.py --toy w810), real touch events in real time, ONE thumb: it rests on the glass (his eyes are open), lifts at the feather, comes back when he has seen, and drags to where
  * she hangs, flicking up as it goes. `feather=0` never lifts. `below`: he does not go up for the third page. `strip`: a picture every 400 ms.
  */
@@ -20,9 +20,9 @@ const cdp = await ctx.newCDPSession(page), f = { x: w * 0.6, y: h * 0.78 }; let 
 const send = (type) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: f.x, y: f.y, id: 1 }] }), wait = (ms) => page.waitForTimeout(ms);
 const down = async () => { if (on) return; f.x = w * 0.6; f.y = h * 0.78; dir = 0; on = true; await send('touchStart'); }, up = async () => { if (!on) return; on = false; dir = 0; await send('touchEnd'); };
 const steer = async (d) => { await down(); if (d === dir) return; if (!d) { await up(); await down(); return; } dir = d; for (let i = 0; i < 3; i++) { f.x += d * 18; await send('touchMove'); } }, flick = async () => { await down(); for (let i = 0; i < 3; i++) { f.y -= 24; await send('touchMove'); await wait(12); } await wait(140); f.y += 72; await send('touchMove'); };
-const st = () => page.evaluate(() => { const e = window.__toy.engine(), q = e.pieces.find((k) => k.kind === 'monarch'), m = q.m; return { t: e.gameTime, x: e.player.x, y: e.player.y, g: e.player.grounded, hp: e.player.hp, mode: m.mode, up: m.up + (m.dares(e.player) ? 1 : 0), off: m.off, pages: m.pages, at: m.perch, seen: m.seen, out: m.out, floor: m.row.floor, taken: m.count.taken, far: m.count.far, comes: m.count.comes, n: q.log.length, two: !!m.row.flowers, ...(m.row.round ? { three: true, k: m.k, hold: m.hold, known: m.known, tohim: m.tohim, stops: m.stops.map((k) => m.row.perches[k]) } : {}), ...(m.row.flowers ? (() => { const D = e.pieces.find((k) => k.kind === 'dream'), f = e.platforms.find((k) => k.id === e.standingOnId); return { world: D.world, hang: D.hangs?.i ?? null, flowers: D.row.blooms.map((k) => k.x), pads: D.row.dream.map((b) => [b[0], b[1], b[2]]), i: m.perch ? m.row.perches.indexOf(m.perch) : -1, f: f ? [f.x, f.x + f.width] : null, falls: D.falls, held: D.fresh.holds() }; })() : {}) }; });
+const st = () => page.evaluate(() => { const e = window.__toy.engine(), q = e.pieces.find((k) => k.kind === 'monarch'), m = q.m; return { t: e.gameTime, x: e.player.x, y: e.player.y, g: e.player.grounded, hp: e.player.hp, mode: m.mode, up: m.up + (m.dares(e.player) ? 1 : 0), off: m.off, pages: m.pages, at: m.perch, seen: m.seen, out: m.out, floor: m.row.floor, taken: m.count.taken, far: m.count.far, comes: m.count.comes, n: q.log.length, two: !!m.row.flowers, ...(m.row.round ? { three: true, k: m.k, hold: m.hold, known: m.known, tohim: m.tohim, stops: m.stops.map((k) => m.row.perches[k]) } : {}), ...(m.row.flowers ? (() => { const D = e.pieces.find((k) => k.kind === 'dream'), f = e.platforms.find((k) => k.id === e.standingOnId); return { world: D.world, hang: D.hangs?.i ?? null, flowers: D.row.blooms.map((k) => k.x), pads: D.row.dream.map((b) => [b[0], b[1], b[2]]), i: m.perch ? m.row.perches.indexOf(m.perch) : -1, ear: m.ear, stir: m.stir, looks: m.looks, f: f ? [f.x, f.x + f.width] : null, falls: D.falls, held: D.fresh.holds() }; })() : {}) }; });
 let k = 0; const shot = async (name) => page.screenshot({ path: path.join(out, `${how}-${set === 'easy' ? 'easy-' : ''}${String(k++).padStart(3, '0')}-${name}.jpg`), type: 'jpeg', quality: 84 });
-let lives = -1; let last = '', pic = 0, saw = null, to = null, goal = null; const t0 = Date.now();
+let lives = -1; let last = '', pic = 0, saw = null, pick = 0, stood = 0, to = null, goal = null; const t0 = Date.now();
 await shot('start'); await down();
 for (;;) {
   const s = await st(); if (rest.includes('where') && s.pages >= num('from', 2) && Date.now() - pic > 200) { pic = Date.now(); console.log(s.t.toFixed(1), s.mode, Math.round(s.x), Math.round(s.floor - s.y), s.g ? 'stands' : 'air', s.world ?? '', s.hang ?? '-', s.i ?? '', s.held ? 'HELD' : '', s.at ? `${s.at.x},${s.floor - s.at.y}` : ''); }
@@ -45,19 +45,21 @@ for (;;) {
   if (s.two) { // round two: the flower over him, lets go at the feather, over the dream to the flower she hangs by, lets go
     if (s.mode === 'reads' || s.mode === 'carries') { await wait(20); continue; }
     if (s.held) { await up(); await wait(120); continue; }
-    const near = s.flowers.reduce((a, q) => (Math.abs(q - s.x) < Math.abs(a - s.x) ? q : a)), to = s.world === 'awake' ? near : s.flowers[s.i] ?? near, d = to - s.x;
+    const near = s.flowers.reduce((a, q) => (Math.abs(q - s.x) < Math.abs(a - s.x) ? q : a)), far = rest.includes('far'); if (s.world === 'awake' || s.mode !== 'hangs') pick = 0; else if (!pick) pick = s.ear;
+    const goes = s.i * 2 + ((pick < 0) !== far ? 0 : 1), to = s.world === 'awake' || !pick ? near : s.flowers[goes] ?? near, d = to - s.x; if (rest.includes('idle') && s.world !== 'awake' && s.hang === null) { await down(); await wait(30); continue; }
+    if (s.world !== 'awake' && s.stir > 0 && s.g && s.hang === null && (stood ||= Date.now()) && Date.now() - stood < num('stays', 0) * 1000) { await steer(0); await wait(16); continue; }
     if (s.hang !== null) {
-      if (s.world !== 'awake') { if (s.hang === s.i) await up(); else { await steer(Math.sign(d)); await flick(); } await wait(16); continue; }
+      if (s.world !== 'awake') { if (pick && s.hang === goes) await up(); else if (!pick) await wait(16); else { await steer(Math.sign(d)); await flick(); } await wait(16); continue; }
       if (s.mode === 'comes' && s.up >= FEATHER && FEATHER) { if (on) { await wait(LATE); await up(); } else await wait(16); }
       else if (s.off > 0.1 && s.mode !== 'comes') await wait(16); else { await down(); if (dir) await steer(0); await wait(16); }
       continue;
     }
     if (s.world !== 'awake' && s.y - s.floor > 60) {
-      const ups = s.pads.filter((q) => s.y - q[1] > 40 && s.y - q[1] < 100).map((q) => q[0] + q[2] / 2); if (s.g) goal = ups.length ? ups.reduce((a, q) => (Math.abs(q - s.x) - Math.sign(d) * 0.3 * q < Math.abs(a - s.x) - Math.sign(d) * 0.3 * a ? q : a)) : null;
+      const ups = s.pads.filter((q) => s.y - q[1] > 40 && s.y - q[1] < 100 && (!far || Math.abs(q[0] + q[2] / 2 - to) < 130)).map((q) => q[0] + q[2] / 2); if (s.g) goal = ups.length ? ups.reduce((a, q) => (Math.abs(q - s.x) - Math.sign(d) * 0.3 * q < Math.abs(a - s.x) - Math.sign(d) * 0.3 * a ? q : a)) : null;
       if (goal !== null) { const g = goal - s.x; await down(); if (Math.abs(g) > 18) await steer(Math.sign(g)); if (s.g && Math.abs(g) < 125) await flick(); await wait(12); continue; }
     }
     await down(); if (Math.abs(d) > 24) await steer(Math.sign(d)); else await steer(0);
-    if (s.g && (Math.abs(d) < 60 || (s.world !== 'awake' && s.f && (d > 0 ? s.f[1] - s.x : s.x - s.f[0]) < 40))) await flick(); await wait(12); continue;
+    if (s.g && (Math.abs(d) < 60 || (!(far && Math.abs(d) > 200) && s.world !== 'awake' && s.f && (d > 0 ? s.f[1] - s.x : s.x - s.f[0]) < 40))) await flick(); await wait(12); continue;
   }
   if (s.mode === 'comes' && FEATHER && s.up >= FEATHER) { if (on) { await wait(LATE); await up(); } else await wait(20); continue; }
   if ((s.mode === 'settles' || s.mode === 'hangs') && !on) { if (SHUT > 2 ? s.out || s.off >= 3 : s.off >= SHUT) { await wait(150); saw = s.at; await down(); } else await wait(20); continue; }
