@@ -2,6 +2,7 @@
  * pieces/lampRoadPiece — THE LAMPS HE LIGHTS BY LETTING THE FIRE PAST HIM on the piece hook (lampRoad.ts has the rules; its coals are fireLine.ts's, run by `Fires`; ENG-W9FIRE). What is lit stays lit, a lost
  * life and all. It holds him at the end of the light (never a step into the dark), and paints the dark. It names no stage.
  */
+import { inEmber, paintLamp, paintStep, paintWick, wearEmber } from '../emberPaint.ts';
 import { sound } from '../audio.ts';
 import { drawEmber, drawGlow } from '../emberArt.ts';
 import { catches, lightEnd, newStand, ROAD, standNow, stepStand, type Lamp, type LampRoadRow, type LampStand, type StandRun } from '../lampRoad.ts';
@@ -140,11 +141,13 @@ export class LampRoadPiece implements StagePiece {
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, x1 = v.x + v.w, y1 = v.y + v.h;
     if (layer === 'world') {
+      const last = this.lastLit();
+      if (inEmber()) { ctx.fillStyle = `rgba(16, 6, 14, ${(0.5 - 0.24 * last).toFixed(3)})`; ctx.fillRect(v.x - 20, v.y - 20, v.w + 40, v.h + 40); } // (the night lies over the wood and the road; the lamps take it off again, and the last one most of it)
       this.row.stands.forEach((s, i) => {
         const next = this.row.stands[i + 1]?.edge ?? this.row.end, a = Math.min(...s.lamps.map((l) => l.x), s.x0) - 300;
         if (next < v.x || a > x1) return;
-        const on = s.lamps.reduce((m, _, k) => m + this.burn(i, k), 0) / Math.max(1, s.lamps.length);
-        if (on > 0) this.cone(ctx, i, s, next, on, host);
+        const on = s.on && inEmber() ? last : s.lamps.reduce((m, _, k) => m + this.burn(i, k), 0) / Math.max(1, s.lamps.length);
+        if (on > 0) if (inEmber()) this.pool(ctx, i, s, next, on, host); else this.cone(ctx, i, s, next, on, host);
         s.lamps.forEach((l, k) => this.lamp(ctx, l, s, i, k, host.t));
       });
       if (this.row.mat) this.mat(ctx, this.row.mat);
@@ -153,6 +156,7 @@ export class LampRoadPiece implements StagePiece {
     }
     const e = this.shownEnd;
     if (e < x1 && (this.now || e < this.row.end)) {
+      if (inEmber()) { const g = ctx.createLinearGradient(e - 30, 0, e + 82, 0); for (const [q, a] of [[0, 0], [0.3, 0.16], [0.6, 0.62], [0.85, 0.93], [1, 1]] as const) g.addColorStop(q, `rgba(${DARK}, ${a})`); ctx.fillStyle = g; ctx.fillRect(e - 30, v.y - 20, 112, v.h + 40); } else
       for (let k = 0; k < 5; k++) { ctx.fillStyle = `rgba(${DARK}, ${0.17 + k * 0.17})`; ctx.fillRect(e + k * 16, v.y - 20, 16, v.h + 40); }
       ctx.fillStyle = `rgb(${DARK})`; ctx.fillRect(e + 80, v.y - 20, Math.max(0, x1 - e), y1 - v.y + 40);
     }
@@ -161,10 +165,24 @@ export class LampRoadPiece implements StagePiece {
     if (n?.s.quiet && host.player.x >= n.s.x0 && !this.fires.list.length) { const u = (this.t - n.r.shown) / ROAD.hop, up = u >= 0 && u < n.r.times ? Math.sin((u % 1) * Math.PI) : 0; drawGlow(ctx, Math.min(x1 - 34, n.s.edge + 110), n.s.floor - 22 - up * 78, 34 + 14 * up, 0.55 + 0.45 * up); }
     this.fires.drawOver(ctx, host);
   }
+  /** 0 to 1: how far the light of the last lamp has run down the road to the door */
+  private lastLit(): number { const s = this.row.stands.at(-1); return s && this.runs[this.runs.length - 1].done ? Math.max(0, Math.min(1, (this.shownEnd - s.edge) / Math.max(1, this.row.end - s.edge))) : 0; }
   /** 0 to 1: how far a lamp's wick has burnt up into its bowl */
   private burn(i: number, k: number): number { const a = this.runs[i].lit[k]; return a < 0 ? 0 : Math.min(1, (this.t - a) / ROAD.burns); }
   /** the light of a stand's lamps, forward over him and on to where the road goes: one soft beam that lies on the ground as the ground lies (shaped once), weaker the further it goes */
   private readonly beams = new Map<number, { path: Path2D; x0: number; x1: number }>();
+  /** in paint the light has no edge anywhere: soft pools one beside the other along the road, as high as the road lies there, weaker the further from the lamp. Where they lie is found once */
+  private readonly pools = new Map<number, Array<{ x: number; y: number; r: number; k: number }>>();
+  private pool(ctx: CanvasRenderingContext2D, i: number, s: LampStand, next: number, on: number, host: PieceHost) {
+    let q = this.pools.get(i);
+    if (!q) {
+      const l = s.lamps.length ? s.lamps.reduce((a, b) => (b.up > a.up ? b : a)) : { x: s.edge - 90, up: 205 }, long = Math.max(200, next - l.x), n = Math.max(2, Math.round(long / 150)), ground = (x: number) => host.platforms.reduce((m, p) => (!p.broken && p.height > 100 && x >= p.x && x < p.x + p.width ? Math.min(m, p.y) : m), Infinity);
+      q = [{ x: l.x + 20, y: s.floor - l.up * 0.55, r: l.up * 1.15, k: 0.62 }];
+      for (let k = 0; k < n; k++) { const x = l.x + 60 + (long * (k + 0.35)) / n, g = ground(x); q.push({ x, y: (g < Infinity ? g : s.floor) - 34, r: 176, k: 0.60 - 0.30 * (k / n) }); }
+      this.pools.set(i, q);
+    }
+    const v = host.view; for (const o of q) if (o.x + o.r * 1.3 > v.x && o.x - o.r * 1.3 < v.x + v.w) drawGlow(ctx, o.x, o.y, o.r, o.k * on);
+  }
   private cone(ctx: CanvasRenderingContext2D, i: number, s: LampStand, next: number, on: number, host: PieceHost) {
     let q = this.beams.get(i);
     if (!q) {
@@ -180,21 +198,24 @@ export class LampRoadPiece implements StagePiece {
     ctx.fillStyle = g; ctx.fill(q.path);
   }
   private lamp(ctx: CanvasRenderingContext2D, l: Lamp, s: LampStand, i: number, k: number, t: number) {
-    const y = s.floor - l.up, u = this.burn(i, k), sw = this.sway.get(`${i}:${k}`) ?? 0, end = s.floor - l.wick - 4;
-    ctx.fillStyle = IRON; ctx.fillRect(l.x - 4, y + 10, 8, l.up - 10); ctx.fillRect(l.x - 17, s.floor - 7, 34, 7);
+    const paint = inEmber(), y = s.floor - l.up, u = this.burn(i, k), sw = this.sway.get(`${i}:${k}`) ?? 0, end = s.floor - l.wick - 4;
+    if (paint) { if (u >= 1) drawGlow(ctx, l.x, y - 14, 96 + 5 * Math.sin(t * 6 + i), 1.9 / (1 + s.lamps.length)); paintLamp(ctx, l.x, y, s.floor, 50, u >= 1 ? 1 : 0, t); } else {ctx.fillStyle = IRON; ctx.fillRect(l.x - 4, y + 10, 8, l.up - 10); ctx.fillRect(l.x - 17, s.floor - 7, 34, 7); }
     // the wick: a rope beside the pole, a knot at its end
     const x = l.x + 15, dx = sw > 0 ? Math.sin(sw * 13) * 13 * sw : 0;
     if (u < 1) {
       const from = u > 0 ? end + (y + 14 - end) * u : end;
+      if (paint) { paintWick(ctx, x + 6, y + 6, from, dx, u > 0); if (u > 0) drawEmber(ctx, x + 6, from, 9, 0, 0, t, 1); return; }
       ctx.strokeStyle = WICK; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x, y + 12); ctx.quadraticCurveTo(x, (y + from) / 2, x + dx, from); ctx.stroke();
       if (u > 0) drawEmber(ctx, x, from, 9, 0, 0, t, 1); else { ctx.fillStyle = WICK; ctx.beginPath(); ctx.arc(x + dx, from, 7, 0, 7); ctx.fill(); }
-    } else { drawGlow(ctx, l.x, y - 6, 74 + 4 * Math.sin(t * 6 + i), 0.9); drawEmber(ctx, l.x, y - 4, 12, 0, 0, t + k, 1); }
+    } else if (!paint) { drawGlow(ctx, l.x, y - 6, 74 + 4 * Math.sin(t * 6 + i), 0.9); drawEmber(ctx, l.x, y - 4, 12, 0, 0, t + k, 1); }
+    if (paint) return;
     ctx.fillStyle = IRON; ctx.beginPath(); ctx.moveTo(l.x - 24, y); ctx.lineTo(l.x + 24, y); ctx.lineTo(l.x + 13, y + 17); ctx.lineTo(l.x - 13, y + 17); ctx.closePath(); ctx.fill();
   }
   private mat(ctx: CanvasRenderingContext2D, m: { x: number; floor: number }) {
+    if (inEmber()) { paintStep(ctx, m.x, m.floor); return; }
     ctx.fillStyle = '#9c7f58'; ctx.fillRect(m.x - 66, m.floor - 5, 132, 9);
     ctx.fillStyle = '#b49a72'; ctx.fillRect(m.x - 62, m.floor + 18, 124, 48);
     ctx.fillStyle = '#2b2320'; ctx.textAlign = 'center'; ctx.font = '800 21px Outfit, sans-serif'; ctx.fillText('WELCOME', m.x, m.floor + 40); ctx.font = '700 11px Outfit, sans-serif'; ctx.fillText('GO AWAY', m.x, m.floor + 57); ctx.textAlign = 'start';
   }
 }
-export const LAMP_ROAD_PIECE: PieceKind = { id: 'lampRoad', start: (stage) => (stage.lampRoad ? new LampRoadPiece(stage.lampRoad) : null) };
+export const LAMP_ROAD_PIECE: PieceKind = { id: 'lampRoad', start: (stage) => (stage.lampRoad ? wearEmber(!stage.gray) : 0, stage.lampRoad ? new LampRoadPiece(stage.lampRoad) : null) };

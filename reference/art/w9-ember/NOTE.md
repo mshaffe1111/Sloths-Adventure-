@@ -1,0 +1,15 @@
+# 9-4 "The Drake's Doorstep" in paint (ART-W6, 12-25)
+
+Made here with `ember.py`, no Hugging Face, $0. One sheet, `src/assets/w9/w9-ember.webp` (1200 x 538, 75 KB); `src/game/emberPaint.ts` draws it.
+`FONT=<Outfit-Bold.ttf> python3 ember.py <repo> <out>` writes the sheet and `box.json` (the table AT in emberPaint.ts).
+
+- **What is painted:** the coal and its flame (small for the road's coals, bigger for the slow one), the lamps of World 9's black stone, their rope wicks, the block at the door with its mat, the look from above, all light.
+- **The places stay.** Lamps, wicks, stones, times are the gray level's own; nothing of the rules is touched.
+- **Night and light:** a soft night lies over the wood; each lamp lights its stretch of road in soft pools without an edge; the dark at the end of the light is soft for 112 px and black where it was. When the last lamp burns, its light runs to the door and most of the night goes.
+- **The turn:** the rope that ends high up hangs in the open beside its lamp, pale on the red sky, with a thick knot, so it is seen at once that a low coal goes under it.
+- **The mat** hangs down over the block's edge, so it can be read from the side: WELCOME / GO AWAY.
+- **Page:** `python3 tools/testlink/build.py --toy w94p`; the stage is 9-55 (the gray one stays 9-54).
+
+Stills: `9-4-sideways.webp`, `9-4-upright.webp`; the sheet: `sheet.webp`.
+
+`ember.py` draws with `../w9-pepper/wood.py` and `../w8-moth/nightwood.py` (both by ART-W6, on their levels' branches).

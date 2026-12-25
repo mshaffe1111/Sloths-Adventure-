@@ -3,6 +3,7 @@
  * the coal he hits, and holds the picture still on the place while they play. It never hurts him: walked into, it is hot, and he hops back, unless there is something behind him. `log`: what
  * happened and when, for the tests. It names no stage.
  */
+import { inEmber, paintLamp } from '../emberPaint.ts';
 import { sound } from '../audio.ts';
 import { drawEmber, drawEmberShadow, drawGlow, EMBER, Sparks } from '../emberArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
@@ -129,6 +130,7 @@ export class TapCoalPiece implements StagePiece {
   private lamp(ctx: CanvasRenderingContext2D, r: TapCoalRow, c: Coal, t: number) {
     const L = r.lamp!, y = r.floor - L.up, on = c.phase === 'lit';
     if (on) drawGlow(ctx, L.x, y, 170, 0.85 + 0.15 * Math.sin(t * 5));
+    if (inEmber()) { paintLamp(ctx, L.x, y + 2, r.floor, 62, on ? 1 : 0, t); if (on) drawEmber(ctx, L.x, y - 4, TAP.r * 0.8, 0, 0, t, 1); return; }
     ctx.fillStyle = '#8b8a94'; ctx.fillRect(L.x - 5, y + 14, 10, L.up - 14); ctx.fillRect(L.x - 20, r.floor - 8, 40, 8);
     if (on) drawEmber(ctx, L.x, y, TAP.r, 0, 0, t, 1);
     ctx.fillStyle = '#8b8a94'; ctx.beginPath(); ctx.moveTo(L.x - 30, y + 2); ctx.lineTo(L.x + 30, y + 2); ctx.lineTo(L.x + 16, y + 24); ctx.lineTo(L.x - 16, y + 24); ctx.closePath(); ctx.fill();

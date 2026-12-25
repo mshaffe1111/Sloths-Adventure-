@@ -4,7 +4,7 @@ import { LEVEL_94, level94Layout, WORDS_94 } from '../game/direct/level94.ts';
 import type { LampRoadPiece } from '../game/pieces/lampRoadPiece.ts';
 import { ToyPage, type Toy } from './ToyPage.tsx';
 
-const TOY: Toy = {
+export const TOY: Toy = {
   id: LEVEL_94,
   ways: [['whole', 'The doorstep'], ['six', 'The slow coal'], ['on', 'The slow coal, no end']],
   lay: (way, set) => (way === 'whole' ? level94Layout(set) : coalLayout(way === 'on')),
