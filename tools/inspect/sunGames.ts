@@ -47,6 +47,20 @@ export function sunFind(waits: boolean, second = 13, lean = 0, holds = false) {
   const up = r.p.grounded && Math.abs(r.p.y - X.y) < 6; if (up) for (let t = 0; t < 20; t++) r.frame({}); const has = n('finds') > 0, next = P.sun.row.trees[X.tree + 1];
   for (let t = 0; t < 240 && P.sun.tree === X.tree && !n('falls'); t++) r.frame({ right: r.p.x < next.x - 6, left: r.p.x > next.x + 20 }); return { has, up, waited: waited / 30, on: P.sun.tree > X.tree, falls: n('falls') };
 }
+/** the throw's lesson by somebody who does not know the throw: up on the leaf, `rests` steps on it, and a leap at the high bough, again and again; `react`: so long between two things he does */
+export function sunThrow(rests: number, react = 9) {
+  const r = chairToy(SUN_TOY, (s) => sunLayout('level', s), 'normal'), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'sun') as unknown as SunPiece, k = P.sun.row.trees.findIndex((t) => t.throws), T = P.sun.row.trees[k], next = P.sun.row.trees[k + 1], L = P.sun.row.leaves.find((l) => l.of === k)!;
+  P.sun.reach(k); r.p.x = T.x; r.p.y = T.y; r.p.vx = r.p.vy = 0; let t = 0, air = 0, stood = 0, second = 0;
+  for (; t < 90 * 30 && P.sun.tree === k; t++) {
+    if (!r.p.grounded) { air++; const to = second ? next.x : L.x; r.frame({ jump: air < 12 || (air > 13 && air < 26), press: !!second && air === 14, right: r.p.x < to - 6, left: r.p.x > to + 6 }); continue; }
+    air = 0; const on = Math.abs(r.p.y - L.y) < 6 && Math.abs(r.p.x - L.x) < 90; stood++;
+    if (on) { if (stood < react + rests) { r.frame({}); continue; } second = 1; stood = 0; r.frame({ press: true, jump: true, right: true }); continue; }
+    // (to the leaf's near side, and up on it if it is there)
+    second = 0; const at = L.x - 95; if (Math.abs(r.p.x - at) > 10 && r.p.y > T.y + 20) { r.frame({ right: r.p.x < at, left: r.p.x > at }); continue; } if (r.p.y < T.y + 6 && r.p.x < T.x + 60) { r.frame({ right: true }); continue; }
+    if (stood < react || !P.sun.holds(P.sun.row.leaves.indexOf(L))) { r.frame({}); continue; } stood = 0; r.frame({ press: true, jump: true, right: true });
+  }
+  const n = (w: string) => P.log.filter((q) => q.what === w).length; return { t: t / 30, up: P.sun.tree > k, short: n('short'), falls: n('falls'), leaps: n('leaps') };
+}
 /** the way out alone, from the ground beyond the last leaf on. `hasty`: so often he does not wait for the lights; `wakes`: false: none wakes, only the two from the last tree come with him */
 export function sunOut(hasty = 0, seed = 1, react = 9, wakes = true, clumsy = false) {
   const r = chairToy(SUN_TOY, (s) => sunLayout('level', s), 'normal'), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'sun') as unknown as SunPiece, L = P.sun.row.last!, h = new SunHand(P, react, 'read', seed, clumsy); h.hasty = hasty;

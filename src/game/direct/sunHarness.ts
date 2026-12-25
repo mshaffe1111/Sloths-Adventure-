@@ -16,7 +16,7 @@ export type SunToy = 'first' | 'all' | 'level';
 const FLOOR = 4700;
 type Steps = ReadonlyArray<readonly [number, number, /** its width, if not the usual (px) */ number?, /** it holds so much longer (s) */ number?]>;
 /** one tree's question: its leaves from its bough on [how far along, how much higher], the low way and the high one; how long the low way's first leaf has its light when the shadow sets off (s) */
-interface Fork { /** the shadow is first seen here (SunTree.wakes) */ wakes?: true; /** the next tree is the far end of the same bough */ whole?: true; /** THE HOLLOW: a great trunk he goes into, up inside it and out at the top; the shadow waits at the door (SunTree.rest) */ hollow?: true; /** a ledge so far along and so far up, that only the fling off a folding leaf gets to: the find */ find?: readonly [number, number]; on: Steps; up: Steps; /** and where the two ways are one again */ both?: Steps; /** no petals; 'first': one, on the low way's first leaf */ bare?: true | 'first'; /** this one of its low leaves has none (no screen shows more than six petals, and held sideways he sees 1350 px) */ skip?: number; /** a petal hangs free beside the vine [so far along, so far up] */ air?: readonly [number, number]; /** ground under all of it, so far down (px): the lesson, where a fall costs nothing */ ground?: number; /** on Easy these leaves stand in its wide leap */ easy?: Steps; /** on Easy its light lasts so much longer (s) */ breath?: number; next: readonly [number, number]; light: number; v?: number; lean?: number; trunk?: { ahead: number; wide: number; stays?: true }; /** a vine: how far along, from so much over the bough to so much */ vine?: readonly [number, number, number]; /** its bough is so much longer on the near side: a run, and a breath (px) */ run?: number; /** (SunTree.comes) */ comes?: true; /** (what it is for) */ is: string }
+interface Fork { /** the shadow is first seen here (SunTree.wakes) */ wakes?: true; /** the next tree is the far end of the same bough */ whole?: true; /** THE HOLLOW: a great trunk he goes into, up inside it and out at the top; the shadow waits at the door (SunTree.rest) */ hollow?: true; /** a ledge so far along and so far up, that only the fling off a folding leaf gets to: the find */ find?: readonly [number, number]; on: Steps; up: Steps; /** and where the two ways are one again */ both?: Steps; /** no petals; 'first': one, on the low way's first leaf */ bare?: true | 'first'; /** this one of its low leaves has none (no screen shows more than six petals, and held sideways he sees 1350 px) */ skip?: number; /** a petal hangs free beside the vine [so far along, so far up] */ air?: readonly [number, number]; /** ground under all of it, so far down (px): the lesson, where a fall costs nothing */ ground?: number; /** (SunTree.throws) and a trunk stands where its ground ends, under the next bough */ throws?: true; /** on Easy these leaves stand in its wide leap */ easy?: Steps; /** on Easy its light lasts so much longer (s) */ breath?: number; next: readonly [number, number]; light: number; v?: number; lean?: number; trunk?: { ahead: number; wide: number; stays?: true }; /** a vine: how far along, from so much over the bough to so much */ vine?: readonly [number, number, number]; /** its bough is so much longer on the near side: a run, and a breath (px) */ run?: number; /** (SunTree.comes) */ comes?: true; /** (what it is for) */ is: string }
 /** Easy: the shadow comes at this share of its pace */
 const EASY_V = 0.8;
 function grove(forks: readonly Fork[], end?: { kept: Steps; /** the last bough goes so far, and the sun lies so far along it (px) */ bough: number; sun: number; /** and beyond the last leaf there is ground */ land: number; /** the way out (OUT) */ out?: true }, s: Setting = 'normal', F: number = FLOOR): { layout: DirectLayout; row: SunRow } {
@@ -25,12 +25,13 @@ function grove(forks: readonly Fork[], end?: { kept: Steps; /** the last bough g
   for (const f of forks) {
     x += f.run ?? 0;
     const v = f.v ?? SUN.v, lean = f.lean ?? SUN.lean, first = f.on[0] ?? f.up[0] ?? [0, 0];
-    trees.push({ x, y, edge: x + first[0] - v * (f.light + (s === 'easy' ? f.breath ?? 0 : 0)) + lean * first[1], ...(f.v || s === 'easy' ? { v: s === 'easy' ? v * EASY_V : v } : {}), ...(f.comes ? { comes: true as const } : {}), ...(f.wakes ? { wakes: true as const } : {}), ...(f.hollow ? { rest: true as const } : {}), ...(f.ground ? { ground: y + f.ground } : {}), ...(f.lean ? { lean, close: true as const } : {}), ...(f.trunk ? { trunk: f.trunk } : {}), ...(f.vine ? { vine: { x: x + f.vine[0], top: y - f.vine[1], bottom: y - f.vine[2] } } : {}) });
+    trees.push({ x, y, edge: x + first[0] - v * (f.light + (s === 'easy' ? f.breath ?? 0 : 0)) + lean * first[1], ...(f.v || s === 'easy' ? { v: s === 'easy' ? v * EASY_V : v } : {}), ...(f.comes ? { comes: true as const } : {}), ...(f.wakes ? { wakes: true as const } : {}), ...(f.hollow ? { rest: true as const } : {}), ...(f.throws ? { throws: true as const } : {}), ...(f.ground ? { ground: y + f.ground } : {}), ...(f.lean ? { lean, close: true as const } : {}), ...(f.trunk ? { trunk: f.trunk } : {}), ...(f.vine ? { vine: { x: x + f.vine[0], top: y - f.vine[1], bottom: y - f.vine[2] } } : {}) });
     if (f.air) air.push({ x: x + f.air[0], y: y - f.air[1] });
     f.on.forEach(([dx, up], i) => leaves.push({ x: x + dx, y: y - up, way: 'on', of: trees.length - 1, ...((f.bare && !(f.bare === 'first' && !i)) || f.skip === i ? {} : { petal: true as const }) }));
     f.up.forEach(([dx, up, w, holds]) => leaves.push({ x: x + dx, y: y - up, ...(w ? { w } : {}), ...(holds ? { holds } : {}), way: 'up', of: trees.length - 1 }));
     if (s === 'easy') f.easy?.forEach(([dx, up]) => leaves.push({ x: x + dx, y: y - up, way: 'up', of: trees.length - 1 }));
-    if (f.ground) floors.push({ x0: x + 75, x1: x + f.next[0] + SUN.past, y: y + f.ground, style: 'moss_stone' });
+    if (f.ground) floors.push({ x0: x + 75, x1: x + f.next[0] + (f.throws ? 34 : SUN.past), y: y + f.ground, style: 'moss_stone' });
+    if (f.ground && f.throws) floors.push({ x0: x + f.next[0], x1: x + f.next[0] + 34, y: y - f.next[1] + 26, thin: f.next[1] + f.ground - 26 });
     f.both?.forEach(([dx, up]) => leaves.push({ x: x + dx, y: y - up, of: trees.length - 1 }));
     if (f.vine) climbs.push({ x: x + f.vine[0], top: y - f.vine[1], bottom: y - f.vine[2] });
     if (f.find) { find = { x: x + f.find[0], y: y - f.find[1], tree: trees.length - 1 }; floors.push({ x0: find.x - 62, x1: find.x + 62, y: find.y, thin: 26 }); }
@@ -44,12 +45,12 @@ function grove(forks: readonly Fork[], end?: { kept: Steps; /** the last bough g
   end?.kept.forEach(([dx, up]) => leaves.push({ x: x + dx, y: y - up, kept: true }));
   const X = x + (end?.land ?? 0), out = end?.out ? { boughs: OUT.boughs.map(([a, b, up]) => ({ x0: X + a, x1: X + b, y: y - up })), low: OUT.low.map(([a, b, up]) => ({ x0: X + a, x1: X + b, y: y - up })), door: { x: X + OUT.door[0], y: y - OUT.door[1] } } : undefined;
   if (out) OUT.leaves.forEach(([dx, up]) => leaves.push({ x: X + dx, y: y - up, lamp: true }));
-  const last = trees.length - 1, width = out ? out.door.x + 120 : X + 700;
+  const last = trees.length - 1, width = out ? out.door.x + OUT.past : X + 700;
   trees.forEach((t, i) => { if (!forks[i]?.whole) floors.push(i && i < last ? { x0: forks[i - 1].whole ? trees[i - 1].x - 75 : t.x - 75 - (forks[i].run ?? 0), x1: t.x + 75, y: t.y, thin: 26 } : i ? { x0: t.x - 75, x1: end ? t.x + end.bough : width, y: t.y, thin: 26 } : { x0: 0, x1: t.x + 75, y: t.y, style: 'moss_stone' }); });
   if (out) { floors.push(...[...out.low, ...out.boughs].map((b): Floor => ({ ...b, thin: 26 })), /* (and a trunk at the end of each low one) */ ...out.low.map((b, i): Floor => ({ x0: b.x1 - 34, x1: b.x1, y: out.boughs[i + 1].y + 26, thin: b.y - out.boughs[i + 1].y - 26 }))); }
   else if (end) floors.push({ x0: X, x1: width, y, thin: 26 });
   const row: SunRow = { floor: F, trees, leaves, ...(nook ? { nook } : {}), ...(find ? { find } : {}), ...(air.length ? { air } : {}), ...(end ? { last: { x: x + end.sun, land: X, ...(out ? { out, lights: OUT.lights.map(([dx, up]) => ({ x: X + dx, y: y - up })) } : {}) } } : {}) };
-  return { row, layout: { width, height: F + 900, spawn: { x: 300, floor: F }, exit: { x: width - 120, floor: out?.door.y ?? y }, gray: true, beats: [{ name: 'up or on', x0: 0, x1: width, floors, sun: row, ...(climbs.length ? { climbs } : {}) }] } };
+  return { row, layout: { width, height: F + 900, spawn: { x: 300, floor: F }, exit: { x: out?.door.x ?? width - 120, floor: out?.door.y ?? y }, gray: true, beats: [{ name: 'up or on', x0: 0, x1: width, floors, sun: row, ...(climbs.length ? { climbs } : {}) }] } };
 }
 // (a tree is never farther than 700 from the next: upright he sees both ways and where they end from the bough. The high way is the hard one: wide leaps with air under them, and it ends)
 const BOTH: Fork = { is: 'there is time for both', light: 1.4, on: [[185, 0], [345, 10], [485, 0]], up: [[110, 150], [330, 290]], next: [645, 0] };
@@ -75,8 +76,9 @@ export const FORKS: readonly Fork[] = [
 /** THE WAY OUT, from the ground beyond the last leaf on [from, to, how much higher] (px): he brings the light. Its first shut leaf hangs over solid ground and is the only way up; then two flights of shut leaves, each over
  *  a long low bough: a fall costs the walk back. From the first low bough only that leaf gets him up, from the second one hop back to the bough before it */
 const OUT = {
-  low: [[0, 1354, 0], [1354, 2524, 160]], boughs: [[540, 740, 235], [1320, 1560, 290], [2490, 3080, 432]],
-  leaves: [[430, 120], [860, 245], [1035, 262], [1210, 278], [1680, 325], [1850, 362], [2020, 388], [2190, 405], [2365, 418]], lights: [[260, 90], [650, 330], [1400, 390], [1510, 420], [2660, 530]], door: [2960, 432],
+  low: [[0, 1354, 0], [1354, 2344, 160]], boughs: [[540, 740, 235], [1320, 1560, 290], [2310, 3180, 420]],
+  leaves: [[430, 120], [860, 245], [1035, 262], [1210, 278], [1680, 325], [1850, 362], [2020, 388], [2190, 405]], lights: [[260, 90], [650, 330], [1400, 390], [1510, 420], [2480, 520]], door: [2780, 420],
+  /** the ground goes on so far beyond the door: he and what is said there stand on the screen */ past: 400,
 } as const;
 /** the hollow trunk (px from its door): how wide it is inside, where the patch lies, how long the room at the top is */
 const HOLLOW = { wide: 470, patch: 410, room: 250 } as const;
@@ -90,15 +92,17 @@ const WAY_IN: readonly Fork[] = [
   { is: 'low or high, and gold both ways', light: FAR, skip: 1, on: [[185, -20], [345, -30], [505, -10]], up: [[110, 150], [290, 290], [470, 290]], next: [690, 40] },
   { is: 'a vine up to the roof of the wood', light: FAR, vine: [205, 520, -30], on: [[345, 215], [495, 255]], up: [], next: [660, 300] },
 ];
+/** the leaf as a springboard, where it costs nothing: over ground, the only way on, and it trembles long. He leaps too early, falls a step, and while he tries again it folds under him, and up he goes */
+const THROW: Fork = { is: 'the throw: one leaf, and the next bough too high for his own leap', light: 1, comes: true, ground: 75, throws: true, on: [], up: [[205, 0, 150, 1]], next: [430, 228] };
 /** the climb is this one of them */
 const CLIMB = FORKS.findIndex((f) => f.is === 'the climb');
-const LEVEL: readonly Fork[] = [...WAY_IN, { is: 'a long bough: he looks back, and there it is, and what he ran over folds behind him', light: 0.75, wakes: true, whole: true, on: [], up: [], next: [700, 0] }, { ...LESSON, comes: true }, ...FORKS.slice(1, CLIMB).map((f) => (f.up.length === 2 && f.is.startsWith('low is quick') ? { ...f, find: [565, 455] as const } : f)), REST, { ...FORKS[CLIMB], run: HOLLOW.room, comes: true }, ...FORKS.slice(CLIMB + 1)];
+const LEVEL: readonly Fork[] = [...WAY_IN, { is: 'a long bough: he looks back, and there it is, and what he ran over folds behind him', light: 0.75, wakes: true, whole: true, on: [], up: [], next: [700, 0] }, { ...LESSON, comes: true }, ...FORKS.slice(1, CLIMB).flatMap((f) => (f === BOTH ? [f, THROW] : [f])).map((f) => (f.up.length === 2 && f.is.startsWith('low is quick') ? { ...f, find: [565, 455] as const } : f)), REST, { ...FORKS[CLIMB], run: HOLLOW.room, comes: true }, ...FORKS.slice(CLIMB + 1)];
 /** the forks of the level that are the way in */
 export const WAY_IN_TREES = WAY_IN.length;
 export const sunFirst = () => grove([BOTH, { ...SHUTS, light: -0.4 }]);
 export const sunAll = (s: Setting = 'normal') => grove(FORKS, END, s);
 const END = { bough: 440, sun: 350, kept: [[565, 10], [730, 45], [895, 20], [1060, 60], [1225, 25]] as Steps, land: 1340 };
-export const sunLevel = (s: Setting = 'normal') => grove(LEVEL, { ...END, out: true }, s, FLOOR + 900);
+export const sunLevel = (s: Setting = 'normal') => grove(LEVEL, { ...END, out: true }, s, FLOOR + 1150);
 export const sunLayout = (what: SunToy = 'all', s: Setting = 'normal'): DirectLayout => (what === 'first' ? sunFirst() : what === 'level' ? sunLevel(s) : sunAll(s)).layout;
 export const sunToyLayout = (s: Setting): DirectLayout => sunLayout('all', s);
 /** he runs a long way after the sun: the great rock goes by, then the far one, then the sun stands before him, then the towers; and the rock is long gone */

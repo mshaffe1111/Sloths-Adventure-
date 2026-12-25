@@ -29,11 +29,13 @@ export const NIGHT = { set: 'w8first', over: 1.75, ahead: 3 } as const;
 const NOOK = { after: 0.9, view: 1.8, stay: 2.4, shy: 170 } as const;
 /** the look back: so much of the way behind him and before him (px), and no shorter than this for one who runs on, who is held just so long that he does look (s) */
 const BACK = { west: 560, wide: 860, east: 70, least: 1.9, stops: 0.9 } as const;
+/** Dot's one word at the throw's lesson, after he fell short so often */
+export const THROW_LINE = { after: 3, text: 'Stay on the leaf. When it shakes, jump!' } as const;
 /** Dot's one word on the way out, after so many falls there */
 export const LAMP_LINE = { after: 2, text: 'Wait for the lights. They open the leaves.' } as const;
 /** the mist behind the road: from so far over it to so far under it (px) */
 const MIST = { of: '255, 206, 138', a: 0.42, over: 330, under: 200 } as const;
-export type SunWhat = 'petal' | 'tree' | 'leaps' | 'falls' | 'on' | 'up' | 'out' | 'star' | 'holds' | 'away' | 'rests' | 'finds' | 'light' | 'drops' | 'opens';
+export type SunWhat = 'petal' | 'tree' | 'leaps' | 'falls' | 'on' | 'up' | 'out' | 'star' | 'holds' | 'away' | 'rests' | 'finds' | 'light' | 'drops' | 'opens' | 'short';
 export class SunPiece implements StagePiece {
   readonly kind = 'sun';
   readonly layers: readonly PieceLayer[] = ['far', 'world', 'front'];
@@ -51,7 +53,7 @@ export class SunPiece implements StagePiece {
   /** the find is his; and when each small light of the way out woke (host.t; -1: it sleeps) */
   private found = false; /** the guest gives way to who runs through its light (0: hangs in it, 1: up out of his reach) */ private shy = 0; private woke: number[] = [];
   /** on the way out: how often he fell to a low bough, and whether he was above it; how far the door is open (0 to 1) */
-  private drops = 0; private above = false; private door = 0;
+  private drops = 0; /** at the throw's lesson: he has been on its leaf; */ private tried = false; /** he ran by the feather (host.t), and which way */ private whirl = 0; private wind = 1; private above = false; private door = 0;
   /** he has stood still in the quiet place's patch so long (s) */
   private sat = 0;
   /** the height he last stood at */
@@ -80,7 +82,7 @@ export class SunPiece implements StagePiece {
       sound.playBounce(); this.say('leaps', host, this.stood);
     }
     const over = p.grounded || p.vy < -620 ? -1 : S.leaves.findIndex((l) => l.is === 'folds' && Math.abs(p.x - l.row.x) < (l.row.w ?? SUN.wide) / 2 + 6 && p.y <= l.row.y + 4 && p.y > l.row.y - 210);
-    const own = trees[S.tree], /* (the last way's ground ends under this bough) */ foot = Math.max(own.y, trees[S.tree - 1]?.ground ?? 0), home = on < 0 && p.x > own.x - (own.w ?? 150) / 2 - 60 && p.x < own.x + (foot > own.y ? SUN.past + 20 : (own.w ?? 150) / 2 + 60) && p.y < foot + 8 && p.y > own.y - 260;
+    const own = trees[S.tree], /* (the last way's ground ends under this bough) */ foot = Math.max(own.y, trees[S.tree - 1]?.ground ?? 0), home = on < 0 && own.throws && p.x > own.x - 135 && p.x < trees[S.tree + 1].x + 40 && p.y < own.ground! + 8 && p.y > own.y - 260 ? true : on < 0 && p.x > own.x - (own.w ?? 150) / 2 - 60 && p.x < own.x + (foot > own.y ? SUN.past + 20 : (own.w ?? 150) / 2 + 60) && p.y < foot + 8 && p.y > own.y - 260;
     S.on = on;
     // (a thumb still down from before he fell moves neither him nor the shadow)
     S.step(dt, !this.fresh.holds() && (!!host.steer || p.vy < -100), over, home || (on < 0 && own.vine && Math.abs(p.x - own.vine.x) < 70 && p.y > own.vine.top - 120 && p.y < own.vine.bottom ? 'vine' : false));
@@ -95,6 +97,7 @@ export class SunPiece implements StagePiece {
       if (said === 'holds') sound.playLeafPickup();
     }
     this.wayOut(dt, host, on);
+    if (own.throws && S.tree < last && p.grounded) { if (on >= 0) this.tried = true; else if (this.tried && Math.abs(p.y - own.ground!) < 8) { this.tried = false; this.say('short', host); if (++S.short === THROW_LINE.after) host.help?.(THROW_LINE.text, { key: 'sun.throw', at: { x: own.x + 200, y: own.y - 90 } }); } }
     trees.forEach((t, i) => { if (i > S.tree && p.grounded && ((Math.abs(p.x - t.x) < (t.w ?? 150) / 2 + 20 && Math.abs(p.y - t.y) < 8) || /* (down from the high way he may come to its first leaf before its bough) */ (on >= 0 && (S.leaves[on].row.of ?? -1) >= i))) { const was = S.trunk; S.reach(i); if (was && !S.trunk) this.fades = { ahead: was.ahead, wide: was.wide, t: 0 }; this.say('tree', host, i); } });
     if (on >= 0 && on !== this.stood) { const w = S.leaves[on].row.way, last = [...this.log].reverse().find((q) => q.what === 'on' || q.what === 'up' || q.what === 'tree' || q.what === 'falls'); if (w && last?.what !== w) this.say(w, host, on); }
     S.leaves.forEach((l, i) => { if (!l.row.petal || this.has.has(i) || l.is === 'shut') return; if (Math.hypot(p.x - l.row.x, p.y - p.height / 2 - (l.row.y - 46)) < SUN.near) { this.has.add(i); this.say('petal', host, i); host.petal?.(l.row.x, l.row.y - 46); } });
@@ -130,6 +133,7 @@ export class SunPiece implements StagePiece {
     const end = O.boughs[O.boughs.length - 1], /* (from the moment he is over it: the door is open before he gets there) */ there = p.x > end.x0 && p.y < end.y + 8;
     S.carried.step(dt, { x: p.x, y: p.grounded ? p.y : this.floor }, S.row.leaves.filter((l) => l.lamp), there || this.door > 0 ? O.door : null);
     if (Math.hypot(S.carried.x - O.door.x, S.carried.y - O.door.y) < 90 || this.door > 0) { if (!this.door) { this.say('opens', host); sound.playLeafPickup(); } this.door = Math.min(1, this.door + dt / 0.35); }
+    if (!this.whirl && E.hop > 1.9 && p.grounded && Math.abs(p.vx) > 90 && Math.abs(p.x - R.land - 330) < 40) { this.whirl = host.t; this.wind = Math.sign(p.vx); }
     if (!p.grounded) return;
     if (on >= 0 && S.leaves[on].row.lamp) this.above = true; else if (O.low.some((b) => p.x > b.x0 && p.x < b.x1 && Math.abs(p.y - b.y) < 8)) { if (this.above) { this.above = false; this.say('drops', host); S.carried.fell++; if (++this.drops === LAMP_LINE.after) host.help?.(LAMP_LINE.text, { key: 'sun.lamp', at: { x: S.carried.x, y: S.carried.y - 60 } }); } }
   }
@@ -198,7 +202,7 @@ export class SunPiece implements StagePiece {
     if (T) { const q = Math.max(0, T.ahead), w = Math.max(0, T.ahead + T.wide - q); ctx.fillStyle = `rgba(40, 32, 78, ${(0.58 * (S.trunk ? 1 : 1 - this.fades!.t / 0.6)).toFixed(3)})`; ctx.beginPath(); ctx.moveTo(a + q, y0); ctx.lineTo(a + q + w, y0); ctx.lineTo(b + q + w, y1); ctx.lineTo(b + q, y1); ctx.closePath(); ctx.fill(); }
     ctx.strokeStyle = 'rgba(255, 226, 140, 0.95)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(a, y0); ctx.lineTo(b, y1); ctx.stroke();
     ctx.restore();
-    if (E && sun && dusk) this.drawEnd(ctx, v, E, sun.x, dusk);
+    if (E && sun && dusk) this.drawEnd(ctx, v, E, sun.x, dusk, this.whirl ? host.t - this.whirl : 0);
     if (sun?.out) this.drawWayOut(ctx, host, sun, sun.out);
     if (this.paint) { const p = host.player; drawRimLight(ctx, 'rgb(255, 206, 140)', this.dim * 0.9, 1.4, p.x - 70, p.y - 124, 140, 134, (c) => drawHeroSloth(c, { ...p, noShadow: true }, host.t)); }
   }
@@ -291,7 +295,7 @@ export class SunPiece implements StagePiece {
     ctx.restore();
   }
   /** all is dusk but one patch, no wider than he is; it goes out; the first star; and somebody small on the next leaf */
-  private drawEnd(ctx: CanvasRenderingContext2D, v: PieceHost['view'], E: LastSun, x: number, dusk: number): void {
+  private drawEnd(ctx: CanvasRenderingContext2D, v: PieceHost['view'], E: LastSun, x: number, dusk: number, /** the feather flies up in his wind since so long (s) */ blown = 0): void {
     const S = this.sun, y = S.row.trees[S.row.trees.length - 1].y, k = E.out < 0 ? 1 : Math.max(0, 1 - E.out / SUN.end.out), rx = SUN.end.half * k, ry = 120 * k, cy = y - 66;
     ctx.save();
     ctx.fillStyle = `rgba(40, 32, 78, ${(0.6 * dusk * (1 - 0.5 * this.night)).toFixed(3)})`; ctx.beginPath(); ctx.rect(v.x - 20, v.y - 20, v.w + 40, v.h + 40); if (k > 0) ctx.ellipse(x, cy, rx, ry, 0.12, 0, Math.PI * 2, true); ctx.fill('evenodd');
@@ -312,7 +316,7 @@ export class SunPiece implements StagePiece {
       }
       ctx.restore();
     }
-    if (away > 0) { const fy = Math.min(y - 6, y - 210 + away * 120), q = (fy - y + 210) / 80; ctx.save(); ctx.translate((S.row.last!.land ?? to.x + 120) + 330 + Math.sin(q * 2.6) * 34, fy); ctx.rotate(fy < y - 6 ? Math.cos(q * 2.6) * 0.6 : 0.1); if (!(this.paint && drawSmallBird(ctx, 3))) { ctx.fillStyle = '#f4ecd8'; ctx.strokeStyle = '#26262b'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(0, 0, 17, 5, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-24, 0); ctx.lineTo(14, 0); ctx.stroke(); } ctx.restore(); }
+    if (away > 0) { const fy = Math.min(y - 6, y - 210 + away * 120), q = (fy - y + 210) / 80, z = Math.min(1, blown / 2.2); ctx.save(); ctx.translate((S.row.last!.land ?? to.x + 120) + 330 + Math.sin(q * 2.6) * 34 + this.wind * 70 * z * (2 - z), fy - Math.sin(Math.PI * Math.sqrt(z)) * 96); ctx.rotate(z > 0 && z < 1 ? Math.sin(z * 9) * 0.8 : fy < y - 6 ? Math.cos(q * 2.6) * 0.6 : 0.1); if (!(this.paint && drawSmallBird(ctx, 3))) { ctx.fillStyle = '#f4ecd8'; ctx.strokeStyle = '#26262b'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(0, 0, 17, 5, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-24, 0); ctx.lineTo(14, 0); ctx.stroke(); } ctx.restore(); }
     ctx.restore();
   }
 }
