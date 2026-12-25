@@ -240,6 +240,8 @@ export class SunPiece implements StagePiece {
   get ownAir(): boolean { return !!this.paint; }
   /** only what is on the sun's side of the shadow is drawn from here on */
   private sunny(ctx: CanvasRenderingContext2D, v: PieceHost['view']): void { const y0 = v.y - 20, y1 = v.y + v.h + 20, a = this.sun.edge(y0), b = this.sun.edge(y1), x = Math.max(a, b, v.x + v.w) + 20; ctx.beginPath(); ctx.moveTo(a, y0); ctx.lineTo(x, y0); ctx.lineTo(x, y1); ctx.lineTo(b, y1); ctx.closePath(); ctx.clip(); }
+  /** only the hill's side: what is in the sun is drawn once, there (a frame is a third cheaper for it) */
+  private shady(ctx: CanvasRenderingContext2D, v: PieceHost['view']): void { const y0 = v.y - 20, y1 = v.y + v.h + 20, a = this.sun.edge(y0) + 1, b = this.sun.edge(y1) + 1, x = Math.min(a, b, v.x) - 20; ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(a, y0); ctx.lineTo(b, y1); ctx.lineTo(x, y1); ctx.closePath(); ctx.clip(); }
   /** how high the road runs at a world x: from tree to tree, and where it goes straight up, its foot */
   private road(x: number): number { const T = this.sun.row.trees; let i = 0; while (i < T.length - 1 && T[i + 1].x < x && T[i].y - T[i + 1].y < 500) i++; const a = T[i], b = T[i + 1]; return !b || x <= a.x || a.y - b.y > 500 ? a.y : a.y + ((b.y - a.y) * (x - a.x)) / (b.x - a.x); }
   /** the foot of the last climb: how high */
@@ -264,8 +266,10 @@ export class SunPiece implements StagePiece {
     if (day < 1) { const y = this.road(v.x + v.w / 2) + 10, g = ctx.createLinearGradient(0, y, 0, y + 170); g.addColorStop(0, 'rgba(24, 20, 48, 0)'); g.addColorStop(1, `rgba(24, 20, 48, ${(0.9 * (1 - day)).toFixed(3)})`); ctx.fillStyle = g; ctx.fillRect(v.x - 10, y, v.w + 20, Math.max(0, foot - y)); }
     for (const sun of [false, true]) {
       const light = sun ? SUNNY : SHADE; if (sun && !day) break;
+      // (all of the view is in the sun: nothing of the shade shows)
+      if (!sun && day === 1 && this.sun.edge(v.y + v.h) < v.x && this.sun.edge(v.y) < v.x) continue;
       if (sun && this.sun.edge(v.y + v.h) > v.x + v.w && this.sun.edge(v.y) > v.x + v.w) break;
-      ctx.save(); if (sun) { ctx.globalAlpha = day; this.sunny(ctx, v); }
+      ctx.save(); if (sun) { ctx.globalAlpha = day; this.sunny(ctx, v); } else if (day === 1) this.shady(ctx, v);
       if (roof) drawHollow(ctx, roof, foot, sun);
       for (const w of this.woods) if (w.x1 + 40 > v.x && w.x0 - 40 < v.x + v.w && w.y < foot && w.y1 > v.y) { if (w.is === 'trunk') drawTrunk(ctx, (w.x0 + w.x1) / 2, w.y, Math.min(foot, w.y1 + 28), light); else if (hollowReady()) drawLedge(ctx, w.x0, w.x1, w.y, sun); }
       for (const c of see) { for (const x of c.trunks) if (c.y + 40 < foot) { if (c.y > v.y - 160) drawBranches(ctx, x, c.y, light); drawTrunk(ctx, x, c.y + 40 > v.y ? c.y + 40 : v.y - ((v.y - c.y - 40) % 100), foot, light); } if (c.y > v.y - 130) drawCrown(ctx, c.x0, c.x1, c.y, light, c.one); }
