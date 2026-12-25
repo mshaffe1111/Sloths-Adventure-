@@ -55,3 +55,7 @@ Then ENG-W6MUD 4fc192c2151d6095f1383ec6663442b837a1d53f (4-8's five monkeys: the
 - DIRECT-63: f5088d192 (join 17): suite 3,243 passed, 0 failed, NOT finished; draw gate not run: held. b680349c5a3a8e80e13b20c27e85fb3c7ef84585 = floor first + the three clips late, a WORK COMMIT, not to join yet; lead's yes to both pictures (11:28 PM), mega blow's clip first. Owed: whole suite, draw gate, screen gate, frames, ten levels in a row, six store cases.
 - ENG-W6A, 11:41 PM: after-w7 e10c779b2 (17 joins), clean. Suite: 212 files settled at step 16, 101 asked again and green, 1,006 of 1,319 open (mostly short; guess one to two hours with the gates). FIRST TOMORROW, lead's yes given: joins 18 (9eb0caf9a), 19 (8ca3416c5), 20 (421b4a5b5), then 21 (4ace299bd).
 - ENG-STEPFOOT: ba7b38f7f: 1,002 of 1,289 files through, no red that stands; the other 287 (settingDials to zones, and w3Tower) run on the joined tree only.
+
+## 12-25
+- The tree is on GitHub now: t-eng-w6a, pushed after every join. 18 to 24 in by 11:52 AM (22 REL-52 129a294ed, 23 ENG-W6MUD 4fc192c21, 24 ENG-LIGHT 116d7660e): bd442617dff6888cce262f82df34d6c4c59f5a05, tree bf5a2bda69a0cca484a4417206409d803bdd16b2. 25 = ENG-W6MUD e20f025b0 (hands and feet), yes.
+- LAST JOIN 5 PM ET, pull request about 8 PM. Suite in two halves: ENG-W6A and REL-52.
