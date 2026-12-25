@@ -198,3 +198,37 @@ Nobody hears him without the little one. Real touches on the built page, upright
 All 144 ended. A hand that runs after them, the longest without one over: up to 0.2 s late 18 s, over 20 s in 0 of 96 (crown and whole level); 0.3 s late 21 s, 7 of 96.
 Real touches, 0.2 s late: Normal sideways 190 s; Easy 150 s upright, 143 s sideways.
 Drawing: 577 fills and strokes at the worst (limit 1,800), 73 pictures (400). Tests 91, 0 fail; one of them, the bird's look after a bump, now asks for the held second. Seen on the built page both ways up (four-finds.jpg, four-finds-sideways.jpg).
+
+## 12-24, 9:56 PM: the long games, and the three doors (c5696f6f6d98c48a4e506471421a62f465366877)
+
+**Not proved, first**
+- Nobody has played either cold. Whether the late night is felt as a help, only a player can say.
+- No sound heard, no real phone, no clipcheck. The full suite is still running as this is written.
+- The three doors are on the toy's menu ("Three doors: one more to carry"), nowhere in the level.
+
+### Where the 349 s went, and why the count did not see it
+The count's hand read ahead where she would be, and its glass took no time. treeTouch's hand goes by where it SEES her, and a real touch takes 0.1 s more than it knows. That hand in the count (tools/inspect/treeLong.ts): thumbs half a second late, Normal, NOT ONE of 48 games ended in 600 s; the middle tree alone 474 s in the middle. They had them over, came too late, and had them up again (26 over, 33 up). So it was not chance, as I had said.
+A second one, mine: a sleepy bird on her way down to bed hopped to and fro OVER the gap for ever.
+
+### The night does its work (nightTree.ts TREE.work)
+From 60 s in a tree or 150 s in all (Easy 45 and 120), more every 30 s: whom he has bumped goes half as fast, sits down sooner, lies longer, and after fewer times over goes to bed by herself; the others a little behind. Who has not come out yet looks out, her eyes fall shut, and she stays in: every second one at first, never two within 3.2 s. The nest's bird always comes. Nothing says so on the screen.
+
+| whole level, the real hand, 48 games each | Normal: middle, longest (line 210) | Easy (line 180) |
+|---|---|---|
+| hops without a look at the glass's delay | 153, 172 s | 143, 167 s |
+| thumbs 0.2 s late | 142, 177 s | 120, 135 s |
+| 0.3 s late | 178, 191 s | 151, 167 s |
+| 0.5 s late | 192, 203 s | 160, 174 s |
+| 0.5 s late, 48 other games | 195, 208 s | 161, 178 s |
+
+480 games, none over the line. Real touches: Normal 0.2 s late 167 s (the seed that took 349) and 151 s sideways; 0.5 s late 189 s; Easy 0.5 s late 161 s.
+What it costs: on Easy with quick thumbs the middle tree is at its 45 s now and then, so a slow but good player gets some help he did not need.
+
+### The three doors
+A tayra, as in the trial. Two friends in one bed, the second one's ear half a second late; caught, she sits up looking the wrong way. The bird, half out: he goes under her, and caught, her head comes down the wrong way up. He is a quarter bigger than in the trial.
+She looks as long as the thumb pushes, their cheeks fuller and fuller; at 4 s the little one pats his head, "Shh!"; at 8 s she lies down by herself.
+Who creeps: a paw comes out and pats the little one; the friends pull the leaf to and fro in their sleep; a feather comes down on her head and goes with her into the nest.
+Real touches, built page, both ways up: greedy 9 s from her on his back to the nest (each time he lets go after 1.2 s), careful 19 to 20 s; a thumb that never lets go 21 to 30 s. Tests 12.
+
+### Sounds
+pieceSounds.test.ts had been red since 5518b8bb4 and I had not run it. Each judged, with its row: the babies' nest creaks on its liana (was claws on bark), who is woken knocks (was that creak), the rest stay.
