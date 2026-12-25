@@ -105,7 +105,7 @@ export const TREE = {
   deep: { normal: 3, easy: 2 } as Two,
   /** THE NIGHT DOES ITS WORK (the lead, 12-24; hands whose thumbs come half a second late had them over, came too late, and had them up again: 8 minutes in the middle tree). So long in one tree, or so long in all (s),
    *  and whom he has bumped once grows sleepy: `half` as fast, and it lies `lies` s longer, sits down sooner, and goes home of itself after fewer times over; the more so every further `more` s. Nothing says so */
-  work: { tree: { normal: 60, easy: 45 } as Two, all: { normal: 150, easy: 120 } as Two, more: 30, half: 0.5, /** on her way to bed so much faster; and so long she lies then before she gets up and goes (s): his to roll her yet */ home: 1.5, naps: 4, lies: 4, gives: 4.5, /** nobody over: who yawns of herself does so sooner by this, for each */ nods: 1.2, /** from here on whom he has not bumped too, so much behind the others; and who has not come out yet looks out, her eyes fall shut, and she stays in bed */ all1: 0.4, stays: 1.0 },
+  work: { tree: { normal: 60, easy: 45 } as Two, all: { normal: 150, easy: 120 } as Two, more: 30, half: 0.5, /** on her way to bed so much faster; and so long she lies then before she gets up and goes (s): his to roll her yet */ home: 1.5, naps: 4, lies: 4, gives: 5, /** nobody over: who yawns of herself does so sooner by this, for each */ nods: 1.2, /** from here on whom he has not bumped too, so much behind the others; and who has not come out yet looks out, her eyes fall shut, and she stays in bed: every second one, and from `every` on every one, never two within `apart` s (six beds had filled in nine seconds, and he had done nothing) */ all1: 0.4, stays: 1, every: 1.35, apart: 3.2 },
   /** a bump runs through the bough this long (s) */
   wave: 0.45,
 } as const;
@@ -186,6 +186,8 @@ export class NightTree {
   night = 1;
   calm = -1;
   private came = 0;
+  /** the last one who was called stayed in bed */
+  private stayed = false;
   /** nobody could be bumped for so long (s) */
   private quiet = 0;
   /** him: yawning (s left); nobody meets him (s left); in a hollow, and on to which; how long yet (s); asleep (s, or -1), and in which; how long he has stood still by the last */
@@ -404,12 +406,13 @@ export class NightTree {
   private call(dt: number) {
     this.came += dt;
     this.quiet = this.beasts.some((b) => b.mode === 'over' || (b.mode === 'stroll' && b.up > 0)) ? 0 : this.quiet + dt;
+    if (this.stayed && this.came < TREE.work.apart) return;
     const next = this.beasts.find((b) => b.mode === 'wait'), about = this.beasts.filter((b) => b.mode !== 'wait' && b.mode !== 'bed').length, any = this.beasts.some((b) => b.mode !== 'wait');
     if (!next || about >= (this.r.about ?? 3) || !(this.came >= (this.r.every ?? 14) || (any && (about ? this.quiet > TREE.quiet && this.came > 2.5 : this.came > 1)))) return;
     const own = this.hollows[next.hollow], h = own.full === null ? own : [...this.hollows].filter((q) => q.full === null).sort((p, q) => q.up - p.up)[0];
     this.came = 0;
     Object.assign(next, { mode: 'home', t: TREE.eyes, hollow: this.hollows.indexOf(h), x: h.x, y: h.y, d: -h.end });
-    const twin = this.beasts[next.twin], stays = this.works >= TREE.work.stays && !(next.wings && this.nest); if (stays) { next.stays = true; next.t = TREE.eyes + 0.7; if (twin) { twin.stays = true; } }
+    const twin = this.beasts[next.twin], stays = this.works >= (this.stayed ? TREE.work.every : TREE.work.stays) && !(next.wings && this.nest); this.stayed = stays; if (stays) { next.stays = true; next.t = TREE.eyes + 0.7; if (twin) { twin.stays = true; } }
     if (twin?.mode === 'wait') Object.assign(twin, { mode: 'home', t: TREE.eyes + TREE.apart / BEASTS[next.kind].v, hollow: next.hollow, x: h.x, y: h.y, d: -h.end });
   }
 

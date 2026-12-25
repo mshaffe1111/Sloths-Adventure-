@@ -424,3 +424,7 @@ test('a sleepy harpy on her way down hops INTO the gap, not to and fro over it: 
     let f = 0; for (; f < 40 * 30 && (b.mode as string) !== 'bed'; f++) t.step(DT, FAR); assert.equal(b.mode as string, 'bed', `storey ${q.up} from ${x}: at ${Math.round(b.x - row.x)}`);
   }
 });
+test('late, not all of them stay in at once: the first who is called stays, the next one comes, and between two who stay there are more than three seconds', () => {
+  const t = new NightTree(TREES.quiet, false); t.time = 61; const stays: number[] = [], out: number[] = []; let s = 0; for (let f = 0; f < 9 * 30; f++) { s += DT; for (const e of t.step(DT, FAR).out) { if (e.what === 'tucked') stays.push(s); if (e.what === 'out') out.push(s); } }
+  assert.ok(stays.length && out.length, `${stays.length} stayed, ${out.length} came`); const n = new Set(t.beasts.filter((b) => b.mode === 'bed').map((b) => b.hollow)).size; assert.ok(n <= 2, `${n} beds in nine seconds`);
+});
