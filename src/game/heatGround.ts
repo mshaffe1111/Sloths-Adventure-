@@ -4,7 +4,7 @@
  *   HEAT COSTS TIME, NEVER A HEART. Hot ground warms him while his feet are on it: he goes pink and hops from foot to foot (HEAT.hops), then he is slower (HEAT.slow on), and at the top he plops
  *   down and fans himself (HEAT.sit s, his thumb does nothing), gets up less hot (HEAT.up) and goes on. Running warms him faster than standing. No gauge: it is on the ground, and on him.
  *   ANYTHING COOL ENDS IT AT ONCE: shade, a puddle, ground that is not hot, water, a vine he holds. In the air he gets neither hotter nor cooler and has his whole pace, so A HOP IS
- *   THE WAY OVER: on the toy (31.1 s with no heat) who only runs loses 6 s and sits down twice, who hops when his feet are hot loses nothing (tested).
+ *   THE WAY OVER: on the toy (31.1 s with no heat) who only runs loses about a second, who hops when his feet are hot less than half of one (tested).
  *   NOBODY IS STUCK: he gets up with enough left for the longest hot stretch a level may lay (tested), at his full pace. Who stands still sits, gets up, sits again, and loses time only.
  *   SHADE IS A THING IN THE WORLD, and may move: there and back (`goes.back`), or over him one way and gone for a while. Where it is comes from the game's time alone.
  *   Easy: HEAT.easy times as long to get hot. Nothing else changes.
@@ -15,13 +15,15 @@
 
 export const HEAT = {
   /** on hot ground: so long (s) from cool to the top, running, and standing still */
-  run: 1.45, stand: 3,
+  run: 2.3, stand: 6,
   /** Easy: so many times as long */
   easy: 1.5,
   /** from here he hops from foot to foot; from here he is slower, more and more, down to this share of his pace at the top */
-  hops: 0.25, slow: 0.35, least: 0.45,
+  hops: 0.2, slow: 0.2, least: 0.4,
   /** at the top he sits and fans himself this long (s), and gets up this hot */
-  sit: 1.5, up: 0.3,
+  sit: 1.5, up: 0,
+  /** the lead, 12-25: he sat so many times and nothing cooled him between: the next cool place shimmers, once, this long (s) */
+  shows: 2, shimmer: 1.4,
   /** he counts as running over this (px/s) */
   runs: 60,
   /** his feet are on a strip this near its height; shade reaches this high over the ground it lies on */
@@ -37,7 +39,7 @@ export const HEAT = {
 /** a strip of hot ground: from x0 to x1, on top of the floor at y */
 export interface HotRow { x0: number; x1: number; y: number }
 /** what is cool: a big leaf, a rock that leans over, a cloud, a wing going over, a puddle. `earth`: soft ground where he can MAKE a shade (9-1's planted stick): it is not cool and this piece draws
- *  nothing there, but it counts as a cool place in sight, and the piece that lets a shade grow there asks for it (HeatDoor.coolNow) */
+ *  nothing there, but it counts as a cool place in sight: ONLY where he can make the shade himself and has LEARNED it by then (the lead, 12-25; the level's own to keep). And the piece that lets a shade grow there asks for it (HeatDoor.coolNow) */
 export type CoolKind = 'leaf' | 'rock' | 'cloud' | 'wing' | 'puddle' | 'earth';
 
 /**
@@ -51,6 +53,9 @@ export interface HeatDoor {
   coolNow(x0: number, x1: number, y: number): void;
   /** nothing warms him this step, wherever he stands (a coat of wet mud) */
   coolHim(): void;
+  /** he is this much hotter (0 to 1), at once: once for one landing. Everywhere a hop is the way over hot ground, but where a level's own piece says otherwise (the lead, 12-25: 9-1, where only the
+   *  stick is). Lost when something cool has him, or he sits */
+  warmHim(by: number): void;
   /** is the ground at (x, y) hot now: laid or said, and nothing cool on it? (a stick's foot, a thing put down) */
   isHot(x: number, y: number): boolean;
   /** how hot he is, 0 to 1; he sits and fans himself */
@@ -83,31 +88,34 @@ export function inCool(c: CoolRow, x: number, y: number, t: number): boolean {
 export const onHot = (h: HotRow, x: number, y: number): boolean => x >= h.x0 && x <= h.x1 && Math.abs(y - h.y) <= HEAT.foot;
 
 /** how he is: `heat` 0 to 1; `sits`: seconds of fanning still to go; `since`: how long ago he was cooled, and how hot he was then (for the look) */
-export interface HeatRun { heat: number; sits: number; since: number; was: number }
+export interface HeatRun { heat: number; sits: number; since: number; was: number; /** how often he sat since something cooled him */ sat: number }
 export type HeatEvent = 'hops' | 'sits' | 'up' | 'cooled' | null;
-export const newHeatRun = (): HeatRun => ({ heat: 0, sits: 0, since: Infinity, was: 0 });
+export const newHeatRun = (): HeatRun => ({ heat: 0, sits: 0, since: Infinity, was: 0, sat: 0 });
 
 /** one step. `cool`: something cool has him; `hot`: his feet are on hot ground (cool wins); neither: he is in the air */
-export function stepHeat(r: HeatRun, dt: number, him: { hot: boolean; cool: boolean; runs: boolean }, easy: boolean): HeatEvent {
+export function stepHeat(r: HeatRun, dt: number, him: { hot: boolean; cool: boolean; runs: boolean; /** hotter by this much, now (HeatDoor.warmHim) */ adds?: number }, easy: boolean): HeatEvent {
   r.since += dt;
   if (him.cool) {
     const was = r.heat, sat = r.sits > 0;
-    r.heat = 0; r.sits = 0;
+    r.heat = 0; r.sits = 0; r.sat = 0;
     if (was < HEAT.hops && !sat) return null;
     r.since = 0; r.was = was;
     return 'cooled';
   }
   if (r.sits > 0) {
+    // (a jump that came in the same step: he drops back down first, and fans himself then)
+    if (!him.hot) return null;
     r.sits -= dt;
     r.heat = HEAT.up + (1 - HEAT.up) * Math.max(0, r.sits / HEAT.sit);
     if (r.sits > 0) return null;
     r.sits = 0; r.heat = HEAT.up;
     return 'up';
   }
-  if (!him.hot) return null;
+  if (!him.hot && !him.adds) return null;
   const was = r.heat;
-  r.heat = Math.min(1, r.heat + dt / ((him.runs ? HEAT.run : HEAT.stand) * (easy ? HEAT.easy : 1)));
-  if (r.heat >= 1) { r.sits = HEAT.sit; return 'sits'; }
+  r.heat = Math.min(1, r.heat + (him.adds ?? 0) + (him.hot ? dt / ((him.runs ? HEAT.run : HEAT.stand) * (easy ? HEAT.easy : 1)) : 0));
+  // (he sits down on the ground, never in the air)
+  if (r.heat >= 1 && him.hot) { r.sits = HEAT.sit; r.sat++; return 'sits'; }
   return was < HEAT.hops && r.heat >= HEAT.hops ? 'hops' : null;
 }
 /** the share of his pace he has */
@@ -123,7 +131,7 @@ function floored(x0: number, x1: number, y: number, floors: ReadonlyArray<{ x0: 
   return at >= x1 - 0.5;
 }
 /** the stretches of floor that are not hot, as cool places that stand (each with its two ends) */
-function coolFloors(hot: readonly HotRow[], floors: ReadonlyArray<{ x0: number; x1: number; y: number }>): HotRow[] {
+export function coolFloors(hot: readonly HotRow[], floors: ReadonlyArray<{ x0: number; x1: number; y: number }>): HotRow[] {
   const out: HotRow[] = [];
   for (const f of floors) {
     let at = f.x0;
@@ -138,6 +146,16 @@ const seenFrom = (x: number, way: 1 | -1, x0: number, x1: number): boolean => {
   return off === 0 || off + HEAT.seen <= (ahead ? HEAT.ahead : HEAT.behind);
 };
 
+/** the cool place he should be shown from x: the nearest the way he looks, else the nearest behind him (each a stretch) */
+export function nextCool(places: ReadonlyArray<HotRow>, x: number, y: number, way: 1 | -1): HotRow | null {
+  let best: HotRow | null = null, least = Infinity;
+  for (const c of places) {
+    if (Math.abs(c.y - y) > HEAT.level) continue;
+    const off = Math.max(c.x0 - x, x - c.x1, 0), behind = way > 0 ? c.x1 < x : c.x0 > x, d = off + (behind ? 1e5 : 0);
+    if (d < least) { least = d; best = c; }
+  }
+  return best;
+}
 /** what is wrong with a level's hot ground, in words; none: it can be played as the rule says */
 export function heatFaults(hot: readonly HotRow[], cools: readonly CoolRow[], floors: ReadonlyArray<{ x0: number; x1: number; y: number }>, /** where he starts, and every flag */ stands: ReadonlyArray<{ x: number; y: number }> = []): string[] {
   const out: string[] = [];

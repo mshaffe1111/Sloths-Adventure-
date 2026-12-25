@@ -4,8 +4,8 @@
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { sound } from '../audio.ts';
-import { HEAT, HEAT_MOMENTS, inCool, type HeatDoor, newHeatRun, onHot, paceOf, stepHeat, type CoolRow, type HeatEvent, type HeatRun, type HotRow } from '../heatGround.ts';
-import { askHeat, drawCool, drawHot, drawHotHim, drawPatch, drawSteam, hotFoot, warmHeat } from '../heatArt.ts';
+import { HEAT, HEAT_MOMENTS, coolFloors, coolX, inCool, nextCool, type HeatDoor, newHeatRun, onHot, paceOf, stepHeat, type CoolRow, type HeatEvent, type HeatRun, type HotRow } from '../heatGround.ts';
+import { askHeat, drawCool, drawHot, drawHotHim, drawPatch, drawShimmer, drawSteam, hotFoot, warmHeat } from '../heatArt.ts';
 
 /** stretches said for one step: the rows are kept and used again, nothing is made in play */
 class Said {
@@ -29,14 +29,20 @@ export class HeatPiece implements StagePiece, HeatDoor {
   /** what others said since my last step, and what holds now */
   private hotSaid = new Said(); private coolSaid = new Said(); private hotNows = new Said(); private coolNows = new Said();
   private wetSaid = false;
+  private adds = 0;
   private t = 0;
-  constructor(readonly hots: readonly HotRow[], readonly cools: readonly CoolRow[]) { askHeat(); }
+  /** the cool place that shimmers, and since when (game time) */
+  show: { at: HotRow; t: number } | null = null;
+  constructor(readonly hots: readonly HotRow[], readonly cools: readonly CoolRow[], /** the ground that is not hot */ readonly plain: readonly HotRow[] = []) { askHeat(); }
+  /** every cool place there is now, for the shimmer (asked once in a long while) */
+  private coolsNow(): HotRow[] { return [...this.plain, ...this.coolNows.rows.map((c) => ({ ...c })), ...this.cools.flatMap((c) => { const x = coolX(c, this.t); return x === x ? [{ x0: x - c.w / 2, x1: x + c.w / 2, y: c.y }] : []; })]; }
   settle() { warmHeat(new Set(this.cools.map((c) => c.kind))); }
 
   // (HeatDoor)
   hotNow(x0: number, x1: number, y: number) { this.hotSaid.add(x0, x1, y); }
   coolNow(x0: number, x1: number, y: number) { this.coolSaid.add(x0, x1, y); }
   coolHim() { this.wetSaid = true; }
+  warmHim(by: number) { this.adds += Math.max(0, by); }
   isHot(x: number, y: number): boolean { return (this.hots.some((h) => onHot(h, x, y)) || this.hotNows.rows.some((h) => onHot(h, x, y))) && !this.shaded(x, y); }
   get heat() { return this.run.heat; }
   get sits() { return this.run.sits > 0; }
@@ -46,29 +52,36 @@ export class HeatPiece implements StagePiece, HeatDoor {
     // (what was said since the last step holds from here to the next, for him, for whoever asks, and for the picture)
     let q = this.hotNows; this.hotNows = this.hotSaid; this.hotSaid = q; q.clear();
     q = this.coolNows; this.coolNows = this.coolSaid; this.coolSaid = q; q.clear();
-    const wet = this.wetSaid; this.wetSaid = false;
+    const wet = this.wetSaid, adds = this.adds; this.wetSaid = false; this.adds = 0;
     this.t = host.t;
     const p = host.player, stood = p.grounded && !p.climbing && !p.hanging && !p.isVineSwinging && !p.swim;
     const shaded = wet || this.shaded(p.x, p.y), burns = stood && !wet && this.isHot(p.x, p.y);
     // (cool: shade; ground that is not hot; a hold; water. In the air: neither)
     const cool = shaded || (stood && !burns) || p.climbing || p.hanging || p.isVineSwinging || !!p.swim, r = this.run;
     this.hot = burns;
-    const ev = stepHeat(r, dt, { hot: burns, cool, runs: Math.abs(p.vx) > HEAT.runs }, host.easy);
+    const ev = stepHeat(r, dt, { hot: burns, cool, runs: Math.abs(p.vx) > HEAT.runs, adds }, host.easy);
     if (ev) this.log.push({ t: host.t, x: p.x, what: ev });
+    // (sat down twice and nothing cooled him between: the next cool place shimmers, once)
+    if (ev === 'up' && r.sat === HEAT.shows) { const at = nextCool(this.coolsNow(), p.x, p.y, p.facing); if (at) this.show = { at, t: host.t }; }
+    if (this.show && host.t - this.show.t > HEAT.shimmer) this.show = null;
     if (ev === 'cooled') { if (this.cools.some((c) => c.kind === 'puddle' && inCool(c, p.x, p.y, host.t))) sound.playSplash(2); sound.playHiss(1); host.moment?.(HEAT_MOMENTS.cooled); }
     if (ev === 'sits') { p.vx = 0; this.fans = 0; sound.playLand(0.5); host.moment?.(HEAT_MOMENTS.sat); }
     // (the leaf is heard three times while he fans)
+    if (r.sits > 0 && p.vy < 0) p.vy = 0;
     if (r.sits > 0) { const n = Math.floor(((HEAT.sit - r.sits) / HEAT.sit) * 4); if (n > this.fans) { this.fans = n; sound.playGlide(1); } }
     // (each foot that comes down on it, a small hiss)
     if (burns && r.heat >= HEAT.hops && r.sits <= 0) { const f = hotFoot(r.heat, host.t).foot; if (f !== this.foot && this.foot >= 0) sound.playHiss(0); this.foot = f; } else this.foot = -1;
   }
+  /** he sits: nothing his thumbs do reaches him (`stops` alone let a jump through, and he flew off sitting) */
   stops() { return this.run.sits > 0; }
+  holdsHim() { return this.run.sits > 0; }
   /** slower and slower on the ground (the engine asks); his jump is his own */
   footPace() { return paceOf(this.run); }
-  respawn() { this.run = newHeatRun(); this.hot = false; this.foot = -1; this.wetSaid = false; for (const q of [this.hotSaid, this.coolSaid, this.hotNows, this.coolNows]) q.clear(); }
+  respawn() { this.run = newHeatRun(); this.hot = false; this.foot = -1; this.show = null; this.wetSaid = false; this.adds = 0; for (const q of [this.hotSaid, this.coolSaid, this.hotNows, this.coolNows]) q.clear(); }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, x0 = v.x - 40, x1 = v.x + v.w + 40;
+    if (layer === 'front' && this.show) drawShimmer(ctx, this.show.at, (host.t - this.show.t) / HEAT.shimmer);
     if (layer === 'front') { drawSteam(ctx, host.player, this.run, this.hot, host.t); return; }
     for (const h of this.hots) if (h.x1 > x0 && h.x0 < x1 && h.y > v.y - 60 && h.y < v.y + v.h + 120) drawHot(ctx, h, host.t, x0, x1, this.cools, this.coolNows.rows);
     for (const h of this.hotNows.rows) if (h.x1 > x0 && h.x0 < x1) drawHot(ctx, h, host.t, x0, x1, this.cools, this.coolNows.rows);
@@ -77,4 +90,4 @@ export class HeatPiece implements StagePiece, HeatDoor {
   }
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean { return drawHotHim(ctx, host.player, this.run, this.hot, host.t); }
 }
-export const HEAT_PIECE: PieceKind = { id: 'heat', start: (stage) => (stage.hotGround ? new HeatPiece(stage.hotGround, stage.coolPlaces ?? []) : null) };
+export const HEAT_PIECE: PieceKind = { id: 'heat', start: (stage) => (stage.hotGround ? new HeatPiece(stage.hotGround, stage.coolPlaces ?? [], coolFloors(stage.hotGround, stage.platforms.filter((q) => q.width > 0).map((q) => ({ x0: q.x, x1: q.x + q.width, y: q.y })))) : null) };
