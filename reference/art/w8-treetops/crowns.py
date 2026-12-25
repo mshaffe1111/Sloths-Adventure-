@@ -8,11 +8,11 @@ from scipy import ndimage as nd
 root, out = sys.argv[1:3]; A = root + '/src/assets/w1-1109/'; HI = 1.6  # (picture px for one of the world's)
 RAMP = ([0, .14, .34, .56, .78, 1], np.array([(7, 13, 25), (12, 28, 44), (22, 51, 74), (42, 82, 108), (112, 154, 178), (212, 232, 240.)]))  # (ENG-SWIM's night, a breath greener: leaves)
 parts = {}
-def crown(name, f, box, foot, wide, blobs, wood=True, gain=1., deep=.8):
+def crown(name, f, box, foot, wide, blobs, wood=True, gain=1., deep=.8, leaf=44, side=.95):
     """`box` of the picture; `foot`: a line (points) under which it is cut away; `wide`: its width in the world; `blobs`: its clumps, x, y, r in shares of its box"""
-    a = np.asarray(Image.open(A + f).convert('RGBA').crop(box)).astype(np.float32); h, w = a.shape[:2]; r, g, b = a[..., 0], a[..., 1], a[..., 2]; yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    a = np.asarray(Image.open(A + f).convert('RGBA').crop(box)).astype(np.float32); SP = leaf; a = np.pad(a, ((0, 0), (SP, SP), (0, 0))); foot = [(x + SP, y) for x, y in foot]; w0 = a.shape[1] - 2 * SP; blobs = [((x * w0 + SP) / a.shape[1], y, q * w0 / a.shape[1]) for x, y, q in blobs]; wide = wide * a.shape[1] / w0; h, w = a.shape[:2]; r, g, b = a[..., 0], a[..., 1], a[..., 2]; yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
     al = a[..., 3] / 255; cut = np.interp(xx[0], *zip(*foot)); al = al * np.clip((cut[None] + 7 * np.sin(xx / 9.) + 5 * np.sin(xx / 4.1) - yy) / 3, 0, 1)
-    if wood: bark = nd.binary_opening((r > g * 1.04) & (al > .5), iterations=2); bark = nd.binary_dilation(bark, iterations=3) & (yy > h * .62); al = al * (1 - nd.gaussian_filter(bark.astype(np.float32), 1.))
+    if wood: bark = nd.binary_opening((r > g * 1.04) & (al > .5), iterations=2); bark = nd.binary_dilation(bark, iterations=3) & (yy > h * (.62 + nd.gaussian_filter(np.random.default_rng(3).normal(0, 1, (h, w)), 16) * 2.6)); al = al * (1 - nd.gaussian_filter(bark.astype(np.float32), 1.))
     l, n = nd.label(al > .4); al = al * (l == 1 + int(np.argmax(nd.sum(al > .4, l, range(1, n + 1))))) if n else al
     berry = (r > g * 1.25) & (r > 70); berry = nd.gaussian_filter(nd.binary_dilation(berry, iterations=2).astype(np.float32), 1.); lum = a[..., :3] @ np.array((.25, .6, .15), np.float32); lum = lum * (1 - berry) + np.median(lum[al > .6]) * .8 * berry
     on = al > .6; big = nd.gaussian_filter(lum * on, 40) / np.maximum(nd.gaussian_filter(on.astype(np.float32), 40), 1e-3); t = lum / np.maximum(big, 8); lo, hi = np.percentile(t[on], [5, 97]); t = np.clip((t - lo) / (hi - lo), 0, 1)  # (the leaves' own light and dark, the painter's sun taken out)
@@ -23,13 +23,30 @@ def crown(name, f, box, foot, wide, blobs, wood=True, gain=1., deep=.8):
     ball = nd.gaussian_filter(np.where(z < -900, -.25, ball), w * .016); on2 = nd.gaussian_filter(on.astype(np.float32), 1.)
     v = .20 + .27 * np.clip(lit, -.4, 1) + .17 * ball + (t - .42) * (.16 + .30 * np.clip(lit + .25 * ball, 0, 1)); edge = np.clip(1 - nd.distance_transform_edt(on) / 12, 0, 1) * np.clip(lit * 1.5 - .35, 0, 1); v = v + .06 * np.clip(lit, 0, 1) ** 2 + .38 * edge * np.clip(t * 1.7, 0, 1); v = np.clip(v * gain, 0, 1)
     col = np.stack([np.interp(v, RAMP[0], RAMP[1][:, i]) for i in range(3)], -1)
-    # under its leaves it is dark and full, and that dark goes out downward into the wood's
-    span = np.where((al > .4).any(0))[0]; inn = np.clip(np.minimum(xx - span[0], span[-1] - xx) / (.07 * w), 0, 1); tall = h * (.55 + .42 * inn); body = np.clip((yy - first[None] - 30 * w / 635) / 14, 0, 1) * np.clip((first[None] + tall * .93 - yy) / (tall * .42), 0, 1) ; cov = np.pad(np.maximum.accumulate(al > .4, 0), ((1, 0), (1, 1))); cov = np.vstack([cov, np.repeat(cov[-1:], 200, 0)]); body = body * np.clip((nd.distance_transform_edt(cov)[1:h + 1, 1:-1] - .045 * w) / (.05 * w), 0, 1); dark = np.array((9, 17, 28.)); full = al + body * (1 - al); col = (col * al[..., None] + dark * (body * (1 - al))[..., None]) / np.maximum(full, 1e-3)[..., None]; sink = np.clip((dep - .8) / .4, 0, 1)[..., None]; col = col * (1 - sink * .8) + dark * sink * .8; out_ = np.clip((first[None] + tall * .97 - yy) / (tall * .3), 0, 1); al = full * out_
-    p = np.dstack([col * al[..., None], al * 255]).astype(np.float32); ys, xs = np.where(al > .3); p = p[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; k = wide * HI / p.shape[1]; p = cv2.resize(p, None, fx=k, fy=k, interpolation=cv2.INTER_AREA); p[..., :3] /= np.maximum(p[..., 3:] / 255, 1e-3); parts[name] = np.clip(p, 0, 255).round().astype(np.uint8)
+    # UNDER ITS LEAVES IT IS DARK AND FULL, AND IT ENDS IN LEAVES (the lead, 12-24: it went out in a smear with straight edges). Rows of leaves in the shade hang along its under side, the lower the darker
+    sink = np.clip((dep - .72) / .4, 0, 1)[..., None]; dark = np.array((9, 17, 28.)); col = col * (1 - sink * .7) + dark * sink * .7
+    cols = np.where((al > .4).any(0))[0]; under = h - 1 - (al > .4)[::-1].argmax(0); a_, b_ = cols[0], cols[-1]; mid = nd.gaussian_filter1d(nd.median_filter(under[a_:b_ + 1].astype(np.float32), 41, mode='nearest'), 16, mode='nearest'); lo = lambda x: float(np.interp(x, np.arange(a_, b_ + 1), mid))
+    rng = np.random.default_rng(len(name)); pad = int(leaf * 2.2); C = np.zeros((h + pad, w, 4), np.float32); at_ = lambda x: np.clip(min(x - a_, b_ - x) / (.20 * w), 0, 1)
+    def one(x, y, turn, long, tone):
+        t_ = np.linspace(0, 1, 9); half = long * .30 * np.sin(np.pi * t_ ** .8) * (1 - .25 * t_); L_ = np.stack([np.r_[half, -half[::-1]], np.r_[t_, t_[::-1]] * long], 1); c_, s_ = np.cos(turn), np.sin(turn); q = L_ @ np.array([[c_, s_], [-s_, c_]]) + (x, y)
+        m = np.zeros((h + pad, w), np.uint8); cv2.fillPoly(m, [np.round(q * 16).astype(np.int32)], 255, cv2.LINE_AA, 4); m = m.astype(np.float32) / 255; tip = np.array((0, long)) @ np.array([[c_, s_], [-s_, c_]]) + (x, y); rib = np.zeros_like(m, np.uint8); cv2.line(rib, (int(x * 16), int(y * 16)), (int((x * .2 + tip[0] * .8) * 16), int((y * .2 + tip[1] * .8) * 16)), 255, max(1, round(long / 26)), cv2.LINE_AA, 4)
+        edge = np.clip(1 - nd.distance_transform_edt(m > .5) / max(1.2, long / 22), 0, 1); c0 = np.stack([np.interp(tone, RAMP[0], RAMP[1][:, i]) for i in range(3)]); c1 = c0 * (1 - .55 * np.maximum(edge, rib / 255. * .8)[..., None]) + np.array((6, 11, 20)) * .55 * np.maximum(edge, rib / 255. * .8)[..., None]
+        C[..., :3] = C[..., :3] * (1 - m[..., None]) + c1 * m[..., None]; C[..., 3] = np.maximum(C[..., 3], m)
+    # (first the full dark behind them, well in from the outline they make; then the rows, the lowest first)
+    fill = np.zeros((h + pad, w), np.uint8); xs_ = np.arange(a_, b_ + 1); keep = [x for x in xs_ if at_(x) > .3]
+    cv2.fillPoly(fill, [np.int32([(x, max(first[x] + 30 * w / 635, lo(x) + leaf * .45 * at_(x) - leaf * 2.8 * min(1, (at_(x) - .3) / .5))) for x in keep] + [(x, lo(x) + leaf * .45 * at_(x)) for x in keep[::-1]])], 255); cov = np.pad(np.maximum.accumulate(al > .4, 0), ((1, pad), (0, 0)), mode='edge')[1:]; fill = fill * np.clip((nd.distance_transform_edt(np.pad(cov, ((0, 200), (0, 0)), mode='edge'))[:h + pad] - .07 * w) / 3, 0, 1); C[..., :3] = dark; C[..., 3] = fill / 255.
+    for row, (drop, tone) in enumerate(((.62, .10), (.18, .15), (-.35, .21))):
+        x = a_ + leaf * (side + .2 * row)
+        while x < b_ - leaf * side:
+            if lo(x) + drop * leaf * at_(x) > first[int(min(w - 1, x))] + leaf * .8: one(x, lo(x) + (drop - .45) * leaf * (.35 + .65 * at_(x)), rng.normal(0, .5) + .5 * (.5 - (x - a_) / (b_ - a_)) * 2, leaf * rng.uniform(.8, 1.15), tone + rng.uniform(-.03, .04))
+            x += leaf * rng.uniform(.34, .52)
+    al = np.vstack([al, np.zeros((pad, w), np.float32)]); col = np.vstack([col, np.zeros((pad, w, 3), np.float32)]); full = al + C[..., 3] * (1 - al); col = (col * al[..., None] + C[..., :3] * (C[..., 3] * (1 - al))[..., None]) / np.maximum(full, 1e-3)[..., None]; al = full
+    l_, n_ = nd.label(al > .3); al = al * (nd.binary_dilation(l_ == 1 + int(np.argmax(nd.sum(al > .3, l_, range(1, n_ + 1)))), iterations=1))
+    p = np.dstack([col * al[..., None], al * 255]).astype(np.float32); ys, xs = np.where(al > .3); p = p[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; k = wide * HI / w; p = cv2.resize(p, None, fx=k, fy=k, interpolation=cv2.INTER_AREA); p[..., :3] /= np.maximum(p[..., 3:] / 255, 1e-3); parts[name] = np.clip(p, 0, 255).round().astype(np.uint8)
 crown('mangrove', 'M-10-c.png', (0, 0, 635, 400), [(0, 330), (120, 352), (240, 340), (330, 330), (420, 340), (540, 350), (635, 320)], 236, [(.5, .3, .26), (.2, .62, .2), (.8, .62, .2), (.5, .74, .2)])
-crown('fig', 'M-10-a.png', (0, 0, 985, 420), [(0, 345), (110, 330), (230, 280), (360, 215), (500, 200), (620, 220), (760, 262), (890, 330), (985, 345)], 350, [(.48, .26, .2), (.22, .5, .15), (.75, .46, .15), (.08, .74, .08), (.92, .72, .08)], deep=.5)
-crown('bush', 'M-12-i.png', (0, 0, 615, 498), [(0, 470), (615, 470)], 176, [(.5, .32, .27), (.2, .66, .22), (.8, .66, .22), (.5, .85, .22)], wood=False)
-crown('ceiba', 'M-09-a.png', (0, 0, 1156, 520), [(0, 500), (200, 440), (380, 385), (520, 300), (650, 300), (800, 385), (960, 440), (1156, 500)], 340, [(.5, .26, .22), (.24, .5, .16), (.76, .48, .16), (.1, .8, .1), (.9, .8, .1)], deep=.62)
+crown('fig', 'M-10-a.png', (0, 0, 985, 420), [(0, 345), (110, 330), (230, 280), (360, 215), (500, 200), (620, 220), (760, 262), (890, 330), (985, 345)], 350, [(.48, .26, .2), (.22, .5, .15), (.75, .46, .15), (.08, .74, .08), (.92, .72, .08)], deep=.5, leaf=48)
+crown('bush', 'M-12-i.png', (0, 0, 615, 498), [(0, 470), (615, 470)], 176, [(.5, .32, .27), (.2, .66, .22), (.8, .66, .22), (.5, .85, .22)], wood=False, leaf=62)
+crown('ceiba', 'M-09-a.png', (0, 0, 1156, 520), [(0, 500), (200, 440), (380, 385), (520, 300), (650, 300), (800, 385), (960, 440), (1156, 500)], 340, [(.5, .26, .22), (.24, .5, .16), (.76, .48, .16), (.1, .8, .1), (.9, .8, .1)], deep=.62, leaf=50, side=.75)
 # ---- two sprigs that stand out of a rim, the berry bush's own; their foot goes under the leaves
 sprigs = []
 for (ox, oy), poly, wide in (((60, 20), [(90, 185), (240, 85), (340, 88), (405, 195), (372, 290), (390, 390), (290, 392), (225, 362), (148, 342), (205, 250)], 46), ((400, 20), [(110, 300), (166, 262), (166, 100), (264, 104), (268, 240), (440, 276), (425, 310), (330, 335), (250, 392), (120, 392)], 50)):
