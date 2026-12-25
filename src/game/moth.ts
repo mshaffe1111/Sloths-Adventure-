@@ -11,7 +11,7 @@
 export const MOTH = {
   /** her body's half width and height; how far from hanging right under her his hands still close (px, across, too high, too low); his feet hang this far under it */
   /** after misses (`soon` 1): his hands close from this much further off across (px), and she comes this much faster toward him (px/s) */
-  kind: { x: 22, chase: 120, /** and a bud takes her from this much further off (times) */ bud: 0.6 },
+  kind: { x: 22, chase: 120, /** and a bud takes her from this much further off (times) */ bud: 0.6, /** ... and on Easy, where he learns it, from as much further off again */ easy: 2.2 },
   /** deeper than this under her line she is out of reach: it is lost, and over at once (px) */
   lost: 230,
   half: 40, tall: 30, reach: { x: 70, up: 84, down: 56 }, hang: 120, /** how fast his body swings in under her once his hands have closed (1/s): he is never yanked */ swing: 11,
@@ -42,8 +42,8 @@ export interface BudRow { x: number; y: number; /** how far on it throws her, fr
 export interface GreatMoth { x: number; y: number; r: number }
 export interface MothRow { /** where she waits; her line's height */ x: number; y: number; /** she turns back here, and waits for him here too */ x1: number; buds: readonly BudRow[]; /** how long she can hold him over this gap (s; unset: MOTH.carry.holds) */ holds?: number; /** from this grab on she turns her back as soon as he hangs on (1 is the first); unset: never */ enough?: number; /** once he is over she comes down beside him, and he says sorry once more */ parts?: true; /** over the bud that shuts: where she sets him down (his feet), and petals beside the way up, for who swings */ lift?: { x: number; y: number; petals: ReadonlyArray<{ x: number; y: number }> }; /** as he comes to its edge the whole gap is shown once, its far bank too */ shows?: true; /** a fall here costs nothing: he is put back on the bank he left (where he learns it) */ free?: true }
 export type MothMode = 'wait' | 'held' | 'back' | 'home' | 'drop' | 'bud' | 'thrown' | 'lands' | 'looks' | 'gone' | 'shut' | 'bursts' | 'lifts' | 'away';
-export interface Moth { row: MothRow; x: number; y: number; vx: number; vy: number; mode: MothMode; /** s in this mode */ t: number; /** kicks since she last waited at home */ kicks: number; /** the bud she is on or came off, and which have thrown */ bud: number; spent: boolean[]; /** her line now */ line: number; /** how kind she is to him now (0..1) */ soon: number }
-export const newMoth = (row: MothRow): Moth => ({ row, x: row.x, y: row.y, vx: 0, vy: 0, mode: 'wait', t: 0, kicks: 0, bud: -1, spent: row.buds.map(() => false), line: row.y, soon: 0 });
+export interface Moth { row: MothRow; x: number; y: number; vx: number; vy: number; mode: MothMode; /** s in this mode */ t: number; /** kicks since she last waited at home */ kicks: number; /** the bud she is on or came off, and which have thrown */ bud: number; spent: boolean[]; /** her line now */ line: number; /** how kind she is to him now (0..1) */ soon: number; /** s left of her shaking herself: she has bumped into the rock */ bump: number }
+export const newMoth = (row: MothRow): Moth => ({ row, x: row.x, y: row.y, vx: 0, vy: 0, mode: 'wait', t: 0, kicks: 0, bud: -1, spent: row.buds.map(() => false), line: row.y, soon: 0, bump: 0 });
 
 const to = (m: Moth, mode: MothMode) => { m.mode = mode; m.t = 0; };
 /** are his hands on her (his x and feet y), and may he take her */
@@ -79,7 +79,7 @@ export const sendHome = (m: Moth): void => { if (m.mode !== 'wait' && m.mode !==
 const ease = (v: number, goal: number, by: number) => (v < goal ? Math.min(goal, v + by) : Math.max(goal, v - by));
 /** one step. `soon` 0..1: how much sooner and nearer she comes back to him (after misses), toward `his` x */
 export function stepMoth(m: Moth, dt: number, soon = 0, his = m.x): void {
-  m.t += dt; m.soon = soon;
+  m.t += dt; m.soon = soon; if (m.bump > 0) m.bump -= dt;
   const M = MOTH, r = m.row;
   if (m.mode === 'held') {
     const C = M.carry, off = sulks(m), goal = off ? M.sulk.vx : C.on;
@@ -104,7 +104,7 @@ export function stepMoth(m: Moth, dt: number, soon = 0, his = m.x): void {
   } else if (m.mode === 'back') {
     const off = m.line - m.y, near = Math.abs(off) < 26;
     m.vy = ease(m.vy, Math.max(-(off < -60 ? BUD.tired : M.climb) * (1 + 0.25 * soon), Math.min(M.climb, off * 6)), 1500 * dt);
-    const chase = soon > 0 ? Math.max(-M.kind.chase, Math.min(M.kind.chase, (his - m.x) * 3)) * soon : 0;
+    const chase = soon > 0 ? Math.max(-M.kind.chase, Math.min(M.kind.chase, (his - m.x) * 3)) * Math.min(1, soon) : 0;
     m.vx = ease(m.vx, m.x >= r.x1 ? 0 : (near ? M.cruise : M.on) + chase, 700 * dt);
   } else if (m.mode === 'home') {
     const dx = r.x - m.x, dy = r.y - m.y, d = Math.hypot(dx, dy);
@@ -122,7 +122,16 @@ export function stepMoth(m: Moth, dt: number, soon = 0, his = m.x): void {
   m.y += m.vy * dt;
 }
 /** he stands before her gap again, and she is not there: she comes, even if she had gone for good (never a gap without its moth) */
-export const callMoth = (m: Moth): void => { if (m.mode !== 'wait' && m.mode !== 'home') { const d = Math.hypot(m.x - m.row.x, m.y - m.row.y); if (d > 700) { m.x = m.row.x + ((m.x - m.row.x) * 700) / d; m.y = m.row.y + ((m.y - m.row.y) * 700) / d; } to(m, 'home'); } };
+export const callMoth = (m: Moth): void => { if (m.mode !== 'wait' && m.mode !== 'home') { const d = Math.hypot(m.x - m.row.x, m.y - m.row.y); if (d > 700) { m.x = m.row.x + 60; m.y = m.row.y - 640; } to(m, 'home'); } };
+/** she never flies through rock: out at the side she is nearer to (a block, not a thin floor) */
+export function roundRock(m: Moth, rocks: ReadonlyArray<{ x: number; y: number; width: number; height: number; broken?: boolean }>): void {
+  const w = MOTH.half + 4;
+  for (const q of rocks) if (!q.broken && q.height >= 50 && m.x > q.x - w && m.x < q.x + q.width + w && m.y > q.y - MOTH.tall && m.y < q.y + q.height) {
+    if (m.y < q.y + 6) { m.y = q.y - MOTH.tall; m.vy = Math.min(0, m.vy); } else { m.x = m.x < q.x + q.width / 2 ? q.x - w : q.x + q.width + w; m.vx = 0; }
+  }
+}
+/** she has bumped into the rock with him: no more sulking this time, she turns */
+export const turnMoth = (m: Moth): void => { m.t = Math.max(m.t, sulkOf(m)); m.vx = 150; m.bump = 0.4; };
 /** his flick bursts the bud she is shut in */
 export const burstMoth = (m: Moth): void => { m.kicks = 0; to(m, 'bursts'); };
 /** her feet close on his paws */
@@ -130,11 +139,12 @@ export const liftHim = (m: Moth): void => to(m, 'lifts');
 /** has she brought him over the top; then she lets go of him, and looks away */
 export const setsDown = (m: Moth): boolean => { if (m.mode !== 'lifts' || !m.row.lift || m.x < m.row.lift.x) return false; to(m, 'away'); return true; };
 /** he is over: she comes down beside him, whose feet are at (x, y); then looks at him; then goes. True once, as she has come down */
-export function partMoth(m: Moth, dt: number, x: number, y: number): boolean {
+export function partMoth(m: Moth, dt: number, x: number, y: number, edge = -Infinity): boolean {
   if (m.mode === 'gone' || m.mode === 'looks') { if (m.mode === 'looks' && m.t > MOTH.part.looks) { m.vy = -120; to(m, 'gone'); } return false; }
   // (from wherever she is, out of sight or not, she is with him in half a second or so)
   if (m.mode !== 'lands') { to(m, 'lands'); const far = Math.hypot(x - m.x, y - m.y); if (far > 420) { m.x = x + ((m.x - x) * 420) / far; m.y = y + ((m.y - y) * 420) / far; } }
-  const dx = x + MOTH.part.beside - m.x, dy = y - MOTH.tall - 4 - m.y, d = Math.hypot(dx, dy), v = Math.min(d / Math.max(dt, 1e-6), 760);
+  // (up round the rock's edge first, never through it)
+  const under = m.y > y - MOTH.tall - 2 && m.x < edge, dx = (under ? edge - MOTH.half - 6 : x + MOTH.part.beside) - m.x, dy = (under ? y - 90 : y - MOTH.tall - 4) - m.y, d = Math.hypot(dx, dy), v = Math.min(d / Math.max(dt, 1e-6), 760);
   m.x += (dx / Math.max(d, 1)) * v * dt; m.y += (dy / Math.max(d, 1)) * v * dt;
   if (d > 3) return false;
   to(m, 'looks');

@@ -6,22 +6,25 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import { sound } from '../audio.ts';
 import { FreshThumb } from '../freshThumb.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
-import { BUD, budOpens, budUnder, burstMoth, callMoth, kickMoth, liftHim, MOTH, mothHolds, mothTaken, newMoth, partMoth, restMoth, sulks, sendHome, setsDown, stepMoth, takeMoth, type GreatMoth, type BudRow, type Moth, type MothRow } from '../moth.ts';
+import { BUD, budOpens, budUnder, burstMoth, callMoth, kickMoth, liftHim, MOTH, mothHolds, mothTaken, newMoth, partMoth, restMoth, roundRock, sulks, sendHome, setsDown, turnMoth, stepMoth, takeMoth, type GreatMoth, type BudRow, type Moth, type MothRow } from '../moth.ts';
 
 /** the great moon's end (s after his hands close): its eyes open, its wings, it flies, the stage ends; its wings' beat (1/s) */
-export const GREAT = { eyes: 0.8, wings: 1.7, flies: 2.3, ends: 6.4, beat: 5 } as const;
+export const GREAT = { /** his hands close from so far off its edge (px) */ near: 34, /** it comes to who falls past it (px/s) */ sinks: 1300, eyes: 0.8, wings: 1.7, flies: 2.3, ends: 6.4, beat: 5 } as const;
 /** under a lip his paws take the edge: from so deep (px, his feet under it), so near its face (px); they hold it so long, and he is up after so long (s) */
 export const PAWS = { deep: 118, near: 24, holds: 0.14, up: 0.5 } as const;
 /** where a fall costs nothing he is put back once he is so deep under her line (px), so far back from where he left the bank (px) */
-const FREE = { deep: 520, back: 70 } as const;
+const FREE = { deep: 520, back: 70, moon: 330 } as const;
 const LEARNS = 0.6;
 /** the shut bud: he stands on it from this near across (px), so high over its middle (px); it wobbles upward once he has waited so long (s), and again every so often (s); how his flick lifts him before
  *  she has him (px/s); on the way up a push swings him so far (px), so fast (1/s), and a petal is his from this near (px) */
 export const SHUT = { half: 106, top: 34, waits: 4, again: 1.5, hop: 330, swing: 56, by: 8, petal: 42 } as const;
-/** the look at the whole gap: from so far before where she waits (px), so long (s), the view so wide at most (times the usual), so fast out (1/s); and so long back to him, before the edge (s) */
-export const LOOK = { from: 720, s: 1.3, wide: 4.6, rate: 9, back: 0.7 } as const;
+/** she is in the picture from so far before where she waits (px), the view so wide at most (times the usual: he stays 34 px and more). The look at the whole gap: from so far before her (px); out, held and back
+ *  so long (s), so wide at most; and he stands while it is wider than he may run in */
+export const LOOK = { ahead: 920, near: 2.05, from: 370, out: 0.9, hold: 0.7, back: 0.8, wide: 4.6, runs: 2.1 } as const;
 /** once more, properly, on the ground */
 const LAST_SORRY = 'I\'m sorry.';
+/** she has run him against the rock, and he is off her */
+const BUMP = 'Oof!';
 const SAYS = ['Sorry!', '...Sorry!', 'SORRY!', 'So sorry!'] as const;
 const BOX = { x0: 0, y0: 0, x1: 0, y1: 0 };
 
@@ -54,6 +57,9 @@ export class MothPiece implements StagePiece {
   /** he stands on the bud that shut over her (which bud's row, and how long, s) */
   stand: { m: Moth; t: number } | null = null;
   private lastY = 0;
+  /** the view's usual width (px), and is he too small in it now to run */
+  private usual = Infinity;
+  private small = false;
   /** how long each row has been shown whole (s) */
   private readonly looked: number[];
   private readonly got: number[][];
@@ -67,10 +73,10 @@ export class MothPiece implements StagePiece {
   constructor(host: PieceHost, rows: readonly MothRow[], great?: GreatMoth) { this.fresh = new FreshThumb(host); this.easy = host.easy; this.moon = great ? { at: great, t: NaN, x: great.x, y: great.y, ox: 0, oy: 0 } : null; this.moths = rows.map(newMoth); this.looked = rows.map(() => 0); this.got = rows.map((r) => (r.lift?.petals ?? []).map(() => 0)); this.sprung = rows.map((r) => r.buds.map(() => 9)); this.wide = rows.map((r) => r.buds.map(() => 0)); }
 
   /** from the second miss on she is kinder; from the fourth, all the way. Where he learns it (`free`), and on Easy, she is from the first: who kicks when the bud is open must meet her again */
-  private get soon(): number { const n = this.misses < 2 ? 0 : Math.min(1, (this.misses - 0.5) / 3.5); return this.easy || this.moths[this.last]?.row.free ? Math.max(LEARNS, n) : n; }
+  private get soon(): number { const n = this.misses < 2 ? 0 : Math.min(1, (this.misses - 0.5) / 3.5); const free = this.moths[this.last]?.row.free; return this.easy ? free ? MOTH.kind.easy : Math.max(LEARNS, n) : free ? Math.max(LEARNS, n) : n; }
   carries(): boolean { return !!this.on || !!this.edge || !!this.stand || !!this.moon && this.moon.t >= 0; }
   holdsHim(): boolean { return this.fresh.holds(); }
-  stops(): boolean { return !!this.parting; }
+  stops(): boolean { return !!this.parting || this.small; }
   ends(): boolean { return !!this.moon && this.moon.t > GREAT.ends; }
   ending(): boolean { return !!this.moon && this.moon.t >= 0; }
   step(dt: number, host: PieceHost) {
@@ -81,6 +87,7 @@ export class MothPiece implements StagePiece {
       if (O.t >= 0) {
         // (its eyes; its wings; and it goes up, with him, and the real moon stands small behind it)
         O.t += dt;
+        for (const m of this.moths) stepMoth(m, dt); // (she flies on, out of the picture)
         const u = Math.max(0, O.t - GREAT.flies);
         O.x += Math.min(170, 70 * u) * dt; O.y -= (Math.min(230, 150 * u) + (u > 0 ? 46 * Math.sin(O.t * GREAT.beat) : 0)) * dt;
         p.jumpsLeft = 0; p.vx = 0; p.vy = -110;
@@ -103,30 +110,30 @@ export class MothPiece implements StagePiece {
       }
       this.on = null; this.stand = null;
       for (const q of this.moths) if (p.x < q.row.x - 60) callMoth(q);
-      // (the whole gap once, as he comes to it: its buds, and where he has to get to)
-      this.moths.forEach((q, i) => {
-        const r = q.row, from = r.x - p.x;
-        if (!r.shows || this.looked[i] > LOOK.s + LOOK.back || from < 0 || from > LOOK.from || (!this.looked[i] && Math.abs(p.vx) < 60)) return;
-        this.looked[i] += dt;
-        BOX.x0 = p.x - 24; BOX.x1 = r.x1 + 230; BOX.y0 = r.y - 60; BOX.y1 = p.y + 40;
-        if (this.looked[i] > LOOK.s) { BOX.x0 = p.x - 40; BOX.x1 = p.x + 60; BOX.y0 = p.y - 90; }
-        host.frame({ ...BOX, wide: LOOK.wide, rate: LOOK.rate });
-      });
+      this.approach(dt, host);
     }
     else {
       // (where he learns it a fall costs nothing: back on the bank he left)
       const m = this.moths.find((q) => q.row.free && this.stood.x < q.row.x1 && p.x < q.row.x1 + 60 && p.y > q.row.y + FREE.deep);
       if (m && !this.on && !this.edge) { host.setBack(this.stood.x - FREE.back, this.stood.y); this.fresh.setBack(); return; }
     }
+    // (he misses the moon: it sinks to him. And on firm ground again it is where it was)
+    if (O && !(O.t >= 0)) {
+      const last = this.moths[this.moths.length - 1].row.x1, falls = !p.grounded && !this.on && !this.edge && this.stood.x > last && p.x > this.stood.x && p.y > this.stood.y + 6, gx = falls ? p.x : O.at.x, gy = falls ? p.y - 62 : O.at.y, d = Math.hypot(gx - O.x, gy - O.y), by = Math.min(d, (falls ? GREAT.sinks : 260) * dt);
+      if (d > 1) { O.x += ((gx - O.x) / d) * by; O.y += ((gy - O.y) / d) * by; }
+    }
+    // (before the great moon a fall costs nothing either: the end is no place to lose a heart)
+    if (O && !(O.t >= 0) && !p.grounded && !this.on && !this.edge && p.x > this.stood.x && O.x - this.stood.x < 1000 && p.x > this.moths[this.moths.length - 1].row.x1 && p.y > this.stood.y + FREE.moon) { host.setBack(this.stood.x - FREE.back, this.stood.y); this.fresh.setBack(); return; }
     const P = this.parting;
     if (P) {
-      if (p.grounded && partMoth(P, dt, p.x, p.y)) p.facing = 1;
+      if (p.grounded && partMoth(P, dt, p.x, p.y, host.platforms.find((q) => p.x > q.x - 20 && p.x < q.x + q.width + 20 && Math.abs(q.y - p.y) < 12)?.x)) p.facing = 1;
       if (P.mode === 'looks' && P.t > 0.5 && P.t - dt <= 0.5) this.said = { text: LAST_SORRY, t: -0.3 }; // (gone before she flies up through it)
       if (P.mode === 'gone') this.parting = null;
     }
     for (const m of this.moths) {
       const was = m.mode, spring = this.sprung[this.moths.indexOf(m)];
       stepMoth(m, dt, soon, p.x);
+      if (m !== this.on && m.mode !== 'shut' && m.mode !== 'bud') roundRock(m, host.platforms);
       const wide = this.wide[this.moths.indexOf(m)];
       for (let k = 0; k < wide.length; k++) { const goal = budOpens(m, k); wide[k] = goal > wide[k] ? Math.min(goal, wide[k] + 5 * dt) : Math.max(goal, wide[k] - 6 * dt); }
       for (let k = 0; k < spring.length; k++) spring[k] += dt;
@@ -143,6 +150,22 @@ export class MothPiece implements StagePiece {
     }
     if (this.edge) { p.jumpsLeft = 0; p.vx = 0; p.vy = -110; }
     if (this.on) { p.jumpsLeft = this.on.mode === 'lifts' ? 0 : 1; p.isDoubleJumping = false; p.vx = this.on.vx; p.vy = -110; } // (not falling: his leaf stays shut, glide.ts)
+  }
+  /** he walks toward a gap: she is in the picture long before its edge; and one gap is shown whole, once: the view eases out and back, and while he is too small in it he stands */
+  private approach(dt: number, host: PieceHost) {
+    const p = host.player, usual = (this.usual = Math.min(this.usual, host.view.w));
+    this.small = false;
+    this.moths.forEach((q, i) => {
+      const r = q.row, from = r.x - p.x, all = LOOK.out + LOOK.hold + LOOK.back;
+      if (q.mode !== 'wait' || from < 0 || from > LOOK.ahead) return;
+      if (r.shows && from < LOOK.from && this.looked[i] < all && (this.looked[i] > 0 || Math.abs(p.vx) > 60)) {
+        const t = (this.looked[i] += dt), u = Math.max(0, Math.min(1, t < LOOK.out ? t / LOOK.out : 1 - (t - LOOK.out - LOOK.hold) / LOOK.back)), k = u * u * (3 - 2 * u);
+        BOX.x0 = p.x - 24; BOX.x1 = r.x1 + 130; BOX.y0 = r.y - 60; BOX.y1 = p.y + 40;
+        const wide = LOOK.near + (LOOK.wide - LOOK.near) * k;
+        this.small = Math.min(wide, (BOX.x1 - BOX.x0 + 90) / usual) > LOOK.runs;
+        host.frame({ ...BOX, wide, rate: 14 });
+      } else { BOX.x0 = p.x - 50; BOX.x1 = r.x + 84; BOX.y0 = Math.min(r.y - 50, p.y - 90); BOX.y1 = p.y + 40; host.frame({ ...BOX, wide: LOOK.near, rate: 5 }); }
+    });
   }
   /** after the engine's own step: he hangs where she is; or he has kicked; or his hands close */
   places(host: PieceHost): boolean {
@@ -188,7 +211,8 @@ export class MothPiece implements StagePiece {
     }
     if (O && !m) {
       if (O.t >= 0) { const k = Math.exp(-0.2); O.ox *= k; O.oy = O.oy * k + (O.at.r * 0.66 + 74) * (1 - k); p.x = O.x + O.ox; p.y = O.y + O.oy; p.vx = 0; p.vy = 0; return true; }
-      if (!p.grounded && Math.hypot(p.x - O.x, p.y - 62 - O.y) < O.at.r) { O.t = 0; O.ox = p.x - O.x; O.oy = p.y - O.y; this.log.push({ t: host.t, what: 'moon', x: p.x, y: p.y }); sound.playKnock(); return true; }
+      // (whoever touches it holds it, with his paws up, his body or his feet: nobody falls past the moon with his face on it, READ-1)
+      if (!p.grounded && [18, 62, 112].some((h) => Math.hypot(p.x - O.x, p.y - h - O.y) < O.at.r + GREAT.near)) { O.t = 0; O.ox = p.x - O.x; O.oy = p.y - O.y; this.log.push({ t: host.t, what: 'moon', x: p.x, y: p.y }); sound.playKnock(); return true; }
     }
     if (this.edge) {
       // (up over it: first his arms, then his feet on top)
@@ -228,8 +252,10 @@ export class MothPiece implements StagePiece {
         // (a wall: she beats against it, and carries him no further that way)
         if (y > q.y && y - 60 < q.y + q.height) { const left = x < q.x + q.width / 2;
           // (too deep under the lip for his paws: he slides off her, and it is over at once: never hanging there with nothing to do)
-          if (left) { this.on = null; this.slid = true; restMoth(m); p.x = q.x - 18; p.y = y; p.vx = 0; p.vy = 200; this.log.push({ t: host.t, what: 'slid', x: p.x, y }); return true; }
-          m.x = (left ? q.x - 18 : q.x + q.width + 18) - this.ox; m.vx = 0; }
+          if (left) { this.on = null; this.slid = true; restMoth(m); m.vx = -260; m.vy = -60; m.bump = 0.5; this.said = { text: BUMP, t: 0.2 }; sound.playKnock(); p.x = q.x - 18; p.y = y; p.vx = 0; p.vy = 200; this.log.push({ t: host.t, what: 'slid', x: p.x, y }); return true; }
+          m.x = (left ? q.x - 18 : q.x + q.width + 18) - this.ox; m.vx = 0;
+            // (she has flown him back against the rock he came from: they bump, and she turns)
+            turnMoth(m); this.said = { text: BUMP, t: 0.2 }; sound.playKnock(); }
       }
       this.feet = y;
       p.x = m.x + this.ox; p.y = y; p.vx = m.vx; p.vy = 0;
@@ -330,6 +356,7 @@ function drawMoth(ctx: CanvasRenderingContext2D, m: Moth, t: number, held: boole
   const cross = m.mode === 'looks' ? Math.max(0.2, 1 - Math.max(0, m.t - 0.9)) : Math.min(1, m.kicks / 3), back = sulks(m) || m.mode === 'away', busy = held ? (m.t > mothHolds(m) ? 34 : 22) : m.mode === 'back' ? 26 : 11, flap = Math.sin(t * busy), look = Math.sign(hisX - m.x) || 1;
   ctx.save();
   ctx.translate(m.x, m.y + (m.mode === 'wait' ? 5 * Math.sin(t * 2.4) : 0));
+  if (m.bump > 0) { ctx.rotate(0.35 * Math.sin(m.bump * 40) * m.bump * 2); ctx.scale(0.88, 1.1); }
   ctx.rotate(m.mode === 'drop' ? 0.35 * Math.sin(m.t * 26) * Math.max(0, 1 - m.t) : Math.max(-0.2, Math.min(0.2, m.vx / 1200)));
   if (m.mode === 'bud') ctx.scale(1.16, 0.78); else if (m.mode === 'thrown' || m.mode === 'bursts') ctx.scale(0.9, 1.12);
   for (const s of [-1, 1]) {

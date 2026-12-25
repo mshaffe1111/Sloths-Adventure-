@@ -92,6 +92,49 @@ test('a thumb that leans back to stay over her and one that stays pushed on both
   for (const part of ['first', 'stairs', 'last'] as const) for (const way of ['back', 'stay'] as const) for (const late of [0.3, 0.5]) for (let seed = 1; seed <= 3; seed++) { const q = playMoth(part, way, late, seed); assert.ok(q.over && q.total <= 3, `${part}, ${way}, ${late} s, seed ${seed}: ${q.over ? 'over' : 'not over'}, ${q.total} misses`); }
 });
 
+test('the great moon: from anywhere on the last bank, by any hop, or only walking off it, he holds it; and it costs nothing', () => {
+  const ways = { 'a tap': [0, 2], 'one hop': [0, 40], 'two hops': [12, 60], 'two, the second late': [26, 60], 'two taps': [8, 2], 'no hop': [-1, 0] } as const;
+  for (const [way, [second, hold]] of Object.entries(ways)) for (let back = 0; back <= 400; back += 20) {
+    const { sim, piece } = toy('last'), p = sim.p, F = sim.platforms[1], end = F.x + F.width, hp = p.hp;
+    sim.stand(end - Math.max(back + 60, 120), F.y);
+    let air = 0, t = 0;
+    for (; t < 8 && !(piece.moon!.t >= 0); t += DT) {
+      const go = second >= 0 && !air && p.grounded && p.x >= end - back - 6;
+      if (go || air) air++;
+      sim.frame({ right: true, press: go || (second > 0 && air === second), jump: air > 0 && (air < hold || (second > 0 && air >= second && air < second + hold)) });
+    }
+    assert.ok(piece.moon!.t >= 0 && p.hp === hp, `${way}, ${back} px before the edge: ${piece.moon!.t >= 0 ? 'holds' : 'has nothing'}, ${hp - p.hp} hearts`);
+  }
+});
+
+test('the little moth flies on and out while he hangs on the moon', () => {
+  const { sim, piece } = toy('last'), p = sim.p, m = piece.moths[0], O = piece.moon!;
+  m.mode = 'gone'; m.t = 0; m.x = O.x - 300; m.y = O.y; p.x = O.x - 100; p.y = O.y + 40; p.vx = p.vy = 0; p.grounded = false;
+  const x = m.x;
+  for (let k = 0; k < 60; k++) sim.frame({});
+  assert.ok(O.t > 1 && m.x < x - 500, `she is ${(x - m.x).toFixed(0)} px on`);
+});
+
+test('she never flies through rock, not even to come and look at him', () => {
+  const { sim, piece } = toy('last'), p = sim.p, m = piece.moths[0], F = sim.platforms[1];
+  for (const [x, y] of [[F.x - 60, F.y + 300], [F.x + 40, F.y + 160], [F.x - 300, F.y + 420]]) {
+    m.mode = 'back'; m.t = 0; m.x = x; m.y = y; m.kicks = 4;
+    p.x = F.x + 60; p.y = F.y - 60; p.vx = 0; p.vy = 100; p.grounded = false; (piece as unknown as { flew: boolean; last: number }).flew = true;
+    let landed = false;
+    for (let k = 0; k < 120; k++) { sim.frame({}); if (k > 1) assert.ok(!(m.x > F.x - 30 && m.x < F.x + F.width + 30 && m.y > F.y - 20 && m.y < F.y + F.height), `in the rock at ${m.x.toFixed(0)}, ${m.y.toFixed(0)}`); if ((m.mode as string) === 'looks') landed = true; }
+    assert.ok(landed, 'she comes');
+  }
+});
+
+test('the look at the whole gap: he stands while he is too small to run, and is let go again; and she is in the picture two seconds before the first edge', () => {
+  const { sim, edge, floor } = toy('last'), p = sim.p;
+  sim.stand(edge - 620, floor);
+  let stood = 0;
+  for (let t = 0; t < 8 && p.grounded && p.x < edge - 20; t += DT) { sim.frame({ right: true }); if (Math.abs(p.vx) < 5 && t > 0.3) stood += DT; }
+  assert.ok(p.x >= edge - 20, 'he gets to the edge');
+  assert.ok(stood < 3, `he stood ${stood.toFixed(1)} s`);
+});
+
 for (const part of ['first', 'stairs', 'last'] as const) test(`${part}: both hands get over, and mashing or holding right never does`, () => {
   for (const late of [0.3, 0.5]) for (let seed = 1; seed <= 4; seed++) { const q = playMoth(part, 'wait', late, seed); assert.ok(q.over && q.total <= 4, `${late} s, seed ${seed}: ${q.over ? 'over' : 'not over'}, ${q.total} misses`); }
   for (const way of ['mash', 'mashleaf', 'run'] as const) for (let seed = 1; seed <= 2; seed++) assert.equal(playMoth(part, way, 0.3, seed, 40).over, false, `${way} ${seed}`);

@@ -11,15 +11,15 @@ import type { Beat, DirectLayout, Floor, Setting } from './lay.ts';
 
 export const MOTH_TOY = '8-95';
 /** the first bank's end; her line over a bank, and where she waits past its edge; how deep her buds stand under her line */
-export const MOTH_ROW = { edge: 620, line: 128, waits: 150, deep: 250, bank: 430, /** before the last gap: room for the look at it */ look: 720 } as const;
-export const FIRST_GAP = { gap: 700, up: 190, line: 214, waits: 140, bud: 170 } as const;
+export const MOTH_ROW = { edge: 900, line: 128, waits: 150, deep: 250, bank: 430, /** before the last gap: room for the look at it */ look: 640 } as const;
+export const FIRST_GAP = { gap: 700, up: 190, line: 214, waits: 140, bud: 170, near: 50 } as const;
 export const STAIRS = { first: 150, every: 230, rise: 50, on: 130, n: 2, near: 54, gap: 650, up: 460, /** beside the way up, this side and that */ petals: 56 } as const;
 /** each bud: how far on from where she waits, how much lower than the rest, how far on it throws her */
 export const LAST_GAP = { gap: 1200, enough: 3, holds: 1.8, buds: [{ at: 110, low: 0, on: 200 }, { at: 440, low: 60, on: 250, near: 36 }, { at: 560, low: -40, on: 150, near: 52 }, { at: 730, low: 20, on: 210, near: 36 }] } as const;
-export const GREAT_MOON = { off: 285, up: 150, r: 150, /** the stage goes on so far past the last bank: the view must be able to stay with them to the end */ sky: 1600 } as const;
+export const GREAT_MOON = { off: 262, up: 132, r: 150, /** the stage goes on so far past the last bank: the view must be able to stay with them to the end */ sky: 1600 } as const;
 
 const down = (x0: number, x1: number, y: number, H: number): Floor => ({ x0, x1, y, style: 'moss_stone', thin: H - y });
-const firstMoth = (a: number, b: number, F: number): MothRow => { const y = F - FIRST_GAP.line, x = a + FIRST_GAP.waits; return { x, y, x1: b - 40, buds: [{ x: x + FIRST_GAP.bud, y: y + MOTH_ROW.deep, on: 150, tells: true }], free: true }; };
+const firstMoth = (a: number, b: number, F: number): MothRow => { const y = F - FIRST_GAP.line, x = a + FIRST_GAP.waits; return { x, y, x1: b - 40, buds: [{ x: x + FIRST_GAP.bud, y: y + MOTH_ROW.deep, on: 150, near: FIRST_GAP.near, tells: true }], free: true }; };
 const stairsMoth = (a: number, b: number, F: number): MothRow => { const S = STAIRS, y = F - MOTH_ROW.line, x = a + MOTH_ROW.waits; return { x, y, x1: b - 40, buds: Array.from({ length: S.n }, (_, k) => ({ x: x + S.first + k * S.every, y: y + MOTH_ROW.deep - k * S.rise, on: S.on, rise: S.rise, near: S.near, ...(k === S.n - 1 ? { shuts: true as const } : { tells: true as const }) })),
   lift: { x: b + 120, y: F - S.up, petals: [270, 430].map((h, k) => ({ x: x + S.first + (S.n - 1) * S.every + (k % 2 ? -1 : 1) * S.petals, y: F - h })) } }; };
 const lastMoth = (a: number, b: number, F: number): MothRow => { const y = F - MOTH_ROW.line, x = a + MOTH_ROW.waits; return { x, y, x1: b - 40, enough: LAST_GAP.enough, holds: LAST_GAP.holds, parts: true, shows: true, buds: LAST_GAP.buds.map((q) => ({ x: x + q.at, y: y + MOTH_ROW.deep + q.low, on: q.on, ...('near' in q ? { near: q.near } : {}) })) }; };
