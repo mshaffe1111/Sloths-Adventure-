@@ -1,6 +1,7 @@
 # ENG-W5H: turnover (Fri 12-25, 5:41 PM ET)
 
 **State:** 9-5 Lava Steps in gray is done and proven: **3b4a96d06c0de37e3c25c3313de4a6e4f1251b51** on t-eng-w5h (base main f4ea3b3b5). The lead takes it, or 6d8215301 (the last one SCOUT-W7 has played, YES), for Matt's page tonight.
+**In paint too:** ART-W6's 4ffacfb83 is joined on this branch (their page is `--toy w95p`, stage 9-97; my 9-95 stays gray). I changed two lines of theirs: a step that holds him has its foot when it is red too. Play it: `w95play.mjs <out> --toy w95p`. Not run on the paint: drawcheck, a phone.
 **Next step:** the lead reads `reference/design/v2/w9-5-plan.md` (five questions at its foot). Then lay the real 9-5 in gray on World 9's ground.
 
 ## Where things are

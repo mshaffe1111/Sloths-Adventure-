@@ -232,7 +232,7 @@ function drawFlip(ctx: CanvasRenderingContext2D, x: number, y: number, s: { red:
   ctx.globalAlpha = was * a * (gone ? Math.max(1 - sinks, back) : 1);
   // (it gives a little under who lands)
   ctx.translate(x + (hot > 0.35 ? Math.sin(t * 46) * hot * 2.2 : 0), y + sinks * (1 - back) * 46 + (turn < 1 ? Math.sin(turn * Math.PI) * 7 : 0));
-  if (inCrust()) { paintStep95(ctx, x, y, s.red, hot, s.since, t, whole || s.hard ? Math.min(1, s.since / 0.7) : 0, !!s.hard); ctx.restore(); return; }
+  if (inCrust()) { paintStep95(ctx, x, y, s.red, hot, s.since, t, whole || s.hard ? Math.min(1, s.since / 0.7) : 0, !!(s.hard || s.holds)); ctx.restore(); return; }
   ctx.lineWidth = 3;
   ctx.lineJoin = 'round';
   // (a foot under it: it holds him, whatever its color)

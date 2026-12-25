@@ -1,6 +1,6 @@
 /**
  * THE CRUST'S PAGE, PLAYED ON THE BUILT PAGE by a touch, in real time, both ways up (9-5 in gray; ENG-W5H):
- *   node tools/testlink/w95play.mjs <out dir> [--thumb good|late|child|never] [--way sketch|five|hunt|jump|lead|last] [--easy] [--only upright|sideways] [--shots]
+ *   node tools/testlink/w95play.mjs <out dir> [--thumb good|late|child|never] [--way sketch|five|hunt|jump|lead|last] [--easy] [--only upright|sideways] [--shots] [--toy w95p]
  * good: thinks ahead by the scout's rules (tools/engine/flipwall.mjs), a flick a hop. late: the same, but 0.25 to 0.6 s late with each. child: runs for the nearest red one, looks only where the boulder leans
  * now, flicks askew and dawdles. never: thinks ahead, with one finger that never leaves the glass. Exit 1 when the way out was not reached or a page error came.
  */
@@ -11,9 +11,11 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { step as beat } from '../engine/flipwall.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const here = path.dirname(fileURLToPath(import.meta.url)), dist = path.join(here, 'dist-toy-w95');
+const here = path.dirname(fileURLToPath(import.meta.url));
 const out = process.argv[2], arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; }, has = (k) => process.argv.includes(`--${k}`);
 const thumb = arg('thumb', 'good'), only = arg('only', '');
+// (--toy w95p: the painted page)
+const dist = path.join(here, `dist-toy-${arg('toy', 'w95')}`);
 fs.mkdirSync(out, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.webm': 'audio/webm' };
 const srv = http.createServer((q, r) => {
