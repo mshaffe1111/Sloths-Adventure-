@@ -10,7 +10,7 @@ real; the first surprise is not, because I knew the earlier version. **No sound.
 ## For Matt's phone: YES, with one small picture added first: a thumb lifting
 
 **Why the picture.** Somebody who puts a thumb down at the start and keeps it there never sees that LETTING GO shuts his eyes.
-I held it for 58 s: she came six more times after the free one, five hearts went, and a life was gone at about 52 s (`held.jpg`).
+I held it for 58 s: after the free visit she took him five times, a heart each, and a life was gone at about 52 s (`held.jpg`).
 All he is told is "Now. Shut." and twice "She only stops when your eyes are shut.". Both say what, neither says how.
 Show it at the free first visit, when it costs nothing.
 
