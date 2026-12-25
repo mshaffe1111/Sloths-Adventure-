@@ -1,7 +1,7 @@
 <!-- the first line is the pull request's title; the text starts under it -->
 # 0.10.26: "Three stars at the top": he waits after a fall, 7-8's third star, faster loading
 
-**0.10.26, "Three stars at the top"**. Head: `t-eng-w6a-26`, frozen at `d19f04f2c11a4179a9777834a4b73b4758993401` (tree `e3a499a472529945862654a83e5dad4e9486c28c`). Its full run on GitHub, 51855490143: STILL RUNNING when this was written (started 5:10 PM ET); do not merge before it is 37 of 37. The last commit that changes play is `ece8cc786`; after it come only the picture lists and the version. Built on 0.10.25 (PR #102, main `f4ea3b3b5d093c174d96db1c55388dc966ad3fb5`, which is in it).
+**0.10.26, "Three stars at the top".** Head: `t-eng-w6a-26`, frozen at `d19f04f2c11a4179a9777834a4b73b4758993401` (tree `e3a499a472529945862654a83e5dad4e9486c28c`). Its full run on GitHub: 51855490143: STILL RUNNING (started 5:10 PM ET); do not merge before it is 37 of 37. The last commit that changes play is `ece8cc786`; after it come only the picture lists and the version. Built on 0.10.25 (PR #102, main `f4ea3b3b5d093c174d96db1c55388dc966ad3fb5`, which is in it).
 **Merging:** please use **"Create a merge commit"** (the other two buttons would stop the live site from publishing).
 
 ## What a player gets
@@ -28,37 +28,44 @@
 | `b0aaca573` | ENG-BOTS2 | 2-2's breathing ponds |
 | `08cea78d8` | DIRECT-63 | His sound pack in two: what he does himself first, the rest once he stands and before the music; a sound that is not in is silent, never late |
 | `ece8cc786` | DIRECT-59 | THE HELD THUMB, above; one commit, can be taken out alone |
-| `0ed7a9fe8` | ENG-W6MUD | The picture lists of all 102 levels recorded again on the last tree that changes play: the new small sheet on all, the guardians' two sheets off 93 and 76 levels; a new test keeps them off |
+| `0ed7a9fe8` | ENG-W6MUD | The picture lists of all 102 levels recorded afresh on the joined tree; a test that no list names a guardians' sheet its level does not draw |
 | `d19f04f2c` | REL-52 | Version 0.10.26 and What's New |
 
 ## The checks
 | Check | On | By | Result |
 |---|---|---|---|
-| Every join read a second time, line by line | up to `ece8cc786` | REL-52 | no line lost, no test deleted or skipped, no known list grew; three replaced sheet lists name fewer sheets, a new test holds the rule both ways (CHECKED) |
+| Every join read a second time, line by line | all of it, `d19f04f2c` | REL-52 | no line lost, no test deleted or skipped, no known list grew; replaced sheet lists name fewer sheets, a new test holds the rule both ways; the river tests stand on other seeds at the same bounds, with new rows over seeds nobody picked, and the seeds that went out still cross (CHECKED) |
 | Who draws from the guardians' sheets | `0d890fc33` | REL-52 | every drawing looked up: only what the loader knows (CHECKED) |
-| Types, generality, known lists, picture sizes, times, chunk sizes; every test file in one of the twelve parts, once | `e004d8098` | REL-52 | pass; 1,322 files (CHECKED) |
+| Types, generality, known lists, picture sizes, times, chunk sizes, the new list check | `d19f04f2c` | REL-52 | pass (CHECKED) |
+| The picture lists | `d19f04f2c` | REL-52 | 102 levels, none empty, all 792 files there; what went is the two guardians' sheets (93 and 76 levels) and the dressing sheets of Worlds 3 to 7; asked over 1,632 builds, no level draws a guardians' sheet that its list lacks (CHECKED) |
 | 2-2's pond: its seven tests; the pads change on 2-2 alone, of 102 levels; a restart sets them back; the new proof of the test player's skill, broken on purpose | `0949a72e1` | REL-52 | 7 of 7; and red as it must be when broken (CHECKED) |
-| 4-4 with a real thumb laid down for 12 s and never lifted, upright and sideways | live 0.10.25 against `ece8cc786` | REL-52 | live: three lives, game over; now: one life, Dot's line after 0.8 to 0.9 s, a new push moves him (CHECKED) |
+| 4-4 with a real thumb laid down for 12 s and never lifted, upright and sideways | live 0.10.25 against `d19f04f2c` | REL-52 | live: three lives, game over; now: one life, Dot's line after 0.8 to 0.9 s, a new push moves him (CHECKED) |
 | The sound pack | `08cea78d8` | REL-52 | 278 takes are 160 and 118, byte for byte the same (CHECKED) |
 | Everyone who sets him down says whether it is a loss or the way on | `ece8cc786` | REL-52 | each read at its place; a test holds the list (CHECKED) |
 | 7-8 climbed whole on the built page, before and after, both ways up | `5aed15dff` | ENG-W6A | two stars live, three with the cure, all five hearts kept (REPORTED) |
-| The whole suite and every gate, run 51855490143 | `d19f04f2c`, the frozen commit | GitHub | STILL RUNNING when this was written (started 5:10 PM ET); do not merge before it is 37 of 37 |
-| The same before it, run 51851057777 | `ece8cc786`, everything but the lists and the version | GitHub | 36 of 37 jobs green; the one red is the picture lists' new check, red as it must be before they were recorded (CHECKED) |
-| The same before that, run 51846036264 | `0949a72e1`, up to 2-2's ponds | GitHub | 36 of 37, the same one red (CHECKED) |
-| The picture lists, compared level by level with the old ones | `0ed7a9fe8` | ENG-W6A | 102 levels; the new sheet on all; nothing lost but the guardians' two sheets; every file named is there (REPORTED) |
-| The lists' check on the built page, 10 levels; types; 123 tests on the lists, the version and the words; generality, known lists, picture sizes; the build and its chunk sizes; What's New looked at both ways up | `d19f04f2c` | ENG-W6A | PASS (REPORTED) |
+| The whole suite and every gate, run 51855490143 | `d19f04f2c`, the frozen commit | GitHub | STILL RUNNING (started 5:10 PM ET); do not merge before it is 37 of 37 |
+| The same before the lists, runs 51846036264 and 51851057777 | `0949a72e1`, `ece8cc786` | GitHub | 36 of 37 jobs green each; the one red both times is the new list check, which waited for the lists (CHECKED) |
 | Paint check, three parts, 102 stages; tierBots, all 320 runs of the record; the engine tools' tests; the 1-1 seed check; padRide with the ponds' new proof | `ece8cc786`, before the lists and the version | REL-52 | PASS, no known breach left; 9 of 9; 66 of 66; 161 of 161 seeds clean on both settings; 27 of 27 (CHECKED) |
 | The layout lock, 3,264 builds | `b0aaca573`, up to 2-2's ponds | ENG-W6A | no layout moved (REPORTED). With the sound pack and the held thumb: STILL RUNNING |
-| Draw gate, all its levels; clip, 46 known, none new | `e004d8098` | ENG-W6A | PASS (REPORTED); asked again on the frozen commit by run 51855490143 |
-| Slots, green, coverage, rolled layouts, keyboard | `ece8cc786` | GitHub | green in run 51851057777 (CHECKED); again in run 51855490143 |
+| Draw gate, all its levels; clip, 46 known, none new | `e004d8098` | ENG-W6A | PASS (REPORTED) |
+| Draw gate, clip, slots, green, keyboard, coverage | `d19f04f2c` | GitHub | STILL RUNNING in 51855490143; green on `ece8cc786` in run 51851057777 but for the lists (CHECKED) |
+| The lists' check on the built page, 10 levels; types; 123 tests on the lists, the version and the words; the build and its chunk sizes; What's New looked at both ways up | `d19f04f2c` | ENG-W6A | PASS (REPORTED) |
+| Every test file the held thumb can reach, 637 of them | `ece8cc786` | ENG-W6A | STILL RUNNING, 620 done, no red (REPORTED) |
 | Played by touch on the frozen commit | `d19f04f2c` | the lead | OPEN: the lead's line |
 
 ## Play Store §6
-STILL RUNNING at REL-52 on the frozen commit: store build, a finished 0.10.25 save, sound, turning, no dead ends.
+| # | Item | Proof |
+|---|---|---|
+| 1, 2 | Insets; Back on a new screen | clipcheck PASS on `e004d8098`, 46 known, none new (REPORTED); on the frozen commit STILL RUNNING in 51855490143; no new screen |
+| 3, 4 | Nothing sent, nothing loaded from the web | the store build of `d19f04f2c`: "Store build check passed", no tracking, ads, collector, service worker or outside addresses; both sound packs are in it (CHECKED) |
+| 5 | Sound stops in the background | 1-2, 2-2, 4-4, 5-1, 7-7, 7-8 and 9-3 on the page of `d19f04f2c`: on while he plays, stopped while the app is away, on again after Resume (CHECKED) |
+| 6 | Leaving, coming back and rotating keep the place | the same seven, turned sideways and back, sent away, brought back: place, flag, lives, hearts, score and petals stay, no page error (CHECKED) |
+| 7 | No dead ends | the level check with "is there a way back?" on `d19f04f2c`: 4-4, 4-9, 7-1, 7-2, 7-4, 7-6, 7-7, 7-8, both settings, pass (CHECKED); the lock up to 2-2's ponds: no layout moved (REPORTED); with the held thumb STILL RUNNING |
+| 8 | Saves survive | a finished 0.10.25 save (100 stages, 47 finds, 100 trophies) opened on the store build of `d19f04f2c`: 126 keys, none lost, none changed, every find and medal there, no page error (CHECKED) |
 
 ## Not checked, and known
 - **The bots' record passes on a larger sample than before, and exactly on its bound.** The expert on Normal in 1-1 is put back 80 times on layouts 1 to 160: 0.50 a run, and 0.50 is the most allowed. The old sample was layouts 1 to 40; there he has 25, 0.63 a run (18 before this change), which would be over. The lead ruled for 160 before they were run, because forty say more about luck than about him; on layouts 41 to 160 nothing rose (57 before, REPORTED; 55 now, CHECKED). The bound itself is untouched.
-- **The lists' own tool** (`recordfiles --check`) was run on 14 of the 102 levels, all those changed by hand among them; the lists themselves come from this very tree. 
+- **The lists' own tool** (`recordfiles --check`): run on 14 of the 102 levels, all those changed by hand among them; the lists themselves were recorded on `ece8cc786`
 - **For later:** whoever opens the world map still fetches one of the guardians' sheets (507 KB) for one small picture of World 10.
 - **No phone;** the slow line is a slowed line in a browser.
 - **A slow line is still slow:** 26 to 30 seconds from the tap, and a brand-new player waits about 31 seconds for the title before that.
