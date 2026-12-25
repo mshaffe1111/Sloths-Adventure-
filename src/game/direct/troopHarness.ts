@@ -60,7 +60,7 @@ function catchLayout(s: Setting, level: boolean): DirectLayout {
   const x6 = m5 + 560, p6 = M5 - 330, xA = x6 + D, yA = p6 - UP, xB = xA + 440, y6 = yA - 160, xC = xB + (level ? 420 : 460), y7 = y6 - (level ? 170 : 80), l5 = level ? xC + 215 : l4, L5 = level ? y7 + 270 : L4;
   const W = l5 + 1640 + (level ? 760 : 0);
   if (level) floors.push(block(x3 + D * 2 + 30, x3 + D * 2 + 290, p3 - UP - 400, 40), block(l4, x5 + 110, L4, 40), block(m5, x6 + 110, M5, 40));
-  floors.push(block(0, 2600 + IN, F0, 300), block(2560 + IN, 2600 + IN, F0 - 420, 420), block(l1, x2 + 330, L1, 40), block(l2, x3 + 110, L2, 40), block(l3, eC, L3, 40), block(lm, x4 + 110, LM, 40), block(l5, W, L5, 60));
+  floors.push(block(0, 2600 + IN, F0, 300), block(2560 + IN, 2600 + IN, F0 - 420, 420), block(l1, x2 + 330, L1, 40), block(l2, x3 + 110, L2, 40), block(l3, eC, L3, 40), block(lm, x4 + 110, LM, 40), block(l5, W, L5, 40));
   // (the pair: one's eyes, then the other's, and then both shut for a breath)
   const eye = easy ? 1.5 : 1.3, every = eye * 2 + 1;
   return {
