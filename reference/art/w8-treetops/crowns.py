@@ -1,6 +1,6 @@
 """8-6's TREETOPS as whole crowns (ART-W6, 12-24), out of our own painted trees: the mangrove (w1-1109/M-10-c), the strangler fig (M-10-a), the berry bush (M-12-i), the ceiba (M-09-a). $0, no generation.
 Each crown is cut from its tree, its rim its own leaves; turned to one night by how light each leaf is; and lit by one moon from above as a few great round clumps: pale on top, dark underneath, so that a lower crown always stands
-light before the dark of the one over it.   python3 crowns.py <repo> <out dir> -> crowns.webp, crowns.json {name: [x, y, w, h in the picture, and its rim from its middle: 48 angles, px]}, look.jpg"""
+light before the dark of the one over it.   python3 crowns.py <repo> <out dir> -> crowns.webp, crowns.json {name: [x, y, w, h in the picture, and its rim: px from its middle and from its top]}, look.jpg"""
 import sys, json, math
 import numpy as np, cv2
 from PIL import Image
@@ -61,14 +61,13 @@ def pack():
     for n in names:
         h, w = parts[n].shape[:2]
         if x + w > W_: x, y, hh = 0, y + hh + 4, 0
-        al = parts[n][..., 3] > 110; rim = []
-        cx, cy = w / 2, h * .62
-        for k in range(48):
-            an = k / 48 * 2 * math.pi; c, s_ = math.cos(an), math.sin(an); r = 0
-            for q in np.arange(4, w, 1.5):
-                u, v = int(cx + c * q), int(cy + s_ * q)
-                if 0 <= u < w and 0 <= v < h and al[v, u]: r = q
-            rim.append([round((cx + c * r - w / 2) / HI, 1), round((cy + s_ * r) / HI, 1)])
+        # (its whole outline from above and from the sides: the top leaf of 52 columns, the outermost ones of every 9th row; by angles from its middle the ends of the wide crowns were missed, and stood 40 px out over a steep slope)
+        al = parts[n][..., 3] > 110; w_ = al.shape[1]; h_ = al.shape[0]; rim = []; cols = [int(q) for q in np.linspace(1, w_ - 2, 52)]
+        for c in cols:
+            if al[:, c].any(): rim.append([round((c + .5 - w_ / 2) / HI, 1), round(int(al[:, c].argmax()) / HI, 1)])
+        for y_ in range(4, h_ - 1, 14):
+            on_ = np.where(al[y_])[0]
+            if len(on_): rim += [[round((int(q) + .5 - w_ / 2) / HI, 1), round(y_ / HI, 1)] for q in (on_[0], on_[-1])]
         at[n] = {'box': [x, y, w, h], 'rim': rim}; x += w + 4; hh = max(hh, h)
     more = {}
     for n, p in (('trunk', trunk), ('sprig0', sprigs[0]), ('sprig1', sprigs[1])):

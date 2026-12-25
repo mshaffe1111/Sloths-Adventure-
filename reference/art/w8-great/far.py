@@ -1,5 +1,5 @@
-"""8-6: THE LIT WINDOW IN ITS FAR TREE, and THE BOUGH THAT THROWS HIM (ART-W6, 12-24). The tree is World 1's giant ceiba (M-09-a), far off and blue with night; the round window is cut out of grandma's
-door's picture (story/plates/grandma-door), its glass taken out, so that somebody can walk behind its bars; the bough is World 2's limb (w2-props limbShort), by moonlight. Nothing bought.
+"""8-6: THE LIT WINDOW IN ITS FAR TREE, and THE BOUGH THAT THROWS HIM (ART-W6, 12-24). The tree is World 1's giant ceiba (M-09-a), far off and blue with night; the window is a tall narrow opening in its own
+wood (the hollow stump M-06-a), dark or with a candle's light in it: she who walks there is only a shape; the bough is World 2's limb (w2-props limbShort), by moonlight. Nothing bought.
     python3 far.py <game tree> <out dir>   -> far.webp, far.json, look-far.jpg"""
 import csv, json, re, sys
 import cv2, numpy as np
@@ -17,11 +17,12 @@ t = flat(A[..., :3] @ W3, on, 50); first = np.where(on.any(0), on.argmax(0), H);
 v = .22 + .34 * t + crown * (.26 * (1 - dep) - .10 * dep); xx = np.mgrid[0:H, 0:W][1]; v = v + (1 - crown) * .10 * np.clip(1 - np.abs(xx - 577) / 130, 0, 1)
 c = ramp(v, [(12, 22, 44), (20, 36, 66), (34, 58, 94), (58, 90, 130), (104, 142, 180)]); a = A[..., 3] * np.clip((1.0 - yy) / .09, 0, 1); T = np.dstack([c, a])
 up, low = T[:1227], T[1227:]; tree = np.vstack([fit(up, K * HT), cv2.resize(fit(low, K * HT, K * HT * 1.7), (round(W * K * HT), round(523 * K * HT * 1.7)))])
-# ---- the window: its wood kept, its glass out
-P = np.asarray(Image.open(S + 'story/plates/grandma-door.webp').convert('RGBA').crop((1728, 1912, 1878, 2088))).astype(np.float32); h, w = P.shape[:2]; y_, x_ = np.mgrid[0:h, 0:w].astype(np.float32)
-cx, cy, rx, ry = 72.5, 89.5, 64.5, 74.5; r = np.hypot((x_ - cx) / rx, (y_ - cy) / ry); ring = np.clip((1 - r) * 40, 0, 1)
-glass = np.clip((.735 - np.hypot((x_ - 76) / rx, (y_ - 90) / ry)) * 40, 0, 1) * (1 - np.maximum(np.clip(5.2 - np.abs(x_ - 76), 0, 1), np.clip(4.8 - np.abs(y_ - 91), 0, 1)))
-P[..., :3] *= np.array((.86, .74, .62)); P[..., 3] = 255 * ring * (1 - glass); win = fit(P, .8)
+# ---- the window: a tall narrow opening in the trunk's own wood, the hollow stump's (M-06-a) left side and its mirror a little narrower (mushrooms grow over the right one); blue with night like its tree
+P = np.asarray(Image.open(S + 'w1-1109/M-06-a.png').convert('RGBA').crop((360, 100, 488, 440))).astype(np.float32); right = cv2.resize(P[:, ::-1], None, fx=.86, fy=1, interpolation=cv2.INTER_AREA); P = np.hstack([P, right]); h, w = P.shape[:2]
+half = [(188, 50), (172, 74), (152, 98), (132, 128), (117, 164), (113, 200), (121, 236), (139, 266), (164, 290), (188, 297)]; hole = [(x - 60, y) for x, y in half] + [(128 + (188 - x) * .86, y + 5 * np.sin(y / 40)) for x, y in half[::-1]]
+m = np.zeros((h, w), np.uint8); cv2.fillPoly(m, [np.int32(hole)], 255, cv2.LINE_AA); inn = nd.gaussian_filter(m / 255., 1.6); far = nd.distance_transform_edt(m < 128)
+t = flat(P[..., :3] @ W3, np.ones((h, w), bool), 30); v = .30 + .44 * t; c = ramp(v, [(12, 22, 44), (20, 36, 66), (34, 58, 94), (58, 90, 130), (104, 142, 180)])
+lit = np.exp(-far / 13.) * (.45 + .75 * t) * (.55 + .45 * np.linspace(0, 1, h)[:, None]); c = c + lit[..., None] * np.array((120, 100, 62.)); P = np.dstack([np.clip(c, 0, 255), 255 * np.clip((36 - far) / 16, 0, 1) * (1 - inn)]); win = fit(P[8:334], .52)
 # ---- the bough
 for q in csv.reader(open(root + '/reference/art/CATALOG-MASTER.csv')):
     if q[0] == 'w2-props#limbShort': f, *g = re.match(r'(\S+?)#\S+ \((\d+),(\d+) (\d+)x(\d+)\)', q[2]).groups(); g = [int(n) for n in g]
