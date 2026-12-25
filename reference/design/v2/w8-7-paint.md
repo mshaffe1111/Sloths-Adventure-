@@ -3,13 +3,13 @@
 
 ## In the toy, in paint ($0, nothing generated)
 **All of 8-7 plays in its own paint, behind the builder's switch:** `npx vite --port 4712`, then in the address `?fixture=sleepwalk&paint`, and `&way=level` for the whole round. Or as a page of its own, as it goes on a phone: `python3 tools/testlink/build.py --toy w87p` (four ways to choose; built only, put nowhere). It is in no menu, and Matt's page (`--toy w87`) stays gray and does not load the picture. **Nothing gray is left in it** (Fri 12-25).
-- **One picture,** `src/assets/w8/sleepers.webp` (413 KB, catalog row `w8#sleepers`), put together by `reference/art/w8-sleepers/sleepers.py`; painted by `src/game/sleepArt.ts`. The engine paints the night, the banks and the creeper itself, as on every World 8 level.
+- **One picture,** `src/assets/w8/sleepers.webp` (422 KB, catalog row `w8#sleepers`), put together by `reference/art/w8-sleepers/sleepers.py`; painted by `src/game/sleepArt.ts`. The engine paints the night, the banks and the creeper itself, as on every World 8 level.
 - **The paint moves no floor:** `sleepPaint.test.ts` holds it for all eight parts of the toy. (One bank more, behind the last tree, where nobody comes.)
 - Look: `reference/art/w8-sleepers/phone-upright.jpg` (at a phone's own size), `still-upright.jpg`, `still-sideways.jpg`, `hammock.jpg`, `roll-yawn-sleep.jpg`, `the-seven.jpg` (the whole picture).
 
 | | From | How |
 |---|---|---|
-| Walking asleep | 2-3's walking frames, 3-9's pup | eyes one soft arc, the duckling's beak shut; one of a kind has a cap, the other a blanket; the striped cap is the pup's alone; a thin rim of moonlight round each, or the brown ones go under in the dark trunk |
+| Walking asleep | 2-3's walking frames, 3-9's pup | eyes one soft arc, the duckling's beak shut; one of a kind has a cap, the other a blanket; the striped cap is the pup's alone; a thin rim of moonlight on the top of each, nearly gone at the feet, or the brown ones go under in the dark trunk |
 | Climbing | 2-3's *paddling* frames, the pup's standing one | turned nose up, their arms ahead |
 | Sitting asleep | the little ones who sit in the reeds in 2-8; the duckling's and the otter's heads as they walk | sad there, in cages; so all seven sleep happily, and are the same seven as in 8-8's nest (ENG-W6LIGHTS) |
 | The pale picture of him | he himself, the hammock or standing, turned to moonlight | as light before the dark wood as before the trunk (`drawPale`) |

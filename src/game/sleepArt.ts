@@ -97,8 +97,8 @@ export const drawThing = (c: G, n: 'stump' | 'post' | 'float' | 'bush' | 'knot',
 /** the pond at night: deep, a line of moonlight where the air begins */
 export function drawPond(c: G, x0: number, x1: number, y: number, t: number) {
   // (behind the banks: it runs in under them on both sides)
-  const a = x0 - 60, w = x1 - x0 + 120, deep = once('pond', 4, 460, (g) => { const f = g.createLinearGradient(0, 0, 0, 460); f.addColorStop(0, '#2a6d9e'); f.addColorStop(0.08, '#1b5484'); f.addColorStop(0.35, '#133c66'); f.addColorStop(1, '#0b2346'); g.fillStyle = f; g.fillRect(0, 0, 4, 460); });
-  c.drawImage(deep, a, y, w, 460); c.fillStyle = 'rgba(206,230,255,.8)'; c.fillRect(a, y - 1, w, 2.5);
+  const a = x0 - 60, w = x1 - x0 + 120, deep = once('pond', 4, 520, (g) => { const f = g.createLinearGradient(0, 0, 0, 520); f.addColorStop(0, '#2a6d9e'); f.addColorStop(0.08, '#1b5484'); f.addColorStop(0.35, '#133c66'); f.addColorStop(1, '#0b2346'); g.fillStyle = f; g.fillRect(0, 0, 4, 520); });
+  c.drawImage(deep, a, y, w, 520); c.fillStyle = 'rgba(206,230,255,.8)'; c.fillRect(a, y - 1, w, 2.5);
   for (let k = 0; k < 4; k++) { const n = 16 + 9 * (k % 3), x = x0 + 6 + ((k * 37 + t * (k % 2 ? 5 : -5) + 1e4) % Math.max(1, x1 - x0 - n - 12)); c.fillStyle = 'rgba(176,216,250,.3)'; c.fillRect(x, y + 8 + k * 8, n, 1.8); }
 }
 export type Pose = /** a walking step, and the other */ 'a' | 'b' | /** up a stair */ 'c' | /** sitting down */ 's';
