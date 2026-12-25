@@ -9376,6 +9376,7 @@ export class GameEngine {
     l.held = now;
     // (a jump that comes after the press that ended it is his, not the look's: a step and a jump are one thing to a thumb)
     if (l.cut && fresh & HELD_JUMP) l.jump = true;
+    if (l.keeps && this.input.state.jumpPressed) l.flick = { lean: this.input.state.jumpLean ?? 0, slant: this.input.state.jumpSlant ?? 0 }; // (ENG-W5G: the newest one)
     if (l.runs) for (const q of this.pieces) if (q.kind === 'tide' || q.kind === 'turn') q.step(dt, this.pieceHost);
     // (Dot's cards wait for it, but not the line it goes with: ENG-W7DIG)
     if (!l.said) this.pieceHost.show();
@@ -9386,7 +9387,9 @@ export class GameEngine {
     this.travelLook = null;
     // (the press that ended it is spent; a direction still held walks him on; a jump since then is given him now: thrown away, it walked him off the lip)
     this.input.dropPresses();
-    if (l.jump) this.jumpBufferTimer = this.forgive.buffer;
+    // (ENG-W5G: the flick it kept is made now, as the thumb made it: whole height and lean, on the frame that follows)
+    if (l.flick) { const down = this.input.state.jumpHeld; this.input.triggerTouchUp(l.flick.lean, undefined, l.flick.slant); if (!down) this.input.releaseTouchUp(); }
+    else if (l.jump) this.jumpBufferTimer = this.forgive.buffer;
   }
   // [/ENG-W6TIDE]
 

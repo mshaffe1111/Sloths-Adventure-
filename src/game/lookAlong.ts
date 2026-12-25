@@ -10,8 +10,10 @@ import type { Platform } from './types.ts';
 
 export interface Eye { x: number; y: number }
 /** the picture's way: the middle of the picture goes through `path`, `go` s there, `hold` s on its end, `back` s home */
-export interface TravelRow { path: ReadonlyArray<readonly [number, number]>; go: number; hold: number; back: number; /** from the way's end, after `stay` s, on to a second place in `on` s: `hold` is then on that one */ then?: { at: readonly [number, number]; stay: number; on: number }; /** the water goes on running while the rest is held (a wheel's) */ runs?: true; /** a line goes with it: its card stays up (SAY_LOOK) */ said?: true }
+export interface TravelRow { /** (ENG-W5G) a jump made while it runs is kept, the newest one, and done the moment it is home; and home is `quick` s off (TRAVEL.quick) */ keeps?: true; quick?: number; path: ReadonlyArray<readonly [number, number]>; go: number; hold: number; back: number; /** from the way's end, after `stay` s, on to a second place in `on` s: `hold` is then on that one */ then?: { at: readonly [number, number]; stay: number; on: number }; /** the water goes on running while the rest is held (a wheel's) */ runs?: true; /** a line goes with it: its card stays up (SAY_LOOK) */ said?: true }
 export interface Travel extends TravelRow {
+  /** (ENG-W5G) the jump it keeps */
+  flick?: { lean: -1 | 0 | 1; slant: -1 | 0 | 1 };
   /** the whole way, from where the picture stood; how far along it each point is, and its length (px) */
   pts: Array<readonly [number, number]>; at: number[]; len: number;
   t: number;
@@ -43,10 +45,11 @@ export function along(l: Pick<Travel, 'pts' | 'at'>, d: number): [number, number
   return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
 }
 export const travelTime = (l: TravelRow): number => l.go + (l.then ? l.then.stay + l.then.on : 0) + l.hold + l.back;
+const quickOf = (l: TravelRow): number => l.quick ?? TRAVEL.quick;
 /** the picture's middle now */
 export function travelEye(l: Travel): Eye {
   const home = (p: Eye, u: number): Eye => ({ x: p.x + (l.from.x - p.x) * soft(u), y: p.y + (l.from.y - p.y) * soft(u) }), last = l.pts[l.pts.length - 1], end = { x: last[0], y: last[1] };
-  if (l.cut) return home(l.cut, (l.t - l.cut.t) / TRAVEL.quick);
+  if (l.cut) return home(l.cut, (l.t - l.cut.t) / quickOf(l));
   const n = l.then, far = n ? { x: n.at[0], y: n.at[1] } : end, off = l.go + (n ? n.stay : 0), there = off + (n ? n.on : 0);
   if (l.still) return l.t >= travelTime(l) - 0.05 ? l.from : l.t < there ? end : far;
   if (l.t >= there + l.hold) return home(far, (l.t - there - l.hold) / l.back);
@@ -60,9 +63,9 @@ export function travelEye(l: Travel): Eye {
 /** one step, `press`: a new press came; false once the picture is home */
 export function stepTravel(l: Travel, press: boolean, dt: number): boolean {
   const all = travelTime(l);
-  if (press && !l.cut && l.t < all - TRAVEL.quick) l.cut = l.still ? { t: l.t - TRAVEL.quick, ...l.from } : { t: l.t, ...travelEye(l) };
+  if (press && !l.cut && l.t < all - quickOf(l)) l.cut = l.still ? { t: l.t - quickOf(l), ...l.from } : { t: l.t, ...travelEye(l) };
   l.t += dt;
-  return l.cut ? l.t < l.cut.t + TRAVEL.quick - 1e-6 : l.t < all - 1e-6;
+  return l.cut ? l.t < l.cut.t + quickOf(l) - 1e-6 : l.t < all - 1e-6;
 }
 
 /** A LINE THAT LOOKS AT WHAT IT SPEAKS OF (direct/lay.ts Say.look, ENG-W7DIG): over to it, long enough to see it, and home; none if it stands well inside his picture already. He stays in the picture at its edge, or nobody sees where it is from him */

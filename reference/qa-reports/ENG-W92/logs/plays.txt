@@ -1,20 +1,20 @@
-finger on the built page, second pass (Normal unless it says Easy):
-upright, hand sure: up in 39.9 s; holes 13, floated 6, thrown at 7, 12, 19, 25, 32 s, fell 3, sat in the heat 0, petals 20, helped 0, out of the picture 0 of 787 looks (0 px), hearts lost 0; longest still 3.5 s; the view 521 x 1128
-sideways, hand sure: up in 38.1 s; holes 13, floated 5, thrown at 6, 12, 19, 24, 31 s, fell 2, sat in the heat 0, petals 19, helped 0, out of the picture 0 of 865 looks (0 px), hearts lost 0; longest still 3.1 s; the view 1333 x 616
-upright, hand child: up in 61.0 s; holes 21, floated 5, thrown at 7, 16, 27, 53 s, fell 2, sat in the heat 0, petals 20, helped 0, out of the picture 0 of 483 looks (0 px), hearts lost 0; longest still 3.6 s; the view 521 x 1128
-sideways, hand child: up in 61.9 s; holes 18, floated 4, thrown at 7, 19, 27, 45, 46, 48, 54 s, fell 2, sat in the heat 1, petals 20, helped 1, out of the picture 0 of 643 looks (0 px), hearts lost 0; longest still 3.2 s; the view 1333 x 616
-sideways, hand late: up in 124.4 s; holes 13, floated 5, thrown at 9, 56, 76, 82, 118 s, fell 2, sat in the heat 0, petals 20, helped 0, out of the picture 0 of 674 looks (0 px), hearts lost 0; longest still 3.2 s; the view 1333 x 616
-upright, hand late: up in 147.8 s; holes 13, floated 5, thrown at 9, 65, 102, 107, 113, 141 s, fell 2, sat in the heat 0, petals 20, helped 0, out of the picture 0 of 838 looks (0 px), hearts lost 0; longest still 4.0 s; the view 521 x 1128
-upright, hand never: up in 90.0 s; holes 30, floated 16, thrown at 27, 59, 70, 74, 76, 80, 84 s, fell 4, sat in the heat 2, petals 14, helped 4, out of the picture 0 of 86 looks (0 px), hearts lost 0; longest still 1.5 s; the view 521 x 1128
-sideways, hand never: up in 110.0 s; holes 44, floated 16, thrown at 27, 52, 62, 70, 75, 77, 104 s, fell 6, sat in the heat 1, petals 24, helped 3, out of the picture 0 of 112 looks (0 px), hearts lost 0; longest still 1.6 s; the view 1333 x 616
-upright, hand child, Easy: up in 55.0 s; holes 19, floated 5, thrown at 7, 15, 18, 25, 28, 36, 48 s, fell 5, sat in the heat 0, petals 17, helped 1, out of the picture 0 of 654 looks (0 px), hearts lost 0; longest still 3.2 s; the view 521 x 1128
-sideways, hand child, Easy: up in 63.6 s; holes 20, floated 4, thrown at 7, 31, 48, 56 s, fell 2, sat in the heat 0, petals 19, helped 0, out of the picture 0 of 442 looks (0 px), hearts lost 0; longest still 3.0 s; the view 1333 x 616
+finger on the built page, a flick ends every stop (Normal unless it says Easy; sure flicks into each stop):
+upright, hand sure: up in 37.0 s; holes 13, floated 6, thrown at 6, 11, 18, 23, 30 s, fell 4, sat in the heat 0, petals 21, helped 0, out of the picture 0 of 1058 looks (0 px), flicks into a stop, off the ground after: answer 0 374 ms; hearts lost 0; longest still 2.7 s; the view 521 x 1128
+sideways, hand sure: up in 40.6 s; holes 13, floated 5, thrown at 6, 11, 20, 26, 33 s, fell 4, sat in the heat 0, petals 21, helped 0, out of the picture 0 of 1124 looks (0 px), flicks into a stop, off the ground after: answer 0 420 ms, look 3 278 ms, look 9 302 ms; hearts lost 0; longest still 2.3 s; the view 1333 x 616
+sideways, hand child: up in 46.0 s; holes 15, floated 4, thrown at 7, 18, 35, 39 s, fell 1, sat in the heat 0, petals 20, helped 0, out of the picture 0 of 474 looks (0 px), hearts lost 0; longest still 3.2 s; the view 1333 x 616
+upright, hand child: up in 54.8 s; holes 17, floated 4, thrown at 7, 32, 44, 47 s, fell 1, sat in the heat 0, petals 19, helped 0, out of the picture 0 of 521 looks (0 px), hearts lost 0; longest still 3.8 s; the view 521 x 1128
+sideways, hand late: up in 66.0 s; holes 13, floated 4, thrown at 9, 37, 54, 59 s, fell 2, sat in the heat 0, petals 19, helped 0, out of the picture 0 of 471 looks (0 px), hearts lost 0; longest still 3.3 s; the view 1333 x 616
+upright, hand late: up in 84.2 s; holes 13, floated 5, thrown at 9, 52, 61, 64, 66, 77 s, fell 2, sat in the heat 0, petals 21, helped 0, out of the picture 0 of 676 looks (0 px), hearts lost 0; longest still 4.0 s; the view 521 x 1128
+upright, hand never: up in 57.5 s; holes 25, floated 7, thrown at 8, 14, 17, 26, 34, 37, 49 s, fell 5, sat in the heat 0, petals 26, helped 0, out of the picture 0 of 48 looks (0 px), hearts lost 0; longest still 1.6 s; the view 520 x 1125
+sideways, hand never: up in 76.9 s; holes 19, floated 10, thrown at 6, 26, 56, 60, 63, 65, 67 s, fell 0, sat in the heat 4, petals 12, helped 3, out of the picture 0 of 69 looks (0 px), hearts lost 0; longest still 2.5 s; the view 1335 x 617
+upright, hand child, Easy: up in 49.0 s; holes 15, floated 5, thrown at 11, 19, 28, 42 s, fell 2, sat in the heat 0, petals 19, helped 0, out of the picture 0 of 438 looks (0 px), hearts lost 0; longest still 3.2 s; the view 521 x 1128
+sideways, hand child, Easy: up in 47.9 s; holes 13, floated 4, thrown at 7, 14, 25, 31, 34, 37, 41 s, fell 3, sat in the heat 0, petals 19, helped 1, out of the picture 0 of 671 looks (0 px), hearts lost 0; longest still 3.1 s; the view 1333 x 616
 
 hands that see nothing (headless, real engine), whole shaft:
-all normal up 400 of 400 median 87.5 worst 187 worst fall 2
-all easy up 200 of 200 median 78.2 worst 204.9 worst fall 2
+all normal up 400 of 400 median 85.9 worst 204.3 worst fall 2
+all easy up 200 of 200 median 78.6 worst 159.1 worst fall 2
 
-riseHeat, pieceSounds, heatGround, ceilingStone:
-# tests 45
-# pass 45
+riseHeat, pieceSounds, heatGround, ceilingStone, lookAlong:
+# tests 54
+# pass 54
 # fail 0

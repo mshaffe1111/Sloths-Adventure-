@@ -122,7 +122,7 @@ test('THE FIRST ANSWER: after his first hole he stands and looks, never longer t
   for (const c of [0, 1, 2]) for (const d of [1, -1] as const) {
     const { r, R, X, mid } = play('one'); r.stand(mid(c), R.ys[0]); wait(r, 0.3); r.p.facing = d; r.frame({ press: true, jump: true });
     assert.ok(until(r, 1.5, () => !!R.first && R.first.t > 0), 'down again, he looks'); const x = r.p.x; let held = 0;
-    for (; R.stops() && held < 5; held += DT) { r.frame({ right: true, press: true, jump: true }); if (R.first!.t < 1.2) assert.equal(R.run.since, 0, 'one thing at a time'); }
+    for (; R.stops() && held < 5; held += DT) { r.frame({ right: true }); if (R.first!.t < 1.2) assert.equal(R.run.since, 0, 'one thing at a time'); }
     const q = R.first!, far = (q.at - r.p.x) * r.p.facing;
     assert.ok(held > 2 && held <= 2.6, `held ${held.toFixed(2)} s`); assert.ok(Math.abs(q.at - x) > 40 && Math.abs(q.at - x) < 110 && far > 95, `column ${c}, looking ${d}: ${Math.round(far)} before him`);
     assert.ok(q.at > X + 78 && q.at < X + 342 && R.log.filter((k) => k.what === 'answer').length === 1);
@@ -161,6 +161,28 @@ test('held sideways he is shown each high roof once, as he first stands under it
     assert.ok(r.p.y > cam().y + 40 && r.p.y <= cam().y + cam().viewportHeight, `floor ${f}: he is in the picture again: ${Math.round(r.p.y - cam().y)} of ${Math.round(cam().viewportHeight)}`);
   }
   assert.deepEqual(said, [0, 3, 6, 9], 'once each');
+});
+test('A FLICK IS NEVER LOST: made while the picture is up at the roof it brings it home at once and is done then, the newest one, whole, the way it leaned; at the first answer and at the end it is done at once, and he is free', () => {
+  type Eng = { travelLook: { t: number } | null };
+  const flick = (r: RealPlay, inp: ReturnType<RealPlay['useRealInput']>, lean: -1 | 0 | 1) => { inp.triggerTouchUp(lean, undefined, lean); r.frame({}); inp.releaseTouchUp(); };
+  const rise = (r: RealPlay, floor: number, s: number) => { let up = 0, v = r.p.vy; const x0 = r.p.x; for (let i = 0; i < s / DT; i++) { r.frame({}); up = Math.max(up, floor - r.p.y); v = Math.min(v, r.p.vy); } return { up, v, dx: r.p.x - x0 }; };
+  // (beside it the same flick with no look in its way)
+  for (const at of [0.1, 0.7, 1.2, 1.6, 1.75]) for (const lean of [-1, 0, 1] as const) {
+    // (the second chimney's floor: his first answer is long past)
+    const a = play('all', 'normal', false), b = play('all'); const got = [a, b].map(({ r, R, mid }, k) => {
+      const inp = r.useRealInput(), e = r.e as unknown as Eng; inp.source = 'gesture'; R.first = { t: 99, x: 0, y: 0, at: 0, floor: 0 }; r.stand(mid(1), R.ys[3]);
+      if (k === 0) { assert.ok(until(r, 1, () => !!e.travelLook)); while (e.travelLook && e.travelLook.t < at) r.frame({}); if (at < 1) { flick(r, inp, (lean === 1 ? -1 : 1)); if (at < 0.5) r.frame({}); } }
+      else wait(r, 0.4);
+      flick(r, inp, lean); let n = 1; for (; k === 0 && e.travelLook; n++) r.frame({}); assert.ok(n * DT < 0.25, `home in ${(n * DT).toFixed(2)} s`);
+      return rise(r, R.ys[3], 0.35);
+    });
+    assert.ok(got[0].up > 10 && Math.abs(got[0].up - got[1].up) < 6 && Math.abs(got[0].v - got[1].v) < 60 && Math.abs(got[0].dx - got[1].dx) < 8 && (!lean || got[0].dx * lean > 8) && (lean || Math.abs(got[0].dx) < 2), `at ${at} s, leaning ${lean}: ${JSON.stringify(got)}`);
+  }
+  { const { r, R, mid } = play('one'), inp = r.useRealInput(); r.stand(mid(0), R.ys[0]); wait(r, 0.3); flick(r, inp, 0); assert.ok(until(r, 1.5, () => !!R.first && R.first.t > 0.3) && R.stops());
+    flick(r, inp, 0); wait(r, 0.1); assert.ok(!r.p.grounded && !R.stops(), 'the first answer lets him go'); assert.ok(until(r, 3, () => R.log.some((q) => q.what === 'answer')), 'and it comes down all the same'); }
+  const { r, R, mid } = play('all'), top = R.ys.length - 1; R.cat.phase = 'sits'; (R as unknown as { nth: number }).nth = 9; breakAt(R.run, top - 2, 0); breakAt(R.run, top - 1, 0); R.run.since = 9; r.stand(mid(0), R.ys[top - 1] - 2);
+  assert.ok(until(r, 12, () => R.out, { left: r.p.x > mid(0) + 10 })); assert.ok(until(r, 3, () => r.p.grounded)); r.frame({}); assert.ok(R.stops());
+  const inp = r.useRealInput(); flick(r, inp, 0); wait(r, 0.1); assert.ok(!r.p.grounded && !R.stops()); assert.ok(until(r, 2, () => r.p.grounded)); wait(r, 0.1); assert.ok(!R.stops(), 'free from then on'); assert.ok(until(r, 3, () => R.cat.phase === 'waves'));
 });
 
 /** a hand that sees nothing: to and fro, a flick now and then, one hop or two, its thumb off the glass again at once */

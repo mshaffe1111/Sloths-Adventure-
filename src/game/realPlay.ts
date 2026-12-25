@@ -101,6 +101,9 @@ class FakeInput {
     this.punchBuffer = 0;
     this.kickBuffer = 0;
   }
+  /** (ENG-W5G) a flick the engine kept and makes now (lookAlong.ts keeps): this input's bare press */
+  triggerTouchUp() { this.state.jumpPressed = true; this.jumpBuffer = 0.16; }
+  releaseTouchUp() {}
   update(dt: number) {
     if (this.jumpBuffer > 0) {
       this.jumpBuffer -= dt;

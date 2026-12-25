@@ -1,7 +1,7 @@
 /**
  * EVERY HOLE LETS THE HEAT IN PLAYED ON THE BUILT PAGE WITH ONE FINGER (9-2; ENG-W5G; direct/riseHarness.ts), upright and sideways side by side, to the way out. Real touches, real time; a flick's thumb lifts
  * after 0.1 to 0.25 s. It reads where he is and where the holes are, so it proves a thumb can do it, not that a child will: `never` reads nothing but its clock (to and fro, a flick now and then).
- *   python3 tools/testlink/build.py --toy w92 && node tools/testlink/riseplay.mjs [out dir] [--upright | --sideways] [--two] (pictures at 2 px a point) [--easy] [--hand sure | late | child | never]
+ *   python3 tools/testlink/build.py --toy w92 && node tools/testlink/riseplay.mjs [out dir] [--upright | --sideways] [--two] (pictures at 2 px a point) [--easy] [--eager] (flicks into every stop) [--hand sure | late | child | never]
  */
 import fs from 'node:fs';
 import http from 'node:http';
@@ -46,6 +46,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
     const t0 = q.t, hp = q.hp; await shot('start');
     const top = q.ys.length - 1, W = q.cells[0].length * 140, n = q.cells[0].length, shots = new Set(), slow = hand === 'late' ? 700 : hand === 'child' ? 260 : 0, cap = argv.includes('--cap') ? Number(argv[argv.indexOf('--cap') + 1]) : 240;
     const section = (f) => { let roof = f + 1, base = f; while (roof < top && q.ups[roof - 1] < 300) roof++; while (base > 0 && q.ups[base - 1] < 300) base--; return { base, roof }; };
+    const eager = new Map();
     let looks = 0, outside = 0, worst = 0, dir = 1, still = 0, lastX = q.x, lastY = q.y, lastT = q.t, longest = 0, was = q.log.length, first = NaN, secs = [];
     for (const end = Date.now() + cap * 1000; ; await wait(16)) {
       q = await S();
@@ -74,6 +75,11 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
       if (q.x < 24 || q.at >= top) { await slide(1); continue; }
       const { base, roof } = section(q.at), c = Math.floor(q.x / 140), f = q.at, fits = [...q.cells[roof - 1]].flatMap((k, i) => (k !== 'p' && q.cells[roof - 2][i] === 't' && q.cells[roof - 3][i] === 't' ? [i] : []));
       const by = q.holes[base + 1] >= 0 ? q.holes[base + 1] : c, L = fits.sort((a, b) => Math.abs(a - by) - Math.abs(b - by))[0], h1 = q.holes[base + 1], h2 = q.holes[base + 2];
+      // (--eager: he flicks into every stop there is, once: is it done, and how soon?)
+      if (argv.includes('--eager') && (q.watches || q.travels) && !eager.has(`${q.travels ? 'look' : 'answer'} ${q.at}`)) {
+        await wait(250); const t0 = Date.now(); let k; await flick(); while ((k = await S()).g && Date.now() - t0 < 1500) await wait(8);
+        eager.set(`${q.travels ? 'look' : 'answer'} ${q.at}`, k.g ? 'LOST' : `${Date.now() - t0} ms`); continue;
+      }
       if (q.sits || q.watches || q.travels) { await lift(); continue; }
       if (hand === 'child' && Math.random() < 0.02) { await slide(Math.random() < 0.5 ? 1 : -1); await wait(400); }
       const go = async (x, near = 20) => { const d = x - q.x; await slide(Math.abs(d) > near ? Math.sign(d) : 0); return Math.abs(d) <= near; };
@@ -112,7 +118,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
     for (let i = 0; i < 100 && (q = await S()).cat !== 'waves'; i++) await wait(30);
     await wait(400); await shot('waves');
     q = await S();
-console.log(`${name}, hand ${hand}${q.easy ? ', Easy' : ''}: up in ${(q.t - t0).toFixed(1)} s; holes ${q.log.filter((w) => w === 'hole').length}, floated ${q.log.filter((w) => w === 'floats').length}, thrown at ${secs.join(', ')} s, fell ${q.log.filter((w) => w === 'fell').length}, sat in the heat ${q.log.filter((w) => w === 'sits').length}, petals ${q.petals}, helped ${q.kind}, out of the picture ${outside} of ${looks} looks (${Math.round(worst)} px), hearts lost ${hp - q.hp}; longest still ${longest.toFixed(1)} s; the view ${Math.round(q.view.w)} x ${Math.round(q.view.h)}`);
+console.log(`${name}, hand ${hand}${q.easy ? ', Easy' : ''}: up in ${(q.t - t0).toFixed(1)} s; holes ${q.log.filter((w) => w === 'hole').length}, floated ${q.log.filter((w) => w === 'floats').length}, thrown at ${secs.join(', ')} s, fell ${q.log.filter((w) => w === 'fell').length}, sat in the heat ${q.log.filter((w) => w === 'sits').length}, petals ${q.petals}, helped ${q.kind}, out of the picture ${outside} of ${looks} looks (${Math.round(worst)} px), ${eager.size ? `flicks into a stop, off the ground after: ${[...eager].map((e) => e.join(' ')).join(', ')}; ` : ''}hearts lost ${hp - q.hp}; longest still ${longest.toFixed(1)} s; the view ${Math.round(q.view.w)} x ${Math.round(q.view.h)}`);
   } catch (e) { bad++; console.log(`FAIL ${e.message}`); await shot('fail'); }
   if (errs.length) { bad++; console.log(`${name}: page errors: ${errs.slice(0, 3).join(' | ')}`); }
   await ctx.close();
