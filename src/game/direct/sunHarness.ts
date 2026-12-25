@@ -109,4 +109,4 @@ export const sunLayout = (what: SunToy = 'all', s: Setting = 'normal'): DirectLa
 export const sunToyLayout = (s: Setting): DirectLayout => sunLayout('all', s);
 /** he runs a long way after the sun: the great rock goes by, then the far one, then the sun stands before him, then the towers; and the rock is long gone */
 export const SUN_TRAVEL = { far: 0.165, mid: 0.3, near: 0.5 } as const;
-export const sunPaintLayout = (s: Setting): DirectLayout => { const { gray: _gray, ...l } = sunLayout('level', s); return { ...l, travel: SUN_TRAVEL, beats: l.beats.map((b) => ({ ...b, floors: b.floors?.map((f) => ({ ...f, kit: true as const })), ...(b.climbs ? { climbs: b.climbs.map((c) => ({ ...c, hung: c.x - 14 })) } : {}) })) }; };
+export const sunPaintLayout = (s: Setting, what: SunToy = 'level'): DirectLayout => { const { gray: _gray, ...l } = sunLayout(what, s); return { ...l, travel: SUN_TRAVEL, beats: l.beats.map((b) => ({ ...b, floors: b.floors?.map((f) => ({ ...f, kit: true as const })), ...(b.climbs ? { climbs: b.climbs.map((c) => ({ ...c, hung: c.x - 14 })) } : {}) })) }; };
