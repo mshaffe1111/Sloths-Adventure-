@@ -110,7 +110,7 @@ export class AlongPiece implements StagePiece {
     // (he walks out over the edge and has not noticed: the picture comes close for it)
     if ((this.has === 'walks' && p.vx > 60 && next - p.x < ALONG.close.from) || (this.has === 'hangs' && m.t < ALONG.close.s)) { BOX.x0 = p.x - 40; BOX.x1 = p.x + 120; BOX.y0 = m.y - 50; BOX.y1 = p.y + 40;
       // (unless petals hang over this gap: then he has to choose just now, and they and the far edge stay in the picture, both ways up)
-      const over = (m.row.petals ?? []).filter((q, k) => !this.got[k] && q.x > p.x - 60 && q.x < p.x + 420), far = host.platforms.find((q) => !q.broken && q.height > 120 && q.x > next - 4 && q.x < next + 700);
+      const over = (m.row.petals ?? []).filter((q, k) => !this.got[k] && q.x > p.x - 60 && q.x < next + 520), far = host.platforms.find((q) => !q.broken && q.height > 120 && q.x > next - 4 && q.x < next + 700);
       if (over.length) { for (const q of over) { BOX.y0 = Math.min(BOX.y0, q.y - 40); BOX.x1 = Math.max(BOX.x1, q.x + 40); } if (far) { BOX.x1 = Math.max(BOX.x1, far.x + 60); BOX.y1 = Math.max(BOX.y1, far.y + 30); } }
       host.frame({ ...BOX, wide: over.length ? 2.05 : 1.02, rate: over.length ? 5 : 7 }); return;
     }

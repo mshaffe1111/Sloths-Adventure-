@@ -60,7 +60,7 @@ test('who grabs her and never flicks stands again, in every entry of the menu an
   assert.equal(tried, 3 * (7 + 1 + 1 + 1 + 1 + 3));
 });
 
-test('with every petal she is not cross at the end: she waits by the edge, flies him round the great moon and sets him on it, and they fly out together; one petal short she goes, as ever', () => {
+test('with every petal she is not cross at the end: she waits by the edge, flies him round the great moon and sets him on it, and they fly out together; one petal short she wears the three he has, one place stays empty, and she goes', () => {
   for (const all of [true, false]) for (const way of ['walks', 'flicks', 'stands'] as const) {
     const { sim, p, big, piece } = toy(), q = big[big.length - 1], last = piece.legs[piece.legs.length - 1] as MothPiece, hp = p.hp;
     for (const g of piece.got as number[][]) for (let k = 0; k < g.length; k++) g[k] = 1;
@@ -76,7 +76,7 @@ test('with every petal she is not cross at the end: she waits by the edge, flies
       sim.frame(last.stops() || way === 'stands' && t < 6 ? {} : { right: true, ...(way === 'flicks' && (took ? carried > 1 : p.x > q.x + q.width - 60) ? { press: true, jump: true } : {}) });
       if (last.round?.has) carried += DT;
       if (last.moths[0].glad) { glad = true; if (Number.isNaN(smiles)) smiles = t; }
-      { const w = last.moths[0].wears; if (Number.isNaN(worn) && w && w.t >= FRIEND.each * (w.n - 1) + FRIEND.flies) { worn = t; assert.equal(w.n, 4); } }
+      { const w = last.moths[0].wears; if (Number.isNaN(worn) && w && w.t >= FRIEND.each * (w.n - 1) + FRIEND.flies) { worn = t; assert.deepEqual([w.n, w.of], [all ? 4 : 3, 4]); } }
       if (Number.isNaN(moon) && last.moon!.t >= 0) moon = t;
       if (last.moon!.t > 0 && last.round) away = Math.max(away, Math.hypot(last.moths[0].x - last.moon!.x, last.moths[0].y - last.moon!.y));
       if (last.ends()) over = t;
@@ -85,9 +85,20 @@ test('with every petal she is not cross at the end: she waits by the edge, flies
     assert.ok(moon >= 0 && over > moon, `${where}: on the moon at ${moon.toFixed(1)}, over at ${over.toFixed(1)}`);
     assert.equal(p.hp, hp, where);
     assert.equal(glad, all, where);
-    if (all) assert.ok(worn <= smiles, `${where}: the petals are round her neck (${worn.toFixed(1)} s) before she smiles (${smiles.toFixed(1)} s)`); else assert.ok(!last.moths[0].wears, where);
+    if (all) assert.ok(worn <= smiles, `${where}: the petals are round her neck (${worn.toFixed(1)} s) before she smiles (${smiles.toFixed(1)} s)`); else assert.deepEqual([last.moths[0].wears?.n, last.moths[0].wears?.of], [3, 4], `${where}: she wears the three, and one place is empty`);
     if (all && way !== 'flicks') assert.ok(carried > 3 && carried < 5, `${where}: she had him ${carried.toFixed(1)} s`);
     if (!all) assert.equal(carried, 0, where);
     if (all) assert.ok(away < 700, `${where}: she stays with them, ${away.toFixed(0)} px off at most`);
   }
+});
+
+test('no petal at all: she looks at him and goes, and nothing hangs round her neck', () => {
+  const { sim, p, big, piece } = toy(), q = big[big.length - 1], last = piece.legs[piece.legs.length - 1] as MothPiece;
+  sim.stand(q.x - 260, q.y); for (let t = 0; t < 0.2; t += DT) sim.frame({});
+  piece.legs.forEach((z, i) => { z.quiet = i !== piece.legs.length - 1; }); piece.at = piece.legs.length - 1;
+  Object.assign(last, { flew: true, last: 0 });
+  p.x = q.x + 90; p.y = q.y - 40; p.vx = 0; p.vy = 100; p.grounded = false;
+  let gone = NaN;
+  for (let t = 0; t < 6 && Number.isNaN(gone); t += DT) { sim.frame({}); if (last.moths[0].mode === 'gone') gone = t; }
+  assert.ok(gone < 4 && !last.moths[0].wears && !last.moths[0].glad, `gone after ${gone.toFixed(1)} s`);
 });

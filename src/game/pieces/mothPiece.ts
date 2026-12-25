@@ -59,8 +59,9 @@ export class MothPiece implements StagePiece {
   private parting: Moth | null = null;
   /** he has every petal of the level (oneMothPiece.ts) */
   friend = false;
-  /** how many petals that is */
+  /** how many petals he has, and how many there are */
   petals = 0;
+  petalsInAll = 0;
   private looksFor = 0;
   /** her round with him: where she waits for it, where on it she is (radians; NaN: not yet), has she him */
   round: { m: Moth; x: number; y: number; a: number; from: number; has: boolean; ox: number; oy: number } | null = null;
@@ -157,13 +158,14 @@ export class MothPiece implements StagePiece {
     const P = this.parting;
     if (P) {
       if (p.grounded && partMoth(P, dt, p.x, p.y, host.platforms.find((q) => p.x > q.x - 20 && p.x < q.x + q.width + 20 && Math.abs(q.y - p.y) < 12)?.x)) p.facing = 1;
-      if (this.friend && P.mode === 'looks') {
-        // (without a word: his petals settle round her neck, and then her brows go up; the lead, 12-24)
+      if (this.petals && P.mode === 'looks') {
+        // (without a word: his petals settle round her neck, and then her brows go up; the lead, 12-24. Has he only some, she wears those, looks down at the empty places, and goes, half as cross: there is more to bring her)
         this.looksFor += dt; P.t = Math.min(P.t, FRIEND.gives); // (she looks at him as long as it takes)
-        if (this.looksFor > FRIEND.gives && !P.wears) { P.wears = { n: this.petals, t: 0, x: p.x + 10 * p.facing, y: p.y - 40 }; }
-        if (this.looksFor > FRIEND.glad) P.glad = true;
+        if (this.looksFor > FRIEND.gives && !P.wears) { P.wears = { n: this.petals, of: this.petalsInAll, t: 0, x: p.x + 10 * p.facing, y: p.y - 40 }; }
+        if (this.friend && this.looksFor > FRIEND.glad) P.glad = true;
+        if (!this.friend && this.looksFor > FRIEND.goes) P.t = MOTH.part.looks + 0.01;
         const q = host.platforms.find((z) => p.x > z.x - 20 && p.x < z.x + z.width + 20 && Math.abs(z.y - p.y) < 12);
-        if (O && q && this.looksFor > FRIEND.goes) { P.mode = 'friend'; P.t = 0; this.parting = null; this.round = { m: P, x: q.x + q.width - 20, y: q.y - 128, a: NaN, from: 0, has: false, ox: 0, oy: 0 }; }
+        if (this.friend && O && q && this.looksFor > FRIEND.goes) { P.mode = 'friend'; P.t = 0; this.parting = null; this.round = { m: P, x: q.x + q.width - 20, y: q.y - 128, a: NaN, from: 0, has: false, ox: 0, oy: 0 }; }
       }
       if (P.mode === 'looks' && P.t > 0.5 && P.t - dt <= 0.5) this.said = { text: LAST_SORRY, t: -0.3 }; // (gone before she flies up through it)
       if (P.mode === 'gone') this.parting = null;
@@ -183,7 +185,10 @@ export class MothPiece implements StagePiece {
       for (let k = 0; k < wide.length; k++) { const goal = budOpens(m, k); wide[k] = goal > wide[k] ? Math.min(goal, wide[k] + 5 * dt) : Math.max(goal, wide[k] - 6 * dt); }
       for (let k = 0; k < spring.length; k++) spring[k] += dt;
       if (was !== m.mode && m.mode === 'bud') { spring[m.bud] = 0; sound.playBounce(); }
-      if (m === this.moths[this.last] && m !== this.on && !['wait', 'home', 'gone', 'away'].includes(m.mode) && Math.abs(m.x - p.x) < host.view.w) { BOX.x0 = Math.min(p.x - 40, m.x - 76); BOX.x1 = Math.max(p.x + 40, m.x + 76); BOX.y0 = Math.min(p.y - 90, m.y - 40); BOX.y1 = Math.max(p.y, m.y + 40); if (!p.grounded) { host.focus(BOX); host.frame(BOX); } }
+      if (m === this.moths[this.last] && m !== this.on && !['wait', 'home', 'gone', 'away'].includes(m.mode) && Math.abs(m.x - p.x) < host.view.w) { BOX.x0 = Math.min(p.x - 40, m.x - 76); BOX.x1 = Math.max(p.x + 40, m.x + 76); BOX.y0 = Math.min(p.y - 90, m.y - 40); BOX.y1 = Math.max(p.y, m.y + 40);
+        // (and the flower that comes next, if it is the one she turns her back before)
+        const b = m.row.enough && m.kicks + 1 >= m.row.enough ? m.row.buds.find((q, k) => q.stays && !m.spent[k]) : undefined; if (b && Math.abs(b.x - p.x) < 420) { BOX.x0 = Math.min(BOX.x0, b.x - 70); BOX.x1 = Math.max(BOX.x1, b.x + 70); BOX.y1 = Math.max(BOX.y1, b.y + 96); }
+        if (!p.grounded) { host.focus(BOX); host.frame(BOX); } }
     }
     for (const g of this.got) for (let k = 0; k < g.length; k++) if (g[k] > 0) g[k] += dt;
     const S = this.stand;
@@ -194,6 +199,8 @@ export class MothPiece implements StagePiece {
       BOX.x0 = b.x - 130; BOX.x1 = b.x + 150; BOX.y0 = b.y - 330; BOX.y1 = b.y + 60; host.focus(BOX); host.frame(BOX);
     }
     if (this.edge) { p.jumpsLeft = 0; p.vx = 0; p.vy = -110; }
+    // (the flower beside her: whole in the picture, sideways too, as long as she has him before it)
+    { const m = this.on, b = m && m.mode === 'held' ? m.row.buds.find((q, k) => q.stays && !m.spent[k] && q.x > p.x - 90 && q.x < p.x + 420) : undefined; if (m && b && m.row.enough && m.kicks + 1 >= m.row.enough) { BOX.x0 = Math.min(p.x - 60, b.x - 70); BOX.x1 = Math.max(p.x + 60, b.x + 70); BOX.y0 = m.y - 50; BOX.y1 = b.y + 96; host.frame({ ...BOX, wide: 1.5, rate: 5 }); host.focus(BOX); } }
     if (this.on) { p.jumpsLeft = this.on.mode === 'lifts' ? 0 : 1; p.isDoubleJumping = false; p.vx = this.on.vx; p.vy = -110; } // (not falling: his leaf stays shut, glide.ts)
   }
   /** she waits by the edge; with him she flies to the near side of the great moon, and round it; and once he is on it, round them both */
@@ -427,7 +434,7 @@ function drawBud(ctx: CanvasRenderingContext2D, b: BudRow, spent: boolean, light
 
 /** gray: a fat body, two pairs of wings, a face that minds more each time */
 export function drawMoth(ctx: CanvasRenderingContext2D, m: Moth, t: number, held: boolean, hisX: number): void {
-  const cross = m.glad ? 0 : m.mode === 'looks' ? Math.max(0.2, 1 - Math.max(0, m.t - 0.9)) : (m.mood ?? 0) + (1 - (m.mood ?? 0)) * Math.min(1, m.kicks / 3), back = sulks(m) || m.mode === 'away', busy = held ? (m.t > mothHolds(m) ? 34 : 22) : m.mode === 'back' ? 26 : 11, flap = Math.sin(t * busy), look = Math.sign(hisX - m.x) || 1;
+  const some = !!m.wears && !m.glad && m.wears.t > FRIEND.each * m.wears.n + FRIEND.flies, cross = m.glad ? 0 : some ? 0.45 : m.mode === 'looks' ? Math.max(0.2, 1 - Math.max(0, m.t - 0.9)) : (m.mood ?? 0) + (1 - (m.mood ?? 0)) * Math.min(1, m.kicks / 3), back = sulks(m) || m.mode === 'away', busy = held ? (m.t > mothHolds(m) ? 34 : 22) : m.mode === 'back' ? 26 : 11, flap = Math.sin(t * busy), look = Math.sign(hisX - m.x) || 1;
   ctx.save();
   ctx.translate(m.x, m.y + (m.mode === 'wait' ? 5 * Math.sin(t * 2.4) : 0));
   if (m.bump > 0) { ctx.rotate(0.35 * Math.sin(m.bump * 40) * m.bump * 2); ctx.scale(0.88, 1.1); }
@@ -450,7 +457,7 @@ export function drawMoth(ctx: CanvasRenderingContext2D, m: Moth, t: number, held
     ctx.restore();
     return;
   }
-  const down = held ? 6 : 0;
+  const down = held ? 6 : some && m.mode === 'looks' && m.wears!.t < 1.75 ? 9 : 0;
   for (const s of [-1, 1]) {
     ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(s * 12, -5, 9, 10, 0, 0, 7); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#26262b'; ctx.beginPath(); ctx.arc(s * 12 + (held ? 0 : 3 * look), -5 + down * 0.6, 4, 0, 7); ctx.fill();
@@ -459,9 +466,16 @@ export function drawMoth(ctx: CanvasRenderingContext2D, m: Moth, t: number, held
     ctx.beginPath(); ctx.moveTo(s * 7, -26); ctx.quadraticCurveTo(s * 12, -44, s * 22, -46 + 3 * flap); ctx.stroke();
   }
   // (his petals round her neck: each comes in a small bow from his pouch)
-  if (m.wears) for (let k = 0; k < m.wears.n; k++) {
+  if (m.wears) for (let k = 0; k < m.wears.of; k++) {
+    if (k >= m.wears.n) {
+      // (a place with no petal yet)
+      const W = m.wears, on = Math.max(0, Math.min(1, (W.t - W.n * FRIEND.each - FRIEND.flies) * 4)), a = Math.PI / 2 - (k - (W.of - 1) / 2) * 0.5; if (!on) continue;
+      ctx.save(); ctx.globalAlpha = on; ctx.translate(35 * Math.cos(a), 28 * Math.sin(a) + 2); ctx.rotate(Math.PI / 2 - a); { const big = 1.02 + 0.16 * Math.sin(W.t * 7); ctx.scale(big, big); }
+      ctx.fillStyle = '#34343c'; ctx.strokeStyle = '#ffd9e4'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, 13); ctx.quadraticCurveTo(-14, 0, 0, -14); ctx.quadraticCurveTo(14, 0, 0, 13); ctx.fill(); ctx.stroke(); ctx.restore();
+      continue;
+    }
     const W = m.wears, u = Math.max(0, Math.min(1, (W.t - k * FRIEND.each) / FRIEND.flies)); if (u <= 0) continue;
-    const v = u * u * (3 - 2 * u), a = Math.PI / 2 - (k - (W.n - 1) / 2) * 0.5, x = 35 * Math.cos(a), y = 28 * Math.sin(a) + 2, x0 = W.x - m.x, y0 = W.y - m.y;
+    const v = u * u * (3 - 2 * u), a = Math.PI / 2 - (k - (W.of - 1) / 2) * 0.5, x = 35 * Math.cos(a), y = 28 * Math.sin(a) + 2, x0 = W.x - m.x, y0 = W.y - m.y;
     ctx.save(); ctx.translate(x0 + (x - x0) * v, y0 + (y - y0) * v - 46 * Math.sin(Math.PI * v)); ctx.rotate((1 - v) * 5 + (Math.PI / 2 - a)); ctx.scale(0.8, 0.8);
     ctx.fillStyle = '#f3c6d3'; ctx.strokeStyle = '#55555c'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(0, 13); ctx.quadraticCurveTo(-14, 0, 0, -14); ctx.quadraticCurveTo(14, 0, 0, 13); ctx.fill(); ctx.stroke(); ctx.restore();
   }

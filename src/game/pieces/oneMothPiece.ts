@@ -46,7 +46,7 @@ export class OneMothPiece implements StagePiece {
   /** he has every petal there is: at the end she is not cross (mothPiece.ts FRIEND) */
   get all(): boolean { const g = this.got.flat(); return g.length > 0 && g.every((z) => z > 0); }
   step(dt: number, host: PieceHost) {
-    { const q = this.legs[this.legs.length - 1]; if (q instanceof MothPiece) { q.friend = this.all; q.petals = this.got.flat().length; } }
+    { const q = this.legs[this.legs.length - 1]; if (q instanceof MothPiece) { q.friend = this.all; const g = this.got.flat(); q.petals = g.filter((z) => z > 0).length; q.petalsInAll = g.length; } }
     this.leg.step(dt, host);
     this.legs.forEach((q, i) => { if (i !== this.at && !(q instanceof AlongPiece)) q.idle(dt); });
     const p = host.player, m = this.her();

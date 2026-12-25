@@ -223,3 +223,14 @@ test('the last push to the far bank: a quick hand with an ordinary flick makes i
   }
   assert.ok(tried >= 30 && made >= tried * 0.9, `${made} of ${tried}`);
 });
+
+test('the third bud opens only as she turns her back: before that it is shut wherever she has him, and never two stand open at once', () => {
+  const row = mothLayout('last', 'normal').moths![0];
+  for (const kicks of [0, 1, 2, 3]) for (let x = 0; x < 900; x += 5) {
+    const m = newMoth(row); m.x = row.x + x; m.kicks = kicks; for (let k = 0; k < kicks; k++) m.spent[k] = true;
+    m.mode = 'held'; m.t = 1.2;
+    const open = row.buds.map((_, k) => budOpens(m, k)).filter((q) => q === 1).length;
+    if (kicks < 2) assert.ok(budOpens(m, 2) === 0 && budUnder(m) !== 2, `after ${kicks} pushes, at ${x}`);
+    assert.ok(open <= 1, `after ${kicks} pushes, at ${x}: ${open} open`);
+  }
+});
