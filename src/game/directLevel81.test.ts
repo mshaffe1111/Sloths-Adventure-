@@ -71,3 +71,9 @@ test('two flags, and the phone closes the game at each: he goes on there, the sh
     } finally { asNativeApp(false); clearFlag(); setDifficulty('normal'); }
   }
 });
+test('no card may lie on a leaf he has yet to choose from, nor on its petal: the guide is told of every open one ahead on this tree and the next, and of none behind him', () => {
+  const { r, P } = open('normal'), T = P.sun.row.trees, i = 12; P.sun.reach(i); r.p.x = T[i].x; r.p.y = T[i].y; for (let k = 0; k < 5; k++) r.frame({});
+  const out: Array<{ x0: number; y0: number; x1: number; y1: number }> = []; P.guideWants(out); const ahead = P.sun.leaves.filter((l) => l.row.of === i && l.is !== 'shut'); assert.ok(ahead.length >= 3);
+  for (const l of ahead) assert.ok(out.some((b) => b.x0 < l.row.x - 40 && b.x1 > l.row.x + 40 && b.y0 <= l.row.y - (l.row.petal ? 70 : 10) && b.y1 > l.row.y), `the leaf ${Math.round(l.row.x - T[i].x)} along`);
+  assert.ok(out.every((b) => b.x1 > r.p.x - 60));
+});

@@ -34,6 +34,8 @@ const NOOK = { after: 0.9, view: 1.8, stay: 2.4, shy: 170 } as const;
 /** the look back: so much of the way behind him and before him (px), and no shorter than this for one who runs on, who is held just so long that he does look (s) */
 const BACK = { west: 560, wide: 860, east: 70, least: 1.35, stops: 0.95 } as const;
 /** Dot's one word at the throw's lesson, after he fell short so often */
+/** the star of the tied leaf: its lights stand so soon (s), it goes up after so long, and is so long on its way */
+const FOUND = { forms: 0.55, up: 1.05, goes: 0.6 } as const;
 export const THROW_LINE = { after: 3, text: 'Stay on the leaf. When it shakes, jump!' } as const;
 /** Dot's one word on the way out, after so many falls there */
 export const LAMP_LINE = { after: 2, text: 'Wait for the lights. They open the leaves.' } as const;
@@ -80,6 +82,7 @@ export class SunPiece implements StagePiece {
 
   step(dt: number, host: PieceHost): void {
     this.find(host);
+    this.at_ = host.player.x;
     const p = host.player, S = this.sun, on = p.grounded ? this.laid.ids.indexOf(host.standingOnId) : -1, trees = S.row.trees;
     // he leaps off a leaf that folds, and is flung up
     if (this.stood >= 0 && !p.grounded && p.vy < -200 && (S.leaves[this.stood].is === 'folds' || /* (a blink too early, where only the throw gets him on) */ (S.needs(this.stood) && S.soon(this.stood, SUN.early.leap)))) {
@@ -117,7 +120,7 @@ export class SunPiece implements StagePiece {
     if (this.fades && (this.fades.t += dt) > 0.6) this.fades = null;
     this.stood = on;
     this.floors();
-    const X = S.row.find; if (X && !this.found && p.y < X.y + 5 && p.y > X.y - SUN.find.over && Math.abs(p.x - X.x) < SUN.find.side) { this.found = true; this.say('finds', host); sound.playRelicFound(); }
+    const X = S.row.find; if (X && !this.found && p.y < X.y + 5 && p.y > X.y - SUN.find.over && Math.abs(p.x - X.x) < SUN.find.side) { this.found = true; this.starAt = host.t; this.say('finds', host); sound.playRelicFound(); }
     sun?.lights?.forEach((q, i) => { if (!this.woke[i] && E && E.at >= E.n && Math.abs(p.x - q.x) < SUN.wakesLight && Math.abs(p.y - q.y) < 260) { this.woke[i] = host.t; if (S.carried) S.carried.n++; this.say('light', host, i); } });
     // the quiet place: he stands still in its patch of sun, and has a guest
     const N = S.row.nook; if (N) { const still = S.tree === N.tree && p.grounded && !host.steer && Math.abs(p.x - N.x) < SUN.end.rest && Math.abs(p.y - N.y) < 8, was = this.sat; this.sat = still ? this.sat + dt : Math.max(0, Math.min(this.sat, NOOK.stay) - dt * 3); if (still && was < NOOK.after && this.sat >= NOOK.after) { this.say('rests', host); sound.playStar(0); } const by = host.steer && Math.abs(p.x - N.x) < NOOK.shy && p.y < N.y + 8 && p.y > N.y - 160; this.shy += ((by ? 1 : 0) - this.shy) * Math.min(1, dt * (by ? 6 : 1.6)); }
@@ -228,6 +231,7 @@ export class SunPiece implements StagePiece {
       return;
     }
     if (S.row.nook) this.drawGuest(ctx, host, S.row.nook);
+    if (S.row.find && this.paint) this.drawStarFound(ctx, host, S.row.find);
     const E = S.last, sun = S.row.last, dusk = E && sun && S.tree === S.row.trees.length - 1 ? Math.min(1, this.up_ / 0.7) : 0;
     // the shadow of the hill: all that is left of its edge, and under it. What is still in the sun is gold
     const y0 = v.y - 20, y1 = v.y + v.h + 20, a = S.edge(y0), b = S.edge(y1), x0 = Math.min(a, b, v.x) - 20, x1 = Math.max(a, b, v.x + v.w) + 20;
@@ -253,6 +257,9 @@ export class SunPiece implements StagePiece {
   private night = 0;
   /** somebody small stands on this side of the last light (1: beyond it, -1: before it), and hops over to the other one when he comes to stand there */
   private aside = 1;
+  /** when he stood by the tied leaf (host.t), and where he is */
+  private starAt = -99;
+  private at_ = 0;
   /** how far the first star is out (it comes when no rock of the evening stands behind it any more) */
   private starUp = 0;
   /** the night that is on the screen: its picture passes over with the frames drawn, and on a slow phone, or before its strips are cut, it stays behind the level's own clock */
@@ -337,6 +344,21 @@ export class SunPiece implements StagePiece {
     ctx.save(); ctx.translate(X.x, X.y); ctx.strokeStyle = '#26262b'; ctx.lineWidth = 3; ctx.fillStyle = this.found ? '#f0df8e' : '#8fae6a';
     ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(-4, -30, -14, -56); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-14, -56); ctx.quadraticCurveTo(-58, -60, -52, -16); ctx.quadraticCurveTo(-22, -20, -14, -56); ctx.fill(); ctx.stroke(); ctx.strokeStyle = '#c0453f'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-3, -24); ctx.lineTo(-36, -30); ctx.stroke();
     ctx.strokeStyle = '#26262b'; ctx.lineWidth = 3; for (const k of [-1, 0, 1]) { ctx.beginPath(); ctx.moveTo(26 + k * 8, -34 - Math.abs(k) * -4); ctx.lineTo(26 + k * 3, -16); ctx.stroke(); } ctx.restore();
+  }
+  /** THIS WAS THE STAR (DIRECT-58: the leaf springs open, and nothing says what it was; the lead, 12-25: no word): five small lights come out of the leaf, stand over him as a star, and it goes up to where the stars are counted */
+  private drawStarFound(ctx: CanvasRenderingContext2D, host: PieceHost, X: { x: number; y: number }): void {
+    const t = host.t - this.starAt; if (t < 0 || t > FOUND.up + FOUND.goes) return;
+    const v = host.view, ease = (k: number) => { const q = Math.max(0, Math.min(1, k)); return q * q * (3 - 2 * q); }, open = ease(t / FOUND.forms), go = ease((t - FOUND.up) / FOUND.goes), cx = X.x + 4, cy = X.y - (v.h > v.w ? 176 : 134);
+    const mx = cx + (v.x + v.w - 40 - cx) * go, my = cy + (v.y + 70 - cy) * go - Math.sin(go * Math.PI) * (v.h > v.w ? 30 : /* (under the board) */ -64), r = 34 * (1 - 0.72 * go), turn = (1 - open) * 1.6, end = 1 - Math.max(0, go - 0.86) / 0.14;
+    const pts = Array.from({ length: 5 }, (_, i): [number, number] => { const a = (i * Math.PI * 2) / 5 - Math.PI / 2 + turn; return [mx + Math.cos(a) * r, my + Math.sin(a) * r]; });
+    ctx.save(); const full = ease((t - FOUND.forms * 0.7) / 0.35) * end;
+    if (full > 0) { ctx.globalAlpha = full; ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = (i * Math.PI) / 5 - Math.PI / 2 + turn, q = i % 2 ? r * 0.46 : r; ctx.lineTo(mx + Math.cos(a) * q, my + Math.sin(a) * q); } ctx.closePath(); ctx.lineJoin = 'round'; ctx.fillStyle = '#ffd84a'; ctx.fill(); ctx.lineWidth = 3 * (1 - 0.5 * go); ctx.strokeStyle = '#7a4a12'; ctx.stroke(); ctx.globalAlpha = 1; }
+    pts.forEach(([x1, y1], i) => { const k = ease((t - i * 0.06) / (FOUND.forms - 0.24)), x = X.x - 20 + (x1 - X.x + 20) * k + Math.sin(k * Math.PI + i) * 16 * (1 - k), y = X.y - 58 + (y1 - X.y + 58) * k, R = 17 * (1 - 0.4 * go) + Math.sin(host.t * 9 + i) * 2, g = ctx.createRadialGradient(x, y, 0, x, y, R); g.addColorStop(0, `rgba(255, 255, 226, ${end})`); g.addColorStop(0.3, `rgba(246, 255, 150, ${0.75 * end})`); g.addColorStop(1, 'rgba(226, 255, 120, 0)'); ctx.fillStyle = g; ctx.fillRect(x - R, y - R, 2 * R, 2 * R); });
+    ctx.restore();
+  }
+  /** no card lies on the leaves he has yet to choose from, nor on their petals (sideways Pokey's own line hung over the high way: DIRECT-58) */
+  guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void {
+    const S = this.sun, x = this.at_; for (const l of S.leaves) if (l.is !== 'shut' && l.row.of !== undefined && (l.row.of === S.tree || l.row.of === S.tree + 1) && l.row.x > x - 60) { const h = (l.row.w ?? SUN.wide) / 2 + 8; out.push({ x0: l.row.x - h, x1: l.row.x + h, y0: l.row.y - (l.row.petal ? 84 : 20), y1: l.row.y + 26 }); }
   }
   /** the glow of the lights he brings, on whatever it reaches; the lights; and the door, dark till they are at it */
   private drawWayOut(ctx: CanvasRenderingContext2D, host: PieceHost, L: NonNullable<SunRow['last']>, O: NonNullable<NonNullable<SunRow['last']>['out']>): void {
