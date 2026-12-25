@@ -3,7 +3,7 @@ import { LAVA_TOY, lavaToyLayout, type Sketch95 } from '../game/direct/lavaHarne
 import type { FlipPiece } from '../game/pieces/flipPiece.ts';
 import { ToyPage, type Toy } from './ToyPage.tsx';
 
-const TOY: Toy = {
+export const TOY: Toy = {
   id: LAVA_TOY,
   ways: [['sketch', 'All of it'], ['five', 'Which first?'], ['hunt', 'It hunts'], ['jump', 'Jump on it'], ['lead', 'Lead it there'], ['last', 'The last one']],
   lay: (way, setting) => lavaToyLayout(setting, way as Sketch95),

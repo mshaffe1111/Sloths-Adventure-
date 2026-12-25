@@ -10,6 +10,7 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import { sound } from '../audio.ts';
 import { vibrate } from '../haptics.ts';
 import { trackAtlas } from '../atlasLoader.ts';
+import { inCrust, paintBoulder, paintDrop, paintLava95, paintLedge, paintNub, paintPost, paintStep95, wearCrust } from '../crustPaint.ts';
 import { BOULDER, FLIP, FlickThumb, FlipWall, FOOT, LIZARD, OUT, type FlipRow, type FlipSay, type LizardRun } from '../flipStep.ts';
 
 export const RISE = {
@@ -64,6 +65,8 @@ export class FlipPiece implements StagePiece {
   step(dt: number, host: PieceHost) {
     const p = host.player;
     this.up.forEach((t, i) => { this.up[i] = t + dt; });
+    // (a wall he has left behind has come to rest: its picture's clocks run on)
+    this.walls.forEach((w, i) => { if (i < this.k || !Number.isNaN(this.over)) for (const q of w.steps) q.since += dt; });
     // (the lizard of a wall he has left goes home by itself)
     this.walls.forEach((w, i) => { if (i !== this.k || this.lift || !Number.isNaN(this.over)) w.stepLizard(dt); });
     if (!this.on) {
@@ -191,12 +194,12 @@ export class FlipPiece implements StagePiece {
         if (lifts?.i === i || (k > 0 && i === w.row.start && this.lift && k === this.k + 1)) return;
         if (q.x + 80 < v.x || q.x - 80 > v.x + v.w || q.y + 90 < v.y || q.y - 60 > v.y + v.h) return;
         const u = Math.max(0, Math.min(1, (this.up[k] - i * RISE.apart) / RISE.each));
-        if (u > 0) drawFlip(ctx, q.x, q.y + (1 - u) * (1 - u) * RISE.deep, w.steps[i], w.hold, host.t + i * 0.7, w.whole, u);
+        if (u > 0) drawFlip(ctx, q.x, q.y + (1 - u) * (1 - u) * RISE.deep, w.steps[i], w.hold, host.t + i * 0.7, w.whole || (!Number.isNaN(this.over) && inCrust()), u);
       });
       // (the step he stands on carries him up; a black post grows under it)
-      if (lifts) { const u = ease(Math.min(1, lifts.t / RISE.lift)), y = lifts.y0 + (lifts.y1 - lifts.y0) * u; ctx.fillStyle = LOOK.black; ctx.fillRect(lifts.x - 16, y + 10, 32, lifts.y0 - y); drawFlip(ctx, lifts.x, y, w.steps[lifts.i], w.hold, host.t, true, 1); }
+      if (lifts) { const u = ease(Math.min(1, lifts.t / RISE.lift)), y = lifts.y0 + (lifts.y1 - lifts.y0) * u; post(ctx, lifts.x, y + 10, lifts.y0 + 10); drawFlip(ctx, lifts.x, y, w.steps[lifts.i], w.hold, host.t, true, 1); }
       // (and stays: the road down)
-      else if (k < this.k || (k === this.k && k > 0)) { const n = k < this.k ? this.walls[k + 1] : null; if (n) { const a = n.place(n.row.start!), y0 = Math.min(...w.row.steps.filter((q) => Math.abs(q.x - a.x) < 1).map((q) => q.y), Infinity); if (y0 < Infinity) { ctx.fillStyle = LOOK.black; ctx.fillRect(a.x - 16, a.y + 10, 32, y0 - a.y); } } }
+      else if (k < this.k || (k === this.k && k > 0)) { const n = k < this.k ? this.walls[k + 1] : null; if (n) { const a = n.place(n.row.start!), y0 = Math.min(...w.row.steps.filter((q) => Math.abs(q.x - a.x) < 1).map((q) => q.y), Infinity); if (y0 < Infinity) { post(ctx, a.x, a.y + 10, y0 + 10); } } }
       if (w.row.out && this.up[k] > 0.3) drawLedge(ctx, w.row.out.x, w.row.out.y);
       if (w.it && w.it.phase !== 'away') drawBoulder(ctx, w, host.t);
       if (w.lizard && this.up[k] > 0.3) { drawNub(ctx, w.row.show!.x, w.row.show!.y); drawLizard(ctx, w.lizard, w.x, host.t); }
@@ -205,6 +208,7 @@ export class FlipPiece implements StagePiece {
   private drawLava(ctx: CanvasRenderingContext2D, v: PieceHost['view'], t: number) {
     const y = this.lava, x0 = v.x - 20, x1 = v.x + v.w + 20, y1 = v.y + v.h + 20;
     if (y > y1) return;
+    if (inCrust()) { paintLava95(ctx, y, x0, x1, y1, t); return; }
     ctx.fillStyle = LOOK.lava;
     ctx.beginPath(); ctx.moveTo(x0, y1);
     for (let x = x0; x <= x1 + 24; x += 24) ctx.lineTo(x, y + Math.sin(x * 0.021 + t * 1.7) * 5 + Math.sin(x * 0.047 - t * 1.1) * 3);
@@ -217,6 +221,8 @@ export class FlipPiece implements StagePiece {
 }
 
 const LOOK = { red: '#c9553a', deep: '#8f3322', glow: '#f3a35c', lava: '#b23a22', black: '#2c2c31', top: '#46464e', line: '#17171a', stone: '#74747c', edge: '#55555c', light: '#8e8e97' } as const;
+/** the post under the step that has carried him up */
+function post(ctx: CanvasRenderingContext2D, x: number, y0: number, y1: number) { if (inCrust()) { paintPost(ctx, x, y0, y1); return; } ctx.fillStyle = LOOK.black; ctx.fillRect(x - 16, y0, 32, y1 - y0); }
 /** one step: its top's middle at (x, y) */
 function drawFlip(ctx: CanvasRenderingContext2D, x: number, y: number, s: { red: boolean; heat: number; gone: number; since: number; hard?: boolean; holds?: boolean }, hold: number, t: number, whole: boolean, a: number) {
   const W = FLIP.w, half = W / 2, gone = !Number.isNaN(s.gone), hot = Math.min(1, s.heat / hold);
@@ -226,6 +232,7 @@ function drawFlip(ctx: CanvasRenderingContext2D, x: number, y: number, s: { red:
   ctx.globalAlpha = was * a * (gone ? Math.max(1 - sinks, back) : 1);
   // (it gives a little under who lands)
   ctx.translate(x + (hot > 0.35 ? Math.sin(t * 46) * hot * 2.2 : 0), y + sinks * (1 - back) * 46 + (turn < 1 ? Math.sin(turn * Math.PI) * 7 : 0));
+  if (inCrust()) { paintStep95(ctx, x, y, s.red, hot, s.since, t, whole || s.hard ? Math.min(1, s.since / 0.7) : 0, !!s.hard); ctx.restore(); return; }
   ctx.lineWidth = 3;
   ctx.lineJoin = 'round';
   // (a foot under it: it holds him, whatever its color)
@@ -256,6 +263,7 @@ function drawFlip(ctx: CanvasRenderingContext2D, x: number, y: number, s: { red:
   ctx.restore();
 }
 function drawLedge(ctx: CanvasRenderingContext2D, x: number, y: number) {
+  if (inCrust()) { paintLedge(ctx, x, y); return; }
   ctx.fillStyle = LOOK.stone; ctx.fillRect(x - 72, y, 144, 40);
   ctx.fillStyle = LOOK.light; ctx.fillRect(x - 72, y, 144, 8);
   ctx.fillStyle = LOOK.edge; ctx.fillRect(x - 72, y + 8, 144, 3);
@@ -264,7 +272,7 @@ function drawLedge(ctx: CanvasRenderingContext2D, x: number, y: number) {
 function drawBoulder(ctx: CanvasRenderingContext2D, w: FlipWall, t: number) {
   const it = w.it!, R = BOULDER.r, S = w.row.steps, cold = it.phase === 'cold', stirs = it.nap ? 0.22 : 0.65, wakes = cold ? Math.max(0, it.t - (w.coldTill - stirs)) / stirs : 0;
   // (where it will come down: a shadow that grows)
-  if (it.phase === 'drop') { const u = it.hangs ? 0.9 : Math.min(1, it.t / BOULDER.drop), q = S[it.at]; ctx.globalAlpha = 0.25 + 0.4 * u; ctx.fillStyle = LOOK.line; ctx.beginPath(); ctx.ellipse(q.x, q.y + 3, 16 + 24 * u, 6, 0, 0, 7); ctx.fill(); ctx.globalAlpha = 1; }
+  if (it.phase === 'drop') { const u = it.hangs ? 0.9 : Math.min(1, it.t / BOULDER.drop), q = S[it.at]; if (inCrust()) paintDrop(ctx, q.x, q.y + 1, u); else { ctx.globalAlpha = 0.25 + 0.4 * u; ctx.fillStyle = LOOK.line; ctx.beginPath(); ctx.ellipse(q.x, q.y + 3, 16 + 24 * u, 6, 0, 0, 7); ctx.fill(); ctx.globalAlpha = 1; } }
   let x = it.x, y = it.y, lean = 0, squash = 0;
   if (it.phase === 'sits') {
     // (it leans the way it would leap now, more and more)
@@ -274,6 +282,10 @@ function drawBoulder(ctx: CanvasRenderingContext2D, w: FlipWall, t: number) {
   // (he stands where it comes down: it cannot, and trembles)
   if (it.hangs) { x += Math.sin(t * 52) * 3; lean = 0; }
   if (cold && wakes > 0) x += Math.sin(t * 50) * 2 * Math.min(1, wakes);
+  if (inCrust()) {
+    const e = it.look ?? S[w.eyes], drops = it.phase === 'drop', dx = drops ? 0 : e.x - it.x, dy = drops ? 1 : e.y - it.y, d = Math.hypot(dx, dy) || 1;
+    ctx.save(); ctx.translate(x, y - R + 2 + R * squash); ctx.scale(1 + squash * 0.7, 1 - squash); paintBoulder(ctx, cold, wakes, (it.x / R) * 0.9 + lean * 0.35, (dx / d) * 5, (dy / d) * 5); ctx.restore(); return;
+  }
   ctx.save();
   ctx.translate(x, y - R + 2 + R * squash); ctx.scale(1 + squash * 0.7, 1 - squash);
   ctx.fillStyle = cold ? LOOK.black : '#7a2b1d';
@@ -298,6 +310,7 @@ function drawBoulder(ctx: CanvasRenderingContext2D, w: FlipWall, t: number) {
 }
 /** the lizard's ledge: a lump of the side's own rock, not a step: round, and small */
 function drawNub(ctx: CanvasRenderingContext2D, x: number, y: number) {
+  if (inCrust()) { paintNub(ctx, x, y); return; }
   ctx.fillStyle = LOOK.stone; ctx.strokeStyle = LOOK.edge; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.moveTo(x - 40, y + 2); ctx.quadraticCurveTo(x, y - 5, x + 42, y + 2); ctx.quadraticCurveTo(x + 38, y + 26, x + 6, y + 40); ctx.quadraticCurveTo(x - 28, y + 24, x - 40, y + 2); ctx.closePath(); ctx.fill(); ctx.stroke();
 }
@@ -322,4 +335,4 @@ function drawLizard(ctx: CanvasRenderingContext2D, l: LizardRun, hisX: number, t
   ctx.drawImage(img, f[0], f[1], f[2], f[3], -f[4], -f[5], f[2], f[3]);
   ctx.restore();
 }
-export const FLIP_PIECE: PieceKind = { id: 'flip', start: (stage: GeneratedStage, host) => (stage.flips?.length ? new FlipPiece(stage.flips, host.easy) : null) };
+export const FLIP_PIECE: PieceKind = { id: 'flip', start: (stage: GeneratedStage, host) => (stage.flips?.length ? (wearCrust(!stage.gray), new FlipPiece(stage.flips, host.easy)) : null) };
