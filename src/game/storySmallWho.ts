@@ -5,3 +5,5 @@ export type Small = keyof typeof SMALL;
 export const SMALL_WHO = Object.keys(SMALL) as Small[];
 /** the one who speaks: his head (from his foot, looking right: left, right, top, bottom) */
 export const SQUIRREL_FACE: Partial<Record<Small, readonly [number, number, number, number]>> = { shocked: [-20, 60, -150, -78], laughing: [-30, 48, -152, -84] };
+/** the Queen: all of her is kept in the picture (the line is about her), looking right from her middle foot */
+export const QUEEN_BODY: Partial<Record<Small, readonly [number, number, number, number]>> = { queen: [-118, 117, -125, 0], queenBow: [-116, 115, -132, 0], queenWave: [-110, 110, -150, 0] };

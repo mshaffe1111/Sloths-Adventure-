@@ -50,7 +50,7 @@ const TEA = 'P:happy@.2*.9 M:happy@.42*.9 GV:sit@.72*1.12 D@.5^.5*.9';
 const VIL = { plate: 'village' };
 /** the head of her table: the chair, the cup, and he beside it, then in it (his feet up). Everyone is pinned: the chair stands where the painting has it */
 const FOUR = { plate: 'tea-four', plateX: 0.85, zoom: 1, focusX: 0.5 };
-const BESIDE = 'QU:Bow@.5^.76*.66%> GV:stand@.845^.93*1.16%<', SEATED = 'QU@.505^.76*.66%> GV:sit@.69^.86*1.04%<', AND_DOT = `${SEATED} D@.57^.46*.75%`;
+const BESIDE = 'QU:Bow@.475^.695*.8%> GV:stand@.845^.93*1.16%<', SEATED = 'QU@.485^.695*.72%> GV:sit@.69^.86*1.04%<', AND_DOT = `${SEATED} D@.57^.46*.75%`;
 
 /**
  * What each keepsake says when it comes out of the satchel at the tea table. The finale plays three of them (FINALE_KEEPSAKES, in that order:

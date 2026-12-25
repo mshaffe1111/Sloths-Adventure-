@@ -16,7 +16,7 @@ import { CELS, CEL_CAST, CEL_HD, CEL_K } from './storyCels.ts';
 import { cameraAt, poseAt } from './storyShots.ts';
 import { GIANT, giantK } from './storyGiant.ts';
 import { STATUE, statueK } from './storyStatue.ts';
-import { SQUIRREL_FACE } from './storySmallWho.ts';
+import { QUEEN_BODY, SQUIRREL_FACE } from './storySmallWho.ts';
 import { tenBox } from './storyTen.ts';
 import { HD_DOT, HD_DOT_FRAMES } from './storyHdData_dot.ts';
 import { capStoryZoom, liftForFeet } from './storyFrame.ts';
@@ -101,7 +101,7 @@ function faceOf(a: SceneActor, t: number, w: number, h: number, ground: number, 
       return { who: ['Stone Idol Golem'], ...boxed(a.x * w - scroll, ground * h + SINK, giantK(w) * s, 1, GIANT.face) };
     case 'ten':
       return { who: ['The ten'], ...boxed(a.x * w - scroll, ground * h + SINK, 1, 1, tenBox(w, s)) };
-    case 'small': { const f = a.small && SQUIRREL_FACE[a.small]; return f ? { who: ['Squirrel'], ...boxed(x, (a.y ?? ground) * h + SINK, s, face, f) } : null; }
+    case 'small': { const q = a.small && QUEEN_BODY[a.small], f = q || (a.small && SQUIRREL_FACE[a.small]); return f ? { who: [q ? 'Tarantula Queen' : 'Squirrel'], ...boxed(x, (a.y ?? ground) * h + SINK, s, face, f) } : null; }
     case 'statue':
       return { who: ['Statue'], ...boxed(a.x * w - scroll, ground * h + SINK, statueK(w) * s, 1, STATUE.face) };
     case 'boss': {
@@ -130,6 +130,9 @@ function faceOf(a: SceneActor, t: number, w: number, h: number, ground: number, 
 export const PLATE_BASE = 572 / 1024;
 export const plateSpan = (w: number, h: number, lift: number, short: boolean, top: number): number => Math.max(w, (h * (1 + lift) + 4 + (short ? top : 0)) / PLATE_BASE);
 
+/** where `a` stands (`q`: laid on its painting): on the ground line; on a plate everyone in it is pinned to (groundWide), just where the painting has him: on a chair, on a table */
+export const floorOf = (scene: StoryScene, a: SceneActor, q: SceneActor, ground: number): number => (a.pinned && q.y !== undefined && ((scene.plate && PLATES[scene.plate]?.groundWide) || q.y > ground) ? q.y : ground);
+
 /** the faces in a picture at `t`: its actors', and those painted into its plate; `plate` how the plate is laid (plateSpan), for them and the figures pinned to it */
 export function faceBoxes(scene: StoryScene, t: number, w: number, h: number, span = plateSpan(w, h, 0, false, 0)): Face[] {
   if (scene.lineup) return [];
@@ -137,7 +140,7 @@ export function faceBoxes(scene: StoryScene, t: number, w: number, h: number, sp
   const pinned = (a: SceneActor): SceneActor => (a.pinned && scene.plate ? { ...a, x: (left + a.x * span) / w, y: a.y === undefined ? a.y : (a.y * tall) / h } : a);
   const painted = (scene.plate ? PLATES[scene.plate]?.faces ?? [] : []).map((f, i) => ({ who: [f.who], actor: scene.actors.length + i, x0: left + f.at[0] * span, x1: left + f.at[1] * span, y0: f.at[2] * tall, y1: f.at[3] * tall }));
   const ground = groundOf(scene), scroll = followScroll(scene.follow, scene.actors, t, w);
-  return [...scene.actors.flatMap((a, actor) => { const b = faceOf(pinned(a), t, w, h, ground, scroll); return b ? [{ ...b, actor }] : []; }), ...painted];
+  return [...scene.actors.flatMap((a, actor) => { const q = pinned(a), b = faceOf(q, t, w, h, floorOf(scene, a, q, ground), scroll); return b ? [{ ...b, actor }] : []; }), ...painted];
 }
 
 /** a picture's view: `z` the zoom, (fx, cy) the scene point in the middle of the view (cy with the raise in it) */
