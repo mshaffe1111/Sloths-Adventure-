@@ -4,6 +4,7 @@
  * the white shape he dug; then the picture opens over him, and he stands beside the first of his shafts with the last of it still going down. A thin square goes a breath after his tread with what stands on it. NAMED STAND-INS, code-drawn, for a toy. The holding on is the engine's (dugMove).
  */
 import { sound } from '../audio.ts';
+import { isLean } from '../lean.ts'; // (ENG-LIGHT)
 import type { PictureLook } from '../pictures/picture.ts';
 import { FRAME } from '../pictures/pictureRun.ts';
 import { stayAwake } from '../heroClips.ts';
@@ -340,6 +341,7 @@ export class DugHallPiece implements StagePiece {
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const h = this.hall, v = host.view, x0 = v.x - 20, x1 = v.x + v.w / v.zoom + 20, y0 = v.y - 20, y1 = v.y + v.h / v.zoom + 20, n = dugCols(h), foot = topOf(h, h.rows.length), right = leftOf(h, n);
     if (layer === 'screen') { this.drawFall(ctx, host); return; }
+    if (this.liesOver) return;
     // (a gray toy's backdrop is drawn in 'world', over 'back': its hollows are drawn there too, pieces/grayPiece.ts)
     if (layer === 'world' && this.stage.gray) this.draw(ctx, 'back', host);
     if (x1 < h.x0 || x0 > right + SHUT.wide) return;
@@ -500,6 +502,14 @@ export class DugHallPiece implements StagePiece {
       },
     };
   }
+  /** (ENG-LIGHT) while the carving falls apart its stage lies whole over the picture, dimmed (drawFall), till it opens on him: nothing under it is drawn, not the sky (stagePiece.types.ts hides), not this hall */
+  private get liesOver(): boolean {
+    const fresh = this.mode === 'whole' && !!this.look && this.fresh > 0;
+    if (!isLean() || (!fresh && !this.holds)) return false;
+    const t = fresh ? 0 : this.t;
+    return (this.handed || t >= 0.25) && Math.max(0, (t / this.long - FALLS.open) / (1 - FALLS.open)) <= FALLS.window;
+  }
+  hides(v: { x0: number; x1: number; y0: number; y1: number }) { return this.liesOver ? v : null; }
   /**
    * IT FALLS IN THE CARVING (the lead and DIRECT-52, 12-23): the picture is where he dug it and as big, all dark round it, so his shape is the one he knows. What he hollowed
    * turns to cracked stone; then shaft after shaft drops out of it and leaves the white shape, the way out lit at the last. He is rubbed out where he was and drawn again on the

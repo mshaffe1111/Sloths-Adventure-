@@ -29,8 +29,10 @@ export function climb(setting: Setting, who: Who, seed: number, row: 0 | 1, wide
 }
 /** the real camera, on a phone this way up: a stone sets off only once its next place is on his screen */
 const look = (sim: RealPlay, wide: boolean) => { const e = sim.e as unknown as Record<string, unknown>; delete e.updateCamera; e.viewCssW = wide ? 844 : 390; e.viewCssH = wide ? 390 : 844; };
+/** this hand climbs by the stones: so far left of the shaft (px) he is not on the wall any more, but back at a flag before it */
+const AWAY = 120;
 /** up this wall, from where he stands on its ground */
-export function climbOn(sim: RealPlay, setting: Setting, who: Who, seed: number, row: 0 | 1, cap = 400, wrong = 0, think: Think = 0): Climb {
+export function climbOn(sim: RealPlay, setting: Setting, who: Who, seed: number, row: 0 | 1, cap = 400, wrong = 0, think: Think = 0, /** he has lost a life and is back at a flag, out of the shaft: how he comes to its foot again */ again?: () => boolean): Climb {
   const e = sim.e as unknown as { pieces: Array<{ kind: string }> };
   const piece = e.pieces.find((q) => q.kind === 'climbStones') as unknown as ClimbStonesPiece, P = places72(setting), W: WallAt = row ? P.B : P.A, S: readonly Storey[] = row ? SECOND_WALL : FIRST_WALL, H = HANDS[who], p = sim.p, price = e.pieces.find((q) => q.kind === 'missFall') as unknown as { log: unknown[] };
   let r = seed * 7919 + 13;
@@ -40,6 +42,7 @@ export function climbOn(sim: RealPlay, setting: Setting, who: Who, seed: number,
   while (p.y > top + 3 && !out()) {
     land();
     if (p.y <= top + 3) break;
+    if (again && p.x < W.x0 - AWAY && !again()) break;
     const k = S.findIndex((_, i) => p.y > W.ys[i + 1] + 3), s = S[k], over = W.ys[k + 1], nose = s.nose && { x: W.x0 + s.nose.x, y: W.ys[k] - s.nose.over }, onNose = nose && Math.abs(p.y - nose.y) < 4 && Math.abs(p.x - nose.x) < 80, floor = Math.abs(p.y - W.ys[k]) < 4;
     const crossed = cross.find((q) => Math.abs(p.y - q.y) < 4 && Math.abs(p.x - q.x) < 60);
     // (on the cross one: he sees that nothing leads on, and steps off it towards the water, down to where he came from)
@@ -61,6 +64,7 @@ export function climbOn(sim: RealPlay, setting: Setting, who: Who, seed: number,
     const x = stone ? stone.x : p.y - over <= 95 ? p.x : nose!.x, y = stone ? stone.y : p.y - over <= 95 ? over : nose!.y;
     // from a floor he goes to where the hop is easy, about 100 px to one side, not to the pixel
     if (floor && y !== over) { const sides = [x - 105, x + 105].filter((q) => q > W.x0 + 30 && q < W.x1 - 30).sort((a, b) => Math.abs(a - p.x) - Math.abs(b - p.x)), at = (sides[0] ?? x) + (rnd() - 0.5) * 40; for (let q = 0; q < 90 && Math.abs(p.x - at) > 9; q++) frame(p.x < at ? { right: true } : { left: true }); for (let q = 0; q < 6; q++) frame({}); }
+    if (again && p.x < W.x0 - AWAY) continue;
     const blind = rnd() * H.early < 1, ready = () => { if (!stone) return true; const run = piece.runs[row][stone.i]; return run.phase === 'rest' && run.at === stone.at; };
     if (!blind) while (p.grounded && !ready() && !out()) frame({});
     wait((blind ? HABITS.stood : HABITS.see) + rnd() * H.late + (typeof think === 'number' ? think : think[0] + rnd() * (think[1] - think[0])));
@@ -113,13 +117,15 @@ export function play72(setting: Setting, who: Who, seed: number): { done: boolea
   // (by the step, or past it in one: the floor over it is thin)
   if (!tries(() => leap(P.A.x0 + 95, P.A.x0 + 150, P.path - G.step) || p.y < P.base + 4)) return end('the step');
   if (!tries(() => p.y < P.base + 4 || leap(P.A.x0, P.A.x0 + 150, P.base))) return end('the plank');
-  const a = climbOn(sim, setting, who, seed, 0); if (!a.done) return end('the first wall');
+  // (a life lost puts him back at a flag before the wall: he lets go, looks, and walks in again, over whatever stands in his way)
+  const in72 = (W: WallAt) => () => { see(); return walk(W.x0 + 60); };
+  const a = climbOn(sim, setting, who, seed, 0, 400, 0, 0, in72(P.A)); if (!a.done) return end('the first wall');
   // the sills: who falls goes on through the garden and up the vine at its end
   if (!walk(P.out - 90)) return end('the landing');
   const row = [{ x0: P.out - 100, x1: P.out, y: P.yA }, ...P.sills, { x0: P.inB, x1: P.inB + 120, y: P.yA }];
   for (let k = 1; k < row.length; k++) { see(); if (!leap(row[k].x0, row[k].x1, row[k].y, row[k - 1].x1)) return end(`the sills, leap ${k}`); }
   if (!walk(P.B.x0 + 120)) return end('the way into the second wall');
-  const b = climbOn(sim, setting, who, seed + 1, 1); if (!b.done) return end('the second wall');
+  const b = climbOn(sim, setting, who, seed + 1, 1, 400, 0, 0, in72(P.B)); if (!b.done) return end('the second wall');
   for (let k = 0; k < 20 / DT && !e.exitOn; k++) sim.frame({ right: true });
   return end('the door', e.exitOn);
 }
