@@ -3,7 +3,10 @@ import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chairToy } from './direct/chairsToy.ts';
-import { LEVEL_76, level76Layout, MARKS_76, S76, SAYS_76 } from './direct/level76.ts';
+import { CEIL } from './ceilingStone.ts';
+import { DEAD_END, LEVEL_76, level76Layout, MARKS_76, NO_CATS, S76, SAYS_76 } from './direct/level76.ts';
+import { heardAfter, pictureOpens } from './pieces/picturePiece.ts';
+import { CEILING_MOMENTS } from './pieces/ceilingPiece.ts';
 import { BAY, DUG_MOMENTS, FALLS, leftOf, topOf, type DugHall } from './dugHall.ts';
 import { hallCosts } from './direct/hallCosts.ts';
 import { pictureHand } from '../../tools/difficulty/pictureHand.ts';
@@ -89,7 +92,7 @@ test('4: up into the light by his own knock and no other way; down again on the 
     // from outside, hopping at the wall over the doorway: he does not get over it
     r.stand(R.k0 - 90, y); run(150, (k) => ({ right: r.p.y < y - 60, jump: k % 40 < 24, press: k % 40 === 0 || k % 40 === 12 })); assert.ok(r.p.x < R.k0, 'over the top');
     // under the whole roof, running right with a hop now and then: he is kept in under it
-    r.stand(R.k1 - 40, y); run(160, (k) => ({ right: true, jump: k % 40 < 24, press: k % 40 === 0 || k % 40 === 12 })); assert.ok(r.p.x < R.k1 && r.p.y > up, `he is at ${r.p.x.toFixed(0)}, ${(y - r.p.y).toFixed(0)} up`);
+    r.stand(R.k1 - 40, y); /* (under the five seconds after which he is told the way: DEAD_END) */ run(140, (k) => ({ right: true, jump: k % 40 < 24, press: k % 40 === 0 || k % 40 === 12 })); assert.ok(r.p.x < R.k1 && r.p.y > up, `he is at ${r.p.x.toFixed(0)}, ${(y - r.p.y).toFixed(0)} up`);
     // he knocks on the middle one, steps aside, and goes up through it
     const c = R.k0 + 1.5 * W; r.stand(c, y); run(50, (k) => (k < 12 ? { press: k === 0, jump: true } : { right: r.p.x < c + W - 20 })); run(40, () => ({}));
     run(60, () => ({ left: r.p.x > c + 3 }), () => r.p.grounded && Math.abs(r.p.x - c) < 8); run(24, (k) => ({ press: k === 0 || k === 11, jump: true, right: k > 12 }));
@@ -141,6 +144,40 @@ test('2: his two lines, the lead\'s words to the letter: the first as he steps o
     assert.deepEqual(r.said.map((q) => q.text), SAYS_76.map((q) => q[1]));
     assert.ok(r.said[1].t > fell + FALLS.drop, `${s}: said at ${r.said[1].t.toFixed(1)}, it fell from ${fell.toFixed(1)} on`);
   }
+});
+
+test('3: the rule has changed, and he says so on the way to the second carving: once, whole, before it opens; nothing of it is left when he comes out, and nobody waits for it twice (the lead, 12-24)', () => {
+  for (const s of BOTH) {
+    const r = chairToy(LEVEL_76, level76Layout, s), h = MARKS_76[s].halls[1], pic = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'picture') as unknown as { run: { phase: string } | null }, moments = (r.e as unknown as { moments: string[] }).moments;
+    r.stand(h.x0 - 250, h.y); let open = NaN;
+    for (let k = 0; k < 30 * 8 && !pic.run; k++) { r.frame({ right: r.p.x < h.x0 + BAY.w / 2 - 40 }); open = r.t; }
+    assert.ok(pic.run, 'it opens'); assert.ok(moments.includes(pictureOpens(1)));
+    assert.deepEqual(r.said.map((q) => q.text), [NO_CATS]);
+    assert.ok(open - r.said[0].t >= heardAfter(NO_CATS) && open - r.said[0].t < heardAfter(NO_CATS) + 0.6, `${s}: up ${(open - r.said[0].t).toFixed(1)} s before it opens`);
+    for (let k = 0; k < 40; k++) r.frame({}); for (let k = 0; k < 200 && pic.run; k++) r.frame({ left: true });
+    assert.ok(!pic.run, 'out again'); const away = r.t; let again = NaN;
+    for (let k = 0; k < 30; k++) r.frame({ left: true }); for (let k = 0; k < 30 * 6 && !pic.run; k++) { r.frame({ right: r.p.x < h.x0 + BAY.w / 2 - 40 }); again = r.t; }
+    assert.ok(pic.run && again - away < 4); assert.equal(r.said.filter((q) => q.text === NO_CATS).length, 1);
+  }
+});
+
+test('4: whoever stands or pushes at the wall that ends the road for five seconds hears where the way is, once, and upright his picture goes over to the cracked stone and back; whoever has cracked it hears nothing (READ-1; the lead, 12-24)', () => {
+  for (const s of BOTH) for (const how of ['stands', 'pushes', 'knows'] as const) {
+    const r = chairToy(LEVEL_76, level76Layout, s), M = MARKS_76[s].rest, y = MARKS_76[s].beats[3].y, e = r.e as unknown as { travelLook: { said?: true } | null; camera: { x: number; viewportWidth: number }; guideView(o: object): { storyPanel?: boolean; reveal?: boolean; light?: { held?: boolean } } };
+    if (how === 'knows') { r.stand(M.k0 + 1.5 * CEIL.w, y); for (let k = 0; k < 90; k++) r.frame({ press: k % 30 === 10, jump: k % 30 >= 10 && k % 30 < 24 }); assert.ok((r.e as unknown as { moments: string[] }).moments.includes(CEILING_MOMENTS.cracks)); }
+    r.stand(M.k1 - 60, y); let look = 0, shown = 0; const t0 = r.t, x0 = r.p.x;
+    for (let k = 0; k < 30 * 14; k++) { r.frame({ right: how === 'pushes' }); if (e.travelLook) { look++; const v = e.guideView({}); if (!v.storyPanel && !v.light?.held && !v.reveal) shown++; } }
+    const said = r.said.filter((q) => q.text === DEAD_END.text);
+    if (how === 'knows') { assert.equal(said.length, 0); continue; }
+    assert.ok(M.k1 - DEAD_END.near > M.k0 + 2 * CEIL.w, 'the cracked stone is behind him wherever he can say it');
+    assert.equal(said.length, 1, `${s}, ${how}`); assert.ok(Math.abs(said[0].t - t0 - DEAD_END.after) < 0.8, `${(said[0].t - t0).toFixed(1)} s`);
+    assert.ok(r.p.x >= x0 - 1 && r.p.x < M.k1); console.log(`# ${s} ${how}: said after ${(said[0].t - t0).toFixed(1)} s, looked ${(look / 30).toFixed(1)} s, view ${e.camera.viewportWidth.toFixed(0)}`);
+    assert.equal(shown, look, 'and its card stays up while it looks');
+  }
+});
+
+test('his lines on this level: none over twelve words, none but his own', () => {
+  for (const s of BOTH) for (const q of level76Layout(s).beats.flatMap((b) => b.says ?? [])) { assert.ok(q.text.split(/\s+/).length <= 12, q.text); assert.equal(q.story, 'Pokey'); }
 });
 
 test('7: the hand is a friend first: he drops into its hole, jumps for all he is worth and does not get out, and a breath later it has him up on the road beyond; nothing is lost, and it takes him up again if he only stands there', () => {
