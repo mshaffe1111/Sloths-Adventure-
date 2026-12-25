@@ -7,13 +7,15 @@ import type { PlayerState } from '../types.ts';
 import { TIP, Tiptoe, tipY, type TipEvent, type TipRow } from '../tiptoe.ts';
 import { drawTipFront, drawTipHeld, drawTiptoe, tipSway } from '../tiptoeArt.ts';
 
+/** its storeys, as platforms */
+export const layTiptoe = (r: TipRow, put: (p: { x: number; y: number; width: number; height: number }) => number): number[] => r.doors.slice(1).map((_, k) => put({ x: r.x0, y: tipY(r, k + 1), width: r.x1 - r.x0, height: TIP.thick }));
 /** the step he is caught in, at each door another: a long stride; on one leg, the other just off the floor; the other long stride, under her beak */
 const STRIDES = [3.2, 1.6, 5.6] as const;
 export class TiptoePiece implements StagePiece {
   readonly kind = 'tiptoe'; readonly layers: readonly PieceLayer[] = ['world', 'front']; readonly oneScreen: FocusBox; readonly run: Tiptoe; readonly log: Array<TipEvent & { t: number }> = [];
   /** he stands in the step he was caught in, on one leg, as long as she looks */
   private caught: { vx: number; facing: PlayerState['facing'] } | null = null; private spot = { x: 0, y: 0 };
-  constructor(row: TipRow, easy: boolean) { this.run = new Tiptoe(row, easy); this.oneScreen = { x0: row.x0 - 20, x1: row.x1 + 20, y0: tipY(row, row.doors.length) - 26, y1: row.y + 26, foot: 0.7 }; }
+  constructor(row: TipRow, easy: boolean, on = false) { this.run = new Tiptoe(row, easy, on); this.oneScreen = { x0: row.x0 - 20, x1: row.x1 + 20, y0: tipY(row, row.doors.length) - 26, y1: row.y + 26, foot: 0.7 }; }
   step(dt: number, host: PieceHost) {
     const p = host.player, went = { vx: p.vx, facing: p.facing }, g = host.glass?.(), s = this.run.step(dt, { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, push: g ? g.pushes !== 0 : !!host.steer });
     for (const e of s.out) { this.log.push({ ...e, t: host.t }); this.tell(e); }

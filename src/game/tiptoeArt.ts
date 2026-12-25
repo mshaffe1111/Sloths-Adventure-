@@ -1,9 +1,9 @@
 /** tiptoeArt — the look of grandmother's footsteps (tiptoe.ts, ENG-W6LIGHTS): NAMED STAND-INS, in gray, in the night tree's own colours */
 import { NEST } from './cradle.ts';
 import { TIP, tipDir, tipX, tipY, type Sleeper, type Tiptoe } from './tiptoe.ts';
-import { bareHole, cap, eyes, FUR, G, line, oval, zed, type C } from './nightTreeArt.ts';
+import { bareHole, cap, eyes, feather, FUR, G, GREEN as CAP, leaf, line, oval, zed, type C } from './nightTreeArt.ts';
 
-const CAP = ['#58b39b', '#ffe9c9'] as const, WARM = '#e8ab93', clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const WARM = '#e8ab93', clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 /** a little one's head; cheeks puffed 0 and up */
 function babe(c: C, x: number, y: number, r: number, open: boolean, puff: number, tilt = 0) {
   c.save(); c.translate(x, y); c.rotate(tilt);
@@ -56,7 +56,7 @@ export function drawTiptoe(c: C, t: Tiptoe, v: { x: number; y: number; w: number
   c.strokeStyle = G.root; c.lineCap = 'round'; c.lineWidth = 13; c.beginPath(); for (const [q, dx, dy] of [[-10, -90, 150], [90, -40, 230], [230, 20, 190], [350, 40, 250], [b - a + 10, 90, 160]]) { c.moveTo(a + q, F + 14); c.quadraticCurveTo(a + q + dx * 0.2, F + dy * 0.6, a + q + dx, F + dy); } c.stroke();
   for (let k = 1; k <= n; k++) { const y = tipY(r, k); c.fillStyle = G.boughUnder; c.fillRect(a, y, b - a, TIP.thick); c.fillStyle = G.bough; c.fillRect(a, y, b - a, TIP.thick - 7); c.fillStyle = G.boughTop; c.fillRect(a, y, b - a, 5); }
   // the ways up: where he goes in, where he came out
-  for (let k = 0; k < n; k++) { const y = tipY(r, k); if (k < n - 1) bareHole(c, tipX(r, k, b - a - 34), y, t.open(k) && t.at === k ? '#c9ccd6' : G.bark2, t.open(k) && t.at <= k); if (k) bareHole(c, tipX(r, k, 34), y, G.bark2, false); }
+  for (let k = 0; k < n; k++) { const y = tipY(r, k); if (k < n - 1 || t.on) bareHole(c, tipX(r, k, b - a - 34), y, t.open(k) && t.at === k ? '#c9ccd6' : G.bark2, t.open(k) && t.at <= k); if (k) bareHole(c, tipX(r, k, 34), y, G.bark2, false); }
   // who sleeps behind the doors
   r.doors.forEach((d, k) => {
     const x = t.doorX(k), y = tipY(r, k), who = t.sleepers.filter((s) => s.door === k), here = t.at === k, D = tipDir(k), look = here ? clamp((him.x - x) / 55, -1, 1) : tipDir(k) * -0.6, g = t.gifts[k];
@@ -83,20 +83,12 @@ function nest(c: C, t: Tiptoe, time: number) {
   const r = t.row, n = r.doors.length;
   // (low on its liana, low on its liana, six in it, a place free; and in it, seven)
   const nx = t.nestX, ny = tipY(r, n - 1) - 34, sway = t.babe === 'nest' ? Math.sin(t.since * 3.3) * 0.12 * Math.exp(-t.since / 2.2) : 0; line(c, [[nx, tipY(r, n) + TIP.thick], [nx + Math.sin(sway) * 30, ny - 34]], 6, '#7f8a86'); c.save(); c.translate(nx, ny); c.rotate(-sway); for (const s of [-1, 1]) line(c, [[0, -40], [s * NEST.wide * 0.94, -2]], 4, '#7f8a86');
-  [-27, -9, 9, 27].forEach((x, k) => babe(c, x, -13 + Math.sin(time * 1.7 + k) * 0.8, 11.5, false, 0)); [-19, 19].forEach((x, k) => babe(c, x, -3 + Math.sin(time * 1.7 + k + 4) * 0.8, 12, false, 0)); if (t.babe === 'nest') { const y = (wears(t).cap ? -7 : -3) - 20 * Math.max(0, 1 - t.since * 3); const w = wears(t); if (w.feather) feather(c, w.cap ? 7 : 3, y - (w.cap ? 21 : 12), w.cap ? 0.3 : -0.35); babe(c, 0, y, 12, false, 0); if (w.cap) cap(c, 0, y - 11, 9, CAP, time * 0.3); }
-  c.fillStyle = '#8d7a5f'; c.beginPath(); c.moveTo(-44, 2); c.quadraticCurveTo(-36, 31, 0, 32); c.quadraticCurveTo(36, 31, 44, 2); c.quadraticCurveTo(0, 13, -44, 2); c.fill(); line(c, [[-44, 2], [0, 10], [44, 2]], 5, '#a8926f'); if (t.babe === 'nest' && wears(t).leaf) leaf(c, 0, 18 - 20 * Math.max(0, 1 - t.since * 3), 0.05, 1); /* (over the rim: seen) */ c.restore();
+  [-27, -9, 9, 27].forEach((x, k) => babe(c, x, -13 + Math.sin(time * 1.7 + k) * 0.8, 11.5, false, 0)); [-19, 19].forEach((x, k) => babe(c, x, -3 + Math.sin(time * 1.7 + k + 4) * 0.8, 12, false, 0)); if (t.babe === 'nest') { const y = (t.worn.cap ? -7 : -3) - 20 * Math.max(0, 1 - t.since * 3); const w = t.worn; if (w.feather) feather(c, w.cap ? 7 : 3, y - (w.cap ? 21 : 12), w.cap ? 0.3 : -0.35); babe(c, 0, y, 12, false, 0); if (w.cap) cap(c, 0, y - 11, 9, CAP, time * 0.3); }
+  c.fillStyle = '#8d7a5f'; c.beginPath(); c.moveTo(-44, 2); c.quadraticCurveTo(-36, 31, 0, 32); c.quadraticCurveTo(36, 31, 44, 2); c.quadraticCurveTo(0, 13, -44, 2); c.fill(); line(c, [[-44, 2], [0, 10], [44, 2]], 5, '#a8926f'); if (t.babe === 'nest' && t.worn.leaf) leaf(c, 0, 18 - 20 * Math.max(0, 1 - t.since * 3), 0.05, 1); /* (over the rim: seen) */ c.restore();
 }
-/** it is so long in the air (s) */
-const FALLS = 0.7;
-/** a small leaf, to sleep under; its stalk at (x, y) */
-function leaf(c: C, x: number, y: number, turn: number, k = 1) { c.save(); c.translate(x, y); c.rotate(turn); c.scale(k, k); for (const [q, f] of [[2, G.edge], [0, '#7fa08a']] as const) { c.fillStyle = f; c.beginPath(); c.moveTo(-17 - q, -1); c.quadraticCurveTo(-13, -17 - q, 1, -15 - q); c.quadraticCurveTo(16, -13 - q, 19 + q, 3); c.quadraticCurveTo(9, 13 + q, -4, 10 + q); c.quadraticCurveTo(-14, 8 + q, -17 - q, -1); c.fill(); } line(c, [[-15, -1], [14, 2]], 1.8, '#a9c2ae'); for (const [a, b] of [[-6, -8], [3, -8], [-3, 7], [6, 7]]) line(c, [[a - 4, 0], [a, b]], 1.4, '#a9c2ae'); c.restore(); }
-/** what each door gave her that she wears by now: the leaf over her, the nightcap, and the feather in it */
-const wears = (t: Tiptoe) => { const has = (want: (d: Tiptoe['row']['doors'][number]) => boolean) => t.row.doors.some((d, k) => want(d) && t.gifts[k] >= FALLS); return { leaf: has((d) => !d.over && d.who.length < 2), cap: has((d) => d.who.length > 1), feather: has((d) => !!d.over) }; };
-/** a feather, its quill at (x, y) */
-function feather(c: C, x: number, y: number, turn: number) { c.save(); c.translate(x, y); c.rotate(turn); oval(c, 0, -13, 6.6, 14.6, G.edge); oval(c, 0, -13, 5, 13, G.cream); line(c, [[0, 1], [0, -23]], 1.8, FUR.harpy.dark); for (const k of [-8, -14]) line(c, [[0, k], [4, k - 4]], 1.4, FUR.harpy.dark); c.restore(); }
 const headAt = (him: { x: number; y: number; facing: number }, bob: number) => ({ x: him.x - (him.facing < 0 ? -1 : 1) * 17, y: him.y - 62 - bob });
 function onBack(c: C, t: Tiptoe, time: number, him: { x: number; y: number; facing: number }, bob: number, puff: number) {
-  const f = him.facing < 0 ? -1 : 1, { x, y } = headAt(him, bob), w = wears(t), a = t.stare ? t.stare.t - TIP.pats : -1, pats = a >= 0 && a < 1.5;
+  const f = him.facing < 0 ? -1 : 1, { x, y } = headAt(him, bob), w = t.worn, a = t.stare ? t.stare.t - TIP.pats : -1, pats = a >= 0 && a < 1.5;
   oval(c, x - f * 4, y + 17, 11, 13, '#a08a72', f * 0.3); line(c, [[x, y + 13], [x + f * 13, y + 10]], 6, '#a08a72'); if (w.leaf) leaf(c, x - f * 3, y + 16, f * 0.55, 0.86); if (w.feather) feather(c, x + f * (w.cap ? 4 : -2), y - (w.cap ? 16 : 10), w.cap ? f * 0.25 : -f * 0.35 + Math.sin(time * 3) * 0.05); babe(c, x, y, 12.5, !!t.stare, puff, f * 0.22 * (1 - Math.min(1, puff)));
   if (w.cap) { c.save(); c.translate(x, y - 7); c.scale(f, 1); cap(c, 0, 0, 9.5, CAP, time * 0.6, 0.1); c.restore(); }
   // (thumb still on: she pats his head)
@@ -115,7 +107,7 @@ export function drawTipHeld(c: C, t: Tiptoe, time: number, him: { x: number; y: 
 /** where her paw is as it comes out to the little one; from where; null: it does not */
 function pawAt(t: Tiptoe, him: { x: number; y: number; facing: number }, bob: number) {
   const g = t.gifts[t.at], d = t.row.doors[t.at], h = headAt(him, bob), dx = t.doorX(t.at), y = tipY(t.row, t.at); if (t.babe !== 'back' || t.stare || t.via > 0 || d.over || d.who.length > 1 || g < 0 || g >= TIP.gift || Math.abs(h.x - dx) > 200) return null;
-  const u = clamp(g / FALLS) * clamp((TIP.gift - g) * 2.6), s = h.x < dx ? -1 : 1, k = g < FALLS ? 0 : Math.abs(Math.sin((g - FALLS) * 5)) * 7, rx = dx + s * 20, ry = y - 26, X = rx + (h.x - rx) * u, Y = ry + (h.y + 6 - k - ry) * u; return { u, s, rx, ry, X, Y, top: Math.min(ry, Y) - 40 * u };
+  const u = clamp(g / TIP.falls) * clamp((TIP.gift - g) * 2.6), s = h.x < dx ? -1 : 1, k = g < TIP.falls ? 0 : Math.abs(Math.sin((g - TIP.falls) * 5)) * 7, rx = dx + s * 20, ry = y - 26, X = rx + (h.x - rx) * u, Y = ry + (h.y + 6 - k - ry) * u; return { u, s, rx, ry, X, Y, top: Math.min(ry, Y) - 40 * u };
 }
 /** her arm, thick at the shoulder and thinner to the paw, behind him */
 function arm(c: C, t: Tiptoe, him: { x: number; y: number; facing: number; vx: number }, time: number) {
@@ -130,10 +122,10 @@ export function drawTipFront(c: C, t: Tiptoe, time: number, him: { x: number; y:
   const f = him.facing < 0 ? -1 : 1, bob = bobOf(him, time), g = t.gifts[t.at], d = t.row.doors[t.at], h = headAt(him, bob), dx = t.doorX(t.at), y = tipY(t.row, t.at); if (!t.stare) onBack(c, t, time, him, bob, 0);
   if (t.babe === 'back' && g >= 0 && g < TIP.gift && !t.stare) {
     // (her paw comes out, asleep, lays a leaf over the little one, and pats it; her arm goes behind him: drawTiptoe)
-    const p = pawAt(t, him, bob); if (p) { if (g < FALLS) leaf(c, p.X, p.Y + 8, f * 0.55 * p.u, 0.5 + 0.36 * p.u); const F = FUR[d.who[0]]; oval(c, p.X, p.Y, 10.4, 8.8, G.edge); oval(c, p.X, p.Y, 8.8, 7.2, F.pale); for (const q of [-5, 0, 5]) { oval(c, p.X + q, p.Y + 6, 3.6, 3.8, G.edge); oval(c, p.X + q, p.Y + 5.6, 2.5, 2.7, F.pale); } }
+    const p = pawAt(t, him, bob); if (p) { if (g < TIP.falls) leaf(c, p.X, p.Y + 8, f * 0.55 * p.u, 0.5 + 0.36 * p.u); const F = FUR[d.who[0]]; oval(c, p.X, p.Y, 10.4, 8.8, G.edge); oval(c, p.X, p.Y, 8.8, 7.2, F.pale); for (const q of [-5, 0, 5]) { oval(c, p.X + q, p.Y + 6, 3.6, 3.8, G.edge); oval(c, p.X + q, p.Y + 5.6, 2.5, 2.7, F.pale); } }
     // (the second friend's nightcap: high over him, and on the little one's head)
-    if (d.who.length > 1 && g < FALLS) { const u = g / FALLS, e = u * u * (3 - 2 * u), x0 = dx + tipDir(t.at) * 16; cap(c, x0 + (h.x - x0) * e, y - 58 + (h.y - 7 - y + 58) * e - Math.sin(Math.PI * u) * 52, 13 - 3.5 * e, CAP, time * 3, Math.sin(Math.PI * u) * 0.7 * tipDir(t.at)); }
-    if (d.over && g < FALLS) { const u = g / FALLS, e = u * u * (3 - 2 * u); feather(c, dx + (h.x - f * 2 - dx) * e + Math.sin(u * 9) * 16 * (1 - u), y - 96 + (h.y - 10 - y + 96) * e, Math.sin(u * 9) * 0.9 * (1 - u) - f * 0.35 * u); }
+    if (d.who.length > 1 && g < TIP.falls) { const u = g / TIP.falls, e = u * u * (3 - 2 * u), x0 = dx + tipDir(t.at) * 16; cap(c, x0 + (h.x - x0) * e, y - 58 + (h.y - 7 - y + 58) * e - Math.sin(Math.PI * u) * 52, 13 - 3.5 * e, CAP, time * 3, Math.sin(Math.PI * u) * 0.7 * tipDir(t.at)); }
+    if (d.over && g < TIP.falls) { const u = g / TIP.falls, e = u * u * (3 - 2 * u); feather(c, dx + (h.x - f * 2 - dx) * e + Math.sin(u * 9) * 16 * (1 - u), y - 96 + (h.y - 10 - y + 96) * e, Math.sin(u * 9) * 0.9 * (1 - u) - f * 0.35 * u); }
   }
   const s = t.sleepers.find((q) => q.lies >= 0 && q.door === t.at); if (s && s.lies < 0.55) { const k = s.lies / 0.55; c.save(); c.globalAlpha = 0.85 * (1 - k); for (const j of [0, 1, 2]) { oval(c, him.x + f * (30 + j * 10 + k * 18), him.y - 56 - j * 3, 6 - j, 5 - j * 0.8, G.cream); oval(c, him.x - f * 34 - f * (j * 7 + k * 12), him.y - 60 - j * 3, 3.8 - j * 0.8, 3.2 - j * 0.6, G.cream); } c.restore(); }
 }

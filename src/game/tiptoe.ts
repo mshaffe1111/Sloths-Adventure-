@@ -29,7 +29,8 @@ export const TIP = {
   /** he has the little one as he comes so near (px); the nest has her so near */
   near: 34, nest: 40,
   /** in at the way up, and out a storey higher (s) */
-  through: 0.55,
+  through: 0.55, /** he stands by her nest so long, and goes on by himself; whatever he does, so long (s) */ looks: 2.8, stays: 14,
+  /** a gift is so long on its way to her (s) */ falls: 0.7,
   /** he stands so near a sleeper, and not right before her, whose ear has sunk so far: her thing for who creeps, so long (s) */
   by: 135, clear: 60, low: 0.45, gift: 2.2,
 } as const;
@@ -40,6 +41,8 @@ export interface TipRow { x0: number; x1: number; y: number; doors: readonly Tip
 export interface TipHim { x: number; y: number; vx: number; vy: number; grounded: boolean; /** his thumb is on the way */ push: boolean }
 export type TipEvent = { what: 'has' | 'eye' | 'shut' | 'up' | 'down' | 'home' | 'pat' | 'gift' | 'through'; who?: number };
 export interface Sleeper { door: number; kind: TipKind; late: boolean; /** how far up its ear is, 0 to 1 */ ear: number; /** its eye is open, since (s), or -1 */ eye: number; /** it sits up, since (s), or -1 */ up: number; /** it yawns and lies down, since (s), or -1 */ lies: number; /** how often it has sat up */ times: number; /** sleeps like a stone, so long yet (s) */ sound: number }
+/** a leaf over her, a nightcap, a feather in it */
+export interface Worn { leaf: boolean; cap: boolean; feather: boolean }
 export const tipDir = (k: number): -1 | 1 => (k % 2 ? -1 : 1);
 export const tipY = (r: TipRow, k: number): number => r.y - k * TIP.storey;
 /** a place so far along the way of storey k */
@@ -58,7 +61,9 @@ export class Tiptoe {
   /** she looked at him, and he has not moved since */
   private waits = false;
   t = 0; private air = false; private heard: boolean[] = [];
-  constructor(readonly row: TipRow, easy = false) {
+  /** he is through, and on his way to the next tree */
+  done = false;
+  constructor(readonly row: TipRow, easy = false, /** behind her nest the way goes on */ readonly on = false) {
     this.set = easy ? 'easy' : 'normal'; this.gifts = row.doors.map(() => -1);
     this.sleepers = row.doors.flatMap((d, door) => d.who.map((kind, i) => ({ door, kind, late: i > 0, ear: 0, eye: -1, up: -1, lies: -1, times: 0, sound: 0 })));
   }
@@ -66,18 +71,22 @@ export class Tiptoe {
   doorX(k: number): number { return tipX(this.row, k, this.row.doors[k].at); }
   get nestX(): number { const k = this.row.doors.length - 1; return tipX(this.row, k, this.row.x1 - this.row.x0 - this.row.nest); }
   /** the way up is open on this storey: she is on his back, and there is one over it */
-  open(k: number): boolean { return this.babe === 'back' && k < this.row.doors.length - 1; }
+  open(k: number): boolean { return k < this.row.doors.length - 1 ? this.babe === 'back' : this.on && this.babe === 'nest'; }
+  /** what she wears by now: what the doors gave her */
+  get worn(): Worn { const has = (want: (d: TipDoor) => boolean) => this.row.doors.some((d, k) => want(d) && this.gifts[k] >= TIP.falls); return { leaf: has((d) => !d.over && d.who.length < 2), cap: has((d) => d.who.length > 1), feather: has((d) => !!d.over) }; }
   /** how loud a step of his is to who sleeps on his storey: 1 right by the door, less further off, 0 out of hearing */
   loud(x: number): number { const d = Math.abs(x - this.doorX(this.at)); return d >= TIP.hears ? 0 : 1 / (1 + (TIP.far - 1) * d / TIP.hears); }
   /** a step; `to`: he is set down there now, out of the way up */
   step(dt: number, him: TipHim): { out: TipEvent[]; to: { x: number; y: number; d: -1 | 1 } | null } {
     const out: TipEvent[] = [], r = this.row, S = this.set; this.t += dt; this.since += dt;
     this.gifts.forEach((g, k) => { if (g >= 0) this.gifts[k] = g + dt; });
-    if (this.via > 0) { if ((this.via -= dt) > 0) return { out, to: null }; this.via = 0; this.at++; this.air = false; return { out, to: { x: tipX(r, this.at, 24), y: tipY(r, this.at), d: tipDir(this.at) } }; }
+    if (this.via > 0) { if ((this.via -= dt) > 0) return { out, to: null }; this.via = 0; if (this.at === this.row.doors.length - 1) { this.done = true; return { out, to: null }; } this.at++; this.air = false; return { out, to: { x: tipX(r, this.at, 24), y: tipY(r, this.at), d: tipDir(this.at) } }; }
     if (this.babe === 'lies' && him.grounded && Math.abs(him.x - tipX(r, 0, r.babe)) < TIP.near) { this.babe = 'back'; this.since = 0; out.push({ what: 'has' }); }
     const end = tipX(r, this.at, r.x1 - r.x0), D = tipDir(this.at), last = this.at === r.doors.length - 1;
     if (this.babe === 'back' && last && !this.stare && Math.abs(him.x - this.nestX) < TIP.nest) { this.babe = 'nest'; this.since = 0; out.push({ what: 'home' }); }
     if (this.open(this.at) && !this.stare && him.grounded && (end - him.x) * D < TIP.mouth && him.vx * D > 20) { this.via = TIP.through; out.push({ what: 'through' }); return { out, to: null }; }
+    // (she is in bed, and no thumb: he goes on by himself)
+    if (this.on && this.babe === 'nest' && ((!him.push && this.since > TIP.looks) || this.since > TIP.stays)) { this.via = TIP.through; out.push({ what: 'through' }); return { out, to: null }; }
     const thud = this.air && him.grounded, moving = !this.stare && him.grounded && Math.abs(him.vx) > TIP.moves; this.air = !him.grounded;
     const loud = this.babe === 'back' ? this.loud(him.x) : 0, noise = loud > 0 && (moving || thud);
     this.heard.push(noise); const n = Math.round(TIP.late / dt), before = this.heard.length > n ? this.heard[this.heard.length - 1 - n] : false; if (this.heard.length > n + 2) this.heard.shift();

@@ -16,30 +16,29 @@ export const NEST = {
   /** it rocks while its swing is wider than this (rad); she sees it from so far (px) */
   rocks: 0.075, sees: 235,
   /** she has looked so long (s): over she goes; what she has looked wears off at half that pace when it hangs still; lulled she lies so much longer (s) */
-  lulls: { normal: 3.3, easy: 2.2 }, longer: 3, /** her yawn before it (s) */ yawns: 0.8,
-  /** till he has shoved it once: he comes so near (px), and it stirs a little by itself (rad/s), every so often (s): enough for her eyes to go with it, and for his */
-  near: 210, stirs: 0.42, each: 4,
-  /** by itself, for her to look (rad/s); and kept going so long as she sits tired, the first time, the second, the third (s) */
-  nod: 0.75, sways: [1, 2, 6],
-  /** a bump that sent her up (rad/s) */
-  answers: 1.5, enough: 3, /** that last one: down again she looks up, yawns wide, and is over in so long (s) */ soon: 1.5,
+  lulls: { normal: 3.3, easy: 2.2 }, /** the harpy whose nest it is: one good push, wherever she is on her boughs */ hers: { normal: 2.1, easy: 1.7 }, longer: 3, /** her yawn before it (s) */ yawns: 0.8,
+  /** IT ANSWERS ONLY HIS PUSH (READ-1, cold, 12-24: it swung by itself, she slept, and whoever waited never found the best joke). Nobody has pushed it for so long, she alone being up (s), and the little ones want to swing: eyes open, all
+   *  of them lean to and fro together, so long (s), and it does not go; again after so long (s) */
+  asks: 20, leans: 3.2, again1: 9, /** she looks at it already as he bumps her again: over in so long (s) */ soon: 1.5,
   /** shoved so often in quick succession (one is forgotten after `cools` s): "Again!", so long to be read (s) */
   wild: 1.7, cools: 1.6, says: 1.3,
 } as const;
 export interface NestRow { /** its middle, and the storey it hangs at */ x: number; up: number }
 export class Cradle {
-  th = 0; om = 0; private rest = 0; private hot = 0; private quiet: number = NEST.each; /** "Again!": left to be read (s) */ says = 0; /** who says it */ who = 3; /** shoves so far */ shoves = 0;
+  th = 0; om = 0; private rest = 0; private hot = 0; /** "Again!": left to be read (s) */ says = 0; /** who says it */ who = 3; /** shoves so far */ shoves = 0;
   constructor(/** the liana's upper end */ readonly x: number, readonly y: number) {}
-  /** a light in it, from the first bump by its harpy till she lies (0 to 1) */ lit = 0; private lights = false; /** what it goes toward */ get shines(): boolean { return this.lights; }
-  /** its harpy has looked at it once */ shown = false; private sways = 0;
-  /** it swings by itself: a little (0, before he has touched anything), and as she sits tired, for the first time, the second, and from the third till she is over */
-  nods(k: number) { this.om = (this.th < 0 ? -1 : 1) * NEST.nod; this.quiet = 0; this.sways = k > 0 ? NEST.sways[Math.min(k, NEST.sways.length) - 1] : 0; if (k >= NEST.sways.length) this.long = true; }
-  /** a bump sent its harpy up: it swings, wide, there, look. (A little stir nobody saw: W8-PITCH-1 bumped her 20 times and never thought of the nest) */
-  stir() { this.lights = true; if (this.swing < NEST.most * 0.6) this.om = (this.om < 0 ? -1 : 1) * NEST.answers; this.quiet = 0; if (++this.bumps >= NEST.enough) this.nods(NEST.sways.length); }
-  private bumps = 0;
-  /** has it swung enough, by him or by itself as she sat tired, to get her? A bump's own swing does not; after `enough` of them it swings on by itself */
-  get gets(): boolean { return this.shoves > 0 || this.long; }
-  private long = false;
+  /** a light in it, from the first bump by its harpy, or from when they ask, till she lies (0 to 1) */ lit = 0; private lights = false; /** what it goes toward */ get shines(): boolean { return this.lights; }
+  /** the little ones want to swing: since (s), or -1; she is up, all the others in bed, and he has pushed nothing: so long yet (s) */
+  asks = -1; private idle = 0;
+  /** bumps by its harpy so far */ bumps = 0;
+  /** a bump by its harpy: it lights up, and one look of theirs. It does not swing */
+  stir() { this.lights = true; this.bumps++; this.idle = 0; if (!this.gets && this.asks < 0) this.asks = 0; }
+  /** he waits, and nothing has been tried (dt s more of it) */
+  waits(dt: number) { if (this.gets) { this.idle = 0; return; } if ((this.idle += dt) >= NEST.asks) { this.idle = NEST.asks - NEST.again1; this.lights = true; this.asks = 0; } }
+  /** how far they lean now, all together (-1 to 1) */
+  get leans(): number { return this.asks < 0 ? 0 : Math.sin(this.asks * 5.2) * Math.min(1, this.asks * 2.5, (NEST.leans - this.asks) * 2.5); }
+  /** it swings, by his push (nothing else moves it): it is getting her */
+  get gets(): boolean { return this.swing >= NEST.rocks; }
   get at(): { x: number; y: number } { return { x: this.x + Math.sin(this.th) * NEST.long, y: this.y + Math.cos(this.th) * NEST.long }; }
   /** how wide it swings now (rad): what it would reach from here */
   get swing(): number { return Math.hypot(this.th, this.om / (2 * Math.PI / NEST.beat)); }
@@ -50,16 +49,14 @@ export class Cradle {
     if (Math.abs(this.th) > NEST.most) { this.th = Math.sign(this.th) * NEST.most; this.om *= 0.4; }
     if (this.swing < 0.008) this.th = this.om = 0;
     this.rest = Math.max(0, this.rest - dt); this.says = Math.max(0, this.says - dt); this.hot = Math.max(0, this.hot - dt / NEST.cools);
-    this.quiet += dt; if (this.lights) this.lit = Math.min(1, this.lit + dt * 5);
-    if (this.sways > 0) { this.sways -= dt; if (this.swing < 0.13 && Math.abs(this.th) < 0.03) this.om = (this.om < 0 ? -1 : 1) * NEST.nod; }
-    if (him && !this.shoves && this.quiet > NEST.each && this.swing < NEST.rocks && Math.abs(him.x - this.x) < NEST.near && Math.abs(him.y - this.y - NEST.over) < 170) { this.om = NEST.stirs; this.quiet = 0; }
+    if (this.lights) this.lit = Math.min(1, this.lit + dt * 5); if (this.asks >= 0 && (this.asks += dt) > NEST.leans) this.asks = -1;
     if (!him || this.rest > 0 || Math.hypot(him.vx, him.vy) < 40) return false;
     const n = this.at;
     if (Math.abs(him.x - n.x) > NEST.wide + 24 || him.y - 89 > n.y + NEST.tall || him.y < n.y - NEST.tall) return false;
     // (the way he runs; hopping straight up at it, away from him)
     const d = Math.abs(him.vx) > 40 ? Math.sign(him.vx) : Math.sign(n.x - him.x) || 1;
     if (d * this.om > w * 0.4) return false; // (it goes that way already, quicker than a shove)
-    this.om = d * Math.max(NEST.least, NEST.shove * Math.min(1, Math.abs(him.vx) / 285)); this.rest = NEST.again; this.shoves++;
+    this.om = d * Math.max(NEST.least, NEST.shove * Math.min(1, Math.abs(him.vx) / 285)); this.rest = NEST.again; this.shoves++; this.asks = -1;
     if (++this.hot > NEST.wild && !this.says) { this.hot = 0; this.says = NEST.says; this.who = (this.who * 3 + 1) % 7; }
     return true;
   }

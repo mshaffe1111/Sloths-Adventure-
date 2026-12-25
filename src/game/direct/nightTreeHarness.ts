@@ -6,6 +6,7 @@
  */
 import type { DirectLayout, Setting } from './lay.ts';
 import type { NightTreeRow } from '../nightTree.ts';
+import type { TipRow } from '../tiptoe.ts';
 
 export const NIGHT_TREE_TOY = '8-88';
 export const NIGHT_TREE_WORDS = { name: 'They Should Be in Bed', description: 'One tree, one screen, and nobody sleeps.' } as const;
@@ -37,7 +38,13 @@ export const TREES: Readonly<Record<Exclude<TreeToy, 'w88' | 'tiptoe'>, NightTre
   crown: CROWN,
   light3: { ...ONE.three, light: true }, light7: { ...ONE.all, light: true, again: undefined }, quiet: QUIET,
 };
-export function nightTreeLayout(what: TreeToy = 'two', tree: NightTreeRow = what === 'w88' ? { ...TREES.first, w: 520, boughs: [{ up: 1, x0: 0, x1: 210 }, { up: 1, x0: 310, x1: 520 }, { up: 2, x0: 0, x1: 150 }, { up: 2, x0: 370, x1: 520 }], gives: 4, next: { ...QUIET, x: BIG, next: { ...CROWN, x: BIG + W + 1500 } } } : TREES[what === 'tiptoe' ? 'two' : what]): DirectLayout {
+/** the three doors, from x0: a tayra; two friends, the second's ear late; the bird, half out, and he goes under her (tiptoe.ts) */
+const doors = (x0: number): TipRow => ({ x0, x1: x0 + 470, y: F, babe: 92, nest: 52, doors: [{ at: 336, who: ['tayra'] }, { at: 340, who: ['ocelot', 'ocelot'] }, { at: 316, who: ['harpy'], over: true }] });
+/** THE LEVEL (12-24, READ-1 and DIRECT-64 cold; the lead): a small tree with two, where they knock on his head first; the middle one with two pairs of friends and a cat between them (three singles at its end were once too often); the three doors, with one
+ *  more to carry; and the crown, whose nest answers only his push */
+const FIVE: NightTreeRow = { ...QUIET, beasts: QUIET.beasts.slice(0, 5), hollows: ends([3, -1], [3, 1], [2, -1], [0, 1]) }, VIA = BIG + W + 1200, LAST = VIA + 470 + 1500;
+const LEVEL: NightTreeRow = { ...TREES.first, w: 520, boughs: [{ up: 1, x0: 0, x1: 210 }, { up: 1, x0: 310, x1: 520 }, { up: 2, x0: 0, x1: 150 }, { up: 2, x0: 370, x1: 520 }], gives: 2, knocks: true, next: { ...FIVE, x: BIG, via: doors(VIA), next: { ...CROWN, x: LAST } } };
+export function nightTreeLayout(what: TreeToy = 'two', tree: NightTreeRow = what === 'w88' ? LEVEL : TREES[what === 'tiptoe' ? 'two' : what]): DirectLayout {
   if (what === 'tiptoe') return tiptoeLayout();
   const last = tree.next?.next ?? tree.next ?? tree, width = last.x + last.w + X;
   return {
@@ -46,9 +53,8 @@ export function nightTreeLayout(what: TreeToy = 'two', tree: NightTreeRow = what
   };
 }
 export const nightTreeToyLayout = (_s: Setting): DirectLayout => nightTreeLayout();
-/** THREE DOORS (12-24): the little one on his back, up through the tree: a tayra; two friends, the second's ear late; the bird, half out, and he goes under her (tiptoe.ts) */
+/** THREE DOORS by themselves (12-24) */
 export function tiptoeLayout(): DirectLayout {
-  const x0 = 900, x1 = 1370, width = 2300;
-  return { width, height: F + 900, spawn: { x: x0 + 26, floor: F }, exit: { x: width - 60, floor: F }, gray: true, beats: [{ name: 'three doors', x0: 0, x1: width, floors: [{ x0: 0, x1: width, y: F, style: 'moss_stone' }],
-    tiptoe: { x0, x1, y: F, babe: 92, nest: 52, doors: [{ at: 336, who: ['tayra'] }, { at: 340, who: ['ocelot', 'ocelot'] }, { at: 316, who: ['harpy'], over: true }] } }] };
+  const x0 = 900, width = 2300;
+  return { width, height: F + 900, spawn: { x: x0 + 26, floor: F }, exit: { x: width - 60, floor: F }, gray: true, beats: [{ name: 'three doors', x0: 0, x1: width, floors: [{ x0: 0, x1: width, y: F, style: 'moss_stone' }], tiptoe: doors(x0) }] };
 }

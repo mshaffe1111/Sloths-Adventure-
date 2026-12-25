@@ -63,7 +63,16 @@ export class TreeHand {
   sloppy = { x: 0, vy: 0 };
   private miss = { x: 0, vy: 0 };
   private due: Pad[] = [];
+  /** among the three doors: he goes, stands while an ear is up, and lets go when she looks at him (`react` steps late, as he sees all else; DOORS=run: he only lets go) */
+  private seenDoors: Array<{ ear: number; eye: boolean; stare: boolean; lies: boolean }> = []; private going1 = true;
+  private doors(): Pad {
+    const t = this.P.doors!.run, q = t.sleepers.filter((s) => s.door === t.at), runs = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env?.DOORS === 'run';
+    this.seenDoors.push({ ear: Math.max(...q.map((s) => s.ear)), eye: q.some((s) => s.eye >= 0), stare: !!t.stare, lies: q.some((s) => s.lies >= 0) }); while (this.seenDoors.length > this.react + 1) this.seenDoors.shift(); const s = this.seenDoors[0];
+    this.going1 = s.stare || s.lies ? false : runs ? true : s.eye || s.ear > 0.5 ? false : s.ear < 0.12 ? true : this.going1;
+    return !this.going1 ? {} : t.at % 2 ? { left: true } : { right: true };
+  }
   pad(p: Me): Pad {
+    if (this.P.doors) { this.step++; this.due.push(this.doors()); this.going = null; this.meet = null; this.after = -1; return this.due.length > this.thumb ? this.due.shift()! : {}; }
     if (!this.thumb) { this.step++; return this.want(p); }
     // (he knows his thumbs are late, and goes by where he will be: running on, or in the air by his rise)
     this.step++;
