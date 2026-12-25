@@ -113,7 +113,8 @@ test('the level: past the quiet place the dark half begins, once; set down in th
   assert.equal(steps(r, s, { x: q.x - d * 70, y: q.floor, grounded: true }, 0.5).filter((e) => e === 'deep').length, 1); assert.equal(s.slow, HOME.floats);
   const i = r.flowers.findIndex((f) => f.find), f = r.flowers[i], end = (took: number[]) => aheadOf(r, { lift: i, pad: f.road!.length - 1, taken: s.taken, took: r.flowers.map((_, n) => took.includes(n)) }).to;
   assert.equal(end([]), f.find!.to); assert.equal(end([f.find!.left[1]]), f.down); assert.ok(f.down!.floor - f.find!.to.floor > 280, 'no jump reaches it');
-  assert.equal(r.flowers.filter((p) => p.road).reduce((a, p) => a + p.road!.length + p.road!.filter((z) => z.twice).length, 0), 19, 'nineteen beats home');
+  const beats = (sits: boolean) => r.flowers.filter((p) => p.road && !!p.sits === sits).reduce((a, p) => a + p.road!.length + p.road!.filter((z) => z.twice).length, 0);
+  assert.equal(beats(false), 16, 'sixteen beats home over five rides'); assert.equal(beats(true), 12, 'and twelve over the arch, for him who sat with the cold one');
 });
 test('W8-PITCH-2`s finds: no dark under a flower that shines; the dead end`s trunk itself turns him round; who goes out again is not thrown home', () => {
   const s = newHome(ROW); steps(ROW, s, at(80), 0.1); s.awake = 0;

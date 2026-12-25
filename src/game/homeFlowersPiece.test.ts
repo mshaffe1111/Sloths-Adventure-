@@ -97,7 +97,7 @@ function homeAll(flicks: boolean, looks = 0) {
   return { s, secs: t / 30 };
 }
 test('WHO DRINKS FROM EVERY FLOWER ON THE WAY OUT GETS HOME WITHOUT A LOSS FOR IT (READ-2, 12-25), on the beat', () => {
-  const { s, secs } = homeAll(true); assert.equal(s.phase, 'done', `${secs} s`); assert.deepEqual(s.lost, [0, 0]); assert.equal(s.lifts, 6, 'every ride of the long road');
+  const { s, secs } = homeAll(true); assert.equal(s.phase, 'done', `${secs} s`); assert.deepEqual(s.lost, [0, 0]); assert.equal(s.lifts, 5, 'every ride of the long road; by the cold one in the dark he went without a stop');
 });
 test('and so does he who never finds the beat: each head lets him down, and the next takes him up', () => {
   const { s, secs } = homeAll(false); assert.equal(s.phase, 'done', `${secs} s`); assert.deepEqual(s.lost, [0, 0]);

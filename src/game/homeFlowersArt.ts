@@ -68,11 +68,12 @@ export function warmGround(g: G, at: number, x0: number, x1: number, y: number, 
 /** how big a head is, of its kind: a low one, a high one, and the tall old one nobody reaches */
 export const BIG = { low: 1, high: 1.16, old: 1.32 } as const;
 /** a stalk from its foot up over the road and down to its head: an ink line, its green, and the side the light is on; two leaves at its foot */
-export function stalk(g: G, x: number, floor: number, tall: number, top: number, hx: number, hy: number, w: number, asleep: boolean): void {
+export function stalk(g: G, x: number, floor: number, tall: number, top: number, hx: number, hy: number, w: number, asleep: boolean, /** it stands in the water: no leaves at its foot, but two rings round it */ wet = false): void {
   g.lineCap = 'round';
   for (const [c, q, o] of [['#1a2026', w + 3.5, 0], [asleep ? '#3a4548' : '#5f7a48', w, 0], [asleep ? '#4e5b62' : '#93ae6c', w * 0.32, -w * 0.2]] as const) {
     g.strokeStyle = c; g.lineWidth = q; g.beginPath(); g.moveTo(x + 34 + o, floor); g.bezierCurveTo(x + 50 + o, floor - tall * 0.8, x + 46 + o, top, hx + o, hy); g.stroke();
   }
+  if (wet) { const on = g.globalAlpha; g.lineWidth = 2; g.strokeStyle = '#8fa8e0'; for (const [rx, a] of [[15, 0.5], [27, 0.25]] as const) { g.globalAlpha = on * a; g.beginPath(); g.ellipse(x + 34, floor - 2, rx, rx * 0.2, 0, 0, Math.PI * 2); g.stroke(); } g.globalAlpha = on; return; }
   const was = g.globalAlpha; if (asleep) g.globalAlpha = was * 0.45;
   HOME_ART.put(g, 'leaf', x + 38, floor - 20); g.save(); g.translate(x + 40, 0); g.scale(-1, 1); HOME_ART.put(g, 'leaf', 0, floor - 14, 0.86); g.restore(); g.globalAlpha = was;
 }

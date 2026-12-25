@@ -11,7 +11,9 @@ import { LEVEL_84 } from './direct/level84.ts';
 import { setDifficulty } from './difficulty.ts';
 import { stageBackdropStem } from './stageBackdrops.ts';
 import { HOME_SAYS, Lost, nextPlace } from './homeWords.ts';
-import { dirOf, HOME, homeFaults } from './homeFlowers.ts';
+import { clearFlag, flagFor } from './flagResume.ts';
+import { dirOf, headOf, HOME, homeFaults } from './homeFlowers.ts';
+import { asNativeApp, run, step } from './saveEngineHarness.ts';
 import { helpAllows } from './dotGuideHelp.ts';
 import { engineGuideLine } from './dotLines.ts';
 import { praiseFor } from '../components/stageSummary.ts';
@@ -89,4 +91,48 @@ test('lost elsewhere: each place has its own line, and to have done something st
   const c = b.flowers.find((f) => f.cold && f.floor > b.bed.floor + 300)!; assert.equal(at(1, c.x - dirOf(b) * 200, c.floor), 'cold');
   const l = new Lost(), w = { rows: pc.rows, runs: pc.runs, at: 1 }, still = h(b.door.x, b.door.floor), run = (secs: number, deeds: number) => { const out: string[] = []; for (let i = 0; i < secs * 30; i++) { const q = l.step(1 / 30, w, still, false, deeds, false); if (q) out.push(q.key); } return out; };
   assert.deepEqual(run(19, 0), []); assert.deepEqual(run(19, 1), []); assert.equal(run(40, 1).length, 2); assert.equal(run(60, 1).length, 0, 'never a third time'); assert.ok(HOME.lights > 0);
+});
+
+/** he goes home from where the last ride lets him down before the cold one in the dark */
+function atCold(setting: 'normal' | 'easy') {
+  const q = play(setting), r = q.pc.rows[1], s = q.pc.runs[1], c = r.flowers.findIndex((f) => f.sits), f = r.flowers[c]; q.pc.runs[0].phase = 'done'; q.pc.at = 1; s.phase = 'home'; s.awake = 0; s.deep = true; s.deepT = 5; s.slow = HOME.floats; s.last = c;
+  q.rp.p.x = f.x - 60; q.rp.p.y = f.floor; q.rp.p.vx = q.rp.p.vy = 0; q.said.length = 0; return { ...q, r, s, c, f };
+}
+test('THE COLD ONE IN THE DARK: he sits with it, thumb off or only resting, and it opens; up too early it stays as warm as it was; and it carries him over its arch to the gate, never past it, with never a flick', () => {
+  for (const setting of SETTINGS) {
+    const { rp, r, s, c } = atCold(setting), run = (n: number, pad: object = {}) => { for (let i = 0; i < n; i++) rp.frame(pad); };
+    run(45); const w = s.warm; assert.ok(w > 0.4 && w < 0.6, `${w}`); assert.ok(s.taken[c]);
+    // (two steps off and back: not a breath of it is lost, and none is won as he walks)
+    run(8, { left: true }); assert.ok(s.warm >= w && s.warm < w + 0.12); const was = s.warm; run(8, { right: true }); assert.ok(s.warm >= was);
+    let least = Infinity, past = 0; for (let i = 0; i < 40 * 30 && (s.phase as string) !== 'done'; i++) { rp.frame({}); if (s.lift >= 0) least = Math.min(least, rp.p.y); past = Math.max(past, (r.door.x - rp.p.x) * dirOf(r)); }
+    assert.equal(s.phase, 'done', setting); assert.equal(s.missed, 0); assert.ok(r.door.floor - least > 850, `${r.door.floor - least} px up`); assert.ok(past < 5, `${past} px past the gate`);
+  }
+});
+test('and he may go by: on foot in the dark he comes home with no loss; on the way out it is shut and nothing wakes it; it is no flower of the jar`s', () => {
+  const { rp, e, r, s, c, f } = atCold('normal'), solids = e.platforms.filter((q) => q.type === 'solid'), d = -dirOf(r); let jump = 0;
+  for (let i = 0; i < 40 * 30 && (s.phase as string) !== 'done'; i++) {
+    const on = solids.find((q) => Math.abs(q.y - rp.p.y) < 6 && rp.p.x > q.x - 20 && rp.p.x < q.x + q.width + 20), pad: Record<string, true> = { [d > 0 ? 'right' : 'left']: true };
+    if (rp.p.grounded && on && jump <= 0 && (d > 0 ? on.x + on.width - rp.p.x : rp.p.x - on.x) < 30) jump = 9; if (jump > 0) { pad.jump = true; if (jump === 9) pad.press = true; jump--; } rp.frame(pad);
+  }
+  assert.equal(s.phase, 'done'); assert.deepEqual(s.lost, [0, 0]); assert.ok(s.taken[c]);
+  const o = play('normal'), q = o.pc.runs[1]; o.pc.runs[0].phase = 'done'; o.pc.at = 1; q.phase = 'out'; q.awake = 5; o.rp.p.x = f.x; o.rp.p.y = f.floor; for (let i = 0; i < 150; i++) o.rp.frame(i % 30 < 9 ? { jump: true, ...(i % 30 ? {} : { press: true }) } : {});
+  assert.ok(q.taken[c]); assert.equal(q.warm, 0); assert.ok(!o.pc.log.some((l) => l.what === 'wakes' && l.i === c));
+});
+
+test('THE ONE FLAG: the phone closes the game where he gave his light away; opened again he stands there, his jar and the wood as they were, and goes on as he who was never cut off, on both settings', () => {
+  asNativeApp(true);
+  try {
+    for (const setting of SETTINGS) {
+      clearFlag(); setDifficulty(setting);
+      type R = ReturnType<typeof run>; const piece = (q: R) => (q.e as unknown as Inside).pieces.find((k) => k.kind === 'homeFlowers') as unknown as HomeFlowersPiece, p = (q: R) => (q.e as unknown as { player: { x: number; y: number; vx: number; vy: number; hp: number } }).player;
+      const there = (q: R) => { const pc = piece(q), r = pc.rows[1], s = pc.runs[1], i = r.flowers.findIndex((f) => f.cold), f = r.flowers[i]; q.e.isRunning = true; pc.runs[0].phase = 'done'; pc.at = 1; s.phase = 'out'; s.awake = 4; s.taken[1] = s.took[1] = true; s.taken[4] = true; pc.runs[0].lost[0] = 2; Object.assign(p(q), { x: f.x, y: headOf(f).floor + HOME.chest, vx: 0, vy: 0, grounded: false }); step(q, 2); return { i, f, s, pc }; };
+      const a = run('8-4', 1), was = there(a); assert.ok(was.s.given.includes(was.i), 'he gave it'); const kept = flagFor('8-4'); assert.ok(kept, 'and that is kept');
+      const b = run('8-4', 1); b.e.start(); const pc = piece(b), s = pc.runs[1]; assert.equal(pc.at, 1); assert.equal(s.phase, 'out'); assert.ok(Math.abs(p(b).x - was.f.x) < 60 && Math.abs(p(b).y - was.f.floor) < 3, `${p(b).x}, ${p(b).y}`);
+      assert.deepEqual(s.taken, was.s.taken); assert.deepEqual(s.took, was.s.took); assert.deepEqual(s.given, was.s.given); assert.equal(s.awake, was.s.awake); assert.equal(pc.star, true); assert.equal(pc.runs[0].lost[0], 2); assert.equal(s.lost[0], 0, 'to be put back is no fall');
+      // (beside him one who was never cut off, set down in the same place: five seconds on, all the same)
+      const c = run('8-4', 1), one = there(c); for (const q of [b, c]) { Object.assign(p(q), { x: was.f.x - 200, y: was.f.floor, vx: 0, vy: 0 }); } one.s.nod = s.nod; step(b, 150); step(c, 150);
+      assert.deepEqual(s.taken, one.s.taken); assert.equal(s.awake, one.s.awake); assert.equal(s.phase, one.s.phase); assert.equal(p(b).hp, p(c).hp); assert.ok(Math.abs(p(b).x - p(c).x) < 2);
+      for (const q of [a, b, c]) q.e.stop?.();
+    }
+  } finally { asNativeApp(false); clearFlag(); }
 });

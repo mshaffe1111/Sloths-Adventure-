@@ -10,7 +10,7 @@ import { LOST } from './lostWatch.ts';
 
 export const HOME_SAYS = {
   hop: 'Hop into a flower.', in: 'Follow Flicker, up the steps.', on: 'Take the lights home to bed.', trunk: 'Home again! The flowers will carry you.', gate: 'Not yet! On past the gate.',
-  cold: "This one's cold. Give it a light.", tree: 'Up the tree!', back: 'Stand in a flower. Then tap.', oneLeft: 'One light left! Find a flower.', lift: 'Lift your thumb. Then push again.',
+  cold: "This one's cold. Give it a light.", sit: "It's cold. Sit with it.", tree: 'Up the tree!', back: 'Stand in a flower. Then tap.', oneLeft: 'One light left! Find a flower.', lift: 'Lift your thumb. Then push again.',
 } as const;
 export type HomeSay = keyof typeof HOME_SAYS;
 type Where = { rows: readonly HomeRow[]; runs: readonly HomeRun[]; at: number };
@@ -33,11 +33,14 @@ export function comes({ rows, runs, at }: Where, h: Hero): HomeSay | null {
   if (coldBy(r, s, h) >= 0) return 'cold';
   return byTree(r, h) && h.y > r.foot!.floor - 60 ? 'tree' : null;
 }
+/** the cold one in the dark, still shut, and he near it (its number, -1 none) */
+export const coldNear = (r: HomeRow, s: HomeRun, h: Hero): number => (s.phase !== 'home' || s.lift >= 0 ? -1 : r.flowers.findIndex((f, i) => !!f.sits && s.taken[i] && near(h, f, 260) && Math.abs(h.y - f.floor) < 200));
 /** the next place, for him who gets nowhere: its line, and where it is */
 export function nextPlace({ rows, runs, at }: Where, h: Hero): { say: HomeSay; to: Place } | null {
   const r = rows[at], s = runs[at], way = dirOf(r);
   if (s.phase === 'bed' || s.phase === 'done') return null;
   if (s.phase === 'home') {
+    const c = coldNear(r, s, h); if (c >= 0) return { say: 'sit', to: headOf(r.flowers[c]) };
     const to = r.flowers.filter((f, i) => f.road && !s.taken[i] && (h.x - f.x) * way > -60).sort((a, b) => Math.abs(a.x - h.x) - Math.abs(b.x - h.x))[0] ?? r.door;
     return { say: r.turns ? (near(h, r.door, 330) ? 'gate' : 'trunk') : 'back', to };
   }
