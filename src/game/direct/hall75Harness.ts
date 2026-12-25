@@ -14,6 +14,7 @@
  *  10 THE SILL             they go no further. The steps turn back over them, and three mosses go up
  */
 import type { Beat, DirectLayout, Floor, Say, Setting } from './lay.ts';
+import { overDoor } from '../litWord.ts';
 import type { SentryRow } from '../sentryMan.ts';
 
 export const HALL75_TOY = '7-55';
@@ -136,5 +137,6 @@ export function hall75Layout(s: Setting): DirectLayout {
   L.doors.forEach((d, i) => { const from = L.doors[i - 1]?.door ?? L.tiles[3][1]; at(['6', '7', '9'][i]).heavy = { cracks: L.tiles.filter(([a, z]) => a > from && z < d.plate.x0).map(([x0, x1]) => ({ x0, x1, floor: F })), plate: d.plate, door: d.door, wants: d.wants, goOn: true, ...(i === L.doors.length - 1 ? { sill: L.sill, onSight: true as const } : {}) }; });
   for (const w of L.ways) { const b = L.beats.find((q) => q.x0 <= w.x0 && q.x1 > w.x0)!; b.ways = [...(b.ways ?? []), w]; }
   { const h = L.holes[L.holes.length - 1] as [number, number]; at('9').helps = [{ hole: h, after: 2, x0: h[0], x1: h[0] + (s === 'easy' ? 386 : 460), y: F, thin: 24 }]; } // (the last hole, after his second fall in it: a long low slab under the first two leaps. A child lost a heart there 124 times in 200, with it 32; one more step between two others only 100)
+  at('10').words = [overDoor('FLOOR', L.exit.x, L.exit.floor)]; // (the great voice's fifth word: ENG-W6HERD's, litWord.ts)
   return { width: L.width, height: 1500, spawn: { x: 90, floor: F }, exit: L.exit, fall: 'heart', beats: L.beats };
 }
