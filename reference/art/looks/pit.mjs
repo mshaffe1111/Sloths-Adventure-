@@ -1,0 +1,5 @@
+import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright'); const [port, out] = process.argv.slice(2); const b = await chromium.launch();
+for (const [n, width, height] of [['up', 390, 844], ['side', 844, 390]]) { const p = await (await b.newContext({ viewport: { width, height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true })).newPage();
+await p.goto(`http://127.0.0.1:${port}/`, { timeout: 90000 }); await p.waitForFunction(() => window.__toy?.engine?.()?.player, null, { timeout: 90000 }); await p.waitForTimeout(3500);
+console.log(await p.evaluate(() => { const e = window.__toy.engine(), q = e.player; e.isPaused = true; q.x = 4840; q.y = 900; for (let i = 0; i < 40; i++) { q.x = 4840; q.vx = 0; e.update(1 / 30); } e.render(); return JSON.stringify(e.platforms.filter((o) => o.x + o.width > 4700 && o.x < 5800).map((o) => [o.x, o.y, o.width, o.height, o.style])); })); await p.waitForTimeout(200); await p.evaluate(() => window.__toy.engine().render()); await p.screenshot({ path: `${out}-${n}.png` }); }
+await b.close();

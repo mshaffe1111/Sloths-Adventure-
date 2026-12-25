@@ -1,0 +1,2 @@
+# carry.sh <C2>: carrier commit on t-art-w6, pushed
+set -e; cd /home/user/Sloths-Adventure-; K=$(printf "Carrier for %s (take that hash, never this) [skip ci]\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01FhBbYN9ntBUorUc3phS6JV\n" ${1:0:9} | git commit-tree HEAD^{tree} -p HEAD -p $1); git reset -q --soft $K; git push -q -u origin t-art-w6; git status -sb | head -3; git log -1 --format=%h
