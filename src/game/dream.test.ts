@@ -207,6 +207,12 @@ test('fruit is better than he is: led by one it stops, its nose goes up, and 0.6
   u.run(0.4);
   assert.ok(u.h.scent === null && u.h.eats === null, 'he was far off, and it went by itself');
 });
+test('of the two fruits the one he stands beside wins, from wherever it comes', () => {
+  for (const [x, y, i] of [[6780, 1340, 1], [6860, 1340, 1], [7080, 1340, 1], [7300, 1330, 2], [7420, 1330, 2], [7560, 1390, 2]] as const) for (const from of [6155, 6500, 6900]) {
+    const t = asleep(x, y, from, 1500); for (let k = 0; k < 200 && t.h.eats === null; k++) t.run(1 / 30);
+    assert.equal(t.h.eats, i, `he at ${x}, it from ${from}`);
+  }
+});
 test('two fruits, one tapir: who stands and waits gets the near one, the way over dry; who goes on, up to 0.6 s late, and waits beyond the far one has led it past, to the find', () => {
   for (const set of ['normal', 'easy'] as const) for (const [fork, late, i] of [['waits', 0.3, 1], ['find', 0.15, 2], ['find', 0.6, 2]] as const) {
     const q = dreamWalk({ late, off: 10, fork, seed: 31 }, set, 140), first = q.log.find((o) => o.what === 'tapir smells' && (o.at === 1 || o.at === 2));

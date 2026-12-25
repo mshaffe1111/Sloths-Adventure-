@@ -296,7 +296,7 @@ export class DreamPiece implements StagePiece {
     if (this.world !== 'dream') return;
     // (led by a fruit it stops, its nose goes up, and it goes there: sooner than after him)
     const led = Math.hypot(p.x - t.x, p.y - t.y) < TAPIR.led;
-    if (this.met && this.eats === null && !this.scent && led) { const i = (this.row.fruits ?? []).findIndex((f, k) => !this.gone.has(k) && Math.hypot(f.x - t.x, f.y + 70 - t.y) < (f.smells ?? TAPIR.smells)); if (i >= 0) { this.scent = { i, t: 0 }; sound.playHeadSnore(0, 0.5); this.log.push({ t: host.t, what: 'tapir smells', at: i }); } }
+    if (this.met && this.eats === null && !this.scent && led) { /* (of two, the one HE is nearer to: a child who runs to a fruit has chosen it. The lead, 12-25) */ const F = this.row.fruits ?? [], far = (f: { x: number; y: number }) => Math.hypot(f.x - p.x, f.y - p.y), his = Math.min(...F.filter((_, k) => !this.gone.has(k)).map(far)), i = F.findIndex((f, k) => !this.gone.has(k) && far(f) <= his + 1 && Math.hypot(f.x - t.x, f.y + 70 - t.y) < (f.smells ?? TAPIR.smells)); if (i >= 0) { this.scent = { i, t: 0 }; sound.playHeadSnore(0, 0.5); this.log.push({ t: host.t, what: 'tapir smells', at: i }); } }
     this.bites += dt;
     if (this.scent && (this.scent.t += dt) >= TAPIR.sniffs) { this.eats = this.scent.i; this.scent = null; this.bites = 0; this.log.push({ t: host.t, what: 'tapir eats', at: this.eats }); }
     // (it does not eat for ever: then it looks up, licks, and comes. By one that makes it his step the while runs only as he stands and waits for it: who goes to a flower finds it there)

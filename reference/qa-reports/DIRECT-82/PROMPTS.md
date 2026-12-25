@@ -43,3 +43,9 @@ Given: his sitting picture, sharpened; and his closed-eye face for the likeness.
 
 ## The dream's sky (the lead, 11:56 AM): drawn, not bought
 No standing trees, no mountains: a violet sky, **a floor of cloud under him**, big slow stars. Owned cloud: w8dawn's and w8's sky pictures, turned violet. First in the gray toy, then painted from those. If ours does not carry it, one picture more, 4 takes, $0.30, inside the cap.
+
+## 12:31 PM ET: the mountain (C) need not be bought
+Looked through the story scenes' originals, as the lead asked. No sleeping head of 600 px; the largest closed-eye face is about 430 px across (`story/hd/pokeyface-1.webp`), and **he is there curled up asleep, whole, 275 px across** (`story/hd/pokey-3.webp`).
+Grown to 900 px by plain arithmetic on this machine, for nothing: `the-mountain-we-own.jpg` (left: what the toy shows today; middle: the same picture grown; right: the curled one grown). **The right one is sharp enough and sleeps more plainly than any prompt I wrote.** His round back is the hill, his big shut eye the last ledge.
+What it asks: the eleven places on him laid again for this pose, and played again. The open eye: from his open-eyed story faces, or drawn in code as now.
+**So C falls away: about $3.90 for the tapir alone, second tries in it; a cap of $5.**
