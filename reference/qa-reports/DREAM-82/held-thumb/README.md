@@ -17,6 +17,12 @@ It stays through a lift; the engine takes it down the frame after he has moved, 
 Stills: `lift-upright.jpg` (4-4, 3-4, 7-3), `lift-sideways.jpg` (5-3, 7-3, 8-1).
 
 - **3fd33492688b10f956dc29d83ff044d556daca41**: a thumb that lay still while a piece had the thumbs; the tests moved into upAndOver.test.ts.
+- **a31e14fc802157eebb42105be4341c6f4be621b3**: tests only. 5-1's one-jump hand walks on a third of a second after a put-back (the teaching pool had no pause before, and he ran past the little step by accident); beside it the held thumb at the pool, and a restless child: 40 of 40 plays over within 3 falls, one at the most, as in the old game (two at the most).
+
+**FOR AFTER THIS RELEASE, a piece of its own (the lead, 12-24): the shared touch layer.**
+1. A piece that takes the thumbs (InputEngine.takeThumbs) is not told of a thumb that already lies on the glass till it moves, nor that it lifts.
+2. To start from: ENG-SWIM's line `wantsOld`, 2eecc651b94b0d372c2e247a54901c2c82b2f6d8 on t-eng-swim: a piece that asks is told of a thumb that lies there. Its lift is still to come.
+3. In its proof: the carved pictures (a lift must not read as a tap) and 10-4's hands.
 
 **Still open:** the 316 files on 9ed9d024b; the tests of Dot's cards on 3c5788ff8; four planted bot tests (riverRide 7, 16, 22; padRide 24) that no longer show their skill; then the draw check, the 200 and the expert's 160.
 
