@@ -1,0 +1,15 @@
+// 8-10 round three: stands below ring R (0..4), OFF px beside it, and jumps LATE ms after she hangs there (or LEAD ms before, LATE negative: hangs first); ONE flick (he is caught by the bough; a second flick lets go: TWICE=1); HOLD=1 keeps a thumb on, DARE=0.5 lifts it so many s before she lands; argv: port name secs ring off late film
+import { mk } from '../me.mjs'; const [,, port, name, secs, ring, off, late, film] = process.argv, h = mk(+port);
+const Q = `((q)=>[q.m.mode,Math.round(q.m.x),Math.round(q.m.y),q.m.k,+(q.m.t||0).toFixed(2),q.m.pages,q.log.length,(q.m.mode==="comes"?q.m.stop(q.m.k):q.m.perch||{x:0}).x,(q.m.mode==="comes"?q.m.stop(q.m.k):q.m.perch||{y:0}).y,+q.lids.toFixed(1),p.hanging?1:0,q.m.seen?1:0,q.m.looks?1:0,q.m.stir?+q.m.stir.toFixed(1):0])(e.pieces.find(z=>z.kind=='monarch'))`;
+let dared = 0, s = await h.do('wait 1'), q = await h.read(Q), ev = q[6], lp = -9, n = 0, hp = s.hp, pg = q[5]; const T = s.t, say = (...a) => console.log((s.t - T).toFixed(1), ...a), P = (await h.read(`e.pieces.find(z=>z.kind=='monarch').m.row.perches`))[+ring];
+const spot = P.x + +off; let st = 'go', hung = 0, on = null, since = 0;
+const thumb = async (w) => { if (w === on) return; if (on !== null) await h.do('up a'); if (w === 0) await h.do('down a .5 .82'); else if (w) await h.do(`down a .22 .75; move a ${40 * w} 0 17`); on = w; };
+const tick = async (ms = 34) => { s = await h.do(`wait ${ms}`); q = await h.read(Q); if (+film && s.t - lp > +film) { lp = s.t; await h.pic(name); n++; } if (q[6] > ev) { const L = await h.read(`e.pieces.find(z=>z.kind=='monarch').log.slice(${ev}).map(q=>q.what+':'+Math.round(q.near||0))`); ev = q[6]; say(L.join(' '), '| she', q.join(','), '| he', s.x, s.y, st, 'hp', s.hp, 'pic', n); } if (s.hp < hp) { say('*** HURT', s.hp, st, s.x, s.y); hp = s.hp; } if (q[5] !== pg) { pg = q[5]; say('*** PAGE', pg); } };
+while (s.t - T < +secs && !s.over) { await tick();
+  const at = q[0] === 'hangs' && q[7] === P.x && q[8] === P.y; hung = at ? hung || s.t : 0;
+  if (process.env.DARE && on === 0 && q[0] === 'comes' && q[7] === P.x && q[8] === P.y && 3.4 - q[4] < +process.env.DARE) { say('  lifts, she is', (3.4 - q[4]).toFixed(2), 's off'); dared = 1; await thumb(null); continue; }
+  if (process.env.HOLD && !dared && st === 'up' && s.y < 1390 && s.t - since > 0.8) { if (on !== 0) { say('  thumb stays on'); await thumb(0); } continue; }
+  if (st === 'go') { const d = spot - s.x; if (Math.abs(d) > 12) await thumb(Math.sign(d)); else { await thumb(null); st = 'wait'; say('  stands', s.x, s.y); } }
+  else if (st === 'wait') { if (Math.abs(spot - s.x) > 30) { st = 'go'; continue; } if (+late < 0 || (hung && s.t - hung >= +late / 1000)) { say('  jumps', s.x, 'she', q.join(',')); await h.do('down b .78 .75; move b 0 -56 34; wait 80; up b'); if (process.env.TWICE) await h.do('wait 150; down b .78 .75; move b 0 -56 34; up b'); st = 'up'; since = s.t; } }
+  else if (st === 'up' && s.ground && s.y > 1390 && s.t - since > 0.4) { say('  down again', s.x, s.y); st = 'go'; } }
+await thumb(null); console.log('ends', JSON.stringify(q), s.x, s.y, 'pages', pg, 'hp', s.hp, 'pics', n, (s.t - T).toFixed(1));
