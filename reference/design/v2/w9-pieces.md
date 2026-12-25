@@ -68,6 +68,8 @@
 ## Which pairs share one new piece
 **A. FIRE THAT RUNS ALONG A LINE: 9-3 and 9-4** (and 9-10). A hot thing at a height, from out of sight, set off by where he is, with its shadow and 1 s of warning. On a branch it runs along the top or the underside; in the hall it flies high or low. Later 9-4 adds "can be tapped back". *Built in 9-4, on `rolling.ts`'s rules.* **S-M once, and S more for each level.**
 
+> **WRONG, taken back 12-25 after the hard read (`w9-hard-read.md`, 1):** 9-5's boulder must NOT go his way, or he never has more than two black steps. It hunts him. So B belongs to 9-8 alone, and 9-5 waits for nobody.
+
 **B. THE ONE BEHIND HIM: 9-5 and 9-8.** It keeps his path and goes it after him, hop for hop, so late and no later. In 9-5 a boulder, two steps behind; in 9-8 a spark on the thread. *Taken out of `copyHand.ts` as a rule of its own, built in 9-8.* **S-M once.**
 
 **And a third that belongs to the whole world: HOT GROUND, 9-1, 9-6, 9-9.** Heat on his face, shade or mud that takes it away. 9-1 needs it first. If it isn't its own piece from the start, three levels will each have their own heat. **S-M.**
