@@ -272,7 +272,7 @@ export class SleepwalkPiece implements StagePiece {
   private beside(dt: number, host: PieceHost) {
     const r = this.land_!, p = host.player, q = this.tells, first = this.run !== r && !this.tree!.n; q.t += dt; /* (nothing is said under the level's own card: she waits till it is gone) */ const card = typeof document !== 'undefined' && document.documentElement?.dataset?.hudCard === '1';
     if (this.run === r) this.off = -1; else if (this.off >= 0) this.off += dt;
-    if (first) this.lone = !card && !p.climbing && Math.abs(p.vx) < WALK.still ? this.lone + dt : 0;
+    this.lone = first && !card && !p.climbing && Math.abs(p.vx) < WALK.still ? this.lone + dt : 0;
     // (he has gone up with them: if somebody is out there still she asks, once; then she flies ahead to her own bough, and nobody sees her any more)
     if (this.off > 3.6 || (this.off < 0 && !first && this.run !== r)) { this.dot = null; return; }
     const d = (this.dot ??= { x: p.x - 60, y: p.y - 120 }), k = Math.min(1, dt * 7), at = this.off > 2.3 && this.tree!.run.row.last ? this.tree!.run.row.last : this.spot && host.t - this.spot.t < 0.2 ? { x: this.spot.x, y: this.spot.y - Math.sin(host.t * 2.2) * 3 } : this.head2(); d.x += ((at?.x ?? p.x + p.facing * 26) - d.x) * k * (this.off > 2.3 ? 0.5 : 1); d.y += ((at?.y ?? p.y - 118) + Math.sin(host.t * 2.2) * 6 - d.y) * k * (this.off > 2.3 ? 0.5 : 1);
@@ -327,8 +327,8 @@ export class SleepwalkPiece implements StagePiece {
     if (r.idle > SIGN) {
       const a = Math.min(1, (r.idle - SIGN) * 3); c.save(); c.globalAlpha = a;
       c.globalAlpha = a; if ((host.t * 0.5) % 1 < 0.7) { const wx = q.who.x + (this.beside_.get(q.who) ?? 0), far = p.x < wx ? 78 : -78;
-        // (not over the pale picture beside it, and not over his own face: the first of these places that is clear of both)
-        const at = !own ? 26 : [26, -26, far].find((d) => (Math.abs(wx + d - p.x) > 52 || Math.abs(p.y - q.who.y) > 60) && !(end && Math.abs(wx + d - q.x) < 40)) ?? far; this.inSleep(c, wx + at, q.who.y - (own && q.who.how === 'in' && q.who.slot === undefined ? /* (over the hole: their heads are in it) */ 118 : 58), q.who.den < 0 ? '…eight…' : 'mm…'); } c.restore();
+        // (not over the pale picture beside it, and not over his own face: the first of these places that is clear of both; none is: over their heads)
+        const beside = !own ? 26 : [26, -26, far].find((d) => (Math.abs(wx + d - p.x) > 52 || Math.abs(p.y - q.who.y) > 60) && !(end && Math.abs(wx + d - q.x) < 62)), at = beside ?? 0; this.inSleep(c, wx + at, q.who.y - (beside === undefined ? 56 : 0) - (own && q.who.how === 'in' && q.who.slot === undefined ? /* (over the hole: their heads are in it) */ 118 : 58), q.who.den < 0 ? '…eight…' : 'mm…'); } c.restore();
     }
     // (a wall is asked for: two lights stay and blink in the opening he has to stand in; and over the row he has to turn)
     if (r.idle > SIGN && row) for (let k = 0; k < 3; k++) { const a = host.t * 2.2 + k * 2.1, x = q.who.x + Math.cos(a) * 26, y = q.y - 74 + Math.sin(a * 1.3) * 6; c.globalAlpha = 0.45 + 0.55 * Math.abs(Math.sin(host.t * 3 + k)); dot(c, x, y, 8, 'rgba(246,216,96,.5)'); dot(c, x, y, 3.8, '#f0c020'); c.globalAlpha = 1; }
