@@ -1,4 +1,4 @@
-# ART-W6: turnover, 12-25, 5:42 PM ET
+# ART-W6: turnover, 12-25, 5:47 PM ET
 
 Branch `t-art-w6` only. Everything $0, nothing bought, no Hugging Face tool. Each picture goes to its level's helper as ONE commit on their newest hash; my branch only carries it ("take that hash, never the carrier").
 
@@ -6,7 +6,7 @@ Branch `t-art-w6` only. Everything $0, nothing bought, no Hugging Face tool. Eac
 | Level | Hash | On | Joined? | Not checked by me |
 |---|---|---|---|---|
 | 9-4 second round (night in place of the black wall, the mat, the shell) | 4161c78d63c7fa72f167c020b35cc0514509fc78 | 4a2bd05c4 on e47c68d24 | no (ENG-W9FIRE's next hash is coming) | drawcheck, Easy, a phone |
-| 9-5 in paint, noon | 4ffacfb83fc5a6467fe3acd7bd9b4b2b9fbc5e8c | ENG-W5H 6d8215301 | no | drawcheck, Easy, a phone; the child's thumb sideways not seen to the end |
+| 9-5 in paint, noon | 339dcb318f0f7274e8c4f0b02dd36ca03a4e96d0 | ENG-W5H 02375af7e | no | drawcheck, Easy, a phone; the child's thumb sideways not seen to the end; upright it took 162 s and one life, 78 s of it in wall 5 |
 | 9-1 steam behind him | 4e1006ea5c72e297ca65f721e12a34130c968780 | 807863ca7 | 807863ca7 is in ENG-W6LEAF's 7b825de3c; the steam commit not confirmed | drawcheck, a phone |
 | 8-9 the great dark one, wings folded | 9335c9f0b8188ebd43da3acd183a5af282c8daa2 | ENG-W89 674aff1c2 | no | only stills of the end, set by hand; no tests run (one picture swapped, same size) |
 | 8-6 the Dozer's open eyes | a2d916c8259265cd97fe26d9bec79b1325dc415f | ENG-SWIM 3ffc0fb88 | no | a real bump and a real hard fall; drawcheck |
