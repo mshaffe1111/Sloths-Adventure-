@@ -61,7 +61,7 @@ export function ToyPage({ toy }: { toy: Toy }) {
     let raf = 0;
     const look = () => { raf = requestAnimationFrame(look); const f = (engine.current as unknown as { pieces: Array<{ kind: string }> } | null)?.pieces; if (f && toy.gone(f)) setTold(false); if (f && toy.later) setLater(toy.later(f)); if (f && toy.ends?.(f)) setRests(true); if (toy.here && f) setHere(toy.here((engine.current as unknown as { player: { x: number } }).player.x, kind.current, f)); };
     look();
-    (window as unknown as { __toy?: unknown }).__toy = { engine: () => engine.current, /** the sky its number brings (tools/testlink/tours) */ sky: () => stageBackdropStem(toy.id) };
+    (window as unknown as { __toy?: unknown }).__toy = { engine: () => engine.current, /** the sky its number brings (tools/testlink/tours) */ sky: () => stageBackdropStem(toy.id), way: (k: string) => { kind.current = k; start(); } };
     return () => { cancelAnimationFrame(raf); engine.current?.stop(); };
   }, [start, toy]);
 

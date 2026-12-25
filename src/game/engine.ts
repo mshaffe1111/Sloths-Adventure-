@@ -149,6 +149,7 @@ import { WADE, WATER_SHAKE } from './openWater.ts'; // (ENG-SWIM)
 import { DUG, dugCatch, dugGrab, dugStep, dugTurnTo, holdsOn, roofLeadsUp, type DugHall, type DugHold } from './dugHall.ts'; // (ENG-W6LIGHTS)
 import { oneScreenView } from './oneScreen.ts'; // (ENG-W6LIGHTS)
 import { CLAW, clawCatch, clawStep, clawUnder, isTop, type ClawRoot, type ClawState } from './clawRoot.ts'; // (ENG-W6CLAW)
+import type { DreamPiece } from './pieces/dreamPiece.ts'; // (DIRECT-65)
 import type { OpenWaterPiece } from './pieces/openWaterPiece.ts'; // (ENG-SWIM)
 import { sayLook, startTravel, stepTravel, travelEye, type Travel, type TravelRow } from './lookAlong.ts'; // [ENG-W6TIDE]
 import { carry as carrySettle } from './vineFeel.ts'; // (ENG-SWIM)
@@ -1123,6 +1124,7 @@ export class GameEngine {
     dangers: (out) => { e.w5?.guideDangers(out, e.player); piecesGuideDangers(e.pieces, out); }, // (ENG-W6MUD)
     // [ENG-W6TIDE]
     had: (name) => e.moments.includes(name),
+    dreamer: () => (e.pieces.find((q) => q.kind === 'dream') as DreamPiece | undefined) ?? null, // (DIRECT-65)
     openWater: () => e.openW,
     headGiver: () => (e.pieces.find((q) => 'takeHead' in q) as unknown as import('./twoBodies.ts').HeadGiver | undefined) ?? null,
     flag: () => e.checkpoint ?? { x: e.currentStage.spawnX, y: e.currentStage.spawnY },
@@ -1131,7 +1133,7 @@ export class GameEngine {
     glass: () => {
       // (what a piece that holds him has taken for this frame is on the glass all the same: giveBackThumb)
       const i = e.input, s = i.state, has = (k: (typeof HELD)[number]) => s[k] || !!(e.thumbTaken & (1 << HELD.indexOf(k)));
-      return { on: i.touchesDown > 0 || has('left') || has('right') || has('up') || has('down') || has('jumpHeld') || s.punchPressed || s.kickPressed, pushes: has('left') ? -1 : has('right') ? 1 : 0, moves: i.moves };
+      return { on: (i.thumbsDown?.() ?? i.touchesDown) > 0 || has('left') || has('right') || has('up') || has('down') || has('jumpHeld') || s.punchPressed || s.kickPressed, pushes: has('left') ? -1 : has('right') ? 1 : 0, moves: i.moves };
     },
     get steer(): -1 | 0 | 1 { return e.inputGrace > 0 ? 0 : e.input.state.left ? -1 : e.input.state.right ? 1 : 0; },
     get thumb(): boolean { const s = e.input.state; return (e.input.touchesDown ?? 0) > 0 || s.left || s.right || s.up || s.down || s.jumpHeld || !!s.hold; }, // (ENG-W6BASKET)

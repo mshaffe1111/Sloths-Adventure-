@@ -79,6 +79,9 @@ const SAYS: ReadonlyArray<readonly [piece: string, word: Word, n: number, why: s
   ['swoopPiece', 'Jump', 2, 'he leaps off a crown: his own jump, as everywhere; and she who turns over throws him up'],
   ['swoopPiece', 'LeafPickup', 2, 'his feet brush into the treetops; the great leaf comes down on the smallest one: leaves, both'],
   ['swoopPiece', 'VineGrab', 1, 'he takes the great leaf by its stalk: a tug, as roofLeafPiece'],
+  // World 8
+  ['dreamPiece', 'VineGrab', 1, 'he takes hold of a flower that hangs on its stalk'],
+  ['dreamPiece', 'Knock', 2, 'his foot on the giant\'s ear; the thumb is off and his eyes begin to close (was the wind chime: a wooden clatter, and in World 4 it says a gust is coming)'],
 ];
 
 /** what stands in the code: piece -> word -> how often */

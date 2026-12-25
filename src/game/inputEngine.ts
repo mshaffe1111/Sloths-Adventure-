@@ -4,6 +4,7 @@ import type { InputState } from './types.ts';
 import { isEasy } from './difficulty.ts';
 import { FORGIVE } from './physics.ts';
 import { parseTouchVector } from './rules.ts';
+import { RestingFingers } from './restingFinger.ts';
 
 /**
  * a touch jump is held at least this long: a jump stops rising the moment the press is let go, and the level builder assumes a full jump
@@ -179,6 +180,7 @@ export class InputEngine {
   private trails = new Map<number, Array<{ t: number; x: number; y: number }>>();
   private countTouches = (e: TouchEvent) => {
     this.touchesDown = e.touches?.length ?? 0;
+    this.resting.see(Array.from(e.touches ?? []), performance.now(), window.innerWidth);
     if (!this.readFlicks) { if (this.trails.size) this.trails.clear(); return; }
     const t = e.timeStamp; for (const f of Array.from(e.changedTouches ?? [])) {
       if (e.type === 'touchcancel') { this.trails.delete(f.identifier); continue; }
@@ -187,6 +189,9 @@ export class InputEngine {
       this.trails.delete(f.identifier); const dx = f.clientX - trail[0].x, dy = f.clientY - trail[0].y; if (Math.hypot(dx, dy) >= FLICK.far) this.flicks = { n: this.flicks.n + 1, way: Math.abs(dx) > Math.abs(dy) * 0.36 ? (dx < 0 ? -1 : 1) : 0, down: dy > Math.abs(dx) };
     }
   };
+  private readonly resting = new RestingFingers();
+  /** how many of them count: not the one that only holds the phone, or was forgotten there (restingFinger.ts; DIRECT-65) */
+  public thumbsDown(): number { return this.resting.live(performance.now()); }
 
   private handleKeyDown = (e: KeyboardEvent) => {
     // (a key typed into a text box, the testers' notes, is the text's: Space and the letters were eaten, Matt 11-06)

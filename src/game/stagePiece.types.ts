@@ -177,6 +177,8 @@ export interface PieceHost {
   // [ENG-W6TIDE: water to a mark, pieces/tidePiece.ts]
   /** has this moment come on this stage run (`moment`, above)? */
   had?(name: string): boolean;
+  /** the stage's flowers and what he dreams, as they run (pieces/dreamPiece.ts), or none (8-10, DIRECT-65) */
+  dreamer?(): import('./pieces/dreamPiece.ts').DreamPiece | null;
   /** the stage's open water as it runs, or none */
   openWater?(): import('./pieces/openWaterPiece.ts').OpenWaterPiece | null;
   /** the place a lost life puts him back at now (his last flag, or the start) */
