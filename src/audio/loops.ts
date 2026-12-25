@@ -204,11 +204,15 @@ export class LoopPlayer {
     if (job) return job;
     const piece = this.manifest.pieces[id];
     if (!piece) return Promise.resolve(null);
+    const stop = new AbortController();
+    this.coming.set(id, stop);
     job = (async () => {
       const bufs: Loaded['bufs'] = {};
       await this.line?.();
+      // (he has left the screen it was for while it waited its turn: the title's 1.3 MB came down in the level's first seconds, DIRECT-63)
+      if (stop.signal.aborted) throw new Error('left');
       // (a level opens while it is still coming: its pictures take the line, and this piece is asked for again when it is wanted)
-      const stop = new AbortController(), isIn = this.line ? dropWhenHeld(() => stop.abort()) : null;
+      const isIn = this.line ? dropWhenHeld(() => stop.abort()) : null;
       await Promise.all(
         (Object.entries(piece.stems) as Array<[StemName, string]>).map(async ([stem, file]) => {
           const url = this.source(file);
@@ -222,9 +226,10 @@ export class LoopPlayer {
       ).finally(() => isIn?.());
       return { id, piece, bufs };
     })().catch(() => {
-      this.decoded.delete(id);
+      if (this.decoded.get(id) === mine) this.decoded.delete(id);
       return null;
-    });
+    }).finally(() => { if (this.coming.get(id) === stop) this.coming.delete(id); });
+    const mine = job;
     this.decoded.set(id, job);
     return job;
   }
@@ -236,9 +241,15 @@ export class LoopPlayer {
     if (this.ahead) void this.load(this.ahead);
   }
 
-  /** let go of every decoded piece but the one playing (or wanted) and the one ahead */
+  /** what is still on its way, or waits for the line, and how to stop it */
+  private coming = new Map<string, AbortController>();
+  /** let go of every decoded piece but the one playing (or wanted) and the one ahead; one still on its way that nobody waits for any more stops */
   private release() {
-    for (const id of [...this.decoded.keys()]) if (id !== this.want && id !== this.voice?.id && id !== this.ahead) this.decoded.delete(id);
+    for (const id of [...this.decoded.keys()]) if (id !== this.want && id !== this.voice?.id && id !== this.ahead) {
+      this.decoded.delete(id);
+      this.coming.get(id)?.abort();
+      this.coming.delete(id);
+    }
   }
 
   /** play a piece (crossfading from the one playing over `fade` seconds); null fades to silence */
@@ -250,6 +261,7 @@ export class LoopPlayer {
       this.release();
       return;
     }
+    this.release();
     const from = this.ctx.currentTime, loaded = await this.load(id);
     if (this.want !== id || !loaded) return;
     if (this.voice?.id === id && !restart) return;

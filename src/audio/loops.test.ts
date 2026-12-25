@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { CALM, type MusicState } from './adaptive.ts';
-import { DECODE_RATE, stemLevel, STEM_ROLES, type LoopManifest, type StemName } from './loops.ts';
+import { DECODE_RATE, LoopPlayer, stemLevel, STEM_ROLES, type LoopManifest, type StemName } from './loops.ts';
+import { holdLine, lineFree } from './line.ts';
 import { recordingFor, stageOf } from './recordings.ts';
 import { sceneForScreen, sceneForPanel, meecaStageMusic } from './scenes.ts';
 import { CUES } from './score.ts';
@@ -109,4 +110,22 @@ test('the manifest is whole: every stem file it names exists, and every loop is 
     }
   }
   for (const list of Object.values(m.stages)) for (const n of list) assert.ok(m.pieces[n], n);
+});
+
+test('the music of a screen he has left takes no line: stopped on its way, never asked for once its turn comes; the one he hears next is', async () => {
+  const asked: string[] = [], cut: string[] = [], sleep = (ms: number) => new Promise<void>((r) => { setTimeout(r, ms); }), was = globalThis.fetch;
+  globalThis.fetch = ((url: string, o?: { signal?: AbortSignal }) => new Promise((_, no) => { asked.push(url); o?.signal?.addEventListener('abort', () => { cut.push(url); no(new Error('cut')); }); })) as typeof fetch;
+  const node = { gain: { value: 1 }, connect() {} }, piece = (n: string) => ({ stems: { mix: n } }) as never;
+  const make = () => { const p = new LoopPlayer({ currentTime: 0, sampleRate: 24000, createGain: () => node } as unknown as AudioContext, node as unknown as AudioNode, { pieces: { title: piece('title'), map: piece('map'), level: piece('level') }, stages: {} } as unknown as LoopManifest, (f) => f); p.line = lineFree; return p; };
+  try {
+    // from the title to the map: the title's stops
+    const a = make(); void a.play('title'); await sleep(5); void a.play('map'); await sleep(5);
+    assert.deepEqual([asked, cut], [['title', 'map'], ['title']]);
+    // his first tap is the level's: the title's piece was only waiting for the line. It is not fetched when the level lets go of it
+    asked.length = 0; const go = holdLine(), b = make(); void b.play('title'); await sleep(5); void b.play('level'); await sleep(5);
+    assert.deepEqual(asked, []); go(); await sleep(5); assert.deepEqual(asked, ['level']);
+    // wanted again after it was stopped: asked for again, and the stopped one does not take the new one's place
+    asked.length = cut.length = 0; const c = make(); void c.play('title'); await sleep(2); void c.play('map'); void c.play('title'); await sleep(5); void c.play('title'); await sleep(5);
+    assert.deepEqual([asked.filter((f) => f === 'title').length, cut.filter((f) => f === 'title').length], [2, 1]);
+  } finally { globalThis.fetch = was; }
 });
