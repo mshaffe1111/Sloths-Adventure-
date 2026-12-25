@@ -3,7 +3,8 @@
  * walking up and down in it: eleven steps, a turn, eleven back. If he stands still, his thumb off, so does somebody: the figure stops, and turns to the window. One breath. Then the window is empty. The
  * next thing he sees is a second shadow. Nobody says a word, and he may fly straight on.
  */
-import { SKETCH } from './swoopArt.ts';
+import { SKETCH, wings } from './swoopArt.ts';
+import { farReady, paintNearWindow } from './swoopFar.ts';
 import type { Crest } from './swoop.ts';
 
 export const QUIET = {
@@ -29,6 +30,7 @@ export function inWindow(t: number, seen: number): InWindow {
 /** the tree beyond the crown and the window in it, always lit, as high as his own eyes (sideways the time bar hangs over anything higher) */
 export function drawNearWindow(ctx: CanvasRenderingContext2D, c: Crest, t: number, w: Watcher, flat: boolean): void {
   const f = inWindow(t, w.seen), W = 58, H = 88;
+  if (!flat && farReady()) return paintNearWindow(ctx, c.x + c.flat[1] + 250, c.y - 14, t, f, () => wings(ctx, 0.2)); // (in paint: the same tree as the far one, nearer)
   ctx.save(); ctx.translate(c.x + c.flat[1] + 250, c.y + 4);
   ctx.fillStyle = flat ? SKETCH.far : '#141d2b'; ctx.beginPath(); ctx.moveTo(-104, 1100); ctx.quadraticCurveTo(-88, 90, -122, -150); ctx.quadraticCurveTo(0, -270, 122, -150); ctx.quadraticCurveTo(88, 90, 108, 1100); ctx.fill();
   for (const [r, a] of [[150, 0.08], [112, 0.1], [80, 0.12]] as const) { ctx.fillStyle = `rgba(255, 205, 110, ${a})`; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill(); }

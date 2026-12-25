@@ -5,6 +5,7 @@
  *               as he comes over them. On the rim the clock is true: he sees it come, and leaps with it; thrown back there he has half a second
  *   the way on  at the top the breath is over and he drifts out over the edge: to let go there is the longest fall there is
  */
+import { breathReady, paintBreath } from './swoopBreathArt.ts';
 import { paintHead, sleepersReady } from './swoopSleepers.ts';
 import { hemReady, layRim } from './swoopTops.ts';
 import { SKETCH } from './swoopArt.ts';
@@ -74,19 +75,19 @@ export class Lungs {
 /** the hollow crown with all who sleep in it, only the tops of their heads over the rim, and the breath over it with its bits of leaf */
 export function drawBreath(ctx: CanvasRenderingContext2D, q: Lungs, t: number, flat: boolean): void {
   const { c } = q, w = c.flat[0] + c.flat[1], mid = c.x + (c.flat[1] - c.flat[0]) / 2, high = c.breath!, k = q.shine, br = q.full, st = q.stirs;
-  ctx.save();
+  ctx.save(); const paint = !flat && breathReady(); if (paint) paintBreath(ctx, mid, c.y, w, high, k, q.air, t);
   // the breath: a soft column, wider at the top
-  if (k > 0) {
+  if (!paint && k > 0) {
     const g = ctx.createLinearGradient(0, c.y, 0, c.y - high - 40); g.addColorStop(0, `rgba(255, 240, 214, ${(0.3 * k).toFixed(3)})`); g.addColorStop(0.75, `rgba(255, 240, 214, ${(0.13 * k).toFixed(3)})`); g.addColorStop(1, 'rgba(255, 240, 214, 0)');
     ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(mid - w * 0.36, c.y); ctx.bezierCurveTo(mid - w * 0.42, c.y - high * 0.4, mid - w * 0.5, c.y - high * 0.7, mid - w * 0.55, c.y - high - 40); ctx.lineTo(mid + w * 0.55, c.y - high - 40); ctx.bezierCurveTo(mid + w * 0.5, c.y - high * 0.7, mid + w * 0.42, c.y - high * 0.4, mid + w * 0.36, c.y); ctx.fill();
   }
   // leaves and down in it: up with the breath, slowly down again
-  for (let i = 0; i < 16; i++) {
+  if (!paint) for (let i = 0; i < 16; i++) {
     const s = (i * 0.618) % 1, p = (((s + q.air * (0.8 + 0.4 * ((i * 0.37) % 1))) % 1) + 1) % 1, x = mid + ((((i * 0.273) % 1) - 0.5) * 0.74 * w) * (1 + 0.4 * p) + Math.sin(t * 2 + i) * 7, y = c.y - 6 - p * (high - 20), a = Math.min(1, p * 8, (1 - p) * 4);
     ctx.save(); ctx.translate(x, y); ctx.rotate(i + t * 1.4 * (i % 2 ? 1 : -1)); ctx.globalAlpha *= a * 0.9; ctx.fillStyle = i % 3 ? (flat ? '#c9ccd2' : '#9cc26a') : '#f2efe4'; ctx.beginPath(); ctx.ellipse(0, 0, i % 3 ? 9 : 5, i % 3 ? 3.6 : 4, 0, 0, 7); ctx.fill(); ctx.restore();
   }
   // the hollow, their heads in it, and its front rim over them
-  ctx.fillStyle = flat ? '#26262b' : '#0b1119'; ctx.beginPath(); ctx.ellipse(mid, c.y + 5, w / 2 - 12, 15, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = flat ? '#26262b' : '#0b1119'; ctx.beginPath(); ctx.ellipse(mid, c.y + 5, w / 2 - (paint ? 34 : 12), paint ? 13 : 15, 0, 0, 7); ctx.fill();
   if (!flat && sleepersReady() && hemReady()) {
     // in paint: World 1's squirrels, a mother and her small ones by turns, and the rim in leaves
     const m = Math.max(3, Math.floor((w - 60) / 36));

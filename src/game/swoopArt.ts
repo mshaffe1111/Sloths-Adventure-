@@ -3,6 +3,8 @@
  */
 import { bedsOn, crestsOf, SWOOP_ENDS, treetopsOf, type Crest, type SwoopRow, type Treetops } from './swoop.ts';
 import { hemReady, layHem } from './swoopTops.ts';
+import { farReady, paintWindow } from './swoopFar.ts';
+import { greatReady, paintBed, paintGreat } from './swoopGreat.ts';
 import { paintSleeper, sleepersReady, type Kin } from './swoopSleepers.ts';
 
 /** px of picture over the highest leaf; how far down it goes under the deepest dip; its sharpness; how far a clump sits from the next */
@@ -75,7 +77,7 @@ export function drawTreetops(ctx: CanvasRenderingContext2D, r: SwoopRow, v: { x:
   for (const q of baked.get(r) ?? bake(r)) {
     if (q.x1 < v.x || q.x0 > v.x + v.w) continue;
     ctx.drawImage(q.c, q.x0, q.y0, q.x1 - q.x0 + 0.5, q.y1 - q.y0);
-    if (q.y1 < v.y + v.h) { ctx.fillStyle = hemmed ? `rgb(${NIGHT.join()})` : DEEP; ctx.fillRect(q.x0, q.y1 - 1, q.x1 - q.x0 + 0.5, v.y + v.h - q.y1 + 2); }
+    if (q.y1 < v.y + v.h) { ctx.fillStyle = hemmed ? `rgb(${NIGHT.join()})` : DEEP; ctx.fillRect(q.x0, q.y1 - 3, q.x1 - q.x0 + 0.5, v.y + v.h - q.y1 + 4); }
   }
 }
 
@@ -198,7 +200,7 @@ const BAT = {
   folded: { wrist: [27, -26], tip: [15, 82], fingers: [[11, 62], [8, 57], [4, 52]], tail: [0, 48] },
 } as const;
 /** the outline of the bat: `open` 1 its wings spread, 0.2 and less folded along it */
-function wings(ctx: CanvasRenderingContext2D, open: number): void {
+export function wings(ctx: CanvasRenderingContext2D, open: number): void {
   const k = Math.max(0, Math.min(1, (open - 0.2) / 0.8)), at = (a: readonly number[], b: readonly number[]): [number, number] => [b[0] + (a[0] - b[0]) * k, b[1] + (a[1] - b[1]) * k], S = BAT.spread, F = BAT.folded;
   const wrist = at(S.wrist, F.wrist), tip = at(S.tip, F.tip), ends = [...S.fingers.map((q, i) => at(q, F.fingers[i])), at(S.tail, F.tail)];
   ctx.beginPath();
@@ -213,7 +215,8 @@ function wings(ctx: CanvasRenderingContext2D, open: number): void {
   }
 }
 /** a great trunk behind the last bed, the moon full on it: both their shadows fall there */
-export function drawMoonStone(ctx: CanvasRenderingContext2D, x: number, y: number, v: View, flat = false): void {
+export function drawMoonStone(ctx: CanvasRenderingContext2D, x: number, y: number, v: View, flat = false, /** the crown with the bed (in paint: the hollow stands over it), and how it calls him */ c?: Crest, call = 0): void {
+  if (c && !flat && greatReady()) { const [a, b] = bedsOn(c).reduce((p, q) => (q[1] - q[0] > p[1] - p[0] ? q : p)); return paintGreat(ctx, c.x + (a + b) / 2, c.y, v, call); }
   if (x + 260 < v.x || x - 260 > v.x + v.w || y + 60 < v.y) return;
   const top = Math.min(y - 900, v.y - 40);
   for (const [col, a, b, c] of flat ? [[SKETCH.trunk, 200, 140, 166]] as const : [['#3a4a5a', 232, 168, 196], ['#5a6e82', 176, 120, 142], ['#74899d', 130, 82, 100]] as const) { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x - a, y + 60); ctx.quadraticCurveTo(x - b, y - 120, x - c, y - 420); ctx.lineTo(x - c, top); ctx.lineTo(x + c, top); ctx.lineTo(x + c, y - 420); ctx.quadraticCurveTo(x + b, y - 120, x + a, y + 60); ctx.fill(); }
@@ -240,7 +243,8 @@ export function drawHanging(ctx: CanvasRenderingContext2D, x: number, y: number,
 }
 export const HANG = { climbs: 0.9, turns: 0.5, up: 0.5, glint: 0.8, runs: 1.6, till: 2.7, gone: 0.5, ends: 4.3 } as const;
 /** THE LAST GAP is the brightest thing down there and shows how wide it is: the moon falls into it, on the leaves between the sleepers and up in a pale shaft */
-export function drawGap(ctx: CanvasRenderingContext2D, c: Crest, v: View, /** it calls him: 1 bright, 0 as ever, under 0 dim */ call = 0): void {
+export function drawGap(ctx: CanvasRenderingContext2D, c: Crest, v: View, /** it calls him: 1 bright, 0 as ever, under 0 dim */ call = 0, flat = true): void {
+  if (!flat && greatReady()) return; // (in paint the hollow is lit: swoopGreat.ts)
   const [a, b] = bedsOn(c).reduce((p, q) => (q[1] - q[0] > p[1] - p[0] ? q : p)), x0 = c.x + a, x1 = c.x + b;
   if (x1 < v.x || x0 > v.x + v.w || c.y - 420 > v.y + v.h) return;
   ctx.save();
@@ -249,8 +253,9 @@ export function drawGap(ctx: CanvasRenderingContext2D, c: Crest, v: View, /** it
   ctx.restore();
 }
 /** and on the leaves themselves, over them: a bright pillow from sleeper to sleeper */
-export function drawBedLight(ctx: CanvasRenderingContext2D, c: Crest, call = 0): void {
+export function drawBedLight(ctx: CanvasRenderingContext2D, c: Crest, call = 0, flat = true): void {
   const [a, b] = bedsOn(c).reduce((p, q) => (q[1] - q[0] > p[1] - p[0] ? q : p));
+  if (!flat && greatReady()) return paintBed(ctx, c.x + a, c.x + b, c.y, call);
   ctx.save();
   if (call > 0) for (const [w, h] of [[34, 40], [16, 22]]) { ctx.fillStyle = `rgba(255, 236, 160, ${(0.3 * call).toFixed(3)})`; ctx.beginPath(); ctx.roundRect(c.x + a - w, c.y + 4 - h, b - a + 2 * w, 2 * h, h); ctx.fill(); }
   if (call < 0) ctx.globalAlpha *= 1 + 0.75 * call;
@@ -261,6 +266,7 @@ export function drawBedLight(ctx: CanvasRenderingContext2D, c: Crest, call = 0):
 export function drawWindow(ctx: CanvasRenderingContext2D, c: Crest, on: number, high: number, t: number, flat = false): void {
   const k = Math.max(0, Math.min(1, (high - 40) / 80)) * Math.max(0, Math.min(1, (on + 160) / 120)) * Math.max(0, Math.min(1, (760 - on) / 160));
   const step = 11 * 0.5, u = (t % (2 * step)) / step, walk = u < 1 ? u : 2 - u, g = ctx.globalAlpha;
+  if (!flat && farReady()) return paintWindow(ctx, c.x - 330, c.y - 130, k, t, () => wings(ctx, 0.2));
   ctx.save(); ctx.translate(c.x - 330, c.y - 130);
   // (the far tree it is in, always there)
   ctx.fillStyle = flat ? SKETCH.far : '#141d2b'; ctx.beginPath(); ctx.moveTo(-62, 900); ctx.quadraticCurveTo(-48, 60, -78, -70); ctx.quadraticCurveTo(0, -150, 78, -70); ctx.quadraticCurveTo(48, 60, 66, 900); ctx.fill();
