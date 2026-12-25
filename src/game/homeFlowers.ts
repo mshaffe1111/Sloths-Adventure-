@@ -33,8 +33,8 @@ export const HOME = {
   lands: 0.25, warns: 1.3,
   /** both his jumps lift him so high (px, measured: homeFlowersPiece.test.ts) */
   leaps: 169,
-  /** a low one throws him when he is this near its foot (px); a throw takes so long at the least, and so much more for every px (s) */
-  near: 30, lift: 0.6, throw: 0.34, perPx: 0.0006,
+  /** a low one throws him when he is this near its foot (px: anywhere on its petals; at 30 he stood in them and was not taken, READ-2, 12-25); a throw takes so long at the least, and so much more for every px (s) */
+  near: 46, lift: 0.6, throw: 0.34, perPx: 0.0006,
   /** the picture opens for a head no further on than this (px) */
   shows: 400,
   /** the ring closes on the head he flies to, so long before he lands (s) */

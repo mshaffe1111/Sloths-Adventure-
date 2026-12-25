@@ -37,17 +37,18 @@
 - **Something far below, upright:** up in the tree the other crowns lie dim beneath him and sink as he climbs; down on the road there is a glint of still water here and there.
 
 ## Speed
-**The dark was half of the frame.** It was already a small picture stretched over the screen; what cost was blending a stretched picture over every pixel. Where no light falls it is one colour, so there it is laid as a plain colour now, and the picture only where some light touches (`DarkSheet`). Pixel for pixel the same (no value off by more than 2 of 255).
-Timed in one page, both ways in turn, on this machine **without a graphics chip**, the suite running beside it; ms for a whole frame:
+**The dark was half of the frame.** It was already a small picture stretched over the screen; what cost was blending a stretched picture over every pixel. Where no light falls it is one colour, so there it is laid as a plain colour now, and the picture only where some light touches (`DarkSheet`), smoothed only where the light falls off steeply: stretched plainly everywhere it was cheaper still, but there was a fine grid in the glow round each flower. No pixel is off by more than 3 of 255.
 
-| | Before | Now |
+**Beside 4-3**, five places in each, the machine quiet and **without a graphics chip**; ms for a whole frame (d9f39ffab):
+
+| | 8-4 | 4-3 |
 |---|---|---|
-| Upright, road | 23 | 16 |
-| Upright, dark half | 23 | 17 |
-| Sideways, dark half | 24 | 21 |
-| Sideways road, and the crown both ways | 21 to 26 | the same |
+| Upright, the middle one | 22.6 | 21.5 |
+| Upright, all five | 19.9, 25.4, 22.6, 22.2, 33.5 | 21.5, 21.2, 35.4, 20.6, 32.0 |
+| Sideways, the middle one | 29.7 | 30.1 |
+| Sideways, all five | 21.7, 29.7, 30.9, 23.9, 40.0 | 30.1, 23.4, 34.4, 29.5, 30.3 |
 
-**Beside 4-3** it was timed only before this: 25 to 34 ms upright against 18 to 32, 24 to 38 sideways against 22 to 35. To be timed again when the machine is quiet. **No phone has measured it;** with a graphics chip the gain may be small.
+So it is level with 4-3, within what two runs differ by. The dearest place is the tree's crown (the last number), sideways 40 against 4-3's worst of 34. **No phone has measured it.**
 Counted per frame: no gradients (limit 2), at most 4.8 screens of pictures (limit 7.5; 4-3 has 5.3).
 
 ## Still to look at

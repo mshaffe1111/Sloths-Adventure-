@@ -57,6 +57,30 @@ How bright our night sets are (0 black, 1 white; the whole strips, moon and all)
 - Journal: SCOUT-W7's better line in `w8-words.md`: "I was glad I'd left a few flowers."
 - The seventh light sleeps at the bottom of the jar and nobody mentions it.
 
+## Words for the real stage (DIRECT-68, 12-25; for the lead to pick)
+| Where | First choice | Second |
+|---|---|---|
+| Title | **Lights Out** (bedtime, and what happens in the jar) | Lantern Run (Matt knows it; but there is no lantern, and he should not run) |
+| Line under it | A jar of lights, and it's past their bedtime. | Seven lights in a jar. None of them can keep awake. |
+| Goal | Take the lights home to bed. | Get the lights to bed before they nod off. |
+| Journal | Put the fireflies to bed. The flowers carried me home, one to the next. I could get used to that. (20 words) | Took some fireflies home to bed and came back in the dark. I was glad I'd left a few flowers. (SCOUT-W7; 20 words) |
+| Wayside | Turns out I'm brave exactly as far as the jar reaches. (as today) | Shh. One of them's asleep already. I know the feeling. |
+
+**Lost** (Dot, each at its own place, in the order he meets them):
+| Place | First choice | Second |
+|---|---|---|
+| The way in | Follow Flicker, up the steps. | Hop into the open flower. |
+| The first trunk | Home again! The flowers will carry you. | Step into the bowed flower. |
+| The shut gate | Not yet! On past the gate. | The other way now. Follow Flicker. |
+| The cold flower | This one's cold. Give it a light. | It's cold. Hop up to it. |
+| The great tree | Up the tree! | Bed's at the top. Climb! |
+| On the way home | Stand in a flower. Then tap. | The flowers know the way home. |
+| One light left | One light left! Find a flower. | Nearly all asleep. Find a flower! |
+
+- SCOUT-W7's journal line was the better one until today. Since the flowers he drank from carry him too, "glad I'd left a few" is no longer what gets him home.
+- The wayside line must not stand at the start: he has no jar there yet. Its place is the shut gate, the second time.
+- **For who joins it:** Dot's help for the lost counts time without new ground (`lostWatch.ts`: 20 s, Easy 12). The way home is all old ground and takes over 30 s, so she would speak up while all is well. It has to rest while he flies home.
+
 ## READ-2's cold play of the painted level (12-25), and what became of it
 | Find | Now |
 |---|---|
@@ -71,6 +95,9 @@ How bright our night sets are (0 black, 1 white; the whole strips, moon and all)
 | Hung on the trunk he went out in the dark | All the way up the tree he breathes |
 | No splash as he goes into the water | He goes under in a splash, and is back on his bough about 0.4 s later |
 | The dark shut on him in the middle of a leap, a hand's breadth from the next light (second play) | It waits till he stands, and a quarter of a second more; landed in a light it does not come. For its last 1.3 s his light gutters, and once, with one light left, Dot says "One light left! Find a flower." |
+| "Hop into a flower." while only a shut gray one was over him; the same at the first trunk (second play) | Each waits: the first till he is on the open one's bough, the other till the light has woken his flower |
+| Four seconds without a word when he landed just short of the gate (second play) | "Not yet! On past the gate." comes there too |
+| The bowed flower took him only near its middle (second play) | Anywhere on its petals |
 | The first tall open flower of the long road (x 8850) could not be reached from its own bough (second play) | It hangs 30 px lower. **Why the check let it pass:** it only saw that a hand which came leaping from the bough before, 75 px higher, had it. Now every flower that gives light is leapt for from right under it, on the engine, and the row itself is refused if one hangs too high |
 | (the lead) "Take the lights home to bed." stood on under Dot's words | It goes after 4 s, and no line stands beside hers |
 

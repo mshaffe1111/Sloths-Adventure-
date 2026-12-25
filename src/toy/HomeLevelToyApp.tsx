@@ -12,16 +12,18 @@ const GOAL = 4;
 function Words() {
   const [line, setLine] = React.useState('');
   React.useEffect(() => {
-    let raf = 0, goal = 0, then = 0;
+    let raf = 0, goal = 0, then = 0, hop = false;
     const look = (now = 0) => {
       raf = requestAnimationFrame(look);
       const dt = Math.min(0.1, (now - then) / 1000); then = now;
-      const e = (window as unknown as { __toy?: { engine(): { player: { x: number; y: number }; pieces: Array<{ kind: string }> } | null } }).__toy?.engine(), h = e?.pieces?.find((q) => q.kind === 'homeFlowers') as unknown as HomeFlowersPiece | undefined;
+      const e = (window as unknown as { __toy?: { engine(): { player: { x: number; y: number; grounded: boolean }; pieces: Array<{ kind: string }> } | null } }).__toy?.engine(), h = e?.pieces?.find((q) => q.kind === 'homeFlowers') as unknown as HomeFlowersPiece | undefined;
       if (!e || !h) return;
       const p = e.player, [end, road] = h.rows, [a, b] = h.runs, first = end.flowers[0], near = (x: number, d: number) => Math.abs(p.x - x) < d;
+      // (not before the open one itself is over him, READ-2: a shut gray one was, and he tried it)
+      hop = near(first.x, hop ? 420 : 130); const woke = Number.isNaN(a.firstT), stands = a.lift < 0 && p.grounded;
       goal = h.speaks ? GOAL : goal + dt;
       setLine(h.speaks ? '' : h.row === end
-        ? a.phase === 'home' ? (near(end.bed.x, 260) ? 'Home again! The flowers will carry you.' : '') : h.log.some((q) => q.what === 'wakes') ? '' : near(first.x, 420) ? 'Hop into a flower.' : goal < GOAL ? 'Take the lights home to bed.' : ''
+        ? a.phase === 'home' ? (woke && near(end.bed.x, 420) && stands ? 'Home again! The flowers will carry you.' : near(end.door.x, 330) && stands ? 'Not yet! On past the gate.' : '') : h.log.some((q) => q.what === 'wakes') ? '' : hop ? 'Hop into a flower.' : goal < GOAL ? 'Take the lights home to bed.' : ''
         // (home again and the door still shut: where to, in one line; and at the great tree's foot, that it is climbed. READ-2, 12-25)
         : b.phase === 'before' || (b.phase === 'out' && near(road.door.x, 420)) ? 'Not yet! On past the gate.' : b.phase === 'out' && road.foot && near(road.foot.x, 330) && p.y > road.foot.floor - 60 ? 'Up the tree!' : '');
     };
