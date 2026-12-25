@@ -7,7 +7,7 @@ import { FreshThumb } from '../freshThumb.ts';
 import { vineTile } from '../castArt.ts';
 import { CROWN, crownReady, drawBranches, drawCrown, drawTrunk, drawUnderwood, SHADE, SUNNY, trunksOf } from '../crownArt.ts';
 import { drawHollow, drawLedge, hollowReady } from '../hollowArt.ts';
-import { drawGreatLeaf, drawGreatStalk, drawSmallBird, greatLeafReady, growLeaves, smallBirdReady, layStalk, leafCell, type Grown } from '../greatLeafArt.ts';
+import { budReady, drawBud, drawGreatLeaf, drawGreatStalk, drawSmallBird, greatLeafReady, growLeaves, smallBirdReady, layStalk, leafCell, type Grown } from '../greatLeafArt.ts';
 import { layRope } from '../ropeArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { Carried, Sun, SUN, type LastSun, type SunRow } from '../sunLeaves.ts';
@@ -64,7 +64,7 @@ export class SunPiece implements StagePiece {
   /** the trunk's shadow of the tree before, fading (looks only) */
   private fades: { ahead: number; wide: number; t: number } | null = null;
   /** `paint`: on the real pictures, not in gray: the light side is lit (drawSun) */
-  constructor(private readonly laid: SunLaid, host: PieceHost, private readonly paint: { worldIndex: number; miniIndex: number } | null = null) { this.fresh = new FreshThumb(host); this.sun = new Sun(laid.row); this.grown = growLeaves(laid.row.leaves); if (paint) { greatLeafReady(); smallBirdReady(); crownReady(); if (laid.row.nook) hollowReady(); } this.floor = laid.row.trees[0].y; this.find(host); this.floors(); }
+  constructor(private readonly laid: SunLaid, host: PieceHost, private readonly paint: { worldIndex: number; miniIndex: number } | null = null) { this.fresh = new FreshThumb(host); this.sun = new Sun(laid.row); this.grown = growLeaves(laid.row.leaves); if (paint) { greatLeafReady(); smallBirdReady(); crownReady(); if (laid.row.nook) hollowReady(); if (laid.row.last?.out) budReady(); } this.floor = laid.row.trees[0].y; this.find(host); this.floors(); }
   /** the stems, arms and stalks its leaves stand on */
   private readonly grown: Grown;
   /** the treetops: every floor of the level that is this piece's to draw and no leaf, with its trunks, or the arm that bears it on the winding stem */
@@ -164,7 +164,7 @@ export class SunPiece implements StagePiece {
     if (layer === 'far') { if (this.paint) { ctx.save(); ctx.translate(-v.x, -v.y); this.drawSun(ctx, v, SUN_WASH.far); this.drawMist(ctx, v); ctx.restore(); } return; }
     if (layer === 'world') {
       const N = S.row.nook; if (N && !this.paint && N.room.x1 > v.x && N.room.x0 < v.x + v.w) this.grayRoom(ctx, N);
-      if (this.paint) { this.drawRims(ctx, host); this.drawCrowns(ctx, host); }
+      if (this.paint) { this.drawRims(ctx, host); this.drawCrowns(ctx, host); /* (behind him: it lights the wood, and leaves him his own colours) */ if (N && Math.abs(N.x - v.x - v.w / 2) < v.w / 2 + 200) this.drawBeam(ctx, host, N); }
       // (every stalk is behind every leaf)
       if (this.paint && greatLeafReady()) {
         const lit = (x: number, y: number): boolean => S.lights(x, y), top = v.y - 10, foot = v.y + v.h + 10;
@@ -240,6 +240,8 @@ export class SunPiece implements StagePiece {
   get ownAir(): boolean { return !!this.paint; }
   /** only what is on the sun's side of the shadow is drawn from here on */
   private sunny(ctx: CanvasRenderingContext2D, v: PieceHost['view']): void { const y0 = v.y - 20, y1 = v.y + v.h + 20, a = this.sun.edge(y0), b = this.sun.edge(y1), x = Math.max(a, b, v.x + v.w) + 20; ctx.beginPath(); ctx.moveTo(a, y0); ctx.lineTo(x, y0); ctx.lineTo(x, y1); ctx.lineTo(b, y1); ctx.closePath(); ctx.clip(); }
+  /** only the hill's side: what is in the sun is drawn once, there (a frame is a third cheaper for it) */
+  private shady(ctx: CanvasRenderingContext2D, v: PieceHost['view']): void { const y0 = v.y - 20, y1 = v.y + v.h + 20, a = this.sun.edge(y0) + 1, b = this.sun.edge(y1) + 1, x = Math.min(a, b, v.x) - 20; ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(a, y0); ctx.lineTo(b, y1); ctx.lineTo(x, y1); ctx.closePath(); ctx.clip(); }
   /** how high the road runs at a world x: from tree to tree, and where it goes straight up, its foot */
   private road(x: number): number { const T = this.sun.row.trees; let i = 0; while (i < T.length - 1 && T[i + 1].x < x && T[i].y - T[i + 1].y < 500) i++; const a = T[i], b = T[i + 1]; return !b || x <= a.x || a.y - b.y > 500 ? a.y : a.y + ((b.y - a.y) * (x - a.x)) / (b.x - a.x); }
   /** the foot of the last climb: how high */
@@ -264,13 +266,17 @@ export class SunPiece implements StagePiece {
     if (day < 1) { const y = this.road(v.x + v.w / 2) + 10, g = ctx.createLinearGradient(0, y, 0, y + 170); g.addColorStop(0, 'rgba(24, 20, 48, 0)'); g.addColorStop(1, `rgba(24, 20, 48, ${(0.9 * (1 - day)).toFixed(3)})`); ctx.fillStyle = g; ctx.fillRect(v.x - 10, y, v.w + 20, Math.max(0, foot - y)); }
     for (const sun of [false, true]) {
       const light = sun ? SUNNY : SHADE; if (sun && !day) break;
+      // (all of the view is in the sun: nothing of the shade shows)
+      if (!sun && day === 1 && this.sun.edge(v.y + v.h) < v.x && this.sun.edge(v.y) < v.x) continue;
       if (sun && this.sun.edge(v.y + v.h) > v.x + v.w && this.sun.edge(v.y) > v.x + v.w) break;
-      ctx.save(); if (sun) { ctx.globalAlpha = day; this.sunny(ctx, v); }
+      ctx.save(); if (sun) { ctx.globalAlpha = day; this.sunny(ctx, v); } else if (day === 1) this.shady(ctx, v);
       if (roof) drawHollow(ctx, roof, foot, sun);
       for (const w of this.woods) if (w.x1 + 40 > v.x && w.x0 - 40 < v.x + v.w && w.y < foot && w.y1 > v.y) { if (w.is === 'trunk') drawTrunk(ctx, (w.x0 + w.x1) / 2, w.y, Math.min(foot, w.y1 + 28), light); else if (hollowReady()) drawLedge(ctx, w.x0, w.x1, w.y, sun); }
       for (const c of see) { for (const x of c.trunks) if (c.y + CROWN.in < foot) { if (c.y > v.y - 160) drawBranches(ctx, x, c.y, light); drawTrunk(ctx, x, c.y + CROWN.in > v.y ? c.y + CROWN.in : v.y - ((v.y - c.y - CROWN.in) % 100), foot, light); } if (c.y > v.y - 130) drawCrown(ctx, c.x0, c.x1, c.y, light, c.one); }
       ctx.restore();
     }
+    // the closed white flower by the door: it is the next level's, and stays shut; it nods as the lights come
+    const O = this.sun.row.last?.out; if (O && budReady() && Math.abs(O.door.x + 128 - v.x - v.w / 2) < v.w / 2 + 60) drawBud(ctx, O.door.x + 128, O.door.y + 4, Math.sin(host.t * 1.1) * 0.03 + Math.sin(host.t * 7) * 0.05 * (this.door > 0 && this.door < 1 ? 1 : 0), this.door);
   }
   private grayRoom(ctx: CanvasRenderingContext2D, N: NonNullable<SunRow['nook']>): void {
     const R = N.room; ctx.fillStyle = 'rgba(96, 84, 66, 0.3)'; ctx.fillRect(R.x0, R.y0, R.x1 - R.x0, R.y1 - R.y0); ctx.fillStyle = '#8c826f'; ctx.fillRect(R.x0, R.y0, R.x1 - R.x0, 34); ctx.fillRect(R.x0, R.y0, 26, R.y1 - R.y0 - 190); ctx.fillRect(R.x1 - 26, R.y0, 26, N.y - R.y0 - 170);
@@ -279,14 +285,14 @@ export class SunPiece implements StagePiece {
   /** the patch of sun in the quiet place, and the guest: a firefly, that comes to who stands still in it and sits on his nose */
   private drawGuest(ctx: CanvasRenderingContext2D, host: PieceHost, N: NonNullable<SunRow['nook']>): void {
     const v = host.view, p = host.player; if (N.x + 400 < v.x || N.x - 400 > v.x + v.w) return;
-    ctx.save(); if (this.paint) this.drawBeam(ctx, host, N); else { ctx.fillStyle = 'rgba(255, 206, 96, 0.34)'; ctx.beginPath(); ctx.ellipse(N.x, N.y - 66, SUN.end.half, 120 * 0.72, 0.12, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = 'rgba(255, 226, 140, 0.95)'; ctx.lineWidth = 4; ctx.stroke(); }
+    ctx.save(); if (!this.paint) { ctx.fillStyle = 'rgba(255, 206, 96, 0.34)'; ctx.beginPath(); ctx.ellipse(N.x, N.y - 66, SUN.end.half, 120 * 0.72, 0.12, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = 'rgba(255, 226, 140, 0.95)'; ctx.lineWidth = 4; ctx.stroke(); }
     const u = Math.max(0, Math.min(1, (this.sat - NOOK.after * 0.4) / (NOOK.view - NOOK.after * 0.4))), e = u * u * (3 - 2 * u), a = host.t * 1.9, home = { x: N.x + 18 + Math.sin(a) * 26 + this.shy * 104, y: N.y - 98 + Math.cos(a * 1.4) * 12 - this.shy * 62 }, nose = { x: p.x + p.facing * 15, y: p.y - 55 };
-    const x = home.x + (nose.x - home.x) * e, y = home.y + (nose.y - home.y) * e - Math.sin(e * Math.PI) * 26, r = 22 + Math.sin(host.t * (e > 0.98 ? 2.2 : 5)) * 5, g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(255, 252, 200, 0.95)'); g.addColorStop(0.25, 'rgba(230, 255, 140, 0.6)'); g.addColorStop(1, 'rgba(200, 255, 120, 0)'); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); ctx.restore();
+    const x = home.x + (nose.x - home.x) * e, y = home.y + (nose.y - home.y) * e - Math.sin(e * Math.PI) * 26, r = (22 + Math.sin(host.t * (e > 0.98 ? 2.2 : 5)) * 5) * (1 - 0.45 * e), /* (on his nose it is a small light, not a green face) */ g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(255, 252, 200, 0.95)'); g.addColorStop(0.25, 'rgba(230, 255, 140, 0.6)'); g.addColorStop(1, 'rgba(200, 255, 120, 0)'); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); ctx.restore();
   }
   /** the evening sun through the hollow's window: a shaft of it down to the ledge, with no edge anywhere, the warm place where it lies, and dust in it */
   private drawBeam(ctx: CanvasRenderingContext2D, host: PieceHost, N: NonNullable<SunRow['nook']>): void {
     const wx = N.x - 24, wy = N.y - 114, half = SUN.end.half; ctx.save(); ctx.globalCompositeOperation = 'lighter';
-    for (let i = 0; i < 5; i++) { const k = 1 - i * 0.17, g = ctx.createLinearGradient(0, wy, 0, N.y); g.addColorStop(0, 'rgba(255, 196, 104, 0.05)'); g.addColorStop(0.3, 'rgba(255, 190, 96, 0.1)'); g.addColorStop(1, 'rgba(255, 176, 74, 0.075)'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(wx - 40 * k, wy); ctx.lineTo(wx + 40 * k, wy); ctx.lineTo(N.x + (half + 16) * k, N.y); ctx.lineTo(N.x - (half + 16) * k, N.y); ctx.closePath(); ctx.fill(); }
+    for (let i = 0; i < 5; i++) { const k = 1 - i * 0.17, g = ctx.createLinearGradient(0, wy, 0, N.y); g.addColorStop(0, 'rgba(255, 196, 104, 0.05)'); g.addColorStop(0.3, 'rgba(255, 190, 96, 0.075)'); g.addColorStop(1, 'rgba(255, 176, 74, 0.055)'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(wx - 40 * k, wy); ctx.lineTo(wx + 40 * k, wy); ctx.lineTo(N.x + (half + 16) * k, N.y); ctx.lineTo(N.x - (half + 16) * k, N.y); ctx.closePath(); ctx.fill(); }
     ctx.save(); ctx.translate(N.x, N.y + 2); ctx.scale(1, 0.2); const r = half + 34, p = ctx.createRadialGradient(0, 0, 4, 0, 0, r); p.addColorStop(0, 'rgba(255, 214, 128, 0.75)'); p.addColorStop(0.55, 'rgba(255, 186, 88, 0.4)'); p.addColorStop(1, 'rgba(255, 170, 60, 0)'); ctx.fillStyle = p; ctx.fillRect(-r, -r, 2 * r, 2 * r); ctx.restore();
     for (let i = 0; i < 9; i++) { const u = (host.t * (0.035 + (i % 3) * 0.012) + i * 0.137) % 1, x = wx + (N.x - wx) * u + Math.sin(host.t * 0.5 + i * 2.1) * 34, a = 0.75 * Math.sin(Math.PI * u); ctx.fillStyle = `rgba(255, 236, 178, ${a.toFixed(3)})`; ctx.beginPath(); ctx.arc(x, wy + (N.y - 8 - wy) * u, 1.1 + (i % 3) * 0.6, 0, 7); ctx.fill(); }
     ctx.restore();

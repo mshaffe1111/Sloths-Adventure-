@@ -23,7 +23,7 @@ export function drawCrown(ctx: CanvasRenderingContext2D, x0: number, x1: number,
 }
 /** a trunk about x, from y down to y1 */
 export function drawTrunk(ctx: CanvasRenderingContext2D, x: number, y: number, y1: number, light: CrownLight, wide: number = CROWN.trunk): void {
-  for (let t = y; t < y1; t += CROWN.tile) { const h = Math.min(CROWN.tile, y1 - t); ctx.drawImage(pic!, C.trunk[0], light * C.h, C.trunk[1], h * 2, x - wide / 2, t, wide, h); }
+  for (let t = y; t < y1; t += CROWN.tile) { const h = Math.min(CROWN.tile, y1 - t); ctx.drawImage(pic!, C.trunk[0], light * C.h, C.trunk[1], h * 2, x - wide / 2, t, wide, h + 0.8); /* (no thread of sky between two pieces) */ }
 }
 /** two branches out of a trunk up into its crown (the crown's floor at y): it is a tree, not a table */
 export function drawBranches(ctx: CanvasRenderingContext2D, x: number, y: number, light: CrownLight): void {
