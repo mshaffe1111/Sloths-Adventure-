@@ -1,4 +1,4 @@
-# World 9, gray sketches read cold (SCOUT-W7, Fri 12-25): 9-5 and 9-7 (3:45 to 4:00 PM), 9-6 below
+# World 9, gray sketches read cold (SCOUT-W7, Fri 12-25): 9-5, 9-7 (3:45 to 4:00 PM), 9-6, 9-8
 **How I played:** the built toy pages in a browser at phone size, with real finger touches on the glass, 9-5 at f91c96042 and 9-7 at f2f5bf99d, each once upright on Normal and once sideways on Easy, to the end.
 **What that can't tell you:** I stop the clock between moves and look at still pictures, so I had all the time in the world to think. Whether 0.75 s a beat is too fast is not in here. I heard no sound. I drew 9-5's walls, and where I used my tool's best way I say so. Of 9-7 I had seen the builder's commit text by accident, so I half knew that the breath bends the tree. "Laugh" and "stop" are mine, not a child's.
 
@@ -49,3 +49,31 @@
 - **Is it fun to choose?** I chose once, whom to hop over. Bringing the coat is fun; choosing isn't in it yet.
 
 **What this can't tell you:** the clock was stopped between moves, no sound. I knew the idea from my hard read, so "understood" is worth less than usual. At the first ledge I was stuck for 35 s because my test hand couldn't do the second hop while the other thumb steered (my mistake, repaired). I looked into the level's list then, and saw where everybody lies before I had been there. Upright 167 s with that, sideways 83 s. No page errors.
+
+## 9-8 "It does what I did." at db9412de8 (Fri 12-25, 4:23 to 4:39 PM; from the beginning, upright Normal, then sideways Easy, both to the end)
+**When did I find out what the spark does, and alone?** In five steps:
+1. **It runs along my own path:** after 3 seconds, when I stopped the first time and it had me. But not alone: "It does what I did." had stood there since the first moment, before there was an "it". The white thread behind me says it better, and I'd have had it by myself.
+2. **It lights the lamp, and the lamp opens the gate:** at the first gate. Seen, not done: the lamp hangs in the only way up, my thread had to go through. I stood at the gate and watched. A lovely picture. The little light that runs along the wire beforehand helped.
+3. **I have to LEAD it there:** second floor, and **that one I found alone.** I ran straight to the gate, was caught, looked back, saw the lamp hanging behind the start, ran back through it, past my own thread, to the gate, and it opened. The best "aha" of the four sketches.
+4. **It flies my loops too, so I can run through underneath:** sixth floor, alone, after three catches. I stood in the corner, it climbed up my own jump, and I ran under it. **The best moment in World 9 so far.** (`98-run-under-my-own-loop.jpg`)
+5. **At the end I have to hold on to the ring: not found.** See 1 below.
+
+**Does anybody go back past their own path on purpose?** Yes. From the second floor on that IS the game, and it feels clever every time.
+
+**Worst first**
+1. **The last ring doesn't say what it wants. I gave up and looked it up.** I stood by it, led the spark right through it, tapped, ducked, hopped, mega punched. Then I even did the right thing: held against it for almost 2 s. Nothing showed that I was holding, I let go, and it had me. (`98-the-ring-says-nothing.jpg`) He has to take hold of it so you see it, arms round it, and the spark has to grow visibly slow and small WHILE he holds.
+2. **And it says the opposite of the whole level.** For seven floors, standing still gets me caught. At the top, standing still is the answer. That can be beautiful, but only if I have seen once, earlier, that it slows down when I hold on to something.
+3. **The end is empty.** It stops a hop away, and that's all. I wanted to turn round and look at it, or go to it. I can't: the picture fades. After seven floors I'd like to know who has been behind me.
+4. **The words stay too long,** until the first gate opens, right across the bottom floor. Sideways they lie over the picture where he climbs.
+5. **A catch takes everything on that floor,** lamp out, gate down. On the first floor that's the longest way of all, and it's where you're worst at it. Let the first lamp stay lit once it has burned.
+6. **Two lamps, one jump.** As I fell out of the first one to the right, my thread brushed the second; the spark lit both, twice out of twice. My jump into the second was for nothing. (`98-one-jump-two-lamps.jpg`) If it's meant, it's a nice shortcut; if not, hang them further apart.
+7. **The rings round the lamps:** I took them for something to do (go round? hang on?). They only mean "up here, you have to jump". I never learned that; I just tried.
+8. **Sideways I don't see the lamp and the gate together** on the third floor and the sixth: at the gate only a wire that leaves the picture. Upright it's all there. Left and right half the screen is plain gray.
+- **Laughed:** in the first minute, at myself: I had run under a shelf, back, and bumped my head, and it did every one of those silly detours, and waited where I had waited.
+- **Wanted to do and couldn't:** see who it is. (3)
+- **Wanted to stop:** only at the ring.
+- **Lost:** nowhere but there. Each floor shows me lamp, wire and gate, and I knew what to do.
+- **Something new, floor by floor?** 1 the lamp: yes. 2 go back: yes, the best. 3 the long way: hardly, it's 2 with more climbing. 4 up into the lamp: a little. 5 two lamps: no (6). 6 under my own loop: yes, great. 7 left and right: no, but it runs beautifully, and I did it at the first go. 8 the ring: new, but unsaid.
+- **Still on my mind:** it isn't after me. It does what I did because it wants to be where I am. The level knows that and doesn't say it. If the last floor said it, without a word, this would be the one people tell each other about.
+
+**What this can't tell you:** clock stopped between moves, no sound, so nothing about how tight it feels. From my hard read I knew that something follows his path, and your notes had asked about "going back", so steps 1 and 3 are worth less than they look. I was caught about thirty times upright, most of them my test hand (missed hops, standing and thinking), so please don't count that against the level. Sideways I knew every floor. Only the last ring I looked up in the code. Upright 231 s, sideways 128 s, no page errors.
