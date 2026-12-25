@@ -279,8 +279,11 @@ test('it turns over: awake only, from the hollow on; the ear 0.8 s before; the w
   const old = at(4890, 1770); old.run(5); assert.ok(!threw(old), 'before the hollow it turned over');
   const t = at(7810, 1540);
   t.run(TAPIR.stands - 0.2); assert.ok(!threw(t) && t.h.back > TAPIR.stands - TAPIR.warns);
+  // (the last of it: it curls up, and lifts him on the ball)
+  assert.ok(!threw(t) && t.h.curl > 0 && t.sim.p.grounded && Math.abs(t.sim.p.y - (1540 - TAPIR.h - 10 * t.h.curl)) < 2.5, `not lifted: ${t.h.curl} ${t.sim.p.y}`);
   t.run(0.4); assert.ok(threw(t));
-  t.run(2.5); assert.ok(t.h.falls === 0 && t.sim.p.grounded && !(Math.abs(t.sim.p.x - 7810) < TAPIR.w / 2 && t.sim.p.y > 1540 - TAPIR.h + 6), 'he stands in it');
+  t.run(TAPIR.turns + 0.4); assert.ok(t.sim.p.grounded && t.sim.p.y === 1540, 'it unrolled on to him, and he is up on it again');
+  t.run(1); assert.ok(t.h.falls === 0 && t.sim.p.grounded && !(Math.abs(t.sim.p.x - 7810) < TAPIR.w / 2 && t.sim.p.y > 1540 - TAPIR.h + 6), 'he stands in it');
   const u = at(7810, 1540);
   for (let i = 0; i < 6; i++) { u.run(1); u.run(1 / 30, { press: true, jump: true }); u.run(0.25, { jump: true }); u.run(0.7); }
   assert.ok(!threw(u), 'he kept moving, and was thrown');
@@ -337,4 +340,17 @@ test('the very end: it lies before the door, a rock till he comes; it looks at h
   let last = 0, opened = 0; for (let i = 0; i < 240 && !opened; i++) { t.sim.frame({ right: true }); const x = t.h.tapir!.x; assert.ok(x >= last - 0.01); last = x; if (t.exit() < 1e5) opened = t.sim.p.x; }
   assert.ok(opened > 0 && opened < t.exit() - 30, `the door opened with him at ${opened}, it stands at ${t.exit()}`);
   t.run(3); assert.ok(Math.abs(t.h.tapir!.x - D.to) < 1); assert.equal(t.h.log.filter((o) => o.what === 'tapir opens one eye').length, 1);
+});
+test('set off as it rolls, he always has ground under him: at every place it can lie, from either end of its back', () => {
+  const L = level82Layout('normal').beats[0].dreams!; let n = 0;
+  for (const q of L.awake) {
+    if (q[2] < 270 || q[0] < (L.restless ?? 0)) continue;
+    for (const f of [0, 1]) for (const on of [-1, 1]) {
+      const t = level(), x = f ? q[0] + q[2] - TAPIR.nose : q[0] + TAPIR.nose; Object.assign(t.h.tapir!, { x, y: q[1], face: f ? 1 : -1 }); t.h.hangs = null; t.h.doors = 9; (t.h as unknown as { set(host: unknown, w: string): void }).set(t.sim.e, 'awake');
+      if (Math.abs(t.h.tapir!.y - q[1]) > 2) continue;
+      t.sim.stand(t.h.tapir!.x + on * 60, q[1] - TAPIR.h); t.run(2.2); if (!t.h.log.some((o) => o.what === 'tapir turns over')) continue; n++;
+      t.run(1.6); assert.ok(t.sim.p.grounded && t.sim.p.y < q[1] + 262 && t.h.falls === 0, `thrown off at ${q[0]}, ${on}: ${t.sim.p.x.toFixed(0)} ${t.sim.p.y.toFixed(0)} of ${q[1]}`);
+    }
+  }
+  assert.ok(n >= 12, `${n} places tried`);
 });

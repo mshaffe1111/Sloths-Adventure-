@@ -259,17 +259,41 @@ export class DreamPiece implements StagePiece {
     return [Math.max(o[0] + TAPIR.rump, Math.min(o[0] + o[2] - TAPIR.rump, x)), o[1]];
   }
   /** where it lies there is no room for him: whoever would be in it is on its back (woken by a low flower; it has turned over on to him; set back on the ground under it) */
-  private upOn(host: PieceHost, more = 0) { const t = this.tapir, p = host.player; if (this.world === 'awake' && t && !this.hangs && this.over === 0 && Math.abs(p.x - t.x) < TAPIR.w / 2 + more && p.y > t.y - TAPIR.h + 6 && p.y < t.y + 10) Object.assign(p, { y: t.y - TAPIR.h - 2, vy: Math.max(0, p.vy) }); }
+  private upOn(host: PieceHost, more = 0) { const t = this.tapir, p = host.player; if (this.world === 'awake' && t && !this.hangs && this.over === 0 && Math.abs(p.x - t.x) < TAPIR.w / 2 + more && p.y > t.y - TAPIR.h + 6 && p.y < t.y + 10) Object.assign(p, { y: t.y - TAPIR.h - this.up() - 2, vy: Math.max(0, p.vy) }); }
+  /** he may stand on it so long (every time it has thrown him it sleeps deeper: who waits gets over too) */
+  private long(host: PieceHost): number { return TAPIR.stands * (host.easy ? DREAM.easy : 1) + 0.6 * Math.min(3, this.shrugs); }
+  /** how far it is curled up, 0 to 1: a ball is a little higher than its back, and who stands on it is lifted with it */
+  curl = 0;
+  private curls(dt: number, host: PieceHost, on: boolean) {
+    const t = this.tapir!, p = host.player, q = this.plat(host, this.row.tapirId!), want = this.over > 0 || (this.back > 0 && this.back > this.long(host) - TAPIR.curls) ? 1 : 0, was = this.up();
+    this.curl = Math.max(0, Math.min(1, this.curl + (want > this.curl ? 1 : -1) * (dt / TAPIR.curls) * (want === this.curl ? 0 : 1)));
+    if (this.world !== 'awake' || this.woke) return;
+    q.y = t.y - TAPIR.h - this.up(); if (on) p.y += was - this.up();
+  }
+  private up(): number { return (2 * TAPIR.ball - TAPIR.h) * this.curl; }
+  /** to which side it sets him down: his own, if there is ground beside it there; or the other; or where its head lay, for there its own bed is */
+  private side(): 1 | -1 {
+    const t = this.tapir!, all = [...this.row.awake, ...this.row.both], ok = (d: number) => [30, 65, 100].every((u) => { const y = under(all, t.x + d * (TAPIR.w / 2 + u), t.y - 20); return y !== null && y < t.y + 260; }) && !all.some((o) => o[3] !== undefined && o[1] < t.y - 10 && o[1] + o[3] > t.y - TAPIR.h - 60 && (d > 0 ? o[0] > t.x && o[0] < t.x + TAPIR.w / 2 + 60 : o[0] + o[2] < t.x && o[0] + o[2] > t.x - TAPIR.w / 2 - 60));
+    return ok(this.end) ? this.end : ok(-this.end) ? ((-this.end) as 1 | -1) : t.face;
+  }
+  private end: 1 | -1 = 1;
   /** AWAKE, from `restless` on: who stands on its back too long is shrugged off, to the side he came from; seen and heard before */
   private turnsOver(dt: number, host: PieceHost, on: boolean) {
-    const t = this.tapir!, p = host.player, q = this.plat(host, this.row.tapirId!), /* (every time it has thrown him it sleeps deeper: who waits gets over too) */ long = TAPIR.stands * (host.easy ? DREAM.easy : 1) + 0.6 * Math.min(3, this.shrugs);
-    if (this.world !== 'awake' || t.x < (this.row.restless ?? Infinity)) { this.back = this.over = 0; return; }
-    if (this.over > 0) { this.over += dt; if (this.over >= TAPIR.turns) { this.over = 0; q.broken = false; const was = t.face; t.face = (-was) as 1 | -1; t.face = this.lying(t.x, t.y) || was; } return; }
+    const t = this.tapir!, p = host.player, q = this.plat(host, this.row.tapirId!), long = this.long(host);
+    if (this.world !== 'awake' || t.x < (this.row.restless ?? Infinity)) { this.back = this.over = this.curl = 0; return; }
+    if (this.over > 0) {
+      // (so that it does not unroll on to him: beside the ball he is moved along, as far as its back will reach, where there is ground)
+      const d = p.x < t.x ? -1 : 1, x = p.x + d * 260 * dt, y = under([...this.row.awake, ...this.row.both], x, p.y - 20);
+      if (p.y > t.y - TAPIR.h + 6 && p.y < t.y + 10 && Math.abs(p.x - t.x) < TAPIR.w / 2 + 6 && y !== null && y < t.y + 30) p.x = x;
+      this.over += dt; if (this.over >= TAPIR.turns) { this.over = 0; q.broken = false; const was = t.face; t.face = (-was) as 1 | -1; t.face = this.lying(t.x, t.y) || was; }
+      return;
+    }
     const was = this.back; this.back = on ? this.back + dt : 0; /* (new with each landing: who keeps moving is never thrown) */
     if (was < long - TAPIR.warns && this.back >= long - TAPIR.warns) sound.playHeadSnore(0, 0.9);
     if (this.back < long) return;
     this.back = 0; this.over = 0.001; this.shrugs++; this.free = 0.9; /* (thrown, he does not fly into the flower over it) */ q.broken = true;
-    Object.assign(p, { vx: (p.x < t.x ? -1 : 1) * 190, vy: -150, grounded: false, jumpsLeft: 0 });
+    this.end = p.x < t.x ? -1 : 1; this.curl = 1;
+    Object.assign(p, { vx: this.side() * 190, vy: -150, grounded: false, jumpsLeft: 0 });
     this.log.push({ t: host.t, what: 'tapir turns over', at: Math.round(t.x) }); sound.playLand(0.5);
   }
   /** since when it has seen him, at the very end (s); -1, not yet */
@@ -302,7 +326,7 @@ export class DreamPiece implements StagePiece {
     const n = host.swings ?? 0, on = p.grounded && host.standingOnId === this.row.tapirId;
     if (this.world === 'awake' && ((n !== this.swings && Math.abs(p.x - t.x) < 170 && Math.abs(p.y - t.y) < 150) || (on && !this.trod))) { this.poked = 0; sound.playHeadSnore(0, 0.7); }
     this.swings = n; this.trod = on;
-    this.turnsOver(dt, host, on); this.upOn(host);
+    this.turnsOver(dt, host, on); this.curls(dt, host, on && this.over === 0); this.upOn(host);
     if (this.world !== 'dream') return;
     // (led by a fruit it stops, its nose goes up, and it goes there: sooner than after him)
     const led = Math.hypot(p.x - t.x, p.y - t.y) < TAPIR.led;
@@ -584,20 +608,26 @@ export class DreamPiece implements StagePiece {
     if (w === 'awake' && !this.owed()) { /* (it stands there, whoever lies before it) */ c.fillStyle = '#46464e'; c.fillRect(x - 46, y - 130, 92, 130); c.fillStyle = '#fffbe8'; c.fillRect(x - 32, y - 114, 64, 114); }
     else { c.strokeStyle = LOOK[w].line; c.lineWidth = 2.5; c.strokeRect(x - 46, y - 130, 92, 130); }
   }
+  private minds(c: Ctx, t: { x: number; y: number; face: number }) { c.fillStyle = '#fff6d8'; c.font = '700 44px sans-serif'; c.fillText('!', t.x + t.face * 130, t.y - 128); }
   /** it, in the picture of that world: seen through the ring as he wakes, it lies already where it will lie */
   private beast(c: Ctx, host: PieceHost, w: World) {
     if (!this.tapir) return;
     const at = w === 'awake' && this.world === 'dream' && this.hangs ? this.spot(this.hangs.i) : null, t = at ? { ...this.tapir, x: at[0], y: at[1] } : this.tapir, sleeps = w === 'awake', bob = sleeps ? 0 : Math.sin(host.t * 3) * 7, breath = sleeps ? 1 + 0.03 * Math.sin(host.t * 1.6) : 1;
     c.save();
-    const long = TAPIR.stands * (host.easy ? DREAM.easy : 1), warn = sleeps && w === this.world && this.back > long - TAPIR.warns ? (this.back - long + TAPIR.warns) / TAPIR.warns : 0, roll = sleeps && w === this.world ? this.over / TAPIR.turns : 0, nose = !sleeps && this.scent ? Math.min(1, this.scent.t / 0.25) : 0;
+    const long = this.long(host), warn = sleeps && w === this.world && this.back > long - TAPIR.warns ? (this.back - long + TAPIR.warns) / TAPIR.warns : 0, roll = sleeps && w === this.world ? this.over / TAPIR.turns : 0, nose = !sleeps && this.scent ? Math.min(1, this.scent.t / 0.25) : 0;
     c.translate(t.x, t.y + bob); if (warn) c.rotate(0.05 * warn * Math.sin(this.back * 38));  c.scale(t.face, this.poked < 0.5 ? 1 - 0.07 * Math.sin(this.poked * 25) : 1);
     const body = sleeps ? '#8d8f98' : '#c9cbe0', pale = sleeps ? '#c9c9cf' : '#ffffff';
     // (IT TURNS OVER AS A BALL: its head goes in, it rolls once, and unrolls the other way round. No feet in the air: the lead, 12-25)
-    if (roll) {
-      const r = TAPIR.ball, u = Math.min(1, roll / 0.22, (1 - roll) / 0.22), turn = Math.max(0, Math.min(1, (roll - 0.12) / 0.76)) * Math.PI * 2, wide = TAPIR.w / 2 + (r - TAPIR.w / 2) * u;
-      c.translate(0, -r); c.scale(wide / r, 1); c.rotate(turn); c.fillStyle = body; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill();
-      c.save(); c.clip(); c.fillStyle = pale; c.fillRect(-r * 0.42, -r, r * 0.84, 2 * r); c.fillStyle = body; c.beginPath(); c.ellipse(r * 0.62, r * 0.2, r * 0.42, r * 0.36, 0.4, 0, 7); c.fill(); c.restore();
-      c.strokeStyle = '#3c3e48'; c.lineWidth = 3.5; c.beginPath(); c.arc(r * 0.5, r * 0.02, 7, 0.2, Math.PI - 0.2); c.stroke(); c.beginPath(); c.arc(r * 0.1, r * 0.25, r * 0.62, 0.35, 1.5); c.stroke(); c.restore(); return;
+    const u = sleeps && w === this.world ? this.curl : 0;
+    if (u > 0) {
+      // (all of it draws in, head and rump, till it is round; the ball turns once; and it unrolls)
+      const r = TAPIR.ball, m = (a: number, z: number) => a + (z - a) * u, x0 = m(-TAPIR.rump, -r), x1 = m(TAPIR.w / 2 + 8, r), hh = m(TAPIR.h, 2 * r), turn = Math.max(0, Math.min(1, roll / 0.85)) * Math.PI * 2;
+      c.translate(0, -r); c.rotate(turn); c.translate(0, r); c.fillStyle = body; c.beginPath(); c.roundRect(x0, -hh, x1 - x0, hh, m(38, r)); c.fill();
+      c.save(); c.clip(); c.fillStyle = pale; c.fillRect(m(-30, -r * 0.42), -hh, m(62, r * 0.84), hh); c.restore();
+      c.save(); c.translate(m(TAPIR.nose - 98, -22), m(14, -4)); c.fillStyle = body; c.beginPath(); c.roundRect(-20, -80, m(108, 72), 66, 28); c.fill(); c.beginPath(); c.ellipse(42, -82, 9, 13, 0, 0, 7); c.fill();
+      c.strokeStyle = '#3c3e48'; c.lineWidth = 4; c.beginPath(); c.arc(m(62, 32), -54, 8, 0.2, Math.PI - 0.2); c.stroke(); c.restore();
+      c.strokeStyle = `rgba(60, 62, 72, ${u.toFixed(2)})`; c.lineWidth = 3.5; c.beginPath(); c.arc(4, -r + 14, r * 0.66, 0.35, 1.7); c.stroke();
+      c.restore(); if (warn) this.minds(c, t); return;
     }
     if (!sleeps) { c.fillStyle = body; for (const k of [0, 1, 2, 3]) { const a = Math.sin(host.t * 7 + k * 1.6) * 10; c.fillRect(-60 + k * 34 + a, -34, 16, 34); } }
     const h = TAPIR.h * breath, y0 = sleeps ? 0 : -26;
@@ -616,7 +646,7 @@ export class DreamPiece implements StagePiece {
     else { c.fillStyle = '#ffffff'; c.beginPath(); c.arc(62, y0 - 56, 11, 0, 7); c.fill(); c.fillStyle = '#26262b'; c.beginPath(); c.arc(65, y0 - 56, 5.5, 0, 7); c.fill(); }
     c.restore();
     c.restore();
-    if (warn) { c.fillStyle = '#fff6d8'; c.font = '700 44px sans-serif'; c.fillText('!', t.x + t.face * 130, t.y - 128); }
+    if (warn) this.minds(c, t);
     else if (sleeps && this.poked < 0.9) { c.fillStyle = 'rgba(255, 255, 255, 0.95)'; c.font = '700 40px sans-serif'; c.fillText('Z!', t.x + t.face * 150, t.y - 104 - this.poked * 40); }
     else if (sleeps) for (const k of [0, 1]) { const u = (host.t * 0.4 + k * 0.5) % 1; c.fillStyle = `rgba(230, 230, 240, ${(0.7 * (1 - u)).toFixed(2)})`; c.font = `700 ${Math.round(18 + 14 * u)}px sans-serif`; c.fillText('z', t.x + t.face * 150 + u * 20, t.y - 90 - u * 70); }
   }
