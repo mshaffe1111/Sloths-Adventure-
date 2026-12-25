@@ -33,3 +33,8 @@ He is 52 px on the glass upright, 37 sideways. The high ledges want 1.13 to 1.15
 Commit 52092b8bdc19c4ec4447a0319bb6b7ae565639b9. The smoke pulls and HOLDS before it lets go; the snore (`node tools/audio/mountainSnore.mjs`: loudest at 0.8 s out, 0.8 to 0.9 s in; the breath's height is 0.8 s); the whole day from the last tree; pictures round2-*.jpg, runs three-thumbs-round2.txt.
 
 **A fault in f2f5bf99d, found now:** sideways, waiting without a pull on trees 4 to 6, he sank to the foot of the picture and partly out of it. My first pictures were all taken while he pulled, so they did not show it. Fixed; the player now looks at him every step: not whole in the picture in 0 of all looks, every thumb, both ways up. Nobody has HEARD the snore: it is given in numbers.
+
+# Third round (the lead's five rulings after SCOUT-W7's cold play)
+
+Commit ae20ac5aa4f621a4582636ebf740a3a0e862a853; the page on Matt's link stays 52092b8bd. Five trees. Runs: three-thumbs-round3.txt (`*`: into the leaves). Pictures: round3-*.jpg (the sheet was taken before the mountain's face got its long cliff).
+It is SHORT now: 15 to 20 s for the late and the child's thumb, 12 to 20 s even for the one that never stops: the leaves forgive a lot.
