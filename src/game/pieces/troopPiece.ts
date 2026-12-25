@@ -14,7 +14,7 @@ import { CHAIN, beatOf } from '../chain.ts';
 import { FreshThumb } from '../freshThumb.ts';
 import { TUG, TugRun } from '../tug.ts';
 import { ChainRun, drawLink, holdsAt } from './chainRun.ts';
-import { HOLDS, paintBank, paintHis, paintLog, paintNight, nightStands, paintShade, paintSitter, paintTrunk, paintWood, painted } from '../troopPaint.ts';
+import { HOLDS, paintBank, paintHis, paintLog, paintNight, nightStands, paintShade, paintTroop, paintSitter, paintTrunk, paintWood, painted } from '../troopPaint.ts';
 import { LINGERS, TEACH, TROOP, catchNote, caughtBy, eyesOpen, flown, onward, flyStep, leanIn, openFor, handsAt, hangAt, throwAt, wayAt, whirlAt, type Fly, type MonkeyRow, type TroopRow } from '../troop.ts';
 
 /** what happened, for the toy's page and the tests */
@@ -26,6 +26,7 @@ const hisPaws = (m: { x: number; y: number }, a: number, h: { x: number; y: numb
   const c = Math.cos(a), s = Math.sin(a), at = (e: number) => { const x = h.x + off.x + e * HOLDS * c - m.x, y = h.y + off.y - e * HOLDS * s - m.y; return { x: x * c - y * s, y: x * s + y * c }; }; return [at(-1), at(1)];
 };
 
+export const TROOP_SAYS = { first: 'Flick up: they let go!' } as const;
 export class TroopPiece implements StagePiece {
   readonly kind = 'troop';
   readonly layers: readonly PieceLayer[] = ['world'];
@@ -144,7 +145,18 @@ export class TroopPiece implements StagePiece {
     this.say('catch', i); if (m.back) sound.playKnock(); else sound.playRoadStep(catchNote(this.rung));
   }
 
+  /** in the level Dot says the few words, each as its moment comes: the first catch, a lean she has not seen him try, the pale one's second time */
+  private readonly told = new Set<string>();
+  private spoke: string | null = null;
+  private speaks(host: PieceHost) {
+    const say = this.tells ?? (this.by === 0 && !this.log.some((l) => l.what === 'throw') ? TROOP_SAYS.first : this.by >= 0 ? this.sayNow() : null), again = say !== null && say === this.tells;
+    if (say && say !== this.spoke && (again || !this.told.has(say))) { this.told.add(say); host.say?.(say); }
+    this.spoke = say;
+  }
+  /** the few words that belong to whoever has him now */
+  private sayNow(): string | null { return (this.row.words ?? []).find((w) => this.by === w.at && (!w.robbed || this.robbed) && (this.rocks < 0 || this.knows || this.shown >= TEACH.times))?.text ?? null; }
   step(dt: number, host: PieceHost) {
+    if (this.row.level) this.speaks(host);
     this.t = host.t; this.easy = host.easy;
     const p = host.player, rows = this.row.monkeys, thumb = host.held ?? { steer: 0, jump: false }, flick = thumb.jump && !this.pressed;
     this.pressed = thumb.jump; this.thumb = thumb.steer;
@@ -450,8 +462,8 @@ export class TroopPiece implements StagePiece {
     else for (const m of this.row.monkeys) if (m.chain?.all) { ctx.fillStyle = '#e9e3cc'; ctx.beginPath(); ctx.arc(m.x + 830, m.y - 240, 330, 0, 7); ctx.fill(); }
     // (a toy's few words, where they belong; over the one who has him)
     ctx.font = `700 23px ${FONT_UI}`; ctx.textAlign = 'center'; ctx.fillStyle = '#fffbe8';
-    for (const w of this.row.words ?? []) if (this.by === w.at && (!w.robbed || this.robbed) && (this.rocks < 0 || this.knows || this.shown >= TEACH.times)) { const m = this.row.monkeys[w.at]; ctx.fillText(w.text, m.x, m.y - 34); }
-    if (this.tells) { const m = this.row.monkeys[this.by]; ctx.fillText(this.tells, m.x, m.y - 34); }
+    const say = this.row.level ? null : this.sayNow(); if (say) { const m = this.row.monkeys[this.by]; ctx.fillText(say, m.x, m.y - 34); }
+    if (this.tells && !this.row.level) { const m = this.row.monkeys[this.by]; ctx.fillText(this.tells, m.x, m.y - 34); }
     this.row.monkeys.forEach((m, i) => {
       if (m.x < v.x - 260 || m.x > v.x + v.w + 260 || m.y > v.y + v.h + 60 || m.y < v.y - 320) return;
       if (m.sits) return this.sitter(ctx, m, this.up[i], p, host.t);
@@ -481,4 +493,4 @@ export class TroopPiece implements StagePiece {
     if (this.gone) this.farewell(ctx, this.gone, host);
   }
 }
-export const TROOP_PIECE: PieceKind = { id: 'troop', start: (stage) => (stage.troop ? new TroopPiece(stage.troop, stage.config.levelHeight, ((q) => q && { item: q, world: stage.config.worldIndex, mini: stage.config.miniIndex })(stage.collectibles?.find((c) => c.type === 'exit_totem'))) : null) };
+export const TROOP_PIECE: PieceKind = { id: 'troop', start: (stage) => (stage.troop ? (stage.troop.level && paintTroop(true), new TroopPiece(stage.troop, stage.config.levelHeight, ((q) => q && { item: q, world: stage.config.worldIndex, mini: stage.config.miniIndex })(stage.collectibles?.find((c) => c.type === 'exit_totem')))) : null) };

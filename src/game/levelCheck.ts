@@ -10,6 +10,8 @@
 import { mudDug } from './softMud.ts'; // (ENG-W6MUD)
 import { dugView, dugWalls } from './dugView.ts';
 import { faceView } from './faceView.ts';
+import { swoopView } from './swoopView.ts'; // (ENG-SWIM)
+import { troopView } from './troopView.ts'; // (ENG-W5E)
 import { tideCheck } from './tideCheck.ts';
 import { waysCheck } from './waysCheck.ts'; // (ENG-W6MUD)
 import { asLaid, isDeck, swimView } from './openWater.ts'; // (ENG-SWIM)
@@ -830,6 +832,8 @@ export function validateStage(stage: GeneratedStage, opts: CheckOptions = {}): C
   stage = sleeperView(stage); // (ENG-W6HERD: the rooms of the stones that sleep, played through as they are laid: sleeperView.ts)
   if (stage.rollers?.length) { const whole = sleeperWalls(stage); if (whole.length) opts = { ...opts, whole: [...(opts.whole ?? []), ...whole] }; }
   stage = swimView(neighbourView(driftView(stage))); // (ENG-SWIM: clear water is a floor to him, openWater.ts; ENG-W6HERD: and the backs that carry him, neighbours.ts; ENG-W6BASKET: and the raft that drifts)
+  stage = swoopView(stage); // (ENG-SWIM: a flight, flown: swoopView.ts)
+  stage = troopView(stage); // (ENG-W5E: thrown from hands to hands: troopView.ts)
   stage = chairView(stage as never) as never; // (ENG-W6LIGHTS: the chairs of a wall, out, chairWall.ts)
   stage = mudDug(stage); // (ENG-W6MUD: soft mud is a way through, softMud.ts)
   stage = hallView(stage); // (the golem's halls: his hands wherever they can lie, and the doors that open only to all four, hallView.ts)

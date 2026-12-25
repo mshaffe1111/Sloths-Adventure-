@@ -162,3 +162,8 @@ test("World 7's levels are drawn lean, on both settings, each in its own place",
   assert.equal(WORLD_7.length, 10);
   for (const l of WORLD_7) for (const q of DIRECT_LEVELS[l.id].layouts) assert.ok(q.normal.lean && q.easy.lean, l.id);
 });
+test("and so are World 8's, however many are in their places yet", async () => {
+  const { WORLD_8 } = await import('./direct/world8.ts'), { DIRECT_LEVELS } = await import('./direct/registry.ts');
+  assert.ok(WORLD_8.length > 0);
+  for (const l of WORLD_8) for (const q of DIRECT_LEVELS[l.id].layouts) assert.ok(q.normal.lean && q.easy.lean, l.id);
+});

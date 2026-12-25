@@ -8,7 +8,7 @@ import type { Collectible } from './types.ts';
 import { drawPickup, pickupReady } from './pickupSprites.ts';
 type G = CanvasRenderingContext2D;
 /** which finds have a picture of their own, and what it shows */
-export const PLAIN_FINDS: Readonly<Record<string, { frame: PlainFrame }>> = { w6_pocket: { frame: 'feather' }, w6_keepsake: { frame: 'rattle' }, w7_keepsake: { frame: 'bear' }, w7_pocket: { frame: 'ribbon' } };
+export const PLAIN_FINDS: Readonly<Record<string, { frame: PlainFrame }>> = { w6_pocket: { frame: 'feather' }, w6_keepsake: { frame: 'rattle' }, w7_keepsake: { frame: 'bear' }, w7_pocket: { frame: 'ribbon' }, w8_pocket: { frame: 'map' } };
 export const PLAIN_FRAMES = {
   feather: { w: 96, h: 96, what: 'a big soft grey feather, curled at its tip, down at its foot, a pale light round it' },
   /** (painted: the cut-out of the picture on its own card. It lies on the ground, `down` px under where it is touched, and now and then it gives a small rattle by itself) */
@@ -17,6 +17,8 @@ export const PLAIN_FRAMES = {
   bear: { w: 104, h: 104, what: 'a small worn toy bear, sitting, one eye sewn, a pale light round it', painted: { name: 'teddy', size: 60, lies: 0, down: 0, still: true } },
   /** (bowArt.ts: the same bow he saw in the carving. On the floor, so it does not sway) */
   ribbon: { w: 96, h: 96, what: 'a blue ribbon tied in a bow, two loops, a knot and two short tails, a pale light round it', still: true },
+  /** (painted: ART-W6, reference/art/w8-dot/map.py on t-art-w6. Caught on a splinter by its upper left corner, it stirs in the wind) */
+  map: { w: 84, h: 84, what: 'a small folded map, one tree circled over and over, a pale light round it', painted: { name: 'dot-map', size: 44, lies: 0, down: 0, still: true, pin: [-19, -20] } },
 } as const;
 export type PlainFrame = keyof typeof PLAIN_FRAMES;
 const DENSITY = 2, INK = '#2a3134';
@@ -26,6 +28,7 @@ const light = (g: G, w: number, h: number, strong = 1) => {
   g.fillStyle = l; g.fillRect(0, 0, w, h);
 };
 const PAINT: Record<PlainFrame, (g: G, w: number, h: number) => void> = {
+  map(g, w, h) { light(g, w, h, 1.1); const q = PLAIN_FRAMES.map.painted; g.translate(w / 2, h / 2); drawPickup(g, q.name, q.size, q.lies); },
   /** (the small cut-out's own ink line is ragged: a whole one goes under it, of its own shape) */
   rattle(g, w, h) {
     light(g, w, h, 1.45);
@@ -85,6 +88,7 @@ export function drawPlainFind(ctx: G, item: Collectible, time: number): void {
     ctx.save();
     ctx.translate(0, q.down);
     ctx.rotate(shake);
+    if ('pin' in q) { ctx.translate(q.pin[0], q.pin[1]); ctx.rotate(0.07 * Math.sin(time * 1.7 + item.id) + 0.05 * Math.sin(time * 4.3)); ctx.translate(-q.pin[0], -q.pin[1]); }
     ctx.drawImage(c, -f.w / 2, -f.h / 2, f.w, f.h);
     ctx.restore();
     return;

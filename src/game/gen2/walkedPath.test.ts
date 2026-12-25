@@ -139,9 +139,9 @@ test('F: 1-6 layouts 1-3 (Normal) hold petals off the walked path; the door asks
 });
 
 // (G: placement is main's again: layout 1 Normal of a rolled stage holds the petals main holds. 6-2's 73 are main 73e7bed0's (the walked-span lay had left 5,
-//  INT-10c 83); 6-4's 65 and 8-6's 149 were read on live main db5991b36 and on World 6's base alike, 12-23, for the day 6-2 and 6-4 are laid by hand)
-const MAINS: Readonly<Record<string, number>> = { '6-2': 73, '6-4': 65, '8-6': 149 };
-test('G: placement is main\'s lay: layout 1 Normal of a rolled stage holds main\'s petals (6-2 73, 6-4 65, 8-6 149)', () => {
+//  INT-10c 83); 6-4's 65 and 8-6's 149 were read on live main db5991b36 and on World 6's base alike, 12-23, for the day 6-2 and 6-4 are laid by hand; it came, and 8-6's on 12-25: 8-5's 91 and 8-9's 78 were read on live main f4ea3b3b5)
+const MAINS: Readonly<Record<string, number>> = { '6-2': 73, '6-4': 65, '8-6': 149, '8-5': 91, '8-9': 78 };
+test('G: placement is main\'s lay: layout 1 Normal of a rolled stage holds main\'s petals (8-5 91, 8-9 78)', () => {
   rolledSample(...Object.keys(MAINS));
   for (const id of rolledOf(Object.keys(MAINS))) {
     const st = played(id, 'normal', 1);

@@ -36,11 +36,13 @@ test("a stage's own end is its goal card's words, where nothing is counted; ever
   assert.equal(card(7, 5), 'This stage: find out who is\u00a0awake');
   assert.equal(card(7, 6), 'This stage: dig your own way\u00a0down');
   assert.equal(card(7, 7), 'This stage: somebody small is a\u00a0long way from\u00a0home');
+  assert.equal(card(8, 7), 'This stage: get them to\u00a0bed');
+  assert.equal(card(8, 6), "This stage: don't wake anybody");
   assert.equal(card(6, 3), 'This stage: reach the shrine'); // (hand-made, 12-23: no run of vines any more)
   const vines = Object.entries(STAGE_PLAN).flatMap(([w, row]) => row.flatMap((s, i) => (s.type === 'vine_runner' && !s.end ? [[+w, i + 1]] : [])));
   assert.ok(vines.some(([w, m]) => card(w, m) === 'This stage: swing to the end'), 'the runs of vines that are left keep their words');
   assert.equal(card(6, 8), 'This stage: climb to the top');
-  assert.deepEqual(Object.entries(STAGE_PLAN).flatMap(([w, row]) => row.flatMap((s, i) => (s.end ? [`${w}-${i + 1}`] : []))), ['6-7', '7-1', '7-3', '7-4', '7-5', '7-6', '7-7', '7-9']);
+  assert.deepEqual(Object.entries(STAGE_PLAN).flatMap(([w, row]) => row.flatMap((s, i) => (s.end ? [`${w}-${i + 1}`] : []))), ['6-7', '7-1', '7-3', '7-4', '7-5', '7-6', '7-7', '7-9', '8-3', '8-6', '8-7', '8-8']);
 });
 
 /** he goes from stop to stop (px, his run 250 px/s); how many times he is called stuck */
