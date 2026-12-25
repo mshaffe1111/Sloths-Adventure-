@@ -42,7 +42,7 @@ export const troopWholeLayout = (s: Setting): DirectLayout => catchLayout(s, fal
  */
 export const troopLevelLayout = (s: Setting): DirectLayout => catchLayout(s, true);
 function catchLayout(s: Setting, level: boolean): DirectLayout {
-  const IN = level ? 1900 : 0, QUIET = level ? 760 : 0;
+  const IN = level ? 1900 : 0, QUIET = level ? 340 : 0;
   const F0 = 4900, floors: Floor[] = [], easy = s === 'easy';
   // 1
   const x1 = 620 + IN, p1 = F0 - 330, L1 = p1 - UP * 2 + 100, l1 = x1 + 245;
@@ -69,6 +69,8 @@ function catchLayout(s: Setting, level: boolean): DirectLayout {
       name: 'the monkeys play catch', x0: 0, x1: W, floors,
       flags: [{ x: 330 + IN, floor: F0 }, { x: l1 + 220, floor: L1 }, { x: l2 + 230, floor: L2 }, { x: l3 + 330, floor: L3 }, { x: lm + 640 + QUIET, floor: LM }, { x: l4 + 330, floor: L4 }, ...(level ? [{ x: m5 + 330, floor: M5 }, { x: l5 + 330, floor: L5 }] : [])],
       troop: { monkeys: [
+        // (the level) one by herself on the way in, over solid ground: she has him, and he lets go, before anything depends on it
+        ...(level ? [{ x: 1330, y: F0 - 330, first: true as const }, { x: 1800, y: F0, sits: 170 }] : []),
         { x: x1, y: p1, first: true }, { x: x1 + D, y: p1 - UP }, { x: x1, y: p1 - UP * 2 }, { x: l1 + 95, y: L1, sits: 95 },
         // 2
         { x: x2, y: p2, first: true, to: [2] }, { x: x2 + D, y: p2 - 95, asleep: true }, { x: x2 + D, y: p2 - 265 },
@@ -87,14 +89,14 @@ function catchLayout(s: Setting, level: boolean): DirectLayout {
           { x: x6, y: p6, first: true as const }, { x: xA, y: yA, to: [2] }, { x: xA + 300, y: yA - 120, back: true as const }, { x: xB, y: y6, dozes: { every: eye * 2 - 0.2, open: eye }, to: [2] }, { x: xB + 300, y: y6 - 120, back: true as const },
           { x: xC, y: y7, tug: easy ? 3 : 4, to: [2] }, { x: xC + TUG.apart, y: y7, back: true as const, tugs: true as const }, { x: l5 + 200, y: L5, sits: 200 },
         ] : []),
-      ], ...(level ? { hearts: true as const, trunks: [...[700, 1180, 1720].map((x) => ({ x, y: F0 })), { x: x1 + D / 2, y: F0 }, { x: x2 + D / 2 }, { x: x2 + D + 390 }, { x: x2 + D + 790 }, { x: e2 + 60 }, { x: x3 + D / 2 }, { x: x3 + D * 2 + 130 }, { x: c1 - 215 }, { x: c1 + 260 }, { x: c2 + 215 }, { x: lm + 1010 }, { x: x4 + N / 2 }, { x: x4 + N + TUG.apart + 60 }, { x: x5 + D / 2 }, { x: x5 + D * 2 + 60 }, { x: x6 + D / 2 }, { x: xA + 370 }, { x: xB + 380 }, { x: xC + TUG.apart / 2 + 60 }, { x: l5 + 520 }, { x: W - 420 }], shade: { x0: x4 - 420, x1: x4 + N + D + 260, y0: high - 300, y1: LM + 40, at: eye * 2, every, lasts: 1 } } : {}), help: 'Hold to a side: wider!', words: [{ at: 4, text: 'Hold to a side: wider!' }, { at: 12, text: 'Let go early, and low!', robbed: true }],
+      ], ...(level ? { hearts: true as const, trunks: [...[700, 1180, 1720].map((x) => ({ x, y: F0 })), { x: x1 + D / 2, y: F0 }, { x: x2 + D / 2 }, { x: x2 + D + 390 }, { x: x2 + D + 790 }, { x: e2 + 60 }, { x: x3 + D / 2 }, { x: x3 + D * 2 + 130 }, { x: c1 - 215 }, { x: c1 + 260 }, { x: c2 + 215 }, { x: lm + 890 }, { x: x4 + N / 2 }, { x: x4 + N + TUG.apart + 60 }, { x: x5 + D / 2 }, { x: x5 + D * 2 + 60 }, { x: x6 + D / 2 }, { x: xA + 370 }, { x: xB + 380 }, { x: xC + TUG.apart / 2 + 60 }, { x: l5 + 520 }, { x: W - 420 }], shade: { x0: x4 - 420, x1: x4 + N + D + 260, y0: high - 300, y1: LM + 40, at: eye * 2, every, lasts: 1 } } : {}), help: 'Hold to a side: wider!', words: [{ at: level ? 6 : 4, text: 'Hold to a side: wider!' }, { at: level ? 14 : 12, text: 'Let go early, and low!', robbed: true }],
       // (where he is set down again: before the first of the next climb)
       rests: [{ x0: l1, x1: x2 + 330, y: L1, at: x2 - 170 }, { x0: l2, x1: x3 + 110, y: L2, at: x3 - 170 }, { x0: l3, x1: eC, y: L3, at: xc - 170 }, { x0: lm, x1: x4 + 110, y: LM, at: x4 - 170 }, ...(level ? [{ x0: l4, x1: x5 + 110, y: L4, at: x5 - 170 }, { x0: m5, x1: x6 + 110, y: M5, at: x6 - 170 }] : []), { x0: l5, x1: W, y: L5, at: l5 + 330 }] },
       // 5
-      babies: { x: l5 + 1000, y: L5 - 262, floor: L5, count: easy ? 9 : level ? 14 : 12, home: l5 + 1310, ...(level ? { pale: easy ? 6 : 7 } : {}) },
+      babies: { x: l5 + 1000, y: L5 - 262, floor: L5, count: easy ? (level ? 14 : 9) : level ? 14 : 12, home: l5 + 1310, ...(level ? { pale: easy ? 6 : 7 } : {}) },
       // (the find: the other troop's pale one costs you; and she is the one who lifts you to him)
       ...(level ? { finds: [{ id: 'w8_snail', x: x3 + D * 2 + 215, floor: p3 - UP - 400 }] } : {}),
-      ...(level ? { smallest: { pairs: [...PAIRS.map(([x, up, k]) => ({ x, y: F0 - up, k })), ...PEEPS.map(([d, up, k]) => ({ x: lm + 1010 + d, y: LM - up, k })), ...PEEPS.map(([d, up, k]) => ({ x: l5 + 520 + d, y: L5 - up, k }))], quiet: { x: lm + 820, floor: LM }, lights: { x0: l5 + 1420, x1: W - 60, floor: L5 } } } : {}),
+      ...(level ? { smallest: { pairs: [...PAIRS.map(([x, up, k]) => ({ x, y: F0 - up, k })), ...PEEPS.map(([d, up, k]) => ({ x: lm + 890 + d, y: LM - up, k })), ...PEEPS.map(([d, up, k]) => ({ x: l5 + 520 + d, y: L5 - up, k }))], quiet: { x: lm + 700, floor: LM }, lights: { x0: l5 + 1420, x1: W - 60, floor: L5 } } } : {}),
     }],
   };
 }

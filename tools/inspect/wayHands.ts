@@ -25,6 +25,7 @@ import { ride74 } from '../difficulty/level74Hand.ts';
 import { play76 } from '../difficulty/level76Hand.ts';
 import { playHeavy } from '../difficulty/heavyHand.ts';
 import { playRoad } from '../difficulty/road71Hand.ts';
+import { playCatch } from '../difficulty/catchHand.ts';
 import { playSleep } from '../difficulty/sleepWalkHand.ts';
 
 import { playTree } from '../difficulty/nightTreeHand.ts';
@@ -51,6 +52,7 @@ export const WAY_HANDS: Readonly<Record<string, (setting: Setting, w: Pace2, see
   '7-7': (s, w, n) => { const q = playHeavy(s, who(w), n); return { out: q.done, at: q.log.join('; ') }; },
   '7-9': (s, w, n) => { const q = play79(s, who(w), n); return { out: q.done, at: q.at }; },
   '7-10': (s, w, n) => { const q = fightPlay(w === 'quick' ? 'knows it' : 'ordinary', s, n); return { out: q.home, at: q.at }; },
+  '8-3': playCatch, // (ENG-W5E's hand)
   '8-7': playSleep, // (ENG-W6HERD's hand)
   '8-8': playTree, // (ENG-W6LIGHTS's hand)
 };
