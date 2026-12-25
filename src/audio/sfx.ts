@@ -213,10 +213,22 @@ export type Fx = (core: AudioCore, key: KeyInfo, a?: number) => void;
 
 /** per-effect loudness trim (set by runFx): the layered recipes are written for shape, this evens out loudness */
 let TRIM = 1;
-const out = (core: AudioCore, rev = 0) => {
+const out = (core: AudioCore, rev = 0, db = 0) => {
   const g = core.withReverb(core.sfx, rev);
-  g.gain.value = TRIM;
+  g.gain.value = TRIM * 10 ** (db / 20);
   return g;
+};
+/** the hunters' strikes and the start of a level stay just under the music (dB; sfxRec.ts HIT_TRIM has the rule and the day) */
+export const UNDER = { ocelot: -2.4, jaguar: -5.7, boa: -4, start: -4 } as const;
+
+/** [ENG-W7HEAD] a big stone throat: a rough low voice through a mouth (`mouth`: its formants, [Hz, q, loudness]); `rattle`: it flutters so many times a second (a snore) */
+const throat = (core: AudioCore, dst: AudioNode, o: { t: number; len: number; f0: number; f1: number; mouth: ReadonlyArray<readonly [number, number, number]>; peak: number; attack: number; rattle?: number }) => {
+  const c = core.ctx, os = c.createOscillator(), v = c.createGain(), end = o.t + o.len; os.type = 'sawtooth'; os.frequency.setValueAtTime(o.f0, o.t); os.frequency.linearRampToValueAtTime(o.f1, end);
+  v.gain.setValueAtTime(FLOOR, o.t); v.gain.linearRampToValueAtTime(o.peak, o.t + o.attack);
+  if (o.rattle) for (let x = o.t + o.attack; x < end - 0.12; x += 1 / o.rattle) { v.gain.linearRampToValueAtTime(o.peak * 0.18, x + 0.5 / o.rattle); v.gain.linearRampToValueAtTime(o.peak, x + 0.96 / o.rattle); }
+  v.gain.setTargetAtTime(FLOOR, end - 0.1, 0.05); os.connect(v);
+  for (const [hz, q, loud] of o.mouth) { const f = c.createBiquadFilter(), g = c.createGain(); f.type = 'bandpass'; f.frequency.value = hz; f.Q.value = q; g.gain.value = loud; v.connect(f); f.connect(g); g.connect(dst); }
+  os.start(o.t); os.stop(end + 0.3);
 };
 
 export const SFX: Record<string, Fx> = {
@@ -309,6 +321,13 @@ export const SFX: Record<string, Fx> = {
     noise(core, { t: t + 0.02, type: 'bandpass', f0: f * 2, q: 6, peak: 0.03 + 0.008 * i, dec: 0.16, attack: 0.03, dst: d });
   },
 
+  /** a step on the road he walks asleep (sleepWalk.ts): one soft note (`arg`: its semitones over middle C) */
+  roadStep(core, _k, arg = 0) {
+    const t = core.ctx.currentTime, d = out(core, 0.7), f = 261.6 * 2 ** (arg / 12);
+    tone(core, { t, f0: f, dec: 0.8, attack: 0.012, peak: 0.13, dst: d });
+    tone(core, { t, f0: f * 2, dec: 0.4, attack: 0.012, peak: 0.04, dst: d });
+  },
+
   /** a stone with a face hears him (pieces/facePiece.ts): one low note from inside the stone, at once, with a knock of grit on its front */
   stoneHears(core) {
     const t = core.ctx.currentTime, d = out(core, 0.8);
@@ -316,6 +335,69 @@ export const SFX: Record<string, Fx> = {
     tone(core, { t, f0: 220, f1: 209, dec: 0.45, attack: 0.012, peak: 0.13, dst: d });
     tone(core, { t, f0: 331, dec: 0.22, peak: 0.05, dst: d });
     noise(core, { t, type: 'bandpass', f0: 420, f1: 260, q: 2, peak: 0.12, dec: 0.09, dst: d, pink: true });
+  },
+  /**
+   * [ENG-W6LIGHTS] a very old stone sighs (7-3: the chair that was not the right one, as it goes in under him). A sigh, not a groan: breath first, then a tired low "uhh" on it that sinks and gives up,
+   * and the air goes on a little after the voice. Everything falls: the pitch, the mouth (the formants from "uh" to a closed "oh"), the loudness. 1.6 s, its weight at 400 to 1,100 Hz, where a phone has a voice.
+   */
+  stoneSigh(core) {
+    const c = core.ctx, t = c.currentTime, d = out(core, 0.9), k = jit(0.05), end = t + 1.6;
+    // the breath
+    for (const [f0, f1, q, peak] of [[980, 430, 0.9, 0.5], [2100, 1100, 1.1, 0.14]] as const) {
+      const src = core.noiseSource(t, 1.7, true), f = c.createBiquadFilter(), g = c.createGain();
+      f.type = 'bandpass'; f.Q.value = q;
+      f.frequency.setValueAtTime(f0 * 0.8 * k, t); f.frequency.linearRampToValueAtTime(f0 * k, t + 0.16); f.frequency.exponentialRampToValueAtTime(f1 * k, end);
+      g.gain.setValueAtTime(FLOOR, t); g.gain.linearRampToValueAtTime(peak, t + 0.16); g.gain.setTargetAtTime(peak * 0.42, t + 0.2, 0.22); g.gain.setTargetAtTime(FLOOR, t + 0.95, 0.2);
+      src.connect(f); f.connect(g); g.connect(d);
+    }
+    // the voice on it: a throat, and a mouth that closes
+    const os = c.createOscillator(), v = c.createGain(), a = t + 0.09;
+    os.type = 'sawtooth';
+    os.frequency.setValueAtTime(112 * k, a); os.frequency.linearRampToValueAtTime(124 * k, a + 0.14); os.frequency.exponentialRampToValueAtTime(70 * k, a + 1.15);
+    v.gain.setValueAtTime(FLOOR, a); v.gain.linearRampToValueAtTime(0.3, a + 0.15); v.gain.setTargetAtTime(0.12, a + 0.25, 0.25); v.gain.setTargetAtTime(FLOOR, a + 0.75, 0.13);
+    os.connect(v);
+    for (const [f0, f1, q, peak] of [[560, 400, 5, 1], [1040, 760, 7, 0.55], [2150, 1950, 9, 0.12]] as const) {
+      const f = c.createBiquadFilter(), g = c.createGain();
+      f.type = 'bandpass'; f.Q.value = q; g.gain.value = peak;
+      f.frequency.setValueAtTime(f0, a); f.frequency.exponentialRampToValueAtTime(f1, a + 1.1);
+      v.connect(f); f.connect(g); g.connect(d);
+    }
+    os.start(a); os.stop(end);
+  },
+  /** [ENG-W5T] the giant wakes (pieces/golemPiece.ts): one long low breath out of a mountain, falling, dust in it; his own voice comes under it (stoneVoice.ts). `arg` 1: he sleeps, the same breath
+   *  slower and far softer */
+  giantBreath(core, _k, arg = 0) {
+    const t = core.ctx.currentTime, d = out(core, 0.8), v = arg ? 0.8 : 1.6, long = arg ? 1.6 : 1;
+    noise(core, { t, type: 'bandpass', f0: 620, f1: 230, q: 0.9, peak: 0.42 * v, attack: 0.35 * long, dec: 1.1 * long, dst: d, pink: true });
+    noise(core, { t: t + 0.1, type: 'bandpass', f0: 1500, f1: 700, q: 1.2, peak: 0.07 * v, attack: 0.3 * long, dec: 0.8 * long, dst: d, pink: true });
+  },
+  /** [ENG-W6HERD] one word out of a very great stone (pieces/rollerPiece.ts, the arms): far down, it swells, opens and is shut off */
+  stoneWord(core) {
+    const t = core.ctx.currentTime, d = out(core, 0.85);
+    for (const [r, peak, dec] of [[1, 0.42, 1.1], [2, 0.26, 0.9], [3, 0.16, 0.7], [5.02, 0.05, 0.5]] as const) tone(core, { t, f0: 58 * r, f1: 49 * r, sweep: 0.9, attack: 0.16, dec, peak, dst: d });
+    noise(core, { t: t + 0.05, type: 'bandpass', f0: 240, f1: 460, q: 2.2, peak: 0.12, attack: 0.18, dec: 0.5, dst: d, pink: true });
+    noise(core, { t: t + 0.78, type: 'lowpass', f0: 700, peak: 0.14, dec: 0.06, dst: d, pink: true });
+  },
+  /** [ENG-W6HERD] a small stone lies down for good (pieces/rollerPiece.ts): one long breath out through its nose, falling, `arg` tenths of a second */
+  stoneSighs(core, _k, arg = 19) {
+    const t = core.ctx.currentTime, d = out(core, 0.8), secs = arg / 10;
+    noise(core, { t, type: 'bandpass', f0: 1150, f1: 360, q: 1.1, peak: 0.13, attack: secs * 0.16, dec: secs * 0.84, dst: d, pink: true });
+    tone(core, { t, f0: 262, f1: 147, sweep: secs, attack: secs * 0.14, dec: secs * 0.8, peak: 0.085, dst: d });
+    tone(core, { t: t + secs * 0.94, f0: 98, dec: 0.4, attack: 0.02, peak: 0.2, dst: d });
+  },
+  /** [ENG-W7HEAD] a great stone head up there calls (pieces/headPiece.ts): "hoo, hoo", the second lower. `arg` its loudness 1 (far) to 9; from 10 on the second head's: higher */
+  headCall(core, _k, arg = 9) {
+    const t = core.ctx.currentTime, two = arg >= 10, v = ((arg % 10) || 1) / 9, d = out(core, 1 - 0.4 * v), f = two ? 1.5 : 1; d.gain.value *= 0.55 * v ** 1.4;
+    for (const [at, k, len] of [[0, 1, 0.24], [0.34, 0.84, 0.5]] as const) throat(core, d, { t: t + at, len, f0: 196 * f * k, f1: 185 * f * k, mouth: [[430 * f, 4, 1], [860 * f, 6, 0.8], [1500 * f, 8, 0.25]], peak: 0.62, attack: 0.05 });
+  },
+  /** [ENG-W7HEAD] a great stone head asleep (pieces/headPiece.ts): a rattle in, a long breath out. `arg` as the call's; the second head's is higher, and a small whistle as the air goes. Its weight is
+   *  over 500 Hz, where a phone has a voice (tools/audio/headSounds.mjs) */
+  headSnore(core, _k, arg = 9) {
+    const t = core.ctx.currentTime, two = arg >= 10, v = ((arg % 10) || 1) / 9, d = out(core, 0.9 - 0.5 * v), f = two ? 1.45 : 1; d.gain.value *= 0.36 * v ** 1.4;
+    throat(core, d, { t, len: 0.85, f0: 84 * f, f1: 108 * f, mouth: [[560 * f, 5, 1], [1080 * f, 6, 0.7], [2100, 6, 0.2]], peak: 0.85, attack: 0.3, rattle: two ? 27 : 21 });
+    noise(core, { t, type: 'bandpass', f0: 700 * f, f1: 980 * f, q: 1.6, peak: 0.14, attack: 0.3, dec: 0.5, dst: d, pink: true });
+    noise(core, { t: t + 1.1, type: 'bandpass', f0: 1250 * f, f1: 560 * f, q: 1.1, peak: 0.24, attack: 0.18, dec: 0.75, dst: d, pink: true });
+    if (two) tone(core, { t: t + 1.2, f0: 1480, f1: 1050, sweep: 0.6, attack: 0.12, dec: 0.5, peak: 0.05, dst: d });
   },
   /** [ENG-W6MUD] a jackfruit whistling through the air (pieces/jackfruitPiece.ts). `arg` 0: off it goes, up and away, fainter; else it comes down for
    *  this many tenths of a second, lower and louder all the way to the ground */
@@ -383,7 +465,7 @@ export const SFX: Record<string, Fx> = {
   // ----------------------------------------------------------------- predators (a: 0 telegraph, 1 launch, 2 impact)
   ocelotCall(core, _k, a = 0) {
     const t = core.ctx.currentTime;
-    const d = out(core, 0.15);
+    const d = out(core, 0.15, a === 2 ? UNDER.ocelot : 0);
     const pj = jit(0.1);
     if (a === 0) {
       noise(core, { t, type: 'bandpass', f0: 2900 * pj, f1: 1800, q: 1.1, peak: 0.2, dec: byVar([0.3, 0.4, 0.24, 0.34]), attack: 0.04, dst: d });
@@ -400,7 +482,7 @@ export const SFX: Record<string, Fx> = {
 
   jaguarCall(core, _k, a = 0) {
     const t = core.ctx.currentTime;
-    const d = out(core, 0.3);
+    const d = out(core, 0.3, a === 2 ? UNDER.jaguar : 0);
     if (a === 0) {
       // a low rolling growl
       const pj = jit(0.1);
@@ -442,7 +524,7 @@ export const SFX: Record<string, Fx> = {
 
   boaCall(core, _k, a = 0) {
     const t = core.ctx.currentTime;
-    const d = out(core, 0.2);
+    const d = out(core, 0.2, a === 2 ? UNDER.boa : 0);
     if (a === 0) {
       // a long hiss with a rattle at the end
       const hd = byVar([0.5, 0.65, 0.4, 0.55]);
@@ -498,7 +580,7 @@ export const SFX: Record<string, Fx> = {
   /** the first beat of a level */
   levelStart(core, key) {
     const t = core.ctx.currentTime;
-    const d = out(core, 0.35);
+    const d = out(core, 0.35, UNDER.start);
     congaHi(core, d, t, 0.7);
     [0, 2, 4].forEach((n, i) => note(core, marimba, t + 0.05 + i * 0.1, ladder(key, n), 0.8, d));
   },

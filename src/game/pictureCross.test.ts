@@ -131,16 +131,24 @@ const wet = (lanes: CrossSpec['lanes'], more: Partial<CrossSpec> = {}): CrossSpe
 const put = (g: CrossGame, x: number, y: number) => { Object.assign(g.him, { x, y, fromX: x, fromY: y, hop: 1, state: 'in', t: 0 }); g.stood = 0; };
 const SLAB = { y: 3, ring: '...sss......', way: 1 as const, beat: 1, who: 'slab' as const };
 
-test('the crossing over the water is the scout\'s, square by square', () => {
+// (the turtles in threes at 2.4 and the middle slabs in fours: the lead, 12-23, 4:14 PM; found and tried by DIRECT-54, qa-reports/DIRECT-73/ONE-ROAD.md. The rest is the scout's)
+test('the crossing over the water is the scout\'s, square by square, and its rafts the lead\'s', () => {
   const g = new CrossGame(CROSS_WATER, 1);
-  assert.deepEqual([1, 2, 3, 5, 7].map((y) => [...Array(9)].map((_, x) => (g.foot(g.lane(y)!, x) ? 'x' : '.')).join('')), ['xx..xx..x', 'xxx...xxx', 'xxxx..xxx', '.x.x..x.x', 'x.x..x.x.']);
-  assert.deepEqual(g.lanes.map((l) => [l.y, l.way, l.beat, l.water]), [[1, -1, 1.8, true], [2, 1, 1.4, true], [3, -1, 1.5, true], [5, -1, 1.2, false], [7, 1, 1.3, false]]);
+  assert.deepEqual([1, 2, 3, 5, 7].map((y) => [...Array(9)].map((_, x) => (g.foot(g.lane(y)!, x) ? 'x' : '.')).join('')), ['xxx.xxx.x', 'xxxx..xxx', 'xxxx..xxx', '.x.x..x.x', 'x.x..x.x.']);
+  assert.deepEqual(g.lanes.map((l) => [l.y, l.way, l.beat, l.water]), [[1, -1, 2.4, true], [2, 1, 1.4, true], [3, -1, 1.5, true], [5, -1, 1.2, false], [7, 1, 1.3, false]]);
   for (let i = 0; i < 4; i++) g.squares.push({ x: i * 2, y: 0 });
-  assert.ok(Math.abs(g.beat(g.lanes[0]) - 1.8 * 0.95 ** 5) < 1e-9, 'for the tenth chair everybody a little quicker again');
+  assert.ok(Math.abs(g.beat(g.lanes[0]) - 2.4 * 0.95 ** 5) < 1e-9, 'for the tenth chair everybody a little quicker again');
+  // (the three he stands among go under together, and nobody else does)
+  const w = new CrossGame(wet([{ ...CROSS_WATER.lanes[0], beat: 1e9 }]), 1);
+  const row = w.lanes[0], there = [...Array(9)].map((_, x) => w.foot(row, x));
+  put(w, 5, 1);
+  assert.ok(run(w, null, CROSS.sink + 0.2).includes('sink'));
+  assert.equal(there.map((q, x) => (!q ? '.' : w.sunk(row, x) ? 'v' : 'x')).join(''), 'xxx.vvv.x');
 });
 
 test('a slab carries him a square a step; what he hops to goes on under him in the air; beside it he is in the water, and back on the last bank he stood on', () => {
-  const g = new CrossGame(wet([SLAB]), 1), l = g.lanes[0];
+  // (the bank before it whole, as in the first carving: the landing has its own test)
+  const g = new CrossGame({ ...wet([SLAB]), landing: undefined }, 1), l = g.lanes[0];
   put(g, 4, 4); run(g, null, 0.2);
   l.t = 0;
   flick(g, 'up');
@@ -149,13 +157,13 @@ test('a slab carries him a square a step; what he hops to goes on under him in t
   run(g, null, 2.1);
   assert.deepEqual([g.him.x - 4, l.steps - at, g.hurt], [2, 2, 0]);
   // (hopping as it steps: from the bank on to a slab about to go)
-  const h = new CrossGame(wet([SLAB]), 1), k = h.lanes[0];
+  const h = new CrossGame({ ...wet([SLAB]), landing: undefined }, 1), k = h.lanes[0];
   put(h, 4, 4); run(h, null, 0.2);
   k.t = h.beat(k) - 0.07;
   flick(h, 'up');
   assert.deepEqual([h.him.x, h.him.y, h.him.state, k.steps], [5, 3, 'in', 1]);
   // (open water does not stop him: he goes in, and is back where he last stood)
-  const w = new CrossGame(wet([SLAB]), 1);
+  const w = new CrossGame({ ...wet([SLAB]), landing: undefined }, 1);
   put(w, 1, 4); run(w, null, 0.2);
   w.lanes[0].t = 0;
   const ev = [...flick(w, 'up'), ...run(w, null, CROSS.rub + CROSS.drawn + 0.1)];
@@ -192,7 +200,7 @@ test('the polite one: he stands still on a bank and the giants before him stop, 
   assert.equal(l.steps, at, 'they stand');
   assert.ok(g.lane(5)!.steps > five, 'only the row before him');
   assert.ok(!run(g, null, 8).includes('polite') && l.steps > at, 'once');
-  put(g, 4, 4);
+  put(g, 2, 4); // (on the landing)
   assert.ok(!run(g, null, 3).includes('polite'));
   // (the next animal: they may be asked again)
   Object.assign(g.him, { state: 'sit', t: 0 });
@@ -247,4 +255,66 @@ test('on the engine: out by the third chip or by the foot of it, and in again, t
   until(() => W.run === null, () => ({ up: true }), 6);
   assert.ok(W.walls[0].done);
   assert.deepEqual(W.walls[0].game.squares.map((q) => q.x), [6, 0, 8, 2, 4]);
+});
+
+test('a way he cannot go gets a small no: he leans that way and is back, once for each time it is said; held on it is not told again, and he has not moved (READ-1, 7-3)', () => {
+  const lane = { y: 7, ring: '....f.......', way: 1 as const, beat: 60, who: 'panther' as const };
+  for (const [w, at] of [['up', [4, 8]], ['left', [0, 8]], ['right', [8, 8]]] as const) {
+    const g = new CrossGame(quiet([lane]), 1); Object.assign(g.him, { x: at[0], y: at[1], fromX: at[0], fromY: at[1] });
+    const out: CrossEvent[] = [], lean: number[] = [];
+    for (let i = 0; i < 30; i++) { out.push(...g.step(DT, w)); lean.push(Math.hypot(g.lean.x, g.lean.y)); }
+    assert.equal(out.filter((e) => e === 'bump').length, 1, `${w}: held on, one no`);
+    assert.ok(Math.max(...lean) > CROSS.no.far * 0.8 && Math.max(...lean) <= CROSS.no.far + 1e-9 && lean.at(-1) === 0, `${w}: out and back`);
+    assert.deepEqual([g.him.x, g.him.y, g.hops, g.hurt], [at[0], at[1], 0, 0]);
+    g.step(DT, null); assert.ok([...g.step(DT, w), ...g.step(DT, null)].includes('bump'), 'said again, told again');
+  }
+  // (down from the first row is the way out, no "no")
+  const g = new CrossGame(quiet(), 1); assert.ok(!flick(g, 'down').includes('bump')); assert.deepEqual(g.lean, { x: 0, y: 0 });
+});
+
+test('put out of the picture he need not step away: one breath of standing still and it opens again; gone out by himself it stays shut till he has stepped away', () => {
+  const T = DIG_ROW, sim = chairToy(DIG_TOY, (s) => digToyLayout(s, 'cross'), 'normal'), W = (sim.e.pieces as unknown as PicturePiece[]).find((q) => q.kind === 'picture')!;
+  const until = (ok: () => boolean, pad: Record<string, boolean> = {}, most = 6) => { let f = 0; for (; f < most * 30 && !ok(); f++) sim.frame(pad); assert.ok(ok(), 'in time'); return f / 30; };
+  sim.stand(T.wall, T.floor); until(() => W.run?.phase === 'play');
+  const g = (W.run!.game as unknown as { game: CrossGame }).game;
+  (g as unknown as { out: CrossEvent[] }).out.length = 0; g.chips = CROSS.chips; Object.assign(g.him, { state: 'rub', t: 0 });
+  until(() => W.run === null);
+  const s = until(() => !!W.run, {}, 4); assert.ok(s > 1.8 && s < 2.2, `open again after ${s.toFixed(2)} s`);
+  // (out by the foot of it: a push begun there, once he is drawn again)
+  until(() => W.run?.phase === 'play'); sim.wait(1.2); until(() => W.run === null, { down: true });
+  sim.wait(5); assert.equal(W.run, null, 'he went out himself');
+});
+
+test('the landing (7-3\'s second carving): the bank stops at its fourth square; on it he is as on any bank, beside it he is in the water and back on the last ground he stood on; Easy has that one alone', () => {
+  const ONE = { y: 4, x0: 0, x1: 3 };
+  assert.deepEqual(CROSS_WATER.landing, [{ y: 6, x0: 5, x1: 8 }, ONE]); assert.deepEqual(easier(CROSS_WATER).landing, ONE);
+  const g = new CrossGame(wet([], { landing: ONE }), 1);
+  for (let x = 0; x < 9; x++) assert.deepEqual([g.pool(x, 4), g.wet(x, 4), g.pool(x, 6)], [x > 3, x > 3, false], `square ${x}`);
+  put(g, 3, 4); run(g, null, 0.3); assert.deepEqual([g.hurt, g.back.x, g.back.y], [0, 3, 4]);
+  const ev = [...flick(g, 'right'), ...run(g, null, CROSS.rub + CROSS.drawn + 0.1)];
+  assert.ok(ev.includes('hop') && ev.includes('splash') && ev.includes('chip'));
+  assert.deepEqual([g.him.x, g.him.y, g.him.state, g.hurt], [3, 4, 'in', 1]);
+  // (from below, too: up from the bank at 6 beyond its end, and he is back down there)
+  const u = new CrossGame(wet([], { landing: ONE }), 1); put(u, 6, 6); run(u, null, 0.2); flick(u, 'up'); const e2 = [...flick(u, 'up'), ...run(u, null, CROSS.rub + CROSS.drawn + 0.1)];
+  assert.ok(e2.includes('splash')); assert.deepEqual([u.him.x, u.him.y], [6, 5]);
+});
+
+test('two landings (Normal, 12-24): no column has ground in both, so from the lower to the upper he walks beside the feet; off the lower one he is in the water, and back where he stood', () => {
+  const g = new CrossGame(wet([]), 1), ground = (y: number) => [...Array(9).keys()].filter((x) => !g.pool(x, y));
+  assert.deepEqual([ground(6), ground(4)], [[5, 6, 7, 8], [0, 1, 2, 3]]);
+  put(g, 5, 6); run(g, null, 0.3); assert.deepEqual([g.hurt, g.back.x, g.back.y], [0, 5, 6]);
+  // (round by the row between them)
+  flick(g, 'up'); flick(g, 'left'); flick(g, 'left'); flick(g, 'up'); run(g, null, 0.2); assert.deepEqual([g.him.x, g.him.y, g.hurt], [3, 4, 0]);
+  const w = new CrossGame(wet([]), 1); put(w, 4, 8); run(w, null, 0.2); flick(w, 'up'); const ev = [...flick(w, 'up'), ...run(w, null, CROSS.rub + CROSS.drawn + 0.1)];
+  assert.ok(ev.includes('splash')); assert.deepEqual([w.him.x, w.him.y, w.hurt], [4, 7, 1]); // (no giants here, so the row under it is ground)
+});
+
+// (the lead's price for it: a quick hand longer, a child put out no more often than with one landing)
+test('the second landing costs a quick hand time and a child no more slips', () => {
+  const one = { ...CROSS_WATER, landing: { y: 4, x0: 0, x1: 3 } }, of = (s: CrossSpec, who: 'sure' | 'child') => { const q = Array.from({ length: 60 }, (_, k) => cross(s, who, k + 1, NEAREST, 600)); assert.ok(q.every((p) => p.done)); return { t: q.map((p) => p.seconds).sort((a, b) => a - b)[30], chips: q.reduce((n, p) => n + p.chips, 0) / 60 }; };
+  assert.ok(of(CROSS_WATER, 'sure').t > of(one, 'sure').t + 8); assert.ok(of(CROSS_WATER, 'child').chips < of(one, 'child').chips + 0.3);
+});
+
+test('with the landing: a hand that reads which way the rows carry it fills all five every time, a child\'s too', () => {
+  for (const who of ['ordinary', 'child'] as const) { const t = Array.from({ length: 30 }, (_, k) => cross(CROSS_WATER, who, k + 1, NEAREST, 600)); assert.ok(t.every((p) => p.done)); assert.ok(t.reduce((n, p) => n + p.chips, 0) / 30 < (who === 'child' ? 4.5 : 2.5), `${who}: ${t.reduce((n, p) => n + p.chips, 0) / 30} chips`); }
 });

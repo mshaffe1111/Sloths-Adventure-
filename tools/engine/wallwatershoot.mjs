@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const [out, port = '5461'] = process.argv.slice(2), url = `http://127.0.0.1:${port}/`, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), toy = '7-87';
+const [out, port = '5461'] = process.argv.slice(2), url = `http://127.0.0.1:${port}/`, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), toy = '7-74';
 if (!out) throw new Error('wallwatershoot.mjs <out dir> [port]');
 fs.mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] }), errors = [];

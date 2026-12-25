@@ -1,6 +1,6 @@
 /**
  * WHAT ONE PIECE COSTS TO DRAW, beside another (ENG-W6LEAF): screens of pictures and pictures a frame that one kind of piece draws, on the real page, both shapes, 2x:
- *   node tools/engine/piececost.mjs <port> <stage:kind:x,y[;x,y]> [...]      e.g. 5461 7-87:wallWater:490,1300 4-5:falls:4800,900
+ *   node tools/engine/piececost.mjs <port> <stage:kind:x,y[;x,y]> [...]      e.g. 5461 7-74:wallWater:490,1300 4-5:falls:4800,900
  * Counted, not timed: the area each picture covers inside the canvas, summed, over the canvas. A server on the port is used.
  */
 import { createRequire } from 'node:module';

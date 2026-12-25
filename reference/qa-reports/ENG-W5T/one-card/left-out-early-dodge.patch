@@ -1,0 +1,353 @@
+diff --git a/src/components/dot/DotGuide.tsx b/src/components/dot/DotGuide.tsx
+index 5e88440f43..b4d81edfe2 100644
+--- a/src/components/dot/DotGuide.tsx
++++ b/src/components/dot/DotGuide.tsx
+@@ -1,5 +1,5 @@
+ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+-import { easeRoomTop, glideCard, hopPast, newCardGlide, publishRoom, roomPush } from '../../game/dotRoomEase.ts';
++import { easeRoomTop, farOff, glideCard, hopPast, newCardGlide, publishRoom, roomPush } from '../../game/dotRoomEase.ts';
+ import { goalDoneSaid } from '../../game/goals.ts';
+ import { sound } from '../../game/audio.ts';
+ import type { LevelConfig } from '../../game/types.ts';
+@@ -45,6 +45,11 @@ import {
+   boxOn,
+   cardKeeps,
+   cardOnHim,
++  cardSoonOnHim,
++  cardHidesHim,
++  CARD_SOON,
++  cardCrosses,
++  besideHim,
+   dotOnHim,
+   easeAside,
+   flyLift,
+@@ -399,6 +404,8 @@ export class GuideRun {
+   };
+   /** when she last landed (ms of play): she says her line from then */
+   landedAt = 0;
++  /** where Pokey's box was last frame, where her card's perch was, and the card that was up then: how fast the two go past one another (ENG-W6BASKET) */
++  lastPr = { x: 0, y: 0, dx: 0, dy: 0, n: -1 };
+   lastBx = 16;
+   /** the card the touch layer's trail holds (dotCardHit.ts): a trail tap is for this one, not one that has just replaced it */
+   trailN = -1;
+@@ -1631,14 +1638,16 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
+         const solid = keeps.length;
+         nextFootholds(v, keeps);
+         let bx = 0, by = 0, hopped = false;
++        const clampX = (x: number) => Math.max(safe.x0, Math.min(safe.x1 - run.bw, x));
++        // (under her eased room's top, not the room's own: a card already up glides out from under the count's box and back, never
++        // jumps: dotRoomEase.ts, ENG-36H)
++        const clampY = (y: number) => Math.max(Number.isFinite(run.roomTop) ? run.roomTop : safe.y0, Math.min(safe.y1 - run.bh, y));
+         const showCard = (ms: number) => {
+           const x = perchCard ? p.bubDx : p.bub!.x, y = perchCard ? p.bubDy : p.bub!.y;
+           if (hopPast(run.glide, gKey, x, y, gox, goy, run.bw, run.bh, BUBBLE_TAG_H, keeps, cardDown.current)) hopped = true;
+           const gl = glideCard(run.glide, gKey, x, y, ms, cardDown.current);
+-          bx = Math.max(safe.x0, Math.min(safe.x1 - run.bw, gox + gl.x));
+-          // (under her eased room's top, not the room's own: a card already up glides out from under the count's box and back, never
+-          // jumps: dotRoomEase.ts, ENG-36H)
+-          by = Math.max(Number.isFinite(run.roomTop) ? run.roomTop : safe.y0, Math.min(safe.y1 - run.bh, goy + gl.y));
++          bx = clampX(gox + gl.x);
++          by = clampY(goy + gl.y);
+         };
+         showCard(dt);
+         // never on Pokey (the lead, 2026-10-29: a story box sat on him at 6-8's crown): if he has come under it, or the camera has
+@@ -1651,12 +1660,48 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
+         const onKeep = boxOn(keeps, bx, by, run.bw, run.bh, solid);
+         // (nor on his next foothold: it gives way before it; put elsewhere for it only when it has been read a while where it is)
+         const onFoot = boxOn(keeps, bx, by, run.bw, run.bh) && !boxOn(keeps, bx, by, run.bw, run.bh, solid);
++        // (and before he is under it, ENG-W6BASKET: its place is asked, not where it is on its way there; the two go past one another as the stage carries her perch,
++        //  and as he runs, leaps and falls. `him`: his box, and where it will be by then)
++        const hb = pokeyRect(v, 4), was = run.lastPr, live = was.n === cur.n && dt > 0, rate = live ? 1000 / dt : 0;
++        const hx = (hb.x0 - was.x) * rate, hy = (hb.y0 - was.y) * rate;
++        const rx = (gox - was.dx) * rate - hx, ry = (goy - was.dy) * rate - hy, px = clampX(gox + (perchCard ? p.bubDx : p.bub.x)), py = clampY(goy + (perchCard ? p.bubDy : p.bub.y));
++        const soon = live && cardSoonOnHim(v, px, py, run.bw, run.bh, rx, ry) && cardOnHim(v, px + rx * CARD_SOON, py + ry * CARD_SOON, run.bw, run.bh)
++          && !nudgeClear(px + rx * CARD_SOON, py + ry * CARD_SOON, run.bw, run.bh, keeps, safe);
++        const mx = Math.max(-60, Math.min(60, hx * CARD_SOON)), my = Math.max(-90, Math.min(90, hy * CARD_SOON));
++        const him = { x0: hb.x0 + Math.min(0, mx), y0: hb.y0 + Math.min(0, my), x1: hb.x1 + Math.max(0, mx), y1: hb.y1 + Math.max(0, my) };
++        was.x = hb.x0;
++        was.y = hb.y0;
++        was.dx = gox;
++        was.dy = goy;
++        was.n = cur.n;
+         // (job 10: a card whose want has left the view never moves: it is over, so it ends instead (the moves seen sideways were it being
+         //  placed again off him as the view came back to him after the bat's frame))
+         const subjectGone = !!cur.line.about?.length && cur.line.about.every((id) => !(latest.current.engine()?.wantInView(id) ?? true));
+         // (twice a second at most only while there is nowhere clear to put it: with a clear place it goes at once, ENG-W5T)
+         if (subjectGone && (onWant || onHimNow)) run.queue.clear((l) => l.key === cur.line.key, run.clock, true);
+-        else if ((onKeep || onFoot) && !cardDown.current && (!run.awayStuck || now - run.awayAt > 500)) {
++        else if (soon && !onKeep && !cardDown.current && now - run.awayAt > HOP_REST_MS) {
++          // (he comes, and a little aside will not clear him, as nudgeClear does it below when he is there: it goes now, calmly, to a place on its own side of
++          //  him, gliding, and never across him. Where there is none it waits, and is put past him when he is there. No oftener than a card is read, HOP_REST_MS:
++          //  going early each time, 5-1's cards moved so much that 8 of 13 never stood still long enough to be read, 5 before)
++          run.awayAt = now;
++          let nb: { x: number; y: number; cost?: number } | null = null;
++          hardNow(p);
++          for (const k of keeps) run.law.push({ x0: k.x0 - KEEP_ROOM, y0: k.y0 - KEEP_ROOM, x1: k.x1 + KEEP_ROOM, y1: k.y1 + KEEP_ROOM });
++          run.hard.push(him);
++          for (const part of besideHim(him, safeNow())) {
++            const r = part.rect;
++            if (r.x1 - r.x0 < run.bw || r.y1 - r.y0 < run.bh + BUBBLE_TAG_H) continue;
++            const q = placeBubble(bx + run.bw / 2, by + run.bh / 2, run.bw, run.bh, part, [], ['above', 'below', 'left', 'right'], 0, run.hard, 0, him, run.law, run.soft, run.pick, run.must);
++            if ((q.cost ?? 0) >= 1e6 || boxOn(keeps, q.x, q.y, run.bw, run.bh, solid) || cardCrosses(v, bx, by, q.x, q.y, run.bw, run.bh)) continue;
++            if (!nb || Math.hypot(q.x - bx, q.y - by) < Math.hypot(nb.x - bx, nb.y - by)) nb = q;
++          }
++          if (nb) {
++            if (p.mode === 'perch') {
++              p.bubDx = nb.x - run.dsx;
++              p.bubDy = nb.y - run.dsy;
++            } else p.bub = { ...p.bub, ...nb };
++          }
++        } else if ((onKeep || onFoot) && !cardDown.current && (!run.awayStuck || now - run.awayAt > 500)) {
+           // (it gives way before him a little where that is enough, and is read on; else it is placed again)
+           let nb: { x: number; y: number; cost?: number } | null = nudgeClear(bx, by, run.bw, run.bh, keeps, safe);
+           if (nb && koCover(nb.x, nb.y) > koCover(bx, by) + 400) nb = null;
+@@ -1684,7 +1729,11 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
+         // (put past something again at once, as he runs by one thing after another: it stays out of sight a moment and comes in where it stays)
+         if (hopped && !bubOut) bub.animate?.([{ opacity: 0, scale: '.94' }, { opacity: 1, scale: '1' }], { duration: HOP_MS, delay: run.clock - run.hopAt < 900 ? 400 : 0, fill: 'backwards', easing: 'ease-out' });
+         if (hopped) run.hopAt = run.clock;
++        // (put somewhere else before it was read, it is read again there: GuideQueue.moved. Where it is going, not where it is on its way)
++        if (run.trailN === cur.n && farOff(run.lastBx, run.lastBy, clampX(gox + (perchCard ? p.bubDx : p.bub.x)), clampY(goy + (perchCard ? p.bubDy : p.bub.y)))) run.queue.moved(run.clock);
+         bub.style.transform = `translate3d(${bx.toFixed(1)}px, ${by.toFixed(1)}px, 0)`;
++        // (nowhere on the screen was clear of him: faint till it is off him, never a card between him and where he comes down; ENG-W6BASKET)
++        bub.classList.toggle('faint', cardHidesHim(v, bx, by, run.bw, run.bh));
+         run.lastBx = bx;
+         run.lastBy = by;
+         run.trailN = cur.n;
+@@ -1769,6 +1818,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
+         bubIn = toggle(bub, 'in', false, bubIn);
+         bubOut = toggle(bub, 'out', false, bubOut);
+         bubSlow = toggle(bub, 'slow', false, bubSlow);
++        bub?.classList.remove('faint');
+         // (its last boxes age out of the trail on their own, TRAIL_MS after it was last on screen)
+       }
+ 
+diff --git a/src/components/dot/dotGuide.css b/src/components/dot/dotGuide.css
+index c97c8b5544..86aa72b018 100644
+--- a/src/components/dot/dotGuide.css
++++ b/src/components/dot/dotGuide.css
+@@ -31,6 +31,7 @@
+ /* a story panel holding play (StagePanel.tsx): her card is hidden at once, with no fade, so nothing of it lies over the story's words;
+    the line comes back after the panel closes (DotGuide.tsx `story`, ENG-CAM39 job 15) */
+ .dg-root[data-story='1'] .dg-bub { visibility: hidden !important; animation: none !important; }
++.dg-bub.faint { opacity: .16 !important; }
+ .dg-bub.out { visibility: visible; animation: dg-out .3s ease-in both; }
+ @keyframes dg-in { from { opacity: 0; scale: .86; } to { opacity: 1; scale: 1; } }
+ @keyframes dg-out { from { opacity: 1; } to { opacity: 0; } }
+diff --git a/src/game/dotGuide.ts b/src/game/dotGuide.ts
+index d2b6c6e803..b3ff6363a6 100644
+--- a/src/game/dotGuide.ts
++++ b/src/game/dotGuide.ts
+@@ -269,6 +269,9 @@ export function readMs(text: string): number {
+   return Math.max(4000, 1500 + 500 * wordCount(text));
+ }
+ 
++/** the least a card must stand in one place to be read there once: a look to find it, and a quarter of a second a word (readMs is a slow reader's, twice that) */
++export const stillMs = (text: string): number => 600 + 250 * wordCount(text);
++
+ /** how long an info line stays: its reading time, or longer if the sender asked */
+ export function showFor(l: GuideLine): number {
+   return Math.max(readMs(l.text), l.ms ?? 0);
+@@ -328,6 +331,12 @@ export interface Showing {
+   /** (ENG-W5T; storyOver) a story card he has read and moved on from: OFF THE SCREEN (DotGuide.tsx takes it down), while the queue goes on as if it were up,
+    *  so every line after it comes when it always did. (Ended outright, the next lines moved up into it: 1-4's flag tip was lost, 3-9's cut at 2.8 s) */
+   away?: true;
++  /** (ENG-W5T; moved) put somewhere else on the screen before it could be read: when his reading of it counts as begun, so that enough of it is left. Its life
++   *  (holdFor, caps) still runs from startedAt */
++  readAt?: number;
++  /** when it was last put somewhere else; and has it stood still once long enough to be read (stillMs) */
++  movedAt?: number;
++  stood?: boolean;
+   /** the tap's lesson rides on this card (TAP_HINT): its words are read too */
+   hint?: string;
+   /** its reading time already had before a thing's first lesson cut it (Waiting.had) */
+@@ -1150,6 +1159,8 @@ export class GuideQueue {
+     const cur = this.cur;
+     if (cur) {
+       const age = now - cur.startedAt;
++      // (what a reading time is asked of. A card put somewhere else part way (`moved`) has longer; but not with a line waiting for its place: that one comes when it always did)
++      const read = cur.readAt === undefined || this.best(now, env) ? age : now - cur.readAt;
+       const l = cur.line;
+       if (l.place) cur.place = this.lookPlace(l.place, cur.place, env);
+       let why: 'done' | 'read' | 'cap' | 'yield' | 'cleared' | null = null;
+@@ -1158,10 +1169,10 @@ export class GuideQueue {
+         if (shown) why = 'cleared';
+       } else if (l.capMs !== undefined && age >= Math.max(GUIDE.minShowMs, l.capMs)) {
+         why = 'read';
+-      } else if (cur.place?.gone && age >= Math.max(GUIDE.minShowMs, readMs(l.text))) {
++      } else if (cur.place?.gone && read >= Math.max(GUIDE.minShowMs, readMs(l.text))) {
+         // (a lesson read, its thing gone by: GuideLine.place)
+         why = 'read';
+-      } else if (general(l) && env.behind?.(l) && age >= Math.max(GUIDE.minShowMs, readMs(cur.hint ? `${l.text} ${cur.hint}` : l.text))) {
++      } else if (general(l) && env.behind?.(l) && read >= Math.max(GUIDE.minShowMs, readMs(cur.hint ? `${l.text} ${cur.hint}` : l.text))) {
+         // (ENG-DQ: a general card about a thing behind him goes once read: not its unread 3x, nor a move tip's cap. It does not come back)
+         why = 'read';
+       } else if (l.thing && age >= GUIDE.thingYieldMs && this.best(now, env)?.line.kind === 'teach') {
+@@ -1174,14 +1185,14 @@ export class GuideQueue {
+         if (env.moveCount(l.move) > cur.base) {
+           // (held for reading on the phone, unless the stage's own teach line or a hazard about to hit is waiting: that moment wins)
+           const pressing = (b: Waiting | null) => !!b && (ownLine(b.line) || !!b.line.soon || isUrgent(b.line));
+-          if (shown && (!this.readDone || !!l.next || age >= readMs(l.text) || pressing(this.best(now, env)))) why = 'done';
++          if (shown && (!this.readDone || !!l.next || read >= readMs(l.text) || pressing(this.best(now, env)))) why = 'done';
+         } else if (heldBack(l, env)) {
+           if (shown) why = 'yield';
+         } else if (this.calm && shown && (age >= CALM.moveCapMs || (gone && now - this.goneSince >= CALM.goneMs))) {
+           // (calm: its moment has passed; it does not come back, and a lesson's next step does not follow it)
+           why = 'cap';
+         } else if (age >= GUIDE.moveCapMs) why = 'cap';
+-        else if (age >= readMs(l.text)) {
++        else if (read >= readMs(l.text)) {
+           // (read: it steps aside for a more important line, or for a puzzle's first line or a new thing's, which belong to now)
+           const b = this.best(now, env);
+           // (and a stock lesson's tip, read, for the stage's own teach line at its beat: it comes back once after, R-165.147)
+@@ -1194,7 +1205,7 @@ export class GuideQueue {
+       //  standing still; once it has had its whole reading time AND he has moved on, LATE.px (a line's moment) from where it landed, it has
+       //  been read and leaves, so the next line waiting shows where it was laid. A must waits for its tap; nothing ends before its reading
+       //  time. 4-7 on the page: the warm-air card, held its 21 s in the air (handOff waits out danger), lost the wayside behind it)
+-      else if (this.fadeK > 1 && !isUrgent(l) && age >= Math.max(GUIDE.minShowMs, readMs(cur.hint ? `${l.text} ${cur.hint}` : l.text)) && movedOn(cur, env)) why = 'read';
++      else if (this.fadeK > 1 && !isUrgent(l) && read >= Math.max(GUIDE.minShowMs, readMs(cur.hint ? `${l.text} ${cur.hint}` : l.text)) && movedOn(cur, env)) why = 'read';
+       // (a card that has had its whole reading time and stays only because it was not tapped gives way to a story line the stage's
+       //  data lays: it has been read, and that line is this moment's. It does not come back)
+       // (ENG-DQ: and to the level's own teach line too: on the page 3-4's "Ooh. They hum..." card, unread, held its 3x and the next teach line
+@@ -1203,12 +1214,12 @@ export class GuideQueue {
+       //  A must-know card of the game's own, the locked exit's, still stays: storySeen.test)
+       // (a line a thing's lesson cut short owes the level's next line only the rest of its reading time: 5-1's "Is something following us?", cut 2 s in
+       //  and read again whole, held its answer 620 px past its spot, 2 of 16 page plays)
+-      else if ((!isUrgent(l) || ownLine(l)) && age >= Math.max(GUIDE.minShowMs, readMs(cur.hint ? `${l.text} ${cur.hint}` : l.text) - (cur.had ?? 0)) && ownOf(this.best(now, env))) why = 'read';
++      else if ((!isUrgent(l) || ownLine(l)) && read >= Math.max(GUIDE.minShowMs, readMs(cur.hint ? `${l.text} ${cur.hint}` : l.text) - (cur.had ?? 0)) && ownOf(this.best(now, env))) why = 'read';
+       // (ENG-MUST (B), the lead 12-15 6:43 PM: on the phone any card that has had its whole reading time gives way to a line waiting that may
+       //  start; it has been read, and does not come back. It stays its untapped 3x (R-165.175, the slow reader) only while nothing waits:
+       //  4-3's note, 27.5 s to read, held the panel and Dot's molting line 82.5 s. A must-know card still stays: storySeen.test)
+-      else if (this.fadeK > 1 && !isUrgent(l) && age >= Math.max(GUIDE.minShowMs, readMs(cur.hint ? `${l.text} ${cur.hint}` : l.text)) && this.handOff(now, env)) why = 'read';
+-      else if (l.kind === 'story' && !l.brief && age >= (l.laid ? readMs(l.text) : GUIDE.storyYieldMs)) {
++      else if (this.fadeK > 1 && !isUrgent(l) && read >= Math.max(GUIDE.minShowMs, readMs(cur.hint ? `${l.text} ${cur.hint}` : l.text)) && this.handOff(now, env)) why = 'read';
++      else if (l.kind === 'story' && !l.brief && (l.laid ? read >= readMs(l.text) : age >= GUIDE.storyYieldMs)) {
+         // a story aside gives way to teaching that is waiting (research D3), after a fair look; it comes back later, in full
+         // (ENG-DQ: a story line the level lays keeps the screen its whole reading time first, and then it has been read: it does not
+         //  come back)
+@@ -1222,7 +1233,8 @@ export class GuideQueue {
+         if (b?.line.thing && b.line.kind === 'teach') why = 'yield';
+       }
+       if (!why) {
+-        if (!cur.away && this.fadeK > 1 && age >= Math.max(GUIDE.minShowMs, readMs(cur.hint ? `${l.text} ${cur.hint}` : l.text)) && storyOver(cur, env)) cur.away = true;
++        // (off the screen it still holds its place in the queue: so here a moved card has its longer time whoever waits)
++        if (!cur.away && this.fadeK > 1 && now - (cur.readAt ?? cur.startedAt) >= Math.max(GUIDE.minShowMs, readMs(cur.hint ? `${l.text} ${cur.hint}` : l.text)) && storyOver(cur, env)) cur.away = true;
+         return cur;
+       }
+       this.events.push({ type: 'end', show: cur, why });
+@@ -1232,7 +1244,7 @@ export class GuideQueue {
+       // (ENG-QUEUE ruling 3, every card: one that goes having had its reading time (read, its move done, or capped) gives way to the lines
+       //  waiting as a tap does: they count as asked, only the breath between. A move tip ends by its own branch, not handOff, and 4-2's
+       //  climb lesson left the leaf's line and the chimes' waiting out Tips' 30 s gap with nothing on the card, both lost)
+-      if ((why === 'read' || why === 'done' || why === 'cap') && this.fadeK > 1 && age >= Math.max(GUIDE.minShowMs, readMs(l.text))) this.tapSeq = Math.max(this.tapSeq, this.seq);
++      if ((why === 'read' || why === 'done' || why === 'cap') && this.fadeK > 1 && read >= Math.max(GUIDE.minShowMs, readMs(l.text))) this.tapSeq = Math.max(this.tapSeq, this.seq);
+       // a move tip that ran out of time without its move comes back once more, later (it waits for the move as any other does)
+       if (why === 'cap' && l.move && !this.capped.has(l.key) && !this.calm) {
+         this.capped.add(l.key);
+@@ -1324,6 +1336,24 @@ export class GuideQueue {
+     if (now > c.startedAt) c.startedAt = this.readDone ? now : Math.min(now, c.startedAt + 1500);
+   }
+ 
++  /**
++   * THE CARD UP HAS BEEN PUT SOMEWHERE ELSE on the screen (it came to lie on him, on what is live, on his next foothold: DotGuide.tsx). If it has not yet stood
++   * still long enough to be read once (stillMs), it stands that long where it is now before a climb, a road
++   * walked on or a thing gone by takes it off the screen as read (the lead, 12-23). At most that much over its reading time.
++   * With a line waiting for its place nothing changes: a whole reading time again, or even this much, pushed the lines behind out of their moments (every card
++   * moved: 5-1's "Don't sit. All right, Meeca." never said, 8 plays of 8). A warning is about this moment, and a card with its own
++   * length (capMs) keeps it
++   */
++  moved(now: number): void {
++    const c = this.cur;
++    if (!c?.onScreen || c.away || c.line.kind === 'danger' || c.line.capMs !== undefined) return;
++    const words = c.hint ? `${c.line.text} ${c.hint}` : c.line.text, need = Math.max(GUIDE.minShowMs, readMs(words)), still = stillMs(words);
++    if (now - (c.movedAt ?? c.startedAt) >= still) c.stood = true;
++    if (c.stood || now - c.startedAt >= need) return;
++    c.movedAt = now;
++    c.readAt = Math.max(c.readAt ?? c.startedAt, now + still - need);
++  }
++
+   /** take the events since the last call */
+   drain(): GuideEvent[] {
+     const e = this.events;
+diff --git a/src/game/dotGuidePerch.ts b/src/game/dotGuidePerch.ts
+index e0b5e6cc82..d85fe6be51 100644
+--- a/src/game/dotGuidePerch.ts
++++ b/src/game/dotGuidePerch.ts
+@@ -591,6 +591,34 @@ export function nudgeClear(bx: number, by: number, bw: number, bh: number, keeps
+ /** ... and placed again it stands clear of where he and what is live may be a moment on, when there is such a place (px round each) */
+ export const KEEP_ROOM = 56;
+ 
++/** ... or will he be under it within `secs`, the way the two of them move on the screen now (`rx`, `ry`: the card's speed past him, px/s)? A card beside her perch goes by with the
++ *  stage as he runs: moved only once it lay on him, it slid off across him (6-1, DIRECT-61). Looked at every 0.05 s */
++export function cardSoonOnHim(v: GuideView, bx: number, by: number, bw: number, bh: number, rx: number, ry: number, secs: number = CARD_SOON): boolean {
++  for (let t = 0; t <= secs + 1e-6; t += 0.05) if (cardOnHim(v, bx + rx * t, by + ry * t, bw, bh)) return true;
++  return false;
++}
++/** does a card gliding straight from (x0, y0) to (x1, y1) pass over him where he is now? (one that lies on him already: whether it goes on across him, past his middle) */
++export function cardCrosses(v: GuideView, x0: number, y0: number, x1: number, y1: number, bw: number, bh: number): boolean {
++  const on = cardOnHim(v, x0, y0, bw, bh), pr = pokeyRect(v, 4); let out = !on;
++  if (cardOnHim(v, x1, y1, bw, bh)) return true;
++  if (on) { const px = (pr.x0 + pr.x1) / 2, py = (pr.y0 + pr.y1) / 2, sx = Math.sign(x0 + bw / 2 - px), sy = Math.sign(y0 + bh / 2 - py), left = x1 + bw <= pr.x0, right = x1 >= pr.x1; return left ? sx > 0 : right ? sx < 0 : y1 + bh <= pr.y0 ? sy > 0 : sy < 0; }
++  for (let i = 1; i <= 12; i++) { const k = i / 12; if (cardOnHim(v, x0 + (x1 - x0) * k, y0 + (y1 - y0) * k, bw, bh)) { if (out) return true; } else out = true; }
++  return false;
++}
++/** the card hides him now: more than a corner of it (a twelfth of him) lies over his body. It goes faint until it is off him (DotGuide.tsx): on a wide phone, as he leaps, there is
++ *  not always a way round him, and he must see where he comes down */
++export function cardHidesHim(v: GuideView, bx: number, by: number, bw: number, bh: number): boolean {
++  const p = pokeyRect(v, 0);
++  return overlap({ x0: bx, y0: by - BUBBLE_TAG_H, x1: bx + bw, y1: by + bh }, p) > ((p.x1 - p.x0) * (p.y1 - p.y0)) / 12;
++}
++/** the safe area's parts he does not stand in, for a card that has to go: to his left, to his right, over him, under him */
++export function besideHim(him: Rect, safe: SafeArea): SafeArea[] {
++  const p = { x0: him.x0 - 8, y0: him.y0 - 8, x1: him.x1 + 8, y1: him.y1 + 8 }, r = safe.rect;
++  return [{ ...r, x1: p.x0 }, { ...r, x0: p.x1 }, { ...r, y1: p.y0 - 8 }, { ...r, y0: p.y1 + BUBBLE_TAG_H }].map((rect) => ({ ...safe, rect }));
++}
++/** a card needs this long to glide clear of him (s) */
++export const CARD_SOON = 0.3;
++
+ /** Pokey's box on screen, grown by `m` */
+ export function pokeyRect(v: GuideView, m = 24): Rect {
+   const x = toScreenX(v, viewLeft(v));
+diff --git a/src/game/dotRoomEase.ts b/src/game/dotRoomEase.ts
+index 0c8f2085fb..663a450485 100644
+--- a/src/game/dotRoomEase.ts
++++ b/src/game/dotRoomEase.ts
+@@ -112,3 +112,8 @@ export function hopPast(g: CardGlide, key: number, x: number, y: number, ox: num
+   g.y = y;
+   return true;
+ }
++
++/** a card up is put this far or further from where it was (px, across and down together): somewhere else to the eye, which has to find its place in the words
++ *  again. Giving way before him (dotGuidePerch.ts nudgeClear, 44 at most) and going along with the stage are not */
++export const ELSEWHERE_PX = 48;
++export const farOff = (fromX: number, fromY: number, x: number, y: number): boolean => Math.abs(x - fromX) + Math.abs(y - fromY) >= ELSEWHERE_PX;
+diff --git a/tools/inspect/linesSaid.ts b/tools/inspect/linesSaid.ts
+index f602b65bef..c5c7d6673a 100644
+--- a/tools/inspect/linesSaid.ts
++++ b/tools/inspect/linesSaid.ts
+@@ -44,7 +44,7 @@ const PLAYED = ['foe', 'nostomp', 'eagle', 'tough', 'gap', 'climb', 'climbdown',
+ // (the engine's own fields, private to it: read here as the harness reads them, realPlay.ts)
+ type Eng = any; // eslint-disable-line @typescript-eslint/no-explicit-any
+ 
+-export function linesSaid(id: string, bot: keyof typeof CAST_BOTS, setting: 'normal' | 'easy', o: { upright?: boolean; played?: boolean; seed?: number; cap?: number } = {}): SaidRun {
++export function linesSaid(id: string, bot: keyof typeof CAST_BOTS, setting: 'normal' | 'easy', o: { upright?: boolean; played?: boolean; seed?: number; cap?: number; moved?: number } = {}): SaidRun {
+   const [world, mini] = id.split('-').map(Number), seed = o.seed ?? 1;
+   let cards: Array<SaidCard & { n: number }> = [];
+   const rows = new Map<string, SaidRow>(), ways = new Map<string, SaidRow>(), byKey = new Map<string, SaidRow>();
+@@ -52,7 +52,7 @@ export function linesSaid(id: string, bot: keyof typeof CAST_BOTS, setting: 'nor
+   const v = emptyGuideView(), moves = new MoveWatch(), shownWay = new Set<WayFlag>();
+   const box = wayBox(world, mini);
+   let place = box ? new WayPlace(box) : null, placeAt = 0;
+-  let wasReveal = false, airMs = 0, nextWay = 0;
++  let wasReveal = false, airMs = 0, nextWay = 0, movedN = -1, movedAt = 0;
+   const watch = new Map<GuideLine['key'], { line: GuideLine; at: number; row: SaidRow }>();
+   const say = (l: GuideLine, row?: SaidRow) => {
+     if (row) { byKey.set(l.key, row); if (!dot.allows(l)) { row.why = `${dotHelp()} does not let it through`; dot.say(l, clock); return; } }
+@@ -147,6 +147,8 @@ export function linesSaid(id: string, bot: keyof typeof CAST_BOTS, setting: 'nor
+         laidAhead: (l: GuideLine) => !!l.mech && laidAhead(l.mech, v.hints, v.px, dirOf()), laidSoon: () => laidSoon(v.hints, v.px, dirOf(), repeatHoldPx(v.vx)), laidWhole: () => laidSoon(v.hints, v.px, dirOf(), wholeHoldPx(v.vx)) } as TickEnv);
+       // (she lands beside the thing about a second after her line starts, and the card is up from then: DotGuide.tsx, GuideQueue.onScreen)
+       if (q.cur && !q.cur.onScreen && clock - q.cur.startedAt >= FLIGHT_MS) q.onScreen(clock);
++      // (the page may put a card somewhere else as he comes under it: here every one, each `moved` s that it is up, the worst it can be; GuideQueue.moved)
++      if (o.moved && q.cur?.onScreen) { if (movedN !== q.cur.n) { movedN = q.cur.n; movedAt = clock; } else if (clock - movedAt >= o.moved * 1000) { movedAt = clock; q.moved(clock); } }
+       const upNow = q.cur?.onScreen && !q.cur.away ? byKey.get(q.cur.line.key) : undefined;
+       if (upNow) { upNow.seen += 1 / 30; upNow.takes = readMs(q.cur!.line.text) / 1000; }
+       if (q.cur?.onScreen && !q.cur.away) {

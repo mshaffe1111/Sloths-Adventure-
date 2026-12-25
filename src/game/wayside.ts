@@ -21,7 +21,6 @@
  *   - each line shows once ever (per stage), so a replay is quiet
  */
 
-import { findForStage } from './finds.ts';
 import { ctestEnabled } from './playRecorder.ts';
 
 /** where a stage's line is due: at the start, halfway, near the exit, or `on` a moment of play its data names (StageWay.on) */
@@ -57,11 +56,12 @@ export type WayFlag = 'L' | 'H' | 'I' | 'J' | 'K' | 'M' | 'N' | 'P' | 'F';
 /** a thing that hurts him and that a line may name: said only right after it did (HurtWay.by; the engine names it, engine.ts hurtBy) */
 export type HurtThing = 'tea';
 /** a thing a line may name where the level lays it (HurtWay.where), read from the level's own pieces */
-export type LaidThing = 'web' | 'cake';
-export function laidThings(w5: { web?: unknown; feast?: unknown } | undefined): LaidThing[] {
+export type LaidThing = 'web' | 'cake' | 'cloth';
+export function laidThings(w5: { web?: unknown; feast?: unknown; rude?: { cloths?: readonly unknown[] } } | undefined): LaidThing[] {
   const out: LaidThing[] = [];
   if (w5?.web) out.push('web');
   if (w5?.feast) out.push('cake');
+  if (w5?.rude?.cloths?.length) out.push('cloth');
   return out;
 }
 /** the asides after a fall: a world's pool in its order (WorldWay.each); one a stage: H */
@@ -102,6 +102,8 @@ const dot = (at: WayAt, text: string): StageWay => ({ at, who: 'Dot', text });
 const pokey = (at: WayAt, text: string): StageWay => ({ at, who: 'Pokey', text });
 const petal = (at: WayAt | WayBox, text: string): StageWay => ({ at, who: 'Petal', text });
 const flicker = (at: WayAt, text: string): StageWay => ({ at, who: 'Flicker', text });
+/** Flicker's line on a moment of play (StageWay.on) */
+const flickerOn = (on: string, text: string): StageWay => ({ at: 'on', on, who: 'Flicker', text });
 /** Dot's line on a moment of play (StageWay.on) */
 const dotOn = (on: string, text: string): StageWay => ({ at: 'on', on, who: 'Dot', text });
 /** Pokey's line on a moment of play (StageWay.on) */
@@ -212,9 +214,9 @@ export const WAYSIDE: Record<number, WorldWay> = {
       2: pokey('half', 'I keep thinking about that table, set for two. A trap only needs one cup.'),
       3: petal('half', 'Somebody baked all night for this. Nobody came.'),
       // (5-4: its story is the level's own lines, direct/level54.ts; the silk bridges' line went with them, 12-22)
-      // (5-5 "The Golden Dare", direct/level55.ts: as the light has turned to dusk, on the bough after four teapots and before the web, a quiet stretch.
-      //  The lead's words, 12-22)
-      5: dotOn('light:dusk', 'My aunt nested in a teapot once. Very warm.'),
+      // (5-5 "The Golden Dare", direct/level55.ts: as he stands by its fifth teapot (pieces/darePiece.ts POT_BY), or not at all; as the light turned it came by
+      //  the first leaves, no pot in sight. READ-1, 12-23. The lead's words, 12-22)
+      5: dotOn('pot:5', 'My aunt nested in a teapot once. Very warm.'),
       // (5-6 is the tables and the butlers now, direct/level56.ts: its story is the level's own lines; the carved reply's line went with the old one)
       // (7: her pouch, the plant for the scene that explains it. It was 5-8's; 5-8 carries no aside now and 5-7's old one was about humming
       //  threads the new stage hasn't got, so it moved here word for word: the lead's ruling, 12-22)
@@ -235,41 +237,33 @@ export const WAYSIDE: Record<number, WorldWay> = {
     each: true,
   },
   // the mangrove: noon, black water that looks back, and Dot gone after the Last Note (stage 5)
-  // 1 The Root Maze · 2 Flat Water · 3 Root to Root · 4 Low Tide · 5 The Spear · 6 Before Noon · 7 Through the Roots · 8 Stilt Climb · 9 Blackwater
+  // 1 The Root Maze · 2 Flat Water · 3 Root to Root · 4 Low Tide · 5 The Spear · 6 Lights in the Roots · 7 The Old Mill · 8 Stilt Climb · 9 Blackwater
   6: {
     stages: {
-      2: dot('start', 'The gray doesn\'t scare me. What lives in it has opinions.'),
-      3: dot('half', 'From up here the water looks like a mirror. It looks back, mostly.'),
-      5: dot('start', 'I\'m saving a joke for the halfway. A real one. Don\'t let me forget it.'),
       // (Flicker lights the roots from here on: STORY-REVIEW-2026-10-27.md item 6, word for word)
-      6: flicker('start', 'Don\'t look at me. Look where I\'m lighting.'),
-      7: petal('half', 'The sealed note sits in the satchel. He doesn\'t touch it. He knows exactly where it is.'),
+      // (6-6 is hand-made, direct/level66.ts: he says it as he sits down in the first pod he is called to; the lead, 12-23)
+      6: flickerOn('fireflies:called', 'Don\'t look at me. Look where I\'m lighting.'),
+      // (from the bank by the first raft on, up the shaft and along the channel: no lesson comes there. Half way he was in the swings, and theirs took it down in 4 plays of 8;
+      //  directLevel67.test.ts holds the bank there)
+      7: petal({ x0: 5124, x1: 7220, y0: 1230, y1: 1430 }, 'The sealed note sits in the satchel. He doesn\'t touch it. He knows exactly where it is.'),
       // (on the shelf of beat 8, both settings: DIRECT-68's test holds the shelf there)
       8: petal({ x0: 1815, x1: 2136, y0: 1170, y1: 1170 }, 'He saves Dot\'s spot. Flicker takes it. Roomy, for a firefly.'),
-      9: pokey('start', 'Blackwater. Dot would have a name for it. Something rude. I\'m trying to think of one for her.'),
+      // (9: none. 6-9 is hand-made, direct/level69.ts, and says it itself as he comes under the dark lid; the lead, 12-23)
     },
     hurt: [
-      hDot('The water\'s watching. Don\'t give it anything to talk about.', 1, 5),
-      hDot('Up, up, before the mangrove gets ideas.', 1, 5),
+      hDot('The water\'s watching. Don\'t give it anything to talk about.', 1, 4),
+      hDot('Up, up, before the mangrove gets ideas.', 1, 4), // (neither of the two in 6-5: one was a third time in one world, READ-1 and the lead)
       hPetal('The petal warms against his wrist until he is on his feet again.', 6, 9),
+      hPokey('Something smells like lunch. I hope it isn\'t me.', 5, 5), // (6-5: the lead's words, 12-23)
     ],
   },
   // alone among the statues: the quiet has a shape
-  // 2 Brown Vines · 3 Ten Chairs · 4 The Way Up · 5 Stone Sentries · 6 Falling Floors · 7 The Photograph · 8 The Upper Temple · 9 The Golem's Hall
+  // (the new levels, 12-24: 3, 4, 8 and 9 are silent on the way, for a level may be; 5 and 7 say their own lines themselves, where they belong. SCOUT-W7's w7-words-last.md, the lead's yes)
   7: {
     stages: {
       2: petal('start', 'Flowers push up between the old stones, thin and stubborn. He tells the buds to take their time.'),
-      3: petal('half', 'Ten stone chairs in a ring, and one of them knocked over. He sets it upright before he goes on.'),
-      // (7-4 is the slide: its line comes at the start, in the temple hall, before the floor gives way)
-      4: petal('start', 'Every statue faces the temple, as if waiting for somebody to finish a sentence.'),
-      5: pokey('start', 'I\'m the loudest thing in these ruins. That has never happened before.'),
       // (his tell: his light stutters when he isn't telling the whole truth; the night before the mountain says why)
-      // (6: halfway, on calm ground after the first ride (H4's first stretch, before the rest's panel: direct/level46.ts sets its exit
-      //  so the bar's halfway falls there), never at the start: the lead's ruling 12-17; no dive moment exists)
       6: pokey('half', 'Flicker\'s quiet. When I say Meeca\'s name, his light goes funny.'),
-      7: pokey('half', 'There\'s a ledge about Dot\'s size, made for sitting on and complaining from. I check it anyway.'),
-      8: petal('near', 'The steps were cut for someone much bigger. He climbs each one like a small wall, and doesn\'t mind.'),
-      9: pokey('start', 'Nobody in these ruins is in a hurry. It\'s the first place I\'ve ever felt like the youngest.'),
     },
     hurt: [
       hPetal('He tells the ruins "I\'m fine." Nobody argues. Flicker blinks.'),
@@ -393,20 +387,19 @@ export function dotPresent(world: number, mini: number): boolean {
 }
 
 /**
- * does this stage hide a find in a Hush Fern (a keepsake in stage 5 (3 in World 4), a book in stage 8, Dot's lost pocket in stage 6 of
- * Worlds 4-9, the Notch in 1-4)? A note hangs in Meeca's bell and the snail is out in the open: neither is in a fern.
+ * the find this stage hides in a Hush Fern, by its id; undefined: it hides none. Read off what the level LAYS (a find laid `hidden` is one he
+ * crouches for beside a fern, types.ts), never off a list of stages: so nobody can say a plant is odd where no fern stands (the lead, 12-23: 6-6's
+ * feather lies in plain sight, and Pokey sent the player to look for a plant that was not there)
  */
-export function hidesFern(world: number, mini: number): boolean {
-  const f = findForStage(world, mini);
-  return !!f && f.kind !== 'note' && f.kind !== 'snail';
+export function fernFind(laid: ReadonlyArray<{ type: string; findId?: string; hidden?: boolean; plain?: boolean }>): string | undefined {
+  return laid.find((c) => c.type === 'find' && c.hidden && !c.plain)?.findId;
 }
 
 /**
- * The hint at the very start of a stage that hides a fern: it does not say where, or what to do, only that one plant is not like the
- * others. Whoever is with Pokey says it (Dot, or Pokey's own thought when Dot is away).
+ * The hint at the very start of a stage that hides a fern (WayProbe.fernOpen, off fernFind): it does not say where, or what to do, only that one
+ * plant is not like the others. Whoever is with Pokey says it (Dot, or Pokey's own thought when Dot is away).
  */
-export function fernLine(world: number, mini: number): WayLine | undefined {
-  if (!hidesFern(world, mini)) return undefined;
+export function fernLine(world: number, mini: number): WayLine {
   return dotPresent(world, mini)
     ? { who: 'Dot', text: 'One of these plants looks different from the rest. I wonder what it means.' }
     : { who: 'Pokey', text: 'One of the plants here looks different from the rest. I wonder what it means.' };
@@ -485,9 +478,10 @@ const hers = (p: WayProbe, l: WayLine & { more?: readonly WayLine[] }): boolean 
 export function dueLine(p: WayProbe): { flag: WayFlag; line: WayLine & { more?: WayLine[] } } | null {
   // the fern's hint comes first, at the very start, and only while the fern is still waiting to be found
   const box = wayBox(p.world, p.mini), here = !!box && standsIn(box, p.px ?? NaN, p.py ?? NaN, !p.offFeet);
-  if (p.fernOpen && !p.shownF && (box ? here && p.shownL && !p.lineUnread : p.playedMs >= START_AFTER_MS)) {
+  // (5-6 hides its find under a tablecloth: it has no fern to look for)
+  if (p.fernOpen && !p.things?.includes('cloth') && !p.shownF && (box ? here && p.shownL && !p.lineUnread : p.playedMs >= START_AFTER_MS)) {
     const line = fernLine(p.world, p.mini);
-    if (line && !hers(p, line)) return { flag: 'F', line };
+    if (!hers(p, line)) return { flag: 'F', line };
   }
   if (!p.offFeet && p.hurtAgoMs !== undefined && p.hurtAgoMs >= HURT_DELAY_MS && p.hurtAgoMs <= HURT_WINDOW_MS && (p.lastHurtMs ?? Infinity) >= HURT_APART_MS) {
     const said: Partial<Record<WayFlag, boolean>> = { H: p.shownH, I: p.shownI, J: p.shownJ, K: p.shownK, M: p.shownM, N: p.shownN, P: p.shownP };

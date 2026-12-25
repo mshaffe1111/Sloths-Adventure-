@@ -10,7 +10,7 @@
  */
 import { NET_ART_URLS, warmNetArt } from './netArt.ts';
 import { HERO_CLIPS } from './heroClipsData.ts';
-import { heroClipAt, heroClipsEnabled, heroClipUrl } from './heroClips.ts';
+import { heroClipAt, heroClipsEnabled, heroClipUrl, LATE_CLIPS, SOON_CLIPS } from './heroClips.ts';
 import { sheetSize, type HeldSheet } from './heldSheet.ts';
 import { diveArtUrls } from './diveArt.ts';
 import { nookArtUrls } from './nookArt.ts';
@@ -28,7 +28,7 @@ try {
 export function plainUrls(keys: readonly string[]): string[] {
   const out: string[] = [];
   if (keys.includes('hero-clips') && heroClipsEnabled() && typeof document !== 'undefined') {
-    for (const n of Object.keys(HERO_CLIPS)) out.push(heroClipUrl(n));
+    for (const n of Object.keys(HERO_CLIPS)) if (!LATE_CLIPS.includes(n) && !SOON_CLIPS.includes(n)) out.push(heroClipUrl(n));
   }
   if (keys.includes('pickups')) out.push(...PICKUPS);
   // (the painted net set, 4-5's nets: netArt.ts loads the same addresses, the browser shares them)

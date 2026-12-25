@@ -2,7 +2,7 @@
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cutsOf, laidStages, sandCuts } from '../../tools/engine/sandCuts.ts';
+import { cutsOf, laidStages, sandCuts, sandSmears, smears } from '../../tools/engine/sandCuts.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { toyLayoutOf } from './threadFixtureStage.ts';
 import { bedsOf, fitBeds } from './pieces/openWaterPiece.ts';
@@ -20,6 +20,12 @@ test('every World 6 level and toy, every layout, both settings: no ruled cut in 
     for (const c of sandCuts(q.stage, q.width, id)) bad.push(`${id} ${q.setting} layout ${q.layout}: x ${c.x} y ${c.y}, the ${c.end} end of the sand over ${c.bed[0]} to ${c.bed[1]}`);
   }
   assert.ok(sand > 20, `only ${sand} waters read`);
+  assert.deepEqual(bad, []);
+});
+
+test('every World 6 level and toy, both settings: no sand lies on the painted rock beside its floor (the lead and READ-2: a soft gray smear on the roots at the foot of every pool)', () => {
+  const ids = [...Object.keys(DIRECT_LEVELS).filter((id) => /^6-/.test(id)), ...Array.from({ length: 90 }, (_, i) => `6-${10 + i}`).filter((id) => !DIRECT_LEVELS[id] && toyLayoutOf(id))], bad: string[] = [];
+  for (const id of ids) for (const q of laidStages(id)) for (const c of sandSmears(q.stage, id)) bad.push(`${id} ${q.setting} layout ${q.layout}: x ${c.x} y ${c.y}, ${c.on} px on the rock at its ${c.end} end`);
   assert.deepEqual(bad, []);
 });
 
@@ -120,4 +126,22 @@ test('where mud comes over a clear water, the sand that runs in under the banks 
       assert.deepEqual([s1.l, s1.r, m1.l, m1.r], [0, 0, 1, 1], `${from}, all of it gray`);
     }
   } finally { (document as { createElement: unknown }).createElement = real; }
+});
+
+test('a pool between two banks: its sand is whole up to each bank\'s painted face and stops there; the check sees sand laid without it (6-6, x 4,650 and 6,620); both ways round', () => {
+  const at: P[] = [[0, 770, 700, 900], [700, 1044, 1300, 620], [2000, 718, 500, 950]], as = (back: boolean) => at.map(([x, y, width, height], id) => ({ id, x: back ? W - x - width : x, y, width, height, type: 'solid', style: 'log' })) as never;
+  for (const back of [false, true]) {
+    const [b] = beds(at, { x0: 700, x1: 2000, y: 784, bed: 1044 }, back).filter((q) => !q.bare);
+    assert.deepEqual([b.endL, b.endR], ['under', 'under']);
+    setKitWorld(6); setSkyHour('w6copper');
+    try {
+      assert.deepEqual(smears([b], as(back)), []);
+      for (const [face, end, dir] of [[b.faceL!, b.x0, -1], [b.faceR!, b.x1, 1]] as const) {
+        assert.ok(face.least >= 0 && face.most < 84 && (end - face.from) * dir > face.most, `its picture reaches the rock, ${face.most} px in`);
+        assert.ok((end - face.from) * dir - face.wide! < face.least - 16, 'and begins on whole sand');
+      }
+      // (the plant: the same sand with no word of the rock, as it was)
+      assert.equal(smears([{ ...b, faceL: undefined, faceR: undefined }], as(back)).length, 2);
+    } finally { setSkyHour(null); setKitWorld(1); }
+  }
 });

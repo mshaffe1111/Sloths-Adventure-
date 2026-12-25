@@ -10,9 +10,9 @@ import { askYawn } from '../heroClips.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { OpenWaterRow } from '../openWater.ts';
 import type { Platform, Rope } from '../types.ts';
-import { drawArch, drawBeside, drawBirds, drawBreath, drawFar, drawFlight, drawNeighbour, drawTremble, neighbourWaterline, warmNeighbours, type NeighbourLook } from '../neighboursArt.ts';
+import { drawArch, drawBeside, drawBirds, drawBreath, drawFar, drawFlight, drawNeighbour, drawTremble, neighbourWaterline, warmNeighbours, yawnOf, type NeighbourLook } from '../neighboursArt.ts';
 import {
-  ARCH_UP, BYE, COMING, onto, HERD_NEAR, BREATH, BREATHES, LIFTED, goodbyeOf, breathAt, inBreath, faceOf, GAPE, GONE, HERD, HERD_OVER, HERD_RUNS, HERD_YAWNED, HERON, highOf, HOLD, holdOf, NEAR, newBack, riseNow, RIDE_ON, DRIFT, shiverOf, sinkNow, solidNow, stepHold, upOf, WHO, YAWN, YAWNED,
+  ARCH_UP, BYE, heronEnds, heronTop, COMING, onto, HERD_NEAR, BREATH, BREATHES, LIFTED, goodbyeOf, breathAt, inBreath, faceOf, GAPE, GONE, HERD, HERD_OVER, HERD_RUNS, HERD_YAWNED, HERON, highOf, HOLD, holdOf, NEAR, newBack, riseNow, RIDE_ON, DRIFT, shiverOf, sinkNow, solidNow, stepHold, upOf, WHO, YAWN, YAWNED,
   type Back, type LaidHerd, type LaidNeighbour, type Neighbours, type Who,
 } from '../neighbours.ts';
 
@@ -178,7 +178,7 @@ export class HerdRun {
       host.moment?.(onto(on.who));
       const i = l.b.indexOf(on);
       if (i >= 0) { if (this.passing) this.takeOver(on, plan); else if (i !== this.cur) { this.cur = i; this.curT = 0; this.tire(); } }
-      if (!this.started) { this.started = true; if (!this.h.row.calm) { host.moment?.(HERD_RUNS); host.shake(0.18); sound.playRock(); } }
+      if (!this.started) { this.started = true; if (!this.h.row.calm) { host.moment?.(HERD_RUNS); host.shake(0.18); sound.playKnock(); } }
     }
     this.curT += dt;
     // hanging from the arch at the end of his line: the next line comes by under him
@@ -220,7 +220,7 @@ export class HerdRun {
       this.coming = 0;
       if (Number.isNaN(this.birds)) this.birds = 0;
       host.moment?.(HERD_NEAR);
-      sound.playRock();
+      sound.playKnock();
     } else if (p.x < x0 - COMING.gone) { this.coming = NaN; return; }
     const n = Math.floor(this.coming / COMING.beat);
     this.coming += dt;
@@ -379,7 +379,9 @@ export class NeighboursPiece implements StagePiece {
   /** the floors where the back is, and where the mouth is while it is shut */
   private put(q: Neighbour, host: PieceHost): void {
     const b = q.b, solid = solidNow(b), y = b.y - b.up;
-    place(q.plat, b.x - b.w / 2 - (b.face < 0 ? q.plat.width - b.w : 0), y, solid, host);
+    // (the heron's head: as high as its paint is under his feet, down the bill and up on to the crown)
+    if (b.who === 'heron') place(q.plat, b.x + heronEnds(b.face)[0], y + heronTop((host.player.x - b.x) * -b.face, yawnOf(b) > 0), solid, host);
+    else place(q.plat, b.x - b.w / 2 - (b.face < 0 ? q.plat.width - b.w : 0), y, solid, host);
     if (q.head) place(q.head, b.face > 0 ? b.x + b.w / 2 : b.x - b.w / 2 - q.head.width, y, solid && q.gape <= GAPE.no, host);
   }
   /** there and back; or, a ride, off once he is on, and home under the water once he has left */

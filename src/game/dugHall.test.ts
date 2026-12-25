@@ -7,7 +7,8 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { DUG_ROW, DUG_TOY, dugLayout, FALLEN_TOY, fallLayout, FIRST_FALLS } from './direct/dugHarness.ts';
 import type { DugHallPiece } from './pieces/dugHallPiece.ts';
-import { dugStep, HEAP, holeFaults, DUG, dugFaults, dugRoad, fallen, FALLS, hallOf, rockAt, SILL, thinOf, wholeHall, without, type DugFalls, leftOf, nodeKey, topOf, type DugHall, type DugHold, type DugNode } from './dugHall.ts';
+import { BAY, dugGrab, dugStep, HEAP, holeFaults, DUG, dugFaults, dugRoad, fallen, FALLS, hallOf, rockAt, SILL, thinOf, wholeHall, without, type DugFalls, leftOf, nodeKey, topOf, type DugHall, type DugHold, type DugNode } from './dugHall.ts';
+import { HAND_REACH } from './rope.ts';
 import { HANG_DROP } from './rope.ts';
 import { setDifficulty } from './difficulty.ts';
 import { playStep, roadTo, whereNow } from '../../tools/inspect/dugPlay.ts';
@@ -183,20 +184,20 @@ test('a thin bay: whole till he treads on it; a breath after, it goes, blocks an
   // (what stands on a bay he hollowed is lost as it falls; one he left alone is not)
   falling({ ...thinFalls, squares: [...thinFalls.squares!, { x: 2, y: 1 }] }, (r, w) => { stepOut(r, w); const t = things0(r).filter((q) => q.type === 'flower' || q.type === 'heart').map((q) => [Math.floor((q.x - w.hall.x0) / 320), q.collected]); assert.deepEqual(t, [[2, true], [3, false], [5, false]]); });
 });
-test('a fall of more than three rows costs a heart on Normal and nothing on Easy, nor where he could not see to its end; three rows cost nothing; the rock that goes from under his hand lets him go', () => {
-  const deep: DugFalls = { squares: xy([[1, 1], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [2, 6], [3, 1], [3, 2], [3, 3], [2, 3]]), door: { c: 2, r: 6 } };
-  for (const set of ['normal', 'easy'] as const) for (const [c, costs, sees] of [[1, set === 'normal' ? 1 : 0, true], [3, 0, true], [1, 0, false]] as const) falling(deep, (r, w) => {
+test('no fall inside his own hall costs a heart, however deep, seen or not, on either setting; the rock that goes from under his hand lets him go', () => {
+  const deep: DugFalls = { squares: xy([[1, 1], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8], [2, 6]]), door: { c: 2, r: 6 } };
+  for (const set of ['normal', 'easy'] as const) for (const sees of [true, false]) falling(deep, (r, w) => {
     stepOut(r, w);
-    // (what he can't see as he leaps costs nothing: the law of the hole)
+    // (as the phone is held: his landing in the view as he leaps, or far under it)
     const cam = (r.e as unknown as { camera: { y: number; viewportHeight: number } }).camera;
     cam.y = w.hall.y - 400; cam.viewportHeight = sees ? 2000 : 700;
     r.frame({});
     r.safe = false; r.p.invincibleTimer = 0;
     const hp = r.p.hp;
-    Object.assign(r.p, { x: leftOf(w.hall, c) + 160, y: w.hall.y - 40, vx: 0, vy: 0, grounded: false }); // (off a hop)
+    Object.assign(r.p, { x: leftOf(w.hall, 1) + 160, y: w.hall.y - 40, vx: 0, vy: 0, grounded: false }); // (off a hop)
     for (let i = 0; i < 90; i++) r.frame({});
-    assert.ok(r.p.grounded, `${set}, column ${c}: he is down`);
-    assert.equal(hp - r.p.hp, costs, `${set}, column ${c}`);
+    assert.ok(r.p.grounded && r.p.y > w.hall.y + 7 * 140, `${set}: he is down, all eight rows`);
+    assert.equal(r.p.hp, hp, `${set}, ${sees}`);
   }, set);
   // (he hangs under a thin bay as it goes)
   falling({ squares: xy([[1, 1], [1, 2], [2, 2]]), door: { c: 2, r: 2 } }, (r, w) => {
@@ -307,4 +308,80 @@ test('round the foot of a wall by steering toward the rock, as by thumb down; hi
   const go = (s: DugHold, x: -1 | 0 | 1) => { for (let i = 0; i < 40; i++) dugStep(h, s, { x, y: 0, jump: false, lean: 0 }, 1 / 30); return s; };
   assert.equal(go(at(topOf(h, 3) - 20), 1).on, 'roof', 'round it, under the rock');
   assert.equal(go(at(topOf(h, 3) - 90), 1).on, 'wall'); assert.equal(go(at(topOf(h, 3) - 20), 0).on, 'wall'); assert.equal(go(at(topOf(h, 3) - 20), -1).on, 'wall');
+});
+
+test('down his own shaft he slides: thumb down held, quicker the longer it goes, slow again at the foot, and there he is where climbing would have brought him; let go, he stops; a short wall he climbs', () => {
+  const shaft = (deep: number, foot: boolean): DugHall => ({ x0: 0, y: 0, rows: ['...', ...Array.from({ length: deep }, () => '#.#'), ...(foot ? ['...', '###'] : ['###'])] }), dt = 1 / 30;
+  for (const foot of [false, true]) {
+    const h = shaft(6, foot), s: DugHold = { on: 'wall', d: -1, hx: leftOf(h, 1), hy: 20, fresh: true }, v: number[] = [];
+    let n = 0, was = s.hy, off: string | null = null;
+    for (; n < 300 && !off && s.on === 'wall' && !s.turn; n++) { off = dugStep(h, s, { x: 0, y: 1, jump: false, lean: 0 }, dt).off; v.push((s.hy - was) / dt); was = s.hy; }
+    assert.ok(Math.max(...v) > 400 && Math.max(...v) <= DUG.slide.v + 1, `as fast as ${Math.max(...v).toFixed(0)} px/s`);
+    assert.ok(n * dt < 3.2, `down six squares in ${(n * dt).toFixed(1)} s, climbing takes ${((6 * BAY.h - 20) / DUG.climb).toFixed(1)}`);
+    if (foot) assert.ok(s.turn?.then === 'roof' && s.hy === topOf(h, 7), 'round its foot, as ever'); else assert.equal(off, 'floor');
+    if (foot) { dugStep(h, s, { x: 0, y: 1, jump: false, lean: 0 }, dt); assert.equal(s.slide, undefined, 'round the corner his paws go again'); }
+    assert.ok(v.at(-2)! < 300, `slow at its end (${v.at(-2)!.toFixed(0)})`);
+  }
+  const h = shaft(6, false), s: DugHold = { on: 'wall', d: -1, hx: leftOf(h, 1), hy: 20, fresh: true }, go = (y: -1 | 0 | 1) => { const a = s.hy; dugStep(h, s, { x: 0, y, jump: false, lean: 0 }, dt); return (s.hy - a) / dt; };
+  for (let k = 0; k < 7; k++) assert.ok(Math.abs(go(1) - DUG.climb) < 1, 'a tap down is a climb');
+  for (let k = 0; k < 15; k++) go(1); assert.ok(go(1) > 300);
+  assert.equal(go(0), 0, 'thumb off: he holds'); assert.ok(Math.abs(go(1) - DUG.climb) < 1, 'and begins again');
+  const k = shaft(1, true), q: DugHold = { on: 'wall', d: -1, hx: leftOf(k, 1), hy: 20, fresh: true };
+  for (let i = 0; i < 40 && !q.turn; i++) { const a = q.hy; dugStep(k, q, { x: 0, y: 1, jump: false, lean: 0 }, dt); if (!q.turn) assert.ok(q.hy - a <= DUG.climb * dt + 0.01, 'a short one he climbs'); }
+});
+
+test('letting go of a roof (READ-1 hung there for half a minute): any jump does it, so does a fresh thumb down, and so does the one that took him round the corner if it stays down; a hop to the side never takes one', () => {
+  const h: DugHall = { x0: 0, y: 0, rows: ['...', '#.#', '...', '###'] }, dt = 1 / 30, still = { x: 0, y: 0, jump: false, lean: 0 } as const, on = (): DugHold => ({ on: 'roof', d: 1, hx: leftOf(h, 0) + 160, hy: topOf(h, 2), fresh: true });
+  for (const lean of [-1, 0, 1] as const) { const s = on(); dugStep(h, s, still, dt); assert.equal(dugStep(h, s, { ...still, jump: true, lean }, dt).off, 'drop', `a jump ${lean}`); }
+  const held = on(); held.fresh = false; let n = 0; while (!dugStep(h, held, { ...still, y: 1 }, dt).off && n++ < 90); assert.ok(Math.abs(n * dt - DUG.down) < 0.07, `held on, after ${(n * dt).toFixed(2)} s`);
+  const s = on(); s.fresh = false; for (let k = 0; k < 10; k++) assert.equal(dugStep(h, s, { ...still, y: 1 }, dt).off, null); dugStep(h, s, still, dt); assert.equal(dugStep(h, s, { ...still, y: 1 }, dt).off, 'drop', 'off and down again: at once');
+  // (his hands come up to the roof of the tunnel)
+  const x = 160, y = topOf(h, 2) + HAND_REACH, up = { up: true, down: 0, grounded: false };
+  assert.equal(dugGrab(h, x, y, { x, y: y + 12 }, { x: 0, ...up })?.on, 'roof', 'straight up he takes it');
+  for (const d of [-1, 1] as const) assert.equal(dugGrab(h, x, y, { x, y: y + 12 }, { x: d, ...up }), null);
+});
+
+test('in the corner of a wall and a roof the thumb away from the wall takes him along the roof: from a little under it as from the corner itself, with up held as well as without; from half a wall down it takes him nowhere', () => {
+  // (ENG-W6MUD's film of 7-6: "left" and up together, or "left" a few px too soon, and he hung there 20 s)
+  const rows = ['....', '#..#', '....', '####'], h = { x0: 0, y: 0, rows } as DugHall, X = leftOf(h, 3) + BAY.w;
+  assert.ok(rockAt(h, 3, 1) && !rockAt(h, 3, 2));
+  for (const y of [0, -1] as const) for (const below of [0, 3, 7, 14, DUG.corner, 60]) {
+    const s: DugHold = { on: 'wall', d: 1, hx: X, hy: topOf(h, 2) + below, fresh: true }; let off: string | null = null;
+    for (let f = 0; f < 45 && !off; f++) off = dugStep(h, s, { x: -1, y, jump: false, lean: 0 } as Parameters<typeof dugStep>[2], 1 / 30).off;
+    const takes = below <= DUG.corner || y < 0;
+    assert.deepEqual([s.on, off, takes ? s.hx < X - 60 : s.hx], takes ? ['roof', null, true] : ['wall', null, X], `${below} px under it, ${y ? 'up too' : 'the thumb away alone'}`);
+  }
+});
+
+test('wherever he hangs in whatever he dug, a natural thumb moves him: up, up leaning the way the road goes, or a flick that leans there; and up from the corner of a wall and a roof comes out on top wherever that roof leads up at all (DIRECT-64\'s two dead corners; the lead, 12-24)', () => {
+  let n = 12, holds = 0, corners = 0, shut = 0; const dt = 1 / 30, rnd = () => { n = (n * 1103515245 + 12345) & 0x7fffffff; return n / 0x7fffffff; };
+  // (his tunnels: walks through the rock from a shaft at the top, so all he hangs from he can have come to)
+  const dig = (): DugHall => { const g = Array.from({ length: 9 }, (_, r) => Array.from({ length: 9 }, () => (r ? '#' : '.'))); for (let k = 0; k < 2; k++) { let c = Math.floor(rnd() * 9), r = 1; g[1][c] = '.'; for (let i = 0; i < 16; i++) { const q = Math.floor(rnd() * 4), x = c + [0, 0, 1, -1][q], y = r + [1, -1, 0, 0][q]; if (x < 0 || x > 8 || y < 1 || y > 7) continue; c = x; r = y; g[r][c] = '.'; } } return { x0: 0, y: 0, rows: g.map((q) => q.join('')) }; };
+  const go = (h: DugHall, s: DugHold, road: -1 | 1, how: 'up' | 'up over' | 'flick', secs: number) => {
+    let top = Infinity, p = { x: 0, y: 0 }, far = 0; const x0 = s.hx, y0 = s.hy;
+    for (let i = 0; i < secs * 30; i++) { const c = i % 45, q = dugStep(h, s, { x: how === 'up' ? 0 : road, y: how === 'flick' && c >= 12 ? 0 : -1, jump: how === 'flick' && c === 0, lean: how === 'flick' ? road : 0 }, dt); p = q; top = Math.min(top, q.y); far = Math.max(far, Math.abs(s.hx - x0), Math.abs(s.hy - y0)); if (q.off) return { off: q.off, top, far: Infinity, lean: q.lean }; }
+    return { off: null, top, far, p };
+  };
+  for (let k = 0; k < 300; k++) {
+    const h = dig();
+    for (let r = 1; r < 9; r++) for (let c = 0; c < 9; c++) {
+      if (rockAt(h, c, r)) continue;
+      const at: DugHold[] = [];
+      for (const d of [-1, 1] as const) if (rockAt(h, c + d, r)) for (const below of [0, 20, 60, 120]) at.push({ on: 'wall', d, hx: leftOf(h, d > 0 ? c + 1 : c), hy: topOf(h, r) + below, fresh: true });
+      if (rockAt(h, c, r - 1)) at.push({ on: 'roof', d: 1, hx: leftOf(h, c) + BAY.w / 2, hy: topOf(h, r), fresh: true });
+      for (const s of at) for (const road of [-1, 1] as const) {
+        holds++;
+        const moved = (['up', 'up over', 'flick'] as const).filter((how) => go(h, { ...s }, road, how, 3).far > 20);
+        assert.ok(moved.length, `${s.on} ${s.d} at ${c},${r} +${s.hy - topOf(h, r)}, the road to the ${road > 0 ? 'right' : 'left'}: up, up over and a flick there are all dead\n${h.rows.join('\n')}`);
+        // (in the corner itself, its roof open at the other end: up, leaning into the wall or not, has him over that roof before long)
+        if (s.on !== 'wall' || s.hy > topOf(h, r) || !rockAt(h, c, r - 1)) continue;
+        let e = c; while (e >= 0 && e < 9 && !rockAt(h, e, r) && rockAt(h, e, r - 1)) e -= s.d;
+        if (e < 0 || e > 8 || rockAt(h, e, r)) { shut++; continue; }
+        corners++;
+        for (const how of ['up', ...(road === s.d ? ['up over'] : [])] as const) { const q = go(h, { ...s }, road, how as 'up', 16); assert.ok(q.off === 'floor' || q.top < topOf(h, r) - 40, `${how} from the corner ${c},${r} (${s.d}): no higher than ${q.top.toFixed(0)} of ${topOf(h, r)}\n${h.rows.join('\n')}`); }
+      }
+    }
+  }
+  console.log(`# ${holds} holds in 300 halls, a natural thumb for each; ${corners / 2} corners whose roof leads up, ${shut / 2} whose roof does not`);
+  assert.ok(corners > 200 && shut > 20, 'enough of both');
 });

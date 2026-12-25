@@ -107,6 +107,8 @@ export interface GuideView {
   hurtBy?: import('./wayside.ts').HurtThing | null;
   /** what the stage lays that a line after a fall may name */
   things?: readonly import('./wayside.ts').LaidThing[];
+  /** the find it hides in a Hush Fern, by its id (wayside.ts fernFind); undefined: none, and nobody says one is there */
+  fern?: string;
   /** the most hearts he can hold (the heart's lesson only while hp is below it) */
   maxHp: number;
   lives: number;
@@ -132,7 +134,8 @@ export interface GuideView {
   dotAway?: boolean;
   /** 7-4's slide (w7SlideRun.ts): the view is behind Pokey's back, and no story aside covers the flume ahead */
   slide?: boolean;
-  /** the stage names its places and the lost watch helps (lostWatch.ts, ENG-37B): the back-and-forth stuck watch keeps quiet (one voice) */
+  /** the stage names its places and the lost watch helps (lostWatch.ts, ENG-37B): the back-and-forth stuck watch keeps quiet (one voice); so it does where a piece
+   *  helps him itself (StagePiece.helps) */
   lostWatch?: boolean;
   levelH: number;
   enemies: readonly GuideEnemy[];

@@ -1,12 +1,12 @@
 /**
- * GREEN WATER INSIDE AN OLD WALL, a toy to look at (ENG-W6LEAF; wallWater.ts, pieces/wallWaterPiece.ts, direct/lay.ts Beat.wallWater): `window.__play('7-87')`
+ * GREEN WATER INSIDE AN OLD WALL, a toy to look at (ENG-W6LEAF; wallWater.ts, pieces/wallWaterPiece.ts, direct/lay.ts Beat.wallWater): `window.__play('7-74')`
  * or `?fixture=wall-water`, DEV only; in no world's list. A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its id. On 7-2's own config, painted.
  * An old wall right across, three runs of water down it, 100, 70 and 300 wide, and a zigzag of small stone ledges in front of it and beside it; one of
  * them cracked, so that the water runs on when it has gone. Ground under all of it.
  */
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 
-export const WALL_WATER_TOY = '7-87';
+export const WALL_WATER_TOY = '7-74';
 const F = 1560;
 export const WATER_ROW = { width: 2230, height: 1760, floor: F, spawn: 150, top: 0, a: [440, 540], b: [980, 1050], great: [1490, 1790], ledge: 120, up: 130 } as const;
 /** the ledges' middles, from the ground up; the one that is cracked */

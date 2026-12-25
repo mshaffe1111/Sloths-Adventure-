@@ -7,11 +7,12 @@
  *   - dressing (pictures only, nothing stood on or hurts): the Gemini hides and arches sheet (gemini/w6-hides-arches: reed hide, moss
  *     hide, hollow log, moss arch, root arch, root mound), and props-made/w6c's cattails, mooring post, glow mushrooms and lantern flower
  *     standing on the shelves, and its moss curtain hanging under them.
- * The stage lays them (w6Stages.ts) and the engine draws them with the ledges (a ledge painted here is art 'stilt': the engine's own
+ * The stage lays them and the engine draws them with the ledges (a ledge painted here is art 'stilt': the engine's own
  * platform look leaves it alone). Nothing is drawn until its sheet has loaded.
  */
+import { footInWater, POST_DEEP } from './postInWater.ts';
 import { filterFor } from './plainDraw.ts';
-import { layHour, skyHour, skyHourKey } from './skyHours.ts'; // (ENG-W6A)
+import { hourId, hourNear, layHour, skyHourKey } from './skyHours.ts'; // (ENG-W6A)
 import { trackAtlas } from './atlasLoader.ts';
 import { cachedBake } from './columnDress.ts';
 import { drawOldRope, drawOldRopeAlong, drawStilt, type Stilt, type StiltWater } from './w6Stilt.ts';
@@ -28,7 +29,7 @@ const SHEETS = {
 type Sheet = keyof typeof SHEETS;
 export const STILT_ART_URLS: readonly string[] = Object.values(SHEETS);
 
-/** the hides and arches sheet's pieces, anchored at the middle of the foot (as its .json beside it says: w6Stages.test.ts checks) */
+/** the hides and arches sheet's pieces, anchored at the middle of the foot (as its .json beside it says: w6StiltArt.test.ts checks) */
 export type StiltPiece = 'reed-hide' | 'moss-hide' | 'log-hide' | 'moss-arch' | 'root-arch' | 'root-mound';
 export const STILT_FRAMES: Record<StiltPiece, Frame & { ax: number; ay: number }> = {"reed-hide": {x: 0, y: 0, w: 295, h: 228, ax: 147.0, ay: 228}, "moss-hide": {x: 299, y: 0, w: 290, h: 207, ax: 145.0, ay: 207}, "log-hide": {x: 593, y: 0, w: 300, h: 165, ax: 196.5, ay: 165}, "moss-arch": {x: 897, y: 0, w: 303, h: 222, ax: 152.0, ay: 222}, "root-arch": {x: 1204, y: 0, w: 320, h: 201, ax: 161.0, ay: 201}, "root-mound": {x: 1528, y: 0, w: 308, h: 152, ax: 152.5, ay: 152}};
 export const STILT_PIECES = Object.keys(STILT_FRAMES) as StiltPiece[];
@@ -57,7 +58,7 @@ export const LEDGE_LOOKS: Record<LedgeLook, { sheet: Sheet; f: Frame; top: numbe
 /**
  * World 6's ledge set (assets/w6/ledges.json, made on Hugging Face for 6-8, 2026-10-29): four kinds, each a ledge (3:1) and a perch
  * (1.3:1), each with its own painted supports: the short one has them cut straight at the frame's foot (where they stand on the ledge
- * under it, or a post carries each on), the tall one has them whole. `ay` is the walkable top (as the .json, w6Stages.test.ts checks)
+ * under it, or a post carries each on), the tall one has them whole. `ay` is the walkable top (as the .json, w6StiltArt.test.ts checks)
  */
 export type SetKind = 'root-shelf' | 'stilt-deck' | 'boardwalk' | 'wedged-branch';
 export const SET_KINDS: readonly SetKind[] = ['root-shelf', 'stilt-deck', 'boardwalk', 'wedged-branch'];
@@ -118,7 +119,7 @@ export const SET_OVER = [0.98, 1.2] as const;
 export const BANK_EDGE_WALK = 0.72;
 /**
  * the looks that grow out of the ground (the lead's review, 2026-10-29: "a stump or a root den is something that grows out of the
- * ground"; w6var's second plank is a slab on spreading roots too, and reads as one): laid only where their own roots reach down onto the ledge under them (w6Stages.ts sizes them so their feet stand on it)
+ * ground"; w6var's second plank is a slab on spreading roots too, and reads as one): laid only where their own roots reach down onto the ledge under them (sized so their feet stand on it)
  */
 export const GROUNDED: readonly LedgeLook[] = ['stump', 'root-arch', 'root-den', 'branch-b'];
 /** how much wider than its ledge a look is drawn (its painted ends are ragged: the walkable top still covers the ledge) */
@@ -197,11 +198,11 @@ type View = { x0: number; x1: number; y0: number; y1: number };
 /** each piece in the stage's hour (skyHours.ts), its wood gone the hour's way: cut from its sheet once a stage, at its own size. Null: as painted */
 const hours = new Map<string, HTMLCanvasElement>();
 let madeIn = '';
-function inHour(s: Sheet, img: HTMLImageElement, f: Frame): HTMLCanvasElement | null {
+function inHour(s: Sheet, img: HTMLImageElement, f: Frame, x: number): HTMLCanvasElement | null {
   if (madeIn !== skyHourKey()) { madeIn = skyHourKey(); hours.clear(); faded.clear(); }
-  const hour = skyHour();
+  const hour = hourNear(x);
   if (!hour || typeof document === 'undefined') return null;
-  const key = `${s}:${f.x}:${f.y}:${f.w}:${f.h}`, had = hours.get(key);
+  const key = `${s}:${f.x}:${f.y}:${f.w}:${f.h}:${hourId(hour)}`, had = hours.get(key);
   if (had) return had;
   const c = document.createElement('canvas');
   c.width = Math.ceil(f.w); c.height = Math.ceil(f.h);
@@ -216,7 +217,7 @@ function blit(ctx: CanvasRenderingContext2D, s: Sheet, f: Frame, x: number, y: n
   const img = imgs.get(s);
   if (!img || !ready.has(s)) return;
   // (`of`: the whole piece this is a part of, so a shaft cut to a new length is no new picture)
-  const own = inHour(s, img, of), ox = own ? of.x : 0, oy = own ? of.y : 0;
+  const own = inHour(s, img, of, x + w / 2), ox = own ? of.x : 0, oy = own ? of.y : 0;
   ctx.save();
   ctx.imageSmoothingQuality = filterFor(f.w * cut, w);
   ctx.translate(x + w / 2, y);
@@ -229,14 +230,14 @@ const faded = new Map<string, HTMLCanvasElement>();
 function drawFaded(ctx: CanvasRenderingContext2D, s: Sheet, f: Frame, x: number, y: number, w: number, h: number, fade: number) {
   const img = imgs.get(s);
   if (!img || !ready.has(s) || typeof document === 'undefined') return;
-  const key = `${s}:${f.x}:${f.y}:${Math.round(w)}:${Math.round(h)}:${fade}`;
+  const key = `${s}:${f.x}:${f.y}:${Math.round(w)}:${Math.round(h)}:${fade}:${hourId(hourNear(x + w / 2))}`;
   let c = faded.get(key);
   if (!c) {
     c = document.createElement('canvas');
     c.width = Math.ceil(w);
     c.height = Math.ceil(h);
     const g = c.getContext('2d')!;
-    const own = inHour(s, img, f);
+    const own = inHour(s, img, f, x + w / 2);
     if (own) g.drawImage(own, 0, 0, w, h);
     else g.drawImage(img, f.x, f.y, f.w, f.h, 0, 0, w, h);
     g.globalCompositeOperation = 'destination-out';
@@ -262,6 +263,25 @@ function drawBrace(ctx: CanvasRenderingContext2D, x: number, y: number, tx: numb
   ctx.rotate(Math.atan2(ty - y, tx - x) - Math.PI / 2);
   drawPost(ctx, 0, 0, len, w, { x0: -1e9, x1: 1e9, y0: -1e9, y1: 1e9 }, flip);
   ctx.restore();
+}
+/** a board that leans down into gray water: whole over the water's top, and on the same way under it till it is gone (it ended there on its sawn end, 6-2) */
+const BOARD_DEEP = 46;
+const sunk = new Map<string, HTMLCanvasElement>();
+function braceInWater(ctx: CanvasRenderingContext2D, x: number, y: number, tx: number, ty: number, w: number, gray: number, flip = false) {
+  if (!ready.has('balt')) return;
+  // (run on along its own line to where the last of it is seen, and a hand further)
+  const low = Math.max(ty, gray + BOARD_DEEP + w), ex = x + ((tx - x) * (low - y)) / (ty - y), l = Math.min(x, ex) - w, r = Math.max(x, ex) + w;
+  ctx.save(); ctx.beginPath(); ctx.rect(l, y - w * 2, r - l, gray - y + w * 2); ctx.clip(); drawBrace(ctx, x, y, ex, low, w, flip); ctx.restore();
+  const c = cachedBake(sunk, `${Math.round(ex - x)}:${Math.round(low - y)}:${Math.round(gray - y)}:${w}:${flip}:${skyHourKey()}`, () => {
+    if (typeof document === 'undefined') return null;
+    const cv = document.createElement('canvas'), k = 2, g = (cv.width = Math.ceil((r - l) * k), cv.height = BOARD_DEEP * k, cv.getContext('2d'));
+    if (!g) return null;
+    g.scale(k, k); g.save(); g.translate(-l, -gray); drawBrace(g, x, y, ex, low, w, flip); g.restore();
+    const f = g.createLinearGradient(0, 0, 0, BOARD_DEEP); f.addColorStop(0, 'rgba(0,0,0,0.25)'); f.addColorStop(0.5, 'rgba(0,0,0,0.65)'); f.addColorStop(1, 'rgba(0,0,0,1)');
+    g.globalCompositeOperation = 'destination-out'; g.fillStyle = f; g.fillRect(0, 0, r - l, BOARD_DEEP);
+    return cv;
+  });
+  if (c) ctx.drawImage(c, l, gray, c.width / 2, BOARD_DEEP);
 }
 /** no rope is drawn thinner (px): it would be a hair */
 const ROPE_LEAST = 6;
@@ -294,12 +314,25 @@ function drawPost(ctx: CanvasRenderingContext2D, x: number, b: number, foot: num
 
 const seen = (x0: number, x1: number, y0: number, y1: number, v: View) => x1 > v.x0 - 40 && x0 < v.x1 + 40 && y1 > v.y0 - 40 && y0 < v.y1 + 40;
 
+/** a mooring post in gray water: whole over the water's top, and its wood on down under it till it is gone (postInWater.ts) */
+function inWater(ctx: CanvasRenderingContext2D, f: Frame, x: number, y: number, w: number, h: number, gray: number, flip = false) {
+  const img = imgs.get('c'), k = w / f.w, cut = (gray - y) / k;
+  if (!img || !ready.has('c')) return;
+  blit(ctx, 'c', { ...f, h: cut }, x, y, w, gray - y, flip, 1, f);
+  const own = inHour('c', img, f, x + w / 2);
+  const foot = footInWater(`stilt:${own ? hourId(hourNear(x + w / 2)) : ''}`, f.w, f.h, cut, POST_DEEP / k, (g) => (own ? g.drawImage(own, 0, 0) : g.drawImage(img, f.x, f.y, f.w, f.h, 0, 0, f.w, f.h)));
+  if (!foot) return;
+  ctx.save(); ctx.translate(x + w / 2, gray); if (flip) ctx.scale(-1, 1); ctx.drawImage(foot, -w / 2, 0, w, POST_DEEP); ctx.restore();
+}
 /** the dressing behind the ledges (the hanging moss, and what stands on the shelves) */
-export function drawStiltDecor(ctx: CanvasRenderingContext2D, items: readonly StiltDecor[], view: View): void {
+/** `gray`: the top of the gray water they stand in, if they do */
+export function drawStiltDecor(ctx: CanvasRenderingContext2D, items: readonly StiltDecor[], view: View, gray?: number): void {
   stiltArtReady();
   for (const d of items) {
     if (d.n === 'brace' && d.to) {
-      if (seen(Math.min(d.x, d.to[0]), Math.max(d.x, d.to[0]), d.b, d.to[1], view)) drawBrace(ctx, d.x, d.b, d.to[0], d.to[1], d.w, d.flip);
+      if (!seen(Math.min(d.x, d.to[0]), Math.max(d.x, d.to[0]), d.b, d.to[1], view)) continue;
+      if (gray !== undefined && d.b < gray && d.to[1] > gray + 4) braceInWater(ctx, d.x, d.b, d.to[0], d.to[1], d.w, gray, d.flip);
+      else drawBrace(ctx, d.x, d.b, d.to[0], d.to[1], d.w, d.flip);
       continue;
     }
     if (d.n === 'rope' && d.top !== undefined) {
@@ -308,7 +341,7 @@ export function drawStiltDecor(ctx: CanvasRenderingContext2D, items: readonly St
     }
     if (d.n === 'stilt') {
       const foot = d.foot ?? d.b;
-      if (seen(d.x - d.w * 1.5, d.x + d.w * 1.5, d.b, foot, view)) drawLashed(ctx, { x: d.x, top: d.b, foot, w: d.w, v: d.v ?? 0, flip: d.flip }, view);
+      if (seen(d.x - d.w * 1.5, d.x + d.w * 1.5, d.b, foot, view)) drawLashed(ctx, { x: d.x, top: d.b, foot: foot + 5, w: d.w, v: d.v ?? 0, flip: d.flip, turf: true }, view);
       continue;
     }
     if (d.n === 'post') {
@@ -320,7 +353,9 @@ export function drawStiltDecor(ctx: CanvasRenderingContext2D, items: readonly St
       const f = STILT_PROP_FRAMES[d.n];
       const h = (f.h * d.w) / f.w;
       const top = d.n === 'moss-curtain' ? d.b : d.b - h;
-      if (seen(d.x - d.w / 2, d.x + d.w / 2, top, top + h, view)) blit(ctx, 'c', f, d.x - d.w / 2, top, d.w, h, d.flip);
+      if (!seen(d.x - d.w / 2, d.x + d.w / 2, top, top + h, view)) continue;
+      if (d.n === 'mooring-post' && gray !== undefined && d.b > gray + 4 && top < gray) inWater(ctx, f, d.x - d.w / 2, top, d.w, h, gray, d.flip);
+      else blit(ctx, 'c', f, d.x - d.w / 2, top, d.w, h, d.flip);
       continue;
     }
     const f = STILT_FRAMES[d.n as StiltPiece];

@@ -14,6 +14,8 @@ import { swimView } from '../../src/game/openWater.ts'; // (ENG-SWIM)
 import { clawChains, clawLinks } from '../../src/game/clawReach.ts'; // (ENG-W6CLAW)
 import { neighbourView } from '../../src/game/neighbours.ts'; // (ENG-W6HERD)
 import { driftView } from '../../src/game/basketRow.ts'; // (ENG-W6BASKET)
+import { hallView } from '../../src/game/hallView.ts';
+import { chairView } from '../../src/game/chairWall.ts'; // (ENG-W6LIGHTS)
 import { validateAsJudged, jumpOK, lianaCaught, lineLinks, type CheckGraph } from '../../src/game/levelCheck.ts';
 import { missionOf, skillHeldAt } from '../../src/game/skills.ts';
 import { lesserArcs } from '../../src/game/gen2/reach.ts';
@@ -270,7 +272,9 @@ const FALLS = new WeakMap<Stage, Map<Platform, Lands>>();
  */
 export function findRoute(stage: Stage, targets: Array<{ x: number; y: number }> = [], opts: { steps?: boolean; spurs?: boolean; /** (ENG-W5H) the full leap is a way on where there is no other, never a guess: leap.ts leapable */ leaps?: boolean } = {}): Route {
   stage = swimView(neighbourView(driftView(stage))); // (ENG-W6BASKET: over the raft's whole way; ENG-SWIM: over clear water the way lies at its top, openWater.ts; ENG-W6HERD: and over the neighbours' backs)
+  stage = chairView(stage as never) as never; // (ENG-W6LIGHTS: the chairs of a wall, out, chairWall.ts)
   stage = mudDug(stage); // (ENG-W6MUD: soft mud is a way through, softMud.ts)
+  stage = hallView(stage); // (the golem's halls, hallView.ts)
   let graph: CheckGraph | null = null;
   // (the check as the game judges the stage: 1-1..1-3 on their flown arcs, levelCheck.ts validateAsJudged. validateStage alone read 1-1's
   // 253-256 px double test gaps as past reach, so its Normal route needed a presumed hop on every layout: S1, 11-13)

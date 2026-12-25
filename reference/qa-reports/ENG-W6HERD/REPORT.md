@@ -40,6 +40,13 @@ Backs he stands on (manatee, calf, turtle, heron, caiman): still, drifting, or a
 - Seen, not mine: a faint upright line in the dark earth at x 6,338, where the shelf's bank joins the tall one.
 - The bots stood for good on a back whose next lay past a pillar of earth (DIRECT-63's find): fixed, with a test.
 
+## The heron's floor is its painted head (ENG-W5D's find, 12-23; `heron-floor.webp`)
+- It was one flat line, 78 px, at the crown's height: he stood 10 px over the bill and on air behind the crown. Now the head's top line is measured off the sheet (`tools/art/neighbours/headTop.py` writes `heronTop.ts`) and his feet follow it, down the bill and up on to the crown, calm and yawning, at every height of the neck.
+- The head is drawn 1.3 times as big, or his landing would have shrunk by a third and the ledge been over a hop away. He can stand with his middle over 81 px of it on Normal (it was 102, 21 of them air), 87 on Easy (108). No row of 6-3 had to move.
+- CHECKED: a test walks the whole floor at four heights, both pictures, both settings: feet within 2 px of the paint; 5 of 5 planted faults red; `neighbours.test.ts` 28 of 28; over t-direct-63 79408256f, its own tests and mine 39 of 39; its bots, 120 runs each from x 9,300: 26 tries lost, 34 before, none at a heron.
+- Rough, and left: low, the bill's very tip lies in the foam, and he on it is wet to the ankles till she lifts. 8 px higher and two jumps reach the ledge without her.
+- When ART-W6 paints the heron: run headTop.py; the test is red until then.
+
 ## Fair play: found and closed
 - Two jumps skipped the great breath and the heron. A row that allows it throws (215 px or more over her back).
 - The line swam on while he was in the air: every gap was about 33 px wider than it looked. Now it all but stops while he leaps, and while his back warns him.

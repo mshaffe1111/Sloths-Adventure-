@@ -110,6 +110,7 @@ test('the lines know which stage they are in: flowers, cages, sneaking', () => {
   // (3-7 is the hidden door now, direct/level37.ts: its wayside line is the hum's, DIRECT-37; the bell line went with the old relic hunt)
   assert.match(stageLine(3, 7)!.text, /humming/, '3-7 is the hidden door: the hum past the dead end');
   assert.equal(hurtLine(6, 3)!.who, 'Dot');
+  assert.deepEqual([hurtLine(6, 5)!.who, hurtLine(6, 5)!.text], ['Pokey', "Something smells like lunch. I hope it isn't me."], '6-5 has its own (the lead, 12-23)');
   assert.equal(hurtLine(6, 8)!.who, 'Petal');
   assert.equal(hurtLine(8, 9)!.who, 'Dot');
   assert.match(hurtLine(8, 9)!.text, /One branch/);
@@ -125,7 +126,10 @@ test('plants and payoffs are where the story needs them', () => {
   assert.match(stageLine(4, 3)!.text, /tail/);
   assert.ok(Number(Object.entries(WAYSIDE[4].stages).find(([, s]) => /bare patch/.test(s.text))![0]) > 5);
   // the joke he saves for the halfway of world 6 is a line before stage 5 ends, and he has lost it by world 8
-  assert.match(stageLine(6, 5)!.text, /joke/);
+  // (6-5 says it itself since it is a direct level, direct/level65.ts, on its first long bank, in the first quarter: laid once)
+  const joke = LEVEL_65.layouts[0].normal.beats.flatMap((b) => b.says ?? []).filter((q) => /joke/.test(q.text));
+  assert.deepEqual(joke.map((q) => [q.story, q.x < LEVEL_65.layouts[0].normal.exit.x * 0.25]), [['Dot', true]]);
+  assert.equal(stageLine(6, 5), undefined);
   assert.match(stageLine(8, 2)!.text, /joke/);
   // someone on the iron road is helping, badly: a net tied with a bow, a thread dropped where he will find it, a hole sewn shut
   assert.match(stageLine(8, 8)!.text, /bow/);
@@ -268,22 +272,56 @@ test('a saved game carries what was heard, but the switch stays on the device', 
 });
 
 // ---- the Hush Fern hint ----
-import { dotPresent, fernLine, hidesFern } from './wayside.ts';
+import { dotPresent, fernFind, fernLine, wayBox } from './wayside.ts';
+import { RealPlay } from './realPlay.ts';
+import { emptyGuideView } from './dotGuideView.ts';
+import { setDifficulty } from './difficulty.ts';
+import { findForStage } from './finds.ts';
 
-test('only the stages that hide a fern (a keepsake in 5, or 2 in World 4; a book in 8; Dot\'s pocket in 6 of Worlds 4-9; the Notch in 1-4) get the hint, and it never says where', () => {
-  for (let w = 1; w <= 10; w++) {
-    for (let m = 1; m <= 9; m++) {
-      const line = fernLine(w, m);
-      // (World 4's keepsake is on 4-2, up the spray: DIRECT-42, the lead's ruling 12-14; it was 4-3's)
-      const fern = m === (w === 4 ? 2 : 5) || m === 8 || (m === 6 && w >= 4 && w <= 9) || (w === 1 && m === 4);
-      assert.equal(!!line, fern, `${w}-${m}`);
-      assert.equal(hidesFern(w, m), fern);
-      if (line) {
-        assert.ok(!/crouch|duck|hold|down|where|under|behind|left|right/i.test(line.text), `${w}-${m}: gives nothing away: ${line.text}`);
-        assert.equal(line.who === 'Dot', dotPresent(w, m), `${w}-${m}: Dot speaks only while he is with Pokey`);
-      }
+type LaidRow = { type: string; findId?: string; hidden?: boolean; plain?: true };
+/** the hint a stage gives, with nothing found yet, by what the engine tells the guide: at its start, or, where its line belongs to a place (wayBox: 6-8's shelf), as he stands there */
+const hintOf = (world: number, mini: number, fern: string | undefined) => { const at = wayBox(world, mini), d = dueLine({ world, mini, ...(at ? { px: (at.x0 + at.x1) / 2, py: at.y1 } : {}), ratio: 0, playedMs: START_AFTER_MS, shownL: true, shownH: false, shownF: false, fernOpen: !!fern }); return d?.flag === 'F' ? d.line : undefined; };
+/** a hint and no fern, or a fern and no hint: what is wrong, in words */
+const hintFaults = (id: string, laid: readonly LaidRow[], line: { text: string } | undefined): string[] => {
+  const fern = laid.some((c) => c.type === 'find' && c.hidden && !c.plain); // (hidden and plain: buried in the rock of a hall he digs, no plant there; types.ts Collectible.plain)
+  return line && !fern ? [`${id}: the hint is said and no fern is laid`] : fern && !line ? [`${id}: a fern is laid and nobody hints at it`] : [];
+};
+
+test('in World 7 only 7-2 and 7-6 have a line on the way: the others are silent on purpose, or say their own', () => {
+  // (the lines hang on the level's NUMBER, so an old level's line would be said in the new one that stands in its place: SCOUT-W7, 12-24)
+  assert.deepEqual([1, 2, 3, 4, 5, 6, 7, 8, 9].filter((m) => stageLine(7, m)), [2, 6]);
+});
+
+test('the fern hint is said where the level lays a fern, and nowhere else: every level, both settings, as the engine tells the guide', () => {
+  const bad: string[] = [], ferned: string[] = [], buried = new Set<string>();
+  try {
+    for (const setting of ['normal', 'easy'] as const) for (const l of generateAllLevels().filter((q) => !q.secret && q.objectiveType !== 'boss_lair' && q.miniIndex <= 9)) {
+      setDifficulty(setting);
+      const e = new RealPlay(l.id, 1).e as unknown as { currentStage: { collectibles: LaidRow[] }; guideView(v: object): { fern?: string } };
+      const laid = e.currentStage.collectibles, line = hintOf(l.worldIndex, l.miniIndex, e.guideView(emptyGuideView()).fern), id = `${l.id} ${setting}`;
+      bad.push(...hintFaults(id, laid, line));
+      if (laid.some((c) => c.type === 'find' && c.hidden && c.plain)) buried.add(l.id);
+      if (!line) continue;
+      if (setting === 'normal') ferned.push(l.id);
+      assert.ok(!/crouch|duck|hold|down|where|under|behind|left|right/i.test(line.text), `${id}: gives nothing away: ${line.text}`);
+      assert.equal(line.who === 'Dot', dotPresent(l.worldIndex, l.miniIndex), `${id}: Dot speaks only while he is with Pokey`);
     }
-  }
+  } finally { setDifficulty('normal'); }
+  assert.deepEqual(bad, []);
+  // (the ones that lay one: a keepsake in 5, in World 4 on 4-2, up the spray (DIRECT-42, the lead's ruling 12-14); a book in 8; Dot's pocket in 6 of Worlds 4-9; the Notch in 1-4.
+  //  Not 6-6: her feather lies in plain sight there, and its hint sent him to look for a plant that is not there; the lead, 12-23. Nor 6-5: her rattle does too)
+  const want = generateAllLevels().filter((q) => !q.secret && q.objectiveType !== 'boss_lair' && q.miniIndex <= 9).filter((q) => { const w = q.worldIndex, m = q.miniIndex, k = findForStage(w, m)?.kind; return q.id !== '6-6' && q.id !== '6-5' && !buried.has(q.id) /* (7-6's ribbon, in the rock: the lead, 12-24) */ && !!k && k !== 'note' && k !== 'snail' && (m === (w === 4 ? 2 : 5) || m === 8 || (m === 6 && w >= 4 && w <= 9) || (w === 1 && m === 4)); }).map((q) => q.id);
+  assert.deepEqual(ferned, want);
+});
+
+test('planted: a hint with no fern, and a fern with no hint; and the find is read off the row, not off the level\'s number', () => {
+  const fern: LaidRow[] = [{ type: 'heart' }, { type: 'find', findId: 'w5_keepsake', hidden: true }], plain: LaidRow[] = [{ type: 'find', findId: 'w6_pocket', hidden: false, plain: true }], idol: LaidRow[] = [{ type: 'relic', hidden: true }], rock: LaidRow[] = [{ type: 'find', findId: 'w7_pocket', hidden: true, plain: true }];
+  assert.deepEqual([fernFind(rock), hintFaults('7-6', rock, hintOf(7, 6, fernFind(rock))), hintFaults('7-6', rock, hintOf(7, 6, 'w7_pocket'))], [undefined, [], ['7-6: the hint is said and no fern is laid']]);
+  assert.deepEqual([fernFind(fern), fernFind(plain), fernFind(idol), fernFind([])], ['w5_keepsake', undefined, undefined, undefined]);
+  // (6-6 as it was: its number was on the list, and its feather lies open)
+  assert.deepEqual(hintFaults('6-6', plain, hintOf(6, 6, 'w6_pocket')), ['6-6: the hint is said and no fern is laid']);
+  assert.deepEqual(hintFaults('6-5', fern, hintOf(6, 5, undefined)), ['6-5: a fern is laid and nobody hints at it']);
+  assert.deepEqual([hintFaults('6-6', plain, hintOf(6, 6, fernFind(plain))), hintFaults('6-5', fern, hintOf(6, 5, fernFind(fern)))], [[], []]);
 });
 
 test('the fern hint comes first at the start, once, and only while the fern is still waiting', () => {
@@ -300,12 +338,13 @@ test('the fern hint comes first at the start, once, and only while the fern is s
 });
 
 test('where Dot is away, the thought is Pokey\'s own', () => {
-  assert.equal(fernLine(7, 5)?.who, 'Pokey');
-  assert.equal(fernLine(6, 8)?.who, 'Pokey');
-  assert.equal(fernLine(8, 5)?.who, 'Dot');
+  assert.equal(fernLine(7, 5).who, 'Pokey');
+  assert.equal(fernLine(6, 8).who, 'Pokey');
+  assert.equal(fernLine(8, 5).who, 'Dot');
 });
 
 import { GUIDE_MAX_MS, guideShowMs } from './wayside.ts';
+import { LEVEL_65 } from './direct/level65.ts';
 
 test("a guiding line stays up long enough to read (the journal note waits that long too), and never past the cap", () => {
   const line = 'That vine is tied up out of reach. Walk up to the knot and wait there';
