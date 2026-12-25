@@ -22,6 +22,28 @@ Shipping build, 1.6 Mbit/s, 300 ms, the offline store on the same line, an empty
 
 **A shortcut taken out again.** `30866f892` let the level open without three of Pokey's clips (hurt, push, the mega blow: 1 MB). It saved 5 s where nothing is on the phone yet (new player 33.3, the empty phone 37.5 and whole), but `heldSheet.test.ts` and `lateClips.test.ts` say the opening waits for them, `hurt` by name. The tests stand, the shortcut went; whether the rule changes is the lead's to say. Measured again without it: 7-5 after 7-4 1.1, 3-4 after 3-3 0.9, from the map 7-5 2.7 and 7-1 2.1. The table's other figures are from before it was taken out: they come after a level, when those clips are long in. (The empty phone was run twice: 32.2, 32.1.)
 
+## The floor before the forest (the lead, 10:23 PM)
+4-9 on an empty phone stood at the card's 32 s limit without its tower and its ledge. Three causes: the level asked for everything at once; a picture that WAS here waited its turn behind those that were not; the map's own petals and sparks stood before the floor. Now, under the card, the files come in the order of their worth (`src/game/fileRank.ts`: the ground and Pokey; the level's own pieces, then the shared ones; what hurts; what he picks up and the near plants; far strips and effects; clips), only then is the level built, and what the screen before it still wanted of the scenery steps back. The limit is what it was.
+
+| empty phone, straight to it | seconds | what he stands in |
+|---|---|---|
+| 4-9 from the map, 3 runs | 32.4 to 32.6 | its tower, ledge and clouds are there every time, their last piece 7 s before the files' time is up |
+| 4-9 by Continue, 3 runs | 33.1 to 33.2 | the same, 2 to 3 s before |
+| 7-5 | 32.2 | the noon forest (the sky is bare); the floor and the near plants are there |
+| 3-4 | 32.1 | the ground he stands on is there; not looked at further along the road |
+
+(The first try, four files at a time, had 4-9's tower in some runs and not in others. While the floor comes it is two at a time.)
+
+What he stands on and climbs is 2.7 MB in the middle level; about 3.7 MB fit. More than that: 3-4 5.6 MB; 4-9 and 3-6 4.4; 7-3, 6-3 and 3-7 4.3; 3-9 4.2; 7-4 4.1; 5-8 and 4-8 3.9; 3-5 3.8. There the level's own pieces come and the big shared sheets may be late. In the guardians' levels and in Worlds 8 to 10 the creatures (up to 13 MB with them) do not fit.
+
+**The three clips** (hurt, push, mega blow; the lead's yes): they come right after the opening. `three-moments.jpg`: with them held back he is always painted, both ways up, but the lean is plain standing and the mega blow a step without the outstretched arms. A hit looks the same, only the rub of his head afterwards is missing. Tests: `lateClips.test.ts`, `heldSheet.test.ts`.
+
+**The usual ways, on this build**: 7-5 after 7-4 1.0, from the map 3.6; new player who skips the story 34.1 (his 1-1 not looked at on this build). One step earlier in the same evening's code: 7-6 after 7-5 1.2, 4-9 after 4-8 1.0, 7-1 after 6-10 3.4 (15 s watched), 4-9 from the map 3.1, storecheck.mjs new, flight, gone and little.
+
+**State at 11:27 PM, 12-24.** `f5088d192` (join 17): the whole suite was stopped at 3,243 passed, 0 failed, NOT finished; the draw gate has not run on it. The floor-first commit after it: types, generality, known, and the 63 test files that read a touched file (295 passed); NOT the whole suite, the draw gate, the screen gate, frames or memory.
+
+**Next**: 1. the whole suite and the draw gate, on the floor-first commit; 2. clipcheck, pairwalk 4-3 and 7-9, ten levels in a row, storecheck whole; 3. the lead looks at `three-moments.jpg`; 4. the lists recorded again, once, on the hash after the last join (`recordfiles.mjs`, 25 min).
+
 ## The other proofs
 - **Nothing fetched twice**: in every run the only files served twice were index.html, registerSW.js and sw-line.js, a few KB. What is stopped halfway at the tap (the title's extras, the map's music) is asked for again when it is wanted.
 - **Frames** (pairwalk, upright, gray off, the next level's files coming in meanwhile): 4-3 0.991x middle, 0.987x slowest twentieth; 7-9 0.898x and 1.041x. No cost.

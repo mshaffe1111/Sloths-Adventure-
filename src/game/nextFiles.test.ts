@@ -2,7 +2,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { EVERY, fetchNext, fetchWhilePlaying, forget, inOrder, leaveLine, shareIn, withEvery } from './nextFiles.ts';
+import { fetchNext, fetchWhilePlaying, forget, inOrder, leaveLine, openFirst, shareIn } from './nextFiles.ts';
+import { rankOf } from './fileRank.ts';
 import { holdLine, lineFree, lineHeld } from '../audio/line.ts';
 
 const L = { files: ['a-1.webp', 'stage.bed-2.webm', 'idle-yawn-3.webp', 'b-4.webp', 'c-5.webp', 'n1-6.webp', 'n2-7.webp', 'next.bed-8.webm'], levels: { '7-5': [[0, 3], [0, 3, 4], [1, 2, 4]], '7-6': [[0, 5], [0, 5], [7, 6]] } };
@@ -18,22 +19,37 @@ test('what the level opens with on this setting first, then the music, what come
   assert.deepEqual(inOrder(L, '7-5', 'normal'), [['a-1.webp', 'b-4.webp'], ['stage.bed-2.webm'], ['c-5.webp'], ['idle-yawn-3.webp']]); assert.deepEqual(inOrder(L, '7-5', 'easy')[0], ['a-1.webp', 'b-4.webp', 'c-5.webp'], 'Easy opens with one more');
   assert.deepEqual(inOrder({ files: ['', 'a-1.webp'], levels: { x: [[0, 1], [], []] } }, 'x', 'normal')[0], ['a-1.webp'], 'a file this build has not got is left out'); assert.deepEqual(inOrder(L, '9-99').flat(), []);
 });
-test('no sound is asked for while a picture is on its way; nothing is asked for twice', async () => {
-  forget(L); const o = line(20), p = fetchNext('7-5'); await sleep(8); assert.deepEqual(o.asked, ['a-1.webp']); await p; assert.deepEqual(o.asked, ['a-1.webp', 'b-4.webp', 'stage.bed-2.webm', 'c-5.webp', 'idle-yawn-3.webp']);
-  await fetchNext('7-5'); await fetchNext('7-6'); assert.deepEqual(o.asked.slice(5).sort(), ['n1-6.webp', 'n2-7.webp', 'next.bed-8.webm'], 'and of the next one only what is new');
+test('THE FLOOR BEFORE THE FOREST (the lead, 12-24): what he stands on and Pokey, what hurts, near plants, far strips, clips last; three of his clips not among what a level opens with', () => {
+  const f = ['backdrops/w4-far.webp', 'hero/clips/move-run.webp', 'props/dress.webp', 'enemies/harpy-atlas.webp', 'w4-49/spire-wall.webp', 'ground/w4.webp', 'bosses/boss-fx.webp', 'hero/clips/hurt.webp', 'some/new-thing.webp'], built = f.map((n) => n.split('/').pop()!.replace('.webp', '-AbCd1234.webp'));
+  const Q = { files: built, rank: f.map(rankOf), levels: { '4-9': [f.map((_, i) => i), f.map((_, i) => i), []] } }, [open, then] = inOrder(Q, '4-9', 'normal');
+  assert.deepEqual(open.map((n) => n.replace('-AbCd1234.webp', '')), ['w4', 'spire-wall', 'new-thing', 'harpy-atlas', 'dress', 'w4-far', 'boss-fx', 'move-run']); assert.deepEqual(then, ['hurt-AbCd1234.webp']);
 });
-test('WHAT EVERY LEVEL OPENS WITH is a list of its own, and comes first', async () => {
-  assert.deepEqual(withEvery(L).levels[EVERY][0], [0]); forget(L); const o = line(2); await fetchNext(EVERY); assert.deepEqual(o.asked, ['a-1.webp']); await fetchNext('7-6'); assert.ok(!o.asked.slice(1).includes('a-1.webp'));
+test('and of what he stands on, the level\'s own pieces before the ones many levels share', () => {
+  const Q = { files: ['shared-1.webp', 'own-2.webp', 'ground-3.webp'], rank: [1, 1, 0], levels: { '4-9': [[0, 1, 2], [0, 1, 2], []], '4-8': [[0, 2], [0, 2], []] } }; assert.deepEqual(inOrder(Q, '4-9', 'normal')[0], ['ground-3.webp', 'own-2.webp', 'shared-1.webp']);
 });
-test('HE HAS TAPPED: nothing more is fetched ahead; what is on its way for his level comes in, what is not stops', async () => {
-  forget(L); const o = line(20); void fetchNext('7-5'); await sleep(30); leaveLine(); await sleep(120); assert.deepEqual(o.asked, ['a-1.webp', 'b-4.webp']);
+test('no sound is asked for while a picture is on its way; nothing is asked for twice; ready once what it opens with is in', async () => {
+  forget(L); const o = line(20), p = fetchNext('7-5'); await sleep(8); assert.deepEqual(o.asked, ['a-1.webp', 'b-4.webp']); assert.equal(await p, true); assert.ok(!o.asked.includes('c-5.webp')); await sleep(120); assert.deepEqual(o.asked, ['a-1.webp', 'b-4.webp', 'stage.bed-2.webm', 'c-5.webp', 'idle-yawn-3.webp']);
+  await fetchNext('7-5'); await fetchNext('7-6'); await sleep(80); assert.deepEqual(o.asked.slice(5).sort(), ['n1-6.webp', 'n2-7.webp', 'next.bed-8.webm'], 'and of the next one only what is new');
+});
+test('another level is picked meanwhile: the first is not made ready', async () => {
+  forget(L); line(20); const p = fetchNext('7-5'); await sleep(5); const q = fetchNext('7-6'); assert.equal(await p, false); assert.equal(await q, true);
+});
+test('HE HAS TAPPED: what it opens with comes in and nothing else; the level is built after it; what was on its way for another stops', async () => {
+  forget(L); const o = line(20); void fetchNext('7-6'); await sleep(5); await openFirst('7-5', 5000, () => true); assert.deepEqual(o.asked, ['a-1.webp', 'n1-6.webp', 'b-4.webp']); assert.equal(o.open, 0); await sleep(60); assert.equal(o.asked.length, 3);
+  const t = Date.now(); await openFirst('7-5', 5000, () => true); assert.ok(Date.now() - t < 15, 'all here: at once');
+});
+test('and it never holds the card for good: its time is up, the line is dead, another start came, there is no list', async () => {
+  forget(L); line(400); let t = Date.now(); await openFirst('7-5', 60, () => true); assert.ok(Date.now() - t < 250); await sleep(450);
+  forget(L); line(400); let live = true; t = Date.now(); setTimeout(() => { live = false; }, 30); await openFirst('7-5', 5000, () => live); assert.ok(Date.now() - t < 250); await sleep(450);
+  forget(L); const o = line(5, ['a-1.webp', 'b-4.webp']); await openFirst('7-5', 5000, () => true); assert.deepEqual(o.asked, ['a-1.webp', 'b-4.webp'], 'one that fails is left to the level');
+  await openFirst('9-99', 5000, () => true); assert.equal(o.asked.length, 2); forget(null); t = Date.now(); await openFirst('7-5', 5000, () => true); assert.ok(Date.now() - t < 50);
 });
 test('THE CARD\'S RING goes by size: how much of what this level opens with is in, whoever asked for it', async () => {
-  forget({ ...L, kb: L.files.map((_, i) => (i === 0 ? 100 : 300)) }); line(2); leaveLine('7-5'); assert.equal(shareIn(new Set(['x'])), null, 'the list is not here yet'); await sleep(10);
+  forget({ ...L, kb: L.files.map((_, i) => (i === 0 ? 100 : 300)) }); line(2); assert.equal(shareIn(new Set(['x'])), null, 'no level is opening'); await openFirst('7-5', 5000, () => true);
   assert.equal(shareIn(new Set()), null); assert.equal(shareIn(new Set(['x.webp'])), 0); assert.equal(shareIn(new Set(['a-1.webp'])), 0.25); assert.equal(shareIn(new Set(['a-1.webp', 'b-4.webp', 'stage.bed-2.webm'])), 1); leaveLine(); assert.equal(shareIn(new Set(['a-1.webp'])), null);
 });
 test('a file that did not come is asked for again; a level with no list asks for nothing', async () => {
-  forget(L); const o = line(2, ['b-4.webp']); await fetchNext('7-5'); leaveLine(); await fetchNext('7-5'); assert.equal(o.asked.filter((f) => f === 'b-4.webp').length, 2); const n = o.asked.length; await fetchNext('9-99'); assert.equal(o.asked.length, n);
+  forget(L); const o = line(2, ['b-4.webp']); await fetchNext('7-5'); leaveLine(); await fetchNext('7-5'); assert.equal(o.asked.filter((f) => f === 'b-4.webp').length, 2); await sleep(40); const n = o.asked.length; await fetchNext('9-99'); assert.equal(o.asked.length, n);
 });
 test('WHILE HE PLAYS: only once his own level is in, one at a time, not in a fight, and it stops when told', async () => {
   forget(L); const o = line(4); let calm = false; const stop = fetchWhilePlaying('7-5', '7-6', () => calm, 5); await sleep(150); assert.ok(!o.asked.some((f) => /^n|next/.test(f)), `in a fight: ${o.asked}`);

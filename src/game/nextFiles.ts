@@ -7,10 +7,11 @@
  * Once the offline store holds the game (its worker answers for the page) there is nothing to fetch, and nothing is.
  */
 import { lineAhead, lineHeld } from '../audio/line.ts';
+import { putOff } from './atlasLoader.ts';
 import { difficulty } from './difficulty.ts';
 
 /** for each level: what it needs to open on Normal, the same on Easy, and what it asks for once he stands in it (recordfiles.mjs) */
-interface Lists { files: string[]; levels: Record<string, number[][]>; /** each file's size (KB) */ kb?: number[] }
+interface Lists { files: string[]; levels: Record<string, number[][]>; /** each file's size (KB), and what it is worth (fileRank.ts) */ kb?: number[]; rank?: number[] }
 /** so many at a time while nobody plays (a browser opens six to one address; two are left for what is asked for meanwhile) */
 const MANY = 4;
 
@@ -20,31 +21,36 @@ const base = (): string => (import.meta as unknown as { env?: { BASE_URL?: strin
 function load(): Promise<Lists | null> {
   if (lists) return lists;
   if (typeof fetch === 'undefined' || typeof location === 'undefined' || /[?&]nextfiles=0\b/.test(location.search) || !(import.meta as unknown as { env?: { PROD?: boolean; VITE_STORE_BUILD?: string } }).env?.PROD || (import.meta as unknown as { env?: { VITE_STORE_BUILD?: string } }).env?.VITE_STORE_BUILD === '1') return Promise.resolve(null);
-  return (lists = fetch(`${base()}stage-files.json`).then((r) => (r.ok ? (r.json() as Promise<Lists>) : null)).then((L) => L && withEvery(L)).catch(() => { lists = null; return null; }));
+  return (lists = fetch(`${base()}stage-files.json`).then((r) => (r.ok ? (r.json() as Promise<Lists>) : null)).catch(() => { lists = null; return null; }));
 }
-/** what every level opens with, as a level of its own: Pokey's movements, 2 MB, the same files a hundred times (the title and the map bring them in: App.tsx) */
-export const EVERY = '*';
-export function withEvery(L: Lists): Lists {
-  const all = Object.values(L.levels), count = new Map<number, number>();
-  for (const g of all) for (const i of g[0] ?? []) count.set(i, (count.get(i) ?? 0) + 1);
-  const every = [...count].filter(([, n]) => n >= all.length * 0.95).map(([i]) => i);
-  return { ...L, levels: { ...L.levels, [EVERY]: [every, every, []] } };
-}
+/** the list, before anything of it is needed (the title) */
+export const askList = (): void => { if (!stored()) void load(); };
 const music = (f: string) => /\.(webm|mp3)$/.test(f);
 /** his idle clips, 3 MB: he shows them only when he has stood for a while (heroClips: warmLateClips), so they come last */
 const idle = (f: string) => /^(idle-yawn|belly-scratch|look-around|wave|cheer)-/.test(f);
-/** three of his clips, 1 MB: the opening waits for them as for the rest (lateClips.test.ts), but no level begins with them, so of what it opens with they are fetched last */
+/** three of his clips, 1 MB: the level opens without them (heroClips: SOON_CLIPS) */
 const soon = (f: string) => /^(hurt|push|move-mega)-/.test(f);
-/** a level's files in the order they are wanted: what it opens with on this setting; its music; what it asks for later; what he does when nothing happens */
+/** of the pieces he stands on, the level's own before what many levels share (4-9's tower stood behind the falls and the props of all World 4): from 0, no other level opens with it, up to nearly 1 */
+const shares = new WeakMap<Lists, number[]>();
+function sharedBy(L: Lists): number[] {
+  const had = shares.get(L);
+  if (had) return had;
+  const all = Object.values(L.levels), n = L.files.map(() => 0);
+  for (const g of all) for (const i of new Set([...(g[0] ?? []), ...(g[1] ?? [])])) n[i]++;
+  const out = n.map((k, i) => (L.rank?.[i] === 1 ? Math.max(0, k - 1) / (all.length + 1) : 0));
+  shares.set(L, out);
+  return out;
+}
+/** a level's files in the order they are wanted: what it opens with on this setting, the floor first and the far strips last (fileRank.ts); three of his clips and its music; what it asks for later; what he does when nothing happens */
 export function inOrder(L: Lists, id: string, set: 'normal' | 'easy' = difficulty()): string[][] {
   const g = (L.levels[id] ?? []).map((q) => q.map((i) => L.files[i]).filter(Boolean)), open = g[set === 'easy' ? 1 : 0] ?? [], other = [...(g[2] ?? []), ...(g[set === 'easy' ? 0 : 1] ?? [])].filter((f, i, all) => !open.includes(f) && all.indexOf(f) === i);
-  const opens = open.filter((f) => !music(f) && !idle(f));
-  return [[...opens.filter((f) => !soon(f)), ...opens.filter(soon)], [...open, ...other].filter(music), other.filter((f) => !music(f) && !idle(f)), [...open, ...other].filter(idle)];
+  const rank = new Map(L.files.map((f, i) => [f, (L.rank?.[i] ?? 0) + sharedBy(L)[i]])), first = open.filter((f) => !music(f) && !idle(f) && !soon(f)), all = [...open, ...other];
+  return [first.map((f, i) => [f, i] as const).sort(([f, i], [q, k]) => rank.get(f)! - rank.get(q)! || i - k).map(([f]) => f), [...all.filter(soon), ...all.filter(music)], other.filter((f) => !music(f) && !idle(f) && !soon(f)), all.filter(idle)];
 }
 
 /** the files that are in (or on their way) this session, by name */
 const asked = new Set<string>();
-let turn = 0, now: { id: string; on: Promise<void> } | null = null;
+let turn = 0, now: { id: string; on: Promise<boolean> } | null = null;
 
 /** the offline store, still filling, steps aside while these come in (src/sw-line.js) */
 function store(say: 'hold' | 'go'): void {
@@ -52,20 +58,25 @@ function store(say: 'hold' | 'go'): void {
   void navigator.serviceWorker.getRegistration().then((r) => r?.installing?.postMessage(`line:${say}`)).catch(() => {});
 }
 
-/** what is on its way, and how to stop it */
-const going = new Map<string, AbortController>();
-async function one(f: string): Promise<void> {
-  if (asked.has(f)) return;
+/** what is on its way: how to stop it, and when it is in; and when a byte last came */
+const going = new Map<string, { stop: AbortController; on: Promise<void> }>();
+let heard = 0;
+function one(f: string): Promise<void> {
+  if (asked.has(f)) return going.get(f)?.on ?? Promise.resolve();
   asked.add(f);
   store('hold');
   const stop = new AbortController();
-  going.set(f, stop);
-  try {
-    const r = await fetch(`${base()}assets/${f}`, { signal: stop.signal });
-    // (read to its end, or the browser keeps nothing of it; and let go piece by piece: as a blob each stayed in memory till the page next tidied up)
-    if (!r.ok) asked.delete(f);
-    else if (r.body) { const q = r.body.getReader(); while (!(await q.read()).done); } else await r.blob();
-  } catch { asked.delete(f); } finally { going.delete(f); }
+  const on = (async () => {
+    try {
+      const r = await fetch(`${base()}assets/${f}`, { signal: stop.signal });
+      heard = Date.now();
+      // (read to its end, or the browser keeps nothing of it; and let go piece by piece: as a blob each stayed in memory till the page next tidied up)
+      if (!r.ok) asked.delete(f);
+      else if (r.body) { const q = r.body.getReader(); while (!(await q.read()).done) heard = Date.now(); } else await r.blob();
+    } catch { asked.delete(f); } finally { going.delete(f); }
+  })();
+  if (asked.has(f)) going.set(f, { stop, on });
+  return on;
 }
 /** the offline store answers for this page: everything is on the phone */
 const stored = () => typeof navigator !== 'undefined' && !!navigator.serviceWorker?.controller;
@@ -73,36 +84,70 @@ const saves = () => !!(navigator as unknown as { connection?: { saveData?: boole
 const sleep = (ms: number) => new Promise<void>((r) => { setTimeout(r, ms); });
 
 /**
- * fetch this level's files now, several at a time (what it opens with, its music, what comes later); asked for again it goes on; another level's takes its place (what is on its way comes in). Before the tap only: a level that opens
- * asks for its own (leaveLine), for its layout may be rolled, and the list then names pieces it has not got
+ * fetch this level's files now, several at a time (what it opens with, its music, what comes later); asked for again it goes on; another level's takes its place (what is on its way comes in). Before the tap only: then openFirst.
+ * True once it has all it opens with and is still the one wanted (the rest goes on coming): only now is the level made ready (stagePreload.ts asks for its pictures all at once, and on a slow line that is no order at all)
  */
-export function fetchNext(id: string): Promise<void> {
+export function fetchNext(id: string): Promise<boolean> {
+  if (stored()) return Promise.resolve(true);
   if (now?.id === id) return now.on;
-  const mine = ++turn, job = { id, on: Promise.resolve() };
+  const mine = ++turn, job = { id, on: Promise.resolve(false) };
   now = job;
   lineAhead(true);
   job.on = (async () => {
-    const L = stored() ? null : await load();
-    if (mine !== turn) return;
-    if (!L?.levels[id]) { lineAhead(false); return; }
-    for (const p of [...(id === EVERY ? [] : inOrder(L, EVERY).slice(0, 1)), ...inOrder(L, id)]) await Promise.all(Array.from({ length: id === EVERY ? 2 : MANY }, async () => { while (p.length && mine === turn) await one(p.shift()!); }));
-    if (mine === turn) { lineAhead(false); store('go'); }
+    const L = await load();
+    if (mine !== turn) return false;
+    const [open, ...rest] = L?.levels[id] ? inOrder(L, id) : [[]], get = (p: string[]) => Promise.all(Array.from({ length: MANY }, async () => { while (p.length && mine === turn) await one(p.shift()!); }));
+    await get(open);
+    if (mine !== turn) return false;
+    void (async () => { for (const p of rest) await get(p); if (mine === turn) { lineAhead(false); store('go'); } })();
+    return true;
   })();
   return job.on;
 }
-/** he has tapped `id`: nothing more is fetched ahead, what is on its way and not for this level's opening stops, the line is the level's; and the store waits till it lets it go (audio/line.ts) */
-export function leaveLine(id?: string): void {
+/** nothing more is fetched ahead; what is on its way and not in `want` stops; and the store waits till nobody holds the line (audio/line.ts) */
+export function leaveLine(want: ReadonlySet<string> = new Set()): number {
   const mine = ++turn;
-  now = null;
+  now = opens = null;
   lineAhead(false);
-  opens = null;
-  if (!stored() && (id || going.size)) void load().then((L) => {
-    const list = L && id ? inOrder(L, id)[0] : [], want = new Set(list);
-    if (L?.kb && list.length && mine === turn) { const at = new Map(L.files.map((f, i) => [f, L.kb![i] ?? 0])); opens = list.map((f) => [f, at.get(f) ?? 0]); }
-    for (const [f, stop] of going) if (!want.has(f)) stop.abort();
-  });
+  for (const [f, q] of going) if (!want.has(f)) q.stop.abort();
   if (!stored()) void (async () => { do { store('hold'); await sleep(1500); } while (lineHeld() && mine === turn); if (mine === turn) store('go'); })();
+  return mine;
 }
+/** a line on which no byte has come for so long (ms) is left to the level's own wait (pictureHold.ts) */
+const DEAD = 12000;
+/**
+ * HE HAS TAPPED `id`. Under its title card what it opens with comes in first, in the order of its worth, as plain files; only then is the level built, and finds them here. For `ms` at the most: what has not come by then the level asks
+ * for itself, and the card's own limit goes on counting (App.tsx takes this wait off it). At once when nothing is missing, or there is no list. `live` false: another start has taken its place
+ */
+export async function openFirst(id: string, ms: number, live: () => boolean): Promise<void> {
+  if (stored()) { leaveLine(); return; }
+  const until = Date.now() + ms, L = await Promise.race([load(), sleep(3000).then(() => null)]);
+  if (!live()) return;
+  const list = L?.levels[id] ? inOrder(L, id)[0] : [], mine = leaveLine(new Set(list));
+  if (L?.kb && list.length) { const at = new Map(L.files.map((f, i) => [f, L.kb![i] ?? 0])); opens = list.map((f) => [f, at.get(f) ?? 0]); }
+  // (what the screen before it still wants of the scenery steps back)
+  const worth = new Map(L?.files.map((f, i) => [f, L.rank?.[i] ?? 0])), name = (u: string) => u.slice(u.lastIndexOf('/') + 1);
+  if (list.length) putOff((u) => (worth.get(name(u)) ?? 0) >= SCENERY);
+  heard = Date.now();
+  const on = () => live() && mine === turn && Date.now() < until && Date.now() - heard < DEAD, todo = list.filter((f) => !asked.has(f) || going.has(f));
+  await Promise.race([
+    // (two at a time while it is the floor: a big piece that shares the line with three others comes at the last moment, 4-9's wall did)
+    Promise.all(Array.from({ length: MANY }, async (_, k) => { while (todo.length && on()) if (k > 1 && (worth.get(todo[0]) ?? 0) < FLOOR) await sleep(100); else await one(todo.shift()!); })),
+    (async () => { while (on()) await sleep(100); })(),
+  ]);
+  // (some of it is still on its way: a browser lets only so many pictures be asked for at once, and one that is HERE waits its turn behind those that are not: 4-9's walls did. So what he stands on and what hurts is opened now, before
+  //  the level asks for the rest; held, the level's own ask finds it at once)
+  if (!live() || mine !== turn || typeof Image === 'undefined' || !list.some((f) => !asked.has(f) || going.has(f))) return;
+  held = list.filter((f) => worth.get(f)! < SCENERY && asked.has(f) && !going.has(f)).map((f) => { const im = new Image(); im.src = `${base()}assets/${f}`; return im; });
+  for (const end = Date.now() + 1500; live() && Date.now() < end && held.some((im) => !im.complete);) await sleep(30);
+  setTimeout(() => { if (mine === turn) held = []; }, 20000);
+}
+/** the pictures opened first, till the level has asked for them itself (not unpacked: nothing draws them) */
+let held: HTMLImageElement[] = [];
+/** below this worth he stands on it or climbs it (fileRank.ts) */
+const FLOOR = 2;
+/** from this worth on a picture is scenery: the card's limit may cost it */
+const SCENERY = 3;
 /**
  * While he plays `here`: once its own files are in, the `next` level's, one at a time, each only while it is `calm()`. Off when the phone asks to save data. What this gives back stops it (the level ends; what is on its way comes in)
  */
@@ -137,4 +182,4 @@ export function shareIn(have: ReadonlySet<string> = came): number | null {
   return all > 0 ? got / all : null;
 }
 /** for a test: as at the start, with this list */
-export function forget(l: Lists | null = null): void { asked.clear(); lists = l && Promise.resolve(withEvery(l)); now = null; turn++; }
+export function forget(l: Lists | null = null): void { asked.clear(); lists = l && Promise.resolve(l); opens = null; now = null; turn++; }
