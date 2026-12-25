@@ -334,6 +334,8 @@ export interface GeneratedStage {
   swoop?: import('./swoop.ts').SwoopRow;
   /** the tree of night animals (nightTree.ts; direct/lay.ts Beat.nightTree; pieces/nightTreePiece.ts) (ENG-W6LIGHTS) */
   nightTree?: import('./pieces/nightTreePiece.ts').NightTreeLaid;
+  /** the hill's shadow and the great leaves (sunLeaves.ts; direct/lay.ts Beat.sun; pieces/sunPiece.ts) (ENG-W5T) */
+  sun?: import('./pieces/sunPiece.ts').SunLaid;
   loneChairs?: import('./pieces/chairWallPiece.ts').ChairLaid[];
   fallenChairs?: import('./pieces/chairWallPiece.ts').FallenChairLaid[];
   /** the stone sentries (sentryMan.ts; direct/lay.ts Beat.sentries, run by pieces/sentryPiece.ts; ENG-W7SENTRY) */
@@ -360,6 +362,8 @@ export interface GeneratedStage {
   pictures?: import('./pieces/picturePiece.ts').PictureLaid[];
   /** the great face after the last of them (brow.ts): it ends the level by itself */
   golemBrow?: import('./brow.ts').BrowLaid;
+  /** (ENG-W5T) how far the country behind travels with him (scenery.ts Travel); unset: as everywhere */
+  travel?: import('./scenery.ts').Travel;
   /** a gray toy: drawn flat, with no paint (pieces/grayPiece.ts) */
   gray?: true | 'night';
   /** what may grow along its floors (grows.ts): [] nothing; not said: all its world has */

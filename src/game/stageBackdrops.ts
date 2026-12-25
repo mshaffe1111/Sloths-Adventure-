@@ -32,7 +32,8 @@ export const FAR_BY_STAGE: Record<number, Record<number, string>> = {
   // (World 7 is one day too, SCOUT-W6 12-24, tools/art/w7/hours.py: dawn at the shut door, gold morning, mist, rain and out into noon (level74.ts hourOut), noon, white dust, late gold,
   // blue dusk. 7-8's tower has a tall sky of its own over it, 7-10 is under the stone)
   7: { 1: 'w7dawn', 2: 'w7court', 3: 'w7long', 4: 'w7rain', 5: 'w7noon', 6: 'w7dust', 7: 'w7dusk', 8: 'w7court', 9: 'w7blue' },
-  8: { 1: 'w8dawn', 2: 'w8sunset', 3: 'w8dawn', 5: 'w8sunset', 7: 'w8night', 8: 'w8dawn', 9: 'w8night' },
+  // (8-1 is the last light, 8-2 the first stars: SCOUT-W7's w8-journey.md, the lead 12-24. ENG-W5T)
+  8: { 1: 'w8sunset', 2: 'w8night', 3: 'w8dawn', 5: 'w8sunset', 7: 'w8night', 8: 'w8dawn', 9: 'w8night' },
   9: { 1: 'w9dawn', 2: 'w9ash', 3: 'w9dawn', 5: 'w9ash', 7: 'w9night', 8: 'w9ash', 9: 'w9night' },
   // (World 10's rain falls on every stage, so its new sets are storms too: a grey gale over the pass, then the night thunderstorm at the
   // summit. w10after, the sky clearing after the storm, and w10night, the summit under clear stars (painted 2026-11-01), wait until the
@@ -41,7 +42,7 @@ export const FAR_BY_STAGE: Record<number, Record<number, string>> = {
 };
 
 /** a toy's own sky, in no level's list: his climb paints the picture, on the sunrise that lies under its ink (ENG-W6STROKE); and World 7's levels while they are played by their toys' numbers; and 8-6's own night over the sea, till the level has its number (ENG-SWIM) */
-const TOY_SKY: Record<number, Record<number, string>> = { 6: { 83: 'w6gold' }, 7: { 51: 'w7dawn', 52: 'w7court', 53: 'w7long', 54: 'w7rain', 55: 'w7noon', 56: 'w7dust', 57: 'w7dusk', 59: 'w7blue' }, 8: { 64: 'w8glide', 70: 'w8night' } };
+const TOY_SKY: Record<number, Record<number, string>> = { 6: { 83: 'w6gold' }, 7: { 51: 'w7dawn', 52: 'w7court', 53: 'w7long', 54: 'w7rain', 55: 'w7noon', 56: 'w7dust', 57: 'w7dusk', 59: 'w7blue' }, 8: { 64: 'w8glide', 70: 'w8night', 82: 'w8sunset' } };
 
 /** every far-only strip set (it has a far strip of its own, and borrows its world's middle and near strips) */
 export const FAR_ONLY: readonly string[] = [...new Set(Object.values(FAR_BY_STAGE).flatMap((m) => Object.values(m)))];

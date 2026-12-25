@@ -1,0 +1,47 @@
+/**
+ * 8-1'S PAINTED TOY PLAYED THROUGH BY TOUCH, on the real page, in its own time, from the first bough to the feather (ENG-W5T): npx vite --port 5301 --host 127.0.0.1, then
+ *   node tools/inspect/sunTouch.mjs <out dir> <upright|sideways> [style: read] [react: 9] [seed: 1]          ALL=1: a picture of everything that happens on the way too
+ * Two thumbs on the glass (touch events on the game's own touch surface): one steers, one flicks up to jump and holds. SunHand decides, from what is on the screen, nobody is ever put anywhere.
+ * It takes a picture at each thing that happens at the end, and prints when each thing of the way was, the falls, the time, and how the night stood when the star came.
+ */
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const [out, shape = 'upright', style = 'read', react = '9', seed = '1'] = process.argv.slice(2), [W, H] = shape === 'upright' ? [390, 844] : [844, 390];
+fs.mkdirSync(out, { recursive: true });
+const b = await chromium.launch(), c = await b.newContext({ viewport: { width: W, height: H }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }); await c.route(/script\.google/, (r) => r.abort());
+const p = await c.newPage(); let bad = 0; p.on('pageerror', (e) => { bad++; console.log('ERR', e.message.slice(0, 300)); });
+await p.goto('http://127.0.0.1:5301/?lessons=off&layout=0', { timeout: 200000 }); await p.waitForFunction(() => typeof window.__play === 'function', null, { timeout: 200000 });
+const eng = () => (typeof window.__engine === 'function' ? window.__engine() : window.__engine); await p.evaluate(`window.__eng = ${eng}`);
+for (let k = 0; k < 20; k++) { await p.evaluate(() => window.__play('8-82', 1)); await p.waitForTimeout(3500); if (await p.evaluate(() => window.__eng()?.currentStage?.config?.id === '8-82')) break; }
+await p.waitForFunction(() => document.documentElement.dataset.hudCard !== '1' && window.__eng().player.grounded, null, { timeout: 60000 });
+await p.evaluate(async ([style, react, seed, W, H]) => {
+  const m = await import('/tools/inspect/sunHand.ts'), e = window.__eng(), P = e.pieces.find((q) => q.kind === 'sun'), hand = new m.SunHand(P, react, style, seed), glass = document.querySelector('.touch-none.fixed.inset-0');
+  const T = window.__T = { t: 0, n: 0, marks: [], done: false, glass: !!glass }, on = new Map();
+  const fire = (type, id) => { const t = new Touch({ identifier: id, target: glass, clientX: on.get(id).x, clientY: on.get(id).y, radiusX: 8, radiusY: 8 }); if (type === 'touchend') on.delete(id); const all = [...on].map(([i, q]) => new Touch({ identifier: i, target: glass, clientX: q.x, clientY: q.y })); glass.dispatchEvent(new TouchEvent(type, { bubbles: true, cancelable: true, touches: all, targetTouches: all, changedTouches: [t] })); };
+  const down = (id, x, y) => { on.set(id, { x, y }); fire('touchstart', id); }, move = (id, dx, dy) => { const q = on.get(id); q.x += dx; q.y += dy; fire('touchmove', id); };
+  let dir = '', was = 0;
+  const thumb = (q) => {
+    const want = q.left ? 'l' : q.right ? 'r' : q.up ? 'u' : '';
+    if (want !== dir) { if (on.has(1)) fire('touchend', 1); if (want) { down(1, W * 0.28, H * 0.75); const [x, y] = want === 'l' ? [-1, 0] : want === 'r' ? [1, 0] : [0, -1]; for (let i = 0; i < 4; i++) move(1, x * 14, y * 14); } dir = want; }
+    if (q.press) { if (on.has(2)) fire('touchend', 2); down(2, W * 0.76, H * 0.75); for (let i = 0; i < 4; i++) move(2, 0, -16); } else if (on.has(2) && !q.jump) fire('touchend', 2);
+  };
+  const up = e.update.bind(e); e.update = (dt) => {
+    up(dt); if (T.done) return; T.t += dt; T.n++; thumb(hand.pad(e.player));
+    for (; was < P.log.length; was++) { const q = P.log[was]; T.marks.push({ s: +T.t.toFixed(1), what: q.what, x: Math.round(e.player.x), y: Math.round(e.player.y), night: +(P.hourBy?.()?.k ?? 0).toFixed(2) }); }
+    if (P.sun.last && P.sun.last.at >= P.sun.last.n && P.sun.last.hop > 2.6) { T.done = true; for (const id of [...on.keys()]) fire('touchend', id); }
+  };
+}, [style, Number(react), Number(seed), W, H]);
+let seen = 0, shot = 0, late = 0; const END = new Set(['out', 'star', 'holds', 'away']), t0 = Date.now(), snap = async (n) => p.screenshot({ path: `${out}/${shape}-${String(++shot).padStart(2, '0')}-${n}.png` });
+await snap('start');
+for (;;) {
+  const T = await p.evaluate(() => ({ n: window.__T.marks.length, marks: window.__T.marks, done: window.__T.done, t: window.__T.t, last: window.__eng().pieces.find((q) => q.kind === 'sun').sun.last?.stood ?? 0, glass: window.__T.glass }));
+  if (!T.glass) { console.log('no glass'); bad++; break; }
+  if (T.last > 0.2 && !late) { late = 1; await snap('in-the-last-sun'); }
+  while (seen < T.n) { const q = T.marks[seen++]; if (END.has(q.what) || (process.env.ALL && q.what !== 'petal')) await snap(q.what); }
+  if (T.done) { await snap('the-feather'); break; } if (Date.now() - t0 > 280000) { console.log('OUT OF TIME'); bad++; await snap('late'); break; }
+  await p.waitForTimeout(60);
+}
+const T = await p.evaluate(() => window.__T), n = (w) => T.marks.filter((q) => q.what === w).length; console.log(`${shape}: ${T.done ? 'to the feather' : 'NOT there'} in ${T.t.toFixed(1)} s of play (${((Date.now() - t0) / 1000).toFixed(0)} s on the clock), falls ${n('falls')}, petals ${n('petal')}, trees ${n('tree')}`);
+for (const q of T.marks.filter((r) => END.has(r.what) || r.what === 'falls')) console.log(`  ${q.s} s ${q.what} at ${q.x},${q.y}, night ${q.night}`);
+await b.close(); process.exit(bad ? 1 : 0);
