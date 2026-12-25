@@ -33,7 +33,7 @@ export const WOOD = {
   /** the old one: down his trunk, along the road, and when they are all home (px/s); her second word no sooner than this after the first (s) */
   elder: { climbs: 130, walks: 70, last: 120, hears: 700, answers: 2.6, /** he lets her finish first (s) */ waits: 1.1 },
   /** the next word no sooner than this (s), and how long it stands in the air */
-  word: { again: 0.3, /** he stands where she will say it by herself: so long she waits (s), so he can call first */ dozes: 1.7, stands: 1.25, /** called so near over a hollow, they gather in it (px) */ hollow: 130, /** the hollow itself, from its middle to each side (px): who sits there is not found */ dip: [78, 50], /** who is further off (up to so many times the hearing) has heard something, and asks */ hm: 9, /** and who is on its feet already hears him this much further: nobody is lost for being the slowest */ running: 1.6, /** whom he has not seen for so long (s) does not come to him yet */ meets: 0.4, /** he goes on, and somebody sits so far behind (px): she says so once, till they are so near again */ left: 640, near: 400 },
+  word: { again: 0.3, /** he stands where she will say it by herself: so long she waits (s), so he can call first */ dozes: 1.7, stands: 1.25, /** called so near over a hollow, they gather in it (px); and called from so near over a moth's bed, in the nearest hollow no further off than this: "call from up on a branch" is always true (DIRECT-58, 12-25) */ hollow: 130, bed: [185, 420], /** side by side in it, so far apart (px) */ side: 40, /** seen, but too far off to hear him: it comes so near by itself (px), and never so near a moth's bed, nor to a hole's edge, a pillow */ nearer: 440, shy: [150, 50], /** the hollow itself, from its middle to each side (px): who sits there is not found */ dip: [78, 50], /** who is further off (up to so many times the hearing) has heard something, and asks */ hm: 9, /** and who is on its feet already hears him this much further: nobody is lost for being the slowest */ running: 1.6, /** whom he has not seen for so long (s) does not come to him yet */ meets: 0.4, /** he goes on, and somebody sits so far behind (px): she says so once, till they are so near again */ left: 640, near: 400 },
 } as const;
 /** what she says goes with what he has just done: over something with a second hop, down off something, or nothing at all (W8-PITCH-2, 12-24) */
 export const MUMBLES = { hop: ['...two hops, Pokey...', '...left. No. Left...', '...mind the gap...'] /* (the first one says what has thrown her up: READ-2) */, /** up on the far branch by herself, for no hop of his */ far: ['...mind the gap...'], drop: ['...next branch...', '...that one\u2019s a leaf...', '...hold on tight...'], dream: ['...next branch...'], ground: ['...mm...', '...ow...', '...mmh...'] } as const;
@@ -196,7 +196,25 @@ hang: { t: number; /** the push he came with */ way: -1 | 0 | 1; /** since anybo
   /** down on the ground: a word that goes no further than her beak */
   private mumble(him: Him): WoodEvent[] { this.words.push({ x: him.x, y: him.y, t: 0, dot: true, far: 0, text: MUMBLES.ground[this.uttered.ground++ % MUMBLES.ground.length] }); return [{ what: 'mumbles', who: -1, x: him.x, y: him.y }]; }
   /** what stands in the picture, from x0 to x1: whom he sees he has met */
-  meet(x0: number, x1: number, dt: number) { for (const k of this.kids) if (k.x > x0 + 12 && k.x < x1 - 12) k.seen += dt; }
+  meet(x0: number, x1: number, dt: number) { this.sight = [x0, x1]; for (const k of this.kids) if (this.sees(k)) k.seen += dt; } private sight: [number, number] = [-Infinity, -Infinity];
+  private sees(k: Kid) { return k.x > this.sight[0] + 12 && k.x < this.sight[1] - 12; }
+  /** where they gather who are called to x */
+  private gather(x: number): number {
+    const W = WOOD.word, by = [...(this.row.hollows ?? [])].sort((a, c) => Math.abs(a - x) - Math.abs(c - x)), beds = this.row.moths.some((m) => m.floor > this.row.door.floor - 40 && Math.abs(m.x - x) < W.bed[0]); return by.find((h) => Math.abs(h - x) < (beds ? W.bed[1] : W.hollow)) ?? x;
+  }
+  /** they sit in a hollow side by side, as they come: nobody crosses anybody (so many, the n-th from the left) */
+  private row3(h: number, n: number, of: number, him?: number): number {
+    // (he stands in it himself: beside him, never behind him, as far as the grass goes)
+    const [l, r] = WOOD.word.dip, S = WOOD.word.side - 5, a = h - l + 6, b = h + r - 6; if (him !== undefined && him > a - 20 && him < b + 20) { const fit = (w: number) => (w < 0 ? 0 : Math.floor(w / S) + 1), L = fit(him - 30 - a), R = fit(b - him - 30), left = Math.min(L, Math.max(of - R, Math.min(of, Math.round((of * L) / Math.max(1, L + R))))); if (L + R >= of) return n < left ? him - 30 - (left - 1 - n) * S : him + 30 + (n - left) * S; }
+    return h + (WOOD.word.dip[1] - WOOD.word.dip[0]) / 2 + (n - (of - 1) / 2) * WOOD.word.side;
+  }
+  /** he sees it and it does not hear him: it asks, gets up and comes a bit nearer by itself, to the last grass before he hears it, past no moth, hole or pillow; so nobody walks back for it (DIRECT-58 and the lead, 12-25) */
+  private nears(who: Kid[], x: number) {
+    const W = WOOD.word, at = new Map<number, Kid[]>(); for (const k of who) { const d = x > k.x ? 1 : -1; let end = x - d * W.hollow;
+      for (const [a, off] of [...this.row.moths.filter((m) => m.floor > this.row.door.floor - 40).map((m) => [m.x, W.shy[0]]), ...(this.row.blooms ?? []).map((b) => [d > 0 ? b.hole[0] : b.hole[1], W.shy[1] + W.side]), ...(this.row.pillows ?? []).filter((q) => !this.lain.has(q)).map((q) => [q, W.shy[1] + W.side])]) if ((a - k.x) * d > 0 && (end - (a - d * off)) * d > 0) end = a - d * off;
+      const h = (this.row.hollows ?? []).filter((q) => (q - k.x) * d > 60 && (end - q) * d > -20).sort((a, b) => (b - a) * d)[0], to = h ?? ((x - d * W.nearer - end) * d < 0 ? x - d * W.nearer : end); if ((to - k.x) * d > 60) at.set(to, [...(at.get(to) ?? []), k]); }
+    for (const [to, all] of at) all.sort((a, b) => a.x - b.x).forEach((k, n) => { k.to = this.row.hollows?.includes(to) ? this.row3(to, n, all.length) : to + (n - (to < x ? all.length - 1 : 0)) * W.side; k.mode = 'comes'; k.t = 0; });
+  }
   /** his voice */
   tap(him: Him): WoodEvent[] { return this.speak(him.x, him.y, false); }
   /** a word at (x, y): who hears it comes */
@@ -205,15 +223,16 @@ hang: { t: number; /** the push he came with */ way: -1 | 0 | 1; /** since anybo
     this.last[dot ? 'dot' : 'him'] = this.t; const n = dot ? this.said++ : this.calls++, out: WoodEvent[] = [{ what: dot ? 'word' : 'call', who: n, x, y }], hears = (q: { x: number; y: number }) => Math.hypot(q.x - x, q.y - y) <= far;
     this.words.push({ x, y, t: 0, dot, far, text: dot ? MUMBLES[why][this.uttered[why]++ % MUMBLES[why].length] : 'Come!' });
     // (they gather in the hollow, if there is one right there)
-    const nest = this.nest = [...(this.row.hollows ?? [])].sort((a, c) => Math.abs(a - x) - Math.abs(c - x)).find((h) => Math.abs(h - x) < WOOD.word.hollow) ?? x, B = this.hang && !dot ? this.hang.at : undefined; let i = 0; const bed = B || dot ? undefined : this.kids.find((k) => k.asleep && Math.abs(k.x - x) < WOOD.pillow.beside && Math.abs(k.y - y) < 60); const first = !dot && this.calls === 1, seats: number[] = []; if (B) { this.hang!.quiet = 0; this.hang!.called = true; }
+    const nest = this.nest = this.gather(x), grass = !!this.row.hollows?.includes(nest), come: Kid[] = [], wait: Kid[] = [], B = this.hang && !dot ? this.hang.at : undefined; let i = 0; const bed = B || dot ? undefined : this.kids.find((k) => k.asleep && Math.abs(k.x - x) < WOOD.pillow.beside && Math.abs(k.y - y) < 60); const first = !dot && this.calls === 1, seats: number[] = []; if (B) { this.hang!.quiet = 0; this.hang!.called = true; }
     for (const k of [...this.kids].sort((a, b) => +a.light - +b.light || Math.abs(a.x - x) - Math.abs(b.x - x))) { // (the littlest always sits hindmost)
       const off = Math.hypot(k.x - x, k.y - y) - (dot ? 0 : WOOD.hears.more); if (k.mode !== 'sits' && k.mode !== 'comes') continue; if (k.seen < WOOD.word.meets) { if (!k.asleep && off < far * WOOD.word.hm) k.hm = 1.9; continue; } if (k.asleep) { if (off <= far) this.ask(k); continue; }
-      if (off > (k.mode === 'comes' ? far * WOOD.word.running : far)) { if (off < far * WOOD.word.hm) k.hm = 1.9; continue; }
+      if (off > (k.mode === 'comes' ? far * WOOD.word.running : far)) { if (off < far * WOOD.word.hm) k.hm = 1.9; if (!dot && k.mode === 'sits' && this.sees(k)) wait.push(k); continue; }
       // (he stands beside her who sleeps, and somebody awake sits by: over her, to her other side, wherever he stands and whichever side they are on; her own line asks for just that. DIRECT-56, 12-25)
       if (bed && !(k.mode === 'comes' && (k.to - bed.x) * (k.x - bed.x) < 0) && Math.abs(k.x - bed.x) < WOOD.pillow.beside * 2) { const side = k.x < bed.x ? 1 : -1; k.to = bed.x + side * (52 + 27 * i++); k.mode = 'comes'; k.t = 0; k.hm = 0; continue; }
       // (over him, from the bloom; else beside him, never behind him: on the side it came from, the next on the other)
-      k.to = B ? this.over(k, B, i) : nest + spot(this.seat(k.x < nest - 40 && !first ? -1 : 1, seats)) + (first ? 26 : 0) /* (his very first call: it runs right past him and sits where all of it is seen) */ /* (who sat right by him already goes round him, on the door's side: no call ever leads back) */; i++; k.mode = 'comes'; k.t = 0; k.hm = 0;
+      k.to = B ? this.over(k, B, i) : nest + spot(this.seat(k.x < nest - 40 && !first ? -1 : 1, seats)) + (first ? 26 : 0) /* (his very first call: it runs right past him and sits where all of it is seen) */ /* (who sat right by him already goes round him, on the door's side: no call ever leads back) */; i++; k.mode = 'comes'; k.t = 0; k.hm = 0; if (!B) come.push(k);
     }
+    if (grass && !B) come.sort((a, b) => a.x - b.x).forEach((k, n) => { k.to = this.row3(nest, n, come.length, y > this.row.door.floor - 40 ? x : undefined); }); if (wait.length) this.nears(wait, x);
     // (one of the moths right there; the next beside it on the same bough, like birds on a wire)
     const top = this.hang ? this.hang.at.y - 6 : y, taken: number[] = [];
     for (const [j, m] of [...this.moths.entries()].sort((a, b) => Math.abs(a[1].x - x) - Math.abs(b[1].x - x))) {
