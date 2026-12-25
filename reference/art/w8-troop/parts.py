@@ -82,12 +82,18 @@ for pale, s in ((False, ''), (True, 'P')):
     im, x, y = strip(cut(HAND[0], HAND[1], pale), HAND[2], HAND[3], 17, .62, over=6); put('hand' + s, im, x, y)
     im, x, y = strip(cut(LEG[0], LEG[1], pale), LEG[3], LEG[2], 42, .8, over=8); put('leg' + s, im, x, y)
     t = tail(pale); put('tail' + s, t, t.width / 2, 0)
-    for n in ('calm', 'joy') + (('giggle', 'helpless') if pale else ()): im, x, y = head(n, pale); put(n + s, im, x, y)
-    for n, f in (('iris', iris), ('lid', lid)): im = f(pale); put(n + s, im, im.width / 2, im.height / 2)
+    for n in ('calm', 'joy') + (('giggle', 'helpless') if pale else ()): 
+        # (each face with its eyes in it already, but for the pupils, which look; `shut`: asleep, or in a blink; `old`: the lids a third down)
+        for name, down in ((n, 0),) + (((('shut', 1), ('old', .34))) if n == 'calm' else ()):
+            im, x, y = head(n, pale); under = Image.new('RGBA', im.size, (0, 0, 0, 0)); ball, l = iris(pale), lid(pale); sh = lidshade()
+            for ex, ey in eyes_of(n):
+                at = (round(x + ex * K - ball.width / 2), round(y + ey * K - ball.height / 2)); under.alpha_composite(ball, at); under.alpha_composite(sh, at)
+                if down: h = max(1, round(l.height * down)); q = l.resize((l.width, h), Image.LANCZOS); under.alpha_composite(q, (at[0], at[1] + l.height - h))
+            under.alpha_composite(im); put(name + s, under, x, y)
 # the old one, sitting: World 4's sitting monkey without the arm it points with, its shouting face changed for the quiet one; a grey beard out of World 4's own tuft of hair
 for s, sit in [(s, cut('capScreech', [(33, 69), (46, 70.5), (60, 70), (69, 71), (76, 76), (80, 90), (100, 86), (104, 104), (112, 114), (112, 126), (0, 126), (-2, 92), (12, 74), (24, 68)], s == 'P')) for s in ('', 'P')]: sk = .74; put('sit' + s, sit.convert('RGBa').resize((int(sit.width * sk * K / Z), int(sit.height * sk * K / Z)), Image.LANCZOS).convert('RGBA'), 54 * sk * K, 124 * sk * K)
 b = cut('capStartled', [(56, 9), (62, 0), (68, -1), (80, 1), (84, 10), (78, 15), (62, 15)], True); b = b.crop((54 * Z, 0, 88 * Z, 16 * Z)).transpose(Image.FLIP_TOP_BOTTOM); b = b.resize((int(b.width * .62 * K / Z), int(b.height * .95 * K / Z)), Image.LANCZOS); put('beard', b, b.width / 2, 2)
-for n, f in (('pupil', pupil), ('shade', lidshade), ('glint', glint)): im = f(); put(n, im, im.width / 2, im.height / 2)
+im = pupil(); g_ = glint(); im.alpha_composite(g_, (round(im.width * (.5 - .26)) - g_.width // 2, round(im.height * (.5 - .32)) - g_.height // 2)); put('pupil', im, im.width / 2, im.height / 2)
 # POKEY, held: the hanging picture of November, its fingers back at the hand they were cut from (a vine lay between); head, arms and the rest apart
 H = Image.open(A + 'hd.png').convert('RGBA'); hk = .24; Q = 4
 def hcut(poly, im=H):
@@ -98,7 +104,11 @@ def plain(poly, n, ax, ay): im = hcut(poly); w, h = int(im.width * hk * K / Q), 
 plain([(108, 150), (133, 141), (160, 132), (205, 132), (212, 150), (212, 180), (222, 230), (216, 300), (205, 330), (206, 385), (100, 385), (98, 330), (92, 262), (94, 220), (106, 196), (110, 178)], 'hisBody', 165, 12)
 plain([(98, 104), (98, 78), (108, 56), (130, 42), (150, 36), (164, 24), (190, 26), (200, 44), (208, 58), (216, 77), (234, 80), (234, 100), (230, 114), (222, 128), (208, 139), (196, 144), (170, 146), (146, 144), (134, 141), (120, 124)], 'hisHead', 165, 12)
 # the wood: a bough's log, the bank, the mossy bough, ART-W6's crowns (those without strands)
-kit = Image.open(A + 'kit.webp').convert('RGBA'); put('log', kit.crop((848, 612, 1428, 816)), 0, 60, 1.1); bank = np.asarray(kit.crop((0, 622, 560, 866))).astype(float).copy(); bk = np.clip((np.arange(bank.shape[0]) - 96) / (bank.shape[0] - 104), 0, 1)[:, None, None]; bk = bk * bk * (3 - 2 * bk); bank[..., :3] = bank[..., :3] * (1 - bk) + np.array([11, 21, 38.]) * bk; put('bank', Image.fromarray(bank.astype(np.uint8), 'RGBA'), 0, 32, 1.0); put('bough', Image.open(A + 'roost.webp').convert('RGBA').crop((0, 0, 482, 150)), 236, 44, 3.1)
+kit = Image.open(A + 'kit.webp').convert('RGBA'); put('log', kit.crop((848, 612, 1428, 816)), 0, 60, 1.1); bank = np.asarray(kit.crop((0, 622, 560, 866))).astype(float).copy(); bk = np.clip((np.arange(bank.shape[0]) - 96) / (bank.shape[0] - 104), 0, 1)[:, None, None]; bk = bk * bk * (3 - 2 * bk); bank[..., :3] = bank[..., :3] * (1 - bk) + np.array([11, 21, 38.]) * bk; put('bank', Image.fromarray(bank.astype(np.uint8), 'RGBA'), 0, 32, 1.0); 
+# the bough of one alone: no twig (nothing thin hangs in the air), a short thick log of the same wood, its own two ends brought together
+lg = kit.crop((848, 612, 1428, 816)); W_ = 300; lf = np.asarray(lg.crop((0, 0, 170, 204)).convert('RGBa')).astype(float); rt = np.asarray(lg.crop((580 - 170, 0, 580, 204)).convert('RGBa')).astype(float); st = np.zeros((204, W_, 4)); st[:, :150] = lf[:, :150]; st[:, 150:] = rt[:, 20:]
+for i in range(40): q = i / 39; q = q * q * (3 - 2 * q); st[:, 130 + i] = lf[:, 130 + i] * (1 - q) + rt[:, i] * q
+put('bough', Image.fromarray(st.astype(np.uint8), 'RGBa').convert('RGBA'), W_ / 2, 60, 1.9)
 CR = Image.open(A + 'crowns.webp').convert('RGBA'); CJ = json.load(open(A + 'crowns.json'))['crowns']
 for n in ('ceiba', 'mangrove', 'fig', 'bush'): b = CJ[n]['box']; c = CR.crop((b[0], b[1], b[0] + b[2], b[1] + b[3])); put('crown_' + n, c, b[2] / 2, 0, 1.6); q = c.resize((b[2] // 2, b[3] // 2), Image.LANCZOS); r_, g_, b_, a_ = q.split(); put('far_' + n, Image.merge('RGBA', (r_.point(lambda v: int(v * .42)), g_.point(lambda v: int(v * .46)), b_.point(lambda v: int(v * .56)), a_)), b[2] / 4, 0, .8)
 # the sheet

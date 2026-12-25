@@ -20,6 +20,8 @@ export const CHAIN = {
   out: 0.86, reach: 70,
   /** she takes her place in the chain in this long (s) */
   joins: 0.42,
+  /** and it draws him up again, along its own line, in this long when one is stolen out of it (s) */
+  shrinks: 0.5,
   /** how hard a chain throws him; and the whole chain, let go at once: hard, and falling slowly, right across the moon */
   /** before the whole chain is let go, the picture goes over to where it will come down, and back (s) */
   looks: 1.6,
