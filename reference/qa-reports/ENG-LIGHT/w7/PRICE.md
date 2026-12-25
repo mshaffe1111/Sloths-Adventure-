@@ -76,12 +76,14 @@ Over 85 ms: 7-6 sideways 6, now none in both walks; 7-2 sideways 8, now none in 
 - **7-2**: a square of the ground takes its own part of a bank's painted underside, not all of a wide one. At 22 places at most 5 px of 1.3 million off, by 1 of 255.
 - **The stone sentries through the finest filter** (8ca3416c5): 0 to 0.5 ms a frame. All ten levels looked through for others, both ways: `finest-filter/worst-five.png`.
 
+- **7-4's start** (116d7660e): the slide made its pictures ready eight times over, one every fourth frame, from the moment the title card opened: frames of 50 to 115 ms for 1.1 to 1.3 s at every start (two starts in the real page). Now under the title card: 8 of 8 ready as it opens, no frame over 60 ms among the first 45. The walks above never showed it, they begin with the level warm. **It is in 0.10.24 as it ships.** How much longer the card stays up: not timed.
+
 **Lock, seeds, draw check: NOT RUN** (this session may not run them).
 
 Tried and thrown out: 7-6's carving board through the plain filter (31.8 against 31.6 ms); the plain filter farther out (LEAN_FROM 0.8: the sentries turn grainy).
 
 Still to do:
-the single long frames in 7-4 (x 3,329 the floor breaks; x 7,371 y 5,402; x 6,631 y 7,336) and 7-7 (x 1,693, x 984).
+the first second of the other nine levels after the title card; darkBots.test.ts on 9eb0caf9a, if it is not through tonight; three walks each way of 7-4 and 7-7 and a cure only for a frame that comes back: the single long frames in 7-4 (x 3,329 the floor breaks; x 7,371 y 5,402; x 6,631 y 7,336) and 7-7 (x 1,693, x 984).
 
 ---
 Below: the first sheet, 12-23, on gray levels. **Its numbers are too low for a painted level: a gray one draws no edge shade.**
