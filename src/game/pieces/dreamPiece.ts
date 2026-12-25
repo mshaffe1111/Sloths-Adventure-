@@ -588,7 +588,7 @@ export class DreamPiece implements StagePiece {
         if (front) return;
         if (on) this.shuts = { i, at: host.t };
         const left = !on && this.shuts?.i === i ? Math.max(0, 1 - (host.t - this.shuts.at) / 0.5) : 0, T = this.tapir, calls = !on && this.world === 'awake' && T && Math.abs(T.x - q.x) > 300 && Math.abs(host.player.x - q.x) < 800 && host.player.y > q.y + DREAM.arm + 120 && host.player.y < q.y + DREAM.arm + 320;
-        art.flower(c, x, y, on ? Math.max(0.05, o) : left > 0 ? left * left * (3 - 2 * left) : calls ? 0.35 + 0.3 * Math.sin(host.t * 5) : 0.1 * near * (1 + Math.sin(host.t * 4)), on, u, host.t); return;
+        art.flower(c, x, y, on ? Math.max(0.05, o) : left > 0 ? left * left * (3 - 2 * left) : calls ? 0.35 + 0.3 * Math.sin(host.t * 5) : 0.1 * near * (1 + Math.sin(host.t * 4)), on, u, host.t, !!this.row.bare && this.world === 'awake'); return;
       }
       if (!front) {
         c.strokeStyle = '#5f8f5a'; c.lineWidth = 7; c.beginPath(); c.moveTo(q.x, y - 150); c.quadraticCurveTo(q.x, y - 60, x, y); c.stroke();

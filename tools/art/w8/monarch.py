@@ -93,6 +93,9 @@ q = np.asarray(page, float); q[..., :3] = (q[..., :3] - 128) * 1.12 + 128 + np.a
 F = A('props/dot-props.webp').crop((1055, 529, 1251, 741)).rotate(32, Image.BICUBIC, expand=True); F = F.crop(F.getbbox()); F = F.resize((round(F.width * 170 / F.height), 170), Image.LANCZOS)
 tint = lambda im, c: Image.fromarray(np.concatenate([(np.asarray(im, float)[..., :3] * np.array(c)).clip(0, 255), np.asarray(im, float)[..., 3:]], -1).astype('uint8'), 'RGBA')
 
+# THE PLACE SHE WILL HANG AT: only her outline, a breath of moonlight, as 8-2 shows the boughs of the other world
+al = np.maximum(np.asarray(bat.getchannel('A'), float), 0); ga = Image.fromarray(al.astype('uint8')).filter(ImageFilter.GaussianBlur(1.5)).point(lambda v: 255 if v > 110 else 0); big_ = ga.filter(ImageFilter.MaxFilter(7)); thin_ = ga.filter(ImageFilter.MinFilter(5)); ln = (np.asarray(big_, float) - np.asarray(thin_, float)); ln = np.asarray(Image.fromarray(ln.clip(0, 255).astype('uint8')).filter(ImageFilter.GaussianBlur(1.6)), float); gl = np.asarray(big_.filter(ImageFilter.GaussianBlur(7)), float) * .16
+ghost = Image.fromarray(np.dstack([np.full(ln.shape, 226.), np.full(ln.shape, 222.), np.full(ln.shape, 255.), np.maximum(ln * .95, gl)]).clip(0, 255).astype('uint8'), 'RGBA')
 # Dot with a wing over her eyes: she cannot look (characters/dot-perch-atlas.webp: her own wing, lifted)
 B = A('characters/dot-perch-atlas.webp'); d0 = B.crop((264, 210, 528, 420)); d2 = B.crop((528, 210, 792, 420)); W0 = mul(d2, poly([(48, 100), (70, 88), (120, 82), (160, 84), (176, 100), (172, 128), (150, 144), (122, 142), (80, 126), (50, 112)], d2.size, 1.0))
 T = Image.new('RGBA', (264, 250)); T.paste(W0, (0, 40)); T = T.rotate(-62, Image.BICUBIC, center=(160, 150)); hid = Image.new('RGBA', (264, 250)); hid.paste(d0, (0, 40)); hid = Image.alpha_composite(hid, T)
@@ -104,7 +107,7 @@ add('body-h', moon(body, True), -AX, -AY); add('body-u', moon(up(body), True), -
 add('fold-h', moon(wing, True), -AX, -AY); add('fold-u', moon(up(wing), True), -(250 - AX), -(H - AY))
 EX, EY = 212, 370
 add('ear-h', moon(ear, True), -EX, -EY); add('ear-u', moon(up(ear), True), -(W - EX), -(H - EY)); add('wrap', moon(wrap, True, 9), -AX, -AY); add('claw', moon(claw, True), -178, -386); add('yawn-h', yawn, -20, -22); add('yawn-u', up(yawn), -20, -22)
-add('dotHid', hid, -126, -247)
+add('ghost', ghost, -AX, -AY); add('dotHid', hid, -126, -247)
 # HIS LIDS, from inside: the dark fur round his own eyes (w8/mountain.webp, ART-W6), a tile that meets itself, dimmed for the night
 M = A('w8/mountain.webp').crop((1190, 540, 1400, 760)).filter(ImageFilter.GaussianBlur(.5)); q = np.asarray(M, float)[..., :3]; low = np.asarray(M.filter(ImageFilter.GaussianBlur(40)), float)[..., :3]; q = (q - low) * .9 + low.mean((0, 1)); q = q * .72 + np.array([4, 2, 10]); q = np.concatenate([np.concatenate([q, q[:, ::-1]], 1), np.concatenate([q[::-1], q[::-1, ::-1]], 1)], 0); fur8 = Image.fromarray(np.dstack([q.clip(0, 255), np.full(q.shape[:2], 255)]).astype('uint8'), 'RGBA'); add('lidfur', fur8, 0, 0)
 # HER BED: the wood's own moss and small flowers (blooms.webp mossA), thin at both ends
@@ -115,7 +118,7 @@ add('spread-u', moon(spread, True), -215 * 1.3, -110 * 1.3); s2 = spread.transpo
 
 if __name__ == '__main__':
     # (what is only ever seen small is kept small: a big picture shrunk every frame is what a phone pays for)
-    LESS = {'eye': .55, 'half': .55, 'page': .7, 'plumeGold': .55, 'plumeWhite': .55, 'dotHid': .5, 'claw': .8, 'yawn-h': .8, 'yawn-u': .8, 'bed': .75}; full = {n: q[0].size for n, q in parts.items()}
+    LESS = {'eye': .55, 'half': .55, 'page': .7, 'plumeGold': .55, 'plumeWhite': .55, 'dotHid': .5, 'claw': .8, 'ghost': .6, 'yawn-h': .8, 'yawn-u': .8, 'bed': .75}; full = {n: q[0].size for n, q in parts.items()}
     for n, k in LESS.items(): im, *r = parts[n]; parts[n] = (im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS), *r)
     x = y = h = 0; at = {}; WID = 1400
     for n, (im, *_r) in parts.items():

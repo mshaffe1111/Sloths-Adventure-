@@ -115,6 +115,21 @@ export function hisEye(c: G, x: number, y: number, w: number, shut: boolean) { c
 export const point = (c: G, x: number, y: number, r: number, a: number, cold: boolean) => mini(c, cold ? 'cold' : 'dot', 14, (g, m) => D.put(g, cold ? 'halo' : 'warm', m, m, false, 0.073), x, y, (r * 6.53) / 14, a * 1.35, 1.4);
 /** he himself in his sleep: a soft light that comes and goes with his breath; no ring */
 export const asleepHere = (c: G, x: number, y: number, big: number, t: number, a: number) => { D.put(c, 'halo', x, y, false, big * (1.25 + 0.14 * Math.sin(t * 1.9)), a * 0.75); };
+/** where she comes next: her outline, faint, and it stays till she is there */
+export const ghost = (c: G, x: number, y: number, a: number) => S.put(c, 'ghost', x, y, false, K, a);
+/** light that goes out towards the trunk she hangs by (made once each; `side`: which way from her it shines) */
+const fades = new Map<string, CanvasGradient>();
+function faded(c: G, rgb: string, a: number, side: number) {
+  const key = `${rgb}|${a}|${side}`; let q = fades.get(key);
+  if (!q) { q = c.createLinearGradient(0, 0, side * 130, 0); q.addColorStop(0, `rgba(${rgb}, 0)`); q.addColorStop(0.25, `rgba(${rgb}, ${a * 0.12})`); q.addColorStop(1, `rgba(${rgb}, ${a})`); fades.set(key, q); }
+  return q;
+}
+/** how far she hears, on the side of her ear: a half round of light, `r` px, out from (x, y); no edge down its middle */
+export function hears(c: G, x: number, y: number, r: number, side: 1 | -1, a: number, gold: boolean, /** only its rim, so wide; 0: all of it, filled */ wide: number) {
+  const rgb = gold ? '255, 224, 150' : '245, 242, 255', from = side > 0 ? -Math.PI / 2 : Math.PI / 2, was = c.globalAlpha; c.save(); c.translate(x, y); c.globalAlpha = was * a; c.beginPath(); c.arc(0, 0, r, from, from + Math.PI);
+  if (!wide) { c.closePath(); c.fillStyle = faded(c, rgb, 1, side); c.fill(); } else for (let k = 5; k >= 0; k--) { c.lineWidth = wide * (0.5 + 0.22 * k * k); c.strokeStyle = faded(c, rgb, k ? 0.09 : 0.75, side); c.stroke(); }
+  c.restore();
+}
 /** a breath of light on its way out from somebody: no line drawn with a compass */
 export function breath(c: G, x: number, y: number, r: number, from: number, to: number, wide: number, a: number, gold = false) {
   c.save(); c.lineCap = 'round'; c.beginPath(); c.arc(x, y, r, from, to); const was = c.globalAlpha; c.globalAlpha = was * a; for (let k = 5; k >= 0; k--) { c.lineWidth = wide * (0.5 + 0.22 * k * k); c.strokeStyle = gold ? `rgba(255, 224, 150, ${k ? 0.09 : 0.7})` : `rgba(240, 236, 255, ${k ? 0.08 : 0.6})`; c.stroke(); } c.restore();

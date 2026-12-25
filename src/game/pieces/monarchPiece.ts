@@ -325,6 +325,7 @@ export class MonarchPiece implements StagePiece {
     c.save(); c.translate(-v.x, -v.y);
     const m = this.m, p = host.player, t = host.t, R = this.row, flies = m.mode === 'comes' || m.mode === 'stands';
     // fireflies: they go out one after another where somebody passes
+    const R3 = this.r3, goal = this.paint && R3 && R3.known === R3.k && !R3.has && (R3.mode === 'comes' || R3.mode === 'hangs') ? R3.stop(R3.k) : null;
     if (this.off) this.where(c, host);
     else for (let i = 0; i < 110; i++) {
       // (after the ninth page they come and sit down on her, one at a time)
@@ -333,7 +334,9 @@ export class MonarchPiece implements StagePiece {
       if (x < v.x || x > v.x + v.w || y < v.y || y > v.y + v.h) continue;
       const a = flies ? Math.max(0, Math.min(1, (Math.hypot(x - m.x, y - m.y) - 90) / 90)) : 1;
       if (a <= 0) continue;
-      if (this.paint) { art.fly(c, x + Math.sin(t * 0.7 + i) * 5, y + Math.cos(t * 0.9 + i) * 4, a * (0.65 + 0.35 * Math.sin(t * 2 + i)) * (1 - 0.35 * sits), sits); continue; }
+      // (round three: where she comes next no other light stands in the way of the ring)
+      const clear = goal ? Math.max(0, Math.min(1, (Math.hypot(x - goal.x, (y - goal.y - 66) * 0.8) - 95) / 60)) : 1; if (clear <= 0) continue;
+      if (this.paint) { art.fly(c, x + Math.sin(t * 0.7 + i) * 5, y + Math.cos(t * 0.9 + i) * 4, a * (0.65 + 0.35 * Math.sin(t * 2 + i)) * (1 - 0.35 * sits) * clear, sits); continue; }
       c.globalAlpha = a * (0.45 + 0.35 * Math.sin(t * 2 + i)); c.fillStyle = C.light; c.beginPath(); c.arc(x + Math.sin(t * 0.7 + i) * 5, y + Math.cos(t * 0.9 + i) * 4, 3.4, 0, 7); c.fill();
     }
     // (he goes on missing her up there: they run up the steps, one after another)
@@ -384,7 +387,7 @@ export class MonarchPiece implements StagePiece {
     else if (R.shown && R.mode === 'comes') { c.globalAlpha = 0.9; c.fillStyle = C.light; c.beginPath(); c.arc(R.x, R.y, 8 + 2 * Math.sin(t * 6), 0, 7); c.fill(); c.globalAlpha = 0.35; c.beginPath(); c.arc(R.x, R.y, 20, 0, 7); c.fill(); c.globalAlpha = 1; }
     if (R.known !== R.k || (R.mode !== 'comes' && R.mode !== 'hangs') || R.has) return;
     const q = R.stop(R.k), left = R.mode === 'comes' ? R.eta / R.flies : 0, x = q.x, y = q.y + 62, ex = x < v.x + 20 ? -1 : x > v.x + v.w - 20 ? 1 : 0, ey = y < v.y + 90 ? -1 : 0;
-    if (!ex && !ey && this.paint) { art.ring(c, x, y + 4, 54, 80, left, t); return; }
+    if (!ex && !ey && this.paint) { art.ghost(c, q.x, q.y, 0.62); art.ring(c, x, y + 4, 58, 84, left, t); return; }
     if (!ex && !ey) { c.strokeStyle = C.line; c.lineWidth = 3; c.setLineDash([0.1, 10]); c.beginPath(); c.ellipse(x, y, 40, 66, 0, 0, 7); c.stroke(); c.setLineDash([]); c.strokeStyle = C.gold; c.lineWidth = 4; c.beginPath(); c.ellipse(x, y, 50, 78, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * left); c.stroke(); return; }
     const X = Math.max(v.x + 44, Math.min(v.x + v.w - 44, x)), Y = Math.max(v.y + 150, Math.min(v.y + v.h * 0.6, y));
     if (this.paint) { art.spot(c, X, Y, 30); art.ring(c, X, Y, 32, 32, left, t); } else {
@@ -396,10 +399,10 @@ export class MonarchPiece implements StagePiece {
   private hearing(c: Ctx, x: number, y: number, t: number) {
     const m = this.m, R = MONARCH.hears, a = m.ear > 0 ? -Math.PI / 2 : Math.PI / 2, half = (r: number) => { c.beginPath(); c.arc(x, y, r, a, a + Math.PI); }, white = m.looks || m.stir > 0.66;
     if (this.paint) {
-      c.fillStyle = '#ffffff'; c.globalAlpha = 0.09; half(R); c.closePath(); c.fill();
-      if (m.stir > 0) { c.globalAlpha = 0.22; c.fillStyle = white ? '#ffffff' : C.gold; half(R * (m.looks ? 1 : m.stir)); c.closePath(); c.fill(); }
-      c.globalAlpha = 1; for (let i = 0; i < 3; i++) { const u = (t * 0.45 + i / 3) % 1; art.breath(c, x, y, 50 + (R - 50) * u, a, a + Math.PI, 3 - u, 0.6 * Math.min(1, u * 5)); }
-      art.breath(c, x, y, R, a, a + Math.PI, m.stir > 0 ? 6 : 4, 1, !white); return;
+      const side = m.ear > 0 ? 1 : -1; c.globalAlpha = 1; art.hears(c, x, y, R, side, 0.1, false, 0);
+      if (m.stir > 0) art.hears(c, x, y, R * (m.looks ? 1 : m.stir), side, 0.24, !white, 0);
+      for (let i = 0; i < 3; i++) { const u = (t * 0.45 + i / 3) % 1; art.hears(c, x, y, 50 + (R - 50) * u, side, 0.6 * Math.min(1, u * 5), false, 3 - u); }
+      art.hears(c, x, y, R, side, 1, !white, m.stir > 0 ? 6 : 4); return;
     }
     c.fillStyle = '#ffffff'; c.globalAlpha = 0.1; half(R); c.closePath(); c.fill();
     if (m.stir > 0) { c.globalAlpha = 0.3; c.fillStyle = white ? '#ffffff' : C.gold; half(R * (m.looks ? 1 : m.stir)); c.closePath(); c.fill(); }

@@ -38,12 +38,14 @@ function ramp(c: G, from: string, to: string, x: number, y: number, w: number, h
   if (w > 0 && h > 0) c.drawImage(q, 0, a * 256, 2, Math.max(0.5, (b - a) * 256), x, y, w, h);
 }
 /** a column that meets itself, from `top` on, `w` wide: only what is seen of it */
-function run(c: G, n: Part, v: View, x: number, w: number, top: number, low: number) {
+function run(c: G, n: Part, v: View, x: number, w: number, top: number, low: number, /** see-through: its pieces meet on whole px of the glass, and none lies over the next, or their seam is a line */ thin = false) {
   const p = S.part(n); if (!p) return;
   const h = (p.h * w) / p.w, y0 = Math.max(top, v.y - 50), y1 = Math.min(low, v.y + v.h + 50);
   if (y1 <= y0) return;
+  const m = thin && c.getTransform ? c.getTransform() : null, whole = (q: number) => (m && m.d ? (Math.round(q * m.d + m.f) - m.f) / m.d : q);
   for (let y = top + Math.floor((y0 - top) / h) * h; y < y1; y += h) {
     const a = Math.max(y, top), b = Math.min(y + h, low), k = p.c.height / h;
+    if (thin) { const A = whole(a), B = whole(b); c.drawImage(p.c, 0, (a - y) * k, p.c.width, (b - a) * k, x, A, w, B - A); continue; }
     c.drawImage(p.c, 0, (a - y) * k, p.c.width, (b - a) * k, x, a, w, b - a + 0.6);
   }
 }
@@ -81,7 +83,7 @@ export function sky(c: G, v: View, t: number, side: Side, ground: number) {
 }
 /** the tree, behind; asleep it goes down into a cloud */
 export function tree(c: G, v: View, q: readonly [number, number, number, number], side: Side, /** far behind, so that what he stands on stands out before it */ far = false) {
-  if (far && side === 'dream') { const was = c.globalAlpha; c.globalAlpha = was * 0.42; tree(c, v, q, side); c.globalAlpha = was; return; }
+  if (far && side === 'dream') { const was = c.globalAlpha; c.globalAlpha = was * 0.42; if (q[0] < v.x + v.w + 40 && q[0] + q[2] > v.x - 40) run(c, 'treeD', v, q[0], q[2], q[1], q[1] + q[3], true); c.globalAlpha = was; return; }
   if (q[0] < v.x + v.w + 40 && q[0] + q[2] > v.x - 40) run(c, side === 'dream' ? 'treeD' : 'treeA', v, q[0], q[2], q[1], q[1] + q[3]);
 }
 export const cloudBefore = (c: G, v: View, t: number) => bank(c, v, 'cloud2', v.x * 0.5 + 500 - t * 7, v.y + v.h * 0.79, '250, 236, 255');
@@ -190,9 +192,16 @@ export function stem(c: G, x: number, y: number, bx: number, side: Side, /** it 
   c.save(); c.transform(1, 0, (bx - x) / 284, 1, x, y - 300); c.drawImage(q, -20, 0, 40, 290); c.restore();
 }
 /** `o`: how wide it stands, 0 a bud; `big`: he hangs in it */
-export function flower(c: G, x: number, y: number, o: number, big: boolean, warm: number, t: number) {
+let paleBud: { of: HTMLCanvasElement; c: HTMLCanvasElement } | null = null;
+/** a bud in the moon: a shade lighter than the trees behind it (made once) */
+function budInMoon(c: G, x: number, y: number) {
+  const p = S.part('bud'); if (!p) return;
+  if (paleBud?.of !== p.c) { const q = document.createElement('canvas'); q.width = p.c.width; q.height = p.c.height; const g = q.getContext('2d'); if (!g) return; g.drawImage(p.c, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(255, 226, 244, 0.5)'; g.fillRect(0, 0, q.width, q.height); paleBud = { of: p.c, c: q }; }
+  c.drawImage(paleBud.c, x + p.x, y + p.y, p.w, p.h);
+}
+export function flower(c: G, x: number, y: number, o: number, big: boolean, warm: number, t: number, moon = false) {
   S.put(c, warm > 0 ? 'warm' : 'halo', x, y + (big ? 60 : 14), false, big ? 1.5 + 0.5 * warm : 0.62 + 0.05 * Math.sin(t * 1.7), big ? 1 : 0.75);
-  if (o <= 0.02) { S.put(c, 'bud', x, y, false, 1); return; }
+  if (o <= 0.02) { if (moon) { S.put(c, 'halo', x, y + 14, false, 0.5, 0.6); budInMoon(c, x, y); } else S.put(c, 'bud', x, y, false, 1); return; }
   c.save(); c.translate(x, y - 40); c.scale(0.36 + 0.64 * o, 0.7 + 0.3 * o); S.put(c, 'open', 0, 40, false, 1); c.restore();
 }
 export const mango = (c: G, x: number, y: number, side: Side, n: number, t: number) => {

@@ -1,4 +1,13 @@
 # 8-10, the Monarch, in paint (DIRECT-62, 12-25, 3:50 PM ET)
+## Third pass, 5:04 PM ET: DIRECT-64's four cures (their YES: t-direct-64 d9efa860b)
+1. **Round three, awake** (`where-she-comes-next.jpg`): the place she comes to next keeps her faint outline to the end, and no firefly stands in front of it.
+2. **The line across the pale trunk** in the dream (`direct-64s-four-cures.jpg`): gone. It was mine, not 8-2's: the trunk is drawn half see-through, and its pieces lay half a px over one another.
+3. **Her half ring** goes out softly at the trunk.
+4. **Closed flowers, awake:** a shade lighter than the trees.
+
+Checked again: drawcheck on 8-70, 8-71, 8-72 PASS (at most 3.5 screens, 20 shrunk of 32); 80 tests of the Monarch and the dream; by touch on the built page all won: Normal upright two and three, sideways two and three; Easy upright one and three, sideways two.
+Clipcheck was run on the pass before this one; these four touch no menu.
+
 ## Second pass, 4:30 PM ET: the lead's three, and her in the story
 **The lead's three**
 1. **His sleep:** the edge he stands on is bright as snow, its foot dark, the trunk behind pale (`round-two-upright.jpg`). Only in 8-10; 8-2 looks as it did.
