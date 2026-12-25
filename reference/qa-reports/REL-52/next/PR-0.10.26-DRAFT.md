@@ -41,7 +41,8 @@
 | Everyone who sets him down says whether it is a loss or the way on | `ece8cc786` | REL-52 | each read at its place; a test holds the list (CHECKED) |
 | 7-8 climbed whole on the built page, before and after, both ways up | OPEN: the hash | ENG-W6A | two stars live, three with the cure, all five hearts kept (REPORTED) |
 | The whole suite and every gate | OPEN | GitHub | OPEN |
-| Lock, draw gate, seeds, paint, bots, clip, slots, green, coverage | OPEN | OPEN | OPEN |
+| Paint check, three parts, 102 stages; tierBots, all 320 runs of the record; the engine tools' tests; the 1-1 seed check; padRide with the ponds' new proof | `ece8cc786`, before the lists and the version | REL-52 | PASS, no known breach left; 9 of 9; 66 of 66; 161 of 161 seeds clean on both settings; 27 of 27 (CHECKED) |
+| Lock, draw gate, clip, slots, green, coverage | OPEN | OPEN | OPEN |
 | Played by touch | OPEN | the lead | OPEN |
 
 ## Play Store §6
