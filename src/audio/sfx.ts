@@ -399,6 +399,21 @@ export const SFX: Record<string, Fx> = {
     noise(core, { t: t + 1.1, type: 'bandpass', f0: 1250 * f, f1: 560 * f, q: 1.1, peak: 0.24, attack: 0.18, dec: 0.75, dst: d, pink: true });
     if (two) tone(core, { t: t + 1.2, f0: 1480, f1: 1050, sweep: 0.6, attack: 0.12, dec: 0.5, peak: 0.05, dst: d });
   },
+  /** [ENG-STEPFOOT] a whole mountain asleep, one half of a breath, `arg` 0 out, 1 in (pieces/bentTreePiece.ts, whose clock it is): deep and slow. In, a rattle that climbs; out, a long breath that
+   *  falls with a flutter in it. Each is loudest at its middle, as the wind it makes is. Its weight is over 400 Hz too, where a phone has a voice */
+  mountainSnore(core, _k, arg = 0) {
+    const c = core.ctx, t = c.currentTime, d = out(core, 0.7), secs = 1.6, swell = c.createGain(), hump = new Float32Array(new ArrayBuffer(33 * 4));
+    // (the wind's own shape, bentTree.ts breathAt: the ear knows its height, eyes shut)
+    for (let i = 0; i < 33; i++) hump[i] = FLOOR + (arg ? 0.42 : 1.15) * Math.sin((Math.PI * i) / 32) ** 1.6;
+    swell.gain.setValueCurveAtTime(hump, t, secs); swell.connect(d);
+    if (arg) {
+      throat(core, swell, { t, len: secs, f0: 58, f1: 82, mouth: [[430, 4, 1], [820, 5, 0.75], [1500, 6, 0.25]], peak: 0.5, attack: 0.1, rattle: 15 });
+      noise(core, { t, type: 'bandpass', f0: 380, f1: 820, q: 1.3, peak: 0.24, attack: 0.8, dec: 3, dst: swell, pink: true });
+      return;
+    }
+    noise(core, { t, type: 'bandpass', f0: 900, f1: 300, q: 0.9, peak: 0.34, attack: 0.8, dec: 3, dst: swell, pink: true });
+    throat(core, swell, { t, len: secs, f0: 70, f1: 46, mouth: [[380, 4, 1], [700, 5, 0.5]], peak: 0.14, attack: 0.1, rattle: 9 });
+  },
   /** [ENG-W6MUD] a jackfruit whistling through the air (pieces/jackfruitPiece.ts). `arg` 0: off it goes, up and away, fainter; else it comes down for
    *  this many tenths of a second, lower and louder all the way to the ground */
   fruitWhistle(core, _k, arg = 0) {

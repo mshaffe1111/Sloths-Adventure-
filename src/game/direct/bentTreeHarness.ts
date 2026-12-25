@@ -20,7 +20,7 @@ export const STEPS = [
 ] as const;
 /** a tree's ledge: this far out to the side it is pulled to (the leaf that marks his last pull lies on it), this far to the other */
 export const LEDGE = { back: 158, front: 72 } as const;
-export const LEVEL = { far: 380, start: 520, foot: 2900, last: { dx: 330, up: 480, w: 230 } } as const;
+export const LEVEL = { far: 380, start: 1500, foot: 2900, last: { dx: 330, up: 480, w: 230 } } as const;
 /** the sketch's trees, the ground up */
 export function bentLevelTrees(): BentTreeRow[] {
   const L = LEVEL, rows: BentTreeRow[] = [{ x: L.start, floor: L.foot, far: L.far, ledge: { x0: L.start - 200, x1: L.start + 80 } }];
@@ -29,6 +29,7 @@ export function bentLevelTrees(): BentTreeRow[] {
     rows.push({ x, floor: b.floor - s.up, far: L.far, ledge: on ? { x0: x - LEDGE.back, x1: x + LEDGE.front } : { x0: x - LEDGE.front, x1: x + LEDGE.back }, ...('breath' in s ? { breath: true as const } : {}) });
   });
   const e = rows[rows.length - 1], x = e.x + L.last.dx;
+  e.day = true;
   e.goal = { x0: x - L.last.w / 2, x1: x + L.last.w / 2, floor: e.floor - L.last.up, mouth: x + L.last.w / 2 + 40 };
   return rows;
 }
@@ -36,7 +37,7 @@ export function bentToyLayout(_s: Setting, way: string = 'level'): DirectLayout 
   if (way === 'level') {
     const rows = bentLevelTrees(), g = rows[rows.length - 1].goal!, width = g.x1 + 500, stone = (x0: number, x1: number, y: number) => ({ x0, x1, y, thin: 44, style: 'moss_stone' as const });
     return {
-      width, height: LEVEL.foot + 500, spawn: { x: 260, floor: LEVEL.foot }, exit: { x: width - 80, floor: g.floor }, gray: true, endsSelf: true,
+      width, height: LEVEL.foot + 500, spawn: { x: LEVEL.start - 260, floor: LEVEL.foot }, exit: { x: width - 80, floor: g.floor }, gray: true, endsSelf: true,
       beats: [{
         name: 'from tree to tree', x0: 0, x1: width,
         floors: [{ x0: 0, x1: rows[0].ledge!.x1, y: LEVEL.foot, style: 'moss_stone' }, ...rows.slice(1).map((r) => stone(r.ledge!.x0, r.ledge!.x1, r.floor)), stone(g.x0, width, g.floor)],

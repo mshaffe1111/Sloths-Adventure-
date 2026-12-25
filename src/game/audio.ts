@@ -331,6 +331,8 @@ class SoundEngine {
   playHeadCall(n: 0 | 1, loud: number) { const v = Math.round(loud * 9); if (v > 0) this.c.fx('headCall', n * 10 + v); }
   /** a great stone head asleep: the first one low, the second higher, with a whistle; `loud` 0..1 (pieces/headPiece.ts) [ENG-W7HEAD] */
   playHeadSnore(n: 0 | 1, loud: number) { const v = Math.round(loud * 9); if (v > 0) this.c.fx('headSnore', n * 10 + v); }
+  /** a mountain asleep: one half of its breath, out (0) or in (1) (pieces/bentTreePiece.ts) [ENG-STEPFOOT] */
+  playMountainSnore(way: 0 | 1) { this.c.fx('mountainSnore', way); }
   /** a jackfruit whistling: 0, up and away; else coming down for this many seconds, louder till it lands (pieces/jackfruitPiece.ts) [ENG-W6MUD] */
   playFruitWhistle(secs: number) { this.c.fx('fruitWhistle', Math.round(secs * 10)); }
   /** the lunch bell, far off, once, and the birds go quiet with it; and both cut now (pieces/bellPiece.ts) [ENG-W6MUD] */

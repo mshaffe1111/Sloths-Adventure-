@@ -18,6 +18,8 @@ export interface BentTreeRow {
   breath?: true;
   /** the floor he stands on by it (x0..x1): thrown onto that, he hops to the tree by himself */
   ledge?: { x0: number; x1: number };
+  /** he sees the whole day from here, far below (bentDayLook.ts): the picture opens on it once, as he comes, till he pulls */
+  day?: true;
   /** thrown onto here (world x), the level is done (a stage that ends by itself); `mouth`: it draws him in there first */
   goal?: { x0: number; x1: number; floor: number; mouth?: number };
 }
