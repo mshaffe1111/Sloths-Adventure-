@@ -8,6 +8,7 @@ import '../../src/game/headlessDom.ts';
 import { swoopRow } from '../../src/game/direct/swoopHarness.ts';
 import { SwoopPiece } from '../../src/game/pieces/swoopPiece.ts';
 import { bedsOn, dipOf, SWOOP_VIEW } from '../../src/game/swoop.ts';
+import { ZOOM_RANGE } from '../../src/game/cameraFollow.ts';
 import type { PieceHost } from '../../src/game/stagePiece.types.ts';
 import { PEOPLE, person } from './swoopPeople.ts';
 
@@ -16,7 +17,8 @@ const RUNS = arg('runs', 20), LEAST = arg('least', 1), DT = 1 / 30;
 export interface Seen { what: string; wave: number; fold: number; low: number }
 /** `w`, `h`: the phone (css px). A crown he must come down on that lies under the picture is seen as its shadow on the mist along the foot (swoopArt.ts drawMistShadow), and who sleeps in the next dip too: `mist` counts that */
 export function seen(w: number, h: number, runs = RUNS, mist = true): Seen[] {
-  const land = w > h, vh = land ? SWOOP_VIEW.land : (SWOOP_VIEW.port * h) / w, vw = land ? (SWOOP_VIEW.land * w) / h : SWOOP_VIEW.port, row = swoopRow('whole'), out = new Map<string, Seen>();
+  const land = w > h, zoom = Math.max(ZOOM_RANGE.min, land ? h / SWOOP_VIEW.land : w / SWOOP_VIEW.port), vh = h / zoom, vw = w / zoom, // (the engine draws nothing smaller than ZOOM_RANGE.min: asked for 900 px on a turned phone it shows 780)
+    row = swoopRow('whole'), out = new Map<string, Seen>();
   for (const o of Object.values(PEOPLE)) for (const follows of [false, true]) for (let seed = 1; seed <= runs; seed++) {
     const q = new SwoopPiece(row), c = q.crests, view = { x: 0, y: 0, w: vw, h: vh, zoom: 1 }, host = { t: 0, player: {}, view, shake() {}, fell() {}, respawnAt() {}, thumbs() {} } as unknown as PieceHost & { t: number }, hand = person(o, seed, follows);
     // (each a box that has to be whole in the picture)

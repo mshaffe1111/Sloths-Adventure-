@@ -49,7 +49,7 @@ export const SWOOP = {
   /** and from high over the last bed so much faster for each px that is still under him (1/s): quick down, and gentle at the end */
   sinks: 1.2,
   /** over the last bed warm air rises from all who sleep there: he falls this much more slowly (px/s^2) and no faster than this (px/s), so that there is time to open */
-  warm: [820, 600],
+  warm: [700, 520],
   /** OPENED TOO EARLY HE IS NOT THROWN BACK (the lead's ruling, 12-24): he drifts into the hill's near side and slides up over it at this pace along the leaves (px/s), and stands on it this far in
    *  from its edge (px), his speed gone. Only after a real dive, at least this deep (px, a third of a second): who holds on, or only taps, is thrown back (with taps of 0.2 s let through, one steady beat crossed the whole level) */
   climb: 340,
@@ -246,8 +246,9 @@ export const crestsOf = (r: SwoopRow): Crest[] => {
 export const dipOf = (r: SwoopRow, c: readonly Crest[], i: number): { x: number; y: number } => ({ x: (c[i].x + c[i].flat[1] + c[i + 1].x - c[i + 1].flat[0]) / 2, y: Math.max(c[i].y, c[i + 1].y) + r.waves[i].deep });
 /** his leap from a crown (px/s) */
 export const leapFrom = (c: Crown): number => (c.spring ? Math.sqrt(2 * SWOOP.rise * c.spring) : SWOOP.leap);
-/** how much of the world a flight shows, sideways its height and upright its width (px; protoStage.ts view): the whole of the next wave, before he has to choose */
-export const SWOOP_VIEW = { land: 900, port: 660 } as const;
+/** how much of the world a flight shows, sideways its height and upright its width (px; protoStage.ts view): the whole of the next wave, before he has to choose.
+ *  Sideways 780 is as much as the engine will show on a phone 390 px high (cameraFollow.ts ZOOM_RANGE.min) */
+export const SWOOP_VIEW = { land: 780, port: 660 } as const;
 /** level where he starts and where he comes down */
 export const SWOOP_ENDS = 260;
 /** that hill's height (px) */
