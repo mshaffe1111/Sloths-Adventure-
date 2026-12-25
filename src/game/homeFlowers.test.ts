@@ -28,9 +28,15 @@ test('the first ride is always there: a light flies back from the tree to the ne
   const s = home([0, 3]); assert.equal(s.taken[3], true); const ev = steps(ROW, s, at(2000), HOME.first1[0] + 0.1);
   assert.ok(ev.includes('first')); assert.deepEqual(s.taken, [false, false, false, false]); assert.ok(steps(ROW, s, at(1600), 0.1).includes('lifts'));
 });
-test('only a hop from its own bough is a hop into a low one', () => {
-  const s = newHome(ROW); steps(ROW, s, at(80), 0.1); steps(ROW, s, { x: 400, y: 75, grounded: true }, 0.1); steps(ROW, s, into(ROW, 0), 0.1); assert.equal(s.taken[0], false);
-  steps(ROW, s, at(450), 0.1); steps(ROW, s, into(ROW, 0), 0.1); assert.equal(s.taken[0], true);
+test('READ-2`s finds: falling in from above gives light as a hop from below does; and he has still left it, for the find', () => {
+  const s = newHome(ROW); steps(ROW, s, at(80), 0.1); steps(ROW, s, { x: 400, y: 75, grounded: true }, 0.1); s.awake = 1; assert.ok(steps(ROW, s, into(ROW, 0), 0.1).includes('wakes')); assert.equal(s.awake, HOME.lights); assert.deepEqual([s.taken[0], s.took[0]], [true, false]);
+  const t = newHome(ROW); steps(ROW, t, at(80), 0.1); steps(ROW, t, at(450), 0.1); steps(ROW, t, into(ROW, 0), 0.1); assert.deepEqual([t.taken[0], t.took[0]], [true, true]);
+});
+test('and: on the first stretch the last light holds till the second one nobody can take, after it the dark is as ever; hanging on the tree he breathes; on the way in a fall costs one step', () => {
+  const [, r] = homeFlowersLayout('level').beats[0].homeFlowers!, d = dirOf(r), old = r.flowers.filter((f) => f.kind === 'old')[1].x, s = newHome(r), stand = (x: number): Hero => ({ x, y: r.door.floor, grounded: true });
+  steps(r, s, stand(r.door.x + d * 1000), 0.1); const ev = steps(r, s, stand(old - d * 300), 40); assert.ok(!ev.includes('dark')); assert.equal(s.awake, 1); assert.ok(steps(r, s, stand(old + d * 400), 8).includes('dark'));
+  assert.equal(lightAt(r, newHome(r), { x: r.foot!.x - d * 60, y: r.foot!.floor - 700, grounded: false }), r.flowers.length);
+  const [e] = homeFlowersLayout('level').beats[0].homeFlowers!, w = dirOf(e), t = newHome(e); steps(e, t, { x: e.leads![2].x + w * 20, y: e.leads![2].floor, grounded: true }, 0.1); assert.deepEqual(backTo(e, t), e.leads![2]);
 });
 test('a double head throws him up and catches him: two flicks; and a fall after a ride puts him back at its end', () => {
   const r: HomeRow = { ...ROW, flowers: ROW.flowers.map((f, i) => (i ? f : { ...f, road: f.road!.map((q, n) => (n ? q : { ...q, twice: true as const })) })) }, s = home([1], r), ev: HomeEvent[] = [];

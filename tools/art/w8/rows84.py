@@ -9,7 +9,7 @@ CSV, PART, POKEY = 'reference/art/CATALOG-MASTER.csv', 'W84', 89.1
 NO = '1 to 7, 9 and 10: tinted for one night in the treetops, 8-4'
 WHAT = {
     'open': ('the moonflower open, a light warm in its throat', 'decor near', 'n'), 'front': ('its two front petals alone, laid over his lap as he sits in it', 'decor near', 'n'), 'double': ('the orange petals behind a double one, which throws him twice', 'decor near', 'n'),
-    'shut': ('its bud hung head down, dusky: one whose light he took', 'decor near', 'n'), 'cold': ('its bud hung head down, pale blue: a cold one, which wants a light', 'decor near', 'n'), 'leaf': ("a leaf at a stalk's foot", 'decor near', 'n'),
+    'shut': ('its bud hung head down, dusky: one whose light he took', 'decor near', 'n'), 'cold': ('its bud hung head down, pale blue: a cold one, which wants a light', 'decor near', 'n'), 'ember': ('its bud, a dim light asleep in it: a tall one nobody can reach, on the way out', 'decor near', 'n'), 'leaf': ("a leaf at a stalk's foot", 'decor near', 'n'),
     'jar': ('his jar, empty: its lights are drawn alive', 'decor near', 'y'), 'moth': ('the first moth, in the last picture', 'decor near', 'n'), 'foot': ("the great trunk's foot and roots", 'decor mid', 'n'), 'wood': ('its wood, to go on up for ever', 'decor mid', 'n'),
     'afar': ('the same tree far off, its trunk going down behind the wood', 'backdrop', 'n'),
     'post': ('the trunk he climbs, its wood to go on for ever', 'climb', 'n'), 'postFoot': ('its foot', 'climb', 'n'), 'below': ('the other crowns far below him, dim', 'backdrop', 'n'),

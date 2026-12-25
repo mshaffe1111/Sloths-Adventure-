@@ -52,9 +52,26 @@ How bright our night sets are (0 black, 1 white; the whole strips, moon and all)
 
 ## Words
 - Goal: "Take the lights home to bed." At the start the built line stays: "brave exactly as far as the jar reaches".
-- One tip in the whole level, the toy's: "Hop into a flower." It goes at the first flower. (It sends him to take them. That is why the first ride may never depend on it.) **The beat has no words.** If it needs some, the ring is wrong.
+- One tip, the toy's: "Hop into a flower." It goes at the first flower. **The beat has no words.** If it needs some, the ring is wrong.
+- **Three short ones where a stranger stood still** (READ-2, 12-25): at the first trunk, as he turns, "Home again! The flowers will carry you."; at the shut gate, "Not yet! On past the gate." (Flicker flies out that way and back until he goes); at the great tree's foot, "Up the tree!". On the toy's page they stand where its other lines do; in the finished level Dot or the level's own line says them.
 - Journal: SCOUT-W7's better line in `w8-words.md`: "I was glad I'd left a few flowers."
 - The seventh light sleeps at the bottom of the jar and nobody mentions it.
+
+## READ-2's cold play of the painted level (12-25), and what became of it
+| Find | Now |
+|---|---|
+| The low flowers he drank from slept on the way home, and he went out in the dark | Every flower that carries him is awake as the way home begins; lights fly to them out of the tree. Tested on the engine: a hand that drank from every one gets home without a loss, on the beat, without ever finding it, and standing 2.5 s on every long bough |
+| Falling through a lit flower gave nothing | It gives its light, from above as from below. Who only fell through a low one has still left it, for the find |
+| Tall lit ones nobody can reach looked like the others | On the way out they doze: a shut bud with an ember in it, light enough to breathe by. Homeward they open |
+| The picture left him for 8 s | 3 s, only once he has stood still for 1.2 s, and not while he sinks into the great flower |
+| The first 35 s, and the same boughs back | The first flower stands on the highest step; back over them he rides, three rides and six heads |
+| Stood still at both trunks and at the shut gate | The three lines above |
+| A fall on the way in sent him to the door | To the last of Flicker's lights he had passed |
+| (the lead) a missed flower on the first stretch cost a try | Up to the second dozing one his last light holds |
+| Hung on the trunk he went out in the dark | All the way up the tree he breathes |
+| No splash as he goes into the water | Not done |
+
+**One thing READ-2 did not see but suffered from, and it was mine:** with the paint I had made the boughs thin, and a thin bough does not hoist him over its edge when his leap is a little short. My slow hand fell 6.9 times instead of 3. They are as thick again as in gray.
 
 ## Work, and what I am not sure of
 - **It replaces the built 8-4 outright** (`w8Lantern.ts`: 2:20, moths, a glade, lianas). The bats it is known for ("Tiptoes") are gone, so that badge needs its new meaning: "A Dark Jar" (`w8-words.md`).

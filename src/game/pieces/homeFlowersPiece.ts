@@ -25,8 +25,8 @@ const chord = (...semis: number[]): void => { for (const n of semis) sound.playR
 /** ON FOOT IN THE DARK HALF THE WOOD WAKES BEFORE HIM: every so many px a seedling opens, so far ahead of his foot (upright, what lies behind him is out of the picture), and on over a gap to the next bough,
  *  if it is no more than so much higher or lower; it glows so long, and the wood goes out again behind him. A landing wakes them all at once, near to far */
 const SEEDS = { every: 52, ahead: 3, step: 170, glows: 2 } as const;
-/** sat still so long he sees the wood; so long the picture goes ahead and back, and at the end of a whole level back along the road (s) */
-const LOOK = { after: 0.5, go: 5.5, back: 1.8, home: 9.5 } as const;
+/** STANDING STILL so long in the quiet place he sees the wood ahead; so long the picture goes and comes back, three seconds in all and no more (READ-2, 12-25: eight, and it took him as he ran), over this much of the way home; and at the end of a whole level back along the road (s) */
+const LOOK = { after: 1.2, go: 2, hold: 0.2, back: 0.8, far: 0.4, home: 9.5 } as const;
 /** Dot's words when the old thumb is still down after a loss */
 const LIFT = 'Lift your thumb. Then push again.';
 /** the gate: at the end it opens, and the first moth goes by (s) */
@@ -80,9 +80,12 @@ export class HomeFlowersPiece implements StagePiece {
       f.turned += dt; const a = f.turned * 5;
       if (f.turned < 1.3) { x = p.x + Math.cos(a) * 58; y = p.y - 70 + Math.sin(a) * 34; fast = 1200; } else if (Math.abs(p.x - r.door.x) > 420) { x = p.x - d * 165; y = p.y - 128; }
     }
+    // (HOME AGAIN, AND THE DOOR STILL SHUT: he shows the other way, out from the gate and back, till he is on it)
+    const on = this.rows[1], now = this.runs[1]; if (this.at === 1 && on && now.t < 6 && Math.abs(p.x - r.door.x) < 520) { const w = dirOf(on), u = (this.points += dt); x = r.door.x + w * (150 + 130 * Math.sin(u * 2.6)); y = r.door.floor - 150 - 24 * Math.cos(u * 2.6); fast = 900; }
     const k = Math.min(1, dt * 6), dx = (x - f.x) * k, dy = (y - f.y) * k, c = Math.min(1, (fast * dt) / Math.max(1, Math.hypot(dx, dy)));
     f.x += dx * c; f.y += dy * c; f.moves = Math.hypot(dx, dy) > 1.5 ? 1 : 0; if (Math.abs(dx) > 0.6) f.way = dx > 0 ? 1 : -1;
   }
+  private points = 0;
   /** THE COLD ONE BEFORE HIM: which, and how far one of his lights has gone ahead to it (0..1) */
   private cold = -1;
   private ahead = 0;
@@ -153,8 +156,8 @@ export class HomeFlowersPiece implements StagePiece {
     // THE LOOK OVER THE WOOD: he sits still in the great flower, thumb off, and the picture goes on ahead along what he has saved, to the gate and back; once
     this.looking = Math.max(0, this.looking - 1);
     if (r.quiet && s.phase === 'home' && s.lift < 0 && !this.looked) {
-      this.still = !on && p.grounded && Math.abs(p.vx) < 20 && Math.abs(p.x - r.quiet.x) < 90 ? this.still + dt : 0;
-      if (this.still > LOOK.after) { this.looked = true; this.looking = 2; this.note('quiet', 0, p.x); host.travel?.({ path: [[r.door.x + dirOf(r) * 160, r.door.floor - 130]], go: LOOK.go, hold: 0.5, back: LOOK.back, runs: true }); }
+      this.still = !on && s.held <= 0 && p.grounded && Math.abs(p.vx) < 20 && Math.abs(p.x - r.quiet.x) < 90 ? this.still + dt : 0;
+      if (this.still > LOOK.after) { this.looked = true; this.looking = 2; this.note('quiet', 0, p.x); host.travel?.({ path: [[r.quiet.x + (r.door.x - r.quiet.x) * LOOK.far, r.quiet.floor - 130]], go: LOOK.go, hold: LOOK.hold, back: LOOK.back, runs: true }); }
     }
     // (he feels his way in the black)
     if (p.grounded && Math.abs(p.vx) > 120 && s.phase === 'home' && !s.inLight && s.awake <= 0) p.x -= Math.sign(p.vx) * HOME.feels * dt;
@@ -339,7 +342,7 @@ export class HomeFlowersPiece implements StagePiece {
       const bent = (i: number, n: number): number => this.bent(k, i, n, host.player.x);
       r.flowers.forEach((p, i) => p.road?.forEach((q, n) => { if (q.of === undefined && sees(q.x, 170)) this.flower(ctx, { x: q.x, floor: q.under, kind: 'old', up: q.under - q.floor }, s.taken[i] || !(s.phase === 'home' || s.phase === 'done'), bent(i, n), host.t + n, 1, sat === q ? bowOf(s, this.easy) : 0, up(q.x), 0, wide(q.x), true, q.twice, 0, 9, false, opens(q.x), sat === q); }));
       r.flowers.forEach((p, i) => { let own = 0; if (s.open >= 0) r.flowers[s.open].road!.forEach((q, n) => { if (q.of === i) own = bent(s.open, n); });
-        if (sees(p.x, 200)) this.flower(ctx, p, s.taken[i], own || (s.lift === i ? Math.max(0, 1 - s.liftT / 0.2) * (s.pad === 0 && !s.sits ? 1 : 0) : s.bows[i]), host.t + i, s.phase === 'home' ? Math.sign(host.player.x - p.x) || 1 : 1, sat && sat.of === i ? bowOf(s, this.easy) : 0, up(p.x), k === this.at ? this.leans[i] ?? 0 : 0, wide(p.x), own > 0, false, k === this.at ? this.nods[i] ?? 0 : 0, k === this.at ? this.tries[i] ?? 9 : 9, s.taken[i] && !p.cold, opens(p.x), !!sat && sat.of === i); });
+        if (sees(p.x, 200)) this.flower(ctx, p, s.taken[i], own || (s.lift === i ? Math.max(0, 1 - s.liftT / 0.2) * (s.pad === 0 && !s.sits ? 1 : 0) : s.bows[i]), host.t + i, s.phase === 'home' ? Math.sign(host.player.x - p.x) || 1 : 1, sat && sat.of === i ? bowOf(s, this.easy) : 0, up(p.x), k === this.at ? this.leans[i] ?? 0 : 0, wide(p.x), own > 0, false, k === this.at ? this.nods[i] ?? 0 : 0, k === this.at ? this.tries[i] ?? 9 : 9, s.taken[i] && !p.cold, opens(p.x), !!sat && sat.of === i, p.kind === 'old' && s.phase !== 'home' && s.phase !== 'done'); });
       for (const f of r.flowers) if (f.find) this.scratches(ctx, f.find.to);
     });
     for (const q of this.stage.vines) if (sees(q.x, 70) && q.topY > v.y - 90 && q.topY < v.y + v.h + 60) HOME_ART.put(ctx, 'tuft', q.x, q.topY);
@@ -356,7 +359,13 @@ export class HomeFlowersPiece implements StagePiece {
   /** the look back over the road: the middle of the picture */
   private lookAt(host: PieceHost): number { return host.view.x + host.view.w / 2; }
   /** `bow`: 0..1 down to his feet, before it throws him; `under`: how deep it is bowed under him who sits on it (px); `lifts`: 0..1 its head lifted after him */
-  private flower(ctx: G, p: Flower, shut: boolean, bow: number, t: number, side: number, under: number, lifts: number, lean = 0, wide = 1, down = false, two = false, nod = 0, tries = 9, gone = false, opens = 0, sat = false) {
+  private flower(ctx: G, p: Flower, shut: boolean, bow: number, t: number, side: number, under: number, lifts: number, lean = 0, wide = 1, down = false, two = false, nod = 0, tries = 9, gone = false, opens = 0, sat = false, dozes = false) {
+    // (A TALL ONE NOBODY CAN REACH DOZES ON THE WAY OUT: a shut bud with an ember in it, light enough to breathe by, and nothing to leap for (READ-2, 12-25: five leaps in vain). Homeward it opens)
+    if (dozes) {
+      const h = headOf(p), tall = p.floor - h.floor, x = h.x + Math.sin(t * 1.1) * 3, y = h.floor + 24, k = BIG.old;
+      stalk(ctx, p.x, p.floor, tall, h.floor - 60, h.x, y - 30 * k, 8.5, false); soft(ctx, '#e0a050', x, y + 6, 74, 0.3 + 0.06 * Math.sin(t * 1.6));
+      ctx.save(); ctx.translate(x, y); ctx.rotate(0.12 + Math.sin(t * 1.1) * 0.03); HOME_ART.put(ctx, 'ember', 0, 0, k); ctx.restore(); return;
+    }
     // (it grows beside the road and hangs its head over it)
     const h = headOf(p), tall = p.floor - h.floor, stands = 1 - bow, sway = Math.sin(t * 1.3 + lifts * 6) * (3 + lifts * 5), low = (p.road || down) && !shut, big = BIG[p.kind] * (1 + lifts * 0.15) * wide;
     const deep = low ? p.floor - 12 : h.floor + (p.kind === 'old' ? 40 : 30), hx = h.x + lean + (under ? 0 : sway * stands) + (low ? 0 : side * bow * 20), hy = shut ? h.floor + 26 + (gone ? tall * 0.34 : 0) : deep + (h.floor - deep) * stands + under + (under ? 8 : 0) - lifts * 34, flat = low ? bow : under ? 1 : 0;
@@ -468,7 +477,7 @@ export class HomeFlowersPiece implements StagePiece {
     at(p.x, p.y - 36, this.ring(p), 1);
     this.rows.forEach((row, k) => {
       const q = this.runs[k];
-      row.flowers.forEach((f, i) => { const g1 = this.lit(k, f.x); if (!q.taken[i]) { at(f.x, f.floor - (f.kind === 'old' ? 130 : 60), (f.kind === 'old' ? HOME.oldPool : HOME.pool) + 40, 0.92 * g1 * (q.deep && this.run.lift >= 0 ? 0.35 : 1)); if (f.kind !== 'low') at(f.x + (k === this.at ? this.leans[i] ?? 0 : 0), headOf(f).floor, 100, 0.92 * g1); if (q.phase === 'home' || q.phase === 'done') (f.road ?? []).forEach((w, n) => { const u = this.bent(k, i, n, p.x); if (w.of === undefined || u > 0) at(w.x, w.floor + (w.under - 14 - w.floor) * u, 100 + 60 * u, 0.92 * this.lit(k, w.x)); }); } });
+      row.flowers.forEach((f, i) => { const g1 = this.lit(k, f.x); if (!q.taken[i]) { at(f.x, f.floor - (f.kind === 'old' ? 130 : 60), (f.kind === 'old' ? HOME.oldPool : HOME.pool) + 40, 0.92 * g1 * (q.deep && this.run.lift >= 0 ? 0.35 : 1)); if (f.kind === 'old' && q.phase !== 'home' && q.phase !== 'done') at(f.x, headOf(f).floor + 24, 90, 0.7 * g1); else if (f.kind !== 'low') at(f.x + (k === this.at ? this.leans[i] ?? 0 : 0), headOf(f).floor, 100, 0.92 * g1); if (q.phase === 'home' || q.phase === 'done') (f.road ?? []).forEach((w, n) => { const u = this.bent(k, i, n, p.x); if (w.of === undefined || u > 0) at(w.x, w.floor + (w.under - 14 - w.floor) * u, 100 + 60 * u, 0.92 * this.lit(k, w.x)); }); } });
       at(row.door.x, row.door.floor - 60, HOME.pool + 40, 0.95);
       // (the trunk is seen from afar, and all the way up)
       if (!row.dark) for (const y of row.foot ? [90, 300, 510, 720, 930, 1140, 1350] : [90, 300, 510]) at((row.foot ?? row.bed).x + dirOf(row) * 130, (row.foot ?? row.bed).floor - y, 210, 0.85);

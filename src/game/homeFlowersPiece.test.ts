@@ -38,19 +38,21 @@ test('and after the dark, as after a fall: a loss is a loss, he stands till a fr
     t.frame(3, {}); t.frame(9, way); assert.ok(Math.abs(t.p.x - x) > 20, phase);
   }
 });
-/** he stands in the crown, every flower he could reach drunk from on the way out, and goes home: `flicks`, on the beat, or never */
-function homeAll(flicks: boolean) {
+/** he stands in the crown, every flower he could reach drunk from on the way out (and the cold one given its light), and goes home: `flicks`, on the beat, or never; `looks`: he stands so long on every long bough he comes to (s) */
+function homeAll(flicks: boolean, looks = 0) {
   DIRECT_LEVELS[HOME_TOY] = { id: HOME_TOY, layouts: [{ normal: homeFlowersLayout('level'), easy: homeFlowersLayout('level') }] };
   const rp = withFixtureConfig(threadFixtureLevel(HOME_TOY), () => new RealPlay(HOME_TOY, 1)); rp.safe = false; rp.useRealInput(); rp.frame({});
   const pc = (rp.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'homeFlowers') as unknown as Pick<HomeFlowersPiece, 'rows' | 'runs'> & { at: number }, r = pc.rows[1], s = pc.runs[1], d = -dirOf(r);
-  pc.runs[0].phase = 'done'; pc.at = 1; s.phase = 'out'; r.flowers.forEach((f, i) => { if (f.kind !== 'old') s.taken[i] = s.took[i] = true; }); rp.p.x = r.bed.x; rp.p.y = r.bed.floor;
-  const solids = (rp.e as unknown as { platforms: Array<{ type: string; x: number; y: number; width: number }> }).platforms.filter((q) => q.type === 'solid'); let jump = 0, t = 0;
+  pc.runs[0].phase = 'done'; pc.at = 1; s.phase = 'out'; r.flowers.forEach((f, i) => { if (f.cold && f.floor > r.bed.floor + 100) { s.taken[i] = false; s.given.push(i); } else if (f.kind !== 'old') s.taken[i] = s.took[i] = true; }); rp.p.x = r.bed.x; rp.p.y = r.bed.floor;
+  const solids = (rp.e as unknown as { platforms: Array<{ type: string; x: number; y: number; width: number }> }).platforms.filter((q) => q.type === 'solid'); let jump = 0, t = 0, still = 0; const stood = new Set<object>();
   for (; t < 150 * 30 && (s.phase as string) !== 'done'; t++) {
     const pad: { left?: true; right?: true; jump?: true; press?: true } = {};
     if (s.lift >= 0) { if (flicks && s.sits && s.liftT > 0.2 && s.liftT < 0.24) pad.jump = pad.press = true; }
     else if ((s.phase as string) === 'home') {
       pad[d > 0 ? 'right' : 'left'] = true;
       const on = solids.find((q) => Math.abs(q.y - rp.p.y) < 6 && rp.p.x > q.x - 20 && rp.p.x < q.x + q.width + 20);
+      if (on && rp.p.grounded && on.width > 500 && !stood.has(on)) { stood.add(on); still = looks * 30; }
+      if (still > 0) { still--; rp.frame({}); continue; }
       if (rp.p.grounded && on && jump <= 0 && (d > 0 ? on.x + on.width - rp.p.x : rp.p.x - on.x) < 30) jump = 9;
       if (jump > 0) { pad.jump = true; if (jump === 9) pad.press = true; jump--; }
     }
@@ -63,4 +65,7 @@ test('WHO DRINKS FROM EVERY FLOWER ON THE WAY OUT GETS HOME WITHOUT A LOSS FOR I
 });
 test('and so does he who never finds the beat: each head lets him down, and the next takes him up', () => {
   const { s, secs } = homeAll(false); assert.equal(s.phase, 'done', `${secs} s`); assert.deepEqual(s.lost, [0, 0]);
+});
+test('and so does he who stands and looks round, two and a half seconds on every long bough (the tester`s own loss)', () => {
+  const { s, secs } = homeAll(true, 2.5); assert.equal(s.phase, 'done', `${secs} s`); assert.deepEqual(s.lost, [0, 0]);
 });

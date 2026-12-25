@@ -39,11 +39,12 @@ GOLD = [(58, 36, 20), (120, 74, 30), (196, 130, 44), (240, 184, 74), (255, 222, 
 AMBER = [(56, 26, 16), (112, 50, 22), (176, 88, 32), (222, 126, 48), (246, 168, 84), (255, 214, 146)]
 DUSK = [(20, 22, 34), (34, 38, 56), (52, 58, 82), (72, 80, 108), (92, 102, 132), (112, 124, 154)]
 ICE = [(24, 34, 62), (52, 74, 126), (92, 124, 190), (134, 168, 230), (178, 206, 250), (226, 240, 255)]
+EMBER = [(30, 22, 26), (62, 42, 36), (104, 68, 44), (146, 98, 54), (186, 132, 74), (214, 168, 106)]
 T = (441, 440, 470)
 parts = {}  # name: (picture, game px x, y, w, h)
 W, H = 78, 78 * 690 / 884
 for n, im, r in (('open', head, GOLD), ('front', front, GOLD), ('double', head, AMBER)): parts[n] = (paint(im, r, T), -W / 2, -H * .62, W, H)
-for n, r in (('shut', DUSK), ('cold', ICE)): parts[n] = (paint(bud, r, None, 185, 1.4), -17, -36, 34, 73)
+for n, r in (('shut', DUSK), ('cold', ICE), ('ember', EMBER)): parts[n] = (paint(bud, r, None, 185, 1.4), -17, -36, 34, 73)
 lf = np.asarray(leaf).astype(float).copy(); lf[..., :3] *= (.8, .92, .85); parts['leaf'] = (Image.fromarray(lf.astype('uint8')), 0, -23, 46, 24)
 
 # his jar (empty: the lights in it are counted and drawn alive), and the moth
@@ -95,7 +96,7 @@ G = rd('props/gates/w8.webp'); gw = 176; kg = gw / 487
 parts['gate'] = (G.crop((0, 0, 487, 552)), -gw / 2, -552 * kg + 4, gw, 552 * kg)
 parts['gateOpen'] = (G.crop((490, 0, 974, 566)), -gw / 2, -566 * kg + 8, gw, 566 * kg)
 
-SCALE = {'post': 2.27, 'postFoot': 2.27, 'afar': 2.5, 'tuft': 2.2, 'open': 3, 'front': 3, 'double': 3, 'shut': 3, 'cold': 3, 'leaf': 2.5, 'moth': 2.2, 'gate': 2.2, 'gateOpen': 2.2}
+SCALE = {'post': 2.27, 'postFoot': 2.27, 'afar': 2.5, 'tuft': 2.2, 'open': 3, 'front': 3, 'double': 3, 'shut': 3, 'cold': 3, 'ember': 3, 'leaf': 2.5, 'moth': 2.2, 'gate': 2.2, 'gateOpen': 2.2}
 cut = {}
 for n, (im, x, y, w, h) in parts.items():
     if n in SCALE: im = im.resize((round(w * SCALE[n]), round(h * SCALE[n])), Image.LANCZOS)

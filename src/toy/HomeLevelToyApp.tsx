@@ -6,17 +6,20 @@ import { HomeSky } from './HomeSky.tsx';
 import { ToyPage, type Toy } from './ToyPage.tsx';
 
 const TOY: Toy = { id: HOME_TOY, ways: [['level', 'The whole level']], lay: (way) => homeFlowersLayout(way as HomeWay), line: '', here: () => false, gone: () => true };
-/** its two lines: what he goes out for, by the gate; and the one tip, till he has been in a flower */
+/** its lines: what he goes out for, by the gate; the one tip, till he has been in a flower; and where to, at the three places a stranger stood still (READ-2, 12-25) */
 function Words() {
   const [line, setLine] = React.useState('');
   React.useEffect(() => {
     let raf = 0;
     const look = () => {
       raf = requestAnimationFrame(look);
-      const e = (window as unknown as { __toy?: { engine(): { player: { x: number }; pieces: Array<{ kind: string }> } | null } }).__toy?.engine(), h = e?.pieces?.find((q) => q.kind === 'homeFlowers') as unknown as HomeFlowersPiece | undefined;
+      const e = (window as unknown as { __toy?: { engine(): { player: { x: number; y: number }; pieces: Array<{ kind: string }> } | null } }).__toy?.engine(), h = e?.pieces?.find((q) => q.kind === 'homeFlowers') as unknown as HomeFlowersPiece | undefined;
       if (!e || !h) return;
-      const first = h.rows[0].flowers[0], near = Math.abs(e.player.x - first.x);
-      setLine(h.row !== h.rows[0] || h.log.some((q) => q.what === 'wakes') ? '' : near < 420 ? 'Hop into a flower.' : 'Take the lights home to bed.');
+      const p = e.player, [end, road] = h.rows, [a, b] = h.runs, first = end.flowers[0], near = (x: number, d: number) => Math.abs(p.x - x) < d;
+      setLine(h.row === end
+        ? a.phase === 'home' ? (near(end.bed.x, 260) ? 'Home again! The flowers will carry you.' : '') : h.log.some((q) => q.what === 'wakes') ? '' : near(first.x, 420) ? 'Hop into a flower.' : 'Take the lights home to bed.'
+        // (home again and the door still shut: where to, in one line; and at the great tree's foot, that it is climbed. READ-2, 12-25)
+        : b.phase === 'before' || (b.phase === 'out' && near(road.door.x, 420)) ? 'Not yet! On past the gate.' : b.phase === 'out' && road.foot && near(road.foot.x, 330) && p.y > road.foot.floor - 60 ? 'Up the tree!' : '');
     };
     look();
     return () => cancelAnimationFrame(raf);
