@@ -11,7 +11,7 @@ Between the two plays I read the pieces' code (lamps, third flower, bringing her
 | upright | 157 s | 9 | 8 | 1 | 2 of 4 |
 | sideways | 178 s (about 20 s of it the tool's) | 11 | 8 | 3 | 2 of 4 |
 
-Mine, upright: 1 way back to her over the second gap, 1 third gap (petal, too short), 2 stairs (flown past her), 2 first lamp, 2 last gap.
+Mine, upright: 1 way back to her over the second gap (a second fall there was my tool's), 1 third gap (petal, too short), 2 stairs (flown past her), 2 first lamp, 2 last gap.
 Mine, sideways: 1 petal of the second gap, 1 third gap (petal, too short), 6 last gap (2 of them at the very last push, both a hand short).
 
 ## 1. The lamps: with an ordinary flick nobody gets over (NOT YET)
