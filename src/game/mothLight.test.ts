@@ -4,13 +4,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DT, type Pad } from './realPlay.ts';
 import { chairToy } from './direct/chairsToy.ts';
+import { mayHurt } from './mayHurt.ts';
 import { MOTH_TOY, mothLayout } from './direct/mothHarness.ts';
 import { MOTH_LIGHT, type MothLightPiece } from './pieces/mothLightPiece.ts';
 
 /** at lamp `k` he lets go after `deg` of her round (0: where she comes on to it, on the near side; 90: the top, or the foot where she goes round the other way) with a flick whose finger lifts `off` s later
  *  (DIRECT-64: an ordinary one, 0.1 to 0.25 s; 99: it stays, and his leaf opens), and this thumb after it; `before`: where he let go at the lamp before, over the same gap */
 const go = (k: number, deg: number, off: number, then: Pad, before = 90) => {
-  const sim = chairToy(MOTH_TOY, (z) => mothLayout('light', z), 'normal'), p = sim.p, big = sim.platforms.filter((q) => q.height > 120).sort((a, b) => a.x - b.x), piece = (sim.e.pieces as unknown as MothLightPiece[]).find((q) => q.kind === 'mothLight')!;
+  const sim = mayHurt(chairToy(MOTH_TOY, (z) => mothLayout('light', z), 'normal')), p = sim.p, big = sim.platforms.filter((q) => q.height > 120).sort((a, b) => a.x - b.x), piece = (sim.e.pieces as unknown as MothLightPiece[]).find((q) => q.kind === 'mothLight')!;
   const L = piece.lamps, first = L[k].after ? k - 1 : k, bank = L.slice(0, first).filter((z) => !z.after).length, round = () => (Math.abs(piece.a - Math.PI) * 180) / Math.PI, FLICK: Pad = { right: true, jump: true };
   sim.stand(big[bank].x + big[bank].width - 200, big[bank].y);
   if (first) { sim.frame({}); piece.m.x = L[first].waits.x; piece.m.y = L[first].waits.y; }
@@ -58,7 +59,7 @@ test('who falls at the last lamp is back on the bank before both, and she with h
 
 /** he hangs at lamp `g` of this toy (behind it the bank he came from), and lets go `deg` degrees round from her near side, the finger off after 0.12 s, with this thumb: what comes of it, and has she had him again before it was over */
 const letsGo = (part: 'light' | 'throw', g: number, deg: number, thumb: Pad) => {
-  const sim = chairToy(MOTH_TOY, (z) => mothLayout(part, z), 'normal'), p = sim.p, piece = (sim.e.pieces as unknown as MothLightPiece[]).find((q) => q.kind === 'mothLight')!, i = piece as unknown as { flew: boolean; lits: number[] }, L = piece.lamps[g], m = piece.m;
+  const sim = mayHurt(chairToy(MOTH_TOY, (z) => mothLayout(part, z), 'normal')), p = sim.p, piece = (sim.e.pieces as unknown as MothLightPiece[]).find((q) => q.kind === 'mothLight')!, i = piece as unknown as { flew: boolean; lits: number[] }, L = piece.lamps[g], m = piece.m;
   const big = sim.platforms.filter((q) => q.height > 120).sort((a, b) => a.x - b.x), bank = big[L.after ? g - 1 : g], dir = L.dir ?? 1, a0 = L.foot ? Math.PI / 2 : Math.PI, hp = p.hp;
   sim.stand(L.jar?.x ?? bank.x + bank.width - 150, bank.y); for (let k = 0; k < 6; k++) sim.frame({});
   piece.at = g; if (L.jar) piece.jar = 'hooked'; i.lits.fill(0); i.lits[g] = 1; m.mode = 'held'; piece.a = a0; m.x = L.x + Math.cos(a0) * L.r; m.y = L.y + Math.sin(a0) * L.r; piece.has = i.flew = true; p.grounded = false; p.x = m.x; p.y = m.y + 120;

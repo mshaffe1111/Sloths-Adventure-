@@ -4,10 +4,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DT, type Pad } from './realPlay.ts';
 import { chairToy } from './direct/chairsToy.ts';
+import { mayHurt } from './mayHurt.ts';
 import { ALONG_WAY as A, MOTH_TOY, mothLayout } from './direct/mothHarness.ts';
 import type { AlongPiece } from './pieces/alongPiece.ts';
 
-const toy = () => { const sim = chairToy(MOTH_TOY, (z) => mothLayout('along', z), 'normal'), big = sim.platforms.filter((q) => q.height > 120).sort((a, b) => a.x - b.x); return { sim, p: sim.p, big, piece: (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'along') as unknown as AlongPiece }; };
+const toy = () => { const sim = mayHurt(chairToy(MOTH_TOY, (z) => mothLayout('along', z), 'normal')), big = sim.platforms.filter((q) => q.height > 120).sort((a, b) => a.x - b.x); return { sim, p: sim.p, big, piece: (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'along') as unknown as AlongPiece }; };
 
 test('he only walks: over the first gap on air, up the step, off it, and still has her at the last edge', () => {
   const { sim, p, big, piece } = toy();

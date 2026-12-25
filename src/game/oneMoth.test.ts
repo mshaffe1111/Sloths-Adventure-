@@ -4,12 +4,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DT } from './realPlay.ts';
 import { chairToy } from './direct/chairsToy.ts';
+import { mayHurt } from './mayHurt.ts';
 import { MOTH_TOY, mothLayout } from './direct/mothHarness.ts';
 import { MOTH, type Moth } from './moth.ts';
 import { FRIEND, type MothPiece } from './pieces/mothPiece.ts';
 import type { OneMothPiece } from './pieces/oneMothPiece.ts';
 
-const toy = () => { const sim = chairToy(MOTH_TOY, (z) => mothLayout('whole', z), 'normal'), wood = mothLayout('whole', 'normal').moths![0].x1, big = sim.platforms.filter((q) => q.height > 120 && q.x >= wood).sort((a, b) => a.x - b.x); /* (the banks past the wood) */ return { sim, p: sim.p, big, piece: (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'moth') as unknown as OneMothPiece }; };
+const toy = () => { const sim = mayHurt(chairToy(MOTH_TOY, (z) => mothLayout('whole', z), 'normal')), wood = mothLayout('whole', 'normal').moths![0].x1, big = sim.platforms.filter((q) => q.height > 120 && q.x >= wood).sort((a, b) => a.x - b.x); /* (the banks past the wood) */ return { sim, p: sim.p, big, piece: (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'moth') as unknown as OneMothPiece }; };
 
 test('on every bank the one moth is in the part he is in, there within a second, and nobody else is seen; he goes back, and so does she', () => {
   const { sim, p, big, piece } = toy();
@@ -41,7 +42,7 @@ test('she is crosser from part to part, and what he said in one part is not hear
 test('who grabs her and never flicks stands again, in every entry of the menu and in every gap, whatever his thumb does (DIRECT-64)', () => {
   let tried = 0;
   for (const part of ['whole', 'first', 'stairs', 'last', 'along', 'light'] as const) for (const pad of [{}, { right: true }, { left: true }]) {
-    const lay = () => { const sim = chairToy(MOTH_TOY, (z) => mothLayout(part, z), 'normal'); return { sim, q: (sim.e.pieces as Array<{ kind: string }>).find((z) => ['moth', 'along', 'mothLight'].includes(z.kind)) as unknown as { carries(): boolean; on?: unknown; stand?: unknown; moths?: Moth[]; m?: Moth; at?: number; lamps?: unknown } }; };
+    const lay = () => { const sim = mayHurt(chairToy(MOTH_TOY, (z) => mothLayout(part, z), 'normal')); return { sim, q: (sim.e.pieces as Array<{ kind: string }>).find((z) => ['moth', 'along', 'mothLight'].includes(z.kind)) as unknown as { carries(): boolean; on?: unknown; stand?: unknown; moths?: Moth[]; m?: Moth; at?: number; lamps?: unknown } }; };
     const rows = mothLayout(part, 'normal').moths!;
     // (the gaps: each row's own, and at the lamps one for each bank they begin from; a light he throws himself has nobody to hang on to till he leaps: mothThrow.test.ts)
     const gaps = rows.flatMap((r, i) => (r.ends || r.meets || r.quiet ? [] : r.lamps ? r.lamps.filter((z) => !z.after && !z.jar).map((z) => ({ i, x: z.waits.x, y: z.waits.y, buds: false })) : [{ i, x: r.x, y: r.y, buds: r.buds.length > 0 }]));

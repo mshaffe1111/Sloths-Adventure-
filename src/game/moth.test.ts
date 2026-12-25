@@ -4,12 +4,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DT, type Pad } from './realPlay.ts';
 import { chairToy } from './direct/chairsToy.ts';
+import { mayHurt } from './mayHurt.ts';
 import { FIRST_GAP, MOTH_ROW, MOTH_TOY, mothLayout, type MothPart } from './direct/mothHarness.ts';
 import { BUD, MOTH, budOpens, budUnder, newMoth, stepMoth, takeMoth } from './moth.ts';
 import type { MothPiece } from './pieces/mothPiece.ts';
 import { playMoth } from '../../tools/difficulty/mothHand.ts';
 
-const toy = (part: MothPart) => { const sim = chairToy(MOTH_TOY, (z) => mothLayout(part, z), 'normal'); return { sim, piece: (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'moth') as unknown as MothPiece, edge: Math.min(...sim.platforms.map((q) => q.x + q.width)), floor: sim.platforms[0].y }; };
+const toy = (part: MothPart) => { const sim = mayHurt(chairToy(MOTH_TOY, (z) => mothLayout(part, z), 'normal')); return { sim, piece: (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'moth') as unknown as MothPiece, edge: Math.min(...sim.platforms.map((q) => q.x + q.width)), floor: sim.platforms[0].y }; };
 
 test('a bud begins to open half a second before a kick is right, and stands wide just while it is', () => {
   const m = newMoth({ x: 0, y: 0, x1: 900, buds: [{ x: 300, y: 250, on: 100 }] });

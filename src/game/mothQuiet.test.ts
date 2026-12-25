@@ -4,10 +4,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DT, type Pad } from './realPlay.ts';
 import { chairToy } from './direct/chairsToy.ts';
+import { mayHurt } from './mayHurt.ts';
 import { MOTH_TOY, mothLayout, QUIET_PLACE } from './direct/mothHarness.ts';
 import { NET_SAYS, type MothQuietPiece } from './pieces/mothQuietPiece.ts';
 
-const toy = () => { const sim = chairToy(MOTH_TOY, (z) => mothLayout('quiet', z), 'normal'), piece = (sim.e.pieces as unknown as MothQuietPiece[]).find((q) => q.kind === 'mothQuiet')!, lay = mothLayout('quiet', 'normal'), Q = lay.moths![0].quiet!; return { sim, p: sim.p, piece, Q, lay }; };
+const toy = () => { const sim = mayHurt(chairToy(MOTH_TOY, (z) => mothLayout('quiet', z), 'normal')), piece = (sim.e.pieces as unknown as MothQuietPiece[]).find((q) => q.kind === 'mothQuiet')!, lay = mothLayout('quiet', 'normal'), Q = lay.moths![0].quiet!; return { sim, p: sim.p, piece, Q, lay }; };
 const says = (q: MothQuietPiece) => q.log.map((l) => l.what);
 
 test('he stands still, thumb off: she looks round, away again, and has moved nearer; and only after that she offers, within 3 to 7 s wherever he stands', () => {

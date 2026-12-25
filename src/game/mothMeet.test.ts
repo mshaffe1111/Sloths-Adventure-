@@ -4,10 +4,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DT, type Pad } from './realPlay.ts';
 import { chairToy } from './direct/chairsToy.ts';
+import { mayHurt } from './mayHurt.ts';
 import { MOTH_TOY, mothLayout, WAY_IN } from './direct/mothHarness.ts';
 import { leavesHang, MEET, type MothMeetPiece } from './pieces/mothMeetPiece.ts';
 
-const toy = () => { const sim = chairToy(MOTH_TOY, (z) => mothLayout('way', z), 'normal'), piece = (sim.e.pieces as unknown as MothMeetPiece[]).find((q) => q.kind === 'mothMeet')!, row = mothLayout('way', 'normal').moths![0]; return { sim, p: sim.p, piece, row, W: row.meets! }; };
+const toy = () => { const sim = mayHurt(chairToy(MOTH_TOY, (z) => mothLayout('way', z), 'normal')), piece = (sim.e.pieces as unknown as MothMeetPiece[]).find((q) => q.kind === 'mothMeet')!, row = mothLayout('way', 'normal').moths![0]; return { sim, p: sim.p, piece, row, W: row.meets! }; };
 /** he walks on to her and flicks `at` s after his hands have closed (under 0: never), the finger off after 0.12 s, with this thumb */
 const meet = (at: number, thumb: Pad, cap = 9) => {
   const { sim, p, piece, row, W } = toy(); sim.stand(row.x - 160, W.roof);

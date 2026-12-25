@@ -4,10 +4,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DT, type Pad } from './realPlay.ts';
 import { chairToy } from './direct/chairsToy.ts';
+import { mayHurt } from './mayHurt.ts';
 import { MOTH_TOY, mothLayout } from './direct/mothHarness.ts';
 import { FLICKER, flicker, MOTH_LIGHT, THROW, type MothLightPiece } from './pieces/mothLightPiece.ts';
 
-const toy = () => { const sim = chairToy(MOTH_TOY, (z) => mothLayout('throw', z), 'normal'), big = sim.platforms.filter((q) => q.height > 120).sort((a, b) => a.x - b.x); return { sim, p: sim.p, big, piece: (sim.e.pieces as unknown as MothLightPiece[]).find((q) => q.kind === 'mothLight')! }; };
+const toy = () => { const sim = mayHurt(chairToy(MOTH_TOY, (z) => mothLayout('throw', z), 'normal')), big = sim.platforms.filter((q) => q.height > 120).sort((a, b) => a.x - b.x); return { sim, p: sim.p, big, piece: (sim.e.pieces as unknown as MothLightPiece[]).find((q) => q.kind === 'mothLight')! }; };
 /** at gap g he stands `at` px before the edge, throws, and flicks `wait` s after the light is on (under 0: never), the finger off after 0.12 s, with this thumb */
 const leap = (g: number, at: number, wait: number, thumb: Pad, cap = 12, missed = 0) => {
   const { sim, p, big, piece } = toy(), edge = big[g].x + big[g].width, L = piece.lamps[g];
