@@ -69,7 +69,10 @@ How bright our night sets are (0 black, 1 white; the whole strips, moon and all)
 | A fall on the way in sent him to the door | To the last of Flicker's lights he had passed |
 | (the lead) a missed flower on the first stretch cost a try | Up to the second dozing one his last light holds |
 | Hung on the trunk he went out in the dark | All the way up the tree he breathes |
-| No splash as he goes into the water | Not done |
+| No splash as he goes into the water | He goes under in a splash, and is back on his bough about 0.4 s later |
+| The dark shut on him in the middle of a leap, a hand's breadth from the next light (second play) | It waits till he stands, and a quarter of a second more; landed in a light it does not come. For its last 1.3 s his light gutters, and once, with one light left, Dot says "One light left! Find a flower." |
+| The first tall open flower of the long road (x 8850) could not be reached from its own bough (second play) | It hangs 30 px lower. **Why the check let it pass:** it only saw that a hand which came leaping from the bough before, 75 px higher, had it. Now every flower that gives light is leapt for from right under it, on the engine, and the row itself is refused if one hangs too high |
+| (the lead) "Take the lights home to bed." stood on under Dot's words | It goes after 4 s, and no line stands beside hers |
 
 **One thing READ-2 did not see but suffered from, and it was mine:** with the paint I had made the boughs thin, and a thin bough does not hoist him over its edge when his leap is a little short. My slow hand fell 6.9 times instead of 3. They are as thick again as in gray.
 

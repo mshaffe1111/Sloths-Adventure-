@@ -25,7 +25,7 @@ const LONG: Road = {
   boughs: [[540, 740, -70], [840, 1080, -140], [1180, 1380, -75], [1480, 1860, 0], [1970, 2170, -75], [2280, 2520, -150], [2630, 2830, -70], [2940, 3600, 0], [3710, 3910, -75], [4020, 4260, -150], [4370, 4570, -75], [4680, 5580, 0]],
   // (each road home is four beats, its heads 240 to 370 px apart: the next one is always in the picture; none of them is a flower he could take, but the one nobody reaches)
   // (the first high one hangs out over the end of a bough, where the leap he makes there anyway goes: a second flick, early or late, has it)
-  flowers: [{ u: 960, kind: 'old' }, { u: 1570, kind: 'low', road: [1280, 960, 640, 330], to: 60 }, { u: 2030, kind: 'high', up: 260 }, { u: 2400, kind: 'old' }, { u: 3060, kind: 'low', road: [2730, 2400, 2130, 1810], to: 1570 }, { u: 3310, kind: 'high' }, { u: 4100, kind: 'old' }, { u: 4770, kind: 'low', road: [4440, 4100, 3760, 3410], to: 3060 }, { u: 5020, kind: 'high' }],
+  flowers: [{ u: 960, kind: 'old' }, { u: 1570, kind: 'low', road: [1280, 960, 640, 330], to: 60 }, { u: 2030, kind: 'high', up: 230 }, { u: 2400, kind: 'old' }, { u: 3060, kind: 'low', road: [2730, 2400, 2130, 1810], to: 1570 }, { u: 3310, kind: 'high' }, { u: 4100, kind: 'old' }, { u: 4770, kind: 'low', road: [4440, 4100, 3760, 3410], to: 3060 }, { u: 5020, kind: 'high' }],
   bed: 5270,
 };
 /** the level's way in and its dead end: up and down over five steps after Flicker, who has a light for him on every step; on the highest stands the first flower. Every step has its tall one, shut as he goes

@@ -102,39 +102,40 @@ export function glints(g: G, v: { x: number; y: number; w: number; h: number }, 
 }
 /**
  * THE DARK LAID OVER THE PICTURE, the dearest thing in a frame of 8-4 (measured 12-25: half of it). It is a small picture stretched; but where no light falls it is one colour all over, and a colour is laid
- * for a fraction of what a stretched picture costs, and the picture is stretched plainly, unsmoothed: all of it is soft light, whose steps no eye finds (measured: one or two pixels in ten thousand off by more than 4 of 255), and that takes the
- * sheet from 6 to 11 ms a frame down to 1 to 4 where no graphics chip helps. So the screen is parted into squares: those a light touches get the picture, the others the colour, in whole device pixels, so that no seam shows between them.
+ * for a fraction of what a stretched picture costs, and where only wide, gentle light falls the picture is stretched plainly, unsmoothed: its steps are too small to see. Round a small bright light and along a ledge they are not (a fine grid in the glow), so there it is
+ * smoothed. So the screen is parted into squares: those a light touches get the picture, the others the colour, in whole device pixels, so that no seam shows between them.
  */
 export class DarkSheet {
   private readonly boxes: number[] = [];
   private lit = new Uint8Array(0);
   clear(): void { this.boxes.length = 0; }
-  /** a light in the sheet's own px: from (x0, y0) to (x1, y1) */
-  add(x0: number, y0: number, x1: number, y1: number): void { this.boxes.push(x0, y0, x1, y1); }
-  /** which squares of `cols` x `rows`, each `side` px, some light touches (a pixel of room round each) */
+  /** a light in the sheet's own px: from (x0, y0) to (x1, y1); `steep`: it falls off so fast that it wants smoothing */
+  add(x0: number, y0: number, x1: number, y1: number, steep = false): void { this.boxes.push(x0, y0, x1, y1, steep ? 2 : 1); }
+  /** which squares of `cols` x `rows`, each `side` px, some light touches (a pixel of room round each): 1, and 2 where a steep one does */
   squares(cols: number, rows: number, side: number, ox = 0, oy = 0): Uint8Array {
     if (this.lit.length < cols * rows) this.lit = new Uint8Array(cols * rows); else this.lit.fill(0);
-    for (let i = 0; i < this.boxes.length; i += 4) {
+    for (let i = 0; i < this.boxes.length; i += 5) {
       const a = Math.max(0, Math.floor((this.boxes[i] - ox - 3) / side)), b = Math.min(cols - 1, Math.floor((this.boxes[i + 2] - ox + 3) / side)), c = Math.max(0, Math.floor((this.boxes[i + 1] - oy - 3) / side)), d = Math.min(rows - 1, Math.floor((this.boxes[i + 3] - oy + 3) / side));
-      for (let y = c; y <= d; y++) for (let x = a; x <= b; x++) this.lit[y * cols + x] = 1;
+      for (let y = c; y <= d; y++) for (let x = a; x <= b; x++) { const q = y * cols + x; if (this.lit[q] < this.boxes[i + 4]) this.lit[q] = this.boxes[i + 4]; }
     }
     return this.lit;
   }
   /** the sheet `pic` (at `k` of its size) over the picture, its corner at (x0, y0) in the world; `dark`: its colour where no light is */
   lay(g: G, pic: HTMLCanvasElement, x0: number, y0: number, k: number, dark: string): void {
     const m = g.getTransform(), cw = g.canvas.width, ch = g.canvas.height;
-    const smooth = g.imageSmoothingEnabled, whole = () => { g.imageSmoothingEnabled = false; g.drawImage(pic, x0, y0, pic.width / k, pic.height / k); g.imageSmoothingEnabled = smooth; };
+    const whole = () => g.drawImage(pic, x0, y0, pic.width / k, pic.height / k);
     if (m.b || m.c || !m.a || m.a !== m.d) { whole(); return; }
     // (a square's side in device px, and the sheet's own px where the screen begins)
     const side = Math.max(24, Math.round(56 * m.a)), ox = -m.e / m.a - x0, oy = -m.f / m.a - y0, cols = Math.ceil(cw / side), rows = Math.ceil(ch / side), lit = this.squares(cols, rows, side / m.a, ox, oy);
     // (nearly all of it lit, up in the crown: then one whole piece is cheaper than many)
-    let n = 0; for (let i = 0; i < cols * rows; i++) n += lit[i];
-    if (n > cols * rows * 0.68) { whole(); return; }
-    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = dark; g.imageSmoothingEnabled = false;
+    let n = 0, steep = 0; for (let i = 0; i < cols * rows; i++) { if (lit[i]) n++; if (lit[i] === 2) steep++; }
+    if (n > cols * rows * 0.68 && steep > n * 0.6) { whole(); return; }
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = dark;
     for (let y = 0; y < rows; y++) for (let x = 0, e = 0; x < cols; x = e) {
       const on = lit[y * cols + x]; for (e = x + 1; e < cols && lit[y * cols + e] === on; e++);
       const X = x * side, Y = y * side, w = Math.min(cw, e * side) - X, h = Math.min(ch, Y + side) - Y;
       if (!on) { g.fillRect(X, Y, w, h); continue; }
+      g.imageSmoothingEnabled = on === 2;
       g.drawImage(pic, (X / m.a + ox) * k, (Y / m.a + oy) * k, (w / m.a) * k, (h / m.a) * k, X, Y, w, h);
     }
     g.restore();

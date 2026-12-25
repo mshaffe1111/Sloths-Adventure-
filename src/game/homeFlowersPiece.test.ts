@@ -4,10 +4,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { HOME_TOY, homeFlowersLayout } from './direct/homeFlowersHarness.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
-import { dirOf } from './homeFlowers.ts';
+import { dirOf, headOf, HOME, homeFaults } from './homeFlowers.ts';
 import { RealPlay, withFixtureConfig } from './realPlay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
-import type { HomeFlowersPiece } from './pieces/homeFlowersPiece.ts';
+import { waterOf, type HomeFlowersPiece } from './pieces/homeFlowersPiece.ts';
 
 /** the whole level, he on its long road so far out, going out or home, and a thumb that pushes on and is never lifted */
 function held(phase: 'out' | 'home', u: number, secs: number) {
@@ -37,6 +37,42 @@ test('and after the dark, as after a fall: a loss is a loss, he stands till a fr
     t.frame(20 * 30, way); assert.equal(t.s.lost[k], 2, `${phase}: held on, ${t.s.lost}`); assert.ok(Math.abs(t.p.x - x) < 3, `${phase}: ${x} to ${t.p.x}`);
     t.frame(3, {}); t.frame(9, way); assert.ok(Math.abs(t.p.x - x) > 20, phase);
   }
+});
+test('A FALL ENDS IN THE WATER, WHICH LIES UNDER EVERY BOUGH: one splash, one loss, and within half a second he stands on the last bough again', () => {
+  DIRECT_LEVELS[HOME_TOY] = { id: HOME_TOY, layouts: [{ normal: homeFlowersLayout('level'), easy: homeFlowersLayout('level') }] };
+  const rp = withFixtureConfig(threadFixtureLevel(HOME_TOY), () => new RealPlay(HOME_TOY, 1)); rp.safe = false; rp.useRealInput(); rp.frame({});
+  const e = rp.e as unknown as { pieces: Array<{ kind: string }>; platforms: Array<{ type: string; x: number; y: number; width: number }> }, pc = e.pieces.find((q) => q.kind === 'homeFlowers') as unknown as Pick<HomeFlowersPiece, 'rows' | 'runs' | 'log'> & { at: number };
+  for (const r of pc.rows) { const x = [...r.flowers, r.door, r.bed].map((q) => q.x), a = Math.min(...x) - 200, b = Math.max(...x) + 200; for (const q of e.platforms) if (q.x + q.width > a && q.x < b) assert.ok(q.y < waterOf(r) - 40, `a bough at ${q.x}, ${q.y}, the water at ${waterOf(r)}`); }
+  const s = pc.runs[0], r = pc.rows[0], sorted = e.platforms.filter((q) => Math.abs(q.y - r.door.floor) < 200).sort((a, b) => a.x - b.x), i = sorted.findIndex((q, n) => n + 1 < sorted.length && sorted[n + 1].x - q.x - q.width > 60), gap = sorted[i].x + sorted[i].width + 30;
+  s.phase = 'out'; s.awake = 5; rp.p.x = gap; rp.p.y = waterOf(r) - 60; rp.p.vy = 600;
+  let under = 0; for (let n = 0; n < 60; n++) { rp.frame({}); if (rp.p.y > waterOf(r)) under++; }
+  assert.equal(pc.log.filter((q) => q.what === 'fell').length, 1); assert.equal(s.lost[0], 1); assert.ok(under > 6 && under < 15, `${under} frames under`); assert.ok(rp.p.grounded && rp.p.y < waterOf(r) - 100, `stands at ${rp.p.y}`);
+});
+test('EVERY FLOWER THAT GIVES LIGHT IS TAKEN FROM ITS OWN BOUGH, standing right under it (READ-2, 12-25: one hung 5 px too high, and only a leap from the bough before it had it)', () => {
+  DIRECT_LEVELS[HOME_TOY] = { id: HOME_TOY, layouts: [{ normal: homeFlowersLayout('level'), easy: homeFlowersLayout('level') }] };
+  const fresh = () => {
+    const rp = withFixtureConfig(threadFixtureLevel(HOME_TOY), () => new RealPlay(HOME_TOY, 1)); rp.safe = false; rp.useRealInput(); rp.frame({});
+    return { rp, pc: (rp.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'homeFlowers') as unknown as Pick<HomeFlowersPiece, 'rows' | 'runs'> & { at: number } };
+  }, rows = fresh().pc.rows;
+  let lift = 0;
+  rows.forEach((r, k) => {
+    assert.deepEqual(homeFaults(r), []);
+    r.flowers.forEach((f, i) => {
+      if (f.kind === 'old') return;
+      // (a second flick late, or early: one of them is the leap a child makes)
+      const has = [9, 7, 11, 5, 13].some((second) => {
+        const { rp, pc } = fresh(), s = pc.runs[k]; pc.at = k; pc.runs.forEach((q, n) => { if (n < k) q.phase = 'done'; }); s.phase = 'out'; s.awake = 5;
+        rp.p.x = f.x; rp.p.y = f.floor; rp.p.vx = rp.p.vy = 0; for (let n = 0; n < 6; n++) rp.frame({});
+        assert.ok(rp.p.grounded && Math.abs(rp.p.y - f.floor) < 3, `under ${f.x} he stands at ${rp.p.y}`);
+        for (let n = 0; n < 45; n++) { rp.frame(n === 0 || n === second ? { jump: true, press: true } : n < second - 1 || (n > second && n < second + 9) ? { jump: true } : {}); lift = Math.max(lift, f.floor - rp.p.y); if (f.cold ? !s.taken[i] : s.taken[i]) return true; }
+        return false;
+      });
+      assert.ok(has, `the flower at ${f.x}, ${f.kind}, ${headOf(f).floor - f.floor}`);
+    });
+  });
+  // (and one just out of reach is refused: the check itself)
+  const r = rows[1]; assert.equal(homeFaults({ ...r, flowers: r.flowers.map((q) => (q.up === 230 ? { ...q, up: 260 } : q)) }).length, 1);
+  assert.ok(lift <= HOME.leaps + 1, `he leaps ${lift}`);
 });
 /** he stands in the crown, every flower he could reach drunk from on the way out (and the cold one given its light), and goes home: `flicks`, on the beat, or never; `looks`: he stands so long on every long bough he comes to (s) */
 function homeAll(flicks: boolean, looks = 0) {

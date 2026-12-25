@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { aheadOf, backTo, COLD, breathOf, dirOf, flight, headOf, jarOf, lose, HOME, type Hero, type HomeEvent, type HomeRow, homeFaults, longer, type HomeRun, lightAt, newHome, roadBack, sitOf, stepHome } from './homeFlowers.ts';
+import { aheadOf, backTo, COLD, breathOf, dirOf, flight, headOf, jarOf, lose, HOME, type Hero, type HomeEvent, type HomeRow, homeFaults, longer, type HomeRun, lasts, lightAt, newHome, roadBack, sitOf, stepHome } from './homeFlowers.ts';
 import { startTravel, travelEye, type TravelRow } from './lookAlong.ts';
 import { homeFlowersLayout } from './direct/homeFlowersHarness.ts';
 
@@ -52,8 +52,17 @@ test('home on the beat: a flick on each head throws him on to the next and down 
 });
 test('home: in the dark his breath goes, in the light it comes back; the dark shut, he is put back, and breathes', () => {
   const s = home([1]); s.last = 3; assert.equal(lightAt(ROW, s, at(935)), -1);
-  const ev = steps(ROW, s, at(935), breathOf(false) + HOME.shuts + 0.2);
+  const ev = steps(ROW, s, at(935), breathOf(false) + HOME.lands + HOME.shuts + 0.2);
   assert.ok(ev.includes('dark') && ev.includes('shut')); assert.equal(s.lost[1], 1); assert.ok(s.breath > 0.9);
+});
+test('NOBODY IS CAUGHT IN THE AIR: his light all gone in a leap, the dark waits till he stands; landed under a flower that shines, it does not come at all; and hopping on does not keep it off', () => {
+  const air = (x: number): Hero => ({ ...at(x), y: -90, grounded: false }), shut = (s: HomeRun) => !Number.isNaN(s.shutT) || s.lost[0] > 0;
+  const out = () => { const s = newHome(ROW); s.phase = 'out'; s.taken[0] = true; s.last = 0; s.awake = 0; s.breath = 0.05; return s; };
+  let s: HomeRun = out(); steps(ROW, s, air(580), 3); assert.ok(s.breath === 0 && !shut(s)); steps(ROW, s, at(740), 2); assert.ok(!shut(s)); assert.equal(s.breath, 1);
+  s = out(); steps(ROW, s, air(580), 3); steps(ROW, s, at(580), HOME.lands + 0.1); assert.ok(shut(s));
+  s = out(); for (let i = 0; i < 12 && !shut(s); i++) { steps(ROW, s, air(580), 0.5); steps(ROW, s, at(580), DT); } assert.ok(shut(s));
+  // (and it is told: his light has so long left)
+  s = out(); s.breath = 0.5; assert.ok(Math.abs(lasts(ROW, s, false) - HOME.out / 2) < 0.01); s.awake = 1; assert.equal(lasts(ROW, s, false), Infinity);
 });
 test('a dead end is for learning: the dark never shuts on him there, and by its trunk no light falls asleep', () => {
   const r: HomeRow = { ...ROW, turns: true, awake: 4, flowers: ROW.flowers.slice(0, 2) }, s = newHome(r);
@@ -129,4 +138,6 @@ test('the dark sheet: every square a light touches gets the picture, its rim too
   // (on the line between two: both; and one that reaches over the picture's edge is cut there)
   d.clear(); d.add(120, 20, 199, 60); assert.deepEqual(on(), [1, 2]);
   d.clear(); d.add(-500, 250, 5000, 900); assert.deepEqual(on(), [8, 9, 10, 11]);
+  // (a steep one wins its squares, whichever came first)
+  d.add(110, 250, 180, 290, true); d.add(0, 250, 400, 290); assert.deepEqual([...d.squares(4, 3, 100).slice(8, 12)], [1, 2, 1, 1]);
 });
