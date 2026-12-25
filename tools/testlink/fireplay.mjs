@@ -1,5 +1,5 @@
 /**
- * WORLD 9'S FIRE ON THE BUILT PAGE, BY ONE FINGER (ENG-W9FIRE): node tools/testlink/fireplay.mjs <toy> <out dir> [who=late,child,never] [ways=upright,sideways] [easy] [way=<its switch's name>] [stills=<every s>] [secs=<most s>] [sharp: stills twice as fine]
+ * WORLD 9'S FIRE ON THE BUILT PAGE, BY ONE FINGER (ENG-W9FIRE): node tools/testlink/fireplay.mjs <toy> <out dir> [who=late,child,never] [ways=upright,sideways] [easy] [way=<its switch's name>] [stills=<every s>] [secs=<most s>] [sharp: stills twice as fine] [times=<n>: each play so often]
  * The page is build.py --toy <toy>. Real touches go through the browser; the thumb (tools/difficulty/fireHands.ts) looks at the running game and says what it wants; nothing in the game is set. It prints how each play ended, its
  * seconds, hearts, the longest the finger lay still or off (s) and any page error, and exits 1 if one did not get there.
  */
@@ -20,8 +20,12 @@ const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '-
 
 /** in the page: after each step of the game the thumb says its pad, and this makes it one finger */
 const play = ([who]) => {
-  const e = window.__toy.engine(), W = innerWidth, H = innerHeight, pad0 = window.__hands.handFor(who), f = { on: false, x: 0, y: 0, way: '', until: 0, up: 0 }, home = { x: W * 0.3, y: H * 0.7 }, R = window.__run = { t0: e.gameTime, still: 0, most: 0, at: 0, hearts: e.player.hp, log: [] };
+  const e = window.__toy.engine(), W = innerWidth, H = innerHeight, pad0 = window.__hands.handFor(who), f = { on: false, x: 0, y: 0, way: '', until: 0, up: 0 }, home = { x: W * 0.3, y: H * 0.7 }, _ = (window.__f = f), R = window.__run = { t0: e.gameTime, still: 0, most: 0, at: 0, hearts: e.player.hp, log: [] };
   const send = (type) => { if (type !== 'touchEnd') { f.moved = true; } window.__finger(type, Math.round(f.x), Math.round(f.y)); };
+  // (now and then the browser swallows the last move of a finger put down and slid at once: then the page's thumb is not where this one is. What the page has seen is looked at, and the move sent again)
+  let seen = null, off = 0;
+  for (const n of ['touchstart', 'touchmove']) addEventListener(n, (v) => { seen = { x: v.changedTouches[0].clientX, y: v.changedTouches[0].clientY }; }, { capture: true, passive: true });
+  const check = (dt) => { off = f.on && seen && Math.hypot(seen.x - f.x, seen.y - f.y) > 4 ? off + dt : 0; if (off > 0.12) { off = 0; R.again = (R.again ?? 0) + 1; window.__finger('touchMove', Math.round(f.x) - 1, Math.round(f.y)); window.__finger('touchMove', Math.round(f.x), Math.round(f.y)); } };
   const down = () => { f.on = true; f.x = home.x; f.y = home.y; send('touchStart'); }, up = () => { if (f.on) { f.on = false; send('touchEnd'); } f.way = ''; };
   const slide = (dx, dy) => { for (let i = 0; i < 2; i++) { f.x += dx / 2; f.y += dy / 2; send('touchMove'); } };
   const act = (pad) => {
@@ -45,15 +49,18 @@ const play = ([who]) => {
   e.update = (dt) => {
     was(dt);
     const t = e.gameTime; f.moved = false;
-    try { const pad = pad0(e); act(pad); } catch (q) { window.__cry = String(q?.stack ?? q).slice(0, 500); e.update = was; }
+    try { const pad = pad0(e); act(pad); check(dt); } catch (q) { window.__cry = String(q?.stack ?? q).slice(0, 500); e.update = was; }
     // (still: nothing the thumb does changes: it lies as it lay, or is off)
     if (f.moved || !f.on !== !f.wasOn) R.still = 0; else R.still += dt;
     f.wasOn = f.on;
+    // (the slow coal out of the picture, in seconds)
+    const C = e.pieces.find((q) => q.kind === 'tapCoal'), v = e.camera;
+    for (const c of C?.runs ?? []) if (!['wait', 'lit', 'lamp'].includes(c.phase) && (c.x < v.x || c.x > v.x + v.viewportWidth || c.y < v.y || c.y > v.y + v.viewportHeight)) { R.out = (R.out ?? 0) + dt; (R.outs ??= new Set()).add(`${c.phase} after ${c.taps} taps`); }
     if (R.still > R.most) { R.most = R.still; R.at = e.player.x; }
   };
 };
 let bad = 0;
-const jobs = arg('who', 'late,child,never').split(',').flatMap((who) => arg('ways', 'upright,sideways').split(',').map((w) => [who, w]));
+const jobs = arg('who', 'late,child,never').split(',').flatMap((who) => Array(Number(arg('times', '1'))).fill(who)).flatMap((who) => arg('ways', 'upright,sideways').split(',').map((w) => [who, w]));
 await Promise.all(jobs.map(async ([who, name]) => {
   const [width, height] = name === 'upright' ? [390, 844] : [844, 390], ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: process.argv.includes('sharp') ? 2 : 1, isMobile: true, hasTouch: true }), page = await ctx.newPage(), cdp = await ctx.newCDPSession(page), errors = [];
   page.on('pageerror', (e) => errors.push(e.message.slice(0, 200)));
@@ -66,7 +73,7 @@ await Promise.all(jobs.map(async ([who, name]) => {
   await page.evaluate(play, [who]);
   const t0 = Date.now(); let k = 0, end = null;
   while (Date.now() - t0 < most * 1000) {
-    const q = await page.evaluate(() => { const e = window.__toy.engine(), R = window.__run; return { won: window.__hands.won(e) || !!document.querySelector('.ft-again'), t: e.gameTime - R.t0, x: Math.round(e.player.x), hp: e.player.hp, h0: R.hearts, most: R.most, at: Math.round(R.at), vw: Math.round(e.camera.viewportWidth), cry: window.__cry }; });
+    const q = await page.evaluate(() => { const e = window.__toy.engine(), R = window.__run; return { won: window.__hands.won(e) || !!document.querySelector('.ft-again'), t: e.gameTime - R.t0, x: Math.round(e.player.x), hp: e.player.hp, h0: R.hearts, most: R.most, at: Math.round(R.at), vw: Math.round(e.camera.viewportWidth), out: R.out ?? 0, again: R.again ?? 0, outs: [...(R.outs ?? [])].join(', '), cry: window.__cry }; });
     if (q.cry) errors.push(q.cry);
     end = q;
     if (q.won || q.cry) break;
@@ -74,8 +81,9 @@ await Promise.all(jobs.map(async ([who, name]) => {
     await page.waitForTimeout(every && every < 0.3 ? 20 : 60);
   }
   await page.screenshot({ path: path.join(out, `${who}-${name}-end.jpg`), type: 'jpeg', quality: 85 });
+  if (!end.won) { const why = await page.evaluate(() => { const e = window.__toy.engine(), of = (k) => e.pieces.find((q) => q.kind === k), R = of('lampRoad'), H = of('heat'), G = of('gaze'), p = e.player; return JSON.stringify({ p: { x: p.x, y: p.y, vx: p.vx, vy: p.vy, g: p.grounded, duck: p.ducking }, held: { ...e.input.state }, road: R && { t: R.t, stood: R.stood, now: R.now?.i, run: R.now?.r, air: R.fires.list.map((q) => ({ ...q })), last: R.fires.log.slice(-4) }, heat: H?.run, gaze: G?.runs, finger: window.__f }); }); fs.writeFileSync(path.join(out, `${who}-${name}-why.json`), why); console.log(why.slice(0, 1500)); }
   if (!end.won || errors.length) bad++;
-  console.log(`${who} ${name}${easy ? ' easy' : ''}: ${end.won ? 'WON' : 'NOT WON'} in ${end.t.toFixed(1)} s, x ${end.x}, hearts ${end.h0} -> ${end.hp}, thumb still at most ${end.most.toFixed(1)} s (at x ${end.at})${errors.length ? ` ERRORS ${errors.slice(0, 3).join(' | ')}` : ''}`);
+  console.log(`${who} ${name}${easy ? ' easy' : ''}: ${end.won ? 'WON' : 'NOT WON'} in ${end.t.toFixed(1)} s, x ${end.x}, hearts ${end.h0} -> ${end.hp}, thumb still at most ${end.most.toFixed(1)} s (at x ${end.at}), the slow coal out of the picture ${end.out.toFixed(1)} s${end.outs ? ` (${end.outs})` : ''}${end.again ? `; ${end.again} lost moves sent again` : ''}${errors.length ? ` ERRORS ${errors.slice(0, 3).join(' | ')}` : ''}`);
   await ctx.close();
 }));
 await browser.close(); srv.close();

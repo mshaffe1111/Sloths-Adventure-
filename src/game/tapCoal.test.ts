@@ -22,7 +22,7 @@ test('three thumbs, late, a child\'s, one that never stops: each taps six home, 
   }
 });
 test('it is heard and seen: every tap a thump, a note and sparks, every landing its dust and its sound, counted at the speaker', () => {
-  const o = on('normal'), said: string[] = [], s = sound as unknown as Record<string, (...a: unknown[]) => unknown>, names = ['playHitImpact', 'playRoadStep', 'playWhoosh', 'playPuzzle'], was = names.map((n) => s[n]);
+  const o = on('normal'), said: string[] = [], s = sound as unknown as Record<string, (...a: unknown[]) => unknown>, names = ['playSniff', 'playHitImpact', 'playRoadStep', 'playWhoosh', 'playPuzzle'], was = names.map((n) => s[n]);
   names.forEach((n, i) => { s[n] = (...a: unknown[]) => { const v = was[i].apply(sound, a); said.push(v === false ? `${n}: no such sound` : n); return v; }; });
   try { const hand = handFor('late'); let n = 0; while (o.c().phase !== 'lit' && n++ < 1200) o.r.frame(hand(o.r.e as never)); } finally { names.forEach((n, i) => { s[n] = was[i]; }); }
   const heard = (n: string) => said.filter((q) => q === n).length;
@@ -42,13 +42,25 @@ test('how he meets it is how it comes back: settled it goes low; out of a jump i
   const low = tall(false), high = tall(true);
   assert.ok(high > low + 60, `low ${Math.round(low)}, high ${Math.round(high)}`);
 });
+test('a rally gets quicker, touch by touch, to about 1.1 s by the fifth, on Easy 1.4; let one settle, and it is slow again', () => {
+  for (const set of SETS) {
+    const o = on(set, true), taps = () => o.C.log.filter((q) => q.what === 'tap').map((q) => q.t); till(o, () => o.r.p.x > COAL_AT.x - 60, () => ({ right: true }));
+    const volley = () => { const c = o.c(), d = c.x - o.r.p.x; return (c.phase === 'come' || c.phase === 'hops') && Math.abs(d) < 84 && o.r.p.y - c.y < 60 ? { punch: true } : {}; };
+    till(o, () => taps().length >= 6, volley, 600);
+    const t = taps(), gap = t.slice(1).map((q, i) => q - t[i]), say = `${set}, touch to touch: ${gap.map((q) => q.toFixed(2)).join(' ')}`;
+    assert.ok(gap[0] > 1.5 && gap[0] < 1.95, say); for (let i = 1; i < 4; i++) assert.ok(gap[i] <= gap[i - 1] + 0.07, say);
+    assert.ok(Math.abs(gap[3] - (set === 'easy' ? 1.4 : 1.1)) < 0.13, say);
+    till(o, () => o.c().phase === 'spot'); assert.equal(o.c().run, 0); const n = taps().length; till(o, () => taps().length > n, () => ({ punch: o.c().phase === 'spot' }), 40); till(o, () => taps().length > n + 1, volley);
+    const u = taps(); assert.ok(u[n + 1] - u[n] > 1.5, `after a miss: ${(u[n + 1] - u[n]).toFixed(2)}`);
+  }
+});
 test('belted, it goes far, there is a sniff and a wait, and it comes again more slowly', () => {
   const o = on('normal', true); till(o, () => o.r.p.x > COAL_AT.x - 60, () => ({ right: true })); till(o, () => o.c().phase === 'spot');
   const come = o.c().arc.T; void come;
   (o.r.e.input.state as { megaPunchPressed: boolean }).megaPunchPressed = true; (o.r.e as { atk: unknown }).atk = null;
   const e = o.r.e as unknown as { startAttack(w: string): void }; e.startAttack('mega'); o.r.frame({});
   till(o, () => count(o, 'belt') === 1, undefined, 20); till(o, () => count(o, 'sniff') === 1); assert.equal(count(o, 'comes'), 1); till(o, () => count(o, 'comes') === 2);
-  assert.ok(o.c().arc.T > 1.2, `${o.c().arc.T}`); assert.equal(o.c().taps, 1, 'and it counts');
+  assert.ok(o.c().arc.T > 1.05, `${o.c().arc.T}`); assert.equal(o.c().taps, 1, 'and it counts');
 });
 test('it never costs a heart, and never puts him in a wall or off the floor: he runs through it both ways, stands, hops on it; two walls beside him', () => {
   for (const set of SETS) for (const way of [1, -1, 0]) {
@@ -65,5 +77,5 @@ test('it never costs a heart, and never puts him in a wall or off the floor: he 
 test('a row that cannot run fair is refused, by name', () => {
   const floors = [{ x0: 0, x1: 2000, y: 1000 }];
   assert.deepEqual(tapCoalFaults(coalRow(640, 1000), floors), []);
-  assert.match(tapCoalFaults(coalRow(640, 900), floors).join(), /level floor/); assert.match(tapCoalFaults(coalRow(640, 1000, { from: { x: 700, up: 100 } }), floors).join(), /out of the dark/); assert.match(tapCoalFaults(coalRow(640, 1000, { beside: 6 }), floors).join(), /fewer than all/);
+  assert.match(tapCoalFaults(coalRow(640, 900), floors).join(), /level floor/); assert.match(tapCoalFaults(coalRow(640, 1000, { from: { x: 700, up: 100 } }), floors).join(), /out of the dark/); assert.match(tapCoalFaults(coalRow(640, 1000, { from: { x: 1100, up: 150 } }), floors).join(), /out of the picture/); assert.match(tapCoalFaults(coalRow(640, 1000, { beside: 6 }), floors).join(), /fewer than all/);
 });

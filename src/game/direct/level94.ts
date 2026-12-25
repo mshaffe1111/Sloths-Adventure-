@@ -35,7 +35,7 @@ export function level94Layout(_s: Setting): DirectLayout {
         floors: [rock(0, 960, F)], lampRoad: { stands: STANDS_94, end: S94.width, back: 5900, mat: { x: 5890, floor: F } },
       }),
       beat('2 high', 920, 1540, { floors: [rock(1070, 1700, F)] }),
-      beat('3 the warm look', 1540, 2300, { floors: [rock(1700, 2300, F), rock(1960, 2050, F - 54, 54)], gazes: [{ x0: 1590, x1: 2290, floor: F }], flags: [flag(1580, F)] }),
+      beat('3 the warm look', 1540, 2300, { floors: [rock(1700, 2300, F), rock(1960, 2050, F - 54, 54)], hot: [], gazes: [{ x0: 1590, x1: 2290, floor: F }], flags: [flag(1580, F)] }),
       beat('4 where I stand', 2300, 2960, { floors: [rock(2300, 2960, U), rock(2560, 2670, U - S94.stone, S94.stone)] }),
       beat('5 two', 2960, 3700, { floors: [rock(2960, 3560, F), rock(3670, 4560, F)], flags: [flag(3060, F)] }),
       beat('6 the look and a high one', 3700, 4500, { gazes: [{ x0: 3990, x1: 4275, floor: F }] }),

@@ -312,6 +312,8 @@ class SoundEngine {
   playGiantFist() { this.c.fx('giantFist'); }
   /** a small stone clicks back into its place [ENG-W5T] */
   playStoneClick() { this.c.fx('stoneClick'); }
+  /** somebody huge sniffs, out of the dark (pieces/tapCoalPiece.ts) [ENG-W9FIRE] */
+  playSniff() { this.c.fx('sniff'); }
   /** what a stone that is somebody says without a word: the giant's laugh (beat by beat), his waking, a small one's grumble, its waking, its going home (audio/stoneVoice.ts) [ENG-W5T] */
   /** the giant asleep: one breath out, soft (pieces/golemPiece.ts) [ENG-W5T] */
   playGiantSleeps() { this.c.fx('giantBreath', 1); }

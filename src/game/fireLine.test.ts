@@ -11,6 +11,7 @@ import { GAZE, gazeFaults } from './gaze.ts';
 import { catches, ROAD, roadFaults } from './lampRoad.ts';
 import type { FirePiece } from './pieces/firePiece.ts';
 import type { GazePiece } from './pieces/gazePiece.ts';
+import type { HeatPiece } from './pieces/heatPiece.ts';
 import type { LampRoadPiece } from './pieces/lampRoadPiece.ts';
 import { PHYS } from './physics.ts';
 import type { RealPlay } from './realPlay.ts';
@@ -78,7 +79,7 @@ test('it is heard and seen: each that comes out has its whoosh, each touch its t
   try { for (let i = 0; i < 1500 && R.runs.filter((q) => q.done).length < 3; i++) r.frame(hand(r.e as never)); } finally { names.forEach((n, i) => { s[n] = was[i]; }); }
   const n = (w: string) => R.fires.log.filter((q) => q.what === w).length, lamps = R.log.filter((q) => q.what === 'lamp').length, heard = (k: string) => said.filter((q) => q === k).length;
   assert.equal(lamps, 3); assert.equal(heard('playRoadStep'), lamps); assert.ok(heard('playWhoosh') >= n('out')); assert.ok(heard('playHitImpact') >= n('touch')); assert.ok(heard('playPuzzle') >= 3); assert.ok(!said.includes('no such sound'));
-  assert.equal(R.fires.sparks.made, lamps + n('touch') + n('end'));
+  assert.ok(R.fires.sparks.made >= lamps + n('touch') + n('end'));
 });
 test('he is held where the light ends, however he goes at it, and is never seen past it; the lamp lit, the way is open; and every gap is lit to well past its far side before he comes to it', () => {
   const floors = level94Layout('normal').beats.flatMap((b) => b.floors ?? []).filter((q) => q.thin === undefined).sort((a, b) => a.x0 - b.x0);
@@ -98,14 +99,14 @@ test('it is quiet: he hops twice for nothing, and two come, as far apart as his 
   const quiet = (hops: number[]) => { const o = road('normal'); at(o, 3); const t0 = o.r.t; for (let i = 0; i < 135; i++) o.r.frame({ press: hops.includes(i), jump: hops.some((h) => i >= h && i < h + 5) }); return o.R.fires.log.filter((q) => q.what === 'glow').map((q) => q.t - t0); };
   const two = quiet([10, 36]); assert.ok(two.length >= 2 && Math.abs(two[1] - two[0] - 26 / 30) < 0.1, two.map((t) => t.toFixed(2)).join()); assert.ok(two[0] < 1.6);
   const one = quiet([10]); assert.ok(one.length >= 1 && one[0] < 2.4 && (one[1] ?? 9) - one[0] > 1.5, one.map((t) => t.toFixed(2)).join());
-  const none = quiet([]); assert.ok(none[0] < 2.4 && none[0] > 1.8, `${none[0]}`);
+  const none = quiet([]); assert.ok(none[0] < 2.2 && none[0] > 1.6, `${none[0]}`);
 });
-test('the warm look: he goes on and his feet burn, he sits down a second and no heart is gone; he stands, or ducks, and it turns away; it never rests longer than two seconds', () => {
+test('the warm look: who goes on under it gets hot, and slower, and on Normal sits down in the end, and no heart is gone; who stands, or ducks, is let go before he is hot; it never rests longer than two seconds', () => {
   for (const set of SETS) for (const how of ['runs', 'stands', 'ducks'] as const) {
-    const o = road(set); at(o, 2, 1640, F); const hp = o.r.p.hp; let on = 0, most = 0, back = 1;
-    for (let i = 0; i < 150; i++) { const f = o.G.runs[0].phase === 'on'; on = f ? on + 1 / 30 : 0; most = Math.max(most, on); if (o.r.p.x > 1920) back = -1; if (o.r.p.x < 1620) back = 1; o.r.frame(how === 'runs' ? { right: back > 0, left: back < 0 } : how === 'ducks' && f ? { down: true } : {}); }
-    const got = o.G.log.map((q) => q.what); assert.ok(got.includes('finds'), `${set} ${how}: ${got.join()}`);
-    assert.equal(got.includes('burns'), how === 'runs', `${set} ${how}: ${got.join()}`); assert.equal(o.r.p.hp, hp); assert.ok(most <= GAZE.most + 0.1, `${most}`); if (how !== 'runs') assert.ok(most < 1, `${most}`);
+    const o = road(set); at(o, 2, 1640, F); const hp = o.r.p.hp, H = pieces(o.r).find((q) => q.kind === 'heat') as unknown as HeatPiece; let on = 0, most = 0, back = 1, hot = 0, sat = 0;
+    for (let i = 0; i < 240; i++) { const f = o.G.runs[0].phase === 'on'; on = f ? on + 1 / 30 : 0; most = Math.max(most, on); hot = Math.max(hot, H.heat); if (H.sits) sat++; if (o.r.p.x > 1900) back = -1; if (o.r.p.x < 1640) back = 1; o.r.frame(how === 'runs' ? { right: back > 0, left: back < 0 } : how === 'ducks' && f ? { down: true } : {}); }
+    const got = o.G.log.map((q) => q.what); assert.ok(got.includes('finds'), `${set} ${how}: ${got.join()}`); assert.equal(o.r.p.hp, hp); assert.ok(most <= GAZE.most + 0.1, `${most}`);
+    if (how === 'runs') { assert.ok(hot > 0.5, `${set}: ${hot}`); assert.equal(sat > 30, set === 'normal', `${set}: sat ${sat} steps`); } else { assert.ok(hot < 0.2 && most < 1 && !sat, `${set} ${how}: ${hot}, ${most}`); }
   }
   assert.match(gazeFaults({ x0: 0, x1: 100, floor: 1 }, []).join(), /before it finds him/);
 });
@@ -113,6 +114,13 @@ test('the whole sketch: three thumbs, late, a child\'s, one that never stops, at
   for (const set of SETS) for (const who of WHO) {
     const o = road(set), hand = handFor(who); let n = 0; while (!won(o.r.e as never) && n++ < 30 * 120) o.r.frame(hand(o.r.e as never));
     assert.ok(won(o.r.e as never), `${set} ${who}: at ${Math.round(o.r.p.x)}`); assert.ok(o.r.t < 100, `${o.r.t}`); assert.ok(o.r.p.hp > 0 && !o.r.died, `${set} ${who}`); assert.equal(o.R.log.filter((q) => q.what === 'back').length, 1);
+  }
+});
+test('never one coal too many: the lamps lit, nothing is in the air behind him, and as many were let by as there are lamps', () => {
+  for (const set of SETS) for (const k of [0, 1, 4]) {
+    const o = road(set); at(o, k); let n = 0; while (!o.R.runs[k].done && n++ < 900) { const a = fireAsks(o.R.fires.list, { x: o.r.p.x, y: o.r.p.y, vx: 0, grounded: o.r.p.grounded, ducking: o.r.p.ducking }, 0.3); o.r.frame({ press: a?.act === 'hop', jump: a?.act === 'hop' || !o.r.p.grounded, down: a?.act === 'duck' }); }
+    assert.ok(o.R.runs[k].done, `${set} ${k}`); assert.equal(o.R.fires.log.filter((q) => q.what === 'glow').length, STANDS_94[k].lamps.length + o.R.fires.log.filter((q) => q.what === 'touch').length, `${set}, stand ${k + 1}`);
+    o.r.frame({}); assert.equal(o.R.fires.list.length, 0);
   }
 });
 test('put back in the middle of it: what is lit stays lit, no coal of before is in the air, and more come', () => {

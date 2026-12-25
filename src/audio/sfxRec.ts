@@ -38,6 +38,7 @@ export const RULES: Readonly<Record<string, Partial<Rule>>> = {
   rock: { gap: 0.12, cap: 3, pitch: 0.05, gain: 1.5 },
   /** a stone that moves: never faster than twice a second (the lead, 12-24); one that clicks home */
   stoneMoves: { gap: 0.5, cap: 1, pitch: 0.04, gain: 1 },
+  sniff: { gap: 0.4, cap: 1, pitch: 0.03, gain: 0.5 },
   stoneClick: { gap: 0.25, cap: 1, pitch: 0.06, gain: 1.5 },
   stoneDoor: { gap: 0.5, cap: 1, pitch: 0.03, gain: 0.5 },
   giantFist: { gap: 0.1, cap: 1, pitch: 0.04, gain: 0.5 },
@@ -92,6 +93,8 @@ export interface RecCall {
   db?: number;
   /** how fast the take is played, and so how high: 1 as recorded; slower is bigger (a stone door 0.6), quicker is smaller. The rule's own wobble comes on top. Kept to REC_SPEED (World 7; ENG-W6LIGHTS) */
   speed?: number;
+  /** only so much of its beginning (s, as heard), let go softly: the breath in before a blow (ENG-W9FIRE) */
+  first?: number;
 }
 /** slower than this a take falls apart, quicker it chirps */
 export const REC_SPEED = [0.5, 1.8] as const;
@@ -178,6 +181,9 @@ export function recFor(name: string, arg: number | undefined, surface: Surface =
       return { fx: 'hit_generic', as: 'giantFist', takes: [3, 4, 5], db: -9 };
     case 'stoneClick':
       return { fx: 'pz_press', as: 'stoneClick', speed: 1.2, db: -2 };
+    // (somebody huge sniffs, out of the dark: the air that swells before the ocelot's third take falls, and nothing of the fall; ENG-W9FIRE)
+    case 'sniff':
+      return { fx: 'ko_ocelot', as: 'sniff', takes: [2], first: 0.29, speed: 0.95, db: 5 };
     case 'punch':
     case 'kick':
     case 'whoosh':
@@ -302,5 +308,6 @@ export function playRec(core: AudioCore, call: RecCall, opts: { pan?: number; db
   }
   node.connect(core.sfx);
   src.start(t);
+  if (call.first) { g.gain.setValueAtTime(g.gain.value, t + Math.max(0, call.first - 0.05)); g.gain.linearRampToValueAtTime(0.0001, t + call.first); src.stop(t + call.first + 0.02); }
   return true;
 }

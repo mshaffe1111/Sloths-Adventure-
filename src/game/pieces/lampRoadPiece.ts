@@ -68,6 +68,8 @@ export class LampRoadPiece implements StagePiece {
   }
   private opens(n: { r: StandRun; i: number }, host: PieceHost) {
     n.r.done = true;
+    // (whatever is still in the air goes out: its lamp is lit)
+    for (const q of this.fires.list) if (q.phase !== 'gone') { if (q.phase === 'fly') this.fires.sparks.burst(q.x, q.y, 6, 90); q.phase = 'gone'; }
     this.log.push({ t: host.t, what: 'open', stand: n.i });
     this.say('open', () => sound.playPuzzle('chime'));
     if (standNow(this.runs) < 0) host.moment?.(ROAD_MOMENTS.all);
@@ -82,7 +84,9 @@ export class LampRoadPiece implements StagePiece {
     if (p.grounded) this.stood = p.y;
     if (n && p.x >= n.s.x0 && !n.s.on) {
       // (one that has gone by him is on its way to the lamp: the next may come)
-      const flying = this.fires.list.filter((q) => !q.past).length, kind = stepStand(n.s, n.r, this.t, flying, hopped && !flying, host.easy);
+      // (but never one too many: those on their way may light all that is left, and a late one would come after him down the road)
+      const s = n.s, cold = s.lamps.filter((_, k) => n.r.lit[k] < 0), sure = this.fires.list.filter((q) => q.past && cold.some((l) => q.x > l.x && catches(l, s.floor, q.spec))).length;
+      const flying = this.fires.list.filter((q) => !q.past).length + (sure >= cold.length ? 1 : 0), kind = stepStand(n.s, n.r, this.t, flying, hopped && !flying, host.easy);
       if (kind) {
         // (at the height of what he stands on: that is his to choose. Not from a floor the coal would run into)
         const y = Number.isFinite(this.stood) && Math.abs(this.stood - n.s.floor) < 260 ? Math.min(this.stood, n.s.floor) : n.s.floor;

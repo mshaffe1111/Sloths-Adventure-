@@ -13,25 +13,34 @@ Nobody has played it with a real thumb. "Played" below means a scripted finger s
 | **FIRE ALONG A LINE** (shared) | `fireLine.ts` rules, `pieces/firePiece.ts` (`Fires.send` for other pieces), row `Beat.fires`; `side: -1` runs along a branch's underside | 9-3, 9-10 |
 | **THE SLOW COAL** (shared) | `tapCoal.ts`, `pieces/tapCoalPiece.ts`, row `Beat.tapCoals` | 9-10 |
 | The lamp road | `lampRoad.ts`, `pieces/lampRoadPiece.ts`, row `Beat.lampRoad` | 9-4 |
-| The warm look | `gaze.ts`, `pieces/gazePiece.ts`, row `Beat.gazes`. Its hot ground is a STAND-IN for ENG-W7DIG's | 9-4, 9-9 |
+| The warm look | `gaze.ts`, `pieces/gazePiece.ts`, row `Beat.gazes`. Its hot ground is ENG-W9HEAT's | 9-4, 9-9 |
 | Gray fire, sparks | `emberArt.ts` | World 9's sketches |
 | Bots, search player | `tools/inspect/fireSkill.ts` (one hook in firsttimer.ts), `realReach.ts` REACH_FIRE | |
 | The level | `direct/level94.ts` (moves into direct/world9.ts when that is there) | |
 
-## Checked, by me, on the last code
+## Second round (the lead's three orders for the coal, and the real heat)
+| Order | What it does now | Measured |
+|---|---|---|
+| a rally quickens | everything the coal does takes less time, from the second touch out of the air to the fourth; let one settle, or belt it, and it is slow again (`tapCoal.ts paceOf`) | touch to touch 1.87, 1.63, 1.33, 1.10 s; Easy 1.90, 1.73, 1.60, 1.40 |
+| upright it never leaves the picture | the dark it comes from is 290 px off; far off it is small, and waits there glowing; the first one waits till the view is open | out of the picture 0.0 s in every play since, both ways up |
+| a sniff of its own | the air that swells before the ocelot's third "beaten" take falls, 0.29 s of it, and nothing of the fall (`sfxRec.ts` 'sniff', new `RecCall.first`) | chosen by its spectrum; NOBODY HAS HEARD IT YET |
+| ENG-W9HEAT's heat under the look | bcbdfd7f8e0246aeb03d5fb5e6b6ce5bbaff906f merged; my stand-in is gone. Going on under the look for two seconds sits him down on Normal, never on Easy; standing still he is let go before he is hot | rule test |
+
+Also: never one coal too many (one used to come after him down the road when the lamp was lit already); a swing that is live stays live, however fast he taps.
+
+## Checked, by me
 | What | Result |
 |---|---|
 | tsc | 0 errors |
-| fireLine.test 12, tapCoal.test 6, pieceSounds 3, ciTests 4 | 25 pass, 0 fail |
-| lampRoadReach.test (search player and bots, planted faults) | 5 pass, 0 fail |
-| rolling and ceilingStone tests; directLevel76; testlink build and plainBots tests | 22, 21, 19 pass, 0 fail |
-| generalitycheck | PASS |
-| Built page, one finger, late / child / never stops, upright and sideways, Normal and Easy | 12 of 12 won, 71 to 87 s; longest still thumb 3.7 s; hearts lost at most 2 of 5, none on Easy; no page error |
-| Five bots, seeds 1-6, both settings (expert: Normal only) | 54 of 54 at the door, no rescue |
-| Planted faults | lamp's note silent, no room asked behind him, not held at the dark, touch box too big, search player blind or not tapping, bot blind or not tapping: each red |
-| toy smoke | OK, 0 problems (before the last layout change; the 12 plays after it had no page error) |
+| fireLine, tapCoal, sfxRec, pieceSounds, ciTests tests | 37 pass, 0 fail |
+| lampRoadReach.test (search player, bots, planted faults) | 5 pass, 0 fail |
+| heatGround (before the last two small changes) | pass, with lampRoadReach 27, 0 fail |
+| Built page by one finger, three thumbs, both ways up, Normal and Easy | 11 of 12 won, 73 to 86 s, longest still thumb 3.9 s; the twelfth was MY TOOL: the browser swallowed the last move, so the page's thumb lay still. Shown by the page's own touch log; the tool now sends a lost move again, and that play then won 9 of 9 |
+| Five bots, seeds 1-6 (before the last trim of the quiet stand) | 54 of 54 at the door |
+| toy smoke | OK |
 
-**Not checked:** the full suite; the lock over all stages (`lockall.ts`); drawcheck (frame cost); clipcheck; any real phone.
+**Not checked:** the full suite; the lock over all stages; drawcheck; clipcheck; a real phone; the sniff by ear.
+**Known and next:** somebody who misses the same coal again and again is never let through (found with a deliberately broken thumb). After six hits a coal has to go by him by itself.
 
 ## Found on the way
 - **A slower coal is HARDER to hop on the spot:** it is longer under him. At rolling.ts's Easy pace (0.8) a flick of 0.1 s had 4 steps of 30 to be right in. So Easy here is a longer glow and a bump, nearly the same pace. rolling.ts on Easy may have the same fault; not looked at.

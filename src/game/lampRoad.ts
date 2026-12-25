@@ -39,7 +39,7 @@ export const ROAD = {
   /** two hops within this (s) are two; one alone is answered after this (s); two coals are never nearer to each other (s) */
   two: 1.7, one: 1.5, apart: 0.62,
   /** a quiet stand: the light hops twice every so often (s); one comes by itself after this (s) */
-  shows: 1.5, itself: 2,
+  shows: 1.5, itself: 1.8,
 } as const;
 
 /** does a coal on this line catch this lamp's wick */
@@ -61,7 +61,7 @@ export function stepStand(s: LampStand, r: StandRun, t: number, flying: number, 
   if (r.since < 0) { r.since = t; r.next = t + ROAD.first; r.shown = t - ROAD.shows + 0.35; }
   if (s.quiet) {
     if (r.queue.length) { if (t < r.queue[0]) return null; r.queue.shift(); r.next = t + ROAD.itself; r.shown = t + 1; return 'low'; }
-    if (flying) { r.hops.length = 0; r.next = Math.max(r.next, t + ROAD.itself - 1); return null; }
+    if (flying) { r.hops.length = 0; r.next = Math.max(r.next, t + 0.5); return null; }
     if (hopped) r.hops.push(t);
     if (r.hops.length >= 2) { const [a, b] = r.hops; r.hops.length = 0; if (b - a <= ROAD.two) { r.queue.push(t, t + Math.max(ROAD.apart, b - a)); return null; } r.hops.push(b); }
     if (r.hops.length === 1 && t - r.hops[0] > ROAD.one) { r.hops.length = 0; r.queue.push(t); return null; }

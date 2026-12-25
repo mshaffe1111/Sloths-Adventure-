@@ -6,7 +6,7 @@
 import { sound } from '../audio.ts';
 import { drawEmber, drawEmberShadow, drawGlow, EMBER, Sparks } from '../emberArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
-import { coalUp, newCoal, stepCoal, TAP, type Coal, type CoalEvent, type TapCoalRow } from '../tapCoal.ts';
+import { coalUp, newCoal, paceOf, stepCoal, TAP, type Coal, type CoalEvent, type TapCoalRow } from '../tapCoal.ts';
 
 /** the moments a line may wait on */
 export const TAP_MOMENTS = { comes: 'coal:comes', tap: 'coal:tap', belt: 'coal:belt', lit: 'coal:lit' } as const;
@@ -28,6 +28,8 @@ export class TapCoalPiece implements StagePiece {
   private swings = -1;
   private hit: { t: number; kind: 'tap' | 'belt' } | null = null;
   private cool = 0;
+  /** how long the view has been opening for the first (s) */
+  private opens = 0;
   /** squashed on the ground (1: round) */
   private squash = 1;
   /** seconds since the last tap: its ring */
@@ -44,7 +46,9 @@ export class TapCoalPiece implements StagePiece {
     // (a swing is live from his thumb on, a little longer than his fist: he may be early)
     // (which blow it is, he shows one step later: the engine writes his pose after the swing begins)
     let live: 'tap' | 'belt' | null = null;
-    if (n !== this.swings) { this.swings = n; this.hit = { t: TAP.swing, kind: 'tap' }; }
+    // (and one already live stays live, however fast he taps)
+    const again = n !== this.swings && !!this.hit;
+    if (n !== this.swings) { this.swings = n; this.hit = { t: TAP.swing, kind: 'tap' }; if (again) live = 'tap'; }
     else if (this.hit) { if ((this.hit.t -= dt) <= 0) this.hit = null; else { const m = p.attackMove ?? ''; if (m === 'mega' || (m.startsWith('kick') && p.grounded)) this.hit.kind = 'belt'; live = this.hit.kind; } }
     this.cool = Math.max(0, this.cool - dt);
     this.ring.t += dt;
@@ -52,14 +56,16 @@ export class TapCoalPiece implements StagePiece {
     this.sparks.step(dt);
     Object.assign(this.him, { x: p.x, y: p.y, facing: p.facing, grounded: p.grounded });
     this.rows.forEach((r, i) => {
-      const c = this.runs[i], x0 = c.x, y0 = c.y;
+      const c = this.runs[i], x0 = c.x, y0 = c.y, court = () => host.frame({ x0: r.x - 185, x1: Math.max(r.x + 235, r.from.x + 14), y0: r.floor - 270, y1: r.floor + 70, still: 'both', wide: 1.4 });
       if (c.phase === 'lit') return;
+      // (the first waits till the dark it comes out of is in the picture: the view opens as he comes up. A second at most)
+      if (c.phase === 'wait' && Math.abs(p.x - r.x) < TAP.near) { court(); this.opens += dt; if (host.view.x + host.view.w < r.from.x + 6 && this.opens < 1) return; }
       stepCoal(c, r, dt, this.him, live, host.easy, this.events);
       this.was = { x: x0, y: y0, vx: (c.x - x0) / dt, vy: (c.y - y0) / dt };
       for (const ev of this.events) this.happens(ev, c, r, i, host);
       if (c.phase === 'wait') return;
       // (the picture stands still on the place while they play)
-      if (Math.abs(p.x - r.x) < 420) host.frame({ x0: r.x - 185, x1: r.x + 235, y0: r.floor - 270, y1: r.floor + 70, still: 'both', wide: 1.2 });
+      if (Math.abs(p.x - r.x) < 420) court();
       this.touch(c, r, host);
     });
   }
@@ -79,7 +85,7 @@ export class TapCoalPiece implements StagePiece {
       this.say('hit', () => sound.playHitImpact(ev === 'belt'));
       if (ev === 'tap') this.say('note', () => sound.playRoadStep(TUNE[Math.min(TUNE.length - 1, c.taps - 1)]));
       host.moment?.(ev === 'tap' ? TAP_MOMENTS.tap : TAP_MOMENTS.belt);
-    } else if (ev === 'sniff') this.say('sniff', () => sound.playStoneSighs(0.5));
+    } else if (ev === 'sniff') this.say('sniff', () => sound.playSniff());
     else if (ev === 'lit') { this.sparks.burst(c.x, c.y, 18, 170); this.say('lit', () => sound.playRoadStep(TUNE[TUNE.length - 1])); host.moment?.(TAP_MOMENTS.lit); }
   }
 
@@ -96,7 +102,7 @@ export class TapCoalPiece implements StagePiece {
   }
 
   /** put back: what he has tapped is his; the coal comes again */
-  respawn() { this.hit = null; this.runs.forEach((c, i) => { if (c.phase === 'lit') return; const n = newCoal(this.rows[i]); n.taps = Math.min(c.taps, this.rows[i].n - 1); this.runs[i] = n; }); }
+  respawn() { this.hit = null; this.opens = 0; this.runs.forEach((c, i) => { if (c.phase === 'lit') return; const n = newCoal(this.rows[i]); n.taps = Math.min(c.taps, this.rows[i].n - 1); this.runs[i] = n; }); }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, w = v.w;
@@ -111,10 +117,11 @@ export class TapCoalPiece implements StagePiece {
         return;
       }
       // (the light in the dark, at the picture's edge, before it comes)
-      const soon = c.phase === 'away' ? 1 - ((c.sulks ? TAP.sulk : TAP.rest) - (c.t - c.arc.T)) / TELL : c.phase === 'come' ? 1 - c.t / 0.3 : 0;
+      const soon = c.phase === 'away' ? 1 - ((c.sulks ? TAP.sulk : TAP.rest * paceOf(c.run, host.easy)) - (c.t - c.arc.T)) / TELL : c.phase === 'come' ? 1 - c.t / 0.3 : 0;
       if (soon > 0) drawGlow(ctx, Math.min(r.from.x, v.x + w - 26), r.floor - r.from.up, 84, soon);
-      if (c.phase === 'wait' || c.phase === 'lit' || (c.phase === 'away' && c.t >= c.arc.T)) { this.sparks.draw(ctx); return; }
-      drawEmber(ctx, c.x, c.y, TAP.r, this.was.vx, this.was.vy, host.t, Math.min(1, 0.45 + 0.12 * c.run + (c.phase === 'lamp' ? 0.4 : 0)), this.squash);
+      if (c.phase === 'wait' || c.phase === 'lit') { this.sparks.draw(ctx); return; }
+      // (it never leaves the picture: far off in the dark it is small, and waits there)
+      drawEmber(ctx, c.x, c.y, TAP.r * (1 - 0.6 * c.far), this.was.vx, this.was.vy, host.t, Math.min(1, 0.45 + 0.12 * c.run + (c.phase === 'lamp' ? 0.4 : 0)), this.squash);
       this.sparks.draw(ctx);
       if (this.ring.t < 0.22) { const u = this.ring.t / 0.22; ctx.strokeStyle = EMBER.heart; ctx.lineWidth = 6 * (1 - u) + 1; ctx.beginPath(); ctx.arc(this.ring.x, this.ring.y, (this.ring.big ? 30 : 18) + 40 * u, 0, Math.PI * 2); ctx.stroke(); }
     });

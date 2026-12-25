@@ -1,7 +1,7 @@
 /**
  * tapCoal — THE SLOW COAL HE TAPS BACK (ENG-W9FIRE; World 9): somebody out of sight rolls him a coal. It comes up to him in hops and waits an arm's length off, hopping on the spot, as a
  * dog's ball does. A tap sends it home, and it comes again. HOW he meets it is how it comes back: low along the ground, it comes low; out of the air, it comes high. Taken out of the air
- * before it has settled it is quicker each time and a note higher; belted (a held punch, a kick) it goes far, there is a sniff and a wait, and then it comes again very gently. The last
+ * before it has settled it is quicker each time, and a note higher; let it settle, and the next one is slow again; belted (a held punch, a kick) it goes far, there is a sniff and a wait, and then it comes again very gently. The last
  * few come down beside him, left or right, so he walks to them. The last tap puts it up in the lamp, and there it stays. It never costs a heart: walked into, it is hot, and he hops back.
  * Pure rules (no canvas, no engine, no stage): run by pieces/tapCoalPiece.ts, laid by direct/lay.ts Beat.tapCoals.
  */
@@ -20,24 +20,26 @@ export const TAP = {
   r: 17,
   /** he is this near the place: the first one comes (px) */
   near: 240,
+  /** the dark it comes out of is no further from the place than this: upright it is in the picture all the time (px) */
+  seen: 300,
   /** it waits this far from his middle (px), and follows him no faster than this (px/s) */
   stand: 50, follow: 190,
   /** a swing counts this long after his thumb asked for it (s), and it is in reach this far before him, behind him, and from under his feet (further under them in the air, he strikes down) to over his head (px) */
   swing: 0.26, reach: 92, back: 58, low: -14, lowAir: -72, high: 128,
   /** its flight in: this long (s), this high over the straight line (px, and so much more by how high he sent it) */
-  come: 0.98, comeLeast: 0.72, arch: 46, archMore: 150,
-  /** each one met out of the air comes this much sooner (s) */
-  glad: 0.07,
+  come: 0.8, arch: 46, archMore: 150,
+  /** a rally gets quicker: from the second one met out of the air to the fourth, everything it does takes this share of its time (the lead, 12-25: 1.7 s from touch to touch, down to about 1.1 by the fifth; Easy 1.4) */
+  quick: { normal: 0.56, easy: 0.7 },
   /** it lands this far short of him and hops the rest: how high (px) and how long each (s) */
-  short: 150, hops: [[46, 0.34], [30, 0.28], [18, 0.22]] as ReadonlyArray<readonly [number, number]>,
+  short: 96, hops: [[46, 0.34], [30, 0.28], [18, 0.22]] as ReadonlyArray<readonly [number, number]>,
   /** on the spot: this high, this long */
   spot: [11, 0.26] as const,
   /** home: this long, this high; out of his jump it is a lob */
-  home: 0.5, homeMore: 0.26, homeArch: 34, homeArchMore: 170,
+  home: 0.46, homeMore: 0.14, homeArch: 34, homeArchMore: 170,
   /** nobody there answers sooner (s) */
-  rest: 0.26,
+  rest: 0.22,
   /** belted: away this long, this high; a sniff this long after; and it comes this much later, this slowly */
-  belt: 0.7, beltArch: 290, sniff: 0.75, sulk: 1.5, gentle: 1.35,
+  belt: 0.7, beltArch: 160, sniff: 0.75, sulk: 1.5, gentle: 1.5,
   /** beside him: this far (px), the side it begins on */
   beside: [118, -104, 132] as readonly number[],
   /** walked into: his middle this near (px) while it is this low; thrown back so (px/s); it does it again after (s) */
@@ -57,13 +59,17 @@ export interface Coal {
   taps: number; run: number; loft: number;
   /** the last was belted: the next comes gently; the sniff has been heard */
   sulks: boolean; sniffed: boolean;
+  /** how far off in the dark it is: 0 here, 1 at its far end (it is drawn smaller; it never leaves the picture) */
+  far: number;
   /** which side of him it lies on, beside him or in front of him */
   side: -1 | 1; lies: boolean;
 }
-export const newCoal = (r: TapCoalRow): Coal => ({ phase: 'wait', t: 0, x: r.from.x, y: r.floor - r.from.up, arc: { x0: 0, y0: 0, x1: 0, y1: 0, h: 0, T: 1 }, hop: 0, taps: 0, run: 0, loft: 0, sulks: false, sniffed: false, side: 1, lies: false });
+export const newCoal = (r: TapCoalRow): Coal => ({ phase: 'wait', t: 0, x: r.from.x, y: r.floor - r.from.up, arc: { x0: 0, y0: 0, x1: 0, y1: 0, h: 0, T: 1 }, hop: 0, taps: 0, run: 0, loft: 0, sulks: false, sniffed: false, far: 1, side: 1, lies: false });
 
 const at = (a: Arc, t: number, out: Coal) => { const u = Math.min(1, t / a.T); out.x = a.x0 + (a.x1 - a.x0) * u; out.y = a.y0 + (a.y1 - a.y0) * u - 4 * a.h * u * (1 - u); };
 const fly = (c: Coal, x1: number, y1: number, h: number, T: number) => { c.arc = { x0: c.x, y0: c.y, x1, y1, h, T }; c.t = 0; };
+/** the share of its time everything takes now: 1, and less the longer they keep it in the air */
+export const paceOf = (run: number, easy: boolean): number => 1 - (1 - (easy ? TAP.quick.easy : TAP.quick.normal)) * Math.max(0, Math.min(1, (run - 1) / 3));
 /** is this one of the last, that come down beside him */
 export const isBeside = (r: TapCoalRow, taps: number): boolean => !!r.lamp && taps >= r.n - r.beside && taps < r.n;
 /** its bottom is this high over the floor */
@@ -75,8 +81,10 @@ function comes(c: Coal, r: TapCoalRow, x: number, easy: boolean) {
   const off = c.lies ? TAP.beside[(c.taps - (r.n - r.beside)) % TAP.beside.length] : TAP.short;
   c.side = off < 0 ? -1 : 1;
   c.x = r.from.x; c.y = r.floor - r.from.up;
-  const T = c.sulks ? TAP.come * TAP.gentle : Math.max(TAP.comeLeast, TAP.come - c.run * TAP.glad) * (easy ? 1.12 : 1);
-  fly(c, x + off, r.floor - TAP.r, c.sulks ? TAP.arch * 0.5 : TAP.arch + TAP.archMore * c.loft, T);
+  // (the first finds him still running up to the place: it comes down ahead of the place, not behind him)
+  const to = (c.taps ? x : Math.max(x, r.x - 40)) + off;
+  const T = c.sulks ? TAP.come * TAP.gentle : TAP.come * paceOf(c.run, easy) * (easy ? 1.08 : 1);
+  fly(c, to, r.floor - TAP.r, c.sulks ? TAP.arch * 0.5 : TAP.arch + TAP.archMore * c.loft, T);
   c.phase = 'come'; c.hop = 0; c.sulks = false; c.sniffed = false;
 }
 
@@ -92,6 +100,7 @@ export function stepCoal(c: Coal, r: TapCoalRow, dt: number, him: { x: number; y
   out.length = 0;
   c.t += dt;
   if (c.phase === 'lit') return;
+  { const u = c.arc.T ? Math.min(1, c.t / c.arc.T) : 1; c.far = c.phase === 'home' ? u * 0.6 : c.phase === 'away' ? (c.sulks ? u : 0.6) : c.phase === 'come' ? Math.max(0, c.far - dt * 2.2) : c.phase === 'wait' ? 0.6 : 0; }
   if (c.phase === 'wait') { if (Math.abs(him.x - r.x) < TAP.near) { comes(c, r, him.x, easy); out.push('comes'); } return; }
   if (hit && inReach(c, him)) {
     const air = c.phase !== 'spot';
@@ -100,19 +109,19 @@ export function stepCoal(c: Coal, r: TapCoalRow, dt: number, him: { x: number; y
     // (how high it was over the ground, or he: a tap from a jump is a lob)
     c.loft = Math.max(0, Math.min(1, Math.max((coalUp(c, r.floor) - 14) / 74, him.grounded ? 0 : 0.8)));
     if (r.lamp && c.taps >= r.n) { fly(c, r.lamp.x, r.floor - r.lamp.up, 90, TAP.intoLamp); c.phase = 'lamp'; out.push('tap', 'lamp'); return; }
-    if (hit === 'belt') { fly(c, r.from.x + 260, r.floor - r.from.up - 160, TAP.beltArch, TAP.belt); c.phase = 'away'; c.sulks = true; c.loft = 0; c.run = 0; out.push('belt'); return; }
-    fly(c, r.from.x, r.floor - r.from.up, TAP.homeArch + TAP.homeArchMore * c.loft, TAP.home + TAP.homeMore * c.loft);
+    if (hit === 'belt') { fly(c, r.from.x, r.floor - r.from.up - 40, TAP.beltArch, TAP.belt); c.phase = 'away'; c.sulks = true; c.loft = 0; c.run = 0; out.push('belt'); return; }
+    fly(c, r.from.x, r.floor - r.from.up, TAP.homeArch + TAP.homeArchMore * c.loft, (TAP.home + TAP.homeMore * c.loft) * paceOf(c.run, easy));
     c.phase = 'home'; out.push('tap');
     return;
   }
   switch (c.phase) {
     case 'come':
       at(c.arc, c.t, c);
-      if (c.t >= c.arc.T) { out.push('lands'); hopOn(c, r, him.x); }
+      if (c.t >= c.arc.T) { out.push('lands'); hopOn(c, r, him.x, easy); }
       return;
     case 'hops': case 'spot':
       at(c.arc, c.t, c);
-      if (c.t >= c.arc.T) { c.hop++; out.push(c.hop === TAP.hops.length ? 'settles' : 'hop'); hopOn(c, r, him.x); }
+      if (c.t >= c.arc.T) { c.hop++; out.push(c.hop === TAP.hops.length ? 'settles' : 'hop'); if (c.hop >= TAP.hops.length) c.run = 0; hopOn(c, r, him.x, easy); }
       return;
     case 'home':
       at(c.arc, c.t, c);
@@ -122,7 +131,7 @@ export function stepCoal(c: Coal, r: TapCoalRow, dt: number, him: { x: number; y
       if (c.t < c.arc.T) at(c.arc, c.t, c);
       const left = c.t - c.arc.T;
       if (c.sulks && !c.sniffed && left >= TAP.sniff) { c.sniffed = true; out.push('sniff'); }
-      if (left >= (c.sulks ? TAP.sulk : TAP.rest)) { comes(c, r, him.x, easy); out.push('comes'); }
+      if (left >= (c.sulks ? TAP.sulk : TAP.rest * paceOf(c.run, easy))) { comes(c, r, him.x, easy); out.push('comes'); }
       return;
     }
     case 'lamp':
@@ -132,10 +141,10 @@ export function stepCoal(c: Coal, r: TapCoalRow, dt: number, him: { x: number; y
 }
 
 /** the next hop: toward his arm's length on its own side of him, or on the spot. One that lies beside him stays there, a while */
-function hopOn(c: Coal, r: TapCoalRow, x: number) {
-  const [h, T] = c.hop < TAP.hops.length ? TAP.hops[c.hop] : TAP.spot, stay = c.lies && c.hop < TAP.hops.length + 8;
+function hopOn(c: Coal, r: TapCoalRow, x: number, easy: boolean) {
+  const [h, T0] = c.hop < TAP.hops.length ? TAP.hops[c.hop] : TAP.spot, stay = c.lies && c.hop < TAP.hops.length + 8, T = T0 * (c.hop < TAP.hops.length ? paceOf(c.run, easy) : 1);
   if (!stay) c.side = c.x < x ? -1 : 1;
-  const want = stay ? c.x : x + c.side * TAP.stand, left = Math.max(1, TAP.hops.length - c.hop), most = TAP.follow * T, go = (want - c.x) / (c.hop < TAP.hops.length ? left : 1);
+  const want = stay ? c.x : x + c.side * TAP.stand, left = Math.max(1, TAP.hops.length - 1 - c.hop), most = TAP.follow * T, go = (want - c.x) / (c.hop < TAP.hops.length ? left : 1);
   c.phase = c.hop < TAP.hops.length ? 'hops' : 'spot';
   c.y = r.floor - TAP.r;
   fly(c, c.x + Math.max(-most, Math.min(most, go)), r.floor - TAP.r, h, T);
@@ -146,7 +155,7 @@ export function tapCoalFaults(r: TapCoalRow, floors: ReadonlyArray<{ x0: number;
   const out: string[] = [], say = (s: string) => out.push(`the coal he taps back, x ${Math.round(r.x)}: ${s}`), on = floors.find((q) => q.y === r.floor && q.x0 <= r.x - 200 && q.x1 >= r.x + 220);
   if (!on) say('it wants level floor from 200 before him to 220 past him');
   if (!(r.n >= 1) || r.beside < 0 || r.beside >= r.n) say(`${r.beside} of ${r.n} come down beside him: fewer than all`);
-  if (r.from.x < r.x + 320) say('it comes out of the dark, not out of the picture: 320 px off or more');
+  if (r.from.x < r.x + 230 || r.from.x > r.x + TAP.seen) say(`it comes out of the dark 230 to ${TAP.seen} px off: further, and upright it is out of the picture`);
   if (r.lamp && (r.lamp.up < 100 || Math.abs(r.lamp.x - r.x) > 330)) say('its lamp stands over his head, and in the picture');
   return out;
 }
