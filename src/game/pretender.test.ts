@@ -45,9 +45,11 @@ test('NOBODY IS EVER STUCK: whoever walks at her has her in bed, however late, h
     const u = new Pretender(0, Y, e, 225, set); for (f = 0; f < 60 * 30 && u.phase !== 'in'; f++) u.step(DT, f % 45 < 8 ? at(e, gone(u) + 70, 1, 1) : at(e, gone(u) + 70, -1), late ? 200 : 0); assert.ok(u.phase === 'in' && f / 30 < 45, `${set}: ${(f / 30).toFixed(1)} s`);
   }
 });
-test('... from the bough below too, once Dot has said it (a cold player did just that, and she only stood there); before, she stands: he would have had her in bed by the way, and not known it', () => {
-  for (const set of SETS) for (const e of ENDS) { const s = new Pretender(0, Y, e, 225, set); go(s, () => at(e, 400, -1), 6, () => s.phase === 'out' && gone(s) > 100); const was = gone(s); assert.equal(s.asked, 0); go(s, () => at(e, gone(s) + 80, 1, 1, Y + 155), 3); assert.ok(s.out && Math.abs(gone(s) - was) < 3 && !s.asked, 'she stands');
-    go(s, () => at(e, 400, 1), 8, () => s.asked > 0); let f = 0; for (; f < 150 && s.phase === 'out'; f++) s.step(DT, at(e, gone(s) + 60, 1, 1, Y + 155), SLY.quick + 1); assert.ok(s.phase !== 'out' && f / 30 < 3, `${set}: ${s.phase} ${(f / 30).toFixed(1)} s`); }
+test('... from any other bough too, once Dot has said it, and from either side (a cold player did just that, and she only stood there); before, one shuffled step for every look, and never home: he would have had her in bed by the way, and not known it', () => {
+  for (const set of SETS) for (const e of ENDS) for (const s1 of [1, -1] as const) { const s = new Pretender(0, Y, e, 225, set), him = (d: number): SlyHim => ({ x: s.x - e * s1 * d, y: Y + 155, vx: e * s1 * 200, grounded: true, steer: e * s1, d: (e * s1) as -1 | 1 });
+    go(s, () => at(e, 400, -1), 6, () => s.phase === 'out' && gone(s) > 100); const was = gone(s); assert.equal(s.asked, 0); go(s, () => him(70), 1.2); assert.ok(s.out && !s.asked && was - gone(s) > 8 && was - gone(s) < 25, `one step: ${was - gone(s)}`);
+    for (let k = 0; k < 8 && !s.asked; k++) { go(s, () => him(-300), 0.2); go(s, () => him(70), 0.5, () => s.asked > 0); } assert.ok(s.out && gone(s) > SLY.stays - 1, `${gone(s)}`);
+    go(s, () => at(e, 400, 1), 8, () => s.asked > 0); let f = 0; for (; f < 150 && s.phase === 'out'; f++) s.step(DT, him(60), SLY.quick + 1); assert.ok(s.phase !== 'out' && f / 30 < 3, `${set}: ${s.phase} ${(f / 30).toFixed(1)} s`); }
 });
 test('3. HE SEES HER EYE FIRST: open a second and a half before she stirs, and as long as he looks at her she stays in; then he yawns, his own eyes shut, and out she goes', () => {
   for (const e of ENDS) { const s = new Pretender(0, Y, e, 225, 'normal'); go(s, () => at(e, 400, -1), 3, () => s.phase === 'eye'); let t = 0; for (; s.phase === 'eye' && t < 5; t += DT) s.step(DT, at(e, 400, -1)); assert.ok(t >= SLY.eye - 0.05, `${t}`);

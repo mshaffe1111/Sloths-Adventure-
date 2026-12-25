@@ -318,7 +318,7 @@ test('THE TWINS share a bed: rolled from the far side the one takes the other al
 test('the small first tree has an end for the latest thumb too: over so often she goes home of herself, from anywhere on it; but never before he has rolled one to bed himself, or it is late', () => {
   const row: NightTreeRow = { ...TREES.first, gives: 4 };
   for (const easy of [false, true]) for (const i of [0, 1]) for (const [up, x] of [[2, 60], [2, 400], [1, 60], [1, 440], [0, 200]]) {
-    const t = new NightTree(row, easy), b = t.beasts[i]; t.beasts[1 - i].mode = 'bed'; t.beasts[1 - i].hollow = 0; t.hollows[0].full = 1 - i; Object.assign(b, { mode: 'stroll', up, x: row.x + x, y: boughY(row, up), late: 3 }); t.rolled = true; still(t, 0.1); assert.equal(b.mode, 'stroll');
+    const t = new NightTree(row, easy), b = t.beasts[i]; t.beasts[1 - i].mode = 'bed'; t.beasts[1 - i].hollow = 0; t.hollows[0].full = 1 - i; Object.assign(b, { mode: 'stroll', up, x: row.x + x, y: boughY(row, up), late: 3, met: true }); t.rolled = true; still(t, 0.1); assert.equal(b.mode, 'stroll');
     b.late = 4; let s = 0; for (; s < 40 && (b.mode as string) !== 'bed'; s += 0.5) still(t, 0.5); assert.ok((b.mode as string) === 'bed' && s < 30, `${b.kind} from ${up} ${x}: ${b.mode} after ${s} s`);
   }
 });
@@ -429,7 +429,7 @@ test('PUSHED AWAY FROM A BED CLOSE BY she rolls into it, past his feet, whicheve
   }
 });
 
-test('THE NIGHT DOES ITS WORK, and nothing says so: in time nothing is changed; late, whom he has bumped goes half as fast, lies longer, and goes to bed of herself; who has not come out yet stays in; the nest\'s harpy always comes', () => {
+test('THE NIGHT DOES ITS WORK, and nothing says so: in time nothing is changed; late, whom he has bumped goes half as fast, lies longer, and goes to bed of herself; who has not come out yet may stay in, but never so many that fewer than three are left for him', () => {
   const at = (time: number, before = 0) => { const t = new NightTree(TREES.quiet, false, before); t.time = time; return t; };
   const W = TREE.work, soon = W.tree.normal - 1, late = W.tree.normal + 1; assert.equal(at(soon).works, 0); assert.equal(at(20, W.all.normal - 21).works, 0); assert.ok(at(late).works >= 1 && at(late + W.more).works >= 2); assert.ok(at(1, W.all.normal).works >= 1); const sound = new NightTree(TREES.three, false); sound.time = 500; assert.equal(sound.works, 0);
   // (one bumped, one not: how far they go in a second)
@@ -438,12 +438,19 @@ test('THE NIGHT DOES ITS WORK, and nothing says so: in time nothing is changed; 
   // (over once more, she is home before long, by herself)
   const home = (time: number) => { const t = at(time), b = t.beasts[3]; t.beasts.forEach((q, i) => { if (i !== 3) { q.mode = 'bed'; } }); Object.assign(b, { mode: 'over', t: 3, up: 2, x: t.r.x + 400, y: boughY(t.r, 2), met: true, late: 2 }); let f = 0; for (; f < 60 * 30 && (b.mode as string) !== 'bed'; f++) t.step(DT, FAR); return f / 30; };
   assert.ok(home(100) < 14, `${home(100)} s`); assert.ok(home(1) > 24, `${home(1)} s`);
-  // (all night long nobody is left out: a hand that does nothing at all in the crown, late: the two others look out and stay, the harpy comes)
-  const c = new NightTree(TREES.crown, false, 200); const out: string[] = []; for (let f = 0; f < 40 * 30; f++) out.push(...c.step(DT, FAR).out.map((e) => `${e.what}${e.who ?? ''}`)); assert.ok(out.includes('tucked0') && out.includes('tucked1') && !out.includes('out0') && out.includes('out2'), out.join(' '));
+  // (a hand that does nothing at all in the crown, late: they come out, and none of them goes to bed without him)
+  const c = new NightTree(TREES.crown, false, 200); const out: string[] = []; for (let f = 0; f < 40 * 30; f++) out.push(...c.step(DT, FAR).out.map((e) => `${e.what}${e.who ?? ''}`)); assert.ok(out.includes('out0') && !out.some((w) => w.startsWith('tucked')), out.join(' '));
+});
+test('AT LEAST THREE NEED HIM (the lead, 12-25: nothing touched for 17 s, and four of five were in bed): four minutes of nothing, however late it was, and in the middle tree no more than two have gone, in the small ones none; and with a hand that bumps now and then the night does its work for all', () => {
+  const small = nightTreeLayout('w88').beats[0].nightTree!, middle = small.next!, last = middle.next!;
+  for (const easy of [false, true]) for (const [row, most] of [[small, 0], [middle, 2], [last, 0]] as const) for (const before of [0, 100, 300]) {
+    const t = new NightTree(row, easy, before); for (let f = 0; f < 240 * 30; f++) t.step(DT, FAR); const n = t.beasts.filter((b) => b.mode === 'bed').length; assert.ok(n <= most && (!most || n === 2), `${easy ? 'Easy' : 'Normal'}, ${row.beasts.length} of them, ${before} s before: ${n} in bed`);
+  }
+  for (const easy of [false, true]) { const t = new NightTree(middle, easy, 300); let f = 0; for (; f < 200 * 30 && !t.sly; f++) { if (f % 60 === 0) { const b = t.beasts.find((q) => q.mode === 'stroll' && q.up > 0); if (b) t.bump(b.up, b.x, []); } t.step(DT, FAR); } assert.ok(t.sly, `${easy}: ${t.beasts.map((b) => b.mode)}`); }
 });
 test('a sleepy harpy on her way down hops INTO the gap, not to and fro over it: from every bough she is in bed in time', () => {
   for (const [row, i] of [[TREES.quiet, 6], [TREES.crown, 2]] as const) for (const q of row.boughs) for (const x of [q.x0 + 40, (q.x0 + q.x1) / 2, q.x1 - 40]) {
-    const t = new NightTree(row, false), b = t.beasts[i]; t.beasts.forEach((z) => { if (z !== b) z.mode = 'bed'; }); t.hollows.forEach((h) => { h.full = h.up ? 0 : null; }); Object.assign(b, { mode: 'stroll', up: q.up, x: row.x + x, y: boughY(row, q.up), d: 1, late: 99 });
+    const t = new NightTree(row, false), b = t.beasts[i]; t.beasts.forEach((z) => { if (z !== b) z.mode = 'bed'; }); t.hollows.forEach((h) => { h.full = h.up ? 0 : null; }); Object.assign(b, { mode: 'stroll', up: q.up, x: row.x + x, y: boughY(row, q.up), d: 1, late: 99, met: true });
     let f = 0; for (; f < 40 * 30 && (b.mode as string) !== 'bed'; f++) t.step(DT, FAR); assert.equal(b.mode as string, 'bed', `storey ${q.up} from ${x}: at ${Math.round(b.x - row.x)}`);
   }
 });

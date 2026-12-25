@@ -42,6 +42,14 @@ test('nobody hears him without the little one, nor on another storey; the way up
 });
 test('laid right; and a door too near the little one, or by the nest, is refused', () => { assert.deepEqual(tipFaults(row), []); assert.equal(tipFaults({ ...row, babe: 200 }).length, 1); assert.equal(tipFaults({ ...row, doors: [...row.doors.slice(0, 2), { at: 420, who: ['harpy'] }] }).length, 1); });
 
+test('WHO WAKES NOBODY GETS ALL THREE, however he goes by (the lead, 12-25: on Easy a gentle one had brought her home with a cap only): in short steps without ever standing long, right before a door, one eye open; and each gift has landed before he is a storey higher, or she in her nest', () => {
+  let gentle = 0;
+  for (const easy of [false, true]) for (const [on, off] of [[0.2, 0.7], [0.3, 1.2], [0.15, 0.45], [0.4, 2.2]] as const) {
+    let c = 0; const landed: number[] = [], { t, log } = walk(easy, (q) => { c += DT; q.gifts.forEach((g, k) => { if (g >= TIP.falls && !landed.includes(k)) landed.push(k); }); if (q.babe === 'nest') assert.deepEqual(landed, [0, 1, 2], 'she has all three as she lies down'); return c % (on + off) < on; });
+    if (log.some((e) => e.what === 'up')) continue; assert.equal(t.babe, 'nest'); assert.deepEqual(log.filter((e) => e.what === 'gift').map((e) => e.who), [0, 1, 2], `${easy ? 'Easy' : 'Normal'}, ${on} on and ${off} off`); gentle++;
+  }
+  assert.ok(gentle >= 4, `${gentle} of 8 woke nobody`);
+});
 test('who has woken them and waits till they sleep again gets it too, right there; who only runs on does not', () => {
   for (const easy of [false, true]) {
     const waits = walk(easy, (t) => (t.stare ? t.stare.t < 0.6 : !mine(t).some((s) => s.lies >= 0))), ups = waits.log.filter((e) => e.what === 'up'), gifts = waits.log.filter((e) => e.what === 'gift');

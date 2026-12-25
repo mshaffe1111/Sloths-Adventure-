@@ -60,9 +60,10 @@ test('IT ANSWERS ONLY HIS PUSH: he does nothing, and it never swings and she nev
     const out = t.step(DT, { x: n.at.x - 30, y: n.at.y + 60, vx: 285, vy: 0, grounded: false, steer: 0 }).out.map((e) => e.what); assert.ok(out.includes('rock') && n.asks < 0); let slept = -1; for (let q = 0; q < 5; q += DT) if (slept < 0 && t.step(DT, FAR).out.some((e) => e.what === 'lulled')) slept = q; /* (at once: the lead, READ-2, 12-24. It was up to 4 s) */ assert.ok(slept > 0.4 && slept < 1.7, `${easy} ${up} ${x}: asleep ${slept.toFixed(1)} s after one push`);
   }
 });
-test('and nobody is up for ever: so late that the night does its work she nods off without it, after three bumps by her, and in the end after none; a bump does not begin her nap again', () => {
+test('and nobody is up for ever: so late that the night does its work she nods off without it, and after his bumps by her goes to bed of herself; a bump does not begin her nap again. He has done nothing at all: she nods off and is up again, for she needs him (the lead, 12-25)', () => {
   for (const easy of [false, true]) for (const each of [0, 12, 24]) {
     const t = new NightTree(TREES.crown, easy), b = t.beasts[2], r = t.r; t.beasts.slice(0, 2).forEach((q, i) => { const h = t.hollows[i]; Object.assign(q, { mode: 'bed', hollow: i, x: h.x, y: h.y, up: -1 }); h.full = i; h.t = 9; }); Object.assign(b, { mode: 'stroll', up: 1, x: r.x + 60, y: r.floor - TREE.storey, d: 1 });
+    if (!each) { let over = 0; for (let f = 0; f < 150 * 30; f++) { t.step(DT, FAR); if ((b.mode as string) === 'over') over++; assert.notEqual(b.mode as string, 'bed'); } assert.ok(over > 90, `she nods off: ${over}`); continue; }
     let s = 0; for (let f = 0; s < 150 && (b.mode as string) !== 'bed'; s += DT, f++) { if (each && f % each === 0 && b.up > 0) t.bump(b.up, b.x, []); t.step(DT, FAR); } assert.equal(b.mode as string, 'bed', `${easy}, a bump each ${each / 30} s: ${b.mode} on ${b.up} at ${Math.round(b.x - r.x)}, over ${b.late} times, ${t.nest!.bumps} bumps`); assert.ok(s > TREE.work.tree[t.set] && s < TREE.work.tree[t.set] + 60, `${easy}, a bump each ${each / 30} s: in bed after ${s.toFixed(0)}`);
   }
 });
