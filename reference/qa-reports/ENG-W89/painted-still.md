@@ -2,11 +2,20 @@
 
 **The lead's word, 12-24, 10:51 PM: the place is a yes** (the gray hour, the planks, Dot asleep on his head). **The little ones are a no:** World 4's monkeys shout and stare, three scared faces tell another story than "...five more minutes...". **Buy nothing yet:** so the prices below stand still, and lines 6 to 13 change with whoever the little ones become.
 
-## Next step (morning of 12-25)
-1. **Three candidates side by side in the gray wood**, at phone size, one sheet, and my pick. Calm or shut-eyed, or made so with a lid and a closed mouth (ENG-W6HERD: `9640397ad`, `reference/art/w8-sleepers/lids.py`). Different from 8-7's four if we have it.
-   - **Best find so far: the jaguar cub of 3-9** (`src/assets/w3-39/cub-*.webp`, `jaguar-cub-poses.webp` here). One hand painted seven poses: sits, **lies asleep with its eyes shut**, stands, strides, crouches, leaps. Nearly all this level asks for. To settle: its iron collar with thorns must be painted out; its brows are worried; it is one cub of the story, and here there would be three.
-   - The squirrels of 1-1 and 1-8 (`w1-new.webp#squirrel-sit` calm, `story18-squirrels.webp#kids`): two painters' hands, none asleep.
-   - Not looked at yet: 8-6's sleepers (`src/assets/w8/sleepers.webp` on t-eng-swim), the ones in the reeds of 2-8, tamarins.
+## RULED by the lead, 12-25, 11:44 AM: the little ones are jaguar cubs
+Three of them, from 3-9's cub. **One of the three IS that cub, free now: said only by a worn ring of fur at its neck, never in words;** the other two have clean necks. `little-ones-1-jaguar-{up,side,near}.webp`; the two others I looked at, side by side: `little-ones-three.webp`.
+
+**Twelve poses for $0** out of its own seven frames (`cub-poses.webp`; at phone size in the wood: `cub-poses-phone.webp`; tool: `tools/art/w8/cubs.py`): waits, waits with the worn ring, hears something, leans with its eyes shut, asleep, ducks, trodden flat, three running steps, stands, carried. Trial cuts, not yet game art: small seams at the neck of the leap, the stride and the standing one.
+**Cannot be cut, to buy (about 32 cents each, an estimate; nothing bought):**
+| Picture | Why |
+|---|---|
+| Waves at the little door | No frame has a paw up |
+| Gathered in the middle of the leap, all four paws under it | The run has a leap and a stride, nothing between: it will hop, not gallop |
+| Only if the lead misses it: a paw at its ear | "Hears something" now looks up with its head tilted, which reads without a paw |
+
+So lines 6 to 13 of the old list below fall away: **about $0.64 to $0.96 instead of $2.56.**
+
+## Next step
 2. **The arch cut flat in World 8's ground** (`src/assets/ground/w8.webp`): mine to cure for World 8.
 3. **The moth: one painting for 8-5 and 8-9** (ruled). ENG-W5F's list came at 11:25 PM, and **RULED by the lead, 11:26 PM: one round moth for both**, by the proposal below. **First try 8-9's round one in gray and show it at phone size.** Condition: at 92 px it must still read as something asleep, "not as a little moon or a lamp"; if it doesn't, say so, and ours keeps its narrow body. Keep it pale: 8-6's big sleeper, the Dozer (lilac, golden puff), is a third moth.
    - **8-5:** a round pale disc that passes for the moon, eyes shut, no wings, no feelers; the same disc with two large dark eyes; flying, wings up and wings down. Always straight from the front. The disc 300 px across, 700 to 780 with the wings open. Never folded.

@@ -68,7 +68,7 @@ Not the moon again. **The last hour before morning, when nothing has a colour ye
 
 | For | Ours | To make |
 |---|---|---|
-| **The three little ones** | The monkey babies of 8-3 | One set for all: sits, runs with arms up, cups an ear, is carried, waves. The littlest also curled up, trodden flat, waking. **First, because the whole level is their faces** |
+| **The three little ones** | **Jaguar cubs, from 3-9's own frames** (the lead, 12-25; not the monkey babies of 8-3 any more). One of them IS 3-9's cub, free: only a worn ring of fur says so. Twelve poses cut, `reference/qa-reports/ENG-W89/cub-poses.webp` | A wave at the little door; one gathered running step |
 | **The moth** | The one from 8-5's moon: one painting for two levels (ruled; to be asked of ENG-W5F) | Asleep (feelers down), feelers up, flying, sitting with folded wings and looking left and right |
 | **Dot asleep on his head** | Her sleeping pose is in the game | The one feather: lying, standing. It must be seen upright on a phone |
 | **The gray hour** | See above | Recoloured, by our own tool |
