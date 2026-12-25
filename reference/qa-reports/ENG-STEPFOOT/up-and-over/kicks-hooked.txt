@@ -1,0 +1,36 @@
+lone     rises 0-0.2 of its width, 40-90 ms: kick/jump/neither old 100.0/0.0/0.0  new 100.0/0.0/0.0  kicks lost 0
+lone     rises 0-0.2 of its width, 90-150 ms: kick/jump/neither old 100.0/0.0/0.0  new 100.0/0.0/0.0  kicks lost 0
+lone     rises 0-0.2 of its width, 150-220 ms: kick/jump/neither old 86.1/0.0/13.9  new 86.1/0.0/13.9  kicks lost 0
+lone     rises 0.2-0.4 of its width, 40-90 ms: kick/jump/neither old 85.5/14.5/0.0  new 85.5/14.5/0.0  kicks lost 0
+lone     rises 0.2-0.4 of its width, 90-150 ms: kick/jump/neither old 80.7/19.3/0.0  new 80.7/19.3/0.0  kicks lost 0
+lone     rises 0.2-0.4 of its width, 150-220 ms: kick/jump/neither old 74.3/10.9/14.7  new 74.3/10.9/14.7  kicks lost 0
+lone     rises 0.4-0.55 of its width, 40-90 ms: kick/jump/neither old 19.5/80.5/0.0  new 19.5/80.5/0.0  kicks lost 0
+lone     rises 0.4-0.55 of its width, 90-150 ms: kick/jump/neither old 29.0/71.0/0.0  new 29.0/71.0/0.0  kicks lost 0
+lone     rises 0.4-0.55 of its width, 150-220 ms: kick/jump/neither old 27.2/63.0/9.8  new 27.2/63.0/9.8  kicks lost 0
+lone     rises 0.55-0.7 of its width, 40-90 ms: kick/jump/neither old 2.0/98.0/0.0  new 2.0/98.0/0.0  kicks lost 0
+lone     rises 0.55-0.7 of its width, 90-150 ms: kick/jump/neither old 8.3/91.7/0.0  new 8.3/91.7/0.0  kicks lost 0
+lone     rises 0.55-0.7 of its width, 150-220 ms: kick/jump/neither old 5.7/88.3/6.0  new 5.7/88.3/6.0  kicks lost 0
+lone     rises 0.7-0.85 of its width, 40-90 ms: kick/jump/neither old 0.9/99.1/0.0  new 0.9/99.1/0.0  kicks lost 0
+lone     rises 0.7-0.85 of its width, 90-150 ms: kick/jump/neither old 3.7/96.3/0.0  new 3.5/96.5/0.0  kicks lost 2
+lone     rises 0.7-0.85 of its width, 150-220 ms: kick/jump/neither old 7.9/83.5/8.6  new 7.9/83.6/8.5  kicks lost 0
+lone     rises 0.85-1.2 of its width, 40-90 ms: kick/jump/neither old 0.0/100.0/0.0  new 0.0/100.0/0.0  kicks lost 0
+lone     rises 0.85-1.2 of its width, 90-150 ms: kick/jump/neither old 0.0/100.0/0.0  new 0.0/100.0/0.0  kicks lost 0
+lone     rises 0.85-1.2 of its width, 150-220 ms: kick/jump/neither old 0.0/96.0/4.0  new 0.0/97.9/2.1  kicks lost 0
+one runs rises 0-0.2 of its width, 40-90 ms: kick/jump/neither old 100.0/0.0/0.0  new 100.0/0.0/0.0  kicks lost 0
+one runs rises 0-0.2 of its width, 90-150 ms: kick/jump/neither old 100.0/0.0/0.0  new 100.0/0.0/0.0  kicks lost 0
+one runs rises 0-0.2 of its width, 150-220 ms: kick/jump/neither old 84.3/0.0/15.7  new 84.3/0.0/15.7  kicks lost 0
+one runs rises 0.2-0.4 of its width, 40-90 ms: kick/jump/neither old 86.5/13.5/0.0  new 86.5/13.5/0.0  kicks lost 0
+one runs rises 0.2-0.4 of its width, 90-150 ms: kick/jump/neither old 83.4/16.6/0.0  new 83.4/16.6/0.0  kicks lost 0
+one runs rises 0.2-0.4 of its width, 150-220 ms: kick/jump/neither old 78.9/6.7/14.3  new 78.9/6.7/14.3  kicks lost 0
+one runs rises 0.4-0.55 of its width, 40-90 ms: kick/jump/neither old 17.5/82.5/0.0  new 17.5/82.5/0.0  kicks lost 0
+one runs rises 0.4-0.55 of its width, 90-150 ms: kick/jump/neither old 24.1/75.9/0.0  new 24.1/75.9/0.0  kicks lost 0
+one runs rises 0.4-0.55 of its width, 150-220 ms: kick/jump/neither old 36.1/52.0/11.9  new 36.1/52.0/11.9  kicks lost 0
+one runs rises 0.55-0.7 of its width, 40-90 ms: kick/jump/neither old 0.1/99.9/0.0  new 0.1/99.9/0.0  kicks lost 0
+one runs rises 0.55-0.7 of its width, 90-150 ms: kick/jump/neither old 2.8/97.2/0.0  new 2.8/97.2/0.0  kicks lost 0
+one runs rises 0.55-0.7 of its width, 150-220 ms: kick/jump/neither old 10.0/81.6/8.4  new 10.0/81.6/8.4  kicks lost 0
+one runs rises 0.7-0.85 of its width, 40-90 ms: kick/jump/neither old 0.0/100.0/0.0  new 0.0/100.0/0.0  kicks lost 0
+one runs rises 0.7-0.85 of its width, 90-150 ms: kick/jump/neither old 0.1/99.9/0.0  new 0.1/99.9/0.0  kicks lost 0
+one runs rises 0.7-0.85 of its width, 150-220 ms: kick/jump/neither old 1.3/96.5/2.3  new 1.3/96.5/2.3  kicks lost 0
+one runs rises 0.85-1.2 of its width, 40-90 ms: kick/jump/neither old 0.0/100.0/0.0  new 0.0/100.0/0.0  kicks lost 0
+one runs rises 0.85-1.2 of its width, 90-150 ms: kick/jump/neither old 0.0/100.0/0.0  new 0.0/100.0/0.0  kicks lost 0
+one runs rises 0.85-1.2 of its width, 150-220 ms: kick/jump/neither old 0.0/99.9/0.1  new 0.0/99.9/0.1  kicks lost 0

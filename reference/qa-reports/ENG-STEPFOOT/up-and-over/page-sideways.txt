@@ -1,0 +1,157 @@
+  ok  sideways, left hand: steering half, up in 51 ms, 0 ms later 60 px right in 34, held: one jump, and he goes that way (93 px in the air so far)
+  ok  sideways, left hand: steering half, up in 51 ms, 0 ms later 60 px right in 120, held: one jump, and he goes that way (120 px in the air so far)
+  ok  sideways, left hand: steering half, up in 51 ms, 60 ms later 60 px right in 34, held: one jump, and he goes that way (102 px in the air so far)
+  ok  sideways, left hand: steering half, up in 51 ms, 60 ms later 60 px right in 120, held: one jump, and he goes that way (120 px in the air so far)
+  ok  sideways, left hand: steering half, up in 85 ms, 0 ms later 60 px right in 34, held: one jump, and he goes that way (93 px in the air so far)
+  ok  sideways, left hand: steering half, up in 85 ms, 0 ms later 60 px right in 120, held: one jump, and he goes that way (112 px in the air so far)
+  ok  sideways, left hand: steering half, up in 85 ms, 150 ms later 60 px right in 34, held: one jump, and he goes that way (102 px in the air so far)
+  ok  sideways, left hand: steering half, up in 85 ms, 150 ms later 60 px right in 120, held: one jump, and he goes that way (120 px in the air so far)
+  ok  sideways, left hand: steering half, up in 150 ms, 0 ms later 60 px right in 34, held: one jump, and he goes that way (102 px in the air so far)
+  ok  sideways, left hand: steering half, up in 150 ms, 0 ms later 60 px right in 120, held: one jump, and he goes that way (120 px in the air so far)
+  ok  sideways, left hand: steering half, runs right, flicks up and slides back at once: one jump, and he turns
+  ok  sideways, left hand: steering half, up in 51 ms, 0 ms later 60 px left in 34, held: one jump, and he goes that way (93 px in the air so far)
+  ok  sideways, left hand: steering half, up in 51 ms, 0 ms later 60 px left in 120, held: one jump, and he goes that way (112 px in the air so far)
+  ok  sideways, left hand: steering half, up in 51 ms, 60 ms later 60 px left in 34, held: one jump, and he goes that way (102 px in the air so far)
+  ok  sideways, left hand: steering half, up in 51 ms, 60 ms later 60 px left in 120, held: one jump, and he goes that way (120 px in the air so far)
+  ok  sideways, left hand: steering half, up in 85 ms, 0 ms later 60 px left in 34, held: one jump, and he goes that way (93 px in the air so far)
+  ok  sideways, left hand: steering half, up in 85 ms, 0 ms later 60 px left in 120, held: one jump, and he goes that way (112 px in the air so far)
+  ok  sideways, left hand: steering half, up in 85 ms, 150 ms later 60 px left in 34, held: one jump, and he goes that way (104 px in the air so far)
+  ok  sideways, left hand: steering half, up in 85 ms, 150 ms later 60 px left in 120, held: one jump, and he goes that way (132 px in the air so far)
+  ok  sideways, left hand: steering half, up in 150 ms, 0 ms later 60 px left in 34, held: one jump, and he goes that way (102 px in the air so far)
+  ok  sideways, left hand: steering half, up in 150 ms, 0 ms later 60 px left in 120, held: one jump, and he goes that way (120 px in the air so far)
+  ok  sideways, left hand: steering half, runs left, flicks up and slides back at once: one jump, and he turns
+  ok  sideways, left hand: just past the middle, up in 51 ms, 0 ms later 60 px right in 34, held: one jump, and he goes that way (75 px in the air so far)
+  ok  sideways, left hand: just past the middle, up in 51 ms, 0 ms later 60 px right in 120, held: one jump, and he goes that way (102 px in the air so far)
+  ok  sideways, left hand: just past the middle, up in 51 ms, 60 ms later 60 px right in 34, held: one jump, and he goes that way (93 px in the air so far)
+  ok  sideways, left hand: just past the middle, up in 51 ms, 60 ms later 60 px right in 120, held: one jump, and he goes that way (112 px in the air so far)
+  ok  sideways, left hand: just past the middle, up in 85 ms, 0 ms later 60 px right in 34, held: one jump, and he goes that way (75 px in the air so far)
+  ok  sideways, left hand: just past the middle, up in 85 ms, 0 ms later 60 px right in 120, held: one jump, and he goes that way (93 px in the air so far)
+  ok  sideways, left hand: just past the middle, up in 85 ms, 150 ms later 60 px right in 34, held: one jump, and he goes that way (93 px in the air so far)
+  ok  sideways, left hand: just past the middle, up in 85 ms, 150 ms later 60 px right in 120, held: one jump, and he goes that way (112 px in the air so far)
+  ok  sideways, left hand: just past the middle, up in 150 ms, 0 ms later 60 px right in 34, held: one jump, and he goes that way (75 px in the air so far)
+  ok  sideways, left hand: just past the middle, up in 150 ms, 0 ms later 60 px right in 120, held: one jump, and he goes that way (102 px in the air so far)
+  ok  sideways, left hand: just past the middle, the curl right, lifted 79 ms after the rise: one jump, straight up
+  ok  sideways, left hand: just past the middle, runs right, flicks up and slides back at once: one jump, and he turns
+  ok  sideways, left hand: just past the middle, up in 51 ms, 0 ms later 60 px left in 34, held: one jump, and he goes that way (75 px in the air so far)
+  ok  sideways, left hand: just past the middle, up in 51 ms, 0 ms later 60 px left in 120, held: one jump, and he goes that way (102 px in the air so far)
+  ok  sideways, left hand: just past the middle, up in 51 ms, 60 ms later 60 px left in 34, held: one jump, and he goes that way (86 px in the air so far)
+  ok  sideways, left hand: just past the middle, up in 51 ms, 60 ms later 60 px left in 120, held: one jump, and he goes that way (104 px in the air so far)
+  ok  sideways, left hand: just past the middle, up in 85 ms, 0 ms later 60 px left in 34, held: one jump, and he goes that way (75 px in the air so far)
+  ok  sideways, left hand: just past the middle, up in 85 ms, 0 ms later 60 px left in 120, held: one jump, and he goes that way (102 px in the air so far)
+  ok  sideways, left hand: just past the middle, up in 85 ms, 150 ms later 60 px left in 34, held: one jump, and he goes that way (104 px in the air so far)
+  ok  sideways, left hand: just past the middle, up in 85 ms, 150 ms later 60 px left in 120, held: one jump, and he goes that way (123 px in the air so far)
+  ok  sideways, left hand: just past the middle, up in 150 ms, 0 ms later 60 px left in 34, held: one jump, and he goes that way (77 px in the air so far)
+  ok  sideways, left hand: just past the middle, up in 150 ms, 0 ms later 60 px left in 120, held: one jump, and he goes that way (104 px in the air so far)
+  ok  sideways, left hand: just past the middle, the curl left, lifted 68 ms after the rise: one jump, straight up
+  ok  sideways, left hand: just past the middle, runs left, flicks up and slides back at once: one jump, and he turns
+  ok  sideways, left hand: other half, up in 51 ms, 0 ms later 60 px right in 34, held: one jump, and he goes that way (65 px in the air so far)
+  ok  sideways, left hand: other half, up in 51 ms, 0 ms later 60 px right in 120, held: one jump, and he goes that way (102 px in the air so far)
+  ok  sideways, left hand: other half, up in 51 ms, 60 ms later 60 px right in 34, held: one jump, and he goes that way (93 px in the air so far)
+  ok  sideways, left hand: other half, up in 51 ms, 60 ms later 60 px right in 120, held: one jump, and he goes that way (112 px in the air so far)
+  ok  sideways, left hand: other half, up in 85 ms, 0 ms later 60 px right in 34, held: one jump, and he goes that way (75 px in the air so far)
+  ok  sideways, left hand: other half, up in 85 ms, 0 ms later 60 px right in 120, held: one jump, and he goes that way (102 px in the air so far)
+  ok  sideways, left hand: other half, up in 85 ms, 150 ms later 60 px right in 34, held: one jump, and he goes that way (93 px in the air so far)
+  ok  sideways, left hand: other half, up in 85 ms, 150 ms later 60 px right in 120, held: one jump, and he goes that way (112 px in the air so far)
+  ok  sideways, left hand: other half, up in 150 ms, 0 ms later 60 px right in 34, held: one jump, and he goes that way (75 px in the air so far)
+  ok  sideways, left hand: other half, up in 150 ms, 0 ms later 60 px right in 120, held: one jump, and he goes that way (102 px in the air so far)
+  ok  sideways, left hand: other half, the curl right, lifted 68 ms after the rise: one jump, straight up
+  ok  sideways, left hand: other half, runs right, flicks up and slides back at once: one jump, and he turns
+  ok  sideways, left hand: other half, up in 51 ms, 0 ms later 60 px left in 34, held: one jump, and he goes that way (68 px in the air so far)
+  ok  sideways, left hand: other half, up in 51 ms, 0 ms later 60 px left in 120, held: one jump, and he goes that way (95 px in the air so far)
+  ok  sideways, left hand: other half, up in 51 ms, 60 ms later 60 px left in 34, held: one jump, and he goes that way (93 px in the air so far)
+  ok  sideways, left hand: other half, up in 51 ms, 60 ms later 60 px left in 120, held: one jump, and he goes that way (104 px in the air so far)
+  ok  sideways, left hand: other half, up in 85 ms, 0 ms later 60 px left in 34, held: one jump, and he goes that way (65 px in the air so far)
+  ok  sideways, left hand: other half, up in 85 ms, 0 ms later 60 px left in 120, held: one jump, and he goes that way (93 px in the air so far)
+  ok  sideways, left hand: other half, up in 85 ms, 150 ms later 60 px left in 34, held: one jump, and he goes that way (104 px in the air so far)
+  ok  sideways, left hand: other half, up in 85 ms, 150 ms later 60 px left in 120, held: one jump, and he goes that way (123 px in the air so far)
+  ok  sideways, left hand: other half, up in 150 ms, 0 ms later 60 px left in 34, held: one jump, and he goes that way (77 px in the air so far)
+  ok  sideways, left hand: other half, up in 150 ms, 0 ms later 60 px left in 120, held: one jump, and he goes that way (104 px in the air so far)
+  ok  sideways, left hand: other half, the curl left, lifted 68 ms after the rise: one jump, straight up
+  ok  sideways, left hand: other half, runs left, flicks up and slides back at once: one jump, and he turns
+  ok  sideways, left hand: alone, something to kick, a stroke right in 68 ms: a kick, no jump
+  ok  sideways, left hand: alone, something to kick, a stroke right in 120 ms: a kick, no jump
+  ok  sideways, left hand: alone, something to kick, a stroke left in 68 ms: a kick, no jump
+  ok  sideways, left hand: alone, something to kick, a stroke left in 120 ms: a kick, no jump
+  ok  sideways, left hand: beside a running thumb, something to kick, a stroke right in 68 ms: a kick, no jump
+  ok  sideways, left hand: beside a running thumb, something to kick, a stroke right in 120 ms: a kick, no jump
+  ok  sideways, left hand: beside a running thumb, something to kick, a stroke left in 68 ms: a kick, no jump
+  ok  sideways, left hand: beside a running thumb, something to kick, a stroke left in 120 ms: a kick, no jump
+  ok  sideways, right hand: steering half, up in 51 ms, 0 ms later 60 px right in 34, held: one jump, and he goes that way (102 px in the air so far)
+  ok  sideways, right hand: steering half, up in 51 ms, 0 ms later 60 px right in 120, held: one jump, and he goes that way (112 px in the air so far)
+  ok  sideways, right hand: steering half, up in 51 ms, 60 ms later 60 px right in 34, held: one jump, and he goes that way (102 px in the air so far)
+  ok  sideways, right hand: steering half, up in 51 ms, 60 ms later 60 px right in 120, held: one jump, and he goes that way (120 px in the air so far)
+  ok  sideways, right hand: steering half, up in 85 ms, 0 ms later 60 px right in 34, held: one jump, and he goes that way (93 px in the air so far)
+  ok  sideways, right hand: steering half, up in 85 ms, 0 ms later 60 px right in 120, held: one jump, and he goes that way (112 px in the air so far)
+  ok  sideways, right hand: steering half, up in 85 ms, 150 ms later 60 px right in 34, held: one jump, and he goes that way (104 px in the air so far)
+  ok  sideways, right hand: steering half, up in 85 ms, 150 ms later 60 px right in 120, held: one jump, and he goes that way (132 px in the air so far)
+  ok  sideways, right hand: steering half, up in 150 ms, 0 ms later 60 px right in 34, held: one jump, and he goes that way (102 px in the air so far)
+  ok  sideways, right hand: steering half, up in 150 ms, 0 ms later 60 px right in 120, held: one jump, and he goes that way (120 px in the air so far)
+  ok  sideways, right hand: steering half, runs right, flicks up and slides back at once: one jump, and he turns
+  ok  sideways, right hand: steering half, up in 51 ms, 0 ms later 60 px left in 34, held: one jump, and he goes that way (93 px in the air so far)
+  ok  sideways, right hand: steering half, up in 51 ms, 0 ms later 60 px left in 120, held: one jump, and he goes that way (112 px in the air so far)
+  ok  sideways, right hand: steering half, up in 51 ms, 60 ms later 60 px left in 34, held: one jump, and he goes that way (102 px in the air so far)
+  ok  sideways, right hand: steering half, up in 51 ms, 60 ms later 60 px left in 120, held: one jump, and he goes that way (120 px in the air so far)
+  ok  sideways, right hand: steering half, up in 85 ms, 0 ms later 60 px left in 34, held: one jump, and he goes that way (93 px in the air so far)
+  ok  sideways, right hand: steering half, up in 85 ms, 0 ms later 60 px left in 120, held: one jump, and he goes that way (112 px in the air so far)
+  ok  sideways, right hand: steering half, up in 85 ms, 150 ms later 60 px left in 34, held: one jump, and he goes that way (102 px in the air so far)
+  ok  sideways, right hand: steering half, up in 85 ms, 150 ms later 60 px left in 120, held: one jump, and he goes that way (120 px in the air so far)
+  ok  sideways, right hand: steering half, up in 150 ms, 0 ms later 60 px left in 34, held: one jump, and he goes that way (102 px in the air so far)
+  ok  sideways, right hand: steering half, up in 150 ms, 0 ms later 60 px left in 120, held: one jump, and he goes that way (120 px in the air so far)
+  ok  sideways, right hand: steering half, runs left, flicks up and slides back at once: one jump, and he turns
+  ok  sideways, right hand: just past the middle, up in 51 ms, 0 ms later 60 px right in 34, held: one jump, and he goes that way (68 px in the air so far)
+  ok  sideways, right hand: just past the middle, up in 51 ms, 0 ms later 60 px right in 120, held: one jump, and he goes that way (95 px in the air so far)
+  ok  sideways, right hand: just past the middle, up in 51 ms, 60 ms later 60 px right in 34, held: one jump, and he goes that way (86 px in the air so far)
+  ok  sideways, right hand: just past the middle, up in 51 ms, 60 ms later 60 px right in 120, held: one jump, and he goes that way (114 px in the air so far)
+  ok  sideways, right hand: just past the middle, up in 85 ms, 0 ms later 60 px right in 34, held: one jump, and he goes that way (65 px in the air so far)
+  ok  sideways, right hand: just past the middle, up in 85 ms, 0 ms later 60 px right in 120, held: one jump, and he goes that way (93 px in the air so far)
+  ok  sideways, right hand: just past the middle, up in 85 ms, 150 ms later 60 px right in 34, held: one jump, and he goes that way (104 px in the air so far)
+  ok  sideways, right hand: just past the middle, up in 85 ms, 150 ms later 60 px right in 120, held: one jump, and he goes that way (123 px in the air so far)
+  ok  sideways, right hand: just past the middle, up in 150 ms, 0 ms later 60 px right in 34, held: one jump, and he goes that way (77 px in the air so far)
+  ok  sideways, right hand: just past the middle, up in 150 ms, 0 ms later 60 px right in 120, held: one jump, and he goes that way (104 px in the air so far)
+  ok  sideways, right hand: just past the middle, the curl right, lifted 68 ms after the rise: one jump, straight up
+  ok  sideways, right hand: just past the middle, runs right, flicks up and slides back at once: one jump, and he turns
+  ok  sideways, right hand: just past the middle, up in 51 ms, 0 ms later 60 px left in 34, held: one jump, and he goes that way (75 px in the air so far)
+  ok  sideways, right hand: just past the middle, up in 51 ms, 0 ms later 60 px left in 120, held: one jump, and he goes that way (102 px in the air so far)
+  ok  sideways, right hand: just past the middle, up in 51 ms, 60 ms later 60 px left in 34, held: one jump, and he goes that way (84 px in the air so far)
+  ok  sideways, right hand: just past the middle, up in 51 ms, 60 ms later 60 px left in 120, held: one jump, and he goes that way (112 px in the air so far)
+  ok  sideways, right hand: just past the middle, up in 85 ms, 0 ms later 60 px left in 34, held: one jump, and he goes that way (65 px in the air so far)
+  ok  sideways, right hand: just past the middle, up in 85 ms, 0 ms later 60 px left in 120, held: one jump, and he goes that way (93 px in the air so far)
+  ok  sideways, right hand: just past the middle, up in 85 ms, 150 ms later 60 px left in 34, held: one jump, and he goes that way (93 px in the air so far)
+  ok  sideways, right hand: just past the middle, up in 85 ms, 150 ms later 60 px left in 120, held: one jump, and he goes that way (112 px in the air so far)
+  ok  sideways, right hand: just past the middle, up in 150 ms, 0 ms later 60 px left in 34, held: one jump, and he goes that way (75 px in the air so far)
+  ok  sideways, right hand: just past the middle, up in 150 ms, 0 ms later 60 px left in 120, held: one jump, and he goes that way (102 px in the air so far)
+  ok  sideways, right hand: just past the middle, the curl left, lifted 71 ms after the rise: one jump, straight up
+  ok  sideways, right hand: just past the middle, runs left, flicks up and slides back at once: one jump, and he turns
+  ok  sideways, right hand: other half, up in 51 ms, 0 ms later 60 px right in 34, held: one jump, and he goes that way (75 px in the air so far)
+  ok  sideways, right hand: other half, up in 51 ms, 0 ms later 60 px right in 120, held: one jump, and he goes that way (102 px in the air so far)
+  ok  sideways, right hand: other half, up in 51 ms, 60 ms later 60 px right in 34, held: one jump, and he goes that way (93 px in the air so far)
+  ok  sideways, right hand: other half, up in 51 ms, 60 ms later 60 px right in 120, held: one jump, and he goes that way (114 px in the air so far)
+  ok  sideways, right hand: other half, up in 85 ms, 0 ms later 60 px right in 34, held: one jump, and he goes that way (75 px in the air so far)
+  ok  sideways, right hand: other half, up in 85 ms, 0 ms later 60 px right in 120, held: one jump, and he goes that way (102 px in the air so far)
+  ok  sideways, right hand: other half, up in 85 ms, 150 ms later 60 px right in 34, held: one jump, and he goes that way (104 px in the air so far)
+  ok  sideways, right hand: other half, up in 85 ms, 150 ms later 60 px right in 120, held: one jump, and he goes that way (123 px in the air so far)
+  ok  sideways, right hand: other half, up in 150 ms, 0 ms later 60 px right in 34, held: one jump, and he goes that way (77 px in the air so far)
+  ok  sideways, right hand: other half, up in 150 ms, 0 ms later 60 px right in 120, held: one jump, and he goes that way (104 px in the air so far)
+  ok  sideways, right hand: other half, the curl right, lifted 68 ms after the rise: one jump, straight up
+  ok  sideways, right hand: other half, runs right, flicks up and slides back at once: one jump, and he turns
+  ok  sideways, right hand: other half, up in 51 ms, 0 ms later 60 px left in 34, held: one jump, and he goes that way (65 px in the air so far)
+  ok  sideways, right hand: other half, up in 51 ms, 0 ms later 60 px left in 120, held: one jump, and he goes that way (93 px in the air so far)
+  ok  sideways, right hand: other half, up in 51 ms, 60 ms later 60 px left in 34, held: one jump, and he goes that way (93 px in the air so far)
+  ok  sideways, right hand: other half, up in 51 ms, 60 ms later 60 px left in 120, held: one jump, and he goes that way (112 px in the air so far)
+  ok  sideways, right hand: other half, up in 85 ms, 0 ms later 60 px left in 34, held: one jump, and he goes that way (65 px in the air so far)
+  ok  sideways, right hand: other half, up in 85 ms, 0 ms later 60 px left in 120, held: one jump, and he goes that way (102 px in the air so far)
+  ok  sideways, right hand: other half, up in 85 ms, 150 ms later 60 px left in 34, held: one jump, and he goes that way (93 px in the air so far)
+  ok  sideways, right hand: other half, up in 85 ms, 150 ms later 60 px left in 120, held: one jump, and he goes that way (112 px in the air so far)
+  ok  sideways, right hand: other half, up in 150 ms, 0 ms later 60 px left in 34, held: one jump, and he goes that way (75 px in the air so far)
+  ok  sideways, right hand: other half, up in 150 ms, 0 ms later 60 px left in 120, held: one jump, and he goes that way (102 px in the air so far)
+  ok  sideways, right hand: other half, the curl left, lifted 68 ms after the rise: one jump, straight up
+  ok  sideways, right hand: other half, runs left, flicks up and slides back at once: one jump, and he turns
+  ok  sideways, right hand: alone, something to kick, a stroke right in 68 ms: a kick, no jump
+  ok  sideways, right hand: alone, something to kick, a stroke right in 120 ms: a kick, no jump
+  ok  sideways, right hand: alone, something to kick, a stroke left in 68 ms: a kick, no jump
+  ok  sideways, right hand: alone, something to kick, a stroke left in 120 ms: a kick, no jump
+  ok  sideways, right hand: beside a running thumb, something to kick, a stroke right in 68 ms: a kick, no jump
+  ok  sideways, right hand: beside a running thumb, something to kick, a stroke right in 120 ms: a kick, no jump
+  ok  sideways, right hand: beside a running thumb, something to kick, a stroke left in 68 ms: a kick, no jump
+  ok  sideways, right hand: beside a running thumb, something to kick, a stroke left in 120 ms: a kick, no jump
+156 of 156 right

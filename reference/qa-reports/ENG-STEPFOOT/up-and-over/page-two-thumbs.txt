@@ -1,0 +1,57 @@
+  ok  upright, left hand: the other thumb rested and slid up; this one pushes, and he runs
+  ok  upright, left hand: the other lifts, and he runs on
+  ok  upright, left hand: it pushes back, and he turns
+  ok  upright, left hand: it lifts, and he stops
+  ok  upright, left hand: one thumb runs him
+  ok  upright, left hand: a flick beside it jumps, and he runs on
+  ok  upright, left hand: the other hand's thumb steers alone
+  ok  upright, left hand: and a flick that bends over beside it, held, jumps and does not turn him
+  ok  upright, left hand: a hand grips the edge at 8, a thumb pushes on its own half
+  ok  upright, left hand: and lifts, and he stops
+  ok  upright, left hand: a hand grips the edge at 8, a thumb pushes on the other half
+  ok  upright, left hand: and lifts, and he stops
+  ok  upright, left hand: a hand grips the edge at 382, a thumb pushes on its own half, held on the far side
+  ok  upright, left hand: and lifts, and he stops
+  ok  upright, right hand: the other thumb rested and slid up; this one pushes, and he runs
+  ok  upright, right hand: the other lifts, and he runs on
+  ok  upright, right hand: it pushes back, and he turns
+  ok  upright, right hand: it lifts, and he stops
+  ok  upright, right hand: one thumb runs him
+  ok  upright, right hand: a flick beside it jumps, and he runs on
+  ok  upright, right hand: the other hand's thumb steers alone
+  ok  upright, right hand: and a flick that bends over beside it, held, jumps and does not turn him
+  ok  upright, right hand: a hand grips the edge at 8, a thumb pushes on its own half
+  ok  upright, right hand: and lifts, and he stops
+  ok  upright, right hand: a hand grips the edge at 8, a thumb pushes on the other half
+  ok  upright, right hand: and lifts, and he stops
+  ok  upright, right hand: a hand grips the edge at 382, a thumb pushes on its own half, held on the far side
+  ok  upright, right hand: and lifts, and he stops
+  ok  sideways, left hand: the other thumb rested and slid up; this one pushes, and he runs
+  ok  sideways, left hand: the other lifts, and he runs on
+  ok  sideways, left hand: it pushes back, and he turns
+  ok  sideways, left hand: it lifts, and he stops
+  ok  sideways, left hand: one thumb runs him
+  ok  sideways, left hand: a flick beside it jumps, and he runs on
+  ok  sideways, left hand: the other hand's thumb steers alone
+  ok  sideways, left hand: and a flick that bends over beside it, held, jumps and does not turn him
+  ok  sideways, left hand: a hand grips the edge at 8, a thumb pushes on its own half
+  ok  sideways, left hand: and lifts, and he stops
+  ok  sideways, left hand: a hand grips the edge at 8, a thumb pushes on the other half
+  ok  sideways, left hand: and lifts, and he stops
+  ok  sideways, left hand: a hand grips the edge at 836, a thumb pushes on its own half, held on the far side
+  ok  sideways, left hand: and lifts, and he stops
+  ok  sideways, right hand: the other thumb rested and slid up; this one pushes, and he runs
+  ok  sideways, right hand: the other lifts, and he runs on
+  ok  sideways, right hand: it pushes back, and he turns
+  ok  sideways, right hand: it lifts, and he stops
+  ok  sideways, right hand: one thumb runs him
+  ok  sideways, right hand: a flick beside it jumps, and he runs on
+  ok  sideways, right hand: the other hand's thumb steers alone
+  ok  sideways, right hand: and a flick that bends over beside it, held, jumps and does not turn him
+  ok  sideways, right hand: a hand grips the edge at 8, a thumb pushes on its own half
+  ok  sideways, right hand: and lifts, and he stops
+  ok  sideways, right hand: a hand grips the edge at 8, a thumb pushes on the other half
+  ok  sideways, right hand: and lifts, and he stops
+  ok  sideways, right hand: a hand grips the edge at 836, a thumb pushes on its own half, held on the far side
+  ok  sideways, right hand: and lifts, and he stops
+56 of 56 right

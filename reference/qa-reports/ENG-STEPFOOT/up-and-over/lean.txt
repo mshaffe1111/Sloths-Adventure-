@@ -1,0 +1,12 @@
+40-90 ms, 20-35 deg over: jumps / carried / goes that way at all / runs %: old 100/4/32/29   cl 100/4/27/25
+40-90 ms, 35-50 deg over: jumps / carried / goes that way at all / runs %: old 100/64/75/37   cl 100/64/75/37
+40-90 ms, 50-60 deg over: jumps / carried / goes that way at all / runs %: old 97/96/99/76   cl 97/96/100/76
+90-150 ms, 20-35 deg over: jumps / carried / goes that way at all / runs %: old 100/3/42/40   cl 100/3/36/35
+90-150 ms, 35-50 deg over: jumps / carried / goes that way at all / runs %: old 99/64/81/49   cl 99/64/81/49
+90-150 ms, 50-60 deg over: jumps / carried / goes that way at all / runs %: old 88/86/98/84   cl 88/86/98/84
+150-240 ms, 20-35 deg over: jumps / carried / goes that way at all / runs %: old 100/2/61/61   cl 100/2/53/53
+150-240 ms, 35-50 deg over: jumps / carried / goes that way at all / runs %: old 98/70/91/68   cl 98/70/91/68
+150-240 ms, 50-60 deg over: jumps / carried / goes that way at all / runs %: old 86/84/99/97   cl 86/84/99/97
+240-340 ms, 20-35 deg over: jumps / carried / goes that way at all / runs %: old 99/3/96/96   cl 99/3/84/84
+240-340 ms, 35-50 deg over: jumps / carried / goes that way at all / runs %: old 93/59/99/99   cl 93/59/99/99
+240-340 ms, 50-60 deg over: jumps / carried / goes that way at all / runs %: old 73/70/100/100   cl 73/70/100/100

@@ -1,0 +1,19 @@
+steer up in 45-90, leans 0-6 px: no jump/two/not that way of 3000: old 0/0/0   cl 0/0/0
+steer up in 45-90, leans 6-16 px: no jump/two/not that way of 3000: old 0/0/0   cl 0/0/0
+steer up in 45-90, leans 16-30 px: no jump/two/not that way of 3000: old 0/0/0   cl 0/0/0
+steer up in 90-150, leans 0-6 px: no jump/two/not that way of 3000: old 0/0/0   cl 0/0/0
+steer up in 90-150, leans 6-16 px: no jump/two/not that way of 3000: old 0/0/0   cl 0/0/0
+steer up in 90-150, leans 16-30 px: no jump/two/not that way of 3000: old 0/0/0   cl 0/0/0
+steer up in 150-220, leans 0-6 px: no jump/two/not that way of 3000: old 0/0/0   cl 0/0/0
+steer up in 150-220, leans 6-16 px: no jump/two/not that way of 3000: old 0/0/0   cl 0/0/0
+steer up in 150-220, leans 16-30 px: no jump/two/not that way of 3000: old 0/0/0   cl 0/0/0
+other up in 45-90, leans 0-6 px: no jump/two/not that way of 3000: old 35/0/1620   cl 0/0/0
+other up in 45-90, leans 6-16 px: no jump/two/not that way of 3000: old 37/0/1620   cl 1/0/0
+other up in 45-90, leans 16-30 px: no jump/two/not that way of 3000: old 22/0/1660   cl 6/0/0
+other up in 90-150, leans 0-6 px: no jump/two/not that way of 3000: old 150/0/625   cl 1/0/0
+other up in 90-150, leans 6-16 px: no jump/two/not that way of 3000: old 138/0/638   cl 0/0/0
+other up in 90-150, leans 16-30 px: no jump/two/not that way of 3000: old 96/0/610   cl 24/0/0
+other up in 150-220, leans 0-6 px: no jump/two/not that way of 3000: old 0/0/0   cl 0/0/0
+other up in 150-220, leans 6-16 px: no jump/two/not that way of 3000: old 0/0/0   cl 0/0/0
+other up in 150-220, leans 16-30 px: no jump/two/not that way of 3000: old 0/0/0   cl 0/0/0
+of the lost, with something to kick near: 145 32
