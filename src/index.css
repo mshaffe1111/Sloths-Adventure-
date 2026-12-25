@@ -259,7 +259,7 @@
 .sp-card { position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 0 20px; cursor: pointer; background: radial-gradient(ellipse at center, rgba(8,16,11,.55), rgba(5,9,7,.88)); animation: sp-card-in 2.6s ease both; }
 @keyframes sp-card-in { 0% { opacity: 0; } 14% { opacity: 1; } 84% { opacity: 1; } 100% { opacity: 0; } }
 .sp-card-k { font-size: 13px; font-weight: 700; letter-spacing: .34em; text-transform: uppercase; color: #ffcf5a; animation: sp-card-up 1.1s ease both; }
-.sp-card-t { font-family: var(--font-fun); font-weight: 400; font-size: min(clamp(34px, 9vh + 8px, 78px), (100vw - 36px) / (var(--long, 1) * .66)); line-height: 1.05; color: #fff3c4; -webkit-text-stroke: 7px rgba(18, 30, 18, .92); paint-order: stroke fill; text-shadow: 0 6px 0 rgba(18,30,18,.9), 0 14px 40px rgba(0,0,0,.6); animation: sp-card-up 1.1s .12s ease both; }
+.sp-card-t { font-family: var(--font-fun); font-weight: 400; font-size: clamp(34px, 9vh + 8px, 78px); line-height: 1.05; color: #fff3c4; -webkit-text-stroke: 7px rgba(18, 30, 18, .92); paint-order: stroke fill; text-shadow: 0 6px 0 rgba(18,30,18,.9), 0 14px 40px rgba(0,0,0,.6); animation: sp-card-up 1.1s .12s ease both; }
 .sp-card-rule { height: 3px; width: min(220px, 40vw); border-radius: 2px; background: linear-gradient(90deg, transparent, #ffcf5a, transparent); animation: sp-card-rule 1.4s .3s ease both; }
 /* the let-go in the tower: the player's thumbs are Pokey's hands (StoryPlayer, storyHold.ts) */
 .sp-hold { position: absolute; left: 0; right: 0; top: 34%; z-index: 15; display: flex; flex-direction: column; align-items: center; gap: 10px; pointer-events: none; transition: opacity .9s ease; }
@@ -330,12 +330,10 @@
 .ui-pill-gold { background: linear-gradient(#f7b733, #d8891a); color: #3a2000; box-shadow: 0 4px 0 #8a5410, 0 8px 14px rgba(0,0,0,.3); }
 .tr-toast-group { flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 10px 18px; }
 .tr-toast-medals { display: flex; gap: 6px; }
-/* the one-time tip for a phone that can't keep up (slowTip.ts): its button takes taps, unlike the medal toast */
-/* (only its OK: a thumb put down on its words plays on) */
-.slow-tip { padding: 10px 10px 10px 16px; }
-.slow-tip-ok { pointer-events: auto; }
+/* the one-time tip for a phone that can't keep up (slowTip.ts): it takes taps, unlike the medal toast */
+.slow-tip { pointer-events: auto; padding: 10px 10px 10px 16px; }
 .slow-tip .tr-toast-d { font-size: 13px; color: #ecfdf5; line-height: 1.3; }
-.slow-tip-ok { flex: none; border: 0; border-radius: 999px; min-width: 56px; min-height: 44px; padding: 8px 16px; font-weight: 800; font-size: 14px; cursor: pointer; }
+.slow-tip-ok { flex: none; border: 0; border-radius: 999px; padding: 8px 16px; font-weight: 800; font-size: 14px; cursor: pointer; }
 
 /* end-of-stage and pause cards: the buttons stay pinned in view (a short landscape phone scrolls the card, not the buttons) */
 .modal-actions {
@@ -1496,8 +1494,6 @@
 .sv-iris { position: fixed; inset: 0; z-index: 45; pointer-events: none; display: grid; place-items: center; --sv-r: 0%;
   background: radial-gradient(circle at 50% 56%, rgba(11, 26, 19, 0) calc(var(--sv-r) - 4%), rgba(11, 26, 19, .94) var(--sv-r), #0b1a13 calc(var(--sv-r) + 8%));
   animation: sv-cover .18s ease both; }
-/* (shut it is whole: its middle let 6 in 100 through, and on a long wait sideways the level's own sign was read behind the name) */
-.sv-iris:not(.open) { background: #0b1a13; }
 .sv-iris::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(255, 220, 150, .12), transparent 60%); }
 .sv-iris.open { animation: sv-open .85s cubic-bezier(.55, .05, .3, 1) forwards; }
 .sv-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0 24px; text-align: center; animation: sv-card-in .5s cubic-bezier(.2, 1.3, .4, 1) .08s both; }
@@ -1506,15 +1502,10 @@
 .sv-name { font-family: var(--font-fun); font-weight: 400; font-size: clamp(26px, 7vw, 40px); line-height: 1.05; color: #fff4d8; text-shadow: 0 3px 0 #2a1608, 0 0 18px rgba(0, 0, 0, .5); }
 .sv-leaf { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; margin-bottom: 4px; background: radial-gradient(circle at 40% 35%, rgba(255, 246, 200, .18), rgba(255, 246, 200, .04)); border: 2px solid rgba(240, 196, 106, .4); }
 .sv-leaf .ic { animation: sv-leaf 1.6s ease-in-out infinite; }
-/* (a slow line: the ring round the leaf fills as the level's pictures come in, ScreenVeil.tsx) */
-@property --in { syntax: '<number>'; inherits: false; initial-value: 0; }
-.sv-leaf { position: relative; }
-.sv-leaf.counts::after { content: ''; position: absolute; inset: -9px; border-radius: 50%; background: conic-gradient(#f0c46a calc(var(--in) * 360deg), rgba(255, 246, 200, .16) 0); -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); --in: inherit; transition: --in 1.2s ease-out; }
 @keyframes sv-cover { from { opacity: 0; } to { opacity: 1; } }
 @keyframes sv-open { 0% { --sv-r: 0%; } 100% { --sv-r: 125%; } }
 @keyframes sv-card-in { from { opacity: 0; transform: translateY(10px) scale(.94); } to { opacity: 1; transform: none; } }
 @keyframes sv-card-out { to { opacity: 0; transform: scale(1.08); } }
-@keyframes sv-breathe { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
 @keyframes sv-leaf { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
 .sv-dip { position: fixed; inset: 0; z-index: 45; pointer-events: none; background: #0b1a13; animation: sv-dip .42s ease forwards; }
 @keyframes sv-dip { from { opacity: 1; } to { opacity: 0; } }
@@ -1522,9 +1513,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .sv-iris.open { animation: sv-dip .35s ease forwards; }
-  .sv-card, .sv-iris.open .sv-card, .ui-panel { animation: none; }
-  /* (the card may stay up while pictures come, pictureHold.ts: with less motion the leaf breathes in its place, so it never looks frozen) */
-  .sv-leaf .ic { animation: sv-breathe 2.4s ease-in-out infinite; }
+  .sv-card, .sv-iris.open .sv-card, .sv-leaf .ic, .ui-panel { animation: none; }
 }
 
 /* ───────── the shared kit (2026-10-28, "the title is the bar for every screen"): one living painted backdrop behind the menu screens

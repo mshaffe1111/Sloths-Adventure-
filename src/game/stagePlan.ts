@@ -8,10 +8,9 @@
  * Constraints the lineups keep (the generator and the skills rely on them):
  *   - 1-3 is a stage of World 1 that teaches the rope on clearing it (skills.ts), and 1-4 may need the rope;
  *   - no Vine Swing before mission 4 (the swing piece unlocks there, stageGenerator UNLOCK);
- *   - 7-7 holds the secret gate (secret.ts), laid by its own file.
+ *   - 7-7 is a search (the secret gate stands in it, secret.ts).
  */
 import type { ObjectiveType } from './types.ts';
-import { W7_NAMES } from './w7Names.ts';
 
 export interface StageSpec {
   type: Exclude<ObjectiveType, 'boss_lair'>;
@@ -173,19 +172,15 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     S('sprint', 'Everybody Was There', 'Hang on. Let the light in.'),
   ],
   7: [
-    // (World 7 is direct levels: direct/world7.ts. Nothing is counted in it; what they were played with as toys, 12-24)
-    // (7-1's door is back over the climb)
-    { ...S('sprint', 'The Open Door', 'The temple door stands open. Go in.'), travel: 'up', end: 'the temple door stands open. Go\u00a0in.' },
-    S('ascent', W7_NAMES.two, "Climb the old wall. Don't get comfortable."),
-    { ...S('sprint', 'The Hollow Crowns', 'Give everybody back their chair.'), end: 'give everybody back\u00a0their\u00a0chair' },
-    // (it goes down first: the card does not tell the joke before the floor does)
-    { ...S('sprint', 'The Way Up', 'Climb up through the temple. Nobody here will tell you the way.'), travel: 'down', end: 'find the way\u00a0up' },
-    { ...S('sprint', 'Stone Sentries', 'Find out who is awake.'), end: 'find out who is\u00a0awake' },
-    { ...S('sprint', 'Falling Floors', 'Dig your way down. The floors are old.'), end: 'dig your own way\u00a0down' },
-    // (the Thorn Gate stands in it: secret.ts, Beat.thornGate)
-    { ...S('sprint', W7_NAMES.seven, 'Somebody small is a long way from home.'), end: 'somebody small is a\u00a0long way from\u00a0home' },
-    S('ascent', W7_NAMES.eight, 'Climb the tower. He takes the other side.'),
-    { ...S('sprint', "The Golem's Hall", 'Get all four of you through the hall.'), travel: 'stay', end: 'all four through the\u00a0hall' },
+    S('sprint', 'The Open Door', 'The temple door stands open. Go in.'),
+    S('ascent', 'Brown Vines', 'Climb the old walls where the vines have gone brown.'),
+    S('relic_hunt', 'Ten Chairs', 'Search the courtyard of the ten stone chairs. Find {n} relics.', 4),
+    S('ascent', 'The Way Up', 'Climb up through the temple. Nobody here will tell you the way.'),
+    S('purge', 'Stone Sentries', 'Clear the guards out of the halls.'),
+    S('sprint', 'Falling Floors', 'Run before the old floors crumble.'),
+    S('relic_hunt', 'The Photograph', 'Search the ruins. Something here was left for Meeca\'s family. Find {n} relics.', 4),
+    S('ascent', 'The Upper Temple', 'Climb to the top of the temple.'),
+    S('gauntlet', "The Golem's Hall", "Fight through the Golem's hall and reach the shrine."),
   ],
   // ACT III · THE IRON ROAD
   8: [

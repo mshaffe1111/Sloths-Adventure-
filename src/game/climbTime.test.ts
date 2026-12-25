@@ -71,8 +71,7 @@ test('the route model agrees with the old chain model on the old builder\'s own 
     console.log(`ROUTE vs CHAIN ${l.id}: ${(100 * err).toFixed(1)}%`);
     errs.push(err);
   }
-  // (seven are left since World 7's three were laid by hand, 12-24: every ascent the old builder still makes)
-  assert.ok(errs.length >= 7, `old climbs: ${errs.length}`);
+  assert.ok(errs.length >= 10, `old climbs: ${errs.length}`);
   const mean = errs.reduce((a, b) => a + b, 0) / errs.length;
   console.log(`ROUTE vs CHAIN: n ${errs.length}, mean ${(100 * mean).toFixed(1)}%, worst ${(100 * Math.max(...errs.map(Math.abs))).toFixed(1)}%`);
   assert.ok(errs.every((e) => Math.abs(e) <= 0.1), 'each within 10%');

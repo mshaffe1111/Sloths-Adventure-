@@ -1,6 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { releasesStage, resumeAction, storyBefore, straightOnTo, type StageHold } from './screenFlow.ts';
 import type { GameScreen } from '../game/types.ts';
 
@@ -53,11 +52,4 @@ test('a stage that ends at the next one\'s door goes straight on into it, by its
   assert.equal(storyBefore(next!, { firstStage: false, worldSeen: true }), 'boss_intro', 'the next stage\'s own story plays first: the guardian\'s intro');
   assert.equal(straightOnTo(L[0], L), null);
   assert.equal(straightOnTo({ id: 'z', straightOn: true as const }, [{ id: 'z', straightOn: true as const }]), null, 'the last stage goes nowhere');
-});
-
-test("every way into a stage says it is live, or its title stays up for the whole of its limit (20 s): Continue after the last life never did, on any level (DIRECT-65, 12-24)", () => {
-  const src = readFileSync(new URL('../App.tsx', import.meta.url), 'utf8'), body = (name: string) => { const i = src.indexOf(`const ${name} = `); assert.ok(i > 0, name); return src.slice(i, src.indexOf('\n  };', i)); };
-  const cont = body('continueRun'), at = cont.indexOf("setScreen('playing')"), says = cont.indexOf('new Event(STAGE_LIVE_EVENT)');
-  assert.ok(at > 0 && says > at && says < cont.indexOf('return;', at), 'Continue: the screen changes, then the stage says it is live');
-  assert.match(src, /startLoaded\(engine, pausedRef\.current\);[\s\S]{0,160}new Event\(STAGE_LIVE_EVENT\)/, 'a stage just built says it as it starts');
 });

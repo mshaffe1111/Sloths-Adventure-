@@ -47,8 +47,6 @@ Last proven: <date>, <branch/commit>, <what it produced>. Owner of the last upda
 | Painted backdrop strips (far/sky/middle/near, both orientations, FAR_BY_STAGE, floor.py depth floor) | `hf-backdrops.md` | written 11-01 (hf-backdrops2) | next backdrop helper |
 | Building a stage or a world (generator sections, variety, teaching, curation) | `stage-build.md` | the rules are in STAGE-RULES.md; the method (order of work, tools) to write | next stage helper |
 | Designing and building ONE level as a level (one idea grown beat by beat, one graph with one piece a beat, the phone's numbers, the bots, the gates; scored on reference/design/LEVEL-BAR.md) | `level.md` | written 11-12 (W1C, 1-3) | next level builder (1-2, D12) |
-| A script that plays a level by touch on the page (the thumbs inside the page on a slowed one, measuring the hand, player or level) | `touch-players.md` | written 12-24 (DIRECT-63) | next touch player |
-| A level on a slow line: who gets the line, each level's recorded list of files (record a changed level again), the stopwatch, the offline store's check | `slow-line.md` | written 12-24 (DIRECT-63) | whoever changes what a level loads |
 | Scoring a stage's hardness on the meter (score.ts: bits per challenge, stakes, overlap, novelty; World 1's anchors; judging against a target; the bots as a cross-check) | `difficulty.md` | written 11-12 (DIFF-ALGO); its two route traps fixed 11-13 (S1) | next meter job (S2 METER-GATE) |
 | Fixing an unfair spot (check the ruler first, first-timer bots, real-engine repro, fail-before/pass-after test, stage hashes) | `stage-fix.md` | written 11-01 (w8-rope2 + bot-fix + fix-petals) | next stage-fix helper |
 | A feel-test room (one new move alone for Matt: engine piece first, QA-build-only room, plain entry, side-by-side compare, stopwatch, real-input clips, placeholders named) | `feel-room.md` | written 11-12 (FEEL-PAIR) | next feel-test helper |
@@ -69,7 +67,6 @@ Last proven: <date>, <branch/commit>, <what it produced>. Owner of the last upda
 | A creature on the predator kit (the sheet, the cast, a worked example first, data, planted faults) | `predator-kit.md` | written 11-11 (EN-P) | whoever adds or changes an animal |
 | A runtime stage piece on the one hook (a PieceKind in pieces/, its letter in nodeLetters.ts, a planted RealPlay test on 2+ worlds, no engine.ts edit) | `stage-piece.md` | written 11-13 (HOOKS, ENGINE-678 W0) | every Engine member adding a runtime piece (ENGINE-678 A2-B7) |
 | Keeping the roadmap (numbering, sizing, closing with proof, the release sweep, roadmapcheck) | `roadmap.md` | written 11-01 (roadmap-keeper) | roadmap-keeper |
-| One tree that every lane joins (exact hashes, the test files touched.ts names, the freeze) | `join.md` | written 12-24 (ENG-W6A, World 7) | next session that holds a release's tree |
 - `release.md`: shipping a release (the live site, the APK, both test links, the deploy checks), from 0.9.5.
 - `dispatch-packet.md`: the PM's task packet and the Critic's audit packet (the 6-role team, reference/TEAM.md).
 - `kit-audit.md`: auditing a world's art kit against the painted pieces, with stills (art director, 11-06; Content's method).

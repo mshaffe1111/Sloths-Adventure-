@@ -5,7 +5,7 @@
  * old rect times HD, grown by `m` px all round, so the old anchors (feet, head) still say where it hangs. The pages load with a story and
  * are let go when it closes (they are only ever drawn in a story).
  */
-import { stopLoad, trackAtlas } from './atlasLoader.ts';
+import { trackAtlas } from './atlasLoader.ts';
 
 export interface HdFrame { p: number; x: number; y: number; w: number; h: number; m: number }
 export interface HdSet { hd: number; pages: number; frames: Record<string, HdFrame> }
@@ -54,7 +54,6 @@ export function hdLoaded(set: string, f: HdFrame): HTMLImageElement | null {
 }
 /** a story has closed: let the pages go (they load again, from the offline cache, for the next one) */
 export function releaseHd() {
-  for (const im of imgs.values()) stopLoad(im);
   imgs.clear();
   ready.clear();
 }

@@ -1,4 +1,0 @@
-out  7-8 easy child 3: shrine 252 s, thumb taken 19 times, helped on 0
-out  7-8 easy child 6: shrine 247 s, thumb taken 18 times, helped on 0
-7-8 easy child: 2 runs, 0 not through by itself, thumb taken 37 times, 54 s
-   where the thumb was taken (x, y in thousands): 0,2: 1 | 0,6.5: 1 | 0,7: 1 | 0,7.5: 1 | 1,0.5: 2 | 1,1: 2 | 1,1.5: 3 | 1,2: 3 | 1,2.5: 1 | 1,3: 4 | 1,3.5: 4 | 1,4: 2 | 1,4.5: 1 | 1,5: 3 | 1,5.5: 3 | 1,6: 3 | 1,7: 1 | 1,7.5: 1
