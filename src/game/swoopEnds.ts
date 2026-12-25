@@ -9,11 +9,14 @@ import { drawCanopy } from './swoopRig.ts';
 export const ENDS = {
   /** he takes the leaf: looks up at it, and the picture opens to the flight's width (s) */
   takes: 0.9,
-  /** the thumb he ran in with is waited for this long at most (s) */
-  waits: 2.4,
-  /** he lays it over the smallest one: it goes over, comes down, and he looks a moment (s) */
-  over: 0.9,
-  settles: 0.5,
+  /** the thumb he ran in with still lies there so long after: it is a hold (s) */
+  means: 1.6,
+  /** HE LAYS IT OVER THE SMALLEST ONE, slowly: it opens in his paw, goes over, and from this share on sinks down on it; it settles, and he looks a moment (s) */
+  over: 2.4,
+  sinks: 0.66,
+  settles: 0.3,
+  /** and the picture comes in to him in this long (s) */
+  near: 1.2,
   looks: 0.9,
   /** in at the trunk: dark, through, light again (s) */
   dark: 0.45,
@@ -34,11 +37,30 @@ export function drawGrowingLeaf(ctx: CanvasRenderingContext2D, x: number, y: num
   for (const [w, c] of [[9, '#2c3a1c'], [5, '#7f9c4a']] as const) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(0, 4); ctx.quadraticCurveTo(-6, -50, 2, -92); ctx.stroke(); }
   ctx.translate(2, -58); ctx.rotate(0.05 * Math.sin(t * 1.6)); drawCanopy(ctx, 0.92 + 0.04 * Math.sin(t * 1.3), 1.5); ctx.restore();
 }
-/** on its way from his hand at (x0, y0) to the small one whose feet are at (x1, y1), `u` 0 to 1, and lying on it up to its chin, breathing with it */
-export function drawLaidLeaf(ctx: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1: number, u: number, t: number): void {
-  const k = u * u * (3 - 2 * u), x = x0 + (x1 - x0) * k, y = y0 + (y1 + 30 - y0) * k - 46 * 4 * k * (1 - k), br = u >= 1 ? 0.02 * Math.sin(t * 1.7) : 0;
-  ctx.save(); if (k > 0.5) { ctx.beginPath(); ctx.rect(x1 - 200, y1 - 400, 400, 402); ctx.clip(); }
-  ctx.translate(x, y); ctx.rotate(0.12 * (1 - k)); ctx.scale(0.86 - 0.44 * k, 0.86 - (0.26 - br) * k); drawCanopy(ctx, 0.05 + 0.95 * Math.min(1, u * 1.6), 1.5 * (1 - k)); ctx.restore();
+/** A LEAF FOR A BLANKET, up to the chin, on somebody asleep whose feet are at (x, y), and going up and down with him; awake he has thrown it off: it lies at his feet */
+export function drawCover(ctx: CanvasRenderingContext2D, x: number, y: number, t: number, awake = false, /** the great leaf's own bright green, or a duller one */ bright = false): void {
+  const br = awake ? 0 : Math.sin(t * 1.7 + x * 0.05), h = awake ? 9 : 20 * (1 - 0.05 * br), w = awake ? 38 : 31 * (1 + 0.03 * br);
+  ctx.save(); ctx.translate(x, y + 6); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  // (over the ball of him: high in the middle, the hem in bights on the leaves, the stalk to one side)
+  ctx.beginPath(); ctx.moveTo(-w, 0); ctx.bezierCurveTo(-w * 0.96, -h * 0.7, -w * 0.62, -h, -w * 0.42, -h); ctx.quadraticCurveTo(0, -h * 0.8, w * 0.42, -h); ctx.bezierCurveTo(w * 0.62, -h, w * 0.96, -h * 0.7, w * 1.12, -1);
+  for (let i = 0; i < 4; i++) { const a = w * (1 - i / 2), b = w * (1 - (i + 1) / 2); ctx.quadraticCurveTo((a + b) / 2, 5, b, 0); }
+  ctx.closePath(); ctx.fillStyle = bright ? '#5fae3f' : '#5d7a52'; ctx.fill(); ctx.strokeStyle = bright ? '#1b3a1d' : '#2b3a2c'; ctx.lineWidth = 2.6; ctx.stroke();
+  ctx.strokeStyle = bright ? 'rgba(214,240,150,0.85)' : 'rgba(190,210,170,0.55)'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(-w * 0.86, -h * 0.28); ctx.quadraticCurveTo(0, -h * 0.62, w * 0.98, -h * 0.16);
+  for (const u of [-0.45, 0, 0.45]) { ctx.moveTo(w * u, -h * 0.46); ctx.lineTo(w * (u + 0.2), -h * 0.06); } ctx.stroke();
+  ctx.restore();
+}
+/** THE GIVING: from his paw at (x0, y0) to the small one whose feet are at (x1, y1), `u` 0 to 1. It opens over his head, goes across, hangs a moment over the little one, and comes down on it as slowly as he
+ *  did himself; down, it is a blanket like everybody's, only brighter */
+export function drawLaidLeaf(ctx: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1: number, u: number, t: number, /** how small it is, beside the others */ size = 0.7): void {
+  const ease = (a: number, b: number) => { const q = Math.max(0, Math.min(1, (u - a) / (b - a))); return q * q * (3 - 2 * q); };
+  const up = ease(0, 0.22), over = ease(0.16, ENDS.sinks), down = ease(ENDS.sinks, 1), lies = Math.max(0, Math.min(1, (u - 0.9) / 0.1));
+  if (lies < 1) {
+    // (its rim is 70 px over his paw: down on the ball of the little one, not under it)
+    const x = x0 + (x1 - x0) * over, y = y0 - 26 * up + (y1 - 52 - (y0 - 26)) * over + 78 * down, k = 0.86 - 0.42 * down;
+    ctx.save(); ctx.globalAlpha *= 1 - lies; ctx.beginPath(); ctx.rect(x1 - 400, y1 - 600, 800, 606); ctx.clip();
+    ctx.translate(x, y); ctx.rotate(0.12 * (1 - up) + 0.09 * Math.sin(u * 15) * (1 - down) * up); ctx.scale(k, k); drawCanopy(ctx, 0.05 + 0.95 * up, 1.5); ctx.restore();
+  }
+  if (lies > 0) { ctx.save(); ctx.globalAlpha *= lies; ctx.translate(x1, y1); ctx.scale(size, size); ctx.translate(-x1, -y1); drawCover(ctx, x1, y1, t, false, true); ctx.restore(); }
 }
 /** THE FOOT OF THE WOOD: the great trunk he has come out of, others behind it, and between them in the dark the eyes. `since` s that he is down */
 export function drawFoot(ctx: CanvasRenderingContext2D, x: number, y: number, v: { x: number; y: number; w: number; h: number }, since: number): void {

@@ -585,7 +585,7 @@ export class TouchGestures {
     this.now = t;
     const o = this.owner();
     if (o) {
-      if (!this.owned.has(id)) { this.owned.add(id); this.fingers.delete(id); this.restate(); o.down(id, x, y, t); }
+      if (!this.owned.has(id)) { this.owned.add(id); this.fingers.delete(id); this.restate(); o.down(id, x, y, t, true); }
       o.move(id, x, y, t);
       return;
     }

@@ -3,12 +3,14 @@ import { SWOOP_TOY, swoopToyLayout, type SwoopWay } from '../game/direct/swoopHa
 import type { SwoopPiece } from '../game/pieces/swoopPiece.ts';
 import { ToyPage, type Toy } from './ToyPage.tsx';
 
+const swoop = (pieces: ReadonlyArray<{ kind: string }>) => pieces.find((q) => q.kind === 'swoop') as unknown as SwoopPiece | undefined;
 const TOY: Toy = {
   id: SWOOP_TOY,
   ways: [['whole', 'The whole flight'], ['level', 'With the way on and off'], ['breath', 'The tree that breathes'], ['six', 'Six waves, nobody asleep'], ['land', 'Land softly'], ['on', 'On and on'], ['painted', 'All of it, on the painted wood']],
   lay: (way, setting) => swoopToyLayout(setting, way as SwoopWay),
   line: 'Hold to fly. Let go to fall.',
-  // (gone once he has been swung up out of a drop)
-  gone: (pieces) => !!(pieces.find((q) => q.kind === 'swoop') as unknown as SwoopPiece | undefined)?.log.some((e) => e.what === 'open'),
+  // (from when the leaf is in his paw till he has been swung up out of a drop twice; never while he is on his own feet)
+  gone: (pieces) => (swoop(pieces)?.log.filter((e) => e.what === 'open').length ?? 0) >= 2,
+  here: (_x, _way, pieces) => swoop(pieces)?.part === 'flies',
 };
 export default function App() { return <ToyPage toy={TOY} />; }

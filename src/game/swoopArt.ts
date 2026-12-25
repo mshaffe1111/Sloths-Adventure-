@@ -220,8 +220,8 @@ export function drawMoonStone(ctx: CanvasRenderingContext2D, x: number, y: numbe
 }
 /** ON THE GREAT TRUNK, x: the big one comes up it as he comes to the last crest (`up` s since), beats its wings, folds, hangs itself up by its feet and waits, a pale shape: nobody lies over the
  *  bed he has to find (the lead, 12-24). `home` s after he came down, his own small shadow beside it at `his`: ITS EDGE CATCHES THE MOON, ONCE, from foot to head, and then it is gone */
-export function drawHanging(ctx: CanvasRenderingContext2D, x: number, y: number, up: number, home: number, his: number): void {
-  const H = HANG, k = (since: number, from: number, over: number) => { const u = Math.max(0, Math.min(1, (since - from) / over)) || 0; return u * u * (3 - 2 * u); }, here = k(up, 0.15, 0.5) * (1 - k(home, H.till, H.gone));
+export function drawHanging(ctx: CanvasRenderingContext2D, x: number, y: number, up: number, home: number, his: number, H: { readonly [k in keyof typeof HANG]: number } = HANG): void {
+  const k = (since: number, from: number, over: number) => { const u = Math.max(0, Math.min(1, (since - from) / over)) || 0; return u * u * (3 - 2 * u); }, here = k(up, 0.15, 0.5) * (1 - k(home, H.till, H.gone));
   ctx.save();
   if (!Number.isNaN(his)) { ctx.fillStyle = 'rgba(12, 18, 26, 0.55)'; ctx.beginPath(); ctx.ellipse(his - 34, y - 62, 24, 36, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(his - 30, y - 106, 21, 0, 7); ctx.fill(); }
   if (here > 0) {
@@ -239,6 +239,8 @@ export function drawHanging(ctx: CanvasRenderingContext2D, x: number, y: number,
   ctx.restore();
 }
 export const HANG = { climbs: 0.9, turns: 0.5, up: 0.5, glint: 0.8, runs: 1.6, till: 2.7, gone: 0.5, ends: 4.3 } as const;
+/** and with the way off after it (the lead, 12-24: he waits 1.5 s at most, then the leaf) */
+export const HANGS_SHORT = { ...HANG, glint: 0.25, runs: 0.8, till: 1, gone: 0.4, ends: 1.4 } as const;
 /** THE LAST GAP is the brightest thing down there and shows how wide it is: the moon falls into it, on the leaves between the sleepers and up in a pale shaft */
 export function drawGap(ctx: CanvasRenderingContext2D, c: Crest, v: View, /** it calls him: 1 bright, 0 as ever, under 0 dim */ call = 0): void {
   const [a, b] = bedsOn(c).reduce((p, q) => (q[1] - q[0] > p[1] - p[0] ? q : p)), x0 = c.x + a, x1 = c.x + b;

@@ -3,6 +3,18 @@
 On Matt's phone: the fifth hash, 7:16 PM, code `2a9d450144951fb69a2edbb18e5c0d0ad9dd1605` on t-eng-swim. The section just below is newer and not on his phone. Page: `python3 tools/testlink/build.py --toy w86`. It opens on the PLAIN GRAY SKETCH (no paint, no bar, no hearts); the switch has six empty waves, landing alone, on and on, and the whole flight on the painted wood for the workshop.
 Pictures: `last-bed.webp` (from the last crest to the end, both ways up), `dips-sideways.webp` (the two dips with sleepers, the phone turned), `sketch-upright.webp`, `sketch-sideways.webp`, `whole-upright.webp` (painted, the big shadow still a butterfly in it), `parachute.jpg`. Numbers: `hands.txt`.
 
+## The way on and off, put right (9:39 PM)
+W8-PITCH-2 on a3e142cf0: the first hold after he picks up the leaf does nothing; and four things about the ending. The lead: all of it. Pictures: `ending.webp`.
+- **The first hold flies him.** The cause: the thumb he ran in with was waited for, and the touch layer only tells of a thumb that was there before once it MOVES. Lifted without a tremble, its lift was never told, and the next thumb was taken for the old one. Now nobody waits for it: the touch layer says of a finger that it lay there already (one new word in `touchGestures.ts`, which nobody else reads), and any finger that comes down after he has the leaf is a hold.
+- **Tested for every way a thumb can arrive,** through the real touch layer: lifts without a tremble (this one fails on the old code), trembles and lifts, lifted before, pressed again while he is still taking the leaf (off as soon as he has it), the other thumb with the first lying still or trembling, the first never lifted, nobody presses. On the built page with sent touches: the lift without a tremble, both ways up, and the thumb that lies there.
+- **New, and mine: a thumb that never lifts is a hold 1.6 s after he took the leaf.** The line says "Hold to fly", and he is holding. It is over solid ground; it costs nothing.
+- **Everybody asleep has a leaf for a blanket, in the gray too,** in every row and dip. Only the smallest one has none.
+- **The ending turned round:** 1.4 s after he is down (it was 4.3) he gives the leaf; it takes 2.4 s (it was 0.9): opens over his head, goes across, sinks down on the little one and covers it to the chin. The picture comes in close for it. The other shadow's farewell fits into the first 1.4 s.
+- **"Hold to fly. Let go to fall."** stands from when the leaf is in his paw till he has been swung up twice; never on foot. The lead's word was "from the first hold"; I show it a moment before that, or nobody tells him to hold.
+- Time: start to door on the page 1:39 with two lost.
+- Not seen: a real thumb; the sound of the leaf going down is still the old rustle.
+- Tests: swoop 34 (one new); with the touch layer's, the other pieces' that own the thumbs, and the neighbours 279 pass, 0 fail.
+
 ## The quiet place, in gray (9:20 PM)
 In every whole flight on the switch. Pictures: `quiet-place.webp`. Code: `swoopQuiet.ts`.
 - **The highest crown of the wood,** and from there on every crown is lower. He is set down there. In the tree across the gap the lit window, as high as his own eyes: somebody walks up and down in it, eleven steps, a turn, eleven back.

@@ -13,6 +13,9 @@ import { BREATH, Lungs } from './swoopBreath.ts';
 import { inWindow, QUIET } from './swoopQuiet.ts';
 import type { PieceHost } from './stagePiece.types.ts';
 import { swoopRow } from './direct/swoopHarness.ts';
+import { TouchGestures } from './touchGestures.ts';
+import type { ThumbReader } from './thumbs.ts';
+import { ENDS } from './swoopEnds.ts';
 import { seen } from '../../tools/inspect/swoopSeen.ts';
 import type { Person } from '../../tools/inspect/swoopPeople.ts';
 import { onBreath } from '../../tools/inspect/swoopBreathSeen.ts';
@@ -300,6 +303,32 @@ test('the way on: his legs are his own till he takes the leaf at the brink, then
     assert.ok(q.crest === 1 && q.lost === 0, `crest ${q.crest}, lost ${q.lost}`); assert.equal(q.comesIn(), 0);
   };
   from((t) => t > 1.2); for (const [off, on] of [[0.2, 0.2], [0.5, 0.3], [0.9, 0.2], [0.3, 1.2]]) from((t) => t % (off + on) >= off);
+});
+test('the first hold with the leaf in his paw flies him, however his thumbs come to be there: real fingers through the touch layer (W8-PITCH-2: "the first hold does nothing")', () => {
+  type Do = ['down' | 'move' | 'up', number, number]; // (what, which finger, s since he took the leaf; before 0: on the way)
+  const none = () => {}, row = swoopRow('level');
+  const fly = (does: Do[], most = 6) => {
+    let owner: ThumbReader | null = null; const g = new TouchGestures({ move: none, duck: none, jumpPress: none, jumpRelease: none, punch: none, punchCancel: none, kick: none, mega: none, climb: none, feedback: none } as never, () => 390, { assist: () => false, air: () => false, megaReady: () => false, thumbs: () => owner } as never);
+    const q = new SwoopPiece(row), p = { x: row.x - 200, y: row.y, grounded: true }, host = { ...hostAt(), steer: 1, player: p, thumbs: (k: ThumbReader | null) => { if (k !== owner) { k?.reset(); owner = k; } } } as unknown as PieceHost & { t: number }, todo = [...does];
+    let leapt = NaN, folded = NaN;
+    for (let t = -1; t < most; t += DT) {
+      while (todo.length && todo[0][2] <= t + 1e-6) { const [w, id] = todo.shift()!, x = 90 + id * 200 + (w === 'move' ? 60 + t * 3 : 0); if (w === 'down') g.down(id, x, 700, t * 1000); else if (w === 'move') g.move(id, x, 700, t * 1000); else g.up(id, x, 700, t * 1000); }
+      if (t >= -1e-6) p.x = row.x + 10;
+      q.step(DT, host); host.t += DT;
+      if (Number.isNaN(leapt) && q.log.some((e) => e.what === 'leap')) leapt = t; if (Number.isNaN(folded) && q.log.some((e) => e.what === 'fold')) folded = t;
+    }
+    assert.equal(q.lost, 0); return { leapt, folded };
+  };
+  const run: Do[] = [['down', 0, -0.9], ['move', 0, -0.8]], at = (r: { leapt: number }, a: number, w: string) => assert.ok(Math.abs(r.leapt - a) < 0.12, `${w}: off at ${r.leapt.toFixed(2)}, not ${a}`);
+  at(fly([...run, ['up', 0, 0.3], ['down', 0, 1.6]]), 1.6, 'it lifts without a tremble, and presses again (the same finger, by its number)');
+  at(fly([...run, ['move', 0, 0.2], ['up', 0, 0.3], ['down', 1, 1.6]]), 1.6, 'it trembles, lifts, presses');
+  at(fly([...run, ['up', 0, -0.05], ['down', 1, 1.5]]), 1.5, 'it lifted a moment before');
+  at(fly([...run, ['up', 0, 0.2], ['down', 1, 0.5]]), ENDS.takes, 'it presses while he is still taking it: off as soon as he has');
+  at(fly([...run, ['down', 1, 1.4], ['up', 0, 3]]), 1.4, 'the other thumb, the first still lying there');
+  at(fly([...run, ['move', 0, 0.4], ['down', 1, 1.3], ['move', 0, 1.5]]), 1.3, 'the other thumb, the first trembling');
+  const two = fly([...run, ['move', 0, 0.4], ['down', 1, 1.3], ['move', 0, 1.8], ['move', 0, 2], ['up', 1, 2.2]]); assert.ok(Math.abs(two.folded - 2.2) < 0.12, `the other thumb lifts: he falls, whatever the first does (${two.folded.toFixed(2)})`);
+  const held = fly([...run, ['move', 0, 0.4], ['move', 0, 1], ['move', 0, 2], ['up', 0, 2.6]]); at(held, ENDS.means, 'it never lifts: a good while after it is a hold'); assert.ok(Math.abs(held.folded - 2.6) < 0.12);
+  assert.ok(Number.isNaN(fly([...run, ['move', 0, 0.4], ['up', 0, 0.7]]).leapt), 'nobody presses: he stands');
 });
 test('the way off: the leaf is laid over the smallest one, it goes dark, he is set down once at the foot of the wood with his thumbs his own again; the door ends it, not the flight', () => {
   const row = swoopRow('level'), q = new SwoopPiece({ ...row, walk: undefined }), down: number[][] = [], got: unknown[] = [], n = q.crests.length - 1, c = q.crests[n];

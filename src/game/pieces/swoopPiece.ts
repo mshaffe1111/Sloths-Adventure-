@@ -12,22 +12,26 @@ import { warmHeroRope } from '../heroRope.ts';
 import { drawBreath, drawMast, Lungs } from '../swoopBreath.ts';
 import { drawCanopy, RIG_OVER, SwoopRig } from '../swoopRig.ts';
 import { drawNearWindow, QUIET, type Watcher } from '../swoopQuiet.ts';
-import { darkAt, drawFoot, drawGrowingLeaf, drawLaidLeaf, ENDS } from '../swoopEnds.ts';
+import { darkAt, drawCover, drawFoot, drawGrowingLeaf, drawLaidLeaf, ENDS } from '../swoopEnds.ts';
 import { bedsOn, crestsOf, dipOf, leapFrom, newFlight, SLEEPER, SWOOP, swoopStep, treetopsOf, type Crest, type Flight, type SwoopEvent, type SwoopRow, type Treetops } from '../swoop.ts';
 import { shadowAt, shadowWay, type WayPoint } from '../swoopShadow.ts';
 import { kinOf, sleepersReady } from '../swoopSleepers.ts';
-import { drawBedLight, drawBigShadow, drawGap, drawHanging, drawOwnShadow, paintOwnShadow, HANG, drawMistShadow, drawMistSleepers, drawMoonStone, drawSleeper, drawTreetops, drawWindow, sketchHills, sketchMoon, warmTreetops } from '../swoopArt.ts';
+import { drawBedLight, drawBigShadow, drawGap, drawHanging, drawOwnShadow, paintOwnShadow, HANG, HANGS_SHORT, drawMistShadow, drawMistSleepers, drawMoonStone, drawSleeper, drawTreetops, drawWindow, sketchHills, sketchMoon, warmTreetops } from '../swoopArt.ts';
 
-/** any finger, anywhere: down or not */
+/** any finger, anywhere: down or not. `running`: he came here on his own feet, and a thumb that lay there already is the one he ran with: it is no hold yet (`counts`). One that comes down now always is */
 export class AnyFinger implements ThumbReader {
   private readonly on = new Set<number>();
+  private readonly ran = new Set<number>();
+  running = false;
   get held(): boolean { return this.on.size > 0; }
-  down(id: number) { this.on.add(id); }
-  move(id: number) { this.on.add(id); }
-  up(id: number) { this.on.delete(id); this.lifts++; }
-  /** how often a finger has lifted since it was given the thumbs */
-  lifts = 0;
-  reset() { this.on.clear(); this.lifts = 0; }
+  /** is a thumb there that has lain there since before */
+  get lies(): boolean { return this.ran.size > 0; }
+  down(id: number, _x?: number, _y?: number, _t?: number, old?: true) { if (old && this.running) this.ran.add(id); else { this.ran.delete(id); this.on.add(id); } }
+  move(id: number) { if (!this.ran.has(id)) this.on.add(id); }
+  up(id: number) { this.on.delete(id); this.ran.delete(id); }
+  /** it has lain there long enough: he means it, it holds */
+  counts() { for (const id of this.ran) this.on.add(id); this.ran.clear(); this.running = false; }
+  reset() { this.on.clear(); this.ran.clear(); }
 }
 /** caught by the leaves he lies in them this long, then the boughs throw him back in this long, this high over the straight line (s, s, px) */
 const BACK = { lies: 0.42, flies: 0.75, over: 150 } as const;
@@ -100,7 +104,6 @@ export class SwoopPiece implements StagePiece {
   /** where he is in it: on his own feet, taking the leaf, in the air, laying it over the smallest one and through the trunk, at the foot of the wood; and since when (game time) */
   part: 'walks' | 'takes' | 'flies' | 'lays' | 'foot' = 'flies';
   private since = 0;
-  private ranIn = false;
   /** the quiet place: how long he has stood there still, his thumb off, and since when the one in the window has noticed (game time) */
   readonly watcher: Watcher = { still: 0, seen: NaN };
   /** how far the second shadow has come in (0 to 1): it is not there while he stands in the quiet place */
@@ -132,6 +135,8 @@ export class SwoopPiece implements StagePiece {
     this.t = host.t;
     if (this.part !== 'flies' && this.onFoot(host)) return;
     if (!this.took) { this.took = true; host.thumbs?.(this.thumb); }
+    // (and the one he ran in with, still lying there a good while after: "hold to fly", it says, and he holds)
+    if (this.thumb.lies && !this.log.length && !this.thumb.held && host.t - this.since > ENDS.means) { this.thumb.counts(); this.f.stale = false; }
     const f = this.f, held = this.thumb.held;
     this.bits = this.bits.filter((b) => host.t - b.at < 1.1);
     if (this.back) { for (const q of this.lungs) q.step(dt, null, false); this.comeBack(dt, host); if (!this.back) this.lungs.find((q) => q.over(f.x))?.set(); return; }
@@ -171,11 +176,13 @@ export class SwoopPiece implements StagePiece {
     { const c = this.crests[this.crests.length - 2]; if (this.way && Number.isNaN(this.up) && this.crest >= this.crests.length - 3 && f.x > c.x - c.flat[0] - 110) this.up = host.t; }
     // down on the last tree: his own legs again
     if (f.mode === 'perch' && this.crest === this.crests.length - 1 && Number.isNaN(this.home)) { this.home = host.t; if (this.way) sound.playExitChime(); }
-    if (host.t - this.home >= (this.way ? HANG.ends : 0)) { if (this.row.foot) { this.part = 'lays'; this.since = host.t; } else { this.done = true; if (!this.row.hill) host.thumbs?.(null); } }
+    if (host.t - this.home >= (this.way ? this.hangs.ends : 0)) { if (this.row.foot) { this.part = 'lays'; this.since = host.t; } else { this.done = true; if (!this.row.hill) host.thumbs?.(null); } }
     else if (!Number.isNaN(this.home)) f.stale = true;
   }
   /** where the leaf grows (x): at the brink, he cannot walk past it */
   private get grows(): number { return this.crests[0].x + 12; }
+  /** the other shadow's farewell: with the leaf still to be given it is short */
+  private get hangs() { return this.row.foot ? HANGS_SHORT : HANG; }
   private smallest(): { x: number; y: number } { const c = this.crests[this.crests.length - 1]; return { x: c.x + (c.small ?? 0), y: c.y }; }
   /** before the flight and after it: true while the flight itself has nothing to do */
   private onFoot(host: PieceHost): boolean {
@@ -183,18 +190,17 @@ export class SwoopPiece implements StagePiece {
     if (this.part === 'walks') {
       if (p.x < this.grows - 26 || (!p.grounded && p.x < c.x + c.flat[1] - 20)) return true;
       Object.assign(f, { x: Math.min(p.x, c.x + c.flat[1] - 22), y: c.y, vx: 0, vy: 0, mode: 'perch', stale: true }); this.part = 'takes'; this.since = host.t; sound.playVineGrab(); this.throwLeaves(host.t, 5, 0.5);
-      // (the thumb he ran here with is still down: it means nothing till it lifts, however still it lies)
-      this.ranIn = !!host.steer; this.took = true; host.thumbs?.(this.thumb); return true;
+      this.took = true; this.thumb.running = true; host.thumbs?.(this.thumb); return true;
     }
     if (this.part === 'takes') {
-      if (this.thumb.lifts || t > ENDS.waits) this.ranIn = false; // (a thumb that lies there so long has trembled, and is held by now; and a key never lifts)
-      f.stale = this.thumb.held || this.ranIn;
-      if (t < ENDS.takes || this.ranIn) return true;
+      // (whatever thumb comes down from now on is a hold, and he is off as soon as the leaf is his: the one he ran in with may lie there, or lift, or be another one. Nobody waits for it)
+      f.stale = false;
+      if (t < ENDS.takes) return true;
       this.part = 'flies'; return false;
     }
     if (this.part === 'lays') {
       const lies = ENDS.over + ENDS.settles + ENDS.looks; f.stale = true;
-      if (t - 1 / 30 < ENDS.over && t >= ENDS.over) sound.playLeafPickup();
+      if (t - 1 / 30 < ENDS.over * ENDS.sinks && t >= ENDS.over * ENDS.sinks) sound.playLeafPickup();
       if (t >= lies + ENDS.dark + ENDS.still / 2) { const q = this.row.foot!; this.part = 'foot'; this.since = host.t; host.thumbs?.(null); host.setDown?.(q.x, q.y, 1); }
       return true;
     }
@@ -204,7 +210,8 @@ export class SwoopPiece implements StagePiece {
   /** how dark it is on the way through the trunk (0 to 1) */
   private dark(): number { const t = this.t - this.since; return this.part === 'lays' ? darkAt(Math.max(0, t - ENDS.over - ENDS.settles - ENDS.looks)) : this.part === 'foot' ? darkAt(t + ENDS.dark + ENDS.still / 2) : 0; }
   allDark(): boolean { return this.dark() >= 1; }
-  comesIn(): number { const u = Math.min(1, (this.t - this.since) / ENDS.takes); return this.part === 'walks' || this.part === 'foot' ? 1 : this.part === 'takes' ? 1 - u * u * (3 - 2 * u) : 0; }
+  /** wide for the flight, near for the leaf: as he takes it the picture opens, and as he lays it down over the smallest one it comes in close again */
+  comesIn(): number { const u = Math.min(1, (this.t - this.since) / (this.part === 'lays' ? ENDS.near : ENDS.takes)), k = u * u * (3 - 2 * u); return this.part === 'walks' || this.part === 'foot' ? 1 : this.part === 'takes' ? 1 - k : this.part === 'lays' ? k : 0; }
   private tell(e: SwoopEvent, host: PieceHost) {
     const f = this.f;
     this.log.push({ ...e, t: host.t, x: f.x, y: f.y });
@@ -297,7 +304,7 @@ export class SwoopPiece implements StagePiece {
     const m = (f.lifted && !f.dropped) || (f.mode !== 'dive' && this.lungs.some((q) => f.x > q.c.x - q.c.flat[0] - 300 && f.x < q.c.x + q.c.flat[1])) ? this.masts.find((q) => Number.isNaN(q.found) && q.x > f.x && q.x < f.x + v.w) : undefined, carried = !home && f.lifted && !f.dropped && f.mode === 'glide';
     if (m) y = Math.min(y, m.y - VIEW.bar);
     if (!home) y = Math.max(y, f.y + 30 - v.h);
-    this.camY = Number.isNaN(this.camY) ? y : this.camY + (y - this.camY) * Math.min(1, (home ? 2.6 : f.mode === 'dive' ? VIEW.dive : VIEW.ease) / 30);
+    this.camY = Number.isNaN(this.camY) ? y : this.camY + (y - this.camY) * Math.min(1, (home ? (this.part === 'lays' ? 14 : 2.6) : f.mode === 'dive' ? VIEW.dive : VIEW.ease) / 30);
     // (never his leaf out of the top, however quick he goes up)
     if (!home) this.camY = Math.min(this.camY, f.y - RIG_OVER - 0.02 * v.h);
     this.camIn += ((home ? 0.42 : carried && up === 'up' ? VIEW.ahead : VIEW.in[up]) - this.camIn) * (this.camIn < 0 ? 1 : 2.6 / 30);
@@ -318,7 +325,7 @@ export class SwoopPiece implements StagePiece {
     if (layer === 'under' || layer === 'world') {
       // (seen only from up here: the higher he swoops the more of it)
       if (this.way && this.crests[this.peak - 1]) drawWindow(ctx, this.crests[this.peak], f.x - this.crests[this.peak - 1].x, this.crests[this.peak - 1].y - f.y, host.t, this.gray);
-      if (this.way) { drawMoonStone(ctx, last.x + 40, last.y, v, this.gray); drawHanging(ctx, last.x + 78, last.y, host.t - this.up, host.t - this.home, Number.isNaN(this.home) ? NaN : f.x); drawGap(ctx, last, v, this.call); }
+      if (this.way) { drawMoonStone(ctx, last.x + 40, last.y, v, this.gray); drawHanging(ctx, last.x + 78, last.y, host.t - this.up, host.t - this.home, Number.isNaN(this.home) ? NaN : f.x, this.hangs); drawGap(ctx, last, v, this.call); }
       for (const c of this.crests) if (c.quiet && c.x + 700 > v.x && c.x < v.x + v.w + 200) drawNearWindow(ctx, c, host.t, this.watcher, this.gray);
       for (const m of this.masts) if (m.x > v.x - 90 && m.x < v.x + v.w + 90) drawMast(ctx, m.x, m.y, m.foot, host.t - m.found, this.gray);
       if (layer === 'under') return;
@@ -327,9 +334,9 @@ export class SwoopPiece implements StagePiece {
       if (this.gray) sketchHills(ctx, this.tops, v, this.row.walk ? this.row.x - 260 : undefined); else drawTreetops(ctx, this.row, v);
       if (this.way) drawBedLight(ctx, last, this.call);
       for (const q of this.lungs) if (q.c.x > v.x - 300 && q.c.x < v.x + v.w + 300) drawBreath(ctx, q, host.t, this.gray);
-      for (const q of this.asleep) if (q.x > v.x - 60 && q.x < v.x + v.w + 60) { const w = host.t - q.woke; const small = q.crown === this.crests.length - 1 && last.small !== undefined && Math.abs(q.x - last.x - last.small) < 1; const less = this.gray ? 0.7 : 0.86; if (small) { ctx.save(); ctx.translate(q.x, q.y); ctx.scale(less, less); ctx.translate(-q.x, -q.y); } drawSleeper(ctx, q.x, q.y, host.t - q.sat < 0.6 ? 0 : host.t, !(w >= 0 && w < AWAKE.stare + AWAKE.shut) ? -1 : w, w - AWAKE.stare, f.x, host.t - q.peeks < 1.3, Math.max(0, 1 - (host.t - q.sat) / 0.6) || 0, this.gray ? undefined : kinOf(q, this.asleep, last.x + (last.small ?? NaN))); if (small) ctx.restore(); }
+      for (const q of this.asleep) if (q.x > v.x - 60 && q.x < v.x + v.w + 60) { const w = host.t - q.woke; const small = q.crown === this.crests.length - 1 && last.small !== undefined && Math.abs(q.x - last.x - last.small) < 1; const less = this.gray ? 0.7 : 0.86; if (small) { ctx.save(); ctx.translate(q.x, q.y); ctx.scale(less, less); ctx.translate(-q.x, -q.y); } drawSleeper(ctx, q.x, q.y, host.t - q.sat < 0.6 ? 0 : host.t, !(w >= 0 && w < AWAKE.stare + AWAKE.shut) ? -1 : w, w - AWAKE.stare, f.x, host.t - q.peeks < 1.3, Math.max(0, 1 - (host.t - q.sat) / 0.6) || 0, this.gray ? undefined : kinOf(q, this.asleep, last.x + (last.small ?? NaN))); if (this.gray && !small) drawCover(ctx, q.x, q.y, host.t, w >= 0 && w < AWAKE.stare + AWAKE.shut); if (small) ctx.restore(); }
       if (this.part === 'walks') drawGrowingLeaf(ctx, this.grows, this.crests[0].y, host.t);
-      if (this.part === 'lays') { const q = this.smallest(); drawLaidLeaf(ctx, f.x + 17, f.y - 26, q.x, q.y, Math.min(1, (host.t - this.since) / ENDS.over), host.t); }
+      if (this.part === 'lays') { const q = this.smallest(); drawLaidLeaf(ctx, f.x + 17, f.y - 26, q.x, q.y, Math.min(1, (host.t - this.since) / ENDS.over), host.t, this.gray ? 0.7 : 0.86); }
       // where he can come down, on the mist, while it lies under the picture
       if (this.part !== 'walks') for (let i = this.crest + 1; i < this.crests.length; i++) { const c = this.crests[i]; if ((c.land || i === this.crests.length - 1) && c.y > v.y + v.h - 6) { drawMistShadow(ctx, c, v); break; } }
       const at = this.soonOver(); drawMistSleepers(ctx, this.asleep.filter((q) => q.dip === at), v);
