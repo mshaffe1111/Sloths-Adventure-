@@ -1,0 +1,130 @@
+/**
+ * pieces/tapCoalPiece — THE SLOW COAL HE TAPS BACK on the piece hook (tapCoal.ts has the rules; direct/lay.ts Beat.tapCoals lays it; ENG-W9FIRE). It hears his fist (PieceHost.swings), turns him to
+ * the coal he hits, and holds the picture still on the place while they play. It never hurts him: walked into, it is hot, and he hops back, unless there is something behind him. `log`: what
+ * happened and when, for the tests. It names no stage.
+ */
+import { sound } from '../audio.ts';
+import { drawEmber, drawEmberShadow, drawGlow, EMBER, Sparks } from '../emberArt.ts';
+import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+import { coalUp, newCoal, stepCoal, TAP, type Coal, type CoalEvent, type TapCoalRow } from '../tapCoal.ts';
+
+/** the moments a line may wait on */
+export const TAP_MOMENTS = { comes: 'coal:comes', tap: 'coal:tap', belt: 'coal:belt', lit: 'coal:lit' } as const;
+/** its tune: one note higher for each tap (semitones over middle C) */
+const TUNE = [0, 2, 4, 7, 9, 12, 14, 16] as const;
+/** the light in the dark shows this long before it comes (s) */
+const TELL = 0.34;
+
+export class TapCoalPiece implements StagePiece {
+  readonly kind = 'tapCoal';
+  readonly layers: readonly PieceLayer[] = ['world', 'front'];
+  readonly runs: Coal[];
+  readonly log: Array<{ t: number; row: number; what: CoalEvent | 'hot'; loft: number }> = [];
+  readonly sparks = new Sparks();
+  /** each noise it made, by name (a test counts them) */
+  readonly heard: string[] = [];
+  private readonly events: CoalEvent[] = [];
+  private readonly him = { x: 0, y: 0, facing: 1, grounded: true };
+  private swings = -1;
+  private hit: { t: number; kind: 'tap' | 'belt' } | null = null;
+  private cool = 0;
+  /** squashed on the ground (1: round) */
+  private squash = 1;
+  /** seconds since the last tap: its ring */
+  private ring = { t: 9, x: 0, y: 0, big: false };
+  private was = { x: 0, y: 0, vx: 0, vy: 0 };
+
+  constructor(readonly rows: readonly TapCoalRow[]) { this.runs = rows.map(newCoal); }
+
+  private say(name: string, play: () => void) { this.heard.push(name); play(); }
+
+  step(dt: number, host: PieceHost) {
+    const p = host.player, n = host.swings ?? 0;
+    if (this.swings < 0) this.swings = n;
+    // (a swing is live from his thumb on, a little longer than his fist: he may be early)
+    // (which blow it is, he shows one step later: the engine writes his pose after the swing begins)
+    let live: 'tap' | 'belt' | null = null;
+    if (n !== this.swings) { this.swings = n; this.hit = { t: TAP.swing, kind: 'tap' }; }
+    else if (this.hit) { if ((this.hit.t -= dt) <= 0) this.hit = null; else { const m = p.attackMove ?? ''; if (m === 'mega' || (m.startsWith('kick') && p.grounded)) this.hit.kind = 'belt'; live = this.hit.kind; } }
+    this.cool = Math.max(0, this.cool - dt);
+    this.ring.t += dt;
+    this.squash += (1 - this.squash) * Math.min(1, dt * 14);
+    this.sparks.step(dt);
+    Object.assign(this.him, { x: p.x, y: p.y, facing: p.facing, grounded: p.grounded });
+    this.rows.forEach((r, i) => {
+      const c = this.runs[i], x0 = c.x, y0 = c.y;
+      if (c.phase === 'lit') return;
+      stepCoal(c, r, dt, this.him, live, host.easy, this.events);
+      this.was = { x: x0, y: y0, vx: (c.x - x0) / dt, vy: (c.y - y0) / dt };
+      for (const ev of this.events) this.happens(ev, c, r, i, host);
+      if (c.phase === 'wait') return;
+      // (the picture stands still on the place while they play)
+      if (Math.abs(p.x - r.x) < 420) host.frame({ x0: r.x - 185, x1: r.x + 235, y0: r.floor - 270, y1: r.floor + 70, still: 'both' });
+      this.touch(c, r, host);
+    });
+  }
+
+  private happens(ev: CoalEvent, c: Coal, r: TapCoalRow, row: number, host: PieceHost) {
+    this.log.push({ t: host.t, row, what: ev, loft: c.loft });
+    const p = host.player;
+    if (ev === 'comes') { this.say('comes', () => sound.playWhoosh()); host.moment?.(TAP_MOMENTS.comes); }
+    else if (ev === 'lands') { this.squash = 0.72; this.sparks.burst(c.x, r.floor - 2, 7, 90, true); this.say('lands', () => sound.playPuzzle('land')); }
+    else if (ev === 'hop' || ev === 'settles') this.squash = 0.84;
+    else if (ev === 'tap' || ev === 'belt') {
+      this.hit = null;
+      if (Math.abs(this.was.x - p.x) > 8) p.facing = this.was.x > p.x ? 1 : -1;
+      this.ring = { t: 0, x: this.was.x, y: this.was.y, big: ev === 'belt' };
+      this.sparks.burst(this.was.x, this.was.y, ev === 'belt' ? 16 : 9 + Math.min(5, c.run), ev === 'belt' ? 330 : 210);
+      host.shake(ev === 'belt' ? 0.34 : 0.1);
+      this.say('hit', () => sound.playHitImpact(ev === 'belt'));
+      if (ev === 'tap') this.say('note', () => sound.playRoadStep(TUNE[Math.min(TUNE.length - 1, c.taps - 1)]));
+      host.moment?.(ev === 'tap' ? TAP_MOMENTS.tap : TAP_MOMENTS.belt);
+    } else if (ev === 'sniff') this.say('sniff', () => sound.playStoneSighs(0.5));
+    else if (ev === 'lit') { this.sparks.burst(c.x, c.y, 18, 170); this.say('lit', () => sound.playRoadStep(TUNE[TUNE.length - 1])); host.moment?.(TAP_MOMENTS.lit); }
+  }
+
+  /** walked into: it is hot. He hops back from it, if there is room to; it stays where it is */
+  private touch(c: Coal, r: TapCoalRow, host: PieceHost) {
+    const p = host.player;
+    if (this.cool > 0 || (c.phase !== 'hops' && c.phase !== 'spot') || Math.abs(c.x - p.x) > TAP.touch || p.y - c.y > TAP.touchUp || p.y < c.y - 6 || this.hit) return;
+    const away = c.x > p.x ? -1 : 1, free = (d: number) => !host.platforms.some((q) => !q.broken && q.y < p.y - 14 && q.y + q.height > p.y - 60 && q.x < p.x + Math.max(0, d * 90) + 24 && q.x + q.width > p.x + Math.min(0, d * 90) - 24) && host.platforms.some((q) => !q.broken && Math.abs(q.y - r.floor) < 4 && p.x + d * 90 > q.x && p.x + d * 90 < q.x + q.width);
+    this.cool = TAP.cool;
+    host.toss?.(TAP.hopUp, free(away) ? away * TAP.hopBack : 0);
+    this.sparks.burst(p.x + (c.x - p.x) / 2, p.y - 10, 6, 130);
+    this.say('hot', () => sound.playPuzzle('land'));
+    this.log.push({ t: host.t, row: this.rows.indexOf(r), what: 'hot', loft: 0 });
+  }
+
+  /** put back: what he has tapped is his; the coal comes again */
+  respawn() { this.hit = null; this.runs.forEach((c, i) => { if (c.phase === 'lit') return; const n = newCoal(this.rows[i]); n.taps = Math.min(c.taps, this.rows[i].n - 1); this.runs[i] = n; }); }
+
+  draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
+    const v = host.view, w = v.w;
+    this.rows.forEach((r, i) => {
+      const c = this.runs[i];
+      if (r.x + 700 < v.x || r.x - 700 > v.x + w) return;
+      if (layer === 'world') {
+        if (r.lamp) this.lamp(ctx, r, c, host.t);
+        // (where it will come down: from the moment it sets off)
+        if (c.phase === 'come') drawEmberShadow(ctx, c.arc.x1, r.floor, TAP.r, Math.min(1, c.t / c.arc.T));
+        else if (c.phase === 'hops' || c.phase === 'spot') drawEmberShadow(ctx, c.x, r.floor, TAP.r, 1 - Math.min(1, coalUp(c, r.floor) / 160));
+        return;
+      }
+      // (the light in the dark, at the picture's edge, before it comes)
+      const soon = c.phase === 'away' ? 1 - ((c.sulks ? TAP.sulk : TAP.rest) - (c.t - c.arc.T)) / TELL : c.phase === 'come' ? 1 - c.t / 0.3 : 0;
+      if (soon > 0) drawGlow(ctx, Math.min(r.from.x, v.x + w - 26), r.floor - r.from.up, 84, soon);
+      if (c.phase === 'wait' || c.phase === 'lit' || (c.phase === 'away' && c.t >= c.arc.T)) { this.sparks.draw(ctx); return; }
+      drawEmber(ctx, c.x, c.y, TAP.r, this.was.vx, this.was.vy, host.t, Math.min(1, 0.45 + 0.12 * c.run + (c.phase === 'lamp' ? 0.4 : 0)), this.squash);
+      this.sparks.draw(ctx);
+      if (this.ring.t < 0.22) { const u = this.ring.t / 0.22; ctx.strokeStyle = EMBER.heart; ctx.lineWidth = 6 * (1 - u) + 1; ctx.beginPath(); ctx.arc(this.ring.x, this.ring.y, (this.ring.big ? 30 : 18) + 40 * u, 0, Math.PI * 2); ctx.stroke(); }
+    });
+  }
+  private lamp(ctx: CanvasRenderingContext2D, r: TapCoalRow, c: Coal, t: number) {
+    const L = r.lamp!, y = r.floor - L.up, on = c.phase === 'lit';
+    if (on) drawGlow(ctx, L.x, y, 170, 0.85 + 0.15 * Math.sin(t * 5));
+    ctx.fillStyle = '#4a4a52'; ctx.fillRect(L.x - 5, y + 14, 10, L.up - 14); ctx.fillRect(L.x - 20, r.floor - 8, 40, 8);
+    if (on) drawEmber(ctx, L.x, y, TAP.r, 0, 0, t, 1);
+    ctx.fillStyle = '#4a4a52'; ctx.beginPath(); ctx.moveTo(L.x - 30, y + 2); ctx.lineTo(L.x + 30, y + 2); ctx.lineTo(L.x + 16, y + 24); ctx.lineTo(L.x - 16, y + 24); ctx.closePath(); ctx.fill();
+  }
+}
+export const TAP_COAL_PIECE: PieceKind = { id: 'tapCoal', start: (stage) => (stage.tapCoals?.length ? new TapCoalPiece(stage.tapCoals) : null) };

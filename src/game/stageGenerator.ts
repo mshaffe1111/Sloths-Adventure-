@@ -322,6 +322,8 @@ export interface GeneratedStage {
   chairWalls?: import('./pieces/chairWallPiece.ts').ChairWallLaid[];
   /** the ceilings that stop his head (ceilingStone.ts; direct/lay.ts Beat.ceilings; pieces/ceilingPiece.ts) (ENG-W6LIGHTS) */
   ceilings?: import('./pieces/ceilingPiece.ts').CeilingLaid[];
+  /** [ENG-W9FIRE] the slow coals he taps back (tapCoal.ts; direct/lay.ts Beat.tapCoals; pieces/tapCoalPiece.ts) */
+  tapCoals?: import('./tapCoal.ts').TapCoalRow[];
   /** the plain beams that stop his head (beam.ts; direct/lay.ts Beat.beams; pieces/beamPiece.ts) (ENG-W6LIGHTS) */
   beams?: import('./pieces/beamPiece.ts').BeamLaid[];
   /** (ENG-W6MUD) oldHouse.ts */
