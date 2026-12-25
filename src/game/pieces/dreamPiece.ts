@@ -454,14 +454,14 @@ export class DreamPiece implements StagePiece {
   private inPaint(c: Ctx, host: PieceHost, w: 'awake' | 'dream') {
     const v = host.view, r = this.row, seen = (q: Bough) => q[0] < v.x + v.w + 80 && q[0] + q[2] > v.x - 80 && q[1] < v.y + v.h + 80 && q[1] + (q[3] ?? 90) > v.y - 60, O = w === 'awake' ? 'dream' : 'awake', all = [...r.both, ...r[w]];
     art.sky(c, v, host.t, w, r.mist);
-    for (const q of r.trunks ?? []) art.tree(c, v, q, w);
+    for (const q of r.trunks ?? []) art.tree(c, v, q, w, r.bare);
     if (w === 'dream') art.cloudBefore(c, v, host.t);
-    for (const q of all) if (q[3] !== undefined && seen(q)) art.thick(c, v, q, all, w);
+    for (const q of all) if (q[3] !== undefined && seen(q)) art.thick(c, v, q, all, w, r.bare);
     if (w === 'awake') for (const [x, y] of r.nooks ?? []) if (x > v.x - 120 && x < v.x + v.w + 120 && y > v.y - 150 && y < v.y + v.h + 90) art.nook(c, x, y, host.t);
     const br = 0.5 + 0.5 * Math.sin(host.t * 2.2);
     this.boughs(O).forEach((q, k) => { const a = this.lines.get(`${O}${k}`) ?? 0; if (a > 0.03 && seen(q)) art.faint(c, q, w, a * (0.5 + 0.22 * br)); });
-    this.row.blooms.forEach((q, i) => { if (q.x > v.x - 40 && q.x < v.x + v.w + 40 && q.y > v.y - 60 && q.y < v.y + v.h + 320) art.stem(c, q.x, q.y, q.x + (this.hangs?.i === i ? this.hangs.bend * 14 : 0), w); });
-    for (const q of all) if (q[3] === undefined && seen(q)) art.bough(c, q, r.trunks ?? [], w);
+    this.row.blooms.forEach((q, i) => { if (q.x > v.x - 40 && q.x < v.x + v.w + 40 && q.y > v.y - 60 && q.y < v.y + v.h + 320) art.stem(c, q.x, q.y, q.x + (this.hangs?.i === i ? this.hangs.bend * 14 : 0), w, r.bare ? v.y - 60 : undefined); });
+    for (const q of all) if (q[3] === undefined && seen(q)) art.bough(c, q, r.trunks ?? [], w, r.bare);
     if (r.dot && Math.abs(r.dot.x - host.player.x) < 900) art.bough(c, [r.dot.x - 40, r.dot.y - 2, 104], [], w);
     if (w === 'awake' && r.doze) art.who(c, r.doze.eyes[0], r.doze.y, this.room - TAPIR.looks, TAPIR.eyes);
     this.door(c, w); this.fruit(c, host, w); this.beast(c, host, w); this.lies(c, host, w);

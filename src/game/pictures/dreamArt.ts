@@ -80,7 +80,8 @@ export function sky(c: G, v: View, t: number, side: Side, ground: number) {
   if (y < v.y + v.h) for (let x = v.x - 40 - mod(v.x * 0.2, mw); x < v.x + v.w + 40; x += mw) c.drawImage(m, 0, 4, m.width, m.height - 4, x, y, mw + 1, mh);
 }
 /** the tree, behind; asleep it goes down into a cloud */
-export function tree(c: G, v: View, q: readonly [number, number, number, number], side: Side) {
+export function tree(c: G, v: View, q: readonly [number, number, number, number], side: Side, /** far behind, so that what he stands on stands out before it */ far = false) {
+  if (far && side === 'dream') { const was = c.globalAlpha; c.globalAlpha = was * 0.42; tree(c, v, q, side); c.globalAlpha = was; return; }
   if (q[0] < v.x + v.w + 40 && q[0] + q[2] > v.x - 40) run(c, side === 'dream' ? 'treeD' : 'treeA', v, q[0], q[2], q[1], q[1] + q[3]);
 }
 export const cloudBefore = (c: G, v: View, t: number) => bank(c, v, 'cloud2', v.x * 0.5 + 500 - t * 7, v.y + v.h * 0.79, '250, 236, 255');
@@ -131,9 +132,9 @@ function flank(c: G, n: 'left' | 'right', v: View, q: Bough, x: number, top: num
   c.drawImage(k, x, at, 158, h);
 }
 /** whatever is thick: a stump, a trunk, or an old giant, its moon side lit and the rest gone into the dark */
-export function thick(c: G, v: View, q: Bough, all: readonly Bough[], side: Side) {
+export function thick(c: G, v: View, q: Bough, all: readonly Bough[], side: Side, clear = false) {
   const [x, y, w] = q, h = q[3]!, low = y + h, D = side === 'dream';
-  if (h < 40) { slices(c, D ? 'boughD' : 'boughA', x, y, w); return; } // (a bough one cannot hop up through is a bough: 8-10's second round)
+  if (h < 40) { slices(c, D ? 'boughD' : 'boughA', x, y, w, D && clear); return; } // (a bough one cannot hop up through is a bough: 8-10's second round)
   if (w <= 330) run(c, D ? 'stumpD' : 'stumpA', v, x - 4, w + 8, y, low);
   else {
     const [l, r] = seenSides(q, all);
@@ -144,8 +145,17 @@ export function thick(c: G, v: View, q: Bough, all: readonly Bough[], side: Side
   strip(c, D ? 'mossD' : 'mossA', v, x - 4, w + 8, y);
   if (low < v.y + v.h + 40) { const n = D ? '60, 44, 120' : '4, 7, 22'; ramp(c, `rgba(${n}, 0)`, `rgba(${n}, ${D ? 0.5 : 0.75})`, x + 1, low - 130, w - 2, 130); strip(c, D ? 'mossD' : 'mossA', v, x - 4, w + 8, low - 12, true); }
 }
-function slices(c: G, n: Part, x: number, y: number, w: number) {
-  const p = S.part(n); if (!p) return;
+let clearBough: { of: HTMLCanvasElement; c: HTMLCanvasElement } | null = null;
+/** the dream's bough, its top as bright as snow in the moon and its foot in shade (made once): over a pale tree the edge he stands on is the first thing seen (the lead, 12-25) */
+function lit(p: { c: HTMLCanvasElement }): HTMLCanvasElement {
+  if (clearBough?.of === p.c) return clearBough.c;
+  const q = document.createElement('canvas'); q.width = p.c.width; q.height = p.c.height; const g = q.getContext('2d'); if (!g) return p.c;
+  g.drawImage(p.c, 0, 0); g.globalCompositeOperation = 'source-atop'; const f = g.createLinearGradient(0, 0, 0, q.height);
+  for (const [at, rgba] of [[0, 'rgba(255,250,255,0.35)'], [0.3, 'rgba(255,252,255,0.8)'], [0.41, 'rgba(255,250,255,0.55)'], [0.44, 'rgba(52,34,110,0.42)'], [0.72, 'rgba(44,26,98,0.7)'], [1, 'rgba(44,26,98,0.55)']] as const) f.addColorStop(at, rgba);
+  g.fillStyle = f; g.fillRect(0, 0, q.width, q.height); clearBough = { of: p.c, c: q }; return q;
+}
+function slices(c: G, n: Part, x: number, y: number, w: number, clear = false) {
+  const p0 = S.part(n); if (!p0) return; const p = clear ? { ...p0, c: lit(p0) } : p0;
   const E = 0.24, W = w + 18, X = x - 9, e = Math.min(p.w * E, W * 0.46), sw = p.c.width, sh = p.c.height;
   c.drawImage(p.c, 0, 0, sw * E, sh, X, y + p.y, e, p.h); 
   // (its middle as often as it takes: a long bough is a longer bough, and not one pulled long)
@@ -153,10 +163,10 @@ function slices(c: G, n: Part, x: number, y: number, w: number) {
   c.drawImage(p.c, sw * (1 - E), 0, sw * E, sh, X + W - e, y + p.y, e, p.h);
 }
 /** a bough, and its shade on the tree behind it */
-export function bough(c: G, q: Bough, trees: ReadonlyArray<readonly [number, number, number, number]>, side: Side) {
+export function bough(c: G, q: Bough, trees: ReadonlyArray<readonly [number, number, number, number]>, side: Side, clear = false) {
   const D = side === 'dream', s = S.part(D ? 'shadeD' : 'shadeA');
   if (s) for (const o of trees) { const a = Math.max(q[0] - 30, o[0]), b = Math.min(q[0] + q[2] + 30, o[0] + o[2]); if (b > a && q[1] > o[1] && q[1] < o[1] + o[3]) { const k = s.c.width / (q[2] + 60); c.drawImage(s.c, (a - q[0] + 30) * k, 0, (b - a) * k, s.c.height, a, q[1] + 10, b - a, 84); } }
-  slices(c, D ? 'boughD' : 'boughA', q[0], q[1], q[2]);
+  slices(c, D ? 'boughD' : 'boughA', q[0], q[1], q[2], D && clear);
 }
 /** NOT YET: the next one of the other side that he can reach, a breath of it, its own painted outline */
 export function faint(c: G, q: Bough, seenFrom: Side, a: number) { const was = c.globalAlpha; c.globalAlpha = was * a; slices(c, seenFrom === 'awake' ? 'faintA' : 'faintD', q[0], q[1], q[2]); c.globalAlpha = was; }
@@ -168,8 +178,14 @@ function stalk(edge: string, body: string): HTMLCanvasElement | null {
   return q;
 }
 /** its stem: dusky violet, or pale lilac: not green, or somebody climbs it */
-export function stem(c: G, x: number, y: number, bx: number, side: Side) {
-  const D = side === 'dream', q = stems[side] ?? (stems[side] = stalk(D ? '120, 100, 176' : '34, 26, 62', D ? '214, 200, 246' : '116, 92, 156')); if (!q) return;
+export function stem(c: G, x: number, y: number, bx: number, side: Side, /** it hangs from up there, out of the picture: the stem goes on to here */ top?: number) {
+  const D = side === 'dream';
+  if (top !== undefined) {
+    const a = Math.min(top, y - 120), h = y - a; c.lineCap = 'round';
+    for (const [w, rgb] of [[9, D ? '120, 100, 176' : '34, 26, 62'], [4.5, D ? '214, 200, 246' : '116, 92, 156']] as const) { c.strokeStyle = `rgb(${rgb})`; c.lineWidth = w; c.beginPath(); c.moveTo(x + 6, a); c.bezierCurveTo(x + 12, a + h * 0.35, x - 7, a + h * 0.75, bx, y - 16); c.stroke(); }
+    return;
+  }
+  const q = stems[side] ?? (stems[side] = stalk(D ? '120, 100, 176' : '34, 26, 62', D ? '214, 200, 246' : '116, 92, 156')); if (!q) return;
   // (bent by his thumb: it leans)
   c.save(); c.transform(1, 0, (bx - x) / 284, 1, x, y - 300); c.drawImage(q, -20, 0, 40, 290); c.restore();
 }
