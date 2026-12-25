@@ -25,6 +25,8 @@ const SUN_WASH = {
 } as const;
 /** the painting the night is (World 8's own night, its stars painted out: the one that comes is the first); it comes in so long (s), over before the star can be (SUN.end: he stands in the sun `stand`, and `star` after); it is fetched so many trees before the last */
 export const NIGHT = { set: 'w8first', over: 1.75, ahead: 3 } as const;
+/** the look back: so much of the way behind him and before him (px), and no shorter than this for one who runs on (s) */
+const BACK = { west: 520, east: 90, least: 1.5 } as const;
 /** the mist behind the road: from so far over it to so far under it (px) */
 const MIST = { of: '255, 206, 138', a: 0.42, over: 330, under: 200 } as const;
 export type SunWhat = 'petal' | 'tree' | 'leaps' | 'falls' | 'on' | 'up' | 'out' | 'star' | 'holds' | 'away';
@@ -40,6 +42,8 @@ export class SunPiece implements StagePiece {
   private stood = -1;
   /** he is at the last tree so long (s) */
   private up_ = 0;
+  /** he has looked back at the shadow; for so long now (s) */
+  private sawIt = false; private back_ = 0;
   /** the height he last stood at */
   private floor = 0;
   private readonly fresh: FreshThumb;
@@ -97,6 +101,8 @@ export class SunPiece implements StagePiece {
     if (p.grounded) this.floor = p.y;
     const tall = from.y - to.y > 500, mine = S.leaves.filter((l) => l.row.of === S.tree).map((l) => l.row.y), upright = host.view.h > host.view.w;
     const y0 = tall ? this.floor - 400 : Math.min(from.y, to.y, ...mine) - (S.tree === last ? 440 : 110), y1 = tall ? this.floor + 130 : Math.max(from.y, to.y, ...mine, from.ground ?? 0) + 80;
+    // (he looks back, once: the shadow lets go of the hill's foot and comes. He may run on; for a moment he sees it all the same)
+    if (from.wakes && !this.sawIt && S.stands < Infinity) { this.back_ += dt; if (!host.steer && p.grounded && this.back_ > 0.25) p.facing = -1; if (this.back_ > (host.steer ? BACK.least : SUN.wakes.stand + 0.3)) this.sawIt = true; else return host.frame({ x0: p.x - BACK.west, x1: p.x + BACK.east, y0: from.y - 330, y1: from.y + 130, foot: upright ? 0.72 : 0.95, still: 'both' }); }
     host.frame({ x0: p.x - (tall ? 330 : 110), x1: p.x + (tall ? 330 : 590), y0, y1, foot: upright ? 0.72 : 0.95, still: 'both' });
   }
   private back(): void { this.sun.again(); this.stood = -1; this.floors(); }

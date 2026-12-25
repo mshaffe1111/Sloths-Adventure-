@@ -2,7 +2,7 @@
 import './headlessDom.ts';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { FORKS, SUN_PAINT_TOY, SUN_TOY, sunPaintLayout, sunToyLayout } from './direct/sunHarness.ts';
+import { FORKS, sunLevel, WAY_IN_TREES, SUN_PAINT_TOY, SUN_TOY, sunPaintLayout, sunToyLayout } from './direct/sunHarness.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { CROWN, trunksOf } from './crownArt.ts';
 import { GREAT_LEAF, growLeaves, leafCell } from './greatLeafArt.ts';
@@ -143,6 +143,16 @@ test('the painted toy: every floor is a treetop of the piece, and none is gray g
   for (const f of l.beats[0].floors!) assert.ok(f.x1 - f.x0 + 2 * CROWN.over >= 2 * CROWN.end, 'its two ends never lie over each other');
 });
 test('no screen shows more than six petals, the widest view (1350 px, a phone held sideways) too', () => {
-  const r = sunPaintLayout('normal').beats[0].sun!, P = [...r.leaves.filter((l) => l.petal), ...(r.air ?? [])];
-  for (const p of P) assert.ok(P.filter((q) => q.x >= p.x && q.x <= p.x + 1350 && Math.abs(q.y - p.y) < 640).length <= 6, `at ${p.x}`);
+  for (const r of [sunPaintLayout('normal').beats[0].sun!, sunLevel().row]) { const P = [...r.leaves.filter((l) => l.petal), ...(r.air ?? [])];
+  for (const p of P) assert.ok(P.filter((q) => q.x >= p.x && q.x <= p.x + 1350 && Math.abs(q.y - p.y) < 640).length <= 6, `at ${p.x}`); }
+});
+test('the way in: no shadow till the long bough; there it wakes behind him, comes in while he looks, and is at the lesson in time; the forks after it are the toy\'s own', () => {
+  const row = sunLevel().row, k = WAY_IN_TREES; assert.deepEqual(sunFaults(row), []); assert.equal(row.trees.findIndex((t) => t.wakes), k); assert.equal(row.trees.length, k + 1 + FORKS.length + 1);
+  const S = new Sun(row); for (let i = 1; i < k; i++) { S.reach(i); for (let t = 0; t < 120; t++) S.step(1 / 30, true); assert.ok(S.edge(row.trees[i].y) < row.trees[i].x - 2000, `tree ${i}: none to be seen`); assert.ok(S.leaves.every((l) => l.row.kept || l.is === 'open')); }
+  S.reach(k); const T = row.trees[k], at = () => T.x - S.edge(T.y); assert.ok(at() > 700 && at() < 1400, `it wakes ${at()} px behind him`); let last = at(); for (let t = 0; t < SUN.wakes.stand * 30; t++) { S.step(1 / 30, false, -1, true); assert.ok(at() <= last + 0.01 && last - at() < 40, 'it comes, and never leaps'); last = at(); }
+  assert.ok(last > 150 && last < 400, `it stands ${last} px behind him`); const used = S.leaves.filter((l) => l.row.of! < k); assert.ok(used.some((l) => l.is !== 'open'), 'what he ran over folds behind him');
+  S.reach(k + 1); for (let t = 0; t < 30; t++) S.step(1 / 30, false, -1, true); assert.ok(Math.abs(S.edge(row.trees[k + 1].y) - row.trees[k + 1].edge) < 12, 'at the lesson it is at its place when he has looked');
+});
+test('the level in gray, way in and all: hands that look get home, and the way in takes a quick one about a quarter of a minute', () => {
+  for (const [style, seed] of [['read', 1], ['read', 2], ['up', 1]] as const) { const q = sunPlay('level', 9, style, seed); assert.ok(q.home && q.falls <= 2, `${style} ${seed}: ${q.falls} falls`); const t = q.P.log.find((e) => e.what === 'tree' && e.leaf === WAY_IN_TREES + 1)!.t; assert.ok(t > 13 && t < 20, `${t}`); }
 });

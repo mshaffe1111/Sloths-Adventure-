@@ -19,7 +19,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
     const m = await import('/tools/inspect/sunHand.ts'), e = window.__toy.engine(), i = e.input, P = e.pieces.find((q) => q.kind === 'sun'); e.isPaused = true;
     if (at >= 0) { const T = P.sun.row.trees[at]; e.player.x = T.x; e.player.y = T.y; e.player.vx = e.player.vy = 0; }
     const hand = new m.SunHand(P, react, style, 1, style === 'new', looks); let held = false;
-    window.__go = (k) => { for (let f = 0; f < k; f++) { const q = style === 'none' ? {} : hand.pad(e.player); i.triggerTouchMove(q.left ? 'left' : q.right ? 'right' : 'none'); if (q.press) { if (held) i.releaseTouchUp?.(); i.triggerTouchUp(0); held = true; } else if (held && !q.jump) { i.releaseTouchUp(); held = false; } e.update(1 / 30); } e.render(); return P.log.length; };
+    window.__go = (k) => { for (let f = 0; f < k; f++) { const q = style === 'none' ? {} : hand.pad(e.player); i.triggerTouchMove(q.left ? 'left' : q.right ? 'right' : 'none'); i.triggerTouchClimb(q.up ? -1 : 0); if (q.press) { if (held) i.releaseTouchUp?.(); i.triggerTouchUp(0); held = true; } else if (held && !q.jump) { i.releaseTouchUp(); held = false; } e.update(1 / 30); } e.render(); return P.log.length; };
     window.__log = () => P.log.map((q) => `${q.t.toFixed(1)} ${q.what}`).join(', ');
   }, [style, Number(react), Number(process.env.AT ?? -1), Number(process.env.LOOKS ?? 0)]);
   for (let n = 0; n * Number(every) < Number(secs) * 30; n++) { await page.screenshot({ path: path.join(out, `${name}-${String(n).padStart(3, '0')}.png`) }); await page.evaluate((k) => window.__go(k), Number(every)); }
