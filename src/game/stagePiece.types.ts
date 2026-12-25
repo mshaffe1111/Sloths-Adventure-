@@ -340,6 +340,8 @@ export interface StagePiece {
   skip?(): void;
   /** its exit moment is still playing: the clear card waits for it (each piece bounds its own; a tap ends it, `skip`) */
   exitHolds?(): boolean;
+  /** the open door does not call him yet ("Touch the door!"): somebody he brings is still on the way */
+  exitWaits?(): boolean;
   /**
    * its exit moment PLACES him this step (a played ending: 4-7's last lip, pieces/edgeExitPiece.ts), after the engine's own step: true while
    * it does. While any piece carries him no life is lost and no fall sets him back (the engine, carryPieces)
@@ -348,7 +350,7 @@ export interface StagePiece {
   /** (DIRECT-59) it PLACES him this step, in play, after the engine's own step (7-9's halls keep him on the piece that rides): true while he is wholly its own, and no life is lost */
   places?(host: PieceHost): boolean;
   /** it wants his flicks as the fingers make them (PieceHost.flick), whichever thumb it is */
-  readonly flicks?: boolean;
+  readonly wantsFlicks?: boolean;
   /** [ENG-W6LIGHTS] it is ROCK to him from below and from the side: asked each step once he has moved and before the floors are read (where a run's rock holds him too, mossBody.ts), it puts him
    *  out of itself: his x, y, vx, vy (pieces/ceilingPiece.ts) */
   rock?(host: PieceHost): void;

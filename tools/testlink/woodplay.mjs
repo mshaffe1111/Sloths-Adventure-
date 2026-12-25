@@ -6,7 +6,7 @@
  *    PORT=5250 node tools/testlink/woodplay.mjs <8-97|8-96|8-95|8-94> <up|side> <slow> [normal|easy] [stills folder]      a vite dev server on PORT */
 import { createRequire } from 'node:module'; import fs from 'node:fs'; const { chromium } = createRequire(import.meta.url)('playwright');
 const [id = '8-97', way = 'up', slow0 = '0.3', setting = 'normal', out] = process.argv.slice(2), slow = Number(slow0) * 1000, seed0 = Number(process.env.JITTER || 0), W = way === 'up' ? 390 : 844, H = way === 'up' ? 844 : 390; if (out) fs.mkdirSync(out, { recursive: true });
-const b = await chromium.launch(), ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, isMobile: true, hasTouch: true }); await ctx.route(/script\.google\.com/, (r) => r.abort()); await ctx.addInitScript((d) => { try { localStorage.setItem('sloth_difficulty', d); } catch { /* none */ } }, setting);
+const b = await chromium.launch(), ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: Number(process.env.DPR || 1), isMobile: true, hasTouch: true }); await ctx.route(/script\.google\.com/, (r) => r.abort()); await ctx.addInitScript((d) => { try { localStorage.setItem('sloth_difficulty', d); } catch { /* none */ } }, setting);
 const p = await ctx.newPage(); p.on('pageerror', (e) => console.log('ERR', e.message.slice(0, 200))); 
 /* PAGE=<the built folder>: the page itself, as it goes to a phone, not the dev server (12-25: the page swapped the little ones' picture for a clear pixel, and every play had been on the dev server) */
 const PAGE = process.env.PAGE, built = PAGE ? await (await import('./toyblank.mjs')).serve(PAGE) : null;

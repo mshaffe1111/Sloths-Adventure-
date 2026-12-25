@@ -481,6 +481,12 @@
     "w7/temple-run.webp",
     "w7/vine-anchors.webp"
    ]
+  },
+  "w89p": {
+   "asked for with every stage; nothing grows or blooms in the gray hour, so nothing of it is drawn": [
+    "flora/flowers-atlas.webp",
+    "flora/plants-atlas.webp"
+   ]
   }
  }
 }

@@ -7,17 +7,18 @@
 import { releaseSheets } from './atlasLoader.ts';
 import { stageBackdropStem } from './stageBackdrops.ts';
 
-export type SkinSheet = 'ground' | 'kit';
-interface Skin { world: number; ground: string; kit: string }
+interface Skin { world: number; ground: string; kit: string; gate: string }
 const SKINS: Record<string, Skin> = {
-  w8gray: { world: 8, ground: new URL('../assets/w8/ground-slate.webp', import.meta.url).href, kit: new URL('../assets/w8/kit-slate.webp', import.meta.url).href },
+  w8gray: { world: 8, ground: new URL('../assets/w8/ground-slate.webp', import.meta.url).href, kit: new URL('../assets/w8/kit-slate.webp', import.meta.url).href, gate: new URL('../assets/w8/gate-slate.webp', import.meta.url).href },
 };
 let worn: Skin | null = null;
 
-const own = (w: number, sheet: SkinSheet): string =>
+const own = (w: number, sheet: 'ground' | 'kit'): string =>
   sheet === 'ground' ? new URL(`../assets/ground/w${w}.webp`, import.meta.url).href : w === 1 ? new URL('../assets/proto/props-atlas.webp', import.meta.url).href : new URL(`../assets/kits/w${w}.webp`, import.meta.url).href;
+/** the big door in the level's own colours, or null: the world's (stageArt.ts keeps each by its address: nothing to let go) */
+export const skinGate = (w: number): string | null => (worn?.world === w ? worn.gate : null);
 /** the address of a world's ground sheet or kit, as the level on now wears it */
-export const sheetAddress = (w: number, sheet: SkinSheet): string => (worn?.world === w ? worn[sheet] : own(w, sheet));
+export const sheetAddress = (w: number, sheet: 'ground' | 'kit'): string => (worn?.world === w ? worn[sheet] : own(w, sheet));
 
 /** the level on wears its own colours: then none of the world's own lights stand in it either (what glows in the ground, what hangs and floats in the air) */
 export const skinOn = (): boolean => worn !== null;
