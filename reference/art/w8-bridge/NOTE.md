@@ -14,4 +14,5 @@ In the game: `src/assets/w8/slate-bridge.webp` (one sheet, 3 dots a px) and `src
 - The legs are 95 to 165 px long out of one picture of 132: thigh, knee and foot. The foot never stretches. They sag by a fourteenth of the hole.
 - Three faces: awake, half shut (nod over 0.15), shut (over 0.6).
 - The flower goes down with him as he sinks, so his paws stay on the petals.
+- (The lead, 12-25, 3:43 PM: the splits yes; a fur edge under his legs and thicker knees. Done: `legs-with-fur.webp`.)
 - Lines across the knee and dashes of fur made the legs read as a log. There are none now, and the leg has the brown of his body.
