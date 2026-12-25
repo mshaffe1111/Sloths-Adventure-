@@ -12,7 +12,7 @@ import { drawMoth, drawPetal, sayWords } from './mothPiece.ts';
 
 /** she hovers so high over a floor (px); his hands reach her from so near across (px); she sulks where she sat so long (s); she heaves him up a step this high at most (px), so fast (s); a fall is over so far
  *  under the bank he left (px), and he is back so far from its edge (px); without her at a gap that needs her, she comes by herself after so many falls */
-export const ALONG = { hover: 128, near: 46, sulks: 1.1, step: 92, heave: 0.3, deep: 330, back: 90, alone: 2, /** off an edge she carries him on nearly level so long (s), so fast (px/s), sinking so slowly (px/s); then she can no more (px/s): she has to be worth the two hops he gives up for her */ holds: 1.7, on: 215, sink: 12, tired: 210, /** pushed off she throws him so high: clearly higher than his own two hops (px/s) */ up: 960, /** a petal is his from this near his body or his paws (px) */ petal: 44, /** the picture comes close to him from so far before an edge he walks to with her (px) till so long after (s) */ close: { from: 150, s: 0.55 } } as const;
+export const ALONG = { hover: 128, near: 46, sulks: 1.1, step: 92, heave: 0.3, deep: 330, back: 90, alone: 1, /** off an edge she carries him on nearly level so long (s), so fast (px/s), sinking so slowly (px/s); then she can no more (px/s): she has to be worth the two hops he gives up for her */ holds: 1.7, on: 215, sink: 12, tired: 210, /** pushed off she throws him so high: clearly higher than his own two hops (px/s) */ up: 960, /** a petal is his from this near his body or his paws (px) */ petal: 44, /** the picture comes close to him from so far before an edge he walks to with her (px) till so long after (s) */ close: { from: 150, s: 0.55 } } as const;
 const SAYS = ['Sorry!', '...Sorry!', 'SORRY!', 'So sorry!'] as const;
 const BOX = { x0: 0, y0: 0, x1: 0, y1: 0 };
 
@@ -56,10 +56,10 @@ export class AlongPiece implements StagePiece {
       if (q) { this.stood.x = p.x; this.stood.y = p.y; if (q.height > 120) { this.stood.x0 = q.x; this.stood.x1 = q.x + q.width; } }
     } else if (p.y > this.stood.y + ALONG.deep) {
       // (nothing lost: back on the bank he left. With her, she comes too; without her she stays where she sits, twice; then she comes, and minds)
-      const had = this.has !== 'no', x = Math.max(this.stood.x0 + 40, Math.min(this.stood.x1 - ALONG.back, this.stood.x));
+      const had = this.has !== 'no', x = Math.max(this.stood.x0 + 110, Math.min(this.stood.x1 - ALONG.back, this.stood.x));
       this.has = 'no'; this.note(host, 'fell');
       host.setBack(x, this.stood.y); this.fresh.setBack();
-      if (had || m.mode === 'drop' || ++this.alone >= ALONG.alone) { if (!had) this.note(host, 'comes'); this.alone = 0; m.x = x - 120; m.y = this.stood.y - 420; this.goes(x + 24, this.stood.y - ALONG.hover); }
+      if (had || m.mode === 'drop' || ++this.alone >= ALONG.alone) { if (!had) this.note(host, 'comes'); this.alone = 0; /* (down from above, on to his own ground: never from over the gap, or he hops to her and falls again) */ m.x = x + 40; m.y = this.stood.y - 380; this.goes(x + 40, this.stood.y - ALONG.hover); }
       return;
     }
     if (this.has === 'hangs') {
@@ -84,7 +84,12 @@ export class AlongPiece implements StagePiece {
     // (him, her, and the edge he comes to)
     const next = this.stood.x1;
     // (he walks out over the edge and has not noticed: the picture comes close for it)
-    if ((this.has === 'walks' && p.vx > 60 && next - p.x < ALONG.close.from) || (this.has === 'hangs' && m.t < ALONG.close.s)) { BOX.x0 = p.x - 40; BOX.x1 = p.x + 120; BOX.y0 = m.y - 50; BOX.y1 = p.y + 40; host.frame({ ...BOX, wide: 1.02, rate: 7 }); return; }
+    if ((this.has === 'walks' && p.vx > 60 && next - p.x < ALONG.close.from) || (this.has === 'hangs' && m.t < ALONG.close.s)) { BOX.x0 = p.x - 40; BOX.x1 = p.x + 120; BOX.y0 = m.y - 50; BOX.y1 = p.y + 40;
+      // (unless petals hang over this gap: then he has to choose just now, and they and the far edge stay in the picture, both ways up)
+      const over = (m.row.petals ?? []).filter((q, k) => !this.got[k] && q.x > p.x - 60 && q.x < p.x + 420), far = host.platforms.find((q) => !q.broken && q.height > 120 && q.x > next - 4 && q.x < next + 700);
+      if (over.length) { for (const q of over) { BOX.y0 = Math.min(BOX.y0, q.y - 40); BOX.x1 = Math.max(BOX.x1, q.x + 40); } if (far) { BOX.x1 = Math.max(BOX.x1, far.x + 60); BOX.y1 = Math.max(BOX.y1, far.y + 30); } }
+      host.frame({ ...BOX, wide: over.length ? 2.05 : 1.02, rate: over.length ? 5 : 7 }); return;
+    }
     BOX.x0 = p.x - 60; BOX.x1 = p.x + 300; BOX.y0 = Math.min(p.y - 190, this.has === 'no' ? p.y - 190 : m.y - 50); BOX.y1 = p.y + 60;
     if (next - p.x < 420 && next > p.x - 500) BOX.x1 = Math.max(BOX.x1, Math.min(p.x + 640, next + 420));
     if (this.has === 'no' && Math.abs(m.x - p.x) < 560) { BOX.x0 = Math.min(BOX.x0, m.x - 80); BOX.x1 = Math.max(BOX.x1, m.x + 80); }

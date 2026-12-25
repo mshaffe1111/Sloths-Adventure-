@@ -79,7 +79,7 @@ test('the petals hang higher than his own two hops, and she throws him to them',
   }
 });
 
-test('never a dead end: without her he falls at the last gap twice, loses nothing, and then she comes by herself', () => {
+test('never a dead end: without her he falls at the last gap once, loses nothing, and she comes by herself', () => {
   const { sim, p, big, piece } = toy(), edge = big[1].x + big[1].width, hp = p.hp;
   piece.m.x = 300; piece.m.y = big[0].y - 128;
   sim.stand(edge - 150, big[1].y);
