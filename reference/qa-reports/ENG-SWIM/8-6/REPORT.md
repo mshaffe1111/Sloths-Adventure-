@@ -32,7 +32,8 @@ Never more than 5 lost in one valley, on either setting.
 3. Frame time on the built page beside 4-3, with nothing else running.
 4. ART-W6's travelling wood `c52b1a4c6`, when they say flown whole.
 5. The peek: the third pose is asked of ART-W6, no answer yet.
-6. W8-PITCH-2's word on tonight's hash: is it too long, do the late dives feel fair, is Easy easy enough.
+6. W8-PITCH-2 plays ec1363dd8, or the merge that follows it. Of 44a371fdd they say YES for the phone (11:12 PM, REPORTED): a held thumb gets past her nowhere, the late dives are fair, the small ones' free place is seen in good time. Whole flights, one play each: a hand 100 to 260 ms late 167 s and 6 lost upright, 146 s and 4 sideways; 220 to 380 ms late 284 s and 37 lost, 316 s and 42, "too long". That was before tonight's earlier help. Their wish: in the second half the help after one or two losses. The lead decides, after that hand has flown the new hash.
+7. Her smile: W8-PITCH-2 saw it for sure on the fifth throw, not yet clearly on the third. Look at the third one on the built page, both ways up.
 
 ## She is in the whole flight, and carries nobody for nothing (10:52 PM)
 W8-PITCH-2 on 9a673fdd9: the best joke in 8-6, but she plays the level for me: a thumb held down from the first valley on came over both her crowns for nothing, and who dived late after her throw fell. Turned round, then joined. Pictures: `she-turns-over-joined.webp`.
