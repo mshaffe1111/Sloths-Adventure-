@@ -150,3 +150,20 @@
 - **The end:** it wakes once more, climbs after him, he looks, it settles beside him and falls asleep. Then the picture opens on the whole tower. Nothing to add. (`95-2-asleep-beside-him.jpg`)
 
 **What this can't tell you:** clock stopped between moves, no sound. I have known both levels since this afternoon, so "at once" is worth less. For walls 3 and 4 a small helper thought ahead for me; in wall 5 I used the tool's way. Not played: the other floors and walls, sideways, Easy. No page errors.
+
+### 9-5 at 6d8215301 (5:28 to 5:32 PM, upright, Normal): wall 5 with five misses on purpose, the end; of wall 3 only the beginning. **May Matt have it: YES, without the worry now.**
+- **Did I see what changes?** Yes, after the third miss, at the first glance: two steps grow a thick lump of rock underneath and are black for good; after the fifth, two more. (`95-3-rock-grows-under.jpg`) I took it to mean "these hold now", and they do. That is exactly the help that was missing: a place where I can wait for it.
+- **Did I do it, or did it happen to me?** I did it. Left onto the rock, waited till it came, jumped on its back, up right and on to the far edge, stood still. It woke, wanted to come to me, and took the low step. This time without the tool. (I had seen the tool's way an hour before, and the end of it is the same.)
+- **The outer right step has no rock.** The first time after the five misses I ran there, because that's where I wanted to lure it, and sank with it once more. If one more step is to hold, then that one.
+- **It costs:** after five misses it said "2 lives left". Two of the helps come only then. I'd bring the first two after the second miss.
+- **Wall 3, what did I learn, and when?** Before my first hop: you can jump on it, and then it sleeps. From the lizard.
+- **The end, what do I feel about the boulder?** That it was never angry. It looks at him, he looks at it, it falls asleep. I wouldn't change anything.
+
+## LEFT FOR TOMORROW (noted 5:33 PM)
+1. **8-3**, the cure for the wide throws: thumb held to the side at every wide gap, flick when it feels right, not when hands go up. Not begun, no hash yet.
+2. **9-2**, cold, not begun, no hash yet.
+3. **9-6** again, when the giving is in (does the tired little one take the coat; does the coat change hands on Easy when you just run).
+4. **9-4** again, when the little coal comes along to the doormat (and: does a good hit go in on the first tap; do I notice that the coals copy me).
+5. **9-1** again, when shade and pool are in (does the jaguar come under the tree; thumb put down while he fans himself). Sideways, too: the newer version I have only seen upright.
+6. **9-8 and 9-5** sideways and on Easy: the second versions I've played upright on Normal only, and only the places named.
+7. **9-7** again, if something has changed there: leaves that catch him, a second idea after tree 4.
