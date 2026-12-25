@@ -34,7 +34,8 @@ sys.exit(build.main(['build.py'] + json.loads(${JSON.stringify(JSON.stringify(ar
   const r = spawnSync('python3', ['-c', src], { encoding: 'utf8' });
   return { code: r.status ?? -1, out: `${r.stdout}${r.stderr}` };
 }
-const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'testlink-'));
+const made: string[] = [], tmp = () => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'testlink-')); made.push(d); return d; };
+process.on('exit', () => made.forEach((d) => fs.rmSync(d, { recursive: true, force: true }))); // (they stayed, 200 MB each: 143 of them filled a disk, 12-25)
 const map = (dir: string) => JSON.parse(fs.readFileSync(path.join(dir, 'filesmap.json'), 'utf8')) as Record<string, string | null>;
 /** a build of n files: the page and n-1 assets */
 const many = (n: number, tag = 'a'): Build => Object.fromEntries([['index.html', '<html><head></head></html>'], ...Array.from({ length: n - 1 }, (_, i) => [`assets/f${i}-${tag}.js`, `${tag}${i}`])]);
