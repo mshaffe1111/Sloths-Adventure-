@@ -12,6 +12,7 @@
  * It only goes down: each hall's floor is where the last one's way out comes through. All px; heights are the engine's (down is more).
  */
 import type { Beat, DirectLayout, Floor, Setting } from './lay.ts';
+import { LIT } from '../litWord.ts';
 import { digHallLayout } from './digHarness.ts';
 import { PALM, PALM_ROW, palmRoom, palmSoon } from './palmHarness.ts';
 import { faceTop, OPEN_HAND } from '../faceStone.ts';
@@ -138,12 +139,12 @@ export function level76Layout(s: Setting): DirectLayout {
     floors: [rock(x, a, y), { ...rock(b - P.wall, b, up - 260, P.up + 260 - P.head), stone: 'court', roof: true /* (from the finger he jumped up into its foot) */ }, rock(end, end + P.out + P.beyond, up), rock(a, end, base, 100)],
     flags: [{ x: a - 200, floor: y }], whole: palmRoom(a, end, F),
     // (the hanging wall's own column, behind the finger, down into the pit)
-    houses: [{ x0: b - 11, x1: b - 11, y0: F - P.head, y1: F - P.head, legs: [b - 11], foot: F + 1100, deep: true }, /* (and the word's slab stands on two) */ { x0: end + P.out / 2 - 34, x1: end + P.out / 2 + 34, y0: up - 124, y1: up - 124, legs: [end + P.out / 2 - 34, end + P.out / 2 + 34], foot: up }],
+    houses: [{ x0: b - 11, x1: b - 11, y0: F - P.head, y1: F - P.head, legs: [b - 11], foot: F + 1100, deep: true }],
     petals: [1, 2, 3].map((k) => ({ x: (b + end) / 2, floor: F - 130 - 130 * k, n: 1 })),
     faces: [{ x: a + d.finger / 2, floor: F, w: d.finger, bends: d.bends, hand: true, rise: base - F + P.up, speed: d.speed, ...palmSoon(s), shines: { from: height, to: F, out: height + 120 }, answer: { x: b + w / 2, floor: base, w: w - 4 }, groove: [{ x: a + d.finger / 2, y: F + 20 }, { x: a + d.finger / 2, y: base }] }],
     cracks: Array.from({ length: d.tiles }, (_, k) => ({ x0: b + k * d.tile + 1, x1: b + (k + 1) * d.tile - 1, y: F, lands: base })),
-    // (the great voice's word for this level: it lights as the palm has him up in the light; ENG-W6HERD's, litWord.ts. So low, or the bar at the top lies over it, sideways)
-    words: [{ word: 'IS', x: end + P.out / 2, y: up - 150, on: faceTop(1) }],
+    // (the great voice's word for this level: it lights as the palm has him up in the light; ENG-W6HERD's, litWord.ts. On the door's lintel, as in every level here)
+    words: [{ word: 'IS', x: end + P.out, y: up - LIT.lintel, on: faceTop(1) }],
   });
   for (const [x0, x1] of drops) {
     const q = beats.find((e) => x0 >= e.x0 && x1 <= e.x1)!;
