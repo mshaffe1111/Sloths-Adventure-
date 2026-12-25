@@ -91,18 +91,23 @@ def crowned(seed=11):
     al = np.array(o)[..., 3]; bare = [x for x in range(W) if al0[CUT + 3, x] > 200 and al[CUT - 6, x] < 235]
     n = 0
     while bare and n < 90: stamp(bare[0] + 40, CUT - 40, 'round' if n % 2 else 'long', .4, r.random() < .5); n += 1; al = np.array(o)[..., 3]; bare = [x for x in range(W) if al0[CUT + 3, x] > 200 and al[CUT - 6, x] < 235]
+    # (nor any sky through a clump's soft underside: behind the clumps, down to the old line, the crown's own dark)
+    a = np.array(o); solid = a[..., 3] > 200; top = np.where(solid.any(axis=0), solid.argmax(axis=0), H); top = np.max([np.roll(top, d) for d in range(-22, 23, 2)], axis=0); yy = np.arange(H)[:, None]; row = np.array(im.filter(ImageFilter.GaussianBlur(14)))[CUT + 40, :, :3]
+    back = np.zeros((H, W, 4), 'uint8'); back[..., :3] = row[None, :, :]; back[..., 3] = 255 * ((yy > top + 6) & (yy < CUT + 6) & (al0[CUT + 3] > 200)[None, :]); o = Image.alpha_composite(Image.fromarray(back).filter(ImageFilter.GaussianBlur(1.5)), o)
     print('crowns', js, 'patched', n, 'bare columns left', len(bare)); return o
 
 def rows(h, ys, cs): t = np.arange(h); return np.stack([np.interp(t, [y * H for y in ys], [c[i] for c in cs]) for i in range(3)], 1)
-SKY = ([-.36, .1, .337, .495, .595, .653, .96], [(66, 78, 110), (86, 100, 133), (130, 143, 166), (190, 196, 196), (232, 231, 216), (226, 224, 212), (140, 146, 164)])
+# (the light stands where the trunks' gaps are seen over the ground of the level, sideways: rows .5 to .67 of the far strip)
+SKY = ([-.36, .08, .30, .46, .56, .67, .96], [(66, 78, 110), (86, 100, 133), (130, 143, 166), (196, 201, 198), (244, 240, 212), (240, 235, 208), (140, 146, 164)])
 MIST = np.array((200, 204, 210), float)
 def far(wood, W=3200):
     grain = np.random.default_rng(1).uniform(-.8, .8, (H, W, 1)); c = to(np.repeat(rows(H, *SKY)[:, None, :], W, axis=1) + grain).convert('RGBA')
-    for n, lo, hi, foot, shift, turn in [(3, (158, 168, 186), (186, 193, 205), .737, 300, False), (2, (118, 127, 152), (160, 168, 184), .79, 1190, True)]:
+    # (one row of them only: a second, nearer one stood in all the gaps and shut the light out)
+    for n, lo, hi, foot, shift, turn in [(3, (150, 160, 180), (184, 191, 203), .725, 300, True)]:
         w = W // n; h = round(H * w / wood.width); s = wood.resize((w, h), Image.LANCZOS); s = tint(ImageOps.mirror(s) if turn else s, lo, hi, .97); y = int(H * foot - h * .97); t = Image.new('RGBA', c.size)
         for i in range(-1, n + 1): t.paste(s, (i * w + shift % w, y))
         a = np.array(t); under = a[y + h - 5, :, :3].mean(axis=0); a[y + h - 4:, :, :3] = under; a[y + h - 4:, :, 3] = 255; c = Image.alpha_composite(c, Image.fromarray(a))
-        yy = np.arange(H)[:, None] / H; f = np.zeros((H, W, 4)); f[..., :3] = MIST; f[..., 3] = 150 * np.clip(1 - np.abs(yy - foot + .02) / .11, 0, 1) ** 1.3; c = Image.alpha_composite(c, to(f))
+        yy = np.arange(H)[:, None] / H; f = np.zeros((H, W, 4)); f[..., :3] = MIST; f[..., 3] = 150 * np.clip(1 - np.abs(yy - foot - .01) / .08, 0, 1) ** 1.3; c = Image.alpha_composite(c, to(f))
     return c.convert('RGB')
 def sky(W=3200, h=513):
     ys, cs = SKY; g = rows(h, [(y * H + h - .05 * H) / H for y in ys], cs); a = np.zeros((h, W, 4)); a[..., :3] = g[:, None, :] + np.random.default_rng(2).uniform(-.8, .8, (h, W, 1)); a[..., 3] = 255 * np.clip((h - 1 - np.arange(h)) / (.05 * H), 0, 1)[:, None]; return to(a)
