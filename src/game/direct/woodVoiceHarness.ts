@@ -43,7 +43,7 @@ const rowOf = (W: Rest, more: Pick<WoodRow, 'pillows'> & { asleep?: true; hollow
 const whole = (s: Setting, W: Rest, woodVoice: WoodRow, floors: Floor[] = [], flags: number[] = []): DirectLayout => {
   const [a, b] = W.pair;
   return {
-    width: W.width, height: 1500, spawn: at(WOOD_ONE.spawn), exit: at(W.exit), gray: true, dotAway: true,
+    width: W.width, height: 1500, spawn: at(WOOD_ONE.spawn), exit: at(W.exit), gray: true, dotAway: true, grows: [],
     beats: [{
       name: 'whoever speaks', x0: 0, x1: W.width, woodVoice, flags: [950, 1886, ...flags, ...W.flags].map(at),
       floors: [{ x0: 0, x1: WOOD_ONE.edge, y: F - 420, style }, { x0: 0, x1: W.hole[0], y: F, style }, { x0: W.hole[1], x1: W.width, y: F, style }, { x0: W.hole[0], x1: W.hole[1], y: W.pit, style }, thin(W.hole[0], W.hole[0] + 60, -85), thin(W.hole[1] - 60, W.hole[1], -85), ...first(s), ...floors, thin(a + PLACE.before - 142, a + PLACE.before + 42, STEP), roof(a), thin(a + PLACE.half, b - PLACE.half, UP), roof(b), ...beyond(b)],
