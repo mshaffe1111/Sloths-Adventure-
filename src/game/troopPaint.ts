@@ -78,7 +78,7 @@ export function paintMonkey(ctx: G, m: Pt, o: MonkeyLook & Grip): void {
   // (in her own px, her feet at 0, 0: where down is, and how far her weight pulls her out of the straight line)
   const gx = -s, gy = c, give = Math.min(1, Math.abs(s) * 1.1), sag = { x: gx * 9 * give, y: gy * 3 * give }, late = Math.max(-7, Math.min(7, -q.va * 1.5));
   // (what is too far for her arms she does not reach by rubber arms: her feet let go, and she lets herself down by her tail)
-  const to = o.hold ?? handsOf(o), low = o.bare ? 0 : Math.max(0, Math.min(66, (((to[0].y + to[1].y) / 2 - 158) * 0.75))), aside = low ? (low / 66) * Math.max(-26, Math.min(26, ((to[0].x + to[1].x) / 2) * 0.35)) : 0;
+  const to = o.hold ?? handsOf(o), low = o.bare ? 0 : Math.max(0, Math.min(118, (((to[0].y + to[1].y) / 2 - 158) * 0.85))), aside = low ? Math.min(1, low / 66) * Math.max(-26, Math.min(26, ((to[0].x + to[1].x) / 2) * 0.35)) : 0;
   const hip = { x: sag.x * 0.45 + aside * 0.6, y: 20 + low + sag.y * 0.3 }, chest = { x: sag.x + late * 0.5 + aside, y: 62 + low + sag.y * 0.6 }, face = { x: sag.x * 1.1 + late + aside * 1.15, y: 83 + low + sag.y + (o.has ? 1.5 : 0) + Math.sin(o.t * 1.7 + o.i * 2) * 0.7 };
   // her tail, from the hip, after her
   const d = o.i % 2 ? 1 : -1, ta = q.tail - a + 0.16 * d + 0.1 * Math.sin(o.t * 1.4 + o.i), tx = Math.sin(ta), ty = Math.cos(ta), t0 = { x: hip.x + d * 12, y: hip.y + 6 }, curl = d * (26 + 9 * Math.sin(o.t * 0.9 + o.i * 2.1)) - q.tail * 14;
