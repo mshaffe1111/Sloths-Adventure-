@@ -88,3 +88,23 @@ test('drawn lean the dark scene is smaller only while it rushes at him: whole at
   assert.equal(was, 1, 'whole again before he is out');
   assert.equal(rushSize(p, { z: 5, outT: -1 }, false), 1, 'and another slide begins whole');
 });
+
+test('all that the flume draws from is made under the title card, not in his first second on the floor (ENG-LIGHT, 12-24: eight frames of 65 to 180 ms); a picture that comes later is made then', async () => {
+  const { RealPlay } = await import('./realPlay.ts');
+  type Run = { warmed: number; overlay: (...a: unknown[]) => void };
+  const r = new RealPlay('7-4', 1), e = r.e as unknown as { slideRun: Run; settlePieces(): void };
+  assert.equal(e.slideRun.warmed, 0);
+  // (as stageReady.ts does it, after the last picture is in)
+  for (let i = 0; i < 60 && e.slideRun.warmed < 8; i++) { e.settlePieces(); await new Promise((ok) => setTimeout(ok, 1)); }
+  assert.equal(e.slideRun.warmed, 8, 'all eight points of it');
+  // (and nothing of it is left for play)
+  let made = 0;
+  const doc = document as unknown as { createElement: () => unknown }, was = doc.createElement;
+  doc.createElement = () => { made++; return was(); };
+  try { for (let i = 0; i < 40; i++) e.slideRun.overlay(page().ctx, 1, 844, 390, (x: number, y: number) => [x, y], [100, 100]); } finally { doc.createElement = was; }
+  assert.deepEqual([e.slideRun.warmed, made], [8, 0]);
+  // (a picture not in as the card opens: play makes the rest, one every fourth frame, as ever)
+  e.slideRun.warmed = 6;
+  for (let i = 0; i < 8; i++) e.slideRun.overlay(page().ctx, 1, 844, 390, (x: number, y: number) => [x, y], [100, 100]);
+  assert.equal(e.slideRun.warmed, 8);
+});
