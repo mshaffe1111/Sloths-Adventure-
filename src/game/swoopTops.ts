@@ -106,3 +106,7 @@ export function layRim(g: CanvasRenderingContext2D, x0: number, x1: number, y: (
   const n = Math.max(3, Math.round((x1 - x0) / 26));
   for (let i = 0; i <= n; i++) { const x = x0 + ((x1 - x0) * i) / n, kind = SMALL[(i * 5) % 7 < 4 ? 0 : 1], [, , w, h] = box(kind), k = 0.27 + 0.07 * ((i * 0.618) % 1); g.drawImage(cut(kind, 0.1), x - (w / HI / 2) * k, y(x) - 6 + 5 * ((i * 0.37) % 1), (w / HI) * k, (h / HI) * k); }
 }
+/** one crown by itself, the middle of its top at (x, y) */
+export function layCrown(g: CanvasRenderingContext2D, kind: string, x: number, y: number, k: number, night: number, flip = false): void {
+  const [, , w, h] = box(kind), W = (w / HI) * k; g.save(); g.translate(x, y); if (flip) g.scale(-1, 1); g.drawImage(cut(kind, night), -W / 2, 0, W, (h / HI) * k); g.restore();
+}
