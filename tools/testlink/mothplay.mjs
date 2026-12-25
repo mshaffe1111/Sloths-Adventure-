@@ -51,15 +51,18 @@ const flick = async (d) => { await lift(); T.down = true; T.x = T.home; T.y = H 
   // (an ordinary flick: the finger is off again 0.1 to 0.25 s after it began, and his leaf stays shut; DIRECT-64. `--stays`: it stays down, and he glides)
   if (!has('stays')) { for (let ms = 90; ms < 100 + dice() * 150; ms += STEP) await wait(); await lift(); await wait(); await wait(); } };
 /** he brings her along (as alongplay.mjs `knows`) */
-const J = { home: false };
+const J = { home: false, back: false };
 async function along(s, o, late) {
   const a = s.al, big = a.f.filter((q) => q[2] > 120).sort((x, y) => x[0] - y[0]), i = big.findIndex((q) => a.row > q[0] && a.row < q[1]), e0 = big[i][1], e1 = big[i + 1][1], P = a.petals, all = has('petals'), next = async (d) => { await lean(d); await wait(); };
   const at = big.find((q) => s.x > q[0] - 12 && s.x < q[1] + 12), step = a.f.find((q) => q[2] <= 120 && q[0] > e0), near = step ? step[0] - s.x : 1e9, edge = at ? at[1] - s.x : 1e9, soon = s.x + s.vx * 0.11;
   if (J.home && !s.g && a.has === 'no') { await slide(s.x > e0 - 90 ? -1 : 0); await wait(); return; }
+  // (in the air on the way back to her: on that way, not the other)
+  if (s.g || a.has !== 'no') J.back = false;
+  if (J.back) { await next(-1); return; }
   if (J.home) { J.home = false; await lift(); await wait(); return; }
   if (all && !P[0].got && a.has === 'hangs' && s.x < e0 + 300 && soon > e0 + 62) { await flick(1); J.home = true; for (let k = 0; k < 28; k++) await wait(); return; }
   if (a.has === 'hangs' && s.x > e1 - 20) { if (o.al?.has === 'hangs' && o.al.t > 1.35 - late * 0.5) { await flick(1); return; } await next(1); return; }
-  if (a.has === 'no' && s.g) { if (s.x > e1 + 100) { await next(1); return; } if ((o.al ?? a).mode !== 'wait') { if (T.down && a.mx < s.x + 400) { await lift(); } else if (a.mx > s.x + 60 && edge > 90) { await next(1); return; } await wait(); return; } const d = a.mx - s.x; if (Math.abs(d) < 20) { await lift(); await wait(); return; } if (d > 0 && ((edge > 0 && edge < 34) || (near > 0 && near < 50))) { await flick(1); return; } if (d < 0 && at && s.x - at[0] < 40) { await flick(-1); return; } await next(Math.sign(d)); return; }
+  if (a.has === 'no' && s.g) { if (s.x > e1 + 100) { await next(1); return; } if ((o.al ?? a).mode !== 'wait') { if (T.down && a.mx < s.x + 400) { await lift(); } else if (a.mx > s.x + 60 && edge > 90) { await next(1); return; } await wait(); return; } const d = a.mx - s.x; if (Math.abs(d) < 20) { await lift(); await wait(); return; } if (d > 0 && ((edge > 0 && edge < 34) || (near > 0 && near < 50))) { await flick(1); return; } if (d < 0 && at && s.x - at[0] < 40) { await flick(-1); J.back = true; return; } await next(Math.sign(d)); return; }
   await next(1);
 }
 /** she flies round a light with him (as lightplay.mjs `sees`) */
