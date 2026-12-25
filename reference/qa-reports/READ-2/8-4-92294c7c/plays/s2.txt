@@ -1,0 +1,17 @@
+0.0 LOST 0,0|0,0 at 10900,2200 (before,before)
+0.0 phase before,before
+0.0 s normal greedy look 1500 late 300
+7.0 phase out,before
+14.0 phase home,before
+28.1 phase done,before
+28.1 first firefly home
+28.4 phase done,out
+80.5 at the trunk
+91.5 LOST 0,0|1,0 at 450,1800 (done,out)
+96.5 phase done,bed
+96.7 in the crown
+100.2 phase done,home
+100.7 the way home begins
+133.7 LOST 0,0|1,1 at 6780,2350 (done,home)
+152.3 phase done,done
+152.3 HOME. lost 0,0|1,1 hearts 5

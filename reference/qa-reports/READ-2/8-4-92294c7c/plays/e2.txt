@@ -1,0 +1,18 @@
+0.0 LOST 0,0|0,0 at 10900,2200 (before,before)
+0.0 phase before,before
+0.5 menu: [73,96,"Normal"]
+1.6 easy is true
+1.6 s easy greedy look 1500 late 300
+8.2 phase out,before
+15.2 phase home,before
+29.3 phase done,before
+29.3 first firefly home
+29.6 phase done,out
+75.9 at the trunk
+87.9 LOST 0,0|1,0 at 450,1800 (done,out)
+92.8 phase done,bed
+93.0 in the crown
+96.5 phase done,home
+97.0 the way home begins
+138.0 phase done,done
+138.0 HOME. lost 0,0|1,0 hearts 5

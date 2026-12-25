@@ -1,0 +1,15 @@
+0.0 LOST 0,0|0,0 at 10900,2200 (before,before)
+0.0 phase before,before
+0.0 s normal spare look 1500 late 300
+6.9 phase out,before
+14.0 phase home,before
+28.1 phase done,before
+28.1 first firefly home
+28.4 phase done,out
+73.0 at the trunk
+80.8 phase done,bed
+80.9 in the crown
+84.4 phase done,home
+84.9 the way home begins
+129.9 phase done,done
+129.9 HOME. lost 0,0|0,0 hearts 5

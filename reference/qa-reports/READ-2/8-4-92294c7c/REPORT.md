@@ -29,7 +29,7 @@ The 1.5 s go was played twice, the same loss both times (x 6780), in the leap or
 ## Then, worst first
 
 2. **He falls through the middle of a lit flower and gets nothing** (`3-...jpg`, the first three; 2:36, 3:10, 3:20). On the way out only a hop from below counts. On the way home falling in from above is the very thing that catches him (fourth picture). Same flower, same fall, opposite answer. At 3:20 my jar was nearly empty and it felt unfair.
-3. **Tall lit flowers nobody can reach look like the ones he can.** I leapt at such ones five times (1:19, 1:23, 2:16, 2:32, 3:44). Each leap costs light.
+3. **Tall lit flowers nobody can reach look like the ones he can.** I leapt at such ones five times (1:19, 1:23, 2:16, 2:32, 2:44). Each leap costs light.
 4. **Where a child would stop:**
    - 0:57 to 1:11, the great trunk: a wall, the bough runs on before it, no word that this is the turning point. I tried to climb it.
    - 1:46 to 1:50, the door again: tied, the firefly on top, nothing happens. That the way goes on to the left behind it I found by trying.
@@ -43,7 +43,7 @@ The 1.5 s go was played twice, the same loss both times (x 6780), in the leap or
 **The way home is a pleasure, the way out half a corridor.**
 - Joy (`4-...jpg`): the ring closes, a flick, and he flies from head to head, three times over the very dark he groped through before. That is the level.
 - Joy: the last light laid into the blue flower, which I understood without a word. Petals lying about for no reason, and an hour later, so it feels, he lands on them. Little flowers springing up under his feet. The lights going to bed in the leaves. The great tree seen once from afar.
-- Joy, the dark kind: the leap at 2:20 with one spark left.
+- Joy, the dark kind: the leap at 2:21 with an empty jar, toward the only light in the picture.
 - Corridor: the first 35 s (seven boughs, all one hop) and 1:25 to 1:45, the same boughs back.
 - Sideways is the better way to hold it: he sees two boughs ahead. Nothing was cut off there.
 
@@ -54,4 +54,4 @@ Cold: 5:51 to the open door (dead end and back 1:46, in the crown 3:47, home 5:3
 ## How far to trust this
 
 One cold play is one stranger. The clock stood while I thought, so a child is slower, and looks round more, which is just what the way home does not forgive. The running hand knows the road and is no child; its table shows the mechanism, not how often it happens. A browser, no sound, no frame rate. Easy only sideways, only by the running hand. No game file changed.
-plays/: every move of the cold play, the logs of the nine goes, both hands.
+plays/ (all .txt): every move of the cold play, the logs of the nine goes, both hands.

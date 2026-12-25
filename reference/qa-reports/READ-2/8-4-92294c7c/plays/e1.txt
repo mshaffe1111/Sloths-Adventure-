@@ -1,0 +1,17 @@
+0.0 LOST 0,0|0,0 at 10900,2200 (before,before)
+0.0 phase before,before
+0.5 menu: null
+0.5 s easy greedy look 1500 late 300
+7.0 phase out,before
+14.1 phase home,before
+28.3 phase done,before
+28.3 first firefly home
+28.6 phase done,out
+80.0 at the trunk
+90.9 LOST 0,0|1,0 at 450,1800 (done,out)
+95.9 phase done,bed
+96.1 in the crown
+99.6 phase done,home
+100.1 the way home begins
+134.0 LOST 0,0|1,1 at 6780,2350 (done,home)
+480.0 ERR too long at 6780,2350
