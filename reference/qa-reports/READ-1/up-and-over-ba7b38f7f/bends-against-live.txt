@@ -1,0 +1,52 @@
+== a report every 8 ms: runs right, flicks 45-100 up in 60-190 ms and bends home as it rises, rests on the glass. Runs on, of 100
+   bend 10-20: live 100.0%  7bf 100.0%  ba7 100.0%   live yes, ba7 no: 0
+   bend 20-30: live  91.5%  7bf 100.0%  ba7 100.0%   live yes, ba7 no: 0
+   bend 30-40: live  82.3%  7bf 100.0%  ba7 100.0%   live yes, ba7 no: 0
+   bend 40-55: live  78.0%  7bf 100.0%  ba7 100.0%   live yes, ba7 no: 0
+   bend 55-80: live  78.0%  7bf  97.0%  ba7  96.5%   live yes, ba7 no: 9
+   --- with a settling drift: after the bend 5-15 px more home and 10-30 down in 100-300 ms
+   bend 10-20: runs on live  26.8% ba7  99.0% (live yes, ba7 no 0) | turns left live   0.0% ba7   0.0%
+   bend 20-30: runs on live  20.5% ba7  99.5% (live yes, ba7 no 0) | turns left live   0.0% ba7   0.0%
+   bend 30-40: runs on live  22.0% ba7  99.5% (live yes, ba7 no 0) | turns left live   0.0% ba7   0.0%
+   bend 40-55: runs on live  24.0% ba7  99.8% (live yes, ba7 no 0) | turns left live   0.5% ba7   0.0%
+   --- MEANT: flick up 45-90 with a bend of 0-15, then home by .. in 60-200 ms, 0-120 ms after; held. He no longer runs right / he goes left
+   home 30-40: stops or turns live  99.5% 7bf  85.5% ba7  97.8% | goes left live  14.0% 7bf  18.0% ba7  19.0%
+   home 40-55: stops or turns live  99.3% 7bf  98.8% ba7 100.0% | goes left live  82.3% 7bf  86.5% ba7  87.8%
+   home 55-70: stops or turns live  99.0% 7bf 100.0% ba7 100.0% | goes left live  92.0% 7bf  98.3% ba7 100.0%
+   home 70-100: stops or turns live  99.3% 7bf 100.0% ba7 100.0% | goes left live  96.8% 7bf 100.0% ba7 100.0%
+   home 100-130: stops or turns live 100.0% 7bf 100.0% ba7 100.0% | goes left live  98.5% 7bf 100.0% ba7 100.0%
+== a report every 16 ms: runs right, flicks 45-100 up in 60-190 ms and bends home as it rises, rests on the glass. Runs on, of 100
+   bend 10-20: live 100.0%  7bf 100.0%  ba7 100.0%   live yes, ba7 no: 0
+   bend 20-30: live  92.8%  7bf 100.0%  ba7 100.0%   live yes, ba7 no: 0
+   bend 30-40: live  84.3%  7bf 100.0%  ba7 100.0%   live yes, ba7 no: 0
+   bend 40-55: live  84.5%  7bf 100.0%  ba7 100.0%   live yes, ba7 no: 0
+   bend 55-80: live  78.3%  7bf  98.3%  ba7  96.8%   live yes, ba7 no: 5
+   --- with a settling drift: after the bend 5-15 px more home and 10-30 down in 100-300 ms
+   bend 10-20: runs on live  34.5% ba7  96.8% (live yes, ba7 no 0) | turns left live   0.0% ba7   0.0%
+   bend 20-30: runs on live  24.3% ba7  99.0% (live yes, ba7 no 0) | turns left live   0.0% ba7   0.0%
+   bend 30-40: runs on live  29.0% ba7  98.8% (live yes, ba7 no 0) | turns left live   0.0% ba7   0.0%
+   bend 40-55: runs on live  24.5% ba7  97.5% (live yes, ba7 no 0) | turns left live   2.5% ba7   0.5%
+   --- MEANT: flick up 45-90 with a bend of 0-15, then home by .. in 60-200 ms, 0-120 ms after; held. He no longer runs right / he goes left
+   home 30-40: stops or turns live  99.3% 7bf  84.5% ba7  96.5% | goes left live  15.3% 7bf  17.8% ba7  20.8%
+   home 40-55: stops or turns live  99.5% 7bf  98.3% ba7 100.0% | goes left live  73.0% 7bf  82.5% ba7  87.5%
+   home 55-70: stops or turns live  99.5% 7bf 100.0% ba7 100.0% | goes left live  91.3% 7bf  99.0% ba7 100.0%
+   home 70-100: stops or turns live  98.5% 7bf 100.0% ba7 100.0% | goes left live  95.3% 7bf 100.0% ba7 100.0%
+   home 100-130: stops or turns live  98.0% 7bf 100.0% ba7 100.0% | goes left live  97.3% 7bf 100.0% ba7 100.0%
+== a report every 33 ms: runs right, flicks 45-100 up in 60-190 ms and bends home as it rises, rests on the glass. Runs on, of 100
+   bend 10-20: live 100.0%  7bf 100.0%  ba7 100.0%   live yes, ba7 no: 0
+   bend 20-30: live  82.8%  7bf  98.8%  ba7  98.8%   live yes, ba7 no: 0
+   bend 30-40: live  80.3%  7bf 100.0%  ba7 100.0%   live yes, ba7 no: 0
+   bend 40-55: live  73.3%  7bf  96.8%  ba7  96.8%   live yes, ba7 no: 12
+   bend 55-80: live  65.3%  7bf  87.0%  ba7  86.5%   live yes, ba7 no: 45
+   --- with a settling drift: after the bend 5-15 px more home and 10-30 down in 100-300 ms
+   bend 10-20: runs on live  28.0% ba7  89.8% (live yes, ba7 no 0) | turns left live   0.0% ba7   0.0%
+   bend 20-30: runs on live  25.3% ba7  87.5% (live yes, ba7 no 0) | turns left live   0.0% ba7   0.0%
+   bend 30-40: runs on live  23.3% ba7  90.8% (live yes, ba7 no 0) | turns left live   0.3% ba7   0.0%
+   bend 40-55: runs on live  21.0% ba7  87.8% (live yes, ba7 no 4) | turns left live   4.8% ba7   3.0%
+   --- MEANT: flick up 45-90 with a bend of 0-15, then home by .. in 60-200 ms, 0-120 ms after; held. He no longer runs right / he goes left
+   home 30-40: stops or turns live  97.5% 7bf  76.3% ba7  88.3% | goes left live  15.3% 7bf  13.5% ba7  16.8%
+   home 40-55: stops or turns live  98.5% 7bf  88.8% ba7  94.3% | goes left live  76.0% 7bf  71.8% ba7  77.5%
+   home 55-70: stops or turns live  98.5% 7bf  99.5% ba7 100.0% | goes left live  92.3% 7bf  90.3% ba7  94.3%
+   home 70-100: stops or turns live  97.3% 7bf 100.0% ba7 100.0% | goes left live  95.5% 7bf  99.0% ba7  99.5%
+   home 100-130: stops or turns live  98.8% 7bf 100.0% ba7 100.0% | goes left live  98.8% 7bf 100.0% ba7 100.0%
+all bends up to 55: live  87.5%  7bf  99.6%  ba7  99.6%

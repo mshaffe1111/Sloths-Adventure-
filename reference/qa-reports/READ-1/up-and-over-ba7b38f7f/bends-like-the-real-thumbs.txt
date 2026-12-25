@@ -1,0 +1,30 @@
+report 8 | bent 62 rose 123 creeps 11 in 300:                               live 0/82/18   7bf 100/0/0   ba7 100/0/0
+report 8 | bent 80 rose 184 creeps 2 in 150:                                live 48/35/16   7bf 100/0/0   ba7 100/0/0
+report 8 | bent 57 rose 188 creeps 29 in 266:                               live 0/46/54   7bf 85/15/0   ba7 46/54/0
+report 8 | bent 138 rose 227 creeps 24 in 183:                              live 0/41/59   7bf 100/0/0   ba7 69/31/0
+report 8 | bent 46 rose 61 creeps 20 in 233:                                live 0/95/5   7bf 94/6/0   ba7 89/11/0
+report 8 | bent 52 rose 120 creeps 5 in 283:                                live 51/47/2   7bf 100/0/0   ba7 100/0/0
+report 8 | bent 52 rose 94 creeps 9 in 215:                                 live 6/90/4   7bf 100/0/0   ba7 100/0/0
+report 8 | bent 42 rose 140 creeps 28 in 184:                               live 0/53/47   7bf 99/1/0   ba7 43/55/3
+report 8 | bent 53 rose 73 creeps 29 in 268 after lying still (looks meant): live 0/48/52   7bf 49/51/0   ba7 31/69/0
+   the eight unmeant: runs on/stops/left  live 13.2/61.2/25.6   7bf 97.3/2.8/0.0   ba7 80.8/18.9/0.3
+report 16 | bent 62 rose 123 creeps 11 in 300:                              live 0/88/12   7bf 100/0/0   ba7 100/0/0
+report 16 | bent 80 rose 184 creeps 2 in 150:                               live 47/31/23   7bf 100/0/0   ba7 100/0/0
+report 16 | bent 57 rose 188 creeps 29 in 266:                              live 0/46/54   7bf 38/62/0   ba7 5/95/0
+report 16 | bent 138 rose 227 creeps 24 in 183:                             live 0/55/45   7bf 100/0/0   ba7 40/60/0
+report 16 | bent 46 rose 61 creeps 20 in 233:                               live 0/94/6   7bf 75/25/0   ba7 46/54/0
+report 16 | bent 52 rose 120 creeps 5 in 283:                               live 65/34/1   7bf 100/0/0   ba7 100/0/0
+report 16 | bent 52 rose 94 creeps 9 in 215:                                live 6/87/6   7bf 100/0/0   ba7 100/0/0
+report 16 | bent 42 rose 140 creeps 28 in 184:                              live 0/52/48   7bf 96/4/0   ba7 13/83/3
+report 16 | bent 53 rose 73 creeps 29 in 268 after lying still (looks meant): live 0/53/47   7bf 0/100/0   ba7 5/92/3
+   the eight unmeant: runs on/stops/left  live 14.8/60.8/24.5   7bf 88.7/11.3/0.0   ba7 63.0/36.5/0.4
+report 33 | bent 62 rose 123 creeps 11 in 300:                              live 0/68/32   7bf 100/0/0   ba7 100/0/0
+report 33 | bent 80 rose 184 creeps 2 in 150:                               live 52/22/25   7bf 100/0/0   ba7 100/0/0
+report 33 | bent 57 rose 188 creeps 29 in 266:                              live 0/53/47   7bf 30/70/0   ba7 0/100/0
+report 33 | bent 138 rose 227 creeps 24 in 183:                             live 0/33/67   7bf 95/0/5   ba7 28/67/5
+report 33 | bent 46 rose 61 creeps 20 in 233:                               live 0/92/8   7bf 72/28/1   ba7 4/96/1
+report 33 | bent 52 rose 120 creeps 5 in 283:                               live 57/35/7   7bf 100/0/0   ba7 100/0/0
+report 33 | bent 52 rose 94 creeps 9 in 215:                                live 8/79/14   7bf 100/0/0   ba7 100/0/0
+report 33 | bent 42 rose 140 creeps 28 in 184:                              live 0/53/47   7bf 79/21/0   ba7 12/86/2
+report 33 | bent 53 rose 73 creeps 29 in 268 after lying still (looks meant): live 0/55/45   7bf 0/100/0   ba7 0/87/13
+   the eight unmeant: runs on/stops/left  live 14.7/54.4/30.9   7bf 84.3/14.9/0.8   ba7 55.3/43.7/1.0

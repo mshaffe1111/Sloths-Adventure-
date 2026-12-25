@@ -1,0 +1,3 @@
+# ba7b38f7f, up and over (READ-1, 12-24). live = 0.10.23's touch file, 7bf = 7bf2338bd, ba7 = ba7b38f7f; three numbers = of 100: runs on / stops / goes left
+Page: 30 of 30 bends run on, 24 of 24 meant pushes heard. Control tests 468 of 468. Pad: no difference in 450 steps. Vine: as 7bf.
+Still under live: a meant slide of 24 to 36 px that starts at once (runs on 8 to 36, live 2 to 6; on a phone that reports every 33 ms 24 of 100 at 36 to 44 px, live 5); a fast bend that then lies still (96.5, live 100); a bend that then comes back down in a hook turns left in 7 of 100 (live 0), while it runs on right through in 72 (live 29).
