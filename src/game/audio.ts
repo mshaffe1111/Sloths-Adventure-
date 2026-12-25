@@ -316,6 +316,9 @@ class SoundEngine {
   /** the giant asleep: one breath out, soft (pieces/golemPiece.ts) [ENG-W5T] */
   playGiantSleeps() { this.c.fx('giantBreath', 1); }
   /** a tree full of sleepers breathes out, once, low and soft, for two seconds (swoopBreath.ts) [ENG-SWIM] */
+  /** a big soft one in her sleep: she sighs, a second long; she turns over and comes down beside him (swoopTurns.ts) [ENG-SWIM] */
+  playSheSighs() { this.c.fx('sheSighs'); }
+  playSheFlops() { this.c.fx('sheFlops'); }
   playSleepersBreathe() { this.c.fx('sleepersBreathe'); }
   stoneSays(say: 'ha' | 'wakes' | 'no' | 'stirs' | 'home', beat = 0) { if (say === 'wakes') this.c.fx('giantBreath'); this.c.stoneSays(say, beat); }
   /** a teapot's lid tapping and its whistle rising before it pours (`step` 0..7: pieces/darePiece.ts) [ENG-W5F] */

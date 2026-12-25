@@ -21,8 +21,8 @@ export const TURN = {
   rolls: 0.52,
   flop: 0.62,
   /** he stands beside her: so soon she sighs; and with his thumb down she goes over so long into the sigh (s) */
-  feels: 0.25,
-  eager: 0.3,
+  feels: 0.2,
+  eager: 0.12,
   /** her flop runs through the leaves this fast (px/s); the small ones go over so long after one another, and each takes so long (s) */
   runs: 1000,
   each: 0.13,
@@ -44,6 +44,9 @@ export class Turner {
   /** him on her belly, eyes open (game time) */
   sat = NaN;
   woke = NaN;
+  /** he has been on her belly for the third time and more: she smiles in her sleep, since when (game time) */
+  smiles = NaN;
+  throws = 0;
   constructor(readonly c: Crest, readonly i: number) { this.from = this.at(1); }
   /** her middle, lying on that side */
   at(side: -1 | 1): number { return side > 0 ? this.c.x + this.c.flat[1] - TURN.half : this.c.x - this.c.flat[0] + TURN.half; }
@@ -88,7 +91,7 @@ export function drawTurner(ctx: CanvasRenderingContext2D, q: Turner, t: number, 
   }
   ctx.fillStyle = '#2b353e'; ctx.beginPath(); ctx.ellipse(0, -43, 6, 4.4, 0, 0, 7); ctx.fill();
   // (her mouth: a line; round as she sighs)
-  if (sigh) { ctx.beginPath(); ctx.ellipse(0, -31, 3.5 + 3.5 * full, 3 + 5 * full, 0, 0, 7); ctx.fill(); } else { ctx.beginPath(); ctx.moveTo(-7, -33); ctx.quadraticCurveTo(0, -28, 7, -33); ctx.stroke(); }
+  if (sigh) { ctx.beginPath(); ctx.ellipse(0, -31, 3.5 + 3.5 * full, 3 + 5 * full, 0, 0, 7); ctx.fill(); } else if (t - q.smiles < 2.2) { ctx.beginPath(); ctx.arc(0, -40, 15, 0.45, Math.PI - 0.45); ctx.stroke(); } else { ctx.beginPath(); ctx.moveTo(-7, -33); ctx.quadraticCurveTo(0, -28, 7, -33); ctx.stroke(); }
   // (her own leaf, as everybody's: it goes round with her)
   if (!awake) { ctx.translate(0, 2); ctx.scale(2.45, 1.25); drawCover(ctx, 0, -6, t); }
   ctx.restore();

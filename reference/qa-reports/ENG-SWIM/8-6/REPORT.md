@@ -3,6 +3,23 @@
 On Matt's phone: the fifth hash, 7:16 PM, code `2a9d450144951fb69a2edbb18e5c0d0ad9dd1605` on t-eng-swim. The section just below is newer and not on his phone. Page: `python3 tools/testlink/build.py --toy w86`. It opens on the PLAIN GRAY SKETCH (no paint, no bar, no hearts); the switch has six empty waves, landing alone, on and on, and the whole flight on the painted wood for the workshop.
 Pictures: `last-bed.webp` (from the last crest to the end, both ways up), `dips-sideways.webp` (the two dips with sleepers, the phone turned), `sketch-upright.webp`, `sketch-sideways.webp`, `whole-upright.webp` (painted, the big shadow still a butterfly in it), `parachute.jpg`. Numbers: `hands.txt`.
 
+## She is in the whole flight, and carries nobody for nothing (10:52 PM)
+W8-PITCH-2 on 9a673fdd9: the best joke in 8-6, but she plays the level for me: a thumb held down from the first valley on came over both her crowns for nothing, and who dived late after her throw fell. Turned round, then joined. Pictures: `she-turns-over-joined.webp`.
+- **A thumb still down from the landing is no hold,** as everywhere else: she throws him with the leaf shut, back on to her belly, again and again, till he lifts it once. Tested from the valley BEFORE her, at twelve moments of her turning.
+- **After her throw the leaf spills till he lets go,** as after the trees' breath, and the crowns after her stand 240 px higher: who only holds comes down short (0 of 54, from every side of her and at every moment of her turning), loses nothing, and is back beside her. Who lets go once, anywhere from 40 to 250 px past the edge, gets over.
+- **She answers his thumb at once:** his leaf opens over him as he presses, and she tips over within an eighth of a second if she has begun to sigh. A press made while he slides off her counts too.
+- **The third throw for nothing and after: she smiles in her sleep.**
+- **Her two sounds,** made for her and judged at the output (`tools/audio/w86sounds.mjs`): the sigh -24 dB, the flop about -25 dB in the loudest 0.4 s, where a plain effect is about -18; 37 % and 25 % of them over 500 Hz, where a phone has a voice. The first try had 5 and 1 % there: a phone would have been silent. Nobody has heard them.
+- **Joined between the bed between two families and the quiet place:** 22 waves. The bough before her throws him only over the second family now; she is what throws him up to the highest crown.
+- **Time, start to door on the page, four flights without a loss: 1:51 to 1:55,** past the window without a look. The look adds about 6 s, each try lost 4 to 6. So who has just learned it is at 2:00 to 2:20, and no wave is repeated.
+- **Hardness:** 160 flights of people, all home; 0.3 s 0 lost in the middle, 0.5 s 1, 4 at most in 9 of 10. The hand that never learns, 0.22 to 0.38 s: 48 of 48 home, never more than 5 in one valley, in the middle 11 to 32 lost and 158 to 248 s.
+- **Steady beats through the whole flight in three minutes: 2 of 289** (27 before she was in it), at random 0 of 100.
+- **The second shadow in paint** (`second-shadow-painted.webp`): the wood's own leaves shine out round her, softly to nothing, and she lies on leaves only, never on the air beside them.
+- **What a painted frame costs,** my own count over the whole flight, before she was joined: at most 5.0 screens (limit 7.5), 109 pictures (400), 56 paints (1800), 9 clips but for one frame as the foot of the wood is baked in the dark. `drawcheck.mjs` itself cannot play it: its harness finds no engine on 8-64 (exit 2). OPEN.
+- **Lock, Worlds 1 to 7,** on 9a673fdd9: 72 stages, two layouts, both settings, the same bytes.
+- **Easy is the same flight as Normal.** That was never decided, only left.
+- Tests: 38 files 373 pass, 0 fail; `src/audio` 224. The page is built and its picture check passes.
+
 ## She turns over, in gray, its own entry on the switch (10:32 PM)
 Pictures: `she-turns-over.webp` (rows 1 to 3: thrown with his thumb down; rows 4 and 5: nobody holds). Code: `swoopTurns.ts`. In no whole flight yet: the lead flies it first.
 - **The joke:** everybody has lain in a bed beside somebody heavy who turns over. She sleeps across a crown, three times as wide as the small ones, and there is room for him on the side she is not on. He comes down beside her like a feather; she sighs, goes up on her edge, flops over, and up he goes, 465 px. She is the bough.

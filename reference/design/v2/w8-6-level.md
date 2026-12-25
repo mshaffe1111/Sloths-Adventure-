@@ -5,7 +5,7 @@
 **Law:** the longer he fell, the higher he swoops; two shadows on the treetops, and the big one folds a moment before he should; nine asleep and room for one; it hangs itself up beside his, and is gone. Nobody says a word.
 
 ## The clock: 2:09 on paper, for the hand that knows it
-**Measured since, in gray (8:45 PM): 1:27 from the start to the door without a try lost,** with parts 1 to 6 and 9 to 11 built. The way in and out came out shorter than I had guessed: 0:08 and 0:06, not 0:16 and 0:12. **With the quiet place (9:20 PM): 1:29 for who flies straight on, 1:34 for who stands and looks,** not the 1:41 I had reckoned. An ordinary hand loses 0:15 to 0:25 on top.
+**Measured since, in gray (8:45 PM): 1:27 from the start to the door without a try lost,** with parts 1 to 6 and 9 to 11 built. The way in and out came out shorter than I had guessed: 0:08 and 0:06, not 0:16 and 0:12. **With the quiet place (9:20 PM): 1:29 for who flies straight on, 1:34 for who stands and looks,** not the 1:41 I had reckoned. An ordinary hand loses 0:15 to 0:25 on top. **With her who turns over (10:52 PM): 1:51 to 1:55,** measured, four flights without a loss; about 2:00 with the look, 2:00 to 2:20 for who has just learned it.
 
 **Without a try lost the toy is 0:51,** start to hanging shadow (my hand made of numbers, 0.3 s late, the middle of 44 flights). The 66 seconds were the same hand on the real page with three tries lost. So more than half of the level is not there yet. Thirteen waves are enough: a fourteenth is the same again. I add 1:18: two new ideas (0:36), one rest (0:14), the two ends (0:28).
 

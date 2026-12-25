@@ -90,6 +90,8 @@ export class SwoopPiece implements StagePiece {
   private runs: { x: number; to: number } | null = null;
   private byHer: 'shut' | 'open' | null = null;
   private flops = false;
+  /** how far the leaf is open in his paw as he stands beside her, his thumb down */
+  private ready = 0;
   /** the trees that breathe */
   readonly lungs: readonly Lungs[];
   /** the dead tops, and when he came up there (game time) */
@@ -107,7 +109,7 @@ export class SwoopPiece implements StagePiece {
   private peak = 0;
   /** sailing on past here he can no longer come down in the last gap (x) */
   private past = Infinity;
-  private slide: { from: number; to: number; t: number } | null = null;
+  private slide: { from: number; to: number; t: number; /** his thumb has been up since: pressed again it is a hold */ up?: true } | null = null;
   /** how far the second shadow's wings are open, as drawn */
   private wings = 1;
   /** since when it has been up on the great trunk (game time): it leaves the leaves as he comes to the last crest, and never lies over the last bed */
@@ -173,19 +175,23 @@ export class SwoopPiece implements StagePiece {
     if (this.thumb.lies && !this.log.length && !this.thumb.held && host.t - this.since > ENDS.means) { this.thumb.counts(); this.f.stale = false; }
     const f = this.f; this.turnsOver(dt, host);
     // (beside her a thumb down is "ready", and tips her over: it is she who throws him)
-    const waits = !this.flops && f.mode === 'perch' && !!this.turners.find((q) => q.i === this.crest), held = this.thumb.held && !waits; this.flops = false;
+    const waits = !this.flops && f.mode === 'perch' && !!this.turners.find((q) => q.i === this.crest), held = this.thumb.held && !(waits && !f.stale); this.flops = false; // (one that is stale stays so till it lifts)
+    // (seen at once: his leaf opens over him as he presses, and he waits for her with it)
+    this.ready += ((waits && this.thumb.held && !f.stale ? 0.75 : 0) - this.ready) * 0.4;
     this.bits = this.bits.filter((b) => host.t - b.at < 1.1);
     if (this.back) { for (const q of this.lungs) q.step(dt, null, false); this.comeBack(dt, host); if (!this.back) this.lungs.find((q) => q.over(f.x))?.set(); return; }
     if (this.slide) {
       const s = this.slide; s.t += dt;
       const u = Math.min(1, s.t / 0.55), k = u * u * (3 - 2 * u);
-      f.x = s.from + (s.to - s.from) * k; f.y = this.tops.at(f.x) - 34 * Math.max(0, 1 - u * 1.3); f.stale = true;
-      if (u >= 1) { this.slide = null; f.y = this.tops.at(f.x); f.stale = held; }
+      f.x = s.from + (s.to - s.from) * k; f.y = this.tops.at(f.x) - 34 * Math.max(0, 1 - u * 1.3); if (!this.thumb.held) s.up = true; f.stale = !s.up;
+      if (u >= 1) { this.slide = null; f.y = this.tops.at(f.x); f.stale = this.thumb.held && !s.up; }
       return;
     }
     for (const q of this.lungs) { const was = q.out; q.step(dt, f.mode !== 'perch' && q.i === this.crest + 1 ? q.c.x - q.c.flat[0] - f.x : null, q.over(f.x)); if (q.out && (!was || q.t === 0) && q.over(f.x)) sound.playSleepersBreathe(); }
     // (what is seen of it: now and then a leaf that goes up)
     { const a = this.tops.air = this.airOver(); if (a && f.x > a.x0 - 60 && f.x < a.x1 && Math.floor(host.t * 30) % Math.round(7 / a.k) === 0 && this.bits.length < 30) { const n = Math.floor(host.t * 30), x = Math.max(a.x0, Math.min(a.x1, f.x + 40 + ((n * 37) % 130) - 50)); this.bits.push({ x, y: this.tops.at(x) - 8, vx: 8 - (n % 5) * 5, vy: -150 - 130 * a.k, at: host.t, c: n, r: n }); } }
+    // (thrown by her the leaf spills till he lets go, as after the trees' breath: who only holds comes down short of the next crown)
+    if (this.byHer === 'open' && f.mode === 'glide' && !f.dropped) f.spill = 1;
     const wasY = f.y;
     this.out.length = 0;
     const under = f.y > this.tops.at(f.x) - 6;
@@ -276,7 +282,7 @@ export class SwoopPiece implements StagePiece {
       else if (!this.slide && (f.x < a || f.x > b)) this.slide = { from: f.x, to: f.x < a ? a + ROLL.in : b - ROLL.in, t: 0 };
     } else if (e.what === 'thump' || e.what === 'flank') {
       { const her = this.turners.find((q) => q.i === this.crest); // (she threw him, and he falls on her belly: she gives, and nobody is hurt; or he has flown off and comes short: the wind has him back beside her)
-        if (this.byHer === 'shut' && her && e.what === 'thump') { sound.playLand(0.35); this.throwLeaves(host.t, 8, 0.8); this.log.push({ what: 'boing', v: e.v, t: host.t, x: f.x, y: f.y }); Object.assign(f, { mode: 'perch', y: her.c.y, vx: 0, vy: 0, t: 0 }); this.offHer(her, host); return; }
+        if (this.byHer === 'shut' && her && e.what === 'thump') { sound.playLand(0.35); this.throwLeaves(host.t, 8, 0.8); if (++her.throws >= 3) her.smiles = host.t; this.log.push({ what: 'boing', v: e.v, t: host.t, x: f.x, y: f.y }); Object.assign(f, { mode: 'perch', y: her.c.y, vx: 0, vy: 0, t: 0 }); this.offHer(her, host); return; }
         if (this.byHer && her && e.what === 'flank') { sound.playLand(0.4); this.log.push({ what: 'float', v: 0, t: host.t, x: f.x, y: f.y }); this.fall(host, true, true); return; } }
       sound.playLand(e.what === 'thump' ? 1 : 0.5); host.shake(e.what === 'thump' ? 0.3 : 0.1); this.throwLeaves(host.t, 12, 1);
       // (carried up by a breath he only floated on, and came down short: nobody lost anything, the wind takes him back to the tree. And at the first tree of all, where he learns to wait for the breath,
@@ -302,16 +308,17 @@ export class SwoopPiece implements StagePiece {
   private turnsOver(dt: number, host: PieceHost) {
     const f = this.f;
     for (const q of this.turners) {
-      const here = this.crest === q.i && f.mode === 'perch' && !this.back, e = q.step(dt, here, this.thumb.held), near = q.i === this.crest || q.i === this.crest + 1;
-      if (e === 'sighs' && near) sound.playSleepersBreathe();
+      const here = this.crest === q.i && f.mode === 'perch' && !this.back, e = q.step(dt, here, this.thumb.held && !f.stale), near = q.i === this.crest || q.i === this.crest + 1;
+      if (e === 'sighs' && near) sound.playSheSighs();
       if (e !== 'flops') continue;
-      if (near) sound.playLand(0.35);
+      if (near) sound.playSheFlops();
       for (let i = 0; i < 9 && this.bits.length < 40; i++) this.bits.push({ x: q.x - TURN.half + i * 18, y: q.c.y - 6, vx: (i - 4) * 26, vy: -170 - (i % 3) * 45, at: host.t, c: i * 7, r: i });
       if (this.crests[q.i + 1]?.rolls && near) this.runs = { x: q.c.x, to: q.i + 1 };
       if (!here) continue;
       this.slide = null;
-      if (this.thumb.held) { this.flops = true; f.stale = false; this.byHer = 'open'; }
-      else { this.byHer = 'shut'; Object.assign(f, { mode: 'dive', vx: 0, vy: -0.86 * leapFrom(q.c), t: 0, foldY: f.y, dove: 0, dropped: false, rested: false, stale: false }); sound.playJump(); this.log.push({ what: 'leap', v: 0, t: host.t, x: f.x, y: f.y }); }
+      // (a thumb still down since he came down is no hold, as everywhere: he has to lift it once. Or who does nothing at all is carried on for nothing: W8-PITCH-2, 12-24)
+      if (this.thumb.held && !f.stale) { this.flops = true; this.byHer = 'open'; }
+      else { this.byHer = 'shut'; Object.assign(f, { mode: 'dive', vx: 0, vy: -0.86 * leapFrom(q.c), t: 0, foldY: f.y, dove: 0, dropped: false, rested: true, stale: this.thumb.held }); sound.playJump(); this.log.push({ what: 'leap', v: 0, t: host.t, x: f.x, y: f.y }); }
     }
     if (this.runs) {
       const r = this.runs, c = this.crests[r.to]; r.x += TURN.runs * dt;
@@ -449,7 +456,7 @@ export class SwoopPiece implements StagePiece {
       if (o) { this.wings += ((o.held ? 1 : 0) - this.wings) * 0.35; const g = ctx.globalAlpha; ctx.globalAlpha = g * this.comes; drawBigShadow(ctx, this.tops, o.x, this.tops.at(o.x) - o.y, this.wings, host.t, v, this.gray ? undefined : this.row); ctx.globalAlpha = g; }
       if (this.done && !this.way) return;
       // (standing he holds it furled by its stalk, like an umbrella)
-      if (f.mode === 'perch' && !this.back && this.part !== 'walks' && this.part !== 'lays') { ctx.save(); ctx.translate(f.x + 17, f.y - 26); ctx.rotate(0.12); ctx.scale(0.86, 0.86); drawCanopy(ctx, this.rig.open, 1.5); ctx.restore(); }
+      if (f.mode === 'perch' && !this.back && this.part !== 'walks' && this.part !== 'lays') { ctx.save(); ctx.translate(f.x + 17, f.y - 26); ctx.rotate(0.12); ctx.scale(0.86, 0.86); drawCanopy(ctx, Math.max(this.rig.open, this.ready), 1.5); ctx.restore(); }
       return;
     }
     // (head first in the leaves: they close round him)

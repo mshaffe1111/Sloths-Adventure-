@@ -1,7 +1,7 @@
 /**
  * LET GO TO FALL, HOLD TO FLY, a toy (8-6; ENG-SWIM; swoop.ts, pieces/swoopPiece.ts, direct/lay.ts Beat.swoop), gray treetops under World 8's own night: `window.__play('8-60')` or
  * `?fixture=swoop`; in no world's list. A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its id.
- *   'whole'  8-60: two empty waves, a family to land beside, sleepers in the dips, a lit window by the highest crown, and the long way down behind the second shadow
+ *   'whole'  8-60: two empty waves, a family to land beside, sleepers in the dips, three trees that breathe, she who turns over, the quiet place with the window near, and the long way down behind the second shadow
  *   'six'    8-62, the flying alone: six empty waves, no two alike in a row        'on'  8-61, the same six four times        'land'  8-63, landing alone: a family, a bough that throws him, a family
  */
 import type { DirectLayout, Setting } from './lay.ts';
@@ -27,6 +27,14 @@ const TREES: readonly Wave[] = [
   { air: 450, deep: 380, up: -50, crown: { flat: [110, 80], breath: 400 } }, { air: 560, deep: 430, up: 250, crown: { flat: [110, 60], breath: 400 } },
   { air: 600, deep: 450, up: 120, crown: { flat: [110, 130], mast: [-230, 270] } },
 ];
+/** SHE TURNS OVER (swoopTurns.ts): she alone, seen for a whole turn from the crest before; and once more, with the small ones on the crown after her, who roll over when she does. The crowns after her stand so high that whoever only holds on after her throw comes down short, and whoever lets go once, early or late, gets over */
+const HER: NonNullable<Wave['crown']> = { flat: [126, 126], land: true, rest: true, turns: true, spring: 480 };
+/** her two crowns, the high one between them, and the small ones: in the whole flight as here */
+const SHE_TURNS: readonly Wave[] = [
+  { air: 370, deep: 400, up: -60, warm: 0.3, crown: HER }, { ...HIGH, air: 640, up: 240, crown: { flat: [60, 60] } },
+  { air: 400, deep: 380, up: -120, crown: HER }, { air: 640, deep: 440, up: 240, crown: { flat: [170, 216], land: true, sleepers: [10, 54, 98, 142, 186], rolls: true, spring: 480 } },
+];
+const TURNS: readonly Wave[] = [...SHE_TURNS, { ...HIGH, up: 200, crown: { flat: [100, 90], land: true, rest: true } }];
 const WHOLE: readonly Wave[] = [
   // (a little warm air rises here for everybody, while he learns: the lead, 12-24, after a hand 0.3 s late that lost 22 in 152 s)
   { ...SIX[0], deep: 450, warm: 0.3 }, { ...SIX[1], air: 470, warm: 0.3 }, { ...FAMILY, warm: 0.3 }, { ...HIGH, warm: 0.3 },
@@ -36,7 +44,10 @@ const WHOLE: readonly Wave[] = [
   // up on a warm breath, three times
   ...TREES,
   // a bed between two families
-  { air: 420, deep: 360, up: -130, crown: { flat: [170, 300], land: true, sleepers: [-140, -94, 168, 214, 260], spring: 480 } },
+  { air: 420, deep: 360, up: -130, crown: { flat: [170, 300], land: true, sleepers: [-140, -94, 168, 214, 260], spring: 260 } },
+  // she who turns over, twice, and the small ones after her: she is what throws him up to the highest crowns
+  // (the bough before her throws him over the second family, and no further: who only holds on does not reach her)
+  { ...SHE_TURNS[0], air: 460, deep: 450, up: 0 }, ...SHE_TURNS.slice(1),
   // THE QUIET PLACE, the highest crown of all, the window near; and only then the second shadow
   { ...HIGH, up: 200, crown: { flat: [100, 50], land: true, rest: true, quiet: true } },
   // the second shadow: a long one, two short ones, a little warm air in each: who follows it misses nothing
@@ -44,16 +55,10 @@ const WHOLE: readonly Wave[] = [
   // the longest fall, one low bough, nine asleep, room for one
   { air: 145, deep: 30, up: -470, crown: { flat: [150, 436], land: true, sleepers: [-124, -76, 128, 174, 220, 266, 312, 358, 404], small: 128 } },
 ];
-/** SHE TURNS OVER (swoopTurns.ts): she alone, seen for a whole turn from the crest before; and once more, with the small ones on the crown after her, who roll over when she does */
-const HER: NonNullable<Wave['crown']> = { flat: [126, 126], land: true, rest: true, turns: true, spring: 480 };
-const TURNS: readonly Wave[] = [
-  { air: 370, deep: 400, up: -60, warm: 0.3, crown: HER }, { ...HIGH, air: 600, up: 240, crown: { flat: [60, 60] } },
-  { air: 400, deep: 380, up: -120, crown: HER }, { air: 520, deep: 470, up: 70, crown: { flat: [170, 216], land: true, sleepers: [10, 54, 98, 142, 186], rolls: true, spring: 480 } }, { ...HIGH, up: 200, crown: { flat: [100, 90], land: true, rest: true } },
-];
 /** THE WAY ON: he takes the leaf at the brink, and the first step down is over solid ground, higher than he likes */
 const STEP: Wave = { air: 150, deep: 30, up: -300, crown: { flat: [150, 420], land: true } };
 const ROWS: Readonly<Record<SwoopWay, readonly Wave[]>> = { turns: TURNS, whole: WHOLE, painted: [STEP, ...WHOLE], level: [STEP, ...WHOLE], breath: [{ air: 470, deep: 420, up: -40, crown: { flat: [70, 60] } }, ...TREES, { air: 460, deep: 380, up: -60, crown: { flat: [90, 90] } }], six: SIX, on: [SIX, SIX, SIX, SIX].flat(), land: [FAMILY, HIGH, { ...FAMILY, air: 520, deep: 520, up: -40 }] };
-const NIGHT = { shadow: 9 + TREES.length, window: 4, hill: 60 } as const;
+const NIGHT = { shadow: 9 + TREES.length + SHE_TURNS.length, window: 4, hill: 60 } as const;
 export function swoopRow(what: SwoopWay = 'six'): SwoopRow {
   const row: SwoopRow = { x: X, y: Y, waves: ROWS[what] };
   if (what === 'whole') return { ...row, ...NIGHT };

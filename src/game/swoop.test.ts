@@ -286,10 +286,10 @@ test('the leaves brushed beside a nest wake it', () => {
 // ── SHE TURNS OVER (swoopTurns.ts)
 const TURNS = swoopRow('turns');
 /** set down beside her on the first of her crowns, `x` from its middle; then his thumb by `hand`, till `until` says so */
-function beside(x: number, hand: (t: number) => boolean, until: (q: SwoopPiece) => boolean, most = 12, open = true): { q: SwoopPiece; t: number } {
+function beside(x: number, hand: (t: number, q: SwoopPiece) => boolean, until: (q: SwoopPiece) => boolean, most = 12, open = true): { q: SwoopPiece; t: number } {
   const q = new SwoopPiece(TURNS), host = hostAt(), c = q.crests[1]; q.crest = 1; Object.assign(q.f, { mode: open ? 'settle' : 'dive', x: c.x + x, y: c.y - (open ? 30 : 260), vx: 0, vy: 150, rested: true }); if (open) q.thumb.down(1);
   while (q.f.mode !== 'perch' && q.f.mode !== 'down' && host.t < 3) { q.step(DT, host); host.t += DT; }
-  const t0 = host.t; while (host.t - t0 < most && !until(q)) { if (hand(host.t - t0)) q.thumb.down(1); else q.thumb.up(1); q.step(DT, host); host.t += DT; }
+  const t0 = host.t; while (host.t - t0 < most && !until(q)) { if (hand(host.t - t0, q)) q.thumb.down(1); else q.thumb.up(1); q.step(DT, host); host.t += DT; }
   return { q, t: host.t - t0 };
 }
 test('she turns over by herself, and sighs long before she moves; the room beside her is then on the other side; the rows are sound', () => {
@@ -306,9 +306,31 @@ test('down beside her like a feather: she sighs, turns over, and up he goes; whe
   // (she throws him four times as high as he leaps; and only to hold on does not get him on: he has to dive, as everywhere)
   const { q } = beside(-80, (s) => s > 0.4, (p) => p.f.mode === 'glide'); assert.ok(q.crests[1].y - q.f.y > 420, `${(q.crests[1].y - q.f.y).toFixed(0)} px`);
   const on = beside(-80, (s) => s > 0.4, (p) => p.sentBack > 0 || p.crest >= 2).q; assert.ok(on.sentBack === 1 && on.lost === 0 && on.crest === 1);
+  assert.ok(Number.isNaN(on.turners[0].smiles)); assert.ok(!Number.isNaN(beside(-80, () => false, () => false, 10).q.turners[0].smiles), 'thrown for nothing three times, she smiles');
+});
+test('who only holds is not carried past her, whichever way she lies and whenever he comes (W8-PITCH-2: "she plays my level for me"); who lets go once, early or late, is over', () => {
+  // (one thumb held down from the valley before her on, for ever: she tosses him over her belly, and that is all)
+  for (let wait = 0; wait < 3.6; wait += 0.3) {
+    const q = new SwoopPiece(TURNS), host = hostAt(), look = person({ late: 0.15, wobble: 0, guess: 0.2 }, 3); let held = false;
+    while (host.t < 40 && q.crest < 2 && !(q.crest === 0 && q.lost > 3)) { const on = held || (host.t > wait && look(q, host.t)); if (!held && q.crest === 0 && q.f.dropped && on && q.f.mode !== 'dive') held = true; if (on) q.thumb.down(1); else q.thumb.up(1); q.step(DT, host); host.t += DT; }
+    assert.ok(q.crest <= 1, `held from the valley on, off at ${wait.toFixed(1)} s: crest ${q.crest}`); if (q.crest === 1) assert.ok(q.log.filter((e) => e.what === 'boing').length > 3);
+  }
+  /** thrown from the side she is not on, `turns` half turns later; then the thumb goes up `at` px past the edge (never: NaN) and down again low */
+  const thrown = (w: number, x: number, turns: number, at: number, low: number) => {
+    const q = new SwoopPiece(TURNS), host = hostAt(), c = q.crests[w]; q.crest = w; for (let i = 0; i < turns * 104; i++) for (const t of q.turners) t.step(DT, false, false);
+    Object.assign(q.f, { mode: 'settle', x: c.x + x, y: c.y - 40, vx: 0, vy: 150, rested: true }); q.thumb.down(1); let t0 = NaN, off = false, on = false;
+    while (host.t < 12 && q.crest === w && q.sentBack === 0) {
+      if (q.f.mode === 'perch' && Number.isNaN(t0)) t0 = host.t; const t = host.t - t0; if (t > 0.1 && t < 0.4) q.thumb.up(1); else if (t >= 0.4 && !off) q.thumb.down(1);
+      if (!off && t > 0.4 && q.f.mode !== 'perch' && q.f.x > c.x + c.flat[1] + at) { off = true; q.thumb.up(1); } else if (off && !on && (q.tops.at(q.f.x + 40) - q.f.y < low || q.f.y > q.crests[w + 1].y + 200)) { on = true; q.thumb.down(1); }
+      q.step(DT, host); host.t += DT;
+    }
+    return q.crest > w;
+  };
+  for (const w of [1, 3]) for (const x of [-100, -60, 60, 100]) for (const turns of [0, 1]) assert.ok(!thrown(w, x, turns, NaN, 0), `only holds, crown ${w}, ${x}, ${turns}`);
+  for (const x of [-100, -60, 60, 100]) for (const turns of [0, 1]) for (const at of [40, 150, 250]) for (const low of [180, 260]) assert.ok(thrown(1, x, turns, at, low), `lets go ${at} px past the edge, opens ${low} over the leaves, from ${x}, ${turns}`);
 });
 test('nobody holds: she throws him all the same, he comes down on her belly, and she sighs again; till he holds, however long that is, and nothing is lost', () => {
-  const { q } = beside(-80, (s) => s > 9, (p) => p.f.mode === 'glide', 16), boings = q.log.filter((e) => e.what === 'boing').length;
+  const { q } = beside(-80, (s, p) => s > 9 && !p.f.stale, (p) => p.crests[1].y - p.f.y > 300 && p.thumb.held && p.f.mode !== 'dive', 16), boings = q.log.filter((e) => e.what === 'boing').length;
   assert.ok(boings >= 2 && q.crests[1].y - q.f.y > 300 && q.lost === 0 && q.woken === 0, `${boings}, crest ${q.crest}, ${q.log.map((e) => e.what)}`);
 });
 test('softly on her: she gives, and he slides off; hard, and her eyes are open and he is out', () => {
