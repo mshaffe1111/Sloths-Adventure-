@@ -64,6 +64,8 @@ Not the moon again. **The last hour before morning, when nothing has a colour ye
 - **Today's list gives 8-9 `w8night`** (`stageBackdrops.ts`), which 8-2 has now. That line changes when the picture is made.
 
 ## Pictures, in the order I would make them
+**One still in paint, from what we own, since 12-24:** `reference/qa-reports/ENG-W89/painted-still-up.webp` and `-side.webp`; what is missing, picture by picture with a price (about $4.80 for all fifteen), in `painted-still.md` beside them.
+
 | For | Ours | To make |
 |---|---|---|
 | **The three little ones** | The monkey babies of 8-3 | One set for all: sits, runs with arms up, cups an ear, is carried, waves. The littlest also curled up, trodden flat, waking. **First, because the whole level is their faces** |
