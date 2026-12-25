@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { emptyGuideView } from '../../game/dotGuideView.ts';
 import { fadeCovered, needsUnder, type FadePiece } from './seeThrough.ts';
 
@@ -101,4 +102,12 @@ test("the hearts and the lives badge never fade past reading: over a glowing pet
     assert.equal(Number(m![1]), VITAL_MIN_OPACITY, `${piece}'s floor is VITAL_MIN_OPACITY`);
   }
   assert.ok(VITAL_MIN_OPACITY >= 0.6, 'at least 60% there');
+});
+
+test("SOMEBODY HE MUST SEE (StagePiece.mustSee) under the goal's sign: it is all but away till he is past; one beside it, or none, changes nothing; the hearts and the lives have no such rule (ENG-W6LIGHTS, 8-8 sideways)", () => {
+  const v = view(), sign = el(), p: FadePiece[] = [{ el: sign, x0: 340, y0: 10, x1: 500, y1: 60, on: false }], box = (x: number) => [{ x0: x - 34, y0: 218, x1: x + 34, y1: 280 }], cls = () => (sign as unknown as { cls: Set<string> }).cls;
+  assert.equal(fadeCovered(v, p), 0); assert.ok(!cls().has('vh-clear'));
+  v.mustSee = box(1000 + 420 / 0.75); assert.equal(fadeCovered(v, p), 1); assert.ok(cls().has('vh-clear')); assert.ok(!cls().has('vh-see'));
+  v.mustSee = box(1000 + 620 / 0.75); assert.equal(fadeCovered(v, p), 0); assert.ok(!cls().has('vh-clear')); v.mustSee = []; assert.equal(fadeCovered(v, p), 0);
+  const css = readFileSync(new URL('./hud.css', import.meta.url), 'utf8'), rules = css.split('}').filter((q) => q.includes('.vh-clear')); assert.equal(rules.length, 1); assert.match(rules[0], /\.vh-goal\.vh-clear/); assert.ok(css.indexOf('.vh-goal.vh-clear') > css.indexOf('.vh-goal.vh-see'), 'the last word');
 });

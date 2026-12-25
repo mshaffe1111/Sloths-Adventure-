@@ -34,9 +34,11 @@ export interface MusicState {
   /** a HUM stage (3-4, ENG-34C: its threads play the tune): the layers of the live band under him (game/humMusic.ts), 0 the hum alone.
    *  The recorded piece rests there (every part 0: its key is not the tune's), the band is his. null (and unset): any other stage */
   band?: number | null;
+  /** how full the piece is (a stage's piece asks for it: StagePiece.music): 1, null and unset the whole of it, and down to 0 its tune alone */
+  full?: number | null;
 }
 
-export const CALM: MusicState = { danger: 0, dark: 0, exit: 0, puzzle: 0, boss: 0, mood: null, band: null };
+export const CALM: MusicState = { danger: 0, dark: 0, exit: 0, puzzle: 0, boss: 0, mood: null, band: null, full: null };
 
 /** the stage is a hum stage: its own music is the live band (game/humMusic.ts), and the recorded piece rests */
 export const humBand = (s: MusicState): boolean => s.band !== null && s.band !== undefined;
@@ -91,8 +93,12 @@ export function layerMix(role: Role, s: MusicState): number {
   if (s.mood === 'sad') m *= ({ perc: 0, stab: 0, drive: 0, counter: 0.3, color: 0.45, low: 0.6, boss: 0 } as Partial<Record<Role, number>>)[role] ?? 1;
   else if (s.mood === 'tense') m *= ({ lead: 0.35, counter: 0, color: 0.4, perc: 0.6, stab: 0.5 } as Partial<Record<Role, number>>)[role] ?? 1;
   else if (s.mood === 'warm') m *= ({ perc: 0.3, stab: 0.3, drive: 0, boss: 0, low: 0.9 } as Partial<Record<Role, number>>)[role] ?? 1;
+  // thinner and thinner: first the drums, then the figures, the bass, and of the chords a breath is left under the tune
+  if (typeof s.full === 'number') { const [from, to, left] = THINS[role] ?? [0, -1, 1]; m *= left + (1 - left) * clamp01((s.full - to) / (from - to)); }
   return clamp01(m);
 }
+/** a part begins to go at `from` (MusicState.full), is gone at `to`, and so much of it stays */
+const THINS: Partial<Record<Role, readonly [from: number, to: number, left: number]>> = { perc: [1, 0.6, 0], stab: [1, 0.6, 0], counter: [0.85, 0.4, 0], color: [0.8, 0.3, 0], low: [0.6, 0.1, 0], bed: [0.5, 0, 0.3] };
 
 /** how much fuller (+) or emptier (-) the state makes the piece: added to its intensity before the intensity gates are read */
 export function intensityLift(s: MusicState): number {
@@ -128,6 +134,7 @@ export function stepState(cur: MusicState, target: MusicState): MusicState {
     boss: target.boss,
     mood: target.mood,
     band: target.band ?? null,
+    full: typeof target.full === 'number' || typeof cur.full === 'number' ? ease(cur.full ?? 1, target.full ?? 1) : null,
   };
 }
 
