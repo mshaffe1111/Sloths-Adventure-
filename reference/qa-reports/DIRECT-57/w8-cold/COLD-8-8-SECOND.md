@@ -28,3 +28,10 @@
 ## Not worse, but you should know
 - **On Easy the monkey gave no leaf**, both times: she opened one eye and slept on. The cat gave the cap. The owl's feather set off as I left and did not reach the nest. So an Easy child who goes gently can bring the armadillo to bed with a cap only. I cannot say if the first version did the same.
 - On Easy, in the second tree, I touched nothing for 17 s and four of the five had gone to bed without me; only the pretender was left. Kind to a small child, perhaps too kind.
+
+# Third look, 3:12 PM: YES
+
+`fdea0c83599f2366a55d36a711a7c07a98d6f779`. **The gray pipe is gone. May Matt have it: yes.**
+What I called an arm is now plainly her tail: painted fur, a brush at its end, and it comes up from under her own blanket and lays the leaf on the armadillo (`look3-the-tail.jpg`, phone sharpness).
+Played on Normal, start to end, upright and sideways. The owl, the cat's face, the armadillo, the leaf on the nest and the feather are all right there too. Not replayed on this version: Easy. In the two files I read of the four that changed since the last one there is only drawing.
+Still open, none of them a reason to wait: from the ground, walking at the pretender does nothing; on Easy the monkey gives no leaf to a child who goes gently.
