@@ -105,6 +105,18 @@ def pack_audio(dist: Path) -> None:
         (dist / 'index.html').write_text(html.replace('<head>', '<head>\n    ' + shim, 1))
 
 
+def own_files_only(dist: Path) -> int:
+    """the levels' lists (stage-files.json) name only what is a file of its own in this build: a sound now in a pack, a picture inlined, loses
+    its name and is never fetched ahead (the whole 15 MB pack would come for it). How many names are left"""
+    f = dist / 'stage-files.json'
+    if not f.exists():
+        return 0
+    lists = json.loads(f.read_text())
+    lists['files'] = [n if n and (dist / 'assets' / n).is_file() else '' for n in lists['files']]
+    f.write_text(json.dumps(lists, separators=(',', ':')))
+    return sum(bool(n) for n in lists['files'])
+
+
 def room_problems(dist: Path, max_files: int = MAX_FILES, min_room: int = MIN_ROOM, max_file_mb: float = MAX_FILE_MB) -> list:
     """what keeps this build from publishing with room to spare: over the cap, under MIN_ROOM free, or a file over MAX_FILE_MB"""
     out = []
@@ -232,6 +244,7 @@ def main(argv: list, here: Path = HERE, build=vite_build, guard=main_guard) -> i
         return 1
     build()
     pack_audio(dist)
+    print(f'test link: {own_files_only(dist)} files of the levels can be fetched ahead')
     return finish(here, note)
 
 
