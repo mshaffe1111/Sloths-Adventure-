@@ -4,6 +4,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { count, DREAM, letGo, petals, TAPIR, under } from './dream.ts';
 import { dreamWalk } from './dreamPlays.ts';
+import { helpAllows } from './dotGuideHelp.ts';
+import { engineGuideLine } from './dotLines.ts';
 import { BRIDGE_AT, FIRST, LEDGE, level82Layout, SECOND } from './direct/level82.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { DREAM_TOY, dreamLayout, type DreamWay } from './direct/dreamHarness.ts';
@@ -369,11 +371,16 @@ test('the mango before the trunk: the tapir smells it only once HE is on the bou
 });
 test('only who is lost is told: by the first flower, awake, and asleep, one line each, once; a hand that finds its way hears none, and the toy says none', () => {
   type W = { set(host: unknown, w: string): void; guided: boolean; hung: Set<number>; step(dt: number, host: unknown): void };
-  const t = level(), W = t.h as unknown as W, B = t.h.row.blooms, said: string[] = [], e = t.sim.e as unknown as { guide: (...a: unknown[]) => void }; e.guide = (text) => { said.push(String(text)); };
+  const t = level(), W = t.h as unknown as W, B = t.h.row.blooms, said: string[] = [], e = t.sim.e as unknown as { guide: (...a: unknown[]) => void }; e.guide = (text, _s, o) => {
+    said.push(String(text)); const l = engineGuideLine(String(text), '8-2', o as Parameters<typeof engineGuideLine>[2]); assert.ok(l && helpAllows(l, 'reminders', new Set()) && helpAllows(l, 'teach', new Set()), `not said on Tips, the setting a child has: ${l?.key}`); assert.ok(!helpAllows(l, 'quiet', new Set()));
+  };
   t.h.hangs = null; t.sim.stand(3100, 3498); t.run(20); assert.deepEqual(said, [], 'the toy has no guide');
   W.guided = true; t.sim.stand(700, 4128); t.run(20); assert.deepEqual(said, [], 'he is not at the flower yet');
   t.sim.stand(3100, 3498); t.run(11); assert.deepEqual(said, []); t.run(2); assert.deepEqual(said, [LOST.says.first]);
   W.hung.add(0); (W as unknown as { lost: number }).lost = 0; t.run(29); assert.equal(said.length, 1); t.run(2); assert.deepEqual(said.slice(1), [LOST.says.awake]); t.run(40); assert.equal(said.length, 2, 'once');
+  // (what still waits its turn as he gets on is taken back: "Sleep on it." came up over him asleep)
+  const shut: string[] = [], cb = (t.sim.e as unknown as { callbacks: { onGuide?: (...a: unknown[]) => void } }).callbacks, was = cb.onGuide; cb.onGuide = (...a) => { const o = a[3] as { closes?: string } | undefined; if (o?.closes) shut.push(o.closes); was?.(...a); };
+  t.run(1); assert.deepEqual(shut, []); W.set(t.sim.e, 'dream'); t.run(0.1); assert.deepEqual(shut, [LOST.about]); W.set(t.sim.e, 'awake'); t.run(0.1); assert.equal(shut.length, 1, 'nothing waits any more');
   const u = asleepAt(9640, 1722), heard: string[] = []; (u.sim.e as unknown as { guide: (...a: unknown[]) => void }).guide = (text) => { heard.push(String(text)); }; Object.assign(u.h as unknown as W, { guided: true }); (u.h as unknown as W).hung.add(0); u.run(31); assert.deepEqual(heard, [LOST.says.dream]); assert.ok(B.length > 1);
   for (const s of Object.values(LOST.says)) assert.ok(s.split(' ').length <= 12);
 });

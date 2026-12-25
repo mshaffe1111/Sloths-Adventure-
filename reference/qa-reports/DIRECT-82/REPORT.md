@@ -2,6 +2,13 @@
 **No person has played it.** W8-PITCH-2 played the gray level (5c6d893e3, YES) and the paint up to the mountain (a4fd3bd15: hops YES, paint not yet, for dark patches in the rock; they are gone).
 Toy: `python3 tools/testlink/build.py --toy w82`. The paint: `reference/art/w8-blooms/NOTE.md`. $0.
 
+## Looked at on the screen: who is lost, and the stars (3:41 PM ET, 12-25)
+
+- `who-is-lost.jpg`: Dot's three lines, both ways up. **They had never been said:** on Tips, the setting a child has, the game lets only a key that begins `struggle:lost` through, and mine did not. The test asks the setting now.
+- **Late is worse than lost:** "Sleep on it." waited its turn and came up over him asleep. As he gets on, what still waits is taken back (`PieceHost.helped`, over the guide's own closeAbout). Not said once in 30 s, both ways up.
+- The game's general "Try over here." is quiet here (`StagePiece.helps`): to and fro is how this is played.
+- `two-stars-three-stars.jpg`: 14 petals two stars, 16 three, both ways up. He was set from petal to petal by a script for these, so their times mean nothing.
+
 ## In its place in the game (3:21 PM ET, 12-25)
 
 - **8-2 is on World 8's list** (a61012fee, one commit), with main 0.10.25 and ENG-W6MUD's e823ab22f under it. Nothing is counted, no clock. Third star: 15 of the 20 petals. The words are the lead's picks; three short lines for who is lost, and for nobody else.

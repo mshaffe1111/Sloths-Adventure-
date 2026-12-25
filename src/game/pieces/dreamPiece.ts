@@ -24,7 +24,7 @@ const LOOK = {
   hill: { sky: '#8fae7a', far: '#9cba86', bough: '#e6def6', top: '#fff6d8', trunk: '#4a4744', line: 'rgba(38, 50, 38, 0.45)' },
 } as const;
 /** Dot's help for who is lost: so long by the first flower without hanging in it, so long later with no new flower (s); so near the first one (px) */
-export const LOST = { first: 12, after: 30, by: 700, says: { first: 'Hop up into the flower and hang on.', awake: 'No way on? Sleep on it.', dream: 'No way on? Wake up.' } } as const;
+export const LOST = { about: 'dream', first: 12, after: 30, by: 700, says: { first: 'Hop up into the flower and hang on.', awake: 'No way on? Sleep on it.', dream: 'No way on? Wake up.' } } as const;
 /** how long Dot flies ahead to her bough (s) */
 const FLIES = 0.9;
 /** how tall he is drawn (px); the engine's box is 48 */
@@ -646,14 +646,19 @@ export class DreamPiece implements StagePiece {
     for (const d of [-62, 62]) { const x = D.eyes[0] + d, y = D.eyes[1]; c.fillStyle = '#ff9a2e'; c.beginPath(); c.ellipse(x, y, 52, 52 * u, 0, 0, 7); c.fill(); c.fillStyle = '#14141c'; c.beginPath(); c.ellipse(x - 12, y + 6 * u, 19, 21 * u, 0, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(x - 18, y - 4 * u, 5 * u, 0, 7); c.fill(); }
   }
   /** ONLY WHO IS LOST IS TOLD (the lead's words, 12-25): no flower he has not hung in yet for `LOST.after` s, and he hangs in none: one short line by Dot, each once. Never on the mountain, nor after it */
-  private readonly hung = new Set<number>(); private lost = 0;
+  private readonly hung = new Set<number>(); private lost = 0; private toldAt = ''; private lostTold = false;
   private lostHelp(dt: number, host: PieceHost) {
-    if (!this.guided || this.woke || this.world === 'hill') { this.lost = 0; return; }
+    if (!this.guided) return;
+    // (a line that has waited its turn is not said once he has got on: "Sleep on it." came up over him asleep)
+    const now = this.hangs ? `hangs ${this.hangs.i}` : this.world; if (now !== this.toldAt) { if (this.toldAt && this.lostTold) { host.helped?.(LOST.about); this.lostTold = false; } this.toldAt = now; }
+    if (this.woke || this.world === 'hill') { this.lost = 0; return; }
     if (this.hangs) { const i = this.hangs.i; if (!this.hung.has(i)) { this.hung.add(i); this.lost = 0; } return; }
     const first = !this.hung.size; if (first && Math.abs(host.player.x - this.row.blooms[0].x) > LOST.by) { this.lost = 0; return; }
     const was = this.lost, after = first ? LOST.first : LOST.after; this.lost += dt;
-    if (was < after && this.lost >= after) host.help?.(first ? LOST.says.first : this.world === 'dream' ? LOST.says.dream : LOST.says.awake, { key: `lost:dream:${first ? 'first' : this.world}` });
+    if (was < after && this.lost >= after) { this.lostTold = true; host.help?.(first ? LOST.says.first : this.world === 'dream' ? LOST.says.dream : LOST.says.awake, { key: `struggle:lost:dream:${first ? 'first' : this.world}`, about: LOST.about }); }
   }
+  /** its general help ("Try over here.") stays quiet: to go to and fro, asleep and awake, is how this is played (StagePiece.helps) */
+  get helps(): true | undefined { return this.guided ? true : undefined; }
   /** in the level itself Dot is the guide, by his shoulder: she flies ahead to her bough as he comes near it, so there is ever one of her; far from it she is by him again. (s) since she flew; -1, she is by him */
   private flown = -1; private readonly flies = { x: 0, y: 0 };
   private dotFlies(dt: number, p: PieceHost['player']) {
