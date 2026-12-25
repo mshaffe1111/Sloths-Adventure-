@@ -49,7 +49,7 @@ export class MonarchRound extends Monarch {
   tells = false; private lands = 0; private told = false;
   /** times she has read by him; and this time a second page sticks out of her book, which she will put back: he shut them early */
   visits = 0; teases = false;
-  /** HOW ONE GETS TWO, once: after his first single page, while two may still be had, the next flight he watches asleep to its end has a thumb beside her ring, that comes off the glass just before she is there, and two pages */
+  /** HOW ONE GETS TWO, once: after his first single page, while two may still be had, the next flight he watches asleep to its end has himself in it at her ring, who shuts his eyes just before she is there, and two pages */
   how: 'no' | 'on' | 'done' = 'no'; howAt = 0; /** since she was there (s) */ howT = 0;
   private lifted = Infinity;
   constructor(row: MonarchRow, easy: boolean) { super(row, easy); const q = this.stop(this.stops.length - 1); this.x = q.x; this.y = q.y; }

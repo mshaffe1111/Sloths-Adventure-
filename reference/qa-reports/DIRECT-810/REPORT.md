@@ -28,7 +28,7 @@ Three pages (Easy two): she comes from ahead, then from behind, then from above,
 
 ## For Matt's page (after W8-PITCH-1's and DIRECT-64's plays, both YES)
 - **A forgotten second finger** keeps no eyes open (`src/game/restingFinger.ts`): one that has lain still since before the other lifted counts as not there, till it pushes or comes down anew; nor does one at the phone's side edge that only lies there. By real touches: eyes shut and she stays, 12 of 12: left, right and at the edge, down before the thumb or after it, both ways up. A lone thumb that rests keeps them open, as before.
-- **How:** a thumb that lifts off the glass and stays up, once a visit, under "Now. Shut." (it went down and up in half-seconds and was read as a tap); at every coming till he has once let go in time, then never again.
+- **How:** (first a drawn thumb; since 9:50 PM nothing drawn, see below) under "Now. Shut."; at every coming till he has once let go in time, then never again.
 - She turns her page half a second after the dark opens, every time.
 - **The way up for the third page:** the step he takes next is lit from end to end, with Dot's feather on it; out of the picture, a sign at the picture's edge says which way.
 
@@ -72,9 +72,20 @@ READ-2 had seen nothing of it, and played it whole, upright on Normal and sidewa
 3. **The again-button** (`the-end-and-the-button.jpg`) comes 6 s after her eyes shut, at the bottom, clear of the two of them.
 4. **Easy reads her last line**: rounds two and three leave out their first page there; round one keeps its first.
 5. **Every page is on her in round two.** Who let go before she came was shown none (her count of pages stood at 0). Mine, and a test holds it now.
-6. **The thumb comes OFF the glass** (`the-thumb-comes-off.jpg`): it lies there already, on a spot of light; it goes up and away, once; an arrow says which way. No ring runs out any more: that is how a tap is drawn.
-7. W8-PITCH-1, who said YES to all three rounds of 565269efd, asked for two more. **How one gets two pages** is shown once (`round-three-how-two.jpg`), in his dream, after his first single page: a thumb by her ring comes off the glass just before she is there, and two pages come. Whoever opens his eyes before that sees it another time. Not on Easy: there only one page is left by then, and two cannot be had. **On Easy round three** she flies a quarter slower and sits 0.7 s at each ring (once round 13 s; Normal 10 s).
+6. **Nothing is drawn for his thumb any more**: no finger, no ring, no dot (Matt, 10-26 and 10-29). READ-2 had read the drawn thumb as a press. "Now. Shut." is said by Dot, her feathers, and his own lids that nod. The dot that told a sleeper to put his thumb back is gone too: his lids open a crack by themselves and fall shut again (`he-stirs-in-his-sleep.jpg`), after 3.2 s the first time, later 6 s, every 3 s.
+7. W8-PITCH-1, who said YES to all three rounds of 565269efd, asked for two more. **How one gets two pages** is shown once (`round-three-how-two.jpg`), in his dream, after his first single page: he dreams himself hanging at her ring, eyes open, Dot beside him; her feathers go white, his eyes shut, she is beside him, and there are two pages. Whoever opens his eyes before that sees it another time. Not on Easy: there only one page is left by then, and two cannot be had. **On Easy round three** she flies a quarter slower and sits 0.7 s at each ring (once round 13 s; Normal 10 s).
 8. Small: the note goes up over the bough as he drops off; the empty windows are seen on the purple; Dot's words stand over the tips of her feathers; he never hangs from beyond a bough's end; "She only stops when your eyes are shut." comes in round two only when she has just taken him.
+
+## How hard is she? 20 whole plays by a hand that does not know the fight
+`npx tsx tools/inspect/monarchTwenty.mts 20`. **What is assumed of that hand is mine; nobody has measured one**: 0.3 s late, give or take 0.1, up to 25 px off; at her first visit it only looks; the next it gets wrong every second time (its thumb stays on), from then on every tenth; four times in ten it waits for white; by her in the dream it stands about up to 2 s.
+```
+normal won 20 of 20 | hearts a play 2.0 in the middle 2 least 0 most 5 | whole lives lost (5 in one round) 0
+  round 1 hearts 0.7 most 2 visits 4.3 time 45.6 s
+  round 2 hearts 0.8 most 2 visits 4.3 time 53.9 s
+  round 3 hearts 0.6 most 2 visits 4.5 time 43.5 s
+easy   won 20 of 20 | hearts a play 0.0
+```
+All of these hearts come from not letting go, none from letting go late: from 0.3 s late, white leaves 0.6 s.
 
 # The seam: from round one into round two
 **Not seen by a person yet.** `the-seam-upright.jpg` (its first picture has Dot's first line in it only because the script jumped straight to page three). Page three read, they hang there a moment; she lets go of the bough, turns over, takes him up in her feet, asleep, and is off with him; it goes dark; round two opens with her bringing him down, hanging him into the first flower, and going up again. 2.1 s and 1.0 s, no word, and then he has his hands. The same when she has carried him in round two: into the flower. Round one alone ends with her carrying him off.
