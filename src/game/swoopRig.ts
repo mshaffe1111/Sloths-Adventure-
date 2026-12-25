@@ -3,7 +3,6 @@
  * by both hands from two thin stems. Shut, it is a furled umbrella held in his hands and pointing behind him while he dives head down; thrown open it snaps past its size, the leaf is yanked
  * first and he swings through after it. Only the look: the rules and the touch line (his feet at f.y) are swoop.ts's. The leaf is a gray toy's STAND-IN, drawn by code in its final shape.
  */
-import { drawFlyingPose } from './heroSwim.ts';
 import { drawRopePose, type RopePose } from './heroRope.ts';
 import type { Flight } from './swoop.ts';
 
@@ -13,6 +12,8 @@ const HANG = 97, LEAF = { rib: 80, top: [104, 70], out: [0.085, 1.13] } as const
 const SWING = { quick: 10.5, damp: 0.4, trail: 0.5, snap: 0.3 } as const;
 /** the leaf furls over him this long before he tips over (s) */
 const FURL = 0.1;
+/** the leaf shut, his paws on it this far apart, half (px) */
+const SHUT_APART = 11;
 /** the picture he needs over his feet: himself and the leaf (px) */
 export const RIG_OVER = HANG + LEAF.top[1] + 14;
 
@@ -63,6 +64,7 @@ export class SwoopRig {
   private hung = 1;
   /** head down, the furled leaf in his hands */
   private head = false;
+  get headDown(): boolean { return this.head; }
   private pose: RopePose = 'f1';
   private since = 0;
   /** how long the leaf has been shut (s), or -1: first it furls over him, then he tips over it head down */
@@ -74,7 +76,7 @@ export class SwoopRig {
   }
   step(dt: number, f: Flight, tumbles: number | null) {
     const a = Math.atan2(f.vy, Math.max(60, f.vx)), shut = tumbles !== null || f.mode === 'dive', sp = Math.min(1, Math.hypot(f.vx, f.vy) / 900);
-    if (!shut) this.shut = -1; else { if (this.shut < 0) this.rot = 0.35; this.shut = this.shut < 0 ? 0 : this.shut + dt; }
+    if (!shut) this.shut = -1; else { if (this.shut < 0) this.rot = -Math.PI / 2; this.shut = this.shut < 0 ? 0 : this.shut + dt; }
     const tips = tumbles !== null || this.shut > FURL;
     if (tips) this.rot = tumbles ?? this.rot + (Math.max(0.7, Math.min(1.42, a)) - this.rot) * Math.min(1, dt * 15);
     // (the leaf is quick, he comes after it)
@@ -93,9 +95,11 @@ export class SwoopRig {
   /** him and the leaf; false until his pictures have loaded */
   draw(ctx: CanvasRenderingContext2D, x: number, y: number, t: number): boolean {
     if (this.head) {
-      // head down, the furled leaf in his hands under his chest, pointing back past his feet
-      ctx.save(); ctx.translate(x, y - 34); ctx.rotate(this.rot); ctx.translate(2, 15); ctx.rotate(-Math.PI / 2 - 0.2); drawCanopy(ctx, this.open, 1.5); ctx.restore();
-      return drawFlyingPose(ctx, x, y - 34, this.rot, 1.05, 0.96, 4);
+      // HEAD DOWN, and still holding it over his head with both paws, shut like an umbrella: it goes before him, never on his back (Matt: "more like a parachute and not strapped to its back"). He and the
+      // leaf tip over together, round his middle
+      const paws = -(HANG - 34);
+      ctx.save(); ctx.translate(x, y - 34); ctx.rotate(this.rot + Math.PI / 2); ctx.save(); ctx.translate(0, paws); drawCanopy(ctx, this.open, SHUT_APART); ctx.restore();
+      const drawn = drawRopePose(ctx, 'f1', 0, paws, 0.06 * Math.sin(t * 9)); ctx.restore(); return drawn;
     }
     const big = 1 + SWING.snap * Math.sin(Math.min(1, this.snap) * Math.PI * 0.5) * (this.open > 0.6 ? 1 : 0), gx = x + (1 - this.hung) * 8, gy = y - 34 - (HANG - 34) * this.hung, apart = this.pose === 'f1' ? 15 : 3;
     ctx.save(); ctx.translate(gx, gy); ctx.rotate(this.lean + Math.sin(t * 2.1) * 0.03); ctx.scale(big, big); drawCanopy(ctx, this.open, apart / big, this.snap > 0 ? Math.sin(t * 40) : 0.3 * Math.sin(t * 5), this.swing - this.lean); ctx.restore();

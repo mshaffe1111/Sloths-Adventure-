@@ -16,8 +16,10 @@ import { drawNearWindow, QUIET, type Watcher } from '../swoopQuiet.ts';
 import { darkAt, drawCover, drawFoot, drawGrowingLeaf, drawLaidLeaf, ENDS } from '../swoopEnds.ts';
 import { bedsOn, crestsOf, dipOf, leapFrom, newFlight, SLEEPER, SWOOP, swoopStep, treetopsOf, type Crest, type Flight, type SwoopEvent, type SwoopRow, type Treetops } from '../swoop.ts';
 import { shadowAt, shadowWay, type WayPoint } from '../swoopShadow.ts';
+import { breathReady } from '../swoopBreathArt.ts';
 import { farReady, paintBough } from '../swoopFar.ts';
 import { greatReady } from '../swoopGreat.ts';
+import { hemReady, layRim } from '../swoopTops.ts';
 import { kinOf, sleepersReady } from '../swoopSleepers.ts';
 import { drawBedLight, drawBigShadow, drawGap, drawHanging, drawOwnShadow, paintOwnShadow, HANG, HANGS_SHORT, drawMistShadow, drawMistSleepers, drawMoonStone, drawSleeper, drawTreetops, drawWindow, sketchHills, sketchMoon, warmTreetops } from '../swoopArt.ts';
 
@@ -62,6 +64,8 @@ const HOME = [0, 7, 12] as const, DOOR = [7, 12, 16] as const, WOKE = [-5, -4] a
 const notes = (all: readonly number[]): void => { for (const n of all) sound.playRoadStep(n); };
 /** LOST IN THE SAME VALLEY so often, air rises out of it, so much; and after so many more, all of it (swoop.ts SWOOP.air; W8-PITCH-2 lost 25 in one valley, the lead: "quietly") */
 const AIR = { after: 3, some: 0.65, all: 5 } as const;
+/** how deep into the leaves he is still seen (px) */
+const INTO = 30;
 /** he is up on a dead top if he comes this near its middle, at most this much under its tip or over it (px), and not faster up than this (px/s) */
 const MAST = { wide: 58, short: 45, over: 45, fast: 420 } as const;
 /** somebody asleep: where, on which crown (or in which wave's dip), and when he woke */
@@ -147,7 +151,7 @@ export class SwoopPiece implements StagePiece {
     this.masts = this.crests.flatMap((c) => (c.mast ? [{ x: c.x + c.mast[0], y: c.y - c.mast[1], foot: this.tops.at(c.x + c.mast[0]), found: NaN }] : []));
   }
   exit() { notes(DOOR); }
-  settle() { if (!this.gray) { warmTreetops(this.row); sleepersReady(); greatReady(); farReady(); } warmHeroRope(); }
+  settle() { if (!this.gray) { warmTreetops(this.row); sleepersReady(); greatReady(); farReady(); breathReady(); } warmHeroRope(); }
   step(dt: number, host: PieceHost) {
     // (he is wide awake, and quiet: no great yawn, arms up and mouth open, among a hundred who sleep)
     stayAwake(host.t);
@@ -342,7 +346,11 @@ export class SwoopPiece implements StagePiece {
   backdropLow(): number { return 1; }
   drawHero(ctx: CanvasRenderingContext2D): boolean {
     if (this.done || this.part === 'walks' || this.part === 'foot' || (this.f.mode === 'perch' && !this.back)) return false;
-    return this.rig.draw(ctx, this.f.x, this.f.y, this.t);
+    const f = this.f, low = f.y + 110;
+    if (!this.rig.headDown || low < this.tops.at(f.x) || low < this.tops.at(f.x + 90)) return this.rig.draw(ctx, f.x, f.y, this.t);
+    // (head first INTO the leaves, not over them: what is deeper than his feet go is out of sight)
+    ctx.save(); ctx.beginPath(); ctx.moveTo(f.x - 200, f.y - 400); for (let x = f.x - 200; x <= f.x + 200; x += 20) ctx.lineTo(x, Math.max(f.y - 400, this.tops.at(x) + INTO)); ctx.lineTo(f.x + 200, f.y - 400); ctx.closePath(); ctx.clip();
+    const drawn = this.rig.draw(ctx, f.x, f.y, this.t); ctx.restore(); return drawn;
   }
   /** the second shadow as he is now, or null: it is not here yet, or gone. From a quiet place on only once he is in the air again: the window first, then the shadow */
   other(): WayPoint | null { return this.way && Number.isNaN(this.up) && this.crest >= this.row.shadow! - (this.crests[this.row.shadow!].quiet ? 0 : 1) && this.f.x > this.way[0].x - 260 && Number.isNaN(this.home) && !this.back && !(this.crests[this.crest].quiet && this.f.mode === 'perch') ? shadowAt(this.way, this.f.x) : null; }
@@ -383,6 +391,11 @@ export class SwoopPiece implements StagePiece {
       // (standing he holds it furled by its stalk, like an umbrella)
       if (f.mode === 'perch' && !this.back && this.part !== 'walks' && this.part !== 'lays') { ctx.save(); ctx.translate(f.x + 17, f.y - 26); ctx.rotate(0.12); ctx.scale(0.86, 0.86); drawCanopy(ctx, this.rig.open, 1.5); ctx.restore(); }
       return;
+    }
+    // (head first in the leaves: they close round him)
+    if (this.back && !this.back.up && this.rig.headDown) {
+      if (!this.gray && hemReady()) layRim(ctx, f.x - 44, f.x + 96, (x) => this.tops.at(x) + INTO - 12);
+      else for (let i = 0; i < 7; i++) { const x = f.x - 26 + i * 13, y = this.tops.at(x) + INTO - 2 + ((i * 5) % 7); drawLeafBit(ctx, 'green', i * 5 + 2, x, y, 19, i * 2.1, 0.8, 1); }
     }
     for (const b of this.bits) { const q = host.t - b.at; drawLeafBit(ctx, 'green', b.c, b.x + b.vx * q, b.y + b.vy * q + 260 * q * q, 17, b.r + q * 6, Math.abs(Math.cos(b.r + q * 7)), Math.max(0, 1 - q / 1.1)); }
     // (the air past him as he drops and as he is swung round)

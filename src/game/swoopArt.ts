@@ -3,7 +3,7 @@
  */
 import { bedsOn, crestsOf, SWOOP_ENDS, treetopsOf, type Crest, type SwoopRow, type Treetops } from './swoop.ts';
 import { hemReady, layHem } from './swoopTops.ts';
-import { farReady, paintWindow } from './swoopFar.ts';
+import { farReady, paintWindow, sheStands } from './swoopFar.ts';
 import { greatReady, paintBed, paintGreat } from './swoopGreat.ts';
 import { paintSleeper, sleepersReady, type Kin } from './swoopSleepers.ts';
 
@@ -194,10 +194,13 @@ export function drawBigShadow(ctx: CanvasRenderingContext2D, T: Treetops, x: num
 }
 /** THE BIG ONE IS A BAT (the lead, 12-24; in 8-10 she says so): one half of its outline from between the ears to the tail, spread and folded, x out from its middle, its head up the page */
 const BAT = {
-  ear: [[2, -58], [7, -80], [14, -62]], cheek: [16, -48], neck: [9, -38],
+  // (a small round head, two small points set apart: ART-W6's outline of her, swoopFar.ts sheStands; upright ears on a broad cape would be somebody else)
+  top: -64, ear: [[6.4, -62.6], [16.6, -74], [15.8, -63]], cheek: [14.4, -51], neck: [12.4, -40.4],
   /** the wing's wrist, its pointed tip, the fingers' ends along the lower edge, the tail */
   spread: { wrist: [64, -70], tip: [152, -8], fingers: [[106, 24], [66, 32], [30, 38]], tail: [0, 58] },
-  folded: { wrist: [27, -26], tip: [15, 82], fingers: [[11, 62], [8, 57], [4, 52]], tail: [0, 48] },
+  folded: { wrist: [23, -47], tip: [14.6, 69], fingers: [[9.4, 70], [6, 74.6], [3, 78.5]], tail: [0, 76] },
+  /** folded, the skin lies round her: this is how far out it is pulled on its way from wrist to tip */
+  cape: [33, -4],
 } as const;
 /** the outline of the bat: `open` 1 its wings spread, 0.2 and less folded along it */
 function wings(ctx: CanvasRenderingContext2D, open: number): void {
@@ -206,10 +209,10 @@ function wings(ctx: CanvasRenderingContext2D, open: number): void {
   ctx.beginPath();
   for (const s of [1, -1]) {
     const to = (x: number, y: number) => ctx.lineTo(s * x, y), bow = (cx: number, cy: number, x: number, y: number) => ctx.quadraticCurveTo(s * cx, cy, s * x, y);
-    ctx.moveTo(0, -57); to(BAT.ear[0][0], BAT.ear[0][1]); to(BAT.ear[1][0], BAT.ear[1][1]); to(BAT.ear[2][0], BAT.ear[2][1]);
+    ctx.moveTo(0, BAT.top); to(BAT.ear[0][0], BAT.ear[0][1]); to(BAT.ear[1][0], BAT.ear[1][1]); to(BAT.ear[2][0], BAT.ear[2][1]);
     bow(BAT.cheek[0] + 3, BAT.cheek[1] - 4, BAT.cheek[0], BAT.cheek[1]); bow(BAT.neck[0] + 4, BAT.neck[1] - 2, BAT.neck[0], BAT.neck[1]);
     bow((BAT.neck[0] + wrist[0]) / 2, (BAT.neck[1] + wrist[1]) / 2 + 9 * k, wrist[0], wrist[1]);
-    bow(wrist[0] + (tip[0] - wrist[0]) * 0.55, wrist[1] + (tip[1] - wrist[1]) * (0.12 + 0.3 * (1 - k)), tip[0], tip[1]);
+    { const [bx, by] = at([S.wrist[0] + (S.tip[0] - S.wrist[0]) * 0.55, S.wrist[1] + (S.tip[1] - S.wrist[1]) * 0.12], BAT.cape); bow(bx, by, tip[0], tip[1]); }
     // (the skin hung between the fingers: scallops)
     let from = tip; for (const e of ends) { const mx = (from[0] + e[0]) / 2, my = (from[1] + e[1]) / 2; bow(mx + (wrist[0] - mx) * 0.2 * k, my + (wrist[1] - my) * 0.26 * k, e[0], e[1]); from = e; }
   }
@@ -226,7 +229,9 @@ export function drawMoonStone(ctx: CanvasRenderingContext2D, x: number, y: numbe
 export function drawHanging(ctx: CanvasRenderingContext2D, x: number, y: number, up: number, home: number, his: number, H: { readonly [k in keyof typeof HANG]: number } = HANG): void {
   const k = (since: number, from: number, over: number) => { const u = Math.max(0, Math.min(1, (since - from) / over)) || 0; return u * u * (3 - 2 * u); }, here = k(up, 0.15, 0.5) * (1 - k(home, H.till, H.gone));
   ctx.save();
-  if (!Number.isNaN(his)) { ctx.fillStyle = 'rgba(12, 18, 26, 0.55)'; ctx.beginPath(); ctx.ellipse(his - 34, y - 62, 24, 36, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(his - 30, y - 106, 21, 0, 7); ctx.fill(); }
+  // (gone from up there, and then somebody stands behind him: twice as tall as he is, only a shadow)
+  const stands = Number.isNaN(his) ? 0 : k(home, H.till + H.gone * 0.6, 0.9);
+  if (stands > 0) { ctx.save(); ctx.translate(his - 25, y - 82); ctx.scale(1.08, 1.08); sheStands(ctx); ctx.fillStyle = `rgba(12, 18, 26, ${(0.55 * stands).toFixed(3)})`; ctx.fill(); ctx.restore(); }
   if (here > 0) {
     // (up the trunk with three beats, its head up; then over, head down, and folded)
     const rise = k(up, 0, H.climbs), over = k(up, H.climbs, H.turns), folds = k(up, H.climbs + H.turns * 0.6, H.up), beat = Math.sin(Math.min(up, H.climbs) * 11) * (1 - over);
@@ -268,7 +273,7 @@ export function drawBedLight(ctx: CanvasRenderingContext2D, c: Crest, call = 0, 
 export function drawWindow(ctx: CanvasRenderingContext2D, c: Crest, on: number, high: number, t: number, flat = false): void {
   const k = Math.max(0, Math.min(1, (high - 40) / 80)) * Math.max(0, Math.min(1, (on + 160) / 120)) * Math.max(0, Math.min(1, (760 - on) / 160));
   const step = 11 * 0.5, u = (t % (2 * step)) / step, walk = u < 1 ? u : 2 - u, g = ctx.globalAlpha;
-  if (!flat && farReady()) return paintWindow(ctx, c.x - 330, c.y - 130, k, walk, Math.abs(Math.sin(t * Math.PI * 2)) * 1.5);
+  if (!flat && farReady()) return paintWindow(ctx, c.x - 330, c.y - 130, k, t);
   ctx.save(); ctx.translate(c.x - 330, c.y - 130);
   // (the far tree it is in, always there)
   ctx.fillStyle = flat ? SKETCH.far : '#141d2b'; ctx.beginPath(); ctx.moveTo(-62, 900); ctx.quadraticCurveTo(-48, 60, -78, -70); ctx.quadraticCurveTo(0, -150, 78, -70); ctx.quadraticCurveTo(48, 60, 66, 900); ctx.fill();

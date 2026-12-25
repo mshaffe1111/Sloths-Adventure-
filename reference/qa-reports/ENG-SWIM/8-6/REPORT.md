@@ -3,6 +3,15 @@
 On Matt's phone: the fifth hash, 7:16 PM, code `2a9d450144951fb69a2edbb18e5c0d0ad9dd1605` on t-eng-swim. The section just below is newer and not on his phone. Page: `python3 tools/testlink/build.py --toy w86`. It opens on the PLAIN GRAY SKETCH (no paint, no bar, no hearts); the switch has six empty waves, landing alone, on and on, and the whole flight on the painted wood for the workshop.
 Pictures: `last-bed.webp` (from the last crest to the end, both ways up), `dips-sideways.webp` (the two dips with sleepers, the phone turned), `sketch-upright.webp`, `sketch-sideways.webp`, `whole-upright.webp` (painted, the big shadow still a butterfly in it), `parachute.jpg`. Numbers: `hands.txt`.
 
+## The leaf in his paws, her shadow behind him, ART-W6's window and breath (10:08 PM)
+b01992a5d joined. Pictures: `leaf-in-his-paws.webp`, `ending.webp` (new), `quiet-place-painted.webp`.
+- **He never lets go of the leaf, and it is never on his back** (Matt: "more like a parachute and not strapped to its back"). In the dive it used to trail behind him. Now it shuts over his head and he tips over with it, both paws round the stalk, the shut leaf ahead of him like an umbrella. It is one pose from sailing to diving; the jump between two poses is gone with it. Gray and painted.
+- **Too late, he goes head first INTO the leaves:** only his feet stick out, and the leaves close round him. Painted with ART-W6's own leaves.
+- **At the end somebody stands behind him:** when the hanging shadow has gone, ART-W6's outline of her, twice as tall as he is, only a shadow, while he gives the leaf. The two stacked balls were meant to be his own shadow; that one is out. The flying shadow has her head now, small and round, and folded her outline.
+- **ART-W6's window at the quiet place** moves by the same times as the gray one. Clear of the board sideways.
+- Not good yet, painted: the flying shadow on the dark leaves is hardly more than its light edge.
+- Tests: 38 files 367 pass, 0 fail. Not run: drawcheck, frame time.
+
 ## No valley holds anybody; and a thumb that lies quite still (9:59 PM)
 The lead, after W8-PITCH-2 lost 22 in 152 s with a thumb 0.22 to 0.38 s late and did not get home: that hand is the measure for an ordinary child; through any valley within 6 tries, and home in one play.
 - **Their hand is a tool now** (`neverLearns`, tools/inspect/swoopPeople.ts): it lets go over the edge, opens when it sees him a fixed height over the bottom, each time that much too late, and never learns. On the code before it stood in the valley after the first rest, or in the one with the first sleepers, for the whole five minutes, as they did.
