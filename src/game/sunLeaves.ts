@@ -38,6 +38,9 @@ export const SUN = {
   beside: { side: 42, under: 60, over: 190 },
   /** a small light on the way out wakes when he is so near (px) */
   wakesLight: 150,
+  /** THE LIGHT HE BRINGS (Carried): the small lights are so long behind him (s), reach so far (px), and lean so far toward the leaf that is next; a shut leaf opens when they have been by it so long (s). Two of
+   *  them come with him so fast (px/s), each one more that he wakes makes them so much faster, and farther from him than `far` they `hurry` (times what is over it); to the door they go ahead of him, so fast. A leaf is next if it is so near, along and up (px) */
+  lamp: { behind: 0.4, reach: 165, ahead: 70, opens: 0.5, v: 105, each: 4, far: 160, hurry: 5, kind: { far: 18, opens: 0.06, most: 3 }, first: 2, door: 900, near: 330, up: 160 },
   /** the find on its ledge is his if he comes over the ledge, on it or flying by: so far to the side, so high over it (px) */
   find: { side: 60, over: 90 },
   /** he takes a petal so near (px) */
@@ -48,8 +51,8 @@ export const SUN = {
 /** a tree: its bough never folds. `edge`: at its bough's height the shadow's edge comes no farther than here before he is at this tree; `v`, `lean`: how it comes on from here. `trunk`: a great trunk stands before
  *  the sun: its shadow, so wide, goes so far ahead of the hill's, and between the two there is light once more: what it shut opens again */
 export interface SunTree { /** THE FIRST THAT IS SEEN OF THE SHADOW is here: till now it was far behind; it lets go of the hill's foot as he stands here, and comes (SUN.wakes) */ wakes?: true; /** A QUIET PLACE: while this is his last tree the shadow comes to its place at the door and no farther, however long he stays */ rest?: true; /** however early he is, the shadow is at its place (`edge`) by the time he has looked: he sees the low way go */ comes?: true; /** (SUN.close) */ close?: true; x: number; y: number; w?: number; edge: number; v?: number; lean?: number; trunk?: { ahead: number; wide: number; /** its near edge stays where it is: a crown over the way, and the high leaves lie dark from the first */ stays?: true }; /** there is ground under the way on from here, at this height: who falls loses nothing */ ground?: number; /** the vine on the way on from here (laid by the level) */ vine?: { x: number; top: number; bottom: number } }
-export interface LeafRow { /** its middle, its top */ x: number; y: number; w?: number; way?: 'on' | 'up'; /** the tree whose question it is */ of?: number; /** it trembles so much longer than the others before it shuts (s) */ holds?: number; petal?: true; /** the last ones: they stay open when the light is gone, and shut one after another */ kept?: true }
-export interface SunRow { /** what only a leaf that folds under him can throw him up to (`tree`: whose question it hangs over): a leaf somebody tied back, and three small scratches */ find?: { x: number; y: number; tree: number }; /** in a quiet place one patch of sun lies here (`tree`: its tree). Who stands still in it has a guest: so he knows, at the end, what standing in the light is for */ nook?: { x: number; y: number; tree: number; /** the hollow trunk round it */ room: { x0: number; x1: number; y0: number; y1: number } }; /** the last patch of sun: here on the last tree's bough */ last?: { x: number; /** beyond the last leaf there is ground from here on */ land: number; /** on the way out these small lights wake as he comes by, one after another, and go along with him */ lights?: ReadonlyArray<{ x: number; y: number }> }; /** the height the lean is counted from */ floor: number; trees: readonly SunTree[]; leaves: readonly LeafRow[]; /** petals that hang free, to the side of a vine: only a leap off it, leaning, gets them (SUN.beside) */ air?: ReadonlyArray<{ x: number; y: number }>; /** he falls so far under the lowest thing by him, and is back at the last tree */ deep?: number }
+export interface LeafRow { /** its middle, its top */ x: number; y: number; w?: number; way?: 'on' | 'up'; /** the tree whose question it is */ of?: number; /** it trembles so much longer than the others before it shuts (s) */ holds?: number; petal?: true; /** the last ones: they stay open when the light is gone, and shut one after another */ kept?: true; /** on the way out: shut in the night, and open while the lights he brings are by it (SUN.lamp) */ lamp?: true }
+export interface SunRow { /** what only a leaf that folds under him can throw him up to (`tree`: whose question it hangs over): a leaf somebody tied back, and three small scratches */ find?: { x: number; y: number; tree: number }; /** in a quiet place one patch of sun lies here (`tree`: its tree). Who stands still in it has a guest: so he knows, at the end, what standing in the light is for */ nook?: { x: number; y: number; tree: number; /** the hollow trunk round it */ room: { x0: number; x1: number; y0: number; y1: number } }; /** the last patch of sun: here on the last tree's bough */ last?: { x: number; /** beyond the last leaf there is ground from here on */ land: number; /** on the way out these small lights wake as he comes by, one after another, and go along with him */ lights?: ReadonlyArray<{ x: number; y: number }>; /** the way out goes up from leaf to leaf over these boughs, the door on the last one; `low`: the long boughs under it, where a fall ends */ out?: { boughs: ReadonlyArray<{ x0: number; x1: number; y: number }>; low: ReadonlyArray<{ x0: number; x1: number; y: number }>; door: { x: number; y: number } } }; /** the height the lean is counted from */ floor: number; trees: readonly SunTree[]; leaves: readonly LeafRow[]; /** petals that hang free, to the side of a vine: only a leap off it, leaning, gets them (SUN.beside) */ air?: ReadonlyArray<{ x: number; y: number }>; /** he falls so far under the lowest thing by him, and is back at the last tree */ deep?: number }
 
 export type LeafIs = 'open' | 'folds' | 'shut';
 export interface Leaf { row: LeafRow; is: LeafIs; /** so long (s) */ t: number; /** folding, it has waited so long for him (s) */ waited: number; /** shut, it has been in the light again so long (s) */ lit?: number }
@@ -78,7 +81,28 @@ export class LastSun {
     return null;
   }
 }
+/** THE LIGHT HE BRINGS: all through the level he ran from the dark; now it is night, and the small lights he woke come along after him. A shut leaf opens where they are. Who runs ahead of them finds it shut, who waits
+ *  a breath always gets on: they come to where he stands, whatever he woke */
+export class Carried {
+  private readonly past: Array<{ x: number; y: number }> = [];
+  /** `n`: how many they are */
+  n: number = SUN.lamp.first;
+  /** how often he fell here: they keep nearer to him, and a leaf opens sooner (SUN.lamp.kind) */
+  fell = 0;
+  get kind(): number { return Math.min(this.fell, SUN.lamp.kind.most); }
+  constructor(public x: number, public y: number) {}
+  /** `him`: where he is, at the height he last stood; `next`: the leaves that are shut or open for them; `door`: he is on the door's bough, and they go there before him */
+  step(dt: number, him: { x: number; y: number }, leaves: ReadonlyArray<{ x: number; y: number }>, door: { x: number; y: number } | null): void {
+    this.past.push({ ...him }); while (this.past.length > SUN.lamp.behind / dt) this.past.shift();
+    const was = this.past[0], L = SUN.lamp, by = leaves.filter((l) => Math.abs(l.y - was.y) < L.up && Math.abs(l.x - was.x) < L.near && Math.abs(l.x - was.x) > 60), on = by.filter((l) => l.x > was.x).sort((a, b) => a.x - b.x)[0] ?? by.sort((a, b) => b.x - a.x)[0];
+    const to = door ?? { x: was.x + (on ? Math.sign(on.x - was.x) * L.ahead : 0), y: was.y }, d = Math.hypot(to.x - this.x, to.y - this.y), go = Math.min(d, (door ? L.door : L.v + L.each * (this.n - L.first) + L.hurry * Math.max(0, d - L.far + this.kind * L.kind.far)) * dt);
+    if (d > 0) { this.x += ((to.x - this.x) / d) * go; this.y += ((to.y - this.y) / d) * go; }
+  }
+  lights(x: number, y: number): boolean { return Math.hypot(x - this.x, y - this.y) < SUN.lamp.reach; }
+}
 export class Sun {
+  /** the lights he brings, from when the way out begins */
+  carried?: Carried;
   /** the shadow's foot, its lean now, and how fast it comes */
   foot: number; lean: number; v: number;
   /** the last tree he stood on */
@@ -109,7 +133,7 @@ export class Sun {
   edge(y: number): number { return this.foot - this.lean * (this.row.floor - y); }
   private footAt(t: SunTree, lean: number): number { return t.edge + lean * (this.row.floor - t.y); }
   lights(x: number, y: number): boolean { const d = x - this.edge(y), t = this.trunk; return d > 0 && !(t && d > t.ahead && d < t.ahead + t.wide); }
-  private settle(): void { for (const l of this.leaves) { if (l.row.kept) { l.is = 'shut'; l.t = 9; continue; } l.is = this.lights(l.row.x, l.row.y) ? 'open' : 'shut'; l.t = 9; l.waited = 0; } }
+  private settle(): void { for (const l of this.leaves) { if (l.row.kept || l.row.lamp) { l.is = 'shut'; l.t = 9; continue; } l.is = this.lights(l.row.x, l.row.y) ? 'open' : 'shut'; l.t = 9; l.waited = 0; } }
   /** it waits for his thumb; not where a trunk's shadow lies on his way: he waits for THAT to go by */
   private waitsFor(t: SunTree): number { return t.trunk && !t.trunk.stays ? SUN.looks : Infinity; }
   /** all as it was when he came to his last tree */
@@ -135,8 +159,9 @@ export class Sun {
     this.leaves.forEach((l, i) => {
       l.t += dt;
       if (l.row.kept) { const is = this.last?.open(this.kept.indexOf(l)) ? 'open' : 'shut'; if (l.is !== is) { l.is = is; l.t = 0; if (is === 'shut') shut.push(i); } return; }
-      const lit = this.lights(l.row.x, l.row.y);
-      if (l.is === 'open' && !lit) { l.is = 'folds'; l.t = 0; l.waited = 0; }
+      const lit = l.row.lamp ? !!this.carried?.lights(l.row.x, l.row.y) : this.lights(l.row.x, l.row.y);
+      if (l.row.lamp && l.is === 'shut') { l.lit = lit ? (l.lit ?? 0) + dt : 0; if (this.carried && l.lit > SUN.lamp.opens - this.carried.kind * SUN.lamp.kind.opens) { l.is = 'open'; l.t = 0; l.lit = 0; } }
+      else if (l.is === 'open' && !lit) { l.is = 'folds'; l.t = 0; l.waited = 0; }
       else if (l.is === 'shut' && lit) { l.lit = (l.lit ?? 0) + dt; if (!this.trunk || l.lit > SUN.late) { l.is = 'open'; l.t = 0; l.lit = 0; } }
       else if (l.is === 'folds') { if (lit) { l.is = 'open'; l.t = 9; } else if (i === over && l.t > SUN.droop + (l.row.holds ?? 0) - SUN.under && l.waited < SUN.waits) { l.waited += dt; l.t = SUN.droop + (l.row.holds ?? 0) - SUN.under; } else if (l.t >= SUN.droop + (l.row.holds ?? 0)) { l.is = 'shut'; l.t = 0; shut.push(i); } }
     });

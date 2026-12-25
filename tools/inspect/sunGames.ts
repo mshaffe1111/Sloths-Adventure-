@@ -1,12 +1,13 @@
 /** "Up or on?" played by the reading hand, five ways (sunHand.ts):  npx tsx tools/inspect/sunGames.ts [first] [plays] [style] */
 import '../../src/game/headlessDom.ts';
 import { chairToy } from '../../src/game/direct/chairsToy.ts';
+import { SUN } from '../../src/game/sunLeaves.ts';
 import { SUN_TOY, sunLayout, type SunToy } from '../../src/game/direct/sunHarness.ts';
 import type { SunPiece } from '../../src/game/pieces/sunPiece.ts';
 import { SunHand, type Style } from './sunHand.ts';
 export function sunPlay(what: SunToy, react: number, style: Style, seed: number, cap = 240, clumsy = style === 'new', setting: 'normal' | 'easy' = 'normal', looks = 0) {
   const r = chairToy(SUN_TOY, (s) => sunLayout(what, s), setting), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'sun') as unknown as SunPiece, h = new SunHand(P, react, style, seed, clumsy, looks);
-  let t = 0; for (; t < cap * 30 && (P.sun.tree < P.sun.row.trees.length - 1 || (P.sun.row.last && !(r.p.grounded && r.p.x > P.sun.row.last.land))); t++) r.frame(h.pad(r.p as never));
+  let t = 0; for (; t < cap * 30 && (P.sun.tree < P.sun.row.trees.length - 1 || (P.sun.row.last && !(r.p.grounded && r.p.x > (P.sun.row.last.out ? P.sun.row.last.out.door.x - 30 : P.sun.row.last.land)))); t++) r.frame(h.pad(r.p as never));
   const n = (w: string) => P.log.filter((q) => q.what === w).length;
   return { t: t / 30, home: t < cap * 30, falls: n('falls'), leaps: n('leaps'), still: h.most / 30, petals: P.has.size, P, h, p: r.p };
 }
@@ -45,6 +46,13 @@ export function sunFind(waits: boolean, second = 13, lean = 0, holds = false) {
   for (let t = 0; t < 60 && !(t > 6 && r.p.grounded); t++) r.frame({ press: t === 0 || t === second, jump: t < 12 || (t >= second && t < second + 14), right: holds || r.p.x < X.x - 8, left: !holds && r.p.x > X.x + 8 });
   const up = r.p.grounded && Math.abs(r.p.y - X.y) < 6; if (up) for (let t = 0; t < 20; t++) r.frame({}); const has = n('finds') > 0, next = P.sun.row.trees[X.tree + 1];
   for (let t = 0; t < 240 && P.sun.tree === X.tree && !n('falls'); t++) r.frame({ right: r.p.x < next.x - 6, left: r.p.x > next.x + 20 }); return { has, up, waited: waited / 30, on: P.sun.tree > X.tree, falls: n('falls') };
+}
+/** the way out alone, from the ground beyond the last leaf on. `hasty`: so often he does not wait for the lights; `wakes`: false: none wakes, only the two from the last tree come with him */
+export function sunOut(hasty = 0, seed = 1, react = 9, wakes = true, clumsy = false) {
+  const r = chairToy(SUN_TOY, (s) => sunLayout('level', s), 'normal'), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'sun') as unknown as SunPiece, L = P.sun.row.last!, h = new SunHand(P, react, 'read', seed, clumsy); h.hasty = hasty;
+  P.sun.reach(P.sun.row.trees.length - 1); P.sun.last!.out = 5; P.sun.last!.at = P.sun.last!.n; r.p.x = L.land + 60; r.p.y = P.sun.row.trees.at(-1)!.y; r.p.vx = r.p.vy = 0; let t = 0, ahead = 9;
+  for (; t < 120 * 30 && !(r.p.grounded && r.p.x > L.out!.door.x - 30); t++) { r.frame(h.pad(r.p as never)); if (!wakes && P.sun.carried) P.sun.carried.n = SUN.lamp.first; if (r.p.x > L.out!.door.x - 60) ahead = Math.min(ahead, P.log.some((q) => q.what === 'opens') ? 1 : 0); }
+  const n = (w: string) => P.log.filter((q) => q.what === w).length; return { t: t / 30, home: t < 3600, drops: n('drops'), falls: n('falls'), lights: n('light'), openFirst: ahead === 1, h };
 }
 /** he only hops, up and down on his first bough, for 40 s: does it get dark, and light again */
 export function sunHop() {

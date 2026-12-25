@@ -14,7 +14,7 @@ Today my quick hand takes 1:22 and W8-PITCH-1 took 1:58, start to door. I add 0:
 | **5. The quiet place** | After the trap tree, before the climb: a hollow in a great trunk, with a window to the west. The shadow waits outside. In the window lies one patch of sun, as wide as he is. **If he stands in it, thumb off, a firefly sits on his nose** and the view goes out over the whole wood, all of it going blue. He may walk straight through | 0:18 | new |
 | **6. The climb** | Four legs, two with ladders | 0:26 | as it is |
 | **7. The last sun, the star, the leaves** | Law | 0:12 | as it is |
-| **8. The way out** | The feather comes down before him. He walks past it to the gate; night, the first fireflies, one closed white flower beside the door: 8-2's | 0:12 | new |
+| **8. The way out** | He brings the light. Night; every leaf is shut. Two small lights come from the last tree, five more wake as he goes by, and all go along a little behind him; a shut leaf opens where they are and shuts when they have gone on. The first one hangs over solid ground and is the only way up; then two flights, three leaves and five, over long low boughs: a fall costs the walk back, no try. After each fall they keep nearer to him. The door on the last bough is dark until they are at it. No words; after two falls one line of Dot's: "Wait for the lights. They open the leaves." One closed white flower beside the door: 8-2's (not laid yet) | 0:25 | gray, not played by a tester yet |
 
 **Why the quiet place is worth its 12 seconds:** it teaches the end. Today nobody has told him that standing still in the light does anything. Here it gives him something, where nothing is at stake, and at the top he does it by himself. If one new thing must go, not this one.
 
