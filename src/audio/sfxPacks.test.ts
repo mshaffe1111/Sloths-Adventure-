@@ -57,7 +57,7 @@ test("the forest's calls that fell due before their recordings were in are not s
   const amb = new Ambience({ ctx, amb: ctx.createGain(), sfx: {} } as unknown as AudioCore), run = { type, mix: ctx.createGain(), src: {}, nextAt: 2, last: -1 };
   (amb as unknown as { cur: unknown }).cur = run; const was = recBank.get(shot.fx); recBank.delete(shot.fx);
   for (let t = 0; t <= 60; t += 0.5) { ctx.currentTime = t; amb.update(t + 0.5); }
-  assert.deepEqual(at, []); recBank.set(shot.fx, [{}, {}] as AudioBuffer[]);
+  assert.equal(at.length, 0); recBank.set(shot.fx, [{}, {}] as AudioBuffer[]);
   for (let t = 60; t <= 60 + shot.gap[1] * 3; t += 0.5) { ctx.currentTime = t; amb.update(t + 0.5); }
   assert.ok(at.length >= 2 && at.every((t, i) => !i || t - at[i - 1] >= shot.gap[0] - 1e-6), `calls at ${at.map((t) => t.toFixed(1)).join(' ')}, never nearer than ${shot.gap[0]} s`);
   if (was) recBank.set(shot.fx, was); else recBank.delete(shot.fx);
