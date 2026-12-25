@@ -1,6 +1,6 @@
 """8-6's SLEEPING FAMILIES (ART-W6, 12-24): Matt's own squirrels of World 1 (w1-new.webp squirrel-sit), put to sleep: the head cut free and let sink on the folded hands, the eyes painted shut in the
 picture's own cream and ink, a leaf for a blanket (4-3's broad leaf, its note and bow out), all in moonlight. Mother and small one, each asleep, one eye open, awake. Nothing bought.
-    python3 family.py <game tree> <out dir>   -> sleepers.webp, sleepers.json, look.jpg"""
+    python3 family.py <game tree> <out dir>   -> flight-sleepers.webp, flight-sleepers.json, look.jpg"""
 import json, sys
 import cv2, numpy as np
 import scipy.ndimage as nd
@@ -62,6 +62,6 @@ def pack():
         ys, xs = np.where(p[..., 3] > 40); p = parts[n] = p[max(0, ys.min() - 1):ys.max() + 2, max(0, xs.min() - 1):xs.max() + 2]
         if x + p.shape[1] > W_: x, y, hh = 0, y + hh + 4, 0
         at[n] = [x, y, p.shape[1], p.shape[0]]; x += p.shape[1] + 4; hh = max(hh, p.shape[0])
-    I = Image.new('RGBA', (W_, y + hh)); [I.paste(Image.fromarray(parts[n]), tuple(at[n][:2])) for n in parts]; I.save(out + '/sleepers.webp', quality=90, method=6); json.dump({'hi': HI, 'parts': at}, open(out + '/sleepers.json', 'w'))
+    I = Image.new('RGBA', (W_, y + hh)); [I.paste(Image.fromarray(parts[n]), tuple(at[n][:2])) for n in parts]; I.save(out + '/flight-sleepers.webp', quality=90, method=6); json.dump({'hi': HI, 'parts': at}, open(out + '/flight-sleepers.json', 'w'))
     B = Image.new('RGB', I.size, (34, 60, 92)); B.paste(I, (0, 0), I); B = B.resize((B.width * 3 // 2, B.height * 3 // 2)); B.save(out + '/look.jpg', quality=92); print(I.size, at)
 pack()
