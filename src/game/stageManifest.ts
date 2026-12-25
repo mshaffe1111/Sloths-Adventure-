@@ -12,6 +12,7 @@
  *   boss:<w>      the world's guardian, or World 4's watcher (asked for by drawing a still of it off screen: stageReady.ts), and
  *                 for a guardian World 4's sheet (its rocks and stone debris)
  *   boss-fx       the bosses' effects sheet, for a stage that draws any of it (drawsBossPieces); boss-atk, their attacks: a guardian's alone
+ *   kit-pieces    the puzzle kit's sheet, for a stage that draws any of it (drawsPuzzleKit)
  *   meeca-standard Meeca waiting to be rescued (the boss lairs and the rescue stages)
  *   meeca-night   her night poses, in a World 5 stage with puzzle rooms
  *   moonflower    a stage with a moonflower (World 5's light and shade steps)
@@ -90,6 +91,16 @@ export function drawsBossPieces(st: { config: { worldIndex: number }; boss?: unk
   return !!st.boss || st.config.worldIndex === 10 || !!st.hands || !!st.zones?.some((z) => BIG_ZONES.has(z.kind)) || !!rooms?.some((r) => r.pieces.some((p) => BIG_KIT.has(p.kind)));
 }
 
+/**
+ * whether a built stage draws anything off the puzzle kit's sheet (puzzleArt.ts, 547 KB): its puzzle rooms (and the vine that hears their noise; a fern door alone draws none: the fern before it is its picture, puzzlePlay.ts drawFernPassage), pieces of it set in as dressing, World 3's fern of it,
+ * an animal that wants something (its fruit), the runners of a parade and the friends (the beetle). (kitUse.test.ts reads the source for a drawing none of these covers)
+ */
+export function drawsPuzzleKit(st: { kit?: unknown; parades?: readonly unknown[]; friends?: readonly unknown[]; proto?: unknown }): boolean {
+  const p = st.proto as { kitDecor?: readonly unknown[]; wants?: readonly unknown[]; w3decor?: ReadonlyArray<{ kit?: string }> } | null | undefined, some = (a?: readonly unknown[]) => !!a?.length;
+  const rooms = (st.kit as { rooms?: ReadonlyArray<{ pieces: ReadonlyArray<{ kind: string; look?: string }> }> } | null | undefined)?.rooms;
+  return !!rooms?.some((r) => r.pieces.some((q) => q.kind !== 'fern' && !(q.kind === 'gate' && q.look === 'fern'))) || some(p?.kitDecor) || some(p?.wants) || some(st.parades) || some(st.friends) || !!p?.w3decor?.some((d) => d.kit);
+}
+
 export function builtStageKeys(st: BuiltStage): string[] {
   const out = new Set<string>(ALWAYS);
   for (const n of stageAnims(st)) out.add(`foe:${n}`);
@@ -118,6 +129,7 @@ export function builtStageKeys(st: BuiltStage): string[] {
   if (((st.proto as { gen2?: { roosts?: unknown[] } } | undefined)?.gen2?.roosts?.length ?? 0) > 0) out.add('w19');
   const w = st.config.worldIndex;
   if (drawsBossPieces(st)) out.add('boss-fx');
+  if (drawsPuzzleKit(st)) out.add('kit-pieces');
   if (st.boss) {
     out.add('boss-atk');
     out.add(`boss:${w}`);

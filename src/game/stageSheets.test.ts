@@ -18,9 +18,10 @@ const on = { hand: true, paint: true, ctest: false };
 const levels = generateAllLevels();
 const lvl = (id: string) => levels.find((l) => l.id === id)!;
 
-test('4-2 gets World 4 ready: both kit sheets, the World 4 props and the puzzle sheets it is dressed with, nothing else', () => {
+test('4-2 gets World 4 ready: both kit sheets, the World 4 props, nothing else', () => {
   // (ENG-W6MUD 12-25, the lead's word: 'dress:4' out of this list, for the direct levels lay no dressing and no longer load it; dressLoad.test.ts holds the rule, stricter)
-  assert.deepEqual(stageSheets(lvl('4-2'), on), ['kit:1', 'kit:4', 'w4-props', 'kit-pieces', 'perch', 'stage-art', 'gate:4', 'pit-water:4']);
+  // (DIRECT-63 12-25, the lead's word: 'kit-pieces' out of this list and of 3-3's: no World 4 level draws a puzzle piece, and only three of World 3's do; kitUse.test.ts holds the rule)
+  assert.deepEqual(stageSheets(lvl('4-2'), on), ['kit:1', 'kit:4', 'w4-props', 'perch', 'stage-art', 'gate:4', 'pit-water:4']);
   // (a World 4 stage with falls, found by the property, never by its id: the old 4-3 was pinned here, DIRECT-43)
   const falls = [...W4_FALL_STAGES].sort()[0];
   assert.ok(falls, 'a World 4 stage has falls');
@@ -33,7 +34,7 @@ test('every hand-built World 3 stage gets the World 3 props and kit; 3-3 (the di
     assert.deepEqual(s.slice(0, 3), ['kit:1', 'kit:3', 'w3-props'], `3-${m}`);
   }
   // (ENG-W6MUD 12-25, the lead's word: 'dress:3' out of this list, for the direct levels lay no dressing and no longer load it; dressLoad.test.ts holds the rule, stricter)
-  assert.deepEqual(stageSheets(lvl('3-3'), on).slice(3), ['giant', 'hum-thread', 'kit-pieces', 'water-signs', 'perch', ...everyStage(3)]);
+  assert.deepEqual(stageSheets(lvl('3-3'), on).slice(3), ['giant', 'hum-thread', 'water-signs', 'perch', ...everyStage(3)]);
 });
 
 test('every stage but Dot\'s flight gets the painted checkpoint, pickups and finds sheet, its world\'s gate, and Worlds 1, 3, 4 and 5 their pit water (hf-art-stage)', () => {
