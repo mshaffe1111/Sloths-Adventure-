@@ -9,7 +9,7 @@ const MOTH=process.argv[4]==='moth'; const { chromium } = require('playwright'),
   const P=e.pieces.find(q=>q.kind==='woodVoice'); P.wood.watch=null; P.lids=0; const X=3500,F=900;
   const put=(c,k,x,y,h,flip,rot=0)=>{ const i=I[k], w=h*i.width/i.height; c.save(); c.translate(x,y); c.rotate(rot); if (flip) c.scale(-1,1); c.drawImage(i,-w/2,-h,w,h); c.restore(); }, shade=(c,x,y,w)=>{ c.save(); c.fillStyle='rgba(12,14,26,0.34)'; c.beginPath(); c.ellipse(x,y,w,4.5,0,0,7); c.fill(); c.restore(); };
   P.draw=(c,l)=>{ const p=e.player; if (l==='world') { if (set!=='empty') { shade(c,3656,F+1,66); put(c,'nest',3656,F+9,62); }
-    if (set==='empty') {} else if (set==='cubs') { put(c,'cub-asleep',3657,F-7,31); put(c,'nestFront',3656,F+12,58); shade(c,3563,F+1,22); put(c,'cub-waits',3563,F+3,52); shade(c,3418,F+1,24); put(c,'cub-runs-1',3418,F-1,48); }
+    if (set==='empty') {} else if (set==='cubs') { put(c,'cub-asleep',3657,F-7,31); put(c,'nestFront',3656,F+12,58); shade(c,3563,F+1,22); put(c,'cub-waits',3563,F+3,52); shade(c,3418,F+1,24); put(c,'cub-runs-1',3418,F-1,55); }
     else { put(c,'sit',3654,F-13,46,true); put(c,'nestFront',3656,F+9,62); shade(c,3566,F+1,17); put(c,'wait',3566,F+3,45); shade(c,3428,F+1,17); put(c,'run',3428,F-2,50); } if (moth) put(c,'moth',3702,722,64,false,-0.16); }
    if (l==='front') put(c,'dot',p.x-p.facing*5,p.y-69,25,p.facing>0); }; },[im,MOTH,SET]);
  console.log(await p.evaluate(()=>{ const e=window.__engine(), S=e.currentStage, L=(S.platforms??[]).filter(q=>q.x>3560&&q.x<4100&&q.y<890).map(q=>[q.x,q.y,q.width,q.height,q.style].join(',')); for (const k of [S,e]) if (Array.isArray(k.platforms)) for (const q of k.platforms) if (q.x>3560&&q.x<4100&&q.y<890&&q.height>40) { q.y=-9000; q.x=-9000; } return L.join(' | '); }));
