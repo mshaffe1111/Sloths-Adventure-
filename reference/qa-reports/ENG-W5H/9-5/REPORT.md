@@ -32,7 +32,7 @@ Walls 3, 4 and 5 are SCOUT-W7's, and so are the boulder's rules. A miss: a heart
 | The toy's smoke | OK, 18 MB, 0 problems |
 
 ## What the programs' hands say (hands-normal.txt, hands-easy.txt; 400 plays a wall)
-They put walls in order. They know nothing of fun, or of what a child understands. Normal, a child's hand that jumps on the boulder: walls 1 to 4 and 6 half are done in 4, 9, 9, 31 and 6 s; wall 5 in about 40 s, and one in ten needs 2 minutes.
+They put walls in order. They know nothing of fun, or of what a child understands. Normal, a child's hand that jumps on the boulder: walls 1 to 4 and 6 half are done in 4, 9, 9, 30 and 6 s; wall 5 in 34 s, one in ten needs more than 1 min 46, and 4 in 100 do not get through in 3 minutes.
 
 ## What I do not trust
 - **Wall 2 is settled by its first hop.** After it the rest follows by itself. A child's hand that does not plan went round it for 24 s. It is short, and it teaches looking; the boulder's walls ask at every hop.
@@ -46,4 +46,4 @@ They put walls in order. They know nothing of fun, or of what a child understand
 - `StagePiece.places` returning true spares him every lost life; it may place him and still say false.
 
 ## Hours
-2:52 to 3:40 PM ET.
+2:52 to 3:35 PM ET.
