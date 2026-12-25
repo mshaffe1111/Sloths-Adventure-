@@ -330,6 +330,9 @@ export interface StagePiece {
    * (adaptive.ts); `lullaby`: the stage's piece gives way to Meeca's lullaby. null: nothing to say. Said no more, or the stage left or begun again, and the whole music is back (ENG-W6LIGHTS)
    */
   music?(): { full: number; lullaby?: boolean } | null;
+  /** WHAT THE THIRD STAR IS FOR on a level with no clock behind it (stagePlan.ts StageSpec.untimed): has he done it? Something the level can give, asked as it ends. A piece that has nothing of the kind
+   *  leaves it out (ENG-W6MUD, the lead 12-25) */
+  readonly star?: boolean;
   /** the level's own ending is playing: the HUD steps aside (hearts, sign, all of it) till it is over */
   ending?(): boolean;
   /** Dot is out in the stage itself, drawn by this piece: no second one by him (GuideView.dotOut) */

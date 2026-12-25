@@ -41,6 +41,9 @@ export interface StageSpec {
   gathers?: 'petals';
   /** what he is here to do where nothing is counted, for the goal card ("This stage: find what Dot left you"). Unset, the words of its kind (goalInfo.ts DIST) */
   end?: string;
+  /** no clock behind it: the third star is not for a run (rules.ts calculateLevelStars) but for what the level itself can give, which its piece says (StagePiece.star); no piece says so: for hearts and
+   *  lives alone. For a level that is quiet or slow on purpose (the lead, 12-25) */
+  untimed?: true;
 }
 
 const S = (type: StageSpec['type'], name: string, desc?: string, goal?: number): StageSpec => ({ type, name, desc, goal });
