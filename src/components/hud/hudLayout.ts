@@ -234,6 +234,23 @@ export function bossRect(w: number, h: number, insets: Insets = NO_INSETS): Lane
   return { x, y: insets.top + 6, w: bw, h: g.bossH };
 }
 
+/** the lives' plate, and how far under the vine it hangs (px): between the second and third hearts */
+export const LIVES = { w: 70, h: 34, len: 34, at: 1.5 } as const;
+/** where that plate is, upright (px from the viewport's top left; its few degrees of tilt and its thread counted in) */
+export function livesRect(insets: Insets = NO_INSETS): LaneRect {
+  const g = hudGeo('port'), tilt = 3;
+  return { x: insets.left + g.gutter + g.heart / 2 + 2 + LIVES.at * g.step - LIVES.w / 2 - tilt, y: insets.top + g.vineY - 3 + LIVES.len - 1, w: LIVES.w + 2 * tilt, h: LIVES.h + 6 + 2 * tilt };
+}
+/**
+ * UPRIGHT IN A BOSS FIGHT the boss's name shares its row with the lives, and starts right of them: this far in from the bar's left end (px; 0 sideways, where the bar is clear of them).
+ * They were written one over the other at every width: "VENOM3FANG" (READ-1, 12-24)
+ */
+export function bossNameIn(w: number, h: number, insets: Insets = NO_INSETS): number {
+  if (hudMode(w, h) !== 'port') return 0;
+  const l = livesRect(insets);
+  return Math.round(l.x + l.w + 5 - bossRect(w, h, insets).x);
+}
+
 /** reading time for a card or tip: 1.5 s plus 0.5 s a word (teaching spec), at least `min` ms */
 export function readMs(text: string, min = 3000): number {
   const words = text.trim().split(/\s+/).filter(Boolean).length;

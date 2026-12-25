@@ -1,0 +1,55 @@
+/** The pace test's eye for World 7's things (tools/inspect/wayMovers.ts, ENG-BOTS2): each is something to do only while it is, and a thing that only stands there is nothing. */
+import './headlessDom.ts';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { closing, KNOWN, STIRS, stirs, type Stir } from '../../tools/inspect/wayMovers.ts';
+import { PACE, Watch } from '../../tools/inspect/wayPace.ts';
+import { WAY_HANDS } from '../../tools/inspect/wayHands.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+
+const HIM = { x: 1000, y: 600, vx: 0, grounded: true }, GATE = 77;
+const now = (q: object, dir = 0, on = -1): Stir => stirs([q as { kind: string }], HIM, dir, on, (id) => (id === GATE ? 1400 : undefined));
+
+test('a face: the moment he treads on it he has asked; then he waits for it; its open gate is a race, but only on the way to it; shut, or once he is past, nothing', () => {
+  const face = (phase: string, t: number, gate = false) => ({ kind: 'face', rows: [{ ask: 5, stone: GATE, ...(gate ? { gate: {} } : {}) }], runs: [{ phase, t, on: true }] });
+  assert.deepEqual([now(face('shut', 9), 0, 5), now(face('breath', 0.03), 0, 5), now(face('breath', 1), 0, 5), now(face('move', 1), 0, 5), now(face('rest', 1), 0, 5), now(face('move', 1), 0, 6)], [null, 'deed', 'watch', 'watch', null, null]);
+  assert.deepEqual([now(face('rest', 1, true), 1), now(face('rest', 1, true), -1), now(face('rest', 1, true), 0), now(face('shut', 1, true), 1)], ['deed', null, null, null]);
+});
+test('a stone he leans on, rolls, brings home: asleep it is nothing, and in its hollow with the wall down neither; far off it is not his business', () => {
+  const stone = (phase: string, t: number, k = 0, x = 1200) => ({ kind: 'roller', stones: [{ row: 0, r: { phase, t, x, y: 600 } }], ways: [{ k }] });
+  assert.deepEqual([now(stone('sleep', 5)), now(stone('think', 0)), now(stone('think', 1)), now(stone('roll', 1)), now(stone('in', 0)), now(stone('in', 1)), now(stone('in', 9, 1)), now(stone('roll', 1, 0, 5000))], [null, 'deed', 'watch', 'watch', 'deed', 'watch', null, null]);
+});
+test('his friends coming after him, the head or the hand that carries him, a chair, a tile, a door, a carving: while they do something, and no longer', () => {
+  const man = (goes: boolean, comes?: object) => ({ kind: 'sentry', men: { men: [{ x: 800, y: 600, goes, row: { comes } }] } }), hall = (ride: object | null, goes = false) => ({ kind: 'hall', now: 0, runs: [{ ride, three: [{ goes }] }] });
+  assert.deepEqual([now(man(true, {})), now(man(false, {})), now(man(true))], ['watch', null, null]);
+  assert.deepEqual([now(hall({})), now(hall(null, true)), now(hall(null))], ['watch', 'watch', null]);
+  assert.deepEqual([now({ kind: 'head', on: 'on', carries: () => true }), now({ kind: 'head', on: 'waits', carries: () => false })], ['watch', null]);
+  const wall = (trod: number, k: number) => ({ kind: 'chairWall', walls: [{ laid: { row: { x: 1100 } }, run: { seats: [{ k, trod }] } }], lone: [] });
+  assert.deepEqual([now(wall(0.2, 1)), now(wall(-1, 0.5)), now(wall(-1, 1)), now(wall(-1, 0))], ['deed', 'watch', null, null]);
+  const crack = { kind: 'crack', rows: [{ tile: 9 }] };
+  assert.deepEqual([now(crack, 1, 9), now(crack, 1, 8)], ['deed', null]);
+  assert.deepEqual(['asleep', 'eye', 'awake'].map((phase) => now({ kind: 'greatDoor', runs: [{ phase, t: 1 }] })), [null, 'watch', null]);
+  assert.deepEqual([now({ kind: 'picture', run: {} }), now({ kind: 'picture', run: null }), now({ kind: 'dugHall' })], ['watch', null, null]);
+  assert.deepEqual([[], [{ what: 'click' }], [{ what: 'click' }, { what: 'stands' }]].map((log) => now({ kind: 'twoBodies', log })), [null, 'watch', null]);
+});
+test('the Golem: a wave that runs at him and the sentence he holds still for are deeds; what comes back to him, and what he has laid, he waits for; asleep, or the wave gone by, nothing', () => {
+  const golem = (part: string, o: { todo?: number; wave?: [number, number]; said?: [string, number] } = {}) => ({ kind: 'copyHand', it: { todo: Array(o.todo ?? 0).fill(0) }, fight: { part, waves: o.wave ? [{ x: o.wave[0], d: o.wave[1] }] : [] }, said: o.said ? { mode: o.said[0], knocks: Array(o.said[1]).fill(0) } : null });
+  assert.deepEqual([now(golem('game')), now(golem('game', { todo: 1 })), now(golem('one', { wave: [800, 1] })), now(golem('one', { wave: [1200, 1] })), now(golem('one', { wave: [300, 1] }))], [null, 'watch', 'deed', null, null]);
+  assert.deepEqual([now(golem('three', { said: ['says', 2] })), now(golem('three', { said: ['ear', 1] })), now(golem('three', { said: ['ear', 0] })), now(golem('broken'))], ['deed', 'watch', null, 'watch']);
+  assert.equal(closing([golem('end')]), true);
+});
+test('on the slide: what lies ahead of him, soon enough; and a petal he must lean over to, never one in his own line', () => {
+  const at = (obstacles: number[], petals: Array<[number, number]>) => stirs([], HIM, 0, -1, () => undefined, { sliding: true, sim: { z: 100, x: 0, c: { speed: 10, obstacles: obstacles.map((z) => ({ z })), petals: petals.map(([z, x]) => ({ z, x })) } } });
+  assert.deepEqual([at([115], []), at([90], []), at([100 + 10 * STIRS.slide + 5], []), at([], [[110, 1.5]]), at([], [[110, 0.2]]), at([], [])], ['deed', null, null, 'deed', null, null]);
+});
+test('what he only waits for counts for 4 s between two deeds, however long it takes', () => {
+  const w = new Watch(), view = { x0: 0, y0: 0, x1: 1, y1: 1 }; let s = 0;
+  for (let k = 0; k < 300; k++) if (w.step([], 0, k / 30, 1 / 30, true, view, true)) s += 1 / 30;
+  assert.ok(Math.abs(s - PACE.quiet) < 0.05, `${s}`);
+  w.deed(); assert.ok(w.step([], 0, 11, 1 / 30, true, view, true));
+});
+test('the last picture of a level that ends by itself is no play; every hand on the list is for a level laid by hand', () => {
+  assert.deepEqual([closing([{ kind: 'hall', brow: { run: { done: 5 } } } as never]), closing([{ kind: 'hall', brow: { run: { done: 0 } } } as never]), closing([{ kind: 'hall' }])], [true, false, false]);
+  for (const id of Object.keys(WAY_HANDS)) assert.ok(DIRECT_LEVELS[id], id);
+  assert.ok(KNOWN.length >= 10);
+});

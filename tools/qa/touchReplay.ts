@@ -8,8 +8,8 @@
  * Fetch the sheet with the Sheets connector and decode it with tools/qa/touchReplayDecode.py; the decoded file stays out of git.
  *
  * Only the recogniser is replayed: what the game told it (in the air, on a vine, a swing, a rope) comes from Pokey's recorded state at
- * that moment ('p' lines), so a gesture is judged in the situation the tester was really in. Jump help and the refined rules are on (the
- * defaults); nothing is near enough to kick (the recordings do not say, and most flicks have nothing near).
+ * that moment ('p' lines), so a gesture is judged in the situation the tester was really in. The refined rules are on, jump
+ * help is off (the defaults; HELP=on); nothing is near enough to kick (the recordings do not say, and most flicks have nothing near).
  *
  * What it counts (each finger, from down to up, is one touch; its best flick is its quickest rise from a low point within 150 ms):
  *   - ground flicks: Pokey on the ground, a touch whose flick rose 18 px or more at 0.4 px/ms or faster, at least 1.2x as far up as
@@ -28,6 +28,7 @@
  *     that the same finger then made did not jump.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
+import { DEFAULT_JUMP_HELP } from '../../src/game/jumpHelp.ts';
 import { TouchGestures, TUNING, type GestureSink, applyTouchSensitivity } from '../../src/game/touchGestures.ts';
 
 type Line = (string | number)[];
@@ -146,11 +147,13 @@ for (const parts of sessions.values()) {
   let vineHold = '';
   let clockT = 0;
   const onVineNow = () => state === 'c' || state === 's' || vineHold !== '';
+  /** jump help as the game has it by default (jumpHelp.ts: off since 2026-10-31); HELP=on replays with it on, as the numbers in the older reports were made */
+  const assist = process.env.HELP ? process.env.HELP !== 'off' : DEFAULT_JUMP_HELP !== 'off';
   /** HAND=right replays with Steer with: Right (CT-28) */
   const hand = process.env.HAND === 'right' ? 'right' : 'left';
   const g = new TouchGestures(sink, () => dev.w, {
     steerHand: () => hand,
-    assist: () => true,
+    assist: () => assist,
     air: () => state === 'a' && jumpsSinceGround < 2,
     megaReady: () => true,
     refined: () => true,

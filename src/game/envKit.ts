@@ -962,7 +962,8 @@ ENV[6] = {
 // (no figroot: its pale code-drawn roots on every ledge read as ribs, QA 2026-10-29; Matt's painted fig roots, w7c, are to be wired in)
 ENV[7] = {
   near: [['idolhead', 1], ['blockpile', 3], ['fernclump', 3]],
-  decor: [['blockpile', 3], ['idolhead', 1.2], ['fernclump', 3], ['pplant', 2], ['pflower', 1.5]],
+  // (no idolhead and no blockpile at his feet: flat cream faces and bricks drawn by code, beside painted ground; DIRECT-52, 12-23)
+  decor: [['fernclump', 3], ['pplant', 3], ['pflower', 2]],
   sway: 'aerial', front: 'rock',
 };
 ENV[8] = {

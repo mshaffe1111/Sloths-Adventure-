@@ -26,7 +26,7 @@ import { WorldMap } from './game/../components/WorldMap.tsx';
 import { TitleScreen } from './game/../components/TitleScreen.tsx';
 import { letTitleGo } from './components/title/TitleScene.tsx';
 import { StoryPlayer } from './game/../components/StoryPlayer.tsx';
-import { INTRO_PANELS, WORLD_GATE, WORLD_MID, WORLD_STORIES, bossPanels, thornbarkPanels } from './game/story.ts';
+import { INTRO_PANELS, WORLD_GATE, WORLD_MID, WORLD_STORIES, bossPanels, bossSpeaksFirst, thornbarkPanels } from './game/story.ts';
 import { MEMORIES, endTagPanels, finalePanels, loadMemories, nextAfterBoss, saveMemories, withMemory, type MemoryId } from './game/storyChapters.ts';
 import { victoryPanels } from './game/victoryScenes.ts';
 import { WORLDS_DATA } from './game/worldsData.ts';
@@ -67,6 +67,8 @@ import { DOT_STAGE_ID, MEECA_STAGE_ID, newStagesOn } from './game/extraStages.ts
 import { midSceneAfter } from './game/midScene.ts';
 import { preloadStage, readyToStart } from './game/stagePreload.ts';
 import { READY_MS, readyBuiltStage } from './game/stageReady.ts';
+import { watchPictures } from './game/pictureHold.ts';
+import { warmLateClips } from './game/heroClips.ts';
 import { keepAwake, releasesStage, resumeAction, startLoaded, storyBefore, straightOnTo } from './components/screenFlow.ts';
 import { bootDone } from './game/boot.ts';
 import { keepScreenOn, nativeApp } from './game/appShell.ts';
@@ -750,7 +752,7 @@ export default function App() {
   if (import.meta.env.DEV && typeof window !== 'undefined') {
     (window as unknown as { __story?: (id: string, screen: string) => void }).__story = (id: string, scr: string) => {
       const lvl = id === THORNBARK_LEVEL.id ? THORNBARK_LEVEL : allLevels.find((l) => l.id === id);
-      if (!lvl) return;
+      if (!lvl || (/^boss_(intro|card)$/.test(scr) && !bossSpeaksFirst(lvl))) return;
       setActiveLevel(lvl);
       // ('boss_card': the guardian's card that follows its scene)
       setBossCard(scr === 'boss_card');
@@ -841,7 +843,7 @@ export default function App() {
       return;
     }
     markWorldStorySeen(lvl.worldIndex);
-    if (lvl.objectiveType === 'boss_lair') setScreen('boss_intro');
+    if (lvl.objectiveType === 'boss_lair' && bossSpeaksFirst(lvl)) setScreen('boss_intro');
     else launchEngine(lvl);
   };
 
@@ -878,6 +880,8 @@ export default function App() {
     // so the first frames of play are not the browser decoding a 10 to 20 MB sheet (QA's 376 to 472 ms freezes as a stage began)
     const seq = ++launchSeq.current;
     const launchAt = performance.now();
+    // (every picture asked for from here until the stage opens is waited for: pictureHold.ts)
+    const unwatch = watchPictures();
     // (the mode this run is played on: a change in the menu applies from the next stage, so this is the one its results are kept with)
     startRun(lvl.id);
     // (the 'launch' moment, the lead 11-06: each phase from the tap to the first frame, so testers' real phones give the true split)
@@ -886,10 +890,10 @@ export default function App() {
     // drawn from it; a load that fails or stalls plays the stage's stand-in, a proven layout too: gen2/seedList.ts seedListSettled)
     void Promise.all([readyToStart(lvl, canvasRef.current, inPlay), seedListSettled(lvl.id)]).then(() => {
       at.ready = performance.now();
-      if (seq !== launchSeq.current) return;
+      if (seq !== launchSeq.current) { unwatch(); return; }
       // Slight delay to allow canvas element mounting
       launchTimer.current = window.setTimeout(() => {
-        if (!canvasRef.current || !inputEngineRef.current) return;
+        if (!canvasRef.current || !inputEngineRef.current) { unwatch(); return; }
         at.timer = performance.now();
         // The input engine outlives each stage, so drop any direction left over from the last one.
         inputEngineRef.current.clearAll();
@@ -1025,6 +1029,7 @@ export default function App() {
         });
         } catch (err) {
           console.error('could not start the stage', err);
+          unwatch();
           setScreen('world_map');
           return;
         }
@@ -1035,10 +1040,12 @@ export default function App() {
         // the built stage's every sheet, loaded, decoded, drawn once and baked under the title card before the first frame of play
         // (stageReady.ts: QA's freezes after 'hud-atlas', 'crumble', 'props2' and the creatures' sheets arrived mid-run)
         const go = () => {
+          unwatch();
           if (seq !== launchSeq.current || engineRef.current !== engine) return;
           const now = performance.now(), ms = (a: number, b: number) => Math.round(b - a);
           recorder.event('launch', `${lvl.id} sheets ${ms(launchAt, at.ready)} timer ${ms(at.ready, at.timer)} build ${ms(at.timer, at.built)} ready ${ms(at.built, now)} total ${ms(launchAt, now)}`);
           startLoaded(engine, pausedRef.current);
+          warmLateClips();
           // (the screen's iris opens once the stage is drawing: ScreenVeil.tsx)
           window.dispatchEvent(new Event(STAGE_LIVE_EVENT));
         };
@@ -1556,7 +1563,7 @@ export default function App() {
             bossPhase={fight?.phase}
             bossHits={fight?.hits}
             bossAccent={fight?.color}
-            bossEntering={activeLevel.objectiveType === 'boss_lair' ? fight?.entering : activeLevel.id === MEECA_STAGE_ID ? cinematic : undefined}
+            bossEntering={activeLevel.objectiveType === 'boss_lair' ? fight?.entering : cinematic || (activeLevel.id === MEECA_STAGE_ID ? false : undefined)}
             activePowerUp={activePowerUp}
             powerUpTimer={powerUpTimer}
             lives={lives}
