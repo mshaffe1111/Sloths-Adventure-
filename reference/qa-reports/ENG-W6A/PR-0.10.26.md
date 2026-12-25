@@ -51,7 +51,7 @@
 | Draw gate, clip, slots, green, keyboard, coverage | `d19f04f2c` | GitHub | STILL RUNNING in 51855490143; green on `ece8cc786` in run 51851057777 but for the lists (CHECKED) |
 | The lists' check on the built page, 10 levels; types; 123 tests on the lists, the version and the words; the build and its chunk sizes; What's New looked at both ways up | `d19f04f2c` | ENG-W6A | PASS (REPORTED) |
 | Every test file the held thumb can reach, 637 of them | `ece8cc786` | ENG-W6A | 636 green; the one red is `validate.test.ts`, with the same four old reds as before this release (R-165.139; in no CI job) (REPORTED) |
-| Played by touch on the frozen commit | `d19f04f2c` | the lead | OPEN: the lead's line |
+| Played on the built page of the frozen commit, a test player's thumbs, Normal, upright and sideways: 2-2, 4-3, 4-4 and 5-1 (a child's hand), 7-8 | `d19f04f2c` | the lead | the door reached in all ten, no heart and no life lost, page and recording never apart (REPORTED) |
 
 ## Play Store §6
 | # | Item | Proof |
@@ -65,6 +65,8 @@
 
 ## Not checked, and known
 - **The bots' record passes on a larger sample than before, and exactly on its bound.** The expert on Normal in 1-1 is put back 80 times on layouts 1 to 160: 0.50 a run, and 0.50 is the most allowed. The old sample was layouts 1 to 40; there he has 25, 0.63 a run (18 before this change), which would be over. The lead ruled for 160 before they were run, because forty say more about luck than about him; on layouts 41 to 160 nothing rose (57 before, REPORTED; 55 now, CHECKED). The bound itself is untouched.
+- **2-2 with two other hands** could not be replayed: the replay goes apart from its recording at a lily pad (32 px, frame 480). The same tape goes apart at the same frame on live 0.10.25, so it is the tool, not this release (REPORTED, the lead). **7-9** cannot be played by this tool, because of its halls. None of it was a real phone.
+- **7-8's third star** on its end card was seen on `5aed15dff`, not on the frozen commit.
 - **The lists' own tool** (`recordfiles --check`): run on 14 of the 102 levels, all those changed by hand among them; the lists themselves were recorded on `ece8cc786`
 - **For later:** whoever opens the world map still fetches one of the guardians' sheets (507 KB) for one small picture of World 10.
 - **No phone;** the slow line is a slowed line in a browser.
