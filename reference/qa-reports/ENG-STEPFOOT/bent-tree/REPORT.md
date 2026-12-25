@@ -42,3 +42,8 @@ It is SHORT now: 15 to 20 s for the late and the child's thumb, 12 to 20 s even 
 # Fourth round: the old tree (the lead, 4:10 PM: hold the pull through a change of breath)
 
 Commit f78fb04a75b83fde21f58d0b039d762f5b1dff5d. Six trees; the old one is the fifth, after the breath tree, not before it: he has to know that the wind helps before he can learn when it takes hold. Runs: three-thumbs-round4.txt; pictures: round4-*.jpg. At first the thumb that never stops never got off it (300 s, both ways up): so its wood tires after five misses, and it is home in 28 to 53 s.
+
+# The cough, and short, short, long (the lead's go, 4:30 PM)
+
+Commit 7d93dde1e724519234eee8e67c1a3e79c069e1e6, on the page's switch: "The cough", "Short, short, long". The start of the page is the six trees, as f78fb04a7 (which is untouched). Runs: three-thumbs-cough.txt; pictures: cough-upright.jpg, cough-sideways.jpg; sounds: the-whole-cough.mp3, short-short-long.mp3 (rendered by the game's own code; nobody has listened yet).
+At first the thumb that never stops could not get out of "short, short, long" in 300 s: set back a tree at every miss. The stake now ends at the third miss on a tree; it is home in 40 to 62 s there, and in 83 to 158 s with the cough before it.
