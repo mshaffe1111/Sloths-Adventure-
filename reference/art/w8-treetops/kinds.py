@@ -62,6 +62,10 @@ def hang(xs, y, q=.045): return [(x, y + rng.uniform(-.03, .03), q * rng.uniform
 roof('roofA', 390, (1300, 640), [('cei', .33, .30, .60, 3, .40, False), ('cei', .70, .26, .56, -3, .42, True), ('cei', .5, .03, .72, 0, .54, False)], hang((.12, .2, .27, .38, .46, .55, .63, .72, .82, .9), .42))
 roof('roofB', 270, (900, 520), [('cei', .60, .30, .74, -4, .40, True), ('cei', .42, .04, .78, 2, .54, False)], hang((.18, .3, .4, .52, .66, .76, .86), .5, .06))
 roof('roofC', 160, (560, 330), [('cei', .5, .04, .94, 0, .52, False)], hang((.2, .36, .52, .7, .84), .4, .09))
+# (and round clumps of the same wood between the shelves, moss under them too: shelves alone, all of one size, stood on the slopes like the tiers of a cake)
+def clump(name, of_, wide, hangs):
+    p = np.clip(cv2.resize(parts[of_].astype(np.float32), None, fx=1.7, fy=1.7, interpolation=cv2.INTER_CUBIC), 0, 255); t, al = leaf(p, 60); own = np.clip(p[..., :3].mean(-1) / 150, 0, 1); q = (np.clip(.5 * t + .75 * own - .1, 0, 1), al); w, h = p.shape[1] + 40, int(p.shape[0] * 1.3); V, P = lay((w, h), [(moss, x * w, y * h, z * w, rng.uniform(-3, 3), tone, rng.random() < .5) for x, y, z, tone in hangs] + [(q, w / 2, 8, p.shape[1], 0, .52, False)], 9, 14); crown(name, 'roof', V, P, wide, 1.0)
+clump('roofD', 'mangrove', 190, hang((.22, .42, .6, .8), .60, .06))
 # ---- NEEDLES: one frond, its foot on top, laid round and round: tier under tier
 frond = leaf(cut(M + 'M-11-d.png', (225, 170, 465, 500), [(150, 8), (178, 20), (205, 60), (222, 120), (215, 200), (170, 262), (120, 322), (75, 322), (30, 270), (20, 190), (40, 110), (90, 40)]), 30)
 # (cut out along the tips of its own needles: toward its edge only what is light of it stays, the dark between them goes)

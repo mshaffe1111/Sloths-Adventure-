@@ -13,7 +13,9 @@ al = P[..., 3] > 128; holes = nd.binary_fill_holes(al) & ~al; l, n = nd.label(ho
 for i in range(1, n + 1):
     if (l == i).sum() < 6000: keep |= l == i
 hm = nd.gaussian_filter(nd.binary_dilation(keep, iterations=4).astype(np.float32), 1.5)[..., None]; P[..., :3] = P[..., :3] * (1 - hm) + np.array((52, 30, 78)) * hm; P[..., 3] = np.maximum(P[..., 3], 255 * hm[..., 0])
-wing = poly(P, [(600, 418), (548, 320), (484, 232), (404, 156), (300, 80), (200, 22), (110, -6), (30, 0), (28, 90), (52, 180), (100, 268), (142, 346), (205, 408), (318, 450), (440, 470), (540, 468), (575, 450)])
+# (the lead: the big dark spot on her wing read as an open eye at phone size: it is lilac like the small ones)
+Y_, X_ = np.mgrid[0:H, 0:W].astype(np.float32); PW_ = P.copy(); d = np.hypot((X_ - 360) / 1.0, (Y_ - 258) / .96); lil = np.array((206, 160, 200)); m = nd.gaussian_filter((d < 59).astype(np.float32), 1.5)[..., None]; PW_[..., :3] = PW_[..., :3] * (1 - m) + (lil + (P[..., :3].mean(-1, keepdims=True) - 110) * .05) * m; ed = np.clip(1 - np.abs(d - 58) / 3, 0, 1)[..., None] * .35; PW_[..., :3] = PW_[..., :3] * (1 - ed) + np.array((150, 104, 150)) * ed
+wing = poly(PW_, [(600, 418), (548, 320), (484, 232), (404, 156), (300, 80), (200, 22), (110, -6), (30, 0), (28, 90), (52, 180), (100, 268), (142, 346), (205, 408), (318, 450), (440, 470), (540, 468), (575, 450)])
 def fur(a, b, n, deep):  # (a cut edge from a to b in tufts, as her own fur ends)
     a, b = np.array(a, float), np.array(b, float); d = (b - a) / n; v = np.array((d[1], -d[0])) / np.hypot(*d); return [tuple(a + d * i + v * deep * (1 if i % 2 else .1) + d * (.35 if i % 2 else 0)) for i in range(n + 1)]
 top_ = [(640, 300), (600, 180), (720, 160), (830, 300), (900, 220), (1040, 220), (1000, 330), (935, 420), (960, 560), (960, 640)]
@@ -58,10 +60,10 @@ puff = np.dstack([P_ * pa[..., None], pa * 255])
 # the night on her: a little less light, a little bluer, and the moon along her upper edge; warm she stays (the lead: the moon moth is the cold one)
 def night(p):
     a = p[..., 3] / 255; c = p[..., :3] / np.maximum(a, 1e-3)[..., None]; c = c * np.array((.80, .78, .88)); d = nd.distance_transform_edt(a > .5); gy = nd.gaussian_filter(np.gradient(nd.gaussian_filter(a, 6), axis=0), 2); rim = np.clip(gy * 26, 0, 1) * np.clip(1 - np.abs(d - 9) / 9, 0, 1); c = c + (np.array((226, 232, 255)) - c) * (.42 * rim)[..., None]; h = a.shape[0]; ys = np.where((a > .5).any(1))[0]; low = np.clip((np.mgrid[0:h, 0:a.shape[1]][0] - ys[0]) / (ys[-1] - ys[0]), 0, 1); c = c * (1.05 - .30 * low ** 1.6)[..., None]; return np.dstack([np.clip(c, 0, 255) * a[..., None], a * 255])
-SCALE = 138 / 850. * HI  # (world px for one of these: from tail to nose she is so wide)
+SCALE = 172 / 850. * HI  # (world px for one of these: from tail to nose she is so wide)
 parts = {'asleep': (night(asleep), at(520, 652)), 'rolled': (night(rolled), (CX, CY + 150)), 'puff': (puff, (500, 400))}; res = {}; X = Y = hh_ = 0; ims = []
 for n, (p, (fx, fy)) in parts.items():
-    ys, xs = np.where(p[..., 3] > 20); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1; k = SCALE * (.86 if n == 'puff' else 1); q = cv2.resize(p[y0:y1, x0:x1], None, fx=k, fy=k, interpolation=cv2.INTER_AREA); a = q[..., 3:] / 255; q[..., :3] /= np.maximum(a, 1e-3); q = np.clip(q, 0, 255).round().astype(np.uint8)
+    ys, xs = np.where(p[..., 3] > 20); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1; k = SCALE * (.8 if n == 'puff' else 1); q = cv2.resize(p[y0:y1, x0:x1], None, fx=k, fy=k, interpolation=cv2.INTER_AREA); a = q[..., 3:] / 255; q[..., :3] /= np.maximum(a, 1e-3); q = np.clip(q, 0, 255).round().astype(np.uint8)
     if X + q.shape[1] > 640: X, Y, hh_ = 0, Y + hh_ + 4, 0
     res[n] = [X, Y, q.shape[1], q.shape[0], round((fx - x0) * k, 1), round((fy - y0) * k, 1)]; ims.append((q, X, Y)); X += q.shape[1] + 4; hh_ = max(hh_, q.shape[0]); print(n, q.shape[1] / HI, q.shape[0] / HI, 'world px')
 I = Image.new('RGBA', (max(x + q.shape[1] for q, x, y in ims), max(y + q.shape[0] for q, x, y in ims))); [I.paste(Image.fromarray(q), (x, y)) for q, x, y in ims]; I.save(out + '/dozer.webp', quality=92, method=6, alpha_quality=95); json.dump({'hi': HI, **res}, open(out + '/dozer.json', 'w'), separators=(',', ':'))
