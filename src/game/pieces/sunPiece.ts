@@ -5,6 +5,7 @@
 import { sound } from '../audio.ts';
 import { FreshThumb } from '../freshThumb.ts';
 import { vineTile } from '../castArt.ts';
+import { crownReady, DEEP, drawBranches, drawCrown, drawTrunk, trunksOf } from '../crownArt.ts';
 import { drawGreatLeaf, drawGreatStalk, drawSmallBird, greatLeafReady, growLeaves, smallBirdReady, layStalk, leafCell, type Grown } from '../greatLeafArt.ts';
 import { layRope } from '../ropeArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
@@ -44,9 +45,11 @@ export class SunPiece implements StagePiece {
   /** the trunk's shadow of the tree before, fading (looks only) */
   private fades: { ahead: number; wide: number; t: number } | null = null;
   /** `paint`: on the real pictures, not in gray: the light side is lit (drawSun) */
-  constructor(private readonly laid: SunLaid, host: PieceHost, private readonly paint: { worldIndex: number; miniIndex: number } | null = null) { this.fresh = new FreshThumb(host); this.sun = new Sun(laid.row); this.grown = growLeaves(laid.row.leaves); if (paint) { greatLeafReady(); smallBirdReady(); } this.floor = laid.row.trees[0].y; this.find(host); this.floors(); }
+  constructor(private readonly laid: SunLaid, host: PieceHost, private readonly paint: { worldIndex: number; miniIndex: number } | null = null) { this.fresh = new FreshThumb(host); this.sun = new Sun(laid.row); this.grown = growLeaves(laid.row.leaves); if (paint) { greatLeafReady(); smallBirdReady(); crownReady(); } this.floor = laid.row.trees[0].y; this.find(host); this.floors(); }
   /** the stems, arms and stalks its leaves stand on */
   private readonly grown: Grown;
+  /** the treetops: every floor of the level that is this piece's to draw and no leaf, with its trunks, or the arm that bears it on the winding stem */
+  private crowns: Array<{ x0: number; x1: number; y: number; deep: boolean; trunks: number[]; arm: ReadonlyArray<readonly [number, number]> | null }> | null = null;
   private find(host: PieceHost): void { if (this.plats.length && host.platforms.includes(this.plats[0])) return; this.plats = this.laid.ids.map((id) => host.platforms.find((q) => q.id === id)!); }
   private floors(): void { this.plats.forEach((q, i) => { q.broken = !this.sun.holds(i); }); }
   private say(what: SunWhat, host: PieceHost, leaf?: number): void { this.log.push({ t: host.t, what, x: Math.round(host.player.x), ...(leaf !== undefined ? { leaf } : {}) }); }
@@ -103,7 +106,7 @@ export class SunPiece implements StagePiece {
     // (behind the world the picture is in view px)
     if (layer === 'far') { if (this.paint) { ctx.save(); ctx.translate(-v.x, -v.y); this.drawSun(ctx, v, SUN_WASH.far); ctx.restore(); } return; }
     if (layer === 'world') {
-      if (this.paint) this.drawRims(ctx, host);
+      if (this.paint) { this.drawRims(ctx, host); this.drawCrowns(ctx, host); }
       // (every stalk is behind every leaf)
       if (this.paint && greatLeafReady()) {
         const lit = (x: number, y: number): boolean => S.lights(x, y), top = v.y - 10, foot = v.y + v.h + 10;
@@ -164,6 +167,25 @@ export class SunPiece implements StagePiece {
   hourBy(): { set: string; k: number; near: boolean } | null { return this.paint && this.sun.row.last ? { set: NIGHT.set, k: this.night, near: this.sun.tree >= this.sun.row.trees.length - 1 - NIGHT.ahead } : null; }
   dustless(x: number, y: number): boolean { return this.sun.row.leaves.some((l) => Math.abs(x - l.x) < (l.w ?? SUN.wide) / 2 + 24 && Math.abs(y - l.y) < 24); }
   get ownAir(): boolean { return !!this.paint; }
+  /** only what is on the sun's side of the shadow is drawn from here on */
+  private sunny(ctx: CanvasRenderingContext2D, v: PieceHost['view']): void { const y0 = v.y - 20, y1 = v.y + v.h + 20, a = this.sun.edge(y0), b = this.sun.edge(y1), x = Math.max(a, b, v.x + v.w) + 20; ctx.beginPath(); ctx.moveTo(a, y0); ctx.lineTo(x, y0); ctx.lineTo(x, y1); ctx.lineTo(b, y1); ctx.closePath(); ctx.clip(); }
+  /** the treetops and their trunks: in the shade, and once more in the sun where the sun is */
+  private drawCrowns(ctx: CanvasRenderingContext2D, host: PieceHost): void {
+    if (!crownReady()) return;
+    if (!this.crowns) {
+      const all = host.platforms.filter((q) => q.art === 'kit' && !this.laid.ids.includes(q.id)).map((q) => ({ x0: q.x, x1: q.x + q.width, y: q.y, deep: q.height > DEEP.from })), pts = this.grown.stems.flat();
+      this.crowns = all.map((f) => { const trunks = trunksOf(f, all), x = Math.min((f.x0 + f.x1) / 2, f.x0 + 75); let to: readonly [number, number] | null = null; if (!trunks.length) for (const p of pts) if (p[1] > f.y + 120 && p[1] < f.y + 260 && (!to || Math.hypot(p[0] - x, p[1] - f.y - 120) < Math.hypot(to[0] - x, to[1] - f.y - 120))) to = p; const e = to; return { ...f, trunks, arm: e && Array.from({ length: 9 }, (_, i) => { const u = i / 8; return [(1 - u * u) * x + u * u * e[0], f.y + 40 + u * (e[1] - f.y - 40)] as const; }) }; });
+    }
+    const v = host.view, foot = v.y + v.h + 10, see = this.crowns.filter((c) => c.x1 + 40 > v.x && c.x0 - 40 < v.x + v.w && c.y < foot && (c.trunks.length > 0 || c.y > v.y - 300));
+    if (!see.length) return;
+    for (const c of see) if (c.arm && greatLeafReady()) layStalk(ctx, c.arm, 1.7, (x, y) => this.sun.lights(x, y), v.y - 10, foot);
+    for (const sun of [false, true]) {
+      if (sun && this.sun.edge(v.y + v.h) > v.x + v.w && this.sun.edge(v.y) > v.x + v.w) break;
+      ctx.save(); if (sun) this.sunny(ctx, v);
+      for (const c of see) { for (const x of c.trunks) if (c.y + 40 < foot) { if (c.y > v.y - 160) drawBranches(ctx, x, c.y + (c.deep ? DEEP.down : 0), sun); drawTrunk(ctx, x, c.y + 40 > v.y ? c.y + 40 : v.y - ((v.y - c.y - 40) % 100), foot, sun); } if (c.deep) drawCrown(ctx, c.x0 + DEEP.in, c.x1 - DEEP.in, c.y + DEEP.down, sun); if (c.y > v.y - 100) drawCrown(ctx, c.x0, c.x1, c.y, sun); }
+      ctx.restore();
+    }
+  }
   /** the petal every level has */
   private drawPetal(ctx: CanvasRenderingContext2D, host: PieceHost, i: number, x: number, y: number): void { drawCollectible(ctx, Object.assign(this.shown, { x, y, bobPhase: i }), host.t, this.paint!.worldIndex, this.paint!.miniIndex); }
   /** THE SUN'S SIDE: light laid on, brightest in a band along the shadow's edge, and warm all the way beyond it */
@@ -181,8 +203,8 @@ export class SunPiece implements StagePiece {
     // (its vines hang from high up in the trees)
     const tile = vineTile(); for (const t of S.row.trees) if (t.vine && tile && Math.abs(t.vine.x - v.x - v.w / 2) < v.w / 2 + 40 && t.vine.top > v.y) layRope(ctx, tile.src, [[t.vine.x + 6, v.y - 30], [t.vine.x - 3, (v.y + t.vine.top) / 2], [t.vine.x, t.vine.top + 40]], 14, tile.tile);
     ctx.save(); ctx.strokeStyle = 'rgba(255, 222, 120, 0.95)'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath();
-    for (const q of host.platforms) { if (q.broken || q.y < v.y || q.y > v.y + v.h || q.x > v.x + v.w || q.x + q.width < v.x || this.laid.ids.includes(q.id)) continue; const x0 = Math.max(q.x + 4, S.edge(q.y), v.x - 10), x1 = Math.min(q.x + q.width - 4, v.x + v.w + 10); if (x1 > x0) { ctx.moveTo(x0, q.y + 1); ctx.lineTo(x1, q.y + 1); warm.push(x0, q.y, x1 - x0, Math.min(q.height, 34)); } }
-    ctx.save(); ctx.globalCompositeOperation = 'overlay'; ctx.fillStyle = 'rgba(255, 150, 24, 0.85)'; for (let i = 0; i < warm.length; i += 4) ctx.fillRect(warm[i], warm[i + 1], warm[i + 2], warm[i + 3]); ctx.restore();
+    for (const q of host.platforms) { if (q.broken || q.y < v.y || q.y > v.y + v.h || q.x > v.x + v.w || q.x + q.width < v.x || q.art === 'kit') continue; const x0 = Math.max(q.x + 4, S.edge(q.y), v.x - 10), x1 = Math.min(q.x + q.width - 4, v.x + v.w + 10); if (x1 > x0) { ctx.moveTo(x0, q.y + 1); ctx.lineTo(x1, q.y + 1); warm.push(q.x, q.y, q.width, q.height); } }
+    ctx.save(); ctx.globalCompositeOperation = 'overlay'; ctx.fillStyle = 'rgba(255, 150, 24, 0.85)'; this.sunny(ctx, v); for (let i = 0; i < warm.length; i += 4) ctx.fillRect(warm[i], warm[i + 1], warm[i + 2], Math.min(warm[i + 3], v.y + v.h - warm[i + 1])); ctx.restore(); ctx.beginPath(); for (let i = 0; i < warm.length; i += 4) { ctx.moveTo(Math.max(warm[i] + 4, S.edge(warm[i + 1])), warm[i + 1] + 1); ctx.lineTo(Math.min(warm[i] + warm[i + 2] - 4, v.x + v.w + 10), warm[i + 1] + 1); }
     ctx.stroke();
     if (S.lights(p.x, p.y - 30)) { const y = p.y - p.height / 2 - 8, g = ctx.createRadialGradient(p.x, y, 8, p.x, y, 74); g.addColorStop(0, 'rgba(255, 214, 110, 0.5)'); g.addColorStop(0.55, 'rgba(255, 190, 70, 0.28)'); g.addColorStop(1, 'rgba(255, 190, 60, 0)'); ctx.fillStyle = g; ctx.fillRect(p.x - 76, y - 76, 152, 152); }
     ctx.restore();

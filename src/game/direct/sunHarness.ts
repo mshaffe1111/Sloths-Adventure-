@@ -67,4 +67,4 @@ export const sunFirst = () => grove([BOTH, { ...SHUTS, light: -0.4 }]);
 export const sunAll = (s: Setting = 'normal') => grove(FORKS, { bough: 440, sun: 350, kept: [[565, 10], [730, 45], [895, 20], [1060, 60], [1225, 25]], land: 1340 }, s);
 export const sunLayout = (what: SunToy = 'all', s: Setting = 'normal'): DirectLayout => (what === 'first' ? sunFirst() : sunAll(s)).layout;
 export const sunToyLayout = (s: Setting): DirectLayout => sunLayout('all', s);
-export const sunPaintLayout = (s: Setting): DirectLayout => { const { gray: _gray, ...l } = sunLayout('all', s); return { ...l, beats: l.beats.map((b) => ({ ...b, ...(b.climbs ? { climbs: b.climbs.map((c) => ({ ...c, hung: c.x - 14 })) } : {}) })) }; };
+export const sunPaintLayout = (s: Setting): DirectLayout => { const { gray: _gray, ...l } = sunLayout('all', s); return { ...l, beats: l.beats.map((b) => ({ ...b, floors: b.floors?.map((f) => ({ ...f, kit: true as const })), ...(b.climbs ? { climbs: b.climbs.map((c) => ({ ...c, hung: c.x - 14 })) } : {}) })) }; };

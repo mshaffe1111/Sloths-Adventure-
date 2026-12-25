@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { FORKS, SUN_PAINT_TOY, SUN_TOY, sunPaintLayout, sunToyLayout } from './direct/sunHarness.ts';
 import { chairToy } from './direct/chairsToy.ts';
+import { CROWN, trunksOf } from './crownArt.ts';
 import { GREAT_LEAF, growLeaves, leafCell } from './greatLeafArt.ts';
 import { NIGHT } from './pieces/sunPiece.ts';
 import { LastSun, Sun, SUN, sunFaults, type SunRow } from './sunLeaves.ts';
@@ -134,4 +135,10 @@ test('leaves one over another share one stem that winds, each on its own arm; a 
   stair.forEach((l, i) => { assert.equal(g.own[i], null); const a = g.arms[i]; if (i === 7) return; assert.ok(Math.abs(a![0][0] - l.x) < 1, 'the arm ends under its leaf'); const e = a![a!.length - 1]; assert.ok(st.some((p) => Math.hypot(p[0] - e[0], p[1] - e[1]) < 1), 'and starts on the stem'); });
   assert.deepEqual([g.own[8]![0], g.own[9]![0], g.own[10]![0]], [Infinity, 2000, Infinity]);
   assert.equal(leafCell(0, true), GREAT_LEAF.lit); assert.equal(leafCell(0, false), GREAT_LEAF.open); assert.equal(leafCell(1, false), GREAT_LEAF.shut); const half = leafCell(0.5, true); assert.ok(half > GREAT_LEAF.open && half < GREAT_LEAF.shut);
+});
+test('the painted toy: every floor is a treetop of the piece, and none is gray ground; a trunk under each, more under a long one, none under a crown over another', () => {
+  const l = sunPaintLayout('normal'); for (const f of l.beats[0].floors!) assert.equal(f.kit, true);
+  const low = { x0: 0, x1: 150, y: 1000 }, long = { x0: 700, x1: 1300, y: 1000 }, over = { x0: 60, x1: 210, y: 400 }, all = [low, long, over];
+  assert.deepEqual(trunksOf(low, all), [75]); assert.equal(trunksOf(long, all).length, 2); assert.deepEqual(trunksOf(over, all), []);
+  for (const f of l.beats[0].floors!) assert.ok(f.x1 - f.x0 + 2 * CROWN.over >= 2 * CROWN.end, 'its two ends never lie over each other');
 });
