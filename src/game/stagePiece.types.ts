@@ -190,6 +190,12 @@ export interface PieceHost {
   glass?(): { on: boolean; pushes: -1 | 0 | 1; moves: number };
   /** the way his thumb is held now (pieces/turnPiece.ts: pushing on against a wheel), 0 for neither */
   readonly steer?: -1 | 0 | 1;
+  /** any thumb is on the glass, still or pushing (or a key or a button is held) */
+  readonly thumb?: boolean;
+  /** he has flicked this frame, and this way: a sideways flick; or a jump flick, the way it leaned, else the way he steers or faces. 0: no flick */
+  readonly flick?: -1 | 0 | 1;
+  /** a pull or a flick straight down */
+  readonly pull?: boolean;
   /** the picture leaves him, goes this way and comes back; the world is held meanwhile, and any press ends it (lookAlong.ts) */
   travel?(row: import('./lookAlong.ts').TravelRow): void;
   /** how long ago (s) this line of the level's was said, this run; Infinity: it was not (heard on another day it is not said again) (ENG-W7DIG) */
@@ -341,6 +347,10 @@ export interface StagePiece {
   exit?(host: PieceHost): void;
   /** nobody may be woken here: at the door he does not cheer, he waves, his mouth shut; and the door does not chime, `exit` says what is heard (ENG-SWIM: pieces/swoopPiece.ts) */
   readonly softly?: true;
+  /** it says the level's own door words itself (they stand as long as its exit moment): the engine floats none (ENG-W6BASKET) */
+  readonly saysDoor?: boolean;
+  /** its flags light up without a word: somebody is speaking there (ENG-W6BASKET) */
+  readonly hushFlags?: boolean;
   /** a tap during the exit's moment: a piece's exit moment ends now, at its end state */
   skip?(): void;
   /** its exit moment is still playing: the clear card waits for it (each piece bounds its own; a tap ends it, `skip`) */
@@ -352,6 +362,8 @@ export interface StagePiece {
   carry?(host: PieceHost): boolean;
   /** (DIRECT-59) it PLACES him this step, in play, after the engine's own step (7-9's halls keep him on the piece that rides): true while he is wholly its own, and no life is lost */
   places?(host: PieceHost): boolean;
+  /** it wants his flicks as the fingers make them (PieceHost.flick), whichever thumb it is */
+  readonly flicks?: boolean;
   /** [ENG-W6LIGHTS] it is ROCK to him from below and from the side: asked each step once he has moved and before the floors are read (where a run's rock holds him too, mossBody.ts), it puts him
    *  out of itself: his x, y, vx, vy (pieces/ceilingPiece.ts) */
   rock?(host: PieceHost): void;
@@ -369,6 +381,8 @@ export interface StagePiece {
    * draws him wins
    */
   drawHero?(ctx: CanvasRenderingContext2D, host: PieceHost): boolean;
+  /** his tap is this piece's, not a punch (8-9: his voice): called once for each, when it is sure that the finger did not go on to be a flick; no arm goes up and he runs on. Every other blow is no blow either */
+  takesTap?(want: 'punch' | 'kick' | 'mega'): void;
   /** he is held where he is this step: no thumb of his moves him (the engine takes what is held for the frame, and gives it back) */
   holdsHim?(): boolean;
   /** it has the whole picture dark this frame (a way through a door): nothing under it is seen, and the ground of the place he comes to is painted a few squares a frame */

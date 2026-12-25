@@ -1134,6 +1134,9 @@ export class GameEngine {
       return { on: i.touchesDown > 0 || has('left') || has('right') || has('up') || has('down') || has('jumpHeld') || s.punchPressed || s.kickPressed, pushes: has('left') ? -1 : has('right') ? 1 : 0, moves: i.moves };
     },
     get steer(): -1 | 0 | 1 { return e.inputGrace > 0 ? 0 : e.input.state.left ? -1 : e.input.state.right ? 1 : 0; },
+    get thumb(): boolean { const s = e.input.state; return (e.input.touchesDown ?? 0) > 0 || s.left || s.right || s.up || s.down || s.jumpHeld || !!s.hold; }, // (ENG-W6BASKET)
+    get flick(): -1 | 0 | 1 { return e.flicked; },
+    get pull(): boolean { return e.pulled || (e.inputGrace <= 0 && e.input.state.down); },
     travel: (row) => e.startTravel(row),
     sinceSaid: (text) => { const at = e.proto?.hints.find((h) => h.text === text)?.saidAt; return at === undefined ? Infinity : e.gameTime - at; }, // (ENG-W7DIG)
     // [/ENG-W6TIDE]
@@ -1466,6 +1469,11 @@ export class GameEngine {
   private cheerX = 0;
   /** Seconds at the start of a stage / after a respawn where run input is ignored, so Pokey is dropped in standing still. */
   private inputGrace = 0.5;
+  /** he flicked this frame, this way (PieceHost.flick): told when the press begins, before anything uses it up */
+  private flicked: -1 | 0 | 1 = 0;
+  private flickWas = false;
+  private flickSeen = 0;
+  private pulled = false;
   /** off a climb's top to its one ledge (vaultDir): the bare side, while what his thumb kept from the climb is no push that way: a side held
    *  since before the top (`held`) does not steer him, in the air or on the ledge, until it is let go or pressed anew, and a lean is no run
    *  (InputEngine.onBareTop). Anything else he does ends it: a jump, a climb, a vine, a hit, a respawn, a door (offTopStep). ENG-VAULT */
@@ -2686,6 +2694,7 @@ export class GameEngine {
     if (p.swim?.open) this.input.inCover = true;
     // (ENG-W7HEAD: and riding, leaning with one thumb, a slide down of the other ducks him)
     for (const q of this.pieces) if (q.ducks?.()) this.input.inCover = true;
+    { const s = this.input.state, on = s.jumpPressed || s.kickPressed, way = (s.kickPressed && s.kickDir) || s.jumpLean || s.jumpSlant || (s.left ? -1 : s.right ? 1 : 0) || p.facing; this.flicked = on && !this.flickWas ? (way < 0 ? -1 : 1) : 0; this.flickWas = on; this.input.readFlicks = this.pieces.some((q) => q.flicks); const f = this.input.flicks; if (f && f.n !== this.flickSeen) { this.flickSeen = f.n; this.pulled = !!f.down; this.flicked = f.down ? 0 : f.way || ((s.left ? -1 : s.right ? 1 : p.facing) < 0 ? -1 : 1); } else this.pulled = false; } // (ENG-W6BASKET)
     for (const q of this.pieces) if (q.stops?.()) this.inputGrace = Math.max(this.inputGrace, 0.05); // (ENG-W7SENTRY)
     // on a trunk, a liana or a rope nothing carries him: what he does when he lets go is his own
     if (p.climbing || p.isVineSwinging || p.hanging || p.swim?.open) this.airDrive = newAirDrive();
@@ -4099,7 +4108,7 @@ export class GameEngine {
             // the Android app keeps it, so a run cut off by the phone comes back here (flagResume.ts)
             if (nativeApp()) saveFlag(this.currentStage.config.id, cp.x, cp.y, this.heldRun());
           }
-          this.addFloatingText('CHECKPOINT!', cp.x, cp.y - (cp.post ? 164 : 90), '#fde047'); // [ENG-W5F] (over a post's bloom: the flower landing is the moment)
+          if (!this.pieces.some((q) => q.hushFlags)) this.addFloatingText('CHECKPOINT!', cp.x, cp.y - (cp.post ? 164 : 90), '#fde047'); // [ENG-W5F] (over a post's bloom: the flower landing is the moment)
           this.spawnSparkBurst(cp.x, cp.y - 40, '#fde047');
           sound.playCheckpoint();
           buzz('checkpoint');
@@ -5563,13 +5572,15 @@ export class GameEngine {
   /** while winding up or striking he cannot turn around; the follow-through can */
   private facingLocked(): boolean {
     const a = this.atk;
-    return !!a && phaseAt(a.move, a.t) !== 'recovery' && phaseAt(a.move, a.t) !== 'done';
+    return !!a && phaseAt(a.move, a.t) !== 'recovery' && phaseAt(a.move, a.t) !== 'done' && !this.tapTaker();
   }
 
+  /** the piece his tap belongs to on this stage, or none (StagePiece.takesTap) */
+  private tapTaker(): StagePiece | undefined { for (const q of this.pieces) if (q.takesTap) return q; return undefined; }
   /** the share of his running speed he keeps while a move plays on the ground (1 in the air) */
   private attackMoveMul(): number {
     const a = this.atk;
-    if (!a || !this.player.grounded) return 1;
+    if (!a || !this.player.grounded || this.tapTaker()) return 1;
     const m = a.move;
     const t = a.t;
     if (t < m.startup + m.active) return m.moveMul;
@@ -5622,6 +5633,8 @@ export class GameEngine {
       a0.t += dt;
       // (a touch jab that may yet be taken back waits in its wind-up: CT-17)
       if (a0.want === 'punch' && this.gameTime < this.jabHold) a0.t = Math.min(a0.t, Math.max(t0, a0.move.startup - 1e-3));
+      const taker = this.tapTaker();
+      if (taker) { if (a0.t >= a0.move.startup) { this.atk = null; if (a0.want) taker.takesTap!(a0.want); } this.syncAttackPose(); return; }
       if (!a0.sounded && a0.t >= a0.move.startup) {
         a0.sounded = true;
         this.onStrikeBegin(a0.move);
@@ -5748,7 +5761,7 @@ export class GameEngine {
   /** copy the move's progress into the player state the drawing reads */
   private syncAttackPose() {
     const p = this.player;
-    const a = this.atk;
+    const a = this.atk && this.tapTaker() ? null : this.atk;
     if (!a) {
       p.punching = false;
       p.kicking = false;
@@ -6559,7 +6572,9 @@ export class GameEngine {
     if (!door) return;
     this.spawnSparkBurst(this.currentStage.exitTotemX, p.y - 30, '#34d399');
     if (!this.currentStage.shrineQuiet && !this.currentStage.quietDoor) {
-      this.addFloatingText(SHRINE_LINE[this.currentStage.config.worldIndex] ?? 'Onward.', p.x, p.y - 60, '#fff1c2', LAST_WORDS.life);
+      const own = this.currentStage.doorSays; // (ENG-W6BASKET: a level's own words at its door; a piece may say them itself)
+      if (own && this.pieces.some((q) => q.saysDoor)) return;
+      this.addFloatingText(own ?? SHRINE_LINE[this.currentStage.config.worldIndex] ?? 'Onward.', p.x, p.y - 60, own ? '#fffbe8' : '#fff1c2', LAST_WORDS.life);
       // (beside the door, never over it or over him in it: drawPopups)
       { const ft = this.floatingTexts[this.floatingTexts.length - 1], half = gateWidth(this.currentStage.config.worldIndex) / 2 + 8; if (ft) ft.scale = LAST_WORDS.scale; if (ft) ft.off = { x0: this.currentStage.exitTotemX - half, x1: this.currentStage.exitTotemX + half, top: p.y - GATE_H }; }
     }

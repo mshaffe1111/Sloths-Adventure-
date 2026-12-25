@@ -71,6 +71,7 @@ const SAYS: ReadonlyArray<readonly [piece: string, word: Word, n: number, why: s
   ['sentryPiece', 'Knock', 1, 'a tile breaks (was a landing rock)'],
   ['tiptoePiece', 'TreeClimb', 1, 'he climbs the rungs inside, with her on his back'],
   ['tiptoePiece', 'Knock', 1, 'she sits bolt upright and looks at him'],
+  ['woodVoicePiece', 'FlowerPickup', 1, 'a little one is home (a gray toy, 8-9)'],
   ['twoBodiesPiece', 'VineGrab', 1, 'the vine is down'],
   ['twoBodiesPiece', 'Knock', 1, 'it sits (was a landing rock)'],
   ['waysPiece', 'Knock', 3, 'a stone is out, it is shut, the door (were a landing rock)'],

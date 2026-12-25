@@ -1,0 +1,9 @@
+import { onHeads, rider } from '/root/w7b/tools/inspect/headsPlay.ts';
+let hit=0, longest=0, plays=0; const ex:string[]=[];
+for (let seed=85; seed<=85; seed++) { const s=seed%2?'normal':'easy'; onHeads('house', s as any, () => {
+  let z=seed*48271; const rnd=()=>(z=(z*16807)%2147483647)/2147483647; const q=rider('house'); q.on(); const [a,b]=q.balls(); let d=0,u=0,j=0,run=[0,0],worst=0,how='',last:string[]=[]; plays++;
+  let away=false; for(let i=0;i<30*110;i++){ if(!away&&i>30*19.0&&[a,b].some((o,n)=>o.asks&&q.k.who!==n)){ away=true; console.log((i/30).toFixed(1),'he is over on',q.k.who?'B':'A','floor',q.k.ball.k+1,'A x',Math.round(a.x),'B x',Math.round(b.x),'way',q.k.row.path[a.k]?.way,q.k.log.slice(-12).map((e:any)=>`${e.t.toFixed(1)} ${e.n?'B':'A'} ${e.what} ${e.k+1}`).join(', ')); } if(away){ const pt=q.k.row.path, k=Math.min(q.k.ball.k,pt.length-1); q.frame(q.k.on==='on'&&!pt[k].land?(pt[k].way>0?{right:true}:{left:true}):{}); if(i%150===0) console.log((i/30).toFixed(0),'he on',q.k.ball.k+1,q.k.on,'| A',a.k+1,a.asks,a.asleep,a.after,'| B',b.k+1,b.asks,b.asleep); continue; } if(i%12===0){ d=rnd()<.3?1:rnd()<.43?-1:0; u=rnd()<.15?1:rnd()<.1?-1:0;} const press=rnd()<.05; if(press) j=3+Math.floor(rnd()*14); q.frame({right:d>0,left:d<0,up:u>0,down:u<0,press,jump:j-->0});
+    const his=q.k.floorOf(q.r.p.y); [a,b].forEach((o,n)=>{ const on=q.k.who===n&&(q.k.on==='on'||q.k.on==='hop'); if(!on && o.asks && his>o.k){ run[n]+=1/30; if(run[n]>worst){worst=run[n]; how=`floor ${o.k+1}, he on ${his+1}, `+q.k.log.slice(-1).map((e:any)=>e.what).join();} } else run[n]=0; }); }
+  if(worst>5){ hit++; if(ex.length<6) ex.push(`${s} seed ${seed}: ${worst.toFixed(0)} s, ${how}`); } longest=Math.max(longest,worst);
+}); }
+console.log(`${plays} plays of 70 s with any thumb: in ${hit} a waiting head stood over him, left, for more than 5 s; the longest ${longest.toFixed(0)} s`); console.log(ex.join('\n'));

@@ -1,0 +1,25 @@
+diff --git a/src/game/direct/level78.ts b/src/game/direct/level78.ts
+index 6607d4d32..49792856e 100644
+--- a/src/game/direct/level78.ts
++++ b/src/game/direct/level78.ts
+@@ -58,7 +58,7 @@ export const FLIGHTS: readonly Flight[] = [
+   { storey: 7, inside: true, high: 405, first: { at: [15, 75] }, ledges: [{ at: [165, 235], up: 90 }, { at: [70, 145], up: 160 }], stone: [215, 300], out: 280, floor: [[0, 80], [180, 300]], face: [195, 255] },
+   { storey: 7, high: 405, first: { at: [5, 55], up: 90, on: [0, 60] }, ledges: [{ at: [130, 200], up: 80 }, { at: [75, 145], up: 160, crack: 'normal' }], stone: [185, 300], out: 280, floor: [[110, 225]], face: [130, 190] },
+   { storey: 7, inside: true, high: 555, his: 390, first: { at: [15, 75] }, way: [{ at: [125, 195], up: 75 }], spot: 150, sill: [215, 300], crack: true, ledges: [{ at: [110, 185], up: 230 }, { at: [20, 95], up: 305 }], stone: [205, 300], out: 430, floor: [[0, 80], [180, 300]], face: [195, 255] },
+-  { storey: 8, high: 480, first: { at: [150, 210] }, spot: 110, sill: [212, 300], crack: true, ledges: [{ at: [65, 150], up: 180, easy: true }, { at: [160, 250], up: 240, crack: 'both' }], stone: [200, 300], out: 365, clock: true, floor: [[0, 150]], face: [30, 90] },
++  { storey: 8, high: 480, spot: 110, sill: [212, 300], crack: true, ledges: [{ at: [65, 150], up: 180, easy: true }, { at: [160, 250], up: 240, crack: 'both' }], stone: [200, 300], out: 365, clock: true, floor: [[0, 150]], face: [30, 90] },
+ ];
+ /** the last stair, over the last floor: nothing to ask */
+ export const STAIR: readonly Ledge[] = [{ at: [175, 255], up: 80 }, { at: [60, 145], up: 160 }, { at: [170, 250], up: 240 }, { at: [50, 135], up: 320 }];
+@@ -94,9 +94,9 @@ export function towerRow(s: Setting): WaysRow {
+   });
+   const tread = (id: string, i: number, a: Span, h: number, by: string, hold?: boolean): TreadRow => { const [p, q] = sided(FLIGHTS[i].inside, a); return { id, x0: x(p), x1: x(q), floor: y(h), by, ...(hold ? { hold: true } : {}) }; };
+   const cracks: CrackRow[] = FLIGHTS.flatMap((f, i) => [...(f.crack && n ? [{ at: f.sill!, up: f.spot ?? 0 }] : []), ...[...f.ledges, ...(f.then ?? [])].filter((q) => q.crack === 'both' || (q.crack && n))].map((q) => { const [a, b] = sided(f.inside, q.at); return { x0: x(a), x1: x(b), y: y(footOf(i) + q.up) }; }));
+-  const window = (i: number) => { const side: 1 | -1 = FLIGHTS[i].inside ? 1 : -1, h = footOf(i); return { from: `window ${i}`, to: `through ${i}`, past: x(side > 0 ? 352 : 288), side, floor: y(h), shut: { x0: x(300), x1: x(340), y: y(h + WINDOW) } }; };
++  const window = (i: number) => { const side: 1 | -1 = FLIGHTS[i].inside ? 1 : -1, h = footOf(i); return { from: `window ${i}`, to: `through ${i}`, past: x(side > 0 ? 352 : 288), side, floor: y(h), ...(i === HARD ? { up: true as const } : {}), shut: { x0: x(300), x1: x(340), y: y(h + WINDOW) } }; };
+   return {
+-    id: 'tower', x0: x(0), x1: x(640), foot: y(0), top: y(TOP), stands: all.map(({ id, x, floor, wall }) => ({ id, x, floor, wall })), starts: 'out', asleep: 'unthanked', ends: { stand: 'top', near: 90, door: { x: x(588), edge: -1 } },
++    id: 'tower', x0: x(0), x1: x(640), foot: y(0), top: y(TOP), stands: all.map(({ id, x, floor, wall }) => ({ id, x, floor, wall })), starts: 'out', asleep: 'unthanked', ends: { stand: 'top', near: 90, abreast: true, door: { x: x(588), edge: -1 } },
+     lifts: Array.from({ length: CROSSINGS.length + 1 }, (_, k) => { const on = all.filter((q) => q.lift === k), l = LIFTS[on[0].kind]; return { id: `lift ${k}`, x0: x(l.x0), x1: x(l.x1), through: on.map((q) => q.id) }; }),
+     stones: FLIGHTS.map((f, i): StoneRow => { const [a, b] = sided(f.inside, f.stone); return { id: `S${i}`, x0: x(a), x1: x(b), y: y(footOf(i) + f.out), from: f.inside ? 'left' : 'right', spot: { x: x(f.inside ? 640 - TOWER78.spot : TOWER78.spot), floor: y(footOf(i) + (f.spot ?? 0)), looks: f.inside ? -1 : 1 }, by: `s${i}`, ...(f.clock ? { ahead: true } : { climb: true }) }; }),
+     treads: FLIGHTS.flatMap((f, i) => {

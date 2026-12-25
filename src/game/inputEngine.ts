@@ -20,7 +20,9 @@ export const MIN_TOUCH_JUMP_HOLD_MS = 220;
  */
 export const pressKeep = (easy: boolean): number => (easy ? FORGIVE.easy.buffer : FORGIVE.normal.buffer) + 1 / 30;
 
-const TOUCH_EVENTS = ['touchstart', 'touchend', 'touchcancel'] as const;
+/** a flick: so far (px) in the last so many ms before the finger lifts */
+const FLICK = { far: 28, within: 170 } as const;
+const TOUCH_EVENTS = ['touchstart', 'touchmove', 'touchend', 'touchcancel'] as const;
 
 const FOUR_WAYS: readonly FourWayDir[] = ['left', 'right', 'up', 'down'];
 
@@ -170,8 +172,20 @@ export class InputEngine {
 
   /** how many fingers are on the glass (the browser's own count, from every touch event) */
   public touchesDown = 0;
+  /** the flicks so far, read from the fingers themselves: a quick stroke that ends in the lift, whichever thumb it is and whatever the other one does. `way`: the side it went to, 0 straight up or down; `down` (PieceHost.flick, pull; ENG-W6BASKET) */
+  public flicks: { n: number; way: -1 | 0 | 1; down?: boolean } = { n: 0, way: 0 };
+  /** (only where something of the stage asks for them: StagePiece.flicks) */
+  public readFlicks = false;
+  private trails = new Map<number, Array<{ t: number; x: number; y: number }>>();
   private countTouches = (e: TouchEvent) => {
     this.touchesDown = e.touches?.length ?? 0;
+    if (!this.readFlicks) { if (this.trails.size) this.trails.clear(); return; }
+    const t = e.timeStamp; for (const f of Array.from(e.changedTouches ?? [])) {
+      if (e.type === 'touchcancel') { this.trails.delete(f.identifier); continue; }
+      const was = e.type === 'touchstart' ? [] : (this.trails.get(f.identifier) ?? []), trail = [...was.filter((q) => t - q.t < FLICK.within), { t, x: f.clientX, y: f.clientY }];
+      if (e.type !== 'touchend') { this.trails.set(f.identifier, trail); continue; }
+      this.trails.delete(f.identifier); const dx = f.clientX - trail[0].x, dy = f.clientY - trail[0].y; if (Math.hypot(dx, dy) >= FLICK.far) this.flicks = { n: this.flicks.n + 1, way: Math.abs(dx) > Math.abs(dy) * 0.36 ? (dx < 0 ? -1 : 1) : 0, down: dy > Math.abs(dx) };
+    }
   };
 
   private handleKeyDown = (e: KeyboardEvent) => {
