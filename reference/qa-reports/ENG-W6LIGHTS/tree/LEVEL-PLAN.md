@@ -366,3 +366,10 @@ Picture: after-the-cold-play.jpg (left what the reader sent, right now).
 **Tests:** beside the level 155, 0 fail; types clean, generality PASS, pictures PASS. **By the lead's order two tests say something else:** "she yawns and goes by herself" is now "a minute of nothing, and she is out yet" and "whoever walks at her has her in bed"; and in IT HAS AN END he puts her to bed himself.
 **Also in this hash, not asked for yet and not checked whole:** 8-8 in its place in the game (direct/level88.ts, world8.ts), the seven words, the album in a fern, the petals' cure, the thinner music. The toy page shows none of it but the music.
 **Not done:** the full suite on this hash (it starts now; on 8d6c77e46 two of twelve parts had ended, 1,557 tests, 0 fail, when I stopped it for this one), clipcheck, frame time again, a real phone.
+
+## 3:01 PM, 12-25: her own tail (toy fdea0c83599f2366a55d36a711a7c07a98d6f779)
+Picture: her-tail.jpg, from the built page; the first row is a phone's whole picture.
+- **The flat purple arm is gone.** The night monkey gives the leaf with her own painted tail (8-3's sheet, tree-folk.webp), thin at its root, a brush at its end: out from under the blanket, high over his head, down on the little one, and pats her. His face is never covered.
+- **Looked for others like it, three found and cured:** the little one's own arm as she pats him (a flat brown stroke; now she reaches over his shoulder and taps with her nose); his full cheeks (two flat discs that grew over his eyes after 2 s; now round, lit, and his eyes stay seen); the owl's tail feathers, cut off straight.
+- Only drawing has changed since 116e17ad0d4b44b1a48832b7586d5b6db614d3a2: its count stands. Beside the level 98 tests, 0 fail. The full suite goes on running on that one.
+- **Four tests are RED on the real 8-8, not on the toy page** (16, 26, 63, 70 of words, finds and wayside): they hold the old level's words and places. Next.
