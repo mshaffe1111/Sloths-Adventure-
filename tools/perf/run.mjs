@@ -102,7 +102,7 @@ async function playOne(browser, scen, orient) {
   const T0 = Date.UTC(2026, 9, 30, 12);
   await page.clock.install({ time: T0 });
   await page.clock.pauseAt(T0 + 1000);
-  const url = `http://127.0.0.1:${port}/?layout=1&lessons=off${scen.q ? '&' + scen.q : ''}`;
+  const url = `http://127.0.0.1:${port}/?layout=1&lessons=off${scen.q ? '&' + scen.q : ''}${process.env.PERF_QUERY ? '&' + process.env.PERF_QUERY : ''}`; // (PERF_QUERY=paint: a builder's switch in the address, ENG-W6HERD)
   await page.goto(url, { timeout: 180000 });
   // (the first load of a worktree compiles ~800 modules: allow it minutes of real time)
   for (let t0 = Date.now(); Date.now() - t0 < 300000; ) {
