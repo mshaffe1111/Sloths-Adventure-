@@ -117,6 +117,20 @@ for ex, ey in eyes_of('calm'): near = np.maximum(near, np.clip((R0 + 6.5 - np.hy
 gz = Image.fromarray(np.dstack([np.full((N, N), v) for v in (24, 26, 44)] + [near ** 1.4 * 235]).astype(np.uint8), 'RGBA'); ball = iris(False); sh = lidshade()
 for ex, ey in eyes_of('calm'): at = (round(N / 2 + ex * K - ball.width / 2), round(N / 2 + ey * K - ball.height / 2)); gz.alpha_composite(ball, at); gz.alpha_composite(sh, at)
 put('gaze', gz.transpose(Image.ROTATE_180), N / 2, N / 2)
+# nobody's log looks the same (the lead): a mossy blue one out of the kit's post and its great trunk laid down, the roost's own mossy one; and for one alone the post, and the red stump with its branch
+def join(ims, over):
+    h = ims[0].height; w = sum(i.width for i in ims) - over * (len(ims) - 1); o = np.zeros((h, w, 4)); x = 0
+    for n, i in enumerate(ims):
+        a = np.asarray(i.convert('RGBa')).astype(float); r = np.ones(i.width)
+        if n: r[:over] = np.linspace(0, 1, over)
+        if n < len(ims) - 1: r[-over:] = np.linspace(1, 0, over)
+        o[:, x:x + i.width] += a * r[None, :, None]; x += i.width - over
+    return Image.fromarray(np.clip(o, 0, 255).astype(np.uint8), 'RGBa').convert('RGBA')
+post = kit.crop((1190, 0, 1392, 382)).rotate(-90, expand=True); post = post.crop(post.getbbox()); mid = kit.crop((198, 0, 462, 520)).rotate(-90, expand=True); mid = mid.crop((4, 2, 516, 262)).resize((390, post.height), Image.LANCZOS)
+long = join([post.crop((0, 0, 130, post.height)), mid, mid.transpose(Image.FLIP_LEFT_RIGHT), post.crop((post.width - 170, 0, post.width, post.height))], 36); lk = .62; put('logC', long.resize((int(long.width * lk), int(long.height * lk)), Image.LANCZOS), 0, 9 * lk, 2.35 * lk)
+put('logB', Image.open(A + 'roost.webp').convert('RGBA').crop((0, 0, 482, 150)), 0, 42, 1.2)
+pk = .8; put('boughB', post.resize((int(post.width * pk), int(post.height * pk)), Image.LANCZOS), post.width * pk / 2, 9 * pk, 2.6 * pk)
+stump = kit.crop((1392, 0, 1740, 346)).rotate(-90, expand=True); b_ = stump.getbbox(); stump = stump.crop(b_); put('boughC', stump.resize((int(stump.width * pk), int(stump.height * pk)), Image.LANCZOS), stump.width * pk / 2, 32 * pk, 2.35 * pk)
 # a trunk of the way in, gone dark: what stands behind him is no way up
 rt = np.asarray(kit.crop((140, 0, 518, 605))).astype(float).copy(); rt[..., :3] = rt[..., :3] * .42 + np.array([14, 26, 48.]) * .42; put('root', Image.fromarray(rt.astype(np.uint8), 'RGBA'), 189, 600, 1.15)
 put('jar', Image.open(A + 'lantern.webp').convert('RGBA').crop((0, 0, 63, 110)), 31.5, 66, 1.6)

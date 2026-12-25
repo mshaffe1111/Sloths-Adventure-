@@ -4,7 +4,7 @@ import { sound } from '../audio.ts';
 import { setJarHero } from '../heroSprite.ts';
 import { jarFrame, jarHeroImage } from '../w8LanternRun.ts';
 import { SMALLEST, smallRun, smallStep, type SmallestRow, type SmallRun } from '../smallest.ts';
-import { paintBaby, paintFly, paintGaze, paintGlow, paintJar, paintTrunk, painted } from '../troopPaint.ts';
+import { paintBaby, paintFly, paintGaze, paintGlow, paintJar, painted } from '../troopPaint.ts';
 import { LENT, type BabiesRow } from '../babies.ts';
 
 export class SmallestPiece implements StagePiece {
@@ -29,7 +29,6 @@ export class SmallestPiece implements StagePiece {
   draw(ctx: CanvasRenderingContext2D, _l: PieceLayer, host: PieceHost) {
     if (!painted()) return;
     const v = host.view, r = this.row, p = host.player, t = host.t, sees = (x: number, y: number, m: number) => x > v.x - m && x < v.x + v.w + m && y > v.y - m && y < v.y + v.h + m;
-    for (const q of r.trunks ?? []) if (q.x > v.x - 260 && q.x < v.x + v.w + 260 && q.y > v.y - 40) paintTrunk(ctx, q.x, q.y, v.y);
     r.pairs?.forEach((q, i) => { if (this.open[i] > 0 && sees(q.x, q.y, 60)) paintGaze(ctx, q.x, q.y, q.k, this.open[i], { x: p.x - q.x, y: p.y - 45 - q.y }, t, i); });
     const s = this.small, q = r.quiet;
     if (s && q && sees(s.x, q.floor, 160) && !this.hers) {

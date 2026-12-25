@@ -5,8 +5,6 @@
  * him, under fireflies half of which are nodding off. Nothing here is asked of him, and nothing hurts. World px and s.
  */
 export interface SmallestRow {
-  /** the dark trunks of the way in: their middle, and the floor they stand on */
-  trunks?: Array<{ x: number; y: number }>;
   /** the pairs of eyes, in the order he comes to them; how big */
   pairs?: Array<{ x: number; y: number; k: number }>;
   /** where she peeps out */
