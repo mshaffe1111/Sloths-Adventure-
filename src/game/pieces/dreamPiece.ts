@@ -386,6 +386,15 @@ export class DreamPiece implements StagePiece {
   private himself(c: Ctx, host: PieceHost) {
     const H = this.row.hill!, img = asleep(), [sx, sy, sw, sh] = HILL.from, y1 = H.y + sh * H.k, T = 6;
     c.fillStyle = '#5f7a4d'; c.fillRect(host.view.x - 40, y1 - 10, host.view.w + 80, 2000);
+    // (WHERE HIS BACK HOLDS, IT IS SEEN: a mane in soft rolls down from his head, behind the picture of him; and a tuft at his chin, by the ledge that catches. Never points: those are thorns)
+    const rolls: Array<[number, number, number]> = [], B = H.back ?? [];
+    for (let k = 1; k < B.length; k++) { const [x0, y0] = B[k - 1], [x1, y1] = B[k], n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / 34)); for (let j = 0; j < n; j++) { const u = (j + 0.5) / n; rolls.push([x0 + (x1 - x0) * u + 8, y0 + (y1 - y0) * u - 22, 30 + 4 * ((j + k) % 2)]); } }
+    if (B.length) {
+      c.fillStyle = '#5e3319'; c.beginPath(); for (const [x, y, r] of rolls) { c.moveTo(x + r + 4, y); c.arc(x, y, r + 4, 0, 7); } c.fill();
+      c.fillStyle = '#c17b3f'; c.beginPath(); for (const [x, y, r] of rolls) { c.moveTo(x + r, y); c.arc(x, y, r, 0, 7); } c.fill();
+      c.beginPath(); c.moveTo(H.x + 60 * H.k, B[0][1]); for (const [x, y] of B) c.lineTo(x + 8, y - 22); c.lineTo(H.x + 74 * H.k, B[B.length - 1][1]); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(94, 51, 25, 0.45)'; c.lineWidth = 3; c.lineCap = 'round'; for (const [x, y, r] of rolls) { c.beginPath(); c.arc(x + 4, y + 2, r * 0.55, 2.4, 3.9); c.stroke(); }
+    }
     // (in bands, each as high as his breath has it there, and his chest a little wider with it)
     if (img) for (let y = 0; y < sh; y += T) {
       const h = Math.min(T, sh - y), a = H.y + y * H.k - breathe(y, host.t), z = H.y + (y + h) * H.k - breathe(y + h, host.t), w = 1 + breathe(y, host.t) * 0.0016;
@@ -405,6 +414,7 @@ export class DreamPiece implements StagePiece {
       }
       c.fillStyle = 'rgba(94, 52, 26, 0.55)'; c.beginPath(); c.roundRect(q[0] - 4, y + 3, q[2] + 8, 22, 11); c.fill(); c.fillStyle = 'rgba(255, 238, 200, 0.92)'; c.beginPath(); c.roundRect(q[0], y, q[2], 10, 5); c.fill();
     });
+    if (H.lip) { const x = H.lip[0] + 30, y = H.lip[1]; for (const [f, g] of [['#5e3319', 4], ['#e9c79a', 0]] as const) { c.fillStyle = f; c.beginPath(); for (const [dx, dy, r] of [[0, 8, 17], [5, -14, 15], [2, -34, 11]]) { c.moveTo(x + dx + r + g, y + dy); c.arc(x + dx, y + dy, r + g, 0, 7); } c.fill(); } }
     const ex = H.x + HILL.eye[0] * H.k, ey = H.y + HILL.eye[1] * H.k, up = this.lifted() / 74, L = H.lid;
     if (up > 0) {
       c.fillStyle = '#4a2c1c'; c.beginPath(); c.ellipse(ex, ey + 14, 92, 14 + 66 * up, 0, 0, 7); c.fill();
