@@ -9,7 +9,7 @@ import { bedsOn, SWOOP } from '../../src/game/swoop.ts';
 
 export type Hand = (q: SwoopPiece, t: number) => boolean;
 export const rng = (s: number) => () => (s = (s * 16807) % 2147483647) / 2147483647;
-export interface Person { late: number; wobble: number; /** he opens when he thinks this much time is left to the bottom (s) */ guess: number }
+export interface Person { /** he never looks at how they breathe: he sets off when he is ready */ blind?: true; late: number; wobble: number; /** he opens when he thinks this much time is left to the bottom (s) */ guess: number }
 export const PEOPLE = { 'an ordinary hand, 0.3 s': { late: 0.3, wobble: 0.04, guess: 0.2 }, 'a slow hand, 0.5 s': { late: 0.5, wobble: 0.09, guess: 0.22 } } as const satisfies Record<string, Person>;
 interface Seen { t: number; x: number; y: number; vy: number; over: number; mode: string; other: boolean | null }
 
@@ -21,15 +21,15 @@ export function person(o: Person, seed: number, follows = false): Hand {
   const seen: Seen[] = [], say = (w: boolean, t: number) => { want = w; due = t + Math.abs(g()) * o.wobble; };
   return (q, t) => {
     const f = q.f, c = q.crests;
-    if (q.lost !== lost) {
-      lost = q.lost;
+    if (q.sentBack !== lost) {
+      lost = q.sentBack;
       const e = [...q.log].reverse().find((k) => k.what === 'thump' || k.what === 'flank' || k.what === 'soft' || k.what === 'woke' || k.what === 'gust')!, on = c.findIndex((k) => e.x > k.x - k.flat[0] - 40 && e.x < k.x + k.flat[1] + 40);
       // (sailed on past the gap and taken back: sooner, then)
       if (e.what === 'gust') off -= 35 + r() * 20;
       else if (on >= 0 && c[on].land) { const b = bed(c[on]); if (e.what === 'thump') flare += 12 + r() * 15; else off += (c[on].x + (b[0] + b[1]) / 2 - e.x) * 0.6; }
       else if (e.what === 'thump' || e.what === 'woke') left += 0.04 + r() * 0.05; else left -= 0.03 + r() * 0.04;
     }
-    if (f.mode === 'perch' || f.mode === 'down') { seen.length = 0; due = -1; folded = q.crest - 1; if (f.mode === 'down' || f.stale) { down = false; wait = t + 0.35; } else if (t > wait && breathes(q, o.late)) down = true; return down; }
+    if (f.mode === 'perch' || f.mode === 'down') { seen.length = 0; due = -1; folded = q.crest - 1; if (f.mode === 'down' || f.stale) { down = false; wait = t + 0.35; } else if (t > wait && (o.blind || breathes(q, o.late))) down = true; return down; }
     let i = 0; c.forEach((k, z) => { if (k.x - k.flat[0] <= f.x) i = z; });
     const sh = follows ? q.other() : null;
     seen.push({ t, x: f.x, y: f.y, vy: f.vy, over: bottom(q, f.x) - f.y, mode: f.mode, other: sh ? sh.held : null });

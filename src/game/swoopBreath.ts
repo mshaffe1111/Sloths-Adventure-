@@ -22,6 +22,12 @@ export const BREATH = {
   waits: [0.6, 1.9],
   /** thrown back on to the rim he stands so long before they breathe out (s) */
   ready: 0.45,
+  /** WHAT IS SEEN FIRST (the lead, 12-24: the reason, and not only the light): in the last of the in-breath, so long, their chests are full and the leaves on the rim stand up (s); the light in the
+   *  breath comes so long after the leaves have gone up, and is whole so long after that (s) */
+  lifts: 0.5,
+  light: [0.2, 0.35],
+  /** who sets off while they breathe out has the whole breath before him, however late his thumb was: it begins again from here (s) */
+  whole: 0.2,
 } as const;
 
 /** the breath of one crown */
@@ -38,6 +44,13 @@ export class Lungs {
   over(x: number): boolean { return x > this.c.x - this.c.flat[0] && x < this.c.x + this.c.flat[1]; }
   /** he has been thrown back on to the rim: they are about to breathe out */
   set(): void { this.t = BREATH.out + BREATH.in - BREATH.ready; this.inside = true; }
+  /** he sets off from the rim. `helped`: they breathe out for him now, whatever they were doing */
+  go(helped: boolean): void { if (this.out) this.t = Math.min(this.t, BREATH.whole); else if (helped) this.t = 0; }
+  /** how full their chests are (0 to 1), and how far the leaves on the rim stand up before it comes (0 to 1) */
+  get full(): number { return this.out ? 1 - (this.t / BREATH.out) ** 0.8 : ((this.t - BREATH.out) / BREATH.in) ** 1.4; }
+  get stirs(): number { return this.out ? Math.max(0, 1 - this.t / 0.5) : Math.max(0, 1 - (BREATH.out + BREATH.in - this.t) / BREATH.lifts); }
+  /** how bright the breath is (0 to 1) */
+  get shine(): number { return this.strength * Math.max(0, Math.min(1, (this.t - BREATH.light[0]) / BREATH.light[1])); }
   /** `comes`: he is in the air on his way to it, so far from its edge (px); `here`: he is over it, in the air or on its rim */
   step(dt: number, comes: number | null, here: boolean): void {
     const all = BREATH.out + BREATH.in; let rate = 1;
@@ -45,7 +58,7 @@ export class Lungs {
     this.t = (this.t + dt * rate) % all;
     if (here && !this.inside) this.t = 0;
     this.inside = here;
-    this.air += dt * (this.out ? 0.75 * Math.max(0.3, this.strength) : -0.3);
+    this.air += dt * (this.out ? 0.75 * Math.max(0.3, this.strength) : this.stirs > 0 ? 0.3 * this.stirs : -0.3);
   }
   /** on over it (px/s): from its rim to its edge in one breath, less what he still has of his own way */
   get drift(): number { return (this.c.flat[0] + this.c.flat[1] - 73) / BREATH.out; }
@@ -58,7 +71,7 @@ export class Lungs {
 
 /** the hollow crown with all who sleep in it, only the tops of their heads over the rim, and the breath over it with its bits of leaf */
 export function drawBreath(ctx: CanvasRenderingContext2D, q: Lungs, t: number, flat: boolean): void {
-  const { c } = q, w = c.flat[0] + c.flat[1], mid = c.x + (c.flat[1] - c.flat[0]) / 2, high = c.breath!, k = q.strength, br = q.out ? 1 - 0.75 * (q.t / BREATH.out) : 0.25 + 0.75 * ((q.t - BREATH.out) / BREATH.in);
+  const { c } = q, w = c.flat[0] + c.flat[1], mid = c.x + (c.flat[1] - c.flat[0]) / 2, high = c.breath!, k = q.shine, br = q.full, st = q.stirs;
   ctx.save();
   // the breath: a soft column, wider at the top
   if (k > 0) {
@@ -74,14 +87,19 @@ export function drawBreath(ctx: CanvasRenderingContext2D, q: Lungs, t: number, f
   ctx.fillStyle = flat ? '#26262b' : '#0b1119'; ctx.beginPath(); ctx.ellipse(mid, c.y + 5, w / 2 - 12, 15, 0, 0, 7); ctx.fill();
   const n = Math.max(3, Math.floor((w - 50) / 38));
   for (let i = 0; i < n; i++) {
-    const x = mid + (i - (n - 1) / 2) * 37, up = 3 + 6 * br + (i % 2 ? 2 : 0);
-    ctx.save(); ctx.beginPath(); ctx.rect(x - 30, c.y - 60, 60, 72); ctx.clip(); ctx.translate(x, c.y + 22 - up); ctx.scale(0.62 + 0.05 * br, 0.62 + 0.09 * br);
+    const x = mid + (i - (n - 1) / 2) * 37, up = 1 + 15 * br + (i % 2 ? 2 : 0);
+    ctx.save(); ctx.beginPath(); ctx.rect(x - 30, c.y - 60, 60, 72); ctx.clip(); ctx.translate(x, c.y + 22 - up); ctx.scale(0.58 + 0.12 * br, 0.56 + 0.17 * br);
     ctx.fillStyle = '#8c98a3'; ctx.strokeStyle = '#2b353e'; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(0, -21, 27, 22, 0, 0, 7); ctx.fill(); ctx.stroke(); for (const e of [-1, 1]) { ctx.beginPath(); ctx.arc(e * 15, -40, 7, 0, 7); ctx.fill(); ctx.stroke(); }
     ctx.lineWidth = 3; for (const e of [-1, 1]) { ctx.beginPath(); ctx.arc(e * 8, -29, 4.5, 0.25, Math.PI - 0.25); ctx.stroke(); }
     ctx.restore();
   }
   ctx.fillStyle = flat ? SKETCH.hill : '#141d2b'; ctx.beginPath(); ctx.moveTo(mid - w / 2, c.y + 4); ctx.quadraticCurveTo(mid, c.y + 27, mid + w / 2, c.y + 4); ctx.lineTo(mid + w / 2, c.y + 40); ctx.lineTo(mid - w / 2, c.y + 40); ctx.fill();
   ctx.strokeStyle = flat ? SKETCH.rim : '#3c4d5e'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(mid - w / 2, c.y + 4); ctx.quadraticCurveTo(mid, c.y + 27, mid + w / 2, c.y + 4); ctx.stroke();
+  // (the leaves of the rim: they lie, and stand up as the breath is about to come)
+  for (let i = 0; i < 11; i++) {
+    const u = (i + 0.5) / 11, x = mid + (u - 0.5) * (w - 26), y = c.y + 4 + 23 * 2 * u * (1 - u) * 1.0, lies = (u < 0.5 ? -1 : 1) * 1.25, a = lies * (1 - st) + (u - 0.5) * 0.9 * st + Math.sin(t * 21 + i * 2) * 0.13 * st, l = 17 + 9 * st;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.fillStyle = flat ? '#aeb3bb' : '#7fa35a'; ctx.strokeStyle = flat ? '#46464e' : '#24361f'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, 2); ctx.quadraticCurveTo(-7, -l * 0.55, 0, -l); ctx.quadraticCurveTo(7, -l * 0.55, 0, 2); ctx.fill(); ctx.stroke(); ctx.restore();
+  }
   ctx.restore();
 }
 

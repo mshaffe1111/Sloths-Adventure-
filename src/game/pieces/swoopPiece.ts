@@ -43,6 +43,8 @@ const VIEW = { in: { up: 0.15, side: 0.24 }, crest: { up: 0.4, side: 0.4 }, home
 /** the light on the last bed calls after so many tries lost there: to let go while he is so far past the crest's edge (px, from and to), to open so low over the bed (px); dim before, and it swells
  *  in so long (s) */
 const CALL = { after: 2, at: [95, 200], low: 330, dim: -0.6, swells: 0.1 } as const;
+/** after so many tries that did not get him on they breathe out as he sets off: at the first tree, where a miss costs nothing, and at the others */
+const HELPS = { first: 3, others: 1, /** and after so many the high crown's bare side has leaves all the way down, for who was carried up */ leaves: 2 } as const;
 /** he is up on a dead top if he comes this near its middle, at most this much under its tip or over it (px), and not faster up than this (px/s) */
 const MAST = { wide: 58, short: 45, over: 45, fast: 420 } as const;
 /** somebody asleep: where, on which crown (or in which wave's dip), and when he woke */
@@ -87,6 +89,8 @@ export class SwoopPiece implements StagePiece {
   /** THE LIGHT ON THE LAST BED CALLS HIM (W8-PITCH-2: "nothing tells him why he lost"): after two tries lost there it is dim till it is time for his thumb to change, and
    *  swells once: to let go; and low over the bed, still folded, to open. 1: swelled, 0 as ever, under 0 dim */
   call = 0;
+  /** tries lost, and with them those that cost nothing */
+  sentBack = 0;
   /** misses since the last crown he came to */
   private missed = 0;
   done = false;
@@ -112,7 +116,8 @@ export class SwoopPiece implements StagePiece {
     const z = this.crests[this.crests.length - 1]; this.past = z.x + Math.max(...bedsOn(z).filter(([a, b]) => b - a >= 60).map(([, b]) => (b < z.flat[1] ? b : -Infinity)), z.sleepers ? -Infinity : z.flat[1]) + AGAIN.past;
     this.way = shadowWay(row);
     this.lungs = this.crests.flatMap((c, i) => (c.breath ? [new Lungs(c, i)] : []));
-    if (this.lungs.length) this.tops = { ...this.tops, lift: (x, y) => this.lungs.reduce((a, q) => Math.max(a, q.lift(x, y)), 0), drift: (x) => this.lungs.find((q) => q.over(x))?.drift ?? SWOOP.cruise };
+    const bare = this.tops.bare; // (sent back so often, and carried up by the breath: he may slide up all of that side)
+    if (this.lungs.length) this.tops = { ...this.tops, lift: (x, y) => this.lungs.reduce((a, q) => Math.max(a, q.lift(x, y)), 0), drift: (x) => this.lungs.find((q) => q.over(x))?.drift ?? SWOOP.cruise, bare: (x, y) => !!bare?.(x, y) && !(this.f.lifted && this.backs >= HELPS.leaves) };
     this.masts = this.crests.flatMap((c) => (c.mast ? [{ x: c.x + c.mast[0], y: c.y - c.mast[1], foot: this.tops.at(c.x + c.mast[0]), found: NaN }] : []));
   }
   settle() { if (!this.gray) warmTreetops(this.row); warmHeroRope(); }
@@ -147,7 +152,7 @@ export class SwoopPiece implements StagePiece {
     if (!this.back) for (let i = this.crest + 1; i < this.crests.length; i++) {
       const c = this.crests[i], must = c.land || i === this.crests.length - 1;
       if (f.x < c.x - (must || f.mode === 'perch' ? c.flat[0] + EDGE : 20) || (must && f.mode !== 'perch')) break;
-      this.crest = i; this.missed = 0; host.respawnAt(c.x, c.y);
+      this.crest = i; this.missed = 0; this.backs = 0; host.respawnAt(c.x, c.y);
     }
     if (!this.back && this.nearBy() && f.mode !== 'dive' && f.mode !== 'settle' && f.mode !== 'perch' && !f.dropped && f.x > this.past) { this.log.push({ what: 'gust', v: 0, t: host.t, x: f.x, y: f.y }); this.fall(host, true); }
     // (nobody hangs there for ever: missed the last gap this often, and he need not even let go: over the middle of it the leaf sets him down)
@@ -200,7 +205,7 @@ export class SwoopPiece implements StagePiece {
     else if (e.what === 'open') { sound.playGlide(0); sound.playWhoosh(); this.rig.yank(Math.min(1, e.v / SWOOP.most)); }
     else if (e.what === 'catch') sound.playGlide(0);
     else if (e.what === 'climb') { sound.playLand(0.25); this.throwLeaves(host.t, 6, 0.5); }
-    else if (e.what === 'leap') sound.playJump();
+    else if (e.what === 'leap') { sound.playJump(); const q = this.lungs.find((k) => k.i === this.crest && k.over(f.x)); q?.go(this.backs >= (q.c.rest ? HELPS.first : HELPS.others)); }
     else if (e.what === 'soft') {
       sound.playLand(0.12); this.throwLeaves(host.t, 3, 0.3);
       const on = this.asleep.find((q) => q.crown >= 0 && Math.abs(q.x - f.x) < SLEEPER.half + 8);
@@ -214,8 +219,9 @@ export class SwoopPiece implements StagePiece {
       else if (!this.slide && (f.x < a || f.x > b)) this.slide = { from: f.x, to: f.x < a ? a + ROLL.in : b - ROLL.in, t: 0 };
     } else if (e.what === 'thump' || e.what === 'flank') {
       sound.playLand(e.what === 'thump' ? 1 : 0.5); host.shake(e.what === 'thump' ? 0.3 : 0.1); this.throwLeaves(host.t, 12, 1);
-      // (carried up by a breath he only floated on, and came down short: nobody lost anything, the wind takes him back to the tree)
-      if (e.what === 'flank' && f.lifted && !f.dropped) { this.log.push({ what: 'float', v: 0, t: host.t, x: f.x, y: f.y }); this.fall(host, true, true); return; }
+      // (carried up by a breath he only floated on, and came down short: nobody lost anything, the wind takes him back to the tree. And at the first tree of all, where he learns to wait for the breath,
+      //  nothing is ever lost)
+      if ((e.what === 'flank' && f.lifted && !f.dropped) || (!!this.crests[this.crest].breath && !!this.crests[this.crest].rest)) { this.log.push({ what: 'float', v: 0, t: host.t, x: f.x, y: f.y }); this.fall(host, true, true); return; }
       const i = this.crownAt(f.x), near = this.asleep.find((q) => q.crown === i && i >= 0);
       if (e.what === 'thump' && near) this.wake(near, host);
       this.fall(host);
@@ -231,13 +237,17 @@ export class SwoopPiece implements StagePiece {
   private crownAt(x: number): number { return this.crests.findIndex((c) => x > c.x - c.flat[0] - EDGE && x < c.x + c.flat[1] + EDGE); }
   /** is he on a crest he may stay on: the one he left, or one further on */
   private near(): boolean { return this.crownAt(this.f.x) >= this.crest; }
+  /** how often he has come back to this crest without getting on */
+  private backs = 0;
   private fall(host: PieceHost, gust = false, /** and it counts for nothing */ free = false) {
     const awake = host.t < this.stareTill;
     const again = this.nearBy();
     this.back = { t: 0, x: this.f.x, y: this.f.y, gust, up: false, lies: gust ? 0 : again ? (awake ? AGAIN.stare : AGAIN.lies) : awake ? AWAKE.stare : BACK.lies, flies: again ? AGAIN.flies : BACK.flies, stays: (!!this.row.walk && !this.crest) || (!gust && !awake && this.near() && !this.crests[this.crownAt(this.f.x)]?.sleepers) };
-    this.f.mode = 'down'; this.f.vx = this.f.vy = 0;
+    this.f.mode = 'down'; this.f.vx = this.f.vy = 0; this.backs++;
     // (on the leaves of an empty crest he only lies a moment, and is where he is; and so on the first step of all, over solid ground)
-    if (this.back.stays || free) return;
+    if (this.back.stays) return;
+    this.sentBack++;
+    if (free) return;
     this.lost++; this.missed++; host.fell?.();
   }
   /** the next bed lies straight under this crest: he is thrown back to its very edge, so that he may let go again at once */

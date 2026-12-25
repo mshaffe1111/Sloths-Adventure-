@@ -3,6 +3,19 @@
 On Matt's phone: the fifth hash, 7:16 PM, code `2a9d450144951fb69a2edbb18e5c0d0ad9dd1605` on t-eng-swim. The section just below is newer and not on his phone. Page: `python3 tools/testlink/build.py --toy w86`. It opens on the PLAIN GRAY SKETCH (no paint, no bar, no hearts); the switch has six empty waves, landing alone, on and on, and the whole flight on the painted wood for the workshop.
 Pictures: `last-bed.webp` (from the last crest to the end, both ways up), `dips-sideways.webp` (the two dips with sleepers, the phone turned), `sketch-upright.webp`, `sketch-sideways.webp`, `whole-upright.webp` (painted, the big shadow still a butterfly in it), `parachute.jpg`. Numbers: `hands.txt`.
 
+## The breath is learned at the first tree (8:58 PM)
+W8-PITCH-2 on d942d3072: not yet. The second tree lets him on only if he goes while they breathe out, and nothing had taught him that; both whole flights lost four in a row there. The lead's cure, built. Pictures: `breath-seen.webp`.
+- **The first tree sets him down on its rim,** so he sees them breathe before he goes. The crown behind it is out of reach without the breath (none of 21 dives gets there against it), and whatever goes wrong there costs nothing.
+- **What is seen first is the reason:** their chests fill, their heads come up, the leaves of the rim stand up for half a second. Then the breath; its light comes 0.2 s after that.
+- **Who sets off while they breathe out has the whole breath before him,** however late in it he was.
+- **At the second and third tree, sent back once, they breathe out as he sets off.** At the first after three times, where it costs nothing. Sent back twice, he may slide up the whole of the high crown's near side.
+- **Letting go a little before the edge is a dive too now:** he is pushed off outwards. Before, he fell on the crown's shoulder, and that was most of what went wrong there.
+- **The lead's test:** set on the rim at any moment of the breath, a hand that never looks loses at most 2 at the second tree (0.15 and 0.3 s late, 120 flights each; 3 at 0.5 s), none at the first, 1 at the third. A hand that looks loses none at any of the three on its way through the whole flight (30 flights each in the test). From the rim it still loses one now and then, to the dive and not to the breath: 8 of 120 at 0.15 s, 4 of 120 at 0.3 s.
+- **On the page in real time,** two seeds, both hands, both ways up: 79 to 98 s, one to four tries lost.
+- **The price:** the help lets some steady beats through. 11 of 289 now get to the end within three minutes, with 3 to 19 tries lost on the way, none in under 100 s. Before the cure it was none. At random: none of 100.
+- The find is in the picture 2.7 s before he lets go turned and 1.8 s upright; at the worst 2.0 and 1.3 s.
+- Tests: swoop 32, all pass (four new; the one about arriving in flight now asks of the first tree that it sets him down).
+
 ## The way on and off, in gray (8:45 PM)
 On the switch: "With the way on and off" (`#fixture=swoop-level`, 8-66). Pictures: `on-and-off-upright.webp`, `on-and-off-sideways.webp`. Code: `swoopEnds.ts`. The other ways are as they were.
 - **On:** he runs over the roof of the wood on his own feet, a step up and a dip to hop. One great leaf grows at the brink; he takes it, and the picture opens to the flight's width in 0.9 s. On foot he has every level's usual size.

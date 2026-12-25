@@ -20,11 +20,11 @@ const SIX: readonly Wave[] = [
 /** a family at the far end and room to come down before it; the bough throws him up to the high crowns */
 const FAMILY: Wave = { air: 560, deep: 500, up: 0, crown: { flat: [130, 280], land: true, sleepers: [160, 206, 250], spring: 480 } };
 const HIGH: Wave = { air: 540, deep: 460, up: 220, crown: { flat: [60, 50] } };
-/** THE THREE TREES THAT BREATHE (the lead, 12-24). The first lifts him, and only a dive from up there gets him on: who floats comes down short, and the wind takes him back for nothing. The second has a
- *  crown behind it that no swoop reaches. The third has two good answers: let go early he gets on; from the very top he comes up on the dead top over the valley, and there is the find */
+/** THE THREE TREES THAT BREATHE (the lead, 12-24). On the first he is set down: he stands on its rim and sees them breathe, and the crown behind it is out of reach without their breath; whatever goes
+ *  wrong there costs nothing. The second takes him as he comes; the crown behind it stands as high. The third has two good answers: let go early he gets on; from the very top he comes up on the dead top over the valley, and there is the find */
 const TREES: readonly Wave[] = [
-  { air: 500, deep: 490, up: -20, crown: { flat: [110, 80], breath: 400 } }, { air: 600, deep: 540, up: 120, crown: { flat: [80, 60] } },
-  { air: 450, deep: 400, up: -50, crown: { flat: [110, 80], breath: 400 } }, { air: 600, deep: 380, up: 270, crown: { flat: [110, 60], breath: 400 } },
+  { air: 500, deep: 490, up: -20, crown: { flat: [110, 80], breath: 400, land: true, rest: true } }, { air: 560, deep: 480, up: 200, crown: { flat: [80, 60] } },
+  { air: 450, deep: 380, up: -50, crown: { flat: [110, 80], breath: 400 } }, { air: 560, deep: 430, up: 250, crown: { flat: [110, 60], breath: 400 } },
   { air: 600, deep: 450, up: 120, crown: { flat: [110, 130], mast: [-230, 270] } },
 ];
 const WHOLE: readonly Wave[] = [
@@ -43,7 +43,7 @@ const WHOLE: readonly Wave[] = [
 ];
 /** THE WAY ON: he takes the leaf at the brink, and the first step down is over solid ground, higher than he likes */
 const STEP: Wave = { air: 150, deep: 30, up: -300, crown: { flat: [150, 420], land: true } };
-const ROWS: Readonly<Record<SwoopWay, readonly Wave[]>> = { whole: WHOLE, painted: WHOLE, level: [STEP, ...WHOLE], breath: [{ air: 470, deep: 450, up: -40, crown: { flat: [70, 60] } }, ...TREES, { air: 460, deep: 440, up: -60, crown: { flat: [90, 90] } }], six: SIX, on: [SIX, SIX, SIX, SIX].flat(), land: [FAMILY, HIGH, { ...FAMILY, air: 520, deep: 520, up: -40 }] };
+const ROWS: Readonly<Record<SwoopWay, readonly Wave[]>> = { whole: WHOLE, painted: WHOLE, level: [STEP, ...WHOLE], breath: [{ air: 470, deep: 420, up: -40, crown: { flat: [70, 60] } }, ...TREES, { air: 460, deep: 380, up: -60, crown: { flat: [90, 90] } }], six: SIX, on: [SIX, SIX, SIX, SIX].flat(), land: [FAMILY, HIGH, { ...FAMILY, air: 520, deep: 520, up: -40 }] };
 const NIGHT = { shadow: 9 + TREES.length, window: 4, hill: 60 } as const;
 export function swoopRow(what: SwoopWay = 'six'): SwoopRow {
   const row: SwoopRow = { x: X, y: Y, waves: ROWS[what] };

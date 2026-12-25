@@ -13,6 +13,7 @@ import { BREATH, Lungs } from './swoopBreath.ts';
 import type { PieceHost } from './stagePiece.types.ts';
 import { swoopRow } from './direct/swoopHarness.ts';
 import { seen } from '../../tools/inspect/swoopSeen.ts';
+import type { Person } from '../../tools/inspect/swoopPeople.ts';
 import { onBreath } from '../../tools/inspect/swoopBreathSeen.ts';
 import { chance, clock, flyWith, HOLDS, NEVER, PEOPLE, person, windowOf } from '../../tools/inspect/swoopHands.ts';
 
@@ -137,12 +138,14 @@ test('a tree that breathes: an open leaf goes up with the breath, high over the 
   // (and breathing in it does not carry him)
   for (const w of TREES) assert.ok(breath(w, 30, 0.7, 0.1).up < 140);
 });
-test('it is never against him: whenever he comes flying they begin to breathe out as he comes over them; thrown back on to the rim he waits half a second, no more', () => {
+test('it is never against him: the first tree sets him down on its rim; at the others, whenever he comes flying they begin to breathe out as he comes over them; thrown back on to the rim he waits half a second, no more', () => {
   for (const w of TREES) for (let t = 0; t < BREATH.out + BREATH.in; t += 0.25) {
+    const sets = !!crestsOf(AIR)[w].rest;
     const q = new SwoopPiece(AIR), host = hostAt(), c = q.crests[w], l = q.lungs.find((k) => k.i === w)!; let top = Infinity;
     q.crest = w - 1; q.thumb.down(1); q.step(DT, host); Object.assign(q.f, { mode: 'glide', x: c.x - c.flat[0] - 200, y: c.y - 150, vx: 170, vy: 95, stale: false }); l.t = t;
-    while (host.t < 6 && q.f.x < c.x + c.flat[1]) { host.t += DT; q.step(DT, host); top = Math.min(top, q.f.y); }
-    assert.ok(c.y - top > 340, `tree ${w}, ${t.toFixed(2)} s into its breath: ${(c.y - top).toFixed(0)} px`);
+    while (host.t < 6 && q.f.x < c.x + c.flat[1] && !(sets && q.crest === w)) { host.t += DT; q.step(DT, host); top = Math.min(top, q.f.y); }
+    if (sets) assert.ok(q.crest === w && q.f.mode === 'perch' && q.lost === 0 && host.t < 2.5 && l.over(q.f.x + 40), `set down after ${host.t.toFixed(1)} s`);
+    else assert.ok(c.y - top > 340, `tree ${w}, ${t.toFixed(2)} s into its breath: ${(c.y - top).toFixed(0)} px`);
   }
   const l = new Lungs(crestsOf(AIR)[TREES[0]], TREES[0]); l.set(); let t = 0; while (!l.out) { l.step(DT, null, true); t += DT; } assert.ok(t < 0.55, `${t.toFixed(2)} s`);
 });
@@ -163,6 +166,31 @@ test('the third tree has two good answers: let go early he gets on and does not 
 });
 test('in the picture, the phone turned or not: he and the edge of the next crown together from when he lets go; the dead top a second and more before he does', () => {
   for (const way of ['breath', 'whole'] as const) for (const [w, h] of [[844, 390], [667, 375], [390, 844], [360, 640]]) for (const e of onBreath(w, h, 6, way)) { if (!Number.isNaN(e.both)) assert.ok(e.both > 0.8, `${way} ${w} x ${h}, tree ${e.tree}: ${(100 * e.both).toFixed(0)} %`); if (!Number.isNaN(e.mast)) assert.ok(e.mast >= 1, `${way} ${w} x ${h}: ${e.mast.toFixed(2)} s`); }
+});
+/** he stands on the rim of tree w, at any moment of its breath, and flies till he is over: tries lost, and sent back */
+const fromRim = (w: number, o: Person, seed: number) => {
+  const q = new SwoopPiece(WHOLE), host = hostAt(), c = q.crests[w], l = q.lungs.find((k) => k.i === w)!, h = person(o, seed); let on = false;
+  q.crest = w; q.step(DT, host); Object.assign(q.f, { mode: 'perch', x: c.x - c.flat[0] + 36, y: c.y, rested: true, stale: false }); l.set(); l.t = (seed * 0.618 * 3.5) % (BREATH.out + BREATH.in);
+  while (host.t < 60 && q.crest === w) { const v = h(q, host.t); if (v !== on) { on = v; if (v) q.thumb.down(1); else q.thumb.up(1); } host.t += DT; q.step(DT, host); }
+  return { lost: q.lost, back: q.sentBack, over: q.crest > w };
+};
+test('to go with the breath is learned where it costs nothing (the lead, 12-24): the first tree sets him down, and asks for it; a hand that never looks loses at most two tries at the second, thumbs 0.15 and 0.3 s late', () => {
+  const [a, b, c] = crestsOf(WHOLE).flatMap((q, i) => (q.breath ? [i] : [])), first = crestsOf(WHOLE)[a]; assert.ok(first.rest && first.land && !crestsOf(WHOLE)[b].rest);
+  for (const late of [0.15, 0.3]) for (let s = 1; s <= 60; s++) {
+    const blind: Person = { blind: true, late, wobble: 0.04, guess: 0.2 }, one = fromRim(a, blind, s), two = fromRim(b, blind, s), three = fromRim(c, blind, s);
+    assert.ok(one.over && one.lost === 0, `the first tree, seed ${s}: lost ${one.lost}`); assert.ok(two.over && two.lost <= 2, `the second, ${late} s, seed ${s}: lost ${two.lost}`); assert.ok(three.over && three.lost <= 2);
+  }
+  // (and it does ask: against the breath nobody gets on from the first tree either; half a second later, with it, he does)
+  let against = 0, withIt = 0; for (let d = 0.5; d < 1.2; d += DT) { if (breath(TREES[0], 20, d, 0.1).there) against++; if (breath(TREES[0], 20, d).there) withIt++; } assert.ok(against === 0 && withIt * DT > 0.4, `against ${against}, with ${withIt}`);
+});
+test('a hand that looks loses nothing at the three trees on its way through the whole flight', () => {
+  for (const late of [0.15, 0.3]) for (let s = 1; s <= 30; s++) { const f = flyWith(WHOLE, person({ late, wobble: 0.04, guess: 0.2 }, s), 240); crestsOf(WHOLE).forEach((c, i) => { if (c.breath) assert.equal(f.fell[i + 1], 0, `${late} s, seed ${s}, tree at crest ${i}`); }); }
+});
+test('what is seen first is the reason: chests full and the leaves of the rim up before the breath comes, and its light only after them', () => {
+  const l = new Lungs(crestsOf(AIR)[TREES[0]], TREES[0]); l.set(); l.t = BREATH.out + 0.1; assert.ok(l.stirs === 0 && l.full < 0.1); let stirs = 0, full = 0; while (!l.out) { l.step(DT, null, true); if (!l.out) { stirs = l.stirs; full = l.full; assert.equal(l.shine, 0); } }
+  assert.ok(stirs > 0.8 && full > 0.8, `${stirs.toFixed(2)}, ${full.toFixed(2)}`); assert.ok(l.shine === 0); while (l.t < 0.6) l.step(DT, null, true); assert.ok(l.shine > 0.9);
+  // (who sets off late in it has the whole of it)
+  l.t = 1.5; l.go(false); assert.ok(l.t <= BREATH.whole); l.t = BREATH.out + 0.5; l.go(false); assert.ok(!l.out); l.go(true); assert.ok(l.out);
 });
 test('the three trees by hand: everybody gets there with less than one try lost on average, holding on or never holding does not, and hardly a steady beat does', () => {
   for (const o of Object.values(PEOPLE)) { const all = Array.from({ length: 40 }, (_, i) => flyWith(AIR, person(o, i + 1), 200)); assert.ok(all.every((f) => f.done)); assert.ok(all.reduce((a, f) => a + f.lost, 0) < all.length); }
