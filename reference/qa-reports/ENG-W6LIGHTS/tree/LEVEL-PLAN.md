@@ -163,3 +163,14 @@ The build now prints the pictures a toy's own files ask for and that are not on 
 All 192 ended. The hand had to learn the wider gap too (it climbed through the middle of any gap, and no edge was in reach there: 262 s in the crown till it did), so these are not quite the same hand as before.
 Real touches, 0.2 s late: Easy 166 s sideways, 196 and 108 s upright (195 to 345 s earlier tonight, upright); Normal 181 s.
 Tests: 55 of the tree and the nest, 8 beside them, 0 fail. Seen on the built page, both ways up (finding-out.jpg).
+
+## 12-24, 8:35 PM: a trial, alone in gray: grandmother's footsteps (96d81b7d2e94d89043c356de1879451f4aa86f62)
+
+On the toy's menu, the last entry ("A trial: one more to carry"); nowhere in the level. Own files: tiptoe.ts, tiptoeArt.ts, pieces/tiptoePiece.ts, tiptoe.test.ts.
+
+**Not proved, first**
+- Nobody but its maker has seen it. One bough and one sleeper; three in a row are not tried. No sound was heard, no real phone.
+- Being greedy is QUICKER: a thumb that never lets go is home 3.6 s after he has her, a careful one after 5.5 to 6 s. So there is no reason to creep but not wanting to wake her.
+
+He walks into the little one and has her on his back. Near a door an ear goes up while he moves, and sinks while he stands. Too long, and ONE eye opens; he stands, it shuts. Moving still, she sits up: he freezes in mid-stride, both hold their breath with their cheeks full, she yawns and lies down. She looks at him; the second time her eyes fall shut as she sits; the third time it is she who says "Shh!". Nothing is lost, nothing begins again. The pace is his own.
+Nobody hears him without the little one. Real touches on the built page, upright and sideways, one that never lets go and one that does: no error (tiptoe-upright.jpg, tiptoe-sideways.jpg). A thumb up to 0.35 s late that heeds the ear is never looked at (tests, Normal and Easy). Tests 11, 0 fail. Drawing: 384 fills and strokes at the worst (limit 1,800), 39 pictures (400).
