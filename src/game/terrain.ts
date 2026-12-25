@@ -14,6 +14,7 @@ import { lookFor, type Look } from './scenery.ts';
 import { getSoil, capTransform } from './soil.ts';
 import { isRich } from './rainforest.ts';
 import { paintDecorAt } from './envKit.ts';
+import { growsNow } from './grows.ts';
 import { drawGroundFlora, groundFlora } from './paintedScenery.ts';
 import { polishEnabled, polishTier, rigFor, type Rig } from './polish.ts';
 import { getSceneSeed } from './sceneSeed.ts';
@@ -368,6 +369,7 @@ interface DecorPlan {
 const decorPlans = new WeakMap<Platform, DecorPlan>();
 
 function topDecor(ctx: CanvasRenderingContext2D, p: Platform, look: Look, r: RNG, time = 0) {
+  if (growsNow()?.length === 0) return; // (nothing grows in this level: grows.ts)
   const capT = tone(look.ground.cap);
   const isGround = p.height >= 50;
   const step = isGround ? 54 : 46;
@@ -411,7 +413,7 @@ function topDecor(ctx: CanvasRenderingContext2D, p: Platform, look: Look, r: RNG
 
 function topItem(ctx: CanvasRenderingContext2D, p: Platform, look: Look, r: RNG, px: number, capT: Tone) {
   {
-    if (paintDecorAt(ctx, curWorld, look, px, p.y, r)) return;
+    if (paintDecorAt(ctx, curWorld, look, px, p.y, r) || growsNow()) return; // (a level that names what grows grows nothing else)
     const roll = r();
     if (roll < 0.5) drawGrass(ctx, px, p.y - 2, 13 + r() * 11, capT, r, 5);
     else if (roll < 0.72) {
