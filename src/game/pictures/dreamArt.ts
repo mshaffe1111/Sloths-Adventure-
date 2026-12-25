@@ -4,6 +4,7 @@
  */
 import AT from '../../assets/w8/blooms.json' with { type: 'json' };
 import HIM_AT from '../../assets/w8/giant.json' with { type: 'json' };
+import MT_AT from '../../assets/w8/mountain.json' with { type: 'json' };
 import { trackAtlas } from '../atlasLoader.ts';
 import { CarvedSheet } from '../carvedSheet.ts';
 import { TAPIR, type Bough } from '../dream.ts';
@@ -15,6 +16,8 @@ interface View { x: number; y: number; w: number; h: number }
 export const DREAM_SHEET = new CarvedSheet<Part>(new URL('../../assets/w8/blooms.webp', import.meta.url).href, AT as unknown as Record<Part, readonly number[]>, 1);
 /** the last dream: himself, as big as a hill, and the clouds he lies in (reference/art/w8-blooms/giant.py) */
 export const HIM_SHEET = new CarvedSheet<keyof typeof HIM_AT>(new URL('../../assets/w8/giant.webp', import.meta.url).href, HIM_AT as unknown as Record<keyof typeof HIM_AT, readonly number[]>, 1);
+/** HE HIMSELF, ASLEEP, AS BIG AS A HILL, painted strand by strand at his full size, the places to stand folds of his own fur (ART-W6: reference/art/w8-mountain/mountain.py); the px in it are from his top left */
+export const MOUNTAIN = new CarvedSheet<keyof typeof MT_AT>(new URL('../../assets/w8/mountain.webp', import.meta.url).href, MT_AT as unknown as Record<keyof typeof MT_AT, readonly number[]>, 1);
 const FAR = new URL('../../assets/backdrops/w8night-far.webp', import.meta.url).href, MID = new URL('../../assets/backdrops/w8night-mid.webp', import.meta.url).href;
 const pics = new Map<string, { im: HTMLImageElement; ok: boolean }>();
 const pic = (url: string): HTMLImageElement | null => {
@@ -25,7 +28,7 @@ const pic = (url: string): HTMLImageElement | null => {
 };
 const S = DREAM_SHEET, mod = (a: number, b: number) => ((a % b) + b) % b;
 /** is it all in? */
-export const painted = (): boolean => { const a = S.load(), b = pic(FAR), c = pic(MID), d = HIM_SHEET.load(); return a && d && !!b && !!c; };
+export const painted = (): boolean => { const a = S.load(), b = pic(FAR), c = pic(MID), d = HIM_SHEET.load(), e = MOUNTAIN.load(); return a && d && e && !!b && !!c; };
 
 /** FROM ONE COLOUR DOWN INTO ANOTHER, made once and stretched: no gradient is made in a frame (tools/perf/limits.json: two at the most) */
 const ramps = new Map<string, HTMLCanvasElement>();
@@ -111,6 +114,7 @@ export function rim(c: G, x: number, y: number, r: number) {
   c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); for (let k = 9; k >= 0; k--) { c.lineWidth = 3 + 0.55 * k * k; c.strokeStyle = `rgba(255, 240, 206, ${k ? 0.05 + 0.006 * (9 - k) : 0.75})`; c.stroke(); }
 }
 /** a painted side, down to where a neighbour begins to hide it: there it goes out, and is not cut off (its last bit is laid once, with its fade, and kept) */
+const EDGE = 15;
 const ends = new WeakMap<Bough, Partial<Record<'left' | 'right', HTMLCanvasElement>>>();
 function flank(c: G, n: 'left' | 'right', v: View, q: Bough, x: number, top: number, low: number, out: boolean) {
   if (!out) { run(c, n, v, x, 158, top, low); return; }
@@ -120,7 +124,9 @@ function flank(c: G, n: 'left' | 'right', v: View, q: Bough, x: number, top: num
   let k = e[n];
   if (!k) {
     k = document.createElement('canvas'); k.width = 190; k.height = Math.ceil(h * 1.2); const g = k.getContext('2d'); if (!g) return;
-    g.scale(1.2, 1.2); g.translate(0, -at); run(g, n, { x: 0, y: at, w: 158, h }, 0, 158, top, low); g.globalCompositeOperation = 'destination-in'; const f = g.createLinearGradient(0, at, 0, low); f.addColorStop(0, '#000'); f.addColorStop(1, 'rgba(0, 0, 0, 0)'); g.fillStyle = f; g.fillRect(0, at, 160, h + 2); e[n] = k;
+    g.scale(1.2, 1.2); g.translate(0, -at); run(g, n, { x: 0, y: at, w: 158, h }, 0, 158, top, low); g.globalCompositeOperation = 'destination-in'; const f = g.createLinearGradient(0, at, 0, low); f.addColorStop(0, '#000'); f.addColorStop(1, 'rgba(0, 0, 0, 0)'); g.fillStyle = f; g.fillRect(0, at, 160, h + 2);
+    // (its outermost bit stands over the sky, with no wood behind it: that goes down to the end)
+    g.globalCompositeOperation = 'source-over'; g.beginPath(); g.rect(n === 'left' ? 0 : 158 - EDGE, at, EDGE, h); g.clip(); run(g, n, { x: 0, y: at, w: 158, h }, 0, 158, top, low); e[n] = k;
   }
   c.drawImage(k, x, at, 158, h);
 }
@@ -132,7 +138,7 @@ export function thick(c: G, v: View, q: Bough, all: readonly Bough[], side: Side
     const [l, r] = seenSides(q, all);
     // (where a side is seen its painted edge stands out a little past the wood; below that the wood goes to the end)
     wood(c, v, x + (l > y ? 10 : 0), x + w - (r > y ? 10 : 0), y, low, y); if (l > y && l < low) wood(c, v, x, x + 10, l, low, y); if (r > y && r < low) wood(c, v, x + w - 10, x + w, r, low, y);
-if (l > y) flank(c, 'left', v, q, x - 4, y, l, l < low); if (r > y) flank(c, 'right', v, q, x + w - 154, y, r, r < low);
+    if (l > y) flank(c, 'left', v, q, x - 4, y, l, l < low); if (r > y) flank(c, 'right', v, q, x + w - 154, y, r, r < low);
   }
   strip(c, D ? 'mossD' : 'mossA', v, x - 4, w + 8, y);
   if (low < v.y + v.h + 40) { const n = D ? '60, 44, 120' : '4, 7, 22'; ramp(c, `rgba(${n}, 0)`, `rgba(${n}, ${D ? 0.5 : 0.75})`, x + 1, low - 130, w - 2, 130); strip(c, D ? 'mossD' : 'mossA', v, x - 4, w + 8, low - 12, true); }
@@ -202,8 +208,8 @@ export function tapir(c: G, q: TapirLook) {
 
 /** HIMSELF, ASLEEP, AS BIG AS A HILL, in the clouds. `rise`: how far the place at y (his drawing's own px) has gone up with his breath */
 export function himself(c: G, v: View, t: number, H: { x: number; y: number; k: number }, floor: number, tall: number, rise: (y: number) => number): boolean {
-  if (!HIM_SHEET.load()) return false;
-  const b = HIM_SHEET.part('bankB'), f = HIM_SHEET.part('bankF'), h = HIM_SHEET.part('giant'), m = HIM_SHEET.part('moss'); if (!b || !f || !h || !m) return false;
+  if (!HIM_SHEET.load() || !MOUNTAIN.load()) return false;
+  const b = HIM_SHEET.part('bankB'), h = MOUNTAIN.part('him'), m = HIM_SHEET.part('moss'); if (!b || !h || !m) return false;
   ramp(c, '#4d9187', '#cde4b2', v.x - 40, v.y - 40, v.w + 80, v.h + 80);
   if (S.load()) for (let k = 0; k < 6; k++) S.put(c, 'star', v.x + mod(k * 0.39 * v.w + 120 - v.x * 0.06 + t * 3, v.w + 120) - 60, v.y + mod(40 + k * 97 - v.y * 0.05, v.h * 0.5), false, 0.4 + 0.16 * (k % 3), 0.4 + 0.2 * Math.sin(t * 0.8 + k * 2.1));
   for (let x = v.x - 40 - mod(v.x * 0.6 - 200 + t * 4, b.w), y = floor - 250; x < v.x + v.w + 40; x += b.w) c.drawImage(b.c, x, y, b.w + 1, b.h);
@@ -215,8 +221,7 @@ export function himself(c: G, v: View, t: number, H: { x: number; y: number; k: 
   }
   // the ground, and the cloud before him: where the page he came from ended, his foot and his belly go down into it
   ramp(c, '#7fb08c', '#4f8876', v.x - 40, floor, v.w + 80, 700); for (let x = Math.floor((v.x - 40) / m.w) * m.w; x < v.x + v.w + 40; x += m.w) c.drawImage(m.c, x, floor + m.y, m.w + 0.6, m.h);
-  // (and its end runs out where the same bank begins again)
-  const cy = H.y + 201 * H.k, ch = floor - cy + 6, cx = H.x + 112 * H.k; c.drawImage(f.c, f.c.width * 0.52, 0, f.c.width * 0.48, f.c.height * 0.9, cx, cy, f.w * 0.48, ch); c.drawImage(f.c, 0, 0, f.c.width * 0.055, f.c.height * 0.9, cx + f.w * 0.48 - 1, cy, f.w * 0.055, ch);
+  MOUNTAIN.put(c, 'cloud', H.x, H.y);
   return true;
 }
 /** a place on him where a foot holds: a soft roll of his own fur, light on top; or of the cloud. Never a row of points: those are thorns */
@@ -229,6 +234,14 @@ export function roll(c: G, x: number, y: number, w: number, of: 'fur' | 'cloud')
 }
 
 /** the last sleeper on his stem (ART-W6): the bubble at his nose grows and shrinks; or he is awake, and glad */
+/** the tuft by his eye, that twitches; `turn`: how far (radians), about its middle */
+export function tuft(c: G, H: { x: number; y: number }, up: number, turn: number) { const p = MOUNTAIN.part('tuft'); if (!p) return; const mx = H.x + p.x + p.w / 2, my = H.y + p.y + 20 - up; c.save(); c.translate(mx, my); c.rotate(turn); c.drawImage(p.c, -p.w / 2, -20, p.w, p.h); c.restore(); }
+/** his eye, `o` of the way open (0 to 1), under his lid, `up` px higher than it lies; `black`: how far the black in it has grown (px) */
+export function eyeOfHim(c: G, H: { x: number; y: number }, breath: number, o: number, up: number, shake: number, black: number, ex: number, ey: number) {
+  if (o > 0) { const was = c.globalAlpha; MOUNTAIN.put(c, 'eyeHalf', H.x, H.y - breath); c.globalAlpha = was * Math.max(0, Math.min(1, (o - 0.45) / 0.35)); MOUNTAIN.put(c, 'eye', H.x, H.y - breath); c.globalAlpha = was; }
+  if (black > 0) { c.fillStyle = '#17120f'; c.beginPath(); c.arc(ex, ey, 30 + black, 0, Math.PI * 2); c.fill(); }
+  MOUNTAIN.put(c, 'lid', H.x + shake, H.y - up);
+}
 export const beetle = (c: G, x: number, y: number, t: number, up: boolean) => HIM_SHEET.put(c, up ? 'beetleUp' : t % 2 < 1 ? 'beetle1' : 'beetle2', x, y);
 /** THE OLD TREE BEHIND THE DOOR, and in its fork somebody big and soft (ART-W6; 8-3 is about him). He is there from the start, asleep: one more crown. `s`: how long ago he heard somebody (s), `long`: he looks so long in all */
 export function who(c: G, x: number, ground: number, s: number, long: number) {

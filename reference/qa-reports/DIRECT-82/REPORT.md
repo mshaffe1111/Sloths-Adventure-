@@ -2,6 +2,15 @@
 **No person has played it.** W8-PITCH-2 played the gray level (5c6d893e3, YES) and the paint up to the mountain (a4fd3bd15: hops YES, paint not yet, for dark patches in the rock; they are gone).
 Toy: `python3 tools/testlink/build.py --toy w82`. The paint: `reference/art/w8-blooms/NOTE.md`. $0.
 
+## His mountain painted, and the mango waits (2:28 PM ET, 12-25)
+
+- **The last dream is ART-W6's painting now** (9691e4733, joined): the places to stand are folds of his own fur, his lid is the last step, his own brown eye opens under it and its black takes the picture (`the-mountain-wakes-up.jpg`, `-side.jpg`). Drawing: 2.9 screens a frame upright, 2.2 sideways, 0 gradients (limits 7.5 and 2).
+- **The mango waits for him** (W8-PITCH-2, the lead): the tapir's nose goes up only once Pokey is on the bough beside it.
+- The thin see-through strip on the rock's right edge is gone (W8-PITCH-2).
+- **Only in the level itself:** the bar at the top counted to a door that is away while he dreams, and there was no wall past the door; both mended. Dot flies ahead from his shoulder to her bough, so there are never two of her.
+- By touch on the painted page, Normal upright and Easy sideways: both won, no falls (199 s and 160 s; the machine was busy with the full tests, so it ran slow).
+- NOT CHECKED: a phone, the sounds by ear, the slow gates.
+
 ## Look at
 `the-turn-upright.jpg`, `the-turn-sideways.jpg`, `waking-sideways.jpg` (0.1 s apart) | `the-bridge.jpg` | `the-mountain.jpg` | `the-end.jpg`. (The bright strip at the rock's left edge in the older ones is darker now.)
 

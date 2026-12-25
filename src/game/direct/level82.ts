@@ -31,7 +31,7 @@ const OVER = FLIGHTS * RISE, AT = FOOT[1] - OVER, BED = AT - 474, WAKE = AT - RI
 const BRIDGE = {
   awake: [[7180, AT - 84, 155], [6870, AT - 205, 155], [7200, AT - 216, 110], /* (where he wakes) */ [6870, WAKE, 155], /* (its bed) */ [STUMP, BED, 290]] as Bough[],
   dream: [[6870, AT - 280, 155], [7180, AT - 396, 155], [6870, AT - 512, 155]] as Bough[],
-  blooms: [{ x: 6942, y: AT - 422 }, { x: 6938, y: AT - 722 }] as Bloom[], fruit: { x: STUMP + 145, y: AT - 520, step: true as const },
+  blooms: [{ x: 6942, y: AT - 422 }, { x: 6938, y: AT - 722 }] as Bloom[], fruit: { x: STUMP + 145, y: AT - 520, step: true as const, /* (from the bough beside it, not from the one he comes from) */ shown: 235 },
 };
 /** the heart is cut in two after the ledge with no flower by it (its own x, ROAD's): how far the one half and the other lie from where the toy has them (px). Between them the tree goes up `up` */
 export const CUT = 6700, FIRST = { dx: 2700, dy: 900 + FOOT[1] - TOP } as const, UP = FOOT[1] - TOP, /** where the bridge begins: his feet, in the level's own px */ LEDGE = [6870 + 2700, WAKE + 900 + FOOT[1] - TOP] as const, SECOND = { dx: FIRST.dx + 695 + CROWN, dy: FIRST.dy - UP } as const;

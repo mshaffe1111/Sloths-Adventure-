@@ -9,6 +9,9 @@ import { FreshThumb, setBackX } from '../freshThumb.ts';
 import { breathe, count, DREAM, HILL, letGo, petals, TAPIR, under, type Bloom, type Bough, type DreamLaid, type World } from '../dream.ts';
 
 import { FONT_DISPLAY, FONT_UI } from '../fonts.ts';
+import type { DotLight } from '../dotLight.ts';
+import { drawDotFrame, flyFrame } from '../dotSprite.ts';
+import { SHRINE_STOP } from '../rules.ts';
 import { drawCheckpointArt } from '../stageArt.ts';
 import { drawCollectible } from '../vectorArt.ts';
 import * as art from '../pictures/dreamArt.ts';
@@ -20,6 +23,8 @@ const LOOK = {
   dream: { sky: '#6a5a86', far: '#7a6998', bough: '#e6def6', top: '#ffffff', trunk: '#4a4744', line: 'rgba(38, 32, 58, 0.55)' },
   hill: { sky: '#8fae7a', far: '#9cba86', bough: '#e6def6', top: '#fff6d8', trunk: '#4a4744', line: 'rgba(38, 50, 38, 0.45)' },
 } as const;
+/** how long Dot flies ahead to her bough (s) */
+const FLIES = 0.9;
 /** how tall he is drawn (px); the engine's box is 48 */
 const TALL = 66;
 let dotImg: HTMLImageElement | null = null; const BIRD = new URL('../../assets/characters/dot-perch-atlas.webp', import.meta.url).href;
@@ -57,7 +62,8 @@ export class DreamPiece implements StagePiece {
   /** (the same) how open the flower he hangs in stands, 0 to 1: when it is time is the owner's; unset, dream.ts petals */
   ripe: number | null = null;
   constructor(readonly row: DreamLaid, host: PieceHost, private readonly out: readonly [number, number], /** the level's door is there only while he is awake */ private readonly doorIs: (there: boolean) => void,
-    /** the level's own petals, bell and flags: each is in one world only, and this piece draws it there */ private readonly things: { petals: ReadonlyArray<{ it: Collectible; in: 'awake' | 'dream' }>; bell?: Collectible; flags: ReadonlyArray<{ x: number; y: number; reached: boolean; closed?: boolean }> } = { petals: [], flags: [] }) {
+    /** the level's own petals, bell and flags: each is in one world only, and this piece draws it there */ private readonly things: { petals: ReadonlyArray<{ it: Collectible; in: 'awake' | 'dream' }>; bell?: Collectible; flags: ReadonlyArray<{ x: number; y: number; reached: boolean; closed?: boolean }> } = { petals: [], flags: [] },
+    /** the level itself, with Dot as his guide; not a toy, where she only sits on her bough */ private readonly guided = false) {
     this.fresh = new FreshThumb(host);
     if (row.hill) art.HIM_SHEET.load();
     this.tapir = row.tapir ? { x: row.tapir.x, y: row.tapir.floor, vx: 0, vy: 0, lies: 9, face: -1 } : null;
@@ -161,8 +167,15 @@ export class DreamPiece implements StagePiece {
     });
   }
   private earOn = false;
+  /** how far along the level he is, 0 to 1 (the bar at the top): the door it is measured to elsewhere is away while he dreams */
+  far(): number { return this.along; }
+  private at0: number | null = null; private along = 0;
   step(dt: number, host: PieceHost) {
     this.easy = host.easy;
+    // (the door is away till he may have it, and with it the wall every level has just past its own: over the tapir's back he came past it)
+    if (this.world === 'awake' && host.player.x > this.out[0] + SHRINE_STOP) { host.player.x = this.out[0] + SHRINE_STOP; host.player.vx = Math.min(0, host.player.vx); }
+    this.at0 ??= host.player.x; this.along = Math.max(0, Math.min(1, (host.player.x - this.at0) / Math.max(1, this.out[0] - this.at0)));
+    this.dotFlies(dt, host.player);
     this.breathes(dt, host);
     if (this.world !== 'hill') this.rock(host);
     if (this.eye(dt, host)) { this.dim = Math.max(0, this.dim - dt / 0.6); this.look(host); return; }
@@ -345,7 +358,7 @@ export class DreamPiece implements StagePiece {
     // (of two, the one HE is nearer to: a child who runs to a fruit has chosen it (the lead, 12-25). And for its first bites he may still run to the other: it turns, and comes after him)
     const F = this.row.fruits ?? [], far = (f: { x: number; y: number }) => Math.hypot(f.x - p.x, f.y - p.y), his = F.reduce((a, f, k) => (!this.gone.has(k) && (a < 0 || far(f) < far(F[a])) ? k : a), -1), goes = this.scent?.i ?? this.eats;
     if (goes !== null && his >= 0 && his !== goes && !this.hangs && !this.licks && far(F[his]) < 170 && (this.scent || this.bites < TAPIR.minds) && F[his].step && F[goes].step) { this.scent = null; this.eats = null; this.bites = 9; this.log.push({ t: host.t, what: 'tapir turns to him', at: goes }); }
-    if (this.met && this.eats === null && !this.scent && led && his >= 0 && Math.hypot(F[his].x - t.x, F[his].y + 70 - t.y) < (F[his].smells ?? TAPIR.smells)) { this.scent = { i: his, t: 0 }; sound.playHeadSnore(0, 0.5); this.log.push({ t: host.t, what: 'tapir smells', at: his }); }
+    if (this.met && this.eats === null && !this.scent && led && his >= 0 && far(F[his]) < (F[his].shown ?? Infinity) && Math.hypot(F[his].x - t.x, F[his].y + 70 - t.y) < (F[his].smells ?? TAPIR.smells)) { this.scent = { i: his, t: 0 }; sound.playHeadSnore(0, 0.5); this.log.push({ t: host.t, what: 'tapir smells', at: his }); }
     this.bites += dt;
     if (this.scent && (this.scent.t += dt) >= TAPIR.sniffs) { this.eats = this.scent.i; this.scent = null; this.bites = 0; this.log.push({ t: host.t, what: 'tapir eats', at: this.eats }); }
     // (it does not eat for ever: then it looks up, licks, and comes. By one that makes it his step the while runs only as he stands and waits for it: who goes to a flower finds it there)
@@ -515,13 +528,18 @@ export class DreamPiece implements StagePiece {
   private himself(c: Ctx, host: PieceHost) {
     const H = this.row.hill!, floor = H.boughs[0][1], rise = (y: number) => breathe(y, host.t);
     if (!art.himself(c, host.view, host.t, H, floor, HILL.from[3], rise)) { c.fillStyle = '#8a5a34'; c.fillRect(H.x, H.y, HILL.from[2] * H.k, floor - H.y); }
+    const painted = this.paint();
     H.boughs.forEach((q, k) => {
-      if (q[3]) return;
+      if (q[3] || (painted && k < H.boughs.length - 1)) return; // (in paint they are folds of him)
       const y = q[1] - rise((q[1] - H.y) / H.k), tuft = k === H.boughs.length - 1, tw = tuft && this.ear < 0.7 ? Math.sin(this.ear * 34) * 0.12 * (1 - this.ear / 0.7) : 0;
       // (the tuft by his eye twitches when somebody treads on it)
+      if (painted) { art.tuft(c, H, rise((q[1] - H.y) / H.k), tw); return; }
       if (tw) { c.save(); c.translate(q[0] + q[2] / 2, y); c.rotate(tw); art.roll(c, -q[2] / 2, 0, q[2], 'fur'); c.restore(); } else art.roll(c, q[0], y, q[2], k <= 2 ? 'cloud' : 'fur');
     });
     const ex = H.x + HILL.eye[0] * H.k, ey = H.y + HILL.eye[1] * H.k, up = this.lifted() / 74, L = H.lid;
+    if (painted) {
+      const g = Math.max(0, Math.min(1, (this.lid - HILL.stirs - HILL.opens - HILL.looks) / HILL.dark)); art.eyeOfHim(c, H, 0, up, this.lifted(), this.lid >= 0 && this.lid < HILL.stirs ? Math.sin(this.lid * 60) * 4 : 0, g > 0 ? 1500 * g ** 3 : 0, H.x + 867, H.y + 462); return;
+    }
     if (up > 0) {
       c.fillStyle = '#5a4230'; c.beginPath(); c.ellipse(ex, ey + 6, 88, 12 + 58 * up, 0, 0, 7); c.fill();
       c.fillStyle = '#fffdf6'; c.beginPath(); c.ellipse(ex, ey + 6, 72, 4 + 50 * up, 0, 0, 7); c.fill();
@@ -623,9 +641,22 @@ export class DreamPiece implements StagePiece {
     if (this.paint()) return; // (they are in the picture: art.who)
     for (const d of [-62, 62]) { const x = D.eyes[0] + d, y = D.eyes[1]; c.fillStyle = '#ff9a2e'; c.beginPath(); c.ellipse(x, y, 52, 52 * u, 0, 0, 7); c.fill(); c.fillStyle = '#14141c'; c.beginPath(); c.ellipse(x - 12, y + 6 * u, 19, 21 * u, 0, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(x - 18, y - 4 * u, 5 * u, 0, 7); c.fill(); }
   }
+  /** in the level itself Dot is the guide, by his shoulder: she flies ahead to her bough as he comes near it, so there is ever one of her; far from it she is by him again. (s) since she flew; -1, she is by him */
+  private flown = -1; private readonly flies = { x: 0, y: 0 };
+  private dotFlies(dt: number, p: PieceHost['player']) {
+    const D = this.row.dot; if (!D || !this.guided) return;
+    const far = Math.abs(D.x - p.x);
+    if (this.flown >= 0) this.flown = far > 900 || this.world === 'hill' ? -1 : this.flown + dt;
+    else if (far < 560 && this.world !== 'hill') { this.flown = 0; this.flies.x = p.x - p.facing * 46; this.flies.y = p.y - 88; }
+  }
+  dotLight(_host: PieceHost, out: DotLight): void { const D = this.row.dot; if (this.flown < 0 || !D) return; out.on = true; out.held = true; out.x = D.x; out.y = D.y - 34; }
   /** DOT by the first flower, wings folded. He yawns as he takes hold (a breath out of him), and a second later so does she */
   private dot(c: Ctx, host: PieceHost) {
     const D = this.row.dot; if (!D || this.world === 'hill' || Math.abs(D.x - host.player.x) > 900) return;
+    if (this.guided) {
+      if (this.flown < 0) return; // (she is still by him: the guide's own)
+      const u = this.flown / FLIES; if (u < 1) { const e = u * u * (3 - 2 * u); if (drawDotFrame(c, flyFrame(host.t), this.flies.x + (D.x - this.flies.x) * e, this.flies.y + (D.y - 34 - this.flies.y) * e - 70 * Math.sin(Math.PI * u), 0.6, 1)) return; }
+    }
     const h = this.hangs?.i === D.at && !this.doors ? this.hangs.t : -1, she = h > 2 && h < 2.9, img = bird();
     if (!this.paint()) { c.strokeStyle = this.world === 'awake' ? '#5a5650' : '#cfc3ea'; c.lineWidth = 9; c.lineCap = 'round'; c.beginPath(); c.moveTo(D.x - 44, D.y + 3); c.lineTo(D.x + 70, D.y - 4); c.stroke(); }
     if (this.paint()) art.dot(c, D.x, D.y + Math.sin(host.t * 4) * 1.5, she);
@@ -694,12 +725,15 @@ export class DreamPiece implements StagePiece {
   }
 }
 
+/** where a stage's door is, though it may be away just now */
+const DOORS = new WeakMap<object, number>();
 export const DREAM_PIECE: PieceKind = {
   id: 'dream',
   start(stage, host) {
     if (!stage.dream) return null;
-    const x = stage.exitTotemX, laid = stage.dream.petals ?? [], petals = laid.flatMap(([px, , w]) => stage.collectibles.filter((q) => q.type === 'flower' && Math.abs(q.x - px) < 1).map((it) => ({ it, in: w }))), bell = laid.length ? stage.collectibles.find((q) => q.type === 'find') : undefined, flags = (stage.checkpoints ?? []).filter((q) => q.own);
+    const x = DOORS.get(stage) ?? stage.exitTotemX; DOORS.set(stage, x);
+    const laid = stage.dream.petals ?? [], petals = laid.flatMap(([px, , w]) => stage.collectibles.filter((q) => q.type === 'flower' && Math.abs(q.x - px) < 1).map((it) => ({ it, in: w }))), bell = laid.length ? stage.collectibles.find((q) => q.type === 'find') : undefined, flags = (stage.checkpoints ?? []).filter((q) => q.own);
     for (const q of petals) q.it.own = true; if (bell) bell.own = true;
-    return new DreamPiece(stage.dream, host, [x, stage.exitTotemY ?? 0], (there) => { stage.exitTotemX = there ? x : 1e6; }, { petals, bell, flags });
+    return new DreamPiece(stage.dream, host, [x, stage.exitTotemY ?? 0], (there) => { stage.exitTotemX = there ? x : 1e6; }, { petals, bell, flags }, !stage.gray);
   },
 };

@@ -33,7 +33,7 @@ export interface DreamRow {
   opens?: number;
   tapir?: { x: number; floor: number };
   /** WHAT A TAPIR DREAMS OF: fruits, there only in the dream; `step`: by this one it lies as his step, and stays at it till he is past it */
-  fruits?: ReadonlyArray<{ x: number; y: number; step?: true; /** from so near (px; unset: TAPIR.smells): who only stands on the way past it never loses it there */ smells?: number }>;
+  fruits?: ReadonlyArray<{ x: number; y: number; step?: true; /** from so near (px; unset: TAPIR.smells): who only stands on the way past it never loses it there */ smells?: number; /** and only once HE is so near it (px): he sees that he led it there (W8-PITCH-2, the lead, 12-25) */ shown?: number }>;
   /** from this x on it turns over in its sleep */
   restless?: number;
   /** something to find, off the short way: a small light that goes with him */
