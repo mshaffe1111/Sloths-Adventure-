@@ -7,6 +7,7 @@
 import { trackAtlas } from './atlasLoader.ts';
 import { W2_FRAMES } from './w2PropsData.ts';
 import type { Platform } from './types.ts';
+import { drawW2Mend } from './w2Mend.ts';
 import { endFace } from './groundPaint.ts';
 import { CELS, drawCel, warmCels } from './storyCels.ts';
 import { FONT_DISPLAY } from './fonts.ts';
@@ -152,6 +153,7 @@ function blit(ctx: CanvasRenderingContext2D, n: W2Piece, x: number, y: number, w
   const f = W2_FRAMES[n];
   const rt = retintedPiece(n);
   if (!flip) {
+    if (drawW2Mend(ctx, n, x, y, w, h, f.w, f.h)) return; // [ENG-W6MUD]
     if (rt) ctx.drawImage(rt, x, y, w, h);
     else ctx.drawImage(img!, f.x, f.y, f.w, f.h, x, y, w, h);
     return;
@@ -159,6 +161,7 @@ function blit(ctx: CanvasRenderingContext2D, n: W2Piece, x: number, y: number, w
   ctx.save();
   ctx.translate(x + w, y);
   ctx.scale(-1, 1);
+  if (drawW2Mend(ctx, n, 0, 0, w, h, f.w, f.h)) { ctx.restore(); return; } // [ENG-W6MUD]
   if (rt) ctx.drawImage(rt, 0, 0, w, h);
   else ctx.drawImage(img!, f.x, f.y, f.w, f.h, 0, 0, w, h);
   ctx.restore();
