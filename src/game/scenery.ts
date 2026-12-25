@@ -3200,9 +3200,6 @@ let vignetteTaken = false;
 /** (ENG-W6HERD: a piece whose stage has no dark edge, StagePiece.evenLight) */
 let vignetteOff = false;
 export const setVignetteOff = (off: boolean): void => { vignetteOff = off; };
-/** (ENG-W6HERD: StagePiece.noStrands) */
-let strandsOff = false;
-export const setStrandsOff = (off: boolean): void => { strandsOff = off; };
 /**
  * TAKE a world's screen-edge darkening for this frame, as the picture to stretch over a vw x vh view: the frame's dark veil carries it
  * under itself (zoneArt.ts drawDarkness `under`), and the next renderOverlay does not draw it. The same picture renderOverlay
@@ -3276,7 +3273,7 @@ export function renderDrift(ctx: CanvasRenderingContext2D, world: number, camX: 
  * playfield already (renderDrift; the game does), so only the air's weather is drawn here. Menus and story scenes have no ground in
  * front, and keep them here.
  */
-export function renderOverlay(ctx: CanvasRenderingContext2D, world: number, camX: number, vw: number, vh: number, time: number, lite = false, drift = true, foot = true) {
+export function renderOverlay(ctx: CanvasRenderingContext2D, world: number, camX: number, vw: number, vh: number, time: number, lite = false, drift = true, foot = true, /** the leaf strands that sway from the screen's top edge (life.ts): code-drawn; a story picture hangs none */ strands = true) {
   const look = lookFor(world);
   const set = ensure(world);
   const s = vh / H;
@@ -3296,7 +3293,7 @@ export function renderOverlay(ctx: CanvasRenderingContext2D, world: number, camX
     drawTile(ctx, set.front, 1.25, camX, vw, vh, s, 0, 0.96, rig ? { layer: 'front', rig, time, sway: !lite && polishTier() < 1 } : undefined);
     if (!foot) ctx.restore();
   }
-  if (!strandsOff && RICH_MID(look, world)) renderLifeFront(ctx, look, world, camX, vw, vh, time);
+  if (strands && RICH_MID(look, world)) renderLifeFront(ctx, look, world, camX, vw, vh, time);
   if (rig && !lite) polishFront(ctx, rig, world, camX, vw, vh, time);
   // the dark edge vignette stays on at every quality (it is one small cached picture stretched over the screen): dropping it at lower
   // quality made the whole picture suddenly lighter when the quality governor stepped down

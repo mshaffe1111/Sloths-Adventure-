@@ -6,6 +6,7 @@
  *   b. an animal its data does not name but that was asked for as it was made (the Seamstress, w5Play.ts) stays
  *   c. nothing is fetched twice within a stage, and the same stage started again fetches nothing and lets nothing go
  *   d. a lair's helpers, which only its plan names, stay for the fight
+ *   e. one that never came, and that this stage does not use, is not kept for the last stage's sake (DIRECT-63)
  */
 import './headlessDom.ts';
 import { test } from 'node:test';
@@ -124,4 +125,26 @@ test('it is wired: the engine counts itself made, and the stage lets go once its
   const src = (f: string) => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
   assert.match(src('./engine.ts'), /constructor\([^)]*\) \{\n\s*stageMade\(\);/);
   assert.match(src('./stageReady.ts'), /\n  frame\(\);\n  letAnimalsGo\(cfg, keys\);\n/);
+});
+
+test('e. an animal only the last stage (or the story after it) asked for, and that has not come yet, goes at once: no title card waits for it', async () => {
+  releaseWorldArt();
+  await up('7-5', []);
+  const was = Object.getOwnPropertyDescriptor(FakeImage.prototype, 'src')!;
+  // (a line on which nothing comes any more)
+  Object.defineProperty(FakeImage.prototype, 'src', { configurable: true, get: was.get, set(this: FakeImage, v: string) { this.url = v; this.complete = false; fetched.push(v.split('/').pop()!); } });
+  try {
+    const { pendingSheets } = await import('./atlasLoader.ts');
+    start(['foe:flicker']);
+    const url = pendingSheets().find((u) => /flicker/.test(u));
+    assert.ok(url, 'it is on its way');
+    stageMade();
+    letAnimalsGo(cfg('7-6'), []);
+    assert.ok(!pendingSheets().includes(url!));
+    // (and one this stage asks for itself stays on its way)
+    stageMade();
+    start(['foe:flicker']);
+    letAnimalsGo(cfg('7-7'), ['foe:flicker']);
+    assert.ok(pendingSheets().includes(url!));
+  } finally { Object.defineProperty(FakeImage.prototype, 'src', was); releaseWorldArt(); }
 });

@@ -18,14 +18,15 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Every test, split across 6 runners at once (one runner took about an hour once
-  # the gen2 tests joined). Nothing is skipped: the site publishes only when all 6 pass.
+  # Every test, split across 12 runners at once (one runner took about an hour once
+  # the gen2 tests joined; six took 52 min, for two files alone took 47 and 41: those are
+  # cut in three and in two, REL-52, 12-24). Nothing is skipped: the site publishes only when all 12 pass.
   test:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: true
       matrix:
-        shard: [1, 2, 3, 4, 5, 6]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -36,8 +37,8 @@ jobs:
       # without them it still checks those rows are not placed, so a missing branch does not fail this step
       - run: git fetch --no-tags --depth=1 origin art-director:refs/remotes/origin/art-director art-raw-2026-11-07:refs/remotes/origin/art-raw-2026-11-07 || echo "art branches not fetched"
       # (ENG-CI 12-12: the mixer's tests, tools/engine/rulers and eight tools/inspect tests were on src/game/ciTests.known.json, run by no
-      # workflow; they pass and run here, about 80 s over the 6 shards. validate.test.ts and world1.test.ts stay on the list, named there)
-      - run: npx tsx --test --test-shard=${{ matrix.shard }}/6 src/audio/*.test.ts src/game/*.test.ts src/components/*.test.ts src/components/**/*.test.ts src/game/gen2/*.test.ts src/game/gen2/worlds/*.test.ts src/game/art/*.test.ts src/game/mixer/*.test.ts tools/engine/rulers.test.ts tools/inspect/analyze.test.ts tools/inspect/bands.test.ts tools/inspect/c1judge.test.ts tools/inspect/dotRooms.test.ts tools/inspect/lookalike.test.ts tools/inspect/pacing.test.ts tools/inspect/routeWalls.test.ts
+      # workflow; they pass and run here, about 80 s over the shards. validate.test.ts and world1.test.ts stay on the list, named there)
+      - run: npx tsx --test --test-shard=${{ matrix.shard }}/12 src/audio/*.test.ts src/game/*.test.ts src/components/*.test.ts src/components/**/*.test.ts src/game/gen2/*.test.ts src/game/gen2/worlds/*.test.ts src/game/art/*.test.ts src/game/mixer/*.test.ts tools/engine/rulers.test.ts tools/inspect/analyze.test.ts tools/inspect/bands.test.ts tools/inspect/c1judge.test.ts tools/inspect/dotRooms.test.ts tools/inspect/lookalike.test.ts tools/inspect/pacing.test.ts tools/inspect/routeWalls.test.ts
 
   # The other gates (artcheck, knowncheck, clipcheck, drawcheck: reference/methods/gates.md), side by side with the tests. A failing
   # gate blocks the publish like a failing test (LAWS.md law 5).

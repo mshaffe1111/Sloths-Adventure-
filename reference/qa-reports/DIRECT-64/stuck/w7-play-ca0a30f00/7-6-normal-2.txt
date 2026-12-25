@@ -1,0 +1,24 @@
+out  7-6 normal seed 1: 232 s, 2 hearts, thumb taken 15 times
+out  7-6 normal seed 5: 299 s, 1 hearts, thumb taken 19 times
+out  7-6 normal seed 9: 250 s, 4 hearts, thumb taken 17 times
+out  7-6 normal seed 13: 217 s, 0 hearts, thumb taken 13 times
+out  7-6 normal seed 17: 231 s, 1 hearts, thumb taken 15 times
+out  7-6 normal seed 21: 275 s, 1 hearts, thumb taken 17 times
+out  7-6 normal seed 25: 290 s, 2 hearts, thumb taken 19 times
+out  7-6 normal seed 29: 222 s, 0 hearts, thumb taken 14 times
+out  7-6 normal seed 33: 395 s, 1 hearts, thumb taken 24 times
+     69 s: the hand stands at 1065,1000 and does nothing; any thumb: on after 6 s, at 1101,1000
+     139 s: the hand stands at 1070,1000 and does nothing; any thumb: on after 3 s, at 1142,1000
+out  7-6 normal seed 37: 302 s, 3 hearts, thumb taken 19 times
+     66 s: the hand stands at 1065,1000 and does nothing; any thumb: on after 2 s, at 1220,1000
+out  7-6 normal seed 41: 230 s, 3 hearts, thumb taken 15 times
+out  7-6 normal seed 45: 229 s, 0 hearts, thumb taken 16 times
+out  7-6 normal seed 49: 242 s, 0 hearts, thumb taken 17 times
+out  7-6 normal seed 53: 256 s, 2 hearts, thumb taken 15 times
+out  7-6 normal seed 57: 1589 s, 0 hearts, thumb taken 25 times
+     708 s: the hand stands at 1271,1000 and does nothing; any thumb: NOT ON IN 600 s, at 210,916, never past x 1271
+     1371 s: the hand stands at 1065,1000 and does nothing; any thumb: NOT ON IN 600 s, at 471,916, never past x 1271
+out  7-6 normal seed 61: 269 s, 2 hearts, thumb taken 19 times
+out  7-6 normal seed 65: 233 s, 3 hearts, thumb taken 15 times
+out  7-6 normal seed 69: 206 s, 3 hearts, thumb taken 14 times
+7-6 normal: 18 runs, 0 did not come to the door, 2 times no thumb found the way on; thumb taken 308 times, 64 s
