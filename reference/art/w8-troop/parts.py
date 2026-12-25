@@ -132,7 +132,13 @@ put('logB', Image.open(A + 'roost.webp').convert('RGBA').crop((0, 0, 482, 150)),
 pk = .8; put('boughB', post.resize((int(post.width * pk), int(post.height * pk)), Image.LANCZOS), post.width * pk / 2, 9 * pk, 2.6 * pk)
 stump = kit.crop((1392, 0, 1740, 346)).rotate(-90, expand=True); b_ = stump.getbbox(); stump = stump.crop(b_); put('boughC', stump.resize((int(stump.width * pk), int(stump.height * pk)), Image.LANCZOS), stump.width * pk / 2, 32 * pk, 2.35 * pk)
 # a trunk of the way in, gone dark: what stands behind him is no way up
-rt = np.asarray(kit.crop((140, 0, 518, 605))).astype(float).copy(); rt[..., :3] = rt[..., :3] * .42 + np.array([14, 26, 48.]) * .42; put('root', Image.fromarray(rt.astype(np.uint8), 'RGBA'), 189, 600, 1.15)
+rt = np.asarray(kit.crop((140, 0, 518, 605))).astype(float).copy()
+for row in rt[:480]:  # only what hangs together with its middle: a sliver of the kit's next piece lay beside it, and the trunk repeats it up into the sky
+    on = row[:, 3] > 20; r = l = 189
+    while r < len(on) and on[r]: r += 1
+    while l >= 0 and on[l]: l -= 1
+    row[r:, 3] = 0; row[:l + 1, 3] = 0
+rt[..., :3] = rt[..., :3] * .42 + np.array([14, 26, 48.]) * .42; put('root', Image.fromarray(rt.astype(np.uint8), 'RGBA'), 189, 600, 1.15)
 put('jar', Image.open(A + 'lantern.webp').convert('RGBA').crop((0, 0, 63, 110)), 31.5, 66, 1.6)
 mt = Image.open(A + 'lantern.webp').convert('RGBA').crop((133, 0, 299, 96)); al = Image.new('L', (206, 136), 0); al.paste(mt.split()[3], (20, 20)); al = al.filter(ImageFilter.GaussianBlur(3.2)); sd = Image.new('RGBA', al.size, (7, 14, 32, 0)); sd.putalpha(al); put('shadow', sd, 103, 68, 1.0)
 # the sheet

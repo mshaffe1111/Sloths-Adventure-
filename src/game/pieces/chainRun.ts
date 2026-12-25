@@ -16,7 +16,7 @@ export class ChainRun {
   /** how much wider they swing just now (0..1): pumped, and dying away */
   big = 0;
   /** SHE HAS STOLEN ONE, and it is to be seen (W8-PITCH-1, the lead): `i` out of the chain, pulled over to the side of the pale one of turn `by`, dangled there, and back to her own bough */
-  private theft: { i: number; by: number; x: number; y: number; t: number } | null = null;
+  private theft: { i: number; by: number; x: number; y: number; a: number; t: number } | null = null;
   /** how often the pale one of each turn has had them */
   readonly had: number[] = [];
   /** a flick a little too soon, kept till this time, for whoever he comes past first */
@@ -46,7 +46,8 @@ export class ChainRun {
     this.big = Math.max(0, this.big - CHAIN.calms * dt);
     if (this.theft && (this.theft.t += dt) > CHAIN.back) this.theft = null;
     this.comes = Math.min(1, this.comes + dt / 0.35);
-    this.n = this.n > this.on + 1 ? Math.max(this.on + 1, this.n - dt / CHAIN.shrinks) : Math.min(this.on + 1, this.n + dt / CHAIN.joins);
+    if (this.theft && this.theft.t < CHAIN.grabs) { const j = chainJoints(this.m, this.phase, this.n, this.big); Object.assign(this.theft, j[j.length - 1]); }
+    else this.n = this.n > this.on + 1 ? Math.max(this.on + 1, this.n - dt / CHAIN.shrinks) : Math.min(this.on + 1, this.n + dt / CHAIN.joins);
     const turn = this.on < this.row.joins.length && this.n === this.on + 1 && !this.theft, big = (s: number) => Math.max(0, this.big - CHAIN.calms * s);
     const near = (s: number) => turn && nearHer(this.row, this.on, this.phase + this.w * s, big(s)), pale = (s: number) => turn && this.paleOn() && nearHer(this.row, this.on, this.phase + this.w * s, big(s), true);
     const soon = [0, 0.1, 0.2, 0.3, TROOP.sees].some(near);
@@ -61,7 +62,7 @@ export class ChainRun {
     if (near(0)) this.lastNear = t;
     if (!flick && t >= this.kept) return null;
     if (near(0)) { this.on++; this.kept = 0; this.asks = false; this.up = this.comes = 0; return 'on'; }
-    if (pale(0) && (this.hers || (flick && !this.asks))) { this.had[this.on] = (this.had[this.on] ?? 0) + 1; const j = chainJoints(this.m, this.phase, this.n, this.big), q = j[j.length - 1]; this.on--; this.theft = { i: this.on, by: this.on + 1, x: q.x, y: q.y, t: 0 }; this.kept = 0; this.comes = 0; this.up = 0; return 'pale'; }
+    if (pale(0) && (this.hers || (flick && !this.asks))) { this.had[this.on] = (this.had[this.on] ?? 0) + 1; const j = chainJoints(this.m, this.phase, this.n, this.big), q = j[j.length - 1]; this.on--; this.theft = { i: this.on, by: this.on + 1, ...q, t: 0 }; this.kept = 0; this.comes = 0; this.up = 0; return 'pale'; }
     return null;
   }
   draw(ctx: CanvasRenderingContext2D, p: { x: number; y: number }, t: number, has: boolean) {
@@ -85,18 +86,18 @@ export class ChainRun {
       one(x, y - (i > this.on ? gone : i > 0 && next && !this.had[i] ? down : 0), { a: (next ? this.up * s * -0.42 : 0) + 0.05 * Math.sin(t * 1.3 + i * 2) + tips(s, i > this.on ? 1 - this.comes : i > 0 && next && !this.had[i] ? this.comes : 1), up: next ? this.up : 0, long: next ? this.up * 26 : 0, i });
     });
     // (where she whom the pale one has pulled out hangs by her feet: from the chain over to the pale one's side)
-    const dangles = (th: { by: number; x: number; y: number; t: number }) => { const p0 = home(th.by, true), a = p0.s * 0.16, hand = { x: p0.x + Math.sin(a) * CHAIN.link + 14 * k, y: p0.y + Math.cos(a) * CHAIN.link - 4 }, w = Math.min(1, th.t / CHAIN.pulls), u = w * w * (3 - 2 * w); return { x: th.x + (hand.x - th.x) * u, y: th.y + (hand.y - th.y) * u }; };
+    const dangles = (th: { by: number; x: number; y: number; t: number }) => { const p0 = home(th.by, true), a = p0.s * 0.16, hand = { x: p0.x + Math.sin(a) * CHAIN.link + 14 * k, y: p0.y + Math.cos(a) * CHAIN.link - 4 }, w = Math.min(1, Math.max(0, th.t - CHAIN.grabs) / CHAIN.pulls), u = w * w * (3 - 2 * w); return { x: th.x + (hand.x - th.x) * u, y: th.y + (hand.y - th.y) * u }; };
     // the pale one at the other end, in her fit of giggles. Whom she has stolen she dangles from her free hand, out at the side, where nothing is in front of it; and she stays there, laughing, till they have come back to her
     if (has && this.row.pale) for (const i of this.row.pale) {
       const now = i === this.on, stays = i === this.on + 1 && !!this.had[i], { s, x, y } = home(i, true), holds = th?.by === i && th.t < CHAIN.laughs;
       if (now ? this.on >= this.row.joins.length : !stays && (i !== this.on - 1 || this.comes >= 1)) continue;
       if (!paint) bough(x, y);
-      one(x, y - (now ? (this.had[i] ? 0 : down) : stays ? 0 : gone), { a: (holds ? s * 0.16 : now ? this.paleUp * s * -0.42 : 0) + tips(s, now ? (this.had[i] ? 1 : this.comes) : stays ? 1 : 1 - this.comes), up: holds ? 1 : now ? this.paleUp : 0, back: true, laughs: this.spent(i) && !holds ? 2 : 1, long: now ? this.paleUp * 26 : 0, i: 20 + i, ...(paint && holds && th ? { hold: ((f) => { const h = holdsAt({ x, y }, s * 0.16, f, 0, false); const u = (h[0].x + h[1].x) / 2, v = (h[0].y + h[1].y) / 2 - 55, far = Math.min(1, 118 / (Math.hypot(u, v) || 1)); /* (as far as her arm goes, and no farther) */ return [{ x: u * far, y: 55 + v * far }, h[1]] as typeof h; })(dangles(th)) } : {}) });
+      one(x, y - (now ? (this.had[i] ? 0 : down) : stays ? 0 : gone), { a: (holds ? s * 0.16 : now ? this.paleUp * s * -0.42 : 0) + tips(s, now ? (this.had[i] ? 1 : this.comes) : stays ? 1 : 1 - this.comes), up: holds ? 1 : now ? this.paleUp : 0, back: true, laughs: this.spent(i) && !holds ? 2 : 1, long: now ? this.paleUp * 26 : 0, i: 20 + i, ...(paint && holds && th ? { hold: ((f) => { const h = holdsAt({ x, y }, s * 0.16, f, 0, false); const u = (h[0].x + h[1].x) / 2, v = (h[0].y + h[1].y) / 2 - 55, d = Math.hypot(u, v) || 1, far = Math.min(1, (118 + Math.max(0, d - 118) * ease(Math.min(1, th.t / CHAIN.grabs))) / d); /* (her arm shoots out too, as far as the feet of the one she steals, and draws her in) */ return [{ x: u * far, y: 55 + v * far }, h[1]] as typeof h; })(dangles(th)) } : {}) });
     }
     // and the stolen one herself: pulled out, dangled, and home in one leap over all of them
-    if (th) {
-      const p0 = home(th.by, true), k0 = home(th.i), sm = (u: number) => u * u * (3 - 2 * u), v = sm(Math.min(1, Math.max(0, (th.t - CHAIN.laughs) / (CHAIN.back - CHAIN.laughs)))), { x: x1, y: y1 } = dangles(th);
-      one(x1 + (k0.x - x1) * v, y1 + (k0.y - y1) * v - 190 * Math.sin(v * Math.PI), { a: (1 - v) * (0.3 * Math.sin(th.t * 11) + p0.s * 0.12), up: 1 - v, i: th.i });
+    if (th && (paint || th.t >= CHAIN.grabs)) {
+      const p0 = home(th.by, true), k0 = home(th.i), sm = (u: number) => u * u * (3 - 2 * u), g = sm(Math.min(1, Math.max(0, th.t - CHAIN.grabs) / 0.25)), his = this.at(), v = sm(Math.min(1, Math.max(0, (th.t - CHAIN.laughs) / (CHAIN.back - CHAIN.laughs)))), { x: x1, y: y1 } = dangles(th);
+      one(x1 + (k0.x - x1) * v, y1 + (k0.y - y1) * v - 190 * Math.sin(v * Math.PI), { a: th.a * (1 - g) + g * (1 - v) * (0.3 * Math.sin(th.t * 11) + p0.s * 0.12), up: 1 - v, i: th.i, ...(th.t < CHAIN.grabs ? { hold: holdsAt(th, th.a, his, his.a, true) } : {}) });
     }
     if (has) this.left = -1; else if (this.left < 0) this.left = t;
     const calm = has || !painted() ? 1 : 0.3 + 0.7 * Math.exp(-(t - this.left) / 0.7);
@@ -118,7 +119,8 @@ export class ChainRun {
         const me = at[i], free = i === n && !has; let hold = i === n ? holdsAt(me, me.a, his, his.a, true) : holdsAt(me, me.a, at[i + 1], at[i + 1].a, false);
         if (u < 1 && i === n - 1) hold = reach(mix(holdsAt(me, me.a, his, his.a, true), hold, (k) => soft(k === near ? 0.1 : 0.2, 0.3)));
         if (u < 1 && i === n && n > 0) hold = mix(handsOf({ a: me.a, up: 1, open: true, lx: 0, ly: 1, rest: 0, t, i }), hold, (k) => soft(k === near ? 0 : 0.08, 0.12));
-        if (i === n && this.n > this.on + 1) hold = reach(hold);
+        // (a stolen one: she above shoots out her arms past her, as long as they must be, one paw and then the other; only then is the stolen one pulled out, and her arms draw him up to her)
+        const th = this.theft; if (i === n && th && th.t < CHAIN.grabs) { const s = th.t / CHAIN.grabs; hold = mix(holdsAt(me, me.a, th, th.a, false), hold, (k) => { const v = Math.min(1, Math.max(0, (s - (k ? 0.3 : 0)) / 0.7)); return v * v * (3 - 2 * v); }); }
         drawLink(ctx, me.x, me.y, me.a, t, i, this.asks ? 1 : 0, free ? undefined : hold);
       }
       return;

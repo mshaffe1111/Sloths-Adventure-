@@ -6,6 +6,8 @@ import './headlessDom.ts';
 import { moments, onward, type MonkeyRow } from './troop.ts';
 import { smallRun, smallStep, SMALLEST } from './smallest.ts';
 import { TugRun } from './tug.ts';
+import { CHAIN } from './chain.ts';
+import { ChainRun } from './pieces/chainRun.ts';
 import { TROOP_TOY, troopLevelLayout, troopPartLayout } from './direct/troopHarness.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import type { TroopPiece } from './pieces/troopPiece.ts';
@@ -86,4 +88,14 @@ test('the smallest one comes to who stands still, looks, and goes home again; ne
 test('the page of its own is built with every picture the level shows: a toy keeps only what its list names, and the rest is one clear pixel (12-25: flags without posts, a door that was only its light)', () => {
   const list = /w83p: \/(.+?)\/,/.exec(readFileSync(new URL('../../tools/testlink/vite.testlink.config.ts', import.meta.url), 'utf8').split('TOY_PAINTED')[1])![1], keeps = new RegExp(list);
   for (const f of ['w8/troop', 'w8/troop-far', 'w8/troop-land', 'w8/troop-moon', 'w8/pokey-jar', 'props/stage-art', 'props/gates/w8', 'story/finds/snail']) { assert.ok(keeps.test(`/x/src/assets/${f}.webp`), f); assert.ok(existsSync(new URL(`../assets/${f}.webp`, import.meta.url)), f); }
+});
+
+test('a stolen one: he hangs where he hung till she above has him by both paws, and only then is he drawn up', () => {
+  const m = { x: 0, y: 0 }, c = new ChainRun(m, { joins: [1, 1], pale: [1] }, 1); let t = 0, got: string | null = null; const dt = 1 / 30;
+  // (the friend by a flick as she asks; then, half a swing on, the pale one's side)
+  for (let on = 0; t < 40 && got !== 'pale'; t += dt) { got = c.step(dt, c.on === 0 ? c.asks : t - on > 1 && c.tease && !c.asks, t); if (got === 'on') on = t; }
+  assert.equal(got, 'pale'); const long = c.n;
+  for (let s = dt; s < CHAIN.grabs - 1e-6; s += dt) { c.step(dt, false, t += dt); assert.equal(c.n, long); }
+  let last = c.n; for (let s = 0; s < CHAIN.shrinks + 0.1; s += dt) { c.step(dt, false, t += dt); assert.ok(last - c.n <= dt / CHAIN.shrinks + 1e-6 && c.n <= last); last = c.n; }
+  assert.equal(c.n, c.on + 1);
 });
