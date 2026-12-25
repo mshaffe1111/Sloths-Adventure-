@@ -65,7 +65,7 @@ export interface MonarchRow {
   from: number;
 }
 /** what his dream is doing, in round two: he dreams (his eyes are shut whatever his thumb does); the flower he has just woken at, this step */
-export interface Dreams { on: boolean; woke: number | null }
+export interface Dreams { on: boolean; /** he hangs on a flower */ hangs: boolean; woke: number | null }
 export type Mode = 'waits' | 'comes' | 'stands' | 'settles' | 'hangs' | 'breath' | 'leaves' | 'reads' | 'carries' | 'won';
 export type MonarchEvent = 'comes' | 'feather' | 'stands' | 'half' | 'hangs' | 'asleep' | 'folds' | 'breath' | 'leaves' | 'beside' | 'page' | 'taken' | 'down' | 'help' | 'moves' | 'won';
 export interface Him { x: number; y: number; grounded: boolean }
@@ -148,11 +148,11 @@ export class Monarch {
       case 'waits':
         // (his eyes shut, she only waits: she sets out once they are open, and never at a sleeper)
         // (round two: whoever dreams has somebody to go to)
-        if (this.row.flowers && this.half) { this.hangsUp(him); break; }
+        if (this.row.flowers && this.half) { this.hangsUp(him, dream); break; }
         if (!this.half && this.t >= (!this.begun ? MONARCH.begins : MONARCH.gone + (this.misses >= MONARCH.help.after ? MONARCH.help.gone : 0) + (this.high && him.y > this.row.boughs[0].y + 4 ? MONARCH.climbs : 0))) { this.sets(him, facing); out.push('comes'); }
         break;
       case 'comes': {
-        if (this.half) { this.gives = this.lift <= MONARCH.dare ? Math.min(2, this.rest) : 1; this.hangsUp(him); break; }
+        if (this.half) { this.gives = this.lift <= MONARCH.dare ? Math.min(2, this.rest) : 1; this.hangsUp(him, dream); break; }
         // (his thumb off: she may not take him, she only comes a little nearer)
         if (this.off > 0 && this.near(him) <= MONARCH.stops) break;
         const d = this.near(him), k = Math.min(1, (MONARCH.pace * (this.misses >= MONARCH.help.after ? MONARCH.help.pace : 1) * dt) / Math.max(1, d));
@@ -199,9 +199,10 @@ export class Monarch {
     return out;
   }
   /** she hangs herself up, where she is */
-  private hangsUp(him: Him) {
+  private hangsUp(him: Him, dream?: Dreams) {
     this.perch = this.take(him); this.out = false;
-    this.reached = !!this.row.flowers || (Math.abs(this.perch.x - him.x) <= MONARCH.reach && him.y - this.perch.y <= MONARCH.up); this.from = { x: this.x, y: this.y }; this.seen = false; this.go('settles');
+    // (round two: only from a flower is there a way to her)
+    this.reached = this.row.flowers ? !!(dream?.hangs || dream?.on) : (Math.abs(this.perch.x - him.x) <= MONARCH.reach && him.y - this.perch.y <= MONARCH.up); this.from = { x: this.x, y: this.y }; this.seen = false; this.go('settles');
   }
   private away(out: MonarchEvent[]) { this.go('leaves'); out.push('leaves'); }
   /** she sets out: the first time from ahead, then from behind him, then from above; where the wood ends at once on that side, from the other */

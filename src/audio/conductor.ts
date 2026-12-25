@@ -100,6 +100,8 @@ export interface SceneOptions {
 /** minimum seconds between two plays of the same effect, so a held button or a coin spray never machine-guns */
 const MIN_GAP: Record<string, number> = { step: 0.17, flower: 0.035, leaf: 0.04, fruit: 0.05, whoosh: 0.07, jump: 0.06, hit: 0.04, climb: 0.3, land: 0.08, landing: 0.08, uiTap: 0.04, glide: 0.03 };
 
+/** so much of the tune is gone when his eyes are shut */
+export const SUNK = 0.78;
 export class Conductor {
   private ctx: AudioContext | null = null;
   private core: AudioCore | null = null;
@@ -410,6 +412,21 @@ export class Conductor {
     g.cancelScheduledValues(t);
     g.setTargetAtTime(level, t, 0.04);
     g.setTargetAtTime(1, t + hold, release / 3);
+  }
+
+  private sunkAt = -1;
+  /**
+   * THE TUNE SINKS AS HIS EYES SHUT, and the night comes nearer (World 8; w8-sounds.md, ruled 12-23; DIRECT-65). `k`: how far they are shut, 0 to 1, asked every step; 0: it is back at once. A bar of
+   * that tune is as long as a whole sleep, so this goes by the lids and not by the bar. Not renewed (a pause, the stage over) it comes back by itself
+   */
+  sinkMusic(k: number) {
+    const core = this.core;
+    if (!core) return;
+    const t = core.ctx.currentTime, g = core.musicDuck.gain;
+    if (k <= 0) { if (this.sunkAt < 0) return; this.sunkAt = -1; g.cancelScheduledValues(t); g.setTargetAtTime(1, t, 0.12); return; }
+    if (this.sunkAt >= 0 && t - this.sunkAt < 0.1) return;
+    this.sunkAt = t;
+    g.cancelScheduledValues(t); g.setTargetAtTime(1 - SUNK * Math.min(1, k), t, 0.09); g.setTargetAtTime(1, t + 0.4, 0.15);
   }
 
   // ------------------------------------------------------------------------------------------- ambience

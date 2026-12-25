@@ -138,8 +138,15 @@ test('round two: every flower has its perch, near enough to wake beside her; awa
   L.blooms.forEach((b, i) => assert.ok(Math.abs(TWO_ROW.perches[i].x - b.x) <= 120));
   L.awake.slice(1).forEach((b, i) => assert.ok(b[0] - (L.awake[i][0] + L.awake[i][2]) > 400));
   for (const easy of [false, true]) {
-    const m = new Monarch(TWO_ROW, easy), him = { x: 420, y: TWO_ROW.floor, grounded: true }, dream = { on: true, woke: null }; let moved = 0, at = 0;
+    const m = new Monarch(TWO_ROW, easy), him = { x: 420, y: TWO_ROW.floor, grounded: true }, dream = { on: true, woke: null, hangs: false }; let moved = 0, at = 0;
     for (let i = 0; i < 30 * 60; i++) { const out = m.step(1 / 30, him, true, 1, dream); assert.ok(!out.includes('taken')); if (out.includes('moves')) { moved ||= i / 30; assert.ok(Math.abs(m.perch!.x - him.x) >= MONARCH.other); } if (out.includes('hangs')) at ||= i / 30; }
     assert.ok(Math.abs(moved - at - MONARCH.readsOn[easy ? 'easy' : 'normal']) < 0.1, `${moved} ${at}`);
   }
+});
+test('round two: asleep on his feet, without a flower, there is no way to her: her wings stay open', () => {
+  for (const [hangs, out] of [[false, false], [true, true]] as const) { const m = new Monarch(TWO_ROW, false), him = { x: 420, y: TWO_ROW.floor, grounded: !hangs }; for (let i = 0; i < 30 * 6; i++) m.step(1 / 30, him, i < 10, 1, { on: false, woke: null, hangs }); assert.equal(m.out, out); }
+});
+test('round two: the flower never says "Let go." to who dares, however long he hangs there', () => {
+  let long = 0, last = 0, hung = 0; monarchTwo({ at: 9, late: 0 }, 'normal', 40, (_t, _m, _p, D) => { if (D.hangs && D.world === 'awake') { hung += 1 / 30; long = Math.max(long, hung); last = Math.max(last, D.hangs.t); } else hung = 0; });
+  assert.ok(long > 6 && last < 6, `${long} ${last}`);
 });

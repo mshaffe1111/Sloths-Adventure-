@@ -56,29 +56,37 @@ f1, f2, f3: lets go at that feather. "lost": visits without a page.
 ## What I am not sure of
 1. Letting go too early costs a visit but hardly any time now: she comes on from where she is. Kinder, and a little less of a question; daring is where the choice is.
 2. **Nobody has heard her hum or the four beats.** `her-hum-one-meeting.mp3`; hum loudest 0.4 s: far -33 dB, near -26, asleep -23, a plain effect about -18. The toy has no music.
-3. The tune sinking as his eyes shut, and her wingbeats, are not in. Not measured on a phone.
+3. The tune sinks as his eyes shut (`conductor.ts` sinkMusic: by his lids, not by the bar, for a bar of that tune is as long as a whole sleep; 78 % of it gone when he sleeps, back at once). The toy has no music, so it has a test and no ear. Her wingbeats are not in. Not measured on a phone.
 4. `pieceSounds.test.ts` is red in this tree, not by 8-10: three sounds of 8-2's dreamPiece have no line in its list (nor at 2a7f723b1).
 
----
-
 # Round two: the way over is only there for a sleeper
-**Not fun yet: only my scripted hands and a finger script have played it.** Written 6:59 PM ET, 12-24. On the toy it follows round one by itself; the chip, top left, goes straight to it. Pictures: `round-two-upright.jpg`, `round-two-sideways.jpg`.
+**Not fun yet: only my scripted hands and a finger script have played it.** Written 7:18 PM ET, 12-24. On the page at `#two`: it follows round one by itself, and the chip, top left, goes straight to it. Pictures: `round-two-upright.jpg`, `round-two-sideways.jpg` (from before the glowing boxes).
 
-**8-2's piece as it stands** (2a7f723b1, not a line changed): four flowers over a drop, a stump under each. He hangs, lets go, and crosses on the dream's boughs to the flower she hangs by; there he lets go again, and wakes beside her.
-**One rule carries over from round one, how near he lets her come:** she takes the flower she has just come by as his eyes go. Let go early, and she is two flowers off; late, and she is at the next one; at the last moment, and she reads two pages.
+**8-2's piece as it stands** (2a7f723b1, not a line of it changed): four flowers over a drop, a stump under each. He hangs, lets go, and crosses on the dream's boughs to the flower she hangs by; there he lets go again, and wakes beside her.
+**One rule carries over from round one, how near he lets her come:** she takes the flower she has just come by as his eyes go. Let go early, and she is two flowers off; late, and she is at the next one; at white, and she reads two pages. Asleep on his feet, without a flower, there is no way to her: her wings stay open.
 In the dream he sees her, a ring round her for how long she will still read (16 s, Easy 22). Out of the picture she is at its edge, on her side. When the ring is empty she moves on to another flower.
+8-2's own "Let go." after 6 s on a flower is kept quiet here: he holds on because he dares, and it is Dot who tells.
 
-| Normal, one play a row | won | s | visits | his way over, s |
-|---|---|---|---|---|
-| lets go at the first feather | yes | 41 | 3 | 5.8 |
-| second / third | yes | 37, 39 | 3 | 3.5 |
-| dares | yes | 31 | 2 | 3.5 |
-| goes 3 s the wrong way each time, falls 4 times | yes | 52 | 3 | 6.7 to 9.6 |
-| never lets go | no, a heart each time | | | |
-
-One finger on the built page: upright 40.1 s, sideways 39.6 s, Easy 30.1 s; both rounds in one go upright (36 + 40 s) and sideways on Easy (24 + 30 s).
+One play a row ("dreams": his ways over, s):
+```
+normal first     WON 41 s pages 3 comes 3 taken 0 falls 0 dared 0 dreams 5.8 5.8 5.8
+normal second    WON 37 s pages 3 comes 3 taken 0 falls 0 dared 0 dreams 3.5 3.5 3.5
+normal third     WON 39 s pages 3 comes 3 taken 0 falls 0 dared 0 dreams 3.5 3.5 3.5
+normal dares     WON 32 s pages 3 comes 2 taken 0 falls 0 dared 1 dreams 3.5 3.5
+normal third .5  WON 40 s pages 3 comes 3 taken 0 falls 0 dared 0 dreams 3.5 3.5 3.5
+normal never     --- 149 s pages 0 comes 14 taken 14 falls 0 dared 0 dreams 
+normal lost 3 s  WON 52 s pages 3 comes 3 taken 0 falls 4 dared 0 dreams 6.7 9.6 6.7
+easy first     WON 31 s pages 2 comes 2 taken 0 falls 0 dared 0 dreams 6.3 6.3
+easy second    WON 28 s pages 2 comes 2 taken 0 falls 0 dared 0 dreams 4 4
+easy third     WON 30 s pages 2 comes 2 taken 0 falls 0 dared 0 dreams 4 4
+easy dares     WON 20 s pages 2 comes 1 taken 0 falls 0 dared 1 dreams 4
+easy third .5  WON 30 s pages 2 comes 2 taken 0 falls 0 dared 0 dreams 4 4
+easy never     --- 149 s pages 0 comes 14 taken 14 falls 0 dared 0 dreams 
+easy lost 3 s  WON 39 s pages 2 comes 2 taken 0 falls 2 dared 0 dreams 7.2 10.1
+```
+One finger on the built page, all won, the page ends: upright, daring, 31.9 s; sideways, first feather, 39.6 s; Easy upright 30.0 s; both rounds in one go upright (30 + 32 s).
 
 **For the lead**
 1. Page four, "He let the lights go up to bed. He did not see that one stayed.", has 15 words, and the law is 12. The short one from the same row of w8-journey.md is in: "He put the jar down. The lights went up to bed."
 2. I doubt it is hard enough: nobody who heads for her loses a try, and the ring never ran out on any hand but a lost one. The dream road is plain on purpose, one bough between two flowers; there is room for more.
-3. In play the sketchy numbers of round one hold here too: a bough shorter than a running hop is flown over by a finger. Every one here is 144 px or longer.
+3. A bough shorter than a running hop is flown over by a finger. Every one here is 144 px or longer.

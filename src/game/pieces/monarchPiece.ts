@@ -7,6 +7,7 @@
 import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { PlayerState } from '../types.ts';
 import { sound } from '../audio.ts';
+import { DREAM } from '../dream.ts';
 import { drawEyelids } from '../eyelids.ts';
 import { FreshThumb } from '../freshThumb.ts';
 import { drawHeroSprite } from '../heroSprite.ts';
@@ -66,9 +67,11 @@ export class MonarchPiece implements StagePiece {
     if (this.row.flowers) {
       const D = (this.dreams ??= host.dreamer?.() ?? null);
       // (hanging, only both thumbs off begin to shut them, by the flower's own clock; and she steps first: what he woke at is known now)
+      // (the flower's own "Let go." after 6 s, and its nodding off after 14, are 8-2's: here he holds on because he dares, and it is Dot who tells. One turn of its asking ring back, and nobody sees it)
+      if (D?.hangs && D.world === 'awake' && D.hangs.t > DREAM.asks.words - 0.2) D.hangs.t -= DREAM.asks.every;
       if (D) for (; this.read < D.log.length; this.read++) if (D.log[this.read].what === 'awake') woke = D.log[this.read].at;
     }
-    for (const e of m.step(dt, { x: p.x, y: p.y, grounded: p.grounded }, thumb, p.facing as 1 | -1, this.dreams ? { on: this.off, woke } : undefined)) this.does(e, host);
+    for (const e of m.step(dt, { x: p.x, y: p.y, grounded: p.grounded }, thumb, p.facing as 1 | -1, this.dreams ? { on: this.off, woke, hangs: !!this.dreams.hangs } : undefined)) this.does(e, host);
     // (four beats, even, each a note higher: one, two, three, and white)
     const white = m.dares({ x: p.x, y: p.y, grounded: p.grounded }) && m.off === 0; if (white && !this.white) sound.playRoadStep(12); this.white = m.mode === 'comes' && (this.white || white);
     // (the first time of all: at the second feather, and only then)
@@ -83,6 +86,8 @@ export class MonarchPiece implements StagePiece {
     this.sheets = this.sheets.filter((s) => s.y < this.row.floor - 6);
     if (this.page && m.mode !== 'reads' && (this.page.left -= dt) <= 0) this.page = null;
     if (m.mode === 'won' && (this.over += dt) >= 2.6) { host.wins?.(20000 + 2000 * p.hp); }
+    // (the tune sinks with his lids, half at 0.6 s, all of it asleep; on a flower with its ring, and in the dream it stays down)
+    sound.sinkMusic(m.has ? 0 : this.off ? 1 : Math.max(m.off > 0.1 ? this.lids : 0, D?.through() ?? 0));
     if (p.hp > 0) { const h = m.hum({ x: p.x, y: p.y, grounded: p.grounded }); sound.monarchHums(h.level, h.close, h.side); }
     this.look(host);
   }
