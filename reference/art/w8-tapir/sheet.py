@@ -11,5 +11,5 @@ def put(n, x, y, k=K, pale=0., night=False):
     if pale: a = np.asarray(i).astype(np.float32); a[..., :3] = a[..., :3] + (np.array((214, 200, 240)) - a[..., :3]) * pale; i = Image.fromarray(a.round().astype(np.uint8))
     if night: a = np.asarray(i).astype(np.float32); a[..., :3] *= (.80, .82, .92); i = Image.fromarray(a.round().astype(np.uint8))
     p.paste(i, (round(x), round(y - i.height)), i)
-put('swims', 14, 985, K, .22); put('asleep', 942, 916, night=True)
+put('swims', 14, 985, K, .22); put('asleep', 911, 918, night=True)
 S = Image.new('RGB', (1590, 1700 + 720), (14, 14, 24)); S.paste(p, (0, 0)); S.paste(p.crop((0, 700, 400, 1060)).resize((790, 711), L), (0, 1700)); S.paste(p.crop((880, 620, 1280, 980)).resize((790, 711), L), (798, 1700)); S.save(out, quality=90)
