@@ -46,3 +46,7 @@ export const WORLD_8: readonly DirectLevel[] = [
   // (8-10: LEVEL_810, here)
 
 ];
+// (ENG-LIGHT, the lead 12-25) every level of this world is drawn lean (lean.ts), as World 7's are: 8-2 and 8-4 were over the measure upright without it, 1.4 and 1.25 of 4-3, and are 0.75 and 0.85 with it.
+// A SMALL FIGURE WITH A FINE OUTLINE, drawn from a picture several times its size, asks for the finest filter itself, inside its own save and restore: `ctx.imageSmoothingQuality = 'high'` (8-2's hanging
+// flower and its tapir, the stone sentries, Pokey). Through the plain one its edge stands jagged. It costs next to nothing, it is small; a sky or a tree as high as the screen never does it.
+for (const l of WORLD_8) for (const q of l.layouts) q.normal.lean = q.easy.lean = true;
