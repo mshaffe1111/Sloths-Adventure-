@@ -1,7 +1,7 @@
 /**
  * [ENG-W6MUD] dressUnder: what the cutting of World 1's dressing sheet (dressnew-w1.webp) got wrong, put right without touching the sheet
  * (the lead's order, 12-25). DRESS_UNDER: a small picture lies under a piece whose paint was cut away with its paper (the coati's legs and
- * tail; reference/art/fur-fill/dress.py makes it). DRESS_PARTS: a piece whose picture still has a corner of another tree in it is drawn
+ * tail, the white hibiscus's petals; reference/art/fur-fill/dress.py makes it). DRESS_PARTS: a piece whose picture still has a corner of another tree in it is drawn
  * by its own parts alone (px of its frame; they overlap by two rows so that no seam shows).
  */
 import { trackAtlas } from './atlasLoader.ts';

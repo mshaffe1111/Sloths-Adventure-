@@ -1,10 +1,11 @@
 """python3 reference/art/fur-fill/dress.py: writes src/assets/props/dress-under.webp and src/game/dressUnderData.ts: what lies UNDER the animals and plants of World 1's dressing (dressnew-w1.webp) whose paint was cut away with the
 paper (the lead's order, 12-25; ENG-W6MUD). The sheet itself stays byte for byte as it is: this small picture is drawn under the piece (dressUnder.ts). One recipe a piece:
 w1Coati  the dark paint of the legs went with the dark paper, and the frame cut the tail's bend off flat. Inside the figure (its own outline, closed over its small breaks; the three gaps between the limbs stay open) the legs take the dark fur
-         of its own far foreleg, the tail its own nearest fur, and every other half-clear stroke its own colour whole. Above the frame the bend is closed with the tail's own rings mirrored, a round top and the outline's own dark line."""
+         of its own far foreleg, the tail its own nearest fur, and every other half-clear stroke its own colour whole. Above the frame the bend is closed with the tail's own rings mirrored, a round top and the outline's own dark line.
+w1FlowerBush  the white petals of its four big flowers went with the pale paper: white again inside their outlines, a little shaded toward them."""
 import re
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy import ndimage as nd
 P = 12
 def disk(r): return np.hypot(*np.mgrid[-r:r + 1, -r:r + 1]) <= r + .3
@@ -57,7 +58,26 @@ def coati(c):
     j = (yy >= 0) & (yy < 5) & (al >= 200) & nd.binary_erosion(al >= 200, np.ones((3, 3)), border_value=1); j[UP] = (al[UP] >= 200); u[j, :3] = clean[j].clip(0, 255).astype(np.uint8); u[j, 3] = 255
     return u, 0, -UP
 
-RECIPES = {'w1Coati': coati}
+def bush(c):
+    H, W = c.shape[:2]; al = c[:, :, 3].astype(int); yy, xx = np.mgrid[0:H, 0:W]
+    # where a petal's outline has a break, a line of my own closes it (nothing of it is drawn); then each petal is the clear spot its point lies in
+    wall = Image.new('L', (W, H)); d = ImageDraw.Draw(wall)
+    for l in ([(184, 22), (186, 12), (191, 9), (200, 14), (208, 21), (211, 30), (210, 42), (207, 46)], [(276, 108), (280, 118), (276, 128), (264, 137)], [(80, 42), (86, 25), (96, 21), (105, 26)], [(108, 28), (116, 11), (126, 8), (133, 17)]): d.line(l, fill=255, width=1)
+    shade = Image.new('L', (W, H)); d = ImageDraw.Draw(shade)   # the petals that kept a half-clear shade
+    for l in ([(162, 18), (175, 15), (185, 25), (186, 45), (177, 59), (166, 40)], [(109, 30), (117, 12), (130, 11), (133, 23), (121, 33), (111, 38)]): d.polygon(l, fill=255)
+    ink = nd.binary_closing(np.pad(al >= 60, P), disk(1))[P:-P, P:-P] | (np.array(wall) > 0); lab, _ = nd.label(~ink); pet = np.array(shade) > 0
+    for px, py in ((62, 82), (99, 87), (50, 122), (105, 125), (75, 147), (197, 20), (160, 52), (210, 57), (187, 72), (237, 97), (207, 124), (265, 115), (224, 160), (257, 152), (90, 32), (136, 89)):
+        assert lab[py, px] and (lab == lab[py, px]).sum() < 9000, (px, py, int((lab == lab[py, px]).sum())); pet |= lab == lab[py, px]
+    # (and the stamens and specks each flower holds)
+    lines = np.array(wall) > 0; near = nd.binary_dilation(pet, disk(2)); pet = nd.binary_fill_holes(closed(pet, 5) & nd.binary_dilation(pet | (al >= 60), np.ones((3, 3)))) & ~(lines & ~pet)
+    need = nd.binary_dilation(pet, disk(2), mask=pet | (al >= 50))
+    e = nd.distance_transform_edt(pet & (al < 200)); k = np.clip(e / 6, 0, 1)[:, :, None]; col = np.array([222, 208, 206]) * (1 - k) + np.array([253, 250, 245]) * k
+    u = np.zeros((H, W, 4), np.uint8); u[need, :3] = col[need].astype(np.uint8); u[need, 3] = 255
+    # (the outline's breaks closed in its own dark red)
+    r = nd.binary_dilation(lines, np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]])) & near; u[r] = [104, 44, 40, 255]
+    return u, 0, 0
+
+RECIPES = {'w1Coati': coati, 'w1FlowerBush': bush}
 
 def main():
     A = np.array(Image.open('src/assets/props/dressnew-w1.webp').convert('RGBA')); T = open('src/game/dressNewData.ts').read()
