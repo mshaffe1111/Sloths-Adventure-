@@ -6,10 +6,10 @@ import { trackAtlas } from './atlasLoader.ts';
 
 const URL_ = new URL('../assets/w8/crown.webp', import.meta.url).href;
 /** (sheet px, 2 to a world px; three rows: in the shade, in the sun, and dim) */
-const C = { h: 260, whole: [0, 380, 760], left: [1140, 190], mid: [1330, 480], right: [1810, 190], trunk: [2000, 96], foot: 30 } as const;
+const C = { h: 260, whole: [0, 380, 760], trunk: [1140, 96], foot: 30 } as const;
 export type CrownLight = 0 | 1 | 2;
 export const SHADE = 0, SUNNY = 1, DIM = 2;
-export const CROWN = { over: 20, end: 95, tall: 130, trunk: 48, tile: 100 } as const;
+export const CROWN = { over: 20, /** a whole bush is so wide, and lies so far over the next */ bush: 190, lap: 34, /** a trunk begins so far up in its leaves */ in: 14, tall: 130, trunk: 48, tile: 100 } as const;
 let pic: HTMLImageElement | null = null, asked = false;
 export function crownReady(): boolean {
   if (!asked && typeof Image !== 'undefined') { asked = true; const im = new Image(); trackAtlas(im, URL_, () => { pic = im; }, () => { asked = false; }, () => { pic = null; asked = false; }); }
@@ -17,10 +17,9 @@ export function crownReady(): boolean {
 }
 /** a crown whose floor runs from x0 to x1 at y; `one`: which of the three a small one is */
 export function drawCrown(ctx: CanvasRenderingContext2D, x0: number, x1: number, y: number, light: CrownLight, one: number): void {
-  const sy = light * C.h, a = x0 - CROWN.over, b = x1 + CROWN.over, top = y - C.foot, m0 = a + CROWN.end, m1 = b - CROWN.end;
-  if (m1 - m0 < 40) { ctx.drawImage(pic!, C.whole[one % 3], sy, 380, C.h, a, top, b - a, CROWN.tall); return; }
-  for (let x = m0; x < m1; x += C.mid[1] / 2) { const w = Math.min(C.mid[1] / 2, m1 - x); ctx.drawImage(pic!, C.mid[0], sy, w * 2, C.h, x, top, w, CROWN.tall); }
-  ctx.drawImage(pic!, C.left[0], sy, C.left[1], C.h, a, top, CROWN.end, CROWN.tall); ctx.drawImage(pic!, C.right[0], sy, C.right[1], C.h, m1, top, CROWN.end, CROWN.tall);
+  // (a wide one is several bushes, every second one over its neighbours: no leaf is cut anywhere)
+  const a = x0 - CROWN.over, W = x1 + CROWN.over - a, n = Math.max(1, Math.ceil((W - CROWN.lap) / 175)), w = (W + (n - 1) * CROWN.lap) / n;
+  for (const odd of [0, 1]) for (let i = odd; i < n; i += 2) ctx.drawImage(pic!, C.whole[(one + i * 2) % 3], light * C.h, 380, C.h, a + i * (w - CROWN.lap), y - C.foot, w, CROWN.tall);
 }
 /** a trunk about x, from y down to y1 */
 export function drawTrunk(ctx: CanvasRenderingContext2D, x: number, y: number, y1: number, light: CrownLight, wide: number = CROWN.trunk): void {
@@ -55,7 +54,7 @@ export function drawUnderwood(ctx: CanvasRenderingContext2D, v: { x: number; y: 
     for (let n = n0; n <= n1; n++) {
       const c = underCrown(n, row); if (!c) continue; const x = off + (n + row * 0.5 + c.dx) * U.pitch, y = Math.min(road(x) + c.down, far + (c.down - U.down) * (v.w > v.h ? 0.25 : 0.6)), w = U.wide[Math.abs(n * 3 + row) % 5];
       if (y > foot || y < v.y - 200) continue;
-      for (const [light, a] of [[DIM, night < 1 ? 1 : 0], [SHADE, night]] as const) if (a) { ctx.globalAlpha = a; drawTrunk(ctx, x, y + 34, foot, light, U.trunk); drawCrown(ctx, x - w / 2, x + w / 2, y, light, Math.abs(n + row)); }
+      for (const [light, a] of [[DIM, night < 1 ? 1 : 0], [SHADE, night]] as const) if (a) { ctx.globalAlpha = a; drawTrunk(ctx, x, y + CROWN.in, foot, light, U.trunk); drawCrown(ctx, x - w / 2, x + w / 2, y, light, Math.abs(n + row)); }
       ctx.globalAlpha = 1;
     }
   }

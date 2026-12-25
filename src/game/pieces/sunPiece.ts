@@ -5,9 +5,9 @@
 import { sound } from '../audio.ts';
 import { FreshThumb } from '../freshThumb.ts';
 import { vineTile } from '../castArt.ts';
-import { crownReady, DIM, drawBranches, drawCrown, drawTrunk, drawUnderwood, SHADE, SUNNY, trunksOf } from '../crownArt.ts';
+import { CROWN, crownReady, DIM, drawBranches, drawCrown, drawTrunk, drawUnderwood, SHADE, SUNNY, trunksOf } from '../crownArt.ts';
 import { drawHollow, drawLedge, hollowReady } from '../hollowArt.ts';
-import { budReady, drawBud, drawGreatLeaf, drawGreatStalk, drawSmallBird, greatLeafReady, growLeaves, smallBirdReady, layStalk, leafCell, type Grown } from '../greatLeafArt.ts';
+import { drawGreatLeaf, drawGreatStalk, drawSmallBird, greatLeafReady, growLeaves, smallBirdReady, layStalk, leafCell, type Grown } from '../greatLeafArt.ts';
 import { layRope } from '../ropeArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { Carried, Sun, SUN, type LastSun, type SunRow } from '../sunLeaves.ts';
@@ -26,6 +26,8 @@ const SUN_WASH = {
 } as const;
 /** the painting the night is (World 8's own night, its stars painted out: the one that comes is the first); it comes in so long (s), over before the star can be (SUN.end: he stands in the sun `stand`, and `star` after); it is fetched so many trees before the last */
 export const NIGHT = { set: 'w8first', over: 1.75, ahead: 3 } as const;
+/** the great trunk's own crown, the furthest bough first: from, to, how high over its room (px), and which of the three crowns */
+const HEAD = [[110, 490, 236, 1], [-90, 220, 196, 2], [390, 640, 206, 0], [160, 440, 164, 0], [-170, 90, 134, 1], [430, 650, 146, 2]] as const;
 /** the quiet place: he has stood in it so long (s) and the guest comes; so long, and the view goes out over the wood; and how slowly that is over again */
 const NOOK = { after: 0.9, view: 1.8, stay: 2.4, shy: 170 } as const;
 /** the look back: so much of the way behind him and before him (px), and no shorter than this for one who runs on, who is held just so long that he does look (s) */
@@ -64,7 +66,7 @@ export class SunPiece implements StagePiece {
   /** the trunk's shadow of the tree before, fading (looks only) */
   private fades: { ahead: number; wide: number; t: number } | null = null;
   /** `paint`: on the real pictures, not in gray: the light side is lit (drawSun) */
-  constructor(private readonly laid: SunLaid, host: PieceHost, private readonly paint: { worldIndex: number; miniIndex: number } | null = null) { this.fresh = new FreshThumb(host); this.sun = new Sun(laid.row); this.grown = growLeaves(laid.row.leaves); if (paint) { greatLeafReady(); smallBirdReady(); crownReady(); if (laid.row.nook) hollowReady(); if (laid.row.last?.out) budReady(); } this.floor = laid.row.trees[0].y; this.find(host); this.floors(); }
+  constructor(private readonly laid: SunLaid, host: PieceHost, private readonly paint: { worldIndex: number; miniIndex: number } | null = null) { this.fresh = new FreshThumb(host); this.sun = new Sun(laid.row); this.grown = growLeaves(laid.row.leaves); if (paint) { greatLeafReady(); smallBirdReady(); crownReady(); if (laid.row.nook) hollowReady(); } this.floor = laid.row.trees[0].y; this.find(host); this.floors(); }
   /** the stems, arms and stalks its leaves stand on */
   private readonly grown: Grown;
   /** the treetops: every floor of the level that is this piece's to draw and no leaf, with its trunks, or the arm that bears it on the winding stem */
@@ -240,8 +242,6 @@ export class SunPiece implements StagePiece {
   get ownAir(): boolean { return !!this.paint; }
   /** only what is on the sun's side of the shadow is drawn from here on */
   private sunny(ctx: CanvasRenderingContext2D, v: PieceHost['view']): void { const y0 = v.y - 20, y1 = v.y + v.h + 20, a = this.sun.edge(y0), b = this.sun.edge(y1), x = Math.max(a, b, v.x + v.w) + 20; ctx.beginPath(); ctx.moveTo(a, y0); ctx.lineTo(x, y0); ctx.lineTo(x, y1); ctx.lineTo(b, y1); ctx.closePath(); ctx.clip(); }
-  /** only the hill's side: what is in the sun is drawn once, there (a frame is a third cheaper for it) */
-  private shady(ctx: CanvasRenderingContext2D, v: PieceHost['view']): void { const y0 = v.y - 20, y1 = v.y + v.h + 20, a = this.sun.edge(y0) + 1, b = this.sun.edge(y1) + 1, x = Math.min(a, b, v.x) - 20; ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(a, y0); ctx.lineTo(b, y1); ctx.lineTo(x, y1); ctx.closePath(); ctx.clip(); }
   /** how high the road runs at a world x: from tree to tree, and where it goes straight up, its foot */
   private road(x: number): number { const T = this.sun.row.trees; let i = 0; while (i < T.length - 1 && T[i + 1].x < x && T[i].y - T[i + 1].y < 500) i++; const a = T[i], b = T[i + 1]; return !b || x <= a.x || a.y - b.y > 500 ? a.y : a.y + ((b.y - a.y) * (x - a.x)) / (b.x - a.x); }
   /** the foot of the last climb: how high */
@@ -266,19 +266,15 @@ export class SunPiece implements StagePiece {
     if (day < 1) { const y = this.road(v.x + v.w / 2) + 10, g = ctx.createLinearGradient(0, y, 0, y + 170); g.addColorStop(0, 'rgba(24, 20, 48, 0)'); g.addColorStop(1, `rgba(24, 20, 48, ${(0.9 * (1 - day)).toFixed(3)})`); ctx.fillStyle = g; ctx.fillRect(v.x - 10, y, v.w + 20, Math.max(0, foot - y)); }
     for (const sun of [false, true]) {
       const light = sun ? SUNNY : SHADE; if (sun && !day) break;
-      // (all of the view is in the sun: nothing of the shade shows)
-      if (!sun && day === 1 && this.sun.edge(v.y + v.h) < v.x && this.sun.edge(v.y) < v.x) continue;
       if (sun && this.sun.edge(v.y + v.h) > v.x + v.w && this.sun.edge(v.y) > v.x + v.w) break;
-      ctx.save(); if (sun) { ctx.globalAlpha = day; this.sunny(ctx, v); } else if (day === 1) this.shady(ctx, v);
+      ctx.save(); if (sun) { ctx.globalAlpha = day; this.sunny(ctx, v); }
       if (roof) drawHollow(ctx, roof, foot, sun);
       for (const w of this.woods) if (w.x1 + 40 > v.x && w.x0 - 40 < v.x + v.w && w.y < foot && w.y1 > v.y) { if (w.is === 'trunk') drawTrunk(ctx, (w.x0 + w.x1) / 2, w.y, Math.min(foot, w.y1 + 28), light); else if (hollowReady()) drawLedge(ctx, w.x0, w.x1, w.y, sun); }
-      for (const c of see) { for (const x of c.trunks) if (c.y + 40 < foot) { if (c.y > v.y - 160) drawBranches(ctx, x, c.y, light); drawTrunk(ctx, x, c.y + 40 > v.y ? c.y + 40 : v.y - ((v.y - c.y - 40) % 100), foot, light); } if (c.y > v.y - 130) drawCrown(ctx, c.x0, c.x1, c.y, light, c.one); }
+      for (const c of see) { for (const x of c.trunks) if (c.y + CROWN.in < foot) { if (c.y > v.y - 160) drawBranches(ctx, x, c.y, light); drawTrunk(ctx, x, c.y + CROWN.in > v.y ? c.y + CROWN.in : v.y - ((v.y - c.y - CROWN.in) % 100), foot, light); } if (c.y > v.y - 130) drawCrown(ctx, c.x0, c.x1, c.y, light, c.one); }
       ctx.restore();
     }
-    // the closed white flower by the door: it is the next level's, and stays shut; it nods as the lights come
-    const O = this.sun.row.last?.out; if (O && budReady() && Math.abs(O.door.x + 128 - v.x - v.w / 2) < v.w / 2 + 60) drawBud(ctx, O.door.x + 128, O.door.y + 4, Math.sin(host.t * 1.1) * 0.03 + Math.sin(host.t * 7) * 0.05 * (this.door > 0 && this.door < 1 ? 1 : 0), this.door);
     // (the great trunk's own top, dim as all that is no floor)
-    if (roof) { drawCrown(ctx, roof.x0 - 46, roof.x0 + 330, roof.y0 - 44, DIM, 0); drawCrown(ctx, roof.x0 + 220, roof.x1 + 6, roof.y0 - 30, DIM, 2); }
+    if (roof) for (const [a, b, up, one] of HEAD) drawCrown(ctx, roof.x0 + a, roof.x0 + b, roof.y0 - up, DIM, one);
   }
   private grayRoom(ctx: CanvasRenderingContext2D, N: NonNullable<SunRow['nook']>): void {
     const R = N.room; ctx.fillStyle = 'rgba(96, 84, 66, 0.3)'; ctx.fillRect(R.x0, R.y0, R.x1 - R.x0, R.y1 - R.y0); ctx.fillStyle = '#8c826f'; ctx.fillRect(R.x0, R.y0, R.x1 - R.x0, 34); ctx.fillRect(R.x0, R.y0, 26, R.y1 - R.y0 - 190); ctx.fillRect(R.x1 - 26, R.y0, 26, N.y - R.y0 - 170);
