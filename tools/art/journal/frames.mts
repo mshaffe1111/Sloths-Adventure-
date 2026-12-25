@@ -25,7 +25,7 @@ import { PROWLER_ANIM_FRAMES, PROWLER_CLIPS } from '../../../src/game/prowlerAni
 import { SOVEREIGN_FRAMES } from '../../../src/game/sovereignAtlasData.ts';
 import { QUEEN_FRAMES } from '../../../src/game/queenAtlasData.ts';
 import { REAVER_FRAMES } from '../../../src/game/reaverAtlasData.ts';
-import { MONARCH_FRAMES } from '../../../src/game/monarchAtlasData.ts';
+import { MONARCH_SMALL } from '../../../src/game/monarchSmall.ts';
 import { DRAKE_FRAMES } from '../../../src/game/drakeAtlasData.ts';
 import { IRONCLAW_FRAMES } from '../../../src/game/ironclawAtlasData.ts';
 import { W3_FRAMES } from '../../../src/game/w3PropsData.ts';
@@ -66,7 +66,8 @@ export const PICKS: Record<string, Pick> = {
   guardian_6: { sheet: E('reaver-atlas.webp'), frames: REAVER_FRAMES, pick: 'idle' },
   // (the Golem as he sits in 7-10: golemSmall.ts)
   guardian_7: { sheet: 'w7/golem-small.webp', frames: { sits: { x: 0, y: 0, w: 742, h: 734 } }, pick: 'sits' },
-  guardian_8: { sheet: E('monarch-atlas.webp'), frames: MONARCH_FRAMES, pick: 'hover' },
+  // (the Monarch of 8-10: monarchSmall.ts)
+  guardian_8: { sheet: 'w8/monarch-small.webp', frames: { her: { x: 0, y: 0, w: MONARCH_SMALL.her.w, h: MONARCH_SMALL.her.h } }, pick: 'her' },
   guardian_9: { sheet: E('drake-atlas.webp'), frames: DRAKE_FRAMES, pick: 'idle' },
   guardian_10: { sheet: E('ironclaw-atlas.webp'), frames: IRONCLAW_FRAMES, pick: 'idle' },
 };

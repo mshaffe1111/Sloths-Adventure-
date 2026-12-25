@@ -310,7 +310,7 @@ const W8_ACT = chapter({ name: 'ACT III · THE IRON ROAD', w: 8, m: 'dusk', cue:
 
 const W8_A = chapter({ name: C8, w: 8, m: 'night', cue: 'dread', i: 0.2, base: { particles: 'sparkles' } }, [
   N('Flicker went on ahead, and the fireflies came out to meet him as the light went. Pokey kept going. Meeca was somewhere ahead in the dark, and so was whatever kept passing in front of the moon.',
-    'P:tired@.3 B8~@.86<', { p: pan(1.05, 0.5, 0.35, 1.25, 0.45, 0.6, 8) }),
+    'P:tired@.3 B8~@.72*.8<', { p: pan(1.05, 0.5, 0.35, 1.25, 0.45, 0.6, 8) }),
   N('He sat down on a branch to rest his eyes. He was asleep before he\'d finished sitting.', 'PF:tired+calm_closed@.4', { cue: 'tender', i: 0.2, p: { zoom: 1.3, focusX: 0.4 } }),
 ]);
 

@@ -21,6 +21,7 @@ import { sovereignSprite } from './sovereignSprite.ts';
 import { drakeSprite } from './drakeSprite.ts';
 import { ironclawSprite } from './ironclawSprite.ts';
 import { drawGolemSmall } from './golemSmall.ts';
+import { drawMonarchSmall } from './monarchSmall.ts';
 import { thornbarkSprite } from './thornbarkSprite.ts';
 import { drawW4 } from './w4Art.ts';
 import { drawSkyPush } from './sovereignArt.ts';
@@ -46,7 +47,6 @@ const CARD_POSES: Record<number, [string, string, string]> = {
   4: ['glide', 'alert', 'dead'],
   5: ['idle', 'screech', 'dead'],
   6: ['idle', 'roar', 'deadheap'],
-  8: ['fl_1', 'screech', 'deadcollapse'],
   9: ['idle', 'enrage', 'petrified'],
   10: ['idle', 'roar', 'fallen'],
 };
@@ -54,6 +54,7 @@ const CARD_POSES: Record<number, [string, string, string]> = {
 /** draws the painted version of a boss for a story card (feet at the origin, facing right); false if this world has none or it is still loading */
 export function drawPaintedCardBoss(ctx: CanvasRenderingContext2D, world: number, angry: boolean, beaten: boolean): boolean {
   if (world === 7) return drawGolemSmall(ctx);
+  if (world === 8) return drawMonarchSmall(ctx);
   const painted = PAINTED[world];
   const poses = CARD_POSES[world];
   if (!painted || !poses) return false;

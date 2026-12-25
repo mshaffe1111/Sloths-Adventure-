@@ -78,3 +78,5 @@ export function monarchThreeLayout(_s: Setting): DirectLayout {
     beats: [{ name: 'be there first', x0: 0, x1: W3, floors: [block(0, W3, F), block(0, 60, 100, F - 100), block(1640, W3, 100, F - 100), ...boughs3.map((q) => block(q.x0, q.x1, q.y, q.thick))], monarch: ROUND_ROW }],
   };
 }
+/** THE SAME ROUND IN PAINT (DIRECT-62): its rows only told so, and an old tree behind each place she hangs at in round two. No rule, place or time is another */
+export const monarchPainted = (L: DirectLayout): DirectLayout => ({ ...L, beats: L.beats.map((b) => ({ ...b, ...(b.monarch ? { monarch: { ...b.monarch, painted: true } } : {}), ...(b.dreams ? { dreams: { ...b.dreams, painted: true, trunks: (b.monarch?.perches ?? []).map((q) => [q.x - 80, q.y - 1100, 160, 2400] as const) } } : {}) })) });
