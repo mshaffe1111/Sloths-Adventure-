@@ -35,9 +35,9 @@ const smoke = () => pic('smoke', 34, 34, (c) => { c.fillStyle = '#4b4b52'; c.beg
 /** soft dark earth, 120 px of it: crumbs over a rounded bed, so it says itself without its colour */
 const EARTH = 120;
 const earth = () => pic('earth', EARTH, 40, (c) => {
-  c.fillStyle = '#3a3a40'; c.fillRect(0, 10, EARTH, 30);
+  c.fillStyle = '#5a5a63'; c.fillRect(0, 10, EARTH, 30);
   c.beginPath(); for (let x = 0; x <= EARTH; x += 20) c.arc(x, 11, 11, 0, 7); c.fill();
-  c.fillStyle = '#5d5d66'; for (let i = 0; i < 16; i++) { c.beginPath(); c.arc((i * 47) % EARTH, 9 + ((i * 29) % 26), 2.4, 0, 7); c.fill(); }
+  c.fillStyle = '#2f2f35'; for (let i = 0; i < 16; i++) { c.beginPath(); c.arc((i * 47) % EARTH, 9 + ((i * 29) % 26), 2.4, 0, 7); c.fill(); }
 });
 const trunk = () => pic('trunk', 40, 120, (c) => { c.strokeStyle = INK; c.lineWidth = 13; c.beginPath(); c.moveTo(20, 118); c.lineTo(20, 50); c.lineTo(6, 12); c.moveTo(20, 50); c.lineTo(34, 12); c.stroke(); c.strokeStyle = '#a5a5ae'; c.lineWidth = 8; c.stroke(); });
 const crown = () => pic('crown', 240, 90, (c) => {
@@ -67,10 +67,10 @@ export function drawBelly(ctx: CanvasRenderingContext2D, x: number, y: number, t
 const bowl = () => pic('bowl', 220, 60, (c) => { c.fillStyle = '#c9d6db'; c.fillRect(20, 6, 180, 44); c.fillStyle = '#5d5d66'; c.strokeStyle = INK; c.lineWidth = 3; for (const x of [2, 194]) { c.beginPath(); c.rect(x, 0, 24, 56); c.fill(); c.stroke(); } });
 const pot = () => pic('pot', 50, 46, (c) => { c.fillStyle = '#a5a5ae'; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.moveTo(8, 14); c.quadraticCurveTo(0, 44, 25, 44); c.quadraticCurveTo(50, 44, 42, 14); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.moveTo(4, 13); c.lineTo(46, 13); c.stroke(); });
 /** the basin he jumps into with both feet; its pot stands on its rim till he is in */
-export function drawBasin(ctx: CanvasRenderingContext2D, x: number, y: number, waits: boolean) { ctx.drawImage(bowl(), x - 130, y - 8, 260, 60); if (waits) ctx.drawImage(pot(), x + 92, y - 52, 50, 46); }
+export function drawBasin(ctx: CanvasRenderingContext2D, x: number, y: number, waits: boolean) { ctx.drawImage(bowl(), x - 178, y - 8, 356, 60); if (waits) ctx.drawImage(pot(), x + 134, y - 52, 50, 46); }
 /** the water over his feet, before him, while he stands in it; and the great hiss as he goes in: `u` 0..1 */
 export function drawBasinFront(ctx: CanvasRenderingContext2D, x: number, y: number, u: number) {
-  ctx.fillStyle = '#c9d6db'; ctx.fillRect(x - 108, y - 13, 216, 14); ctx.fillStyle = '#eef4f6'; ctx.fillRect(x - 108, y - 14, 216, 3);
+  ctx.fillStyle = '#c9d6db'; ctx.fillRect(x - 148, y - 13, 296, 14); ctx.fillStyle = '#eef4f6'; ctx.fillRect(x - 148, y - 14, 296, 3);
   if (u < 1) for (let i = 0; i < 13; i++) { const k = (i * 0.618) % 1, v = Math.min(1, u * 1.25 - k * 0.2); if (v > 0) stampPuff(ctx, x + (k - 0.5) * 190 * (0.5 + v * 0.7), y - 20 - 230 * v * (0.45 + 0.55 * ((i * 0.37) % 1)), 16 + 34 * v, 1 - v, false); }
 }
 /** him on the stick: hugging it, his toes on the peg. `down` 0..1: how deep it is pressed now; `lean`: the tilt (radians) */
@@ -103,6 +103,9 @@ export function drawTree(ctx: CanvasRenderingContext2D, x: number, y: number, h:
   ctx.drawImage(trunk(), x - 20, y - up + ch * 0.45, 40, up - ch * 0.45 + 4);
   ctx.drawImage(crown(), x - wide / 2, y - up - 6, wide, ch);
 }
+/** a crown's shade on the ground: dark, with the crown's own lobes at its edge (never blue: that was water; the lead, 12-25) */
+const shade = () => pic('shade', 240, 32, (c) => { c.fillStyle = '#1f2127'; c.fillRect(0, 0, 240, 20); c.beginPath(); for (const [x, r] of [[20, 9], [48, 13], [84, 14], [122, 13], [158, 14], [194, 13], [222, 9]]) { c.moveTo(x + r, 17); c.arc(x, 17, r, 0, 7); } c.fill(); });
+export function drawShade(ctx: CanvasRenderingContext2D, x0: number, x1: number, y: number) { const cv = shade(); if (x1 > x0) ctx.drawImage(cv, x0, y - 5, x1 - x0, 32); }
 export function stampPuff(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, a: number, dark: boolean) { ctx.globalAlpha = a; ctx.drawImage(dark ? smoke() : puff(), x - r, y - r, r * 2, r * 2); ctx.globalAlpha = 1; }
 /** under the title card: nothing is baked while he plays */
-export function warmStick() { stick(); burnt(); pegPic(); puff(); smoke(); earth(); trunk(); crown(); leaf(); flop(); belly(); bowl(); pot(); }
+export function warmStick() { stick(); burnt(); pegPic(); puff(); smoke(); earth(); trunk(); crown(); leaf(); flop(); belly(); bowl(); pot(); shade(); }

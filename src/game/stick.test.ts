@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import './headlessDom.ts';
-import { GlassWatch, STICK, newStick, riseOf, stepStick, type StickEvent, type Under } from './stick.ts';
+import { BELLY, GlassWatch, REACH, STICK, bellyRise, newStick, riseOf, stepStick, stickFaults, type StickEvent, type Under } from './stick.ts';
 import { childPepper, pepperToy, playPepper } from '../../tools/difficulty/pepperHand.ts';
 import { PEPPER as T } from './direct/stickHarness.ts';
 
@@ -63,8 +63,8 @@ test('in the engine: on the stick no leaf opens and no second jump is spent, how
   assert.ok(k.log.filter((l) => l.what === 'throws').length >= 3);
 });
 for (const s of ['normal', 'easy'] as const) {
-  test(`${s}: a hand that knows gets to the basin, planting in every bed, in every second or in two, and loses no heart`, () => {
-    for (const beds of [[0, 1, 2, 3, 4], [1, 3, 4], [2, 4]]) { const r = playPepper(s, beds, 90); assert.ok(r.won, `beds ${beds}: x ${Math.round(r.sim.p.x)}`); assert.ok(r.k.splash > 0); assert.equal(r.sim.p.hp, r.sim.p.maxHp); }
+  test(`${s}: a hand that knows gets to the basin, planting in every bed, or leaving one out, and loses no heart`, () => {
+    for (const beds of [[0, 1, 2], [0, 2], [1, 2]]) { const r = playPepper(s, beds, 90); assert.ok(r.won, `beds ${beds}: x ${Math.round(r.sim.p.x)}`); assert.ok(r.k.splash > 0); assert.equal(r.sim.p.hp, r.sim.p.maxHp); }
   });
   test(`${s}: a thumb that only ever holds on, to the right, and never pulls: he shows it himself where he is stuck, and gets there`, () => {
     const r = childPepper(s, 1, 'never', 240); assert.ok(r.won, `x ${r.x}`); assert.ok(r.trees.length > 0);
@@ -90,4 +90,33 @@ test('a tree planted right at the foot of the wall stands clear of it, and its s
   const q = k.trees[0]; assert.ok(q.x <= T.hot3[1] - q.w * 0.25); assert.ok(k.shadeOf(q)[1] <= T.hot3[1]);
   for (let i = 0; i < 60 && !k.run.has; i++) sim.frame({});
   assert.ok(k.run.has, 'and he has a new stick off it from where he stands');
+});
+for (const [s, half] of [['normal', 4], ['easy', 5]] as const) test(`${s}: how far a stick worn halfway goes is measured: REACH is under it; a wider gap is refused in words`, () => {
+  const { sim, k } = pepperToy(s), row = k.row as { soft: unknown; bellies: unknown; bellyIds: unknown; stands: unknown };
+  row.soft = []; row.bellies = row.stands = undefined; row.bellyIds = [];
+  sim.frame({}); sim.stand(T.hot3[0] - 4, T.y); k.run.has = true; k.run.left = half; sim.frame({}); sim.frame({ right: true, press: true, jump: true });
+  for (let i = 0; i < 300 && k.run.has; i++) sim.frame({ right: true, jump: true });
+  const far = k.log.filter((l) => l.what === 'lands').at(-1)!.x - T.hot3[0];
+  assert.ok(far >= REACH[s] && far < REACH[s] + 60, `${Math.round(far)}`);
+  assert.deepEqual(stickFaults({ soft: [] }, [{ x0: 0, x1: REACH[s], y: 0 }], s === 'easy'), []);
+  assert.equal(stickFaults({ soft: [] }, [{ x0: 0, x1: REACH[s] + 1, y: 0 }], s === 'easy').length, 1);
+});
+test('a belly gives back a long fall as a long bounce, never less than its own and never more than the picture holds', () => {
+  assert.equal(bellyRise(0), BELLY.rise); assert.ok(bellyRise(500) > bellyRise(400)); assert.equal(bellyRise(5000), BELLY.most);
+  const { k } = playPepper('normal', [0, 1, 2], 120), down = k.log.filter((l) => l.what === 'belly' && l.x > T.peak[1]).map((l) => l.n!);
+  assert.equal(down.length, T.steps.length);
+  for (let i = 1; i < down.length; i++) assert.ok(down[i] > down[i - 1], down.join());
+});
+test('the petals past the second soft place: a stick pushed in reaches them, worn halfway too; a plain bounce, a whole one, does not, nor a jump off the crown of a tree in that place', () => {
+  const got = (left: number, deep: boolean, from: 'ground' | 'crown'): number => {
+    const { sim, k } = pepperToy('normal'), mine = sim.stage.collectibles.filter((c) => c.type === 'flower' && c.x >= T.petals && c.x < T.petals + 120);
+    assert.equal(mine.length, 3);
+    for (const x of from === 'crown' ? [T.beds[1][1] + 60, T.beds[1][1] + 118] : Array.from({ length: 16 }, (_, i) => T.petals - 300 + i * 24)) {
+      sim.stand(x, T.y - (from === 'crown' ? 172 : 0)); k.run.on = false; k.run.has = true; k.run.left = left; sim.frame({ press: true, jump: true, right: true });
+      for (let i = 0; i < 52; i++) sim.frame({ jump: true, right: true, down: deep && sim.p.vy > 200 });
+    }
+    return mine.filter((c) => c.collected).length;
+  };
+  assert.equal(got(7, false, 'ground'), 0, 'a plain bounce'); assert.equal(got(7, false, 'crown'), 0, 'off the crown');
+  assert.ok(got(7, true, 'ground') === 3, 'pushed in'); assert.ok(got(4, true, 'ground') === 3, 'and worn halfway');
 });

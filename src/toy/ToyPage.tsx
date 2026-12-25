@@ -61,7 +61,7 @@ export function ToyPage({ toy }: { toy: Toy }) {
       <canvas ref={canvas} className="ft-canvas" />
       {!done && <ControlSwitch inputEngine={input} world={7} />}
       <button type="button" className="ft-chip" aria-label="Switch" aria-expanded={open} onClick={() => setOpen(!open)}>•••</button>
-      {told && here && !done && !open && <p className="ft-line">{toy.line}</p>}
+      {toy.line && told && here && !done && !open && <p className="ft-line">{toy.line}</p>}
       {after && !done && !open && <p className="ft-line">{after}</p>}
       {open && (
         <div className="ft-pick" role="dialog" aria-label="The toy">

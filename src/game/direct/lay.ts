@@ -165,7 +165,7 @@ import { wallWaterFaults, type WallWaterRow } from '../wallWater.ts'; // (ENG-W6
 import { greatBirdFaults, type GreatBirdRow } from '../greatBird.ts'; // (ENG-W6LEAF)
 import { birdFaults, petalAt, newBirdRun, type BirdLaid, type BirdRow } from '../stoneBird.ts'; // (ENG-W6LEAF)
 import { missFaults, type MissFloorRow } from '../missFall.ts'; // (ENG-W6LEAF)
-import { BELLY, STICK_SPARES } from '../stick.ts'; // (ENG-W6LEAF)
+import { BELLY, STICK_SPARES, stickFaults } from '../stick.ts'; // (ENG-W6LEAF)
 import { NOSE, noseFaults, type NoseLaid, type NoseRow } from '../sneeze.ts'; // (ENG-W6LEAF)
 import { HEAT_MOMENTS, heatFaults, type CoolRow, type HotRow } from '../heatGround.ts'; // (ENG-W9HEAT)
 import { STONE, climbFaults, ledgeAt, stoneMoments, type ClimbLaid, type ClimbRow } from '../climbStones.ts'; // (ENG-W6LEAF)
@@ -1319,7 +1319,9 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // (ENG-W9HEAT: hot ground and what is cool, checked over the whole level: a shade of one beat may be the one in sight from another)
   const hotGround: HotRow[] = L.beats.flatMap((b) => b.hot ?? []), coolPlaces: CoolRow[] = L.beats.flatMap((b) => b.cools ?? []);
   if (hotGround.length || coolPlaces.length) {
-    const bad = heatFaults(hotGround, coolPlaces, L.beats.flatMap((b) => b.floors ?? []), [{ x: L.spawn.x, y: L.spawn.floor }, ...L.beats.flatMap((b) => b.flags ?? []).map((f) => ({ x: f.x, y: f.floor }))]);
+    const bad = heatFaults(hotGround, coolPlaces, L.beats.flatMap((b) => b.floors ?? []), [{ x: L.spawn.x, y: L.spawn.floor }, ...L.beats.flatMap((b) => b.flags ?? []).map((f) => ({ x: f.x, y: f.floor }))])
+      // (ENG-W6LEAF; the lead, 12-25: with a stick in his hands the next cool place need not be in sight: a half worn stick has to reach it)
+      .filter((q) => !L.stick || !q.includes('nothing cool is in an upright view')).concat(L.stick ? stickFaults(L.stick, hotGround, setting === 'easy') : []);
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
   }
   const gorge: GorgeRow = { faces: [], lips: [], mists: [] };

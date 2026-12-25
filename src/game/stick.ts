@@ -122,7 +122,22 @@ export class GlassWatch {
  */
 export interface StickRow { soft: readonly Strip[]; stands?: ReadonlyArray<{ x: number; y: number }>; bellies?: ReadonlyArray<{ x: number; y: number }>; basin?: { x: number; y: number }; look?: { x0: number; x1: number; to: readonly [number, number] } }
 export interface Strip { x0: number; x1: number; y: number }
-export const BELLY = { w: 118, h: 46, rise: 300 } as const;
+export const BELLY = { w: 118, h: 46, /** he goes up this far (px) at the least, this share of a longer fall, and never further than */ rise: 300, gives: 0.92, most: 640 } as const;
+/** how high a belly throws who fell `fall` px onto it: the long fall gives the long bounce */
+export const bellyRise = (fall: number): number => Math.max(BELLY.rise, Math.min(BELLY.most, fall * BELLY.gives));
+/**
+ * HOW FAR A HALF WORN STICK GOES over hot ground, from a cool place to the next (px): a sure hand, thumb to one side, on what is left of a stick worn halfway; measured (stick.test.ts), and no gap may
+ * be wider. In a gap a belly counts as ground to come down on
+ */
+export const REACH = { normal: 660, easy: 1000 } as const;
+export function stickFaults(row: StickRow, hot: readonly Strip[], easy: boolean): string[] {
+  const out: string[] = [], reach = REACH[easy ? 'easy' : 'normal'];
+  for (const h of hot) {
+    const cool = [{ x0: h.x0, x1: h.x0 }, ...row.soft.filter((q) => Math.abs(q.y - h.y) < 12 && q.x1 > h.x0 && q.x0 < h.x1), ...(row.bellies ?? []).filter((q) => Math.abs(q.y - h.y) < 12 && q.x > h.x0 && q.x < h.x1).map((q) => ({ x0: q.x - BELLY.w / 2, x1: q.x + BELLY.w / 2 })), { x0: h.x1, x1: h.x1 }].sort((a, b) => a.x0 - b.x0);
+    for (let i = 1; i < cool.length; i++) if (cool[i].x0 - cool[i - 1].x1 > reach) out.push(`hot ground ${h.x0}..${h.x1}: ${Math.round(cool[i].x0 - cool[i - 1].x1)} px from ${cool[i - 1].x1} to the next place, over ${reach}: a half worn stick does not get there`);
+  }
+  return out;
+}
 /** `spares`: ledges that are not there yet, for the crowns */
 export interface StickLaid extends StickRow { spares: readonly number[]; /** the bellies' own ledges, in their order */ bellyIds: readonly number[] }
 export const STICK_SPARES = 10;

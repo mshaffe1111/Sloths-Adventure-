@@ -34,8 +34,8 @@ export function childPepper(s: Setting, seed: number, kind: 'child' | 'never' | 
   }
   return { won: pepperWon(sim), t: +(sim.t - t0).toFixed(1), trees, reds: k.log.filter((l) => l.what === 'red').length, x: Math.round(sim.p.x), k };
 }
-/** plays from the start to the door, or `cap` s; `beds`: the beds it means to plant in (0 to 4) */
-export function playPepper(s: Setting, beds: readonly number[] = [1, 3, 4], cap = 200, onFrame?: (sim: RealPlay, k: StickPiece) => void): { sim: RealPlay; k: StickPiece; won: boolean; t: number } {
+/** plays from the start to the door, or `cap` s; `beds`: the beds it means to plant in (0 to 2) */
+export function playPepper(s: Setting, beds: readonly number[] = [0, 1, 2], cap = 200, onFrame?: (sim: RealPlay, k: StickPiece) => void): { sim: RealPlay; k: StickPiece; won: boolean; t: number } {
   const { sim, k } = pepperToy(s), done = new Set<number>(), t0 = sim.t;
   const frame = (pad: Pad) => { sim.frame(pad); onFrame?.(sim, k); };
   while (!pepperWon(sim) && sim.t - t0 < cap) {
@@ -48,11 +48,17 @@ export function playPepper(s: Setting, beds: readonly number[] = [1, 3, 4], cap 
     }
     if (!on && p.grounded) {
       // (up on a flat top, on foot)
-      if (x > T.top[0]) { frame(x < T.exit - 6 ? { right: true } : x > T.exit + 6 ? { left: true } : {}); continue; }
+      if (k.splash >= 0) { frame(x < T.exit - 6 ? { right: true } : x > T.exit + 6 ? { left: true } : {}); continue; }
       frame({ right: true, press: true, jump: true }); continue;
     }
     const falls = p.vy > 0, bed = T.beds.findIndex((b) => x > b[0] + 10 && x < b[1] - 24), want = bed >= 0 && beds.includes(bed) && !done.has(bed), wall = x > LAST[0] - 40 && x < T.top[0];
     if (want && falls) { frame({ jump: true, down: true }); if (!k.run.on) done.add(bed); continue; }
+    // belly to belly: he steers to the next one, up the shelves and down again, and into the basin
+    if (x > T.top[0]) {
+      const was = k.log.filter((l) => l.what === 'belly').at(-1)?.x ?? 0, to = (k.row.bellies ?? []).find((q) => q.x > Math.max(T.top[0], was + 80))?.x ?? T.basin, d = to - x;
+      const shelf = T.shelves.find((q) => x > q[0] && x < q[1]), next = shelf && p.y > T.y - shelf[2] - 262;
+      frame({ jump: true, right: next ? d > 28 : d > 28 || (!!shelf && !next), left: next ? d < -28 && !falls : false }); continue;
+    }
     // at the last tree: up on its crown, and deep off it
     const tree = k.trees.find((q) => q.plat !== null && q.x > LAST[0]);
     if (wall && tree) {

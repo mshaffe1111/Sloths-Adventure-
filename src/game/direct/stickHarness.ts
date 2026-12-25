@@ -21,31 +21,42 @@ export function bounceToyLayout(_s: Setting): DirectLayout {
   };
 }
 
-/** the sketch's places, along the way */
+/** the sketch's ground, high enough for the peak */
+const G = 1700;
+/** the sketch's places, along the way (`up`: px over the ground) */
 export const PEPPER = {
-  y: Y, spawn: 130, stand: 430,
+  y: G, spawn: 130, stand: 430,
   /** wider than a double jump (313) */
   hot1: [900, 1240], stand2: 1530, /** only a deep bounce gets up here */ step: [1580, 1800, 196],
-  /** three on their backs over hot ground; the first two are not where a plain bounce comes down: he steers to them, or burns stick. Only a belly throws him as high as the rock behind them, and there is the last stand */
+  /** three on their backs over hot ground; the first two are not where a plain bounce comes down: he steers to them, or burns stick. Only a belly throws him as high as the rock behind them */
   hot2: [1800, 2860], bellies: [2080, 2330, /** hard by the rock: who is stopped by it comes down on this one */ 2790], rest: [2860, 3220, 250], stand3: 3040, /** and one at its foot: down there with none in his hands he could not get back up */ stand4: 3270,
-  /** no shade in sight: hot all the way, soft earth every few bounces, a wall at its end */
-  hot3: [3320, 5570], beds: [[3640, 3770], [4090, 4210], [4530, 4660], [4900, 5030], [5310, 5570]], belly4: 4370,
-  wall: 350, top: [5570, 6430], basin: 5950, exit: 6310,
+  /** NO SHADE IN SIGHT: hot all the way, soft earth in three places (Easy: four), a wall at its end. Past the second hang petals: no jump, no tree and no plain bounce gets that high, a stick pushed in does, a half worn one too */
+  hot3: [3320, 5500], beds: [[3800, 3940], [4500, 4640], [5230, 5500]], easyBed: [4800, 4920], belly4: 4230, petals: 4970, high: 150,
+  /** the wall wants a tall tree */
+  wall: 350, top: [5500, 5760], stand5: 5620,
+  /** two shelves, a belly on each hard by the rock, and he is on the peak */
+  shelves: [[5760, 6000, 350, 5930], [6000, 6250, 610, 6180]], peak: [6250, 6600, 870], stand6: 6420,
+  /** and down: each belly lies lower than the last, each fall is longer, each bounce too, and each lies a little short of where he comes down who only holds on; the last one is into the basin */
+  steps: [[6600, 6960, 520, 6790], [6960, 7300, 400, 7060], [7300, 7680, 280, 7395], [7680, 8100, 160, 7770]],
+  /** the top of each of those flights, his feet: petals hang there */ tops: [[6957, 967], [7248, 925], [7590, 879], [7985, 824]], low: [8100, 8820, 40], basin: 8290, exit: 8670,
 } as const;
-export function pepperLayout(_s: Setting): DirectLayout {
-  const T = PEPPER, strip = (q: readonly number[], y = Y) => ({ x0: q[0], x1: q[1], y }), W = T.top[1], up = Y - T.wall, bellies = [...T.bellies, T.belly4];
+export function pepperLayout(s: Setting): DirectLayout {
+  const T = PEPPER, strip = (q: readonly number[], up = 0) => ({ x0: q[0], x1: q[1], y: G - up }), g = (x0: number, x1: number, up = 0): Floor => ({ x0, x1, y: G - up, style: 'moss_stone' });
+  const W = T.low[1], beds = s === 'easy' ? [T.beds[0], T.beds[1], T.easyBed, T.beds[2]] : T.beds, flat = [...T.bellies, T.belly4].map((x) => ({ x, y: G })), high = [...T.shelves, ...T.steps].map((q) => ({ x: q[3], y: G - q[2] }));
   return {
-    width: W, height: Y + 300, spawn: { x: T.spawn, floor: Y }, exit: { x: T.exit, floor: up }, gray: true,
+    width: W, height: G + 300, spawn: { x: T.spawn, floor: G }, exit: { x: T.exit, floor: G - T.low[2] }, gray: true,
     stick: {
-      soft: T.beds.map((q) => strip(q)), stands: [{ x: T.stand, y: Y }, { x: T.stand2, y: Y }, { x: T.stand3, y: Y - T.rest[2] }, { x: T.stand4, y: Y }], bellies: bellies.map((x) => ({ x, y: Y })), basin: { x: T.basin, y: up },
+      soft: beds.map((q) => strip(q)), bellies: [...flat, ...high], basin: { x: T.basin, y: G - T.low[2] },
+      stands: [{ x: T.stand, y: G }, { x: T.stand2, y: G }, { x: T.stand3, y: G - T.rest[2] }, { x: T.stand4, y: G }, { x: T.stand5, y: G - T.wall }, { x: T.stand6, y: G - T.peak[2] }],
       // (at the last earth before the wall he is shown the wall, while he can still choose)
-      look: { x0: T.beds[2][0], x1: T.beds[3][1] + 60, to: [T.top[0] - 90, Y - T.wall / 2 - 20] },
+      look: { x0: T.beds[1][0], x1: T.easyBed[1] + 60, to: [T.top[0] - 90, G - T.wall / 2 - 20] },
     },
     beats: [
-      { name: 'the stand', x0: 0, x1: T.hot2[0], floors: [f(0, T.step[0]), f(T.step[0], T.step[1], T.step[2])], hot: [strip(T.hot1)], petals: [{ x: 560, floor: Y - 100, n: 3, apart: 90 }, { x: 960, floor: Y - 110, n: 3, apart: 90 }, { x: 1690, floor: Y - T.step[2] - 60, n: 1, apart: 0 }] },
-      { name: 'the bellies', x0: T.hot2[0], x1: T.hot3[0], floors: [f(T.hot2[0], T.rest[0]), f(T.rest[0], T.rest[1], T.rest[2])], hot: [strip(T.hot2)], cools: bellies.map((x) => ({ kind: 'earth' as const, x, w: BELLY.w, y: Y })), petals: T.bellies.map((x) => ({ x: x + 150, floor: Y - BELLY.h - 250, n: 2, apart: 50 })) },
-      { name: 'no shade', x0: T.hot3[0], x1: T.hot3[1], floors: [f(T.rest[1], T.hot3[1])], hot: [strip(T.hot3)], cools: T.beds.map((q) => ({ kind: 'earth' as const, x: (q[0] + q[1]) / 2, w: q[1] - q[0], y: Y })), petals: [{ x: 5080, floor: Y - 110, n: 3, apart: 80 }] },
-      { name: 'the basin', x0: T.top[0], x1: W, floors: [f(T.top[0], W, T.wall)] },
+      { name: 'the stand', x0: 0, x1: T.hot2[0], floors: [g(0, T.step[0]), g(T.step[0], T.step[1], T.step[2])], hot: [strip(T.hot1)], petals: [{ x: 560, floor: G - 100, n: 3, apart: 90 }, { x: 960, floor: G - 110, n: 3, apart: 90 }, { x: 1690, floor: G - T.step[2] - 60, n: 1, apart: 0 }] },
+      { name: 'the bellies', x0: T.hot2[0], x1: T.hot3[0], floors: [g(T.hot2[0], T.rest[0]), g(T.rest[0], T.rest[1], T.rest[2])], hot: [strip(T.hot2)], petals: T.bellies.map((x) => ({ x: x + 150, floor: G - BELLY.h - 250, n: 2, apart: 50 })) },
+      { name: 'no shade', x0: T.hot3[0], x1: T.hot3[1], floors: [g(T.rest[1], T.hot3[1])], hot: [strip(T.hot3)], petals: [{ x: T.petals, floor: G - T.high, n: 3, apart: 45 }] },
+      { name: 'up', x0: T.top[0], x1: T.peak[1], floors: [g(T.top[0], T.top[1], T.wall), ...T.shelves.map((q) => g(q[0], q[1], q[2])), g(T.peak[0], T.peak[1], T.peak[2])], hot: T.shelves.map((q) => strip(q, q[2])) },
+      { name: 'down', x0: T.peak[1], x1: W, floors: [...T.steps.map((q) => g(q[0], q[1], q[2])), g(T.low[0], W, T.low[2])], hot: T.steps.map((q) => strip(q, q[2])), petals: T.tops.map((q) => ({ x: q[0] - 45, floor: G - q[1], n: 3, apart: 45 })) },
     ],
   };
 }
