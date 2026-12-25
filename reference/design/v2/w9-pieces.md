@@ -15,13 +15,13 @@
 | **9-7** | Angry Birds | the flight and the steam are there; the pull is not | M, **a new control** |
 | **9-9** | Montezuma's Revenge | parts of it, in three places | M, L with the check |
 
-**Cheapest first, tonight: 9-4, 9-3, 9-2.** Then the two that share a piece, 9-5 and 9-8. 9-7 and 9-1 last, or first if you want to know early: they are the two where the thumb has to learn something.
+**The cheapest are 9-4, 9-3 and 9-2.** 9-7 and 9-1 are the two where the thumb has to learn something. The order for tonight is further down.
 
 ## Level by level
 ### 9-1 The pogo
 - **Have:** the bounce: `engine.ts bounceOff` (`PHYS.bounceV` 830, a mushroom's). A piece can throw him itself: `PieceHost.toss(up, vx)`, used by `pieces/sneezePiece.ts`. Landing on an animal already bounces him, higher with the jump held (`engine.ts`, the stomp).
 - **Missing:** *bounce again as long as he holds* S-M · *ground that heats him, shade that cools him* S · red in the face: `heroTint.ts` recolors his fur for reward coats, so perhaps S; look first.
-- **TRAP: the holding thumb is taken.** Jump held while falling opens the leaf (`engine.ts` 3686). A still second finger is a mega punch (`touchGestures.ts`). **So with the stick in his hands there is no leaf and no punch,** and holding the jump is the bounce.
+- **TRAP: the holding thumb is taken.** Jump held while falling opens the leaf (`engine.ts` 3686). A still second finger is a mega punch (`touchGestures.ts`). **RULED 2:43 PM: with the stick in his hands there is no leaf and no big punch,** and holding the jump is the bounce.
 - A piece doesn't know if the jump is held (`stagePiece.types.ts` has only `steer`): one small door in the host, S.
 
 ### 9-2 Breaking the roof
@@ -43,7 +43,7 @@
 ### 9-5 The step that changes at each landing
 - **Have:** a stone that knows his first step on it, and says when all are done: `slabRow.ts`, `pieces/slabPiece.ts` (`slabs:all`). A floor that lets go 1.1 s after his foot: `crackTile.ts`. For the other look, whole squares seen from above with one flick a square: `pictures/cross.ts` in the frame `pictures/pictureRun.ts`; a new game there is "one file of rules, one drawing and one line in `kinds.ts`".
 - **Missing:** *red, black, red again* S · *the boulder that hops where he hopped* S-M (pair B) · *what the crust does if he waits too long* S.
-- **To decide first: steps from the side, or squares from above?** I'd take **the side:** 9-10's second round stands on this crust, and it isn't a picture.
+- **RULED 2:43 PM: from the SIDE.** 9-10's second round stands on this crust. (So the squares from above are out.)
 
 ### 9-6 The coat of mud
 - **Have:** every hurt goes through one door, `engine.ts damagePlayer`, and World 5 already stops one there (`w5?.miss('hurt')`). So a coat that takes the hit is one line in the right place. Things that burst out of the ground with a warning: geysers (`zones.ts`, 1.2 s).
@@ -53,7 +53,7 @@
 ### 9-7 The bent tree
 - **Have:** `PieceHost.thumbs` (`thumbs.ts`): a piece can take both thumbs and read them as it likes (`pieces/handsPiece.ts` does). `PieceHost.toss` throws him. Steam that lifts an open leaf, steady or BREATHING: `w5Dare.ts` SteamRow (5-5, 5-7, 5-8), and World 9's vents already lift it (`zones.ts ventLift`). Being thrown and flying, with the view going along: 8-3's `troop.ts`, `pieces/troopPiece.ts` (t-eng-w5e, not on main).
 - **Missing:** *pull back, aim, let go* M · *steam that bends a flight sideways, without the leaf* S · *the level check doesn't know such a shot,* M, later.
-- **TRAP:** "no drawn thumb, ring or arrow anywhere" (Matt). So the tree itself has to show where he will fly: how far it bends, and which way his face looks. **Is a row of dots or sparks in the air allowed? Decide before it is built.**
+- **TRAP:** "no drawn thumb, ring or arrow anywhere" (Matt). **RULED 2:43 PM: no dots, no sparks, no line in the air.** How far the tree bends shows how far; how the steam leans, and what already flies in it (ash, a leaf, a feather), shows where it carries.
 - **On the phone:** pulling back to the left, held upright, there are 440 px. Pull DOWN and back.
 
 ### 9-8 The copy, a moment later
@@ -66,14 +66,46 @@
 - **Missing:** ***two* things at once, and climbing with them** M: in the kit he holds ONE, and "cannot jump, climb or swing (his hands are full)". For keys that is wrong · *a door for one key* S · *rooms he goes back and forth in* S if it is simply one level with walls · the check for keys that are used up, M. **Without it a child can lock itself out.** For tonight: every key goes home when it's lost, and the wrong door gives it back.
 
 ## Which pairs share one new piece
-**A. FIRE THAT RUNS ALONG A LINE: 9-3 and 9-4** (and 9-10). A hot thing at a height, from out of sight, set off by where he is, with its shadow and 1 s of warning. On a branch it runs along the top or the underside; in the hall it flies high or low. Later 9-4 adds "can be tapped back". *Build it in 9-4, on `rolling.ts`'s rules.* **S-M once, and S more for each level.**
+**A. FIRE THAT RUNS ALONG A LINE: 9-3 and 9-4** (and 9-10). A hot thing at a height, from out of sight, set off by where he is, with its shadow and 1 s of warning. On a branch it runs along the top or the underside; in the hall it flies high or low. Later 9-4 adds "can be tapped back". *Built in 9-4, on `rolling.ts`'s rules.* **S-M once, and S more for each level.**
 
-**B. THE ONE BEHIND HIM: 9-5 and 9-8.** It keeps his path and goes it after him, hop for hop, so late and no later. In 9-5 a boulder, two steps behind; in 9-8 a spark on the thread. *Take it out of `copyHand.ts` as a rule of its own.* **S-M once.**
+**B. THE ONE BEHIND HIM: 9-5 and 9-8.** It keeps his path and goes it after him, hop for hop, so late and no later. In 9-5 a boulder, two steps behind; in 9-8 a spark on the thread. *Taken out of `copyHand.ts` as a rule of its own, built in 9-8.* **S-M once.**
 
 **And a third that belongs to the whole world: HOT GROUND, 9-1, 9-6, 9-9.** Heat on his face, shade or mud that takes it away. 9-1 needs it first. If it isn't its own piece from the start, three levels will each have their own heat. **S-M.**
 
+## The order for nine builders tonight, and who waits for whom
+**Ruled 2:43 PM: ENG-W7DIG builds hot ground with shade as its own piece, and makes `direct/world9.ts`.** The pitches decide what each level IS; what stands under "starts with" is right whatever they say. *Mine, for the lead to change.*
+
+**Four things are waited for. Whoever builds one hands it over as soon as it runs in gray, before their own level is good:**
+| Piece | Who builds it | Who waits |
+|---|---|---|
+| **HOT GROUND and shade** | ENG-W7DIG, now | 9-1, 9-6; 9-9 at the end |
+| **FIRE ALONG A LINE** (A) | **9-4** | 9-3; later 9-10 |
+| **THE ONE BEHIND HIM** (B) | **9-8** (the whole level is this one thing; in 9-5 it comes last) | 9-5 |
+| **THE CRUST** (red, black, red again) | **9-5** | 9-9, 9-10; and 9-3 if the writers want it there |
+
+| Place | Level | Starts at once with | Waits for | Is dead, and says so early, if |
+|---|---|---|---|---|
+| **1** | **9-4** | **piece A,** then the slow coal he taps back | nobody | tapping it back is no fun three times running. Then 9-10 is in trouble too, and that must be known tonight |
+| **2** | **9-8** | **piece B** on open ground: walk, hop, and it comes | nobody | he only ever runs away to the right. It has to make him go back past his own path |
+| **3** | **9-5** | **the crust,** six steps, from the side | B, for the boulder. It can come last | nobody looks ahead before the first hop |
+| **4** | **9-7** | the pull, one tree, one ledge, no steam | nobody | a child can't say after three shots why it went where it went. No line in the air, so this one is the most in doubt |
+| **5** | **9-1** | the bounce on cool ground, holding the jump | HOT GROUND, for the reason to bounce | holding is all he does |
+| **6** | **9-2** | 7-6's roof, three storeys, one hot hole | nobody. It wants HOT GROUND only for his face | nobody cares how many holes he makes |
+| **7** | **9-3** | the marked roots, long ones, over a drop; tap or held thumb | A | he stays underneath the whole way. Both sides have to be wrong sometimes |
+| **8** | **9-6** | the coat, on and off, and one puddle | HOT GROUND, for running bare | nobody is sorry to lose the coat |
+| **9** | **9-9** | two keys in his hands, on a climb | the CRUST; HOT GROUND last | he carries everything there first and only then looks at the doors |
+
+**Why this order and not the cheapest first:** 1, 2 and 3 make what others wait for, and 4 is the biggest doubt. If there are fewer than nine builders, take them from the top. **With five: 9-4, 9-8, 9-5, 9-7, 9-1.**
+**One builder can do two, one after the other:** 9-4 then 9-3 (the same fire) · 9-8 then nothing, for 9-5 needs somebody all evening · 9-1 then 9-6 (the same heat).
+**9-9 comes last on purpose.** It is made of the others' pieces, and its writers ought to have seen them.
+**9-10 needs nobody tonight.** When 9-4's coal and 9-5's crust are good, two of its three rounds can be tried.
+
+**Two things to hold everybody to**
+- A shared piece names no level and no x of its own, as all of `pieces/` does. Who waits says what they need **before** it is built: 9-3 needs the fire along the UNDERSIDE; 9-5 needs the follower to hop from step to step, not along the ground.
+- `engine.ts`, `stagePiece.types.ts` and `direct/lay.ts` are touched by nearly every new piece: the jump held, the coat, the new rows. **Nine at once will collide there.** Small, marked blocks, as the lanes do already, and one joiner.
+
 ## Before anybody starts
 1. **The bases differ.** World 8's pieces are on their own branches, not on main. Only 9-7 wants one of them (`troop.ts`), and could do without.
-2. **There is no World 9 file yet.** Worlds 7 and 8 have one each (`direct/world7.ts`; `direct/world8.ts` on t-eng-swim). One builder makes `direct/world9.ts`, otherwise nine will.
-3. **Three questions are yours:** 9-5 from the side or from above · dots in the air in 9-7, yes or no · holding the jump for the pogo, with the leaf put away.
+2. **There is no World 9 file yet.** Worlds 7 and 8 have one each (`direct/world7.ts`; `direct/world8.ts` on t-eng-swim). ENG-W7DIG makes `direct/world9.ts`.
+3. The three questions that stood here are ruled; they are in 9-1, 9-5 and 9-7.
 4. **Not looked at:** the seventeen lanes' newest work, the bots, whether any of this keeps 30 frames a second, and what the writers will ask for. Their pitches come at 3:40 PM, and this page knows nothing of them.
