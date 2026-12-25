@@ -312,7 +312,7 @@ export class TroopPiece implements StagePiece {
   }
 
   /** one swing there and back, for him now (s) */
-  get beat(): number { return TROOP.T * Math.min(TROOP.slowest, TROOP.slow ** this.falls); }
+  get beat(): number { return TROOP.T * (this.easy ? TROOP.easy : 1) * Math.min(TROOP.slowest, TROOP.slow ** this.falls); }
 
   /** how long before the moment they ask for him (s) */
   private get warns(): number { return this.falls > 0 || this.easy ? TROOP.sees : this.row.monkeys[this.begun]?.sees ?? TROOP.sees; }

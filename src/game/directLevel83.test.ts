@@ -56,5 +56,5 @@ test('no fall leaves the world: dropped into every gap between the boughs, at an
 });
 test('the level check counts a climb only as far as they can throw him: one of them moved out of reach, and the door is not to be come to', () => {
   const st = generateStage(levelConfig(ID), 'normal'); assert.deepEqual(validateStage(st).errors, []);
-  for (const i of [1, 6, 16, 22, 40]) { const m = st.troop!.monkeys.map((q, k) => (k === i ? { ...q, y: q.y - 420 } : q)); assert.ok(validateStage({ ...st, troop: { ...st.troop!, monkeys: m } }).errors.some((e) => /exit platform/.test(e)), `monkey ${i + 1} out of reach`); }
+  for (const i of [3, 8, 18, 24, 42]) { const m = st.troop!.monkeys.map((q, k) => (k === i ? { ...q, y: q.y - 420 } : q)); assert.ok(validateStage({ ...st, troop: { ...st.troop!, monkeys: m } }).errors.some((e) => /exit platform/.test(e)), `monkey ${i + 1} out of reach`); }
 });
