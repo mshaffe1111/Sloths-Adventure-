@@ -5032,6 +5032,7 @@ export class GameEngine {
     sound.setIntensity(Math.min(1, v));
     sound.setLowHealth(this.lives <= 1 && p.hp <= 1);
     sound.setMusicState(this.musicState(near));
+    sound.lullaby(!!this.pieceMusic()?.lullaby);
   }
 
   /**
@@ -5044,6 +5045,7 @@ export class GameEngine {
    *   boss    the fight's phase, 1 to 3 (0 when there is none, or it has fallen)
    */
   private musicState(near: number) {
+    const full = this.pieceMusic()?.full ?? null;
     const p = this.player;
     const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
     let danger = clamp01((300 - near) / 120);
@@ -5055,8 +5057,10 @@ export class GameEngine {
     const room = this.kit?.inRoom ?? -1;
     const puzzle = room >= 0 && !this.kit!.solved(room) ? 1 : 0;
     // (a hum stage: the band's layers, and the recorded piece rests: adaptive.ts humBand)
-    return { danger: boss ? 0 : danger, dark: this.darkShow, exit, puzzle, boss, band: this.humMusic ? this.humMusic.layers : null };
+    return { danger: boss ? 0 : danger, dark: this.darkShow, exit, puzzle, boss, band: this.humMusic ? this.humMusic.layers : null, full };
   }
+  /** a piece of the stage has a say in how full the music is (StagePiece.music) */
+  private pieceMusic() { for (const q of this.pieces) { const m = q.music?.(); if (m) return m; } return null; }
 
   // ===========================================================================================
   // The boss fight (rules live in bossAI.ts and bossDefs.ts; this is the part that touches the world)

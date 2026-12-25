@@ -1526,7 +1526,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     if (b.nightTree) {
       const bad = [...treeFaults(b.nightTree), ...(b.nightTree.next ? treeFaults(b.nightTree.next) : []), ...(nightTree ? ['a second night tree: the view holds one'] : [])];
       if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`);
-      nightTree = layNightTree(b.nightTree, (p) => { platforms.push({ id: pid++, type: 'solid', art: 'kit', ...p } as Platform); return pid - 1; }, (x, y) => { pick({ type: 'flower', botanicalVariant: 'orchid', x, y, arc: true }); const q = collectibles[collectibles.length - 1]; q.collected = true; return q.id; });
+      nightTree = layNightTree(b.nightTree, (p) => { platforms.push({ id: pid++, type: 'solid', art: 'kit', ...p } as Platform); return pid - 1; }, (x, y) => { pick({ type: 'flower', botanicalVariant: 'orchid', x, y, arc: true }); const q = collectibles[collectibles.length - 1]; q.hidden = true; return q.id; });
     }
     // [ENG-W6LIGHTS] ceilings that stop his head
     for (const r of b.ceilings ?? []) {

@@ -323,6 +323,11 @@ export interface StagePiece {
   readonly helps?: true;
   /** on a stage that ends by itself (GeneratedStage.endsSelf): it ends now, where he stands. The engine then does all that a touched door does */
   ends?(): boolean;
+  /**
+   * HOW FULL THE MUSIC IS while this piece has a say in it, asked again and again: `full` 1 as ever, less and it gets thinner (the drums go, then the figures, the bass, the chords), 0 the tune alone
+   * (adaptive.ts); `lullaby`: the stage's piece gives way to Meeca's lullaby. null: nothing to say. Said no more, or the stage left or begun again, and the whole music is back (ENG-W6LIGHTS)
+   */
+  music?(): { full: number; lullaby?: boolean } | null;
   /** the level's own ending is playing: the HUD steps aside (hearts, sign, all of it) till it is over */
   ending?(): boolean;
   /** how far he is, 0 to 1, for the bar at the top, where his place cannot say it (halls one beside the other, entered by doors); unset: the travel mode's */

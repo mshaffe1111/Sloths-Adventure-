@@ -25,6 +25,8 @@ type Put = (p: { x: number; y: number; width: number; height: number }) => numbe
 export const layNightTree = (r: NightTreeRow, put: Put, petal: (x: number, y: number) => number): NightTreeLaid => ({ row: r, ids: r.boughs.map((b) => put({ x: r.x + b.x0, y: boughY(r, b.up), width: b.x1 - b.x0, height: TREE.thick })), petals: r.beasts.map(() => petal(r.x + r.w / 2, r.floor - 40)), ...(r.via ? { via: layTiptoe(r.via, put) } : {}), ...(r.next ? { next: layNightTree(r.next, put, petal) } : {}) });
 /** a petal hops out of the hollow as somebody is in bed: so far along the bough, so high (px), in so long (s), and lies so high over it */
 const PETAL = { far: 96, high: 56, t: 0.7, lies: 30 } as const;
+/** he has slept so long: that is the end (s) */
+const SLEPT = 5;
 /** so far the picture goes up with him at the most (px) */
 const LIFT = 170;
 /** Dot: so long after the last one is in bed (s), so long on the wing (s), her middle so high over the rim (px), her size */
@@ -40,6 +42,8 @@ export class NightTreePiece implements StagePiece {
   private spent = 0;
   oneScreen!: FocusBox;
   private laid: NightTreeLaid;
+  /** how many there are to put to bed in all its trees, and how many are in the trees behind him */
+  private readonly all: number; private behind = 0;
   private petals: Array<{ it: Collectible; from: { x: number; y: number; end: number } | null; at: number; /** one for each, once a night */ given: boolean }> = [];
   readonly log: Array<TreeEvent & { t: number }> = [];
   private was: { x: number; y: number } | null = null;
@@ -57,12 +61,13 @@ export class NightTreePiece implements StagePiece {
   hold: TreeHold = { held: false, hidden: false, to: null, toss: 0 };
   private at = { x: 0, y: 0 };
 
-  constructor(laid: NightTreeLaid, private readonly easy: boolean, private readonly things: readonly Collectible[] = []) { this.laid = laid; this.plant(laid); }
+  constructor(laid: NightTreeLaid, private readonly easy: boolean, private readonly things: readonly Collectible[] = []) { this.laid = laid; let n = 0; for (let q: NightTreeLaid | undefined = laid; q; q = q.next) n += q.row.beasts.length; this.all = n; this.plant(laid); }
   /** THE THREE DOORS between two trees: while he carries the little one up */
   doors: TiptoePiece | null = null;
   /** this is the tree now */
   private plant(laid: NightTreeLaid) {
     const r = laid.row;
+    if (this.tree) this.behind += this.tree.beasts.length;
     const knows = this.tree?.knows; this.laid = laid; this.spent += this.tree?.time ?? 0; this.tree = new NightTree(r, this.easy, this.spent); this.tree.knows = !!knows; this.dot = -1; if (!r.next && !r.again) { warmDot(); warmSleepingPokey(); }
     this.petals = laid.petals.flatMap((id) => { const it = this.things.find((q) => q.id === id); return it ? [{ it, from: null, at: 0, given: false }] : []; });
     this.lifted = 0; this.oneScreen = { x0: r.x - TREE.side - 4, x1: r.x + r.w + TREE.side + 4, y0: boughY(r, topOf(r)) - (r.nest ? NEST.view : topOf(r) < 3 ? TREE.sky : TREE.over), y1: r.floor + 18, foot: 0.64 };
@@ -89,7 +94,8 @@ export class NightTreePiece implements StagePiece {
     if (this.dot < 0 && T.calm > DOT.waits && !T.r.next && !T.r.again) this.dot = host.t;
     // (he has slept: another night here, or he wakes at the foot of the next tree)
     if (s.out.some((e) => e.what === 'night')) {
-      for (const q of this.petals) { q.it.collected = true; q.from = null; q.given = false; }
+      // (a petal he left lying stays behind, and is not his: it had counted as picked, 12-25)
+      for (const q of this.petals) { q.it.hidden = true; if (this.tree.r.again) q.it.collected = false; q.from = null; q.given = false; }
       const via = this.laid.row.via; if (via || this.laid.next) { s.hold.to = null; s.hold.held = s.hold.hidden = false; }
       if (via) { this.doors = new TiptoePiece(via, this.easy, true); this.oneScreen = this.doors.oneScreen; Object.assign(p, { x: via.x0 + 26, y: via.y, vx: 0, vy: 0, facing: 1, grounded: true }); this.was = null; }
       else if (this.laid.next) this.onward(p);
@@ -114,7 +120,7 @@ export class NightTreePiece implements StagePiece {
       case 'over': sound.playKnock(); host.moment?.(m.over); break;
       case 'startled': case 'cross': sound.playPunch(); break;
       case 'full': sound.playKnock(); host.moment?.(m.full); break;
-      case 'tucked': { const q = this.petals[e.who!], h = this.tree.hollows[this.tree.beasts[e.who!].hollow]; if (q && h && !q.given) { q.given = true; q.from = { x: h.x, y: h.y, end: h.end }; q.at = host.t; q.it.x = h.x; q.it.y = h.y - PETAL.lies; q.it.collected = false; } }
+      case 'tucked': { const q = this.petals[e.who!], h = this.tree.hollows[this.tree.beasts[e.who!].hollow]; if (q && h && !q.given) { q.given = true; q.from = { x: h.x, y: h.y, end: h.end }; q.at = host.t; q.it.x = h.x; q.it.y = h.y - PETAL.lies; q.it.hidden = q.it.collected = false; } }
         sound.playPuzzle('lift'); host.moment?.(m.tucked); break;
       case 'log': case 'split': sound.playKnock(); sound.playLog(); host.shake(0.5); break;
       case 'yawn': askYawn(host.t); sound.playWhoosh(); break;
@@ -182,6 +188,10 @@ export class NightTreePiece implements StagePiece {
       if (q.knocked >= 0) this.knocked = { up, x: p.x };
     }
   }
+  /** WITH EVERY ONE IN BED THE MUSIC GETS THINNER (the lead, 12-25); and when the last of them sleeps, only the lullaby. (A tree that begins again has the whole music) */
+  music() { if (this.laid.row.again) return null; const n = this.behind + this.tree.beasts.filter((b) => b.mode === 'bed').length; return { full: 1 - n / this.all, lullaby: !this.laid.next && !this.doors && this.tree.calm > 0 }; }
+  /** he sleeps, a while of nothing but that: the level is over (a stage that ends by itself) */
+  ends(): boolean { const T = this.tree; return !T.r.next && !T.r.again && T.him.bed > SLEPT; }
   holdsHim() { return !!this.fresh?.holds() || !!this.doors?.holdsHim(); }
   /** where she sits: on top of the mouth of the bed that is his */
   get rim(): { x: number; y: number } | null { const h = this.tree.hollows.find((q) => q.full === null || q.full === HIS); return h ? { x: h.x + h.end * 27, y: h.y - 105 } : null; }

@@ -183,7 +183,7 @@ test('the ocelot looks before she steps down, 0.7 s, over the spot where she com
   const c = tree([{ kind: 'ocelot', up: 2, x: 300, d: -1 }]); c.beasts[0].hits = 1; let n = 0; for (let k = 0; k < 90 && c.beasts[0].up === 2; k++) { c.step(DT, FAR); if (c.beasts[0].peek > 0) n++; } assert.equal(n, 0);
 });
 test('a small tree first: all in bed there, he sleeps, and wakes at the foot of the great one, the whole of it in the picture; and for each one in bed a petal hops out of its hollow, his to have', () => {
-  const { r, P } = toy('first'), small = P.tree, e = r.e as unknown as { collectibles: Array<{ arc?: boolean; collected: boolean; x: number; y: number }>; camera: { x: number; y: number } }, petals = () => e.collectibles.filter((q) => q.arc && !q.collected);
+  const { r, P } = toy('first'), small = P.tree, e = r.e as unknown as { collectibles: Array<{ arc?: boolean; hidden?: boolean; collected: boolean; x: number; y: number }>; camera: { x: number; y: number } }, petals = () => e.collectibles.filter((q) => q.arc && !q.collected && !q.hidden);
   assert.equal(petals().length, 0); assert.equal(small.r.next!.beasts.length, 7);
   // (one rolled into 2 right by the rules' own hand)
   const b = small.beasts[0], h = small.hollows.find((q) => q.up === 2 && q.end === 1)!; r.stand(h.x - 90, h.y); wait(r, 3); Object.assign(b, { mode: 'over', t: 5, up: 2, x: h.x - 40, y: h.y, vx: 0, vy: 0 });
@@ -192,6 +192,26 @@ test('a small tree first: all in bed there, he sleeps, and wakes at the foot of 
   const o = small.beasts[1], g = small.hollows.find((q) => q.up === 2 && q.end === -1)!; Object.assign(o, { mode: 'bed', hollow: small.hollows.indexOf(g), x: g.x, y: g.y }); g.full = 1; const last = small.hollows.find((q) => !q.up)!;
   r.stand(last.x - 40, small.r.floor); wait(r, 40 + TREE.snore * 30); const T = P.tree; assert.ok(T !== small && T.r === small.r.next && r.p.x > T.r.x && r.p.x < T.r.x + T.r.w && r.p.y === T.r.floor && !P.hold.hidden);
   assert.ok(e.camera.x <= P.oneScreen.x0 + 1 && P.oneScreen.x0 > T.r.x - 100, 'the view is on it');
+});
+
+/** he rolls this one into this hollow */
+const abed = (r: ReturnType<typeof toy>['r'], T: NightTree, i: number, up: number, end: -1 | 1) => { const h = T.hollows.find((q) => q.up === up && q.end === end)!, b = T.beasts[i]; r.stand(h.x - end * 90, h.y); wait(r, 3); Object.assign(b, { mode: 'over', t: 5, up, x: h.x - end * 40, y: h.y, vx: 0, vy: 0 }); for (let f = 0; f < 40 && b.mode !== 'bed'; f++) r.frame(end > 0 ? { right: true } : { left: true }); assert.equal(b.mode, 'bed'); return h; };
+test('A PETAL HE LEFT LYING IS NOT HIS: it had counted as picked (Green Thumb for nothing, 12-25). None is before one sleeps; the one he took counts, the other stays behind with its tree, not taken', () => {
+  const { r, P } = toy('first'), small = P.tree, e = r.e as unknown as { collectibles: Array<{ arc?: boolean; hidden?: boolean; collected: boolean; x: number; y: number }>; buildStats(win: boolean, stars: number): { floraCollected: number; floraTotal: number } };
+  const mine = () => e.buildStats(true, 3).floraCollected, lies = () => e.collectibles.filter((q) => q.arc && !q.collected && !q.hidden); assert.equal(mine(), 0); assert.equal(lies().length, 0);
+  const h = abed(r, small, 0, 2, 1); r.stand(h.x - 300, small.r.floor); wait(r, 30); assert.equal(lies().length, 1); assert.equal(mine(), 0, 'it lies there');
+  r.stand(lies()[0].x, h.y); wait(r, 6); assert.equal(mine(), 1);
+  abed(r, small, 1, 2, -1); r.stand(small.r.x + 260, small.r.floor); wait(r, 20); assert.equal(lies().length, 1, 'the second lies there');
+  const last = small.hollows.find((q) => !q.up)!; r.stand(last.x - 40, small.r.floor); wait(r, 40 + TREE.snore * 30); assert.ok(P.tree !== small, 'the next tree'); assert.equal(mine(), 1, 'the one he left is not his'); assert.equal(lies().length, 0);
+});
+test('WITH EVERY ONE IN BED THE MUSIC GETS THINNER, over all its trees, and one up again gives it back; the lullaby only when the last of the last tree sleeps; a tree that begins again has nothing to say', () => {
+  const { r, P } = toy('first'), small = P.tree, all = small.beasts.length + small.r.next!.beasts.length, near = (a: number, b: number) => assert.ok(Math.abs(a - b) < 1e-9, `${a}, ${b}`);
+  assert.deepEqual(P.music(), { full: 1, lullaby: false });
+  abed(r, small, 0, 2, 1); near(P.music()!.full, 1 - 1 / all);
+  abed(r, small, 1, 2, -1); const last = small.hollows.find((q) => !q.up)!; r.stand(last.x - 40, small.r.floor); wait(r, 40 + TREE.snore * 30); assert.ok(P.tree !== small); near(P.music()!.full, 1 - small.beasts.length / all); assert.equal(P.music()!.lullaby, false);
+  const T = P.tree; for (const b of T.beasts) b.mode = 'bed'; T.calm = -1; near(P.music()!.full, 0); assert.equal(P.music()!.lullaby, false); T.calm = 0.5; assert.equal(P.music()!.lullaby, true); T.beasts[0].mode = 'stroll'; T.calm = -1; near(P.music()!.full, 1 / all); assert.equal(P.music()!.lullaby, false);
+  const e = r.e as unknown as { musicState(n: number): { full?: number | null } }; near(e.musicState(0).full!, 1 / all);
+  assert.equal(toy('two').P.music(), null);
 });
 
 // LIGHT SLEEPERS (8-8's twist, the lead 12-24): a bump shakes them too
