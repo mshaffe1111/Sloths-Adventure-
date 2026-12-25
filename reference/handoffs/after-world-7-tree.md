@@ -47,3 +47,8 @@ Then ENG-W6MUD 4fc192c2151d6095f1383ec6663442b837a1d53f (4-8's five monkeys: the
 - protoStage.ts: buildSlideStage's import and call, '7-4' in StagePlan, HAND_STAGES and STAGE_SECONDS; stageSheets.ts: SLIDE_STAGE_ID's and the W7_ROOM_STAGES / W7_SENTRY_STAGE imports and their four uses
 - w7Slide.ts STAYS (7-4's slide runs on it): only SLIDE_STAGE_ID and buildSlideStage go; look at slideHarness.ts and w7SlideRow.test.ts then
 - gen2/game.test.ts: '7-x' out of EVER, all ten of World 7 in the "not gen2" list; w7Slide.test.ts: the test "7-4 side-on" goes with what it tests
+
+## Night of 12-24, 11:27 PM ET: the last words
+- ENG-LIGHT: darkBots GREEN on 9eb0caf9a (42 of 42): joins 18 (9eb0caf9a) and 19 (8ca3416c5) are free. 116d7660e: build, chunk check, touched tests first.
+- DIRECT-59, held thumb: NOTHING of it may be joined yet. t-direct-59 c226b6fcc4166f34360a2d80a1be8c3afa5c806b, newest hash 5006833d8c9b3fa4d22b0a571a2d2141f4c765bf (tests only since 3fd334926). 716 files: 676 green, 3 red (each green alone on the newest), 37 not run. The table of four skills is half done (13 of 40 seeds, two of four). Draw check, 200 and 160 not done. Order in its README.
+- World 8: every toy branch merges main 3de665660 first, else build.py refuses it.
