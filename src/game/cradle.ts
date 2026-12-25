@@ -21,6 +21,8 @@ export const NEST = {
   near: 210, stirs: 0.42, each: 4,
   /** by itself, for her to look (rad/s); and kept going so long as she sits tired, the first time, the second, the third (s) */
   nod: 0.75, sways: [1, 2, 6],
+  /** a bump that sent her up (rad/s) */
+  answers: 1.5, enough: 5,
   /** shoved so often in quick succession (one is forgotten after `cools` s): "Again!", so long to be read (s) */
   wild: 1.7, cools: 1.6, says: 1.3,
 } as const;
@@ -30,9 +32,13 @@ export class Cradle {
   constructor(/** the liana's upper end */ readonly x: number, readonly y: number) {}
   /** its harpy has looked at it once */ shown = false; private sways = 0;
   /** it swings by itself: a little (0, before he has touched anything), and as she sits tired, for the first time, the second, and from the third till she is over */
-  nods(k: number) { this.om = (this.th < 0 ? -1 : 1) * NEST.nod; this.quiet = 0; this.sways = k > 0 ? NEST.sways[Math.min(k, NEST.sways.length) - 1] : 0; }
-  /** she has just laughed at a bump: it stirs, there, look (cradle.ts near) */
-  stir() { if (this.swing < NEST.rocks) { this.om = NEST.stirs; this.quiet = 0; } }
+  nods(k: number) { this.om = (this.th < 0 ? -1 : 1) * NEST.nod; this.quiet = 0; this.sways = k > 0 ? NEST.sways[Math.min(k, NEST.sways.length) - 1] : 0; if (k >= NEST.sways.length) this.long = true; }
+  /** a bump sent its harpy up: it swings, wide, there, look. (A little stir nobody saw: W8-PITCH-1 bumped her 20 times and never thought of the nest) */
+  stir() { if (this.swing < NEST.most * 0.6) this.om = (this.om < 0 ? -1 : 1) * NEST.answers; this.quiet = 0; if (++this.bumps >= NEST.enough) this.nods(NEST.sways.length); }
+  private bumps = 0;
+  /** has it swung enough, by him or by itself as she sat tired, to get her? A bump's own swing does not; after `enough` of them it swings on by itself */
+  get gets(): boolean { return this.shoves > 0 || this.long; }
+  private long = false;
   get at(): { x: number; y: number } { return { x: this.x + Math.sin(this.th) * NEST.long, y: this.y + Math.cos(this.th) * NEST.long }; }
   /** how wide it swings now (rad): what it would reach from here */
   get swing(): number { return Math.hypot(this.th, this.om / (2 * Math.PI / NEST.beat)); }

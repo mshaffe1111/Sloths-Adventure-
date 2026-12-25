@@ -65,3 +65,15 @@ test('THE WHOLE NEST IS IN THE PICTURE, however wide it swings, on every phone, 
   const r = chairToy(NIGHT_TREE_TOY, () => nightTreeLayout('crown'), 'normal'), P = (r.e.pieces as unknown as NightTreePiece[]).find((q) => q.kind === 'nightTree')!, n = P.tree.nest!, b = P.oneScreen;
   for (const [w, h] of [[390, 844], [360, 640], [844, 390], [782, 288]]) { const v = oneScreenView(b, w, h); assert.ok(89 * v.zoom >= 40, `${w} x ${h}: ${(89 * v.zoom).toFixed(1)}`); for (const th of [-NEST.most, 0, NEST.most]) { const x = n.x + Math.sin(th) * NEST.long, y = n.y + Math.cos(th) * NEST.long; assert.ok(y - NEST.tall - 26 >= v.y && y + NEST.tall <= v.y + h / v.zoom && x - NEST.wide >= v.x && x + NEST.wide <= v.x + w / v.zoom, `${w} x ${h} at ${th}: ${Math.round(y - v.y)}`); } }
 });
+
+test('THE NEST ANSWERS A BUMP: she is sent up, it swings wide, and as she is down again she stands and looks up at it; no bump tips her; and who only goes on bumping has her too, by the nest, which swings on by itself in the end', () => {
+  for (const easy of [false, true]) for (const [up, x] of [[1, 220], [1, 60], [2, 440], [2, 60]]) {
+    const t = new NightTree(TREES.crown, easy), b = t.beasts[2], r = t.r; t.beasts.slice(0, 2).forEach((q, i) => { const h = t.hollows[i]; Object.assign(q, { mode: 'bed', hollow: i, x: h.x, y: h.y, up: -1 }); h.full = i; });
+    Object.assign(b, { mode: 'stroll', up, x: r.x + x, y: r.floor - up * TREE.storey, d: 1 }); t.nest!.shown = true; const out: TreeEvent[] = []; t.bump(up, b.x, out); assert.ok(out.some((e) => e.what === 'flutter'));
+    let wide = 0, looks = 0, first = -1; for (let f = 0; f < 90; f++) { t.step(DT, FAR); wide = Math.max(wide, Math.abs(t.nest!.th)); if (b.look > 0 && b.up > 0) { looks += DT; if (first < 0) first = f * DT; } }
+    assert.ok(wide > 0.25, `it swings ${wide.toFixed(2)}`); assert.ok(first >= 0 && first < 1.5 && looks > 0.6, `${easy} ${up} ${x}: she looks after ${first.toFixed(1)} for ${looks.toFixed(1)}`);
+    // (he goes on bumping her, a bump each 1.5 s or 3 s: not by a bump, but by the nest she looks at, longer each time, and soon enough)
+    for (const each of [45, 90]) { const q = new NightTree(TREES.crown, easy), c = q.beasts[2]; q.beasts.slice(0, 2).forEach((z, i) => { const h = q.hollows[i]; Object.assign(z, { mode: 'bed', hollow: i, x: h.x, y: h.y, up: -1 }); h.full = i; h.t = 9; }); Object.assign(c, { mode: 'stroll', up, x: r.x + x, y: r.floor - up * TREE.storey, d: 1 });
+      let n = 0, end = -1; for (let f = 0; f < 60 * 30 && end < 0; f++) { if (f % each === 0 && c.up > 0 && !q.hears(c.up, c.x).length) { n++; q.bump(c.up, c.x, []); } const o = q.step(DT, FAR).out.filter((z) => z.who === 2); if (o.some((z) => z.what === 'over')) { end = f * DT; assert.ok(o.some((z) => z.what === 'lulled'), 'by the nest'); } } assert.ok(end > 6 && end < 40, `${easy} ${up} ${x}, a bump each ${each / 30} s: ${n} bumps, asleep after ${end.toFixed(0)}`); }
+  }
+});
