@@ -57,6 +57,8 @@ export interface FlipRow { steps: FlipPlace[]; foot: FlipPlace; bed: number; lav
   far?: number[];
   /** the lizard's ledge, out of his reach */
   show?: FlipPlace;
+  /** steps with a foot: they turn like any other, but red too they hold him as long as he likes (he has to wait there for the boulder) */
+  holds?: readonly number[];
   /** a long wall: after so many tries lost here two of its steps are stone when he comes back, and stay so: black, whatever lands on them */
   eases?: readonly number[];
   /** a line Dot says after so many tries lost here, till he has jumped on it */
@@ -75,14 +77,14 @@ export class FlipStep {
   since = 9;
   /** stone: it turns no more */
   hard = false;
-  constructor(readonly first: boolean) { this.red = first; }
+  constructor(readonly first: boolean, /** red too it holds him */ readonly holds = false) { this.red = first; }
   get there(): boolean { return Number.isNaN(this.gone); }
   land(): void { this.red = !this.hard && !this.red; this.heat = 0; this.since = 0; }
   /** one step of time; true as it sinks under who stands on it */
   step(dt: number, stood: boolean, hold: number): boolean {
     this.since += dt;
     if (!this.there) { this.gone += dt; if (this.gone >= FLIP.back && !stood) { this.gone = NaN; this.heat = 0; } return false; }
-    if (!stood || !this.red) { this.heat = 0; return false; }
+    if (!stood || !this.red || this.holds) { this.heat = 0; return false; }
     this.heat += dt;
     if (this.heat < hold) return false;
     this.gone = 0;
@@ -151,7 +153,7 @@ export class FlipWall {
     this.steps = this.fresh(); this.x = row.foot.x; this.y = row.foot.y; this.at = row.start ?? FOOT; this.it = this.waits(); this.sits();
   }
   private sits() { const q = this.row.show; this.due = false; this.lizard = q ? { phase: 'home', t: 9, x: q.x, y: q.y, x0: q.x, y0: q.y } : null; }
-  private fresh() { return this.row.steps.map((_, i) => new FlipStep(!this.row.black?.includes(i) && i !== this.row.start)); }
+  private fresh() { return this.row.steps.map((_, i) => new FlipStep(!this.row.black?.includes(i) && i !== this.row.start, !!this.row.holds?.includes(i))); }
   private waits(): BoulderRun | null { const i = this.row.boulder; return i === undefined ? null : { at: i, phase: 'away', t: 0, to: i, x: this.row.steps[i].x, y: this.row.steps[i].y - 900 }; }
   get beatS(): number { return this.easy ? BOULDER.beat.easy : BOULDER.beat.normal; }
   /** he has lost it often enough to be helped */
@@ -178,9 +180,9 @@ export class FlipWall {
     for (const s of this.steps) { s.gone = NaN; s.heat = 0; }
     if (this.row.start !== undefined && this.steps[this.row.start].red) this.steps[this.row.start].land();
     this.beat = NaN; this.began = false;
-    // (those he has left red first, then the lower ones)
+    // (those that do not hold him yet, then those he has left red, then the lower ones)
     for (let n = 2 * (this.row.eases ?? []).filter((k) => this.tries >= k).length - this.steps.filter((s) => s.hard).length; n > 0; n--) {
-      const S = this.row.steps, i = S.map((_, i) => i).filter((i) => i !== this.row.start && !this.row.far?.includes(i) && !this.steps[i].hard).sort((a, b) => +this.steps[b].red - +this.steps[a].red || S[b].y - S[a].y)[0];
+      const S = this.row.steps, i = S.map((_, i) => i).filter((i) => i !== this.row.start && !this.row.far?.includes(i) && !this.steps[i].hard).sort((a, b) => +this.steps[a].holds - +this.steps[b].holds || +this.steps[b].red - +this.steps[a].red || S[b].y - S[a].y)[0];
       if (i === undefined) break;
       Object.assign(this.steps[i], { hard: true, red: false, since: 0 });
     } this.it = this.waits(); this.sits(); this.toFoot(); this.done();

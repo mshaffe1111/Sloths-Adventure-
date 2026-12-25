@@ -218,7 +218,7 @@ export class FlipPiece implements StagePiece {
 
 const LOOK = { red: '#c9553a', deep: '#8f3322', glow: '#f3a35c', lava: '#b23a22', black: '#2c2c31', top: '#46464e', line: '#17171a', stone: '#74747c', edge: '#55555c', light: '#8e8e97' } as const;
 /** one step: its top's middle at (x, y) */
-function drawFlip(ctx: CanvasRenderingContext2D, x: number, y: number, s: { red: boolean; heat: number; gone: number; since: number; hard?: boolean }, hold: number, t: number, whole: boolean, a: number) {
+function drawFlip(ctx: CanvasRenderingContext2D, x: number, y: number, s: { red: boolean; heat: number; gone: number; since: number; hard?: boolean; holds?: boolean }, hold: number, t: number, whole: boolean, a: number) {
   const W = FLIP.w, half = W / 2, gone = !Number.isNaN(s.gone), hot = Math.min(1, s.heat / hold);
   const sinks = gone ? Math.min(1, s.gone / FLIP.sink) : 0, back = gone ? Math.max(0, (s.gone - FLIP.back + 0.2) / 0.2) : 1;
   const turn = Math.min(1, s.since / 0.16), was = ctx.globalAlpha;
@@ -228,6 +228,8 @@ function drawFlip(ctx: CanvasRenderingContext2D, x: number, y: number, s: { red:
   ctx.translate(x + (hot > 0.35 ? Math.sin(t * 46) * hot * 2.2 : 0), y + sinks * (1 - back) * 46 + (turn < 1 ? Math.sin(turn * Math.PI) * 7 : 0));
   ctx.lineWidth = 3;
   ctx.lineJoin = 'round';
+  // (a foot under it: it holds him, whatever its color)
+  if (s.hard || s.holds) { ctx.fillStyle = LOOK.black; ctx.strokeStyle = LOOK.line; ctx.beginPath(); ctx.moveTo(-half + 10, FLIP.thin - 4); ctx.lineTo(-13, FLIP.thin + 22); ctx.lineTo(13, FLIP.thin + 22); ctx.lineTo(half - 10, FLIP.thin - 4); ctx.closePath(); ctx.fill(); ctx.stroke(); }
   if (s.red) {
     // (soft: it bulges and breathes; under him it sags in the middle, and drips)
     const sag = hot * 13, b = 3 + Math.sin(t * 3) * 1.6;
@@ -245,8 +247,6 @@ function drawFlip(ctx: CanvasRenderingContext2D, x: number, y: number, s: { red:
     ctx.fillStyle = LOOK.glow;
     ctx.beginPath(); ctx.ellipse(0, 11 + sag * 0.7, half * 0.55, 4.5, 0, 0, 7); ctx.fill();
   } else {
-    // (stone for good: it has grown a foot, as the steps have that carry him up)
-    if (s.hard) { ctx.fillStyle = LOOK.black; ctx.strokeStyle = LOOK.line; ctx.beginPath(); ctx.moveTo(-half + 10, FLIP.thin - 2); ctx.lineTo(-13, FLIP.thin + 22); ctx.lineTo(13, FLIP.thin + 22); ctx.lineTo(half - 10, FLIP.thin - 2); ctx.closePath(); ctx.fill(); ctx.stroke(); }
     // (hard: a flat slab, square at its edges, two dry cracks in it)
     ctx.fillStyle = LOOK.black; ctx.fillRect(-half, 0, W, FLIP.thin);
     ctx.fillStyle = whole || s.hard ? '#6a6a74' : LOOK.top; ctx.fillRect(-half, 0, W, 6);

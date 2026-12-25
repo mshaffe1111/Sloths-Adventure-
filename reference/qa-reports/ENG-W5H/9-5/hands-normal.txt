@@ -3,19 +3,19 @@ child, has not found the jump
   five   half are done in 7 s, 9 of 10 in 18 s; tries lost 0 (9 of 10: 0); caught 0.0, burnt 0.0 a play; not in 3 minutes 0%
   hunt   half are done in 10 s, 9 of 10 in 36 s; tries lost 1 (9 of 10: 3); caught 1.0, burnt 0.1 a play; not in 3 minutes 0%
   jump   half are done in 24 s, 9 of 10 in 45 s; tries lost 1 (9 of 10: 4); caught 1.4, burnt 0.3 a play; not in 3 minutes 0%
-  lead   half are done in 27 s, 9 of 10 in 54 s; tries lost 1 (9 of 10: 4); caught 1.2, burnt 0.5 a play; not in 3 minutes 0%
-  last   half are done in 9 s, 9 of 10 in 27 s; tries lost 0 (9 of 10: 4); caught 0.8, burnt 0.6 a play; not in 3 minutes 0%
+  lead   half are done in 26 s, 9 of 10 in 53 s; tries lost 1 (9 of 10: 4); caught 1.4, burnt 0.0 a play; not in 3 minutes 0%
+  last   half are done in 9 s, 9 of 10 in 28 s; tries lost 0 (9 of 10: 4); caught 0.8, burnt 0.6 a play; not in 3 minutes 0%
 child, has found it
   three  half are done in 4 s, 9 of 10 in 4 s; tries lost 0 (9 of 10: 0); caught 0.0, burnt 0.0 a play; not in 3 minutes 0%
-  five   half are done in 7 s, 9 of 10 in 19 s; tries lost 0 (9 of 10: 0); caught 0.0, burnt 0.0 a play; not in 3 minutes 0%
+  five   half are done in 7 s, 9 of 10 in 18 s; tries lost 0 (9 of 10: 0); caught 0.0, burnt 0.0 a play; not in 3 minutes 0%
   hunt   half are done in 10 s, 9 of 10 in 37 s; tries lost 0 (9 of 10: 1); caught 0.5, burnt 0.0 a play; not in 3 minutes 0%
-  jump   half are done in 23 s, 9 of 10 in 40 s; tries lost 1 (9 of 10: 2); caught 0.7, burnt 0.2 a play; not in 3 minutes 0%
-  lead   half are done in 23 s, 9 of 10 in 53 s; tries lost 1 (9 of 10: 3); caught 0.8, burnt 0.4 a play; not in 3 minutes 0%
-  last   half are done in 6 s, 9 of 10 in 20 s; tries lost 0 (9 of 10: 2); caught 0.4, burnt 0.2 a play; not in 3 minutes 0%
+  jump   half are done in 23 s, 9 of 10 in 41 s; tries lost 1 (9 of 10: 3); caught 0.8, burnt 0.2 a play; not in 3 minutes 0%
+  lead   half are done in 20 s, 9 of 10 in 58 s; tries lost 0 (9 of 10: 3); caught 0.8, burnt 0.0 a play; not in 3 minutes 0%
+  last   half are done in 6 s, 9 of 10 in 21 s; tries lost 0 (9 of 10: 2); caught 0.5, burnt 0.2 a play; not in 3 minutes 0%
 grown, has found it
   three  half are done in 3 s, 9 of 10 in 4 s; tries lost 0 (9 of 10: 0); caught 0.0, burnt 0.0 a play; not in 3 minutes 0%
   five   half are done in 7 s, 9 of 10 in 13 s; tries lost 0 (9 of 10: 0); caught 0.0, burnt 0.0 a play; not in 3 minutes 0%
-  hunt   half are done in 15 s, 9 of 10 in 38 s; tries lost 0 (9 of 10: 1); caught 0.1, burnt 0.3 a play; not in 3 minutes 0%
+  hunt   half are done in 15 s, 9 of 10 in 43 s; tries lost 0 (9 of 10: 1); caught 0.1, burnt 0.3 a play; not in 3 minutes 0%
   jump   half are done in 15 s, 9 of 10 in 28 s; tries lost 0 (9 of 10: 1); caught 0.2, burnt 0.2 a play; not in 3 minutes 0%
-  lead   half are done in 29 s, 9 of 10 in 63 s; tries lost 1 (9 of 10: 3); caught 0.4, burnt 1.0 a play; not in 3 minutes 0%
+  lead   half are done in 27 s, 9 of 10 in 46 s; tries lost 0 (9 of 10: 1); caught 0.3, burnt 0.0 a play; not in 3 minutes 0%
   last   half are done in 6 s, 9 of 10 in 14 s; tries lost 0 (9 of 10: 1); caught 0.0, burnt 0.2 a play; not in 3 minutes 0%

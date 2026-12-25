@@ -17,7 +17,11 @@ const { read, begin, step: beat, RULES } = await import('../../tools/engine/flip
 const row = (pic: readonly string[], o: Partial<FlipRow> = {}) => wallOf(pic.map((l) => l.replaceAll('#', 'o')), 1000, 1000, o);
 /** one beat of the tool, with the longer stay beside a far step */
 interface Beat { black: number; he: number; it: number; clock: number; cold: number; caught?: boolean }
-const more = (w: any, s: Beat, to: number, R: any, slow = false): Beat | null => beat(w, s, to, slow && s.it >= 0 && w.all[s.it].includes(w.cells.findIndex((q: { ch: string }) => q.ch === 'x')) ? { ...R, every: BOULDER.slow } : R);
+const more = (w: any, s: Beat, to: number, R: any, slow = false): Beat | null => {
+  // (a step with a foot holds him red too: the tool lets him stand on black only)
+  const b = 1 << s.he; if (to === s.he && !(s.black & b) && w.holds & b) { const n = more(w, { ...s, black: s.black | b }, to, R, slow); return n && { ...n, black: n.black & ~b }; }
+  return beat(w, s, to, slow && s.it >= 0 && w.all[s.it].includes(w.cells.findIndex((q: { ch: string }) => q.ch === 'x')) ? { ...R, every: BOULDER.slow } : R);
+};
 /** the same where some steps are stone: whatever lands on them, they are black */
 const stone = (s: Beat | null, hard: number): Beat | null => (s && hard ? { ...s, black: s.black | hard } : s);
 /** from each of these beginnings: in how few beats it is done (Infinity: never); and how many safe places he can get himself into from which it never is */
@@ -34,7 +38,7 @@ const search = (w: any, begins: Beat[], R: any, slow = false, done = (s: Beat) =
   return { beats: b.map((i) => d[i]), places: q.length, stuck: alive.size };
 };
 /** a wall of the sketch as the tool has it: its boulder's own first step black too, where the sketch says so */
-const tool = (k: keyof typeof WALLS95) => { const w = read(WALLS95[k].join('\n')); if (k === 'hunt' || k === 'lead') w.black |= 1 << w.enter; return w; };
+const tool = (k: keyof typeof WALLS95) => { const w = read(WALLS95[k].join('\n')); if (k === 'hunt' || k === 'lead') w.black |= 1 << w.enter; if (k === 'lead') w.cells.forEach((q: { c: number }, i: number) => { if (q.c === 0 || q.c === 5) w.holds |= 1 << i; }); return w; };
 /** every coloring he can be sent back to: his first step is black */
 const colors = (w: any): number[] => [...Array(w.full + 1).keys()].filter((m) => m & (1 << w.start));
 const run = (w: FlipWall, s: number) => { for (let t = 0; t < s; t += DT) w.step(DT); };
@@ -155,7 +159,7 @@ test('the boulder as it runs is the boulder of the tool: 150 plays by chance on 
       // (that one is there before he begins, and the lizard has been on it; or he knows, and its landing has turned its step)
       if (k === 'hunt') { run(f, 4); assert.equal(f.it!.phase, 'sits'); s.it = w.enter; if (f.knows) s.black &= ~(1 << w.enter); }
       for (let n = 0; n < 40; n++) {
-        const opts: number[] = [...w.his[s.he], ...(n && (s.black >> s.he) & 1 && rnd() < 0.3 ? [s.he] : [])], to = opts[Math.floor(rnd() * opts.length)], was = s;
+        const opts: number[] = [...w.his[s.he], ...(n && ((s.black | w.holds) >> s.he) & 1 && rnd() < 0.3 ? [s.he] : [])], to = opts[Math.floor(rnd() * opts.length)], was = s;
         s = stone(more(w, s, to, R, help === 2), hard)!; if (help === 2) f.asked = BOULDER.asks;
         // (he stands where it comes down: the tool counts whole beats there, the game does not wait for them)
         if (was.it < 0 && was.clock + 1 >= RULES.enters && s.he === w.enter) break;
@@ -213,6 +217,14 @@ test("nobody has to guess that he may jump on it: as the wall is there the lizar
   hop(w, UL); until(() => w.it!.at !== r.boulder); assert.ok(w.steps[w.it!.at].red);
   const m = new FlipWall(r); m.knows = true; run(m, 4); assert.ok(!m.says.includes('shows') && m.it!.phase === 'sits', 'he knows: nobody shows him');
   assert.equal(wall95('jump').tell?.after, 2); assert.equal(wall95('hunt').tell, undefined);
+});
+
+test('where he has to wait for it he may: the outermost steps of the fifth wall hold him red too, as long as he likes; they turn like any other', () => {
+  const r = wall95('lead'), X = r.steps.map((q) => q.x), left = X.indexOf(Math.min(...X)); assert.equal(r.holds!.length, 2); assert.ok(!r.holds!.some((i) => r.far!.includes(i) || i === r.start));
+  const w = new FlipWall(r), low = r.steps.findIndex((q, i) => q.x === (X[left] + X[r.start!]) / 2 && !r.far!.includes(i)); w.it = null;
+  const go = (i: number) => { const a = w.place(w.at), b = r.steps[i]; w.flick(b.x - a.x, b.y - a.y); run(w, FLIP.hop + 0.05); assert.equal(w.at, i); };
+  go(low); go(left); assert.ok(w.steps[left].red); run(w, 9); assert.equal(w.at, left); assert.equal(w.steps[left].heat, 0);
+  go(low); go(left); assert.ok(!w.steps[left].red, 'landed on again: black'); go(low); run(w, 2.5); assert.ok(w.steps[low].red ? w.sank === 1 : w.sank === 0);
 });
 
 test('a far step not turned for 40 s: beside it the boulder stays a beat longer, and looks at it first', () => {
