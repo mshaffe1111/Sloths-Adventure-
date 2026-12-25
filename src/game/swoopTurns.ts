@@ -8,6 +8,7 @@
 import { SKETCH } from './swoopArt.ts';
 import { SHE, type Crest } from './swoop.ts';
 import { drawCover } from './swoopEnds.ts';
+import { dozerReady, paintDozer, paintDust, paintPuff } from './swoopDozer.ts';
 
 export const TURN = {
   /** she lies so far to each side of her middle, and is so high (px) */
@@ -75,10 +76,11 @@ export class Turner {
 }
 
 /** her, in gray: the small ones' mother, three of them wide. `on` 0 to 1: him on her belly */
-export function drawTurner(ctx: CanvasRenderingContext2D, q: Turner, t: number, on: number): void {
+export function drawTurner(ctx: CanvasRenderingContext2D, q: Turner, t: number, on: number, flat = true): void {
   const T = TURN, y = q.c.y, awake = t - q.woke < 1.5, sigh = q.sigh, breath = awake ? 0 : Math.sin(t * 1.5) * 0.03;
   // (the sigh: in, high and long, then out all at once)
   const full = sigh < 0.7 ? Math.sin((sigh / 0.7) * Math.PI * 0.5) : Math.cos(((sigh - 0.7) / 0.3) * Math.PI * 0.5), u = q.over, roll = q.what === 'rolls' && u < 1 ? u : 0, soft = q.down < 0.9 ? Math.exp(-6 * q.down) * Math.cos(20 * q.down) * 0.24 : 0;
+  if (!flat && dozerReady()) { paintPuff(ctx, q, t); paintDozer(ctx, q, t, on, full * (sigh ? 1 : 0), roll, soft, t - q.smiles < 2.2); paintDust(ctx, q, sigh); return; }
   ctx.save(); ctx.translate(q.x, y + 8 - Math.sin(roll * Math.PI) * 24);
   ctx.scale(1 - 0.05 * full + soft + 0.08 * on - 0.16 * Math.sin(roll * Math.PI), 1 + 0.2 * full + breath - soft - 0.26 * on + 0.2 * Math.sin(roll * Math.PI));
   ctx.translate(0, -T.high / 2); ctx.rotate(roll * Math.PI * 2 * q.side); ctx.translate(0, T.high / 2);

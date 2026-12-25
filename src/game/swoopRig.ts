@@ -17,9 +17,9 @@ const FURL = 0.1;
 export const RIG_OVER = HANG + LEAF.top[1] + 14;
 
 /** the leaf from his hands at (0, 0), its top up the page: `o` how far it is open (0 a furled umbrella, 1 open, more: stretched), `apart` his hands' half distance, `turn` how far they are turned under it (radians) */
-export function drawCanopy(ctx: CanvasRenderingContext2D, o: number, apart: number, flap = 0, turn = 0) {
+export function drawCanopy(ctx: CanvasRenderingContext2D, o: number, apart: number, flap = 0, turn = 0, /** its stems (paintCanopy) */ held = 1) {
   const { rib, top, out } = LEAF, a = out[0] + (out[1] - out[0]) * o, w = rib * Math.sin(a), h = top[0] + (top[1] - top[0]) * o, r = h - rib * Math.cos(a), d = h - r, k = Math.max(0, Math.min(1, o));
-  if (canopyReady()) return paintCanopy(ctx, o, w, h, r, apart, flap, turn);
+  if (canopyReady()) return paintCanopy(ctx, o, w, h, r, apart, flap, turn, held);
   ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   // the far side of the bowl, seen from under
   ctx.beginPath(); ctx.ellipse(0, -r - 2, w * 0.97, 1 + 11 * k, 0, 0, Math.PI * 2); ctx.fillStyle = '#24502a'; ctx.fill();

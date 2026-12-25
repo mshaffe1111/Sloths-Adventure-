@@ -2,7 +2,7 @@
  * swoopArt — the treetops he flies over (swoop.ts; ENG-SWIM). GRAY STAND-INS, code-drawn, to be painted if the flying is fun: one picture a wave, baked once, stamped.
  */
 import { bedsOn, crestsOf, SWOOP_ENDS, treetopsOf, type Crest, type SwoopRow, type Treetops } from './swoop.ts';
-import { hemReady, layHem } from './swoopTops.ts';
+import { hemReady, layBehind, layGaps, layHem } from './swoopTops.ts';
 import { farReady, paintWindow, sheStands } from './swoopFar.ts';
 import { glow } from './swoopGlow.ts';
 import { greatReady, paintBed, paintGreat } from './swoopGreat.ts';
@@ -29,6 +29,7 @@ function bake(r: SwoopRow): Pic[] {
     pic.width = Math.ceil((x1 - x0) * DENSITY); pic.height = Math.ceil((y1 - y0) * DENSITY);
     const g = pic.getContext('2d')!;
     g.scale(DENSITY, DENSITY); g.translate(-x0, -y0);
+    if (hemReady()) layBehind(g, T, c, x0, x1);
     g.fillStyle = hemReady() ? `rgb(${NIGHT.join()})` : DEEP; g.beginPath(); g.moveTo(x0 - 5, y1);
     // (in paint the dark keeps so far from the edge whichever way it lies, measured across it: straight down, it stood as black nicks between the leaves of a steep side and left the foot of a dip open)
     const inside = (x: number): number => { let y = -1e9; for (let u = -INSIDE; u <= INSIDE; u += 4) y = Math.max(y, T.at(x + u) + Math.sqrt(INSIDE * INSIDE - u * u)); return y; };
@@ -44,7 +45,7 @@ function bake(r: SwoopRow): Pic[] {
         for (const [at, a] of [[0, 0], [0.07, 0.03], [0.2, 0.3], [0.36, 0.56], [0.6, 0.76], [1, 0.92]] as const) n.addColorStop(at, `rgba(${r0}, ${g0}, ${b0}, ${a})`);
         g.fillStyle = n; g.fillRect(x, y0, 16, y1 - y0);
       }
-      const n = g.createLinearGradient(0, y1 - 200, 0, y1 - 4); n.addColorStop(0, `rgba(${r0}, ${g0}, ${b0}, 0)`); n.addColorStop(1, `rgb(${r0}, ${g0}, ${b0})`); g.fillStyle = n; g.fillRect(x0 - 5, y1 - 200, x1 - x0 + 10, 200);
+      const n = g.createLinearGradient(0, y1 - 200, 0, y1 - 4); n.addColorStop(0, `rgba(${r0}, ${g0}, ${b0}, 0)`); n.addColorStop(1, `rgb(${r0}, ${g0}, ${b0})`); g.fillStyle = n; g.fillRect(x0 - 5, y1 - 200, x1 - x0 + 10, 200); g.globalCompositeOperation = 'source-over'; layGaps(g, T, c, x0, x1);
       out.push({ c: pic, x0, x1, y0, y1 }); continue;
     }
     // the wood inside: more leaves, darker the deeper, till it is only dark (a black block took half an upright picture)

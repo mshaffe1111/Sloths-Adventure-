@@ -66,7 +66,7 @@ export function swoopRow(what: SwoopWay = 'six', s: Setting = 'normal'): SwoopRo
   if (what === 'whole') return { ...row, ...NIGHT };
   if (what !== 'level' && what !== 'painted') return row;
   // (one wave more, before the others; and the foot of the wood, far under the last bed and well past the hill behind it)
-  const all: SwoopRow = { ...row, ...NIGHT, shadow: NIGHT.shadow + 1, window: NIGHT.window + 1, first: { spring: 20 }, walk: true }, c = crestsOf(all), end = c[c.length - 1];
+  const all: SwoopRow = { ...row, ...NIGHT, shadow: NIGHT.shadow + 1, window: NIGHT.window + 1, first: { spring: 20 }, walk: true, woods: [[5, 'fan'], [9, 'roof'], [16, 'needle']] }, c = crestsOf(all), end = c[c.length - 1];
   return { ...all, foot: { x: end.x + end.flat[1] + 2400, y: end.y + 800 } };
 }
 export function swoopToyLayout(s: Setting, what: SwoopWay = 'whole'): DirectLayout {
