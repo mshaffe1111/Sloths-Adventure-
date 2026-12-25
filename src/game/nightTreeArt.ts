@@ -6,13 +6,13 @@
 import { NEST } from './cradle.ts';
 import { BEASTS, boughY, HIS, topOf, TREE, type Beast, type Hollow, type NightTree } from './nightTree.ts';
 
-const G = { night: '#23252f', star: '#6d7080', moon: '#8d90a0', leaf: '#2d303c', leaf2: '#343846', inside: '#31333f', grain: '#3a3c49', bark: '#555866', bark2: '#626574', barkDark: '#434552', hole: '#14151b', rim: '#7d8090',
+export const G = { night: '#23252f', star: '#6d7080', moon: '#8d90a0', leaf: '#2d303c', leaf2: '#343846', inside: '#31333f', grain: '#3a3c49', bark: '#555866', bark2: '#626574', barkDark: '#434552', hole: '#14151b', rim: '#7d8090',
   bough: '#a9acb9', boughTop: '#c9ccd6', boughUnder: '#6b6e7d', ground: '#3f424e', groundTop: '#7d8090', edge: '#17181f', eye: '#fff3c4', cream: '#eceef4', blanket: '#7f8a86', blanket2: '#96a19d', log: '#9b9eac', logEnd: '#d5d8e1', root: '#4b4e5b' } as const;
-const FUR: Readonly<Record<Beast['kind'], { body: string; pale: string; dark: string }>> = { tayra: { body: '#9a9dac', pale: '#eceef4', dark: '#5d6070' }, ocelot: { body: '#c3c6d1', pale: '#f0f1f6', dark: '#4a4c5a' }, harpy: { body: '#a6a9b7', pale: '#f0f1f6', dark: '#5d6070' } };
+export const FUR: Readonly<Record<Beast['kind'], { body: string; pale: string; dark: string }>> = { tayra: { body: '#9a9dac', pale: '#eceef4', dark: '#5d6070' }, ocelot: { body: '#c3c6d1', pale: '#f0f1f6', dark: '#4a4c5a' }, harpy: { body: '#a6a9b7', pale: '#f0f1f6', dark: '#5d6070' } };
 const TAU = Math.PI * 2;
-type C = CanvasRenderingContext2D;
-const oval = (c: C, x: number, y: number, a: number, b: number, f: string, turn = 0) => { c.fillStyle = f; c.beginPath(); c.ellipse(x, y, Math.max(0.1, a), Math.max(0.1, b), turn, 0, TAU); c.fill(); };
-const line = (c: C, pts: ReadonlyArray<readonly [number, number]>, w: number, s: string) => { c.strokeStyle = s; c.lineWidth = w; c.lineCap = c.lineJoin = 'round'; c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke(); };
+export type C = CanvasRenderingContext2D;
+export const oval = (c: C, x: number, y: number, a: number, b: number, f: string, turn = 0) => { c.fillStyle = f; c.beginPath(); c.ellipse(x, y, Math.max(0.1, a), Math.max(0.1, b), turn, 0, TAU); c.fill(); };
+export const line = (c: C, pts: ReadonlyArray<readonly [number, number]>, w: number, s: string) => { c.strokeStyle = s; c.lineWidth = w; c.lineCap = c.lineJoin = 'round'; c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke(); };
 
 /** how far up the bough of storey `up` is thrown at x now: it jumps where his head hit it, and the jump runs out along it */
 export function boughLift(t: NightTree, up: number, x: number): number {
@@ -22,12 +22,12 @@ export function boughLift(t: NightTree, up: number, x: number): number {
 }
 
 /** a z going up, `u` 0..1 */
-function zed(c: C, x: number, y: number, s: number, u: number) {
+export function zed(c: C, x: number, y: number, s: number, u: number) {
   c.globalAlpha = Math.max(0, Math.min(1, u * 5, (1 - u) * 2.2)); const q = s * (0.7 + 0.6 * u), X = x + Math.sin(u * 5) * 6 + u * 10, Y = y - u * 46;
   line(c, [[X - q, Y - q], [X + q, Y - q], [X - q, Y + q], [X + q, Y + q]], 3.4, G.cream); c.globalAlpha = 1;
 }
 /** both eyes at (x, y), `gap` apart: wide open, half, shut, or cross */
-function eyes(c: C, x: number, y: number, gap: number, r: number, open: number, look: number, cross = false) {
+export function eyes(c: C, x: number, y: number, gap: number, r: number, open: number, look: number, cross = false) {
   for (const s of [-1, 1]) {
     const X = x + s * gap / 2;
     if (open < 0.15) { line(c, [[X - r, y], [X, y + r * 0.6], [X + r, y]], 2.4, G.edge); continue; }
@@ -153,7 +153,7 @@ function hollow(c: C, t: NightTree, h: Hollow, i: number, time: number, up = fal
 }
 
 export function drawNightTree(c: C, t: NightTree, v: { x: number; y: number; w: number; h: number; zoom: number }, time: number, him: { x: number; y: number }) {
-  const r = t.r, l = r.x, R = r.x + r.w, F = r.floor, top = boughY(r, topOf(r)), vw = v.w / v.zoom, vh = v.h / v.zoom, S = TREE.side;
+  const r = t.r, l = r.x, R = r.x + r.w, F = r.floor, top = boughY(r, topOf(r)), vw = v.w, vh = v.h, S = TREE.side;
   c.fillStyle = G.night; c.fillRect(v.x - 40, v.y - 40, vw + 80, vh + 80);
   // the night: stars, and the moon; the wood far behind
   c.fillStyle = G.star; c.beginPath();
