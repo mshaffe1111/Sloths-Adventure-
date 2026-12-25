@@ -1,3 +1,19 @@
+# 4:01 PM, 12-25: one commit on 0.10.26's tree; the record is taken; last tests running, NOT handed over yet
+
+**The commit: a414aa8e63dab35bbd488091f47aa9c23d81754f** on t-eng-w6a-26's b0aaca573ae7bc204082b8527260d77535f655fe (`held-thumb-one.patch`, `held-thumb-one.bundle`; the patch on that hash gives the same tree). Out again by one revert, the record with it. ENG-BOTS2's waitRise proof and pond cure are in the base, not in it.
+
+| Check | On | Result |
+|---|---|---|
+| THE RECORD, once | a48a1df02 (the same code without the pond, which 1-1 has none of) | passes: the expert 80 put-backs in 160 runs, 0.50 on the bound 0.50; 29 of the old 200 runs moved; no life, all finish, five verdicts as before |
+| Files that load the engine | 77c60ea29 (held thumb on 9cb9895cc) | the old 716 but tierBots, and the 46 missed ones that play the game: green, but validate.test.ts (the same 4 red without this change, R-165.139). The other 529: running |
+| 2-2 with the pond cure, with and without the held thumb, Normal | the final code | expert, layouts 41 to 160: 166 lives without, 168 with; 1 to 40: 38 and 73 (luck: the first try after a loss is lost again in 33 % and 32 %); child 100 and 107, middle 70 and 71, 40 layouts each |
+| A pond fall is counted once | the final code | 15 of 15, each with one set-down, 'loss' |
+| 7-2, 7-4, expert, 20 runs each | a48a1df02 against e004d8098 | the same (a weak witness: he is rescued there again and again) |
+| Generality, known lists, pictures | a414aa8e6 | PASS |
+| Draw check, lock | a414aa8e6 | NOT RUN yet (PASS and 102 of 102 on the earlier hashes below) |
+
+**Correction:** "the 716 files that play the engine" below was picked by names and missed those that load it as './engine'. By imports (`reach.py.txt`) it is 1,287.
+
 # 1:21 PM, 12-25: every check has run once; it waits for tonight's tree (the NEXT release)
 
 **The hash to put on it: 104f7f71d9409af39c9661eb8ed6c87086851339** (`held-thumb-4.bundle`, branch `lift-again-2`, on ba7b38f7f52df578a533ee403cdec70e392f3f44).
