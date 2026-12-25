@@ -6,12 +6,12 @@
 
 | | Old hand, old engine | New hand, the cure |
 |---|---|---|
-| Put-backs | 56 (0.467 a run) | 55 (0.458 a run) |
-| Of those, missed again at once at the same gap | 19 (34%) | 17 (31%) |
+| Put-backs | 57 (0.475 a run; I first wrote 56: my counter missed one that set him down further on; corrected 8:07 PM) | 55 (0.458 a run) |
+| Of those, missed again at once at the same gap | 19 (33%) | 17 (31%) |
 | Layouts 41-80 / 81-120 / 121-160, a run | 0.53 / 0.38 / 0.53 | 0.55 / 0.35 / 0.47 |
 | Rescues; not finished | 0; 0 | 0; 0 |
 
-113 layouts the same count, 2 more, 5 fewer; the mean difference is -0.017 a run, give or take 0.026. So the game did not get harder for the expert: the 25 on layouts 1 to 40 is chance. **And the old side itself fails the bound of 0.5 on two of these three forties (0.53):** forty runs are too few for a bound that near. All 160 together: old 74 (0.463), new 80 (0.500, just on the bound). The bound is not touched.
+113 layouts the same count, 2 more, 5 fewer; the mean difference is -0.017 a run, give or take 0.026. So the game did not get harder for the expert: the 25 on layouts 1 to 40 is chance. **And the old side itself fails the bound of 0.5 on two of these three forties (0.53):** forty runs are too few for a bound that near. All 160 together: old 75 (0.469), new 80 (0.500, just on the bound). The bound is not touched.
 
 **By their own hand (the lead's ruling):** the teaching pool, the teaching river and 8-1's bats are now losses; a World 5 room's door and 7-6's falling hall are ways. All five are in `setDowns.test.ts`, and a held thumb at a pool is tested on the engine: one splash, then he stands. `hall.test.ts` "nobody is left behind": its hand lifts and pushes again after a fall, no bound changed. The three files: 62 of 62.
 
