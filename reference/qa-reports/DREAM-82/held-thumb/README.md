@@ -1,4 +1,4 @@
-# 4:01 PM, 12-25: one commit on 0.10.26's tree; the record is taken; last tests running, NOT handed over yet
+# 4:01 PM, 12-25: one commit on 0.10.26's tree; the record is taken; handed to ENG-W6A at 4:20 PM
 
 **The commit: a414aa8e63dab35bbd488091f47aa9c23d81754f** on t-eng-w6a-26's b0aaca573ae7bc204082b8527260d77535f655fe (`held-thumb-one.patch`, `held-thumb-one.bundle`; the patch on that hash gives the same tree). Out again by one revert, the record with it. ENG-BOTS2's waitRise proof and pond cure are in the base, not in it.
 
@@ -10,7 +10,9 @@
 | A pond fall is counted once | the final code | 15 of 15, each with one set-down, 'loss' |
 | 7-2, 7-4, expert, 20 runs each | a48a1df02 against e004d8098 | the same (a weak witness: he is rescued there again and again) |
 | Generality, known lists, pictures | a414aa8e6 | PASS |
-| Draw check, lock | a414aa8e6 | NOT RUN yet (PASS and 102 of 102 on the earlier hashes below) |
+| My own tests, the ponds, Dot, 5-1, 7-2, 7-4, 7-6, the bots' record replayed: 31 files, 534 tests | a414aa8e6 | all green |
+| 2-2's first deep pond on the built page, by touch, the thumb never lifted through three falls, upright and sideways (`pond-held-on-the-page.mjs`, `pond-upright.jpg`, `pond-sideways.jpg`) | a414aa8e6 | he stands (0 px in 3.3 s) each time; "Lift your thumb. Then push again." comes at 0.77 to 0.83 s; after the new push Dot's "Don't stop on the pads. Keep hopping!" comes back. In one still he is away: his usual blink after a put-back |
+| Draw check, lock, clipcheck | a414aa8e6 | NOT RUN by me; ENG-W6A runs the lock and the draw gate on the joined tree (PASS and 102 of 102 on the earlier hashes below) |
 
 **Correction:** "the 716 files that play the engine" below was picked by names and missed those that load it as './engine'. By imports (`reach.py.txt`) it is 1,287.
 
