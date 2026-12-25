@@ -23,7 +23,7 @@ def shut(img, left=True, right=True):
 HEAD = [(238, 10), (290, 5), (330, 40), (400, 10), (440, -10), (490, 10), (520, 80), (590, 120), (585, 235), (540, 262), (495, 292), (440, 300), (380, 298), (332, 286), (292, 268), (270, 240), (254, 190), (262, 120), (246, 60)]
 def figure(state, nod, sink, big=1.):
     a = A.copy(); head = a.copy()
-    if state != 'awake': shut(head, True, state == 'asleep')
+    if state != 'awake': shut(head, state != 'peek', True)  # (the near eye is the one that opens: the far one was a dot at phone size)
     m = poly(HEAD, .7); tail = poly([(-20, 40), (258, 60), (262, 120), (254, 190), (262, 236), (225, 330), (-20, 330)], .3); m = m * (1 - tail)
     head[..., 3] *= m; body = a.copy(); body[..., 3] *= 1 - m
     l, n = nd.label(body[..., 3] > 60); keep = nd.binary_dilation(l == 1 + int(np.argmax(nd.sum(l > 0, l, range(1, n + 1)))), iterations=2); body[..., 3] *= keep
@@ -49,7 +49,7 @@ def small(a, tall):
     a = np.dstack([a[..., :3] * a[..., 3:] / 255, a[..., 3]]).astype(np.float32); k = tall * HI / 420; a = cv2.resize(a, None, fx=k, fy=k, interpolation=cv2.INTER_AREA); a[..., :3] /= np.maximum(a[..., 3:] / 255, 1e-3); return np.clip(a, 0, 255).round().astype(np.uint8)
 parts = {}
 for who, tall, big in (('mum', 70, 1.), ('kid', 50, 1.12)):
-    for st, nod, sink in (('asleep', 24, 21), ('peek', 21, 19), ('awake', 0, 0)): parts[f'{who}-{st}'] = small(moon(figure(st, nod, sink, big)), tall)
+    for st, nod, sink in (('asleep', 24, 21), ('peek0', 19, 16), ('peek1', 12, 8), ('peek2', 4, -2), ('peek3', -4, -7), ('awake', 0, 0)): parts[f'{who}-{st}'] = small(moon(figure(st[:4] if st[:4] == 'peek' else st, nod, sink, big)), tall)
 # the blanket: 4-3's broad leaf without its note, its bow and its stalk
 L = np.asarray(Image.open(root + '/src/assets/w4-43/leaf-open.webp').convert('RGBA')).astype(np.float32); h, w = L.shape[:2]; m = np.zeros((h, w), np.uint8); cv2.fillPoly(m, [np.array([(108, 58), (150, 44), (170, 84), (128, 106)])], 255)
 L[..., :3] = cv2.inpaint(L[..., :3].astype(np.uint8), cv2.dilate(m, np.ones((5, 5))), 7, cv2.INPAINT_TELEA); k = np.zeros((h, w), np.uint8); cv2.fillPoly(k, [np.array([(70, -5), (310, -5), (310, 150), (95, 150), (104, 100), (96, 86), (70, 70)])], 255); L[..., 3] *= nd.gaussian_filter(k / 255., .6)
