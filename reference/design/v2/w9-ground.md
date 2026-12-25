@@ -1,6 +1,6 @@
 # World 9: the ground the pitches stand on (SCOUT-W7, Fri 12-25, for the lead)
 
-For the four writers. Matt's nine picks come on top of this, **and his card wins where the two fight.** *(Draft)* = mine, not ruled. The rest was ruled on 12-23 or is built. Nothing of World 9 has been played.
+For the four writers. Matt's nine picks come on top of this, **and his card wins where the two fight.** **All of it is ruled by the lead (12-23, and 12-25, 1:35 PM) or built.** Nothing of World 9 has been played.
 
 **The question under all nine, never said aloud: "Who is it for?"** Everybody in this mountain is making something for somebody who doesn't know it. At the top the Drake asks it aloud, about the wrong thing: "What is that? On your wrist. It glows. Is it for me?" *(built)*
 **The law: nobody in this mountain is bad. They are hot, or they are shy.** Only the place burns.
@@ -22,9 +22,9 @@ For the four writers. Matt's nine picks come on top of this, **and his card wins
 | **Heat** | Pokey goes pink, then red. On his face and ears, never a gauge | hot ground warms him, running warms him faster. Red: he plops down and fans himself. It costs time, never a heart |
 | **Shade** | blue ground, cool | he is himself again at once. Always the next one in sight |
 | **Crust** | black and flat: it holds. Cracked and ticking: soon. Bright and moving: lava | it hardens and it melts. Told apart by shape and movement, not only by color. Lava costs a heart |
-| **His gaze** *(draft)* | a warm light from high above, sliding over the ground | **where he looks, it gets hot. Stand still, and he looks away: he's shy.** The same with the sound: he practises up there, and stops when you stop |
+| **His gaze** | a warm light from high above, sliding over the ground | **where he looks, it gets hot. Stand still, and he looks away: he's shy.** The same with the sound: he practises up there, and stops when you stop |
 
-**The two rules pull against each other, and that is World 9** *(draft)*: **the ground says "go!", his eye says "stand still!"** The gaze has never been played: only its name is in the code.
+**The two rules pull against each other, and that is World 9: the ground says "go!", his eye says "stand still!"** The gaze has never been played: only its name is in the code.
 
 ## What each level has to teach the next
 | | Its job, whatever the game | What it hands on |
@@ -32,7 +32,7 @@ For the four writers. Matt's nine picks come on top of this, **and his card wins
 | **9-1** Pepper Air, pink dawn | heat and shade, on safe ground. The pot | somebody big clears his throat, far up |
 | **9-2** Rising Heat, morning | heat comes from BELOW and rises; steam carries him. Smoke rings from above: badly made, then better. **Somebody is there** | one perfect ring over the valley |
 | **9-3** Ember Canopy, noon | crust, and things that hold only once. First real lava under him | he can trust what is black, for a moment |
-| **9-4** The Drake's Doorstep, ember light. **THE BREATH, and the heart** | his gaze, and his fire coming over. **The last stretch has to be** *(draft)***: one coal, slow; tap it back; it comes again.** Whoever is there is playing | he hits the last one over, softly, and looks back once |
+| **9-4** The Drake's Doorstep, ember light. **THE BREATH, and the heart** | his gaze, and his fire coming over. **The last stretch is one coal, slow; tap it back; it comes again.** Whoever is there is playing | he hits the last one over, softly, and looks back once |
 | **9-5** Lava Steps, red afternoon. **THE SPIKE** | crust at full speed, with a plan. No jokes | the top; dusk; then Pell's lantern scene |
 | **9-6** Ash Fields, ash falling | everybody else is hot too. Not beating them, cooling them | they all lie in the shade, asleep |
 | **9-7** Vent Riding, dusk | the mountain breathes out and in. **He is asleep up there:** the one level where he doesn't answer | the way down, and thread |
@@ -47,7 +47,7 @@ The fight is their game: **keep the coal going, until it is time to stop.** The 
 4. **Fire that comes high, low, left, right,** always with a shadow where it will land (9-4).
 5. **Somebody up there, all along:** rings (9-2), cough (9-1), snore (9-7), notes (9-9). Without them the end is only a dragon.
 
-**A hole to close:** 9-10's second round stands on five steps he pours himself with the pot. That was 9-3's old game, and it isn't on a card any more. Either a level still teaches pouring, or round 2 uses 9-5's crust. **I'd use the crust.** *(Draft, the lead decides.)*
+**Ruled:** nobody pours steps any more. 9-10's second round stands on **9-5's crust,** so 9-5 has to teach it.
 
 ## Already in the game, and it stays
 "A visitor!" ... "Intruder." (said once, before 9-1) · the doormat, WELCOME, then smaller, GO AWAY (9-4) · Dot: "When he says 'Visitor,' don't answer. When he says 'Intruder,' really don't answer." (9-4) · her envelope corner (9-6) · the stopwatch (Vent Riding), the album (9-8), Meeca's note (9-2), the snail on the ground (9-3).
