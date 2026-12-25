@@ -26,10 +26,10 @@ export function inWindow(t: number, seen: number): InWindow {
   const n = t - seen, a = walks(seen), stops = Math.min(1, n / Q.stops), at = a + (walks(seen + Q.stops * 0.5) - a) * stops * (2 - stops), gone = Math.max(0, Math.min(1, (n - Q.stops - Q.turns - Q.looks) / Q.goes));
   return { at: at + gone * gone * (at < 0.5 ? -0.75 : 0.75), turned: Math.max(0, Math.min(1, (n - Q.stops) / Q.turns)) * (1 - gone), there: gone < 1 ? 1 : 0, steps: n < Q.stops };
 }
-/** the tree beyond the crown and the window in it, always lit, as high as his own eyes (sideways the time bar hangs over anything higher) */
+/** the tree beyond the crown and the window in it, always lit, its sill a little under his feet (sideways the time bar hangs over anything higher) */
 export function drawNearWindow(ctx: CanvasRenderingContext2D, c: Crest, t: number, w: Watcher, flat: boolean): void {
   const f = inWindow(t, w.seen), W = 58, H = 88;
-  ctx.save(); ctx.translate(c.x + c.flat[1] + 250, c.y + 4);
+  ctx.save(); ctx.translate(c.x + c.flat[1] + 250, c.y + 34);
   ctx.fillStyle = flat ? SKETCH.far : '#141d2b'; ctx.beginPath(); ctx.moveTo(-104, 1100); ctx.quadraticCurveTo(-88, 90, -122, -150); ctx.quadraticCurveTo(0, -270, 122, -150); ctx.quadraticCurveTo(88, 90, 108, 1100); ctx.fill();
   for (const [r, a] of [[150, 0.08], [112, 0.1], [80, 0.12]] as const) { ctx.fillStyle = `rgba(255, 205, 110, ${a})`; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill(); }
   const pane = () => { ctx.beginPath(); ctx.moveTo(-W, H / 2); ctx.lineTo(-W, -H / 2 + 26); ctx.quadraticCurveTo(-W, -H / 2 - 16, 0, -H / 2 - 16); ctx.quadraticCurveTo(W, -H / 2 - 16, W, -H / 2 + 26); ctx.lineTo(W, H / 2); ctx.closePath(); };

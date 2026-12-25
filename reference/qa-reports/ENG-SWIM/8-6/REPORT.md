@@ -3,6 +3,15 @@
 On Matt's phone: the fifth hash, 7:16 PM, code `2a9d450144951fb69a2edbb18e5c0d0ad9dd1605` on t-eng-swim. The section just below is newer and not on his phone. Page: `python3 tools/testlink/build.py --toy w86`. It opens on the PLAIN GRAY SKETCH (no paint, no bar, no hearts); the switch has six empty waves, landing alone, on and on, and the whole flight on the painted wood for the workshop.
 Pictures: `last-bed.webp` (from the last crest to the end, both ways up), `dips-sideways.webp` (the two dips with sleepers, the phone turned), `sketch-upright.webp`, `sketch-sideways.webp`, `whole-upright.webp` (painted, the big shadow still a butterfly in it), `parachute.jpg`. Numbers: `hands.txt`.
 
+## ART-W6's paint is in: the great trunk, the bed, the bough, the far tree (9:45 PM)
+cf2a8ae56 joined on a4bae4265. `painted-upright.webp`, `painted-sideways.webp` are new: the same flight from the brink to the door.
+- **The bough moves right:** seen frame by frame at the first family. It gives a little as he stands on it, whips up under him as he leaps, swings out in about a second.
+- **The giving before the lit hollow** is the best picture of the painted level.
+- **The near window of the quiet place moved down 30 px:** sideways its whole frame hangs clear of the board where he stands. Its paint is still mine and gray; ART-W6 has the order and times of what the figure does.
+- **Upright the painted world is about a quarter darker where he flies** than sideways: World 8's own shade along the picture's edges (the same in all its levels), and upright he flies near the left edge. Not touched: it is the world's look.
+- **Still to go:** World 8's glowing mounds, lamps and mushrooms at the brink, by the last bed and at the foot (ENG-W89 builds that switch), the mast, the foot of the wood, the near window.
+- Tests: 38 files (every test that reads the pieces' folder, owns the thumbs or knows this flight): 365 pass, 0 fail. Not run: drawcheck, frame time.
+
 ## The way on and off, put right (9:39 PM)
 W8-PITCH-2 on a3e142cf0: the first hold after he picks up the leaf does nothing; and four things about the ending. The lead: all of it. Pictures: `ending.webp`.
 - **The first hold flies him.** The cause: the thumb he ran in with was waited for, and the touch layer only tells of a thumb that was there before once it MOVES. Lifted without a tremble, its lift was never told, and the next thumb was taken for the old one. Now nobody waits for it: the touch layer says of a finger that it lay there already (one new word in `touchGestures.ts`, which nobody else reads), and any finger that comes down after he has the leaf is a hold.
