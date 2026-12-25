@@ -16,7 +16,7 @@ export const WOOD = {
   /** how far a word is heard (px): his, and hers */
   hears: { him: 520, dot: 860 },
   /** the bloom: his feet hang so far under it (px); he catches it so near, sideways and up or down; he hangs there by himself, thumb or no thumb, as on every vine in the game (the lead, 12-24, 9:50 PM); it takes him again no sooner than this (s). A flick swings him off that way, so far beyond the hole's edge (px), so long (s) and so high (px); not the second flick of the jump that brought him (s). A pull down drops him */
-  bloom: { feet: 128, near: [44, 118], again: 1, swing: { past: 62, long: 0.6, high: 96, not: 0.45 }, /** nobody calls: they come over him by themselves after so long (s), so one thumb is enough; and back over her, who sleeps on him, after so long more if he has called at all before (he is thinking, let him) */ alone: 2.5, thinks: 6 },
+  bloom: { feet: 128, near: [44, 118], again: 1, swing: { past: 62, long: 0.6, high: 96, not: 0.45 }, /** a push swings him so far that way (px), at the most so far; how strongly, and how soon it is calm */ sway: { far: 26, most: 44, pull: 46, calm: 3.4 }, /** nobody calls: they come over him by themselves after so long (s), so one thumb is enough; and back over her, who sleeps on him, after so long more if he has called at all before (he is thinking, let him) */ alone: 2.5, thinks: 6 },
   /** a little one: how fast it runs, climbs and slides down (px/s), how high a step it climbs (px: no branch), and side by side so far apart */
   kid: { run: 215, climb: 200, slide: 420, step: 62, gap: 28 },
   /** a moth: it lifts its feelers this long (s), flies so fast (px/s) but never quicker than this (s), looks this long (Easy shorter); its reach to each side, up and down (px) */

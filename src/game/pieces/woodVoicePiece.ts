@@ -15,6 +15,8 @@ export class WoodVoicePiece implements StagePiece {
   /** (only while he hangs) */
   get flicks() { return !!this.wood.hang; }
   wood: Wood; /** they are all home: so long ago (s) */ private over = 0; private lids = 0; /** how far each moth has turned over (0..1) */ private readonly lies = new Map<Moth, number>(); readonly log: Array<WoodEvent & { t: number }> = [];
+  /** how far the flower has swung out with him (px), and how fast */
+  private readonly sway = { x: 0, v: 0 };
   private taps = 0; /** he swings himself off the flower */ private swing: { from: [number, number]; to: [number, number]; t: number } | null = null; private push: { way: -1 | 0 | 1; at: number } = { way: 0, at: -9 }; private shoved = 0; /** he stands at the big door and somebody is still out: so long (s); and he has called from there */ private waits = 0; /** her feather goes back toward whom he left (s) */ private turned = 0; private asked = false; /** who the bubble over his head shows */ private lost: Kid[] = [];
   constructor(readonly row: WoodRow, private readonly easy: boolean) { this.wood = new Wood(row, easy); if (row.wakes) this.lids = 0.8; }
   step(dt: number, host: PieceHost) {
@@ -30,7 +32,7 @@ export class WoodVoicePiece implements StagePiece {
       if (e.what === 'shoved') { let side = p.x < e.x ? -1 : 1; if (this.walled(host, e.x + side * 72) && !this.walled(host, e.x - side * 72)) side = -side; /* (never into something solid: he came out on its other side) */ p.x = e.x + side * 72; if (p.vx * side < 0) p.vx = 0; if (this.shoved > 0) continue; this.shoved = 0.8; this.wood.push(e.who, p.x); host.toss?.(300, side * 420); sound.playWhoosh(); this.log.push({ ...e, t: host.t }); continue; }
       this.log.push({ ...e, t: host.t });
       if (e.what === 'call') { if (H) this.lids = Math.max(0, this.lids - 0.32); /* (his own call keeps him awake) */ sound.playPuzzle('press'); const v = this.seen, far = this.missing().filter((k) => k.seen >= WOOD.word.meets && k.mode === 'sits' && !k.asleep && k.hm > 0 && (k.x < v.x0 || k.x > v.x1)); if (far.length && this.waits < 0.5) { this.waits = 1.6; this.lose(far, p.x); } } // (called, and somebody is too far off: who, and which way)
-      else if (e.what === 'hangs') { sound.playPuzzle('press'); p.facing = 1; }
+      else if (e.what === 'hangs') { this.sway.x = this.sway.v = 0; sound.playPuzzle('press'); p.facing = 1; }
       else if (e.what === 'slips') sound.playWhoosh();
       else if (e.what === 'swings') { this.swing = { from: [p.x, p.y], to: [e.x, e.y], t: 0 }; p.facing = e.who < 0 ? -1 : 1; sound.playWhoosh(); }
       else if (e.what === 'dropped') sound.playCrumble();
@@ -74,7 +76,10 @@ export class WoodVoicePiece implements StagePiece {
     const S = this.swing, L = WOOD.bloom.swing; if (S) {
       const p = host.player, u = Math.min(1, (S.t += 1 / 30) / L.long); p.x = S.from[0] + (S.to[0] - S.from[0]) * u; p.y = S.from[1] + (S.to[1] - 3 - S.from[1]) * u - Math.sin(Math.PI * u) * L.high; p.vx = (S.to[0] - S.from[0]) / L.long * (u < 1 ? 1 : 0.2); p.vy = u < 1 ? 0 : 120; p.grounded = false; if (u >= 1) this.swing = null; return true;
     }
-    const B = this.wood.hang?.at; if (!B) return false; const p = host.player; const f = B.y + WOOD.bloom.feet; p.x += (B.x - p.x) * 0.3; p.y += (f - p.y) * 0.3; p.vx = p.vy = 0; p.grounded = false; return true; }
+    const B = this.wood.hang?.at; if (!B) return false; const p = host.player; const f = B.y + WOOD.bloom.feet; 
+    // (a push gets no one off the flower, but it is answered: he swings that way, and back when it is over)
+    const W = WOOD.bloom.sway, D = this.sway, way = host.steer ?? 0; D.v += ((way * W.far - D.x) * W.pull - D.v * W.calm) / 30; D.x = Math.max(-W.most, Math.min(W.most, D.x + D.v / 30));
+    p.x += (B.x + D.x - p.x) * (this.wood.hang!.t < 0.4 ? 0.3 : 0.8); p.y += (f - Math.abs(D.x) * 0.16 - p.y) * 0.3; p.vx = p.vy = 0; p.grounded = false; return true; }
   /** a tap is his voice */
   takesTap(want: 'punch' | 'kick' | 'mega') { if (want === 'punch') this.taps++; }
   respawn() { this.taps = 0; this.swing = null; }
@@ -89,20 +94,20 @@ export class WoodVoicePiece implements StagePiece {
       for (const q of this.row.pillows ?? []) this.pillow(ctx, q); this.row.kids.forEach((k) => { if (k.asleep) this.pillow(ctx, k.x); });
       for (const l of this.row.leaves) { ctx.fillStyle = C.leaf; ctx.beginPath(); ctx.ellipse(l.x, l.floor + 2, 46, 11, 0, 0, 7); ctx.fill(); }
       const D = this.row.door; ctx.fillStyle = C.door; ctx.strokeStyle = C.ink; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(D.x - 28, D.floor); ctx.lineTo(D.x - 28, D.floor - 46); ctx.arc(D.x, D.floor - 46, 28, Math.PI, 0); ctx.lineTo(D.x + 28, D.floor); ctx.closePath(); ctx.fill(); ctx.stroke();
-      for (const B of this.row.blooms ?? []) { const mine = W.hang?.at === B;
-        ctx.strokeStyle = '#4f8a45'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(B.x, B.y - 1200); ctx.lineTo(B.x, B.y); ctx.stroke(); ctx.lineWidth = 3; ctx.strokeStyle = C.ink; const open = mine ? 1 : 0.72;
-        for (let i = -2; i <= 2; i++) { ctx.save(); ctx.translate(B.x, B.y); ctx.rotate(i * 0.5 * open); ctx.fillStyle = i % 2 ? '#f3dcf0' : '#fdf3fb'; ctx.beginPath(); ctx.ellipse(0, 24, 13, 32, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }
+      for (const B of this.row.blooms ?? []) { const mine = W.hang?.at === B, bx = B.x + (mine ? this.sway.x : 0);
+        ctx.strokeStyle = '#4f8a45'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(B.x, B.y - 1200); ctx.lineTo(B.x, B.y - 420); ctx.quadraticCurveTo(B.x, B.y - 180, bx, B.y); ctx.stroke(); ctx.lineWidth = 3; ctx.strokeStyle = C.ink; const open = mine ? 1 : 0.72;
+        for (let i = -2; i <= 2; i++) { ctx.save(); ctx.translate(bx, B.y); ctx.rotate(i * 0.5 * open - (bx - B.x) * 0.006); ctx.fillStyle = i % 2 ? '#f3dcf0' : '#fdf3fb'; ctx.beginPath(); ctx.ellipse(0, 24, 13, 32, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }
         // (he is their bridge: his arms go up to the bloom, and he is as long as the hole is wide)
-        if (mine) { ctx.strokeStyle = '#9a5f38'; ctx.lineWidth = 15; ctx.beginPath(); ctx.moveTo(p.x - 7, B.y + 40); ctx.lineTo(p.x - 9, p.y - 52); ctx.moveTo(p.x + 7, B.y + 40); ctx.lineTo(p.x + 9, p.y - 52); ctx.stroke(); ctx.lineWidth = 19; ctx.beginPath(); ctx.moveTo(B.hole[0] - 6, B.floor + 11); ctx.quadraticCurveTo(B.x - 40, B.floor + 16, B.x, B.floor - 22); ctx.quadraticCurveTo(B.x + 40, B.floor + 16, B.hole[1] + 6, B.floor + 11); ctx.stroke(); }
+        if (mine) { ctx.strokeStyle = '#9a5f38'; ctx.lineWidth = 15; ctx.beginPath(); ctx.moveTo(p.x - 7, B.y + 40); ctx.lineTo(p.x - 9, p.y - 52); ctx.moveTo(p.x + 7, B.y + 40); ctx.lineTo(p.x + 9, p.y - 52); ctx.stroke(); ctx.lineWidth = 19; ctx.beginPath(); ctx.moveTo(B.hole[0] - 6, B.floor + 11); ctx.quadraticCurveTo(bx - 40, B.floor + 16, bx, B.floor - 22); ctx.quadraticCurveTo(bx + 40, B.floor + 16, B.hole[1] + 6, B.floor + 11); ctx.stroke(); }
       }
       if (W.elder && W.elder.mode !== 'home') this.old(ctx, W.elder, host.t);
-      for (const m of W.moths) this.moth(ctx, m, host.t); for (const k of W.kids) if (k.mode !== 'home' && !this.overHim(k) && !(k.soft > 0)) this.kid(ctx, k, host.t, p.x);
+      for (const m of W.moths) { const on = W.hang && m.at === 'looks' && Math.abs(m.x - W.hang.at.x) < 100 ? this.sway.x : 0; ctx.translate(on, 0); this.moth(ctx, m, host.t); ctx.translate(-on, 0); } for (const k of W.kids) if (k.mode !== 'home' && !this.overHim(k) && !(k.soft > 0)) this.kid(ctx, k, host.t, p.x);
       // (at the little door it waves till nobody looks)
       const eyes = (x: number, y: number, r: number) => { for (const q of [-1, 1]) { ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(x + q * r * 1.5, y, r, 0, 7); ctx.fill(); } }; // (each a pair of eyes in the doorway; the old one's are half shut)
       W.kids.forEach((k, i) => { if (k.mode === 'home') { ctx.fillStyle = C.come; ctx.beginPath(); ctx.arc(D.x - 12 + 12 * i, D.floor - (k.light ? 11 : 15) - (i === 1 ? 5 : 0), k.light ? 9 : 11, 0, 7); ctx.fill(); eyes(D.x - 12 + 12 * i, D.floor - (k.light ? 12 : 17) - (i === 1 ? 5 : 0), 1.8); } });
       if (W.elder?.mode === 'home') { ctx.fillStyle = '#7b8894'; ctx.beginPath(); ctx.ellipse(D.x + 2, D.floor - 48, 20, 15, 0, 0, 7); ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = 2.5; for (const q of [-1, 1]) { ctx.beginPath(); ctx.arc(D.x + 2 + q * 7, D.floor - 50, 4, 0.1, Math.PI - 0.1); ctx.stroke(); } }
     } else if (layer === 'front') {
-      for (const k of W.kids) if (this.overHim(k) || k.soft > 0) this.kid(ctx, k, host.t, p.x); // (on his belly, and running over it: before him)
+      for (const k of W.kids) if (this.overHim(k) || k.soft > 0) { const on = W.onHim(k) ? this.sway.x : 0; ctx.translate(on, 0); this.kid(ctx, k, host.t, p.x); ctx.translate(-on, 0); } // (on his belly, and running over it: before him)
       // (Dot, asleep on his head: her mouth opens when she says it)
       if (W.watch) this.watcher(ctx, W.watch, p, host.t); else {
       const s = W.words.at(-1), warns = W.warns(p), stir = warns ? 1 : W.stirs * 0.5, says = (!!s?.dot && s.t < 0.7), x = p.x - p.facing * 4, y = p.y - 78 + Math.sin(host.t * 1.7) * 1.5; ctx.fillStyle = '#57b9c9'; ctx.strokeStyle = C.ink; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.ellipse(x, y, 17, 12, 0, 0, 7); ctx.fill(); ctx.stroke();
