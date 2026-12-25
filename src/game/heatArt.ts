@@ -114,7 +114,7 @@ export function askHeat(): void {
   holdSheet(new URL('../assets/hero/hero-story.webp', import.meta.url).href, (s) => { story = s; }, () => { asked = false; });
 }
 /** (under the title card) every picture is made now */
-export function warmHeat(kinds: Iterable<CoolKind>): void { hotTile(); waves(); puff(); drop(); fan(); for (const k of kinds) if (k !== 'earth') shade(k); own(); }
+export function warmHeat(kinds: Iterable<CoolKind>): void { hotTile(); waves(); puff(); drop(); fan(); glint(); for (const k of kinds) if (k !== 'earth') shade(k); own(); }
 
 const OWN = { w: 200, h: 176, x: 100, y: 160, k: 2 } as const;
 let ownCanvas: HTMLCanvasElement | null = null;
@@ -156,6 +156,23 @@ export function drawCool(ctx: G, c: CoolRow, t: number, x0: number, x1: number):
   ctx.drawImage(shade(c.kind), at - SHADE.mid * sx, c.y - SHADE.base * live, SHADE.wide * sx, SHADE.base * live + (SHADE.tall - SHADE.base));
 }
 
+const glint = () => bake('glint', 60, 60, (g) => {
+  g.translate(30, 30);
+  const r = g.createRadialGradient(0, 0, 1, 0, 0, 16); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(1, 'rgba(120,200,255,0)'); g.fillStyle = r; g.fillRect(-16, -16, 32, 32);
+  g.fillStyle = '#ffffff'; g.beginPath(); for (let k = 0; k < 8; k++) { const a = (k * TAU) / 8, q = k % 2 ? 4 : 28; g.lineTo(Math.cos(a) * q, Math.sin(a) * q); } g.closePath(); g.fill(); g.lineWidth = 1.5; g.strokeStyle = '#4a9fd6'; g.stroke();
+});
+/** a cool place shimmers once (`u` 0..1): a run of glints goes over the near end of it, from the ground up */
+export function drawShimmer(ctx: G, c: HotRow, u: number): void {
+  const w = Math.min(160, c.x1 - c.x0), left = c.x0, a = ctx.globalAlpha, pic = glint();
+  for (let k = 0; k < 6; k++) {
+    const q = (u - k * 0.1) / 0.5;
+    if (q <= 0 || q >= 1) continue;
+    const s = 46 * Math.sin(q * Math.PI);
+    ctx.globalAlpha = a * Math.sin(q * Math.PI);
+    ctx.drawImage(pic, left + (w * (k + 0.5)) / 6 - s / 2, c.y - 16 - (k % 3) * 26 - 14 * q - s / 2, s, s);
+  }
+  ctx.globalAlpha = a;
+}
 /** how pink he is, 0..1 */
 export const pinkOf = (r: HeatRun): number => (r.since < 0.4 ? r.was * (1 - r.since / 0.4) : r.heat < 0.08 ? 0 : r.heat);
 /** his hop from foot to foot at t: how high (px), which foot (0, 1), how far he tips */
