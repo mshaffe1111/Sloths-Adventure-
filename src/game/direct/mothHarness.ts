@@ -28,13 +28,16 @@ const lastMoth = (a: number, b: number, F: number): MothRow => { const y = F - M
 
 /** BRING HER ALONG (idea 1, a trial of its own; pieces/alongPiece.ts): she hovers over the first bank; a gap to walk over; a low log; a gap that nobody gets over without her: `gap` wide, `up` higher */
 export const ALONG_WAY = { edge: 860, she: 520, first: 200, bank: 900, log: [420, 520, 44], gap: 440, up: 150, end: 620, /** two petals (from the edge before them; over that floor), higher than his own two hops: over the first gap any push off her throws him to it; over the last one the push that brings him over, a little early */ petals: { first: [195, 335], last: [365, 315] } } as const;
-export type MothPart = 'whole' | 'first' | 'stairs' | 'last' | 'along' | 'light';
+export type MothPart = 'whole' | 'first' | 'stairs' | 'last' | 'along' | 'light' | 'throw';
 /** MOTHS GO TO LIGHT (pieces/mothLightPiece.ts): each gap has its lamps: how far on from the edge, how high over the floor, how far round; the ledge past it: how far from the edge, how much higher. The second has a
  *  petal: a little early he has it; over the third hang two, and she goes round the last one the other way */
 export const LIGHT_WAY = { edge: 760, waits: [-40, 128], bank: 560, gaps: [
   { lamps: [{ on: 270, up: 225, r: 122 }], gap: 450, high: 100 },
   { lamps: [{ on: 270, up: 225, r: 122 }], gap: 450, high: 100, petal: [315, 395] },
   { lamps: [{ on: 230, up: 225, r: 118 }, { on: 550, up: 225, r: 122, dir: -1, after: true }], gap: 750, high: 100 }] } as const;
+/** HE THROWS THE LIGHT (a trial by itself; pieces/mothLightPiece.ts THROW): the jar hangs so far back from the edge and so high; she sulks so far back and so high over the bank: that high she passes over him. The first is
+ *  wide open to a miss, the second higher */
+export const THROW_WAY = { edge: 900, bank: 700, gaps: [{ lamps: [{ on: 300, up: 225, r: 122, jar: [150, 60, 90], waits: [-340, 180] }], gap: 480, high: 90 }, { lamps: [{ on: 330, up: 235, r: 122, jar: [150, 60, 82], waits: [-340, 215] }], gap: 510, high: 90 }] } as const;
 /** its two gaps and the log, from where its first bank ends (`edge`) on floor F; its last bank reaches to `end` */
 function alongRun(edge: number, F: number, H: number, end: number): { beats: Beat[]; row: MothRow; b2: number; F2: number } {
   const A = ALONG_WAY, o = edge - A.edge, b1 = edge + A.first, e1 = b1 + A.bank, b2 = e1 + A.gap, F2 = F - A.up, log: Floor = { x0: b1 + A.log[0], x1: b1 + A.log[1], y: F - A.log[2], style: 'moss_stone', thin: A.log[2] };
@@ -42,20 +45,21 @@ function alongRun(edge: number, F: number, H: number, end: number): { beats: Bea
     row: { x: o + A.she, y: F - 128, x1: b2, buds: [], along: true, petals: [{ x: edge + A.petals.first[0], y: F - A.petals.first[1] }, { x: e1 + A.petals.last[0], y: F - A.petals.last[1] }] } };
 }
 /** the lamps' gaps, from where the bank before them ends (`edge`) on floor F; the last bank is `end` wide */
-function lightRun(edge: number, F: number, H: number, end: number): { beats: Beat[]; row: MothRow; x: number; F: number } {
-  const L = LIGHT_WAY, beats: Beat[] = [], lamps: NonNullable<MothRow['lamps']>[number][] = [], petals: Array<{ x: number; y: number }> = [];
+interface Lamps { bank: number; gaps: ReadonlyArray<{ gap: number; high: number; petal?: readonly number[]; lamps: ReadonlyArray<{ on: number; up: number; r: number; dir?: -1; after?: true; jar?: readonly number[]; waits?: readonly number[] }> }> }
+function lightRun(edge: number, F: number, H: number, end: number, L: Lamps = LIGHT_WAY): { beats: Beat[]; row: MothRow; x: number; F: number } {
+  const beats: Beat[] = [], lamps: NonNullable<MothRow['lamps']>[number][] = [], petals: Array<{ x: number; y: number }> = [];
   let e = edge, b = edge;
   L.gaps.forEach((q, k) => {
-    for (const z of q.lamps) lamps.push({ x: e + z.on, y: F - z.up, r: z.r, waits: { x: e + L.waits[0], y: F - L.waits[1] }, ...('dir' in z ? { dir: z.dir } : {}), ...('after' in z ? { after: z.after } : {}) });
-    if ('petal' in q) petals.push({ x: e + q.petal[0], y: F - q.petal[1] });
+    for (const z of q.lamps) lamps.push({ x: e + z.on, y: F - z.up, r: z.r, waits: { x: e + (z.waits ?? LIGHT_WAY.waits)[0], y: F - (z.waits ?? LIGHT_WAY.waits)[1] }, ...(z.dir ? { dir: z.dir } : {}), ...(z.after ? { after: z.after } : {}), ...(z.jar ? { jar: { x: e - z.jar[0], y: F - z.jar[1], near: z.jar[2] } } : {}) });
+    if (q.petal) petals.push({ x: e + q.petal[0], y: F - q.petal[1] });
     b = e + q.gap; F -= q.high; e = b + (k === L.gaps.length - 1 ? end : L.bank);
     if (beats.length) beats[beats.length - 1].x1 = b;
     beats.push({ name: `past the lamps, ${k + 1}`, x0: b, x1: e, floors: [down(b, e, F, H)], flags: [{ x: k === L.gaps.length - 1 ? e - 160 : b + 140, floor: F }] });
   });
   return { beats, x: e, F, row: { x: lamps[0].waits.x, y: lamps[0].waits.y, x1: b - 40, buds: [], lamps, petals } };
 }
-function lightLayout(): DirectLayout {
-  const edge = LIGHT_WAY.edge, F = 1700, H = F + 620, R = lightRun(edge, F, H, MOTH_ROW.look);
+function lightLayout(L: Lamps & { edge: number } = LIGHT_WAY): DirectLayout {
+  const edge = L.edge, F = 1700, H = F + 620, R = lightRun(edge, F, H, MOTH_ROW.look, L);
   return { width: R.x, height: H, spawn: { x: 200, floor: F }, exit: { x: R.x - 100, floor: R.F }, gray: 'night', fall: 'heart', moths: [R.row], beats: [{ name: 'the bank', x0: 0, x1: R.beats[0].x0, floors: [down(0, edge, F, H)], flags: [{ x: 330, floor: F }] }, ...R.beats] };
 }
 function alongLayout(): DirectLayout {
@@ -66,6 +70,7 @@ function alongLayout(): DirectLayout {
 export function mothLayout(part: MothPart, _s: Setting): DirectLayout {
   if (part === 'along') return alongLayout();
   if (part === 'light') return lightLayout();
+  if (part === 'throw') return lightLayout(THROW_WAY);
   const F0 = part === 'whole' ? 3300 : part === 'last' ? 2000 : 1700, H = F0 + 560, beats: Beat[] = [], moths: MothRow[] = [];
   let x: number = MOTH_ROW.edge, F = F0;
   const beat = (name: string, x0: number, x1: number, y: number, flag: number) => beats.push({ name, x0, x1, floors: [down(x0, x1, y, H)], flags: [{ x: flag, floor: y }] });
