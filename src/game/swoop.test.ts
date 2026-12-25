@@ -242,6 +242,26 @@ test('the leaves brushed beside a nest wake it', () => {
   assert.ok(q.woken === 1 && q.lost === 1);
 });
 
+test('the way on: his legs are his own till he takes the leaf at the brink, then his thumbs are the flight\'s; the first step is over solid ground: whatever his thumb does there, he loses nothing', () => {
+  const row = swoopRow('level'); assert.deepEqual(swoopFaults(row), []);
+  const from = (hand: (t: number, q: SwoopPiece) => boolean) => {
+    const q = new SwoopPiece(row), p = { x: row.x - 400, y: row.y, grounded: true }, got: unknown[] = [], host = { ...hostAt(), player: p, thumbs: (k: unknown) => { got.push(k); } } as unknown as PieceHost & { t: number };
+    for (let i = 0; i < 30; i++) { host.t += DT; q.step(DT, host); assert.ok(!q.places(host) && got.length === 0 && q.comesIn() === 1); }
+    p.x = row.x + 10; host.t += DT; q.step(DT, host); assert.ok(q.places(host) && got.length === 1 && got[0] === q.thumb, 'he has the leaf');
+    const t0 = host.t; while (host.t < t0 + 20 && q.crest < 1) { if (hand(host.t - t0, q)) q.thumb.down(1); else q.thumb.up(1); host.t += DT; q.step(DT, host); }
+    assert.ok(q.crest === 1 && q.lost === 0, `crest ${q.crest}, lost ${q.lost}`); assert.equal(q.comesIn(), 0);
+  };
+  from((t) => t > 1.2); for (const [off, on] of [[0.2, 0.2], [0.5, 0.3], [0.9, 0.2], [0.3, 1.2]]) from((t) => t % (off + on) >= off);
+});
+test('the way off: the leaf is laid over the smallest one, it goes dark, he is set down once at the foot of the wood with his thumbs his own again; the door ends it, not the flight', () => {
+  const row = swoopRow('level'), q = new SwoopPiece({ ...row, walk: undefined }), down: number[][] = [], got: unknown[] = [], n = q.crests.length - 1, c = q.crests[n];
+  const host = { ...hostAt(), thumbs: (k: unknown) => { got.push(k); }, setDown: (...a: number[]) => { down.push(a); } } as unknown as PieceHost & { t: number };
+  q.crest = n - 1; q.step(DT, host); Object.assign(q.f, { mode: 'settle', x: c.x + 26, y: c.y - 60, vx: 0, vy: 150, dropped: true }); q.thumb.down(1);
+  const parts: string[] = []; let dark = false; for (let i = 0; i < 400 && !q.done; i++) { host.t += DT; q.step(DT, host); if (parts[parts.length - 1] !== q.part) parts.push(q.part); if (q.allDark()) dark = true; if (down.length === 0) assert.ok(q.places(host)); }
+  assert.deepEqual(parts, ['flies', 'lays', 'foot']); assert.ok(q.done && dark && !q.allDark() && !q.ends() && !q.places(host) && q.comesIn() === 1);
+  assert.deepEqual(down, [[row.foot!.x, row.foot!.y, 1]]); assert.equal(got[got.length - 1], null);
+});
+
 test('the rows: what nobody can fly, and what everybody can asleep, throws in words', () => {
   for (const w of ['six', 'on', 'land', 'whole'] as const) { assert.deepEqual(swoopFaults(swoopRow(w)), [], w); if (w !== 'on' && w !== 'whole') assert.ok(wayOver(swoopRow(w)), `${w}: no way over`); }
   // (the planner knows no breath: the whole flight up to its three trees, and on from the crown after them; over the trees fly the tests above)

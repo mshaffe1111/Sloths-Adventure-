@@ -83,8 +83,9 @@ export function sketchMoon(ctx: CanvasRenderingContext2D, v: View, along: number
   ctx.fillStyle = SKETCH.moon; ctx.beginPath(); ctx.arc(v.x + v.w * (up ? 0.62 - 0.56 * along : 0.34 - 0.3 * along), v.y + v.h * (up ? 0.33 : 0.3), r, 0, 7); ctx.fill();
 }
 /** the treetops as plain hills, the same outline */
-export function sketchHills(ctx: CanvasRenderingContext2D, T: Treetops, v: View): void {
-  const x0 = Math.floor((v.x - 20) / 10) * 10, x1 = v.x + v.w + 20, low = v.y + v.h + 20;
+export function sketchHills(ctx: CanvasRenderingContext2D, T: Treetops, v: View, /** they begin here (x) */ from = -Infinity): void {
+  const x0 = Math.max(from, Math.floor((v.x - 20) / 10) * 10), x1 = v.x + v.w + 20, low = v.y + v.h + 20;
+  if (x1 <= x0) return;
   ctx.beginPath(); ctx.moveTo(x0, low); for (let x = x0; x <= x1; x += 10) ctx.lineTo(x, Math.min(low, T.at(x))); ctx.lineTo(x1, low); ctx.closePath(); ctx.fillStyle = SKETCH.hill; ctx.fill();
   ctx.beginPath(); for (let x = x0; x <= x1; x += 10) { const y = T.at(x) + 3; if (x === x0) ctx.moveTo(x, y); else ctx.lineTo(x, y); } ctx.strokeStyle = SKETCH.rim; ctx.lineWidth = 6; ctx.lineJoin = 'round'; ctx.stroke();
 }

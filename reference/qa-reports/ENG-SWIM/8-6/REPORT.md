@@ -3,6 +3,17 @@
 On Matt's phone: the fifth hash, 7:16 PM, code `2a9d450144951fb69a2edbb18e5c0d0ad9dd1605` on t-eng-swim. The section just below is newer and not on his phone. Page: `python3 tools/testlink/build.py --toy w86`. It opens on the PLAIN GRAY SKETCH (no paint, no bar, no hearts); the switch has six empty waves, landing alone, on and on, and the whole flight on the painted wood for the workshop.
 Pictures: `last-bed.webp` (from the last crest to the end, both ways up), `dips-sideways.webp` (the two dips with sleepers, the phone turned), `sketch-upright.webp`, `sketch-sideways.webp`, `whole-upright.webp` (painted, the big shadow still a butterfly in it), `parachute.jpg`. Numbers: `hands.txt`.
 
+## The way on and off, in gray (8:45 PM)
+On the switch: "With the way on and off" (`#fixture=swoop-level`, 8-66). Pictures: `on-and-off-upright.webp`, `on-and-off-sideways.webp`. Code: `swoopEnds.ts`. The other ways are as they were.
+- **On:** he runs over the roof of the wood on his own feet, a step up and a dip to hop. One great leaf grows at the brink; he takes it, and the picture opens to the flight's width in 0.9 s. On foot he has every level's usual size.
+- **The first step is over solid ground,** 300 px down: hold, and he comes down slowly; let go, and he drops. Whatever the thumb does there, nothing is lost (a test tries five hands).
+- **The thumb he ran in with means nothing till it lifts,** however still it lies. Tried with real touches on the page: held down for 1.8 s, trembling, he stood; lifted and pressed, he flew.
+- **Off:** the other shadow is gone; he lays the leaf over the smallest one, up to its chin. In at the great trunk, dark for a moment, out at the foot of the wood. From behind the trunk twelve pairs of orange eyes come out and go the way he goes. The door.
+- **Time, played on the page:** from the start to the door 1:40 with two tries lost; without a loss about 1:27.
+- **Hardness:** 40 flights a hand over all 19 waves, all there: 0.3 s 1 lost in the middle and 3 at most in 9 of 10, 0.5 s 1 and 5.
+- **Not there yet:** Dot on his head with both wings over her beak; tiptoe at the end (he runs as always); any sound of the leaf going over the small one but a rustle. If he never lifts his thumb at the brink he stands there, and only the toy's line tells him what to do.
+- Tests: two new, swoop 29; twelve test files with their neighbours 154 pass, 0 fail. The lock for Worlds 1 to 7, run on d942d3072: 72 stages, two layouts, both settings, unchanged. The engine has two new lines since (how near the picture is, only where a piece asks for it).
+
 ## The joined flight (8:33 PM): the three trees are in the whole flight, 18 waves
 Pictures: `breath-upright.webp`, `breath-sideways.webp` (new). They stand after the two dips with sleepers and before the bed between two families. The switch "The tree that breathes" has them alone.
 - **Time:** without a loss about 1:13 (0.3 s) in the fast runs; on the page in real time, two seeds, both hands, both ways up, 76 to 93 s with one to four tries lost.

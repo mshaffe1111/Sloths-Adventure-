@@ -7,9 +7,9 @@
 import type { DirectLayout, Setting } from './lay.ts';
 import { crestsOf, type SwoopRow, type Wave } from '../swoop.ts';
 
-export const SWOOP_TOY = '8-60', SWOOP_ON_TOY = '8-61', SWOOP_SIX_TOY = '8-62', SWOOP_LAND_TOY = '8-63', SWOOP_PAINT_TOY = '8-64', SWOOP_BREATH_TOY = '8-65';
+export const SWOOP_TOY = '8-60', SWOOP_ON_TOY = '8-61', SWOOP_SIX_TOY = '8-62', SWOOP_LAND_TOY = '8-63', SWOOP_PAINT_TOY = '8-64', SWOOP_BREATH_TOY = '8-65', SWOOP_LEVEL_TOY = '8-66';
 export const SWOOP_WORDS = { name: 'Glide by Moonlight', description: 'Let go to fall. Hold to fly.' } as const;
-export type SwoopWay = 'whole' | 'six' | 'on' | 'land' | 'painted' | 'breath';
+export type SwoopWay = 'whole' | 'six' | 'on' | 'land' | 'painted' | 'breath' | 'level';
 /** (he starts so far along that the painted moon, which drifts slowly back past him, stands behind him upright for most of the flight) */
 const Y = 900, X = 3000;
 /** THE FLYING ALONE, six waves: middling, shallow, wide and deep, two narrow shallow ones in a row, wide and deep again. Their sizes were searched for: of 289 steady beats 44 get over them (reference/qa-reports/ENG-SWIM/8-6/hands.txt) */
@@ -39,17 +39,27 @@ const WHOLE: readonly Wave[] = [
   // the second shadow: a long one, two short ones
   { air: 590, deep: 500, up: 10, crown: { flat: [70, 50] } }, { air: 390, deep: 370, up: -50, crown: { flat: [44, 60] } }, { air: 400, deep: 350, up: -40, crown: { flat: [90, 70], land: true, rest: true, spring: 35 } },
   // the longest fall, one low bough, nine asleep, room for one
-  { air: 145, deep: 30, up: -470, crown: { flat: [150, 436], land: true, sleepers: [-124, -76, 128, 174, 220, 266, 312, 358, 404] } },
+  { air: 145, deep: 30, up: -470, crown: { flat: [150, 436], land: true, sleepers: [-124, -76, 128, 174, 220, 266, 312, 358, 404], small: 128 } },
 ];
-const ROWS: Readonly<Record<SwoopWay, readonly Wave[]>> = { whole: WHOLE, painted: WHOLE, breath: [{ air: 470, deep: 450, up: -40, crown: { flat: [70, 60] } }, ...TREES, { air: 460, deep: 440, up: -60, crown: { flat: [90, 90] } }], six: SIX, on: [SIX, SIX, SIX, SIX].flat(), land: [FAMILY, HIGH, { ...FAMILY, air: 520, deep: 520, up: -40 }] };
-export const swoopRow = (what: SwoopWay = 'six'): SwoopRow => ({ x: X, y: Y, waves: ROWS[what], ...(what === 'whole' || what === 'painted' ? { shadow: 9 + TREES.length, window: 4, hill: 60 } : {}) });
+/** THE WAY ON: he takes the leaf at the brink, and the first step down is over solid ground, higher than he likes */
+const STEP: Wave = { air: 150, deep: 30, up: -300, crown: { flat: [150, 420], land: true } };
+const ROWS: Readonly<Record<SwoopWay, readonly Wave[]>> = { whole: WHOLE, painted: WHOLE, level: [STEP, ...WHOLE], breath: [{ air: 470, deep: 450, up: -40, crown: { flat: [70, 60] } }, ...TREES, { air: 460, deep: 440, up: -60, crown: { flat: [90, 90] } }], six: SIX, on: [SIX, SIX, SIX, SIX].flat(), land: [FAMILY, HIGH, { ...FAMILY, air: 520, deep: 520, up: -40 }] };
+const NIGHT = { shadow: 9 + TREES.length, window: 4, hill: 60 } as const;
+export function swoopRow(what: SwoopWay = 'six'): SwoopRow {
+  const row: SwoopRow = { x: X, y: Y, waves: ROWS[what] };
+  if (what === 'whole' || what === 'painted') return { ...row, ...NIGHT };
+  if (what !== 'level') return row;
+  // (one wave more, before the others; and the foot of the wood, far under the last bed and well past the hill behind it)
+  const all: SwoopRow = { ...row, ...NIGHT, shadow: NIGHT.shadow + 1, window: NIGHT.window + 1, first: { spring: 20 }, walk: true }, c = crestsOf(all), end = c[c.length - 1];
+  return { ...all, foot: { x: end.x + end.flat[1] + 2400, y: end.y + 800 } };
+}
 export function swoopToyLayout(_s: Setting, what: SwoopWay = 'whole'): DirectLayout {
-  const row = swoopRow(what), c = crestsOf(row), end = c[c.length - 1], low = Math.max(...c.map((q) => q.y)), width = end.x + end.flat[1] + 1100;
+  const row = swoopRow(what), c = crestsOf(row), end = c[c.length - 1], foot = row.foot, low = Math.max(foot?.y ?? -Infinity, ...c.map((q) => q.y)), width = (foot?.x ?? end.x + end.flat[1]) + 1100;
   return {
-    width, height: low + 1500, spawn: { x: X - 30, floor: Y }, exit: { x: end.x + end.flat[1] + 320, floor: end.y },
-    ...(row.hill ? { endsSelf: true as const } : {}),
+    width, height: low + 1500, spawn: row.walk ? { x: X - 900, floor: Y + 70 } : { x: X - 30, floor: Y }, exit: foot ? { x: foot.x + 640, floor: foot.y } : { x: end.x + end.flat[1] + 320, floor: end.y },
+    ...(row.hill && !foot ? { endsSelf: true as const } : {}),
     // (A PLAIN GRAY SKETCH: nothing goes to Matt with a stand-in on a painted ground; 'painted' is the workshop's)
     ...(what === 'painted' ? {} : { gray: 'night' as const }),
-    beats: [{ name: 'over the treetops', x0: 0, x1: width, floors: [{ x0: 0, x1: X + 20, y: Y, style: 'moss_stone' }, { x0: end.x - end.flat[0] + 8, x1: width, y: end.y, style: 'moss_stone' }], swoop: row }],
+    beats: [{ name: 'over the treetops', x0: 0, x1: width, floors: [...(row.walk ? [{ x0: 0, x1: X - 610, y: Y + 70, style: 'moss_stone' as const }, { x0: X - 610, x1: X - 370, y: Y + 14, style: 'moss_stone' as const }, { x0: X - 370, x1: X - 270, y: Y + 110, style: 'moss_stone' as const }, { x0: X - 270, x1: X + 20, y: Y, style: 'moss_stone' as const }] : [{ x0: 0, x1: X + 20, y: Y, style: 'moss_stone' as const }]), { x0: end.x - end.flat[0] + 8, x1: foot ? end.x + end.flat[1] + 60 : width, y: end.y, style: 'moss_stone' as const }, ...(foot ? [{ x0: foot.x - 900, x1: width, y: foot.y, style: 'moss_stone' as const }] : [])], swoop: row }],
   };
 }

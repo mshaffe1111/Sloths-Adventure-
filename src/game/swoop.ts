@@ -234,6 +234,8 @@ export interface Crown {
   rest?: true;
   /** who sleeps here: each one's middle. One hard landing and all their eyes open; soft on top of somebody, he slides down off a belly, and nobody wakes */
   sleepers?: readonly number[];
+  /** the smallest of them (its middle): it has no leaf over it */
+  small?: number;
   /** the bough throws him this high as he leaps from it (px over the crown; unset: his own leap) */
   spring?: number;
   /** A TREE THAT BREATHES (swoopBreath.ts): hollow, and full of sleepers. While they breathe out, an open leaf over it is carried up so high over the crown (px). Nobody there wakes: he may stand on its rim */
@@ -251,6 +253,12 @@ export interface SwoopRow {
   waves: ReadonlyArray<Wave>;
   /** the second shadow comes in over this wave (its number, from 0) and shows him the way from there to the end (swoopShadow.ts) */
   shadow?: number;
+  /** the first crown, where he starts, if it is more than a plain one */
+  first?: Crown;
+  /** HE COMES WALKING (swoopEnds.ts): the leaf grows at the brink of the first crown, and till he takes it his legs are his own */
+  walk?: true;
+  /** and after the last bed he lays it over the smallest one, goes in at the great trunk and comes out here, at the foot of the wood; the door is there */
+  foot?: { x: number; y: number };
   /** the crest with the lit window in the tree behind it (its number; unset: the highest) */
   window?: number;
   /** behind the last bed a hill too high to fly over stands this far on (px): who sails on past the bed is caught by it and thrown back. The flight then ends by itself, with no door */
@@ -263,7 +271,7 @@ export const SLEEPER = { half: 30, near: 95 } as const;
 export interface Crest extends Crown { x: number; y: number; flat: readonly [number, number] }
 /** the crests, the first his own */
 export const crestsOf = (r: SwoopRow): Crest[] => {
-  const out: Crest[] = [{ x: r.x, y: r.y, flat: [CROWN, CROWN] }];
+  const out: Crest[] = [{ flat: [CROWN, CROWN], ...r.first, x: r.x, y: r.y } as Crest];
   for (const w of r.waves) { const q = out[out.length - 1], flat = w.crown?.flat ?? [CROWN, CROWN]; out.push({ ...w.crown, flat, x: q.x + q.flat[1] + w.air + 2 * (w.basin ?? 0) + flat[0], y: q.y - w.up }); }
   return out;
 };
@@ -315,7 +323,7 @@ export function swoopFaults(r: SwoopRow): string[] {
     if (w.up > most && !c[i].spring && !c[i].breath) bad.push(`${n} climbs ${w.up} px: over ${most} no drop there gives it back, and no bough throws him`);
     if (c[i].spring && w.up > c[i].spring - 40) bad.push(`${n} climbs ${w.up} px, and the bough throws him ${c[i].spring}: he needs 40 more`);
     if ((c[i].spring ?? 0) > 400 && w.air < 520) bad.push(`${n} has ${w.air} px of air after a throw of ${c[i].spring}: so long a drop needs 520 to swing round in`);
-    if (c[i].spring && !c[i].land) bad.push(`${n} leaves from a bough nobody has to land on`);
+    if (i && c[i].spring && !c[i].land) bad.push(`${n} leaves from a bough nobody has to land on`);
     if (to.sleepers?.length && !bedsOn(to).some(([a, b]) => b - a >= 100)) bad.push(`the crown after ${n} has no bed of 100 px between its sleepers`);
     if (to.sleepers?.some((x) => x < -to.flat[0] || x > to.flat[1])) bad.push(`a sleeper of the crown after ${n} lies off it`);
   });
