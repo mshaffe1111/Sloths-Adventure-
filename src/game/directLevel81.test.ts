@@ -33,7 +33,7 @@ function end(found: boolean): { stars: number; told?: StageStats } {
 }
 test('the shrine ends it, and the third star is for standing by the leaf somebody tied back; who ran past it reads a line about it', () => {
   const past = end(false), was = end(true); assert.equal(past.stars, 2); assert.equal(past.told?.missedStar, true); assert.equal(was.stars, 3); assert.equal(was.told?.missedStar, undefined);
-  const said = getStageClue('8-1', true), usual = getStageClue('8-1'); assert.notEqual(said.text, usual.text); assert.ok(said.text.split(' ').length <= 11); assert.equal(getStageClue('8-2', true), getStageClue('8-2'), 'a level with no such line keeps its clue');
+  const said = getStageClue('8-1', true), usual = getStageClue('8-1'); assert.notEqual(said.text, usual.text); assert.equal(said.text, "Somebody tied a leaf open, up high. I'd love to know who.", 'the lead\'s words, 12-25: curious, never cross'); assert.equal(getStageClue('8-2', true), getStageClue('8-2'), 'a level with no such line keeps its clue');
 });
 test('its words: Pokey says one line on the way, halfway; nothing hurts him there, so nobody says he is hurt', () => {
   assert.ok(waysideApplies({ worldIndex: 8, miniIndex: 1 })); const l = stageLine(8, 1)!; assert.equal(l.who, 'Pokey'); assert.equal(l.at, 'half'); assert.ok(hurtLine(8, 1), 'the world has such lines');
