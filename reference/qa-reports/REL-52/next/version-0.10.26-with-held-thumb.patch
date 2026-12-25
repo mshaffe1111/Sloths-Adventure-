@@ -12,7 +12,7 @@ index b6c9719686..c1a48a3a48 100644
    "scripts": {
      "dev": "vite --port=3000 --host=0.0.0.0",
 diff --git a/src/game/whatsNew.ts b/src/game/whatsNew.ts
-index b049596355..e620bbf600 100644
+index b049596355..79688b0ce6 100644
 --- a/src/game/whatsNew.ts
 +++ b/src/game/whatsNew.ts
 @@ -19,6 +19,17 @@ export interface Release {
@@ -26,8 +26,8 @@ index b049596355..e620bbf600 100644
 +    items: [
 +      'After a fall I wait till you push again. I don\'t run off the same edge twice!',
 +      '7-8 can give all three stars now. Every heart kept, all the way to the top!',
++      'At 2-2\'s ponds the lily pads wait for me now, if I keep falling in!',
 +      'When the internet is slow, stages open a bit sooner again.',
-+      'World 2\'s lantern, the round door and the town crier are whole again.',
 +    ],
 +  },
    {

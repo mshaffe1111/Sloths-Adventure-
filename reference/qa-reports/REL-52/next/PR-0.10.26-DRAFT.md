@@ -10,7 +10,7 @@
 - **2-2's breathing ponds wait for who keeps falling.** A child who stopped to look on every lily pad was too late at the last one, every time: 10 falls in 10 tries. Now, after the second fall at a pond its pads stay up half as long again, after the fourth twice as long, till the stage starts anew; and Dot says how: "Don't stop on the pads. Keep hopping!" Whoever crosses in one or two tries sees no change, and Easy is as it was.
 - **World 2's lantern, round door and town crier** are whole: the forest and the river shone through them.
 - **World 7:** 7-7's hanging creeper is there from the start; when 7-4's floor cracks and goes, the picture no longer stops for a moment.
-- **What's New** (the lead's yes): "7-8 can give all three stars now. Every heart kept, all the way to the top!" / "When the internet is slow, stages open a bit sooner again." / "And if the forest comes late, it fades in softly. No more hiccup while I run!" / "World 2's lantern, the round door and the town crier are whole again."
+- **What's New** (the lead's yes): "7-8 can give all three stars now. Every heart kept, all the way to the top!" / "At 2-2's ponds the lily pads wait for me now, if I keep falling in!" / "When the internet is slow, stages open a bit sooner again." / "World 2's lantern, the round door and the town crier are whole again." (With the held thumb: "After a fall I wait till you push again. I don't run off the same edge twice!" goes first and World 2's line goes out.)
 
 ## What changed, join by join (on 0.10.25)
 | Commit | From | In one line |
