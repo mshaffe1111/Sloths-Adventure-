@@ -389,9 +389,9 @@ export class MonarchPiece implements StagePiece {
     const left = m.mode === 'hangs' ? Math.max(0, 1 - m.t / (MONARCH.readsOn[m.easy ? 'easy' : 'normal'] + (m.misses >= MONARCH.help.after ? 6 : 0))) : 1, x = m.x, y = m.y + 62, out = x < v.x + 20 ? -1 : x > v.x + v.w - 20 ? 1 : 0;
     const S = this.shown;
     if (S) {
-      const X = S.x, Y = S.y, b = 0.5 + 0.5 * Math.sin(t * 6), hx = m.x, hy = m.y + 100;
+      const X = S.x, Y = S.y, hx = m.x, hy = m.y + 100;
       for (let i = 0; i < 6; i++) { const w = ((t * 0.9 + i / 6) % 1); c.globalAlpha = S.a * Math.sin(Math.PI * w); c.fillStyle = C.gold; c.beginPath(); c.arc(hx + (X - hx) * w, hy + (Y - hy) * w - 14 * Math.sin(Math.PI * w), 5, 0, 7); c.fill(); }
-      c.globalAlpha = S.a * (S.open ? 0.5 : 0.28); c.fillStyle = C.light; c.beginPath(); c.arc(X, Y, (S.open ? 54 : 34) + 8 * b, 0, 7); c.fill(); c.globalAlpha = S.a; c.strokeStyle = C.gold; c.lineWidth = S.open ? 6 : 4; c.beginPath(); c.arc(X, Y, (S.open ? 54 : 34) + 8 * b, 0, 7); c.stroke();
+      /* (a light in the flower itself, soft and still: no ring round it) */ const gr = c.createRadialGradient(X, Y, 6, X, Y, S.open ? 88 : 48); gr.addColorStop(0, 'rgba(255, 236, 170, 0.85)'); gr.addColorStop(1, 'rgba(255, 236, 170, 0)'); c.globalAlpha = S.a; c.fillStyle = gr; c.beginPath(); c.arc(X, Y, S.open ? 88 : 48, 0, 7); c.fill();
       if (S.open) { c.fillStyle = '#ffe9a8'; for (let k = 0; k < 7; k++) { const a = Math.PI * (0.02 + (0.96 * k) / 6); c.beginPath(); c.ellipse(X + Math.cos(a) * 26, Y - 2 + Math.sin(a) * 15, 9, 20, a - Math.PI / 2, 0, 7); c.fill(); } c.fillStyle = '#fff6d8'; c.beginPath(); c.arc(X, Y - 4, 9, 0, 7); c.fill(); }
       c.globalAlpha = 1;
     }
