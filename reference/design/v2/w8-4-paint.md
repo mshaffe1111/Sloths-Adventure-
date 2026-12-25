@@ -1,41 +1,37 @@
-# 8-4 Lantern Run: what it needs in paint (DIRECT-68, Fri 12-25, for the lead)
-**Nothing has to be bought to paint this level.** I was wrong yesterday: my list had three pictures to buy, and all three are answered by art we own. One piece is not good enough yet (the tree's crown, below).
+# 8-4 Lantern Run in paint (DIRECT-68, Fri 12-25, for the lead)
+**The paint is in for real, and nothing was bought.** Every picture is cut and tinted from art we own (`tools/art/w8/home84.py`). The gray drawing is gone from the piece. Page: `python3 tools/testlink/build.py --toy w84level`.
 
-**Look at these two first:** `reference/qa-reports/DIRECT-84/paint/still-upright.jpg` and `still-sideways.jpg`. Phone size (390 x 844 and 844 x 390, two dots to the point), taken from the running page with our art put in, not pasted together. More of the level: `more-upright.jpg`, `more-sideways.jpg`. The flower's states side by side: `flower-states.png`.
+**Pictures** in `reference/qa-reports/DIRECT-84/paint/`, all phone size from the running page, each upright and sideways: `landing-*` (a landing in the dark, before the leap), `tree-*` (the big tree with its crown), `still-*` (the ride), `more-*` (gate, way out, cold one, quiet place, trunk).
 
-## The list
-| What 8-4 needs | What we own | In the still | Buy? |
-|---|---|---|---|
-| **The flower, open** | `w5moon/moonflower.webp`, the open one, its stem cut off, tinted warm | yes | no |
-| **The flower, shut** (taken) | the same sheet's bud, hung head down, its light taken out. Shut and open differ in shape, not only in light | yes | no |
-| **The cold one** | the same bud, tinted pale blue | yes | no |
-| **The double** | the open one twice, the back one orange and turned | yes | no |
-| **Pokey sitting in it** | his standing frame, with the flower's two front petals drawn over his legs. We own no sitting frame of him, and it does not miss one | yes | no |
-| **The great flower** of the quiet place | the double, big and lying flat | yes | no |
-| **The trunk as wide as a wall** | `kits/w8.webp`, the big trunk with its roots | yes | no |
-| **The tree's crown** | `w8/lantern.webp`, the tree. **Its top is cut off flat,** and it does not sit on the big trunk yet | not shown: it looks wrong | **perhaps** |
-| The climb | World 8's own climbing trunk (the purple one) | yes | no |
-| The boughs | `kits/w8.webp` | yes | no |
-| The gate, shut and open | `props/gates/w8.webp`: shut, tied up with green bands. It stands in for the bars | shut one, yes | no |
-| Flicker | `characters/flicker-anim.webp` | yes | no |
-| The jar | `w8/lantern.webp`, full and dim, small at his hip | yes | no |
-| The moth of the last picture | `w8/lantern.webp` | no | no |
-| Who sleeps by the gate | gray in the stills. `w3-39/sal-doze.webp` (a salamander, curled up) or World 6's sleeping turtle; to be tried | no | no |
-| The small flowers that open before his feet | the open flower, small; to be tried | no | no |
-| The sky | a World 8 copy of `w6night`, its moon taken out by a script | yes | no |
+## What it is made of
+| What 8-4 needs | From |
+|---|---|
+| The flower: open, shut, cold, double; the two petals over his lap; the great one; the small ones before his feet | World 5's moonflower and its bud |
+| The trunk as wide as a wall | World 8's kit. Its wood lies there twice, once upside down, so it meets itself without a seam |
+| The crown | The firefly tree's. Its flat top is hidden under clumps of its own leaves, and so is the join with the trunk |
+| Leaves on the end of each trunk he climbs | One of those clumps |
+| The gate, shut and open; the jar; the moth | World 8's own |
+| Flicker | His own painted clip |
+| The sky | World 6's night with its moon taken out (its trees and near bank are the same files, not copies) |
 
-**Drawn by code, and it should stay so:** the stalks (they bend with every landing; ink line and a light side, two painted leaves), the glow, the dark, the ring on the beat, the rims of light on the boughs, the scratches.
+**By code, because it moves with him:** the stalks, the light, the dark, the ring on the beat, the scratches.
 
-## What is not right yet
-1. **The tree's crown.** The only picture that could need money. First I would try our own: hide its flat top above the picture's edge or behind a second bough of leaves. If that fails: one crown, whole, as wide as the big trunk needs.
-2. **Upright, the next flower is cut by the picture's edge** (see the still). The painted head is broader than the gray one. Either the picture shows a finger's width more ahead, or the head is painted a little smaller. The road itself stays as it is.
-3. **The great flower is too bright** and hides a little of him. Easy to turn down.
-4. **The trunk, sideways and high up, shows a seam** where its wood repeats.
-5. **The moon's patch in the sky** is a script's work. A painter's eye should go over it.
-6. **World 8's own dressing has to be off here:** it hangs glowing green strands and lets green lights drift past, and they lie about what glows. In the stills it is off by a private switch; the level needs a real one.
+## The lead's list, 11:54 AM
+| | Done |
+|---|---|
+| The next flower cut by the edge, upright | The picture shows a little more ahead, and the tall heads are a little smaller. It is whole now |
+| The great flower too bright | Turned down, and it lies flat: it covers only his feet |
+| The seam in the trunk | Gone |
+| World 8's strands and drifting lights | A real switch, `bareAir`, which any level can lay |
+| Petals blown out to flat yellow | Their veins and folds show; the light lies round them, behind the petals |
+| The white dashes at the ledges' ends | Out. Each ledge's own edge catches the light, brightest where it ends, and its wood shows through the dark |
+| The gray stone at the left | Gone, with its rule: nobody sleeps on the road any more |
 
-## What the paint costs in weight
-The flower's sheet, all states: 45 KB as made for the still. The sky's four strips: about 460 KB. Everything else is in the game already. **Speed is not measured with paint in.**
+## Still to look at
+1. **The moon's patch in the sky** is a script's work. I see nothing wrong in it on the phone's size; a painter's eye should still go over it.
+2. **The tree is never seen whole from afar:** he comes to it from below and stands in its crown. The last picture does pass it.
+3. **On the way up** the crown is drawn larger than it was painted. Its lines were made finer for that, but its leaves have less in them than the flowers have.
+4. **Nobody has played it in paint;** scripts have.
 
-## How the stills were made
-`flower.py` cuts and tints; `still.patch` puts the pictures into the piece; `still.mjs` takes the photographs (all beside the stills). None of it is in the game's code: the patch was taken out again.
+## Weight
+The sheet is 249 KB, the sky's two strips 123 KB. (Counted on the files.)

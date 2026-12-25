@@ -1,7 +1,8 @@
-/** ALL OF 8-4 IN GRAY on one page (DIRECT-68): python3 tools/testlink/build.py --toy w84level (direct/homeFlowersHarness.ts, 'level'; reference/design/v2/w8-4-level.md) */
+/** ALL OF 8-4 on one page (DIRECT-68): python3 tools/testlink/build.py --toy w84level (direct/homeFlowersHarness.ts, 'level'; reference/design/v2/w8-4-level.md) */
 import React from 'react';
 import { HOME_TOY, homeFlowersLayout, type HomeWay } from '../game/direct/homeFlowersHarness.ts';
 import type { HomeFlowersPiece } from '../game/pieces/homeFlowersPiece.ts';
+import { HomeSky } from './HomeSky.tsx';
 import { ToyPage, type Toy } from './ToyPage.tsx';
 
 const TOY: Toy = { id: HOME_TOY, ways: [['level', 'The whole level']], lay: (way) => homeFlowersLayout(way as HomeWay), line: '', here: () => false, gone: () => true };
@@ -22,4 +23,4 @@ function Words() {
   }, []);
   return line ? <p className="ft-line" style={{ color: "#26262b", font: "600 15px/1.3 'Outfit', sans-serif" }}>{line}</p> : null;
 }
-export default function App() { return <><ToyPage toy={TOY} /><div className="ft-words"><Words /></div></>; }
+export default function App() { return <HomeSky><ToyPage toy={TOY} /><div className="ft-words"><Words /></div></HomeSky>; }
