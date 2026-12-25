@@ -6,7 +6,7 @@ The real level on ENG-W6MUD's tree 23a6affba. By touch on the real page, from th
 **How:** Normal upright, whole, stopping to think: 5:09, three stars. Then the same road once more as far as the upper middle gap, to see whether 1 happens again. Easy sideways as a child of six: **not finished,** see the end. *Not a pure stranger:* I wrote the hard read of this level's idea on 12-24. I read neither plan nor report; for 1 I looked into the code afterwards.
 
 ## Worst first
-1. **At the upper middle gap everything can stand still, and nobody says a word** (picture 1). I hung there for 34 s; the second time, for 20 s, the same.
+1. **At the upper middle gap everything can stand still, and nobody says a word** (picture 1). I hung there for 24 s; the second time, for 20 s, the same.
    - *What I did:* what the gap below had just taught me. Push the four on the left aside first, then lie down for the three on the right. Two go over. The smallest stops on my tummy, for good. The two on top look back: "...?" The four sleep. Dot is silent.
    - *What helps:* one flick up, and it slips across. I found that by chance.
    - *Why (read in the code):* the smallest waits for the first of the other row; they bump noses; four seconds later Dot helps. But I had sent the other row away, so there are no noses, and her help never begins (`Sleepwalk.told` wants `nosed >= 0`).
@@ -19,7 +19,7 @@ The real level on ENG-W6MUD's tree 23a6affba. By touch on the real page, from th
 ## The good
 - **"I'll count them. You do the rest."** Best first line of World 8. "Four..." "Fi...ve......" "...six...": she falls asleep over it, and nobody explains that.
 - **"Six. ...Six?"** (picture 3) One was missing. I turned round by myself, nobody had to send me. Then all of them over his tummy in one row.
-- **The rule comes by itself:** he stands, they turn; he lies, they cross. Understood at the first gap, about 20 s after the first duckling, without a word.
+- **The rule comes by itself:** he stands, they turn; he lies, they cross. Understood at the first gap, about ten seconds after the first duckling, without a word.
 - **Bumping noses** at the lower middle gap: I laughed, and only then it became a puzzle.
 - **The end** (picture 4): the eighth is Dot, on foot, eyes shut. "I was counting them." Told in advance it is still good. I would touch nothing there.
 - He is never furniture for long: the longest I lay still because I had to was about 5 s.
