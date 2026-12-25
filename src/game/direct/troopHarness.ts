@@ -23,31 +23,46 @@ export function troopAloneLayout(_s: Setting): DirectLayout {
 }
 
 const D = 246, UP = 135;
+/** the pairs of eyes over the way in: x, how high over it, how big; they open one after the other, higher and higher */
+const PAIRS: ReadonlyArray<readonly [number, number, number]> = [[583, 150, 1], [817, 235, 0.9], [1063, 180, 0.8], [1297, 300, 1], [1603, 240, 0.9], [1610, 430, 0.85], [1837, 350, 1], [1830, 520, 0.9]];
 /**
  * THE WHOLE TOY, a minute and a half: 1 three monkeys, over a floor. 2 the next is asleep where a plain throw comes to, and the one over it is awake: lean. Then two whose eyes take turns.
  * 3 THE OTHER TROOP: they throw him back; let go early and low, under their hands. 4 no floor. 5 his turn (pieces/babiesPiece.ts). Built up from each bough's own height, so a part can be moved alone.
  */
-export function troopWholeLayout(s: Setting): DirectLayout {
+export const troopWholeLayout = (s: Setting): DirectLayout => catchLayout(s, false);
+/**
+ * THE LEVEL (the lead, 12-25: "GO: lay the level"; reference/design/v2/w8-3-level.md): the toy's five parts where they were, and more of it round them: the way in, where pair after pair of eyes opens over him; the quiet
+ * place after the moon, where the smallest one brings her light to who stands still; a last climb of two things at once (whose eyes come and go, with the pale one's hands always out beside her); a pale one among the mothers
+ * in his turn; and the way out by the light she lends him. A fall costs a heart, never twice at the same place, none in the first climb.
+ */
+export const troopLevelLayout = (s: Setting): DirectLayout => catchLayout(s, true);
+function catchLayout(s: Setting, level: boolean): DirectLayout {
+  const IN = level ? 1900 : 0, QUIET = level ? 760 : 0;
   const F0 = 4900, floors: Floor[] = [], easy = s === 'easy';
   // 1
-  const x1 = 620, p1 = F0 - 330, L1 = p1 - UP * 2 + 100, l1 = x1 + 245;
+  const x1 = 620 + IN, p1 = F0 - 330, L1 = p1 - UP * 2 + 100, l1 = x1 + 245;
   // 2, A WIDE WAVE SIDEWAYS: past the one asleep, then long throws nearly level, up a little and up less, each with a whirl; its end is over the drop to the first floor
-  const x2 = 1400, p2 = L1 - 330, top2 = p2 - 265 - 100 - 20 - 100, e2 = x2 + D + 340 + 400 + 340, L2 = top2 + 100, l2 = e2 + 245;
+  const x2 = 1400 + IN, p2 = L1 - 330, top2 = p2 - 265 - 100 - 20 - 100, e2 = x2 + D + 340 + 400 + 340, L2 = top2 + 100, l2 = e2 + 245;
   // 3
   const x3 = l2 + 560, p3 = L2 - 330, L3 = p3 - UP + 270, l3 = x3 + D + 215;
   // THE CHAIN (chain.ts): three on it over a floor; then four over the dark, and all of them at once across the moon
   const xc = l3 + 560, c1 = xc + 340, pc = L3 - 430, c2 = c1 + 600, eC = c1 + 160, LM = pc + 250, lm = c2 + 1330;
   // 4, NO FLOOR, STRAIGHT UP a chimney of them
-  const x4 = lm + 900, p4 = LM - 330, N = 160, U4 = 175, high = p4 - U4 * 6 - 232, L4 = high + 270, l4 = x4 + N + 215;
-  const W = l4 + 1640;
-  floors.push(block(0, 2600, F0, 300), block(2560, 2600, F0 - 420, 420), block(l1, x2 + 330, L1, 40), block(l2, x3 + 110, L2, 40), block(l3, eC, L3, 40), block(lm, x4 + 110, LM, 40), block(l4, W, L4, 60));
+  const x4 = lm + 900 + QUIET, p4 = LM - 330, N = 160, U4 = 175, high = p4 - U4 * 6 - 232, L4 = high + 270, l4 = x4 + N + 215;
+  // (the level) TWO THINGS AT ONCE: her eyes come and go; then the pale one hangs where a plain throw comes to, and the friend is over her: lean; then eyes again; then low, under the pale one's hands
+  const x5 = l4 + 700, p5 = L4 - 330, yB = p5 - UP, yC = yB - 265, yD = yC - UP, m5 = x5 + D + 215, M5 = yD + 270;
+  // ... and once more, sideways and far: a plain throw goes to the other troop every time, a leaned one over them to a friend whose eyes come and go
+  const x6 = m5 + 560, p6 = M5 - 330, xA = x6 + D, yA = p6 - UP, xB = xA + 440, y6 = yA - 160, xC = xB + 460, y7 = y6 - 80, l5 = level ? xC + 215 : l4, L5 = level ? y7 + 270 : L4;
+  const W = l5 + 1640 + (level ? 760 : 0);
+  if (level) floors.push(block(l4, x5 + 110, L4, 40), block(m5, x6 + 110, M5, 40));
+  floors.push(block(0, 2600 + IN, F0, 300), block(2560 + IN, 2600 + IN, F0 - 420, 420), block(l1, x2 + 330, L1, 40), block(l2, x3 + 110, L2, 40), block(l3, eC, L3, 40), block(lm, x4 + 110, LM, 40), block(l5, W, L5, 60));
   // (the pair: one's eyes, then the other's, and then both shut for a breath)
   const eye = easy ? 1.5 : 1.3, every = eye * 2 + 1;
   return {
-    width: W, height: F0 + 300, spawn: { x: 180, floor: F0 }, exit: { x: W - 180, floor: L4 }, gray: 'night', fall: 'heart',
+    width: W, height: F0 + 300, spawn: { x: 180, floor: F0 }, exit: { x: W - 180, floor: L5 }, gray: 'night', fall: 'heart',
     beats: [{
       name: 'the monkeys play catch', x0: 0, x1: W, floors,
-      flags: [{ x: 330, floor: F0 }, { x: l1 + 220, floor: L1 }, { x: l2 + 230, floor: L2 }, { x: l3 + 330, floor: L3 }, { x: lm + 640, floor: LM }, { x: l4 + 330, floor: L4 }],
+      flags: [{ x: 330 + IN, floor: F0 }, { x: l1 + 220, floor: L1 }, { x: l2 + 230, floor: L2 }, { x: l3 + 330, floor: L3 }, { x: lm + 640 + QUIET, floor: LM }, { x: l4 + 330, floor: L4 }, ...(level ? [{ x: m5 + 330, floor: M5 }, { x: l5 + 330, floor: L5 }] : [])],
       troop: { monkeys: [
         { x: x1, y: p1, first: true }, { x: x1 + D, y: p1 - UP }, { x: x1, y: p1 - UP * 2 }, { x: l1 + 95, y: L1, sits: 95 },
         // 2
@@ -61,16 +76,23 @@ export function troopWholeLayout(s: Setting): DirectLayout {
         { x: x4, y: p4, first: true, sees: 0.22 }, { x: x4 + N, y: p4 - U4 }, { x: x4, y: p4 - U4 * 2, does: 8 }, { x: x4 + N, y: p4 - U4 * 2 - 232, to: [1, 2] },
         { x: x4, y: p4 - U4 * 3 - 232, dozes: { every, open: eye }, to: [2] }, { x: x4 + N * 2, y: p4 - U4 * 3 - 232, dozes: { every, open: eye, at: eye }, to: [1] }, { x: x4 + N, y: p4 - U4 * 4 - 232 },
         { x: x4, y: p4 - U4 * 5 - 232 }, { x: x4 + N, y: high, to: [1, 2] }, { x: x4 + N + D, y: high - 175, back: true }, { x: l4 + 200, y: L4, sits: 200 },
-      ], words: [{ at: 4, text: 'Hold to a side: wider!' }, { at: 12, text: 'Let go early, and low!', robbed: true }],
+        ...(level ? [
+          { x: x5, y: p5, first: true as const }, { x: x5 + D, y: yB, dozes: { every: eye * 2 - 0.2, open: eye }, to: [2] }, { x: x5, y: yB - 95, back: true as const }, { x: x5, y: yC }, { x: x5 + D, y: yD, dozes: { every: eye * 2 - 0.2, open: eye }, to: [1, 2] },
+          { x: x5 + D * 2, y: yD - 175, back: true as const }, { x: m5 + 200, y: M5, sits: 200 },
+          { x: x6, y: p6, first: true as const }, { x: xA, y: yA, to: [2] }, { x: xA + 300, y: yA - 120, back: true as const }, { x: xB, y: y6, dozes: { every: eye * 2 - 0.2, open: eye }, to: [2] }, { x: xB + 300, y: y6 - 120, back: true as const },
+          { x: xC, y: y7, to: [1, 2] }, { x: xC + D, y: y7 - 175, back: true as const }, { x: l5 + 200, y: L5, sits: 200 },
+        ] : []),
+      ], ...(level ? { hearts: true as const } : {}), words: [{ at: 4, text: 'Hold to a side: wider!' }, { at: 12, text: 'Let go early, and low!', robbed: true }],
       // (where he is set down again: before the first of the next climb)
-      rests: [{ x0: l1, x1: x2 + 330, y: L1, at: x2 - 170 }, { x0: l2, x1: x3 + 110, y: L2, at: x3 - 170 }, { x0: l3, x1: eC, y: L3, at: xc - 170 }, { x0: lm, x1: x4 + 110, y: LM, at: x4 - 170 }, { x0: l4, x1: W, y: L4, at: l4 + 330 }] },
+      rests: [{ x0: l1, x1: x2 + 330, y: L1, at: x2 - 170 }, { x0: l2, x1: x3 + 110, y: L2, at: x3 - 170 }, { x0: l3, x1: eC, y: L3, at: xc - 170 }, { x0: lm, x1: x4 + 110, y: LM, at: x4 - 170 }, ...(level ? [{ x0: l4, x1: x5 + 110, y: L4, at: x5 - 170 }, { x0: m5, x1: x6 + 110, y: M5, at: x6 - 170 }] : []), { x0: l5, x1: W, y: L5, at: l5 + 330 }] },
       // 5
-      babies: { x: l4 + 1000, y: L4 - 262, floor: L4, count: easy ? 9 : 12, home: W - 330 },
+      babies: { x: l5 + 1000, y: L5 - 262, floor: L5, count: easy ? 9 : level ? 13 : 12, home: l5 + 1310, ...(level ? { pale: easy ? 6 : 7 } : {}) },
+      ...(level ? { smallest: { trunks: [{ x: 700, y: F0 }, { x: 1180, y: F0 }, { x: 1720, y: F0 }], pairs: PAIRS.map(([x, up, k]) => ({ x, y: F0 - up, k })), quiet: { x: lm + 820, floor: LM }, lights: { x0: l5 + 1420, x1: W - 60, floor: L5 } } } : {}),
     }],
   };
 }
-/** the whole toy, begun at a part's own flag (2 .. 5) */
-export function troopPartLayout(s: Setting, part: number): DirectLayout {
-  const L = troopWholeLayout(s), f = L.beats[0].flags![part - 1] as { x: number; floor: number };
+/** the whole toy, or the level, begun at a part's own flag (2 .. 5, 6) */
+export function troopPartLayout(s: Setting, part: number, level = false): DirectLayout {
+  const L = catchLayout(s, level), f = L.beats[0].flags![part - 1] as { x: number; floor: number };
   return { ...L, spawn: { x: f.x - 70, floor: f.floor } };
 }

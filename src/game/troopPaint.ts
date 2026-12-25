@@ -4,6 +4,7 @@
  * curve down wherever she does not hang straight; and hands go exactly where they are told to hold. Her eyes lie BEHIND her face, in two holes with a painted rim, her brow's shadow on them: they look where he
  * will fly, their pupils are wide in the dark and small toward the moon, and they blink. Nothing here is a rule: every place comes from who asks.
  */
+import { glowPic } from './glow.ts';
 import { trackAtlas } from './atlasLoader.ts';
 import type { MonkeyLook } from './troopArt.ts';
 import AT from '../assets/w8/troop.json' with { type: 'json' };
@@ -135,6 +136,27 @@ export function paintSitter(ctx: G, x: number, y: number, up: number, look: Pt, 
   const n = Math.hypot(look.x, look.y) || 1, lx = -look.x / n, ly = -look.y / n, shut = who.asleep || (t + i * 1.9) % 4.3 < 0.12, face = who.young ? 'calm' : 'old';
   put(ctx, (shut ? 'shut' : face) + P_, 0, 0); if (!shut) pupils(ctx, 'calm', lx, ly, 0.6, Math.PI); if (!who.young) { ctx.rotate(Math.PI); put(ctx, 'beard', -2, 19); } ctx.restore();
 }
+/** a little one, curled up in the air or in somebody's arms, her middle at x, y; `up`: both hands up (0..1) */
+export function paintBaby(ctx: G, x: number, y: number, turn: number, lx: number, ly: number, up = 0): void {
+  if (x < seen.x0 - 60 || x > seen.x1 + 60 || y < seen.y0 - 60 || y > seen.y1 + 60) return;
+  const c = Math.cos(turn), s = Math.sin(turn), n = Math.hypot(lx, ly) || 1, u = (lx * c + ly * s) / n, w = (-lx * s + ly * c) / n; ctx.save(); ctx.translate(x, y); ctx.rotate(turn);
+  put(ctx, 'sit', 0, 21, 0, 0.56, 0.56); if (up > 0.03) for (const e of [-1, 1]) put(ctx, 'hand', e * (15 + 3 * up), 6 - 34 * up, Math.PI + e * 0.35, 0.62, 0.62);
+  ctx.translate(0, -9); ctx.rotate(Math.PI); ctx.scale(0.66, 0.66); put(ctx, 'calm', 0, 0); pupils(ctx, 'calm', -u, -w, 0.72, Math.PI - turn); ctx.restore();
+}
+/** only her eyes, in the dark, `open` (0..1) */
+export function paintGaze(ctx: G, x: number, y: number, k: number, open: number, look: Pt, t: number, i: number): void {
+  const n = Math.hypot(look.x, look.y) || 1, b = (t + i * 0.83) % (2.9 + (i % 4) * 0.5), o = open * (b < 0.13 ? 0.08 : 1); ctx.save(); ctx.translate(x, y); ctx.scale(k * 1.15, k * 1.15 * Math.max(0.06, o)); put(ctx, 'gaze', 0, 0);
+  const g = 0.66 * 1.32; for (const [ex, ey] of EYES.calm) put(ctx, 'pupil', -ex + (look.x / n) * 1.7, -ey + (look.y / n) * 1.7, 0, g, g); ctx.restore();
+}
+/** a dark trunk behind the way, from its roots at x, y up past `top` */
+export function paintTrunk(ctx: G, x: number, y: number, top: number): void {
+  const p = P.root, k = p[6], cut = 10, up = 300; ctx.drawImage(im!, p[0], p[1] + cut, p[2], p[3] - cut, x - p[4] / k, y + 8 - (p[5] - cut) / k, p[2] / k, (p[3] - cut) / k);
+  for (let at = y + 8 - (p[5] - cut) / k, i = 0; at > top; at -= up / k - 0.5, i++) { ctx.save(); ctx.translate(x - p[4] / k, at + 0.5); if (i % 2 === 0) ctx.scale(1, -1); else ctx.translate(0, -up / k); ctx.drawImage(im!, p[0], p[1] + cut, p[2], up, 0, 0, p[2] / k, up / k); ctx.restore(); }
+}
+export const paintJar = (ctx: G, x: number, y: number, k: number): void => put(ctx, 'jar', x, y, 0, k, k);
+/** warm light round a place, so far across */
+export function paintGlow(ctx: G, x: number, y: number, across: number, a = 0.5): void { const was = ctx.globalAlpha; ctx.globalAlpha = was * a; ctx.drawImage(glowPic('#ffdf8a'), x - across / 2, y - across / 2, across, across); ctx.globalAlpha = was; }
+export function paintFly(ctx: G, x: number, y: number, a: number): void { const was = ctx.globalAlpha; ctx.globalAlpha = was * a; ctx.drawImage(glowPic('#ffe9a0', 'fly'), x - 17, y - 17, 34, 34); ctx.globalAlpha = was; }
 /** the great bough of a chain, and a floor of the wood: the log, whole, one after another, its ends its own */
 export function paintLog(ctx: G, x0: number, x1: number, y: number): void {
   const p = P.log, k = p[6], one = p[2] / k, n = Math.max(1, Math.round((x1 - x0) / (one * 0.96))), w = (x1 - x0) / n; for (let i = 0; i < n; i++) { const f = i % 2 ? -1 : 1; ctx.save(); ctx.translate(x0 + w * (i + 0.5), y); ctx.scale((f * (w + 8)) / p[2], 1 / k); ctx.drawImage(im!, p[0], p[1], p[2], p[3], -p[2] / 2, -p[5], p[2], p[3]); ctx.restore(); }
@@ -145,11 +167,11 @@ export function paintBank(ctx: G, x0: number, x1: number, y: number): void {
   for (let x = x0; x < x1; x += w) { const l = Math.min(w, x1 - x); if (x < seen.x1 && x + l > seen.x0) ctx.drawImage(im!, p[0], p[1], l * k, p[3], x, y - p[5] / k, l + 0.5, p[3] / k); }
 }
 /** the wood far below, at `y`: ART-W6's crowns in three rows, the lower the nearer; always the same ones at the same place */
-export function paintWood(ctx: G, v: { x: number; y: number; w: number; h: number }, y: number): void {
+export function paintWood(ctx: G, v: { x: number; y: number; w: number; h: number }, y: number, from = -1e9): void {
   const names = ['ceiba', 'mangrove', 'fig', 'bush'];
   for (const [r, dy, step, k, far] of [[0, 0, 290, 1.35, 'far'], [1, 120, 330, 1.45, 'crown'], [2, 270, 370, 1.6, 'crown']] as const) {
     if (y + dy > v.y + v.h) return;
-    for (let i = Math.floor((v.x - 420) / step); i * step < v.x + v.w + 420; i++) { const d = Math.imul(i * 7 + r * 31 + 5, 2654435761) >>> 0, n = `${far}_${names[d % 4]}`, x = i * step + (d >>> 8) % 90, top = y + dy + ((d >>> 16) % 60), half = ((P[n][2] / P[n][6]) * k) / 2 + 4; if (x + half < v.x || x - half > v.x + v.w || top > v.y + v.h) continue; put(ctx, n, x, top, 0, (d & 16 ? -1 : 1) * k, k); }
+    for (let i = Math.floor((v.x - 420) / step); i * step < v.x + v.w + 420; i++) { const d = Math.imul(i * 7 + r * 31 + 5, 2654435761) >>> 0, n = `${far}_${names[d % 4]}`, x = i * step + (d >>> 8) % 90, top = y + dy + ((d >>> 16) % 60), half = ((P[n][2] / P[n][6]) * k) / 2 + 4; if (x < from || x + half < v.x || x - half > v.x + v.w || top > v.y + v.h) continue; put(ctx, n, x, top, 0, (d & 16 ? -1 : 1) * k, k); }
   }
 }
 /** is all of the view under our own night by now: then nothing of the world's is painted beneath it */

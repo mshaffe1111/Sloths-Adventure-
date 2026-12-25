@@ -68,7 +68,7 @@ export interface MonkeyRow { x: number; y: number;
 /** who it may throw him on to: rows of the troop (unset: the next one) */
 export const onward = (rows: readonly MonkeyRow[], i: number): number[] => (rows[i].to ?? [1]).map((k) => i + k).filter((k) => k < rows.length);
 /** `words`: a toy's own few, over the monkey who has him then */
-export interface TroopRow { monkeys: MonkeyRow[]; /** the boughs he may stand on, over the dark. Lost, however it came (a throw, a step off either end), he is set down at once at `at` on the last one he stood on: nothing to fall through, never a climb lost that he had made */
+export interface TroopRow { /** in a level: whoever is lost over the dark pays a heart for it, once at each bough and never on the first climb */ hearts?: true; monkeys: MonkeyRow[]; /** the boughs he may stand on, over the dark. Lost, however it came (a throw, a step off either end), he is set down at once at `at` on the last one he stood on: nothing to fall through, never a climb lost that he had made */
   rests?: Array<{ x0: number; x1: number; y: number; at: number }>; words?: Array<{ at: number; text: string; /** only once the other troop has had him */ robbed?: true }> }
 /**
  * The view opened just as far as this box needs, with these two pieces placing the picture themselves (layView): the engine's own framing keeps the box clear of the HUD's band and over the thumbs, which
