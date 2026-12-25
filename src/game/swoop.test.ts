@@ -277,8 +277,9 @@ const overDip = (q: SwoopPiece, i: number) => { q.crest = i; Object.assign(q.f, 
 /** a valley with a crown beyond it, and not a bed straight under the crest (which helps in its own way) */
 const valleys = WHOLE.waves.map((w, i) => ({ w, i })).filter(({ w }) => w.air >= 360).map(({ i }) => i);
 
-test('Easy: warm air out of every valley from the first try, and nothing else is different (the lead, 12-24)', () => {
-  const easy = swoopRow('whole', 'easy'), { warm, ...rest } = easy; assert.ok(warm! > 0); assert.deepEqual(rest, WHOLE); assert.equal(WHOLE.warm, undefined); assert.deepEqual(swoopFaults(easy), []);
+test('Easy: warm air out of every valley from the first try, its valleys a little narrower, and nothing else is different (the lead, 12-24 and 12-25)', () => {
+  const easy = swoopRow('whole', 'easy'), { warm, ...rest } = easy, air = (r: SwoopRow) => r.waves.reduce((a, w) => a + w.air, 0); assert.ok(warm! > 0); assert.equal(WHOLE.warm, undefined); assert.deepEqual(swoopFaults(easy), []);
+  assert.deepEqual({ ...rest, waves: rest.waves.map((w, i) => ({ ...w, air: WHOLE.waves[i].air })) }, WHOLE); easy.waves.forEach((w, i) => assert.ok(w.air <= WHOLE.waves[i].air, `valley ${i} is wider on Easy`)); assert.ok(air(easy) < 0.98 * air(WHOLE) && warm! > 0.8, `${air(easy)} of ${air(WHOLE)} px, air ${warm}`);
   assert.deepEqual(swoopRow('whole', 'normal'), WHOLE);
   for (const i of valleys) assert.ok((overDip(new SwoopPiece(easy), i)?.k ?? 0) >= warm!, `valley ${i}: no air at the first try`);
   // (and it plays nothing for him: a thumb that is pressed on her crown and only held is not over, as on Normal)
@@ -400,11 +401,42 @@ test('nobody sails on over the last bed with his thumb down: the hill behind it 
   assert.match(swoopFaults({ ...WHOLE, hill: undefined }).join(), /no hill behind the last bed/);
 });
 
-test('the leaves brushed beside a nest wake it', () => {
-  const q = new SwoopPiece(WHOLE), host = hostAt(), n = q.asleep.find((s) => s.dip >= 0)!;
-  q.crest = n.dip; Object.assign(q.f, { x: n.x - 20, y: q.tops.at(n.x - 20) - 30, vx: 100, vy: 500, mode: 'dive' });
-  for (let i = 0; i < 6; i++) { q.step(DT, host); host.t += DT; }
-  assert.ok(q.woken === 1 && q.lost === 1);
+// ── THE ONE LAW OF WAKING (the lead, 12-25, after READ-1: "who wakes looks like chance")
+const LEVEL = swoopRow('painted');
+/** him over a place, the leaf shut and falling hard; `open`: it opens this near the leaves (px; 0 never): the piece as something has come of it */
+function hit(x: number, crest: number, open: number): { q: SwoopPiece; host: PieceHost & { t: number } } {
+  const q = new SwoopPiece(LEVEL), host = hostAt(); q.crest = crest; q.step(DT, host); Object.assign(q.f, { x, y: q.tops.at(x) - 420, vx: 0, vy: 300, mode: 'dive', dropped: true, rested: false });
+  for (let i = 0; i < 60 && !q.log.some((e) => ['soft', 'thump', 'open', 'climb'].includes(e.what)); i++) { if (open && q.tops.at(q.f.x) - q.f.y <= open) q.thumb.down(1); q.step(DT, host); host.t += DT; }
+  return { q, host };
+}
+test('WITH THE LEAF OPEN NOBODY WAKES; A HARD FALL WAKES WHOEVER HE HITS: on every crown somebody sleeps on, in the nests, in the trees that breathe, on her who turns over and at the last bed; and one eye opens where it is learned, no more', () => {
+  const n = new SwoopPiece(LEVEL), at: Array<[string, number, number]> = [];
+  n.crests.forEach((c, i) => { if ((c.sleepers || c.breath || c.turns) && !c.learns) at.push([`crown ${i}`, c.turns ? n.turners.find((q) => q.i === i)!.x : c.breath ? c.x : c.x + (bedsOn(c).sort((a, b) => b[1] - b[0] - (a[1] - a[0]))[0][0] + 20), i]); });
+  for (const d of new Set(n.asleep.filter((q) => q.dip >= 0).map((q) => q.dip))) at.push([`nest ${d}`, n.asleep.find((q) => q.dip === d)!.x, d + 1]);
+  assert.ok(at.length >= 10, at.map((a) => a[0]).join());
+  for (const [name, x, i] of at) {
+    const hard = hit(x, i - 1, 0).q; assert.equal(hard.woken, 1, `${name}: a hard fall, and ${hard.woken} woke`);
+    const eyes = hard.asleep.some((q) => q.woke > 0) || hard.lungs.some((q) => q.woke > 0) || hard.turners.some((q) => q.woke > 0); assert.ok(eyes, `${name}: nobody is seen to wake`);
+    // (opened ever so late, a frame over the leaves: a bump)
+    for (const late of [40, 90, 200]) { const { q, host } = hit(x, i - 1, late); for (let k = 0; k < 30; k++) { q.step(DT, host); host.t += DT; } assert.equal(q.woken, 0, `${name}: the leaf open ${late} px over them, and somebody woke`); }
+  }
+  // (where it is learned: one eye, he is told, he stays there, and nothing is lost)
+  const c = n.crests[1]; assert.ok(c.learns && c.sleepers?.length);
+  for (const x of [-140, -98, -52, 60]) { const { q, host } = hit(c.x + x, 0, 0); assert.ok(q.asleep.filter((k) => k.peeks > 0).length === 1 && !q.woken, `${x}: ${q.woken} woke`); assert.equal((q as unknown as { told: number }).told > 0, true); for (let k = 0; k < 60; k++) { q.step(DT, host); host.t += DT; } assert.ok(q.f.mode === 'perch' && q.crest === 1 && !q.lost && !q.sentBack && !q.asleep.some((k) => k.crown === 1 && Math.abs(k.x - q.f.x) < 30), `${x}: ${q.f.mode}, crest ${q.crest}, ${q.f.x - c.x}`); }
+});
+test('thrown back he comes down on that crown with his leaf open, and lies on nobody (READ-1: "threw him back onto four of them, leaf shut, and they slept on")', () => {
+  for (let i = 1; i < crestsOf(LEVEL).length - 1; i++) {
+    const { q, host } = hit(crestsOf(LEVEL)[i].x + crestsOf(LEVEL)[i].flat[1] + 200, i, 0); let open = 0, n = 0; if (q.crest !== i) continue;
+    for (; n < 90 && q.f.mode !== 'perch'; n++) { q.step(DT, host); host.t += DT; open = (q as unknown as { rig: { open: number } }).rig.open || open; }
+    assert.ok(open > 0.6, `crown ${i}: his leaf is ${open.toFixed(2)} open`); assert.ok(!q.asleep.some((k) => k.crown === i && Math.abs(k.x - q.f.x) < 30), `crown ${i}: he stands on somebody`);
+  }
+});
+test('down on the last bed he is home, off a belly too: whatever his thumb does as he slides, he does not hop, and nobody wakes (12-25: he fell on all of them)', () => {
+  for (const x of [128, 110, 95]) for (const press of [0, 4, 10, 17, 22]) { const n = crestsOf(LEVEL).length - 1, { q, host } = hit(crestsOf(LEVEL)[n].x + x, n - 1, 120); q.thumb.up(1); for (let k = 0; k < 70; k++) { if (k >= press) q.thumb.down(2); q.step(DT, host); host.t += DT; } assert.ok(!q.woken && !q.log.some((e) => e.what === 'leap'), `${x}, pressed ${press} frames on: ${q.log.map((e) => e.what)}`); }
+});
+test('on Easy, after two misses in one valley, all of the air rises out of it; on Normal after five, some after three (the lead, 12-25)', () => {
+  const k = (s: 'normal' | 'easy', missed: number) => { const q = new SwoopPiece(swoopRow('painted', s)); q.crest = 4; Object.assign(q, { missed }); return +((q as unknown as { airOver(): { k: number } | undefined }).airOver()?.k ?? 0).toFixed(2); };
+  assert.deepEqual([0, 1, 2, 3].map((n) => k('easy', n)), [0.85, 0.85, 1, 1]); assert.deepEqual([2, 3, 4, 5].map((n) => k('normal', n)), [0.3, 0.65, 0.65, 1]);
 });
 
 // ── SHE TURNS OVER (swoopTurns.ts)

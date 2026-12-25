@@ -1555,7 +1555,7 @@ export default function App() {
         />
       )}
 
-      {pieceWords && screen === 'playing' && !reading && <PieceWords text={pieceWords} />}
+      {pieceWords && screen === 'playing' && !reading && <PieceWords key={pieceWords} text={pieceWords} />}
 
       {/* (a story panel holding play: under the HUD, so its Menu button still pauses; StagePanel.tsx) */}
       {stagePanel && (screen === 'playing' || screen === 'paused') && <StagePanel view={stagePanel} onTap={() => engineRef.current?.hurryPanel()} />}

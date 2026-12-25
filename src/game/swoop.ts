@@ -184,8 +184,9 @@ export function swoopStep(f: Flight, held: boolean, T: Treetops, dt: number, out
     Object.assign(f, { y: top, vx: 0, vy: 0, mode: 'perch', stale: held });
     out.push({ what: 'soft', v: into });
   } else if (deep >= 0 && f.vy > (f.mode === 'settle' ? S.bump * kind : S.soft) && T.crown(f.x)) {
-    // (a crown stops him: he came down on it too fast, the leaf open or not)
-    out.push({ what: 'thump', v: f.vy }); Object.assign(f, { y: top, vx: 0, vy: 0, mode: 'down', stale: held });
+    // (a crown stops him. WITH THE LEAF OPEN, however late, it is a bump and he is down on it; shut, it is a thump: the lead's one sentence, 12-25, "with the leaf open nobody wakes; a hard fall wakes whoever he hits")
+    if (f.mode === 'dive') { out.push({ what: 'thump', v: f.vy }); Object.assign(f, { y: top, vx: 0, vy: 0, mode: 'down', stale: held }); }
+    else { out.push({ what: 'soft', v: f.vy }); Object.assign(f, { y: top, vx: 0, vy: 0, mode: 'perch', dove: 0, stale: held }); }
   } else if (deep > S.brush && into > 0) {
     if (f.mode === 'dive' && steep >= S.skim) {
       const n = Math.hypot(1, steep), v = Math.max(0, (f.vx + steep * f.vy) / n);
@@ -242,6 +243,8 @@ export interface Crown {
   rest?: true;
   /** who sleeps here: each one's middle. One hard landing and all their eyes open; soft on top of somebody, he slides down off a belly, and nobody wakes */
   sleepers?: readonly number[];
+  /** WHERE IT IS LEARNED (the lead, 12-25: "taught once early, where it costs nothing"): a hard fall here opens one eye and no more, he is told how, and stays where he is */
+  learns?: true;
   /** the smallest of them (its middle): it has no leaf over it */
   small?: number;
   /** the bough throws him this high as he leaps from it (px over the crown; unset: his own leap) */

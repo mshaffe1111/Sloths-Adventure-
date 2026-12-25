@@ -43,6 +43,7 @@ export interface Praise {
  */
 export function praiseFor(s: StageStats | null | undefined, stars: number): Praise {
   if (!s) return stars >= 3 ? { title: 'Splendid!', sub: 'Three stars. Pokey is very pleased.' } : { title: 'Made it!', sub: 'One stage closer to Meeca.' };
+  if (s.praise) return s.praise;
   const allFlora = s.floraTotal > 0 && s.floraCollected >= s.floraTotal;
   if (s.livesLost === 0 && s.heartsLost === 0 && allFlora) return { title: 'Flawless!', sub: 'Every flower gathered, not a scratch.' };
   if (allFlora) return { title: 'Green thumb!', sub: 'Every last flower, gathered.' };

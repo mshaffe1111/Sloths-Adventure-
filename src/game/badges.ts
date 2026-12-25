@@ -56,6 +56,8 @@ export interface StageStats {
   /** a stage that counts in its own words (fernPiece.ts countWords: "Grandma's things"): how many it holds and how many were found (the
    *  end card's count chip) */
   found?: { words: string; got: number; of: number; /** each thing: its painted icon's id (fernPiece.ts THINGS), its name, found */ things?: Array<{ id?: string; name: string; found: boolean }> };
+  /** the level's own piece knows how it went better than the hearts do (8-6: nobody can lose one there, and he was thrown back all the same): said on the card in place of the card's own praise (stageSummary.ts) */
+  praise?: { title: string; sub: string };
   timeSec: number;
   timeLimit: number;
   /** longest stomp chain and combo this stage */

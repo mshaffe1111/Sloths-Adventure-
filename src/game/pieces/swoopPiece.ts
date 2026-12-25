@@ -50,8 +50,8 @@ export class AnyFinger implements ThumbReader {
   counts() { for (const id of this.ran) this.on.add(id); this.ran.clear(); this.running = false; }
   reset() { this.on.clear(); this.ran.clear(); }
 }
-/** caught by the leaves he lies in them this long, then the boughs throw him back in this long, this high over the straight line (s, s, px) */
-const BACK = { lies: 0.42, flies: 0.75, over: 150 } as const;
+/** caught by the leaves he lies in them this long, then the boughs throw him back in this long, this high over the straight line (s, s, px); from this share on his leaf is open: he comes down softly, and wakes nobody */
+const BACK = { lies: 0.42, flies: 0.75, over: 150, opens: 0.5 } as const;
 /** missed the last bed he is up again at once, under 3 s from leap to leap: eyes on him, lying there and thrown back in no more than this (s); and sailing on this near the gap's far edge or beyond (px)
  *  he can no longer come down in it: a gust has him back */
 const AGAIN = { stare: 0.15, lies: 0.1, flies: 0.35, past: -8, enough: 3 } as const;
@@ -68,13 +68,15 @@ const VIEW = { /** what stands over his middle head first: his feet (px) */ head
 const CALL = { after: 2, at: [95, 200], low: 330, dim: -0.6, swells: 0.1 } as const;
 /** after so many tries that did not get him on they breathe out as he sets off: at the first tree, where a miss costs nothing, and at the others */
 const HELPS = { first: 3, others: 1, /** and after so many the high crown's bare side has leaves all the way down, for who was carried up */ leaves: 2 } as const;
+/** she turns over and he has not held: she tips him up only so high (px), and he comes down on her no harder than a bump: nobody is thrown up to fall on her, and wake her, for doing nothing */
+const TIPS = 62;
 /** the find, in notes (half tones of World 8's scale, as homeFlowersPiece.ts): two, high and small. The wind chime's recording is a wooden clatter */
 const FOUND = [12, 19] as const;
 /** ... he is down on the last bed; he is at the door; and they are awake: two notes too near each other, low */
 const HOME = [0, 7, 12] as const, DOOR = [7, 12, 16] as const, WOKE = [-5, -4] as const;
 const notes = (all: readonly number[]): void => { for (const n of all) sound.playRoadStep(n); };
 /** LOST IN THE SAME VALLEY so often, air rises out of it, so much; and after so many more, all of it (swoop.ts SWOOP.air; W8-PITCH-2 lost 25 in one valley, the lead: "quietly") */
-const AIR = { after: 3, some: 0.65, all: 5, /** once it has had to come in so many valleys it stays, for the rest of the flight (the lead, 12-24) */ stays: 3 } as const;
+const AIR = { after: 3, some: 0.65, all: 5, /** on Easy, where some rises from the first, all of it after so many (the lead, 12-25: "after two equal misses") */ easy: 2, /** once it has had to come in so many valleys it stays, for the rest of the flight (the lead, 12-24) */ stays: 3 } as const;
 /** how deep into the leaves he is still seen (px) */
 const INTO = 30;
 /** WHAT IS HEARD (the lead, 12-25): on the ground the night's tune at half; in the air no tune and no crickets, the wind and her wings; and the tune again as he comes down on the last bed */
@@ -83,6 +85,11 @@ const NIGHT_TUNE = { tune: 0.5 } as const, ONLY_WIND = { tune: 0, air: 'wind_onl
 const HOPS = 0.45, SITS = 3;
 /** and so long after it her one line goes, if he has not leapt before: it has been up since he walked in, 6 s and more; and then the words (the lead, 12-24) */
 const HUSHES = 2.2, HOW = 'Hold to fly. Let go to fall.';
+/** and from the first valley on, till he has been swung up twice, the whole of it; and THE ONE LAW OF WAKING (the lead, 12-25), said as it happens: after a hard fall on somebody, so long (s) and so often, and at
+ *  the last bed from the first miss till he is down */
+const DIVE = 'Fall long, then hold: up you go!', SOFT = 'Land softly: leaf open!', SAYS = { long: 4, times: 3 } as const;
+/** a thumb still down since he came down is no hold; where he learns to, it is one after so long (s) */
+const MEANS = 0.9;
 /** somebody asleep: where, on which crown (or in which wave's dip), and when he woke */
 interface Asleep { x: number; y: number; crown: number; dip: number; woke: number; /** one eye, since when */ peeks: number; /** him on his belly, since when */ sat: number; /** rolling over to there, from when (game time) */ roll?: { from: number; to: number; at: number } }
 interface Bit { x: number; y: number; vx: number; vy: number; at: number; c: number; r: number }
@@ -112,12 +119,17 @@ export class SwoopPiece implements StagePiece {
   /** how often somebody woke */
   woken = 0;
   bumps = 0;
+  /** and of those, brushed through a nest with the leaf open */
+  stirred = 0;
   /** the second shadow's way, from the crest it comes in over */
   readonly way: readonly WayPoint[] | null;
   /** his landing on the last bed (game time) */
   private home = NaN;
   private stareTill = 0;
-  /** he slides down off a belly */
+  /** hard falls on somebody, and since when he is told how to land; and he has missed the last bed with his leaf shut */
+  private falls = 0;
+  private told = NaN;
+  private shutOver = false;
   /** the highest crown of the flight: the lit window is by it, seen from a high swoop on the wave before */
   private peak = 0;
   /** sailing on past here he can no longer come down in the last gap (x) */
@@ -153,7 +165,7 @@ export class SwoopPiece implements StagePiece {
   readonly watcher: Watcher = { still: 0, seen: NaN };
   /** how far the second shadow has come in (0 to 1): it is not there while he stands in the quiet place */
   private comes = 0;
-  private back: { t: number; x: number; y: number; stays: boolean; lies: number; flies: number; /** a gust has him, the leaf open */ gust: boolean; up: boolean } | null = null;
+  private back: { t: number; x: number; y: number; stays: boolean; lies: number; flies: number; /** a gust has him, the leaf open */ gust: boolean; up: boolean; /** thrown back: his leaf is open again */ open?: boolean } | null = null;
   private readonly rig = new SwoopRig();
   private t = 0;
   private camY = NaN;
@@ -182,13 +194,26 @@ export class SwoopPiece implements StagePiece {
   /** the night's tune, half as loud as elsewhere, on his feet and again on the last bed; between them only the wind, and somebody's wings (the lead, 12-25) */
   /** THE THIRD STAR is the goal: he woke nobody, all the way (no clock here, stagePlan.ts `untimed`) */
   get star(): boolean { return this.woken === 0; }
+  /** "without a single bump" only if there was none (the lead, 12-25). Thrown back, or somebody opened one eye: that is what the card says; and with somebody woken his own journal line says it, so not twice */
+  private rough = false;
+  stats(): { praise: { title: string; sub: string } } | undefined {
+    if (!this.rough && !this.sentBack && !this.bumps && !this.woken) return undefined;
+    return { praise: { title: 'Slow and steady!', sub: this.woken ? 'The sloth way, and it works.' : 'Somebody opened one eye, and went back to sleep.' } };
+  }
+  /** what a phone that cuts him off keeps: the crown, how many woke, was there a bump, the valleys that help */
+  private keeps(i = this.crest): number[] { return [i, this.woken, +(this.rough || this.sentBack + this.bumps > 0), ...this.helped]; }
   /** (Dot keeps her word: from his first leap, or a moment after he has the leaf, to the ground not one line, hers or anybody's; the lead, 12-25) */
   hushes(): boolean { return this.dotOut() && (this.log.length > 0 || this.crest > 0 || this.sat > HUSHES); }
-  /** (from the leaf in his paws till he has been swung up out of a drop twice, never on his own feet; and never over Dot's one line: when that is gone) */
-  words(): string | null { return this.part === 'flies' && this.hushes() && Number.isNaN(this.home) && this.log.filter((e) => e.what === 'open').length < 2 ? HOW : null; }
+  /** (from the leaf in his paws till he has been swung up out of a drop twice, never on his own feet; and never over Dot's one line: when that is gone. How to land goes before how to fly) */
+  words(): string | null {
+    if (this.part !== 'flies' || !this.hushes() || !Number.isNaN(this.home)) return null;
+    if (this.t - this.told < SAYS.long || (this.shutOver && this.nearBy())) return SOFT;
+    return this.log.filter((e) => e.what === 'open').length < 2 ? (this.crest ? DIVE : HOW) : null;
+  }
   /** from the moment he takes the leaf she sits on his head, till the picture goes dark at the last bed: how long (s) */
   dotOut(): boolean { return !this.gray && this.part !== 'walks' && this.part !== 'foot' && !this.done; }
   private sat = 0;
+  private stood = 0;
   private opened = false; private beat = -9;
   soundsLike(): { tune: number; air?: 'wind_only' } { return this.part === 'flies' && Number.isNaN(this.home) ? ONLY_WIND : NIGHT_TUNE; }
   settle() { if (!this.gray) { this.pictures(); warmTreetops(this.row); } warmHeroRope(); }
@@ -206,6 +231,8 @@ export class SwoopPiece implements StagePiece {
     // (and the one he ran in with, still lying there a good while after: "hold to fly", it says, and he holds)
     if (this.thumb.lies && !this.log.length && !this.thumb.held && host.t - this.since > ENDS.means) { this.thumb.counts(); this.f.stale = false; }
     const f = this.f; this.turnsOver(dt, host);
+    // (down on the first crown of all, where he learns it, his thumb still down since he flew: "hold", it says, and he holds, and stood there; READ-1, 12-25, 2.6 s. After so long it is one. Nowhere else)
+    this.stood = f.mode === 'perch' && f.stale && this.thumb.held && !this.back && !this.slide && this.crests[this.crest].learns ? this.stood + dt : 0; if (this.stood > MEANS) f.stale = false;
     // (the second shadow is heard as she is seen: as her wings open, and at every beat of them, swoopArt.ts drawBigShadow)
     const open = !!this.other()?.held; if (open && (!this.opened || Math.floor(host.t / BEATS) !== Math.floor((host.t - dt) / BEATS)) && host.t - this.beat > 0.7) { sound.playSheBeats(); this.beat = host.t; } this.opened = open;
     // (beside her a thumb down is "ready", and tips her over: it is she who throws him)
@@ -219,6 +246,8 @@ export class SwoopPiece implements StagePiece {
       const u = Math.min(1, s.t / 0.55), k = u * u * (3 - 2 * u);
       f.x = s.from + (s.to - s.from) * k; f.y = this.tops.at(f.x) - 34 * Math.max(0, 1 - u * 1.3); if (!this.thumb.held) s.up = true; f.stale = !s.up;
       if (u >= 1) { this.slide = null; f.y = this.tops.at(f.x); f.stale = this.thumb.held && !s.up; }
+      // (down on the last bed he is home, off a belly too: a thumb set down as he slid was a hop, and he fell on all of them, 12-25)
+      if (!Number.isNaN(this.home)) f.stale = true;
       return;
     }
     for (const q of this.lungs) { const was = q.out; q.step(dt, f.mode !== 'perch' && q.i === this.crest + 1 ? q.c.x - q.c.flat[0] - f.x : null, q.over(f.x)); if (q.out && (!was || q.t === 0) && q.over(f.x)) sound.playSleepersBreathe(); }
@@ -238,13 +267,13 @@ export class SwoopPiece implements StagePiece {
     if (f.mode === 'perch' || (this.byHer === 'open' && f.dropped)) this.byHer = null;
     // (up on a dead top, from above or just short of it: he stands there)
     for (const m of this.masts) if (Number.isNaN(m.found) && !this.back && onMast(f, wasY, m)) { Object.assign(f, { mode: 'perch', x: m.x, y: m.y, vx: 0, vy: 0, t: 0, stale: held }); m.found = host.t; if (m.holds) host.take?.(m.holds); this.log.push({ what: 'mast', v: 0, t: host.t, x: f.x, y: f.y }); sound.playLand(0.12); notes(FOUND); }
-    // (the leaves stir beside a nest)
-    if (!this.back && f.mode !== 'perch' && f.y > this.tops.at(f.x) - 4) { const n = this.asleep.find((q) => q.dip >= 0 && Math.abs(q.x - f.x) < SLEEPER.near); if (n) { this.wake(n, host); this.fall(host); } }
+    // (the leaves stir beside a nest, his leaf open: one of them opens one eye)
+    if (!this.back && f.mode !== 'perch' && f.mode !== 'dive' && f.y > this.tops.at(f.x) - 4) if (this.stirs(this.nestAt(f.x), host)) this.stirred++;
     // (a crown he must come down on counts once he has; the others as he goes over)
     if (!this.back) for (let i = this.crest + 1; i < this.crests.length; i++) {
       const c = this.crests[i], must = c.land || i === this.crests.length - 1;
       if (f.x < c.x - (must || f.mode === 'perch' ? c.flat[0] + EDGE : 20) || (must && f.mode !== 'perch')) break;
-      this.crest = i; this.missed = 0; this.backs = 0; host.respawnAt(c.x, c.y); host.keep?.(c.x, c.y, [i, this.woken, ...this.helped]);
+      this.comeTo(i, host);
     }
     if (!this.back && this.nearBy() && f.mode !== 'dive' && f.mode !== 'settle' && f.mode !== 'perch' && !f.dropped && f.x > this.past) { this.log.push({ what: 'gust', v: 0, t: host.t, x: f.x, y: f.y }); this.fall(host, true); }
     // (nobody hangs there for ever: missed the last gap this often, or on Easy from the first, and he need not even let go: over the middle of it the leaf sets him down)
@@ -282,7 +311,7 @@ export class SwoopPiece implements StagePiece {
     if (this.part === 'lays') {
       const lies = ENDS.over + ENDS.settles + ENDS.looks; f.stale = true;
       if (t - 1 / 30 < ENDS.over * ENDS.sinks && t >= ENDS.over * ENDS.sinks) sound.playLeafPickup();
-      if (t >= lies + ENDS.dark + ENDS.still / 2) { const q = this.row.foot!; this.part = 'foot'; this.since = host.t; host.thumbs?.(null); host.setDown?.(q.x, q.y, 1); host.keep?.(q.x, q.y, [this.crests.length, this.woken]); }
+      if (t >= lies + ENDS.dark + ENDS.still / 2) { const q = this.row.foot!; this.part = 'foot'; this.since = host.t; host.thumbs?.(null); host.setDown?.(q.x, q.y, 1); host.keep?.(q.x, q.y, this.keeps(this.crests.length)); }
       return true;
     }
     if (t > ENDS.still / 2 + ENDS.light) this.done = true;
@@ -309,22 +338,20 @@ export class SwoopPiece implements StagePiece {
       // (ONE LAW, the lead's: he lands softly on somebody and nobody is frightened. A belly gives, a sigh, and he slides down off it into the nearest free place)
       if (on) { on.sat = host.t; const c = this.crests[on.crown], at = f.x - c.x, bed = this.freeOn(on.crown).filter(([a, b]) => b - a >= 60).map(([a, b]) => Math.max(a + 30, Math.min(b - 30, at))).sort((a, b) => Math.abs(a - at) - Math.abs(b - at))[0]; this.slide = { from: f.x, to: c.x + (bed ?? at), t: 0 }; }
       // (a bump: the nearest opens one eye, and shuts it)
-      if (e.v > SWOOP.soft) { const i = this.crownAt(f.x), who = this.asleep.filter((q) => q.crown === i && i >= 0).sort((a, b) => Math.abs(a.x - f.x) - Math.abs(b.x - f.x))[0]; sound.playLand(0.4); if (who) { who.peeks = host.t; this.bumps++; } }
+      if (e.v > SWOOP.soft) { const i = this.crownAt(f.x); sound.playLand(0.4); this.stirs(this.asleep.filter((q) => q.crown === i && i >= 0), host); const l = this.lungs.find((q) => q.i === i); if (l) { l.peeks = host.t; l.near = f.x; this.bumps++; } }
       // (gently down on a crown's very edge is on it: the leaves give and he rolls in)
       const c = this.crests.find((q, i) => i >= this.crest && f.x > q.x - q.flat[0] - ROLL.from && f.x < q.x + q.flat[1] + ROLL.from), a = c ? c.x - c.flat[0] : 0, b = c ? c.x + c.flat[1] : 0;
       if (!c) this.fall(host);
       else if (!this.slide && (f.x < a || f.x > b)) this.slide = { from: f.x, to: f.x < a ? a + ROLL.in : b - ROLL.in, t: 0 };
     } else if (e.what === 'thump' || e.what === 'flank') {
       { const her = this.turners.find((q) => q.i === this.crest); // (she threw him, and he falls on her belly: she gives, and nobody is hurt; or he has flown off and comes short: the wind has him back beside her)
-        if (this.byHer === 'shut' && her && e.what === 'thump') { sound.playLand(0.35); this.throwLeaves(host.t, 8, 0.8); if (++her.throws >= 3) her.smiles = host.t; this.log.push({ what: 'boing', v: e.v, t: host.t, x: f.x, y: f.y }); Object.assign(f, { mode: 'perch', y: her.c.y, vx: 0, vy: 0, t: 0 }); this.offHer(her, host); return; }
+        if (this.byHer === 'shut' && her && e.what === 'thump' && e.v <= SWOOP.bump) { sound.playLand(0.35); this.throwLeaves(host.t, 8, 0.8); if (++her.throws >= 3) her.smiles = host.t; this.log.push({ what: 'boing', v: e.v, t: host.t, x: f.x, y: f.y }); Object.assign(f, { mode: 'perch', y: her.c.y, vx: 0, vy: 0, t: 0 }); this.offHer(her, host); return; }
         if (this.byHer && her && e.what === 'flank') { sound.playLand(0.4); this.log.push({ what: 'float', v: 0, t: host.t, x: f.x, y: f.y }); this.fall(host, true, true); return; } }
       sound.playLand(e.what === 'thump' ? 1 : 0.5); host.shake(e.what === 'thump' ? 0.3 : 0.1); this.throwLeaves(host.t, 12, 1);
+      if (e.what === 'thump' && this.hits(host)) return;
       // (carried up by a breath he only floated on, and came down short: nobody lost anything, the wind takes him back to the tree. And at the first tree of all, where he learns to wait for the breath,
       //  nothing is ever lost)
       if ((e.what === 'flank' && f.lifted && !f.dropped) || (!!this.crests[this.crest].breath && !!this.crests[this.crest].rest)) { this.log.push({ what: 'float', v: 0, t: host.t, x: f.x, y: f.y }); this.fall(host, true, true); return; }
-      const i = this.crownAt(f.x), near = this.asleep.find((q) => q.crown === i && i >= 0);
-      if (e.what === 'thump' && near) this.wake(near, host);
-      { const her = this.turners.find((q) => q.i === i); if (e.what === 'thump' && her) { this.woken++; this.stareTill = host.t + AWAKE.stare; her.woke = host.t; this.log.push({ what: 'woke', v: 0, t: host.t, x: f.x, y: f.y }); notes(WOKE); } }
       this.fall(host);
     }
   }
@@ -352,7 +379,7 @@ export class SwoopPiece implements StagePiece {
       this.slide = null;
       // (a thumb still down since he came down is no hold, as everywhere: he has to lift it once. Or who does nothing at all is carried on for nothing: W8-PITCH-2, 12-24)
       if (this.thumb.held && !f.stale) { this.flops = true; this.byHer = 'open'; }
-      else { this.byHer = 'shut'; Object.assign(f, { mode: 'dive', vx: 0, vy: -0.86 * leapFrom(q.c), t: 0, foldY: f.y, dove: 0, dropped: false, rested: true, stale: this.thumb.held }); sound.playJump(); this.log.push({ what: 'leap', v: 0, t: host.t, x: f.x, y: f.y }); }
+      else { this.byHer = 'shut'; Object.assign(f, { mode: 'dive', vx: 0, vy: -Math.sqrt(3 * SWOOP.fall * TIPS), t: 0, foldY: f.y, dove: 0, dropped: false, rested: true, stale: this.thumb.held }); sound.playJump(); this.log.push({ what: 'leap', v: 0, t: host.t, x: f.x, y: f.y }); }
     }
     if (this.runs) {
       const r = this.runs, c = this.crests[r.to]; r.x += TURN.runs * dt;
@@ -365,13 +392,34 @@ export class SwoopPiece implements StagePiece {
     }
     for (const q of this.asleep) if (q.roll) { const u = Math.max(0, Math.min(1, (host.t - q.roll.at) / TURN.over)); q.x = q.roll.from + (q.roll.to - q.roll.from) * u * u * (3 - 2 * u); if (u >= 1) { q.x = q.roll.to; delete q.roll; if (this.crest === q.crown - 1) sound.playLand(0.12); } }
   }
-  /** they wake, everybody on that crown or in that dip, and look at him */
-  private wake(who: Asleep, host: PieceHost) {
+  /** THE ONE LAW OF WAKING (the lead, 12-25): WITH THE LEAF OPEN NOBODY WAKES; A HARD FALL WAKES WHOEVER HE HITS: on a crown, in a nest, in a tree that breathes, her who turns over, and at the last bed. All
+   *  who lie there look at him, and out he goes. Only where it is learned one eye opens and he stays. True: all is done, no fall comes after it */
+  private hits(host: PieceHost): boolean {
+    const f = this.f, i = this.crownAt(f.x), nest = i < 0 ? this.nestAt(f.x) : [], all = i < 0 ? nest : this.asleep.filter((q) => q.crown === i), lungs = this.lungs.find((q) => q.i === i), her = this.turners.find((q) => q.i === i);
+    if (i === this.crests.length - 1) this.shutOver = true;
+    if (!all.length && !lungs && !her) return false;
+    if (this.falls++ < SAYS.times) this.told = host.t;
+    if (i >= 0 && this.crests[i].learns) {
+      this.stirs(all, host); if (this.crest < i) this.comeTo(i, host);
+      // (off them, if he lies on them; else he lies a moment where he is)
+      const c = this.crests[i], at = f.x - c.x, bed = bedsOn(c).filter(([a, b]) => b - a >= 60).map(([a, b]) => Math.max(a + 30, Math.min(b - 30, at))).sort((a, b) => Math.abs(a - at) - Math.abs(b - at))[0] ?? at;
+      if (all.some((q) => Math.abs(q.x - f.x) < SLEEPER.half + 8)) { Object.assign(f, { mode: 'perch', y: c.y, vx: 0, vy: 0, t: 0 }); this.slide = { from: f.x, to: c.x + bed, t: 0 }; } else this.fall(host);
+      return true;
+    }
     this.woken++; this.stareTill = host.t + AWAKE.stare;
-    for (const q of this.asleep) if (q.crown === who.crown && q.dip === who.dip) q.woke = host.t;
-    this.log.push({ what: 'woke', v: 0, t: host.t, x: this.f.x, y: this.f.y });
-    notes(WOKE);
+    for (const q of [...all, ...(lungs ? [lungs] : []), ...(her ? [her] : [])]) q.woke = host.t;
+    this.log.push({ what: 'woke', v: 0, t: host.t, x: f.x, y: f.y }); notes(WOKE);
+    return false;
   }
+  /** who sleeps in the dip he brushes through at x */
+  private nestAt(x: number): Asleep[] { const n = this.asleep.find((q) => q.dip >= 0 && Math.abs(q.x - x) < SLEEPER.near); return n ? this.asleep.filter((q) => q.dip === n.dip) : []; }
+  /** the nearest of these opens one eye, and shuts it */
+  private stirs(all: readonly Asleep[], host: PieceHost): boolean {
+    if (!all.length || all.some((q) => host.t - q.peeks < 1.5)) return false;
+    all.reduce((a, b) => (Math.abs(b.x - this.f.x) < Math.abs(a.x - this.f.x) ? b : a)).peeks = host.t; this.bumps++; return true;
+  }
+  /** crown `i` counts: it is where he comes back to */
+  private comeTo(i: number, host: PieceHost) { const c = this.crests[i]; this.crest = i; this.missed = 0; this.backs = 0; host.respawnAt(c.x, c.y); host.keep?.(c.x, c.y, this.keeps()); }
   private crownAt(x: number): number { return this.crests.findIndex((c) => x > c.x - c.flat[0] - EDGE && x < c.x + c.flat[1] + EDGE); }
   /** is he on a crest he may stay on: the one he left, or one further on */
   private near(): boolean { return this.crownAt(this.f.x) >= this.crest; }
@@ -380,11 +428,11 @@ export class SwoopPiece implements StagePiece {
   private fall(host: PieceHost, gust = false, /** and it counts for nothing */ free = false) {
     const awake = host.t < this.stareTill;
     const again = this.nearBy();
-    this.back = { t: 0, x: this.f.x, y: this.f.y, gust, up: false, lies: gust ? 0 : again ? (awake ? AGAIN.stare : AGAIN.lies) : awake ? AWAKE.stare : BACK.lies, flies: again ? AGAIN.flies : BACK.flies, stays: (!!this.row.walk && !this.crest) || (!gust && !awake && this.near() && !this.crests[this.crownAt(this.f.x)]?.sleepers && !this.crests[this.crownAt(this.f.x)]?.turns) };
+    this.back = { t: 0, x: this.f.x, y: this.f.y, gust, up: false, lies: gust ? 0 : again ? (awake ? AGAIN.stare : AGAIN.lies) : awake ? AWAKE.stare : BACK.lies, flies: again ? AGAIN.flies : BACK.flies, stays: (!!this.row.walk && !this.crest) || (!gust && this.crownAt(this.f.x) === this.crest && !!this.crests[this.crest].learns) || (!gust && !awake && this.near() && !this.crests[this.crownAt(this.f.x)]?.sleepers && !this.crests[this.crownAt(this.f.x)]?.turns) };
     this.f.mode = 'down'; this.f.vx = this.f.vy = 0; this.backs++;
     // (on the leaves of an empty crest he only lies a moment, and is where he is; and so on the first step of all, over solid ground)
     if (this.back.stays) return;
-    this.sentBack++;
+    this.sentBack++; { const c = this.crests[this.crest]; if (this.crest) host.keep?.(c.x, c.y, this.keeps()); }
     if (free) return;
     this.lost++; this.missed++; host.fell?.();
   }
@@ -393,17 +441,17 @@ export class SwoopPiece implements StagePiece {
     const w = this.row.waves[this.crest], a = this.crests[this.crest]; if (!w || this.nearBy()) return undefined;
     // (behind a tree that breathes a miss may have cost nothing: so counted by how often he came back)
     const n = a.breath ? this.backs : this.missed; if (n >= AIR.after) this.helped.add(this.crest);
-    const k = Math.max(w.warm ?? 0, this.row.warm ?? 0, n >= AIR.all ? 1 : n >= AIR.after || this.helped.size >= AIR.stays ? AIR.some : 0);
+    const k = Math.max(w.warm ?? 0, this.row.warm ?? 0, n >= (this.row.warm ? AIR.easy : AIR.all) ? 1 : n >= AIR.after || this.helped.size >= AIR.stays ? AIR.some : 0);
     return airOut(this.row, this.crests, this.crest, k);
   }
   /** the next bed lies straight under this crest: he is thrown back to its very edge, so that he may let go again at once */
   private nearBy(): boolean { const w = this.row.waves[this.crest]; return !!w && w.air < 360; }
   /** where on crown `i` he is put down when he comes back to it (x) */
-  private placeOn(i: number): number { const c = this.crests[i], w = this.row.waves[i]; return w && w.air < 360 ? c.x + c.flat[1] - 14 : c.breath ? c.x - c.flat[0] + 36 : c.turns || c.rolls ? c.x + this.middleOf(i) : c.x - (c.sleepers ? 0 : 24); }
+  private placeOn(i: number): number { const c = this.crests[i], w = this.row.waves[i]; return w && w.air < 360 ? c.x + c.flat[1] - 14 : c.breath ? c.x - c.flat[0] + 36 : c.turns || c.rolls || c.learns ? c.x + this.middleOf(i) : c.x - (c.sleepers ? 0 : 24); }
   /** the phone cut his flight off: he stands on the last crown he had come to; on the last bed, with the leaf still to be given; or already at the foot of the wood */
   resume(host: PieceHost, held: readonly number[]): boolean {
-    const [i, woken = 0, ...helped] = held, last = this.crests.length - 1, c = this.crests[i], foot = this.row.foot; if (!(i > 0) || i > last + 1 || (i > last && !foot)) return false;
-    this.took = true; this.back = null; this.slide = null; this.since = host.t; this.t = host.t; this.camY = NaN; this.camIn = -1; this.woken = woken;
+    const [i, woken = 0, rough = 0, ...helped] = held, last = this.crests.length - 1, c = this.crests[i], foot = this.row.foot; if (!(i > 0) || i > last + 1 || (i > last && !foot)) return false;
+    this.took = true; this.back = null; this.slide = null; this.since = host.t; this.t = host.t; this.camY = NaN; this.camIn = -1; this.woken = woken; this.rough = rough > 0;
     if (!c) { this.crest = last; this.part = 'foot'; this.home = host.t; host.setDown?.(foot!.x, foot!.y, 1); return true; }
     this.part = 'flies'; this.crest = i; for (const h of helped) this.helped.add(h);
     const b = i === last ? bedsOn(c).reduce((p, q) => (q[1] - q[0] > p[1] - p[0] ? q : p)) : null, x = b ? c.x + (b[0] + b[1]) / 2 : this.placeOn(i);
@@ -414,8 +462,10 @@ export class SwoopPiece implements StagePiece {
     b.t += dt;
     const u = Math.max(0, Math.min(1, (b.t - b.lies) / b.flies)), x = stays ? b.x : this.placeOn(this.crest), y = this.tops.at(x);
     if (b.t >= b.lies && !b.up && !stays) { b.up = true; sound.playWhoosh(); this.throwLeaves(host.t, 8, 1); }
-    f.x = b.x + (x - b.x) * u; f.y = b.y + (y - b.y) * u - (stays ? 0 : 4 * BACK.over * u * (1 - u));
-    this.rig.step(dt, f, b.gust ? null : stays ? 0.5 * (1 - u) : u > 0 && u < 1 ? -u * Math.PI * 2 : 1.75);
+    // (quick up, and gently down under the open leaf)
+    const k = u * (1.5 - 0.5 * u), opens = !stays && !b.gust && u >= BACK.opens; if (opens && !b.open) { b.open = true; sound.playGlide(0); this.rig.yank(0.3); }
+    f.x = b.x + (x - b.x) * k; f.y = b.y + (y - b.y) * k - (stays ? 0 : 4 * BACK.over * k * (1 - k));
+    this.rig.step(dt, f, b.gust || opens ? null : stays ? 0.5 * (1 - u) : u > 0 ? (-u / BACK.opens) * Math.PI * 1.5 : 1.75);
     if (u >= 1) { Object.assign(f, { x, y, vx: 0, vy: 0, mode: 'perch', t: 0, stale: this.thumb.held }); this.back = null; }
   }
   private throwLeaves(t: number, n: number, hard: number) {
@@ -477,7 +527,7 @@ export class SwoopPiece implements StagePiece {
       if (!this.gray) drawSky(ctx, v, (f.x - this.crests[0].x) / (last.x - this.crests[0].x));
       // (seen only from up here: the higher he swoops the more of it)
       if (this.way && this.crests[this.peak - 1]) drawWindow(ctx, this.crests[this.peak], f.x - this.crests[this.peak - 1].x, this.crests[this.peak - 1].y - f.y, host.t, this.gray);
-      if (this.way) { drawMoonStone(ctx, last.x + 40, last.y, v, this.gray, last, this.call); drawHanging(ctx, last.x + 78, last.y, host.t - this.up, host.t - this.home, Number.isNaN(this.home) ? NaN : f.x, this.hangs, this.row.foot ? this.hangs.ends + ENDS.over - 0.1 : undefined); drawGap(ctx, last, v, this.call, this.gray); }
+      if (this.way) { drawMoonStone(ctx, last.x + 40, last.y, v, this.gray, last, this.call); drawHanging(ctx, last.x + 62, last.y, host.t - this.up, host.t - this.home, Number.isNaN(this.home) ? NaN : f.x, this.hangs, this.row.foot ? this.hangs.ends + ENDS.over - 0.1 : undefined); drawGap(ctx, last, v, this.call, this.gray); }
       for (const c of this.crests) if (c.quiet && c.x + 700 > v.x && c.x < v.x + v.w + 200) drawNearWindow(ctx, c, host.t, this.watcher, this.gray);
       for (const m of this.masts) if (m.x > v.x - 90 && m.x < v.x + v.w + 90) drawMast(ctx, m.x, m.y, m.foot, host.t - m.found, this.gray);
       if (layer === 'under') return;

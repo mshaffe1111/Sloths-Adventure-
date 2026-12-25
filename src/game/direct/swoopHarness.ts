@@ -8,7 +8,7 @@ import type { DirectLayout, Setting } from './lay.ts';
 import { crestsOf, type SwoopRow, type Wave } from '../swoop.ts';
 
 export const SWOOP_TOY = '8-60', SWOOP_ON_TOY = '8-61', SWOOP_SIX_TOY = '8-62', SWOOP_LAND_TOY = '8-63', SWOOP_PAINT_TOY = '8-64', SWOOP_BREATH_TOY = '8-65', SWOOP_LEVEL_TOY = '8-66', SWOOP_TURNS_TOY = '8-67';
-export const SWOOP_WORDS = { name: 'Glide by Moonlight', description: 'Let go to fall. Hold to fly.' } as const;
+export const SWOOP_WORDS = { name: 'Glide by Moonlight', description: 'Let go to fall. Hold to fly.', ground: 'Now I may talk again.' } as const;
 export type SwoopWay = 'whole' | 'six' | 'on' | 'land' | 'painted' | 'breath' | 'level' | 'turns';
 /** (he starts so far along that the painted moon, which drifts slowly back past him, stands behind him upright for most of the flight) */
 const Y = 900, X = 3000;
@@ -55,14 +55,18 @@ const WHOLE: readonly Wave[] = [
   // the longest fall, one low bough, nine asleep, room for one
   { air: 145, deep: 30, up: -470, crown: { flat: [150, 436], land: true, sleepers: [-124, -76, 128, 174, 220, 266, 312, 358, 404], small: 128 } },
 ];
-/** THE WAY ON: he takes the leaf at the brink, and the first step down is over solid ground, higher than he likes */
-const STEP: Wave = { air: 150, deep: 30, up: -300, crown: { flat: [150, 420], land: true } };
+/** THE WAY ON: he takes the leaf at the brink, and the first step down is over solid ground, higher than he likes. Two sleep down there, where he falls who lets go: who holds sails over them and comes down
+ *  like a feather, who falls on them sees one eye open and is told how to land, and it costs him nothing (the lead, 12-25: "taught once early") */
+const STEP: Wave = { air: 150, deep: 30, up: -300, crown: { flat: [150, 420], land: true, sleepers: [-98, -52], learns: true } };
 const ROWS: Readonly<Record<SwoopWay, readonly Wave[]>> = { turns: TURNS, whole: WHOLE, painted: [STEP, ...WHOLE], level: [STEP, ...WHOLE], breath: [{ air: 470, deep: 420, up: -40, crown: { flat: [70, 60] } }, ...TREES, { air: 460, deep: 380, up: -60, crown: { flat: [90, 90] } }], six: SIX, on: [SIX, SIX, SIX, SIX].flat(), land: [FAMILY, HIGH, { ...FAMILY, air: 520, deep: 520, up: -40 }] };
 const NIGHT = { shadow: 9 + TREES.length + SHE_TURNS.length, window: 4, hill: 60 } as const;
-/** EASY: warm air out of every valley, from the first try; everything else is the same flight */
-const EASY = 0.65;
+/** EASY: more warm air out of every valley, from the first try; and the valleys he only flies over a little narrower, by this share (the lead, 12-25: "felt like Normal" is a fault). None narrower than a swing
+ *  needs, nor after a breath or a high throw than so long a drop needs (px; swoop.ts swoopFaults); and not where he comes down on a bed: less air there is less time, and a slow hand lost more so, not less
+ *  (0.82 tries a flight against 0.33; hands.txt). Nor behind the quiet place: the second shadow's way was laid for those, and who followed her there fell. Everything else is the same flight */
+const EASY = 0.85, NARROW = { by: 0.92, least: 370, long: 525 } as const;
+const narrow = (waves: readonly Wave[]): readonly Wave[] => waves.map((w, i) => { if (waves.slice(0, i).some((q) => q.crown?.quiet)) return w; const a = waves[i - 1]?.crown, least = a?.breath || (a?.spring ?? 0) > 400 ? NARROW.long : NARROW.least; return w.air <= least || w.crown?.land ? w : { ...w, air: Math.max(least, Math.round(w.air * NARROW.by)) }; });
 export function swoopRow(what: SwoopWay = 'six', s: Setting = 'normal'): SwoopRow {
-  const row: SwoopRow = { x: X, y: Y, waves: ROWS[what], ...(s === 'easy' ? { warm: EASY } : {}) };
+  const row: SwoopRow = { x: X, y: Y, waves: s === 'easy' ? narrow(ROWS[what]) : ROWS[what], ...(s === 'easy' ? { warm: EASY } : {}) };
   if (what === 'whole') return { ...row, ...NIGHT };
   if (what !== 'level' && what !== 'painted') return row;
   // (one wave more, before the others; and the foot of the wood, far under the last bed and well past the hill behind it)
@@ -73,12 +77,13 @@ export function swoopToyLayout(s: Setting, what: SwoopWay = 'whole'): DirectLayo
   const row = swoopRow(what, s), c = crestsOf(row), end = c[c.length - 1], foot = row.foot, low = Math.max(foot?.y ?? -Infinity, ...c.map((q) => q.y)), width = (foot?.x ?? end.x + end.flat[1]) + 1100;
   // (painted, the wood itself is the floor, swoopArt.ts draws it: no block of World 8's ground under the leaves, with its roots and flowers sticking out of them)
   return {
-    width, height: low + 1500, spawn: row.walk ? { x: X - 900, floor: Y + 70 } : { x: X - 30, floor: Y }, exit: foot ? { x: foot.x + 640, floor: foot.y } : { x: end.x + end.flat[1] + 320, floor: end.y },
+    width, height: low + 1500, spawn: { x: row.walk ? X - 900 : X - 30, floor: Y }, exit: foot ? { x: foot.x + 640, floor: foot.y } : { x: end.x + end.flat[1] + 320, floor: end.y },
     ...(row.hill && !foot ? { endsSelf: true as const } : {}),
     // (treetops, and the dark foot of a wood: nothing of World 8's glows or grows there)
     grows: [],
     // (A PLAIN GRAY SKETCH: nothing goes to Matt with a stand-in on a painted ground; 'painted' is the workshop's)
     ...(what === 'painted' ? {} : { gray: 'night' as const }),
-    beats: [{ name: 'over the treetops', x0: 0, x1: width, lessonsWait: true, floors: [...[...(row.walk ? [{ x0: 0, x1: X - 610, y: Y + 70, style: 'moss_stone' as const }, { x0: X - 610, x1: X - 370, y: Y + 14, style: 'moss_stone' as const }, { x0: X - 370, x1: X - 270, y: Y + 110, style: 'moss_stone' as const }, { x0: X - 270, x1: X + 20, y: Y, style: 'moss_stone' as const }] : [{ x0: 0, x1: X + 20, y: Y, style: 'moss_stone' as const }]), { x0: end.x - end.flat[0] + 8, x1: foot ? end.x + end.flat[1] + 60 : width, y: end.y, style: 'moss_stone' as const }].map((f) => (what === 'painted' ? { ...f, kit: true as const } : f)), ...(foot ? [{ x0: foot.x - 900, x1: width, y: foot.y, style: 'moss_stone' as const }] : [])], swoop: row }],
+    // (he walks in on the level leaves themselves: what he stands on is seen, and nothing stops him, READ-1 and the lead, 12-25. And on the ground she keeps her word)
+    beats: [{ name: 'over the treetops', x0: 0, x1: width, lessonsWait: true, ...(foot ? { says: [{ x: foot.x - 40, text: SWOOP_WORDS.ground, story: 'Dot' as const }] } : {}), floors: [...[{ x0: 0, x1: X + 20, y: Y, style: 'moss_stone' as const }, { x0: end.x - end.flat[0] + 8, x1: foot ? end.x + end.flat[1] + 60 : width, y: end.y, style: 'moss_stone' as const }].map((f) => (what === 'painted' ? { ...f, kit: true as const } : f)), ...(foot ? [{ x0: foot.x - 900, x1: width, y: foot.y, style: 'moss_stone' as const }] : [])], swoop: row }],
   };
 }

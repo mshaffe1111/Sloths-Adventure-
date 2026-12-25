@@ -20,6 +20,10 @@ import { asNativeApp, levelConfig, run, step } from './saveEngineHarness.ts';
 import { InputEngine } from './inputEngine.ts';
 import { stageBackdropStem } from './stageBackdrops.ts';
 import { person, PEOPLE } from '../../tools/inspect/swoopPeople.ts';
+import { crestsOf, treetopsOf } from './swoop.ts';
+import { praiseFor } from '../components/stageSummary.ts';
+import { getStageClue } from '../components/stageClue.ts';
+import type { StageStats } from './badges.ts';
 
 const ID = '8-6', DT = 1 / 30;
 type Run = ReturnType<typeof run>;
@@ -92,8 +96,8 @@ test('half a tune: it sinks to a half at the pace of a quiet place and no furthe
   assert.deepEqual(airs, ['twilight_crickets', 'wind_only', 'wind_only', null, 'wind_only', 'twilight_crickets']);
 });
 
-test('she says her one line as he walks in and not one more: from a moment after he has the leaf no card of anybody\'s, up or waiting, till he is on the ground; she sits on his head all that while; and the plain words come when her line is gone, till he has been swung up twice', () => {
-  const r = run(ID, 1), words: Array<string | null> = []; Object.assign(r.e.callbacks, { onPieceWords: (w: string | null) => words.push(w) }); r.e.isRunning = true;
+test('she says her one line as he walks in and not one more: from a moment after he has the leaf no card of anybody\'s, up or waiting, till he is on the ground, where she says one; she sits on his head all that while; and the plain words come when her line is gone: hold and let go, from the first valley on the whole of it, till he has been swung up twice', () => {
+  const r = run(ID, 1), words: Array<string | null> = [], said: string[] = []; Object.assign(r.e.callbacks, { onPieceWords: (w: string | null) => words.push(w), onGuide: (t: string) => { if (/talk again/.test(t)) said.push(t); } }); r.e.isRunning = true;
   const q = flight(r), view = () => { const v = emptyGuideView(); r.e.guideView(v); return v; };
   assert.ok(r.e.currentStage.lessonsWait!.some((z: { x0: number; x1: number }) => z.x0 <= q.crests[0].x && z.x1 >= q.crests[q.crests.length - 1].x), 'no beginner\'s tip in the air');
   step(r); assert.deepEqual([view().hushAll, view().dotOut, words], [false, false, []], 'on his own feet: she may speak, and flies beside him');
@@ -101,9 +105,9 @@ test('she says her one line as he walks in and not one more: from a moment after
   assert.deepEqual([view().hushAll, view().dotOut, words], [false, true, []], 'he has the leaf: she is on his head, her line may still be read');
   for (let i = 0; i < 60; i++) step(r);
   assert.deepEqual([view().hushAll, view().dotOut, words], [true, true, ['Hold to fly. Let go to fall.']]);
-  let bad = 0, opens = -1; fly(r, (z) => { if (z.part === 'foot') return true; const v = view(); if (!v.hushAll || !v.dotOut) bad++; if (opens < 0 && words.length > 1) opens = z.log.filter((e) => e.what === 'open').length; return false; });
-  assert.deepEqual([bad, opens, words], [0, 2, ['Hold to fly. Let go to fall.', null]]);
-  step(r); assert.deepEqual([view().hushAll, view().dotOut], [false, false], 'on the ground she may speak again'); r.e.stop();
+  let bad = 0, opens = -1; fly(r, (z) => { if (z.part === 'foot') return true; const v = view(); if (!v.hushAll || !v.dotOut || said.length) bad++; if (opens < 0 && words.length > 1) opens = z.log.filter((e) => e.what === 'open').length; return false; });
+  assert.deepEqual([bad, words], [0, ['Hold to fly. Let go to fall.', 'Fall long, then hold: up you go!', null]]); assert.ok(opens >= 0 && q.log.filter((e) => e.what === 'open').length >= 2);
+  step(r); assert.deepEqual([view().hushAll, view().dotOut], [false, false], 'on the ground she may speak again'); step(r, 3); assert.deepEqual(said, ['Now I may talk again.']); r.e.stop();
 });
 
 test('the level check flies it: on both settings the door and the map are come to; planted, a valley too wide, a hill too high and a dead top out of reach are each refused, by what cannot be come to', () => {
@@ -137,4 +141,29 @@ test('three stars: every heart kept (nobody can lose one here) and nobody woken;
     const n = q.woken; assert.equal(n, woken); r.e.gameTime += 600; r.e.exitTotemReached = true; for (let i = 0; i < 400 && !r.wins.length; i++) step(r); asNativeApp(false); clearFlag(); const got = (r.wins as Array<{ stars: number }>)[0]?.stars ?? 0; r.e.stop(); return got;
   };
   assert.deepEqual([stars(0), stars(1), stars(0, true), stars(2, true)], [3, 2, 3, 2]);
+});
+
+test('the way in: from the moment he is his own he walks, right to the leaf, on leaves that are seen, and nothing stops him (READ-1: twice he stood at an edge nobody sees)', () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const L = DIRECT_LEVELS[ID].layouts[0][s], c = crestsOf(L.beats[0].swoop!)[0], floors = L.beats[0].floors!.filter((f) => f.x0 < c.x); assert.deepEqual(floors.map((f) => f.y), [c.y]); assert.equal(L.spawn.floor, c.y); assert.equal(treetopsOf(L.beats[0].swoop!).at(L.spawn.x), c.y, 'his feet are on the leaves');
+  }
+});
+
+test('how to land is said when it is wanted: after a hard fall on somebody, and at the last bed from the first miss with the leaf shut till he is down; who sailed on past it is not told so', () => {
+  const r = run(ID, 1), words: Array<string | null> = []; Object.assign(r.e.callbacks, { onPieceWords: (w: string | null) => words.push(w) }); r.e.isRunning = true;
+  const q = flight(r), n = q.crests.length - 1, z = q.crests[n], over = (x: number, crest: number) => { q.crest = crest; Object.assign(q, { back: null }); Object.assign(q.f, { mode: 'dive', x, y: q.tops.at(x) - 300, vx: 0, vy: 300, dropped: true, stale: false }); }; q.part = 'flies'; Object.assign(q, { sat: 9, took: false });
+  over(q.crests[1].x - 80, 0); step(r, 30); assert.equal(words[words.length - 1], 'Land softly: leaf open!'); step(r, 130); assert.notEqual(words[words.length - 1], 'Land softly: leaf open!');
+  for (let k = 0; k < 2; k++) q.log.push({ what: 'open', v: 900, t: 0, x: 0, y: 0 }); step(r); assert.equal(words[words.length - 1], null);
+  Object.assign(q, { falls: 9 }); over(z.x, n - 1); step(r, 30); assert.equal(q.woken, 1); step(r, 200); assert.equal(words[words.length - 1], 'Land softly: leaf open!', 'and it stays'); r.e.stop();
+  const b = run(ID, 1), said: Array<string | null> = []; Object.assign(b.e.callbacks, { onPieceWords: (w: string | null) => said.push(w) }); b.e.isRunning = true; const p = flight(b); p.part = 'flies'; Object.assign(p, { sat: 9 }); for (let k = 0; k < 2; k++) p.log.push({ what: 'open', v: 900, t: 0, x: 0, y: 0 });
+  p.crest = n - 1; Object.assign(p.f, { mode: 'glide', x: z.x + 330, y: z.y - 300, vx: 170, vy: 60, dropped: false }); p.thumb.down(1); for (let i = 0; i < 200 && !p.lost; i++) step(b); step(b, 60); assert.equal(p.lost, 1); assert.ok(!said.some(Boolean), said.join()); b.e.stop();
+});
+
+test('the card: "without a single bump" only if there was none; thrown back or an eye opened, it says that; somebody woken, his journal line says it and the card does not say it twice; and a phone that cuts him off changes nothing of it', () => {
+  const card = (o: object, stars = 3) => { const r = run(ID, 1), q = flight(r); Object.assign(q, o); const s = { win: true, stars, livesLost: 0, heartsLost: 0, floraTotal: 0, floraCollected: 0, timeSec: 200, timeLimit: 0, maxStompChain: 0, maxCombo: 0, stomps: 0, kills: {}, seen: [], ...q.stats() } as unknown as StageStats; r.e.stop(); return praiseFor(s, stars); };
+  assert.equal(card({}).sub, 'Pokey got through without a single bump.');
+  for (const o of [{ sentBack: 1 }, { bumps: 1 }, { rough: true }]) assert.equal(card(o).sub, 'Somebody opened one eye, and went back to sleep.', JSON.stringify(o));
+  assert.equal(card({ woken: 2, sentBack: 3 }, 2).sub, 'The sloth way, and it works.'); assert.match(getStageClue(ID, 2).text, /opened one eye/);
+  asNativeApp(true); clearFlag();
+  try { const a = run(ID, 1); a.e.isRunning = true; const p = flight(a); p.part = 'flies'; Object.assign(p.f, { mode: 'perch', x: p.crests[0].x, y: p.crests[0].y, stale: false, rested: true }); p.bumps = 1; fly(a, (q) => q.crest === 3); const b = run(ID, 1); b.e.start(); assert.match(flight(b).stats()!.praise.sub, /one eye/); for (const r of [a, b]) r.e.stop(); } finally { asNativeApp(false); clearFlag(); }
 });

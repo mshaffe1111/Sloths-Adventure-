@@ -254,12 +254,12 @@ export function drawHanging(ctx: CanvasRenderingContext2D, x: number, y: number,
     // (up the trunk with three beats, its head up; then over, head down, and folded)
     const rise = k(up, 0, H.climbs), over = k(up, H.climbs, H.turns), folds = k(up, H.climbs + H.turns * 0.6, H.up), beat = Math.sin(Math.min(up, H.climbs) * 11) * (1 - over);
     ctx.translate(x, y - 170 - 240 * rise + 70 * over); ctx.rotate(Math.PI * over); ctx.scale(1.15, 1.1);
-    wings(ctx, 0.2 + (0.45 + 0.2 * beat) * (1 - folds)); ctx.globalAlpha *= here; ctx.fillStyle = `rgba(14, 20, 32, ${0.62 - 0.4 * folds})`; ctx.fill();
-    // (the light on its edge: a short bright stretch of it, going down)
+    wings(ctx, 0.2 + (0.45 + 0.2 * beat) * (1 - folds)); ctx.globalAlpha *= here; ctx.fillStyle = `rgba(14, 20, 32, ${0.62 - 0.12 * folds})`; ctx.fill();
+    // (the light on its edge, a soft long stretch of it, going down: short and bright, on a shape nobody saw, it was broken white lines down the bark, READ-1, 12-25)
     if (home > H.glint) {
-      const at = 110 - 230 * Math.max(0, Math.min(1, (home - H.glint) / H.runs)), g = ctx.createLinearGradient(0, at + 46, 0, at - 46);
-      g.addColorStop(0, 'rgba(226, 240, 255, 0)'); g.addColorStop(0.5, 'rgba(236, 246, 255, 1)'); g.addColorStop(1, 'rgba(226, 240, 255, 0)');
-      ctx.strokeStyle = g; ctx.lineWidth = 3.2; ctx.lineJoin = 'round'; ctx.stroke();
+      const at = 110 - 230 * Math.max(0, Math.min(1, (home - H.glint) / H.runs)), g = ctx.createLinearGradient(0, at + 110, 0, at - 110);
+      g.addColorStop(0, 'rgba(226, 240, 255, 0)'); g.addColorStop(0.5, 'rgba(200, 220, 246, 0.36)'); g.addColorStop(1, 'rgba(226, 240, 255, 0)');
+      ctx.strokeStyle = g; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.stroke();
     }
   }
   ctx.restore();

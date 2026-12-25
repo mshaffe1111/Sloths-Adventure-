@@ -15,12 +15,14 @@ interface Seen { t: number; x: number; y: number; vy: number; over: number; mode
 
 export function person(o: Person, seed: number, follows = false): Hand {
   const r = rng(seed * 104729 + 11), g = () => Math.sqrt(-2 * Math.log(r())) * Math.cos(6.283 * r());
-  let left = o.guess + g() * 0.09, foldAt = 45 + g() * 25, down = false, want = false, due = -1, folded = -1, lost = 0, wait = 0.5;
+  let left = o.guess + g() * 0.09, foldAt = 45 + g() * 25, down = false, want = false, due = -1, folded = -1, lost = 0, stirred = 0, wait = 0.5;
   // (his eye for a landing: how far off he reckons, and how high over the leaves he means to open)
   let off = g() * 45, flare = 95 + g() * 25;
   const seen: Seen[] = [], say = (w: boolean, t: number) => { want = w; due = t + Math.abs(g()) * o.wobble; };
   return (q, t) => {
     const f = q.f, c = q.crests;
+    // (he brushed through a nest and somebody opened one eye: a little sooner, then. Till 12-25 that threw him back, and he learned it so)
+    if (q.stirred !== stirred) { stirred = q.stirred; left += 0.04 + r() * 0.05; }
     if (q.sentBack !== lost) {
       lost = q.sentBack;
       const e = [...q.log].reverse().find((k) => k.what === 'thump' || k.what === 'flank' || k.what === 'soft' || k.what === 'woke' || k.what === 'gust')!, on = c.findIndex((k) => e.x > k.x - k.flat[0] - 40 && e.x < k.x + k.flat[1] + 40);
