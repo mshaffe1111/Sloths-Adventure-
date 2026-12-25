@@ -1,6 +1,6 @@
 /**
  * 8-5's MOTH PLAYED ON THE BUILT PAGE, by touch (ENG-W5F; the page's clock held, as crownsplay.mjs): python3 tools/testlink/build.py --toy w85, then
- *   node tools/testlink/mothplay.mjs <out dir> [--wide] [--react 300] [--seed 1] [--way whole|stairs|last] [--off] [--mash] [--stay] [--easy] [--on | --back] [--petals] [--limit 90] [--shots [--every 9] [--from s]]
+ *   node tools/testlink/mothplay.mjs <out dir> [--wide] [--react 300] [--stays] [--seed 1] [--way whole|stairs|last] [--off] [--mash] [--stay] [--easy] [--on | --back] [--petals] [--limit 90] [--shots [--every 9] [--from s]]
  * `--url http://127.0.0.1:5785/`: a dev server (`TOY=w85 npx vite -c tools/testlink/vite.testlink.config.ts --port 5785`), while no page can be built.
  * One thumb: it leans by dragging, flicks up to jump and to kick off, stays on the glass to hold the leaf, and lifts to flick again. It acts on what it saw `react` ms ago, and never aims truer than some px.
  * Where he brings her along (oneMothPiece.ts) it walks her over; `--petals`: it goes for the four on the way.
@@ -33,9 +33,10 @@ const see = () => page.evaluate(() => {
   const e = window.__toy.engine(), p = e.player, q = e.pieces.find((z) => z.kind === 'moth'), ends = e.platforms.map((z) => z.x + z.width).sort((a, b) => a - b);
   let i = q.moths.findIndex((m) => p.x < m.row.x1 + 20); if (q.on) i = q.moths.indexOf(q.on); const m = q.moths[i] ?? q.moths[q.moths.length - 1];
   return { t: e.gameTime, x: p.x, y: p.y, vx: p.vx, g: !!p.grounded, on: !!q.on, petalsGot: q.got.flat().filter((z) => z > 0).length, stand: q.stand ? q.stand.t : -1, petals: m.row.lift?.petals ?? [], got: (q.got[q.moths.indexOf(m)] ?? []).filter((z) => z > 0).length, hung: q.on ? m.t : 0, i, mx: m.x, my: m.y, mv: m.vx, mode: m.mode, bud: m.row.buds[m.bud] ?? null, kicks: m.kicks, enough: m.row.enough ?? 99, buds: m.row.buds.map((b, k) => ({ x: b.x, near: b.near ?? 42, spent: m.spent[k] })),
-    far: m.row.x1 + 40, edge: ends.find((z) => z > p.x) ?? ends[ends.length - 1], stands: !!q.stops?.(), waits: !!q.holdsHim?.(), al: q.along ? { has: q.along.has, t: q.along.m.t, mx: q.along.m.x, mode: q.along.m.mode, row: q.along.m.row.x, petals: q.along.m.row.petals.map((z, k) => ({ x: z.x, got: q.along.got[k] > 0 })), f: e.platforms.map((z) => [z.x, z.x + z.width, z.height]) } : null, all: (q.got ?? []).flat().filter((z) => z > 0).length, moon: q.moon ? q.moon.t : NaN, li: q.light ? { has: q.light.has, at: q.light.at, got: q.light.got.map((z) => z > 0), round: Number.isNaN(q.light.a) ? null : (Math.abs(q.light.a - Math.PI) * 180) / Math.PI, other: q.light.lamps[q.light.at]?.dir === -1, last: q.light.log.at(-1)?.what } : null, hearts: p.hp, lives: e.lives, log: q.log.map((l) => [l.what, +l.t.toFixed(1), Math.round(l.x), Math.round(l.y)]), done: !!document.querySelector('.ft-again') };
+    far: m.row.x1 + 40, edge: ends.find((z) => z > p.x) ?? ends[ends.length - 1], stands: !!q.stops?.(), waits: !!q.holdsHim?.(), al: q.along ? { has: q.along.has, t: q.along.m.t, mx: q.along.m.x, mode: q.along.m.mode, row: q.along.m.row.x, petals: q.along.m.row.petals.map((z, k) => ({ x: z.x, got: q.along.got[k] > 0 })), f: e.platforms.map((z) => [z.x, z.x + z.width, z.height]) } : null, all: (q.got ?? []).flat().filter((z) => z > 0).length, moon: q.moon ? q.moon.t : NaN, li: q.light ? { has: q.light.has, at: q.light.at, got: q.light.got.map((z) => z > 0), round: Number.isNaN(q.light.a) ? null : (Math.abs(q.light.a - Math.PI) * 180) / Math.PI, other: q.light.lamps[q.light.at]?.dir === -1, last: q.light.log.at(-1)?.what, fell: q.light.log.filter((l, i, all) => l.what === 'fell' && all.slice(0, i).findLast((z) => z.what === 'after' || z.what === 'over')?.what === 'after').length } : null, hearts: p.hp, lives: e.lives, log: q.log.map((l) => [l.what, +l.t.toFixed(1), Math.round(l.x), Math.round(l.y)]), done: !!document.querySelector('.ft-again') };
 });
 let r = Number(arg('seed', 1)) * 7919 + 13; const rnd = () => (r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296;
+let r2 = Number(arg('seed', 1)) * 104729 + 7; const dice = () => (r2 = (Math.imul(r2, 1664525) + 1013904223) >>> 0) / 4294967296; // (the finger's own dice)
 const cdp = await ctx.newCDPSession(page), T = { x: W * 0.5, y: H * 0.74, home: W * 0.5, down: false };
 const send = (type) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: T.x, y: T.y, id: 1 }] });
 let played = 0, shot = 0; const seen = [];
@@ -46,7 +47,9 @@ const lift = async () => { if (T.down) { T.down = false; await send('touchEnd');
 /** after a straight flick the thumb rests where it ended, then slides that way, as a thumb does (touchGestures.ts: a spent finger's push counts from where it rested) */
 const slide = async (d) => { if (!T.down) { T.down = true; T.x = T.home; T.y = H * 0.74; await send('touchStart'); await wait(); } const to = T.home + 64 * d, by = to - T.x; T.x += Math.sign(by) * Math.min(9, Math.abs(by)); await send('touchMove'); };
 /** a flick up, leaning that way, and the thumb stays where it ends */
-const flick = async (d) => { await lift(); T.down = true; T.x = T.home; T.y = H * 0.76; await send('touchStart'); await wait(); if (d) { T.x += 30 * d; await send('touchMove'); await wait(); } for (let k = 0; k < 3; k++) { T.y -= 20; T.x += 2 * d; await send('touchMove'); await wait(); } };
+const flick = async (d) => { await lift(); T.down = true; T.x = T.home; T.y = H * 0.76; await send('touchStart'); await wait(); if (d) { T.x += 30 * d; await send('touchMove'); await wait(); } for (let k = 0; k < 3; k++) { T.y -= 20; T.x += 2 * d; await send('touchMove'); await wait(); }
+  // (an ordinary flick: the finger is off again 0.1 to 0.25 s after it began, and his leaf stays shut; DIRECT-64. `--stays`: it stays down, and he glides)
+  if (!has('stays')) { for (let ms = 90; ms < 100 + dice() * 150; ms += STEP) await wait(); await lift(); await wait(); await wait(); } };
 /** he brings her along (as alongplay.mjs `knows`) */
 const J = { home: false };
 async function along(s, o, late) {
@@ -64,7 +67,7 @@ const Q = { held: false, aim: 0 };
 async function light(s, o, late) {
   const a = s.li;
   if (a.has) {
-    if (!Q.held) { Q.held = true; Q.aim = (a.other ? 205 : has('petals') && a.at === 1 && !a.got[0] ? 60 : 88) + (rnd() - 0.5) * 32; await lift(); }
+    if (!Q.held) { Q.held = true; Q.aim = (a.other ? 175 - 25 * Math.min(2, a.fell) : a.at === 2 ? 95 : has('petals') && a.at === 1 && !a.got[0] ? 45 : 115) + (rnd() - 0.5) * 32; await lift(); }
     const at = (a.round ?? 0) % 360, from = Q.aim + (360 / 2.2) * (late / 2 - 0.1);
     if (a.round !== null && o.li?.has && at >= from && at < Q.aim + 70) { await flick(1); return; }
     await wait(); return;

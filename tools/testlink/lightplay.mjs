@@ -1,6 +1,6 @@
 /**
  * 8-5's side trial "MOTHS GO TO LIGHT" PLAYED ON THE BUILT PAGE, by touch (ENG-W5F; as alongplay.mjs): python3 tools/testlink/build.py --toy w85, then
- *   node tools/testlink/lightplay.mjs <out dir> [--as sees|guesses|mash|holds] [--petal] [--wide] [--react 300] [--seed 1] [--limit 90] [--shots --every 9]
+ *   node tools/testlink/lightplay.mjs <out dir> [--as sees|guesses|mash|holds] [--petal] [--wide] [--react 300] [--stays] [--seed 1] [--limit 90] [--shots --every 9]
  * `sees`: lets go as she carries him up and over the lamp (at the last one, which she goes round the other way: up its far side), half his reaction late, give or take 0.1 s; `--petal`: at the second lamp a little earlier. `guesses`: a first go, lets go at any moment of the circle.
  * `mash`: flicks all the time. `holds`: never lets go.
  */
@@ -32,6 +32,7 @@ const see = () => page.evaluate(() => {
   return { t: e.t ?? 0, x: p.x, y: p.y, vx: p.vx, g: !!p.grounded, has: q.has, round: Number.isNaN(q.a) ? null : (Math.abs(q.a - Math.PI) * 180) / Math.PI, other: q.lamps[q.at]?.dir === -1, tall: (72 * innerWidth) / e.camera.viewportWidth, at: q.at, mx: q.m.x, my: q.m.y, mode: q.m.mode, f, got: q.got.map((z) => z > 0), log: q.log.map((l) => [l.what, Math.round(l.x), Math.round(l.y), l.a === undefined ? '' : Math.round((Math.abs(l.a - Math.PI) * 180) / Math.PI)]), done: !!document.querySelector('.ft-again') };
 });
 let r = Number(arg('seed', 1)) * 7919 + 13; const rnd = () => (r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296;
+let r2 = Number(arg('seed', 1)) * 104729 + 7; const dice = () => (r2 = (Math.imul(r2, 1664525) + 1013904223) >>> 0) / 4294967296; // (the finger's own dice)
 const cdp = await ctx.newCDPSession(page), T = { x: W * 0.5, y: H * 0.74, home: W * 0.5, down: false }, AS = arg('as', 'sees');
 const send = (type) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: T.x, y: T.y, id: 1 }] });
 let played = 0, shot = 0; const seen = [];
@@ -39,13 +40,17 @@ const wait = async () => { await page.clock.runFor(STEP); played += STEP; const 
 let wrong = 0;
 const lean = async (d) => { /* (deaf after a quick flick, W8-PITCH-1's README: who sees himself go the wrong way lifts his thumb) */ const v = seen.at(-1)?.vx ?? 0; wrong = d && (v * d < -30 || Math.abs(v) < 5) ? wrong + STEP : 0; if (wrong > react + 400) { wrong = 0; await lift(); return; } if (!T.down) { T.down = true; T.x = T.home; T.y = H * 0.74; await send('touchStart'); await wait(); } const to = T.home + 40 * d; const by = to - T.x; if (Math.abs(by) > 2) T.x += Math.sign(by) * Math.min(14, Math.abs(by)); T.x += seen.length % 2 ? 0.5 : -0.5; await send('touchMove'); };
 const lift = async () => { if (T.down) { T.down = false; await send('touchEnd'); await wait(); } };
-const flick = async (d) => { await lift(); T.down = true; T.x = T.home; T.y = H * 0.76; await send('touchStart'); await wait(); if (d) { T.x += 30 * d; await send('touchMove'); await wait(); } for (let k = 0; k < 3; k++) { T.y -= 20; T.x += 2 * d; await send('touchMove'); await wait(); } };
+const flick = async (d) => { await lift(); T.down = true; T.x = T.home; T.y = H * 0.76; await send('touchStart'); await wait(); if (d) { T.x += 30 * d; await send('touchMove'); await wait(); } for (let k = 0; k < 3; k++) { T.y -= 20; T.x += 2 * d; await send('touchMove'); await wait(); }
+  // (an ordinary flick: the finger is off again 0.1 to 0.25 s after it began, and his leaf stays shut; DIRECT-64. `--stays`: it stays down, and he glides)
+  if (!has('stays')) { for (let ms = 90; ms < 100 + dice() * 150; ms += STEP) await wait(); await lift(); await wait(); await wait(); } };
 const slide = async (d) => { const to = T.home + 64 * d, by = to - T.x; T.x += Math.sign(by) * Math.min(9, Math.abs(by)); await send('touchMove'); };
-const as = AS, late = react / 1000, need = () => (as === 'guesses' ? rnd() * 360 : (s.other ? 205 : has('petal') && s.at === 1 && !s.got[0] ? 60 : 88) + (rnd() - 0.5) * 2 * 16);
-let s = await see(), told = 0, aim = 0, held = false; const W0 = 360 / 2.2;
+const as = AS, late = react / 1000, need = () => (as === 'guesses' ? rnd() * 360 : (s.other ? 175 - 25 * learnt : s.at === 2 ? 95 : has('petal') && s.at === 1 && !s.got[0] ? 45 : 115) + (rnd() - 0.5) * 2 * 16);
+let s = await see(), told = 0, aim = 0, held = false, learnt = 0, fell = 0; const W0 = 360 / 2.2;
 while (played < limit && !s.done) {
   s = seen.at(-1) ?? s; const o = seen[Math.max(0, seen.length - 1 - Math.round(react / STEP))] ?? s;
   for (; told < s.log.length; told++) console.log(`${(played / 1000).toFixed(1).padStart(5)} s  ${s.log[told].join(' ')}`);
+  // (he fell off the last one: next time he lets go a little earlier)
+  { const n = s.log.filter((l, i) => l[0] === 'fell' && s.log.slice(0, i).findLast((q) => q[0] === 'after' || q[0] === 'over')?.[0] === 'after').length; if (n > fell) { fell = n; learnt = Math.min(2, n); } }
   if (as === 'mash') { await flick(1); continue; }
   if (s.has) {
     if (!held) { held = true; aim = need(); await lift(); }

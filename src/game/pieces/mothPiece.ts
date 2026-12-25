@@ -363,14 +363,14 @@ export class MothPiece implements StagePiece {
 }
 
 /** what he says to her, over his head, 1 s */
-export function sayWords(ctx: CanvasRenderingContext2D, s: { text: string; t: number }, host: PieceHost): void {
+export function sayWords(ctx: CanvasRenderingContext2D, s: { text: string; t: number }, host: PieceHost, over = { x: host.player.x, y: host.player.y - 104 }): void {
   ctx.save();
   ctx.globalAlpha = Math.min(1, (1 - s.t) * 3);
   ctx.font = "700 20px 'Outfit', sans-serif";
   ctx.textAlign = 'center';
   ctx.lineWidth = 5; ctx.strokeStyle = '#fffbe8'; ctx.fillStyle = '#26262b';
   // (over his head, and never past the edge of the picture)
-  const v = host.view, half = ctx.measureText(s.text).width / 2 + 8, x = Math.max(v.x + half, Math.min(v.x + v.w - half, host.player.x)), y = host.player.y - 104 - 16 * s.t;
+  const v = host.view, half = ctx.measureText(s.text).width / 2 + 8, x = Math.max(v.x + half, Math.min(v.x + v.w - half, over.x)), y = over.y - 16 * s.t;
   ctx.strokeText(s.text, x, y);
   ctx.fillText(s.text, x, y);
   ctx.restore();

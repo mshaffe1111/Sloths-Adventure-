@@ -36,7 +36,7 @@ export const MOTH = {
 } as const;
 
 /** what a bud does: she lands on one this near (px across), at this speed; it holds her a blink (s), and throws her so high over her line's height at the top (px), pulled down at `g` */
-export const BUD = { /** it begins to open so long before she is over it, and is shut again so soon after (s) */ opens: 0.5, shuts: 0.2, near: 42, drop: 800, holds: 0.1, over: 6, g: 1650, /** no bud under her: so deep under her line, and she comes back so slowly (px, px/s) */ deep: 620, tired: 250, /** one that stays open: wide so long after his hands have closed (s), and she goes to it from this far off (px) */ stays: { wide: 0.3, from: 175 } } as const;
+export const BUD = { /** it begins to open so long before she is over it, and is shut again so soon after (s) */ opens: 0.5, shuts: 0.2, near: 42, drop: 800, holds: 0.1, over: 6, g: 1650, /** no bud under her: so deep under her line, and she comes back so slowly (px, px/s) */ deep: 620, tired: 250, /** one that stays open: wide so long after his hands have closed (s), and she goes to it from this far off (px) */ stays: { wide: 0.3, from: 175 /* (and with her back turned she drifts no further off than this, so it is one light till she is past; DIRECT-64) */ } } as const;
 export interface BudRow { x: number; y: number; /** how far on it throws her, from itself to the top of her flight (px); under 0: it leans back, and throws her back */ on: number; /** it throws her this much higher than her line, and that is her line from then (px) */ rise?: number; /** a broader one: she lands on it from this near (px across; unset: BUD.near) */ near?: number; /** it shuts over her, and he stands on it */ shuts?: true; /** it lights up under her when a kick would do: only where he learns it */ tells?: true; /** it stands beside her, opens as she turns her back, and stays open till she is past it: a kick from anywhere near does (BUD.stays) */ stays?: true }
 /** THE GREAT MOON, much too near: a moth asleep (pieces/mothPiece.ts): its middle and how far round it is (px) */
 export interface GreatMoth { x: number; y: number; r: number }
@@ -65,7 +65,7 @@ export const sulkOf = (m: Moth): number => (!m.row.enough || m.kicks + 1 < m.row
 export const sulks = (m: Moth): boolean => m.mode === 'held' && m.t < sulkOf(m);
 /** the open bud a kick now would drop her on; -1: none */
 export const budUnder = (m: Moth): number => m.row.buds.findIndex((b, i) => !m.spent[i] && b.y > m.y && (b.stays ? m.t >= BUD.stays.wide && staysFor(m, b) : Math.abs(b.x - m.x) < (b.near ?? BUD.near) * (1 + MOTH.kind.bud * m.soon)));
-const staysFor = (m: Moth, b: BudRow): boolean => Math.abs(b.x - m.x) < BUD.stays.from * (1 + MOTH.kind.bud * m.soon) && m.x - b.x < (b.near ?? BUD.near);
+const staysFor = (m: Moth, b: BudRow): boolean => b.x - m.x < BUD.stays.from && m.x - b.x < (b.near ?? BUD.near);
 /** how wide bud `i` stands open for her now (0..1): it begins BUD.opens s before a kick is right, is wide while it is, and shuts behind her. A rhythm to feel, not a light to react to */
 export function budOpens(m: Moth, i: number): number {
   const b = m.row.buds[i], dx = b.x - m.x, off = Math.abs(dx) - (b.near ?? BUD.near) * (1 + MOTH.kind.bud * m.soon);
@@ -86,6 +86,7 @@ export function stepMoth(m: Moth, dt: number, soon = 0, his = m.x): void {
   if (m.mode === 'held') {
     const C = M.carry, off = sulks(m), goal = off ? M.backTurned.vx : C.on;
     m.vx = ease(m.vx, goal, (off ? 1100 : 420) * dt);
+    if (m.vx < 0 && r.buds.some((b, i) => b.stays && !m.spent[i] && b.x - m.x <= BUD.stays.from && b.x - (m.x + m.vx * dt * 2) > BUD.stays.from)) m.vx = 0;
     m.vy = ease(m.vy, m.t > mothHolds(m) ? C.tired : C.sink, (m.vy > C.sink ? 900 : 420) * dt);
   } else if (m.mode === 'drop') {
     const b = m.row.buds[m.bud];

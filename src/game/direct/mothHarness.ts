@@ -14,10 +14,10 @@ import type { Beat, DirectLayout, Floor, Setting } from './lay.ts';
 export const MOTH_TOY = '8-95';
 /** the first bank's end; her line over a bank, and where she waits past its edge; how deep her buds stand under her line */
 export const MOTH_ROW = { edge: 900, line: 128, waits: 150, deep: 250, bank: 430, /** before the last gap: room for the look at it */ look: 640 } as const;
-export const FIRST_GAP = { gap: 700, up: 190, line: 214, waits: 140, bud: 170, near: 50 } as const;
+export const FIRST_GAP = { gap: 700, up: 140, line: 214, waits: 140, bud: 170, near: 50 } as const;
 export const STAIRS = { first: 150, every: 230, rise: 50, on: 130, n: 2, near: 54, gap: 650, up: 460, /** one petal beside the way up, on the side away from the cliff: how far beside, how high */ petal: [56, 430] } as const;
 /** each bud: how far on from where she waits, how much lower than the rest, how far on it throws her */
-export const LAST_GAP = { gap: 1200, enough: 3, holds: 1.8, buds: [{ at: 110, low: 0, on: 200 }, { at: 440, low: 60, on: 250, near: 36 }, { at: 610, low: -20, on: 140, near: 60, stays: true }, { at: 770, low: 20, on: 210, near: 36 }] } as const;
+export const LAST_GAP = { gap: 1130, /** the far bank so much lower */ down: 60, enough: 3, holds: 1.8, buds: [{ at: 110, low: 0, on: 200 }, { at: 440, low: 60, on: 250, near: 36 }, { at: 610, low: 80, on: 140, near: 50, stays: true }, { at: 770, low: 20, on: 210, near: 36 }] } as const;
 export const GREAT_MOON = { off: 262, up: 132, r: 150, /** the stage goes on so far past the last bank: the view must be able to stay with them to the end */ sky: 1600 } as const;
 
 const down = (x0: number, x1: number, y: number, H: number): Floor => ({ x0, x1, y, style: 'moss_stone', thin: H - y });
@@ -27,14 +27,14 @@ const stairsMoth = (a: number, b: number, F: number): MothRow => { const S = STA
 const lastMoth = (a: number, b: number, F: number): MothRow => { const y = F - MOTH_ROW.line, x = a + MOTH_ROW.waits; return { x, y, x1: b - 40, enough: LAST_GAP.enough, holds: LAST_GAP.holds, parts: true, shows: true, buds: LAST_GAP.buds.map((q) => ({ x: x + q.at, y: y + MOTH_ROW.deep + q.low, on: q.on, ...('near' in q ? { near: q.near } : {}), ...('stays' in q ? { stays: true as const } : {}) })) }; };
 
 /** BRING HER ALONG (idea 1, a trial of its own; pieces/alongPiece.ts): she hovers over the first bank; a gap to walk over; a low log; a gap that nobody gets over without her: `gap` wide, `up` higher */
-export const ALONG_WAY = { edge: 860, she: 520, first: 300, bank: 900, log: [420, 520, 44], gap: 460, up: 190, end: 620, /** two petals (from the edge before them; over that floor), higher than his own two hops: over the first gap any push off her throws him to it; over the last one the push that brings him over, a little early */ petals: { first: [265, 335], last: [365, 315] } } as const;
+export const ALONG_WAY = { edge: 860, she: 520, first: 200, bank: 900, log: [420, 520, 44], gap: 440, up: 150, end: 620, /** two petals (from the edge before them; over that floor), higher than his own two hops: over the first gap any push off her throws him to it; over the last one the push that brings him over, a little early */ petals: { first: [195, 335], last: [365, 315] } } as const;
 export type MothPart = 'whole' | 'first' | 'stairs' | 'last' | 'along' | 'light';
 /** MOTHS GO TO LIGHT (pieces/mothLightPiece.ts): each gap has its lamps: how far on from the edge, how high over the floor, how far round; the ledge past it: how far from the edge, how much higher. The second has a
  *  petal: a little early he has it; over the third hang two, and she goes round the last one the other way */
 export const LIGHT_WAY = { edge: 760, waits: [-40, 128], bank: 560, gaps: [
-  { lamps: [{ on: 270, up: 225, r: 122 }], gap: 505, high: 170 },
-  { lamps: [{ on: 270, up: 225, r: 122 }], gap: 505, high: 175, petal: [315, 395] },
-  { lamps: [{ on: 230, up: 225, r: 118 }, { on: 550, up: 225, r: 122, dir: -1, after: true }], gap: 805, high: 170 }] } as const;
+  { lamps: [{ on: 270, up: 225, r: 122 }], gap: 450, high: 100 },
+  { lamps: [{ on: 270, up: 225, r: 122 }], gap: 450, high: 100, petal: [315, 395] },
+  { lamps: [{ on: 230, up: 225, r: 118 }, { on: 550, up: 225, r: 122, dir: -1, after: true }], gap: 750, high: 100 }] } as const;
 /** its two gaps and the log, from where its first bank ends (`edge`) on floor F; its last bank reaches to `end` */
 function alongRun(edge: number, F: number, H: number, end: number): { beats: Beat[]; row: MothRow; b2: number; F2: number } {
   const A = ALONG_WAY, o = edge - A.edge, b1 = edge + A.first, e1 = b1 + A.bank, b2 = e1 + A.gap, F2 = F - A.up, log: Floor = { x0: b1 + A.log[0], x1: b1 + A.log[1], y: F - A.log[2], style: 'moss_stone', thin: A.log[2] };
@@ -50,7 +50,7 @@ function lightRun(edge: number, F: number, H: number, end: number): { beats: Bea
     if ('petal' in q) petals.push({ x: e + q.petal[0], y: F - q.petal[1] });
     b = e + q.gap; F -= q.high; e = b + (k === L.gaps.length - 1 ? end : L.bank);
     if (beats.length) beats[beats.length - 1].x1 = b;
-    beats.push({ name: `past the lamps, ${k + 1}`, x0: b, x1: e, floors: [down(b, e, F, H)], flags: [{ x: b + (k === L.gaps.length - 1 ? 300 : 140), floor: F }] });
+    beats.push({ name: `past the lamps, ${k + 1}`, x0: b, x1: e, floors: [down(b, e, F, H)], flags: [{ x: k === L.gaps.length - 1 ? e - 160 : b + 140, floor: F }] });
   });
   return { beats, x: e, F, row: { x: lamps[0].waits.x, y: lamps[0].waits.y, x1: b - 40, buds: [], lamps, petals } };
 }
@@ -78,7 +78,7 @@ export function mothLayout(part: MothPart, _s: Setting): DirectLayout {
   if (part === 'whole' || part === 'stairs') gap('up the stairs', STAIRS.gap, STAIRS.up, stairsMoth, part === 'whole' ? LIGHT_WAY.bank : MOTH_ROW.bank);
   // (she forgets him over a light: pieces/mothLightPiece.ts)
   if (part === 'whole') { const R = lightRun(x, F, H, MOTH_ROW.look); beats[beats.length - 1].x1 = R.beats[0].x0; beats.push(...R.beats); moths.push(R.row); F = R.F; x = R.x; }
-  if (part === 'whole' || part === 'last') gap('no moth is left', LAST_GAP.gap, 0, lastMoth);
+  if (part === 'whole' || part === 'last') gap('no moth is left', LAST_GAP.gap, -LAST_GAP.down, lastMoth);
   const moon = part === 'whole' || part === 'last', width = x + (moon ? GREAT_MOON.sky : 60);
   beats[beats.length - 1].x1 = width;
   return { width, height: H, spawn: { x: 200, floor: F0 }, exit: { x: moon ? width - 120 : x - 60, floor: F }, // (the level's wall stands at it: past the moon)

@@ -20,14 +20,15 @@ test('he only walks: over the first gap on air, up the step, off it, and still h
 });
 
 test('the last gap: far out and a push gets him over; too early, never, or without her does not', () => {
-  const go = (after: number, her = true) => {
+  // (an ordinary flick: his finger lifts `off` s later, and his leaf stays shut; 99: it stays, and he glides)
+  const go = (after: number, her = true, off = 0.1) => {
     const { sim, p, big, piece } = toy(), edge = big[1].x + big[1].width;
     if (her) { piece.m.x = edge - 160; piece.m.y = big[1].y - 128; } else piece.m.x = -9000;
     sim.stand(edge - 200, big[1].y);
-    let hung = 0, air = 0;
+    let hung = 0, air = 0, since = 0;
     for (let t = 0; t < 7; t += DT) {
       const pad: Pad = { right: true };
-      if (piece.has === 'hangs') { hung += DT; if (hung >= after) pad.press = pad.jump = true; } else if (hung > 0) pad.jump = true;
+      if (piece.has === 'hangs') { hung += DT; if (hung >= after) pad.press = pad.jump = true; } else if (hung > 0) pad.jump = (since += DT) < off;
       if (!her) { if (p.grounded && p.x > edge - 10 && p.x < edge + 30) { pad.press = pad.jump = true; air = 1; } else if (air) { air++; pad.jump = true; pad.press = air === 13; } }
       sim.frame(pad);
       if (p.grounded && p.x > big[2].x) return true;
@@ -35,7 +36,7 @@ test('the last gap: far out and a push gets him over; too early, never, or witho
     }
     return false;
   };
-  for (const s of [1.3, 1.5, 1.7]) assert.ok(go(s), `pushed off after ${s} s`);
+  for (const s of [1.3, 1.5, 1.7]) for (const off of [0.1, 0.25, 99]) assert.ok(go(s, true, off), `pushed off after ${s} s, the finger down ${off} s`);
   assert.ok(!go(0.3) && !go(0.7), 'too early');
   assert.ok(!go(99), 'he never pushes');
   assert.ok(!go(0, false), 'without her');
@@ -72,35 +73,66 @@ test('the two petals hang out of reach of his own two hops, from the edge as fro
     for (let k = 0; k < 70 && !(n > 3 && p.grounded); k++) { if (n < 0 && p.x > edge - start) n = 0; else if (n >= 0) n++; sim.frame(n < 0 ? { right: true } : { right: true, jump: true, press: n === 0 || n === second }); }
     assert.equal(piece.got[gap], 0, `alone, gap ${gap + 1}, ${start} px before the edge, ${second}`);
   }
-  const push = (gap: 0 | 1, after: number) => {
+  const push = (gap: 0 | 1, after: number, off: number) => {
     const { sim, p, big, piece } = toy(), edge = big[gap].x + big[gap].width;
     piece.m.x = edge - 160; piece.m.y = big[gap].y - 128; sim.stand(edge - 200, big[gap].y);
-    let hung = 0;
-    for (let t = 0; t < 7; t += DT) { const pad: Pad = { right: true }; if (piece.has === 'hangs') { hung += DT; if (hung >= after) pad.press = pad.jump = true; } else if (hung) pad.jump = true; sim.frame(pad); if (hung && p.grounded && p.x > big[gap + 1].x) return piece.got[gap] > 0; if (piece.log.some((l) => l.what === 'fell')) return null; }
+    let hung = 0, since = 0;
+    for (let t = 0; t < 7; t += DT) { const pad: Pad = { right: true }; if (piece.has === 'hangs') { hung += DT; if (hung >= after) pad.press = pad.jump = true; } else if (hung) pad.jump = (since += DT) < off; sim.frame(pad); if (hung && p.grounded && p.x > big[gap + 1].x) return piece.got[gap] > 0; if (piece.log.some((l) => l.what === 'fell')) return null; }
     return null;
   };
-  for (const s of [0.2, 0.5, 0.8]) assert.equal(push(0, s), true, `first gap, pushed off after ${s} s`);
-  for (const s of [1, 1.2, 1.4]) assert.equal(push(1, s), true, `last gap, pushed off after ${s} s`);
+  for (const off of [0.1, 0.25, 99]) {
+    for (const s of [0.2, 0.4, 0.6]) assert.equal(push(0, s, off), true, `first gap, pushed off after ${s} s, the finger down ${off} s`);
+    for (const s of [1.3, 1.4, 1.5]) assert.equal(push(1, s, off), true, `last gap, pushed off after ${s} s, the finger down ${off} s`);
+  }
 });
 
-test('a fall is no way to fetch her: put back he finds her where she was when he left the bank; nothing is lost, and the way back to her is one he can go alone', () => {
+test('he goes on without her: she comes after him, sulking, and never nearer than the edge of his picture; a few steps back and he has her', () => {
+  const { sim, p, big, piece } = toy();
+  piece.m.x = big[0].x + big[0].width - 60; piece.m.y = big[0].y - 128;
+  sim.stand(big[1].x + 60, big[1].y);
+  // (as long as he stands by the gap she waits on her side of it)
+  for (let k = 0; k < 60; k++) sim.frame({});
+  assert.ok(piece.m.x < big[1].x, 'she waits for him');
+  let far = 0, near = 9999;
+  for (let t = 0; t < 2.2; t += DT) { sim.frame({ right: true }); if (t > 1.2) { far = Math.max(far, p.x - piece.m.x); near = Math.min(near, p.x - piece.m.x); } }
+  assert.ok(near > 250 && far < 420, `she is ${near.toFixed(0)} to ${far.toFixed(0)} px behind him`);
+  assert.equal(piece.has, 'no');
+  for (let k = 0; k < 40; k++) sim.frame({});
+  for (let t = 0; t < 2 && piece.has === 'no'; t += DT) sim.frame({ left: true });
+  assert.equal(piece.has, 'walks');
+});
+
+test('a fall is no way to fetch her: put back he finds her where she was when he left the bank, and nothing is lost', () => {
   const { sim, p, big, piece } = toy(), edge = big[1].x + big[1].width, hp = p.hp;
-  piece.m.x = A.she; piece.m.y = big[0].y - 128;
-  // (forward over the last gap without her)
+  // (forward over the last gap without her: she is behind him, and stays there)
+  piece.m.x = edge - 520; piece.m.y = big[1].y - 128;
   sim.stand(edge - 150, big[1].y);
-  for (let k = 0; k < 400 && !piece.log.some((l) => l.what === 'fell'); k++) sim.frame({ right: true });
+  for (let k = 0; k < 30; k++) sim.frame({});
+  let was = NaN;
+  for (let k = 0; k < 400 && !piece.log.some((l) => l.what === 'fell'); k++) { if (p.grounded) was = piece.home.x; sim.frame({ right: true }); }
   assert.ok(piece.log.some((l) => l.what === 'fell'));
   for (let k = 0; k < 60; k++) sim.frame({});
   assert.ok(p.grounded && p.x > big[1].x && p.hp === hp, 'on the bank he left');
-  assert.ok(Math.abs(piece.m.x - A.she) < 20 && piece.has === 'no', `she is where she was: ${piece.m.x.toFixed(0)}`);
-  // (back toward her, and into the gap: the same)
-  sim.stand(big[1].x + 90, big[1].y);
-  for (let k = 0; k < 400 && piece.log.filter((l) => l.what === 'fell').length < 2; k++) sim.frame({ left: true });
-  for (let k = 0; k < 60; k++) sim.frame({});
-  assert.ok(p.grounded && p.x > big[1].x && Math.abs(piece.m.x - A.she) < 20, 'and she has not crossed over to him');
-  // (two hops, and he is with her)
-  sim.stand(big[1].x + 200, big[1].y);
-  let n = -1;
-  for (let k = 0; k < 200 && piece.has === 'no'; k++) { if (n < 0 && p.x < big[1].x + 40) n = 0; else if (n >= 0) n++; sim.frame({ left: true, jump: n >= 0 && n < 40, press: n === 0 || n === 14 }); }
-  assert.equal(piece.has, 'walks');
+  assert.ok(Math.abs(piece.m.x - was) < 20 && piece.has === 'no', `she is where she was: ${piece.m.x.toFixed(0)}, ${was.toFixed(0)}`);
+  // (back toward her over the first gap, and into it: she has not crossed over to him)
+  const { sim: s2, p: q, big: b2, piece: e2 } = toy(), side = b2[0].x + b2[0].width - 100;
+  e2.m.x = side; e2.m.y = b2[0].y - 128;
+  s2.stand(b2[1].x + 90, b2[1].y);
+  for (let k = 0; k < 400 && !e2.log.some((l) => l.what === 'fell'); k++) s2.frame({ left: true });
+  for (let k = 0; k < 60; k++) s2.frame({});
+  assert.ok(q.grounded && q.x > b2[1].x && e2.has === 'no' && e2.m.x < b2[1].x, 'and she has not crossed over to him');
+});
+
+test('pushed off over the first gap she waits at its edge, and one ordinary hop back brings him into her reach', () => {
+  for (const after of [0.2, 0.5, 0.8]) for (const start of [10, 40, 80]) {
+    const { sim, p, big, piece } = toy(), edge = big[0].x + big[0].width;
+    piece.m.x = edge - 160; piece.m.y = big[0].y - 128; sim.stand(edge - 200, big[0].y);
+    let hung = 0, since = 0;
+    for (let t = 0; t < 6 && !(hung && p.grounded && p.x > big[1].x); t += DT) { const pad: Pad = { right: true }; if (piece.has === 'hangs') { hung += DT; if (hung >= after) pad.press = pad.jump = true; } else if (hung) pad.jump = (since += DT) < 0.15; sim.frame(pad); }
+    assert.ok(p.grounded && p.x > big[1].x && piece.has === 'no', `over, after ${after} s`);
+    for (let k = 0; k < 70; k++) sim.frame({});
+    let n = -1;
+    for (let k = 0; k < 150 && piece.has === 'no' && !piece.log.some((l) => l.what === 'fell'); k++) { if (n < 0 && p.x < big[1].x + start) n = 0; else if (n >= 0) n++; sim.frame({ left: true, press: n === 0, jump: n >= 0 && n < 5 }); }
+    assert.notEqual(piece.has, 'no', `pushed off after ${after} s, one hop ${start} px before the edge; she waits at ${(piece.m.x - edge).toFixed(0)}`);
+  }
 });

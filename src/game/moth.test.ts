@@ -2,9 +2,9 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { DT } from './realPlay.ts';
+import { DT, type Pad } from './realPlay.ts';
 import { chairToy } from './direct/chairsToy.ts';
-import { FIRST_GAP, MOTH_TOY, mothLayout, type MothPart } from './direct/mothHarness.ts';
+import { FIRST_GAP, MOTH_ROW, MOTH_TOY, mothLayout, type MothPart } from './direct/mothHarness.ts';
 import { BUD, MOTH, budOpens, budUnder, newMoth, stepMoth, takeMoth } from './moth.ts';
 import type { MothPiece } from './pieces/mothPiece.ts';
 import { playMoth } from '../../tools/difficulty/mothHand.ts';
@@ -150,20 +150,48 @@ test('the look at the whole gap: he stands while he is too small to run, and is 
   assert.ok(p.x >= edge - 20, 'a new push, and he goes');
 });
 
-for (const part of ['first', 'stairs', 'last'] as const) test(`${part}: both hands get over, and mashing or holding right never does`, () => {
-  for (const late of [0.3, 0.5]) for (let seed = 1; seed <= 4; seed++) { const q = playMoth(part, 'wait', late, seed); assert.ok(q.over && q.total <= 4, `${late} s, seed ${seed}: ${q.over ? 'over' : 'not over'}, ${q.total} misses`); }
-  for (const way of ['mash', 'mashleaf', 'run'] as const) for (let seed = 1; seed <= 2; seed++) assert.equal(playMoth(part, way, 0.3, seed, 40).over, false, `${way} ${seed}`);
+for (const part of ['first', 'stairs', 'last'] as const) test(`${part}: a quick and a slow hand get over with an ordinary flick, the finger off within a quarter of a second, and with one that stays; mashing or holding right never does`, () => {
+  for (const finger of ['lifts', 'stays'] as const) for (const way of ['wait', 'back', 'stay'] as const) for (const late of [0.3, 0.5]) for (let seed = 1; seed <= 3; seed++) { const q = playMoth(part, way, late, seed, 120, false, 'normal', finger); assert.ok(q.over && q.total <= 4, `finger ${finger}, ${way}, ${late} s, seed ${seed}: ${q.over ? 'over' : 'not over'}, ${q.total} misses`); }
+  // (over the first gap a mashed flick whose finger stays glides across: the ledge has to be in reach of an ordinary flick, and so it is in the leaf's. The lead, 12-24: "so easy that nothing is judged there, that is right for a first gap")
+  for (const way of part === 'first' ? (['mash', 'run'] as const) : (['mash', 'mashleaf', 'run'] as const)) for (let seed = 1; seed <= 2; seed++) assert.equal(playMoth(part, way, 0.3, seed, 40).over, false, `${way} ${seed}`);
 });
 
-test('the third bud of the last gap stands beside her: open at a third of a second after the grab, and a kick does for more than a second, wherever he catches her (DIRECT-64)', () => {
-  const row = mothLayout('last', 'normal').moths![0], i = row.buds.findIndex((b) => b.stays);
-  assert.equal(i, 2);
-  for (const x of [520, 550, 580, 610]) for (const vx of [0, 150]) {
-    const m = newMoth(row); m.x = row.x + x; m.kicks = 2; m.spent[0] = m.spent[1] = true;
-    takeMoth(m, vx, 0);
-    let from = NaN, open = 0;
-    for (let t = 0; t < 4; t += DT) { stepMoth(m, DT); if (budUnder(m) === i) { if (Number.isNaN(from)) from = t; open += DT; assert.equal(budOpens(m, i), 1, 'and it looks it'); } }
-    assert.ok(from <= 0.35 && open > 1.3, `caught at ${x}, ${vx} px/s: from ${from.toFixed(2)} s, for ${open.toFixed(2)} s`);
+test('a newcomer, one push in three at any moment, is over the first gap within three tries', () => {
+  for (const late of [0.3, 0.5]) for (let seed = 1; seed <= 12; seed++) { const q = playMoth('first', 'new', late, seed, 60); assert.ok(q.over && q.total <= 2, `${late} s, seed ${seed}: ${q.total} lost`); }
+});
+
+test('the third bud of the last gap: one light, 0.6 s and longer, wherever he catches her and however often he has missed; and from every moment of it an ordinary flick meets her again, his thumb following her (DIRECT-64)', () => {
+  /** caught at x with so many misses; he flicks so long after the light came (under 0: never), the finger off after 0.12 s */
+  const one = (x: number, misses: number, wait: number) => {
+    const { sim, piece } = toy('last'), p = sim.p, m = piece.moths[0], lights: Array<[number, number]> = [], inner = piece as unknown as { misses: number; last: number };
+    sim.stand(MOTH_ROW.edge - 60, sim.platforms[0].y); sim.frame({});
+    inner.misses = misses; inner.last = 0; m.mode = 'back'; m.kicks = 2; m.spent[0] = m.spent[1] = true;
+    m.x = m.row.x + x; m.y = m.row.y + 60; p.x = m.x; p.y = m.y + MOTH.hang; p.vx = 0; p.vy = 20; p.grounded = false;
+    let on = false, t0 = NaN, kick = NaN;
+    for (let t = 0; t < 7; t += DT) {
+      const has = !!piece.on; if (has && Number.isNaN(t0)) t0 = t;
+      let pad: Pad = {};
+      if (Number.isNaN(kick)) {
+        const lit = has && budUnder(m) === 2;
+        if (lit) { if (!on) lights.push([t, t]); lights[lights.length - 1][1] = t + DT; assert.equal(budOpens(m, 2), 1, 'and it looks it'); }
+        on = lit;
+        if (wait >= 0 && lit && t - lights[0][0] >= wait) { pad = { right: true, jump: true, press: true }; kick = t; }
+        if (!Number.isNaN(t0) && !has && t > t0 + 0.2) break;
+      } else {
+        if (has && t > kick + 0.1) return { lights, meets: true };
+        const d = m.x - p.x; pad = { jump: t - kick < 0.12, ...(t - kick < 0.3 || Math.abs(d) < 14 ? {} : d > 0 ? { right: true } : { left: true }) };
+        if (p.grounded && t > kick + 0.2) break;
+      }
+      sim.frame(pad);
+    }
+    return { lights, meets: false };
+  };
+  for (const misses of [0, 3, 6]) for (const x of [400, 440, 480, 500, 540, 580, 620]) {
+    const { lights } = one(x, misses, -1), where = `caught at ${x}, ${misses} misses`;
+    assert.equal(lights.length, 1, `${where}: one light, not ${lights.length}`);
+    const long = lights[0][1] - lights[0][0];
+    assert.ok(long >= 0.6, `${where}: ${long.toFixed(2)} s`);
+    for (const wait of [0, 0.25, 0.5, long - 0.2]) assert.ok(one(x, misses, wait).meets, `${where}: a flick ${wait.toFixed(2)} s into it`);
   }
 });
 
@@ -185,4 +213,13 @@ test('the petal beside the cliff: a push that way within three quarters of a sec
     assert.equal(m.mode as string, 'away', 'she brings him up');
     assert.equal(piece.got[0][0] > 0, after < 1 && side === 'left', `${after} s, ${side}`);
   }
+});
+
+test('the last push to the far bank: a quick hand with an ordinary flick makes it nine times of ten, or hardly anybody would have to do the four again only for that', () => {
+  let made = 0, tried = 0;
+  for (const way of ['wait', 'back', 'stay', 'new'] as const) for (let seed = 1; seed <= 10; seed++) {
+    let kicks = 0;
+    for (const l of playMoth('last', way, 0.3, seed, 90).log) { if (l.what === 'kick') kicks++; if (l.what === 'over' || l.what === 'miss') { if (kicks >= 5) { tried++; if (l.what === 'over') made++; } kicks = 0; } }
+  }
+  assert.ok(tried >= 30 && made >= tried * 0.9, `${made} of ${tried}`);
 });

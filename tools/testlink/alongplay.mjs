@@ -1,6 +1,6 @@
 /**
  * 8-5's "BRING HER ALONG" PLAYED ON THE BUILT PAGE, by touch (ENG-W5F; as mothplay.mjs): python3 tools/testlink/build.py --toy w85, then
- *   node tools/testlink/alongplay.mjs <out dir> [--as knows|hops|leaves] [--take none|there|back] [--wide] [--react 300] [--seed 1] [--limit 60] [--shots --every 9]
+ *   node tools/testlink/alongplay.mjs <out dir> [--as knows|hops|leaves] [--take none|there|back] [--wide] [--react 300] [--stays] [--seed 1] [--limit 60] [--shots --every 9]
  * `--take`: the petal over the first gap: `there`: and lets himself down on the far side (then he has to go back for her); `back`: he glides back to her side. (The one over the last gap comes with a good push.)
  * `knows`: walks, and pushes her off only far out over the last gap. `hops`: a child who flicks at every edge and every step, goes back for her, and learns nothing. `leaves`: pushes her off once and goes on without her; after his first fall he goes back for her.
  */
@@ -32,6 +32,7 @@ const see = () => page.evaluate(() => {
   return { x: p.x, y: p.y, vx: p.vx, g: !!p.grounded, has: q.has, t: q.m.t, mx: q.m.x, my: q.m.y, mode: q.m.mode, sits: q.sits, f, petals: (q.m.row.petals ?? []).map((z, k) => ({ ...z, got: q.got[k] > 0 })), log: q.log.map((l) => [l.what, +l.t.toFixed(1), Math.round(l.x), Math.round(l.y)]), done: !!document.querySelector('.ft-again') };
 });
 let r = Number(arg('seed', 1)) * 7919 + 13; const rnd = () => (r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296;
+let r2 = Number(arg('seed', 1)) * 104729 + 7; const dice = () => (r2 = (Math.imul(r2, 1664525) + 1013904223) >>> 0) / 4294967296; // (the finger's own dice)
 const cdp = await ctx.newCDPSession(page), T = { x: W * 0.5, y: H * 0.74, home: W * 0.5, down: false }, as = arg('as', 'knows');
 const send = (type) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: T.x, y: T.y, id: 1 }] });
 let played = 0, shot = 0; const seen = [];
@@ -39,8 +40,10 @@ const wait = async () => { await page.clock.runFor(STEP); played += STEP; const 
 let wrong = 0;
 const lean = async (d) => { /* (deaf after a quick flick, W8-PITCH-1's README: who sees himself go the wrong way lifts his thumb) */ const v = seen.at(-1)?.vx ?? 0; wrong = d && (v * d < -30 || Math.abs(v) < 5) ? wrong + STEP : 0; if (wrong > react + 400) { wrong = 0; await lift(); return; } if (!T.down) { T.down = true; T.x = T.home; T.y = H * 0.74; await send('touchStart'); await wait(); } const to = T.home + 40 * d; const by = to - T.x; if (Math.abs(by) > 2) T.x += Math.sign(by) * Math.min(14, Math.abs(by)); T.x += seen.length % 2 ? 0.5 : -0.5; await send('touchMove'); };
 const lift = async () => { if (T.down) { T.down = false; await send('touchEnd'); await wait(); } };
-const flick = async (d) => { await lift(); T.down = true; T.x = T.home; T.y = H * 0.76; await send('touchStart'); await wait(); if (d) { T.x += 30 * d; await send('touchMove'); await wait(); } for (let k = 0; k < 3; k++) { T.y -= 20; T.x += 2 * d; await send('touchMove'); await wait(); } };
-const slide = async (d) => { const to = T.home + 64 * d, by = to - T.x; T.x += Math.sign(by) * Math.min(9, Math.abs(by)); await send('touchMove'); };
+const flick = async (d) => { await lift(); T.down = true; T.x = T.home; T.y = H * 0.76; await send('touchStart'); await wait(); if (d) { T.x += 30 * d; await send('touchMove'); await wait(); } for (let k = 0; k < 3; k++) { T.y -= 20; T.x += 2 * d; await send('touchMove'); await wait(); }
+  // (an ordinary flick: the finger is off again 0.1 to 0.25 s after it began, and his leaf stays shut; DIRECT-64. `--stays`: it stays down, and he glides)
+  if (!has('stays')) { for (let ms = 90; ms < 100 + dice() * 150; ms += STEP) await wait(); await lift(); await wait(); await wait(); } };
+const slide = async (d) => { if (!T.down) { T.down = true; T.x = T.home; T.y = H * 0.74; await send('touchStart'); await wait(); } const to = T.home + 64 * d, by = to - T.x; T.x += Math.sign(by) * Math.min(9, Math.abs(by)); await send('touchMove'); };
 const take = arg('take', 'none'), wants = as === 'knows' && take !== 'none', glide = async (d) => { await slide(d); await wait(); };
 let s = await see(), told = 0, home = false, back = false, still = 0, flicked = 0; const late = react / 1000, when = 1.35 + (rnd() - 0.5) * 0.3;
 while (played < limit && !s.done) {
