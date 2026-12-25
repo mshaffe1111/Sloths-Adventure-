@@ -386,3 +386,5 @@ Picture: in-the-game.jpg, the game itself by touch, Normal upright (2:37, 6 peta
 **Counted, 384 games:** thumbs up to 0.2 s late none over; 0.3 s: Easy 3 of 48 over 180 s (longest 186), Normal none; **0.5 s: 30 and 17 of 48 over 210 and 180 s (longest 288 and 209).** That is the price of point 3. All end; nothing in the game runs out.
 **Tests:** beside the level 102 and more, 0 fail; on the way five others turned red and were cured, one stays red by ruling (the net with the bow, till 8-5 has it). Five tests say the new rules in place of the old.
 **Not done:** the full suite on this hash (running), clipcheck, frame time since the painting, a real phone, nobody has HEARD the music.
+
+**3:36 PM:** the lead's yes to ec73ff8bcbd44fc1c08b03f903883fac7d4314fd for the join, the star and the late hands' half minute too. The bar by the three doors shot again: the-doors-again.png. Clipcheck and the full suite are running on it.
