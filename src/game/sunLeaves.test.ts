@@ -8,7 +8,7 @@ import { CROWN, UNDER, trunksOf, underCrown } from './crownArt.ts';
 import { GREAT_LEAF, growLeaves, leafCell } from './greatLeafArt.ts';
 import { LAMP_LINE, NIGHT, THROW_LINE, type SunPiece } from './pieces/sunPiece.ts';
 import { Carried, LastSun, Sun, SUN, sunFaults, type SunRow } from './sunLeaves.ts';
-import { sunAfterFall, sunFind, sunHop, sunOldThumb, sunOut, sunPlay, sunStand, sunThrow, sunVine } from '../../tools/inspect/sunGames.ts';
+import { sunAfterFall, sunFind, sunHop, sunOldThumb, sunOut, sunPlay, sunStand, sunStepBack, sunThrow, sunUnknowing, sunVine } from '../../tools/inspect/sunGames.ts';
 
 const row: SunRow = { floor: 1000, trees: [{ x: 100, y: 1000, edge: 200 }, { x: 900, y: 1000, edge: 690 }], leaves: [{ x: 300, y: 1000, way: 'on' }, { x: 300, y: 800, way: 'up' }, { x: 600, y: 1000, way: 'on' }] };
 const run = (s: Sun, secs: number, thumb = true, over = -1) => { for (let i = 0; i < Math.round(secs * 30); i++) s.step(1 / 30, thumb, over, true); };
@@ -140,7 +140,7 @@ test('the painted toy: every floor is a treetop of the piece, and none is gray g
   const l = sunPaintLayout('normal'); for (const f of l.beats[0].floors!) assert.equal(f.kit, true);
   const low = { x0: 0, x1: 150, y: 1000 }, long = { x0: 700, x1: 1300, y: 1000 }, over = { x0: 60, x1: 210, y: 400 }, all = [low, long, over];
   assert.deepEqual(trunksOf(low, all), [75]); assert.equal(trunksOf(long, all).length, 2); assert.deepEqual(trunksOf(over, all), []);
-  for (const f of l.beats[0].floors!) if ((f.thin ?? 26) < 60) /* (a trunk that stops him is no crown) */ assert.ok(f.x1 - f.x0 + 2 * CROWN.over >= 2 * CROWN.end, 'its two ends never lie over each other');
+  for (const f of l.beats[0].floors!) if (f.x1 - f.x0 > 60) /* (a trunk that stops him is no crown) */ assert.ok(f.x1 - f.x0 + 2 * CROWN.over >= 2 * CROWN.end, 'its two ends never lie over each other');
 });
 test('no screen shows more than six petals, the widest view (1350 px, a phone held sideways) too', () => {
   for (const r of [sunPaintLayout('normal').beats[0].sun!, sunLevel().row]) { const P = [...r.leaves.filter((l) => l.petal), ...(r.air ?? [])];
@@ -201,4 +201,13 @@ test('the wood under the road stands in no rows: some crowns are missing, and ha
 test('from the low bough under the second flight the first leaf opens over his head, wherever he stands under it, stays open, and is one good jump up (READ-1: it shut for good over the light he brought)', () => {
   const O = sunLevel().row.last!.out!, lamps = sunLevel().row.leaves.filter((l) => l.lamp), low = O.low[1], first = lamps.find((l) => l.x > O.boughs[1].x1)!; assert.ok(low.y - first.y <= 145, `${low.y - first.y} up`);
   for (const n of [2, 6]) for (const dx of [-100, -60, -20, 0, 30, 60, 100]) { const C = new Carried(first.x - 300, first.y); C.n = n; let lit = 0; for (let t = 0; t < 240; t++) { C.step(1 / 30, { x: first.x + dx, y: low.y }, lamps, null); if (t >= 120 && C.lights(first.x, first.y)) lit++; } assert.equal(lit, 120, `${n} lights, he stands ${dx} from it`); }
+});
+test('nothing he needs stays shut: after a fall he steps back along his bough, however far it goes, and does nothing: the light comes back to a first leaf by itself, every tree, Normal and Easy (DIRECT-64: shut for good behind the small board)', () => {
+  const T = sunLevel().row.trees, L = sunLevel().row.leaves; let far = 0; for (const s of ['normal', 'easy'] as const) for (let i = 1; i < T.length - 1; i++) { if (!L.some((l) => l.of === i)) continue; for (const back of [130, 320]) { const q = sunStepBack(i, back, s); far = Math.max(far, q.back); assert.ok(q.most <= 2.5 && q.tree === i, `${s}, tree ${i}, ${back} back: ${JSON.stringify(q)}`); } } assert.ok(far > 250, 'some boughs are long');
+});
+test('the tower, by thumbs that have not noticed the throw and never wait: up every tree of it, 0.2 to 0.8 s on a leaf; Dot has said her line once by then (DIRECT-64: fourteen falls at one tree, and nobody helped)', () => {
+  const T = sunLevel().row.trees; let said = 0; T.forEach((t, i) => { if (!t.lean) return; for (const react of [6, 9, 15, 24]) { const q = sunUnknowing(i, react); assert.ok(q.up && q.t < 75, `tree ${i}, ${react}: ${JSON.stringify(q)}`); assert.ok(q.falls <= 6 && q.said <= 1, JSON.stringify(q)); said += q.said; } }); assert.ok(said >= 4, `${said}`);
+});
+test('no way down between a bank and the ground that catches him: under every bank with ground after it stands a trunk', () => {
+  const l = sunLevel().layout, F = l.beats[0].floors!, row = sunLevel().row; row.trees.forEach((t, i) => { if (!t.ground || !i) return; const g = F.find((f) => f.y === t.ground && f.x1 > t.x + 200)!, post = F.find((f) => f.x1 - f.x0 < 60 && f.x0 >= t.x && f.x1 <= t.x + 75 && f.y > t.y)!; assert.ok(post && g.x0 <= post.x0, `tree ${i}`); assert.ok(t.ground! - (post.y + post.thin!) < 40, 'he does not fit under it'); });
 });

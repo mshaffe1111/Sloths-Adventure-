@@ -46,7 +46,7 @@ export function underCrown(n: number, row: number): { dx: number; down: number }
   if (chance(n, row + 1) < UNDER.gone) return null;
   return { dx: (chance(n, row + 5) - 0.5) * 0.5, down: UNDER.down - row * UNDER.more * 0.45 + (chance(n, row + 9) - 0.22) * UNDER.uneven };
 }
-export function drawUnderwood(ctx: CanvasRenderingContext2D, v: { x: number; y: number; w: number; h: number }, road: (x: number) => number, /** the foot of the last climb: how high */ climb?: number): void {
+export function drawUnderwood(ctx: CanvasRenderingContext2D, v: { x: number; y: number; w: number; h: number }, road: (x: number) => number, /** the foot of the last climb: how high */ climb?: number, /** it is night, so far (0 to 1): they are blue then, as all is */ night = 0): void {
   const U = UNDER, off = v.x * (1 - U.par), foot = v.y + v.h + 10;
   // (up a climb they sink out of the picture slowly, as far things do: their place on the screen, once the road under them has fallen away)
   const up = climb === undefined ? 0 : climb - (v.y + v.h * U.sink.eye), far = up <= 0 ? Infinity : v.y + v.h * (v.w > v.h ? U.sink.wide : U.sink.at) + U.sink.by * (v.w > v.h ? 0.2 : 1) * up + Math.max(0, 1 - up / 350) * v.h;
@@ -55,7 +55,8 @@ export function drawUnderwood(ctx: CanvasRenderingContext2D, v: { x: number; y: 
     for (let n = n0; n <= n1; n++) {
       const c = underCrown(n, row); if (!c) continue; const x = off + (n + row * 0.5 + c.dx) * U.pitch, y = Math.min(road(x) + c.down, far + (c.down - U.down) * (v.w > v.h ? 0.25 : 0.6)), w = U.wide[Math.abs(n * 3 + row) % 5];
       if (y > foot || y < v.y - 200) continue;
-      drawTrunk(ctx, x, y + 34, foot, DIM, U.trunk); drawCrown(ctx, x - w / 2, x + w / 2, y, DIM, Math.abs(n + row));
+      for (const [light, a] of [[DIM, night < 1 ? 1 : 0], [SHADE, night]] as const) if (a) { ctx.globalAlpha = a; drawTrunk(ctx, x, y + 34, foot, light, U.trunk); drawCrown(ctx, x - w / 2, x + w / 2, y, light, Math.abs(n + row)); }
+      ctx.globalAlpha = 1;
     }
   }
 }

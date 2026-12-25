@@ -30,7 +30,9 @@ function grove(forks: readonly Fork[], end?: { kept: Steps; /** the last bough g
     f.on.forEach(([dx, up], i) => leaves.push({ x: x + dx, y: y - up, way: 'on', of: trees.length - 1, ...((f.bare && !(f.bare === 'first' && !i)) || f.skip === i ? {} : { petal: true as const }) }));
     f.up.forEach(([dx, up, w, holds], i) => leaves.push({ x: x + dx, y: y - up, ...(w ? { w } : {}), ...(holds ? { holds } : {}), way: 'up', of: trees.length - 1, ...(f.high === i ? { petal: true as const } : {}) }));
     if (s === 'easy') f.easy?.forEach(([dx, up]) => leaves.push({ x: x + dx, y: y - up, way: 'up', of: trees.length - 1 }));
-    if (f.ground) floors.push({ x0: x + 75, x1: x + f.next[0] + (f.throws ? 34 : SUN.past), y: y + f.ground, style: 'moss_stone' });
+    if (f.ground) floors.push({ x0: trees.length > 1 ? x + 35 : x + 75, x1: x + f.next[0] + (f.throws ? 34 : SUN.past), y: y + f.ground, style: 'moss_stone' });
+    // (no way down between the bank and the ground: a trunk under the bank's end)
+    if (f.ground && trees.length > 1) floors.push({ x0: x + 35, x1: x + 69, y: y + 26, thin: Math.min(49, f.ground - 26) });
     if (f.ground && f.throws) floors.push({ x0: x + f.next[0], x1: x + f.next[0] + 34, y: y - f.next[1] + 26, thin: f.next[1] + f.ground - 26 });
     f.both?.forEach(([dx, up]) => leaves.push({ x: x + dx, y: y - up, of: trees.length - 1 }));
     if (f.vine) climbs.push({ x: x + f.vine[0], top: y - f.vine[1], bottom: y - f.vine[2] });

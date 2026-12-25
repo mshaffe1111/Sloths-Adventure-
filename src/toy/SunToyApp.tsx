@@ -5,8 +5,8 @@ import { ToyPage, type Toy } from './ToyPage.tsx';
 
 const TOY: Toy = {
   id: SUN_TOY,
-  ways: [['all', 'All of it'], ['level', 'With the way in'], ['first', 'One fork, twice']],
-  lay: (way) => sunLayout(way as SunToy),
+  ways: [['level', 'The whole level'], ['all', 'From the first dark leaf on'], ['first', 'One fork, twice']],
+  lay: (way, setting) => sunLayout(way as SunToy, setting),
   line: 'Up or on?',
   gone: (pieces) => ((pieces.find((q) => q.kind === 'sun') as unknown as SunPiece | undefined)?.sun.stands ?? Infinity) !== Infinity,
 };

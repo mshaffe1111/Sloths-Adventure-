@@ -496,9 +496,6 @@ const SHRINE_LINE: Record<number, string> = {
   10: 'A few steps closer to her.',
 };
 
-/** the shrine's line is the level's last word: up so long (s), so much larger than the other words in play (READ-1, 8-1: small, pale, and gone in a second) */
-const LAST_WORDS = { life: 2.2, scale: 1.35 } as const;
-
 /** the swing's sweet-spot glow on the vine (a soft warm disc), painted once */
 let sweetGlowCv: HTMLCanvasElement | null = null;
 function sweetGlowPic(): HTMLCanvasElement | null {
@@ -6550,9 +6547,9 @@ export class GameEngine {
     if (!door) return;
     this.spawnSparkBurst(this.currentStage.exitTotemX, p.y - 30, '#34d399');
     if (!this.currentStage.shrineQuiet && !this.currentStage.quietDoor) {
-      this.addFloatingText(SHRINE_LINE[this.currentStage.config.worldIndex] ?? 'Onward.', p.x, p.y - 60, '#fff1c2', LAST_WORDS.life);
+      this.addFloatingText(SHRINE_LINE[this.currentStage.config.worldIndex] ?? 'Onward.', p.x, p.y - 60, '#34d399');
       // (beside the door, never over it or over him in it: drawPopups)
-      { const ft = this.floatingTexts[this.floatingTexts.length - 1], half = gateWidth(this.currentStage.config.worldIndex) / 2 + 8; if (ft) ft.scale = LAST_WORDS.scale; if (ft) ft.off = { x0: this.currentStage.exitTotemX - half, x1: this.currentStage.exitTotemX + half, top: p.y - GATE_H }; }
+      { const ft = this.floatingTexts[this.floatingTexts.length - 1], half = gateWidth(this.currentStage.config.worldIndex) / 2 + 8; if (ft) ft.off = { x0: this.currentStage.exitTotemX - half, x1: this.currentStage.exitTotemX + half, top: p.y - GATE_H }; }
     }
   }
 
@@ -11890,7 +11887,6 @@ export class GameEngine {
     for (const ft of this.floatingTexts) {
       const fx = seenAt ? seenAt(ft.x) : ft.x;
       if (fx === null) continue;
-      if (ft.scale !== 1) ctx.font = `bold ${Math.round(fs * ft.scale)}px ${FONT_UI}`;
       const half = ctx.measureText(ft.text).width / 2 + 6;
       const x0 = cam.x + half, x1 = cam.x + cam.viewportWidth - half;
       // (words that keep off a thing stand over it where the view has clear air there, else beside it, where they were first drawn. In an opened view on the side with more
@@ -11914,7 +11910,6 @@ export class GameEngine {
       ctx.strokeText(ft.text, x, y);
       ctx.fillStyle = ft.color;
       ctx.fillText(ft.text, x, y);
-      if (ft.scale !== 1) ctx.font = `bold ${fs}px ${FONT_UI}`;
     }
     ctx.restore();
   }

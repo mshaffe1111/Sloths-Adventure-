@@ -1,5 +1,5 @@
 /**
- * 8-1'S PAINTED TOY PLAYED THROUGH BY TOUCH, on the real page, in its own time, from the first bough to the feather (ENG-W5T): npx vite --port 5301 --host 127.0.0.1, then
+ * 8-1'S PAINTED TOY PLAYED THROUGH BY TOUCH, on the real page, in its own time, from the first bough to the door (ENG-W5T): npx vite --port 5301 --host 127.0.0.1, then
  *   node tools/inspect/sunTouch.mjs <out dir> <upright|sideways> [style: read] [react: 9] [seed: 1]          ALL=1: a picture of everything that happens on the way too
  * Two thumbs on the glass (touch events on the game's own touch surface): one steers, one flicks up to jump and holds. SunHand decides, from what is on the screen, nobody is ever put anywhere.
  * It takes a picture at each thing that happens at the end, and prints when each thing of the way was, the falls, the time, and how the night stood when the star came.
@@ -20,28 +20,30 @@ await p.evaluate(async ([style, react, seed, W, H]) => {
   const T = window.__T = { t: 0, n: 0, marks: [], done: false, glass: !!glass }, on = new Map();
   const fire = (type, id) => { const t = new Touch({ identifier: id, target: glass, clientX: on.get(id).x, clientY: on.get(id).y, radiusX: 8, radiusY: 8 }); if (type === 'touchend') on.delete(id); const all = [...on].map(([i, q]) => new Touch({ identifier: i, target: glass, clientX: q.x, clientY: q.y })); glass.dispatchEvent(new TouchEvent(type, { bubbles: true, cancelable: true, touches: all, targetTouches: all, changedTouches: [t] })); };
   const down = (id, x, y) => { on.set(id, { x, y }); fire('touchstart', id); }, move = (id, dx, dy) => { const q = on.get(id); q.x += dx; q.y += dy; fire('touchmove', id); };
-  let dir = '', was = 0;
+  let dir = '', was = 0, slid = 0;
   const thumb = (q) => {
     const want = q.left ? 'l' : q.right ? 'r' : q.up ? 'u' : '';
-    if (want !== dir) { if (on.has(1)) fire('touchend', 1); if (want) { down(1, W * 0.28, H * 0.75); const [x, y] = want === 'l' ? [-1, 0] : want === 'r' ? [1, 0] : [0, -1]; for (let i = 0; i < 4; i++) move(1, x * 14, y * 14); } dir = want; }
-    if (q.press) { if (on.has(2)) fire('touchend', 2); down(2, W * 0.76, H * 0.75); for (let i = 0; i < 4; i++) move(2, 0, -16); } else if (on.has(2) && !q.jump) fire('touchend', 2);
+    if (e.player.climbing && !q.press && (want === '' || want === 'u') && (dir === 'u' || dir === 'rest')) { /* (on the vine the thumb stays on the glass: lifted after a short slide it is a flick, and he is off) */ if (want === 'u') { if (slid < 14) { slid++; move(1, 0, -6); } dir = 'u'; } else if (slid) { move(1, 0, 6 * slid); slid = 0; dir = 'rest'; } return; }
+    if (want !== dir) { if (on.has(1)) fire('touchend', 1); if (want) { down(1, W * 0.28, H * 0.75); slid = 0; if (want !== 'u') for (let i = 0; i < 4; i++) move(1, want === 'l' ? -14 : 14, 0); } dir = want; } else if (want === 'u' && slid++ < 14) move(1, 0, -6); /* (up is a slide, not a flick: a thumb climbs) */
+    if (q.press) { if (on.has(2)) fire('touchend', 2); down(2, W * 0.76, H * 0.75); /* (off a vine the flick leans over: a straight one always climbs) */ const lean = e.player.climbing ? (q.left ? -11 : 11) : 0; for (let i = 0; i < 4; i++) move(2, lean, -16); } else if (on.has(2) && !q.jump) fire('touchend', 2);
   };
   const up = e.update.bind(e); e.update = (dt) => {
     up(dt); if (T.done) return; T.t += dt; T.n++; thumb(hand.pad(e.player));
     for (; was < P.log.length; was++) { const q = P.log[was]; T.marks.push({ s: +T.t.toFixed(1), what: q.what, x: Math.round(e.player.x), y: Math.round(e.player.y), night: +(P.hourBy?.()?.k ?? 0).toFixed(2) }); }
-    if (P.sun.last && P.sun.last.at >= P.sun.last.n && P.sun.last.hop > 2.6) { T.done = true; for (const id of [...on.keys()]) fire('touchend', id); }
+    const O = P.sun.row.last?.out; if (P.sun.last && P.sun.last.at >= P.sun.last.n && (O ? e.exitTotemReached : P.sun.last.hop > 2.6)) { T.done = true; for (const id of [...on.keys()]) fire('touchend', id); }
   };
 }, [style, Number(react), Number(seed), W, H]);
-let seen = 0, shot = 0, late = 0; const END = new Set(['out', 'star', 'holds', 'away']), t0 = Date.now(), snap = async (n) => p.screenshot({ path: `${out}/${shape}-${String(++shot).padStart(2, '0')}-${n}.png` });
+let seen = 0, shot = 0, late = 0; const END = new Set(['out', 'star', 'holds', 'away', 'light', 'drops', 'opens']), t0 = Date.now(), snap = async (n) => p.screenshot({ path: `${out}/${shape}-${String(++shot).padStart(2, '0')}-${n}.png` });
 await snap('start');
 for (;;) {
   const T = await p.evaluate(() => ({ n: window.__T.marks.length, marks: window.__T.marks, done: window.__T.done, t: window.__T.t, last: window.__eng().pieces.find((q) => q.kind === 'sun').sun.last?.stood ?? 0, glass: window.__T.glass }));
   if (!T.glass) { console.log('no glass'); bad++; break; }
   if (T.last > 0.2 && !late) { late = 1; await snap('in-the-last-sun'); }
   while (seen < T.n) { const q = T.marks[seen++]; if (END.has(q.what) || (process.env.ALL && q.what !== 'petal')) await snap(q.what); }
-  if (T.done) { await snap('the-feather'); break; } if (Date.now() - t0 > 280000) { console.log('OUT OF TIME'); bad++; await snap('late'); break; }
+  if (T.done) { await snap('the-door'); break; } if (process.env.TREES && T.marks.filter((q) => q.what === 'tree').length >= Number(process.env.TREES)) break; if (Date.now() - t0 > 420000) { console.log('OUT OF TIME'); bad++; await snap('late'); break; }
   await p.waitForTimeout(60);
 }
-const T = await p.evaluate(() => window.__T), n = (w) => T.marks.filter((q) => q.what === w).length; console.log(`${shape}: ${T.done ? 'to the feather' : 'NOT there'} in ${T.t.toFixed(1)} s of play (${((Date.now() - t0) / 1000).toFixed(0)} s on the clock), falls ${n('falls')}, petals ${n('petal')}, trees ${n('tree')}`);
+const T = await p.evaluate(() => window.__T), n = (w) => T.marks.filter((q) => q.what === w).length; console.log(`${shape}: ${T.done ? 'to the door' : 'NOT there'} in ${T.t.toFixed(1)} s of play (${((Date.now() - t0) / 1000).toFixed(0)} s on the clock), falls ${n('falls')}, petals ${n('petal')}, trees ${n('tree')}`);
+console.log(`  trees at ${T.marks.filter((q) => q.what === 'tree').map((q) => q.s).join(' ')}`);
 for (const q of T.marks.filter((r) => END.has(r.what) || r.what === 'falls')) console.log(`  ${q.s} s ${q.what} at ${q.x},${q.y}, night ${q.night}`);
 await b.close(); process.exit(bad ? 1 : 0);

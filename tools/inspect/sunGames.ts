@@ -61,6 +61,23 @@ export function sunThrow(rests: number, react = 9) {
   }
   const n = (w: string) => P.log.filter((q) => q.what === w).length; return { t: t / 30, up: P.sun.tree > k, short: n('short'), falls: n('falls'), leaps: n('leaps') };
 }
+/** nothing he needs stays shut: after a fall at tree `i` he steps back along its bough, so far as there is bough (`back` px at most), and does nothing for 20 s: the longest both its first leaves were shut at one go (s) */
+export function sunStepBack(i: number, back: number, setting: 'normal' | 'easy' = 'normal') {
+  const r = chairToy(SUN_TOY, (s) => sunLayout('level', s), setting), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'sun') as unknown as SunPiece, S = P.sun, T = S.row.trees[i], b = (r.e as unknown as { platforms: Array<{ x: number; y: number; width: number }> }).platforms.find((f) => Math.abs(f.y - T.y) < 4 && f.x <= T.x && f.x + f.width >= T.x)!, to = Math.max(b.x + 26, T.x - back);
+  S.reach(i); r.p.x = T.x; r.p.y = T.y; r.p.vx = r.p.vy = 0; for (let t = 0; t < 40; t++) r.frame({}); S.again(); for (let t = 0; t < 200 && r.p.x > to; t++) r.frame({ left: true });
+  const first = (['on', 'up'] as const).flatMap((w) => S.leaves.find((l) => l.row.of === i && l.row.way === w) ?? []); let run = 0, most = 0; for (let t = 0; t < 600; t++) { r.frame({}); run = first.every((l) => l.is === 'shut') ? run + 1 : 0; most = Math.max(most, run); } return { most: most / 30, back: T.x - r.p.x, tree: S.tree };
+}
+/** the tower by somebody who has not noticed the throw: from every leaf a leap as soon as he has looked, never waiting; till he is one tree on, or `cap` s: what helped him */
+export function sunUnknowing(i: number, react = 9, cap = 90) {
+  const r = chairToy(SUN_TOY, (s) => sunLayout('level', s), 'normal'), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'sun') as unknown as SunPiece, S = P.sun, T = S.row.trees, said: string[] = []; const H = (r.e as unknown as { pieceHost: { help?: (t: string) => void } }).pieceHost; H.help = (t: string) => void said.push(t);
+  S.reach(i); r.p.x = T[i].x; r.p.y = T[i].y; r.p.vx = r.p.vy = 0; for (let t = 0; t < 4; t++) r.frame({}); let t = 0, stood = 0, air = 0, to = { x: 0, y: 0 };
+  const way = S.row.leaves.filter((l) => l.of === i && l.way !== 'on').map((l) => ({ x: l.x, y: l.y })).concat([{ x: T[i + 1].x, y: T[i + 1].y }]).sort((a, b) => b.y - a.y);
+  for (; t < cap * 30 && S.tree === i; t++) {
+    if (!r.p.grounded) { air++; r.frame({ jump: air < 12 || (air > 12 && air < 26), press: air === 13, right: r.p.x < to.x - 8, left: r.p.x > to.x + 8 }); stood = 0; continue; }
+    air = 0; if (stood++ < react) { r.frame({}); continue; } to = way.find((q) => q.y < r.p.y - 20) ?? way[way.length - 1]; r.frame({ press: true, jump: true, right: r.p.x < to.x - 8, left: r.p.x > to.x + 8 });
+  }
+  return { t: t / 30, up: S.tree > i, falls: P.log.filter((q) => q.what === 'falls').length, said: said.length };
+}
 /** the way out alone, from the ground beyond the last leaf on. `hasty`: so often he does not wait for the lights; `wakes`: false: none wakes, only the two from the last tree come with him */
 export function sunOut(hasty = 0, seed = 1, react = 9, wakes = true, clumsy = false) {
   const r = chairToy(SUN_TOY, (s) => sunLayout('level', s), 'normal'), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'sun') as unknown as SunPiece, L = P.sun.row.last!, h = new SunHand(P, react, 'read', seed, clumsy); h.hasty = hasty;

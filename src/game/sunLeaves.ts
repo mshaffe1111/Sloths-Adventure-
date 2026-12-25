@@ -45,6 +45,9 @@ export const SUN = {
   find: { side: 60, over: 90 },
   /** the throw's lesson helps him after he fell short so often */
   short: 2,
+  /** THE THROW HE HAS NOT NOTICED: from a leaf with nothing over it in his own reach (`reach`, px) he leapt before it folded, and so often at one tree: from then on its leaves tremble so much longer (s), and where
+   *  he needs the throw the shadow is at his leaf almost as he lands (so many times as fast): his next leap is the one that throws him, and he sees it */
+  often: { missed: 5, holds: 0.6, by: 7, reach: 190 },
   /** he takes a petal so near (px) */
   near: 46,
   /** a leaf is so wide unless it says otherwise, and so thick (px) */
@@ -128,6 +131,18 @@ export class Sun {
   short = 0;
   /** how often he fell at this tree */
   private fell = 0;
+  /** how often he missed the throw at this tree (the piece says) */
+  missed = 0;
+  /** the leaf of this tree he stood on last: helped, he is never overtaken: the shadow comes no farther than that leaf */
+  private at_ = -1;
+  /** is there nothing over this leaf that his own leap gets to, on this tree or the next bough */
+  needs(i: number): boolean { const l = this.row.leaves[i], t = this.row.trees[(l?.of ?? -1) + 1]; if (!l || l.of === undefined || !t || l.kept || l.lamp) return false; const over = [...this.row.leaves.filter((q) => q.of === l.of), t].map((q) => l.y - q.y).filter((d) => d > 20); return over.length > 0 && Math.min(...over) > SUN.often.reach; }
+  /** he missed the throw so often here, or lost this tree of a climb so often: the shadow is patient with him now */
+  private get helped(): boolean { return this.missed >= SUN.often.missed || (this.fell >= SUN.often.missed && !!this.row.trees[this.tree].lean); }
+  /** a leaf trembles so long (s) */
+  trembles(l: LeafRow): number { return SUN.droop + (l.holds ?? 0) + (l.of === this.tree && this.helped ? SUN.often.holds : 0); }
+  /** he walked back to an earlier bough, and stands there: the shadow goes back with him, and that tree asks him again */
+  returns(i: number): void { if (i >= this.tree) return; this.tree = i; this.fell = 0; this.again(); this.fell = 0; }
   readonly leaves: Leaf[];
   constructor(readonly row: SunRow) {
     const t = row.trees[0];
@@ -143,10 +158,12 @@ export class Sun {
   private settle(): void { for (const l of this.leaves) { if (l.row.kept || l.row.lamp) { l.is = 'shut'; l.t = 9; continue; } l.is = this.lights(l.row.x, l.row.y) ? 'open' : 'shut'; l.t = 9; l.waited = 0; } }
   /** it waits for his thumb; not where a trunk's shadow lies on his way: he waits for THAT to go by */
   private waitsFor(t: SunTree): number { return t.trunk && !t.trunk.stays ? SUN.looks : Infinity; }
+  /** so much farther back it stands for him who has lost here before, a leap or the light (px) */
+  private room(): number { return Math.min(SUN.kinds, this.fell) * SUN.kind * Math.max(1, this.lean / SUN.lean); }
   /** all as it was when he came to his last tree */
-  again(): void { const t = this.row.trees[this.tree]; this.last?.again(); this.lean = t.lean ?? SUN.lean; this.foot = this.footAt(t, this.lean) - Math.min(SUN.kinds, this.fell++) * SUN.kind * Math.max(1, this.lean / SUN.lean); this.v = t.v ?? SUN.v; /* (a crown's shadow lies where it lay, however much room he is given: it would come back with the hill's onto his leaves) */ this.trunk = t.trunk?.stays ? { ...t.trunk, ahead: t.trunk.ahead + this.footAt(t, this.lean) - this.foot } : t.trunk; this.sweeps = 0; this.stands = this.waitsFor(t); this.anew = true; this.draws = false; this.lost = 0; this.settle(); }
+  again(): void { const t = this.row.trees[this.tree]; this.last?.again(); this.lean = t.lean ?? SUN.lean; this.foot = this.footAt(t, this.lean) - this.room(); this.fell++; this.v = t.v ?? SUN.v; /* (a crown's shadow lies where it lay, however much room he is given: it would come back with the hill's onto his leaves) */ this.trunk = t.trunk?.stays ? { ...t.trunk, ahead: t.trunk.ahead + this.footAt(t, this.lean) - this.foot } : t.trunk; this.sweeps = 0; this.stands = this.waitsFor(t); this.anew = true; this.draws = false; this.lost = 0; this.settle(); }
   /** he stands on this tree for the first time */
-  reach(i: number): void { if (i <= this.tree) return; this.tree = i; this.fell = 0; this.anew = false; this.v = this.row.trees[i].v ?? SUN.v; const t = this.row.trees[i]; this.trunk = t.trunk && { wide: t.trunk.wide, ahead: this.footAt(t, this.lean) + t.trunk.ahead - this.foot - (t.trunk.stays ? -SUN.sweep : SUN.sweep), ...(t.trunk.stays ? { stays: true as const } : {}) }; this.sweeps = t.trunk ? SUN.sweep : 0; this.stands = t.wakes ? SUN.wakes.stand : SUN.looks; if (t.wakes) this.foot = Math.max(this.foot, this.footAt(t, this.lean) - SUN.wakes.from); this.draws = false; this.lost = 0; }
+  reach(i: number): void { if (i <= this.tree) return; this.tree = i; this.fell = 0; this.missed = 0; this.anew = false; this.v = this.row.trees[i].v ?? SUN.v; const t = this.row.trees[i]; this.trunk = t.trunk && { wide: t.trunk.wide, ahead: this.footAt(t, this.lean) + t.trunk.ahead - this.foot - (t.trunk.stays ? -SUN.sweep : SUN.sweep), ...(t.trunk.stays ? { stays: true as const } : {}) }; this.sweeps = t.trunk ? SUN.sweep : 0; this.stands = t.wakes ? SUN.wakes.stand : SUN.looks; if (t.wakes) this.foot = Math.max(this.foot, this.footAt(t, this.lean) - SUN.wakes.from); this.draws = false; this.lost = 0; }
   /** one step; the leaves that shut in it */
   step(dt: number, thumb: boolean, /** he is over this one, on his way down to it */ over = -1, /** he is on the bough of his last tree (or hops about on it), or hangs on its vine */ home: boolean | 'vine' = false): number[] {
     const at = this.row.trees[this.tree], next = this.row.trees[this.tree + 1], shut: number[] = [], was = this.foot;
@@ -158,10 +175,11 @@ export class Sun {
     // (from a bough it is the first leaf of each way that counts: one far off that is open still is no way on)
     const own = this.leaves.filter((l) => l.row.of === this.tree), mine = home === 'vine' ? own.filter((l) => l.row.x > at.vine!.x && l.row.x < at.vine!.x + 260) : own.filter((l) => l === own.find((q) => q.row.way === l.row.way && q.row.way)), back = this.footAt(at, this.lean);
     this.lost = home && next && mine.length && mine.every((l) => l.is === 'shut') && this.foot > back + 1 ? this.lost + dt : 0;
-    if ((at.comes || at.wakes) && !this.draws && this.stands > 0 && this.stands < Infinity && this.foot < back) this.foot += (back - this.foot) * Math.min(1, dt / this.stands);
-    if (this.lost > SUN.again.after) this.draws = true;
-    if (this.draws) { this.foot = Math.max(back, this.foot - SUN.again.by * this.v * dt); if (this.foot <= back) { this.draws = false; this.lost = 0; this.stands = this.waitsFor(at); this.anew = true; } }
-    else if (!this.stands) { let cap = at.rest ? back : next ? this.footAt(next, this.lean) : Infinity, v = this.v; /* (the throw's lesson, he fell short a few times: it hurries to the leaf's near side and waits there till he is on it, so his next leap is the one that throws him) */ if (at.throws && this.short >= SUN.short) { const l = own[0].row, by = l.x + this.lean * (this.row.floor - l.y) - 10; v *= 2; if (this.on < 0 && this.foot <= by) cap = by; } if (this.foot < cap) this.foot = Math.min(cap, this.foot + v * (at.close && this.on >= 0 && this.left(this.on) > SUN.close.over ? SUN.close.by : 1) * dt); }
+    if ((at.comes || at.wakes) && !this.draws && !this.anew && this.stands > 0 && this.stands < Infinity && this.foot < back) this.foot += (back - this.foot) * Math.min(1, dt / this.stands);
+    // (he lost the light here without a fall: that counts as one, or a slow thumb would stand on the bough for ever)
+    if (this.lost > SUN.again.after && !this.draws) { this.draws = true; this.fell++; }
+    if (this.draws) { const to = back - (this.trunk ? 0 : this.room()); this.foot = Math.max(to, this.foot - SUN.again.by * this.v * dt); if (this.foot <= to) { this.draws = false; this.lost = 0; this.stands = this.waitsFor(at); this.anew = true; } }
+    else if (!this.stands) { let cap = at.rest ? back : next ? this.footAt(next, this.lean) : Infinity, v = this.v; /* (the throw's lesson, he fell short a few times: it hurries to the leaf's near side and waits there till he is on it, so his next leap is the one that throws him) */ if (at.throws && this.short >= SUN.short) { const l = own[0].row, by = l.x + this.lean * (this.row.floor - l.y) - 10; v *= 2; if (this.on < 0 && this.foot <= by) cap = by; } else if (this.helped) { if (this.on >= 0) this.at_ = this.on; const l = this.row.leaves[this.at_]; if (l?.of === this.tree) cap = Math.min(cap, l.x + this.lean * (this.row.floor - l.y) + 40); if (this.on >= 0 && this.leaves[this.on].is === 'open' && this.needs(this.on)) v *= SUN.often.by; } if (this.foot < cap) this.foot = Math.min(cap, this.foot + v * (at.close && this.on >= 0 && this.left(this.on) > SUN.close.over ? SUN.close.by : 1) * dt); }
     if (this.trunk?.stays) this.trunk = { ...this.trunk, ahead: this.trunk.ahead - (this.foot - was) };
     this.leaves.forEach((l, i) => {
       l.t += dt;
@@ -170,7 +188,7 @@ export class Sun {
       if (l.row.lamp && l.is === 'shut') { l.lit = lit ? (l.lit ?? 0) + dt : 0; if (this.carried && l.lit > this.carried.opens) { l.is = 'open'; l.t = 0; l.lit = 0; } }
       else if (l.is === 'open' && !lit) { l.is = 'folds'; l.t = 0; l.waited = 0; }
       else if (l.is === 'shut' && lit) { l.lit = (l.lit ?? 0) + dt; if (!this.trunk || l.lit > SUN.late) { l.is = 'open'; l.t = 0; l.lit = 0; } }
-      else if (l.is === 'folds') { if (lit) { l.is = 'open'; l.t = 9; } else if (i === over && l.t > SUN.droop + (l.row.holds ?? 0) - SUN.under && l.waited < SUN.waits) { l.waited += dt; l.t = SUN.droop + (l.row.holds ?? 0) - SUN.under; } else if (l.t >= SUN.droop + (l.row.holds ?? 0)) { l.is = 'shut'; l.t = 0; shut.push(i); } }
+      else if (l.is === 'folds') { if (lit) { l.is = 'open'; l.t = 9; } else if (i === over && l.t > this.trembles(l.row) - SUN.under && l.waited < SUN.waits) { l.waited += dt; l.t = this.trembles(l.row) - SUN.under; } else if (l.t >= this.trembles(l.row)) { l.is = 'shut'; l.t = 0; shut.push(i); } }
     });
     return shut;
   }

@@ -52,7 +52,7 @@ export class SunHand {
     this.past.push(S.leaves.map((l) => l.is)); while (this.past.length > this.react + 1) this.past.shift();
     const seen = this.past[0], falls = this.P.log.filter((q) => q.what === 'falls').length;
     if (falls > this.falls) { this.falls = falls; this.fell = true; this.wasOn = false; this.flung = false; }
-    if (p.grounded) {
+    if (p.grounded && !p.climbing) {
       this.held = 0;
       const i = L.findIndex((l, n) => Math.abs(l.x - p.x) < this.leaf(n).half + 20 && Math.abs(l.y - p.y) < 6), t = S.row.trees.findIndex((q, n) => p.x > (n ? q.x - 100 : -1e9) && p.x < q.x + (q.w ?? 150) / 2 + 20 && Math.abs(q.y - p.y) < 6);
       const last = S.row.last && S.tree === S.row.trees.length - 1 ? S.row.last : null;

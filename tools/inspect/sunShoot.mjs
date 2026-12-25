@@ -1,6 +1,6 @@
 /**
  * THE SUN AND ITS LEAVES ON THE REAL PAGE, step by step, both ways up (8-1; ENG-W5T): TOY=w81 npx vite -c tools/testlink/vite.testlink.config.ts --port 5281, then
- *   node tools/inspect/sunShoot.mjs <out dir> [way number] [style] [seconds] [a still every n steps] [react]      by the page's own touches (sunHand.ts). ONLY=upright|sideways; AT=n: put on tree n's bough; style none: he does nothing; LOOKS=n: n steps on every leaf. In the quiet place he stands in the patch for 5 s. HASTY=0..1: so often he does not wait for the lights on the way out. FIND=1: he waits on the leaf under the find till it folds
+ *   node tools/inspect/sunShoot.mjs <out dir> [way number: 0 the whole level] [style] [seconds] [a still every n steps] [react]      by the page's own touches (sunHand.ts). ONLY=upright|sideways; AT=n: put on tree n's bough; style none: he does nothing; LOOKS=n: n steps on every leaf. In the quiet place he stands in the patch for 5 s. HASTY=0..1: so often he does not wait for the lights on the way out. FIND=1: he waits on the leaf under the find till it folds
  */
 import fs from 'node:fs';
 import path from 'node:path';

@@ -28,18 +28,20 @@ export function ToyPage({ toy }: { toy: Toy }) {
   const [done, setDone] = React.useState(false);
   const [told, setTold] = React.useState(true);
   const [here, setHere] = React.useState(!toy.here);
+  /** Dot's help, said when he is lost: here a line, for there is no Dot */
+  const [says, setSays] = React.useState('');
   const [muted, setMuted] = React.useState(sound.isMuted);
 
   const start = React.useCallback(() => {
     if (!canvas.current) return;
     engine.current?.stop();
-    setOpen(false); setDone(false); setTold(true);
+    setOpen(false); setDone(false); setTold(true); setSays('');
     setDifficulty(easy.current ? 'easy' : 'normal');
     const n = seed.current++, none = () => {};
     DIRECT_LEVELS[toy.id] = { id: toy.id, layouts: [{ normal: toy.lay(kind.current, 'normal', n), easy: toy.lay(kind.current, 'easy', n) }] };
     input.clearAll();
     engine.current = new GameEngine(canvas.current, { ...threadFixtureLevel(toy.id), unlocked: true }, input, {
-      onProgressUpdate: none, onDefeat: () => start(), onGuide: none, onFatal: none, onVictory: () => setDone(true),
+      onProgressUpdate: none, onDefeat: () => start(), onGuide: (text: string, seconds: number, _passed?: boolean, o?: { lost?: unknown }) => { if (o?.lost && text) { setSays(text); window.setTimeout(() => setSays((q) => (q === text ? '' : q)), seconds * 1000); } }, onFatal: none, onVictory: () => setDone(true),
     } as unknown as ConstructorParameters<typeof GameEngine>[3]);
     startLoaded(engine.current, false);
   }, [input, toy]);
@@ -61,6 +63,7 @@ export function ToyPage({ toy }: { toy: Toy }) {
       {!done && <ControlSwitch inputEngine={input} world={7} />}
       <button type="button" className="ft-chip" aria-label="Switch" aria-expanded={open} onClick={() => setOpen(!open)}>•••</button>
       {told && here && !done && !open && <p className="ft-line">{toy.line}</p>}
+      {says && !done && !open && <p className="ft-line">{says}</p>}
       {open && (
         <div className="ft-pick" role="dialog" aria-label="The toy">
           {toy.ways.map(([k, name]) => <button type="button" key={k} className={kind.current === k ? 'on' : ''} onClick={() => { kind.current = k; start(); }}>{name}</button>)}
