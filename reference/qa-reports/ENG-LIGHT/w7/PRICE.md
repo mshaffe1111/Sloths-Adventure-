@@ -55,8 +55,33 @@ The machine runs unevenly from hour to hour: the middle numbers hold, the counts
 
 tsc 0; the 62 tests of touched.ts's list, all of 7-1 to 7-8, halls, brow, handMade; build; chunk check; generality: PASS. **Lock, seeds, draw check: NOT RUN** (this session may not run them).
 
+## For the release after World 7 (12-24, evening)
+
+Each level beside 4-3 on the same machine, two walks each way; "a to b" is the two walks. **Bar: the middle frame under 1.2 of 4-3's, and frames over 50 ms no more often than in 4-3.**
+
+| what | commit | | middle frame, of 4-3's | frames over 50 ms | 4-3 in the same walks |
+|---|---|---|---|---|---|
+| 7-4's slide, by itself | cb1293589 | upright | 1.29 to 1.33, now **1.10 to 1.19** | 2.9 to 3.9 %, now **1.2 %** | 2.0 to 3.6 % |
+| | | sideways | 1.21 to 1.32, now **1.01 to 1.10** | 12.4 to 23.8 %, now **2.3 to 5.1 %** | 2.8 to 6.1 % |
+| 7-6, whole | 36b04bc1a | upright | 0.90, now **0.88 to 0.90** | 8, now **5 to 28** | 85 to 90 |
+| | | sideways | 0.86, now **0.85 to 0.89** | 133, now **43 to 73** | 83 to 214 |
+| 7-2, whole | 9eb0caf9a | upright | 1.09, now **1.06 to 1.09** | 81, now **42 to 83** | 84 to 90 |
+| | | sideways | 0.91, now **0.88 to 0.92** | 117, now **19 to 68** | 83 to 163 |
+
+7-6 and 7-2 "before" were walked once, in the same walk as the first "now"; in the second walk a test was running on one of the four cores. So upright, 7-6's 8 to 5 and 28 and 7-2's 81 to 42 and 83 prove no gain in the count; sideways both do.
+Over 85 ms: 7-6 sideways 6, now none in both walks; 7-2 sideways 8, now none in both. The one of 95 ms in 7-2 upright (x 2,386 y 7,156) was 23 ms in the second walk: the machine, not the game.
+
+- **The slide**: its dark scene at 75 % of the px while it rushes; whole at the start, under a pause and at the end.
+- **7-6**: while the carving falls apart it covers the whole screen, and what lies under it is not painted. 0 px off in 16 frames.
+- **7-2**: a square of the ground takes its own part of a bank's painted underside, not all of a wide one. At 22 places at most 5 px of 1.3 million off, by 1 of 255.
+- **The stone sentries through the finest filter** (8ca3416c5): 0 to 0.5 ms a frame. All ten levels looked through for others, both ways: `finest-filter/worst-five.png`.
+
+**Lock, seeds, draw check: NOT RUN** (this session may not run them).
+
+Tried and thrown out: 7-6's carving board through the plain filter (31.8 against 31.6 ms); the plain filter farther out (LEAN_FROM 0.8: the sentries turn grainy).
+
 Still to do:
-7-9's stones kept in squares too (another 3 to 10 ms, the great face 36 to 21; not the same to the px, so for the lead's eye first); 7-4's slide sideways; the long frames above.
+the single long frames in 7-4 (x 3,329 the floor breaks; x 7,371 y 5,402; x 6,631 y 7,336) and 7-7 (x 1,693, x 984).
 
 ---
 Below: the first sheet, 12-23, on gray levels. **Its numbers are too low for a painted level: a gray one draws no edge shade.**
