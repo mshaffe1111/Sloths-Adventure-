@@ -237,7 +237,7 @@ export function tuft(c: G, H: { x: number; y: number }, up: number, turn: number
 export function eyeOfHim(c: G, H: { x: number; y: number }, breath: number, o: number, up: number, shake: number, black: number, ex: number, ey: number) {
   if (o > 0) { const was = c.globalAlpha; MOUNTAIN.put(c, 'eyeHalf', H.x, H.y - breath); c.globalAlpha = was * Math.max(0, Math.min(1, (o - 0.45) / 0.35)); MOUNTAIN.put(c, 'eye', H.x, H.y - breath); c.globalAlpha = was; }
   if (black > 0) { c.fillStyle = '#17120f'; c.beginPath(); c.arc(ex, ey, 30 + black, 0, Math.PI * 2); c.fill(); }
-  MOUNTAIN.put(c, 'lid', H.x + shake, H.y - up);
+  MOUNTAIN.put(c, o > 0.6 ? 'lidUp' : 'lid', H.x + shake, H.y - up); // (open, its lashes stand up and its foot is bowed: the look is warm)
 }
 export const beetle = (c: G, x: number, y: number, t: number, up: boolean) => HIM_SHEET.put(c, up ? 'beetleUp' : t % 2 < 1 ? 'beetle1' : 'beetle2', x, y);
 /** THE OLD TREE BEHIND THE DOOR, and in its fork somebody big and soft (ART-W6; 8-3 is about him). He is there from the start, asleep: one more crown. `s`: how long ago he heard somebody (s), `long`: he looks so long in all */
