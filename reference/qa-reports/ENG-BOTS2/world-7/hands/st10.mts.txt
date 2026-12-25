@@ -1,0 +1,4 @@
+const W='/tmp/claude-0/s/827842345022/scratchpad/w78/'; await import(W+'src/game/headlessDom.ts'); const { climb } = await import(W+'tools/difficulty/climb72.ts');
+const [who] = process.argv.slice(2); const N = 100, per: number[][] = [], w: Record<string, number> = {}; let H = 0;
+for (let i = 1; i <= N; i++) { const c = climb('normal', who as any, i, 1); per.push(c.hearts); H += c.hearts.reduce((a: number, b: number) => a + b, 0); }
+console.log(who, 'hearts a climb', (H / N).toFixed(2), 'by storey', per[0].map((_, k) => `${k + 7}: ${(per.reduce((a, p) => a + p[k], 0) / N).toFixed(2)} most ${Math.max(...per.map((p) => p[k]))} plays over 3: ${per.filter((p) => p[k] > 3).length}`).join(' | '));

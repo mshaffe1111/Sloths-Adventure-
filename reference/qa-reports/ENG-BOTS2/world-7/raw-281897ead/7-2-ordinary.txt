@@ -1,0 +1,14 @@
+ordinary, normal, FIRST wall: up 40/40, 36 s, missed 0.3, dropped 0.6, hearts 0.0; of 100 hops 1.2 missed
+   storey      1    2    3    4    5    6
+   missed    0.2  0.0  0.0  0.1  0.0  0.0
+   dropped   0.3  0.0  0.2  0.1  0.0  0.0
+   hearts    0.0  0.0  0.0  0.0  0.0  0.0
+   lured     0.0  0.0  0.0  0.0  0.0  0.0
+   where    1:dropped 14, 1:82 9, 3:dropped 8, 4:82 4, 4:dropped 3, 3:82 1
+ordinary, normal, SECOND wall: up 40/40, 79 s, missed 0.7, dropped 0.3, hearts 0.3; of 100 hops 1.1 missed
+   storey      7    8    9   10   11   12   13   14   15   16
+   missed    0.1  0.0  0.1  0.0  0.2  0.0  0.3  0.0  0.0  0.1
+   dropped   0.0  0.0  0.2  0.0  0.1  0.0  0.0  0.0  0.0  0.0
+   hearts    0.0  0.0  0.0  0.0  0.0  0.0  0.3  0.0  0.0  0.0
+   lured     0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0
+   where    7:330 10, 5:82 9, 3:dropped 8, 5:dropped 5, 1:82 5, 3:82 2, 10:412 1, 1:dropped 1, 10:660 1

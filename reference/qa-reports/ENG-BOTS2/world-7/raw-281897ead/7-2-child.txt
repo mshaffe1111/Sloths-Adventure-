@@ -1,0 +1,14 @@
+child, normal, FIRST wall: up 40/40, 52 s, missed 2.0, dropped 3.0, hearts 0.0; of 100 hops 5.4 missed
+   storey      1    2    3    4    5    6
+   missed    0.8  0.0  0.5  0.5  0.0  0.2
+   dropped   0.6  0.3  0.7  0.7  0.6  0.1
+   hearts    0.0  0.0  0.0  0.0  0.0  0.0
+   lured     0.0  0.0  0.0  0.0  0.0  0.0
+   where    1:82 32, 4:dropped 29, 3:dropped 26, 5:dropped 24, 1:dropped 23, 4:82 18, 3:82 16, 2:dropped 14, 6:nose 4, 6:sneeze 4, 4:412 3, 3:412 3
+child, normal, SECOND wall: up 40/40, 118 s, missed 3.6, dropped 4.5, hearts 2.4; of 100 hops 4.3 missed
+   storey      7    8    9   10   11   12   13   14   15   16
+   missed    0.3  0.1  0.6  0.3  0.8  0.0  0.2  0.1  0.9  0.3
+   dropped   0.4  0.3  0.6  0.9  0.8  0.0  0.5  0.1  0.3  0.5
+   hearts    0.1  0.3  0.0  1.1  0.2  0.0  0.1  0.0  0.0  0.6
+   lured     0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0
+   where    4:dropped 35, 5:dropped 33, 5:82 30, 3:dropped 24, 10:dropped 21, 7:dropped 18, 9:421 18, 3:82 18, 9:sneeze 17, 1:dropped 17, 1:82 14, 9:dropped 13
