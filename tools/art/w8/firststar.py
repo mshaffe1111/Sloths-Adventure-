@@ -64,4 +64,6 @@ def moonless(rgb):
     return np.clip(b * (1 - cloud) + (base + (b - base) * 0.62) * cloud, 0, 255).astype('uint8')
 for part, q in (('far', 88), ('sky', 86)):
     im = Image.open(f'{D}w8night-{part}.webp'); a = np.array(im.convert('RGBA')); r, m = blank(a[..., :3], 14, part == 'far'); r = moonless(r) if part == 'far' else r
+    # (turned by 35 of 100 of its width: it runs on into itself, and so its wide open sky hangs over the end of 8-1, where the star comes)
+    r, a = np.roll(r, -int(0.35 * r.shape[1]), axis=1), np.roll(a, -int(0.35 * a.shape[1]), axis=1)
     o = Image.fromarray(np.dstack([r, a[..., 3]]) if im.mode == 'RGBA' else r); o.save(f'{out}/w8first-{part}.webp', quality=q, method=6); print(part, im.size, im.mode, round(100 * m.mean(), 2), '% painted over')

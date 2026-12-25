@@ -381,7 +381,7 @@ export class SunPiece implements StagePiece {
     }
     // the first star (so far off that it stands still in the sky as he walks)
     if (E.out > SUN.end.star) {
-      const g = Math.min(1, (E.out - SUN.end.star) / 0.5), r = (9 + Math.sin(E.out * 3) * 1.5) * g, sx = this.paint ? v.x + v.w * 0.55 : x + 60, sy = this.paint ? v.y + v.h * (v.h > v.w ? 0.39 : 0.3) : y - 330;
+      const g = Math.min(1, (E.out - SUN.end.star) / 0.5), r = (9 + Math.sin(E.out * 3) * 1.5) * g, /* (farther off than the farthest hill: over the way out it drifts by slowly, always in open sky) */ on = Math.max(0, Math.min(1, (v.x + v.w * 0.4 - x) / ((S.row.last!.out?.door.x ?? x + 3000) - x))), tall = v.h > v.w, sx = this.paint ? v.x + v.w * (tall ? 0.74 - 0.36 * on : 0.42 - 0.16 * on) : x + 60, sy = this.paint ? v.y + v.h * (tall ? 0.3 : 0.27) : y - 330;
       const halo = ctx.createRadialGradient(sx, sy, 0, sx, sy, 60 * g + 1); halo.addColorStop(0, 'rgba(255, 246, 214, 0.55)'); halo.addColorStop(1, 'rgba(255, 246, 214, 0)'); ctx.fillStyle = halo; ctx.fillRect(sx - 62, sy - 62, 124, 124);
       ctx.fillStyle = '#fffbe8'; ctx.beginPath(); for (let i = 0; i < 8; i++) { const a = (i * Math.PI) / 4, q = i % 2 ? r * 0.35 : r * 1.9; ctx.lineTo(sx + Math.sin(a) * q, sy - Math.cos(a) * q); } ctx.closePath(); ctx.fill();
     }
