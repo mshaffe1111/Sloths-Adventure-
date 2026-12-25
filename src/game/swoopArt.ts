@@ -221,7 +221,7 @@ export function drawMoonStone(ctx: CanvasRenderingContext2D, x: number, y: numbe
   for (const [col, a, b, c] of flat ? [[SKETCH.trunk, 200, 140, 166]] as const : [['#3a4a5a', 232, 168, 196], ['#5a6e82', 176, 120, 142], ['#74899d', 130, 82, 100]] as const) { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x - a, y + 60); ctx.quadraticCurveTo(x - b, y - 120, x - c, y - 420); ctx.lineTo(x - c, top); ctx.lineTo(x + c, top); ctx.lineTo(x + c, y - 420); ctx.quadraticCurveTo(x + b, y - 120, x + a, y + 60); ctx.fill(); }
 }
 /** ON THE GREAT TRUNK, x: the big one comes up it as he comes to the last crest (`up` s since), beats its wings, folds, hangs itself up by its feet and waits, a pale shape: nobody lies over the
- *  bed he has to find (the lead, 12-24). `home` s after he came down, his own small shadow beside it at `his`: ITS EDGE CATCHES THE MOON, ONCE, from foot to head, and then it is gone */
+ *  bed he has to find (the lead, 12-24). `home` s after he came down, his own small shadow beside it at `his`: THE MOON GOES OVER IT, ONCE, from foot to head, and then it is gone */
 export function drawHanging(ctx: CanvasRenderingContext2D, x: number, y: number, up: number, home: number, his: number, H: { readonly [k in keyof typeof HANG]: number } = HANG, /** so long after he came down she who stands behind him is gone again (s) */ leaves = H.ends - 0.5): void {
   const k = (since: number, from: number, over: number) => { const u = Math.max(0, Math.min(1, (since - from) / over)) || 0; return u * u * (3 - 2 * u); }, here = k(up, 0.15, 0.5) * (1 - k(home, H.till, H.gone));
   ctx.save();
@@ -233,11 +233,11 @@ export function drawHanging(ctx: CanvasRenderingContext2D, x: number, y: number,
     const rise = k(up, 0, H.climbs), over = k(up, H.climbs, H.turns), folds = k(up, H.climbs + H.turns * 0.6, H.up), beat = Math.sin(Math.min(up, H.climbs) * 11) * (1 - over);
     ctx.translate(x, y - 170 - 240 * rise + 70 * over); ctx.rotate(Math.PI * over); ctx.scale(1.15, 1.1);
     her(ctx, (0.62 + 0.2 * beat) * (1 - folds), beat); ctx.globalAlpha *= here; ctx.fillStyle = `rgba(14, 20, 32, ${0.62 - 0.12 * folds})`; ctx.fill();
-    // (the light on its edge, a soft long stretch of it, going down: short and bright, on a shape nobody saw, it was broken white lines down the bark, READ-1, 12-25)
+    // (the moon goes over her once, a soft light on the shape itself and never a line round it: a line was broken white strokes down the bark, READ-1 and the lead, 12-25)
     if (home > H.glint && folds >= 1) {
-      const at = 110 - 230 * Math.max(0, Math.min(1, (home - H.glint) / H.runs)), g = ctx.createLinearGradient(0, at + 110, 0, at - 110);
-      g.addColorStop(0, 'rgba(226, 240, 255, 0)'); g.addColorStop(0.5, 'rgba(200, 220, 246, 0.36)'); g.addColorStop(1, 'rgba(226, 240, 255, 0)');
-      ctx.strokeStyle = g; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.stroke();
+      const at = 110 - 230 * Math.max(0, Math.min(1, (home - H.glint) / H.runs)), g = ctx.createLinearGradient(0, at + 90, 0, at - 90);
+      g.addColorStop(0, 'rgba(190, 212, 240, 0)'); g.addColorStop(0.5, 'rgba(150, 176, 214, 0.17)'); g.addColorStop(1, 'rgba(190, 212, 240, 0)');
+      ctx.fillStyle = g; ctx.fill();
     }
   }
   ctx.restore();
