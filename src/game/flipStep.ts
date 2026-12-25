@@ -8,6 +8,10 @@
  * undoes his work, or does it for him. It HUNTS: one hop for two of his beats, by the clock, to the step with the fewest hops to where he stands as it leaps; ties: the lower, then the nearer to
  * him sideways, then the right one, never by chance. It leans the way it would go. On him: he starts this wall again. HE MAY JUMP ON IT, from the first meeting: its step is black and it is cold,
  * and still, for three beats, and a stone he stands on (`BOULDER.top` higher). `far`: steps only it can reach.
+ * `show`: THE LAVA LIZARD, on a ledge out of his reach, shows him that: a beat after the boulder has come down it hops on its back, and off
+ * again; so light is it that the boulder is cold for LIZARD.cold beats only. It
+ * comes that much sooner for it, so it hunts him from the same beat as ever. At every try, till he has done it himself.
+ * `far` not turned for BOULDER.asks s: beside it the boulder stays a beat longer, and looks at it.
  * Every wall that is laid goes through tools/engine/flipwall.mjs (solve: can, and `stuck` 0): flipStep.test.ts.
  * Run by pieces/flipPiece.ts, laid by direct/lay.ts Beat.flips.
  */
@@ -33,7 +37,9 @@ export const FLIP = {
 } as const;
 
 /** the boulder: a beat (one hop of his at a child's pace, s); it comes down after `enters` beats, hops every `every`, is cold for `cold`. HELP, after so many `tries` lost at this wall: it is cold for `colder`, so the jump is still his to find; or, where the row says so, it comes `late`; its leap and its fall (s); how high he stands on it (px) */
-export const BOULDER = { beat: { normal: 0.75, easy: 1.1 }, enters: 2, late: 5, tries: 3, every: 2, cold: 3, colder: 5, leap: 0.34, drop: 0.6, lean: 0.5, over: 40, top: 46, r: 29 } as const;
+export const BOULDER = { beat: { normal: 0.75, easy: 1.1 }, enters: 2, late: 5, tries: 3, every: 2, cold: 3, colder: 5, leap: 0.34, drop: 0.6, lean: 0.5, over: 40, top: 46, r: 29, /** a far step it has not turned in so long (s): beside it, it hops only every so many beats */ asks: 40, slow: 3 } as const;
+/** the lizard: its hop to the boulder's back and home (s), how high over the straight way (px), and how long it stands on it (s) */
+export const LIZARD = { hop: 0.42, over: 46, on: 0.6, /** ... and so many beats it is cold (any longer, or the boulder no sooner, and the wall was done before it had ever hunted him: 9 plays of 10) */ cold: 1 } as const;
 
 export interface FlipPlace { x: number; y: number }
 /** one wall: its steps (the middle of each and its top), the ground at its foot he hops up from, where he falls to with nothing under him (`lava`: a heart; else ground), and the steps black from the start. Once it is whole the next one comes up round him: the step he stands on is its `start` */
@@ -46,6 +52,10 @@ export interface FlipRow { steps: FlipPlace[]; foot: FlipPlace; bed: number; lav
   helpLate?: true;
   /** steps only the boulder can reach */
   far?: number[];
+  /** the lizard's ledge, out of his reach */
+  show?: FlipPlace;
+  /** a line Dot says after so many tries lost here, till he has jumped on it */
+  tell?: { after: number; say: string };
   /** THE LAST ONE, A STEP SHORT: it is never whole. Its way `out` is one flick from the top of the boulder on this step, and from nowhere else */
   short?: number }
 
@@ -76,7 +86,7 @@ export class FlipStep {
 export const FOOT = -1;
 /** ... and the place he leaves it by */
 export const OUT = -2;
-export type FlipSay = 'hop' | 'black' | 'red' | 'tick' | 'sink' | 'no' | 'burn' | 'thud' | 'whole' | 'off' | 'comes' | 'leap' | 'itBlack' | 'itRed' | 'cold' | 'wakes' | 'caught' | 'up';
+export type FlipSay = 'hop' | 'black' | 'red' | 'tick' | 'sink' | 'no' | 'burn' | 'thud' | 'whole' | 'off' | 'comes' | 'leap' | 'itBlack' | 'itRed' | 'cold' | 'wakes' | 'caught' | 'up' | 'shows' | 'shown';
 interface Hop { to: number; t: number; T: number; x0: number; y0: number; x1: number; y1: number; over: number }
 
 /** the steps one flick reaches from a place */
@@ -92,7 +102,10 @@ export function flipNext(row: Pick<FlipRow, 'steps' | 'foot' | 'start' | 'far'>,
 export function boulderNext(row: Pick<FlipRow, 'steps' | 'far'>): number[][] {
   return row.steps.map((a, i) => row.steps.flatMap((b, k) => (k !== i && Math.abs(Math.abs(b.x - a.x) - FLIP.dx) <= FLIP.slack && (Math.abs(Math.abs(b.y - a.y) - FLIP.dy) <= FLIP.slack || (row.far?.includes(k) && b.y > a.y && b.y - a.y < FLIP.dy * 3) || (row.far?.includes(i) && a.y > b.y && a.y - b.y < FLIP.dy * 3)) ? [k] : [])));
 }
-export interface BoulderRun { at: number; phase: 'away' | 'drop' | 'sits' | 'leap' | 'cold'; t: number; to: number; x: number; y: number }
+export interface BoulderRun { at: number; phase: 'away' | 'drop' | 'sits' | 'leap' | 'cold'; t: number; to: number; x: number; y: number; /** cold for so many beats, this once */ nap?: number }
+
+/** the lizard: on its ledge, on its way over, on the boulder, on its way home */
+export interface LizardRun { phase: 'home' | 'over' | 'on' | 'back'; t: number; x: number; y: number; x0: number; y0: number }
 
 export class FlipWall {
   steps: FlipStep[];
@@ -114,18 +127,31 @@ export class FlipWall {
   landed = 0; sank = 0;
   /** how often he has lost this wall */
   tries = 0;
+  /** he has jumped on the boulder here himself */
+  knows = false;
+  /** the lizard, where the wall has one; the boulder has just come down, and it has not shown him yet */
+  lizard: LizardRun | null = null;
+  private due = false;
+  /** how long a far step has not been turned (s) */
+  asked = 0;
   constructor(readonly row: FlipRow, readonly easy = false) {
     this.near = boulderNext(row);
     this.hops = row.steps.map((_, s) => { const d = row.steps.map(() => 99), q = [s]; d[s] = 0; for (const u of q) for (const v of this.near[u]) if (d[v] === 99) { d[v] = d[u] + 1; q.push(v); } return d; });
-    this.steps = this.fresh(); this.x = row.foot.x; this.y = row.foot.y; this.at = row.start ?? FOOT; this.it = this.waits();
+    this.steps = this.fresh(); this.x = row.foot.x; this.y = row.foot.y; this.at = row.start ?? FOOT; this.it = this.waits(); this.sits();
   }
+  private sits() { const q = this.row.show; this.due = false; this.lizard = q ? { phase: 'home', t: 9, x: q.x, y: q.y, x0: q.x, y0: q.y } : null; }
   private fresh() { return this.row.steps.map((_, i) => new FlipStep(!this.row.black?.includes(i) && i !== this.row.start)); }
   private waits(): BoulderRun | null { const i = this.row.boulder; return i === undefined ? null : { at: i, phase: 'away', t: 0, to: i, x: this.row.steps[i].x, y: this.row.steps[i].y - 900 }; }
   get beatS(): number { return this.easy ? BOULDER.beat.easy : BOULDER.beat.normal; }
   /** he has lost it often enough to be helped */
   get helped(): boolean { return this.tries >= BOULDER.tries; }
   /** how long it is cold (beats) */
-  get coldFor(): number { return this.helped && !this.row.helpLate ? BOULDER.colder : BOULDER.cold; }
+  get coldFor(): number { return this.it?.nap ?? this.coldHis; }
+  private get coldHis(): number { return this.helped && !this.row.helpLate ? BOULDER.colder : BOULDER.cold; }
+  /** how many beats it stays on this step before it hops */
+  every(i: number): number { return this.asked >= BOULDER.asks && this.near[i].some((k) => this.row.far!.includes(k)) ? BOULDER.slow : BOULDER.every; }
+  /** where it looks: the way it would hop; staying longer, first at the step it is wanted on */
+  get eyes(): number { const it = this.it!; return it.phase === 'leap' ? it.to : it.phase === 'sits' && this.every(it.at) > BOULDER.every && it.t < this.beatS ? this.near[it.at].find((k) => this.row.far!.includes(k))! : this.aims; }
   /** where he stands on a step: on the boulder, if it is there */
   private topOf(i: number): number { return this.place(i).y - (i >= 0 && this.it && this.it.at === i && (this.it.phase === 'sits' || this.it.phase === 'cold') ? BOULDER.top : 0); }
   place(i: number): FlipPlace { return i === FOOT ? this.row.foot : i === OUT ? this.row.out! : this.row.steps[i]; }
@@ -134,7 +160,7 @@ export class FlipWall {
   get reds(): number { return this.steps.filter((s) => s.red).length; }
   /** he is at the foot again, the wall as he left it */
   toFoot(): void { this.at = this.row.start ?? FOOT; this.hop = this.fall = this.next = null; this.x = this.row.foot.x; this.y = this.row.foot.y; }
-  again(): void { if (this.whole) return; this.steps = this.fresh(); this.beat = NaN; this.it = this.waits(); this.toFoot(); }
+  again(): void { if (this.whole) return; this.steps = this.fresh(); this.beat = NaN; this.it = this.waits(); this.sits(); this.toFoot(); }
 
   /** he flicked this way (any length). In the air it waits for his landing: one, the last */
   flick(x: number, y: number): void {
@@ -178,7 +204,7 @@ export class FlipWall {
       const s = this.steps[to];
       this.landed++;
       // (on the boulder: black, and cold; on it when it is cold already, a stone like any other)
-      if (it && it.at === to && it.phase === 'sits') { if (s.red) s.land(); it.phase = 'cold'; it.t = 0; this.says.push('cold'); }
+      if (it && it.at === to && it.phase === 'sits') { if (s.red) s.land(); it.phase = 'cold'; it.t = 0; this.knows = true; this.due = false; it.nap = undefined; this.says.push('cold'); }
       else if (it && it.at === to && it.phase === 'cold') this.says.push('thud');
       else { s.land(); this.says.push(s.red ? 'red' : 'black'); }
       this.y = this.topOf(to);
@@ -205,7 +231,7 @@ export class FlipWall {
     if (it.phase === 'away') {
       if (it.t === 0) return;
       it.t += dt;
-      const enters = this.helped && this.row.helpLate ? BOULDER.late : BOULDER.enters;
+      const enters = (this.helped && this.row.helpLate ? BOULDER.late : BOULDER.enters) - (this.lizard && !this.knows ? LIZARD.cold : 0);
       if (it.t >= enters * B - BOULDER.drop) { it.phase = 'drop'; it.t -= enters * B - BOULDER.drop; this.says.push('comes'); }
       return;
     }
@@ -216,26 +242,49 @@ export class FlipWall {
       if (this.still && this.at === i) { this.says.push('caught'); this.tries++; this.again(); return; }
       const s = this.steps[i];
       s.gone = NaN; s.land(); this.says.push(s.red ? 'itRed' : 'itBlack');
+      if (this.row.far?.includes(i)) this.asked = 0;
       this.done();
     };
     if (it.phase === 'drop') {
       const u = Math.min(1, it.t / BOULDER.drop), y = S[it.at].y;
       it.y = y - 620 * (1 - u * u);
       // (he stands where it comes down: it hangs over him till he is off)
-      if (u >= 1) { if (this.still && this.at === it.at) { it.t = BOULDER.drop * 0.86; } else lands(it.at, it.t - BOULDER.drop); }
+      if (u >= 1) { if (this.still && this.at === it.at) { it.t = BOULDER.drop * 0.86; } else { this.due = !!this.lizard && !this.knows; lands(it.at, it.t - BOULDER.drop); } }
     } else if (it.phase === 'sits') {
-      if (it.t >= BOULDER.every * B - BOULDER.leap) { it.to = this.aims; it.phase = 'leap'; it.t -= BOULDER.every * B - BOULDER.leap; this.says.push('leap'); }
+      const every = this.every(it.at) * B - BOULDER.leap;
+      if (it.t >= every) { it.to = this.aims; it.phase = 'leap'; it.t -= every; this.says.push('leap'); }
     } else if (it.phase === 'cold') {
-      if (it.t >= this.coldFor * B + (B - FLIP.hop) && !this.onIt) { const over = it.t - this.coldFor * B - (B - FLIP.hop); it.phase = 'sits'; it.t = over < 0.034 && !(this.hop && this.at === it.at) ? over : -0.94 * B; /* (he was on it still: it takes a beat more, from the moment he is off) */ this.says.push('wakes'); }
+      if (it.t >= this.coldFor * B + (B - FLIP.hop) && !this.onIt) { const over = it.t - this.coldFor * B - (B - FLIP.hop); it.phase = 'sits'; it.t = over < 0.034 && !(this.hop && this.at === it.at) ? over + (it.nap ? B : 0) : -0.94 * B; it.nap = undefined; /* (he was on it still: it takes a beat more, from the moment he is off) */ this.says.push('wakes'); }
     } else {
       const u = Math.min(1, it.t / BOULDER.leap), a = S[it.at], b = S[it.to];
       it.x = a.x + (b.x - a.x) * u; it.y = a.y + (b.y - a.y) * u - BOULDER.over * 4 * u * (1 - u);
       if (u >= 1) lands(it.to, it.t - BOULDER.leap);
     }
   }
+  /** the lizard: it lands on the boulder's back a beat after that came down, as he could; the boulder is cold for as long as it is for him */
+  stepLizard(dt: number): void {
+    const l = this.lizard, it = this.it;
+    if (!l) return;
+    l.t += dt;
+    const home = this.row.show!, back = () => { Object.assign(l, { phase: 'back', t: 0, x0: l.x, y0: l.y }); }, fly = (x: number, y: number, u: number) => { l.x = l.x0 + (x - l.x0) * u; l.y = l.y0 + (y - l.y0) * u - LIZARD.over * 4 * u * (1 - u); };
+    if (l.phase === 'home') {
+      // (not onto him, nor while he is on his way onto it)
+      if (!this.due || it?.phase !== 'sits' || it.t < this.beatS - LIZARD.hop || this.whole || !Number.isNaN(this.beat) || this.hop?.to === it.at) return;
+      this.due = false; Object.assign(l, { phase: 'over', t: it.t - this.beatS + LIZARD.hop, x0: home.x, y0: home.y }); this.says.push('shows');
+    }
+    if (l.phase === 'over') {
+      if (it?.phase !== 'sits') { back(); return; }
+      const u = Math.min(1, l.t / LIZARD.hop); fly(it.x, it.y - BOULDER.top, u);
+      if (u < 1) return;
+      const s = this.steps[it.at]; if (s.red) s.land();
+      it.phase = 'cold'; it.nap = LIZARD.cold; it.t = l.t - LIZARD.hop + this.beatS - FLIP.hop; /* (it lands on the beat, he in the middle of one: cold for whole beats) */ Object.assign(l, { phase: 'on', t: 0 }); this.says.push('shown'); this.done();
+    } else if (l.phase === 'on') { if (l.t >= LIZARD.on || this.at === it?.at) back(); }
+    else if (l.phase === 'back') { const u = Math.min(1, l.t / LIZARD.hop); fly(home.x, home.y, u); if (u >= 1) Object.assign(l, { phase: 'home', t: 0 }); }
+  }
   step(dt: number): void {
+    if (this.row.far && !this.whole && this.it && this.it.phase !== 'away') this.asked += dt;
     if (!Number.isNaN(this.beat) && !this.whole) { this.beat += dt; if (this.beat >= FLIP.whole) { this.whole = true; if (this.it) this.stone(this.it); this.says.push('whole'); } }
-    this.stepIt(dt);
+    this.stepIt(dt); this.stepLizard(dt);
     const on = this.still && !this.onIt ? this.at : FOOT;
     this.steps.forEach((s, i) => {
       const was = s.heat;

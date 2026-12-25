@@ -19,6 +19,8 @@ export const WALLS95 = {
 export type Wall95 = keyof typeof WALLS95;
 /** a far step lies this much lower than its place in the wall (px): out of his reach, and seen to be */
 const LOWER = 78;
+/** the lava, so far under a wall's lowest step (px) */
+const DEEP = 78;
 /** a wall from its picture: `^` or `S` at (x, y) */
 export function wallOf(pic: readonly string[], x: number, y: number, o: Partial<FlipRow> = {}): FlipRow {
   let r0 = 0, c0 = 0;
@@ -35,15 +37,20 @@ export function wallOf(pic: readonly string[], x: number, y: number, o: Partial<
     const q = at(r, c); steps.push(ch === 'x' ? { x: q.x, y: q.y + LOWER } : q);
   });
   const low = Math.max(y, ...steps.map((q) => q.y));
-  return { steps, foot: { x, y }, bed: low + 120, ...(more.start === undefined ? {} : { lava: true as const }), ...(black.length ? { black } : {}), ...(far.length ? { far } : {}), ...more, ...o };
+  return { steps, foot: { x, y }, bed: low + (more.start === undefined ? 120 : DEEP), ...(more.start === undefined ? {} : { lava: true as const }), ...(black.length ? { black } : {}), ...(far.length ? { far } : {}), ...more, ...o };
 }
 /** the last: two steps, then none. The ledge is a flick up to the left from the top of the boulder, on the middle step: he turns round and jumps on what comes after him */
 export function lastWall95(x = 0, y = 0): FlipRow {
   const steps = [0, 1, 2].map((i) => ({ x: x + i * FLIP.dx, y: y - i * FLIP.dy }));
-  return { steps, foot: { x, y }, bed: y + 120, lava: true, start: 0, boulder: 0, short: 1, out: { x: steps[1].x - FLIP.dx, y: steps[1].y - BOULDER.top - FLIP.dy } };
+  return { steps, foot: { x, y }, bed: y + DEEP, lava: true, start: 0, boulder: 0, short: 1, out: { x: steps[1].x - FLIP.dx, y: steps[1].y - BOULDER.top - FLIP.dy } };
 }
-/** a wall as the sketch lays it: the first with a boulder can be done without the jump, and its help is a later start */
-export const wall95 = (k: Wall95): FlipRow => wallOf(WALLS95[k], 0, 0, k === 'hunt' ? { helpLate: true } : {});
+/** a wall as the sketch lays it: the first with a boulder can be done without the jump, its help is a later start, and the lizard's ledge is over it, up to the right; the next asks for the jump, and Dot
+ *  says it to who has lost two hearts there and not found it (the lead's words, 12-25) */
+export const wall95 = (k: Wall95): FlipRow => {
+  const r = wallOf(WALLS95[k], 0, 0);
+  if (k === 'hunt') { const b = r.steps[r.boulder!]; return { ...r, helpLate: true, show: { x: b.x + 142, y: b.y - 58 } }; }
+  return k === 'jump' ? { ...r, tell: { after: 2, say: "It can't bite its own back!" } } : r;
+};
 export type Sketch95 = 'sketch' | Wall95 | 'last';
 /** the sketch is all of them in their order; or the ground and one alone, to try it */
 export function lavaToyLayout(_s: Setting, which: Sketch95 = 'sketch'): DirectLayout {

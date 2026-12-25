@@ -9,5 +9,6 @@ const TOY: Toy = {
   lay: (way, setting) => lavaToyLayout(setting, way as Sketch95),
   line: 'Whatever gets landed on, flips!',
   gone: (pieces) => ((pieces.find((q) => q.kind === 'flip') as unknown as FlipPiece | undefined)?.k ?? 0) > 0,
+  says: (pieces) => (pieces.find((q) => q.kind === 'flip') as unknown as FlipPiece | undefined)?.dot ?? null,
 };
 export default function App() { return <ToyPage toy={TOY} />; }

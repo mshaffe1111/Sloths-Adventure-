@@ -417,6 +417,10 @@ export interface Box {
   y1: number;
   /** upright, the box's foot stands this far down the view (0..1): over a drop, the way he goes has the screen and not the drop */
   foot?: number;
+  /** the view may move in this far for it (stagePiece.types.ts FocusBox.close) */
+  close?: number;
+  /** this far under the screen's top, css px (FocusBox.band) */
+  band?: number;
   still?: true | 'both';
   /** the view may open this wide for it (stagePiece.types.ts FocusBox.wide) */
   wide?: number;
