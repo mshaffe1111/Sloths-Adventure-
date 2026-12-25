@@ -28,19 +28,28 @@ Nobody has played it with a real thumb. "Played" below means a scripted finger s
 
 Also: never one coal too many (one used to come after him down the road when the lamp was lit already); a swing that is live stays live, however fast he taps.
 
-## Checked, by me
+## Third round (the lead's five rulings, and one fault of mine)
+| Ruling | What it does now |
+|---|---|
+| 1 the end of the light is no wall | he puts a foot into the dark, steps back with his arms up (his painted step-back), and looks over his shoulder; the next times only the look. Only how he is DRAWN: any other wish of the thumb, or a coal that is near, ends it at once |
+| 2 the high wick | the light ends before the stone; one coal goes under the wick, it sways and stays cold, and only then the light shows the stone (`LampStand.edges`) |
+| 3 two, because he hopped twice | a light rests in the dark; he hops, it hops once; he hops again, it hops twice, then two coals come. One comes by itself after 4 s |
+| 4 the five move him | after each lamp the light ends 46 px further on |
+| 5 WELCOME, GO AWAY | as it was |
+| nobody is held for ever (mine) | after six hits at a stand the next coal leaps over him and lights his lamp |
+
+## Checked, by me, on this hash's code
 | What | Result |
 |---|---|
 | tsc | 0 errors |
-| fireLine, tapCoal, sfxRec, pieceSounds, ciTests tests | 37 pass, 0 fail |
-| lampRoadReach.test (search player, bots, planted faults) | 5 pass, 0 fail |
-| heatGround (before the last two small changes) | pass, with lampRoadReach 27, 0 fail |
-| Built page by one finger, three thumbs, both ways up, Normal and Easy | 11 of 12 won, 73 to 86 s, longest still thumb 3.9 s; the twelfth was MY TOOL: the browser swallowed the last move, so the page's thumb lay still. Shown by the page's own touch log; the tool now sends a lost move again, and that play then won 9 of 9 |
-| Five bots, seeds 1-6 (before the last trim of the quiet stand) | 54 of 54 at the door |
-| toy smoke | OK |
+| fireLine, tapCoal, sfxRec, pieceSounds, ciTests tests | 40 pass, 0 fail |
+| lampRoadReach.test (search player, bots, planted faults) | 4 pass, 0 fail |
+| Built page by one finger, three thumbs, both ways up, Normal and Easy | 12 of 12 won, 76 to 95 s, no heart lost on Easy, at most 2 of 5 on Normal; the slow coal out of the picture 0.0 s |
+| Five bots, seeds 1-6 | 54 of 54 at the door, 82 to 138 s |
+| generalitycheck | PASS |
 
+**The still thumb: under 4 s everywhere, but NOT at the quiet stand:** who does nothing at all there lies still 6.8 s (Easy 7.1), because the coal that comes by itself waits 4 s (ruling 3).
 **Not checked:** the full suite; the lock over all stages; drawcheck; clipcheck; a real phone; the sniff by ear.
-**Known and next:** somebody who misses the same coal again and again is never let through (found with a deliberately broken thumb). After six hits a coal has to go by him by itself.
 
 ## Found on the way
 - **A slower coal is HARDER to hop on the spot:** it is longer under him. At rolling.ts's Easy pace (0.8) a flick of 0.1 s had 4 steps of 30 to be right in. So Easy here is a longer glow and a bump, nearly the same pace. rolling.ts on Easy may have the same fault; not looked at.

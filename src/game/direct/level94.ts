@@ -18,10 +18,10 @@ const stand = (x0: number, floor: number, more: Partial<LampStand> & Pick<LampSt
 export const STANDS_94: LampStand[] = [
   stand(560, F, { throws: ['low'], teach: true }),
   stand(1260, F, { throws: ['high'], teach: true }),
-  stand(2440, U, { throws: ['high'], lamps: [{ x: 2400, up: 260, wick: S94.wick }] }, 2760),
+  stand(2440, U, { throws: ['high'], lamps: [{ x: 2400, up: 260, wick: S94.wick }], edges: [2610, 2800] }, 2800),
   stand(3260, F, { throws: [], quiet: true, lamps: [{ x: 3222, up: 190, wick: 0 }, { x: 3180, up: 216, wick: 0 }] }),
   stand(3980, F, { throws: ['high'], lamps: [{ x: 3942, up: 190, wick: 0 }, { x: 3900, up: 216, wick: 0 }], every: 0.9 }, 4270),
-  stand(4760, U, { throws: ['low', 'high', 'low', 'low', 'high'], every: 0.3, lamps: [0, 1, 2, 3, 4].map((k) => ({ x: 4730 - k * 27, up: 150 + k * 25, wick: 0 })) }),
+  stand(4760, U, { throws: ['low', 'high', 'low', 'low', 'high'], every: 0.3, edges: [0, 1, 2, 3, 4].map((k) => 5010 + 46 * k), lamps: [0, 1, 2, 3, 4].map((k) => ({ x: 4730 - k * 27, up: 150 + k * 25, wick: 0 })) }, 5194),
   { x0: 5400, edge: 5780, floor: F, lamps: [], throws: [], every: 1, on: TAP_MOMENTS.lit },
 ];
 export function level94Layout(_s: Setting): DirectLayout {
@@ -36,11 +36,11 @@ export function level94Layout(_s: Setting): DirectLayout {
       }),
       beat('2 high', 920, 1540, { floors: [rock(1070, 1700, F)] }),
       beat('3 the warm look', 1540, 2300, { floors: [rock(1700, 2300, F), rock(1960, 2050, F - 54, 54)], hot: [], gazes: [{ x0: 1590, x1: 2290, floor: F }], flags: [flag(1580, F)] }),
-      beat('4 where I stand', 2300, 2960, { floors: [rock(2300, 2960, U), rock(2560, 2670, U - S94.stone, S94.stone)] }),
+      beat('4 where I stand', 2300, 2960, { floors: [rock(2300, 2960, U), rock(2640, 2750, U - S94.stone, S94.stone)] }),
       beat('5 two', 2960, 3700, { floors: [rock(2960, 3560, F), rock(3670, 4560, F)], flags: [flag(3060, F)] }),
       beat('6 the look and a high one', 3700, 4500, { gazes: [{ x0: 3990, x1: 4275, floor: F }] }),
-      beat('7 five', 4500, 5180, { floors: [rock(4560, 5180, U)], flags: [flag(4505, F)] }),
-      beat('8 the slow coal', 5180, S94.width, { floors: [rock(5180, S94.width, F)], flags: [flag(5250, F)], tapCoals: [coalRow(5560, F, { lamp: { x: 5690, up: 205 } })] }),
+      beat('7 five', 4500, 5240, { floors: [rock(4560, 5240, U)], flags: [flag(4505, F)] }),
+      beat('8 the slow coal', 5240, S94.width, { floors: [rock(5240, S94.width, F)], flags: [flag(5300, F)], tapCoals: [coalRow(5560, F, { lamp: { x: 5690, up: 205 } })] }),
     ],
   };
 }

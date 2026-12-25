@@ -19,6 +19,8 @@ export interface FireThrow {
   speed: number;
   /** it teaches: a touch only bumps him, no heart, on Normal too */
   teach?: true;
+  /** after many hits: it leaps over him, and lights his lamp all the same (nobody is held for ever) */
+  leaps?: true;
   /** after three hits: it only touches him with its heart (FIRE.soft of its round) */
   soft?: true;
 }
@@ -39,6 +41,8 @@ export const FIRE = {
   lowHit: 0.62, tuck: 13, soft: 0.45,
   /** he has ducked for one: he stays down till it is over him, though his thumb has lifted, if it is there within this (s) */
   stays: 1.1,
+  /** one that leaps: from so near on (px), so high over its line at the top (px) */
+  leapNear: 130, leapUp: { low: 118, high: 52 },
   /** a bump: back from it and up (px/s) */
   bumpX: 170, bumpY: 280,
 } as const;
@@ -70,8 +74,9 @@ export function stepFire(q: Fire, dt: number, him: FireHim, easy: boolean): 'out
   if (q.phase === 'glow') { if (q.t < fireGlow(easy)) return null; q.phase = 'fly'; q.t = 0; return 'out'; }
   const was = q.x;
   q.x += q.vx * dt;
+  if (q.spec.leaps) { const d = Math.abs(q.x - him.x) / FIRE.leapNear; q.y = fireY(q.spec) - (d < 1 ? FIRE.leapUp[q.spec.kind] * Math.cos((d * Math.PI) / 2) ** 0.7 : 0); }
   // (between two steps it never jumps through him)
-  if (!q.hit) for (let i = 1; i <= 3; i++) if (fireTouches(was + ((q.x - was) * i) / 3, q.y, him, q.spec)) { q.hit = true; q.phase = 'gone'; return 'touch'; }
+  if (!q.hit && !q.spec.leaps) for (let i = 1; i <= 3; i++) if (fireTouches(was + ((q.x - was) * i) / 3, q.y, him, q.spec)) { q.hit = true; q.phase = 'gone'; return 'touch'; }
   if (!q.past && (q.x - him.x) * Math.sign(q.vx) > FIRE.r + FIRE.half) { q.past = true; return 'past'; }
   if ((q.x - q.spec.to) * Math.sign(q.vx) >= 0) { q.x = q.spec.to; q.phase = 'gone'; return 'end'; }
   return null;
@@ -84,7 +89,7 @@ export function stepFire(q: Fire, dt: number, him: FireHim, easy: boolean): 'out
 export function fireAsks(list: readonly Fire[], him: FireHim, soon = 0.6): { act: 'hop' | 'duck' | 'round'; inS: number; fire: Fire } | null {
   let best: { act: 'hop' | 'duck' | 'round'; inS: number; fire: Fire } | null = null;
   for (const q of list) {
-    if (q.phase !== 'fly' || q.hit || q.past) continue;
+    if (q.phase !== 'fly' || q.hit || q.past || q.spec.leaps) continue;
     const close = (q.vx - him.vx) * Math.sign(him.x - q.x), gap = Math.abs(him.x - q.x) - FIRE.r - FIRE.half + FIRE.forgive;
     const inS = gap <= 0 ? 0 : close > 0 ? gap / close : Infinity;
     if (inS > soon || (best && best.inS <= inS)) continue;

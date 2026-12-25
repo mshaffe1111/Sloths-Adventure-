@@ -49,7 +49,7 @@ export function roadPad(e: Game, who: Who, s: Mind): FirePad {
   if (looked && who !== 'never' && t - s.since > (who === 'late' ? 0.55 : 0.2)) return {};
   if (n && p.x > n.s.x0 && !n.s.on) {
     // (a wick that ends high: up on what stands there; he sees it does not reach when one has gone by under it)
-    const high = n.s.lamps.some((l, k) => n.r.lit[k] < 0 && l.wick > 100), stone = high && (who === 'child' || R!.log.some((q) => q.what === 'under' && q.stand === n.i)) ? e.platforms.find((q) => q.y < n.s.floor && q.y > n.s.floor - 100 && q.x > n.s.x0 - 10 && q.x + q.width < n.s.edge + 10) : undefined;
+    const high = n.s.lamps.some((l, k) => n.r.lit[k] < 0 && l.wick > 100), stone = high && n.r.under ? e.platforms.find((q) => q.y < n.s.floor && q.y > n.s.floor - 100 && q.x > n.s.x0 - 10 && q.x + q.width < n.s.edge + 10) : undefined;
     if (stone && !(p.grounded && p.y < n.s.floor - 20)) return towards(e, s, stone.x + stone.width / 2);
     if (stone) return {};
     // (quiet: a child hops as the light does; late waits and one comes; never hops all the time)

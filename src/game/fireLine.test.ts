@@ -93,13 +93,32 @@ test('he is held where the light ends, however he goes at it, and is never seen 
 test('a wick that ends high: from the floor nothing reaches it and it sways; from the stone a high one does. Where he stands is what he aims with', () => {
   const s = STANDS_94[2], l = s.lamps[0], from = (y: number, kind: FireKind) => catches(l, s.floor, { kind, y, side: 1 });
   assert.deepEqual([from(s.floor, 'low'), from(s.floor, 'high'), from(s.floor - S94.stone, 'low'), from(s.floor - S94.stone, 'high')], [false, false, false, true]);
-  for (const [y, lit] of [[s.floor, false], [s.floor - S94.stone, true]] as const) { const o = road('normal'); at(o, 2, y === s.floor ? 2500 : 2615, y); for (let i = 0; i < 260; i++) { const a = fireAsks(o.R.fires.list, { x: o.r.p.x, y: o.r.p.y, vx: 0, grounded: true }); o.r.frame({ down: a?.act === 'duck' }); } assert.equal(o.R.runs[2].done, lit, `from ${y}`); assert.equal(o.R.log.some((q) => q.what === 'under'), !lit); }
+  for (const [y, lit] of [[s.floor, false], [s.floor - S94.stone, true]] as const) { const o = road('normal'); at(o, 2, y === s.floor ? 2500 : 2695, y); for (let i = 0; i < 260; i++) { const a = fireAsks(o.R.fires.list, { x: o.r.p.x, y: o.r.p.y, vx: 0, grounded: true }); o.r.frame({ down: a?.act === 'duck' }); } assert.equal(o.R.runs[2].done, lit, `from ${y}`); assert.equal(o.R.log.some((q) => q.what === 'under'), !lit); }
 });
-test('it is quiet: he hops twice for nothing, and two come, as far apart as his hops; one hop, one; none, and after a while one comes by itself: never 4 s of nothing', () => {
-  const quiet = (hops: number[]) => { const o = road('normal'); at(o, 3); const t0 = o.r.t; for (let i = 0; i < 135; i++) o.r.frame({ press: hops.includes(i), jump: hops.some((h) => i >= h && i < h + 5) }); return o.R.fires.log.filter((q) => q.what === 'glow').map((q) => q.t - t0); };
-  const two = quiet([10, 36]); assert.ok(two.length >= 2 && Math.abs(two[1] - two[0] - 26 / 30) < 0.1, two.map((t) => t.toFixed(2)).join()); assert.ok(two[0] < 1.6);
-  const one = quiet([10]); assert.ok(one.length >= 1 && one[0] < 2.4 && (one[1] ?? 9) - one[0] > 1.5, one.map((t) => t.toFixed(2)).join());
-  const none = quiet([]); assert.ok(none[0] < 2.2 && none[0] > 1.6, `${none[0]}`);
+test('it is quiet: a light rests in the dark. He hops, it hops once; he hops again, it hops twice, and two come, as far apart as his hops; one hop alone, one; none, and after 4 s one comes by itself', () => {
+  const quiet = (hops: number[]) => { const o = road('normal'); at(o, 3); const t0 = o.r.t, lights: number[] = []; let was = -9; for (let i = 0; i < 165; i++) { o.r.frame({ press: hops.includes(i), jump: hops.some((h) => i >= h && i < h + 5) }); const r = o.R.runs[3]; if (r.shown !== was && r.times) { was = r.shown; lights.push(r.times); } } return { glow: o.R.fires.log.filter((q) => q.what === 'glow').map((q) => q.t - t0), lights }; };
+  const two = quiet([10, 36]); assert.deepEqual(two.lights, [1, 2]); assert.ok(two.glow.length >= 2 && Math.abs(two.glow[1] - two.glow[0] - 26 / 30) < 0.1, two.glow.map((t) => t.toFixed(2)).join()); assert.ok(two.glow[0] < 2.2);
+  const one = quiet([10]); assert.deepEqual(one.lights, [1]); assert.ok(one.glow.length >= 1 && one.glow[0] < 2.6 && (one.glow[1] ?? 9) - one.glow[0] > 1.5, one.glow.map((t) => t.toFixed(2)).join());
+  const none = quiet([]); assert.deepEqual(none.lights, []); assert.ok(none.glow[0] < 4.3 && none.glow[0] > 3.8, `${none.glow[0]}`);
+});
+test('the high wick: from the floor one goes under it and it stays cold, and only then the light shows the stone; the five: each lamp lit, the light ends one step further on', () => {
+  const o = road('normal'); at(o, 2, 2520); const duck = () => { const a = fireAsks(o.R.fires.list, { x: o.r.p.x, y: o.r.p.y, vx: 0, grounded: true }); o.r.frame({ down: a?.act === 'duck' }); };
+  const stone = level94Layout('normal').beats.flatMap((b) => b.floors ?? []).find((q) => q.thin === S94.stone)!;
+  assert.ok(o.R.end < stone.x0, 'the stone lies in the dark'); let n = 0; while (!o.R.runs[2].under && n++ < 200) duck(); assert.ok(o.R.runs[2].under && o.R.runs[2].lit[0] < 0); assert.ok(o.R.end > stone.x1 + 30);
+  const q = road('normal'); at(q, 5); const ends = [q.R.end]; n = 0; while (!q.R.runs[5].done && n++ < 1500) { const a = fireAsks(q.R.fires.list, { x: q.r.p.x, y: q.r.p.y, vx: 0, grounded: q.r.p.grounded, ducking: q.r.p.ducking }, 0.3); q.r.frame({ press: a?.act === 'hop', jump: a?.act === 'hop' || !q.r.p.grounded, down: a?.act === 'duck' }); if (q.R.end !== ends.at(-1)) ends.push(q.R.end); }
+  assert.ok(q.R.runs[5].done); assert.deepEqual(ends.slice(0, 5), STANDS_94[5].edges);
+});
+test('nobody is held for ever: he only stands there, and every coal has him; after six the next one leaps over him, and his lamp is lit', () => {
+  for (const set of SETS) for (const k of [0, 1, 2, 4]) {
+    const o = road(set); o.r.safe = true; at(o, k); let n = 0; while (!o.R.runs[k].done && n++ < 30 * 40) o.r.frame({ left: o.r.p.x > STANDS_94[k].x0 + 130, right: o.r.p.x < STANDS_94[k].x0 + 20 });
+    assert.ok(o.R.runs[k].done, `${set}, stand ${k + 1}`); assert.equal(o.R.fires.log.filter((q) => q.what === 'touch').length, ROAD.lets);
+  }
+});
+test('at the end of the light: a foot into the dark, back, and a look over his shoulder; the next time only the look; it is only how he is drawn, and a thumb that wants something else has him at once', () => {
+  const o = road('normal'), edge = o.R as unknown as { edge: { t: number } }; at(o, 0, 700); o.R.runs[0].next = 1e9; o.R.runs[0].since = 0; const hold = () => { o.R.runs[0].next = 1e9; };
+  let first = 0; for (let i = 0; i < 90; i++) { hold(); o.r.frame({ right: true }); if (edge.edge.t >= 0) first++; } assert.ok(first > 40 && first < 52, `${first} steps`); assert.equal(o.r.p.x, STANDS_94[0].edge - ROAD.hold);
+  for (let i = 0; i < 12; i++) { hold(); o.r.frame({ left: true }); } let again = 0; for (let i = 0; i < 90; i++) { hold(); o.r.frame({ right: true }); if (edge.edge.t >= 0) again++; } assert.ok(again > 12 && again < 22, `${again} steps`);
+  for (let i = 0; i < 12; i++) { hold(); o.r.frame({ left: true }); } for (let i = 0; i < 40 && edge.edge.t < 0; i++) { hold(); o.r.frame({ right: true }); } assert.ok(edge.edge.t >= 0); hold(); o.r.frame({ press: true, jump: true }); hold(); o.r.frame({ jump: true }); assert.ok(edge.edge.t < 0 && !o.r.p.grounded);
 });
 test('the warm look: who goes on under it gets hot, and slower, and on Normal sits down in the end, and no heart is gone; who stands, or ducks, is let go before he is hot; it never rests longer than two seconds', () => {
   for (const set of SETS) for (const how of ['runs', 'stands', 'ducks'] as const) {

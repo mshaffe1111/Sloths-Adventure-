@@ -220,7 +220,7 @@ export const REACH_CHAIR = { ladder: true };
 export const REACH_PADS = { tune: true, rung: true };
 /** [ENG-W9FIRE] the lamp road (lampRoad.ts) and the slow coal (tapCoal.ts): at the stand that holds him he answers each coal as the fire's own rule asks (fireLine.ts fireAsks), from the footing whose height reaches
  *  the wick, till the lamps burn; and he taps the coal home till it stays. Only the engine's own lamps open the road. A planted fault turns one off (lampRoadReach.test.ts) */
-export const REACH_FIRE = { answers: true, taps: true };
+export const REACH_FIRE = { taps: true };
 
 /** World 5's second half (ENG-W5D): a pot in the middle of his floor (5-5), Dot's tug, the thirsty flower, the trolley's rail and the creep under a cloth (5-6), the note on the empty chair (5-7),
  *  the moonflowers' steps (5-8), the one-screen rooms (5-9), a crumbling step whole again after each try (5-7); on unless planted off (w5ReachPieces.test.ts plants each off: RED) */
@@ -1668,7 +1668,7 @@ export class RealReach {
       if (a) {
         sim.stand((Math.max(n.s.x0 + 20, a.a!) + Math.min(n.s.edge - 40, a.b!)) / 2, a.y!);
         for (let f = 0; f < 30 * 24 && !n.r.done; f++, this.frames++) {
-          const p = sim.p, ask = REACH_FIRE.answers ? fireAsks(road!.fires.list, { x: p.x, y: p.y, vx: p.vx, grounded: p.grounded, ducking: p.ducking }, 0.3) : null;
+          const p = sim.p, ask = fireAsks(road!.fires.list, { x: p.x, y: p.y, vx: p.vx, grounded: p.grounded, ducking: p.ducking }, 0.3);
           sim.frame({ press: ask?.act === 'hop' && p.grounded, jump: !p.grounded || ask?.act === 'hop', down: ask?.act === 'duck' });
         }
         changed = n.r.done;
