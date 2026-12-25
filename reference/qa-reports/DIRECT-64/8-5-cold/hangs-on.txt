@@ -1,0 +1,58 @@
+== h1
+hangs from her at 981 1917
+0 s {"x":1033,"y":1962,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+2 s {"x":1398,"y":2123,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+4 s {"x":1723,"y":2590,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+6 s {"x":2043,"y":3050,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+8 s {"x":2363,"y":3510,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+10 s {"x":2689,"y":3978,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+12 s {"x":3014,"y":4446,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+14 s {"x":3339,"y":4913,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+16 s {"x":3665,"y":5381,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+18 s {"x":3990,"y":5849,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+20 s {"x":4315,"y":6316,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+22 s {"x":4641,"y":6784,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+24 s {"x":4966,"y":7252,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+FLICK
+  after 0.5 {"x":750,"y":2000,"g":true,"mode":"home","hp":5,"lives":3,"W":null}
+  after 1.0 {"x":750,"y":2000,"g":true,"mode":"home","hp":5,"lives":3,"W":null}
+  after 1.5 {"x":750,"y":2000,"g":true,"mode":"home","hp":5,"lives":3,"W":null}
+  after 2.0 {"x":750,"y":2000,"g":true,"mode":"home","hp":5,"lives":3,"W":null}
+  after 2.5 {"x":750,"y":2000,"g":true,"mode":"home","hp":5,"lives":3,"W":null}
+  after 3.0 {"x":750,"y":2000,"g":true,"mode":"home","hp":5,"lives":3,"W":null}
+  after 3.5 {"x":750,"y":2000,"g":true,"mode":"home","hp":5,"lives":3,"W":null}
+  after 4.0 {"x":750,"y":2000,"g":true,"mode":"home","hp":5,"lives":3,"W":null}
+== h2
+hangs from her at 981 1917
+0 s {"x":1010,"y":1943,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+2 s {"x":1393,"y":2115,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+4 s {"x":1718,"y":2583,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+6 s {"x":2038,"y":3043,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+8 s {"x":2363,"y":3510,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+10 s {"x":2689,"y":3978,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+12 s {"x":3014,"y":4446,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+14 s {"x":3339,"y":4913,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+16 s {"x":3665,"y":5381,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+18 s {"x":3990,"y":5849,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+20 s {"x":4315,"y":6316,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+22 s {"x":4641,"y":6784,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+24 s {"x":4966,"y":7252,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+FLICK
+  after 0.5 {"x":750,"y":2000,"g":true,"mode":"home","hp":5,"lives":3,"W":null}
+  after 1.0 {"x":750,"y":2000,"g":true,"mode":"home","hp":5,"lives":3,"W":null}
+  after 1.5 {"x":750,"y":2000,"g":true,"mode":"home","hp":5,"lives":3,"W":null}
+  after 2.0 {"x":750,"y":2000,"g":true,"mode":"home","hp":5,"lives":3,"W":null}
+  after 2.5 {"x":750,"y":2000,"g":true,"mode":"home","hp":5,"lives":3,"W":null}
+  after 3.0 {"x":750,"y":2000,"g":true,"mode":"home","hp":5,"lives":3,"W":null}
+  after 3.5 {"x":750,"y":2000,"g":true,"mode":"home","hp":5,"lives":3,"W":null}
+  after 4.0 {"x":750,"y":2000,"g":true,"mode":"home","hp":5,"lives":3,"W":null}
+== h3
+hangs from her at 959 2603
+0 s {"x":992,"y":2604,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+2 s {"x":1383,"y":2851,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+out of it by itself 3.4 {"x":802,"y":2700,"g":true,"mode":"back","hp":5,"lives":3,"W":null}
+== h4
+hangs from her at 987 1617
+0 s {"x":1036,"y":1662,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+2 s {"x":1399,"y":1949,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+out of it by itself 3.4 {"x":750,"y":1700,"g":true,"mode":"home","hp":5,"lives":3,"W":null}
