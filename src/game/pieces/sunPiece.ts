@@ -175,7 +175,8 @@ export class SunPiece implements StagePiece {
     if (layer === 'far') { if (this.paint) { ctx.save(); ctx.translate(-v.x, -v.y); this.drawSun(ctx, v, SUN_WASH.far); this.drawMist(ctx, v); ctx.restore(); } return; }
     if (layer === 'world') {
       const N = S.row.nook; if (N && !this.paint && N.room.x1 > v.x && N.room.x0 < v.x + v.w) this.grayRoom(ctx, N);
-      if (this.paint) { this.drawRims(ctx, host); this.drawCrowns(ctx, host); /* (behind him: it lights the wood, and leaves him his own colours) */ if (N && Math.abs(N.x - v.x - v.w / 2) < v.w / 2 + 200) this.drawBeam(ctx, host, N); }
+      if (S.row.find && !this.paint) this.drawFind(ctx, host, S.row.find);
+      if (this.paint) { this.drawRims(ctx, host); this.drawCrowns(ctx, host); /* (behind him too: he stands before it) */ if (S.row.find) this.drawFind(ctx, host, S.row.find); /* (behind him: it lights the wood, and leaves him his own colours) */ if (N && Math.abs(N.x - v.x - v.w / 2) < v.w / 2 + 200) this.drawBeam(ctx, host, N); }
       // (every stalk is behind every leaf)
       if (this.paint && greatLeafReady()) {
         const lit = (x: number, y: number): boolean => S.lights(x, y), top = v.y - 10, foot = v.y + v.h + 10;
@@ -220,7 +221,6 @@ export class SunPiece implements StagePiece {
       return;
     }
     if (S.row.nook) this.drawGuest(ctx, host, S.row.nook);
-    if (S.row.find) this.drawFind(ctx, host, S.row.find);
     const E = S.last, sun = S.row.last, dusk = E && sun && S.tree === S.row.trees.length - 1 ? Math.min(1, this.up_ / 0.7) : 0;
     // the shadow of the hill: all that is left of its edge, and under it. What is still in the sun is gold
     const y0 = v.y - 20, y1 = v.y + v.h + 20, a = S.edge(y0), b = S.edge(y1), x0 = Math.min(a, b, v.x) - 20, x1 = Math.max(a, b, v.x + v.w) + 20;

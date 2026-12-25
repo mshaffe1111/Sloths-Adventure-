@@ -3,6 +3,7 @@
  * in the sun, and dim for the wood far under him. An end is 95 world px wide, of which 20 hang over the floor's edge; his feet are 30 world px under a cell's top. Nothing is drawn until the sheet is in.
  */
 import { trackAtlas } from './atlasLoader.ts';
+import { canvasLost } from './canvasLost.ts';
 
 const URL_ = new URL('../assets/w8/crown.webp', import.meta.url).href;
 /** (sheet px, 2 to a world px; three rows: in the shade, in the sun, and dim) */
@@ -23,14 +24,22 @@ export function drawCrown(ctx: CanvasRenderingContext2D, x0: number, x1: number,
 }
 /** a trunk about x, from y down to y1 */
 export function drawTrunk(ctx: CanvasRenderingContext2D, x: number, y: number, y1: number, light: CrownLight, wide: number = CROWN.trunk): void {
-  for (let t = y; t < y1; t += CROWN.tile) { const h = Math.min(CROWN.tile, y1 - t); ctx.drawImage(pic!, C.trunk[0], light * C.h, C.trunk[1], h * 2, x - wide / 2, t, wide, h + 0.8); /* (no thread of sky between two pieces) */ }
+  for (let t = y; t < y1; t += CROWN.tile) { const h = Math.min(CROWN.tile, y1 - t); ctx.drawImage(pic!, C.trunk[0], light * C.h, C.trunk[1], h * 2, x - wide / 2, t, wide, h + 2); /* (no thread of sky between two pieces) */ }
 }
-/** two branches out of a trunk up into its crown (the crown's floor at y): it is a tree, not a table */
+/** two branches out of a trunk up into its crown: [side, how far under the floor it begins, how far out it goes, how thick] */
+const BRACES = [[-1, 150, 54, 21], [1, 122, 50, 18]] as const, BRACE_TOP = 34, BRACE_Z = 2.5;
+/** each as it is seen, leaning, at its size: laid aslant straight out of the sheet at every frame its edges stood stitched. Drawn four times as big first, and once made smaller */
+const braces: Array<HTMLCanvasElement | null> = [null, null, null, null, null, null];
+function brace(n: 0 | 1, light: CrownLight): HTMLCanvasElement | null {
+  const k = light * 2 + n, was = braces[k]; if (was && !canvasLost(was, 'crown brace')) return was;
+  const [side, from, out, wide] = BRACES[n], dy = from - BRACE_TOP, big = document.createElement('canvas'), c = document.createElement('canvas'), W = out + 2 * wide, H = dy + 2 * wide, z = BRACE_Z * 4;
+  big.width = W * z; big.height = H * z; const b = big.getContext('2d'), g = c.getContext('2d'); if (!b || !g) return null;
+  b.imageSmoothingQuality = 'high'; b.scale(z, z); b.translate(side < 0 ? out + wide : wide, dy + wide); b.rotate(side * Math.atan2(out, dy)); b.drawImage(pic!, C.trunk[0], light * C.h, C.trunk[1], 200, -wide / 2, -Math.hypot(out, dy), wide, Math.hypot(out, dy) + 8);
+  c.width = W * BRACE_Z; c.height = H * BRACE_Z; g.imageSmoothingQuality = 'high'; g.drawImage(big, 0, 0, c.width, c.height); big.width = 0; return (braces[k] = c);
+}
+/** the branches of a trunk about x whose crown's floor is at y: it is a tree, not a table */
 export function drawBranches(ctx: CanvasRenderingContext2D, x: number, y: number, light: CrownLight): void {
-  for (const [side, from, out, wide] of [[-1, 150, 54, 21], [1, 122, 50, 18]] as const) {
-    const dy = from - 48, long = Math.hypot(out, dy); ctx.save(); ctx.translate(x + side * 9, y + from); ctx.rotate(side * Math.atan2(out, dy));
-    ctx.drawImage(pic!, C.trunk[0], light * C.h, C.trunk[1], 200, -wide / 2, -long, wide, long + 8); ctx.restore();
-  }
+  for (const n of [0, 1] as const) { const [side, from, out, wide] = BRACES[n], c = brace(n, light); if (c) ctx.drawImage(c, x + side * 9 - (side < 0 ? out + wide : wide), y + BRACE_TOP - wide, out + 2 * wide, from - BRACE_TOP + 2 * wide); }
 }
 /** where the trunks stand under a floor: one under a tree, a pair and more under a long one; none under a crown that has another crown under it (it is borne by what climbs there) */
 export function trunksOf(f: { x0: number; x1: number; y: number }, all: ReadonlyArray<{ x0: number; x1: number; y: number }>): number[] {
