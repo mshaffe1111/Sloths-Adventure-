@@ -191,6 +191,8 @@ export interface PieceHost {
   readonly thumb?: boolean;
   /** he has flicked this frame, and this way: a sideways flick; or a jump flick, the way it leaned, else the way he steers or faces. 0: no flick */
   readonly flick?: -1 | 0 | 1;
+  /** a pull or a flick straight down */
+  readonly pull?: boolean;
   /** the picture leaves him, goes this way and comes back; the world is held meanwhile, and any press ends it (lookAlong.ts) */
   travel?(row: import('./lookAlong.ts').TravelRow): void;
   // [/ENG-W6TIDE]
