@@ -253,7 +253,7 @@ export class MonarchPiece implements StagePiece {
   }
 
   draw(c: Ctx, layer: PieceLayer, host: PieceHost) {
-    c.save(); c.lineJoin = c.lineCap = 'round';
+    this.now = host.t; c.save(); c.lineJoin = c.lineCap = 'round';
     if (layer === 'world') this.wood(c, host);
     else if (layer === 'front') this.dark(c, host);
     else { this.glow(c, host); this.lidded(c, host); }
@@ -264,7 +264,7 @@ export class MonarchPiece implements StagePiece {
   /** twigs where she can hang; her, where his light reaches her */
   private wood(c: Ctx, host: PieceHost) {
     const m = this.m, p = host.player, P = this.paint;
-    if (P && !this.row.flowers) art.hall(c, host.view, host.t, this.row); // (round two is the flowers' own picture: pieces/dreamPiece.ts)
+    if (P && !this.row.flowers) { art.hall(c, host.view, host.t, this.row); if (this.r3) for (const q of this.row.perches) art.bed(c, q.x, q.y - 24); } // (round two is the flowers' own picture: pieces/dreamPiece.ts)
     if (this.off) { const S = this.shown, to = S ? Math.sign(S.x - m.x) : 0, k = S && this.touch.t < 2.2 ? Math.min(1, this.touch.t * 6, (2.2 - this.touch.t) * 3) : 0; if (m.perch && !m.has) { c.save(); c.translate(m.x, m.y); c.rotate(-0.17 * to * k); c.translate(-m.x, -m.y); this.upside(c, m.x, m.y, { tight: k, looks: to * k, open: m.mode === 'settles' ? 0.9 : m.looks ? 0.75 : 0.3 * m.stir, flap: host.t * (m.looks ? 5 : 9), reads: m.mode === 'hangs' && !m.looks ? m.gives : 0, turns: m.stir > 0 ? 0 : this.turning(host.t), ears: m.ear, f: m.ear }); c.restore(); } return; }
     c.strokeStyle = '#46464e'; c.lineWidth = 6;
     for (const q of this.row.perches) { if (P) { if (Math.abs(q.x - host.view.x - host.view.w / 2) < host.view.w / 2 + 40) art.perch(c, q.x, q.y); continue; } c.beginPath(); c.moveTo(q.x - 16, q.y); c.lineTo(q.x - 9, q.y + 9); c.lineTo(q.x + 9, q.y + 9); c.lineTo(q.x + 16, q.y); c.stroke(); }
@@ -294,6 +294,7 @@ export class MonarchPiece implements StagePiece {
     const u = Math.max(0, Math.min(1, (t - TEASE.back) / TEASE.slow)), e = u * u * (3 - 2 * u); if (u >= 1) return;
     const s = -this.side, wag = u > 0 ? 0 : Math.sin(t * 7) * 0.08;
     c.save(); c.translate(x + s * (40 - 34 * e), y + 74 + 4 * e); c.rotate(s * (0.42 - 0.42 * e) + wag); c.scale(1.35, 1.35);
+    if (this.paint) { art.lamp(c, 0, 0, 17, 0.9 * (1 - u)); this.sheet(c, 0, 0, 0); c.restore(); return; }
     c.shadowColor = C.gold; c.shadowBlur = 0; c.fillStyle = C.gold; c.globalAlpha = 0.8 * (1 - u); c.beginPath(); c.roundRect(-22, -17, 44, 34, 6); c.fill(); c.globalAlpha = 1; this.sheet(c, 0, 0, 0); c.restore();
   }
   /** which way Dot sits: her back to where he goes; and from her first feather on she looks at who is coming, from whichever side */
@@ -327,7 +328,7 @@ export class MonarchPiece implements StagePiece {
     else for (let i = 0; i < 110; i++) {
       // (after the ninth page they come and sit down on her, one at a time)
       const home = this.r3 && m.mode === 'won' && m.perch ? Math.max(0, Math.min(1, (this.over - 1.8 - (i % 22) * 0.13) / 1.1)) : 0, sits = home * home * (3 - 2 * home), a0 = (i * 2.4) % 6.28;
-      const bs = this.dreams?.row.dream, b = bs && i % 3 ? bs[i % bs.length] : null, /* (round two: awake, only they know where the dream has its boughs: most of them sit along one) */ x1 = b ? b[0] + 8 + scatter(i) * (b[2] - 16) : R.x0 + 24 + scatter(i) * (R.x1 - R.x0 - 48), y1 = b ? b[1] - 10 - 8 * scatter(i + 500) : R.floor - 26 - scatter(i + 500) * 640, x = i < 22 || !sits ? x1 + (sits ? (m.x + Math.cos(a0) * 26 - x1) * sits : 0) : x1, y = i < 22 && sits ? y1 + (m.y + 60 + Math.sin(a0) * 46 - y1) * sits : y1;
+      const bs = this.dreams?.row.dream, b = bs && i % 3 ? bs[i % bs.length] : null, /* (round two: awake, only they know where the dream has its boughs: most of them sit along one) */ x1 = b ? b[0] + 8 + scatter(i) * (b[2] - 16) : R.x0 + 24 + scatter(i) * (R.x1 - R.x0 - 48), y1 = b ? b[1] - 10 - 8 * scatter(i + 500) : R.floor - 26 - scatter(i + 500) * 640, x = i < 22 || !sits ? x1 + (sits ? (m.x + Math.cos(a0) * (this.paint ? 47 : 26) - x1) * sits : 0) : x1, y = i < 22 && sits ? y1 + (m.y + (this.paint ? 70 : 60) + Math.sin(a0) * (this.paint ? 70 : 46) - y1) * sits : y1;
       if (x < v.x || x > v.x + v.w || y < v.y || y > v.y + v.h) continue;
       const a = flies ? Math.max(0, Math.min(1, (Math.hypot(x - m.x, y - m.y) - 90) / 90)) : 1;
       if (a <= 0) continue;
@@ -342,19 +343,22 @@ export class MonarchPiece implements StagePiece {
     const way = below ? this.ledge(p) : null;
     if (way) {
       const near = Math.abs(way.x0 - p.x) < Math.abs(way.x1 - p.x) ? way.x0 + 12 : way.x1 - 12, mid = (way.x0 + way.x1) / 2, pts = [[p.x, this.foot - 14], [near, this.foot - 14], [near, way.y - 16], [mid, way.y - 16]] as const, len = pts.slice(1).map((q, k) => Math.hypot(q[0] - pts[k][0], q[1] - pts[k][1])), all = len[0] + len[1] + len[2], n = Math.max(6, Math.round(all / 55));
-      const lamp = (x: number, y: number, rr: number, al: number) => { c.fillStyle = C.gold; c.globalAlpha = 0.25 * al; c.beginPath(); c.arc(x, y, rr * 2.8, 0, 7); c.fill(); c.globalAlpha = al; c.fillStyle = C.light; c.beginPath(); c.arc(x, y, rr, 0, 7); c.fill(); };
+      const lamp = (x: number, y: number, rr: number, al: number) => { if (this.paint) { art.lamp(c, x, y, rr, al); return; } c.fillStyle = C.gold; c.globalAlpha = 0.25 * al; c.beginPath(); c.arc(x, y, rr * 2.8, 0, 7); c.fill(); c.globalAlpha = al; c.fillStyle = C.light; c.beginPath(); c.arc(x, y, rr, 0, 7); c.fill(); };
       for (let i = 0; i < n; i++) { const w = (t * 0.45 + i / n) % 1; let d = w * all, k = 0; while (k < 2 && d > len[k]) d -= len[k++]; const f = len[k] ? Math.min(1, d / len[k]) : 1; lamp(pts[k][0] + (pts[k + 1][0] - pts[k][0]) * f, pts[k][1] + (pts[k + 1][1] - pts[k][1]) * f - 4 * Math.sin(t * 5 + i), 4, 0.9 * Math.min(1, w * 6, (1 - w) * 6)); }
       for (let i = 0; i < 5; i++) lamp(way.x0 + ((i + 0.5) * (way.x1 - way.x0)) / 5, way.y - 15 - 4 * Math.sin(t * 3 + i * 1.3), 6, 0.75 + 0.25 * Math.sin(t * 6 + i));
-      c.globalAlpha = 0.45; c.fillStyle = C.gold; c.fillRect(way.x0, way.y - 3, way.x1 - way.x0, 5); c.globalAlpha = 1;
+      if (!this.paint) { c.globalAlpha = 0.45; c.fillStyle = C.gold; c.fillRect(way.x0, way.y - 3, way.x1 - way.x0, 5); } c.globalAlpha = 1;
     }
     // where he saw her
     if (m.mode === 'breath' && m.seen && m.perch) {
       const q = m.perch, left = 1 - m.t / m.breath;
       // (thin while he is far off, so that it hides nothing of her; as he comes near it is a ring to jump at)
       const by = Math.max(0, Math.min(1, 1 - (Math.abs(p.x - q.x) - 90) / 200));
+      if (this.paint) { if (m.out) art.ring(c, q.x, q.y + 66, 58, 82, Math.max(0, left), host.t, 0.55 + 0.45 * by); }
+      else {
       c.strokeStyle = C.line; c.lineWidth = 2.5 + 1.5 * by; c.setLineDash([0.1, 10]); c.beginPath(); c.ellipse(q.x, q.y + 62, 40, 66, 0, 0, 7); c.stroke(); c.setLineDash([]);
       // (her breath, running out round her)
       if (m.out) { c.strokeStyle = C.gold; c.lineWidth = 2 + 4 * by; c.beginPath(); c.ellipse(q.x, q.y + 62, 50, 78, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(0, left)); c.stroke(); }
+      }
     }
     if (this.r3) this.next(c, host);
     // (between the rounds it is dark for a moment)
@@ -374,18 +378,27 @@ export class MonarchPiece implements StagePiece {
   /** ROUND THREE, awake: where he saw her going stands on, a ring that runs out as she comes there; out of the picture it is at its edge. And who has gone round twice for nothing sees her light on its way */
   private next(c: Ctx, host: PieceHost) {
     const R = this.r3!, v = host.view, t = host.t;
-    if (R.shown && R.mode === 'comes') { c.globalAlpha = 0.9; c.fillStyle = C.light; c.beginPath(); c.arc(R.x, R.y, 8 + 2 * Math.sin(t * 6), 0, 7); c.fill(); c.globalAlpha = 0.35; c.beginPath(); c.arc(R.x, R.y, 20, 0, 7); c.fill(); c.globalAlpha = 1; }
+    if (R.shown && R.mode === 'comes' && this.paint) art.lamp(c, R.x, R.y, 13 + 2 * Math.sin(t * 6), 1);
+    else if (R.shown && R.mode === 'comes') { c.globalAlpha = 0.9; c.fillStyle = C.light; c.beginPath(); c.arc(R.x, R.y, 8 + 2 * Math.sin(t * 6), 0, 7); c.fill(); c.globalAlpha = 0.35; c.beginPath(); c.arc(R.x, R.y, 20, 0, 7); c.fill(); c.globalAlpha = 1; }
     if (R.known !== R.k || (R.mode !== 'comes' && R.mode !== 'hangs') || R.has) return;
     const q = R.stop(R.k), left = R.mode === 'comes' ? R.eta / R.flies : 0, x = q.x, y = q.y + 62, ex = x < v.x + 20 ? -1 : x > v.x + v.w - 20 ? 1 : 0, ey = y < v.y + 90 ? -1 : 0;
+    if (!ex && !ey && this.paint) { art.ring(c, x, y + 4, 54, 80, left, t); return; }
     if (!ex && !ey) { c.strokeStyle = C.line; c.lineWidth = 3; c.setLineDash([0.1, 10]); c.beginPath(); c.ellipse(x, y, 40, 66, 0, 0, 7); c.stroke(); c.setLineDash([]); c.strokeStyle = C.gold; c.lineWidth = 4; c.beginPath(); c.ellipse(x, y, 50, 78, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * left); c.stroke(); return; }
     const X = Math.max(v.x + 44, Math.min(v.x + v.w - 44, x)), Y = Math.max(v.y + 150, Math.min(v.y + v.h * 0.6, y));
-    c.fillStyle = 'rgba(38,32,58,0.85)'; c.beginPath(); c.arc(X, Y, 30, 0, 7); c.fill(); c.strokeStyle = C.gold; c.lineWidth = 5; c.beginPath(); c.arc(X, Y, 30, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * left); c.stroke();
+    if (this.paint) { art.spot(c, X, Y, 30); art.ring(c, X, Y, 32, 32, left, t); } else {
+    c.fillStyle = 'rgba(38,32,58,0.85)'; c.beginPath(); c.arc(X, Y, 30, 0, 7); c.fill(); c.strokeStyle = C.gold; c.lineWidth = 5; c.beginPath(); c.arc(X, Y, 30, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * left); c.stroke(); }
     c.save(); c.translate(X, Y - 28); c.scale(0.4, 0.4); this.upside(c, 0, 0, { open: 0, flap: 0, f: 1 }); c.restore();
   }
   /** WHICH FLOWER? How far she hears, and on which side: half a round from her head, just as far as the rule has it (monarch.ts hears). Rings of sound run out from her ear and end at its edge; what lies
    *  under it, and behind her, is plainly outside. As she stirs it fills from her outward; full, she looks up */
   private hearing(c: Ctx, x: number, y: number, t: number) {
     const m = this.m, R = MONARCH.hears, a = m.ear > 0 ? -Math.PI / 2 : Math.PI / 2, half = (r: number) => { c.beginPath(); c.arc(x, y, r, a, a + Math.PI); }, white = m.looks || m.stir > 0.66;
+    if (this.paint) {
+      c.fillStyle = '#ffffff'; c.globalAlpha = 0.09; half(R); c.closePath(); c.fill();
+      if (m.stir > 0) { c.globalAlpha = 0.22; c.fillStyle = white ? '#ffffff' : C.gold; half(R * (m.looks ? 1 : m.stir)); c.closePath(); c.fill(); }
+      c.globalAlpha = 1; for (let i = 0; i < 3; i++) { const u = (t * 0.45 + i / 3) % 1; art.breath(c, x, y, 50 + (R - 50) * u, a, a + Math.PI, 3 - u, 0.6 * Math.min(1, u * 5)); }
+      art.breath(c, x, y, R, a, a + Math.PI, m.stir > 0 ? 6 : 4, 1, !white); return;
+    }
     c.fillStyle = '#ffffff'; c.globalAlpha = 0.1; half(R); c.closePath(); c.fill();
     if (m.stir > 0) { c.globalAlpha = 0.3; c.fillStyle = white ? '#ffffff' : C.gold; half(R * (m.looks ? 1 : m.stir)); c.closePath(); c.fill(); }
     for (let i = 0; i < 3; i++) { const u = (t * 0.45 + i / 3) % 1; c.globalAlpha = 0.5 * Math.min(1, u * 5); c.strokeStyle = '#ffffff'; c.lineWidth = 4 - 2 * u; half(50 + (R - 50) * u); c.stroke(); }
@@ -399,15 +412,17 @@ export class MonarchPiece implements StagePiece {
     const S = this.shown;
     if (S) {
       const X = S.x, Y = S.y, hx = m.x, hy = m.y + 100;
-      for (let i = 0; i < 6; i++) { const w = ((t * 0.9 + i / 6) % 1); c.globalAlpha = S.a * Math.sin(Math.PI * w); c.fillStyle = C.gold; c.beginPath(); c.arc(hx + (X - hx) * w, hy + (Y - hy) * w - 14 * Math.sin(Math.PI * w), 5, 0, 7); c.fill(); }
+      for (let i = 0; i < 6; i++) { const w = ((t * 0.9 + i / 6) % 1); const sx = hx + (X - hx) * w, sy = hy + (Y - hy) * w - 14 * Math.sin(Math.PI * w); if (this.paint) { c.globalAlpha = 1; art.lamp(c, sx, sy, 5, S.a * Math.sin(Math.PI * w)); continue; } c.globalAlpha = S.a * Math.sin(Math.PI * w); c.fillStyle = C.gold; c.beginPath(); c.arc(sx, sy, 5, 0, 7); c.fill(); }
+      if (this.paint) { c.globalAlpha = 1; art.shown(c, X, Y, S.open, S.a, t); } else {
       /* (a light in the flower itself, soft and still: no ring round it) */ const gr = c.createRadialGradient(X, Y, 6, X, Y, S.open ? 88 : 48); gr.addColorStop(0, 'rgba(255, 236, 170, 0.85)'); gr.addColorStop(1, 'rgba(255, 236, 170, 0)'); c.globalAlpha = S.a; c.fillStyle = gr; c.beginPath(); c.arc(X, Y, S.open ? 88 : 48, 0, 7); c.fill();
-      if (S.open) { c.fillStyle = '#ffe9a8'; for (let k = 0; k < 7; k++) { const a = Math.PI * (0.02 + (0.96 * k) / 6); c.beginPath(); c.ellipse(X + Math.cos(a) * 26, Y - 2 + Math.sin(a) * 15, 9, 20, a - Math.PI / 2, 0, 7); c.fill(); } c.fillStyle = '#fff6d8'; c.beginPath(); c.arc(X, Y - 4, 9, 0, 7); c.fill(); }
+      if (S.open) { c.fillStyle = '#ffe9a8'; for (let k = 0; k < 7; k++) { const a = Math.PI * (0.02 + (0.96 * k) / 6); c.beginPath(); c.ellipse(X + Math.cos(a) * 26, Y - 2 + Math.sin(a) * 15, 9, 20, a - Math.PI / 2, 0, 7); c.fill(); } c.fillStyle = '#fff6d8'; c.beginPath(); c.arc(X, Y - 4, 9, 0, 7); c.fill(); } }
       c.globalAlpha = 1;
     }
     if (m.mode === 'hangs' && x > v.x - 320 && x < v.x + v.w + 320) this.hearing(c, x, m.y + MONARCH.head, t);
-    if (!out) { c.strokeStyle = C.gold; c.lineWidth = 6; c.beginPath(); c.ellipse(x, y, 52, 82, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * left); c.stroke(); for (let i = 0; i < 3; i++) { const u = (t * 0.4 + i / 3) % 1; this.note(c, x + 62 + u * 26, y + 10 - u * 60, 22, 1 - u); } return; }
+    if (!out) { if (this.paint) art.ring(c, x, y + 4, 58, 86, left, t); else { c.strokeStyle = C.gold; c.lineWidth = 6; c.beginPath(); c.ellipse(x, y, 52, 82, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * left); c.stroke(); } for (let i = 0; i < 3; i++) { const u = (t * 0.4 + i / 3) % 1; this.note(c, x + 62 + u * 26, y + 10 - u * 60, 22, 1 - u); } return; }
     const X = out < 0 ? v.x + 44 : v.x + v.w - 44, Y = Math.max(v.y + 150, Math.min(v.y + v.h * 0.6, y));
-    c.fillStyle = 'rgba(38,32,58,0.85)'; c.beginPath(); c.arc(X, Y, 32, 0, 7); c.fill(); c.strokeStyle = C.gold; c.lineWidth = 6; c.beginPath(); c.arc(X, Y, 32, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * left); c.stroke();
+    if (this.paint) { art.spot(c, X, Y, 32); art.ring(c, X, Y, 34, 34, left, t); } else {
+    c.fillStyle = 'rgba(38,32,58,0.85)'; c.beginPath(); c.arc(X, Y, 32, 0, 7); c.fill(); c.strokeStyle = C.gold; c.lineWidth = 6; c.beginPath(); c.arc(X, Y, 32, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * left); c.stroke(); }
     c.save(); c.translate(X, Y - 30); c.scale(0.42, 0.42); this.upside(c, 0, 0, { open: 0, flap: 0, reads: m.gives, f: -out as 1 | -1 }); c.restore();
     for (let i = 0; i < 2; i++) { const u = (t * 0.5 + i / 2) % 1; this.note(c, X - out * (30 + u * 26), Y - 30 - u * 26, 20, 1 - u); }
   }
@@ -418,9 +433,9 @@ export class MonarchPiece implements StagePiece {
     //  no ring, no dot: Matt, 10-26 and 10-29; Dot, her feathers and her words, and himself, say it)
     const peeks = this.dream >= 1 && this.held === null && this.r3?.how !== 'on' ? this.m.off - (this.r3 ? this.r3.lap + MONARCH.asleep : this.woke ? 6 : 3.2) : -1, w = peeks > 0 ? Math.max(0, Math.sin(Math.min(1, (peeks % (this.r3 ? this.r3.lap : 6)) / 0.9) * Math.PI)) : 0;
     if (this.dream > 0) this.asleep(c, host, this.dream * (1 - 0.8 * w));
-    if (w > 0.02) drawEyelids(c, v.w, v.h, 1 - 0.6 * w);
+    if (w > 0.02) (this.paint ? art.eyelids : drawEyelids)(c, v.w, v.h, 1 - 0.6 * w);
     // (shut, there is no lid to see any more: the wood is behind it)
-    if (this.dream < 1) drawEyelids(c, v.w, v.h, this.lids * (1 - this.dream));
+    if (this.dream < 1) (this.paint ? art.eyelids : drawEyelids)(c, v.w, v.h, this.lids * (1 - this.dream));
   }
   /** THE WHOLE WOOD, in points of light: every bough, himself, and her. Upright its boughs stand further apart than they do, and as much of it as lies round the two of them */
   private asleep(c: Ctx, host: PieceHost, a: number) {
@@ -429,7 +444,7 @@ export class MonarchPiece implements StagePiece {
     const R3 = this.r3, hung = !R3 && m.perch && (m.mode === 'settles' || m.mode === 'hangs' || m.mode === 'breath'), end = p.x + (p.x - R.x0 > R.x1 - p.x ? -1 : 1) * 640, q = hung || R3 ? { x: m.x, y: m.y } : { x: Math.max(R.x0 + 80, Math.min(R.x1 - 80, end)) + Math.sin(t * 0.8) * 60, y: R.boughs[0].y - 40 + Math.cos(t * 1.1) * 14 };
     const up = !R3 && !this.dreams && m.pages >= 2 && p.y > R.boughs[0].y + 4 ? this.ledge(p) : null, /* (his way up is in the picture too, on whichever side) */ lo = Math.min(p.x, q.x, up ? up.x0 : Infinity), hi = Math.max(p.x, q.x, up ? up.x1 : -Infinity), across = R3 ? R.x1 - R.x0 + 60 : Math.min(R.x1 - R.x0 + 60, Math.max(tall ? 1150 : 1900, hi - lo + (up ? 160 : 420), Math.abs(q.x - p.x) + 420)), k = v.w / across, ky = tall ? (R3 ? (0.62 * v.h) / (R.floor - R.boughs.reduce((o, q) => Math.min(o, q.y), R.floor) + 90) : k * 1.75) : k * 1.15, mid = Math.max(R.x0 - 30 + across / 2, Math.min(R.x1 + 30 - across / 2, (lo + hi) / 2)), top = Math.min(...R.boughs.map((o) => o.y)), X = (x: number) => v.w / 2 + (x - mid) * k, Y = (y: number) => v.h * (tall ? (R3 ? 0.53 : 0.46) : 0.5) + (y - (R.floor + top) / 2) * ky, big = Math.min(1, (tall ? 2 : 1.7) * k);
     c.globalAlpha = a; if (this.paint) art.lids(c, v.w, v.h, t); else { c.fillStyle = '#05060c'; c.fillRect(0, 0, v.w, v.h); }
-    const point = (x: number, y: number, r: number, al: number, f: string) => { c.globalAlpha = a * al; c.fillStyle = f; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
+    const point = (x: number, y: number, r: number, al: number, f: string) => { if (this.paint) { c.globalAlpha = a; art.point(c, x, y, r, al, f === '#8fd0ff'); return; } c.globalAlpha = a * al; c.fillStyle = f; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
     const line = (x0: number, x1: number, y: number, r: number) => { const n = Math.max(2, Math.round((x1 - x0) / 36)); for (let i = 0; i <= n; i++) if (X(x0 + ((x1 - x0) * i) / n) > -4 && X(x0 + ((x1 - x0) * i) / n) < v.w + 4) point(X(x0 + ((x1 - x0) * i) / n), Y(y), r, 0.55 + 0.25 * Math.sin(t * 1.5 + i + y), C.light); };
     line(R.x0, R.x1, R.floor, 2.2); for (const q of R.boughs) line(q.x0, q.x1, q.y, q.row === 2 ? 1.6 : 2.2);
     if (!R3) for (const q of R.perches) point(X(q.x), Y(q.y) + 5, 1.8, 0.7, '#8fd0ff');
@@ -437,9 +452,9 @@ export class MonarchPiece implements StagePiece {
       // (HER ROUND: a line from stop to stop, a light that runs along it the way she flies; where she goes next, a gold ring that runs out as she comes)
       const n = R3.stops.length;
       for (let i = 0; i < n; i++) { if (R3.passes(i)) continue; /* (where she passes by there is no line to it, and its ring is faint) */ const to = R3.after(i), g = R3.stop(i), h = R3.stop(to), on = R3.mode === 'comes' && to === R3.k; for (let j = 1; j < 14; j++) { const w = j / 14, run = Math.max(0, 1 - Math.abs(((t * 0.45) % 1) - w) * 7); point(X(g.x + (h.x - g.x) * w), Y(g.y + 60 + (h.y - g.y) * w - 50 * Math.sin(Math.PI * w)), (on ? 2 : 1.3) + 1.6 * run, (on ? 0.8 : 0.4) + 0.2 * run, '#8fd0ff'); } }
-      for (let i = 0; i < n; i++) { const g = R3.stop(i), next = R3.mode === 'comes' ? i === R3.k : i === R3.then, left = R3.mode === 'comes' ? R3.eta / R3.flies : 1; c.globalAlpha = a * (next ? 1 : R3.passes(i) ? 0.18 : 0.55); c.strokeStyle = next ? C.gold : '#8fd0ff'; c.lineWidth = next ? 4 : 2; c.beginPath(); c.arc(X(g.x), Y(g.y) + 62 * k, next ? 20 : 11, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (next ? left : 1)); c.stroke(); }
+      for (let i = 0; i < n; i++) { const g = R3.stop(i), next = R3.mode === 'comes' ? i === R3.k : i === R3.then, left = R3.mode === 'comes' ? R3.eta / R3.flies : 1; if (this.paint) { c.globalAlpha = 1; const al = a * (next ? 1 : R3.passes(i) ? 0.2 : 0.7); if (next) art.ring(c, X(g.x), Y(g.y) + 62 * k, 22, 22, left, t, al); else art.lamp(c, X(g.x), Y(g.y) + 62 * k, 7, al); continue; } c.globalAlpha = a * (next ? 1 : R3.passes(i) ? 0.18 : 0.55); c.strokeStyle = next ? C.gold : '#8fd0ff'; c.lineWidth = next ? 4 : 2; c.beginPath(); c.arc(X(g.x), Y(g.y) + 62 * k, next ? 20 : 11, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (next ? left : 1)); c.stroke(); }
     }
-    const u = (t % 2) / 2; c.globalAlpha = a * 0.6 * (1 - u); c.strokeStyle = C.light; c.lineWidth = 2; c.beginPath(); c.arc(X(p.x), Y(p.y) - 40 * big, (30 + u * 46) * big * 1.6, 0, 7); c.stroke();
+    const u = (t % 2) / 2; if (this.paint) { c.globalAlpha = 1; art.asleepHere(c, X(p.x), Y(p.y) - 40 * big, big, t, a); } else { c.globalAlpha = a * 0.6 * (1 - u); c.strokeStyle = C.light; c.lineWidth = 2; c.beginPath(); c.arc(X(p.x), Y(p.y) - 40 * big, (30 + u * 46) * big * 1.6, 0, 7); c.stroke(); }
     c.globalAlpha = a;
     c.save(); c.translate(X(p.x), Y(p.y)); c.scale(big, big); if (this.held !== null) { this.hung(c, { ...p, sleepy: { droop: 3, seat: null } }, t, 0, -92, 1); this.bird(c, 0, 8, this.side, host); } else { drawHeroSprite(c, { ...p, x: 0, y: 0, vx: 0, vy: 0, grounded: true, sleepy: { droop: 3, seat: null } }, t); this.bird(c, -p.facing * 3, -82, p.facing as 1 | -1, host); } c.restore();
     // (she folds her wings as he goes under, and then her page is out: she stays. Out of one breath's reach they stay open)
@@ -466,10 +481,10 @@ export class MonarchPiece implements StagePiece {
   private el(c: Ctx, x: number, y: number, r: number, s: number, f: string, o?: string) { c.fillStyle = f; c.beginPath(); c.ellipse(x, y, r, s, 0, 0, 7); c.fill(); if (o) { c.strokeStyle = o; c.lineWidth = 2; c.stroke(); } }
   private poly(c: Ctx, ps: ReadonlyArray<readonly [number, number]>, f: string, o?: string) { c.fillStyle = f; c.beginPath(); ps.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); c.fill(); if (o) { c.strokeStyle = o; c.lineWidth = 2; c.stroke(); } }
   /** hanging from (x, y), head down */
-  private upside(c: Ctx, x: number, y: number, o: Look) { if (this.paint) { art.her(c, x, y, o, true); return; } c.save(); c.translate(x, y); c.rotate(Math.PI); c.translate(-x, -y); this.her(c, x, y, { ...o, ears: -(o.ears ?? 0), looks: -(o.looks ?? 0), f: -o.f as 1 | -1 }); c.restore(); }
+  private upside(c: Ctx, x: number, y: number, o: Look) { if (this.paint) { art.her(c, x, y, o, true, this.now); return; } c.save(); c.translate(x, y); c.rotate(Math.PI); c.translate(-x, -y); this.her(c, x, y, { ...o, ears: -(o.ears ?? 0), looks: -(o.looks ?? 0), f: -o.f as 1 | -1 }); c.restore(); }
   /** upright, her feet at (x, y); `open`: her wings */
   private her(c: Ctx, x: number, y: number, o: Look) {
-    if (this.paint) { art.her(c, x, y, o, false); return; }
+    if (this.paint) { art.her(c, x, y, o, false, this.now); return; }
     const s = o.open, Y = (h: number) => y - h;
     for (const k of [-1, 1]) {
       const r = 22 + s * 78, h = 70 + s * 18 * Math.sin(o.flap), m = (q: readonly [number, number]) => [x + k * q[0], Y(q[1])] as const;
@@ -519,6 +534,8 @@ export class MonarchPiece implements StagePiece {
   }
   private note(c: Ctx, x: number, y: number, s: number, a: number, all = 1) { c.globalAlpha = Math.max(0, a) * all; c.fillStyle = '#d9d2ff'; c.font = `700 ${s}px sans-serif`; c.textAlign = 'center'; c.fillText('♪', x, y); c.globalAlpha = all; }
   private pale = 1;
+  /** the clock of this picture (s): she breathes and blinks by it */
+  private now = 0;
   private bubble(c: Ctx, text: string, x: number, y: number, fill: string, v: PieceHost['view'], /** `y` is its foot, not its middle */ foot = false) {
     // (never under 17 px on the glass, both ways up)
     const s = Math.max(19, (17 * v.w) / (c.canvas?.clientWidth || v.w)), L = s * 1.26;

@@ -133,6 +133,7 @@ function flank(c: G, n: 'left' | 'right', v: View, q: Bough, x: number, top: num
 /** whatever is thick: a stump, a trunk, or an old giant, its moon side lit and the rest gone into the dark */
 export function thick(c: G, v: View, q: Bough, all: readonly Bough[], side: Side) {
   const [x, y, w] = q, h = q[3]!, low = y + h, D = side === 'dream';
+  if (h < 40) { slices(c, D ? 'boughD' : 'boughA', x, y, w); return; } // (a bough one cannot hop up through is a bough: 8-10's second round)
   if (w <= 330) run(c, D ? 'stumpD' : 'stumpA', v, x - 4, w + 8, y, low);
   else {
     const [l, r] = seenSides(q, all);
