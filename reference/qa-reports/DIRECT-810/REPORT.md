@@ -87,6 +87,9 @@ READ-2 had seen nothing of it, and played it whole, upright on Normal and sidewa
 6. **No arrow anywhere** (Matt): the sign at the picture's edge is gone; from her round signs in rounds two and three the triangle is gone, her picture and the ring of her time stay.
 7. The note goes out below and comes up above him, never across him.
 
+**W8-PITCH-1, YES to 3e8be79a5**, with three small ones, cured: the dream of how one gets two waits till he next sleeps long enough, as often as it takes till he has seen it once to its end (on Easy still never); in round three his lids open a crack only after she has been all the way round, for he is reading the map, and in round one every 6 s; and her "not now" was met by a finger that shut his eyes far too early, both ways up (`not-now.jpg`): a bundle seen from behind, no page, no glowing window.
+In round two the flower opens with Dot's feathers, wide at white (`../DIRECT-65-8-2/`); no ring grows out of it.
+
 ## How hard is she? 20 whole plays by a hand that does not know the fight
 `npx tsx tools/inspect/monarchTwenty.mts 20`. **What is assumed of that hand is mine; nobody has measured one**: 0.3 s late, give or take 0.1, up to 25 px off; at her first visit it only looks; the next it gets wrong every second time (its thumb stays on), from then on every tenth; four times in ten it waits for white; by her in the dream it stands about up to 2 s.
 ```

@@ -407,9 +407,9 @@ export class MonarchPiece implements StagePiece {
   /** his lids over all of it, the fireflies too (so on the last layer of all), and behind them the wood */
   private lidded(c: Ctx, host: PieceHost) {
     const v = host.view;
-    // (he sleeps on, and nothing has happened: his lids open a crack by themselves and fall shut again. Sooner the first time; never while he hangs at a perch, where shut is right. NOTHING IS DRAWN FOR HIS THUMB, no finger,
+    // (he sleeps on, and nothing has happened: his lids open a crack by themselves and fall shut again, and not again for 6 s; in round three only after she has been all the way round, for he is reading the map (W8-PITCH-1). Sooner the first time; never while he hangs at a perch, where shut is right. NOTHING IS DRAWN FOR HIS THUMB, no finger,
     //  no ring, no dot: Matt, 10-26 and 10-29; Dot, her feathers and her words, and himself, say it)
-    const peeks = this.dream >= 1 && this.held === null ? this.m.off - (this.woke ? 6 : 3.2) : -1, w = peeks > 0 ? Math.max(0, Math.sin(Math.min(1, (peeks % 3) / 0.9) * Math.PI)) : 0;
+    const peeks = this.dream >= 1 && this.held === null && this.r3?.how !== 'on' ? this.m.off - (this.r3 ? this.r3.lap + MONARCH.asleep : this.woke ? 6 : 3.2) : -1, w = peeks > 0 ? Math.max(0, Math.sin(Math.min(1, (peeks % (this.r3 ? this.r3.lap : 6)) / 0.9) * Math.PI)) : 0;
     if (this.dream > 0) this.asleep(c, host, this.dream * (1 - 0.8 * w));
     if (w > 0.02) drawEyelids(c, v.w, v.h, 1 - 0.6 * w);
     // (shut, there is no lid to see any more: the wood is behind it)
