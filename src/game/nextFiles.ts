@@ -28,8 +28,8 @@ export const askList = (): void => { if (!stored()) void load(); };
 const music = (f: string) => /\.(webm|mp3)$/.test(f);
 /** his idle clips, 3 MB: he shows them only when he has stood for a while (heroClips: warmLateClips), so they come last */
 const idle = (f: string) => /^(idle-yawn|belly-scratch|look-around|wave|cheer)-/.test(f);
-/** three of his clips, 1 MB: the level opens without them (heroClips: SOON_CLIPS) */
-const soon = (f: string) => /^(hurt|push|move-mega)-/.test(f);
+/** three of his clips, 1 MB: the level opens without them, and they come in this order (heroClips: SOON_CLIPS) */
+const soonAt = (f: string) => ['move-mega-', 'push-', 'hurt-'].findIndex((n) => f.startsWith(n)), soon = (f: string) => soonAt(f) >= 0;
 /** of the pieces he stands on, the level's own before what many levels share (4-9's tower stood behind the falls and the props of all World 4): from 0, no other level opens with it, up to nearly 1 */
 const shares = new WeakMap<Lists, number[]>();
 function sharedBy(L: Lists): number[] {
@@ -45,7 +45,7 @@ function sharedBy(L: Lists): number[] {
 export function inOrder(L: Lists, id: string, set: 'normal' | 'easy' = difficulty()): string[][] {
   const g = (L.levels[id] ?? []).map((q) => q.map((i) => L.files[i]).filter(Boolean)), open = g[set === 'easy' ? 1 : 0] ?? [], other = [...(g[2] ?? []), ...(g[set === 'easy' ? 0 : 1] ?? [])].filter((f, i, all) => !open.includes(f) && all.indexOf(f) === i);
   const rank = new Map(L.files.map((f, i) => [f, (L.rank?.[i] ?? 0) + sharedBy(L)[i]])), first = open.filter((f) => !music(f) && !idle(f) && !soon(f)), all = [...open, ...other];
-  return [first.map((f, i) => [f, i] as const).sort(([f, i], [q, k]) => rank.get(f)! - rank.get(q)! || i - k).map(([f]) => f), [...all.filter(soon), ...all.filter(music)], other.filter((f) => !music(f) && !idle(f) && !soon(f)), all.filter(idle)];
+  return [first.map((f, i) => [f, i] as const).sort(([f, i], [q, k]) => rank.get(f)! - rank.get(q)! || i - k).map(([f]) => f), [...all.filter(soon).sort((f, q) => soonAt(f) - soonAt(q)), ...all.filter(music)], other.filter((f) => !music(f) && !idle(f) && !soon(f)), all.filter(idle)];
 }
 
 /** the files that are in (or on their way) this session, by name */

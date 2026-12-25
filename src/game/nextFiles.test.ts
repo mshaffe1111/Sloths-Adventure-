@@ -27,6 +27,9 @@ test('THE FLOOR BEFORE THE FOREST (the lead, 12-24): what he stands on and Pokey
 test('and of what he stands on, the level\'s own pieces before the ones many levels share', () => {
   const Q = { files: ['shared-1.webp', 'own-2.webp', 'ground-3.webp'], rank: [1, 1, 0], levels: { '4-9': [[0, 1, 2], [0, 1, 2], []], '4-8': [[0, 2], [0, 2], []] } }; assert.deepEqual(inOrder(Q, '4-9', 'normal')[0], ['ground-3.webp', 'own-2.webp', 'shared-1.webp']);
 });
+test('the three clips after the opening: the mega blow, the lean, the rub of his head; the music after them', () => {
+  const files = ['stage.bed-1.webm', 'hurt-2.webp', 'push-3.webp', 'move-mega-4.webp', 'floor-5.webp']; assert.deepEqual(inOrder({ files, levels: { '1-1': [[1, 2, 3, 4], [1, 2, 3, 4], [0]] } }, '1-1', 'normal').slice(0, 2), [['floor-5.webp'], ['move-mega-4.webp', 'push-3.webp', 'hurt-2.webp', 'stage.bed-1.webm']]);
+});
 test('no sound is asked for while a picture is on its way; nothing is asked for twice; ready once what it opens with is in', async () => {
   forget(L); const o = line(20), p = fetchNext('7-5'); await sleep(8); assert.deepEqual(o.asked, ['a-1.webp', 'b-4.webp']); assert.equal(await p, true); assert.ok(!o.asked.includes('c-5.webp')); await sleep(120); assert.deepEqual(o.asked, ['a-1.webp', 'b-4.webp', 'stage.bed-2.webm', 'c-5.webp', 'idle-yawn-3.webp']);
   await fetchNext('7-5'); await fetchNext('7-6'); await sleep(80); assert.deepEqual(o.asked.slice(5).sort(), ['n1-6.webp', 'n2-7.webp', 'next.bed-8.webm'], 'and of the next one only what is new');

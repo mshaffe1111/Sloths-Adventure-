@@ -23,7 +23,7 @@ test('the opening waits for none of them; every clip he moves by it does', () =>
   const urls = plainUrls(['hero-clips']);
   for (const n of LATE_CLIPS) assert.ok(!urls.includes(heroClipUrl(n)), n);
   for (const n of ['move-run', 'move-walk', 'move-climb', 'move-jab', 'teeter']) assert.ok(urls.includes(heroClipUrl(n)), n);
-  assert.deepEqual([...SOON_CLIPS], ['hurt', 'push', 'move-mega']);
+  assert.deepEqual([...SOON_CLIPS], ['move-mega', 'push', 'hurt'], 'in this order (the lead): the blow, the lean, the rub');
   for (const n of SOON_CLIPS) assert.ok(!urls.includes(heroClipUrl(n)), n);
   assert.deepEqual([...LATE_CLIPS], [...IDLE_CLIPS, 'cheer']);
 });
