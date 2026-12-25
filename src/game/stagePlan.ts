@@ -46,9 +46,18 @@ export interface StageSpec {
   untimed?: true;
   /** no trail in the HUD (types.ts LevelConfig.noTrail) */
   noTrail?: true;
+  /** its own word and small picture on the map (types.ts LevelConfig.map). Unset, those of its kind */
+  map?: import('./types.ts').MapWord;
 }
 
 const S = (type: StageSpec['type'], name: string, desc?: string, goal?: number): StageSpec => ({ type, name, desc, goal });
+
+/** WORLD 8 ON THE MAP, 8-1 to 8-9 (the lead, 12-25): nothing in it is a sprint */
+const W8_MAP: ReadonlyArray<import('./types.ts').MapWord> = [
+  { word: 'Last light', icon: 'leaf' }, { word: 'Dreaming', icon: 'flower' }, { word: 'Catch me', icon: 'paw' },
+  { word: 'Small lights', icon: 'sparkle' }, { word: 'Moth ride', icon: 'glide' }, { word: 'Long glide', icon: 'glide' },
+  { word: 'Bedtime', icon: 'home' }, { word: 'Lullaby', icon: 'moon' }, { word: 'Quiet walk', icon: 'fern' },
+];
 
 /** stages 1-9 of each world (the tenth is the guardian's lair) */
 export const STAGE_PLAN: Record<number, StageSpec[]> = {
@@ -193,7 +202,7 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     { ...S('sprint', "The Golem's Hall", 'Get all four of you through the hall.'), travel: 'stay', end: 'all four through the\u00a0hall' },
   ],
   // ACT III · THE IRON ROAD
-  8: [
+  8: ([
     // (8-1 is a direct level (direct/level81.ts): the hill's shadow comes after him, and the great leaves fold in it; the shrine alone opens its exit)
     { ...S('sprint', 'As the Light Goes', 'The sun is going down. Stay in what is left of it.'), end: 'stay in the sun', untimed: true },
     S('harvest', 'Night Blooms', 'Gather the pale night blooms by firefly light.'),
@@ -207,7 +216,7 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     // (8-8 is a direct level, direct/level88.ts: three trees put to bed, and it ends by itself when he sleeps; its third star is for the petals that hop out of the beds)
     { ...S('stealth', 'Light Sleepers', 'The whole tree is up. Put them all to bed.'), untimed: true, travel: 'stay', end: 'put the whole tree to\u00a0bed' },
     S('gauntlet', "Monarch's Wood", "Fight through the Monarch's wood and reach the shrine."),
-  ],
+  ] as StageSpec[]).map((q, i): StageSpec => ({ ...q, map: W8_MAP[i] })),
   9: [
     S('sprint', 'Pepper Air', 'Run through the hot, peppery air of the volcanic jungle.'),
     S('ascent', 'Rising Heat', 'Climb the warm ledges up the volcano.'),

@@ -14,7 +14,7 @@ import { Plaque } from './KitParts.tsx';
 import { SaveLoadDialog } from './SaveLoadDialog.tsx';
 import { HeroPose } from './HeroPose.tsx';
 import { KitPiece } from './icons/index.tsx';
-import { PaintedIcon, paint } from './icons/PaintedIcon.tsx';
+import { PaintedIcon, paint, type PaintedName } from './icons/PaintedIcon.tsx';
 import { Crest } from './icons/Crest.tsx';
 import { stageTypeInfo } from './icons/stageTypes.ts';
 import { MEECA_STAGE_ID } from '../game/extraStages.ts';
@@ -296,7 +296,7 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                 className={`map-node ${open ? (lvl.completed ? 'done' : 'ready') : 'locked'} ${isBoss ? 'boss' : ''} ${sel ? 'sel' : ''} ${isNext ? 'next' : ''}`}
                 data-type={lvl.objectiveType}
                 style={{ left: p.x - size / 2, top: p.y - size / 2, width: size, height: size, ['--i' as string]: i }}
-                aria-label={`Stage ${lvl.id}: ${lvl.name}, ${type.label}${lvl.completed ? `, ${lvl.stars} stars` : open ? '' : ', locked'}`}
+                aria-label={`Stage ${lvl.id}: ${lvl.name}, ${lvl.map?.word ?? type.label}${lvl.completed ? `, ${lvl.stars} stars` : open ? '' : ', locked'}`}
               >
                 {isBoss ? (
                   <Crest world={lvl.worldIndex} size={size} locked={!open} className="map-crest" />
@@ -331,9 +331,9 @@ export const WorldMap: React.FC<WorldMapProps> = ({
             {picked.miniIndex === 10 && <Crest world={picked.worldIndex} size={50} locked={!pickedOpen} className="map-card-crest" />}
             <div className="min-w-0 flex-1">
               <div className="wm-card-k">
-                {picked.miniIndex !== 10 && <PaintedIcon name={paint(stageTypeInfo(picked.objectiveType).icon)} size={20} />}
+                {picked.miniIndex !== 10 && <PaintedIcon name={(picked.map?.icon as PaintedName | undefined) ?? paint(stageTypeInfo(picked.objectiveType).icon)} size={20} />}
                 <span>
-                  Stage {picked.id} &middot; {stageTypeInfo(picked.objectiveType).label}
+                  Stage {picked.id} &middot; {picked.map?.word ?? stageTypeInfo(picked.objectiveType).label}
                 </span>
               </div>
               <div className="wm-card-name">{picked.name}</div>

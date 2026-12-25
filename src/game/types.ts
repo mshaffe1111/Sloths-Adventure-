@@ -80,6 +80,9 @@ export interface WorldInfo {
   ambientType: 'gentle_breeze' | 'river_flow' | 'deep_cave' | 'waterfall' | 'tropical_birds' | 'swamp_croaks' | 'ancient_echo' | 'twilight_crickets' | 'volcanic_hum' | 'thunderstorm';
 }
 
+/** a stage's own word on the map, and one of the painted icons (components/icons/PaintedIcon.tsx PAINTED_NAMES; mapWord.test.ts holds it to them) */
+export interface MapWord { word: string; icon: string }
+
 export interface LevelConfig {
   worldIndex: number; // 1-10
   miniIndex: number;  // 1-10
@@ -94,6 +97,8 @@ export interface LevelConfig {
   objectiveType: ObjectiveType;
   /** what its card asks for in the level's own words, after "This stage:", where it is not the shrine ("all four through the hall") */
   goalWords?: string;
+  /** what the map says beside its number, where the word of its kind would be untrue ("Sprint" on a level nobody runs in): the kind goes on choosing the music and the door (the lead, 12-25) */
+  map?: MapWord;
   /** (ENG-W6HERD) no trail in the HUD: nothing here is walked along to its end, the level shows itself how far he is */
   noTrail?: true;
   targetCount: number;

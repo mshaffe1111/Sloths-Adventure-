@@ -11,7 +11,7 @@ export const COMING: ReadonlyArray<readonly [id: string, name: string]> = [
 ];
 export interface MapName { id: string; name: string; goal: string; kind: string; lair: boolean }
 export function mapNames(): MapName[] {
-  const now = generateAllLevels().map((l) => ({ id: l.id, name: l.name, goal: stageDescription(l, 'normal'), kind: stageTypeInfo(l.objectiveType).label, lair: l.miniIndex === 10 }));
+  const now = generateAllLevels().map((l) => ({ id: l.id, name: l.name, goal: stageDescription(l, 'normal'), kind: l.map?.word ?? stageTypeInfo(l.objectiveType).label, lair: l.miniIndex === 10 }));
   return [...now, ...COMING.map(([id, name]) => ({ ...now.find((l) => l.id === id)!, name }))];
 }
 /** the ten worlds' names, for the log at the top */
