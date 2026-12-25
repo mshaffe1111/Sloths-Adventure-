@@ -4784,6 +4784,7 @@ export class GameEngine {
     if (isWin && !this.isGameOver && this.exitTotemReached && !this.currentStage.endsSelf && heroClipsEnabled() && hasClip('cheer')) {
       if (p.cheerAt === undefined) {
         p.cheerAt = this.gameTime;
+        if (this.pieces.some((q) => q.softly)) p.cheerSoft = true;
         this.cheerX = p.x;
       }
       if (this.gameTime - p.cheerAt < CHEER_SECONDS) {
@@ -6529,7 +6530,7 @@ export class GameEngine {
     // (he is in the door: its "Touch the door!" is done, sanctuaryDoor.ts doorCallShown; ENG-34L)
     if (this.exitItemRef) this.exitItemRef.touched = true;
     // (a short chime here; the full victory sting plays when the Stage Cleared card lands, StatusModals.tsx, SN-5)
-    if (door) sound.playExitChime();
+    if (door && !this.pieces.some((q) => q.softly)) sound.playExitChime();
     buzz('clear');
     // (a piece's exit moment starts here: 3-4's replay of his song, ENG-34D; a fresh input from now is a tap that ends it)
     if (this.pieces.length) {

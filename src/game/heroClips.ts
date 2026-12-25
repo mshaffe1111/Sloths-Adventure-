@@ -39,6 +39,8 @@ export const IDLE_WAIT = 4;
 export const IDLE_REST = 5;
 /** how long the cheer at the exit holds the stage open before it clears */
 export const CHEER_SECONDS = 1.9;
+/** the wave in its place (PlayerState.cheerSoft) starts on this frame: he has turned to us already, his paw is on its way up */
+const WAVES_FROM = 9;
 
 // (each sheet held decoded for good, an ImageBitmap: heldSheet.ts, PERFORMANCE-RULES §2.12. As plain pictures they were decoded into the
 // browser's cache at the stage's start and thrown out of it again on a stage with many sheets, so a clip's first draw decoded its sheet on
@@ -363,6 +365,7 @@ export function clipPick(p: PlayerState, time: number, ev: ClipCalm): ClipFrame 
   if (time < lastTime) resetHeroClips(); // the stage restarted
   lastTime = time;
   // the cheer at the exit plays whatever else is going on
+  if (p.cheerAt !== undefined && p.cheerSoft && hasClip('wave')) return frameOf('wave', WAVES_FROM + Math.floor((time - p.cheerAt) * HERO_CLIPS.wave.fps));
   if (p.cheerAt !== undefined && hasClip('cheer')) {
     const c = HERO_CLIPS.cheer;
     return frameOf('cheer', Math.floor((time - p.cheerAt) * c.fps));

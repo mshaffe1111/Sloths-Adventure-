@@ -3,6 +3,15 @@
 On Matt's phone: the fifth hash, 7:16 PM, code `2a9d450144951fb69a2edbb18e5c0d0ad9dd1605` on t-eng-swim. The section just below is newer and not on his phone. Page: `python3 tools/testlink/build.py --toy w86`. It opens on the PLAIN GRAY SKETCH (no paint, no bar, no hearts); the switch has six empty waves, landing alone, on and on, and the whole flight on the painted wood for the workshop.
 Pictures: `last-bed.webp` (from the last crest to the end, both ways up), `dips-sideways.webp` (the two dips with sleepers, the phone turned), `sketch-upright.webp`, `sketch-sideways.webp`, `whole-upright.webp` (painted, the big shadow still a butterfly in it), `parachute.jpg`. Numbers: `hands.txt`.
 
+## Nobody is woken: he is quiet, and World 8's plants are off (9:52 PM)
+The lead on `ending.webp`: he stands there as if he were shouting. Pictures: `ending.webp` (new, gray and painted).
+- **It was a yawn,** the big one he does when he has stood still for four seconds. The game never counted his flying as moving, so he yawned the moment he came down, on any crown. He stays awake and quiet all through 8-6 now, and turns to the little one as the leaf comes down on it.
+- **At the door he waves, his mouth shut,** where he cheers everywhere else, to twelve pairs of eyes; the door does not chime, it is three small notes; and World 8's line there ("One more branch behind you.") is not said. "Touch the door!" still stands on the door, as in every level.
+- **No loud thing but a fall:** the chime on the last bed is three notes of World 8's scale; when they wake, two low notes too near each other instead of the punch. The thump stays: it is what wakes them.
+- **World 8's plants are off** (`grows: []`, ENG-W89's 3a5650f91, taken over as it is). Painted, the wood itself is the floor now: the roots and flowers that stuck out of the leaves at the brink and by the last bed came with World 8's painted ground under them. Left: the blue mushrooms and roots INSIDE the rock at the foot; they go when the foot is painted.
+- Other levels: the wave, the silent door and the quiet notes only where a piece says `softly`, and only this one does.
+- Tests: 38 files 366 pass, 0 fail (one new: nothing in this piece may cheer, chime or punch); ENG-W89's own 3, the great bird's and the hero's clips pass.
+
 ## ART-W6's paint is in: the great trunk, the bed, the bough, the far tree (9:45 PM)
 cf2a8ae56 joined on a4bae4265. `painted-upright.webp`, `painted-sideways.webp` are new: the same flight from the brink to the door.
 - **The bough moves right:** seen frame by frame at the first family. It gives a little as he stands on it, whips up under him as he leaps, swings out in about a second.

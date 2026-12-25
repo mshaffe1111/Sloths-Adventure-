@@ -6,13 +6,14 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { bedsOn, crestsOf, keepOf, newFlight, riseOf, SWOOP, swoopFaults, swoopStep, treetops, type SwoopEvent, type SwoopRow, type Wave } from './swoop.ts';
 import { AHEAD, shadowAt, wayOver } from './swoopShadow.ts';
 import { SwoopPiece } from './pieces/swoopPiece.ts';
 import { BREATH, Lungs } from './swoopBreath.ts';
 import { inWindow, QUIET } from './swoopQuiet.ts';
 import type { PieceHost } from './stagePiece.types.ts';
-import { swoopRow } from './direct/swoopHarness.ts';
+import { swoopRow, swoopToyLayout } from './direct/swoopHarness.ts';
 import { TouchGestures } from './touchGestures.ts';
 import type { ThumbReader } from './thumbs.ts';
 import { ENDS } from './swoopEnds.ts';
@@ -303,6 +304,12 @@ test('the way on: his legs are his own till he takes the leaf at the brink, then
     assert.ok(q.crest === 1 && q.lost === 0, `crest ${q.crest}, lost ${q.lost}`); assert.equal(q.comesIn(), 0);
   };
   from((t) => t > 1.2); for (const [off, on] of [[0.2, 0.2], [0.5, 0.3], [0.9, 0.2], [0.3, 1.2]]) from((t) => t % (off + on) >= off);
+});
+test('nobody is woken but by a fall: no cheer, no chime, no punch in it, the only loud thing is a thump; and he does not yawn, arms up, as he comes down among them (the lead, 12-24)', () => {
+  assert.equal(new SwoopPiece(WHOLE).softly, true); const src = fs.readFileSync(new URL('./pieces/swoopPiece.ts', import.meta.url), 'utf8');
+  assert.deepEqual([...src.matchAll(/sound\.play(\w+)\(/g)].map((m) => m[1]).filter((w) => /Chime|Punch|Victory|Sting|Cheer|Pickup$/.test(w) && w !== 'LeafPickup'), []);
+  assert.ok([...src.matchAll(/playLand\(([\d.]+)\)/g)].every((m) => Number(m[1]) <= 0.4)); assert.match(src, /stayAwake\(host\.t\);\n    if \(this\.done\) return;/);
+  for (const w of ['whole', 'level', 'painted'] as const) assert.deepEqual(swoopToyLayout('normal', w).grows, []);
 });
 test('the first hold with the leaf in his paw flies him, however his thumbs come to be there: real fingers through the touch layer (W8-PITCH-2: "the first hold does nothing")', () => {
   type Do = ['down' | 'move' | 'up', number, number]; // (what, which finger, s since he took the leaf; before 0: on the way)

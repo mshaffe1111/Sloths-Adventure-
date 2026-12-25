@@ -57,11 +57,14 @@ export function swoopRow(what: SwoopWay = 'six'): SwoopRow {
 }
 export function swoopToyLayout(_s: Setting, what: SwoopWay = 'whole'): DirectLayout {
   const row = swoopRow(what), c = crestsOf(row), end = c[c.length - 1], foot = row.foot, low = Math.max(foot?.y ?? -Infinity, ...c.map((q) => q.y)), width = (foot?.x ?? end.x + end.flat[1]) + 1100;
+  // (painted, the wood itself is the floor, swoopArt.ts draws it: no block of World 8's ground under the leaves, with its roots and flowers sticking out of them)
   return {
     width, height: low + 1500, spawn: row.walk ? { x: X - 900, floor: Y + 70 } : { x: X - 30, floor: Y }, exit: foot ? { x: foot.x + 640, floor: foot.y } : { x: end.x + end.flat[1] + 320, floor: end.y },
     ...(row.hill && !foot ? { endsSelf: true as const } : {}),
+    // (treetops, and the dark foot of a wood: nothing of World 8's glows or grows there)
+    grows: [],
     // (A PLAIN GRAY SKETCH: nothing goes to Matt with a stand-in on a painted ground; 'painted' is the workshop's)
     ...(what === 'painted' ? {} : { gray: 'night' as const }),
-    beats: [{ name: 'over the treetops', x0: 0, x1: width, floors: [...(row.walk ? [{ x0: 0, x1: X - 610, y: Y + 70, style: 'moss_stone' as const }, { x0: X - 610, x1: X - 370, y: Y + 14, style: 'moss_stone' as const }, { x0: X - 370, x1: X - 270, y: Y + 110, style: 'moss_stone' as const }, { x0: X - 270, x1: X + 20, y: Y, style: 'moss_stone' as const }] : [{ x0: 0, x1: X + 20, y: Y, style: 'moss_stone' as const }]), { x0: end.x - end.flat[0] + 8, x1: foot ? end.x + end.flat[1] + 60 : width, y: end.y, style: 'moss_stone' as const }, ...(foot ? [{ x0: foot.x - 900, x1: width, y: foot.y, style: 'moss_stone' as const }] : [])], swoop: row }],
+    beats: [{ name: 'over the treetops', x0: 0, x1: width, floors: [...[...(row.walk ? [{ x0: 0, x1: X - 610, y: Y + 70, style: 'moss_stone' as const }, { x0: X - 610, x1: X - 370, y: Y + 14, style: 'moss_stone' as const }, { x0: X - 370, x1: X - 270, y: Y + 110, style: 'moss_stone' as const }, { x0: X - 270, x1: X + 20, y: Y, style: 'moss_stone' as const }] : [{ x0: 0, x1: X + 20, y: Y, style: 'moss_stone' as const }]), { x0: end.x - end.flat[0] + 8, x1: foot ? end.x + end.flat[1] + 60 : width, y: end.y, style: 'moss_stone' as const }].map((f) => (what === 'painted' ? { ...f, kit: true as const } : f)), ...(foot ? [{ x0: foot.x - 900, x1: width, y: foot.y, style: 'moss_stone' as const }] : [])], swoop: row }],
   };
 }
