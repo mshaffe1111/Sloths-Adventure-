@@ -29,9 +29,9 @@ export const painted = (): boolean => { const a = S.load(), b = pic(FAR), c = pi
 
 /** FROM ONE COLOUR DOWN INTO ANOTHER, made once and stretched: no gradient is made in a frame (tools/perf/limits.json: two at the most) */
 const ramps = new Map<string, HTMLCanvasElement>();
-function ramp(c: G, from: string, to: string, x: number, y: number, w: number, h: number, /** only from here to here of it (0 to 1) */ a = 0, b = 1, /** all of the change is over so far down */ done = 1) {
+function ramp(c: G, from: string, to: string, x: number, y: number, w: number, h: number, /** only from here to here of it (0 to 1) */ a = 0, b = 1) {
   const key = `${from}|${to}`; let q = ramps.get(key);
-  if (!q) { q = document.createElement('canvas'); q.width = 2; q.height = 256; const g = q.getContext('2d'); if (g) { const f = g.createLinearGradient(0, 0, 0, 256); f.addColorStop(0, from); f.addColorStop(done, to); f.addColorStop(1, to); g.fillStyle = f; g.fillRect(0, 0, 2, 256); } ramps.set(key, q); }
+  if (!q) { q = document.createElement('canvas'); q.width = 2; q.height = 256; const g = q.getContext('2d'); if (g) { const f = g.createLinearGradient(0, 0, 0, 256); f.addColorStop(0, from); f.addColorStop(1, to); g.fillStyle = f; g.fillRect(0, 0, 2, 256); } ramps.set(key, q); }
   if (w > 0 && h > 0) c.drawImage(q, 0, a * 256, 2, Math.max(0.5, (b - a) * 256), x, y, w, h);
 }
 /** a column that meets itself, from `top` on, `w` wide: only what is seen of it */
@@ -89,15 +89,21 @@ function seenSides(q: Bough, all: readonly Bough[]): readonly [number, number] {
   const low = q[1] + q[3]!, by = (x: number, right: boolean) => { let y = low; for (const o of all) if (o !== q && o[3] !== undefined && Math.abs((right ? o[0] : o[0] + o[2]) - x) < 4 && o[1] < y && o[1] + o[3] > q[1] + 40) y = Math.max(q[1], o[1]); return y; };
   sides.set(q, (s = [by(q[0], false), by(q[0] + q[2], true)])); return s;
 }
+const deepWood: { c: HTMLCanvasElement | null; of: HTMLCanvasElement | null } = { c: null, of: null }, DEEP = 420, NIGHT = 'rgba(5, 9, 26, 0.84)';
+function tiles(c: G, pic: HTMLCanvasElement, pw: number, ph: number, x0: number, x1: number, y0: number, y1: number) {
+  const k = pic.width / pw;
+  for (let ty = Math.floor(y0 / ph) * ph; ty < y1; ty += ph) for (let tx = Math.floor(x0 / pw) * pw; tx < x1; tx += pw) {
+    const u0 = Math.max(tx, x0), u1 = Math.min(tx + pw, x1), w0 = Math.max(ty, y0), w1 = Math.min(ty + ph, y1);
+    c.drawImage(pic, (u0 - tx) * k, (w0 - ty) * k, (u1 - u0) * k, (w1 - w0) * k, u0, w0, u1 - u0 + 0.5, w1 - w0 + 0.5);
+  }
+}
+/** the old giants' wood: deeper down it is darker, till it is all night (that wood is made once, and laid as it is) */
 function wood(c: G, v: View, xa: number, xb: number, ya: number, yb: number, top: number) {
   const p = S.part('wall'), x0 = Math.max(xa, v.x - 40), x1 = Math.min(xb, v.x + v.w + 40), y0 = Math.max(ya, v.y - 40), y1 = Math.min(yb, v.y + v.h + 40); if (!p || x1 <= x0 || y1 <= y0) return;
-  const k = p.c.width / p.w;
-  for (let ty = Math.floor(y0 / p.h) * p.h; ty < y1; ty += p.h) for (let tx = Math.floor(x0 / p.w) * p.w; tx < x1; tx += p.w) {
-    const u0 = Math.max(tx, x0), u1 = Math.min(tx + p.w, x1), w0 = Math.max(ty, y0), w1 = Math.min(ty + p.h, y1);
-    c.drawImage(p.c, (u0 - tx) * k, (w0 - ty) * k, (u1 - u0) * k, (w1 - w0) * k, u0, w0, u1 - u0 + 0.5, w1 - w0 + 0.5);
-  }
-  // (and deeper down it is darker)
-  ramp(c, 'rgba(5, 9, 26, 0.12)', 'rgba(5, 9, 26, 0.84)', x0, y0, x1 - x0, y1 - y0, (y0 - top) / 4600, (y1 - top) / 4600, 420 / 4600);
+  if (deepWood.of !== p.c) { const q = document.createElement('canvas'); q.width = p.c.width; q.height = p.c.height; const g = q.getContext('2d'); if (g) { g.drawImage(p.c, 0, 0); g.fillStyle = NIGHT; g.fillRect(0, 0, q.width, q.height); } deepWood.c = q; deepWood.of = p.c; }
+  const m = Math.min(y1, Math.max(y0, top + DEEP));
+  if (deepWood.c && y1 > m) tiles(c, deepWood.c, p.w, p.h, x0, x1, m, y1);
+  if (m > y0) { tiles(c, p.c, p.w, p.h, x0, x1, y0, m); ramp(c, 'rgba(5, 9, 26, 0.12)', NIGHT, x0, y0, x1 - x0, m - y0 + 0.5, (y0 - top) / DEEP, (m - top) / DEEP); }
 }
 /** the edge of the other world as it grows: light, and no line drawn with a compass */
 export function rim(c: G, x: number, y: number, r: number) {

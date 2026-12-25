@@ -379,6 +379,9 @@ export class DreamPiece implements StagePiece {
   get takesTap(): (() => void) | undefined { return this.hangs ? () => {} : undefined; }
   respawn(host: PieceHost) { this.hangs = null; this.off = 0; host.player.grips = undefined; }
 
+  /** it paints the whole view: nothing of the world's own backdrop is drawn under it (it was drawn and covered, 2.3 screens of image a frame) */
+  coversTo(host: PieceHost): number | undefined { return this.row.bare ? undefined : host.view.y + host.view.h + 200; }
+
   draw(c: Ctx, layer: PieceLayer, host: PieceHost) {
     const v = host.view;
     if (layer === 'screen') {
@@ -594,7 +597,7 @@ export class DreamPiece implements StagePiece {
   }
   /** beside the door, in the dark, once it has made room: two huge orange eyes (8-3's) */
   private eyes(c: Ctx) {
-    const D = this.row.doze, u = Math.min(1, (this.room - TAPIR.looks) / 0.4); if (!D || u <= 0) return;
+    const D = this.row.doze, s = this.room - TAPIR.looks, u = Math.min(1, s / 0.35, (TAPIR.eyes - s) / 0.3); if (!D || s <= 0 || u <= 0) return;
     for (const d of [-62, 62]) { const x = D.eyes[0] + d, y = D.eyes[1]; c.fillStyle = '#ff9a2e'; c.beginPath(); c.ellipse(x, y, 52, 52 * u, 0, 0, 7); c.fill(); c.fillStyle = '#14141c'; c.beginPath(); c.ellipse(x - 12, y + 6 * u, 19, 21 * u, 0, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(x - 18, y - 4 * u, 5 * u, 0, 7); c.fill(); }
   }
   /** DOT by the first flower, wings folded. He yawns as he takes hold (a breath out of him), and a second later so does she */

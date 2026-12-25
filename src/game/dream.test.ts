@@ -341,7 +341,7 @@ test('the very end: it lies before the door, a rock till he comes; it looks at h
   const t = level(), D = t.h.row.doze!, W = t.h as unknown as { set(host: unknown, w: string): void; woke: boolean }, q = () => t.sim.platforms.find((o) => o.id === t.h.row.tapirId)!;
   t.h.hangs = null; W.woke = true; Object.assign(t.h.tapir!, { x: D.x, y: D.y }); W.set(t.sim.e, 'awake');
   t.sim.stand(D.x - 500, D.y); t.run(2); assert.ok(t.h.room < 0 && t.exit() > 1e5 && Math.abs(q().x + TAPIR.w / 2 - D.x) < 1);
-  let last = 0, opened = 0; for (let i = 0; i < 240 && !opened; i++) { t.sim.frame({ right: true }); const x = t.h.tapir!.x; assert.ok(x >= last - 0.01); last = x; if (t.exit() < 1e5) { opened = t.sim.p.x; assert.ok(t.h.room >= TAPIR.looks + 1.4, 'the eyes have not looked yet'); } }
+  let last = 0, opened = 0; for (let i = 0; i < 240 && !opened; i++) { t.sim.frame({ right: true }); const x = t.h.tapir!.x; assert.ok(x >= last - 0.01); last = x; if (t.exit() < 1e5) { opened = t.sim.p.x; assert.ok(t.h.room >= TAPIR.looks + TAPIR.eyes, 'the eyes have not looked and shut yet'); } }
   assert.ok(opened > 0 && opened < t.exit() - 30, `the door opened with him at ${opened}, it stands at ${t.exit()}`);
   t.run(3); assert.ok(Math.abs(t.h.tapir!.x - D.to) < 1); assert.equal(t.h.log.filter((o) => o.what === 'tapir opens one eye').length, 1);
 });
