@@ -1,0 +1,14 @@
+import sys
+t=sys.argv[1]; s=open(t+'/tools/inspect/riverRide.test.ts').read()
+i=s.index("test('the fixture: one deep log river"); h=s[:i].replace("import test from 'node:test';\n","")
+h+="""
+import fs from 'node:fs';
+const OUT='/tmp/claude-0/s/017655336675/scratchpad/pn/', B=process.argv[2], part=+process.argv[3], of=+process.argv[4]; void assert; void SEED; void crossed; void told; void firstTimer; void castRun;
+for (let seed=1+part; seed<=40; seed+=of) for (const [what,k,key,runs] of [['ride',kitOf('deep'),'ride',RUNS],['handed',kitOf('long'),'handed',[['child','normal']]]] as any) {
+  const o=`${OUT}${B}-${what}-${seed}.json`; if (fs.existsSync(o)) continue;
+  let st: any; try { st = buildGen2Stage({ config: cfg, kit: k, seed, difficulty: 'normal' }); } catch { fs.writeFileSync(o,'null'); continue; }
+  if (st.gen2.errors?.length || st.rivers?.filter((r: any) => r.speed > 0).length !== 1) { fs.writeFileSync(o,'null'); continue; }
+  const r: any = {}; for (const on of [true,false]) { (SKILLS as any)[key]=on; r[on?'on':'off']=runs.map(([t,s]: any)=>{ const q=ride(t,s,seed,k); return { who:t+' '+s, lives: atRiver(q)?.lives ?? null, end:q.end, handed:q.handed }; }); } (SKILLS as any)[key]=true; fs.writeFileSync(o,JSON.stringify(r)); }
+process.exit(0);
+"""
+open(t+'/tools/inspect/zz_plant.mts','w').write(h)

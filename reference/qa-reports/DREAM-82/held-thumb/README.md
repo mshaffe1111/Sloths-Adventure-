@@ -1,3 +1,28 @@
+# 11:23 PM, 12-24: CLOSED FOR THE NIGHT. UNFINISHED: nothing of this may be joined yet
+
+**The hash: 5006833d8c9b3fa4d22b0a571a2d2141f4c765bf** (`held-thumb-4.bundle`, branch `lift-again-2`; needs ba7b38f7f52df578a533ee403cdec70e392f3f44 from t-eng-stepfoot). The game's code in it is that of 3fd33492688b10f956dc29d83ff044d556daca41; the two commits after it change tests only.
+
+**The 716 files, by name in `716-files.txt`, run on 3fd334926:** 676 green, 3 red, 37 not run.
+- The 3 red are scripts that hold an old push, and each is green, run by itself, on the hash above: directLevel51 (5-1's pool; the lead's ruling), fireflies and hornRow (they listen for words, and who holds on is now told to push again; the scripts lift).
+- Of the 37 not run nearly all are bot files. Four planted tests in them are red for sure: riverRide 7, 16, 22 and padRide 24.
+
+**The four skills, off against on, old game against cured** (`four-skills.txt`, `.json`; the cured side at 9ed9d024b). Lives lost at the river, summed over the 13 odd seeds from 1 to 25. HALF A TABLE: no ruling can rest on it.
+| Skill | Old, on | Old, off | Cured, on | Cured, off |
+|---|---|---|---|---|
+| ride (riverRide 7; four bots a seed) | 2 | 46 | 2 | 42 |
+| handed (riverRide 16; one bot) | 2 | 20 | 2 | 12 |
+| upstream (riverRide 22, on 2-1) | not run | | | |
+| waitRise (padRide 24, on 2-2) | not run | | | |
+
+So far both river skills still save lives on the cured game, the second one fewer than before.
+
+**NEXT STEPS, in this order**
+1. The 37 files, and the 3 red ones again, on the hash above (`run-files.sh.txt`: one file a process, each writes its own result, a stopped run goes on).
+2. The draw check, alone on the machine, with no limit of time. It has never been finished: the first try was cut off by my own limit and left no results.
+3. The four skills, the rest of seeds 1 to 40 (`skills-toys.py.txt`, `skills-2-1-2-2.mts.txt`). The table goes to the lead; no plant and no bound changes before that is read.
+4. The bots' record: the 200, and the expert on Normal on layouts 1 to 160 (`record160.patch`: put-backs on 160, the three places on 1 to 40, as ruled). It stood at 80 of 160, exactly on the bound; one more and the change is held.
+5. The lock and the generality check on the last hash, then the hash to the lead and to ENG-BOTS2.
+
 # 9:42 PM, 12-24: on ENG-STEPFOOT's last hash; Dot tells who holds on (NOT finished: tests are running)
 
 `held-thumb-4.bundle`, branch `lift-again-2` (needs ba7b38f7f52df578a533ee403cdec70e392f3f44 from t-eng-stepfoot):
