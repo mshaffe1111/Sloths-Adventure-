@@ -9,5 +9,5 @@
 - `twelve-parts-on-281897ead.patch`: CI's tests in twelve parts and the two long test files cut by whole tests (local commit 129a294ed05636fa9d8cf5ecb11af9c8e106705d). `git am` it on 0.10.24's head 281897ead or on main 3de665660. For ENG-W6A, on the lead's word. The five cut files pass; `tools/team/shardproof.sh` passes (1,305 files, each in one part only). No full CI run of it yet: the next release's own run is the proof.
 - `linkpack-on-d9f4d8650.patch`: Matt's test page packed, 438 files to 371 (local commit 89fc4060f). It waits for Matt's word on a branch of its own, `t-eng-linkpack`.
 
-- `PR-AFTER-W7-DRAFT.md`: the text and the proof list of the release after World 7, begun 12-25; what is not proved yet says OPEN. The lead opens the pull request.
+- `PR-0.10.25.md`: the text and the proof list of 0.10.25, finished 12-25 at 2:15 PM ET, for `t-eng-w6a` at 9cb9895ccb57ebea320607f19efc3b72e9c5fdcc into main. The lead opens the pull request.
 - `version-0.10.25-with-loading.patch`: package.json to 0.10.25, "Up and over, in one stroke", the four lines the lead said yes to (the second version, 12-25); `version-0.10.25-without-loading.patch`: the same without the last line, if joins 17 and 27 come out. `git apply` ONE of them on join 29 or later. whatsNew, version and playerText tests: 89 of 89 with either.

@@ -1,6 +1,4 @@
-**DRAFT (REL-52, 12-25). The lead opens the pull request, not I. OPEN means: not proved yet; this line goes when none is left.**
-
-**0.10.25, "Up and over, in one stroke".** Candidate: `t-eng-w6a`, frozen at `9cb9895ccb57ebea320607f19efc3b72e9c5fdcc` (tree `33ff2422d6566d29886b495cc3d4bcfe42a923d0`). Its full run on GitHub: 51830632276, OPEN. Built on 0.10.24 (PR #101, main `3de665660b4a00b3aa6b3e8981693a67f6aa3e8f`, which is in it).
+**0.10.25, "Up and over, in one stroke".** Candidate: `t-eng-w6a`, frozen at `9cb9895ccb57ebea320607f19efc3b72e9c5fdcc` (tree `33ff2422d6566d29886b495cc3d4bcfe42a923d0`). Its full run on GitHub: 51830632276, 37 of 37 jobs green. Built on 0.10.24 (PR #101, main `3de665660b4a00b3aa6b3e8981693a67f6aa3e8f`, which is in it).
 **Merging:** please use **"Create a merge commit"** (the other two buttons would stop the live site from publishing).
 
 ## What a player gets
@@ -34,7 +32,7 @@
 | 18 | ENG-LIGHT | 7-6 and 7-2: nothing is drawn under the falling carving; a square of ground takes only its own part of a bank's underside |
 | 19 | ENG-LIGHT | The stone sentry's edge and spear are smooth in 7-8 and 7-9 |
 | 20, 21 | DIRECT-52 | World 7's short slabs and long ledges have pictures of their own length, nothing pressed or pulled |
-| 22 | REL-52 | GitHub's tests in twelve parts, the two longest test files cut into five (no game code) |
+| 22 | REL-52 | GitHub's tests in twelve parts, the two longest test files cut into five (no game code): this full run took 35 minutes, 52 before |
 | 23, 25 | ENG-W6MUD | World 4's monkeys: bellies, hands, feet, ears and tongues, all thirteen poses |
 | 24 | ENG-LIGHT | 7-4 makes its slide's pictures ready under the title card, not in his first second |
 | 26 | ENG-W6MUD | World 1's coati and hibiscus whole; two mushrooms and a butterfly without another tree's corner |
@@ -47,7 +45,7 @@
 ## The checks
 | Check | On | By | Result |
 |---|---|---|---|
-| The whole suite and every gate, run 51830632276 | `9cb9895cc`, the frozen commit | GitHub | OPEN, running since 1:39 PM ET |
+| The whole suite and every gate, run 51830632276 | `9cb9895cc`, the frozen commit | GitHub | 37 of 37 jobs green, 1:39 to 2:14 PM ET, 12-25 (CHECKED) |
 | The same before it, run 51823065716 | `36f09cb7b` (joins 1 to 28) | GitHub | 37 of 37 jobs green (CHECKED) |
 | The open suite on two machines: every file that the joins can reach | joins 22 to 25 | ENG-W6A, REL-52 | REL-52: 567 files, no red (CHECKED); ENG-W6A: 446 less the 133 answered here, all green (REPORTED) |
 | The tree rebuilt from 0.10.24's head with the lead's page alone, by a second pair of hands | joins 1 to 22 | REL-52 | the same tree to the last byte, `d6592bd96d95263bceca028b3b7c03700c8fceba` (CHECKED) |
@@ -78,7 +76,7 @@
 ## Not checked, and known
 - **7-4's slide is still the place that costs hearts:** an ordinary late thumb lost 4 of 5 there upright and 2 sideways; nobody lost a life.
 - **No phone.** Frame times were read on a machine with no graphics chip; the slow line is a slowed line in a browser here, not a real one.
-- **Not looked at by me:** the story pictures and the repaired animals inside a running level; the lanes and the lead saw them (REPORTED).
+- **Not looked at by REL-52:** the story pictures, Meeca on the title and most of the repaired animals on the running page (the coati and the white hibiscus were, in 1-2); the lanes and the lead saw them (REPORTED).
 - **Left for later:** the held thumb (DIRECT-59); World 8; World 7's old generator, about 2,650 lines, goes out after this release; of 0.10.24's list these four are still open: 7-4's thin dark line in the back wall sideways (x 5,275) and two faint specks upright; "four minutes" in the opening against 7-9's card; 5-3's small flag and petals upright; the map's end-of-world card over some stars on very small screens.
 
 ---
