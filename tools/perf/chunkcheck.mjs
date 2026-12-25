@@ -14,12 +14,17 @@
  * game's code runs in; without one, every module runs after the modules it imports, as it did in one file.
  *   BASE_PATH=/Sloths-Adventure-/ npx vite build && node tools/perf/chunkcheck.mjs     (seconds; exit 1 on any breach)
  *   CHUNKCHECK_BUDGET=<bytes> CHUNKCHECK_DIR=<dist> CHUNKCHECK_BASE=<base>   (the budget, 3,994,304; the build folder, dist; the
- *   deploy's base, /Sloths-Adventure-/)
+ *   deploy's base, /Sloths-Adventure-/). A folder written behind the command is an error, not a wish passed over: it was, and four builds
+ *   were called PASS off an old one that lay in dist (ENG-W6A, 12-25)
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+if (process.argv.length > 2) {
+  console.log(`chunkcheck: FAIL: '${process.argv.slice(2).join(' ')}' is not read: name the build with CHUNKCHECK_DIR=<dist> before the command`);
+  process.exit(2);
+}
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..', '..');
 const BUDGET = Number(process.env.CHUNKCHECK_BUDGET ?? 3_994_304);

@@ -136,6 +136,10 @@ test('chunkcheck fails a build that is not the one that ships, a start file tied
     const dflt = spawnSync(process.execPath, [path.join(ROOT, 'tools/perf/chunkcheck.mjs')], { env: { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => k !== 'CHUNKCHECK_BASE')), CHUNKCHECK_DIR: path.join(tmp, 'plain') }, encoding: 'utf8' });
     assert.equal(dflt.status, 1, dflt.stdout);
     assert.match(dflt.stdout, /the deploy's is '\/Sloths-Adventure-\/'/);
+    // planted: a folder written behind the command. It was passed over in silence, and the old build in dist was judged instead (ENG-W6A, 12-25)
+    const named = spawnSync(process.execPath, [path.join(ROOT, 'tools/perf/chunkcheck.mjs'), path.join(tmp, 'plain')], { env: { ...process.env, CHUNKCHECK_DIR: path.join(tmp, 'ok'), CHUNKCHECK_BASE: BASE }, encoding: 'utf8' });
+    assert.equal(named.status, 2, named.stdout);
+    assert.match(named.stdout, /is not read: name the build with CHUNKCHECK_DIR/);
     // planted: a start file that imports the main script
     const loop = run(make('loop', BASE, { ...good, 'kit-BBBB2222.js': 'import{d}from"./data-CCCC3333.js";import{z}from"./index-AAAA1111.js";export const a=d+z;' }), { CHUNKCHECK_BASE: BASE });
     assert.equal(loop.code, 1, loop.out);
