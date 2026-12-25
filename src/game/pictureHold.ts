@@ -26,10 +26,10 @@ const tell = () => { const f = told; told = null; f?.(); };
 export const waitsForPictures = (): boolean => waits;
 
 /** a stage is about to be built: note every picture made from here on, until what this gives back is called (it opens; a later stage's watch is not ended by an earlier one's) */
-export function watchPictures(whenIn: (() => void) | null = null): () => void {
-  tell(); told = whenIn;
+export function watchPictures(): () => void {
+  tell();
   const mine = (made = new Set<HTMLImageElement>());
-  forgetFails(); left = PICTURES_MS; waits = false;
+  forgetFails(); left = PICTURES_MS; waits = false; arrived = 0;
   if (!plain && typeof Image !== 'undefined') {
     const Plain = (plain = Image);
     globalThis.Image = class extends Plain { constructor(w?: number, h?: number) { super(w, h); made?.add(this); } };
@@ -41,6 +41,10 @@ export function watchPictures(whenIn: (() => void) | null = null): () => void {
     plain = made = null; waits = false;
   };
 }
+/** call this once, when what the start now watched opens with is in, given up, or no longer watched */
+export function whenPicturesIn(f: () => void): void { tell(); told = f; }
+/** how much of what this start has asked for is in, 0 to 1 (the title card's ring, ScreenVeil.tsx) */
+export const openingShare = (): number | null => { const late = picturesLate(); return made && arrived + late > 0 ? arrived / (arrived + late) : null; };
 /** are pictures still on their way: how many, by both counts (a sheet is a plain picture too), 0 when none is */
 export function picturesLate(): number {
   let n = 0;

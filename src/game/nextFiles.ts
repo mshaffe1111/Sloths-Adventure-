@@ -6,6 +6,7 @@
  *   while he plays: the next level only, one file at a time, once all of this one is in, and only while `calm()` says so (no fight, no story picture, no pause)
  * Once the offline store holds the game (its worker answers for the page) there is nothing to fetch, and nothing is.
  */
+import { lineHeld } from '../audio/line.ts';
 import { difficulty } from './difficulty.ts';
 
 /** for each level: what it needs to open on Normal, the same on Easy, and what it asks for once he stands in it (recordfiles.mjs) */
@@ -19,7 +20,15 @@ const base = (): string => (import.meta as unknown as { env?: { BASE_URL?: strin
 function load(): Promise<Lists | null> {
   if (lists) return lists;
   if (typeof fetch === 'undefined' || typeof location === 'undefined' || /[?&]nextfiles=0\b/.test(location.search) || !(import.meta as unknown as { env?: { PROD?: boolean } }).env?.PROD) return Promise.resolve(null);
-  return (lists = fetch(`${base()}stage-files.json`).then((r) => (r.ok ? (r.json() as Promise<Lists>) : null)).catch(() => { lists = null; return null; }));
+  return (lists = fetch(`${base()}stage-files.json`).then((r) => (r.ok ? (r.json() as Promise<Lists>) : null)).then((L) => L && withEvery(L)).catch(() => { lists = null; return null; }));
+}
+/** what every level opens with, as a level of its own: Pokey's movements, 2 MB, the same files a hundred times (the title and the map bring them in: App.tsx) */
+export const EVERY = '*';
+export function withEvery(L: Lists): Lists {
+  const all = Object.values(L.levels), count = new Map<number, number>();
+  for (const g of all) for (const i of g[0] ?? []) count.set(i, (count.get(i) ?? 0) + 1);
+  const every = [...count].filter(([, n]) => n >= all.length * 0.95).map(([i]) => i);
+  return { ...L, levels: { ...L.levels, [EVERY]: [every, every, []] } };
 }
 const music = (f: string) => /\.(webm|mp3)$/.test(f);
 /** his idle clips, 3 MB: he shows them only when he has stood for a while (heroClips: warmLateClips), so they come last */
@@ -31,8 +40,8 @@ export function inOrder(L: Lists, id: string, set: 'normal' | 'easy' = difficult
 }
 
 /** the files that are in (or on their way) this session, by name */
-const asked = new Set<string>(), done = new Set<string>();
-let turn = 0, now: { id: string; open: string[]; all: boolean; on: Promise<void> } | null = null;
+const asked = new Set<string>();
+let turn = 0, now: { id: string; on: Promise<void> } | null = null;
 
 /** the offline store, still filling, steps aside while these come in (public/sw-line.js) */
 function store(say: 'hold' | 'go'): void {
@@ -47,7 +56,7 @@ async function one(f: string): Promise<void> {
   try {
     const r = await fetch(`${base()}assets/${f}`);
     // (read to its end, or the browser keeps nothing of it; a blob stays out of the page's own memory)
-    if (r.ok) { await r.blob(); done.add(f); } else asked.delete(f);
+    if (r.ok) await r.blob(); else asked.delete(f);
   } catch { asked.delete(f); }
 }
 /** the offline store answers for this page: everything is on the phone */
@@ -56,32 +65,35 @@ const saves = () => !!(navigator as unknown as { connection?: { saveData?: boole
 const sleep = (ms: number) => new Promise<void>((r) => { setTimeout(r, ms); });
 
 /**
- * fetch this level's files now, several at a time; asked for again it goes on; another level's takes its place (what is on its way comes in). `all`: its music and its later files too (the map, the cleared card); without it only what
- * it opens with (he has tapped: the line is for that alone, and the rest follows once he stands, fetchWhilePlaying)
+ * fetch this level's files now, several at a time (what it opens with, its music, what comes later); asked for again it goes on; another level's takes its place (what is on its way comes in). Before the tap only: a level that opens
+ * asks for its own (leaveLine), for its layout may be rolled, and the list then names pieces it has not got
  */
-export function fetchNext(id: string, all = true): Promise<void> {
-  if (now?.id === id) { now.all = all; return now.on; }
-  const mine = ++turn, job = { id, open: [] as string[], all, on: Promise.resolve() };
+export function fetchNext(id: string): Promise<void> {
+  if (now?.id === id) return now.on;
+  const mine = ++turn, job = { id, on: Promise.resolve() };
   now = job;
   job.on = (async () => {
     const L = stored() ? null : await load();
     if (!L?.levels[id] || mine !== turn) return;
-    const parts = inOrder(L, id);
-    job.open = parts[0];
-    for (const [k, p] of parts.entries()) { const part = [...p]; await Promise.all(Array.from({ length: MANY }, async () => { while (part.length && mine === turn && (k === 0 || job.all)) await one(part.shift()!); })); }
+    for (const p of [...(id === EVERY ? [] : inOrder(L, EVERY).slice(0, 1)), ...inOrder(L, id)]) await Promise.all(Array.from({ length: id === EVERY ? 2 : MANY }, async () => { while (p.length && mine === turn) await one(p.shift()!); }));
     if (mine === turn) store('go');
   })();
   return job.on;
+}
+/** he has tapped: nothing more is fetched ahead, the line is the level's; and the store waits till it lets it go (audio/line.ts) */
+export function leaveLine(): void {
+  const mine = ++turn;
+  now = null;
+  if (!stored()) void (async () => { do { store('hold'); await sleep(1500); } while (lineHeld() && mine === turn); if (mine === turn) store('go'); })();
 }
 /**
  * While he plays `here`: once its own files are in, the `next` level's, one at a time, each only while it is `calm()`. Off when the phone asks to save data. What this gives back stops it (the level ends; what is on its way comes in)
  */
 export function fetchWhilePlaying(here: string, next: string | null, calm: () => boolean, wait = 1500): () => void {
-  const own = fetchNext(here, false), mine = ++turn;
+  const mine = ++turn;
   let on = true;
   now = null;
   void (async () => {
-    await own;
     const L = stored() || saves() ? null : await load();
     // (the rest of its own first)
     const files = L ? [...inOrder(L, here), ...(next ? inOrder(L, next) : [])].flat() : [];
@@ -96,9 +108,5 @@ export function fetchWhilePlaying(here: string, next: string | null, calm: () =>
   })();
   return () => { on = false; };
 }
-/** how much of what this level opens with is in, 0 to 1 (its music and idle clips not counted); null while nobody knows */
-export function openingShare(): number | null {
-  return now?.open.length ? now.open.filter((f) => done.has(f)).length / now.open.length : null;
-}
 /** for a test: as at the start, with this list */
-export function forget(l: Lists | null = null): void { asked.clear(); done.clear(); lists = l && Promise.resolve(l); now = null; turn++; }
+export function forget(l: Lists | null = null): void { asked.clear(); lists = l && Promise.resolve(withEvery(l)); now = null; turn++; }

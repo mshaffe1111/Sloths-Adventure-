@@ -67,8 +67,8 @@ import { DOT_STAGE_ID, MEECA_STAGE_ID, newStagesOn } from './game/extraStages.ts
 import { midSceneAfter } from './game/midScene.ts';
 import { preloadStage, readyToStart } from './game/stagePreload.ts';
 import { READY_MS, readyBuiltStage } from './game/stageReady.ts';
-import { watchPictures } from './game/pictureHold.ts';
-import { fetchNext, fetchWhilePlaying } from './game/nextFiles.ts';
+import { watchPictures, whenPicturesIn } from './game/pictureHold.ts';
+import { EVERY, fetchNext, fetchWhilePlaying, leaveLine } from './game/nextFiles.ts';
 import { holdLine } from './audio/line.ts';
 import { warmLateClips } from './game/heroClips.ts';
 import { keepAwake, releasesStage, resumeAction, startLoaded, storyBefore, straightOnTo } from './components/screenFlow.ts';
@@ -791,6 +791,14 @@ export default function App() {
 
   // the next stage's sheets, got ready behind a card: the stage-cleared card (only for a next stage in this same world, so the sheets
   // of the stage just played are kept for a replay), a world's story or a boss intro (the stage about to start)
+  // (and on the title, once its own pictures are in, what every level opens with: Pokey's movements, nextFiles.ts. It stops as he goes on: a new player's story has its own pictures)
+  useEffect(() => {
+    if (screen !== 'title' || ctestEnabled()) return;
+    let t = 0;
+    const look = () => { if (document.readyState === 'complete') void fetchNext(EVERY); else t = window.setTimeout(look, 500); };
+    t = window.setTimeout(look, 1000);
+    return () => { window.clearTimeout(t); leaveLine(); };
+  }, [screen]);
   useEffect(() => {
     // (its files too, whatever world it is in: nothing is decoded, nextFiles.ts)
     if (screen === 'victory' && nextStage && !ctestEnabled()) void fetchNext(nextStage.id);
@@ -890,10 +898,11 @@ export default function App() {
     const seq = ++launchSeq.current;
     const launchAt = performance.now();
     // (every picture asked for from here until the stage opens is waited for: pictureHold.ts)
-    // (and until they are in, the phone's line is theirs: the level's music comes after them, audio/line.ts; its files are asked for by its list at once, before it is built)
-    const unwatch = watchPictures(holdLine());
+    // (and until they are in, the phone's line is theirs: the level's music comes after them, audio/line.ts; what is fetched ahead stops: from here on the level itself asks)
+    const unwatch = watchPictures();
+    whenPicturesIn(holdLine());
     stopAhead.current?.(); stopAhead.current = null;
-    void fetchNext(lvl.id, false);
+    leaveLine();
     // (the mode this run is played on: a change in the menu applies from the next stage, so this is the one its results are kept with)
     startRun(lvl.id);
     // (the 'launch' moment, the lead 11-06: each phase from the tap to the first frame, so testers' real phones give the true split)

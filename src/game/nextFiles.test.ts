@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { fetchNext, fetchWhilePlaying, forget, inOrder, openingShare } from './nextFiles.ts';
+import { EVERY, fetchNext, fetchWhilePlaying, forget, inOrder, leaveLine, withEvery } from './nextFiles.ts';
 import { holdLine, lineFree, lineHeld } from '../audio/line.ts';
 
 const L = { files: ['a-1.webp', 'stage.bed-2.webm', 'idle-yawn-3.webp', 'b-4.webp', 'c-5.webp', 'n1-6.webp', 'n2-7.webp', 'next.bed-8.webm'], levels: { '7-5': [[0, 3], [0, 3, 4], [1, 2, 4]], '7-6': [[0, 5], [0, 5], [7, 6]] } };
@@ -18,16 +18,18 @@ test('what the level opens with on this setting first, then the music, what come
   assert.deepEqual(inOrder(L, '7-5', 'normal'), [['a-1.webp', 'b-4.webp'], ['stage.bed-2.webm'], ['c-5.webp'], ['idle-yawn-3.webp']]); assert.deepEqual(inOrder(L, '7-5', 'easy')[0], ['a-1.webp', 'b-4.webp', 'c-5.webp'], 'Easy opens with one more');
   assert.deepEqual(inOrder({ files: ['', 'a-1.webp'], levels: { x: [[0, 1], [], []] } }, 'x', 'normal')[0], ['a-1.webp'], 'a file this build has not got is left out'); assert.deepEqual(inOrder(L, '9-99').flat(), []);
 });
-test('he has tapped: the line is only for what it opens with, and he did not have to wait for the rest', async () => {
-  forget(L); const o = line(5); await fetchNext('7-5', false); assert.deepEqual(o.asked, ['a-1.webp', 'b-4.webp']); assert.equal(openingShare(), 1);
-  forget(L); const q = line(20), p = fetchNext('7-5'); await sleep(8); void fetchNext('7-5', false); await p; assert.deepEqual(q.asked, ['a-1.webp', 'b-4.webp'], 'tapped while it was coming');
+test('no sound is asked for while a picture is on its way; nothing is asked for twice', async () => {
+  forget(L); const o = line(20), p = fetchNext('7-5'); await sleep(8); assert.deepEqual(o.asked, ['a-1.webp']); await p; assert.deepEqual(o.asked, ['a-1.webp', 'b-4.webp', 'stage.bed-2.webm', 'c-5.webp', 'idle-yawn-3.webp']);
+  await fetchNext('7-5'); await fetchNext('7-6'); assert.deepEqual(o.asked.slice(5).sort(), ['n1-6.webp', 'n2-7.webp', 'next.bed-8.webm'], 'and of the next one only what is new');
 });
-test('no sound is asked for while a picture is on its way; the share counts the pictures; nothing is asked for twice', async () => {
-  forget(L); const o = line(20), p = fetchNext('7-5'); await sleep(8); assert.deepEqual(o.asked, ['a-1.webp', 'b-4.webp']); assert.equal(openingShare(), 0); await p; assert.equal(openingShare(), 1);
-  assert.equal(new Set(o.asked).size, o.asked.length); await fetchNext('7-5'); await fetchNext('7-6'); assert.deepEqual(o.asked.slice(5).sort(), ['n1-6.webp', 'n2-7.webp', 'next.bed-8.webm'], 'and of the next one only what is new');
+test('WHAT EVERY LEVEL OPENS WITH is a list of its own, and comes first', async () => {
+  assert.deepEqual(withEvery(L).levels[EVERY][0], [0]); forget(L); const o = line(2); await fetchNext(EVERY); assert.deepEqual(o.asked, ['a-1.webp']); await fetchNext('7-6'); assert.ok(!o.asked.slice(1).includes('a-1.webp'));
+});
+test('HE HAS TAPPED: nothing more is fetched ahead, what is on its way comes in', async () => {
+  forget(L); const o = line(20); void fetchNext('7-5'); await sleep(30); leaveLine(); await sleep(120); assert.deepEqual(o.asked, ['a-1.webp', 'b-4.webp']);
 });
 test('a file that did not come is asked for again; a level with no list asks for nothing', async () => {
-  forget(L); const o = line(2, ['b-4.webp']); await fetchNext('7-5'); assert.ok(openingShare()! < 1); fetchWhilePlaying('7-5', null, () => true, 5); await sleep(300); assert.equal(o.asked.filter((f) => f === 'b-4.webp').length, 2); const n = o.asked.length; await fetchNext('9-99'); assert.equal(o.asked.length, n);
+  forget(L); const o = line(2, ['b-4.webp']); await fetchNext('7-5'); leaveLine(); await fetchNext('7-5'); assert.equal(o.asked.filter((f) => f === 'b-4.webp').length, 2); const n = o.asked.length; await fetchNext('9-99'); assert.equal(o.asked.length, n);
 });
 test('WHILE HE PLAYS: only once his own level is in, one at a time, not in a fight, and it stops when told', async () => {
   forget(L); const o = line(4); let calm = false; const stop = fetchWhilePlaying('7-5', '7-6', () => calm, 5); await sleep(150); assert.ok(!o.asked.some((f) => /^n|next/.test(f)), `in a fight: ${o.asked}`);

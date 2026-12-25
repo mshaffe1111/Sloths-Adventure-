@@ -1,8 +1,7 @@
 import React from 'react';
 import type { GameScreen } from '../game/types.ts';
 import { setVeilShut } from '../game/introCard.ts';
-import { waitsForPictures } from '../game/pictureHold.ts';
-import { openingShare } from '../game/nextFiles.ts';
+import { openingShare, waitsForPictures } from '../game/pictureHold.ts';
 import { VEIL_LEAF } from './veilLeaf.ts';
 
 /** App.tsx sends this once a stage's first frames are drawing (the iris opens on it) */
