@@ -4,8 +4,8 @@
  *  1b BRING HER ALONG  in the whole toy only, and as an entry of its own: ALONG_WAY.
  *  2b MOTHS GO TO LIGHT  after the stairs, in the whole toy, and as an entry of its own: LIGHT_WAY.
  *  2 NOW SHE GRABS HIM  a cliff too high for anything. The second bud shuts over her; he stands on it, his flick bursts it, and she lifts him up the whole cliff: the one time he does not use her.
- *  3 THE LAST GAP    four kicks on one moth over uneven buds: one low, one high and a little behind him. From the third grab she has had enough: she turns her back and flies the other way, right over that
- *                    one. Over, she comes down beside him, looks at him, and he says sorry once more. Then she goes.
+ *  3 THE LAST GAP    four kicks on one moth over uneven buds. From the third grab she has had enough: she turns her back and drifts the other way; the third bud stands beside her, opens as she turns, and stays
+ *                    open till she is past it. Over, she comes down beside him, looks at him, and he says sorry once more. Then she goes.
  *  4 NO MOTH IS LEFT only the great moon, much too near.
  */
 import type { MothRow } from '../moth.ts';
@@ -15,19 +15,19 @@ export const MOTH_TOY = '8-95';
 /** the first bank's end; her line over a bank, and where she waits past its edge; how deep her buds stand under her line */
 export const MOTH_ROW = { edge: 900, line: 128, waits: 150, deep: 250, bank: 430, /** before the last gap: room for the look at it */ look: 640 } as const;
 export const FIRST_GAP = { gap: 700, up: 190, line: 214, waits: 140, bud: 170, near: 50 } as const;
-export const STAIRS = { first: 150, every: 230, rise: 50, on: 130, n: 2, near: 54, gap: 650, up: 460, /** beside the way up, this side and that */ petals: 56 } as const;
+export const STAIRS = { first: 150, every: 230, rise: 50, on: 130, n: 2, near: 54, gap: 650, up: 460, /** one petal beside the way up, on the side away from the cliff: how far beside, how high */ petal: [56, 430] } as const;
 /** each bud: how far on from where she waits, how much lower than the rest, how far on it throws her */
-export const LAST_GAP = { gap: 1200, enough: 3, holds: 1.8, buds: [{ at: 110, low: 0, on: 200 }, { at: 440, low: 60, on: 250, near: 36 }, { at: 560, low: -40, on: 150, near: 52 }, { at: 730, low: 20, on: 210, near: 36 }] } as const;
+export const LAST_GAP = { gap: 1200, enough: 3, holds: 1.8, buds: [{ at: 110, low: 0, on: 200 }, { at: 440, low: 60, on: 250, near: 36 }, { at: 610, low: -20, on: 140, near: 60, stays: true }, { at: 770, low: 20, on: 210, near: 36 }] } as const;
 export const GREAT_MOON = { off: 262, up: 132, r: 150, /** the stage goes on so far past the last bank: the view must be able to stay with them to the end */ sky: 1600 } as const;
 
 const down = (x0: number, x1: number, y: number, H: number): Floor => ({ x0, x1, y, style: 'moss_stone', thin: H - y });
 const firstMoth = (a: number, b: number, F: number): MothRow => { const y = F - FIRST_GAP.line, x = a + FIRST_GAP.waits; return { x, y, x1: b - 40, buds: [{ x: x + FIRST_GAP.bud, y: y + MOTH_ROW.deep, on: 150, near: FIRST_GAP.near, tells: true }], free: true }; };
 const stairsMoth = (a: number, b: number, F: number): MothRow => { const S = STAIRS, y = F - MOTH_ROW.line, x = a + MOTH_ROW.waits; return { x, y, x1: b - 40, buds: Array.from({ length: S.n }, (_, k) => ({ x: x + S.first + k * S.every, y: y + MOTH_ROW.deep - k * S.rise, on: S.on, rise: S.rise, near: S.near, ...(k === S.n - 1 ? { shuts: true as const } : { tells: true as const }) })),
-  lift: { x: b + 120, y: F - S.up, petals: [270, 430].map((h, k) => ({ x: x + S.first + (S.n - 1) * S.every + (k % 2 ? -1 : 1) * S.petals, y: F - h })) } }; };
-const lastMoth = (a: number, b: number, F: number): MothRow => { const y = F - MOTH_ROW.line, x = a + MOTH_ROW.waits; return { x, y, x1: b - 40, enough: LAST_GAP.enough, holds: LAST_GAP.holds, parts: true, shows: true, buds: LAST_GAP.buds.map((q) => ({ x: x + q.at, y: y + MOTH_ROW.deep + q.low, on: q.on, ...('near' in q ? { near: q.near } : {}) })) }; };
+  lift: { x: b + 120, y: F - S.up, petals: [{ x: x + S.first + (S.n - 1) * S.every - S.petal[0], y: F - S.petal[1] }] } }; };
+const lastMoth = (a: number, b: number, F: number): MothRow => { const y = F - MOTH_ROW.line, x = a + MOTH_ROW.waits; return { x, y, x1: b - 40, enough: LAST_GAP.enough, holds: LAST_GAP.holds, parts: true, shows: true, buds: LAST_GAP.buds.map((q) => ({ x: x + q.at, y: y + MOTH_ROW.deep + q.low, on: q.on, ...('near' in q ? { near: q.near } : {}), ...('stays' in q ? { stays: true as const } : {}) })) }; };
 
 /** BRING HER ALONG (idea 1, a trial of its own; pieces/alongPiece.ts): she hovers over the first bank; a gap to walk over; a low log; a gap that nobody gets over without her: `gap` wide, `up` higher */
-export const ALONG_WAY = { edge: 860, she: 520, first: 300, bank: 900, log: [420, 520, 44], gap: 460, up: 190, end: 620, /** petals so high over the floor: only off her. One over the first bank; two over the first gap; one over the last, where only an early push has it */ high: 345, petals: { bank: 710, first: [165, 245], last: 290 } } as const;
+export const ALONG_WAY = { edge: 860, she: 520, first: 300, bank: 900, log: [420, 520, 44], gap: 460, up: 190, end: 620, /** two petals (from the edge before them; over that floor), higher than his own two hops: over the first gap any push off her throws him to it; over the last one the push that brings him over, a little early */ petals: { first: [265, 335], last: [365, 315] } } as const;
 export type MothPart = 'whole' | 'first' | 'stairs' | 'last' | 'along' | 'light';
 /** MOTHS GO TO LIGHT (pieces/mothLightPiece.ts): each gap has its lamps: how far on from the edge, how high over the floor, how far round; the ledge past it: how far from the edge, how much higher. The second has a
  *  petal: a little early he has it; over the third hang two, and she goes round the last one the other way */
@@ -39,7 +39,7 @@ export const LIGHT_WAY = { edge: 760, waits: [-40, 128], bank: 560, gaps: [
 function alongRun(edge: number, F: number, H: number, end: number): { beats: Beat[]; row: MothRow; b2: number; F2: number } {
   const A = ALONG_WAY, o = edge - A.edge, b1 = edge + A.first, e1 = b1 + A.bank, b2 = e1 + A.gap, F2 = F - A.up, log: Floor = { x0: b1 + A.log[0], x1: b1 + A.log[1], y: F - A.log[2], style: 'moss_stone', thin: A.log[2] };
   return { b2, F2, beats: [{ name: 'the log', x0: b1, x1: b2, floors: [down(b1, e1, F, H), log], flags: [{ x: b1 + 150, floor: F }] }, { name: 'over', x0: b2, x1: b2 + end, floors: [down(b2, b2 + end, F2, H)], flags: [{ x: b2 + 200, floor: F2 }] }],
-    row: { x: o + A.she, y: F - 128, x1: b2, buds: [], along: true, petals: [o + A.petals.bank, ...A.petals.first.map((q) => edge + q), e1 + A.petals.last].map((x) => ({ x, y: F - A.high })) } };
+    row: { x: o + A.she, y: F - 128, x1: b2, buds: [], along: true, petals: [{ x: edge + A.petals.first[0], y: F - A.petals.first[1] }, { x: e1 + A.petals.last[0], y: F - A.petals.last[1] }] } };
 }
 /** the lamps' gaps, from where the bank before them ends (`edge`) on floor F; the last bank is `end` wide */
 function lightRun(edge: number, F: number, H: number, end: number): { beats: Beat[]; row: MothRow; x: number; F: number } {

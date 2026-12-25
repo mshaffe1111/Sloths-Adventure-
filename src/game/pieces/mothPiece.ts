@@ -9,10 +9,10 @@ import { drawHeroSloth } from '../vectorArt.ts';
 import { BUD, budOpens, budUnder, burstMoth, callMoth, kickMoth, liftHim, MOTH, mothHolds, mothTaken, newMoth, partMoth, restMoth, roundRock, sulks, sendHome, setsDown, turnMoth, stepMoth, takeMoth, type GreatMoth, type BudRow, type Moth, type MothRow } from '../moth.ts';
 
 /** the great moon's end (s after his hands close): its eyes open, its wings, it flies, the stage ends; its wings' beat (1/s) */
-export const GREAT = { /** his hands close from so far off its edge (px) */ near: 34, /** it comes to who falls past it (px/s) */ sinks: 1300, eyes: 0.8, wings: 1.7, flies: 2.3, ends: 6.4, beat: 5 } as const;
+export const GREAT = { /** his hands close from so far off its edge (px) */ near: 34, /** it comes to who falls past it (px/s) */ sinks: 1300, eyes: 0.8, wings: 1.7, flies: 2.3, /** from here on the picture stands still and they fly out of it; only then is it over: not before `ends` */ leaves: 4.3, ends: 6.4, beat: 5 } as const;
 /** under a lip his paws take the edge: from so deep (px, his feet under it), so near its face (px); they hold it so long, and he is up after so long (s) */
 export const PAWS = { deep: 118, near: 24, holds: 0.14, up: 0.5 } as const;
-/** where a fall costs nothing he is put back once he is so deep under her line (px), so far back from where he left the bank (px) */
+/** so deep under her line (px) his hands let go of her, and where a fall costs nothing he is put back, so far back from where he left the bank (px) */
 const FREE = { deep: 520, back: 70, moon: 330 } as const;
 const LEARNS = 0.6;
 /** the shut bud: he stands on it from this near across (px), so high over its middle (px); it wobbles upward once he has waited so long (s), and again every so often (s); how his flick lifts him before
@@ -45,6 +45,9 @@ export class MothPiece implements StagePiece {
   /** the one he had last: a miss is hers */
   private last = 0;
   /** the great moon: how long he has hung on it (s; NaN: not yet), and where it is now */
+  /** they leave: the picture stands where he was then (the engine's view goes with him), and he is drawn where she is; `out`: they are out of it */
+  private stays: { x: number; y: number; x0: number; x1: number; y0: number; y1: number } | null = null;
+  private out = false;
   moon: { at: GreatMoth; t: number; x: number; y: number; ox: number; oy: number } | null;
   readonly log: Array<{ t: number; what: 'take' | 'stand' | 'burst' | 'lift' | 'down' | 'edge' | 'slid' | 'kick' | 'miss' | 'over' | 'moon'; x: number; y: number }> = [];
   /** s since each bud threw (its spring) */
@@ -86,7 +89,7 @@ export class MothPiece implements StagePiece {
   carries(): boolean { return !!this.on || !!this.edge || !!this.stand || !!this.moon && this.moon.t >= 0; }
   holdsHim(): boolean { return this.fresh.holds(); }
   stops(): boolean { return !!this.parting || this.small; }
-  ends(): boolean { return !!this.moon && this.moon.t > GREAT.ends; }
+  ends(): boolean { return !!this.moon && this.moon.t > GREAT.ends && this.out; }
   ending(): boolean { return !!this.moon && this.moon.t >= 0; }
   step(dt: number, host: PieceHost) {
     const p = host.player, soon = this.soon;
@@ -100,6 +103,12 @@ export class MothPiece implements StagePiece {
         const u = Math.max(0, O.t - GREAT.flies);
         O.x += Math.min(170, 70 * u) * dt; O.y -= (Math.min(230, 150 * u) + (u > 0 ? 46 * Math.sin(O.t * GREAT.beat) : 0)) * dt;
         p.jumpsLeft = 0; p.vx = 0; p.vy = -110;
+        if (O.t > GREAT.leaves) {
+          const S = (this.stays ??= { x: p.x, y: p.y, x0: BOX.x0, x1: BOX.x1, y0: BOX.y0, y1: BOX.y1 });
+          O.y -= 620 * (O.t - GREAT.leaves) * dt; this.out = O.y + O.at.r + 90 < host.view.y;
+          host.frame({ x0: S.x0, x1: S.x1, y0: S.y0, y1: S.y1, wide: 2 }); host.focus(S); host.show();
+          return;
+        }
         const wide = O.at.r * (O.t > GREAT.eyes ? 2.35 : 1); // (room for its wings before they come)
         BOX.x0 = O.x - wide; BOX.x1 = O.x + wide; BOX.y0 = O.y - O.at.r - 60; BOX.y1 = Math.max(p.y, O.y + O.at.r) + 30;
         host.frame({ ...BOX, wide: 2 }); host.focus(BOX); host.show();
@@ -222,7 +231,7 @@ export class MothPiece implements StagePiece {
       return true;
     }
     if (O && !m) {
-      if (O.t >= 0) { const k = Math.exp(-0.2); O.ox *= k; O.oy = O.oy * k + (O.at.r * 0.66 + 74) * (1 - k); p.x = O.x + O.ox; p.y = O.y + O.oy; p.vx = 0; p.vy = 0; return true; }
+      if (O.t >= 0) { const k = Math.exp(-0.2); O.ox *= k; O.oy = O.oy * k + (O.at.r * 0.66 + 74) * (1 - k); p.x = this.stays?.x ?? O.x + O.ox; p.y = this.stays?.y ?? O.y + O.oy; p.vx = 0; p.vy = 0; return true; }
       // (whoever touches it holds it, with his paws up, his body or his feet: nobody falls past the moon with his face on it, READ-1)
       if (!p.grounded && [18, 62, 112].some((h) => Math.hypot(p.x - O.x, p.y - h - O.y) < O.at.r + GREAT.near)) { O.t = 0; O.ox = p.x - O.x; O.oy = p.y - O.y; this.log.push({ t: host.t, what: 'moon', x: p.x, y: p.y }); sound.playKnock(); return true; }
     }
@@ -244,6 +253,8 @@ export class MothPiece implements StagePiece {
     }
     if (m) {
       if (p.grounded) { this.on = null; sendHome(m); return false; }
+      // (who only hangs on is not carried off under the banks for ever: so deep his hands let go, and it is a fall as any other; DIRECT-64)
+      if (m.y > m.row.y + FREE.deep) { this.on = null; this.slid = true; restMoth(m); this.log.push({ t: host.t, what: 'slid', x: p.x, y: p.y }); return false; }
       if (p.isDoubleJumping && p.jumpsLeft === 0) {
         const steer = host.steer ?? 0;
         this.on = null;
@@ -293,7 +304,7 @@ export class MothPiece implements StagePiece {
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
     if (this.stand) { drawHeroSloth(ctx, { ...host.player, grounded: true, hanging: false, vx: 0, vy: 0 }, host.t); return true; }
     if (!this.on && !this.edge && !(this.moon && this.moon.t >= 0)) return false;
-    drawHeroSloth(ctx, { ...host.player, hanging: true, grounded: false }, host.t);
+    drawHeroSloth(ctx, { ...host.player, ...(this.stays && this.moon ? { x: this.moon.x + this.moon.ox, y: this.moon.y + this.moon.oy } : {}), hanging: true, grounded: false }, host.t);
     return true;
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {

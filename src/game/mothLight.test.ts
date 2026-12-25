@@ -30,9 +30,10 @@ const RIGHT: Pad = { right: true, jump: true };
 test('a lamp by itself: over the top of the circle he lets go and is over, a quarter of the round long', () => {
   for (const k of [0, 1]) for (const deg of [65, 80, 95, 110, 130]) assert.equal(go(k, deg, RIGHT).end, 'over', `lamp ${k + 1}, ${deg}`);
 });
-test('on the way down and along the foot he falls; who never lets go is carried round', () => {
+test('on the way down and along the foot he falls; who never lets go is carried round five times, and then the fireflies go to sleep and he falls', () => {
   for (const k of [0, 1]) for (const deg of [165, 200, 250]) assert.equal(go(k, deg, RIGHT).end, 'fell', `lamp ${k + 1}, ${deg}`);
-  assert.equal(go(0, 1e9, {}).end, 'still with her');
+  assert.equal(go(0, 1e9, {}).end, 'fell');
+  assert.equal(go(0, 4 * 360 + 95, RIGHT).end, 'over', 'in the fifth round he still can');
 });
 test('the petal: a little early he has it, and is over as well', () => {
   for (const deg of [60, 75, 90]) assert.deepEqual(go(1, deg, RIGHT), { end: 'over', petal: true, at: 1 }, `${deg}`);

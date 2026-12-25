@@ -154,3 +154,35 @@ for (const part of ['first', 'stairs', 'last'] as const) test(`${part}: both han
   for (const late of [0.3, 0.5]) for (let seed = 1; seed <= 4; seed++) { const q = playMoth(part, 'wait', late, seed); assert.ok(q.over && q.total <= 4, `${late} s, seed ${seed}: ${q.over ? 'over' : 'not over'}, ${q.total} misses`); }
   for (const way of ['mash', 'mashleaf', 'run'] as const) for (let seed = 1; seed <= 2; seed++) assert.equal(playMoth(part, way, 0.3, seed, 40).over, false, `${way} ${seed}`);
 });
+
+test('the third bud of the last gap stands beside her: open at a third of a second after the grab, and a kick does for more than a second, wherever he catches her (DIRECT-64)', () => {
+  const row = mothLayout('last', 'normal').moths![0], i = row.buds.findIndex((b) => b.stays);
+  assert.equal(i, 2);
+  for (const x of [520, 550, 580, 610]) for (const vx of [0, 150]) {
+    const m = newMoth(row); m.x = row.x + x; m.kicks = 2; m.spent[0] = m.spent[1] = true;
+    takeMoth(m, vx, 0);
+    let from = NaN, open = 0;
+    for (let t = 0; t < 4; t += DT) { stepMoth(m, DT); if (budUnder(m) === i) { if (Number.isNaN(from)) from = t; open += DT; assert.equal(budOpens(m, i), 1, 'and it looks it'); } }
+    assert.ok(from <= 0.35 && open > 1.3, `caught at ${x}, ${vx} px/s: from ${from.toFixed(2)} s, for ${open.toFixed(2)} s`);
+  }
+});
+
+test('they fly out of the picture first, and only then is it over; it takes no longer than it did, give or take a second', () => {
+  const { sim, piece } = toy('last'), p = sim.p, O = piece.moon!;
+  p.x = O.x - 20; p.y = O.y + 100; p.vy = 60; p.grounded = false;
+  let out = NaN;
+  for (let t = 0; t < 12 && !piece.ends(); t += DT) { sim.frame({}); if (Number.isNaN(out) && O.y + O.at.r + 90 < sim.e.camera.y) out = O.t; }
+  assert.ok(piece.ends() && out <= O.t && O.t < 7.5, `out at ${out.toFixed(1)} s, over at ${O.t.toFixed(1)} s`);
+});
+
+test('the petal beside the cliff: a push that way within three quarters of a second of her taking him has it; without one she carries him past it', () => {
+  for (const [after, side] of [[0.4, 'left'], [0.75, 'left'], [99, 'left'], [0.4, 'right']] as const) {
+    const { sim, piece } = toy('stairs'), p = sim.p, m = piece.moths[0], b = m.row.buds.length - 1, bud = m.row.buds[b];
+    m.mode = 'shut'; m.t = 1; m.bud = b; m.x = bud.x; m.y = bud.y - MOTH.tall; m.spent.fill(true);
+    p.x = bud.x; p.y = bud.y - 60; p.vy = 100; p.grounded = false;
+    let up = 0;
+    for (let t = 0; t < 8 && (m.mode as string) !== 'away'; t += DT) { if ((m.mode as string) === 'lifts') up += DT; sim.frame(piece.stand ? { press: piece.stand.t > 0.5, jump: true } : up >= after ? { [side]: true } : {}); }
+    assert.equal(m.mode as string, 'away', 'she brings him up');
+    assert.equal(piece.got[0][0] > 0, after < 1 && side === 'left', `${after} s, ${side}`);
+  }
+});

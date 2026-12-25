@@ -1,8 +1,8 @@
 /**
  * 8-5's "BRING HER ALONG" PLAYED ON THE BUILT PAGE, by touch (ENG-W5F; as mothplay.mjs): python3 tools/testlink/build.py --toy w85, then
- *   node tools/testlink/alongplay.mjs <out dir> [--as knows|hops|leaves] [--take none|bank|there|back|all] [--wide] [--react 300] [--seed 1] [--limit 60] [--shots --every 9]
- * `--take`: which petals `knows` goes for: the one over the bank; `there`: that and the two over the gap, and lets himself down on the far side (then he has to go back for her); `back`: the same, but he glides back to her side; `all`: `back`, and the last one with an early push.
- * `knows`: walks, and pushes her off only far out over the last gap. `hops`: a child who flicks at every edge and every step, goes back for her, and learns nothing. `leaves`: pushes her off once and goes on without her, till she comes by herself.
+ *   node tools/testlink/alongplay.mjs <out dir> [--as knows|hops|leaves] [--take none|there|back] [--wide] [--react 300] [--seed 1] [--limit 60] [--shots --every 9]
+ * `--take`: the petal over the first gap: `there`: and lets himself down on the far side (then he has to go back for her); `back`: he glides back to her side. (The one over the last gap comes with a good push.)
+ * `knows`: walks, and pushes her off only far out over the last gap. `hops`: a child who flicks at every edge and every step, goes back for her, and learns nothing. `leaves`: pushes her off once and goes on without her; after his first fall he goes back for her.
  */
 import fs from 'node:fs';
 import http from 'node:http';
@@ -41,34 +41,33 @@ const lean = async (d) => { /* (deaf after a quick flick, W8-PITCH-1's README: w
 const lift = async () => { if (T.down) { T.down = false; await send('touchEnd'); await wait(); } };
 const flick = async (d) => { await lift(); T.down = true; T.x = T.home; T.y = H * 0.76; await send('touchStart'); await wait(); if (d) { T.x += 30 * d; await send('touchMove'); await wait(); } for (let k = 0; k < 3; k++) { T.y -= 20; T.x += 2 * d; await send('touchMove'); await wait(); } };
 const slide = async (d) => { const to = T.home + 64 * d, by = to - T.x; T.x += Math.sign(by) * Math.min(9, Math.abs(by)); await send('touchMove'); };
-const take = arg('take', 'none'), wants = (k) => as === 'knows' && (take === 'all' || (k === 0 && take !== 'none') || ((k === 1 || k === 2) && (take === 'there' || take === 'back'))), glide = async (d) => { await slide(d); await wait(); };
-let s = await see(), told = 0, home = false, stay = false, still = 0, flicked = 0; const late = react / 1000, when = 1.35 + (rnd() - 0.5) * 0.3;
+const take = arg('take', 'none'), wants = as === 'knows' && take !== 'none', glide = async (d) => { await slide(d); await wait(); };
+let s = await see(), told = 0, home = false, back = false, still = 0, flicked = 0; const late = react / 1000, when = 1.35 + (rnd() - 0.5) * 0.3;
 while (played < limit && !s.done) {
   s = seen.at(-1) ?? s; const o = seen[Math.max(0, seen.length - 1 - Math.round(react / STEP))] ?? s;
   for (; told < s.log.length; told++) console.log(`${(played / 1000).toFixed(1).padStart(5)} s  ${s.log[told].join(' ')}`);
   const big = s.f.filter((q) => q[3] > 120).sort((a, b) => a[0] - b[0]), last = big.at(-1), on = big.find((q) => s.x > q[0] - 12 && s.x < q[1] + 12) ?? null, edge = on ? on[1] - s.x : 0, step = s.f.find((q) => q[3] <= 120), near = step ? step[0] - s.x : 1e9, over = s.has === 'hangs' && s.x > (big.at(-2)?.[1] ?? 0) - 20;
   still = s.g && Math.abs(s.vx) < 8 ? still + STEP : 0;
-  // (petals: straight up under the one on the bank; over the first gap a push early; and then there, or back to her)
+  // (the petal over the first gap: a push early; and then there, or back to her)
   const P = s.petals, e0 = big[0][1];
-  if (P[0] && wants(0) && !P[0].got && s.has === 'walks' && s.g && Math.abs(s.x + s.vx * 0.1 - P[0].x) < 16) { if (Math.abs(s.vx) > 30) { await lift(); await wait(); continue; } await flick(0); stay = true; for (let k = 0; k < 20; k++) await wait(); continue; }
-  if (P[1] && wants(1) && !(P[1].got && P[2].got) && s.has === 'hangs' && s.x < e0 + 300 && s.x + s.vx * 0.11 > e0 + 62) { await flick(1); home = take !== 'there'; for (let k = 0; k < 28; k++) await wait(); continue; }
-  if (stay && !s.g) { await wait(); continue; }
-  stay = false;
+  if (wants && !P[0].got && s.has === 'hangs' && s.x < e0 + 300 && s.x + s.vx * 0.11 > e0 + 62) { await flick(1); home = take !== 'there'; for (let k = 0; k < 28; k++) await wait(); continue; }
   if (home && !s.g) { await glide(s.x > e0 - 90 ? -1 : 0); continue; }
   if (home && s.g) { home = false; await lift(); await wait(); continue; }
-  if (P[3] && wants(3) && !P[3].got && over && s.has === 'hangs' && s.x + s.vx * 0.11 > big.at(-2)[1] + 166) { await flick(1); continue; }
   if (over && o.has === 'hangs' && o.t > when - late * 0.5) { await flick(1); continue; }
   if (s.g && as === 'leaves' && s.has === 'walks' && s.x > big[0][1] - 200 && !flicked) { flicked = 1; await flick(1); as === 'leaves' && await lean(1); continue; }
   if (s.g && as === 'hops' && s.has === 'walks' && flicked < 3 && ((edge > 0 && edge < 60) || (near > 0 && near < 70))) { flicked++; await flick(1); continue; }
   // (she is not with him: he goes back to where she hovers, unless he is the one who leaves her; and by himself he hops)
-  if (s.has === 'no' && s.g && !(as === 'leaves' && s.mx < s.x - 30) && !(on === last)) { if (o.mode !== 'wait') { await lift(); await wait(); continue; } const d = s.mx - s.x; if (Math.abs(d) > 20) { if (d > 0 && ((edge > 0 && edge < 34) || (near > 0 && near < 50))) await flick(1); else if (d < 0 && (still > 250 || (on && s.x - on[0] < 40))) await flick(-1); else { await lean(Math.sign(d)); await wait(); } continue; } await lift(); await wait(); continue; }
+  if (s.has === 'no' && s.g && !(as === 'leaves' && s.mx < s.x - 30 && !s.log.some((l) => l[0] === 'fell')) && !(on === last)) { if (o.mode !== 'wait') { await lift(); await wait(); continue; } const d = s.mx - s.x; if (Math.abs(d) > 20) { if (d > 0 && ((edge > 0 && edge < 34) || (near > 0 && near < 50))) await flick(1); else if (d < 0 && (still > 250 || (on && s.x - on[0] < 40))) { await flick(-1); back = true; continue; } else { await lean(Math.sign(d)); await wait(); } continue; } await lift(); await wait(); continue; }
   if (s.has === 'no' && s.g && ((edge > 0 && edge < 34) || (near > 0 && near < 50))) { await flick(1); continue; }
   if (s.has === 'no' && !s.g && s.mx < s.x - 40 && take === 'there' && s.x < big[1][0] + 60 && s.log.some((l) => l[0] === 'push' && l[2] > e0) && on !== last) { await lean(s.vx < -40 || s.x > e0 + 330 ? -1 : 1); await wait(); continue; }
+  // (in the air on the way back to her: on that way, not the other)
+  if (s.g) back = false;
+  if (back && s.has === 'no') { await lean(-1); await wait(); continue; }
   if (still > 900) { still = 0; await lift(); await wait(); continue; }
   await lean(1); await wait();
 }
 s = await see();
 for (; told < s.log.length; told++) console.log(`${(played / 1000).toFixed(1).padStart(5)} s  ${s.log[told].join(' ')}`);
 const n = (w) => s.log.filter((l) => l[0] === w).length;
-console.log(`along, ${as}, react ${react} ${has('wide') ? 'sideways' : 'upright'}: ${s.done ? 'OVER' : 'NOT over'} in ${(played / 1000).toFixed(1)} s, pushed her off ${n('push')}, fell ${n('fell')}, petals ${s.petals.filter((z) => z.got).length} of ${s.petals.length}, she came by herself ${n('comes')}${errors.length ? `, ERRORS ${errors[0]}` : ''}`);
+console.log(`along, ${as}, react ${react} ${has('wide') ? 'sideways' : 'upright'}: ${s.done ? 'OVER' : 'NOT over'} in ${(played / 1000).toFixed(1)} s, pushed her off ${n('push')}, fell ${n('fell')}, petals ${s.petals.filter((z) => z.got).length} of ${s.petals.length}${errors.length ? `, ERRORS ${errors[0]}` : ''}`);
 await browser.close(); server.close(); process.exit(s.done && !errors.length ? 0 : 1);

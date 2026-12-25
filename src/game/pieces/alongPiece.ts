@@ -11,8 +11,8 @@ import { kickMoth, MOTH, newMoth, takeMoth, type Moth, type MothRow } from '../m
 import { drawMoth, drawPetal, sayWords } from './mothPiece.ts';
 
 /** she hovers so high over a floor (px); his hands reach her from so near across (px); she sulks where she sat so long (s); she heaves him up a step this high at most (px), so fast (s); a fall is over so far
- *  under the bank he left (px), and he is back so far from its edge (px); without her at a gap that needs her, she comes by herself after so many falls */
-export const ALONG = { hover: 128, near: 46, sulks: 1.1, step: 92, heave: 0.3, deep: 330, back: 170, alone: 1, /** off an edge she carries him on nearly level so long (s), so fast (px/s), sinking so slowly (px/s); then she can no more (px/s): she has to be worth the two hops he gives up for her */ holds: 1.7, on: 215, sink: 12, tired: 210, /** pushed off she throws him so high: clearly higher than his own two hops (px/s) */ up: 960, /** a petal is his from this near his body or his paws (px) */ petal: 44, /** the picture comes close to him from so far before an edge he walks to with her (px) till so long after (s) */ close: { from: 150, s: 0.55 } } as const;
+ *  under the bank he left (px), and he is back so far from its edge (px) */
+export const ALONG = { hover: 128, near: 46, sulks: 1.1, step: 92, heave: 0.3, deep: 330, back: 170, /** off an edge she carries him on nearly level so long (s), so fast (px/s), sinking so slowly (px/s); then she can no more (px/s): she has to be worth the two hops he gives up for her */ holds: 1.7, on: 215, sink: 12, tired: 210, /** pushed off she throws him so high: clearly higher than his own two hops (px/s) */ up: 960, /** a petal is his from this near his body or his paws (px) */ petal: 44, /** the picture comes close to him from so far before an edge he walks to with her (px) till so long after (s) */ close: { from: 150, s: 0.55 } } as const;
 const SAYS = ['Sorry!', '...Sorry!', 'SORRY!', 'So sorry!'] as const;
 const BOX = { x0: 0, y0: 0, x1: 0, y1: 0 };
 
@@ -27,7 +27,7 @@ export class AlongPiece implements StagePiece {
   quiet = false;
   /** how he has her: not, walking under her, hanging from her, or she heaves him up a step */
   has: 'no' | 'walks' | 'hangs' | 'heaves' = 'no';
-  readonly log: Array<{ t: number; what: 'take' | 'push' | 'off' | 'down' | 'up' | 'fell' | 'comes'; x: number; y: number }> = [];
+  readonly log: Array<{ t: number; what: 'take' | 'push' | 'off' | 'down' | 'up' | 'fell'; x: number; y: number }> = [];
   private readonly stood = { x: 0, y: 0, x0: 0, x1: 0 };
   /** the bank he pushed her off from, or walked off with her: there she comes back to */
   private left = { y: 0, x0: 0, x1: 0 };
@@ -38,7 +38,6 @@ export class AlongPiece implements StagePiece {
   private floorY = 0;
   /** the way she carries him: the way he walked */
   private dir: -1 | 1 = 1;
-  private alone = 0;
   private ox = 0;
   private oy = 0;
   private feet = 0;
@@ -67,11 +66,11 @@ export class AlongPiece implements StagePiece {
       const q = this.floorUnder(host, p.x, p.y);
       if (q) { this.stood.x = p.x; this.stood.y = p.y; if (q.height > 120) { this.stood.x0 = q.x; this.stood.x1 = q.x + q.width; } }
     } else if (p.y > this.stood.y + ALONG.deep) {
-      // (nothing lost: back on the bank he left. With her, she comes too; without her she stays where she sits, twice; then she comes, and minds)
+      // (nothing lost: back on the bank he left, and she is where she was when he left it. A fall is no way to fetch her: DIRECT-64, the lead 12-24)
       const had = this.has !== 'no', x = Math.max(this.stood.x0 + 110, Math.min(this.stood.x1 - ALONG.back, this.stood.x));
       this.has = 'no'; this.note(host, 'fell');
       host.setBack(x, this.stood.y); this.fresh.setBack();
-      if (had || m.mode === 'drop' || ++this.alone >= ALONG.alone) { if (!had) this.note(host, 'comes'); this.alone = 0; /* (down from above, on to his own ground: never from over the gap, or he hops to her and falls again) */ m.x = x + 40; m.y = this.stood.y - 330; this.goes(x + 40, this.stood.y - ALONG.hover, 760); }
+      if (had || m.mode === 'drop') { /* (down from above, on to his own ground: never from over the gap, or he hops to her and falls again) */ m.x = x + 40; m.y = this.stood.y - 330; this.goes(x + 40, this.stood.y - ALONG.hover, 760); }
       return;
     }
     if (this.has === 'hangs') {
@@ -154,7 +153,7 @@ export class AlongPiece implements StagePiece {
     }
     // (his hands close by themselves, walking under her or in the air)
     if ((m.mode === 'wait' || m.mode === 'home') && this.sits < 0 && Math.abs(p.x - m.x) < ALONG.near && Math.abs(p.y - MOTH.hang - m.y) < 74) {
-      this.alone = 0; m.mode = 'held'; m.t = 0; this.note(host, 'take'); sound.playKnock();
+      m.mode = 'held'; m.t = 0; this.note(host, 'take'); sound.playKnock();
       if (p.grounded) { this.has = 'walks'; return false; }
       this.has = 'hangs'; this.dir = p.vx < -40 ? -1 : 1; takeMoth(m, p.vx, p.vy); m.vx = p.vx; this.ox = p.x - m.x; this.oy = p.y - MOTH.hang - m.y; this.feet = p.y;
       return true;

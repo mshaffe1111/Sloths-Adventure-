@@ -3,7 +3,7 @@
  *   node tools/testlink/mothplay.mjs <out dir> [--wide] [--react 300] [--seed 1] [--way whole|stairs|last] [--off] [--mash] [--stay] [--easy] [--on | --back] [--petals] [--limit 90] [--shots]
  * `--url http://127.0.0.1:5785/`: a dev server (`TOY=w85 npx vite -c tools/testlink/vite.testlink.config.ts --port 5785`), while no page can be built.
  * One thumb: it leans by dragging, flicks up to jump and to kick off, stays on the glass to hold the leaf, and lifts to flick again. It acts on what it saw `react` ms ago, and never aims truer than some px.
- * Where he brings her along (oneMothPiece.ts) it walks her over; `--petals`: it goes for all four on the way.
+ * Where he brings her along (oneMothPiece.ts) it walks her over; `--petals`: it goes for the four on the way.
  * Prints every take, kick and miss. Exit 1: not over in time, or the page threw.
  */
 import fs from 'node:fs';
@@ -48,16 +48,14 @@ const slide = async (d) => { if (!T.down) { T.down = true; T.x = T.home; T.y = H
 /** a flick up, leaning that way, and the thumb stays where it ends */
 const flick = async (d) => { await lift(); T.down = true; T.x = T.home; T.y = H * 0.76; await send('touchStart'); await wait(); if (d) { T.x += 30 * d; await send('touchMove'); await wait(); } for (let k = 0; k < 3; k++) { T.y -= 20; T.x += 2 * d; await send('touchMove'); await wait(); } };
 /** he brings her along (as alongplay.mjs `knows`) */
-const J = { stay: false, home: false };
+const J = { home: false };
 async function along(s, o, late) {
   const a = s.al, big = a.f.filter((q) => q[2] > 120).sort((x, y) => x[0] - y[0]), i = big.findIndex((q) => a.row > q[0] && a.row < q[1]), e0 = big[i][1], e1 = big[i + 1][1], P = a.petals, all = has('petals'), next = async (d) => { await lean(d); await wait(); };
   const at = big.find((q) => s.x > q[0] - 12 && s.x < q[1] + 12), step = a.f.find((q) => q[2] <= 120 && q[0] > e0), near = step ? step[0] - s.x : 1e9, edge = at ? at[1] - s.x : 1e9, soon = s.x + s.vx * 0.11;
-  if (J.stay && !s.g) { await wait(); return; } J.stay = false;
   if (J.home && !s.g && a.has === 'no') { await slide(s.x > e0 - 90 ? -1 : 0); await wait(); return; }
   if (J.home) { J.home = false; await lift(); await wait(); return; }
-  if (all && !P[0].got && a.has === 'walks' && s.g && Math.abs(s.x + s.vx * 0.1 - P[0].x) < 16) { if (Math.abs(s.vx) > 30) { await lift(); await wait(); return; } await flick(0); J.stay = true; for (let k = 0; k < 20; k++) await wait(); return; }
-  if (all && !(P[1].got && P[2].got) && a.has === 'hangs' && s.x < e0 + 300 && soon > e0 + 62) { await flick(1); J.home = true; for (let k = 0; k < 28; k++) await wait(); return; }
-  if (a.has === 'hangs' && s.x > e1 - 20) { if (all && !P[3].got ? soon > e1 + 166 : o.al?.has === 'hangs' && o.al.t > 1.35 - late * 0.5) { await flick(1); return; } await next(1); return; }
+  if (all && !P[0].got && a.has === 'hangs' && s.x < e0 + 300 && soon > e0 + 62) { await flick(1); J.home = true; for (let k = 0; k < 28; k++) await wait(); return; }
+  if (a.has === 'hangs' && s.x > e1 - 20) { if (o.al?.has === 'hangs' && o.al.t > 1.35 - late * 0.5) { await flick(1); return; } await next(1); return; }
   if (a.has === 'no' && s.g) { if (s.x > e1 + 100) { await next(1); return; } if ((o.al ?? a).mode !== 'wait') { if (T.down && a.mx < s.x + 400) { await lift(); } else if (a.mx > s.x + 60 && edge > 90) { await next(1); return; } await wait(); return; } const d = a.mx - s.x; if (Math.abs(d) < 20) { await lift(); await wait(); return; } if (d > 0 && ((edge > 0 && edge < 34) || (near > 0 && near < 50))) { await flick(1); return; } if (d < 0 && at && s.x - at[0] < 40) { await flick(-1); return; } await next(Math.sign(d)); return; }
   await next(1);
 }
@@ -93,6 +91,8 @@ while (played < limit && !s.done) {
   }
   // (she is shut in the bud under him: he looks, and pushes off it; and then she has him: he swings to the petals)
   if (s.stand >= 0) { await lift(); if (has('mash') || (s.stand > late + 0.4 + wish * 0.5 && !(has('stay') && s.stand < 7))) await flick(0); else await wait(); continue; }
+  // (his thumb rests where the flick ended till he has seen it, as a thumb does: touchGestures.ts restMs)
+  if (s.mode === 'lifts' && o.mode !== 'lifts') { await wait(); continue; }
   if (s.mode === 'lifts') { const q = s.petals.find((z) => z.y < o.y - 60); await slide(q ? (q.x > o.mx ? 1 : -1) : 0); await wait(); continue; }
   if (s.on) {
     // (the nearest open bud, where she will be when the flick comes; once she has had enough, and it has cost a try, he looks which way she flies first)
