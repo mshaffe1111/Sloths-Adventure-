@@ -1,13 +1,13 @@
 /** HOME BY THE FLOWERS, on the real engine (pieces/homeFlowersPiece.ts; DIRECT-68): what a rule alone cannot show, the old thumb after a loss */
-import '../headlessDom.ts';
+import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { HOME_TOY, homeFlowersLayout } from '../direct/homeFlowersHarness.ts';
-import { DIRECT_LEVELS } from '../direct/registry.ts';
-import { dirOf } from '../homeFlowers.ts';
-import { RealPlay, withFixtureConfig } from '../realPlay.ts';
-import { threadFixtureLevel } from '../threadFixtureStage.ts';
-import type { HomeFlowersPiece } from './homeFlowersPiece.ts';
+import { HOME_TOY, homeFlowersLayout } from './direct/homeFlowersHarness.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { dirOf } from './homeFlowers.ts';
+import { RealPlay, withFixtureConfig } from './realPlay.ts';
+import { threadFixtureLevel } from './threadFixtureStage.ts';
+import type { HomeFlowersPiece } from './pieces/homeFlowersPiece.ts';
 
 /** the whole level, he on its long road so far out, going out or home, and a thumb that pushes on and is never lifted */
 function held(phase: 'out' | 'home', u: number, secs: number) {
