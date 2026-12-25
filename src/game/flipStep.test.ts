@@ -18,12 +18,14 @@ const row = (pic: readonly string[], o: Partial<FlipRow> = {}) => wallOf(pic.map
 /** one beat of the tool, with the longer stay beside a far step */
 interface Beat { black: number; he: number; it: number; clock: number; cold: number; caught?: boolean }
 const more = (w: any, s: Beat, to: number, R: any, slow = false): Beat | null => beat(w, s, to, slow && s.it >= 0 && w.all[s.it].includes(w.cells.findIndex((q: { ch: string }) => q.ch === 'x')) ? { ...R, every: BOULDER.slow } : R);
+/** the same where some steps are stone: whatever lands on them, they are black */
+const stone = (s: Beat | null, hard: number): Beat | null => (s && hard ? { ...s, black: s.black | hard } : s);
 /** from each of these beginnings: in how few beats it is done (Infinity: never); and how many safe places he can get himself into from which it never is */
-const search = (w: any, begins: Beat[], R: any, slow = false, done = (s: Beat) => s.black === w.full) => {
+const search = (w: any, begins: Beat[], R: any, slow = false, done = (s: Beat) => s.black === w.full, hard = 0) => {
   const key = (s: Beat) => ((((s.black * 16 + s.he) * 16 + s.it + 1) * 8 + s.clock) * 8) + s.cold, at = new Map<number, number>(), q: Beat[] = [], next: number[][] = [];
   const add = (s: Beat) => { const k = key(s); let i = at.get(k); if (i === undefined) { at.set(k, (i = q.length)); q.push(s); } return i; };
   const b = begins.map(add);
-  for (let i = 0; i < q.length; i++) { next[i] = []; if (!done(q[i])) for (const to of [...w.his[q[i].he], q[i].he]) { const n = more(w, q[i], to, R, slow); if (n && !n.caught) next[i].push(add(n)); } }
+  for (let i = 0; i < q.length; i++) { next[i] = []; if (!done(q[i])) for (const to of [...w.his[q[i].he], q[i].he]) { const n = stone(more(w, q[i], to, R, slow), hard); if (n && !n.caught) next[i].push(add(n)); } }
   const back: number[][] = q.map(() => []), d = q.map((s) => (done(s) ? 0 : Infinity)), ring = [...d.keys()].filter((i) => !d[i]);
   next.forEach((g, i) => g.forEach((n) => back[n].push(i)));
   for (const u of ring) for (const v of back[u]) if (d[v] === Infinity) { d[v] = d[u] + 1; ring.push(v); }
@@ -108,6 +110,11 @@ test("the colors stay after a miss: from every coloring of every wall it can be 
     const no = search(w, k === 'hunt' ? cs.map((m) => from(m)[0]) : from(w.black), { ...R, jumpOn: false }, slow);
     if (k === 'hunt') assert.ok(no.beats.every((d) => d < Infinity), 'without the jump, however he has colored it'); else assert.equal(no.beats[0], Infinity, `${k}: not to be done without the jump`);
   }
+  // (the fifth, once two of its steps are stone, or four: whichever they are)
+  { const w = tool('lead'), x = w.cells.findIndex((q: { ch: string }) => q.ch === 'x'), of = (m: number) => [...Array(w.cells.length).keys()].filter((i) => (m >> i) & 1).length; let sets = 0;
+    for (let m = 0; m <= w.full; m++) { if ((of(m) !== 2 && of(m) !== 4) || m & ((1 << w.start) | (1 << x))) continue; sets++;
+      for (const slow of [false, true]) { const a = search(w, [...new Set(colors(w).map((c) => c | m))].map((c) => ({ ...begin(w), black: c })), { ...RULES, cold: BOULDER.colder }, slow, undefined, m); assert.ok(a.beats.every((d) => d < Infinity) && a.stuck === 0, `stone ${m}: stuck ${a.stuck}`); } }
+    assert.equal(sets, 15); }
   assert.equal(n, 2 * 128 + 2 * 128 + 4 * 64);
   // (the second wall, with no boulder: from every coloring too)
   const five = row(WALLS95.five), black = (m: number) => five.steps.map((_, i) => i).filter((i) => (m >> i) & 1);
@@ -137,18 +144,19 @@ test("the first wall with a boulder teaches that it hunts: its first hop is alwa
 
 test('the boulder as it runs is the boulder of the tool: 150 plays by chance on each wall, beat by beat, the longer stay and the help too: the same steps black, it on the same step, him caught at the same beat', () => {
   let seed = 5, beats = 0, caught = 0, cold = 0; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-  for (const [k, help] of [['hunt', 0], ['hunt', 1], ['hunt', 3], ['jump', 0], ['lead', 0], ['jump', 1], ['lead', 1], ['lead', 2]] as const) {
-    const R = { ...RULES, cold: help === 1 ? BOULDER.colder : BOULDER.cold }, w = tool(k), c0 = w.cells[w.start];
+  for (const [k, help] of [['hunt', 0], ['hunt', 1], ['hunt', 3], ['jump', 0], ['lead', 0], ['jump', 1], ['lead', 1], ['lead', 2], ['lead', 4]] as const) {
+    const R = { ...RULES, cold: help === 1 || help === 4 ? BOULDER.colder : BOULDER.cold }, w = tool(k), c0 = w.cells[w.start];
     for (let p = 0; p < 150; p++) {
       const f = new FlipWall(wall95(k)), dt = f.beatS / 24, S = f.row.steps;
       const mine: number[] = w.cells.map((q: { r: number; c: number; ch: string }) => S.findIndex((a, i) => Math.abs(a.x - (q.c - c0.c) * FLIP.dx) < 1 && Math.round((a.y - (f.row.far?.includes(i) ? 78 : 0)) / FLIP.dy) === q.r - c0.r));
       f.tries = help === 1 ? BOULDER.tries : 0; f.knows = help === 3;
-      let s: Beat = { ...begin(w), black: w.black };
+      let s: Beat = { ...begin(w), black: w.black }, hard = 0;
+      if (help === 4) { f.tries = 4; f.again(); w.cells.forEach((_: unknown, i: number) => { if (f.steps[mine[i]].hard) hard |= 1 << i; }); assert.equal(f.steps.filter((q) => q.hard).length, 2); f.again(); assert.equal(f.steps.filter((q) => q.hard).length, 2, 'two, and not two more each time'); }
       // (that one is there before he begins, and the lizard has been on it; or he knows, and its landing has turned its step)
       if (k === 'hunt') { run(f, 4); assert.equal(f.it!.phase, 'sits'); s.it = w.enter; if (f.knows) s.black &= ~(1 << w.enter); }
       for (let n = 0; n < 40; n++) {
         const opts: number[] = [...w.his[s.he], ...(n && (s.black >> s.he) & 1 && rnd() < 0.3 ? [s.he] : [])], to = opts[Math.floor(rnd() * opts.length)], was = s;
-        s = more(w, s, to, R, help === 2)!; if (help === 2) f.asked = BOULDER.asks;
+        s = stone(more(w, s, to, R, help === 2), hard)!; if (help === 2) f.asked = BOULDER.asks;
         // (he stands where it comes down: the tool counts whole beats there, the game does not wait for them)
         if (was.it < 0 && was.clock + 1 >= RULES.enters && s.he === w.enter) break;
         if (to !== was.he) f.flick((w.cells[to].c - w.cells[was.he].c) * FLIP.dx, (w.cells[to].r - w.cells[was.he].r) * FLIP.dy);

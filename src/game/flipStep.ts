@@ -57,6 +57,8 @@ export interface FlipRow { steps: FlipPlace[]; foot: FlipPlace; bed: number; lav
   far?: number[];
   /** the lizard's ledge, out of his reach */
   show?: FlipPlace;
+  /** a long wall: after so many tries lost here two of its steps are stone when he comes back, and stay so: black, whatever lands on them */
+  eases?: readonly number[];
   /** a line Dot says after so many tries lost here, till he has jumped on it */
   tell?: { after: number; say: string };
   /** THE LAST ONE, A STEP SHORT: it is never whole. Its way `out` is one flick from the top of the boulder on this step (BOULDER.up over it), and from nowhere else */
@@ -71,9 +73,11 @@ export class FlipStep {
   gone = NaN;
   /** since it last turned over (s), for the picture */
   since = 9;
+  /** stone: it turns no more */
+  hard = false;
   constructor(readonly first: boolean) { this.red = first; }
   get there(): boolean { return Number.isNaN(this.gone); }
-  land(): void { this.red = !this.red; this.heat = 0; this.since = 0; }
+  land(): void { this.red = !this.hard && !this.red; this.heat = 0; this.since = 0; }
   /** one step of time; true as it sinks under who stands on it */
   step(dt: number, stood: boolean, hold: number): boolean {
     this.since += dt;
@@ -173,7 +177,13 @@ export class FlipWall {
     if (this.whole) return;
     for (const s of this.steps) { s.gone = NaN; s.heat = 0; }
     if (this.row.start !== undefined && this.steps[this.row.start].red) this.steps[this.row.start].land();
-    this.beat = NaN; this.began = false; this.it = this.waits(); this.sits(); this.toFoot(); this.done();
+    this.beat = NaN; this.began = false;
+    // (those he has left red first, then the lower ones)
+    for (let n = 2 * (this.row.eases ?? []).filter((k) => this.tries >= k).length - this.steps.filter((s) => s.hard).length; n > 0; n--) {
+      const S = this.row.steps, i = S.map((_, i) => i).filter((i) => i !== this.row.start && !this.row.far?.includes(i) && !this.steps[i].hard).sort((a, b) => +this.steps[b].red - +this.steps[a].red || S[b].y - S[a].y)[0];
+      if (i === undefined) break;
+      Object.assign(this.steps[i], { hard: true, red: false, since: 0 });
+    } this.it = this.waits(); this.sits(); this.toFoot(); this.done();
   }
 
   /** he flicked this way (any length). In the air it waits for his landing: one, the last */
