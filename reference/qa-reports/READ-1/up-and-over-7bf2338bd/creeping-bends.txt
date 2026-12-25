@@ -1,0 +1,34 @@
+live | b9f | 7bf
+== a report every 8 ms: runs right, flicks 45-100 up with a bend home of 20-60, then CREEPS on, stays down 0.5-0.9 s. of 100: runs on / stops / goes left
+   creeps 0-4:                    live 81/20/0   b9f 100/0/0   7bf 100/0/0
+   creeps 0-4 and sinks 10-40:    live 79/22/0   b9f 100/0/0   7bf 100/0/0
+   creeps 4-10:                   live 52/48/1   b9f 99/1/0   7bf 100/0/0
+   creeps 4-10 and sinks 10-40:   live 49/51/0   b9f 99/1/0   7bf 100/0/0
+   creeps 10-16:                  live 6/91/3   b9f 68/32/0   7bf 100/0/0
+   creeps 10-16 and sinks 10-40:  live 6/92/2   b9f 68/32/0   7bf 100/0/0
+   creeps 16-24:                  live 1/90/9   b9f 35/64/1   7bf 96/3/1
+   creeps 16-24 and sinks 10-40:  live 0/93/7   b9f 31/68/1   7bf 97/3/1
+   creeps 24-34:                  live 0/76/24   b9f 19/77/4   7bf 73/23/4
+   creeps 24-34 and sinks 10-40:  live 0/75/25   b9f 19/77/4   7bf 74/23/4
+== a report every 16 ms: runs right, flicks 45-100 up with a bend home of 20-60, then CREEPS on, stays down 0.5-0.9 s. of 100: runs on / stops / goes left
+   creeps 0-4:                    live 79/21/0   b9f 100/0/0   7bf 100/0/0
+   creeps 0-4 and sinks 10-40:    live 86/14/0   b9f 100/0/0   7bf 100/0/0
+   creeps 4-10:                   live 56/44/0   b9f 98/2/0   7bf 100/0/0
+   creeps 4-10 and sinks 10-40:   live 56/44/0   b9f 98/2/0   7bf 100/0/0
+   creeps 10-16:                  live 8/91/2   b9f 67/33/0   7bf 100/0/0
+   creeps 10-16 and sinks 10-40:  live 9/90/2   b9f 67/33/0   7bf 100/0/0
+   creeps 16-24:                  live 2/93/5   b9f 37/61/2   7bf 92/6/2
+   creeps 16-24 and sinks 10-40:  live 1/92/7   b9f 35/63/2   7bf 92/6/2
+   creeps 24-34:                  live 0/78/21   b9f 24/72/4   7bf 64/32/4
+   creeps 24-34 and sinks 10-40:  live 0/78/22   b9f 20/75/6   7bf 62/33/6
+== a report every 33 ms: runs right, flicks 45-100 up with a bend home of 20-60, then CREEPS on, stays down 0.5-0.9 s. of 100: runs on / stops / goes left
+   creeps 0-4:                    live 82/18/1   b9f 98/0/2   7bf 98/0/2
+   creeps 0-4 and sinks 10-40:    live 82/17/1   b9f 99/0/1   7bf 99/0/1
+   creeps 4-10:                   live 56/42/2   b9f 96/3/0   7bf 99/0/1
+   creeps 4-10 and sinks 10-40:   live 51/47/2   b9f 95/4/1   7bf 98/1/1
+   creeps 10-16:                  live 7/87/6   b9f 57/41/1   7bf 98/1/2
+   creeps 10-16 and sinks 10-40:  live 6/89/4   b9f 56/42/2   7bf 98/0/2
+   creeps 16-24:                  live 2/86/12   b9f 26/73/1   7bf 89/10/2
+   creeps 16-24 and sinks 10-40:  live 1/86/13   b9f 28/71/1   7bf 90/9/1
+   creeps 24-34:                  live 0/72/28   b9f 15/82/4   7bf 55/41/4
+   creeps 24-34 and sinks 10-40:  live 0/76/24   b9f 15/82/3   7bf 54/43/3

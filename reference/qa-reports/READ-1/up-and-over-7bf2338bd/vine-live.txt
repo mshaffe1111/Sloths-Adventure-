@@ -1,0 +1,6 @@
+falling past the vine, flick | right half                WRONG WAY 10 | comes off, straight down 45 | leaps that way 252 | loses hold as it lifts 242 | loses hold, thumb still 42 | never takes hold 8 | stays on it 1
+falling past the vine, flick | left half                 WRONG WAY 4 | comes off, straight down 63 | leaps that way 463 | loses hold, thumb still 60 | stays on it 10
+stands at the vine, flick | right half                   leaps that way 574 | never takes hold 7 | stays on it 19
+stands at the vine, flick | left half                    leaps that way 579 | stays on it 21
+runs at the vine, same thumb flicks | right half         WRONG WAY 1 | comes off, straight down 8 | leaps that way 574 | stays on it 17
+runs at the vine, same thumb flicks | left half          WRONG WAY 1 | comes off, straight down 7 | leaps that way 570 | loses hold, thumb still 1 | stays on it 21
