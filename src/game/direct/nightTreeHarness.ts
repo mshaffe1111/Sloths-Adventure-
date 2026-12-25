@@ -42,7 +42,8 @@ export const TREES: Readonly<Record<Exclude<TreeToy, 'w88' | 'tiptoe'>, NightTre
 const doors = (x0: number): TipRow => ({ x0, x1: x0 + 470, y: F, babe: 92, nest: 52, doors: [{ at: 336, who: ['tayra'] }, { at: 340, who: ['ocelot', 'ocelot'] }, { at: 316, who: ['harpy'], over: true }] });
 /** THE LEVEL (12-24, READ-1 and DIRECT-64 cold; the lead): a small tree with two, where they knock on his head first; the middle one with two pairs of friends and a cat between them (three singles at its end were once too often); the three doors, with one
  *  more to carry; and the crown, whose nest answers only his push */
-const FIVE: NightTreeRow = { ...QUIET, beasts: QUIET.beasts.slice(0, 5), hollows: ends([3, -1], [3, 1], [2, -1], [0, 1]) }, VIA = BIG + W + 1200, LAST = VIA + 470 + 1500;
+/** (its beds are where a bough has no way up: the lowest right one and the left one over it are covered whole. With those two gone he had hopped there for nothing) */
+const FIVE: NightTreeRow = { ...QUIET, beasts: QUIET.beasts.slice(0, 5), hollows: ends([3, -1], [2, -1], [1, 1], [0, 1]) }, VIA = BIG + W + 1200, LAST = VIA + 470 + 1500;
 const LEVEL: NightTreeRow = { ...TREES.first, w: 520, boughs: [{ up: 1, x0: 0, x1: 210 }, { up: 1, x0: 310, x1: 520 }, { up: 2, x0: 0, x1: 150 }, { up: 2, x0: 370, x1: 520 }], gives: 2, knocks: true, next: { ...FIVE, x: BIG, via: doors(VIA), next: { ...CROWN, x: LAST } } };
 export function nightTreeLayout(what: TreeToy = 'two', tree: NightTreeRow = what === 'w88' ? LEVEL : TREES[what === 'tiptoe' ? 'two' : what]): DirectLayout {
   if (what === 'tiptoe') return tiptoeLayout();

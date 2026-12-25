@@ -273,7 +273,8 @@ export class NightTree {
       // (right by the nest's harpy: she looks up at it all the same, and it counts)
       if (this.nests(b) && Math.abs(d) > TREE.on) { this.answer(b); return; }
       // (one on its back: it bounces where it lies. A slow hand bumps twice: thrown to the side by the second it was off the short bough, away from the hollow beside it)
-      if (b.mode === 'stroll' && this.gives(b)) { if (Math.abs(d) <= TREE.on) { b.vy = -140; b.up = -1; b.start = 0; } return; }
+      if (b.mode === 'stroll' && this.gives(b)) { if (Math.abs(d) <= TREE.on && this.works < 1) { // (late, on her way to bed, nothing stops her: bump after bump had kept her hopping on the spot)
+        b.vy = -140; b.up = -1; b.start = 0; } return; }
       // (her friend lies there, and she is on her way to look: a hop, no more. In half the games he had bumped both, and never saw the yawn)
       if (this.comes(b)) { if (Math.abs(d) <= TREE.on) { b.vy = -140; b.up = -1; } return; }
       if (b.mode === 'over') { if (Math.abs(d) <= TREE.on) { b.vy = -190; b.up = -1; b.vx = 0; } return; }
