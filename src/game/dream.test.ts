@@ -266,7 +266,7 @@ test('a fruit it has slept by is eaten, for one dream; by the one after it has g
   assert.equal(t.h.eats, 3);
   const i = t.h.row.blooms.findIndex((q) => q.x === 9310);
   sleepAt(i); assert.equal(t.h.world, 'awake');
-  assert.ok(Math.abs(t.h.tapir!.x - 8750) < 5, 'it does not sleep by its fruit');
+  assert.ok(Math.abs(t.h.tapir!.x - t.h.row.fruits![3].x) < 5, 'it does not sleep by its fruit');
   sleepAt(i); assert.equal(t.h.world, 'dream');
   assert.ok(t.h.eats === null && t.h.gone.has(3));
   sleepAt(i); assert.equal(t.h.world, 'awake');

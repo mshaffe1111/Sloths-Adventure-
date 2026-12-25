@@ -32,11 +32,11 @@ export const ROAD: DreamRow = {
   awake: [
     [60, 700, 440], /* (three to hop, no flat run) */ [1370, 690, 250], [1690, 630, 190], [1950, 690, 330],
     /* past the trunk: low ground, and a ledge too high */ [2600, 900, 900], [3500, 660, 420, 1500],
-    /* the gap: a twig that leads nowhere but back up its step to the ledge (it was a pit: W8-PITCH-2), a stump, and the far side */ [3934, 785, 76], [4030, 900, 150], [4825, 870, 130, 1300],
+    /* the gap: a twig that leads nowhere but back up its step to the ledge (it was a pit: W8-PITCH-2), a stump, and the far side */ [3934, 785, 76], [4030, 900, 275], [4750, 870, 280, 1300],
     /* THE LEDGE WITH NO FLOWER BY IT: the floor under it, the ledge, a twig in the hole behind it, and the last floor */ [5060, 640, 1190, 1500], [6250, 400, 190, 1800], [6465, 900, 160], [6645, 400, 505, 1800],
     /* TWO FRUITS, ONE TAPIR: over a hollow a shelf, too high, that goes over dry: by the near fruit it is his step to that. Down in the hollow, by the far one, it is his step to a twig, to something to find, and out */ [7150, 640, 750, 1500], [6940, 160, 805], [7570, 410, 160], [7440, 290, 100], [7900, 400, 520, 1800],
-    /* GET IT PAST ONE: a stump in the gap, a twig under the fruit and a step back up from it, the last floor */ [8665, 640, 170], [8420, 520, 190], [9230, 640, 160, 1500], [9590, 400, 490, 1800],
-    /* PAST TWO, one low, one high: twigs under them (a step back up from the low one), the stump, the last floor */ [10225, 640, 170], [10080, 520, 130], [10875, 250, 170], [11200, 640, 160, 1500], [11560, 400, 985, 1800],
+    /* GET IT PAST ONE: a stump in the gap, a twig under the fruit and a step back up from it, the last floor */ [8490, 640, 290], [8420, 520, 130], [9115, 640, 290, 1500], [9580, 400, 500, 1800],
+    /* PAST TWO, one low, one high: twigs under them (a step back up from the low one), the stump, the last floor */ [10110, 640, 290], [10080, 520, 110], [10875, 250, 170], [11085, 640, 290, 1500], [11550, 400, 995, 1800],
   ],
   dream: [
     [560, 740, 320], [940, 660, 330], [2040, 690, 240],
@@ -50,7 +50,7 @@ export const ROAD: DreamRow = {
   blooms: [{ x: 690, y: 560 }, { x: 1410, y: 530 }, { x: 2150, y: 500 }, { x: 3372, y: 602 }, { x: 3720, y: 470 }, { x: 4105, y: 420, decoy: true }, { x: 4890, y: 635 },
     { x: 5410, y: 440 }, { x: 5790, y: 480 }, { x: 6545, y: 700, decoy: true },
     { x: 7080, y: 262, sees: [6800, 7450] }, { x: 7230, y: 525, low: true }, { x: 8200, y: 262 }, { x: 9310, y: 385 }, { x: 9860, y: 262 }, { x: 11280, y: 385 }, { x: 7110 + FAR, y: 262, beetle: true }],
-  fruits: [{ x: 6155, y: 610, step: true }, { x: 6830, y: 370, step: true }, { x: 7420, y: 360, step: true }, { x: 8750, y: 560, smells: 260 }, { x: 10310, y: 590, smells: 260 }, { x: 11000, y: 60, smells: 200 }], finds: [{ x: 7480, y: 238 }], restless: 6660, doors: [2, 1.2, 0.6],
+  fruits: [{ x: 6155, y: 610, step: true }, { x: 6830, y: 370, step: true }, { x: 7420, y: 360, step: true }, { x: 8690, y: 560, smells: 260 }, { x: 10310, y: 590, smells: 260 }, { x: 11000, y: 60, smells: 200 }], finds: [{ x: 7480, y: 238 }], restless: 6660, doors: [2, 1.2, 0.6],
   opens: 0,
   tapir: { x: 2440, floor: 690 },
   mist: 1450,
@@ -71,8 +71,12 @@ export function moved(r: DreamRow, dx: number, dy: number): DreamRow {
     ...(h ? { hill: { ...h, x: h.x + dx, y: h.y + dy, boughs: h.boughs.map(m), lid: m(h.lid), ...(h.back ? { back: h.back.map(two) } : {}), ...(h.lip ? { lip: two(h.lip) } : {}), wakes: two(h.wakes) } } : {}),
   };
 }
-/** Easy: one flower fewer to choose from, nor what lies under it (a pit without its flower; nor the step up from there) */
-export const eased = (r: DreamRow): DreamRow => { const twigs = r.blooms.filter((q) => q.decoy).map((q) => q.x); return { ...r, blooms: r.blooms.filter((q) => !q.decoy), awake: r.awake.filter((q) => q[2] >= 100 && !twigs.some((x) => x > q[0] && x < q[0] + q[2] && q[2] < 200)) }; };
+/** Easy: one flower fewer to choose from, nor what lies under it (a pit without its flower; nor the step up from there); and the floor beyond a stump comes nearer (px) */
+const NEARER = 25;
+export const eased = (r: DreamRow): DreamRow => {
+  const twigs = r.blooms.filter((q) => q.decoy).map((q) => q.x), stump = (x: number) => r.awake.some((q) => q[3] !== undefined && q[2] < 300 && x > q[0] + q[2] && x - q[0] - q[2] < 260);
+  return { ...r, blooms: r.blooms.filter((q) => !q.decoy), awake: r.awake.filter((q) => q[2] >= 100 && !twigs.some((x) => x > q[0] && x < q[0] + q[2] && q[2] < 300)).map((q): Bough => (q[3] !== undefined && q[2] >= 400 && stump(q[0]) ? [q[0] - NEARER, q[1], q[2] + NEARER, q[3]] : q)) };
+};
 export function dreamLayout(s: Setting, way: DreamWay = 'road'): DirectLayout {
   const DY = 900, all = way === 'door' ? DOOR : moved(way === 'hill' ? { ...ROAD, blooms: ROAD.blooms.slice(-1), opens: 0 } : ROAD, 0, DY), r = s === 'easy' ? eased(all) : all, y = way === 'door' ? 0 : DY;
   const width = way === 'door' ? 2300 : 7860 + FAR, at = way === 'hill' ? { x: 6860 + FAR, floor: 400 + y } : { x: 400, floor: 700 + y };

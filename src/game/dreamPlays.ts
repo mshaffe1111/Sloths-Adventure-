@@ -16,7 +16,7 @@ export const ROAD: readonly Rule[] = [
   /* (off its back, and down beside it: back on to it) */ [A, 2600, 3215, 1750, ALL, 1, 0], [A, 3215, 3284, 1750, ALL, 1, 2], [A, 3284, 3460, 1750, ALL, -1, 0], [A, 3460, 3500, 1750, ALL, -1, 2],
   [A, 3300, 3425, 0, ALL, 1, 0], [A, 3425, 3500, 1400, ALL, 1, 2], [A, 3500, 3655, 0, ALL, 1, 0], [A, 3655, 3700, 0, ALL, 1, 1], [A, 3700, 3920, 0, ALL, 1, 0],
   [D, 3590, 3850, 0, ALL, 1, 0], [D, 3850, 3900, 0, ALL, 1, 1], [D, 3900, 4200, 0, ALL, 1, 0], [D, 4200, 4250, 0, ALL, 1, 1], [D, 4250, 4365, 0, ALL, 1, 0], [D, 4365, 4425, 0, ALL, 1, 1], [D, 4425, 4655, 0, ALL, 1, 0], [D, 4655, 4860, 0, ALL, 1, 1], [D, 4860, 5060, 0, ALL, 0, 1],
-  [A, 3925, 4030, 1650, ALL, -1, 2], [A, 4030, 4180, 0, ALL, -1, 2], [A, 4810, 4940, 0, ALL, 1, 0], [A, 4940, 5020, 0, ALL, 1, 2], [A, 5020, 5355, 0, ALL, 1, 0], [A, 5355, 5405, 0, ALL, 1, 1], [A, 5405, 5995, 0, ALL, 1, 0], [A, 5995, 6067, 0, ALL, 1, 2], [A, 6067, 6175, 0, ALL, 1, 0], [A, 6175, 6250, 0, ALL, 1, 2],
+  [A, 3925, 4030, 1650, ALL, -1, 2], [A, 4030, 4310, 0, ALL, -1, 2], [A, 4810, 4940, 0, ALL, 1, 0], [A, 4940, 5020, 0, ALL, 1, 2], [A, 5020, 5355, 0, ALL, 1, 0], [A, 5355, 5405, 0, ALL, 1, 1], [A, 5405, 5995, 0, ALL, 1, 0], [A, 5995, 6067, 0, ALL, 1, 2], [A, 6067, 6175, 0, ALL, 1, 0], [A, 6175, 6250, 0, ALL, 1, 2],
   [A, 6250, 6385, 0, ALL, 1, 0], [A, 6385, 6440, 0, ALL, 1, 2], [A, 6440, 6645, 1700, ALL, 0, 1],
   [D, 5060, 5465, 0, ALL, 1, 0], [D, 5465, 5510, 0, ALL, 1, 1], [D, 5510, 5625, 0, ALL, 1, 0], [D, 5625, 5675, 0, ALL, 1, 1], [D, 5675, 5835, 0, ALL, 1, 0], [D, 5835, 5890, 0, ALL, 1, 1], [D, 5890, 6020, 0, ALL, 1, 0], [D, 6020, 6072, 0, ALL, 1, 1], [D, 6072, 6150, 0, ALL, 1, 0], [D, 6150, 6280, 0, ALL, 0, 0],
 ];
@@ -49,7 +49,7 @@ export function thumbs(s: DreamSees, h: DreamHand): Does | null {
   if (s.world === 'awake' && s.x > 2275 && s.x < 2605 && s.y < 1700) return { way: 1, flicks: 0 }; // (through the trunk)
   if (s.world === 'awake' && s.x > 3700 && s.x < 3960 && s.y < 1600) return walk(s, 3720, 'low', true); // (back up from under the wrong flower)
   // (awake at the ledge with no flower by it, and no step there: he dreams again)
-  if (s.world === 'awake' && s.x > 5420 && s.x < 6250 && s.y > 1430 && Math.abs((s.tapir ?? 6155) - 6155) > 80) return walk(s, 5790, 'low', true);
+  if (s.world === 'awake' && s.x > 5420 && s.x < 6250 && s.y > 1410 && Math.abs((s.tapir ?? 6155) - 6155) > 80) return walk(s, 5790, 'low', true);
   if (s.x > 6440) {
     const B = s.blooms ?? [], X = (x: number) => B.find((f) => f.x === x)!, awake = s.world === 'awake', t = s.tapir ?? 0;
     // (fallen into the hole behind the first ledge, or not over it yet)
@@ -74,8 +74,8 @@ export function thumbs(s: DreamSees, h: DreamHand): Does | null {
     if (!L) return walk(s, 14000, 'high') && (Math.abs(s.x - B.at(-1)!.x) < 60 && awake ? { way: 1, flicks: 1 } : { way: 1, flicks: 0 });
     if (!awake) { // (past two: over the first, under the second)
       const on = L[0] === 9860 && h.past !== 'low' ? (s.x < 10560 ? 'high' : 'low') : (h.past ?? 'high'); return walk(s, L[1], on, Math.abs(s.x - L[1]) < 130); }
-    if (s.x < L[1] - 150) return walk(s, L[0], 'high', true); // (on a twig under a fruit: back up)
-    if (Math.abs(t - L[1]) < 60) return walk(s, L[1] + 600, 'high');
+    if (s.x < L[1] - 150 && !(s.y > 1400 && s.x > L[1] - 215)) return walk(s, L[0], 'high', true); // (on a twig under a fruit: back up)
+    if (Math.abs(t - L[1]) < 60) return s.y > 1480 ? walk(s, L[1], 'low') /* (beside it: up on it first) */ : walk(s, L[1] + 600, 'high');
     return walk(s, L[1], 'low', true);
   }
   const rules: readonly Rule[] = s.world === 'dream' && s.eats !== null ? BACK : ROAD;

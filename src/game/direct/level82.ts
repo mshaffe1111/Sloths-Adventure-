@@ -9,7 +9,7 @@
  *   5 THE LAST SLEEPER    up himself, to his own eyelid
  *   6 AWAKE               the door, and it lies before it, in the way, as at the very beginning. It opens one eye, shuffles over for him, and sleeps on: the one time it moves awake. Beside the door two huge eyes open: 8-3
  */
-import type { Bloom, Bough, DreamRow } from '../dream.ts';
+import { TAPIR, type Bloom, type Bough, type DreamRow } from '../dream.ts';
 import type { DirectLayout, Setting } from './lay.ts';
 import { eased, moved, ROAD } from './dreamHarness.ts';
 
@@ -19,7 +19,7 @@ const TREE = Array.from({ length: FLIGHTS }, (_, k) => {
   // (he goes round the trunk: one turn ends on its right, the next on its left; the last on the right, where the crown is)
   const y = FOOT[1] - k * RISE, right = (FLIGHTS - 1 - k) % 2 === 0, L = 6870, R = 7180, far = right ? L : R, here = right ? R : L, m = right ? 1 : -1;
   return {
-    awake: [/* (one flick up off its back; who flicks twice there does not fly off) */ [far, y - 84, 155], [here, y - 205, 155], /* (has it lain down on that one, and he fell: up here, and on to its back) */ [far + 20, y - 216, 110], /* (where he wakes: as wide as it) */ [here - (right ? 30 : 10), y - RISE + 108, 190]] as Bough[],
+    awake: [/* (one flick up off its back; who flicks twice there does not fly off) */ [far, y - 84, 155], [here, y - 205, 155], /* (has it lain down on that one, and he fell: up here, and on to its back) */ [far + 20, y - 216, 110], /* (where he wakes: as wide as it) */ [right ? here - 130 : here - 20, y - RISE + TAPIR.h, 290]] as Bough[],
     dream: [[here, y - 280, 155], [far, y - 396, 155], [here, y - 512, 155]] as Bough[],
     blooms: [{ x: here + 78 + 6 * m, y: y - 422 }, { x: here + 68, y: y - 722 }] as Bloom[],
   };
@@ -34,7 +34,7 @@ export function level82Layout(s: Setting): DirectLayout {
   const one = moved({ ...a, hill: undefined, finds: undefined, restless: undefined, awake: [...BEFORE, ...a.awake.filter((q) => q[0] !== 60), FOOT, ...TREE.flatMap((q) => q.awake)], dream: [...a.dream, ...TREE.flatMap((q) => q.dream)], blooms: [...a.blooms, ...TREE.flatMap((q) => q.blooms)] }, FIRST.dx, FIRST.dy), two = moved({ ...z, tapir: undefined }, SECOND.dx, SECOND.dy);
   const all: DreamRow = {
     dot: { x: FIRST.dx + 800, y: FIRST.dy + 552, at: 0 }, doze: { x: two.hill!.wakes[0] + 600, y: two.hill!.wakes[1], to: two.hill!.wakes[0] + 930, eyes: [two.hill!.wakes[0] + 700, two.hill!.wakes[1] - 320] },
-    ...one, both: [...one.both, ...two.both], awake: [...one.awake, [FOOT[0] + SECOND.dx - CROWN, FOOT[1] + SECOND.dy, CROWN, 1800], ...two.awake, /* (room for it beside the door) */ [two.hill!.wakes[0] + 550, two.hill!.wakes[1], 700, 1800]], dream: [...one.dream, ...two.dream], blooms: [...one.blooms, ...two.blooms], fruits: [...one.fruits!, ...two.fruits!], finds: two.finds, restless: two.restless, hill: two.hill,
+    ...one, both: [...one.both, ...two.both], awake: [...one.awake, [FOOT[0] + SECOND.dx - CROWN, FOOT[1] + SECOND.dy, CROWN, UP + 400], ...two.awake.map((q): Bough => (q[0] === FOOT[0] + SECOND.dx ? [q[0], q[1], q[2], UP + 400] : q)) /* (its rock goes all the way down beside the tree) */, /* (room for it beside the door) */ [two.hill!.wakes[0] + 550, two.hill!.wakes[1], 700, 1800]], dream: [...one.dream, ...two.dream], blooms: [...one.blooms, ...two.blooms], fruits: [...one.fruits!, ...two.fruits!], finds: two.finds, restless: two.restless, hill: two.hill,
     trunks: [[FIRST.dx + 6990, FIRST.dy + FOOT[1] - UP - 700, 220, UP + 3000]], mist: one.mist, deep: 640, opens: undefined,
   };
   const r = s === 'easy' ? eased(all) : all, end = r.hill!.wakes, width = end[0] + 1250;
