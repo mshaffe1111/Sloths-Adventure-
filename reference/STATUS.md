@@ -33,6 +33,9 @@ Still to see: gh-pages and its deployment, the APK on Releases, sent in the chat
 | 9-5 | painted trial 7bcfe09aad5692e6b848ada58938e1edc31965d4 (folder w95e), NEW 5:56 PM | 46ea710d-29e6-4246-8126-14e31c41f5c4, 1798239361-9da8 |
 | 9-7 | gray, shorter pull, the cough as its end 4a2e080724e9512629c4a42041aa7683df252058 (folder w97e), 6:03 PM. He has not been told about the breath, on purpose | 6b98e723-7403-4f7a-92a7-9ffb95b83a75, 1798239810-0d43 |
 
+## THE BOSSES (Matt, 12-25, 6:18 PM: "What about the bosses? We didn't do level 1, 2.")
+Only 7-10 is made new. STILL OLD punch fights from October, live and winnable: 1-10 Venom Fang, 2-10 Crocus Rex, 3-10 Shadow Prowler, 4-10 Sky Sovereign, 5-10 Tarantula Queen, 6-10 Marsh Reaver (lunch idea in `reference/design/v2/w6-boss-page`), 9-10 Magma Drake, 10-10 General Iron-Claw; the secret one, S-1 Thornbark, is old too. 8-10 the Monarch is painted on his page. His older word: the bosses "later, all together". Left in all: 27 levels of Worlds 8 to 10 and nine bosses, 36, or 37 with Thornbark. Asked him 6:20 PM: bosses after World 8, or after World 10.
+
 ## FIRST TOMORROW, IN THIS ORDER
 1. Whatever is left of the release above. Then ENG-W6MUD merges 0.10.26 into World 8's tree and runs the full list once.
 2. DIRECT-68's find: `partSheet.ts` cut a part out of its picture before the picture was in and kept the blank for the whole stage. World 7's stone pieces use the same file: LOOK WHETHER THE LIVE GAME HAS IT, cure in the next release. New rule for builders: a level is looked at in the game itself, not only on its toy page.
