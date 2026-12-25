@@ -1,30 +1,164 @@
-== ride: 13 of 40 seeds run on both sides {"old on":2,"old off":46,"cured on":2,"cured off":42}
+== ride: 40 of 40 seeds run on both sides {"old on":5,"old off":151,"cured on":10,"cured off":140}
   1: old on 0/0/0/0 off 1/0/1/2 | cured on 0/0/0/0 off 1/0/1/2
+  2: old on 0/0/0/0 off 0/1/0/0 | cured on 0/0/0/0 off 0/1/0/0
   3: old on 0/0/0/0 off 0/0/6/2 | cured on 0/0/0/0 off 0/0/6/2
+  4: old on 0/0/0/0 off 2/3/1/1 | cured on 0/0/0/0 off 2/2/1/2
   5: old on 0/0/0/0 off 2/1/1/0 | cured on 0/0/0/0 off 1/1/1/0
+  6: old on 0/0/0/0 off 2/0/1/0 | cured on 0/0/0/0 off 1/0/1/0
   7: old on 0/0/0/0 off 2/0/0/2 | cured on 0/0/0/0 off 2/0/0/1
+  8: old on 0/0/0/0 off 1/1/0/2 | cured on 0/0/0/2 off 1/1/0/1
   9: old on 0/0/0/0 off 0/1/0/2 | cured on 0/0/0/0 off 0/1/0/2
+  10: old on 0/0/0/0 off 0/1/0/0 | cured on 0/0/0/0 off 0/1/0/0
   11: old on 0/0/0/0 off 0/0/0/1 | cured on 0/0/0/0 off 0/0/0/3
+  12: old on 0/0/0/0 off 0/0/1/4 | cured on 0/0/0/1 off 1/0/1/3
   13: old on 0/0/0/0 off 2/0/2/1 | cured on 0/0/0/0 off 1/0/2/1
+  14: old on 0/1/0/0 off 2/1/1/0 | cured on 0/1/0/0 off 1/1/1/0
   15: old on 0/0/0/1 off 0/1/3/0 | cured on 0/0/0/1 off 1/1/0/0
+  16: old on 0/0/0/0 off 1/0/1/1 | cured on 0/0/0/0 off 1/0/1/2
   17: old on 0/0/0/0 off 1/0/0/0 | cured on 0/0/0/0 off 1/0/0/0
+  18: old on 0/0/1/0 off 1/0/1/4 | cured on 0/0/1/0 off 1/0/1/3
   19: old on 0/0/0/0 off 0/0/1/1 | cured on 0/0/0/0 off 0/0/1/1
+  20: old on 0/0/0/0 off 0/0/1/4 | cured on 0/0/0/0 off 0/0/1/2
   21: old on 0/0/0/0 off 2/1/0/1 | cured on 0/0/0/0 off 1/1/0/1
+  22: old on 0/0/0/0 off 2/0/1/0 | cured on 0/0/0/0 off 2/0/1/0
   23: old on 0/0/0/1 off 0/0/3/1 | cured on 0/0/0/1 off 0/0/3/1
+  24: old on 0/0/0/0 off 0/2/2/1 | cured on 0/0/0/0 off 0/2/2/1
   25: old on 0/0/0/0 off 1/0/1/0 | cured on 0/0/0/0 off 1/0/1/0
-== handed: 13 of 40 seeds run on both sides {"old on":2,"old off":20,"cured on":2,"cured off":12}
+  26: old on 0/0/0/0 off 2/0/2/0 | cured on 0/0/0/0 off 2/0/2/0
+  27: old on 0/0/0/0 off 2/0/2/1 | cured on 0/0/0/0 off 1/0/2/1
+  28: old on 0/0/0/0 off 2/0/2/2 | cured on 0/0/2/0 off 2/0/0/3
+  29: old on 0/0/0/0 off 1/0/0/3 | cured on 0/0/0/0 off 1/0/0/4
+  30: old on 0/0/0/0 off 0/0/6/0 | cured on 0/0/0/0 off 0/0/4/0
+  31: old on 0/0/0/0 off 1/0/5/1 | cured on 0/0/0/0 off 1/0/1/2
+  32: old on 0/0/0/0 off 1/0/3/0 | cured on 0/0/0/0 off 1/0/5/0
+  33: old on 0/0/0/0 off 1/0/2/1 | cured on 0/0/0/0 off 1/0/2/5
+  34: old on 1/0/0/0 off 3/0/1/0 | cured on 1/0/0/0 off 3/0/1/0
+  35: old on 0/0/0/0 off 0/0/1/2 | cured on 0/0/0/0 off 0/0/1/2
+  36: old on 0/0/0/0 off 0/1/0/0 | cured on 0/0/0/0 off 0/1/0/0
+  37: old on 0/0/0/0 off 1/0/1/0 | cured on 0/0/0/0 off 1/0/1/0
+  38: old on 0/0/0/0 off 0/0/0/0 | cured on 0/0/0/0 off 0/0/0/0
+  39: old on 0/0/0/0 off 1/0/1/2 | cured on 0/0/0/0 off 1/0/1/2
+  40: old on 0/0/0/0 off 0/0/1/3 | cured on 0/0/0/0 off 0/0/1/1
+== handed: 40 of 40 seeds run on both sides {"old on":2,"old off":41,"cured on":2,"cured off":29}
   1: old on 0 off 0 | cured on 0 off 0
+  2: old on 0 off 3 | cured on 0 off 4
   3: old on 0 off 0 | cured on 0 off 0
+  4: old on 0 off 1 | cured on 0 off 1
   5: old on 0 off 1 | cured on 0 off 1
+  6: old on 0 off 0 | cured on 0 off 0
   7: old on 0 off 0 | cured on 0 off 0
+  8: old on 0 off 0 | cured on 0 off 0
   9: old on 0 off 0 | cured on 0 off 0
+  10: old on 0 off 1 | cured on 0 off 1
   11: old on 0 off 2 | cured on 0 off 2
+  12: old on 0 off 4 | cured on 0 off 0
   13: old on 0 off 0 | cured on 0 off 0
+  14: old on 0 off 0 | cured on 0 off 0
   15: old on 0 off 7 | cured on 0 off 2
+  16: old on 0 off 1 | cured on 0 off 1
   17: old on 0 off 1 | cured on 0 off 1
+  18: old on 0 off 0 | cured on 0 off 0
   19: old on 0 off 0 | cured on 0 off 0
+  20: old on 0 off 0 | cured on 0 off 0
   21: old on 0 off 7 | cured on 0 off 4
+  22: old on 0 off 2 | cured on 0 off 2
   23: old on 2 off 1 | cured on 2 off 1
+  24: old on 0 off 0 | cured on 0 off 0
   25: old on 0 off 1 | cured on 0 off 1
-== upstream: 0 of 40 seeds run on both sides {}
-== rise: 0 of 40 seeds run on both sides {}
+  26: old on 0 off 3 | cured on 0 off 1
+  27: old on 0 off 0 | cured on 0 off 0
+  28: old on 0 off 0 | cured on 0 off 1
+  29: old on 0 off 0 | cured on 0 off 0
+  30: old on 0 off 1 | cured on 0 off 1
+  31: old on 0 off 0 | cured on 0 off 0
+  32: old on 0 off 1 | cured on 0 off 1
+  33: old on 0 off 0 | cured on 0 off 0
+  34: old on 0 off 1 | cured on 0 off 1
+  35: old on 0 off 0 | cured on 0 off 0
+  36: old on 0 off 1 | cured on 0 off 1
+  37: old on 0 off 0 | cured on 0 off 0
+  38: old on 0 off 1 | cured on 0 off 1
+  39: old on 0 off 0 | cured on 0 off 0
+  40: old on 0 off 1 | cured on 0 off 1
+== upstream: 40 of 40 seeds run on both sides {"old on":27,"old off":233,"cured on":17,"cured off":212}
+  1: old on 0 off 3 | cured on 0 off 5
+  2: old on 1 off 1 | cured on 0 off 4
+  3: old on 3 off 9 | cured on 0 off 6
+  4: old on 0 off 10 | cured on 0 off 4
+  5: old on 0 off 8 | cured on 2 off 4
+  6: old on 1 off 13 | cured on 1 off 8
+  7: old on 0 off 1 | cured on 2 off 3
+  8: old on 0 off 1 | cured on 0 off 3
+  9: old on 5 off 8 | cured on 1 off 1
+  10: old on 0 off 1 | cured on 0 off 3
+  11: old on 0 off 9 | cured on 0 off 3
+  12: old on 0 off 15 | cured on 0 off 6
+  13: old on 3 off 6 | cured on 2 off 6
+  14: old on 1 off 9 | cured on 1 off 5
+  15: old on 1 off 11 | cured on 0 off 6
+  16: old on 0 off 6 | cured on 0 off 8
+  17: old on 0 off 12 | cured on 0 off 4
+  18: old on 0 off 1 | cured on 0 off 10
+  19: old on 0 off 10 | cured on 0 off 2
+  20: old on 1 off 0 | cured on 1 off 11
+  21: old on 0 off 1 | cured on 0 off 7
+  22: old on 0 off 7 | cured on 0 off 5
+  23: old on 0 off 0 | cured on 0 off 0
+  24: old on 0 off 0 | cured on 0 off 2
+  25: old on 1 off 3 | cured on 1 off 6
+  26: old on 0 off 11 | cured on 0 off 11
+  27: old on 0 off 8 | cured on 0 off 6
+  28: old on 1 off 1 | cured on 0 off 13
+  29: old on 0 off 4 | cured on 0 off 10
+  30: old on 2 off 3 | cured on 2 off 7
+  31: old on 1 off 2 | cured on 1 off 2
+  32: old on 1 off 12 | cured on 0 off 1
+  33: old on 0 off 3 | cured on 1 off 7
+  34: old on 0 off 11 | cured on 0 off 11
+  35: old on 1 off 8 | cured on 0 off 8
+  36: old on 1 off 1 | cured on 1 off 2
+  37: old on 2 off 3 | cured on 0 off 1
+  38: old on 1 off 2 | cured on 1 off 2
+  39: old on 0 off 10 | cured on 0 off 8
+  40: old on 0 off 9 | cured on 0 off 1
+== rise: 40 of 40 seeds run on both sides {"old on":107,"old off":121,"cured on":106,"cured off":120}
+  1: old on 3 off 6 | cured on 1 off 1
+  2: old on 5 off 5 | cured on 0 off 0
+  3: old on 3 off 3 | cured on 0 off 0
+  4: old on 3 off 4 | cured on 5 off 8
+  5: old on 2 off 2 | cured on 3 off 3
+  6: old on 2 off 7 | cured on 1 off 12
+  7: old on 3 off 3 | cured on 1 off 1
+  8: old on 5 off 5 | cured on 2 off 2
+  9: old on 1 off 1 | cured on 9 off 9
+  10: old on 5 off 5 | cured on 7 off 7
+  11: old on 2 off 2 | cured on 2 off 2
+  12: old on 1 off 1 | cured on 1 off 1
+  13: old on 1 off 1 | cured on 1 off 1
+  14: old on 1 off 1 | cured on 1 off 1
+  15: old on 2 off 6 | cured on 6 off 6
+  16: old on 4 off 4 | cured on 1 off 1
+  17: old on 1 off 1 | cured on 2 off 2
+  18: old on 2 off 2 | cured on 1 off 1
+  19: old on 0 off 2 | cured on 1 off 1
+  20: old on 1 off 7 | cured on 2 off 12
+  21: old on 10 off 2 | cured on 7 off 4
+  22: old on 0 off 0 | cured on 3 off 3
+  23: old on 5 off 5 | cured on 5 off 3
+  24: old on 9 off 9 | cured on 1 off 1
+  25: old on 3 off 1 | cured on 2 off 1
+  26: old on 0 off 0 | cured on 2 off 2
+  27: old on 3 off 3 | cured on 3 off 3
+  28: old on 4 off 4 | cured on 5 off 5
+  29: old on 2 off 2 | cured on 1 off 1
+  30: old on 1 off 1 | cured on 6 off 0
+  31: old on 2 off 2 | cured on 2 off 3
+  32: old on 4 off 4 | cured on 2 off 2
+  33: old on 2 off 2 | cured on 6 off 6
+  34: old on 0 off 0 | cured on 2 off 3
+  35: old on 3 off 3 | cured on 3 off 3
+  36: old on 6 off 6 | cured on 1 off 1
+  37: old on 2 off 2 | cured on 2 off 2
+  38: old on 1 off 1 | cured on 3 off 3
+  39: old on 0 off 3 | cured on 2 off 2
+  40: old on 3 off 3 | cured on 1 off 1

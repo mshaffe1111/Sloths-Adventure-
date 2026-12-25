@@ -1,3 +1,21 @@
+# 12:37 PM, 12-25: the four skills, seeds 1 to 40, whole (goes into the NEXT release, first in line: the lead, 12-25)
+
+Lives lost, the skill on and off, the same seeds in the old game (bcaac3325) and the cured one (9ed9d024b, the bots' new hand). Every seed: `four-skills.txt`, `.json`.
+| Skill (its red plant) | Old: on, off | Cured: on, off | Seeds that lose more without it, cured (old) | Fewer without it, cured (old) |
+|---|---|---|---|---|
+| ride (riverRide 7), four bots a seed | 5, 151 | 10, 140 | 39 of 40 (39) | 0 (0) |
+| handed (riverRide 16), child Normal | 2, 41 | 2, 29 | 19 of 40 (19) | 1 (1) |
+| upstream (riverRide 22), child Normal on 2-1 | 27, 233 | 17, 212 | 38 of 40 (34) | 0 (1) |
+| waitRise (padRide 24), child Normal on 2-2 | 107, 121 | 106, 120 | 5 of 40 (7) | 4 (2) |
+
+**The cause of the four reds: the seeds, not the skills.** Each plant stands on a few chosen runs. After a put-back every run now goes another way (a new push, a little later), so those few runs lose other numbers of lives than they did; over 40 seeds each skill saves about what it saved before. **ride, handed and upstream plainly earn their place. waitRise is thin, and was before this change:** 14 lives over 40 runs in both games, all of it from seeds 6, 20 and 4; 31 seeds are the same with it and without.
+
+**What could stand in their place, every bound as it is (NOT changed; the lead's word first):**
+- ride 7 (roll 4 now; at least one bot over 2 lives without it, all within 2 with it): roll 3: 0/0/0/0 with, 0/0/6/2 without. Eleven of the 40 rolls would do (13 in the old game).
+- handed 16 (roll 12 now; on at most 1 life and handed over, off more than 1): roll 2 or 21: 0 with, 4 without, handed once with it.
+- upstream 22 (17 rescued; 15, 39, 6 five lives more): rescued without it 26 (0 to 11 lives) or 34 (0 to 11); five more: 28 (+13), 18, 20 and 29 (+10 each). Twenty of the 40 seeds pass the five (19 in the old game).
+- waitRise 24 (seven seeds, each more lives without it): only five seeds do that now: 6 (+11), 20 (+10), 4 (+3), 31 and 34 (+1). Seven cannot be had. Fewer seeds would be a weaker proof, so I propose none.
+
 # 11:23 PM, 12-24: CLOSED FOR THE NIGHT. UNFINISHED: nothing of this may be joined yet
 
 **The hash: 5006833d8c9b3fa4d22b0a571a2d2141f4c765bf** (`held-thumb-4.bundle`, branch `lift-again-2`; needs ba7b38f7f52df578a533ee403cdec70e392f3f44 from t-eng-stepfoot). The game's code in it is that of 3fd33492688b10f956dc29d83ff044d556daca41; the two commits after it change tests only.
