@@ -8,7 +8,7 @@
 The strongest character and the finest ending I have read. **She** is the level. Fix 1 and 3 first.
 
 ## Worst first
-1. **The second flick kicks him off her.** One flick puts him on her; the double flick every child does by habit lets go again at once. At the third jar it cost me three throws in a row ("Thank you!" and he is back on the ground; two of them on film, at 306 and 311 s, the first I only have as a miss). A short moment after the grab in which a flick does nothing would cure it. (`1-`)
+1. **The second flick kicks him off her.** One flick puts him on her; the double flick hands do by habit (children: about one jump in four, `../childrens-hands.md`) lets go again at once. At the third jar it cost me three throws in a row ("Thank you!" and he is back on the ground; two of them on film, at 306 and 311 s, the first I only have as a miss). A short moment after the grab in which a flick does nothing would cure it. (`1-`)
 2. **Once he flew back left** though my thumb held right and she was swinging right (202.7 s, second jar). From nearly the same spot at 180.5 s he flew right. I cannot say why. (`2-`)
 3. **Black teeth in the tenderest moment.** After "I'm sorry." pink and black petals grow over her mouth. With one petal caught I saw 1 pink and 3 black, with two 2 and 2, so I think it counts petals. A child sees a mouth full of black teeth. (`3-`)
 4. **Upright he gets tiny:** at the five flowers he is as small as a bud (126 s). In the wide gaps the far side is out of the picture. (`5-`)
