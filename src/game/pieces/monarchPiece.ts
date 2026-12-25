@@ -310,11 +310,11 @@ export class MonarchPiece implements StagePiece {
   }
   /** since when the picture of the thumb stands there (s) */
   private shows: number | null = null;
-  /** a thumb on the glass, that lifts, and STAYS off, three times as long as it lay there (at half and half it was read as a tap, and tapping costs hearts: the lead, 12-24) */
+  /** a thumb on the glass, that lifts, and STAYS off: once each time she comes (again and again, at half and half, it was read as a tap, and tapping costs hearts: the lead, 12-24) */
   private thumb(c: Ctx, x: number, y: number, t: number) {
-    const T = 2.9, u = t % T, up = Math.max(0, Math.min(1, (u - 0.6) / 0.3)), e = up * up * (3 - 2 * up), gone = Math.min(1, (T - u) / 0.25), r = Math.max(0, Math.min(1, (u - 0.6) / 0.6));
+    const u = t, up = Math.max(0, Math.min(1, (u - 0.6) / 0.3)), e = up * up * (3 - 2 * up), r = Math.max(0, Math.min(1, (u - 0.6) / 0.6));
     c.save(); c.globalAlpha = 0.9 * (1 - r); c.strokeStyle = C.word; c.lineWidth = 5; c.beginPath(); c.ellipse(x, y, 24 + 34 * r, 24 + 34 * r, 0, 0, 7); c.stroke();
-    c.globalAlpha = 0.95 * gone; c.translate(x + 10 * e, y - 46 * e); c.rotate(-0.35 + 0.12 * e);
+    c.globalAlpha = 0.95; c.translate(x + 10 * e, y - 46 * e); c.rotate(-0.35 + 0.12 * e);
     c.fillStyle = C.word; c.strokeStyle = C.ink; c.lineWidth = 3.5; c.beginPath(); c.roundRect(-19, -24, 38, 104, 19); c.fill(); c.stroke();
     c.lineWidth = 2.5; c.beginPath(); c.roundRect(-11, -17, 22, 24, 10); c.stroke(); c.restore();
   }

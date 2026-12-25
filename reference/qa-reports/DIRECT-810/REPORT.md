@@ -28,7 +28,7 @@ Three pages (Easy two): she comes from ahead, then from behind, then from above,
 
 ## For Matt's page (after W8-PITCH-1's and DIRECT-64's plays, both YES)
 - **A forgotten second finger** keeps no eyes open (`src/game/restingFinger.ts`): one that has lain still since before the other lifted counts as not there, till it pushes or comes down anew; nor does one at the phone's side edge that only lies there. By real touches: eyes shut and she stays, 12 of 12: left, right and at the edge, down before the thumb or after it, both ways up. A lone thumb that rests keeps them open, as before.
-- **How:** a thumb that lifts off the glass, under "Now. Shut."; at every coming till he has once let go in time, then never again.
+- **How:** a thumb that lifts off the glass and stays up, once a visit, under "Now. Shut." (it went down and up in half-seconds and was read as a tap); at every coming till he has once let go in time, then never again.
 - She turns her page half a second after the dark opens, every time.
 - **The way up for the third page:** the step he takes next is lit from end to end, with Dot's feather on it; out of the picture, a sign at the picture's edge says which way.
 
@@ -66,15 +66,33 @@ f1, f2, f3: lets go at that feather. "lost": visits without a page.
 4. `pieceSounds.test.ts` is red in this tree, not by 8-10: three sounds of 8-2's dreamPiece have no line in its list (nor at 2a7f723b1).
 
 # Round two: the way over is only there for a sleeper
-**Not fun yet: only my scripted hands and a finger script have played it.** Written 7:35 PM ET, 12-24. Pictures: `round-two-upright.jpg` (the leap missed, the long road, the stair, awake beside her), `round-two-sideways.jpg`.
+**Not fun yet: only my scripted hands and a finger script have played this version.** Written 8:08 PM ET, 12-24, after W8-PITCH-1's notes and the lead's rulings on them. Pictures: `round-two-upright.jpg` (the short road, he stands about by her, she stirs, looks up, he wakes and she comes), `round-two-sideways.jpg` (the long road, behind her back).
 
-**8-2's piece as it stands** (2a7f723b1, not a line of it changed): four flowers over a drop, a stump under each. He hangs, lets go, and crosses on the dream's boughs to the flower she hangs by; there he lets go again, and wakes beside her. Early, she is two flowers off; late, at the next one; at white, two pages. A ring round her for how long she still reads (16 s, Easy 22); then she moves on.
-**After the lead's "too easy":**
-- Page one is as it was.
-- From page two on **a leap of 230 px**: a plain running hop makes 200, so he uses the last of the bough, or hops twice. Under it a **long road**, and a stair up at either end: who misses loses seconds, nothing else.
-- **On the last page she hangs behind him**, on the side she did not come from. She is there already as he falls asleep, so "page out = she stays" holds.
+1. **It begins with him hanging in the first flower**, and begins there again after she has carried him or he lost his last heart. (The scene where she sets him down there after page three is not built; round two just follows.)
+2. **Awake, no dotted outlines.** Most of the fireflies sit along the dream's boughs; nothing else hints.
+3. **A flick within half a second of catching a flower does nothing.** After that he hops off as before.
+4. **Which flower to wake in.** She hangs between two flowers, three places in all. Three bows show which side she listens to: the side he comes from.
+   - **The near flower**: the short road, with its one leap from the second place on. She stirs as he comes: the bows fill in 2.8 s (Easy 4.4). He is awake before that, and has the page.
+   - **The far one is behind her back**: down, along the long road under her, up the stair. She hears nothing. About 3 s longer.
+   - Slipping past right under her does not help: once she stirs, her ears go with him.
+   - **She looks up**: asleep, she touches nobody. She goes on to the next place 2 s later. Who opens his eyes just then has her coming at him from 740 px (the first visit of a page starts at 1,350).
+   - Letting go before the second feather sends her to the far end.
+5. The circle that opens is not touched.
 
-16 dice a row: a hand that never makes the leap (one plain hop) lands on the long road twice a round and is there all the same: 42 s, 16 of 16; about 1.4 s a miss for a hand that climbs well. **She never had to move on.** So it asks more now, but it still does not cost the plan's three tries for a child. I did not shorten her 16 s, as told. And who dares on page one never sees the leap: two pages at once, and the last one hangs behind him, over the plain road.
+8 hands a row, each with its own late thumb (0.25 to 0.67 s) and dice:
+```
+near, slip 20        won 8/8 median 44 s | she looks up 0 taken 0 hearts 0
+near, slip 45        won 8/8 median 45 s | she looks up 0 taken 0 hearts 0
+far, slip 20         won 8/8 median 51 s | she looks up 0 taken 0 hearts 0
+near, stands 1 s     won 8/8 median 46 s | she looks up 0 taken 0 hearts 0
+near, stands 2 s     won 8/8 median 53 s | she looks up 8 taken 0 hearts 0
+easy near, stands 2  won 8/8 median 32 s | she looks up 0 taken 0 hearts 0
+```
+**Not sure:**
+- **The risk costs time, hardly a heart**: my hands shut their eyes again when she comes, and lost none. Whether that is risk enough only a person can say.
+- **Standing still in the dream still costs nothing** (asleep is the safe place): she moves on every 18 s (Easy 24), and that is all.
+
+8-2's piece has one new line, off for 8-2: `bare` on its row, no outlines awake (`dream.ts`, `dreamPiece.ts`). The rest is done from 8-10's side.
 
 # Round three: be there first
 **Not fun yet: the same.** Pictures: `round-three-upright.jpg`, `round-three-sideways.jpg`. `src/game/monarchRound.ts`.
