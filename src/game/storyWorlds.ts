@@ -204,7 +204,7 @@ const W5 = chapter({ name: C5, w: 5, m: 'day', cue: 'comedy', i: 0.4, base: { pa
   N('The Orchid Sanctuary was the loveliest place on the whole road, and Pokey was counting the insides of his own eyelids.', 'P:tired@.3', { cue: 'bloom', i: 0.4, p: pan(1.05, 0.2, 0.5, 1.25, 0.7, 0.55, 9) }),
   N('It was barely afternoon, and the orchids were already closing, a few at a time.', 'P:worried@.3', { cue: 'dread', i: 0.3 }),
   N('On the trunk of the first tree, someone had carved a message with something small and sharp. The letters were shaky, as if they\'d been cut in a hurry. POKEY. DON\'T SIT. M.',
-    'P:surprised@.3 D@.62^.4', { cue: 'meeca', i: 0.4, sting: 'bloom', p: { zoom: 1.5, focusX: 0.4 } }),
+    'CV@.7 P:surprised@.26 D@.44^.36', { cue: 'meeca', i: 0.4, sting: 'bloom', p: WIDE_ALL }),
   P('She got away from them.', 'PF:happy+worried@.4', { cue: 'tender', i: 0.4 }),
   D('She what? No. I followed that column the whole way up. She walked the whole way, Pokey, I watched her—', 'P:surprised@.3 D:yelp@.62^.4'),
   N('Dot stopped and looked at the letters again.', 'P:idle@.3 D@.62^.4', { cue: 'hush', i: 0.2 }),

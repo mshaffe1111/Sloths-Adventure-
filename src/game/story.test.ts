@@ -351,3 +351,9 @@ test('THE SMALL ONES ARE THERE when the words name them: the squirrel in every l
   const F = finalePanels(FINDS.map((f) => f.id)), home = F.findIndex((p) => p.text.startsWith('Home was exactly')); for (const p of F.slice(home)) assert.ok(small(p).includes('snail'), p.text);
   const seam = F.filter((p) => p.chapter === 'THE SEAM').flatMap((p) => p.scene.actors.filter((a) => a.kind === 'dot')); assert.ok(seam.length > 10 && seam.every((a) => a.floury)); assert.ok(F.filter((p) => p.chapter !== 'THE SEAM').every((p) => p.scene.actors.every((a) => !a.floury)));
 });
+
+test('TEA AT FOUR: the General beside the chair and then in it, at the Queen\'s own table, she without her collar; Meeca holds the scarf the words are about; the tree in World 5 has the words on it', () => {
+  const F = finalePanels([]), at = (t: string) => F.find((p) => p.text.startsWith(t))!, cast = (p: StoryPanel) => p.scene.actors.map((a) => a.small ?? a.cel ?? a.kind);
+  for (const t of ['On the first fine afternoon', 'He sat down in it', 'It\'s a trap with cookies']) { const p = at(t); assert.equal(p.scene.plate, 'tea-four'); assert.ok(cast(p).some((n) => n.startsWith('queen')) && cast(p).includes('GV'), t); assert.ok(p.scene.actors.every((a) => a.pinned), 'the chair is where the painting has it, on every phone'); }
+  assert.ok(at('Meeca had finished the scarf').scene.actors.some((a) => a.cel === 'MS')); assert.ok(cast(WORLD_STORIES[5].panels.find((p) => p.text.includes('someone had carved'))!).includes('carving'));
+});

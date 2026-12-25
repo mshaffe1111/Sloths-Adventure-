@@ -5,6 +5,7 @@
 import { trackAtlas } from './atlasLoader.ts';
 import { drawPost, LIVE_POST_PX, livePostReady } from './livePostArt.ts';
 import { snailUrl } from './findArt.ts';
+import { drawCarving, drawW5, w5ArtReady, w5Height } from './w5Art.ts';
 import { SMALL, type Small } from './storySmallWho.ts';
 
 const SHEET = new URL('../assets/w6to10/gemini/story18-squirrels.webp', import.meta.url).href;
@@ -14,6 +15,8 @@ const AT = {
   queen: [0, 0, 235, 125, 118], queenBow: [239, 0, 231, 132, 116], queenWave: [474, 0, 220, 150, 110],
   shocked: [0, 0, 282, 287, 150], laughing: [286, 0, 265, 291, 150], hammering: [555, 0, 342, 299, 200], kids: [901, 0, 493, 178, 245], sign: [1398, 0, 306, 202, 152],
 } as const;
+/** 5-1's first tree and what Meeca cut in it (meecaLines.ts), as wide as it takes to be read upright */
+const WARNING = ['POKEY.', "DON'T", 'SIT.', 'M.'];
 /** the sign's board on its post: how wide, and how far down from the post's top its own top is */
 const BOARD = { w: 236, down: 26 };
 
@@ -26,11 +29,15 @@ function pic(n: Pic): HTMLImageElement | null {
   if (!pics[n] && url && typeof Image !== 'undefined') { const q = (pics[n] = new Image()); trackAtlas(q, url, () => { ready.add(n); }, () => { delete pics[n]; }, () => { delete pics[n]; ready.delete(n); }); }
   return ready.has(n) ? pics[n]! : null;
 }
-export function warmSmall(who: Iterable<Small>): void { for (const n of who) { pic(sheetOf(n)); if (n === 'sign') livePostReady(); } }
+export function warmSmall(who: Iterable<Small>): void { for (const n of who) { if (n === 'carving') { w5ArtReady(); continue; } pic(sheetOf(n)); if (n === 'sign') livePostReady(); } }
 
 /** `shadow`: the picture's own contact shadow under something so wide and so tall */
 export function drawSmall(ctx: CanvasRenderingContext2D, n: Small, x: number, floor: number, k: number, face: 1 | -1, t: number, shadow: (w: number, h: number) => void): void {
   const tall = SMALL[n] * k; ctx.save(); ctx.imageSmoothingQuality = 'high';
+  if (n === 'carving') {
+    const w = tall / w5Height('trunkTall', 1); shadow(w * 0.8, tall * 0.3); if (drawW5(ctx, 'trunkTall', x, floor + 10 * k, w)) drawCarving(ctx, 'trunkTall', x - w * 0.017, floor + 10 * k, w, WARNING);
+    ctx.restore(); return;
+  }
   if (n === 'snail') {
     // (a stretch, then a bunch, each held a while: drawSnail's own pace)
     const im = pic('snail'); if (!im) { ctx.restore(); return; }

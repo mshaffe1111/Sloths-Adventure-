@@ -12,5 +12,5 @@ Looked at: src/assets/w6to10/gemini (every sheet by its file name in the code), 
 | items/bell, items/ribbon-knot (used in the levels) | the bell, the two halves tied | ending 99 to 112, held up like the photographs |
 | cels: face.weary, face.drowsy; pk.scarf_ready, pk.scarf_walk; gn.card_roar, gn.card_fallen; four of tea cups | faces and poses never cast | scarf_ready and scarf_walk: Meeca wearing the scarf, for the sequel |
 
-I would take the Queen first: three chapters gain by it. Then the General's offered hand and hand on heart, if his two drawings can be made to agree.
-Also seen: the squirrels' END CARD (cards/squirrels.webp) has a white scrap left between the tails of the little ones. ART.
+(Since then: the Queen, standing and bowing, is in "Tea at four". Her sheet's "look-up" and "look-back" have another head: not those.) I would take the Queen first: three chapters gain by it. Then the General's offered hand and hand on heart, if his two drawings can be made to agree.
+The white scraps on the squirrels' END CARD (cards/squirrels.webp) are gone since then (tools/story-delivery/clean_squirrel_card.py).

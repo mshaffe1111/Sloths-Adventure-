@@ -1,5 +1,18 @@
 # DIRECT-62: 6-2 "Flat Water", the report
 
+**State (7:18 PM ET, Thu 12-24): the words against the picture, 1 to 8, 10 and the carving are in, for after World 7.** The list: WORDS-AND-PICTURES.md; before and after: words/. READ-1's words are a commit of their own (928271245). What we own and never show: OWNED-NOT-USED.md.
+
+| What | Files |
+|---|---|
+| the small ones (squirrels, sign, snail, carving, the Queen without her collar) | storySmall.ts, storySmallWho.ts; cast codes SQ SG SN CV QU |
+| Dot white with flour | storyFlour.ts; DF |
+| tea at four | plate tea-four, made of two paintings of ours (tools/story-delivery/tea_at_four.py) |
+| which part of a painting an upright phone shows; a plate's own floor sideways | plateX (story.ts), groundWide (plateData.ts) |
+
+Open: the little table for two (World 5's opener): none owned, waits. Not run: the full suite, a real phone, clipcheck.
+
+The state before it:
+
 **State (5:32 PM ET, Thu 12-24): the story pictures of the other worlds, for after World 7.** World 7's part ended with cf5421108 and is in the freeze.
 
 **Two faults of mine, both told to the lead:** (1) with the gray gate gone, World 7 fell through to World 1's sun shafts: light bars over 22 pictures from d454c52ad to cf5421108. The list has no last case any more, and a test holds it. (2) My tool drew the scenes without the step in which the player gives most of them a painting of their own, so I called things live that nobody sees, and said 30 for World 7 where it is 22. `npx tsx tools/story-delivery/unpainted.ts` counts them as the player does.
