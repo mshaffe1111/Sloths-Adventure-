@@ -52,6 +52,8 @@ export class Turner {
   at(side: -1 | 1): number { return side > 0 ? this.c.x + this.c.flat[1] - TURN.half : this.c.x - this.c.flat[0] + TURN.half; }
   /** how far over she is (0 to 1): up on her edge first, then down all at once */
   get over(): number { return this.what === 'rolls' ? Math.min(1, this.t / (TURN.rolls * TURN.flop)) ** 2.6 : 1; }
+  /** how far she is in her sigh, 0 to 1; 0 when she does not sigh. His thumb tips her over before it is out: then it goes from wherever it was straight to 0, and `over` begins */
+  get sigh(): number { return this.what === 'sighs' ? Math.min(1, this.t / TURN.sighs) : 0; }
   get x(): number { return this.what === 'rolls' ? this.from + (this.at(this.side) - this.from) * this.over : this.at(this.side); }
   /** the place beside her, where it is or will be in a moment: from, to (px) */
   free(): [number, number] { const c = this.c; return this.side > 0 ? [c.x - c.flat[0], this.x - TURN.half] : [this.x + TURN.half, c.x + c.flat[1]]; }
@@ -74,7 +76,7 @@ export class Turner {
 
 /** her, in gray: the small ones' mother, three of them wide. `on` 0 to 1: him on her belly */
 export function drawTurner(ctx: CanvasRenderingContext2D, q: Turner, t: number, on: number): void {
-  const T = TURN, y = q.c.y, awake = t - q.woke < 1.5, sigh = q.what === 'sighs' ? Math.min(1, q.t / T.sighs) : 0, breath = awake ? 0 : Math.sin(t * 1.5) * 0.03;
+  const T = TURN, y = q.c.y, awake = t - q.woke < 1.5, sigh = q.sigh, breath = awake ? 0 : Math.sin(t * 1.5) * 0.03;
   // (the sigh: in, high and long, then out all at once)
   const full = sigh < 0.7 ? Math.sin((sigh / 0.7) * Math.PI * 0.5) : Math.cos(((sigh - 0.7) / 0.3) * Math.PI * 0.5), u = q.over, roll = q.what === 'rolls' && u < 1 ? u : 0, soft = q.down < 0.9 ? Math.exp(-6 * q.down) * Math.cos(20 * q.down) * 0.24 : 0;
   ctx.save(); ctx.translate(q.x, y + 8 - Math.sin(roll * Math.PI) * 24);

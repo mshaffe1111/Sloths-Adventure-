@@ -30,8 +30,10 @@ Never more than 5 lost in one valley, on either setting.
 1. **Merge main's release `3de665660` (PR 101) by hash.** Until then `build.py` refuses every page from this branch, 44a371fdd too. Two files conflict: `engine.ts` and `touchGestures.ts`. Then all tests, the lock, the page and its picture check.
 2. `drawcheck.mjs`: its harness for toy stages, with its own test (it finds no engine on 8-64, exit 2).
 3. Frame time on the built page beside 4-3, with nothing else running.
-4. ART-W6's travelling wood `c52b1a4c6`, when they say flown whole.
-5. The peek: the third pose is asked of ART-W6, no answer yet.
+4. ART-W6's travelling wood is ready: `24f39e541` (flown whole on 44a371fdd; it takes the place of c52b1a4c6; no conflict in a trial merge, REPORTED). The woods change at crests 5, 9 and 16: move those numbers with any wave put in or taken out.
+   Her shadow: inside her outline one calm even dark, the leaves only just showing, so that wings and ears stay whole on the needles; the bright leaves round her stay.
+   She who turns over will be the Dozer, the big sleepy moth (the lead's yes, REPORTED); ART-W6 paints her first. Her sigh is `Turner.sigh`, 0 to 1.
+5. The peek: ART-W6 paints it after her; I only set when it shows.
 6. W8-PITCH-2 plays ec1363dd8, or the merge that follows it. Of 44a371fdd they say YES for the phone (11:12 PM, REPORTED): a held thumb gets past her nowhere, the late dives are fair, the small ones' free place is seen in good time. Whole flights, one play each: a hand 100 to 260 ms late 167 s and 6 lost upright, 146 s and 4 sideways; 220 to 380 ms late 284 s and 37 lost, 316 s and 42, "too long". That was before tonight's earlier help. Their wish: in the second half the help after one or two losses. The lead decides, after that hand has flown the new hash.
 7. Her smile: W8-PITCH-2 saw it for sure on the fifth throw, not yet clearly on the third. Look at the third one on the built page, both ways up.
 
