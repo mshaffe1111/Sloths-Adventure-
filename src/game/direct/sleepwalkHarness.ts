@@ -29,12 +29,12 @@ export function sleepLayout(way: SleepWay = 'tree', _s: Setting = 'normal'): Dir
 
 /** the ground: home on the left, a gap, one that butts against a stone, a gap, a bough overhead with one asleep behind leaves, two round a stump, a gap, two that make for the pond, and one beyond it */
 function groundLayout(X = 0, y = 1000): DirectLayout {
-  const G = 116, STUMP = 58, /** (one flick reaches it, a short one from the stump) */ BOUGH = 100, ends = [620, 1300, 1950, 2500, 2740].map((e) => X + e), width = X + 3300, height = y + 500, last = X + 3080, floors: Floor[] = [];
+  const G = 116, STUMP = 58, /** (one flick reaches it, a short one from the stump) */ BOUGH = 100, ends = [620, 1300, 1950, 2500, 2740].map((e) => X + e), width = X + 3400, height = y + 500, last = X + 3180, floors: Floor[] = [];
   let x = 0; for (const e of ends) { floors.push(stone(x, e, y)); x = e + G; } floors.push(stone(x, last, y), stone(last, last + 40, y - 330, 830), stone(X + 1470, X + 1650, y - BOUGH, 24), /* (the stump's top: it looks like a step up to the bough, and is one) */ stone(X + 1715, X + 1775, y - STUMP, 24));
   const sleepwalk: SleepRow = { boxes: boxes(floors, height), gaps: ends.map((e) => ({ x0: e, x1: e + G, y })), dens: [], nest: { x: X + 240, y }, enough: 5,
     ground: { home: { x: X + 240, y }, dozes: 0, water: [{ x0: ends[3], x1: ends[3] + G, y: y + 34 }, { x0: ends[4], x1: ends[4] + G, y: y + 34 }], leaves: [{ x: X + 1600, y: y - BOUGH }], strays: [
       { x: X + 930, y, does: 'butts' }, { x: X + 1745, y, does: 'rounds', r: 58, tall: STUMP, from: 0.6 }, { x: X + 1745, y, does: 'rounds', r: 58, tall: STUMP, from: 3.4 },
-      { x: X + 2330, y, does: 'strays', near: 720, falls: 1 }, { x: X + 2190, y, does: 'strays', near: 300 }, { x: X + 1600, y: y - BOUGH, does: 'butts', hidden: true }, { x: X + 2990, y, does: 'butts', hidden: true }] } };
+      { x: X + 2330, y, does: 'strays', near: 720, falls: 1 }, { x: X + 2190, y, does: 'strays', near: 300 }, { x: X + 1600, y: y - BOUGH, does: 'butts', hidden: true }, /* (it has walked furthest) */ { x: X + 3090, y, does: 'butts', hidden: true }] } };
   return { width, height, spawn: { x: X + 330, floor: y }, exit: { x: X + 120, floor: y }, gray: true, endsSelf: true, sleepwalk, beats: [{ name: 'they have walked off', x0: 0, x1: width, floors }] };
 }
 /** the door alone: as the meeting, a little wider */
@@ -62,22 +62,24 @@ function treeLayout(one = 3, two = 4, /** the lowest floor over the ground: 2 le
   // the ground: one gap, on the left, and it ends in the open on the right: there only a wall helps. Every other floor: a gap on either side of the middle
   const end = X + W + 80, floors: Floor[] = low > 1 ? [] : [stone(0, l0, y(0)), stone(l1, end, y(0)), /* (he may run over the end himself: a bank below, one leap down) */ stone(end, width, y(0) + 150)];
   // (two floors ask for the wall: one on the left, one on the right. No gap on that side, but a bough out through the trunk that ends in the air; its pegs are found only on the way back)
-  const BOUGH = 96, out = (k: number, side: number) => TREE.walls[side < 0 ? 0 : 1] === k;
+  // (and in the level one floor asks for both, one after the other, of the same bunch: a gap on either side, and behind it a bough that ends in the air. He is their bridge, and then has to be past them)
+  const BOTH = door ? 7 : -1, BOUGH = 96, out = (k: number, side: number) => TREE.walls[side < 0 ? 0 : 1] === k;
   const m0 = mid - G / 2, m1 = mid + G / 2;
   for (let k: number = low; k < N; k++) {
     if (meets.includes(k)) { floors.push(stone(X, m0, y(k), 24), stone(m1, X + W, y(k), 24)); continue; }
+    if (k === BOTH) { floors.push(stone(X - BOUGH, l0, y(k), 24), stone(l1, r0, y(k), 24), stone(r1, X + W + BOUGH, y(k), 24)); continue; }
     if (out(k, -1)) floors.push(stone(X - BOUGH, r0, y(k), 24)); else floors.push(stone(X, l0, y(k), 24), stone(l1, out(k, 1) ? X + W + BOUGH : r0, y(k), 24));
     if (!out(k, 1)) floors.push(stone(r1, X + W, y(k), 24));
   }
-  for (const side of [0, 1]) { const at = side ? X + W : X - WALL; const k = TREE.walls[side], t = y(k) - 112; floors.push(stone(at, at + WALL, top - 260, t - top + 260), stone(at, at + WALL, y(k) + 24, y(low) - y(k))); }
+  for (const side of [0, 1]) { const at = side ? X + W : X - WALL; let t = top - 260; for (const k of [BOTH, TREE.walls[side]].filter((q) => q > 0)) { floors.push(stone(at, at + WALL, t, y(k) - 112 - t)); t = y(k) + 24; } floors.push(stone(at, at + WALL, t, y(low) + 24 - t)); }
   // (the first pegs are on the far side of the trunk: they find them only when he has turned them)
   const ladders: Array<NonNullable<SleepRow['ladders']>[number]> = low > 1 ? [] : [{ x: mid, y0: y(0), y1: y(1), dir: -1, from: -1 }];
   // out to the sides, up, in to the middle, up, out again; two bunches, one on either side
   // (from the meeting's floor: each up beyond the gap, where only who is over him finds it, and slanting in to the middle of the next, the four with some way to go to their gap there)
-  for (let k: number = low; k < N - 1; k++) if (meets.includes(k)) ladders.push({ x: m1 + 40, x1: mid + (k === HIGH ? 24 : 70), y0: y(k), y1: y(k + 1), dir: 1, from: 1, over: true }, { x: m0 - 40, x1: mid + (k === HIGH ? -24 : 20), y0: y(k), y1: y(k + 1), dir: -1, from: -1, over: true }); else if (k % 2) ladders.push({ x: left, y0: y(k), y1: y(k + 1), dir: 1, ...(out(k, -1) ? { from: 1 as const } : {}) }, { x: right, y0: y(k), y1: y(k + 1), dir: -1, ...(out(k, 1) ? { from: -1 as const } : {}) }); else ladders.push({ x: mid, y0: y(k), y1: y(k + 1), dir: 0 });
+  for (let k: number = low; k < N - 1; k++) if (meets.includes(k)) ladders.push({ x: m1 + 40, x1: mid + (k === HIGH ? 24 : 70), y0: y(k), y1: y(k + 1), dir: 1, from: 1, over: true }, { x: m0 - 40, x1: mid + (k === HIGH ? -24 : 20), y0: y(k), y1: y(k + 1), dir: -1, from: -1, over: true }); else if (k % 2) ladders.push({ x: left, y0: y(k), y1: y(k + 1), dir: 1, ...(out(k, -1) || k === BOTH ? { from: 1 as const } : {}) }, { x: right, y0: y(k), y1: y(k + 1), dir: -1, ...(out(k, 1) || k === BOTH ? { from: -1 as const } : {}) }); else ladders.push({ x: mid, y0: y(k), y1: y(k + 1), dir: 0 });
   const gaps = [...(low > 1 ? [] : [{ x0: l0, x1: l1, y: y(0) }]), ...Array.from({ length: N - 1 }, (_, i) => i + 1 < low ? [] : meets.includes(i + 1) ? [{ x0: m0, x1: m1, y: y(i + 1) }] : [...(out(i + 1, -1) ? [] : [{ x0: l0, x1: l1, y: y(i + 1) }]), ...(out(i + 1, 1) ? [] : [{ x0: r0, x1: r1, y: y(i + 1) }])]).flat()];
   const sleepwalk: SleepRow = {
-    boxes: boxes(floors, height), gaps, ladders, tree: { x0: X - WALL, x1: X + W + WALL }, ends: [...(low > 1 ? [] : [{ x: end, y: y(0), dir: 1 as const }]), { x: X - BOUGH, y: y(TREE.walls[0]), dir: -1 }, { x: X + W + BOUGH, y: y(TREE.walls[1]), dir: 1 }],
+    boxes: boxes(floors, height), gaps, ladders, tree: { x0: X - WALL, x1: X + W + WALL }, ends: [...(low > 1 ? [] : [{ x: end, y: y(0), dir: 1 as const }]), { x: X - BOUGH, y: y(TREE.walls[0]), dir: -1 }, { x: X + W + BOUGH, y: y(TREE.walls[1]), dir: 1 }, ...(BOTH > 0 ? [{ x: X - BOUGH, y: y(BOTH), dir: -1 as const }, { x: X + W + BOUGH, y: y(BOTH), dir: 1 as const }] : [])],
     meets: meets.filter((k) => k > 0).map(y), ...(door ? { doors: [y(HIGH)] } : {}),
     // (the second bunch looks out of its door till he comes up)
     dens: low > 1 ? [{ x: left, y: y(low), dir: 1, n: one, waits: true }, { x: right, y: y(low), dir: -1, n: two, waits: true }] : [/* (one is ahead of the others, and of him: that is the first fall, and it does no harm) */ { x: X - 20, y: y(0), dir: 1, n: one, wait: 0.2, first: 1.2 }, { x: mid + 10, y: y(1), dir: 1, n: two, waits: true, up: 0 }],

@@ -36,6 +36,8 @@
 
 **The whole round with the slow one in it** (real touches, from the nest to Dot in bed, 9:33 PM): quick hand 2:03, ordinary hand (0.5 s behind) 2:15 to 2:20, a very slow one (0.8 s, Easy) 2:44 to 2:48 with one leaf ride. These hands know the way; a real child is slower.
 
+**One turn more before the bed (Fri 12-25, 3:45 PM; the rule: two minutes or more for the quick player; the lead: "something to do near the end, harder than what came before, and not a second copy of a crossing already in it").** On the last floor but one both boughs run out through the bark and end in the air. So the same bunch asks for both, one after the other: he is their bridge, and then has to be past them and be their wall. Till he is, they sit at the bough's end; nobody steps off. The tree is no taller for it. And the seventh stands 100 px further out: it has walked furthest. Measured by ENG-W6MUD's pace reader (hand 0.2 s behind, from the nest to Dot in bed): Normal 126 s (was 109), Easy 134 s.
+
 ## What is taught where
 Wall alone, nothing at stake (the log) → wall in time (the pond) → bridge alone, they wait for him (first gap) → bridge with a line → both, one after the other (first floor) → both at once (wall floor) → which of the two FIRST (the meeting) → WHEN may I go (the slow one). For the flick up and the pull down Dot says the words, on the first floor. No scripted fall any more: one law at every edge.
 

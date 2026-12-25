@@ -100,3 +100,13 @@ for (const way of ['level', 'tree'] as const) test(`${way}: whatever he does, no
   }
   assert.ok(far >= 6, `and with him there it can be done: ${far} of 12`);
 });
+/** the level's last floor but one (index 7): a gap on either side, and behind it a bough that ends in the air */
+for (const side of [-1, 1] as const) test(`the last floor but one, ${side < 0 ? 'left' : 'right'}: he is their bridge and then their wall; while he only hangs they sit down at the bough's end, and nobody steps off`, () => {
+  const row = rowOf('level'), y = TREE.foot - TREE.storey * 6, gs = row.gaps.filter((g) => g.y === y).sort((a, b) => a.x0 - b.x0), ends = row.ends!.filter((e) => e.y === y).sort((a, b) => a.x - b.x); assert.equal(gs.length, 2); assert.deepEqual(ends.map((e) => e.dir), [-1, 1]);
+  const r = new Sleepwalk(row), g = gs[side < 0 ? 0 : 1], end = ends[side < 0 ? 0 : 1], gap = row.gaps.indexOf(g), hang: Him = { x: (g.x0 + g.x1) / 2, y: y + 6, vx: 0, vy: 90, grounded: false }, up = row.ladders!.findIndex((l) => l.y0 === y && Math.abs(l.x - end.x) < 200), falls = () => r.log.filter((e) => e.what === 'falls').length;
+  const own = r.walkers.filter((w) => w.den === (side < 0 ? 0 : 1)), k = r.walkers.indexOf(own[0]); r.walkers.forEach((w) => { if (!own.includes(w)) Object.assign(w, { how: 'home', t: 9, x: row.nest.x, y: row.nest.y }); }); own.forEach((w, i) => Object.assign(w, { how: 'walks', slot: undefined, x: row.nest.x - side * i * 18, y, dir: side, t: 0, back: { x: row.nest.x, y, dir: side } })); assert.ok(k >= 0 && up >= 0);
+  // (he hangs on: they come over him, find their pegs only on the way back, and sit down at the end)
+  r.take(gap, hang); for (let t = 0; t < 20; t += DT) r.step(DT, hang); assert.equal(falls(), 0); assert.ok(own.every((w) => w.how === 'sits' && (w.x - g.x0) * side > 0), own.map((w) => w.how).join()); assert.ok(r.want(hang), 'and he is told');
+  // (he goes and stands there: they get up, he turns them, and up they go)
+  r.leave(); const him: Him = { x: end.x - 16 * side, y, vx: 0, vy: 0, grounded: true }; for (let t = 0; t < 12; t += DT) r.step(DT, him); assert.equal(falls(), 0); assert.ok(own.every((w) => w.how === 'climbs' && w.ladder === up), own.map((w) => `${w.how} ${Math.round(w.x)}`).join());
+});
