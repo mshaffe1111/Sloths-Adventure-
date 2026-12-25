@@ -338,3 +338,15 @@ Picture: lead-six.jpg, from the built page.
 **Real touches:** (on 3c86c8db3, the hash before; since then only the picture's going up) Normal upright 112 s, Easy sideways 102 s, Normal sideways with thumbs 0.3 s late 173 s.
 **Tests:** beside the level 95, 0 fail, 13 new; all direct levels and components 730, 0 fail (on 3c86c8db3); types clean, generality PASS. Two tests say something else than before, by order: a door is lit every time (it was: only till he knows); the picture moves up (it was: his head goes into the leaves). One list grew by one row: a knock sound for her eye.
 **Not done:** the full suite (by order once, on the painted hash); clipcheck; frame time; nobody has seen it cold.
+
+## 2:01 PM, 12-25: 8-8 in paint (toy 8d6c77e46062317da1fa6078b0d9a5a9e45b8ffe)
+Pictures: ../../../art/w8-tree/pretender-ten.jpg, painted-level.jpg; how the parts are made: ../../../art/w8-tree/folk/README.md. $0, nothing generated.
+- **The rooms** are the ones the lead has seen as stills, now in the toy (`nightTreePaint.ts`); what never moves is drawn once. **Who lives in it** (`treeFolk.ts`): body and head apart, the eyes drawn by the game, so they squint, look down, look after the nest, pretend.
+- **The night monkey is 8-3's** (ENG-W5E's sheet), a little lighter, with the moon's rim. **The cat's ears are twice as long,** not three times. **The owl** for the harpy. On their backs: head up, belly to us. Tails along the shelf from our coati's ringed one and the monkey's own.
+- **The lead's three after the first look:** the light of an open hole falls off softly before the trunk ends; her whole eye is seen; "They should be in bed." goes after four seconds.
+- The gray look stays in the code till the pictures have come in, and goes when this is joined to the game.
+
+**Frame time** (on b034177b34ff63a81b4cbca0b33995e30dc8d473; 480 frames a side, in turns, 4-3 beside it; a software renderer): middle tree 0.59x upright, 0.62x sideways; three doors 0.62x, 0.55x; crown 0.63x, 0.61x; the slowest 5% 0.57 to 0.70x; worst single frame 19 to 27 ms (4-3: 45). Since then only the lights changed, and they too are drawn once now. A real phone has not been measured.
+**Real touches** (same hash): Normal upright 121 s, Easy sideways 105 s, Easy upright with thumbs 0.3 s late 132 s; all three end.
+**Tests:** beside the level 95, 0 fail; types clean; generality PASS; no picture over 4096 px; two new sheets, 230 and 259 KB. The rules have not changed since 820331357427c234f3797efef6227b5a6d5ee209, so its count of 384 games stands.
+**Not done:** the full suite (running on this hash), clipcheck, a cold reader, a real phone.
