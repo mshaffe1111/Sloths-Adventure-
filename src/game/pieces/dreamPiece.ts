@@ -19,6 +19,8 @@ const HIM = new URL('../../assets/hero/journal-poses.webp', import.meta.url).hre
 let him: HTMLImageElement | null = null;
 const asleep = (): HTMLImageElement | null => { if (!him && typeof Image !== 'undefined') { him = new Image(); him.src = HIM; } return him?.complete && him.naturalWidth ? him : null; };
 
+/** how tall he is drawn (px); the engine's box is 48 */
+const TALL = 66;
 export class DreamPiece implements StagePiece {
   readonly kind = 'dream';
   readonly layers: readonly PieceLayer[] = ['world', 'front', 'screen'];
@@ -154,6 +156,7 @@ export class DreamPiece implements StagePiece {
   step(dt: number, host: PieceHost) {
     this.easy = host.easy;
     this.breathes(dt, host);
+    if (this.world !== 'hill') this.rock(host);
     if (this.eye(dt, host)) { this.dim = Math.max(0, this.dim - dt / 0.6); this.look(host); return; }
     const p = host.player, b = this.row.blooms; this.hops(p);
     this.dim = Math.max(0, this.dim - dt / 0.35);
@@ -404,6 +407,23 @@ export class DreamPiece implements StagePiece {
     c.fillStyle = '#6b4128'; c.beginPath(); c.roundRect(L[0] + shake, y, L[2], 24, 12); c.fill();
     c.fillStyle = '#fff0cd'; c.fillRect(L[0] + 8 + shake, y + 2, L[2] - 16, 5);
   }
+  /** he has moved: THICK ROCK STOPS HIS HEAD (awake, one hop took him over the tapir in the trunk, head in the rock, and on to the pit without his step; the lead, 12-24). Boughs he goes up through, as ever */
+  rock(host: PieceHost) {
+    const p = host.player, was = this.stoodAt, H = 19;
+    if (!this.hangs && this.lid < 0) for (const q of [...this.row.both, ...(this.world === 'hill' ? [] : this.row[this.world])]) {
+      const low = q[1] + (q[3] ?? 0), head = p.y - TALL; if (!q[3] || head >= low || p.y <= low || p.x <= q[0] - H || p.x >= q[0] + q[2] + H) continue;
+      // (he comes from beside it: it is a wall to him; from under it: a roof)
+      if (was && was.y - TALL < low - 1 && (was.x <= q[0] - H || was.x >= q[0] + q[2] + H)) { p.x = was.x <= q[0] - H ? q[0] - H : q[0] + q[2] + H; p.vx = 0; }
+      else { p.y = low + TALL; p.vy = Math.max(0, p.vy); }
+    }
+    // (and where it lies under a roof there is no way over it: a wall, up to the roof. The engine helps him up on whatever he nearly reaches)
+    const T = this.tapir, W = TAPIR.w / 2 + H;
+    if (this.world === 'awake' && !this.hangs && T && !this.plat(host, this.row.tapirId!).broken && Math.abs(p.x - T.x) < W && p.y <= T.y + 4 && [...this.row.both, ...this.row.awake].some((q) => { const low = q[1] + (q[3] ?? 0); return !!q[3] && T.x > q[0] - 60 && T.x < q[0] + q[2] + 60 && low <= T.y - TAPIR.h + 4 && low > T.y - TAPIR.h - TALL && p.y > low; })) {
+      p.x = T.x + (Math.sign((was?.x ?? p.x) - T.x) || -1) * W; p.vx = 0; if (p.grounded && p.y < T.y - 4) { p.grounded = false; p.vy = Math.max(60, p.vy); }
+    }
+    this.stoodAt = { x: p.x, y: p.y };
+  }
+  private stoodAt: { x: number; y: number } | null = null;
   /** a bloom: a stem out of the dark above, a bud; open while his hands are off. `front`: the petals over his hands */
   private flowers(c: Ctx, host: PieceHost, front: boolean) {
     if (this.world === 'hill') return;
@@ -419,7 +439,8 @@ export class DreamPiece implements StagePiece {
         return;
       }
       if (on) { for (const s of [-1, 1]) this.petal(c, x, y, s, o, u > 0 ? '#ffe9a8' : '#f4b7d2'); c.fillStyle = '#fff6d8'; c.beginPath(); c.arc(x, y - 4, 9, 0, Math.PI * 2); c.fill(); return; }
-      const open = 0.35 + 0.12 * near * Math.sin(host.t * 4), n = 6;
+      // (awake, on low ground with a flower over it and the tapir far off: that is the way on, and it shows it, wide open and shut)
+      const T = this.tapir, calls = this.world === 'awake' && T && Math.abs(T.x - q.x) > 300 && Math.abs(host.player.x - q.x) < 800 && host.player.y > q.y + DREAM.arm + 120 && host.player.y < q.y + DREAM.arm + 320, open = calls ? 0.6 + 0.35 * Math.sin(host.t * 5) : 0.35 + 0.12 * near * Math.sin(host.t * 4), n = 6;
       c.fillStyle = '#f4b7d2';
       for (let k = 0; k < n; k++) { const a = Math.PI * (0.08 + (0.84 * k) / (n - 1)), s = 15 + 17 * open; c.beginPath(); c.ellipse(x + Math.cos(a) * s * open, y - 4 + Math.sin(a) * s * 0.5 * open, 9, 19, -(a - Math.PI / 2) * open * -1, 0, Math.PI * 2); c.fill(); }
       c.fillStyle = '#fff6d8'; c.beginPath(); c.arc(x, y - 6, 7, 0, Math.PI * 2); c.fill();
