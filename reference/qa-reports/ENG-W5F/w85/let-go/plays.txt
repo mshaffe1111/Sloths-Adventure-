@@ -1,0 +1,44 @@
+LET-GOES ALL ROUND THE CIRCLE, every 10 degrees from where she comes on to it (throw 3: from the foot), on the engine.
+O over, b back on his own bank without a fall, f a fall (put back, no heart), n / a she comes after him to the next lamp (lamp 3 only).
+The first two marks of each row are the test rig's own start, not a let-go (the flick comes in the frame he is set there).
+light 1 flick, thumb off   aabbbbbOOOOOOOOffffffffffffOOOOOOObbbbbb
+light 1 flick, right       aabbbbbOOOOOOOOOOOfffffffffOOOOOOObbbbbb
+light 2 flick, thumb off   aabbbbbOOOOOOOOffffffffffffOOOOOOObbbbbb
+light 2 flick, right       aabbbbbOOOOOOOOOOOfffffffffOOOOOOObbbbbb
+light 3 flick, thumb off   aaaaannnnnnnnnnnnnnnnnffffnnnnnnnnnaaaaa
+light 3 flick, right       aaaaannnnnnnnnnnnnnnnnnfffnnnnnnnnnaaaaa
+light 4 flick, thumb off   aafffffffffOOOOOOOOOOOOOOOOOffffffffffff
+light 4 flick, right       aafffffffffOOOOOOOOOOOOOOOOOffffffffffff
+throw 1 flick, thumb off   aabbbbbOOOOOOOOffffffffffffOOOOObbbbbbbb
+throw 1 flick, right       aabbbbbOOOOOOOOOOffffffffffOOOOObbbbbbbb
+throw 2 flick, thumb off   aabbbbbOOOOOOOOffffffffffffOOOOObbbbbbbb
+throw 2 flick, right       aabbbbbOOOOOOOOOOffffffffffOOOOObbbbbbbb
+throw 3 flick, thumb off   aabbbbbbbbbbbbOOOOOOOOOObbbbbbbbbbbbbbbb
+throw 3 flick, right       aabbbbbbbbbbbbbbOOOOOOOOOObbbbbbbbbbbbbb
+
+up 230: 280 ways, one push over by a flower 0, over with none 0: 
+
+GUESSING HANDS, three throws, 40 seeds (s)
+sees median 31 36th 60 worst 81 never 0 worst at each 35 50 63
+guess median 103 36th 159 worst 269 never 0 worst at each 118 88 197
+
+BY TOUCH, 12-25 2:50 PM, main f4ea3b3b5 merged
+s1  stairs react 300 upright: OVER, 1 petals in 16.6 s, petals 1, misses 0 (none)
+s2  stairs react 300 sideways: OVER, 1 petals in 16.6 s, petals 1, misses 0 (none)
+w1  whole react 300 upright: OVER, 1 petals in 78.9 s, petals 1, misses 0 (none)
+w2  whole react 300 sideways: OVER, 1 petals in 77.9 s, petals 1, misses 0 (none)
+w3  whole react 500 upright: OVER, 1 petals in 80.7 s, petals 1, misses 0 (none)
+w4  whole react 300 upright: OVER, 4 petals in 86.2 s, petals 4, misses 0 (none)
+w5  whole react 300 sideways: OVER, 3 petals in 83.4 s, petals 3, misses 0 (none)
+w6  whole react 500 sideways: OVER, 1 petals in 87.3 s, petals 1, misses 1 (moth 5: 1)
+g1  light, guesses, react 300 upright: OVER in 98.7 s, let go 7, fell 0, she came after him 0, caught again 0, thrown 13 (she comes 0.1 s and more [seen/coming: 1.1/1.1 0.1/0.1 1.1/1.1 0.7/0.7 1.3/1.3 0.4/0.4 1.0/1.0 0.8/0.8 1.0/1.0 0.8/0.8 1.0/1.0 0.8/0.8 1.2/1.2 0.3/0.3 1.4/1.4 0.6/0.6 1.5/1.5 1.2/1.2 1.4/1.4 2.2/2.2 1.5/1.5], out of the picture 0.0 s of it at most; waiting he is 45 px tall and more), he is at least 43 px tall on the ground and 47 in the air, petal no
+m1  light, sees, react 300 upright: OVER in 14.0 s, let go 4, fell 0, she came after him 1, caught again 0, thrown 0, he is at least 37 px tall on the ground and 37 in the air, petal no
+m2  light, sees, react 300 sideways: OVER in 20.5 s, let go 7, fell 0, she came after him 1, caught again 0, thrown 0, he is at least 44 px tall on the ground and 39 in the air, petal yes
+m3  light, guesses, react 300 upright: OVER in 17.9 s, let go 5, fell 1, she came after him 1, caught again 0, thrown 0, he is at least 37 px tall on the ground and 36 in the air, petal no
+t1  light, sees, react 300 upright: OVER in 19.1 s, let go 3, fell 0, she came after him 0, caught again 0, thrown 3 (she comes 0.9 s and more [seen/coming: 1.0/1.0 0.9/0.9 1.4/1.4], out of the picture 0.0 s of it at most; waiting he is 45 px tall and more), he is at least 43 px tall on the ground and 45 in the air, petal no
+t2  light, sees, react 300 sideways: OVER in 19.1 s, let go 3, fell 0, she came after him 0, caught again 0, thrown 3 (she comes 0.9 s and more [seen/coming: 1.0/1.0 0.9/0.9 1.4/1.4], out of the picture 0.0 s of it at most; waiting he is 40 px tall and more), he is at least 40 px tall on the ground and 39 in the air, petal no
+y1  way in, sees, react 300 upright: OVER in 10.0 s, taken 1, pushed 1, he is at least 46 px tall, on the roof 46
+y2  way in, sees, react 300 sideways: OVER in 9.3 s, taken 1, pushed 1, he is at least 39 px tall, on the roof 39
+y3  way in, sees, react 500 upright: OVER in 9.7 s, taken 1, pushed 1, he is at least 46 px tall, on the roof 46
+y4  way in, hops, react 300 upright: OVER in 9.5 s, taken 1, pushed 1, he is at least 45 px tall, on the roof 45
+y5  way in, holds, react 300 upright: NOT over in 30.0 s, taken 6, pushed 0, he is at least 46 px tall, on the roof 46
