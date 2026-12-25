@@ -1,6 +1,6 @@
 # 8-6 "Glide by Moonlight", the whole toy (ENG-SWIM, 12-24, 5:36 PM ET)
 
-Fifth hash, 7:09 PM: code `5f784d70bb15b1250dae8b5cfb37df74323e9b4f` on t-eng-swim. Page: `python3 tools/testlink/build.py --toy w86`. It opens on the PLAIN GRAY SKETCH (no paint, no bar, no hearts); the switch has six empty waves, landing alone, on and on, and the whole flight on the painted wood for the workshop.
+Fifth hash, 7:16 PM: code `2a9d450144951fb69a2edbb18e5c0d0ad9dd1605` on t-eng-swim. Page: `python3 tools/testlink/build.py --toy w86`. It opens on the PLAIN GRAY SKETCH (no paint, no bar, no hearts); the switch has six empty waves, landing alone, on and on, and the whole flight on the painted wood for the workshop.
 Pictures: `last-bed.webp` (from the last crest to the end, both ways up), `dips-sideways.webp` (the two dips with sleepers, the phone turned), `sketch-upright.webp`, `sketch-sideways.webp`, `whole-upright.webp` (painted, the big shadow still a butterfly in it), `parachute.jpg`. Numbers: `hands.txt`.
 
 ## New since 4c7d941ff: the last bed (the lead's four)
@@ -9,7 +9,9 @@ Pictures: `last-bed.webp` (from the last crest to the end, both ways up), `dips-
 - **The gap is the brightest thing down there,** as wide as it is, a shaft of moonlight over it.
 - **More time from "now" to the ground:** the drop is 470 px (it was 520), but warm air holds him, so it takes about a second.
 - In real time on the page, seeds 1 to 20, 0.3 and 0.5 s, both ways up: **80 landings, no try lost.** That is easier than asked ("at most one"). One number (`SWOOP.warm`) makes it harder.
-- Whole flights sideways in real time: seed 5, 72.4 s and 4 lost (0.3 s), 70.7 s and 4 (0.5 s); seed 2, 51.0 s and none, 53.2 s and none.
+- **Nobody hangs there for ever:** one person in 40 (seed 23) aimed past the gap, never let go, and the gust took him back 51 times. After three misses the leaf now sets him down over the gap by itself; a test keeps it. All 160 flights get there.
+- Whole flights sideways in real time: seed 5, 66.4 s and 3 lost (0.3 s), 73.4 s and 4 (0.5 s); seed 23, 54.7 s and 1, 60.2 s and 2.
+- Tries lost now, 40 flights a hand, middle and 9 in 10 at most: 0.3 s alone 0 and 2, 0.5 s alone 0 and 4: easier than the target of 2 and 5.
 - With the easier end one steady beat crossed the whole level without a miss; waves 1, 2, 6 and 7 were changed till none of 289 does.
 
 ## A MISTAKE OF MINE, put right

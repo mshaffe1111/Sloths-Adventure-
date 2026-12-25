@@ -1,8 +1,8 @@
-THE WHOLE FLIGHT, 40 runs a hand (tools/inspect/swoopHands.ts --waves whole), code 5f784d70bb15b1250dae8b5cfb37df74323e9b4f
-an ordinary hand, 0.3 s      39/40 there; the first try gets past 13 of 13 (all of them, first try: 30); lost, middle 0, 9 in 10 at most 3; 52 s; thumps 7, not over 2, woke somebody 17; tries lost a flight on each wave: 0.1 0.0 0.0 0.1 0.3 0.0 0.1 0.1 0.0 0.0 0.0 0.0 1.6
-a slow hand, 0.5 s           39/40 there; the first try gets past 13 of 13 (all of them, first try: 21); lost, middle 0, 9 in 10 at most 4; 55 s; thumps 24, not over 1, woke somebody 34; tries lost a flight on each wave: 0.1 0.0 0.1 0.1 0.3 0.0 0.2 0.3 0.0 0.0 0.1 0.1 1.6
-an ordinary hand, 0.3 s, follows her 39/40 there; the first try gets past 13 of 13 (all of them, first try: 30); lost, middle 0, 9 in 10 at most 3; 52 s; thumps 10, not over 2, woke somebody 17; tries lost a flight on each wave: 0.1 0.0 0.0 0.1 0.3 0.0 0.1 0.1 0.0 0.0 0.0 0.0 1.6
-a slow hand, 0.5 s, follows her 39/40 there; the first try gets past 13 of 13 (all of them, first try: 23); lost, middle 0, 9 in 10 at most 4; 54 s; thumps 22, not over 0, woke somebody 34; tries lost a flight on each wave: 0.1 0.0 0.1 0.1 0.3 0.0 0.2 0.3 0.0 0.0 0.0 0.0 1.6
+THE WHOLE FLIGHT, 40 runs a hand (tools/inspect/swoopHands.ts --waves whole), code 2a9d450144951fb69a2edbb18e5c0d0ad9dd1605
+an ordinary hand, 0.3 s      40/40 there; the first try gets past 13 of 13 (all of them, first try: 30); lost, middle 0, 9 in 10 at most 2; 52 s; thumps 7, not over 2, woke somebody 17; tries lost a flight on each wave: 0.1 0.0 0.0 0.1 0.3 0.0 0.1 0.1 0.0 0.0 0.0 0.0 0.0
+a slow hand, 0.5 s           40/40 there; the first try gets past 13 of 13 (all of them, first try: 21); lost, middle 0, 9 in 10 at most 4; 55 s; thumps 24, not over 1, woke somebody 34; tries lost a flight on each wave: 0.1 0.0 0.1 0.1 0.3 0.0 0.2 0.3 0.0 0.0 0.1 0.1 0.0
+an ordinary hand, 0.3 s, follows her 40/40 there; the first try gets past 13 of 13 (all of them, first try: 30); lost, middle 0, 9 in 10 at most 2; 52 s; thumps 10, not over 2, woke somebody 17; tries lost a flight on each wave: 0.1 0.0 0.0 0.1 0.3 0.0 0.1 0.1 0.0 0.0 0.0 0.0 0.0
+a slow hand, 0.5 s, follows her 40/40 there; the first try gets past 13 of 13 (all of them, first try: 23); lost, middle 0, 9 in 10 at most 4; 54 s; thumps 22, not over 0, woke somebody 34; tries lost a flight on each wave: 0.1 0.0 0.1 0.1 0.3 0.0 0.2 0.3 0.0 0.0 0.0 0.0 0.0
 holds on all the way         0/1 there; the first try gets past 0 of 13 (all of them, first try: 0); lost, middle 14, 9 in 10 at most 14; 60 s; thumps 0, not over 14, woke somebody 0; tries lost a flight on each wave: 14.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
 never holds                  0/1 there; the first try gets past 0 of 13 (all of them, first try: 0); lost, middle 20, 9 in 10 at most 20; 60 s; thumps 23, not over 0, woke somebody 0; tries lost a flight on each wave: 20.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
 taps like a clock, 48 ways   0/48 there; the first try gets past 0 of 13 (all of them, first try: 0); lost, middle 11, 9 in 10 at most 16; 60 s; thumps 534, not over 86, woke somebody 42; tries lost a flight on each wave: 5.7 1.1 3.0 0.4 0.2 0.1 0.1 0.2 0.0 0.0 0.0 0.0 0.0
@@ -10,7 +10,7 @@ taps at random               0/40 there; the first try gets past 0 of 13 (all of
 
 289 STEADY BEATS over the six empty waves, 60 s each: 47 there with at most 2 lost (16 %); over the whole flight in 60 s: none
 
-THE LAST BED in real time on the built page, by touch (tools/inspect/swoopLast.mjs), code fcf9e6a54: seeds 1 to 20, 0.3 and 0.5 s, upright and sideways: 80 landings, no try lost
+THE LAST BED in real time on the built page, by touch (tools/inspect/swoopLast.mjs): seeds 1 to 20, 0.3 and 0.5 s, upright and sideways: 80 landings, no try lost
 
 WHAT WAS IN THE PICTURE, AND WHEN (tools/inspect/swoopSeen.ts, at the size the engine really shows)
 (sideways 844 x 390, the shadows on the mist not counted: wave 3 the dip's bottom 0.00/0.53; wave 4 the dip's bottom 0.00/0.23; wave 5 asleep in the dip 0.00/0.60; wave 5 the dip's bottom 0.00/0.60; wave 6 the dip's bottom 0.00/0.37; wave 7 asleep in the dip 0.00/0.50; wave 7 the dip's bottom 0.00/0.50; wave 8 the dip's bottom 0.00/0.43; wave 9 the dip's bottom 0.00/0.20; wave 10 the dip's bottom 0.00/0.13; wave 11 the dip's bottom 0.00/0.27; wave 12 the dip's bottom 0.00/0.23)
