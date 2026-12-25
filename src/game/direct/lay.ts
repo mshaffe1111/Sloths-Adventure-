@@ -43,6 +43,7 @@ import { HUSH, hushFaults, lanternPost, type Border, type Lantern, type LeafStri
 import { FIND_BY_ID } from '../finds.ts';
 import type { CopyRow } from '../copyHand.ts'; // (ENG-W7DIG)
 import { BEHIND, behindFaults, type BehindRow } from '../behindHim.ts'; // (ENG-W5D)
+import { HANDS2, hoardFaults, type HoardRow } from '../twoHands.ts'; // (ENG-W5D)
 import { slideFaults, slideOf, slideSlabs, type SlideRow, type SlideStage } from '../w7Slide.ts'; // (ENG-W5D)
 import { DUG_MOMENTS, SHUT, dugBlocks, dugCols, dugOver, dugFaults, holeFaults, BAY as DUG_BAY, topOf as dugTop, type DugHall } from '../dugHall.ts'; // (ENG-W6LIGHTS)
 import { PLAIN_FINDS } from '../plainFindArt.ts'; // (ENG-W6LIGHTS)
@@ -568,6 +569,9 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   /** THE ONE BEHIND HIM (World 9, behindHim.ts, ENG-W5D): the knots he ties, the lanterns only what follows him lights, the gates that stand open while those burn. A gate's
    *  solid is this row's own. One on a level. Checked (behindFaults) */
   behind?: BehindRow;
+  /** A THING IN EACH HAND (World 9, twoHands.ts, ENG-W5D): the things, the shapes in the dust that are the locks, the doors, cracks a thing falls down. A door's solid is this row's own.
+   *  One on a level. Checked (hoardFaults) */
+  hoard?: HoardRow;
   /** THE RUNE ONLY HE CAN BREAK (7-10, golemFight.ts, DIRECT-65): in the same beat as `copies`. The wall it is in, how high, and the slab that saves him once. Checked */
   fight?: import('../golemFight.ts').FightRow;
   /** THE HALL HE DUG (World 7, dugHall.ts, ENG-W6LIGHTS): a picture dug square by square, out in the hall at its true size, a square 320 by 140. `y` is the hall's
@@ -1321,6 +1325,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const lunch: LunchRow[] = [], sitters: SitRow[] = [], naps: NapRow[] = []; // (ENG-W6BASKET)
   const theV: VRow[] = []; // (ENG-W6A)
   let slide: SlideRow | undefined; // (ENG-W5D)
+  let hoard: { row: HoardRow; doors: number[] } | undefined; // (ENG-W5D)
   let behind: { row: BehindRow; gates: number[] } | undefined; // (ENG-W5D)
   let fight: Beat['fight'];
   let nightTree: NightTreeLaid | undefined; // (ENG-W6LIGHTS)
@@ -1834,6 +1839,12 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       if (!(q.x1 - q.x0 >= 300 && q.lies > q.x0 && q.lies < q.x1 && (!q.vine || (q.vine.x > q.x0 && q.vine.x < q.x1)))) throw new Error(`direct level ${config.id}: the hand that does what he did: a room 300 wide at least, and it and the vine inside`);
       copies = q;
     }
+    if (b.hoard) {
+      const bad = hoardFaults(b.hoard);
+      if (hoard) bad.push('two hoards: one on a level');
+      if (bad.length) throw new Error(`direct level ${config.id}: a thing in each hand: ${bad.join('; ')}`);
+      hoard = { row: b.hoard, doors: [] };
+    }
     if (b.behind) {
       const bad = behindFaults(b.behind);
       if (behind) bad.push('two that follow him: one on a level');
@@ -2112,6 +2123,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const badGates = gateRows.flatMap((g) => gateFaults(g, platforms, easy));
   if (badGates.length) throw new Error(`direct level ${config.id}: ${badGates.join('; ')}`);
   for (const g of behind?.row.gates ?? []) { behind!.gates.push(pid); platforms.push({ id: pid++, x: g.x - BEHIND.gate / 2, y: g.top, width: BEHIND.gate, height: g.floor - g.top, type: 'solid', art: 'kit', shuts: true } as Platform); } // (ENG-W5D)
+  for (const d of hoard?.row.doors ?? []) { hoard!.doors.push(pid); platforms.push({ id: pid++, x: d.x - HANDS2.door / 2, y: d.top, width: HANDS2.door, height: d.floor - d.top, type: 'solid', art: 'kit', shuts: true } as Platform); } // (ENG-W5D)
   const winchGates: Gate[] = [];
   for (const g of gateRows) {
     const laid = layGate(g, pid++, easy);
@@ -2455,7 +2467,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(fireflies.length ? { fireflies } : {}), // (ENG-W6LIGHTS)
     ...(dugs.length ? { dug: dugs } : {}), // (ENG-W6LIGHTS)
     ...(slideLinks.length ? { links: slideLinks } : {}), // (ENG-W5D)
-    ...(behind ? { behind } : {}), ...(copies ? { copies } : {}), ...(fight ? { fight } : {}), ...(L.room ? { room: L.room } : {}), // (ENG-W7DIG)
+    ...(behind ? { behind } : {}), ...(hoard ? { hoard } : {}), ...(copies ? { copies } : {}), ...(fight ? { fight } : {}), ...(L.room ? { room: L.room } : {}), // (ENG-W7DIG)
     ...(L.hours ? { hours: L.hours } : {}), // (ENG-LIGHT)
     ...(L.hourOut ? { hourOut: L.hourOut } : {}), // (SCOUT-W6)
     ...(L.dotAway ? { dotAway: true as const } : {}), // (ENG-W6LIGHTS)
