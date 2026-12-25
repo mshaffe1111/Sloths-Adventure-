@@ -18,6 +18,8 @@ import { darkAt, drawCover, drawFoot, drawGrowingLeaf, drawLaidLeaf, ENDS } from
 import { airOut, bedsOn, crestsOf, dipOf, leapFrom, newFlight, SLEEPER, SWOOP, swoopStep, treetopsOf, type Crest, type Flight, type SwoopEvent, type SwoopRow, type Treetops } from '../swoop.ts';
 import { shadowAt, shadowWay, type WayPoint } from '../swoopShadow.ts';
 import { footReady } from '../swoopFoot.ts';
+import { skyReady } from '../swoopSky.ts';
+import { dozerReady } from '../swoopDozer.ts';
 import { mastReady } from '../swoopMast.ts';
 import { canopyReady } from '../swoopLeafArt.ts';
 import { breathReady } from '../swoopBreathArt.ts';
@@ -152,6 +154,7 @@ export class SwoopPiece implements StagePiece {
   private readonly out: SwoopEvent[] = [];
   private brushed = 0;
   constructor(readonly row: SwoopRow, /** a plain gray sketch, over the gray toy's flat night (grayPiece.ts) */ private readonly gray = false) {
+    if (!gray) this.pictures();
     this.layers = [...(gray ? ['world', 'front'] : ['under', 'back', 'front']) as PieceLayer[], ...(row.foot ? ['screen' as const] : [])]; if (row.walk) this.part = 'walks';
     this.tops = treetopsOf(row); this.crests = crestsOf(row); this.f = newFlight(row.x - 30, row.y);
     this.crests.forEach((c, i) => { for (const x of c.sleepers ?? []) this.asleep.push({ x: c.x + x, y: c.y, crown: i, dip: -1, woke: NaN, peeks: NaN, sat: NaN }); });
@@ -166,7 +169,9 @@ export class SwoopPiece implements StagePiece {
     this.masts = this.crests.flatMap((c) => (c.mast ? [{ x: c.x + c.mast[0], y: c.y - c.mast[1], foot: this.tops.at(c.x + c.mast[0]), found: NaN }] : []));
   }
   exit() { notes(DOOR); }
-  settle() { if (!this.gray) { warmTreetops(this.row); sleepersReady(); greatReady(); farReady(); breathReady(); canopyReady(); mastReady(); if (this.row.foot) footReady(); } warmHeroRope(); }
+  settle() { if (!this.gray) { this.pictures(); warmTreetops(this.row); } warmHeroRope(); }
+  /** every picture of the flight is asked for as it is made, so that whoever starts the level can wait for them all (stageReady.ts, ToyPage.tsx): asked for as each is first drawn, gray stand-ins stood in the paint till it came */
+  private pictures() { hemReady(); skyReady(); sleepersReady(); dozerReady(); greatReady(); farReady(); breathReady(); canopyReady(); mastReady(); if (this.row.foot) footReady(); }
   step(dt: number, host: PieceHost) {
     // (he is wide awake, and quiet: no great yawn, arms up and mouth open, among a hundred who sleep)
     stayAwake(host.t);

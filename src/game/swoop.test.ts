@@ -7,6 +7,7 @@ import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { pendingSheets } from './atlasLoader.ts';
 import { bedsOn, crestsOf, keepOf, newFlight, riseOf, SWOOP, swoopFaults, swoopStep, treetops, type SwoopEvent, type SwoopRow, type Wave } from './swoop.ts';
 import { AHEAD, shadowAt, shadowWay, wayOver } from './swoopShadow.ts';
 import { SwoopPiece } from './pieces/swoopPiece.ts';
@@ -100,6 +101,15 @@ test('never blind, the phone turned or not: who sleeps in a dip or on a crown an
     if (e.what === "the dip's bottom" || (h > w && e.wave === WHOLE.waves.length - 1 && e.what.startsWith('asleep'))) continue; // (nobody is hurt by a bottom he has a second to pull up from; and upright the last seven sleep on beyond the picture's right)
     assert.ok(e.low >= 1, `${w} x ${h}, wave ${e.wave + 1}, ${e.what}: ${e.low.toFixed(2)} s`);
   }
+});
+
+test('the painted flight asks for every picture of its own the moment it is made, so whoever starts it can wait for them: none comes in play, with a gray stand-in till then (12-25: on a phone line it began on code-drawn hills)', () => {
+  // (no pictures in node: something that can be asked for one, for this moment)
+  const g = globalThis as { Image?: unknown }, was = g.Image; g.Image = class { src = ''; complete = false; addEventListener() {} removeEventListener() {} decode() { return new Promise(() => {}); } };
+  try { new SwoopPiece(swoopRow('painted')); } finally { if (was === undefined) delete g.Image; else g.Image = was; }
+  const dir = new URL('./', import.meta.url), asked = pendingSheets().join(' '), own = fs.readdirSync(dir).filter((f) => /^swoop\w*\.ts$/.test(f) && !f.endsWith('.test.ts')).flatMap((f) => [...fs.readFileSync(new URL(f, dir), 'utf8').matchAll(/assets\/w8\/([\w-]+\.webp)/g)].map((m) => m[1]));
+  assert.ok(own.length >= 9, `only ${own.length} pictures found in swoop*.ts`);
+  for (const n of own) assert.ok(asked.includes(`/w8/${n}`), `${n} is asked for only when it is first drawn`);
 });
 
 test("nobody says a word at 8-6's door, and it does not call either; every other door does as before (the lead, 12-25)", () => {
