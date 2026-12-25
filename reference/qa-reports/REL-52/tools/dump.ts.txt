@@ -1,0 +1,10 @@
+const R = process.argv[2], ids = process.argv[3].split(',');
+await import(R + '/src/game/headlessDom.ts');
+const { generateAllLevels } = await import(R + '/src/game/worldsData.ts'), { generateStage, setLayoutVariant } = await import(R + '/src/game/stageGenerator.ts');
+const { easyStage } = await import(R + '/src/game/easyMode.ts'), { withGoals } = await import(R + '/src/game/goals.ts');
+const out: any = {};
+for (const c of generateAllLevels().filter((q: any) => ids.includes(q.id))) for (const s of ['normal', 'easy']) for (const v of [1, 7, 16]) {
+  setLayoutVariant(v); const st: any = s === 'easy' ? easyStage(withGoals(generateStage({ ...c, unlocked: true }, 'easy'))) : withGoals(generateStage({ ...c, unlocked: true }, 'normal')); setLayoutVariant(null);
+  out[`${c.id} ${s} ${v}`] = st.platforms;
+}
+console.log(JSON.stringify(out));

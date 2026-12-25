@@ -123,14 +123,15 @@ test('a flowers\' room that goes back left, the shrine to the right of it: every
   };
   const way = [{ x: 1500, y }, { x: m(30), y }, { x: m(148), y: y - 56 }, { x: m(238), y: y - 112 }, { x: m(328), y: y - 168 }, { x: X + 40, y: y - 226 }, { x: X - 150, y: y - 226 }, { x: X - 330, y: y - 286 }, { x: X - 180, y: y - 346 }, { x: 2300, y: y - 346 }];
   const route = way.slice(1).flatMap((b, i) => { const a = way[i], n = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 24); return Array.from({ length: n }, (_, j) => ({ x: a.x + ((b.x - a.x) * j) / n, y: a.y + ((b.y - a.y) * j) / n })); });
+  // (with the leaf and without: with it he sailed off the step where the way turns back, 300 px the wrong way)
   const out: string[] = [];
   DIRECT_LEVELS[ID] = { id: ID, layouts: [{ normal: layout, easy: layout }] };
   try {
     withFixtureConfig(threadFixtureLevel(ID), () => {
-      for (const bot of Object.keys(CAST_BOTS)) for (const s of Object.keys(CAST_BOTS[bot]) as Setting[]) for (const seed of [1, 2]) {
+      for (const bot of Object.keys(CAST_BOTS)) for (const s of Object.keys(CAST_BOTS[bot]) as Setting[]) for (const seed of [1, 2]) for (const knows of [['double', 'jump'], ['double', 'jump', 'glide']]) {
         setDifficulty(s);
-        const r = firstTimer(ID, seed, CAST_BOTS[bot][s]!, { route, cap: 120, dotSetting: true });
-        if (r.end !== 'shrine' || r.rescues) out.push(`${bot} ${s} ${seed}: ${r.end}, put past at [${r.rescueXs.join(' ')}] ${r.rescueWhat.join('; ')}`);
+        const r = firstTimer(ID, seed, CAST_BOTS[bot][s]!, { route, cap: 120, dotSetting: true, knows });
+        if (r.end !== 'shrine' || r.rescues) out.push(`${bot} ${s} ${seed} ${knows.length > 2 ? 'with the leaf' : ''}: ${r.end}, put past at [${r.rescueXs.join(' ')}] ${r.rescueWhat.join('; ')}`);
       }
     });
   } finally { delete DIRECT_LEVELS[ID]; setDifficulty('normal'); }

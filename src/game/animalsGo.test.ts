@@ -6,6 +6,7 @@
  *   b. an animal its data does not name but that was asked for as it was made (the Seamstress, w5Play.ts) stays
  *   c. nothing is fetched twice within a stage, and the same stage started again fetches nothing and lets nothing go
  *   d. a lair's helpers, which only its plan names, stay for the fight
+ *   e. one that never came, and that this stage does not use, is not kept for the last stage's sake (DIRECT-63)
  */
 import './headlessDom.ts';
 import { test } from 'node:test';
@@ -75,17 +76,21 @@ test('a. a stage keeps its own animals and the last one\'s, and lets the others 
 
 test('b. one the stage asked for as it was made stays, though its data never names it', async () => {
   releaseWorldArt();
-  await up('5-5', ['foe:spider'], warmW5Seamstress);
-  assert.ok(creatureAnimsReady(['seamstress']));
+  // (what a stage of hers asks for is the small sheet she knits from: seamKnit.test.ts)
+  const knit = ['seamstress-knit'], first = await up('5-5', ['foe:spider'], warmW5Seamstress);
+  assert.ok(first.fetched.includes('seamstress-knit.webp') && !first.fetched.includes('seamstress-anim.webp'), first.fetched.join());
+  assert.ok(creatureAnimsReady(knit));
   const next = await up('5-6', ['foe:spider'], warmW5Seamstress);
-  assert.ok(!next.fetched.includes('seamstress-anim.webp'), next.fetched.join());
-  assert.ok(creatureAnimsReady(['seamstress']));
+  assert.ok(!next.fetched.includes('seamstress-knit.webp'), next.fetched.join());
+  assert.ok(creatureAnimsReady(knit));
   await up('5-7', ['foe:spider']);
-  assert.ok(creatureAnimsReady(['seamstress']));
+  assert.ok(creatureAnimsReady(knit));
   // (creatureAnimsReady is itself an asking: the next stage is one after that)
   await up('5-9', ['foe:spider']);
   await up('5-3', ['foe:spider']);
-  assert.ok(!creatureAnimsReady(['seamstress']), 'and goes once two stages have had none');
+  assert.ok(!creatureAnimsReady(knit), 'and goes once two stages have had none');
+  await settle();
+  assert.ok(fetched.includes('seamstress-knit.webp'), 'asked for again, it is fetched again');
 });
 
 test('c. an animal that first came late in a stage is the last stage\'s too', async () => {
@@ -120,4 +125,26 @@ test('it is wired: the engine counts itself made, and the stage lets go once its
   const src = (f: string) => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
   assert.match(src('./engine.ts'), /constructor\([^)]*\) \{\n\s*stageMade\(\);/);
   assert.match(src('./stageReady.ts'), /\n  frame\(\);\n  letAnimalsGo\(cfg, keys\);\n/);
+});
+
+test('e. an animal only the last stage (or the story after it) asked for, and that has not come yet, goes at once: no title card waits for it', async () => {
+  releaseWorldArt();
+  await up('7-5', []);
+  const was = Object.getOwnPropertyDescriptor(FakeImage.prototype, 'src')!;
+  // (a line on which nothing comes any more)
+  Object.defineProperty(FakeImage.prototype, 'src', { configurable: true, get: was.get, set(this: FakeImage, v: string) { this.url = v; this.complete = false; fetched.push(v.split('/').pop()!); } });
+  try {
+    const { pendingSheets } = await import('./atlasLoader.ts');
+    start(['foe:flicker']);
+    const url = pendingSheets().find((u) => /flicker/.test(u));
+    assert.ok(url, 'it is on its way');
+    stageMade();
+    letAnimalsGo(cfg('7-6'), []);
+    assert.ok(!pendingSheets().includes(url!));
+    // (and one this stage asks for itself stays on its way)
+    stageMade();
+    start(['foe:flicker']);
+    letAnimalsGo(cfg('7-7'), ['foe:flicker']);
+    assert.ok(pendingSheets().includes(url!));
+  } finally { Object.defineProperty(FakeImage.prototype, 'src', was); releaseWorldArt(); }
 });

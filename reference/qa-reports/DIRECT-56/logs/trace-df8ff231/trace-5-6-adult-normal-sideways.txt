@@ -1,0 +1,17 @@
+# 5-6-adult-normal-sideways on df8ff2315 (vite dev, pagebot56.mjs, save: played)
+{"stage":"5-6","bot":"adult","setting":"normal","orient":"sideways","wall":195,"end":"shrine","g":167.1,"x":26629,"exitX":26660,"lost":[],"hits":0,"rescues":0,"taps":9,"cardTaps":9,"pageErrors":0,"consoleErrors":0,"err":"","plats":[100,100],"endText":"STAGE CLEARED! Stage 5-6 · No Tea, Thank You Normal NEW MEDALS Not a scratch! TIME 1:54 SCORE 8,533 BEST – PETALS 39/109 FOES 0 HITS 0 Meeca's trail: A Tag With"}
+EXIT 0
+ok          350 -> x873    lag   523 @   3.2s  Pokey  Be rude. I'm not very good at that.
+ok         1790 -> x1850   lag    60 @   6.9s  teach  Slide down and creep under the cloth.
+ok         3737 -> x3867   lag   130 @  18.8s  Dot    I am.
+ok         4572 -> x4754   lag   182 @  23.9s  Butler Tea, sir? It is always warm.
+ok         5332 -> x5788   lag   456 @  28.7s  Dot    He pours, then he rests. Go then.
+ok         7252 -> x7279   lag    27 @  41.0s  Pokey  It smells lovely.
+ok         8342 -> x8643   lag   301 @  49.2s  Dot    Sorry! Not sorry. Sorry!
+ok        11574 -> x11695  lag   121 @  68.6s  Dot    EXCUSE ME! He's BUSY!
+ok        14299 -> x14340  lag    41 @  86.0s  Pokey  That one looks thirsty.
+ok        14359 -> x14903  lag   544 @  95.2s  Dot    He pours wherever you are, Pokey.
+ok        24170 -> x24256  lag    86 @ 154.5s  Pokey  It has my name on it.
+ok        25200 -> x25305  lag   105 @ 159.3s  Pokey  No tea. Thank you.
+ok        25490 -> x26003  lag   513 @ 164.5s  Dot    That was the rudest thing you've ever sa
+BAR PASS

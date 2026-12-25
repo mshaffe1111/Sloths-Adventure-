@@ -1,0 +1,23 @@
+from 500,2400: 208 frames to x 1721; p50 30.8 p95 50.5; turning 108 (p50 38.6); over 50 ms: 13 at {"1000":10,"1500":3}
+   first drawn at x 802 (34.5 ms): 1024x1264
+   first drawn at x 876 (32.1 ms): snail.webp
+   first drawn at x 1419 (42.5 ms): 598x131 70x92
+   first drawn at x 1447 (46.9 ms): 168x606
+   first drawn at x 1456 (49.4 ms): 78x48
+   first drawn at x 1484 (47 ms): 128x32
+   first drawn at x 1502 (47.5 ms): 70x752 78x60
+   first drawn at x 1511 (43.7 ms): 196x60
+   first drawn at x 1530 (45.1 ms): 150x752 180x48
+from 2000,2130: 191 frames to x 3361; p50 34.5 p95 60.1; turning 99 (p50 42.7); over 50 ms: 30 at {"2000":4,"2250":14,"2500":5,"3000":5,"3250":2}
+   first drawn at x 2207 (60.5 ms): 128x128
+from 6700,1860: 193 frames to x 7991; p50 35.7 p95 55.5; turning 100 (p50 40.6); over 50 ms: 17 at {"7000":7,"7250":7,"7500":3}
+   first drawn at x 7190 (62.3 ms): 576x92
+   first drawn at x 7503 (64.9 ms): 1024x146
+from 11300,1860: 182 frames to x 12975; p50 41.2 p95 56.8; turning 123 (p50 44.7); over 50 ms: 32 at {"11250":7,"11500":4,"12000":6,"12250":7,"12500":7,"12750":1}
+   first drawn at x 12612 (52.9 ms): door-open.webp
+from 14150,1590: 160 frames to x 15831; p50 46.5 p95 59.1; turning 159 (p50 46.6); over 50 ms: 62 at {"14000":6,"14250":11,"14500":16,"15000":7,"15250":13,"15500":8,"15750":1}
+from 18500,1590: 214 frames to x 19007; p50 32.8 p95 58.9; turning 35 (p50 47.7); over 50 ms: 16 at {"18500":11,"18750":4,"19000":1}
+from 22000,1320: 175 frames to x 23461; p50 42 p95 55.9; turning 106 (p50 46.4); over 50 ms: 30 at {"22000":5,"22250":5,"22500":5,"23000":9,"23250":6}
+from 30200,1050: 209 frames to x 31070; p50 28.1 p95 50.6; turning 66 (p50 44.8); over 50 ms: 13 at {"30000":1,"30250":3,"30500":5,"30750":2,"31000":2}
+from 32900,780: 204 frames to x 34086; p50 28.8 p95 50.1; turning 94 (p50 42); over 50 ms: 12 at {"32750":1,"33250":1,"33500":8,"33750":2}
+ALL 915x412: 1736 frames, 225 over 50 ms (13.0%), 4 of them on a frame that draws a picture for the first time (13 such frames)

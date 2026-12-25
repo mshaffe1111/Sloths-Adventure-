@@ -6,7 +6,7 @@ import { DotPerched } from './KitParts.tsx';
 import { sound } from '../game/audio.ts';
 import type { LevelConfig } from '../game/types.ts';
 import { HeroPose } from './HeroPose.tsx';
-import { getStageClue } from './stageClue.ts';
+import { clueHeading, getStageClue } from './stageClue.ts';
 import type { StageStats } from '../game/badges.ts';
 import { ClrChips, ClrRibbon, useShortScreen, type ChipSpec } from './ClrParts.tsx';
 import { thingUrl } from '../game/thingArt.ts';
@@ -129,7 +129,7 @@ function useCardClock(stars: number, hasMedals: boolean, score: number): { ms: n
         cancelRaf: (id) => cancelAnimationFrame(id),
         setMs,
       },
-      sounds: { tick: () => sound.playUiTap(), counted: () => sound.playUiConfirm(), star: (n) => sound.playStar(n), medals: () => sound.playShrineUnlocked() },
+      sounds: { tick: () => sound.playUiTap(), counted: () => sound.playUiConfirm(), star: (n) => sound.playStar(n - 1), medals: () => sound.playShrineUnlocked() },
     });
     clock.current = c;
     return c.dispose;
@@ -279,7 +279,7 @@ export const StageCleared: React.FC<StageClearedProps> = ({ levelConfig, starsEa
             <div className="clr-clue">
               <PaintedIcon name="heart" size={30} className="shrink-0 mt-0.5" />
               <div>
-                <h3>Meeca's trail: {clue.title}</h3>
+                <h3>{clueHeading(levelConfig.worldIndex, clue)}</h3>
                 <p>{clue.text}</p>
               </div>
             </div>

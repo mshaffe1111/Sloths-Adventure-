@@ -1,0 +1,2 @@
+registrycheck 5-4: a hand-made level, its sheets registered (its preload row covers both settings' builds)
+exit 0

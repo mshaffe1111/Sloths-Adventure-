@@ -1,0 +1,26 @@
+from 500,2400: 232 frames to x 1721; p50 27.6 p95 39.4; turning 132 (p50 31.4); over 50 ms: 1 at {"1500":1}
+   first drawn at x 682 (28.1 ms): 96x96 96x96 96x96
+   first drawn at x 701 (29.5 ms): petal.webp
+   first drawn at x 839 (27.2 ms): 1024x1264
+   first drawn at x 885 (28.6 ms): snail.webp
+   first drawn at x 1419 (31.5 ms): 732x161 70x92
+   first drawn at x 1437 (30.8 ms): 168x606
+   first drawn at x 1456 (33.7 ms): 78x48
+   first drawn at x 1493 (32.7 ms): 70x752 78x60 128x32
+   first drawn at x 1511 (36 ms): 196x60
+   first drawn at x 1521 (42.6 ms): 150x752 180x48
+from 2000,2130: 214 frames to x 3361; p50 29 p95 49.4; turning 123 (p50 34.8); over 50 ms: 9 at {"2000":3,"2250":6}
+   first drawn at x 2217 (52.3 ms): 128x128
+from 6700,1860: 206 frames to x 7991; p50 35.3 p95 46; turning 107 (p50 39.9); over 50 ms: 3 at {"7000":2,"7750":1}
+   first drawn at x 7206 (53.6 ms): 576x92
+   first drawn at x 7509 (45.9 ms): 1024x146
+from 11300,1860: 188 frames to x 12975; p50 39.2 p95 52.6; turning 132 (p50 42.1); over 50 ms: 20 at {"11250":2,"11500":8,"12000":1,"12250":3,"12500":3,"12750":3}
+   first drawn at x 12615 (60.2 ms): door-open.webp
+from 14150,1590: 208 frames to x 15301; p50 33.5 p95 48.5; turning 97 (p50 39.6); over 50 ms: 8 at {"14000":6,"14250":1,"15000":1}
+   first drawn at x 14177 (51.3 ms): 96x56
+from 18500,1590: 228 frames to x 19007; p50 19.7 p95 42.6; turning 45 (p50 37.4); over 50 ms: 4 at {"18500":4}
+from 22000,1320: 203 frames to x 23461; p50 35.1 p95 49.8; turning 120 (p50 40.1); over 50 ms: 11 at {"22000":2,"22250":2,"22500":2,"22750":2,"23250":3}
+   first drawn at x 22849 (49.5 ms): 220x116
+from 30200,1050: 213 frames to x 31070; p50 17.4 p95 46.8; turning 69 (p50 41.2); over 50 ms: 6 at {"30000":1,"30250":2,"30500":3}
+from 32900,780: 203 frames to x 34086; p50 21 p95 51.6; turning 92 (p50 41.9); over 50 ms: 13 at {"32750":2,"33250":1,"33500":10}
+ALL 4-9 412x915: turning frames 917, p50 39; 1895 frames, 75 over 50 ms (4.0%), 4 of them on a frame that draws a picture for the first time (16 such frames)

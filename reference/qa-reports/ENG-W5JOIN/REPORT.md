@@ -1,7 +1,11 @@
 # ENG-W5JOIN: one base for every World 5 level
 
-**STATE:** World 5 ships in two releases. **A = 5-1 to 5-4, on J5.2 `b18108b2b5add355186e19d3e224a6bdc0055de3`.** **B = 5-5 to 5-9, on J6**, whose base J6a is
-`0679af911ad69f8c1a9345f6b33d8c15b9610e4a` (quick checks only). NEXT STEP: J6 closes, then its whole bar: see "For J6". A pushed join is never rewritten.
+**STATE (12-24, 2:40 PM ET): 0.10.21 (#98) and 0.10.22 (#99) are live. 0.10.23 stands on them, all in: its game is `dec7e1748ffbed84557a5cdd97123515daed6b4f`, this report lies on top and GitHub runs the whole set on that commit. "0.10.23, the head that ships" below.**
+
+Before that: **STATE (12-23, 1:30 AM ET, STOPPED for the night): J7.1 IS OUT: `1e98c9f6942d09bb6448e080625ad0e476ec8283`** (code; later commits on the branch are reports). Release 0.10.20 with 5-5 to 5-9 looked at again. NOT a
+release, nothing goes to main. What is proven, red and not in it: "J7.1" below. NEXT WORK DAY, when Matt says so (the lead's order): 1. release 0.10.20's candidate into this tip
+(it holds World 5's flag glow, 4f2bc1710), 2. ENG-W5D's b89e3d260 (floorsee, farSky), then DIRECT-57's eb2dc1b1fef39239895dedb1c43a79aff0d2a6f4 (REPORTED: w5RealReachEasy 7 cured, level57.ts only), 3. heroMidRead 5 and 7, each with one line on why its read is safe; then the reds there; the seven test files and the code no stage lays (OLD-PIECES.md); clipcheck, kbdcheck and
+paintcheck; the whole suite on one head; then "To finish release B". A pushed join is never rewritten.
 
 ## For the level builder: what is new in J1 (rows on a `DirectLayout` beat, `src/game/direct/lay.ts`; the maker throws on a fault)
 1. **Polite chairs** `chairs: [{ x0, x1, floor, at: [x, ...], id }]`: one hard floor with 110 px of bark past both ends; no soft, flag or
@@ -70,6 +74,10 @@ line), and every one its data lays must be built and reachable: zones.test 7, w5
 | J5.1 | 92ee28f93498ea2d0b5155ce8e6e15cad86922ed (the code) | the narrow bank's own grass 2e7913a03 (STEPFOOT), W5T e60ca70f0 (a pop off soft ground sets him on a floor) |
 | J5.2 | cc717e2bc3c87cec75afec90a594cdf05bf03f7c (the code) | W5E 69c409be9, 5be17b7ea, f576e62e1 (picked): a flag is progress, a liana is not wandering, the trolley's first line is said |
 | J6a | 2f0f9f7c8b9fe67b17425b941a7febc84f27f9be (the code) | W5G 4cf3cf275, W5D c32405f32, W5E 052469904, BOTS2 c1c2086ae, LAIRDRAW 4334504db (picked) |
+| J6 | edf699622ed17a8c368023d8de3fe1a5b0123ff6 | LIGHT 50f8f5cea; LAIRDRAW e41333b3d (ten lairs, the lead's yes); W5E f4ab007fd; W5T 7b3b4b43e, f9efd3224, bf47a6e1a; W5H 05a89b775, 0d04ee252; W5D 7e2d01fa1's search and 92f314797; AIRREACH b4c3e5fb1; W5F 4b6d10b81, 01f3adcef; STEPFOOT 06775b5be, a5e7decd5, 2f246664c, 44142d2c4; BOTS2 1-air-and-ways (with 5-9), 2-step-down; 5-5 bc057c4bb, 5-6 df8ff2315, 5-7 af2672a8e, 5-8 32f0215b3, 5-9 7808671b6 |
+| J6.1 | d314d640e880c2631a4feb5b8e4e6c293256ec28 | DIRECT-55 2930ac673 (5-5's last beat, the fall proof); DIRECT-57 a6a60c8f6; DIRECT-58 d5e2ae7cb (the silent walk's proof, the lead's ruling); DIRECT-59 3f987f3f5; W5E 7dc72946a; W5F 7d55165d3, 368c3c6ca (the curls), 60ca7f818; W5T f9efd3224 and before, e3fd4808b, a781f331b; LIGHT 19936a6e3; W5G cd8fe50b1; BOTS2 c4b627aeb's 3-pit-turn-toys; the seed rows and lengths of 5-7 and 5-9 |
+| J6.2 | this branch's tip | W5C line B 37936b9d6 and final line A 225d1abe9; release head 6d94bfe5b (over line A only the version, What's new, the toy world's configs, a shorter paint list); W5E 2d75b02d5; DIRECT-55 f38cba80b; W5T 6b391a862; W5D's reach search for all nine levels |
+| J7 | 50bc1c35a302302ac1b4ca1afa02194c9959b901 | release 0.10.20 b55860112 (it wins on 4-9, 5-1 to 5-4 and their pieces); DIRECT-55 06acf7911; DIRECT-57 2bedc2c5d; DIRECT-59 b8dcd8d79; LAIRDRAW e73124f92 with LIGHT 953fa9228. STEPFOOT 11395e2b5: nothing, 0.10.20 holds its eleven commits |
 
 ## Settlements (worked out first by ENG-49REDS; replayed here to the same tree f986a6a00cc636121ca169ace55ee2c106d9403b, then each read)
 - w5Kit.ts W5_TEACH: 5-1's newer words for `bloom` and `trolley` kept; both lanes still had the old ones beside their new lines, which are added.
@@ -236,6 +244,289 @@ the page: Dot's three new lines after a fall and the word "bloom", which these l
 w5RealReach.test is red for 5-2 (stops at the chair ladder, x 14390) and 5-4 (stops at the first singing web, x 3580 to 4133). The bots finish both stages (9 of 9 each).
 With ENG-W5D; the test is not to be loosened.
 
-## For J6
-Closes 3:00 PM ET. ENG-W5F's story pictures 4b6d10b81 (accepted by the lead; a merged hash is coming); ENG-LIGHT's light, joined by them on J5.2 with ENG-LAIRDRAW's holds;
-ENG-STEPFOOT's ground pacing, one final hash; ENG-LAIRDRAW's ten lairs only on the lead's yes; ENG-W5D's reach search; what the levels find.
+## J6: what each clash settled
+- Words and rows of a level (card, journal, clue, find's hint, Dot's lines, loading list): each level's own, never another branch's older copy. 5-7's card and journal page are
+  ENG-W5E's (the lead's words), its wayside line ENG-W5C's (line B); directLevel57.test and wayside.test ask for those.
+- 5-7 and 5-9 are listed in HAND_STAGES: unlisted, the loading screen took them for the old generator's (five animals fetched, World 5's props not).
+- stageSheets.test: World 5 has no generated stage left, so the generator's rule is asked of 5-8's row under an id no plan names, as a climb and as a road.
+- The lairs' branch holds older copies of the light's memory work: only what it adds over ENG-LAIRDRAW's bf46a49f1 went in; the light's files are ENG-LIGHT's.
+- comesAndGoes.test: DIRECT-59's (leaf pads and moon steps). levelcost.ts: DIRECT-57's, the newest. realReach.ts: ENG-W5D's, which holds all three lanes' moves.
+- The trolley's height rule is ENG-W5T's SIGHT.level; ENG-W5G's TROLLEY.level, the same number, is gone. generality's known list is one shorter (gen2's 5-9 row).
+
+## The bar at J6 (code edf699622; logs/J6-gate.txt). It was stopped before its test files were through
+| check | result |
+|---|---|
+| the lock against live main | builds 3264, stages 102, unchanged 90. Moved: 5-1 and 5-5 to 5-9 (new), the old 5-2 (its hint's word, and the note, now on 5-7), 0.10.18's five stages (equal to its freeze, 160 builds) |
+| 47 toys, every cast bot, both settings, seed 1; every piece on one stage | runs 423 bad 0; runs 9 bad 0 |
+| the bots on the levels, seeds 1 to 3, 27 runs each | 5-5, 5-6, 5-8: 27; 5-7: 26 (kid Normal 2, one rescue); 5-9: 26 (middle Normal 1, one rescue) |
+| drawcheck, 5-1 to 5-10 and nine others, both ways | FAIL: 5-9 sideways (x 6715) shrunkOver2_5x 36.75, limit 32; toy 5-49 sideways 48.5 |
+| NOT RUN | the page, seeds 2 to 12, clipcheck, buildcheck, most test files, the whole suite |
+
+## J6.1: what was run on it (logs/J6.1-reds.txt)
+- On 1b7f4d35f (without ENG-W5G's tree): 22 test files, 21 green. Cured: botsRoomSkills, leap, moonRow, softRow, bloomRow, trolleyRail, waitLine, levels, gen2's game proofs.
+- On d314d640e: tsc; greatTree, lightHold, levelHolds, w5LightOnce, w5Rude 59 of 59; drawcheck of 5-9 and 5-49: 5-9 sideways still 36.75, 5-49 12.7 (it swings with the particles in the air).
+- NOT RUN on J6.1: the lock, the toys, the rest of drawcheck, the bots on the levels, the page, World 5's other tests, the whole suite.
+
+## J8: `2aefee46341bb50ef3b40d19e34e78059fab1ea7`, and the day's work on it (12-23)
+**What is in it, on J7.1:** release 0.10.20's candidate, ENG-W5D's b89e3d260, DIRECT-57's eb2dc1b1f. After it on the same branch: live main ba83039a1, ENG-W5D's dc61d885f, and the four jobs below.
+
+**What each clash settled**
+- w5LightLook.ts: the wash is the release's, the sky is ENG-LIGHT's soft stamp; both draw.
+- an unlit flag's gold rim is the release's; DIRECT-59's own warm light under it went, one rim and not two.
+
+**The four jobs**
+1. heroMidRead 5 and 7: each on the list with one line on why its read is right (the lead's yes).
+2. The time model knows rooms (stageTime.ts TIME.roomSec 2.9): 5-9 is 129 s typical, 105 fast. The 2.9 is one level's number until a second level has rooms.
+3. realPlay 8 knows a gate: a wall that the way through opens is no wall that shuts him in; two planted faults still fail.
+4. The pieces no level lays, code and tests together: `a99f7d30b29ca7de56c6ea9523196f172c429527`, one commit by itself. The list: OLD-PIECES.md section 6.
+
+**The suite on 2aefee463** (stopped at 917 of 1,099 files, when the head it judged was no longer the one to judge): red only heroMidRead (cured, job 1), w5ReachPieces 8 (below) and the old pieces' cases (gone, job 4).
+**w5ReachPieces 8, open:** its planted fault bites on no level today, so the test cannot prove itself. ENG-W5D's; the lead: find the place where the rule still decides, never a softer assertion.
+
+### Joined on the way to J9 (each with its lock against the join before it: 3,264 builds, all 102 stages, 16 layouts, both settings)
+| tip | what came in | lock |
+|---|---|---|
+| a99f7d30b | the pieces no level lays, out | nothing moved |
+| 0aaf516d3 | Dot's thirteen lines out; ENG-W5D 33b6c0d81 (floorsee's shut floors, a limb with no backdrop, a narrow top holds him: 5-2's settee) | nothing moved |
+| 2ea22faa8 | ENG-BOTS2's old-leap line (the 200 recorded runs: as recorded); DIRECT-57's 5-7 dfc130951; verdicts asks 6-7 | only 5-7 |
+| c0f8c3eef | ENG-BOTS2's view of Dot's flights | nothing moved |
+| 6fbfa2140 | DIRECT-58's 5-8 5e2931f05 (clash in w5Play drawDrift: the moon's posts in, the old petals and spiders stay out) | only 5-8 |
+| 59bb735ce | DIRECT-58's 4-9 petals 84b487c76 | only 4-9, its petals |
+| 848a662a7 | DIRECT-58's 2f2e03e4e (5-8's light by the door), hand 1.1, the butlers' swings on silk aef955759 ddcdf57c0; five test files ask the played stages, 8-4 in them | nothing moved |
+| 8eed7c84d | ENG-STEPFOOT's cart camera ad5a78e43 | nothing moved |
+| 7d6e430a4, fe6c05859 | REL-51's strips f4dd3a127 and c6ec58682 | nothing moved |
+| 07239fcd2 | DIRECT-58's 8c578a044: four moonflower pools kept (the lead's yes) | nothing moved |
+| 77d355947 | DIRECT-58's d7c878a23: a leaf's thread stops at the first bough over it | only 5-7 |
+| 57b6ae384, 967e46e5e | DIRECT-58's table cards 0cd7967c8; ENG-W5T's cards 2e21d3815 | nothing moved |
+| 0e0e000c6 | DIRECT-58's 5-8 084647761 | only 5-8 Easy |
+| 7517b6fe0 | ENG-LIGHT's a2e1a2f98 (his soft light stands on World 5; the gold rim stays elsewhere); ENG-W5T's moonflower 8380ef675; ENG-W5D's test db7a6000f; the test link's data tables in packs | only the mist and light rows of 5-5, 5-8, 5-9 |
+| a7121fee4 | DIRECT-55's 5-5 c9cf80369 | only 5-5 |
+| 0b0f84985 | DIRECT-57's 5-7 84b0f6a83 (clash in engine.ts drawAir: ENG-LIGHT's condition and 5-7's height, both); DIRECT-58's 5-8 75b5c4ec7; DIRECT-56's 5-6 f84703d85; DIRECT-59's 5-9 e9d030ace (clash in level59.ts: 5-9's hearts, ENG-LIGHT's crown and mist) | only 5-6, 5-7, 5-9 |
+| 8e4ff59f4 | ENG-W5T's 7f9b49726: his paws hold every net (4-5's too), the great moonflower's glow | nothing moved |
+| 8d5a191f1 | DIRECT-56's final 5-6 8191fab4f; DIRECT-55's last 5-5 b6da92d04; REL-51's 6f791d1d9 (no level opens on an empty sky); ENG-LIGHT's last 9f67f7f8e (the haze in banks) | only 5-5, 5-6 |
+| 1a956c44b | ENG-LIGHT's last eafc49b6a: haze among the treetops at 5-5's dusk end | (drawing only: in the next row's lock) |
+| be148ce58 | DIRECT-59's 5-9 93a2cdec8 | only 5-9 |
+| J9-candidate | TIME.roomSec 2.9 to 1.6, measured again on 5-9's new rooms by its written method (the lead's yes; REL-52's twelve seeds: smallest 1.69); DIRECT-57's last 5-7 6c4083996; DIRECT-59's last c8078d32a (report only) | see "J9-candidate" below |
+
+w3Tower.test.ts gave no verdict in 55 minutes in a trial share: slow, not stuck. Live main's own CI ran the same cases green on 12-23 in 34.5 minutes (run 51320866558, job "test (5)"). share.sh now gives a file started early what is left of the two hours.
+It was then run alone on 0b0f84985: 13 of 13 green, 37.5 minutes.
+envW2.test.ts did not end once (12-23, all its cases passed, cut off at 280 s on a full machine); nine runs since ended green in 15 to 20 s. Seen once.
+
+### J9-candidate: `b3ffceed29c9c09981a25990b4f984b90b637ae2` (12:22 PM ET, a DRY RUN: it may find, it proves nothing)
+Last hashes on it: 5-5 b6da92d04, 5-6 8191fab4f, 5-7 6c4083996, 5-8 75b5c4ec7, 5-9 209f1759e; ENG-LIGHT eafc49b6a, REL-51 6f791d1d9, ENG-W5T 7f9b49726. Lock against the join before it: only 5-7.
+On top of it, for the head that ships: 5-9's petal e6cc73106; ENG-W5D's 67bbc3753 (w5ReachPieces: 'note' has a toy of its own, 5-7's chair sits him down now).
+Share 2 began at 12:30, not 12:22: this machine's disk was full of its own old share trees and share.sh hid git's reason. The cure (it prints the reason and the disk; and sharesplit can set a file alone) waits as after-B-share-tools.patch: nothing goes into the head without the lead's word.
+
+**The dry run, 1,108 files on b3ffceed2** (share 1 REL-52, 2 this lane, 3 ENG-W5T, 4 REL-51) and what it found:
+| red | cause | cure |
+|---|---|---|
+| artUse 1 | eight pictures of w5-props.webp no level draws (cakeTier, cocoonHanging, cocoonHangingTorn, cupcake, wrappedArmchair2, wrappedChair, wrappedChair2, wrappedCup) | OPEN: waits for Matt's own yes; on no known list |
+| w5ReachPieces 5 'note' | 5-7's chair sits him down by itself now, so the plant had lost its example | ENG-W5D 67bbc3753: a toy of its own |
+| labelSafe 3 | 5-9's door calls only once he has sat | DIRECT-59 6744ad4ae: quiet before, calls after, proved |
+| roomLines 3, 3b | the test stood at an old place of 5-9 and knew no line that may pass a door | ENG-W5T 42ee15427: the place from the level's data; exactly one line may stay, by its words |
+| (no test: READ-2 on the page) the light stuck in 5-7 and 5-6 | two lights that share one painting: the finished one let go, every frame, the copies the coming one waited for (REL-51's 6f791d1d9 made it wait) | REL-51 9f86d4d5d, with tools/perf/risecheck.mjs; sky57/ here |
+
+On the candidate: drawcheck 58 of 58, clipcheck, kbdcheck PASS (DIRECT-58). lights.cjs on 750a77914: all nine levels upright, 5-5, 5-6, 5-7, 5-9 sideways, the light drawn is the light asked for.
+
+### The head that ships (0.10.21)
+On the candidate: the petal e6cc73106, the five cures above, DIRECT-57's limbs de8d3d15d, REL-52's version and What's New (0ec6953af). Its hash, checks and the full run are in the message to the lead and in the next commit of this report.
+The full run: five shares (shares/share-1.txt to share-5.txt, w3Tower alone).
+Cut as 852382d716d0e8028e383bc7c2d853fd9595ce81. Lock: against the candidate only 5-9's petal; against live 0.10.20 eleven stages (5-1 to 5-9, 2-8, 4-9), 91 the same. Test page: 417 files of 480, main script 5.27 MB.
+Two gates failed on it, on lists of their own and nothing in the game: paintcheck still listed 173 cured faults of the rolled 5-5 (48), 5-7 (66) and 5-9 (59), no breach in any of its three parts;
+coveragecheck still listed the ten beats whose pieces a99f7d30b took out (this lane's miss: only the pieces' code and tests were looked through for their names, not reference/design). Both lists are shorter now
+(tools/engine/paintcheck.known.json, reference/design/meter-coverage.json); no other file moved.
+The plan of the full run had left out seven of CI's gates: coveragecheck, roadmapcheck, timecheck, greencheck, slotcheck, the seed lists, the rolled units. By the lead's word CI itself proves them, on this commit
+(candidate.yml runs the whole set on a t- branch); the five shares by hand go on beside it.
+
+**THE HEAD THAT SHIPS: `bdaed9ed4564bb327565a753442e2fab9ffb48d4`.** Over d9f4d8650: reports, and the eight pictures of World 5's prop sheet that no level draws (cakeTier, cocoonHanging,
+cocoonHangingTorn, cupcake, wrappedArmchair2, wrappedChair, wrappedChair2, wrappedCup), out by Matt's "Yes", typed in this lane's chat, 6:53 PM ET 12-23. They are blanked in the sheet's alpha and off
+the frames, the catalog and the inventory. Left over, named: a little of their colour data stays in the file, unseen, until the sheet is packed again.
+| check on bdaed9ed4 | by | result |
+|---|---|---|
+| CI, everything, first attempt ([run 51469868033](https://github.com/mshaffe1111/Sloths-Adventure-/actions/runs/51469868033)) | GitHub | 31 of 31 jobs green, artUse 1 with them |
+| the sheet's kept pixels, old against new | this lane | 0 of 2,740,970 differ; in Chromium too, none outside the eight |
+| lock against bdbf0bdde | this lane | nothing moved |
+| the store build | REL-52 (REPORTED) | PASS |
+
+Before the pictures the head was `d9f4d86501a1b1b388415d2a08f3b6daf543b54f` (over 852382d71 only the two lists and this report); the table below is on it and on 852382d71. Later commits on this branch are reports, never the head.
+| check | on | by | result |
+|---|---|---|---|
+| the whole suite, five shares (shares/j9-852382d71/) | 852382d71 | REL-52, this lane, ENG-W5T, REL-51, DIRECT-56 | 1,108 of 1,108 files, 1,107 green, 7,807 cases; RED: artUse 1, the eight pictures, waits for Matt |
+| CI, everything (run 51411429661) | d9f4d8650 | GitHub | 30 of 31 jobs green; test (4) red, 1,384 of 1,385: artUse 1 alone |
+| lock | 852382d71 | this lane | against the candidate one petal of 5-9; against live 11 stages of 102 |
+| drawcheck, clipcheck, kbdcheck | 852382d71 | DIRECT-58 | 58 of 58, PASS (83 known), PASS |
+| paintcheck, three parts | 852382d71 | ENG-W6MUD, ENG-W6TIDE, ENG-W6HERD | 0 breaches in 6,514 builds; failed on 173 cured entries only, off in the head |
+| bots, seeds 1 to 12, both settings | 852382d71 | ENG-W6BASKET, ENG-W6LIGHTS, ENG-W6STROKE | 5-5, 5-7, 5-8 108 of 108; 5-6 107 (child, Normal, seed 10, x 1,672: ruled before); 5-9 107 (middle, Normal, seed 9, x 9,883: ruled the bot by the lead, 12-23, room14/) |
+| 200 calibration runs | d9f4d8650 | this lane | 9 of 9, every run as recorded |
+| the test page | 852382d71 | this lane | 417 files of 480, opens on 5-9 with no errors |
+
+Looked at besides: ENG-W6MUD's vines that top out inside wood (5-4, 5-7 Easy, 5-9): climbed on the page with UP held, eleven of eleven end standing on the bough, the vine tucked in under it; no fault.
+
+## 0.10.23, the head that ships: `dec7e1748ffbed84557a5cdd97123515daed6b4f` and this report on top (12-24)
+On main 406ed7d66 (0.10.22). The six cures of 12-23 (next section), and since then:
+| what | from | here |
+|---|---|---|
+| a jump pressed as 4-9's look down comes home is kept, stepTravel's rule (red 2 of 8 before) | this lane, by the lead's order | 001a8badc |
+| 6-6's root bars, by the text of f4ac8d878, five checksums the same | ENG-W6A | 796efc58f |
+| 26 sounds play their own recordings, not the log knock; Worlds 5 and 6 keep the soft click by name | ENG-W5T 0b19bd52e, 57dfac7e1, a5ca599bd | 29286a4ea, 07a58a919, e689f7012 |
+| the steering hand's thumb is never dead | ENG-W6LIGHTS d820fc7a4 | 6c5682b17 |
+| Continue after the last life opens at once, not after 20 s | DIRECT-65 2425fede9 | d4944a24e |
+| each release's APK has a name of its own (44 were called app-debug.apk; the lead: saved and worked on Matt's phone under a new name) | this lane, by the lead's order | a4d5e81b8 |
+| the map's card and its sideways view, eight commits as one; Matt's yes, told by the lead | ENG-W6MUD edb231457 | 8f7029bf8 |
+| 6-7: a plank beside the first raft, where he stood between two walls for good | DIRECT-64 1d175cce9 | 8580d551e |
+| that plank from wall to wall: walking left off it he was in the same hole | ENG-W6A 7b221fdea | dec7e1748 |
+
+Clashes: spire.ts's and lookDownPiece.ts's import lines in engine.ts, both kept whole; What's New holds eight lines, so the slide's line went for the map's and the two thumb lines are one.
+Found on the way and cured: pieceSounds.test.ts stood in src/game/pieces, where no workflow looks (90e328300); the card check asked for a line of Flicker's on 4-3, where he is not (c4c19a319).
+| check | on | result |
+|---|---|---|
+| lock against 0.10.22 | dec7e1748 | 3,264 builds, 102 stages; moved: 6-6 (the root bars' mark) and 6-7 (one plank, the ids after it), seen platform by platform |
+| touched tests | 001a8badc; e689f7012 to 2b926e525 | 205 of 205 files; 30 of 30 |
+| the 94 every-level files | 001a8badc | 94 of 94; levels.test.ts again on dec7e1748: 15 of 15; finds.test.ts: green |
+| the ten long files | e689f7012 | 10 of 10, darkBots with them |
+| the tests that read a whole folder | a4d5e81b8 | 26 of 27; stageQuality, cut there by a 10-minute limit, 26 of 26 cases on dec7e1748 |
+| draw check | e689f7012; 6-7 on dec7e1748 | 58 of 58, and 6-6, 4-9; 2 of 2 |
+| 6-7's own tests; off the plank both ways on the page, Normal and Easy, both ways up (w0.10.23/walk67.cjs.txt) | dec7e1748 | 16 of 16; 4 of 4, and 0 of 4 on 389eae43c |
+| clip check, keyboard | d4fc64c1b | PASS (46 known, 83 before); PASS |
+| build, chunk, art, known, green, generality, coverage | d4fc64c1b | PASS |
+| slot check, 3,264 builds | dec7e1748 | 0 slots |
+| the map on the page | d4fc64c1b | mapnames, six sizes: 0 of 112 names cut; mapside at 568, 667, 844: clean. With 48 px off both sides 568 x 320 alone is not (ten small finds; the lead: ships) |
+| two thumbs on the page | 2b926e525, 1-1 and 6-3 | he steers right every time; a flick was lost in 3 of 128 checks, and without the cure in 4 of 56: older, w0.10.23/lost-flick.mjs.txt, to ENG-W6LIGHTS |
+| a thumb on every card | c4c19a319 | screen, both ways up: 109 of 109 each; pad: 100 of 100 each |
+| Continue on the page | 2b926e525 | 1-3 and in 1-10's fight: open at 1.1 s, gone at 2.0 |
+| NOT run here | | paintcheck, roadmapcheck, timecheck, the seed lists, the rolled units, the level bots: GitHub runs all but the last |
+
+**What slipped:** 389eae43c went up for GitHub's run (51649258357, cancelled) with the short plank, on which levels.test.ts 1 and 12 are red. I had put the 94 every-level files last and started the run before they had spoken; touched.ts names only
+direct imports; the slot check was from before the plank. FROM NOW ON, whenever a level's file changes, before any push for a run: levels.test.ts whole, slotcheck, the level's own tests, the lock, its draw check. After this release touched.ts names levels.test.ts for every src/game/direct/level*.ts.
+
+For after: the strike under the title after Continue in 1-10; the boss's name over the lives upright; the right thumb's rest (READ-1: 12 of 8,086 orders); the map on 568 px with a wide notch and on 320 px upright.
+
+## 0.10.23, cures of the live game: `824de44d353eccd875ab1b1b5f9226caedddb977` (12-23)
+0.10.21 went live as #98 (main e5ffee51b). On it: World 6's third head 9cbaa5b56 (0.10.22), then six cures, then the number and its What's New (the lead's yes to all five lines).
+| cure | from | here |
+|---|---|---|
+| a boss fight's floor stands clear over the buttons | ENG-STEPFOOT 3d66aa099 | db26d90bb |
+| a thumb put down on a card of words still steers; the slow phone's OK is 44 px | ENG-W6MUD 37cefe3e6, da47568dd | dbbc5e8d8, 0c1fd86ca |
+| the landing help never sets him into a wall | ENG-W6HERD 11eb0efa3 | 17a08cc63 |
+| 7-4's slide ends in daylight | ENG-LIGHT 2ee140597 | 5147024a7 |
+| the words over him in 4-9's tower | DIRECT-64 213193bd9 | 3a03fdc21 |
+| 3-9's bat never pushes him into the gate | DIRECT-68 f4f3bb66c | 36c7ee635 |
+
+Clashes, each settled so both work: engine.ts's import line from physics.ts, twice (pushTo, setInWall, inWall: all kept); drawPopups, World 6's (no words in a travel look; words that keep off a thing) and DIRECT-64's (words seen
+round the spire): both kept, and a thing kept off is taken as far round as its word (`round`, 0 on a flat stage).
+| check | on | result |
+|---|---|---|
+| lock against World 6's 082041f6f | 824de44d3 | 3,264 builds, 102 stages, nothing moved |
+| touched tests, the short ones; every-level tests | 824de44d3 | 204 of 204 files; 94 of 94 |
+| the ten long touched files | 824de44d3 | 9 green; darkBots NOT FINISHED, stopped at 11:55 PM by the clock after some 25 minutes, no red seen |
+| types, generality | 36c7ee635, types 824de44d3 | PASS |
+| build, chunkcheck, artcheck, knowncheck | 3a03fdc21 | PASS |
+| draw check, clip check | 3a03fdc21 (after it: no drawing code, only the bat's push, the number, the text) | 58 of 58; PASS (83 known) |
+| NOT run | | GitHub's whole run, paintcheck, kbdcheck, the bots on the levels |
+
+Open: World 6's final head under it and the checks again; ENG-W6HERD's ledge corner (442a8ea44 has a fault in 2-1, a new hash comes); ENG-STEPFOOT's second half; stepPanelLook losing a jump; the map card (edb231457)
+only on Matt's yes, with a sixth line; then GitHub's run, on the lead's word.
+
+### After B
+heroMidRead's gate for every file, its three cured; after-B-share-tools.patch; touched.ts learns the tests that go over every level; stageQuality judges laid levels; ENG-BOTS2's four patches (71e2d97ac, w5/j8); ENG-W5D's two tools as files, not a merge, from t-eng-w5d 562aab8399adc41a1a59e879b3920b08f42488bf (tools/perf/floorsee.mjs, tools/perf/floorsee.page.js, tools/engine/heldUp.ts, tools/engine/heldcheck.ts, src/game/heldUp.test.ts; in place of 5f7347fd6 and 49e3056a5); a second row for stageTimeRooms (REL-52); 5-9 room 14: the lily or the door's lip a little nearer (a child went round for up to 87 s, DIRECT-59); What's New: a softer word than "never opens on an empty sky" (READ-2); ENG-BOTS2's bot that turns back in the air there; 5-7: "Warm steam! Open your leaf and ride it." comes back at the three swinging leaves, the steam behind him (the lead).
+
+What slipped, and the cure: 5-5's c9cf80369 turned wayside.test 1 and 5 red, and 5-7's and 5-9's first hashes turned fallEnds 1 and flowerReach 5 red, each after I had pushed the join. I had run only the levels' own tests by name; and tools/team/touched.ts lists direct imports only, so a test that goes over every level is not on it when a level changes. Since 8d5a191f1 each join runs, before the push: the short touched files, the short files that read a whole folder, and the 94 short files that go over every level.
+
+## J7.1: `1e98c9f6942d09bb6448e080625ad0e476ec8283`
+**What is in it, on J7:** 5-5 0ea1d80d5, 5-6 507304ec2, 5-7 3f1e67360, 5-8 8b650b261, 5-9 8eefa1f70; ENG-W5D's df3418c8e (no card over a live danger) and 46afd8456 (the door's words); ENG-LIGHT's
+36a81ecbe; REL-51's c3918fa2f with e3d276853 (the change of light, one strip at a time); ENG-LAIRDRAW's f6bf2c2d0; and this lane's medals, 2-8's flags, the 25 test files and the cures below.
+
+**What each clash settled**
+- scenery.ts, 5-5's light and 5-7's: ENG-LIGHT's file, which holds DIRECT-55's cure word for word and his own fade.
+- w5MoonLook.ts, a moon step's post, 5-8's and 5-9's: with ground under it, 5-8's rooted tree; with none, 5-9's stump hung on silk where rooms lie stacked, and else down into the dark as it was.
+- stripInkData.ts measured again (202 strips): REL-51 ships each strip's first painted row as data, and 5-7 brought new strips.
+- registry.ts: 5-6 stood before 4-9 in the levels' list since an earlier join of mine (helpAt.test 3); now in its place.
+- tools/gen2/curate.ts: the toy world keeps its own height and the way it runs; it took them from 5-7, now a tower (curate.test 5).
+
+| check | on | result |
+|---|---|---|
+| tsc | 1e98c9f69 | PASS |
+| generality, build, chunkcheck, artcheck, knowncheck | c9460dc33 (after it only 5-8's level file changed) | PASS |
+| the lock against 0.10.20 | c9460dc33 | 3264 builds, 102 stages. Moved: 5-5 to 5-9; 2-8 (flags; Easy's hearts); 5-1 to 5-4 `helpAt` and 5-2's collectibles, accepted by the lead on J7. Nothing else |
+| drawcheck 5-1, 5-5 to 5-9, 2-8, both ways up | 1e98c9f69 | PASS, 14 of 14 |
+| reach search, 5-1 to 5-9 | Normal c9460dc33; Easy the same, 5-8's last change perhaps in it | Normal 10 of 10. Easy 9 of 10: 5-7, a 12 px slab (x 2060 to 2072, y 2700) level with the floor beside it that he walks over and never stands on; shrine and pickups reached. DIRECT-57 is told |
+| five bots, seeds 1 to 3 (the expert Normal only) | 1e98c9f69 | 5-5, 5-6, 5-8, 5-9: 27 of 27. 5-7: 26 of 27 (kid, Normal, seed 1: fell back 3 times at x 1,568, lifted once, finished) |
+| 5-6's lines (linesSaid.ts, not the page) | c9460dc33 | all come up but the last, "That was the rudest thing you've ever said."; DIRECT-56 saw it on the page (REPORTED) |
+| the whole suite, STOPPED at 1:29 AM by the clock | files run between 12:32 and 1:29 AM on 9d73d7cff, 77028dd40 or 1e98c9f69, not all on one head | of 1,098 files: 858 green (6,199 cases), 9 red (named below), 5 cut off by their time limit (heldBots, stageQuality, vineSelfSwing, w1Overhang, w5ReachPieces), 224 not run, all of them the generator's (gen2/); w5RealReach and its Easy are the row above. Every file: logs/j7.1/suite.txt |
+| NOT run | | clipcheck, kbdcheck, paintcheck; no frame time of this lane's |
+
+**Red, by name:** w5RealReachEasy 7 (above); stageQuality's time test (5-9 at 68 s, the model; last seen on 7d381621b, cut off on J7.1); heroMidRead 5 and 7 (two lists kept by name: ENG-W5T changed a listed line of engine.ts, ENG-W5E's
+linesSaid.ts is a caller not listed; the lead's yes is needed to list them); realPlay 8 (the 4-8 pit, the test's number); the 12 old-piece cases (w5Fair 9, w5Lips 4, w5Order 4, w5Play 2, w5QA5 1 and 4,
+w5QA6 11, w5SpiderView 1 to 5).
+**5-7's frame time** 1.95x and 1.73x of 4-3 (REPORTED by DIRECT-57, before its limbs were made lighter): in J7.1 for the look only, not to go out before it is under the bar (the lead).
+**Not in J7.1:** World 5's flag glow (it is in 0.10.20's candidate, 4f2bc1710: the next join).
+
+**Looked at** (pics/J7.1-asked.png, J7.1-moon-steps.png): 5-9's butlers stand on DIRECT-56's limb on vines and its tables have legs, the same pieces as 5-6's; 5-7's climb and 5-5's trunk climb stand right. 5-6 and 5-8
+lay no plain climb.
+
+## J7
+What each clash settled: level49, 51, 53 and 54 are 0.10.20's files whole (so ENG-W5E's later places for lines in 5-3 and 5-4, be5dba3ce and 2d75b02d5, are NOT in); level52 is release B's (a heart and two
+petals where Pell's note was, the note being 5-7's). The light: 0.10.20's moods for the mist and its early fetch, with 5-7's light by height; the level's sets are named by how its light goes. The old
+builders' table asks the levels' registry through direct/laidLevel.ts: my import of it (J6.2) made a ring of modules that threw in w5Pads.test.
+| check | on | result |
+|---|---|---|
+| tsc, generality, build, chunkcheck | 50bc1c35a | PASS |
+| the lock against 0.10.20, both built the same evening | 850452439; 224 builds again on 50bc1c35a, the same | 3264 builds, 102 stages, 93 the same. Moved: 5-5 to 5-9; 5-1 to 5-4 by one number (Dot says the move at the 2nd put-back, W5E c3dd55c28); 5-2 by the heart and petals. Asked of the lead |
+| the levels' own tests | 850452439 | 4-9 and 5-1 to 5-9 green |
+| the reach search, Normal and Easy, 5-1 to 5-9 | 850452439 | 10 of 10 and 10 of 10 (logs/j7/s-w5RealReach*.txt) |
+| drawcheck, the whole set | 50bc1c35a | PASS, 600 s (logs/j7/draw.txt); 1-10's lair and 5-9 with it |
+| the toys: bots, and opened on the page both ways | 50bc1c35a | 423 runs, 0 bad; 8 page toys, 0 bad, 0 errors, each way |
+| five bots, seeds 1 to 3 (the expert plays Normal only) | 50bc1c35a | 5-5 to 5-8: 27 of 27 each. **5-9: 24 of 27.** All reach the shrine; three stood stuck 20 s and were rescued: x 3,527 to 3,541 Normal (twice), x 6,121 Easy. Told DIRECT-59 |
+| World 5's test files | 1d1b60fc8 | 555 pass, 12 red: the ones named in OLD-PIECES.md section 2, none new |
+| easyMode 4 | 50bc1c35a | RED: Easy flags with no heart on 5-5 and 5-9; DIRECT-55 and 59 have pushed cures |
+| **reds J7 went out with and I had not named** | 50bc1c35a | flagSpan 1 and groundwork 4 (my ring cure took the hand-laid levels from them; cured c92a086a3); perchBody, perchFooting, perchVine, 4 cases (my small copies; cured 75fe01d5e); stageQuality "one species" (a sample with no World 5 left). Two were found by DIRECT-59 and 56. ROOT CAUSE: I ran the files I picked, not the suite. FROM NOW ON: the whole suite before a base is handed out |
+| clipcheck | 21ef24994 | PASS (83 known), 667 s |
+| the lock, the tip against J7 | 53bbec5d6 | 3264 builds: 2-8 alone moved (Normal: its flags; Easy: its flags and the hearts by them) |
+| NOT run on J7 | | kbdcheck, paintcheck, Worlds 1 to 4 and 6 to 10 beyond the lock and drawcheck; the whole suite is running on 75fe01d5e |
+
+**The medals (e3ecf5f2e, 1d1b60fc8), by the lead's order.** What tempts him is read off the level's own rows (src/game/w5Tempt.ts): one he came right by and left is a "no". Measured, 108 bot plays
+(logs/medal-counts.txt): one play of World 5 on Normal gives 23 to 30 treats left alone and 3 to 4 orchid flowers of about 8. Cake Dodger 10/40/120 as it was; Orchid Catcher 3/15/40 on a NEW counter
+(`roadOrchids`), the old petals kept and read by no medal, the saved ids unchanged (orchids_25, _150, _500). Not One Crumb reads all of World 5; a slipped stage comes off the record by a clean clear, and
+the medal's page names it (pics/medal-page-upright.png, medal-page-sideways.png). Tests: w5Tempt 9 of 9, with two saves written by 0.10.19's own code. badges.test: the one-stage test reads its orchid
+number off the laid stages (the lead's yes); the counters test was GIVEN the new counter as one more input, what it asks is the same.
+
+**2-8's flags (d12060a0a), by the lead's order.** All 16 layouts had 2 to 5 stretches over 2,300 px, the longest 3,630. easyMode.ts capFlagSpans, the pass that already caps every hand-built stage at
+4,000, is asked once more for 2-8 with 2,290 (1,990 before the shrine) and only its banks to stand on, last of all, so nothing else moves. No bot plays 2-8 to the end on any tree (sealed door).
+Rough, named: on layout 1 a heart hangs in front of the flag at x 9,299 until he takes it; layout 10 has two flags 456 px apart. pics/2-8-new-flags.png.
+
+**8-4 as played is dark from its first step** (safeStart.test asked with a page): for World 8's rebuild.
+
+## J6.2: made here
+- **5-9's draw breach CURED:** a bough, and a puff or spark, is drawn from a small copy near its drawn size (frameCopy.ts, its test 4 of 4), not from the full picture. Sideways at x 6715: 36.75
+  shrunk pictures a frame before, 11.75 now, limit 32 untouched; toy 5-49: 48.5 before, 4 now. Looked at in 5-9 and 1-1 before and after, sideways: the same. The first bough of a size makes its copy
+  in play (two or three a stage); not timed on a phone.
+- **The old builders' table** (protoStage.ts buildProtoStage) hands over the level laid by hand where it has no plan left, or throws; it gave 5-1 to 5-4, 4-7 and 4-8 as empty stages and tests passed
+  on them. 4-1 to 4-6 and 4-9 still get their OLD plan there: ENG-AIRREACH's job. tools/inspect/stages.ts lists the laid level.
+- **Tests of World 5's old pieces** (soft chairs, cakes, tray butlers, threads, awake spiders, closing orchids, the silk line) are asked on the garden toy, since NO stage lays them: w5FindHarness.ts.
+- 5-4's "Did you hear that?" was laid twice by my join of ENG-W5E's line; the old place is out (directLevel54 12 of 12).
+
+## J6.2: what was run
+Green: types, generality, w5RealReach (Normal and Easy, 5-1 to 5-9), w5ReachPieces, directLevel51 to 59, finds, findsPlaced, levels, fallEnds, stageSheets, levelHolds, roomLines, dotGuide, dotLines, wayside,
+artDress, bankCull, comesAndGoes, dotTips, flagSpan, flowerReach, forgive, builtOnArcs, medalStats, dotStuckHelp, w5Teach. Drawcheck of 5-9, 5-49, 5-76 and 4-9 both ways.
+NOT RUN on J6.2: the lock, the toys, the bots on the levels, the rest of drawcheck, the page, 35 of the 47 test files that ask the old table, the whole suite.
+
+| red on J6.2 | what | owner |
+|---|---|---|
+| petals 3 | 5-5 2,960 px bare from x 14,843 (cured in DIRECT-55 06acf7911de03af7e3d3d66ec7e15041847ea83d, REPORTED, came after the stop); 5-9 3,700 px from 3,090 (cured in DIRECT-59 b8dcd8d79, not to be taken till they have proved it) | DIRECT-55, DIRECT-59 |
+| easyMode 4 | Easy, flags with no heart: 5-5 at 650, 4350, 9335, 17570, 19123; 5-9 at all ten | DIRECT-55, DIRECT-59, or the lead's exception |
+| stageQuality 1 (REPORTED) | 5-9 reads 68 s, wants 125: the estimate knows no waits in a room; DIRECT-59's plays take 135 to 245 s | stageTime.ts, no owner |
+| w5Play 2, w5Order 4 | no cake on open floor on the garden toy | a cake toy, no owner |
+| w5QA5 1 and 4, w5QA6 11, w5Fair 9, w5Lips 4, w5SpiderView 1 to 5 | they played the old 5-5 and 5-7 and need their own spot on the toy, or go with the old pieces' code | no owner; the lead: does that code go? |
+| drawcheck 1-10 | 561 pictures a frame upright, 419 sideways, limit 400 (ropeArt.ts:113). The same without this lane's cures; NOT asked of live main | ENG-LAIRDRAW |
+
+Seen on 5-9's still, not looked into: "Touch the door!" lies dim behind the progress bar, sideways.
+
+## To finish release B
+1. TAKE when its owner says it is proved: DIRECT-55 06acf7911 (5-5's petals, ready; it is on 4cda5837c), ENG-STEPFOOT
+   11395e2b55359f670850524040b2dddb2cb87625 (pace and pillars, final, REPORTED accepted by the lead; 11 commits on d271f7b46; it REPLACES 7c8c8ed31, which is not to be taken; it touches
+   protoArt.ts, as this lane's bough copy does), DIRECT-59 b8dcd8d79 or newer, ENG-LAIRDRAW
+   e73124f92e969a2ac867d4e959b82315a185a767 (5-8's frame, REPORTED passing; by this hash, never that branch's tip; it holds ENG-LIGHT's 953fa9228, but not their later e267efbe9, whose tests are
+   not run; it came after the stop), DIRECT-57's, ENG-W5D's iced cakes (b7677a477, f1529bcc2; the lead has not said yes to the cakes here).
+2. CURE the reds in the table above.
+3. LOOK at every level the way the lead now asks of World 5's drawing.
+4. PROVE the joined head: lock, toys seeds 1 to 12, all of World 5 in drawcheck both ways, ENG-LAIRDRAW's frame time on 5-7 and 5-8, the page, then REL-50's whole suite.

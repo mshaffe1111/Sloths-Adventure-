@@ -12,6 +12,7 @@
  */
 import { generateAllLevels } from '../../src/game/worldsData.ts';
 import { buildProtoStage, HAND_STAGES, type ProtoExtras } from '../../src/game/protoStage.ts';
+import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
 import { buildW2Stage, W2_STAGES } from '../../src/game/w2Stages.ts';
 import { specFor } from '../../src/game/mixer/stages.ts';
 import { builtOnGen2, generateStage, setLayoutVariant, type GeneratedStage } from '../../src/game/stageGenerator.ts';
@@ -75,7 +76,8 @@ export function stageList(worlds: number[], seed: number): { stages: StageEntry[
           setLayoutVariant(null);
         }
       };
-      if (gen2) return asGame();
+      // (a level laid by hand, direct/registry.ts, is what the game plays, whatever older table still names it)
+      if (gen2 || DIRECT_LEVELS[c.id]) return asGame();
       if (HAND_STAGES[c.id]) {
         const own = easy && !!specFor(HAND_STAGES[c.id]);
         return easy ? capped(buildProtoStage(cfg, seed, HAND_STAGES[c.id], own)) : w4Normal(capped(buildProtoStage(cfg, seed, HAND_STAGES[c.id])));

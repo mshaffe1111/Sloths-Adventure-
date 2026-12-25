@@ -4,6 +4,7 @@
  * Backdrops (scenery.ts) are soft and unoutlined; everything the player can touch gets a
  * dark outline, a bright top edge and real texture so it always reads against the scene.
  */
+import { isCourt } from './courtKind.ts'; // [ENG-W6MUD]
 import type { Platform, Vine, TreeStructure } from './types.ts';
 import {
   rng, tone, mix, lighten, darken, rgba, drawCrown, drawFrond, drawGrass, drawFlower, drawMushroom, keptGradient, opaqueMerge,
@@ -24,7 +25,7 @@ import { drawBounce } from './bounceArt.ts';
 import { crumbleArtReady, drawCrumbleTile } from './crumbleArt.ts';
 import './shelfArt.ts';
 import './worldLedges.ts';
-import { drawGroundBody, drawGroundCap } from './groundArt.ts';
+import { drawGroundBody, drawGroundCap, warmTreat } from './groundArt.ts';
 import { bankPainted, drawSwingLianaArt, hasKit, paintedKitEnabled, paintedPlatforms, rockPainted, setKitWorld } from './protoArt.ts';
 import { drawSilkStrand } from './w5Look.ts';
 import { drawStep, drawPillar } from './columnArt.ts';
@@ -410,7 +411,7 @@ function topDecor(ctx: CanvasRenderingContext2D, p: Platform, look: Look, r: RNG
 
 function topItem(ctx: CanvasRenderingContext2D, p: Platform, look: Look, r: RNG, px: number, capT: Tone) {
   {
-    if (paintDecorAt(ctx, curWorld, look, px, p.y, r)) return;
+    if (paintDecorAt(ctx, curWorld, look, px, p.y, r, p)) return;
     const roll = r();
     if (roll < 0.5) drawGrass(ctx, px, p.y - 2, 13 + r() * 11, capT, r, 5);
     else if (roll < 0.72) {
@@ -1326,6 +1327,25 @@ function i3(id: number) {
 
 // ───────────────────────────── public ─────────────────────────────
 
+/** the platforms of the last world pass (warmGroundKinds) */
+let lastDrawn: { platforms: Platform[]; worldId: number } | null = null;
+/**
+ * The earth pictures the blocks of the stage last drawn will be filled from, one step a kind, for a stage getting ready under its title card
+ * (stageReady.ts): each was painted whole on the frame its first block came into view, one stop of 100 to 169 ms in the middle of a run (5-2's
+ * first block, ENG-STEPFOOT, 12-22).
+ */
+export function warmGroundKinds(ctx: CanvasRenderingContext2D): Array<() => void> {
+  if (!lastDrawn) return [];
+  const { platforms, worldId } = lastDrawn, look = lookFor(worldId), plan = stagePlan(platforms, worldId), rig = polishEnabled() && polishTier() < 2;
+  const kinds = new Set<Parameters<typeof warmTreat>[3]>();
+  for (const p of platforms) {
+    const tl = terrainLook(p, plan, look, rig);
+    if (tl === 'ground') for (const g of plan.ground.get(p)?.regions ?? []) kinds.add(g.treat);
+    else if (tl === 'earth' || tl === 'island-earth') kinds.add('layered');
+  }
+  return [...kinds].map((k) => () => warmTreat(ctx, look, worldId, k));
+}
+
 export function renderWorldObjects(
   ctx: CanvasRenderingContext2D,
   worldId: number,
@@ -1359,6 +1379,7 @@ export function renderWorldObjects(
     drawGameVine(ctx, v, look, time);
   }
 
+  if (platforms.length) lastDrawn = { platforms, worldId };
   // what every platform is drawn as is planned once per stage (platformPlan): looks and variants, ground treatments, steps, pillars
   const plan = stagePlan(platforms, worldId);
   const bounceBottom = cam.y + cam.viewportHeight + 60;
@@ -1367,7 +1388,7 @@ export function renderWorldObjects(
   // (two passes, bouncy then the rest, each in stage order: the same order a stable sort gave, without a sorted copy every frame)
   for (let pass = 0; pass < 2; pass++) for (const p of platforms) {
     if ((p.type === 'bouncy') !== (pass === 0)) continue;
-    if (p.x + p.width < left || p.x > right || p.broken) continue;
+    if (p.x + p.width < left || p.x > right || p.broken || p.planks || p.hung === 'board') continue;
     const r = rng(Math.abs(p.id) * 97 + 13);
     ctx.save();
     // (what terrain draws this platform as: terrainLook, the one decision footingOf reads too, so the support check matches the screen)
@@ -1397,7 +1418,7 @@ export function renderWorldObjects(
     } else if (tl === 'painted-bank') {
       // the painted ground covers this bank (protoArt.ts drawBankArt, its face undercut where it drops away): only what grows on top
       // (and nothing on a pit's wall, which stands under a bank)
-      if (p.height >= 50) topDecor(ctx, p, look, r, time);
+      if (p.height >= 50 && !p.bed) topDecor(ctx, p, look, r, time);
     } else if (tl === 'ground' || tl === 'step' || tl === 'pillar' || tl === 'earth') {
       const gp = curRig ? undefined : plan.ground.get(p);
       if (tl === 'ground' && gp) {
@@ -1483,11 +1504,12 @@ export function footingOf(p: Platform, f: FootingInput): Footing {
   const base = p.y + p.height;
   if (p.chase || p.crown) return { drawn: 'set piece', bodyBottom: base };
   if (p.art) return { drawn: `own art (${p.art})`, bodyBottom: base };
+  if (isCourt(p)) return { drawn: 'own art (court stone)', bodyBottom: base }; // [ENG-W6MUD]
   if (f.painted.has(p.id)) {
     if (p.push) return { drawn: 'painted push', bodyBottom: base };
     if (p.hollow) return { drawn: 'painted hollow log', bodyBottom: base };
     // (a painted rock is its boulder, drawn to 3 px under its collider: protoArt.ts drawProtoScene)
-    if ((p.height === 50 && p.style === 'moss_stone') || p.art === 'rock') return { drawn: 'painted rock', bodyBottom: base + 3 };
+    if ((p.height === 50 && p.style === 'moss_stone' && p.art !== 'kit') || p.art === 'rock') return { drawn: 'painted rock', bodyBottom: base + 3 };
     return { drawn: 'painted thin piece', bodyBottom: base };
   }
   if (f.rivers && (p.lily || p.type === 'drift')) return { drawn: 'river art', bodyBottom: base };

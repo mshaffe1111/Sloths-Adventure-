@@ -1,0 +1,26 @@
+out  7-9 easy seed 3: 291 s, 0 hearts, thumb taken 19 times
+out  7-9 easy seed 6: 216 s, 0 hearts, thumb taken 14 times
+out  7-9 easy seed 9: 233 s, 0 hearts, thumb taken 16 times
+out  7-9 easy seed 12: 216 s, 0 hearts, thumb taken 15 times
+out  7-9 easy seed 15: 238 s, 0 hearts, thumb taken 18 times
+out  7-9 easy seed 18: 205 s, 0 hearts, thumb taken 14 times
+out  7-9 easy seed 21: 228 s, 0 hearts, thumb taken 15 times
+out  7-9 easy seed 24: 199 s, 0 hearts, thumb taken 13 times
+out  7-9 easy seed 27: 193 s, 0 hearts, thumb taken 12 times
+out  7-9 easy seed 30: 203 s, 0 hearts, thumb taken 13 times
+out  7-9 easy seed 33: 204 s, 0 hearts, thumb taken 14 times
+out  7-9 easy seed 36: 238 s, 0 hearts, thumb taken 15 times
+out  7-9 easy seed 39: 250 s, 0 hearts, thumb taken 17 times
+out  7-9 easy seed 42: 211 s, 0 hearts, thumb taken 14 times
+out  7-9 easy seed 45: 252 s, 0 hearts, thumb taken 17 times
+out  7-9 easy seed 48: 232 s, 0 hearts, thumb taken 16 times
+out  7-9 easy seed 51: 225 s, 0 hearts, thumb taken 15 times
+out  7-9 easy seed 54: 254 s, 0 hearts, thumb taken 16 times
+out  7-9 easy seed 57: 222 s, 0 hearts, thumb taken 16 times
+out  7-9 easy seed 60: 268 s, 0 hearts, thumb taken 17 times
+out  7-9 easy seed 63: 200 s, 0 hearts, thumb taken 13 times
+out  7-9 easy seed 66: 219 s, 0 hearts, thumb taken 14 times
+out  7-9 easy seed 69: 195 s, 0 hearts, thumb taken 14 times
+out  7-9 easy seed 72: 233 s, 0 hearts, thumb taken 15 times
+out  7-9 easy seed 75: 223 s, 0 hearts, thumb taken 16 times
+7-9 easy: 25 runs, 0 held, thumb taken 378 times, 63 s

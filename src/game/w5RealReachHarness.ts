@@ -15,7 +15,7 @@ import { validateStage } from './levelCheck.ts';
 
 const N = Number(process.env.REAL_REACH_SEEDS ?? 1);
 export const SEEDS = Array.from({ length: Math.max(1, Math.min(16, N)) }, (_, i) => 1 + i * 37);
-export const STAGES = (process.env.REAL_REACH_STAGES ?? '5-1,5-2,5-3,5-4,5-5').split(',').filter((s) => s.startsWith('5-'));
+export const STAGES = (process.env.REAL_REACH_STAGES ?? '5-1,5-2,5-3,5-4,5-5,5-6,5-7,5-8,5-9').split(',').filter((s) => s.startsWith('5-'));
 
 /** stand still by a stump, then step on: is its petal picked up? */
 function standsFor(id: string, seed: number, q: FindStump): boolean {

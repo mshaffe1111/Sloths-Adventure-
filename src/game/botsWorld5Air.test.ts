@@ -115,3 +115,26 @@ const NEXT: Box[] = [[0, Y, 1000, 34], [1095, Y + 55, 120, 34], [1300, Y + 35, 9
 test('a bough a step down and near, a floor at his height far behind it: one jump, onto the bough (5-7)', () => {
   assert.deepEqual(all((b, s, k, m) => { const { first } = run(b, s, k, NEXT, { knows: ['double', 'jump'], mirror: m }); return first === 'single' ? null : first; }).filter(sure), []);
 });
+
+test('out of a pit by its far side: he goes on, never back in for the stair he had picked (5-4, x 5,374)', () => {
+  const far = (bot: string, setting: 'normal' | 'easy', world: number): number => {
+    const box = (id: number, x: number, y: number, width: number, height: number) => ({ id, x, y, width, height, type: 'solid' }) as Platform;
+    const near = box(2, 0, Y, 1000, 700), stair = box(3, 1000, Y + 115, 90, 585), pit = box(4, 1090, Y + 230, 410, 470), bank = box(5, 1500, Y, 1500, 700);
+    const route = Array.from({ length: 120 }, (_, i) => ({ x: 40 + i * 24, y: Y }));
+    const r = new FirstTimerRun('1-1', 1, CAST_BOTS[bot][setting]!, { route, cap: 8, rescueAfter: 1000, knows: ['double', 'jump'] });
+    r.sim.bare([near, stair, pit, bank], []);
+    const st = r.sim.stage as unknown as { config: { worldIndex: number } };
+    st.config = { ...st.config, worldIndex: world };
+    r.sim.stand(1530, Y);
+    r.prog.relocate(r.sim.p);
+    const own = (id: number) => r.sim.platforms.find((q) => q.id === id)!;
+    (r as unknown as { climbBack: unknown }).climbBack = { path: [own(4), own(3), own(2)], dir: -1, t: 0 };
+    let least = Infinity;
+    const frame = r.sim.frame.bind(r.sim);
+    r.sim.frame = (pad) => { frame(pad); least = Math.min(least, r.sim.p.x); };
+    r.play();
+    return least;
+  };
+  for (const bot of Object.keys(CAST_BOTS)) for (const s of ['normal', 'easy'] as const) if (CAST_BOTS[bot][s]) assert.ok(far(bot, s, 5) > 1490, `${bot} ${s}: back to x ${Math.round(far(bot, s, 5))}`);
+  assert.ok(far('middle', 'normal', 4) < 1490, 'in Worlds 1 to 4 the climb back stands as it was');
+});

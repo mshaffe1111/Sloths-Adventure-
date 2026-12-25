@@ -10,7 +10,7 @@
  */
 
 /** the moods that are built (a row naming any other is refused) */
-export type LightMood = 'gold' | 'dusk' | 'lamps' | 'hall' | 'evening' | 'moon' | 'candles';
+export type LightMood = 'gold' | 'dusk' | 'lamps' | 'hall' | 'clearing' | 'late' | 'evening' | 'moon' | 'candles';
 
 export interface LightStop {
   x: number;
@@ -37,11 +37,11 @@ export const LIGHT = {
 } as const;
 
 /**
- * a mood's painted backdrop (paintedBackdrops.ts strip set), the ONE place it is named. `hall` and `candles` are STAND-INS until their own
- * strips are painted (reference/art/w5-light/STRIPS-HALL-CANDLES.md: 'w5hall', 'w5candles'): the new set's name goes here and nothing else
+ * a mood's painted backdrop (paintedBackdrops.ts strip set), the ONE place it is named. `hall` (5-6, the tea hour) stands in the lamps' own
+ * trees under a honey sky (tools/art/w5/tea.py), `candles` (5-9, the last light) in its own deep violet (tools/art/w5/candles.py); both stood in one twilight, and looked one level
  */
 export const LIGHT_STEM: Record<LightMood, string> = {
-  gold: 'w5', dusk: 'w5dusk1', lamps: 'w5dusk2', evening: 'w5twi2', moon: 'w5night', hall: 'w5twi2', candles: 'w5twi2',
+  gold: 'w5', dusk: 'w5dusk1', lamps: 'w5dusk2', evening: 'w5twi2', moon: 'w5night', hall: 'w5tea', clearing: 'w5tea', late: 'w5tea', candles: 'w5candles',
 };
 
 /**
@@ -49,15 +49,26 @@ export const LIGHT_STEM: Record<LightMood, string> = {
  * stop's `x` is how far he has CLIMBED over the spawn's floor (px), and everything else of the row is the same. Climbing, no tree passes
  * him where one forest could end and the next begin, so all its moods stand in ONE forest: the twilight set and the night set are the same
  * trees painted twice (w5night is graded from w5twi1), and one passes into the other with no ghost of a second tree. Only the moods here.
+ * Behind them are the same hills painted twice, under an open sky (w5high1, w5high2: tools/art/w5/highfar.py, paintedBackdrops.ts TREES_OF).
  */
 export type LightBy = 'height';
+/** THE TEA HOUR'S THREE STRETCHES (the lead, 12-23, 5-6): `hall` the forest, `clearing` the same hour with its trees away (the open sky and the hills), `late` the
+ *  forest again with dusk down. The forest ENDS at the clearing's stop and begins again at the next, each between two of its trees, by the place he is at (scenery.ts):
+ *  thinned out all at once, the trees stood round him as ghosts (the lead and READ-2: a near tree is there or not there, never half). The clearings of a row, [from, to] */
+const CLEAR: Partial<Record<LightMood, 1>> = { clearing: 1 };
+export const clearings = (row: readonly LightStop[]): Array<[number, number]> => row.flatMap((q, i) => (CLEAR[q.mood] ? [[i ? q.x : -Infinity, row[i + 1]?.x ?? Infinity] as [number, number]] : []));
+/** a row whose moods all stand in ONE forest: one light comes over the other where he walks, as by height, and no tree passes for the next forest to begin */
+export const oneForest = (row: readonly LightStop[], by?: LightBy): boolean => !!by || (row.length > 1 && row.every((q) => LIGHT_STEM[q.mood] === LIGHT_STEM[row[0].mood]));
 export const RISE = {
-  over: 1200, min: 700, settle: 300, turn: 200, back: 180,
+  over: 1200, min: 700, settle: 300,
+  /** at a stop its painting is wholly in, and the one before it is let go there and then. Falling back under it by this share of its passage
+   *  asks for that one again: the shafts go first (RISE_PASS), so no strip of it shows until more of the passage is undone */
+  back: 0.15,
   /** px of climbing before a passage begins that its painting is asked for: about 3 s of boughs */
   ahead: 300,
   /** seconds in the air before his height counts again (longer than any leap) */
   aloft: 1.2,
-  stems: { dusk: 'w5twi1', evening: 'w5twi1', moon: 'w5night' } as Partial<Record<LightMood, string>>,
+  stems: { dusk: 'w5high1', evening: 'w5high1', moon: 'w5high2' } as Partial<Record<LightMood, string>>,
 } as const;
 /** the painted set a mood stands in on such a level, or any other */
 export const lightStem = (mood: LightMood, by?: LightBy): string => (by ? RISE.stems[mood] ?? LIGHT_STEM[mood] : LIGHT_STEM[mood]);
@@ -161,12 +172,12 @@ function holdAt(row: readonly LightStop[], x: number, was: { pair: number; two: 
 }
 
 /** by height: the set of the stop he is over; the next one's with it from RISE.ahead px of climbing before the passage into it begins, until he
- *  is RISE.turn past its stop (and back a little under that, so a rest on a bough there changes nothing) */
+ *  is at its stop (and RISE.back of its passage under that before the old one is asked for again, so a rest on a bough there changes nothing) */
 function holdRise(row: readonly LightStop[], x: number, was: number): { pair: number; two: boolean } {
   const last = row.length - 1;
   let p = Math.min(was, last);
-  while (p < last && x >= row[p + 1].x + RISE.turn) p++;
-  while (p > 0 && x < row[p].x + RISE.turn - RISE.back) p--;
+  while (p < last && x >= row[p + 1].x) p++;
+  while (p > 0 && x < row[p].x - RISE.back * passOver(row, p, 'height')) p--;
   return { pair: p, two: p < last && x >= row[p + 1].x - passOver(row, p + 1, 'height') - RISE.ahead };
 }
 
@@ -175,7 +186,7 @@ export function stepLight(row: readonly LightStop[], st: LightState, x: number, 
   let s = Math.abs(want - st.s) > LIGHT.snap ? want : st.s + (want - st.s) * (1 - Math.exp(-dt / LIGHT.ease));
   if (Math.abs(want - s) < 0.001) s = want;
   const now = reached(row, x), fresh = now.filter((m) => !st.seen.includes(m));
-  const need = by ? holdRise(row, x, st.pair) : holdAt(row, x, st, at), idle = st.two && !need.two && (need.pair === st.pair || need.pair === st.pair + 1) ? st.idle + dt : 0;
+  const need = by ? holdRise(row, x, st.pair) : holdAt(row, x, st, at), idle = st.two && !need.two && (need.pair === st.pair || (!by && need.pair === st.pair + 1)) ? st.idle + dt : 0;
   const hold = idle > 0 && idle < HOLD.wait ? { pair: st.pair, two: true } : need;
   return { s, ...hold, idle: hold === need ? 0 : idle, seen: fresh.length ? [...st.seen, ...fresh] : st.seen };
 }

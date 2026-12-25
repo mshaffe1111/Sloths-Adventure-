@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { SLOW_FOR_MS, SlowWatch, slowTipText } from './slowTip.ts';
 
 const FB_ANDROID =
@@ -25,4 +26,9 @@ test('slow tip: due once, only after 15 s under 10 fps at the lightest picture; 
   assert.equal(run(SLOW_FOR_MS - 1000, 150, false), 0); // not yet at the lightest picture: the game can still help itself
   assert.equal(run(SLOW_FOR_MS + 1000, 150), 1);
   assert.equal(run(SLOW_FOR_MS * 2, 150), 0); // once only
+});
+
+test('slow tip: its OK is 44 px each way at the least (37 high once; seen only on a slow phone, so nobody saw it)', () => {
+  const rule = /\.slow-tip-ok \{ flex: none;([^}]*)\}/.exec(readFileSync(new URL('../index.css', import.meta.url), 'utf8'))![1];
+  for (const side of ['width', 'height']) assert.ok(Number(new RegExp(`min-${side}: (\\d+)px`).exec(rule)?.[1]) >= 44, side);
 });

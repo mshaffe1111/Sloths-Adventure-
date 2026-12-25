@@ -61,9 +61,9 @@ export const STAGE_CLUES: Record<string, StageClue> = {
   '4-10': C('On the Ground', 'The Sky Sovereign stands on the ground and looks at it as if it might bite.'),
   // ── World 5 · Orchid Sanctuary: her five warnings, cut with a hairpin as she ran
   '5-1': C('A Carving', 'Cut into the bark, shaky and quick: POKEY. DON\'T SIT. M.'),
-  '5-2': C('Another Carving', 'Lower down, in the same small hand: DON\'T EAT. M.'),
-  '5-3': C('Closing Early', 'The orchids are folding up, and it is barely afternoon.'),
-  '5-4': C('By the Web', 'Cut beside a web, deeper than the others: HANDS OFF THE SILK. M.'),
+  '5-2': C('A Napkin', 'Folded into a tiny sloth. Somebody practiced.'),
+  '5-3': C('A Napkin, Blown Away', 'A list in neat writing: flour, sugar, one guest.'),
+  '5-4': C('A Bell Far Off', 'One small ring, far ahead. It didn\'t sound like a spider\'s.'),
   '5-5': C('An Orchid, Pressed Flat', 'On the back, in small letters: FOR LATER. M.'),
   '5-M': C('One Night Out', 'She learned every warning the hard way first, and cut it into a tree for you.'),
   '5-6': C('A Tag With His Name', 'MR. POKEY, TABLE 1. The ink is old and dry.'),
@@ -72,26 +72,26 @@ export const STAGE_CLUES: Record<string, StageClue> = {
   '5-9': C('A Place Card', 'MR. POKEY, in careful writing. It took someone several tries.'),
   '5-10': C('A Full Cup', 'The cup at the head of the Queen\'s table is full. It always is.'),
   // ── World 6 · Deep Mangrove
-  '6-1': C('Flat Water', 'The water between the roots lies flat and gray, and very patient.'),
-  '6-2': C('A Spear Tip', 'A spear tip breaks the water, turns to look at you, and sinks again.'),
+  '6-1': C('A Fork', 'One fork, very clean, stuck in a root.'),
+  '6-2': C('An Empty Rind', "The jackfruit's rind drifts by. Somebody has licked it clean."),
   '6-3': C('A Stain', 'A stain on a leaf, about the shape of lunch.'),
-  '6-4': C('Webbed Prints', 'The tide is out. Big webbed prints lead off into the roots.'),
-  '6-5': C('Noon', 'The sun is nearly straight overhead. Lunch is coming.'),
+  '6-4': C('His Own Prints', 'Small claw marks in wet mud, heading out. None heading back.'),
+  '6-5': C('Lunch, Packed', "Dusk, by lantern. The otters are packing somebody's lunch."),
   '6-6': C('A Small Light', 'A small light rides on the satchel strap. It says it is just passing.'),
-  '6-7': C('Something of Dot\'s', 'A green feather tucked in the roots, where only you would look.'),
-  '6-8': C('Dry Wood', 'Up on the stilts the wood is dry, and you cannot hear the water.'),
-  '6-9': C('Ripples', 'Ripples cross the black water, all of them coming from one place.'),
+  '6-7': C('The Wheel', 'Behind you the big wheel is still turning. Nobody asked it to stop.'),
+  '6-8': C('Ink', 'Black footprints lead up to the door. They are yours.'),
+  '6-9': C('Ripples', 'Ripples cross the gray, all of them coming from one place.'),
   '6-10': C('Half a Lunch', 'Half of the Reaver\'s lunch sits on a root, facing the path.'),
   // ── World 7 · Ancient Ruins (Dot is gone; Flicker is the light)
   '7-1': C('Heavy Footprints', 'The temple floor is scuffed by something heavy that walks very slowly.'),
-  '7-2': C('Brown Vines', 'The old vines do not move when you touch them.'),
-  '7-3': C('The Eleventh Chair', 'A plain chair stands apart from the ring, with a dent worn in the seat.'),
+  '7-2': C('Three Stones', 'They are back in the wall. One of them is looking after you.'),
+  '7-3': C('In Your Order', 'Ten stone friends, in the order you chose. The crocodile looks pleased.'),
   '7-4': C('Old Words', 'Words cut into an old stone by the path: SLOW IS NOT STOPPED.'),
-  '7-5': C('Quiet Halls', 'The halls are quiet now. The quiet is louder without Dot.'),
-  '7-6': C('Falling Dust', 'Dust is still falling from the ceiling. You were quicker than the floor.'),
-  '7-7': C('A Folded Cloth', 'Behind a broken rune, a hollow, and a cloth folded around something flat.'),
-  '7-8': C('Ten Friends', 'Flicker lights a carving of ten friends around one table, arguing.'),
-  '7-9': C('A Long Good Morning', 'Somewhere ahead, a very large voice has started saying good morning.'),
+  '7-5': C('Room for Everybody', 'You knocked. They came along. The last one is still yawning.'),
+  '7-6': C('Falling Dust', 'Dust is still falling from the ceiling. The hole up there has your shape.'),
+  '7-7': C('Asleep', 'It is quiet behind you. Somebody small is asleep, and somebody big has him.'),
+  '7-8': C('A Way In', 'The door at the very top of the temple leads down.'),
+  '7-9': C('A Long Good Morning', 'He has said GOOD. The MORNING may take a little longer.'),
   '7-10': C('An Unfinished Sentence', 'The Golem is still working on his sentence. He waves you on, slowly.'),
   // ── World 8 · Twilight Treetops (Dot is back)
   '8-1': C('Fireflies', 'The fireflies come out one by one. Flicker nods to each of them.'),
@@ -134,3 +134,7 @@ const ONWARD = C('The Trail Goes On', 'Meeca\'s trail goes on, north.');
 export function getStageClue(levelId: string): StageClue {
   return STAGE_CLUES[levelId] ?? ONWARD;
 }
+
+/** the card's heading. Worlds 1 to 5 are Meeca's trail; from World 6 on what he finds is mostly somebody else's, so it is the find's own name alone (the lead, 12-23): one
+ *  that is hers says so in its title */
+export const clueHeading = (world: number, clue: StageClue): string => (world < 6 ? `Meeca's trail: ${clue.title}` : clue.title);

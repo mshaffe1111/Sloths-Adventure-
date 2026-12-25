@@ -1,0 +1,6 @@
+5-9 upright (tall): 5713 screen frames, gap middle 16.7 p95 33.3 p99 50 worst 83.4 ms, quality ended at 2
+  gaps of 80 ms or more: 83.4@629,4806 83.2@2479,3656 83.3@2403,3647
+  72 ms at x 6459 y 898: drawGroundChunks protoArt.ts 58 | drawGround protoArt.ts 49 | drawBankArt protoArt.ts 47 | drawImage 40 | paintTile protoArt.ts 31 | end protoArt.ts 27 | drawEnd groundPaint.ts 26 | drawSoil groundPaint.ts 9
+  71 ms at x 2460 y 3654: drawFitted scenery.ts 31 | drawStrip scenery.ts 31 | lightStrip scenery.ts 31 | renderScenery scenery.ts 31 | lay scenery.ts 30 | drawImage 27 | thinBank scenery.ts 20 | drawBack w5Play.ts 17 | (anon) w5RoomsLook.ts 16
+  71 ms at x 2403 y 3647: drawImage 42 | renderScenery scenery.ts 30 | drawFitted scenery.ts 28 | drawStrip scenery.ts 28 | lightStrip scenery.ts 28 | lay scenery.ts 28 | thinBank scenery.ts 18 | stampSoft softStamp.ts 13 | drawBranchArt protoArt.ts 12
+  70 ms at x 629 y 4806: drawGroundChunks protoArt.ts 42 | paintTile protoArt.ts 41 | drawBankArt protoArt.ts 40 | drawGround protoArt.ts 40 | drawEnd groundPaint.ts 29 | end protoArt.ts 29 | drawImage 24 | restore 20 | drawStandard heroSprite.ts 12

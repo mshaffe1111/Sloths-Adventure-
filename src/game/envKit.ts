@@ -8,7 +8,7 @@
  *      jade vine, Parkia pompoms and pale night-opening moonflowers, with foxfire fungus glowing on the rotting wood.
  * A world with no kit here keeps the shared jungle undergrowth (see scenery.buildNear).
  */
-import { drawGroundFlora, groundFlora } from './paintedScenery.ts';
+import { drawGroundFlora, groundFlora, onGround } from './paintedScenery.ts';
 import { drawW8Stones } from './w810FaceArt.ts';
 import { tone, mix, rgba, lighten, darken, rng, type RNG, type Tone } from './artKit.ts';
 import { fernFrond } from './flora.ts';
@@ -27,7 +27,9 @@ export interface Kit {
   decor: Array<[string, number]>;
   /** probability that a ground-edge slot is taken by the kit (the rest keep the shared decoration) */
   decorChance?: number;
-  /** the hanging cluster in front of the camera; none = shared leaves */
+  /** its painted ground rises at an end into a clump of moss, as high as a plant of this size: a taller one comes in till all of it stands on the ground, a smaller one is not planted there (paintedScenery.ts onGround) */
+  endMoss?: number;
+  /** the hanging cluster in front of the camera; unset: the shared leaves; NO_SWAY: nothing hangs there */
   sway?: string;
   /** what sits low along the bottom edge of the frame */
   front?: 'fern' | 'reed' | 'rock';
@@ -399,6 +401,12 @@ export function paintNearPlant(ctx: CanvasRenderingContext2D, world: number, loo
   return true;
 }
 
+/**
+ * nothing hangs in front of this world's camera. That layer slides past quicker than the ground, so nothing in it can hang from a tree or a branch he sees; in World 6 its thin
+ * lines came down off nothing, out of an open sky (seen in eight of its nine levels, 12-23)
+ */
+const NO_SWAY = 'none';
+export const nothingHangs = (world: number): boolean => ENV[world]?.sway === NO_SWAY;
 /** the hanging cluster in front of the camera (a 360px sprite, hung from its top centre) */
 export function paintSwayCluster(c: CanvasRenderingContext2D, world: number, look: Look, variant: number, r: RNG): boolean {
   const kit = ENV[world];
@@ -463,6 +471,7 @@ export function paintFrontClump(ctx: CanvasRenderingContext2D, world: number, lo
 /** the hanging cluster at the top corners of the frame, reusing the sway sprite at a smaller scale */
 export function paintFrontHang(ctx: CanvasRenderingContext2D, world: number, look: Look, x: number, variant: number, r: RNG): boolean {
   if (!ENV[world]?.sway) return false;
+  if (nothingHangs(world)) return true;
   ctx.save();
   ctx.translate(x - 144, -26);
   ctx.scale(0.8, 0.8);
@@ -535,7 +544,7 @@ function mossCushion(ctx: CanvasRenderingContext2D, x: number, y: number, s: num
 }
 
 /** one ground-edge slot: draw this world's plant here and return true, or return false to keep the shared decoration */
-export function paintDecorAt(ctx: CanvasRenderingContext2D, world: number, look: Look, px: number, py: number, r: RNG): boolean {
+export function paintDecorAt(ctx: CanvasRenderingContext2D, world: number, look: Look, px: number, py: number, r: RNG, ground?: { x: number; width: number }): boolean {
   const kit = ENV[world];
   if (!kit || kit.decor.length === 0) return false;
   if (kit.decorChance !== undefined && r() > kit.decorChance) return false;
@@ -546,7 +555,8 @@ export function paintDecorAt(ctx: CanvasRenderingContext2D, world: number, look:
     const pool = groundFlora(world, kind);
     const num = pool[Math.floor(r() * pool.length) % pool.length];
     const size = kind === 'flower' ? 22 + r() * 8 : 28 + r() * 12;
-    return drawGroundFlora(ctx, kind, num, px, py + 2, size, r() < 0.5);
+    const flip = r() < 0.5, at = ground && kit.endMoss ? onGround(px, size, ground, kit.endMoss) : px;
+    return at === null || drawGroundFlora(ctx, kind, num, at, py + 2, size, flip);
   }
   // World 8's painted mossy stones (w810FaceArt.ts; they replace the code-drawn white stalagmites, which read as thorns on a safe ledge)
   if (name === 'w8stones') return drawW8Stones(ctx, px, py + 2, 56 + r() * 14, r() < 0.5, r());
@@ -585,6 +595,8 @@ interface DecorJob {
   size: number;
   k: number;
   s0: number;
+  /** the last frame it was asked for (frameNo) */
+  asked: number;
 }
 const decorPics = new Map<string, DecorPic>();
 const decorQueue = new Map<string, DecorJob>();
@@ -594,10 +606,22 @@ let decorBytes = 0;
 /** a plant is only painted in idle time that has this long left (ms): painting one takes about that on a slow phone */
 const IDLE_BAKE_MS = 8;
 /**
- * The last frame's gap (ms), from when the first plant of each frame is drawn, and its recent average: the half-second fallback only paints
- * after a frame no worse than 1.5 times the average (not on a stall). A phone always slower than 30 fps still gets its pictures, one paint
- * of a few ms every half second, each one taking about as much off every frame after it.
+ * The longest a waiting plant waits on a phone with no idle time (ms): one is painted about every third frame. It was half a second, and
+ * at a walk that never caught up: a stage's pictures are made under its card at the scale the camera has there, the camera then eases to
+ * another, and 5-2 stroked its ten webs and ten cocoons live, 700 strokes and fills a frame, for as long as he walked (ENG-STEPFOOT,
+ * 12-22). A painting takes about what drawing the plant once does.
  */
+const LATE_BAKE_MS = 100;
+/** how many steps of scale off a plant's picture may be to stand in for the one still to be painted */
+const STAND_IN = 3;
+/** a waiting plant not asked for in this many frames has left the view: let go, and asked for again when it is met */
+const DECOR_GONE = 3;
+/**
+ * The last frame's gap (ms), from when the first plant of each frame is drawn, and its recent average: the fallback only paints after a
+ * frame no worse than 1.5 times the average (not on a stall). A phone always slower than 30 fps still gets its pictures, one paint of a
+ * few ms every LATE_BAKE_MS, each one taking about as much off every frame after it.
+ */
+let frameNo = 0;
 let frameAt = 0;
 let frameGap = 0;
 let frameAvg = 0;
@@ -621,13 +645,15 @@ function stampDecor(ctx: CanvasRenderingContext2D, world: number, look: Look, na
       if (frameGap < 1000) frameAvg = frameAvg ? frameAvg * 0.9 + frameGap * 0.1 : frameGap;
     }
     frameAt = now;
+    frameNo++;
   }
   // (painted at the screen's scale rounded up to a step of 1/16 of a doubling, about 4%: the camera eases its zoom at a stage's start,
   // and one picture per step, stamped up to 4% smaller, stands for every scale in the step)
   const step = Math.ceil(Math.log2(k) * 16);
   const kb = 2 ** (step / 16);
   const s0 = r.state();
-  const key = world + '|' + lid + '|' + name + '|' + s0 + '|' + size + '|' + step;
+  const plant = world + '|' + lid + '|' + name + '|' + s0 + '|' + size + '|';
+  const key = plant + step;
   let pic = decorPics.get(key);
   if (pic?.cv && canvasLost(pic.cv, 'decor plant')) {
     // (its picture was taken back by the phone: drawn as paths again, and painted again in idle time)
@@ -635,11 +661,16 @@ function stampDecor(ctx: CanvasRenderingContext2D, world: number, look: Look, na
     pic = undefined;
   }
   if (!pic) {
-    if (!decorQueue.has(key)) {
-      decorQueue.set(key, { key, def, look, px, py, size, k: kb, s0 });
+    const job = decorQueue.get(key);
+    if (job) job.asked = frameNo;
+    else {
+      decorQueue.set(key, { key, def, look, px, py, size, k: kb, s0, asked: frameNo });
       askIdle();
     }
-    return false;
+    // (until its own is painted, the picture of the nearest step stands in, stretched by an eighth at most: the camera eases through two or
+    // three steps at a stage's start, and every plant in the view went back to paths at each)
+    for (let d = 1; d <= STAND_IN && !pic?.cv; d++) pic = decorPics.get(plant + (step - d)) ?? decorPics.get(plant + (step + d));
+    if (!pic?.cv || canvasLost(pic.cv, 'decor plant')) return false;
   }
   if (!pic.cv) return false;
   r.seek(pic.end);
@@ -656,9 +687,13 @@ function stampDecor(ctx: CanvasRenderingContext2D, world: number, look: Look, na
   return true;
 }
 
-/** paint queued plants until `more()` says stop */
-function runDecorQueue(more: () => boolean) {
+/** paint queued plants until `more()` says stop; in play (`seen`) only those still in the view */
+function runDecorQueue(more: () => boolean, seen = false) {
   for (const job of decorQueue.values()) {
+    if (seen && frameNo - job.asked > DECOR_GONE) {
+      decorQueue.delete(job.key);
+      continue;
+    }
     if (!more()) return;
     decorQueue.delete(job.key);
     const dice = rng(0);
@@ -692,7 +727,7 @@ export function releaseDecorPics() {
 
 /**
  * The queue painted in the browser's idle time after a frame, only where that idle time covers a painting. A phone too busy to have any
- * paints one plant (a few ms) between frames every half second instead, and only after a frame no slower than usual (not a stall).
+ * paints one plant (a few ms) between frames every LATE_BAKE_MS instead, and only after a frame no slower than usual (not a stall).
  */
 function askIdle() {
   if (idleAsked) return;
@@ -709,10 +744,10 @@ function askIdle() {
         return true;
       }
       return !d.didTimeout && d.timeRemaining() >= IDLE_BAKE_MS;
-    });
+    }, true);
     if (decorQueue.size) askIdle();
   };
-  if (w?.requestIdleCallback) w.requestIdleCallback(go, { timeout: 500 });
+  if (w?.requestIdleCallback) w.requestIdleCallback(go, { timeout: LATE_BAKE_MS });
   else setTimeout(() => go({ timeRemaining: () => 0, didTimeout: true }), 100);
 }
 
@@ -925,13 +960,14 @@ ENV[5] = {
 ENV[6] = {
   near: [['pitcher', 2], ['pegs', 3], ['bogfern', 2], ['kneeroot', 2]],
   decor: [['pegs', 3], ['pflower', 2], ['pplant', 2], ['bogfern', 2], ['kneeroot', 2], ['mudbubble', 2]],
-  sway: 'bogmoss', front: 'reed',
+  sway: NO_SWAY, front: 'reed',
 };
 // (no figroot: its pale code-drawn roots on every ledge read as ribs, QA 2026-10-29; Matt's painted fig roots, w7c, are to be wired in)
 ENV[7] = {
   near: [['idolhead', 1], ['blockpile', 3], ['fernclump', 3]],
-  decor: [['blockpile', 3], ['idolhead', 1.2], ['fernclump', 3], ['pplant', 2], ['pflower', 1.5]],
-  sway: 'aerial', front: 'rock',
+  // (no idolhead and no blockpile at his feet: flat cream faces and bricks drawn by code, beside painted ground; DIRECT-52, 12-23)
+  decor: [['fernclump', 3], ['pplant', 3], ['pflower', 2]],
+  sway: 'aerial', front: 'rock', endMoss: 28,
 };
 ENV[8] = {
   near: [['jadevine', 3], ['parkia', 2], ['moonflower', 3], ['foxfire', 2]],

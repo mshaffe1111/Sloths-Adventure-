@@ -1,3 +1,4 @@
+import './headlessDom.ts'; // (first: without a page the level list hands out stages nobody plays)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { gen2EasyGoal, goalHave, heldEasyGoal, kidMedian, kidReaches, withGoals } from './goals.ts';
@@ -22,8 +23,8 @@ test("LV-24: a gen2 stage's Easy goal is 65% of what it holds, capped at the kid
 });
 
 test('LV-24: every gen2 stage on Easy asks min(65% of what it holds, the kid bot\'s median)', () => {
-  // (the gen2-built stages: World 5's 5-7, and the pipeline's stages in Worlds 6 and 7)
-  const levels = generateAllLevels().filter((l) => l.worldIndex >= 5 && l.worldIndex <= 7 && l.objectiveType !== 'boss_lair');
+  // (every stage gen2 still rolls: World 8's, since Worlds 5 to 7 are laid by hand)
+  const levels = generateAllLevels().filter((l) => GEN2_STAGES[l.id] && l.objectiveType !== 'boss_lair');
   let seen = 0;
   for (const l of levels) {
     const st = easyStage(withGoals(generateStage({ ...l }, 'easy')));
@@ -34,7 +35,7 @@ test('LV-24: every gen2 stage on Easy asks min(65% of what it holds, the kid bot
     const kid = GEN2_STAGES[l.id].easyGoal;
     assert.equal(st.config.targetCount, Math.min(Math.round(have * 0.65), kid ?? Infinity), `${l.id}: Easy asks ${st.config.targetCount} of ${have}`);
   }
-  assert.ok(seen >= 2, `gen2 stages checked: ${seen}`);
+  assert.ok(seen >= 2 && seen === levels.length, `gen2 stages checked: ${seen}`);
 });
 
 test("R-165.336: a stage whose design sets its goal (countSet) asks THAT goal in Play, Normal as designed, Easy round(x 0.6), never a share of what it laid", async () => {
