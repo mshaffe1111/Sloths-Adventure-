@@ -5,7 +5,7 @@
  */
 import { glowPic } from './glow.ts';
 import { KIT_FRAMES } from './kitAtlasData.ts';
-import { LANTERN_FRAMES, POKEY_JAR_FRAMES, type LanternFrame } from './w8LanternAtlas.ts';
+import { LANTERN_FRAMES, type LanternFrame } from './w8LanternAtlas.ts';
 import type { StdFrame } from './heroStandardData.ts';
 import { TREE_CROWN, TREE_H } from './w8Lantern.ts';
 import { jarAt, LANTERN, lanternRadius, newLantern, setbackTo, stepLantern, type LanternEvent, type LanternPlan, type LanternSetting, type LanternState } from './lantern.ts';
@@ -41,30 +41,7 @@ const kit8 = (): HTMLImageElement | null => {
   return kit8Pic.complete && kit8Pic.naturalWidth ? kit8Pic : null;
 };
 
-/** Pokey with the jar in his paws (src/assets/w8/pokey-jar.webp): his frames for standing, the hurry and the air */
-const JAR_HERO_URL = new URL('../assets/w8/pokey-jar.webp', import.meta.url).href;
-let jarHeroPic: HTMLImageElement | null = null;
-export function jarHeroImage(): HTMLImageElement | null {
-  if (typeof Image === 'undefined') return null;
-  if (!jarHeroPic) {
-    jarHeroPic = new Image();
-    jarHeroPic.src = JAR_HERO_URL;
-  }
-  return jarHeroPic;
-}
-/**
- * the jar frame for a standard pose (heroStandard.ts names), or undefined where his paws are busy (a climb, a swing, a punch: the
- * standard frame, the jar at his hip). The walk and the run's eight frames step through the four jar steps, two to each.
- */
-export function jarFrame(name: string): StdFrame | undefined {
-  const m = /^(walk|run)_(\d)$/.exec(name);
-  if (m) return POKEY_JAR_FRAMES[`walk_${Number(m[2]) >> 1}`];
-  if (name === 'idle' || name === 'blink' || name === 'land' || name === 'recover' || name === 'duck') return POKEY_JAR_FRAMES.hold;
-  // (going up and over the top he tucks round the jar; coming down, legs down for the landing)
-  if (name === 'launch' || name.startsWith('rise') || name === 'apex' || name === 'tuck') return POKEY_JAR_FRAMES.tuck;
-  if (name.startsWith('fall')) return POKEY_JAR_FRAMES.air;
-  return undefined;
-}
+export { jarFrame, jarHeroImage } from './jarHero.ts';
 
 /** draw a piece with its anchor at (x, y), `sx` and `sy` its scale */
 const blitPiece = (ctx: CanvasRenderingContext2D, img: HTMLImageElement, f: LanternFrame, x: number, y: number, sx: number, sy = sx) =>

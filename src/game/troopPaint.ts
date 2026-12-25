@@ -118,10 +118,10 @@ export function paintBough(c: G, x: number, y: number, wide = 1): void { const h
 export const HOLDS = 17;
 /**
  * POKEY, held by both paws at `at` (between them), hanging out by `a`, his paws `half` apart from the middle: his arms go to his paws, and the rest of him comes after, by his own weight.
- * `spin`: in the air and nobody has him (rad); `way`: where he looks.
+ * `low`: pulled at, his arms so much longer (px). `spin`: in the air and nobody has him (rad); `way`: where he looks.
  */
-export function paintHis(ctx: G, at: Pt, a: number, half: number, t: number, way: 1 | -1, spin?: number): void {
-  const q = mind('his', t, a), free = spin !== undefined, b = free ? 0 : a - Math.max(-0.34, Math.min(0.34, q.va * 0.075)), dn = free ? 0 : Math.min(2.5, Math.abs(q.va) * 0.9);
+export function paintHis(ctx: G, at: Pt, a: number, half: number, t: number, way: 1 | -1, spin?: number, low = 0): void {
+  const q = mind('his', t, a), free = spin !== undefined, b = free ? 0 : a - Math.max(-0.34, Math.min(0.34, q.va * 0.075)), dn = free ? 0 : Math.min(2.5, Math.abs(q.va) * 0.9) + low;
   ctx.save(); ctx.translate(at.x, at.y); if (free) { ctx.translate(0, 45); ctx.rotate(spin); ctx.translate(0, -45); } else ctx.rotate(-b); if (way < 0) ctx.scale(-1, 1);
   const d = (b - a) * way, paw = (e: number): Pt => (free ? { x: e * 19, y: 2 + 3 * Math.sin(t * 9 + e) } : { x: e * half * Math.cos(d), y: -e * half * Math.sin(d) });
   put(ctx, 'hisBody', 0, dn);
