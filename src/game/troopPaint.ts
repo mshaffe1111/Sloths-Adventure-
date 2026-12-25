@@ -136,11 +136,12 @@ export function paintSitter(ctx: G, x: number, y: number, up: number, look: Pt, 
   const n = Math.hypot(look.x, look.y) || 1, lx = -look.x / n, ly = -look.y / n, shut = who.asleep || (t + i * 1.9) % 4.3 < 0.12, face = who.young ? 'calm' : 'old';
   put(ctx, (shut ? 'shut' : face) + P_, 0, 0); if (!shut) pupils(ctx, 'calm', lx, ly, 0.6, Math.PI); if (!who.young) { ctx.rotate(Math.PI); put(ctx, 'beard', -2, 19); } ctx.restore();
 }
-/** a little one, curled up in the air or in somebody's arms, her middle at x, y; `up`: both hands up (0..1) */
-export function paintBaby(ctx: G, x: number, y: number, turn: number, lx: number, ly: number, up = 0): void {
+/** a little one, curled up in the air or in somebody's arms, her middle at x, y; `up`: both hands up (0..1), or only the one at `side` */
+export function paintBaby(ctx: G, x: number, y: number, turn: number, lx: number, ly: number, up = 0, side = 0): void {
   if (x < seen.x0 - 60 || x > seen.x1 + 60 || y < seen.y0 - 60 || y > seen.y1 + 60) return;
   const c = Math.cos(turn), s = Math.sin(turn), n = Math.hypot(lx, ly) || 1, u = (lx * c + ly * s) / n, w = (-lx * s + ly * c) / n; ctx.save(); ctx.translate(x, y); ctx.rotate(turn);
-  put(ctx, 'sit', 0, 21, 0, 0.56, 0.56); if (up > 0.03) for (const e of [-1, 1]) put(ctx, 'hand', e * (15 + 3 * up), 6 - 34 * up, Math.PI + e * 0.35, 0.62, 0.62);
+  for (const e of [-1, 1]) if (up > 0.03 && (!side || side === e)) { const S = { x: e * 7, y: 4 }, H = { x: e * (15 + 3 * up), y: 8 - 34 * up }, B = { x: e * (20 + 3 * up), y: 2 - 8 * up }; strip(ctx, 'arm', S, B, H, 88, 0.5); put(ctx, 'hand', H.x, H.y, Math.atan2(H.y - B.y, H.x - B.x) - Math.PI / 2, e * 0.62, 0.62); }
+  put(ctx, 'sit', 0, 21, 0, 0.56, 0.56);
   ctx.translate(0, -9); ctx.rotate(Math.PI); ctx.scale(0.66, 0.66); put(ctx, 'calm', 0, 0); pupils(ctx, 'calm', -u, -w, 0.72, Math.PI - turn); ctx.restore();
 }
 /** only her eyes, in the dark, `open` (0..1) */
@@ -173,6 +174,11 @@ export function paintWood(ctx: G, v: { x: number; y: number; w: number; h: numbe
     if (y + dy > v.y + v.h) return;
     for (let i = Math.floor((v.x - 420) / step); i * step < v.x + v.w + 420; i++) { const d = Math.imul(i * 7 + r * 31 + 5, 2654435761) >>> 0, n = `${far}_${names[d % 4]}`, x = i * step + (d >>> 8) % 90, top = y + dy + ((d >>> 16) % 60), half = ((P[n][2] / P[n][6]) * k) / 2 + 4; if (x < from || x + half < v.x || x - half > v.x + v.w || top > v.y + v.h) continue; put(ctx, n, x, top, 0, (d & 16 ? -1 : 1) * k, k); }
   }
+}
+/** something very great goes by before the stars, `u` (0..1) of its way: a shape, soft, and gone */
+export function paintShade(ctx: G, v: { x: number; y: number; w: number; h: number }, u: number): void {
+  if (u >= 1.25) return; const k = Math.max(5.2, (v.w / 166) * 0.85), x = v.x + v.w * (-0.45 + 1.9 * (u / 1.25)), y = v.y + v.h * (0.3 + 0.08 * Math.sin(u * 5)), was = ctx.globalAlpha; ctx.globalAlpha = was * 0.62 * Math.min(1, u * 6, (1.25 - u) * 6);
+  put(ctx, 'shadow', x, y, 0.35, k * (0.78 + 0.22 * Math.cos(u * 15)), k); ctx.globalAlpha = was;
 }
 /** is all of the view under our own night by now: then nothing of the world's is painted beneath it */
 export const nightStands = (): boolean => painted() && !!night(0);

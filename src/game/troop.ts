@@ -44,6 +44,8 @@ export const TROOP = {
   lost: 330,
   /** the other troop: it has him this long (s) before it throws him back, and he is this long in the air (s) */
   gloats: 0.62, backIn: 0.6,
+  /** thrown up by her: so long in the air (s), and only who was let go this far out (rad) */
+  liftIn: 0.95, high: 0.85,
 } as const;
 
 export interface MonkeyRow { x: number; y: number;
@@ -59,6 +61,8 @@ export interface MonkeyRow { x: number; y: number;
   asleep?: true;
   /** of the other troop: it catches him gladly, and throws him BACK to whoever threw him */
   back?: true;
+  /** (with `back`) who comes to her a second time, thrown high and late, she throws UP: on to a bough whose top is `y`, at `x` */
+  lifts?: { x: number; y: number };
   /** it scoops him off the ground */
   first?: true;
   /** (with `first`) on this climb they hold up their hands only this long before the moment (s; unset: TROOP.sees). Who has missed twice gets the long warning again */
@@ -68,7 +72,7 @@ export interface MonkeyRow { x: number; y: number;
 /** who it may throw him on to: rows of the troop (unset: the next one) */
 export const onward = (rows: readonly MonkeyRow[], i: number): number[] => (rows[i].to ?? [1]).map((k) => i + k).filter((k) => k < rows.length);
 /** `words`: a toy's own few, over the monkey who has him then */
-export interface TroopRow { /** in a level: whoever is lost over the dark pays a heart for it, once at each bough and never on the first climb */ hearts?: true; monkeys: MonkeyRow[]; /** the boughs he may stand on, over the dark. Lost, however it came (a throw, a step off either end), he is set down at once at `at` on the last one he stood on: nothing to fall through, never a climb lost that he had made */
+export interface TroopRow { /** in a level: whoever is lost over the dark pays a heart for it, once at each bough and never on the first climb */ hearts?: true; /** a great shadow goes over this part of the wood (a shape, never explained) as both of a pair shut their eyes: from `at`, every `every`, for `lasts` (s) */ shade?: { x0: number; x1: number; y0: number; y1: number; at: number; every: number; lasts: number }; monkeys: MonkeyRow[]; /** the boughs he may stand on, over the dark. Lost, however it came (a throw, a step off either end), he is set down at once at `at` on the last one he stood on: nothing to fall through, never a climb lost that he had made */
   rests?: Array<{ x0: number; x1: number; y: number; at: number }>; words?: Array<{ at: number; text: string; /** only once the other troop has had him */ robbed?: true }> }
 /**
  * The view opened just as far as this box needs, with these two pieces placing the picture themselves (layView): the engine's own framing keeps the box clear of the HUD's band and over the thumbs, which

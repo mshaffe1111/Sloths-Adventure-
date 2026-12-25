@@ -120,6 +120,7 @@ put('gaze', gz.transpose(Image.ROTATE_180), N / 2, N / 2)
 # a trunk of the way in, gone dark: what stands behind him is no way up
 rt = np.asarray(kit.crop((140, 0, 518, 605))).astype(float).copy(); rt[..., :3] = rt[..., :3] * .42 + np.array([14, 26, 48.]) * .42; put('root', Image.fromarray(rt.astype(np.uint8), 'RGBA'), 189, 600, 1.15)
 put('jar', Image.open(A + 'lantern.webp').convert('RGBA').crop((0, 0, 63, 110)), 31.5, 66, 1.6)
+mt = Image.open(A + 'lantern.webp').convert('RGBA').crop((133, 0, 299, 96)); al = Image.new('L', (206, 136), 0); al.paste(mt.split()[3], (20, 20)); al = al.filter(ImageFilter.GaussianBlur(3.2)); sd = Image.new('RGBA', al.size, (7, 14, 32, 0)); sd.putalpha(al); put('shadow', sd, 103, 68, 1.0)
 # the sheet
 order = sorted(parts, key=lambda n: -parts[n][0].height); W = 1536; x = y = row = 0; at = {}
 for n in order:
