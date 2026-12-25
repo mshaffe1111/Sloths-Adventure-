@@ -1,6 +1,10 @@
 {
  "about": "Pictures a toy's page asks for and does not get, ON PURPOSE: the toy is gray there. By toy, then by the reason (toyblank.mjs reads it; build.py --toy ends red on any other). A picture a player should see never goes here: it goes on TOY_PAINTED in vite.testlink.config.ts.",
- "every": {},
+ "every": {
+  "World 7's own short slab (0.10.25), drawn for any short thick floor there: a gray toy has them flat. A toy painted with World 7 has it by its own list (w7/)": [
+   "w7/short-slab.webp"
+  ]
+ },
  "toys": {
   "w89": {
    "the gray toy stands in World 7's place: its wood, ground, bough kit and gate are drawn flat instead (pieces/grayPiece.ts)": [
