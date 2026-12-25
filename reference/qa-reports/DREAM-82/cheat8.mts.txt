@@ -1,0 +1,17 @@
+const R='/tmp/claude-0/s/017655336675/scratchpad/wt-w8/src/game/';
+await import(R+'headlessDom.ts'); const { chairToy } = await import(R+'direct/chairsToy.ts'); const { DREAM_TOY, dreamLayout } = await import(R+'direct/dreamHarness.ts');
+/** CAN IT BE CHEATED? From the place before each thing the road is about, a leaping thumb, without what he is meant to need (the tapir lies far away): does he ever stand past it, awake (or in the dream, where that is the question)? */
+const Y = 900, W = [ // name, world, from x0,x1, y ; past x, at most y
+ ['the first drop', 'awake', 300, 495, 700, 1365, 720], ['the dream past the second flower', 'dream', 1150, 1265, 660, 2035, 720], ['the high ledge from the low ground', 'awake', 3150, 3480, 900, 3500, 670],
+ ['ledge to stump', 'awake', 3700, 3915, 660, 4825, 880], ['twig to stump', 'awake', 4035, 4175, 900, 4825, 880],
+ ['the gap whole', 'awake', 3700, 3915, 660, 5060, 660], ['the gap from the stump', 'awake', 4830, 4950, 870, 5060, 660], ['the gap from the twig', 'awake', 4035, 4175, 900, 5060, 660], ['the ledge with no flower', 'awake', 5710, 6240, 640, 6250, 410], ['out of the hole, back to the ledge or on', 'awake', 6470, 6620, 900, 6645, 410], ['in the dream over it all to the last floor', 'dream', 6475, 6615, 930, 6645, 410], ['past the last dream to the door', 'awake', 6660, 6860, 400, 7450, 410]] as const;
+for (const set of ['normal', 'easy'] as const) for (const [name, w, a, b, y, px, py] of W) {
+  let ok = 0, best = 1e9, seedOk = ''; const N = 160; const sim = chairToy(DREAM_TOY, (s:any)=>dreamLayout(s,'road'), set), h = (sim.e as any).pieces.find((q:any)=>q.kind==='dream'), host = (sim.e as any).pieceHost;
+  for (let n = 0; n < N; n++) { let z = 91 + n * 7793; const roll = () => { z = (z * 1664525 + 1013904223) % 4294967296; return z / 4294967296; };
+    h.hangs = null; h.off = 0; h.doors = 3; h.free = 0; h.stale = 0; h.met = false; h.eats = false; h.tapir.x = 300; h.tapir.y = 700 + Y; h.set(host, w); h.stood = null; sim.stand(a + roll()*(b-a), y + Y);
+    const run = Math.floor(roll()*14), second = 2 + Math.floor(roll()*22), hold = roll() < 0.5 ? 400 : 4 + Math.floor(roll()*60), again = 20+Math.floor(roll()*40); let f = 0, falls = h.falls;
+    for (; f < 200; f++) { const k = f - run; sim.frame({ right: true, press: k === 0 || k === second || (hold < 400 && k > second && (k-second) % again === 0), jump: k >= 0 && k < second - 1 ? true : k >= second && k < second + hold });
+      if (h.falls > falls || h.world !== w || h.hangs?.off > 0) break; best = Math.min(best, sim.p.x > px ? sim.p.y - Y : 1e9);
+      if (sim.p.grounded && !h.hangs && sim.p.x >= px && sim.p.y <= py + Y) { ok++; seedOk ||= `from ${n}`; break; } } }
+  console.log(set, ok ? 'CHEATED' : 'holds  ', name, `${ok} of ${N}`, seedOk);
+} process.exit(0);

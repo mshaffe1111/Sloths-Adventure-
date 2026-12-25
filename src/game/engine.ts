@@ -146,8 +146,9 @@ import { WADE, WATER_SHAKE } from './openWater.ts'; // (ENG-SWIM)
 import { DUG, dugCatch, dugGrab, dugStep, dugTurnTo, holdsOn, type DugHall, type DugHold } from './dugHall.ts'; // (ENG-W6LIGHTS)
 import { oneScreenView } from './oneScreen.ts'; // (ENG-W6LIGHTS)
 import { CLAW, clawCatch, clawStep, clawUnder, isTop, type ClawRoot, type ClawState } from './clawRoot.ts'; // (ENG-W6CLAW)
+import type { DreamPiece } from './pieces/dreamPiece.ts'; // (DIRECT-65)
 import type { OpenWaterPiece } from './pieces/openWaterPiece.ts'; // (ENG-SWIM)
-import { startTravel, stepTravel, travelEye, type Travel, type TravelRow } from './lookAlong.ts'; // [ENG-W6TIDE]
+import { sayLook, startTravel, stepTravel, travelEye, type Travel, type TravelRow } from './lookAlong.ts'; // [ENG-W6TIDE]
 import { carry as carrySettle } from './vineFeel.ts'; // (ENG-SWIM)
 import { depthAt } from './swim.ts'; // (ENG-SWIM)
 import type { BasketPiece } from './pieces/basketPiece.ts'; // (ENG-W6BASKET)
@@ -294,7 +295,7 @@ import { fadeShove, gustPush, makePillars, PILLAR, screechShove, type SkyPillar 
 import { CHIME_POSTS, chimeAngle, drawBackCue, drawChimePost, drawScreechCue, setSovereignPillars } from './sovereignArt.ts';
 import { maxHearts } from './secret.ts';
 import { drawLeafCover, drawPushLog, drawSeed, markSeedFound, seedFound, waterArt, type ProtoExtras } from './protoStage.ts';
-import { climbU, CHEER_SECONDS, footfallsBetween, hasClip, heroClipsEnabled, heroClipsLive, resetHeroClips, warmHeroClips } from './heroClips.ts';
+import { climbU, CHEER_SECONDS, drawLateOnce, footfallsBetween, hasClip, heroClipsEnabled, heroClipsLive, resetHeroClips, warmHeroClips } from './heroClips.ts';
 import { releaseDecorPics } from './envKit.ts';
 import { trunkHides } from './greatTreeArt.ts'; // ENG-W5G
 import { setBackdropHidden, type Hidden } from './backdropOpen.ts';
@@ -1116,13 +1117,20 @@ export class GameEngine {
     dangers: (out) => { e.w5?.guideDangers(out, e.player); piecesGuideDangers(e.pieces, out); }, // (ENG-W6MUD)
     // [ENG-W6TIDE]
     had: (name) => e.moments.includes(name),
+    dreamer: () => (e.pieces.find((q) => q.kind === 'dream') as DreamPiece | undefined) ?? null, // (DIRECT-65)
     openWater: () => e.openW,
     headGiver: () => (e.pieces.find((q) => 'takeHead' in q) as unknown as import('./twoBodies.ts').HeadGiver | undefined) ?? null,
     flag: () => e.checkpoint ?? { x: e.currentStage.spawnX, y: e.currentStage.spawnY },
     flagAt: (x, y) => { e.checkpoint = { x, y }; },
     forgetGround: () => e.ledges?.forget(),
+    glass: () => {
+      // (what a piece that holds him has taken for this frame is on the glass all the same: giveBackThumb)
+      const i = e.input, s = i.state, has = (k: (typeof HELD)[number]) => s[k] || !!(e.thumbTaken & (1 << HELD.indexOf(k)));
+      return { on: (i.thumbsDown?.() ?? i.touchesDown) > 0 || has('left') || has('right') || has('up') || has('down') || has('jumpHeld') || s.punchPressed || s.kickPressed, pushes: has('left') ? -1 : has('right') ? 1 : 0, moves: i.moves };
+    },
     get steer(): -1 | 0 | 1 { return e.inputGrace > 0 ? 0 : e.input.state.left ? -1 : e.input.state.right ? 1 : 0; },
     travel: (row) => e.startTravel(row),
+    sinceSaid: (text) => { const at = e.proto?.hints.find((h) => h.text === text)?.saidAt; return at === undefined ? Infinity : e.gameTime - at; }, // (ENG-W7DIG)
     // [/ENG-W6TIDE]
     driveLight: (id, to) => e.openW?.drive(id, to), // (ENG-W6LEAF)
     thumbs: (r) => e.input.takeThumbs(r), // (ENG-W6LEAF)
@@ -2650,8 +2658,8 @@ export class GameEngine {
       this.input.onVine = p.climbing || !!p.isVineSwinging;
       this.input.onSwing = !!p.isVineSwinging;
       this.input.onRope = !!p.hanging;
-      // (and a wall of the hall he dug: the way on lies round its foot and along its roof as often as up it, and a thumb that slid there slowly got nothing at all, however long it stayed; 7-6 by the finger, 12-24)
-      this.input.onNet = p.netId !== undefined || !!p.dugHold;
+      this.input.onNet = p.netId !== undefined;
+      this.input.onDug = !!p.dugHold;
     }
     // (in a spire door's mouth Up goes in, never jumps: the vine rule, spire/spireDoor.ts; read by the touch layer, the keys and the stick)
     if (this.spire?.doors?.length) {
@@ -4372,7 +4380,7 @@ export class GameEngine {
       const feet = this.w5?.rooms ? p.y : p.y + p.height;
       if (this.momentAt.size < this.moments.length) for (const m of this.moments) if (!this.momentAt.has(m)) this.momentAt.set(m, { x: p.x, y: p.y, t: this.gameTime });
       if ((!p.swim || p.swim.open) && !this.arriving) for (const h of this.proto.hints) if (h.after !== undefined && !h.shown) waitStep(h, p.x, feet, dt); // ENG-W5T
-      const due = (p.swim && !p.swim.open) || this.arriving ? [] : this.proto.hints.filter((h) => !(h.shown || (this.lessonWaiting && h.unless === lessonMoment(this.lessonWaiting.id)) || p.x < h.x || (h.belowY !== undefined && (p.y < h.belowY || !p.grounded)) || (h.aboveY !== undefined && p.y > h.aboveY) || (h.beforeX !== undefined && p.x > h.beforeX) || (h.band !== undefined && (feet < h.band[0] || feet > h.band[1])) || (h.on !== undefined && !this.moments.includes(h.on)) || !waitDue(h, this.moments) || !mayBeSaid(h, this.speakers(), p.x, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth, y0: this.camera.y, y1: this.camera.y + this.camera.viewportHeight })));
+      const due = (p.swim && !p.swim.open) || this.arriving ? [] : this.proto.hints.filter((h) => !(h.shown || (this.lessonWaiting && h.unless === lessonMoment(this.lessonWaiting.id)) || p.x < h.x || (h.belowY !== undefined && (p.y < h.belowY || !p.grounded)) || (h.aboveY !== undefined && p.y > h.aboveY) || (h.beforeX !== undefined && p.x > h.beforeX) || (h.band !== undefined && (feet < h.band[0] || feet > h.band[1])) || (h.on !== undefined && !this.moments.includes(h.on)) || !waitDue(h, this.moments) || (h.look !== undefined && !p.grounded) || !mayBeSaid(h, this.speakers(), p.x, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth, y0: this.camera.y, y1: this.camera.y + this.camera.viewportHeight })));
       for (const h of due) {
         h.shown = true;
         // (but never one that waits on a moment: he is past both spots as it comes, and each is about that moment, said in turn. 5-4's end:
@@ -4398,6 +4406,10 @@ export class GameEngine {
           const by = h.story && h.story !== 'Dot' && (h.story === 'Flicker' || dotOffBy(this.currentStage, p.x)) ? { who: h.story } : undefined;
           this.guide(said, TIP_SAY_S, h.thing || by ? { ...o, ...(h.thing ? { thing: h.thing } : {}), ...by } : o);
         }
+        h.saidAt = this.gameTime;
+        // (it speaks of something out of his picture: over to it and back, ENG-W7DIG)
+        const look = h.look && sayLook(h.look, { x: this.camera.x, y: this.camera.y, w: this.camera.viewportWidth, h: this.camera.viewportHeight }, p);
+        if (look) this.startTravel(look);
         if (h.unless !== undefined) {
           this.waitSaid.push({ unless: h.unless, text: said });
           // (it said what a lesson says: that lesson is not taught on top of it, this run)
@@ -5541,13 +5553,15 @@ export class GameEngine {
   /** while winding up or striking he cannot turn around; the follow-through can */
   private facingLocked(): boolean {
     const a = this.atk;
-    return !!a && phaseAt(a.move, a.t) !== 'recovery' && phaseAt(a.move, a.t) !== 'done';
+    return !!a && phaseAt(a.move, a.t) !== 'recovery' && phaseAt(a.move, a.t) !== 'done' && !this.tapTaker();
   }
 
+  /** the piece his tap belongs to on this stage, or none (StagePiece.takesTap) */
+  private tapTaker(): StagePiece | undefined { for (const q of this.pieces) if (q.takesTap) return q; return undefined; }
   /** the share of his running speed he keeps while a move plays on the ground (1 in the air) */
   private attackMoveMul(): number {
     const a = this.atk;
-    if (!a || !this.player.grounded) return 1;
+    if (!a || !this.player.grounded || this.tapTaker()) return 1;
     const m = a.move;
     const t = a.t;
     if (t < m.startup + m.active) return m.moveMul;
@@ -5600,6 +5614,8 @@ export class GameEngine {
       a0.t += dt;
       // (a touch jab that may yet be taken back waits in its wind-up: CT-17)
       if (a0.want === 'punch' && this.gameTime < this.jabHold) a0.t = Math.min(a0.t, Math.max(t0, a0.move.startup - 1e-3));
+      const taker = this.tapTaker();
+      if (taker) { if (a0.t >= a0.move.startup) { this.atk = null; if (a0.want) taker.takesTap!(a0.want); } this.syncAttackPose(); return; }
       if (!a0.sounded && a0.t >= a0.move.startup) {
         a0.sounded = true;
         this.onStrikeBegin(a0.move);
@@ -5726,7 +5742,7 @@ export class GameEngine {
   /** copy the move's progress into the player state the drawing reads */
   private syncAttackPose() {
     const p = this.player;
-    const a = this.atk;
+    const a = this.atk && this.tapTaker() ? null : this.atk;
     if (!a) {
       p.punching = false;
       p.kicking = false;
@@ -7149,7 +7165,8 @@ export class GameEngine {
     const q = dugStep(h, s, { x: dir, y: ((inp.down ? 1 : 0) - (inp.up ? 1 : 0)) as -1 | 0 | 1, jump, lean }, dt);
     // (going round a corner he turns to the side he is coming to early on, so a hand of his is always on the rock)
     const n = s.turn && s.turn.u > 0.1 ? s.turn : null, wall = (n ? n.then !== 'roof' : s.on === 'wall');
-    if (wall) p.facing = n ? n.d : s.d; else if (dir) p.facing = dir;
+    // (under a roof the way he goes, which is not the thumb's where up takes him along it: he went backwards)
+    if (wall) p.facing = n ? n.d : s.d; else if (Math.abs(q.vx) > 1) p.facing = q.vx > 0 ? 1 : -1; else if (dir) p.facing = dir;
     // (sliding down it his paws are still: they drag. ENG-W7DIG)
     if ((s.slide ?? 0) <= DUG.climb) p.walkCycle += Math.abs(q.vx || q.vy) * dt * 0.08;
     Object.assign(p, { x: q.x, y: q.y, vx: q.vx, vy: 0, grounded: false, climbing: wall, hanging: !wall });
@@ -9369,7 +9386,8 @@ export class GameEngine {
     // (a jump that comes after the press that ended it is his, not the look's: a step and a jump are one thing to a thumb)
     if (l.cut && fresh & HELD_JUMP) l.jump = true;
     if (l.runs) for (const q of this.pieces) if (q.kind === 'tide' || q.kind === 'turn') q.step(dt, this.pieceHost);
-    this.pieceHost.show();
+    // (Dot's cards wait for it, but not the line it goes with: ENG-W7DIG)
+    if (!l.said) this.pieceHost.show();
     const on = stepTravel(l, press, dt), at = on ? travelEye(l) : l.from;
     c.x = Math.max(0, Math.min(Math.max(0, cfg.levelWidth - c.viewportWidth), at.x - c.viewportWidth / 2));
     c.y = Math.max(0, Math.min(Math.max(0, cfg.levelHeight - c.viewportHeight), at.y - c.viewportHeight / 2));
@@ -9703,7 +9721,7 @@ export class GameEngine {
     if (this.pieces.length) piecesGuideDangers(this.pieces, this.guideDangers); // (ENG-W6A: rings on the water, and what comes up in them)
     out.dangers = this.guideDangers;
     // (a story panel holding play: her tips wait, and a card up steps aside until it closes: DotGuide.tsx; job 15)
-    out.storyPanel = !!this.panelHolding || !!this.travelLook /* [ENG-W6TIDE] */ || !!this.picture /* [ENG-W7DIG] */ || !!this.w5?.quiet; // (ENG-W5H: and while he walks on behind the great flower's light)
+    out.storyPanel = !!this.panelHolding || (!!this.travelLook && !this.travelLook.said) /* [ENG-W6TIDE] */ || !!this.picture /* [ENG-W7DIG] */ || !!this.w5?.quiet; // (ENG-W5H: and while he walks on behind the great flower's light)
     out.hushAll = !!this.w5?.hushAll; // (ENG-W5H: and there every card, up or waiting, is let go)
     out.kit = this.kit?.guideThings ?? NO_W5_THINGS;
     out.moments = this.moments;
@@ -9714,7 +9732,7 @@ export class GameEngine {
     // (a story panel holding play: the guide's Dot is not drawn while its card is up, so she is never over the card, whatever side it
     //  takes or wherever she was. She is in the card's own picture, as the chapter drew her: ENG-42A P11, 4-84 'fall', where she flew
     //  ahead of him and the card came up over her. Her words come from her place, and she says none in a hold)
-    if (this.panelHolding || this.travelLook /* [ENG-W6TIDE] */) { out.light.on = true; out.light.held = true; }
+    if (this.panelHolding || (this.travelLook && !this.travelLook.said) /* [ENG-W6TIDE] */) { out.light.on = true; out.light.held = true; }
     // (ENG-W5D: while she tugs him off a cake the feast draws her at his back, w5FeastLook.ts: no second Dot)
     const sniff = this.w5?.feast?.sniffing;
     if (sniff && sniff.t > 0.2) Object.assign(out.light, { on: true, held: true, x: this.player.x - sniff.dir * SNIFF.at, y: this.player.y - 58 });
@@ -10490,6 +10508,7 @@ export class GameEngine {
     profBegin(ctx);
     // (a sheet of this stage's that has just arrived: drawn once into the corner, under this frame)
     this.arrivals.frame(ctx);
+    drawLateOnce(ctx, this.gameTime);
 
     ctx.save();
     ctx.scale(dpr * this.zoom, dpr * this.zoom);

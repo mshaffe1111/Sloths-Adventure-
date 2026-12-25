@@ -356,7 +356,7 @@ export class DugHallPiece implements StagePiece {
       const w = this.hollow();
       if (w) {
         // (his way out runs on under the rock over it: the old wall stands behind him there too, stones over his head, and before the hall has fallen its earth beside him, broken, not cut)
-        P.runOn(ctx, 'back', right, w.y, w.w, BAY.h, h.x0, h.y, box); P.joinOn(ctx, 'r', right + w.w, w.y, BAY.h, h.x0, h.y, box, 'back'); P.underside(ctx, right, w.y, w.w);
+        const m = P.mouth(w.w, 'wall'); P.runOn(ctx, 'back', right, w.y, w.w - m, BAY.h, h.x0, h.y, box); P.joinOn(ctx, 'r', right + w.w - m, w.y, BAY.h, h.x0, h.y, box, 'back', m); P.joinOn(ctx, 'r', right - 1, w.y - 16, 17, h.x0, h.y, box, 'earth', Math.min(P.JOIN.deep, w.w)); P.underside(ctx, right, w.y, w.w);
         if (rockAt(h, n - 1, w.r)) P.dawn(ctx, right, w.y, w.w, BAY.h);
       }
       this.drawDoor(ctx);

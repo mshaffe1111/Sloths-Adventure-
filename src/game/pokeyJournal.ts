@@ -117,7 +117,7 @@ export const STAGE_LINES: Record<string, string> = {
   // World 7 · Ancient Ruins
   '7-1': 'The temple door was standing open, so I went in. I knocked anyway. Habit.',
   '7-2': 'Climbed a wall with three stones. They kept coming back for me.',
-  '7-3': "Put ten chairs back in order. Didn't sit in a single one.",
+  '7-3': 'Put ten chairs back in order. Only sat in the eleventh.',
   '7-4': "The floor gave way and I slid down a stone chute, dodging statues. Fastest I've ever gone. I didn't care for it.",
   '7-5': 'Knocked on a lot of sentries. Three got up and came along. Nobody said a word.',
   '7-6': "Dug a hole upstairs. It fell out downstairs. I've started knocking first.",

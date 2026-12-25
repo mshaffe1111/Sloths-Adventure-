@@ -181,7 +181,7 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     // (it goes down first: the card does not tell the joke before the floor does)
     { ...S('sprint', 'The Way Up', 'Climb up through the temple. Nobody here will tell you the way.'), travel: 'down', end: 'find the way\u00a0up' },
     { ...S('sprint', 'Stone Sentries', 'Find out who is awake.'), end: 'find out who is\u00a0awake' },
-    S('sprint', 'Falling Floors', 'Dig your way down. The floors are old.'),
+    { ...S('sprint', 'Falling Floors', 'Dig your way down. The floors are old.'), end: 'dig your own way\u00a0down' },
     // (the Thorn Gate stands in it: secret.ts, Beat.thornGate)
     { ...S('sprint', W7_NAMES.seven, 'Somebody small is a long way from home.'), end: 'somebody small is a\u00a0long way from\u00a0home' },
     S('ascent', W7_NAMES.eight, 'Climb the tower. He takes the other side.'),

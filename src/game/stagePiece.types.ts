@@ -177,6 +177,8 @@ export interface PieceHost {
   // [ENG-W6TIDE: water to a mark, pieces/tidePiece.ts]
   /** has this moment come on this stage run (`moment`, above)? */
   had?(name: string): boolean;
+  /** the stage's flowers and what he dreams, as they run (pieces/dreamPiece.ts), or none (8-10, DIRECT-65) */
+  dreamer?(): import('./pieces/dreamPiece.ts').DreamPiece | null;
   /** the stage's open water as it runs, or none */
   openWater?(): import('./pieces/openWaterPiece.ts').OpenWaterPiece | null;
   /** the place a lost life puts him back at now (his last flag, or the start) */
@@ -185,10 +187,15 @@ export interface PieceHost {
   flagAt?(x: number, y: number): void;
   /** the ground he stood on before now is no place to put him back on (it lies under water) */
   forgetGround?(): void;
+  /** his thumbs as they are, held by a piece or not (freshThumb.ts, dream.ts): `on`, one is on the glass, or a key or button down; the way it pushes; and how many new inputs there have been
+   *  (InputEngine.moves: a new touch, a new way, a flick). Unset: no input */
+  glass?(): { on: boolean; pushes: -1 | 0 | 1; moves: number };
   /** the way his thumb is held now (pieces/turnPiece.ts: pushing on against a wheel), 0 for neither */
   readonly steer?: -1 | 0 | 1;
   /** the picture leaves him, goes this way and comes back; the world is held meanwhile, and any press ends it (lookAlong.ts) */
   travel?(row: import('./lookAlong.ts').TravelRow): void;
+  /** how long ago (s) this line of the level's was said, this run; Infinity: it was not (heard on another day it is not said again) (ENG-W7DIG) */
+  sinceSaid?(text: string): number;
   // [/ENG-W6TIDE]
   /** both his thumbs are this reader's from now on (thumbs.ts, inputEngine.ts takeThumbs), or given back (null) (ENG-W6LEAF) */
   thumbs?(reader: import('./thumbs.ts').ThumbReader | null): void;
@@ -350,6 +357,8 @@ export interface StagePiece {
    * draws him wins
    */
   drawHero?(ctx: CanvasRenderingContext2D, host: PieceHost): boolean;
+  /** his tap is this piece's, not a punch (8-9: his voice): called once for each, when it is sure that the finger did not go on to be a flick; no arm goes up and he runs on. Every other blow is no blow either */
+  takesTap?(want: 'punch' | 'kick' | 'mega'): void;
   /** he is held where he is this step: no thumb of his moves him (the engine takes what is held for the frame, and gives it back) */
   holdsHim?(): boolean;
   /** it has the whole picture dark this frame (a way through a door): nothing under it is seen, and the ground of the place he comes to is painted a few squares a frame */

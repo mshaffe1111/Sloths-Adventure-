@@ -18,7 +18,7 @@ import { drawFx, fxFrame } from './bossFx.ts';
 import { makeTintedCanvas, type Coat } from './heroTint.ts';
 import { trackAtlas } from './atlasLoader.ts';
 import { rimFor, rimOn } from './heroRim.ts';
-import { clipPick, heroClipsAreLive, heroClipsLive, pairSway } from './heroClips.ts';
+import { clipPick, heroClipsAreLive, heroClipsLive, pairSway, yawnFrame } from './heroClips.ts';
 import type { HeldSheet } from './heldSheet.ts';
 import { drawVineHang } from './heroVine.ts';
 import { drawSwimHero } from './heroSwim.ts';
@@ -300,6 +300,9 @@ export function drawHeroSprite(ctx: CanvasRenderingContext2D, p: PlayerState, ti
   if (p.swim && drawSwimHero(ctx, p, time)) return true;
   // holding a vine: Matt's vine-swing pictures, his hands round the real liana (heroVine.ts)
   if (p.isVineSwinging && drawVineHang(ctx, p, 1, time)) return true;
+  // hanging from a bloom's stem, a piece holds him there (dreamPiece.ts)
+  if (p.grips !== undefined && p.yawns !== undefined) { const y = yawnFrame(p.yawns); if (y && drawStandard(ctx, p, time, { name: y.name, bob: 0 }, y.img, y.f, y.k)) return true; }
+  if (p.grips !== undefined && drawVineHang(ctx, { ...p, swingAngle: p.grips, swingAngularVelocity: 0 }, 1, time)) return true;
   // on a shimmy rope: Matt's hand-over-hand pictures, his paws round the painted rope (heroRope.ts)
   if (p.hanging && drawRopeHang(ctx, p, time, events.ropeTravel)) return true;
   // the standard hero (heroStandard.ts), when switched on and loaded, draws every pose it has a frame for

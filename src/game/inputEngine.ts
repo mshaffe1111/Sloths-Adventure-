@@ -4,6 +4,7 @@ import type { InputState } from './types.ts';
 import { isEasy } from './difficulty.ts';
 import { FORGIVE } from './physics.ts';
 import { parseTouchVector } from './rules.ts';
+import { RestingFingers } from './restingFinger.ts';
 
 /**
  * a touch jump is held at least this long: a jump stops rising the moment the press is let go, and the level builder assumes a full jump
@@ -20,7 +21,7 @@ export const MIN_TOUCH_JUMP_HOLD_MS = 220;
  */
 export const pressKeep = (easy: boolean): number => (easy ? FORGIVE.easy.buffer : FORGIVE.normal.buffer) + 1 / 30;
 
-const TOUCH_EVENTS = ['touchstart', 'touchend', 'touchcancel'] as const;
+const TOUCH_EVENTS = ['touchstart', 'touchmove', 'touchend', 'touchcancel'] as const;
 
 const FOUR_WAYS: readonly FourWayDir[] = ['left', 'right', 'up', 'down'];
 
@@ -61,6 +62,8 @@ export class InputEngine {
   public onRope = false;
   /** the engine says he holds a climbable net (net.ts): there a slide climbs any way, across as well as up and down, both at once */
   public onNet = false;
+  /** the engine says he holds a wall of a hall he dug (dugHall.ts): there, and on no tree or vine, a short plain push sideways counts */
+  public onDug = false;
   /** the engine says he stands inside a bush (or fern) a watcher's stretch hides him in: there a slide down hides him even mid-run */
   public inCover = false;
   /** the engine says, every frame: a mega punch can start (it is not cooling down), so a held thumb only announces one that will happen */
@@ -170,7 +173,11 @@ export class InputEngine {
   public touchesDown = 0;
   private countTouches = (e: TouchEvent) => {
     this.touchesDown = e.touches?.length ?? 0;
+    this.resting.see(Array.from(e.touches ?? []), performance.now(), window.innerWidth);
   };
+  private readonly resting = new RestingFingers();
+  /** how many of them count: not the one that only holds the phone, or was forgotten there (restingFinger.ts; DIRECT-65) */
+  public thumbsDown(): number { return this.resting.live(performance.now()); }
 
   private handleKeyDown = (e: KeyboardEvent) => {
     // (a key typed into a text box, the testers' notes, is the text's: Space and the letters were eaten, Matt 11-06)

@@ -70,11 +70,30 @@ function load(name: string): Promise<void> {
   );
   return p;
 }
-/** start loading every clip (called when a stage starts with the clips switched on) */
+/** what he only does after standing still for seconds, or at the exit: 3.1 of his 5 MB. Asked for when the stage has opened, so that a first visit's line carries the level's own pictures first;
+ *  one that is not in yet is not played (hasClip) */
+export const LATE_CLIPS: readonly string[] = [...IDLE_CLIPS, 'cheer'];
+/** start loading the clips he may need from the first step (called when a stage starts with the clips switched on) */
 export function warmHeroClips() {
   if (!heroClipsEnabled()) return;
-  for (const n of Object.keys(HERO_CLIPS)) load(n);
+  for (const n of Object.keys(HERO_CLIPS)) if (!LATE_CLIPS.includes(n)) load(n);
   loadClimb2();
+}
+/** and the rest, once the stage is open (App.tsx) */
+export function warmLateClips(): void { if (heroClipsEnabled()) for (const n of LATE_CLIPS) void load(n); }
+/** a sheet's first drawing hands it to the graphics (up to 25 ms more on a phone four times slower): each late one gets it in a QUIET FRAME, a second into his standing still and before any of them
+ *  plays, one every half second (engine.ts render, before anything is drawn) */
+const QUIET = { from: 1, apart: 0.5 } as const;
+const drawnOnce = new Set<HeldSheet>();
+let quietAt = -Infinity;
+export function drawLateOnce(ctx: CanvasRenderingContext2D, time: number): boolean {
+  if (time < quietAt) quietAt = -Infinity; // (a new stage's clock)
+  if (stillSince < 0 || time - stillSince < QUIET.from || time - quietAt < QUIET.apart) return false;
+  const name = LATE_CLIPS.find((n) => ready.has(n) && !drawnOnce.has(imgs.get(n)!)), im = name && imgs.get(name);
+  if (!im) return false;
+  drawnOnce.add(im); quietAt = time;
+  try { ctx.drawImage(im, 0, 0, 4, 4, 0, 0, 4, 4); } catch { /* not drawable: its clip draws it, as before */ }
+  return true;
 }
 /**
  * The clip sheet at this address, held (plainSheets.ts: the stage's wait waits for this very copy, and its warm-up draws it, so no second
@@ -107,6 +126,9 @@ function frameOf(name: string, i: number): ClipFrame | null {
   const k = Math.max(0, Math.min(c.n - 1, i));
   return { img, name: `${name}#${k}`, f: { x: (k % c.cols) * c.w, y: Math.floor(k / c.cols) * c.h, w: c.w, h: c.h, ax: c.ax, ay: c.ay, hx: c.ax } };
 }
+
+/** HIS YAWN WITH BOTH HANDS UP, as he holds on to something over him (8-2: the first flower; dreamPiece.ts says how far through, 0 to 1): the middle of the painted yawn, and back; null: not in yet */
+export function yawnFrame(u: number): ClipFrame | null { void load('idle-yawn'); return u <= 0 || u >= 1 ? null : frameOf('idle-yawn', Math.round(u < 0.75 ? 29 + 14 * (u / 0.75) : 43 - 10 * ((u - 0.75) / 0.25))); }
 
 /** when he came to a ledge's end facing the drop (game seconds, -1 not there), and whether he was still stepping back then */
 let edgeAt = -1;

@@ -16,6 +16,8 @@ import { digHallLayout } from './digHarness.ts';
 import { PALM, PALM_ROW, palmRoom, palmSoon } from './palmHarness.ts';
 import { faceTop, OPEN_HAND } from '../faceStone.ts';
 import { DIG_HELD } from '../pictures/dig.ts';
+import { pictureOpens } from '../pieces/picturePiece.ts';
+import { CEILING_MOMENTS } from '../pieces/ceilingPiece.ts';
 import { CEIL } from '../ceilingStone.ts';
 import { BAY, DUG_MOMENTS, topOf, type DugHall } from '../dugHall.ts';
 
@@ -51,6 +53,10 @@ export const S76 = {
 } as const;
 /** the lead's lines (w7-words.md, ruled 12-23: never inside a picture): the first as he steps out of a dig in which he held a stone up, the second once the first hall has fallen */
 export const SAYS_76 = [[DIG_HELD, 'I hold it up. Then I go.'], [DUG_MOMENTS.fell, 'What I dig in there falls out here.']] as const;
+/** the second dig asks for something else than the first (nobody to send home; he has to stand beside the face): said on the way to it, and read before it opens. Where, not only what: READ-1 went and stood on top of him (the lead, 12-24) */
+export const NO_CATS = 'No cats this time. I just want to sit beside him.';
+/** 4: whoever stands or pushes at the wall that ends the road, so long (s), while the way on is still over the road behind him (wherever it can be said, `near` the wall, the stone is behind) (READ-1; the lead, 12-24) */
+export const DEAD_END = { text: 'Dead end. That cracked stone behind me?', after: 5, near: 110 } as const;
 const HALL_WIDE = 9 * BAY.w;
 
 /** where things stand, for the tests, the stills and the practice hands */
@@ -76,8 +82,8 @@ export function level76Layout(s: Setting): DirectLayout {
     beat(name, next, {
       floors: [rock(x1, x1 + T.over, y0, topOf(h, r) - y0), rock(x1, next, out), lintel(x1 + T.fallen.out[k], out)],
       // (a flag before it on its sill, and one where it ends, under its way out: a lost life never costs a hall; ENG-W6A in the lead's name, 12-24. After the first the next sill's own does it, 210 px on)
-      flags: [{ x: x0 - 90, floor: y0 }, ...(k ? [{ x: x1 + T.flag, floor: out }] : [])], dug: h, pictures: b.pictures!.map((q) => ({ ...q, x: x0 + BAY.w / 2, floor: y0 })),
-      ...(k === 0 ? { says: SAYS_76.map(([on, text]) => ({ x: x0, text, on, story: 'Pokey' as const, ...(on === DUG_MOMENTS.fell ? { after: 3, beforeX: x1 } : {}) })) } : {}),
+      flags: [{ x: x0 - 90, floor: y0 }, ...(k ? [{ x: x1 + T.flag, floor: out }] : [])], dug: h, pictures: b.pictures!.map((q) => ({ ...q, x: x0 + BAY.w / 2, floor: y0, ...(k === 1 ? { hears: NO_CATS } : {}) })),
+      ...(k === 0 ? { says: SAYS_76.map(([on, text]) => ({ x: x0, text, on, story: 'Pokey' as const, ...(on === DUG_MOMENTS.fell ? { after: 3, beforeX: x1 } : {}) })) } : k === 1 ? { says: [{ x: x0 - 200, beforeX: x0 + BAY.w, band: [y0 - 160, y0 + 60] as const, text: NO_CATS, story: 'Pokey' as const, unless: pictureOpens(1) }] } : {}),
     } as Omit<Beat, 'name' | 'x0' | 'x1'>);
     y = out;
   };
@@ -96,6 +102,7 @@ export function level76Layout(s: Setting): DirectLayout {
       ceilings: [{ x: k0, y: up, stones: R.stones }, { x: b, y: up, stones: R.down }],
       cracks: Array.from({ length: R.n }, (_, k) => ({ x0: t + k * R.tile + 2, x1: t + (k + 1) * R.tile - 2, y: up, lands: y })),
       petals: Array.from({ length: R.n }, (_, k) => ({ x: t + (k + 0.5) * R.tile, floor: up, n: 1 })),
+      says: [{ x: k1 - DEAD_END.near, beforeX: k1, band: [y - 100, y + 60], text: DEAD_END.text, story: 'Pokey', after: DEAD_END.after, unless: CEILING_MOMENTS.cracks, look: [k0 + (R.stones.indexOf('c') + 0.5) * CEIL.w, up] }],
     });
     marks.rest = { k0, k1, e }; }
 

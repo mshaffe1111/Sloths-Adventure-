@@ -305,6 +305,10 @@ export interface GeneratedStage {
   faces?: import('./faceStone.ts').FaceLaid[];
   /** the laid halls of the golem (hall.ts; direct/lay.ts Beat.golemHalls, run by pieces/hallPiece.ts) */
   golemHalls?: import('./hall.ts').HallLaid[];
+  /** two worlds on one tree (dream.ts; direct/lay.ts Beat.dreams, run by pieces/dreamPiece.ts) */
+  dream?: import('./dream.ts').DreamLaid;
+  /** the wood of the Night-Wing Monarch (monarch.ts; direct/lay.ts Beat.monarch, run by pieces/monarchPiece.ts; DIRECT-65) */
+  monarch?: import('./monarch.ts').MonarchRow;
   /** the level check's alone (hallView.ts): the shut doors of those halls */
   hallDoors?: import('./puzzleCheck.ts').KitWall[];
   /** the laid cracked tiles (crackTile.ts; direct/lay.ts Beat.cracks, run by pieces/crackPiece.ts) */
@@ -342,6 +346,8 @@ export interface GeneratedStage {
   stonePrints?: import('./stonePrints.ts').StonePrints[];
   /** stones in the floor with a letter in them (slabRow.ts; direct/lay.ts Beat.slabs, run by pieces/slabPiece.ts) */
   slabs?: import('./slabRow.ts').SlabRow[];
+  /** the little ones who do what his voice says, and the moths (woodVoice.ts; direct/lay.ts Beat.woodVoice, run by pieces/woodVoicePiece.ts; ENG-W6BASKET) */
+  woodVoice?: import('./woodVoice.ts').WoodRow;
   /** a slab that comes out of the wall over a hole he keeps falling into (helpSlab.ts; direct/lay.ts Beat.helps, run by pieces/helpSlabPiece.ts) */
   helps?: import('./helpSlab.ts').HelpLaid[];
   /** the rolling head he rides (headRoll.ts; direct/lay.ts Beat.heads, run by pieces/headPiece.ts; ENG-W7HEAD) */

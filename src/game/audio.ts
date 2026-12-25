@@ -183,6 +183,10 @@ class SoundEngine {
   warmQuiet() {
     this.c.warmPhrase();
   }
+  /** the Night-Wing Monarch hums (audio/monarchHum.ts; pieces/monarchPiece.ts; DIRECT-65): asked every step */
+  monarchHums(level: number, close: number, side: number, wings = 0) { this.c.monarchHums({ level, close, side, wings }); }
+  /** the tune sinks as his eyes shut (audio/conductor.ts sinkMusic; DIRECT-65): how far, 0 to 1, every step */
+  sinkMusic(k: number) { this.c.sinkMusic(k); }
   /** a lost life or a put-back: the hum's cues not yet sounded are cut */
   humHold(gameNow: number) {
     this.c.humHold(gameNow);
