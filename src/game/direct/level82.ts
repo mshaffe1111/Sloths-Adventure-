@@ -33,7 +33,7 @@ export function level82Layout(s: Setting): DirectLayout {
   const R: DreamRow = { ...ROAD, both: ROAD.both.slice(1) }, a = part(R, false), z = part(R, true);
   const one = moved({ ...a, hill: undefined, finds: undefined, restless: undefined, awake: [...BEFORE, ...a.awake.filter((q) => q[0] !== 60), FOOT, ...TREE.flatMap((q) => q.awake)], dream: [...a.dream, ...TREE.flatMap((q) => q.dream)], blooms: [...a.blooms, ...TREE.flatMap((q) => q.blooms)] }, FIRST.dx, FIRST.dy), two = moved({ ...z, tapir: undefined }, SECOND.dx, SECOND.dy);
   const all: DreamRow = {
-    dot: { x: FIRST.dx + 800, y: FIRST.dy + 552, at: 0 }, doze: { x: two.hill!.wakes[0] + 600, y: two.hill!.wakes[1], to: two.hill!.wakes[0] + 930, eyes: [two.hill!.wakes[0] + 880, two.hill!.wakes[1] - 330] },
+    dot: { x: FIRST.dx + 800, y: FIRST.dy + 552, at: 0 }, doze: { x: two.hill!.wakes[0] + 600, y: two.hill!.wakes[1], to: two.hill!.wakes[0] + 930, eyes: [two.hill!.wakes[0] + 700, two.hill!.wakes[1] - 320] },
     ...one, both: [...one.both, ...two.both], awake: [...one.awake, [FOOT[0] + SECOND.dx - CROWN, FOOT[1] + SECOND.dy, CROWN, 1800], ...two.awake, /* (room for it beside the door) */ [two.hill!.wakes[0] + 550, two.hill!.wakes[1], 700, 1800]], dream: [...one.dream, ...two.dream], blooms: [...one.blooms, ...two.blooms], fruits: [...one.fruits!, ...two.fruits!], finds: two.finds, restless: two.restless, hill: two.hill,
     trunks: [[FIRST.dx + 6990, FIRST.dy + FOOT[1] - UP - 700, 220, UP + 3000]], mist: one.mist, deep: 640, opens: undefined,
   };
