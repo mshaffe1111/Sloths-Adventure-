@@ -1,0 +1,205 @@
+/**
+ * pieces/alongPiece — BRING HER ALONG (8-5, idea 1; ENG-W5F, 12-24; the lead: "start it"): the offended moth (moth.ts), one of her, and he does not let go when his feet come down. He walks and she flaps over
+ * him; he walks on over an edge and she carries him, sinking; at a low step she heaves him up. But a flick pushes her off, on the ground as in the air: with her in his hands he has no hop to spare. Pushed off
+ * over ground she sits down there, sulks, and hovers where she sat, till he comes for her. A gray trial of its own: the toy of mothPiece.ts knows nothing of it. No stage id, world number or x of its own.
+ */
+import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+import { sound } from '../audio.ts';
+import { FreshThumb } from '../freshThumb.ts';
+import { drawHeroSloth } from '../vectorArt.ts';
+import { kickMoth, MOTH, newMoth, takeMoth, type Moth, type MothRow } from '../moth.ts';
+import { drawMoth, drawPetal, sayWords } from './mothPiece.ts';
+
+/** she hovers so high over a floor (px); his hands reach her from so near across (px); she sulks where she sat so long (s); she heaves him up a step this high at most (px), so fast (s); a fall is over so far
+ *  under the bank he left (px), and he is back so far from its edge (px) */
+export const ALONG = { hover: 128, near: 46, sulks: 1.1, step: 92, heave: 0.3, deep: 330, back: 170, /** he has gone on without her: this far ahead of her (px) she comes after him, never nearer than that by herself, so he always sees her (DIRECT-64) */ trails: 250, /** pushed off over a gap she waits so near the edge of the bank he left (px): one ordinary hop back, and his hands reach her */ edge: 60, /** he jumps to her: coming down so near her (px) he sees her bend toward him, so fast (px/s) */ bends: { from: 210, by: 280 }, /** off an edge she carries him on nearly level so long (s), so fast (px/s), sinking so slowly (px/s); then she can no more (px/s): she has to be worth the two hops he gives up for her */ holds: 1.7, on: 215, sink: 12, tired: 210, /** pushed off she throws him so high: clearly higher than his own two hops (px/s) */ up: 960, /** a petal is his from this near his body or his paws (px) */ petal: 44, /** the picture comes close to him from so far before an edge he walks to with her (px) till so long after (s) */ close: { from: 150, s: 0.55 } } as const;
+const SAYS = ['Sorry!', '...Sorry!', 'SORRY!', 'So sorry!'] as const;
+const BOX = { x0: 0, y0: 0, x1: 0, y1: 0 };
+
+/** she comes from there, but never from so far off that he is past before she is here: from 620 px at most, and never from below */
+export const near = (x: number, y: number, tx: number, ty: number) => { const dy = Math.min(y - ty, -60), d = Math.hypot(x - tx, dy), k = Math.min(1, 620 / d); return { x: tx + (x - tx) * k, y: ty + dy * k }; };
+
+export class AlongPiece implements StagePiece {
+  readonly kind = 'along';
+  readonly layers: readonly PieceLayer[] = ['world', 'front'];
+  readonly m: Moth;
+  /** another part of the level has her now (oneMothPiece.ts): not drawn here */
+  quiet = false;
+  /** how he has her: not, walking under her, hanging from her, or she heaves him up a step */
+  has: 'no' | 'walks' | 'hangs' | 'heaves' = 'no';
+  readonly log: Array<{ t: number; what: 'take' | 'push' | 'off' | 'down' | 'up' | 'fell'; x: number; y: number }> = [];
+  private readonly stood = { x: 0, y: 0, x0: 0, x1: 0 };
+  /** the bank he pushed her off from, or walked off with her: there she comes back to */
+  private left = { y: 0, x0: 0, x1: 0 };
+  readonly home: { x: number; y: number };
+  private sits = -1;
+  /** how fast she flies to where she hovers (px/s): fast as she comes into this part, or he is past before she is there */
+  private pace = 420;
+  private floorY = 0;
+  /** the way she carries him: the way he walked */
+  private dir: -1 | 1 = 1;
+  private ox = 0;
+  private oy = 0;
+  private feet = 0;
+  private up = { t: 0, x0: 0, y0: 0, x: 0, y: 0 };
+  /** s since each petal was his; 0: it hangs there */
+  readonly got: number[];
+  private said: { text: string; t: number } | null = null;
+  /** what SHE says, and has she said it since he left her */
+  private calls: { text: string; t: number } | null = null;
+  private called = false;
+  private readonly fresh: FreshThumb;
+  constructor(host: PieceHost, row: MothRow) { this.home = { x: row.x, y: row.y }; this.m = newMoth({ ...row }); this.fresh = new FreshThumb(host); this.got = (row.petals ?? []).map(() => 0); }
+  hasTheWord(): boolean { return !!this.said || !!this.calls; }
+  busy(): boolean { return this.has === 'hangs' || this.has === 'heaves'; }
+  /** he goes on into another part: he lets go of her */
+  leaves() { this.has = 'no'; this.said = null; this.calls = null; }
+  /** she comes here from (x, y), where she was: over the first bank */
+  comes(x: number, y: number) { this.has = 'no'; this.m.mode = 'home'; const at = near(x, y, this.m.row.x, this.m.row.y); this.m.x = at.x; this.m.y = at.y; this.goes(this.m.row.x, this.m.row.y, 900); }
+  carries(): boolean { return this.has === 'hangs' || this.has === 'heaves'; }
+  holdsHim(): boolean { return this.fresh.holds(); }
+  private note(host: PieceHost, what: AlongPiece['log'][number]['what']) { this.log.push({ t: host.t, what, x: host.player.x, y: host.player.y }); }
+  /** she goes and hovers there */
+  private goes(x: number, y: number, pace = 420) { this.pace = pace; this.home.x = x; this.home.y = y; this.sits = -1; if (this.m.mode !== 'wait') { this.m.mode = 'home'; this.m.t = 0; } else { this.m.mode = 'home'; } }
+  private floorUnder(host: PieceHost, x: number, y: number) { let best: PieceHost['platforms'][number] | null = null; for (const q of host.platforms) if (!q.broken && x > q.x - 10 && x < q.x + q.width + 10 && q.y >= y - 4 && (!best || q.y < best.y)) best = q; return best; }
+  step(dt: number, host: PieceHost) {
+    const p = host.player, m = this.m;
+    if (this.said && (this.said.t += dt) > 1) this.said = null;
+    if (this.calls && (this.calls.t += dt) > 1.2) this.calls = null;
+    (m.row.petals ?? []).forEach((q, k) => { if (this.got[k]) this.got[k] += dt; else if ([50, 104].some((h) => Math.hypot(q.x - p.x, q.y - (p.y - h)) < ALONG.petal)) { this.got[k] = 0.01; host.petal?.(q.x, q.y, this.got.filter((z) => z > 0).length); } });
+    if (p.grounded) {
+      const q = this.floorUnder(host, p.x, p.y);
+      if (q) { this.stood.x = p.x; this.stood.y = p.y; if (q.height > 120) { this.stood.x0 = q.x; this.stood.x1 = q.x + q.width; } }
+      // (she minds, and she wants to be fetched: she keeps to the edge of his picture)
+      const at = p.x - ALONG.trails;
+      if (this.has === 'no' && this.sits < 0 && (m.mode === 'wait' || m.mode === 'home') && m.x < at && this.home.x < at) {
+        const f = this.floorUnder(host, at, this.stood.y - 200);
+        this.goes(at, Math.min(f ? f.y : this.stood.y, this.stood.y) - ALONG.hover);
+        if (!this.called) { this.called = true; this.calls = { text: 'Hmph!', t: -0.6 }; }
+      }
+    } else if (p.y > this.stood.y + ALONG.deep) {
+      // (nothing lost: back on the bank he left, and she is where she was when he left it. A fall is no way to fetch her: DIRECT-64, the lead 12-24)
+      const had = this.has !== 'no', x = Math.max(this.stood.x0 + 110, Math.min(this.stood.x1 - ALONG.back, this.stood.x));
+      this.has = 'no'; this.note(host, 'fell');
+      host.setBack(x, this.stood.y); this.fresh.setBack();
+      if (had || m.mode === 'drop') { /* (down from above, on to his own ground: never from over the gap, or he hops to her and falls again) */ m.x = x + 40; m.y = this.stood.y - 330; this.goes(x + 40, this.stood.y - ALONG.hover, 760); }
+      return;
+    }
+    // (he jumps back to her: she bends toward him)
+    if (this.has === 'no' && this.sits < 0 && (m.mode === 'wait' || m.mode === 'home') && !p.grounded && p.vy > 0 && (m.x - p.x) * p.vx > 0 && Math.abs(m.x - p.x) < ALONG.bends.from && p.y < this.stood.y + 90) { m.x -= Math.sign(m.x - p.x) * Math.min(Math.abs(m.x - p.x), ALONG.bends.by * dt); }
+    if (this.has === 'hangs') {
+      m.t += dt; const ease = (v: number, goal: number, by: number) => (v < goal ? Math.min(goal, v + by) : Math.max(goal, v - by));
+      m.vx = ease(m.vx, this.dir * ALONG.on, 420 * dt); m.vy = ease(m.vy, m.t > ALONG.holds ? ALONG.tired : ALONG.sink, (m.vy > ALONG.sink ? 1400 : 420) * dt); m.x += m.vx * dt; m.y += m.vy * dt;
+      p.jumpsLeft = 1; p.isDoubleJumping = false; p.vx = m.vx; p.vy = -110;
+    } else if (this.has === 'heaves') { this.up.t += dt; p.jumpsLeft = 0; p.vx = 0; p.vy = -110; }
+    else if (this.has === 'walks') {
+      // (over him, dragged a little behind)
+      m.t = 0; m.x += (p.x - p.vx * 0.07 - m.x) * Math.min(1, 14 * dt); m.y += (p.y - MOTH.hang + 5 * Math.sin(host.t * 9) - m.y) * Math.min(1, 16 * dt); m.vx = p.vx * 0.5; m.vy = 0;
+    } else if (m.mode === 'drop') {
+      m.t += dt; m.vy = Math.min(800, m.vy + 2400 * dt); m.vx *= 1 - 3 * dt; m.x += m.vx * dt; m.y += m.vy * dt;
+      const q = this.floorUnder(host, m.x, this.floorY);
+      if (q && m.y >= q.y - MOTH.tall) { m.y = q.y - MOTH.tall; m.vx = m.vy = 0; m.mode = 'bud'; m.t = 0; this.sits = 0; sound.playKnock(); } else if (m.y > this.left.y + 380) this.goes(Math.max(this.left.x0 + 60, Math.min(this.left.x1 - ALONG.edge, m.x)), this.left.y - ALONG.hover);
+    } else if (this.sits >= 0) { if ((this.sits += dt) > ALONG.sulks) this.goes(m.x, m.y + MOTH.tall - ALONG.hover); }
+    else if (m.mode === 'home') {
+      const dx = this.home.x - m.x, dy = this.home.y - m.y, d = Math.hypot(dx, dy), by = Math.min(d, this.pace * dt);
+      // (up out of the gap first, then across: never through rock)
+      const low = m.y > this.home.y + 12 && Math.abs(dx) > 30, k = low ? Math.min(1, by / Math.abs(dy)) : 0;
+      if (low) { m.y += dy * k; m.vx = 0; } else if (d < 3) { m.mode = 'wait'; m.t = 0; m.vx = m.vy = 0; } else { m.x += (dx / d) * by; m.y += (dy / d) * by; m.vx = dx; }
+    } else m.t += dt;
+    // (him, her, and the edge he comes to)
+    const next = this.stood.x1;
+    // (he walks out over the edge and has not noticed: the picture comes close for it)
+    if ((this.has === 'walks' && p.vx > 60 && next - p.x < ALONG.close.from) || (this.has === 'hangs' && m.t < ALONG.close.s)) { BOX.x0 = p.x - 40; BOX.x1 = p.x + 120; BOX.y0 = m.y - 50; BOX.y1 = p.y + 40;
+      // (unless petals hang over this gap: then he has to choose just now, and they and the far edge stay in the picture, both ways up)
+      const over = (m.row.petals ?? []).filter((q, k) => !this.got[k] && q.x > p.x - 60 && q.x < next + 520), far = host.platforms.find((q) => !q.broken && q.height > 120 && q.x > next - 4 && q.x < next + 700);
+      if (over.length) { for (const q of over) { BOX.y0 = Math.min(BOX.y0, q.y - 40); BOX.x1 = Math.max(BOX.x1, q.x + 40); } if (far) { BOX.x1 = Math.max(BOX.x1, far.x + 60); BOX.y1 = Math.max(BOX.y1, far.y + 30); } }
+      host.frame({ ...BOX, wide: over.length ? 2.05 : 1.02, rate: over.length ? 5 : 7 }); return;
+    }
+    BOX.x0 = p.x - 60; BOX.x1 = p.x + 300; BOX.y0 = Math.min(p.y - 190, this.has === 'no' ? p.y - 190 : m.y - 50); BOX.y1 = p.y + 60;
+    if (next - p.x < 420 && next > p.x - 500) BOX.x1 = Math.max(BOX.x1, Math.min(p.x + 640, next + 420));
+    if (this.has === 'no' && Math.abs(m.x - p.x) < 560) { BOX.x0 = Math.min(BOX.x0, m.x - 80); BOX.x1 = Math.max(BOX.x1, m.x + 80); }
+    // (petals ahead: he sees them before he has to choose)
+    (m.row.petals ?? []).forEach((q, k) => { if (!this.got[k] && q.x > p.x - 120 && q.x < p.x + 460) { BOX.y0 = Math.min(BOX.y0, q.y - 34); BOX.x1 = Math.max(BOX.x1, q.x + 40); } });
+    host.frame({ ...BOX, wide: 1.9, rate: 3 });
+  }
+  places(host: PieceHost): boolean {
+    const p = host.player, m = this.m;
+    if (this.has === 'heaves') {
+      const E = this.up, u = Math.min(1, E.t / ALONG.heave), v = 1 - (1 - u) * (1 - u);
+      p.x = E.x0 + (E.x - E.x0) * u * u; p.y = E.y0 + (E.y - E.y0) * v; p.vx = 0; p.vy = 0; m.x = p.x; m.y = p.y - MOTH.hang;
+      if (u >= 1) { p.y = E.y - 3; p.vy = 60; p.vx = 120 * this.dir; this.has = 'walks'; }
+      return true;
+    }
+    if (this.has === 'walks') {
+      if (!p.grounded) {
+        if (p.vy < -150) return this.push(host, true);
+        const q = this.floorUnder(host, p.x, p.y);
+        // (only a step down: she comes down with him)
+        if (q && q.y - p.y < ALONG.step) return false;
+        if (p.vy > 60) { this.has = 'hangs'; this.dir = p.vx < 0 ? -1 : 1; takeMoth(m, p.vx, 0); m.vx = p.vx; this.ox = p.x - m.x; this.oy = p.y - MOTH.hang - m.y; this.feet = p.y; this.note(host, 'off'); return true; }
+        return false;
+      }
+      // (a step in his way: she heaves him up)
+      const way = host.steer ?? 0, q = way ? host.platforms.find((z) => !z.broken && z.y < p.y - 6 && z.y > p.y - ALONG.step && z.y + z.height > p.y - 8 && (way > 0 ? p.x > z.x - 26 && p.x < z.x + 4 : p.x < z.x + z.width + 26 && p.x > z.x + z.width - 4)) : undefined;
+      if (q) this.dir = way > 0 ? 1 : -1;
+      if (q) this.heave(host, way > 0 ? q.x + 24 : q.x + q.width - 24, q.y);
+      return !!q;
+    }
+    if (this.has === 'hangs') {
+      if (p.isDoubleJumping && p.jumpsLeft === 0) return this.push(host, false);
+      const k = Math.exp(-MOTH.swing / 30); this.ox *= k; this.oy *= k;
+      const x = m.x + this.ox, y = m.y + MOTH.hang + this.oy, was = this.feet;
+      for (const q of host.platforms) {
+        if (q.broken || x < q.x - 18 || x > q.x + q.width + 18) continue;
+        // (his feet come down, and he keeps hold of her)
+        if (x >= q.x + 8 && x <= q.x + q.width - 8 && y >= q.y - 2 && was <= q.y + 14) { this.has = 'walks'; p.x = x; p.y = q.y - 3; p.vx = m.vx; p.vy = 60; this.note(host, 'down'); return false; }
+        // (at the lip she heaves him up on to it)
+        if (y > q.y - 3 && y - 60 < q.y + q.height) {
+          const left = x < q.x + q.width / 2;
+          // (only the face he comes to: not the edge he has just walked off)
+          if ((left ? this.dir < 0 : this.dir > 0) || (left ? x >= q.x + 8 : x <= q.x + q.width - 8)) continue;
+          if (y - q.y < 118) { this.heave(host, left ? q.x + 26 : q.x + q.width - 26, q.y); return true; }
+          m.x = (left ? q.x - 18 : q.x + q.width + 18) - this.ox; m.vx = 0;
+        }
+      }
+      this.feet = y; p.x = m.x + this.ox; p.y = y; p.vx = m.vx; p.vy = 0;
+      return true;
+    }
+    // (his hands close by themselves, walking under her or in the air)
+    if ((m.mode === 'wait' || m.mode === 'home') && this.sits < 0 && Math.abs(p.x - m.x) < ALONG.near && Math.abs(p.y - MOTH.hang - m.y) < 74) {
+      this.called = false; this.calls = null;
+      m.mode = 'held'; m.t = 0; this.note(host, 'take'); sound.playKnock();
+      if (p.grounded) { this.has = 'walks'; return false; }
+      this.has = 'hangs'; this.dir = p.vx < -40 ? -1 : 1; takeMoth(m, p.vx, p.vy); m.vx = p.vx; this.ox = p.x - m.x; this.oy = p.y - MOTH.hang - m.y; this.feet = p.y;
+      return true;
+    }
+    return false;
+  }
+  private heave(host: PieceHost, x: number, y: number) { const p = host.player; this.has = 'heaves'; this.up = { t: 0, x0: p.x, y0: p.y, x, y }; this.note(host, 'up'); }
+  /** his flick: he goes up, she goes down */
+  private push(host: PieceHost, ground: boolean): false {
+    const p = host.player, m = this.m, steer = host.steer ?? 0;
+    this.left = { y: this.stood.y, x0: this.stood.x0, x1: this.stood.x1 };
+    this.has = 'no'; this.floorY = ground ? this.stood.y - 6 : p.y; kickMoth(m); m.bud = -1; if (ground) m.vx = -120 * (steer || 1);
+    host.toss?.(ALONG.up, steer * (ground ? 120 : MOTH.over)); p.jumpsLeft = 0;
+    this.said = { text: SAYS[Math.min(SAYS.length - 1, m.kicks - 1)], t: 0 }; this.note(host, 'push'); sound.playKnock();
+    return false;
+  }
+  respawn() { this.has = 'no'; this.fresh.setBack(); this.goes(this.stood.x + 60, this.stood.y - ALONG.hover); }
+  drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
+    if (this.has === 'no') return false;
+    const p = host.player, walks = this.has === 'walks' || (this.has === 'hangs' && this.m.t < 1);
+    // (gray: arms up, and he bobs and leans as he goes)
+    ctx.save();
+    if (walks && Math.abs(p.vx) > 20) { const b = Math.abs(Math.sin(host.t * 13)); ctx.translate(p.x, p.y); ctx.rotate(0.07 * Math.sin(host.t * 13)); ctx.translate(-p.x, -p.y - 5 * b); }
+    drawHeroSloth(ctx, { ...p, hanging: true, grounded: false }, host.t);
+    ctx.restore();
+    return true;
+  }
+  draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
+    if (layer === 'world') { (this.m.row.petals ?? []).forEach((q, k) => drawPetal(ctx, q.x, q.y, this.got[k], host.t + k, 1.6)); if (!this.quiet) drawMoth(ctx, this.m, host.t, this.has !== 'no', host.player.x); }
+    else { if (this.said) sayWords(ctx, this.said, host); if (this.calls && this.calls.t >= 0 && !this.quiet) sayWords(ctx, this.calls, host, { x: this.m.x, y: this.m.y - 52 }); }
+  }
+}
+
+export const ALONG_PIECE: PieceKind = { id: 'along', start: (stage, host) => (stage.moths?.length === 1 && stage.moths[0].along ? new AlongPiece(host, stage.moths[0]) : null) };

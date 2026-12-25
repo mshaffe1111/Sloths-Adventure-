@@ -1,0 +1,4 @@
+whole react 300 upright: OVER, 4 petals in 68.1 s, petals 4, misses 0 (none)
+whole react 300 sideways: OVER, 4 petals in 66.3 s, petals 4, misses 0 (none)
+whole react 300 upright: OVER, 4 petals in 67.4 s, petals 4, misses 0 (none)
+whole react 300 sideways: OVER, 4 petals in 66.4 s, petals 4, misses 0 (none)

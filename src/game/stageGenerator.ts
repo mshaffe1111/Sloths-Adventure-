@@ -386,6 +386,9 @@ export interface GeneratedStage {
   grows?: readonly string[];
   /** nothing of its world's own hangs, drifts or shades before the picture (direct/lay.ts DirectLayout.bareAir) (DIRECT-68) */
   bareAir?: true;
+  /** THE OFFENDED MOTH (moth.ts; pieces/mothPiece.ts runs and draws it; ENG-W5F) */
+  moths?: readonly import('./moth.ts').MothRow[];
+  greatMoth?: import('./moth.ts').GreatMoth;
   /** A ROOM WITH ITS OWN LIGHT, its whole view painted by its piece: the world's sky is not drawn under it, and none of its haze, hanging leaves or edge shade is laid over it (7-10: upright they lay brown over the giant and over his one line; DIRECT-65) */
   ownLight?: true;
   /** it has no door: a piece of it says when it is over (StagePiece.ends); its exit is only the place the way leads to */
