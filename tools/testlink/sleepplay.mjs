@@ -4,6 +4,7 @@
  * --with <file.js>: that script is put into the page after the way is chosen (other paint over the same play); --sharp 2: pictures at a phone's sharpness.
  * --paint: the painted page (build.py --toy w87p).
  * app=<port>: in the game itself on a dev server there (npx vite --port <port>), with no page built.
+ * --id 8-7: (with app=) the level itself in its place, not the toy; --card: and on to the card at its end, with its stars.
  * The hand is sleephand.ts's; what it sees of them is `--hand` s old, and its thumb goes once it has made up its mind, a little later still.
  */
 import fs from 'node:fs';
@@ -21,7 +22,7 @@ await new Promise((r) => srv.listen(0, '127.0.0.1', r));
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
 await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) => !(argv.includes('--upright') || argv.includes('--sideways')) || argv.includes(`--${n}`)).map(async ([name, width, height]) => {
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: +opt('sharp', 1), isMobile: true, hasTouch: true }), page = await ctx.newPage(); page.on('pageerror', (e) => console.log(name, 'PAGE ERROR', e.message));
-  if (app) { await ctx.route(/script\.google\.com/, (q) => q.abort()); await page.addInitScript((easy) => { localStorage.setItem('sloth_difficulty', easy ? 'easy' : 'normal'); }, argv.includes('--easy')); await page.goto(`http://127.0.0.1:${app}/?lessons=off&layout=0${argv.includes('--query') ? `&${opt('query')}` : ''}`, { timeout: 90000 }); await page.waitForFunction(() => typeof window.__play === 'function', null, { timeout: 90000 }); await page.waitForTimeout(800); await page.evaluate(() => { window.__toy = { engine: () => (typeof window.__engine === 'function' ? window.__engine() : window.__engine ?? null) }; window.__play('8-70', 1); }); }
+  if (app) { await ctx.route(/script\.google\.com/, (q) => q.abort()); await page.addInitScript((easy) => { localStorage.setItem('sloth_difficulty', easy ? 'easy' : 'normal'); }, argv.includes('--easy')); await page.goto(`http://127.0.0.1:${app}/?lessons=off&layout=0${argv.includes('--query') ? `&${opt('query')}` : ''}`, { timeout: 90000 }); await page.waitForFunction(() => typeof window.__play === 'function', null, { timeout: 90000 }); await page.waitForTimeout(800); await page.evaluate(() => { window.__toy = { engine: () => (typeof window.__engine === 'function' ? window.__engine() : window.__engine ?? null) }; }); await page.evaluate((id) => window.__play(id, 1), opt('id', '8-70')); }
   else await page.goto(`http://127.0.0.1:${srv.address().port}/`); await page.waitForFunction(() => window.__toy?.engine()?.player && window.__toy.engine().pieces?.some((q) => q.kind === 'sleepwalk') && window.__toy.engine().gameTime > 0.2, null, { timeout: 60000 });
   if (!app && argv.includes('--easy')) { await page.tap('.ft-chip'); await page.waitForTimeout(150); await page.getByText('Normal', { exact: true }).tap(); await page.waitForTimeout(400); }
   if (way && !app) { await page.tap('.ft-chip'); await page.waitForTimeout(150); await page.getByText({ ground: 'The ground', meet: 'The meeting', bridge: 'The bridge alone', five: 'The tree with five', six: 'The tree with six', tree: 'The tree', level: argv.includes('--paint') ? 'The whole level' : 'Both together', door: 'The slow one' }[way] ?? way, { exact: true }).tap(); await page.waitForTimeout(500); }
@@ -51,6 +52,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
   }
   await lift(); const s = await S(); await page.waitForTimeout(1300); await page.screenshot({ path: path.join(out, `${name}-end.png`) });
   const whole = (await page.evaluate(() => window.__toy.engine().gameTime)) - 1.3, log = await page.evaluate(() => window.__toy.engine().pieces.find((q) => q.kind === 'sleepwalk').run.log);
+  if (argv.includes('--card')) { await page.waitForTimeout(14000); await page.screenshot({ path: path.join(out, `${name}-card.png`) }); console.log(`  ${name}: ${await page.evaluate(() => JSON.stringify({ star: window.__toy.engine().pieces.map((q) => q.star), over: window.__toy.engine().isGameOver, saved: localStorage.getItem('sloth_lvl_8-7') }))}`); }
   console.log(`${name}, hand ${late} s${argv.includes('--easy') ? ', Easy' : ''}: ${s.done ? 'HOME' : 'NOT DONE'} at ${s.t.toFixed(1)} s, the whole round ${whole.toFixed(0)} s, ${log.filter((e) => e.what === 'falls').length} fell, ${log.filter((e) => e.what === 'takes').length} bridges, longest without a move ${longest.toFixed(1)} s`);
   if (!s.done || whole > opt('long', 130)) console.log('   the trail:\n    ', trail.map((q) => q[1]).join('\n     '));
   console.log('  ', log.filter((e) => !['on', 'off'].includes(e.what)).map((e) => `${e.t.toFixed(1)} ${e.what}${e.who ?? ''}${e.n !== undefined ? `/${e.n}` : ''}`).join(', '));

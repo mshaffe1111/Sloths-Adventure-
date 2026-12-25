@@ -41,6 +41,7 @@ export class SleepwalkPiece implements StagePiece {
   private declare land_: GroundWalk | null; private declare tree: { run: Sleepwalk; ids: number[]; n: number } | null; private declare inside: number;
   /** he has brought all seven home to their door himself: nobody is left for the fireflies to fetch (what the level's own star is for) */
   get allSeven(): boolean { const w = this.land_?.walkers; return !!w?.length && w.every((q) => q.how === 'home'); }
+  /** (StagePiece.star) */ get star(): boolean { return this.allSeven; }
   /** at their door Dot counts them again: so many said, how long ago; how many sat there, as she counted the last of them */
   private declare count2: { n: number; t: number }; /** where he stood when they leaned on him */ private leanX = 0;
   /** whose need he is told of: when they are in at the door, the tree's */

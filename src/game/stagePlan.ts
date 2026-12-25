@@ -41,6 +41,11 @@ export interface StageSpec {
   gathers?: 'petals';
   /** what he is here to do where nothing is counted, for the goal card ("This stage: find what Dot left you"). Unset, the words of its kind (goalInfo.ts DIST) */
   end?: string;
+  /** no clock behind it: the third star is not for a run (rules.ts calculateLevelStars) but for what the level itself can give, which its piece says (StagePiece.star); no piece says so: for hearts and
+   *  lives alone. For a level that is quiet or slow on purpose (the lead, 12-25) */
+  untimed?: true;
+  /** no trail in the HUD (types.ts LevelConfig.noTrail) */
+  noTrail?: true;
 }
 
 const S = (type: StageSpec['type'], name: string, desc?: string, goal?: number): StageSpec => ({ type, name, desc, goal });
@@ -196,7 +201,8 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     S('sprint', 'Lantern Run', 'Carry the firefly jar through the dark treetops.'),
     S('vine_runner', 'Next Branch', 'Next branch, then the one after.'),
     S('sprint', 'Glide by Moonlight', 'Glide from tree to tree by moonlight.'),
-    S('ascent', 'The Tallest Tree', 'Climb the tallest tree to see the way ahead.'),
+    // (direct/level87.ts: it ends by itself, when Dot is in bed with the seven)
+    { ...S('stealth', 'The Tallest Tree', 'Get the little sleepwalkers home to bed.'), travel: 'stay', end: 'get them all to\u00a0bed', untimed: true, noTrail: true, asides: false },
     S('purge', 'Night Hunters', 'Drive off the night hunters.'),
     S('gauntlet', "Monarch's Wood", "Fight through the Monarch's wood and reach the shrine."),
   ],

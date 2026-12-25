@@ -356,6 +356,8 @@ export function generateAllLevels(): LevelConfig[] {
 
       // (a count the stage's design sets, StageSpec.count: the goal is that, and gen2 lays its own animals, no top-up; LevelConfig.countSet)
       if (spec?.count !== undefined) targetCount = spec.count;
+      // (no clock behind it: StageSpec.untimed)
+      if (spec?.untimed) timeLimit = 0;
 
       // Check persisted progress
       let unlocked = world.id === 1 && miniIndex === 1;
@@ -396,6 +398,7 @@ export function generateAllLevels(): LevelConfig[] {
         bestTime,
         ...(travel ? { travel } : {}),
         ...(spec?.asides === false ? { asides: false as const } : {}),
+        ...(spec?.noTrail ? { noTrail: true as const } : {}),
         ...(objType === 'boss_lair' && world.lair ? { goalWords: world.lair.goalWords } : {}),
       });
     });
