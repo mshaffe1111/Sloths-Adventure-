@@ -100,19 +100,33 @@ def rows(h, ys, cs): t = np.arange(h); return np.stack([np.interp(t, [y * H for 
 # (the light stands where the trunks' gaps are seen over the ground of the level, sideways: rows .5 to .67 of the far strip)
 SKY = ([-.36, .08, .30, .46, .56, .67, .96], [(66, 78, 110), (86, 100, 133), (130, 143, 166), (196, 201, 198), (244, 240, 212), (240, 235, 208), (140, 146, 164)])
 MIST = np.array((200, 204, 210), float)
-def far(wood, W=3200):
+def far(wood, W=2134):  # (2100 to 2800 wide: stageBackdrops.test.ts)
     grain = np.random.default_rng(1).uniform(-.8, .8, (H, W, 1)); c = to(np.repeat(rows(H, *SKY)[:, None, :], W, axis=1) + grain).convert('RGBA')
     # (one row of them only: a second, nearer one stood in all the gaps and shut the light out)
-    for n, lo, hi, foot, shift, turn in [(3, (150, 160, 180), (184, 191, 203), .725, 300, True)]:
+    for n, lo, hi, foot, shift, turn in [(2, (150, 160, 180), (184, 191, 203), .725, 300, True)]:
         w = W // n; h = round(H * w / wood.width); s = wood.resize((w, h), Image.LANCZOS); s = tint(ImageOps.mirror(s) if turn else s, lo, hi, .97); y = int(H * foot - h * .97); t = Image.new('RGBA', c.size)
         for i in range(-1, n + 1): t.paste(s, (i * w + shift % w, y))
         a = np.array(t); under = a[y + h - 5, :, :3].mean(axis=0); a[y + h - 4:, :, :3] = under; a[y + h - 4:, :, 3] = 255; c = Image.alpha_composite(c, Image.fromarray(a))
         yy = np.arange(H)[:, None] / H; f = np.zeros((H, W, 4)); f[..., :3] = MIST; f[..., 3] = 150 * np.clip(1 - np.abs(yy - foot - .01) / .08, 0, 1) ** 1.3; c = Image.alpha_composite(c, to(f))
     return c.convert('RGB')
-def sky(W=3200, h=513):
+def sky(W=2134, h=513):
     ys, cs = SKY; g = rows(h, [(y * H + h - .05 * H) / H for y in ys], cs); a = np.zeros((h, W, 4)); a[..., :3] = g[:, None, :] + np.random.default_rng(2).uniform(-.8, .8, (h, W, 1)); a[..., 3] = 255 * np.clip((h - 1 - np.arange(h)) / (.05 * H), 0, 1)[:, None]; return to(a)
+# (the lead, 12-24: behind the big banyan, upright, it was all dark: two gaps between the flutes of its trunk, as its own roots leave them)
+GAPS = [([(2190, 800), (2176, 846), (2163, 902), (2153, 960), (2141, 1030), (2126, 1110)], [(2190, 800), (2193, 850), (2188, 905), (2181, 965), (2176, 1035), (2166, 1110)]),
+        ([(2264, 712), (2254, 772), (2250, 840), (2243, 905), (2241, 975), (2231, 1040), (2218, 1110)], [(2264, 712), (2272, 768), (2286, 836), (2291, 912), (2303, 985), (2307, 1045), (2322, 1110)])]
+ROOTS = [([(2266, 730), (2262, 800), (2269, 870), (2264, 940), (2272, 1010), (2268, 1060), (2275, 1112)], 7), ([(2272, 1000), (2284, 1050), (2300, 1112)], 5)]  # (a root hangs through the wide one)
+def smooth(p, n=60):
+    from scipy.interpolate import CubicSpline
+    a = np.array(p, float); t = np.linspace(0, 1, len(a)); u = np.linspace(0, 1, n); return [tuple(q) for q in np.stack([CubicSpline(t, a[:, i])(u) for i in (0, 1)], 1)]
+def gaps(wood):
+    k = 3; x0, x1, y0, y1 = 2100, 2340, 700, 1120; box = wood.crop((x0, y0, x1, y1)); m = Image.new('L', (box.width * k, box.height * k)); e = m.copy(); dm, de = ImageDraw.Draw(m), ImageDraw.Draw(e)
+    for l, r in GAPS:
+        L, Q = [[((x - x0) * k, (y - y0) * k) for x, y in smooth(q)] for q in (l, r)]; dm.polygon(L + Q[::-1], fill=255); de.line(L, fill=255, width=9); de.line(Q, fill=255, width=9)
+    for q, w in ROOTS: dm.line([((x - x0) * k, (y - y0) * k) for x, y in smooth(q)], fill=0, width=w * k, joint='curve')
+    m, e = [np.array(q.resize(box.size, Image.LANCZOS)) / 255.0 for q in (m, e)]; a = np.array(box).astype(float); fade = np.clip((y1 - y0 - 1 - np.arange(box.height)) / 40, 0, 1)[:, None]  # (they end in the mist of the ground)
+    m, e = m * fade, e * fade; a[..., 3] *= 1 - m * (1 - e); a[..., :3] = a[..., :3] * (1 - e[..., None]) + np.array((14, 16, 24)) * e[..., None]; a[..., 3] = np.maximum(a[..., 3], 255 * e * (m > 0)); wood = wood.copy(); wood.paste(to(a), (x0, y0)); return wood
 def mid(wood):
-    a = np.array(tint(wood, (44, 47, 68), (194, 200, 209), .84)).astype(float); k = .30 * np.clip(1 - np.abs(np.arange(H) / H - .76) / .17, 0, 1)[:, None, None]; a[..., :3] += (MIST - a[..., :3]) * k; return to(a)
+    a = np.array(tint(gaps(wood), (44, 47, 68), (194, 200, 209), .84)).astype(float); k = .30 * np.clip(1 - np.abs(np.arange(H) / H - .76) / .17, 0, 1)[:, None, None]; a[..., :3] += (MIST - a[..., :3]) * k; return to(a)
 
 if __name__ == '__main__':
     out, stem = sys.argv[1], (sys.argv[2:] + ['w8gray'])[0]; os.makedirs(out, exist_ok=True); w = crowned()
