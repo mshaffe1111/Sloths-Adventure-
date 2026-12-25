@@ -97,7 +97,7 @@ function leafed(c: C, s: Pretender, t: number, froze: boolean, q: number) {
   strip(c, 'c-tail', (u) => [-26 - 34 * u, -13 - 12 * u * u + Math.sin(t * (froze ? 1.5 : 6) + u * 2) * 4 * u], 0.9);
   c.save(); c.scale(1, 1 - 0.42 * low); put(c, Math.floor(s.feet) & 1 ? 'c-b' : 'c-a'); c.restore();
   if (!froze) { const [nx, ny] = PARTS['c-a'].neck as P2; c.save(); c.translate(nx, ny + 8); head(c, 'c', { open: 1, x: Math.sin(t * 5), y: 0.2, time: t }); c.restore(); c.save(); c.translate(-2, -14 - q * 0.4); canopy(c, H - 10, 26); c.restore(); }
-  else { c.save(); c.translate(2, 0); for (const e of [-1, 1]) { c.fillStyle = INK; c.beginPath(); c.moveTo(16 + e * 10 - 8, -H + 5); c.lineTo(16 + e * 13, -H - 22); c.lineTo(16 + e * 10 + 8, -H + 6); c.fill(); c.fillStyle = '#d8c096'; c.beginPath(); c.moveTo(16 + e * 10 - 5, -H + 5); c.lineTo(16 + e * 12.6, -H - 16); c.lineTo(16 + e * 10 + 5, -H + 6); c.fill(); } canopy(c, H, 2); c.restore(); for (const k of [0, 0.5]) zed(c, 30, -H - 24, 10, (t * 0.5 + k) % 1); }
+  else { c.save(); c.translate(2, 0); for (const e of [-1, 1]) { c.save(); c.translate(15 + e * 12, -H + 7); c.rotate(e * 0.16); for (const [q, f] of [[0, INK], [2, '#d8c096'], [5, '#7d5658']] as const) { c.fillStyle = f; c.beginPath(); c.moveTo(-10 + q, 0); c.quadraticCurveTo(-9 + q, -20, e * 2, -32 + q * 1.7); c.quadraticCurveTo(9 - q, -20, 10 - q, 0); c.fill(); } c.restore(); } canopy(c, H, 2); c.restore(); for (const k of [0, 0.5]) zed(c, 30, -H - 24, 10, (t * 0.5 + k) % 1); }
 }
 /** on her back, belly up, her head up; or a ball, as he rolls her */
 function over(c: C, who: Who, b: Beast, t: number, hat?: readonly [string, string]) {
