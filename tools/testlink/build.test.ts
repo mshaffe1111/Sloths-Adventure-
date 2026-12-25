@@ -267,6 +267,7 @@ test('a toy page that asks for a swapped picture fails with its name, and one th
 });
 test('no picture is on both lists: what a toy shows (TOY_PAINTED) is never called gray on purpose; and every name there is a picture we have', () => {
   const cfg = fs.readFileSync(new URL('./vite.testlink.config.ts', import.meta.url), 'utf8'), list = JSON.parse(fs.readFileSync(new URL('./toyblank.json', import.meta.url), 'utf8')) as { toys: Record<string, Record<string, string[]>> }, line = cfg.split('\n').find((l) => l.startsWith('const TOY_PAINTED'))!;
+  const keeps = new Function(`${cfg.split('\n').find((l) => l.startsWith('const TOY_KEEPS'))!} return TOY_KEEPS;`)() as RegExp; assert.ok(keeps.test('/x/src/assets/pickups/petal.webp'));
   const painted = new Function(`${line.replace(': Record<string, RegExp>', '')} return TOY_PAINTED;`)() as Record<string, RegExp>; assert.ok(painted.w89.test('/x/src/assets/w8/cubs.webp'));
-  for (const [t, why] of Object.entries(list.toys)) for (const [reason, names] of Object.entries(why)) { assert.ok(reason.length > 20, `${t}: say why`); for (const n of names) { assert.ok(fs.existsSync(new URL(`../../src/assets/${n}`, import.meta.url)), `${t}: no picture ${n}`); assert.ok(!painted[t]?.test(`/src/assets/${n}`), `${t}: ${n} is on both lists`); } }
+  for (const [t, why] of Object.entries(list.toys)) for (const [reason, names] of Object.entries(why)) { assert.ok(reason.length > 20, `${t}: say why`); for (const n of names) { assert.ok(fs.existsSync(new URL(`../../src/assets/${n}`, import.meta.url)), `${t}: no picture ${n}`); assert.ok(!painted[t]?.test(`/src/assets/${n}`) && !keeps.test(`/src/assets/${n}`), `${t}: ${n} is on both lists`); } }
 });
