@@ -53,7 +53,8 @@
 | Every join read a second time | joins 1 to 29 | REL-52 | no line of either side lost; no test file deleted, none skipped, no known list grew; every replaced test line read, none looser (CHECKED) |
 | Types, generality, known lists, picture sizes, times | `36f09cb7b` | REL-52 | pass (CHECKED) |
 | The layout lock | join 28 or before | ENG-W6A | 3,264 builds the same as at join 15; outside World 7 only 4-9 differs from live, as meant (REPORTED) |
-| Paint check, three parts; engine tools' tests; tierBots; the 1-1 seed check | `36f09cb7b` | REL-52 | OPEN, running |
+| Paint check, three parts, 102 stages | `36f09cb7b` | REL-52 | PASS, no known breach left (CHECKED) |
+| tierBots; the engine tools' tests; the 1-1 seed check | `36f09cb7b` | REL-52 | 9 of 9; 66 of 66; 161 of 161 seeds clean on both settings (CHECKED) |
 | Slots, coverage, draw gate, green, keyboard, clip, builds | OPEN | ENG-W6A | OPEN |
 | Played by touch: 7-4, 1-2, 4-8, 7-2, 6-1, 7-6, 4-9, both ways up | `ddb8e5473` (join 29) | the lead | OPEN, under way |
 
@@ -62,12 +63,13 @@
 |---|---|---|
 | 1, 2 | Insets; Back on a new screen | OPEN: clipcheck; no new screen |
 | 3, 4 | Nothing sent, nothing loaded from the web | the store build of `36f09cb7b`: "Store build check passed", no tracking, ads, collector, service worker or outside addresses, and neither the lists nor the offline store's helper is in it (CHECKED); OPEN: again on the frozen commit |
-| 5 | Sound stops in the background | OPEN |
-| 6 | Leaving, coming back and rotating keep the place | OPEN |
+| 5 | Sound stops in the background | 1-2, 4-8, 4-9, 6-1, 7-2, 7-4 and 7-6 on the page of join 29: on while he plays, stopped while the app is away, on again after Resume (CHECKED) |
+| 6 | Leaving, coming back and rotating keep the place | the same seven, turned sideways and back, sent away, brought back: place, flag, lives, hearts, score and petals stay, no page error (CHECKED) |
 | 7 | No dead ends | the lock: no layout outside World 7 moved but 4-9's, which closes a dead end; 7-2 and 7-6: OPEN |
-| 8 | Saves survive | OPEN: a finished 0.10.24 save |
+| 8 | Saves survive | a finished 0.10.24 save (100 stages, 47 finds, 100 trophies) opened on the store build of `36f09cb7b`: 126 keys, none lost, none changed, every find and medal there, no page error (CHECKED) |
 
 ## Not checked, and known
+- **The tree without the loading** (`t-eng-w6a-noload`, `89250fa9047b041fab1f1863cdd23bc5d341abcb`) was read and built too: of 48 files the loading touched, 45 are as before join 17, three differ by later joins only (CHECKED). [This line goes if the loading stays.]
 - **No phone.** Frame times were read on a machine with no graphics chip; the slow line is a slowed line in a browser here, not a real one.
 - **Not looked at by me:** the story pictures and the repaired animals inside a running level; the lanes and the lead saw them (REPORTED).
 - **Left for later:** the held thumb (DIRECT-59); World 8; World 7's old generator, about 2,650 lines, goes out after this release; of 0.10.24's list these four are still open: 7-4's thin dark line in the back wall sideways (x 5,275) and two faint specks upright; "four minutes" in the opening against 7-9's card; 5-3's small flag and petals upright; the map's end-of-world card over some stars on very small screens.

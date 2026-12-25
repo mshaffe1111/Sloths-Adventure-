@@ -1,0 +1,4 @@
+map: World 7 of 10 | WORLD 7 OF 10 Ancient Ruins 10 of 10 cleared 20/30
+satchel: {"Trophies":{"gotMedals":99,"medals":99,"openFinds":0,"finds":0},"Finds":{"gotMedals":0,"medals":0,"openFinds":48,"finds":48}}
+keys 126 gone [] changed [] added [ 'sloth_story_flags_v2' ]
+page errors []
