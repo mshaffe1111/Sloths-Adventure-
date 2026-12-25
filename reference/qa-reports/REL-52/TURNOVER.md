@@ -1,9 +1,10 @@
-# REL-52, the release lane: turnover note (12-25, 5:24 PM ET)
+# REL-52, the release lane: turnover note (12-25, 6:59 PM ET)
 
 ## Where things stand
-- **Live: 0.10.25**, PR #102, main `f4ea3b3b5d093c174d96db1c55388dc966ad3fb5`, website live 3:27 PM, APK `sloths-adventure-0.10.25-70.apk`.
-- **Next: 0.10.26, "Three stars at the top"**, frozen at `d19f04f2c11a4179a9777834a4b73b4758993401` on `t-eng-w6a-26`. Nobody pushes to that branch until it is merged. My second read: YES. Its full run on GitHub is 51855490143; as I write it is not finished and has no red.
-- The text of its pull request is ONE file, ENG-W6A's: `reference/qa-reports/ENG-W6A/PR-0.10.26.md` on `t-eng-w6a` (built on my draft, which is dead). The lead opens it, on Matt's word; Matt merges with "Create a merge commit".
+- **Live: 0.10.26, "Three stars at the top"**, PR #103, main `b1670be5fa1bc4610ffd698127ad79426233b890` (its tree is the tested `d19f04f2c`), merged 6:09 PM, APK `sloths-adventure-0.10.26-71.apk` 6:13 PM, website 6:57 PM. All green.
+- **0.10.25** the same day: PR #102, website 3:27 PM, APK `sloths-adventure-0.10.25-70.apk`.
+- The text of 0.10.26 is one file, ENG-W6A's: `reference/qa-reports/ENG-W6A/PR-0.10.26.md` on `t-eng-w6a`.
+- **Next:** nothing is open in this lane. Second reader of the next joined tree, on the lead's word.
 
 ## What the release lane does after the merge, in this order
 1. `git fetch origin main`; main's tree must be the frozen commit's tree (`git rev-parse <hash>^{tree}` of both).
