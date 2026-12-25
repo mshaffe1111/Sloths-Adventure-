@@ -1144,6 +1144,12 @@ export class GameEngine {
     },
     shownBefore: (what) => { const was = e.shown.has(what); e.shown.add(what); return was; },
     wins: (points = 0) => { if (!this.fightWon) this.runScore += points; this.fightWon = true; }, // (DIRECT-65: a boss's level won by a piece)
+    hands: (mine) => { // (ENG-W6LEAF)
+      const s = e.input.state, down = s.down, flick = s.jumpPressed, pulled = (e.input.glass?.takePull() ?? false) || (down && !e.handsDown) || flick;
+      e.handsDown = down;
+      if (mine) s.down = s.jumpPressed = false;
+      return { held: s.jumpHeld || (e.input.glass?.on ?? 0) > 0, pull: pulled };
+    },
     toss: (up, vx) => {
       e.player.vy = -up;
       if (vx !== undefined) e.player.vx = vx;
@@ -1257,6 +1263,9 @@ export class GameEngine {
   private readonly spireCtx = new SpireCtx();
   /** Meeca's thought cloud: her box and the way ahead of her it keeps off (the law, D10), reused every frame; and where it was drawn last (for the tests) */
   private mcLaw = { body: { x0: 0, y0: 0, x1: 0, y1: 0 }, ahead: { x0: 0, y0: 0, x1: 0, y1: 0 }, facing: 1 as 1 | -1 };
+  /** (ENG-W6LEAF, stick.ts) he has a thing in his hands; and was down held as they were last read */
+  private handsFull = false;
+  handsDown = false;
   private mcProbe: AheadProbe = { px: 0, py: 0, pw: 0, ph: 0, zoom: 1, camX: 0, camY: 0, cssW: 0, cssH: 0, facing: 1, climbing: false, grounded: true, vy: 0, gliding: false };
   mcThoughtBox: { x: number; y: number; w: number; h: number } | null = null;
   /** Meeca's stage (5-M, meecaPlay.ts): she is the player, on his physics, with no fighting and no Dot */
@@ -2740,6 +2749,7 @@ export class GameEngine {
     if (this.quietPlaces) this.stepQuietPlace(dt);
     if (this.pieces.length) {
       stepPieces(this.pieces, dt, this.pieceHost);
+      this.handsFull = this.pieces.some((q) => q.inHands?.()); // (ENG-W6LEAF)
       // (ENG-SWIM: he shakes himself dry: a moment a line may wait on, Dot's, who is beside him)
       if (this.openW && this.openW.shakeT >= 0 && !this.moments.includes(WATER_SHAKE)) this.moments.push(WATER_SHAKE);
       this.humStep();
@@ -3688,7 +3698,7 @@ export class GameEngine {
         // and a piece's rising air, 4-6's wake, pieces/divePiece.ts lifts)
         const lift = (this.currentStage.config.worldIndex === 9 && ventLift(this.currentStage.zones, p.x, p.y - 32, this.gameTime)) || !!this.w4?.inUpdraft(p.x, p.y - 32) || piecesLift(this.pieces, p.x, p.y - 32);
         // (pouring water folds the leaf: World 4's falls cannot be glided through, w4Play.ts inPour)
-        const glideCap = glideStep(this.glide, { has: this.skills.has('glide') && p.leapt === undefined /* (ENG-SWIM: a leap out of the water is a leap: a thumb left up on the glass opened the leaf over it; his second flick opens it) */ && !this.w4?.inPour(p.x, p.y) && !this.kit?.holding, airborne: !p.grounded && !p.climbing, held: this.input.state.jumpHeld, vy: p.vy, lift }, dt);
+        const glideCap = glideStep(this.glide, { has: this.skills.has('glide') && !this.handsFull /* (ENG-W6LEAF) */ && p.leapt === undefined /* (ENG-SWIM: a leap out of the water is a leap: a thumb left up on the glass opened the leaf over it; his second flick opens it) */ && !this.w4?.inPour(p.x, p.y) && !this.kit?.holding, airborne: !p.grounded && !p.climbing, held: this.input.state.jumpHeld, vy: p.vy, lift }, dt);
         p.vy = glideBrake(p.vy, glideCap, dt);
         // (riding it: the camera keeps his own height from then until he is down or holds on, updateCamera's `riding`: the hop rule's
         //  return after a ride, the view sinking faster than his leaf, put his head over the clear view)
@@ -5579,7 +5589,7 @@ export class GameEngine {
       if (this.atk?.want === 'punch' && this.atk.t < this.atk.move.startup) this.atk = null;
     }
     let want: AttackWant | null = null;
-    if (inp.megaPunchPressed) want = 'mega';
+    if (inp.megaPunchPressed && !this.handsFull /* (ENG-W6LEAF) */) want = 'mega';
     else if (inp.kickPressed) want = 'kick';
     else if (inp.punchPressed) want = 'punch';
     if (want === 'punch' && inp.punchHold) this.jabHold = this.gameTime + inp.punchHold;
@@ -5950,6 +5960,7 @@ export class GameEngine {
   /** the stage's runtime pieces from its own data (pieces/index.ts): every registered kind is asked; a kind it lays none of starts none */
   private startPieces() {
     this.pieces = startPieces(this.currentStage, this.pieceHost);
+    this.handsFull = false; // (ENG-W6LEAF)
     this.stroke = (this.pieces.find((q) => q.kind === 'stroke') as import('./pieces/strokePiece.ts').StrokePiece | undefined) ?? null; // (ENG-W6STROKE)
     this.openW = (this.pieces.find((q) => q.kind === 'openWater') as OpenWaterPiece | undefined) ?? null; // (ENG-SWIM)
     for (const q of this.pieces) if (q.placed) { q.placed(this.pieceHost); this.openW?.respawn(); } // (ENG-W6LIGHTS: a stage's first picture has its lights as they are)

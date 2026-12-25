@@ -1,3 +1,4 @@
+import { GlassWatch } from './stick.ts'; // (ENG-W6LEAF)
 import type { FourWay, FourWayDir, ThumbReader } from './thumbs.ts';
 import { vibrate } from './haptics.ts';
 import type { InputState } from './types.ts';
@@ -67,6 +68,8 @@ export class InputEngine {
   public inCover = false;
   /** the engine says, every frame: a mega punch can start (it is not cooling down), so a held thumb only announces one that will happen */
   public megaReady = true;
+  /** (ENG-W6LEAF) the glass watched, nothing taken from it: a thumb on it, a thumb pulled down (stick.ts) */
+  public readonly glass = new GlassWatch();
   /** who owns the thumbs (thumbs.ts), or null: the touch layer gives every finger to it and says nothing itself */
   public thumbs: ThumbReader | null = null;
   /** a mode takes both thumbs, or gives them back (null). Whatever was held goes with it; the same owner again changes nothing */

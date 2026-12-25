@@ -1,0 +1,79 @@
+/** THE STICK HE BOUNCES ON (stick.ts, pieces/stickPiece.ts; ENG-W6LEAF): the rule by itself, the glass, and the whole gray sketch played by hands that know and hands that do not */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import './headlessDom.ts';
+import { GlassWatch, STICK, newStick, riseOf, stepStick, type StickEvent, type Under } from './stick.ts';
+import { childPepper, pepperToy, playPepper } from '../../tools/difficulty/pepperHand.ts';
+import { PEPPER as T } from './direct/stickHarness.ts';
+
+const DT = 1 / 30, H = STICK.hots, air: Under = { grounded: false, rises: false, hot: false, soft: false };
+const up = () => { const r = newStick(H); stepStick(r, DT, { held: true, pull: false }, { ...air, rises: true }, 0, H); return r; };
+const lands = (r: ReturnType<typeof up>, u: Partial<Under>, held = true, pull = false): StickEvent[] => {
+  for (let i = 0; i < 12; i++) stepStick(r, DT, { held: true, pull: false }, air, 100, H);
+  if (pull) stepStick(r, DT, { held: true, pull: true }, air, 100, H);
+  const out = stepStick(r, DT, { held, pull: false }, { ...air, grounded: true, ...u }, 100, H);
+  for (let i = 0; i < 8 && r.touch > 0; i++) out.push(...stepStick(r, DT, { held, pull: false }, { ...air, grounded: true, ...u }, 100, H));
+  return out;
+};
+const what = (e: StickEvent[]) => e.map((q) => q.what).join(' ');
+
+test('the thumb stays: it throws him, again and again, and on cool ground nothing burns off it; the thumb gone, he stands and has it still', () => {
+  const r = up();
+  for (let i = 0; i < 30; i++) assert.equal(what(lands(r, {})), 'lands throws');
+  assert.equal(r.left, H);
+  assert.equal(what(lands(r, {}, false)), 'off');
+  assert.ok(r.has && !r.on);
+});
+test('hot ground burns a bit off it each time, two for a deep one; each throw is lower than the last; at nothing it is gone', () => {
+  const r = up(), rises: number[] = [];
+  let e: StickEvent[] = [];
+  for (let i = 0; i < H; i++) { e = lands(r, { hot: true }); const t = e.find((q) => q.what === 'throws'); if (t?.what === 'throws') rises.push(t.rise); }
+  assert.equal(rises.length, H - 1);
+  for (let i = 1; i < rises.length; i++) assert.ok(rises[i] < rises[i - 1]);
+  assert.equal(e.at(-1)!.what, 'gone');
+  assert.ok(!r.has);
+  const d = up(); lands(d, { hot: true }, true, true); assert.equal(d.left, H - 2);
+});
+test('pulled down: deep and high on hard ground; in soft earth it stays, and so does one he gets off there; only touched, it stands a moment and throws him low', () => {
+  const r = up(), e = lands(r, {}, true, true).find((q) => q.what === 'throws');
+  assert.ok(e?.what === 'throws' && e.deep && e.rise === riseOf(1, true));
+  assert.equal(what(lands(up(), { soft: true }, true, true)), 'plants');
+  assert.equal(what(lands(up(), { soft: true }, false)), 'plants');
+  const s = lands(up(), { soft: true, hot: true }).find((q) => q.what === 'throws');
+  assert.ok(s?.what === 'throws' && s.rise === STICK.softRise);
+});
+test('a pull right after the flick that threw him is the thumb falling back, and does nothing', () => {
+  const r = up();
+  assert.deepEqual(stepStick(r, DT, { held: true, pull: true }, air, 0, H), []);
+});
+test('the glass: a quick stroke down is one pull; a slow slide, a slide across and a flick up are none; a lifted finger is off it', () => {
+  const go = (dx: number, dy: number, ms: number) => { const g = new GlassWatch(); g.down(1, 200, 600, 0); for (let i = 1; i <= 8; i++) g.move(1, 200 + (dx * i) / 8, 600 + (dy * i) / 8, (ms * i) / 8); return g; };
+  const g = go(4, 40, 80);
+  assert.equal(g.takePull(), true); assert.equal(g.takePull(), false);
+  assert.equal(go(0, 40, 700).takePull(), false);
+  assert.equal(go(60, 30, 80).takePull(), false);
+  assert.equal(go(0, -60, 80).takePull(), false);
+  assert.equal(g.on, 1); g.up(1); assert.equal(g.on, 0);
+});
+test('in the engine: on the stick no leaf opens and no second jump is spent, however long the thumb stays', () => {
+  const { sim, k } = pepperToy('normal');
+  while (!k.run.has) sim.frame({ right: sim.p.x < T.stand - 8 });
+  sim.frame({ press: true, jump: true });
+  for (let i = 0; i < 120; i++) { sim.frame({ jump: true, press: i % 9 === 0 }); assert.ok(!(sim.e as unknown as { glide: { on: boolean } }).glide.on); assert.ok(!sim.p.isDoubleJumping); }
+  assert.ok(k.log.filter((l) => l.what === 'throws').length >= 3);
+});
+for (const s of ['normal', 'easy'] as const) {
+  test(`${s}: a hand that knows gets to the basin, planting in every bed or leaving the middle one out, and loses no heart`, () => {
+    for (const beds of [[0, 1, 2], [0, 2]]) { const r = playPepper(s, beds, 90); assert.ok(r.won, `beds ${beds}: x ${Math.round(r.sim.p.x)}`); assert.ok(r.k.splash > 0); assert.equal(r.sim.p.hp, r.sim.p.maxHp); }
+  });
+  test(`${s}: children who are told nothing of the earth find the tree by themselves, and get there`, () => {
+    for (const kind of ['child', 'lifts'] as const) for (const seed of [1, 2, 3, 4]) { const r = childPepper(s, seed, kind, 200); assert.ok(r.won, `${kind} ${seed}: x ${r.x}`); assert.ok(r.trees.length > 0); }
+  });
+}
+test('bare feet get nowhere on hot ground: red, and back where he last took a stick; three times, and an old root sprouts in the next earth by itself', () => {
+  const { sim, k } = pepperToy('normal');
+  sim.stand(T.rest[1] - 20, T.y - T.rest[2]);
+  for (let i = 0; i < 3; i++) { k.run.has = false; const n = k.misses; for (let j = 0; j < 400 && k.log.filter((l) => l.what === 'red').length <= i; j++) { k.run.has = false; sim.frame({ right: true }); } assert.ok(sim.p.x < T.hot3[0] + 500, `${n}`); }
+  assert.equal(k.trees.length, 1);
+  assert.ok(k.trees[0].x > T.beds[0][0] && k.trees[0].x < T.beds[0][1]);
+});

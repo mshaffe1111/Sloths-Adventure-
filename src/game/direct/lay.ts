@@ -165,6 +165,7 @@ import { wallWaterFaults, type WallWaterRow } from '../wallWater.ts'; // (ENG-W6
 import { greatBirdFaults, type GreatBirdRow } from '../greatBird.ts'; // (ENG-W6LEAF)
 import { birdFaults, petalAt, newBirdRun, type BirdLaid, type BirdRow } from '../stoneBird.ts'; // (ENG-W6LEAF)
 import { missFaults, type MissFloorRow } from '../missFall.ts'; // (ENG-W6LEAF)
+import { BELLY, STICK_SPARES } from '../stick.ts'; // (ENG-W6LEAF)
 import { NOSE, noseFaults, type NoseLaid, type NoseRow } from '../sneeze.ts'; // (ENG-W6LEAF)
 import { STONE, climbFaults, ledgeAt, stoneMoments, type ClimbLaid, type ClimbRow } from '../climbStones.ts'; // (ENG-W6LEAF)
 import { fistFaults, type FistVineLaid, type FistVineRow } from '../fistVine.ts'; // (ENG-W6LEAF)
@@ -964,6 +965,8 @@ export function arriveFaults(st: Pick<GeneratedStage, 'platforms' | 'enemies' | 
 }
 
 export interface DirectLayout {
+  /** (ENG-W6LEAF) THE STICK HE BOUNCES ON (stick.ts): where the earth is soft, where the ground is hot, and the stand he takes it from */
+  stick?: import('../stick.ts').StickRow;
   /** (ENG-W6MUD) every teaching line here says when he has done its thing (`unless` or `does`) and where the thing is, or the level is refused (teachLines.ts) */
   deeds?: true;
   /** (ENG-LIGHT) THE LIGHT BY HIS X (World 5; w5LightRow.ts, lightFaults): the first stop at 0; at a stop's x the light is its mood, and it
@@ -1307,6 +1310,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const horns: number[] = [];
   let great: GreatBirdRow | undefined; // (ENG-W6LEAF)
   const fists: FistVineLaid[] = [], wallWater: WallWaterRow[] = [], climbStones: ClimbLaid[] = [], noses: NoseLaid[] = []; // (ENG-W6LEAF)
+  const bellyIds: number[] = [], spareIds: number[] = []; // (ENG-W6LEAF: the ledges a planted stick's crown takes; not there till then)
   const gorge: GorgeRow = { faces: [], lips: [], mists: [] };
   const cascades: FallsBox[] = [], sprays: FallsBox[] = [], shows: ShowSpot[] = [], feathers: FeatherRow[] = [], dives: DiveRow[] = [];
   const moss: MossRun[] = [];
@@ -1346,6 +1350,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const faultsH = [...(L.hours ? hourFaults(L.hours, stageBackdropStem(config.id), L.width) : []), ...(L.hourOut ? outFaults(L.hourOut, stageBackdropStem(config.id), L.height) : []), ...(L.hours && L.hourOut ? ['hours and hourOut both'] : [])];
   if (faultsH.length) throw new Error(`direct level ${config.id}: hours: ${faultsH.join('; ')}`);
   let pid = 1, cid = 1, lid = 1, eid = 500;
+  if (L.stick) for (let i = 0; i < STICK_SPARES; i++) { spareIds.push(pid); platforms.push({ id: pid++, x: -4000, y: L.height, width: 100, height: 22, type: 'solid', art: 'kit', broken: true } as Platform); }
+  for (const q of L.stick?.bellies ?? []) { bellyIds.push(pid); platforms.push({ id: pid++, x: q.x - BELLY.w / 2, y: q.y - BELLY.h, width: BELLY.w, height: 20, type: 'solid', art: 'kit' } as Platform); } // (ENG-W6LEAF)
   const stumps: FindStump[] = [];
   const trolleys: Trolley[] = [];
   const props: Array<HopProp & { id: number }> = [];
@@ -2456,7 +2462,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(clawRoots.length ? { clawRoots } : {}), ...(stiltRoots.length ? { stiltRoots } : {}), // (ENG-W6CLAW)
     ...(digs.length ? { softMud: digs } : {}), ...(dotRows.length ? { dotPlaces: dotRows } : {}), ...(jacks.length ? { jackfruit: jacks } : {}), ...(bells.length ? { bells } : {}), ...(prints.length ? { footprints: prints } : {}), // (ENG-W6MUD)
     ...(tides.length ? { tides } : {}), ...(wheels.length ? { wheels } : {}), ...(buckets.length ? { buckets } : {}), ...(tanks.length ? { tanks } : {}), ...(troughs.length ? { troughs: { rows: troughs, posts: troughs.flatMap((t) => troughPosts(t, platforms, L.height)) } } : {}), ...(boardOwn.length ? { boards: layBoards(boardOwn, platforms, L.height) } : {}), ...(hullOwn.length ? { hulls: hullsOf(hullOwn, platforms, [...tides.map((t) => ({ x0: t.x0, x1: t.x1, y: topMark(t) })), ...water.filter((w) => w.kind === 'clear').map((w) => ({ x0: w.x0, x1: w.x1, y: w.y }))]) } : {}), ...(lookAlong.length ? { lookAlong } : {}), ...(thorns.length ? { thorns } : {}), // [ENG-W6TIDE]
-    ...(fists.length ? { fists } : {}), ...(wallWater.length ? { wallWater } : {}), ...(climbStones.length ? { climbStones } : {}), ...(noses.length ? { noses } : {}), // (ENG-W6LEAF)
+    ...(fists.length ? { fists } : {}), ...(wallWater.length ? { wallWater } : {}), ...(climbStones.length ? { climbStones } : {}), ...(noses.length ? { noses } : {}), ...(L.stick ? { stick: { ...L.stick, spares: spareIds, bellyIds } } : {}), // (ENG-W6LEAF)
     ...(L.beats.some((b) => b.missFloors?.length) ? { missFloors: L.beats.flatMap((b) => b.missFloors ?? []) } : {}), ...(birds.length ? { birds } : {}), ...(great ? { greatBird: great, quietDoor: true as const } : {}), // (ENG-W6LEAF)
     ...(L.beats.some((b) => b.hands) ? { hands: L.beats.find((b) => b.hands)!.hands } : {}), ...(roofs.length ? { roofLeaves: roofs } : {}), ...(inDark.length ? { inDark } : {}), // (ENG-W6LEAF)
     ...(L.stroke ? { stroke: L.stroke } : {}), // (ENG-W6STROKE)

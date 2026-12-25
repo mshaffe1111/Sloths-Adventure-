@@ -144,11 +144,13 @@ export const TouchController: React.FC<TouchControllerProps> = ({ inputEngine, w
   const fingerDown = (id: number, x: number, y: number, now: number, r = 0) => {
     recorder.touch('d', id, x, y, now, r);
     G.down(id, x, y, now);
+    inputEngine.glass.down(id, x, y, now); // (ENG-W6LEAF: stick.ts)
     trace.current.down(id, x, y);
     still.current.set(id, { x, y, t: now });
   };
   const fingerMove = (id: number, x: number, y: number, now: number) => {
     recorder.touch('m', id, x, y, now);
+    inputEngine.glass.move(id, x, y, now); // (ENG-W6LEAF)
     const sf = still.current.get(id);
     if (sf && Math.hypot(x - sf.x, y - sf.y) > STILL_PX) still.current.delete(id);
     if (inputEngine.carveSpot) {
@@ -165,12 +167,14 @@ export const TouchController: React.FC<TouchControllerProps> = ({ inputEngine, w
   };
   const fingerCancel = (id: number, now: number) => {
     recorder.touch('c', id, 0, 0, now);
+    inputEngine.glass.up(id); // (ENG-W6LEAF)
     G.cancelFinger(id, now);
     trace.current.up(id);
     still.current.delete(id);
   };
   const fingerUp = (id: number, x: number, y: number, now: number) => {
     recorder.touch('u', id, x, y, now);
+    inputEngine.glass.up(id); // (ENG-W6LEAF)
     if (!trace.current.circling(id)) G.up(id, x, y, now);
     // (a short tap that stayed put, at the trunk: a try at the carving that carved nothing)
     const sf = still.current.get(id);
@@ -197,6 +201,7 @@ export const TouchController: React.FC<TouchControllerProps> = ({ inputEngine, w
     const now = stamp(e);
     // (a finger whose lift was never reported is let go: it must not hold the steering, CT-16)
     G.keepOnly(Array.from(e.touches, (t) => t.identifier), now);
+    inputEngine.glass.keepOnly(Array.from(e.touches, (t) => t.identifier)); // (ENG-W6LEAF)
     cardTrail.keepOnly(Array.from(e.touches, (t) => t.identifier));
     for (let i = 0; i < e.changedTouches.length; i++) {
       const t = e.changedTouches[i];

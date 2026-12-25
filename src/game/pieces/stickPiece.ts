@@ -1,0 +1,173 @@
+/**
+ * pieces/stickPiece — THE STICK HE BOUNCES ON, AND THE TREES IT BECOMES (World 9; stick.ts has the rule, stickArt.ts the look; laid by direct/lay.ts DirectLayout.stick; ENG-W6LEAF).
+ * It reads his hands (PieceHost.hands), throws him (PieceHost.toss), and while he has the stick there is no leaf and no big punch (inHands). A stick pushed into soft earth
+ * stays and grows a crown: shade under it, a step on top of it, as tall as the stick was long, and he snaps a whole new one off it. `log`: what happened and when, for the tests.
+ */
+import { sound } from '../audio.ts';
+import { PHYS } from '../physics.ts';
+import { speedFor } from '../sneeze.ts';
+import { BELLY, STICK, newStick, shareOf, stepStick, type StickLaid, type StickRun } from '../stick.ts';
+import { drawBasin, drawBelly, drawCarried, drawEarth, drawHeat, drawOnStick, drawShade, drawStanding, drawTree, stampPuff, warmStick } from '../stickArt.ts';
+import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+
+/** a tree: how long it grows (s); how tall and wide from a stump and from a whole stick (px); he takes a stick this near its trunk, this soon after it stands */
+export const TREE = { grows: 0.55, low: 98, high: 172, narrow: 130, wide: 236, reach: 52, snaps: 0.22, crown: 22 } as const;
+/** the basin is wider than a bounce is long: nobody bounces over it */
+const BASIN = 240;
+export interface Tree { x: number; y: number; share: number; t: number; h: number; w: number; plat: number | null }
+/** A STAND-IN for hot ground under bare feet, till ENG-W7DIG's own piece is here: so long on it (s) and he is back on the last cool place; a heart never. Off it he cools this many times as fast */
+export const FEET = { red: 1.1, /** and each time he comes down on it */ lands: 0.26, cools: 3, helpAfter: 3 } as const;
+interface Puff { x: number; y: number; vx: number; vy: number; r: number; t: number; for: number; dark: boolean }
+
+export class StickPiece implements StagePiece {
+  readonly kind = 'stick';
+  readonly layers: readonly PieceLayer[] = ['world'];
+  run: StickRun;
+  trees: Tree[] = [];
+  readonly log: Array<{ t: number; what: string; x: number; y: number; n?: number }> = [];
+  private readonly hots: number;
+  private readonly puffs: Puff[] = [];
+  private was = false;
+  private near = 0;
+  private lean = 0;
+  /** how hot his feet are (0..1), the last place he took a stick (the start, till then): that is where he comes back to, and how often he was put back from which hot ground */
+  heat = 0;
+  private stood = true;
+  private cool: { x: number; y: number } | null = null;
+  misses = 0;
+  /** when each belly was last landed on; when he got into the basin; a leaf that shows on the stick as it stands in soft earth */
+  private readonly oof: number[] = [];
+  splash = -1;
+  private bud = 0;
+  constructor(readonly row: StickLaid, easy: boolean) {
+    this.hots = easy ? STICK.easyHots : STICK.hots;
+    this.run = newStick(this.hots, !row.stands?.length);
+  }
+  settle() { warmStick(); }
+  inHands() { return this.run.has; }
+  offGround() { return this.run.on; }
+  get share() { return shareOf(this.run, this.hots); }
+  /** (under a crown the earth is full of roots: a stick pushed in there springs, and that is how he gets up on it) */
+  /** shade: under a crown that is open */
+  shadeAt(x: number, y: number): boolean { return this.trees.some((q) => q.t >= TREE.grows * 0.6 && Math.abs(x - q.x) < q.w / 2 && Math.abs(y - q.y) < 30); }
+  hotAt(x: number, y: number): boolean { return this.row.hot.some((q) => x > q.x0 && x < q.x1 && Math.abs(y - q.y) < 12) && !this.shadeAt(x, y); }
+  softAt(x: number, y: number): boolean { return this.row.soft.some((q) => x > q.x0 - 10 && x < q.x1 + 10 && Math.abs(y - q.y) < 12) && !this.trees.some((q) => Math.abs(q.x - x) < q.w / 2 + 8 && Math.abs(y - q.y) < 30); }
+
+  step(dt: number, host: PieceHost) {
+    this.belly(dt, host);
+    this.feet(dt, host);
+    const p = host.player, r = this.run, held = p.climbing || p.hanging || p.isVineSwinging, rises = this.was && !p.grounded && p.vy < -120 && !held;
+    if (held && r.on) r.on = false;
+    const hands = host.hands?.(r.on || (rises && r.has)) ?? { held: false, pull: false };
+    this.was = p.grounded;
+    for (const ev of stepStick(r, dt, hands, { grounded: p.grounded, rises, hot: this.hotAt(p.x, p.y), soft: this.softAt(p.x, p.y) }, p.vx, this.hots)) {
+      this.log.push({ t: host.t, what: ev.what, x: p.x, y: p.y, n: r.left });
+      if (ev.what === 'pull') sound.playWhoosh();
+      else if (ev.what === 'lands') { if (ev.hot && !ev.soft) this.burst(p.x + p.facing * 13, p.y, ev.deep ? 5 : 3, true); if (ev.soft) { this.bud = 0.55; sound.playLeafPickup(); } }
+      else if (ev.what === 'throws') {
+        host.toss?.(speedFor(ev.rise, PHYS.gravUp, dt), r.vx);
+        this.was = false;
+        sound.playBounce();
+        this.burst(p.x + p.facing * 13, p.y, ev.deep ? 4 : 2, false);
+        if (ev.deep) host.shake(0.1);
+      } else if (ev.what === 'plants') this.plant(p.x + p.facing * 13, p.y, host);
+      else if (ev.what === 'gone') { this.burst(p.x, p.y - 10, 7, true); sound.playLog(); }
+    }
+    if (r.on) {
+      // (no second jump on a stick; the touch layer is told there is one, so that a sink and a flick is heard: it is a pull)
+      p.jumpsLeft = 1; p.isDoubleJumping = false;
+      if (r.touch > 0) p.vx = r.vx;
+      // (let go of, his drift stops: where the foot comes down is what he plays for)
+      else if (!host.steer) p.vx = Math.sign(p.vx) * Math.max(0, Math.abs(p.vx) - PHYS.airStop * dt);
+    }
+    this.lean += ((r.on ? Math.max(-0.17, Math.min(0.17, p.vx / 1700)) : 0) - this.lean) * Math.min(1, dt * 10);
+    this.bud = Math.max(0, this.bud - dt);
+    this.stepTrees(dt, host);
+    for (let i = this.puffs.length - 1; i >= 0; i--) { const q = this.puffs[i]; q.t += dt; q.x += q.vx * dt; q.y += q.vy * dt; if (q.t >= q.for) this.puffs.splice(i, 1); }
+    // (a stick worn short smokes as it goes)
+    if (r.on && this.share < 0.55 && Math.floor(host.t * 9) !== Math.floor((host.t - dt) * 9)) this.puffs.push({ x: p.x + p.facing * 13, y: p.y - 6, vx: 0, vy: -46, r: 4 + 5 * (1 - this.share), t: 0, for: 0.7, dark: true });
+  }
+  private burst(x: number, y: number, n: number, dark: boolean) { for (let i = 0; i < n; i++) { const a = (i + 0.5) / n; this.puffs.push({ x: x + (a - 0.5) * 26, y: y - 4, vx: (a - 0.5) * 150, vy: -30 - 40 * a * (1 - a) * 4, r: 6 + (i % 3) * 2, t: 0, for: 0.34 + (i % 3) * 0.07, dark }); } }
+  private plant(x: number, y: number, host: PieceHost) {
+    this.grow(x, y, shareOf(this.run, this.hots));
+    host.player.vx = 0;
+    this.near = 0;
+    sound.playLog(); host.shake(0.16);
+    this.burst(x, y, 6, true);
+  }
+  private grow(x: number, y: number, share: number) {
+    const t: Tree = { x, y, share, t: 0, h: TREE.low + (TREE.high - TREE.low) * share, w: TREE.narrow + (TREE.wide - TREE.narrow) * share, plat: null };
+    this.trees.push(t);
+  }
+  private stepTrees(dt: number, host: PieceHost) {
+    const p = host.player, r = this.run;
+    for (const q of this.trees) {
+      const was = q.t;
+      q.t += dt;
+      if (was < TREE.grows && q.t >= TREE.grows) {
+        sound.playStoneHears();
+        // (its crown is a step: one of the stage's spare ledges goes there)
+        const spare = this.row.spares.find((id) => !this.trees.some((o) => o.plat === id)), pl = host.platforms.find((o) => o.id === spare);
+        if (pl) { q.plat = pl.id; pl.x = q.x - q.w * 0.39; pl.width = q.w * 0.78; pl.y = q.y - q.h; pl.broken = false; }
+      }
+    }
+    // a whole stick off a tree he stands under, or off the stand
+    // (on foot he takes a breath over it; bouncing by he has it in passing)
+    const by = r.on ? 140 : 12, at = (x: number, y: number) => Math.abs(x - p.x) < TREE.reach && y - p.y < by && y - p.y > -12;
+    const src = this.splash < 0 && (p.grounded || r.on) ? (this.trees.find((q) => q.t >= TREE.grows && (at(q.x, q.y) || (p.grounded && host.standingOnId === q.plat))) ?? this.row.stands?.find((q) => at(q.x, q.y))) : undefined;
+    this.near = src && (!r.has || r.left < this.hots) ? this.near + dt : 0;
+    if (!src || this.near < (r.on ? dt : TREE.snaps)) return;
+    this.near = 0; r.has = true; r.left = this.hots; if (!r.on) r.pull = false;
+    this.cool = { x: src.x, y: src.y };
+    sound.playVineGrab();
+    this.log.push({ t: host.t, what: 'takes', x: p.x, y: p.y, n: r.left });
+  }
+  /** a belly throws him, on the stick or off it: oof */
+  private belly(dt: number, host: PieceHost) {
+    const p = host.player, r = this.run, i = p.grounded ? this.row.bellyIds.indexOf(host.standingOnId ?? -1) : -1;
+    if (i < 0) return;
+    this.oof[i] = host.t;
+    host.toss?.(speedFor(BELLY.rise, PHYS.gravUp, dt));
+    r.touch = 0; r.pull = false; r.air = 0;
+    sound.playBounce(); host.shake(0.16);
+    this.log.push({ t: host.t, what: 'belly', x: p.x, y: p.y, n: r.left });
+  }
+  private feet(dt: number, host: PieceHost) {
+    const p = host.player, b = this.row.basin;
+    if (b && this.splash < 0 && p.grounded && Math.abs(p.x - b.x) < BASIN / 2 && Math.abs(p.y - b.y) < 14) { this.splash = host.t; sound.playSplash(2); this.burst(b.x, b.y - 8, 9, false); this.log.push({ t: host.t, what: 'hiss', x: p.x, y: p.y }); if (this.run.has) { p.vx = 0; this.run.on = this.run.has = false; this.grow(b.x - 190, b.y, this.share); } }
+    const hot = p.grounded && !this.run.on && (this.hotAt(p.x, p.y));
+    const lands = hot && !this.stood;
+    this.stood = p.grounded;
+    if (!this.cool && p.grounded) this.cool = { x: p.x, y: p.y };
+    this.heat = Math.max(0, Math.min(1, this.heat + (lands ? FEET.lands : 0) + (hot ? dt / FEET.red : p.grounded || this.run.on ? (-dt / FEET.red) * FEET.cools : 0)));
+    if (this.heat < 1 || !this.cool) return;
+    this.heat = 0; this.misses++;
+    this.log.push({ t: host.t, what: 'red', x: p.x, y: p.y, n: this.misses });
+    // (three times: an old root in the next soft earth sprouts by itself)
+    const bed = this.misses >= FEET.helpAfter && this.row.soft.find((q) => q.x1 > this.cool!.x && !this.trees.some((t) => t.x > q.x0 - 10 && t.x < q.x1 + 10));
+    if (bed) { this.misses = 0; this.grow((bed.x0 + bed.x1) / 2, bed.y, 0.5); }
+    const c = this.cool;
+    host.setBack(c.x, c.y);
+    this.run.on = false;
+  }
+  respawn() { this.run.on = false; this.run.touch = 0; this.run.pull = false; this.was = false; }
+  /** him, on it: */
+  drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
+    const r = this.run;
+    if (!r.on) return false;
+    const full = r.pull ? STICK.deep : STICK.touch, down = r.touch > 0 ? (r.pull ? Math.sin(Math.min(1, (full - r.touch) / full + 0.25) * Math.PI * 0.5) : 0.35) : 0;
+    return drawOnStick(ctx, host.player, this.share, down, this.lean, r.pull, this.bud);
+  }
+  draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
+    const v = host.view, a = v.x - 40, b = v.x + v.w + 40, p = host.player;
+    for (const q of this.row.hot) if (q.x1 > a && q.x0 < b) drawHeat(ctx, Math.max(q.x0, a), Math.min(q.x1, b), q.y, host.t, (x) => this.shadeAt(x, q.y));
+    for (const q of this.row.soft) if (q.x1 > a && q.x0 < b) drawEarth(ctx, q.x0, q.x1, q.y);
+    for (const q of this.trees) if (q.x + q.w > a && q.x - q.w < b) { const u = Math.min(1, q.t / TREE.grows), s = 1 - (1 - u) * (1 - u) * (1 - u); drawShade(ctx, q.x, q.y, q.w * s); drawTree(ctx, q.x, q.y, q.h, q.w, s); }
+    this.row.bellies?.forEach((q, i) => { if (q.x + 120 > a && q.x - 120 < b) drawBelly(ctx, q.x, q.y, host.t, this.oof[i] ?? -9); });
+    if (this.row.basin) drawBasin(ctx, this.row.basin.x, this.row.basin.y, this.splash < 0);
+    for (const s of this.row.stands ?? []) if (s.x > a - 40 && s.x < b + 40) for (const [i, d] of [-22, 0, 20].entries()) drawStanding(ctx, s.x + d, s.y, 1, (i - 1) * 0.12);
+    if (this.run.has && !this.run.on) drawCarried(ctx, p, this.share);
+    for (const q of this.puffs) { const u = q.t / q.for; stampPuff(ctx, q.x, q.y, q.r * (0.7 + 0.8 * u), 1 - u, q.dark); }
+  }
+}
+export const STICK_PIECE: PieceKind = { id: 'stick', start: (stage, host) => (stage.stick ? new StickPiece(stage.stick, !!host.easy) : null) };

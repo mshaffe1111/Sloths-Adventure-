@@ -210,6 +210,8 @@ export interface PieceHost {
   /** A FIGHT NOBODY IS STRUCK IN IS WON (7-10, the Golem; DIRECT-65): a boss's level with no boss to go down ends here, and his scenes begin. Any other level's door is still its door. `points`: what it is worth on the card, once (nothing was struck for it) */
   wins?(points?: number): void;
   // [/ENG-W6HERD]
+  /** (ENG-W6LEAF, stick.ts) what his hands say of a thing he holds, read once a step: a thumb on the glass (or jump held), and pulled down or flicked again just now. `mine`: he is on it, and the flick and the pull are the thing's (no second jump, no duck) */
+  hands?(mine: boolean): import('./stick.ts').Hands;
   /** the view: its left and top AND ITS SIZE in world px (never divide it by the zoom again), and the zoom (a 'screen' piece maps world to screen by it) */
   readonly view: { readonly x: number; readonly y: number; readonly w: number; readonly h: number; readonly zoom: number };
 }
@@ -264,6 +266,10 @@ export interface StagePiece {
   carries?(): boolean;
   /** (ENG-W7SENTRY) a short moment of this piece's: his thumb does nothing while it lasts, and he stands (they hold the door for him, and he looks back) */
   stops?(): boolean;
+  /** (ENG-W6LEAF) he has a thing in his hands: no leaf opens, and no big punch is thrown (stick.ts) */
+  inHands?(): boolean;
+  /** (ENG-W6LEAF) he stands on a thing of this piece's and not on the ground: what the ground does to his feet it does not do now (hot ground) */
+  offGround?(): boolean;
   /** one fixed step (dt s) */
   step(dt: number, host: PieceHost): void;
   /** it has him on his back: his thumb does nothing for this step, and what he holds is his again after (pieces/copyHandPiece.ts) */

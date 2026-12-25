@@ -1,0 +1,125 @@
+/**
+ * stick — THE STICK HE BOUNCES ON (World 9's Pepper Air; ENG-W6LEAF). He carries it on his back. He jumps, and if his thumb is still on the glass as he comes down he
+ * comes down ON it: it throws him up again, for as long as the thumb stays. Lifted, he stands. PULLED DOWN in the air he pushes it in: on hard ground it goes down deep and throws
+ * him high, in soft earth it stays where it is and grows (the tree is the piece's: pieces/stickPiece.ts). Hot ground burns a bit off it at every landing, two for a deep one: the shorter it is
+ * the lower it throws. Pure: no canvas, no engine.
+ */
+export const STICK = {
+  /** a whole stick has this many landings on hot ground in it (Easy: more) */
+  hots: 7, easyHots: 9,
+  /** how high it throws him (px): the last stump, a whole one; and pushed in */
+  low: 62, high: 132, deepLow: 118, deepHigh: 232,
+  /** how long it is on the ground (s): as it goes, and pushed in */
+  touch: 0.034, deep: 0.1,
+  /** in soft earth, not pushed: it sinks a little, stays this long, and throws him only so high */
+  sinks: 0.13, softRise: 84,
+  /** a pull counts from this long after the flick that threw him up: a thumb falls back by itself */
+  settle: 0.16,
+} as const;
+
+/** what his hands say this step */
+export interface Hands { /** a thumb is on the glass (or jump held) */ held: boolean; /** pulled down, or flicked again, just now */ pull: boolean }
+export interface StickRun {
+  has: boolean;
+  /** he is on it, in the air or for the moment it touches */
+  on: boolean;
+  /** landings on hot ground left in it */
+  left: number;
+  /** pushed in: it goes deep at the next landing */
+  pull: boolean;
+  /** it touches the ground now, this long still (s); 0: it does not */
+  touch: number;
+  /** since he last left the ground on it (s) */
+  air: number;
+  /** what he had across as it came down */
+  vx: number;
+  /** it stands in soft earth */
+  soft: boolean;
+}
+export const newStick = (hots: number, has = true): StickRun => ({ has, on: false, left: hots, pull: false, touch: 0, air: 0, vx: 0, soft: false });
+export type StickEvent =
+  | { what: 'on' } | { what: 'pull' } | { what: 'off' }
+  | { what: 'lands'; deep: boolean; hot: boolean; soft: boolean }
+  | { what: 'throws'; rise: number; deep: boolean }
+  /** it stays in the earth */
+  | { what: 'plants' }
+  /** nothing is left of it: he stands on his own feet */
+  | { what: 'gone' };
+
+/** how much of it is left, 0 to 1 */
+export const shareOf = (r: Pick<StickRun, 'left'>, hots: number): number => Math.max(0, Math.min(1, (r.left - 1) / (hots - 1)));
+export function riseOf(share: number, deep: boolean): number {
+  const a = deep ? STICK.deepLow : STICK.low, b = deep ? STICK.deepHigh : STICK.high;
+  return a + (b - a) * share;
+}
+
+export interface Under { grounded: boolean; /** he has just gone up off the ground of his own */ rises: boolean; hot: boolean; soft: boolean }
+/** one fixed step */
+export function stepStick(r: StickRun, dt: number, hands: Hands, u: Under, vx: number, hots: number): StickEvent[] {
+  const out: StickEvent[] = [];
+  if (!r.has) return out;
+  if (!r.on) {
+    if (!u.rises) return out;
+    r.on = true; r.air = 0; r.pull = false; r.touch = 0;
+    out.push({ what: 'on' });
+    return out;
+  }
+  if (r.touch > 0) {
+    if (hands.pull && !r.pull) { r.pull = true; out.push({ what: 'pull' }); }
+    r.touch -= dt;
+    if (r.touch > dt * 0.01) return out;
+    r.touch = 0;
+    if (r.left <= 0) { r.has = r.on = false; out.push({ what: 'gone' }); return out; }
+    out.push({ what: 'throws', rise: r.soft && !r.pull ? Math.min(STICK.softRise, riseOf(shareOf(r, hots), false)) : riseOf(shareOf(r, hots), r.pull), deep: r.pull });
+    r.pull = false; r.air = 0;
+    return out;
+  }
+  r.air += dt;
+  if (hands.pull && !r.pull && r.air >= STICK.settle) { r.pull = true; out.push({ what: 'pull' }); }
+  if (!u.grounded) return out;
+  // (in soft earth a stick pushed in stays, and so does one he gets off: it stands there by itself)
+  if (u.soft && (r.pull || !hands.held)) { r.on = false; r.has = false; r.pull = false; out.push({ what: 'plants' }); return out; }
+  if (!hands.held && !r.pull) { r.on = false; out.push({ what: 'off' }); return out; }
+  r.vx = vx;
+  r.soft = u.soft;
+  r.touch = r.pull ? STICK.deep : u.soft ? STICK.sinks : STICK.touch;
+  if (u.hot && !u.soft) r.left = Math.max(0, r.left - (r.pull ? 2 : 1));
+  out.push({ what: 'lands', deep: r.pull, hot: u.hot, soft: u.soft });
+  return out;
+}
+
+/**
+ * THE GLASS, WATCHED: how many fingers are on it, and has one just been pulled down. It takes nothing from the touch layer (touchGestures.ts reads the same fingers as ever);
+ * TouchController.tsx tells it each finger. A pull is quick and mostly down, from wherever the thumb is: after a flick up it is nowhere near where it was put
+ */
+export const PULL = { px: 26, ms: 170, slant: 1.2 } as const;
+export class GlassWatch {
+  private readonly f = new Map<number, Array<{ t: number; x: number; y: number }>>();
+  private pulled = false;
+  get on(): number { return this.f.size; }
+  down(id: number, x: number, y: number, t: number) { this.f.set(id, [{ t, x, y }]); }
+  move(id: number, x: number, y: number, t: number) {
+    const h = this.f.get(id);
+    if (!h) return;
+    // (from its highest place in the last moments)
+    while (h.length > 1 && (t - h[0].t > PULL.ms || h[0].y >= h[1].y)) h.shift();
+    h.push({ t, x, y });
+    let top = h[0];
+    for (const q of h) if (q.y < top.y) top = q;
+    if (y - top.y >= PULL.px && y - top.y >= PULL.slant * Math.abs(x - top.x) && t - top.t <= PULL.ms) { this.pulled = true; h.length = 0; h.push({ t, x, y }); }
+  }
+  up(id: number) { this.f.delete(id); }
+  keepOnly(ids: readonly number[]) { for (const id of [...this.f.keys()]) if (!ids.includes(id)) this.f.delete(id); }
+  takePull(): boolean { const q = this.pulled; this.pulled = false; return q; }
+}
+
+/**
+ * WHAT A LEVEL LAYS: its soft earth, its hot ground (floors' own tops), the stands of sticks he takes one from (none: he has one from the start), the big ones who lie on their backs (`bellies`:
+ * the belly's middle and the ground under it; it throws him highest, stick or feet, and burns nothing), and the basin at the end (`basin`: its middle, its water's top)
+ */
+export interface StickRow { soft: readonly Strip[]; hot: readonly Strip[]; stands?: ReadonlyArray<{ x: number; y: number }>; bellies?: ReadonlyArray<{ x: number; y: number }>; basin?: { x: number; y: number } }
+export interface Strip { x0: number; x1: number; y: number }
+export const BELLY = { w: 118, h: 46, rise: 300 } as const;
+/** `spares`: ledges that are not there yet, for the crowns */
+export interface StickLaid extends StickRow { spares: readonly number[]; /** the bellies' own ledges, in their order */ bellyIds: readonly number[] }
+export const STICK_SPARES = 10;
