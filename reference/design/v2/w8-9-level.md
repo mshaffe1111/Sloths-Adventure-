@@ -15,7 +15,7 @@ My script's hand that knows the level takes about 1:03 with the sleeper and 1:20
 | **4. The far branch** | Three now. Too far for his voice, not for hers | 0:05 | as it is |
 | **5. The quiet place** | A hollow tree, no moth in it. **In gray: `?fixture=woodfull`.** As he comes in, the three come after him by themselves and sit down in a row: the only place where they do. **Thumb off, and they lean on him one after another, and Dot says something true** (see words). He may walk straight through | 0:12 | new |
 | **6. The pillow** | The littlest curls up. He calls from where the other two run over her | 0:11 | as it is |
-| **7. Two moths, one pillow** | Two come out and one does not | 0:16 | as it is |
+| **7. Two moths** | From in between out again, all three. **No pillow here any more** (the lead, 12-24, 9:25 PM): sleeper and two moths together was the only place where a player got tired. A late hand lost 4.9 little ones from here to the flower, now 2.5, in 32 s instead of 55; moving the pillow behind the pair saved nothing. She sleeps three times now: at the start, on the first pillow, and on him | 0:10 | as it is |
 | **8. He is the road, he is the pillow** | The last stretch, below | 0:25 | 7 s as it is, the rest new |
 | **9. In their mother's doorway** | One by one. The littlest stops, turns round, and holds out both hands: her light. It has slept at the bottom of the jar since 8-4. It peeps, yawns, and lights up; nine lie in there already, three places are empty, and the three fill them (`w8-journey.md`, 11). Then something enormous lands above, without a sound: a bat's shadow, no face, no eyes. Her wings take the pale band away, and it is dark again | 0:16 | 6 s as it is |
 
