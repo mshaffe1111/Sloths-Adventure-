@@ -155,7 +155,7 @@ function hollow(c: C, t: NightTree, h: Hollow, i: number, time: number, up = fal
   // (a pillow: this is a bed)
   oval(c, m, h.y - 7, 23, 8, h.full === null ? '#5f6270' : G.blanket);
   const who = t.beasts.findIndex((b) => b.mode === 'home' && b.t < TREE.eyes && t.hollows[b.hollow] === h);
-  if (who >= 0 && h.full === null) { const b = t.beasts[who], u = Math.min(1, (TREE.eyes - b.t) * 6), blink = b.t > 0.35 && b.t < 0.45 ? 0.1 : 1; if (u > 0.2) eyes(c, m, h.y - 40, 19, 7.5, u * blink, -h.end); }
+  if (who >= 0 && h.full === null) { const b = t.beasts[who], u = Math.min(1, (TREE.eyes - b.t) * 6), blink = b.stays ? Math.max(0, Math.min(1, (b.t - 0.15) / 0.7)) : b.t > 0.35 && b.t < 0.45 ? 0.1 : 1; if (u > 0.2) eyes(c, m, h.y - 40, 19, 7.5, u * blink, -h.end); }
   if (h.full === null || (h.full === HIS && t.r.next)) return;
   const br = Math.sin(time * 1.9 + i * 1.7), f = h.full === HIS ? { body: '#a08a72', pale: '#e8d9c0', dark: '#5c4b3a' } : FUR[t.beasts[h.full].kind], u = Math.min(1, h.t * 5);
   const deaf = t.deaf(h) || h.leaf > 0, me = h.full === HIS ? undefined : t.beasts[h.full], pal = me ? t.beasts[me.twin] : undefined, two = pal?.mode === 'bed' && t.hollows[pal.hollow] === h, hat = me && capOf(t, h.full);

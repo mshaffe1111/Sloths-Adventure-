@@ -405,3 +405,22 @@ test('PUSHED AWAY FROM A BED CLOSE BY she rolls into it, past his feet, whicheve
     assert.equal((b.mode as string) === 'bed' && h.full === 2, into, `storey ${up}, ${x} px from it${full ? ', full' : ''}: ${b.mode}, ${Math.round((b.x - r.x))}`);
   }
 });
+
+test('THE NIGHT DOES ITS WORK, and nothing says so: in time nothing is changed; late, whom he has bumped goes half as fast, lies longer, and goes to bed of herself; who has not come out yet stays in; the nest\'s harpy always comes', () => {
+  const at = (time: number, before = 0) => { const t = new NightTree(TREES.quiet, false, before); t.time = time; return t; };
+  assert.equal(at(59).works, 0); assert.equal(at(20, 100).works, 0); assert.ok(at(61).works >= 1 && at(91).works >= 2); assert.ok(at(1, 150).works >= 1); const sound = new NightTree(TREES.three, false); sound.time = 500; assert.equal(sound.works, 0);
+  // (one bumped, one not: how far they go in a second)
+  const goes = (time: number, met: boolean) => { const t = at(time), b = t.beasts[2]; Object.assign(b, { mode: 'stroll', up: 3, x: t.r.x + 60, y: boughY(t.r, 3), d: 1, met }); const x = b.x; for (let k = 0; k < 15; k++) t.step(DT, FAR); return b.x - x; };
+  assert.ok(Math.abs(goes(62, true) - goes(10, true) / 2) < 2, `${goes(62, true)} ${goes(10, true)}`); assert.ok(Math.abs(goes(62, false) - goes(10, false) / 2) < 2 || goes(62, false) === goes(10, false));
+  // (over once more, she is home before long, by herself)
+  const home = (time: number) => { const t = at(time), b = t.beasts[3]; t.beasts.forEach((q, i) => { if (i !== 3) { q.mode = 'bed'; } }); Object.assign(b, { mode: 'over', t: 3, up: 2, x: t.r.x + 400, y: boughY(t.r, 2), met: true, late: 2 }); let f = 0; for (; f < 60 * 30 && (b.mode as string) !== 'bed'; f++) t.step(DT, FAR); return f / 30; };
+  assert.ok(home(100) < 14, `${home(100)} s`); assert.ok(home(1) > 25, `${home(1)} s`);
+  // (all night long nobody is left out: a hand that does nothing at all in the crown, late: the two others look out and stay, the harpy comes)
+  const c = new NightTree(TREES.crown, false, 200); const out: string[] = []; for (let f = 0; f < 40 * 30; f++) out.push(...c.step(DT, FAR).out.map((e) => `${e.what}${e.who ?? ''}`)); assert.ok(out.includes('tucked0') && out.includes('tucked1') && !out.includes('out0') && out.includes('out2'), out.join(' '));
+});
+test('a sleepy harpy on her way down hops INTO the gap, not to and fro over it: from every bough she is in bed in time', () => {
+  for (const [row, i] of [[TREES.quiet, 6], [TREES.crown, 2]] as const) for (const q of row.boughs) for (const x of [q.x0 + 40, (q.x0 + q.x1) / 2, q.x1 - 40]) {
+    const t = new NightTree(row, false), b = t.beasts[i]; t.beasts.forEach((z) => { if (z !== b) z.mode = 'bed'; }); t.hollows.forEach((h) => { h.full = h.up ? 0 : null; }); Object.assign(b, { mode: 'stroll', up: q.up, x: row.x + x, y: boughY(row, q.up), d: 1, late: 99 });
+    let f = 0; for (; f < 40 * 30 && (b.mode as string) !== 'bed'; f++) t.step(DT, FAR); assert.equal(b.mode as string, 'bed', `storey ${q.up} from ${x}: at ${Math.round(b.x - row.x)}`);
+  }
+});

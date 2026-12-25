@@ -30,6 +30,8 @@ export class NightTreePiece implements StagePiece {
   readonly kind = 'nightTree';
   readonly layers: readonly PieceLayer[] = ['world', 'front'];
   tree!: NightTree;
+  /** so long in the trees before this one (s) */
+  private spent = 0;
   oneScreen!: FocusBox;
   private laid: NightTreeLaid;
   private petals: Array<{ it: Collectible; from: { x: number; y: number; end: number } | null; at: number; /** one for each, once a night */ given: boolean }> = [];
@@ -53,7 +55,7 @@ export class NightTreePiece implements StagePiece {
   /** this is the tree now */
   private plant(laid: NightTreeLaid) {
     const r = laid.row;
-    const knows = this.tree?.knows; this.laid = laid; this.tree = new NightTree(r, this.easy); this.tree.knows = !!knows; this.dot = -1; if (!r.next && !r.again) warmDot();
+    const knows = this.tree?.knows; this.laid = laid; this.spent += this.tree?.time ?? 0; this.tree = new NightTree(r, this.easy, this.spent); this.tree.knows = !!knows; this.dot = -1; if (!r.next && !r.again) warmDot();
     this.petals = laid.petals.flatMap((id) => { const it = this.things.find((q) => q.id === id); return it ? [{ it, from: null, at: 0, given: false }] : []; });
     this.oneScreen = { x0: r.x - TREE.side - 4, x1: r.x + r.w + TREE.side + 4, y0: boughY(r, topOf(r)) - (r.nest ? NEST.view : TREE.over), y1: r.floor + 18, foot: 0.64 };
   }

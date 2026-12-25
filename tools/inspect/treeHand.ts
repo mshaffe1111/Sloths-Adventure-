@@ -98,7 +98,7 @@ export class TreeHand {
     if (!p.grounded) { this.air++; return { jump: this.air < 4, ...this.lean }; }
     this.air = 0; this.lean = {};
     const open = T.hollows.filter((h) => h.full === null);
-    if (T.calm >= 0 && this.thumb) return {}; // (all in bed, nothing to do: he lets go)
+    if (T.calm >= 0 && (this.thumb || this.lag)) return {}; // (all in bed, nothing to do: he lets go)
     if (T.calm >= 0) { const h = open[0]; if (!h) return {}; if (h.up === me) return Math.abs(p.x - h.x) < TREE.his - 8 ? {} : this.to(p, h.x); return this.travel(p, me, h.up, h.x); }
     const wild = T.nest && this.fled(T) ? T.beasts.find((b) => b.mode === 'stroll') : undefined;
     if (wild && T.r.nest) return this.rock(p, me, T.r.nest.up);
@@ -162,7 +162,7 @@ export class TreeHand {
   private meet: { i: number; up: number; x: number; t: number; loud?: boolean } | null = null;
   /** what he saw, gone on for so many steps by itself */
   private soon(seen: Beast[], steps: number): Beast[] { const g = this.copy(seen); for (let k = 0; k < steps; k++) g.step(1 / 30, this.here); return g.beasts; }
-  private copy(beasts: Beast[]): NightTree { const T = this.P.tree, g = new NightTree(T.r, T.set === 'easy'); g.beasts = beasts.map((b) => ({ ...b })); T.hollows.forEach((h, i) => Object.assign(g.hollows[i], h)); g.night = T.night; g.log = { ...T.log }; return g; }
+  private copy(beasts: Beast[]): NightTree { const T = this.P.tree, g = new NightTree(T.r, T.set === 'easy'); g.beasts = beasts.map((b) => ({ ...b })); T.hollows.forEach((h, i) => Object.assign(g.hollows[i], h)); g.night = T.night; g.time = T.time; g.log = { ...T.log }; return g; }
   private ahead(p: Me, me: number, loud = false): { i: number; up: number; x: number; t: number; loud?: boolean } | null {
     const T = this.P.tree, g = this.copy(T.beasts), r = T.r;
     for (let k = 1; k < 7 * 30; k++) {
