@@ -13,6 +13,8 @@ import { drawMilo } from './miloVariants.ts';
 import type { StoryScene, SceneActor, ScenePhoto, BloomStage } from './story.ts';
 import { drawGiant, giantK } from './storyGiant.ts';
 import { drawStatue, statueK } from './storyStatue.ts';
+import { drawSmall } from './storySmall.ts';
+import { drawFlouryDot } from './storyFlour.ts';
 import { drawTen } from './storyTen.ts';
 import { tallStrips } from './storyTall.ts';
 import { drawThreads } from './storyThreads.ts';
@@ -809,6 +811,7 @@ function drawDot(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: num
   const y = (a.y ?? 0.45) * h + Math.sin(t * 3.1) * (hover ? 6 : 3);
   const sc = a.scale ?? 1;
   const face = a.facing === -1 ? -1 : 1;
+  if (a.floury) { drawFlouryDot(ctx, pose, x, y, sc, face, t); return; }
   if (drawDotStoryFrame(ctx, poseFrame(pose, t), x, y, 0.95 * sc, face, hover ? 0.05 + Math.sin(t * 1.3) * 0.04 : 0)) {
     if (pose === 'dizzy') {
       for (let i = 0; i < 3; i++) {
@@ -945,6 +948,7 @@ function drawActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: n
   if (a.kind === 'soldier') { drawSoldierActor(ctx, a, w, h, t, ground, scroll); return; }
   if (a.kind === 'giant') { const pokey = giantLooksAt === null ? -0.8 : Math.max(-1, Math.min(1, (giantLooksAt - a.x) * 2.2)); drawGiant(ctx, a.x * w - scroll, ground * h + SINK, giantK(w) * (a.scale ?? 1), a.giant ?? 'listens', pokey, t); return; }
   if (a.kind === 'ten') { drawTen(ctx, w, ground * h + SINK, a.scale ?? 1, a.x * w - scroll, ground * h - 235 * giantK(w), t); return; }
+  if (a.kind === 'small') { const x = (a.x + actorDx(a, t, w)) * w - scroll, y = (a.y ?? ground) * h + SINK; drawSmall(ctx, a.small ?? 'snail', x, y, a.scale ?? 1, a.facing === -1 ? -1 : 1, t, (bw, bh) => drawContactShadow(ctx, x, y, bw, bh, 0)); return; }
   if (a.kind === 'statue') { drawStatue(ctx, a.x * w - scroll, ground * h + SINK, statueK(w) * (a.scale ?? 1)); return; }
   if (a.kind === 'cel') { drawCelActor(ctx, a, w, h, t, ground, scroll); return; }
   // Pokey and Meeca: the painted characters, one engine (moods, moves, ground, shadow)

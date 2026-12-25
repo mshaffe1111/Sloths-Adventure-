@@ -343,3 +343,11 @@ test('THE COLLARS FALL WHERE THE GUARDIANS STAND: after Thornbark\'s one picture
   const P = finalePanels([]), of = (t: string) => P.findIndex((p) => p.text.startsWith(t)), a = of('The iron collars cracked'), b = of('The sun was just coming up'); assert.ok(a > 0 && b > a);
   assert.equal(P[a - 1].scene.world, 7); for (const p of P.slice(a, b + 1)) assert.deepEqual([p.scene.world, p.scene.mood], [10, 'day'], p.text);
 });
+
+test('THE SMALL ONES ARE THERE when the words name them: the squirrel in every line he says and the sign in the first, the hammer under the vine, the snail to the last picture; Dot is white with flour the whole chapter she falls into it', () => {
+  const small = (p: StoryPanel) => p.scene.actors.flatMap((a) => a.small ?? []), open = WORLD_STORIES[1].panels;
+  assert.ok(small(open[0]).includes('sign')); const says = open.filter((p) => p.speaker === 'Squirrel'); assert.ok(says.length >= 2); for (const p of says) assert.ok(small(p).some((n) => n === 'shocked' || n === 'laughing'), p.text);
+  assert.ok(MEMORIES.waiting.panels.some((p) => /nailing up a sign/.test(p.text) && small(p).includes('hammering'))); assert.ok(MEMORIES.sealed.panels.some((p) => /snail overtook/.test(p.text) && small(p).includes('snail')));
+  const F = finalePanels(FINDS.map((f) => f.id)), home = F.findIndex((p) => p.text.startsWith('Home was exactly')); for (const p of F.slice(home)) assert.ok(small(p).includes('snail'), p.text);
+  const seam = F.filter((p) => p.chapter === 'THE SEAM').flatMap((p) => p.scene.actors.filter((a) => a.kind === 'dot')); assert.ok(seam.length > 10 && seam.every((a) => a.floury)); assert.ok(F.filter((p) => p.chapter !== 'THE SEAM').every((p) => p.scene.actors.every((a) => !a.floury)));
+});

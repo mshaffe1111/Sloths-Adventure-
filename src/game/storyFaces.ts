@@ -16,6 +16,7 @@ import { CELS, CEL_CAST, CEL_HD, CEL_K } from './storyCels.ts';
 import { cameraAt, poseAt } from './storyShots.ts';
 import { GIANT, giantK } from './storyGiant.ts';
 import { STATUE, statueK } from './storyStatue.ts';
+import { SQUIRREL_FACE } from './storySmallWho.ts';
 import { tenBox } from './storyTen.ts';
 import { HD_DOT, HD_DOT_FRAMES } from './storyHdData_dot.ts';
 import { capStoryZoom, liftForFeet } from './storyFrame.ts';
@@ -100,6 +101,7 @@ function faceOf(a: SceneActor, t: number, w: number, h: number, ground: number, 
       return { who: ['Stone Idol Golem'], ...boxed(a.x * w - scroll, ground * h + SINK, giantK(w) * s, 1, GIANT.face) };
     case 'ten':
       return { who: ['The ten'], ...boxed(a.x * w - scroll, ground * h + SINK, 1, 1, tenBox(w, s)) };
+    case 'small': { const f = a.small && SQUIRREL_FACE[a.small]; return f ? { who: ['Squirrel'], ...boxed(x, (a.y ?? ground) * h + SINK, s, face, f) } : null; }
     case 'statue':
       return { who: ['Statue'], ...boxed(a.x * w - scroll, ground * h + SINK, statueK(w) * s, 1, STATUE.face) };
     case 'boss': {

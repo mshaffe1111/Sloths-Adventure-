@@ -38,17 +38,19 @@ const MID: Record<number, string> = {
 
 const GRUNT = say('Gruntlewick');
 const SQ = say('Squirrel');
+/** the whole of a picture, its small ones too: no nearer to whoever speaks */
+const WIDE_ALL = { zoom: 1, focusX: 0.5 };
 
 const W1 = chapter({ name: C1, w: 1, m: 'day', cue: 'journey', i: 0.4, base: { particles: 'petals' } }, [
   // ART HOOK: the squirrel family under the old vine, and their sign THE SLOTH (reference/ART-TO-GET.md)
   N('The squirrels who lived under the old vine had put up a sign years ago, the day Pokey sat on that vine for two days without moving. It still said THE SLOTH, with an arrow pointing up.',
-    'P:walk@.3', { p: pan(1.1, 0.3, 0.5, 1.2, 0.45, 0.58, 8) }),
-  N('They\'d been watching him leave for two days now. He was almost out of sight.', 'P:walk@.42', { sting: 'laugh' }),
-  SQ('Hey! Sloth! Where are you going?', 'P:idle@.42', { cue: 'comedy', i: 0.4 }),
-  P('North.', 'P:talk@.42'),
-  SQ('North! At that speed? See you next year!', 'P:idle@.42'),
-  N('Somewhere behind the squirrel, a lot of smaller squirrels laughed.', 'P:idle@.42', { sting: 'laugh' }),
-  P('I\'ll write.', 'P:walk@.42', { cue: 'journey', i: 0.4 }),
+    'SG@.3*.85 SQ:laughing@.54*.9 P:walk@.78', { p: WIDE_ALL }),
+  N('They\'d been watching him leave for two days now. He was almost out of sight.', 'SG@.3*.85 SQ:shocked@.54*.9 P:walk@.8', { sting: 'laugh', p: WIDE_ALL }),
+  SQ('Hey! Sloth! Where are you going?', 'SG@.3*.85 SQ:shocked@.54*.9 P:idle@.8<', { cue: 'comedy', i: 0.4, p: WIDE_ALL }),
+  P('North.', 'SG@.3*.85 SQ:shocked@.54*.9 P:talk@.8<', { p: WIDE_ALL }),
+  SQ('North! At that speed? See you next year!', 'SG@.3*.85 SQ:laughing@.54*.9 P:idle@.8<', { p: WIDE_ALL }),
+  N('Somewhere behind the squirrel, a lot of smaller squirrels laughed.', 'SQ:kids@.28*.95 SQ:laughing@.56*.9 P:idle@.78<', { sting: 'laugh', p: WIDE_ALL }),
+  P('I\'ll write.', 'SQ:kids@.28*.95 SQ:laughing@.56*.9 P:walk@.8', { cue: 'journey', i: 0.4, p: WIDE_ALL }),
   N('The first petal was stuck to the bark of a kapok tree, pressed flat, at about the height of someone being marched past. Pokey peeled it off with one claw and held it like it might wake up.',
     'P:idle@.3', { p: pan(1.1, 0.4, 0.5, 1.25, 0.5, 0.58, 8) }),
   P('She pressed it flat. With a soldier on each arm.', 'P:talk@.3', { cue: 'tender', i: 0.4 }),
@@ -84,7 +86,7 @@ const W1_MID = chapter({ name: MID[1], w: 1, m: 'day', cue: 'tender', i: 0.35, b
   D('I\'ve got another one. I was saving it. You looked like you needed it.', 'P:tired@.3 D@.62^.4'),
   D('"Pokey. I\'m fine. I have a window, a chair, a blanket that smells like mothballs, and a lieutenant who says sorry every time he brings the oatmeal. Everyone is very polite. I am fine. Love, M."',
     'P:happy@.3 D@.62^.4', { cue: 'tender', i: 0.4 }),
-  N('Far away, in a tower, a sloth sat up straight at a desk by a window. She had been sitting that way for an hour.', 'MS:write@.41*.8%', { w: 10, m: 'dusk', cue: 'tender', i: 0.35, p: { plate: 'cell', plateX: 0.72, particles: 'none', zoom: 1, focusX: 0.5 } }),
+  N('Far away, in a tower, a sloth sat up straight at a desk by a window. She had been sitting that way for an hour.', 'MS:write@.41*.8%', { w: 10, m: 'dusk', cue: 'tender', i: 0.35, p: { plate: 'cell', plateX: 0.63, particles: 'none', zoom: 1, focusX: 0.5 } }),
   P('Let me see it.', 'P:talk@.3 D@.62^.4', { w: 1, m: 'day', p: { particles: 'petals' } }),
   N('He ran a claw under the writing. The words sat on the line, evenly, from one edge of the paper to the other.', 'P:think@.3 D@.62^.4'),
   P('She falls off the end of the line. Always. She runs out of room and writes the last word on top.', 'P:worried@.3 D@.62^.4', { cue: 'sorrow', i: 0.3 }),
