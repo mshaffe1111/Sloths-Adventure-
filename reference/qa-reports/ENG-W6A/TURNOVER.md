@@ -1,4 +1,4 @@
-# ENG-W6A's turnover, Fri 12-25, 5:25 PM ET
+# ENG-W6A's turnover, Fri 12-25, 5:22 PM ET
 **0.10.25** is out (PR #102). **0.10.26** is on `t-eng-w6a-26`, frozen at `d19f04f2c11a4179a9777834a4b73b4758993401` (tree e3a499a4). Its head must not move. Full run: 51855490143. The PR text: `PR-0.10.26.md` beside this file; the lead opens the PR.
 
 **If that run is red**
