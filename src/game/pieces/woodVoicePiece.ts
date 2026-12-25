@@ -75,7 +75,7 @@ export class WoodVoicePiece implements StagePiece {
       else if (e.what === 'word') { sound.playStoneSigh(); host.shake(0.1); }
       else if (e.what === 'lands' || e.what === 'feelers') sound.playWhoosh();
       else if (e.what === 'caught' || e.what === 'lifts') sound.playCrumble();
-      else if (e.what === 'nods off') sound.playStoneSigh();
+      else if (e.what === 'nods off' || e.what === 'turns back') sound.playStoneSigh();
       else if (e.what === 'trodden') sound.playCrumble();
       else if (e.what === 'wakes') sound.playPuzzle('press');
       else if (e.what === 'home') sound.playFlowerPickup(3);
