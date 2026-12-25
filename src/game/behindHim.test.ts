@@ -52,10 +52,10 @@ test('A LANTERN: he passes, nothing; it passes, light. The gate stands open as l
   assert.equal(p.b.open(0), false, 'it does nothing for him');
   const t = p.b.t;
   // (back again, over it where they meet: he is in the air there)
-  const n = Math.round(330 / 280 / DT);
-  for (let k = 1; k <= n; k++) { const x = 410 - (330 * k) / n, s = Math.min(1, Math.max(0, (k * DT - 0.35) / 0.8)); p.go(him(x, F - Math.sin(Math.PI * s) * 97, { facing: -1, grounded: s <= 0 || s >= 1 })); }
+  const n = Math.round(345 / 280 / DT);
+  for (let k = 1; k <= n; k++) { const x = 410 - (345 * k) / n, s = Math.min(1, Math.max(0, (k * DT - 0.35) / 0.8)); p.go(him(x, F - Math.sin(Math.PI * s) * 97, { facing: -1, grounded: s <= 0 || s >= 1 })); }
   assert.equal(saw(p.all, 'zing'), 0, 'a hop clears it');
-  for (let k = 0; k < 14 && !p.b.open(0); k++) p.go(him(80, F, { facing: -1 }));
+  for (let k = 0; k < 14 && !p.b.open(0); k++) p.go(him(65, F, { facing: -1 }));
   const lit = p.all.find((e) => e.what === 'lights');
   assert.ok(lit && lit.t - t > BEHIND.late - 0.3 && lit.t - t < BEHIND.late + 0.1, `lit ${lit && (lit.t - t).toFixed(2)} s after he was there`);
   assert.equal(p.b.open(0), true);
@@ -67,6 +67,39 @@ test('the next knot lets go what is behind it: it goes out, and he may stand', (
   assert.equal(saw(p.all, 'ties'), 2);
   assert.equal(saw(p.all, 'zing'), 0);
   assert.ok(!p.b.it);
+});
+
+test('HE RESTS on a knot, an old one too: it waits where it is, however long; he goes, and it is a breath behind him again, no more', () => {
+  const p = play({ ...ROW, knots: [{ x: 100, floor: F }, { x: 500, floor: F }] });
+  p.stand(100, 0.2); p.walk(100, 500); p.stand(500, 0.3); p.walk(500, 105);
+  const at = (p.b.it as Was | null)?.x;
+  p.stand(105, 20);
+  assert.equal(saw(p.all, 'zing'), 0);
+  assert.equal((p.b.it as Was | null)?.x, at, 'it waits');
+  p.walk(105, 60, 90);
+  const n = saw(p.all, 'zing');
+  assert.equal(n, 0);
+  p.stand(60, 1.6);
+  assert.ok(saw(p.all, 'zing') > 0, 'off the knot it is a breath behind him, and has him');
+});
+
+test('A KIND KNOT: three catches, and the next time it comes half as fast, once; its lanterns burn twice as long', () => {
+  const p = play({ ...ROW, knots: [{ x: 100, floor: F, eases: 3 }] });
+  const caught = () => { const n = saw(p.all, 'zing'); p.stand(100, 0.2); const t = p.b.t; p.walk(100, 400); while (saw(p.all, 'zing') === n) p.go(him(400)); p.b.back(); return p.b.t - t; };
+  const s = [caught(), caught(), caught()];
+  assert.equal(p.b.slow, true);
+  const slow = caught();
+  assert.ok(slow > s[0] + 0.75, `${slow.toFixed(1)} s, not ${s[0].toFixed(1)}`);
+  assert.equal(p.b.slow, false, 'once');
+  assert.ok(Math.abs(caught() - s[0]) < 0.1);
+});
+
+test('A GLINT runs from a cold lantern as he first comes near it, once', () => {
+  const p = play();
+  p.stand(100, 1);
+  assert.equal(saw(p.all, 'glints'), 0);
+  p.walk(100, 300); p.walk(300, 150); p.walk(150, 300);
+  assert.equal(saw(p.all, 'glints'), 1);
 });
 
 test('where he hopped it hops, and he walks under', () => {
