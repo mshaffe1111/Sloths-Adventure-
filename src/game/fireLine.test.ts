@@ -98,12 +98,12 @@ test('it is quiet: he hops twice for nothing, and two come, as far apart as his 
   const quiet = (hops: number[]) => { const o = road('normal'); at(o, 3); const t0 = o.r.t; for (let i = 0; i < 135; i++) o.r.frame({ press: hops.includes(i), jump: hops.some((h) => i >= h && i < h + 5) }); return o.R.fires.log.filter((q) => q.what === 'glow').map((q) => q.t - t0); };
   const two = quiet([10, 36]); assert.ok(two.length >= 2 && Math.abs(two[1] - two[0] - 26 / 30) < 0.1, two.map((t) => t.toFixed(2)).join()); assert.ok(two[0] < 1.6);
   const one = quiet([10]); assert.ok(one.length >= 1 && one[0] < 2.4 && (one[1] ?? 9) - one[0] > 1.5, one.map((t) => t.toFixed(2)).join());
-  const none = quiet([]); assert.ok(none[0] < 3.2 && none[0] > 2.2, `${none[0]}`);
+  const none = quiet([]); assert.ok(none[0] < 2.4 && none[0] > 1.8, `${none[0]}`);
 });
 test('the warm look: he goes on and his feet burn, he sits down a second and no heart is gone; he stands, or ducks, and it turns away; it never rests longer than two seconds', () => {
   for (const set of SETS) for (const how of ['runs', 'stands', 'ducks'] as const) {
     const o = road(set); at(o, 2, 1640, F); const hp = o.r.p.hp; let on = 0, most = 0, back = 1;
-    for (let i = 0; i < 150; i++) { const f = o.G.runs[0].phase === 'on'; on = f ? on + 1 / 30 : 0; most = Math.max(most, on); if (o.r.p.x > 2200) back = -1; if (o.r.p.x < 1650) back = 1; o.r.frame(how === 'runs' ? { right: back > 0, left: back < 0 } : how === 'ducks' && f ? { down: true } : {}); }
+    for (let i = 0; i < 150; i++) { const f = o.G.runs[0].phase === 'on'; on = f ? on + 1 / 30 : 0; most = Math.max(most, on); if (o.r.p.x > 1920) back = -1; if (o.r.p.x < 1620) back = 1; o.r.frame(how === 'runs' ? { right: back > 0, left: back < 0 } : how === 'ducks' && f ? { down: true } : {}); }
     const got = o.G.log.map((q) => q.what); assert.ok(got.includes('finds'), `${set} ${how}: ${got.join()}`);
     assert.equal(got.includes('burns'), how === 'runs', `${set} ${how}: ${got.join()}`); assert.equal(o.r.p.hp, hp); assert.ok(most <= GAZE.most + 0.1, `${most}`); if (how !== 'runs') assert.ok(most < 1, `${most}`);
   }
