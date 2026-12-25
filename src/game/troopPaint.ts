@@ -40,7 +40,7 @@ const put = (c: G, n: string, x: number, y: number, a = 0, sx = 1, sy = 1): void
 };
 /** a strip of the picture (its joint at the top) along the curve A, B, C: its length goes from A to C, `over` px of it stand out at each end; so many pieces as it bends; fewer where the picture stands far off, as by the chains: there an arm is a few px wide */
 function strip(c: G, n: string, A: Pt, B: Pt, C: Pt, long: number, wide = 1, end = 1): void {
-  const p = P[n], k = p[6], bend = Math.abs(turn(A, B, C)), far = seen.x1 - seen.x0 > 1500 && seen.x1 < 1e8, N = Math.max(1, Math.min(far ? 4 : 6, Math.ceil(bend / (far ? 0.34 : 0.24)))), y0 = p[5], y1 = p[5] + long * k, at = (u: number): Pt => ({ x: (1 - u) ** 2 * A.x + 2 * u * (1 - u) * B.x + u * u * C.x, y: (1 - u) ** 2 * A.y + 2 * u * (1 - u) * B.y + u * u * C.y });
+  const p = P[n], k = p[6], bend = Math.abs(turn(A, B, C)), wid = seen.x1 < 1e8 ? seen.x1 - seen.x0 : 0, N = Math.max(1, Math.min(wid > 1300 ? 4 : 6, Math.ceil(bend / (wid > 1300 ? 0.34 : 0.24)))), y0 = p[5], y1 = p[5] + long * k, at = (u: number): Pt => ({ x: (1 - u) ** 2 * A.x + 2 * u * (1 - u) * B.x + u * u * C.x, y: (1 - u) ** 2 * A.y + 2 * u * (1 - u) * B.y + u * u * C.y });
   let q = at(0);
   for (let i = 0; i < N; i++) {
     const r = at((i + 1) / N), dx = r.x - q.x, dy = r.y - q.y, l = Math.hypot(dx, dy) || 1, sy = (l * N * k) / (y1 - y0), up = i === 0 ? y0 : 1.6, dn = i === N - 1 ? (p[3] - y1) * end : 1.6, s0 = y0 + ((y1 - y0) * i) / N, h = (y1 - y0) / N;
