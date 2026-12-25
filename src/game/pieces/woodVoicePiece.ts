@@ -12,20 +12,20 @@ const GIANT = { comes: 1.2, down: 2.8 } as const;
 export class WoodVoicePiece implements StagePiece {
   readonly kind = 'woodVoice';
   readonly layers: readonly PieceLayer[] = ['world', 'front', 'screen'];
-  wood: Wood; /** they are all home: so long ago (s) */ private over = 0; private lids = 0; readonly log: Array<WoodEvent & { t: number }> = [];
+  wood: Wood; /** they are all home: so long ago (s) */ private over = 0; private lids = 0; /** how far each moth has turned over (0..1) */ private readonly lies = new Map<Moth, number>(); readonly log: Array<WoodEvent & { t: number }> = [];
   private taps = 0; private shoved = 0; /** he stands at the big door and somebody is still out: so long (s); and he has called from there */ private waits = 0; /** her feather goes back toward whom he left (s) */ private turned = 0; private asked = false; /** who the bubble over his head shows */ private lost: Kid[] = [];
   constructor(readonly row: WoodRow, private readonly easy: boolean) { this.wood = new Wood(row, easy); }
   step(dt: number, host: PieceHost) {
     const p = host.player, out: WoodEvent[] = [];
     this.wood.meet(Math.min(host.view.x, p.x - 210), Math.max(host.view.x + host.view.w, p.x + 210), dt); /* (in the picture, or right beside him) */ for (; this.taps > 0; this.taps--) out.push(...this.wood.tap(p));
-    this.shoved = Math.max(0, this.shoved - dt); this.turned = Math.max(0, this.turned - dt);
+    for (const m of this.wood.moths) this.lies.set(m, Math.max(0, Math.min(1, (this.lies.get(m) ?? 0) + (m.over ? dt / 0.25 : -dt / 0.35)))); this.shoved = Math.max(0, this.shoved - dt); this.turned = Math.max(0, this.turned - dt);
     out.push(...this.wood.step(dt, { x: p.x, y: p.y, vy: p.vy, grounded: p.grounded, held: !!host.steer, twice: !!p.isDoubleJumping }, host.platforms));
     const H = this.wood.hang; /* (his eyes close when the moth has sat down on the flower, so both are seen; without one, after a while) */ /* (all over: his eyes open by themselves, and he may let go) */ const over = !!H && this.wood.kids.every((k) => k.mode === 'home' || k.x > H.at.hole[1]), on = !!H && this.wood.kids.some((k) => k.mode !== 'carried' && k.x > H.at.hole[0] && k.y > H.at.floor - 60) /* (not before the first of them is on him) */, shut = !!H && !over && (on || this.lids > 0) && (this.lids > 0 || H.t > 3.5 || this.wood.moths.some((m) => m.at === 'looks' && m.t > 0.5 && Math.abs(m.x - p.x) < 60)); this.lids = shut ? Math.min(0.8, this.lids + dt * 0.24) : Math.max(0, this.lids - dt * 2); /* (only when he is awake again and stands: never while his eyes are shut) */ if (this.wood.kids.every((k) => k.mode === 'home') && !H && this.lids <= 0 && (this.over > 0 || p.grounded)) this.over += dt;
     // (nobody goes out by the big door while one of them is still in the wood: he stops, turns round by himself, and calls once)
     const O = this.row.out; if (O !== undefined && p.x > O - 1 && Math.abs(p.y - this.row.door.floor) < 260 && this.missing().length) { p.x = Math.min(p.x, O); p.vx = Math.min(0, p.vx); if (p.grounded) { p.facing = -1; if (!this.asked) { this.asked = true; this.taps++; } this.waits = 2.4; this.lost = this.missing(); } }
     if (p.grounded || this.wood.hang) this.waits = Math.max(0, this.waits - dt); /* (pushed off while he reads it: it stays till he stands again) */ if (O !== undefined && p.x < O - 240) this.asked = false;
     for (const e of out) {
-      if (e.what === 'shoved') { const side = p.x < e.x ? -1 : 1; p.x = e.x + side * 72; if (p.vx * side < 0) p.vx = 0; if (this.shoved > 0) continue; this.shoved = 0.8; this.wood.push(); host.toss?.(300, (p.x < e.x ? -1 : 1) * 420); sound.playWhoosh(); this.log.push({ ...e, t: host.t }); continue; }
+      if (e.what === 'shoved') { const side = p.x < e.x ? -1 : 1; p.x = e.x + side * 72; if (p.vx * side < 0) p.vx = 0; if (this.shoved > 0) continue; this.shoved = 0.8; this.wood.push(e.who, p.x); host.toss?.(300, (p.x < e.x ? -1 : 1) * 420); sound.playWhoosh(); this.log.push({ ...e, t: host.t }); continue; }
       this.log.push({ ...e, t: host.t });
       if (e.what === 'call') { if (H) this.lids = Math.max(0, this.lids - 0.32); /* (his own call keeps him awake) */ sound.playPuzzle('press'); const v = this.seen, far = this.missing().filter((k) => k.seen >= WOOD.word.meets && k.mode === 'sits' && !k.asleep && k.hm > 0 && (k.x < v.x0 || k.x > v.x1)); if (far.length && this.waits < 0.5) { this.waits = 1.6; this.lost = far; } } // (called, and somebody is too far off: who, and which way)
       else if (e.what === 'hangs') { sound.playPuzzle('press'); p.facing = 1; }
@@ -169,7 +169,7 @@ if (this.over > GIANT.comes) {
     ctx.restore();
   }
   private moth(ctx: CanvasRenderingContext2D, m: Moth, t: number) {
-    const air = m.at === 'flies' || m.at === 'back' || m.at === 'carries', awake = m.at !== 'home', flap = air ? Math.sin(t * 17) : m.at === 'looks' ? 0.75 + 0.1 * Math.sin(t * 3) : 0.35 + 0.04 * Math.sin(t * 1.4), W = m.at === 'looks' ? 46 : 92; /* (sitting up there it folds them, and several sit side by side like birds on a wire) */ ctx.save(); ctx.translate(m.x, m.y - (air ? 30 : 0)); ctx.strokeStyle = C.ink; ctx.lineWidth = 3;
+    const air = m.at === 'flies' || m.at === 'back' || m.at === 'carries', awake = m.at !== 'home', flap = air ? Math.sin(t * 17) : m.at === 'looks' ? 0.75 + 0.1 * Math.sin(t * 3) : 0.35 + 0.04 * Math.sin(t * 1.4), W = m.at === 'looks' ? 46 : 92 - 62 * (this.lies.get(m) ?? 0); /* (sitting up there it folds them, and several sit side by side like birds on a wire) */ ctx.save(); ctx.translate(m.x, m.y - (air ? 30 : 0)); /* (turned over in its sleep: it lies on its side, its wings folded round it, and he walks by before it) */ const lie = this.lies.get(m) ?? 0; if (lie > 0) { ctx.translate(-m.lay * 34 * lie, -23 * lie); ctx.rotate(m.lay * 1.5 * lie); } ctx.strokeStyle = C.ink; ctx.lineWidth = 3;
     for (const s of [-1, 1]) { ctx.fillStyle = C.wing; ctx.beginPath(); ctx.moveTo(0, -38); ctx.quadraticCurveTo(s * W * 0.7, -70 - 52 * flap, s * W, -44 - 60 * flap); ctx.quadraticCurveTo(s * W * 0.9, -6, s * 10, -8); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = C.moth; ctx.beginPath(); ctx.arc(s * W * 0.58, -40 - 32 * flap, 11, 0, 7); ctx.fill(); }
     ctx.fillStyle = C.moth; ctx.beginPath(); ctx.ellipse(0, -36, 17, 36, 0, 0, 7); ctx.fill(); ctx.stroke();
     // (its feelers: down while it sleeps, up as soon as it has heard; and its eyes)

@@ -74,7 +74,17 @@ for (const s of ['normal', 'easy'] as const) {
     q.W.speak(-9000, 0, true); q.wait(0.5); Object.assign(q.W.kids[0], { x: 2020, to: 2020, leaf: 2 }); q.r.stand(W1.far[1] - 40, W1.up); q.wait(0.3); const n = q.did('word'); q.hop(2); assert.equal(q.did('word'), n + 1); assert.ok(q.until(() => q.did('shoved') > 0, {}, 3)); q.until(() => q.r.p.grounded && q.r.p.y > W1.up); q.wait(3); assert.equal(q.did('word'), n + 1, 'she slept through it'); assert.equal(q.W.caught, 0);
     q.until(() => q.W.moths.every((m) => m.at === 'home')); q.r.stand(W1.far[1] - 40, W1.up); q.wait(0.3); q.hop(2); assert.equal(q.did('word'), n + 2);
   }));
-  test(`${s}: a moth on their road sleeps there for good, and he does not get by it on the ground`, () => onWood(s, ONE, (q) => { q.r.stand(M - 420, F); q.wait(20); assert.equal(q.W.moths[0].at, 'home'); q.until(() => false, { right: true }, 3); assert.ok(q.r.p.x < M && q.did('shoved') > 0); }));
+  // (changed to the lead's ruling of 12-24, 8:39 PM: a held thumb is what children do; it was "he does not get by it on the ground")
+  test(`${s}: a moth on their road sleeps there for good; a thumb held against it, and after the second shove it turns over in its sleep and he is by in four seconds, from both sides; it wakes nobody, takes nobody, and lies there as before when he has gone`, () => onWood(s, ONE, (q) => {
+    const m = q.W.moths[0], kid = q.W.kids[0]; q.r.stand(M - 420, F); q.wait(20); assert.equal(m.at, 'home');
+    for (const side of [-1, 1] as const) {
+      Object.assign(kid, { x: M + side * 130, to: M + side * 130, y: F, mode: 'sits', leaf: 1 }); q.r.stand(M + side * 90, F); q.wait(0.3); const n = q.did('shoved'), at = q.W.moths.map((z) => z.at), pad: Pad = side < 0 ? { right: true } : { left: true }; q.until(() => q.did('shoved') > n, pad, 1);
+      const t0 = q.k.log.length; let i = 0; for (; i < 150 && (q.r.p.x - M) * side > -80; i++) { q.f(pad); assert.equal(m.at, 'home'); } assert.ok(i / 30 <= 4, `by it after ${(i / 30).toFixed(1)} s, at ${q.r.p.x - M}`); assert.equal(q.did('shoved'), n + 2); void t0;
+      assert.deepEqual(q.W.moths.map((z) => z.at), at); assert.ok(q.did('caught') === 0 && q.did('feelers') === 0 && kid.mode === 'sits'); q.until(() => Math.abs(q.r.p.x - M) > 200, pad, 2); q.wait(0.5); assert.equal(m.over, false);
+    }
+    // (one shove, and he waits: that is not in a row. And a call beside it wakes it, turned over or not)
+    q.r.stand(M - 90, F); q.wait(3); const n = q.did('shoved'); q.until(() => q.did('shoved') > n, { right: true }, 1); q.wait(3); q.until(() => q.did('shoved') > n + 1, { right: true }, 2); assert.ok(!m.over); q.until(() => m.over, { right: true }, 2); assert.ok(m.over); q.tap(); assert.ok(!m.over && m.at !== 'home');
+  }));
   test(`${s}: the night bloom: with a thumb on it he hangs, and they go over him, all three, the slow one too, the moth over his head; let go too soon, and who is on him is back on his leaf; and it holds nobody up without him`, () => onWood(s, WOOD_ALL_TOY, (q) => {
     const B = WOOD_ALL_ROW.blooms![0], kids = q.W.kids, put = () => kids.forEach((k, i) => Object.assign(k, { x: B.x - 355 - 30 * i, to: B.x - 355, y: F, mode: 'sits', leaf: 4 })), hang = () => { q.r.stand(B.hole[0] - 28, F); q.f({ right: true, jump: true, press: true }); assert.ok(q.until(() => !!q.W.hang, { right: true, jump: true }, 1), 'he catches it'); }, call = () => { q.f({ right: true, punch: true }); };
     put(); q.r.stand(B.x - 235, F); q.tap(); q.wait(2); assert.ok(kids.every((k) => k.x < B.hole[0]), 'no way over by themselves');

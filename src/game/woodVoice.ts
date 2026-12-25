@@ -20,7 +20,7 @@ export const WOOD = {
   /** a little one: how fast it runs, climbs and slides down (px/s), how high a step it climbs (px: no branch), and side by side so far apart */
   kid: { run: 215, climb: 200, slide: 420, step: 62, gap: 28 },
   /** a moth: it lifts its feelers this long (s), flies so fast (px/s) but never quicker than this (s), looks this long (Easy shorter); its reach to each side, up and down (px) */
-  moth: { feelers: 0.45, fly: 520, least: 0.85, looks: 2.2, easy: 1.7, reach: 86, tall: 70, carry: 400, beside: 84, /** home again it turns round and folds its wings first, so long (s): who is just running by gets by */ settles: 0.8, /** three have been taken by this one: it lifts its feelers so much longer (s), and looks away so many times longer */ kind: { misses: 3, feelers: 0.45, looks: 1.7 } },
+  moth: { feelers: 0.45, fly: 520, least: 0.85, looks: 2.2, easy: 1.7, reach: 86, tall: 70, carry: 400, beside: 84, /** home again it turns round and folds its wings first, so long (s): who is just running by gets by */ settles: 0.8, /** three have been taken by this one: it lifts its feelers so much longer (s), and looks away so many times longer */ kind: { misses: 3, feelers: 0.45, looks: 1.7 }, /** asleep on the ground and pushed against twice within so long (s): it turns over in its sleep and he walks by, till he is so far off (px) */ turns: { within: 2.5, gone: 118 } },
   /** a pillow: she curls up so near its middle (px), and who runs by her so near wakes her, when she has slept so long (s) */
   pillow: { near: 8, bump: 34, least: 0.3, /** she says it first, so long that it is read (s); then "oof!", flat, so long; then she is up */ says: 0.75, oof: 0.85, /** he has stepped on her himself: "oof!", and then so long what she wants (s) */ soft: 3 },
   /** the quiet place: he stands still so long (s), then one after another leans on him; and then she says something, twice */
@@ -69,7 +69,7 @@ export type KidMode = 'sits' | 'comes' | 'carried' | 'home';
 /** the old one: asleep, on his way, home */
 export interface Elder { x: number; y: number; mode: 'sleeps' | 'comes' | 'home'; heard: number; /** he answers, so much longer (s) */ hm: number; gone: number; /** over a hole, on his wings (0..1) */ wings: number }
 export interface Kid { /** he stands still in the quiet place, and it leans on him */ lean: boolean; legs: number; light: boolean; x: number; y: number; face: 1 | -1; mode: KidMode; /** the word it runs to */ to: number; gone: number; t: number; leaf: number; /** a word too far off: it cups its ear, so much longer (s) */ hm: number; /** curled up: hears nobody */ asleep: boolean; /** somebody called her and she only turned over; or she has just been run over: so much longer (s) */ turns: number; starts: number; /** so often she has been called in her sleep; since the first of them (s, -1 never); and somebody has run over her */ asked: number; since: number; trod: boolean; /** flat under them so long (s) */ flat: number; /** HE stands on her: too soft; so long she says so (s), and he has stood off her since */ soft: number; off: boolean; /** seen so long in the picture (s): from WOOD.word.meets on it comes when it is called */ seen: number }
-export interface Moth { row: WoodRow['moths'][number]; x: number; y: number; face: 1 | -1; at: 'home' | 'feelers' | 'flies' | 'looks' | 'carries' | 'back'; t: number; long: number; from: [number, number]; to: [number, number]; kid: number }
+export interface Moth { row: WoodRow['moths'][number]; x: number; y: number; face: 1 | -1; at: 'home' | 'feelers' | 'flies' | 'looks' | 'carries' | 'back'; t: number; long: number; from: [number, number]; to: [number, number]; kid: number; /** he has pushed against it asleep: so often in a row, last at (s); and it has turned over in its sleep, and lies with its head that way */ shoves: number; hit: number; over: boolean; lay: 1 | -1 }
 export interface Word { x: number; y: number; t: number; text: string; dot: boolean; far: number; /** goes along with him */ along?: true; /** stands so long (s) */ stays?: number }
 export interface WoodEvent { what: 'call' | 'word' | 'feelers' | 'lands' | 'caught' | 'set down' | 'shoved' | 'home' | 'hangs' | 'slips' | 'dropped' | 'nods off' | 'trodden' | 'wakes' | 'mumbles' | 'waits' | 'gathers' | 'answers' | 'sets out'; who: number; x: number; y: number }
 export interface Him { x: number; y: number; vy: number; grounded: boolean; /** a thumb holds him */ held?: boolean; /** he has hopped a second time in the air */ twice?: boolean }
@@ -97,7 +97,7 @@ hang: { t: number; off: number; /** since anybody was called, or ran */ quiet: n
   said = 0; calls = 0; caught = 0; private t = 0; private last = -9; private fell = 0; private stood = 0; private twice = false; /** a moth has just pushed him off: she sleeps through that fall */ private pushed = false;
   constructor(readonly row: WoodRow, readonly easy: boolean) {
     this.elder = row.elder ? { ...row.elder, mode: 'sleeps', heard: 0, hm: 0, gone: 0, wings: 0 } : null; this.kids = row.kids.map((k) => ({ lean: false, legs: k.legs ?? 1, light: !!k.light, x: k.x, y: k.floor, face: -1, mode: 'sits', to: k.x, gone: 0, t: 0, leaf: 0, hm: 0, asleep: !!k.asleep, turns: 0, starts: 0, asked: 0, since: -1, trod: false, flat: 0, soft: 0, off: true, seen: k.later ? 0 : 9 }));
-    this.moths = row.moths.map((m) => ({ row: m, x: m.x, y: m.floor, face: -1, at: 'home', t: 9, long: 0, from: [m.x, m.floor], to: [m.x, m.floor], kid: -1 })); this.misses = this.moths.map(() => 0);
+    this.moths = row.moths.map((m) => ({ row: m, x: m.x, y: m.floor, face: -1, at: 'home', t: 9, long: 0, from: [m.x, m.floor], to: [m.x, m.floor], kid: -1, shoves: 0, hit: -9, over: false, lay: 1 })); this.misses = this.moths.map(() => 0);
   }
   /** how near she is to saying something, as he falls (0..1: at 1 she does when he lands): she stirs, so it is seen coming */
   get stirs(): number { return this.pushed ? 0 : this.twice ? 1 : Math.min(1, this.fell / WOOD.loud); }
@@ -110,7 +110,11 @@ hang: { t: number; off: number; /** since anybody was called, or ran */ quiet: n
   /** three taken by the same moth: it is kinder from then on */
   kind(i: number): boolean { return this.misses[i] >= WOOD.moth.kind.misses; }
   /** pushed off by a moth: a joke, and no second one after it. She does not wake as he comes down, so it costs nobody anything he did not do himself */
-  push() { this.pushed = true; }
+  push(i = -1, x = 0) {
+    this.pushed = true; const m = this.moths[i], T = WOOD.moth.turns; if (!m || m.at !== 'home') return;
+    // (a thumb held against a sleeping moth: twice it shoves him, then it turns over in its sleep, wakes nobody, and he walks by)
+    m.shoves = this.t - m.hit < T.within ? m.shoves + 1 : 1; m.hit = this.t; if (m.shoves > 1) { m.over = true; m.lay = x < m.x ? 1 : -1; m.shoves = 0; }
+  }
   /** where a voice does no harm at (x): the bough over that place, or the floor */
   bough(x: number, floor: number): number { return this.floors.reduce((y, f) => (!f.broken && f.y < floor - 40 && x > f.x && x < f.x + f.width ? Math.max(y, f.y) : y), -Infinity); }
   /** he goes on without somebody: a word in her sleep, no call, once for each he leaves */
@@ -238,6 +242,7 @@ hang: { t: number; off: number; /** since anybody was called, or ran */ quiet: n
       }
     } else if (m.at === 'looks' && m.t >= this.looks * (this.kind(i) ? M.kind.looks : 1)) this.send(m, m.row.x, m.row.floor, 'back');
     // (in the air, and with its feelers up for the next word, it takes nobody; where it sits, nobody gets by it)
+    if (m.at !== 'home') m.over = false; else if (m.over) { if (Math.abs(him.x - m.x) < M.turns.gone || this.kids.some((k) => k.mode !== 'carried' && Math.abs(k.x - m.x) < M.reach && Math.abs(k.y - m.y) < M.tall)) return; m.over = false; }
     if (m.at !== 'looks' && m.at !== 'home') { if (m.at === 'feelers') shove(); return; }
     const D = this.row.door, j = this.kids.findIndex((k) => (k.mode === 'comes' || k.mode === 'sits') && !k.asleep && !(m.at === 'home' && m.t < M.settles) && Math.abs(k.x - m.x) < M.reach && Math.abs(k.y - m.y) < M.tall && Math.abs(k.x - D.x) > 60); // (on its mother's step nobody is taken)
     if (j >= 0) { const k = this.kids[j], l = this.row.leaves[k.leaf]; k.mode = 'carried'; k.t = 0; m.kid = j; this.caught++; this.misses[i]++; out.push({ what: 'caught', who: j, x: k.x, y: k.y }); this.send(m, l.x, l.floor, 'carries', M.carry); return; }
