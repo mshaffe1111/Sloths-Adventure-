@@ -37,7 +37,6 @@ export const PLATES: Record<string, PlateInfo> = {
   gates: { ground: 0.85, what: 'the fortress from the foot of the thousand steps: the gates standing open, ten green lights along the wall tops, rain and a lightning fork' },
   'grandma-door': { ground: 0.85, what: "Grandma's round door in the hollow of the great tree at dusk: lit window, lantern, a fern in a pot, the long path" },
   'grandma-door-empty': { ground: 0.85, what: "the same door after the storm: standing open, the window dark, an empty chair inside, dry leaves on the step" },
-  tea: { ground: 0.85, what: "the Queen's tea table: a long silk table, tiered cakes and cups, webs hung like chandeliers, violet light" },
   'tea-four': { ground: 0.94, groundWide: 1.02, what: "tea at four, the head of the Queen's table: the carved chair, one full cup before it, her curtains and webs (5-10's arena painting under our own tea painting's canopy: tools/story-delivery/tea_at_four.py)" },
   cookhouse: { ground: 0.84, what: 'the fortress cookhouse: the black stove steaming, copper pots on the rafters, a pie and a ham on the long table' },
   ruins: { ground: 0.85, what: 'the council ruins: ten mossy stone seats in a ring round a cracked floor with a faint sigil, an eleventh plain chair apart with leaves on it' },
