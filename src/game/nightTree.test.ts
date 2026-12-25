@@ -444,3 +444,11 @@ test('SEEN BEFORE HE TOUCHES HER (READ-2, 12-24): she is over, and the beds with
   const t = tree([{ kind: 'tayra', up: 2, x: 300 }]), h = t.hollows.filter((q) => q.up === 2); assert.deepEqual(bump(t, 2, 300), ['bump', 'over0']); run(t, 1); assert.ok(h.length === 2 && h.every((q) => q.glow > 0), 'both lit, and he has touched nobody');
   const u = tree([{ kind: 'tayra', up: 2, x: 300 }]); u.rolled = true; bump(u, 2, 300); run(u, 1); assert.ok(u.hollows.every((q) => q.glow <= 0), 'he knows by then');
 });
+test('HE NEVER LEAVES THE PICTURE (READ-2, 12-24): in the level\'s trees of two storeys his highest double hop from the top bough is in it, head and all; in the one of three his head goes into the leaves, and most of him stays', () => {
+  for (const set of ['normal', 'easy'] as const) for (let k = 0; k < 3; k++) for (const second of [9, 12, 15, 18]) {
+    const r = chairToy(NIGHT_TREE_TOY, () => nightTreeLayout('w88'), set), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'nightTree') as unknown as NightTreePiece, plant = P as unknown as { plant(l: unknown): void; laid: { next?: unknown } }; for (let n = 0; n < k; n++) plant.plant(plant.laid.next);
+    const T = P.tree, up = Math.max(...T.r.boughs.map((b) => b.up)), y = boughY(T.r, up); (T as unknown as { came: number; stamped: number }).came = -999; Object.assign(r.p, { x: T.r.x + 60, y, vx: 0, vy: 0, grounded: true }); for (let f = 0; f < 5; f++) r.frame({});
+    let top = y; for (let f = 0; f < 60; f++) { r.frame(f === 0 || f === second ? { press: true, jump: true } : { jump: true }); top = Math.min(top, r.p.y); }
+    const out = P.oneScreen.y0 - (top - TREE.tall); assert.ok(up > 2 ? out <= 32 : out <= 0, `${set}, tree ${k + 1}, the second hop after ${second}: ${out.toFixed(0)} px of him out`); assert.ok(y - top > 90, 'and he hops as high as ever');
+  }
+});

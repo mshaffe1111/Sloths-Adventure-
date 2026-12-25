@@ -31,7 +31,7 @@ import { tipFaults, type TipRow, type Worn } from './tiptoe.ts';
 export type Two = Readonly<Record<'normal' | 'easy', number>>;
 export const TREE = {
   /** a bough: how thick; how far each is over the one below (he has room to hop over one who comes at him, and gets up to the next in two hops); over the top one, his head and most of a hop; how deep the hollows go in at the sides (px) */
-  thick: 26, storey: 155, over: 150, side: 62,
+  thick: 26, storey: 155, over: 157, side: 62, /** over the top bough of a tree of two storeys: room for his highest double hop, head and all (he was out of the picture for 0.7 s: READ-2). Three storeys with so much over them, and he is too small: there his feet come `leaves` over the top bough and no higher, his head in the leaves (one hop's height) */ sky: 280, leaves: 98,
   /** his head over his feet, as he is drawn; half his body (px) */
   tall: 89, half: 19,
   /** who stands no further from his head than this goes over; up to there, a start, and turns round (px) */

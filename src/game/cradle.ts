@@ -8,7 +8,7 @@ export const NEST = {
   /** the liana: from so high over the bough, so long: the nest's middle; half as wide, half as high as this (px) */
   over: 372, long: 270, wide: 40, tall: 24,
   /** so much over the topmost bough is in the picture where a nest hangs (px): all of it, and some of its liana. (Sideways only its foot was: the lead, 12-24) */
-  view: 225,
+  view: 280,
   /** one swing there and back (s); it dies down to a third in so long (s); no further than so (rad) */
   beat: 1.9, dies: 1.45, most: 0.5,
   /** his shove as he passes: the least, and by his speed (rad/s at 285 px/s); not again for so long (s) */

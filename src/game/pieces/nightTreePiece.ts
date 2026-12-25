@@ -61,7 +61,7 @@ export class NightTreePiece implements StagePiece {
     const r = laid.row;
     const knows = this.tree?.knows; this.laid = laid; this.spent += this.tree?.time ?? 0; this.tree = new NightTree(r, this.easy, this.spent); this.tree.knows = !!knows; this.dot = -1; if (!r.next && !r.again) { warmDot(); warmSleepingPokey(); }
     this.petals = laid.petals.flatMap((id) => { const it = this.things.find((q) => q.id === id); return it ? [{ it, from: null, at: 0, given: false }] : []; });
-    this.oneScreen = { x0: r.x - TREE.side - 4, x1: r.x + r.w + TREE.side + 4, y0: boughY(r, topOf(r)) - (r.nest ? NEST.view : TREE.over), y1: r.floor + 18, foot: 0.64 };
+    this.oneScreen = { x0: r.x - TREE.side - 4, x1: r.x + r.w + TREE.side + 4, y0: boughY(r, topOf(r)) - (r.nest ? NEST.view : topOf(r) < 3 ? TREE.sky : TREE.over), y1: r.floor + 18, foot: 0.64 };
   }
 
   /** on to the next tree: he stands at its foot. He comes with the thumb still down that brought him here: he stands till a new one */
@@ -141,6 +141,7 @@ export class NightTreePiece implements StagePiece {
     const w = this.was, far = !w || Math.hypot(p.x - w.x, p.y - w.y) > 80, was = far ? { x: p.x, y: p.y } : w!, steer = host.steer ?? 0;
     const l = sideAt(T, -1, p.y), x1 = sideAt(T, 1, p.y);
     if (p.x < l) { p.x = l; p.vx = Math.max(0, p.vx); } else if (p.x > x1) { p.x = x1; p.vx = Math.min(0, p.vx); }
+    const roof = boughY(r, topOf(r)) - TREE.leaves; if (topOf(r) > 2 && p.y < roof && p.vy < 0) { p.y = Math.min(roof, was.y); p.vy = 0; }
     if (this.haul) {
       const d = this.haul.to - was.x, go = CEIL.haul * this.dt;
       Object.assign(p, { x: Math.abs(d) <= go ? this.haul.to : was.x + Math.sign(d) * go, y: this.haul.y, vx: 0, vy: 0 });

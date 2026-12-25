@@ -11,6 +11,8 @@ export const G = { night: '#23252f', star: '#6d7080', moon: '#8d90a0', leaf: '#2
   bough: '#a9acb9', boughTop: '#c9ccd6', boughUnder: '#6b6e7d', ground: '#3f424e', groundTop: '#7d8090', edge: '#17181f', eye: '#fff3c4', cream: '#eceef4', blanket: '#7f8a86', blanket2: '#96a19d', log: '#9b9eac', logEnd: '#d5d8e1', root: '#4b4e5b' } as const;
 export const FUR: Readonly<Record<Beast['kind'], { body: string; pale: string; dark: string }>> = { tayra: { body: '#9a9dac', pale: '#eceef4', dark: '#5d6070' }, ocelot: { body: '#c3c6d1', pale: '#f0f1f6', dark: '#4a4c5a' }, harpy: { body: '#a6a9b7', pale: '#f0f1f6', dark: '#5d6070' } };
 const TAU = Math.PI * 2;
+/** the hanging log: bark and sawn wood, gray like all else but a little warm */
+const LOG = { bark: '#8d857f', dark: '#4a4542', wood: '#d9cfc0', ring: '#9a8c7a', vine: '#6f8278' } as const;
 export type C = CanvasRenderingContext2D;
 export const oval = (c: C, x: number, y: number, a: number, b: number, f: string, turn = 0) => { c.fillStyle = f; c.beginPath(); c.ellipse(x, y, Math.max(0.1, a), Math.max(0.1, b), turn, 0, TAU); c.fill(); };
 export const line = (c: C, pts: ReadonlyArray<readonly [number, number]>, w: number, s: string) => { c.strokeStyle = s; c.lineWidth = w; c.lineCap = c.lineJoin = 'round'; c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke(); };
@@ -169,8 +171,8 @@ function bedHead(c: C, kind: Beast['kind'], x: number, y: number, up: number, en
 }
 
 function hollow(c: C, t: NightTree, h: Hollow, i: number, time: number, up = false, room = false) {
-  const m = h.x + h.end * 27, shake = h.knock >= 0 ? Math.sin(h.knock * 60) * 4 * (1 - h.knock / 0.6) : 0, his = t.calm >= 0 && h.full === null, told = Math.min(1, h.glow * 2), glow = told ? 3.2 * told : his ? 0.5 + 0.5 * Math.sin(time * 3) : room ? 0.6 + 0.6 * Math.sin(time * 2.6) : 0;
-  c.fillStyle = told ? '#ffe9b0' : room ? '#a9b6c9' : h.full === null ? G.rim : G.bark2; mouth(c, h, 7 + glow * 3); c.fill();
+  const m = h.x + h.end * 27, shake = h.knock >= 0 ? Math.sin(h.knock * 60) * 4 * (1 - h.knock / 0.6) : 0, his = t.calm >= 0 && h.full === null, told = Math.min(1, h.glow * 2), glow = told ? 3.2 * told : /* (his own, now it is his turn: as gold as theirs) */ his ? 2.6 + 0.6 * Math.sin(time * 3) : room ? 0.6 + 0.6 * Math.sin(time * 2.6) : 0;
+  c.fillStyle = told || his ? '#ffe9b0' : room ? '#a9b6c9' : h.full === null ? G.rim : G.bark2; mouth(c, h, 7 + glow * 3); c.fill();
   c.fillStyle = his ? '#3c3b33' : G.hole; mouth(c, h); c.fill();
   // (everybody in bed, and another tree to come: no bed for him yet but the way up, light falling in from above, and he climbs. He sleeps once, at the very end: the lead, 12-24)
   const on = !!t.r.next && t.calm >= 0 && (h.full === null || h.full === HIS);
@@ -237,12 +239,18 @@ export function drawNightTree(c: C, t: NightTree, v: { x: number; y: number; w: 
   // the log, on two lianas from the lowest bough; split, its halves hang
   if (r.log) {
     const L = r.log, x = l + L.x, y = F - L.over, h = 34, hit = t.log.t >= 0 && t.log.t < 0.5 ? Math.sin(t.log.t * 40) * 6 * (1 - t.log.t * 2) : 0;
+    // (a log: rough bark, a stub, both ends sawn, their rings to be seen; it hangs in two lianas. It read as a flashlight: READ-2, 12-24)
     if (t.log.left > 0) {
-      c.fillStyle = G.log; c.beginPath(); c.roundRect(x - L.w / 2, y - h - Math.abs(hit), L.w, h, 15); c.fill(); oval(c, x - L.w / 2 + 9, y - h / 2 - Math.abs(hit), 9, h / 2, G.logEnd); oval(c, x - L.w / 2 + 9, y - h / 2 - Math.abs(hit), 5.5, 11, G.hole);
-      line(c, [[x - 14, y - h + 9 - Math.abs(hit)], [x + 28, y - h + 9 - Math.abs(hit)]], 2.6, G.boughUnder); line(c, [[x - 6, y - 9 - Math.abs(hit)], [x + 32, y - 9 - Math.abs(hit)]], 2.6, G.boughUnder);
-      for (const k of [-20, 26]) line(c, [[x + k, y - h - 2 - Math.abs(hit)], [x + k, y + 2 - Math.abs(hit)]], 5, G.leaf);
-      for (let k = 0; k < L.bumps - t.log.left; k++) line(c, [[x - 4 + k * 18, y - Math.abs(hit)], [x + 2 + k * 18, y - 12], [x - 3 + k * 18, y - 20], [x + 3 + k * 18, y - h + 4]], 3, G.edge);
-    } else for (const s of [-1, 1]) { const a = s * (0.9 + 0.12 * Math.sin(time * 2 + s)) * Math.min(1, t.log.t * 4); c.save(); c.translate(x + s * L.w / 2, F - TREE.storey + TREE.thick - 4); c.rotate(-a); c.fillStyle = G.log; c.beginPath(); c.roundRect(s < 0 ? 0 : -L.w / 2 + 2, 0, L.w / 2 - 2, 20, 9); c.fill(); c.restore(); }
+      const y1 = y - Math.abs(hit), m = y1 - h / 2, a = x - L.w / 2 + 8, z = x + L.w / 2 - 8, top = F - TREE.storey + TREE.thick - 2;
+      for (const k of [-20, 22]) { line(c, [[x + k - 5, top], [x + k - 1, y1 - h]], 4, LOG.vine); line(c, [[x + k + 6, top], [x + k + 2, y1 - h]], 4, LOG.vine); }
+      line(c, [[x + 6, y1 - h + 6], [x + 13, y1 - h - 9]], 11, LOG.dark); line(c, [[x + 6, y1 - h + 6], [x + 12, y1 - h - 7]], 7, LOG.bark); oval(c, x + 13, y1 - h - 9, 4.6, 2.8, LOG.wood, 0.4);
+      c.fillStyle = LOG.dark; c.beginPath(); c.moveTo(a, y1 - h - 2); for (let k = 1; k <= 8; k++) c.lineTo(a + (z - a) * k / 8, y1 - h - 2 + (k * 7 % 4)); c.lineTo(z, y1 + 2); for (let k = 7; k >= 0; k--) c.lineTo(a + (z - a) * k / 8, y1 + 2 - (k * 5 % 4)); c.closePath(); c.fill();
+      c.fillStyle = LOG.bark; c.fillRect(a, y1 - h + 3, z - a, h - 6);
+      for (const [u, v, w] of [[0.16, 0.24, 0.3], [0.52, 0.2, 0.34], [0.2, 0.46, 0.22], [0.5, 0.5, 0.3], [0.18, 0.74, 0.36], [0.62, 0.77, 0.24]]) line(c, [[a + (z - a) * u, y1 - h * (1 - v)], [a + (z - a) * (u + w * 0.5), y1 - h * (1 - v) + 2], [a + (z - a) * (u + w), y1 - h * (1 - v) - 1]], 2.6, LOG.dark);
+      for (const e of [a, z]) { oval(c, e, m, 9.5, h / 2 + 2.5, LOG.dark); oval(c, e, m, 7.6, h / 2, LOG.wood); for (const q of [0.68, 0.38]) { c.strokeStyle = LOG.ring; c.lineWidth = 1.8; c.beginPath(); c.ellipse(e, m, 7.6 * q, h / 2 * q, 0, 0, TAU); c.stroke(); } oval(c, e, m, 1.2, 2.2, LOG.ring); }
+      for (const k of [-20, 22]) { line(c, [[x + k - 1, y1 - h - 2], [x + k - 4, m], [x + k - 1, y1 + 3]], 5, LOG.vine); line(c, [[x + k + 3, y1 - h - 1], [x + k + 9, y1 - h - 7]], 3.4, LOG.vine); }
+      for (let k = 0; k < L.bumps - t.log.left; k++) line(c, [[x - 4 + k * 18, y1], [x + 2 + k * 18, y1 - 12], [x - 3 + k * 18, y1 - 20], [x + 3 + k * 18, y1 - h + 4]], 3, G.edge);
+    } else for (const s of [-1, 1]) { const a = s * (0.9 + 0.12 * Math.sin(time * 2 + s)) * Math.min(1, t.log.t * 4); c.save(); c.translate(x + s * L.w / 2, F - TREE.storey + TREE.thick - 4); c.rotate(-a); c.fillStyle = LOG.dark; c.fillRect(s < 0 ? -1 : -L.w / 2 + 1, -1, L.w / 2, 22); c.fillStyle = LOG.bark; c.fillRect(s < 0 ? 1 : -L.w / 2 + 3, 1, L.w / 2 - 4, 18); const e = s < 0 ? L.w / 2 - 2 : -L.w / 2 + 2; oval(c, e, 10, 6, 11.5, LOG.dark); oval(c, e, 10, 4.4, 9.8, LOG.wood); oval(c, e, 10, 1.6, 4, LOG.ring); c.restore(); }
   }
   // the boughs: they jump where they are hit
   for (const b of r.boughs) {
