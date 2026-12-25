@@ -10,6 +10,6 @@
 
 Up to the new floor the round on Easy ran exactly as before, step for step.
 
-**Small, no need to act:** standing in the middle he hides half the pale picture's meaning for a moment, since both stand close together (upright they are a thumb's width apart). The lights make up for it.
+The pale picture stands clear beside him, not behind him.
 
 Trust: known level, known moves up to the floor; four stills a second; no sound, no frame rate. No game file changed.
