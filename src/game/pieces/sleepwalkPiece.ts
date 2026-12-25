@@ -1,4 +1,5 @@
 /** SLEEPWALKERS AND THE SLOTH WHO IS THEIR BRIDGE, in gray (8-7; ENG-W6HERD): sleepwalk.ts is the rule, this runs it on a stage and draws it. A stage with no such row gets none */
+import { FONT_READ } from '../fonts.ts';
 import { sound } from '../audio.ts';
 import { PHYS } from '../physics.ts';
 import { GroundWalk, SMALL } from '../sleepGround.ts';
@@ -170,7 +171,7 @@ export class SleepwalkPiece implements StagePiece {
     c.save(); c.lineCap = 'round'; c.strokeStyle = DARK; c.lineWidth = 11; c.beginPath(); c.moveTo(x + s * 8, y - 18); c.quadraticCurveTo(x + s * 22, y - 8, x + s * 14, y - 3); c.stroke(); dot(c, x + s * 2, y - 30 + b, 23, FUR, 25); dot(c, x - s * 5, y - 27 + b, 13, PALE, 16);
     c.beginPath(); c.moveTo(x - s * 6, y - 44 + b); c.quadraticCurveTo(x - s * 24, y - 50, x - s * 30, y - 30); c.stroke(); const hx = x - s * 14, hy = y - 60 + b - yawn * 5; dot(c, hx, hy, 19, FUR); dot(c, hx - s, hy + 1, 15, PALE, 13); for (const k of [-7, 7]) { dot(c, hx + k, hy - 1, 6, DARK, 7); c.strokeStyle = INK; c.lineWidth = 2; c.beginPath(); c.arc(hx + k, hy - 2, 3.4, 0.2, Math.PI - 0.2); c.stroke(); }
     dot(c, hx, hy + 6, 2.4, INK, 1.8); if (yawn > 0) dot(c, hx - s, hy + 11, 4 + 2 * yawn, '#7b3b34', 1.5 + 6 * yawn);
-    if (L.t > 2.1) { const z = (t * 0.7) % 1; c.fillStyle = INK; c.globalAlpha = 1 - z; c.font = `bold ${Math.round(15 + z * 9)}px sans-serif`; c.textAlign = 'center'; c.fillText('z', hx + s * 20 + z * 8, hy - 18 - z * 20); } c.restore();
+    if (L.t > 2.1) { const z = (t * 0.7) % 1; c.fillStyle = INK; c.globalAlpha = 1 - z; c.font = `bold ${Math.round(15 + z * 9)}px ${FONT_READ}`; c.textAlign = 'center'; c.fillText('z', hx + s * 20 + z * 8, hy - 18 - z * 20); } c.restore();
   }
   draw(c: G, layer: PieceLayer, host: PieceHost) {
     const r = this.run, ground = this.land_;
@@ -187,17 +188,17 @@ export class SleepwalkPiece implements StagePiece {
       const slot = (i: number) => [nest.x - 30 + (i % 4) * 20, nest.y - 20 - Math.floor(i / 4) * 15] as const, many = row.dens.reduce((n, d) => n + d.n, 0) + (row.late ?? 0); for (let i = 0; i < many; i++) this.hollow(c, ...slot(i));
       R.walkers.forEach((w, i) => { if (w.how === 'home' && w.den >= 0) this.head(c, ...slot(i), this.id(i), 0); });
       // (the last to bed is Dot: she lies on top of them all, and says it in her sleep)
-      if (R.eighth?.how === 'home') { this.bird(c, nest.x, nest.y - 56, 1, 0, false); if (R.eighth.t > 0.5) { c.font = 'bold 21px sans-serif'; c.textAlign = 'center'; const say = 'I was counting them.', wide = c.measureText(say).width; c.fillStyle = '#fffdf4'; c.fillRect(nest.x - wide / 2 - 12, nest.y - 128, wide + 24, 34); c.fillStyle = INK; c.fillText(say, nest.x, nest.y - 104); } }
+      if (R.eighth?.how === 'home') { this.bird(c, nest.x, nest.y - 56, 1, 0, false); if (R.eighth.t > 0.5) { c.font = `bold 21px ${FONT_READ}`; c.textAlign = 'center'; const say = 'I was counting them.', wide = c.measureText(say).width; c.fillStyle = '#fffdf4'; c.fillRect(nest.x - wide / 2 - 12, nest.y - 128, wide + 24, 34); c.fillStyle = INK; c.fillText(say, nest.x, nest.y - 104); } }
       return;
     }
     const all = (q: Sleepwalk) => q.walkers.forEach((w, i) => { if (w.den < 0) { if (w.how !== 'home') this.bird(c, w.x, w.y, w.dir, w.way, true, w.teeters ? w.edge : 0); } else if (w.how !== 'home' && !(w.how === 'lost' && w.edge < 0) && !(q instanceof GroundWalk && w === q.rolls) && (w.how !== 'in' || w.slot !== undefined || q.row.dens[w.den].waits)) { const k = w.how === 'in' && w.slot === undefined ? q.walkers.filter((m) => m.den === w.den).indexOf(w) : 0; /* (in their door the first stands, and the others' heads are behind it: all of them are to be seen) */ if (k) this.head(c, w.x + [0, -15, 15, 0][k % 4], w.y - [0, 38, 38, 48][k % 4], q === this.tree?.run ? this.id(i) : i, 0); else { const back = this.looksBack(w); if (back) { c.save(); c.translate(w.x, 0); c.scale(-1, 1); c.translate(-w.x, 0); } this.little(c, w, q === this.tree?.run ? this.id(i) : i, host.t); if (back) { c.restore(); if (this.place(w) === 0) this.wonder(c, w.x - 34, w.y - 52, host.t); } } } }); all(r); if (this.tree && r !== this.tree.run && this.inside > 1) all(this.tree.run); if (this.land_ && r !== this.land_) all(this.land_);
     for (const l of this.root.ground?.leaves ?? []) for (let k = -2; k <= 2; k++) dot(c, l.x + k * 21, l.y - 66 + Math.abs(k) * 5, 17, k % 2 ? '#7f9a78' : '#6c8a68', 34);
     if (this.dot) this.count(c, this.dot, host.t, host);
     // (a row he has touched: "mm?")
-    for (const q of r.stirs) { const own = r.walkers.filter((w) => w.den === q.den), x = own.reduce((n, w) => n + w.x, 0) / own.length, y = own[0].y - 62, u = Math.min(1, q.t * 6); c.save(); c.translate(x, y); c.scale(u, u); c.fillStyle = '#fffdf4'; c.beginPath(); c.ellipse(0, 0, 27, 15, 0, 0, 7); c.fill(); dot(c, -8, 18, 4, '#fffdf4'); c.fillStyle = INK; c.font = 'bold 18px sans-serif'; c.textAlign = 'center'; c.fillText('mm?', 0, 6); c.restore(); }
+    for (const q of r.stirs) { const own = r.walkers.filter((w) => w.den === q.den), x = own.reduce((n, w) => n + w.x, 0) / own.length, y = own[0].y - 62, u = Math.min(1, q.t * 6); c.save(); c.translate(x, y); c.scale(u, u); c.fillStyle = '#fffdf4'; c.beginPath(); c.ellipse(0, 0, 27, 15, 0, 0, 7); c.fill(); dot(c, -8, 18, 4, '#fffdf4'); c.fillStyle = INK; c.font = `bold 18px ${FONT_READ}`; c.textAlign = 'center'; c.fillText('mm?', 0, 6); c.restore(); }
     this.sign(c, host);
     // (asleep on their pegs: a z, which grows; and the moment it is their turn, none)
-    r.walkers.forEach((w) => { if (!w.nap || r.walkers.some((m) => m.den === w.den && m.how === 'climbs' && m.y < w.y)) return; const u = (host.t * 0.7) % 1; c.fillStyle = INK; c.globalAlpha = 1 - u; c.font = `bold ${Math.round(13 + u * 9)}px sans-serif`; c.textAlign = 'center'; c.fillText('z', w.x + (this.beside_.get(w) ?? 0) + 16 + u * 10, w.y - 40 - u * 22); c.globalAlpha = 1; });
+    r.walkers.forEach((w) => { if (!w.nap || r.walkers.some((m) => m.den === w.den && m.how === 'climbs' && m.y < w.y)) return; const u = (host.t * 0.7) % 1; c.fillStyle = INK; c.globalAlpha = 1 - u; c.font = `bold ${Math.round(13 + u * 9)}px ${FONT_READ}`; c.textAlign = 'center'; c.fillText('z', w.x + (this.beside_.get(w) ?? 0) + 16 + u * 10, w.y - 40 - u * 22); c.globalAlpha = 1; });
   }
   /** what stands on the land: their door, their prints, the stone and the stump, the water; who is home already */
   private land(c: G, host: PieceHost, r: GroundWalk) {
@@ -267,7 +268,7 @@ export class SleepwalkPiece implements StagePiece {
     this.wing(c, d, t); c.save();
     const z = this.head2(), q = this.count2, r = this.land_!, out = z && q.n === r.home && q.t > 0.9 && r.ready && r.home < r.walkers.length;
     // (at their door: a word a head; and with some of the places empty, once more, and she wonders)
-    const T = this.tells, say = z ? (out ? HOME[q.n].replace('.', '...?') : HOME[q.n]) : T.t < T.secs ? T.say : ''; if (say) { c.font = 'bold 19px sans-serif'; c.textAlign = 'center'; const wide = c.measureText(say).width, v = host.view, m = wide / 2 + 22, x = v.w > 2 * m ? Math.max(v.x + m, Math.min(v.x + v.w - m, d.x)) : v.x + v.w / 2, y = Math.max(v.y + 78, d.y); /* (whole, wherever she flies) */ c.fillStyle = '#fffdf4'; c.fillRect(x - wide / 2 - 11, y - 54, wide + 22, 30); c.fillStyle = INK; c.fillText(say, x, y - 33); }
+    const T = this.tells, say = z ? (out ? HOME[q.n].replace('.', '...?') : HOME[q.n]) : T.t < T.secs ? T.say : ''; if (say) { c.font = `bold 19px ${FONT_READ}`; c.textAlign = 'center'; const wide = c.measureText(say).width, v = host.view, m = wide / 2 + 22, x = v.w > 2 * m ? Math.max(v.x + m, Math.min(v.x + v.w - m, d.x)) : v.x + v.w / 2, y = Math.max(v.y + 78, d.y); /* (whole, wherever she flies) */ c.fillStyle = '#fffdf4'; c.fillRect(x - wide / 2 - 11, y - 54, wide + 22, 30); c.fillStyle = INK; c.fillText(say, x, y - 33); }
     c.restore();
   }
   /** nobody moves till he comes: whoever is first on the pegs looks down to its own, they mumble on their leaf, and fireflies run from him to where he is needed. And a way off a bridge that he has not gone
@@ -313,7 +314,7 @@ export class SleepwalkPiece implements StagePiece {
     this.tell(c, host, way === 'up' ? 'Flick up. A whole floor.' : way === 'down' ? 'Pull down. They need you.' : 'Push that way. Hop over.');
   }
   /** what one of them says in its sleep */
-  private inSleep(c: G, x: number, y: number, say: string) { c.fillStyle = '#fffdf4'; c.beginPath(); c.ellipse(x, y, say.length > 4 ? 38 : 23, 13, 0, 0, 7); c.fill(); dot(c, x - 16, y + 15, 3.5, '#fffdf4'); c.fillStyle = INK; c.font = 'bold 15px sans-serif'; c.textAlign = 'center'; c.fillText(say, x, y + 4); }
+  private inSleep(c: G, x: number, y: number, say: string) { c.fillStyle = '#fffdf4'; c.beginPath(); c.ellipse(x, y, say.length > 4 ? 38 : 23, 13, 0, 0, 7); c.fill(); dot(c, x - 16, y + 15, 3.5, '#fffdf4'); c.fillStyle = INK; c.font = `bold 15px ${FONT_READ}`; c.textAlign = 'center'; c.fillText(say, x, y + 4); }
   /** himself, faint, standing in an opening */
   private stander(c: G, host: PieceHost, q: { x: number; y: number; who: Walker }) { c.save(); c.globalAlpha = 0.34 + 0.1 * Math.sin(host.t * 3); drawHeroSloth(c, { ...host.player, x: q.x, y: q.y, facing: (Math.sign(q.who.x - q.x) || 1) as 1 | -1, vx: 0, edgeSide: 0, teeter: 0, drawDx: 0, noShadow: true }, host.t); c.restore(); }
   /** himself, faint, across a gap */
@@ -324,7 +325,7 @@ export class SleepwalkPiece implements StagePiece {
   private tell(c: G, host: PieceHost, say: string) {
     if (this.run.eighth) return; // (now she walks in her sleep herself: there are never two of her, and the pale picture shows him where)
     const p = host.player, v = host.view; let at = this.dot; if (!at) { at = { x: p.x + 74, y: p.y - (this.run.hangs ? 74 : 104) + Math.sin(host.t * 2.2) * 5 }; at.x = Math.min(at.x, v.x + v.w - 40); this.wing(c, at, host.t); }
-    c.save(); c.font = 'bold 19px sans-serif'; c.textAlign = 'center'; const wide = c.measureText(say).width, m = wide / 2 + 22, x = v.w > 2 * m ? Math.max(v.x + m, Math.min(v.x + v.w - m, at.x)) : v.x + v.w / 2, y = Math.max(v.y + 78, at.y); c.fillStyle = '#fffdf4'; c.fillRect(x - wide / 2 - 11, y - 54, wide + 22, 30); c.fillStyle = INK; c.fillText(say, x, y - 33); c.restore();
+    c.save(); c.font = `bold 19px ${FONT_READ}`; c.textAlign = 'center'; const wide = c.measureText(say).width, m = wide / 2 + 22, x = v.w > 2 * m ? Math.max(v.x + m, Math.min(v.x + v.w - m, at.x)) : v.x + v.w / 2, y = Math.max(v.y + 78, at.y); c.fillStyle = '#fffdf4'; c.fillRect(x - wide / 2 - 11, y - 54, wide + 22, 30); c.fillStyle = INK; c.fillText(say, x, y - 33); c.restore();
   }
   private head(c: G, x: number, y: number, i: number, dir: number) {
     dot(c, x, y, 10.5, TINT[i % TINT.length]); c.strokeStyle = INK; c.lineWidth = 1.6;
@@ -343,7 +344,7 @@ export class SleepwalkPiece implements StagePiece {
   }
   /** up on its pegs beyond a door, and the small one is still down there: it has turned round for it */
   private looksBack(w: Walker): boolean { const r = this.run; return !!r.row.doors && !w.den && w.how === 'climbs' && !!w.nap && !!r.slowest(r.row.ladders![w.ladder].y0); }
-  private wonder(c: G, x: number, y: number, t: number) { if ((t * 0.45) % 1 > 0.72) return; c.fillStyle = '#fffdf4'; c.beginPath(); c.ellipse(x, y, 19, 13, 0, 0, 7); c.fill(); dot(c, x + 15, y + 13, 3.5, '#fffdf4'); c.fillStyle = INK; c.font = 'bold 16px sans-serif'; c.textAlign = 'center'; c.fillText('…?', x, y + 5); }
+  private wonder(c: G, x: number, y: number, t: number) { if ((t * 0.45) % 1 > 0.72) return; c.fillStyle = '#fffdf4'; c.beginPath(); c.ellipse(x, y, 19, 13, 0, 0, 7); c.fill(); dot(c, x + 15, y + 13, 3.5, '#fffdf4'); c.fillStyle = INK; c.font = `bold 16px ${FONT_READ}`; c.textAlign = 'center'; c.fillText('…?', x, y + 5); }
   private readonly beside_ = new WeakMap<Walker, number>();
   /** its place in its bunch */
   private place(w: Walker): number { const all = this.run.walkers.includes(w) ? this.run.walkers : this.tree?.run.walkers ?? []; return all.filter((m) => m.den === w.den).indexOf(w); }
