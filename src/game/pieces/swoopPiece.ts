@@ -21,7 +21,8 @@ import { footReady } from '../swoopFoot.ts';
 import { heartRow } from '../heartRow.ts';
 import { skyReady } from '../swoopSky.ts';
 import { dozerReady } from '../swoopDozer.ts';
-import { dotReady } from '../swoopDot.ts';
+import { dotReady, drawDotOnHead } from '../swoopDot.ts';
+import { headTop } from '../heroSprite.ts';
 import { mastReady } from '../swoopMast.ts';
 import { canopyReady } from '../swoopLeafArt.ts';
 import { breathReady } from '../swoopBreathArt.ts';
@@ -78,6 +79,8 @@ const INTO = 30;
 /** WHAT IS HEARD (the lead, 12-25): on the ground the night's tune at half; in the air no tune and no crickets, the wind and her wings; and the tune again as he comes down on the last bed */
 const NIGHT_TUNE = { tune: 0.5 } as const, ONLY_WIND = { tune: 0, air: 'wind_only' } as const;
 /** he is up on a dead top if he comes this near its middle, at most this much under its tip or over it (px), and not faster up than this (px/s) */
+/** Dot is on his head this long after he has the leaf (s); and she sits so deep in his fur (px) */
+const HOPS = 0.45, SITS = 3;
 const MAST = { wide: 58, short: 45, over: 45, fast: 420 } as const;
 /** somebody asleep: where, on which crown (or in which wave's dip), and when he woke */
 interface Asleep { x: number; y: number; crown: number; dip: number; woke: number; /** one eye, since when */ peeks: number; /** him on his belly, since when */ sat: number; /** rolling over to there, from when (game time) */ roll?: { from: number; to: number; at: number } }
@@ -178,6 +181,9 @@ export class SwoopPiece implements StagePiece {
   /** the night's tune, half as loud as elsewhere, on his feet and again on the last bed; between them only the wind, and somebody's wings (the lead, 12-25) */
   /** (Dot keeps her word: from his first leap to the ground not one line, hers or anybody's; the lead, 12-25) */
   hushes(): boolean { return (this.log.length > 0 || this.crest > 0) && this.part !== 'foot' && !this.done; }
+  /** from the moment he takes the leaf she sits on his head, till the picture goes dark at the last bed: how long (s) */
+  dotOut(): boolean { return !this.gray && this.part !== 'walks' && this.part !== 'foot' && !this.done; }
+  private sat = 0;
   private opened = false; private beat = -9;
   soundsLike(): { tune: number; air?: 'wind_only' } { return this.part === 'flies' && Number.isNaN(this.home) ? ONLY_WIND : NIGHT_TUNE; }
   settle() { if (!this.gray) { this.pictures(); warmTreetops(this.row); } warmHeroRope(); }
@@ -189,7 +195,7 @@ export class SwoopPiece implements StagePiece {
     // (nobody can lose a heart up here: the row is away, the bar stays; the lead, 12-25)
     heartRow.keepAway(true);
     if (this.done) return;
-    this.t = host.t;
+    this.t = host.t; if (this.dotOut()) this.sat += dt;
     if (this.part !== 'flies' && this.onFoot(host)) return;
     if (!this.took) { this.took = true; host.thumbs?.(this.thumb); }
     // (and the one he ran in with, still lying there a good while after: "hold to fly", it says, and he holds)
@@ -494,6 +500,11 @@ export class SwoopPiece implements StagePiece {
       // (standing he holds it furled by its stalk, like an umbrella)
       if (f.mode === 'perch' && !this.back && this.part !== 'walks' && this.part !== 'lays') { ctx.save(); ctx.translate(f.x + 17, f.y - 26); ctx.rotate(0.12); ctx.scale(0.86, 0.86); drawCanopy(ctx, Math.max(this.rig.open, this.ready), 1.5); ctx.restore(); }
       return;
+    }
+    // (she on his head as he stands; in the air she is the rig's. She comes to it from beside him, where she spoke)
+    if (layer === 'front' && this.dotOut() && (this.part !== 'flies' || (f.mode === 'perch' && !this.back))) {
+      const h = headTop(host.player, host.t), u = Math.max(0, 1 - this.sat / HOPS) ** 2;
+      ctx.save(); ctx.globalAlpha *= 1 - u * u; drawDotOnHead(ctx, h.x - 44 * u, h.y + SITS - 22 * Math.sin(Math.PI * Math.sqrt(u)), 0, this.rig.dot ?? 'sits', host.t); ctx.restore();
     }
     // (head first in the leaves: they close round him)
     if (this.back && !this.back.up && this.rig.headDown) {
