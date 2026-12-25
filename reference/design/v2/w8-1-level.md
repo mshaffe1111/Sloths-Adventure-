@@ -25,15 +25,14 @@ Today my quick hand takes 1:22 and W8-PITCH-1 took 1:58, start to door. I add 0:
 **To prove in gray first:** that he can see it from below, and that a miss costs the usual fall and no more.
 
 ## Flags, Dot, words
-- **RULED (the lead, Fri 12-25, 2:45 PM); they go in with the real stage's commit, after 8-7's shows the pattern:**
-  - Title "As the Light Goes"; its line "Keep going as the light goes. The fireflies will show the way." (both as they stand); the goal: "stay in the sun".
+- **IN THE GAME since Fri 12-25** (`direct/level81.ts`; the lead's words):
+  - Title "As the Light Goes"; its line on the map "The sun is going down. Stay in what is left of it."; the goal: "stay in the sun".
   - Journal: "The sun went to bed and the leaves went with it. Somebody held the last ones open for me. I didn't see who." (the Monarch answers it in 8-10)
-  - Wayside, Pokey, halfway: "I'm not running. This is walking, with a reason." No line of Dot's and no hurt lines: her voice gives it away.
-  - Hints: "Stay on the leaf. When it shakes, jump!" and "Wait for the lights. They open the leaves."
-  - The find: "A Leaf, Tied Back". "Tied open with a bit of vine. It would have folded by itself. Somebody wanted it open."
-- **Five flags:** the end of the way in, both long boughs before the trunks, the quiet place, halfway up the climb. That is never more than about 2,300 px along. After a fall he is back at his last tree, as now.
-- **Dot says one line and is gone.** Nothing when he falls or is hurt: that has to be switched off for this level (SCOUT-W7's `w8-words.md`). No tips. The goal card says "Up or on?".
-- **The journal's line for 8-1 is about a boa he tiptoed past.** Wrong level now. *(draft)* "The sun went to bed. Somebody left the leaves open for me."
+  - Wayside, Pokey, halfway: "I'm not running. This is walking, with a reason." No line of Dot's and no hurt lines: her voice gives it away, and nothing there can take a heart.
+  - Hints, only for who is stuck: "Stay on the leaf. When it shakes, jump!" and "Wait for the lights. They open the leaves."
+  - The third star is for standing by the leaf somebody tied back; there is no clock. Who ran past it reads on the end card: "Held Open. Somebody tied a leaf open, up high. I'd love to know who."
+  - The tied leaf has no find card and is counted nowhere: World 8 keeps its five finds, none of them here.
+- **No flags were laid** (the plan was five; after a fall he is back at his last tree, and no life is ever lost there, so a flag would only matter to a child who closes the game halfway). The plan: the end of the way in, both long boughs before the trunks, the quiet place, halfway up the climb. That is never more than about 2,300 px along. After a fall he is back at his last tree, as now.
 
 ## Paint: what we have
 | For | Ours |
