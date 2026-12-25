@@ -2,7 +2,7 @@
 **One sentence a child says:** "They come where I call, but so do the moths, so I have to be gone."
 Toy: on Matt's phone; with the sleeper it is `?fixture=woodsleep`. **All "new" below is paper, not in a hand; nothing of it is built before he has played.**
 
-**Law, not one line of it changes:** his tap is a call. Who hears it comes, little ones and moths alike. Up on a bough it can cost nobody anything. Dot calls too, in her sleep, but only up on a bough, and she carries further than he does. Nobody follows by himself. Asleep, a little one hears nobody, and no moth takes her. A thumb held against a sleeping moth: twice it shoves him, then it turns over in its sleep and he walks by (the lead, 12-24). So the ground is open to him alone; the little ones still need his call from a good place.
+**Law, not one line of it changes:** his tap is a call. Who hears it comes, little ones and moths alike. Up on a bough it can cost nobody anything. Dot calls too, in her sleep, but only up on a bough, and she carries further than he does. Nobody follows by himself. Asleep, a little one hears nobody, and no moth takes her. **The first moth sleeps in a low burrow through its block:** the little ones fit through, he does not, so his only way is over it, and the step is where he first calls (the lead, 8:55 PM). A thumb held against any of the others: twice it shoves him, then it turns over in its sleep and he walks by (the lead, 12-24). So the ground is open to him alone; the little ones still need his call from a good place.
 
 ## The clock: 2:00, honest
 My script's hand that knows the level takes about 1:03 with the sleeper and 1:20 with the last stretch as well, W8-PITCH-2 1:21 with the sleeper. A child will take longer; nobody has measured one. So the new parts must bring a full minute, and none of it may be waiting.
@@ -30,7 +30,8 @@ All of World 8 has taught one thing: let go. Out of the bloom (8-2), out of the 
 2. **Then a second, wider hole, and he is so soft and warm that the littlest curls up ON HIM.** Two are over; one is asleep on his belly, the moth sits on the flower above him, his eyes are closing, and he cannot go. He does what he learned at the pillows, with nothing left but his voice: he calls the two back. They run over her, "oof!", she wakes, and all three go.
 3. **His own call keeps him awake.** The eyes close slowly; every "Come!" opens them a little. So the second thumb has something to do, nobody waits, and a child who shouts because he is afraid of falling asleep does exactly the right thing.
 
-Cost of letting go: they are back on their side, he climbs out, as today. After three times his thumb may slip longer, as today.
+**The thumb** (the lead, 12-24, 8:55 PM, after W8-PITCH-1 fell six times): any thumb on the glass holds him, still or pushing; one 0.3 s late still holds. A flick of either thumb swings him off that way, beyond the hole. A lift drops him, and the flower does not take him again within a second.
+Cost of letting go: they are back on their side, he climbs out. After three times his thumb may slip longer. **No light marks the good place any more** after three little ones taken: it answered nothing. The moth stays slower then.
 **To prove in gray first:** that a small hand can hold one thumb and tap with the other for ten seconds; that the closing eyes never hide her on his belly; that a child with one thumb can finish it too (after a while the two come back without a call).
 
 ## Before it feels like a level: three things the toy taught us
@@ -68,7 +69,7 @@ Not the moon again. **The last hour before morning, when nothing has a colour ye
 | **Dot asleep on his head** | Her sleeping pose is in the game | The one feather: lying, standing. It must be seen upright on a phone |
 | **The gray hour** | See above | Recoloured, by our own tool |
 | **The bloom** | `w5moon/moonflower`, 8-2's | The way it bends when he hangs |
-| **Boughs, logs, the hole, the hollow** | `w8` kit; `w8c` tree-hollow as the little door | The hollow log a moth sleeps in, open at both ends |
+| **Boughs, logs, the hole, the hollow** | `w8` kit; `w8c` tree-hollow as the little door | The block with the low burrow; the hollow log a moth sleeps in, open at both ends |
 | **The enormous one** | Nothing | **The Monarch, a bat: only her shadow here,** drawn by code. Her picture is made for 8-10, and her words belong there |
 
 Drawn by code, and it should stay so: the rings and bubbles of the voices, his closing eyelids, the light on the bough after three misses, the faces at the edge.
