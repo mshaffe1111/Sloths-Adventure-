@@ -31,6 +31,8 @@ export class ChainRun {
   private paleUp = 0;
   /** (in paint) since when nobody hangs on them: they swing out, and are not in the way of the next ones */
   private left = -1;
+  /** they have all flown off with him: the log and the boughs stay, and the pale ones look on */
+  gone = false;
   constructor(readonly m: { x: number; y: number }, readonly row: ChainRow, dir: number) { this.phase = dir > 0 ? 0 : Math.PI; }
   get full(): boolean { return this.on >= this.row.joins.length && this.n >= this.on + 1 && !this.theft; }
   get w(): number { return (Math.PI * 2) / beatOf(this.on + 1); }
@@ -74,6 +76,7 @@ export class ChainRun {
     const th = this.theft, home = (i: number, pale = false) => { const s = pale ? -this.row.joins[i] : this.row.joins[i], w = waitsAt(this.row, i, pale); return { s, x: this.m.x + w.x + s * 44, y: this.m.y + w.y - CHAIN.link }; };
     // (in paint nobody drops out of the sky: the boughs stand there from the first, and whose turn it is not yet sits asleep on hers. Her turn: she tips over backwards and hangs by her feet. The pale one tips up again and looks on)
     const ease = (u: number) => u * u * (3 - 2 * u), tips = (s: number, hung: number) => (paint ? s * 2.75 * (1 - ease(hung)) : 0), sits = (h: { x: number; y: number }, i: number, asleep: boolean, pale = false) => paintSitter(ctx, h.x, h.y - 11, 0, { x: p.x - h.x, y: p.y - h.y }, t, i + (pale ? 20 : 0), k * 0.94, { young: true, asleep, pale });
+    if (this.gone) { this.row.joins.forEach((_, i) => { const h = home(i); bough(h.x, h.y); }); for (const i of this.row.pale ?? []) { const h = home(i, true); bough(h.x, h.y); if (paint) sits(h, i, false, true); } return; }
     if (paint) {
       this.row.joins.forEach((_, i) => { const h = home(i), mine = i === this.on && (has || i === 0), back = i === this.on + 1 && !!this.had[i] && this.comes < 1; bough(h.x, h.y); if (i >= this.on && !mine && !back && th?.i !== i) sits(h, i, true); });
       for (const i of this.row.pale ?? []) { const h = home(i, true), hung = (i === this.on && has && this.on < this.row.joins.length) || (has && i === this.on + 1 && !!this.had[i]) || (has && i === this.on - 1 && this.comes < 1); bough(h.x, h.y); if (!hung) sits(h, i, i >= this.on, true); }
@@ -142,8 +145,8 @@ export function holdsAt(me: { x: number; y: number }, a: number, at: { x: number
   const k = CHAIN.size, h = his ? HOLDS * k : 9 * k, dn = his ? 0 : 3 * k, c = Math.cos(a), s = Math.sin(a);
   return [-1, 1].map((e) => { const x = (at.x + e * h * Math.cos(b) + dn * Math.sin(b) - me.x) / k, y = (at.y - e * h * Math.sin(b) + dn * Math.cos(b) - me.y) / k; return { x: x * c - y * s, y: x * s + y * c }; }) as [{ x: number; y: number }, { x: number; y: number }];
 }
-export function drawLink(ctx: CanvasRenderingContext2D, x: number, y: number, a: number, t: number, i: number, wide: number, hold?: [{ x: number; y: number }, { x: number; y: number }]) {
+export function drawLink(ctx: CanvasRenderingContext2D, x: number, y: number, a: number, t: number, i: number, wide: number, hold?: [{ x: number; y: number }, { x: number; y: number }], look?: { x: number; y: number }) {
   ctx.save(); ctx.translate(x, y); ctx.scale(CHAIN.size, CHAIN.size);
-  drawMonkey(ctx, { x: 0, y: 0 }, { a, up: wide, has: true, open: true, lx: Math.sin(a) + 0.4 * Math.sin(t * 2 + i), ly: 1, rest: 0, t, i, bare: true, key: `link${i}`, wx: x, wy: y, hold });
+  drawMonkey(ctx, { x: 0, y: 0 }, { a, up: wide, has: !look, open: true, lx: look ? look.x - x : Math.sin(a) + 0.4 * Math.sin(t * 2 + i), ly: look ? look.y - y : 1, rest: 0, t, i, bare: true, key: `link${i}`, wx: x, wy: y, hold });
   ctx.restore();
 }

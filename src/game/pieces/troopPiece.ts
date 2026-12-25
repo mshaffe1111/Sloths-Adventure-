@@ -2,6 +2,7 @@
  * pieces/troopPiece — the night monkeys who play catch with him (8-3 in gray; troop.ts has the rule), on the piece hook. From the catch to the landing he is the piece's own (`places`): his thumbs say two
  * things, a flick up (let go) and a side held (lean the swing). Drawn in gray: rounds, two arms, and the eyes. No stage id, world number or x of its own.
  */
+import { FONT_UI } from '../fonts.ts';
 import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { WaterCover } from '../protoArt.ts';
 import type { Collectible } from '../types.ts';
@@ -12,13 +13,12 @@ import { sound } from '../audio.ts';
 import { CHAIN, beatOf } from '../chain.ts';
 import { FreshThumb } from '../freshThumb.ts';
 import { TUG, TugRun } from '../tug.ts';
-import { put } from '../handsArt.ts';
 import { ChainRun, drawLink, holdsAt } from './chainRun.ts';
 import { HOLDS, paintBank, paintHis, paintLog, paintNight, nightStands, paintShade, paintSitter, paintTrunk, paintWood, painted } from '../troopPaint.ts';
 import { LINGERS, TEACH, TROOP, catchNote, caughtBy, eyesOpen, flown, onward, flyStep, leanIn, openFor, handsAt, hangAt, throwAt, wayAt, whirlAt, type Fly, type MonkeyRow, type TroopRow } from '../troop.ts';
 
 /** what happened, for the toy's page and the tests */
-export interface TroopLog { t: number; what: 'joins' | 'pale' | 'catch' | 'throw' | 'miss' | 'down' | 'asks' | 'back' | 'set' | 'heave' | 'lost' | 'wins'; who: number }
+export interface TroopLog { t: number; what: 'joins' | 'pale' | 'catch' | 'throw' | 'miss' | 'down' | 'asks' | 'back' | 'set' | 'heave' | 'yank' | 'wins'; who: number }
 const BOX = { x0: 0, x1: 0, y0: 0, y1: 0, wide: 1.6 };
 
 /** (in paint) just where his two paws are, for her who has him: in her own turned px */
@@ -28,7 +28,7 @@ const hisPaws = (m: { x: number; y: number }, a: number, h: { x: number; y: numb
 
 export class TroopPiece implements StagePiece {
   readonly kind = 'troop';
-  readonly layers: readonly PieceLayer[] = ['world', 'screen'];
+  readonly layers: readonly PieceLayer[] = ['world'];
   /** who has him (-1 none), the swing's phase, how far it leans */
   by = -1;
   phase = 0;
@@ -110,12 +110,15 @@ export class TroopPiece implements StagePiece {
   private get chain(): ChainRun | undefined { return this.by >= 0 && this.row.monkeys[this.by].chain ? this.chains.get(this.by) : undefined; }
   private fullAt = -1;
   private whole: { n: number; a: number } | null = null;
-  private heap: { x: number; y: number; n: number } | null = null;
+  /** ... and on without him, once he has come down: where the hands of the first of them were then, how fast they went, and where the others hung behind them (t: when) */
+  private gone: { x: number; y: number; vx: number; vy: number; way: Array<{ x: number; y: number }>; n: number; t: number } | null = null;
   /** the picture goes over to where the whole chain will come down, once, and back (s since) */
   private sees = -1;
   /** somebody holds up her hands, or reaches, for him: the one thing to flick at */
   get tease(): boolean { return !!this.chain?.tease; }
   get cue(): boolean { return this.by >= 0 && (this.next >= 0 || !!this.chain?.asks || !!this.tug?.asks); }
+  /** where only his own lean gets him on: how, said while he only hangs there, and at once if he has fallen from here. In words: nothing is ever drawn on the glass (Matt, 10-26) */
+  get tells(): string | null { const m = this.row.monkeys[this.by]; return m?.does && this.row.help && this.rocks >= 0 && !this.thumb && this.idle <= m.does && (this.idle >= TEACH.fidgets || this.falls > 0) ? this.row.help : null; }
   /** two have him at once (tug.ts); and whose tugs he has won */
   private tug: TugRun | null = null;
   private readonly won = new Set<number>();
@@ -237,7 +240,7 @@ export class TroopPiece implements StagePiece {
         // (down: on something, or past every hand: he falls as ever from here)
         Object.assign(p, { x: q.x, y: floor ? floor.y - 1 : y1, vx: floor ? 0 : q.vx, vy: floor ? 40 : q.vy, hanging: false });
         if (floor && rows.some((m) => m.sits && Math.abs(q.x - m.x) <= m.sits + 40 && Math.abs(floor.y - m.y) < 4)) this.falls = 0; else this.falls++;
-        if (this.whole && floor) this.heap = { x: q.x, y: floor.y, n: this.whole.n };
+        if (this.whole && floor) this.gone = { x: q.x, y: q.y, vx: q.vx, vy: q.vy, way: this.strung(q.x, q.y, this.wholeAt(), this.whole.n, host.t).at, n: this.whole.n, t: host.t };
         this.whole = null;
         this.fly = null; this.say(floor ? 'down' : 'miss', this.from);
         const h = floor ? undefined : this.home;
@@ -280,7 +283,7 @@ export class TroopPiece implements StagePiece {
       if (!looks && lands && (this.kept ? on.includes(to(0.05)) : flick)) {
         this.kept = 0;
         this.fly = c.throwIn(0); this.fly.x += this.off.x; this.fly.y += this.off.y;
-        if (c.row.all) { this.whole = { n: c.on + 1, a: c.at().a }; this.chains.delete(this.by); }
+        if (c.row.all) { this.whole = { n: c.on + 1, a: c.at().a }; c.gone = true; }
         this.away = 1e9; this.from = this.by; this.freeAt[this.by] = t + TROOP.after; this.by = -1; this.next = -1; this.turn = 0;
         this.steep = Math.abs(hangAt(this.phase, this.lean)); this.say('throw', this.from); sound.playWhoosh();
       }
@@ -400,15 +403,6 @@ export class TroopPiece implements StagePiece {
     for (const d of [-1, 1]) { ctx.fillStyle = '#f29a2e'; ctx.beginPath(); ctx.arc(x + d * 12.5, y - 60, 12.5 + 3.5 * up, 0, 7); ctx.fill(); ctx.fillStyle = '#1c1a20'; ctx.beginPath(); ctx.arc(x + d * 12.5 + (lx / n) * 5, y - 60 + (ly / n) * 5, 5.5, 0, 7); ctx.fill(); }
   }
 
-  /** how, without a word: a pale thumb on the glass goes over to that side, and stays there (where only his own lean gets him on, and he has not found it) */
-  private thumbShows(ctx: CanvasRenderingContext2D, host: PieceHost) {
-    const m = this.row.monkeys[this.by];
-    if (!m?.does || this.rocks < 0 || this.thumb || this.shows >= 0 || this.idle < TEACH.fidgets || this.idle > m.does) return;
-    const v = host.view, up = v.h > v.w, u = ((this.idle - TEACH.fidgets) / 1.7) % 1, go = Math.min(1, Math.max(0, (u - 0.18) / 0.25)), k = go * go * (3 - 2 * go);
-    ctx.save(); ctx.scale(1 / v.zoom, 1 / v.zoom);
-    put(ctx, 'thumb', 0, v.w * v.zoom * (up ? 0.26 : 0.16) + this.side() * 62 * k, v.h * v.zoom * (up ? 0.8 : 0.74), up ? 1 : 0.9, 0.92 * Math.min(1, u * 8, (1 - u) * 7));
-    ctx.restore();
-  }
   /** ... and what he must see, the flags, a find, the way out, is drawn after it; and no ground of the world's under our boughs */
   get paintsOver(): 'world' | undefined { return nightStands() ? 'world' : undefined; }
   covers(host: PieceHost, out: WaterCover[]): void { const v = host.view; if (nightStands()) out.push({ x0: v.x - 400, x1: v.x + v.w + 400, top: v.y - 400, foot: v.y + v.h + 400, floors: true }); }
@@ -421,15 +415,40 @@ export class TroopPiece implements StagePiece {
     for (const f of host.platforms) if (!f.broken && f.x < v.x + v.w + 60 && f.x + f.width > v.x - 60 && f.y < v.y + v.h + 80) { if (f.height > 100) paintBank(ctx, f.x, f.x + f.width, f.y); else paintLog(ctx, f.x, f.x + f.width, f.y); }
     const e = this.out; if (e && e.item.x > v.x - 260 && e.item.x < v.x + v.w + 260 && e.item.y > v.y - 260 && e.item.y < v.y + v.h + 260) drawCollectible(ctx, { ...e.item, touched: true }, host.t, e.world, e.mini); // (`touched`: it does not call out. Who has come so far knows a door)
   }
+  /** where the joints of the chain in the air are: his hands first, then the feet of each, the lowest first; and how each lies */
+  private strung(x: number, y: number, a: number, n: number, t: number): { at: Array<{ x: number; y: number }>; a: number[] } {
+    const at = [{ x, y }], as: number[] = [];
+    for (let i = n - 1; i >= 0; i--) { const b = a - (n - 1 - i) * 0.16 + 0.12 * Math.sin(t * 5 + i), q = at[at.length - 1]; at.push({ x: q.x - Math.sin(b) * CHAIN.link, y: q.y - Math.cos(b) * CHAIN.link }); as.push(b); }
+    return { at, a: as };
+  }
+  /**
+   * HE IS DOWN, AND THEY GO ON (READ-1: "where did they go?"): the first of them swings on over the log and up, and the others after her, each along the very way of the one before; out of the picture. Each looks round at him and waves
+   */
+  private farewell(ctx: CanvasRenderingContext2D, o: NonNullable<TroopPiece['gone']>, host: PieceHost) {
+    const t = host.t - o.t, p = host.player, v = host.view, vy = Math.max(60, o.vy), dip = 22, td = (2 * dip) / vy, rise = 560;
+    // (her hands: hardly lower than they were; then up, faster and faster, to a steady pace)
+    const hers = (s: number) => { const e = Math.max(0, s - td); return { x: o.x + 380 * s + (o.vx - 380) * 0.3 * (1 - Math.exp(-s / 0.3)), y: o.y + (s < td ? vy * s - (dip * s * s) / (td * td) : dip) - rise * (e < 0.5 ? e * e : e - 0.25) }; };
+    const way = [hers(t)]; for (let s = Math.floor(t * 30 - 1e-6) / 30; s > 0; s -= 1 / 30) way.push(hers(s)); way.push(...o.way);
+    // (so far back along that way)
+    let k = 0, q = way[0]; const on = () => { let left: number = CHAIN.link; while (k < way.length - 1) { const z = way[k + 1], d = Math.hypot(z.x - q.x, z.y - q.y); if (d >= left) { q = { x: q.x + ((z.x - q.x) * left) / d, y: q.y + ((z.y - q.y) * left) / d }; break; } left -= d; q = z; k++; } return q; };
+    let hand = way[0], last = NaN, seen = false;
+    for (let i = o.n - 1; i >= 0; i--) {
+      const feet = on(), b = Math.atan2(hand.x - feet.x, hand.y - feet.y), u = Math.min(1, Math.max(0, (t - 0.25 - (o.n - 1 - i) * 0.12) / 0.25)), w = u * u * (3 - 2 * u), hold = holdsAt(feet, b, hand, Number.isNaN(last) ? b : last, i === o.n - 1);
+      const f = host.t * 13 + i * 1.7, wave = { x: 70 + 16 * Math.sin(f), y: 78 + 10 * Math.cos(f) };
+      drawLink(ctx, feet.x, feet.y, b, host.t, i, 1, [hold[0], { x: hold[1].x + (wave.x - hold[1].x) * w, y: hold[1].y + (wave.y - hold[1].y) * w }], { x: p.x, y: p.y - 60 }); hand = feet; last = b;
+      if (feet.x > v.x - 200 && feet.x < v.x + v.w + 200 && feet.y > v.y - 200 && feet.y < v.y + v.h + 200) seen = true;
+    }
+    if (!seen && t > 1 || t > 8) this.gone = null;
+  }
   draw(ctx: CanvasRenderingContext2D, l: PieceLayer, host: PieceHost) {
-    if (l === 'screen') return this.thumbShows(ctx, host);
     const v = host.view, p = host.player, paint = painted(), great = this.row.monkeys.find((m) => m.chain?.all);
     if (paint) this.paintPlace(ctx, host, great && { x: great.x + 830, y: great.y - 240, r: 330 });
     // (the moon the whole chain flies across)
     else for (const m of this.row.monkeys) if (m.chain?.all) { ctx.fillStyle = '#e9e3cc'; ctx.beginPath(); ctx.arc(m.x + 830, m.y - 240, 330, 0, 7); ctx.fill(); }
     // (a toy's few words, where they belong; over the one who has him)
-    ctx.font = '700 23px Outfit, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#fffbe8';
+    ctx.font = `700 23px ${FONT_UI}`; ctx.textAlign = 'center'; ctx.fillStyle = '#fffbe8';
     for (const w of this.row.words ?? []) if (this.by === w.at && (!w.robbed || this.robbed) && (this.rocks < 0 || this.knows || this.shown >= TEACH.times)) { const m = this.row.monkeys[w.at]; ctx.fillText(w.text, m.x, m.y - 34); }
+    if (this.tells) { const m = this.row.monkeys[this.by]; ctx.fillText(this.tells, m.x, m.y - 34); }
     this.row.monkeys.forEach((m, i) => {
       if (m.x < v.x - 260 || m.x > v.x + v.w + 260 || m.y > v.y + v.h + 60 || m.y < v.y - 320) return;
       if (m.sits) return this.sitter(ctx, m, this.up[i], p, host.t);
@@ -445,18 +464,18 @@ export class TroopPiece implements StagePiece {
       if (has) { const f = throwAt(m, this.phase, this.lean); lx = f.vx; ly = f.vy; if (this.shows >= 0 && this.shows < TEACH.slow * 0.6) { const q = this.row.monkeys[this.rocks]; lx = q.x - m.x; ly = q.y - m.y; } else if (this.kept || this.shows >= 0 || this.shaking >= 0) { lx = p.x - m.x; ly = p.y - m.y; } }
       drawMonkey(ctx, m, { a, up, open, has, lx, ly, ox: has ? this.off.x : 0, oy: has ? this.off.y : 0, back: m.back, rest: has || this.by >= 0 || this.fly ? 0 : m.first ? 8 : -26, laughs: m.tugs ? (this.won.has(i - 1) ? 2 : 1) : 0, t: host.t, i, ...(paint && has ? { hold: hisPaws(m, a, handsAt(m, a), this.off) } : {}) });
       // (impatient: she looks at him, and shakes him so that it is to be seen)
-      if (has && this.shaking >= 0) {
+      if (has && this.shaking >= 0 && !paint) {
         const h = handsAt(m, a); ctx.save(); ctx.translate(h.x, h.y); ctx.rotate(-a); ctx.strokeStyle = '#f4ead0'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath();
         for (const d of [-1, 1]) for (const k of [0, 1]) { const x = d * (50 + 20 * k), l = 26 + 10 * k; ctx.moveTo(x, 34 - l); ctx.quadraticCurveTo(x + d * 9, 34, x, 34 + l); }
         ctx.stroke(); ctx.restore();
       }
     });
-    // the whole chain in the air, from his hands back; and in a heap where it came down
+    // the whole chain in the air, from his hands back
     if (this.whole && this.fly) {
-      const a = this.wholeAt(); let x = p.x, y = p.y - HANG_DROP, last = a;
-      for (let i = this.whole.n - 1; i >= 0; i--) { const b = a - (this.whole.n - 1 - i) * 0.16 + 0.12 * Math.sin(host.t * 5 + i), at = { x, y }, held = i === this.whole.n - 1 ? a : last; x -= Math.sin(b) * CHAIN.link; y -= Math.cos(b) * CHAIN.link; drawLink(ctx, x, y, b, host.t, i, 1, holdsAt({ x, y }, b, at, held, i === this.whole.n - 1)); last = b; }
+      const c = this.strung(p.x, p.y - HANG_DROP, this.wholeAt(), this.whole.n, host.t), n = this.whole.n;
+      for (let i = n - 1; i >= 0; i--) { const k = n - 1 - i, f = c.at[k + 1]; drawLink(ctx, f.x, f.y, c.a[k], host.t, i, 1, holdsAt(f, c.a[k], c.at[k], k ? c.a[k - 1] : c.a[0], i === n - 1)); }
     }
-    if (this.heap) for (let i = 0; i < this.heap.n; i++) { ctx.save(); ctx.translate(this.heap.x - 70 - (i % 3) * 52 + (i > 2 ? 26 : 0), this.heap.y - (i > 2 ? 44 : 0)); ctx.scale(CHAIN.size, CHAIN.size); this.sitter(ctx, { x: -34, y: 0 }, 0.5 + 0.5 * Math.sin(host.t * 6 + i), { x: p.x - this.heap.x + 70, y: p.y - this.heap.y }, host.t + i); ctx.restore(); }
+    if (this.gone) this.farewell(ctx, this.gone, host);
   }
 }
 export const TROOP_PIECE: PieceKind = { id: 'troop', start: (stage) => (stage.troop ? new TroopPiece(stage.troop, stage.config.levelHeight, ((q) => q && { item: q, world: stage.config.worldIndex, mini: stage.config.miniIndex })(stage.collectibles?.find((c) => c.type === 'exit_totem'))) : null) };

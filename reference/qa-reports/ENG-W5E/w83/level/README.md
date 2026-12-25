@@ -14,3 +14,10 @@
 - **ways-normal.txt** (on 5d71a3696, before the theft change): 50 places, none without a way to the end. Easy was not run.
 - **The full test list on 5d71a3696:** see the message to the lead; on this hash only the troop, chain, babies, sounds, art and artUse tests.
 - **flag-8-4-before-after.jpg:** the soft light (FLAG_SOFT) in 8-4, before and after. In 8-4's dark the unlit flag is faint.
+
+## After READ-1 (3:49 PM ET): the three before the page
+- **No drawn thumb** (words-not-a-thumb.jpg): it was troopPiece's own help. Now "Hold to a side: wider!", while he only hangs there, and at once if he has fallen. The same picture was in the gray toy of his two hands (10-81 to 10-83): out, words there too. noThumb.test.ts reads every piece, level, toy and picture sheet; World 7's stone hands and Pokey's own thumbs-up pose are named as the exceptions. The white shake lines beside him are out in paint.
+- **The four fly on** (farewell-upright.jpg, farewell-sideways.jpg, dev page): up over the log, each along the way of the one before, waving, out of the picture. The log and the boughs stay, the pale ones look on.
+- **The tug answers** (tug-answers-upright.jpg, a flick at each call; tug-answers-sideways.jpg, mashing; dev page): every flick yanks him 46 world px at once, the pale one's arms stretch, and she draws him back slowly. Of a flick at the call the friend keeps some; a wrong one costs nothing any more. Nobody flicking: still about 10 s.
+- **Built page, start to door, 0.3 s hand, standing still for the smallest one:** 145.9 s upright, 147.0 s sideways, one fall each. Smallest 52.9 and 42.1 px, most pictures 271 and 292.
+- **Hands in the engine, to the light:** quick 118.8 s (119.5 before), ordinary 132.6 s, slow about 177 s and still falling: 3.0 in the high climb, 1.6 and 1.9 in the next two.

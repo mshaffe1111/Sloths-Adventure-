@@ -1,4 +1,5 @@
 /** pieces/babiesPiece — his turn to throw (8-3's end, in gray, ENG-W5E; babies.ts has the rule), on the piece hook. His thumbs say the same two things as in the monkeys' hands. No stage id, world number or x of its own. */
+import { FONT_UI } from '../fonts.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
 import { drawBaby as grayBaby, drawMonkey, eyePair } from '../troopArt.ts';
@@ -191,7 +192,7 @@ export class BabiesPiece implements StagePiece {
     const v = host.view, r = this.row, p = host.player, t = host.t;
     if (r.x < v.x - 500 && r.home < v.x - 200 || r.x > v.x + v.w + 500 || r.y > v.y + v.h + 400 || r.floor < v.y - 200) return;
     const paint = painted(); if (paint) paintLog(ctx, r.x - 172, r.x + 172, r.y - 12); else { ctx.fillStyle = '#4a4a55'; ctx.fillRect(r.x - 90, r.y - 13, 180, 13); }
-    if (this.part === 'wait' || this.part === 'climb') { ctx.font = '700 23px Outfit, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#fffbe8'; ctx.fillText('Your turn!', r.x, r.y - 74); }
+    if (this.part === 'wait' || this.part === 'climb') { ctx.font = `700 23px ${FONT_UI}`; ctx.textAlign = 'center'; ctx.fillStyle = '#fffbe8'; ctx.fillText('Your turn!', r.x, r.y - 74); }
     const q = this.at(), hold = { x: q.x + Math.sin(q.a) * BABIES.arm.L, y: q.y + Math.cos(q.a) * BABIES.arm.L }, busy = this.part === 'throws' || this.part === 'slows', look = this.fly ?? hold;
     // the mothers, each with the babies she has
     MOTHERS.forEach((m, i) => {
