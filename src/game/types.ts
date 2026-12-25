@@ -94,6 +94,8 @@ export interface LevelConfig {
   objectiveType: ObjectiveType;
   /** what its card asks for in the level's own words, after "This stage:", where it is not the shrine ("all four through the hall") */
   goalWords?: string;
+  /** (ENG-W6HERD) no trail in the HUD: nothing here is walked along to its end, the level shows itself how far he is */
+  noTrail?: true;
   targetCount: number;
   timeLimit: number;  // seconds (0 = no limit)
   levelWidth: number;
