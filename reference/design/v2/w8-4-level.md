@@ -16,13 +16,15 @@ Ruled 6:26 and 6:34 PM: two minutes is Matt's own rule; five stretches out, at m
 | **7. Home, second half** | **Its own idea (the lead's): no light round him any more. Only the next flower glows, and opens as he comes. He flies from light to light through the dark.** Over the three stretches he knows best, and has just seen from above | 0:12 | new |
 | **8. The way out** | The last flower throws him to the gate's bough. The ones he left lift their heads behind him, the picture going back along them as in the toy. Flicker flies up, the gate opens, and in its light the first moth goes by: 8-5's | 0:12 | half new |
 
+**Thrift's true reward is the last picture (W8-PITCH-1's idea, ruled 6:58 PM):** as the view travels back over the road, every flower he LEFT is lit and sounds a note as it passes; the ones he took stand dark and silent. It is a tune, and he made it: the thriftier, the longer. Upright, where he sees one or two at a time, the notes say more than the picture. To find out: five stretches of flowers must make a tune whichever he leaves, so each needs a note of one scale and none may clash; and with the sound off the lights have to carry it.
+
 **1:57 by these numbers; the find adds about 0:08.** So near two minutes that only playing can tell. If it comes out short, the liana in stretches four and five on the way out (about 0:08 the two).
 **Sixteen flicks home, the double throws counted:** eight in each half, one double in each. The toy has fifteen on three stretches; on five they stand further apart in time, not in distance: between two rides he runs.
 
 **Why the quiet place is worth its fifteen seconds:** it turns the dark half from a worry into a dream. A child who has just seen the three lights from above flies TO them. Whoever walks straight on loses only the look. And it pays for thrift in the one coin that is left: he sees more lights the more he left. (8-1's quiet place teaches the same thing: stand still in the light and something comes.)
 
 **The dark half needs care (the lead: a dream, not a worry).** His own flower always glows under him, and the next one opens before he has to choose. Three more things must stay true in it: the flower he flies to is always in the picture; a missed beat lets him down on a bough whose rim he can see; and a greedy child, who gets no lift, still has his breath of light on the low road, because the rule there is not to change.
-**Tried in gray** (`t-direct-68`, the toy's third choice, "The way home in the dark"; stills `reference/qa-reports/DIRECT-84/dark-*.jpg`). He floats a quarter slower there than in the first half. Played by scripts only.
+**Tried in gray** (`t-direct-68`, a page of its own, `--toy w84dark`; stills `reference/qa-reports/DIRECT-84/dark-*.jpg`). He floats a quarter slower there than in the first half. Played by scripts only.
 **No moths:** they belong to 8-5 now, and a thing that steals light would blur "you took it, so it is dark".
 
 ## The find

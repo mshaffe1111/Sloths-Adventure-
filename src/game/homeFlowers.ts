@@ -36,12 +36,12 @@ export const HOME = {
   rings: 0.45,
   /** where a flower let him down, his breath only begins to go so far from there (px) */
   stays: 90,
-  /** the first light comes down to him and round before his face, so long, and is at the nearest low flower so long after it set out, or before he comes this near (s; s; px); and the third head of a road, if it has more than three, throws him straight up first, so long and so high (s; px) */
-  greets: 1.1, first1: 2, sooner: 260, up2: 0.5, high2: 120,
+  /** (each: from the tree, and from the jar in his hand as he turns round at a dead end, where the way is short) the first light comes down to him and round before his face, so long, and is at the nearest low flower so long after it set out, or before he comes this near (s; s; px); and the third head of a road, if it has more than three, throws him straight up first, so long and so high (s; px) */
+  greets: [1.1, 0.4], first1: [2, 1], sooner: [260, 110], up2: 0.5, high2: 120,
   /** in the dark half he floats: every throw takes so many times as long */
   floats: 1.25,
-  /** THE BEAT: he sits on a tall one's head so long, and a flick in that time throws him on (s; Easy; a thumb needs some 0.15 s to flick, so on Normal one begun 0.45 s after he lands still counts); on the first head of a road, where the rhythm begins, so much longer; one that came so long before he landed counts too */
-  sit: 0.62, sitEasy: 0.84, first: 0.4, early: 0.16, spring: 0.07,
+  /** THE BEAT: he sits on a tall one's head so long, and a flick in that time throws him on (s; Easy; any fresh touch is one, from the moment it comes down); on the first head of a road, where the rhythm begins, so much longer; one that came so long before he landed counts too */
+  sit: 0.5, sitEasy: 0.72, first: 0.4, early: 0.16, spring: 0.07,
   /** and in the black, with nothing but his breath to see by, he feels his way: so much slower (px/s) */
   feels: 70,
   /** the lights going up to bed (s); the dark shutting over him (s); how fast he runs (px/s) */
@@ -125,7 +125,7 @@ export const backTo = (r: HomeRow, s: HomeRun): Place => {
 export function heals(r: HomeRow, s: HomeRun): number {
   if (s.healed.length >= HOME.down) return -1;
   const way = -dirOf(r), from = s.last < 0 ? r.door : s.last >= r.flowers.length ? r.bed : r.flowers[s.last];
-  return r.flowers.map((p, i) => ({ i, d: (p.x - from.x) * way })).filter((q) => s.taken[q.i] && r.flowers[q.i].kind === 'low' && q.d > -60).sort((a, b) => a.d - b.d)[0]?.i ?? -1;
+  return r.flowers.map((p, i) => ({ i, d: (p.x - from.x) * way })).filter((q) => s.taken[q.i] && r.flowers[q.i].road && q.d > -60).sort((a, b) => a.d - b.d)[0]?.i ?? -1;
 }
 
 /** he has fallen, or the dark has shut: it cost a try */
@@ -176,6 +176,13 @@ function ride(r: HomeRow, s: HomeRun, dt: number, flick: boolean, easy: boolean,
   if (s.liftT >= sitOf(s, easy)) { const p = r.flowers[s.lift].road![s.pad]; s.missed++; s.open = s.lift; s.off = s.pad; s.from = liftAt(s, easy); s.to = { x: p.x, floor: p.under }; s.pad = -1; s.sits = false; s.liftT = 0; say('misses', 0); }
 }
 
+/** THE FIRST RIDE IS ALWAYS THERE: one light sets out for the nearest flower that gives one. (At a dead end only if he has taken it: there it comes out of the jar in his hand) */
+function sendFirst(r: HomeRow, s: HomeRun, say: (e: HomeEvent, i: number) => void): void {
+  const to = r.flowers.map((p, i) => ({ i, d: Math.abs(p.x - r.bed.x) })).filter((q) => r.flowers[q.i].road).sort((a, b) => a.d - b.d)[0]?.i ?? -1;
+  if (to < 0 || (r.turns && !s.taken[to])) return;
+  if (r.turns) s.awake = Math.max(1, s.awake - 1);
+  s.firstTo = to; s.firstT = 0; say('flies', to);
+}
 /** no light falls asleep now: a dead end's last one ever, and any of them by its trunk */
 const rests = (r: HomeRow, s: HomeRun, h: Hero): boolean => !!r.turns && (s.awake <= 1 || Math.abs(h.x - r.bed.x) < HOME.rests);
 /** does head n of flower i's road bend down to him: he was let down before it, and it is there */
@@ -189,7 +196,7 @@ export function stepHome(r: HomeRow, s: HomeRun, dt: number, h: Hero, easy: bool
   s.t += dt;
   s.held = Math.max(0, s.held - dt);
   if (h.grounded && s.lift < 0) s.stood = h.y;
-  if (!Number.isNaN(s.firstT) && ((s.firstT += dt) >= HOME.first1 || Math.abs(h.x - r.flowers[s.firstTo].x) < HOME.sooner)) { s.firstT = NaN; s.taken[s.firstTo] = false; say('first', s.firstTo); }
+  if (!Number.isNaN(s.firstT) && ((s.firstT += dt) >= HOME.first1[r.turns ? 1 : 0] || Math.abs(h.x - r.flowers[s.firstTo].x) < HOME.sooner[r.turns ? 1 : 0])) { s.firstT = NaN; s.taken[s.firstTo] = false; say('first', s.firstTo); }
   if (!Number.isNaN(s.shutT)) { s.shutT += dt; if (s.shutT >= HOME.shuts) { s.shutT = NaN; lose(r, s, true, say); say('shut', s.last); } return; }
   if (s.lift >= 0) { ride(r, s, dt, flick, easy, say); return; }
   // somebody asleep on the road: over him, or into him
@@ -205,14 +212,13 @@ export function stepHome(r: HomeRow, s: HomeRun, dt: number, h: Hero, easy: bool
       s.taken[i] = true; s.awake = r.awake ?? HOME.lights; s.nod = 0; s.breath = 1; say('wakes', i);
     });
     if (rests(r, s, h)) { /* (by the trunk they rest) */ } else if (s.awake > 0) { s.nod += dt; if (s.nod >= (easy ? HOME.nodsEasy : HOME.nods)) { s.nod = 0; s.awake--; say(s.awake ? 'nods' : 'last', s.awake); } } else { s.breath = Math.max(0, s.breath - dt / HOME.out); if (s.breath <= 0) { s.shutT = 0; say('dark', -1); } }
-    if (r.turns) { if (s.taken[n - 1]) { s.phase = 'home'; s.shutT = NaN; s.last = n - 1; say('turns', 0); } return; }
+    if (r.turns) { if (s.taken[n - 1]) { s.phase = 'home'; s.shutT = NaN; s.last = n - 1; say('turns', 0); sendFirst(r, s, say); } return; }
     if ((h.x - r.bed.x) * dir > -40 && h.grounded) { s.phase = 'bed'; s.bedT = 0; s.shutT = NaN; s.last = n; say('bed', s.awake); }
     return;
   }
   if (s.phase === 'bed') { s.bedT += dt; if (s.bedT >= HOME.bed) {
     s.phase = 'home'; s.awake = 0; s.breath = 1; say('empty', 0);
-    s.firstTo = r.flowers.map((p, i) => ({ i, d: Math.abs(p.x - r.bed.x) })).filter((q) => r.flowers[q.i].road).sort((a, b) => a.d - b.d)[0]?.i ?? -1;
-    if (s.firstTo >= 0) { s.firstT = 0; say('flies', s.firstTo); }
+    sendFirst(r, s, say);
   } return; }
   // (back from a dead end the jar is in his hand still, and nods off on the way: his breath is only wanted after the last)
   if (s.awake > 0 && !rests(r, s, h) && (s.nod += dt) >= (easy ? HOME.nodsEasy : HOME.nods)) { s.nod = 0; s.awake--; say(s.awake ? 'nods' : 'last', s.awake); }

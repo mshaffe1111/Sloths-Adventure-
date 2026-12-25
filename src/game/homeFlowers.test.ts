@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { backTo, breathOf, flight, HOME, type Hero, type HomeEvent, type HomeRow, homeFaults, type HomeRun, lightAt, newHome, stepHome } from './homeFlowers.ts';
+import { backTo, breathOf, flight, lose, HOME, type Hero, type HomeEvent, type HomeRow, homeFaults, type HomeRun, lightAt, newHome, stepHome } from './homeFlowers.ts';
 import { homeFlowersLayout } from './direct/homeFlowersHarness.ts';
 
 const DT = 1 / 30, ROW: HomeRow = { id: 't', door: { x: 0, floor: 0 }, bed: { x: 2000, floor: 0 }, flowers: [{ x: 500, floor: 0, kind: 'low', road: [{ x: 380, floor: -290, under: 0 }, { x: 240, floor: -290, under: 0 }], down: { x: 60, floor: 0 } }, { x: 750, floor: 0, kind: 'high' }, { x: 1200, floor: 0, kind: 'old' }, { x: 1600, floor: 0, kind: 'low', road: [{ x: 1450, floor: -290, under: 0 }], down: { x: 1300, floor: 0 } }] };
@@ -23,7 +23,7 @@ test('home: a flower he left lifts him, one he took does not', () => {
   const greedy = home([0]); assert.ok(!steps(ROW, greedy, at(500), 0.3).includes('lifts')); assert.equal(greedy.lift, -1);
 });
 test('the first ride is always there: whatever he took, a light flies back from the tree to the nearest low one; the others stay as he left them', () => {
-  const s = home([0, 3]); assert.equal(s.taken[3], true); const ev = steps(ROW, s, at(2000), HOME.first1 + 0.1);
+  const s = home([0, 3]); assert.equal(s.taken[3], true); const ev = steps(ROW, s, at(2000), HOME.first1[0] + 0.1);
   assert.ok(ev.includes('first')); assert.deepEqual(s.taken, [true, false, false, false]); assert.deepEqual(s.healed, [], 'it is none of the two that come down when the dark has shut');
   assert.ok(steps(ROW, s, at(1600), 0.1).includes('lifts'));
 });
@@ -56,9 +56,16 @@ test('a dead end is for learning: the dark never shuts on him there, and by its 
   assert.ok(!steps(r, s, at(300), 30).includes('dark')); assert.equal(s.awake, 1);
   const t = newHome(r); steps(r, t, at(80), 0.1); steps(r, t, at(1900), 30); assert.equal(t.awake, 4); assert.deepEqual(t.lost, [0, 0]);
 });
+test('at a dead end too: he took the one that gives a ride, and as he turns a light goes out of his jar to it; a fall there relights that one', () => {
+  const r: HomeRow = { ...ROW, turns: true, awake: 4, flowers: [{ x: 300, floor: 0, kind: 'low' }, { ...ROW.flowers[0], x: 900 }, { x: 1300, floor: 0, kind: 'low' }] }, s = newHome(r), ev: HomeEvent[] = [];
+  steps(r, s, at(80), 0.1); steps(r, s, into(r, 1), 0.1); ev.push(...steps(r, s, into(r, 2), 0.05)); assert.ok(ev.includes('flies')); assert.equal(s.awake, 3);
+  assert.ok(steps(r, s, at(1300), HOME.first1[1] + 0.1).includes('first')); assert.deepEqual(s.taken, [false, false, true]); assert.ok(steps(r, s, at(900), 0.1).includes('lifts'));
+  const f = home([0, 1, 2], r); f.firstT = NaN; f.taken = [true, true, true]; lose(r, f, false, () => {}); lose(r, f, false, () => {}); assert.deepEqual(f.taken, [true, false, true]);
+  const kept = home([2], r); assert.equal(kept.firstTo, -1); assert.ok(steps(r, kept, at(900), 0.1).includes('lifts'));
+});
 test('a dead end: the flower at its end turns him round, his jar still in his hand', () => {
   const r: HomeRow = { ...ROW, turns: true, awake: 4, flowers: ROW.flowers.slice(0, 2).map((f) => ({ ...f, kind: 'low' as const })) }, s = home([0, 1], r);
-  assert.equal(s.phase, 'home'); assert.equal(s.awake, 4); assert.ok(steps(r, s, at(0), 0.1).includes('home')); assert.equal(s.phase, 'done');
+  assert.equal(s.phase, 'home'); assert.equal(s.awake, 3, 'four, and one of them flew back to the flower that gives a ride'); assert.ok(steps(r, s, at(0), 0.1).includes('home')); assert.equal(s.phase, 'done');
 });
 test('the dark half begins on the way home, with what he took already taken, and its flights float', () => {
   const r: HomeRow = { ...ROW, dark: { took: [0, 1] } }, s = newHome(r); assert.deepEqual(s.taken, [true, true, false, false]);

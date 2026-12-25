@@ -1,6 +1,6 @@
 /**
  * HOME BY THE FLOWERS (8-4's toy; toy/HomeFlowersToyApp.tsx), PLAYED WITH REAL TOUCHES by touch-sized Chromium in real time, both ways up (DIRECT-68):
- *   node tools/testlink/homeplay.mjs <out dir> [--take all|none|low|high] [--held] [--blind] [--slow] [--way <name on the switch>]
+ *   node tools/testlink/homeplay.mjs <out dir> [--take all|none|low|high] [--dark: the dark half's own page, w84dark] [--held] [--press flick|tap|lean: what his thumb does on the beat] [--blind] [--slow] [--way <name on the switch>]
  * It serves tools/testlink/dist-toy-w84. A thumb leans, and flicks up out of the lean: over every gap, and into the flowers its rule says. A hand looks, and acts 0.3 s later (--slow: 0.5). Stills on
  * the way, and what happened when. Exit 1 when he did not get home or an error came.
  */
@@ -10,8 +10,8 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist-toy-w84'), out = process.argv[2], arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
-const take = arg('--take', 'low'), slow = process.argv.includes('--slow'), way = arg('--way', ''), held = process.argv.includes('--held'), lag = slow ? 500 : 300;
+const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), process.argv.includes('--dark') ? 'dist-toy-w84dark' : 'dist-toy-w84'), out = process.argv[2], arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
+const take = arg('--take', 'low'), slow = process.argv.includes('--slow'), way = arg('--way', ''), held = process.argv.includes('--held'), press = arg('--press', 'flick'), lag = slow ? 500 : 300;
 fs.mkdirSync(out, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.webm': 'audio/webm' };
 const srv = http.createServer((q, r) => {
@@ -63,7 +63,7 @@ for (const [n, W, H] of [['upright', 390, 844], ['sideways', 844, 390]].filter((
       // (the flowers have him: he sees himself land on the first head and flicks so much later; then he has the beat, a good tenth of a second after each landing, a slow hand less steadily)
       if (q.lift >= 0) {
         if (dir) await off();
-        if (q.sits >= 0 && landed !== q.n) { landed = q.n; await page.waitForTimeout(q.pad === 0 ? lag : Math.max(0, 110 + (Math.random() - 0.5) * (slow ? 400 : 200))); f.x = W * 0.5; f.y = H * 0.76; f.on = true; await send('touchStart', pts()); await move(8, -70, 3); await page.waitForTimeout(40); await off(); }
+        if (q.sits >= 0 && landed !== q.n) { landed = q.n; await page.waitForTimeout(q.pad === 0 ? lag : Math.max(0, 110 + (Math.random() - 0.5) * (slow ? 400 : 200))); f.x = W * 0.5; f.y = H * 0.76; f.on = true; await send('touchStart', pts()); if (press === 'lean') await move(q.d * 45, 0, 3); else if (press !== 'tap') await move(8, -70, 3); await page.waitForTimeout(40); await off(); }
         continue;
       }
       if (Date.now() < hold || q.phase === 'bed' || q.phase === 'done') { still = 0; continue; }
