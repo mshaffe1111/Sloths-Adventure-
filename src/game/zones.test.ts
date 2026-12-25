@@ -434,6 +434,14 @@ test('a sleeping glowworm is a faint small glint in the dark; waking opens its w
   assert.ok(glowHoleR(r, 0.02) >= 4 * GLOW_ASLEEP_R);
 });
 
+test("a hand-made World 8 level's flight counts as built and in reach; taken out, or with a valley nobody can fly over, it is red", () => {
+  const kinds = HAND_KINDS[8], cfg = levels.find((l) => l.id === '8-6')!, own = (s: ReturnType<typeof generateStage>) => handLaid(s).filter((q) => kinds.includes(q.kind)).map((q) => q.kind);
+  for (const d of ['normal', 'easy'] as const) assert.deepEqual(own(generateStage(cfg, d)), ['flight'], d);
+  const s = generateStage(cfg), row = s.swoop!;
+  assert.deepEqual(own({ ...s, swoop: undefined }), [], 'taken out: red');
+  assert.deepEqual(own({ ...s, swoop: { ...row, waves: row.waves.map((w, i) => (i === 10 ? { ...w, air: 3000 } : w)) } }), [], 'nobody comes to its far side: red');
+});
+
 test('a hand-made World 6 level holds the tide or the open gray water, built and in reach; one with neither, or with gray nobody reaches, is red', () => {
   const kinds = HAND_KINDS[6], cfg = threadFixtureLevel(RINGS_TOY), own = (L: DirectLayout) => handLaid(layDirect(cfg, L, 'normal')).filter((q) => kinds.includes(q.kind)).map((q) => q.kind);
   const L = ringsToyLayout('normal');
