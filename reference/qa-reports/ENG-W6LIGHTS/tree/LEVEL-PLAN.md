@@ -373,3 +373,16 @@ Picture: her-tail.jpg, from the built page; the first row is a phone's whole pic
 - **Looked for others like it, three found and cured:** the little one's own arm as she pats him (a flat brown stroke; now she reaches over his shoulder and taps with her nose); his full cheeks (two flat discs that grew over his eyes after 2 s; now round, lit, and his eyes stay seen); the owl's tail feathers, cut off straight.
 - Only drawing has changed since 116e17ad0d4b44b1a48832b7586d5b6db614d3a2: its count stands. Beside the level 98 tests, 0 fail. The full suite goes on running on that one.
 - **Four tests are RED on the real 8-8, not on the toy page** (16, 26, 63, 70 of words, finds and wayside): they hold the old level's words and places. Next.
+
+## 3:33 PM, 12-25: 8-8 whole, for the join (ec73ff8bcbd44fc1c08b03f903883fac7d4314fd; e823ab22f in it)
+Picture: in-the-game.jpg, the game itself by touch, Normal upright (2:37, 6 petals of 10, two stars), Easy sideways (2:26, 7 of 10, two stars).
+**After DIRECT-57's second look:**
+1. **The gifts.** Who stood right before her door got nothing (that was it, not Easy). Now who wakes nobody gets all three, however he goes by; at the latest as he comes past her door. And each has landed before he is a storey higher or the little one in her nest: the owl's feather was cut short. Who wakes her gets it as before, when he waits till she sleeps.
+2. **The pretender from the ground.** Before Dot's line one shuffled step for every look, never home. After it, walking toward her counts from every bough and from either side: from the left he had been walking away from her bed, and she stood.
+3. **At least three need him.** Nothing touched for four minutes, however late: two of five are in bed in the middle tree, none in the small ones. Who knocks (twice in this tree, the last within 20 s) has the night's help as before.
+**Its place in the game (PATTERN.md, twelve points):** level88.ts; world8.ts; stealth, untimed, end, travel stay; it ends as he has slept 5 s; the star; journal, clue, its own three lines; the album under a fern and its hint; its own sky (ownLight: no set of World 8's); first loads 20 out, 4 in; directLevel88.test.ts; the toy page stays.
+- **The third star: nine of the ten petals.** Not "nobody he put to bed gets up again": the end card shows a child the petals, and slow thumbs can do it.
+- **Seen only in the real game, and cured:** the tree in a black frame (painted once, before the camera stood); the fern under the paint; two Dots at the end; a bar at the top that stood still, and fell back by the three doors; that bar over whoever is on the top bough sideways (StagePiece.mustSee); Dot's card over the nest.
+**Counted, 384 games:** thumbs up to 0.2 s late none over; 0.3 s: Easy 3 of 48 over 180 s (longest 186), Normal none; **0.5 s: 30 and 17 of 48 over 210 and 180 s (longest 288 and 209).** That is the price of point 3. All end; nothing in the game runs out.
+**Tests:** beside the level 102 and more, 0 fail; on the way five others turned red and were cured, one stays red by ruling (the net with the bow, till 8-5 has it). Five tests say the new rules in place of the old.
+**Not done:** the full suite on this hash (running), clipcheck, frame time since the painting, a real phone, nobody has HEARD the music.
