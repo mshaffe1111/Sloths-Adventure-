@@ -1,4 +1,4 @@
-# World 9, gray sketches read cold (SCOUT-W7, Fri 12-25): 9-5, 9-7 (3:45 to 4:00 PM), 9-6, 9-8, 9-4, 9-1
+# World 9, gray sketches read cold (SCOUT-W7, Fri 12-25): 9-5, 9-7 (3:45 to 4:00 PM), 9-6, 9-8, 9-4, 9-1; at the end 8-3
 **How I played:** the built toy pages in a browser at phone size, with real finger touches on the glass, 9-5 at f91c96042 and 9-7 at f2f5bf99d, each once upright on Normal and once sideways on Easy, to the end.
 **What that can't tell you:** I stop the clock between moves and look at still pictures, so I had all the time in the world to think. Whether 0.75 s a beat is too fast is not in here. I heard no sound. I drew 9-5's walls, and where I used my tool's best way I say so. Of 9-7 I had seen the builder's commit text by accident, so I half knew that the breath bends the tree. "Laugh" and "stop" are mine, not a child's.
 
@@ -159,8 +159,18 @@
 - **Wall 3, what did I learn, and when?** Before my first hop: you can jump on it, and then it sleeps. From the lizard.
 - **The end, what do I feel about the boulder?** That it was never angry. It looks at him, he looks at it, it falls asleep. I wouldn't change anything.
 
-## LEFT FOR TOMORROW (noted 5:33 PM)
-1. **8-3**, the cure for the wide throws: thumb held to the side at every wide gap, flick when it feels right, not when hands go up. Not begun, no hash yet.
+## 8-3, the cure for the wide throws, at 8961bbd0c (Fri 12-25, 5:35 to 5:43 PM; upright, Normal). **May Matt have it: YES, and one small fault should go out first.**
+**Does a held side ever fling him past or beside her?** On the way toward her: no. On the way back: yes, behind him.
+- **Second climb, first wide gap (246 to the side, 265 up), side held, real touches:** five flicks from the far left end of the swing to just past the right end, too early and too late ones among them: five of five landed. She waits with him for the right moment.
+- **On the way back** (four flicks): four times thrown away to the left, once with the loss of a heart. That is still "it just flings them sideways", only now it needs a flick in the wrong half.
+- **THE FAULT:** for exactly that there is a safety: the first time she holds on to him and swings on. **On this gap it never comes, because the jump that brings him into her hands already uses it up.** Checked three times, thumb up at once, after 0.12 s and after 0.3 s: each time "spared" is in the log before I had flicked at all. In `troopPiece.ts`, the line `flick = thumb.jump && !this.pressed`: my guess is that `pressed` is not set as she takes him, so the jump still held counts as a new flick. With that repaired, a wrong first flick there costs nothing.
+- **The two widest later on (440 and 420), thumb never lifted at all:** both landed, first try, no heart lost.
+- **The rest of the second climb,** side held: all landed, first try. If the thumb simply stays down from the throw before, it doesn't count with the next one. There it did no harm.
+- **All other monkeys: only calculated, not played** (`83-sweep.ts`, the game's own functions, 30 monkeys, 150 moments of the swing each, eyes always open): a held side never spoils a throw that would have landed without it, and lands more often on all but the long chain throw, which works differently.
+- **Not checked:** the chains, the tugs, those who doze, sideways, Easy. The clock stands still between my moves, so I can't say how hard the moment is to hit.
+
+## LEFT FOR TOMORROW (noted 5:45 PM)
+1. **8-3** again, once the jump no longer uses up her first holding on: flick on the way back on the first wide gap. Then chains, tugs and sideways with a held side.
 2. **9-2**, cold, not begun, no hash yet.
 3. **9-6** again, when the giving is in (does the tired little one take the coat; does the coat change hands on Easy when you just run).
 4. **9-4** again, when the little coal comes along to the doormat (and: does a good hit go in on the first tap; do I notice that the coals copy me).
