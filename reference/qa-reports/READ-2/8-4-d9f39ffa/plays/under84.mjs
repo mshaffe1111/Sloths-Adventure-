@@ -1,0 +1,15 @@
+// how forgiving is the tall flower: real touches, both flicks, gap and offset varied. node reach84.mjs <flower x> <floor y> <row>
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
+const { chromium } = createRequire('/tmp/claude-0/s/006933365555/scratchpad/wt76/package.json')('playwright'); const dist='/tmp/claude-0/s/006933365555/scratchpad/wt87/tools/testlink/dist-toy-w84level';
+const T={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.png':'image/png'}; const f=http.createServer((q,r)=>{const p=path.join(dist,decodeURIComponent(q.url.split('?')[0]).replace(/\/$/,'/index.html')); if(!fs.existsSync(p)){r.statusCode=404;r.end();return;} r.setHeader('content-type',T[path.extname(p)]??'application/octet-stream'); fs.createReadStream(p).pipe(r);}); await new Promise(o=>f.listen(0,'127.0.0.1',o));
+const b=await chromium.launch(),c=await b.newContext({viewport:{width:844,height:390},hasTouch:true,isMobile:true}),p=await c.newPage(),cdp=await c.newCDPSession(p),T0=Date.UTC(2026,0,1,12);
+await p.clock.install({time:T0}); await p.clock.pauseAt(T0+1000); await p.goto(`http://127.0.0.1:${f.address().port}/index.html`); for(let i=0;i<300;i++){await p.clock.runFor(34); await new Promise(o=>setTimeout(o,20)); if(await p.evaluate(()=>(window.__toy?.engine?.()?.gameTime??0)>0.1))break;}
+const run=async(ms)=>{let top=1e9;for(let t=0;t<ms;t+=17){await p.clock.runFor(17); top=Math.min(top,await p.evaluate(()=>window.__toy.engine().player.y));}return top;};
+const flick=async(hold)=>{const s=(type,pts)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:pts}); await s('touchStart',[{id:2,x:633,y:292}]); await s('touchMove',[{id:2,x:633,y:600}]); await run(17); await s('touchMove',[{id:2,x:633,y:569}]); const t=await run(hold); await s('touchEnd',[]); return t;};
+
+const st=(type,pts)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:pts}).catch(()=>{}); const Z=()=>p.evaluate(()=>{const e=window.__toy.engine(),q=e.player,r=e.pieces.find(z=>z.runs).runs[1];return {x:Math.round(q.x),y:Math.round(q.y),g:q.grounded,aw:r.awake,br:+r.breath.toFixed(2),ov:+r.over.toFixed(2),sh:r.shutT,lost:r.lost[0]+r.lost[1],tk:r.taken[4]};});
+
+const TK=()=>p.evaluate(()=>window.__toy.engine().pieces.find(z=>z.runs).runs[1].taken[2]);
+for(const [gap,off] of [[200,0],[330,0],[400,0],[330,-30],[330,30]]) { await p.evaluate((x)=>{const e=window.__toy.engine(),z=e.pieces.find(z=>z.runs),r=z.runs[1]; z.runs[0].phase='done'; r.phase='out'; r.awake=7; r.nod=0; r.breath=1; r.over=0; r.taken[2]=false; const q=e.player;q.x=x;q.y=2273;q.vx=0;q.vy=0;},8850+off); await run(400);
+ const one=async(h)=>{const R={id:2,x:633,y:304}; await st('touchStart',[R]); R.y-=33; await st('touchMove',[R]); await run(17); R.y-=31; await st('touchMove',[R]); await run(h); await st('touchEnd',[]);}; await one(gap); const mid=await TK(); await run(17); await one(300); await run(700); console.log(`from below, second flick after ${gap} ms, ${off} px off: after one jump ${mid}, after both ${await TK()}`); await run(600); }
+await b.close(); process.exit(0);
