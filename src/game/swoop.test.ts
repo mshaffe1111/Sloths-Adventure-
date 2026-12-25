@@ -333,6 +333,18 @@ test('over the last bed on Easy he may open a sixth of a second later than on No
   assert.ok(latest('easy') >= latest('normal') + 5, `Easy ${latest('easy')}, Normal ${latest('normal')} frames`);
 });
 
+test("the dead top can be found on both settings: from the breath before it, a long fall opened in time throws him up on it, for a fifth of a second and more (12-25: on Easy the rising air took the long fall away, and no timing at all got him there; Dot's map hangs on it)", () => {
+  for (const set of ['normal', 'easy'] as const) for (const fold of [20, 40, 60]) {
+    const row = swoopRow('whole', set), w = row.waves.findIndex((v) => v.crown?.mast), c = crestsOf(row)[w]; let got = 0;
+    for (let open = 0.3; open < 1.4; open += DT) {
+      const q = new SwoopPiece(row), host = hostAt(), l = q.lungs.find((k) => k.i === w)!; let at = NaN; q.crest = w; q.step(DT, host); Object.assign(q.f, { mode: 'perch', x: c.x - c.flat[0] + 36, y: c.y, rested: true, stale: false }); l.set(); l.t = 0.2;
+      while (host.t < 12 && !q.lost && q.crest === w && Number.isNaN(q.masts[0].found)) { if (Number.isNaN(at) && q.f.mode !== 'perch' && q.f.x > c.x + c.flat[1] + fold) at = host.t; if (host.t - at < open) q.thumb.up(1); else q.thumb.down(1); host.t += DT; q.step(DT, host); }
+      if (!Number.isNaN(q.masts[0].found)) got++;
+    }
+    assert.ok(got * DT >= 0.2, `${set}, let go ${fold} px past the edge: ${(got * DT).toFixed(2)} s`);
+  }
+});
+
 test('the help comes after the third loss in one valley; and once three valleys have had to give it, it stays (the lead, 12-24)', () => {
   const at = valleys.filter((i) => !WHOLE.waves[i].warm), q = new SwoopPiece(WHOLE), p = q as unknown as { missed: number; backs: number };
   const lost = (i: number, n: number) => { p.missed = p.backs = n; return overDip(q, i)?.k ?? 0; };

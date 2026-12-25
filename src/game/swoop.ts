@@ -63,7 +63,7 @@ export const SWOOP = {
   spills: [1.35, 1],
   /** AIR THAT RISES OUT OF A VALLEY he has fallen into again and again (the piece says where and how much, Treetops.air): folded he falls so much less fast (share, at 1), and this near the leaves (px) no faster
    *  than this (px/s), so that a late thumb is in time; and the leaf open, it carries him so far over the next crown's leaves (px) */
-  air: { slows: 0.22, near: 190, most: 270, over: 60 },
+  air: { slows: 0.22, near: 190, most: 270, over: 60, /** so long a fall is a long one (px) */ far: 500 },
   inside: 18,
   dared: 115,
 } as const;
@@ -97,7 +97,7 @@ export interface Flight {
 /** what a stretch of the wood is of */
 export type Wood = 'round' | 'fan' | 'roof' | 'needle';
 /** the treetops: the height of the leaves at x, and how steep they are there */
-export interface Treetops { /** which wood stands at x (unset: round leaves) */ wood?(x: number): Wood; /** rising air from x0 to x1, `k` how much (0 to 1), out of a valley with a crown `top` high (y) beyond it */ air?: { k: number; x0: number; x1: number; top: number }; at(x: number): number; slope(x: number): number; /** is this a crown, level, where he may stand */ crown(x: number): boolean; /** the last one of all: opened over it from ever so high the leaf sets him down, there is nowhere further to swoop to */ last?(x: number): boolean; /** a crown to rest on: sailing over it he is set down */ rests?(x: number): boolean; /** the middle of the one free place on the last crown, between those who sleep there (x) */ free?: number; /** warm breath from below: an open leaf is carried up here this fast (px/s; 0: none) */ lift?(x: number, y: number): number; /** and on so slowly that it comes to the crown's edge as the breath ends (px/s) */ drift?(x: number): number; /** the hill's near side is bare here: nobody slides up over it */ bare?(x: number, y: number): boolean }
+export interface Treetops { /** which wood stands at x (unset: round leaves) */ wood?(x: number): Wood; /** rising air from x0 to x1, `k` how much (0 to 1), out of a valley with a crown `top` high (y) beyond it */ air?: { k: number; x0: number; x1: number; top: number; /** and who has fallen so far (px) it throws up to there (y): a dead top stands in that valley */ far?: readonly [number, number] }; at(x: number): number; slope(x: number): number; /** is this a crown, level, where he may stand */ crown(x: number): boolean; /** the last one of all: opened over it from ever so high the leaf sets him down, there is nowhere further to swoop to */ last?(x: number): boolean; /** a crown to rest on: sailing over it he is set down */ rests?(x: number): boolean; /** the middle of the one free place on the last crown, between those who sleep there (x) */ free?: number; /** warm breath from below: an open leaf is carried up here this fast (px/s; 0: none) */ lift?(x: number, y: number): number; /** and on so slowly that it comes to the crown's edge as the breath ends (px/s) */ drift?(x: number): number; /** the hill's near side is bare here: nobody slides up over it */ bare?(x: number, y: number): boolean }
 /** what happened this step */
 export type SwoopEvent = { what: 'fold' | 'open' | 'catch' | 'top' | 'leap' | 'soft' | 'thump' | 'flank' | 'climb'; v: number };
 
@@ -157,7 +157,7 @@ export function swoopStep(f: Flight, held: boolean, T: Treetops, dt: number, out
     // (what the turn takes or gives, it takes evenly all the way round)
     v *= k; f.left /= k; a = Math.max(to, a - go);
     f.vx = v * Math.cos(a); f.vy = v * Math.sin(a);
-    if (a <= to + 1e-6) { f.mode = 'rise'; if (air) f.vy = Math.min(f.vy, -Math.sqrt(2 * S.rise * Math.max(0, f.y - air.top + S.air.over)) * (0.8 + 0.2 * air.k)); }
+    if (a <= to + 1e-6) { f.mode = 'rise'; if (air) f.vy = Math.min(f.vy, -Math.sqrt(2 * S.rise * Math.max(0, f.y - (air.far && f.dove >= air.far[0] ? air.far[1] : air.top) + S.air.over)) * (0.8 + 0.2 * air.k)); }
   } else if (f.mode === 'rise') {
     f.vy += S.rise * (-f.vy < S.hang[1] ? S.hang[0] : 1) * dt;
     f.vx += ((free === undefined ? S.cruise : bears) - f.vx) * Math.min(1, (free === undefined ? 1.8 : 4) * dt);
@@ -311,7 +311,7 @@ const HILL = 900;
 /** the air that rises out of the valley behind crest `i`, so much of it (0 to 1). A bed close under the crest is no valley: none there */
 export function airOut(r: SwoopRow, c: readonly Crest[], i: number, k: number): Treetops['air'] {
   const w = r.waves[i], a = c[i], b = c[i + 1];
-  return w && b && w.air >= 360 && k > 0 ? { k, x0: a.x + a.flat[1] + 10, x1: b.x - b.flat[0] + 10, top: b.y } : undefined;
+  return w && b && w.air >= 360 && k > 0 ? { k, x0: a.x + a.flat[1] + 10, x1: b.x - b.flat[0] + 10, top: b.y, ...(b.mast ? { far: [SWOOP.air.far, b.y - b.mast[1]] as const } : {}) } : undefined;
 }
 export function treetopsOf(r: SwoopRow): Treetops {
   const c = crestsOf(r), last = c[c.length - 1], pts: Array<[number, number]> = [[c[0].x - SWOOP_ENDS, c[0].y]];
