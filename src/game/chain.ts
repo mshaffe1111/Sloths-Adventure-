@@ -28,7 +28,8 @@ export const CHAIN = {
   /** a flick with nobody there: so much of a wider swing (of `more`, times the swing), and how fast it goes again (1/s) */
   pump: 0.55, more: 0.2, calms: 0.3,
   /** the pale one pulls the last one out to her side (s), dangles her there and laughs till `laughs`, and by `back` that one has hopped back to her own bough; and how often she can, before she laughs too hard */
-  pulls: 0.5, laughs: 1.35, back: 1.9, tires: 2,
+  /** (and before anybody is pulled: the one above has him by one paw, then by the other, for he is in somebody's hands all the time) */
+  grabs: 0.18, pulls: 0.5, laughs: 1.35, back: 1.9, tires: 2,
   v: 740, all: { v: 900, g: 560 },
 } as const;
 /** where the hands of the lowest of `n` are at phase `f` (n may lie between two: one is just taking her place), and how far she hangs out */
