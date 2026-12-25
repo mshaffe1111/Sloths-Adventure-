@@ -22,6 +22,9 @@ function tryWave(f0: Flight, fold: number, drop: number, to: Crest, row: SwoopRo
     swoopStep(f, held, T, DT, ev, leap); t += DT;
     path.push({ t, x: f.x, y: f.y, held, mode: f.mode });
     if (f.y > T.at(f.x) - 4 && nest.some((n) => Math.abs(f.x - dip.x - n) < SLEEPER.near)) return { f, path, ok: false, by: 0 };
+    // (in air that rises out of every valley he seldom sails over the next crown: he is set down on it, or takes hold of its side and climbs up. That is a way too, the better the higher he
+    //  comes to it, and he leaps on from there)
+    if (row.warm && !bed && f.mode === 'perch' && t > 0.1 && f.x > to.x - to.flat[0]) return { f, path, ok: true, by: to.y - path.find((q) => q.mode === 'climb' || q.x >= to.x - to.flat[0])!.y };
     if (f.mode === 'down' || (f.mode === 'perch' && t > 0.1)) { const at = bed ? Math.abs(f.x - to.x - (bed[0] + bed[1]) / 2) : 1e9; return { f, path, ok: f.mode === 'perch' && !!bed && f.x - to.x > bed[0] + in_ && f.x - to.x < bed[1] - in_, by: -at }; }
     if (!bed && f.x >= to.x) return { f, path, ok: f.y < to.y - 12, by: to.y - f.y };
     if (bed && f.x > to.x + to.flat[1]) return { f, path, ok: false, by: -1e9 };
@@ -64,7 +67,7 @@ function workOut(row: SwoopRow, from: number): WayPoint[] | null {
         if (!g.ok) return;
         // (a tenth of a second late and a fifth early, still there; then the middle of the bed, or a good height over the crest)
         let room = 0; while (room < 6 && line[k - room - 1]?.ok) room++;
-        let late = 0; while (late < 3 && line[k + late + 1]?.ok) late++;
+        let late = 0; while (late < (row.warm ? 9 : 3) && line[k + late + 1]?.ok) late++; // (Easy: the drop with the most room for a slow thumb)
         const score = Math.min(room, 6) * 3 + late * 8 + (bed ? g.by / 6 : -Math.abs(g.by - 110) / 10) - (v.path.length ? 4 : 0);
         if (!best || score > best.score) best = { g: { ...g, path: [...v.path, ...g.path.map((q) => ({ ...q, t: q.t + (v.path.at(-1)?.t ?? 0) }))] }, score };
       });

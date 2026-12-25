@@ -3,6 +3,16 @@
 On Matt's phone: the fifth hash, 7:16 PM, code `2a9d450144951fb69a2edbb18e5c0d0ad9dd1605` on t-eng-swim. The section just below is newer and not on his phone. Page: `python3 tools/testlink/build.py --toy w86`. It opens on the PLAIN GRAY SKETCH (no paint, no bar, no hearts); the switch has six empty waves, landing alone, on and on, and the whole flight on the painted wood for the workshop.
 Pictures: `last-bed.webp` (from the last crest to the end, both ways up), `dips-sideways.webp` (the two dips with sleepers, the phone turned), `sketch-upright.webp`, `sketch-sideways.webp`, `whole-upright.webp` (painted, the big shadow still a butterfly in it), `parachute.jpg`. Numbers: `hands.txt`.
 
+## Main's release is in, and on Easy she is back (12-25, 11:59 AM)
+- **Main `3de665660` (PR 101) is merged, `ec0a0c004`.** Two places met, `engine.ts` and `touchGestures.ts`; both sides are kept whole. 379 tests of my neighbours and 292 of what the release touched pass, 0 fail. The page builds again.
+- **MY MISS, found on the built page: on Easy, from ec1363dd8 to 972c889f2, the second shadow was not there at all, and the end was skipped with her** ("play again" the moment he landed). Last night I wrote that her way on Easy was cured. It was not: worked out in rising air she had no way, so she was gone. Normal was never touched.
+  - Why it got through: my proof was that who follows her does as well as who does not, 36 and 36. The two were the same because nobody was there to follow. And I had looked at Easy over two valleys only, never to the end.
+  - The cause: in rising air he hardly ever sails over the next crown, he is set down on it or climbs its side; the search took only "over" for a way.
+  - The cure, on Easy only: to be set down on a crown is a way too, the higher he comes to it the better, and of several the drop with the most room for a slow thumb.
+  - The new test asks first that she IS there, in every row, on both settings, over every valley of hers, and that the end is played; it fails on last night's code. New rule for me: a comparison counts only when the thing compared was seen to be there; and a setting is flown to its end on the built page.
+- **Who follows her on Easy, 40 flights each, without a loss:** 0.3 s: 34 (who does not: 35); 0.5 s: 24 (24). Normal's counts are the same to the letter.
+- Looked at on the built page, both ways up, both settings: whole flight home; on Easy she is beside him over valleys 18, 19 and 20 and the end is played (4.3 s).
+
 ## Easy has its own air, and the help comes earlier and stays (11:10 PM)
 The lead's two answers, 10:53 PM. Nothing here is on a page yet: see the first step below.
 - **Easy: warm air out of every valley from the first try.** The waves, the crowns, the times and the words are Normal's. On the screen it is the same quiet flight with a few more leaves going up. A bed close under its crest is no valley: it has its own help, as before.
@@ -13,12 +23,12 @@ The lead's two answers, 10:53 PM. Nothing here is on a page yet: see the first s
 |---|---|---|---|---|
 | Normal before (44a371fdd, counted again) | 32 / 39 | 19 / 27 | 11 / 15 | 248, 203, 158 |
 | Normal now | 12 / 16 | 13 / 16 | 9 / 15 | 160, 167, 153 |
-| Easy now | 2 / 6 | 1 / 3 | 0 / 1 | 113, 108, 105 |
+| Easy now | 2 / 6 | 1 / 3 | 0 / 1 | 117, 113, 109 |
 
 Never more than 5 lost in one valley, on either setting.
 
-- **Ordinary hands, 40 flights each:** Normal as before (0.3 s: 25 without a loss; 0.5 s: 12). Easy 36 and 26.
-- **Found by the count and cured: on Easy the second shadow showed the wrong moment.** Her way was worked out in air that does not rise, so who followed her came through clean in 17 of 40, who did not in 35. It is worked out in Easy's air now: 36 and 36. Normal's way is the same to the letter.
+- **Ordinary hands, 40 flights each:** Normal as before (0.3 s: 25 without a loss; 0.5 s: 12). Easy 35 and 24.
+- **On Easy the second shadow showed the wrong moment** (who followed her: 17 of 40 clean, who did not 35). What I did about it that night was wrong, see the section above.
 - **More help is also more help for a thumb that only beats time.** Whole flights within three minutes, of 289 beats: Normal 8 (it was 2; seven of them need 168 to 179 s and lose 6 to 10), Easy 30. At random 0 of 100 on both.
 - **A thumb that is only held gets nothing from it:** valley by valley the same on Easy as on Normal, never past her, never home. (Pressed anew on each crest and only held, it does come over 10 of the 22 valleys from some places, on both settings, as before tonight. Never the whole flight.)
 - **His own shadow** is baked once; it was a gradient made anew in every frame, which put one crest over the limit (3 of 2). Same picture.
@@ -27,7 +37,7 @@ Never more than 5 lost in one valley, on either setting.
 - NOT RUN: the page build (below), paintcheck, drawcheck, clipcheck, the wide sweep, the lock on Worlds 1 to 7 (only the flight's own files changed tonight).
 
 ### The next step, in this order
-1. **Merge main's release `3de665660` (PR 101) by hash.** Until then `build.py` refuses every page from this branch, 44a371fdd too. Two files conflict: `engine.ts` and `touchGestures.ts`. Then all tests, the lock, the page and its picture check.
+1. ~~Merge main's release `3de665660`~~ done 12-25, see above. The lock on Worlds 1 to 7 is running.
 2. `drawcheck.mjs`: its harness for toy stages, with its own test (it finds no engine on 8-64, exit 2).
 3. Frame time on the built page beside 4-3, with nothing else running.
 4. ART-W6's travelling wood is ready: `24f39e541` (flown whole on 44a371fdd; it takes the place of c52b1a4c6; no conflict in a trial merge, REPORTED). The woods change at crests 5, 9 and 16: move those numbers with any wave put in or taken out.

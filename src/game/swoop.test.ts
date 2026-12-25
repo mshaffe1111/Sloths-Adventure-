@@ -8,7 +8,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { bedsOn, crestsOf, keepOf, newFlight, riseOf, SWOOP, swoopFaults, swoopStep, treetops, type SwoopEvent, type SwoopRow, type Wave } from './swoop.ts';
-import { AHEAD, shadowAt, wayOver } from './swoopShadow.ts';
+import { AHEAD, shadowAt, shadowWay, wayOver } from './swoopShadow.ts';
 import { SwoopPiece } from './pieces/swoopPiece.ts';
 import { BREATH, Lungs } from './swoopBreath.ts';
 import { inWindow, QUIET } from './swoopQuiet.ts';
@@ -250,11 +250,26 @@ test('Easy: warm air out of every valley from the first try, and nothing else is
     let down = false; while (host.t < 12 && q.crest === i) { if (!down && q.f.mode === 'perch' && host.t > 0.7) { q.thumb.down(1); down = true; } q.step(DT, host); host.t += DT; }
     assert.ok(down && q.crest === i, `she carried him past, crown ${i}, ${x}`);
   }
-  // (and her way is true in that air too: worked out without it, who followed her came through clean in 17 of 40 instead of 36)
-  const o = PEOPLE['an ordinary hand, 0.3 s'], clean = (follows: boolean) => Array.from({ length: 20 }, (_, i) => flyWith(easy, person(o, i + 1, follows), 180)).filter((f) => f.done && !f.lost).length;
-  assert.ok(clean(true) >= clean(false) - 1 && clean(true) >= 16, `who follows her: ${clean(true)} of 20 clean; who does not: ${clean(false)}`);
   // (the hand that never learns: 6 lost at most when this was written)
   for (const opens of [200, 225, 250]) for (let s = 1; s <= 8; s++) { const f = flyWith(easy, neverLearns(0.22, 0.38, s, opens), 300), all = f.fell.reduce((a, n) => a + n, 0); assert.ok(f.done && all <= 8, `opens ${opens}, hand ${s}: ${f.done ? 'home' : 'not home'}, ${f.fell.join(' ')}`); }
+});
+
+test('the second shadow is there on Easy too, her way is true in its air, and the end is played (12-25: worked out for it she had no way at all, was gone, and the end with her; a count of who follows her saw nothing)', () => {
+  for (const set of ['normal', 'easy'] as const) for (const w of ['whole', 'level', 'painted'] as const) assert.ok(shadowWay(swoopRow(w, set)), `${w}, ${set}: no way for her`);
+  for (const set of ['normal', 'easy'] as const) {
+    const row = swoopRow('whole', set), q = new SwoopPiece(row), host = hostAt(), hand = person(PEOPLE['an ordinary hand, 0.3 s'], 3), seen = new Set<number>(); let held = false, home = NaN;
+    while (host.t < 200 && !q.ends()) {
+      const h = hand(q, host.t); if (h !== held) { held = h; if (h) q.thumb.down(1); else q.thumb.up(1); }
+      q.step(DT, host); host.t += DT; if (q.other()) seen.add(q.crest); if (Number.isNaN(home) && q.crest === row.waves.length && q.f.mode === 'perch') home = host.t;
+    }
+    for (let i = row.shadow!; i < row.waves.length - 1; i++) assert.ok(seen.has(i), `${set}: she is not there over valley ${i}`);
+    assert.ok(q.ends() && host.t - home > 3, `${set}: the end took ${(host.t - home).toFixed(1)} s`);
+  }
+  const easy = swoopRow('whole', 'easy');
+  for (const [name, o] of Object.entries(PEOPLE)) {
+    const clean = (follows: boolean) => Array.from({ length: 20 }, (_, i) => flyWith(easy, person(o, i + 1, follows), 180)).filter((f) => f.done && !f.lost).length;
+    assert.ok(clean(true) >= clean(false) - 2, `${name}: ${clean(true)} of 20 clean who follow her, ${clean(false)} who do not`);
+  }
 });
 
 test('the help comes after the third loss in one valley; and once three valleys have had to give it, it stays (the lead, 12-24)', () => {
