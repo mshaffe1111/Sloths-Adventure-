@@ -1,0 +1,71 @@
+T304.4 me 1075,1200 start easy | tay:wait@0,0 oce:wait@0,0 hp 5 lv 3  They should be in bed.
+T308.3 me 869,1045 bump | tay:stroll@876,1045 oce:wait@0,0 hp 5 lv 3  They should be in bed.
+T310.2 me 969,1200 bump | tay:stroll@1053,1200 oce:wait@0,0 hp 5 lv 3  They should be in bed.
+T312.8 me 1115,1045 bump | tay:stroll@826,890 oce:stroll@1087,890 hp 5 lv 3 
+T313.7 me 960,1045 -> sleeper at 2R | tay:stroll@888,1045 oce:over@1017,890 hp 5 lv 3 
+T315.5 me 998,890 -> sleeper at 2R | tay:stroll@969,1155 oce:over@1051,890 hp 5 lv 3 
+T316.0 me 1147,890 BED 1 | tay:stroll@1092,1200 oce:bed@1200,890 hp 5 lv 3 
+T319.0 me 835,1045 bump | tay:over@847,890 oce:bed@1200,890 hp 5 lv 3 
+T319.0 me 835,1045 -> sleeper at 2L | tay:over@847,890 oce:bed@1200,890 hp 5 lv 3 
+T320.3 me 824,890 -> sleeper at 2L | tay:over@774,890 oce:bed@1200,890 hp 5 lv 3 
+T320.6 me 755,890 BED 2 | tay:bed@700,890 oce:bed@1200,890 hp 5 lv 3 
+T320.6 me 755,890 all in bed: to the door | tay:bed@700,890 oce:bed@1200,890 hp 5 lv 3 
+T324.5 me 3184,1200 next | tay:wait@0,0 tay:wait@0,0 oce:wait@0,0 tay:wait@0,0 har:wait@0,0 oce:wait@0,0 har:wait@0,0 tay:wait@0,0 hp 5 lv 3 
+TREE 1 20.1
+T328.8 me 2807,890 bump | tay:over@2841,735 tay:stroll@2801,735 oce:wait@0,0 tay:wait@0,0 har:wait@0,0 oce:wait@0,0 har:wait@0,0 tay:wait@0,0 hp 5 lv 3 
+T328.8 me 2807,890 -> sleeper at 3L | tay:over@2841,735 tay:stroll@2801,735 oce:wait@0,0 tay:wait@0,0 har:wait@0,0 oce:wait@0,0 har:wait@0,0 tay:wait@0,0 hp 5 lv 3 
+T329.5 me 2969,890 -> sleeper at 3L | tay:over@2841,735 tay:stroll@2748,735 oce:wait@0,0 tay:wait@0,0 har:wait@0,0 oce:wait@0,0 har:wait@0,0 tay:wait@0,0 hp 5 lv 3 
+T330.5 me 2891,735 -> sleeper at 3L | tay:over@2841,735 tay:stroll@2741,735 oce:wait@0,0 tay:wait@0,0 har:wait@0,0 oce:wait@0,0 har:wait@0,0 tay:wait@0,0 hp 5 lv 3 
+T333.8 me 2765,735 BED 2 | tay:bed@2700,735 tay:bed@2700,735 oce:wait@0,0 tay:wait@0,0 har:wait@0,0 oce:wait@0,0 har:wait@0,0 tay:wait@0,0 hp 5 lv 3 
+T336.8 me 3128,890 bump | tay:bed@2700,735 tay:bed@2700,735 oce:stroll@3108,735 tay:wait@0,0 har:wait@0,0 oce:wait@0,0 har:wait@0,0 tay:wait@0,0 hp 5 lv 3 
+T337.5 me 3055,890 bump | tay:bed@2700,735 tay:bed@2700,735 oce:over@3059,735 tay:wait@0,0 har:wait@0,0 oce:wait@0,0 har:wait@0,0 tay:wait@0,0 hp 5 lv 3 
+T337.5 me 3055,890 -> sleeper at 3R | tay:bed@2700,735 tay:bed@2700,735 oce:over@3059,735 tay:wait@0,0 har:wait@0,0 oce:wait@0,0 har:wait@0,0 tay:wait@0,0 hp 5 lv 3 
+T338.8 me 3066,735 -> sleeper at 3R | tay:bed@2700,735 tay:bed@2700,735 oce:over@3119,735 tay:wait@0,0 har:wait@0,0 oce:wait@0,0 har:wait@0,0 tay:wait@0,0 hp 5 lv 3 
+T339.3 me 3199,735 BED 3 | tay:bed@2700,735 tay:bed@2700,735 oce:bed@3260,735 tay:home@2700,890 har:home@2700,890 oce:wait@0,0 har:wait@0,0 tay:wait@0,0 hp 5 lv 3 
+T342.5 me 2773,1045 bump | tay:bed@2700,735 tay:bed@2700,735 oce:bed@3260,735 tay:over@2775,890 har:stroll@2712,890 oce:wait@0,0 har:wait@0,0 tay:wait@0,0 hp 5 lv 3 
+T342.5 me 2773,1045 -> sleeper at 2L | tay:bed@2700,735 tay:bed@2700,735 oce:bed@3260,735 tay:over@2775,890 har:stroll@2712,890 oce:wait@0,0 har:wait@0,0 tay:wait@0,0 hp 5 lv 3 
+T344.0 me 2842,890 -> sleeper at 2L | tay:bed@2700,735 tay:bed@2700,735 oce:bed@3260,735 tay:over@2775,890 har:stroll@2730,890 oce:wait@0,0 har:wait@0,0 tay:wait@0,0 hp 5 lv 3 
+T344.4 me 2754,890 BED 5 | tay:bed@2700,735 tay:bed@2700,735 oce:bed@3260,735 tay:bed@2700,890 har:bed@2700,890 oce:home@3260,890 har:wait@0,0 tay:wait@0,0 hp 5 lv 3 
+T347.8 me 3195,1045 bump | tay:bed@2700,735 tay:bed@2700,735 oce:bed@3260,735 tay:bed@2700,890 har:bed@2700,890 oce:stroll@3195,890 har:wait@0,0 tay:wait@0,0 hp 5 lv 3 
+T348.2 me 3195,1045 bump | tay:bed@2700,735 tay:bed@2700,735 oce:bed@3260,735 tay:bed@2700,890 har:bed@2700,890 oce:over@3217,890 har:wait@0,0 tay:wait@0,0 hp 5 lv 3 
+T348.2 me 3195,1045 -> sleeper at 2R | tay:bed@2700,735 tay:bed@2700,735 oce:bed@3260,735 tay:bed@2700,890 har:bed@2700,890 oce:over@3217,890 har:wait@0,0 tay:wait@0,0 hp 5 lv 3 
+T349.1 me 2998,1045 -> sleeper at 2R | tay:bed@2700,735 tay:bed@2700,735 oce:bed@3260,735 tay:bed@2700,890 har:bed@2700,890 oce:over@3217,890 har:wait@0,0 tay:wait@0,0 hp 5 lv 3 
+T350.5 me 2989,890 -> sleeper at 2R | tay:bed@2700,735 tay:bed@2700,735 oce:bed@3260,735 tay:bed@2700,890 har:bed@2700,890 oce:over@3217,890 har:wait@0,0 tay:wait@0,0 hp 5 lv 3 
+T351.3 me 3203,890 BED 6 | tay:bed@2700,735 tay:bed@2700,735 oce:bed@3260,735 tay:bed@2700,890 har:bed@2700,890 oce:bed@3260,890 har:home@2700,1045 tay:wait@0,0 hp 5 lv 3 
+T355.5 me 2940,1200 bump | tay:bed@2700,735 tay:bed@2700,735 oce:bed@3260,735 tay:bed@2700,890 har:bed@2700,890 oce:bed@3260,890 har:over@2963,1045 tay:wait@0,0 hp 5 lv 3 
+T355.5 me 2940,1200 -> sleeper at 1L | tay:bed@2700,735 tay:bed@2700,735 oce:bed@3260,735 tay:bed@2700,890 har:bed@2700,890 oce:bed@3260,890 har:over@2963,1045 tay:wait@0,0 hp 5 lv 3 
+T356.9 me 2967,1045 -> sleeper at 1L | tay:bed@2700,735 tay:bed@2700,735 oce:bed@3260,735 tay:bed@2700,890 har:bed@2700,890 oce:bed@3260,890 har:over@2906,1045 tay:wait@0,0 hp 5 lv 3 
+T357.8 me 2754,1045 BED 7 | tay:bed@2700,735 tay:bed@2700,735 oce:bed@3260,735 tay:bed@2700,890 har:bed@2700,890 oce:bed@3260,890 har:bed@2700,1045 tay:home@3260,1045 hp 5 lv 3 
+T360.8 me 3217,1200 bump | tay:bed@2700,735 tay:bed@2700,735 oce:bed@3260,735 tay:bed@2700,890 har:bed@2700,890 oce:bed@3260,890 har:bed@2700,1045 tay:over@3182,1045 hp 5 lv 3 
+T360.8 me 3217,1200 -> sleeper at 1R | tay:bed@2700,735 tay:bed@2700,735 oce:bed@3260,735 tay:bed@2700,890 har:bed@2700,890 oce:bed@3260,890 har:bed@2700,1045 tay:over@3182,1045 hp 5 lv 3 
+T362.4 me 3136,1045 -> sleeper at 1R | tay:bed@2700,735 tay:bed@2700,735 oce:bed@3260,735 tay:bed@2700,890 har:bed@2700,890 oce:bed@3260,890 har:bed@2700,1045 tay:over@3182,1045 hp 5 lv 3 
+T362.7 me 3201,1045 BED 8 | tay:bed@2700,735 tay:bed@2700,735 oce:bed@3260,735 tay:bed@2700,890 har:bed@2700,890 oce:bed@3260,890 har:bed@2700,1045 tay:bed@3260,1045 hp 5 lv 3 
+T362.7 me 3201,1045 all in bed: to the door | tay:bed@2700,735 tay:bed@2700,735 oce:bed@3260,735 tay:bed@2700,890 har:bed@2700,890 oce:bed@3260,890 har:bed@2700,1045 tay:bed@3260,1045 hp 5 lv 3 
+T366.3 me 5224,1200 next | tay:wait@0,0 oce:wait@0,0 har:wait@0,0 hp 5 lv 3 
+TREE 2 41.8
+T369.4 me 5209,1045 bump | tay:over@5201,890 oce:wait@0,0 har:wait@0,0 hp 5 lv 3 
+T369.4 me 5209,1045 -> sleeper at 2R | tay:over@5201,890 oce:wait@0,0 har:wait@0,0 hp 5 lv 3 
+T370.1 me 5069,1045 -> sleeper at 2R | tay:over@5201,890 oce:wait@0,0 har:wait@0,0 hp 5 lv 3 
+T371.3 me 5095,890 -> sleeper at 2R | tay:over@5201,890 oce:wait@0,0 har:wait@0,0 hp 5 lv 3 
+T371.9 me 5257,890 BED 1 | tay:bed@5300,890 oce:home@4760,890 har:wait@0,0 hp 5 lv 3 
+T375.2 me 4779,1045 bump | tay:bed@5300,890 oce:stroll@4790,890 har:wait@0,0 hp 5 lv 3 
+T375.6 me 4779,1045 bump | tay:bed@5300,890 oce:over@4799,890 har:wait@0,0 hp 5 lv 3 
+T375.6 me 4779,1045 -> sleeper at 2L | tay:bed@5300,890 oce:over@4799,890 har:wait@0,0 hp 5 lv 3 
+T377.5 me 4951,890 -> sleeper at 2L | tay:bed@5300,890 oce:over@4799,890 har:wait@0,0 hp 5 lv 3 
+T378.1 me 4814,890 BED 2 | tay:bed@5300,890 oce:bed@4760,890 har:home@4760,1045 hp 5 lv 3 
+T382.0 me 4875,1200 bump | tay:bed@5300,890 oce:bed@4760,890 har:stroll@4896,1045 hp 5 lv 3 
+T382.6 me 4923,1200 bump | tay:bed@5300,890 oce:bed@4760,890 har:stroll@4896,1045 hp 5 lv 3 
+T383.0 me 4923,1200 bump | tay:bed@5300,890 oce:bed@4760,890 har:stroll@4896,1045 hp 5 lv 3 
+T388.4 me 4923,1200 bump | tay:bed@5300,890 oce:bed@4760,890 har:stroll@4923,1006 hp 5 lv 3 
+T388.9 me 4923,1200 bump | tay:bed@5300,890 oce:bed@4760,890 har:stroll@4923,1010 hp 5 lv 3 
+T389.2 me 4923,1200 bump | tay:bed@5300,890 oce:bed@4760,890 har:stroll@4923,1029 hp 5 lv 3 
+T394.2 me 4923,1200 -> sleeper at 1L | tay:bed@5300,890 oce:bed@4760,890 har:over@4923,1045 hp 5 lv 3 
+T396.0 me 5050,1045 -> sleeper at 1L | tay:bed@5300,890 oce:bed@4760,890 har:over@4923,1045 hp 5 lv 3 
+T396.8 me 4818,1045 BED 3 | tay:bed@5300,890 oce:bed@4760,890 har:bed@4760,1045 hp 5 lv 3 
+T396.8 me 4818,1045 all in bed: to the door | tay:bed@5300,890 oce:bed@4760,890 har:bed@4760,1045 hp 5 lv 3 
+T407.2 me 5278,1200 next | tay:bed@5300,890 oce:bed@4760,890 har:bed@4760,1045 hp 5 lv 3 
+door did not take him
+CLOCK {"0": {"waiting: nobody to reach": 4.0, "getting under one": 5.2, "following underneath": 1.0, "bump": 2.1, "going to a sleeper": 3.1, "push that put one to bed": 0.8, "to the door": 3.9}, "1": {"waiting: nobody to reach": 6.0, "getting under one": 10.7, "bump": 3.3, "going to a sleeper": 9.8, "push that put one to bed": 6.2, "following underneath": 2.2, "to the door": 3.6}, "2": {"waiting: nobody to reach": 3.1, "getting under one": 4.4, "bump": 3.6, "going to a sleeper": 5.6, "push that put one to bed": 2.0, "following underneath": 1.8, "letting a bird be": 10.0, "to the door": 10.4}}
+TREE 3 40.9
+WHOLE 102.8
+CLOCK {"0": {"waiting: nobody to reach": 4.0, "getting under one": 5.2, "following underneath": 1.0, "bump": 2.1, "going to a sleeper": 3.1, "push that put one to bed": 0.8, "to the door": 3.9}, "1": {"waiting: nobody to reach": 6.0, "getting under one": 10.7, "bump": 3.3, "going to a sleeper": 9.8, "push that put one to bed": 6.2, "following underneath": 2.2, "to the door": 3.6}, "2": {"waiting: nobody to reach": 3.1, "getting under one": 4.4, "bump": 3.6, "going to a sleeper": 5.6, "push that put one to bed": 2.0, "following underneath": 1.8, "letting a bird be": 10.0, "to the door": 10.4}}

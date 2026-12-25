@@ -1,0 +1,8 @@
+== whole tree True
+tay0 asleep 9s @2 ; tay0 up 19s @2 ; tay0 asleep 27s @1 ; tay0 up 38s @1
+== The light sleepers True
+tay0 asleep 9s @3 ; tay1 asleep 11s @3 ; tay0 up 19s @3 ; tay1 up 19s @3 ; tay0 asleep 26s @3 ; tay1 asleep 28s @3 ; tay0 up 37s @3 ; tay1 up 37s @3 ; tay0 asleep 44s @3
+== whole tree False
+oce1 asleep 12s @1 ; oce1 up 20s @1
+== The light sleepers False
+tay0 asleep 12s @3 ; tay1 asleep 14s @3 ; tay0 up 20s @3 ; tay1 up 20s @3 ; tay0 asleep 30s @3 ; tay1 asleep 32s @3 ; tay0 up 38s @3 ; tay1 up 38s @3

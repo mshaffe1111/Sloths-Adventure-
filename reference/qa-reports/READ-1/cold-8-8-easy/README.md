@@ -1,0 +1,3 @@
+# 8-8 the night tree, cold, on EASY, sideways (READ-1, 12-24, 8f309ddf9, --toy night-tree)
+Scripted touches on the game's own clock. The first tree and the first half of the second by single decisions from stills; from there a simple hand with a child's habits (cold-sitting.txt). I read the level's list of animals and floors at 15 s to aim my jumps, so I knew how many animals each tree has. Then one clean run by the same hand after it had learned: Easy 102.8 s, Normal 102.2 s (practised-*.txt, CLOCK = seconds per thing).
+Cold sitting: tree 1 from 2 to 66 s, tree 2 to 137 s, the crown to 292 s. My script's own mistakes in it: 22 s in tree 1 (walked the wrong way to the gap).
