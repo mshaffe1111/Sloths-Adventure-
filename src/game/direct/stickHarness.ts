@@ -3,7 +3,7 @@
  * (generalitycheck.ts exempts *Harness.ts): it names its id. `bounceToyLayout`: the bounce alone on cool ground (is it a joy, and is there more to do than hold?). `pepperLayout`: the whole
  * sketch: the stand of sticks, one hot stretch, the high step, the bellies, then no shade in sight and soft earth, then the wall, then the basin.
  */
-import { BELLY } from '../stick.ts';
+import { BELLY, type BellyRow } from '../stick.ts';
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 
 export const BOUNCE_TOY = '9-91';
@@ -39,12 +39,13 @@ export const PEPPER = {
   /** two shelves, a belly on each hard by the rock, and he is on the peak */
   shelves: [[5760, 6000, 350, 5930], [6000, 6250, 610, 6180]], peak: [6250, 6600, 870], stand6: 6420,
   /** and down: each belly lies lower than the last, each fall is longer, each bounce too, and each lies a little short of where he comes down who only holds on; the last one is into the basin */
-  steps: [[6600, 6960, 520, 6790], [6960, 7300, 400, 7060], [7300, 7680, 280, 7395], [7680, 8100, 160, 7770]],
-  /** the top of each of those flights, his feet: petals hang there */ tops: [[6957, 967], [7248, 925], [7590, 879], [7985, 824]], low: [8100, 8820, 40], basin: 8290, exit: 8670,
+  steps: [[6600, 6960, 520, 6790], [6960, 7300, 400, 7060], [7300, 7680, 280, 7395], [7680, 8100, 160, 7770]], /** a cub beside the third: half the size, a small bounce, no difference in the way */ cub: 7590,
+  /** the top of each of those flights, his feet: petals hang there */ tops: [[6949, 933], [7228, 855], [7572, 771], [7954, 680]], low: [8100, 8820, 40], basin: 8290, exit: 8670,
 } as const;
 export function pepperLayout(s: Setting): DirectLayout {
   const T = PEPPER, strip = (q: readonly number[], up = 0) => ({ x0: q[0], x1: q[1], y: G - up }), g = (x0: number, x1: number, up = 0): Floor => ({ x0, x1, y: G - up, style: 'moss_stone' });
-  const W = T.low[1], beds = s === 'easy' ? [T.beds[0], T.beds[1], T.easyBed, T.beds[2]] : T.beds, flat = [...T.bellies, T.belly4].map((x) => ({ x, y: G })), high = [...T.shelves, ...T.steps].map((q) => ({ x: q[3], y: G - q[2] }));
+  const W = T.low[1], beds = s === 'easy' ? [T.beds[0], T.beds[1], T.easyBed, T.beds[2]] : T.beds, flat = [...T.bellies, T.belly4].map((x) => ({ x, y: G })), high = [...T.shelves, ...T.steps].map((q): BellyRow => ({ x: q[3], y: G - q[2] }));
+  high.splice(high.length - 1, 0, { x: T.cub, y: G - T.steps[2][2], size: 0.5 });
   return {
     width: W, height: G + 300, spawn: { x: T.spawn, floor: G }, exit: { x: T.exit, floor: G - T.low[2] }, gray: true,
     stick: {

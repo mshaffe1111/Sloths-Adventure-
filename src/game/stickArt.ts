@@ -64,20 +64,26 @@ const leaf = () => pic('leaf', 52, 36, (c) => { c.fillStyle = '#f6f7f8'; c.strok
 /** a big one flat on his back: legs and head flop, the belly is what there is of him */
 const flop = () => pic('flop', 220, 40, (c) => { c.strokeStyle = INK; c.lineWidth = 15; c.beginPath(); c.moveTo(70, 26); c.quadraticCurveTo(44, 8, 34, 30); c.moveTo(150, 26); c.quadraticCurveTo(170, 6, 182, 28); c.stroke(); c.strokeStyle = '#8e8e97'; c.lineWidth = 10; c.stroke(); c.fillStyle = '#8e8e97'; c.strokeStyle = INK; c.lineWidth = 2.5; c.beginPath(); c.arc(198, 24, 14, 0, 7); c.fill(); c.stroke(); c.beginPath(); c.arc(192, 36, 4, 0, 7); c.arc(207, 35, 4, 0, 7); c.fill(); c.stroke(); c.lineWidth = 2; c.beginPath(); c.moveTo(193, 22); c.lineTo(199, 26); c.moveTo(199, 22); c.lineTo(193, 26); c.stroke(); });
 const belly = () => pic('belly', 130, 66, (c) => { c.fillStyle = '#8e8e97'; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.ellipse(65, 60, 62, 56, 0, Math.PI, 0); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#eceef0'; c.beginPath(); c.ellipse(65, 58, 44, 44, 0, Math.PI, 0); c.closePath(); c.fill(); c.fillStyle = INK; c.beginPath(); c.arc(65, 24, 3, 0, 7); c.fill(); });
-export function drawBelly(ctx: CanvasRenderingContext2D, x: number, y: number, t: number, hit: number, f: 1 | -1 = 1) {
+export function drawBelly(ctx: CanvasRenderingContext2D, x: number, y: number, t: number, hit: number, f: 1 | -1 = 1, size = 1) {
+  if (size !== 1) { ctx.save(); ctx.translate(x, y); ctx.scale(size, size); drawBelly(ctx, 0, 0, t, hit, f); ctx.restore(); return; }
   const a = t - hit, k = a < 0.5 ? 1 - 0.5 * Math.cos(a * 22) * Math.exp(-a * 7) : 1 + 0.05 * Math.sin(t * 2.2 + x);
   if (inW9('pepper')) { const hit_ = a < 0.6 ? Math.cos(a * 20) * Math.exp(-a * 6.5) : 0; drawJaguarBack(ctx, x, y, f, a < 0.6 ? 1 - 0.10 * hit_ : 1 + 0.03 * Math.sin(t * 2.2 + x), Math.max(0, 24 * hit_)); return; }
   ctx.save(); ctx.translate(x, y - 36); ctx.scale(f, 1); ctx.drawImage(flop(), -110, 0, 220, 40); ctx.restore();
   const h = 54 * k, w = 124 * (2 - k); ctx.drawImage(belly(), x - w / 2, y - h, w, h + 2);
+}
+/** ... as he rolls: turned about the middle of him */
+export function drawBellyTurned(ctx: CanvasRenderingContext2D, x: number, y: number, turn: number, t: number, f: 1 | -1) {
+  if (!turn) { drawBelly(ctx, x, y, t, -9, f); return; }
+  ctx.save(); ctx.translate(x, y - 38 - 60 * Math.abs(Math.sin(turn))); /* (he is longer than he is high: no head in the rock) */ ctx.rotate(turn); drawBelly(ctx, 0, 38, t, -9, f); ctx.restore();
 }
 const bowl = () => pic('bowl', 220, 60, (c) => { c.fillStyle = '#c9d6db'; c.fillRect(20, 6, 180, 44); c.fillStyle = '#5d5d66'; c.strokeStyle = INK; c.lineWidth = 3; for (const x of [2, 194]) { c.beginPath(); c.rect(x, 0, 24, 56); c.fill(); c.stroke(); } });
 const pot = () => pic('pot', 50, 46, (c) => { c.fillStyle = '#a5a5ae'; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.moveTo(8, 14); c.quadraticCurveTo(0, 44, 25, 44); c.quadraticCurveTo(50, 44, 42, 14); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.moveTo(4, 13); c.lineTo(46, 13); c.stroke(); });
 /** the basin he jumps into with both feet; its pot stands on its rim till he is in */
 export function drawBasin(ctx: CanvasRenderingContext2D, x: number, y: number, waits: boolean) { if (inW9('pepper')) { /* (its two columns keep their width, only the water between them is as wide as it must be) */ stampW9(ctx, 'bowl', x - 178, y - 8, 34, 60, 0, 30); stampW9(ctx, 'bowl', x - 144.5, y - 8, 289, 60, 30, 160); stampW9(ctx, 'bowl', x + 144, y - 8, 34, 60, 190, 30); if (waits) stampW9(ctx, 'pot', x + 134, y - 52); return; } ctx.drawImage(bowl(), x - 178, y - 8, 356, 60); if (waits) ctx.drawImage(pot(), x + 134, y - 52, 50, 46); }
 /** the water over his feet, before him, while he stands in it; and the great hiss as he goes in: `u` 0..1 */
-export function drawBasinFront(ctx: CanvasRenderingContext2D, x: number, y: number, u: number) {
+export function drawBasinFront(ctx: CanvasRenderingContext2D, x: number, y: number, u: number, u2 = 1) {
   if (inW9('pepper')) { const t = performance.now() / 1000; stampW9(ctx, 'wet', x - 149 + 1.5 * Math.sin(t * 1.3), y - 18 + 0.8 * Math.sin(t * 2.1), 298, 24); } else { ctx.fillStyle = '#c9d6db'; ctx.fillRect(x - 148, y - 13, 296, 14); ctx.fillStyle = '#eef4f6'; ctx.fillRect(x - 148, y - 14, 296, 3); }
-  if (u < 1) for (let i = 0; i < 13; i++) { const k = (i * 0.618) % 1, v = Math.min(1, u * 1.25 - k * 0.2); if (v > 0) stampPuff(ctx, x + (k - 0.5) * 190 * (0.5 + v * 0.7), y - 20 - 230 * v * (0.45 + 0.55 * ((i * 0.37) % 1)), 16 + 34 * v, 1 - v, false); }
+  for (const [w, at] of [[u, x], [u2, x - 60]] as const) if (w < 1) for (let i = 0; i < 13; i++) { const k = (i * 0.618) % 1, up = (Math.sin(i * 12.9898) * 43758.5453) % 1, v = Math.min(1, w * 1.25 - k * 0.2); if (v > 0) stampPuff(ctx, at + (k - 0.5) * 190 * (0.5 + v * 0.7), y - 20 - 230 * v * (0.45 + 0.55 * Math.abs(up)), 16 + 34 * v, 1 - v, false); }
 }
 /** him on the stick: hugging it, his toes on the peg. `down` 0..1: how deep it is pressed now; `lean`: the tilt (radians) */
 export function drawOnStick(ctx: CanvasRenderingContext2D, p: PlayerState, share: number, down: number, lean: number, pulled: boolean, bud = 0): boolean {

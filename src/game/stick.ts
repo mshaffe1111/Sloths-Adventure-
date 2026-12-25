@@ -120,15 +120,31 @@ export class GlassWatch {
  * takes one from (none: he has one from the start), the big ones who lie on their backs (`bellies`: the belly's middle and the ground under it; it throws him highest, stick or feet, and burns nothing),
  * the basin at the end (its middle, its water's top), and one look ahead (`look`): once, as he takes a stick on foot between x0 and x1, the picture goes to `to` and comes back
  */
-export interface StickRow { soft: readonly Strip[]; stands?: ReadonlyArray<{ x: number; y: number }>; bellies?: ReadonlyArray<{ x: number; y: number }>; basin?: { x: number; y: number }; look?: { x0: number; x1: number; to: readonly [number, number] } }
+export interface StickRow { soft: readonly Strip[]; stands?: ReadonlyArray<{ x: number; y: number }>; bellies?: readonly BellyRow[]; basin?: { x: number; y: number }; look?: { x0: number; x1: number; to: readonly [number, number] } }
+/** `size`: a cub, this share of a big one: a small bounce, whatever he fell */
+export interface BellyRow { x: number; y: number; size?: number }
 export interface Strip { x0: number; x1: number; y: number }
-export const BELLY = { w: 118, h: 46, /** he goes up this far (px) at the least, this share of a longer fall, and never further than */ rise: 300, gives: 0.92, most: 640 } as const;
+export const BELLY = { w: 118, h: 46, /** he goes up this far (px) at the least, this share of a longer fall, and never further than */ rise: 300, gives: 0.84, most: 640 } as const;
 /** how high a belly throws who fell `fall` px onto it: the long fall gives the long bounce */
-export const bellyRise = (fall: number): number => Math.max(BELLY.rise, Math.min(BELLY.most, fall * BELLY.gives));
+export const bellyRise = (fall: number, size = 1): number => (size < 1 ? BELLY.rise * size : Math.max(BELLY.rise, Math.min(BELLY.most, fall * BELLY.gives)));
 /**
  * HOW FAR A HALF WORN STICK GOES over hot ground, from a cool place to the next (px): a sure hand, thumb to one side, on what is left of a stick worn halfway; measured (stick.test.ts), and no gap may
  * be wider. In a gap a belly counts as ground to come down on
  */
+/**
+ * THE LAST OF THE BIG ONES COMES TOO (World 9's rule: whoever he grows fond of, the level answers, without a word, at no cost). Pokey is in the basin; the one who threw him there lifts himself, rolls off his
+ * step and into the cool water beside him, and floats on his back. Who climbs on his belly now is not thrown: he may lie there, and is carried slowly to the far rim. `u`: how long ago Pokey went in (s)
+ */
+export const FRIEND = { /** he looks, he rolls to his step's end, he falls */ looks: 0.35, rolls: 0.75, falls: 0.32, /** where he floats, from the basin's middle; how far he sinks in; how high his belly lies over the water; how fast he drifts with somebody on him, and how far */ at: -78, sinks: 14, belly: 32, drift: 42, to: 74 } as const;
+export function friendAt(u: number, home: { x: number; y: number }, edge: number, basin: { x: number; y: number }): { x: number; y: number; turn: number; in: boolean } {
+  const F = FRIEND, out = { x: home.x, y: home.y, turn: 0, in: false }, x2 = basin.x + F.at, y2 = basin.y + F.sinks;
+  if (u < F.looks) return out;
+  const r = Math.min(1, (u - F.looks) / F.rolls), f = Math.min(1, Math.max(0, (u - F.looks - F.rolls) / F.falls));
+  // (once over on the way to the edge and through the air: he is on his back again as he lands)
+  out.x = home.x + (edge - home.x) * r * r + (x2 - edge) * f; out.y = home.y + (y2 - home.y) * f * f; out.turn = Math.PI * 2 * (0.72 * r * r + 0.28 * f); out.in = f >= 1;
+  if (out.in) out.turn = 0;
+  return out;
+}
 export const REACH = { normal: 660, easy: 1000 } as const;
 export function stickFaults(row: StickRow, hot: readonly Strip[], easy: boolean): string[] {
   const out: string[] = [], reach = REACH[easy ? 'easy' : 'normal'];

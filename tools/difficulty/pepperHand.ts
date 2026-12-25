@@ -55,7 +55,7 @@ export function playPepper(s: Setting, beds: readonly number[] = [0, 1, 2], cap 
     if (want && falls) { frame({ jump: true, down: true }); if (!k.run.on) done.add(bed); continue; }
     // belly to belly: he steers to the next one, up the shelves and down again, and into the basin
     if (x > T.top[0]) {
-      const was = k.log.filter((l) => l.what === 'belly').at(-1)?.x ?? 0, to = (k.row.bellies ?? []).find((q) => q.x > Math.max(T.top[0], was + 80))?.x ?? T.basin, d = to - x;
+      const was = k.log.filter((l) => l.what === 'belly').at(-1)?.x ?? 0, to = (k.row.bellies ?? []).find((q) => !q.size && q.x > Math.max(T.top[0], was + 80))?.x ?? T.basin, d = to - x;
       const shelf = T.shelves.find((q) => x > q[0] && x < q[1]), next = shelf && p.y > T.y - shelf[2] - 262;
       frame({ jump: true, right: next ? d > 28 : d > 28 || (!!shelf && !next), left: next ? d < -28 && !falls : false }); continue;
     }

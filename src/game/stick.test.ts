@@ -123,3 +123,16 @@ test('the petals past the second soft place: a stick pushed in reaches them, wor
   assert.equal(got(7, false, 'ground'), 0, 'a plain bounce'); assert.equal(got(7, false, 'crown'), 0, 'off the crown');
   assert.ok(got(7, true, 'ground') === 3, 'pushed in'); assert.ok(got(4, true, 'ground') === 3, 'and worn halfway');
 });
+test('the last of the big ones comes into the basin too, and who climbs on his belly now is not thrown: he lies there and is carried a little way; the way out is open all the while', () => {
+  const { sim, k } = playPepper('normal', [0, 1, 2], 120);
+  void sim; assert.ok(k.friend, 'he sets out as Pokey is in');
+  const q = pepperToy('normal'), up = T.y - T.low[2], n = T.steps.length;
+  q.k.run.has = true; q.sim.frame({}); q.sim.stand(T.basin + 60, up); q.sim.frame({});
+  assert.ok(q.k.splash >= 0);
+  for (let i = 0; i < 60; i++) q.sim.frame({});
+  assert.ok(q.k.friend!.in && q.k.hiss2 > 0); assert.ok(q.k.friend!.x > T.low[0] && q.k.friend!.x < T.basin);
+  q.sim.stand(q.k.friend!.x, up - 80); let high = Infinity; const from = q.k.friend!.x;
+  for (let i = 0; i < 120; i++) { q.sim.frame({}); if (i > 20) high = Math.min(high, q.sim.p.y); }
+  assert.ok(up - high < 60, `not thrown: ${Math.round(up - high)}`); assert.ok(q.sim.p.grounded); assert.ok(q.k.friend!.x > from + 60 && Math.abs(q.sim.p.x - q.k.friend!.x) < 12);
+  assert.equal(q.k.log.filter((l) => l.what === 'belly').length, 0); assert.ok(n > 0);
+});
