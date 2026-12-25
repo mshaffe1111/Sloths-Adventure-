@@ -31,3 +31,9 @@
 - **Her shadow** (her-shadow-a-bat.jpg): herShade.ts of cccee92f4, baked soft once for each beat; it falls over the trunks and under everybody. The butterfly is off the sheet.
 - **Words and door** (words-and-door.jpg): "Hold to a side!" again after the second short throw; no line at the door; the toy's white sheet comes 1.8 s later.
 - **Built page, start to door, 0.3 s hand:** 138.8 s upright, 149.5 s sideways, no fall. Smallest 52.9 and 42.5 px.
+
+## The random thumb, and the real 8-3 in the game (6:27 PM ET)
+- **A thumb that flicks at random and never leans** was lost at the first of the high climb for good. Thrown into nothing twice by the same one where only a lean gets him on, she now leans out for him at once (troop.ts `twice`). By the program's hand: the end 4 of 4 on the toy, 3 of 3 on the level, about 3 falls in that climb. By touch on the built toy page (4f20c3825), upright: the end after 249 s, 4 times lost over the dark. It still drops about 11 little ones in his own turn.
+- **The real level, by touch in the game, 0.3 s hand** (game-upright-443.jpg, game-sideways-443.jpg, game-end-sideways-443.jpg; dev server, one to three commits before 443aed332): 2:08 upright, 2:06 sideways on the card, no fall. Smallest 52.9 px upright, 40.6 px sideways. Two stars: a little one dropped. A hand of 0.12 s: 1:59, none dropped, three stars (the last card in game-upright-443.jpg).
+- **Pictures a frame:** 300 sideways at the chain, now 265 in a whole play: the monkeys are laid in fewer strips from a view of 1300 px on (strips-before-above-after-below.jpg).
+- **On 443aed332:** drawcheck of 8-3 both ways up, paintcheck of 8-3, pace (124 s on both settings) pass.
