@@ -6,7 +6,7 @@
  * floor and the root wall. Every draw returns false until the atlas has loaded, and the caller then draws the old shapes.
  */
 import { climbLook, loadClimb, stoneColumn } from './climbStone.ts';
-import { drawShortSlab, loadShortSlabs } from './shortSlab.ts';
+import { drawShortSlab, loadShortSlabs, slabsIn } from './shortSlab.ts';
 import { w6Deck } from './w6Deck.ts';
 import { drawW6Trunk, warmW6Trunk } from './w6TrunkArt.ts'; // (ENG-W6HERD)
 import { drawLeafPiece } from './leafSprites.ts';
@@ -1136,7 +1136,17 @@ export function drawBranchArt(ctx: CanvasRenderingContext2D, p: Platform, state:
     return true;
   }
   // (World 7's short slabs have pictures of their own length: the one carved ledge pressed into them was a scribble, shortSlab.ts)
-  if (kitWorld === 7 && state === 'whole' && !p.bare && p.drawX0 === undefined && p.drawX1 === undefined && shortLedge(ctx, p.x, p.x + p.width, y, h)) return true;
+  if (kitWorld === 7 && state === 'whole' && !p.bare && p.drawX0 === undefined && p.drawX1 === undefined) {
+    const n = slabsIn(p.width, h * ledgeShape()), one = p.width / n;
+    if (n > 1) {
+      // (the dark between two of them: they are narrower at the waist, and the bright sky stood in every joint like a slot)
+      ctx.fillStyle = '#23211e';
+      for (let i = 1; i < n; i++) ctx.fillRect(p.x + i * one - 8, p.y + h * 0.12, 16, h * 0.72);
+      for (let i = 0; i < n; i++) drawLedgeStone(ctx, p.x + i * one, p.x + (i + 1) * one, p.y, h);
+      return true;
+    }
+    if (shortLedge(ctx, p.x, p.x + p.width, y, h)) return true;
+  }
   const { img, f: fr } = own ?? frameOf(name);
   // (each slice 0.5 px wider, so no hairline of background shows between them)
   // (bare: only the bark, from just above the walkable top down; the painted plant and moss above it left out)
