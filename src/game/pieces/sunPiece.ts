@@ -25,11 +25,13 @@ const SUN_WASH = {
 } as const;
 /** the painting the night is (World 8's own night, its stars painted out: the one that comes is the first); it comes in so long (s), over before the star can be (SUN.end: he stands in the sun `stand`, and `star` after); it is fetched so many trees before the last */
 export const NIGHT = { set: 'w8first', over: 1.75, ahead: 3 } as const;
-/** the look back: so much of the way behind him and before him (px), and no shorter than this for one who runs on (s) */
-const BACK = { west: 520, east: 90, least: 1.5 } as const;
+/** the quiet place: he has stood in it so long (s) and the guest comes; so long, and the view goes out over the wood; and how slowly that is over again */
+const NOOK = { after: 0.9, view: 1.8, stay: 2.4 } as const;
+/** the look back: so much of the way behind him and before him (px), and no shorter than this for one who runs on, who is held just so long that he does look (s) */
+const BACK = { west: 560, wide: 860, east: 70, least: 1.9, stops: 0.9 } as const;
 /** the mist behind the road: from so far over it to so far under it (px) */
 const MIST = { of: '255, 206, 138', a: 0.42, over: 330, under: 200 } as const;
-export type SunWhat = 'petal' | 'tree' | 'leaps' | 'falls' | 'on' | 'up' | 'out' | 'star' | 'holds' | 'away';
+export type SunWhat = 'petal' | 'tree' | 'leaps' | 'falls' | 'on' | 'up' | 'out' | 'star' | 'holds' | 'away' | 'rests';
 export class SunPiece implements StagePiece {
   readonly kind = 'sun';
   readonly layers: readonly PieceLayer[] = ['far', 'world', 'front'];
@@ -44,6 +46,8 @@ export class SunPiece implements StagePiece {
   private up_ = 0;
   /** he has looked back at the shadow; for so long now (s) */
   private sawIt = false; private back_ = 0;
+  /** he has stood still in the quiet place's patch so long (s) */
+  private sat = 0;
   /** the height he last stood at */
   private floor = 0;
   private readonly fresh: FreshThumb;
@@ -91,6 +95,8 @@ export class SunPiece implements StagePiece {
     if (this.fades && (this.fades.t += dt) > 0.6) this.fades = null;
     this.stood = on;
     this.floors();
+    // the quiet place: he stands still in its patch of sun, and has a guest
+    const N = S.row.nook; if (N) { const still = S.tree === N.tree && p.grounded && !host.steer && Math.abs(p.x - N.x) < SUN.end.half + 14 && Math.abs(p.y - N.y) < 8, was = this.sat; this.sat = still ? this.sat + dt : Math.max(0, Math.min(this.sat, NOOK.stay) - dt * 3); if (still && was < NOOK.after && this.sat >= NOOK.after) { this.say('rests', host); sound.playLeafPickup(); } }
     // (on a leaf his shadow is this piece's, and keeps to the leaf)
     if (this.paint) p.noShadow = on >= 0 || undefined;
     this.dim += ((S.lights(p.x, p.y - 30) && !(E && this.up_ > 0.35) ? 0 : 1) - this.dim) * Math.min(1, dt * 7);
@@ -102,11 +108,14 @@ export class SunPiece implements StagePiece {
     const tall = from.y - to.y > 500, mine = S.leaves.filter((l) => l.row.of === S.tree).map((l) => l.row.y), upright = host.view.h > host.view.w;
     const y0 = tall ? this.floor - 400 : Math.min(from.y, to.y, ...mine) - (S.tree === last ? 440 : 110), y1 = tall ? this.floor + 130 : Math.max(from.y, to.y, ...mine, from.ground ?? 0) + 80;
     // (he looks back, once: the shadow lets go of the hill's foot and comes. He may run on; for a moment he sees it all the same)
-    if (from.wakes && !this.sawIt && S.stands < Infinity) { this.back_ += dt; if (!host.steer && p.grounded && this.back_ > 0.25) p.facing = -1; if (this.back_ > (host.steer ? BACK.least : SUN.wakes.stand + 0.3)) this.sawIt = true; else return host.frame({ x0: p.x - BACK.west, x1: p.x + BACK.east, y0: from.y - 330, y1: from.y + 130, foot: upright ? 0.72 : 0.95, still: 'both' }); }
+    if (from.wakes && !this.sawIt && S.stands < Infinity) { this.back_ += dt; if ((!host.steer || this.stops()) && p.grounded && this.back_ > 0.15) p.facing = -1; if (this.back_ > (host.steer ? BACK.least : SUN.wakes.stand + 0.7)) this.sawIt = true; else return host.frame({ x0: p.x - (upright ? BACK.west : BACK.wide), x1: p.x + BACK.east, y0: from.y - 260, y1: from.y + (upright ? 300 : 150), rate: 5 }); }
+    if (this.sat > NOOK.view) { const w = upright ? 380 : 620; return host.frame({ x0: p.x - w, x1: p.x + w, y0: p.y - (upright ? 640 : 300), y1: p.y + (upright ? 360 : 190), wide: 1.95, rate: 0.9 }); }
     host.frame({ x0: p.x - (tall ? 330 : 110), x1: p.x + (tall ? 330 : 590), y0, y1, foot: upright ? 0.72 : 0.95, still: 'both' });
   }
   private back(): void { this.sun.again(); this.stood = -1; this.floors(); }
   respawn(): void { this.back(); }
+  /** the look back holds him for a breath, once */
+  stops(): boolean { return !this.sawIt && this.back_ > 0 && this.back_ < BACK.stops; }
   holdsHim(): boolean { return this.fresh.holds(); }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost): void {
@@ -114,6 +123,7 @@ export class SunPiece implements StagePiece {
     // (behind the world the picture is in view px)
     if (layer === 'far') { if (this.paint) { ctx.save(); ctx.translate(-v.x, -v.y); this.drawSun(ctx, v, SUN_WASH.far); this.drawMist(ctx, v); ctx.restore(); } return; }
     if (layer === 'world') {
+      const N = S.row.nook; if (N && !this.paint && N.room.x1 > v.x && N.room.x0 < v.x + v.w) this.grayRoom(ctx, N);
       if (this.paint) { this.drawRims(ctx, host); this.drawCrowns(ctx, host); }
       // (every stalk is behind every leaf)
       if (this.paint && greatLeafReady()) {
@@ -153,6 +163,7 @@ export class SunPiece implements StagePiece {
       S.row.air?.forEach((q, i) => { if (this.has.has(1000 + i)) return; const x = q.x + Math.sin(host.t * 1.6) * 5; if (this.paint) { this.drawPetal(ctx, host, i, x, q.y); return; } ctx.save(); ctx.strokeStyle = '#4a4a55'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(q.x, q.y - 70); ctx.quadraticCurveTo(q.x, q.y - 30, x, q.y - 8); ctx.stroke(); ctx.fillStyle = '#e8568a'; ctx.strokeStyle = '#26262b'; ctx.beginPath(); ctx.ellipse(x, q.y, 13, 9, 0.5, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); });
       return;
     }
+    if (S.row.nook) this.drawGuest(ctx, host, S.row.nook);
     const E = S.last, sun = S.row.last, dusk = E && sun && S.tree === S.row.trees.length - 1 ? Math.min(1, this.up_ / 0.7) : 0;
     // the shadow of the hill: all that is left of its edge, and under it. What is still in the sun is gold
     const y0 = v.y - 20, y1 = v.y + v.h + 20, a = S.edge(y0), b = S.edge(y1), x0 = Math.min(a, b, v.x) - 20, x1 = Math.max(a, b, v.x + v.w) + 20;
@@ -196,6 +207,17 @@ export class SunPiece implements StagePiece {
       for (const c of see) { for (const x of c.trunks) if (c.y + 40 < foot) { if (c.y > v.y - 160) drawBranches(ctx, x, c.y, light); drawTrunk(ctx, x, c.y + 40 > v.y ? c.y + 40 : v.y - ((v.y - c.y - 40) % 100), foot, light); } if (c.y > v.y - 130) drawCrown(ctx, c.x0, c.x1, c.y, light, c.one); }
       ctx.restore();
     }
+  }
+  private grayRoom(ctx: CanvasRenderingContext2D, N: NonNullable<SunRow['nook']>): void {
+    const R = N.room; ctx.fillStyle = 'rgba(96, 84, 66, 0.3)'; ctx.fillRect(R.x0, R.y0, R.x1 - R.x0, R.y1 - R.y0); ctx.fillStyle = '#8c826f'; ctx.fillRect(R.x0, R.y0, R.x1 - R.x0, 34); ctx.fillRect(R.x0, R.y0, 26, R.y1 - R.y0 - 190); ctx.fillRect(R.x1 - 26, R.y0, 26, N.y - R.y0 - 170);
+    ctx.fillStyle = '#f3e2a8'; ctx.beginPath(); ctx.ellipse(N.x + 40, N.y - 168, 58, 44, 0, 0, 7); ctx.fill();
+  }
+  /** the patch of sun in the quiet place, and the guest: a firefly, that comes to who stands still in it and sits on his nose */
+  private drawGuest(ctx: CanvasRenderingContext2D, host: PieceHost, N: NonNullable<SunRow['nook']>): void {
+    const v = host.view, p = host.player; if (N.x + 400 < v.x || N.x - 400 > v.x + v.w) return;
+    ctx.save(); ctx.fillStyle = 'rgba(255, 206, 96, 0.34)'; ctx.beginPath(); ctx.ellipse(N.x, N.y - 66, SUN.end.half, 120 * 0.72, 0.12, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = 'rgba(255, 226, 140, 0.95)'; ctx.lineWidth = 4; ctx.stroke();
+    const u = Math.max(0, Math.min(1, (this.sat - NOOK.after * 0.4) / (NOOK.view - NOOK.after * 0.4))), e = u * u * (3 - 2 * u), a = host.t * 1.9, home = { x: N.x + 60 + Math.sin(a) * 34, y: N.y - 178 + Math.cos(a * 1.4) * 16 }, nose = { x: p.x + p.facing * 15, y: p.y - 55 };
+    const x = home.x + (nose.x - home.x) * e, y = home.y + (nose.y - home.y) * e - Math.sin(e * Math.PI) * 26, r = 22 + Math.sin(host.t * (e > 0.98 ? 2.2 : 5)) * 5, g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(255, 252, 200, 0.95)'); g.addColorStop(0.25, 'rgba(230, 255, 140, 0.6)'); g.addColorStop(1, 'rgba(200, 255, 120, 0)'); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); ctx.restore();
   }
   /** the petal every level has */
   private drawPetal(ctx: CanvasRenderingContext2D, host: PieceHost, i: number, x: number, y: number): void { drawCollectible(ctx, Object.assign(this.shown, { x, y, bobPhase: i }), host.t, this.paint!.worldIndex, this.paint!.miniIndex); }

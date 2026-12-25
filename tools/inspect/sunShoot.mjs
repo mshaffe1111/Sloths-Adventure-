@@ -1,6 +1,6 @@
 /**
  * THE SUN AND ITS LEAVES ON THE REAL PAGE, step by step, both ways up (8-1; ENG-W5T): TOY=w81 npx vite -c tools/testlink/vite.testlink.config.ts --port 5281, then
- *   node tools/inspect/sunShoot.mjs <out dir> [way number] [style] [seconds] [a still every n steps] [react]      by the page's own touches (sunHand.ts). ONLY=upright|sideways; AT=n: put on tree n's bough; style none: he does nothing; LOOKS=n: n steps on every leaf
+ *   node tools/inspect/sunShoot.mjs <out dir> [way number] [style] [seconds] [a still every n steps] [react]      by the page's own touches (sunHand.ts). ONLY=upright|sideways; AT=n: put on tree n's bough; style none: he does nothing; LOOKS=n: n steps on every leaf. In the quiet place he stands in the patch for 5 s
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,8 +18,8 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
   await page.evaluate(async ([style, react, at, looks]) => {
     const m = await import('/tools/inspect/sunHand.ts'), e = window.__toy.engine(), i = e.input, P = e.pieces.find((q) => q.kind === 'sun'); e.isPaused = true;
     if (at >= 0) { const T = P.sun.row.trees[at]; e.player.x = T.x; e.player.y = T.y; e.player.vx = e.player.vy = 0; }
-    const hand = new m.SunHand(P, react, style, 1, style === 'new', looks); let held = false;
-    window.__go = (k) => { for (let f = 0; f < k; f++) { const q = style === 'none' ? {} : hand.pad(e.player); i.triggerTouchMove(q.left ? 'left' : q.right ? 'right' : 'none'); i.triggerTouchClimb(q.up ? -1 : 0); if (q.press) { if (held) i.releaseTouchUp?.(); i.triggerTouchUp(0); held = true; } else if (held && !q.jump) { i.releaseTouchUp(); held = false; } e.update(1 / 30); } e.render(); return P.log.length; };
+    const hand = new m.SunHand(P, react, style, 1, style === 'new', looks); let held = false, sat = 0;
+    window.__go = (k) => { for (let f = 0; f < k; f++) { const N = P.sun.row.nook, rests = N && sat < 150 && e.player.grounded && Math.abs(e.player.x - N.x) < 24 && Math.abs(e.player.y - N.y) < 8; if (rests) sat++; const q = style === 'none' || rests ? {} : hand.pad(e.player); i.triggerTouchMove(q.left ? 'left' : q.right ? 'right' : 'none'); i.triggerTouchClimb(q.up ? -1 : 0); if (q.press) { if (held) i.releaseTouchUp?.(); i.triggerTouchUp(0); held = true; } else if (held && !q.jump) { i.releaseTouchUp(); held = false; } e.update(1 / 30); } e.render(); return P.log.length; };
     window.__log = () => P.log.map((q) => `${q.t.toFixed(1)} ${q.what}`).join(', ');
   }, [style, Number(react), Number(process.env.AT ?? -1), Number(process.env.LOOKS ?? 0)]);
   for (let n = 0; n * Number(every) < Number(secs) * 30; n++) { await page.screenshot({ path: path.join(out, `${name}-${String(n).padStart(3, '0')}.png`) }); await page.evaluate((k) => window.__go(k), Number(every)); }

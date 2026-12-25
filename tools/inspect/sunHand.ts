@@ -28,7 +28,7 @@ export class SunHand {
   /** where he goes from here: the next leaf of his way, or the next tree */
   private after(from: Spot): Spot | null {
     const S = this.P.sun, k = S.tree, next = S.row.trees[k + 1]; if (!next) return null;
-    const here = S.row.trees[k], up = next.y < here.y - 500, far = (s: { x: number; y: number }) => (up ? here.y - s.y : s.x - here.x), mine = S.row.leaves.map((l, i) => ({ l, i })).filter(({ l }) => (l.way ?? this.way) === this.way && l.of === k);
+    const here = S.row.trees[k], up = next.y < here.y - 500 || !!here.rest, far = (s: { x: number; y: number }) => (up ? here.y - s.y : s.x - here.x), mine = S.row.leaves.map((l, i) => ({ l, i })).filter(({ l }) => (l.way ?? this.way) === this.way && l.of === k);
     const on = mine.filter(({ l }) => far(l) > (from.tree >= 0 ? 0 : far(from) + 10)).sort((a, b) => far(a.l) - far(b.l))[0];
     const to = on ? this.leaf(on.i) : this.bough(k + 1), V = here.vine;
     return V && from.x < V.x - 1 && to.x > V.x ? { x: V.x, y: Math.max(V.top + 60, Math.min(V.bottom - 20, from.y - 50)), half: 20, leaf: -1, tree: -1, vine: true } : to;
