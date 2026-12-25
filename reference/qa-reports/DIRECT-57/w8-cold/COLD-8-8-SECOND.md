@@ -2,7 +2,7 @@
 
 **Not yet, for one new drawing: the monkey's arm. Everything I sent back is mended.** Take the arm out, or draw it, and it is a yes from me.
 
-`116e17ad0d4b44b1a48832b7586d5b6db614d3a2`, the built page, real touches; a small script steered in the bumping trees, as before. Start to the last tree: Normal upright twice, Easy sideways twice; and more plays only as far as the pretending cat. Not cold any more. No sound heard, no child's thumb.
+`116e17ad0d4b44b1a48832b7586d5b6db614d3a2`, the built page, real touches; a small script steered in the bumping trees, as before. Start to the last tree: Normal upright once, Easy sideways once. Then once more each as far as the monkey and the leaf, and five more plays only as far as the pretending cat. Not cold any more. No sound heard, no child's thumb.
 
 ## 1. The pretender
 - **Does she go only by his doing? Yes.** I touched nothing for about 90 s on Normal and 40 s more on Easy: she stood there. She went when I walked at her, in every play.
