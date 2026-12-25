@@ -9,6 +9,7 @@ const TOY: Toy = {
   lay: (way, setting) => bentToyLayout(setting, way),
   line: 'Pull back... and let go!',
   gone: () => false,
-  tells: (pieces) => (pieces.find((q) => q.kind === 'bentTree') as unknown as BentTreePiece | undefined)?.tells ?? true,
+  tells: (pieces) => (pieces.find((q) => q.kind === 'bentTree') as unknown as BentTreePiece | undefined)?.line ?? 'Pull back... and let go!',
+  aside: true,
 };
 export default function App() { return <ToyPage toy={TOY} />; }

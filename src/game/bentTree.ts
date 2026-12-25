@@ -26,6 +26,8 @@ export interface BentTreeRow {
   ledge?: { x0: number; x1: number };
   /** AN OLD TREE, thick and stiff: it gives to a thumb less, and the breath alone does not move it. Only who HOLDS it bent as the breath begins has the breath with him: it takes hold then */
   old?: true;
+  /** he has arrived: he sits here a moment, hops down onto his feet, and the level is done */
+  rest?: true;
   /** he sees the whole day from here, far below (bentDayLook.ts): the picture opens on it once, as he comes, till he pulls */
   day?: true;
   /** thrown onto here (world x), the level is done (a stage that ends by itself) */
@@ -35,7 +37,8 @@ export interface BentTreeRow {
 }
 export const BENT = {
   /** its height, tip to foot */ tall: 170,
-  /** css px of pull for the thumb's full bend; under `dead` the tree only sways, and nobody is thrown */ pull: 150, dead: 20,
+  /** css px of pull for the thumb's full bend; under `dead` the tree only sways, and nobody is thrown */ pull: 75, dead: 12,
+  /** a thumb that came down near the glass's edge has less: the full bend is this short of the edge, and never under `least` */ edge: 12, least: 30,
   /** the tip at the thumb's full bend: this far out and this far down, evenly all the way, so a little further bent is seen (px) */ out: 100, dip: 100,
   /** the throw's slope (rad): steep, for he goes up a mountain, and a phone is held upright */ slope: 1.274,
   /** from let go to thrown (s) */ whip: 0.1,
@@ -83,15 +86,15 @@ export function rowAt(t: number): number {
   return u > 0 && u < ROW.in ? -hump(u / ROW.in) : 0;
 }
 /** THE COUGH (s): dark in there; the tickle, a lump that jumps up inside the rock, `hcks` times; the great breath in; and out, over the whole day */
-export const COUGH = { dark: 0.8, tickle: 1.5, hcks: 3, draw: 0.8, flies: 2.8, high: 330 } as const;
+export const COUGH = { dark: 1.5, tickle: 1.5, hcks: 3, draw: 0.8, flies: 2.8, high: 330 } as const;
 
 /** a tree's bend: how far (1: the thumb's full bend) and the side its tip is on */
 export interface Bend { k: number; side: -1 | 1 }
 /** what a pull of (dx, dy) css px says; null under the dead zone. Straight down bends it back from where he looks */
-export function pullOf(dx: number, dy: number, facing: 1 | -1): Bend | null {
+export function pullOf(dx: number, dy: number, facing: 1 | -1, /** the full bend's length here (PullThumb.full) */ full: number = BENT.pull): Bend | null {
   const len = Math.hypot(dx, dy);
   if (len < BENT.dead) return null;
-  return { k: Math.min(1, (len - BENT.dead) / (BENT.pull - BENT.dead)), side: Math.abs(dx) < 6 ? (-facing as -1 | 1) : dx < 0 ? -1 : 1 };
+  return { k: Math.min(1, (len - BENT.dead) / (full - BENT.dead)), side: Math.abs(dx) < 6 ? (-facing as -1 | 1) : dx < 0 ? -1 : 1 };
 }
 /** an old tree: the thumb's full bend is this much of another's; the breath, if he held it as that began, adds this much; held: bent at least so far (of a full pull). Bent `tired` times for nothing its wood
  *  is tired for good: it gives to a thumb as any other, and the breath has hold of it whenever he pulls. A thumb that never holds still gets on, too */
@@ -139,10 +142,19 @@ export class PullThumb implements ThumbReader {
   private x0 = 0; private y0 = 0; private t0 = 0; private wide = 0;
   dx = 0; dy = 0;
   /** let go with this pull, or tapped, and nobody has looked yet */
-  let: { dx: number; dy: number } | null = null;
+  let: { dx: number; dy: number; full: number } | null = null;
   tapped = false;
+  /** the glass (css px); unset: no edge is known */
+  glass: { w: number; h: number } | null = null;
+  /** how long the full bend is for THIS thumb, from where it came down and the way it pulls: BENT.pull, or what it has to the edge */
+  full(dx: number, dy: number): number {
+    const len = Math.hypot(dx, dy), g = this.glass;
+    if (!g || len < 1) return BENT.pull;
+    const to = (at: number, d: number, size: number) => (d < 0 ? at / -d : d > 0 ? (size - at) / d : Infinity) * len;
+    return Math.max(BENT.least, Math.min(BENT.pull, Math.min(to(this.x0, dx, g.w), to(this.y0, dy, g.h)) - BENT.edge));
+  }
   down(id: number, x: number, y: number, t: number) { if (this.id !== null) return; this.id = id; this.x0 = x; this.y0 = y; this.t0 = t; this.dx = this.dy = this.wide = 0; }
   move(id: number, x: number, y: number) { if (id !== this.id) return; this.dx = x - this.x0; this.dy = y - this.y0; this.wide = Math.max(this.wide, Math.hypot(this.dx, this.dy)); }
-  up(id: number, t: number) { if (id !== this.id) return; this.id = null; if (this.wide < 12 && t - this.t0 <= BENT.tap) this.tapped = true; else this.let = { dx: this.dx, dy: this.dy }; this.dx = this.dy = 0; }
+  up(id: number, t: number) { if (id !== this.id) return; this.id = null; if (this.wide < 12 && t - this.t0 <= BENT.tap) this.tapped = true; else this.let = { dx: this.dx, dy: this.dy, full: this.full(this.dx, this.dy) }; this.dx = this.dy = 0; }
   reset() { this.id = null; this.let = null; this.tapped = false; this.dx = this.dy = 0; }
 }

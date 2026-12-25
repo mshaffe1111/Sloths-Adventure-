@@ -29,7 +29,7 @@ export class BentTreePiece implements StagePiece {
   readonly shots: Shot[] = [];
   /** the tree he is on, or was thrown by */
   at: BentTreeRow | null = null;
-  state: 'off' | 'hops' | 'on' | 'whips' | 'flies' | 'lost' | 'gulp' | 'spat' | 'cough' | 'done' = 'off';
+  state: 'off' | 'hops' | 'on' | 'whips' | 'flies' | 'lost' | 'gulp' | 'spat' | 'cough' | 'rests' | 'landed' | 'done' = 'off';
   /** the tree's bend now, his pull and the breath in it; and his pull alone (null: he does not pull) */
   bend: Bend = UPRIGHT;
   pull: Bend | null = null;
@@ -45,7 +45,9 @@ export class BentTreePiece implements StagePiece {
   /** all the misses on each tree, for good: what is kind to him counts these (what he says and is shown counts those in a row) */
   private readonly ever = new Map<BentTreeRow, number>();
   private get worn() { return (this.at && this.ever.get(this.at)) || 0; }
-  private miss() { this.misses++; this.ever.set(this.at!, this.worn + 1); }
+  /** the last misses on this tree, one after the other, that were not the thumb's length but its moment */
+  private late = 0;
+  private miss() { this.late = this.badly ? this.late + 1 : 0; this.misses++; this.ever.set(this.at!, this.worn + 1); }
   /** the tree a miss has set him back to: from there he falls no further back */
   private setTo: BentTreeRow | null = null;
   /** in the cough: how far his way out has got (s, minus: not out yet); soot on him, 1..0; how many times it has gone "hck" */
@@ -70,11 +72,19 @@ export class BentTreePiece implements StagePiece {
   /** the look over the day: how long it has lasted (over: Infinity), and how much of it shows */
   private gaze = 0;
   private far_ = 0;
+  /** coughed out over it: the day lies under the tree he flies to */
+  private over: BentTreeRow | null = null;
   private drift = 0;
+  /** was the throw pulled far enough, and only let go of at the wrong moment? */
+  private get badly() { const r = this.at!, a = this.asks; return !!r.breath && !r.still && (r.mouth ? true : !!a && a.k > 1 && this.gave >= 0.8); }
+  private gave = 0;
+  /** what Dot says of it, or nothing: the pull; the breath, once two misses in a row were its; an old tree's, its own way round (words are drafts) */
+  get line(): string | false { return !this.tells ? false : this.at?.breath && !this.at.still && this.late >= 2 ? (this.at.old ? 'Hold on tight... then it breathes.' : 'Wait... it breathes.') : 'Pull back... and let go!'; }
   /** Dot's line is wanted: till his first good throw, and again once he has missed twice in a row; never over the one of smoke or the look over the day */
   get tells() {
     // (nothing comes, on the still tree, and he waits as he has learned to: the line, once the table is done)
     if (this.at?.still && this.state === 'on') return this.waits > TEA.done + 0.9;
+    if (this.at?.rest) return false;
     return !this.smoke && !(this.at?.day && this.gaze < GAZE.s) && (this.made ? this.misses >= 2 : true) && this.state !== 'gulp' && this.state !== 'cough' && this.state !== 'done';
   }
   constructor(readonly rows: readonly BentTreeRow[]) {}
@@ -103,7 +113,7 @@ export class BentTreePiece implements StagePiece {
   /** a tree nobody pulls: the breath presses it, and it shivers */
   private free(host: PieceHost, r: BentTreeRow): Bend { const k = (r.old ? 0 : -BREATH.adds * this.breath(host, r)) + this.shiver(r) * (r.old ? 0.5 : 1); return { k: Math.abs(k), side: k < 0 ? -1 : 1 }; }
   private sit(host: PieceHost, b: Bend) { const r = this.at!, q = tipAt(b); this.bend = b; Object.assign(host.player, { x: r.x + q.x + this.off.x, y: r.floor + q.y + this.off.y, vx: 0, vy: 0, grounded: true }); }
-  private open(r: BentTreeRow, host: PieceHost) { this.at = r; this.state = 'on'; this.pull = null; this.t = this.waits = 0; this.smoke = null; this.took = false; if (r.still && this.tea < 0) this.tea = 0; this.thumb.reset(); host.thumbs?.(this.thumb); const n = this.next(); if (n) host.player.facing = n.x < r.x ? -1 : 1; }
+  private open(r: BentTreeRow, host: PieceHost) { if (this.at !== r) this.late = 0; this.at = r; this.state = 'on'; this.pull = null; this.t = this.waits = 0; this.smoke = null; this.took = false; if (r.still && this.tea < 0) this.tea = 0; this.thumb.reset(); host.thumbs?.(this.thumb); const n = this.next(); if (n) host.player.facing = n.x < r.x ? -1 : 1; }
   private climb(r: BentTreeRow, host: PieceHost) { this.at = r; this.state = 'hops'; this.t = 0; this.hop = { x: host.player.x, y: host.player.y }; host.thumbs?.(this.thumb); }
   private shut(host: PieceHost) { this.state = 'off'; this.pull = null; host.thumbs?.(null); }
   /** the tree as far as it bends, and the ledge he is to be thrown to, are both in the picture from the first pull till he is down: upright he is never under 48 px for it */
@@ -142,10 +152,22 @@ export class BentTreePiece implements StagePiece {
     for (const l of this.leaf.values()) l.t += dt;
     if (this.puff) this.puff.t += dt;
     // (he looks down on it till he pulls; then it lies there, paler, while he is on this tree)
-    const day = (!!this.at?.day && this.state !== 'hops') || (this.state === 'cough' && this.out >= 0);
+    const day = ((!!this.at?.day || (!!this.at?.rest && this.t < 1.5)) && this.state !== 'hops') || (this.state === 'cough' && this.out >= 0);
     if (day && this.state === 'on') this.gaze = this.pull ? Infinity : this.gaze + dt;
     this.far_ += ((day ? (this.gaze < GAZE.s || this.state === 'cough' ? 1 : 0) : 0) - this.far_) * Math.min(1, dt * GAZE.rate);
-    if (this.state === 'done') return;
+    if (this.state === 'done') {
+      // (in the dark he stays: he is gone in, he does not fall)
+      if (this.at?.mouth) Object.assign(p, { x: this.at.mouth.x + 14, y: this.at.mouth.y + 34, vx: 0, vy: 0, grounded: true });
+      return;
+    }
+    if (this.state === 'rests') {
+      const r = this.at!, u = Math.min(1, this.t / 0.4), x = r.x + Math.min(62, (r.ledge?.x1 ?? r.x + 90) - r.x - 24);
+      Object.assign(p, { x: this.hop.x + (x - this.hop.x) * u, y: this.hop.y + (r.floor - this.hop.y) * u - 70 * 4 * u * (1 - u), vx: 0, vy: 0, grounded: u >= 1, facing: 1 });
+      if (u < 1) return;
+      sound.playLand(1); this.puff = { x, y: r.floor, t: 0 }; this.home = 0; this.state = 'landed'; host.thumbs?.(null);
+      return;
+    }
+    if (this.state === 'landed') { if (this.t > 1.5) this.state = 'done'; return; }
     if (this.state === 'off') {
       const r = p.grounded ? this.rows.find((q) => Math.abs(p.x - q.x) < NEAR && Math.abs(p.y - q.floor) < 6) : undefined;
       if (r) { this.open(r, host); sound.playLand(1); return; }
@@ -179,6 +201,8 @@ export class BentTreePiece implements StagePiece {
     }
     if (this.state === 'on') {
       const T = this.thumb, b = this.breath(host, r);
+      T.glass = { w: host.view.w * host.view.zoom, h: host.view.h * host.view.zoom };
+      if (r.rest) { this.sit(host, this.free(host, r)); T.let = null; if (this.t > 2.1) { this.state = 'rests'; this.t = 0; this.hop = { x: p.x, y: p.y }; } return; }
       // (a tap is no pull: the tree only shivers. Off it he is thrown, to either side, never dropped)
       if (T.tapped) { T.tapped = false; this.sway.set(r, { t: 0, k: 0.12, side: 1 }); sound.playStep(); }
       // (an old tree: the breath takes hold of it only as it begins, and only if he holds it bent already)
@@ -188,13 +212,14 @@ export class BentTreePiece implements StagePiece {
       const tired = !!r.old && this.worn >= OLD.tired;
       if (tired && b) this.took = true;
       this.wind = b;
-      const said = T.let ? pullOf(T.let.dx, T.let.dy, p.facing) : null;
+      const said = T.let ? pullOf(T.let.dx, T.let.dy, p.facing, T.let.full) : null;
       T.let = null;
+      if (said) this.gave = said.k;
       // (the mouth draws in, and he lets go: it has him)
       if (said && r.mouth && b < -0.1) { this.take(host, withBreath(said, b, r.old, this.took, tired)); return; }
       if (said) { this.gone = withBreath(said, b, r.old, this.took, tired); this.state = 'whips'; this.t = 0; this.smoke = null; this.leaf.set(r, { x: Math.max((r.ledge?.x0 ?? -Infinity) + 16, Math.min((r.ledge?.x1 ?? Infinity) - 16, r.x + tipAt(this.gone).x)), t: 0 }); vibrate(12); sound.playWhoosh(); return; }
       const was = this.pull ? this.bend.k : 0;
-      this.pull = pullOf(T.dx, T.dy, p.facing);
+      this.pull = pullOf(T.dx, T.dy, p.facing, T.full(T.dx, T.dy));
       this.sit(host, this.pull ? withBreath(this.pull, b, r.old, this.took, tired) : this.free(host, r));
       // (it presses his tree: the wood is heard)
       const press = Math.abs(b) > 0.4 && (!r.old || this.took);
@@ -222,7 +247,8 @@ export class BentTreePiece implements StagePiece {
     if (p.y > r.floor + UNDER) { this.down(host, true); return; }
     const c = this.crown(p.x, p.y - CROWN.mid, host);
     if (c) { this.caught(c, host); return; }
-    if (r.mouth && p.x > r.mouth.x - 120) { if (this.breath(host, r) < 0) this.take(host, this.gone); else this.spit(host); return; }
+    // (he let go against the breath, or in the still: he bounces off the rock, whatever it does by the time he is there. After three misses it is kinder: he gets in if it draws just then)
+    if (r.mouth && p.x > r.mouth.x - 120) { if (this.worn >= SMOKE.after && this.breath(host, r) < -0.1) this.take(host, this.gone); else this.spit(host); return; }
     p.vx = this.v.vx + Math.sign(this.v.vx) * PHYS.airStop * dt;
   }
   /** after a miss: on the same tree again; where something is at stake, on the one before it, and from there no further back. After three misses on a tree he is left on it: now he is shown */
@@ -247,7 +273,7 @@ export class BentTreePiece implements StagePiece {
       if (t >= 0 && h > this.hcks) { this.hcks = h; sound.playMountainCough(0); host.shake(0.16); vibrate(30); }
       if (this.hcks === COUGH.hcks && t >= COUGH.tickle) { this.hcks++; sound.playMountainSnore(1); }
       if (t < COUGH.tickle + COUGH.draw) return;
-      this.out = 0; this.far_ = 1; sound.playMountainCough(1); host.shake(0.8); vibrate([60, 30, 120]);
+      this.out = 0; this.far_ = 1; this.over = n; sound.playMountainCough(1); host.shake(0.8); vibrate([60, 30, 120]);
       this.puff = { x: c.x - 40, y: c.y, t: 0 };
     }
     // (out: the breath does carry him, this once; he aims at nothing)
@@ -270,6 +296,8 @@ export class BentTreePiece implements StagePiece {
   private lump(): number { const t = this.t - COUGH.dark; if (t <= 0) return 0; const each = COUGH.tickle / COUGH.hcks, i = Math.floor(t / each), v = Math.min(1, (t - i * each) / 0.22); return Math.min(1, (i + 1 - (1 - v) ** 2) / COUGH.hcks); }
   /** he is black with soot, two eyes in it: in the throat only the eyes, in the air head over heels, in the leaves it falls off him */
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
+    // (in the mouth and in the dark: nothing of him to be seen)
+    if (this.state === 'done' && this.at?.mouth) return true;
     if (this.state !== 'cough') return false;
     const p = host.player, t = this.t, blink = (t * 1.7) % 1 < 0.12 ? 0.12 : 1, eyes = (big: number) => { ctx.fillStyle = '#ffffff'; for (const d of [-1, 1]) { ctx.beginPath(); ctx.ellipse(d * 9, 0, 6 * big, 7 * big * blink, 0, 0, 7); ctx.fill(); } ctx.fillStyle = '#26262b'; for (const d of [-1, 1]) { ctx.beginPath(); ctx.arc(d * 9 - 1, 0, 2.6 * blink, 0, 7); ctx.fill(); } };
     ctx.save(); ctx.translate(p.x, p.y - 44);
@@ -394,7 +422,7 @@ export class BentTreePiece implements StagePiece {
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     ctx.save();
     // (the look over the day: his own ledges below him are out of the way while it lasts)
-    const day = this.far_ > 0.02 ? this.rows.find((q) => q.day)! : null, clear = day ? this.far_ : 0;
+    const day = this.far_ > 0.02 ? (this.over ?? this.rows.find((q) => q.day)!) : null, clear = day ? this.far_ : 0;
     if (layer === 'world' && day) { this.sky(ctx, host, clear); ctx.save(); ctx.translate(day.x, day.floor); drawDay(ctx, host.t, clear, host.view.h > host.view.w); ctx.restore(); this.ledge(ctx, host, day); }
     if (layer === 'world') for (const { mouth: m } of this.rows) if (m) {
       // (the mountain's own face, and the mouth: it opens as it blows, and purses as it draws)
@@ -418,7 +446,7 @@ export class BentTreePiece implements StagePiece {
       }
     }
     if (layer === 'world') for (const r of this.rows) {
-      if (clear > 0.02 && !r.day) { if (clear > 0.98) continue; ctx.globalAlpha = 1 - clear; } else ctx.globalAlpha = 1;
+      if (clear > 0.02 && r !== day) { if (clear > 0.98) continue; ctx.globalAlpha = 1 - clear; } else ctx.globalAlpha = 1;
       const on = this.at === r && (this.state === 'on' || this.state === 'whips');
       this.tree(ctx, r, on ? this.bend : this.free(host, r), this.breath(host, r), host.t);
       const l = this.leaf.get(r);

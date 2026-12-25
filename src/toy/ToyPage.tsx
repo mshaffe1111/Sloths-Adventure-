@@ -15,7 +15,7 @@ import { threadFixtureLevel } from '../game/threadFixtureStage.ts';
 import { sound } from '../game/audio.ts';
 
 /** a toy: its stage's id, what it has to choose from, how each is laid, and the one line he is told until `gone` says he has seen it */
-export interface Toy { id: string; ways: ReadonlyArray<readonly [string, string]>; lay(way: string, setting: 'normal' | 'easy', seed: number): DirectLayout; line: string; gone(pieces: ReadonlyArray<{ kind: string }>): boolean; /** asked all the time: is the line up now? (unset: up till `gone`, and never again) */ tells?(pieces: ReadonlyArray<{ kind: string }>): boolean; /** the line only while he is here (unset: from the start) */ here?(x: number, way: string): boolean }
+export interface Toy { id: string; ways: ReadonlyArray<readonly [string, string]>; lay(way: string, setting: 'normal' | 'easy', seed: number): DirectLayout; line: string; gone(pieces: ReadonlyArray<{ kind: string }>): boolean; /** asked all the time: the line that is up now, or none (unset: `line`, up till `gone`, and never again) */ tells?(pieces: ReadonlyArray<{ kind: string }>): string | false; /** sideways the line stands at the right, clear of what he looks at (unset: in the middle) */ aside?: true; /** the line only while he is here (unset: from the start) */ here?(x: number, way: string): boolean }
 
 export function ToyPage({ toy }: { toy: Toy }) {
   const canvas = React.useRef<HTMLCanvasElement>(null);
@@ -27,6 +27,7 @@ export function ToyPage({ toy }: { toy: Toy }) {
   const [open, setOpen] = React.useState(false);
   const [done, setDone] = React.useState(false);
   const [told, setTold] = React.useState(true);
+  const [line, setLine] = React.useState(toy.line);
   const [here, setHere] = React.useState(!toy.here);
   const [muted, setMuted] = React.useState(sound.isMuted);
 
@@ -49,7 +50,7 @@ export function ToyPage({ toy }: { toy: Toy }) {
     start();
     // (the line goes the moment the picture opens: nothing lies over it)
     let raf = 0;
-    const look = () => { raf = requestAnimationFrame(look); const f = (engine.current as unknown as { pieces: Array<{ kind: string }> } | null)?.pieces; if (f && toy.tells) setTold(toy.tells(f)); else if (f && toy.gone(f)) setTold(false); if (toy.here && f) setHere(toy.here((engine.current as unknown as { player: { x: number } }).player.x, kind.current)); };
+    const look = () => { raf = requestAnimationFrame(look); const f = (engine.current as unknown as { pieces: Array<{ kind: string }> } | null)?.pieces; if (f && toy.tells) { const q = toy.tells(f); setTold(!!q); if (q) setLine(q); } else if (f && toy.gone(f)) setTold(false); if (toy.here && f) setHere(toy.here((engine.current as unknown as { player: { x: number } }).player.x, kind.current)); };
     look();
     (window as unknown as { __toy?: unknown }).__toy = { engine: () => engine.current };
     return () => { cancelAnimationFrame(raf); engine.current?.stop(); };
@@ -60,7 +61,7 @@ export function ToyPage({ toy }: { toy: Toy }) {
       <canvas ref={canvas} className="ft-canvas" />
       {!done && <ControlSwitch inputEngine={input} world={7} />}
       <button type="button" className="ft-chip" aria-label="Switch" aria-expanded={open} onClick={() => setOpen(!open)}>•••</button>
-      {told && here && !done && !open && <p className="ft-line">{toy.line}</p>}
+      {told && here && !done && !open && <p className={`ft-line${toy.aside ? ' aside' : ''}`}>{line}</p>}
       {open && (
         <div className="ft-pick" role="dialog" aria-label="The toy">
           {toy.ways.map(([k, name]) => <button type="button" key={k} className={kind.current === k ? 'on' : ''} onClick={() => { kind.current = k; start(); }}>{name}</button>)}
@@ -90,6 +91,7 @@ const CSS = `
 .ft button:focus-visible { outline: 3px solid #26262b; outline-offset: 2px; }
 .ft .ft-chip { position: absolute; z-index: 80; left: calc(env(safe-area-inset-left, 0px) + 10px); top: calc(env(safe-area-inset-top, 0px) + 10px); opacity: 0.75; }
 .ft-line { position: absolute; z-index: 60; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 12%); width: max-content; max-width: calc(100% - 32px); margin: 0; text-align: center; pointer-events: none; background: #fffbe8; border-radius: 10px; padding: 8px 14px; }
+@media (orientation: landscape) { .ft-line.aside { left: auto; right: calc(env(safe-area-inset-right, 0px) + 20px); transform: none; max-width: 34%; } }
 .ft-pick { position: absolute; z-index: 80; left: calc(env(safe-area-inset-left, 0px) + 10px); top: calc(env(safe-area-inset-top, 0px) + 62px); display: grid; gap: 8px; min-width: 236px; background: #fff; border-radius: 14px; padding: 12px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25); }
 .ft-row { display: flex; gap: 8px; }
 .ft-row > button { flex: 1; }

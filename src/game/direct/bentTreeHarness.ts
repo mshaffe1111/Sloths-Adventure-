@@ -20,14 +20,17 @@ export const STEPS = [
 ] as const;
 /** a tree's ledge: this far out to the side it is pulled to (the leaf that marks his last pull lies on it), this far to the other */
 export const LEDGE = { back: 158, front: 72 } as const;
-export const LEVEL = { far: 380, start: 1500, foot: 2900, /** and the mouth, from the last tree: this near, any throw gets there. It has to be let go of WITH the breath, not against it */ mouth: { dx: 285, up: 235 } } as const;
+export const LEVEL = { far: 380, start: 1500, foot: 4000, /** and the mouth, from the last tree: this near, any throw gets there. It has to be let go of WITH the breath, not against it */ mouth: { dx: 285, up: 235 } } as const;
 /** the sketch's trees, the ground up */
 export function bentLevelTrees(): BentTreeRow[] {
   const L = LEVEL, rows: BentTreeRow[] = [{ x: L.start, floor: L.foot, far: L.far, ledge: { x0: L.start - 200, x1: L.start + 80 } }];
   for (const s of STEPS) { const b = rows[rows.length - 1], x = b.x + s.dx; rows.push({ x, floor: b.floor - s.up, far: L.far, ledge: { x0: x - ('back' in s ? s.back : LEDGE.back), x1: x + ('front' in s ? s.front : LEDGE.front) }, ...('breath' in s ? { breath: true as const } : {}), ...('old' in s ? { old: true as const } : {}) }); }
   const e = rows[rows.length - 1];
   e.day = true;
-  e.mouth = { x: e.x + L.mouth.dx, y: e.floor - L.mouth.up };
+  const m = { x: e.x + L.mouth.dx, y: e.floor - L.mouth.up }, cough = { x: m.x + 66, y: m.y - 820 };
+  e.mouth = { ...m, cough };
+  // (whoever sleeps there answers: it coughs him out, over the whole day; he hops down onto his feet, and it is done)
+  rows.push({ x: m.x - 800, floor: cough.y + 330, far: L.far, ledge: { x0: m.x - 960, x1: m.x - 700 }, rest: true });
   return rows;
 }
 /** THE COUGH and what comes after it, by themselves: the last tree under the mouth, thrown out through a smaller hole over the whole day, and two trees up there where he sleeps badly */
@@ -98,7 +101,7 @@ export function wholeTrees(): BentTreeRow[] {
 }
 export function bentToyLayout(_s: Setting, way: string = 'level'): DirectLayout {
   if (way === 'whole') {
-    const rows = wholeTrees(), first = rows[0], e = rows[rows.length - 1], width = e.mouth!.x + 700, foot = first.floor;
+    const rows = wholeTrees(), first = rows[0], e = rows.find((q) => q.mouth)!, width = e.mouth!.x + 700, foot = first.floor;
     return {
       width, height: foot + 500, spawn: { x: first.x - 260, floor: foot }, exit: { x: width - 60, floor: e.floor }, gray: true, endsSelf: true,
       beats: [{
@@ -118,7 +121,7 @@ export function bentToyLayout(_s: Setting, way: string = 'level'): DirectLayout 
     };
   }
   if (way === 'level') {
-    const rows = bentLevelTrees(), e = rows[rows.length - 1], width = e.mouth!.x + 700, stone = (x0: number, x1: number, y: number) => ({ x0, x1, y, thin: 44, style: 'moss_stone' as const });
+    const rows = bentLevelTrees(), e = rows.find((q) => q.mouth)!, width = e.mouth!.x + 700, stone = (x0: number, x1: number, y: number) => ({ x0, x1, y, thin: 44, style: 'moss_stone' as const });
     return {
       width, height: LEVEL.foot + 500, spawn: { x: LEVEL.start - 260, floor: LEVEL.foot }, exit: { x: width - 60, floor: e.floor }, gray: true, endsSelf: true,
       beats: [{

@@ -1,7 +1,7 @@
 /** the bent tree (bentTree.ts, ENG-STEPFOOT): its one rule, and that nobody is stuck on it, in the real engine */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BENT, BREATH, BREATH_ROUND, OLD, ROUGH, ROUGH_ROUND, ROW, ROW_ROUND, kindAt, roughAt, rowAt, bendFor, breathAt, landsAt, pullOf, throwOf, tipAt, withBreath, type BentTreeRow } from './bentTree.ts';
+import { BENT, BREATH, BREATH_ROUND, OLD, ROUGH, ROUGH_ROUND, ROW, ROW_ROUND, kindAt, roughAt, rowAt, bendFor, breathAt, landsAt, pullOf, PullThumb, throwOf, tipAt, withBreath, type BentTreeRow } from './bentTree.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { BENT_ROW as T, BENT_TOY, bentLevelTrees, bentToyLayout } from './direct/bentTreeHarness.ts';
 import type { Setting } from './direct/lay.ts';
@@ -11,7 +11,7 @@ const row: BentTreeRow = { x: 0, floor: 0, far: T.far };
 const lands = (dx: number, dy: number) => { const t = throwOf(row, pullOf(dx, dy, 1)!); return landsAt(t.vx, t.up, BENT.tall)!; };
 
 test('twice as far bent is twice as far thrown, whichever way back the thumb pulled, and to either side alike', () => {
-  for (const deg of [10, 45, 80]) for (const k of [0.25, 0.5, 1]) {
+  for (const deg of [10, 45, 75]) for (const k of [0.25, 0.5, 1]) {
     const len = BENT.dead + k * (BENT.pull - BENT.dead), a = (deg * Math.PI) / 180, x = lands(-Math.cos(a) * len, Math.sin(a) * len);
     assert.ok(Math.abs(x - T.far * k) < 8, `${deg} deg, bend ${k}: ${x.toFixed(0)}, not ${T.far * k}`);
     assert.ok(Math.abs(x + lands(Math.cos(a) * len, Math.sin(a) * len)) < 1, 'the other side');
@@ -20,6 +20,8 @@ test('twice as far bent is twice as far thrown, whichever way back the thumb pul
 test('a little further bent is seen: the tip goes as evenly as the throw', () => {
   for (let k = 0; k < 1; k += 0.1) { const a = tipAt({ k, side: -1 }), b = tipAt({ k: k + 0.1, side: -1 }); assert.ok(Math.hypot(b.x - a.x, b.y - a.y) > 13); }
 });
+/** a pull down and back, this much of the full bend (css px) */
+const back = (k: number): [number, number] => { const n = (BENT.dead + k * (BENT.pull - BENT.dead)) / Math.SQRT2; return [-n, n]; };
 const toy = (way = 'first', setting: Setting = 'normal') => {
   const sim = chairToy(BENT_TOY, (s) => bentToyLayout(s, way), setting), e = sim.e as unknown as { pieces: Array<{ kind: string }>; player: { x: number; y: number; hp: number; grounded: boolean } }, P = e.pieces.find((q) => q.kind === 'bentTree') as unknown as BentTreePiece;
   const until = (f: () => boolean, n: number, what: string) => { while (!f() && n-- > 0) sim.frame(); assert.ok(f(), `${what}: ${P.state} at ${Math.round(e.player.x)},${Math.round(e.player.y)}`); };
@@ -30,10 +32,10 @@ const toy = (way = 'first', setting: Setting = 'normal') => {
 test('played: too short he falls, and is on the same tree again for nothing; further he stands on the far ledge', () => {
   const t = toy(), hp = t.e.player.hp;
   t.walk(1);
-  assert.ok(t.pull(-64, 64).fell, 'short');
+  assert.ok(t.pull(...back(0.54)).fell, 'short');
   t.until(() => t.P.state === 'on', 20, 'back on the tree');
   assert.equal(t.e.player.hp, hp);
-  const s = t.pull(-86, 86);
+  const s = t.pull(...back(0.78));
   assert.ok(!s.fell && Math.abs(s.x - T.door.at) < T.door.w / 2 + 20, `at ${s.x}`);
 });
 test('played: pulled the wrong way he is thrown back over his own ground, and walks to the tree again; a tap throws nobody', () => {
@@ -55,7 +57,7 @@ test('the breath bends the tree the way it blows, and adds to his pull: out thro
 });
 /** the ledge after tree `i` */
 const nextOf = (i: number) => { const rows = bentLevelTrees(), r = rows[i], n = rows[i + 1]; return { r, n, dx: n.x - r.x, up: r.floor - n.floor }; };
-const LAST = bentLevelTrees().length - 1, OLDEST = bentLevelTrees().findIndex((q) => q.old), LONE = OLDEST - 1;
+const LAST = bentLevelTrees().findIndex((q) => q.mouth), OLDEST = bentLevelTrees().findIndex((q) => q.old), LONE = OLDEST - 1;
 type Toy = ReturnType<typeof toy>;
 const now = (t: Toy) => breathAt((t.sim.e as unknown as { gameTime: number }).gameTime + 1 / 30);
 /** set him on tree `i` */
@@ -89,7 +91,9 @@ for (const setting of ['normal', 'easy'] as const) {
     t.until(() => t.P.state === 'on' && t.P.at!.x === bentLevelTrees()[LAST].x, 120, 'on the last');
     const s = shoot(t, 0.6, (b) => b < -0.3);
     assert.ok(s.caught);
-    t.until(() => t.P.ends(), 120, 'in');
+    // (and whoever sleeps there answers: out he comes, into the leaves up there, and down onto his feet)
+    t.until(() => t.P.at!.rest === true && t.P.state === 'on', 330, 'coughed out');
+    t.until(() => t.P.ends(), 180, 'done'); assert.ok(t.e.player.grounded && Math.abs(t.e.player.y - t.P.at!.floor) < 4, 'on his feet');
   });
 }
 test('the leaves of the next tree take him out of the air: a throw that comes through them is the fine shot, and he is on that tree', () => {
@@ -112,7 +116,7 @@ test('at the mouth: against the breath, or in the still, he is spat back onto hi
     assert.ok(s.fell, `pull ${k}`); t.until(() => t.P.state === 'on' && t.P.at!.x === r.x, 90, 'on his tree again');
   }
   assert.equal(t.e.player.hp, hp);
-  for (const k of [0.2, 1]) { const u = toy('level'); put(u, LAST); assert.ok(shoot(u, k, (b) => b < -0.2).caught); u.until(() => u.P.ends(), 60, 'in'); }
+  for (const k of [0.2, 1]) { const u = toy('level'); put(u, LAST); assert.ok(shoot(u, k, (b) => b < -0.2).caught); u.until(() => u.P.ends(), 500, 'done'); }
 });
 test('Dot\'s line: up till his first good throw, then only once he has missed twice in a row, and never over the one of smoke', () => {
   const t = toy('level');
@@ -188,11 +192,11 @@ test('never two back: a row of trees, missed again and again, holds him at the o
   roughShot(t, LONG); t.until(() => t.P.state === 'on' && t.P.at === rows[1], 120, 'up');
   for (let i = 0; i < 3; i++) { roughShot(t, SHORT); t.until(() => t.P.state === 'on', 90, 'on'); assert.equal(t.P.at, rows[0]); }
 });
-test('the cough: the mouth has him, and he is in the leaves of the tree up there in under seven seconds, whatever his thumb does; and no heart', () => {
+test('the cough: the mouth has him, and he is in the leaves of the tree up there in under eight seconds, whatever his thumb does; and no heart', () => {
   const t = toy('cough'), hp = t.e.player.hp; t.walk(1);
   shoot(t, 0.7, (b) => b < -0.4); let n = 0;
   while (t.P.state !== 'on' && n++ < 400) { if (n % 9 === 0) { t.P.thumb.down(n, 200, 300, 0); t.P.thumb.move(n, 100, 380); t.P.thumb.up(n, 400); } t.sim.frame(); }
-  assert.equal(t.P.at, t.P.rows[1]); assert.ok(n / 30 < 7, `${(n / 30).toFixed(1)} s`); assert.equal(t.e.player.hp, hp);
+  assert.equal(t.P.at, t.P.rows[1]); assert.ok(n / 30 < 8, `${(n / 30).toFixed(1)} s`); assert.equal(t.e.player.hp, hp);
   assert.ok(Math.hypot(t.e.player.x - t.P.rows[1].x, t.e.player.y - t.P.rows[1].floor + BENT.tall) < 90, 'in its leaves');
 });
 test('and the third miss on a tree leaves him on it, for the one of smoke to show him', () => {
@@ -238,5 +242,33 @@ test('the whole level, eighteen trees: every ledge can be had with the bend its 
       const s = t.P.shots[was]; assert.ok(!s.fell && (s.caught || s.y < -200), `${setting}, tree ${i + 1}: bend ${s.k.toFixed(2)}, asked ${want.k.toFixed(2)}: ${s.x},${s.y}`);
     }
     t.until(() => t.P.ends(), 120, 'done'); assert.equal(t.e.player.hp, hp);
+  }
+});
+test('the pull fits a thumb: the whole bend is 75 px, and a thumb that came down near the edge has it in what there is, whichever way it pulls', () => {
+  const T = new PullThumb(); T.glass = { w: 390, h: 844 };
+  const whole = (x: number, y: number, dx: number, dy: number) => { T.reset(); T.down(1, x, y, 0); const n = T.full(dx, dy); T.move(1, x + (dx / Math.hypot(dx, dy)) * n, y + (dy / Math.hypot(dx, dy)) * n); assert.equal(Math.round(pullOf(T.dx, T.dy, 1, T.full(T.dx, T.dy))!.k * 100), 100); return Math.round(n); };
+  assert.equal(whole(200, 400, -1, 0), 75);
+  assert.equal(whole(90, 600, -1, 0), 75);       // a left thumb at rest
+  assert.equal(whole(60, 600, -1, 0), 48);       // and nearer: what it has, less 12
+  assert.equal(whole(330, 600, 1, 0), 48);
+  assert.equal(whole(300, 790, 0, 1), 42);
+  assert.ok(whole(90, 600, -1, 1) === 75);
+  assert.equal(whole(20, 600, -1, 0), 30);
+});
+test('Dot after two misses by the moment speaks of the breath, by the pull of the pull', () => {
+  const t = toy('level'); put(t, LONE); const again = (k: number, w: (b: number) => boolean) => { shoot(t, k, w); t.until(() => t.P.state === 'on', 120, 'on'); };
+  again(1, (b) => b === 0); again(1, (b) => b === 0); assert.match(String(t.P.line), /breathes/);
+  const u = toy('level'); put(u, LONE); for (let i = 0; i < 2; i++) { shoot(u, 0.4, (b) => b > 0.9); u.until(() => u.P.state === 'on', 120, 'on'); } assert.match(String(u.P.line), /Pull back/);
+});
+test('let go in the still after the breath out he gets to the mouth as it draws in, and bounces off all the same: only who let go with the breath is taken; after three misses, whoever gets there in it', () => {
+  const t = toy('level'); put(t, LAST); const late = () => { const u = (time(t) + 1 / 30) % BREATH_ROUND; return u > BREATH.out + 0.1 && u < BREATH.out + 0.25; };
+  for (let i = 0; i < 3; i++) { assert.ok(shoot(t, 0.9, late).fell, `try ${i + 1}`); t.until(() => t.P.state === 'on', 120, 'on'); }
+  let got = false; for (let i = 0; i < 4 && !got; i++) { got = !!shoot(t, 0.9 - i * 0.1, late).caught; if (!got) t.until(() => t.P.state === 'on', 120, 'on'); }
+  assert.ok(got, 'and then it is kinder');
+});
+test('nothing of any of these stages goes over the top of its world: the view stops there, and he would fly out of it', () => {
+  for (const way of ['level', 'cough', 'whole', 'rough', 'row', 'still']) for (const b of bentToyLayout('normal', way).beats) for (const r of b.bentTrees ?? []) {
+    assert.ok(r.floor > 700, `${way}: a tree at ${r.floor}`);
+    if (r.mouth?.cough) assert.ok(r.mouth.cough.y > 700, `${way}: the smaller hole at ${r.mouth.cough.y}`);
   }
 });
