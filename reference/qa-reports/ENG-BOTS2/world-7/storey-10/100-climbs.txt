@@ -1,0 +1,20 @@
+sta child up 100 s 122 hearts a climb 2.61 misses 385 drops 473 
+   storeys 7-16 hearts 20 47 15 99 14 0 5 0 0 61 
+   misses 45 22 55 41 71 4 23 13 70 41 
+   drops  51 38 75 77 76 1 49 20 25 61 
+   over 3 at one storey 0 1 0 8 0 0 0 0 0 1  5 or more in a climb 13
+stb child up 100 s 116 hearts a climb 1.84 misses 373 drops 430 
+   storeys 7-16 hearts 20 47 15 12 26 0 3 0 0 61 
+   misses 45 22 55 11 79 6 22 16 75 42 
+   drops  51 38 75 12 84 1 62 12 21 74 
+   over 3 at one storey 0 1 0 0 0 0 0 0 0 1  5 or more in a climb 6
+sta ordinary up 100 s 79 hearts a climb 0.13 misses 57 drops 47 
+   storeys 7-16 hearts 0 0 0 0 0 0 10 1 0 2 
+   misses 13 0 8 0 20 0 10 1 0 5 
+   drops  12 0 18 0 17 0 0 0 0 0 
+   over 3 at one storey 0 0 0 0 0 0 0 0 0 0  5 or more in a climb 0
+stb ordinary up 100 s 79 hearts a climb 0.14 misses 58 drops 44 
+   storeys 7-16 hearts 0 0 0 0 0 0 11 1 0 2 
+   misses 13 0 8 0 20 0 11 1 0 5 
+   drops  12 0 18 0 14 0 0 0 0 0 
+   over 3 at one storey 0 0 0 0 0 0 0 0 0 0  5 or more in a climb 0

@@ -1,0 +1,8 @@
+7-2 normal: shrine, 134 s, lifted on 0x; quiet: 3.2 s at x 123-981, 2.3 s at x 5747-6275, 2.1 s at x 2548-3046, 2 s at x 2393-2386, 1.8 s at x 6174-6169
+  whole
+7-2 easy: shrine, 141 s, lifted on 0x; quiet: 3.2 s at x 123-981, 2.5 s at x 2393-2386, 2.4 s at x 6068-6065, 2.3 s at x 5658-6177, 2.1 s at x 2471-2467
+  whole
+sure, easy, FIRST wall: up 6/6, 165 s, missed 0.0, dropped 0.2, hearts 0.0; of 100 hops 0.0 missed
+sure, easy, SECOND wall: up 6/6, 357 s, missed 0.0, dropped 0.2, hearts 0.0; of 100 hops 0.0 missed
+# pass 20
+# fail 0
