@@ -1,4 +1,3 @@
-import type { FourWay, FourWayDir, ThumbReader } from './thumbs.ts';
 import { vibrate } from './haptics.ts';
 import type { InputState } from './types.ts';
 import { isEasy } from './difficulty.ts';
@@ -21,8 +20,6 @@ export const MIN_TOUCH_JUMP_HOLD_MS = 220;
 export const pressKeep = (easy: boolean): number => (easy ? FORGIVE.easy.buffer : FORGIVE.normal.buffer) + 1 / 30;
 
 const TOUCH_EVENTS = ['touchstart', 'touchend', 'touchcancel'] as const;
-
-const FOUR_WAYS: readonly FourWayDir[] = ['left', 'right', 'up', 'down'];
 
 export class InputEngine {
   /** the stage being played is on Easy: set by the engine as it builds the stage (engine.ts `easy`), so a switch in the pause menu
@@ -61,42 +58,10 @@ export class InputEngine {
   public onRope = false;
   /** the engine says he holds a climbable net (net.ts): there a slide climbs any way, across as well as up and down, both at once */
   public onNet = false;
-  /** the engine says he holds a wall of a hall he dug (dugHall.ts): there, and on no tree or vine, a short plain push sideways counts */
-  public onDug = false;
   /** the engine says he stands inside a bush (or fern) a watcher's stretch hides him in: there a slide down hides him even mid-run */
   public inCover = false;
   /** the engine says, every frame: a mega punch can start (it is not cooling down), so a held thumb only announces one that will happen */
   public megaReady = true;
-  /** who owns the thumbs (thumbs.ts), or null: the touch layer gives every finger to it and says nothing itself */
-  public thumbs: ThumbReader | null = null;
-  /** a mode takes both thumbs, or gives them back (null). Whatever was held goes with it; the same owner again changes nothing */
-  public takeThumbs(reader: ThumbReader | null) {
-    if (this.thumbs === reader) return;
-    this.clearAll();
-    reader?.reset();
-    this.thumbs = reader;
-    this.onThumbs?.(reader);
-  }
-  /** the drawn pad registers here: somebody owns the thumbs from now on, or (null) nobody does (PadController.tsx) */
-  public onThumbs: ((reader: ThumbReader | null) => void) | null = null;
-  /** a carved picture's way now (pictures/pictureRun.ts): its thumb's (FourWay), else the keys' or the pad's, the newest one held */
-  private keyWay: FourWayDir | null = null;
-  private keyWas = 0;
-  /** a tap in a carved picture, or a punch on the keys or a pad, used up by the asking */
-  public pictureTap(thumb: FourWay): boolean {
-    const q = thumb.readTap() || this.state.punchPressed;
-    this.state.punchPressed = false;
-    this.punchBufferTimer = 0;
-    return q;
-  }
-  public pictureWay(thumb: FourWay): FourWayDir | null {
-    const s = this.state, on = { left: s.left, right: s.right, up: s.up, down: s.down };
-    let mask = 0;
-    FOUR_WAYS.forEach((w, i) => { if (on[w]) { mask |= 1 << i; if (!(this.keyWas & (1 << i))) this.keyWay = w; } });
-    this.keyWas = mask;
-    if (this.keyWay && !on[this.keyWay]) this.keyWay = FOUR_WAYS.find((w) => on[w]) ?? null;
-    return thumb.read() ?? this.keyWay;
-  }
   private jumpBufferTimer = 0;
   private punchBufferTimer = 0;
   private kickBufferTimer = 0;
@@ -318,9 +283,6 @@ export class InputEngine {
     this.carried = null;
     // (the engine's flags too: the input lives for the whole app, and a carving spot, a swing or a bush must not outlive their stage, CT-20)
     this.carveSpot = false;
-    this.thumbs?.reset();
-    this.keyWay = null;
-    this.keyWas = 0;
     this.state.touchHold = false;
     this.onSwing = false;
     this.inCover = false;

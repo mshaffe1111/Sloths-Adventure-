@@ -14,6 +14,7 @@ export const BOSS_CARD_TEXT: Readonly<Record<number, string>> = {
   4: 'Stay close to the rocks, Pokey.',
   5: 'Jump the venom, then hit what glows.',
   6: 'Low sweep, jump. High swipe, duck.',
+  7: 'Jump the hammer, then hit what glows.',
   8: 'Low rings, jump. High rings, stay down.',
   9: 'Fire comes at chest height. Duck or jump!',
   10: 'The last giant. Hit whatever glows!',

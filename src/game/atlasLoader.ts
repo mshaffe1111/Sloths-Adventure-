@@ -29,7 +29,6 @@ export function trackAtlas(img: HTMLImageElement, url: string, onReady: () => vo
     lastSheet.at = performance.now();
     if (recorder.on) recorder.event('sheet', `${lastSheet.name} ${Math.round(performance.now() - t0)}ms`);
     sheet.ready = true;
-    fails.delete(url);
     sheetEpoch.n++;
     settle(sheet);
     onReady();
@@ -42,7 +41,6 @@ export function trackAtlas(img: HTMLImageElement, url: string, onReady: () => vo
     if (entry) held.delete(entry);
     dropSheet(url, sheet);
     if (entry?.gone) return;
-    fails.set(url, (fails.get(url) ?? 0) + 1);
     if (recorder.on) recorder.blank(name, 'fail');
     setTimeout(onFail, 4000);
   };
@@ -220,12 +218,6 @@ export function pendingSheets(): string[] {
   for (const [u, s] of sheets) if (!s.ready) out.push(u);
   return out;
 }
-
-/** the sheets that have failed and are asked for again, fewer than `most` times so far (pictureHold.ts: the title card waits for these too) */
-const fails = new Map<string, number>();
-export const failingSheets = (most: number): string[] => [...fails].filter(([, n]) => n < most).map(([u]) => u);
-/** a stage starts: what failed in the last one is not waited for */
-export const forgetFails = (): void => { fails.clear(); };
 
 /** every sheet that has loaded and not been drawn once yet (stageReady.ts draws them all before a stage's first frame) */
 export function unwarmedSheets(): string[] {

@@ -245,13 +245,3 @@ test("World 6's held rock is slid by where its paint really ends, so its earth m
     assert.ok(Math.abs(-hold * Math.log(1 - held / hold) - painted) < 3.5, `${d} down: taken as ${(-hold * Math.log(1 - held / hold)).toFixed(1)} back, painted ${painted}`);
   }
 });
-
-test("in World 7 no floor lies in a pit's shade for a wall that hangs in the air beside it (7-3: its gate, hung high over the court, laid a blue shade over the whole floor and the lit flag); a real pit still does", () => {
-  const at = (x: number, y: number, width: number, height: number): Platform => ({ id: x, x, y, width, height, type: 'solid' }) as unknown as Platform;
-  // (7-3's own: the court, the gate over it, the wall of the ten)
-  const court = [at(2160, 2000, 952, 100), at(3112, 1700, 640, 400), at(3106, 940, 100, 530), at(3752, 1220, 1200, 880)], pit = [at(0, 800, 500, 900), at(500, 1000, 260, 700), at(760, 800, 500, 900)];
-  try {
-    setKitWorld(8); assert.equal(pitsOf(court, []).size, 1, 'where it is not ruled it is one (and this test can see it)');
-    setKitWorld(7); assert.equal(pitsOf(court, []).size, 0); assert.equal(pitsOf(pit, []).size, 1, 'a floor sunk between two banks is a pit');
-  } finally { setKitWorld(1); }
-});

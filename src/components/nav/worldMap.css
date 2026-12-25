@@ -8,9 +8,8 @@
 .wm-name { min-width: 0; flex: 0 1 auto; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0; border: 0; background: none; cursor: pointer; color: inherit; -webkit-tap-highlight-color: transparent; }
 .wm-name:active { transform: scale(.98); }
 .wm-kick { font: 800 13px var(--font-ui); letter-spacing: .12em; text-transform: uppercase; color: #ffd36a; text-shadow: 0 1px 2px rgba(0, 0, 0, .85), 0 0 8px rgba(0, 0, 0, .6); }
-/* (as big as its letters allow between the two arrows (--n of them, about .56 of the size each, and the log's own ends); one too long even so takes two lines, never "...") */
-.wm-plaque { font-size: clamp(15px, calc((100vw - 142px) / (var(--n, 14) * .56 + 2.5)), 30px); max-width: min(78vw, 460px); }
-.wm-name .wm-plaque > span { white-space: normal; text-wrap: balance; line-height: 1.05; }
+.wm-plaque { font-size: clamp(22px, 6.4vw, 30px); max-width: min(78vw, 460px); }
+.wm-plaque.long { font-size: clamp(17px, 4.8vw, 24px); }
 .wm-prog { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px; margin-top: 2px; }
 .wm-prog > span { display: inline-flex; align-items: center; gap: 5px; padding: 3px 11px 3px 8px; border-radius: 99px; font: 800 14px var(--font-ui); color: #fff4d8;
   background: rgba(30, 16, 6, .62); border: 1.5px solid rgba(255, 214, 110, .45); }
@@ -24,32 +23,18 @@
 /* the foot: the stage card on top of the leaf row (upright); side by side (sideways) */
 .wm-foot { position: relative; z-index: 20; display: flex; flex-direction: column; align-items: stretch; gap: 6px;
   padding: 0 max(12px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); }
-/* (what it is and its NAME over the whole width, Play beside what there is to do: with Play beside the name, 29 names, all ten lairs' among them, ended in "..." on a
-   phone held upright; SCOUT-W7, 12-23. A name too long for one line takes two, never "...": mapNames.test.ts, tools/perf/mapnames.mjs) */
-.wm-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto auto 1fr; grid-template-areas: "crest kick kick" "crest name name" "desc desc play" "meta meta play";
-  align-items: center; min-height: 92px; box-sizing: border-box; color: var(--gx-ink);
+.wm-card { display: flex; align-items: center; gap: 10px; min-height: 92px; box-sizing: border-box; color: var(--gx-ink);
   border: 18px solid transparent; border-image: url(../../assets/ui/card.webp) 70 fill / 18px stretch; padding: 0 2px; filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .5));
   animation: fx-card-in .42s cubic-bezier(.2, 1.25, .4, 1) .15s both; }
-/* (the box around the words: its lines are laid on the card's own grid) */
-.wm-card > .flex-1 { display: contents; }
-.wm-card .map-card-crest { grid-area: crest; margin-right: 10px; }
-.wm-card-k { grid-area: kick; display: flex; align-items: center; gap: 6px; font: 800 13px var(--font-ui); letter-spacing: .06em; text-transform: uppercase; color: #8a3b10; }
-.wm-card-name { grid-area: name; font-family: var(--font-fun); font-size: 21px; line-height: 1.1; color: #4a2a10; text-wrap: balance; }
-.wm-card-meta, .wm-card-lock { grid-area: meta; align-self: start; }
+.wm-card-k { display: flex; align-items: center; gap: 6px; font: 800 13px var(--font-ui); letter-spacing: .06em; text-transform: uppercase; color: #8a3b10; }
+.wm-card-name { font-family: var(--font-fun); font-size: 21px; line-height: 1.1; color: #4a2a10; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .wm-card-meta { display: flex; align-items: center; gap: 10px; margin-top: 3px; font: 700 14px var(--font-ui); color: var(--gx-ink-soft); min-width: 0; }
-/* (best time over points, each on its own line whole: side by side they broke into "Best / 2:23" and "12,340 / pts") */
-@media (orientation: portrait), (max-width: 759px) { .wm-card-meta { display: grid; grid-template-columns: auto 1fr; gap: 0 10px; white-space: nowrap; line-height: 1.25; } .wm-card-meta .map-cstars { grid-row: 1 / span 2; } }
 .wm-card-meta .map-cstars .ic { filter: grayscale(1) brightness(.7) opacity(.4); }
 .wm-card-meta .map-cstars .ic.on { filter: drop-shadow(0 1px 0 rgba(90, 40, 0, .6)); }
-.wm-card-desc { grid-area: desc; margin-top: 2px; font: 600 14px/1.3 var(--font-ui); color: var(--gx-ink-soft); text-wrap: pretty; } /* (a whole sentence, on as many lines as it needs) */
+.wm-card-desc { margin-top: 2px; font: 600 14px/1.3 var(--font-ui); color: var(--gx-ink-soft); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .wm-prog-w { display: none !important; }
 .wm-card-lock { display: flex; align-items: center; gap: 6px; margin-top: 3px; font: 700 14px var(--font-ui); color: #8a3b10; }
-.wm-play { grid-area: play; margin-left: 10px; font-size: 21px; padding: 12px 20px; min-width: 0; gap: 8px; }
-/* (the narrowest cards: a smaller Play, so the goal and the best points have room beside it) */
-@media (orientation: portrait) and (max-width: 350px), (orientation: landscape) and (max-height: 520px) and (max-width: 759px) {
-  .wm-card .wm-play { font-size: 16px; padding: 11px 10px; min-width: 0; gap: 4px; margin-left: 6px; }
-  .wm-card .wm-card-meta { font-size: 13px; column-gap: 7px; }
-}
+.wm-play { flex: none; font-size: 21px; padding: 12px 20px; min-width: 0; gap: 8px; }
 .wm-leaves { display: flex; justify-content: center; gap: 10px; }
 .wm-leaves .ttl-leaf { width: 104px; }
 .wm-toast { position: fixed; z-index: 60; left: 50%; top: 42%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; max-width: calc(100vw - 32px);
@@ -71,57 +56,23 @@
 .wm-world-t i { font: 700 13px var(--font-ui); font-style: normal; color: var(--gx-ink-soft); }
 .wm-secret { display: inline-flex; align-items: center; justify-content: center; gap: 8px; align-self: center; }
 
-/* a phone on its side: the name between the corners, how far he has got in one line under it, the card and the leaves side by side under the trail */
+/* a phone on its side: the name between the corners, the card and the leaves side by side under the trail */
 @media (orientation: landscape) and (max-height: 520px) {
-  .wm-head { align-items: flex-start; padding-top: max(10px, env(safe-area-inset-top, 0px));
-    padding-left: calc(max(10px, env(safe-area-inset-left, 0px)) + 176px); padding-right: calc(max(10px, env(safe-area-inset-right, 0px)) + 56px); }
+  .wm-head { padding-top: max(6px, env(safe-area-inset-top, 0px)); padding-left: 190px; padding-right: 76px; }
+  .wm-name { flex-direction: row; gap: 8px; }
   .wm-kick { display: none; }
-  .wm-plaque { min-height: 44px; max-width: 100%; box-sizing: border-box;
-    font-size: clamp(15px, calc((100vw - 356px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)) / (var(--n, 14) * .56 + 2.5)), 22px); }
-  .wm-name .wm-plaque > span { line-height: 1.12; margin: -1px 0; }
-  .wm-prog { flex-wrap: nowrap; width: max-content; gap: 5px; margin: 7px -60px 0; }
+  .wm-prog { flex-direction: column; align-items: flex-start; gap: 3px; }
   .wm-prog-w { display: inline-flex !important; }
-  .wm-prog > span { font-size: 12px; padding: 1px 9px 1px 7px; white-space: nowrap; }
+  .wm-card-desc { -webkit-line-clamp: 1; }
+  .wm-plaque { font-size: 22px; max-width: 44vw; }
+  .wm-plaque > span { line-height: 1.2; }
+  .wm-head { padding-top: max(10px, env(safe-area-inset-top, 0px)); }
+  .wm-prog > span { font-size: 12px; padding: 1px 9px 1px 7px; }
   .wm-arrow { width: 48px; height: 48px; }
-  /* (clear of a notch at either side: its first stage and its boss lay under it) */
-  .wm-trail { margin: 0 env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px); }
   .wm-foot { flex-direction: row-reverse; align-items: flex-end; gap: 12px; }
-  .wm-card { flex: 1 1 0; min-width: 0; min-height: 80px; max-width: 520px; margin-left: auto; }
-  .wm-card-k span { white-space: nowrap; }
-  .wm-card-desc { min-height: 2.6em; }
+  .wm-card { flex: 1; min-height: 80px; max-width: 520px; margin-left: auto; }
   .wm-card-name { font-size: 19px; }
-  .wm-leaves { flex: none; gap: 4px; }
+  .wm-leaves { gap: 4px; }
   .wm-leaves .ttl-leaf { width: 92px; min-height: 74px; font-size: 15px; }
   .wm-leaves .ttl-leaf-ic { width: 50px; height: 50px; }
-}
-/* (sideways and wide enough: Play stands beside all of it, and the card is as low as it can be) */
-@media (orientation: landscape) and (max-height: 520px) and (min-width: 760px) {
-  .wm-card { grid-template-rows: 1fr auto auto 1fr; grid-template-areas: "crest kick play" "crest name play" "crest desc play" "crest meta play"; }
-  .wm-card-k { align-self: end; }
-  /* (as high on a locked stage as on an open one: the trail over it stays where it is while he looks through them) */
-  .wm-card { min-height: 139px; }
-  /* (a notch at the sides takes the room a lair's name needs: the crest gives way, it hangs in the trail right over the card) */
-  .wm-card .map-card-crest { max-width: calc(50px - 2 * env(safe-area-inset-left, 0px)); margin-right: max(0px, calc(10px - env(safe-area-inset-left, 0px))); overflow: hidden; }
-}
-/* the small ones: everything a size down, so the trail keeps its room; and the card laid out anew, so that nothing on it is cut: the stars beside the stage's number, its name across, its sentence whole beside Play */
-@media (orientation: landscape) and (max-height: 520px) and (max-width: 759px) {
-  .wm-card { position: relative; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: repeat(4, auto); align-content: start; grid-template-areas: "kick kick" "name name" "desc play" "meta play"; min-height: 125px; border-width: 15px; border-image-width: 15px; }
-  .wm-card .map-card-crest { display: none; }
-  .wm-card-k { height: 16px; font-size: 12px; line-height: 16px; letter-spacing: .03em; gap: 4px; padding-right: 58px; }
-  .wm-card-k .ic { width: 16px; height: 16px; }
-  .wm-card-name { font-size: 18px; line-height: 24px; margin: -2px 0; }
-  .wm-card-desc { min-height: 0; font-size: 12.5px; line-height: 14px; margin: 1px 0 0; align-self: start; }
-  .wm-card .wm-card-meta { display: flex; font-size: 12px; line-height: 14px; gap: 8px; margin-top: 1px; }
-  .wm-card-meta .map-cstars { position: absolute; right: 0; top: -1px; }
-  .wm-card-meta .map-cstars .ic { width: 17px; height: 17px; }
-  .wm-card .wm-play { align-self: end; min-width: 98px; margin: 0 0 2px 6px; font-size: 16px; padding: 11px 8px; gap: 4px; }
-  .wm-leaves { gap: 0; }
-  .wm-leaves .ttl-leaf { width: 76px; min-height: 66px; font-size: 13px; }
-  .wm-leaves .ttl-leaf-ic { width: 44px; height: 44px; }
-}
-@media (orientation: landscape) and (max-height: 520px) and (max-width: 620px) {
-  .wm-head { gap: 2px; }
-  .wm-arrow { width: 44px; height: 44px; }
-  .wm-plaque { min-height: 40px; }
-  .wm-leaves .ttl-leaf { width: 70px; font-size: 12px; }
 }

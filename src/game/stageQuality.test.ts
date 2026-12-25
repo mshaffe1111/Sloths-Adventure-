@@ -98,25 +98,8 @@ function oldStage(l: (typeof levels)[number], variant: number | null): Generated
  * model reads a few steps of it. No level leaves the test for that: such a one is PLAYED, by the typical bot and by the quick one, and held to the same seconds
  */
 const outAndHome = (l: (typeof levels)[number]): boolean => !!DIRECT_LEVELS[l.id] && l.travel === 'up' && l.objectiveType !== 'ascent';
-/**
- * and it knows a floor, a hop, a climb and an animal: of a stone that answers, a head he rides, a carving, a friend's floor it knows nothing (it read 7-8 as 16 s, and 7-1 as none at all).
- * From World 7 on every level laid by hand is PLAYED too, in its own place, by the bots or its owner's hand (tools/inspect/wayPace.ts timeOf, wayHands.ts), and held to the same seconds
- */
-const isPlayed = (l: (typeof levels)[number]): boolean => outAndHome(l) || byHand(l);
-const byHand = (l: (typeof levels)[number]): boolean => !!DIRECT_LEVELS[l.id] && l.worldIndex >= 7;
-const PLAYED = new Map<string, number>();
 /** in a process of its own: the bots bring a page with them (headlessDom.ts), and with a page the level list hands this file other stages */
 function playedSeconds(id: string, bot: 'middle' | 'expert'): number {
-  const had = PLAYED.get(`${id} ${bot}`), t = had ?? played(id, bot);
-  PLAYED.set(`${id} ${bot}`, t);
-  return t;
-}
-function played(id: string, bot: 'middle' | 'expert'): number {
-  if (byHand(levels.find((l) => l.id === id)!)) {
-    const r = spawnSync(process.execPath, ['--import', 'tsx', fileURLToPath(new URL('../../tools/inspect/wayPace.ts', import.meta.url)), '--stage', id, '--time', bot === 'expert' ? 'quick' : 'typical'], { encoding: 'utf8', maxBuffer: 1 << 26 });
-    const row = r.stdout.split('\n').find((l) => l.startsWith('{')), q = row ? (JSON.parse(row) as { out: boolean; time: number }) : undefined;
-    return q?.out ? q.time : NaN;
-  }
   const r = spawnSync(process.execPath, ['--import', 'tsx', fileURLToPath(new URL('../../tools/inspect/castBots.ts', import.meta.url)), '--stage', id, '--bots', bot, '--setting', 'normal', '--seeds', '1', '--input', 'touch', '--json'], { encoding: 'utf8', maxBuffer: 1 << 26 });
   const row = r.stdout.split('\n').find((l) => l.startsWith('{')), q = row ? (JSON.parse(row) as { end: string; rescues: number; time: number }) : undefined;
   return q?.end === 'shrine' && !q.rescues ? q.time : NaN;
@@ -125,7 +108,7 @@ function played(id: string, bot: 'middle' | 'expert'): number {
 test('every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s (all 100 stages, several layouts)', () => {
   const bad: string[] = [];
   for (const l of levels) {
-    if (isPlayed(l)) {
+    if (outAndHome(l)) {
       const t = playedSeconds(l.id, 'middle'), f = playedSeconds(l.id, 'expert');
       if (!(t >= FLOOR_TYPICAL)) bad.push(`${l.id} played: typical ${t.toFixed(0)} s`);
       if (!(f >= FLOOR_FAST)) bad.push(`${l.id} played: fast ${f.toFixed(0)} s`);
@@ -203,7 +186,7 @@ function playedWorlds(): Array<Array<Timed & { id: string }>> {
     const all = generateAllLevels().filter((l) => l.objectiveType !== 'boss_lair' && !l.secret);
     return Array.from({ length: 10 }, (_, i) => all.filter((l) => l.worldIndex === i + 1).map((l) => {
       const st = stage(l, null);
-      return builtOnGen2(l) ? { id: l.id, gen2: true, t: gen2Model(st, MODEL_TYPICAL) } : { id: l.id, gen2: false, t: isPlayed(l) ? playedSeconds(l.id, 'middle') : modelPlayed(st, MODEL_TYPICAL) };
+      return builtOnGen2(l) ? { id: l.id, gen2: true, t: gen2Model(st, MODEL_TYPICAL) } : { id: l.id, gen2: false, t: outAndHome(l) ? playedSeconds(l.id, 'middle') : modelPlayed(st, MODEL_TYPICAL) };
     }));
   }));
 }
@@ -295,8 +278,7 @@ test('ascents take at least two minutes and ten seconds from World 1 on, and eve
       const s = stage(l, v);
       const res = validateStage(s);
       assert.equal(res.ok, true, `${l.id}@${v}: ${res.errors.slice(0, 3).join('; ')}`);
-      const t = byHand(l) ? playedSeconds(l.id, 'middle') : modelStage(s, MODEL_TYPICAL).total;
-      assert.ok(t >= 130, `${l.id}@${v}: climbs in ${t.toFixed(0)} s`);
+      assert.ok(modelStage(s, MODEL_TYPICAL).total >= 130, `${l.id}@${v}: climbs in ${modelStage(s, MODEL_TYPICAL).total.toFixed(0)} s`);
     }
   }
 });
@@ -489,13 +471,6 @@ test('a slit between a tree and a stump, where he has no room to stand, is no la
   assert.ok(was <= 2 && now > 2, `${s.config.id}: ${was} narrow landings, and ${now} with its ${slits(s).length} slits opened`);
 });
 
-test("the bare ledges between two shafts of a hall are where he waits for a hand, no narrow landings; the same ledges with no hall about them are (planted: the hall's row taken off)", () => {
-  const s = horizontal.filter((l) => DIRECT_LEVELS[l.id]).map((l) => stage(l, null)).find((q) => q.golemHalls?.length);
-  assert.ok(s, 'a level with halls');
-  const was = measureStage(s).narrowLandings, now = measureStage({ ...s, golemHalls: undefined }).narrowLandings;
-  assert.ok(was <= 2 && now > 2, `${s.config.id}: ${was} narrow landings, and ${now} without its halls`);
-});
-
 test('checkpoints stand 900 to 1900 px apart (the first at least 700 px from the start)', () => {
   const gaps: number[] = [];
   for (const l of oldGen) {
@@ -576,11 +551,10 @@ test('a row or an arc of flowers is one species', () => {
   assert.ok(mixed / pairs < 0.03, `${mixed} of ${pairs} neighbours in a row differ in species`);
 });
 
-// (every animal with a card in the journal, and its world: journalMet.test.ts)
-test('the animals of the stages turn up in them', () => {
+test('every kind of animal the game defines turns up in the stages (the frog too: the Naturalist badge needs it)', () => {
   const seen = new Set<string>();
   for (const l of horizontal) for (const e of stage(l, null).enemies) seen.add(e.type);
-  for (const t of ['ocelot', 'jaguar', 'boa', 'caiman', 'tayra', 'snake', 'eagle', 'harpy']) assert.ok(seen.has(t), `${t} never spawns`);
+  for (const t of ['ocelot', 'jaguar', 'boa', 'caiman', 'tayra', 'snake', 'eagle', 'harpy', 'frog']) assert.ok(seen.has(t), `${t} never spawns`);
 });
 
 // ---- the generator itself --------------------------------------------------------------------------------------------------------------

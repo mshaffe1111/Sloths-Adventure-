@@ -58,38 +58,6 @@ export function stepHour(row: readonly HourStop[], st: HourState, x: number, dt:
   return { s, pair: p, two: p < last && x >= row[p + 1].x - overOf(row, p + 1) - HOURS.ahead };
 }
 
-/**
- * THE HOUR TURNS AT A MOMENT (SCOUT-W6, 12-24; the lead for 7-4: "rain to noon at the moment he comes out, not at a place; it must hold after a put-back and never flash"). For a level that
- * goes over its own x again and again, down through its halls and up to the light. Once he has been well below `over` and climbs past it, the hour passes to `set` in `s` seconds, by the game's
- * own clock, and stays: a put-back or a walk back down leaves it as it is, only the level begun anew begins in the first. The two backdrops are two whole paintings, one laid over the other.
- * What is baked stands in the hour he sees it in: above `from` in the first, below `to` in the new one, and smooth between them.
- */
-export interface HourOut { set: string; /** px, the line his feet climb past */ over: number; /** what is baked passes over between these two, px down */ from: number; to: number; /** seconds */ s?: number }
-export interface OutState { been: boolean; k: number }
-export const HOUR_OUT_S = 2.6;
-/** he has to have stood so far below the line first (px) */
-export const HOUR_OUT_DEEP = 200;
-export const newOut = (): OutState => ({ been: false, k: 0 });
-/** a frame of it: `foot` where he stands */
-export function stepOut(out: HourOut, st: OutState, foot: number, dt: number): OutState {
-  const been = st.been || foot > out.over + HOUR_OUT_DEEP;
-  return { been, k: st.k > 0 || (been && foot < out.over) ? Math.min(1, st.k + dt / (out.s ?? HOUR_OUT_S)) : 0 };
-}
-/** how far the picture has passed, smooth at both ends */
-export const outShown = (k: number): number => k * k * (3 - 2 * k);
-/** the hour what is baked at a height stands in */
-export function outAt(own: string, out: HourOut, y: number | undefined): SkyHour { return y === undefined || y <= out.from ? SKY_HOURS[own] : mixHours(own, out.set, outShown(Math.min(1, (y - out.from) / (out.to - out.from)))); }
-export function outFaults(out: HourOut, own: string | null, height: number): string[] {
-  const no: string[] = [];
-  if (own === null || !SKY_HOURS[own]) no.push('the level plays in no hour of its own');
-  if (!SKY_HOURS[out.set]) no.push(`no hour '${out.set}'`);
-  if (own === out.set) no.push(`'${out.set}' is the hour it begins in`);
-  if (out.over <= 0 || out.over + HOUR_OUT_DEEP >= height) no.push(`its line (${out.over}) is outside the level (0..${height}), or nothing lies ${HOUR_OUT_DEEP} px under it`);
-  if (!(out.from < out.to && out.from >= 0 && out.to <= height)) no.push(`what is baked passes over from ${out.from} to ${out.to}`);
-  if ((out.s ?? HOUR_OUT_S) < 1.7) no.push('under 1.7 s he sees a switch');
-  return no;
-}
-
 /** what is wrong with a row (none: it may be laid). `own`: the set the level plays in (null: a toy) */
 export function hourFaults(row: readonly HourStop[], own: string | null, width: number): string[] {
   const out: string[] = [];

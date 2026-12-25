@@ -205,7 +205,7 @@ export class PlankPiece implements StagePiece {
         else poses.push({ ...plankAt(p, i, w.s, w.at, w.load), down: -1, loose: false });
       }
       for (const e of w.ends) if (e.by === 'liana') this.liana(ctx, e.x, p.y + 4, Math.max(e.up, v.y - 20), p);
-      if (gone) this.brokenEnds(ctx, w); else this.rope(ctx, w, poses, 1);
+      if (gone) this.ends(ctx, w); else this.rope(ctx, w, poses, 1);
       poses.forEach((q, i) => { if (q.a > 0.01 && q.x > x0 && q.x < x1) this.plank(ctx, p, i, q, p.width / n); });
       if (!gone) this.rope(ctx, w, poses, 21);
       for (const e of w.ends) if (e.by === 'post') this.post(ctx, e.x, p.y, w.below);
@@ -281,7 +281,7 @@ export class PlankPiece implements StagePiece {
     ctx.strokeStyle = '#b89f76'; ctx.lineWidth = 3; ctx.stroke();
   }
   /** what is left: two rope ends at each side, swung down and hanging */
-  private brokenEnds(ctx: CanvasRenderingContext2D, w: WalkNow) {
+  private ends(ctx: CanvasRenderingContext2D, w: WalkNow) {
     const p = w.p, t = w.broke;
     if (p.ropes !== undefined) {
       // (the very rope it hung on, one at each side)

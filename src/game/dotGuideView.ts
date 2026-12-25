@@ -134,8 +134,7 @@ export interface GuideView {
   dotAway?: boolean;
   /** 7-4's slide (w7SlideRun.ts): the view is behind Pokey's back, and no story aside covers the flume ahead */
   slide?: boolean;
-  /** the stage names its places and the lost watch helps (lostWatch.ts, ENG-37B): the back-and-forth stuck watch keeps quiet (one voice); so it does where a piece
-   *  helps him itself (StagePiece.helps) */
+  /** the stage names its places and the lost watch helps (lostWatch.ts, ENG-37B): the back-and-forth stuck watch keeps quiet (one voice) */
   lostWatch?: boolean;
   levelH: number;
   enemies: readonly GuideEnemy[];

@@ -348,12 +348,3 @@ test('R-165.487: the eased line is the mean wherever the mean already eases, and
   assert.equal(Math.round(line(400)[0]), Math.round(meanLine(st, 400) - 0.55 * 900));
   assert.equal(Math.round(line(4600)[0]), Math.round(meanLine(st, 4600) - 0.55 * 900));
 });
-
-// (ENG-W6MUD, 12-24: 7-6's fallen lintels, 104 x 54: under their carved stone the code terrain drew a flat pillar, which this gate caught. The engine leaves court stone out of what terrain draws; the bare block stays RED)
-test("old court stone is its own piece's to draw, at any height; the same block without its stone draws as code", async () => {
-  const { isCourt } = await import('../../src/game/courtKind.ts'), { planStage } = await import('../../src/game/platformPlan.ts'), { lookFor } = await import('../../src/game/scenery.ts');
-  const p = { id: 1, x: 500, y: 900, width: 104, height: 54, type: 'solid', style: 'moss_stone' } as Platform, f = { painted: new Set<number>(), plan: planStage([p], 7, 1), look: lookFor(7), rivers: false };
-  assert.ok(CODE_TERRAIN.has(footingOf(p, f).drawn), footingOf(p, f).drawn);
-  for (const stone of ['court', 'fallen'] as const) { assert.ok(isCourt({ stone })); assert.equal(footingOf({ ...p, stone }, f).drawn, 'own art (court stone)'); }
-  assert.ok(!isCourt({ stone: 'terrace' }) && !isCourt({}));
-});

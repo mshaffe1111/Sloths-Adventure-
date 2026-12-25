@@ -9,7 +9,7 @@ import type { VeilLight } from '../lightField.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Vine } from '../types.ts';
 import { MANGROVE_DARK } from '../mangroveDark.ts';
-import { ROOF_SOLID, drawCanopy, drawDeep, drawEarth, drawLip, drawNoon, drawRoof, drawRoofVine, drawShade, drawStays, drawTail, drawTie, drawWarmth, stampLean, stampRoof, stampWho, warmRoof } from '../roofLeafArt.ts';
+import { ROOF_SOLID, drawCanopy, drawDeep, drawEarth, drawNoon, drawRoof, drawRoofVine, drawShade, drawStays, drawTail, drawTie, drawWarmth, stampLean, stampRoof, stampWho, warmRoof } from '../roofLeafArt.ts';
 import { goesAt, HAUL_ROOM, holds, holdsFor, jerk, leafBack, leafLight, leafNew, leafStep, PULL, pullAt, ROOF, ROOF_MOMENTS, sunk, tug, type InDark, type LeafNow, type RoofLeaf, type Who } from '../roofLeaf.ts';
 import { LIGHT } from '../waterLight.ts';
 import { BELL_RANG } from '../lunchBell.ts';
@@ -126,7 +126,7 @@ export class RoofLeafPiece implements StagePiece {
       if (v.roof?.tugs) { v.roof.tugs = 0; if (held) { tug(s); sound.playVineGrab(); host.shake(0.06); } else if (hung && r.kind !== 'stuck' && s.k >= ROOF.keeps) this.kept = i; }
       // (the roof is open: every leaf in it goes with the last one, and stays; ALL BUT ONE, which shakes when he is there to see it, and holds)
       if (r.kind === 'shut') {
-        if (near && ((noonIs && this.shook > STAYS.again) || (hung && this.hung !== i))) { this.shook = 0; sound.playKnock(); host.shake(0.08); if (noonIs) this.moment(ROOF_MOMENTS.stays, host, r.id); }
+        if (near && ((noonIs && this.shook > STAYS.again) || (hung && this.hung !== i))) { this.shook = 0; sound.playRock(); host.shake(0.08); if (noonIs) this.moment(ROOF_MOMENTS.stays, host, r.id); }
         // (the first time, it is brought into the picture, either way he holds the phone)
         if (noonIs && near && !hung && this.said.has(ROOF_MOMENTS.stays) && !this.shown) { host.frame({ x0: Math.min(p.x - 60, r.vine.x - 90), x1: Math.max(p.x + 60, r.light.x + 90), y0: r.vine.top - 110, y1: p.y + 50 }); if (this.shook > STAYS.shakes + 0.8) this.shown = true; }
       } else if (noonIs) s.done = true;
@@ -147,7 +147,7 @@ export class RoofLeafPiece implements StagePiece {
         if (was < 1 && s.k >= 1) this.moment(s.done ? ROOF_MOMENTS.noon : ROOF_MOMENTS.open, host, r.id);
         if (was > 0 && s.k <= 0) this.moment(ROOF_MOMENTS.shut, host, r.id);
       }
-      if (!held && holds(s)) { this.moment(ROOF_MOMENTS.stuck, host, r.id); host.shake(0.14); sound.playKnock(); }
+      if (!held && holds(s)) { this.moment(ROOF_MOMENTS.stuck, host, r.id); host.shake(0.14); sound.playRock(); }
       if (held) {
         // (each one who comes is heard)
         pullers.forEach((who, n) => { if (t0 < pullAt(n) && s.pullT >= pullAt(n)) { if (who === 'firefly') sound.playVineGrab(); else sound.playSplash(who === 'manatee' ? 0 : 2); } });
@@ -255,11 +255,6 @@ export class RoofLeafPiece implements StagePiece {
       const lift = LIFT * this.warm * this.warm * (3 - 2 * this.warm);
       if (this.warm > 0) { const i = this.leaves.findIndex((r) => r.kind === 'stuck'); if (i >= 0) drawNoon(ctx, this.leaves[i].light.x, Math.max(y0, this.leaves[i].vine.top - lift - 40), this.leaves[i].waterY, this.warm, x0, x1); }
       for (const q of this.roof) if (q.b > x0 && q.a < x1 && q.y - lift + 34 > y0) drawCanopy(ctx, Math.max(q.a, x0 - 20), Math.min(q.b, x1 + 20), q.y - lift, y0 - 20);
-      // (where one hangs lower than the next, leaves hang over the step: it was a straight cut down through the roof, plain to see beside the bright shaft, x 15,892)
-      for (let i = 1; i < this.roof.length; i++) {
-        const l = this.roof[i - 1], r = this.roof[i], low = Math.max(l.y, r.y) - lift;
-        if (Math.abs(l.y - r.y) > 2 && seen(r.a, 140, low - 526, low + 44)) drawLip(ctx, r.a, low, l.y > r.y ? 1 : -1);
-      }
       this.leaves.forEach((r, i) => {
         const s = this.now[i], stays = r.kind === 'shut', k = s.k + jerk(s) + (stays ? this.rattle(t) * 0.018 : 0), top = r.vine.top - (stays ? 0 : lift), jog = stays ? this.rattle(t) * 4 : 0;
         // (the dark still under the one that stays shut: behind its leaves and its vine)
