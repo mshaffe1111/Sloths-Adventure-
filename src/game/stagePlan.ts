@@ -202,7 +202,7 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     S('vine_runner', 'Next Branch', 'Next branch, then the one after.'),
     S('sprint', 'Glide by Moonlight', 'Glide from tree to tree by moonlight.'),
     // (direct/level87.ts: it ends by itself, when Dot is in bed with the seven)
-    { ...S('stealth', 'The Tallest Tree', 'Get the little sleepwalkers home to bed.'), travel: 'stay', end: 'get them all to\u00a0bed', untimed: true, noTrail: true, asides: false },
+    { ...S('stealth', 'The Tallest Tree', 'Get the little sleepwalkers home to bed.'), travel: 'stay', end: 'get them to\u00a0bed', untimed: true, noTrail: true, asides: false },
     S('purge', 'Night Hunters', 'Drive off the night hunters.'),
     S('gauntlet', "Monarch's Wood", "Fight through the Monarch's wood and reach the shrine."),
   ],

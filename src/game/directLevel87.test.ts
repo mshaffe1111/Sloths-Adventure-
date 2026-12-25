@@ -16,7 +16,7 @@ for (const s of ['normal', 'easy'] as const) test(`${s}: the level is the painte
   assert.deepEqual(JSON.parse(JSON.stringify(LEVEL_87.layouts[0][s])), JSON.parse(JSON.stringify(sleepPainted('level', s))));
 });
 test('no door is asked for and nothing is counted: it ends by itself, and its card says what he is here for', () => {
-  const c = levelConfig('8-7'), st = generateStage(c, 'normal'); assert.equal(st.endsSelf, true); assert.equal(st.collectibles.some((q) => q.type === 'exit_totem'), false); assert.equal(c.targetCount, 1); assert.equal(goalInfo(c).line, 'This stage: get them all to\u00a0bed'); assert.equal(c.noTrail, true);
+  const c = levelConfig('8-7'), st = generateStage(c, 'normal'); assert.equal(st.endsSelf, true); assert.equal(st.collectibles.some((q) => q.type === 'exit_totem'), false); assert.equal(c.targetCount, 1); assert.equal(goalInfo(c).line, 'This stage: get them to\u00a0bed'); assert.equal(c.noTrail, true);
 });
 test('no clock: the third star is for all seven brought home by him, however long it took', () => {
   const c = levelConfig('8-7'); assert.equal(c.timeLimit, 0);
