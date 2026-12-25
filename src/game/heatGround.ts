@@ -103,6 +103,8 @@ export function stepHeat(r: HeatRun, dt: number, him: { hot: boolean; cool: bool
     return 'cooled';
   }
   if (r.sits > 0) {
+    // (a jump that came in the same step: he drops back down first, and fans himself then)
+    if (!him.hot) return null;
     r.sits -= dt;
     r.heat = HEAT.up + (1 - HEAT.up) * Math.max(0, r.sits / HEAT.sit);
     if (r.sits > 0) return null;

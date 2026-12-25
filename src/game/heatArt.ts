@@ -182,7 +182,7 @@ export function hotFoot(heat: number, t: number): { up: number; foot: 0 | 1; tip
 }
 /** him while he is hot: on hot ground he hops, at the top he sits and fans himself, and he is pink whatever he does. False: he is drawn as ever */
 export function drawHotHim(ctx: G, p: PlayerState, r: HeatRun, onHot: boolean, t: number): boolean {
-  const pink = pinkOf(r), sits = r.sits > 0;
+  const pink = pinkOf(r), sits = r.sits > 0 && p.grounded;
   if (pink <= 0) return false;
   const c = own(), g = c.getContext('2d')!, dances = onHot && !sits && p.grounded && r.heat >= HEAT.hops, stands = Math.abs(p.vx) < HEAT.runs;
   const hop = dances ? hotFoot(r.heat, t) : null;

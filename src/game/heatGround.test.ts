@@ -118,13 +118,14 @@ test('a put-back leaves nothing said; a level that lays none may say `hot: []`; 
   const with_ = (hot: [] | undefined) => chairToy(HEAT_TOY, (s) => { const L = heatToyLayout(s); return { ...L, beats: L.beats.map((b) => ({ ...b, hot, cools: undefined })) }; }, 'normal').e as unknown as { pieceHost: Host };
   assert.ok(with_([]).pieceHost.heat!()); assert.equal(with_(undefined).pieceHost.heat!(), null);
 });
-test('a level\'s own piece may make each landing count: then hopping is no way over; it is lost in shade, and he never sits down in the air', () => {
+test('a level\'s own piece may make each landing count: then hopping is no way over; it is lost in shade, and a thumb on Jump never lifts him out of his seat', () => {
   const over = (by: number) => {
     let was = true;
     const { sim, piece } = said('normal', false, (h) => { const g = h.player.grounded; if (g && !was && h.heat!()!.isHot(h.player.x, h.player.y)) h.heat!()!.warmHim(by); was = g; }), h = T.hot[1];
     sim.stand(h.x0 + 20, h.y); let n = 0, air = 0;
-    while (n++ < 5 / DT) { sim.frame({ jump: true, press: sim.p.grounded }); if (piece.sits && !sim.p.grounded) air++; }
-    assert.equal(air, 0); return piece.log.filter((l) => l.what === 'sits').length;
+    while (n++ < 8 / DT) { sim.frame({ jump: true, press: sim.p.grounded }); if (piece.sits && !sim.p.grounded) air++; }
+    // (a jump in the very step he is too hot: a small hop, straight back down)
+    assert.ok(air * DT < 0.2, `${air} frames`); return piece.log.filter((l) => l.what === 'sits').length;
   };
   assert.equal(over(0), 0); assert.ok(over(0.26) >= 1);
   const { sim, piece } = toy('normal'); sim.stand(T.cools[0].x, T.hot[1].y); sim.frame({}); piece.warmHim(0.5); sim.frame({}); assert.equal(piece.heat, 0);

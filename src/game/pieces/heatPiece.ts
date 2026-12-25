@@ -67,11 +67,14 @@ export class HeatPiece implements StagePiece, HeatDoor {
     if (ev === 'cooled') { if (this.cools.some((c) => c.kind === 'puddle' && inCool(c, p.x, p.y, host.t))) sound.playSplash(2); sound.playHiss(1); host.moment?.(HEAT_MOMENTS.cooled); }
     if (ev === 'sits') { p.vx = 0; this.fans = 0; sound.playLand(0.5); host.moment?.(HEAT_MOMENTS.sat); }
     // (the leaf is heard three times while he fans)
+    if (r.sits > 0 && p.vy < 0) p.vy = 0;
     if (r.sits > 0) { const n = Math.floor(((HEAT.sit - r.sits) / HEAT.sit) * 4); if (n > this.fans) { this.fans = n; sound.playGlide(1); } }
     // (each foot that comes down on it, a small hiss)
     if (burns && r.heat >= HEAT.hops && r.sits <= 0) { const f = hotFoot(r.heat, host.t).foot; if (f !== this.foot && this.foot >= 0) sound.playHiss(0); this.foot = f; } else this.foot = -1;
   }
+  /** he sits: nothing his thumbs do reaches him (`stops` alone let a jump through, and he flew off sitting) */
   stops() { return this.run.sits > 0; }
+  holdsHim() { return this.run.sits > 0; }
   /** slower and slower on the ground (the engine asks); his jump is his own */
   footPace() { return paceOf(this.run); }
   respawn() { this.run = newHeatRun(); this.hot = false; this.foot = -1; this.show = null; this.wetSaid = false; this.adds = 0; for (const q of [this.hotSaid, this.coolSaid, this.hotNows, this.coolNows]) q.clear(); }
