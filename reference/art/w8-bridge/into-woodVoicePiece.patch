@@ -1,0 +1,29 @@
+--- a/src/game/pieces/woodVoicePiece.ts
++++ b/src/game/pieces/woodVoicePiece.ts
+@@ -6,6 +6,7 @@
+ import { skinOn } from '../sheetSkin.ts';
+ import { drawDotFrame, flyFrame } from '../dotSprite.ts';
+ import { drawBigOne, drawSlate, drawSlateMoth, drawSlateTrunk, lidFur, loadSlate } from '../slatePaint.ts';
++import { drawBridge, drawMossPillow, drawNightFlower, drawNightStem, loadBridge } from '../bridgePaint.ts';
+ import { sound } from '../audio.ts';
+ import { cubRun, drawCub, drawCubFace, loadCubs, type CubPose } from '../cubsPaint.ts';
+ import { WATCH, SNORES, Wood, WOOD, type Elder, type Kid, type Moth, type Word, type WoodEvent, type WoodRow } from '../woodVoice.ts';
+@@ -153,6 +154,8 @@
+     // (a push gets no one off the flower, but it is answered: he swings that way, and back when it is over)
+     const W = WOOD.bloom.sway, D = this.sway, way = host.steer ?? 0; D.v += ((way * W.far - D.x) * W.pull - D.v * W.calm) / 30; D.x = Math.max(-W.most, Math.min(W.most, D.x + D.v / 30));
+     p.x += (B.x + D.x - p.x) * (this.wood.hang!.t < 0.4 ? 0.3 : 0.8); p.y += (f - Math.abs(D.x) * 0.16 - p.y) * 0.3; p.vx = p.vy = 0; p.grounded = false; return true; }
++  /** in paint he is the bridge himself: both paws on the flower, a foot on each bank */
++  drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean { const B = this.wood.hang?.at, p = host.player; return !!B && skinOn() && drawBridge(ctx, p.x, p.y, B.hole, B.floor, this.nod); }
+   /** a tap is his voice */
+   takesTap(want: 'punch' | 'kick' | 'mega') { if (want === 'punch') this.taps++; }
+   respawn() { this.taps = 0; this.swing = null; }
+@@ -167,7 +170,8 @@
+       for (const q of this.row.pillows ?? []) this.pillow(ctx, q); this.row.kids.forEach((k) => { if (k.asleep) this.pillow(ctx, k.x); });
+       for (const l of this.row.leaves) { ctx.fillStyle = C.leaf; ctx.beginPath(); ctx.ellipse(l.x, l.floor + 2, 46, 11, 0, 0, 7); ctx.fill(); }
+       } const D = this.row.door; if (!paint) { ctx.fillStyle = C.door; ctx.strokeStyle = C.ink; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(D.x - 28, D.floor); ctx.lineTo(D.x - 28, D.floor - 46); ctx.arc(D.x, D.floor - 46, 28, Math.PI, 0); ctx.lineTo(D.x + 28, D.floor); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+-      for (const B of this.row.blooms ?? []) { const mine = W.hang?.at === B, bx = B.x + (mine ? this.sway.x : 0);
++      if (paint) { for (const q of this.row.pillows ?? []) drawMossPillow(ctx, q, D.floor); this.row.kids.forEach((k) => { if (k.asleep) drawMossPillow(ctx, k.x, D.floor); }); }
++      for (const B of this.row.blooms ?? []) { const mine = W.hang?.at === B, bx = B.x + (mine ? this.sway.x : 0); if (paint && loadBridge()) { const y = B.y + (mine ? p.y - B.floor : 0); /* (it gives with him) */ drawNightStem(ctx, B.x, Math.max(B.y - 1200, v.y - 60), bx, y); drawNightFlower(ctx, bx, y, mine, -(bx - B.x) * 0.006); continue; }
+         ctx.strokeStyle = paint ? '#6f7d9b' : '#4f8a45'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(B.x, B.y - 1200); ctx.lineTo(B.x, B.y - 420); ctx.quadraticCurveTo(B.x, B.y - 180, bx, B.y); ctx.stroke(); ctx.lineWidth = 3; ctx.strokeStyle = C.ink; const open = mine ? 1 : 0.72;
+         if (paint) { // (a night bloom, hanging: the far petals first, the near one last; pale as mist, violet at the calyx)
+           for (const n of [-2, 2, -1, 1, 0]) { ctx.save(); ctx.translate(bx, B.y); ctx.rotate(n * 0.5 * open - (bx - B.x) * 0.006); const g = ctx.createLinearGradient(0, -6, 0, 58), near = 1 - Math.abs(n) * 0.09; g.addColorStop(0, '#9d8fc4'); g.addColorStop(0.35, n ? '#ddd3ee' : '#efe8f8'); g.addColorStop(1, n % 2 ? '#f0e6f6' : '#fffafd'); ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.strokeStyle = '#6a6393'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(0, -6); ctx.bezierCurveTo(17 * near, 6, 18 * near, 38, 0, 58 * near); ctx.bezierCurveTo(-18 * near, 38, -17 * near, 6, 0, -6); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.strokeStyle = 'rgba(140,125,185,0.45)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(0, 4); ctx.lineTo(0, 46 * near); ctx.stroke(); ctx.restore(); }
