@@ -20,16 +20,16 @@ export class WoodVoicePiece implements StagePiece {
     this.wood.meet(Math.min(host.view.x, p.x - 210), Math.max(host.view.x + host.view.w, p.x + 210), dt); /* (in the picture, or right beside him) */ for (; this.taps > 0; this.taps--) out.push(...this.wood.tap(p));
     this.shoved = Math.max(0, this.shoved - dt);
     out.push(...this.wood.step(dt, { x: p.x, y: p.y, vy: p.vy, grounded: p.grounded, held: !!host.steer, twice: !!p.isDoubleJumping }, host.platforms));
-    const H = this.wood.hang; /* (his eyes close when the moth has sat down on the flower, so both are seen; without one, after a while) */ const shut = !!H && (this.lids > 0 || H.t > 3.5 || this.wood.moths.some((m) => m.at === 'looks' && m.t > 0.5 && Math.abs(m.x - p.x) < 60)); this.lids = shut ? Math.min(0.8, this.lids + dt * 0.24) : Math.max(0, this.lids - dt * 2); /* (only when he is awake again and stands: never while his eyes are shut) */ if (this.wood.kids.every((k) => k.mode === 'home') && !H && this.lids <= 0 && (this.over > 0 || p.grounded)) this.over += dt;
+    const H = this.wood.hang; /* (his eyes close when the moth has sat down on the flower, so both are seen; without one, after a while) */ /* (all over: his eyes open by themselves, and he may let go) */ const over = !!H && this.wood.kids.every((k) => k.mode === 'home' || k.x > H.at.hole[1]), shut = !!H && !over && (this.lids > 0 || H.t > 3.5 || this.wood.moths.some((m) => m.at === 'looks' && m.t > 0.5 && Math.abs(m.x - p.x) < 60)); this.lids = shut ? Math.min(0.8, this.lids + dt * 0.24) : Math.max(0, this.lids - dt * 2); /* (only when he is awake again and stands: never while his eyes are shut) */ if (this.wood.kids.every((k) => k.mode === 'home') && !H && this.lids <= 0 && (this.over > 0 || p.grounded)) this.over += dt;
     // (nobody goes out by the big door while one of them is still in the wood: he stops, turns round by himself, and calls once)
     const O = this.row.out; if (O !== undefined && p.x > O - 1 && Math.abs(p.y - this.row.door.floor) < 260 && this.missing().length) { p.x = Math.min(p.x, O); p.vx = Math.min(0, p.vx); if (p.grounded) { p.facing = -1; if (!this.asked) { this.asked = true; this.taps++; } this.waits = 2.4; this.lost = this.missing(); } }
     if (p.grounded || this.wood.hang) this.waits = Math.max(0, this.waits - dt); /* (pushed off while he reads it: it stays till he stands again) */ if (O !== undefined && p.x < O - 240) this.asked = false;
     for (const e of out) {
       if (e.what === 'shoved') { const side = p.x < e.x ? -1 : 1; p.x = e.x + side * 72; if (p.vx * side < 0) p.vx = 0; if (this.shoved > 0) continue; this.shoved = 0.8; this.wood.push(); host.toss?.(300, (p.x < e.x ? -1 : 1) * 420); sound.playWhoosh(); this.log.push({ ...e, t: host.t }); continue; }
       this.log.push({ ...e, t: host.t });
-      if (e.what === 'call') { sound.playPuzzle('press'); const v = this.seen, far = this.missing().filter((k) => k.seen >= WOOD.word.meets && k.mode === 'sits' && !k.asleep && k.hm > 0 && (k.x < v.x0 || k.x > v.x1)); if (far.length && this.waits < 0.5) { this.waits = 1.6; this.lost = far; } } // (called, and somebody is too far off: who, and which way)
+      if (e.what === 'call') { if (H) this.lids = Math.max(0, this.lids - 0.32); /* (his own call keeps him awake) */ sound.playPuzzle('press'); const v = this.seen, far = this.missing().filter((k) => k.seen >= WOOD.word.meets && k.mode === 'sits' && !k.asleep && k.hm > 0 && (k.x < v.x0 || k.x > v.x1)); if (far.length && this.waits < 0.5) { this.waits = 1.6; this.lost = far; } } // (called, and somebody is too far off: who, and which way)
       else if (e.what === 'hangs') { sound.playPuzzle('press'); p.facing = 1; }
-      else if (e.what === 'slips') { const B = this.row.bloom!; if (this.wood.kids.every((k) => k.mode === 'home' || k.x > B.hole[1] - 4)) host.toss?.(430, 330); sound.playWhoosh(); } // (they are all over: he swings himself across after them)
+      else if (e.what === 'slips') { const B = this.row.blooms!.find((q) => q.x === e.x)!; if (this.wood.kids.every((k) => k.mode === 'home' || k.x > B.hole[1] - 4)) host.toss?.(430, Math.max(330, (B.hole[1] - B.x + 60) / 0.42)); sound.playWhoosh(); } // (they are all over: he swings himself across after them)
       else if (e.what === 'dropped') sound.playCrumble();
       else if (e.what === 'mumbles') sound.playHeadSnore?.(0, 0.4);
       else if (e.what === 'word') { sound.playStoneSigh(); host.shake(0.1); }
@@ -47,10 +47,12 @@ export class WoodVoicePiece implements StagePiece {
   /** the marks at the picture's edge stand one over the other, the nearest lowest */
   private edge(k: Kid, side: number): number { const v = this.seen; return this.wood.kids.filter((q) => q !== k && q.mode !== 'home' && q.seen >= WOOD.word.meets && (side < 0 ? q.x < v.x0 && q.x > k.x : q.x > v.x1 && q.x < k.x)).length; }
   private seen = { x0: 0, x1: 0 };
+  /** where he is a pillow they are seen before him, not behind */
+  private overHim(k: Kid) { const B = this.wood.hang?.at; return !!B?.pillow && k.x > B.hole[0] && k.x < B.hole[1]; }
   /** who is still out in the wood */
   private missing() { return this.wood.kids.filter((k) => k.mode !== 'home'); }
   /** he hangs from the bloom */
-  places(host: PieceHost) { const B = this.row.bloom; if (!this.wood.hang || !B) return false; const p = host.player; const f = B.y + WOOD.bloom.feet; p.x += (B.x - p.x) * 0.3; p.y += (f - p.y) * 0.3; p.vx = p.vy = 0; p.grounded = false; return true; }
+  places(host: PieceHost) { const B = this.wood.hang?.at; if (!B) return false; const p = host.player; const f = B.y + WOOD.bloom.feet; p.x += (B.x - p.x) * 0.3; p.y += (f - p.y) * 0.3; p.vx = p.vy = 0; p.grounded = false; return true; }
   /** a tap is his voice */
   takesTap(want: 'punch' | 'kick' | 'mega') { if (want === 'punch') this.taps++; }
   respawn() { this.taps = 0; }
@@ -64,17 +66,17 @@ export class WoodVoicePiece implements StagePiece {
       W.moths.forEach((m, i) => { const h = W.kind(i) ? (this.row.hollows ?? []).filter((q) => q < m.row.x).sort((a, b) => b - a)[0] : undefined; if (h === undefined) return; const y = Math.max(W.bough(h, m.row.floor), m.row.floor - 400), g = ctx.createLinearGradient(0, y - 700, 0, y); g.addColorStop(0, 'rgba(255,244,196,0)'); g.addColorStop(1, `rgba(255,244,196,${0.62 + 0.1 * Math.sin(host.t * 2)})`); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(h - 24, y - 700); ctx.lineTo(h + 24, y - 700); ctx.lineTo(h + 52, y); ctx.lineTo(h - 52, y); ctx.fill(); ctx.fillStyle = 'rgba(255,244,196,0.95)'; ctx.beginPath(); ctx.ellipse(h, y + 1, 46, 6, 0, 0, 7); ctx.fill(); });
       for (const l of this.row.leaves) { ctx.fillStyle = C.leaf; ctx.beginPath(); ctx.ellipse(l.x, l.floor + 2, 46, 11, 0, 0, 7); ctx.fill(); }
       const D = this.row.door; ctx.fillStyle = C.door; ctx.strokeStyle = C.ink; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(D.x - 28, D.floor); ctx.lineTo(D.x - 28, D.floor - 46); ctx.arc(D.x, D.floor - 46, 28, Math.PI, 0); ctx.lineTo(D.x + 28, D.floor); ctx.closePath(); ctx.fill(); ctx.stroke();
-      const B = this.row.bloom; if (B) {
-        ctx.strokeStyle = '#4f8a45'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(B.x, B.y - 1200); ctx.lineTo(B.x, B.y); ctx.stroke(); ctx.lineWidth = 3; ctx.strokeStyle = C.ink; const open = W.hang ? 1 : 0.72;
+      for (const B of this.row.blooms ?? []) { const mine = W.hang?.at === B;
+        ctx.strokeStyle = '#4f8a45'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(B.x, B.y - 1200); ctx.lineTo(B.x, B.y); ctx.stroke(); ctx.lineWidth = 3; ctx.strokeStyle = C.ink; const open = mine ? 1 : 0.72;
         for (let i = -2; i <= 2; i++) { ctx.save(); ctx.translate(B.x, B.y); ctx.rotate(i * 0.5 * open); ctx.fillStyle = i % 2 ? '#f3dcf0' : '#fdf3fb'; ctx.beginPath(); ctx.ellipse(0, 24, 13, 32, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }
         // (he is their bridge: his arms go up to the bloom, and he is as long as the hole is wide)
-        if (W.hang) { ctx.strokeStyle = '#9a5f38'; ctx.lineWidth = 15; ctx.beginPath(); ctx.moveTo(p.x - 7, B.y + 40); ctx.lineTo(p.x - 9, p.y - 52); ctx.moveTo(p.x + 7, B.y + 40); ctx.lineTo(p.x + 9, p.y - 52); ctx.stroke(); ctx.lineWidth = 19; ctx.beginPath(); ctx.moveTo(B.hole[0] - 6, B.floor + 11); ctx.quadraticCurveTo(B.x - 40, B.floor + 16, B.x, B.floor - 22); ctx.quadraticCurveTo(B.x + 40, B.floor + 16, B.hole[1] + 6, B.floor + 11); ctx.stroke(); }
+        if (mine) { ctx.strokeStyle = '#9a5f38'; ctx.lineWidth = 15; ctx.beginPath(); ctx.moveTo(p.x - 7, B.y + 40); ctx.lineTo(p.x - 9, p.y - 52); ctx.moveTo(p.x + 7, B.y + 40); ctx.lineTo(p.x + 9, p.y - 52); ctx.stroke(); ctx.lineWidth = 19; ctx.beginPath(); ctx.moveTo(B.hole[0] - 6, B.floor + 11); ctx.quadraticCurveTo(B.x - 40, B.floor + 16, B.x, B.floor - 22); ctx.quadraticCurveTo(B.x + 40, B.floor + 16, B.hole[1] + 6, B.floor + 11); ctx.stroke(); }
       }
-      for (const m of W.moths) this.moth(ctx, m, host.t); for (const k of W.kids) if (k.mode !== 'home' && !(k.soft > 0)) this.kid(ctx, k, host.t, W.calls === 0, p.x);
+      for (const m of W.moths) this.moth(ctx, m, host.t); for (const k of W.kids) if (k.mode !== 'home' && !this.overHim(k) && !(k.soft > 0)) this.kid(ctx, k, host.t, W.calls === 0, p.x);
       // (at the little door it waves till nobody looks)
       for (const k of W.kids) if (k.mode === 'home') { ctx.fillStyle = C.come; ctx.beginPath(); ctx.arc(D.x, D.floor - 20, 13, 0, 7); ctx.fill(); }
     } else if (layer === 'front') {
-      for (const k of W.kids) if (k.soft > 0) this.kid(ctx, k, host.t, false, p.x); // (under his feet, and seen)
+      for (const k of W.kids) if (this.overHim(k) || k.soft > 0) this.kid(ctx, k, host.t, false, p.x); // (on his belly, and running over it: before him)
       // (Dot, asleep on his head: her mouth opens when she says it)
       const s = W.words.at(-1), warns = W.warns(p), stir = warns ? 1 : W.stirs * 0.5, says = (!!s?.dot && s.t < 0.7), x = p.x - p.facing * 4, y = p.y - 78 + Math.sin(host.t * 1.7) * 1.5; ctx.fillStyle = '#57b9c9'; ctx.strokeStyle = C.ink; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.ellipse(x, y, 17, 12, 0, 0, 7); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(x + p.facing * 5 - 4, y - 3); ctx.lineTo(x + p.facing * 5 + 4, y - 3); ctx.stroke(); ctx.fillStyle = C.ink; ctx.beginPath(); ctx.ellipse(x + p.facing * 11, y + 4, 3.5, says ? 5 : 1.2, 0, 0, 7); ctx.fill();
@@ -83,7 +85,7 @@ export class WoodVoicePiece implements StagePiece {
       for (const w of W.words) {
         const far = w.far, u = w.t / WOOD.word.stands; ctx.strokeStyle = w.dot ? '#57b9c9' : C.word; for (const lag of [0, 0.1, 0.2]) { const r = (w.t - lag) * (w.dot ? 1500 : 900); if (r > 0 && r < far) { ctx.globalAlpha = 0.95 * (1 - (r / far) ** 2); ctx.lineWidth = w.dot ? 7 : 4; ctx.beginPath(); ctx.arc(w.x, w.y - 40, r, 0, 7); ctx.stroke(); } }
         // (the word comes down on the place where it was said, and lies there: that is where they all go)
-        ctx.globalAlpha = Math.min(1, (1 - u) * 4); this.bubble(ctx, w.text, w.x, w.y - (w.y > W.row.door.floor ? 26 : 122) /* (over his head; hanging, that is where the flower is) */ - 60 * Math.max(0, 1 - w.t * 2.2) ** 2, !w.far ? 14 : w.dot ? 20 : 17, w.dot ? '#57b9c9' : C.word);
+        ctx.globalAlpha = Math.min(1, (1 - u) * 4); const hangs = w.y > W.row.door.floor; this.bubble(ctx, w.text, w.x - (hangs ? 78 : 0), w.y - (hangs ? 96 : 122) /* (over his head; hanging, that is where the flower is: beside it) */ - 60 * Math.max(0, 1 - w.t * 2.2) ** 2, !w.far ? 14 : w.dot ? 20 : 17, w.dot ? '#57b9c9' : C.word);
       } ctx.globalAlpha = 1;
     } else {
       // (who is out of the picture: a small mark at that edge)
@@ -95,7 +97,7 @@ export class WoodVoicePiece implements StagePiece {
     }
     if (layer === 'screen') {
       // (his eyes are closing, and he must not let go)
-      if (this.lids > 0) { const h = v.h * 0.5 * this.lids; ctx.fillStyle = 'rgba(20,18,30,0.93)'; const w = v.w; for (const top of [true, false]) { const y = top ? 0 : v.h; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); const e = top ? h * 0.5 : v.h - h * 0.8, mid = top ? h * 0.95 : v.h - h * 1.35; /* (more from below: what sits on the flower stays to be seen) */ ctx.lineTo(w, e); ctx.quadraticCurveTo(w / 2, mid, 0, e); ctx.closePath(); ctx.fill(); } }
+      if (this.lids > 0) { const h = v.h * 0.5 * this.lids; ctx.fillStyle = 'rgba(20,18,30,0.93)'; const w = v.w; for (const top of [true, false]) { const y = top ? 0 : v.h; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); /* (and never over her on his belly) */ const chest = p.y - v.y - 44, e = top ? Math.min(h * 0.5, chest - 60) : Math.max(v.h - h * 0.8, chest + 74), mid = top ? Math.min(h * 0.95, chest - 34) : Math.max(v.h - h * 1.35, chest + 58); /* (more from below: what sits on the flower stays to be seen) */ ctx.lineTo(w, e); ctx.quadraticCurveTo(w / 2, mid, 0, e); ctx.closePath(); ctx.fill(); } }
       // (they are home; and something enormous lands above, without a sound)
 if (this.over > GIANT.comes) {
         const q = Math.min(1, (this.over - GIANT.comes) / GIANT.down), u = q * q * (3 - 2 * q), x = v.w * 0.5, span = Math.max(v.w * 0.72, 430), top = -330 + 330 * u, low = Math.min(v.h * 0.42, 300);
@@ -114,19 +116,19 @@ if (this.over > GIANT.comes) {
   private pillow(ctx: CanvasRenderingContext2D, x: number) { const y = this.row.door.floor; ctx.fillStyle = '#8fb06a'; ctx.strokeStyle = C.ink; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x - 38, y + 1); ctx.quadraticCurveTo(x - 40, y - 17, x - 20, y - 14); ctx.quadraticCurveTo(x, y - 8, x + 20, y - 14); ctx.quadraticCurveTo(x + 40, y - 17, x + 38, y + 1); ctx.closePath(); ctx.fill(); ctx.stroke(); }
   /** curled up on her pillow; called, she only turns over */
   private asleep(ctx: CanvasRenderingContext2D, k: Kid, t: number, him: number) {
-    const breath = 1 + 0.05 * Math.sin(t * 1.8), soft = !k.trod && k.soft > 0, oof = (k.trod && k.since > WOOD.pillow.says - WOOD.pillow.oof) || k.soft > WOOD.pillow.soft - WOOD.pillow.oof, roll = !oof && k.turns > 0 ? Math.sin((1 - k.turns) * Math.PI) * 0.5 : 0; /* (somebody ran right over her: flat for a moment) */ ctx.save(); ctx.translate(k.x, k.y - 20); if (k.light) ctx.scale(0.86, 0.86); ctx.rotate(roll); ctx.strokeStyle = C.ink; ctx.lineWidth = 3; ctx.fillStyle = C.wait;
+    const breath = 1 + 0.05 * Math.sin(t * 1.8), soft = !k.trod && k.soft > 0, oof = (k.trod && k.since > WOOD.pillow.says - WOOD.pillow.oof) || k.soft > WOOD.pillow.soft - WOOD.pillow.oof, roll = !oof && k.turns > 0 ? Math.sin((1 - k.turns) * Math.PI) * 0.5 : 0; /* (somebody ran right over her: flat for a moment) */ const lap = this.wood.onHim(k) ? 10 : 0; /* (on his belly) */ ctx.save(); ctx.translate(k.x, k.y - 20 - lap); if (k.light) ctx.scale(0.86, 0.86); ctx.rotate(roll); ctx.strokeStyle = C.ink; ctx.lineWidth = 3; ctx.fillStyle = C.wait;
     // (and one ear goes up, toward the others: they are the ones)
     if (soft && !oof) { const q = this.wood.kids.filter((z) => z !== k && z.mode !== 'home').sort((a, b) => Math.abs(a.x - k.x) - Math.abs(b.x - k.x))[0], side = q && q.x < k.x ? -1 : 1; ctx.save(); ctx.translate(side * 13, -12); ctx.rotate(side * (0.75 + 0.14 * Math.sin(t * 9))); ctx.beginPath(); ctx.ellipse(0, -13, 6.5, 15, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = C.skin; ctx.beginPath(); ctx.ellipse(0, -12, 3, 9, 0, 0, 7); ctx.fill(); ctx.fillStyle = C.wait; ctx.restore(); }
     ctx.beginPath(); ctx.arc(13, -13, 6, 0, 7); ctx.arc(21, -3, 6, 0, 7); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.ellipse(0, oof ? 6 : 0, oof ? 27 : 21, oof ? 8 : 14 * breath, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = C.skin; ctx.beginPath(); ctx.arc(-2, 6, 5, 0, 7); ctx.arc(7, 7, 5, 0, 7); ctx.fill(); ctx.stroke();
     ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(6, -3, 4, 0.2, Math.PI - 0.2); ctx.moveTo(18, -1); ctx.arc(15, -1, 3, 0.2, Math.PI - 0.2); ctx.stroke(); ctx.restore();
     // (what she says stands on her far side, never under him)
     const say = oof ? 'oof!' : soft ? '...too soft... call them...' : k.turns > 0 ? SNORES[Math.min(k.asked, SNORES.length) - 1] ?? SNORES[0] : '', size = oof ? 18 : 15; ctx.font = `700 ${size}px 'Outfit', sans-serif`; const half = ctx.measureText(say).width / 2 + 12, clear = Math.max(0, 40 + half - Math.abs(k.x - him)) * (him < k.x ? 1 : -1);
-    if (say && k.soft > 0) this.bubble(ctx, say, k.x, k.y - 150, size, C.word); /* (he stands on her: over his head, and over his own word) */ else if (say) this.bubble(ctx, say, k.x + clear, k.y - 60, size, C.word); else { ctx.fillStyle = C.ink; ctx.textAlign = 'center'; for (const i of [0, 1, 2]) { const u = (t * 0.45 + i / 3) % 1; ctx.globalAlpha = Math.min(1, 3 * (1 - u)) * Math.min(1, u * 6); ctx.font = `700 ${11 + 10 * u}px 'Outfit', sans-serif`; ctx.fillText('z', k.x + 16 + 18 * u + 4 * Math.sin(u * 7), k.y - 34 - 40 * u); } ctx.globalAlpha = 1; }
+    if (say && k.soft > 0) this.bubble(ctx, say, k.x, k.y - 150, size, C.word); /* (he stands on her: over his head, and over his own word) */ else if (say && lap) this.bubble(ctx, say, k.x, k.y + 46, size, C.word); /* (on him: under his arms, where nobody runs) */ else if (say) this.bubble(ctx, say, k.x + clear, k.y - 60, size, C.word); else { ctx.fillStyle = C.ink; ctx.textAlign = 'center'; for (const i of [0, 1, 2]) { const u = (t * 0.45 + i / 3) % 1; ctx.globalAlpha = Math.min(1, 3 * (1 - u)) * Math.min(1, u * 6); ctx.font = `700 ${11 + 10 * u}px 'Outfit', sans-serif`; ctx.fillText('z', k.x + 16 + 18 * u + 4 * Math.sin(u * 7), k.y - 34 - 40 * u); } ctx.globalAlpha = 1; }
   }
   private kid(ctx: CanvasRenderingContext2D, k: Kid, t: number, first: boolean, him: number) {
     if (k.asleep) { this.asleep(ctx, k, t, him); return; }
     if (k.starts > 0) this.bubble(ctx, '!', k.x, k.y - 66 - 26 * Math.sin((1 - k.starts / 0.7) * Math.PI), 20, C.word);
-    const runs = k.mode === 'comes', up = k.mode === 'carried', step = Math.sin(k.gone * 0.16), h = runs || up ? 25 : 17; ctx.save(); ctx.translate(k.x, k.y - (runs ? Math.abs(step) * 4 : 0) - (k.starts > 0 ? 24 * Math.sin((1 - k.starts / 0.7) * Math.PI) : 0) - (this.wood.hang && this.row.bloom ? 92 * Math.max(0, 1 - ((k.x - this.row.bloom.x) / 62) ** 2) : 0) /* (up his arm, over his head and Dot's, and down the other) */); if (k.light) ctx.scale(0.76, 0.76); ctx.strokeStyle = C.ink; ctx.lineWidth = 3;
+    const runs = k.mode === 'comes', up = k.mode === 'carried', step = Math.sin(k.gone * 0.16), h = runs || up ? 25 : 17; ctx.save(); ctx.translate(k.x, k.y - (runs ? Math.abs(step) * 4 : 0) - (k.starts > 0 ? 24 * Math.sin((1 - k.starts / 0.7) * Math.PI) : 0) - (this.wood.hang ? (this.wood.hang.at.pillow ? 64 : 92) * Math.max(0, 1 - ((k.x - this.wood.hang.at.x) / 62) ** 2) : 0) /* (up his arm, over his head and Dot's, and down the other) */); if (k.light) ctx.scale(0.76, 0.76); ctx.strokeStyle = C.ink; ctx.lineWidth = 3;
     if (runs || up) { ctx.beginPath(); ctx.moveTo(-6, -12); ctx.lineTo(-6 + step * 7, 0); ctx.moveTo(6, -12); ctx.lineTo(6 - step * 7, 0); ctx.moveTo(-12, -h); ctx.lineTo(-19, -h - 15); ctx.moveTo(12, -h); ctx.lineTo(19, -h - 15); ctx.stroke(); }
     // (it has heard something, and not what: it turns its head and cups an ear)
     const hm = k.hm > 0 && !runs && !up; if (hm) { ctx.rotate(-0.16 * k.face); ctx.beginPath(); ctx.ellipse(-k.face * 19, -h - 12, 5, 10, 0, 0, 7); ctx.fillStyle = C.skin; ctx.fill(); ctx.stroke(); this.bubble(ctx, '...hm?', 0, -h - 44, 16, C.word); }
