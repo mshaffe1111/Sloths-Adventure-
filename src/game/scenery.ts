@@ -1525,10 +1525,13 @@ function mistDrift(ctx: CanvasRenderingContext2D, look: Look, vw: number, vh: nu
   ctx.restore();
 }
 
+/** no pool behind him while a piece brings the air and light he stands out in (StagePiece.ownAir): high up before 8-1's bright sky it was a dark smudge that went along with him (ENG-W5T, 12-25). Set each frame */
+let poolOff = false;
+export function setHeroPoolOff(off: boolean): void { poolOff = off; }
 /** `kept`: stamped at the screen's own pixels (softStamp.ts), on a level with a light row */
 function lanePool(ctx: CanvasRenderingContext2D, look: Look, world: number, vw: number, vh: number, kept = false) {
   const hs = heroScreen();
-  if (!hs) return;
+  if (!hs || poolOff) return;
   const { col, a } = poolFor(look, world);
   const rx = Math.min(vw * 0.42, 360);
   const ry = Math.min(vh * 0.36, 190);
@@ -1897,6 +1900,14 @@ export function farScale(sky: Layer | null | undefined, vh: number, s: number, y
 const STRIP_GROW: Partial<Record<number, Partial<Record<keyof typeof STRIP_FIT, number>>>> = { 7: { near: 1.75 } };
 const grown = (world: number, part: keyof typeof STRIP_FIT, s: number) => s * (STRIP_GROW[world]?.[part] ?? 1);
 
+/**
+ * (ENG-W5T) HOW FAR THE COUNTRY TRAVELS: the share of his way each strip goes, for a level that is a journey (GeneratedStage.travel): the far painting's 0.05 leaves one rock behind him from end to end. Set each
+ * frame by the engine before the scenery and taken back after it, as the backdrop's stop row is; a menu never sets it.
+ */
+export interface Travel { far: number; mid: number; near: number }
+export const TRAVEL: Travel = { far: 0.05, mid: 0.2, near: 0.42 };
+let travel: Travel = TRAVEL;
+export function setBackdropTravel(t: Travel | null | undefined): void { travel = t ?? TRAVEL; }
 /** where the far strip was last drawn (view px): what a piece lays over it stands on its horizon (swoopSky.ts) */
 export const farAt = { top: 0, dh: 0 };
 
@@ -1905,6 +1916,7 @@ export const farAt = { top: 0, dh: 0 };
  * twins (polish report VI-4). A far strip with its painted sky `above` has it drawn above when there is room (upright), as wide as
  * the strip and at the same scale: its bottom SKY_OVERLAP of the strip's height lies over the strip's top and fades into it. */
 function drawStrip(ctx: CanvasRenderingContext2D, img: Layer, part: keyof typeof STRIP_FIT, par: number, camX: number, vw: number, vh: number, s: number, yOff = 0, above: Layer | null = null, fitS = s) {
+  par = travel[part];
   const pl = stripTop(part, vh, s, yOff);
   if (part === 'far') Object.assign(farAt, pl);
   const dh = pl.dh;
@@ -2153,7 +2165,7 @@ function layFarLights(ctx: CanvasRenderingContext2D, near: Layer, camX: number, 
   const hour = skyHour(), { top, dh } = stripTop('near', vh, s, yOff), y = top + dh * (1 - FAR_WATER.over);
   if (!hour || y >= Math.min(vh, backdropStop)) return;
   const pitch = tileW(near) * s * STRIP_FIT.near.k;
-  drawFarLights(ctx, hour.pool.col, -((camX * 0.42) % pitch), y, vw, Math.min(vh, backdropStop), s);
+  drawFarLights(ctx, hour.pool.col, -((camX * travel.near) % pitch), y, vw, Math.min(vh, backdropStop), s);
 }
 /** (ENG-LIGHT) a near strip whose painted earth goes on down into the dark: over a gap the strip ended in a hard straight line, its last row
  *  smeared below it in bars of colour. Its own earth sinks, unevenly, into one dark tone by its last row (roots and moss fading into it),
@@ -2764,6 +2776,8 @@ export function setHourBackdrop(world: number, trees: string, at: string, xAt: n
   setLightBackdrop(world, { a: stem(at), b: stem(b), k: next ? k : 0, gradeA: grade(at), gradeB: grade(b), xA: at === trees ? null : xAt, xB: next ? x : null, rise: true, even: true });
 }
 /** one whole painting passes over into another where he stands (hourRow.ts HourOut): `next` null, only `at` is held; `turned`, it is the second one, there for good */
+/** the sets a level passes to later without a row of its own (a piece's: StagePiece.hourBy): their files are fetched while nothing waits for them */
+export function laterSets(stems: readonly string[]): void { if (rowSets.length !== stems.length || rowSets.some((q, i) => q !== stems[i])) rowSets = [...stems]; }
 export function setWholeBackdrop(world: number, at: string, next: string | null, k: number, turned = false): void {
   const g = lookFor(world).grade, base = rgba(g[0], g[1]);
   setLightBackdrop(world, { a: at, b: next ?? at, k: next ? k : 0, gradeA: base, gradeB: base, xA: turned ? 0 : null, xB: next ? 0 : null, rise: true, even: true });
@@ -3050,7 +3064,7 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
       // (the trees and the near strip change at a place: the new forest, its first tree passing him at its stop, in front of the old one's end)
       for (const part of ['mid', 'near'] as const) {
         if (part === 'near') banked('mid');
-        const par = part === 'mid' ? 0.2 : 0.42;
+        const par = travel[part];
         const pitch = (q: PaintedSet) => tileW(q[part]!) * (part === 'near' ? grown(world, 'near', ps) : ps) * STRIP_FIT[part].k;
         // (a strip's first copy starts here in the view: a stop's forest is laid from its own first tree)
         const cover = (x: number) => seamAt(x, camX, vw, par);
