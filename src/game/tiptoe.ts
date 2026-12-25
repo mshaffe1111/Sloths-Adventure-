@@ -5,7 +5,8 @@
  *   - SHE LOOKS AS LONG AS HIS THUMB PUSHES, their cheeks fuller and fuller; it lets go, and she yawns and lies down. So greed costs as long as he is greedy, and shows by itself what helps. After `pats` s the
  *     little one pats his head, "Shh!"; and who holds on for good is let go after `tires` s (the lead, 12-24)
  *   - THREE DOORS: a tayra; two friends in one bed, the second one's ear is late; a bird asleep half out of her door, and he goes under her
- *   - WHO CREEPS PAST gets something for it, another thing at each door (DIRECT-64, cold: running is funnier and costs nothing; tiptoeing had no joke of its own)
+ *   - WHO CREEPS PAST gets something for the little one, another thing at each door, and it stays with her into the nest: a leaf to sleep under, a nightcap, a feather. So does he who woke them first, and waits till they sleep again
+ *     (DIRECT-64, cold: running is funnier and costs nothing, tiptoeing had no joke of its own; and who had pushed at doors 1 and 2 learned only at the third that quiet gives something)
  * An opened eye is a joke and never a threat (World 8's law); nothing is lost, nothing begins again. No new button and no new move: go, and stop.
  * Pure: px, seconds, no canvas, no stage. pieces/tiptoePiece.ts runs it, tiptoeArt.ts draws it.
  */
@@ -52,8 +53,10 @@ export class Tiptoe {
   at = 0; via = 0;
   /** he is seen: at which door, since (s) */
   stare: { door: number; t: number } | null = null;
-  /** what each door gave who crept: since (s), or -1. The feather stays on her head */
-  readonly gifts: number[]; feather = false;
+  /** what each door gave the little one: since (s), or -1. It stays with her */
+  readonly gifts: number[];
+  /** she looked at him, and he has not moved since */
+  private waits = false;
   t = 0; private air = false; private heard: boolean[] = [];
   constructor(readonly row: TipRow, easy = false) {
     this.set = easy ? 'easy' : 'normal'; this.gifts = row.doors.map(() => -1);
@@ -80,7 +83,7 @@ export class Tiptoe {
     this.heard.push(noise); const n = Math.round(TIP.late / dt), before = this.heard.length > n ? this.heard[this.heard.length - 1 - n] : false; if (this.heard.length > n + 2) this.heard.shift();
     if (this.stare) {
       const a = this.stare; a.t += dt; if (a.t >= TIP.pats && a.t - dt < TIP.pats) out.push({ what: 'pat' });
-      if ((!him.push && a.t >= TIP.least) || a.t >= TIP.tires) { this.stare = null; for (const s of this.sleepers) if (s.up >= 0) { s.up = -1; s.lies = 0; } }
+      if ((!him.push && a.t >= TIP.least) || a.t >= TIP.tires) { this.stare = null; for (const s of this.sleepers) if (s.up >= 0) { s.up = -1; s.lies = 0; } this.waits = true; }
     }
     this.sleepers.forEach((s, i) => {
       const here = s.door === this.at, hears = here && (s.late ? before : noise); s.sound = Math.max(0, s.sound - dt);
@@ -99,11 +102,11 @@ export class Tiptoe {
     this.give(him, moving, out);
     return { out, to: null };
   }
-  /** he stands by a door with its ear sinking, and has not been looked at there; under the bird: as he comes out from under her */
+  /** he stands by a door with its ear sinking; under the bird: as he comes out from under her. Has she looked at him there: when he has waited, where he stood, till she slept again */
   private give(him: TipHim, moving: boolean, out: TipEvent[]) {
-    const k = this.at, d = this.row.doors[k], own = this.sleepers.filter((s) => s.door === k); if (this.babe !== 'back' || this.gifts[k] >= 0 || own.some((s) => s.times || s.eye >= 0 || (!d.over && s.ear > TIP.low))) return;
-    const past = (him.x - this.doorX(k)) * tipDir(k);
-    if (d.over ? past > -14 && past < 130 : !moving && him.grounded && Math.abs(past) < TIP.by && Math.abs(past) > TIP.clear) { this.gifts[k] = 0; if (d.over) this.feather = true; out.push({ what: 'gift', who: k }); }
+    if (moving) this.waits = false; const k = this.at, d = this.row.doors[k], own = this.sleepers.filter((s) => s.door === k); if (this.babe !== 'back' || this.stare || this.gifts[k] >= 0 || own.some((s) => s.eye >= 0 || s.lies >= 0 || (!d.over && s.ear > TIP.low))) return;
+    const past = (him.x - this.doorX(k)) * tipDir(k), woke = own.some((s) => s.times > 0);
+    if (woke ? this.waits : d.over ? past > -14 && past < 130 : !moving && him.grounded && Math.abs(past) < TIP.by && Math.abs(past) > TIP.clear) { this.gifts[k] = 0; out.push({ what: 'gift', who: k }); }
   }
 }
 export function tipFaults(r: TipRow): string[] {

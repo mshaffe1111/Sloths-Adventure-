@@ -29,7 +29,7 @@ test('she looks as long as his thumb pushes, he stands; it lets go, and she yawn
   const all = walk(false, () => true); assert.equal(all.t.babe, 'nest'); assert.ok(all.secs > N * TIP.tires, 'greed costs');
 });
 for (const easy of [false, true]) for (const late of [0, 0.2, 0.35]) test(`${easy ? 'Easy' : 'Normal'}: a thumb that lets go when an ear is up, ${late} s late, is never looked at, and gets something at every door`, () => {
-  const { t, log, secs } = walk(easy, heeds(), late); assert.equal(t.babe, 'nest'); assert.ok(!log.some((e) => e.what === 'up'), JSON.stringify(log.filter((e) => e.what === 'up'))); assert.deepEqual(log.filter((e) => e.what === 'gift').map((e) => e.who), [0, 1, 2]); assert.ok(t.feather); assert.ok(secs > 10 && secs < 32, `${secs.toFixed(0)} s`);
+  const { t, log, secs } = walk(easy, heeds(), late); assert.equal(t.babe, 'nest'); assert.ok(!log.some((e) => e.what === 'up'), JSON.stringify(log.filter((e) => e.what === 'up'))); assert.deepEqual(log.filter((e) => e.what === 'gift').map((e) => e.who), [0, 1, 2]); assert.ok(secs > 10 && secs < 32, `${secs.toFixed(0)} s`);
 });
 test('the second of two friends hears late: he stands, the first one\'s ear sinks and hers still goes up; and caught they are both up', () => {
   const t = new Tiptoe(row); t.babe = 'back'; t.at = 1; const y = tipY(row, 1), X = t.doorX(1) + 150, [a, b] = mine(t); let x = X; const st = (vx: number) => { x += vx * DT; t.step(DT, { x, y, vx, vy: 0, grounded: true, push: !!vx }); };
@@ -41,3 +41,11 @@ test('nobody hears him without the little one, nor on another storey; the way up
   t.babe = 'back'; for (let k = 0; k < 20; k++) t.step(DT, { x: t.doorX(0) - 60, y: row.y, vx: RUN, vy: 0, grounded: true, push: true }); assert.ok(t.sleepers[0].ear > 0.3 && t.sleepers.slice(1).every((s) => s.ear === 0));
 });
 test('laid right; and a door too near the little one, or by the nest, is refused', () => { assert.deepEqual(tipFaults(row), []); assert.equal(tipFaults({ ...row, babe: 200 }).length, 1); assert.equal(tipFaults({ ...row, doors: [...row.doors.slice(0, 2), { at: 420, who: ['harpy'] }] }).length, 1); });
+
+test('who has woken them and waits till they sleep again gets it too, right there; who only runs on does not', () => {
+  for (const easy of [false, true]) {
+    const waits = walk(easy, (t) => (t.stare ? t.stare.t < 0.6 : !mine(t).some((s) => s.lies >= 0))), ups = waits.log.filter((e) => e.what === 'up'), gifts = waits.log.filter((e) => e.what === 'gift');
+    assert.deepEqual(gifts.map((e) => e.who), [0, 1, 2], JSON.stringify(waits.log.map((e) => e.what + e.at))); assert.equal(ups.length, 3); gifts.forEach((e, k) => assert.ok(Math.abs(e.x - ups[k].x) < 8 && e.t - ups[k].t < 3));
+    const runs = walk(easy, (t) => !(t.stare && t.stare.t > 0.6)); assert.equal(runs.log.filter((e) => e.what === 'gift').length, 0, JSON.stringify(runs.log.map((e) => e.what + e.at)));
+  }
+});
