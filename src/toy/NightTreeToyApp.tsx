@@ -14,7 +14,8 @@ const TOY: Toy = {
   // (one of them only pretends to sleep, and he does nothing about it for a while)
   later: (pieces) => ((pieces.find((q) => q.kind === 'nightTree') as unknown as NightTreePiece | undefined)?.tree?.sly?.told ? NIGHT_TREE_SLY : null),
   aside: true,
-  gone: (pieces) => tip(pieces)?.run.babe === 'back' || !!(pieces.find((q) => q.kind === 'nightTree') as unknown as NightTreePiece | undefined)?.log.some((e) => e.what === 'bump'),
+  // (gone as he bumps, and after four seconds in any case)
+  gone: (pieces) => tip(pieces)?.run.babe === 'back' || ((pieces.find((q) => q.kind === 'nightTree') as unknown as NightTreePiece | undefined)?.tree?.time ?? 0) > 4 || !!(pieces.find((q) => q.kind === 'nightTree') as unknown as NightTreePiece | undefined)?.log.some((e) => e.what === 'bump'),
   // (he sleeps; a while of nothing but that, and then the button)
   ends: (pieces) => { const p = tip(pieces); if (p) return p.run.babe === 'nest' && p.run.since > 3; const T = (pieces.find((q) => q.kind === 'nightTree') as unknown as NightTreePiece | undefined)?.tree; return !!T && !T.r.next && T.him.bed > 5; },
 };

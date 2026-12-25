@@ -118,7 +118,7 @@ export function blanket(c: C, w: number, h: number) {
 export function inBed(c: C, kind: BeastKind, d: -1 | 1, o: { time: number; seed: number; hat?: readonly [string, string]; ears?: boolean; one?: number; big?: number; look?: number; deaf?: boolean; behind?: { kind: BeastKind; hat?: readonly [string, string] } }) {
   const br = Math.sin(o.time * 1.9 + o.seed), who = WHO[kind], put1 = (w: Who, k: number, x: number, y: number, L: Look) => { c.save(); c.translate(x * d, y); c.scale(d * k, k); head(c, w, L); c.restore(); };
   if (o.behind) put1(WHO[o.behind.kind], 0.72, -11, -43 - br * 0.6, { open: 0, hat: o.behind.hat, time: o.time * 0.3 });
-  const shake = o.ears ? Math.sin(o.time * 34) * 0.8 : 0; put1(who, o.big ? 0.95 : o.behind ? 0.76 : 0.84, (o.behind ? 7 : who === 'o' ? 0 : -1) + shake, (who === 'o' ? -17 : -15) - br * 0.7 - (o.ears ? 5 : 0), { open: 0, one: o.one, huge: o.big ? 1.75 : 1, x: o.look ?? 0.8, y: 0.2, hat: o.deaf ? undefined : o.hat, time: o.time * 0.3 });
+  const shake = o.ears ? Math.sin(o.time * 34) * 0.8 : 0; put1(who, o.big ? 0.95 : o.behind ? 0.76 : 0.84, (o.behind ? 7 : who === 'o' ? 0 : -1) + shake, (o.big ? -28 : who === 'o' ? -17 : -15) - br * 0.7 - (o.ears ? 5 : 0), { open: 0, one: o.one, huge: o.big ? 1.75 : 1, x: o.look ?? 0.8, y: 0.2, hat: o.deaf ? undefined : o.hat, time: o.time * 0.3 });
   if (o.deaf) { c.save(); c.translate(o.behind ? 6 * d : 0, -37 - br); blanket(c, 21, 17); c.restore(); }
   blanket(c, 27, 17 + br);
 }

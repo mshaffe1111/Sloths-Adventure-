@@ -64,16 +64,24 @@ function still(c: C, x0: number, y0: number, w: number, h: number, l: number, wi
   const nw = wide + 420, nh = nw * 606 / 1700, part = 1640 / 2460; for (let n = 0; leaves - n * nh * 0.3 > lo; n++) { c.save(); c.translate(0, leaves - n * nh * 0.3); c.scale(n & 1 ? -1 : 1, -1); lay(c, 'near', n & 1 ? -(l - 210) - nw : l - 210, 0, nw, nh, (n % 3) * 380 * part, 0, 1700 * part, 404); c.restore(); }
   for (let X = Math.floor(x0 / 370) * 370; X < x0 + w; X += 370) lay(c, 'lip', X, F - 49 * 0.37, 371, 160 * 0.37);
 }
-/** a knothole: its dark `a` wide and `b` high, its foot at y. `lit` 0 to 1: the light is IN it, warm on its moss and on the bark round it; null: the hole itself, dark, which is part of the still picture. Nothing of it is drawn outside `clip`, nor so far under its foot */
-function knot(c: C, m: number, y: number, a: number, b: number, lit: number | null, clip: readonly [number, number], under = 4) {
-  if (lit !== null && lit <= 0) return;
-  const kx = a / 97, ky = b / 150, Y = y - 6 - 219 * ky, mid = Y + 143 * ky; c.save(); c.beginPath(); c.rect(clip[0], y - 400, clip[1] - clip[0], 400 + under); c.clip(); if (lit === null) c.drawImage(hole(), m - 105 * kx, Y, 210 * kx, 290 * ky);
-  else {
-    c.globalAlpha = lit; c.save(); c.beginPath(); c.moveTo(m, mid - b * 0.54); c.bezierCurveTo(m + a * 0.62, mid - b * 0.3, m + a * 0.56, mid + b * 0.34, m, mid + b * 0.53); c.bezierCurveTo(m - a * 0.56, mid + b * 0.34, m - a * 0.62, mid - b * 0.3, m, mid - b * 0.54); c.clip();
-    const g = c.createRadialGradient(m, y - 4, 2, m, y - 12, b * 1.02); for (const [q, f] of [[0, '#ffe2a0'], [0.22, '#f7b45a'], [0.48, '#b1632b'], [0.78, '#4c2519'], [1, '#1d1118']] as const) g.addColorStop(q, f); c.fillStyle = g; c.fillRect(m - a, y - b * 1.4, a * 2, b * 1.6); c.restore();
-    c.globalCompositeOperation = 'lighter'; c.translate(m, mid); c.scale(a / b * 1.05, 1); const h = c.createRadialGradient(0, 0, b * 0.46, 0, 0, b * 1.12); for (const [q, f] of [[0, 'rgba(255,170,70,0)'], [0.1, 'rgba(255,172,74,.62)'], [0.42, 'rgba(255,146,54,.24)'], [1, 'rgba(255,140,40,0)']] as const) h.addColorStop(q, f); c.fillStyle = h; c.fillRect(-b * 1.4, -b * 1.2, b * 2.8, b * 2.4);
-  }
-  c.restore();
+/** a knothole: its dark `a` wide and `b` high, its foot at y; part of the still picture. Nothing of it is drawn outside `clip`, nor further than `under` below its foot */
+function knot(c: C, m: number, y: number, a: number, b: number, clip: readonly [number, number], under = 4) {
+  const kx = a / 97, ky = b / 150, Y = y - 6 - 219 * ky; c.save(); c.beginPath(); c.rect(clip[0], y - 400, clip[1] - clip[0], 400 + under); c.clip(); c.drawImage(hole(), m - 105 * kx, Y, 210 * kx, 290 * ky); c.restore();
+}
+/**
+ * THE LIGHT IN IT, 0 to 1, warm on its moss and on the bark round it. On the bark it falls off softly, and is gone before the trunk ends (`left`, `right`: so far off its sides are): it was cut off there
+ * in a straight line (the lead, 12-25)
+ */
+function light(c: C, m: number, y: number, a: number, b: number, lit: number, clip: readonly [number, number]) {
+  if (lit <= 0) return; const Q = 2, left = Math.round(m - clip[0]), right = Math.round(clip[1] - m), w = Math.round(b * 1.3), up = Math.round(b * 2), h = up + 10, mid = up - (6 + 76 * b / 150), far = b * 1.08;
+  const start = (): [HTMLCanvasElement, C] => { const [q, d] = canvas(w * 2 * Q, h * Q); d.scale(Q, Q); d.translate(w, 0); return [q, d]; };
+  const glow = once(`g${a}/${b}/${Math.min(left, w)}/${Math.min(right, w)}`, () => {
+    const [q, d] = start(); d.save(); d.translate(0, mid); d.scale(a / b * 1.05, 1); const g = d.createRadialGradient(0, 0, b * 0.42, 0, 0, far); for (const [k, f] of [[0, 'rgba(255,170,70,0)'], [0.1, 'rgba(255,172,74,.6)'], [0.3, 'rgba(255,152,60,.3)'], [0.6, 'rgba(255,146,54,.1)'], [1, 'rgba(255,140,40,0)']] as const) g.addColorStop(k, f); d.fillStyle = g; d.fillRect(-w * 2, -mid, w * 4, h); d.restore();
+    // (soft to every side that ends: the trunk's, and the floor)
+    d.globalCompositeOperation = 'destination-in'; const soft = (x0: number, y0: number, x1: number, y1: number) => { const e = d.createLinearGradient(x0, y0, x1, y1); for (let k = 0; k <= 6; k++) { const u = k / 6; e.addColorStop(u, `rgba(0,0,0,${1 - u * u * (3 - 2 * u)})`); } d.fillStyle = e; d.fillRect(-w, 0, w * 2, h); };
+    if (left < w) soft(-a * 0.3, 0, -left + 2, 0); if (right < w) soft(a * 0.3, 0, right - 2, 0); soft(0, up - 16, 0, up + 7); return q; });
+  const inn = once(`i${a}/${b}`, () => { const [q, d] = start(); d.beginPath(); d.moveTo(0, mid - b * 0.54); d.bezierCurveTo(a * 0.62, mid - b * 0.3, a * 0.56, mid + b * 0.34, 0, mid + b * 0.53); d.bezierCurveTo(-a * 0.56, mid + b * 0.34, -a * 0.62, mid - b * 0.3, 0, mid - b * 0.54); d.clip(); const g = d.createRadialGradient(0, up - 4, 2, 0, up - 12, b * 1.02); for (const [k, f] of [[0, '#ffe2a0'], [0.22, '#f7b45a'], [0.48, '#b1632b'], [0.78, '#4c2519'], [1, '#1d1118']] as const) g.addColorStop(k, f); d.fillStyle = g; d.fillRect(-a, 0, a * 2, h); return q; });
+  c.save(); c.globalAlpha = lit; c.drawImage(inn, m - w, y - up, w * 2, h); c.globalCompositeOperation = 'lighter'; c.drawImage(glow, m - w, y - up, w * 2, h); c.restore();
 }
 const moss = (c: C, m: number, y: number, wide: number, lit: boolean) => { const h = wide * 84 / 190; if (lit) c.drawImage(warm(), m - wide / 2, y - h * 0.62, wide, h); else lay(c, 'moss', m - wide / 2, y - h * 0.62, wide, h); };
 function twine(c: C, x: number, y0: number, y1: number, w = 12) { const seg = 250 * w / 71; for (let y = y0, n = 0; y < y1; y += seg, n++) { const u = Math.min(1, (y1 - y) / seg); c.save(); c.translate(0, n & 1 ? y + seg * u : y); c.scale(1, n & 1 ? -1 : 1); lay(c, 'liana', x - w / 2, 0, w, seg * u + 0.4, 0, n & 1 ? 250 * (1 - u) : 0, 71, 250 * u); c.restore(); } }
@@ -95,9 +103,9 @@ function tail(c: C, t: NightTree, i: number, time: number, up: boolean) {
 /** a tree with all that is in it. `rest`: where the picture's top is when he stands; `over`: so far it may go up with him */
 export function paintNightTree(c: C, t: NightTree, v: View, time: number, him: { x: number; y: number }, rest: number, over: number) {
   const r = t.r, l = r.x, R = l + r.w, F = r.floor, top = boughY(r, topOf(r)), clip = [l - SIDE + 3, R + SIDE - 3] as const;
-  room(c, v, l, r.w, F, top, top - (r.nest ? 128 : 104), rest, over, (q) => { for (const h of t.hollows) knot(q, h.x + h.end * 27, h.y, 55, 80, null, clip); });
+  room(c, v, l, r.w, F, top, top - (r.nest ? 128 : 104), rest, over, (q) => { for (const h of t.hollows) knot(q, h.x + h.end * 27, h.y, 55, 80, clip, h.up ? 34 : 4); });
   t.hollows.forEach((h, i) => {
-    const m = h.x + h.end * 27, his = t.calm >= 0 && h.full === null, told = Math.min(1, h.glow * 3), room1 = t.breathes(h, him), lit = his ? 1 : told || (room1 ? 0.32 + 0.22 * Math.sin(time * 2.6) : 0), shake = h.knock >= 0 ? Math.sin(h.knock * 60) * 4 * (1 - h.knock / 0.6) : 0, d = -h.end as -1 | 1; knot(c, m, h.y, 55, 80, lit, clip);
+    const m = h.x + h.end * 27, his = t.calm >= 0 && h.full === null, told = Math.min(1, h.glow * 3), room1 = t.breathes(h, him), lit = his ? 1 : told || (room1 ? 0.32 + 0.22 * Math.sin(time * 2.6) : 0), shake = h.knock >= 0 ? Math.sin(h.knock * 60) * 4 * (1 - h.knock / 0.6) : 0, d = -h.end as -1 | 1; light(c, m, h.y, 55, 80, lit, clip);
     const on = !!r.next && t.calm >= 0 && (h.full === null || h.full === HIS), who = h.full !== null && h.full >= 0 ? t.beasts[h.full] : null, comes = t.beasts.find((b) => b.mode === 'home' && b.t < TREE.eyes && t.hollows[b.hollow] === h);
     c.save(); c.beginPath(); c.rect(clip[0], h.y - 130, clip[1] - clip[0], 137); c.clip();
     if (on) { c.save(); c.translate(m, h.y); c.scale(0.8, 0.82); c.translate(-m, -h.y); wayUp(c, h); c.restore(); }
@@ -139,10 +147,10 @@ function bird(c: C, s: Sleeper, time: number, look: number) {
 }
 export function paintTiptoeRoom(c: C, t: Tiptoe, v: View, time: number, him: { x: number; y: number }) {
   const r = t.row, a = r.x0, b = r.x1, n = r.doors.length, clip = [a - SIDE + 3, b + SIDE - 3] as const; room(c, v, a, b - a, r.y, tipY(r, n), tipY(r, n) + 2, v.y, 0, (q) => {
-    for (let k = 0; k < n; k++) { const y = tipY(r, k); if (k < n - 1 || t.on) knot(q, tipX(r, k, b - a - 34), y, 58, 92, null, clip); if (k) knot(q, tipX(r, k, 34), y, 58, 92, null, clip); }
-    r.doors.forEach((d, k) => { if (d.over) knot(q, t.doorX(k), tipY(r, k) - 84, 84, 74, null, clip, 60); else knot(q, t.doorX(k), tipY(r, k), 88, 124, null, clip); }); for (let k = 1; k <= n; k++) shelf(q, a - 9, b + 9, tipY(r, k), 40 + k * 13, null);
+    for (let k = 0; k < n; k++) { const y = tipY(r, k); if (k < n - 1 || t.on) knot(q, tipX(r, k, b - a - 34), y, 58, 92, clip); if (k) knot(q, tipX(r, k, 34), y, 58, 92, clip); }
+    r.doors.forEach((d, k) => { if (d.over) knot(q, t.doorX(k), tipY(r, k) - 84, 84, 74, clip, 60); else knot(q, t.doorX(k), tipY(r, k), 88, 124, clip); }); for (let k = 1; k <= n; k++) shelf(q, a - 9, b + 9, tipY(r, k), 40 + k * 13, null);
   });
-  for (let k = 0; k < n; k++) if ((k < n - 1 || t.on) && t.open(k) && t.at <= k) knot(c, tipX(r, k, b - a - 34), tipY(r, k), 58, 92, 1, clip);
+  for (let k = 0; k < n; k++) if ((k < n - 1 || t.on) && t.open(k) && t.at <= k) light(c, tipX(r, k, b - a - 34), tipY(r, k), 58, 92, 1, clip);
   r.doors.forEach((d, k) => {
     const x = t.doorX(k), y = tipY(r, k), who = t.sleepers.filter((s) => s.door === k), D = tipDir(k), look = t.at === k ? clamp((him.x - x) / 55, -1, 1) : D * -0.6; c.save(); c.translate(x, y);
     if (d.over) bird(c, who[0], time, look);
