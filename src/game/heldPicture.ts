@@ -3,7 +3,7 @@
  * a hundred a frame, two to three screens of picture, 12 to 30 ms). Once the view has held its size for `still` frames it is painted into squares of the screen's own pixels, `aFrame` a frame,
  * and from then on only they are laid, pixel for pixel, nothing resized. What has no square yet is drawn as ever, in its own rows of the view: never a hole, never a frame that paints it all.
  * While the view opens or closes the squares it has are laid a little larger or smaller, their edges on whole pixels; new ones for the new size are made unseen, and shown once all in view are there.
- * Only in a stage drawn lean (lean.ts); one picture is kept, the last one's squares are let go.
+ * Only in a stage drawn lean (lean.ts); two pictures are kept, an older one's squares are let go.
  */
 import { canvasLost } from './canvasLost.ts';
 import { isLean } from './lean.ts';
@@ -13,28 +13,36 @@ export interface See { x0: number; x1: number; y0: number; y1: number }
 /** a square's side (px of the screen); so many frames at one size before the first; so many made a frame; so many kept (a quarter of a megabyte each); how much larger or smaller they
  *  may be laid before others are made on the way, and at all */
 export const HELD = { side: 256, still: 4, aFrame: 2, keep: 60, near: 1.25, far: 2 } as const;
-interface Squares { k: number; at: Map<string, HTMLCanvasElement> }
-let held: { of: object; k: number; still: number; shown: Squares | null; next: Squares | null } | null = null;
+interface Squares { k: number; /** the part of a px its (0, 0) stands off the screen's: they are painted with it, so that at rest every px is the very one it was */ u: number; v: number; at: Map<string, HTMLCanvasElement> }
+interface Held { k: number; still: number; shown: Squares | null; next: Squares | null }
+/** the pictures kept, the one drawn last at the end: two, for two of 7-9's halls stand in one view */
+const held = new Map<object, Held>();
+const PICTURES = 2;
 const letGo = (q: Squares | null) => { if (q) { for (const c of q.at.values()) c.width = c.height = 0; q.at.clear(); } return null; };
 /** a stage starts: the last one's squares are let go */
-export function dropHeld(): void { letGo(held?.shown ?? null); letGo(held?.next ?? null); held = null; }
+export function dropHeld(of?: object): void { for (const [q, h] of [...held]) if (!of || q === of) { letGo(h.shown); letGo(h.next); held.delete(q); } }
+const part = (a: number) => a - Math.round(a);
 const same = (a: number, b: number) => Math.abs(a - b) <= 1e-7 * a;
 const range = (a: number, b: number, k: number): [number, number] => [Math.floor((a * k) / HELD.side), Math.floor((b * k) / HELD.side)];
 
-/** a part is always painted a little past its edges and cut off there by the px: ended just on them, a rounding let the sky through in a line one px high (the turned phone, 12-24) */
-const past = (b: See): See => ({ x0: b.x0 - 6, x1: b.x1 + 6, y0: b.y0 - 6, y1: b.y1 + 6 });
+/** a part is always painted past its edges and cut off there by the px: ended just on them, a rounding let the sky through in a line one px high (the turned phone, 12-24); and so far past
+ *  (px of the world), that what a painter leaves out near its box's edge (a tuft of moss half in it, holdStone.ts holdDress) is left out of no square's own part */
+const PAST = 260;
+const past = (b: See): See => ({ x0: b.x0 - PAST, x1: b.x1 + PAST, y0: b.y0 - PAST, y1: b.y1 + PAST });
 
 /** `of`: what it is a picture of; `see`: what of the world is in view; `paint` draws the part of it in a box of the world, false while its sheet is on its way (then nothing is kept). Its answer is this one's */
 export function drawHeld(ctx: G, of: object, see: See, paint: (g: G, see: See) => boolean): boolean {
   const m = isLean() && typeof document !== 'undefined' && typeof ctx.getTransform === 'function' ? ctx.getTransform() : null;
   if (!m || !(m.a > 0) || Math.abs(m.a - m.d) > 1e-9 || Math.abs(m.b) > 1e-9 || Math.abs(m.c) > 1e-9) return paint(ctx, see);
-  if (held?.of !== of) { dropHeld(); held = { of, k: m.a, still: 0, shown: null, next: null }; }
-  const h = held!, k = m.a, { side } = HELD, fine = ctx.imageSmoothingQuality;
+  const h: Held = held.get(of) ?? { k: m.a, still: 0, shown: null, next: null };
+  held.delete(of); held.set(of, h);
+  if (held.size > PICTURES) dropHeld(held.keys().next().value);
+  const k = m.a, { side } = HELD, fine = ctx.imageSmoothingQuality;
   h.still = same(k, h.k) ? h.still + 1 : 0;
   h.k = k;
   const rest = h.still >= HELD.still;
   if (h.shown && Math.max(k / h.shown.k, h.shown.k / k) > HELD.far) h.shown = letGo(h.shown);
-  if (!h.shown) { h.next = letGo(h.next); if (!rest) return paint(ctx, see); h.shown = { k, at: new Map() }; }
+  if (!h.shown) { h.next = letGo(h.next); if (!rest) return paint(ctx, see); h.shown = { k, u: part(m.e), v: part(m.f), at: new Map() }; }
   let left: number = HELD.aFrame, ok = true;
   const square = (q: Squares, i: number, j: number): HTMLCanvasElement | null => {
     const key = `${i},${j}`, was = q.at.get(key);
@@ -44,7 +52,7 @@ export function drawHeld(ctx: G, of: object, see: See, paint: (g: G, see: See) =
     c.width = c.height = side;
     const g = c.getContext('2d');
     if (!g) { ok = false; return null; }
-    g.setTransform(q.k, 0, 0, q.k, -i * side, -j * side);
+    g.setTransform(q.k, 0, 0, q.k, q.u - i * side, q.v - j * side);
     g.imageSmoothingQuality = fine;
     ok = paint(g, past({ x0: (i * side) / q.k, x1: ((i + 1) * side) / q.k, y0: (j * side) / q.k, y1: ((j + 1) * side) / q.k }));
     if (!ok) return null;
@@ -76,9 +84,9 @@ export function drawHeld(ctx: G, of: object, see: See, paint: (g: G, see: See) =
     ok = paint(ctx, past({ x0: (x - m.e) / k, x1: (x + w - m.e) / k, y0: (y - m.f) / k, y1: (y + z - m.f) / k })) && ok;
     ctx.restore();
   }
-  if (!ok) { dropHeld(); return paint(ctx, see); }
+  if (!ok) { dropHeld(of); return paint(ctx, see); }
   // (the squares for the size the view has now, or is passing on its way to one far off)
-  if (rest ? !same(k, q.k) && !(h.next && same(k, h.next.k)) : !h.next && Math.max(r, 1 / r) > HELD.near) { letGo(h.next); h.next = { k, at: new Map() }; }
+  if (rest ? !same(k, q.k) && !(h.next && same(k, h.next.k)) : !h.next && Math.max(r, 1 / r) > HELD.near) { letGo(h.next); h.next = { k, u: part(m.e), v: part(m.f), at: new Map() }; }
   else if (rest && same(k, q.k)) h.next = letGo(h.next);
   if (h.next) {
     const [a, b] = range(see.x0, see.x1, h.next.k), [c, d] = range(see.y0, see.y1, h.next.k);

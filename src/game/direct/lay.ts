@@ -171,7 +171,7 @@ import { STONE, climbFaults, ledgeAt, stoneMoments, type ClimbLaid, type ClimbRo
 import { fistFaults, type FistVineLaid, type FistVineRow } from '../fistVine.ts'; // (ENG-W6LEAF)
 import { lastOf, lightOf, roofFaults, roofMomentNames, vineOf, type InDark, type RoofLeaf, type RoofLeafRow } from '../roofLeaf.ts'; // (ENG-W6LEAF)
 import { layArms } from '../stoneArms.ts'; // (ENG-W6HERD)
-import { floorOf, wordFaults, wordLit, wordMoments, type LitWordRow } from '../litWord.ts'; // (ENG-W6HERD)
+import { floorOf, slabOver, wordFaults, wordLit, wordMoments, type LitWordRow } from '../litWord.ts'; // (ENG-W6HERD)
 import { layNeighbours, neighbourMoments, type HerdRow, type NeighbourRow } from '../neighbours.ts'; // (ENG-W6HERD)
 // (ENG-W5D: the feast at bug size)
 import { W5_TEACH } from '../w5Kit.ts'; // (ENG-W5D: DirectLayout.known)
@@ -1961,7 +1961,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   if (lastDoors > 1 || (lastDoors && !L.endsSelf)) throw new Error(`direct level ${config.id}: a tower's last door ends its level by itself: one of them, and endsSelf`);
   if (L.endsSelf && !golemBrows.length && !lastDoors && !homeRoads.length) throw new Error(`direct level ${config.id}: it ends by itself, and nothing in it does`);
   // (a level that ends by itself has no shrine: nothing to reach, and nobody tells him to)
-  if (!L.endsSelf) pick({ type: 'exit_totem', x: L.exit.x, y: L.exit.floor - SHRINE_UP, ...(great ? { own: true as const } : {}) });
+  const overIt = slabOver(L.beats.flatMap((b) => b.words ?? []), L.exit); // (ENG-W7DIG)
+  if (!L.endsSelf) pick({ type: 'exit_totem', x: L.exit.x, y: L.exit.floor - SHRINE_UP, ...(great ? { own: true as const } : {}), ...(overIt === undefined ? {} : { under: overIt }) });
   const badThreads = checkThreads(threads, fuses, (L.clocks ?? []).map((c) => c.id), { ledges, tempo: !!L.tempo });
   if (badThreads.length) throw new Error(`direct level ${config.id}: ${badThreads.join('; ')}`);
   // (every writer of a footfall beat the level lays goes into this list: one writer a beat, footBeat.ts)

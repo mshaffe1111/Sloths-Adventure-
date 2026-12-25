@@ -1,0 +1,31 @@
+out  7-6 easy seed 1: 258 s, 0 hearts, thumb taken 19 times
+out  7-6 easy seed 4: 329 s, 0 hearts, thumb taken 21 times
+out  7-6 easy seed 7: 293 s, 0 hearts, thumb taken 20 times
+out  7-6 easy seed 10: 272 s, 0 hearts, thumb taken 18 times
+out  7-6 easy seed 13: 255 s, 0 hearts, thumb taken 16 times
+out  7-6 easy seed 16: 408 s, 0 hearts, thumb taken 26 times
+out  7-6 easy seed 19: 343 s, 0 hearts, thumb taken 21 times
+out  7-6 easy seed 22: 327 s, 0 hearts, thumb taken 19 times
+     85 s: the hand stands at 1065,1000 and does nothing; any thumb: on after 22 s, at 1271,1000
+out  7-6 easy seed 25: 240 s, 0 hearts, thumb taken 15 times
+out  7-6 easy seed 28: 249 s, 0 hearts, thumb taken 14 times
+out  7-6 easy seed 31: 328 s, 0 hearts, thumb taken 20 times
+out  7-6 easy seed 34: 456 s, 0 hearts, thumb taken 22 times
+     173 s: the hand stands at 1065,1000 and does nothing; any thumb: on after 108 s, at 1215,1000
+out  7-6 easy seed 37: 313 s, 0 hearts, thumb taken 20 times
+     66 s: the hand stands at 1065,1000 and does nothing; any thumb: on after 2 s, at 1220,1000
+out  7-6 easy seed 40: 250 s, 0 hearts, thumb taken 17 times
+out  7-6 easy seed 43: 272 s, 0 hearts, thumb taken 16 times
+out  7-6 easy seed 46: 429 s, 0 hearts, thumb taken 26 times
+     95 s: the hand stands at 1065,1000 and does nothing; any thumb: on after 31 s, at 1204,1000
+out  7-6 easy seed 49: 256 s, 0 hearts, thumb taken 16 times
+out  7-6 easy seed 52: 311 s, 0 hearts, thumb taken 21 times
+     64 s: the hand stands at 1065,1000 and does nothing; any thumb: on after 1 s, at 1220,1000
+out  7-6 easy seed 55: 287 s, 0 hearts, thumb taken 17 times
+out  7-6 easy seed 58: 279 s, 0 hearts, thumb taken 17 times
+out  7-6 easy seed 61: 282 s, 0 hearts, thumb taken 19 times
+out  7-6 easy seed 64: 307 s, 0 hearts, thumb taken 19 times
+out  7-6 easy seed 67: 257 s, 0 hearts, thumb taken 17 times
+out  7-6 easy seed 70: 292 s, 0 hearts, thumb taken 19 times
+7-6 easy: 24 runs, 0 did not come to the door, 0 times no thumb found the way on; thumb taken 455 times, 45 s
+   341 holds on a wall asked: r 180, u 161

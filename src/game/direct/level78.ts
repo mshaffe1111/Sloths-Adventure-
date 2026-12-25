@@ -158,6 +158,8 @@ export function layout78(s: Setting): DirectLayout {
       finds: [{ id: 'w7_book', x: x(640 - ALBUM.u), floor: y(footOf(ALBUM.flight) + ALBUM.up) }],
       // (they lead the way through the first two storeys, and to what is new after them; none in the dark, where the light is to show the way)
       petals: FLIGHTS.flatMap((f, i) => { const over = (a: Span, up: number) => { const [p, q] = sided(f.inside, a); return { x: x((p + q) / 2), floor: y(footOf(i) + up) - 52, n: 1 }; }; return f.storey === 5 ? [] : [...(i < 2 ? f.ledges.map((q) => over(q.at, q.up)) : []), over(f.stone, f.out)]; }),
+      // (the eighth word of the one sentence World 7's doors make, cut in the wall over the last door. It lights without a sound: nobody speaks up here)
+      words: [{ word: 'VERY', x: x(567), y: y(TOP) - 212, near: 170, silent: true }],
       twoWays: [towerRow(s)],
     }],
   };
