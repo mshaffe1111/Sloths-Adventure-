@@ -5,7 +5,7 @@
  * One self-contained function: it is sent into the page as text.
  */
 export function hand98(e, route, who, seed) {
-  let n = 0, s = seed * 9301 + 7, wait = 0, idle = 1.5, last = null, tries = 0, back = 1, pressT = 0, hop = false, held = 0, lastX = 0;
+  let n = 0, s = seed * 9301 + 7, wait = 0, idle = 1.5, last = null, tries = 0, back = 1, pressT = 0, hop = false, held = 0, lastX = 0, steps = 0;
   const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
   const piece = () => e.pieces.find((q) => q.kind === 'behindHim'), lag = { late: 0.25, child: 0.3, never: 0.1 }[who], queue = [];
   const see = () => { const p = e.player, q = piece(); return { t: e.gameTime, x: p.x, y: p.y, g: p.grounded, c: !!p.climbing, vy: p.vy, it: q.it.it && { ...q.it.it }, knot: q.it.knot, up: [...q.up], burn: q.burn }; };
@@ -36,7 +36,7 @@ export function hand98(e, route, who, seed) {
     // (through it already)
     if (w.gate !== undefined && Math.abs(now.y - w.y) < 6 && (now.x - q.row.gates[w.gate].x) * (w.x - q.row.gates[w.gate].x) < 0) { n++; return at.pad(); }
     if (there && w.knot === undefined) {
-      if (w.gate !== undefined && old.up[w.gate] < 1) { if (who === 'never') { back = -back; out[back > 0 ? 'right' : 'left'] = true; return out; } if (who === 'late') { out[q.row.gates[w.gate].x > now.x ? 'right' : 'left'] = true; return out; } }
+      if (w.gate !== undefined && old.up[w.gate] < 1) { if (who === 'never') { if (++steps % 9 === 0) back = -back; out[back > 0 ? 'right' : 'left'] = true; return out; } if (who === 'late') { out[q.row.gates[w.gate].x > now.x ? 'right' : 'left'] = true; return out; } }
       else { n++; return at.pad(); }
     }
     const dx = w.x - now.x, side = Math.abs(dx) > (there ? 99 : 6) ? (dx > 0 ? 'right' : 'left') : null;

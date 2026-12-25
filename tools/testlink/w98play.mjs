@@ -55,7 +55,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
   await page.evaluate(play, [who, Number(seed)]);
   const S = () => page.evaluate(() => { const e = window.__toy.engine(), q = e.pieces.find((k) => k.kind === 'behindHim'); return { t: e.gameTime, x: Math.round(e.player.x), y: Math.round(e.player.y), n: window.__h.n, zings: q.it.count.zings, told: q.told, done: !!document.querySelector('.ft-over'), cry: window.__cry }; });
   const t0 = Date.now(); let q, next = 0;
-  for (;;) { q = await S(); if (q.done || q.cry || Date.now() - t0 > (240000)) break; if (Number(every) && q.t >= next) { await shot(q.t.toFixed(1).padStart(4, '0')); next = q.t + Number(every); } await page.waitForTimeout(Number(every) ? 15 : 60); }
+  for (;;) { q = await S(); if (q.done || q.cry || Date.now() - t0 > 1000 * Number(process.env.SECS ?? 150)) break; if (Number(every) && q.t >= next) { await shot(q.t.toFixed(1).padStart(4, '0')); next = q.t + Number(every); } await page.waitForTimeout(Number(every) ? 15 : 60); }
   if (q.cry || !q.done) bad++;
   console.log(`${name} ${set} ${who} ${seed}: ${q.done ? 'AT THE DOOR' : `NOT THERE (step ${q.n}, ${q.x}, ${q.y}) ${q.cry ?? ''}`} ${q.t.toFixed(1)} s, zings ${q.zings}\n  ${q.told.map((w) => `${w.t.toFixed(1)} ${w.what}${w.n ?? ''}${w.x ? ` (${w.x},${w.y})` : ''}`).join(', ')}`);
 }));
