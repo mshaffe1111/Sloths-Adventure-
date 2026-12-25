@@ -267,6 +267,8 @@ export interface SwoopRow {
   shadow?: number;
   /** the first crown, where he starts, if it is more than a plain one */
   first?: Crown;
+  /** warm air rises out of EVERY valley from the first try, at least so much (0 to 1; SWOOP.air): Easy (the lead, 12-24; nothing else is different there) */
+  warm?: number;
   /** HE COMES WALKING (swoopEnds.ts): the leaf grows at the brink of the first crown, and till he takes it his legs are his own */
   walk?: true;
   /** and after the last bed he lays it over the smallest one, goes in at the great trunk and comes out here, at the foot of the wood; the door is there */
@@ -302,6 +304,11 @@ export const SWOOP_ENDS = 260;
 const LEAFY = 100;
 /** that hill's height (px) */
 const HILL = 900;
+/** the air that rises out of the valley behind crest `i`, so much of it (0 to 1). A bed close under the crest is no valley: none there */
+export function airOut(r: SwoopRow, c: readonly Crest[], i: number, k: number): Treetops['air'] {
+  const w = r.waves[i], a = c[i], b = c[i + 1];
+  return w && b && w.air >= 360 && k > 0 ? { k, x0: a.x + a.flat[1] + 10, x1: b.x - b.flat[0] + 10, top: b.y } : undefined;
+}
 export function treetopsOf(r: SwoopRow): Treetops {
   const c = crestsOf(r), last = c[c.length - 1], pts: Array<[number, number]> = [[c[0].x - SWOOP_ENDS, c[0].y]];
   c.forEach((q, i) => { pts.push([q.x - q.flat[0], q.y], [q.x + q.flat[1], q.y]); if (c[i + 1]) { const d = dipOf(r, c, i), b = r.waves[i].basin ?? 0; if (b) pts.push([d.x - b, d.y], [d.x + b, d.y]); else pts.push([d.x, d.y]); } });

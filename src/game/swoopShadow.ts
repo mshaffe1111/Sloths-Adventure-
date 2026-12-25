@@ -2,7 +2,7 @@
  * swoopShadow — THE WAY OVER, worked out by his own rules (swoop.ts; 8-6, ENG-SWIM): where to let go and where to hold on every wave to the end, with room for a thumb that is a little early
  * or a little late. The second shadow flies it, always by HIS PLACE and never by a clock: where he is on the way, half a second further on. No engine, no stage.
  */
-import { bedsOn, crestsOf, dipOf, leapFrom, newFlight, SLEEPER, SWOOP, swoopStep, treetopsOf, type Crest, type Flight, type SwoopEvent, type SwoopRow, type Treetops } from './swoop.ts';
+import { airOut, bedsOn, crestsOf, dipOf, leapFrom, newFlight, SLEEPER, SWOOP, swoopStep, treetopsOf, type Crest, type Flight, type SwoopEvent, type SwoopRow, type Treetops } from './swoop.ts';
 
 const DT = 1 / 30;
 /** it is this far ahead of him on the way (s) */
@@ -13,7 +13,7 @@ interface Got { f: Flight; path: WayPoint[]; ok: boolean; /** over the next cres
 /** from this flight, held till x `fold`, folded `drop` s, then held: over the next crest or down on its bed */
 function tryWave(f0: Flight, fold: number, drop: number, to: Crest, row: SwoopRow, c: readonly Crest[], i: number, T: Treetops, bed: readonly [number, number] | null, leap: number): Got {
   const f = { ...f0 }, ev: SwoopEvent[] = [], path: WayPoint[] = [], dip = dipOf(row, c, i), nest = row.waves[i].nest ?? [];
-  let foldT = -1, t = 0;
+  let foldT = -1, t = 0; T.air = airOut(row, c, i, row.warm ?? 0); // (on Easy the air rises under her too, or her way is not true)
   const in_ = to.sleepers?.length ? 12 : -4; // (a crown with nobody on it: its very edge too)
   while (t < 9) {
     if (foldT < 0 && f.mode !== 'perch' && f.x >= fold) foldT = t;

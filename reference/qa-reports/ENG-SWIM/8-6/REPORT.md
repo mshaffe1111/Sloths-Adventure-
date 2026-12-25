@@ -3,6 +3,37 @@
 On Matt's phone: the fifth hash, 7:16 PM, code `2a9d450144951fb69a2edbb18e5c0d0ad9dd1605` on t-eng-swim. The section just below is newer and not on his phone. Page: `python3 tools/testlink/build.py --toy w86`. It opens on the PLAIN GRAY SKETCH (no paint, no bar, no hearts); the switch has six empty waves, landing alone, on and on, and the whole flight on the painted wood for the workshop.
 Pictures: `last-bed.webp` (from the last crest to the end, both ways up), `dips-sideways.webp` (the two dips with sleepers, the phone turned), `sketch-upright.webp`, `sketch-sideways.webp`, `whole-upright.webp` (painted, the big shadow still a butterfly in it), `parachute.jpg`. Numbers: `hands.txt`.
 
+## Easy has its own air, and the help comes earlier and stays (11:10 PM)
+The lead's two answers, 10:53 PM. Nothing here is on a page yet: see the first step below.
+- **Easy: warm air out of every valley from the first try.** The waves, the crowns, the times and the words are Normal's. On the screen it is the same quiet flight with a few more leaves going up. A bed close under its crest is no valley: it has its own help, as before.
+- **Normal: the help comes after the third loss in one valley,** behind the trees too (it was one later there), and once three valleys have had to give it, it stays to the end of the flight.
+- **The hand that never learns, 0.22 to 0.38 s, 48 flights a setting, all home:**
+
+| opens so high over the leaves (px) | 200: lost, middle / most | 225 | 250 | a flight, middle (s) |
+|---|---|---|---|---|
+| Normal before (44a371fdd, counted again) | 32 / 39 | 19 / 27 | 11 / 15 | 248, 203, 158 |
+| Normal now | 12 / 16 | 13 / 16 | 9 / 15 | 160, 167, 153 |
+| Easy now | 2 / 6 | 1 / 3 | 0 / 1 | 113, 108, 105 |
+
+Never more than 5 lost in one valley, on either setting.
+
+- **Ordinary hands, 40 flights each:** Normal as before (0.3 s: 25 without a loss; 0.5 s: 12). Easy 36 and 26.
+- **Found by the count and cured: on Easy the second shadow showed the wrong moment.** Her way was worked out in air that does not rise, so who followed her came through clean in 17 of 40, who did not in 35. It is worked out in Easy's air now: 36 and 36. Normal's way is the same to the letter.
+- **More help is also more help for a thumb that only beats time.** Whole flights within three minutes, of 289 beats: Normal 8 (it was 2; seven of them need 168 to 179 s and lose 6 to 10), Easy 30. At random 0 of 100 on both.
+- **A thumb that is only held gets nothing from it:** valley by valley the same on Easy as on Normal, never past her, never home. (Pressed anew on each crest and only held, it does come over 10 of the 22 valleys from some places, on both settings, as before tonight. Never the whole flight.)
+- **His own shadow** is baked once; it was a gradient made anew in every frame, which put one crest over the limit (3 of 2). Same picture.
+- **What a painted frame costs** has its own tool now, `tools/inspect/swoopCost.mjs`: it flies the whole flight and fails over `limits.json`. PASS, both ways up: at most 4.8 screens (7.5), 123 pictures (400), 56 paints (1800), 2 gradients (2), 9 clips (19). Counted before tonight's air, which draws a few leaves more. Frame TIME is not settled: other work ran beside it.
+- Tests: the flight 44, its neighbours' 38 files 375 pass, 0 fail; `src/audio` 224; tsc, generality and artcheck pass. Two new tests; the one for her way fails on the old way (9 of 20 against 18).
+- NOT RUN: the page build (below), paintcheck, drawcheck, clipcheck, the wide sweep, the lock on Worlds 1 to 7 (only the flight's own files changed tonight).
+
+### The next step, in this order
+1. **Merge main's release `3de665660` (PR 101) by hash.** Until then `build.py` refuses every page from this branch, 44a371fdd too. Two files conflict: `engine.ts` and `touchGestures.ts`. Then all tests, the lock, the page and its picture check.
+2. `drawcheck.mjs`: its harness for toy stages, with its own test (it finds no engine on 8-64, exit 2).
+3. Frame time on the built page beside 4-3, with nothing else running.
+4. ART-W6's travelling wood `c52b1a4c6`, when they say flown whole.
+5. The peek: the third pose is asked of ART-W6, no answer yet.
+6. W8-PITCH-2's word on tonight's hash: is it too long, do the late dives feel fair, is Easy easy enough.
+
 ## She is in the whole flight, and carries nobody for nothing (10:52 PM)
 W8-PITCH-2 on 9a673fdd9: the best joke in 8-6, but she plays the level for me: a thumb held down from the first valley on came over both her crowns for nothing, and who dived late after her throw fell. Turned round, then joined. Pictures: `she-turns-over-joined.webp`.
 - **A thumb still down from the landing is no hold,** as everywhere else: she throws him with the leaf shut, back on to her belly, again and again, till he lifts it once. Tested from the valley BEFORE her, at twelve moments of her turning.
@@ -17,7 +48,7 @@ W8-PITCH-2 on 9a673fdd9: the best joke in 8-6, but she plays the level for me: a
 - **The second shadow in paint** (`second-shadow-painted.webp`): the wood's own leaves shine out round her, softly to nothing, and she lies on leaves only, never on the air beside them.
 - **What a painted frame costs,** my own count over the whole flight, before she was joined: at most 5.0 screens (limit 7.5), 109 pictures (400), 56 paints (1800), 9 clips but for one frame as the foot of the wood is baked in the dark. `drawcheck.mjs` itself cannot play it: its harness finds no engine on 8-64 (exit 2). OPEN.
 - **Lock, Worlds 1 to 7,** on 9a673fdd9: 72 stages, two layouts, both settings, the same bytes.
-- **Easy is the same flight as Normal.** That was never decided, only left.
+- **Easy is the same flight as Normal.** That was never decided, only left. (Decided and built since: the section above.)
 - Tests: 38 files 373 pass, 0 fail; `src/audio` 224. The page is built and its picture check passes.
 
 ## She turns over, in gray, its own entry on the switch (10:32 PM)

@@ -2,12 +2,13 @@
  * HANDS FOR 8-6's FLYING (ENG-SWIM), on the real piece (pieces/swoopPiece.ts) with its own rules, no page: thousands of flights in a second.
  *   people   see the picture `late` s late, wobble, begin with a guess at when to open, and learn from each miss (a thump: sooner; not over: later)
  *   cheats   hold on all the way, never hold, tap like a clock, tap at random: none may do as well as somebody who looks
- *   npx tsx tools/inspect/swoopHands.ts [--waves whole|six|on|land|breath] [--runs 60]
+ *   npx tsx tools/inspect/swoopHands.ts [--waves whole|six|on|land|breath] [--runs 60] [--setting easy]
  */
 import '../../src/game/headlessDom.ts';
 import { SwoopPiece } from '../../src/game/pieces/swoopPiece.ts';
 import { swoopRow, type SwoopWay } from '../../src/game/direct/swoopHarness.ts';
 import type { PieceHost } from '../../src/game/stagePiece.types.ts';
+import type { Setting } from '../../src/game/direct/lay.ts';
 import type { SwoopRow } from '../../src/game/swoop.ts';
 import { chance, clock, HOLDS, NEVER, PEOPLE, person, type Hand } from './swoopPeople.ts';
 
@@ -45,7 +46,7 @@ export function windowOf(row: SwoopRow, i: number, fold: number): { first: numbe
 
 if (process.argv[1]?.endsWith('swoopHands.ts')) {
   const arg = (k: string, d: string) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
-  const row = swoopRow(arg('waves', 'whole') as SwoopWay), runs = Number(arg('runs', '60')), mid = (a: number[]) => [...a].sort((p, q) => p - q)[Math.floor(a.length / 2)], most = (a: number[]) => [...a].sort((p, q) => p - q)[Math.floor(a.length * 0.9)];
+  const row = swoopRow(arg('waves', 'whole') as SwoopWay, arg('setting', 'normal') as Setting), runs = Number(arg('runs', '60')), mid = (a: number[]) => [...a].sort((p, q) => p - q)[Math.floor(a.length / 2)], most = (a: number[]) => [...a].sort((p, q) => p - q)[Math.floor(a.length * 0.9)];
   if (arg('waves', 'whole') === 'six') for (const i of row.waves.keys()) console.log(`wave ${i + 1} (${row.waves[i].up >= 0 ? `up ${row.waves[i].up}` : `down ${-row.waves[i].up}`}): he may open for ${[-10, 30, 60, 100, 140].map((f) => { const w = windowOf(row, i, f); return `fold ${f}: ${Number.isNaN(w.first) ? 'none' : `${Math.round((w.last - w.first + DT) * 1000)} ms (${w.first.toFixed(2)}-${w.last.toFixed(2)}), best +${w.best.toFixed(0)}`}`; }).join(' | ')}`);
   const most_ = 240;
   const count = (fs: Flown[], w: string) => fs.reduce((s, f) => s + f.why.filter((k) => k.startsWith(w)).length, 0);

@@ -229,8 +229,40 @@ test('people get there: an ordinary hand and a slow one; behind the second shado
 test('no valley holds anybody: a hand 0.22 to 0.38 s late that never learns is through each within six tries, and home (W8-PITCH-2 lost 25 in one; the lead: "that hand is my measure for an ordinary child")', () => {
   for (const opens of [200, 225, 250]) for (let s = 1; s <= 8; s++) { const f = flyWith(WHOLE, neverLearns(0.22, 0.38, s, opens), 300); assert.ok(f.done && f.fell.every((n) => n <= 5), `opens ${opens}, hand ${s}: ${f.done ? 'home' : 'not home'}, ${f.fell.join(' ')}`); }
   for (const opens of [200, 225, 250]) { const f = flyWith(WHOLE, neverLearns(0.25, 0.25, 1, opens), 300); assert.ok(f.done && f.fell.every((n) => n <= 5), `always 0.25 s, opens ${opens}: ${f.fell.join(' ')}`); }
+  // (and over the whole flight: 16 at most when this was written, where it had been 39)
+  for (const opens of [200, 225, 250]) for (let s = 1; s <= 8; s++) { const f = flyWith(WHOLE, neverLearns(0.22, 0.38, s, opens), 300), all = f.fell.reduce((a, n) => a + n, 0); assert.ok(all <= 20, `opens ${opens}, hand ${s}: ${all} lost in one flight`); }
   // (the air is there only where he is, and only as much as he needs: at the first try over an empty dip in the second half, none)
   const q = new SwoopPiece(WHOLE), host = hostAt(); q.crest = 7; Object.assign(q.f, { mode: 'glide', x: q.crests[7].x + 100, y: q.crests[7].y - 80, vx: 170, vy: 95 }); q.step(DT, host); assert.equal(q.tops.air, undefined);
+});
+
+/** over the middle of the valley behind crown `i`, at his first try there */
+const overDip = (q: SwoopPiece, i: number) => { q.crest = i; Object.assign(q.f, { mode: 'glide', x: q.crests[i].x + 100, y: q.crests[i].y - 80, vx: 170, vy: 95 }); q.step(DT, hostAt()); return q.tops.air; };
+/** a valley with a crown beyond it, and not a bed straight under the crest (which helps in its own way) */
+const valleys = WHOLE.waves.map((w, i) => ({ w, i })).filter(({ w }) => w.air >= 360).map(({ i }) => i);
+
+test('Easy: warm air out of every valley from the first try, and nothing else is different (the lead, 12-24)', () => {
+  const easy = swoopRow('whole', 'easy'), { warm, ...rest } = easy; assert.ok(warm! > 0); assert.deepEqual(rest, WHOLE); assert.equal(WHOLE.warm, undefined); assert.deepEqual(swoopFaults(easy), []);
+  assert.deepEqual(swoopRow('whole', 'normal'), WHOLE);
+  for (const i of valleys) assert.ok((overDip(new SwoopPiece(easy), i)?.k ?? 0) >= warm!, `valley ${i}: no air at the first try`);
+  // (and it plays nothing for him: a thumb that is pressed on her crown and only held is not over, as on Normal)
+  for (const i of easy.waves.map((_, k) => k).filter((k) => crestsOf(easy)[k].turns)) for (const x of [-40, 0, 40]) {
+    const q = new SwoopPiece(easy), host = hostAt(), c = q.crests[i]; q.crest = i; Object.assign(q.f, { mode: 'settle', x: c.x + x, y: c.y - 40, vx: 0, vy: 150 });
+    let down = false; while (host.t < 12 && q.crest === i) { if (!down && q.f.mode === 'perch' && host.t > 0.7) { q.thumb.down(1); down = true; } q.step(DT, host); host.t += DT; }
+    assert.ok(down && q.crest === i, `she carried him past, crown ${i}, ${x}`);
+  }
+  // (and her way is true in that air too: worked out without it, who followed her came through clean in 17 of 40 instead of 36)
+  const o = PEOPLE['an ordinary hand, 0.3 s'], clean = (follows: boolean) => Array.from({ length: 20 }, (_, i) => flyWith(easy, person(o, i + 1, follows), 180)).filter((f) => f.done && !f.lost).length;
+  assert.ok(clean(true) >= clean(false) - 1 && clean(true) >= 16, `who follows her: ${clean(true)} of 20 clean; who does not: ${clean(false)}`);
+  // (the hand that never learns: 6 lost at most when this was written)
+  for (const opens of [200, 225, 250]) for (let s = 1; s <= 8; s++) { const f = flyWith(easy, neverLearns(0.22, 0.38, s, opens), 300), all = f.fell.reduce((a, n) => a + n, 0); assert.ok(f.done && all <= 8, `opens ${opens}, hand ${s}: ${f.done ? 'home' : 'not home'}, ${f.fell.join(' ')}`); }
+});
+
+test('the help comes after the third loss in one valley; and once three valleys have had to give it, it stays (the lead, 12-24)', () => {
+  const at = valleys.filter((i) => !WHOLE.waves[i].warm), q = new SwoopPiece(WHOLE), p = q as unknown as { missed: number; backs: number };
+  const lost = (i: number, n: number) => { p.missed = p.backs = n; return overDip(q, i)?.k ?? 0; };
+  assert.ok(at.length > 5);
+  for (const i of at.slice(0, 3)) { assert.equal(lost(i, 0), 0, `valley ${i}, first try`); assert.equal(lost(i, 2), 0, `valley ${i}, two lost`); assert.ok(lost(i, 3) > 0, `valley ${i}, three lost`); }
+  for (const i of at.slice(3)) assert.ok(lost(i, 0) > 0, `valley ${i}: the help has gone again`);
 });
 
 test('the second shadow goes by HIS place: half a second on along a way that is true, whatever the clock says; and it folds before he should', () => {

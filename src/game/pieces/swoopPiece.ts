@@ -15,7 +15,7 @@ import { drawCanopy, RIG_OVER, SwoopRig } from '../swoopRig.ts';
 import { drawTurner, TURN, Turner } from '../swoopTurns.ts';
 import { drawNearWindow, QUIET, type Watcher } from '../swoopQuiet.ts';
 import { darkAt, drawCover, drawFoot, drawGrowingLeaf, drawLaidLeaf, ENDS } from '../swoopEnds.ts';
-import { bedsOn, crestsOf, dipOf, leapFrom, newFlight, SLEEPER, SWOOP, swoopStep, treetopsOf, type Crest, type Flight, type SwoopEvent, type SwoopRow, type Treetops } from '../swoop.ts';
+import { airOut, bedsOn, crestsOf, dipOf, leapFrom, newFlight, SLEEPER, SWOOP, swoopStep, treetopsOf, type Crest, type Flight, type SwoopEvent, type SwoopRow, type Treetops } from '../swoop.ts';
 import { shadowAt, shadowWay, type WayPoint } from '../swoopShadow.ts';
 import { footReady } from '../swoopFoot.ts';
 import { mastReady } from '../swoopMast.ts';
@@ -67,7 +67,7 @@ const FOUND = [12, 19] as const;
 const HOME = [0, 7, 12] as const, DOOR = [7, 12, 16] as const, WOKE = [-5, -4] as const;
 const notes = (all: readonly number[]): void => { for (const n of all) sound.playRoadStep(n); };
 /** LOST IN THE SAME VALLEY so often, air rises out of it, so much; and after so many more, all of it (swoop.ts SWOOP.air; W8-PITCH-2 lost 25 in one valley, the lead: "quietly") */
-const AIR = { after: 3, some: 0.65, all: 5 } as const;
+const AIR = { after: 3, some: 0.65, all: 5, /** once it has had to come in so many valleys it stays, for the rest of the flight (the lead, 12-24) */ stays: 3 } as const;
 /** how deep into the leaves he is still seen (px) */
 const INTO = 30;
 /** he is up on a dead top if he comes this near its middle, at most this much under its tip or over it (px), and not faster up than this (px/s) */
@@ -90,6 +90,8 @@ export class SwoopPiece implements StagePiece {
   private runs: { x: number; to: number } | null = null;
   private byHer: 'shut' | 'open' | null = null;
   private flops = false;
+  /** the valleys in which the air has had to help him */
+  private readonly helped = new Set<number>();
   /** how far the leaf is open in his paw as he stands beside her, his thumb down */
   private ready = 0;
   /** the trees that breathe */
@@ -356,10 +358,11 @@ export class SwoopPiece implements StagePiece {
   }
   /** the air that rises out of the valley he is over: over who sleeps there always a little; and after so many falls in the same one, out of any */
   private airOver(): Treetops['air'] {
-    const w = this.row.waves[this.crest], a = this.crests[this.crest], b = this.crests[this.crest + 1]; if (!w || !b || this.nearBy()) return undefined;
-    // (behind a tree that breathes the breath helps first, and a miss there may have cost nothing: so counted by how often he came back, and one later)
-    const n = a.breath ? this.backs - 1 : this.missed, k = Math.max(w.warm ?? 0, n >= AIR.all ? 1 : n >= AIR.after ? AIR.some : 0);
-    return k > 0 ? { k, x0: a.x + a.flat[1] + 10, x1: b.x - b.flat[0] + 10, top: b.y } : undefined;
+    const w = this.row.waves[this.crest], a = this.crests[this.crest]; if (!w || this.nearBy()) return undefined;
+    // (behind a tree that breathes a miss may have cost nothing: so counted by how often he came back)
+    const n = a.breath ? this.backs : this.missed; if (n >= AIR.after) this.helped.add(this.crest);
+    const k = Math.max(w.warm ?? 0, this.row.warm ?? 0, n >= AIR.all ? 1 : n >= AIR.after || this.helped.size >= AIR.stays ? AIR.some : 0);
+    return airOut(this.row, this.crests, this.crest, k);
   }
   /** the next bed lies straight under this crest: he is thrown back to its very edge, so that he may let go again at once */
   private nearBy(): boolean { const w = this.row.waves[this.crest]; return !!w && w.air < 360; }

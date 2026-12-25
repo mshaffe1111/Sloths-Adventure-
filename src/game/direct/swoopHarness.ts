@@ -59,16 +59,18 @@ const WHOLE: readonly Wave[] = [
 const STEP: Wave = { air: 150, deep: 30, up: -300, crown: { flat: [150, 420], land: true } };
 const ROWS: Readonly<Record<SwoopWay, readonly Wave[]>> = { turns: TURNS, whole: WHOLE, painted: [STEP, ...WHOLE], level: [STEP, ...WHOLE], breath: [{ air: 470, deep: 420, up: -40, crown: { flat: [70, 60] } }, ...TREES, { air: 460, deep: 380, up: -60, crown: { flat: [90, 90] } }], six: SIX, on: [SIX, SIX, SIX, SIX].flat(), land: [FAMILY, HIGH, { ...FAMILY, air: 520, deep: 520, up: -40 }] };
 const NIGHT = { shadow: 9 + TREES.length + SHE_TURNS.length, window: 4, hill: 60 } as const;
-export function swoopRow(what: SwoopWay = 'six'): SwoopRow {
-  const row: SwoopRow = { x: X, y: Y, waves: ROWS[what] };
+/** EASY: warm air out of every valley, from the first try; everything else is the same flight */
+const EASY = 0.65;
+export function swoopRow(what: SwoopWay = 'six', s: Setting = 'normal'): SwoopRow {
+  const row: SwoopRow = { x: X, y: Y, waves: ROWS[what], ...(s === 'easy' ? { warm: EASY } : {}) };
   if (what === 'whole') return { ...row, ...NIGHT };
   if (what !== 'level' && what !== 'painted') return row;
   // (one wave more, before the others; and the foot of the wood, far under the last bed and well past the hill behind it)
   const all: SwoopRow = { ...row, ...NIGHT, shadow: NIGHT.shadow + 1, window: NIGHT.window + 1, first: { spring: 20 }, walk: true }, c = crestsOf(all), end = c[c.length - 1];
   return { ...all, foot: { x: end.x + end.flat[1] + 2400, y: end.y + 800 } };
 }
-export function swoopToyLayout(_s: Setting, what: SwoopWay = 'whole'): DirectLayout {
-  const row = swoopRow(what), c = crestsOf(row), end = c[c.length - 1], foot = row.foot, low = Math.max(foot?.y ?? -Infinity, ...c.map((q) => q.y)), width = (foot?.x ?? end.x + end.flat[1]) + 1100;
+export function swoopToyLayout(s: Setting, what: SwoopWay = 'whole'): DirectLayout {
+  const row = swoopRow(what, s), c = crestsOf(row), end = c[c.length - 1], foot = row.foot, low = Math.max(foot?.y ?? -Infinity, ...c.map((q) => q.y)), width = (foot?.x ?? end.x + end.flat[1]) + 1100;
   // (painted, the wood itself is the floor, swoopArt.ts draws it: no block of World 8's ground under the leaves, with its roots and flowers sticking out of them)
   return {
     width, height: low + 1500, spawn: row.walk ? { x: X - 900, floor: Y + 70 } : { x: X - 30, floor: Y }, exit: foot ? { x: foot.x + 640, floor: foot.y } : { x: end.x + end.flat[1] + 320, floor: end.y },

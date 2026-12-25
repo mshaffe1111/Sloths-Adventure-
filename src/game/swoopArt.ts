@@ -4,6 +4,7 @@
 import { bedsOn, crestsOf, SWOOP_ENDS, treetopsOf, type Crest, type SwoopRow, type Treetops } from './swoop.ts';
 import { hemReady, layHem } from './swoopTops.ts';
 import { farReady, paintWindow, sheStands } from './swoopFar.ts';
+import { glow } from './swoopGlow.ts';
 import { greatReady, paintBed, paintGreat } from './swoopGreat.ts';
 import { paintSleeper, sleepersReady, type Kin } from './swoopSleepers.ts';
 
@@ -164,8 +165,7 @@ export function paintOwnShadow(ctx: CanvasRenderingContext2D, r: SwoopRow, T: Tr
     const kx = q.c.width / (q.x1 - q.x0), ky = q.c.height / (q.y1 - q.y0); g.drawImage(q.c, (a - q.x0) * kx, (t - q.y0) * ky, (b - a) * kx, (u - t) * ky, a - x0, t - y0, b - a, u - t);
   }
   g.globalCompositeOperation = 'source-atop'; g.translate(x - x0 - (s / n) * 10, y - y0 + 10 / n); g.rotate(Math.atan(s)); g.scale((24 + 46 * k) * (0.6 + 0.7 * open), 16 + 18 * k);
-  const c = g.createRadialGradient(0, 0, 0, 0, 0, 1), a = 0.3 + 0.42 * k; c.addColorStop(0, `rgba(3, 7, 16, ${a.toFixed(3)})`); c.addColorStop(0.55, `rgba(3, 7, 16, ${(a * 0.8).toFixed(3)})`); c.addColorStop(1, 'rgba(3, 7, 16, 0)');
-  g.fillStyle = c; g.fillRect(-1, -1, 2, 2);
+  glow(g, 'his shadow', [[0, 3, 7, 16, 1], [0.55, 3, 7, 16, 0.8], [1, 3, 7, 16, 0]], 0, 0, 1, 1, 0.3 + 0.42 * k); // (baked once: it was a gradient made anew in every frame)
   ctx.drawImage(shade, x0, y0); return true;
 }
 /** his own small shadow, right under him: small and pale when he is high, broad and dark when he is near (`h` px over the leaves) */
