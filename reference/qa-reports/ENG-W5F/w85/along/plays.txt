@@ -1,6 +1,12 @@
-h: along, hops, react 300 upright: OVER in 20.1 s, pushed her off 3, fell 3, she came by herself 1
-hw: along, hops, react 500 sideways: OVER in 31.7 s, pushed her off 4, fell 4, she came by herself 1
-k: along, knows, react 300 upright: OVER in 13.4 s, pushed her off 1, fell 0, she came by herself 0
-k5: along, knows, react 500 upright: OVER in 13.6 s, pushed her off 1, fell 0, she came by herself 0
-kw: along, knows, react 300 sideways: OVER in 13.4 s, pushed her off 1, fell 0, she came by herself 0
-l: along, leaves, react 300 upright: OVER in 19.8 s, pushed her off 2, fell 2, she came by herself 1
+all: along, knows, react 300 upright: OVER in 19.3 s, pushed her off 3, fell 0, petals 4 of 4, she came by herself 0
+allw: along, knows, react 500 sideways: OVER in 19.8 s, pushed her off 3, fell 0, petals 4 of 4, she came by herself 0
+back: along, knows, react 300 upright: OVER in 20.1 s, pushed her off 3, fell 0, petals 3 of 4, she came by herself 0
+backw: along, knows, react 500 sideways: OVER in 20.1 s, pushed her off 3, fell 0, petals 3 of 4, she came by herself 0
+bank: along, knows, react 300 upright: OVER in 16.2 s, pushed her off 2, fell 0, petals 1 of 4, she came by herself 0
+h: along, hops, react 300 upright: OVER in 23.3 s, pushed her off 3, fell 4, petals 1 of 4, she came by herself 1
+h2: along, hops, react 500 upright: OVER in 26.9 s, pushed her off 4, fell 5, petals 1 of 4, she came by herself 1
+hw: along, hops, react 500 sideways: OVER in 26.9 s, pushed her off 4, fell 5, petals 1 of 4, she came by herself 1
+l: along, leaves, react 300 upright: OVER in 19.2 s, pushed her off 2, fell 2, petals 0 of 4, she came by herself 1
+none: along, knows, react 300 upright: OVER in 13.5 s, pushed her off 1, fell 0, petals 0 of 4, she came by herself 0
+nonew: along, knows, react 500 sideways: OVER in 13.7 s, pushed her off 1, fell 0, petals 0 of 4, she came by herself 0
+there: along, knows, react 300 upright: OVER in 23.3 s, pushed her off 3, fell 0, petals 3 of 4, she came by herself 0

@@ -88,6 +88,8 @@ export class AlongPiece implements StagePiece {
     BOX.x0 = p.x - 60; BOX.x1 = p.x + 300; BOX.y0 = Math.min(p.y - 190, this.has === 'no' ? p.y - 190 : m.y - 50); BOX.y1 = p.y + 60;
     if (next - p.x < 420 && next > p.x - 500) BOX.x1 = Math.max(BOX.x1, Math.min(p.x + 640, next + 420));
     if (this.has === 'no' && Math.abs(m.x - p.x) < 560) { BOX.x0 = Math.min(BOX.x0, m.x - 80); BOX.x1 = Math.max(BOX.x1, m.x + 80); }
+    // (petals ahead: he sees them before he has to choose)
+    (m.row.petals ?? []).forEach((q, k) => { if (!this.got[k] && q.x > p.x - 120 && q.x < p.x + 460) { BOX.y0 = Math.min(BOX.y0, q.y - 34); BOX.x1 = Math.max(BOX.x1, q.x + 40); } });
     host.frame({ ...BOX, wide: 1.9, rate: 3 });
   }
   places(host: PieceHost): boolean {
