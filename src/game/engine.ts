@@ -8071,6 +8071,7 @@ export class GameEngine {
       kills: { ...this.statKills },
       seen: Array.from(this.statSeen),
       ...(this.dare ? { posts: this.dare.held() } : {}), // [ENG-W5F]
+      ...((q) => (q ? { flagged: q.forFlag!() } : {}))(this.pieces.find((k) => k.forFlag)), // (ENG-W5T)
     };
   }
 
@@ -8126,6 +8127,7 @@ export class GameEngine {
     // (Meeca's stage: the trunks behind the flag were cut on that run)
     this.mc?.resumeAt(flag.x);
     this.respawnAtCheckpoint('pit');
+    if (at.run.flagged) this.pieces.find((q) => q.restored)?.restored!(this.pieceHost, at.run.flagged); // (ENG-W5T)
     const p = this.player;
     this.floatingTexts = this.floatingTexts.filter((ft) => Math.abs(ft.x - p.x) > 160 || Math.abs(ft.y - p.y) > 220);
     this.addFloatingText('Back at your flag', p.x, p.y - 74, '#fde68a', 1.6);

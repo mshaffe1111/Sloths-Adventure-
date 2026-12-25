@@ -10,6 +10,8 @@ import { LEVEL_81 } from './direct/level81.ts';
 import type { SunPiece } from './pieces/sunPiece.ts';
 import { RealPlay } from './realPlay.ts';
 import type { StageStats } from './badges.ts';
+import { clearFlag, flagFor } from './flagResume.ts';
+import { asNativeApp, run, step } from './saveEngineHarness.ts';
 import { stageBackdropStem } from './stageBackdrops.ts';
 import { hurtLine, stageLine, waysideApplies } from './wayside.ts';
 
@@ -46,4 +48,32 @@ test('nothing in it can take a heart, on either setting: he falls at every tree 
     falls(O.low[0].x0 + 900, O.low[0].y - 40); assert.equal(r.p.hp, hp, 'nor in the way out');
     falls(T.at(-1)!.x, T.at(-1)!.y - 40, true); assert.equal(r.p.hp, hp - 1, 'and this test would have seen one: a sure hurt shows');
   }
+});
+test('two flags, and the phone closes the game at each: he goes on there, the shadow and the light as they belong to that tree, the leaf he stood by and his petals still his; on both settings', () => {
+  for (const s of BOTH) {
+    setDifficulty(s); asNativeApp(true);
+    try {
+      for (const k of [0, 1]) {
+        clearFlag(); const a = run('8-1', 1), P = a.e.pieces.find((q: { kind: string }) => q.kind === 'sun') as SunPiece, F = a.e.currentStage.checkpoints as Array<{ x: number; y: number; reached: boolean }>, T = P.sun.row.trees; assert.equal(F.length, 2); a.e.start(); a.e.isRunning = true;
+        const stand = (e: typeof a.e, x: number, y: number) => { Object.assign(e.player, { x, y, vx: 0, vy: 0, grounded: true }); }, tree = k ? T.findIndex((t, i) => T[i - 1]?.rest) : T.findIndex((t) => t.wakes);
+        // (before the flag: the tied leaf at the second one, and two petals)
+        if (k) { stand(a.e, P.sun.row.find!.x, P.sun.row.find!.y); step(a, 4); } P.has.add(0); P.has.add(1001); P.sun.reach(tree);
+        stand(a.e, F[k].x, F[k].y); step(a, 3); const kept = flagFor('8-1')!; assert.ok(kept && Math.abs(kept.x - F[k].x) < 2, `${s}, flag ${k + 1} is kept`); a.e.isRunning = false;
+        // the app is gone; he opens the game again and enters the level
+        const b = run('8-1', 1), Q = b.e.pieces.find((q: { kind: string }) => q.kind === 'sun') as SunPiece; b.e.start(); assert.ok(Math.abs(b.e.player.x - F[k].x) < 50 && Math.abs(b.e.player.y - F[k].y) < 8, 'he is at his flag'); assert.equal(Q.sun.tree, tree, 'and that is his tree');
+        assert.deepEqual([...Q.has], [0, 1001]); assert.equal(Q.star, k === 1, 'the leaf he stood by is still his');
+        // he does nothing for 5 s, and beside him runs a game nobody closed: at the first flag he has just come to his tree, at the second he has just fallen there. The shadow and every leaf are the same
+        const c = run('8-1', 1), R = c.e.pieces.find((q: { kind: string }) => q.kind === 'sun') as SunPiece; clearFlag(); c.e.isRunning = true; stand(c.e, F[k].x, F[k].y); if (k) { R.sun.reach(tree + 1); R.sun.returns(tree); } else R.sun.reach(tree);
+        step(b, 30 * 5); step(c, 30 * 5); assert.ok(Math.abs(Q.sun.foot - R.sun.foot) < 12, `${s}, flag ${k + 1}: the shadow ${Math.round(Q.sun.foot)}, in the other ${Math.round(R.sun.foot)}`); assert.deepEqual(Q.sun.leaves.map((l) => l.is), R.sun.leaves.map((l) => l.is));
+        if (k) assert.ok(Q.sun.holds(Q.sun.row.leaves.findIndex((l) => l.of === tree)), 'and the climb\'s first leaf is open');
+        assert.equal(b.e.lives, a.e.lives); b.e.stop();
+      }
+    } finally { asNativeApp(false); clearFlag(); setDifficulty('normal'); }
+  }
+});
+test('no card may lie on a leaf he has yet to choose from, nor on its petal: the guide is told of every open one ahead on this tree and the next, and of none behind him', () => {
+  const { r, P } = open('normal'), T = P.sun.row.trees, i = 12; P.sun.reach(i); r.p.x = T[i].x; r.p.y = T[i].y; for (let k = 0; k < 5; k++) r.frame({});
+  const out: Array<{ x0: number; y0: number; x1: number; y1: number }> = []; P.guideWants(out); const ahead = P.sun.leaves.filter((l) => l.row.of === i && l.is !== 'shut'); assert.ok(ahead.length >= 3);
+  for (const l of ahead) assert.ok(out.some((b) => b.x0 < l.row.x - 40 && b.x1 > l.row.x + 40 && b.y0 <= l.row.y - (l.row.petal ? 70 : 10) && b.y1 > l.row.y), `the leaf ${Math.round(l.row.x - T[i].x)} along`);
+  assert.ok(out.every((b) => b.x1 > r.p.x - 60));
 });

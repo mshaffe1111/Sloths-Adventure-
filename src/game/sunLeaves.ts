@@ -150,6 +150,8 @@ export class Sun {
   trembles(l: LeafRow): number { return SUN.droop + (l.holds ?? 0) + (this.hard.has(l) ? SUN.early.slower : 0) + (l.of === this.tree && this.helped ? SUN.often.holds : 0); }
   /** he walked back to an earlier bough, and stands there: the shadow goes back with him, and that tree asks him again */
   returns(i: number): void { if (i >= this.tree) return; this.tree = i; this.fell = 0; this.again(); this.fell = 0; }
+  /** the run goes on from a flag on this tree's bough: as after a fall there, but where the shadow wakes it is yet to wake */
+  resumes(i: number): void { if (i <= 0) return; if (this.row.trees[i].wakes) { this.tree = i - 1; this.reach(i); this.settle(); return; } this.tree = i; this.missed = this.fell = 0; this.again(); this.fell = 0; }
   readonly leaves: Leaf[];
   constructor(readonly row: SunRow) {
     const t = row.trees[0];
