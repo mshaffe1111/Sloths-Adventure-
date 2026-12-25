@@ -2,7 +2,7 @@
 
 **e22f1013d4d871a89fa08d36e2a9d1aaded08c77** (`held-thumb.bundle`, branch `held-thumb-bots`).
 
-**The expert on 120 layouts the 200 do not have (1-1 Normal, 41 to 160), the same layouts old and new** (`expert-120.txt`; the new side at 55cb9d204 and bdf2b6850, which play 1-1 alike):
+**The expert on 120 layouts the 200 do not have (1-1 Normal, 41 to 160), the same layouts old and new** (`expert-120.txt`; the new side at bdf2b6850):
 
 | | Old hand, old engine | New hand, the cure |
 |---|---|---|
