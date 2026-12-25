@@ -31,7 +31,7 @@ import { plateImage, preloadPlates, releasePlates } from './plates.ts';
 import { drawLivePlate, preloadLivePlates, releaseLivePlates } from './livePlates.ts';
 import { CEL_HD, CEL_K, CELS, drawCel, releaseCels, warmCels } from './storyCels.ts';
 import { clearOfBox } from './storyFrame.ts';
-import { PLATE_BASE, planPicture, plateSpan, storyView, type FreeScreen, type Plan, type ViewOpts } from './storyFaces.ts';
+import { floorOf, PLATE_BASE, planPicture, plateSpan, storyView, type FreeScreen, type Plan, type ViewOpts } from './storyFaces.ts';
 import { GROUND_LINE, groundImage } from './storyGround.ts';
 import { isPlate, PLATES } from './plateData.ts';
 import { FONT_READ } from './fonts.ts';
@@ -284,14 +284,15 @@ function drawParticles(ctx: CanvasRenderingContext2D, kind: StoryScene['particle
   }
 }
 
-function drawMood(ctx: CanvasRenderingContext2D, mood: StoryScene['mood'], w: number, h: number, t: number, moonlit = false) {
+/** the light of the hour over a w x h picture; `under`: how much more of it shows below when it is raised over the words (its tint ended in a straight edge there till 12-24) */
+function drawMood(ctx: CanvasRenderingContext2D, mood: StoryScene['mood'], w: number, h: number, t: number, moonlit = false, under = 0) {
   switch (mood) {
     case 'storm': {
       if (moonlit) {
         // (a painted storm plate is dark already: a light veil and the moon through the clouds, so it reads as a moonlit storm, not murk
         // (Matt's audit, 2026-10-30: the singing-storm memory was all murk under the wash))
         ctx.fillStyle = 'rgba(22, 20, 60, 0.16)';
-        ctx.fillRect(0, 0, w, h);
+        ctx.fillRect(0, 0, w, h + under);
         ctx.save();
         ctx.globalCompositeOperation = 'screen';
         const mg = ctx.createRadialGradient(w * 0.72, h * 0.12, 10, w * 0.72, h * 0.12, Math.max(w, h) * 0.75);
@@ -299,16 +300,16 @@ function drawMood(ctx: CanvasRenderingContext2D, mood: StoryScene['mood'], w: nu
         mg.addColorStop(0.45, 'rgba(120, 140, 200, 0.18)');
         mg.addColorStop(1, 'rgba(60, 70, 120, 0)');
         ctx.fillStyle = mg;
-        ctx.fillRect(0, 0, w, h);
+        ctx.fillRect(0, 0, w, h + under);
         ctx.restore();
       } else {
         ctx.fillStyle = 'rgba(22, 14, 56, 0.55)';
-        ctx.fillRect(0, 0, w, h);
+        ctx.fillRect(0, 0, w, h + under);
       }
       const phase = (t % 5) / 5;
       if (phase < 0.06) {
         ctx.fillStyle = `rgba(230, 235, 255, ${0.55 * (1 - phase / 0.06)})`;
-        ctx.fillRect(0, 0, w, h);
+        ctx.fillRect(0, 0, w, h + under);
       }
       break;
     }
@@ -317,17 +318,17 @@ function drawMood(ctx: CanvasRenderingContext2D, mood: StoryScene['mood'], w: nu
       g.addColorStop(0, 'rgba(120, 50, 140, 0.35)');
       g.addColorStop(1, 'rgba(255, 140, 60, 0.35)');
       ctx.fillStyle = g;
-      ctx.fillRect(0, 0, w, h);
+      ctx.fillRect(0, 0, w, h + under);
       break;
     }
     case 'night': {
-      if (!moonlit) { ctx.fillStyle = 'rgba(10, 18, 70, 0.5)'; ctx.fillRect(0, 0, w, h); break; }
+      if (!moonlit) { ctx.fillStyle = 'rgba(10, 18, 70, 0.5)'; ctx.fillRect(0, 0, w, h + under); break; }
       // (upright, a night with no painting of its own: the strips' dark plants fill most of the picture, and under the veil Thornbark was not to be made out. A lighter veil and the moon over them, as the storms got)
-      ctx.fillStyle = 'rgba(14, 24, 84, 0.3)'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = 'rgba(14, 24, 84, 0.3)'; ctx.fillRect(0, 0, w, h + under);
       ctx.save(); ctx.globalCompositeOperation = 'screen';
       const mg = ctx.createRadialGradient(w * 0.55, h * 0.42, 20, w * 0.55, h * 0.42, h * 0.62);
       mg.addColorStop(0, 'rgba(120, 140, 215, 0.42)'); mg.addColorStop(0.5, 'rgba(84, 100, 176, 0.24)'); mg.addColorStop(1, 'rgba(40, 50, 110, 0)');
-      ctx.fillStyle = mg; ctx.fillRect(0, 0, w, h); ctx.restore();
+      ctx.fillStyle = mg; ctx.fillRect(0, 0, w, h + under); ctx.restore();
       break;
     }
     case 'glow': {
@@ -335,7 +336,7 @@ function drawMood(ctx: CanvasRenderingContext2D, mood: StoryScene['mood'], w: nu
       g.addColorStop(0, 'rgba(255, 240, 180, 0.35)');
       g.addColorStop(1, 'rgba(255, 200, 120, 0)');
       ctx.fillStyle = g;
-      ctx.fillRect(0, 0, w, h);
+      ctx.fillRect(0, 0, w, h + under);
       break;
     }
     default:
@@ -1420,14 +1421,17 @@ function drawPlanned(ctx: CanvasRenderingContext2D, scene: StoryScene, t: number
   } else {
     if (!plated) drawGround(ctx, scene, h * ground, w, h, scroll, lift);
     giantLooksAt = scene.actors.find((q) => q.kind === 'milo' && !q.portrait)?.x ?? null;
-    drawFigures(ctx, scene, (c) => scene.actors.forEach((a) => drawActor(c, clearOfBox(pin(a, w, h), ground, h, fy, z, vh, lift, boxTop, SINK), w, h, t, ground, scroll)));
+    drawFigures(ctx, scene, (c) => scene.actors.forEach((a) => {
+      const q = pin(a, w, h), floor = floorOf(scene, a, q, ground);
+      drawActor(c, clearOfBox(q, floor, h, fy, z, vh, lift, boxTop, SINK), w, h, t, floor, scroll);
+    }));
   }
 
   drawFx(ctx, scene.fx, t, w, h);
   ctx.save();
   ctx.translate(0, -top);
   drawParticles(ctx, scene.particles, w, vh, t);
-  drawMood(ctx, scene.mood, w, vh, t, (!!scene.plate && isPlate(scene.plate) && scene.mood === 'storm') || (!scene.plate && scene.mood === 'night' && vh > w * 1.3));
+  drawMood(ctx, scene.mood, w, vh, t, (!!scene.plate && isPlate(scene.plate) && scene.mood === 'storm') || (!scene.plate && scene.mood === 'night' && vh > w * 1.3), lift * vh + 4);
   if (!plated) withBakeScale(STORY_BAKE, () => renderOverlay(ctx, scene.world, camX, w, vh * (1 + lift) + 4, t, true, true, true, false));
   ctx.restore();
   ctx.restore();

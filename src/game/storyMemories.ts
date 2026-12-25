@@ -90,28 +90,31 @@ export const GARDEN = chapter({ name: 'MEMORY · GRANDMA\'S GARDEN', w: 5, m: 'g
 
 // ═════════════════════════════════ World 5 · the middle of the story ═════════════════════════════════
 
-export const TEA = chapter({ name: 'WORLD 5 · TEA WITH THE QUEEN', w: 5, m: 'dusk', cue: 'tender', i: 0.3, base: { plate: 'tea', particles: 'petals' } }, [
-  N('The Tarantula Queen didn\'t bow. She laid out four cups, a plate of small cakes, and a napkin that was clearly not a napkin. The fourth cup went at the head of the table, in front of an empty chair.', 'P:idle@.26 D@.46^.4 B5#@.74<', { cue: 'comedy', i: 0.35 }),
-  QUEEN('Sit. I know you\'re in a hurry. Sit anyway. I haven\'t poured for anyone in nine years, and I\'d like to remember how it\'s done.', 'P:idle@.26 D@.46^.4 B5#@.74<'),
-  D('Pokey, it\'s a trap.', 'P:worried@.26 D@.46^.4 B5#@.74<'),
-  P('It\'s a tea.', 'P:talk@.26 D@.46^.4 B5#@.74<'),
+/** the head of the Queen's table, the chair she dusts and the cup she fills (the plate of "Tea at four", where he sits down in it); she is on her table by the cup, her collar still on */
+const HEAD_OF_TABLE = { plate: 'tea-four', plateX: 0.76, zoom: 1, focusX: 0.5 }, STILL = pan(1, 0.5, 0.58, 1.05, 0.48, 0.58, 8), HOSTESS = 'B5@.505^.675*.32%>';
+
+export const TEA = chapter({ name: 'WORLD 5 · TEA WITH THE QUEEN', w: 5, m: 'dusk', cue: 'tender', i: 0.3, base: { ...HEAD_OF_TABLE, particles: 'petals' } }, [
+  N('The Tarantula Queen didn\'t bow. She laid out four cups, a plate of small cakes, and a napkin that was clearly not a napkin. The fourth cup went at the head of the table, in front of an empty chair.', `P:idle@.415^.87*1%> D@.52^.42*.8% ${HOSTESS}`, { cue: 'comedy', i: 0.35, p: STILL }),
+  QUEEN('Sit. I know you\'re in a hurry. Sit anyway. I haven\'t poured for anyone in nine years, and I\'d like to remember how it\'s done.', `P:idle@.415^.87*1%> D@.52^.42*.8% ${HOSTESS}`),
+  D('Pokey, it\'s a trap.', `P:worried@.415^.87*1%> D@.52^.42*.8% ${HOSTESS}`),
+  P('It\'s a tea.', `P:talk@.415^.87*1%> D@.52^.42*.8% ${HOSTESS}`, { p: STILL }),
   D('It\'s a trap with cookies, which is the worst kind. I\'m not drinking anything. I\'m forty percent sugar already.', '=', { sting: 'laugh' }),
-  N('Pokey drank the whole cup, down to the leaves. The Queen watched every sip.', 'P:happy@.26 D@.46^.4 B5#@.74<', { cue: 'tender', i: 0.4 }),
-  D('Sip. Don\'t gulp. She\'s watching you gulp.', 'P:happy@.26 D:puzzled@.46^.4 B5#@.74<'),
-  QUEEN('You\'ll forgive an old queen for asking. It\'s a long road, and the Highlands are cold. Why do you keep going?', 'P:idle@.26 D@.46^.4 B5#@.74<'),
-  P('Because she waited for me once.', 'PF:happy@.4', { cue: 'meeca', i: 0.4 }),
-  QUEEN('Ah.', 'P:idle@.26 D@.46^.4 B5#@.74<', { cue: 'sorrow', i: 0.3 }),
-  QUEEN('Mind that chair. I dust it every morning. He always put his feet up on it, and he took too much honey and not enough company. We were a council in the old days, ten of us and him at the head. We argued about everything. It was glorious.', '='),
-  P('Who sat there?', 'P:surprised@.26 D@.46^.4 B5#@.74<'),
+  N('Pokey drank the whole cup, down to the leaves. The Queen watched every sip.', `P:happy@.415^.87*1%> D@.52^.42*.8% ${HOSTESS}`, { cue: 'tender', i: 0.4, p: STILL }),
+  D('Sip. Don\'t gulp. She\'s watching you gulp.', `P:happy@.415^.87*1%> D:puzzled@.52^.42*.8% ${HOSTESS}`),
+  QUEEN('You\'ll forgive an old queen for asking. It\'s a long road, and the Highlands are cold. Why do you keep going?', `P:idle@.415^.87*1%> D@.52^.42*.8% ${HOSTESS}`),
+  P('Because she waited for me once.', 'PF:happy@.4', { cue: 'meeca', i: 0.4, p: { ground: 0.8 } }),
+  QUEEN('Ah.', `P:idle@.415^.87*1%> D@.52^.42*.8% ${HOSTESS}`, { cue: 'sorrow', i: 0.3 }),
+  QUEEN('Mind that chair. I dust it every morning. He always put his feet up on it, and he took too much honey and not enough company. We were a council in the old days, ten of us and him at the head. We argued about everything. It was glorious.', '=', { p: STILL }),
+  P('Who sat there?', `P:surprised@.415^.87*1%> D@.52^.42*.8% ${HOSTESS}`, { p: STILL }),
   QUEEN('Iron-Claw. Before he was anyone\'s General. Then came the storm. His wife died in it, and the help came late. He sat in her chair for a year. Then he came to each of us at night, crying, with the same bargain. "No more waiting. No more late. Let me make this forest fast enough to save anyone."', '=', { cue: 'reveal', i: 0.4, sting: 'reveal' }),
   QUEEN('We said yes. All but one of us. That\'s all the Pact is. I poured him a cup first. He never touched it, and I said yes before it went cold.', '='),
   // the General's motive, layer one (the public reason): her flower undoes his Pact
   QUEEN('Her flower puts our thorns to sleep, darling. The morning it opened, his whole Pact started to yawn.', '=', { cue: 'reveal', i: 0.35 }),
-  P('In a storm.', 'PF:worried@.4', { cue: 'sorrow', i: 0.4 }),
-  N('Pokey held the cup until it went cold.', 'PF:worried+tired@.4', { cue: 'hush', i: 0.25 }),
-  QUEEN('Have another cake, darling.', 'P:idle@.26 D@.46^.4 B5#@.74<', { cue: 'sorrow', i: 0.35 }),
-  N('Dot had been quiet the whole time. Her wing rested on the little pouch at her side, and she didn\'t look up.', 'P:idle@.26 D@.46^.45 B5#@.74<', { cue: 'sorrow', i: 0.35, p: { zoom: 1.6, focusX: 0.46 } }),
-  N('When Pokey stood to leave, the cup at the head of the table was still full. She\'d been topping it up the whole time.', 'P:happy@.3 B5#@.74<', { cue: 'tender', i: 0.45, p: pan(1.25, 0.5, 0.55, 1.5, 0.74, 0.55, 8) }),
+  P('In a storm.', 'PF:worried@.4', { cue: 'sorrow', i: 0.4, p: { ground: 0.8 } }),
+  N('Pokey held the cup until it went cold.', 'PF:worried+tired@.4', { cue: 'hush', i: 0.25, p: { ground: 0.8 } }),
+  QUEEN('Have another cake, darling.', `P:idle@.415^.87*1%> D@.52^.42*.8% ${HOSTESS}`, { cue: 'sorrow', i: 0.35 }),
+  N('Dot had been quiet the whole time. Her wing rested on the little pouch at her side, and she didn\'t look up.', `P:idle@.415^.87*1%> D@.52^.45*.85% ${HOSTESS}`, { cue: 'sorrow', i: 0.35, p: { zoom: 1.1, focusX: 0.5 } }),
+  N('When Pokey stood to leave, the cup at the head of the table was still full. She\'d been topping it up the whole time.', `P:happy@.415^.87*1%< ${HOSTESS}`, { cue: 'tender', i: 0.45, p: pan(1, 0.6, 0.55, 1.35, 0.6, 0.6, 8) }),
 ]);
 
 // ═════════════════════════════════ World 6 · the lowest point ═════════════════════════════════
