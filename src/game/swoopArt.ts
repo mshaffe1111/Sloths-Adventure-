@@ -67,7 +67,7 @@ function bake(r: SwoopRow): Pic[] {
   baked.set(r, out);
   return out;
 }
-export const warmTreetops = (r: SwoopRow): void => { if (typeof document !== 'undefined' && !baked.has(r)) { hemReady(); bake(r); } };
+export const warmTreetops = (r: SwoopRow): void => { if (typeof document !== 'undefined' && !baked.has(r) && hemReady()) bake(r); }; // (the crowns not in yet: baked at the first draw, never a stand-in first and then again)
 let hemmed = false;
 export function drawTreetops(ctx: CanvasRenderingContext2D, r: SwoopRow, v: { x: number; y: number; w: number; h: number }): void {
   // (the leaves are in: the wood is baked again, in paint)
@@ -148,6 +148,23 @@ function layShadow(ctx: CanvasRenderingContext2D, T: Treetops, x: number, half: 
   xs.forEach((q, i) => { const y = T.at(q) - 7; if (i) ctx.lineTo(q, y); else ctx.moveTo(q, y); });
   for (let i = xs.length - 1; i >= 0; i--) { const q = xs[i], s = T.slope(q), n = Math.hypot(1, s), d = deep(ds[i]); ctx.lineTo(q - (s / n) * d, T.at(q) + d / n); }
   ctx.closePath(); ctx.fill();
+}
+let shade: HTMLCanvasElement | null = null;
+/** HIS SHADOW IN PAINT: it darkens the leaves themselves and nothing else, to the last tip of them, and never the air beside a steep side (the lead, 12-24: cut off flat it showed). The wood round
+ *  the place is taken out of its baked picture, a soft patch laid into it, and it is put back. False: not baked yet */
+export function paintOwnShadow(ctx: CanvasRenderingContext2D, r: SwoopRow, T: Treetops, x: number, h: number, open = 1): boolean {
+  const pics = baked.get(r); if (!pics || !hemmed) return false;
+  const W = 240, H = 170, k = Math.max(0.25, 1 - h / 700), s = T.slope(x), n = Math.hypot(1, s), y = T.at(x), x0 = Math.round(x - W / 2 - (s / n) * 20), y0 = Math.round(y - 60);
+  if (!shade) { shade = document.createElement('canvas'); shade.width = W; shade.height = H; }
+  const g = shade.getContext('2d')!; g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H);
+  for (const q of pics) if (q.x1 > x0 && q.x0 < x0 + W) {
+    const a = Math.max(q.x0, x0), b = Math.min(q.x1 + 0.5, x0 + W), t = Math.max(q.y0, y0), u = Math.min(q.y1, y0 + H); if (b <= a || u <= t) continue;
+    const kx = q.c.width / (q.x1 - q.x0), ky = q.c.height / (q.y1 - q.y0); g.drawImage(q.c, (a - q.x0) * kx, (t - q.y0) * ky, (b - a) * kx, (u - t) * ky, a - x0, t - y0, b - a, u - t);
+  }
+  g.globalCompositeOperation = 'source-atop'; g.translate(x - x0 - (s / n) * 10, y - y0 + 10 / n); g.rotate(Math.atan(s)); g.scale((24 + 46 * k) * (0.6 + 0.7 * open), 16 + 18 * k);
+  const c = g.createRadialGradient(0, 0, 0, 0, 0, 1), a = 0.3 + 0.42 * k; c.addColorStop(0, `rgba(3, 7, 16, ${a.toFixed(3)})`); c.addColorStop(0.55, `rgba(3, 7, 16, ${(a * 0.8).toFixed(3)})`); c.addColorStop(1, 'rgba(3, 7, 16, 0)');
+  g.fillStyle = c; g.fillRect(-1, -1, 2, 2);
+  ctx.drawImage(shade, x0, y0); return true;
 }
 /** his own small shadow, right under him: small and pale when he is high, broad and dark when he is near (`h` px over the leaves) */
 export function drawOwnShadow(ctx: CanvasRenderingContext2D, T: Treetops, x: number, h: number, /** how far his leaf is open */ open = 1): void {

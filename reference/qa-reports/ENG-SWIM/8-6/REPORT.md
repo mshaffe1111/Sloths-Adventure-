@@ -3,6 +3,18 @@
 On Matt's phone: the fifth hash, 7:16 PM, code `2a9d450144951fb69a2edbb18e5c0d0ad9dd1605` on t-eng-swim. The section just below is newer and not on his phone. Page: `python3 tools/testlink/build.py --toy w86`. It opens on the PLAIN GRAY SKETCH (no paint, no bar, no hearts); the switch has six empty waves, landing alone, on and on, and the whole flight on the painted wood for the workshop.
 Pictures: `last-bed.webp` (from the last crest to the end, both ways up), `dips-sideways.webp` (the two dips with sleepers, the phone turned), `sketch-upright.webp`, `sketch-sideways.webp`, `whole-upright.webp` (painted, the big shadow still a butterfly in it), `parachute.jpg`. Numbers: `hands.txt`.
 
+## The painted trial, flown whole (9:07 PM)
+On the switch: "All of it, on the painted wood" (8-64), from the brink to the door. Strips: `painted-upright.webp`, `painted-sideways.webp`: twelve moments of one flight each way up, by my hand of numbers (0.3 s late, two tries lost). With ART-W6's crowns and squirrels (9f466022e).
+- **The sea sky is in the engine now** (`w8glide`, far and sky; its middle strip is empty), for this toy only. Clouds over the horizon only; under it the sea, and on it the moon's light. Made by `tools/art/w8/glidesky.py`.
+- **The moon stays:** it stands ahead of him at the brink, behind him in the middle, and is still in the picture at the last bed, both ways up.
+- **His shadow** darkens the leaves themselves and nothing else, to the last tip; never the air beside a steep side.
+- **Does the line his feet touch still read on the slopes?** On the stills yes: the light tips of the leaves draw it. Whether a thumb feels cheated by a 15 px sprig only a thumb can say.
+- **"One eye open" is not seen in flight.** Upright a small squirrel is about 20 px on the phone, and even three times enlarged I could not tell the peeking one from the sleeping. All awake is seen at once: they sit up and the leaves fall off them.
+- **The smallest without a leaf** is seen when he stands beside it: it is next to him, and the only one with its belly bare. From the air, before he comes down, no.
+- **Baking the wood** waits for its picture now: never a stand-in first and then again. About 0.3 s here, at the first picture.
+- **Still stand-ins:** the leaf, his poses, the great trunk, the tree with the window, the mast, the whole foot of the wood. World 8's glowing mounds and mushrooms still stand at the brink, by the last bed and at the foot; the level page wants them off.
+- Tests: 165 in the files it touches and their neighbours pass. Not run: drawcheck, frame time on a phone.
+
 ## The breath is learned at the first tree (8:58 PM)
 W8-PITCH-2 on d942d3072: not yet. The second tree lets him on only if he goes while they breathe out, and nothing had taught him that; both whole flights lost four in a row there. The lead's cure, built. Pictures: `breath-seen.webp`.
 - **The first tree sets him down on its rim,** so he sees them breathe before he goes. The crown behind it is out of reach without the breath (none of 21 dives gets there against it), and whatever goes wrong there costs nothing.

@@ -5,7 +5,7 @@ import { ToyPage, type Toy } from './ToyPage.tsx';
 
 const TOY: Toy = {
   id: SWOOP_TOY,
-  ways: [['whole', 'The whole flight'], ['level', 'With the way on and off'], ['breath', 'The tree that breathes'], ['six', 'Six waves, nobody asleep'], ['land', 'Land softly'], ['on', 'On and on'], ['painted', 'The whole flight, on the painted wood']],
+  ways: [['whole', 'The whole flight'], ['level', 'With the way on and off'], ['breath', 'The tree that breathes'], ['six', 'Six waves, nobody asleep'], ['land', 'Land softly'], ['on', 'On and on'], ['painted', 'All of it, on the painted wood']],
   lay: (way, setting) => swoopToyLayout(setting, way as SwoopWay),
   line: 'Hold to fly. Let go to fall.',
   // (gone once he has been swung up out of a drop)

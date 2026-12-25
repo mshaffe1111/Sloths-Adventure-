@@ -9,6 +9,8 @@ import { drawCanopy } from './swoopRig.ts';
 export const ENDS = {
   /** he takes the leaf: looks up at it, and the picture opens to the flight's width (s) */
   takes: 0.9,
+  /** the thumb he ran in with is waited for this long at most (s) */
+  waits: 2.4,
   /** he lays it over the smallest one: it goes over, comes down, and he looks a moment (s) */
   over: 0.9,
   settles: 0.5,

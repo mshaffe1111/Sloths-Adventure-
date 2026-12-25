@@ -70,9 +70,9 @@ The lead: four tries on the way are its hardness, the bed is the reward. In 40 f
 - **After the second miss at the last bed** (W8-PITCH-2: "nothing tells him why he lost") the light on it swells when it is time for his thumb to change. Built, and so is the leaf that carries him into the light once he has let go; not yet on Matt's phone.
 
 ## The sky: his own night, made from our own paint (stills made, the lead to choose)
-Stills: `reference/qa-reports/ENG-SWIM/8-6/treetops-upright.webp`, `treetops-sideways.webp`; the whole strip `sky/strip.webp`. Real stills of the toy's painted flight; only the pictures behind it are changed, outside the game. **Not in the engine yet.**
+Stills: `reference/qa-reports/ENG-SWIM/8-6/treetops-upright.webp`, `treetops-sideways.webp`; the whole strip `sky/strip.webp`. **In the engine now, for the painted toy** (`painted-upright.webp`, `painted-sideways.webp`).
 - **Why not `w8night` as it is:** sideways it is lovely. Upright its own great tree hangs over him while he flies above the wood, the piece over it is another painting with red stars and a line where they meet, and there is no moon in a level called Glide by Moonlight. See `sky/w8night-as-it-is-upright.webp`.
-- **What it is:** the middle of that same painting: the moon, the sea of mist, the rocks in it. The boughs over it and the leaves before it are painted out, and the night goes on up out of its own top row, no line. Nothing bought (`glidesky.py`).
+- **What it is:** the middle of that same painting: the moon, the sea of mist, the rocks in it. The boughs over it and the leaves before it are painted out, and the night goes on up out of its own top row, no line. Nothing bought (`tools/art/w8/glidesky.py`).
 - **Two layers, not four.** Nothing stands before him but the treetops he flies over. It is smaller than `w8night`'s own far picture.
 - **One moon.** It stands behind him and drifts back past him, upright from the right edge to the left over the flight. The level is longer than the toy, so it has to drift more slowly here, or it is gone too early.
 - **Its neighbours:** 8-5 ends under a small moon, far off. Here it is large: he is above the wood now. 8-7 has `w8`. Nobody else has this one; `w8night` stays 8-2's.

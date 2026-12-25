@@ -15,7 +15,7 @@ import { darkAt, drawFoot, drawGrowingLeaf, drawLaidLeaf, ENDS } from '../swoopE
 import { bedsOn, crestsOf, dipOf, leapFrom, newFlight, SLEEPER, SWOOP, swoopStep, treetopsOf, type Crest, type Flight, type SwoopEvent, type SwoopRow, type Treetops } from '../swoop.ts';
 import { shadowAt, shadowWay, type WayPoint } from '../swoopShadow.ts';
 import { kinOf, sleepersReady } from '../swoopSleepers.ts';
-import { drawBedLight, drawBigShadow, drawGap, drawHanging, drawOwnShadow, HANG, drawMistShadow, drawMistSleepers, drawMoonStone, drawSleeper, drawTreetops, drawWindow, sketchHills, sketchMoon, warmTreetops } from '../swoopArt.ts';
+import { drawBedLight, drawBigShadow, drawGap, drawHanging, drawOwnShadow, paintOwnShadow, HANG, drawMistShadow, drawMistSleepers, drawMoonStone, drawSleeper, drawTreetops, drawWindow, sketchHills, sketchMoon, warmTreetops } from '../swoopArt.ts';
 
 /** any finger, anywhere: down or not */
 export class AnyFinger implements ThumbReader {
@@ -181,7 +181,7 @@ export class SwoopPiece implements StagePiece {
       this.ranIn = !!host.steer; this.took = true; host.thumbs?.(this.thumb); return true;
     }
     if (this.part === 'takes') {
-      if (this.thumb.lifts) this.ranIn = false;
+      if (this.thumb.lifts || t > ENDS.waits) this.ranIn = false; // (a thumb that lies there so long has trembled, and is held by now; and a key never lifts)
       f.stale = this.thumb.held || this.ranIn;
       if (t < ENDS.takes || this.ranIn) return true;
       this.part = 'flies'; return false;
@@ -332,7 +332,7 @@ export class SwoopPiece implements StagePiece {
       // (standing he holds it furled by its stalk, like an umbrella)
       if (f.mode === 'perch' && !this.back && this.part !== 'walks' && this.part !== 'lays') { ctx.save(); ctx.translate(f.x + 17, f.y - 26); ctx.rotate(0.12); ctx.scale(0.86, 0.86); drawCanopy(ctx, this.rig.open, 1.5); ctx.restore(); }
       // his shadow on the leaves, right under him: how high he is
-      if (Number.isNaN(this.home) && this.part !== 'walks') drawOwnShadow(ctx, this.tops, f.x, Math.max(0, this.tops.at(f.x) - f.y), this.rig.open);
+      if (Number.isNaN(this.home) && this.part !== 'walks' && (this.gray || !paintOwnShadow(ctx, this.row, this.tops, f.x, Math.max(0, this.tops.at(f.x) - f.y), this.rig.open))) drawOwnShadow(ctx, this.tops, f.x, Math.max(0, this.tops.at(f.x) - f.y), this.rig.open);
       return;
     }
     for (const b of this.bits) { const q = host.t - b.at; drawLeafBit(ctx, 'green', b.c, b.x + b.vx * q, b.y + b.vy * q + 260 * q * q, 17, b.r + q * 6, Math.abs(Math.cos(b.r + q * 7)), Math.max(0, 1 - q / 1.1)); }

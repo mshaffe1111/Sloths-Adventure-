@@ -1,8 +1,9 @@
 """8-6's own night, made from World 8's own paint (ENG-SWIM, 12-24): the middle of `w8night-far.webp`, over the sea of mist, with nothing in front of it. He flies OVER the wood, so no bough may hang
 over him and no leaf stand before him: they are taken out, the clean middle is laid beside its own mirror (so it repeats without a seam), one of the two moons is taken out, and the night goes on up
-out of its own top row. Nothing bought. NOT IN THE GAME: written beside the stills for the lead to choose.
+out of its own top row. Nothing bought. The lead, 12-24: "the look of 8-6: decided".
 
-    python3 -I glidesky.py <src/assets/backdrops> <out dir>      -> w8glide-far.webp, w8glide-sky.webp"""
+    python3 -I tools/art/w8/glidesky.py src/assets/backdrops src/assets/backdrops      -> w8glide-far.webp, w8glide-sky.webp, and w8glide-mid.webp, which is empty: nothing stands before him but the
+    treetops he flies over (one all but clear dot on its last row: stripInk.ts then draws next to nothing of it). Then: node tools/perf/stripink.mjs"""
 import sys
 from pathlib import Path
 
@@ -92,6 +93,18 @@ R = P.copy(); g = (ease((335 - np.hypot(xx - (1875 - X0), yy - 347)) / 120) * ea
 R = R * (1 - g) + np.repeat(night[:, None], w, 1) * g
 R = R * (1 - ease((xx - (w - 200)) / 200)[..., None] * ease((560 - yy) / 90)[..., None]) + Q[:, ::-1] * (ease((xx - (w - 200)) / 200) * ease((560 - yy) / 90))[..., None]
 far = np.concatenate([P, Q, R, Q], 1)
+# clouds over the horizon only (the lead, 12-24): under the mist at the rocks' feet there is nothing but the sea, darker towards him, with the moon's light on it in short strokes
+fw = far.shape[1]; Y0 = 1004; at_ = far[985:1004]; lum_ = at_ @ np.array([0.3, 0.55, 0.15]); calm = at_[lum_ < np.percentile(lum_, 35)].mean(0); down = np.clip((np.arange(H, dtype=np.float32) - Y0) / (H - Y0), 0, 1)[:, None, None]
+sea_ = np.repeat(calm[None, None] * (1 - 0.42 * down) + np.array([6, 20, 52], np.float32) * 0.42 * down, fw, 1)
+g_ = Image.new('L', (fw, H), 0); dr = ImageDraw.Draw(g_)
+for _ in range(900):
+    y_ = Y0 + (H - Y0) * rng.random() ** 1.3; k_ = (y_ - Y0) / (H - Y0); x_ = (1875 - X0) + rng.normal(0, 150 + 160 * k_) if rng.random() < 0.3 else rng.random() * fw
+    l_, h_ = rng.uniform(12, 46) * (1 + 1.6 * k_), rng.uniform(1.2, 2.4) * (1 + 1.3 * k_); a_ = int(rng.uniform(16, 58) * (1.9 if abs(x_ - (1875 - X0)) < 330 else 1))
+    dr.ellipse([x_ - l_, y_ - h_, x_ + l_, y_ + h_], fill=min(150, a_))
+g_ = np.asarray(g_.filter(ImageFilter.GaussianBlur(0.9))).astype(np.float32)[..., None] / 255; sea_ = sea_ * (1 - g_) + np.array([150, 206, 232], np.float32) * g_
+mk = ease((np.arange(H, dtype=np.float32) - Y0) / 16)[:, None, None]; far = far * (1 - mk) + sea_ * mk
+# (the moon a little further on: it stands ahead of him at the brink, behind him in the middle of the flight, and is still there near the end)
+far = np.roll(far, 290, 1)
 Image.fromarray(far.clip(0, 255).round().astype(np.uint8)).resize((far.shape[1] * 3 // 4, H * 3 // 4), Image.LANCZOS).save(out / 'w8glide-far.webp', 'WEBP', quality=88, method=6)
 # the night over it, upright: on up out of its top row, darker, with stars
 keep = round(H * 0.05); E = 448
@@ -103,4 +116,5 @@ up += rng.normal(0, 0.7, up.shape[:2])[..., None]
 s = np.zeros((E + keep, far.shape[1], 4), np.float32); s[:E, :, :3] = up; s[:E, :, 3] = 255; s[E:, :, :3] = far[:keep]
 f = np.linspace(0, 1, keep)[:, None]; s[E:, :, 3] = 255 * (1 - f * f * (3 - 2 * f))
 Image.fromarray(s.clip(0, 255).round().astype(np.uint8), 'RGBA').resize((s.shape[1] * 3 // 4, s.shape[0] * 3 // 4), Image.LANCZOS).save(out / 'w8glide-sky.webp', 'WEBP', quality=88, method=6)
+clear = np.zeros((1302, 512, 4), np.uint8); clear[-1, 256] = (20, 40, 80, 3); Image.fromarray(clear, 'RGBA').save(out / 'w8glide-mid.webp', 'WEBP', lossless=True, exact=True)
 print('w8glide', far.shape, (out / 'w8glide-far.webp').stat().st_size // 1024, 'KB', (out / 'w8glide-sky.webp').stat().st_size // 1024, 'KB')

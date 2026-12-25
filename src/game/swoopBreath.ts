@@ -91,7 +91,8 @@ export function drawBreath(ctx: CanvasRenderingContext2D, q: Lungs, t: number, f
     // in paint: World 1's squirrels, a mother and her small ones by turns, and the rim in leaves
     const m = Math.max(3, Math.floor((w - 60) / 36));
     for (let i = 0; i < m; i++) { const x = mid + (i - (m - 1) / 2) * 35, kid = i % 2 === 1; ctx.save(); ctx.beginPath(); ctx.rect(x - 40, c.y - 70, 80, 86); ctx.clip(); paintHead(ctx, x, c.y + (kid ? 12 : 10) - 5 * br, kid, i < m / 2 ? 1 : -1, br); ctx.restore(); }
-    layRim(ctx, mid - w / 2 + 6, mid + w / 2 - 6, (x) => c.y + 4 + 11 * (1 - ((x - mid) / (w / 2)) ** 2)); ctx.restore(); return;
+    // (and its leaves stand up a little, trembling, as the breath is about to come)
+    layRim(ctx, mid - w / 2 + 6, mid + w / 2 - 6, (x) => c.y + 4 + 11 * (1 - ((x - mid) / (w / 2)) ** 2) - st * (9 + 2.5 * Math.sin(t * 21 + x * 0.2))); ctx.restore(); return;
   }
   const n = Math.max(3, Math.floor((w - 50) / 38));
   for (let i = 0; i < n; i++) {

@@ -43,12 +43,12 @@ const WHOLE: readonly Wave[] = [
 ];
 /** THE WAY ON: he takes the leaf at the brink, and the first step down is over solid ground, higher than he likes */
 const STEP: Wave = { air: 150, deep: 30, up: -300, crown: { flat: [150, 420], land: true } };
-const ROWS: Readonly<Record<SwoopWay, readonly Wave[]>> = { whole: WHOLE, painted: WHOLE, level: [STEP, ...WHOLE], breath: [{ air: 470, deep: 420, up: -40, crown: { flat: [70, 60] } }, ...TREES, { air: 460, deep: 380, up: -60, crown: { flat: [90, 90] } }], six: SIX, on: [SIX, SIX, SIX, SIX].flat(), land: [FAMILY, HIGH, { ...FAMILY, air: 520, deep: 520, up: -40 }] };
+const ROWS: Readonly<Record<SwoopWay, readonly Wave[]>> = { whole: WHOLE, painted: [STEP, ...WHOLE], level: [STEP, ...WHOLE], breath: [{ air: 470, deep: 420, up: -40, crown: { flat: [70, 60] } }, ...TREES, { air: 460, deep: 380, up: -60, crown: { flat: [90, 90] } }], six: SIX, on: [SIX, SIX, SIX, SIX].flat(), land: [FAMILY, HIGH, { ...FAMILY, air: 520, deep: 520, up: -40 }] };
 const NIGHT = { shadow: 9 + TREES.length, window: 4, hill: 60 } as const;
 export function swoopRow(what: SwoopWay = 'six'): SwoopRow {
   const row: SwoopRow = { x: X, y: Y, waves: ROWS[what] };
-  if (what === 'whole' || what === 'painted') return { ...row, ...NIGHT };
-  if (what !== 'level') return row;
+  if (what === 'whole') return { ...row, ...NIGHT };
+  if (what !== 'level' && what !== 'painted') return row;
   // (one wave more, before the others; and the foot of the wood, far under the last bed and well past the hill behind it)
   const all: SwoopRow = { ...row, ...NIGHT, shadow: NIGHT.shadow + 1, window: NIGHT.window + 1, first: { spring: 20 }, walk: true }, c = crestsOf(all), end = c[c.length - 1];
   return { ...all, foot: { x: end.x + end.flat[1] + 2400, y: end.y + 800 } };
