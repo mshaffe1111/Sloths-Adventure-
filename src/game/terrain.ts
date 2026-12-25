@@ -411,7 +411,7 @@ function topDecor(ctx: CanvasRenderingContext2D, p: Platform, look: Look, r: RNG
 
 function topItem(ctx: CanvasRenderingContext2D, p: Platform, look: Look, r: RNG, px: number, capT: Tone) {
   {
-    if (paintDecorAt(ctx, curWorld, look, px, p.y, r)) return;
+    if (paintDecorAt(ctx, curWorld, look, px, p.y, r, p)) return;
     const roll = r();
     if (roll < 0.5) drawGrass(ctx, px, p.y - 2, 13 + r() * 11, capT, r, 5);
     else if (roll < 0.72) {

@@ -7,7 +7,7 @@
  * In a cast string (storyDsl.ts) a figure is its CODE and a POSE:  `GR:water@.4`  `PH:hug_a@.5`  `GN:crack@.7<`. A pose is one frame (`code.pose` in CELS) or an ACT,
  * a short timed performance made of several frames (the General's war look melting into the plain sloth). Pure parts here are testable without a canvas.
  */
-import { trackAtlas } from './atlasLoader.ts';
+import { stopLoad, trackAtlas } from './atlasLoader.ts';
 import { CELS, CEL_ATLAS_SIZES, CEL_HD, type CelFrame } from './storyCelData.ts';
 import type { PoseKey } from './storyShots.ts';
 
@@ -258,6 +258,7 @@ export function drawCel(ctx: CanvasRenderingContext2D, key: string, x: number, y
 /** a story has closed: let the cel pages go (they load again for the next one; a stage that draws cels warms its own) */
 export function releaseCels() {
   for (let i = 0; i < atlas.length; i++) {
+    stopLoad(atlas[i]);
     atlas[i] = null;
     ready[i] = false;
   }

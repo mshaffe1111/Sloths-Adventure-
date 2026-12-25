@@ -120,6 +120,7 @@ export function boxesOf(st: Rows, runsOn: ReadonlySet<number>, column: (v: never
   // (a way up: a stone column from top to foot, climbStone.ts, or a creeper that hangs by its top, thrown over the end of a slab up to a hand beside it (7-7). A stage without one box of its own has them drawn by its piece)
   if (boxes.some((b) => b.look && b.held !== 'ground')) st.vines?.forEach((q) => { const c = column(q as never); boxes.push({ id: `vine ${q.id}`, x: q.x - (c ? 20 : 30), y: q.topY, w: c ? 40 : 60, h: c ? q.bottomY - q.topY : Math.min(24, q.bottomY - q.topY), holds: c, name: c ? `vine ${q.id}'s column` : `vine ${q.id}'s top`, look: c ? 'skinny' : 'vine' }); });
   // (a slab with a word: as wide as its letters, litWordArt.ts, near enough)
-  st.words?.forEach((q) => { const w = 46 * q.word.length + 52; boxes.push({ id: `word ${q.word}`, x: q.x - w / 2, y: q.y - 45, w, h: 90, holds: false, name: `the slab ${q.word}`, look: 'slab of a word' }); });
+  // (on a gate's lintel it is part of the gate, whatever step the gate stands on: 7-5's stands on one that floats, as a step may)
+  st.words?.forEach((q) => { const w = 46 * q.word.length + 52, gate = st.exitTotemX !== undefined && st.exitTotemY !== undefined && Math.abs(q.x - st.exitTotemX) < 20 && q.y > st.exitTotemY - 200 && q.y < st.exitTotemY; boxes.push({ id: `word ${q.word}`, x: q.x - w / 2, y: q.y - 45, w, h: 90, holds: false, ...(gate ? { held: 'the way out' } : {}), name: `the slab ${q.word}`, look: 'slab of a word' }); });
   return { boxes, rooms };
 }

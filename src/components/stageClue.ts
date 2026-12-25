@@ -87,7 +87,7 @@ export const STAGE_CLUES: Record<string, StageClue> = {
   '7-2': C('Three Stones', 'They are back in the wall. One of them is looking after you.'),
   '7-3': C('In Your Order', 'Ten stone friends, in the order you chose. The crocodile looks pleased.'),
   '7-4': C('Old Words', 'Words cut into an old stone by the path: SLOW IS NOT STOPPED.'),
-  '7-5': C('Quiet Halls', 'The halls are quiet now. The quiet is louder without Dot.'),
+  '7-5': C('Room for Everybody', 'You knocked. They came along. The last one is still yawning.'),
   '7-6': C('Falling Dust', 'Dust is still falling from the ceiling. The hole up there has your shape.'),
   '7-7': C('Asleep', 'It is quiet behind you. Somebody small is asleep, and somebody big has him.'),
   '7-8': C('A Way In', 'The door at the very top of the temple leads down.'),

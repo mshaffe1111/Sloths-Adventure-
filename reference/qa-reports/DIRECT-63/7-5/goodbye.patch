@@ -1,0 +1,33 @@
+diff --git a/src/game/pieces/sentryPiece.ts b/src/game/pieces/sentryPiece.ts
+index 30fbdb751..bf97f5352 100644
+--- a/src/game/pieces/sentryPiece.ts
++++ b/src/game/pieces/sentryPiece.ts
+@@ -78,7 +78,7 @@ export class SentryPiece implements StagePiece {
+     // (the foot of a spear on the floor as they walk, one for all of them)
+     if (this.men.men.some((m) => m.goes || m.phase === 'inside')) { this.tock -= dt; if (this.tock <= 0) { this.tock = 0.42; sound.playLand(this.men.men.some((m) => m.goes) ? 0.1 : 0.05); } } else this.tock = 0.1;
+     // he is over an edge they stop at: a breath from there, or as soon after it as he looks back at them (ruled 12-23)
+-    const left = this.men.left(p), back = p.grounded && left.every((m) => (m.x - p.x) * p.facing > 0);
++    const left = this.men.left(p), back = p.grounded && (this.men.overThem(p, left) || left.every((m) => (m.x - p.x) * p.facing > 0)); // (straight over them he sees them all, whichever way he looks: DIRECT-63)
+     if (left.length) { this.looks += dt; if (back && this.looks >= this.men.breath && !this.bye) { this.bye = true; this.men.hats(); say('goodbye', -1); host.moment?.('sentry:goodbye'); } } else { this.looks = 0; if (!left.length) this.bye = false; }
+   }
+   /** a line, once a play */
+diff --git a/src/game/sentryMan.ts b/src/game/sentryMan.ts
+index ce3dd9a90..5ca2ec0f0 100644
+--- a/src/game/sentryMan.ts
++++ b/src/game/sentryMan.ts
+@@ -145,10 +145,14 @@ export class Sentries {
+   /** nobody has woken him, and he is wanted at the door: he wakes by himself */
+   rouse(i: number) { const m = this.men[i]; if (this.knock(i)) m.late = true; }
+   knock(i: number): boolean { const m = this.men[i]; if (m.phase !== 'asleep') return false; m.phase = 'hears'; m.t = 0; return true; }
++  /** through the last door, and all of them stand before the sill */
++  private atSill(): boolean { const all = this.men.filter((m) => m.row.comes && m.phase !== 'asleep'); return this.sill !== undefined && all.length > 0 && all.every((m) => !m.goes && Math.abs(m.y - all[0].y) < 5 && m.x > this.sill! - SENTRY.sill - all.length * SENTRY.apart && m.blocked); }
++  /** he stands over them: well above their heads, and no further than a step to the side of the first or the last */
++  overThem(him: { x: number; y: number }, left: readonly Man[]): boolean { return this.atSill() && left.length > 0 && left.every((m) => m.y - him.y > 120) && him.x > Math.min(...left.map((m) => m.x)) - 130 && him.x < Math.max(...left.map((m) => m.x)) + 130; }
+   /** those who come along and stand at an edge he has crossed */
+   left(him: { x: number; y: number }): Man[] {
+     if (this.byeFrom !== undefined ? him.x < this.byeFrom : (this.tiles || this.ways) && !this.men.some((m) => m.blocked && m.phase !== 'asleep')) return [];
+-    return this.men.filter((m) => (m.phase === 'awake' || m.phase === 'moss') && m.row.comes && !m.goes && Math.abs(m.x - him.x) > 90 && Math.abs(m.x - him.x) < 460 && m.y - him.y > -120 && m.y - him.y < SENTRY.over);
++    return this.men.filter((m) => (m.phase === 'awake' || m.phase === 'moss') && m.row.comes && !m.goes && (Math.abs(m.x - him.x) > 90 || (this.atSill() && m.y - him.y > 120)) && Math.abs(m.x - him.x) < 460 && m.y - him.y > -120 && m.y - him.y < SENTRY.over);
+   }
+   /** everybody awake lifts his moss, the one with the flower first (a piece that found no hand; the goodbye); looks down; nods off, standing */
+   hats() { let k = 0; for (const m of [...this.men].sort((a, b) => Number(!!b.row.flower) - Number(!!a.row.flower))) if (m.phase === 'awake') { m.phase = 'moss'; m.t = -0.22 * k++; m.goes = false; } }
