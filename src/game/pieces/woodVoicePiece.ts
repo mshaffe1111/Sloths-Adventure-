@@ -140,7 +140,7 @@ export class WoodVoicePiece implements StagePiece {
   private walled(host: PieceHost, x: number) { const y = host.player.y; return host.platforms.some((q) => !q.broken && x + 20 > q.x && x - 20 < q.x + q.width && q.y < y - 12 && q.y + q.height > y - 50 && q.height > 40); }
   /** a moth that has come down never pushes him off a board, nor into a hole: only where the ground goes on far enough that way. Else it sits down on him, and he walks out from under it (the lead, 12-25) */
   private mayPush(host: PieceHost, e: WoodEvent): boolean {
-    const p = host.player, y = this.row.door.floor; if (this.wood.moths[e.who].at === 'home') return this.wood.moths[e.who].row.floor > y - 40; /* (asleep up on a board she pushes nobody off it) */ if (!p.grounded || Math.abs(p.y - y) > 8) return false; const on = (x: number) => host.platforms.some((q) => !q.broken && x > q.x && x < q.x + q.width && Math.abs(q.y - y) < 8);
+    const p = host.player, y = this.row.door.floor; if (this.wood.moths[e.who].at === 'home') return !!this.wood.moths[e.who].row.deep || this.wood.moths[e.who].row.floor > y - 40; /* (asleep up on a board she pushes nobody off it) */ if (!p.grounded || Math.abs(p.y - y) > 8) return false; const on = (x: number) => host.platforms.some((q) => !q.broken && x > q.x && x < q.x + q.width && Math.abs(q.y - y) < 8);
     const side = p.x < e.x ? -1 : 1; for (let d = 72; d <= 72 + PUSH; d += 24) if (!on(e.x + side * d) || !on(e.x - side * d)) return false; return true;
   }
   /** it sits on his head there, over her too; or a hand's breadth higher over a dip, where somebody ducks; so high (px), by moth */
