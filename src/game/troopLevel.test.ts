@@ -1,6 +1,7 @@
 /** 8-3 laid as a level (ENG-W5E; direct/troopHarness.ts troopLevelLayout): what the level has over the toy: nobody is lost for what another did, a heart once at each bough, the find on purpose only, and the smallest one */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
 import './headlessDom.ts';
 import { moments, onward, type MonkeyRow } from './troop.ts';
 import { smallRun, smallStep, SMALLEST } from './smallest.ts';
@@ -80,4 +81,9 @@ test('the smallest one comes to who stands still, looks, and goes home again; ne
   const still = run(() => true); assert.deepEqual([...still.seen], ['peeps', 'comes', 'looks', 'back']); assert.equal(still.r.part, 'peeps'); assert.equal(still.r.x, q.x);
   assert.deepEqual([...run(() => false).seen], ['peeps']);
   assert.ok(!run((t) => t < SMALLEST.still + 0.3).seen.has('looks'), 'he walks off: she turns back');
+});
+
+test('the page of its own is built with every picture the level shows: a toy keeps only what its list names, and the rest is one clear pixel (12-25: flags without posts, a door that was only its light)', () => {
+  const list = /w83p: \/(.+?)\/,/.exec(readFileSync(new URL('../../tools/testlink/vite.testlink.config.ts', import.meta.url), 'utf8').split('TOY_PAINTED')[1])![1], keeps = new RegExp(list);
+  for (const f of ['w8/troop', 'w8/troop-far', 'w8/troop-land', 'w8/troop-moon', 'w8/pokey-jar', 'props/stage-art', 'props/gates/w8', 'story/finds/snail']) { assert.ok(keeps.test(`/x/src/assets/${f}.webp`), f); assert.ok(existsSync(new URL(`../assets/${f}.webp`, import.meta.url)), f); }
 });
