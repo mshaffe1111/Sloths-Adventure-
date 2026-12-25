@@ -18,7 +18,7 @@ const page = () => {
   return { ctx, stamps, fills, cv };
 };
 (globalThis as unknown as { document: { createElement: () => unknown } }).document.createElement = () => page().cv;
-const { drawSlide, prewarmSlide } = await import('./w7SlideArt.ts');
+const { drawSlide, newPace, prewarmSlide, RUSH, rushSize } = await import('./w7SlideArt.ts');
 const { buildCourse, SLIDE, SlideSim } = await import('./w7Slide.ts');
 const { setLean } = await import('./lean.ts');
 
@@ -68,4 +68,23 @@ test('drawn lean (lean.ts, ENG-LIGHT) the slide takes far fewer stamps, and a le
 test('the build takes along only the sheets the slide draws: each is asked for by its whole name (by a pattern the whole folder went out in the app, two sheets with holy figures among them; the lead, 12-24)', async () => {
   const { readFileSync } = await import('node:fs'), src = readFileSync(new URL('./w7SlideArt.ts', import.meta.url), 'utf8');
   assert.ok(!/w7slide\/\$\{/.test(src)); assert.deepEqual([...src.matchAll(/w7slide\/([\w-]+)\.webp'/g)].map((m) => m[1]).sort(), ['chute-ceiling', 'chute-end-light', 'chute-wall-roots', 'flume-cave', 'flume-pokey', 'flume-props']);
+});
+
+test('drawn lean the dark scene is smaller only while it rushes at him: whole at the start, at once under a pause, and at the end; never by more than a step from frame to frame but at a pause', () => {
+  const p = newPace(), sim = { z: 0, outT: -1 }, step = (1 - RUSH.small) / RUSH.steps + 1e-9, go = () => { sim.z += 0.28; return rushSize(p, sim, false); };
+  assert.equal(rushSize(p, sim, false), 1, 'its first frame');
+  let was = 1;
+  for (let i = 0; i < 60; i++) { const s = go(); assert.ok(s <= was && was - s <= step, `frame ${i}: ${was} to ${s}`); was = s; }
+  assert.equal(was, RUSH.small, 'on his way');
+  for (let i = 0; i < RUSH.hold; i++) assert.equal(rushSize(p, sim, false), RUSH.small, 'a blow that holds him still for some frames changes nothing');
+  go();
+  assert.equal(rushSize(p, sim, true), 1, 'the one frame drawn under a pause');
+  assert.ok(go() >= 1 - step, 'and on again from there, step by step');
+  for (let i = 0; i < 60; i++) was = go();
+  for (let i = 0; i < 40; i++) { const s = rushSize(p, sim, false); assert.ok(s >= was && s - was <= step); was = s; }
+  assert.equal(was, 1, 'standing for long: whole');
+  for (let i = 0; i < 60; i++) was = go();
+  sim.outT = 0; for (let t = 0; t < SLIDE.outro * 30 - 1; t++) { const s = go(); assert.ok(s >= was && s - was <= step); was = s; }
+  assert.equal(was, 1, 'whole again before he is out');
+  assert.equal(rushSize(p, { z: 5, outT: -1 }, false), 1, 'and another slide begins whole');
 });
