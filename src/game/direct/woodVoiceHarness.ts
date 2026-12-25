@@ -1,6 +1,6 @@
 /**
  * WHOEVER SPEAKS, EVERYBODY COMES: 8-9 as a gray toy (ENG-W6BASKET; the lead's picks for World 8, 12-24): `window.__play('8-97')`, DEV only; in no world's list. A toy HARNESS
- * (generalitycheck.ts exempts *Harness.ts): it names its id. Three of it: the whole (`?fixture=woodall`), the whole with the sleeper (`?fixture=woodsleep`), and that with the last stretch (`?fixture=woodlast`). No heart to lose: what is lost is a little one, back to its leaf.
+ * (generalitycheck.ts exempts *Harness.ts): it names its id. Four of it: the whole (`?fixture=woodall`), the whole with the sleeper (`?fixture=woodsleep`), that with the last stretch (`?fixture=woodlast`), and that with the quiet place and the find (`?fixture=woodfull`). No heart to lose: what is lost is a little one, back to its leaf.
  *   A  HIS CALL: a tap, and the little one runs to where he called, and sits. It never follows
  *   B  SHE SAYS IT IN HER SLEEP, the first time he sits up on something: the moth comes up to that step, sits there and looks silly; the little one runs under it and nothing happens to it. That is the whole law, before it
  *      has cost anything (the lead, 4:19).
@@ -26,17 +26,17 @@ export const PLACE = { half: 62, before: -150, beyond: 165, down: 305 } as const
 const before = (m: number): Floor => thin(m + PLACE.before - 42, m + PLACE.before + 42, STEP), roof = (m: number): Floor => ({ x0: m - PLACE.half, x1: m + PLACE.half, y: F - UP, style, thin: 52 });
 const beyond = (m: number): Floor[] => [thin(m + PLACE.half, m + PLACE.beyond + 50, UP), thin(m + PLACE.down - 42, m + PLACE.down + 42, STEP)];
 /** A to C */
-export const WOOD_ONE = { floor: F, up: F - UP, step: F - STEP, logs: [1420, 2170], leaves: [460, 900, 1800], /** 190 from the roof: two flicks carry 190 to 260, quick or late (240 was too far: he fell short, landed loudly on the ground, and two were taken). One quiet hop can make it from the very edge, on Easy from a little before; so she says it in her sleep the first time he stands there */ far: [2422, 2610], door: 2880 } as const;
+export const WOOD_ONE = { floor: F, up: F - UP, step: F - STEP, logs: [1420, 2170], /** the first little one starts behind him, at the wood's edge (a trunk he does not get by): wherever he calls first, it comes nearer the door */ start: 84, edge: 44, leaves: [84, 900, 1800], /** 190 from the roof: two flicks carry 190 to 260, quick or late (240 was too far: he fell short, landed loudly on the ground, and two were taken). One quiet hop can make it from the very edge, on Easy from a little before; so she says it in her sleep the first time he stands there */ far: [2422, 2610], door: 2880 } as const;
 /** (on Easy the far branch is longer at its far end, so a late second flick does not carry a small hand past it) */
 const first = (s: Setting): Floor[] => { const [a, b] = WOOD_ONE.logs, [l, r] = WOOD_ONE.far; return [before(a), roof(a), ...beyond(a), before(b), roof(b), thin(l, r + (s === 'easy' ? 42 : 0), UP), thin(r + 55, r + 140, STEP)]; };
 const at = (x: number) => ({ x, floor: F });
-export const WOOD_ONE_ROW: WoodRow = { kids: [at(460)], leaves: WOOD_ONE.leaves.map(at), moths: WOOD_ONE.logs.map(at), door: at(WOOD_ONE.door), dreams: [{ x0: 1228, x1: 1312 }, { x0: WOOD_ONE.far[0] - 20, x1: WOOD_ONE.far[1] + 60, loud: true }], hollows: [1270, 1585, 2020, 2540] };
+export const WOOD_ONE_ROW: WoodRow = { kids: [at(WOOD_ONE.start)], leaves: WOOD_ONE.leaves.map(at), moths: WOOD_ONE.logs.map(at), door: at(WOOD_ONE.door), dreams: [{ x0: 1228, x1: 1312 }, { x0: WOOD_ONE.far[0] - 20, x1: WOOD_ONE.far[1] + 60, loud: true }], hollows: [1270, 1585, 2020, 2540] };
 export const WOOD_ALL_TOY = '8-97';
 /** from the far branch on, `s` px further along: the pair of moths, the bloom's hole, the two doors */
 const rest = (s: number) => ({ pair: [3130 + s, 3420 + s], mid: 3277 + s, out: 3585 + s, hole: [3915 + s, 4105 + s], bloom: 4010 + s, pit: F + 170, last: 4485 + s, width: 4880 + s, leaves: [2790 + s, 3835 + s], flags: [2830 + s, 3850 + s], door: 4255 + s, exit: 4360 + s }) as const;
 type Rest = ReturnType<typeof rest>;
 const rowOf = (W: Rest, more: Pick<WoodRow, 'pillows'> & { asleep?: true; hollows?: number[]; leaves?: number[] } = {}): WoodRow => ({
-  ...WOOD_ONE_ROW, kids: [at(460), { ...at(1780), legs: 1.15, later: true }, { ...at(1836), legs: 0.8, light: true, later: true, ...(more.asleep ? { asleep: true } : {}) }], leaves: [...WOOD_ONE_ROW.leaves, ...(more.leaves ?? []).map(at), ...W.leaves.map(at)], moths: [...WOOD_ONE_ROW.moths, ...W.pair.map(at), at(W.last)],
+  ...WOOD_ONE_ROW, kids: [at(WOOD_ONE.start), { ...at(1780), legs: 1.15, later: true }, { ...at(1836), legs: 0.8, light: true, later: true, ...(more.asleep ? { asleep: true } : {}) }], leaves: [...WOOD_ONE_ROW.leaves, ...(more.leaves ?? []).map(at), ...W.leaves.map(at)], moths: [...WOOD_ONE_ROW.moths, ...W.pair.map(at), at(W.last)],
   hollows: [...WOOD_ONE_ROW.hollows!, ...(more.hollows ?? []), W.pair[0] + PLACE.before, W.mid, W.out], ...(more.pillows ? { pillows: more.pillows } : {}), blooms: [{ x: W.bloom, y: F - 128, hole: W.hole, floor: F }], door: at(W.door), out: W.door + 25,
 });
 const whole = (s: Setting, W: Rest, woodVoice: WoodRow, floors: Floor[] = [], flags: number[] = []): DirectLayout => {
@@ -45,7 +45,7 @@ const whole = (s: Setting, W: Rest, woodVoice: WoodRow, floors: Floor[] = [], fl
     width: W.width, height: 1500, spawn: at(160), exit: at(W.exit), gray: true, dotAway: true,
     beats: [{
       name: 'whoever speaks', x0: 0, x1: W.width, woodVoice, flags: [950, 1886, ...flags, ...W.flags].map(at),
-      floors: [{ x0: 0, x1: W.hole[0], y: F, style }, { x0: W.hole[1], x1: W.width, y: F, style }, { x0: W.hole[0], x1: W.hole[1], y: W.pit, style }, thin(W.hole[0], W.hole[0] + 60, -85), thin(W.hole[1] - 60, W.hole[1], -85), ...first(s), ...floors, thin(a + PLACE.before - 142, a + PLACE.before + 42, STEP), roof(a), thin(a + PLACE.half, b - PLACE.half, UP), roof(b), ...beyond(b)],
+      floors: [{ x0: 0, x1: WOOD_ONE.edge, y: F - 420, style }, { x0: 0, x1: W.hole[0], y: F, style }, { x0: W.hole[1], x1: W.width, y: F, style }, { x0: W.hole[0], x1: W.hole[1], y: W.pit, style }, thin(W.hole[0], W.hole[0] + 60, -85), thin(W.hole[1] - 60, W.hole[1], -85), ...first(s), ...floors, thin(a + PLACE.before - 142, a + PLACE.before + 42, STEP), roof(a), thin(a + PLACE.half, b - PLACE.half, UP), roof(b), ...beyond(b)],
     }],
   };
 };
@@ -72,3 +72,12 @@ export const woodLastLayout = (s: Setting): DirectLayout => {
   const floors = b.floors!.filter((f) => !(f.y === F && f.x0 === from)); // (the last ground, up to the wood's end, is cut in two)
   return { ...L, width: WOOD_LAST.width, exit: at(WOOD_LAST.exit), beats: [{ ...b, x1: WOOD_LAST.width, woodVoice: WOOD_LAST_ROW, flags: [...b.flags!, at(WOOD_LAST.flag)], floors: [...floors, { x0: from, x1: x0, y: F, style }, { x0: x1, x1: WOOD_LAST.width, y: F, style }, { x0, x1, y: F + 170, style }, thin(x0, x0 + 60, -85), thin(x1 - 60, x1, -85), thin(WOOD_LAST.perch - 80, WOOD_LAST.perch + 80, UP)] }] };
 };
+/** ALL OF IT in gray (`?fixture=woodfull`): the quiet place stands between the far branch and the first pillow, and all behind it moves on by its length; the old one of the find sleeps far up over the far branch's end */
+export const WOOD_FULL_TOY = '8-94';
+export const WOOD_FULL = { from: 2790, by: 520, rest: { x0: 2850, x1: 3300, x: 3090 }, elder: { x: 2640, y: F - 900 } } as const;
+const on = (x: number) => (x >= WOOD_FULL.from ? x + WOOD_FULL.by : x), onAt = <T extends { x: number }>(q: T): T => ({ ...q, x: on(q.x) });
+export const WOOD_FULL_ROW: WoodRow = {
+  ...WOOD_LAST_ROW, leaves: WOOD_LAST_ROW.leaves.map(onAt), moths: WOOD_LAST_ROW.moths.map(onAt), hollows: WOOD_LAST_ROW.hollows!.map(on), pillows: WOOD_LAST_ROW.pillows!.map(on), blooms: WOOD_LAST_ROW.blooms!.map((b) => ({ ...onAt(b), hole: [on(b.hole[0]), on(b.hole[1])] as const })),
+  door: onAt(WOOD_LAST_ROW.door), out: on(WOOD_LAST_ROW.out!), rest: WOOD_FULL.rest, elder: WOOD_FULL.elder,
+};
+export const woodFullLayout = (s: Setting): DirectLayout => { const L = woodLastLayout(s), b = L.beats[0]; return { ...L, width: on(L.width), exit: onAt(L.exit), beats: [{ ...b, x1: on(b.x1), woodVoice: WOOD_FULL_ROW, flags: b.flags!.map(onAt), floors: b.floors!.map((f) => ({ ...f, x0: on(f.x0), x1: on(f.x1) })) }] }; };
