@@ -4,6 +4,7 @@
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { skinOn } from '../sheetSkin.ts';
+import { drawDotFrame, flyFrame } from '../dotSprite.ts';
 import { drawSlate, drawSlateMoth, drawSlateTrunk, loadSlate } from '../slatePaint.ts';
 import { sound } from '../audio.ts';
 import { cubRun, drawCub, drawCubFace, loadCubs, type CubPose } from '../cubsPaint.ts';
@@ -13,6 +14,8 @@ const C = { ink: '#2c2c33', come: '#e8903a', wait: '#ead2ab', skin: '#f6dfc3', m
 /** the last words: how long the picture stands after them (s), and no tap ends it sooner than this; her wings are down so long (s) */
 const LAST = { stands: 4.4, least: 2.8, after: 1.2, /** they are home: her words come by themselves so soon (s), whether he moves or not (READ-2 stood half a minute in the dark) */ comes: 0.9 } as const;
 /** she is thrown up off his head as soon as he is going to land so that she will say it: how high (px), how fast up and down (px/s), and flat on his head so long (s) */
+/** Dot out of her own sheet (dotSprite.ts), so large on his head */
+const DOT = { k: 0.46 } as const;
 const TOSS = { high: 40, up: 300, down: 620, plop: 0.34 } as const;
 /** so far on he comes down when a moth on the ground has pushed him (px) */
 const PUSH = 96;
@@ -166,9 +169,13 @@ export class WoodVoicePiece implements StagePiece {
       } const D = this.row.door; if (!paint) { ctx.fillStyle = C.door; ctx.strokeStyle = C.ink; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(D.x - 28, D.floor); ctx.lineTo(D.x - 28, D.floor - 46); ctx.arc(D.x, D.floor - 46, 28, Math.PI, 0); ctx.lineTo(D.x + 28, D.floor); ctx.closePath(); ctx.fill(); ctx.stroke(); }
       for (const B of this.row.blooms ?? []) { const mine = W.hang?.at === B, bx = B.x + (mine ? this.sway.x : 0);
         ctx.strokeStyle = paint ? '#6f7d9b' : '#4f8a45'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(B.x, B.y - 1200); ctx.lineTo(B.x, B.y - 420); ctx.quadraticCurveTo(B.x, B.y - 180, bx, B.y); ctx.stroke(); ctx.lineWidth = 3; ctx.strokeStyle = C.ink; const open = mine ? 1 : 0.72;
+        if (paint) { // (a night bloom, hanging: the far petals first, the near one last; pale as mist, violet at the calyx)
+          for (const n of [-2, 2, -1, 1, 0]) { ctx.save(); ctx.translate(bx, B.y); ctx.rotate(n * 0.5 * open - (bx - B.x) * 0.006); const g = ctx.createLinearGradient(0, -6, 0, 58), near = 1 - Math.abs(n) * 0.09; g.addColorStop(0, '#9d8fc4'); g.addColorStop(0.35, n ? '#ddd3ee' : '#efe8f8'); g.addColorStop(1, n % 2 ? '#f0e6f6' : '#fffafd'); ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.strokeStyle = '#6a6393'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(0, -6); ctx.bezierCurveTo(17 * near, 6, 18 * near, 38, 0, 58 * near); ctx.bezierCurveTo(-18 * near, 38, -17 * near, 6, 0, -6); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.strokeStyle = 'rgba(140,125,185,0.45)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(0, 4); ctx.lineTo(0, 46 * near); ctx.stroke(); ctx.restore(); }
+          ctx.fillStyle = '#5c6a8a'; ctx.strokeStyle = '#333c57'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(bx - 12, B.y + 5); ctx.quadraticCurveTo(bx - 11, B.y - 13, bx, B.y - 14); ctx.quadraticCurveTo(bx + 11, B.y - 13, bx + 12, B.y + 5); ctx.quadraticCurveTo(bx + 6, B.y - 1, bx, B.y + 7); ctx.quadraticCurveTo(bx - 6, B.y - 1, bx - 12, B.y + 5); ctx.closePath(); ctx.fill(); ctx.stroke();
+        } else
         for (let i = -2; i <= 2; i++) { ctx.save(); ctx.translate(bx, B.y); ctx.rotate(i * 0.5 * open - (bx - B.x) * 0.006); ctx.fillStyle = i % 2 ? '#f3dcf0' : '#fdf3fb'; ctx.beginPath(); ctx.ellipse(0, 24, 13, 32, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }
         // (he is their bridge: his arms go up to the bloom, and he is as long as the hole is wide)
-        if (mine) { ctx.strokeStyle = '#9a5f38'; ctx.lineWidth = 15; ctx.beginPath(); ctx.moveTo(p.x - 7, B.y + 40); ctx.lineTo(p.x - 9, p.y - 52); ctx.moveTo(p.x + 7, B.y + 40); ctx.lineTo(p.x + 9, p.y - 52); ctx.stroke(); ctx.lineWidth = 19; ctx.beginPath(); ctx.moveTo(B.hole[0] - 6, B.floor + 11); ctx.quadraticCurveTo(bx - 40, B.floor + 16, bx, B.floor - 22); ctx.quadraticCurveTo(bx + 40, B.floor + 16, B.hole[1] + 6, B.floor + 11); ctx.stroke(); }
+        if (mine) for (const [ink, more, dy] of (paint ? [['#40261a', 5, 0], ['#a4632f', 0, 0], ['#c98b54', -12, -3.5]] : [['#9a5f38', 0, 0]]) as Array<[string, number, number]>) { ctx.strokeStyle = ink; /* (in paint: his fur, its dark edge, and the light along it) */ ctx.lineWidth = 15 + more; ctx.beginPath(); ctx.moveTo(p.x - 7, B.y + 40); ctx.lineTo(p.x - 9, p.y - 52); ctx.moveTo(p.x + 7, B.y + 40); ctx.lineTo(p.x + 9, p.y - 52); ctx.stroke(); ctx.lineWidth = 19 + more; ctx.beginPath(); ctx.moveTo(B.hole[0] - 6, B.floor + 11 + dy); ctx.quadraticCurveTo(bx - 40, B.floor + 16 + dy, bx, B.floor - 22 + dy); ctx.quadraticCurveTo(bx + 40, B.floor + 16 + dy, B.hole[1] + 6, B.floor + 11 + dy); ctx.stroke(); }
       }
       if (W.elder && W.elder.mode !== 'home') this.old(ctx, W.elder, host.t);
       for (const m of W.moths) { const on = W.hang && m.at === 'looks' && Math.abs(m.x - W.hang.at.x) < 100 ? this.sway.x : 0; ctx.translate(on, 0); this.moth(ctx, m, host.t); ctx.translate(-on, 0); } for (const k of W.kids) if (k.mode !== 'home' && !this.before(k, p.x)) this.kid(ctx, k, host.t, p.x);
@@ -182,12 +189,12 @@ export class WoodVoicePiece implements StagePiece {
       for (const k of W.kids) if (this.before(k, p.x)) { const on = W.onHim(k) ? this.sway.x : 0; ctx.translate(on, 0); this.kid(ctx, k, host.t, p.x); ctx.translate(-on, 0); } // (on his belly, and running over it: before him)
       // (Dot, asleep on his head: her mouth opens when she says it)
       if (W.watch) this.watcher(ctx, W.watch, p, host.t); else {
-      const s = W.words.at(-1), warns = W.warns(p), stir = warns ? 1 : W.stirs * 0.5, says = (!!s?.dot && s.t < 0.7), T = this.toss, flat = T.plop > 0 ? Math.sin(Math.PI * T.plop / TOSS.plop) : 0, x = p.x - p.facing * 4, y = p.y - 78 + Math.sin(host.t * 1.7) * 1.5 - T.up + 4 * flat; ctx.save(); ctx.translate(x, y); ctx.rotate(-p.facing * T.up * 0.012); ctx.scale(1 + 0.32 * flat, 1 - 0.38 * flat); ctx.translate(-x, -y); ctx.fillStyle = '#57b9c9'; ctx.strokeStyle = C.ink; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.ellipse(x, y, 17, 12, 0, 0, 7); ctx.fill(); ctx.stroke();
+      const s = W.words.at(-1), warns = W.warns(p), stir = warns ? 1 : W.stirs * 0.5, says = (!!s?.dot && s.t < 0.7), T = this.toss, flat = T.plop > 0 ? Math.sin(Math.PI * T.plop / TOSS.plop) : 0, x = p.x - p.facing * 4, y = p.y - 78 + Math.sin(host.t * 1.7) * 1.5 - T.up + 4 * flat; ctx.save(); ctx.translate(x, y); ctx.rotate(-p.facing * T.up * 0.012); ctx.scale(1 + 0.32 * flat, 1 - 0.38 * flat); ctx.translate(-x, -y); /* (in paint she is herself, out of her own sheet: asleep; thrown up, with a yelp) */ if (skinOn() && drawDotFrame(ctx, T.up > 6 ? 'yelp' : 'sleep', x, y - 11 - (says ? 2 : 0), DOT.k, p.facing < 0 ? -1 : 1, warns ? 0.07 * Math.sin(host.t * 42) : this.turned > 0 ? 0.08 * Math.sin(host.t * 14) : 0)) ctx.restore(); else { ctx.fillStyle = '#57b9c9'; ctx.strokeStyle = C.ink; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.ellipse(x, y, 17, 12, 0, 0, 7); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(x + p.facing * 5 - 4, y - 3); ctx.lineTo(x + p.facing * 5 + 4, y - 3); ctx.stroke(); ctx.fillStyle = C.ink; ctx.beginPath(); ctx.ellipse(x + p.facing * 11, y + 4, 3.5, says ? 5 : 1.2, 0, 0, 7); ctx.fill();
       // (thrown up: her feet and a wing hang in the air, and between her and his head there is nothing)
       if (T.up > 6) for (const q of [-5, 5]) { ctx.beginPath(); ctx.moveTo(x + q, y + 11); ctx.lineTo(x + q * 1.6, y + 19); ctx.stroke(); }
       // (one feather lies back as she sleeps, and flies up as she does)
-      const q = warns ? Math.sin(host.t * 42) * 3 : this.turned > 0 ? Math.sin(host.t * 14) * 5 : 0, fx = x - p.facing * (28 - 26 * stir) + q, fy = y - 12 - 38 * stir; for (const [w, ink] of [[13, C.ink], [8, '#8fdbe6']] as const) { ctx.strokeStyle = ink; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x - p.facing * 5, y - 10); ctx.quadraticCurveTo(x - p.facing * (16 - 10 * stir), y - 14 - 16 * stir, fx, fy); ctx.stroke(); } ctx.restore();
+      const q = warns ? Math.sin(host.t * 42) * 3 : this.turned > 0 ? Math.sin(host.t * 14) * 5 : 0, fx = x - p.facing * (28 - 26 * stir) + q, fy = y - 12 - 38 * stir; for (const [w, ink] of [[13, C.ink], [8, '#8fdbe6']] as const) { ctx.strokeStyle = ink; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x - p.facing * 5, y - 10); ctx.quadraticCurveTo(x - p.facing * (16 - 10 * stir), y - 14 - 16 * stir, fx, fy); ctx.stroke(); } ctx.restore(); }
       }
       for (const w of W.words) {
         const far = w.far, u = w.t / (w.stays ?? WOOD.word.stands); ctx.strokeStyle = w.dot ? '#57b9c9' : C.word; for (const lag of [0, 0.1, 0.2]) { const r = (w.t - lag) * (w.dot ? 1500 : 900); if (r > 0 && r < far) { ctx.globalAlpha = 0.95 * (1 - (r / far) ** 2); ctx.lineWidth = w.dot ? 7 : 4; ctx.beginPath(); ctx.arc(w.x, w.y - 40, r, 0, 7); ctx.stroke(); } }
@@ -274,6 +281,8 @@ export class WoodVoicePiece implements StagePiece {
     const up = V.t < W.walks ? 0 : 9 * (1 - Math.max(0, Math.min(1, (V.t - W.turns - 0.16) / (W.sits - W.turns - 0.16))) ** 2); if (V.t >= W.walks) y = head[1] - up;
     if (V.hurry >= 0) { const q = Math.min(1, V.hurry / W.hurry); x += (head[0] - x) * q; y += (head[1] - y) * q - Math.sin(Math.PI * q) * 14; }
     const turn = V.t < W.walks || V.t > W.turns ? 1 : Math.cos(((V.t - W.walks) / (W.turns - W.walks)) * 2 * Math.PI), sees = V.t > W.holds, asleep = V.hurry >= 0 || V.t > W.turns, nod = !sees ? Math.max(0, Math.sin(V.t * 5.2)) * 3 : 0, face = (V.t < W.walks && V.hurry < 0 ? -1 : p.facing) as number;
+    // (in paint: wide awake on the rim, a wing up; up his arm on her wings; once round, and asleep)
+    if (skinOn()) { ctx.save(); ctx.translate(x, y + nod - 13); ctx.scale(Math.abs(turn) < 0.15 ? 0.15 : Math.abs(turn), 1); const d = drawDotFrame(ctx, asleep ? 'sleep' : walks ? flyFrame(t) : V.t < W.sees ? 'fly0' : 'perch', 0, asleep ? 0 : -4, DOT.k, face * (turn < 0 ? -1 : 1) < 0 ? -1 : 1); ctx.restore(); if (d) return; }
     ctx.save(); ctx.translate(x, y + nod); ctx.scale(face * (Math.abs(turn) < 0.15 ? 0.15 : turn), 1); ctx.strokeStyle = C.ink; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
     for (const [lw, ink] of [[13, C.ink], [8, '#8fdbe6']] as const) { ctx.strokeStyle = ink; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(-5, -10); ctx.quadraticCurveTo(-14, -20 + nod, -25, -17 + nod * 2); ctx.stroke(); }
     ctx.fillStyle = '#57b9c9'; ctx.strokeStyle = C.ink; ctx.lineWidth = 2.5; if (walks) for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(s * 5, 8); ctx.lineTo(s * 5 + 4 * Math.sin(t * 13 + s), 16); ctx.stroke(); } ctx.beginPath(); ctx.ellipse(0, 0, 17, 12 + (asleep ? 0 : 2), 0, 0, 7); ctx.fill(); ctx.stroke();
