@@ -51,6 +51,8 @@ const VIEW = { in: { up: 0.15, side: 0.24 }, crest: { up: 0.4, side: 0.4 }, home
 const CALL = { after: 2, at: [95, 200], low: 330, dim: -0.6, swells: 0.1 } as const;
 /** after so many tries that did not get him on they breathe out as he sets off: at the first tree, where a miss costs nothing, and at the others */
 const HELPS = { first: 3, others: 1, /** and after so many the high crown's bare side has leaves all the way down, for who was carried up */ leaves: 2 } as const;
+/** the find, in notes (half tones of World 8's scale, as homeFlowersPiece.ts): two, high and small. The wind chime's recording is a wooden clatter */
+const FOUND = [12, 19] as const;
 /** he is up on a dead top if he comes this near its middle, at most this much under its tip or over it (px), and not faster up than this (px/s) */
 const MAST = { wide: 58, short: 45, over: 45, fast: 420 } as const;
 /** somebody asleep: where, on which crown (or in which wave's dip), and when he woke */
@@ -156,7 +158,7 @@ export class SwoopPiece implements StagePiece {
     if (f.mode !== 'perch' && f.mode !== 'down' && f.y > this.tops.at(f.x) - 6) { this.brushed += dt; if (!under) sound.playLeafPickup(); if (Math.floor(this.brushed * 30) % 2 === 0) this.throwLeaves(host.t, 2, 0.5); }
     for (const e of this.out) this.tell(e, host);
     // (up on a dead top, from above or just short of it: he stands there)
-    for (const m of this.masts) if (Number.isNaN(m.found) && !this.back && (f.mode === 'glide' || f.mode === 'rise') && f.vy > -MAST.fast && Math.abs(f.x - m.x) < MAST.wide && f.y > m.y - MAST.over && Math.min(f.y, wasY) < m.y + MAST.short) { Object.assign(f, { mode: 'perch', x: m.x, y: m.y, vx: 0, vy: 0, t: 0, stale: held }); m.found = host.t; this.log.push({ what: 'mast', v: 0, t: host.t, x: f.x, y: f.y }); sound.playLand(0.12); sound.playWindChime(); }
+    for (const m of this.masts) if (Number.isNaN(m.found) && !this.back && (f.mode === 'glide' || f.mode === 'rise') && f.vy > -MAST.fast && Math.abs(f.x - m.x) < MAST.wide && f.y > m.y - MAST.over && Math.min(f.y, wasY) < m.y + MAST.short) { Object.assign(f, { mode: 'perch', x: m.x, y: m.y, vx: 0, vy: 0, t: 0, stale: held }); m.found = host.t; this.log.push({ what: 'mast', v: 0, t: host.t, x: f.x, y: f.y }); sound.playLand(0.12); for (const n of FOUND) sound.playRoadStep(n); }
     // (the leaves stir beside a nest)
     if (!this.back && f.mode !== 'perch' && f.y > this.tops.at(f.x) - 4) { const n = this.asleep.find((q) => q.dip >= 0 && Math.abs(q.x - f.x) < SLEEPER.near); if (n) { this.wake(n, host); this.fall(host); } }
     // (a crown he must come down on counts once he has; the others as he goes over)

@@ -13,6 +13,7 @@ W8-PITCH-2 on a3e142cf0: the first hold after he picks up the leaf does nothing;
 - **"Hold to fly. Let go to fall."** stands from when the leaf is in his paw till he has been swung up twice; never on foot. The lead's word was "from the first hold"; I show it a moment before that, or nobody tells him to hold.
 - Time: start to door on the page 1:39 with two lost.
 - Not seen: a real thumb; the sound of the leaf going down is still the old rustle.
+- **Sounds judged, word by word** (the lead: `pieceSounds.test.ts` was red since the breathing trees, and I had not run it): the find is two notes of World 8's scale now, no wind chime, whose recording is a wooden clatter; his jump, the leaves he brushes and the tug on the stalk keep their recordings, because they are the thing. By the list's own words of each recording, not by ear.
 - Tests: swoop 34 (one new); with the touch layer's, the other pieces' that own the thumbs, and the neighbours 279 pass, 0 fail.
 
 ## The quiet place, in gray (9:20 PM)
