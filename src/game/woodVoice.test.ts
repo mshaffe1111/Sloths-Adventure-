@@ -94,6 +94,9 @@ for (const s of ['normal', 'easy'] as const) {
     const O = WOOD_ALL_ROW.out!; q.r.stand(O - 60, F); assert.ok(q.until(() => q.did('call') === 1, { right: true }, 2)); q.f(); assert.equal(q.r.p.facing, -1); q.until(() => { assert.ok(q.r.p.x < O + 6); return false; }, { right: true }, 2); assert.equal(q.did('call'), 1);
     q.W.kids.forEach((k) => { k.mode = 'home'; }); q.until(() => q.W.moths.at(-1)!.at === 'home'); assert.ok(q.until(() => q.r.p.x > O + 20, { right: true }, 3));
   }));
+  test(`${s}: called, and somebody is too far off: the bubble with their faces stands over his head, and does not run out while he is in the air`, () => onWood(s, WOOD_ALL_TOY, (q) => {
+    const left = () => (q.k as unknown as { waits: number }).waits; (q.k as unknown as { seen: { x0: number; x1: number } }).seen = { x0: 4000, x1: 4500 }; q.r.stand(4275, F); q.tap(); assert.ok(left() > 1); q.r.stand(4275, F - 300); q.f(); const was = left(); assert.ok(!q.r.p.grounded); for (let i = 0; i < 5; i++) q.f(); assert.equal(left(), was); q.until(() => q.r.p.grounded); q.wait(2); assert.equal(left(), 0);
+  }));
   test(`${s}: three taken by the same moth, and that one is kinder: later up, longer away; the others stay as they are`, () => onWood(s, WOOD_TOY, (q) => {
     const away = () => { q.until(() => q.W.moths[0].at === 'home'); q.r.stand(M - 150, STEP); q.tap(); let n = 0; q.until(() => { if (q.W.moths[0].at !== 'home') n++; return n > 3 && q.W.moths[0].at === 'home'; }); return n / 30; };
     q.W.speak(-9000, 0, true); Object.assign(q.W.kids[0], { x: 460, to: 460 }); const was = away(); for (let i = 0; i < 3; i++) { assert.ok(!q.W.kind(0)); call(q, M - 480, M - 300, F); q.until(() => q.W.moths[0].at === 'home'); } assert.ok(q.W.kind(0) && !q.W.kind(1)); Object.assign(q.W.kids[0], { x: 460, to: 460, mode: 'sits' }); const now = away(); assert.ok(now > was + 1.2, `${was} ${now}`);
