@@ -350,3 +350,11 @@ The loft (sock, stick, lid; two in his hands at the vine, and the older goes dow
 - **Finger plays (CHECKED, w99-1225/plays.txt):** eight, both ways up, all out in 31 to 42 s, by hands that ask the rule for the shortest way.
 - **Found by playing:** he slipped through the door as it shut, with its key in his hand; at the vine's foot, his thumb still down, he dropped what he had just picked up. Both cured and tested.
 - **Tests:** 71 of 71 (9-9, 9-8, heatGround, pieceSounds, copyHand); tsc 0; generality PASS. Not the full suite.
+
+### 9-8, the two things before Matt (written 5:27 PM ET)
+Code: cacd62937fc700857282db1413dd24069aef9871. It takes the place of c1c166e9a8 (9-9's tools, 8565642f02, are under it).
+1. **Two arms.** While he holds a ring he is climb_6 of his own sheet: a foot braced on the gate, one paw closed over the top of the ring, one round its foot. The ring hangs at that height and is that big. The drawn arms are deleted. ART-W6 has nothing to carve.
+2. **The way out.** Past the last gate the tower ends and he walks over open ground to the door. A test holds it: from the open gate to the door 1.3 to 2 s with the thumb down, the spark never 60 px from him.
+- New in the engine: a stage that is one room may have a way out at its right; past it, on that floor, the view goes on with him (cameraFollow.ts RoomOut).
+- **Finger plays (CHECKED, w98-1225/plays.txt):** ten, both ways up, all out in 50 to 61 s but one of 92 s: six catches at the dead end, while my test suite loaded the machine; the same hand on a quiet machine 52 s and none.
+- **Tests:** 88 of 88 (cameraFollow, behindHim, behindHimPlay, copyHand, twoHands, twoHandsPlay, heatGround, pieceSounds); tsc 0; generality PASS. Not the full suite.
