@@ -11,7 +11,8 @@ export const SUN = {
   droop: 0.6,
   /** the end: the last patch of sun lies on the last bough, so wide either side (px); he stands in it, thumb off, so long (s), and it goes out in so long; then the first star; then somebody small, who sat by
    *  it, holds the next leaf open for him, and when he is on it so long, the next one */
-  end: { half: 46, stand: 0.9, out: 0.8, star: 0.9, go: 2, next: 0.15, hop: 0.4 },
+  /* (`lit`: the light on the bough reaches so far to each side, and so far it counts: whoever is lit is in it (DIRECT-58, 12-25: lit, 66 px off its middle, and nothing came). `rest`: the same of the quiet place's patch) */
+  end: { half: 46, lit: 90, rest: 80, stand: 0.9, out: 0.8, star: 0.9, go: 2, next: 0.15, hop: 0.4 },
   /** it waits for whoever is coming down on it, no longer than this, and holds him so long from then (s) */
   waits: 0.9, under: 0.45,
   /** the leap off a folding one: up, and on (px/s) */

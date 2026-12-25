@@ -1525,10 +1525,13 @@ function mistDrift(ctx: CanvasRenderingContext2D, look: Look, vw: number, vh: nu
   ctx.restore();
 }
 
+/** no pool behind him while a piece brings the air and light he stands out in (StagePiece.ownAir): high up before 8-1's bright sky it was a dark smudge that went along with him (ENG-W5T, 12-25). Set each frame */
+let poolOff = false;
+export function setHeroPoolOff(off: boolean): void { poolOff = off; }
 /** `kept`: stamped at the screen's own pixels (softStamp.ts), on a level with a light row */
 function lanePool(ctx: CanvasRenderingContext2D, look: Look, world: number, vw: number, vh: number, kept = false) {
   const hs = heroScreen();
-  if (!hs) return;
+  if (!hs || poolOff) return;
   const { col, a } = poolFor(look, world);
   const rx = Math.min(vw * 0.42, 360);
   const ry = Math.min(vh * 0.36, 190);

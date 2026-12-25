@@ -235,3 +235,11 @@ test('thrown anywhere on the last bough, or on any that goes on beyond its tree,
     const w = T.findIndex((t) => t.wakes); for (const on of [110, 200, 400]) { const r = chairToy(SUN_PAINT_TOY, sunPaintLayout, s), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'sun') as unknown as SunPiece; P.sun.reach(w - 1); r.p.x = T[w].x + on; r.p.y = T[w].y - 30; for (let t = 0; t < 20; t++) r.frame({}); assert.equal(P.sun.tree, w, `${on} along`); }
   }
 });
+test('whoever is lit is in the light: from its middle to its very edge, on both sides, the last light goes out over him, and the quiet place gives him its guest; a step beyond it nothing comes (DIRECT-58)', () => {
+  const at = (what: 'last' | 'rest', dx: number) => {
+    const r = chairToy(SUN_PAINT_TOY, sunPaintLayout, 'normal'), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'sun') as unknown as SunPiece, T = P.sun.row.trees, N = P.sun.row.nook!, L = P.sun.row.last!;
+    P.sun.reach(what === 'last' ? T.length - 1 : N.tree); r.p.x = (what === 'last' ? L.x : N.x) + dx; r.p.y = what === 'last' ? T.at(-1)!.y : N.y; r.p.vy = 0; for (let t = 0; t < 30 * 4; t++) r.frame({}); return what === 'last' ? P.sun.last!.out > 0 : P.log.some((q) => q.what === 'rests');
+  };
+  for (const dx of [-SUN.end.lit + 2, -66, 0, 66, SUN.end.lit - 2]) assert.ok(at('last', dx), `the last light, ${dx}`); assert.ok(!at('last', -SUN.end.lit - 6));
+  for (const dx of [-SUN.end.rest + 2, 0, SUN.end.rest - 2]) assert.ok(at('rest', dx), `the quiet place, ${dx}`); assert.ok(!at('rest', -SUN.end.rest - 6));
+});

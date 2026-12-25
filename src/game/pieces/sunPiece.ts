@@ -99,7 +99,8 @@ export class SunPiece implements StagePiece {
     if (E && sun && S.tree === last) {
       this.up_ += dt;
       /* (the night comes while he stands in the last sun, and stays once it is out; for who runs past it is evening yet) */ this.night = E.stood > 0.12 || E.out >= 0 ? Math.min(1, this.night + dt / NIGHT.over) : Math.max(0, this.night - dt / 0.6);
-      const said = E.step(dt, on < 0 && p.grounded && !host.steer && Math.abs(p.x - sun.x) < SUN.end.half + 14, on >= 0 && S.leaves[on].row.kept ? S.kept.indexOf(S.leaves[on]) : p.grounded && p.x > sun.land ? E.n : -1);
+      if (E.at < 0) { const to = p.x > sun.x + 24 ? -1 : p.x < sun.x - 24 ? 1 : Math.sign(this.aside) || 1; this.aside += Math.max(-dt * 5, Math.min(dt * 5, to - this.aside)); }
+      const said = E.step(dt, on < 0 && p.grounded && !host.steer && Math.abs(p.x - sun.x) < SUN.end.lit, on >= 0 && S.leaves[on].row.kept ? S.kept.indexOf(S.leaves[on]) : p.grounded && p.x > sun.land ? E.n : -1);
       if (said) this.say(said, host);
       if (said === 'holds') sound.playLeafPickup();
     }
@@ -119,7 +120,7 @@ export class SunPiece implements StagePiece {
     const X = S.row.find; if (X && !this.found && p.y < X.y + 5 && p.y > X.y - SUN.find.over && Math.abs(p.x - X.x) < SUN.find.side) { this.found = true; this.say('finds', host); sound.playRelicFound(); }
     sun?.lights?.forEach((q, i) => { if (!this.woke[i] && E && E.at >= E.n && Math.abs(p.x - q.x) < SUN.wakesLight && Math.abs(p.y - q.y) < 260) { this.woke[i] = host.t; if (S.carried) S.carried.n++; this.say('light', host, i); } });
     // the quiet place: he stands still in its patch of sun, and has a guest
-    const N = S.row.nook; if (N) { const still = S.tree === N.tree && p.grounded && !host.steer && Math.abs(p.x - N.x) < SUN.end.half + 14 && Math.abs(p.y - N.y) < 8, was = this.sat; this.sat = still ? this.sat + dt : Math.max(0, Math.min(this.sat, NOOK.stay) - dt * 3); if (still && was < NOOK.after && this.sat >= NOOK.after) { this.say('rests', host); sound.playStar(0); } const by = host.steer && Math.abs(p.x - N.x) < NOOK.shy && p.y < N.y + 8 && p.y > N.y - 160; this.shy += ((by ? 1 : 0) - this.shy) * Math.min(1, dt * (by ? 6 : 1.6)); }
+    const N = S.row.nook; if (N) { const still = S.tree === N.tree && p.grounded && !host.steer && Math.abs(p.x - N.x) < SUN.end.rest && Math.abs(p.y - N.y) < 8, was = this.sat; this.sat = still ? this.sat + dt : Math.max(0, Math.min(this.sat, NOOK.stay) - dt * 3); if (still && was < NOOK.after && this.sat >= NOOK.after) { this.say('rests', host); sound.playStar(0); } const by = host.steer && Math.abs(p.x - N.x) < NOOK.shy && p.y < N.y + 8 && p.y > N.y - 160; this.shy += ((by ? 1 : 0) - this.shy) * Math.min(1, dt * (by ? 6 : 1.6)); }
     // (on a leaf his shadow is this piece's, and keeps to the leaf)
     if (this.paint) p.noShadow = on >= 0 || undefined;
     this.dim += ((S.lights(p.x, p.y - 30) && !(E && this.up_ > 0.35) ? 0 : 1) - this.dim) * Math.min(1, dt * 7);
@@ -243,6 +244,8 @@ export class SunPiece implements StagePiece {
   }
   /** THE NIGHT: it comes while he stands in the last patch of sun, and is there before the first star. It stays, whatever befalls him */
   private night = 0;
+  /** somebody small stands on this side of the last light (1: beyond it, -1: before it), and hops over to the other one when he comes to stand there */
+  private aside = 1;
   /** how far the first star is out (it comes when no rock of the evening stands behind it any more) */
   private starUp = 0;
   /** the night that is on the screen: its picture passes over with the frames drawn, and on a slow phone, or before its strips are cut, it stays behind the level's own clock */
@@ -309,7 +312,7 @@ export class SunPiece implements StagePiece {
   private drawBeam(ctx: CanvasRenderingContext2D, host: PieceHost, N: NonNullable<SunRow['nook']>): void {
     const wx = N.x - 24, wy = N.y - 114, half = SUN.end.half; ctx.save(); ctx.globalCompositeOperation = 'lighter';
     for (let i = 0; i < 5; i++) { const k = 1 - i * 0.17, g = ctx.createLinearGradient(0, wy, 0, N.y); g.addColorStop(0, 'rgba(255, 196, 104, 0.05)'); g.addColorStop(0.3, 'rgba(255, 190, 96, 0.075)'); g.addColorStop(1, 'rgba(255, 176, 74, 0.055)'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(wx - 40 * k, wy); ctx.lineTo(wx + 40 * k, wy); ctx.lineTo(N.x + (half + 16) * k, N.y); ctx.lineTo(N.x - (half + 16) * k, N.y); ctx.closePath(); ctx.fill(); }
-    ctx.save(); ctx.translate(N.x, N.y + 2); ctx.scale(1, 0.2); const r = half + 34, p = ctx.createRadialGradient(0, 0, 4, 0, 0, r); p.addColorStop(0, 'rgba(255, 214, 128, 0.75)'); p.addColorStop(0.55, 'rgba(255, 186, 88, 0.4)'); p.addColorStop(1, 'rgba(255, 170, 60, 0)'); ctx.fillStyle = p; ctx.fillRect(-r, -r, 2 * r, 2 * r); ctx.restore();
+    ctx.save(); ctx.translate(N.x, N.y + 2); ctx.scale(1, 0.2); const r = SUN.end.rest, p = ctx.createRadialGradient(0, 0, 4, 0, 0, r); p.addColorStop(0, 'rgba(255, 214, 128, 0.75)'); p.addColorStop(0.55, 'rgba(255, 186, 88, 0.4)'); p.addColorStop(1, 'rgba(255, 170, 60, 0)'); ctx.fillStyle = p; ctx.fillRect(-r, -r, 2 * r, 2 * r); ctx.restore();
     for (let i = 0; i < 9; i++) { const u = (host.t * (0.035 + (i % 3) * 0.012) + i * 0.137) % 1, x = wx + (N.x - wx) * u + Math.sin(host.t * 0.5 + i * 2.1) * 34, a = 0.75 * Math.sin(Math.PI * u); ctx.fillStyle = `rgba(255, 236, 178, ${a.toFixed(3)})`; ctx.beginPath(); ctx.arc(x, wy + (N.y - 8 - wy) * u, 1.1 + (i % 3) * 0.6, 0, 7); ctx.fill(); }
     ctx.restore();
   }
@@ -382,7 +385,7 @@ export class SunPiece implements StagePiece {
     if (k > 0) {
       ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = dusk * k; const half = SUN.end.half, top = y - 330;
       for (let i = 0; i < 5; i++) { const q = 1 - i * 0.17, g = ctx.createLinearGradient(0, top, 0, y); g.addColorStop(0, 'rgba(255, 190, 96, 0)'); g.addColorStop(0.55, 'rgba(255, 190, 96, 0.05)'); g.addColorStop(1, 'rgba(255, 184, 84, 0.075)'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x + 96 - 26 * q, top); ctx.lineTo(x + 96 + 26 * q, top); ctx.lineTo(x + (half + 22) * q, y); ctx.lineTo(x - (half + 22) * q, y); ctx.closePath(); ctx.fill(); }
-      ctx.save(); ctx.translate(x, y + 2); ctx.scale(1, 0.2); const r = half + 44, p = ctx.createRadialGradient(0, 0, 4, 0, 0, r); p.addColorStop(0, 'rgba(255, 214, 128, 0.8)'); p.addColorStop(0.55, 'rgba(255, 186, 88, 0.42)'); p.addColorStop(1, 'rgba(255, 170, 60, 0)'); ctx.fillStyle = p; ctx.fillRect(-r, -r, 2 * r, 2 * r); ctx.restore();
+      ctx.save(); ctx.translate(x, y + 2); ctx.scale(1, 0.2); const r = SUN.end.lit, p = ctx.createRadialGradient(0, 0, 4, 0, 0, r); p.addColorStop(0, 'rgba(255, 214, 128, 0.8)'); p.addColorStop(0.55, 'rgba(255, 186, 88, 0.42)'); p.addColorStop(1, 'rgba(255, 170, 60, 0)'); ctx.fillStyle = p; ctx.fillRect(-r, -r, 2 * r, 2 * r); ctx.restore();
       for (let i = 0; i < 10; i++) { const u = (this.up_ * (0.03 + (i % 3) * 0.011) + i * 0.137) % 1; ctx.fillStyle = `rgba(255, 236, 178, ${(0.8 * Math.sin(Math.PI * u)).toFixed(3)})`; ctx.beginPath(); ctx.arc(x + 70 * (1 - u) + Math.sin(this.up_ * 0.5 + i * 2.1) * 30, y - 230 + 222 * u, 1.2 + (i % 3) * 0.6, 0, 7); ctx.fill(); }
     }
     ctx.restore();
@@ -403,10 +406,10 @@ export class SunPiece implements StagePiece {
       ctx.fillStyle = '#fffbe8'; ctx.beginPath(); for (let i = 0; i < 8; i++) { const a = (i * Math.PI) / 4, q = i % 2 ? r * 0.35 : r * 1.9; ctx.lineTo(sx + Math.sin(a) * q, sy - Math.cos(a) * q); } ctx.closePath(); ctx.fill();
     }
     // somebody small: by the sun, on the next leaf, and away over the trees. What is left is a feather
-    const kept = S.kept.map((l) => l.row), spot = (i: number) => (i < 0 ? { x: x + 72, y } : { x: kept[Math.min(i, kept.length - 1)].x + (this.paint ? 34 : 0), y: kept[Math.min(i, kept.length - 1)].y }), away = E.at >= E.n ? E.hop : 0, to = spot(E.at), was = E.at >= E.n ? to : spot(E.at - 1), h = E.at < 0 ? 1 : Math.min(1, E.hop / SUN.end.hop);
+    const kept = S.kept.map((l) => l.row), spot = (i: number) => (i < 0 ? { x: x + 72 * this.aside, y } : { x: kept[Math.min(i, kept.length - 1)].x + (this.paint ? 34 : 0), y: kept[Math.min(i, kept.length - 1)].y }), away = E.at >= E.n ? E.hop : 0, to = spot(E.at), was = E.at >= E.n ? to : spot(E.at - 1), h = E.at < 0 ? 1 : Math.min(1, E.hop / SUN.end.hop), hops = E.at < 0 ? 1 - Math.abs(this.aside) : 0;
     if (away < 1.7) {
-      ctx.save(); ctx.translate(was.x + (to.x - was.x) * h + away * 300, was.y + (to.y - was.y) * h - Math.sin(h * Math.PI) * 56 - away * 210); ctx.fillStyle = '#17132c';
-      if (!(this.paint && drawSmallBird(ctx, h < 1 || away > 0 ? (Math.sin(E.out * 30) > 0 ? 1 : 2) : 0))) {
+      ctx.save(); ctx.translate(was.x + (to.x - was.x) * h + away * 300, was.y + (to.y - was.y) * h - Math.sin(h * Math.PI) * 56 - hops * 46 - away * 210); ctx.fillStyle = '#17132c';
+      if (!(this.paint && drawSmallBird(ctx, h < 1 || away > 0 || hops > 0.05 ? (Math.sin(E.out * 30) > 0 ? 1 : 2) : 0))) {
       ctx.beginPath(); ctx.ellipse(0, -13, 11, 13, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(7, -27, 8, 0, 7); ctx.fill(); ctx.beginPath(); ctx.moveTo(13, -31); ctx.lineTo(23, -26); ctx.lineTo(13, -22); ctx.fill();
       if (h < 1 || away > 0) { const w = Math.sin(E.out * 30) * 14; ctx.beginPath(); ctx.moveTo(-2, -20); ctx.lineTo(-27, -20 - w); ctx.lineTo(-4, -6); ctx.fill(); }
       }
