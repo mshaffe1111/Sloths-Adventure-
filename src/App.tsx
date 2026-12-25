@@ -791,21 +791,10 @@ export default function App() {
 
   // the next stage's sheets, got ready behind a card: the stage-cleared card (only for a next stage in this same world, so the sheets
   // of the stage just played are kept for a replay), a world's story or a boss intro (the stage about to start)
-  // (and on the title and behind the opening story, once their own pictures are in: what every level opens with, Pokey's movements, and the level he goes on to, nextFiles.ts)
-  const ahead = resumeInfo || screen === 'story_cutscene' ? resumeLevel.id : EVERY;
-  useEffect(() => {
-    if ((screen !== 'title' && screen !== 'story_cutscene') || ctestEnabled()) return;
-    if (screen === 'story_cutscene') leaveLine();
-    lineAhead(true); // (the title's own extras after it: TitleScene.tsx)
-    let t = 0;
-    const look = () => { if (document.readyState === 'complete' && [...document.images].every((im) => im.complete) && !pendingSheets().length) void fetchNext(ahead); else t = window.setTimeout(look, 500); };
-    t = window.setTimeout(look, 1000);
-    return () => window.clearTimeout(t);
-  }, [screen, ahead]);
   useEffect(() => {
     // (its files too, whatever world it is in: nothing is decoded, nextFiles.ts)
     if (screen === 'victory' && nextStage && !ctestEnabled()) void fetchNext(nextStage.id);
-    else if (screen === 'world_story' || screen === 'boss_intro') void fetchNext(activeLevel.id);
+    else if ((screen === 'world_story' && !storyAfterClear.current) || screen === 'boss_intro') void fetchNext(activeLevel.id);
     if (screen === 'victory' && nextStage && nextStage.worldIndex === activeLevel.worldIndex && !ctestEnabled()) void preloadStage(nextStage, canvasRef.current, inPlay);
     else if (screen === 'world_story' || screen === 'boss_intro') void preloadStage(activeLevel, canvasRef.current, inPlay);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1206,6 +1195,18 @@ export default function App() {
   const curStageIdx = allLevels.findIndex((l) => l.id === activeLevel.id);
   const nextStage = curStageIdx !== -1 && curStageIdx + 1 < allLevels.length ? allLevels[curStageIdx + 1] : null;
   const prevStage = curStageIdx > 0 ? allLevels[curStageIdx - 1] : null;
+  // (and on the title, behind the opening story and in what comes between a level won and its card, once their own pictures are in: what every level opens with, Pokey's movements, and the level he goes on to, nextFiles.ts)
+  const between = screen === 'boss_defeat' || screen === 'world_mid' || screen === 'world_gate' || (screen === 'world_story' && storyAfterClear.current);
+  const ahead = between ? nextStage?.id ?? EVERY : resumeInfo || screen === 'story_cutscene' ? resumeLevel.id : EVERY;
+  useEffect(() => {
+    if ((screen !== 'title' && screen !== 'story_cutscene' && !between) || ctestEnabled()) return;
+    if (screen === 'story_cutscene') leaveLine();
+    lineAhead(true); // (the title's own extras after it: TitleScene.tsx)
+    let t = 0;
+    const look = () => { if (document.readyState === 'complete' && [...document.images].every((im) => im.complete) && !pendingSheets().length) void fetchNext(ahead); else t = window.setTimeout(look, 500); };
+    t = window.setTimeout(look, 1000);
+    return () => window.clearTimeout(t);
+  }, [screen, ahead, between]);
 
   const handleNextStage = () => {
     if (nextStage) startLevel(nextStage);

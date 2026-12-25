@@ -15,20 +15,24 @@ export function dropWhenHeld(drop: () => void): () => void {
 export const lineAhead = (on?: boolean): boolean => (on === undefined ? ahead : (ahead = on));
 
 /** the pictures of a level that opens are on their way: what this gives back lets the line go (once; a second call does nothing) */
-export function holdLine(): () => void {
+export function holdLine(ms = 60000): () => void {
   let on = true;
   held++;
   const gone = [...drops];
   drops.clear();
   for (const f of gone) f();
-  return () => {
+  const off = () => {
     if (!on) return;
     on = false;
+    clearTimeout(t);
     if (--held > 0) return;
     const go = waiting;
     waiting = [];
     for (const f of go) f();
   };
+  // (a card stands 42 s at the very most: a level that was dropped halfway must not keep the line, nor the offline store waiting)
+  const t = setTimeout(off, ms);
+  return off;
 }
 export const lineHeld = (): boolean => held > 0;
 /** resolves when nobody holds the line (at once if nobody does), or after `ms`: a level that never says it is in must not stay silent for good */

@@ -18,3 +18,4 @@ test('what is heard minutes from now waits for a line nobody needs: no level ope
   await sleep(20); go(); await sleep(20); assert.equal(idle, 0, 'one is still being fetched ahead'); lineAhead(false); await sleep(20); assert.equal(idle, 1);
   lineAhead(true); await lineIdle(20, 5); lineAhead(false);
 });
+test('a level dropped halfway, whose pictures nobody waits for any more, lets the line go by itself', async () => { holdLine(20); assert.ok(lineHeld()); await sleep(40); assert.ok(!lineHeld()); });

@@ -45,6 +45,7 @@ function stageFiles(): Plugin {
     name: 'stage-files', apply: 'build',
     generateBundle(_o, bundle) {
       const at = new Map<string, string>(); for (const f of Object.values(bundle)) if (f.type === 'asset') for (const n of f.originalFileNames ?? []) at.set(n.replace(/^.*?src\/assets\//, ''), f.fileName);
+      this.emitFile({ type: 'asset', fileName: 'sw-line.js', source: readFileSync(path.resolve(__dirname, 'src/sw-line.js'), 'utf8') });
       const L = JSON.parse(readFileSync(path.resolve(__dirname, 'src/game/stageFiles.json'), 'utf8')) as { files: string[]; levels: Record<string, number[][]> };
       const kb = (n: string) => { const f = bundle[at.get(n) ?? '']; return f?.type === 'asset' ? Math.round((typeof f.source === 'string' ? Buffer.byteLength(f.source) : f.source.length) / 1024) : 0; };
       this.emitFile({ type: 'asset', fileName: 'stage-files.json', source: JSON.stringify({ files: L.files.map((n) => at.get(n)?.replace(/^assets\//, '') ?? ''), kb: L.files.map(kb), levels: L.levels }) });
@@ -68,7 +69,7 @@ export default defineConfig(() => {
           this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ build: buildTime }) });
         },
       },
-      stageFiles(),
+      !store && stageFiles(), // (the Android app has every file with it: nothing to fetch ahead)
       tailwindcss(),
       !store && VitePWA({
         registerType: 'autoUpdate',
@@ -76,7 +77,7 @@ export default defineConfig(() => {
         // the animated boss sheets and the game's own script are each a little over Workbox's 2 MiB default, and a file over the limit
         // fails the whole build, so the limit is raised to 4 MiB
         workbox: { globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,webmanifest,mp3,webm,woff2}'], maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
-          // (it steps aside while a level's own files are on their way: public/sw-line.js)
+          // (it steps aside while a level's own files are on their way: src/sw-line.js)
           importScripts: ['sw-line.js'] },
         includeAssets: ['favicon-48.png', 'apple-touch-icon.png'],
         manifest: {

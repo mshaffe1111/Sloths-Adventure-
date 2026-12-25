@@ -16,10 +16,10 @@ const MANY = 4;
 
 let lists: Promise<Lists | null> | null = null;
 const base = (): string => (import.meta as unknown as { env?: { BASE_URL?: string } }).env?.BASE_URL ?? '/';
-/** the build's list, asked for once; null where there is none (the dev server, a test, `?nextfiles=0`) */
+/** the build's list, asked for once; null where there is none (the dev server, a test, the Android app, which has its files with it, `?nextfiles=0`) */
 function load(): Promise<Lists | null> {
   if (lists) return lists;
-  if (typeof fetch === 'undefined' || typeof location === 'undefined' || /[?&]nextfiles=0\b/.test(location.search) || !(import.meta as unknown as { env?: { PROD?: boolean } }).env?.PROD) return Promise.resolve(null);
+  if (typeof fetch === 'undefined' || typeof location === 'undefined' || /[?&]nextfiles=0\b/.test(location.search) || !(import.meta as unknown as { env?: { PROD?: boolean; VITE_STORE_BUILD?: string } }).env?.PROD || (import.meta as unknown as { env?: { VITE_STORE_BUILD?: string } }).env?.VITE_STORE_BUILD === '1') return Promise.resolve(null);
   return (lists = fetch(`${base()}stage-files.json`).then((r) => (r.ok ? (r.json() as Promise<Lists>) : null)).then((L) => L && withEvery(L)).catch(() => { lists = null; return null; }));
 }
 /** what every level opens with, as a level of its own: Pokey's movements, 2 MB, the same files a hundred times (the title and the map bring them in: App.tsx) */
@@ -45,7 +45,7 @@ export function inOrder(L: Lists, id: string, set: 'normal' | 'easy' = difficult
 const asked = new Set<string>();
 let turn = 0, now: { id: string; on: Promise<void> } | null = null;
 
-/** the offline store, still filling, steps aside while these come in (public/sw-line.js) */
+/** the offline store, still filling, steps aside while these come in (src/sw-line.js) */
 function store(say: 'hold' | 'go'): void {
   if (typeof navigator === 'undefined' || !navigator.serviceWorker?.getRegistration) return;
   void navigator.serviceWorker.getRegistration().then((r) => r?.installing?.postMessage(`line:${say}`)).catch(() => {});
@@ -94,7 +94,7 @@ export function leaveLine(id?: string): void {
   now = null;
   lineAhead(false);
   opens = null;
-  if (id || going.size) void load().then((L) => {
+  if (!stored() && (id || going.size)) void load().then((L) => {
     const list = L && id ? inOrder(L, id)[0] : [], want = new Set(list);
     if (L?.kb && list.length && mine === turn) { const at = new Map(L.files.map((f, i) => [f, L.kb![i] ?? 0])); opens = list.map((f) => [f, at.get(f) ?? 0]); }
     for (const [f, stop] of going) if (!want.has(f)) stop.abort();
