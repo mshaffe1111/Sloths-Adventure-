@@ -1,5 +1,5 @@
 /**
- * THE MONARCH BY A FINGER (8-10's gray toy; DIRECT-65): node tools/testlink/monarchshoot.mjs <out dir> [up|side] [normal|easy] [feather=3; 4: he dares, till Dot hides her eyes] [late=0.3] [shut=2.3] [below] [strip]
+ * THE MONARCH BY A FINGER (8-10's gray toy; DIRECT-65): node tools/testlink/monarchshoot.mjs <out dir> [up|side] [normal|easy] [feather=3; 4: he dares, till Dot hides her eyes] [late=0.3] [shut=2.3] [below] [strip] [round=1; 2: only round two] [both: one, and two after it]
  * On the built page (build.py --toy w810), real touch events in real time, ONE thumb: it rests on the glass (his eyes are open), lifts at the feather, comes back when he has seen, and drags to where
  * she hangs, flicking up as it goes. `feather=0` never lifts. `below`: he does not go up for the third page. `strip`: a picture every 400 ms.
  */
@@ -15,20 +15,35 @@ let bad = 0; page.on('pageerror', (e) => { bad++; console.log('PAGE ERROR', e.me
 await page.goto(`http://127.0.0.1:${srv.address().port}/`);
 const ready = () => page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 60000 }); await ready();
 if (set === 'easy') { await page.click('.mt-chip'); await page.click('text=Easy'); await page.waitForTimeout(300); await ready(); }
+if (num('round', 1) === 2) { await page.click('.mt-chip'); await page.click('text=Round two'); await page.waitForTimeout(300); await ready(); }
 const cdp = await ctx.newCDPSession(page), f = { x: w * 0.6, y: h * 0.78 }; let on = false, dir = 0;
 const send = (type) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: f.x, y: f.y, id: 1 }] }), wait = (ms) => page.waitForTimeout(ms);
 const down = async () => { if (on) return; f.x = w * 0.6; f.y = h * 0.78; dir = 0; on = true; await send('touchStart'); }, up = async () => { if (!on) return; on = false; dir = 0; await send('touchEnd'); };
 const steer = async (d) => { await down(); if (d === dir) return; if (!d) { await up(); await down(); return; } dir = d; for (let i = 0; i < 3; i++) { f.x += d * 18; await send('touchMove'); } }, flick = async () => { await down(); for (let i = 0; i < 3; i++) { f.y -= 24; await send('touchMove'); await wait(12); } await wait(140); f.y += 72; await send('touchMove'); };
-const st = () => page.evaluate(() => { const e = window.__toy.engine(), q = e.pieces.find((k) => k.kind === 'monarch'), m = q.m; return { t: e.gameTime, x: e.player.x, y: e.player.y, g: e.player.grounded, hp: e.player.hp, mode: m.mode, up: m.up + (m.dares(e.player) ? 1 : 0), off: m.off, pages: m.pages, at: m.perch, seen: m.seen, floor: m.row.floor, taken: m.count.taken, far: m.count.far, comes: m.count.comes, n: q.log.length }; });
+const st = () => page.evaluate(() => { const e = window.__toy.engine(), q = e.pieces.find((k) => k.kind === 'monarch'), m = q.m; return { t: e.gameTime, x: e.player.x, y: e.player.y, g: e.player.grounded, hp: e.player.hp, mode: m.mode, up: m.up + (m.dares(e.player) ? 1 : 0), off: m.off, pages: m.pages, at: m.perch, seen: m.seen, floor: m.row.floor, taken: m.count.taken, far: m.count.far, comes: m.count.comes, n: q.log.length, two: !!m.row.flowers, ...(m.row.flowers ? (() => { const D = e.pieces.find((k) => k.kind === 'dream'), f = e.platforms.find((k) => k.id === e.standingOnId); return { world: D.world, hang: D.hangs?.i ?? null, flowers: D.row.blooms.map((k) => k.x), i: m.perch ? m.row.perches.indexOf(m.perch) : -1, f: f ? [f.x, f.x + f.width] : null, falls: D.falls, held: D.fresh.holds() }; })() : {}) }; });
 let k = 0; const shot = async (name) => page.screenshot({ path: path.join(out, `${how}-${set === 'easy' ? 'easy-' : ''}${String(k++).padStart(3, '0')}-${name}.jpg`), type: 'jpeg', quality: 84 });
 let lives = -1; let last = '', pic = 0, saw = null; const t0 = Date.now();
 await shot('start'); await down();
 for (;;) {
-  const s = await st(); if (rest.includes('where') && s.pages >= 2 && Date.now() - pic > 200) { pic = Date.now(); console.log(s.t.toFixed(1), s.mode, Math.round(s.x), Math.round(s.floor - s.y), s.g ? 'stands' : 'air', s.at ? `${s.at.x},${s.floor - s.at.y}` : ''); }
+  const s = await st(); if (rest.includes('where') && s.pages >= num('from', 2) && Date.now() - pic > 200) { pic = Date.now(); console.log(s.t.toFixed(1), s.mode, Math.round(s.x), Math.round(s.floor - s.y), s.g ? 'stands' : 'air', s.world ?? '', s.hang ?? '-', s.i ?? '', s.held ? 'HELD' : '', s.at ? `${s.at.x},${s.floor - s.at.y}` : ''); }
   { const l = await page.evaluate(() => window.__toy.engine().lives); if (l !== lives) { console.log('lives', l, 'at', s.t.toFixed(1), 'hp', s.hp, 'pages', s.pages); lives = l; } }
   const name = `${s.mode}${s.mode === 'comes' ? s.up : ''}${s.off >= 2.3 ? '-asleep' : s.off >= 0.9 ? '-half' : ''}`;
   if (name !== last) { last = name; await wait(s.mode === 'reads' ? 700 : 60); await shot(name); } else if (strip && Date.now() - pic > 400) { pic = Date.now(); await shot('strip'); }
+  if (s.mode === 'won' && !s.two && rest.includes('both')) { console.log('round one', s.t.toFixed(1), 's, came', s.comes, 'taken', s.taken, 'hp', s.hp); await up(); await page.waitForFunction(() => window.__toy.engine().pieces.some((k) => k.kind === 'dream') && window.__toy.engine().player.grounded, null, { timeout: 15000 }); await wait(300); continue; }
   if (s.mode === 'won' || s.pages >= num('upto', 99) || Date.now() - t0 > MOST * 1000) { await wait(900); await shot('won'); console.log(how, set, 'feather', FEATHER, s.mode === 'won' ? 'WON' : 'not won', s.t.toFixed(1), 's, pages', s.pages, 'came', s.comes, 'too far', s.far, 'taken', s.taken, 'hp', s.hp); break; }
+  if (s.two) { // round two: the flower over him, lets go at the feather, over the dream to the flower she hangs by, lets go
+    if (s.mode === 'reads' || s.mode === 'carries') { await wait(20); continue; }
+    if (s.held) { await up(); await wait(120); continue; }
+    const near = s.flowers.reduce((a, q) => (Math.abs(q - s.x) < Math.abs(a - s.x) ? q : a)), to = s.world === 'awake' ? near : s.flowers[s.i] ?? near, d = to - s.x;
+    if (s.hang !== null) {
+      if (s.world !== 'awake') { if (s.hang === s.i) await up(); else { await steer(Math.sign(d)); await flick(); } await wait(16); continue; }
+      if (s.mode === 'comes' && s.up >= FEATHER && FEATHER) { if (on) { await wait(LATE); await up(); } else await wait(16); }
+      else if (s.off > 0.1 && s.mode !== 'comes') await wait(16); else { await down(); if (dir) await steer(0); await wait(16); }
+      continue;
+    }
+    await down(); if (Math.abs(d) > 24) await steer(Math.sign(d)); else await steer(0);
+    if (s.g && (Math.abs(d) < 60 || (s.world !== 'awake' && s.f && (d > 0 ? s.f[1] - s.x : s.x - s.f[0]) < 40))) await flick(); await wait(12); continue;
+  }
   if (s.mode === 'comes' && FEATHER && s.up >= FEATHER) { if (on) { await wait(LATE); await up(); } else await wait(20); continue; }
   if ((s.mode === 'settles' || s.mode === 'hangs') && !on) { if (s.off >= SHUT) { await wait(150); saw = s.at; await down(); } else await wait(20); continue; }
   if ((s.mode === 'hangs' || s.mode === 'breath') && s.at) { const d = s.at.x - s.x; if (Math.abs(d) > 45) await steer(Math.sign(d)); if (Math.abs(d) < 75 && s.g) await flick(); await wait(16); continue; }

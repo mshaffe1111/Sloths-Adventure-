@@ -146,6 +146,7 @@ import { WADE, WATER_SHAKE } from './openWater.ts'; // (ENG-SWIM)
 import { DUG, dugCatch, dugGrab, dugStep, dugTurnTo, holdsOn, type DugHall, type DugHold } from './dugHall.ts'; // (ENG-W6LIGHTS)
 import { oneScreenView } from './oneScreen.ts'; // (ENG-W6LIGHTS)
 import { CLAW, clawCatch, clawStep, clawUnder, isTop, type ClawRoot, type ClawState } from './clawRoot.ts'; // (ENG-W6CLAW)
+import type { DreamPiece } from './pieces/dreamPiece.ts'; // (DIRECT-65)
 import type { OpenWaterPiece } from './pieces/openWaterPiece.ts'; // (ENG-SWIM)
 import { sayLook, startTravel, stepTravel, travelEye, type Travel, type TravelRow } from './lookAlong.ts'; // [ENG-W6TIDE]
 import { carry as carrySettle } from './vineFeel.ts'; // (ENG-SWIM)
@@ -1116,6 +1117,7 @@ export class GameEngine {
     dangers: (out) => { e.w5?.guideDangers(out, e.player); piecesGuideDangers(e.pieces, out); }, // (ENG-W6MUD)
     // [ENG-W6TIDE]
     had: (name) => e.moments.includes(name),
+    dreamer: () => (e.pieces.find((q) => q.kind === 'dream') as DreamPiece | undefined) ?? null, // (DIRECT-65)
     openWater: () => e.openW,
     headGiver: () => (e.pieces.find((q) => 'takeHead' in q) as unknown as import('./twoBodies.ts').HeadGiver | undefined) ?? null,
     flag: () => e.checkpoint ?? { x: e.currentStage.spawnX, y: e.currentStage.spawnY },

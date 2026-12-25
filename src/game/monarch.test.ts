@@ -3,8 +3,8 @@ import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DOT_SAYS, Monarch, MONARCH, PAGES } from './monarch.ts';
-import { WOOD_ROW } from './direct/monarchHarness.ts';
-import { monarchPlay, monarchToy, type MonarchHand } from './monarchPlays.ts';
+import { MONARCH_TWO, monarchTwoLayout, TWO_ROW, WOOD_ROW } from './direct/monarchHarness.ts';
+import { monarchPlay, monarchToy, monarchTwo, type MonarchHand } from './monarchPlays.ts';
 
 const HAND: MonarchHand = { at: 3, late: 0.3, shut: 2.2, climbs: true };
 const glass = (t: ReturnType<typeof monarchToy>, on: boolean) => { (t.sim.e as unknown as { input: { touchesDown: number } }).input.touchesDown = on ? 1 : 0; };
@@ -109,4 +109,29 @@ test('her hum: softer the further off she is, whole once he sleeps, and it never
   const at: Array<{ level: number; close: number; side: number }> = []; while (!m.asleep) { m.step(1 / 30, him, false, 1); if (m.half && !m.asleep) at.push(m.hum(him)); }
   assert.ok(at.length > 30 && at.every((h) => h.side === 0) && at[0].level < 0.6 && at.at(-1)!.level > 0.95);
   const h = m.hum(him); assert.ok(h.level === 1 && Math.sign(h.side) === Math.sign(m.perch!.x - him.x));
+});
+
+// ---- round two: a drop, four flowers, and the way over is only there for a sleeper (8-2's piece)
+test('round two: over the dream to the flower she hangs by, and he wakes beside her; how near he let her come is how long his way is; daring still pays; a child\'s late thumb wins', () => {
+  const far = monarchTwo({ at: 1, late: 0.3 }, 'normal', 80), near = monarchTwo({ at: 3, late: 0.3 }, 'normal', 80), dares = monarchTwo({ at: 3, late: 0.65 }, 'normal', 80);
+  for (const r of [far, near, dares, monarchTwo({ at: 2, late: 0.5 }, 'normal', 80), monarchTwo({ at: 3, late: 0.5 }, 'easy', 80)]) assert.ok(r.won && r.taken === 0 && r.hurts === 0 && r.falls === 0, JSON.stringify({ ...r, log: 0 }));
+  assert.ok(Math.min(...far.dreams) > Math.max(...near.dreams) + 1.5, `${far.dreams} ${near.dreams}`);
+  assert.ok(dares.dared >= 1 && dares.comes < near.comes);
+});
+test('round two: who never lets go never wins and is never stuck; who goes the wrong way, and falls, still comes to her; nobody is touched while he dreams', () => {
+  const never = monarchTwo({ at: 9, late: 0 }, 'normal', 60); assert.ok(!never.won && never.taken >= 4 && never.hurts === never.taken);
+  assert.ok(monarchTwo({ at: 9, late: 0 }, 'easy', 40).hurts === 0);
+  let dreamt = 0; const lost = monarchTwo({ at: 3, late: 0.3, lost: 3 }, 'normal', 120, (_t, m, _p, D) => { if (D.world === 'dream') { dreamt++; assert.ok(!['comes', 'stands', 'carries'].includes(m.mode), m.mode); } });
+  assert.ok(lost.won && dreamt > 200, JSON.stringify({ ...lost, log: 0 }));
+});
+test('round two: every flower has its perch, near enough to wake beside her; awake no flower is a hop from the next; she moves on when her page is read', () => {
+  const L = monarchTwoLayout('normal').beats[0].dreams!; assert.equal(MONARCH_TWO, '8-71');
+  assert.equal(L.blooms.length, TWO_ROW.perches.length);
+  L.blooms.forEach((b, i) => assert.ok(Math.abs(TWO_ROW.perches[i].x - b.x) <= 120));
+  L.awake.slice(1).forEach((b, i) => assert.ok(b[0] - (L.awake[i][0] + L.awake[i][2]) > 400));
+  for (const easy of [false, true]) {
+    const m = new Monarch(TWO_ROW, easy), him = { x: 420, y: TWO_ROW.floor, grounded: true }, dream = { on: true, woke: null }; let moved = 0, at = 0;
+    for (let i = 0; i < 30 * 60; i++) { const out = m.step(1 / 30, him, true, 1, dream); assert.ok(!out.includes('taken')); if (out.includes('moves')) { moved ||= i / 30; assert.ok(Math.abs(m.perch!.x - him.x) >= MONARCH.other); } if (out.includes('hangs')) at ||= i / 30; }
+    assert.ok(Math.abs(moved - at - MONARCH.readsOn[easy ? 'easy' : 'normal']) < 0.1, `${moved} ${at}`);
+  }
 });

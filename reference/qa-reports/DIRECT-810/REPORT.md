@@ -1,4 +1,6 @@
-# 8-10, the Monarch, in gray: round one (DIRECT-65)
+# 8-10, the Monarch, in gray: rounds one and two (DIRECT-65)
+
+**ROUND TWO is at the end of this page.** What follows first is round one.
 
 **Not fun yet: only my scripted hands and a finger script have played it, no person.** Written 6:40 PM ET, 12-24.
 Build it: `python3 tools/testlink/build.py --toy w810`. Pictures: `round-one-upright.jpg`, `round-one-sideways.jpg`.
@@ -39,3 +41,27 @@ Taken, not rebuilt: DIRECT-59's thumbs on the glass and freshThumb (2a7f723b1); 
 4. Not measured on a phone.
 5. "Rest a thumb to sleep" (w8-boss.md) is not in: no such setting is in this tree.
 6. `pieceSounds.test.ts` is red in this tree, not by 8-10: 8-2's dreamPiece plays a vine, a knock and a chime that have no line in its list (nor at 2a7f723b1).
+
+---
+
+# Round two: the way over is only there for a sleeper
+**Not fun yet: only my scripted hands and a finger script have played it.** Written 6:59 PM ET, 12-24. On the toy it follows round one by itself; the chip, top left, goes straight to it. Pictures: `round-two-upright.jpg`, `round-two-sideways.jpg`.
+
+**8-2's piece as it stands** (2a7f723b1, not a line changed): four flowers over a drop, a stump under each. He hangs, lets go, and crosses on the dream's boughs to the flower she hangs by; there he lets go again, and wakes beside her.
+**One rule carries over from round one, how near he lets her come:** she takes the flower she has just come by as his eyes go. Let go early, and she is two flowers off; late, and she is at the next one; at the last moment, and she reads two pages.
+In the dream he sees her, a ring round her for how long she will still read (16 s, Easy 22). Out of the picture she is at its edge, on her side. When the ring is empty she moves on to another flower.
+
+| Normal, one play a row | won | s | visits | his way over, s |
+|---|---|---|---|---|
+| lets go at the first feather | yes | 41 | 3 | 5.8 |
+| second / third | yes | 37, 39 | 3 | 3.5 |
+| dares | yes | 31 | 2 | 3.5 |
+| goes 3 s the wrong way each time, falls 4 times | yes | 52 | 3 | 6.7 to 9.6 |
+| never lets go | no, a heart each time | | | |
+
+One finger on the built page: upright 40.1 s, sideways 39.6 s, Easy 30.1 s; both rounds in one go upright (36 + 40 s) and sideways on Easy (24 + 30 s).
+
+**For the lead**
+1. Page four, "He let the lights go up to bed. He did not see that one stayed.", has 15 words, and the law is 12. The short one from the same row of w8-journey.md is in: "He put the jar down. The lights went up to bed."
+2. I doubt it is hard enough: nobody who heads for her loses a try, and the ring never ran out on any hand but a lost one. The dream road is plain on purpose, one bough between two flowers; there is room for more.
+3. In play the sketchy numbers of round one hold here too: a bough shorter than a running hop is flown over by a finger. Every one here is 144 px or longer.
