@@ -101,3 +101,12 @@ test('7-6: whatever hangs over his road stands on something: a leg under it on g
     for (const h of houses) assert.ok(h.legs.length ? h.foot > h.y1 : floors.some((f) => Math.abs(f.y - h.y1) < 1 && f.x0 <= h.x0 && f.x1 >= h.x1), `${set}: the building at ${h.x0}`);
   }
 });
+test('what these two paint behind him they paint behind the flags too', async () => {
+  const { COURT_WALL_PIECE } = await import('./pieces/courtWallPiece.ts'), { DugHallPiece } = await import('./pieces/dugHallPiece.ts'), { seenAfter } = await import('./pieces/index.ts');
+  const wall = COURT_WALL_PIECE.start({ platforms: [{ id: 1, x: 0, y: 0, width: 100, height: 100, type: 'solid', stone: 'court' }] } as never, {} as never)!;
+  assert.equal(seenAfter([wall]), 'back'); assert.ok(/readonly paintsOver = 'back'/.test(readFileSync(new URL('./pieces/dugHallPiece.ts', import.meta.url), 'utf8')) && DugHallPiece);
+});
+test('every carving stands on its ground: a low one no higher over it than a whole one (7-6, its first)', async () => {
+  const { PicturePiece, WALL } = await import('./pieces/picturePiece.ts');
+  for (const [cols, rows] of [[9, 9], [9, 6], [6, 9]]) { const r = PicturePiece.rect({ row: { x: 500, floor: 1000 }, game: { cols, rows } } as never); assert.equal(1000 - r.y - r.h, WALL.up - WALL.long / 2, `${cols} by ${rows}`); }
+});
