@@ -528,7 +528,7 @@ export function drawMoth(ctx: CanvasRenderingContext2D, m: Moth, t: number, held
   // (his petals: each comes in a small bow from his pouch, and stands up behind her head: never across her mouth, and no empty places to count; READ-1, the lead 12-25)
   if (m.wears) for (let k = 0; k < m.wears.n; k++) {
     const W = m.wears, u = Math.max(0, Math.min(1, (W.t - k * FRIEND.each) / FRIEND.flies)); if (u <= 0) continue;
-    const v = u * u * (3 - 2 * u), a = -Math.PI / 2 + (k - (W.n - 1) / 2) * 0.56, x = 44 * Math.cos(a), y = 41 * Math.sin(a), x0 = W.x - m.x, y0 = W.y - m.y;
+    const v = u * u * (3 - 2 * u), a = -Math.PI / 2 + (W.n === 1 ? 0.86 /* (one alone is tucked in at the side: on top it was a horn) */ : (k - (W.n - 1) / 2) * 0.56), x = 44 * Math.cos(a), y = 41 * Math.sin(a), x0 = W.x - m.x, y0 = W.y - m.y;
     ctx.save(); ctx.translate(x0 + (x - x0) * v, y0 + (y - y0) * v - 46 * Math.sin(Math.PI * v)); ctx.rotate((1 - v) * 5 + a + Math.PI / 2);
     if (paint) { ctx.translate(0, 14); mothPic(ctx, 'petal-his', 0.66); ctx.restore(); continue; }
     ctx.fillStyle = '#f3c6d3'; ctx.strokeStyle = '#55555c'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(0, 13); ctx.quadraticCurveTo(-14, 0, 0, -14); ctx.quadraticCurveTo(14, 0, 0, 13); ctx.fill(); ctx.stroke(); ctx.restore();
