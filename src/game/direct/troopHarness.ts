@@ -52,19 +52,19 @@ function catchLayout(s: Setting, level: boolean): DirectLayout {
   const x3 = l2 + 560, p3 = L2 - 330, L3 = p3 - UP + 270, l3 = x3 + D + 215;
   // THE CHAIN (chain.ts): three on it over a floor; then four over the dark, and all of them at once across the moon
   const xc = l3 + 560, c1 = xc + 340, pc = L3 - 430, c2 = c1 + 600, eC = c1 + 160, LM = pc + 250, lm = c2 + 1330;
-  // 4, NO FLOOR, STRAIGHT UP a chimney of them
-  const x4 = lm + 900 + QUIET, p4 = LM - 330, N = 160, U4 = 175, high = p4 - U4 * 6 - 232, L4 = high + 270, l4 = x4 + N + 215;
+  // 4, NO FLOOR, STRAIGHT UP a chimney of them (in the level a little wider than in the toy: a slow thumb has a third of a second for every leap in it, 12-25)
+  const x4 = lm + 900 + QUIET, p4 = LM - 330, N = level ? 200 : 160, U4 = 175, V4 = level ? 240 : 232, high = p4 - U4 * 6 - V4, L4 = high + 270, l4 = x4 + N + 215;
   // (the level) TWO THINGS AT ONCE: her eyes come and go; then the pale one hangs where a plain throw comes to, and the friend is over her: lean; then eyes again; then low, under the pale one's hands
   const x5 = l4 + 700, p5 = L4 - 330, yB = p5 - UP, yC = yB - 265, yD = yC - UP, m5 = x5 + D + 215, M5 = yD + 270;
   // ... and once more, sideways and far: a plain throw goes to the other troop every time, a leaned one over them to a friend whose eyes come and go
-  const x6 = m5 + 560, p6 = M5 - 330, xA = x6 + D, yA = p6 - UP, xB = xA + 440, y6 = yA - 160, xC = xB + 460, y7 = y6 - 80, l5 = level ? xC + 215 : l4, L5 = level ? y7 + 270 : L4;
+  const x6 = m5 + 560, p6 = M5 - 330, xA = x6 + D, yA = p6 - UP, xB = xA + 440, y6 = yA - 160, xC = xB + (level ? 420 : 460), y7 = y6 - (level ? 170 : 80), l5 = level ? xC + 215 : l4, L5 = level ? y7 + 270 : L4;
   const W = l5 + 1640 + (level ? 760 : 0);
   if (level) floors.push(block(x3 + D * 2 + 30, x3 + D * 2 + 290, p3 - UP - 400, 40), block(l4, x5 + 110, L4, 40), block(m5, x6 + 110, M5, 40));
   floors.push(block(0, 2600 + IN, F0, 300), block(2560 + IN, 2600 + IN, F0 - 420, 420), block(l1, x2 + 330, L1, 40), block(l2, x3 + 110, L2, 40), block(l3, eC, L3, 40), block(lm, x4 + 110, LM, 40), block(l5, W, L5, 60));
   // (the pair: one's eyes, then the other's, and then both shut for a breath)
   const eye = easy ? 1.5 : 1.3, every = eye * 2 + 1;
   return {
-    width: W, height: F0 + 300, spawn: { x: level ? 330 : 180, floor: F0 }, exit: { x: W - 180, floor: L5 }, gray: 'night', fall: 'heart',
+    width: W, height: F0 + 300, spawn: { x: level ? 330 : 180, floor: F0 }, exit: { x: W - 180, floor: L5 }, gray: 'night', fall: 'heart', ...(level ? { shrineQuiet: true as const } : {}),
     beats: [{
       name: 'the monkeys play catch', x0: 0, x1: W, floors,
       flags: [{ x: 330 + IN, floor: F0 }, { x: l1 + 220, floor: L1 }, { x: l2 + 230, floor: L2 }, { x: l3 + 330, floor: L3 }, { x: lm + 640 + QUIET, floor: LM }, { x: l4 + 330, floor: L4 }, ...(level ? [{ x: m5 + 330, floor: M5 }, { x: l5 + 330, floor: L5 }] : [])],
@@ -78,16 +78,16 @@ function catchLayout(s: Setting, level: boolean): DirectLayout {
         // the chain
         { x: xc, y: pc + 100, first: true }, { x: c1, y: pc, chain: { joins: [1, 1], pale: [1], ...(easy ? { tires: 1 } : {}) } }, { x: c2, y: pc, chain: { joins: [1, 1, -1], pale: [1, 2], ...(easy ? { tires: 1 } : {}), all: true } }, { x: lm + 260, y: LM, sits: 260 },
         // 4
-        { x: x4, y: p4, first: true, sees: 0.22 }, { x: x4 + N, y: p4 - U4 }, { x: x4, y: p4 - U4 * 2, does: 8 }, { x: x4 + N, y: p4 - U4 * 2 - 232, to: [1, 2] },
-        { x: x4, y: p4 - U4 * 3 - 232, dozes: { every, open: eye }, to: [2] }, { x: x4 + N * 2, y: p4 - U4 * 3 - 232, dozes: { every, open: eye, at: eye }, to: [1] }, { x: x4 + N, y: p4 - U4 * 4 - 232 },
-        { x: x4, y: p4 - U4 * 5 - 232 }, ...(level ? [{ x: x4 + N, y: high, tug: easy ? 2 : 3, to: [2] }, { x: x4 + N + TUG.apart, y: high, back: true as const, tugs: true as const }] : [{ x: x4 + N, y: high, to: [1, 2] }, { x: x4 + N + D, y: high - 175, back: true as const }]), { x: l4 + 200, y: L4, sits: 200 },
+        { x: x4, y: p4, first: true, ...(level ? {} : { sees: 0.22 }) }, { x: x4 + N, y: p4 - U4 }, { x: x4, y: p4 - U4 * 2, does: 8 }, { x: x4 + N, y: p4 - U4 * 2 - V4, to: [1, 2] },
+        { x: x4, y: p4 - U4 * 3 - V4, dozes: { every, open: eye }, to: [2] }, { x: x4 + N * 2, y: p4 - U4 * 3 - V4, dozes: { every, open: eye, at: eye }, to: [1] }, { x: x4 + N, y: p4 - U4 * 4 - V4 },
+        { x: x4, y: p4 - U4 * 5 - V4 }, ...(level ? [{ x: x4 + N, y: high, tug: easy ? 2 : 3, to: [2] }, { x: x4 + N + TUG.apart, y: high, back: true as const, tugs: true as const }] : [{ x: x4 + N, y: high, to: [1, 2] }, { x: x4 + N + D, y: high - 175, back: true as const }]), { x: l4 + 200, y: L4, sits: 200 },
         ...(level ? [
           { x: x5, y: p5, first: true as const }, { x: x5 + D, y: yB, dozes: { every: eye * 2 - 0.2, open: eye }, to: [2] }, { x: x5, y: yB - 95, back: true as const }, { x: x5, y: yC }, { x: x5 + D, y: yD, dozes: { every: eye * 2 - 0.2, open: eye }, to: [1, 2] },
           { x: x5 + D * 2, y: yD - 175, back: true as const }, { x: m5 + 200, y: M5, sits: 200 },
           { x: x6, y: p6, first: true as const }, { x: xA, y: yA, to: [2] }, { x: xA + 300, y: yA - 120, back: true as const }, { x: xB, y: y6, dozes: { every: eye * 2 - 0.2, open: eye }, to: [2] }, { x: xB + 300, y: y6 - 120, back: true as const },
           { x: xC, y: y7, tug: easy ? 3 : 4, to: [2] }, { x: xC + TUG.apart, y: y7, back: true as const, tugs: true as const }, { x: l5 + 200, y: L5, sits: 200 },
         ] : []),
-      ], ...(level ? { hearts: true as const, trunks: [...[700, 1180, 1720].map((x) => ({ x, y: F0 })), { x: x1 + D / 2, y: F0 }, { x: x2 + D / 2 }, { x: x3 + D / 2 }, { x: lm + 1010 }, { x: x4 + N / 2 }, { x: x5 + D / 2 }, { x: x6 + D / 2 }, { x: l5 + 520 }, { x: W - 420 }], shade: { x0: x4 - 420, x1: x4 + N + D + 260, y0: high - 300, y1: LM + 40, at: eye * 2, every, lasts: 1 } } : {}), help: 'Hold to a side: wider!', words: [{ at: 4, text: 'Hold to a side: wider!' }, { at: 12, text: 'Let go early, and low!', robbed: true }],
+      ], ...(level ? { hearts: true as const, trunks: [...[700, 1180, 1720].map((x) => ({ x, y: F0 })), { x: x1 + D / 2, y: F0 }, { x: x2 + D / 2 }, { x: x2 + D + 390 }, { x: x2 + D + 790 }, { x: e2 + 60 }, { x: x3 + D / 2 }, { x: x3 + D * 2 + 130 }, { x: c1 - 215 }, { x: c1 + 260 }, { x: c2 + 215 }, { x: lm + 1010 }, { x: x4 + N / 2 }, { x: x4 + N + TUG.apart + 60 }, { x: x5 + D / 2 }, { x: x5 + D * 2 + 60 }, { x: x6 + D / 2 }, { x: xA + 370 }, { x: xB + 380 }, { x: xC + TUG.apart / 2 + 60 }, { x: l5 + 520 }, { x: W - 420 }], shade: { x0: x4 - 420, x1: x4 + N + D + 260, y0: high - 300, y1: LM + 40, at: eye * 2, every, lasts: 1 } } : {}), help: 'Hold to a side: wider!', words: [{ at: 4, text: 'Hold to a side: wider!' }, { at: 12, text: 'Let go early, and low!', robbed: true }],
       // (where he is set down again: before the first of the next climb)
       rests: [{ x0: l1, x1: x2 + 330, y: L1, at: x2 - 170 }, { x0: l2, x1: x3 + 110, y: L2, at: x3 - 170 }, { x0: l3, x1: eC, y: L3, at: xc - 170 }, { x0: lm, x1: x4 + 110, y: LM, at: x4 - 170 }, ...(level ? [{ x0: l4, x1: x5 + 110, y: L4, at: x5 - 170 }, { x0: m5, x1: x6 + 110, y: M5, at: x6 - 170 }] : []), { x0: l5, x1: W, y: L5, at: l5 + 330 }] },
       // 5

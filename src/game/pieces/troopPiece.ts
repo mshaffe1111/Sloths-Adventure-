@@ -206,12 +206,13 @@ export class TroopPiece implements StagePiece {
       }
       // (he is caught in the very middle of a moment: nobody holds up hands for that one, there is no time to see them; whoever is quick may have it all the same)
       // (nor for one that has come up at short notice, as his lean grows or eyes open: a slow thumb was late for it every time)
-      if (this.next < 0) this.fresh = false; else if (this.fresh || (heard < 0 && soon < 0.5)) { this.fresh = true; this.next = -1; }
+      if (this.next < 0) this.fresh = false; else if (this.fresh || (heard < 0 && soon < 0.9)) { this.fresh = true; this.next = -1; }
       if (this.next >= 0 && heard < 0) this.log.push({ t: host.t, what: 'asks', who: this.next });
       const nowTo = this.whirl > 0 ? -1 : flown(rows, this.by, throwAt(m, this.phase, this.lean), host.t).by, lands = on.includes(nowTo) && !rows[nowTo].back;
       if (flick && !lands && !on.includes(nowTo)) {
         // (is there a moment coming, soon enough? then: wait ... now)
-        for (let s = 0.05; s <= TROOP.keeps && !this.kept; s += 0.05) { if (s < this.whirl) continue; const q = flown(rows, this.by, throwAt(m, ph(s), later(s)), host.t + s).by; if (on.includes(q) && !rows[q].back) this.kept = host.t + s + 0.1; }
+        const keeps = this.next >= 0 ? Math.max(TROOP.keeps, (this.warns * this.beat) / TROOP.T + 0.05) : TROOP.keeps; /* (whoever has been called may answer at once, however slowly they swing by now) */
+        for (let s = 0.05; s <= keeps && !this.kept; s += 0.05) { if (s < this.whirl) continue; const q = flown(rows, this.by, throwAt(m, ph(s), later(s)), host.t + s).by; if (on.includes(q) && !rows[q].back) this.kept = host.t + s + 0.1; }
       }
       // (kept: not on the very first edge of the moment, but a twentieth of a second into it)
       const well = lands && flown(rows, this.by, throwAt(m, ph(0.05), later(0.05)), host.t + 0.05).by === nowTo;
@@ -299,10 +300,10 @@ export class TroopPiece implements StagePiece {
   }
 
   /** one swing there and back, for him now (s) */
-  get beat(): number { return TROOP.T * Math.min(TROOP.slowest, TROOP.slow ** Math.floor((this.falls + (this.easy ? 1 : 0)) / TROOP.misses)); }
+  get beat(): number { return TROOP.T * Math.min(TROOP.slowest, TROOP.slow ** this.falls); }
 
   /** how long before the moment they ask for him (s) */
-  private get warns(): number { return this.falls >= TROOP.misses || this.easy ? TROOP.sees : this.row.monkeys[this.begun]?.sees ?? TROOP.sees; }
+  private get warns(): number { return this.falls > 0 || this.easy ? TROOP.sees : this.row.monkeys[this.begun]?.sees ?? TROOP.sees; }
 
   /** the picture holds him, the bough he hangs from, and whoever is a throw away */
   private look(host: PieceHost) {
@@ -410,8 +411,10 @@ export class TroopPiece implements StagePiece {
   hides(v: { x0: number; x1: number; y0: number; y1: number }) { return nightStands() ? v : null; }
   /** the wood by night, in its own paint: the sky, what lies far below, and every floor as a bough or a bank, just where it is */
   private paintPlace(ctx: CanvasRenderingContext2D, host: PieceHost, moon?: { x: number; y: number; r: number }) {
-    const v = host.view, low = Math.max(...host.platforms.map((f) => f.y)); paintNight(ctx, v, moon); const sh = this.row.shade, q = host.player; if (sh && q.x > sh.x0 && q.x < sh.x1 && q.y > sh.y0 && q.y < sh.y1) paintShade(ctx, v, (((host.t - sh.at) % sh.every) + sh.every) % sh.every / sh.lasts); paintWood(ctx, v, moon ? moon.y + 780 : low + 420, moon ? this.row.monkeys.find((m) => m.chain)!.x - 900 : undefined); // (up there, over the tops; not over the ground he came from)
-    for (const q of this.row.trunks ?? []) if (q.x > v.x - 170 && q.x < v.x + v.w + 170 && (q.y === undefined || q.y > v.y - 40)) paintTrunk(ctx, q.x, q.y ?? v.y + v.h + 700, v.y);
+    const v = host.view, low = Math.max(...host.platforms.map((f) => f.y)); paintNight(ctx, v, moon); paintWood(ctx, v, moon ? moon.y + 780 : low + 420, moon ? this.row.monkeys.find((m) => m.chain)!.x - 900 : undefined); // (up there, over the tops; not over the ground he came from)
+    for (const q of this.row.trunks ?? []) if (q.x > v.x - 170 && q.x < v.x + v.w + 170 && (q.y === undefined || q.y > v.y - 40)) paintTrunk(ctx, q.x, q.y ?? this.tall + 700, v.y, v.y + v.h);
+    // (her shadow goes over the trunks too, and under everybody: it hides no hands)
+    { const sh = this.row.shade, q = host.player; if (sh && q.x > sh.x0 && q.x < sh.x1 && q.y > sh.y0 && q.y < sh.y1) paintShade(ctx, v, (((host.t - sh.at) % sh.every) + sh.every) % sh.every / sh.lasts); }
     for (const f of host.platforms) if (!f.broken && f.x < v.x + v.w + 60 && f.x + f.width > v.x - 60 && f.y < v.y + v.h + 80) { if (f.height > 100) paintBank(ctx, f.x, f.x + f.width, f.y); else paintLog(ctx, f.x, f.x + f.width, f.y); }
     const e = this.out; if (e && e.item.x > v.x - 260 && e.item.x < v.x + v.w + 260 && e.item.y > v.y - 260 && e.item.y < v.y + v.h + 260) drawCollectible(ctx, { ...e.item, touched: true }, host.t, e.world, e.mini); // (`touched`: it does not call out. Who has come so far knows a door)
   }

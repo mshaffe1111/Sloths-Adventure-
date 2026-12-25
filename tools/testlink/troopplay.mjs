@@ -49,7 +49,7 @@ while (Date.now() - wall0 < secs * 1000) {
   } else if (s.fly) { due = 0; had = 'fly'; await steer(0); }
   else {
     due = 0; had = '';
-    const first = s.rows.filter((m) => m.first && m.y < s.y && m.y > s.y - 420).sort((a, b) => Math.abs(a.x - s.x) - Math.abs(b.x - s.x))[0], to = first ? first.x : s.b && s.b.part === 'wait' ? s.b.x : 1e9;
+    const got = Math.max(-1, ...s.log.filter((l) => l.what === 'down' || l.what === 'wins').map((l) => { const z = s.rows.findIndex((m, i) => i > l.who && m.sits); return z >= 0 && Math.abs(s.y - s.rows[z].y) < 30 ? z : -1; })), first = s.rows.filter((m, i) => m.first && i > got && m.y < s.y && m.y > s.y - 420).sort((a, b) => Math.abs(a.x - s.x) - Math.abs(b.x - s.x))[0], to = first ? first.x : s.b && s.b.part === 'wait' ? s.b.x : 1e9;
     await steer(s.g ? (Math.abs(s.x - to) < 12 ? 0 : s.x < to ? 1 : -1) : 0);
   }
   await page.waitForTimeout(8);

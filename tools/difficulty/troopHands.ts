@@ -42,7 +42,7 @@ for (const h of hands) {
         if (due && now >= due) { press = 2; due = 0; was = true; }
         right = lean > 0;
       } else if (!t.fly && p.grounded) {
-        const first = rows.filter((m) => m.first && m.y < p.y && m.y > p.y - 420).sort((x, y) => Math.abs(x.x - p.x) - Math.abs(y.x - p.x))[0], to = first ? first.x : b.part === 'wait' ? b.row.x : 1e9;
+        /* (on to the next climb: never back under one whose climb he has done, however near; it walked off a log for her, 12-25) */ const got = Math.max(-1, ...t.log.filter((l) => l.what === 'down' || l.what === 'wins').map((l) => { const z = rows.findIndex((m, i) => i > l.who && m.sits); return z >= 0 && Math.abs(p.y - rows[z].y) < 30 ? z : -1; })), first = rows.filter((m, i) => m.first && i > got && m.y < p.y && m.y > p.y - 420).sort((x, y) => Math.abs(x.x - p.x) - Math.abs(y.x - p.x))[0], to = first ? first.x : b.part === 'wait' ? b.row.x : 1e9;
         right = p.x < to - 10; left = p.x > to + 10;
       }
       if (h.keeps && lean) heldOn = true;
@@ -54,7 +54,7 @@ for (const h of hands) {
       r.frame({ right, left, press: jump });
       if (r.p.y > lay.height - 40 || r.died) { r.died = false; loss[part]++; Object.assign(r.p, { x: flags[part].x, y: flags[part].floor - 2, vx: 0, vy: 0 }); (r.e as unknown as { pieces: Array<{ respawn?(h: unknown): void }> }).pieces.forEach((q) => q.respawn?.(null)); }
       void hp;
-      while (seen < t.log.length) { const l = t.log[seen++]; if (l.what === 'set') loss[part]++; else if (l.what === 'down' && !(rows[l.who + 1]?.sits || rows[l.who + 2]?.sits) ) loss[part]++; else if (l.what === 'down' && Math.abs(r.p.y - flags[Math.min(5, part + 1)].floor) > 30) loss[part]++; if (l.what === 'throw' || ((l.what === 'joins' || l.what === 'pale') && l.t > last)) { waits.push(l.t - last); if (process.env.LONG && l.t - last > 3.2) console.log(`  ${h.name} play ${n}: ${(l.t - last).toFixed(1)} s till ${l.what} ${l.who + 1}, part ${PARTS[part]}, at ${last.toFixed(1)}: ${t.log.filter((q) => q.t >= last - 0.01 && q.t <= l.t + 0.01).map((q) => `${(q.t - last).toFixed(1)} ${q.what} ${q.who + 1}`).join(', ')}`); } if (l.what === 'catch' || l.what === 'joins' || l.what === 'pale') last = l.t; }
+      while (seen < t.log.length) { const l = t.log[seen++]; if (l.what === 'set') loss[part]++; else if (l.what === 'down' && !(rows[l.who + 1]?.sits || rows[l.who + 2]?.sits) ) loss[part]++; else if (l.what === 'down' && Math.abs(r.p.y - flags[Math.min(flags.length - 1, part + 1)].floor) > 30) loss[part]++; if (l.what === 'throw' || ((l.what === 'joins' || l.what === 'pale') && l.t > last)) { waits.push(l.t - last); if (process.env.LONG && l.t - last > 3.2) console.log(`  ${h.name} play ${n}: ${(l.t - last).toFixed(1)} s till ${l.what} ${l.who + 1}, part ${PARTS[part]}, at ${last.toFixed(1)}: ${t.log.filter((q) => q.t >= last - 0.01 && q.t <= l.t + 0.01).map((q) => `${(q.t - last).toFixed(1)} ${q.what} ${q.who + 1}`).join(', ')}`); } if (l.what === 'catch' || l.what === 'joins' || l.what === 'pale') last = l.t; }
       const on = r.p.grounded ? flags.findIndex((q, i) => i > part && Math.abs(q.floor - r.p.y) < 30 && r.p.x > q.x - 160) : -1;
       if (on > part) { secs[part].push(r.t - at0); lost[part].push(loss[part]); through[part]++; at0 = r.t; part = on; }
     }

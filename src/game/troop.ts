@@ -15,7 +15,7 @@ export const TROOP = {
   L: 150,
   /** one swing there and back (s): the same moment comes round again no later than this (the lead: 1.5 is a fault) */
   T: 1.5,
-  /** who has missed this often in a row is swung slower, and slower again (times T), till he is caught by the next: a slow thumb needs it, a quick one never sees it */
+  /** who has fallen once is swung slower, and slower again after the next (times T), all through this climb: a slow thumb needs it (READ-1 and the lead, 12-25: after two it was too late), a quick one never sees it. `misses`: so many wrong flicks before a tug waits longer */
   misses: 2, slow: 1.22, slowest: 1.5,
   /** how wide it swings (rad), and how hard it lets go (px/s): plain, and leaned all the way */
   wide: [1.05, 1.3],
