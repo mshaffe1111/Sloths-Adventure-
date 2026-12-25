@@ -1,0 +1,219 @@
+/**
+ * heatArt — how hot ground, shade and a hot Pokey look (ENG-W9HEAT; heatGround.ts has the rule, pieces/heatPiece.ts asks). GRAY: plain shapes till World 9 is painted. Every picture is made once
+ * (warmHeat, under the title card) and stamped; the one canvas drawn anew is his own while he is hot, and it is always the same one.
+ *   hot ground   cracks that glow, a warm light over it that comes and goes, wavy lines going up: told by shape and movement, not by its color alone
+ *   cool ground  a blue patch with an edge, still, and the thing that makes it: a leaf, a rock that leans over, a cloud, a wing, a puddle
+ *   him          pink from the head down as he gets hotter; hops from foot to foot; steam at his feet; at the top he sits and fans himself with a leaf; cooled, a puff of steam and he is himself
+ */
+import type { PlayerState } from './types.ts';
+import { drawFootDisc, drawHeroSprite, heroCoatSheet, heroStill, HERO_SPRITE_SCALE } from './heroSprite.ts';
+import { STORY_FRAMES } from './heroStoryData.ts';
+import { POKEY_K } from './heroStory.ts';
+import { holdSheet, type HeldSheet } from './heldSheet.ts';
+import { HEAT, coolX, type CoolKind, type CoolRow, type HeatRun, type HotRow } from './heatGround.ts';
+
+type G = CanvasRenderingContext2D;
+const TAU = Math.PI * 2;
+/** pictures are baked this many px to a world px */
+const K = 1.5;
+/** a cool thing's picture: the ground it cools is `w` wide in it, its middle at x `mid`, the ground's line at y `base` */
+const SHADE = { w: 160, mid: 130, wide: 260, base: 262, tall: 284 } as const;
+const TILE = { w: 160, over: 26, under: 30 } as const;
+
+const made: Record<string, HTMLCanvasElement> = {};
+function bake(name: string, w: number, h: number, paint: (g: G) => void): HTMLCanvasElement {
+  const have = made[name];
+  if (have) return have;
+  const c = document.createElement('canvas');
+  c.width = Math.ceil(w * K); c.height = Math.ceil(h * K);
+  const g = c.getContext('2d')!;
+  g.scale(K, K);
+  paint(g);
+  return (made[name] = c);
+}
+
+const hotTile = () => bake('hot', TILE.w, TILE.over + TILE.under, (g) => {
+  const up = g.createLinearGradient(0, 0, 0, TILE.over);
+  up.addColorStop(0, 'rgba(255,150,60,0)'); up.addColorStop(1, 'rgba(255,150,60,0.55)');
+  g.fillStyle = up; g.fillRect(0, 0, TILE.w, TILE.over);
+  const down = g.createLinearGradient(0, TILE.over, 0, TILE.over + TILE.under);
+  down.addColorStop(0, '#f0793a'); down.addColorStop(0.4, 'rgba(214,92,48,0.75)'); down.addColorStop(1, 'rgba(180,70,50,0)');
+  g.fillStyle = down; g.fillRect(0, TILE.over, TILE.w, TILE.under);
+  g.strokeStyle = '#fff0b8'; g.lineWidth = 2.4; g.lineJoin = 'round'; g.lineCap = 'round';
+  for (const line of [[[6, 0], [14, 8], [9, 15], [20, 24]], [[14, 8], [28, 11], [34, 6]], [[58, 0], [52, 9], [62, 16], [57, 26]], [[62, 16], [78, 14], [86, 20]], [[104, 0], [112, 7], [106, 14]], [[112, 7], [130, 10], [138, 20], [150, 22]], [[138, 20], [132, 27]]] as const) {
+    g.beginPath(); line.forEach(([x, y], i) => (i ? g.lineTo(x, TILE.over + 2 + y) : g.moveTo(x, TILE.over + 2 + y))); g.stroke();
+  }
+});
+const waves = () => bake('waves', 74, 58, (g) => {
+  g.lineWidth = 3; g.lineCap = 'round';
+  for (const [x, h] of [[14, 40], [36, 52], [58, 36]] as const) {
+    const s = g.createLinearGradient(0, 55 - h, 0, 55);
+    s.addColorStop(0, 'rgba(255,122,48,0)'); s.addColorStop(0.5, 'rgba(255,122,48,0.7)'); s.addColorStop(1, 'rgba(255,122,48,0)');
+    g.strokeStyle = s; g.beginPath(); g.moveTo(x, 55);
+    for (let y = 0; y <= h; y += 2) g.lineTo(x + 5 * Math.sin((y / 20) * TAU * 0.8), 55 - y);
+    g.stroke();
+  }
+});
+const puff = () => bake('puff', 40, 40, (g) => {
+  const r = g.createRadialGradient(20, 20, 2, 20, 20, 19);
+  r.addColorStop(0, 'rgba(255,255,255,0.95)'); r.addColorStop(0.6, 'rgba(255,255,255,0.6)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = r; g.fillRect(0, 0, 40, 40);
+});
+const drop = () => bake('drop', 10, 14, (g) => { g.fillStyle = '#8fd0f0'; g.strokeStyle = '#4c93bd'; g.lineWidth = 1; g.beginPath(); g.moveTo(5, 1); g.quadraticCurveTo(10, 8, 5, 13); g.quadraticCurveTo(0, 8, 5, 1); g.fill(); g.stroke(); });
+/** the leaf he fans himself with: its stalk's end at (6, 40) */
+const fan = () => bake('fan', 58, 52, (g) => {
+  g.strokeStyle = '#3f6b36'; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(6, 40); g.lineTo(20, 28); g.stroke();
+  g.fillStyle = '#6fae55'; g.lineWidth = 2; g.beginPath(); g.moveTo(16, 32); g.bezierCurveTo(12, 6, 38, 0, 55, 4); g.bezierCurveTo(56, 26, 40, 42, 16, 32); g.fill(); g.stroke();
+  g.beginPath(); g.moveTo(18, 30); g.lineTo(48, 9); g.moveTo(28, 22); g.lineTo(28, 11); g.moveTo(34, 19); g.lineTo(45, 21); g.stroke();
+});
+
+/** a cool thing, whole: its light on the ground, the pale blue under it, and itself */
+const shade = (kind: CoolKind) => bake(`shade-${kind}`, SHADE.wide, SHADE.tall, (g) => {
+  const { mid: m, base: b, w } = SHADE, l = m - w / 2, r = m + w / 2, line = '#4d4d55';
+  if (kind !== 'puddle') {
+    const top = kind === 'cloud' ? 84 : kind === 'wing' ? 74 : 104, s = g.createLinearGradient(0, top, 0, b);
+    s.addColorStop(0, 'rgba(92,140,190,0.05)'); s.addColorStop(1, 'rgba(92,140,190,0.34)');
+    g.fillStyle = s; g.beginPath(); g.moveTo(l + 12, top); g.lineTo(r - 12, top); g.lineTo(r, b); g.lineTo(l, b); g.fill();
+    g.fillStyle = '#5b93c4'; g.beginPath(); g.moveTo(l, b); g.lineTo(r, b); g.quadraticCurveTo(r - 6, b + 14, r - 22, b + 15); g.lineTo(l + 22, b + 15); g.quadraticCurveTo(l + 6, b + 14, l, b); g.fill();
+    g.fillStyle = '#a9d3ee'; g.fillRect(l, b, w, 4);
+  }
+  g.lineWidth = 3; g.lineJoin = 'round'; g.strokeStyle = line;
+  if (kind === 'leaf') {
+    g.strokeStyle = '#4d6b48'; g.lineWidth = 7; g.beginPath(); g.moveTo(l - 8, b); g.bezierCurveTo(l - 34, b - 90, l - 8, b - 176, m - 24, b - 172); g.stroke();
+    g.lineWidth = 3; g.fillStyle = '#84a878'; g.beginPath(); g.moveTo(l - 22, b - 118); g.bezierCurveTo(l + 4, b - 214, r - 6, b - 214, r + 26, b - 112);
+    for (let k = 0; k < 5; k++) { const x = r + 26 - (k + 1) * ((r - l + 48) / 5); g.quadraticCurveTo(x + 20, b - 150, x, b - 118); } // (its edge, five lobes)
+    g.closePath(); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(m - 24, b - 174); for (const x of [l + 4, m - 30, m + 14, r - 6]) { g.moveTo(m - 8, b - 184); g.quadraticCurveTo((m + x) / 2, b - 172, x, b - 134); } g.stroke();
+  } else if (kind === 'rock') {
+    g.fillStyle = '#8c8c96'; g.beginPath(); g.moveTo(l - 26, b); g.lineTo(l - 34, b - 74); g.lineTo(l - 12, b - 168); g.lineTo(m - 10, b - 204); g.lineTo(r - 8, b - 186); g.lineTo(r + 20, b - 146); g.lineTo(r - 4, b - 126); g.lineTo(m + 4, b - 122); g.lineTo(l + 32, b - 96); g.lineTo(l + 18, b - 40); g.lineTo(l + 24, b); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = '#a6a6b0'; g.beginPath(); g.moveTo(l - 12, b - 168); g.lineTo(m - 10, b - 204); g.lineTo(r - 8, b - 186); g.lineTo(m + 20, b - 172); g.lineTo(l + 14, b - 146); g.closePath(); g.fill();
+    g.lineWidth = 2; g.beginPath(); g.moveTo(l - 6, b - 110); g.lineTo(l + 14, b - 96); g.moveTo(m + 24, b - 160); g.lineTo(m + 44, b - 142); g.stroke();
+  } else if (kind === 'cloud') {
+    const blobs = [[-66, 0, 28], [-34, -20, 34], [6, -28, 40], [44, -14, 32], [72, 4, 24], [0, 4, 40]] as const, cy = b - 180;
+    for (const pass of [0, 1]) for (const [x, y, q] of blobs) { g.beginPath(); g.arc(m + x, cy + y, pass ? q : q + 3, 0, TAU); g.fillStyle = pass ? '#f3f5f8' : line; g.fill(); }
+    g.save(); g.beginPath(); for (const [x, y, q] of blobs) { g.moveTo(m + x + q, cy + y); g.arc(m + x, cy + y, q, 0, TAU); } g.clip(); g.fillStyle = '#b9c8d8'; g.fillRect(m - 110, cy + 12, 220, 50); g.restore();
+  } else if (kind === 'wing') {
+    // (a great wing from under: no body, nothing of whose it is)
+    g.fillStyle = '#5a5a66'; g.beginPath(); g.moveTo(l - 34, b - 214); g.quadraticCurveTo(m - 30, b - 268, r + 38, b - 226);
+    for (let k = 0; k < 6; k++) { const x = r + 38 - (k + 1) * ((r - l + 72) / 6); g.quadraticCurveTo(x + 24, b - 176 - k * 3, x, b - 206); }
+    g.closePath(); g.fill(); g.stroke();
+    g.strokeStyle = '#7d7d8a'; g.lineWidth = 2; for (let k = 0; k < 5; k++) { const x = l + 6 + k * 34; g.beginPath(); g.moveTo(x + 10, b - 234); g.quadraticCurveTo(x + 8, b - 214, x, b - 202); g.stroke(); }
+  } else {
+    g.fillStyle = '#5b93c4'; g.beginPath(); g.ellipse(m, b + 5, w / 2, 9, 0, 0, TAU); g.fill();
+    g.fillStyle = '#a9d3ee'; g.beginPath(); g.ellipse(m, b + 3, w / 2 - 8, 5, 0, 0, TAU); g.fill();
+    g.fillStyle = '#ffffff'; g.beginPath(); g.ellipse(m - 34, b + 1.5, 16, 1.8, 0, 0, TAU); g.ellipse(m + 30, b + 4, 9, 1.4, 0, 0, TAU); g.fill();
+  }
+});
+
+// ── him ──
+let story: HeldSheet | null = null, asked = false;
+/** the sheet he sits in, asked for once the stage lays hot ground */
+export function askHeat(): void {
+  if (asked || typeof window === 'undefined') return;
+  asked = true;
+  holdSheet(new URL('../assets/hero/hero-story.webp', import.meta.url).href, (s) => { story = s; }, () => { asked = false; });
+}
+/** (under the title card) every picture is made now */
+export function warmHeat(kinds: Iterable<CoolKind>): void { hotTile(); waves(); puff(); drop(); fan(); for (const k of kinds) if (k !== 'earth') shade(k); own(); }
+
+const OWN = { w: 200, h: 176, x: 100, y: 160, k: 2 } as const;
+let ownCanvas: HTMLCanvasElement | null = null;
+const own = (): HTMLCanvasElement => { if (!ownCanvas) { ownCanvas = document.createElement('canvas'); ownCanvas.width = OWN.w * OWN.k; ownCanvas.height = OWN.h * OWN.k; } return ownCanvas; };
+
+/** the hot ground of a view; no heat goes up where something cool lies on it */
+export function drawHot(ctx: G, h: HotRow, t: number, x0: number, x1: number, cools: readonly CoolRow[], said: readonly HotRow[] = []): void {
+  const pic = hotTile(), tall = TILE.over + TILE.under, a = ctx.globalAlpha;
+  ctx.globalAlpha = a * (0.8 + 0.2 * Math.sin(t * 2.2));
+  // (the cracks lie where they lie in the ground: a hot stretch that moves uncovers them, and never drags them along)
+  for (let q = Math.floor(h.x0 / TILE.w) * TILE.w; q < h.x1; q += TILE.w) {
+    const x = Math.max(q, h.x0), w = Math.min(q + TILE.w, h.x1) - x;
+    if (w <= 0 || x > x1 || x + w < x0) continue;
+    ctx.drawImage(pic, (x - q) * K, 0, w * K, tall * K, x, h.y - TILE.over, w, tall);
+  }
+  const wv = waves();
+  for (let i = Math.ceil((h.x0 - 9) / 92); i * 92 + 83 < h.x1; i++) {
+    const x = i * 92 + 9;
+    if (x > x1 || x + 74 < x0 || cools.some((c) => Math.abs(c.y - h.y) < 1 && Math.abs(coolX(c, t) - x - 37) < c.w / 2 + 30) || said.some((c) => Math.abs(c.y - h.y) < 1 && x + 67 > c.x0 && x + 7 < c.x1)) continue;
+    const u = (((t * 0.55 + i * 0.37) % 1) + 1) % 1;
+    ctx.globalAlpha = a * Math.sin(u * Math.PI);
+    ctx.drawImage(wv, x + 4 * Math.sin(t * 3 + i), h.y - 62 - u * 34, 74, 58);
+  }
+  ctx.globalAlpha = a;
+}
+/** the blue on the ground where another piece has a shade now (HeatDoor.coolNow), as wide as it is by now */
+export function drawPatch(ctx: G, h: HotRow): void {
+  const w = h.x1 - h.x0, e = Math.min(22, w / 2);
+  if (w < 4) return;
+  ctx.fillStyle = '#5b93c4'; ctx.beginPath(); ctx.moveTo(h.x0, h.y); ctx.lineTo(h.x1, h.y); ctx.quadraticCurveTo(h.x1 - e * 0.27, h.y + 14, h.x1 - e, h.y + 15); ctx.lineTo(h.x0 + e, h.y + 15); ctx.quadraticCurveTo(h.x0 + e * 0.27, h.y + 14, h.x0, h.y); ctx.fill();
+  ctx.fillStyle = '#a9d3ee'; ctx.fillRect(h.x0, h.y, w, 4);
+}
+/** a cool thing where it is now; one that comes over and goes comes in and out softly at its two ends */
+export function drawCool(ctx: G, c: CoolRow, t: number, x0: number, x1: number): void {
+  const at = coolX(c, t), sx = c.w / SHADE.w;
+  if (c.kind === 'earth' || at !== at || at + SHADE.wide * sx < x0 || at - SHADE.wide * sx > x1) return;
+  // (a cloud bobs and a wing beats, their cool stays where it is: only the thing itself would move, and its light with it is one picture: so a very small one)
+  const live = c.kind === 'cloud' ? 1 + 0.012 * Math.sin(t * 1.6) : c.kind === 'wing' ? 1 + 0.03 * Math.sin(t * 5) : 1;
+  ctx.drawImage(shade(c.kind), at - SHADE.mid * sx, c.y - SHADE.base * live, SHADE.wide * sx, SHADE.base * live + (SHADE.tall - SHADE.base));
+}
+
+/** how pink he is, 0..1 */
+export const pinkOf = (r: HeatRun): number => (r.since < 0.4 ? r.was * (1 - r.since / 0.4) : r.heat < 0.08 ? 0 : r.heat);
+/** his hop from foot to foot at t: how high (px), which foot (0, 1), how far he tips */
+export function hotFoot(heat: number, t: number): { up: number; foot: 0 | 1; tip: number } {
+  const beats = t * (4.2 + 1.6 * (heat > HEAT.slow ? 1 : 0)), n = Math.floor(beats), u = beats - n, foot = (n & 1) as 0 | 1;
+  return { up: Math.sin(u * Math.PI) * (6 + 4 * heat), foot, tip: (foot ? 0.09 : -0.09) * Math.sin(u * Math.PI) };
+}
+/** him while he is hot: on hot ground he hops, at the top he sits and fans himself, and he is pink whatever he does. False: he is drawn as ever */
+export function drawHotHim(ctx: G, p: PlayerState, r: HeatRun, onHot: boolean, t: number): boolean {
+  const pink = pinkOf(r), sits = r.sits > 0;
+  if (pink <= 0) return false;
+  const c = own(), g = c.getContext('2d')!, dances = onHot && !sits && p.grounded && r.heat >= HEAT.hops, stands = Math.abs(p.vx) < HEAT.runs;
+  const hop = dances ? hotFoot(r.heat, t) : null;
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+  g.clearRect(0, 0, c.width, c.height);
+  g.setTransform(OWN.k, 0, 0, OWN.k, OWN.x * OWN.k, OWN.y * OWN.k);
+  let drew = false;
+  if (sits && story) {
+    const f = STORY_FRAMES.slump, k = POKEY_K, u = Math.min(1, (HEAT.sit - r.sits) / 0.16), sq = 1 - 0.12 * Math.sin(u * Math.PI);
+    g.save(); g.scale(p.facing / sq, sq * (1 + 0.02 * Math.sin(t * 11))); g.imageSmoothingQuality = 'high';
+    g.drawImage(heroCoatSheet(story), f.x, f.y, f.w, f.h, -f.ax * k, -f.ay * k, f.w * k, f.h * k); g.restore();
+    drew = true;
+  } else if (hop && stands) {
+    g.save(); g.scale(p.facing, 1); g.rotate(hop.tip); drew = heroStill(g, hop.foot ? 'walk_2' : 'run_7', false); g.restore();
+  }
+  // (the ordinary picture of him, whatever he does, with its feet where this canvas has them)
+  if (!drew) drew = drawHeroSprite(g, { ...p, x: 0, y: 0, drawDx: 0, noShadow: true }, t);
+  if (!drew) return false;
+  g.setTransform(OWN.k, 0, 0, OWN.k, OWN.x * OWN.k, OWN.y * OWN.k);
+  g.globalCompositeOperation = 'source-atop';
+  const head = sits ? -74 : p.ducking ? -66 : -92, wash = g.createLinearGradient(0, head, 0, head + 84), a = Math.min(0.62, 0.68 * pink);
+  wash.addColorStop(0, `rgba(238,44,44,${a.toFixed(3)})`); wash.addColorStop(0.45, `rgba(240,64,52,${(a * 0.8).toFixed(3)})`); wash.addColorStop(1, `rgba(244,96,64,${(a * 0.22).toFixed(3)})`);
+  g.fillStyle = wash; g.fillRect(-OWN.x, -OWN.y, OWN.w, OWN.h);
+  g.globalCompositeOperation = 'source-over';
+  const x = p.x + (p.grounded ? p.drawDx ?? 0 : 0), up = hop?.up ?? 0;
+  if (p.grounded && !p.noShadow) { ctx.save(); ctx.translate(x, p.y); drawFootDisc(ctx, p, 22 * 1.05 * HERO_SPRITE_SCALE * (1 - up / 60)); ctx.restore(); }
+  ctx.drawImage(c, x - OWN.x, p.y - OWN.y - up, OWN.w, OWN.h);
+  if (sits) {
+    // the leaf goes to and fro before his face, five times a second
+    const f = p.facing, swing = Math.sin(t * 16) * 0.42;
+    ctx.save(); ctx.translate(x + f * 30, p.y - 30); ctx.scale(f, 1); ctx.rotate(-0.5 + swing); ctx.drawImage(fan(), -6, -40, 58, 52); ctx.restore();
+  }
+  return true;
+}
+/** the steam at his feet, his sweat, and the puff as he is cooled; over him */
+export function drawSteam(ctx: G, p: PlayerState, r: HeatRun, onHot: boolean, t: number): void {
+  const a = ctx.globalAlpha, pf = puff();
+  if (onHot && r.heat > 0.06) for (let k = 0; k < 3; k++) {
+    const u = (t * 1.5 + k / 3) % 1, s = 10 + 18 * u;
+    ctx.globalAlpha = a * (1 - u) * Math.min(1, 0.35 + r.heat);
+    ctx.drawImage(pf, p.x + (k - 1) * 17 + 4 * Math.sin(t * 5 + k * 2) - s / 2, p.y - 4 - u * 30 - s / 2, s, s);
+  }
+  if (r.heat >= HEAT.slow || r.sits > 0) for (let k = 0; k < 2; k++) {
+    const u = (t * 1.7 + k / 2) % 1, w = k ? 1 : -1, low = r.sits > 0 ? 62 : 86;
+    ctx.globalAlpha = a * (1 - u);
+    ctx.drawImage(drop(), p.x + w * (16 + 20 * u) - 4, p.y - low - 16 * Math.sin(u * Math.PI) + 16 * u * u, 8, 11);
+  }
+  if (r.since < 0.7) { const u = r.since / 0.7; for (let k = 0; k < 6; k++) { const q = (k / 6) * TAU, s = 18 + 26 * u; ctx.globalAlpha = a * (1 - u) * Math.min(1, 0.4 + r.was); ctx.drawImage(pf, p.x + Math.cos(q) * (12 + 26 * u) - s / 2, p.y - 46 + Math.sin(q) * (22 + 12 * u) - 34 * u - s / 2, s, s); } }
+  ctx.globalAlpha = a;
+}

@@ -1,0 +1,5 @@
+import '../src/game/headlessDom.ts';
+import { childPepper, playPepper } from './difficulty/pepperHand.ts';
+const sh = (k: any) => k.log.filter((l: any) => l.what !== 'throws').slice(-45).map((l: any) => `${l.t.toFixed(1)}${l.what}@${Math.round(l.x)},${Math.round(900 - l.y)}:${l.n}`).join('  ');
+for (const s of ['normal', 'easy'] as const) for (const beds of [[0, 1, 2, 3, 4], [1, 3, 4], [2, 4], [4]]) { const r = playPepper(s, beds, 90); console.log(s, beds.join(), r.won, r.t.toFixed(1), 'x', Math.round(r.sim.p.x)); if (!r.won) console.log(sh(r.k)); }
+for (const s of ['normal', 'easy'] as const) for (const kind of ['child', 'lifts', 'never'] as const) for (const seed of kind === 'never' ? [1] : [1, 2, 3, 4, 5, 6]) { const r = childPepper(s, seed, kind, 200); console.log(s, kind, seed, r.won ? 'WON' : 'no', r.t, 'x', r.x, 'reds', r.reds, 'trees', r.trees.join(','), 'first bed', r.k.log.find((l) => l.x > 3640 && l.what === 'lands')?.t.toFixed(1)); if (!r.won && kind !== 'never') console.log(sh(r.k)); }

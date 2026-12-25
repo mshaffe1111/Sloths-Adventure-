@@ -241,6 +241,9 @@ export interface GeneratedStage {
   noses?: import('./sneeze.ts').NoseLaid[];
   /** the stick he bounces on, its soft earth and hot ground (stick.ts, ENG-W6LEAF; pieces/stickPiece.ts) */
   stick?: import('./stick.ts').StickLaid;
+  /** hot ground, and what is cool on it (heatGround.ts, ENG-W9HEAT; pieces/heatPiece.ts) */
+  hotGround?: import('./heatGround.ts').HotRow[];
+  coolPlaces?: import('./heatGround.ts').CoolRow[];
   /** the floors a miss costs a heart on (missFall.ts, ENG-W6LEAF; pieces/missFallPiece.ts) */
   missFloors?: import('./missFall.ts').MissFloorRow[];
   /** the small stone birds, each asleep on its petal (stoneBird.ts, ENG-W6LEAF; pieces/stoneBirdPiece.ts) */

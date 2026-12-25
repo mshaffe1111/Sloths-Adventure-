@@ -12,7 +12,7 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 const srv = http.createServer((q, r) => { const f = path.join(dist, decodeURIComponent(q.url.split('?')[0]).replace(/^\/$/, '/index.html')); if (!f.startsWith(dist) || !fs.existsSync(f)) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] ?? 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
 await new Promise((r) => srv.listen(0, '127.0.0.1', r));
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] }); let bad = 0;
-const BEDS = [[4300, 4560], [5110, 5250], [5660, 6040]], WALL = 6040, FLOOR = 900, TOP = 550;
+const BEDS = [[4090, 4210], [4900, 5030], [5310, 5570]], WALL = 5570, FLOOR = 900, TOP = 550;
 for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 390]].filter((q) => !arg('only', '') || q[0] === arg('only', ''))) for (const who of arg('who', 'late,child,steady').split(',')) {
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), page = await ctx.newPage(), errs = [];
   page.on('pageerror', (e) => errs.push(e.message.slice(0, 160)));
@@ -23,10 +23,10 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
   const up = async () => { if (at) { at = null; dir = 0; await send('touchEnd'); } }, down = async () => { if (!at) { at = [X0, Y0]; dir = 0; await send('touchStart'); } };
   const go = async (dx, dy, ms) => { if (!at) return; const n = Math.max(2, Math.round(ms / 16)), [x, y] = at; for (let i = 1; i <= n; i++) { at = [x + (dx * i) / n, y + (dy * i) / n]; await send('touchMove'); await wait(12); } };
   const steer = async (d) => { await down(); if (d !== dir) { await go((d - dir) * 42, 0, 50); dir = d; } }, pull = async () => { await go(0, 44, 55); await go(0, -44, 100); }, flick = async () => { await down(); await go(4, -76, 80); };
-  const look = () => page.evaluate(() => { const e = window.__toy.engine(), k = e.pieces.find((q) => q.kind === 'stick'), p = e.player, r = k.run, t = k.trees.filter((q) => q.x < 6040).at(-1); return { t: e.gameTime, x: p.x, y: p.y, vy: p.vy, g: p.grounded, on: r.on, has: r.has, air: r.air, tree: t && t.x > 5640 ? { x: t.x, h: t.h } : null, sticks: [...(k.row.stands ?? []).map((q) => q.x), ...k.trees.map((q) => q.x)], end: k.splash >= 0, won: !!e.exitTotemReached, n: k.log.length, last: k.log.at(-1)?.what }; });
+  const look = () => page.evaluate(() => { const e = window.__toy.engine(), k = e.pieces.find((q) => q.kind === 'stick'), p = e.player, r = k.run, t = k.trees.filter((q) => q.x < 5570).at(-1); return { t: e.gameTime, x: p.x, y: p.y, vy: p.vy, g: p.grounded, on: r.on, has: r.has, air: r.air, tree: t && t.x > 5290 ? { x: t.x, h: t.h } : null, sticks: [...(k.row.stands ?? []).map((q) => q.x), ...k.trees.map((q) => q.x)], end: k.splash >= 0, won: !!e.exitTotemReached, n: k.log.length, last: k.log.at(-1)?.what }; });
   const shots = arg('shots', '') ? new Set() : null, snap = async (n) => { if (shots && !shots.has(n)) { shots.add(n); await page.screenshot({ path: path.join(out, `${who}-${n}-${name}.jpg`), type: 'jpeg', quality: 86 }); } };
   await wait(700); const t0 = Date.now(), seen = []; let s = await look(), far = 0, farAt = Date.now(), beat = Date.now(), seed = 7; const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
-  while (!s.won && Date.now() - t0 < 200000) {
+  while (!s.won && Date.now() - t0 < +arg('cap', '200') * 1000) {
     seen.push([Date.now(), await look()]);
     while (seen.length > 1 && Date.now() - seen[1][0] >= (who === 'late' ? 300 : 40)) seen.shift();
     s = seen[0][1]; const now = seen.at(-1)[1];
@@ -53,14 +53,14 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
       await wait(16); continue;
     }
     const bed = BEDS.some(([a, b]) => s.x > a - 90 && s.x < b - 150);
-    if (s.x > 1560 && s.x < 1840 && s.y > 696) { await steer(1); if (falls) { await pull(); await wait(250); } }
-    else if (s.x > 5640 && s.x < WALL && s.tree) { const over = s.y < TOP - 4, above = s.y < FLOOR - s.tree.h + 6, d = s.tree.x - s.x; await steer(over || (above && s.vy > -300) ? 1 : above ? 0 : Math.abs(d) > 24 ? Math.sign(d) : 0); if (falls && !over) { await pull(); await wait(250); } }
+    if (s.x > 1300 && s.x < 1580 && s.y > 705) { await steer(1); if (falls) { await pull(); await wait(250); } }
+    else if (s.x > 5290 && s.x < WALL && s.tree) { const over = s.y < TOP - 4, above = s.y < FLOOR - s.tree.h + 6, d = s.tree.x - s.x; await steer(over || (above && s.vy > -300) ? 1 : above ? 0 : Math.abs(d) > 24 ? Math.sign(d) : 0); if (falls && !over) { await pull(); await wait(250); } }
     else { await steer(1); if (bed && falls) { await pull(); await wait(200); } }
     await wait(16);
   }
   await up(); await snap('end');
   const log = await page.evaluate(() => window.__toy.engine().pieces.find((q) => q.kind === 'stick').log.map((l) => l.what)), n = (w) => log.filter((q) => q === w).length;
-  console.log(`${name} ${who}: ${s.won || (await look()).won ? 'OUT' : 'NOT OUT'} in ${((Date.now() - t0) / 1000).toFixed(0)} s, x ${Math.round(s.x)}; ${n('lands')} landings, ${n('pull')} pulls, ${n('plants')} planted, ${n('gone')} burnt out, ${n('red')} red${errs.length ? `, PAGE ERRORS ${errs}` : ''}`);
+  console.log(`${name} ${who}: ${s.won || (await look()).won ? 'OUT' : 'NOT OUT'} in ${((Date.now() - t0) / 1000).toFixed(0)} s, x ${Math.round(s.x)}; ${n('on')} times on it, ${n('lands')} landings, ${n('pull')} pulls, ${n('plants')} planted, ${n('gone')} burnt out, ${n('red')} red${errs.length ? `, PAGE ERRORS ${errs}` : ''}`);
   if (errs.length || !(s.won || (await look()).won)) bad++;
   await ctx.close();
 }

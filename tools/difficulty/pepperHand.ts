@@ -7,6 +7,7 @@ import type { Setting } from '../../src/game/direct/lay.ts';
 import type { Pad, RealPlay } from '../../src/game/realPlay.ts';
 import type { StickPiece } from '../../src/game/pieces/stickPiece.ts';
 
+const LAST = T.beds[T.beds.length - 1];
 const pepperWon = (sim: RealPlay): boolean => { const e = sim.e as unknown as { exitTotemReached?: boolean; isGameOver?: boolean }; return !!(e.exitTotemReached || e.isGameOver); };
 export const pepperToy = (s: Setting) => { const sim = chairToy(BOUNCE_TOY, pepperLayout, s); return { sim, k: (sim.e.pieces as unknown as Array<{ kind: string }>).find((q) => q.kind === 'stick') as unknown as StickPiece }; };
 /**
@@ -33,8 +34,8 @@ export function childPepper(s: Setting, seed: number, kind: 'child' | 'never' | 
   }
   return { won: pepperWon(sim), t: +(sim.t - t0).toFixed(1), trees, reds: k.log.filter((l) => l.what === 'red').length, x: Math.round(sim.p.x), k };
 }
-/** plays from the start to the door, or `cap` s; `beds`: the beds it means to plant in (0, 1, 2) */
-export function playPepper(s: Setting, beds: readonly number[] = [0, 1, 2], cap = 200, onFrame?: (sim: RealPlay, k: StickPiece) => void): { sim: RealPlay; k: StickPiece; won: boolean; t: number } {
+/** plays from the start to the door, or `cap` s; `beds`: the beds it means to plant in (0 to 4) */
+export function playPepper(s: Setting, beds: readonly number[] = [1, 3, 4], cap = 200, onFrame?: (sim: RealPlay, k: StickPiece) => void): { sim: RealPlay; k: StickPiece; won: boolean; t: number } {
   const { sim, k } = pepperToy(s), done = new Set<number>(), t0 = sim.t;
   const frame = (pad: Pad) => { sim.frame(pad); onFrame?.(sim, k); };
   while (!pepperWon(sim) && sim.t - t0 < cap) {
@@ -50,10 +51,10 @@ export function playPepper(s: Setting, beds: readonly number[] = [0, 1, 2], cap 
       if (x > T.top[0]) { frame(x < T.exit - 6 ? { right: true } : x > T.exit + 6 ? { left: true } : {}); continue; }
       frame({ right: true, press: true, jump: true }); continue;
     }
-    const falls = p.vy > 0, bed = T.beds.findIndex((b) => x > b[0] + 10 && x < b[1] - 24), want = bed >= 0 && beds.includes(bed) && !done.has(bed), wall = x > T.beds[2][0] - 40 && x < T.top[0];
+    const falls = p.vy > 0, bed = T.beds.findIndex((b) => x > b[0] + 10 && x < b[1] - 24), want = bed >= 0 && beds.includes(bed) && !done.has(bed), wall = x > LAST[0] - 40 && x < T.top[0];
     if (want && falls) { frame({ jump: true, down: true }); if (!k.run.on) done.add(bed); continue; }
     // at the last tree: up on its crown, and deep off it
-    const tree = k.trees.find((q) => q.plat !== null && q.x > T.beds[2][0]);
+    const tree = k.trees.find((q) => q.plat !== null && q.x > LAST[0]);
     if (wall && tree) {
       const above = p.y < tree.y - tree.h + 6, over = p.y < T.y - T.wall + 4, d = tree.x - x;
       const pull = falls && !over && k.run.air > 0.2;
@@ -64,7 +65,7 @@ export function playPepper(s: Setting, beds: readonly number[] = [0, 1, 2], cap 
     if (x > T.step[0] - 200 && x < T.step[0] && p.y > T.y - T.step[2]) { const near = x > T.step[0] - 60; frame({ jump: true, down: falls, right: !near }); continue; }
     // the rock behind the bellies: only the last belly takes him up there
     if (x > T.bellies[2] - 40 && x < T.rest[0] && p.y > T.y - T.rest[2]) { const d = T.bellies[2] - x, high = p.y < T.y - 150; frame({ jump: true, right: high || d > 12, left: !high && d < -12 }); continue; }
-    if (wall && x > T.beds[2][1] - 60) { frame({ jump: true, left: x > T.beds[2][1] - 40 }); continue; }
+    if (wall && x > LAST[1] - 60) { frame({ jump: true, left: x > LAST[1] - 40 }); continue; }
     frame({ right: true, jump: true });
   }
   return { sim, k, won: pepperWon(sim), t: sim.t - t0 };

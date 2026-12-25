@@ -114,10 +114,11 @@ export class GlassWatch {
 }
 
 /**
- * WHAT A LEVEL LAYS: its soft earth, its hot ground (floors' own tops), the stands of sticks he takes one from (none: he has one from the start), the big ones who lie on their backs (`bellies`:
- * the belly's middle and the ground under it; it throws him highest, stick or feet, and burns nothing), and the basin at the end (`basin`: its middle, its water's top)
+ * WHAT A LEVEL LAYS: its soft earth (each strip a cool place in sight for the level check, heatGround.ts `earth`: the level lays that row too; the hot ground itself is Beat.hot), the stands of sticks he
+ * takes one from (none: he has one from the start), the big ones who lie on their backs (`bellies`: the belly's middle and the ground under it; it throws him highest, stick or feet, and burns nothing),
+ * the basin at the end (its middle, its water's top), and one look ahead (`look`): once, as he takes a stick on foot between x0 and x1, the picture goes to `to` and comes back
  */
-export interface StickRow { soft: readonly Strip[]; hot: readonly Strip[]; stands?: ReadonlyArray<{ x: number; y: number }>; bellies?: ReadonlyArray<{ x: number; y: number }>; basin?: { x: number; y: number } }
+export interface StickRow { soft: readonly Strip[]; stands?: ReadonlyArray<{ x: number; y: number }>; bellies?: ReadonlyArray<{ x: number; y: number }>; basin?: { x: number; y: number }; look?: { x0: number; x1: number; to: readonly [number, number] } }
 export interface Strip { x0: number; x1: number; y: number }
 export const BELLY = { w: 118, h: 46, rise: 300 } as const;
 /** `spares`: ledges that are not there yet, for the crowns */
