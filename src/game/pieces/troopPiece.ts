@@ -11,7 +11,7 @@ import { CHAIN, beatOf } from '../chain.ts';
 import { FreshThumb } from '../freshThumb.ts';
 import { put } from '../handsArt.ts';
 import { ChainRun, drawLink, holdsAt } from './chainRun.ts';
-import { HOLDS, paintBank, paintHis, paintLog, paintNight, paintSitter, paintWood, painted } from '../troopPaint.ts';
+import { HOLDS, paintBank, paintHis, paintLog, paintNight, nightStands, paintSitter, paintWood, painted } from '../troopPaint.ts';
 import { LINGERS, TEACH, TROOP, catchNote, caughtBy, eyesOpen, flown, onward, flyStep, leanIn, openFor, handsAt, hangAt, throwAt, wayAt, whirlAt, type Fly, type MonkeyRow, type TroopRow } from '../troop.ts';
 
 /** what happened, for the toy's page and the tests */
@@ -369,6 +369,8 @@ export class TroopPiece implements StagePiece {
     put(ctx, 'thumb', 0, v.w * v.zoom * (up ? 0.26 : 0.16) + this.side() * 62 * k, v.h * v.zoom * (up ? 0.8 : 0.74), up ? 1 : 0.9, 0.92 * Math.min(1, u * 8, (1 - u) * 7));
     ctx.restore();
   }
+  /** (our night is all of the view: the world's own scenery is not painted under it) */
+  hides(v: { x0: number; x1: number; y0: number; y1: number }) { return nightStands() ? v : null; }
   /** the wood by night, in its own paint: the sky, what lies far below, and every floor as a bough or a bank, just where it is */
   private paintPlace(ctx: CanvasRenderingContext2D, host: PieceHost, moon?: { x: number; y: number; r: number }) {
     const v = host.view, low = Math.max(...host.platforms.map((f) => f.y)); paintNight(ctx, v, moon); paintWood(ctx, v, moon ? moon.y + 780 : low + 420);

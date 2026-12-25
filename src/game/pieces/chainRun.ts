@@ -29,6 +29,8 @@ export class ChainRun {
   private comes = 0;
   private up = 0;
   private paleUp = 0;
+  /** (in paint) since when nobody hangs on them: they swing out, and are not in the way of the next ones */
+  private left = -1;
   constructor(readonly m: { x: number; y: number }, readonly row: ChainRow, dir: number) { this.phase = dir > 0 ? 0 : Math.PI; }
   get full(): boolean { return this.on >= this.row.joins.length && this.n >= this.on + 1 && !this.theft; }
   get w(): number { return (Math.PI * 2) / beatOf(this.on + 1); }
@@ -89,18 +91,23 @@ export class ChainRun {
       const u = sm(Math.min(1, th.t / CHAIN.pulls)), v = sm(Math.min(1, Math.max(0, (th.t - CHAIN.laughs) / (CHAIN.back - CHAIN.laughs)))), x1 = th.x + (hand.x - th.x) * u, y1 = th.y + (hand.y - th.y) * u;
       one(x1 + (k0.x - x1) * v, y1 + (k0.y - y1) * v - 190 * Math.sin(v * Math.PI), { a: (1 - v) * (0.3 * Math.sin(th.t * 11) + p0.s * 0.12), up: 1 - v, i: th.i });
     }
-    if (has || this.on) this.links(ctx, chainJoints(this.m, this.phase, this.n, this.big), t, this.on < 1 ? undefined : (() => { const s = this.row.joins[this.on - 1], w = waitsAt(this.row, this.on - 1); return { x: this.m.x + w.x + s * 44, y: this.m.y + w.y - CHAIN.link }; })(), has);
+    if (has) this.left = -1; else if (this.left < 0) this.left = t;
+    const calm = has || !painted() ? 1 : 0.3 + 0.7 * Math.exp(-(t - this.left) / 0.7);
+    // (she who has just this moment got him is there at once)
+    const n = painted() && this.on ? Math.max(this.n, this.on + 0.002) : this.n, j = chainJoints(this.m, this.phase, n, this.big);
+    if (has || this.on) this.links(ctx, calm < 1 ? hangs(this.m, j, calm) : j, n, t, this.on < 1 ? undefined : (() => { const s = this.row.joins[this.on - 1], w = waitsAt(this.row, this.on - 1); return { x: this.m.x + w.x + s * 44, y: this.m.y + w.y - CHAIN.link }; })(), has);
     else { ctx.save(); ctx.translate(this.m.x, this.m.y); ctx.scale(k, k); drawMonkey(ctx, { x: 0, y: 0 }, { a: 0.05 * Math.sin(t * 1.3), up: 0, open: true, lx: p.x - this.m.x, ly: p.y - this.m.y - 100, rest: -26, t, i: 9, bare: true, key: `c${Math.round(this.m.x)}`, wx: this.m.x, wy: this.m.y }); ctx.restore(); }
   }
   /** the chain itself along its joints; the last one of them still comes over from where she hung (`from`) */
-  private links(ctx: CanvasRenderingContext2D, j: ReturnType<typeof chainJoints>, t: number, from?: { x: number; y: number }, has = true) {
+  private links(ctx: CanvasRenderingContext2D, j: ReturnType<typeof chainJoints>, now: number, t: number, from?: { x: number; y: number }, has = true) {
     if (painted()) {
-      // (from the lowest up: each one's hands lie over the feet they hold. While the last one is still climbing on, the one before keeps him by the paws until she is there)
-      const n = j.length - 1, his = this.at(), u = from && n > 0 ? Math.min(1, Math.max(0, this.n - Math.floor(this.n - 1e-6))) : 1, v = Math.min(1, Math.max(0, (u - 0.35) / 0.45)), w = v * v * (3 - 2 * v), at = j.map((q, i) => (i === n && from && u < 1 ? { x: from.x + (q.x - from.x) * u, y: from.y + (q.y - from.y) * u, a: q.a } : q));
+      // (from the lowest up: each one's hands lie over the feet they hold. The last one, climbing on, has him by one paw and then by the other before the one above lets go of them, one after the other too, and takes her feet: there is a hand on each paw at every moment)
+      const n = j.length - 1, his = this.at(), u = from && n > 0 ? Math.min(1, Math.max(0, now - Math.floor(now - 1e-6))) : 1, at = j.map((q, i) => (i === n && from && u < 1 ? { x: from.x + (q.x - from.x) * u, y: from.y + (q.y - from.y) * u, a: q.a } : q));
+      const soft = (from: number, long: number) => { const v = Math.min(1, Math.max(0, (u - from) / long)); return v * v * (3 - 2 * v); }, mix = (a: ReturnType<typeof holdsAt>, b: ReturnType<typeof holdsAt>, w: (k: number) => number) => a.map((q, k) => ({ x: q.x + (b[k].x - q.x) * w(k), y: q.y + (b[k].y - q.y) * w(k) })) as typeof a, near = this.row.joins[this.on - 1] > 0 ? 1 : 0;
       for (let i = n; i >= 0; i--) {
         const me = at[i], free = i === n && !has; let hold = i === n ? holdsAt(me, me.a, his, his.a, true) : holdsAt(me, me.a, at[i + 1], at[i + 1].a, false);
-        if (i === n - 1 && w < 1) { const h = holdsAt(me, me.a, his, his.a, true); hold = hold.map((q, k) => ({ x: h[k].x + (q.x - h[k].x) * w, y: h[k].y + (q.y - h[k].y) * w })) as typeof hold; }
-        if (i === n && n > 0 && w < 1) { const r = handsOf({ a: me.a, up: 1, open: true, lx: 0, ly: 1, rest: 0, t, i }); hold = hold.map((q, k) => ({ x: r[k].x + (q.x - r[k].x) * w, y: r[k].y + (q.y - r[k].y) * w })) as typeof hold; }
+        if (u < 1 && i === n - 1) hold = mix(holdsAt(me, me.a, his, his.a, true), hold, (k) => soft(k === near ? 0.2 : 0.34, 0.3));
+        if (u < 1 && i === n && n > 0) hold = mix(handsOf({ a: me.a, up: 1, open: true, lx: 0, ly: 1, rest: 0, t, i }), hold, (k) => soft(k === near ? 0 : 0.12, 0.2));
         drawLink(ctx, me.x, me.y, me.a, t, i, this.asks ? 1 : 0, free ? undefined : hold);
       }
       return;
@@ -115,6 +122,8 @@ export class ChainRun {
 export function chainJoints(m: { x: number; y: number }, f: number, n: number, big = 0): Array<{ x: number; y: number; a: number }> {
   return Array.from({ length: Math.ceil(n - 1e-6) }, (_, i) => { const q = chainAt(f, i, big), a = chainAt(f, i + 1, big).a; return { x: m.x + q.x, y: m.y + q.y, a }; });
 }
+/** the same chain, swinging only so much of its swing */
+const hangs = (m: { x: number; y: number }, j: ReturnType<typeof chainJoints>, k: number): ReturnType<typeof chainJoints> => { let x = m.x, y = m.y; return j.map((q) => { const o = { x, y, a: q.a * k }; x += Math.sin(o.a) * CHAIN.link; y += Math.cos(o.a) * CHAIN.link; return o; }); };
 /** (in paint) what she whose feet are at `me`, hanging by `a`, takes hold of: the feet of the next one, at `at`, who hangs by `b`; or `his` paws. In her own turned px (troopPaint.ts Grip) */
 export function holdsAt(me: { x: number; y: number }, a: number, at: { x: number; y: number }, b: number, his: boolean): [{ x: number; y: number }, { x: number; y: number }] {
   const k = CHAIN.size, h = his ? HOLDS * k : 9 * k, dn = his ? 0 : 3 * k, c = Math.cos(a), s = Math.sin(a);

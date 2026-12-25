@@ -13,12 +13,26 @@ def strip(im, sa, sb, long, wide, k=K, z=Z, over=0.0):
     """the piece turned so that sa -> sb runs straight down, `long` of the world from joint to joint, `wide` the world's px for one of the source's; `over`: so much more at each end"""
     W, H = int(60 * k), int((long + 2 * over) * k); sa, sb = np.array(sa, float) * z, np.array(sb, float) * z; u = sb - sa; L = np.hypot(*u); u /= L; v = np.array([-u[1], u[0]]); sy = L / (long * k); sx = z / (wide * k)
     M = np.array([[-v[0] * sx, u[0] * sy], [-v[1] * sx, u[1] * sy]]); t = sa - M @ np.array([W / 2, over * k]); return im.convert('RGBa').transform((W, H), Image.AFFINE, (M[0, 0], M[0, 1], t[0], M[1, 0], M[1, 1], t[1]), Image.BICUBIC).convert('RGBA'), W / 2, over * k
+TAIL = 96  # her tail, px of the world
 def tail(pale):
     """World 4's own tail, laid straight along its middle"""
     im = night(smooth(SRC['capStartled'], Z), pale); a = np.asarray(im.convert('RGBa')).astype(float); mid = np.array([(84, 109), (92, 107), (101, 102), (109, 93), (116, 83), (123, 74), (131, 69.5), (139, 70), (145, 76), (147.5, 84), (145, 91), (140, 96)], float); d = np.r_[0, np.cumsum(np.hypot(*np.diff(mid, axis=0).T))]
     n, w = int(74 * K), int(17 * K); s = np.linspace(0, d[-1], n); fine = np.linspace(0, d[-1], 400); cx, cy = np.interp(fine, d, mid[:, 0]), np.interp(fine, d, mid[:, 1]); g = np.ones(41) / 41; pad = lambda q: np.convolve(np.pad(q, 20, mode='reflect', reflect_type='odd'), g, 'valid'); cx, cy = pad(cx), pad(cy); tx, ty = np.gradient(cx), np.gradient(cy); l = np.hypot(tx, ty)
     X = np.interp(s, fine, cx)[:, None] - np.interp(s, fine, ty / l)[:, None] * np.linspace(-9.5, 9.5, w); Y = np.interp(s, fine, cy)[:, None] + np.interp(s, fine, tx / l)[:, None] * np.linspace(-9.5, 9.5, w); xi, yi = np.clip((X * Z).astype(int), 0, a.shape[1] - 1), np.clip((Y * Z).astype(int), 0, a.shape[0] - 1)
-    return Image.fromarray(a[yi, xi].astype(np.uint8), 'RGBa').convert('RGBA')
+    # (World 4's is a bare rope with a thick line round it. A night monkey's is long and full: the same painted fur, combed toward the tip, narrow at the root, fullest near its dark end)
+    flat = a[yi, xi].copy(); fur = flat[int(n * .08):int(n * .7), int(w * .44):int(w * .6), :3]; LN, WD = int(TAIL * K), int(20 * K); o = 3; rng = np.random.default_rng(11 + bool(pale))
+    base = np.asarray(Image.fromarray(fur.astype(np.uint8)).resize((WD * o, LN * o), Image.BICUBIC).filter(ImageFilter.GaussianBlur(9 * o))).astype(float); u = np.linspace(0, 1, LN * o); half = (3.6 + 4.4 * np.clip(u / .75, 0, 1) ** 1.3) * K * o; half *= np.sqrt(np.clip((.93 - u) / .13, 0, 1)); mx = WD * o / 2
+    end = int(.93 * len(u)); inn, out = Image.new('L', (WD * o, LN * o), 0), Image.new('L', (WD * o, LN * o), 0); di, do = ImageDraw.Draw(inn), ImageDraw.Draw(out); edge = lambda q, more: [(mx - half[y] - more, y) for y in range(0, end, 6)] + [(mx + half[y] + more, y) for y in range(end - 1, -1, -6)]
+    di.polygon(edge(half, 0), fill=255); do.polygon(edge(half, 1.1 * o), fill=255)
+    for y in np.arange(.05, .925, .013):  # (tufts at both sides, lying toward the tip)
+        for e in (-1, 1):
+            r, l = int(y * len(u)), rng.uniform(9, 19) * o * .8; x0 = mx + e * (half[r] - 2.5 * o); x1 = mx + e * (half[r] + rng.uniform(1.2, 3.4) * o); y1 = min(len(u) - 3, r + l); do.polygon([(x0, r - 5 * o), (x0, r + 6 * o), (x1 + e * o, y1 + o)], fill=255); di.polygon([(x0, r - 4 * o), (x0, r + 5 * o), (x1, y1)], fill=255)
+    ink = Image.new('L', inn.size, 0); hi = Image.new('L', inn.size, 0); dk, dh = ImageDraw.Draw(ink), ImageDraw.Draw(hi)
+    for _ in range(260):  # (the comb: hairs dark and light, no two alike)
+        y = rng.uniform(.0, .92); r = int(y * len(u)); f = rng.uniform(-.85, .85); x = mx + f * half[r]; l = rng.uniform(8, 20) * o; (dk if rng.random() < .55 else dh).line([(x, r), (x + f * 3 * o, r + l)], fill=int(rng.uniform(40, 120)), width=int(rng.uniform(1, 2.4) * o * .6) or 1)
+    ink, hi = [np.asarray(q.filter(ImageFilter.GaussianBlur(.5 * o))).astype(float)[..., None] / 255 for q in (ink, hi)]; side = np.clip(np.abs(np.arange(WD * o) - mx)[None, :] / np.maximum(half[:, None], 1), 0, 1)[..., None]; tip = np.clip((u - .62) / .3, 0, 1)[:, None, None]
+    col = base * 1.16 * (1 - .30 * side ** 2) * (1 - .42 * tip); col = col * (1 - .45 * ink) + (col * 1.35 + 14) * hi * .55 - col * hi * .55 * 1.0 + 0; line = np.array([30, 26, 42.]) if not pale else np.array([52, 48, 66.]); ii = np.asarray(inn).astype(float)[..., None] / 255
+    q = np.dstack([np.clip(col * ii + line * (1 - ii), 0, 255), np.asarray(out).astype(float)]).astype(np.uint8); return Image.fromarray(q, 'RGBA').convert('RGBa').resize((WD, LN), Image.LANCZOS).convert('RGBA')
 def eyes_of(head):
     src, poly, eyes, mid = HEADS[head]; (ax, ay), (bx, by) = [(-(ex - mid[0]) * .76, -(ey - mid[1]) * .76) for ex, ey in eyes]; l = math.hypot(ax - bx, ay - by); ux, uy = (ax - bx) / l, (ay - by) / l; mx, my = (ax + bx) / 2 * .5, (ay + by) / 2
     return [(mx + ux * 11.1, my + uy * 11.1), (mx - ux * 11.1, my - uy * 11.1)]  # (a hand's breadth of face between them: each lies in a socket of its own)
@@ -92,5 +106,5 @@ out = {n: [*at[n], parts[n][0].width, parts[n][0].height, round(parts[n][1], 1),
 S.save(ROOT + '/src/assets/w8/troop.webp', quality=90, method=6, alpha_quality=95); open(ROOT + '/src/assets/w8/troop.json', 'w').write(json.dumps(out, separators=(',', ':'))); print(S.size, os.path.getsize(ROOT + '/src/assets/w8/troop.webp') // 1024, 'KB')
 # the night: World 8's far picture without its moon, and the moon by itself (moon.py)
 import moon
-Image.open(os.environ['TROOP_OUT'] + '/far-no-moon.png').save(ROOT + '/src/assets/w8/troop-far.webp', quality=84, method=6); Image.open(os.environ['TROOP_OUT'] + '/moon-piece.png').save(ROOT + '/src/assets/w8/troop-moon.webp', quality=86, method=6, alpha_quality=90); print([os.path.getsize(ROOT + f'/src/assets/w8/troop-{n}.webp') // 1024 for n in ('far', 'moon')], 'KB')
+Image.open(os.environ['TROOP_OUT'] + '/far-no-moon.png').save(ROOT + '/src/assets/w8/troop-far.webp', quality=84, method=6); Image.open(os.environ['TROOP_OUT'] + '/far-land.png').save(ROOT + '/src/assets/w8/troop-land.webp', quality=84, method=6, alpha_quality=90); Image.open(os.environ['TROOP_OUT'] + '/moon-piece.png').save(ROOT + '/src/assets/w8/troop-moon.webp', quality=86, method=6, alpha_quality=90); print([os.path.getsize(ROOT + f'/src/assets/w8/troop-{n}.webp') // 1024 for n in ('far', 'land', 'moon')], 'KB')
 bg = Image.new('RGBA', S.size, (66, 98, 146, 255)); bg.alpha_composite(S); bg.convert('RGB').save(os.environ['TROOP_OUT'] + '/sheet-parts.jpg', quality=90)
