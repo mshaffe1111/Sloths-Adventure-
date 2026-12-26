@@ -68,3 +68,18 @@ Not good yet, first: on Normal a second flick 0.75 s or more after the first sti
 - **Flags:** the stretch by the moon is judged by what a fall there costs, 30 s at most: about 24 s for the slow hand on both settings; 46 to 58 s with the flag taken out, red.
 - **Third star** on the card: card-three-stars.jpg (0.12 s thumb, 40 of 40 petals). Easy by touch to its end both ways up (before the throw cures).
 - **Changed test:** "one on the way back is held on to, once, and the second goes": the second flick now comes 0.75 s later, and one after 0.1 s must do nothing (the lead's yes, 2:41 PM).
+
+## TURNOVER: stopped Sat 12-26, 3:59 PM ET, on the lead's word
+**Where it stands:** 8-3 is joined for 0.10.28 by ENG-W6MUD. My last hash is 946647046712d8b1157a0afe81f133a42b54f35c; their joined trees are 88d1f5391af3eaa6856242bdf7cb0bd733e48109 and, with 0.10.27's head, 6d4eb1ef8a62d87a467585292a354db61ddf5dd1. The toy w83p for Matt's page with the last cure: 42d65b07f2d63dac42b81098e9cd74e4d86419f5 (the lead puts it up with the release; the page had 6aecc590d before).
+**New since the section above:** a pale one of the climb below counts as nobody (SCOUT-W7's last spot; a stricter test found it at 18 and 43 as well); on Easy the second half of a double flick does nothing for 1.3 s.
+**Checked on the joined trees:**
+- Read: no file of the monkeys' own differs from 946647046; every line I added to a shared file is there or rightly combined.
+- By touch to the end card, no fall in any: Normal upright 0.3 s and sideways 0.5 s on 88d1f5391 (joined-88d1f5391.jpg); Easy sideways 0.3 s, three stars, 40 of 40, and upright 0.4 s, in the SHIPPING build of 6d4eb1ef8, in by the title and Continue (card-easy-shipping-build.jpg).
+- 8-3's own tests and those round the join on 6d4eb1ef8: 82, 80 pass. The 2 red are not 8-3's: levels.test, "8-2 has water below the spawn", and stageBackdrops.test, whose list does not know 'w8rise' yet. 8-2 and 8-3 no longer stand under one sky.
+- By others (reported): ENG-W6MUD the lock and 8-3's draw check on the joined tree; SCOUT-W7 1,392 first flicks on 1f97fe0a8, none lost; ENG-BOTS2 yes; the lead sideways on the joined tree, 121 s.
+**Not run on the joined trees:** clipcheck (begun, stopped on the lead's word, no result; it passed on aa66d126f with 46 known), the full list, a real phone, ears.
+**For later, none of it tonight:**
+1. One shared piece for the second flick (ENG-W5F's secondFlick.ts), with 8-3's rule: only a flick that would throw him to nobody is dropped.
+2. A slow hand that holds wide falls at 33 now and then (ENG-BOTS2: 4 of 32 on Normal): the first wrong flick is only forgiven from 300 px on.
+3. On Normal a second flick 0.75 s or later can still drop him in the short leaps (28 of 88). The lead: leave it, Matt calls them good.
+**Tools:** troopPetals.ts (where petals hang, off flights that troopHands.ts writes with FLIGHTS=), catchHand.ts (plays the level whole; `again` measures a fall).
