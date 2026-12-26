@@ -5,7 +5,7 @@
  * a floor. No stage id, world number or x of its own.
  */
 import { SecondFlick } from './secondFlick.ts';
-import { drawLeafDeep, drawLeafRoof, loadNightWood } from '../nightWood.ts';
+import { drawCrown, drawHangs, drawHole, drawLeafDeep, drawLeafRoof, drawLitLeaves, drawPuff, drawWoodBack, hangsOf, loadInWood, loadNightWood, type Hang } from '../nightWood.ts';
 import { mothPaint } from '../mothArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { sound } from '../audio.ts';
@@ -28,7 +28,7 @@ export const leavesHang = (W: NonNullable<MothRow['meets']>, x: number): number 
 
 export class MothMeetPiece implements StagePiece {
   readonly kind = 'mothMeet';
-  readonly layers: readonly PieceLayer[] = ['world', 'front'];
+  readonly layers: readonly PieceLayer[] = ['wall', 'world', 'front'];
   readonly m: Moth;
   quiet = false;
   mode: Mode = 'sits';
@@ -122,9 +122,11 @@ export class MothMeetPiece implements StagePiece {
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean { if (!this.has) return false; drawHeroSloth(ctx, { ...host.player, hanging: true, grounded: false }, host.t); return true; }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const W = this.row.meets!, v = host.view, x0 = v.x - 40, x1 = v.x + v.w + 40;
+    // (in paint, behind everything: the wood he stands in. No star is seen from down there but in its hole)
+    if (layer === 'wall') { if (mothPaint.on && this.out < 1 && W.x0 < x1 && W.x1 > x0 && loadInWood()) drawWoodBack(ctx, Math.max(x0, W.x0), Math.min(x1, W.x1), W.floor, v.x, 1 - this.out); return; }
     if (layer === 'world') {
       // (in paint the wood's dark lies behind him, not on him)
-      if (mothPaint.on && this.out < 1 && W.x0 < x1 && W.x1 > x0) { const a = Math.max(x0, W.x0), b = Math.min(x1, W.x1); ctx.save(); ctx.globalAlpha = NIGHT_WOOD.dark * (1 - this.out); ctx.fillStyle = NIGHT_WOOD.veil; ctx.fillRect(a, this.roof - 900, b - a, W.floor - this.roof + 2100); this.rims(ctx, host, a, b); ctx.restore(); }
+      if (mothPaint.on && this.out < 1 && W.x0 < x1 && W.x1 > x0) { const a = Math.max(x0, W.x0), b = Math.min(x1, W.x1); ctx.save(); ctx.globalAlpha = NIGHT_WOOD.dark * (1 - this.out); ctx.fillStyle = NIGHT_WOOD.veil; ctx.fillRect(a, this.roof - 900, b - a, W.floor - this.roof + 2100); this.rims(ctx, host, a, b); ctx.restore(); if (loadInWood()) (drawHangs(ctx, (this.hangs ??= hangsOf(Math.max(0, W.x0), W.x1 - 40, W.light.x, (x) => host.platforms.reduce((m, q) => (!q.broken && q.height > 100 && x >= q.x && x < q.x + q.width ? Math.min(m, q.y - this.roof) : m), W.floor - this.roof))), a, b, this.roof, host.t, 1 - this.out), drawHole(ctx, W.light.x, this.roof, 1 - this.out, 'rays')); }
       this.sky(ctx, x0, x1, v.y - 40, host);
       // (her flower, on the roof: its stalk goes into the leaves)
       // (from down in the wood nothing of her is seen)
@@ -161,14 +163,15 @@ export class MothMeetPiece implements StagePiece {
     }
     ctx.restore();
   }
+  /** in paint: what hangs out of the crown, found once */ private hangs?: Hang[];
   /** the foot of what is seen: the leaves go no further down */ private foot = 0;
   /** gray: the wood. In it: dark, its leaves a low ceiling with him under it; on its roof: one thick mass of leaves, and nothing of the wood is seen */
   private wood(ctx: CanvasRenderingContext2D, x0: number, x1: number, floor: number, t: number) {
-    const y = this.roof, k = this.out, W = this.row.meets!, paint = mothPaint.on, leaves = paint && loadNightWood(), C = paint ? NIGHT_WOOD : GRAY_WOOD;
+    const y = this.roof, k = this.out, W = this.row.meets!, paint = mothPaint.on, leaves = paint && loadNightWood(), inn = leaves && loadInWood(), C = paint ? NIGHT_WOOD : GRAY_WOOD;
     ctx.save();
     ctx.globalAlpha = (paint ? 0.1 : C.dark) * (1 - k); ctx.fillStyle = C.veil; if (k < 1) ctx.fillRect(x0, y - 900, x1 - x0, floor - y + 2100);
-    ctx.globalAlpha = 1 - k; ctx.fillStyle = C.over; if (k < 1) ctx.fillRect(x0, y - 900, x1 - x0, 912); // (over the ceiling: nothing to see from down there)
-    if (leaves) { const v1 = this.foot, b = Math.min(x1, W.x1); if (k > 0 && v1 > y + 60) { ctx.globalAlpha = k; drawLeafDeep(ctx, x0, b, y + 60, v1, y); } ctx.globalAlpha = 1; drawLeafRoof(ctx, x0, b, y, k < 1 ? W.light : null, t); } else {
+    ctx.globalAlpha = 1 - k; ctx.fillStyle = C.over; if (k < 1 && !inn) ctx.fillRect(x0, y - 900, x1 - x0, 912); // (over the ceiling: nothing to see from down there)
+    if (leaves) { const v1 = this.foot, b = Math.min(x1, W.x1); if (k > 0 && v1 > y + 60) { ctx.globalAlpha = k; drawLeafDeep(ctx, x0, b, y + 60, v1, y); } ctx.globalAlpha = 1; drawLeafRoof(ctx, x0, b, y, k < 1 ? W.light : null, t, inn ? k : 1); if (inn && k < 1) drawCrown(ctx, x0, b, y, y - 900, 1 - k, W.light); } else {
     ctx.globalAlpha = k; ctx.fillStyle = C.mass; if (k > 0) ctx.fillRect(x0, y + 26, x1 - x0, floor - y + 700);
     ctx.globalAlpha = 1; ctx.beginPath(); ctx.fillStyle = C.mass;
     for (let c = Math.floor(x0 / 46); c * 46 < Math.min(x1 + 46, W.x1 - 40); c++) { const h = Math.abs(Math.sin(c * 12.9898) * 43758.5) % 1, x = c * 46, r = 34 + 16 * h, s = 2 * Math.sin(t * 1.3 + c), d = Math.min(leavesHang(W, x - r), leavesHang(W, x), leavesHang(W, x + r)) < 60 ? 0.3 : 1; ctx.moveTo(x + r, y + 34 * d + s); ctx.ellipse(x, y + 34 * d + s, r * (0.6 + 0.4 * d), (26 + 14 * h) * d, 0, 0, 7); }
@@ -176,18 +179,21 @@ export class MothMeetPiece implements StagePiece {
     // (and under the roof it goes on, leaf under leaf, darker and darker)
     if (paint) { this.leafy(ctx, x0, x1, t, 0, 1); if (k > 0) for (const [down, a] of [[64, 0.62], [138, 0.42], [226, 0.28], [330, 0.17], [450, 0.09]] as const) this.leafy(ctx, x0, x1, t, down, a * k); }
     }
-    // (her light goes by over them)
-    if (k < 1 && !Number.isNaN(this.gleam) && this.gleam < this.sat.x) { const x = this.gleam, a = (1 - k) * Math.min(1, (this.sat.x - x) / 160), g = ctx.createRadialGradient(x, y + 16, 6, x, y + 16, 150); g.addColorStop(0, `rgba(236,238,255,${0.62 * a})`); g.addColorStop(0.4, `rgba(214,219,250,${0.24 * a})`); g.addColorStop(1, 'rgba(214,219,250,0)'); ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.fillRect(x - 150, y - 134, 300, 300);
+    // (her light goes by over them: in paint the leaves stand before it)
+    if (inn && k < 1 && !Number.isNaN(this.gleam) && this.gleam < this.sat.x) { const x = this.gleam, a = (1 - k) * Math.min(1, (this.sat.x - x) / 160), g = ctx.createRadialGradient(x, y - 6, 6, x, y - 6, 170); g.addColorStop(0, `rgba(250,246,222,${0.42 * a})`); g.addColorStop(0.35, `rgba(222,228,240,${0.2 * a})`); g.addColorStop(1, 'rgba(200,214,240,0)'); ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.fillRect(x - 170, y - 176, 340, 340); drawLitLeaves(ctx, x, y, 130, a, t); }
+    else if (k < 1 && !Number.isNaN(this.gleam) && this.gleam < this.sat.x) { const x = this.gleam, a = (1 - k) * Math.min(1, (this.sat.x - x) / 160), g = ctx.createRadialGradient(x, y + 16, 6, x, y + 16, 150); g.addColorStop(0, `rgba(236,238,255,${0.62 * a})`); g.addColorStop(0.4, `rgba(214,219,250,${0.24 * a})`); g.addColorStop(1, 'rgba(214,219,250,0)'); ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.fillRect(x - 150, y - 134, 300, 300);
       ctx.fillStyle = '#f4f4ff'; ctx.beginPath(); for (let c = Math.floor((x - 90) / 23); c * 23 < x + 90; c++) { const h = Math.abs(Math.sin(c * 78.233) * 43758.5) % 1, r = Math.max(0, (1 - Math.abs(c * 23 - x) / 90) * (3 + 5 * h)); ctx.moveTo(c * 23 + r, y + 10 + 46 * h); ctx.arc(c * 23, y + 10 + 46 * h, r, 0, 7); } ctx.globalAlpha = a; ctx.fill(); }
     // (starlight through a thin place in them: there)
-    if (k < 1) { const L = W.light; ctx.fillStyle = '#dfe3f6'; ctx.globalAlpha = (1 - k) * (0.13 + 0.03 * Math.sin(t * 1.7)); ctx.beginPath(); ctx.moveTo(L.x - 34, y - 6); ctx.lineTo(L.x + 34, y - 6); ctx.lineTo(L.x + 92, L.y); ctx.lineTo(L.x - 92, L.y); ctx.closePath(); ctx.fill();
+    if (inn) { if (k < 1) { ctx.globalAlpha = 1; drawHole(ctx, W.light.x, y, 1 - k); } }
+    else if (k < 1) { const L = W.light; ctx.fillStyle = '#dfe3f6'; ctx.globalAlpha = (1 - k) * (0.13 + 0.03 * Math.sin(t * 1.7)); ctx.beginPath(); ctx.moveTo(L.x - 34, y - 6); ctx.lineTo(L.x + 34, y - 6); ctx.lineTo(L.x + 92, L.y); ctx.lineTo(L.x - 92, L.y); ctx.closePath(); ctx.fill();
       ctx.globalAlpha = (1 - k) * 0.9; ctx.beginPath(); for (const [dx, dy, r] of [[-22, 30, 5], [-6, 14, 8], [12, 34, 6], [24, 12, 4], [2, 54, 4], [-30, 52, 3]] as const) { ctx.moveTo(L.x + dx + r, y + dy); ctx.arc(L.x + dx, y + dy, r, 0, 7); } ctx.fill(); }
     // (he bursts out: leaves fly)
-    if (this.puff.t < 0.9) { const o = this.puff, u = o.t; ctx.fillStyle = C.leaf; ctx.globalAlpha = 1 - u / 0.9; for (let i = 0; i < 12; i++) { const a = -Math.PI * (0.12 + 0.76 * (i / 11)), s = 210 + 70 * ((i * 7) % 3); ctx.save(); ctx.translate(o.x + Math.cos(a) * s * u, y + 10 + Math.sin(a) * s * u * 1.5 + 420 * u * u); ctx.rotate(i + u * 7); ctx.beginPath(); ctx.ellipse(0, 0, 13, 6, 0, 0, 7); ctx.fill(); ctx.restore(); } }
+    if (inn && this.puff.t < 0.9) { ctx.globalAlpha = 1; drawPuff(ctx, this.puff.x, y, this.puff.t); }
+    else if (this.puff.t < 0.9) { const o = this.puff, u = o.t; ctx.fillStyle = C.leaf; ctx.globalAlpha = 1 - u / 0.9; for (let i = 0; i < 12; i++) { const a = -Math.PI * (0.12 + 0.76 * (i / 11)), s = 210 + 70 * ((i * 7) % 3); ctx.save(); ctx.translate(o.x + Math.cos(a) * s * u, y + 10 + Math.sin(a) * s * u * 1.5 + 420 * u * u); ctx.rotate(i + u * 7); ctx.beginPath(); ctx.ellipse(0, 0, 13, 6, 0, 0, 7); ctx.fill(); ctx.restore(); } }
     ctx.restore();
   }
 }
-export const MOTH_MEET_PIECE: PieceKind = { id: 'mothMeet', start: (stage, host) => ((mothPaint.on = !stage.gray), mothPaint.on && loadNightWood(), stage.moths?.length === 1 && stage.moths[0].meets ? new MothMeetPiece(host, stage.moths[0]) : null) };
+export const MOTH_MEET_PIECE: PieceKind = { id: 'mothMeet', start: (stage, host) => ((mothPaint.on = !stage.gray), mothPaint.on && (loadNightWood(), loadInWood()), stage.moths?.length === 1 && stage.moths[0].meets ? new MothMeetPiece(host, stage.moths[0]) : null) };
 /** gray: stars, each always in its own place; `there`: how much of one is seen at (x, y), 0..1; none before a rock */
 export function drawStars(ctx: CanvasRenderingContext2D, x0: number, x1: number, y0: number, y1: number, alpha: number, there: (x: number, y: number) => number, rocks: PieceHost['platforms']): void {
   const near = rocks.filter((q) => !q.broken && q.x < x1 && q.x + q.width > x0 && q.y < y1 + 80);
