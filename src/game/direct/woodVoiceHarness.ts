@@ -59,7 +59,7 @@ export const WOOD_ALL_ROW = rowOf(WOOD_ALL, between);
 export const woodAllLayout = (s: Setting): DirectLayout => lay(s, WOOD_ALL_ROW);
 /** THE SAME WITH THE SLEEPER (`?fixture=woodsleep`): one pillow, on open ground between the two low boughs, no moth sleeping near. (There was a second between the pair of moths: the only place where W8-PITCH-1 got
  *  tired, 12-24. A late hand lost 4.9 little ones from there to the flower with it, 3.1 without, and as many as before with it behind the pair) */
-export const WOOD_SLEEP_TOY = '8-96';
+export const WOOD_SLEEP_TOY = '8-98';
 export const WOOD_SLEEP = { ...WOOD_ALL, pillow: 2840 } as const;
 export const WOOD_SLEEP_ROW = rowOf(WOOD_ALL, { ...between, asleep: true, pillows: [WOOD_SLEEP.pillow] });
 export const woodSleepLayout = (s: Setting): DirectLayout => lay(s, WOOD_SLEEP_ROW);
