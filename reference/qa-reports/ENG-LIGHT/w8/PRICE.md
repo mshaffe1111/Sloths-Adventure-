@@ -1,4 +1,4 @@
-# World 8's price (ENG-LIGHT, 12-25, asked by the lead)
+# World 8's price (ENG-LIGHT, 12-25 and 12-26, asked by the lead)
 
 Each level whole, by its builder's own hand on the engine, gray off, beside 4-3 on the same machine, two walks each way (the two numbers). **Bar: the middle frame under 1.2 of 4-3's, and frames over 50 ms no more often than in 4-3.** "With lean" is how it ships: `direct/world8.ts` sets it for every level of the world in one line.
 
@@ -6,20 +6,20 @@ Each level whole, by its builder's own hand on the engine, gray off, beside 4-3 
 |---|---|---|---|---|---|
 | **8-1** | ENG-W5T d255797bd | 0.85, 0.89 | 0.73, 0.77 | not measured (lean is in it) | 0 to 2 (1) |
 | **8-2** | DIRECT-65 0b150f679 | 0.71 to 0.75 | 0.61 to 0.62 | **1.32 to 1.43**; 1.13 to 1.23 (aaa6f381d, before `ownLight` too) | 0 to 4 (1 to 37) |
-| **8-3** | | NOT MEASURED: still the gray toy, no paint | | | |
+| **8-3** | ENG-W5F's joined 7162148b7 | 0.67, 0.69 | 0.64, 0.64 | not walked | 0 to 1 (1 to 2) |
 | **8-4** | DIRECT-68 41e7d46ba, as it ships | 0.78, 0.83 | 0.67, 0.68 | **1.22 to 1.28**; 1.14 to 1.16 (43a267944) | 0 (1 to 3) |
-| **8-5** | ENG-W5F 2a78941fc | THREE PARTS ONLY, below: 0.71 to 0.75 | 0.51 to 0.60 | | |
+| **8-5** | ENG-W5F's joined 7162148b7 | 0.64, 0.65 | 0.51, 0.51 | not walked | 0 (1 to 2) |
 | **8-6** | ENG-SWIM ede38f063 | 1.01, 1.03 | 0.93, 0.93 | **1.42, 1.46**; 1.21, 1.20 | 2 to 4 (1 to 9) |
 | **8-7** | ENG-W6MUD's joined 2ddb5151b | 0.86, 0.91 | 0.59, 0.60 | 1.01, 1.10; 0.68, 0.69 | 0 to 2 (1 to 9) |
 | **8-8** | ENG-W6LIGHTS ec73ff8bc | 0.20, 0.20 | 0.17, 0.18 | 0.25, 0.24; 0.21, 0.21 | 0 (1 to 3) |
 | **8-9** | ENG-W6BASKET c32e8a31e, the painted toy 8-93 | 0.47, 0.49 | 0.44, 0.47 | 0.56, 0.58; 0.52, 0.56 | 0 (1) |
 
-**With `lean` no measured level is over the bar. Without it three were: 8-2, 8-4, 8-6.** Dearest stretch: 8-6 in its last quarter, upright, 1.2 to 1.35 (four woods and the great tree).
+**With `lean` none of the nine is over the bar. Without it three were: 8-2, 8-4, 8-6.** Dearest stretch: 8-6 in its last quarter, upright, 1.2 to 1.35 (four woods and the great tree).
 
 ## What `lean` does to the picture (stills with and without, the same step)
 - **8-6 upright gets clearly brighter** (the moon, the hole in the great tree): the shade at the picture's edges is turned the right way round, as in World 7. The lead: yes. `8-6-lean.png`
 - **Two small pictures get grainy and must ask for the finest filter themselves**: 8-6's two little crowns at the bough's root (`swoopTops.ts` layCrown; tried: 383 px off before, 0 after; `8-6-crown.png`), told to ENG-SWIM; 8-9's cubs (`cubsPaint.ts`, both draws; tried for the pose: 409 to 916 px before, 0 after), told to ENG-W6BASKET. 8-2's hanging flower and tapir have it already. **To check in the join: that both lines are in.**
-- 8-7, 8-8: at most 1.5 % of the picture off by more than 8 of 255; I see no difference, small figures up close included.
+- 8-3, 8-5: nothing. 8-7, 8-8: at most 1.5 % of the picture off by more than 8 of 255; I see no difference, small figures up close included.
 - 8-4: at most 0.07 %. 8-1 was only looked at as it ships.
 
 ## The long frames that come back
@@ -30,15 +30,12 @@ Each level whole, by its builder's own hand on the engine, gray off, beside 4-3 
 ## Where it went, 8-2 and 8-4
 The dearest filter on big soft pictures (a dream's sky, a tree as high as the screen, the dark): 8-4 in the tree 40 to 22 ms a frame, 8-2 in the dream about 60 to 35. 8-2 also had the engine's backdrop painted under its own sky (4 to 8 ms, 0 px different without it): `ownLight` keeps it out.
 
-## 8-5, in parts (ENG-W5F 2a78941fc, its painted layout, lean in it)
-Only three of its parts have a hand on the engine, 28 s together; the way in, the moth she brings along, the quiet place, the lights and the way out are NOT MEASURED. ENG-W5F writes a hand for the whole with the real level and sends its hash.
-
-| part | upright | sideways | frames over 50 ms |
-|---|---|---|---|
-| the first gap (5 s) | 0.75, 0.73 | 0.58, 0.60 | 0 |
-| the stairs (8 s) | 0.71, 0.71 | 0.53, 0.51 | 0 |
-| the last gap and the moon (16 s) | 0.72, 0.71 | 0.59, 0.57 | 3 in one walk (the longest 120), 0 in the other three |
+## 8-3 and 8-5 (12-26, on 7162148b710b5df3c16af57d2464abb1cc7b8199, the tree with all nine levels in it)
+- 8-5, 135 s, wood to door, by ENG-W5F's hand. Its dearest place is the first five seconds in the wood, upright: 1.43 of 4-3's middle frame, about 23 ms; everything after is 0.5 to 0.75.
+- 8-3, 129 s, by ENG-W5E's hand. Dearest: the great chain, 0.93 upright, 0.80 sideways. The picture goes over to where he will come down and back while he hangs there, about 0.7 s without him in it: meant so (`troopPiece.ts` look).
+- `lean` on or off: at most 15 of 255 on any px in twelve stills each; nothing to cure.
+- **In that tree both filter lines are in** (`layCrown`, `cubsPaint.ts`).
 
 ## How
-Roads: `road8.mts.txt` (8-2, 8-4), `road86`, `road81`, `road88`, `road89`, `road85` `.mts.txt`, `pick87.mts.txt`; each plays back exactly from its thumbs alone. The walk: `walk7.mjs.txt`, 12 frames in one task (a long frame that `BLOCK=1` does not show is the tool's). "Jumped 12 times" at 8-4 is the engine's camera before the piece sets its own picture; he is in every first picture.
+Any level that has its owner's hand in `tools/inspect/wayHands.ts`: `roadway.mts.txt` (8-3, 8-5). The older roads: `road8.mts.txt` (8-2, 8-4), `road86`, `road81`, `road88`, `road89` `.mts.txt`, `pick87.mts.txt`; each plays back exactly from its thumbs alone. The walk: `walk7.mjs.txt`, 12 frames in one task (a long frame that `BLOCK=1` does not show is the tool's). "Jumped 12 times" at 8-4 is the engine's camera before the piece sets its own picture; he is in every first picture.
 NOT RUN: lock, seeds, draw check (this session may not run them).
