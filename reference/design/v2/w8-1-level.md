@@ -28,10 +28,13 @@ Today my quick hand takes 1:22 and W8-PITCH-1 took 1:58, start to door. I add 0:
 - **IN THE GAME since Fri 12-25** (`direct/level81.ts`; the lead's words):
   - Title "As the Light Goes"; its line on the map "The sun is going down. Stay in what is left of it."; the goal: "stay in the sun".
   - Journal: "The sun went to bed and the leaves went with it. Somebody held the last ones open for me. I didn't see who." (the Monarch answers it in 8-10)
-  - Wayside, Pokey, halfway: "I'm not running. This is walking, with a reason." No line of Dot's and no hurt lines: her voice gives it away, and nothing there can take a heart.
+  - Pokey, on the long bough before the first great trunk: "I'm not running. This is walking, with a reason." (since 12-26 in the level's own lines, `say.8-1.walk`, not in the wayside: the lead.) No line of Dot's and no hurt lines: her voice gives it away, and nothing there can take a heart.
   - Hints, only for who is stuck: "Stay on the leaf. When it shakes, jump!" and "Wait for the lights. They open the leaves."
   - The third star is for standing by the leaf somebody tied back; there is no clock. Who ran past it reads on the end card: "Held Open. Somebody tied a leaf open, up high. I'd love to know who."
   - The tied leaf has no find card and is counted nowhere: World 8 keeps its five finds, none of them here.
+- **The first ground** (the lead, 12-26) runs on unbroken for 1,300 px from where he starts, with one low bank to hop. No shadow comes while he stands on it.
+- **What holds the three vines** (12-26): each hangs over the end of a small treetop he can climb on to, and ends there; before, it ran up out of the picture.
+- **Petals** (12-26): whichever way he goes at every tree, never more than 2,080 px without one, the way out too: there they lie on leaves that open for him. Never more than six on a screen.
 - **Two flags** (the lead, 12-25; the plan had five): on the long bough past the place where he looks back, and out of the hollow before the climb, clear of the quiet place's light. After a fall he is back at his last tree, as ever, and no life is lost there: a flag is for the run the phone cuts off. He goes on at it with the shadow and the light as they belong to that tree, and keeps the petals he has and the leaf he stood by (`SunPiece.forFlag`, `restored`; `directLevel81.test.ts`).
 
 ## Paint: what we have

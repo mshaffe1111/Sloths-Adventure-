@@ -153,8 +153,17 @@ test('the way in: no shadow till the long bough; there it wakes behind him, come
   assert.ok(last > 100 && last < 300, `it stands ${last} px behind him`); const used = S.leaves.filter((l) => l.row.of! === k - 1); assert.equal(used.length, 2); assert.ok(used.every((l) => l.is !== 'open'), 'both leaves he has just used fold behind him while he looks');
   S.reach(k + 1); for (let t = 0; t < 30; t++) S.step(1 / 30, false, -1, true); assert.ok(Math.abs(S.edge(row.trees[k + 1].y) - row.trees[k + 1].edge) < 12, 'at the lesson it is at its place when he has looked');
 });
+test('where he starts there is no shadow to be seen, on a phone held upright, however long he stands there, on either setting; nor on his run to the first leaf; planted: as if he had set off already, it comes while he stands', () => {
+  for (const s of ['normal', 'easy'] as const) for (const plant of [false, true]) {
+    const r = chairToy(SUN_PAINT_TOY, sunPaintLayout, s), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'sun') as unknown as SunPiece, T = P.sun.row.trees[0];
+    // (measured on the page: the lowest corner of his picture on the left lies 123 px behind him, 559 under his feet)
+    const clear = () => P.sun.edge(r.p.y + 560) < r.p.x - 125; if (plant) P.sun.stands = 0;
+    for (let t = 0; t < 30 * 40; t++) { r.frame({}); if (!plant) assert.ok(clear(), `${s}: it is there after ${(t / 30).toFixed(0)} s`); } if (plant) { assert.ok(!clear()); continue; }
+    for (let t = 0; t < 300 && r.p.x < T.x + 60; t++) { r.frame({ right: true, press: r.p.grounded && r.p.vx < 5 && t > 20, jump: true }); assert.ok(clear(), `${s}: on his run, at ${Math.round(r.p.x)}`); } assert.ok(r.p.x >= T.x + 60);
+  }
+});
 test('the level in gray, way in and all: hands that look get home, and the way in takes a quick one about a quarter of a minute', () => {
-  for (const [style, seed] of [['read', 1], ['read', 2], ['up', 1]] as const) { const q = sunPlay('level', 9, style, seed); assert.ok(q.home && q.falls <= 2, `${style} ${seed}: ${q.falls} falls`); const t = q.P.log.find((e) => e.what === 'tree' && e.leaf === WAY_IN_TREES + 1)!.t; assert.ok(t > 13 && t < 20, `${t}`); }
+  for (const [style, seed] of [['read', 1], ['read', 2], ['up', 1]] as const) { const q = sunPlay('level', 9, style, seed); assert.ok(q.home && q.falls <= 2, `${style} ${seed}: ${q.falls} falls`); const t = q.P.log.find((e) => e.what === 'tree' && e.leaf === WAY_IN_TREES + 1)!.t; const plain = (q.P.sun.row.trees[0].x - 420) / 300; assert.ok(t - plain > 13 && t - plain < 20, `${t}, ${plain} of it the plain ground before it (safeStart.test.ts)`); }
 });
 test('the quiet place: the shadow waits at its door however long he stays; two leaves and he is up; who stands still in the patch of sun has a guest, who walks through has none', () => {
   const row = sunLevel().row, N = row.nook!, T = row.trees[N.tree]; assert.equal(T.rest, true); const S = new Sun(row); S.reach(N.tree); for (let t = 0; t < 30 * 30; t++) S.step(1 / 30, true);

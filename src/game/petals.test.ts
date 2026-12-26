@@ -16,6 +16,7 @@ import { hallDoorsThrough } from './hallView.ts';
 import { HALL, left } from './hall.ts';
 import type { SlideStage } from './w7Slide.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
+import type { SunRow } from './sunLeaves.ts';
 import { busiestScreen, clumpExtras, isPetal, PER_SCREEN, petalGaps, rowExtras } from './petals.ts';
 
 // (the game's stages, as a browser builds them: protoStage.ts protoStageEnabled reads `location`)
@@ -58,12 +59,24 @@ test('the rules themselves: a crowded screen, a row and a petal below a jump are
   assert.equal(clumpExtras([p(1, 0, 0), p(2, 90, 0)]).size, 0);
 });
 
+/** 8-1's petals lie on its leaves (sunLeaves.ts LeafRow.petal), and at every tree he goes the low way or the high one: only those of the way he goes count, and of all the ways through the level the one with the longest
+ *  bare stretch. The petal beside a vine is for who leans, and never sure */
+function barest(st: GeneratedStage, row: SunRow): Array<{ x: number; y: number }> {
+  let out: Array<{ x: number; y: number }> = [], most = -1;
+  const mine = (i: number, way: 'on' | 'up') => row.leaves.filter((l) => l.of === i && l.way === way), go = (i: number, has: Array<{ x: number; y: number }>): void => {
+    if (i === row.trees.length) { const g = petalGaps(st, has, 0)[0], far = g[1] - g[0]; if (far > most) { most = far; out = has; } return; }
+    const ways = (['on', 'up'] as const).map((w) => mine(i, w)).filter((l) => l.length); for (const l of ways.length ? ways : [[]]) go(i + 1, [...has, ...l.filter((q) => q.petal)]);
+  };
+  go(0, row.leaves.filter((l) => l.petal && !l.way)); return out;
+}
+
 /**
  * The petals he meets on his way, also those a level's own pieces hold and the stage's list has not: what lay in the rock of a hall that falls where he dug, where it comes out (dugView.ts); a Golem's hall's
  * own (hall.ts HallRow: hanging there, over the piece he comes in on, or the slalom of its rides: in the middle of each shaft); the petals of Matt's slide, all down the chute (its stretch in the level's x)
  */
 function met(st: GeneratedStage): Array<{ x: number; y: number }> {
   const s = dugView(st), out: Array<{ x: number; y: number }> = s.collectibles.filter((c) => isPetal(c, s));
+  if (st.sun) out.push(...barest(st, st.sun.row));
   for (const h of s.golemHalls ?? []) {
     for (const [x, y] of h.petals ?? []) out.push({ x: h.x + x, y: h.y + y });
     if (h.petal || h.open) h.cols.forEach((_c, i) => out.push({ x: h.x + left(i) + HALL.piece / 2, y: h.y }));
@@ -92,4 +105,11 @@ test('spread out (Matt, 2026-10-30): the long petal-free stretches are few; ever
     for (const g of petalGaps(st, met(st))) if (way(g) > 2 * 840 + 400) long.push(`${l.id}: ${Math.round(way(g))} px from ${Math.round(g[0])}`);
   }
   assert.deepEqual(long, []);
+});
+
+test('planted: 8-1: who goes low at every tree but one, and high there, where the high way has no petal, is asked too; and a level whose way out has none is red', () => {
+  const st = generateStage({ ...levels.find((l) => l.id === '8-1')!, unlocked: true }, 'normal'), row = st.sun!.row, far = (r: SunRow) => { const g = petalGaps(st, barest(st, r), 0)[0]; return g[1] - g[0]; }, LONG = 2 * 840 + 400;
+  assert.ok(far(row) <= LONG, `${far(row)}`);
+  const no = (which: (l: SunRow['leaves'][number]) => boolean): SunRow => ({ ...row, leaves: row.leaves.map((l) => (which(l) ? { ...l, petal: undefined } : l)) });
+  assert.ok(far(no((l) => !!l.lamp || !!l.kept)) > LONG, 'nothing on the way out'); assert.ok(far(no((l) => l.way === 'up')) > LONG, 'nothing on any high way');
 });

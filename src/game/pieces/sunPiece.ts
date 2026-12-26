@@ -4,12 +4,9 @@
  */
 import { sound } from '../audio.ts';
 import { FreshThumb } from '../freshThumb.ts';
-import { vineTile } from '../castArt.ts';
 import { CROWN, crownReady, drawBranches, drawCrown, drawTrunk, drawUnderwood, SHADE, SUNNY, trunksOf } from '../crownArt.ts';
 import { drawHollow, drawLedge, hollowReady } from '../hollowArt.ts';
 import { budReady, drawBud, drawGreatLeaf, drawGreatStalk, drawSmallBird, greatLeafReady, growLeaves, smallBirdReady, layStalk, leafCell, type Grown } from '../greatLeafArt.ts';
-import { layRope } from '../ropeArt.ts';
-import { drawLeafPiece } from '../leafSprites.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { Carried, Sun, SUN, type LastSun, type SunRow } from '../sunLeaves.ts';
 import type { Collectible, Platform } from '../types.ts';
@@ -92,7 +89,7 @@ export class SunPiece implements StagePiece {
       sound.playBounce(); this.say('leaps', host, this.stood); this.sprung = { leaf: this.stood, t: host.t, x: p.x, y: S.leaves[this.stood].row.y };
     }
     const over = p.grounded || p.vy < -620 ? -1 : S.leaves.findIndex((l) => l.is === 'folds' && Math.abs(p.x - l.row.x) < (l.row.w ?? SUN.wide) / 2 + 6 && p.y <= l.row.y + 4 && p.y > l.row.y - 210);
-    const own = trees[S.tree], /* (the last way's ground ends under this bough) */ foot = Math.max(own.y, trees[S.tree - 1]?.ground ?? 0), bough = this.bough(host, S.tree), /* (he stepped back along it: he is on it all the same) */ onIt = on < 0 && p.grounded && !!bough && p.x > bough.x0 - 10 && p.x < bough.x1 + 10 && Math.abs(p.y - own.y) < 8, home = onIt || on < 0 && own.throws && p.x > own.x - 135 && p.x < trees[S.tree + 1].x + 40 && p.y < own.ground! + 8 && p.y > own.y - 260 ? true : on < 0 && p.x > own.x - (own.w ?? 150) / 2 - 60 && p.x < own.x + (foot > own.y ? SUN.past + 20 : (own.w ?? 150) / 2 + 60) && p.y < foot + 8 && p.y > own.y - 260;
+    const own = trees[S.tree], /* (the last way's ground ends under this bough) */ foot = Math.max(own.y, trees[S.tree - 1]?.ground ?? 0), bough = this.bough(host, S.tree), /* (he stepped back along it: he is on it all the same) */ onIt = /* (all of the ground he starts on, its low bank too) */ (!S.tree && on < 0 && p.grounded && p.x < own.x + 85) || on < 0 && p.grounded && !!bough && p.x > bough.x0 - 10 && p.x < bough.x1 + 10 && Math.abs(p.y - own.y) < 8, home = onIt || on < 0 && own.throws && p.x > own.x - 135 && p.x < trees[S.tree + 1].x + 40 && p.y < own.ground! + 8 && p.y > own.y - 260 ? true : on < 0 && p.x > own.x - (own.w ?? 150) / 2 - 60 && p.x < own.x + (foot > own.y ? SUN.past + 20 : (own.w ?? 150) / 2 + 60) && p.y < foot + 8 && p.y > own.y - 260;
     S.on = on;
     // (a thumb still down from before he fell moves neither him nor the shadow)
     S.step(dt, !this.fresh.holds() && (!!host.steer || p.vy < -100), over, home || (on < 0 && own.vine && Math.abs(p.x - own.vine.x) < 70 && p.y > own.vine.top - 120 && p.y < own.vine.bottom ? 'vine' : false));
@@ -393,12 +390,6 @@ export class SunPiece implements StagePiece {
   /** a gold rim along every bough the sun is on, and light at his back */
   private drawRims(ctx: CanvasRenderingContext2D, host: PieceHost): void {
     const S = this.sun, v = host.view, p = host.player, warm: number[] = []; if (S.last && this.up_ > 0.7) return;
-    // (its vines hang from high up in the trees)
-    const tile = vineTile(); for (const t of S.row.trees) if (t.vine && tile && Math.abs(t.vine.x - v.x - v.w / 2) < v.w / 2 + 40 && t.vine.top > v.y) {
-      layRope(ctx, tile.src, [[t.vine.x + 6, v.y - 30], [t.vine.x - 3, (v.y + t.vine.top) / 2], [t.vine.x, t.vine.top + 40]], 14, tile.tile);
-      // (and its leaves grow smaller and fewer over where he can climb to, till it is bare: DIRECT-58, a leafy vine with a rope on it)
-      for (let i = 0, y = t.vine.top - 18; i < 9; y -= 24 + i * 5, i++) { const s = i % 2 ? 1 : -1; drawLeafPiece(ctx, i % 2 ? 'green_A02_3' : 'green_A01_3', t.vine.x + s * (12 - i * 0.5), y, 25 - i * 1.7, 0, { rot: -s * (0.7 + (i % 3) * 0.12) }); }
-    }
     ctx.save(); ctx.strokeStyle = 'rgba(255, 222, 120, 0.95)'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath();
     for (const q of host.platforms) { if (q.broken || q.y < v.y || q.y > v.y + v.h || q.x > v.x + v.w || q.x + q.width < v.x || q.art === 'kit') continue; const x0 = Math.max(q.x + 4, S.edge(q.y), v.x - 10), x1 = Math.min(q.x + q.width - 4, v.x + v.w + 10); if (x1 > x0) { ctx.moveTo(x0, q.y + 1); ctx.lineTo(x1, q.y + 1); warm.push(q.x, q.y, q.width, q.height); } }
     ctx.save(); ctx.globalCompositeOperation = 'overlay'; ctx.fillStyle = 'rgba(255, 150, 24, 0.85)'; this.sunny(ctx, v); for (let i = 0; i < warm.length; i += 4) ctx.fillRect(warm[i], warm[i + 1], warm[i + 2], Math.min(warm[i + 3], v.y + v.h - warm[i + 1])); ctx.restore(); ctx.beginPath(); for (let i = 0; i < warm.length; i += 4) { ctx.moveTo(Math.max(warm[i] + 4, S.edge(warm[i + 1])), warm[i + 1] + 1); ctx.lineTo(Math.min(warm[i] + warm[i + 2] - 4, v.x + v.w + 10), warm[i + 1] + 1); }
