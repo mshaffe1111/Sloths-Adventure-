@@ -3,6 +3,7 @@
  *   the sock   on hot ground he is in it, up to his middle: he hops along on one leg, nothing warms him, and his jump is low. On cool ground he is out of it, and has it in his hand
  *   the stick  he flicks up and leaves his thumb there: he comes down on it and bounces, higher each time (HANDS2.bounces). He lifts, and it ends. While he has it no leaf opens
  *   the lid    a coal that rolls at him hops off it and goes home. Without it the coal takes him along, back the way he came (never a heart), and whatever lies loose with him
+  *   the hot floor (HoardRow.hot) asks for the sock: without it he is a little way in, yelps, sits down, and trots back where he came from. No heart, whatever he holds is still his
  * The stick is a STAND-IN until 9-1's own is built. Pure of drawing and of sound; names no level.
  */
 import { HANDS2, type HoardRow, type TwoHands } from './twoHands.ts';
@@ -10,7 +11,7 @@ import { HANDS2, type HoardRow, type TwoHands } from './twoHands.ts';
 export interface ToolHim { x: number; y: number; vx: number; vy: number; facing: 1 | -1; grounded: boolean; climbing: boolean; steer: -1 | 0 | 1; /** his thumb is left up after a flick */ flick: boolean }
 export interface Coal { x: number; y: number; vx: number; vy: number; turn: number; /** off the lid: on its way home */ home: boolean; row: number }
 export interface ToolStep { vx?: number; vy?: number; /** his thumb does nothing */ limp?: true }
-export type ToolEvent = 'in' | 'outOf' | 'sockHops' | 'bounces' | 'coal' | 'bump' | 'clang' | 'fizz';
+export type ToolEvent = 'in' | 'outOf' | 'sockHops' | 'bounces' | 'coal' | 'bump' | 'clang' | 'fizz' | 'yelps' | 'trots';
 
 export class HoardTools {
   /** he is in the sock */
@@ -24,12 +25,17 @@ export class HoardTools {
   /** a coal has him: so long still (s), and which way */
   private back = 0;
   private way: 1 | -1 = -1;
+  /** on the hot floor without the sock: the side he came from (0: he is not on it); how long he still sits (s); he trots back */
+  side: -1 | 0 | 1 = 0;
+  sits = 0;
+  private fell = 0;
+  trots = false;
   readonly count = { hops: 0, bounces: 0, bumps: 0, clangs: 0 };
   constructor(private readonly row: HoardRow, private readonly hands: TwoHands, private readonly floor: (x: number, y: number) => number) { this.next = (row.coals ?? []).map((c) => c.every * 0.5); }
   has(kind: 'lid' | 'stick' | 'sock') { return this.hands.held.some((i) => this.hands.things[i].kind === kind); }
   /** no leaf opens over him */
-  get noLeaf() { return this.worn || this.has('stick'); }
-  reset() { this.worn = false; this.bounce = 0; this.back = 0; this.coals.length = 0; }
+  get noLeaf() { return this.worn || this.has('stick') || this.side !== 0; /* (in the hot air it droops: or it would carry him over) */ }
+  reset() { this.side = 0; this.sits = 0; this.trots = false; this.worn = false; this.bounce = 0; this.back = 0; this.coals.length = 0; }
 
   step(dt: number, him: ToolHim, hot: boolean, out: ToolEvent[]): ToolStep {
     const H = HANDS2, does: ToolStep = {};
@@ -41,13 +47,28 @@ export class HoardTools {
       if (him.grounded && him.steer) { does.vy = -H.sockHop; does.vx = him.steer * 285; this.count.hops++; out.push('sockHops'); }
       else if (!him.grounded && him.vy < -H.sockJump) does.vy = -H.sockJump;
     }
+    this.floorIsHot(dt, him, does, out);
     // THE STICK
     if (him.grounded || him.climbing) {
-      if (this.flew && him.grounded && him.flick && !this.worn && this.has('stick') && this.back <= 0) { does.vy = -H.bounces[Math.min(this.bounce, H.bounces.length - 1)]; this.bounce++; this.count.bounces++; out.push('bounces'); } else this.bounce = 0;
+      if (this.flew && him.grounded && him.flick && !this.worn && this.sits <= 0 && !this.trots && this.has('stick') && this.back <= 0) { does.vy = -H.bounces[Math.min(this.bounce, H.bounces.length - 1)]; this.bounce++; this.count.bounces++; out.push('bounces'); } else this.bounce = 0;
       this.flew = false;
     } else { this.flew = true; if (!him.flick && him.vy > 0) this.bounce = 0; }
     this.roll(dt, him, does, out);
     return does;
+  }
+  /** THE HOT FLOOR, and no sock */
+  private floorIsHot(dt: number, him: ToolHim, does: ToolStep, out: ToolEvent[]) {
+    const h = this.row.hot, H = HANDS2;
+    if (!h) return;
+    // (a hop pressed just before he lands leaves the ground in the same step: he was down all the same)
+    const down = him.grounded || (this.fell > 60 && him.vy < 0 && him.y > h.floor - 60);
+    this.fell = him.vy;
+    const on = him.x > h.x0 && him.x < h.x1 && him.y > h.floor - 600 && him.y < h.floor + 8;
+    if (!on || (this.worn && !this.trots)) { if (him.grounded || !on) { this.side = 0; this.trots = false; } if (!this.trots) return; }
+    if (!this.side) this.side = him.x < (h.x0 + h.x1) / 2 ? -1 : 1;
+    if (this.sits > 0) { does.vx = 0; does.limp = true; if ((this.sits -= dt) <= 0) { this.trots = true; out.push('trots'); } return; }
+    if (this.trots) { does.limp = true; does.vx = this.side * H.trots; if (him.grounded) does.vy = -H.trotHop; return; }
+    if (down && (this.side < 0 ? him.x - h.x0 : h.x1 - him.x) > H.deep) { this.sits = H.yelps; does.vx = 0; does.vy = -170; does.limp = true; out.push('yelps'); }
   }
   /** THE COALS, and the lid */
   private roll(dt: number, him: ToolHim, does: ToolStep, out: ToolEvent[]) {

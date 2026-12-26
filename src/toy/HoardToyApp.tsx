@@ -1,13 +1,21 @@
-/** 9-9's BASE IN GRAY AS ONE PAGE (World 9; ENG-W5D; direct/hoardHarness.ts): python3 tools/testlink/build.py --toy w99. One line, gone after five seconds. */
+/** 9-9 IN GRAY AS ONE PAGE (World 9; ENG-W5D; direct/hoardHarness.ts): python3 tools/testlink/build.py --toy w99. One line. */
 import React from 'react';
 import { ToyPage, type Toy } from './ToyPage.tsx';
 import { HOARD_MAP, HOARD_TOY, hoardLayout } from '../game/direct/hoardHarness.ts';
 import type { TwoHandsPiece } from '../game/pieces/twoHandsPiece.ts';
 
+let full = Infinity;
 const TOY: Toy = {
-  id: HOARD_TOY, ways: [['two', 'Two rooms']], lay: (_way, setting) => hoardLayout(setting),
+  id: HOARD_TOY, ways: [['two', 'Which two?']], lay: (_way, setting) => hoardLayout(setting),
   line: "I've only got two hands! Tap: put it down.",
-  gone: (pieces) => ((pieces.find((q) => q.kind === 'twoHands') as unknown as TwoHandsPiece | undefined)?.it.t ?? 0) > 5,
+  // (said as he comes by a third thing with both hands full, once, for five seconds: before that nobody asks)
+  gone: (pieces) => {
+    const it = (pieces.find((q) => q.kind === 'twoHands') as unknown as TwoHandsPiece | undefined)?.it, x = (window as unknown as { __toy?: { engine(): { player: { x: number; y: number } } | null } }).__toy?.engine()?.player;
+    if (!it || it.t < 0.1) { full = Infinity; return false; }
+    if (x && it.held.length > 1 && it.things.some((q) => q.is === 'lies' && Math.abs(q.x - x.x) < 60 && Math.abs(q.y - x.y) < 40)) full = Math.min(full, it.t);
+    return it.t > full + 5;
+  },
+  here: () => full < Infinity,
 };
 (window as unknown as { __route9?: unknown }).__route9 = () => HOARD_MAP;
 /** (sideways the line lay over him in the room below: there it hangs at the top) */

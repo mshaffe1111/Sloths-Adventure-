@@ -40,9 +40,9 @@ test('a tap with something in his hands is no punch; with empty hands it is', ()
 });
 
 test('he takes the key out and runs for the door as it comes down: it is a wall before he is there', () => {
-  for (let at = 1868 - 34; at <= 1868 + 34; at += 4) {
+  for (let at = H99.shape - 34; at <= H99.shape + 34; at += 4) {
     const { r, q } = open(), T = q.it.things;
-    Object.assign(T[0], { is: 'in', shape: 0, x: 1868, y: H99.floor });
+    Object.assign(T[0], { is: 'in', shape: 0, x: H99.shape, y: H99.floor });
     r.p.x = at; r.p.y = H99.floor;
     for (let k = 0; k < 40; k++) r.frame({});
     assert.equal(q.it.open(0), true);
@@ -50,7 +50,7 @@ test('he takes the key out and runs for the door as it comes down: it is a wall 
     r.frame({ punch: true, right: true });
     for (let k = 0; k < 40; k++) r.frame({ right: true });
     // (too far off as the tap counts: it was none, and the door stays open)
-    if (!q.it.held.length) { assert.ok(at > 1880 && q.it.open(0)); continue; }
+    if (!q.it.held.length) { assert.ok(at > H99.shape + 12 && q.it.open(0)); continue; }
     assert.ok(r.p.x < H99.door, `from ${at} he is through, at ${r.p.x.toFixed(0)}`);
   }
 });
@@ -78,15 +78,15 @@ test('24 who run, hop, climb and tap at random for 60 s: no thing in a wall, no 
     let s = seed * 7919, left = 0, no = 0, pad: Record<string, boolean> = {};
     const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
     // (half of them begin half way: under the ledge, with two things out of their places)
-    if (seed % 2) { r.p.x = 2100; r.p.y = H99.floor; const T = q.it.things; Object.assign(T[0], { is: 'in', shape: 0, x: 1868, y: H99.floor }); for (const [k, x] of [[1, 2050], [2, 2200]] as const) Object.assign(T[k], { x, y: H99.floor }); }
+    if (seed % 2) { r.p.x = H99.door + 140; r.p.y = H99.floor; const T = q.it.things; Object.assign(T[0], { is: 'in', shape: 0, x: H99.shape, y: H99.floor }); for (const [k, x] of [[1, H99.door + 90], [2, H99.door + 240]] as const) Object.assign(T[k], { x, y: H99.floor }); }
     for (let k = 0; k < 30 * 60 && !end.won; k++) {
       if (left-- <= 0) { const d = rnd(); left = 4 + Math.floor(rnd() * 40); pad = d < 0.3 ? { left: true } : d < 0.68 ? { right: true } : d < 0.78 ? { down: true } : d < 0.84 ? { up: true } : d < 0.94 ? { right: true, jump: true } : {}; if (pad.jump) pad.press = true; }
       r.frame({ ...pad, ...(rnd() < 0.03 ? { punch: true } : {}) });
       delete pad.press;
-      for (const t of q.it.things) if (t.is === 'lies') assert.ok(t.x > 400 && t.x < 2960 && !(t.y === H99.floor && t.x > H99.step), `${seed}: the ${t.kind} at (${t.x.toFixed(0)}, ${t.y.toFixed(0)})`);
+      for (const t of q.it.things) if (t.is === 'lies') assert.ok(t.x > 400 && t.x < H99.last && !(t.y === H99.floor && t.x > H99.step), `${seed}: the ${t.kind} at (${t.x.toFixed(0)}, ${t.y.toFixed(0)})`);
       const st = r.p.grounded ? q.it.state({ x: r.p.x, y: r.p.y, facing: 1, climbing: false }) : null;
       if (st) no = q.it.plan({ x: r.p.x, y: r.p.y, facing: 1, climbing: false }) ? 0 : no + 1;
-      assert.ok(no < 60, `${seed}: 2 s with no way to the end`);
+      assert.ok(no < 60, `${seed}: 2 s with no way to the end: he at ${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)}; ${q.it.things.map((t) => `${t.kind} ${t.is} ${t.x.toFixed(0)},${t.y.toFixed(0)}`).join(", ")}`);
     }
     for (const w of ['put', 'thrown', 'fits', 'out', 'lost'] as const) sum[w] += q.it.count[w];
     for (const w of ['hops', 'bounces', 'bumps', 'clangs'] as const) tools[w] += q.tools.count[w];
@@ -96,4 +96,45 @@ test('24 who run, hop, climb and tap at random for 60 s: no thing in a wall, no 
     assert.ok(end.won, `${seed}: not out after ${(k / 30).toFixed(0)} s: '${h.last}' at ${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)}; ${q.it.things.map((t) => `${t.kind} ${t.is} ${t.x.toFixed(0)}`).join(', ')}`);
   }
   assert.ok(sum.put > 150 && sum.fits > 3 && sum.out > 5 && tools.hops > 50 && tools.bounces > 5, `they tried it all: ${JSON.stringify({ ...sum, ...tools })}`);
+});
+
+test('THE HOT FLOOR LETS NOBODY OVER BUT IN THE SOCK, from either side, however he hops and glides; he yelps, sits, trots back where he came from, whole, with what he held', () => {
+  for (const from of [-1, 1] as const) for (let seed = 1; seed <= 30; seed++) {
+    const { r, q } = open(), H = H99, hp = r.p.hp;
+    Object.assign(q.it.things[1], { x: from < 0 ? H.hot - 60 : H.cool + 60, y: H.floor });
+    r.stand(from < 0 ? H.hot - 60 : H.cool + 60, H.floor);
+    let s = seed * 7919, yelps = 0, sat = 0;
+    const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }, on = from < 0 ? { right: true } : { left: true };
+    for (let k = 0; k < 30 * 12; k++) {
+      // (a hop now and then, a second in the air, the thumb left up)
+      r.frame({ ...on, jump: seed > 1 && k % 30 < 24, press: seed > 1 && (k % 30 === 0 || rnd() < 0.1) });
+      assert.ok(from < 0 ? r.p.x < H.cool - 60 : r.p.x > H.hot + 60, `${from} ${seed}: over, at ${r.p.x.toFixed(0)}`);
+      if (q.tools.sits > 0) sat++;
+    }
+    yelps = q.told.filter((t) => t.what === 'yelps').length;
+    assert.ok(yelps >= 2 && sat > 20, `${yelps} yelps`);
+    assert.equal(r.p.hp, hp);
+    assert.ok(q.it.held.includes(1) || q.it.things[1].is === 'lies');
+  }
+});
+
+test('... and nothing stays lying on it: what lands there hops off, to his side', () => {
+  for (const x of [H99.hot + 40, H99.hot + 200, 1405, H99.cool - 60]) {
+    const { r, q } = open();
+    r.stand(H99.hot - 120, H99.floor);
+    Object.assign(q.it.things[0], { is: 'falls', x, y: H99.floor - 40, vx: 0, vy: 0 });
+    for (let k = 0; k < 30 * 5; k++) r.frame({});
+    assert.ok(q.it.things[0].is !== 'falls' && q.it.things[0].x < H99.hot, `from ${x} it lies at ${q.it.things[0].x.toFixed(0)}`);
+  }
+});
+
+test('THE ROPE: rolled up there is no way up but the stick; who has stood on the ledge once has a rope for good', () => {
+  const { r, q } = open(), up = () => { for (let k = 0; k < 150 && r.p.y > H99.ledge + 1; k++) r.frame({ up: true }); return r.p.y; }, foot = () => { r.stand(H99.step - 16, H99.floor); for (let k = 0; k < 5; k++) r.frame({}); };
+  Object.assign(q.it.things[0], { is: 'in', shape: 0, x: H99.shape, y: H99.floor });
+  foot();
+  assert.ok(up() > H99.ledge + 100);
+  r.stand(H99.step + 40, H99.ledge); for (let k = 0; k < 30; k++) r.frame({});
+  assert.equal(q.it.made, 1);
+  foot();
+  assert.ok(up() <= H99.ledge + 1, `${r.p.y}`);
 });

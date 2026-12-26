@@ -21,6 +21,10 @@ export interface HoardRow {
   cracks?: ReadonlyArray<{ x0: number; x1: number; floor: number }>;
   /** a coal that rolls out of shape `from` (its thing lies on the hole: none comes) to `to`, along the floor there: `every` s, `v` px/s. It sweeps along what lies loose, and him, unless he holds the lid before him */
   coals?: ReadonlyArray<{ from: number; to: number; every: number; v: number }>;
+  /** a floor so hot that only the sock gets over it: without it he is so far in, sits down, and trots back the way he came (hoardTools.ts). No heart */
+  hot?: { x0: number; x1: number; floor: number };
+  /** ropes rolled up at the top of a ledge: who stands up there lets them down, for good */
+  ropes?: ReadonlyArray<{ x: number; top: number; bottom: number }>;
   /** the rooms as places (hoardWays.ts): with it nobody is locked out, whatever he does */
   map?: HoardMap;
   /** the place he begins in (by its place in the map's list; 0) */
@@ -31,8 +35,13 @@ export interface HoardRow {
 export const HANDS2 = {
   /** he takes up what lies this near (px), and it is his again once he has been this far off */
   takes: 26, away: 54,
-  /** a shape is worked this near (px); one just filled holds its thing so long (s): a tap too many does not undo it */
-  at: 36, keeps: 0.9,
+  /** a shape takes its thing this near (px), so also from him who stands pushing at its door; it is taken out only this near, or he is through the door before it is down. One just filled holds its
+   *  thing so long (s): a tap too many does not undo it */
+  at: 72, out: 36, keeps: 0.9,
+  /** a rope is let down by who stands this near it at its top (px) */
+  rope: 90,
+  /** THE HOT FLOOR without the sock: so far in (px) he sits down with a yelp, so long (s), then he trots back, so fast, in hops so high (px/s) */
+  deep: 230, yelps: 0.8, trots: 300, trotHop: 230, hopsOff: 340,
   /** how it leaves his hand (px, px/s) */
   ahead: 24, vx: 70, vy: -170, g: 1500,
   /** a hand opens once he has climbed this far (px) */
@@ -51,7 +60,7 @@ export const HANDS2 = {
 } as const;
 export interface Thing { kind: ThingKind; x: number; y: number; vx: number; vy: number; is: 'lies' | 'held' | 'falls' | 'in' | 'lost'; /** which shape it is in */ shape: number; /** he may take it up */ free: boolean; t: number }
 export interface HandsHim { x: number; y: number; facing: 1 | -1; climbing: boolean }
-export type HandsEvent = { what: 'takes' | 'puts' | 'throws' | 'lands' | 'fits' | 'out' | 'lost' | 'home' | 'calls'; thing: number } | { what: 'opens' | 'shuts'; door: number };
+export type HandsEvent = { what: 'takes' | 'puts' | 'throws' | 'lands' | 'fits' | 'out' | 'lost' | 'home' | 'calls'; thing: number } | { what: 'opens' | 'shuts'; door: number } | { what: 'rope'; rope: number };
 
 export class TwoHands {
   t = 0;
@@ -64,6 +73,10 @@ export class TwoHands {
   private noWay = 0;
   private lastState = '';
   private closed = false;
+  /** the ropes that hang, a bit each */
+  made = 0;
+  /** the side of the hot floor he would trot back to */
+  hotSide: -1 | 1 = -1;
   readonly count = { taken: 0, put: 0, thrown: 0, fits: 0, out: 0, lost: 0 };
   /** `wall`: how far a thing gets that goes from x to `to` at height y (a tall solid or a shut door stops it). `floor`: the top of the first floor under (x, y) that a thing lies on, or Infinity */
   constructor(readonly row: HoardRow, private readonly floor: (x: number, y: number) => number, private readonly wall: (x: number, to: number, y: number) => number = (_x, to) => to) {
@@ -73,13 +86,13 @@ export class TwoHands {
   filled(shape: number) { return this.things.findIndex((q) => q.is === 'in' && q.shape === shape); }
   open(door: number) { return this.row.doors[door].by.every((k) => this.filled(k) >= 0); }
   /** the shape he stands at, or -1 */
-  near(him: HandsHim) { let best = -1, d: number = HANDS2.at; this.row.shapes.forEach((s, k) => { const q = Math.abs(s.x - him.x); if (q < d && Math.abs(s.floor - him.y) < 40) { d = q; best = k; } }); return best; }
+  near(him: HandsHim, within: number = HANDS2.out) { let best = -1, d = within; this.row.shapes.forEach((s, k) => { const q = Math.abs(s.x - him.x); if (q < d && Math.abs(s.floor - him.y) < 40) { d = q; best = k; } }); return best; }
   /** where everything is, for hoardWays; null: somewhere between two places */
   state(him: HandsHim): State | null {
     const m = this.row.map;
     if (!m || him.climbing) return null;
     const at = this.things.map((q) => (q.is === 'held' ? HAND : q.is === 'in' ? IN + q.shape : q.is === 'lies' ? placeOf(m, q.x, q.y) : NaN)), h = placeOf(m, him.x, him.y);
-    return h < 0 || at.some((q) => q !== q || q === undefined) ? null : { him: h, at: at.map((q, i) => (q === -1 && this.things[i].is !== 'held' ? -9 : q)), held: [...this.held] };
+    return h < 0 || at.some((q) => q !== q || q === undefined) ? null : { him: h, at: at.map((q, i) => (q === -1 && this.things[i].is !== 'held' ? -9 : q)), held: [...this.held], made: this.made };
   }
   /** the shortest way to the end from here, in moves (the hands that play it read it, tools/testlink/w99hand.mjs) */
   plan(him: HandsHim): Move[] | null { const s = this.state(him); return s && this.row.map ? wayOut(this.row, this.row.map, s) : null; }
@@ -88,7 +101,7 @@ export class TwoHands {
     const s = this.state(him), m = this.row.map!;
     if (!s) return;
     const k = JSON.stringify(s);
-    if (k !== this.lastState) { this.lastState = k; this.noWay = 0; this.closed = !wayOut(this.row, m, s); }
+    if (k !== this.lastState) { this.lastState = k; this.closed = !wayOut(this.row, m, s); if (!this.closed) this.noWay = 0; }
     if (!this.closed || (this.noWay += dt) < HANDS2.noWay) return;
     for (const i of comesHome(this.row, m, s, this.row.things.map((q) => placeOf(m, q.x, q.floor)))) { Object.assign(this.things[i], { is: 'lost', shape: -1, t: 0.4 }); this.count.lost++; out.push({ what: 'calls', thing: i }); }
     this.noWay = 0;
@@ -98,8 +111,8 @@ export class TwoHands {
     Object.assign(this.things[i], { is: 'falls', x: this.wall(him.x, him.x + him.facing * ahead, him.y - 26), y: him.y - 26, vx, vy, free: false });
   }
   /** a tap. Null: none of this rule's business */
-  tap(him: HandsHim): HandsEvent[] | null {
-    const k = him.climbing ? -1 : this.near(him);
+  tap(him: HandsHim, /** this he does not put down here (the sock he is in) */ keeps?: ThingKind): HandsEvent[] | null {
+    const k = him.climbing ? -1 : this.near(him, HANDS2.at);
     if (k >= 0) {
       const inIt = this.filled(k), mine = this.held.find((i) => this.things[i].kind === this.row.shapes[k].kind), s = this.row.shapes[k];
       if (inIt < 0 && mine !== undefined) {
@@ -109,10 +122,10 @@ export class TwoHands {
         return [{ what: 'fits', thing: mine }];
       }
       if (inIt >= 0 && this.t < this.things[inIt].t) return [];
-      if (inIt >= 0 && this.held.length < 2) { Object.assign(this.things[inIt], { is: 'held', shape: -1 }); this.held.push(inIt); this.count.out++; return [{ what: 'out', thing: inIt }]; }
+      if (inIt >= 0 && this.near(him) === k && this.held.length < 2) { Object.assign(this.things[inIt], { is: 'held', shape: -1 }); this.held.push(inIt); this.count.out++; return [{ what: 'out', thing: inIt }]; }
     }
-    const last = this.held.at(-1);
-    if (last === undefined) return null;
+    const last = this.held.filter((i) => this.things[i].kind !== keeps).at(-1);
+    if (last === undefined) return this.held.length ? [] : null;
     this.drop(last, him, HANDS2.ahead, him.facing * HANDS2.vx, HANDS2.vy);
     this.count.put++;
     return [{ what: 'puts', thing: last }];
@@ -130,12 +143,16 @@ export class TwoHands {
         const crack = this.row.cracks?.some((c) => q.x > c.x0 && q.x < c.x1 && Math.abs(c.floor - f) < 2 && y >= f);
         if (crack || (f === Infinity && q.vy > 900)) { Object.assign(q, { is: 'lost', t: H.home }); this.count.lost++; out.push({ what: 'lost', thing: i }); return; }
         q.y = y;
+        // (the hot floor is too hot for a thing as well: it hops off, to the side he goes back to. A sock out there and he without it: nobody would ever fetch it)
+        const h = this.row.hot;
+        if (y >= f && h && Math.abs(f - h.floor) < 4 && q.x > h.x0 - 24 && q.x < h.x1 + 24) { Object.assign(q, { y: f, vx: this.hotSide * H.hopsOff, vy: -H.trotHop, free: false }); return; }
         if (y >= f) { Object.assign(q, { y: f, vx: 0, vy: 0, is: 'lies' }); out.push({ what: 'lands', thing: i }); }
       } else if (q.is === 'lost' && (q.t -= dt) <= 0) { const h = this.row.things[i]; Object.assign(q, { is: 'lies', x: h.x, y: h.floor, free: true }); out.push({ what: 'home', thing: i }); }
       const d = Math.max(Math.abs(q.x - him.x), Math.abs(q.y - him.y));
       if (!q.free && q.is !== 'in' && q.is !== 'held' && d > H.away) q.free = true;
       if (q.is === 'lies' && q.free && this.held.length < 2 && !him.climbing && Math.abs(q.x - him.x) < H.takes && Math.abs(q.y - him.y) < 30) { q.is = 'held'; this.held.push(i); this.count.taken++; out.push({ what: 'takes', thing: i }); }
     });
+    this.row.ropes?.forEach((r, k) => { if (!(this.made & (1 << k)) && !him.climbing && Math.abs(him.y - r.top) < 4 && Math.abs(him.x - r.x) < H.rope) { this.made |= 1 << k; out.push({ what: 'rope', rope: k }); } });
     if (this.row.map) this.rescue(dt, him, out);
     this.row.doors.forEach((_d, k) => { const o = this.open(k); if (o !== this.was[k]) { this.was[k] = o; if (!o) for (const q of this.things) if ((q.is === 'lies' || q.is === 'falls') && Math.abs(q.x - this.row.doors[k].x) < H.door / 2 + 16 && q.y <= this.row.doors[k].floor + 2 && q.y > this.row.doors[k].top) q.x = this.row.doors[k].x + (him.x < this.row.doors[k].x ? -1 : 1) * (H.door / 2 + 18); out.push({ what: o ? 'opens' : 'shuts', door: k }); } });
     return out;
