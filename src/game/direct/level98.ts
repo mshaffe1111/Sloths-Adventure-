@@ -56,7 +56,7 @@ export function level98(_s: Setting, way: Way98 = 'whole'): DirectLayout {
   const vineL = (y: number): Floor[] => [solid(0, 70, y, 14), storey(70, 500, y)], vineR = (y: number): Floor[] => [solid(430, 500, y, 14), storey(0, 430, y)];
   const right = (y: number) => solid(410, 500, y - UP, UP), left = (y: number) => solid(0, 90, y - UP, UP), vine = (x: number, top: number, bottom: number) => at({ x, top, bottom });
   return {
-    width: WIDE, height: F + 200, spawn: way === 'whole' ? { x: 110, floor: F } : { x: k.x, floor: k.floor }, exit: { x: DOOR, floor: LAST }, gray: 'night',
+    flagsMet: true, width: WIDE, height: F + 200, spawn: way === 'whole' ? { x: 110, floor: F } : { x: k.x, floor: k.floor }, exit: { x: DOOR, floor: LAST }, gray: 'night',
     room: { x0: X0, x1: X1, land: LAND, in: { to: X0 + 30, floor: F, x0: 0, over: 420 }, out: { from: X0 + 464, floor: LAST, x1: DOOR + 134 } },
     beats: [{
       name: 'the thread', x0: 0, x1: WIDE,
@@ -92,6 +92,15 @@ export function level98(_s: Setting, way: Way98 = 'whole'): DirectLayout {
         // (the last floor: he comes up at the left; a hop for it to do, the ring, and the way out behind it)
         storey(114, 500, LAST), solid(346, 370, LAST - 56, 56), solid(440, 500, top, LAST - 170 - top),
       ],
+      // (on his way, behind the gates he has opened, up the vines; never by a lamp that hangs high: his hop there has no other reason, and that is the question)
+      petals: [
+        { x: 380, floor: F, n: 3, apart: 180 },
+        ...([[320, BACK], [170, BACK], [230, FIRST], [300, TURN], [190, REST], [360, REST], [330, OVER], [390, OVER], [420, UNDER], [230, RUN], [200, RUN2], [420, RUN2], [330, RUN3], [80, RUN3], [190, RUN4], [440, RUN4], [560, LAST], [640, LAST]] as const).map(([x, floor]) => ({ x: X0 + x, floor, n: 1 })),
+        ...([[34, HOP + 60], [466, CORDS + 130], [34, ROW + 130], [462, THROW + 130], [466, SHAFT + 130], [466, SLIDE + 130], [34, SLIDE2 + 130], [466, ROUND + 130], [38, UNDER + 130], [462, STAIR + 130]] as const).map(([x, floor]) => ({ x: X0 + x, floor, n: 1 })),
+        { x: X0 + 40, floor: REST + 170, n: 1 }, { x: X0 + 57, floor: LAST + 250, n: 1 },
+      ],
+      // (three of his knots are flags too: closed and opened again, the game begins there)
+      flags: way === 'whole' ? [KNOTS[6], KNOTS[10], KNOTS[13]].map((q) => ({ ...q, own: true as const })) : [],
       behind: {
         knots: KNOTS,
         lanterns: NAMES.map((n) => { const l: BehindRow['lanterns'][number] = at(LAMPS[n]); return l.rides ? { ...l, rides: { ...l.rides, x1: X0 + l.rides.x1 } } : l; }),
@@ -101,7 +110,7 @@ export function level98(_s: Setting, way: Way98 = 'whole'): DirectLayout {
           { x: 406, top: THROW + 14, floor: ROW, by: by('one', 'other') }, { x: 424, top: SLIDE + 14, floor: OVER, by: by('climb1', 'climb2', 'climb3') }, { x: 94, top: SLIDE2 + 14, floor: SLIDE, by: by('rides') }, { x: 406, top: ROUND + 14, floor: SLIDE2, by: by('rides1', 'rides2') }, { x: 94, top: UNDER + 14, floor: ROUND, by: by('wicks') }, { x: 392, top: DEEP + T, floor: UNDER, by: by('dead') },
           { x: 380, top: LAST + T, floor: ALL, by: by('run1', 'run2', 'run3', 'run4') }, { x: 264, top: LAST - 170, floor: LAST, by: by('first', 'flown') }, { x: 450, top: LAST - 170, floor: LAST, by: [], out: true as const },
         ].map(at),
-        rings: [{ x: 377, floor: ROW, side: 1 as const }, { x: 421, floor: LAST, side: 1 as const, last: true as const }].map(at),
+        rings: [{ x: 377, floor: ROW, side: 1 as const }, { x: 421, floor: LAST, side: 1 as const, last: true as const }, /* (here he needs it: without it, it is on him as the gate goes up) */ { x: 234, floor: LAST, side: 1 as const }].map(at),
         boards: [{ x: 150, floor: THROW, half: 92, throws: TOSS + 60 }, { x: 145, floor: ALL, half: 88, throws: TOSS + 70 }].map(at),
         lies: { x0: 300, x1: X0 + 50, floor: F },
         cloth: { x: DOOR, floor: LAST },

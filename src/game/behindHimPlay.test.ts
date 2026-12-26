@@ -204,3 +204,41 @@ test('a row that cannot be played is said', () => {
   assert.equal(behindFaults({ ...row, gates: [{ x: 0, top: 0, floor: 200, by: [99] }] }).length, 1);
   assert.equal(behindFaults({ ...row, lanterns: [...row.lanterns, { x: row.knots[1].x + 20, y: row.knots[1].floor - 40 }] }).length, 1);
 });
+
+test('PETALS: most of them lie on the way itself, and none by a lamp that hangs high', () => {
+  const { r, q } = open('whole', 'normal'), P = (r.e as unknown as { collectibles: Array<{ type: string; x: number; y: number }> }).collectibles.filter((c) => c.type === 'flower');
+  assert.ok(P.length >= 28, `${P.length}`);
+  for (const p of P) for (const [n, l] of q.row.lanterns.entries()) if (l.near && !l.cord) assert.ok(Math.abs(p.x - l.x) > l.near + 24 || Math.abs(p.y - l.y) > 80, `a petal at ${p.x - S98.x0}, ${p.y} by lamp ${n}`);
+  const h = hand98(r.e, behindRoute('whole'), 'late', 1);
+  for (let k = 0; k < 30 * 150 && !q.it.stays; k++) r.frame(h.pad());
+  assert.ok(r.p.fruitsCollected !== undefined);
+  const got = (r.e as unknown as { liveStats(): { floraCollected: number; floraTotal: number } }).liveStats();
+  assert.ok(got.floraCollected >= (got.floraTotal - 2) * 0.85, `${got.floraCollected} of ${got.floraTotal} without looking for any`);
+});
+
+test('A FLAG IS A KNOT: opened again at one of them, he has it, and the way goes on from there', () => {
+  const { r, q } = open('whole', 'normal'), F = (r.e as unknown as { currentStage: { checkpoints: Array<{ x: number; y: number }> } }).currentStage.checkpoints;
+  assert.equal(F.length, 3);
+  for (const f of F) {
+    r.stand(f.x, f.y);
+    for (let k = 0; k < 90; k++) r.frame({});
+    assert.deepEqual([q.it.home.x, q.it.home.floor, q.it.count.zings, Math.round(r.p.y)], [f.x, f.y, 0, f.y]);
+  }
+});
+
+test('HOLDING HELPS, once before the end: at the gate over the last seesaw it is on him as the gate goes up; with the ring in his paws he has the time of a slow child', () => {
+  const secs = (holds: boolean) => {
+    const { r, q } = open('all', 'normal'), h = hand98(r.e, behindRoute('all'), 'late', 1), g = q.row.gates.findIndex((x) => !x.out && x.floor === S98.last);
+    let opened = -1;
+    for (let k = 0; k < 900; k++) {
+      const there = Math.abs(r.p.x - q.row.gates[g].x) < 34 && r.p.y === S98.last;
+      r.frame(there ? (holds && q.up[g] < 1 ? { right: true } : {}) : h.pad());
+      if (opened < 0 && q.up[g] >= 1) opened = k;
+      if (opened >= 0 && (q.it.count.zings || k > opened + 90)) return (k - opened) / 30;
+    }
+    return -1;
+  };
+  const free = secs(false), held = secs(true);
+  assert.ok(free >= 0 && free < 0.8, `without: ${free.toFixed(2)} s`);
+  assert.ok(held > free + 0.3, `with it: ${held.toFixed(2)} s`);
+});
