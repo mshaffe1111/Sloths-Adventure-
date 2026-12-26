@@ -2,7 +2,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import './headlessDom.ts';
-import { SLEEP_TOY, sleepLayout, TREE } from './direct/sleepwalkHarness.ts';
+import { SLEEP_TOY, sleepLayout, sleepPainted, TREE } from './direct/sleepwalkHarness.ts';
+import { layDirect } from './direct/lay.ts';
+import { threadFixtureLevel } from './threadFixtureStage.ts';
+import { CLIMB_CLEAR } from './vineTop.ts';
 import { GROUND, GroundWalk } from './sleepGround.ts';
 import { Sleepwalk, type Him } from './sleepwalk.ts';
 
@@ -36,6 +39,20 @@ const level = () => { const t = chairToy(SLEEP_TOY, (s) => sleepLayout('level', 
 test('he begins up in the empty tree and comes down the liana past every floor, on to the ground', () => {
   const { t, q, wait } = level(), top = q.tree.run.row.nest.y; assert.equal(t.p.y, top); assert.equal(q.run, q.tree.run); assert.equal(q.run.walkers.length, 0);
   wait(2, { right: true }); assert.equal(t.p.y, top, 'the bough holds him at its end'); let hung = 0; for (let k = 0; k < 150 && q.run !== q.land_; k++) { t.frame({ down: true }); if (t.p.climbing) hung++; } wait(1); assert.ok(hung > 60); assert.equal(q.run, q.land_); assert.equal(t.p.y, q.land_.row.ground!.home.y);
+});
+test('the liana hangs clear in front of the bough he comes from, in gray and in paint: on no wood; wherever he stands on it a pull down takes it, or she sends him further out', () => {
+  for (const lay of [sleepLayout, sleepPainted]) {
+    const L = lay('level', 'normal'), S = layDirect(threadFixtureLevel(SLEEP_TOY), L, 'normal'), v = S.vines.find((q) => q.vineType === 'tree_climb')!, end = v.x - CLIMB_CLEAR;
+    assert.ok(S.platforms.some((p) => p.x + p.width === end && p.y === v.topY - 4), 'the bough ends there'); assert.deepEqual(S.platforms.filter((p) => p.y + p.height > v.topY && p.y < v.bottomY && v.x + 21 > p.x && v.x - 21 < p.x + p.width).map((p) => [p.x, p.y]), []);
+    if (lay === sleepPainted) assert.equal(v.hung, end);
+  }
+  let near = 0, far = 0;
+  for (let back = 16; back < 130; back += 6) {
+    const { t, q, wait } = level(), y = t.p.y, e = q.tree.run.row.ends!.find((z) => z.y === y && z.dir > 0)!; Object.assign(t.p, { x: e.x - back, y, vx: 0, vy: 0 }); wait(0.2); let say = ''; const g = q as unknown as { tell: (c: unknown, h: unknown, say: string) => void; draw: (c: unknown, layer: string, h: unknown) => void }, pen: unknown = new Proxy(function () {}, { get: (_t, k) => (k === 'measureText' ? () => ({ width: 10 }) : pen), apply: () => pen, set: () => true }); g.tell = (_c, _h, s) => { say = s; };
+    for (let k = 0; k < 400 && !say; k++) { t.frame({}); for (const layer of ['under', 'world', 'front', 'glow']) g.draw(pen, layer, (t.e as unknown as { pieceHost: unknown }).pieceHost); } assert.ok(say, `at ${back} px she says something`);
+    for (let k = 0; k < 10; k++) t.frame({ down: true }); assert.equal(t.p.climbing, say === 'Pull down. Slide.', `${back} px before the end she says "${say}"`); if (t.p.climbing) near++; else far++;
+  }
+  assert.ok(near >= 5 && far >= 5, `${near} ${far}`);
 });
 test('he goes up with five: she asks, once; he may go out again, and whom he finds then she counts; the bed waits for the others', () => {
   const { t, q, wait } = level(), L = q.land_, h = L.row.ground!.home, put = (x: number, y = h.y) => Object.assign(t.p, { x, y, vx: 0, vy: 0, climbing: false }); put(h.x + 120); wait(0.3); assert.equal(q.run, L);

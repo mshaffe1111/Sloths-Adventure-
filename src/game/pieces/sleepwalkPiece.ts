@@ -2,7 +2,9 @@
 import { FONT_READ } from '../fonts.ts';
 import { sound } from '../audio.ts';
 import { PHYS } from '../physics.ts';
-import { GroundWalk, SMALL } from '../sleepGround.ts';
+import { GroundWalk, LIANA_WIDE, SMALL } from '../sleepGround.ts';
+import { CLIMB_CLEAR } from '../vineTop.ts';
+import { GRAB_REACH } from '../vinePair.ts';
 import { belly, BRIDGE, Sleepwalk, WALK, type Gap, type Walker } from '../sleepwalk.ts';
 import { bedOf, drawDotAsleep, drawFace, drawHammock, drawPale, drawCurled, drawYawn, drawNest, drawNestFront, drawTall, drawPond, drawSleeper, drawThing, drawTree, drawTrunk, loadSleepers, stepsOf, type Pose } from '../sleepArt.ts';
 import { drawDotFrame, flyFrame, warmDot } from '../dotSprite.ts';
@@ -315,7 +317,7 @@ export class SleepwalkPiece implements StagePiece {
     for (const l of this.lights) { const u = l.t / l.secs, x = l.x + (l.tx - l.x) * u, y = l.y + (l.ty - l.y) * u; c.save(); c.globalAlpha = Math.min(1, u * 6, (1 - u) * 6); dot(c, x, y, 7, 'rgba(246,216,96,.45)'); dot(c, x, y, 3.4, '#f0c020'); c.restore(); }
     const z = this.asleep; if (z && z.dozing > SIGN + 1) { const g = z.row.gaps[z.hangs!.gap]; this.tell(c, host, 'Push home. Roll over with it.'); return; }
     // (the way in: to the bough's end, and there down)
-    if (this.lone > SIGN + 1.5 && this.run !== this.land_ && !this.run.hangs) { const e = (this.row.ends ?? []).filter((q) => Math.abs(q.y - host.player.y) < 20 && q.dir > 0)[0], P = host.player; if (e) { const far = e.x - 20 - P.x > 40; this.tell(c, host, far ? 'Out there. Down the liana.' : 'Pull down. Slide.'); } return; }
+    if (this.lone > SIGN + 1.5 && this.run !== this.land_ && !this.run.hangs) { const e = (this.row.ends ?? []).filter((q) => Math.abs(q.y - host.player.y) < 20 && q.dir > 0)[0], P = host.player; if (e) { const far = e.x + CLIMB_CLEAR - P.x >= GRAB_REACH + LIANA_WIDE; this.tell(c, host, far ? 'Out there. Down the liana.' : 'Pull down. Slide.'); } return; }
     // (an opening that wants a wall: lights blink in it from the moment somebody means to go there, and till he stands in it)
     for (const e of this.asks.openings(host.player)) if (Math.abs(e.y - host.player.y) < 230) for (let k = 0; k < 3; k++) { const a = host.t * 2.2 + k * 2.1, x = e.x - 30 * e.dir + Math.cos(a) * 20, y = e.y - 36 + Math.sin(a * 1.3) * 20; c.globalAlpha = 0.45 + 0.55 * Math.abs(Math.sin(host.t * 3 + k)); dot(c, x, y, 8, 'rgba(246,216,96,.5)'); dot(c, x, y, 3.8, '#f0c020'); c.globalAlpha = 1; }
     // (the slow one: first he finds out himself; the next time it comes over him she says it)

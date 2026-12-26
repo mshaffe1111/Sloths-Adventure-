@@ -7,6 +7,8 @@ import { belly, BRIDGE, Sleepwalk, WALK, type Him, type SleepEvent, type SleepRo
 
 /** which of them is the smallest, in the cap too long for it */
 export const SMALL = 2;
+/** the liana he comes down is taken from this much further beside it (px): the bough holds him before its end, and a thumb pulled down a step too soon takes it as well */
+export const LIANA_WIDE = 20;
 export const GROUND = {
   /** homeward they trot: times their pace */ trot: 1.45, /** on their way into the water they do not (times) */ stray: 0.8,
   /** he is as near as this: it is touched (px), running, and standing */ touch: 24, beside: 42,
