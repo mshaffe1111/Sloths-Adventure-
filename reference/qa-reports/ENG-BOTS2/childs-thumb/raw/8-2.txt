@@ -1,0 +1,44 @@
+8-2 normal plain : through 24/24, tries lost 0.3 (most 1), 126 s
+   hops off flower 16 1x; lost at x 11007, awake: back to flower 17 1x; lost at x 11031, awake: back to flower 16 1x
+8-2 normal taught: through 24/24, tries lost 4.5 (most 6), 199 s
+   lost at x 5997, awake: back to flower 3 2x; lost at x 5963, awake: back to flower 6 1x; lost at x 5309, awake: back to flower 2 7x; lost at x 5987, awake: back to flower 3 1x; lost at x 5983, awake: back to flower 6 2x; lost at x 12048, awake: back to flower 18 1x; lost at x 13655, awake: back to flower 20 1x; lost at x 5998, awake: back to flower 3 1x; lost at x 5997, awake: back to flower 6 1x; lost at x 12038, awake: back to flower 18 1x; lost at x 5978, awake: back to flower 3 2x; lost at x 5972, awake: back to flower 6 1x; lost at x 6002, awake: back to flower 3 2x; lost at x 5991, awake: back to flower 3 1x; lost at x 5980, awake: back to flower 6 2x; lost at x 5990, awake: back to flower 3 1x; lost at x 5977, awake: back to flower 3 1x; lost at x 5978, awake: back to flower 6 1x; lost at x 5979, awake: back to flower 3 1x; lost at x 5976, awake: back to flower 6 1x; lost at x 11991, awake: back to flower 18 1x; lost at x 6000, awake: back to flower 3 1x; lost at x 13652, awake: back to flower 20 1x; lost at x 5975, awake: back to flower 3 1x; lost at x 13659, awake: back to flower 20 1x; lost at x 6004, awake: back to flower 6 1x; lost at x 13648, awake: back to flower 20 1x; lost at x 5989, awake: back to flower 3 1x; lost at x 13657, awake: back to flower 20 1x; lost at x 5988, awake: back to flower 3 1x
+   normal flower 0: lost 0 of 24 without; taught 48 of 96
+   normal flower 1: lost 0 of 24 without; taught 48 of 96
+8-2 easy plain : through 24/24, tries lost 0.1 (most 1), 131 s
+   hops off flower 14 1x
+8-2 easy taught: through 24/24, tries lost 4.4 (most 6), 204 s
+   lost at x 5312, awake: back to flower 2 7x; lost at x 5958, awake: back to flower 3 1x; lost at x 5975, awake: back to flower 5 1x; lost at x 5988, awake: back to flower 3 1x; lost at x 13649, awake: back to flower 18 1x; lost at x 5999, awake: back to flower 3 1x; lost at x 5992, awake: back to flower 5 1x; lost at x 12028, awake: back to flower 16 1x; lost at x 13651, awake: back to flower 18 1x; lost at x 5309, awake: back to flower 2 4x; lost at x 11988, awake: back to flower 16 1x; lost at x 5980, awake: back to flower 3 1x; lost at x 5993, awake: back to flower 5 2x; lost at x 5991, awake: back to flower 3 2x; lost at x 5971, awake: back to flower 5 1x; lost at x 5966, awake: back to flower 5 1x; lost at x 12038, awake: back to flower 16 1x; lost at x 5967, awake: back to flower 3 1x; lost at x 5984, awake: back to flower 5 1x; lost at x 5975, awake: back to flower 3 1x; lost at x 6001, awake: back to flower 5 1x; lost at x 6006, awake: back to flower 3 1x; lost at x 5979, awake: back to flower 5 2x; lost at x 13655, awake: back to flower 18 1x; lost at x 5969, awake: back to flower 3 2x; lost at x 5989, awake: back to flower 3 1x; lost at x 6009, awake: back to flower 5 1x; lost at x 5981, awake: back to flower 3 1x; lost at x 5964, awake: back to flower 3 1x; lost at x 5986, awake: back to flower 5 1x; lost at x 5957, awake: back to flower 3 1x; lost at x 5987, awake: back to flower 5 1x; lost at x 13648, awake: back to flower 18 1x; lost at x 11989, awake: back to flower 16 1x; lost at x 5978, awake: back to flower 3 1x; lost at x 5993, awake: back to flower 3 1x; lost at x 5979, awake: back to flower 3 1x; lost at x 13654, awake: back to flower 18 1x
+   easy flower 0: lost 0 of 24 without; taught 48 of 96
+   easy flower 1: lost 0 of 24 without; taught 48 of 96
+8-2 normal plain : through 24/24, tries lost 0.3 (most 1), 126 s
+   hops off flower 16 1x; lost at x 11007, awake: back to flower 17 1x; lost at x 11031, awake: back to flower 16 1x
+8-2 normal double: through 24/24, tries lost 1.7 (most 4), 142 s
+   hops off flower 1 4x; hops off flower 11 1x; hops off flower 20 1x; hops off flower 12 1x; hops off flower 10 1x; hops off flower 19 1x; hops off flower 14 1x
+8-2 easy plain : through 24/24, tries lost 0.1 (most 1), 131 s
+   hops off flower 14 1x
+8-2 easy double: through 24/24, tries lost 1.4 (most 4), 153 s
+   hops off flower 12 9x; hops off flower 18 6x; hops off flower 2 16x; lost at x 4882, awake: back to flower 2 1x; hops off flower 3 8x; lost at x 6122, dream: back to flower 3 1x; hops off flower 5 4x; hops off flower 11 9x; hops off flower 1 8x; hops off flower 6 6x; hops off flower 8 13x; hops off flower 13 7x; hops off flower 14 25x; hops off flower 19 11x; hops off flower 10 7x; hops off flower 0 5x; lost at x 4861, awake: back to flower 2 1x; hops off flower 9 12x; hops off flower 16 7x; hops off flower 4 6x; lost at x 4877, awake: back to flower 2 1x; lost at x 4878, awake: back to flower 2 1x; hops off flower 7 10x; lost at x 4880, awake: back to flower 2 1x; hops off flower 17 3x; lost at x 4876, awake: back to flower 2 1x; lost at x 4885, awake: back to flower 2 1x; lost at x 4862, awake: back to flower 2 2x; lost at x 4864, awake: back to flower 2 1x; lost at x 4874, awake: back to flower 2 1x; lost at x 4875, awake: back to flower 2 1x; lost at x 4870, awake: back to flower 2 1x; lost at x 6104, dream: back to flower 3 1x; lost at x 4869, awake: back to flower 2 1x; lost at x 4886, awake: back to flower 2 1x; lost at x 4887, awake: back to flower 2 1x; lost at x 6114, dream: back to flower 3 1x
+   easy flower 0: lost 0 of 24 without; double 5 of 15
+   easy flower 1: lost 0 of 24 without; double 8 of 15
+   easy flower 3: lost 0 of 24 without; double 3 of 20
+8-2 normal plain : through 24/24, tries lost 0.3 (most 1), 126 s
+   hops off flower 16 1x; lost at x 11007, awake: back to flower 17 1x; lost at x 11031, awake: back to flower 16 1x
+8-2 normal again : through 24/24, tries lost 0.7 (most 4), 128 s
+   hops off flower 16 1x; lost at x 11007, awake: back to flower 17 1x; lost at x 11031, awake: back to flower 16 1x
+8-2 normal lies  : through 24/24, tries lost 0.2 (most 2), 164 s
+   hops off flower 15 13x; lost at x 10021, awake: back to flower 14 12x; lost at x 8909, awake: back to flower 7 11x; lost at x 10984, awake: back to flower 17 3x; lost at x 10259, awake: back to flower 16 1x; lost at x 10253, awake: back to flower 16 1x
+   normal the tapir's back: lost 7 of 250 without; again 8 of 8
+8-2 easy plain : through 24/24, tries lost 0.1 (most 1), 131 s
+   hops off flower 14 1x
+8-2 easy again : through 24/24, tries lost 0.1 (most 1), 131 s
+   hops off flower 14 1x
+8-2 easy lies  : through 24/24, tries lost 0.1 (most 1), 169 s
+   lost at x 10021, awake: back to flower 12 9x; lost at x 10255, awake: back to flower 14 1x; lost at x 10246, awake: back to flower 14 1x; lost at x 10984, awake: back to flower 15 2x; lost at x 8909, awake: back to flower 6 9x
+8-2 normal plain : through 24/24, tries lost 0.3 (most 1), 126 s
+   hops off flower 16 1x; lost at x 11007, awake: back to flower 17 1x; lost at x 11031, awake: back to flower 16 1x
+8-2 normal looks : through 24/24, tries lost 0.3 (most 2), 137 s
+   lost at x 11410, awake: back to flower 16 1x
+8-2 easy plain : through 24/24, tries lost 0.1 (most 1), 131 s
+   hops off flower 14 1x
+8-2 easy looks : through 24/24, tries lost 0.1 (most 1), 145 s
+   hops off flower 14 3x; lost at x 11036, awake: back to flower 14 1x; lost at x 11047, awake: back to flower 16 1x; lost at x 11054, awake: back to flower 13 1x; lost at x 11047, awake: back to flower 17 1x; lost at x 11044, awake: back to flower 14 1x; lost at x 11045, awake: back to flower 16 1x

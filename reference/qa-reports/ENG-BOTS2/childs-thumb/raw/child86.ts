@@ -9,7 +9,7 @@ import { chairToy, inPlace } from '../../src/game/direct/chairsToy.ts';
 import { SWOOP_PAINT_TOY, swoopToyLayout } from '../../src/game/direct/swoopHarness.ts';
 import type { SwoopPiece } from '../../src/game/pieces/swoopPiece.ts';
 import type { RealPlay } from '../../src/game/realPlay.ts';
-import { childPlays, type Level, type Sight } from './childThumb.ts';
+import { childPlays, childRun, type Level, type Sight } from './childThumb.ts';
 import { neverLearns } from './swoopPeople.ts';
 
 /** told how to land, he opens so high over a bed (px) */
@@ -39,8 +39,8 @@ export function level86(setting: 'normal' | 'easy', seed: number): Level {
       }
       return { held, lost: q.sentBack, taught };
     },
-    notes: () => q.log.filter((k) => ['thump', 'flank', 'gust', 'woke', 'soft'].includes(k.what)).map((k) => `${k.what} before crown ${q.crests.findIndex((c) => c.x + c.flat[1] + 26 > k.x)}`),
+    notes: () => q.log.filter((k) => ['thump', 'flank', 'gust', 'woke'].includes(k.what)).map((k) => `${k.what} before crown ${q.crests.findIndex((c) => c.x + c.flat[1] + 26 > k.x)}`),
     place: (h) => { const [k, i] = h.split(' '); return `${k === 'crown' ? 'down on' : k === 'swung' ? 'swung up after' : 'thrown up from'} crown ${i.split('.')[0]}`; },
   };
 }
-if (process.argv[1]?.endsWith('child86.ts')) childPlays('8-6', level86, true);
+if (process.argv[1]?.endsWith('child86.ts')) childPlays('8-6', (s, seed, thumb) => childRun(level86(s, seed), thumb), true);

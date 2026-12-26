@@ -63,19 +63,25 @@ export interface Level {
 }
 export interface Catch { place: string; t: number; habits: Habit[]; /** a try lost within 4 s of it */ lost: boolean }
 export interface ChildRun { through: boolean; t: number; lost: number; caught: Catch[]; at: string; notes: readonly string[] }
+/** he sits between the hand and the glass and keeps count: for a level whose hand runs its own loop (child82.ts), or by childRun */
+export class ChildSeat {
+  readonly caught: Catch[] = []; t = 0; lost = 0; private had: string | null = null; private n = 0;
+  constructor(private readonly L: Pick<Level, 'see' | 'place'>, private readonly thumb: ChildThumb) {}
+  /** `plan`: what the hand means to do; back comes what the thumb does (the very same object, if nothing came between) */
+  step(plan: Pad): Pad {
+    const see = this.L.see(), out = this.thumb.pad(plan, see), { caught, t } = this;
+    if (see.held !== null && see.held !== this.had) caught.push({ place: this.L.place(see.held), t, habits: [], lost: false });
+    this.had = see.held;
+    // (what the thumb did goes to the catch it did it after)
+    for (; this.n < this.thumb.did.length; this.n++) { const c = caught.at(-1), h = this.thumb.did[this.n].habit; if (c && t - c.t < 1.5 && !c.habits.includes(h)) c.habits.push(h); }
+    if (see.lost > this.lost) { this.lost = see.lost; const c = caught.at(-1); if (c && t - c.t < 4) c.lost = true; }
+    this.t += DT; return out;
+  }
+}
 /** he plays it to the end, or `cap` s */
 export function childRun(L: Level, thumb: ChildThumb, cap = 420): ChildRun {
-  const caught: Catch[] = []; let t = 0, had: string | null = null, lost = 0, n = 0;
-  for (; t < cap && !L.through(); t += DT) {
-    const see = L.see(), out = thumb.pad(L.plan(), see);
-    if (see.held !== null && see.held !== had) caught.push({ place: L.place(see.held), t, habits: [], lost: false });
-    had = see.held;
-    // (what the thumb did goes to the catch it did it after)
-    for (; n < thumb.did.length; n++) { const c = caught.at(-1); if (c && t - c.t < 1.5 && !c.habits.includes(thumb.did[n].habit)) c.habits.push(thumb.did[n].habit); }
-    if (see.lost > lost) { lost = see.lost; const c = caught.at(-1); if (c && t - c.t < 4) c.lost = true; }
-    L.frame(out);
-  }
-  return { through: L.through(), t, lost, caught, at: L.at(), notes: L.notes?.() ?? [] };
+  const seat = new ChildSeat(L, thumb); while (seat.t < cap && !L.through()) L.frame(seat.step(L.plan()));
+  return { through: L.through(), t: seat.t, lost: seat.lost, caught: seat.caught, at: L.at(), notes: L.notes?.() ?? [] };
 }
 /** one line for each place: how often he was caught there and lost it, without the habit and with it */
 export function childTable(runs: ReadonlyArray<{ habit: Habit | null; run: ChildRun }>): Map<string, Record<string, [number, number]>> {
@@ -83,18 +89,18 @@ export function childTable(runs: ReadonlyArray<{ habit: Habit | null; run: Child
   for (const { habit, run } of runs) for (const c of run.caught) { if (habit && habit !== 'taught' && !c.habits.includes(habit)) continue; /* (what he was taught he does all the way) */ const row = out.get(c.place) ?? {}, q = (row[habit ?? 'plain'] ??= [0, 0]); q[1]++; if (c.lost) q[0]++; out.set(c.place, row); }
   return out;
 }
-/** `n` plays of each habit, and as many without any, printed. `make`: the level anew */
-export function childPlays(name: string, make: (setting: 'normal' | 'easy', seed: number) => Level, glass = false): void {
+/** `n` plays of each habit, and as many without any, printed. `play`: the level anew, to its end */
+export function childPlays(name: string, play: (setting: 'normal' | 'easy', seed: number, thumb: ChildThumb) => ChildRun, glass = false): void {
   const arg = (k: string, d: string) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
   const n = Number(arg('runs', '6')), often = Number(arg('often', '0.2')), settings = arg('setting', 'normal,easy').split(',') as Array<'normal' | 'easy'>, only = arg('habit', 'plain,' + HABITS.join(',')).split(','), first = Number(arg('first', '1'));
   for (const s of settings) {
     const runs: Array<{ habit: Habit | null; run: ChildRun }> = [];
     for (const h of only) {
-      const habit = h === 'plain' ? null : (h as Habit), q = Array.from({ length: n }, (_, k) => childRun(make(s, k + first), new ChildThumb(new Set(habit ? [habit] : []), k + first, s, often, glass)));
+      const habit = h === 'plain' ? null : (h as Habit), q = Array.from({ length: n }, (_, k) => play(s, k + first, new ChildThumb(new Set(habit ? [habit] : []), k + first, s, often, glass)));
       for (const run of q) runs.push({ habit, run });
       const mid = (f: (r: ChildRun) => number) => [...q].map(f).sort((a, b) => a - b)[q.length >> 1];
       console.log(`${name} ${s} ${h.padEnd(6)}: through ${q.filter((r) => r.through).length}/${n}, tries lost ${(q.reduce((a, r) => a + r.lost, 0) / n).toFixed(1)} (most ${Math.max(...q.map((r) => r.lost))}), ${mid((r) => r.t).toFixed(0)} s${q.some((r) => !r.through) ? `; stopped at ${q.filter((r) => !r.through).map((r) => r.at).join(' | ')}` : ''}`);
-      if (habit === 'taught') { const by = new Map<string, number>(); for (const r of q) for (const w of r.notes) by.set(w, (by.get(w) ?? 0) + 1); if (by.size) console.log(`   for nothing: ${[...by].map(([w, c]) => `${w} ${c}x`).join('; ')}`); }
+      { const by = new Map<string, number>(); for (const r of q) for (const w of r.notes) by.set(w, (by.get(w) ?? 0) + 1); if (by.size) console.log(`   ${[...by].map(([w, c]) => `${w} ${c}x`).join('; ')}`); }
     }
     for (const [place, row] of childTable(runs)) { const p = row.plain ?? [0, 0]; const bad = Object.entries(row).filter(([k, [a, b]]) => k !== 'plain' && a > 0 && a / b > p[0] / Math.max(1, p[1]) + 0.1); if (bad.length) console.log(`   ${s} ${place}: lost ${p[0]} of ${p[1]} without; ${bad.map(([k, [a, b]]) => `${k} ${a} of ${b}`).join(', ')}`); }
   }

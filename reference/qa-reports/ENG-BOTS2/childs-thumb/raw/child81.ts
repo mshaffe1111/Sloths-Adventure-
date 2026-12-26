@@ -9,7 +9,7 @@ import { SUN_PAINT_TOY, sunPaintLayout } from '../../src/game/direct/sunHarness.
 import type { SunPiece } from '../../src/game/pieces/sunPiece.ts';
 import type { RealPlay } from '../../src/game/realPlay.ts';
 import { SunHand } from './sunHand.ts';
-import { childPlays, type Level, type Sight } from './childThumb.ts';
+import { childPlays, childRun, type Level, type Sight } from './childThumb.ts';
 
 export function level81(setting: 'normal' | 'easy', seed: number, /** the hand under it: a child's (late, clumsy, looks), or an ordinary grown-up's */ child = true): Level {
   let r!: RealPlay; inPlace('8-1', 1, (q) => { q.useRealInput(undefined, true); q.safe = false; }, () => { r = chairToy(SUN_PAINT_TOY, sunPaintLayout, setting); });
@@ -29,7 +29,7 @@ export function level81(setting: 'normal' | 'easy', seed: number, /** the hand u
       // (taught: he stays till it shakes, sees that 0.3 s late, and jumps, his thumb toward the next leaf over him or before him)
       let taught: Sight['taught'] = null;
       if (i !== on) { on = i; stood = 0; } else stood += 1 / 30; const told_ = l && l.of !== undefined && !l.kept && !l.lamp && S.tree > told && l.of > told;
-      if (told_ && S.leaves[i].is !== 'folds' && Math.abs(stood - PATIENT) < 0.02) vain.push(`leaf ${i} (tree ${l.of}, ${l.way ?? 'both'}, x ${l.x})`);
+      if (told_ && S.leaves[i].is !== 'folds' && Math.abs(stood - PATIENT) < 0.02) vain.push(`never shook: leaf ${i} (tree ${l.of}, ${l.way ?? 'both'}, x ${l.x})`);
       if (stood < PATIENT && l && l.of !== undefined && !l.kept && !l.lamp && S.tree > told && l.of > told) {
         if (S.leaves[i].is !== 'folds') { shook = 0; taught = {}; } else if (++shook >= 9) { const to = L.filter((q) => q.of === l.of && q.way === l.way && (T[l.of! + 1]?.y ?? 0) < T[l.of!].y - 500 ? q.y < l.y - 40 : q.of === l.of && q.way === l.way && q.x > l.x + 20).sort((a, b) => Math.hypot(a.x - l.x, a.y - l.y) - Math.hypot(b.x - l.x, b.y - l.y))[0] ?? T[l.of + 1]; taught = { ...(to.x > p.x + 20 ? { right: true } : to.x < p.x - 20 ? { left: true } : {}), ...(shook === 9 ? { press: true } : {}), jump: true }; } else taught = {};
       } else shook = 0;
@@ -38,4 +38,4 @@ export function level81(setting: 'normal' | 'easy', seed: number, /** the hand u
     place: (held) => { const [k, i] = held.split(' '), t = k === 'leaf' ? L[Number(i)].of ?? -1 : Math.floor(Number(i)); const l = k === 'leaf' ? L[Number(i)] : null; return `${k}${l ? (l.lamp ? ' of the way out' : l.kept ? ' held for him' : ` at tree ${t}${T[t]?.lean ? ' (climb)' : ''}, ${l.way ?? 'both'}`) : ` at tree ${t}`}`; },
   };
 }
-if (process.argv[1]?.endsWith('child81.ts')) childPlays('8-1', (s, seed) => level81(s, seed, !process.argv.includes('--grown')));
+if (process.argv[1]?.endsWith('child81.ts')) childPlays('8-1', (s, seed, thumb) => childRun(level81(s, seed, !process.argv.includes('--grown')), thumb));
