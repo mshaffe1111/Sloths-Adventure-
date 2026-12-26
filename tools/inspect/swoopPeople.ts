@@ -9,7 +9,7 @@ import { SWOOP } from '../../src/game/swoop.ts';
 
 export type Hand = (q: SwoopPiece, t: number) => boolean;
 export const rng = (s: number) => () => (s = (s * 16807) % 2147483647) / 2147483647;
-export interface Person { /** he never looks at how they breathe: he sets off when he is ready */ blind?: true; late: number; wobble: number; /** he opens when he thinks this much time is left to the bottom (s) */ guess: number }
+export interface Person { /** he never looks at how they breathe: he sets off when he is ready */ blind?: true; late: number; wobble: number; /** he opens when he thinks this much time is left to the bottom (s) */ guess: number; /** the glass, the page and a script's finger take so much longer again (s), and he is used to it: he reckons on with it. (12-26: played by a script whose finger came 0.1 s late, unknown to him, the ordinary hand lost 3 tries a flight for 0.5, 13 at the worst) */ glass?: number }
 export const PEOPLE = { 'an ordinary hand, 0.3 s': { late: 0.3, wobble: 0.04, guess: 0.2 }, 'a slow hand, 0.5 s': { late: 0.5, wobble: 0.09, guess: 0.22 } } as const satisfies Record<string, Person>;
 interface Seen { t: number; x: number; y: number; vy: number; over: number; mode: string; other: boolean | null }
 
@@ -18,6 +18,7 @@ export function person(o: Person, seed: number, follows = false): Hand {
   let left = o.guess + g() * 0.09, foldAt = 45 + g() * 25, down = false, want = false, due = -1, folded = -1, lost = 0, stirred = 0, wait = 0.5;
   // (his eye for a landing: how far off he reckons, and how high over the leaves he means to open)
   let off = g() * 45, flare = 95 + g() * 25;
+  const reckons = o.late + (o.glass ?? 0);
   const seen: Seen[] = [], say = (w: boolean, t: number) => { want = w; due = t + Math.abs(g()) * o.wobble; };
   return (q, t) => {
     const f = q.f, c = q.crests;
@@ -42,16 +43,15 @@ export function person(o: Person, seed: number, follows = false): Hand {
     // ── coming down on a crown with a bed
     const next = c.findIndex((k, z) => z > q.crest && (k.land || z === c.length - 1)), L = next === q.crest + 1 ? c[next] : undefined;
     if (L) {
-      const b = bed(q, L), mid = L.x + (b[0] + b[1]) / 2 + off, nowX = s.x + SWOOP.cruise * o.late, h = L.y - (s.y + s.vy * o.late);
+      const b = bed(q, L), mid = L.x + (b[0] + b[1]) / 2 + off, nowX = s.x + SWOOP.cruise * reckons, h = L.y - (s.y + s.vy * reckons);
       if (down && s.mode === 'glide' && h > 0 && s.x > L.x - L.flat[0] - 330) {
         // (dropped now he comes down about here; sailing on he comes down there: he lets go as soon as the drop is far enough)
         const drop = nowX + (SWOOP.across + 20) * Math.sqrt((2 * Math.max(0, h - 40)) / SWOOP.fall) + 14, sail = nowX + (h / SWOOP.sink) * SWOOP.cruise;
         if (drop >= mid && sail > mid + 34) { say(false, t); return down; }
       }
       if (!down && f.mode === 'dive' && f.x > L.x - L.flat[0] - 60) {
-        const fallen = f.vy * o.late; void fallen;
         // (he counts on: where he will be when his thumb is down)
-        const v = s.vy + SWOOP.fall * o.late, will = L.y - (s.y + ((s.vy + v) / 2) * o.late);
+        const v = s.vy + SWOOP.fall * reckons, will = L.y - (s.y + ((s.vy + v) / 2) * reckons);
         if (s.mode === 'dive' && will < flare + v * 0.03) say(true, t);
         else if (s.mode !== 'dive' && L.y - f.y < flare) say(true, t);
         return down;
@@ -63,7 +63,7 @@ export function person(o: Person, seed: number, follows = false): Hand {
     if (down && j > folded && j < c.length - 1 && s.x > lip + foldAt && s.x < lip + 330 && (s.mode === 'glide' || s.mode === 'rise') && !(L && bottomless(q, j))) { folded = j; say(false, t); }
     else if (!down && f.mode === 'dive') {
       // (what he saw, reckoned on to now: he falls faster all the time. A drop he has not seen begin yet he counts from his own thumb)
-      const seenDive = s.mode === 'dive', dt = seenDive ? o.late : f.t, v0 = seenDive ? s.vy : SWOOP.sink, y0 = seenDive ? s.over : over0(q), v = Math.min(SWOOP.most, v0 + SWOOP.fall * dt), over = y0 - ((v0 + v) / 2) * dt;
+      const seenDive = s.mode === 'dive', dt = seenDive ? reckons : f.t + (o.glass ?? 0), v0 = seenDive ? s.vy : SWOOP.sink, y0 = seenDive ? s.over : over0(q), v = Math.min(SWOOP.most, v0 + SWOOP.fall * dt), over = y0 - ((v0 + v) / 2) * dt;
       if (over / (v + 200) < left) say(true, t);
     }
     void i;
