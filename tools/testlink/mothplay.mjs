@@ -64,7 +64,8 @@ async function along(s, o, late) {
   if (s.g || a.has !== 'no') J.back = false;
   if (J.back) { await next(-1); return; }
   if (J.home) { J.home = false; await lift(); await wait(); return; }
-  if (all && !P[0].got && a.has === 'hangs' && s.x < e0 + 300 && soon > e0 + 62) { await flick(1); J.home = true; for (let k = 0; k < 28; k++) await wait(); return; }
+  // (the firefly has her: he hangs on, or, for the petal over its rounds, sees himself swing up past it and pushes off toward it)
+  if (a.has === 'tows') { const C = P[0]; if (all && !C.got && o.al?.has === 'tows' && s.y < C.y + 330 && o.y < C.y + 380 && Math.abs(s.x - C.x) < 130 && Math.abs(s.x - C.x) > 40 && s.vx * (C.x - s.x) < 0) { await flick(Math.sign(C.x - s.x)); for (let k = 0; k < 28; k++) await wait(); return; } await wait(); return; }
   if (a.has === 'hangs' && s.x > e1 - 20) { if (o.al?.has === 'hangs' && o.al.t > 1.35 - late * 0.5) { await flick(1); return; } await next(1); return; }
   if (a.has === 'no' && s.g) { if (s.x > e1 + 100) { await next(1); return; } if ((o.al ?? a).mode !== 'wait') { if (T.down && a.mx < s.x + 400) { await lift(); } else if (a.mx > s.x + 60 && edge > 90) { await next(1); return; } await wait(); return; } const d = a.mx - s.x; if (Math.abs(d) < 20) { await lift(); await wait(); return; } if (d > 0 && ((edge > 0 && edge < 34) || (near > 0 && near < 50))) { await flick(1); return; } if (d < 0 && at && s.x - at[0] < 40) { await flick(-1); J.back = true; return; } await next(Math.sign(d)); return; }
   await next(1);

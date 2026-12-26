@@ -1,12 +1,14 @@
 /**
  * pieces/alongPiece — BRING HER ALONG (8-5, idea 1; ENG-W5F, 12-24; the lead: "start it"): the offended moth (moth.ts), one of her, and he does not let go when his feet come down. He walks and she flaps over
  * him; he walks on over an edge and she carries him, sinking; at a low step she heaves him up. But a flick pushes her off, on the ground as in the air: with her in his hands he has no hop to spare. Pushed off
- * over ground she sits down there, sulks, and hovers where she sat, till he comes for her. A gray trial of its own: the toy of mothPiece.ts knows nothing of it. No stage id, world number or x of its own.
+ * over ground she sits down there, sulks, and hovers where she sat, till he comes for her. Where a firefly crosses their way (flyChase.ts) she forgets that she is cross and goes after it, with him in tow. A gray trial of its own: the toy of mothPiece.ts knows nothing of it. No stage id, world number or x of its own.
  */
 import { SecondFlick } from './secondFlick.ts';
 import { mothPaint } from '../mothArt.ts';
 import { drawKitPiece } from '../protoArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+import { CHASE, chaseAt, chaseLasts } from '../flyChase.ts';
+import { drawOneFly } from '../oneFly.ts';
 import { sound } from '../audio.ts';
 import { FreshThumb } from '../freshThumb.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
@@ -28,9 +30,13 @@ export class AlongPiece implements StagePiece {
   readonly m: Moth;
   /** another part of the level has her now (oneMothPiece.ts): not drawn here */
   quiet = false;
-  /** how he has her: not, walking under her, hanging from her, or she heaves him up a step */
-  has: 'no' | 'walks' | 'hangs' | 'heaves' = 'no';
-  readonly log: Array<{ t: number; what: 'take' | 'push' | 'off' | 'down' | 'up' | 'fell'; x: number; y: number }> = [];
+  /** how he has her: not, walking under her, hanging from her, she heaves him up a step, or she goes after the firefly with him in tow */
+  has: 'no' | 'walks' | 'hangs' | 'heaves' | 'tows' = 'no';
+  /** the firefly: not come yet, before her, out (s since), or away over the leaves (he let go of her: s since) */
+  private fly: { is: 'none' | 'leads' | 'out' | 'away'; t: number; x: number; y: number; x0: number; y0: number } = { is: 'none', t: 0, x: 0, y: 0, x0: 0, y0: 0 };
+  /** it has been, and does not come again; he pushed off her for the petal and missed it: it does */
+  private been = false;
+  readonly log: Array<{ t: number; what: 'take' | 'push' | 'off' | 'down' | 'up' | 'fell' | 'sees' | 'out'; x: number; y: number }> = [];
   private readonly stood = { x: 0, y: 0, x0: 0, x1: 0 };
   /** the bank he pushed her off from, or walked off with her: there she comes back to */
   private left = { y: 0, x0: 0, x1: 0 };
@@ -57,12 +63,12 @@ export class AlongPiece implements StagePiece {
   private soon = false;
   constructor(host: PieceHost, row: MothRow) { this.home = { x: row.x, y: row.y }; this.m = newMoth({ ...row }); this.fresh = new FreshThumb(host); this.got = (row.petals ?? []).map(() => 0); }
   hasTheWord(): boolean { return !!this.said || !!this.calls; }
-  busy(): boolean { return this.has === 'hangs' || this.has === 'heaves'; }
+  busy(): boolean { return this.carries(); }
   /** he goes on into another part: he lets go of her */
-  leaves() { this.has = 'no'; this.said = null; this.calls = null; }
+  leaves() { this.has = 'no'; if (this.fly.is === 'leads') this.fly = { ...this.fly, is: 'away', t: 0 }; this.said = null; this.calls = null; }
   /** she comes here from (x, y), where she was: over the first bank */
   comes(x: number, y: number) { this.has = 'no'; this.m.mode = 'home'; const at = near(x, y, this.m.row.x, this.m.row.y); this.m.x = at.x; this.m.y = at.y; this.goes(this.m.row.x, this.m.row.y, 900); }
-  carries(): boolean { return this.has === 'hangs' || this.has === 'heaves'; }
+  carries(): boolean { return this.has === 'hangs' || this.has === 'heaves' || this.has === 'tows'; }
   holdsHim(): boolean { return this.fresh.holds(); }
   private note(host: PieceHost, what: AlongPiece['log'][number]['what']) { this.log.push({ t: host.t, what, x: host.player.x, y: host.player.y }); }
   /** she goes and hovers there */
@@ -72,7 +78,8 @@ export class AlongPiece implements StagePiece {
     const p = host.player, m = this.m; this.soon = this.second.tooSoon(host);
     if (this.said && (this.said.t += dt) > 1) this.said = null;
     if (this.calls && (this.calls.t += dt) > 1.2) this.calls = null;
-    (m.row.petals ?? []).forEach((q, k) => { if (this.got[k]) this.got[k] += dt; else if ([50, 104].some((h) => Math.hypot(q.x - p.x, q.y - (p.y - h)) < ALONG.petal)) { this.got[k] = 0.01; host.petal?.(q.x, q.y, this.got.filter((z) => z > 0).length); } });
+    (m.row.petals ?? []).forEach((q, k) => { if (this.got[k]) this.got[k] += dt; else if ([50, 104].some((h) => Math.hypot(q.x - p.x, q.y - (p.y - h)) < (m.row.chase?.petal === k ? CHASE.petal : ALONG.petal))) { this.got[k] = 0.01; host.petal?.(q.x, q.y, this.got.filter((z) => z > 0).length); } });
+    this.flies(dt, host);
     if (p.grounded) {
       const q = this.floorUnder(host, p.x, p.y);
       if (q) { this.stood.x = p.x; this.stood.y = p.y; if (q.height > 120) { this.stood.x0 = q.x; this.stood.x1 = q.x + q.width; } }
@@ -97,7 +104,8 @@ export class AlongPiece implements StagePiece {
       m.t += dt; const ease = (v: number, goal: number, by: number) => (v < goal ? Math.min(goal, v + by) : Math.max(goal, v - by));
       m.vx = ease(m.vx, this.dir * ALONG.on, 420 * dt); m.vy = ease(m.vy, m.t > ALONG.holds ? ALONG.tired : ALONG.sink, (m.vy > ALONG.sink ? 1400 : 420) * dt); m.x += m.vx * dt; m.y += m.vy * dt;
       p.jumpsLeft = this.second.jumps(host); p.isDoubleJumping = false; p.vx = m.vx; p.vy = -110;
-    } else if (this.has === 'heaves') { this.up.t += dt; p.jumpsLeft = 0; p.vx = 0; p.vy = -110; }
+    } else if (this.has === 'tows') this.tow(dt, host);
+    else if (this.has === 'heaves') { this.up.t += dt; p.jumpsLeft = 0; p.vx = 0; p.vy = -110; }
     else if (this.has === 'walks') {
       // (over him, dragged a little behind)
       m.t = 0; m.x += (p.x - p.vx * 0.07 - m.x) * Math.min(1, 14 * dt); m.y += (p.y - MOTH.hang + 5 * Math.sin(host.t * 9) - m.y) * Math.min(1, 16 * dt); m.vx = p.vx * 0.5; m.vy = 0;
@@ -112,6 +120,8 @@ export class AlongPiece implements StagePiece {
       const low = m.y > this.home.y + 12 && Math.abs(dx) > 30, k = low ? Math.min(1, by / Math.abs(dy)) : 0;
       if (low) { m.y += dy * k; m.vx = 0; } else if (d < 3) { m.mode = 'wait'; m.t = 0; m.vx = m.vy = 0; } else { m.x += (dx / d) * by; m.y += (dy / d) * by; m.vx = dx; }
     } else m.t += dt;
+    // (the chase: all of it, the ground under it and the petal over it)
+    const C = m.row.chase; if (C && (this.has === 'tows' || (this.fly.is === 'away' && this.fly.t < 1.2)) && Math.abs(p.x - C.mid) < 420) { const q = m.row.petals?.[C.petal]; BOX.x0 = Math.min(p.x - 60, C.mid - 190); BOX.x1 = Math.max(p.x + 60, C.mid + 190); BOX.y0 = q ? q.y - 44 : C.floor - 420; BOX.y1 = C.floor + 24; host.frame({ ...BOX, wide: host.view.h > host.view.w ? 2.05 : CHASE.wide, rate: 4 }); host.focus(BOX); return; }
     // (him, her, and the edge he comes to)
     const next = this.stood.x1;
     // (he walks out over the edge and has not noticed: the picture comes close for it)
@@ -128,8 +138,33 @@ export class AlongPiece implements StagePiece {
     (m.row.petals ?? []).forEach((q, k) => { if (!this.got[k] && q.x > p.x - 120 && q.x < p.x + 460) { BOX.y0 = Math.min(BOX.y0, q.y - 34); BOX.x1 = Math.max(BOX.x1, q.x + 40); } });
     host.frame({ ...BOX, wide: 1.9, rate: 3 });
   }
+  /** the firefly by itself, and is it time for it */
+  private flies(dt: number, host: PieceHost) {
+    const C = this.m.row.chase, p = host.player, F = this.fly; if (!C) return; F.t += dt;
+    if (F.is === 'away') { F.x += 150 * dt; F.y -= (190 + 160 * F.t) * dt; if (F.t > 1.6) F.is = 'none'; } else if (F.is === 'out' && F.t > 0.7) F.is = 'none';
+    const open = this.m.row.petals && !this.got[C.petal];
+    if (this.been && open && p.x < C.from - 30) this.been = false; // (he goes back for it with her)
+    if (!open && this.log.some((l) => l.what === 'sees')) return; // (he has the petal: once is enough)
+    if (this.has !== 'walks' || !p.grounded || this.been || F.is !== 'none' || p.x < C.from || p.x > C.mid + CHASE.far) return;
+    this.been = true; this.has = 'tows'; this.fly = { is: 'leads', t: 0, x: p.x + 330, y: this.m.y - 130, x0: this.m.x, y0: this.m.y }; this.stood.y = p.y; this.m.glad = true; this.calls = { text: 'Ooh!', t: 0 }; this.said = null; this.note(host, 'sees');
+  }
+  /** she is after it: she stands in the air a moment and stares; then away, he behind her on her feet */
+  private tow(dt: number, host: PieceHost) {
+    const p = host.player, m = this.m, C = m.row.chase!, F = this.fly, t = F.t - CHASE.sees, at = chaseAt(C, F.x0, F.y0, t), to = chaseAt(C, F.x0, F.y0, t + CHASE.leads);
+    m.t += dt; m.vx = (at.x - m.x) / dt; m.vy = (at.y - m.y) / dt; m.x = at.x; m.y = at.y;
+    // (it comes down out of the leaves to just before her nose, and stays there)
+    const near = Math.min(1, F.t / CHASE.sees), bob = 7 * Math.sin(F.t * 11), gx = Math.max(-46, Math.min(46, (to.x - at.x) * 0.5)); F.x += (to.x + gx + (t < 0 || t > chaseLasts - CHASE.on ? 74 : 0) - F.x) * Math.min(1, (4 + 12 * near) * dt); F.y += (to.y - CHASE.over + bob - F.y) * Math.min(1, (4 + 12 * near) * dt);
+    this.ox += (Math.max(-CHASE.most, Math.min(CHASE.most, -m.vx * CHASE.lags)) - this.ox) * Math.min(1, 9 * dt);
+    p.jumpsLeft = this.second.jumps(host); p.isDoubleJumping = false; p.vx = m.vx; p.vy = -110; if (Math.abs(m.vx) > 40) p.facing = m.vx > 0 ? 1 : -1;
+    if (t >= chaseLasts) { this.has = 'walks'; m.glad = false; m.vx = m.vy = 0; F.is = 'out'; F.t = 0; this.calls = { text: 'Hmph!', t: -0.45 }; p.vy = 60; this.note(host, 'out'); }
+  }
   places(host: PieceHost): boolean {
     const p = host.player, m = this.m;
+    if (this.has === 'tows') {
+      if (this.fly.t > CHASE.sees && p.isDoubleJumping && p.jumpsLeft === 0) { this.fly.is = 'away'; this.fly.t = 0; m.glad = false; const C = m.row.chase!; if (m.row.petals && !this.got[C.petal]) this.been = false; return this.push(host, false, CHASE.up); }
+      const k = Math.sqrt(Math.max(0, 1 - (this.ox / MOTH.hang) ** 2)); p.x = m.x + this.ox; p.y = Math.min(this.m.row.chase!.floor - 1, m.y + MOTH.hang * k); p.vx = m.vx; p.vy = 0; p.grounded = false;
+      return true;
+    }
     if (this.has === 'heaves') {
       const E = this.up, u = Math.min(1, E.t / ALONG.heave), v = 1 - (1 - u) * (1 - u);
       p.x = E.x0 + (E.x - E.x0) * u * u; p.y = E.y0 + (E.y - E.y0) * v; p.vx = 0; p.vy = 0; m.x = p.x; m.y = p.y - MOTH.hang;
@@ -185,11 +220,11 @@ export class AlongPiece implements StagePiece {
   }
   private heave(host: PieceHost, x: number, y: number) { const p = host.player; this.has = 'heaves'; this.up = { t: 0, x0: p.x, y0: p.y, x, y }; this.note(host, 'up'); }
   /** his flick: he goes up, she goes down */
-  private push(host: PieceHost, ground: boolean): false {
+  private push(host: PieceHost, ground: boolean, up: number = ALONG.up): false {
     const p = host.player, m = this.m, steer = host.steer ?? 0;
     this.left = { y: this.stood.y, x0: this.stood.x0, x1: this.stood.x1 };
     this.has = 'no'; this.floorY = ground ? this.stood.y - 6 : p.y; kickMoth(m); m.bud = -1; if (ground) m.vx = -120 * (steer || 1);
-    host.toss?.(ALONG.up, steer * (ground ? 120 : MOTH.over)); p.jumpsLeft = 0;
+    host.toss?.(up, steer * (ground ? 120 : MOTH.over)); p.jumpsLeft = 0;
     this.said = { text: SAYS[Math.min(SAYS.length - 1, m.kicks - 1)], t: 0 }; this.note(host, 'push'); sound.playKnock();
     return false;
   }
@@ -199,13 +234,14 @@ export class AlongPiece implements StagePiece {
     const p = host.player, walks = this.has === 'walks' || (this.has === 'hangs' && this.m.t < 1);
     // (gray: arms up, and he bobs and leans as he goes)
     ctx.save();
+    if (this.has === 'tows') { ctx.translate(this.m.x, this.m.y); ctx.rotate(-Math.asin(Math.max(-0.6, Math.min(0.6, this.ox / MOTH.hang)))); ctx.translate(-p.x, -p.y + MOTH.hang); }
     if (walks && Math.abs(p.vx) > 20) { const b = Math.abs(Math.sin(host.t * 13)); ctx.translate(p.x, p.y); ctx.rotate(0.07 * Math.sin(host.t * 13)); ctx.translate(-p.x, -p.y - 5 * b); }
     drawHeroSloth(ctx, { ...p, hanging: true, grounded: false }, host.t);
     ctx.restore();
     return true;
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
-    if (layer === 'world') { for (const q of host.platforms) if (q.art === 'kit' && q.height < 60 && q.width < 200) drawKitPiece(ctx, 'stump', q.x - 16, q.y - 5, q.width + 32, q.height + 12); (this.m.row.petals ?? []).forEach((q, k) => drawPetal(ctx, q.x, q.y, this.got[k], host.t + k, 1.6)); if (!this.quiet) drawMoth(ctx, this.m, host.t, this.has !== 'no', host.player.x); }
+    if (layer === 'world') { for (const q of host.platforms) if (q.art === 'kit' && q.height < 60 && q.width < 200) drawKitPiece(ctx, 'stump', q.x - 16, q.y - 5, q.width + 32, q.height + 12); (this.m.row.petals ?? []).forEach((q, k) => drawPetal(ctx, q.x, q.y, this.got[k], host.t + k, 1.6)); const F = this.fly; if (F.is !== 'none') /* (behind her: over her face it hid what she feels) */ drawOneFly(ctx, F.x, F.y, F.is === 'out' ? Math.max(0, 1 - F.t / 0.5) : F.is === 'away' ? Math.max(0, 1 - F.t / 1.5) : Math.min(1, F.t * 4), host.t, this.m.vx); if (!this.quiet) drawMoth(ctx, this.m, host.t, this.has !== 'no', this.has === 'tows' ? this.fly.x : host.player.x); }
     else { if (this.said) sayWords(ctx, this.said, host, overHer(host, this.m)); if (this.calls && this.calls.t >= 0 && !this.quiet) sayWords(ctx, this.calls, host, { x: this.m.x, y: this.m.y - 52 }); }
   }
 }

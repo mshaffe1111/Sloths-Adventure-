@@ -65,16 +65,16 @@ test('she goes the way he goes: off an edge to the left, too, and he is over on 
   assert.ok(p.grounded && piece.has === 'walks' && p.x < big[0].x + big[0].width, `${p.x.toFixed(0)}, ${piece.has}`);
 });
 
-test('the two petals hang out of reach of his own two hops, from the edge as from the far bank; over the first gap any push off her has the first, over the last one a push that brings him over has the second', () => {
+test('the two petals hang out of reach of his own two hops; over the last gap a push that brings him over has the second (the first hangs over the firefly\'s rounds since 12-26: flyChase.test.ts)', () => {
   // (alone: two hops, from here and there before the edge, the second sooner and later)
-  for (const gap of [0, 1] as const) for (const start of [15, 45, 90]) for (let second = 5; second <= 26; second += 7) {
+  for (const gap of [1] as const) for (const start of [15, 45, 90]) for (let second = 5; second <= 26; second += 7) {
     const { sim, p, big, piece } = toy(), edge = big[gap].x + big[gap].width;
     piece.m.x = -9000; sim.stand(edge - start - 90, big[gap].y);
     let n = -1;
     for (let k = 0; k < 70 && !(n > 3 && p.grounded); k++) { if (n < 0 && p.x > edge - start) n = 0; else if (n >= 0) n++; sim.frame(n < 0 ? { right: true } : { right: true, jump: true, press: n === 0 || n === second }); }
     assert.equal(piece.got[gap], 0, `alone, gap ${gap + 1}, ${start} px before the edge, ${second}`);
   }
-  const push = (gap: 0 | 1, after: number, off: number) => {
+  const push = (gap: 1, after: number, off: number) => {
     const { sim, p, big, piece } = toy(), edge = big[gap].x + big[gap].width;
     piece.m.x = edge - 160; piece.m.y = big[gap].y - 128; sim.stand(edge - 200, big[gap].y);
     let hung = 0, since = 0;
@@ -82,7 +82,6 @@ test('the two petals hang out of reach of his own two hops, from the edge as fro
     return null;
   };
   for (const off of [0.1, 0.25, 99]) {
-    for (const s of [0.2, 0.4, 0.6]) assert.equal(push(0, s, off), true, `first gap, pushed off after ${s} s, the finger down ${off} s`);
     for (const s of [1.3, 1.4, 1.5]) assert.equal(push(1, s, off), true, `last gap, pushed off after ${s} s, the finger down ${off} s`);
   }
 });

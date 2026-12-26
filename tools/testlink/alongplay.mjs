@@ -51,9 +51,10 @@ while (played < limit && !s.done) {
   for (; told < s.log.length; told++) console.log(`${(played / 1000).toFixed(1).padStart(5)} s  ${s.log[told].join(' ')}`);
   const big = s.f.filter((q) => q[3] > 120).sort((a, b) => a[0] - b[0]), last = big.at(-1), on = big.find((q) => s.x > q[0] - 12 && s.x < q[1] + 12) ?? null, edge = on ? on[1] - s.x : 0, step = s.f.find((q) => q[3] <= 120), near = step ? step[0] - s.x : 1e9, over = s.has === 'hangs' && s.x > (big.at(-2)?.[1] ?? 0) - 20;
   still = s.g && Math.abs(s.vx) < 8 ? still + STEP : 0;
-  // (the petal over the first gap: a push early; and then there, or back to her)
-  const P = s.petals, e0 = big[0][1];
-  if (wants && !P[0].got && s.has === 'hangs' && s.x < e0 + 300 && s.x + s.vx * 0.11 > e0 + 62) { await flick(1); home = take !== 'there'; for (let k = 0; k < 28; k++) await wait(); continue; }
+  // (the petal over the firefly's rounds: he sees himself swing up past it, and pushes off toward it; then back to her)
+  const P = s.petals;
+  if (s.has === 'tows') { const C = P[0]; if (wants && !C.got && o.has === 'tows' && s.y < C.y + 330 && o.y < C.y + 380 && Math.abs(s.x - C.x) < 130 && Math.abs(s.x - C.x) > 40 && s.vx * (C.x - s.x) < 0) { await flick(Math.sign(C.x - s.x)); for (let k = 0; k < 28; k++) await wait(); continue; } await wait(); continue; }
+  const e0 = big[0][1];
   if (home && !s.g) { await glide(s.x > e0 - 90 ? -1 : 0); continue; }
   if (home && s.g) { home = false; await lift(); await wait(); continue; }
   if (over && o.has === 'hangs' && o.t > when - late * 0.5) { await flick(1); continue; }
