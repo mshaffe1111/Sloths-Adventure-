@@ -85,6 +85,26 @@ export function sunOut(hasty = 0, seed = 1, react = 9, wakes = true, clumsy = fa
   for (; t < 120 * 30 && !(r.p.grounded && r.p.x > L.out!.door.x - 30); t++) { r.frame(h.pad(r.p as never)); if (!wakes && P.sun.carried) P.sun.carried.n = SUN.lamp.first; if (r.p.x > L.out!.door.x - 60) ahead = Math.min(ahead, P.log.some((q) => q.what === 'opens') ? 1 : 0); }
   const n = (w: string) => P.log.filter((q) => q.what === w).length; return { t: t / 30, home: t < 3600, drops: n('drops'), falls: n('falls'), lights: n('light'), openFirst: ahead === 1, h };
 }
+/** he comes to tree `of` that leaf hangs over, looks, gets on it and stays, as Dot tells him: so long till it folds under him (s; Infinity: never in 30 s; NaN: it is shut before he could be there), and after it the tree he throws himself on to: how far the shadow is past its place there, and is it back when he has looked */
+export function sunStays(leaf: number, setting: 'normal' | 'easy' = 'normal') {
+  const r = chairToy(SUN_TOY, (s) => sunLayout('level', s), setting), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'sun') as unknown as SunPiece, S = P.sun, L = S.row.leaves[leaf], T = S.row.trees[L.of!], put = (x: number, y: number) => { Object.assign(r.p, { x, y, vx: 0, vy: 0 }); };
+  // (the shadow at its place there, and its lean: he has run all the way with it behind him)
+  S.lean = T.lean ?? SUN.lean; S.foot = T.edge + S.lean * (S.row.floor - T.y); S.reach(L.of!); put(T.x, T.y); for (let t = 0; t < 32; t++) r.frame({}); if (!S.holds(leaf)) return { s: NaN, over: 0, after: 0 };
+  put(L.x, L.y); let t = 0; for (; t < 900 && S.leaves[leaf].is !== 'folds'; t++) { r.frame({}); if (!r.p.grounded || Math.abs(r.p.y - L.y) > 6) put(L.x, L.y); } if (t === 900) return { s: Infinity, over: 0, after: 0 };
+  const N = S.row.trees[L.of! + 1], off = () => S.edge(N.y) - N.edge; put(N.x, N.y); r.frame({}); const over = off(); for (let k = 0; k < 40; k++) r.frame({}); return { s: t / 30, over, after: off() };
+}
+/** at night, somebody who knows nothing: his thumb lies on the right side and never leaves it, and when something stops him he hops, and once more in the air (`every`: so many steps between two hops). How long, how far he ever went back,
+ *  and at the first trunk how long till its leaf opened, with it in his picture */
+export function sunRuns(every = 24, setting: 'normal' | 'easy' = 'normal') {
+  const r = chairToy(SUN_TOY, (s) => sunLayout('level', s), setting), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'sun') as unknown as SunPiece, L = P.sun.row.last!, O = L.out!, first = P.sun.leaves.find((l) => l.row.lamp)!;
+  P.sun.reach(P.sun.row.trees.length - 1); P.sun.last!.out = 5; P.sun.last!.at = P.sun.last!.n; r.p.x = L.land + 60; r.p.y = P.sun.row.trees.at(-1)!.y; r.p.vx = r.p.vy = 0; let t = 0, since = 0, air = 0, far = 0, back = 0, at = -1, open = -1, stops = 0;
+  for (; t < 120 * 30 && !(r.p.grounded && r.p.x > O.door.x - 30); t++) {
+    since++; if (r.p.grounded) air = 0; else air++; const hop = r.p.grounded && since >= every && Math.abs(r.p.vx) < 5; if (hop) { since = 0; stops++; }
+    r.frame({ right: true, press: hop || air === 11, jump: hop || (air > 0 && air < 26) }); far = Math.max(far, r.p.x); back = Math.max(back, far - r.p.x);
+    if (at < 0 && r.p.x > O.boughs[0].x0 - 40) at = t; if (open < 0 && first.is === 'open') open = t;
+  }
+  return { home: t < 3600, t: t / 30, back, stops, leaf: (open - at) / 30, seen: Math.abs(first.row.x - (O.boughs[0].x0 - 20)) < 120 };
+}
 /** he only hops, up and down on his first bough, for 40 s: does it get dark, and light again */
 export function sunHop() {
   const r = chairToy(SUN_TOY, () => sunLayout('all'), 'normal'), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'sun') as unknown as SunPiece; let dark = false, light = false;

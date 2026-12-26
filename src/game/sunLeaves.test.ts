@@ -8,7 +8,7 @@ import { CROWN, UNDER, trunksOf, underCrown } from './crownArt.ts';
 import { GREAT_LEAF, growLeaves, leafCell } from './greatLeafArt.ts';
 import { LAMP_LINE, NIGHT, THROW_LINE, type SunPiece } from './pieces/sunPiece.ts';
 import { Carried, LastSun, Sun, SUN, sunFaults, type SunRow } from './sunLeaves.ts';
-import { sunAfterFall, sunFind, sunHop, sunOldThumb, sunOut, sunPlay, sunStand, sunStepBack, sunThrow, sunUnknowing, sunVine } from '../../tools/inspect/sunGames.ts';
+import { sunAfterFall, sunFind, sunHop, sunOldThumb, sunOut, sunPlay, sunStand, sunStepBack, sunThrow, sunUnknowing, sunVine, sunRuns, sunStays } from '../../tools/inspect/sunGames.ts';
 
 const row: SunRow = { floor: 1000, trees: [{ x: 100, y: 1000, edge: 200 }, { x: 900, y: 1000, edge: 690 }], leaves: [{ x: 300, y: 1000, way: 'on' }, { x: 300, y: 800, way: 'up' }, { x: 600, y: 1000, way: 'on' }] };
 const run = (s: Sun, secs: number, thumb = true, over = -1) => { for (let i = 0; i < Math.round(secs * 30); i++) s.step(1 / 30, thumb, over, true); };
@@ -140,7 +140,7 @@ test('the painted toy: every floor is a treetop of the piece, and none is gray g
   const l = sunPaintLayout('normal'); for (const f of l.beats[0].floors!) assert.equal(f.kit, true);
   const low = { x0: 0, x1: 150, y: 1000 }, long = { x0: 700, x1: 1300, y: 1000 }, over = { x0: 60, x1: 210, y: 400 }, all = [low, long, over];
   assert.deepEqual(trunksOf(low, all), [75]); assert.equal(trunksOf(long, all).length, 2); assert.deepEqual(trunksOf(over, all), []);
-  for (const f of l.beats[0].floors!) if (f.x1 - f.x0 > 60) /* (a trunk that stops him is no crown) */ assert.ok(f.x1 - f.x0 + 2 * CROWN.over >= CROWN.bush, 'its two ends never lie over each other');
+  const R = l.beats[0].sun!.nook!.room; for (const f of l.beats[0].floors!) if (f.x1 - f.x0 > 60 && !(f.x0 > R.x0 && f.x1 < R.x1 && f.y > R.y0 && f.y < R.y1)) /* (a trunk that stops him is no crown, nor a ledge in the hollow) */ assert.ok(f.x1 - f.x0 + 2 * CROWN.over >= CROWN.bush, 'its two ends never lie over each other');
 });
 test('no screen shows more than six petals, the widest view (1350 px, a phone held sideways) too', () => {
   for (const r of [sunPaintLayout('normal').beats[0].sun!, sunLevel().row]) { const P = [...r.leaves.filter((l) => l.petal), ...(r.air ?? [])];
@@ -183,16 +183,27 @@ test('the way out: he brings the light: wherever he stands on a bough or a leaf\
     const C = new Carried(s.x - 400, s.y); C.n = n; let t = 0; for (; t < 150 && !C.lights(next.x, next.y); t++) C.step(1 / 30, { x: s.x + at, y: s.y }, lamps, null); assert.ok(t / 30 + SUN.lamp.opens < 3, `${n} lights, spot ${i} ${at}: ${t / 30} s`);
     for (; t < 200; t++) C.step(1 / 30, { x: s.x + at, y: s.y }, lamps, null); assert.ok(C.lights(next.x, next.y)); if (s.half < 60) assert.ok(C.lights(s.x, s.y), 'and his own stays open'); const far = spots[i + 2]; if (far && lamps.some((l) => l.x === far.x)) assert.equal(C.lights(far.x, far.y), false, `spot ${i} ${at}: the one after it`);
   } });
-  // (no other way up: his best jump is 189)
-  assert.ok(O.low[0].y - O.boughs[0].y > 200 && O.low[1].y - O.boughs[2].y > 200 && O.low[0].y - O.low[1].y < O.low[0].y - O.boughs[1].y); assert.ok(O.low[1].y - O.boughs[1].y < 150, 'from the second low bough one hop back');
+  // (no other way up: his best jump is 189, from the long boughs and from their top steps too; and the first bough's trunk, like the others, goes up into its wood)
+  for (const [n, b] of [[0, 1], [1, 2]] as const) { const at = O.steps.find((q) => q.x1 === O.boughs[b].x0)!; assert.ok(at.x0 > O.low[n].x0); assert.ok(at.y - O.boughs[b].y > 200, `${at.y - O.boughs[b].y}`); assert.ok(at.y - lamps.filter((l) => l.x < O.boughs[b].x0).at(-1)!.y <= 145, 'the last leaf hangs one good jump over the top step'); }
+  assert.ok(O.low[0].y - O.boughs[0].y > 200); for (const l of [sunLevel().layout]) for (const b of O.boughs) { const post = l.beats[0].floors!.find((f) => f.x0 === b.x0 && f.x1 - f.x0 < 60)!; assert.ok(post.y - b.y < 12, 'nobody slips in over it'); }
 });
-test('the way out, played: who waits never falls; who does not wait falls once or twice, walks back, loses no try, gains nothing, and then the lights keep nearer; two falls and Dot says her one line; the door is open before he is there', () => {
+test('the way out, played: who waits never falls; who does not wait falls to the long bough and goes on there, up its steps, loses no try, and is home about as soon; two falls and Dot says her one line; the door is open before he is there', () => {
   let few = 0, all = 0;
   for (const seed of [1, 2, 3]) for (const react of [9, 15]) { const a = sunOut(0, seed, react); assert.deepEqual([a.home, a.drops, a.falls, a.lights, a.openFirst], [true, 0, 0, 5, true], `${seed} ${react}`); assert.ok(a.t > 14 && a.t < 28, `${a.t}`); assert.ok(a.h.most / 30 < 2.4, `he waits ${a.h.most / 30} s`);
     const two = sunOut(0, seed, react, false); assert.ok(two.home && !two.drops && two.t < a.t + 9, `two lights: ${two.t}, all: ${a.t}`); few += two.t; all += a.t; }
   assert.ok(few > all, `with two lights ${few} s in six plays, with all ${all}`);
-  for (const hasty of [0.12, 0.3, 1]) for (const seed of [1, 2, 3, 4]) { const b = sunOut(hasty, seed), a = sunOut(0, seed); assert.ok(b.home && !b.falls && b.openFirst); assert.ok(b.drops >= 1 && b.drops <= 3, `${hasty} ${seed}: he fell ${b.drops} times`); assert.ok(b.t > a.t - 2.5 && b.t < a.t + 8, `${hasty} ${seed}: ${b.t}, who waits ${a.t}`); }
+  for (const hasty of [0.12, 0.3, 1]) for (const seed of [1, 2, 3, 4]) { const b = sunOut(hasty, seed), a = sunOut(0, seed); assert.ok(b.home && !b.falls && b.openFirst); assert.ok(b.drops <= 3, `${hasty} ${seed}: he fell ${b.drops} times`); assert.ok(b.t > a.t - 6 && b.t < a.t + 6, `${hasty} ${seed}: ${b.t}, who waits ${a.t}`); }
   assert.equal(LAMP_LINE.after, 2); assert.ok(LAMP_LINE.text.split(' ').length <= 8);
+});
+test('at night nobody walks back: whose thumb only pushes right, and hops where something stops him, is home without one step back; at the first trunk the leaf opens over his head, in his picture, within a second and a half (SCOUT-W6: a wall, 900 px too far, and 128 s without a word)', () => {
+  for (const s of ['normal', 'easy'] as const) for (const every of [15, 24, 40]) { const q = sunRuns(every, s); assert.ok(q.home && q.t < 20, `${s} ${every}: ${JSON.stringify(q)}`); assert.ok(q.back < 60 && q.seen && q.leaf < 1.5, JSON.stringify(q)); }
+});
+test('whoever does as Dot tells him is thrown: every leaf from the first fork on, that is open when he comes to it, folds under him who stays, within 4 s; and the shadow is back at its place on the next tree when he has looked (ENG-BOTS2: four never did)', () => {
+  let asked = 0; for (const s of ['normal', 'easy'] as const) { const row = sunLevel(s).row; row.leaves.forEach((l, i) => { if (l.of === undefined || l.of <= WAY_IN_TREES) return; const q = sunStays(i, s); if (Number.isNaN(q.s)) return; asked++; assert.ok(q.s < 4, `${s}, tree ${l.of}, ${l.way ?? 'both'} ${l.x - row.trees[l.of].x}: ${q.s} s`); if (!row.trees[l.of + 1].lean) assert.ok(q.after < 90, `${s}, tree ${l.of}: ${q.after} px past it`); }); } assert.ok(asked > 80, `${asked}`);
+});
+test('who runs past the leaf of the throw\'s lesson and only hops at the trunk behind it hears Dot too, after three hops (SCOUT-W6: 60 s and not a word)', () => {
+  const r = chairToy(SUN_PAINT_TOY, sunPaintLayout, 'normal'), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'sun') as unknown as SunPiece, T = P.sun.row.trees, k = T.findIndex((t) => t.throws); P.sun.reach(k); r.p.x = T[k].x + 330; r.p.y = T[k].ground!; let t = 0;
+  for (; t < 300 && P.sun.short < THROW_LINE.after; t++) r.frame({ right: true, press: t % 36 === 20, jump: t % 36 >= 20 && t % 36 < 32 }); assert.ok(P.sun.short >= THROW_LINE.after && t / 30 < 8, `${P.sun.short} counted in ${t / 30} s`); assert.ok(!P.log.some((q) => q.what === 'on' || q.what === 'up'), 'and he was never on it');
 });
 test('the throw is taught before anything needs it: over ground, one leaf, the next bough out of his own reach; who does not know it is up in 18 s at most and loses no try', () => {
   const row = sunLevel().row, k = row.trees.findIndex((t) => t.throws), needs = row.trees.findIndex((t, i) => i > WAY_IN_TREES && i !== k && !row.leaves.some((l) => l.of === i && l.way === 'on') && !t.rest);
