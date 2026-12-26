@@ -378,7 +378,7 @@ Code: 21555be6f9f5df78d746825f2c3d9779e0f851e3, on main b1670be5f; ART-W6's pain
 | never stops | 1:54 to 1:56 | 2:26 upright, 2:33 sideways, 2 catches each |
 
 **Where catches fall** (24 small hands, Normal): the first turn 22, "It rides away" 22, the first floor 6, "Under it" 4, all others 1 or none. Middle 2 for a whole level, most 5 (Easy 7).
-**Checks:** 45 of 45 in behindHim, behindHimPlay and threadPicture; tsc 0; generality PASS (at 89c7838ec). Drawing: at most 337 pictures and 3.3 screens a frame, far inside the limits. The whole suite: its first third green at c592294aa; the rest runs now on 21555be6f.
+**Checks:** 56 of 56 (behindHim, behindHimPlay, threadPicture, vineField, setDowns, pieceSounds); tsc 0; generality PASS. Drawing: at most 337 pictures and 3.3 screens a frame, far inside the limits. The whole suite: its first third green at c592294aa; the rest runs now on 21555be6f.
 **Not trusted:** no child has played it; sideways it is out of the picture 6 to 8% of the time (it lights nothing there); nobody has listened to it. It is a toy still: LEVEL_98 in world9.ts and taking out Dot's "way.9-8" are to do.
 
 ## 12-26: the thin floor over a wall, an engine fault (written 3:04 PM ET)
