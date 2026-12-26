@@ -527,7 +527,9 @@ export class BentTreePiece implements StagePiece {
     const q = tipAt(b), x = r.x, y = r.floor;
     if (b.k > 1) { q.x += Math.sin(t * 70) * 2.5 * (b.k - 1) * 3; q.y += Math.cos(t * 61) * 2 * (b.k - 1) * 3; }
     ctx.lineCap = 'round';
-    for (const [w, c] of [[20, '#55555e'], [13, '#7d7d88']] as const) { ctx.strokeStyle = c; ctx.lineWidth = r.old ? w + 20 : w; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x, y - BENT.tall * 0.7, x + q.x, y + q.y); ctx.stroke(); }
+    for (const [w, c] of [[20, '#55555e'], [13, '#7d7d88']] as const) { ctx.strokeStyle = c; ctx.lineWidth = r.old ? w + 20 : w; ctx.beginPath(); ctx.moveTo(x, y); if (r.lean) { const l = Math.sign(r.lean); ctx.bezierCurveTo(x - l * 46, y - BENT.tall * 0.3, x + l * 44, y - BENT.tall * 0.42, x + q.x * 0.5 + l * 6, y - BENT.tall * 0.62 + (q.y + BENT.tall) * 0.3); ctx.quadraticCurveTo(x + q.x * 0.75, y + q.y - 26 + 18 * Math.min(1, b.k), x + q.x, y + q.y); } else ctx.quadraticCurveTo(x, y - BENT.tall * 0.7, x + q.x, y + q.y); ctx.stroke(); }
+    // (a crooked one: a knee in its trunk, there whether he pulls or not)
+    if (r.lean) { ctx.strokeStyle = '#55555e'; ctx.lineWidth = 4; for (const [d, h] of [[-13, 0.2], [2, 0.36]] as const) { ctx.beginPath(); ctx.arc(x + Math.sign(r.lean) * d, y - BENT.tall * h, 5, 0, 7); ctx.stroke(); } }
     // (its crown: three leaves that stand on past the tip)
     const a = Math.atan2(q.y + BENT.tall * 0.7, q.x);
     ctx.fillStyle = '#6a6a74';
