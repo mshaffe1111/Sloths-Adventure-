@@ -2,6 +2,7 @@
  * pieces/monarchNights — FROM ROUND TO ROUND (8-10; direct/level810.ts; DIRECT-62): three woods side by side, and in each the one round that is played there (monarchPiece.ts). A round won is not the level won: she has
  * carried him off, or gone off without him, and he is in the next wood, where his last flag is now. His hearts go with him. The last one won is the level. Everything else asked of it is asked of the round he is in.
  */
+import { introCardUp } from '../introCard.ts';
 import { roomOf, type MonarchRow } from '../monarch.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PageCount, PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
@@ -14,6 +15,8 @@ export class MonarchNights implements StagePiece {
   readonly neverOnEasy = true as const;
   /** which round, and the round itself */
   round = 0; now: MonarchPiece;
+  /** at most so long (s): the card is up 6 s at the longest */
+  private waits = 9;
   private won = false; private glowing = 0; private opens = 0;
   /** the host as it is, but that a round won is told here first */
   private told!: PieceHost;
@@ -31,7 +34,10 @@ export class MonarchNights implements StagePiece {
   get m() { return this.now.m; }
   get log() { return this.now.log; }
   get lids() { return this.now.lids; }
-  step(dt: number, host: PieceHost) { host.clear?.(); this.opens = Math.max(0, this.opens - dt / 0.45); this.now.step(dt, this.told); this.glowing = this.now.glows(host); if (this.won) this.goes(this.round + 1, host); }
+  step(dt: number, host: PieceHost) { host.clear?.(); this.opens = Math.max(0, this.opens - dt / 0.45); 
+    // (nothing begins while the level's own card is up: Dot's first words stood behind it. A touch sends it away, as everywhere. 12-26)
+    if (this.waits > 0 && this.round === 0 && introCardUp()) { this.waits -= dt; dt = 0; } else if (!introCardUp()) this.waits = 0;
+    this.now.step(dt, this.told); this.glowing = this.now.glows(host); if (this.won) this.goes(this.round + 1, host); }
   respawn(_host: PieceHost) { this.now.respawn(); }
   resume(host: PieceHost, held: readonly number[]): boolean { const i = held[0]; if (!(i > 0 && i < this.rows.length)) return false; this.goes(i, host); return true; }
   hurts(): PieceHurt | null { return this.now.hurts(); }

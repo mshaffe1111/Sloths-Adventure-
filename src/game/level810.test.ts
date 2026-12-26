@@ -12,6 +12,7 @@ import { setControlStyle } from './controlPrefs.ts';
 import { CREATURE_LORE } from './creatureLore.ts';
 import { GameEngine } from './engine.ts';
 import { RealPlay } from './realPlay.ts';
+import { setIntroCardUp } from './introCard.ts';
 import { sceneList, unlockedScenes } from './sceneList.ts';
 import { generateStage } from './stageGenerator.ts';
 import { builtStageKeys } from './stageManifest.ts';
@@ -128,6 +129,12 @@ test('his last heart costs a life in every round, also out of a flower: the engi
     for (let i = 0; i < 30 * 60 && !asked; i++) { e.input.touchesDown = 1; o.p.hp = Math.min(o.p.hp, 1); o.sim.frame({}); }
     assert.equal(o.q.round, r); assert.equal(asked, 1, `round ${r + 1}: no life was asked for`); assert.equal(held, false, `round ${r + 1}: he is still held, and the engine takes none`);
   }
+});
+
+test('nothing begins while the level\'s own card is up: her clock stands and Dot is silent; then it runs', () => {
+  const o = open(), q = o.q as unknown as { now: { word: unknown; age: number } }; setIntroCardUp(true);
+  try { for (let i = 0; i < 30 * 5; i++) o.sim.frame({}); assert.equal(q.now.word, null); assert.equal(o.q.m.t, 0); } finally { setIntroCardUp(false); }
+  for (let i = 0; i < 30; i++) o.sim.frame({}); assert.ok(q.now.word, 'now she says it'); assert.ok(Math.abs(o.q.m.t - 1) < 0.1);
 });
 
 test('the view may go as far as the trunks of the wood he is in, and no further (the engine lays it by this, cameraFollow.ts roomXRange)', () => {
