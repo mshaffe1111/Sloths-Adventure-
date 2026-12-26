@@ -46,7 +46,8 @@
 | The same, seven falls in one place, in 8-1 and 8-3, Normal and Easy | `e9c212d65` | ENG-W6A | at the third fall, 7.8 s on the open screen (REPORTED) |
 | The build, chunk sizes, 970 pictures; What's New looked at both ways up | `e9c212d65`, `cdd625b62` | ENG-W6A | PASS (REPORTED) |
 | Old against new, 94 plays, for the thin floors | ENG-W5D's `ee3d7f4b8` | ENG-W5D | nothing else moved (REPORTED) |
-| Played whole | ___ | the lead | ___ |
+| Played whole by touch, on Normal | the joined trees before the frozen head: 8-1 and 8-6 on `b80050471`, 8-2 and 8-3 on `88d1f5391`, 8-4 on `9433c005b` | the lead | 8-1 134.6 s, upright and sideways, no fall; 8-2 143 s and 8-3 121 s, sideways; 8-4 134.3 and 134.5 s; 8-6 131.9 s upright and 132.4 s sideways, one try lost (REPORTED) |
+| 8-2 and 8-3 upright | `7f130bdda` | the lead | ___ (the lead fills this in) |
 | The first full run, 52013691171 | `cdd625b62` | GitHub | three red jobs, above; all twelve test parts through (CHECKED) |
 | The full run of the frozen commit, 52021024355 | `7f130bdda` | GitHub | ___ |
 
@@ -57,7 +58,7 @@
 | 3, 4 | Nothing sent, nothing loaded from the web | the store build of `7f130bdda`: "Store build check passed", no tracking, ads, collector, service worker or outside addresses (CHECKED) |
 | 5 | Sound stops in the background | 8-1, 8-2, 8-3, 8-4 and 8-6 on `cdd625b62` (CHECKED) |
 | 6 | Leaving, coming back and rotating keep the place | the same five, turned both ways, sent away, brought back (CHECKED). In the app, a place kept in an old layout of these levels is not used: the level begins at its start (read) |
-| 7 | No dead ends | wild thumbs, 30 runs of 4 minutes in the five levels, Normal and Easy: nobody lost a life or left the level; hearts only in 8-3 on Normal, where a missed throw costs one (CHECKED); played home: ___ |
+| 7 | No dead ends | wild thumbs, 30 runs of 4 minutes in the five levels, Normal and Easy: nobody lost a life or left the level; hearts only in 8-3 on Normal, where a missed throw costs one (CHECKED); all five played home by the lead, above (REPORTED) |
 | 8 | Saves survive | a finished 0.10.27 save (100 stages, 48 finds, 99 trophies shown) opened on the store build of `7f130bdda`: 126 keys, none lost, none changed, no page error; the map shows all of World 8 with its stars, the old 8-5 and 8-9 under their old words (CHECKED) |
 
 ## Not checked, and known
