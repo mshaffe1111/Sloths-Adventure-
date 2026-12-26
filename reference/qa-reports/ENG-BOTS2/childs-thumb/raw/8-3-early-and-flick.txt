@@ -1,0 +1,20 @@
+8-3 (typical, early) normal taught: through 12/12, tries lost 4.3 (most 5), 154 s
+   caught by nobody, thrown by 24 24x; set back, thrown by 24 24x; caught by nobody, thrown by 34 24x; set back, thrown by 34 24x; hearts lost 2 12x; caught by nobody, thrown by 33 3x; set back, thrown by 33 3x
+   normal held by 24: lost 0 of 0 without; taught 24 of 36
+   normal held by 34: lost 0 of 0 without; taught 24 of 48
+8-3 (typical, early) easy taught: through 12/12, tries lost 4.0 (most 4), 172 s
+   caught by nobody, thrown by 24 24x; set back, thrown by 24 24x; caught by nobody, thrown by 34 12x; set back, thrown by 34 12x; caught by nobody, thrown by 41 12x; set back, thrown by 41 12x
+   easy held by 24: lost 0 of 0 without; taught 24 of 36
+   easy held by 34: lost 0 of 0 without; taught 12 of 72
+   easy held by 41: lost 0 of 0 without; taught 12 of 72
+8-3 (typical, flick) normal taught: through 12/12, tries lost 6.0 (most 6), 169 s
+   caught by nobody, thrown by 7 12x; set back, thrown by 7 12x; caught by nobody, thrown by 24 24x; set back, thrown by 24 24x; caught by nobody, thrown by 33 12x; set back, thrown by 33 12x; caught by nobody, thrown by 34 24x; set back, thrown by 34 24x; hearts lost 3 12x
+   normal held by 7: lost 0 of 0 without; taught 12 of 36
+   normal held by 24: lost 0 of 0 without; taught 24 of 36
+   normal held by 33: lost 0 of 0 without; taught 12 of 48
+   normal held by 34: lost 0 of 0 without; taught 24 of 36
+8-3 (typical, flick) easy taught: through 12/12, tries lost 5.0 (most 5), 155 s
+   caught by nobody, thrown by 7 12x; set back, thrown by 7 12x; caught by nobody, thrown by 24 24x; set back, thrown by 24 24x; caught by nobody, thrown by 34 24x; set back, thrown by 34 24x
+   easy held by 7: lost 0 of 0 without; taught 12 of 36
+   easy held by 24: lost 0 of 0 without; taught 24 of 36
+   easy held by 34: lost 0 of 0 without; taught 24 of 36
