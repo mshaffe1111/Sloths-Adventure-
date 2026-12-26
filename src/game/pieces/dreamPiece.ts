@@ -6,6 +6,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import type { Collectible, Platform } from '../types.ts';
 import { sound } from '../audio.ts';
 import { FreshThumb, setBackX } from '../freshThumb.ts';
+import { SecondFlick } from './secondFlick.ts';
 import { bedAt, breathe, count, DOORS, DREAM, HILL, letGo, lyingAt, petals, TAPIR, under, type Bloom, type Bough, type DreamLaid, type World } from '../dream.ts';
 
 import { FONT_DISPLAY, FONT_UI } from '../fonts.ts';
@@ -104,6 +105,7 @@ export class DreamPiece implements StagePiece {
     this.hangs = { i, t: 0, bend: 0 };
     this.last = i;
     this.off = 0;
+    this.second.took(host); this.soon = true;
     if (host.player) host.player.vy = 0; // (as a stage opens he is not there yet)
     this.log.push({ t: host.t, what: `hangs ${this.world}`, at: i });
   }
@@ -152,8 +154,9 @@ export class DreamPiece implements StagePiece {
   private lifted(): number { const u = Math.max(0, Math.min(1, (this.lid - HILL.stirs) / HILL.opens)); return this.lid < 0 ? 0 : 74 * u * u * (3 - 2 * u); }
   /** set back, he waits for a fresh thumb */
   readonly fresh: FreshThumb;
-  /** (and the flick that brought him into a flower does not throw him out of it again: half a second, as in 8-10) */
-  holdsHim(): boolean { return this.lid >= 0 || (!!this.hangs && this.hangs.t < 0.5) || this.fresh.holds(); }
+  /** (and the flick that brought him into a flower does not throw him out of it again: half a second, as in 8-10; and a child's flick is often two, the second up to 1.15 s after it on Easy: pieces/secondFlick.ts, ENG-W5F) */
+  holdsHim(): boolean { return this.lid >= 0 || (!!this.hangs && (this.hangs.t < 0.5 || this.soon)) || this.fresh.holds(); }
+  private readonly second = new SecondFlick(); private soon = false;
 
   /** he breathes, and what he stands on of himself goes up and down with it */
   private breathes(dt: number, host: PieceHost) {
@@ -191,6 +194,7 @@ export class DreamPiece implements StagePiece {
     this.free = Math.max(0, this.free - dt);
     if (this.wash > 0) { this.wash += dt; if (this.wash > 0.5) this.wash = 0; }
     if (this.hangs) {
+      this.soon = this.second.tooSoon(host);
       const h = this.hangs, was = this.off, on = !!host.glass?.().on && h.t < DREAM.rests;
       h.t += dt;
       h.bend += ((host.steer ?? 0) - h.bend) * Math.min(1, dt * 6);

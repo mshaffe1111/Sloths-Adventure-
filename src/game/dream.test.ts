@@ -445,6 +445,13 @@ test('8-2, who does what he was taught once more never falls: out of any flower 
     if (k > 1) continue; t.sim.frame({ press: true, jump: true, up: true }); for (let i = 0; i < 30 && !t.h.hangs; i++) t.sim.frame({ jump: i < 9 }); assert.equal((t.h.hangs as { i: number } | null)?.i, k, `flower ${k} from ${t.h.world}, ${setting}: one hop, and he is not in it`);
   }
 });
+test('a second flick so soon after the one that brought him into a flower does nothing: 0.6 s after it on Normal, 1.1 s on Easy; later it takes him off, as ever', () => {
+  for (const [setting, early, late] of [['normal', 0.6, 1], ['easy', 1.1, 1.4]] as const) for (const again of [early, late]) {
+    const t = level(setting), f = t.h.row.blooms[4], glass = (t.sim.e as unknown as { input: { touchesDown: number } }).input; t.h.hangs = null; t.h.doors = 4; (t.h as unknown as { set(host: unknown, w: string): void }).set(t.sim.e, 'awake'); glass.touchesDown = 1; t.sim.stand(f.x - 90, 3458); t.run(1.4);
+    t.sim.frame({ right: true, press: true, jump: true, up: true }); let i = 1; for (; i < again * 30; i++) t.sim.frame({ right: !t.h.hangs, jump: i < 9 });
+    assert.equal((t.h.hangs as { i: number } | null)?.i, 4, `${setting}: he is in it`); t.sim.frame({ press: true, jump: true, up: true }); t.sim.frame({ jump: true }); assert.equal(!!t.h.hangs, again === early, `${setting}, ${again} s after the first`);
+  }
+});
 test('8-2, its petals, its bell and its flags: each petal in one world only; the bell is on the way; never more than two screens without a petal, but in the last dream', () => {
   const t = level(), T = (t.h as unknown as { things: { petals: Array<{ it: { x: number; y: number; hidden?: boolean; collected: boolean }; in: string }>; bell?: { collected: boolean }; flags: Array<{ closed?: boolean; reached: boolean }> } }).things, W = t.h as unknown as { set(host: unknown, w: string): void };
   assert.ok(T.petals.length === t.h.row.petals!.length && T.petals.length >= 18 && T.bell && T.flags.length === 10);

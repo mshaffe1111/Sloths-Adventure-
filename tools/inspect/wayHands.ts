@@ -26,6 +26,8 @@ import { play76 } from '../difficulty/level76Hand.ts';
 import { playHeavy } from '../difficulty/heavyHand.ts';
 import { playRoad } from '../difficulty/road71Hand.ts';
 import { dreamWalk } from '../../src/game/dreamPlays.ts';
+import { playSleep } from '../difficulty/sleepWalkHand.ts';
+import { playTree } from '../difficulty/nightTreeHand.ts';
 
 export type Pace2 = 'quick' | 'typical';
 /** he is at the door, or where he was when he stopped */
@@ -51,6 +53,8 @@ export const WAY_HANDS: Readonly<Record<string, (setting: Setting, w: Pace2, see
   '7-10': (s, w, n) => { const q = fightPlay(w === 'quick' ? 'knows it' : 'ordinary', s, n); return { out: q.home, at: q.at }; },
   // (two worlds in one tree, asleep and awake by turns: no bot knows a flower. Quick goes straight on past the find; the ordinary one flicks as people do)
   '8-2': (s, w, n) => { const q = dreamWalk(w === 'quick' ? { late: 0.15, off: 10, seed: n } : { late: 0.35, off: 25, loose: true, fork: 'waits', past: 'high', seed: n }, s, 400, 'level'); return { out: q.won, at: `${q.log.at(-1) ? JSON.stringify(q.log.at(-1)) : 'the start'}, ${q.t.toFixed(0)} s in` }; },
+  '8-7': playSleep, // (ENG-W6HERD's hand)
+  '8-8': playTree, // (ENG-W6LIGHTS's hand)
 };
 /** the hand's run: at the door or not, the hearts it cost, and the level in play */
 export interface HandRun extends Played { hearts: number; seconds: number }
