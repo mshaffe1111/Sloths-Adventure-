@@ -1,17 +1,24 @@
-# REL-52, the release lane: turnover note (12-26, 4:49 PM ET)
+# REL-52, the release lane: turnover note (12-26, 6:01 PM ET)
 
 ## Where things stand
-- **Live: 0.10.26, "Three stars at the top"**, PR #103, main `b1670be5fa1bc4610ffd698127ad79426233b890` (its tree is the tested `d19f04f2c`), merged 6:09 PM, APK `sloths-adventure-0.10.26-71.apk` 6:13 PM, website 6:57 PM. All green.
-- **0.10.25** the same day: PR #102, website 3:27 PM, APK `sloths-adventure-0.10.25-70.apk`.
-- The text of 0.10.26 is one file, ENG-W6A's: `reference/qa-reports/ENG-W6A/PR-0.10.26.md` on `t-eng-w6a`.
-- **0.10.27, "Everybody to bed (8-7 and 8-8)"**, PR #104, merged 12-26 4:47 PM ET, main `b0cafde91458c9e906c05f05bcfc17f74ac251ad` (its tree is the tested `59f8dc8d1`). APK run 52013451190, website run 52013451198: to be checked.
-- **Next: 0.10.28, "Up past bedtime"** (8-1, 8-2, 8-3, 8-4, 8-6): ENG-W6MUD's tree, last after 8-3's commit; ENG-W6A joins on `t-eng-w6a`; words and version `next/version-0.10.28.patch`, the lead's yes 4:20 PM. Read only what changed since `59f8dc8d1` (the lead: the week's allowance; don't repeat what builders and GitHub proved).
-  - The ONE text: `next/PR-0.10.27.md` here. Run 51998918387 on `4f4881911` had one red (a test's list with 8-8).
-  - A second release tonight with whichever of 8-1, 8-2, 8-4, 8-6 are green. For later: 8-7's pink sky on a slow line (0.10.28); 8-8 fetches four sunrise pictures it never shows (417 KB); the shrine's last line in every world comes with 8-1.
+- **0.10.27, "Everybody to bed (8-7 and 8-8)"**, PR #104, merged 12-26 4:47 PM, main `b0cafde91458c9e906c05f05bcfc17f74ac251ad` (its tree is the tested `59f8dc8d1`). APK `sloths-adventure-0.10.27-72.apk` out 4:52 PM, checked. Website: publish run 52013451198 green, gh-pages `af55e195a` 5:55 PM holds 0.10.27 and every file its stage list names; the last step, "pages build and deployment", was still queued at 6:01 PM: not confirmed live. Text: `next/PR-0.10.27.md`.
+- **0.10.28, "Up past bedtime" (8-1, 8-2, 8-3, 8-4, 8-6)**: frozen at `7f130bdda9e45a2f321fa63326b6628523b7d2da` on `t-eng-w6a` (tree `9115956041cfadd4f9fe31158ce462164322e886`), read, my yes given. Full run 52021024355 since about 5:54 PM. Text: `next/PR-0.10.28.md`; open in it: the run's result (twice), 8-2 and 8-3 upright (the lead's). The lead opens the PR, Matt merges with "Create a merge commit".
+- **0.10.29, "Almost morning" (8-5, 8-9, 8-10; 8-1 kinder)**: name and four lines sent to the lead for a yes 6:01 PM; `next/version-0.10.29.patch` on 0.10.28's tree, dated 12-26 (change it if it ships later); it goes in last, on the lead's word. Text begun: `next/PR-0.10.29.md`. Trees: ENG-W6MUD's `776d0990e7` (all but 8-5), 8-5 on `t-eng-w5f`. Read only what changed since `7f130bdda`. How 8-10 ends stays out of every text for players.
+- Before it: 0.10.26 PR #103 (`b1670be5fa1bc4610ffd698127ad79426233b890`), 0.10.25 PR #102, both 12-25.
+- For later, seen on 0.10.27 and 0.10.28: 8-8 fetches four sunrise pictures it never shows (417 KB); the clip check has not seen 8-3's new card; the lives sign's leaf stands slightly off the left edge upright at 390 px where a goal bar hangs (old).
+
+## Before every push that starts a run (agreed with ENG-W6A, 12-26)
+They push the tree with [skip ci] and send the hash; I run the quick gates on it, about 5 minutes, and only on my word comes the push without [skip ci]: tsc, generality, known lists, **timecheck**, roadmap, artcheck, shardproof, inventory, coverage, the version and list tests, and `filelist.mjs <dist> --walk`.
+
 - **Learned on 0.10.27:**
   - Two right changes to what Dot says cancelled each other at the join; no test of either lane could see it. A join of two such changes is tried on the page with REAL falls (`tools/release/help.mjs`, `easy.mjs`): put him over the water and let the game's own step take the life; a life taken from outside the step proves nothing.
   - A new rule that measures a way (petals, starts) is asked on the level it was written for AND on what it does not see: 8-7 had no petal, green everywhere, because start and exit stand together.
   - When a stage becomes hand-made, search its number in every test's list before the run (`grep -rn "'8-8'" src --include=*.test.ts`), also in `gen2/`.
+
+- **Learned on 0.10.28** (its first run had three red jobs, four causes; two of them the quick gates above would have shown in minutes):
+  - A new file in `src/assets/pickups/` goes on EVERY level's picture list; only the walk sees that it is missing.
+  - Any change to how the engine moves him, however small, remakes 1-1's record of the test players: 7 of 320 runs moved by the thin-floor cure alone. Make the record again and say which bound was, or was not, touched.
+  - When an old level is replaced, its seeds go too (`seeds.test`): curate again in the same join.
 
 ## What the release lane does after the merge, in this order
 1. `git fetch origin main`; main's tree must be the frozen commit's tree (`git rev-parse <hash>^{tree}` of both).
