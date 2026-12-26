@@ -80,7 +80,8 @@ const SAYS: ReadonlyArray<readonly [piece: string, word: Word, n: number, why: s
   ['mothMeetPiece', 'Bounce', 1, 'her flower throws her back up, as the buds do'],
   ['mothMeetPiece', 'Knock', 2, 'his hands close on her feet; he pushes her off'],
   ['mothFlyPiece', 'Knock', 4, 'the jar\'s lid springs open; his hands close on her feet; he lets go of her; the light is out and she shakes him off'],
-  ['mothLightPiece', 'Knock', 4, 'his hands close on her feet; he lets go of her; his paws close on the jar; the jar catches on its hook'],
+  ['mothLightPiece', 'Bounce', 1, 'the flower throws her back up, as the buds do'],
+  ['mothLightPiece', 'Knock', 6, 'his hands close on her feet, and again as the flower has thrown her up; he lets go of her, and pushes off her over the flower; his paws close on the jar; the jar catches on its hook'],
   ['mothPiece', 'Bounce', 2, 'the bud throws her back up; the shut one bursts under him: soft and fleshy, as the recording is'],
   ['mothPiece', 'Knock', 11, 'the great one sets him down; his hands close, on her feet (and once more by the last edge, if he has every petal; and she sets him down on the moon), on the moon, on an edge; her feet close on his paws; he kicks off her; he comes down on the shut bud; she bumps into the rock with him, on either side (the grips were a creaking vine: there is none)'],
   // World 8 (8-6 in gray, ENG-SWIM: chosen by what this list and sfxRec.ts say of each recording, NOT by ear yet)
