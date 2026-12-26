@@ -83,9 +83,10 @@ test('who only waits on the shut bud is shown upward, and any flick later still 
     assert.ok(piece.stand && Math.abs(p.x - b.x) < 4, 'he stands on it still');
     sim.frame({ press: true, jump: true });
     let t = 0;
-    for (; t < 4 && !p.grounded; t += DT) sim.frame({ [push]: true });
+    let high = 0, left = 0, right = 0; for (; t < 8 && !p.grounded; t += DT) { sim.frame({ [push]: true }); high = Math.max(high, m.row.lift!.y - p.y); if (p.y < m.row.lift!.y - 60 && !m.crest) { left = Math.min(left, m.lean ?? 0); right = Math.max(right, m.lean ?? 0); } }
     assert.ok(p.grounded && p.y === m.row.lift!.y && p.x > m.row.x1 + 60, `${push}: ${p.x.toFixed(0)}, ${p.y.toFixed(0)} after ${t.toFixed(1)} s`);
-    assert.ok(t < 3.2 && p.y < floor - 400);
+    // (three seconds and more up in the open sky, and she leans the way his thumb does: the lead, 12-26)
+    assert.ok(t > 5 && t < 7.6 && high > 250 && p.y < floor - 400, `${push}: ${t.toFixed(1)} s, ${high.toFixed(0)} px over the cliff`); assert.ok(push === 'left' ? left < -0.2 : right > 0.2, `${left} ${right}`);
   }
 });
 
@@ -216,7 +217,7 @@ test('the petal beside the cliff: a push that way within three quarters of a sec
     m.mode = 'shut'; m.t = 1; m.bud = b; m.x = bud.x; m.y = bud.y - MOTH.tall; m.spent.fill(true);
     p.x = bud.x; p.y = bud.y - 60; p.vy = 100; p.grounded = false;
     let up = 0;
-    for (let t = 0; t < 8 && (m.mode as string) !== 'away'; t += DT) { if ((m.mode as string) === 'lifts') up += DT; sim.frame(piece.stand ? { press: piece.stand.t > 0.5, jump: true } : up >= after ? { [side]: true } : {}); }
+    for (let t = 0; t < 12 && (m.mode as string) !== 'away'; t += DT) { if ((m.mode as string) === 'lifts') up += DT; sim.frame(piece.stand ? { press: piece.stand.t > 0.5, jump: true } : up >= after ? { [side]: true } : {}); }
     assert.equal(m.mode as string, 'away', 'she brings him up');
     assert.equal(piece.got[0][0] > 0, after < 1 && side === 'left', `${after} s, ${side}`);
   }

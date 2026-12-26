@@ -1,11 +1,11 @@
 /**
  * flyChase: SHE FORGETS THAT SHE IS CROSS (8-5, the walk home; ENG-W5F, the lead's yes 12-26). A firefly crosses their way, and she goes after it with him in tow: on, over what is in the way, round once, round once
- * more and wider, and on again; then it goes out, and she remembers. The way alone, from where they are to where she sets him down. World px, y down; pieces/alongPiece.ts runs it.
+ * more and wider, and a third time, the widest, where the petal hangs; and on again; then it goes out, and she remembers. The way alone, from where they are to where she sets him down. World px, y down; pieces/alongPiece.ts runs it.
  */
 export interface ChaseRow { /** it comes once he has walked so far with her (x) */ from: number; /** the middle of its rounds */ mid: number; floor: number }
 export const CHASE = {
   /** she sees it (s); from there into the first round (s); each round: how long (s), how wide and how high from its middle (px); and on, down to the ground again (s, px) */
-  sees: 0.5, into: 0.8, rounds: [{ s: 1.9, rx: 118, ry: 58 }, { s: 2.5, rx: 168, ry: 84 }], on: 0.85, far: 250,
+  sees: 0.5, into: 0.8, rounds: [{ s: 1.9, rx: 118, ry: 58 }, { s: 2.5, rx: 168, ry: 84 }, { s: 3.4, rx: 214, ry: 104 }], on: 0.85, far: 250,
   /** her height over the floor at a round's foot (his feet clear a stump), and as he walks under her (px) */
   low: 206, walks: 120, /** slower at the top, faster at the foot (0..1) */ sways: 0.36, /** it flies so long before her (s) and so much higher (px) */ leads: 0.4, over: 34,
   /** how far his body lags behind her (s of her way), at most (px) */ lags: 0.13, most: 46,

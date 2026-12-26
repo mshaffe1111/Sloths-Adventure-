@@ -23,20 +23,20 @@ test('her way has no jump in it, never goes into the ground or the log, and ends
   assert.ok(fast < 760, `${fast.toFixed(0)} px/s`); assert.ok(Math.abs(was.x - R.mid - CHASE.far) < 3 && Math.abs(was.y + CHASE.walks) < 2);
 });
 
-for (const set of ['normal', 'easy'] as const) test(`${set}: he only walks: she sees it, off his feet he goes round twice, is set down past the log, and still has her; once, not again`, () => {
+for (const set of ['normal', 'easy'] as const) test(`${set}: he only walks: she sees it, off his feet he goes round three times, wider each time, is set down past the log, and still has her; once, not again`, () => {
   const { sim, p, b, piece } = toy(set); let towed = 0, top = 0;
-  for (let t = 0; t < 16 && p.x < b.x + b.width - 60; t += DT) { sim.frame({ right: true }); if (piece.has === 'tows') { towed += DT; top = Math.max(top, b.y - p.y); assert.ok(p.y <= b.y); } }
+  for (let t = 0; t < 20 && p.x < b.x + b.width - 60; t += DT) { sim.frame({ right: true }); if (piece.has === 'tows') { towed += DT; top = Math.max(top, b.y - p.y); assert.ok(p.y <= b.y); } }
   assert.deepEqual(what(piece).filter((w) => w === 'sees' || w === 'out' || w === 'push' || w === 'fell'), ['sees', 'out']);
-  assert.ok(towed > 5 && towed < 7, `${towed.toFixed(1)} s`); assert.ok(top > 200, `${top}`); assert.equal(piece.has, 'walks'); assert.equal(piece.got[0], 0);
+  assert.ok(towed > 8.5 && towed < 11, `${towed.toFixed(1)} s`); assert.ok(top > 200, `${top}`); assert.equal(piece.has, 'walks'); assert.equal(piece.got[0], 0);
 });
 
-test('its petal: a push off her in the upper half of either round has it; at the foot of one it does not, and then the firefly comes again as soon as he has her', () => {
-  const go = (at: number, steer: 0 | 1 | -1 = 0) => { const { sim, p, piece } = toy(); let in_ = 0, n = 0; for (let t = 0; t < 14; t += DT) { if (piece.has === 'tows') in_ += DT; const now = in_ >= CHASE.sees + CHASE.into + at; if (now) n++; sim.frame(now ? { press: n === 1, jump: n < 8, right: steer > 0, left: steer < 0 } : { right: true }); if (n > 6 && p.grounded) break; } return { got: piece.got[0] > 0, sim, p, piece }; };
+test('its petal hangs over the third round, the widest: a push off her in its upper half has it, however his thumb leans; from the rounds before it does not, and then the firefly comes again as soon as he has her', () => {
+  const go = (at: number, steer: 0 | 1 | -1 = 0) => { const { sim, p, piece } = toy(); let in_ = 0, n = 0; for (let t = 0; t < 18; t += DT) { if (piece.has === 'tows') in_ += DT; const now = in_ >= CHASE.sees + CHASE.into + at; if (now) n++; sim.frame(now ? { press: n === 1, jump: n < 8, right: steer > 0, left: steer < 0 } : { right: true }); if (n > 6 && p.grounded) break; } return { got: piece.got[0] > 0, sim, p, piece }; };
   // (however his thumb leans there is a good moment in each round, a breath long)
-  const [a, b] = CHASE.rounds;
-  for (const [from, to] of [[0.2, a.s], [a.s + 0.2, a.s + b.s]]) for (const lean of [0, 1, -1] as const) { let n = 0; for (let t = from; t < to; t += 0.1) if (go(t, lean).got) n++; assert.ok(n >= 4, `round from ${from} s, leaning ${lean}: he has ${(n / 10).toFixed(1)} s for it`); }
+  const [a, b, c] = CHASE.rounds, third = a.s + b.s;
+  for (const [from, to] of [[third + 0.2, third + c.s]]) for (const lean of [0, 1, -1] as const) { let n = 0; for (let t = from; t < to; t += 0.1) if (go(t, lean).got) n++; assert.ok(n >= 4, `round from ${from} s, leaning ${lean}: he has ${(n / 10).toFixed(1)} s for it`); }
   // (he has it: the firefly does not come again)
-  const h = go(a.s / 2); for (let t = 0; t < 8 && h.p.x < h.piece.m.x + 9000 && h.piece.has !== 'walks'; t += DT) { const d = h.piece.m.x - h.p.x; h.sim.frame(Math.abs(d) > 16 ? (d > 0 ? { right: true } : { left: true }) : {}); } for (let t = 0; t < 1.5; t += DT) h.sim.frame({}); assert.equal(h.got, true); assert.equal(h.piece.has, 'walks'); assert.equal(what(h.piece).filter((w) => w === 'sees').length, 1);
+  const h = go(third + c.s / 2); for (let t = 0; t < 8 && h.p.x < h.piece.m.x + 9000 && h.piece.has !== 'walks'; t += DT) { const d = h.piece.m.x - h.p.x; h.sim.frame(Math.abs(d) > 16 ? (d > 0 ? { right: true } : { left: true }) : {}); } for (let t = 0; t < 1.5; t += DT) h.sim.frame({}); assert.equal(h.got, true); assert.equal(h.piece.has, 'walks'); assert.equal(what(h.piece).filter((w) => w === 'sees').length, 1);
   const m = go(a.s); assert.equal(m.got, false); assert.ok(!what(m.piece).includes('fell'));
   // (he goes to her, wherever she sits, and takes her: there it is again)
   for (let t = 0; t < 10 && what(m.piece).filter((w) => w === 'sees').length < 2; t += DT) { const d = m.piece.m.x - m.p.x; m.sim.frame(Math.abs(d) > 16 ? (d > 0 ? { right: true } : { left: true }) : {}); }

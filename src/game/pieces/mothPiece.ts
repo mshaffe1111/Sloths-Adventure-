@@ -30,7 +30,7 @@ const OPENING = 0.2;
 const SEEN = 0.1;
 /** the shut bud: he stands on it from this near across (px), so high over its middle (px); it wobbles upward once he has waited so long (s), and again every so often (s); how his flick lifts him before
  *  she has him (px/s); on the way up a push swings him so far (px), so fast (1/s), and a petal is his from this near (px) */
-export const SHUT = { /** the view goes up to the cliff's top for so long (s) */ shows: 1.7, half: 106, top: 34, waits: 4, again: 1.5, hop: 330, swing: 56, by: 8, petal: 42 } as const;
+export const SHUT = { /** the view goes up to the cliff's top for so long (s) */ shows: 1.7, half: 106, top: 34, waits: 4, again: 1.5, hop: 330, swing: 56, by: 8, petal: 42, /** up in the open sky his thumb leans her over, him with her: so far (px), so quickly (1/s), so slanting (radians) */ sky: { swing: 170, by: 3.2, lean: 0.34 } } as const;
 /** she is in the picture from so far before where she waits (px), the view so wide at most (times the usual: he stays 34 px and more). The look at the whole gap: from so far before her (px); out, held and back
  *  so long (s), so wide at most; and he stands while it is wider than he may run in */
 export const LOOK = { ahead: 920, near: 2.05, /** ... upright */ nearUp: 1.6, /** (so far that a thumb held down through it still has over a second of bank before him) */ from: 540, out: 0.9, hold: 0.7, back: 0.8, wide: 4.6, /** sideways, while he hangs from her or flies: never wider than this (times): 44 px of him and more wherever he has to act (the lead, 12-26) */ flat: 1.17, /** upright only so far that he is plain beside the flowers (40 px on a phone): the first of them, and the rest as he comes to them (READ-1: "as small as a bud"; the lead, 12-25) */ upright: 1.55 } as const;
@@ -238,6 +238,8 @@ export class MothPiece implements StagePiece {
     if (this.edge) { p.jumpsLeft = 0; p.vx = 0; p.vy = -110; }
     // (the flower beside her: whole in the picture, sideways too, as long as she has him before it)
     { const m = this.on, b = m && m.mode === 'held' ? m.row.buds.find((q, k) => q.stays && !m.spent[k] && q.x > p.x - 90 && q.x < p.x + 420) : undefined; if (m && b && m.row.enough && m.kicks + 1 >= m.row.enough) { BOX.x0 = Math.min(p.x - 60, b.x - 70); BOX.x1 = Math.max(p.x + 60, b.x + 70); BOX.y0 = m.y - (flat ? 36 : 50); BOX.y1 = b.y + (flat ? 50 : 96); host.frame({ ...BOX, wide: flat ? LOOK.flat : 1.5, rate: 5 }); host.focus(BOX); } }
+    // (up into the open sky with her: him, her, and the sky they rise into)
+    if (this.on?.mode === 'lifts' && this.on.row.lift?.sky && this.on.y < this.on.row.lift.y + 60) { const q = this.on; BOX.x0 = q.x - 190; BOX.x1 = q.x + 190; BOX.y0 = q.y - (q.crest ? 60 : flat ? 215 : 130); BOX.y1 = p.y + (q.crest ? 90 : 24); host.frame({ ...BOX, wide: flat ? LOOK.flat : 1.3, rate: 3 }); host.focus(BOX); }
     if (this.on) { p.jumpsLeft = this.on.mode === 'lifts' ? 0 : this.litNow() >= 0 || this.on.row.x1 + 40 - p.x < THERE + 20 ? 1 /* (over a lit flower no push is wrong, nor right before the far ledge) */ : this.second.jumps(host); p.isDoubleJumping = false; p.vx = this.on.vx; p.vy = -110; } // (not falling: his leaf stays shut, glide.ts)
   }
   /** THE WAY OUT: on under the stars, his thumb swinging him to and fro; down on the last bank; the little one looks at him once more; and off they fly */
@@ -327,12 +329,12 @@ export class MothPiece implements StagePiece {
     }
     if (m?.mode === 'lifts') {
       // (his thumb swings them both: his hand is on her all the way)
-      { const by = ((m.y > m.row.lift!.y - MOTH.hang ? host.steer ?? 0 : 0) * SHUT.swing - this.swung) * Math.min(1, SHUT.by / 30); this.swung += by; m.x += by; this.ox *= 0.6; } this.oy *= 0.7;
+      { const U = m.row.lift!, sky = !!U.sky && m.y <= U.y - MOTH.hang, s = m.y > U.y - MOTH.hang || (sky && !m.crest) ? host.steer ?? 0 : 0, by = (s * (sky ? SHUT.sky.swing : SHUT.swing) - this.swung) * Math.min(1, (sky ? SHUT.sky.by : SHUT.by) / 30); this.swung += by; m.x += by; this.ox *= 0.6; m.lean = (m.lean ?? 0) + (s * (U.sky ? SHUT.sky.lean : 0) - (m.lean ?? 0)) * 0.16; if (U.sky) this.ox -= (m.lean ?? 0) * 7; } this.oy *= 0.7;
       p.x = m.x + this.ox; p.y = m.y + MOTH.hang + this.oy - Math.abs(this.ox) * 0.16; p.vx = m.vx; p.vy = 0;
       if (host.steer) p.facing = host.steer;
       const G = this.got[this.moths.indexOf(m)];
       m.row.lift!.petals.forEach((q, k) => { if (!G[k] && Math.hypot(q.x - p.x, q.y - (p.y - 50)) < SHUT.petal) { G[k] = 0.01; host.petal?.(q.x, q.y, G.filter((z) => z > 0).length); } });
-      if (setsDown(m)) { this.on = null; p.vx = 0; p.vy = 60; p.facing = 1; this.log.push({ t: host.t, what: 'down', x: p.x, y: p.y }); }
+      if (setsDown(m)) { this.on = null; m.lean = 0; p.vx = 0; p.vy = 60; p.facing = 1; this.log.push({ t: host.t, what: 'down', x: p.x, y: p.y }); }
       return true;
     }
     const R = this.round;
@@ -422,6 +424,7 @@ export class MothPiece implements StagePiece {
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
     if (this.stand) { drawHeroSloth(ctx, { ...host.player, grounded: true, hanging: false, vx: 0, vy: 0 }, host.t); return true; }
     if (!this.on && !this.edge && !this.round?.has && !(this.moon && this.moon.t >= 0 && !this.home)) return false;
+    if (this.on?.lean) { const m = this.on; ctx.save(); ctx.translate(m.x, m.y); ctx.rotate(m.lean! * 0.8); ctx.translate(-m.x, -m.y); drawHeroSloth(ctx, { ...host.player, x: m.x, y: m.y + MOTH.hang, hanging: true, grounded: false }, host.t); ctx.restore(); return true; }
     drawHeroSloth(ctx, { ...host.player, ...(this.stays && this.moon ? { x: this.moon.x + this.moon.ox, y: this.moon.y + this.moon.oy } : {}), hanging: true, grounded: false }, host.t);
     return true;
   }
@@ -517,7 +520,7 @@ export function drawMoth(ctx: CanvasRenderingContext2D, m: Moth, t: number, held
   ctx.save();
   ctx.translate(m.x, m.y + (m.mode === 'wait' ? 5 * Math.sin(t * 2.4) : 0));
   if (m.bump > 0) { ctx.rotate(0.35 * Math.sin(m.bump * 40) * m.bump * 2); ctx.scale(0.88, 1.1); }
-  ctx.rotate(m.mode === 'drop' ? 0.35 * Math.sin(m.t * 26) * Math.max(0, 1 - m.t) : Math.max(-0.2, Math.min(0.2, m.vx / 1200)));
+  ctx.rotate(m.mode === 'drop' ? 0.35 * Math.sin(m.t * 26) * Math.max(0, 1 - m.t) : Math.max(-0.2, Math.min(0.2, m.vx / 1200)) + (m.lean ?? 0));
   if (m.mode === 'bud') ctx.scale(1.16, 0.78); else if (m.mode === 'thrown' || m.mode === 'bursts') ctx.scale(0.9, 1.12);
   const paint = mothReady(), line = paint ? MOTH_INK : '#55555c';
   if (paint) mothWings(ctx, flap);
