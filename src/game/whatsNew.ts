@@ -20,6 +20,17 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.26',
+    date: '2026-12-25',
+    title: 'Three stars at the top',
+    items: [
+      'After a fall I wait till you push again. I don\'t run off the same edge twice!',
+      '7-8 can give all three stars now. Every heart kept, all the way to the top!',
+      'At 2-2\'s ponds the lily pads wait for me now, if I keep falling in!',
+      'When the internet is slow, stages open a bit sooner again.',
+    ],
+  },
+  {
     version: '0.10.25',
     date: '2026-12-25',
     title: 'Up and over, in one stroke',
