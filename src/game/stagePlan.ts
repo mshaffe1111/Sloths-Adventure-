@@ -54,7 +54,7 @@ const S = (type: StageSpec['type'], name: string, desc?: string, goal?: number):
 
 /** WORLD 8 ON THE MAP, 8-1 to 8-9 (the lead, 12-25): nothing in it is a sprint. A word is true of the level laid by hand (it has an `end` of its own), so the old 8-5 and 8-9 keep the word of their kind till theirs come (REL-52, 12-26) */
 const W8_MAP: ReadonlyArray<import('./types.ts').MapWord> = [
-  { word: 'Last light', icon: 'leaf' }, { word: 'Dreaming', icon: 'moon' }, { word: 'Catch me', icon: 'paw' },
+  { word: 'Last light', icon: 'leaf' }, { word: 'Dreaming', icon: 'flower' }, { word: 'Catch me', icon: 'paw' },
   { word: 'Small lights', icon: 'sparkle' }, { word: 'Moth ride', icon: 'glide' }, { word: 'Long glide', icon: 'glide' },
   { word: 'Bedtime', icon: 'home' }, { word: 'Lullaby', icon: 'moon' }, { word: 'Quiet walk', icon: 'fern' },
 ];
