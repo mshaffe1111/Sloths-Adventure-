@@ -59,6 +59,14 @@ test('8-8: with everybody in bed and his own hollow lit, the fern says nothing: 
   for (const calm of [true, false]) { const g = guided('8-8'), P = toTheDoors(g); P.onward(g.sim.p); g.step(3); assert.equal(P.lettingOut(), false); if (calm) { inBed(P); g.step(); Object.assign(P.tree.sly!, { phase: 'in', step: () => [] }); inBed(P); } // (and she who only pretended has stopped)
     g.step(3); assert.equal(P.lettingOut(), calm); g.step(20, () => g.sim.stand(g.fern.x + g.side, g.fern.y + 26)); assert.equal(g.said.some((t) => FERN.test(t)), !calm); }
 });
+test('help for who has just failed goes with him to his flag: sent as he falls, a screen and more from it, it is up there within a second; planted: as any tip about a place, it is gone as he is set back (REL-52, 12-26: 0 of 2 seen on the page)', () => {
+  for (const failed of [true, false]) {
+    const q = new GuideQueue(true), sd = new SetDown(), v = Object.assign(emptyGuideView(), { cssW: 390, cssH: 844, zoom: 0.9, camX: 2300, camY: 0, px: 2500, py: 700 }), line = "Flick up a little before the edge."; q.fadeK = FADE_K; q.readDone = true; let clock = 20000, up = -1;
+    const step = () => { clock += 1000 / 30; q.over(sd.step(v, clock, () => q.lines(), (x) => thingOff(x, v)), clock); const c = q.tick(clock, { danger: false, moveCount: () => 0, px: v.px, py: v.py, offView: (at) => offScreen(v, at) }); q.drain(); if (up < 0 && v.px < 1000 && c?.line.text === line) up = clock; };
+    for (let i = 0; i < 10; i++) step(); q.push({ key: 'struggle:death:25', text: line, kind: 'struggle', who: 'Dot', source: 'struggle', topic: 'gap', pastX: 2500, ...(failed ? { failed: true as const } : {}) }, clock); step();
+    Object.assign(v, { px: 140, camX: 0 }); const back = clock; assert.ok(offScreen(v, { x: 2500, y: 700 })); for (let i = 0; i < 60; i++) step(); assert.equal(up > 0 && up - back < 1000, failed, `${failed ? 'help' : 'PLANTED, any tip'}: up ${up < 0 ? 'never' : `${Math.round(up - back)} ms after he is back`}`);
+  }
+});
 test('a level that goes nowhere (one screen after another): a thing 500 px off on either side is behind him', () => {
   const v = (px: number) => ({ px, pw: 60, travel: 'stay' as const }); assert.deepEqual([400, 499, 501, 2000].map((d) => thingBehind(1000, v(1000 + d))), [false, false, true, true]); assert.deepEqual([400, 499, 501].map((d) => thingBehind(1000, v(1000 - 60 - d))), [false, false, true]);
 });
