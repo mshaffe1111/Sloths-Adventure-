@@ -201,6 +201,12 @@ export interface PieceHost {
   glass?(): { on: boolean; pushes: -1 | 0 | 1; moves: number; /** the finger that steers and where it is, across (css px); null: none does, or it is a key */ finger?: { id: number; x: number; lean?: -1 | 0 | 1 } | null };
   /** the way his thumb is held now (pieces/turnPiece.ts: pushing on against a wheel), 0 for neither */
   readonly steer?: -1 | 0 | 1;
+  /** any thumb is on the glass, still or pushing (or a key or a button is held) */
+  readonly thumb?: boolean;
+  /** he has flicked this frame, and this way: a sideways flick; or a jump flick, the way it leaned, else the way he steers or faces. 0: no flick */
+  readonly flick?: -1 | 0 | 1;
+  /** a pull or a flick straight down */
+  readonly pull?: boolean;
   /** [ENG-W5F] s since a flick of his last made a jump, on the ground or in the air (pieces/secondFlick.ts) */
   readonly flicked?: number;
   /** (ENG-W5E) what his thumbs say while a piece holds him (StagePiece.holdsHim), read before they are taken from him; null: none does */
@@ -385,12 +391,18 @@ export interface StagePiece {
   doorLit?(): number;
   /** he has reached the open exit (the door's own moment begins): a piece's exit moment starts here */
   exit?(host: PieceHost): void;
+  /** it says the level's own door words itself (they stand as long as its exit moment): the engine floats none (ENG-W6BASKET) */
+  readonly saysDoor?: boolean;
+  /** its flags light up without a word: somebody is speaking there (ENG-W6BASKET) */
+  readonly hushFlags?: boolean;
   /** nobody may be woken here: at the door he does not cheer, he waves, his mouth shut; and the door does not chime, `exit` says what is heard (ENG-SWIM: pieces/swoopPiece.ts) */
   readonly softly?: true;
   /** a tap during the exit's moment: a piece's exit moment ends now, at its end state */
   skip?(): void;
   /** its exit moment is still playing: the clear card waits for it (each piece bounds its own; a tap ends it, `skip`) */
   exitHolds?(): boolean;
+  /** the open door does not call him yet ("Touch the door!"): somebody he brings is still on the way; or the piece says it itself (sanctuaryDoor.ts drawDoorCall) */
+  exitWaits?(): boolean;
   /**
    * its exit moment PLACES him this step (a played ending: 4-7's last lip, pieces/edgeExitPiece.ts), after the engine's own step: true while
    * it does. While any piece carries him no life is lost and no fall sets him back (the engine, carryPieces)
@@ -398,6 +410,8 @@ export interface StagePiece {
   carry?(host: PieceHost): boolean;
   /** (DIRECT-59) it PLACES him this step, in play, after the engine's own step (7-9's halls keep him on the piece that rides): true while he is wholly its own, and no life is lost */
   places?(host: PieceHost): boolean;
+  /** it wants his flicks as the fingers make them (PieceHost.flick), whichever thumb it is */
+  readonly wantsFlicks?: boolean;
   /** [ENG-W6LIGHTS] it is ROCK to him from below and from the side: asked each step once he has moved and before the floors are read (where a run's rock holds him too, mossBody.ts), it puts him
    *  out of itself: his x, y, vx, vy (pieces/ceilingPiece.ts) */
   rock?(host: PieceHost): void;

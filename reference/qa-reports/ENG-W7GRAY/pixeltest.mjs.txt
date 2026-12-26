@@ -1,0 +1,27 @@
+// the ground's squares after a floor changed, against the same painted afresh: byte for byte. node zzground.mjs <port> <port|land> <ids>
+import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright');
+const [port, orient, ids] = process.argv.slice(2), sleep = (ms) => new Promise((r) => setTimeout(r, ms)), b = await chromium.launch();
+for (const id of ids.split(',')) {
+  const ctx = await b.newContext({ viewport: orient === 'port' ? { width: 400, height: 880 } : { width: 880, height: 400 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }); await ctx.route(/script\.google\.com/, (r) => r.abort());
+  const p = await ctx.newPage(); await p.goto(`http://127.0.0.1:${port}/?lessons=off&layout=1`, { timeout: 200000 }); for (let i = 0; i < 400 && !(await p.evaluate(() => typeof window.__play === 'function').catch(() => false)); i++) await sleep(300);
+  let ok = false; for (let k = 0; k < 8 && !ok; k++) { await p.evaluate((s) => window.__play(s, 1), id).catch(() => {}); await sleep(3500); ok = await p.evaluate((s) => window.__engine?.()?.currentStage?.config?.id === s, id).catch(() => false); } if (!ok) { console.log(id, 'NOT BUILT'); continue; }
+  await sleep(3000);
+  console.log(id, orient, JSON.stringify(await p.evaluate(async () => {
+    const A = await import('/src/game/protoArt.ts'), e = window.__engine(); e.stop?.(); window.requestAnimationFrame = () => 0; e.updateCamera = () => {}; const { groundBanks } = A;
+    let z = 7; const rnd = () => (z = (z * 48271) % 2147483647) / 2147483647, all = e.platforms, banks = groundBanks(all); const res = { tries: 0, squares: 0, kept: 0, bad: [], control: 0 };
+    const grab = () => { const o = {}; for (const q of A.groundSquaresInk()) o[q.k] = { cv: q.cv, d: q.cv.getContext('2d').getImageData(0, 0, q.cv.width, q.cv.height).data }; return o; };
+    const same = (a, c) => { let most = 0; if (a.length !== c.length) return 999; for (let i = 0; i < a.length; i++) { const d = Math.abs(a[i] - c[i]); if (d > most) most = d; } return most; };
+    for (let t = 0; t < 45; t++) {
+      const list = banks.filter((q) => q.width < 6000), q = list[Math.floor(rnd() * list.length)]; if (!q) break;
+      e.platforms = all.slice(); e.camera.x = q.x + q.width * rnd() - e.camera.viewportWidth * (0.2 + 0.6 * rnd()); e.camera.y = q.y - e.camera.viewportHeight * (0.3 + 0.5 * rnd());
+      A.releaseGroundChunks(); for (let i = 0; i < 16; i++) e.render(); const was = new Map(A.groundSquaresInk().map((s) => [s.k, s.cv]));
+      // (a bank goes; or it moves; or a new one stands there)
+      const how = t % 3; e.platforms = how === 0 ? all.filter((o) => o !== q) : how === 1 ? all.map((o) => (o === q ? { ...o, y: o.y + 37, x: o.x + 11 } : o)) : [...all, { ...q, id: 999999, x: q.x + q.width * 0.4, width: 180, y: q.y - 140, height: 140 }];
+      for (let i = 0; i < 40; i++) e.render(); const mine = grab(); A.releaseGroundChunks(); for (let i = 0; i < 40; i++) e.render(); const fresh = grab(); res.tries++;
+      for (const k of Object.keys(mine)) { if (!fresh[k]) continue; res.squares++; if (was.get(k) === mine[k].cv) res.kept++; const d = same(mine[k].d, fresh[k].d); if (d > 0) res.bad.push([t, how, k, d, Math.round(q.x), Math.round(q.width)]); }
+      if (t % 6 === 0) { A.releaseGroundChunks(); for (let i = 0; i < 40; i++) e.render(); const again = grab(); for (const k of Object.keys(fresh)) if (again[k]) res.control = Math.max(res.control, same(fresh[k].d, again[k].d)); }
+    }
+    res.nbad = res.bad.length; res.bad = res.bad.slice(0, 6); return res;
+  }))); await ctx.close();
+}
+process.exit(0);

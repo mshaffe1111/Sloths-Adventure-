@@ -135,7 +135,7 @@ export const STAGE_LINES: Record<string, string> = {
   '8-6': "Crossed a whole wood without touching the ground. Everyone was asleep. I landed as softly as I could. I know how I'd feel.",
   '8-7': 'Seven little ones walked over my stomach in their sleep. Eight, if you count Dot. She was counting.',
   '8-8': "Put a whole tree to bed. One of them was only pretending. I wasn't.",
-  '8-9': "The Monarch's wood is darker than the grotto. Dot didn't say a word about it. She was being brave for me.",
+  '8-9': "Dot slept on my head all morning. She had a lot to say. I've never walked so carefully.",
   '8-10': "The Monarch says the night is hers. I've been up through most of it lately. We came to an arrangement.",
   // World 9 · Volcanic Jungle
   '9-1': 'The air tastes like pepper out here. I sneezed twice and kept going. Sneezing is the fastest thing I do.',

@@ -35,6 +35,8 @@ what is wrong. Examples that work: `src/game/direct/basketHarness.ts`. To open t
 
 ## Caught: what it costs, and when she cannot look
 - **A catch costs one heart on Normal, only the put-back on Easy** (the lead, 12-23). Everywhere, no switch. His last heart is a life, as any last heart. It is one fall for the General's count either way.
+- **One mistake, one heart.** Caught in the air over a gap he hangs there till the put-back, so the gray does not charge him again. Fallen in the gray in a `sweep` row he is back on the bank, 30 px before `x0`,
+  never on a lit pillar. In the other rows a fall puts him on the last floor he left, with a basket on, and nobody looks until he moves.
 - **`blind: true | <x> | '<moment>'`** on any one `lunch` row: Dot has her wings over her eyes, and her cheeks tell nothing any more, in the basket or out of it. From that row on, once he is past that x, or once
   that moment has come (`basket:in`, `looked`, `caught`, `broke`, `sat`). For good, through every put-back. The otter's ears, turn and look stay, so from there on he must be able to SEE the otter.
 
@@ -149,6 +151,7 @@ On Normal a run from where a basket stops to the next one, or to the row's end, 
 going, and 274 px a second (`dashSpare`, `dashReach` in basketRow.ts). At `free: 2.2` that is 752 px, against 333 without the word. Easy keeps the plain rule (616 px at its 3.3 s):
 lay one more basket on the way there, and give `free` on Normal alone.
 - Played by the engine, 680 px with two gaps in it left 0.67 s, where the sum says 0.46: the sum is the careful one.
-- THE VIEW: while he sits within 120 px of the run's start it opens until the next safe place is in it, upright too (752 px fits, Pokey still 40 css px tall), and closes as he goes.
+- THE VIEW: while he sits within 240 px of the run's start it opens until the next basket is whole in it, or 75 px past the stretch's end if there is no basket (stand a flag there), upright too (752 px fits,
+  Pokey about 39 css px tall), and closes as he goes.
 - THE LAST HOP must land SHORT of the next basket: a root's end within 180 px before it and he flies over it, and has to turn round in the open.
 - Not together with a queue or a roll.
