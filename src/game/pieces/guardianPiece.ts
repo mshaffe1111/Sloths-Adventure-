@@ -1,6 +1,6 @@
 /**
  * pieces/guardianPiece — A GUARDIAN IS MET (guardian.ts; ENG-W6HERD): the frame in the engine. It asks the rounds, and does for all of them what 7-10 and 8-10 each did by hand: his flag and the kept place at a
- * round's start, the one step a last heart waits while something holds him, the thumb that was down when the rule turned, the heart row, the windows beside it, the words, the dark, the points at the end.
+ * round's start, the last heart that is lost while something holds him, the thumb that was down when the rule turned, the heart row, the windows beside it, the words, the dark, the points at the end.
  */
 import { FreshThumb } from '../freshThumb.ts';
 import { GUARD, Guardian, GUARDIANS, type GuardEvent, type GuardHim, type GuardianCast, type GuardianRow } from '../guardian.ts';
@@ -20,7 +20,7 @@ export class GuardianPiece implements StagePiece {
   readonly log: Array<{ t: number; e: GuardEvent }> = [];
   private readonly cast: GuardianCast;
   private readonly fresh: FreshThumb;
-  private hurt: PieceHurt | null = null; private soon = false; private held = false; private done = false;
+  private hurt: PieceHurt | null = null; private done = false;
   constructor(readonly row: GuardianRow, host: PieceHost, private readonly room: (r: NonNullable<GeneratedStage['room']>) => void) {
     const cast = GUARDIANS[row.cast]; if (!cast) throw new Error(`no guardian's cast '${row.cast}' (guardian.ts GUARDIANS: ${Object.keys(GUARDIANS).join(', ')})`);
     this.cast = cast; this.g = new Guardian(row, host.easy, cast.rounds(row, host.easy)); this.fresh = new FreshThumb(host); if (!row.easyHearts) this.neverOnEasy = true;
@@ -45,7 +45,7 @@ export class GuardianPiece implements StagePiece {
         host.flagAt?.(R.start, R.floor); if (g.i > 0 && e.how !== 'back') host.keep?.(R.start, R.floor, [g.i]);
         // (the thumb that was down as the rule turned is the old rule's: he stands till a new one comes. On the way to it he walks on: it is his own way)
         if (g.i > 0 && e.how !== 'back' && R.comes !== 'walks') this.fresh.setBack();
-      } else if (e.what === 'miss' && e.cost === 'heart') { this.hurt = { amount: 1, fromX: e.x, hold: true }; this.soon = this.held; }
+      } else if (e.what === 'miss' && e.cost === 'heart') { this.hurt = { amount: 1, fromX: e.x, hold: true }; }
       else if (e.what === 'word' && (e.word.who ?? 'guardian') !== 'guardian') host.says?.(e.word.text, e.word.who as 'Dot' | 'Pokey');
       else if (e.what === 'wins' && !this.done) { this.done = true; host.wins?.(GUARD.worth.won + GUARD.worth.heart * (g.row.hearts === false ? GUARD.worth.all : p.hp)); }
       this.cast.hears?.(e, host, g);
@@ -53,12 +53,9 @@ export class GuardianPiece implements StagePiece {
   }
   respawn(host: PieceHost) { this.hurt = null; this.does(this.g.life(), host); }
   resume(host: PieceHost, held: readonly number[]): boolean { const e = this.g.resume(held[0]); if (!e) return false; this.does(e, host); return true; }
-  /** (the engine takes no life while a piece holds him: a heart taken in its hands comes a step later, and it has let go of him by then. 8-10, 12-26: his last one was gone, and he played on with none) */
-  hurts(): PieceHurt | null { if (this.soon) { this.soon = false; return null; } const h = this.hurt; this.hurt = null; return h; }
-  places(host: PieceHost): boolean {
-    const p = host.player, was = this.hurt || p.hp <= 0; this.held = !was && !!this.g.round.places?.(p);
-    return this.held;
-  }
+  hurts(): PieceHurt | null { const h = this.hurt; this.hurt = null; return h; }
+  /** (the engine takes no life while a piece holds him. So as a heart goes, and with none left, no round has him, whatever it says: in 8-10, 12-26, his last one was gone and he played on with none) */
+  places(host: PieceHost): boolean { const p = host.player; return !this.hurt && p.hp > 0 && !!this.g.round.places?.(p); }
   holdsHim() { return this.g.part === 'end' || !!this.g.round.holds || this.fresh.holds(); }
   /** nobody is struck here */
   takesTap() {}

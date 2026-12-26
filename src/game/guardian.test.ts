@@ -53,15 +53,15 @@ test('a lost life: the round from its beginning, at its own flag; the rounds bef
   assert.equal(h.flag?.()?.x, WAY_ROW.rounds[1].start); T.q.g.have = 1; T.q.respawn(h); assert.equal(T.q.g.i, 1); assert.equal(T.q.g.have, 0); assert.equal(T.q.g.part, 'opens');
   const q = pure(); q.run(2); for (let i = 0; i < 3; i++) { q.miss(); q.run(GUARD.safe); } q.run(12); const help = () => q.all.filter((e) => e.what === 'word' && e.word.when === 'help').length; assert.equal(help(), 1); q.g.life(); assert.equal(q.R[0].agains, 1); q.run(8); assert.equal(help(), 2);
 });
-test('his last heart, taken while the round holds him, costs the life (8-10, 12-26): the hurt waits one step, and by then he is let go', () => {
+test('his last heart, taken while the round holds him, costs the life (8-10, 12-26): it has let go of him by then', () => {
   const T = guardianToy(GUARDIAN_TOY, guardianLayout, 'normal'), h = hostOf(T.sim); for (let i = 0; i < 40; i++) T.sim.frame({});
   const R = T.q.g.round as GuardRound & { step: GuardRound['step'] }; let holds = true, hit = false; R.places = (p) => { if (holds) { p.vx = 0; p.vy = 0; } return holds; }; T.q.g['freed' as never] = new Set([0]) as never; T.sim.p.hp = 1;
   R.step = (_d, _h, tell) => { if (!hit) { hit = true; assert.equal(tell.missed(0), 'heart'); } };
   for (let i = 0; i < 20 && !T.sim.died; i++) T.sim.frame({}); assert.ok(T.sim.died, 'he played on with none'); assert.equal(holds, true); assert.equal(T.q.places(h), false);
 });
 test('a thumb held from one round into the next does nothing till it is lifted', () => {
-  const T = guardianToy(GUARDIAN_TOY, guardianLayout, 'normal'), p = T.sim.p; for (let i = 0; i < 60; i++) T.sim.frame({}); T.glass(true); T.q.g.have = 3; let at = NaN;
-  for (let i = 0; i < 30 * 8; i++) { T.sim.frame({ left: true }); if (T.q.g.i === 1 && Number.isNaN(at) && Math.abs(p.vx) < 1) at = p.x; } assert.equal(T.q.g.i, 1); assert.ok(Math.abs(p.x - at) < 2, `${p.x} ${at}`); assert.equal(T.q.g.count[1].misses, 0);
+  const T = guardianToy(GUARDIAN_TOY, guardianLayout, 'normal'), p = T.sim.p, g = T.q.g; for (let i = 0; i < 60; i++) T.sim.frame({}); g.have = 3; while (g.part !== 'seam' || g.t < 1.1) T.sim.frame({}); let at = NaN;
+  for (let i = 0; i < 30 * 5; i++) { T.glass(true); T.sim.frame({ right: true }); if (g.i === 1 && Number.isNaN(at) && Math.abs(p.vx) < 1) at = p.x; } assert.equal(g.i, 1); assert.ok(at > 160 && at < 500, `he stands in the open: ${at}`); assert.ok(Math.abs(p.x - at) < 2, `${p.x} ${at}`); assert.equal(g.count[1].misses, 0);
   for (let i = 0; i < 4; i++) { T.glass(false); T.sim.frame({}); } const x = p.x; for (let i = 0; i < 15; i++) { T.glass(true); T.sim.frame({ right: true }); } assert.ok(p.x > x + 20, 'a new thumb is his own');
 });
 test('nothing begins under the start card, and it does not wait for ever', () => {
