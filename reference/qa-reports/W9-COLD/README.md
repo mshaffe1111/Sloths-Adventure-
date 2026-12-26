@@ -342,7 +342,10 @@ Sideways after the cure, 11 moments instead of 22: none.
 
 Limits: clock stepped by me, so nothing about how hard it feels; no sound; Easy not played; the trial is in `83-first-flick.js`.
 
-### 8-3 again at 1f97fe0a8 (the newest, for tonight; 3:05 to 3:23 PM). **YES, without a rest.**
+### 8-3 at 946647046 (THE ONE FOR TONIGHT; 3:31 to 3:58 PM). **YES.**
+960 first flicks upright at the 13 wide gaps after the first monkey (17, 36 and 42 in steps of 0.066 s): **0 lost.** The same trial on the version before (1f97fe0a8) as a control: **24 of 960**, at 17, 36 and 42. Whole by touch upright, Normal: 2:16, five hearts, 40 of 40. NOT finished: the flick trial sideways (stopped, it was time to end); sideways whole and Easy I played on 1f97fe0a8, not on this one. Between the two only one line of the monkeys' piece, `troop.ts` and tests changed.
+
+### 8-3 at 1f97fe0a8 (3:05 to 3:23 PM). **OUT OF DATE, and my "0 lost" here was wrong:** the trial counted a catch by a pale one as fine even when she hangs further down. ENG-W5E found that place by themselves.
 First flicks at the wide gaps: 696 upright, 696 sideways, 0 lost, also at monkey 36 (150 flicks there each way up, in steps of 0.066 s). 420 quick double flicks (0.06 to 0.5 s apart, upright): none caught and then lost. Whole from start to exit, five hearts, 40 of 40 each: upright Normal 2:18, sideways Normal 2:13, upright Easy 2:19. Not played: sideways Easy.
 
 ## 9-6 whole, ten places (40047fa8f, toy w96, gray, Normal; upright and sideways, both to the door; 3:23 to 3:30 PM)
@@ -361,7 +364,7 @@ First flicks at the wide gaps: 696 upright, 696 sideways, 0 lost, also at monkey
 
 Smaller:
 - Pushing right against the wall now counts as giving. That was my wish from noon, and it works.
-- On the way back at the fifth place I sat down once on the hot ground and fanned myself. No heart lost in the whole level (not looked at in numbers, seen in the pictures).
+- **One heart goes in the fifth place, and it feels wrong.** Whoever runs past the little one in the ground WITHOUT a coat gets bumped as it pops out: 5 to 4 (looked up in the numbers, sideways, x 5828, twice in the same place; upright I saw the bump, the hearts I didn't look at). It's the only blow I found in a level where everybody only wants to be cooler, and I was on my way to fetch mud for it. A startled hop back would be enough. The hot ground itself cost no heart: there I sat down once and fanned myself.
 - The one under the flowers (third place) and the one I jumped over (eighth) never got a coat from me, and the level says nothing about it. That's fine; if somebody goes back to them, it should be worth it. Not tried.
 Sideways: everything in view, both terraces at once, even better than upright.
 Limits: clock stepped by me, no sound, nothing about how hard it feels; Easy not played; no page errors.
