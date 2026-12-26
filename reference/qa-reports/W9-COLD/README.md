@@ -163,7 +163,8 @@
 **Does a held side ever fling him past or beside her?** On the way toward her: no. On the way back: yes, behind him.
 - **Second climb, first wide gap (246 to the side, 265 up), side held, real touches:** five flicks from the far left end of the swing to just past the right end, too early and too late ones among them: five of five landed. She waits with him for the right moment.
 - **On the way back** (four flicks): four times thrown away to the left, once with the loss of a heart. That is still "it just flings them sideways", only now it needs a flick in the wrong half.
-- **THE FAULT:** for exactly that there is a safety: the first time she holds on to him and swings on. **On this gap it never comes, because the jump that brings him into her hands already uses it up.** Checked three times, thumb up at once, after 0.12 s and after 0.3 s: each time "spared" is in the log before I had flicked at all. In `troopPiece.ts`, the line `flick = thumb.jump && !this.pressed`: my guess is that `pressed` is not set as she takes him, so the jump still held counts as a new flick. With that repaired, a wrong first flick there costs nothing.
+- **TAKEN BACK on Saturday 12-26: the fault described here never existed, the mistake was mine. See "8-3 again" at the end.**
+- ~~THE FAULT:~~ for exactly that there is a safety: the first time she holds on to him and swings on. **On this gap it never comes, because the jump that brings him into her hands already uses it up.** Checked three times, thumb up at once, after 0.12 s and after 0.3 s: each time "spared" is in the log before I had flicked at all. In `troopPiece.ts`, the line `flick = thumb.jump && !this.pressed`: my guess is that `pressed` is not set as she takes him, so the jump still held counts as a new flick. With that repaired, a wrong first flick there costs nothing.
 - **The two widest later on (440 and 420), thumb never lifted at all:** both landed, first try, no heart lost.
 - **The rest of the second climb,** side held: all landed, first try. If the thumb simply stays down from the throw before, it doesn't count with the next one. There it did no harm.
 - **All other monkeys: only calculated, not played** (`83-sweep.ts`, the game's own functions, 30 monkeys, 150 moments of the swing each, eyes always open): a held side never spoils a throw that would have landed without it, and lands more often on all but the long chain throw, which works differently.
@@ -244,7 +245,7 @@ How I played, for all of today: as yesterday, the built page in a browser, the c
   - What the blue light in the middle is I don't know. I went through it and nothing happened.
 - The ring on the floor looks like the light patch in the other room. Good: the same sign for the same thing.
 
-## 9-7 Vent Riding at 4a2e08072 (second read; 1:32 to 1:46 PM, with 9-2 in between; upright Normal, "Up the mountain" and "The whole level", 18 trees, 183 s to the end; sideways only to the cough). **YES, with one thing to change first (1).**
+## 9-7 Vent Riding at 4a2e08072 (second read; until 1:43 PM, with 9-2 in between; upright Normal, "Up the mountain" and "The whole level", 18 trees, 183 s to the end; sideways only to the cough). **YES, with one thing to change first (1).**
 - **Is the turn found?** Yes. Two misses, "Wait... it breathes.", and I held the pull until the breath bent the tree deeper than I can. The old thick tree makes sure I've understood it. Then the mountain's mouth: letting go as it breathes OUT, it spits me back; as it breathes IN, it takes me. Understood after one miss.
 - **Is it fun?** Yes. The leaves catch him now. And the cough: two eyes in the dark, a lump jumping up inside the rock, "hck", and out he comes, black with soot. I laughed out loud. The view over the whole day below him, every level with the path between them, is the biggest moment in World 9. (`97-2-day-cough-table.jpg`)
 - **Worst first**
@@ -253,3 +254,20 @@ How I played, for all of today: as yesterday, the built page in a browser, the c
   3. **After the three old ones, holding is suddenly wrong:** the next tree is close, held I fly over it. As a surprise good, but after two misses let the words say "not so far".
 - **Sideways:** I can see my own tree now (yesterday I couldn't). The next one often sticks out at the top, its crown cut off: trees 6, 8 and the mouth. No page errors.
 - My hand: after a miss it held until the breath was at its strongest, by the number, not by eye. So nothing about how hard that is.
+
+## 9-5 at 599a14713, sideways, Easy, all six walls to the end (1:44 to 1:46 PM, 82 s). **YES.**
+- Every wall fits whole into one picture, lava below, air above. (`95-4-sideways.jpg`) Sideways is the better way up for this level.
+- **Wall 5 has its rock from the start now,** on the two OUTER steps, and holds him there even when it's red: that was my wish on Friday. I saw it as "wait there", stood on the right one, it came by the low step, all as thought. On the third round it was done.
+- The end sideways: it falls asleep beside him; the view back over the tower is cut off below, walls 1 to 3 aren't in it. Upright they are.
+- For walls 2 to 4 a small helper thought ahead for me, for wall 5 I knew the way. Nothing else to change. No page errors.
+
+## 8-3 again, at c29ffdc85 (ENG-W5E's newest, w83p; 1:46 to 1:56 PM; upright, Normal). **YES.**
+**FIRST, MY MISTAKE.** On Friday I reported that the jump into her hands uses up her first holding on, "checked three times". **That is wrong.** She scoops him up as soon as he walks under her, without any jump. So he was already hanging when I "jumped", and it was a real flick, too early, and she held on to him exactly as she should. Checked today on Friday's version (8961bbd0c) as well: a real jump from the ground, thumb up at once and after 0.3 s, uses nothing up. ENG-W5E has built a guard because of me (0.35 s after the catch no flick counts, 7d27d55eb). It does no harm that I saw; whether it should stay is theirs to decide.
+- **Do the wide throws feel fair to a random thumb?** Measured with a hand that flicks at any moment, 0.3 to 2.5 s after the catch, without looking:
+  - **The first wide gap of the second climb (246 to the side, 265 up), 15 tries:** side held toward her: **9 of 11 get across.** First flick with no side or the wrong one: **0 of 4.** Three of the six losses cost a heart.
+  - **440 wide:** 3 flicks, 3 across. **420 wide:** 5 flicks, 3 across, nobody lost, twice she held on to him.
+  - **246/265 to the left ("Two at once"):** 6 flicks, 4 across, 1 lost. **200/240 ("The high climb"):** 3 flicks, 2 across, 1 lost.
+  - Small numbers, a blind hand, no person. But it isn't "almost impossible" any more.
+- **What's left:** who doesn't hold a side there doesn't get across, whatever the moment. So everything hangs on the words "Hold to a side: wider!". They must come before the first flick, not after the first fall. When exactly they come I haven't checked.
+- Three of the six losses came at the very first flick, without her holding on to him first. I don't know why; the moments: no side at the bottom of the swing; wrong side on the way back; right side on the way back.
+- Not checked: sideways, Easy. No page errors.
