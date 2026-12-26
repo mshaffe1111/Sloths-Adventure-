@@ -62,7 +62,7 @@
 | No heart can be lost: wild thumbs, 24 runs of 4 minutes on 8-7 and 8-8, he can be hurt, Normal and Easy | `ba4613f1a` | REL-52 | no heart and no life lost; a hurt planted in each was seen (CHECKED) |
 | Dot's help after falls, on the page, real falls 2,360 px from his flag | `ba4613f1a` | REL-52 | second life lost in one place: seen 8 of 8, upright, sideways, slowed six times, on Tips and on Help; Easy, where a fall only sets him back: at the third; before the cure 0 of 2 (CHECKED) |
 | The same in 2-1, 5-1 and 5-3 | `ba4613f1a` | ENG-W6A | 6.9 to 7.8 s on the open screen; 0.0 without the cure (REPORTED) |
-| Tests round the two levels | ___ | REL-52 | ___ |
+| 143 test files round the changes: the two levels, their rules, Dot's words, petals, starts, lists, sounds | `4f4881911` | REL-52 | 1229 of 1229 green, none red (CHECKED) |
 | Paint check, three parts, 102 stages; the engine tools' tests with tierBots; the 1-1 seed check | `668e626ab`, World 8's joins before the small cures | REL-52 | PASS; 75 of 75; 161 of 161 seeds clean on both settings (CHECKED). GitHub's run has them again on the frozen commit |
 | The layout lock, World 8 | before 8-7's petals | ENG-W6MUD | 8-7 and 8-8 moved, the other eight stand (REPORTED) |
 | 8-7 played whole in the game, upright and sideways | `149ccb56c` | the lead | home in 2:11 and 2:15, nobody lost (REPORTED) |
