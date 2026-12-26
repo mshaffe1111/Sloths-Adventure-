@@ -271,3 +271,28 @@ How I played, for all of today: as yesterday, the built page in a browser, the c
 - **What's left:** who doesn't hold a side there doesn't get across, whatever the moment. So everything hangs on the words "Hold to a side: wider!". They come about 2.4 s after the catch, if he does nothing (seen in pictures 0.3 s apart). Whoever flicks sooner has never read them. Let them stand there from the catch on, the first time.
 - Three of the six losses came at the very first flick, without her holding on to him first. I don't know why; the moments: no side at the bottom of the swing; wrong side on the way back; right side on the way back.
 - Not checked: sideways, Easy. No page errors.
+
+## 9-9, two hands and three things (a1dca0b6d, toy w99, Normal; upright twice, sideways once)
+
+**NOT YET, and close.** Turn found: yes, a strong one. Fun: yes, all three things. **Deciding: no, you just grab.**
+
+![In the sock over the coals; the sock lying right before its shape and the gate stays shut; up on the stick; the coals ring off the lid; standing still he fans himself](99-tools.jpg)
+
+What is good: every thing DOES something, and nobody needs to say it. In the sock he hops over the hot ground, only his head looks out: the best picture of World 9 so far. On the stick he bounces up the step, higher each time. The coals ring off the lid. And then the lid belongs on the very hole the coals come from: the thing that saved him ends the trouble. That is the turn, and it needs no word.
+
+**ENG-W5D's question: do you decide, or do you just grab?** Just grab. I took what lay in my way (lid, stick), met the gate with the sock on it, went back. The second time I knew it all, took sock and stick, and had to go back just the same, for the lid. Three crossings either way. No choice is better than another, so there is nothing to choose. The reason: the hot ground asks for nothing. I crossed it without the sock again and again, and stood still on it for six seconds: he goes red, sits down, fans himself (lovely), and has all five hearts.
+
+The two things that would make it a yes:
+
+1. **Let the hot ground really need the sock.** Without it he does not get across (he sits down, fans himself, trots back; no heart). For that the cool spot in the middle has to go, or the ground be longer. Then the sock is needed on EVERY crossing, one hand is always taken, and there is a small riddle with an "oh!": the gate wants the sock, but I need it for the way back. Take it out again, fetch the last thing, put it back. The gate can do that already (what is in comes out with a tap). Not tried, only thought through; the hands that check the ways would have to say that nobody gets stuck.
+2. **The shape has to take the thing when he stands beside it.** It takes it within 36 px. I stood at 36, 40 and 63 from the sock's shape, between it and the gate, the sock lying right against the slab: down it went on the floor, and the gate stayed shut. I went on trying for about half a minute; a child stops there. At the coal hole the same, 38 px. Between shape and gate there is just room for him, and that is exactly where he stops, because he runs up against the gate. About 60 px, or anywhere between shape and gate. And if somebody taps beside it: let the thing hop in by itself.
+
+Smaller:
+- What a tap puts down is the thing he took last. That can't be seen before; with the wrong one in front you put down the wrong one. At a shape it picks the right one by itself, which is good.
+- "I've only got two hands! Tap: put it down." stands there from the first second, before he has anything. Let it come when he walks past the third thing with both hands full.
+- For 15 seconds before the shut gate, sock on the floor, no word came. Dot could say it there.
+- At the door he may keep the stick, and it follows him out. Does the level answer whom he grows fond of? Half: the lid does. The sock stays behind in the wall without a look. A last wave of it as he passes the open gate would do.
+- "The old charm let you pass." still comes up at the end; it doesn't belong here.
+
+Sideways: whole to the end in one go, 35 s, everything in view. The menu button covers the lid upstairs for a moment.
+Limits: clock stepped by me, no sound, nothing about how hard it feels. After the fourth try at the gate I read the rule in the code (the 36 px), so from there on not cold. Easy not played.
