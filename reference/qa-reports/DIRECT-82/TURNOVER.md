@@ -29,6 +29,9 @@ Not run by me: the slow gen2 files. The release's full run at GitHub has them.
 A phone, a real thumb, the sounds by ear, the new pictures in the master catalog, my own whole touch play on f16f2f3f7 (the last one was on 5fd08ed06: upright 0 falls, sideways 1).
 
 ## Open
+0. **For 0.10.29 (READ-2 on Easy, 12-26, 3:59 PM; probably on Normal too):** who takes the low road ends at the foot of the wall at x 2741, y 3828. A double jump does not get him up it, and Dot says "Hop up into the flower and hang on.", though the flower is behind that wall. Nobody is trapped: the way is back left and up by the flag's log. Two cures, neither tried:
+   - a step: one more low bough in BEFORE (level82.ts) between that floor and the log at [2510, 3653], about 88 px up from the floor. No words needed; I would take this one. Then dream, dreamCheck, directLevel82, finds, flowerReach and the pace test again;
+   - words there in place of the flower's, eight at most: "Go back. Up by the log." (READ-2's; the lead decides).
 1. While he stands before the giant, a joke of Dot's can lie over his eye (seen only when he was set there by a script). Cure, one line, not in: `guideWants` in dreamPiece.ts calls `this.mustSee(out)` too.
 2. The leaps from the tapir's back at x 15740 and 17700 are the hardest in the level: about one fall in four plays of an ordinary hand on Normal, none on Easy.
 3. ENG-BOTS2's rule for help that comes too late (t-eng-bots2 3e03ef2d28a22bbd9cc8c55fbe0497a4ae14e29e, unseen-help/1-help-for-who-has-just-failed.patch): I have NOT read it. Look hardest at `failedWaits` and `played` in dotGuide.ts and `waterWarned` in dotGuideWatch.ts; then `now` goes from engine.ts, dotLines.ts, stagePiece.types.ts and dream.test.ts, that test's numbers unchanged.
