@@ -4,9 +4,9 @@
 ## What is in it, and what each still owes
 | | In the tree | Owes |
 |---|---|---|
-| 8-1 | ENG-W5T 9f693773bee09138e011c1c4267af12c073e464c | ENG-W5T on 9f693773b: draw check, clipcheck, build, chunkcheck pass; 570 of 1,330 test files run, the rest still going; its rule "a fall must end" (levels.test.ts, by directLevel81.test.ts) waits for the lead's yes; not played by me yet |
+| 8-1 | ENG-W5T 9f693773bee09138e011c1c4267af12c073e464c | ENG-W5T on 9f693773b: draw check, clipcheck, build, chunkcheck pass; the whole list has run, 16 of 1,330 files red, all named below or cured; its rule "a fall must end" (levels.test.ts, by directLevel81.test.ts) waits for the lead's yes; not played by me yet |
 | 8-6 | ENG-SWIM ede38f0639c3f603c3b6b64caaa5b75aa7f88090 | their next hash (READ-1's finds, the Monarch's one outline in five places); a hand of its own for the two minutes; **red:** "last flag too far from goal" |
-| 8-7 | ENG-W6HERD 52ad021b09abda648a44cd16cd73347e59081f98 | nothing of the level. Their e0232933834fb0377d5a6198421d92ee9c00f904 changes only `weatherDrift.test.ts`, which is cured in the tree already: at the join take theirs. Their whole suite on 52ad021b0: 9,817 of 9,819, that one red and a known to-do. Played by touch to its card both ways up, three stars; 126 s Normal, 134 s Easy; draw check passed one hash earlier (40e696362) |
+| 8-7 | ENG-W6HERD 52ad021b09abda648a44cd16cd73347e59081f98 | one vine (`handMade.test.ts`, below). Their e0232933834fb0377d5a6198421d92ee9c00f904 changes only `weatherDrift.test.ts`, which is cured in the tree already: at the join take theirs. Their whole suite on 52ad021b0: 9,817 of 9,819, that one red and a known to-do. Played by touch to its card both ways up, three stars; 126 s Normal, 134 s Easy; draw check passed one hash earlier (40e696362) |
 | 8-8 | ENG-W6LIGHTS 2a8314d9fd5df668da8bca677306b2c3d8d9ddcf | 554c8307c (its petals in the general rule), then nothing. 137 s Normal, 130 s Easy; draw check PASS |
 | 8-2, 8-3, 8-4, 8-5, 8-9 | the old ones | see the order below |
 
@@ -28,6 +28,8 @@ Also in it: `direct/world8.ts`, the map's own words and pictures, no best time o
 | `petals` "spread out": 8-1 16,582 px from 300, 8-6 20,353 px from 2100 without a petal. If a piece holds or hides them, `met()` in 554c8307c is the place to say so | ENG-W5T, ENG-SWIM |
 | `settingDials.test.ts`, the whole file: "none of 8-1, 8-6 is rolled any more: name a stage that is" | **mine** |
 | `platformPlan` "only 19 stages were large enough", asks 20; `stageQuality` "147 neighbouring flowers in rows", asks more than 150; `climbTime` 6 of 7. Three floors on how much is sampled: they sink with every level laid by hand | the lead's word, one for all three |
+| `safeStart.test.ts` (ENG-W5T, 9:06 PM): the first 1,300 px of a stage of Worlds 8 to 10 must be plain ground. 8-1's ends at 495, 8-7's at 1080, 8-6's at 3020 | the lead's word, one for all hand-made levels of World 8; ENG-W5T asks |
+| `handMade.test.ts`, "every climbing vine stands in front of a bough": 8-7, the vine at 1060 tops out in the bough 846-1080, both settings | ENG-W6HERD |
 
 **To join:** ENG-W6LIGHTS 554c8307c7e56997f2bd800935abaa04d2f9aa6d for 8-8 (one commit on 2a8314d9f; no clash with 4eae0f652). It changes a general test: `petals.test.ts` counts the petals each tree is sure to give, at the worst case, with a planted red. No play changes. Look at that rule at the join, and tell the lead.
 
