@@ -29,8 +29,8 @@ export function playWood(s: Setting, who: keyof typeof LATE89, seed = 1): { out:
   const T = L.trunk, lifts = W.moths.filter((m) => m.row.lift), lift = lifts[0]; up(5010, STEP, L.trunk.step[0]); for (let i = 0; i < 4 && p.y > F - T.up + 4; i++) { if (lift.at !== 'looks') { call(); until(() => lift.at === 'looks', undefined, 4); } think(); if (lift.at !== 'looks') continue; hop(way(lift.x), lift.x); until(() => !W.ride && p.grounded, undefined, 5); if (p.y > STEP + 4) up(5010, STEP, L.trunk.step[0]); }
   to(T.x[1] - 22); all(T.x[1]); off(3);
   // two backs: hers from beyond the hole
-  const N = L.backs, far = lifts.find((m) => m.row.x > N.hole[0])!; for (let i = 0; i < 4 && p.x < N.hole[1]; i++) { up(N.step[0] + 60, STEP, N.step[0]); to(N.dip); call(); until(() => far.at === 'looks', undefined, 4); think(); if (far.at !== 'looks') continue; hop(way(far.x), far.x); until(() => !W.ride && p.grounded, undefined, 5); }
-  to(N.stump[1] - 40); all(N.stump[0], 4); off(2);
+  const N = L.backs, far = lifts.find((m) => m.row.x > N.hole[0])!; for (let i = 0; i < 4 && p.x < N.hole[1]; i++) { up(N.step[0] + 60, STEP, N.step[0]); to(N.call); call(); until(() => far.at === 'looks', undefined, 4); think(); if (far.at !== 'looks') continue; hop(way(far.x), far.x); until(() => !W.ride && p.grounded, undefined, 5); }
+  all(N.stump[0], 4); to(N.stump[1] - 24); all(N.stump[1]); off(2);
   // the restless pair; the two flowers
   up(L.start, STEP, L.start - 142); call(); roof(UP); to(L.pair[0] + 220); for (let i = 0; i < 4; i++) { call(); wait(0.9); f({ punch: true }); if (seats(L.pair[1] + 86)) break; } off();
   flower(0, () => { call(); seats(W.row.blooms![0].hole[1]); }); flower(1, () => { const B = W.row.blooms![1], far = () => W.kids.filter((q) => q.x > B.hole[1]).length; call(); until(() => W.kids[2].asleep && far() === 2, undefined, 7); wait(0.6); call(); until(() => !W.kids[2].asleep, undefined, 7); until(() => W.kids.filter((q) => q.x < B.hole[0]).length > 1, undefined, 3); call(); until(() => far() === 3, undefined, 7); });
