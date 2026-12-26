@@ -183,7 +183,7 @@ export const WORLDS_DATA: WorldInfo[] = [
     subtitle: 'A mystical purple dusk where glowing fireflies illuminate branches',
     theme: 'twilight_treetops',
     bossName: 'Night-Wing Monarch',
-    lair: { goalWords: 'Let her read to you', description: 'Let her read to you.' }, // (the lead, 12-26)
+    lair: { goalWords: 'let her read to\u00a0you', description: 'Let her read to you.' }, // (the lead, 12-26)
     bossTitle: 'Giant Spectral Bat',
     bossQuote: 'I am told to stop you. I will try to do it softly.',
     ambientType: 'twilight_crickets',

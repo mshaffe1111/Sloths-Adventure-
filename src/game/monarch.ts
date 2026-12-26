@@ -62,6 +62,8 @@ export const DOT_SAYS = { whisper: "I'm up. I'm up. Shut your eyes. I've got thi
 export const pageAt = (from: number, i: number, easy: boolean): string => PAGES[from + i + (easy && from ? MONARCH.pages.normal - MONARCH.pages.easy : 0)];
 /** a place under a bough where she can hang: its middle, the bough's underside, which row (0 the lower) */
 export interface Perch { x: number; y: number; row: number }
+/** can he be beside her as she hangs there, from this floor: standing, or with one hop (dreamCheck.ts; his feet in `beside.under`, 120 px of a hop's 128) */
+export const besideHer = (p: { x: number; y: number; width: number }, q: Perch): boolean => q.x >= p.x - MONARCH.beside.across && q.x <= p.x + p.width + MONARCH.beside.across && p.y >= q.y + MONARCH.beside.under[0] && p.y - 120 <= q.y + MONARCH.beside.under[1];
 export interface MonarchRow {
   /** the wood's two ends, its floor, where he begins and is carried back to */
   x0: number; x1: number; floor: number; start: number;
