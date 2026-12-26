@@ -1,5 +1,5 @@
 # World 8's real tree: where it stands (ENG-W6MUD, Fri 12-25, 5:40 PM ET)
-**The tree: 4eae0f6527821e53774807b8489b35dcf5dc5017**, on main f4ea3b3b5 (0.10.25). On GitHub through t-eng-w6mud: take that hash, never the branch's own tip. Its twin is /root/w87, branch `w8real`. **0.10.26 is not in it yet.**
+**The tree: 4eae0f6527821e53774807b8489b35dcf5dc5017**, on main f4ea3b3b5 (0.10.25). On GitHub through t-eng-w6mud: take that hash, never the branch's own tip. Its twin is /root/w87, branch `w8real`. **0.10.26 is not in it yet; main stands at b1670be5fa1bc4610ffd698127ad79426233b890 now.**
 
 ## What is in it, and what each still owes
 | | In the tree | Owes |
@@ -29,7 +29,7 @@ Also in it: `direct/world8.ts`, the map's own words and pictures, no best time o
 | `settingDials.test.ts`, the whole file: "none of 8-1, 8-6 is rolled any more: name a stage that is" | **mine** |
 | `platformPlan` "only 19 stages were large enough", asks 20; `stageQuality` "147 neighbouring flowers in rows", asks more than 150; `climbTime` 6 of 7. Three floors on how much is sampled: they sink with every level laid by hand | the lead's word, one for all three |
 | `safeStart.test.ts` (ENG-W5T, 9:06 PM): the first 1,300 px of a stage of Worlds 8 to 10 must be plain ground. 8-1's ends at 495, 8-7's at 1080, 8-6's at 3020 | the lead's word, one for all hand-made levels of World 8; ENG-W5T asks |
-| `handMade.test.ts`, "every climbing vine stands in front of a bough": 8-7, the vine at 1060 tops out in the bough 846-1080, both settings | ENG-W6HERD |
+| `handMade.test.ts`, 8-7's vine at 1060: it was seen, and is **cured: cherry-pick 6f151c86bbeebecd6d497e321ff54ab06609a04d alone** (ENG-W6HERD; applies clean on 4eae0f652, 151 tests, 125 s, played both ways up by them). `lay.ts` gets a field `Climb.wide` | join it |
 
 **To join:** ENG-W6LIGHTS 554c8307c7e56997f2bd800935abaa04d2f9aa6d for 8-8 (one commit on 2a8314d9f; no clash with 4eae0f652). It changes a general test: `petals.test.ts` counts the petals each tree is sure to give, at the worst case, with a planted red. No play changes. Look at that rule at the join, and tell the lead.
 
