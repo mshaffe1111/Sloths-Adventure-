@@ -2,7 +2,7 @@
  * swoopShadow — THE WAY OVER, worked out by his own rules (swoop.ts; 8-6, ENG-SWIM): where to let go and where to hold on every wave to the end, with room for a thumb that is a little early
  * or a little late. The second shadow flies it, always by HIS PLACE and never by a clock: where he is on the way, half a second further on. No engine, no stage.
  */
-import { airOut, bedsOn, BREATH, onMast, crestsOf, dipOf, leapFrom, newFlight, SLEEPER, SWOOP, swoopStep, treetopsOf, type Crest, type Flight, type SwoopEvent, type SwoopRow, type Treetops } from './swoop.ts';
+import { airOut, bedsOn, BREATH, onMast, crestsOf, dipOf, leapFrom, newFlight, petalsOf, SLEEPER, SWOOP, swoopStep, treetopsOf, type Crest, type Flight, type SwoopEvent, type SwoopRow, type Treetops } from './swoop.ts';
 
 const DT = 1 / 30;
 /** no way over a wave is looked for from more flights than this */
@@ -15,7 +15,7 @@ interface Got { f: Flight; path: WayPoint[]; ok: boolean; /** over the next cres
 /** from this flight, held till x `fold`, folded `drop` s, then held: over the next crest or down on its bed */
 function tryWave(f0: Flight, fold: number, drop: number, to: Crest, row: SwoopRow, c: readonly Crest[], i: number, T: Treetops, bed: readonly [number, number] | null, leap: number, /** down on the next crown is over it too: he goes on from there */ stands = false): Got {
   const f = { ...f0 }, ev: SwoopEvent[] = [], path: WayPoint[] = [], dip = dipOf(row, c, i), nest = row.waves[i].nest ?? [];
-  let foldT = -1, t = 0; T.air = airOut(row, c, i, Math.max(row.warm ?? 0, stands ? row.waves[i].warm ?? 0 : 0)); // (on Easy the air rises under her too, or her way is not true. A valley's own little air she does not count on: her way is over it without)
+  let foldT = -1, t = 0; T.air = airOut(row, c, i, Math.max(row.warm ?? 0, stands || row.waves[i].her === 'beside' ? row.waves[i].warm ?? 0 : 0)); // (on Easy the air rises under her too, or her way is not true. A valley's own little air she does not count on: her way is over it without; but where the two are thrown up together, swoopHer.ts, it bears her as it bears him)
   if (stands) breathes(T, [c[i], to]);
   const in_ = to.sleepers?.length ? 12 : -4; // (a crown with nobody on it: its very edge too)
   while (t < 9) {
@@ -58,6 +58,21 @@ export function flownFaults(row: SwoopRow): string[] {
   flown.set(key, bad); return bad;
 }
 const flown = new Map<string, string[]>();
+/** THE PETALS HE CAN COME TO (swoop.ts petalsOf, in its order): for each, is there a flight over its valley, from a stand on the crown before it, that passes by it, near enough, and gets on */
+export function petalsFlown(row: SwoopRow, /** how near is near enough, and how far over his feet that is measured (px) */ reach: number, over: number): boolean[] {
+  const key = `${reach} ${over} ${JSON.stringify(row)}`, had = caught.get(key); if (had) return had;
+  const c = crestsOf(row), T = treetopsOf(row), all = petalsOf(row), out = all.map(() => false);
+  row.waves.forEach((w, i) => {
+    const mine = all.flatMap((p, k) => (p.wave === i ? [k] : [])); if (!mine.length) return;
+    const to = c[i + 1], bed = to.land ? bedsOn(to).reduce((a, b) => (b[1] - b[0] > a[1] - a[0] ? b : a)) : null, lip = c[i].x + c[i].flat[1], from: Flight = { ...newFlight(c[i].breath ? c[i].x - c[i].flat[0] + 36 : lip - 20, c[i].y), rested: true }; // (on a tree that breathes from its rim, or he has not the whole breath)
+    for (let x = lip; x < lip + 240 && mine.some((k) => !out[k]); x += 28) for (let d = 0.3; d < 1.6; d += DT * 2) {
+      const { path, ok } = tryWave(from, x, d, to, row, c, i, T, bed, leapFrom(c[i]), true); if (!ok && !(bed && path.some((q) => q.x > to.x - to.flat[0] && q.y < to.y))) continue;
+      for (const k of mine) out[k] ||= path.some((q) => Math.hypot(q.x - all[k].x, q.y - over - all[k].y) < reach);
+    }
+  });
+  caught.set(key, out); return out;
+}
+const caught = new Map<string, boolean[]>();
 /** THE SECOND SHADOW'S OWN WAY: from the crest it comes in over to the last crest, never on over the last bed. Worked out once a row, however often he starts again */
 export function shadowWay(row: SwoopRow): WayPoint[] | null {
   if (row.shadow === undefined) return null;
@@ -80,6 +95,8 @@ function workOut(row: SwoopRow, from: number, /** what the level check asks: any
     const to = c[i + 1], lands = to.land || i === c.length - 2, bed = lands ? bedsOn(to).reduce((a, b) => (b[1] - b[0] > a[1] - a[0] ? b : a)) : null;
     const leap = f.mode === 'perch' ? leapFrom(c[i]) : SWOOP.leap, lip = c[i].x + c[i].flat[1], all: Array<{ g: Got; score: number }> = [];
     // (with a bed to come down on, two drops where one is not enough: over the gap first, then on to it)
+    // (over a long crown he has to come so much higher as he sinks on his way along it)
+    const along = Math.max(0, to.flat[1] - 100) * (SWOOP.sink / SWOOP.cruise);
     const folds: number[] = []; for (let x = bed ? Math.max(lip - 30, to.x - to.flat[0] - 200) : lip - 10; x < (bed ? to.x + bed[1] - 40 : lip + 130); x += bed ? 24 : 28) folds.push(x);
     const via: Array<{ f: Flight; path: WayPoint[] }> = [{ f, path: [] }];
     if (bed) for (let x = lip + 20; x < lip + 130; x += 50) for (let d = 0.4; d < 1.15; d += DT * 2) { const g = tryWave(f, x, d, { ...to, x: to.x - to.flat[0] }, row, c, i, T, null, leap, stands); if (g.ok && g.by > 30 && (via.length < 2 || g.by > 60)) { via.push(g); if (via.length > 7) break; } }
@@ -92,7 +109,7 @@ function workOut(row: SwoopRow, from: number, /** what the level check asks: any
         // (a tenth of a second late and a fifth early, still there; then the middle of the bed, or a good height over the crest)
         let room = 0; while (room < 6 && line[k - room - 1]?.ok) room++;
         let late = 0; while (late < (row.warm ? 9 : 3) && line[k + late + 1]?.ok) late++; // (Easy: the drop with the most room for a slow thumb)
-        const score = Math.min(room, 6) * 3 + late * 8 + (bed ? g.by / 6 : -Math.abs(g.by - 110) / 10) - (v.path.length ? 4 : 0);
+        const score = Math.min(room, 6) * 3 + late * 8 + (bed ? g.by / 6 : -Math.abs(g.by - 110 - along) / 10) - (v.path.length ? 4 : 0);
         if (!best || score > best.score) best = { g: { ...g, path: [...v.path, ...g.path.map((q) => ({ ...q, t: q.t + (v.path.at(-1)?.t ?? 0) }))] }, score };
       });
       if (best) all.push(best);
@@ -121,7 +138,8 @@ function workOut(row: SwoopRow, from: number, /** what the level check asks: any
     // (stood before the same wave so often, each time by another way, and never over it: there is no way)
     if (any && (stuck[i] = (stuck[i] ?? 0) + 1) > STUCK) return null;
     const ways = over(i, f);
-    if (any && !ways.length && f.mode === 'perch') { const g = hop(i, f); if (g) for (const q of over(i, { ...g.f, stale: false })) ways.push({ ...q, path: [...g.path, ...q.path.map((p) => ({ ...p, t: p.t + g.path[g.path.length - 1].t }))] }); }
+    // (a crown as long as three of his hops: down on it, if he came gliding, and one after the other, till a way goes on from there)
+    if (any && !ways.length) { let at = f; const been: WayPoint[] = []; for (let n = 0; n < 4 && !ways.length; n++) { const g = hop(i, at), t0 = been.at(-1)?.t ?? 0; if (!g) break; been.push(...g.path.map((p) => ({ ...p, t: p.t + t0 }))); at = { ...g.f, stale: false }; const on = been.at(-1)!.t; for (const q of over(i, at)) ways.push({ ...q, path: [...been, ...q.path.map((p) => ({ ...p, t: p.t + on }))] }); } }
     for (const g of ways) {
       const path = g.path.map((q) => ({ ...q, t: t + q.t })), rest = on(i + 1, { ...g.f, stale: false }, path[path.length - 1].t);
       if (rest) return [...path, ...rest];

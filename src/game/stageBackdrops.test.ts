@@ -46,10 +46,8 @@ test('backdrops: each new far strip is there at the far layers\' height (1302, n
     const w = buf.readUInt16LE(i + 14) & 0x3fff;
     const h = buf.readUInt16LE(i + 16) & 0x3fff;
     // (repainted at native resolution, X-16 2026-10-29: 1302 tall, as the middle strips; seamless, so a little narrower than 2.03x)
-    // (ONE HAS A SIZE OF ITS OWN, pinned to the pixel and asked of the lead, 12-25: 8-6's night. A phone turned sideways sees more than one ordinary strip's width of it at once, for nothing stands before it there, so it is
-    //  four halves long and no two alike (tools/art/w8/glidesky.py), at three quarters: fewer pixels than the widest strip allowed here)
-    if (stem === 'w8glide') { assert.deepEqual([w, h], [2931, 976]); assert.ok(w * h < 2800 * 1302); }
-    else { assert.equal(h, 1302, stem); assert.ok(w >= 2100 && w <= 2800, `${stem}: ${w} wide`); }
+    assert.equal(h, 1302, stem);
+    assert.ok(w >= 2100 && w <= 2800, `${stem}: ${w} wide`);
     // its world's middle and near strips are the ones it borrows
     assert.ok(fs.existsSync(new URL(`../assets/backdrops/w${/^w(\d+)/.exec(stem)![1]}-mid.webp`, import.meta.url)));
   }

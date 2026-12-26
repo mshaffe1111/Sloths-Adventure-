@@ -71,3 +71,8 @@ test('the night tree (8-8): by the three doors an ear going up while he moves, a
   assert.deepEqual([now(doors(0, -1, { gifts: [9, 1, -1] })), now(doors(0, -1, { gifts: [9, 5, -1] }))], ['watch', null]);
   const tree = (calm: number) => ({ kind: 'nightTree', doors: null, tree: { calm } }); assert.deepEqual([walks(tree(-1)), now(tree(-1)), now(tree(0.5))], [null, null, 'watch']);
 });
+
+test('the flight (8-6): from the last bed on he only looks, the leaf given away; in the air, standing on a crown, and on his feet before and after it, nothing of that counts', () => {
+  const at = (part: string, home = NaN) => closing([{ kind: 'swoop', part, home } as never]);
+  assert.deepEqual([at('walks'), at('takes'), at('flies'), at('flies', 90), at('lays', 90), at('foot', 90)], [false, false, false, true, true, false]);
+});
