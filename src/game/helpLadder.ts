@@ -86,15 +86,16 @@ export function isHelpLine(text: string): boolean {
  * help that her tip rules don't judge again (the ladder is the one place that decides help: a move already taught this stage is the
  * point, not a repeat)
  */
-export function helpGuideLine(text: string, help: 'teach' | 'reminders' | 'quiet', ms?: number): { key: string; text: string; kind: 'struggle'; who: 'Dot'; source: 'struggle'; soon: true; anyway: true; said: string; ms?: number; waitMs?: number } | null | undefined {
+export function helpGuideLine(text: string, help: 'teach' | 'reminders' | 'quiet', ms?: number): { key: string; text: string; kind: 'struggle'; who: 'Dot'; source: 'struggle'; soon: true; anyway: true; failed: true; said: string; ms?: number; waitMs?: number } | null | undefined {
   if (!isHelpLine(text)) return undefined;
   if (help === 'quiet') return null;
   // (`soon`: due now, so neither Tips' 30 s gap nor its busy count holds it back; a fall in progress still does)
   // (keyed as any engine line is, `engine:<words>`: the engine's "passed" for it, DotGuide passedLine, takes it down)
   // (`anyway`: it starts while he blinks after a set-back or is in the air: a player set back every 2 s is always one or the other)
+  // (`failed`: he has just failed at a piece, and this is asked once a piece: never a repeat of what was said at another, dotGuide.ts)
   // (`said`: the engine's words, so her "shown" report reaches the engine for it as for any engine line, guideShown.ts)
   // (`waitMs`: it waits out an unread card ahead of it, LINE_WAIT_S, not the struggle kind's 15 s)
-  return { key: `engine:${text}`, text, kind: 'struggle', who: 'Dot', source: 'struggle', soon: true, anyway: true, said: text, ms, waitMs: LINE_WAIT_S * 1000 };
+  return { key: `engine:${text}`, text, kind: 'struggle', who: 'Dot', source: 'struggle', soon: true, anyway: true, failed: true, said: text, ms, waitMs: LINE_WAIT_S * 1000 };
 }
 
 /**

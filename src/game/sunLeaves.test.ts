@@ -8,7 +8,7 @@ import { CROWN, UNDER, trunksOf, underCrown } from './crownArt.ts';
 import { GREAT_LEAF, growLeaves, leafCell } from './greatLeafArt.ts';
 import { LAMP_LINE, NIGHT, THROW_LINE, type SunPiece } from './pieces/sunPiece.ts';
 import { Carried, LastSun, Sun, SUN, sunFaults, type SunRow } from './sunLeaves.ts';
-import { sunAfterFall, sunFind, sunHop, sunOldThumb, sunOut, sunPlay, sunStand, sunStepBack, sunThrow, sunUnknowing, sunVine, sunRuns, sunStays } from '../../tools/inspect/sunGames.ts';
+import { sunAfterFall, sunFind, sunHop, sunOldThumb, sunOut, sunPlay, sunStand, sunStepBack, sunThrow, sunUnknowing, sunVine, sunRuns, sunRunsOn, sunStays } from '../../tools/inspect/sunGames.ts';
 
 const row: SunRow = { floor: 1000, trees: [{ x: 100, y: 1000, edge: 200 }, { x: 900, y: 1000, edge: 690 }], leaves: [{ x: 300, y: 1000, way: 'on' }, { x: 300, y: 800, way: 'up' }, { x: 600, y: 1000, way: 'on' }] };
 const run = (s: Sun, secs: number, thumb = true, over = -1) => { for (let i = 0; i < Math.round(secs * 30); i++) s.step(1 / 30, thumb, over, true); };
@@ -81,7 +81,7 @@ test('the end: the last sun waits till he has stood in it; then a star; then the
   assert.deepEqual([0, 1, 2].map((i) => e.open(i)), [true, false, false]);
   assert.deepEqual(go(1, false, 0), ['holds']); assert.deepEqual([0, 1, 2].map((i) => e.open(i)), [true, true, false]);
   assert.deepEqual(go(1, false, 1), ['holds']); assert.deepEqual([0, 1, 2].map((i) => e.open(i)), [false, true, true]);
-  e.again(); assert.deepEqual([0, 1, 2].map((i) => e.open(i)), [true, false, false]);
+  e.again(); assert.deepEqual([0, 1, 2].map((i) => e.open(i)), [true, true, false], 'and from then on one more is open ahead of him (12-26)');
   go(1, false, 0); go(1, false, 1); assert.deepEqual(go(1, false, 2), ['away']);
 });
 test('a row that cannot be played is named', () => { assert.deepEqual(sunFaults(row), []); assert.equal(sunFaults({ ...row, trees: [row.trees[0]] }).length, 1); });
@@ -127,7 +127,7 @@ test('on the real pictures the level has a light and an air of its own; in gray 
   // a leaf throws up no dust, a bough does
   const l0 = paint.sun!.row.leaves[0], t0 = paint.sun!.row.trees[1]; assert.equal(paint.dustless!(l0.x, l0.y), true); assert.equal(paint.dustless!(t0.x, t0.y), false);
   // the night: on the real pictures only, not begun at the start, and whole before the first star can be
-  assert.deepEqual(paint.hourBy!(), { set: NIGHT.set, k: 0, near: false }); assert.equal(gray.hourBy!(), null); assert.ok(NIGHT.over < SUN.end.stand + SUN.end.star); assert.deepEqual(paint.sun!.row, gray.sun!.row);
+  const { lit, ...hour } = paint.hourBy!() as { set: string; k: number; near: boolean; lit?: string }; assert.deepEqual(hour, { set: NIGHT.set, k: 0, near: false }); assert.match(lit!, /^255, 150, 24, 0\.\d+$/, 'and the evening gold is asked for, to be laid into its paint once'); assert.equal(gray.hourBy!(), null); assert.ok(NIGHT.over < SUN.end.stand + SUN.end.star); assert.deepEqual(paint.sun!.row, gray.sun!.row);
 });
 test('leaves one over another share one stem that winds, each on its own arm; a pair is one plant; a leaf alone grows from out of sight; and open, folding and shut are three pictures', () => {
   const stair = Array.from({ length: 8 }, (_, k) => ({ x: 1000 + (k % 2 ? 60 : -60), y: 2000 - k * 130 })), g = growLeaves([...stair, { x: 3000, y: 2000 }, { x: 3020, y: 1850 }, { x: 4000, y: 2000 }]);
@@ -199,6 +199,11 @@ test('the way out, played: who waits never falls; who does not wait falls to the
 });
 test('at night nobody walks back: whose thumb only pushes right, and hops where something stops him, is home without one step back; at the first trunk the leaf opens over his head, in his picture, within a second and a half (SCOUT-W6: a wall, 900 px too far, and 128 s without a word)', () => {
   for (const s of ['normal', 'easy'] as const) for (const every of [15, 24, 40]) { const q = sunRuns(every, s); assert.ok(q.home && q.t < 20, `${s} ${every}: ${JSON.stringify(q)}`); assert.ok(q.back < 60 && q.seen && q.leaf < 1.5, JSON.stringify(q)); }
+});
+test('who only ever runs is over the last bough and the bird\'s leaves after two falls at most: after the first the last sun catches him, for 3 s, thumb down or not, and then the bird keeps a leaf ahead (SCOUT-W6: 17 falls in 55 s, and nothing said stand still)', () => {
+  for (const s of ['normal', 'easy'] as const) for (const early of [4, 12, 20, 30, 45]) { const q = sunRunsOn(early, s); assert.ok(q.over && q.t < 20 && q.falls <= 2 && q.before === 1, `${s} ${early}: ${JSON.stringify(q)}`); assert.ok(q.held > 2 && q.held < 3.5, `${q.held}`); }
+  // (who falls nowhere sees the bird one leaf at a time, as it was)
+  const e = new LastSun(5); for (let t = 0; t < 120; t++) e.step(1 / 30, true, -1); assert.deepEqual([0, 1, 2].map((i) => e.open(i)), [true, false, false]); e.again(); assert.deepEqual([0, 1, 2].map((i) => e.open(i)), [true, true, false]);
 });
 test('whoever does as Dot tells him is thrown: every leaf from the first fork on, that is open when he comes to it, folds under him who stays, within 4 s; and the shadow is back at its place on the next tree when he has looked (ENG-BOTS2: four never did)', () => {
   let asked = 0; for (const s of ['normal', 'easy'] as const) { const row = sunLevel(s).row; row.leaves.forEach((l, i) => { if (l.of === undefined || l.of <= WAY_IN_TREES) return; const q = sunStays(i, s); if (Number.isNaN(q.s)) return; asked++; assert.ok(q.s < 4, `${s}, tree ${l.of}, ${l.way ?? 'both'} ${l.x - row.trees[l.of].x}: ${q.s} s`); if (!row.trees[l.of + 1].lean) assert.ok(q.after < 90, `${s}, tree ${l.of}: ${q.after} px past it`); }); } assert.ok(asked > 80, `${asked}`);

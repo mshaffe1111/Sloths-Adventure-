@@ -10,10 +10,7 @@ import { stageClock } from './clock.ts';
 import { setDifficulty } from './difficulty.ts';
 import { RealPlay } from './realPlay.ts';
 import type { Pad } from './realPlay.ts';
-import { POND_DUE, pondRoom, StruggleWatch } from './dotGuideWatch.ts';
-import { GuideQueue, type GuideLine } from './dotGuide.ts';
-import { DotSay } from './dotSay.ts';
-import { engineGuideLine } from './dotLines.ts';
+import { StruggleWatch } from './dotGuideWatch.ts';
 import type { Platform } from './types.ts';
 
 const DT = 1 / 30;
@@ -143,29 +140,4 @@ test('the ride\'s "Flick up when it swings close." is quiet at a breathing pond,
     if (had) Object.defineProperty(navigator, 'maxTouchPoints', had);
     else delete (navigator as unknown as { maxTouchPoints?: number }).maxTouchPoints;
   }
-});
-
-test('and it is SEEN: on Tips and Help it takes the place of the unread water warning within a second; planted: queued as any help line it does not', () => {
-  const at = (help: 'reminders' | 'teach' | 'quiet', due: boolean): number => {
-    const q = new GuideQueue(true);
-    q.readDone = q.seesScreen = true;
-    const dot = new DotSay(q, help, new Set(), new Set()), line = "Don't stop on the pads. Keep hopping!";
-    dot.say(engineGuideLine("This river's deep. Don't touch the water!", '2-2', { dot: true, ms: 5000, warn: true }) as GuideLine, 5000);
-    let first = Infinity;
-    for (let now = 5000; now < 20000; now += 33) {
-      // (his second fall, 6 s after the warning went up)
-      if (now >= 11000 && now < 11033) {
-        if (due && help !== 'quiet') pondRoom(q, now);
-        dot.say({ key: 'struggle:death:p', text: line, kind: 'struggle', who: 'Dot', source: 'struggle', ...(due ? POND_DUE : {}) }, now);
-      }
-      const c = q.tick(now, { moveCount: () => 0, danger: now >= 11000 && now < 12500 });
-      if (c && now - c.startedAt >= 600) q.onScreen(now);
-      if (c?.line.text === line) first = Math.min(first, now - 11000);
-    }
-    return first;
-  };
-  assert.ok(at('reminders', true) <= 1000, `Tips: ${at('reminders', true)} ms`);
-  assert.ok(at('teach', true) <= 1000, `Help: ${at('teach', true)} ms`);
-  assert.equal(at('quiet', true), Infinity, 'Quiet hears none');
-  assert.ok(at('reminders', false) > 5000, `as any help line: ${at('reminders', false)} ms`);
 });

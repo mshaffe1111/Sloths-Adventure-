@@ -20,6 +20,17 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.27',
+    date: '2026-12-26',
+    title: 'Everybody to bed',
+    items: [
+      'Two new stages in World 8! Nobody to fight, and I can\'t lose a heart there.',
+      '8-7: seven little ones walk in their sleep. I\'m the wall, and I\'m the bridge!',
+      '8-8: the whole tree is up! I bump them from below, then roll them into bed.',
+      'If I keep falling in one spot, Dot tells me what to do. Thank you, Dot!',
+    ],
+  },
+  {
     version: '0.10.26',
     date: '2026-12-25',
     title: 'Three stars at the top',

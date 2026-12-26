@@ -12,7 +12,7 @@ import { PUZZLE_STEPS, laidAhead, laidSoon } from '../../game/dotTips.ts';
 import { dotLine, dotText, engineGuideLine, passedKeys, swapLine } from '../../game/dotLines.ts';
 import { countedText, FADE_K, GUIDE, GuideQueue, hushAll, isUrgent, repeatHoldPx, wholeHoldPx, noteSaid, roomMaySay, readMs, storyWaits, wordCount, type GuideLine, type LessonPlace, type LineMoment, type MoveId, type Showing, type TickEnv, type TopicId } from '../../game/dotGuide.ts';
 import { breathFellAt } from '../../game/breathAim.ts';
-import { MoveWatch, POND_DUE, StruggleWatch, pondRoom, inDanger, needsEyes, type DeathCause, type StruggleHelp } from '../../game/dotGuideWatch.ts';
+import { MoveWatch, StruggleWatch, deathCause, ropeLine, waterWarned, inDanger, needsEyes, type StruggleHelp } from '../../game/dotGuideWatch.ts';
 import { SKIP_ARM_MS, SKIP_DONE, SKIP_DONE_MS, dotHelp, helpAllows, markMoveDone, markSkillSeen, markSkipOffered, markTapLearned, movesDone, offersSkip, seenSkills, skipTapCounts, skipTips, tapLearned, type DotHelp } from '../../game/dotGuideHelp.ts';
 import { recorder } from '../../game/playRecorder.ts';
 import { cardTrail, touchTime } from '../../game/dotCardHit.ts';
@@ -315,7 +315,7 @@ export class GuideRun {
   placeAt = 0;
   // deaths and progress
   prevLives = -1;
-  alive = { x: 0, y: 0, foe: false, falling: false };
+  alive: { x: number; y: number; foe: boolean; falling: boolean; held: 'swing' | 'rope' | null } = { x: 0, y: 0, foe: false, falling: false, held: null };
   restartPending = true;
   prevJumpRun = 0;
   // lines from the engine
@@ -459,10 +459,11 @@ export class GuideRun {
     this.dotSay.say(l, this.clock);
   }
 
-  sayHelp(h: StruggleHelp, topic: TopicId | undefined): void {
+  /** `at`: he has just failed there (world x) */
+  sayHelp(h: StruggleHelp, topic: TopicId | undefined, at?: number): void {
     const v = helpVoice(h.text, this.dot, !!speakerOn('Flicker', this.view.w5, this.view.px, viewNow(this.view)));
-    if (h.cause === 'breath' && this.help !== 'quiet') pondRoom(this.queue, this.clock);
-    this.say({ key: h.key, text: v.text, kind: 'struggle', who: v.who, topic: topic ?? (h.kind === 'kicks' ? 'controls' : undefined), source: 'struggle', ...(h.cause === 'breath' ? POND_DUE : {}) });
+    if (at !== undefined && this.view.lostTo === 'water' && this.help !== 'quiet') waterWarned(this.queue, this.clock);
+    this.say({ key: h.key, text: v.text, kind: 'struggle', who: v.who, topic: topic ?? (h.kind === 'kicks' ? 'controls' : undefined), source: 'struggle', ...(at !== undefined ? { failed: true as const, pastX: at } : {}) });
   }
 
   /**
@@ -549,23 +550,6 @@ const pointing = (l: GuideLine) => l.kind === 'struggle' || l.step === 'nudge' |
 /** a struggle within this far of a puzzle's first line is struggle at the puzzle (px) */
 const PUZZLE_NEAR = 900;
 
-const nearPushLog = (v: GuideView, x: number) => v.platforms.some((p) => p.push && Math.abs(p.x + p.width / 2 - x) < 500);
-
-/** what got him, for the help after a second death in one spot (DOT-10) */
-function deathCause(v: GuideView, at: { x: number; y: number; foe: boolean }, fell: boolean): DeathCause {
-  // (what the engine says got him, when it says: Polish A2's GuideView.lostTo, set in loseLife)
-  const lost = (v as unknown as { lostTo?: string }).lostTo;
-  if (lost === 'water' && !nearPushLog(v, at.x)) return 'water';
-  if (lost === 'hurt') return at.foe ? 'foe' : 'other';
-  if (at.foe && !fell) return 'foe';
-  if (!fell) return 'other';
-  // (by a log he was to push: the log first, where Easy players lost the most lives)
-  if (nearPushLog(v, at.x)) return 'pushLog';
-  for (const p of v.platforms) if (p.type === 'fragile' && Math.abs(p.x + p.width / 2 - at.x) < 200) return 'crumble';
-  // (World 2's rivers: a missed log)
-  if (v.stageId.startsWith('2-')) return 'water';
-  return 'fall';
-}
 /** a move tip about one of these is over once none of them is in view (dotGuide.ts CALM.goneMs) */
 /** how long (ms) the want a line is about must be out of the camera's view before the line is over (job 10: within about 1 s) */
 const WANT_AWAY_MS = 1000;
@@ -1286,7 +1270,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       }
       run.wasReveal = v.reveal;
       run.engineNow = latest.current.engine;
-      run.lastEnv = { danger, hold: cardUp, roomDoor: run.view.roomDoor, room: run.view.room, moveCount: run.countMove, swinging: run.view.swinging, offFeet: !v.onFeet, gone: run.gone, stale: run.stale, late: run.late, nearGoal: run.nearGoal, behind: run.behind, away: run.away, voiceless: run.voiceless, offView: run.offView, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined, px: run.view.px, py: run.view.py, eyes: needsEyes(run.view),
+      run.lastEnv = { played: v.t * 1000, danger, hold: cardUp, roomDoor: run.view.roomDoor, room: run.view.room, moveCount: run.countMove, swinging: run.view.swinging, offFeet: !v.onFeet, gone: run.gone, stale: run.stale, late: run.late, nearGoal: run.nearGoal, behind: run.behind, away: run.away, voiceless: run.voiceless, offView: run.offView, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined, px: run.view.px, py: run.view.py, eyes: needsEyes(run.view),
         // (ENG-DOTQ: a kit line about a thing a line the level lays names just ahead waits behind it, dotTips laidAhead)
         laidAhead: (l) => !!l.mech && laidAhead(l.mech, v.hints, v.px, v.travel === 'right' ? 1 : v.travel === 'left' ? -1 : 0),
         // (and a repeat does not start with the level's own line due within her flight and the blink floor's walk ahead, the lead 12:52 and
@@ -1845,14 +1829,17 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           // made no sense; World 4's builder, 2026-10-28: 4-7 has nothing to punch)
           run.alive.foe = foe;
           run.alive.falling = !v.grounded && v.vy > 400;
+          // (what he held last, till he stands again: who fell off a vine or a rope is told about that, not about an edge)
+          run.alive.held = v.grounded || v.climbing ? null : v.swinging ? 'swing' : v.hanging ? 'rope' : run.alive.held;
         }
         if (v.lives < run.prevLives) {
           const fell = run.alive.y > v.levelH - 140 || (run.alive.falling && !run.alive.foe);
           const pond = v.lostTo === 'water' ? breathFellAt(v.platforms, run.alive.x) ?? undefined : undefined;
-          const h = run.struggle.death(run.alive.x, run.alive.y, pond ? 'breath' : deathCause(v, run.alive, fell), run.help === 'teach', pond);
+          const own = run.alive.held === 'rope' ? ropeLine(v) : undefined;
+          const h = run.struggle.death(run.alive.x, run.alive.y, deathCause(v, run.alive, fell), run.help === 'teach', pond, own && engineGuideLine(own.text, run.stageId, { dot: true, teach: own.teach })?.text);
           // (two deaths at a puzzle are its two failed tries: the puzzle's own next step, not the death help)
           const atPuzzle = !!run.puzzle && Math.abs(run.alive.x - run.puzzle.x) < PUZZLE_NEAR;
-          if (h && !(atPuzzle && run.puzzleHelp())) run.sayHelp(h, h.cause === 'fall' || h.cause === 'gapWide' ? 'gap' : h.cause === 'foe' ? 'foe' : h.cause === 'pushLog' || h.cause === 'water' ? 'log' : h.cause === 'crumble' ? 'crumble' : undefined);
+          if (h && !(atPuzzle && run.puzzleHelp())) run.sayHelp(h, h.cause === 'fall' || h.cause === 'gapWide' ? 'gap' : h.cause === 'foe' ? 'foe' : h.cause === 'pushLog' || h.cause === 'water' ? 'log' : h.cause === 'crumble' ? 'crumble' : undefined, run.alive.x);
           run.restartPending = true;
         }
         const k = run.moves.kicked;

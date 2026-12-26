@@ -84,7 +84,8 @@ test('A WHOLE WAY HOME, and Dot says nothing about being lost; he who stands sti
   }
   const { rp, said, pc } = play('normal'), r = pc.rows[1], s = pc.runs[1]; pc.runs[0].phase = 'done'; pc.at = 1; s.phase = 'home'; s.awake = 0; rp.p.x = r.quiet!.x; rp.p.y = r.quiet!.floor; said.length = 0;
   for (let i = 0; i < 80 * 30; i++) rp.frame({});
-  assert.deepEqual(said.filter((q) => q.lost).map((q) => q.t), [HOME_SAYS.back, HOME_SAYS.back]);
+  // (at the quiet place: the next one is far on. It was "Stand in a flower." here till 12-26, and there is none to stand in)
+  assert.deepEqual(said.filter((q) => q.lost).map((q) => q.t), [HOME_SAYS.next, HOME_SAYS.next]);
 });
 
 test('lost elsewhere: each place has its own line, and to have done something starts the clock anew', () => {
@@ -186,4 +187,15 @@ test('"One light left!" is said as the last one is left, on Normal, though two l
     up.length = 0; const from = clock; s.awake = 2; s.nod = HOME.nods - 0.1; run(3, () => {}); const mine = up.filter((u) => u.t === HOME_SAYS.oneLeft); assert.equal(mine.length, 1, `${first ? 'after two lines' : 'alone'}: ${up.map((u) => u.t)}`); assert.ok(mine[0].at - from < 2500, `${mine[0].at - from} ms`);
     s.awake = 2; s.nod = HOME.nods - 0.1; run(20, () => { s.shutT = NaN; s.breath = 1; }); assert.equal(up.filter((u) => u.t === HOME_SAYS.oneLeft).length, 1, 'once a visit');
   }
+});
+
+test('on the way home the words for him who is lost are true where he stands: "Stand in a flower" only with a lit one on his own bough (READ-2, 12-26: at x 1530 the only one hung far over his head)', () => {
+  const { e, pc } = play('normal'), r = pc.rows[1], s = pc.runs[1], w = { rows: pc.rows, runs: pc.runs, at: 1 }; pc.runs[0].phase = 'done'; s.phase = 'home'; s.awake = 0; r.flowers.forEach((f, i) => { s.taken[i] = !f.road; });
+  const say = (x: number, y: number) => nextPlace(w, { x, y, vx: 0, grounded: true } as never)?.say, heard = new Set<string>();
+  assert.equal(say(1530, 2350), 'next'); assert.equal(say(r.flowers[14].x - 60, r.flowers[14].floor), 'back'); assert.equal(say(10440, 2200), 'last');
+  for (const q of e.platforms) if (q.type === 'solid') for (let x = q.x + 10; x < q.x + q.width; x += 40) {
+    const k = say(x, q.y); heard.add(String(k)); if (k !== 'back') continue;
+    assert.ok(r.flowers.some((f, i) => f.road && !s.taken[i] && f.x > q.x - 20 && f.x < q.x + q.width + 20 && Math.abs(f.floor - q.y) < 4), `at ${x}, ${q.y} no lit flower stands on this bough`);
+  }
+  assert.ok(heard.has('back') && heard.has('next') && heard.has('last'), [...heard].join());
 });

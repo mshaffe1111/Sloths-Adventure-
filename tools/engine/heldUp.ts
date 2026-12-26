@@ -10,6 +10,8 @@
  */
 import type { Platform, Vine } from '../../src/game/types.ts';
 import { inLimb, type Limb } from '../../src/game/limbLine.ts';
+import { woodOf, type HomeRow } from '../../src/game/homeFlowers.ts';
+import { doorOf } from '../../src/game/dream.ts';
 
 export type Kind = 'skinny' | 'grounded' | 'platform';
 export interface Held { kind: Kind; what: string; x: number; y: number; by: string | null }
@@ -24,7 +26,7 @@ interface StiltRow { x: number; w: number; top: number; foot: number; bare?: boo
 export interface HeldStage {
   config: { id: string; levelHeight: number; worldIndex?: number };
   platforms: Platform[]; vines?: Vine[]; checkpoints?: Array<Spot & { post?: boolean }>; exitTotemX?: number; exitTotemY?: number;
-  dare?: { posts?: Spot[]; steams?: Array<{ x: number; floor: number }> } | null; proto?: unknown; limbs?: Limb[]; clawRoots?: ClawRootRow[]; stiltRoots?: StiltRow[];
+  dare?: { posts?: Spot[]; steams?: Array<{ x: number; floor: number }> } | null; proto?: unknown; limbs?: Limb[]; /** 8-4's roads: their piece paints the trunks he climbs and slim trees under his landings (homeFlowers.ts woodOf) */ homeFlowers?: HomeRow[]; clawRoots?: ClawRootRow[]; stiltRoots?: StiltRow[];
 }
 
 /** a floor's end touches what it grows from when it is this near (px); a foot stands on a top this near; a body this deep is a bank, not another shelf */
@@ -35,22 +37,25 @@ const STANDS: Record<string, readonly [string, 'y' | 'floor']> = { stumps: ['a s
 const OWN: Record<string, string> = { light: 'the light row', lightFoot: 'the light row', known: 'a list of words', web: 'its pads hang by their own silk', feast: 'its cakes and cookies draw their own stands', rude: 'its cloths, butlers and pots draw their own', trolleys: 'a rail of its own', firefly: 'it flies', storeys: 'a setting' };
 
 /** what holds a floor up, in words, or null: nothing the data can see */
-export function holderOf(p: Platform, all: readonly Platform[], vines: readonly Vine[], foot: number, seen: ReadonlySet<number> = new Set(), limbs: readonly Limb[] = []): string | null {
+export function holderOf(p: Platform, all: readonly Platform[], vines: readonly Vine[], foot: number, seen: ReadonlySet<number> = new Set(), limbs: readonly Limb[] = [], wood: ReturnType<typeof woodOf> = []): string | null {
   const end = p.y + p.height, over = (q: Platform) => q !== p && !seen.has(q.id) && Math.min(p.x + p.width, q.x + q.width) - Math.max(p.x, q.x) > 0;
   if (end >= foot - 2) return 'the bed';
   if (p.hung) return 'silk from above';
   if (p.art === 'limb') return "the great tree's limb (checked as it is laid, limbLine.ts)";
   // (a dead bough on the great tree stands on a twig drawn to it: 5-7)
   if (limbs.some((l) => [0.15, 0.5, 0.85].some((u) => inLimb(l, p.x + p.width * u, end, TOUCH)))) return "a limb of the great tree under it";
+  // (it grows out of a trunk as broad as the piece paints it, that comes up to it from below, or goes on past it: 8-4)
+  const grows = wood.find((w) => w.x0 <= p.x + p.width + TOUCH && w.x1 >= p.x - TOUCH && w.top <= end + TOUCH && w.foot > end + TOUCH);
+  if (grows) return `the trunk it grows from (x ${Math.round((grows.x0 + grows.x1) / 2)})`;
   if (p.art === 'stilt' || p.art === 'stumps') return 'its own legs';
   if (p.art) return `its own picture (${p.art})`;
   const on = new Set([...seen, p.id]);
   // (it rests on another: that one's top at its foot, or its foot sunk in the other's body; and the other is held itself)
-  for (const q of all) if (over(q) && q.y >= p.y + 1 && q.y <= end + TOUCH && q.y + q.height >= end - 1 && holderOf(q, all, vines, foot, on, limbs)) return `the floor under it (x ${Math.round(q.x)}, y ${Math.round(q.y)})`;
+  for (const q of all) if (over(q) && q.y >= p.y + 1 && q.y <= end + TOUCH && q.y + q.height >= end - 1 && holderOf(q, all, vines, foot, on, limbs, wood)) return `the floor under it (x ${Math.round(q.x)}, y ${Math.round(q.y)})`;
   // (an end grown to a bank's side, or a trunk he climbs that goes up past it)
   for (const q of all) {
     if (q === p || seen.has(q.id) || q.height < BANK || p.y < q.y - 2 || p.y > q.y + q.height) continue;
-    if ((Math.abs(q.x + q.width - p.x) <= TOUCH || Math.abs(p.x + p.width - q.x) <= TOUCH || (over(q) && (p.x < q.x || p.x + p.width > q.x + q.width))) && holderOf(q, all, vines, foot, on, limbs)) return `the bank beside it (x ${Math.round(q.x)}, y ${Math.round(q.y)})`;
+    if ((Math.abs(q.x + q.width - p.x) <= TOUCH || Math.abs(p.x + p.width - q.x) <= TOUCH || (over(q) && (p.x < q.x || p.x + p.width > q.x + q.width))) && holderOf(q, all, vines, foot, on, limbs, wood)) return `the bank beside it (x ${Math.round(q.x)}, y ${Math.round(q.y)})`;
   }
   const trunk = vines.find((v) => v.vineType !== 'swing_liana' && v.x >= p.x - TOUCH && v.x <= p.x + p.width + TOUCH && v.topY <= p.y + 4 && v.bottomY >= p.y);
   return trunk ? `the trunk he climbs (x ${Math.round(trunk.x)})` : null;
@@ -68,8 +73,8 @@ const bough = (p: Platform, world?: number): boolean => p.style === 'branch' && 
 
 /** everything the stage holds, each with what holds it; and the rows this check has never heard of */
 export function heldUp(st: HeldStage): { all: Held[]; unknown: string[] } {
-  const all: Held[] = [], unknown: string[] = [], P = st.platforms, V = st.vines ?? [], foot = st.config.levelHeight;
-  for (const p of P) all.push({ kind: bough(p, st.config.worldIndex) ? 'skinny' : 'platform', what: bough(p, st.config.worldIndex) ? 'a bough' : p.height >= 90 ? 'an island of earth' : 'a log or ledge', x: Math.round(p.x), y: Math.round(p.y), by: holderOf(p, P, V, foot, undefined, st.limbs) });
+  const all: Held[] = [], unknown: string[] = [], P = st.platforms, V = st.vines ?? [], foot = st.config.levelHeight, wood = st.homeFlowers ? woodOf(st.homeFlowers, V) : [];
+  for (const p of P) all.push({ kind: bough(p, st.config.worldIndex) ? 'skinny' : 'platform', what: bough(p, st.config.worldIndex) ? 'a bough' : p.height >= 90 ? 'an island of earth' : 'a log or ledge', x: Math.round(p.x), y: Math.round(p.y), by: holderOf(p, P, V, foot, undefined, st.limbs, wood) });
   for (const v of V) if (v.vineType !== 'swing_liana') all.push({ kind: 'skinny', what: 'a climb', x: Math.round(v.x), y: Math.round(v.topY), by: climbHolder(v, P) });
   for (const r of st.clawRoots ?? []) {
     const down = r.feet?.find((f) => f.wet || P.some((p) => f.x >= p.x - TOUCH && f.x <= p.x + p.width + TOUCH && f.y >= p.y - TOUCH && f.y <= p.y + p.height));
@@ -80,7 +85,8 @@ export function heldUp(st: HeldStage): { all: Held[]; unknown: string[] } {
   for (const s of st.stiltRoots ?? []) all.push({ kind: 'skinny', what: 'a stilt', x: Math.round(s.x), y: Math.round(s.top), by: s.bare ? null : 'its top, out of the picture or in a floor' });
   const stands = (what: string, x: number, y: number) => { const p = P.find((q) => x >= q.x - TOUCH && x <= q.x + q.width + TOUCH && Math.abs(q.y - y) <= FOOT); all.push({ kind: 'grounded', what, x: Math.round(x), y: Math.round(y), by: p ? 'the floor under it' : null }); };
   for (const c of st.checkpoints ?? []) if (!c.post) stands('a flag', c.x, c.y);
-  if (st.exitTotemX !== undefined && st.exitTotemY !== undefined) stands('the shrine', st.exitTotemX, st.exitTotemY);
+  const door = doorOf(st); // (a dream level's is away while he sleeps: judged where it stands)
+  if (door !== undefined && st.exitTotemY !== undefined) stands('the shrine', door, st.exitTotemY);
   for (const q of st.dare?.posts ?? []) stands('a golden post', q.x, q.y);
   for (const q of st.dare?.steams ?? []) stands('a steaming pot', q.x, q.floor);
   const w5 = ((st.proto as { w5?: Row } | null | undefined)?.w5 ?? {}) as Row;

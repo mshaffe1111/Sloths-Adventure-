@@ -2286,10 +2286,11 @@ export class KitPlay {
 
   /** Pokey carrying, throwing or setting down, in Matt's poses; false: draw his own sprite (and drawFront shows what he holds) */
   drawPokey(ctx: CanvasRenderingContext2D, p: Player): boolean {
-    if (!kitArtReady()) return false;
+    // (empty-handed first: to ask whether the sheet is in asks for it, and 3-6's rooms, two fern doors, draw nothing off it: kitEvents.test.ts)
     const pose = this.pose;
     if (!this.held && !pose) return false;
     if (p.climbing || p.isVineSwinging || p.hanging) return false;
+    if (!kitArtReady()) return false;
     if (pose?.kind === 'use') {
       // ringing a bell by its rope (the rope from the belfry down to the rope in his hands), cranking a winch, pushing a lever
       if (pose.n === 'p14') {
