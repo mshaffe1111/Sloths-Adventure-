@@ -15,7 +15,6 @@ import type { PaintedBoss } from './paintedBoss.ts';
 import { venomRig } from './venomRig.ts';
 import { crocSprite } from './crocSprite.ts';
 import { prowlerSprite } from './prowlerSprite.ts';
-import { monarchSprite } from './monarchSprite.ts';
 import { reaverSprite } from './reaverSprite.ts';
 import { sovereignSprite } from './sovereignSprite.ts';
 import { drakeSprite } from './drakeSprite.ts';
@@ -36,8 +35,8 @@ import { cachedLinearGradient, cachedRadialGradient } from './gradCache.ts';
 const AURA_GLOW = [[0, '#fecaca'], [0.55, '#ef4444'], [1, 'rgba(239,68,68,0)']] as const;
 const OPEN_GLOW = [[0, 'rgba(255,255,255,0.95)'], [0.35, 'rgba(253,224,71,0.7)'], [1, 'rgba(251,146,60,0)']] as const;
 
-/** the bosses that have a painted version (none for 7: nobody fights the Golem as a boss, and he sits: golemSmall.ts) */
-const PAINTED: Record<number, PaintedBoss> = { 1: venomRig, 2: crocSprite, 3: prowlerSprite, 4: sovereignSprite, 5: queenSprite, 6: reaverSprite, 8: monarchSprite, 9: drakeSprite, 10: ironclawSprite };
+/** the bosses that have a painted version (none for 7 and 8: nobody fights the Golem or the Monarch: golemSmall.ts, monarchSmall.ts) */
+const PAINTED: Record<number, PaintedBoss> = { 1: venomRig, 2: crocSprite, 3: prowlerSprite, 4: sovereignSprite, 5: queenSprite, 6: reaverSprite, 9: drakeSprite, 10: ironclawSprite };
 
 /** the poses the painted bosses strike on the story cards: calm, angry (while it speaks its threat) and beaten */
 const CARD_POSES: Record<number, [string, string, string]> = {
@@ -708,61 +707,6 @@ function drawColumn(ctx: CanvasRenderingContext2D, h: BossHazard, time: number) 
   }
 }
 
-/**
- * A small roost bat, seen from the side and facing +x: a furred body, a pointed head with ears and a hot red eye, and a scalloped wing
- * (with a second, darker one behind it) that beats with `flap` (-1..1). `s` is its size (the length of the body).
- */
-function drawMiniBat(ctx: CanvasRenderingContext2D, flap: number, s: number, c1: string, c2: string) {
-  const wing = (alpha: number, len: number, fill: string) => {
-    const sx = -s * 0.02;
-    const sy = -s * 0.1;
-    const tx = sx + Math.cos(alpha) * len;
-    const ty = sy + Math.sin(alpha) * len;
-    const rx = -s * 0.36;
-    const ry = s * 0.06;
-    // two scallops on the trailing edge between the tip and the hip
-    const m1x = tx * 0.55 + rx * 0.45 + Math.cos(alpha + 0.5) * len * 0.12;
-    const m1y = ty * 0.55 + ry * 0.45 + Math.sin(alpha + 0.5) * len * 0.12;
-    ctx.fillStyle = fill;
-    ctx.strokeStyle = '#05030c';
-    ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    ctx.moveTo(sx, sy);
-    ctx.quadraticCurveTo((sx + tx) / 2 + Math.cos(alpha - 1.4) * len * 0.1, (sy + ty) / 2 + Math.sin(alpha - 1.4) * len * 0.1, tx, ty);
-    ctx.quadraticCurveTo(tx * 0.8 + rx * 0.2, ty * 0.8 + ry * 0.2 + len * 0.08, m1x, m1y);
-    ctx.quadraticCurveTo(m1x * 0.6 + rx * 0.4, m1y * 0.6 + ry * 0.4 + len * 0.08, rx, ry);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-  };
-  const alpha = Math.PI + 0.95 * flap;
-  wing(alpha + 0.35, s * 0.8, '#1c0f3a');
-  ctx.fillStyle = c1;
-  ctx.strokeStyle = '#05030c';
-  ctx.lineWidth = 1.4;
-  ctx.beginPath();
-  ctx.ellipse(0, 0, s * 0.4, s * 0.2, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.ellipse(s * 0.38, -s * 0.05, s * 0.17, s * 0.15, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(s * 0.32, -s * 0.16);
-  ctx.lineTo(s * 0.35, -s * 0.36);
-  ctx.lineTo(s * 0.43, -s * 0.17);
-  ctx.moveTo(s * 0.42, -s * 0.16);
-  ctx.lineTo(s * 0.49, -s * 0.33);
-  ctx.lineTo(s * 0.52, -s * 0.13);
-  ctx.fill();
-  ctx.fillStyle = '#ff4d5e';
-  ctx.beginPath();
-  ctx.arc(s * 0.45, -s * 0.08, s * 0.04, 0, Math.PI * 2);
-  ctx.fill();
-  wing(alpha, s * 0.95, c2);
-}
-
 function drawDrop(ctx: CanvasRenderingContext2D, h: BossHazard, time: number) {
   const s = h.w;
   // a stone from a broken pillar (4-10): World 4's painted rock, tumbling
@@ -775,11 +719,7 @@ function drawDrop(ctx: CanvasRenderingContext2D, h: BossHazard, time: number) {
   ctx.restore();
   // the painted ones (bossAtk.ts); the code shapes below only while the sheet loads
   if (h.look === 'spike' && drawAtk(ctx, (Math.round(h.seed) % 2) ? 'spikeIce' : 'spikeStone', 0, 0, s * 0.95, { h: s * 1.9, ay: 0.4 })) return;
-  if (h.look === 'bat') {
-    const flap = 0.55 + 0.25 * Math.sin(time * 26 + h.seed);
-    if (drawAtk(ctx, 'bat', 0, 0, s * 1.7, { h: atkHeight('bat', s * 1.7) * flap, rot: Math.PI })) return;
-  }
-  if (!['spike', 'bat', 'cocoon'].includes(h.look) && drawAtk(ctx, 'rock', 0, 0, s * 1.15, { rot: time * 3 + h.seed })) return;
+  if (!['spike', 'cocoon'].includes(h.look) && drawAtk(ctx, 'rock', 0, 0, s * 1.15, { rot: time * 3 + h.seed })) return;
   if (h.look === 'spike') {
     ctx.fillStyle = h.color2;
     ctx.beginPath();
@@ -795,10 +735,6 @@ function drawDrop(ctx: CanvasRenderingContext2D, h: BossHazard, time: number) {
     ctx.lineTo(-s * 0.02, s * 0.55);
     ctx.closePath();
     ctx.fill();
-  } else if (h.look === 'bat') {
-    // a roost bat folding its wings and dropping head first
-    ctx.rotate(Math.PI * 0.5);
-    drawMiniBat(ctx, Math.sin(time * 26 + h.seed) * 0.35 - 0.45, s * 1.6, h.color2, h.color);
   } else if (h.look === 'cocoon' && drawFx(ctx, 'cocoon', 0, 0, s * 1.15, { ay: 0.55 })) {
     // the painted cocoon on its thread
     ctx.strokeStyle = 'rgba(226, 232, 248, 0.7)';
@@ -1106,11 +1042,6 @@ function drawBolt(ctx: CanvasRenderingContext2D, h: BossHazard, time: number) {
   }
   if (h.look === 'spear' && drawAtk(ctx, 'jabSpear', 0, 0, h.w * 1.7, { h: 16, flipX: true })) return;
   if (h.look === 'thorn' && drawAtk(ctx, h.id % 2 ? 'dart2' : 'dart', 0, 0, 40, { flipX: true })) return;
-  if (h.look === 'bat') {
-    // (wings beating: the painted bat squashed and stretched on the beat; it flies sideways, never upside down)
-    const flap = 0.62 + 0.38 * Math.abs(Math.sin(time * 22 + h.id * 1.7));
-    if (drawAtk(ctx, 'bat', 0, 0, 62, { h: atkHeight('bat', 62) * flap, rot: Math.abs(ang) > Math.PI / 2 ? Math.PI : 0, flipX: Math.abs(ang) > Math.PI / 2 })) return;
-  }
   if (h.look === 'club') {
     // the general's spiked club, tumbling end over end
     ctx.rotate(-ang + time * 16 * (h.vx >= 0 ? 1 : -1));
@@ -1173,10 +1104,6 @@ function drawBolt(ctx: CanvasRenderingContext2D, h: BossHazard, time: number) {
     ctx.beginPath();
     ctx.arc(13, 0, 1.8, 0, Math.PI * 2);
     ctx.fill();
-  } else if (h.look === 'bat') {
-    // a roost bat in a flock, beating its wings; it flies sideways, so it is never drawn upside down
-    if (Math.abs(ang) > Math.PI / 2) ctx.scale(1, -1);
-    drawMiniBat(ctx, Math.sin(time * 22 + h.id * 1.7), 58, '#3b1a78', h.color);
   } else if (h.look === 'feather' && drawFx(ctx, 'feather', 0, 0, 34)) {
     // the Sky Sovereign's painted feather dart
   } else if (h.look === 'feather') {

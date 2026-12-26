@@ -1396,8 +1396,7 @@ export default function App() {
               ? thornbarkPanels('intro')
               : bossPanels(activeLevel.worldIndex, 'intro', (WORLDS_DATA[activeLevel.worldIndex - 1] || WORLDS_DATA[0]).bossName, hasSeenBossIntro(activeLevel.worldIndex))
           }
-          finishLabel="FIGHT!" finishIcon="swords"
-          skipLabel="Skip to fight"
+          {...(activeLevel.goalWords /* (nobody is fought there: 8-10) */ ? { finishLabel: "Let's go", skipLabel: 'Skip scene' } : { finishLabel: 'FIGHT!', finishIcon: 'swords' as const, skipLabel: 'Skip to fight' })}
           onFinish={() => {
             if (!activeLevel.secret) markBossIntroSeen(activeLevel.worldIndex);
             if (hasSeenGuardianCard(activeLevel)) launchEngine(activeLevel);

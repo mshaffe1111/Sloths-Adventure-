@@ -3,7 +3,20 @@ import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chairToy } from './direct/chairsToy.ts';
+import { BOSS_DOT_LINE, bossSpeaker } from '../components/BossCards.tsx';
+import { storyBefore } from '../components/screenFlow.ts';
+import { goalInfo } from '../components/hud/goalInfo.ts';
+import { BOSS_DEFS } from './bossDefs.ts';
 import { roomXRange } from './cameraFollow.ts';
+import { setControlStyle } from './controlPrefs.ts';
+import { CREATURE_LORE } from './creatureLore.ts';
+import { GameEngine } from './engine.ts';
+import { RealPlay } from './realPlay.ts';
+import { sceneList, unlockedScenes } from './sceneList.ts';
+import { generateStage } from './stageGenerator.ts';
+import { builtStageKeys } from './stageManifest.ts';
+import { BOSS_STORIES, bossPanels } from './storyBosses.ts';
+import { generateAllLevels, stageDescription } from './worldsData.ts';
 import { layout810 } from './direct/level810.ts';
 import { ROUND_ROW, TWO_ROW, WOOD_ROW } from './direct/monarchHarness.ts';
 import type { MonarchRow } from './monarch.ts';
@@ -16,6 +29,51 @@ const open = (s: 'normal' | 'easy' = 'normal') => {
 };
 /** the round he is in is won, and its last pictures have run */
 const wins = (o: ReturnType<typeof open>) => { const r = o.q.round; o.q.m.mode = 'won'; o.q.m.perch ??= o.q.m.row.perches[0]; for (let i = 0; i < 30 * 12 && o.q.round === r && !o.e.fightWon; i++) o.sim.frame({}); };
+
+const LVL = () => generateAllLevels().find((l) => l.id === '8-10')!;
+
+test('the level the map opens is her wood, on both settings: no guardian to strike, no arena, and nobody is told to hit anything', () => {
+  const l = LVL();
+  for (const s of ['normal', 'easy'] as const) {
+    const st = generateStage(l, s);
+    assert.equal(st.monarch?.length, 3, s); assert.ok(st.dream && st.ownLight && st.lean); assert.equal(st.gray, undefined);
+    assert.equal(st.boss ?? null, null); assert.equal(st.arena ?? null, null); assert.ok(st.platforms.every((p) => p.art === 'hidden' || p.art === 'kit'), 'no ground of the world\'s own under hers');
+    assert.ok(!builtStageKeys(st).some((k) => /lair|boss/.test(k)));
+  }
+  assert.equal(l.objectiveType, 'boss_lair', "it is still World 8's guardian: its medal, its stars and World 9 hang on that");
+  assert.equal(BOSS_DEFS[8], undefined, 'the old fight is gone');
+  assert.equal(storyBefore(l, { firstStage: false, worldSeen: true }), 'boss_intro', 'she does speak first');
+  const said = [stageDescription(l, 'normal'), goalInfo(l).line, bossSpeaker(l).line, BOSS_STORIES[8].tip, CREATURE_LORE.guardian_8, ...[...BOSS_STORIES[8].intro, ...BOSS_STORIES[8].defeat].map((q) => q.text), bossPanels(8, 'defeat', 'Night-Wing Monarch')[0].chapter ?? '', ...sceneList().filter((q) => q.id === 'beaten8').flatMap((q) => [q.title, q.hint])];
+  assert.equal(bossSpeaker(l).line, BOSS_DOT_LINE[8]);
+  for (const t of said) assert.doesNotMatch(t, /\b(punch|hit|dodge|fight|beat|beaten|victory|falls)\b/i, t);
+});
+
+test('won, the save opens World 9', () => {
+  const open = unlockedScenes({ cleared: new Set(['8-9', '8-10']), memories: [], gateFound: false, thornHeart: false }).map((e) => e.id); assert.ok(open.includes('beaten8') && open.includes('open9'));
+});
+
+test('on the drawn buttons, upright, his feet stand over the top of Kick in every round, on every size of phone', () => {
+  const step = (GameEngine.prototype as unknown as { updateCamera: (dt: number) => void }).updateCamera;
+  setControlStyle('pad');
+  try {
+    for (const [w, h] of [[320, 568], [360, 640], [375, 667], [390, 844], [412, 915]]) {
+      const kick = h - 2.45 * Math.max(54, Math.min(80, 0.15 * h)) - 10, r = new RealPlay('8-10', 1), e = r.e as unknown as { camera: { y: number }; zoom: number; applyZoom: () => void; pieces: Array<{ kind: string }>; pieceHost: unknown; input: { touchesDown: number } }, q = e.pieces.find((k) => k.kind === 'monarch') as unknown as MonarchNights;
+      Object.assign(e, { viewCssW: w, viewCssH: h, introT: 99 }); e.applyZoom();
+      for (const n of [0, 1, 2]) {
+        if (n) (q as unknown as { goes: (i: number, h: unknown) => void }).goes(n, e.pieceHost);
+        for (let i = 0; i < 90; i++) { e.input.touchesDown = 1; r.frame({}); step.call(e, 1 / 30); }
+        assert.ok((r.p.y - e.camera.y) * e.zoom <= kick, `${w} x ${h}, round ${n + 1}: his feet at ${((r.p.y - e.camera.y) * e.zoom).toFixed(0)}, Kick from ${kick.toFixed(0)}`);
+      }
+    }
+  } finally { setControlStyle('screen'); }
+});
+
+test('her pages at the top: nine windows, three a round (Easy six), and as many glow as she would read him now', () => {
+  for (const [s, need] of [['normal', 3], ['easy', 2]] as const) {
+    const o = open(s); for (let i = 0; i < 5; i++) o.sim.frame({}); assert.deepEqual({ ...o.q.windows() }, { rounds: 3, round: 0, need, read: 0, glows: 0 });
+    wins(o); o.sim.frame({}); assert.equal(o.q.windows().round, 1); assert.equal(o.q.windows().read, 0);
+  }
+});
 
 test('inside a round nothing stands anywhere else than it did: only the whole wood is moved', () => {
   const L = layout810('normal'), rows = L.beats.map((b) => b.monarch!);

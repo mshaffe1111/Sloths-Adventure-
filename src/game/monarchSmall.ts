@@ -1,7 +1,6 @@
 /**
  * monarchSmall — THE MONARCH WHERE THE STORY SHOWS HER (DIRECT-62; the lead, 12-25: she is only a shadow with golden eyes until 8-10). One picture of the painted bat of 8-10, her wings half open, and beside it her
- * sign: her shadow before the moon (tools/art/w8/monarch_story.py). Among the ten guardians, as the shadow of World 8's arrival and of her talk before 8-10, and as herself after it. The old red-eyed bat
- * (monarchSprite.ts) is left to the old fight alone.
+ * sign: her shadow before the moon (tools/art/w8/monarch_story.py). Among the ten guardians, as the shadow of World 8's arrival and of her talk before 8-10, and as herself after it.
  */
 import { trackAtlas } from './atlasLoader.ts';
 import { drawSheet } from './sheetBake.ts';

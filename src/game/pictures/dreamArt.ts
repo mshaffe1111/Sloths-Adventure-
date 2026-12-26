@@ -28,7 +28,8 @@ const pic = (url: string): HTMLImageElement | null => {
 };
 const S = DREAM_SHEET, mod = (a: number, b: number) => ((a % b) + b) % b;
 /** is it all in? */
-export const painted = (): boolean => { const a = S.load(), b = pic(FAR), c = pic(MID), d = HIM_SHEET.load(), e = MOUNTAIN.load(); return a && d && e && !!b && !!c; };
+/** (`hill`: the level dreams of him as big as a hill; without it his two sheets, half a megabyte, are not asked for: 8-10) */
+export const painted = (hill = true): boolean => { const a = S.load(), b = pic(FAR), c = pic(MID), d = !hill || HIM_SHEET.load(), e = !hill || MOUNTAIN.load(); return a && d && e && !!b && !!c; };
 
 /** FROM ONE COLOUR DOWN INTO ANOTHER, made once and stretched: no gradient is made in a frame (tools/perf/limits.json: two at the most) */
 const ramps = new Map<string, HTMLCanvasElement>();

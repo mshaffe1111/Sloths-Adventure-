@@ -152,7 +152,7 @@ export const BOSS_STORIES: Record<number, BossStory> = {
   },
   8: {
     intro: [
-      { speaker: 'Night-Wing Monarch', text: 'Good evening, little climber. They say you have met seven of us. I hoped you would take the long way, through the dreams.', boss: 'calm' },
+      { speaker: 'Night-Wing Monarch', text: 'Good evening, little climber. They say you have met seven of us. You took the long way, through the dreams. I hoped you would.', boss: 'calm' },
       { speaker: 'Pokey', text: 'I\'m going to get Meeca back.', pokey: 'determined' },
       { speaker: 'Night-Wing Monarch', text: 'I am told to stop you. I will try to do it softly. You talk in your sleep, you know. I was on the branch above you, writing it down. Then the bird woke you in the middle, and I have been wondering since where the petal was going.', boss: 'calm' },
       { speaker: 'Pokey', text: 'I hope I said something nice.', sting: 'laugh' },
@@ -164,7 +164,10 @@ export const BOSS_STORIES: Record<number, BossStory> = {
       { speaker: 'Pokey', text: 'It ends with me getting there.', pokey: 'determined' },
       { speaker: 'Night-Wing Monarch', text: 'Ah. A good ending. The Drake is next. He is bad at visitors. Be patient with the fire.', boss: 'calm' },
     ],
-    tip: 'The Monarch swoops in the dark. Listen for the screech, dodge, then punch as she turns.',
+    // (nobody beats her either; the words are the lead's yes, 12-26)
+    won: 'GOOD NIGHT',
+    scene: { title: 'How the Dream Ends', hint: 'Meet the guardian of World 8.' },
+    tip: 'Three nights, three pages. She only wants to stay awake.',
   },
   9: {
     intro: [

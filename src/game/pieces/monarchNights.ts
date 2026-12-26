@@ -31,7 +31,7 @@ export class MonarchNights implements StagePiece {
   get m() { return this.now.m; }
   get log() { return this.now.log; }
   get lids() { return this.now.lids; }
-  step(dt: number, host: PieceHost) { this.opens = Math.max(0, this.opens - dt / 0.45); this.now.step(dt, this.told); this.glowing = this.now.glows(host); if (this.won) this.goes(this.round + 1, host); }
+  step(dt: number, host: PieceHost) { host.clear?.(); this.opens = Math.max(0, this.opens - dt / 0.45); this.now.step(dt, this.told); this.glowing = this.now.glows(host); if (this.won) this.goes(this.round + 1, host); }
   respawn(_host: PieceHost) { this.now.respawn(); }
   resume(host: PieceHost, held: readonly number[]): boolean { const i = held[0]; if (!(i > 0 && i < this.rows.length)) return false; this.goes(i, host); return true; }
   hurts(): PieceHurt | null { return this.now.hurts(); }
