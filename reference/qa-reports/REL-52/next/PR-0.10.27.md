@@ -1,7 +1,7 @@
-<!-- the first line is the pull request's title; the text starts under it. ___ : still to come -->
+<!-- the first line is the pull request's title; the text starts under it. -->
 # 0.10.27: Everybody to bed (8-7 and 8-8)
 
-**0.10.27, "Everybody to bed".** Head: `t-eng-w6a`, frozen at `59f8dc8d1f114e4e371064fdb4ef4937b34b54cf` (tree `b9e2de9951690fc97e142ccc182e2fffb06d79e1`). Its full run on GitHub: 52004268203: ___. The run before it, 51998918387 on `4f48819113c5dd87c27eb3c493d8579a6a3bce54`, had one red: a test whose list of World 8's computer-made stages still held 8-8. The game was right, the list one too long; the frozen commit changes that one test file and nothing else. Built on 0.10.26 (PR #103, main `b1670be5fa1bc4610ffd698127ad79426233b890`, which is in it).
+**0.10.27, "Everybody to bed".** Head: `t-eng-w6a`, frozen at `59f8dc8d1f114e4e371064fdb4ef4937b34b54cf` (tree `b9e2de9951690fc97e142ccc182e2fffb06d79e1`). Its full run on GitHub: 52004268203: 37 of 37 jobs green, finished 4:15 PM ET. The run before it, 51998918387 on `4f48819113c5dd87c27eb3c493d8579a6a3bce54`, had one red: a test whose list of World 8's computer-made stages still held 8-8. The game was right, the list one too long; the frozen commit changes that one test file and nothing else. Built on 0.10.26 (PR #103, main `b1670be5fa1bc4610ffd698127ad79426233b890`, which is in it).
 **Merging:** please use **"Create a merge commit"** (the other two buttons would stop the live site from publishing).
 
 ![8-7, The Tallest Tree](https://github.com/mshaffe1111/Sloths-Adventure-/blob/ace7dc148cc4a8d622c67c9ef9af3df97edcf3e9/reference/pictures/0.10.27/8-7.jpg?raw=true)
@@ -71,12 +71,12 @@
 | Both again, whole, on the joined tree with the cure | `ba4613f1a` | the lead | "through and good" (REPORTED) |
 | The whole suite and every gate, run 51998918387 | `4f4881911` | GitHub | 36 of 37 jobs green; the one red is `gen2/w8Game.test.ts`, its list with 8-8 in it (CHECKED) |
 | That test's cure, read, and the World 8 generator tests | `59f8dc8d1` | REL-52 | one test file; 9 of 9; the same cure tried with a stage missing is red (CHECKED) |
-| The whole suite and every gate again, run 52004268203 | `59f8dc8d1`, the frozen commit | GitHub | ___ |
+| The whole suite and every gate again, run 52004268203 | `59f8dc8d1`, the frozen commit | GitHub | 37 of 37 jobs green, finished 4:15 PM ET (CHECKED) |
 
 ## Play Store §6
 | # | Item | Proof |
 |---|---|---|
-| 1, 2 | Insets; Back on a new screen | clipcheck in run 52004268203: ___; no new screen |
+| 1, 2 | Insets; Back on a new screen | clipcheck green on the frozen commit in run 52004268203 (CHECKED); no new screen |
 | 3, 4 | Nothing sent, nothing loaded from the web | the store build of `4f4881911`: "Store build check passed", no tracking, ads, collector, service worker or outside addresses (CHECKED) |
 | 5 | Sound stops in the background | 8-7, 8-8, 1-2, 4-4 and 7-8 on `ba4613f1a`: on while he plays, stopped while the app is away, on again after Resume (CHECKED) |
 | 6 | Leaving, coming back and rotating keep the place | 8-7 and 8-8 on `ba4613f1a`, turned both ways, sent away, brought back: place, hearts, lives and who is in bed stay, nothing goes on while he is away, no page error (CHECKED) |
