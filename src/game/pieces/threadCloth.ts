@@ -4,6 +4,7 @@
  * A tap while it sews: quicker. A tap at the picture: on. NAMED STAND-INS, code-drawn; the thread is his own way and stays so.
  */
 import { sound } from '../audio.ts';
+import { inThread, Sewing, thing } from '../threadPaint.ts';
 import type { PieceHost } from '../stagePiece.types.ts';
 import { sew, type Dot2, type Stitch } from '../threadPicture.ts';
 
@@ -19,6 +20,8 @@ export class ThreadCloth {
   private sewn: Stitch[] = [];
   private from: Dot2 = { x: 0, y: 0 };
   private ticks = 0;
+  /** in paint: his way, stitch by stitch, on a picture of its own */
+  private readonly thread = new Sewing(CLOTH.w, CLOTH.h);
   constructor(readonly x: number, readonly floor: number) {}
   get done() { return this.t >= T5; }
   /** he stands before it, and it is not down yet */
@@ -60,8 +63,9 @@ export class ThreadCloth {
     ctx.save();
     // (its poles stay till it is down, and go with it)
     ctx.globalAlpha = 1 - Math.max(0, down * 2 - 1);
+    const paint = inThread(); if (paint) { for (const s of [-1, 1]) thing(ctx, 'pole', x + s * (w / 2 + 9), this.floor + 1, s > 0); thing(ctx, 'yard', x, y - 7); } else {
     ctx.strokeStyle = C.pole; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(x - w / 2 - 8, this.floor); ctx.lineTo(x - w / 2 - 8, y - 10); ctx.moveTo(x + w / 2 + 8, this.floor); ctx.lineTo(x + w / 2 + 8, y - 10); ctx.moveTo(x - w / 2 - 20, y - 4); ctx.lineTo(x + w / 2 + 20, y - 4); ctx.stroke();
-    ctx.strokeStyle = C.wood; ctx.lineWidth = 5; ctx.stroke();
+    ctx.strokeStyle = C.wood; ctx.lineWidth = 5; ctx.stroke(); }
     ctx.globalAlpha = 1;
     if (down > 0) {
       // (into his satchel, smaller and smaller)
@@ -70,13 +74,14 @@ export class ThreadCloth {
       if (down > 0.94) ctx.globalAlpha = (1 - down) / 0.06;
     }
     const sway = Math.sin(host.t * 1.3) * 2;
+    if (paint) { ctx.transform(1, 0, sway / h, 1, (-sway * y) / h, 0); thing(ctx, 'cloth', x - w / 2, y); for (let i = 0; i < 6; i++) thing(ctx, 'loop', x - w / 2 + 14 + i * 41.6, y - 2); this.picture(ctx, true); ctx.restore(); return; }
     ctx.beginPath(); ctx.moveTo(x - w / 2, y); ctx.lineTo(x + w / 2, y); ctx.quadraticCurveTo(x + w / 2 + sway, this.floor - h / 2, x + w / 2 - 2 + sway, this.floor - 5); ctx.quadraticCurveTo(x, this.floor + 1, x - w / 2 + 2 + sway, this.floor - 5); ctx.quadraticCurveTo(x - w / 2 + sway, this.floor - h / 2, x - w / 2, y); ctx.closePath();
     ctx.fillStyle = C.linen; ctx.fill(); ctx.strokeStyle = C.pole; ctx.lineWidth = 4; ctx.stroke(); ctx.strokeStyle = C.hem; ctx.lineWidth = 2; ctx.stroke();
     ctx.strokeStyle = C.weave; ctx.lineWidth = 1; ctx.beginPath(); for (let i = 1; i < 12; i++) { ctx.moveTo(x - w / 2 + (w * i) / 12, y + 4); ctx.lineTo(x - w / 2 + (w * i) / 12 + sway, this.floor - 8); } ctx.stroke();
     this.picture(ctx);
     ctx.restore();
   }
-  private picture(ctx: CanvasRenderingContext2D) {
+  private picture(ctx: CanvasRenderingContext2D, paint = false) {
     const q = this.sewn, n = Math.floor(this.far * q.length);
     if (n < 2) return;
     // (whole, she takes on her colors)
@@ -87,6 +92,7 @@ export class ThreadCloth {
       ctx.save(); line(0, body); ctx.clip(); ctx.globalAlpha *= color; ctx.fillStyle = C.green; ctx.fillRect(this.x - CLOTH.w / 2, this.floor - CLOTH.h, CLOTH.w, CLOTH.h);
       const throat = this.at({ x: 31, y: 46 }); ctx.fillStyle = C.rose; ctx.beginPath(); ctx.ellipse(throat.x, throat.y, 24, 15, 0.5, 0, 7); ctx.fill(); ctx.restore();
     }
+    if (paint) { this.thread.draw(ctx, this.x - CLOTH.w / 2, this.floor - CLOTH.h, q, n, (i) => this.at(q[i])); return; }
     ctx.lineCap = ctx.lineJoin = 'round';
     ctx.beginPath();
     for (let i = 0; i < n; i++) { const a = this.at(q[i]); if (q[i].under) ctx.moveTo(a.x, a.y); else ctx.lineTo(a.x, a.y); }

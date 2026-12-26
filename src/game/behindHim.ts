@@ -73,6 +73,8 @@ export interface BehindRow {
   cloth?: { x: number; floor: number };
   /** the rings: where he stands to hold it, and the way he pushes; `last`: there it stays with him */
   rings?: ReadonlyArray<{ x: number; floor: number; side: 1 | -1; last?: true }>;
+  /** in its paint: the tower's inside, and the whole view is painted (threadPaint.ts; ART-W6) */
+  painted?: { x0: number; x1: number; top: number; foot: number };
 }
 export interface BehindHim { x: number; y: number; facing: 1 | -1; grounded: boolean; climbing: boolean; /** the way his thumb pushes */ steer?: -1 | 0 | 1 }
 export type BehindEvent = { what: 'ties'; knot: number } | { what: 'comes' } | { what: 'hops' } | { what: 'passes'; lantern: number } | { what: 'lights'; lantern: number } | { what: 'dark'; lantern: number } | { what: 'zing'; x: number; y: number } | { what: 'holds' } | { what: 'letsGo' } | { what: 'stays' } | { what: 'glints'; lantern: number } | { what: 'rests' } | { what: 'wick'; lantern: number; burn: number } | { what: 'throws'; board: number } | { what: 'thuds'; board: number };
