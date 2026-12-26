@@ -8,6 +8,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { PAINTED_NAMES } from './icons/PaintedIcon.tsx';
 import { STAGE_TYPES } from './icons/stageTypes.ts';
+import { DIRECT_LEVELS } from '../game/direct/registry.ts';
 import { generateAllLevels } from '../game/worldsData.ts';
 
 // (the map brings its style sheet along, which plain Node cannot read: an empty one)
@@ -15,12 +16,11 @@ registerHooks({ load: (url, ctx, next) => (url.endsWith('.css') ? { format: 'mod
 const { WorldMap } = await import('./WorldMap.tsx');
 
 const levels = generateAllLevels().filter((l) => l.miniIndex < 10);
-test('World 8: nine words, none twice, none of a run or a race, 14 letters at the most, each with a painted icon', () => {
-  const w = levels.filter((l) => l.worldIndex === 8); assert.equal(w.length, 9);
-  for (const l of w) {
-    assert.ok(l.map, l.id); const { word, icon } = l.map; assert.ok(word.length <= 14 && !/sprint|race|\brun/i.test(word), `${l.id}: ${word}`); assert.ok((PAINTED_NAMES as readonly string[]).includes(icon) && icon !== 'sprint', `${l.id}: ${icon}`);
-  }
-  assert.equal(new Set(w.map((l) => l.map!.word)).size, 9);
+test('World 8: a word of its own for every level laid by hand, and for no other: the old 8-5 is no moth ride; none twice, none of a run or a race, 14 letters at the most, each with a painted icon', () => {
+  const w = levels.filter((l) => l.worldIndex === 8), mine = w.filter((l) => DIRECT_LEVELS[l.id]); assert.equal(w.length, 9); assert.ok(mine.length >= 7);
+  assert.deepEqual(w.filter((l) => l.map).map((l) => l.id), mine.map((l) => l.id));
+  for (const l of mine) { const { word, icon } = l.map!; assert.ok(word.length <= 14 && !/sprint|race|\brun/i.test(word), `${l.id}: ${word}`); assert.ok((PAINTED_NAMES as readonly string[]).includes(icon) && icon !== 'sprint', `${l.id}: ${icon}`); }
+  assert.equal(new Set(mine.map((l) => l.map!.word)).size, mine.length);
 });
 test('every other world says the word of its kind, and the map asks the stage first, in all three places', () => {
   for (const l of levels) if (l.worldIndex !== 8) assert.equal(l.map, undefined, l.id);
