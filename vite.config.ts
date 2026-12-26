@@ -1,13 +1,13 @@
-import { rankOf } from './src/game/fileRank.ts';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import path from 'path';
-import { defineConfig, type Plugin } from 'vite';
+import { defineConfig } from 'vite';
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 // @ts-ignore (a plain .mjs tool, shared with tools/perf/chunkcheck.mjs and its test)
 import { chunkOf } from './tools/perf/chunkplan.mjs';
+import { stageFiles, swLine } from './tools/perf/stagefilesplugin.ts';
 
 // the time of the latest commit, shown on the start screen so you can tell which version a device has. The deploy checks out the commit,
 // so git has it; GAME_BUILD_TIME overrides it (the preview build has no git folder); the build time is the last resort.
@@ -37,24 +37,6 @@ function gitCommit(): string {
   }
 }
 
-/**
- * What each level asks for, by the names its files have in this build (stage-files.json, read by game/nextFiles.ts on the map and behind the cleared card): the list is recorded from the running game
- * (src/game/stageFiles.json, tools/perf/recordfiles.mjs), by source name, so a changed picture needs no new recording. RECORD=1: also every file's source name, for that tool
- */
-function stageFiles(): Plugin {
-  return {
-    name: 'stage-files', apply: 'build',
-    generateBundle(_o, bundle) {
-      const at = new Map<string, string>(); for (const f of Object.values(bundle)) if (f.type === 'asset') for (const n of f.originalFileNames ?? []) at.set(n.replace(/^.*?src\/assets\//, ''), f.fileName);
-      this.emitFile({ type: 'asset', fileName: 'sw-line.js', source: readFileSync(path.resolve(__dirname, 'src/sw-line.js'), 'utf8') });
-      const L = JSON.parse(readFileSync(path.resolve(__dirname, 'src/game/stageFiles.json'), 'utf8')) as { files: string[]; levels: Record<string, number[][]> };
-      const kb = (n: string) => { const f = bundle[at.get(n) ?? '']; return f?.type === 'asset' ? Math.round((typeof f.source === 'string' ? Buffer.byteLength(f.source) : f.source.length) / 1024) : 0; };
-      this.emitFile({ type: 'asset', fileName: 'stage-files.json', source: JSON.stringify({ files: L.files.map((n) => at.get(n)?.replace(/^assets\//, '') ?? ''), kb: L.files.map(kb), rank: L.files.map(rankOf), levels: L.levels }) });
-      if (process.env.RECORD === '1') this.emitFile({ type: 'asset', fileName: 'asset-names.json', source: JSON.stringify(Object.fromEntries([...at].map(([n, f]) => [f, n]))) });
-    },
-  };
-}
-
 export default defineConfig(() => {
   const buildTime = lastUpdate();
   return {
@@ -70,7 +52,7 @@ export default defineConfig(() => {
           this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ build: buildTime }) });
         },
       },
-      !store && stageFiles(), // (the Android app has every file with it: nothing to fetch ahead)
+      !store && stageFiles(), !store && swLine(), // (the Android app has every file with it: nothing to fetch ahead)
       tailwindcss(),
       !store && VitePWA({
         registerType: 'autoUpdate',

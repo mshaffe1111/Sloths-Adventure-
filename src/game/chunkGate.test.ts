@@ -148,6 +148,14 @@ test('chunkcheck fails a build that is not the one that ships, a start file tied
     const fat = run(make('fat', BASE, good), { CHUNKCHECK_BASE: BASE, CHUNKCHECK_BUDGET: '60' });
     assert.equal(fat.code, 1, fat.out);
     assert.match(fat.out, /chunk\(s\) over 60 B/);
+    // the folder it is given on the line is the one it reads, whatever ./dist or CHUNKCHECK_DIR hold, and it says which (planted: it read ./dist, 12-25)
+    const at = (args: string[], cwd = tmp) => { const r = spawnSync(process.execPath, [path.join(ROOT, 'tools/perf/chunkcheck.mjs'), ...args], { cwd, env: { ...process.env, CHUNKCHECK_DIR: path.join(tmp, 'ok'), CHUNKCHECK_BASE: BASE }, encoding: 'utf8' }); return { code: r.status, out: r.stdout + r.stderr }; };
+    const named = at(['loop']);
+    assert.equal(named.code, 1, named.out);
+    assert.match(named.out, /[\\/]loop, base [\s\S]*imports the main script/);
+    assert.equal(at([path.join(tmp, 'ok')]).code, 0);
+    assert.match(at(['nowhere']).out, /FAIL: .*nowhere not found/);
+    assert.equal(at(['ok', 'loop']).code, 1, 'two folders are a mistake, not the first of them');
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }

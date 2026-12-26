@@ -481,11 +481,11 @@ export class BasketPiece implements StagePiece {
     const at = this.back?.row === c.row ? this.back : (this.back = null);
     this.putBack = !!at;
     this.showAt = o;
-    if (at) host.setBack(at.x, at.y, !this.easy);
+    if (at) host.setBack(at.x, at.y, 'loss', !this.easy);
     else {
       // (never got into one here: a little way back out of the stretch)
       const x = c.row.row.x0 - 30;
-      host.setBack(x, floorUnder(host.platforms, x, p.y - 160, 400)?.y ?? p.y, !this.easy);
+      host.setBack(x, floorUnder(host.platforms, x, p.y - 160, 400)?.y ?? p.y, 'loss', !this.easy);
     }
     // (a set-back with nothing lost puts no piece back by itself: engine.ts softFall)
     this.respawn(host);

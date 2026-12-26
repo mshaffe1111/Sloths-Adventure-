@@ -2842,8 +2842,19 @@ interface GroundChunks {
   still?: number;
   /** the ring of squares painted ahead of the view: what it was last looked at for, and whether it was whole then */
   ring: { cx0: number; cx1: number; cy0: number; cy1: number; epoch: number; scale: number; dv: number; whole: boolean; pace: RingPace };
+  /** (lean) the ground as it will be once a floor that is about to go has gone (groundGoes): by which banks, where it looks another way, and its squares made so far */
+  next?: { from: number; sig: number; at: ReadonlyArray<readonly [number, number]>; tiles: Map<string, { cv: HTMLCanvasElement | null; at: number; dv: number; epoch: number }> };
 }
 let chunks: GroundChunks | null = null;
+/**
+ * (ENG-LIGHT, 12-25) A FLOOR IS ABOUT TO GO (7-4's, that cracks for a second under him): on a lean level the squares it stands in are painted without it one a frame meanwhile, and changed for the
+ * old ones in the frame it goes. All of them were painted in that frame: held upright the whole screen, 12 squares, 80 to 113 ms. The painter is the same one, so is the picture.
+ */
+let goes: ReadonlySet<number> | null = null;
+export function groundGoes(ids: readonly number[] | null): void { goes = ids?.length ? new Set(ids) : null; dropNext(); }
+function dropNext(): void { if (chunks?.next) { for (const q of chunks.next.tiles.values()) freeTile(q.cv); chunks.next = undefined; } }
+/** (for the test: how many squares are ready) */
+export const groundReady = (): number => chunks?.next?.tiles.size ?? 0;
 /** the ring's pace: the view's last edges, the fastest it has lately moved in a frame (world units), and whether the ring has been whole
  *  since the view last jumped, a sheet came in or the zoom changed (until then it fills as fast as the budget lets it) */
 interface RingPace { x0: number; y0: number; x1: number; y1: number; fast: number; settled: boolean }
@@ -2904,6 +2915,8 @@ function dropFarSquare(c: GroundChunks, cx0: number, cx1: number, cy0: number, c
 }
 /** let go of the painted ground (a new stage, or the art released when play leaves a world) */
 export function releaseGroundChunks() {
+  dropNext();
+  goes = null;
   if (chunks) for (const cv of chunks.tiles.values()) freeTile(cv);
   chunks = null;
   releaseWallChunks();
@@ -2964,7 +2977,7 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
   const dvNow = Math.round(atDepth);
   const key = `${kitWorld}|${groundLook ?? ''}|${skyHourKey()}`, sig = bankSig(banks);
   // (the soil's darkening goes by the view's height: a square for the view at rest is darkened for that one)
-  const square = (cx: number, cy: number) => { const now = depthView; depthView = atDepth; const cv = paintTile(platforms, banks, cx, cy, paintAt); depthView = now; return cv; };
+  const square = (cx: number, cy: number, by = platforms, of = banks) => { const now = depthView; depthView = atDepth; const cv = paintTile(by, of, cx, cy, paintAt); depthView = now; return cv; };
   // (a bough's joins and a stacked leg's ceilings go by more than the banks beside them: there all of it is painted again)
   if (!chunks || chunks.key !== key || ((chunks.sig !== sig || chunks.plats !== platforms) && (groundLook === 'bough' || stackZones.length > 0))) {
     releaseGroundChunks();
@@ -2982,6 +2995,7 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
     c.sig = sig;
   }
   c.plats = platforms;
+  const ready = hit && c.next?.sig === sig ? c.next.tiles : null;
   if (hit) for (const k of [...c.tiles.keys()]) {
     const x = Number(k.slice(0, k.indexOf(','))) * CHUNK, on = (L: ReadonlyArray<readonly [number, number]>) => L.some(([l, r]) => l < x + CHUNK + CHUNK_PAD && r > x - CHUNK_PAD);
     // (where it stood itself at once, and an empty square near it is looked at anew; the rest near it is drawn as it was till its turn comes)
@@ -3001,10 +3015,11 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
   let made = 0;
   const stale: string[] = [], hidden: Array<{ cx: number; cy: number; far: number }> = [];
   const make = (cx: number, cy: number) => {
-    const k = cx + ',' + cy;
+    const k = cx + ',' + cy, q = ready?.get(k), as = q && q.at === paintAt && q.dv === dvNow && q.epoch === sheetEpoch.n && !(q.cv && canvasLost(q.cv, 'ground square')) ? q : null;
     if (!c.tiles.has(k)) c.order.push(k);
-    const cv = square(cx, cy);
-    if (cv) made++;
+    const cv = as ? as.cv : square(cx, cy);
+    if (as) ready!.delete(k);
+    else if (cv) made++;
     c.tiles.set(k, cv);
     c.epoch.set(k, sheetEpoch.n);
     c.at.set(k, paintAt);
@@ -3025,10 +3040,28 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
       }
       make(cx, cy);
     }
+  if (hit) { goes = null; dropNext(); }
   hidden.sort((a, b) => a.far - b.far);
   let waits = 0;
   for (const { cx, cy } of hidden) if (made < UNSEEN) make(cx, cy); else waits++;
   let left = waits ? 0 : sheetsSince(c, stale, Math.max(0, (lean ? 1 : CHUNK_BUDGET) - made), (cx, cy) => (c.dv.set(cx + ',' + cy, dvNow), square(cx, cy)), paintAt);
+  if (lean && goes && groundLook !== 'bough' && !stackZones.length) {
+    const stays = (p: Platform) => !goes!.has(p.id), plats = platforms.filter(stays), then = banks.filter(stays);
+    if (c.next?.from !== sig) {
+      dropNext();
+      c.next = { from: sig, sig: bankSig(then), at: groundTouched(c.banks, groundRects(then))?.at ?? [], tiles: new Map() };
+    }
+    const N = c.next!;
+    // (one a frame, the first there is: what is in view as it goes is what counts)
+    for (let cy = cy0; left > 0 && cy <= cy1; cy++)
+      for (let cx = cx0; left > 0 && cx <= cx1; cx++) {
+        const k = cx + ',' + cy, x = cx * CHUNK, q = N.tiles.get(k);
+        if ((q && q.at === paintAt && q.dv === dvNow && q.epoch === sheetEpoch.n) || !N.at.some(([l, r]) => l < x + CHUNK + CHUNK_PAD && r > x - CHUNK_PAD)) continue;
+        if (q) freeTile(q.cv);
+        N.tiles.set(k, { cv: square(cx, cy, plats, then), at: paintAt, dv: dvNow, epoch: sheetEpoch.n });
+        if (N.tiles.get(k)!.cv) left--;
+      }
+  }
   // (the oldest squares out of view go once too many are kept)
   const side = Math.ceil((CHUNK + 2 * CHUNK_PAD) * paintAt);
   const keep = Math.max(8, Math.floor(CHUNK_BYTES / (side * side * 4)));

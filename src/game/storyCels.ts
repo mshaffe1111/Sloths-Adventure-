@@ -10,6 +10,7 @@
 import { stopLoad, trackAtlas } from './atlasLoader.ts';
 import { CELS, CEL_ATLAS_SIZES, CEL_HD, type CelFrame } from './storyCelData.ts';
 import type { PoseKey } from './storyShots.ts';
+import { CRIER_PAGE, crierUnderReady, drawCrierUnder, letCrierUnderGo } from './crierUnder.ts';
 
 export { CELS, CEL_ATLAS_SIZES, CEL_HD };
 export type { CelFrame };
@@ -178,6 +179,7 @@ function load(i: number) {
   const img = new Image();
   atlas[i] = img;
   trackAtlas(img, CEL_ATLAS_URLS[i], () => { ready[i] = true; }, () => { atlas[i] = null; ready[i] = false; });
+  if (i === CRIER_PAGE) crierUnderReady(); // [ENG-W6MUD]
 }
 /** start fetching the pages (cheap to call again); with no argument, all of them */
 export function warmCels(which: number[] = CEL_ATLAS_SIZES.map((_, i) => i)) {
@@ -249,6 +251,7 @@ export function drawCel(ctx: CanvasRenderingContext2D, key: string, x: number, y
     if (src) ctx.drawImage(src, 0, 0, c.w, c.h, -dw / 2, oy, dw, dh);
     else ctx.drawImage(img, c.x, c.y, c.w, c.h, -dw / 2, oy, dw, dh);
   } else {
+    drawCrierUnder(ctx, key, -dw / 2, oy, kk); // [ENG-W6MUD]
     ctx.drawImage(img, c.x, c.y, c.w, c.h, -dw / 2, oy, dw, dh);
   }
   ctx.restore();
@@ -263,4 +266,5 @@ export function releaseCels() {
     ready[i] = false;
   }
   fade.clear();
+  letCrierUnderGo(); // [ENG-W6MUD]
 }

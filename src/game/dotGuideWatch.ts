@@ -113,7 +113,7 @@ export interface StruggleHelp {
   /** what got him, for a death */
   cause?: DeathCause;
 }
-export type DeathCause = 'fall' | 'foe' | 'other' | 'water' | 'crumble' | 'gapWide' | 'vine' | 'pushLog';
+export type DeathCause = 'fall' | 'foe' | 'other' | 'water' | 'crumble' | 'gapWide' | 'vine' | 'pushLog' | 'breath';
 
 export const STRUGGLE = {
   /** two deaths this close together count as the same spot (px) */
@@ -141,6 +141,8 @@ export const STRUGGLE_LINES: Record<StruggleKind | `death-${DeathCause}`, string
   'death-crumble': dotText('help.twice.crumble', 'Shaky branches drop. Keep moving!'),
   'death-gapWide': dotText('help.twice.gapWide', 'Flick up again midair for the far side.'),
   'death-vine': dotText('help.twice.vine', 'Slide straight up. It always climbs.'),
+  // (a pond whose pads breathe, breathAim.ts BREATH_HELP: who stops to look on each pad is who drowns there; the lead, 12-25)
+  'death-breath': dotText('help.twice.breath', "Don't stop on the pads. Keep hopping!"),
   'death-pushLog': dotText('help.pushLog', 'Slide into the log and keep holding.'),
   death: dotText('help.twice.generic', 'That spot again. Slow down and look first.'),
   stuck: dotText('help.stuck15', 'This way, Pokey! Try over here.'),
@@ -148,16 +150,28 @@ export const STRUGGLE_LINES: Record<StruggleKind | `death-${DeathCause}`, string
 };
 /**
  * The help after a second death in one spot, by what got him (DOT-10). On Tips the plain three (a fall, an animal, anything else); on
- * Help the specific line for the cause, the log first (Easy players lost the most lives at "Push the log").
+ * Help the specific line for the cause, the log first (Easy players lost the most lives at "Push the log"). At a breathing pond its own line
+ * on both: "slow down and look" is what drowns him there.
  */
 export function deathLine(cause: DeathCause, specific: boolean): string {
+  if (cause === 'breath') return STRUGGLE_LINES['death-breath'];
   if (!specific) return STRUGGLE_LINES[cause === 'fall' ? 'death-fall' : cause === 'foe' ? 'death-foe' : 'death-other'];
   return STRUGGLE_LINES[`death-${cause}`];
 }
 
+/**
+ * The breathing pond's line is due NOW, as the help ladder's is (helpLadder.ts helpGuideLine, pushHelpLine): not after Tips' 30 s gap, nor while
+ * he blinks. The stage's warning of that water, which he has now fallen in twice, gives way to it: unread, it stayed up three times its reading
+ * time, and he was over the pond, or out of lives, before Dot could say how (2-2 on the page, upright, 12-25).
+ */
+export const POND_DUE = { soon: true, anyway: true } as const;
+export function pondRoom(q: { clear(f: (l: { stageWarn?: true }) => boolean, now: number, at?: boolean): void }, now: number): void {
+  q.clear((l) => !!l.stageWarn, now, true);
+}
+
 export class StruggleWatch {
-  private deaths: { x: number; y: number }[] = [];
-  private helpedSpots: { x: number; y: number }[] = [];
+  private deaths: { x: number; y: number; pond?: string }[] = [];
+  private helpedSpots: { x: number; y: number; pond?: string }[] = [];
   private bestX = -Infinity;
   private bestY = Infinity;
   /** and the furthest left and the lowest he has been: new ground is progress whichever way it lies */
@@ -183,15 +197,16 @@ export class StruggleWatch {
     this.turnX = x;
   }
 
-  /** he lost a life at (x, y) */
-  death(x: number, y: number, cause: DeathCause, specific = false): StruggleHelp | null {
-    const same = this.deaths.some((d) => Math.abs(d.x - x) < STRUGGLE.spotDx && Math.abs(d.y - y) < STRUGGLE.spotDy);
-    this.deaths.push({ x, y });
+  /** he lost a life at (x, y); `pond`: at a breathing pond (breathAim.ts breathFellAt), which is one spot from bank to bank */
+  death(x: number, y: number, cause: DeathCause, specific = false, pond?: string): StruggleHelp | null {
+    const here = (d: { x: number; y: number; pond?: string }) => (pond || d.pond ? d.pond === pond : Math.abs(d.x - x) < STRUGGLE.spotDx && Math.abs(d.y - y) < STRUGGLE.spotDy);
+    const same = this.deaths.some(here);
+    this.deaths.push({ x, y, pond });
     if (!same) return null;
     // once per spot
-    if (this.helpedSpots.some((d) => Math.abs(d.x - x) < STRUGGLE.spotDx && Math.abs(d.y - y) < STRUGGLE.spotDy)) return null;
-    this.helpedSpots.push({ x, y });
-    return { kind: 'death', cause, key: `struggle:death:${Math.round(x / 100)}`, text: deathLine(cause, specific) };
+    if (this.helpedSpots.some(here)) return null;
+    this.helpedSpots.push({ x, y, pond });
+    return { kind: 'death', cause, key: `struggle:death:${pond ?? Math.round(x / 100)}`, text: deathLine(cause, specific) };
   }
 
   /** a kick: three in a row with nothing in reach is a thumb that meant to run */

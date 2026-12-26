@@ -45,6 +45,7 @@ import { W39_URLS, warm39All } from './w39Art.ts';
 import { friendsArtUrls, warmFriendsArt } from './friendsArt.ts';
 import { GIANT_URLS } from './giantArtData.ts';
 import { railArtReady, thornUrls } from './railArt.ts';
+import { W2_MEND_URL, w2MendReady } from './w2Mend.ts';
 import { W4_BELLIES_URL, W4_PROPS_URL, w4ArtReady, w4BelliesReady } from './w4Art.ts';
 import { W4_GRIT_URL, w4GritReady } from './w4Grit.ts';
 import { PETAL_SET_IDS, PETAL_SETS, petalsReady } from './petalSprites.ts';
@@ -79,7 +80,7 @@ import { LEAVES_URL, warmLeaves } from './leafSprites.ts';
 import { HERO_VINE_URL, warmHeroVine } from './heroVine.ts';
 import { HERO_ROPE_URL, warmHeroRope } from './heroRope.ts';
 import { ROPE_KIT_URL, warmRopeKit } from './ropeArt.ts';
-import { BOSS_FX_URL, warmBossFx } from './bossFx.ts';
+import { BOSS_FX_URL, TOUCH_FX_URL, warmBossFx, warmTouchFx } from './bossFx.ts';
 import { BOSS_ATK_URL, bossAtkReady } from './bossAtk.ts';
 import { perfNote } from './perfLog.ts';
 import { groundUrl, hasGround, warmGround } from './groundPaint.ts';
@@ -119,6 +120,8 @@ export function start(keys: readonly string[]): string[] {
     } else if (k === 'w2-props') {
       riverArtReady();
       urls.push(W2_PROPS_URL);
+      w2MendReady(); // [ENG-W6MUD]
+      urls.push(W2_MEND_URL);
       // (and the safe river's shallow strip: asked for only at its first draw, that frame drew the DEEP sheet, a dark-teal slab, the look
       // of a river that costs a life, at the first safe river of every stage; BUILD-24d, safeRiverPreload.test.ts)
       safeRiverArtReady();
@@ -312,6 +315,12 @@ export function start(keys: readonly string[]): string[] {
     } else if (k === 'hud') {
       hudArtReady();
       urls.push(HUD_ATLAS_URL);
+    } else if (k === 'boss-fx') {
+      warmBossFx();
+      urls.push(BOSS_FX_URL);
+    } else if (k === 'boss-atk') {
+      bossAtkReady();
+      urls.push(BOSS_ATK_URL);
     } else if (k === 'dry-bough') {
       dryBoughReady();
       urls.push(DRY_BOUGH_URL);
@@ -385,12 +394,10 @@ export function preloadStage(cfg: Cfg, canvas: HTMLCanvasElement | null, live: (
     w4GritReady();
     urls.push(W4_GRIT_URL);
   }
-  // (the painted effects: every stage's dust puffs and hit sparks, a boss fight's warnings and hazards, and the wind of Dot's gusts)
-  warmBossFx();
-  urls.push(BOSS_FX_URL);
-  // (and the bosses' painted attacks: small, and a boss can close any world)
-  bossAtkReady();
-  urls.push(BOSS_ATK_URL);
+  // (the painted touches: every stage's dust puffs, hit sparks, splashes and feathers, and the wind. The bosses' own two sheets, 750 KB, are asked for
+  //  once the stage is built and holds what draws them: stageManifest.ts 'boss-fx', 'boss-atk')
+  warmTouchFx();
+  urls.push(TOUCH_FX_URL);
   // (the painted petals, every set: Worlds 2 and 5's weather and petals, and the petals blown about in Dot's flight too; a world's look
   //  may name its own set, scenery.ts Look.petals, and the sets are small)
   for (const set of PETAL_SET_IDS) {

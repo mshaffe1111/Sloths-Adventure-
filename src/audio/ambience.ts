@@ -139,6 +139,9 @@ export class Ambience {
     const list = recBank.get(shot.fx);
     if (!list?.length) return;
     const c = this.core.ctx;
+    const next = () => { r.nextAt = r.placed?.length ? r.placed.shift()! : r.nextAt + rnd(shot.gap[0], shot.gap[1]); };
+    // (a call whose moment went by while its recording was still on its way is not heard at all: they were saved up, and three birds called in one breath as it came in, DIRECT-63 12-25)
+    while (r.nextAt < c.currentTime - 0.3) next();
     let guard = 0;
     while (r.nextAt < until && guard++ < 4) {
       const t = Math.max(r.nextAt, c.currentTime + 0.02);
@@ -163,7 +166,7 @@ export class Ambience {
         node.connect(r.mix);
         src.start(t);
       }
-      r.nextAt = r.placed?.length ? r.placed.shift()! : r.nextAt + rnd(shot.gap[0], shot.gap[1]);
+      next();
     }
   }
 

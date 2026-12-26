@@ -6,7 +6,7 @@
  */
 const RULES: Array<[number, RegExp]> = [
   [5, /^hero\/clips\//],
-  [4, /^(backdrops|flora)\/|^bosses\/boss-fx\.|^props\/w4-grit\.|^ui\/trails\.|\/grotto-shaft\./],
+  [4, /^(backdrops|flora)\/|^bosses\/(boss|touch)-fx\.|^props\/w4-grit\.|^ui\/trails\.|\/grotto-shaft\./],
   [3, /^icons\/|^props\/dress|^characters\/dot-/],
   [1, /^story\/finds\//],
   [2, /^(enemies|bosses|characters|story)\/|\/creatures\//],

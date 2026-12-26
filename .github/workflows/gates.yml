@@ -45,6 +45,7 @@ jobs:
       - run: npx vite build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
+          RECORD: '1' # (one file more beside the build, every picture's source name, for filelist.mjs below; the game's own files are the same)
         if: ${{ !cancelled() }}
       - run: node tools/perf/chunkcheck.mjs
         env:
@@ -69,6 +70,11 @@ jobs:
         if: ${{ !cancelled() }}
       # the browser the clip check drives (Chrome's safe-area override needs a recent one); not a project dependency
       - run: npm install --no-save --no-audit --no-fund --legacy-peer-deps playwright@1.63.0 && npx playwright install --with-deps chromium
+        if: ${{ !cancelled() }}
+      # the recorded list of what each level fetches ahead (src/game/stageFiles.json) does not go stale in silence: every shipped picture is on it
+      # or known to be of no level (seconds), and the game itself asks for nothing off the list in the levels this change touches and one of
+      # each world (under 3 minutes)
+      - run: node tools/perf/filelist.mjs dist --walk
         if: ${{ !cancelled() }}
       # no painted picture ships with green screen left in it (greencheck.mjs; real green paint is named in greenknown.json)
       - run: node tools/perf/greencheck.mjs
