@@ -8,13 +8,13 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Platform } from '../types.ts';
 import { PHYS } from '../physics.ts';
 import { CEIL, holdUnder, newPaws, pawsOn, slabsOf, type CeilingStone, type Paws } from '../ceilingStone.ts';
-import { ASK, breakAt, breaks, FIRST, hiddenIn, WALL_W, fullOf, GIFT, heatAt, linesOf, newRise, openAt, RISE, riseV, lineFor, sectionOf, noThree, overIt, riseYs, stepRise, type RiseRow, type RiseRun } from '../riseHeat.ts';
+import { ASK, breakAt, breaks, FIRST, hiddenIn, WALL_W, warmed, fullOf, GIFT, heatAt, linesOf, newRise, openAt, RISE, riseV, lineFor, sectionOf, noThree, overIt, riseYs, stepRise, type RiseRow, type RiseRun } from '../riseHeat.ts';
 import { HEAT, newHeatRun, paceOf, stepHeat, type HeatRun } from '../heatGround.ts';
 import { askHeat, drawHotHim, drawSteam, drawStoryPose, hotFoot, warmHeat } from '../heatArt.ts';
 import { heroStill } from '../heroSprite.ts';
 import { drawCollectible } from '../vectorArt.ts';
 import type { Collectible } from '../types.ts';
-import { drawAnswer, drawAsk, drawBack, drawWalls, drawBits, drawCat, drawCheer, drawGlow, drawSmoke, drawThick, SMOKES, type Smoke, drawCrusts, drawHeat, drawPlume, drawPuffs, type Bit } from '../riseArt.ts';
+import { drawAnswer, drawAsk, drawBack, drawWalls, drawBits, drawCat, drawCheer, drawDay, drawGlow, drawSmoke, drawThick, SMOKES, type Smoke, drawCrusts, drawHeat, drawPlume, drawPuffs, type Bit } from '../riseArt.ts';
 
 export interface RiseLaid { row: RiseRow; /** each floor's cells: the middle, and its two rims, by platform id */ ids: Array<Array<{ mid: number; rims: [number, number] }>>; walls: number[] }
 export function layRise(row: RiseRow, put: (p: { x: number; y: number; width: number; height: number }) => number): RiseLaid {
@@ -188,11 +188,13 @@ export class RisePiece implements StagePiece {
   private crumbs(f: number, c: number) { for (let i = 0; i < 7; i++) this.bits.push({ x: this.midX(c) - 42 + i * 14, y: this.ys[f] + RISE.thick + 6, vx: (i - 3) * 14, vy: 20 + ((i * 37) % 60), s: 6 + (i % 3) * 2, t: 0 }); }
   /** petals ride in a chimney that goes through its roof: once for each roof. One under plain rock carries none */
   private gift(host: PieceHost) {
-    const p = host.player, l = this.end || fullOf(this.run, host.easy) < 1 ? undefined : linesOf(this.run).find((q) => q.n > 1 && this.row.floors[q.top]?.up === RISE.high && this.row.floors[q.top].cells[q.c] !== 'p');
-    if (!l || this.gave.has(l.top + 1) || this.cat.phase === 'stuck' || this.cat.phase === 'comes') { if (this.gifts && !this.gifts.at.some((q) => q.had)) this.gifts = null; }
-    else if (!this.gifts || this.gifts.c !== l.c || this.gifts.roof !== l.top + 1) {
-      const foot = this.ys[l.top - 2] - RISE.low, head = this.ys[l.top + 1] + RISE.thick + GIFT.roof, n = GIFT.n;
-      this.gifts = { roof: l.top + 1, c: l.c, at: Array.from({ length: n }, (_, k) => ({ y: foot - ((foot - head) * k) / (n - 1), had: false })) };
+    // (the line under HIS roof: the one he came up by still stands in the chimney below, and it was looked at instead)
+    const mine = sectionOf(this.row, Math.min(this.at, this.row.floors.length - 1)).roof;
+    const p = host.player, l = this.end || fullOf(this.run, host.easy) < 1 ? undefined : linesOf(this.run).find((q) => q.n > 1 && (q.top + 1 === mine || q.top === mine) && this.row.floors[mine - 1].up === RISE.high && this.row.floors[mine - 1].cells[q.c] !== 'p');
+    if (!l || this.gave.has(mine) || this.cat.phase === 'stuck' || this.cat.phase === 'comes') { if (this.gifts && !this.gifts.at.some((q) => q.had)) this.gifts = null; }
+    else if (!this.gifts || this.gifts.c !== l.c || this.gifts.roof !== mine) {
+      const foot = this.ys[l.top - 2] - RISE.low, head = this.ys[mine] + RISE.thick + GIFT.roof, n = GIFT.n;
+      this.gifts = { roof: mine, c: l.c, at: Array.from({ length: n }, (_, k) => ({ y: foot - ((foot - head) * k) / (n - 1), had: false })) };
     }
     const g = this.gifts;
     if (!g) return;
@@ -212,7 +214,8 @@ export class RisePiece implements StagePiece {
     const p = host.player, full = fullOf(this.run, host.easy) >= 1 && this.cat.phase !== 'stuck' && !this.lastOne;
     this.blown = full ? this.blown + dt : 0;
     const f = this.at, c = this.run.holes[f] ?? -1, here = p.grounded && Math.abs(p.y - this.ys[f]) < 4 && p.x > this.row.x && p.x < this.row.x + this.mids[0].length * RISE.w;
-    this.hot = here && full && f > 0 && c >= 0 && Math.abs(p.x - this.midX(c)) < RISE.warm + RISE.spreads * this.blown;
+    const [w0, w1] = f > 0 && c >= 0 ? warmed(this.row, f, c, RISE.warm + RISE.spreads * this.blown) : [0, 0];
+    this.hot = here && full && f > 0 && c >= 0 && p.x > w0 && p.x < w1;
     const ev = stepHeat(this.heat, dt, { hot: this.hot, cool: p.grounded && !this.hot, runs: Math.abs(p.vx) > HEAT.runs }, host.easy);
     if (ev === 'cooled') sound.playHiss(1);
     if (ev === 'sits') { p.vx = 0; sound.playLand(0.5); this.say(host, 'sits', f, c); }
@@ -382,7 +385,7 @@ if (this.thrown) {
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, p = host.player, q = this.cat;
     if (layer === 'world') {
-      drawBack(ctx, this.row, this.ys); drawSmoke(ctx, this.smokes, host.t);
+      drawBack(ctx, this.row, this.ys); { const { base, roof } = sectionOf(this.row, Math.min(this.at, this.row.floors.length - 1)); drawDay(ctx, this.row, this.ys, this.run, base, roof, host.t); } drawSmoke(ctx, this.smokes, host.t);
       drawHeat(ctx, this.row, this.ys, this.run, host.easy, host.t, q.phase === 'stuck' || q.phase === 'comes' ? q.phase : null);
       if (this.gifts) for (const [k, g] of this.gifts.at.entries()) if (!g.had) drawCollectible(ctx, Object.assign(this.petal, { id: 900 + k, type: 'flower', botanicalVariant: 'hibiscus', x: this.midX(this.gifts.c) + 16 * Math.sin(host.t * 2.4 + k * 1.1), y: g.y + 5 * Math.sin(host.t * 5 + k), collected: false }), host.t, this.place9.worldIndex, this.place9.miniIndex);
       drawWalls(ctx, this.row, this.ys, WALL_W, host.t); drawCrusts(ctx, this.row, this.ys, this.run, this.bump, v.y, v.y + v.h); drawPuffs(ctx, this.puffs); drawGlow(ctx, this.row, this.ys, this.run, this.reach, host.t);

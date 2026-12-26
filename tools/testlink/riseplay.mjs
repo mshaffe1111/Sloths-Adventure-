@@ -67,7 +67,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
       if (q.travels) await once(`looks-${q.at}`);
       if (q.ask?.f >= 0 && q.ask.t > 1.25 && q.ask.t < 1.85) await once('ask-falls'); if (q.ask?.t > 2.2) { await once('ask-lies'); told.set(q.ask.roof, q.ask.c); } if (q.ask?.t > 7) await once('ask-late');
       if (q.walls.length && q.at === 1 && q.x < 170) await once('over-the-wall'); if (q.walls.length && q.at === 0 && q.x > 170 && q.g) await once('down');
-      if (q.first > 0.35 && q.first < 0.9) await once('his-puff'); if (q.first > 1.6 && q.first < 2.05) await once('answer-comes'); if (q.first > 2.15) await once('answer-lies');
+      if (q.first > 0.35 && q.first < 0.9) await once('his-puff'); if (q.first > 1.6 && q.first < 2.05) await once('answer-comes'); if (q.first > 2.15 && q.first < 50) await once('answer-lies');
       // (is all of him in the picture?)
       if (!q.travels) { looks++; if (q.y - 80 < q.view.y || q.y > q.view.y + q.view.h) { outside++; worst = Math.max(worst, q.view.y - q.y + 80, q.y - q.view.y - q.view.h); } }
       if (hand === 'never') {
@@ -88,7 +88,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
       // (no place looks thin: he has made a puff, and waits for what comes down; and a wall on his way: over it, and on, and down he goes)
       if (hid && q.ask && !told.has(roof) && q.g) { await lift(); continue; }
       const wall = q.walls.find((w) => w.f === base + 1), near0 = wall && f === base && q.x < wall.c * 140;
-      if (wall && f === base + 1 && h1 !== L) { await slide(1); continue; }
+      if (wall && f === base + 1 && h1 !== L) { await slide(q.x > (wall.c + 1) * 140 ? -1 : 1); continue; }
       if (hand === 'child' && Math.random() < 0.02) { await slide(Math.random() < 0.5 ? 1 : -1); await wait(400); }
       const go = async (x, near = 20) => { const d = x - q.x; await slide(Math.abs(d) > near ? Math.sign(d) : 0); return Math.abs(d) <= near; };
       const side = near0 || L < n - 1 ? 1 : -1, B = near0 ? 0 : L;
@@ -121,10 +121,10 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
       await go(mid(at), 6);
     }
     await lift(); await wait(60); await shot('up');
-    for (let i = 0; i < 60 && (q = await S()).cat !== 'home'; i++) await wait(20);
-    await wait(180); await shot('comes-up');
-    for (let i = 0; i < 100 && (q = await S()).cat !== 'waves'; i++) await wait(30);
-    await wait(400); await shot('waves');
+    if (!way) for (let i = 0; i < 60 && (q = await S()).cat !== 'home'; i++) await wait(20);
+    if (!way) { await wait(180); await shot('comes-up'); }
+    if (!way) for (let i = 0; i < 100 && (q = await S()).cat !== 'waves'; i++) await wait(30);
+    if (!way) { await wait(400); await shot('waves'); }
     q = await S();
 console.log(`${name}, hand ${hand}${q.easy ? ', Easy' : ''}: up in ${(q.t - t0).toFixed(1)} s; holes ${q.log.filter((w) => w === 'hole').length}, floated ${q.log.filter((w) => w === 'floats').length}, thrown at ${secs.join(', ')} s, fell ${q.log.filter((w) => w === 'fell').length}, sat in the heat ${q.log.filter((w) => w === 'sits').length}, petals ${q.petals}, helped ${q.kind}, out of the picture ${outside} of ${looks} looks (${Math.round(worst)} px), ${eager.size ? `flicks into a stop, off the ground after: ${[...eager].map((e) => e.join(' ')).join(', ')}; ` : ''}hearts lost ${hp - q.hp}; longest still ${longest.toFixed(1)} s; the view ${Math.round(q.view.w)} x ${Math.round(q.view.h)}`);
   } catch (e) { bad++; console.log(`FAIL ${e.message}`); await shot('fail'); }

@@ -112,6 +112,12 @@ export function linesOf(r: RiseRun): Array<{ c: number; top: number; n: number }
   for (let f = 1; f < r.holes.length; f++) { const c = r.holes[f]; if (c >= 0 && r.holes[f + 1] !== c) out.push({ c, top: f, n: r.holes[f - 1] === c && f > 1 ? 2 : 1 }); }
   return out;
 }
+/** the floor that gets hot round floor f's hole at column c, from x to x: no further than the floor goes (a gap ends it) */
+export function warmed(row: RiseRow, f: number, c: number, reach: number): [number, number] {
+  const cells = row.floors[f - 1].cells, m = row.x + (c + 0.5) * RISE.w; let a = c, b = c;
+  while (a > 0 && cells[a - 1] !== 'o') a--; while (b < cells.length - 1 && cells[b + 1] !== 'o') b++;
+  return [Math.max(row.x + a * RISE.w, m - reach), Math.min(row.x + (b + 1) * RISE.w, m + reach)];
+}
 /** how full of heat the holes are, 0..1; at 1 it blows */
 export const fullOf = (r: RiseRun, easy: boolean): number => Math.min(1, r.since / (easy ? RISE.fillEasy : RISE.fill));
 /** where a line's heat begins (y), and it is drawn from there: a chimney's from the floor under it, so whoever stands in the rush is taken; one hole's a little way under the hole: he hops into it, and does

@@ -3,7 +3,7 @@
  * is light that climbs: it fills a hole from below, then stands in it; out of a chimney it is a white rush.
  */
 import { CEIL } from './ceilingStone.ts';
-import { ASK, FIRST, RISE, fullOf, heatFoot, linesOf, openAt, type RiseRow, type RiseRun } from './riseHeat.ts';
+import { ASK, FIRST, RISE, fullOf, heatFoot, linesOf, openAt, warmed, type RiseRow, type RiseRun } from './riseHeat.ts';
 type G = CanvasRenderingContext2D;
 const C = { rock: '#55555f', rockTop: '#77777f', under: '#3a3a43', thin: '#a9a9b2', thinTop: '#c9c9d0', thinUnder: '#7d7d87', crack: '#6a6a74', joint: '#2c2c33', new: '#26262b', last: '#8b8b95', back: '#43434c', back2: '#4b4b55', heat: '#fff6dc' } as const;
 const DEEP = 12;
@@ -52,7 +52,8 @@ export function drawWalls(ctx: G, row: RiseRow, ys: readonly number[], w: number
     const g = ctx.createLinearGradient(0, F, 0, Y - 90); g.addColorStop(0, 'rgba(196,222,255,.62)'); g.addColorStop(0.55, 'rgba(196,222,255,.34)'); g.addColorStop(1, 'rgba(196,222,255,0)');
     ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(m - 16, F - 14); ctx.lineTo(m + 16, F - 14); ctx.lineTo(m + 92, Y - 90); ctx.lineTo(m - 92, Y - 90); ctx.closePath(); ctx.fill();
     ctx.save(); ctx.translate(m, F); ctx.globalAlpha *= 0.9 + 0.1 * Math.sin(t * 2.1); ctx.fillStyle = '#d6e8ff'; ctx.beginPath(); ctx.ellipse(0, -15, 12, 14, 0, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = C.new; ctx.lineWidth = 3; ctx.stroke(); ctx.fillStyle = C.new; ctx.fillRect(-11, -4, 22, 4); ctx.restore();
-    ctx.fillStyle = C.rock; ctx.fillRect(x, Y, w, F - Y); ctx.fillStyle = C.rockTop; ctx.fillRect(x, Y, 4, F - Y); ctx.fillStyle = C.under; for (let y = Y + 34; y < F - 8; y += 34) ctx.fillRect(x + 4, y, w - 4, 3);
+    // (the shaft's own walls' gray, whole and smooth: with joints across it, it was a ladder)
+    ctx.fillStyle = '#75757d'; ctx.fillRect(x, Y, w, F - Y); ctx.fillStyle = '#8b8b94'; ctx.fillRect(x, Y, w, 6);
   }
 }
 /** the shaft's own back wall: dark, so that the heat, which is light, is what he sees */
@@ -60,6 +61,22 @@ export function drawBack(ctx: G, row: RiseRow, ys: readonly number[]): void {
   const w = row.floors[0].cells.length * RISE.w, top = ys[ys.length - 1];
   ctx.fillStyle = C.back; ctx.fillRect(row.x, top + 4, w, ys[0] - top - 4);
   ctx.fillStyle = C.back2; for (let c = 1; c < row.floors[0].cells.length; c++) ctx.fillRect(row.x + c * RISE.w - 1, top + RISE.thick, 2, ys[0] - top - RISE.thick);
+}
+/** A THIN PLACE LETS THE DAY IN: where a high roof is thin in one or two places only, a little light falls from there down through the cracks, and lies on every floor under it. So held sideways, with the roof out
+ *  of the picture, he still sees where (SCOUT-W7 flew up and saw it too late). Dust sinks in it; heat climbs. A place that is hidden (h) lets none through */
+export function drawDay(ctx: G, row: RiseRow, ys: readonly number[], run: RiseRun, base: number, roof: number, t: number): void {
+  const f = row.floors[roof - 1];
+  if (!f || f.up !== RISE.high || !f.cells.includes('p')) return;
+  [...f.cells].forEach((k, c) => {
+    if (k !== 't' && k !== 'k') return;
+    const m = row.x + (c + 0.5) * RISE.w, Y = ys[roof] + RISE.thick, F = ys[base], g = ctx.createLinearGradient(0, Y, 0, F);
+    g.addColorStop(0, 'rgba(238,240,250,.34)'); g.addColorStop(1, 'rgba(238,240,250,.15)'); ctx.fillStyle = g;
+    ctx.beginPath(); ctx.moveTo(m - 20, Y); ctx.lineTo(m + 20, Y); ctx.lineTo(m + 38, F); ctx.lineTo(m - 38, F); ctx.closePath(); ctx.fill();
+    ctx.save(); ctx.fillStyle = '#eef0fa';
+    for (let i = 0; i < 9; i++) { const u = (t * 0.05 + i / 9) % 1; ctx.globalAlpha = 0.5 * Math.min(1, u * 8, (1 - u) * 8); ctx.beginPath(); ctx.arc(m + (((i * 41) % 60) - 30) + 5 * Math.sin(t + i), Y + (F - Y) * u, 2.2, 0, Math.PI * 2); ctx.fill(); }
+    for (let i = base; i < roof; i++) { if (i && (openAt(run, i, c) || row.floors[i - 1].cells[c] === 'o')) continue; ctx.globalAlpha = 0.55; ctx.beginPath(); ctx.ellipse(m, ys[i] - 3, 36, 4.5, 0, 0, Math.PI * 2); ctx.fill(); }
+    ctx.restore();
+  });
 }
 /** the heat in every line of holes, behind him */
 export function drawHeat(ctx: G, row: RiseRow, ys: readonly number[], run: RiseRun, easy: boolean, t: number, cork: 'comes' | 'stuck' | null = null): void {
@@ -94,11 +111,10 @@ export function drawBits(ctx: G, bits: readonly Bit[]): void {
 /** the floor round a hole that blows: it glows, further and further out */
 export function drawGlow(ctx: G, row: RiseRow, ys: readonly number[], run: RiseRun, reach: number, t: number): void {
   if (reach <= 0) return;
-  const w = row.floors[0].cells.length * RISE.w;
   for (let f = 1; f < ys.length; f++) {
     const c = run.holes[f];
     if (c < 0) continue;
-    const m = row.x + (c + 0.5) * RISE.w, a = Math.max(row.x, m - reach), b = Math.min(row.x + w, m + reach), Y = ys[f];
+    const m = row.x + (c + 0.5) * RISE.w, [a, b] = warmed(row, f, c, reach), Y = ys[f];
     for (const [x0, x1] of [[a, m - RISE.hole / 2], [m + RISE.hole / 2, b]]) {
       if (x1 <= x0) continue;
       ctx.fillStyle = '#ffd9a8'; ctx.fillRect(x0, Y, x1 - x0, 7);

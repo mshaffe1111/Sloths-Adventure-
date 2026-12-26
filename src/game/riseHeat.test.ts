@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { DT, type RealPlay } from './realPlay.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { RISE_TOY, RISE_WAYS, riseLayout } from './direct/riseHarness.ts';
-import { breakAt, breaks, linesOf, lineFor, newRise, noThree, openAt, overIt, RISE, riseFaults, riseYs, sectionOf, stepRise, type RiseRow } from './riseHeat.ts';
+import { ASK, hiddenIn, WALL_W, breakAt, breaks, linesOf, lineFor, newRise, noThree, openAt, overIt, RISE, riseFaults, riseYs, sectionOf, stepRise, type RiseRow } from './riseHeat.ts';
 import type { RisePiece } from './pieces/risePiece.ts';
 
 type Set = 'normal' | 'easy';
@@ -184,6 +184,44 @@ test('A FLICK IS NEVER LOST: made while the picture is up at the roof it brings 
   assert.ok(until(r, 12, () => R.out, { left: r.p.x > mid(0) + 10 })); assert.ok(until(r, 3, () => r.p.grounded)); r.frame({}); assert.ok(R.stops());
   const inp = r.useRealInput(); flick(r, inp, 0); wait(r, 0.1); assert.ok(!r.p.grounded && !R.stops()); assert.ok(until(r, 2, () => r.p.grounded)); wait(r, 0.1); assert.ok(!R.stops(), 'free from then on'); assert.ok(until(r, 3, () => R.cat.phase === 'waves'));
 });
+test('petals ride in his own line though the one he came up by still stands in the chimney below', () => {
+  const { r, R, mid } = play('all'); R.cat.phase = 'sits'; (R as unknown as { nth: number }).nth = 9;
+  breakAt(R.run, 4, 2); breakAt(R.run, 5, 2); breakAt(R.run, 7, 0); breakAt(R.run, 8, 0); R.run.since = 9; r.stand(mid(1), R.ys[6]); wait(r, 0.3);
+  assert.deepEqual([R.gifts?.roof, R.gifts?.c], [9, 0]);
+});
+test('WHERE? ASK UP THERE: every place in the roof looks alike; his puff is answered through the thin one, down to the floor he is on, under it; the mark lies there ten seconds and more; a new hole asks again; only there does the line go through, elsewhere crumbs fall from the right place', () => {
+  for (const set of ['normal', 'easy'] as const) {
+    const { r, R, X, mid } = play('ask', set), hid = hiddenIn(R.laid.row, 3); assert.equal(hid, 2); assert.deepEqual([...R.laid.row.floors[2].cells].filter((k) => k !== 'p'), ['h']);
+    r.stand(mid(0), R.ys[0]); wait(r, 0.3); assert.equal(R.ask, null); r.frame({ press: true, jump: true }); assert.ok(until(r, 1, () => !!R.ask)); assert.ok(!R.stops(), 'he is not held');
+    assert.ok(until(r, ASK.lands + 0.2, () => R.log.some((q) => q.what === 'shows'))); assert.deepEqual([R.ask!.c, R.ask!.f], [hid, 0]);
+    wait(r, 10); assert.ok(R.ask, 'the mark is there still'); wait(r, 3); assert.equal(R.ask, null);
+    breakAt(R.run, 1, 1); breakAt(R.run, 2, 1); R.run.since = 9; r.stand(mid(1), R.ys[1] - 2); const bits = () => (R as unknown as { bits: Array<{ x: number }> }).bits;
+    assert.ok(until(r, 2, () => R.log.some((q) => q.what === 'bump' && q.f === 3)), 'plain rock there'); assert.equal(R.run.holes[3], -1); assert.ok(bits().some((q) => Math.abs(q.x - mid(hid)) < 60), 'crumbs from the thin place');
+    r.stand(mid(1), R.ys[0]); wait(r, 0.3); r.stand(X + 60, R.ys[0]); wait(r, 0.3); r.frame({ press: true, jump: true }); assert.ok(until(r, 1, () => !!R.ask), 'a new hole asks again');
+    breakAt(R.run, 1, hid); breakAt(R.run, 2, hid); R.run.since = 9; r.stand(mid(hid), R.ys[1] - 2); assert.ok(until(r, 3, () => r.p.grounded && Math.abs(r.p.y - R.ys[3]) < 2), 'up through it');
+  }
+});
+test('the answer never falls past him unseen: with a hole of his own right under the thin place it lies on the next floor down', () => {
+  const { r, R, mid } = play('ask'); breakAt(R.run, 1, 2); breakAt(R.run, 2, 0); r.stand(mid(1), R.ys[1]); R.ask = { t: 0, c: 2, roof: 3, f: -1 }; wait(r, 1.2); assert.equal(R.ask!.f, 0);
+  const b = play('ask'); breakAt(b.R.run, 1, 0); b.r.stand(b.mid(1), b.R.ys[1]); b.R.ask = { t: 0, c: 2, roof: 3, f: -1 }; wait(b.r, 1.2); assert.equal(b.R.ask!.f, 1);
+});
+test('DOWN TO GO UP: the wall holds him on the ground, from both sides, running and jumping; over it on the floor above, and whoever runs on falls through the old gap; that gap has no heat, and the hot floor ends at it; there he makes the line', () => {
+  for (const set of ['normal', 'easy'] as const) {
+    const { r, R, X, mid } = play('down', set), Y = R.ys, gap = R.laid.ids[0][1]; r.frame({});
+    for (const id of [gap.mid, ...gap.rims]) assert.ok(r.platforms.find((q) => q.id === id)!.broken, 'nothing of the crust is there, its rims neither');
+    r.stand(mid(0), Y[0]); for (let i = 0; i < 3 / DT; i++) { R.run.holes[1] = -1; r.frame({ right: true, press: i % 25 === 0, jump: i % 25 < 8 }); assert.ok(r.p.x < X + 140 && r.p.y > Y[1], `through the wall: ${Math.round(r.p.x - X)}, ${Math.round(Y[0] - r.p.y)} up`); }
+    r.stand(mid(2), Y[0]); for (let i = 0; i < 2 / DT; i++) { r.frame({ left: true }); assert.ok(r.p.x > X + 140 + WALL_W); }
+    r.stand(mid(1), Y[0]); wait(r, 3); assert.ok(r.p.grounded && Math.abs(r.p.y - Y[0]) < 2, 'no heat takes him in the gap');
+    breakAt(R.run, 1, 0); R.run.since = 9; r.stand(mid(2), Y[1]); let hot = false; for (let i = 0; i < 6 / DT; i++) { r.frame({}); hot ||= R.hot; } assert.ok(!hot, 'cool beyond the gap');
+    r.stand(mid(0) + 45, Y[1]); assert.ok(until(r, 2, () => r.p.grounded && Math.abs(r.p.y - Y[0]) < 2 && r.p.x > X + 160, { right: true }), 'running on he is down on the far side');
+    r.stand(mid(2), Y[0]); wait(r, 0.3); r.frame({ press: true, jump: true }); assert.ok(until(r, 1, () => R.run.holes[1] === 2)); breakAt(R.run, 2, 2); R.run.since = 9; r.stand(mid(1) + 20, Y[0]); assert.ok(until(r, 3, () => r.p.y < Y[3], { right: r.p.x < mid(2) }));
+  }
+});
+test('a hidden place, a gap and a wall laid wrong say so', () => {
+  const says = (x: Partial<RiseRow> & { floors: RiseRow['floors'] }, what: RegExp) => assert.match(riseFaults({ x: 0, y: 1000, ...x }).join('; '), what), f = (...q: Array<[number, string]>) => q.map(([up, cells]) => ({ up, cells }));
+  says({ floors: f([135, 'ttt'], [135, 'ttt'], [320, 'phh']) }, /h is one place/); says({ floors: f([135, 'hpp'], [135, 'ttt'], [320, 'ttt']) }, /h is one place/); says({ floors: f([135, 'ttt'], [135, 'ttt'], [320, 'oth']) }, /gap belongs/);
+  says({ floors: f([135, 'ttt'], [135, 'ttt'], [320, 'ppt']), walls: [{ f: 1, c: 1 }] }, /the wall under floor 1/); says({ floors: f([135, 'pot'], [135, 'ttt'], [320, 'ppt']), walls: [{ f: 1, c: 1 }] }, /the wall under floor 1/);
+});
 
 /** a hand that sees nothing: to and fro, a flick now and then, one hop or two, its thumb off the glass again at once */
 function blind(way: string, set: Set, seed: number, cap: number) {
@@ -201,7 +239,7 @@ function blind(way: string, set: Set, seed: number, cap: number) {
   return { t, up: r.p.grounded && Math.abs(r.p.y - R.ys[top]) < 4, most, hurt: hp - r.p.hp };
 }
 test('NOBODY IS STUCK: hands that see nothing all come out at the top, one chimney and the whole shaft, both settings; none falls more than two floors, none is hurt', () => {
-  for (const [way, set, n, cap] of [['one', 'normal', 20, 240], ['all', 'normal', 12, 300], ['all', 'easy', 6, 300]] as const) for (let seed = 1; seed <= n; seed++) {
+  for (const [way, set, n, cap] of [['one', 'normal', 20, 240], ['all', 'normal', 12, 300], ['all', 'easy', 6, 300], ['ask', 'normal', 12, 200], ['ask', 'easy', 6, 200], ['down', 'normal', 12, 200], ['down', 'easy', 6, 200]] as const) for (let seed = 1; seed <= n; seed++) {
     const b = blind(way, set, seed, cap);
     assert.ok(b.up && b.most <= 2 && b.hurt === 0, `${way}, ${set}, hand ${seed}: ${JSON.stringify(b)}`);
   }
