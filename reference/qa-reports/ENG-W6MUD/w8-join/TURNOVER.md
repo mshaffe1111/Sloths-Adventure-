@@ -7,7 +7,7 @@
 | 8-1 | ENG-W5T 9f693773bee09138e011c1c4267af12c073e464c | ENG-W5T on 9f693773b: draw check, clipcheck, build, chunkcheck pass; 570 of 1,330 test files run, the rest still going; its rule "a fall must end" (levels.test.ts, by directLevel81.test.ts) waits for the lead's yes; not played by me yet |
 | 8-6 | ENG-SWIM ede38f0639c3f603c3b6b64caaa5b75aa7f88090 | their next hash (READ-1's finds, the Monarch's one outline in five places); a hand of its own for the two minutes; **red:** "last flag too far from goal" |
 | 8-7 | ENG-W6HERD 52ad021b09abda648a44cd16cd73347e59081f98 | nothing. Played by touch to its card both ways up, three stars; 126 s Normal, 134 s Easy; draw check passed one hash earlier (40e696362) |
-| 8-8 | ENG-W6LIGHTS 2a8314d9fd5df668da8bca677306b2c3d8d9ddcf | nothing. 137 s Normal, 130 s Easy; draw check PASS |
+| 8-8 | ENG-W6LIGHTS 2a8314d9fd5df668da8bca677306b2c3d8d9ddcf | 554c8307c (its petals in the general rule), then nothing. 137 s Normal, 130 s Easy; draw check PASS |
 | 8-2, 8-3, 8-4, 8-5, 8-9 | the old ones | see the order below |
 
 Also in it: `direct/world8.ts`, the map's own words and pictures, no best time on a level without a clock, the Monarch's one outline (`herShade.ts`), the map without its ten hidden pictures (495 KB less for everybody who opens it).
@@ -18,6 +18,18 @@ Also in it: `direct/world8.ts`, the map's own words and pictures, no best time o
 3. `climbTime.test.ts`: "old climbs: 6", it asks for 7. Proven: the seven were 8-7, 9-2, 9-7, 10-2, 10-4, 10-5, 10-8, and 8-7 is laid by hand now. The number wants the lead's word (it went down the same way with World 7).
 4. `dotLines.test.ts`: 8-1's aside had no approved line. **Cured by ENG-W5T in 2619cac49918a71791a267a2e42e0fdca59b5576, NOT yet in the tree: join it first thing** (two files since 9f693773b: one row in `dotLinesData.ts`, their note).
 5. `wayside.test.ts`, "every world has lines, in the right places": it allows a line on stages 2 to 9 only, and 8-1's stands on a first stage. ENG-W5T asks the lead.
+
+### The whole list, by ENG-W6LIGHTS (7:24 PM; parts of it on older hashes, the reds run again on 4eae0f652; not run by me)
+| Red | Whose |
+|---|---|
+| `handMadePace`, 8-1 and 8-6, both settings: the quick bot is lifted on 9 to 15 times, nothing can be read. A hand of its own in `WAY_HANDS` cures it | ENG-W5T, ENG-SWIM |
+| `stageQuality`, two tests: 8-1 and 8-6 "played: NaN s"; probably the same cause | the same |
+| `heldUp`: 8-1 on Normal, a climb hangs on air at 2495,5020, 8320,4282 and 10070,4282 | ENG-W5T |
+| `petals` "spread out": 8-1 16,582 px from 300, 8-6 20,353 px from 2100 without a petal. If a piece holds or hides them, `met()` in 554c8307c is the place to say so | ENG-W5T, ENG-SWIM |
+| `settingDials.test.ts`, the whole file: "none of 8-1, 8-6 is rolled any more: name a stage that is" | **mine** |
+| `platformPlan` "only 19 stages were large enough", asks 20; `stageQuality` "147 neighbouring flowers in rows", asks more than 150; `climbTime` 6 of 7. Three floors on how much is sampled: they sink with every level laid by hand | the lead's word, one for all three |
+
+**To join:** ENG-W6LIGHTS 554c8307c7e56997f2bd800935abaa04d2f9aa6d for 8-8 (one commit on 2a8314d9f; no clash with 4eae0f652). It changes a general test: `petals.test.ts` counts the petals each tree is sure to give, at the worst case, with a planted red. No play changes. Look at that rule at the join, and tell the lead.
 
 ## CHECKED and NOT
 - CHECKED on the tree before 8-1 (cccee92f4): the lock, all 100 stages, only 8-6, 8-7 and 8-8 moved; the draw check on those three, both ways up; build, chunkcheck.
