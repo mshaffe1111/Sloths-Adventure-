@@ -142,10 +142,17 @@ export interface StageClock {
    * cycle moves, from now on, until the stage starts again. Used only while the screen is dark (a respawn's closed iris).
    */
   align(id: ClockId, at: number, shift?: number): void;
+  /**
+   * From now on each quiet stretch ('off') of this beat lasts `more` times as long as laid (1: as laid); its warning and its 'on' keep their
+   * lengths. It goes on from the very moment of its cycle it is in, so nothing on it is seen to jump: a breathing row's pads only stay up
+   * longer (breathAim.ts BREATH_HELP).
+   */
+  rest(id: ClockId, more: number): void;
 }
 
 export function stageClock(defs: readonly ClockDef[], easy: boolean): StageClock {
   const beats = new Map(defs.map((d) => [d.id, beatOf(d, easy)]));
+  const byId = new Map(defs.map((d) => [d.id, d]));
   /** each aligned beat's move through its cycle (s; align) */
   const moved = new Map<ClockId, number>();
   let t = 0;
@@ -157,6 +164,16 @@ export function stageClock(defs: readonly ClockDef[], easy: boolean): StageClock
       const b = beats.get(id);
       if (!b) throw new Error(`no clock named ${id} in this stage`);
       return beatAt(b, t + (moved.get(id) ?? 0), shift);
+    },
+    rest: (id, more) => {
+      const d = byId.get(id), was = beats.get(id);
+      if (!d || !was) throw new Error(`no clock named ${id} in this stage`);
+      const b = beatOf({ ...d, phases: d.phases.map((p) => (p.name === 'off' ? { ...p, seconds: p.seconds * more } : p)) as unknown as ClockDef['phases'] }, easy);
+      const now = beatAt(was, t + (moved.get(id) ?? 0));
+      let at = Math.min(now.into, b.seconds[now.index]);
+      for (let i = 0; i < now.index; i++) at += b.seconds[i];
+      beats.set(id, b);
+      moved.set(id, cyclePos(at, -(t + b.offset), b.period));
     },
     align: (id, at, shift = 0) => {
       const b = beats.get(id);

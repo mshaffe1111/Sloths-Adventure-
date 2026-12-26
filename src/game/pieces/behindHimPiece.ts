@@ -66,7 +66,7 @@ export class BehindHimPiece implements StagePiece {
     if (this.burn > 0) {
       this.burn -= dt;
       p.vx = 0; p.vy = 0;
-      if (this.burn <= 0) { const K = it.home; it.back(); host.setBack(K.x, K.floor); }
+      if (this.burn <= 0) { const K = it.home; it.back(); host.setBack(K.x, K.floor, 'loss'); }
       return;
     }
     for (const e of it.step(dt, { x: p.x, y: p.y, facing: p.facing, grounded: p.grounded, climbing: !!p.climbing, steer: host.steer ?? 0 })) {
