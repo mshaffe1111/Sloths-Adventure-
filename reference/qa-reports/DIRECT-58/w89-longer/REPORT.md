@@ -43,3 +43,18 @@ What would have helped me: only she comes here; she always sits where he can rea
 Also good: the sign with the faces of those left behind, and at the door the sleeping face alone; "...little ones, step on me..."; the moth that turns over in her sleep to let him by; the restless pair, which I understood without help.
 
 Limits: the game's clock stood still while I looked; no sound; a browser, not a phone; the toy page ends with the bat and an "again" button, so I have not seen the real end card. Several cubs were lifted because I called from the ground in haste; that was my hand.
+
+## Second look, the short one (Sat 12/26, 4:47 to 4:53 PM ET)
+
+`28e8f09abf64499f9a4fa48c8a91ca034c5b92da`, `--toy w89p`, Normal, by touch. **May it go to Matt's page: yes.**
+
+- **Trunk, from the right end:** cured both ways up. She sits on his side; one hop and he is on her (sideways 62 s, upright about 132 s).
+- **Trunk, from the middle (sideways) and the left end (upright):** she carried him at the first hop.
+- **The hint:** "...hop on her back, Pokey..." came both ways up, after she had come for nothing before; upright just as she sat beside him (picture 7).
+- **The petal:** there, seen from below, taken by the left moth. Both moths now lead to something.
+- **The wobble:** the littlest stays on his back all through it (2.6 s watched, upright, picture 9). His raised arm covers her face; she reads by her back and tail.
+- The builder's own FAIL is gone. All three home, upright, 3:52, no fall, no heart.
+
+One thing is not as reported: **the two moths of the place before do still come to the trunk**, when Dot speaks up there after a double hop (sideways 30 s and 55 s, upright 99 s, picture 8). On a call from rest she came alone every time (six of six). He can still fall through one of them, but the hint now catches that. It does not stop the page.
+
+Not checked: two cubs on one spot (not seen again), the points ENG-W89 names as still open. Limits as above.
