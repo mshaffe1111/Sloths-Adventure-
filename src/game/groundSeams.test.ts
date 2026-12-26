@@ -759,6 +759,35 @@ test('A FLOOR COMES, GOES OR MOVES: the squares it stands in are painted at once
   } finally { restore(); }
 });
 
+test('A FLOOR THAT IS ABOUT TO GO (groundGoes; 7-4\'s, that cracks for a second): on a lean level its squares are painted without it one a frame meanwhile, and the frame it goes paints none of them; if it is not what was said, or the level is not lean, all as ever (ENG-LIGHT, 12-25)', async () => {
+  const { recs, sheets, ctx2d, restore } = stubArt(), { setLean } = await import('./lean.ts');
+  try {
+    const { drawProtoScene, groundGoes, groundReady, groundSquaresInk, protoArtReady, releaseGroundChunks, setKitWorld } = await import('./protoArt.ts'), { warmGround } = await import('./groundPaint.ts');
+    setKitWorld(1); for (let i = 0; i < 20 && !(protoArtReady() && warmGround(1)); i++) await new Promise((r) => setTimeout(r, 5));
+    const all = Array.from({ length: 8 }, (_, i) => ({ ...P(i * 1280, i * 1280 + 1180, 1400, { height: 3000 }), id: 500 + i })), gone = all.filter((_, i) => i !== 2), two = gone.filter((q) => q.id !== 503), main = ctx2d('main', { width: 1100, height: 540 }) as unknown as CanvasRenderingContext2D, st = { brokeAt: new Map(), movedAt: new Map() }, fill = GROUND_FRAMES[1].fills;
+    // (how many squares a frame painted soil into)
+    const soil = () => new Set(recs.filter((r) => r.into !== 'main' && r.a.length === 8 && (sheets.includes(r.src as object) || isCleanCopy(r.src)) && fill.some((f) => r.a[0] >= f.x && r.a[0] < f.x + f.w && r.a[1] >= f.y && r.a[1] < f.y + f.h)).map((r) => r.into)).size;
+    const frame = (plats: Platform[]) => { main.setTransform(2, 0, 0, 2, -2048 * 2, -1280 * 2); recs.length = 0; drawProtoScene(main, plats, [], [], 0, { x0: 2048, x1: 3071, y0: 1280, y1: 2815 }, st); return soil(); };
+    const squares = () => new Map(groundSquaresInk().map((q) => [q.k, q.cv]));
+    /** the floor goes after `n` frames of it being said; what the frame it goes paints, and whether every square it stood in is another */
+    const run = (lean: boolean, said: boolean, next: Platform[]) => {
+      setLean(lean); releaseGroundChunks(); for (let i = 0; i < 40; i++) frame(all);
+      assert.equal(frame(all), 0, 'the view stands, and is whole'); const was = squares();
+      if (said) groundGoes([502]);
+      for (let i = 0; i < 20; i++) frame(all);
+      for (const [k, cv] of squares()) if (was.has(k)) assert.equal(cv, was.get(k), `${k}: till it goes the ground is drawn as it is`);
+      const ready = groundReady(), paints = frame(next), col = (k: string) => Number(k.split(',')[0]) * 256;
+      for (const [k, cv] of squares()) if (was.has(k) && col(k) >= 2560 && col(k) < 3072) assert.notEqual(cv, was.get(k), `${k}: another one the frame it goes`);
+      assert.equal(groundReady(), 0, 'nothing is kept past it');
+      return { ready, paints };
+    };
+    const old = run(true, false, gone); assert.ok(old.ready === 0 && old.paints >= 5, `not said: ${JSON.stringify(old)}`);
+    const now = run(true, true, gone); assert.ok(now.ready >= 10 && now.paints <= 1, `said (one beside it is painted in its turn, as ever): ${JSON.stringify(now)}`);
+    const other = run(true, true, two); assert.ok(other.paints >= old.paints, `another floor went with it, so what was painted ahead is wrong and is not used: ${JSON.stringify(other)}`);
+    const plain = run(false, true, gone); assert.ok(plain.ready === 0 && plain.paints > 0, `a level that is not lean: ${JSON.stringify(plain)}`);
+  } finally { setLean(false); (await import('./protoArt.ts')).groundGoes(null); restore(); }
+});
+
 test('UNDER THE BLACK a jump of the view is painted a few squares a frame, the nearest to the opening iris first: what the circle touches is there at once, the rest before four frames are over, the same squares as ever, and nothing live (ENG-W6BASKET, the lead, 12-24)', async () => {
   const { recs, sheets, ctx2d, restore } = stubArt();
   try {

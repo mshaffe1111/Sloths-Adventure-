@@ -17,6 +17,7 @@ import type { FacePiece } from '../../src/game/pieces/facePiece.ts';
 import type { PicturePiece } from '../../src/game/pieces/picturePiece.ts';
 import { CRACK } from '../../src/game/crackTile.ts';
 import { HABITS, HANDS, type Who } from './hand.ts';
+import { PushAgain } from '../../src/game/pushAgain.ts';
 
 export interface Whole76 { out: boolean; s: number; real: number; lost: number; beats: Array<{ name: string; s: number; real: number }>; at: string; petals: number; /** caught in a dig (rubbed out and drawn again at its edge, his tunnels kept, no heart), by dig; hearts lost (Easy: put back), by beat */ caught: number[]; tries: Record<number, number>; /** where he was, every fifth of a second (asked for by `from`) */ trace?: string[] }
 /** what the hand needs of a run: the real engine without a screen (RealPlay), or the one on the built page (tools/testlink/level76play.mjs) */
@@ -92,13 +93,15 @@ export function play76(set: Setting, who: Who, seed: number, cap = 400, /** how 
   const beats: Whole76['beats'] = [], trace: string[] = [];
   if (from !== undefined) r.stand(M.beats[from].x0 + 60, M.beats[from].y);
   const queue: Pad[] = [];
+  // (put back, a push he goes on holding is an old one and does nothing: he sees that he stands, lifts and pushes again)
+  const again = new PushAgain(r.e, who === 'child' ? 0.4 : 0.3);
   let f = 0;
   for (; f < cap * 30 && !e.exitOn && !e.isGameOver; f++) {
     const p = r.p;
     queue.push(hand.pad());
     // (his pictures he plays without it: there the way held is all that counts)
     const pad = pics.run ? queue.splice(0).at(-1)! : queue.length > late ? queue.shift()! : {};
-    r.frame(pad);
+    r.frame(again.pad(pad));
     if (from !== undefined && f % 6 === 0) trace.push(`${(f / 30).toFixed(1)} x ${(p.x - M.beats[from].x0).toFixed(0)} up ${(M.beats[from].y - p.y).toFixed(0)} hp ${p.hp} on ${e.standingOnId} ${JSON.stringify(pad)}`);
     const at = M.beats.findLastIndex((q) => r.p.x >= q.x0 - 95);
     if (at >= beats.length) beats.push({ name: M.beats[at].name, s: r.t, real: f / 30 });
