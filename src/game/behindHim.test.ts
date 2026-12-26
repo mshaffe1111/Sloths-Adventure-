@@ -1,7 +1,7 @@
 /** THE ONE BEHIND HIM (behindHim.ts; World 9; ENG-W5D): it goes where he went, so much later, and nothing else. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Behind, BEHIND, type BehindEvent, type BehindHim, type BehindRow, type Was } from './behindHim.ts';
+import { Behind, BEHIND, behindFaults, type BehindEvent, type BehindHim, type BehindRow, type Was } from './behindHim.ts';
 
 const DT = 1 / 30, F = 1000;
 const ROW: BehindRow = { knots: [{ x: 100, floor: F }, { x: 900, floor: F }], lanterns: [{ x: 400, y: F - 40 }], gates: [{ x: 60, top: F - 200, floor: F, by: [0] }] };
@@ -116,4 +116,46 @@ test('where he hopped it hops, and he walks under', () => {
   assert.ok(top?.air && F - top.y > 60, `it is ${top && F - top.y} up`);
   p.go(him(300));
   assert.equal(saw(p.all, 'zing'), 0, 'he stands under it, and it does not have him');
+});
+
+test('A SEESAW: he comes down on one end and goes to the other; a breath later it comes down where he did, and he is thrown. Off it, nothing', () => {
+  const row: BehindRow = { ...ROW, boards: [{ x: 400, floor: F, half: 90, throws: 380 }] };
+  const over = (stays: boolean) => {
+    const p = play(row), s = p.b.boards[0], up = (x: number, secs: number) => { for (let k = 0; k < Math.round(secs / DT); k++) p.go(him(x, F - 90, { grounded: false })); };
+    p.stand(100, 0.2); p.walk(100, 260); up(300, 0.3);
+    for (let k = 0; k < 6; k++) p.go(him(310, s.seat(-1).y, { grounded: true }));
+    assert.ok(s.seat(-1).y > s.seat(1).y, 'it tips under him');
+    p.walk(350, 440); up(480, 0.2);
+    for (let k = 0; k < 60 && !saw(p.all, 'throws') && !saw(p.all, 'thuds'); k++) p.go(stays ? him(490, s.seat(1).y, { grounded: true }) : him(700));
+    return p;
+  };
+  const on = over(true), off = over(false);
+  assert.equal(saw(on.all, 'throws'), 1);
+  for (let k = 0; k < 4; k++) on.go(him(490, F - 200, { grounded: false }));
+  assert.equal(on.b.boards[0].tilt, -1, 'and it lies down on its end');
+  assert.equal(saw(off.all, 'throws'), 0);
+  assert.equal(saw(off.all, 'thuds'), 1);
+  assert.ok(behindFaults({ ...row, boards: [{ x: 400, floor: F, half: 40, throws: 100 }] }).length === 2);
+});
+
+test('THREE WICKS: it goes by three times, a wick each time, and then it burns; who stands under it and trembles gets one', () => {
+  const row: BehindRow = { ...ROW, knots: [{ x: 100, floor: F }], lanterns: [{ x: 400, y: F - 40, wicks: 3 }] };
+  const p = play(row);
+  p.stand(100, 0.2); p.walk(100, 700);
+  const lap = () => { for (let k = 0; k < 45; k++) p.go(him(700 - k * 13, F - 200, { grounded: false })); p.walk(120, 700); };
+  let n = 0;
+  for (; n < 5 && !p.b.lit[0]; n++) { const k = saw(p.all, 'wick'); lap(); assert.ok(saw(p.all, 'wick') <= k + 1); }
+  assert.equal(saw(p.all, 'wick'), 3);
+  assert.equal(p.b.open(0), true);
+  const q = play(row);
+  q.stand(100, 0.2); q.walk(100, 400);
+  for (let k = 0; k < 40; k++) q.go(him(k % 2 ? 360 : 440, F - 40, { grounded: false }));
+  for (let k = 0; k < 40; k++) q.go(him(700));
+  assert.ok(saw(q.all, 'wick') <= 2, `${saw(q.all, 'wick')}`);
+});
+
+test('HIS WHOLE WAY is kept, knot by knot; what was burnt back is not in it', () => {
+  const p = play();
+  p.stand(100, 0.2); p.walk(100, 500); p.b.back(); p.walk(100, 900);
+  assert.equal(p.b.whole.filter((w) => Math.abs(w.x - 300) < 8).length, 1);
 });

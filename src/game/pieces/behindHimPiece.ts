@@ -4,10 +4,12 @@
  */
 import { sound } from '../audio.ts';
 import { Behind, BEHIND, type BehindRow } from '../behindHim.ts';
+import { PHYS } from '../physics.ts';
 import { glowCopies, glowScaleNow, pickGlow } from '../glow.ts';
 import { drawHeroSprite, heroStill } from '../heroSprite.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
+import { ThreadCloth } from './threadCloth.ts';
 
 const C = { stone: '#8b8b98', dark: '#2a2a31', edge: '#c3c3cf', thread: '#e9e4d6', iron: '#17171c', cold: '#4b4b56', warm: '#ffcf7a', hot: '#fff6dc' };
 /**
@@ -17,6 +19,8 @@ const C = { stone: '#8b8b98', dark: '#2a2a31', edge: '#c3c3cf', thread: '#e9e4d6
 const GRIP = { pose: 'climb_6', x: 26, up: 80, r: 11 } as const;
 /** AT THE DOOR: he goes into its light, it stands there a step longer, and goes in after him, by his hop (s from his touch) */
 export const DOOR_OUT = { him: 0.55, fades: 0.3, waits: 0.6, goes: 0.5, all: 1.35 } as const;
+/** so long he winds the thread round his wrist at the first knot (s) */
+const WINDS = 1.3;
 interface Bit { x: number; y: number; vx: number; vy: number; t: number }
 
 /** the ring he holds, or the last */
@@ -42,13 +46,25 @@ export class BehindHimPiece implements StagePiece {
   private outAt = { x: 0, fx: 0, fy: 0 };
   private bits: Bit[] = [];
   private seed = 1;
+  /** a seesaw has thrown him: so long no end holds him (s) */
+  private thrown = 0;
   private plats: Platform[] = [];
+  /** the cloth his way is sewn on */
+  readonly cloth: ThreadCloth | null;
+  /** he stands at this shut gate: its light has run back to its lamps */
+  private asked = -1;
+  private back: boolean[] = [];
+  /** how far he has taken up the loose thread (x) */
+  private wound = -Infinity;
+  /** the loose thread is his: since he began to wind it round his wrist (s) */
+  private winds = -1;
   /** what happened, for the toy's play log and the tests: [s, what] */
   readonly told: Array<{ t: number; what: string; n?: number; x?: number; y?: number }> = [];
 
   constructor(readonly row: BehindRow, private readonly ids: readonly number[], host: PieceHost, private readonly door = 0) {
     this.it = new Behind(row, BEHIND.late, host.easy ? BEHIND.burnsEasy : BEHIND.burns, host.easy ? BEHIND.halfEasy : BEHIND.half);
-    this.up = row.gates.map(() => 0);
+    this.up = row.gates.map((g) => (g.falls ? 1 : 0));
+    this.cloth = row.cloth ? new ThreadCloth(row.cloth.x, row.cloth.floor) : null;
     this.swing = row.lanterns.map(() => 0);
     this.since = row.lanterns.map(() => 9);
     this.glint = row.lanterns.map(() => 9);
@@ -71,14 +87,17 @@ export class BehindHimPiece implements StagePiece {
     }
     for (const e of it.step(dt, { x: p.x, y: p.y, facing: p.facing, grounded: p.grounded, climbing: !!p.climbing, steer: host.steer ?? 0 })) {
       this.told.push({ t: it.t, what: e.what, ...('lantern' in e ? { n: e.lantern } : 'knot' in e ? { n: e.knot } : {}), ...(e.what === 'zing' ? { x: Math.round(p.x), y: Math.round(p.y) } : {}) });
-      if (e.what === 'ties') { sound.playPuzzle('knot'); const K = it.home; host.respawnAt(K.x, K.floor); }
+      if (e.what === 'ties') { if (e.knot === 0 && this.row.lies && this.winds < 0 && this.wound > this.row.lies.x0) { this.winds = 0; p.x = it.home.x; } sound.playPuzzle('knot'); const K = it.home; host.respawnAt(K.x, K.floor); }
       else if (e.what === 'comes') sound.playPuzzle('pop');
       else if (e.what === 'hops') sound.playStep();
       else if (e.what === 'passes') { this.swing[e.lantern] = 1; if (it.lit[e.lantern] <= 0) sound.playPuzzle('press'); }
       else if (e.what === 'lights') { this.swing[e.lantern] = 1; this.since[e.lantern] = 0; sound.playPuzzle('chime'); }
-      else if (e.what === 'glints') this.glint[e.lantern] = 0;
+      else if (e.what === 'glints') { this.glint[e.lantern] = 0; this.back[e.lantern] = false; }
       else if (e.what === 'holds') sound.playPuzzle('knot');
       else if (e.what === 'stays') { const z = it.it!; Object.assign(this.friend, { x: z.x, y: z.y - BEHIND.up, from: z.x, high: z.y - BEHIND.up, side: z.x < p.x ? -1 : 1 }); sound.playPuzzle('hum'); }
+      else if (e.what === 'wick') { this.swing[e.lantern] = 1; sound.playPuzzle('pop'); }
+      else if (e.what === 'thuds') sound.playKnock();
+      else if (e.what === 'throws') { this.seats(host, false); host.toss?.(Math.sqrt(2 * PHYS.gravUp * it.boards[e.board].row.throws)); this.thrown = 0.5; host.shake(0.12); sound.playPuzzle('snap'); }
       else if (e.what === 'dark') sound.playPuzzle('drop');
       else if (e.what === 'zing') {
         this.burn = BEHIND.burnt;
@@ -88,23 +107,42 @@ export class BehindHimPiece implements StagePiece {
         return;
       }
     }
-    if (it.stays) this.comes(dt, host);
+    this.thrown = Math.max(0, this.thrown - dt);
+    this.seats(host, this.thrown <= 0);
+    if (this.winds >= 0 && this.winds < WINDS) { this.winds += dt; p.vx = 0; }
+    if (it.stays) { this.comes(dt, host); this.cloth?.step(dt, host, it.came, this.friend); }
+    if (this.row.lies && Math.abs(p.y - this.row.lies.floor) < 60) this.wound = Math.max(this.wound, p.x);
     this.look(host);
     if (it.it && !it.stays && !it.rests && Math.floor(it.t * 20) !== Math.floor((it.t - dt) * 20)) this.spray(it.it.x, it.it.y - BEHIND.up, 60);
   }
   private spray(x: number, y: number, v: number) { const s = this.seed++, r = (k: number) => { const q = Math.sin(s * 91.7 + k * 13.1) * 43758.5; return q - Math.floor(q); }; this.bits.push({ x, y, vx: (r(1) - 0.5) * 2 * v, vy: -r(2) * v, t: 0.25 + r(3) * 0.3 }); }
+
+  /** its seesaws' ends lie where they lie, and whoever stands on one goes with it; its buds are open while they burn */
+  private seats(host: PieceHost, carries: boolean) {
+    const p = host.player, it = this.it, n = this.row.gates.length;
+    it.boards.forEach((b, k) => ([-1, 1] as const).forEach((side, j) => {
+      const q = this.plats[n + k * 2 + j], y = b.seat(side).y, on = carries && p.grounded && p.vy >= 0 && Math.abs(p.y - q.y) < 9 && p.x > q.x - 10 && p.x < q.x + q.width + 10;
+      q.y = y; if (on) p.y = y;
+    }));
+    let m = n + it.boards.length * 2;
+    this.row.lanterns.forEach((l, k) => { if (l.bud) this.plats[m++].broken = it.lit[k] <= 0; });
+  }
 
   /** a gate goes up into the stone over it while its lanterns burn, and never comes down on him */
   private gates(dt: number, p: PieceHost['player']) {
     this.row.gates.forEach((g, k) => {
       const q = this.plats[k], open = this.it.open(k), under = Math.abs(p.x - g.x) < BEHIND.gate / 2 + 26 && p.y > g.top && p.y < g.floor + 8, was = this.up[k];
       this.up[k] = open ? Math.min(1, was + dt / BEHIND.moves) : under ? was : Math.max(0, was - dt / BEHIND.moves);
+      // (at a shut one: a light runs from it back to the lamps it waits for. From there)
+      if (!open && was === 0 && this.asked !== k && p.grounded && Math.abs(p.x - g.x) < 42 && Math.abs(p.y - g.floor) < 60) { this.asked = k; for (const n of g.by) if (this.it.lit[n] <= 0) { this.glint[n] = 0; this.back[n] = true; } }
+      if (this.asked === k && Math.abs(p.x - g.x) > 150) this.asked = -1;
       if (open && was === 0) { sound.playPuzzle('gate'); this.told.push({ t: this.it.t, what: 'opens', n: k }); }
       if (!open && was > 0 && this.up[k] === 0) { sound.playKnock(); this.told.push({ t: this.it.t, what: 'shuts', n: k }); }
       q.broken = this.up[k] >= 1;
       q.height = Math.max(1, (g.floor - g.top) * (1 - this.up[k]));
     });
   }
+  tap(): boolean { return !!this.cloth?.tap(); }
   exit(host: PieceHost) { if (!this.it.stays) return; this.out = 0; this.outAt = { x: host.player.x, fx: this.friend.x, fy: this.friend.y }; }
   exitHolds(): boolean { return this.out >= 0 && this.out < DOOR_OUT.all; }
   skip() { if (this.out >= 0) this.out = DOOR_OUT.all; }
@@ -150,7 +188,7 @@ export class BehindHimPiece implements StagePiece {
   }
   /** (it has him; or it stands beside him, and he looks at it) */
   get beside(): { x: number; y: number } | null { return this.it.stays ? this.friend : null; }
-  holdsHim() { return this.burn > 0 || (this.it.stays && this.it.stood < BEHIND.opens); }
+  holdsHim() { return this.burn > 0 || (this.winds >= 0 && this.winds < WINDS) || !!this.cloth?.holds || (this.it.stays && this.it.stood < BEHIND.opens); }
   /** It comes the last bit in one hop, his hop, and stands there as he stands; he turns round and looks. Then it goes with him, hop for hop, a moment after him, at his side */
   private comes(dt: number, host: PieceHost) {
     const p = host.player, t = this.it.stood, F = this.friend, B = BEHIND, to = p.x + F.side * 40;
@@ -167,7 +205,7 @@ export class BehindHimPiece implements StagePiece {
     this.row.gates.forEach((g, k) => {
       if (g.out || this.up[k] > 0.9 || Math.abs(p.x - g.x) > 110 || Math.abs(p.y - g.floor) > 12) return;
       let y0 = p.y - 100, x0 = Math.min(p.x, g.x) - 40, x1 = Math.max(p.x, g.x) + 40;
-      for (const n of g.by) { const l = this.row.lanterns[n]; y0 = Math.min(y0, l.y - 34); x0 = Math.min(x0, l.x - 30); x1 = Math.max(x1, l.x + 30); }
+      for (const n of g.by) { const l = this.hung(n); y0 = Math.min(y0, l.y - 34); x0 = Math.min(x0, l.x - 30); x1 = Math.max(x1, l.x + 30); }
       if (y0 < p.y - 230) host.frame({ x0, x1, y0, y1: p.y + 24, wide: 1.32 });
     });
   }
@@ -179,11 +217,17 @@ export class BehindHimPiece implements StagePiece {
     if (layer === 'world') this.things(ctx, host); else this.spark(ctx, host);
     ctx.restore();
   }
+  /** a lantern where it hangs now */
+  private hung(k: number): BehindRow['lanterns'][number] { const l = this.row.lanterns[k]; return l.rides ? { ...l, x: this.it.where(k) } : l; }
   private things(ctx: CanvasRenderingContext2D, host: PieceHost) {
     const it = this.it, R = this.row;
+    // (a rail for each that rides, a stop at either end)
+    for (const l of R.lanterns) if (l.rides) { const y = l.y - 74; for (const [c, w] of [[C.iron, 10], [C.stone, 5]] as const) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(l.x - 22, y + 9); ctx.lineTo(l.x - 22, y); ctx.lineTo(l.rides.x1 + 22, y); ctx.lineTo(l.rides.x1 + 22, y + 9); ctx.stroke(); } }
     // what a lantern works: a cord from it along the stone to its gate, and the light runs along it
-    R.gates.forEach((g) => { for (const n of g.by) {
-      const l = R.lanterns[n], y = Math.min(g.top, l.y - 74), way = [[l.x, l.y - (l.near ? 33 : 22)], [l.x, y], [g.x, y], [g.x, g.top]] as const, on = it.lit[n] > 0;
+    R.gates.forEach((g) => { for (const n of [...g.by, ...(g.falls ?? [])]) {
+      // (a cord by the floor runs along it, and up at its gate)
+      const l = this.hung(n), y = l.cord && l.cord < 30 ? g.floor - 3 : Math.min(g.top, l.y - 74), way = [[l.x, l.cord && l.cord < 30 ? y : l.y - (l.bud ? 0 : l.cord ? 46 : l.near ? 33 : 22)], [l.x, y], [g.x + (l.cord && l.cord < 30 ? 13 : 0), y], [g.x + (l.cord && l.cord < 30 ? 13 : 0), g.top]] as const, on = it.lit[n] > 0;
+      if (l.cord) { if (!on) { ctx.lineWidth = 4.5; ctx.strokeStyle = C.iron; ctx.beginPath(); way.forEach(([a, b], i) => (i ? ctx.lineTo(a, b) : ctx.moveTo(a, b))); ctx.stroke(); ctx.lineWidth = 2.4; ctx.strokeStyle = C.thread; ctx.stroke(); } continue; }
       const all = way.slice(1).reduce((a, q, i) => a + Math.hypot(q[0] - way[i][0], q[1] - way[i][1]), 0), far = on ? Math.min(all, this.since[n] * 1800) : 0;
       ctx.lineWidth = 4; ctx.strokeStyle = C.iron;
       ctx.beginPath(); way.forEach(([a, b], i) => (i ? ctx.lineTo(a, b) : ctx.moveTo(a, b))); ctx.stroke();
@@ -191,7 +235,7 @@ export class BehindHimPiece implements StagePiece {
       // (its glint: one bright bit runs down the cord to the gate, once, so he sees they belong together)
       const u = this.glint[n] / BEHIND.glint;
       if (!on && u < 1) {
-        let left = u * all, i = 0;
+        let left = (this.back[n] ? 1 - u : u) * all, i = 0;
         while (i < 2 && left > Math.hypot(way[i + 1][0] - way[i][0], way[i + 1][1] - way[i][1])) { left -= Math.hypot(way[i + 1][0] - way[i][0], way[i + 1][1] - way[i][1]); i++; }
         const [a, b] = [way[i], way[i + 1]], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, x = a[0] + ((b[0] - a[0]) * left) / d, yy = a[1] + ((b[1] - a[1]) * left) / d;
         this.glow(ctx, x, yy, 20, 0.9);
@@ -228,23 +272,92 @@ export class BehindHimPiece implements StagePiece {
       ctx.strokeStyle = C.iron; ctx.lineWidth = 9; ctx.beginPath(); ctx.arc(hx, y, GRIP.r, 0, 7); ctx.stroke();
       ctx.strokeStyle = mine ? C.warm : C.stone; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(hx, y, GRIP.r, 0, 7); ctx.stroke();
     }
-    R.lanterns.forEach((l, k) => {
+    // the seesaws: a stone, a plank over it, and a flat end each
+    it.boards.forEach((b) => {
+      const l = b.seat(-1), r = b.seat(1), top = b.row.floor - (BEHIND.low + BEHIND.high) / 2 + 4;
+      ctx.fillStyle = C.iron; ctx.beginPath(); ctx.moveTo(b.row.x - 24, b.row.floor); ctx.lineTo(b.row.x, top); ctx.lineTo(b.row.x + 24, b.row.floor); ctx.fill();
+      ctx.strokeStyle = C.iron; ctx.lineWidth = 13; ctx.beginPath(); ctx.moveTo(l.x, l.y + 7); ctx.lineTo(r.x, r.y + 7); ctx.stroke();
+      ctx.strokeStyle = C.stone; ctx.lineWidth = 7; ctx.stroke();
+      for (const q of [l, r]) { ctx.fillStyle = C.iron; ctx.beginPath(); ctx.roundRect(q.x - BEHIND.seat / 2 - 2, q.y - 2, BEHIND.seat + 4, 15, 5); ctx.fill(); ctx.fillStyle = C.edge; ctx.beginPath(); ctx.roundRect(q.x - BEHIND.seat / 2, q.y, BEHIND.seat, 11, 4); ctx.fill(); }
+    });
+    R.lanterns.forEach((l0, k) => {
+      const l = this.hung(k);
+      if (l.bud) { this.bud(ctx, l, k, host.t); return; }
+      if (l.cord) { this.cord(ctx, l, k, host.t); return; }
+      if (l.wicks) { this.wicks(ctx, l, k, host.t); return; }
       const on = it.lit[k] > 0, a = this.swing[k] * 0.4 * Math.sin(host.t * 9);
       ctx.save();
       // (one that hangs high is a big one: it is touched from further off)
       const big = l.near ? 1.5 : 1;
       ctx.translate(l.x, l.y - 22 * big); ctx.rotate(a); ctx.scale(big, big);
-      if (on) this.glow(ctx, 0, 22, 95 + 10 * Math.sin(host.t * 13), 0.55 + 0.35 * it.left(k));
+      // (it flutters before it goes out)
+      const low = on && !l.keeps && it.lit[k] < 1.1 ? 0.55 + 0.45 * Math.sin(host.t * 34) : 1;
+      if (on) this.glow(ctx, 0, 22, (95 + 10 * Math.sin(host.t * 13)) * (0.7 + 0.3 * low), (0.55 + 0.35 * it.left(k)) * low);
       ctx.fillStyle = C.iron; ctx.fillRect(-13, 2, 26, 5); ctx.fillRect(-13, 37, 26, 5); ctx.fillRect(-13, 2, 3, 38); ctx.fillRect(10, 2, 3, 38);
       ctx.fillStyle = on ? '#7a5b2c' : C.cold; ctx.fillRect(-10, 7, 20, 30);
       // (its flame goes down as it burns: how long it still burns is seen)
-      if (on) { const h = 8 + 18 * it.left(k); ctx.fillStyle = C.warm; ctx.beginPath(); ctx.ellipse(0, 36 - h / 2, 6.5, h / 2, 0, 0, 7); ctx.fill(); ctx.fillStyle = C.hot; ctx.beginPath(); ctx.ellipse(0, 36 - h * 0.35, 3.5, h * 0.3, 0, 0, 7); ctx.fill(); }
+      if (on) { const h = (8 + 18 * it.left(k)) * (0.6 + 0.4 * low); ctx.fillStyle = C.warm; ctx.beginPath(); ctx.ellipse(0, 36 - h / 2, 6.5, h / 2, 0, 0, 7); ctx.fill(); ctx.fillStyle = C.hot; ctx.beginPath(); ctx.ellipse(0, 36 - h * 0.35, 3.5, h * 0.3, 0, 0, 7); ctx.fill(); }
       else { ctx.strokeStyle = C.iron; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, 36); ctx.lineTo(1, 28); ctx.stroke(); }
       ctx.restore();
     });
+    // the loose thread he follows to the tower: he takes it up as he goes
+    const L = R.lies;
+    if (L && this.wound < L.x1) {
+      const a = Math.max(L.x0, this.wound), p = host.player, near = p.x > L.x0 && Math.abs(p.y - L.floor) < 130;
+      ctx.strokeStyle = C.thread; ctx.lineWidth = 2.6; ctx.beginPath();
+      if (near) { ctx.moveTo(p.x - p.facing * 6, p.y - 26); ctx.quadraticCurveTo(a + 10, L.floor - 14, a + 34, L.floor - 3); } else ctx.moveTo(a, L.floor - 3);
+      for (let x = a + (near ? 34 : 0); x <= L.x1; x += 9) ctx.lineTo(x, L.floor - 3 - 3.2 * Math.sin(x * 0.041) * Math.sin(x * 0.013) - (Math.floor(x / 260) % 3 === 1 ? 5 * Math.abs(Math.sin(x * 0.024)) : 0));
+      ctx.stroke();
+    }
+    // (and at the first knot he winds it round his wrist: round and round, and tight)
+    if (this.winds >= 0 && this.winds < WINDS) {
+      const u = this.winds / WINDS, p = host.player, x = p.x + p.facing * 15, y = p.y - 34, r = 15 * (1 - u) + 5, turns = Math.min(3, u * 4.2);
+      ctx.strokeStyle = C.thread; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.moveTo(it.home.x, it.home.floor - 22);
+      for (let a = 0; a <= turns * 6.28; a += 0.3) ctx.lineTo(x + Math.cos(a + host.t * 7) * r, y + Math.sin(a + host.t * 7) * r * 0.55);
+      ctx.stroke();
+    }
+    this.cloth?.draw(ctx, host);
     // THE THREAD, where he went: from it (or from the knot, till it comes) to his wrist
     const T = it.thread, p = host.player;
     if (T.length > 1 && this.burn <= 0 && !it.stays) this.line(ctx, [...T.map((w) => ({ x: w.x, y: w.y - BEHIND.up })), { x: p.x - p.facing * 6, y: p.y - 26 }], C.thread, 2.6);
+  }
+  /** a cord across his way: low, a string between two pegs he hops over; high, a pull that hangs down. Burnt through, its ends */
+  private cord(ctx: CanvasRenderingContext2D, l: BehindRow['lanterns'][number], k: number, t: number) {
+    const gone = this.it.lit[k] > 0, a = this.swing[k] * 5 * Math.sin(t * 9), low = l.cord! < 30, floor = l.y + 18;
+    const string = (make: () => void) => { ctx.beginPath(); make(); ctx.strokeStyle = C.iron; ctx.lineWidth = 6; ctx.stroke(); ctx.strokeStyle = C.thread; ctx.lineWidth = 3; ctx.stroke(); };
+    if (gone && this.since[k] < 0.35) this.glow(ctx, l.x, low ? floor - 22 : l.y, 40, 1 - this.since[k] / 0.35);
+    if (low) {
+      for (const s of [-1, 1]) { ctx.fillStyle = C.iron; ctx.beginPath(); ctx.roundRect(l.x + s * 20 - 5, floor - 32, 10, 32, 3); ctx.fill(); ctx.fillStyle = C.stone; ctx.beginPath(); ctx.roundRect(l.x + s * 20 - 2.5, floor - 29, 5, 29, 2); ctx.fill(); }
+      if (gone) for (const s of [-1, 1]) string(() => { ctx.moveTo(l.x + s * 20, floor - 25); ctx.lineTo(l.x + s * 15, floor - 6); });
+      else string(() => { ctx.moveTo(l.x - 20, floor - 25); ctx.quadraticCurveTo(l.x, floor - 19 + a, l.x + 20, floor - 25); });
+      return;
+    }
+    if (gone) { string(() => { ctx.moveTo(l.x, l.y - 46); ctx.lineTo(l.x + 3, l.y - 36); }); return; }
+    string(() => { ctx.moveTo(l.x, l.y - 46); ctx.quadraticCurveTo(l.x + a, l.y - 10, l.x + a * 2, l.y + 16); });
+    ctx.fillStyle = C.iron; ctx.beginPath(); ctx.arc(l.x + a * 2, l.y + 24, 11, 0, 7); ctx.fill(); ctx.fillStyle = C.thread; ctx.beginPath(); ctx.arc(l.x + a * 2, l.y + 24, 8, 0, 7); ctx.fill();
+  }
+  /** a lamp with several wicks: a bowl, and on it a little flame for each time it came by */
+  private wicks(ctx: CanvasRenderingContext2D, l: BehindRow['lanterns'][number], k: number, t: number) {
+    const it = this.it, n = l.wicks!, on = it.lit[k] > 0, F = it.flames[k], gap = 21;
+    if (on) this.glow(ctx, l.x, l.y - 14, 110 + 8 * Math.sin(t * 13), 0.55 + 0.35 * it.left(k));
+    ctx.fillStyle = C.iron; ctx.beginPath(); ctx.roundRect(l.x - (n * gap) / 2 - 7, l.y - 4, n * gap + 14, 19, 8); ctx.fill();
+    ctx.fillStyle = on ? '#7a5b2c' : C.cold; ctx.beginPath(); ctx.roundRect(l.x - (n * gap) / 2 - 4, l.y - 1, n * gap + 8, 13, 6); ctx.fill();
+    for (let i = 0; i < n; i++) {
+      const x = l.x + (i - (n - 1) / 2) * gap, left = on ? it.left(k) : i < F.length ? Math.min(1, F[i] / 9) : 0;
+      ctx.strokeStyle = C.iron; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, l.y - 3); ctx.lineTo(x + 1, l.y - 10); ctx.stroke();
+      if (left <= 0) continue;
+      const h = 9 + 15 * left + Math.sin(t * 17 + i * 2);
+      if (!on) this.glow(ctx, x, l.y - 14, 30, 0.7);
+      ctx.fillStyle = C.warm; ctx.beginPath(); ctx.ellipse(x, l.y - 7 - h / 2, 6, h / 2, 0, 0, 7); ctx.fill(); ctx.fillStyle = C.hot; ctx.beginPath(); ctx.ellipse(x, l.y - 7 - h * 0.35, 3, h * 0.3, 0, 0, 7); ctx.fill();
+    }
+  }
+  /** a bud on its stalk from the wall; open it is a floor, and it droops before it shuts */
+  private bud(ctx: CanvasRenderingContext2D, l: BehindRow['lanterns'][number], k: number, t: number) {
+    const it = this.it, on = it.lit[k] > 0, w = l.bud!, o = on ? Math.min(1, this.since[k] * 7, it.lit[k] * 1.6 + 0.35) : 0, sway = on ? 0 : this.swing[k] * 5 * Math.sin(t * 9);
+    if (on) this.glow(ctx, l.x, l.y + 4, 80, 0.5 + 0.3 * it.left(k));
+    const petal = (x: number, y: number, rx: number, ry: number, turn: number, c: string) => { ctx.beginPath(); ctx.ellipse(x + sway, y, rx, ry, turn, 0, 7); ctx.strokeStyle = C.iron; ctx.lineWidth = 4; ctx.stroke(); ctx.fillStyle = c; ctx.fill(); };
+    for (const s of [-1, 1]) petal(l.x + s * (6 + (w / 2 - 26) * o), l.y + 15 - 6 * o, 9 + 17 * o, 22 - 13 * o, s * 0.25 * (1 - o), on ? C.warm : C.cold);
+    petal(l.x, l.y + 14 - 4 * o, 9 + 14 * o, 24 - 13 * o, 0, on ? C.hot : C.stone);
   }
   private line(ctx: CanvasRenderingContext2D, q: ReadonlyArray<{ x: number; y: number }>, c: string, w: number) {
     ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath();
@@ -269,7 +382,7 @@ export class BehindHimPiece implements StagePiece {
       this.glow(ctx, x, y, 30, 1);
       return;
     }
-    if (it.stays) { const F = this.friend, a = this.seen.it; if (a <= 0) return; this.glow(ctx, F.x, F.y, 40 + 3 * Math.sin(host.t * 3.1), 0.95 * a); ctx.globalAlpha = a; ctx.fillStyle = C.hot; ctx.beginPath(); ctx.arc(F.x, F.y, BEHIND.r + 1, 0, 7); ctx.fill(); return; }
+    if (it.stays) { const F = this.cloth?.needle(this.friend) ?? this.friend, a = this.seen.it; if (a <= 0) return; this.glow(ctx, F.x, F.y, 40 + 3 * Math.sin(host.t * 3.1), 0.95 * a); ctx.globalAlpha = a; ctx.fillStyle = C.hot; ctx.beginPath(); ctx.arc(F.x, F.y, BEHIND.r + 1, 0, 7); ctx.fill(); ctx.globalAlpha = 1; return; }
     if (!q) return;
     const y = q.y - BEHIND.up;
     // (he holds on: it is small, and slow, and hangs back)

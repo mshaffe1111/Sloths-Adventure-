@@ -5,7 +5,7 @@ import { behindLayout, behindRoute, THREAD98_TOY, type Way98 } from '../game/dir
 import type { BehindHimPiece } from '../game/pieces/behindHimPiece.ts';
 
 const TOY: Toy = {
-  id: THREAD98_TOY, ways: [['whole', 'The whole'], ['turn', 'The first turn'], ['hop', 'A hop for nothing'], ['row', 'Two, and a ring'], ['under', 'Under it'], ['two', 'Two lanterns'], ['last', 'The last ring']], lay: (way, setting) => { now = way as Way98; return behindLayout(setting, now); },
+  id: THREAD98_TOY, ways: [['whole', 'The whole'], ['turn', 'It hangs behind me'], ['hop', 'A hop for nothing'], ['cords', 'Three cords'], ['row', 'Two, and a ring'], ['throw', 'It throws me'], ['shaft', 'It climbs too'], ['slide', 'It rides away'], ['round', 'Round and round'], ['under', 'Under it'], ['stair', 'My stair'], ['run', 'At a run'], ['all', 'All of it'], ['last', 'The last ring']], lay: (way, setting) => { now = way as Way98; return behindLayout(setting, now); },
   line: 'It does what I did.',
   gone: (pieces) => ((pieces.find((q) => q.kind === 'behindHim') as unknown as BehindHimPiece | undefined)?.it.t ?? 0) > 4,
 };
