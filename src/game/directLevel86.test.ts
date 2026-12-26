@@ -21,6 +21,7 @@ import { InputEngine } from './inputEngine.ts';
 import { stageBackdropStem } from './stageBackdrops.ts';
 import { chance, NEVER, person, PEOPLE } from '../../tools/inspect/swoopPeople.ts';
 import { crestsOf, petalsOf, treetopsOf } from './swoop.ts';
+import { onAFlight } from './swoopView.ts';
 import { pickupCheck } from './petalPass.ts';
 import { LIFT_LINE } from './liftAgain.ts';
 import { praiseFor } from '../components/stageSummary.ts';
@@ -172,9 +173,11 @@ test('the card says what is true, once: "without a single bump" only if there wa
 
 test("the petals of the valleys: a flight comes by every one of them, both settings; planted, one hung too high and one behind the wood are each refused by the level check; caught, they count on the card, without a number or a spark, and a flower's sound", () => {
   const laid = (s: 'normal' | 'easy') => generateStage(levelConfig(ID), s), faults = (st: ReturnType<typeof laid>) => pickupCheck(st);
-  for (const s of ['normal', 'easy'] as const) { const st = laid(s), air = st.collectibles.filter((c) => c.type === 'flower' && c.held && c.own); assert.equal(air.length, petalsOf(st.swoop!).length); assert.ok(air.length > 40, `${air.length}`); assert.deepEqual(faults(st), [], s); }
+  for (const s of ['normal', 'easy'] as const) { const st = laid(s), air = st.collectibles.filter((c) => c.type === 'flower' && c.held && c.own); assert.equal(air.length, petalsOf(st.swoop!).length); assert.ok(air.length > 40, `${air.length}`); assert.deepEqual(faults(st), [], s);
+    // (what flowerReach.test.ts asks of each: his by a flight; one moved off it is not, up, down or along)
+    assert.deepEqual(air.filter((c) => !onAFlight(st.swoop!, c)).map((c) => `${c.x}, ${c.y}`), [], s); for (const [x, y] of [[0, -420], [0, 420], [300, 0]]) assert.equal(onAFlight(st.swoop!, { ...air[10], x: air[10].x + x, y: air[10].y + y }), false, `${s}: ${x}, ${y} off`); }
   const st = laid('normal'), row = st.swoop!, moved = (n: number, at: readonly [number, number]) => { const waves = row.waves.map((w, i) => (i === n ? { ...w, petals: [at, ...w.petals!.slice(1)] } : w)), swoop = { ...row, waves }, was = petalsOf(row), now = petalsOf(swoop); return { ...st, swoop, collectibles: st.collectibles.map((c) => { const k = c.held && c.own ? was.findIndex((p) => Math.round(p.x) === c.x && Math.round(p.y) === c.y) : -1; return k < 0 ? c : { ...c, x: Math.round(now[k].x), y: Math.round(now[k].y) }; }) } as typeof st; };
-  assert.deepEqual(faults(moved(3, [-80, 260])), []); for (const at of [[-80, 1500], [0, -160]] as const) { const bad = faults(moved(3, at)); assert.equal(bad.length, 1, bad.join('; ')); assert.match(bad[0], /out of reach/); }
+  assert.deepEqual(faults(moved(3, [-80, 260])), []); for (const at of [[-80, 1500], [0, -160]] as const) { const bad = faults(moved(3, at)); assert.equal(bad.length, 1, bad.join('; ')); assert.match(bad[0], /out of reach/); const off = moved(3, at); assert.equal(off.collectibles.filter((c) => c.held && c.own && !onAFlight(off.swoop!, c)).length, 1, 'the flight has it in its list, and yet none comes by it'); }
   const r = run(ID, 1); r.e.isRunning = true; const q = flight(r), one = q.petals.all[0], score = r.e.runScore, loud = sound.playFlowerPickup, was = one.held; let heard = 0; sound.playFlowerPickup = () => { heard++; }; assert.ok(was);
   try { q.part = 'flies'; q.crest = 1; Object.assign(q.f, { mode: 'glide', x: one.x - 50, y: one.y + 40, vx: 170, vy: 60, stale: false }); q.thumb.down(1); for (let i = 0; i < 8; i++) step(r); } finally { sound.playFlowerPickup = loud; }
   assert.ok(one.collected && !one.held); assert.deepEqual([r.e.runScore - score, r.e.player.fruitsCollected, (r.e.floatingTexts as unknown[]).length, heard, q.petals.got], [100, 1, 0, 0, 1]); r.e.stop();
