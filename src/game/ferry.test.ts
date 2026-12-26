@@ -31,6 +31,11 @@ test('HE FEELS IT AT ONCE: before anything is asked of him, and within ten secon
 test('who only stands there slides into the teeth: a heart on Normal, none on Easy, and he is thrown back up his back, not into the water', () => {
   for (const set of ['normal', 'easy'] as const) { const r = play(set, () => 0, 14); assert.ok(r.f.count.bites >= 1, `${set}: ${r.f.count.bites}`); assert.equal(r.lost > 0, set === 'normal'); assert.ok(!r.pc.log.some((l) => l.what === 'splash'), 'no splash'); assert.ok(r.f.s(r.f.row.x) === 0); }
 });
+test('THE BITE IS ONE: his head is turned back to him; Pokey is shut in it for a beat and not to be seen, and comes down at the middle, never at the tail, which would throw him off again (W8-PITCH-2)', () => {
+  lay(1); setDifficulty('normal'); const sim = new RealPlay(FERRY_TOY, 1); sim.safe = false; const pc = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'ferry') as unknown as FerryPiece, f = pc.f; let in1 = false, shut = 0, t = 0;
+  for (; t < 900 && f.mode !== 'bite'; t++) { in1 ||= f.s(sim.p.x) > -30; if (f.mode === 'tip') assert.ok(f.turned); sim.frame(in1 ? {} : { right: true }); } assert.equal(f.mode, 'bite');
+  for (; t < 1000 && (f.holds || !sim.p.grounded || f.t < 0.9); t++) { if (pc.drawHero()) shut++; sim.frame({}); } const s = f.s(sim.p.x); assert.ok(shut >= 12 && shut <= 20, `${shut} frames`); assert.ok(s > FERRY.tail + 20 && s < 40, `down at ${s}`); assert.ok(!pc.drawHero());
+});
 test('A HELD THUMB NEVER WINS A ROUND: from the middle of his back to either end and never let go, in all three rounds, on both settings, 70 s', () => {
   for (const round of [1, 2, 3] as const) for (const set of ['normal', 'easy'] as const) for (const d of [-1, 1] as const) { const r = play(set, () => d, 70, round); assert.notEqual(r.f.mode, 'done', `round ${round}, ${set}, ${d}: ${r.t} s`); }
 });

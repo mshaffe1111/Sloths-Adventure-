@@ -26,9 +26,10 @@ export const FERRY = {
   /** so long at the tail in round one's calm, and it pushes him back */ waits: 0.8, tail: -110,
   /** the back swings like a boat: how fast, and how soon it rests */ swing: 4.6, rests: 0.55,
   /** his feet slip: from this slope on, so fast (px/s²), held back by so much (1/s) */ slips: 4 * D, slide: 1250, drag: 2.1,
-  /** the teeth have him from here on; the tail's end is under water, and he sits there so long (s): dunked; a tip nobody ends is given up after (s) */ teeth: 172, soak: 0.35, gives: 7,
+  /** the teeth have him from here on; the tail's end is under water, and he sits there so long (s): dunked; a tip nobody ends is given up after (s) */ teeth: 172, /** in his mouth (px) */ mouth: 225, soak: 0.35, gives: 7,
   /** it is his when the low side is so far up; how long the teeth snap at nothing; the last breath before it ends (s) */ won: 4 * D, air: 1.7, ends: 3.2,
   /** THE BITE OF ROUND TWO: he draws breath, and the jaws stand open (s); how near he saw Pokey: nothing there, everything here (px); who is still so near is in it */ gape: { normal: 1.9, easy: 2.4 }, near: { normal: [-30, 120], easy: [-150, 0] }, chop: 105,
+  /** shut in his mouth for a beat (s), and then spat out to here: the middle, never the tail, for that is where he has to learn to go */ shut: 0.6, spat: -60, /** round one: who stands at the tail when it is time for the last tip may come down by himself, so long (s) */ teases: 2.6,
   /** the throw: the least and what the hardest bite puts on it (px/s); from here back the tail end throws; so hard is a great one; two of them */ up: 400, more: 600, /** a great one, from here up: it reaches the liana wherever it swings */ flies: [1040, 1160], back: -50, great: 0.62, greats: 2,
   /** after so many misses the water rocks him up, on Easy (px/s) */ helps: 2, rocks: 300,
   /** ROUND THREE: level is under this; the far bank after so long level (s); each weighs so much of Pokey; how fast they wander, how close they stand (px); how steep their weight can make it */ level: 8 * D, swims: 20, each: 0.42, strolls: 30, close: 34, heels: 15 * D,
@@ -63,6 +64,10 @@ export class Ferry {
   }
   /** does the tail stand up behind him now: always on the river */
   get stands(): boolean { return this.round > 1 || (this.mode !== 'bank' && this.mode !== 'calm' && this.mode !== 'done'); }
+  /** he has his head turned back over his shoulder, and his mouth opens to who is on his back */
+  get turned(): boolean { return this.mode === 'bank' || this.dir > 0 && (this.mode === 'tell' || this.mode === 'tip' || this.mode === 'air' || this.mode === 'bite') || this.mode === 'gape' || (this.mode === 'slam' && this.t < 0.5); }
+  /** Pokey is in his mouth, and it is shut */
+  get holds(): boolean { return this.mode === 'bite' && this.t < FERRY.shut; }
   /** may he go up over the neck to the teeth: only where they matter */
   get neck(): boolean { return (this.mode === 'tell' || this.mode === 'tip' || this.mode === 'air' || this.mode === 'dunk') && this.dir < 0 || this.mode === 'gape' || this.mode === 'slam' || this.round === 3; }
   get steep(): number { return FERRY.tips[this.set][Math.min(2, this.round === 1 ? this.n : 1)]; }
@@ -72,7 +77,7 @@ export class Ferry {
   /** how wide the jaws stand, 0 to 1 */
   get jaws(): number {
     const t = this.t, bites = this.dir > 0; if (this.mode === 'tell') return bites ? 0.25 * Math.min(1, t * 2) : 0; if (this.mode === 'tip') return bites ? 0.55 + 0.45 * Math.min(1, t) - (this.since < 0.12 ? 0.7 : 0) : 0;
-    if (this.mode === 'air' && bites) { const k = (t % 0.42) / 0.42; return t > 1.26 ? 0.3 * Math.max(0, 1.7 - t) : k < 0.62 ? 0.35 + k : Math.max(0, 1 - (k - 0.62) * 9); } if (this.mode === 'bite') return t < 0.5 ? 0.12 : 0.6 * Math.max(0, 1 - (t - 0.5) * 2);
+    if (this.mode === 'air' && bites) { const k = (t % 0.42) / 0.42; return t > 1.26 ? 0.3 * Math.max(0, 1.7 - t) : k < 0.62 ? 0.35 + k : Math.max(0, 1 - (k - 0.62) * 9); } if (this.mode === 'bite') return t < 0.1 ? 1 - t * 10 : t < FERRY.shut ? 0 : Math.max(0, 1 - (t - FERRY.shut) * 1.6);
     if (this.mode === 'gape') return Math.min(1, t * 2.2) * (0.42 + 0.58 * this.hard); if (this.mode === 'slam') return 0;
     if (this.mode === 'bank') { const k = this.time % FERRY.snaps; return k < 0.5 ? k * 1.7 : 0; } return 0;
   }
@@ -92,9 +97,9 @@ export class Ferry {
       if (him.hangs) this.t = Math.min(this.t, long - 0.9);
       if (on && s > F.teeth) { out.push('nod'); this.count.nods++; this.since = 0; if (this.count.nods % 2) this.t = Math.min(this.t, long - 0.8); else this.next(out); }
       // (who pushed on against the tail all the while has seen nothing of it: he is tipped the other way)
-      else if (this.idle > F.waits && this.t > long - 0.3) { this.count.shoves++; out.push('shove'); this.next(out, him.thumb && him.thumb.way < 0 && him.thumb.for > F.waits + 0.5 ? -1 : 1); }
+      else if (this.idle > F.waits && this.t > long - 0.3) { const held = !!him.thumb && him.thumb.way < 0 && him.thumb.for > F.waits + 0.5; if (held || this.n < 2) { this.count.shoves++; out.push('shove'); } this.next(out, held ? -1 : 1); }
       else if (this.t > long && on && (this.round > 1 || s >= F.tail)) this.next(out);
-    } else if (this.mode === 'tell') { to += this.dir * 3 * D * Math.min(1, this.t * 2); if (this.dir > 0 && on && s > F.teeth && this.since > 0.3) { this.since = 0; this.count.nods++; out.push('nod'); } if (this.t > F.tells[set]) { this.go('tip'); out.push('tip'); } }
+    } else if (this.mode === 'tell') { to += this.dir * 3 * D * Math.min(1, this.t * 2); if (this.dir > 0 && on && s > F.teeth && this.since > 0.3) { this.since = 0; this.count.nods++; out.push('nod'); } if (this.t > F.tells[set]) { if (this.round === 1 && this.dir > 0 && on && s < F.tail) { /* (he waits for him; not for ever) */ if (this.t > F.tells[set] + F.teases) { this.t = 0; this.count.shoves++; out.push('shove'); } } else { this.go('tip'); out.push('tip'); } } }
     else if (this.mode === 'tip') {
       const d = this.dir; to = d * this.steep + lever * (this.steep + F.over); if (d > 0 && this.since > 0.75 && s > 40) { this.since = 0; out.push('clack'); } if (this.helped && this.t > 0.6) rock = -d;
       this.wet = d < 0 && on && s < F.rest + 14 && this.angle < -0.6 * this.steep ? this.wet + dt : 0;
