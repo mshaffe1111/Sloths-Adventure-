@@ -333,7 +333,7 @@ const level = (setting: 'normal' | 'easy' = 'normal') => {
   const sim = chairToy(DREAM_TOY, (s) => level82Layout(s), setting), h = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'dream') as unknown as DreamPiece;
   return { sim, h, exit: () => (sim.stage as { exitTotemX: number }).exitTotemX, run: (secs: number, pad: Pad = {}) => { for (let i = 0; i < secs * 30; i++) sim.frame(pad); } };
 };
-/** the waking walk before the tree: how long it is (px) */
+/** the walk before the tree: how long it is (px) */
 const WALKS = WALK_AT[1] - WALK_AT[0];
 const asleepAt = (x: number, y: number) => { const t = level(); t.h.hangs = null; t.h.doors = 9; Object.assign(t.h as unknown as { met: boolean }, { met: true }); Object.assign(t.h.tapir!, { x: x - 150, y }); (t.h as unknown as { set(host: unknown, w: string): void }).set(t.sim.e, 'dream'); t.sim.stand(x, y); return t; };
 test('8-2 whole, by a hand that knows it: two minutes, a little more or less; up the tree it follows him, and lies under him wherever he wakes', () => {
@@ -436,6 +436,13 @@ test('set back, he is never made to wake over nothing for ever: at every flower,
     t.h.doors = 5; W.set(t.sim.e, w); W.last = i; W.stood = null; t.h.hangs = { i, t: 0, bend: 0 }; let feet = false;
     for (let k = 0; k < 30 * 14 && !feet; k++) { t.sim.frame({}); feet = t.sim.p.grounded && !t.h.hangs; }
     assert.ok(feet, `flower ${i}, ${w}: he falls for ever (${t.h.falls} falls)`);
+  }
+});
+test('8-2, who does what he was taught once more never falls: out of any flower he may come by in either world, he lets go and lands, and at the first two one hop has him in it again', () => {
+  for (const setting of ['normal', 'easy'] as const) for (const k of [0, 1, 10, 11]) for (const w of ['awake', 'dream'] as const) {
+    const t = level(setting), H = t.h as unknown as { set(host: unknown, w: string): void; met: boolean; last: number }, f = t.h.row.blooms[k]; t.h.doors = 5; H.met = true; Object.assign(t.h.tapir!, { x: f.x - 700, y: f.y + 200 }); H.set(t.sim.e, w); H.last = k; t.h.hangs = { i: k, t: 0, bend: 0 };
+    for (let i = 0; i < 240 && (t.h.hangs || !t.sim.p.grounded); i++) t.sim.frame({}); assert.ok(t.h.falls === 0 && t.sim.p.grounded && Math.abs(t.sim.p.x - f.x) < 60 && t.h.world !== w, `flower ${k}, hung in ${w}, ${setting}: falls ${t.h.falls}, x ${Math.round(t.sim.p.x)}, ${t.h.world}`);
+    if (k > 1) continue; t.sim.frame({ press: true, jump: true, up: true }); for (let i = 0; i < 30 && !t.h.hangs; i++) t.sim.frame({ jump: i < 9 }); assert.equal((t.h.hangs as { i: number } | null)?.i, k, `flower ${k} from ${t.h.world}, ${setting}: one hop, and he is not in it`);
   }
 });
 test('8-2, its petals, its bell and its flags: each petal in one world only; the bell is on the way; never more than two screens without a petal, but in the last dream', () => {
