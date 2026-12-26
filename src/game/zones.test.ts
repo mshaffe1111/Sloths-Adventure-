@@ -137,9 +137,9 @@ const stoneLaid = (s: StoneStage): Array<{ kind: string; x0: number; x1: number;
  * DirectLayout or Beat, and the built stage under the same name), its kind, and where it is: a level counts by it only where he can come to it. Each builder puts their own line here
  */
 type Place = { x0: number; x1: number; top: number; bottom: number };
-const NIGHT_ROWS: Readonly<Record<string, { kind: string; at(row: never): Place[] }>> = {
+const NIGHT_ROWS: Readonly<Record<string, { kind: string; /** the row's name in the layout, where it is another */ laid?: string; at(row: never): Place[] }>> = {
   sun: { kind: 'sun leaves', at: (r: SunLaid) => r.row.leaves.map((l) => { const w = l.w ?? SUN.wide; return { x0: l.x - w / 2, x1: l.x + w / 2, top: l.y, bottom: l.y }; }) }, // (8-1: the great leaves that are a floor only while the sun is on them)
-  dream: { kind: 'dream flowers', at: (r: DreamRow) => r.blooms.map((q) => ({ x0: q.x - DREAM.near, x1: q.x + DREAM.near, top: q.y, bottom: q.y + DREAM.arm + DREAM.above })) }, // (8-2: the flowers he falls asleep on and wakes at: over a bough he hops up from)
+  dream: { kind: 'dream flowers', laid: 'dreams', at: (r: DreamRow) => r.blooms.map((q) => ({ x0: q.x - DREAM.near, x1: q.x + DREAM.near, top: q.y, bottom: q.y + DREAM.arm + DREAM.above })) }, // (8-2: the flowers he falls asleep on and wakes at: over a bough he hops up from)
   homeFlowers: { kind: 'home flowers', at: (r: readonly HomeRow[]) => r.flatMap((q) => q.flowers.map((f) => ({ x0: f.x - 40, x1: f.x + 40, top: f.floor, bottom: f.floor }))) }, // (8-4: the flowers whose light brings him home)
   sleepwalk: { kind: 'sleepwalkers', at: (r: { gaps: ReadonlyArray<{ x0: number; x1: number; y: number }> }) => r.gaps.map((g) => ({ x0: g.x0, x1: g.x1, top: g.y, bottom: g.y })) }, // (8-7: the gaps he bridges)
   nightTree: { kind: 'night tree', at: (r: NightTreeLaid) => { const out: Place[] = []; for (let t: NightTreeLaid | undefined = r; t; t = t.next) if (t.row.beasts.length) for (const b of t.row.boughs) { const y = boughY(t.row, b.up); out.push({ x0: t.row.x + b.x0, x1: t.row.x + b.x1, top: y, bottom: y }); } return out; } }, // (8-8: the boughs its animals stroll on, tree after tree)
@@ -252,7 +252,7 @@ test('every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have 
       }
       if (!row) for (const lay of DIRECT_LEVELS[l.id].layouts) for (const b of lay.normal.beats) for (const k of waterKinds(b)) declared.add(k);
       if (!row && l.worldIndex === 7) for (const lay of DIRECT_LEVELS[l.id].layouts) for (const b of lay.normal.beats) for (const [r, k] of Object.entries(STONE_ROWS)) if ((b as unknown as Record<string, unknown[] | undefined>)[r]?.length) declared.add(k);
-      if (!row && l.worldIndex === 8) for (const lay of DIRECT_LEVELS[l.id].layouts) for (const from of [lay.normal, ...lay.normal.beats]) for (const [r, q] of Object.entries(NIGHT_ROWS)) if ((from as unknown as Record<string, unknown>)[r]) declared.add(q.kind);
+      if (!row && l.worldIndex === 8) for (const lay of DIRECT_LEVELS[l.id].layouts) for (const from of [lay.normal, ...lay.normal.beats]) for (const [r, q] of Object.entries(NIGHT_ROWS)) if ((from as unknown as Record<string, unknown>)[q.laid ?? r]) declared.add(q.kind);
       assert.ok(declared.size > 0, `${l.id}: its ${row ? 'kit' : 'layout'} declares no zone`);
       if (row) assert.ok((s.zones?.length ?? 0) >= zoneRecipes(l.worldIndex, l.miniIndex).length, `${l.id} is missing its zones`);
       const other = (s.zones ?? []).filter((z) => !declared.has(z.kind)).map((z) => z.kind);
