@@ -11,5 +11,5 @@
 7-1, 7-2, 7-3, 7-5, 7-6, 7-8, 7-9, 7-10, 3-9, 4-4 and 4-8: not one part asked for too early. Every place that draws them asks first whether they are in. He sees plain grey stand-ins, then the real stones
 (`stones-held-back-7-1-7-8.jpg`: 7-1 and 7-8, left before, right after). Only looked at where he starts, sideways.
 
-**The lists.** All 57 rolled levels, 40 layouts each, both settings: only 10-9 and 10-7 lacked something, the mushroom's picture. It is fetched after what the level needs to open. A picture chosen without a sheet's name of
+**The lists.** All 57 rolled levels, 40 layouts each, both settings: three lacked something, each the mushroom's picture: 10-9, 10-7 and the old 8-5. The first two are on their lists; 8-5 follows with the join of 0.10.27, unless its new level is in by then. It is fetched after what the level needs to open. A picture chosen without a sheet's name of
 its own is not seen by the tool: 1-5's leaf sign (up or down by the roll) still stands on its list by hand.
