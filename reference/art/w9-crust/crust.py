@@ -69,6 +69,40 @@ done['ledge'] = ledge(172, 92, 24, (30, 47, 38, 58, 44, 60, 40, 26), 61, 60); do
 P = Pic(44, 44); m = np.zeros(P.x.shape)
 for x, y, r in ((16, 26, 10), (28, 25, 11), (22, 16, 9.5), (32, 17, 6), (12, 18, 6)): d = np.hypot(P.x - x, P.y - y) / r; a = np.clip((1 - d) * 3.2, 0, 1); P.lay(np.array((255, 252, 246)) * (1 - .10 * np.clip((P.y - y) / r, 0, 1))[..., None], a * .92)
 done['puff'] = P; P = Pic(100, 20); P.lay((18, 12, 16), np.clip(1 - np.hypot((P.x - 50) / 48, (P.y - 10) / 9), 0, 1) ** .7 * .8); done['drop'] = P
+# (12-26, ENG-W5H's three) THE LEDGES AT THE ROADS' TURNS, 124 x 56, his feet at y 16: noon's own warm stone, flat on top and as wide as he can stand on, a little dry grass; two of them
+NOON = np.array((1.42, 1.13, .84))
+def blades(P, x, y, n, long, seed, col):
+    r = np.random.default_rng(seed)
+    for i in range(n): t = r.normal(0, .5); l = long * r.uniform(.55, 1.1); bx = x + r.uniform(-4, 4); q = [(bx - 1.1, y), (bx + math.sin(t) * l * .45 - .8, y - math.cos(t) * l * .6), (bx + math.sin(t) * l, y - math.cos(t) * l * .92), (bx + math.sin(t) * l * .45 + .8, y - math.cos(t) * l * .55), (bx + 1.1, y)]; P.lay(INK9, P.line(q, 1.5)); P.lay(np.array(col, float) * r.uniform(.8, 1.15), P.poly(q))
+for k, (lens, seed, grass) in enumerate((((17, 25, 21, 32, 24, 28, 16), 71, ((14, 5), (104, 7))), ((19, 29, 33, 22, 27, 18), 75, ((22, 7), (92, 4))))):
+    P = Pic(124, 56); cut = prisms(P, 5, 119, 17, lens, seed, dark=1.16); P.o[..., :3] = np.clip(P.o[..., :3] * NOON, 0, 255); lid(P, 5, 119, 17, cut, (226, 196, 150), 6.4); n = noise(P, 2.4, seed); P.on((190, 154, 112), np.clip(n - .7, 0, 1) * .5 * ((P.y > 11.6) & (P.y < 16.4) & (P.x > 9) & (P.x < 115)))
+    for x, m in grass: blades(P, x, 13.4, m, 9, seed + int(x), (142, 128, 74))
+    for q in ([[(30, 18), (34, 26), (31, 32)], [(84, 40), (80, 33), (85, 27)]], [[(48, 44), (52, 36), (49, 30)], [(98, 18), (94, 25), (97, 31)]])[k]: P.on((58, 36, 28), P.line(q, 1.1)); P.on((214, 176, 134), P.line([(x + 1.1, y + .3) for x, y in q], .6) * .6)
+    done['turn' + 'ab'[k]] = P
+# THE LIFT at a road's end, 104 x 92, its top's middle at 52, 7: the cold step on the head of its own post. Three points cut into the post, one over the other, and the light runs up through them ('lift-lit', 40 x 26: one of them, alight)
+UP = (43, 56, 69); peak = lambda y, w=11., h=7.5: [(52 - w, y + h), (52, y), (52 + w, y + h)]
+P = Pic(104, 92); P.lay(np.array((66, 63, 72.)), P.poly([(33, 24), (71, 24), (71, 84), (62, 89), (52, 85.5), (43, 90), (33, 85)])); hub = done['post'].o; ph, pw = hub.shape[:2]
+for y0 in (24, 84): ys = np.arange(int(y0 * P.Z), min(P.x.shape[0], int((y0 + 60) * P.Z))); src = hub[(ys - int(24 * P.Z)) % ph]; x0 = int(32 * P.Z); m = P.poly([(33, 24), (71, 24), (71, 84), (62, 89), (52, 85.5), (43, 90), (33, 85)])[ys][:, x0:x0 + pw] * src[..., 3]; P.o[ys, x0:x0 + pw, :3] = P.o[ys, x0:x0 + pw, :3] * (1 - m[..., None]) + src[..., :3] * m[..., None]
+P.lay(INK9, P.line([(33.4, 26), (33.4, 85), (43, 90), (52, 85.5), (62, 89), (70.6, 84), (70.6, 26)], 1.5))
+for y in UP: P.lay((22, 17, 24), P.line(peak(y), 4.6)); P.on((132, 126, 138), P.line([(x, y_ + 2.9) for x, y_ in peak(y)], .8) * .8)
+cut = prisms(P, 5, 99, 8, (20, 25, 22, 24, 19), 93); lid(P, 5, 99, 8, cut, (156, 150, 160), 5.8); done['lift'] = P
+P = Pic(40, 28); q = [(9, 18), (20, 10.5), (31, 18)]; g = P.line(q, 3.); P.lay((255, 214, 130), np.clip(nd.gaussian_filter(g, 4.2 * P.Z) * 2.6, 0, 1) * .75); P.lay((255, 206, 112), P.line(q, 4.4)); P.lay((255, 246, 208), P.line(q, 2.2)); done['lift-lit'] = P
+# THE TWO THAT HAVE MET, asleep, 100 x 66, their step's top at y 62: one big, one small, each its own stone, the small one's head against the big one's side
+def stone(P, cx, cy, r, turn, col, seed, corners):
+    g = np.random.default_rng(seed); at = lambda a, q: (cx + r * q * math.cos(a), cy + r * q * math.sin(a)); A = np.linspace(0, 2 * math.pi, corners + 1)[:-1] + turn + g.uniform(-.09, .09, corners); O = [at(a, g.uniform(.97, 1.03)) for a in A]; O = [(x, min(y, cy + r * .955)) for x, y in O]; inner = [at(a + math.pi / corners, .54 + g.uniform(-.05, .05)) for a in A[::2]]; I = sorted(inner, key=lambda p: math.atan2(p[1] - cy, p[0] - cx)); n = noise(P, 1.5, seed)
+    P.lay(INK9, P.poly(O, 2.)); col = np.array(col, float); hub = (np.mean([p[0] for p in I]), np.mean([p[1] for p in I]))
+    def tone(q): x, y = np.mean(q, 0); return .98 + .62 * (-.45 * (x - cx) / r - .89 * (y - cy) / r)
+    near = [min(range(len(I)), key=lambda j: math.hypot(I[j][0] - (a[0] + b[0]) / 2, I[j][1] - (a[1] + b[1]) / 2)) for a, b in zip(O, O[1:] + O[:1])]; F = [[a, b, I[j]] for a, b, j in zip(O, O[1:] + O[:1], near)] + [[O[(i + 1) % corners], I[near[i]], I[near[(i + 1) % corners]]] for i in range(corners) if near[i] != near[(i + 1) % corners]] + [I]
+    for q in F: P.lay(INK9, P.poly(q, .5))
+    for q in F: x, y = np.mean(q, 0); P.lay(col * tone(q) * (1 + .05 * n)[..., None], P.poly([(x + (u - x) * .95, y + (v - y) * .95) for u, v in q], .8))
+    P.lay(INK9, P.line(O + O[:1], 1.8)); top = min(range(corners), key=lambda i: O[i][1] + O[(i + 1) % corners][1]); P.on((226, 222, 232), P.line([O[top], O[(top + 1) % corners]], 1.3) * .8)
+def asleep(P, cx, cy, tilt, k, wide=1.):
+    c, s = math.cos(tilt), math.sin(tilt); T = lambda q: [(cx + (x * c - y * s) * k, cy + (x * s + y * c) * k) for x, y in q]; col = (212, 208, 220)
+    for e in (-1, 1):
+        x = e * 9.8 * wide; P.lay(INK9, P.line(T([(x - 6.4, -1), (x - 3.3, 2.2), (x, 3.2), (x + 3.3, 2.2), (x + 6.4, -1)]), 3.6 * k) * .7); P.lay(col, P.line(T([(x - 6.4, -1), (x - 3.3, 2.2), (x, 3.2), (x + 3.3, 2.2), (x + 6.4, -1)]), 2.3 * k)); [P.lay(col, P.line(T([(x + e * a, 1.6 - abs(a - 4) * .5), (x + e * (a + 1.5), 4.6 - abs(a - 4) * .5)]), 1.1 * k)) for a in (2.4, 4.6, 6.4)]
+P = Pic(100, 66); stone(P, 74, 40.5, 22.5, .35, (92, 84, 88), 5, 8); P.lay(INK9, np.clip(1 - np.hypot((P.x - 60) / 13, (P.y - 46) / 20), 0, 1) * .5 * P.poly([(50, 18), (97, 18), (97, 62), (50, 62)])); asleep(P, 75, 41, -.30, .84); P.lay((188, 180, 190), P.line([(74.5, 50.2), (76.8, 51.6), (79.4, 50.4)], 1.4))
+stone(P, 31, 33.6, 28.6, .12, (78, 75, 85), 12, 9); asleep(P, 33, 33, .16, 1.); P.lay((178, 174, 188), P.line([(27.5, 42.6), (30.5, 45), (34, 45.2), (36.8, 43.6)], 1.6)); [P.on(INK9, P.line(q, 1.1) * .9) for q in ([(12, 36), (16, 40), (14, 46), (19, 50)], [(84, 28), (81, 32), (84.6, 35)])]
+P.lay(INK9, P.poly([(4, 61), (96, 61), (92, 63), (8, 63)], .5) * .35); done['two'] = P
 WD = 1240; xx_ = yy_ = row = 0; o = Image.new('RGBA', (WD, 2400)); box = {}
 for n, i in sorted(((n, P.small()) for n, P in done.items()), key=lambda q: -q[1].height):
     if xx_ + i.width > WD: xx_, yy_, row = 0, yy_ + row + 4, 0

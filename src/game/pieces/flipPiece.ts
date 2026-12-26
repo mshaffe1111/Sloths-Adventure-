@@ -14,7 +14,7 @@ import { PLATE, PlateRoad } from '../plateRoad.ts';
 import { sound } from '../audio.ts';
 import { vibrate } from '../haptics.ts';
 import { trackAtlas } from '../atlasLoader.ts';
-import { inCrust, paintBoulder, paintDrop, paintLava95, paintLedge, paintNub, paintPost, paintStep95, wearCrust } from '../crustPaint.ts';
+import { inCrust, paintBoulder, paintDrop, paintLava95, paintLedge, paintLift, paintNub, paintPost, paintStep95, paintTurn, paintTwo, wearCrust } from '../crustPaint.ts';
 import { drawHeroNo, loadHeroNo } from '../heroNo.ts';
 import { BOULDER, FLIP, FlickThumb, FlipStep, FlipWall, FOOT, LIZARD, OUT, type BoulderRun, type FlipPlace, type FlipRow, type FlipSay, type LizardRun } from '../flipStep.ts';
 
@@ -272,7 +272,7 @@ export class FlipPiece implements StagePiece {
         if (u > 0) drawFlip(ctx, q.x, q.y + (1 - u) * (1 - u) * RISE.deep, w.steps[i], w.hold, host.t + i * 0.7, w.whole || (!Number.isNaN(this.over) && inCrust()), u);
       });
       // (the step he stands on carries him up; a black post grows under it)
-      if (lifts) { const u = ease(Math.min(1, lifts.t / RISE.lift)), y = lifts.y0 + (lifts.y1 - lifts.y0) * u, x = lifts.x0 + (lifts.x1 - lifts.x0) * u; post(ctx, x, y + 10, lifts.y0 + 10); drawFlip(ctx, x, y, lifts.i < 0 ? this.stone : w.steps[lifts.i], w.hold, host.t, true, 1); }
+      if (lifts) { const u = ease(Math.min(1, lifts.t / RISE.lift)), y = lifts.y0 + (lifts.y1 - lifts.y0) * u, x = lifts.x0 + (lifts.x1 - lifts.x0) * u; post(ctx, x, y + 10, lifts.y0 + 10); if (lifts.from && inCrust()) paintLift(ctx, x, y, host.t, u < 0.8); else drawFlip(ctx, x, y, lifts.i < 0 ? this.stone : w.steps[lifts.i], w.hold, host.t, true, 1); }
       // (and stays: the road down)
       else if (k < this.k || (k === this.k && k > 0)) { const n = k < this.k ? this.walls[k + 1] : null; if (n && !n.row.road) { const a = n.place(n.row.start!), y0 = Math.min(...w.row.steps.filter((q) => Math.abs(q.x - a.x) < 1).map((q) => q.y), Infinity); if (y0 < Infinity) { post(ctx, a.x, a.y + 10, y0 + 10, away(v)); } } }
       if (w.row.out && this.up[k] > 0.3) drawLedge(ctx, w.row.out.x, w.row.out.y);
@@ -282,12 +282,14 @@ export class FlipPiece implements StagePiece {
   }
   /** the plates of the roads, the lift at their end, the lizard ahead of him; and the post under each step that has carried him up from or to one */
   private drawRoads(ctx: CanvasRenderingContext2D, v: PieceHost['view'], t: number, host: PieceHost) {
+    // (the ledges at the roads' turns: thin rock of the level's that this piece draws, Floor.kit)
+    for (const q of host.platforms) if (q.art === 'kit' && q.style && q.height < 50 && q.x < v.x + v.w + 20 && q.x + q.width > v.x - 20 && q.y > v.y - 60 && q.y < v.y + v.h + 20) drawTurn(ctx, q.x, q.y, q.width, q.height);
     this.roads.forEach((r, k) => {
       if (!r || k > this.k + 1) return;
       const q = r.row, sees = (x: number, y: number) => x + 80 > v.x && x - 80 < v.x + v.w && y + 90 > v.y && y - 60 < v.y + v.h, up = this.walls[k];
       q.plates.forEach((p, i) => { if (sees(p.x, p.y)) drawFlip(ctx, p.x, p.y, r.steps[i], r.hold, t + i * 0.7, false, 1); });
       const lifting = this.lift?.from && k === this.k + 1;
-      if (q.lift && !lifting && sees(q.lift.x, q.lift.floor)) drawFlip(ctx, q.lift.x, q.lift.floor, this.stone, r.hold, t, true, 1);
+      if (q.lift && !lifting && sees(q.lift.x, q.lift.floor)) { if (inCrust()) paintLift(ctx, q.lift.x, q.lift.floor, t, true); else drawFlip(ctx, q.lift.x, q.lift.floor, this.stone, r.hold, t, true, 1); }
       if (up && q.lift && !lifting) { const s = up.row.steps[up.row.start!]; post(ctx, s.x, Math.max(s.y + 10, v.y - 60), Math.min(this.under(s.x, s.y, host), v.y + v.h + 60), away(v)); }
       if (q.from && k <= this.k + (this.walk || !this.lift ? 1 : 0) && (k <= this.k || this.walk)) { if (k) post(ctx, q.from.x, Math.max(q.from.floor + 10, v.y - 60), Math.min(this.under(q.from.x, q.from.floor, host), v.y + v.h + 60), away(v)); if (sees(q.from.x, q.from.floor)) drawFlip(ctx, q.from.x, q.from.floor, this.stone, r.hold, t, true, 1); }
       if (r.it && r.it.phase !== 'away') drawBoulder(ctx, r, q.plates, r.it, t);
@@ -365,6 +367,11 @@ function drawFlip(ctx: CanvasRenderingContext2D, x: number, y: number, s: { red:
   }
   ctx.restore();
 }
+/** a ledge at a road's turn, from x on */
+function drawTurn(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number) {
+  if (inCrust()) { paintTurn(ctx, x, y, w); return; }
+  ctx.fillStyle = LOOK.stone; ctx.fillRect(x, y, w, h); ctx.fillStyle = LOOK.light; ctx.fillRect(x, y, w, 6);
+}
 function drawLedge(ctx: CanvasRenderingContext2D, x: number, y: number) {
   if (inCrust()) { paintLedge(ctx, x, y); return; }
   ctx.fillStyle = LOOK.stone; ctx.fillRect(x - 72, y, 144, 40);
@@ -376,6 +383,8 @@ function drawBoulder(ctx: CanvasRenderingContext2D, w: Pick<FlipWall, 'every' | 
   const R = BOULDER.r, cold = it.phase === 'cold', stirs = it.nap ? 0.22 : 0.65, wakes = cold ? Math.max(0, it.t - (w.till(it) - stirs)) / stirs : 0;
   // (where it will come down: a shadow that grows)
   if (it.phase === 'drop') { const u = it.hangs ? 0.9 : Math.min(1, it.t / BOULDER.drop), q = S[it.at]; if (inCrust()) paintDrop(ctx, q.x, q.y + 1, u); else { ctx.globalAlpha = 0.25 + 0.4 * u; ctx.fillStyle = LOOK.line; ctx.beginPath(); ctx.ellipse(q.x, q.y + 3, 16 + 24 * u, 6, 0, 0, 7); ctx.fill(); ctx.globalAlpha = 1; } }
+  // (the two that have met are one picture, the first of them draws it)
+  if (it.met && cold && inCrust()) { if (it.met > 0) paintTwo(ctx, it.x, it.y, t); return; }
   let x = it.x, y = it.y, lean = 0, squash = 0;
   if (it.phase === 'sits') {
     // (it leans the way it would leap now, more and more)

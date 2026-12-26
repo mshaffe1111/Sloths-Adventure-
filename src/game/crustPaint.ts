@@ -9,26 +9,31 @@ import { drawLavaW9, drawTrembleW9, inW9, stampW9, wearW9 } from './w9Paint.ts';
 type G = CanvasRenderingContext2D;
 const AT = {
   ledge: [0, 0, 516, 276],
-  nub: [520, 0, 300, 234],
-  'ball-hot': [824, 0, 228, 228],
-  'ball-light': [0, 280, 228, 228],
-  'ball-cold': [232, 280, 228, 228],
-  hot0: [464, 280, 354, 192],
-  hot1: [822, 280, 354, 192],
-  hot2: [0, 512, 354, 192],
-  hot3: [358, 512, 354, 192],
-  post: [716, 512, 120, 180],
-  cold0: [840, 512, 312, 132],
-  cold1: [0, 708, 312, 132],
-  cold2: [316, 708, 312, 132],
-  puff: [632, 708, 132, 132],
-  root: [768, 708, 228, 102],
-  eyes: [1000, 708, 156, 102],
-  brows: [0, 844, 156, 102],
-  shut: [160, 844, 156, 102],
-  waking: [320, 844, 156, 102],
-  drop: [480, 844, 300, 60],
-  pupil: [784, 844, 30, 30],
+  lift: [520, 0, 312, 276],
+  nub: [836, 0, 300, 234],
+  'ball-hot': [0, 280, 228, 228],
+  'ball-light': [232, 280, 228, 228],
+  'ball-cold': [464, 280, 228, 228],
+  two: [696, 280, 300, 198],
+  hot0: [0, 512, 354, 192],
+  hot1: [358, 512, 354, 192],
+  hot2: [716, 512, 354, 192],
+  hot3: [0, 708, 354, 192],
+  post: [358, 708, 120, 180],
+  turna: [482, 708, 372, 168],
+  turnb: [858, 708, 372, 168],
+  cold0: [0, 904, 312, 132],
+  cold1: [316, 904, 312, 132],
+  cold2: [632, 904, 312, 132],
+  puff: [948, 904, 132, 132],
+  root: [0, 1040, 228, 102],
+  eyes: [232, 1040, 156, 102],
+  brows: [392, 1040, 156, 102],
+  shut: [552, 1040, 156, 102],
+  waking: [712, 1040, 156, 102],
+  'lift-lit': [872, 1040, 120, 84],
+  drop: [0, 1146, 300, 60],
+  pupil: [304, 1146, 30, 30],
 } as const satisfies Record<string, readonly [number, number, number, number]>;
 type Name = keyof typeof AT;
 let im: HTMLImageElement | null = null, there = false, painted = false;
@@ -69,6 +74,16 @@ export function paintPost(g: G, x: number, y0: number, y1: number, /** each piec
 }
 export const paintLedge = (g: G, x: number, y: number): void => stamp(g, 'ledge', x - 86, y - 24);
 export const paintNub = (g: G, x: number, y: number): void => stamp(g, 'nub', x - 50, y - 22);
+/** a ledge at a road's turn, from x on, so wide, its flat top at y: noon's own stone, warm and light, and dry grass on it (120 px as it is painted) */
+export function paintTurn(g: G, x: number, y: number, w: number): void { const [sx, sy, sw, sh] = AT[pick(x, y) ? 'turna' : 'turnb'], k = w / 114; g.drawImage(im!, sx, sy, sw, sh, x - 5 * k, y - 15, (sw / 3) * k, sh / 3); }
+/** THE LIFT, its top's middle at 0, 0: the step on the head of its own post, and light that runs up through the three points cut into that. `runs`: it waits for him, or carries him */
+export function paintLift(g: G, x: number, y: number, t: number, runs: boolean): void {
+  stamp(g, 'lift', x - 52, y - 7); if (!runs) return; const a = g.globalAlpha;
+  for (let i = 0; i < 3; i++) { const u = (((t * 1.15 - (2 - i) * 0.2) % 1) + 1) % 1, k = u < 0.12 ? u / 0.12 : Math.max(0, 1 - (u - 0.12) / 0.5); { g.globalAlpha = a * (0.3 + 0.7 * k); stamp(g, 'lift-lit', x - 20, y + 26 + 13 * i); } }
+  g.globalAlpha = a;
+}
+/** the two that have met: asleep, one against the other; the middle of their step's top at x, y. They breathe */
+export function paintTwo(g: G, x: number, y: number, t: number): void { const b = 1 + 0.014 * Math.sin(t * 1.5); g.save(); g.translate(x, y + 2); g.scale(2 - b, b); stamp(g, 'two', -50, -62); g.restore(); }
 /** the shadow of who comes down: `u` 0..1 how near it is */
 export function paintDrop(g: G, x: number, y: number, u: number): void { const a = g.globalAlpha, w = 40 + 52 * u; g.globalAlpha = a * (0.35 + 0.5 * u); const [sx, sy, sw, sh] = AT.drop; g.drawImage(im!, sx, sy, sw, sh, x - w / 2, y - 6, w, 12); g.globalAlpha = a; }
 /** the boulder, its middle at 0, 0: hot it turns with its way and looks where it means to go, cross; cold it sleeps; `wakes` 0..1: its cracks light again and one lid lifts */
