@@ -40,7 +40,7 @@ function grove(forks: readonly Fork[], end?: { kept: Steps; /** the last bough g
     // (no way down between the bank and the ground: a trunk under the bank's end)
     if (f.ground && trees.length > 1) floors.push({ x0: x + 35, x1: x + 69, y: y + 26, thin: Math.min(49, f.ground - 26) });
     if (f.ground && f.throws) floors.push({ x0: x + f.next[0], x1: x + f.next[0] + 34, y: y - f.next[1] + LID, thin: f.next[1] + f.ground - LID });
-    f.both?.forEach(([dx, up]) => leaves.push({ x: x + dx, y: y - up, of: trees.length - 1 }));
+    f.both?.forEach(([dx, up, w, holds]) => leaves.push({ x: x + dx, y: y - up, ...(w ? { w } : {}), ...(holds ? { holds } : {}), of: trees.length - 1 }));
     // (the vine hangs over the end of a small treetop, which is what holds it: heldUp.ts, and the lead, 12-26)
     if (f.vine) { climbs.push({ x: x + f.vine[0], top: y - f.vine[1], bottom: y - f.vine[2] }); floors.push({ x0: x + f.vine[0] - HANGS - 150, x1: x + f.vine[0] - HANGS, y: y - f.vine[1], thin: 26 }); }
     if (f.find) { find = { x: x + f.find[0], y: y - f.find[1], tree: trees.length - 1 }; floors.push({ x0: find.x - 75, x1: find.x + 75, y: find.y, thin: 26 }); }
@@ -82,7 +82,7 @@ export const FORKS: readonly Fork[] = [
   { is: 'the climb', light: 1.1, lean: 6, v: 850, on: [], up: [[60, 125, 150], [150, 250, 150], [50, 390, 150], [150, 530, 150]], next: [80, 660] },
   { is: 'still up or on, two ladders at once: right, two steps and a petal, going dark, and it throws him; left, three steps, gold', light: 0.85, lean: 6, v: 800, bare: 'first', on: [[130, 14], [135, 244]], up: [[-185, 105], [-225, 215], [-140, 320]], easy: [[-100, 80]], both: [[40, 392], [130, 525], [45, 655]], next: [90, 790] },
   { is: 'quicker', light: 0.7, lean: 6, v: 850, on: [], up: [[90, 145], [185, 360, 112, 0.5], [85, 495], [185, 710, 112, 0.5]], next: [90, 845] }, // (who is thrown on to its second leaf, or its fourth, has the time to see where he is: 0.5 s more, 12-26)
-  { is: 'near the top, two ladders once more, the other way round', light: 0.8, lean: 6, v: 950, bare: 'first', on: [[-125, 14], [-125, 244]], up: [[190, 105], [230, 215], [145, 320]], easy: [[105, 85]], both: [[-30, 397], [60, 605], [150, 735]], next: [282, 950] },
+  { is: 'near the top, two ladders once more, the other way round', light: 0.8, lean: 6, v: 800, bare: 'first', on: [[-125, 14], [-95, 244]], up: [[190, 105], [210, 215], [145, 320, 112, 0.6]], easy: [[105, 85]], both: [[20, 397, 112, 0.6], [60, 605], [150, 735]], next: [282, 950] }, // (who stays on its second high leaf is thrown on to these two: they hold 0.6 s longer, or both were shut as he came down; ENG-BOTS2, 12-26)
 ];
 /** THE WAY OUT, from the ground beyond the last leaf on [from, to, how much higher] (px): he brings the light. Its first shut leaf hangs over solid ground and is the only way up; then two flights of shut leaves, each over
  *  a long low bough: a fall costs the walk back. From the first low bough only that leaf gets him up, from the second one hop back to the bough before it */
@@ -123,7 +123,7 @@ const LEVEL: readonly Fork[] = [...WAY_IN, { is: 'a long bough: he looks back, a
 export const WAY_IN_TREES = WAY_IN.length;
 export const sunFirst = () => grove([BOTH, { ...SHUTS, light: -0.4 }]);
 export const sunAll = (s: Setting = 'normal') => grove(FORKS, END, s);
-const END = { bough: 440, sun: 350, kept: [[565, 10], [730, 45], [895, 20], [1060, 60], [1225, 25]] as Steps, land: 1340 };
+const END = { bough: 440, sun: 350, /* (one running hop apart, from edge to leaf: whoever never lifts the thumb comes down on each; SCOUT-W6, 12-26) */ kept: [[610, 10], [835, 40], [1060, 20], [1285, 50], [1510, 25]] as Steps, land: 1620 };
 export const sunLevel = (s: Setting = 'normal') => grove(LEVEL, { ...END, out: true }, s, FLOOR + 1290, START);
 export const sunLayout = (what: SunToy = 'all', s: Setting = 'normal'): DirectLayout => (what === 'first' ? sunFirst() : what === 'level' ? sunLevel(s) : sunAll(s)).layout;
 export const sunToyLayout = (s: Setting): DirectLayout => sunLayout('all', s);

@@ -215,3 +215,16 @@ The 9.4 s stand at middle v3 (x 24316, w1-log-stair-test) was not the pit rule. 
 rescued): 164e4cf8 50 stops in 30 of 40 runs (46 at an open drop); now 2 stops in 2 runs (v2 w1-root-stair-fork, v16
 w1-twin-mushroom-fork). Stills of the v16 stop: `middle-v16-stuck-sideways.jpg`, `-upright.jpg` (x 20873, 9.6 s, a mossy block in a
 144 px dip under a ledge with a mushroom, the floor mushroom ahead). The attempt-1 stills of the v3 stand are kept: `middle-v3-stuck-*.jpg`.
+
+## What a bot's count cannot see (the lead, 12-25)
+
+**A count is not done until the same thing has been looked at on the built page, by touch, upright and sideways.** A bot plays the engine; what the child sees
+is put on the screen by the page, with a clock and a queue of its own. Paid for on 12-25, with Dot's help for who keeps falling
+(reference/qa-reports/ENG-BOTS2/unseen-help/README.md): the count said 219 of 235 help lines were seen, and three levels on the page showed two faults it had
+not: "The water's rising!" stood in front of the help through three lost lives (2-8), and a card counted as unread for 21 s because Dot's clock stands
+still while he blinks (4-4). So:
+
+1. Count first, to find where. Take the worst three places of the count, not the nicest.
+2. Play those on the built page, both ways up, and write down what stood on the screen, when, and at which fall.
+3. What the page shows and the count does not is a hole in the count: put it into the count or its test, and count again.
+4. Report the two apart: "counted" and "seen on the page".

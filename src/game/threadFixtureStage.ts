@@ -642,6 +642,8 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
 /** may this build open this toy: every one in a DEV build, a `qa` one in the test link's build too; none in the shipped game */
 const opens = (t: { qa?: true } | undefined): boolean => !!t && (devBuild() || (!!t.qa && qaBuild()));
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
+/** every toy's number (toyNumbers.test.ts: none twice) */
+export const toyNumbers = (): string[] => Object.values(TOYS).map((t) => t.id);
 /** a toy's layout by its id, or null (heldThumb.test.ts plays every one; ENG-W5D) */
 export const toyLayoutOf = (id: string): ((s: Setting) => DirectLayout) | null => toyOf(id)?.layout ?? null;
 

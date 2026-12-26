@@ -1,4 +1,5 @@
 /** pieces/babiesPiece — his turn to throw (8-3's end, in gray, ENG-W5E; babies.ts has the rule), on the piece hook. His thumbs say the same two things as in the monkeys' hands. No stage id, world number or x of its own. */
+import { LongHold } from './longHold.ts';
 import { FONT_UI } from '../fonts.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
@@ -24,6 +25,7 @@ export class BabiesPiece implements StagePiece {
   open = 1;
   /** she sees it could be now */
   asks = false;
+  private readonly longHold = new LongHold();
   phase = 0;
   lean = 0;
   readonly log: BabyLog[] = [];
@@ -89,6 +91,8 @@ export class BabiesPiece implements StagePiece {
     if (this.row.level) { const say = this.part === 'wait' && Math.abs(host.player.x - this.row.x) > 420 ? null : this.says; if (say && say !== this.spoke) host.say?.(say); this.spoke = say; }
     const p = host.player, r = this.row, t = host.t, thumb = host.held ?? { steer: 0, jump: false }, flick = thumb.jump && !this.wasDown;
     this.wasDown = thumb.jump; this.thumb = thumb.steer;
+    // (his turn: who has one in his hands and throws nobody is told as well; every flick throws here, so none goes nowhere. Not by the last one, who holds on)
+    if (this.row.level) this.longHold.step(dt, host, this.part === 'throws' && !this.last ? 'turn' : null, this.log.reduce((n, q) => n + (q.what === 'throw' ? 1 : 0), 0), false);
     this.since += dt;
     if (this.part === 'wait') {
       // (standing under it, or over in a leap: nobody gets past his own turn)

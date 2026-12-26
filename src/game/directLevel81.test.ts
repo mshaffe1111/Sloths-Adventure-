@@ -7,12 +7,15 @@ import { setDifficulty } from './difficulty.ts';
 import { sunPaintLayout } from './direct/sunHarness.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { LEVEL_81, WALK_81 } from './direct/level81.ts';
-import type { SunPiece } from './pieces/sunPiece.ts';
+import { LAMP_LINE, THROW_LINE, type SunPiece } from './pieces/sunPiece.ts';
+type TipsLine = NonNullable<ReturnType<typeof engineGuideLine>>;
 import { RealPlay } from './realPlay.ts';
 import type { StageStats } from './badges.ts';
 import { clearFlag, flagFor } from './flagResume.ts';
 import { asNativeApp, run, step } from './saveEngineHarness.ts';
 import { stageBackdropStem } from './stageBackdrops.ts';
+import { engineGuideLine } from './dotLines.ts';
+import { helpAllows } from './dotGuideHelp.ts';
 import { hurtLine, stageLine, waysideApplies } from './wayside.ts';
 
 const BOTH = ['normal', 'easy'] as const;
@@ -81,4 +84,16 @@ test('no card may lie on a leaf he has yet to choose from, nor on its petal: the
   const out: Array<{ x0: number; y0: number; x1: number; y1: number }> = []; P.guideWants(out); const ahead = P.sun.leaves.filter((l) => l.row.of === i && l.is !== 'shut'); assert.ok(ahead.length >= 3);
   for (const l of ahead) assert.ok(out.some((b) => b.x0 < l.row.x - 40 && b.x1 > l.row.x + 40 && b.y0 <= l.row.y - (l.row.petal ? 70 : 10) && b.y1 > l.row.y), `the leaf ${Math.round(l.row.x - T[i].x)} along`);
   assert.ok(out.every((b) => b.x1 > r.p.x - 60));
+});
+test('Dot\'s help is heard on Normal too, whose own setting lets only a struggle through: at the throw\'s lesson, in the tower, and at night (SCOUT-W6, 12-26: three lines nobody on Normal ever got)', () => {
+  /** he is put on tree `i` (or on the way out), and `plays`; every line the piece sends for help meanwhile, as the card gets it */
+  const heard = (plays: (q: ReturnType<typeof open>, T: SunPiece['sun']['row']['trees']) => void): TipsLine[] => {
+    const q = open('normal'), out: TipsLine[] = [], cb = q.e.callbacks as unknown as { onGuide?: (text: string, s: number, passed?: boolean, o?: object) => void }, was = cb.onGuide;
+    cb.onGuide = (text, s, passed, o = {}) => { was?.(text, s, passed, o); const l = text && !passed && (o as { lost?: unknown }).lost ? engineGuideLine(text, '8-1', { dot: true, ms: s * 1000, ...o }) : null; if (l) out.push(l); };
+    plays(q, q.P.sun.row.trees); return out;
+  };
+  const lesson = heard(({ r, P }, T) => { const k = T.findIndex((t) => t.throws); P.sun.reach(k); r.p.x = T[k].x + 330; r.p.y = T[k].ground!; for (let t = 0; t < 300; t++) r.frame({ right: true, press: t % 36 === 20, jump: t % 36 >= 20 && t % 36 < 32 }); });
+  const tower = heard(({ r, P }, T) => { const k = T.findIndex((t, i) => !!t.lean && P.sun.row.leaves.some((l, n) => l.of === i && P.sun.needs(n))), n = P.sun.row.leaves.findIndex((l, i) => l.of === k && P.sun.needs(i)), L = P.sun.row.leaves[n]; P.sun.reach(k); for (let i = 0; i < 4; i++) { P.sun.again(); Object.assign(r.p, { x: L.x, y: L.y, vx: 0, vy: 0 }); for (let t = 0; t < 4; t++) r.frame({}); for (let t = 0; t < 110; t++) r.frame({ press: t === 0, jump: t < 8, left: t > 4 }); } });
+  const night = heard(({ r, P }, T) => { const O = P.sun.row.last!.out!, up = P.sun.row.leaves.findIndex((l) => l.lamp && l.x > O.boughs[0].x1), L = P.sun.row.leaves[up]; P.sun.reach(T.length - 1); P.sun.last!.out = 5; P.sun.last!.at = P.sun.last!.n; Object.assign(r.p, { x: O.boughs[0].x0 + 60, y: O.boughs[0].y, vx: 0, vy: 0 }); for (let i = 0; i < 3; i++) { for (let t = 0; t < 40; t++) r.frame({}); Object.assign(P.sun.leaves[up], { is: 'open', t: 0 }); Object.assign(r.p, { x: L.x, y: L.y, vx: 0, vy: 0 }); for (let t = 0; t < 4; t++) r.frame({}); for (let t = 0; t < 60; t++) r.frame({ right: t < 20 }); } });
+  for (const [where, lines, text] of [['the lesson', lesson, THROW_LINE.text], ['the tower', tower, THROW_LINE.text], ['the night', night, LAMP_LINE.text]] as const) { const l = lines.find((q) => q.text === text); assert.ok(l, `${where}: she says it`); assert.ok(helpAllows(l, 'reminders', new Set()), `${where}: and Normal lets it through`); assert.ok(!helpAllows({ ...l, help: undefined }, 'reminders', new Set()), 'planted: not known for help, it is dropped'); }
 });

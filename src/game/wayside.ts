@@ -281,8 +281,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
       2: dot('start', 'I had a joke saved for you in the mangrove. Three days of flying and it\'s gone. It had a bird in it.'),
       // (at the shut gate the second time: at the start he has no jar yet; the lead, 12-25)
       4: pokeyOn('home:gate', 'Turns out I\'m brave exactly as far as the jar reaches.'),
-      // (Dot and Flicker: she bosses, he holds his ground; STORY-REVIEW-2026-10-27.md item 9, word for word)
-      3: talk(dot('start', 'Flicker, go see if that branch is safe.'), ['Flicker', 'You\'re faster.'], ['Dot', 'I\'m resting.'], ['Flicker', 'You\'re hovering.']),
+      // (3: none. 8-3 is hand-made, direct/level83.ts, and Flicker is not on it: his answers in the joke of old were never said, SCOUT-W6; the lead, 12-26)
       5: pokey('start', 'I tell myself, "Next branch, then the one after." That\'s all a long way is.'),
       // (the lead, 12-25: whispered on the walk in; and then she keeps her word, not one line in the air)
       6: dot('start', 'Shh. They\'re all asleep. I won\'t say another word till the ground.'),

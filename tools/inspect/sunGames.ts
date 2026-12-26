@@ -105,6 +105,17 @@ export function sunRuns(every = 24, setting: 'normal' | 'easy' = 'normal') {
   }
   return { home: t < 3600, t: t / 30, back, stops, leaf: (open - at) / 30, seen: Math.abs(first.row.x - (O.boughs[0].x0 - 20)) < 120 };
 }
+/** the last bough and the bird's leaves, by the same thumb: it pushes right all the time, hops at each edge (`early`: so far before it, px) and where something stops him. How often he falls before he is over, and is held in the last sun */
+export function sunRunsOn(early = 20, setting: 'normal' | 'easy' = 'normal') {
+  const r = chairToy(SUN_TOY, (s) => sunLayout('level', s), setting), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'sun') as unknown as SunPiece, L = P.sun.row.last!, T = P.sun.row.trees.at(-1)!, n = (w: string) => P.log.filter((q) => q.what === w).length;
+  const plats = r.stage.platforms as Array<{ x: number; y: number; width: number; broken?: boolean }>; P.sun.reach(P.sun.row.trees.length - 1); r.p.x = T.x; r.p.y = T.y; r.p.vx = r.p.vy = 0; let t = 0, air = 0, wait = 0, held = 0, before = 0, lost = 0;
+  for (; t < 90 * 30 && !(r.p.grounded && r.p.x > L.land + 60); t++) {
+    if (r.p.grounded) air = 0; else air++; const on = plats.find((q) => !q.broken && Math.abs(q.y - r.p.y) < 3 && r.p.x >= q.x - 8 && r.p.x <= q.x + q.width + 8), edge = !!on && !plats.some((q) => !q.broken && Math.abs(q.y - r.p.y) < 3 && r.p.x + early >= q.x && r.p.x + early <= q.x + q.width);
+    const hop = r.p.grounded && wait <= 0 && edge; wait = hop ? 6 : wait - 1; /* (put back, he pushes anew) */ if (n('falls') > lost) { lost = n('falls'); for (let k = 0; k < 6; k++) r.frame({}); }
+    r.frame({ right: true, press: hop, jump: hop || (air > 0 && air < 14) }); if (P.holdsHim()) held++; if (!n('holds')) before = n('falls');
+  }
+  return { over: t < 2700, t: t / 30, falls: n('falls'), before, held: held / 30 };
+}
 /** he only hops, up and down on his first bough, for 40 s: does it get dark, and light again */
 export function sunHop() {
   const r = chairToy(SUN_TOY, () => sunLayout('all'), 'normal'), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'sun') as unknown as SunPiece; let dark = false, light = false;

@@ -1,5 +1,5 @@
 /**
- * HOW NEAR DO YOU LET HER COME? GRAY (8-10's round one; monarch.ts, pieces/monarchPiece.ts; DIRECT-65): `window.__play('8-70')`, `?fixture=monarch`, or its own page (tools/testlink/build.py
+ * HOW NEAR DO YOU LET HER COME? GRAY (8-10's round one; monarch.ts, pieces/monarchPiece.ts; DIRECT-65): `window.__play('8-73')`, `?fixture=monarch`, or its own page (tools/testlink/build.py
  * --toy w810); in no world's list. A toy HARNESS (generalitycheck.ts exempts *Harness.ts).
  *   ROUND TWO, `monarchTwoLayout` ('8-71', `?fixture=monarch2`): a drop, three places over it, two flowers to each; what lies between them is only there in the dream (8-2's piece, dream.ts).
  *   ROUND ONE: one long floor of branches between two trunks; over it a bough in three parts, and over that one more. Up to the first by three steps in each gap, and down again through it. A perch every 105 px
@@ -9,7 +9,7 @@ import type { DreamRow } from '../dream.ts';
 import type { MonarchRow } from '../monarch.ts';
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 
-export const MONARCH_TOY = '8-70';
+export const MONARCH_TOY = '8-73';
 const F = 1400, W = 2960, THICK = 24, /** the lower bough's top, and the upper one's */ A = F - 236, B = A - 236;
 /** the gaps in the lower bough, each with three low steps going up outward, each as long as a running hop: from the middle he takes them hop, hop, hop, with one thumb (played by finger: at 86 and at 130 px long he flew over them) */
 const GAPS = [[480, 1080], [1880, 2480]] as const, STEPS = [[6, 206, 59], [198, 402, 118], [394, 596, 177]] as const;

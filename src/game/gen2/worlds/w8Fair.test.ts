@@ -6,10 +6,12 @@ import '../../headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generateAllLevels } from '../../worldsData.ts';
+import { rolledSample } from '../../rolledSample.ts';
 import { buildGen2ForGame } from '../game.ts';
 import { TRUNK_ID, TRUNK_UNDER } from './w8.ts';
 
-const cfg = generateAllLevels().find((c) => c.id === '8-5')!;
+// (and 8-5 is laid by hand since 12-26 as well: its old roll, as long as there is a roller)
+const id = rolledSample('8-5'), cfg = generateAllLevels().find((c) => c.id === id)!;
 const rolls = (difficulty: 'normal' | 'easy') => Array.from({ length: 16 }, (_, v) => buildGen2ForGame(cfg, difficulty, v));
 
 test('8-5: no fungus step floats over the void: each stands on a trunk to the ground', () => {
