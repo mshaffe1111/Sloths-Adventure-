@@ -8,7 +8,7 @@ import { CROWN, UNDER, trunksOf, underCrown } from './crownArt.ts';
 import { GREAT_LEAF, growLeaves, leafCell } from './greatLeafArt.ts';
 import { LAMP_LINE, NIGHT, THROW_LINE, type SunPiece } from './pieces/sunPiece.ts';
 import { Carried, LastSun, Sun, SUN, sunFaults, type SunRow } from './sunLeaves.ts';
-import { sunAfterFall, sunFind, sunHop, sunOldThumb, sunOut, sunPlay, sunStand, sunStepBack, sunThrow, sunUnknowing, sunVine, sunRuns, sunRunsOn, sunStays } from '../../tools/inspect/sunGames.ts';
+import { sunAfterFall, sunFind, sunHop, sunOldThumb, sunOut, sunPlay, sunStand, sunStepBack, sunThrow, sunUnknowing, sunVine, sunRuns, sunRunsOn, sunSlow, sunStays } from '../../tools/inspect/sunGames.ts';
 
 const row: SunRow = { floor: 1000, trees: [{ x: 100, y: 1000, edge: 200 }, { x: 900, y: 1000, edge: 690 }], leaves: [{ x: 300, y: 1000, way: 'on' }, { x: 300, y: 800, way: 'up' }, { x: 600, y: 1000, way: 'on' }] };
 const run = (s: Sun, secs: number, thumb = true, over = -1) => { for (let i = 0; i < Math.round(secs * 30); i++) s.step(1 / 30, thumb, over, true); };
@@ -207,6 +207,16 @@ test('who only ever runs is over the last bough and the bird\'s leaves after two
 });
 test('whoever does as Dot tells him is thrown: every leaf from the first fork on, that is open when he comes to it, folds under him who stays, within 4 s; and the shadow is back at its place on the next tree when he has looked (ENG-BOTS2: four never did)', () => {
   let asked = 0; for (const s of ['normal', 'easy'] as const) { const row = sunLevel(s).row; row.leaves.forEach((l, i) => { if (l.of === undefined || l.of <= WAY_IN_TREES) return; const q = sunStays(i, s); if (Number.isNaN(q.s)) return; asked++; assert.ok(q.s < 4, `${s}, tree ${l.of}, ${l.way ?? 'both'} ${l.x - row.trees[l.of].x}: ${q.s} s`); if (!row.trees[l.of + 1].lean) assert.ok(q.after < 90, `${s}, tree ${l.of}: ${q.after} px past it`); }); } assert.ok(asked > 80, `${asked}`);
+});
+test('the golden tree: a slow thumb that does as Dot says is up each of its trees at the third try at the latest: on Easy 0.3 to 0.7 s after it sees the leaf shake, on Normal 0.5; planted: with the old shake and the old patience it was not (READ-2 and ENG-BOTS2)', () => {
+  const T = sunLevel().row.trees, up = T.flatMap((t, k) => (t.lean ? [k] : [])); assert.equal(up.length, 4);
+  for (const [s, lates] of [['easy', [0.3, 0.5, 0.7]], ['normal', [0.3, 0.5]]] as const) for (const late of lates) for (const k of up) for (const lean of [-20, 0, 20]) { const q = sunSlow(k, late, s, lean); assert.ok(q.up && q.falls <= 2, `${s}, tree ${k}, ${late} s, ${lean}: ${JSON.stringify(q)}`); }
+  const W = SUN as unknown as { climb: number; often: { fell: number } }, was = [W.climb, W.often.fell]; W.climb = 0; W.often.fell = 5; try { assert.ok(up.some((k) => { const q = sunSlow(k, 0.5, 'normal'); return !q.up || q.falls > 4; })); } finally { [W.climb, W.often.fell] = was; }
+  const n = sunLevel().row, e = sunLevel('easy').row, i = n.leaves.findIndex((l) => l.of === up[0]), j = e.leaves.findIndex((l) => l.of === up[0]); assert.ok(new Sun(n).climbs(i) && !new Sun(n).climbs(0)); assert.ok(Math.abs(new Sun(e).trembles(e.leaves[j]) - new Sun(n).trembles(n.leaves[i]) - 0.3) < 1e-9, 'and longer yet on Easy');
+});
+test('from the throw\'s lesson to the hollow (trees 9 to 15) every leaf shakes at least 0.6 s longer on Easy; at the drop and the crown (12 and 14) who waits half a second after the shake is over at the second try at the latest, their leaves shake that much longer; on Normal nothing has moved', () => {
+  const row = sunLevel('easy').row, n = sunLevel().row, slow = [9, 10, 11, 12, 13, 14, 15]; for (const k of slow) { assert.ok(!row.trees[k].lean && row.leaves.filter((l) => l.of === k).every((l) => (l.holds ?? 0) >= 0.6), `tree ${k}`); assert.ok(n.leaves.filter((l) => l.of === k).every((l) => !l.holds || (k === 15 && l.holds === 0.8) || (k === 10 && l.holds === 0.5))); }
+  for (const k of [12, 14]) for (const lean of [-20, 0, 20]) { const q = sunSlow(k, 0.5, 'easy', lean); assert.ok(q.up && q.falls <= 1, `tree ${k}, ${lean}: ${JSON.stringify(q)}`); }
 });
 test('who runs past the leaf of the throw\'s lesson and only hops at the trunk behind it hears Dot too, after three hops (SCOUT-W6: 60 s and not a word)', () => {
   const r = chairToy(SUN_PAINT_TOY, sunPaintLayout, 'normal'), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'sun') as unknown as SunPiece, T = P.sun.row.trees, k = T.findIndex((t) => t.throws); P.sun.reach(k); r.p.x = T[k].x + 330; r.p.y = T[k].ground!; let t = 0;

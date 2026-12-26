@@ -408,7 +408,7 @@ function candidates(stage: EntryStage, rec: PlayRecord, f: FirstClear, names: En
   const fd = f.fd.map((id) => names.find(id)).filter((x): x is string => !!x);
   for (const kind of RECORD_ORDER) {
     const add = (v: Record<string, string | number> = {}) => out.push({ kind, v, salt: '' });
-    if (kind === 'clean' && f.ll === 0 && f.hl === 0) add();
+    if (kind === 'clean' && f.ll === 0 && f.hl === 0 && !f.ff) add(); // (`ff`: 8-1 takes nothing for a fall, and he had fallen: "Not one fall" was not true)
     else if (kind === 'manyFalls' && f.ll >= 3) add({ n: num(f.ll) });
     else if (kind === 'fewFalls' && f.ll >= 1 && f.ll <= 2) add({ n: times(f.ll) });
     else if (kind === 'find' && fd.length) add({ x: `“${fd[0]}”` });
@@ -537,7 +537,7 @@ export function worldReview(
     stats.flowerTotal += f.ft;
     if (f.t > 0 && (!fastest || f.t < fastest.t)) fastest = { name: l.name, t: f.t };
     if (f.ft > 0 && (!flowers || f.fl / f.ft > flowers.f / flowers.ft)) flowers = { name: l.name, f: f.fl, ft: f.ft };
-    if (f.ll === 0 && f.hl === 0) clean.push(l.name);
+    if (f.ll === 0 && f.hl === 0 && !f.ff) clean.push(l.name);
   }
   // the time, falls and petal totals stand beside "cleared/total stages": shown only when every cleared stage has its record (a save
   // from before the records began has some stages without one), or they would be the totals of a few stages read as the world's
