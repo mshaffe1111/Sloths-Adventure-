@@ -1,0 +1,85 @@
+diff --git a/src/game/wayMovers.test.ts b/src/game/wayMovers.test.ts
+index a64f69ed26..c6c41c8ff6 100644
+--- a/src/game/wayMovers.test.ts
++++ b/src/game/wayMovers.test.ts
+@@ -67,3 +67,8 @@ test('the night tree (8-8): by the three doors an ear going up while he moves, a
+   assert.deepEqual([now(doors(0, -1, { gifts: [9, 1, -1] })), now(doors(0, -1, { gifts: [9, 5, -1] }))], ['watch', null]);
+   const tree = (calm: number) => ({ kind: 'nightTree', doors: null, tree: { calm } }); assert.deepEqual([walks(tree(-1)), now(tree(-1)), now(tree(0.5))], [null, null, 'watch']);
+ });
++test('the last sun (8-1): he stands still in the last light, that is the deed; it goes out and the star comes, he watches; beside it, walking through it, or with a leaf held open for him: nothing', () => {
++  const sun = (stood: number, out = -1, at = -1) => ({ kind: 'sun', sun: { last: { stood, out, at } } });
++  assert.deepEqual([now(sun(0)), now(sun(0.3)), now(sun(0.3), 1), now(sun(0.9, 0)), now(sun(0.9, 1.9)), now(sun(0.9, 2, 0)), now(sun(0.9, 30, 5))], [null, 'deed', null, 'watch', 'watch', null, null]);
++  assert.equal(now({ kind: 'sun', sun: {} }), null, 'a row of leaves with no end is nothing by itself');
++});
+diff --git a/tools/difficulty/lightHand.ts b/tools/difficulty/lightHand.ts
+new file mode 100644
+index 0000000000..17908f28e5
+--- /dev/null
++++ b/tools/difficulty/lightHand.ts
+@@ -0,0 +1,19 @@
++/**
++ * 8-1 PLAYED WHOLE BY ITS BUILDER'S OWN HAND (tools/inspect/sunHand.ts, ENG-W5T), in the bare engine: for whoever asks how long the level is (tools/inspect/wayHands.ts: handMadePace.test.ts,
++ * stageQuality.test.ts). It reads the leaves as the screen showed them a moment ago, takes the low way where he will make it and the high one where he will not, and goes out by the lamps.
++ * By real touches on the page: tools/inspect/sunTouch.mjs
++ */
++import { chairToy } from '../../src/game/direct/chairsToy.ts';
++import type { Setting } from '../../src/game/direct/lay.ts';
++import { SUN_PAINT_TOY, sunPaintLayout } from '../../src/game/direct/sunHarness.ts';
++import type { SunPiece } from '../../src/game/pieces/sunPiece.ts';
++import { SunHand } from '../inspect/sunHand.ts';
++
++/** how old what he sees is, and how long he looks on a leaf before he hops on (steps of 1/30 s): he knows the way; an ordinary child */
++export const LOOKS81 = { quick: { late: 6, looks: 0 }, typical: { late: 12, looks: 12 } } as const;
++export function playLight(s: Setting, who: keyof typeof LOOKS81, seed = 1): { out: boolean; at: string } {
++  const r = chairToy(SUN_PAINT_TOY, (q) => sunPaintLayout(q), s), e = r.e as unknown as { exitOn: boolean; pieces: Array<{ kind: string }> }, P = e.pieces.find((q) => q.kind === 'sun') as unknown as SunPiece;
++  const h = new SunHand(P, LOOKS81[who].late, 'read', seed, false, LOOKS81[who].looks), door = P.sun.row.last?.out?.door.x ?? Infinity, there = () => r.p.grounded && r.p.x > door - 30;
++  for (let t = 0; t < 420 * 30 && !e.exitOn && !there(); t++) r.frame(h.pad(r.p as never));
++  return { out: e.exitOn || there(), at: `x ${Math.round(r.p.x)}, y ${Math.round(r.p.y)}, tree ${P.sun.tree}, ${P.log.filter((q) => q.what === 'falls').length} falls` };
++}
+diff --git a/tools/inspect/sunHand.ts b/tools/inspect/sunHand.ts
+index 6015a15288..e7ba040ecf 100644
+--- a/tools/inspect/sunHand.ts
++++ b/tools/inspect/sunHand.ts
+@@ -57,7 +57,7 @@ export class SunHand {
+       const i = L.findIndex((l, n) => Math.abs(l.x - p.x) < this.leaf(n).half + 20 && Math.abs(l.y - p.y) < 6), t = S.row.trees.findIndex((q, n) => p.x > (n ? q.x - 100 : -1e9) && p.x < q.x + (q.w ?? 150) / 2 + 20 && Math.abs(q.y - p.y) < 6);
+       const last = S.row.last && S.tree === S.row.trees.length - 1 ? S.row.last : null;
+       if (last && p.x >= last.land) return this.wayOut(p, seen);
+-      const here = i >= 0 ? this.leaf(i) : last && p.x < last.land ? { x: last.x, y: S.row.trees[S.tree].y, half: 90, leaf: -1, tree: S.tree } : t >= 0 ? this.bough(t) : null;
++      const here = i >= 0 ? this.leaf(i) : last && p.x < last.land ? { x: last.x, y: S.row.trees[S.tree].y, half: 90, leaf: -1, tree: S.tree } : t >= 0 ? this.bough(t) : /* (down on the hollow trunk's own floor: up again from where he stands; ENG-BOTS2) */ S.row.trees[S.tree].rest && Math.abs(p.y - S.row.trees[S.tree].y) < 8 ? this.bough(S.tree) : null;
+       if (i !== this.on) { this.on = i; if (i >= 0 && this.looks) this.wait = this.looks; }
+       if (!here) { // on the ground under it all: on to the next bough, and up
+         const own = this.bough(S.tree); if (S.tree && S.row.trees[S.tree - 1].ground && p.x > own.x - 80 && p.y > own.y + 20) { if (p.x > own.x + 50) return { left: true }; this.to = own; this.off = 0; this.held = 1; this.wasOn = false; this.fell = true; return { press: true, jump: true }; } // (he leapt at a shut leaf: back up, and the other way)
+diff --git a/tools/inspect/wayHands.ts b/tools/inspect/wayHands.ts
+index 418fb041a7..abe3a5fbf5 100644
+--- a/tools/inspect/wayHands.ts
++++ b/tools/inspect/wayHands.ts
+@@ -28,6 +28,7 @@ import { playRoad } from '../difficulty/road71Hand.ts';
+ import { playSleep } from '../difficulty/sleepWalkHand.ts';
+ 
+ import { playTree } from '../difficulty/nightTreeHand.ts';
++import { playLight } from '../difficulty/lightHand.ts';
+ 
+ export type Pace2 = 'quick' | 'typical';
+ /** he is at the door, or where he was when he stopped */
+@@ -51,6 +52,7 @@ export const WAY_HANDS: Readonly<Record<string, (setting: Setting, w: Pace2, see
+   '7-7': (s, w, n) => { const q = playHeavy(s, who(w), n); return { out: q.done, at: q.log.join('; ') }; },
+   '7-9': (s, w, n) => { const q = play79(s, who(w), n); return { out: q.done, at: q.at }; },
+   '7-10': (s, w, n) => { const q = fightPlay(w === 'quick' ? 'knows it' : 'ordinary', s, n); return { out: q.home, at: q.at }; },
++  '8-1': playLight, // (ENG-W5T's hand)
+   '8-7': playSleep, // (ENG-W6HERD's hand)
+   '8-8': playTree, // (ENG-W6LIGHTS's hand)
+ };
+diff --git a/tools/inspect/wayMovers.ts b/tools/inspect/wayMovers.ts
+index 167948f39b..69934bf5bf 100644
+--- a/tools/inspect/wayMovers.ts
++++ b/tools/inspect/wayMovers.ts
+@@ -65,6 +65,9 @@ const OF: Record<string, (q: never, p: Him, dir: number, on: number) => Stir> =
+     if (t.stare || own.some((s) => s.eye >= 0 || (s.ear > STIRS.hears && Math.abs(p.vx) > 40))) return 'deed';
+     return t.gifts[t.at] >= 0 && t.gifts[t.at] < STIRS.gift ? 'watch' : null;
+   },
++  // the last sun of 8-1 (sunLeaves.ts LastSun; ENG-W5T): he stands still in the last patch of light till it goes out: holding still is the deed, as it is under the basket's ears; then it goes out, the star
++  // comes and somebody goes to hold the first leaf: that he has set going. Beside the patch, with his thumb down, or with a leaf held open for him, standing there is nothing; and so is every other leaf
++  sun: (q: { sun: { last?: { stood: number; out: number; at: number } } }, _p, dir) => { const l = q.sun.last; return !l ? null : l.out < 0 ? (l.stood > 0 && !dir ? 'deed' : null) : l.at < 0 ? 'watch' : null; },
+   // a carving, before it begins for him and after it is done
+   picture: (q: { run?: unknown }) => (q.run ? 'watch' : null),
+ };
