@@ -473,12 +473,12 @@ export class DreamPiece implements StagePiece {
     }
   }
   /** in paint, and the paint is there */
-  private paint(): boolean { return !!this.row.painted && art.painted(); }
+  private paint(): boolean { return !!this.row.painted && art.painted(!!this.row.bare); }
   /** how far up a stem goes that hangs over (x, y): into the rock over it, or out of the picture */
   private roof(all: readonly Bough[], x: number, y: number, top: number): number { return all.reduce((m, o) => (o[3] !== undefined && x > o[0] && x < o[0] + o[2] && o[1] + o[3] < y ? Math.max(m, o[1] + o[3] - 6) : m), top - 30); }
   private inPaint(c: Ctx, host: PieceHost, w: 'awake' | 'dream') {
     const v = host.view, r = this.row, seen = (q: Bough) => q[0] < v.x + v.w + 80 && q[0] + q[2] > v.x - 80 && q[1] < v.y + v.h + 80 && q[1] + (q[3] ?? 90) > v.y - 60, O = w === 'awake' ? 'dream' : 'awake', all = [...r.both, ...r[w]];
-    art.sky(c, v, host.t, w, r.mist, this.wakings, host.t - this.wokeAt);
+    art.sky(c, v, host.t, w, r.mist, this.wakings, host.t - this.wokeAt, r.bare);
     for (const q of r.trunks ?? []) art.tree(c, v, q, w, r.bare);
     if (w === 'dream') art.cloudBefore(c, v, host.t);
     for (const q of all) if (q[3] !== undefined && seen(q)) art.thick(c, v, q, all, w, r.bare);

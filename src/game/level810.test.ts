@@ -2,6 +2,7 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { chairToy } from './direct/chairsToy.ts';
 import { BOSS_DOT_LINE, bossSpeaker } from '../components/BossCards.tsx';
 import { storyBefore } from '../components/screenFlow.ts';
@@ -153,4 +154,9 @@ test('the last picture: her book turns all her pages once, in 6 to 8 s, by itsel
   const o = open(); for (const r of [0, 1]) { o.q.now.book = 0; wins(o); assert.equal(o.q.round, r + 1); }
   const run = (tap: boolean) => { const q = o.q.now; q.m.mode = 'won'; q.m.perch ??= q.m.row.perches[0]; q.book = 0; (q as unknown as { over: number }).over = 0; let n = 0; for (; (q as unknown as { over: number }).over === 0 && n < 900; n++) { if (tap && n % 6 === 0) q.takesTap(); o.sim.frame({}); } return n / 30; };
   const slow = run(false), quick = run(true); assert.ok(slow > 6.5 && slow < 8 && quick > 1.4 && quick < slow - 2, `${slow} ${quick}`); assert.equal(o.e.fightWon, false);
+});
+test('her night is World 8\'s own (w8night), not the moonrise 8-2 plays before: one paints both, and joined they changed places (12-26)', () => {
+  const { files, levels } = JSON.parse(readFileSync(new URL('./stageFiles.json', import.meta.url), 'utf8')) as { files: string[]; levels: Record<string, number[][]> }, skies = (id: string) => [...new Set(levels[id].flat().map((i) => files[i]).filter((f) => /w8(rise|night)-far/.test(f)))];
+  assert.deepEqual(skies('8-10'), ['backdrops/w8night-far.webp']); assert.deepEqual(skies('8-2'), ['backdrops/w8rise-far.webp']);
+  const art = readFileSync(new URL('./pictures/monarchArt.ts', import.meta.url), 'utf8'); assert.match(art, /wood\.sky\([^\n]*, true\);/); assert.match(art, /wood\.painted\(true\)/);
 });
