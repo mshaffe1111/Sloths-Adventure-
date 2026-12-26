@@ -29,7 +29,7 @@ const LEVEL_END: Road = { boughs: [[530, 700, 50], [800, 970, 110], [1060, 1290,
 /** PETALS: never two pictures without one, and in the dark one is seen only where a light falls on it: under the ones nobody reaches, in a flower's light, and on the long low bough in his own ([how far, how high over the ground]) */
 const PETALS: Road['petals'] = [[640, 0], [960, 70], [1650, 0], [2130, 40], [2400, 70], [2990, 0], [3480, 0], [4050, 60], [4140, 100], [4230, 60], [4850, 0], [5200, 0], [5500, 40], [5805, 70], [6420, 0], [7020, 0], [7450, 0], [7560, 0], [7670, 0], [8128, 0], [8720, 0], [9030, 40], [9350, 70], [9912, 0], [10380, 0]];
 /** the cold one in the dark, and its arch: up over the treetops and down to the gate, a head every so often, the highest a place to look from */
-const ARCH: Road['flowers'][number] = { u: 1740, kind: 'low', sits: true, road: [1600, 1470, 1340, 1210, 1080, 950, 820, 690, 560, 430, 310, 190], rise: [330, 470, 610, 740, 850, 930, 930, 850, 740, 600, 450, 310], holds: 2, to: 60 };
+const ARCH: Road['flowers'][number] = { u: 1740, kind: 'low', sits: true, road: [1600, 1470, 1340, 1210, 1080, 950, 820, 690, 560, 430, 310, 190], rise: [330, 470, 610, 740, 850, 930, 930, 850, 740, 600, 450, 310], holds: 3, to: 60 };
 /** the level's long road: the toy's three stretches and three more; every ride has three heads, the last but one before the quiet place a double. Behind the third stretch stands A COLD ONE, shut, and
  *  one that fills his jar again (a plain hop: here everybody needs it) behind it in the same picture: here he does not take, he gives. Then, on the way home, the quiet place, and two stretches to the tree; who has picked neither low one of these
  *  two himself is thrown on to a bough over the quiet place */

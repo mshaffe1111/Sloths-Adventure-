@@ -168,7 +168,7 @@ export const StageCleared: React.FC<StageClearedProps> = ({ levelConfig, starsEa
   const counted = ms >= COUNT_START_MS + COUNT_MS;
   const medalsIn = ms >= medalsAtMs(secret ? 0 : starsEarned);
 
-  const clue = getStageClue(levelConfig.id, starsEarned);
+  const clue = getStageClue(levelConfig.id, starsEarned, stats?.less);
   // Pokey's pose follows the result: arms up for three stars, a fist pump for two, a content smile for one
   const pose = starsEarned >= 3 ? 'cheer_b' : starsEarned === 2 ? 'cheer_a' : 'idle';
   const poseLabel = starsEarned >= 3 ? 'Pokey cheers with both arms up' : starsEarned === 2 ? 'Pokey pumps a fist' : 'Pokey smiles, pleased with himself';
@@ -283,7 +283,7 @@ export const StageCleared: React.FC<StageClearedProps> = ({ levelConfig, starsEa
                 <svg className="clr-cluepic shrink-0" style={{ width: (40 * clue.pic.part[2]) / clue.pic.part[3] }} viewBox={clue.pic.part.join(' ')} aria-hidden="true">
                   <image href={clue.pic.url} width={clue.pic.size[0]} height={clue.pic.size[1]} />
                 </svg>
-              ) : <PaintedIcon name="heart" size={30} className="shrink-0 mt-0.5" />}
+              ) : <PaintedIcon name={clue.icon ?? 'heart'} size={30} className="shrink-0 mt-0.5" />}
               <div>
                 <h3>{clueHeading(levelConfig.worldIndex, clue)}</h3>
                 <p>{clue.text}</p>

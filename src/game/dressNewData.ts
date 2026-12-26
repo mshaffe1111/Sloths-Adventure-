@@ -1074,13 +1074,9 @@ export const DRESS_NEW_FRAMES = {
  }
 } satisfies Record<string, DressNewFrame>;
 export type DressNewName = keyof typeof DRESS_NEW_FRAMES;
-/** each world's sheet */
+/** the sheets that ship: of the worlds whose levels lay any of it. Worlds 4 to 7 are hand-made now and lay none (dressUse.test.ts), so their sheets stay in the repo and out of the game */
 export const DRESS_NEW_URLS: Record<number, string> = typeof URL === 'undefined' ? {} : {
   1: new URL('../assets/props/dressnew-w1.webp', import.meta.url).href,
   2: new URL('../assets/props/dressnew-w2.webp', import.meta.url).href,
   3: new URL('../assets/props/dressnew-w3.webp', import.meta.url).href,
-  4: new URL('../assets/props/dressnew-w4.webp', import.meta.url).href,
-  5: new URL('../assets/props/dressnew-w5.webp', import.meta.url).href,
-  6: new URL('../assets/props/dressnew-w6.webp', import.meta.url).href,
-  7: new URL('../assets/props/dressnew-w7.webp', import.meta.url).href,
 };

@@ -1,0 +1,21 @@
+7-9 normal: 32 places, 448 tries, 10 s, every place tried; nothing he does not get out of
+7-9 easy: 32 places, 448 tries, 11 s, every place tried; nothing he does not get out of
+7-61 normal: 32 places, 448 tries, 4 s, every place tried; nothing he does not get out of
+7-61 easy: 32 places, 448 tries, 5 s, every place tried; nothing he does not get out of
+7-62 normal: 30 places, 420 tries, 3 s, every place tried; nothing he does not get out of
+7-62 easy: 31 places, 434 tries, 4 s, every place tried; nothing he does not get out of
+7-63 normal: 24 places, 336 tries, 3 s, every place tried; nothing he does not get out of
+7-63 easy: 24 places, 336 tries, 3 s, every place tried; nothing he does not get out of
+7-64 normal: 32 places, 448 tries, 5 s, every place tried; nothing he does not get out of
+7-64 easy: 32 places, 448 tries, 5 s, every place tried; nothing he does not get out of
+7-66 normal: 48 places, 672 tries, 6 s, every place tried; nothing he does not get out of
+7-66 easy: 50 places, 700 tries, 6 s, every place tried; nothing he does not get out of
+7-67 normal: 50 places, 700 tries, 6 s, every place tried; nothing he does not get out of
+7-67 easy: 51 places, 714 tries, 7 s, every place tried; nothing he does not get out of
+7-68 normal: 48 places, 696 tries, 14 s, every place tried; 1 to look at
+   x 719 to 1339, y 1160 to 1160 (12 places): 0 plain moves out; wild runs out: 0 of 12 by 0 ways, in a fresh game 0 of 12 by 0; in from 1003, 960 | 1328, 960 | 731, 960
+7-68 easy: 51 places, 738 tries, 15 s, every place tried; 1 to look at
+   x 719 to 1339, y 1160 to 1160 (12 places): 0 plain moves out; wild runs out: 0 of 12 by 0 ways, in a fresh game 0 of 12 by 0; in from 939, 960 | 1147, 960 | 737, 960
+7-69 normal: 10 places, 140 tries, 1 s, every place tried; nothing he does not get out of
+7-69 easy: 10 places, 140 tries, 1 s, every place tried; nothing he does not get out of
+SCDONE

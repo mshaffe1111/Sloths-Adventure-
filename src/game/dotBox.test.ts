@@ -12,6 +12,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
 import { emptyGuideView, type GuideView } from './dotGuideView.ts';
+import { rolledSample } from './rolledSample.ts';
 import { engineGuideLine } from './dotLines.ts';
 import {
   actionRects,
@@ -186,8 +187,8 @@ interface Moment {
   at: number | 'lip' | 'post';
 }
 const MOMENTS: readonly Moment[] = [
-  // (8-2's first deadly drop: on w8-rope2 the first rope crosses it; the lip is the take-off either way)
-  { stage: '8-2', layout: 1, hint: "Careful! It's a long way down.", at: 'lip' },
+  // (a rolled World 8 stage's first deadly drop, any that is still rolled: it was 8-2's till that was laid by hand, 12-25; all six said it and passed that day, both layouts)
+  { stage: rolledSample('8-8', '8-9', '8-6', '8-5', '8-3', '8-1'), layout: 1, hint: "Careful! It's a long way down.", at: 'lip' },
   // (World 1's eagle: the bush to hide in is the spot he acts on; 1-7's own teach for it since the hand-built 1-7 was deleted, BUILD-17:
   // w1Arc17.ts LINES_17.bush)
   { stage: '1-7', layout: 0, hint: 'When the eagle screams, get in the green', at: 40 },
