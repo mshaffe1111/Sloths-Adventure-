@@ -399,6 +399,15 @@ export const SFX: Record<string, Fx> = {
     noise(core, { t: t + 1.1, type: 'bandpass', f0: 1250 * f, f1: 560 * f, q: 1.1, peak: 0.24, attack: 0.18, dec: 0.75, dst: d, pink: true });
     if (two) tone(core, { t: t + 1.2, f0: 1480, f1: 1050, sweep: 0.6, attack: 0.12, dec: 0.5, peak: 0.05, dst: d });
   },
+  /** [ENG-W9HEAT] steam (pieces/heatPiece.ts). `arg` 0: one hot foot comes down, a very small "tss"; 1: something cool has him at last, a long "pssshh" that falls and thins out. Its weight is at 3 to
+   *  6 kHz, clear of his footsteps and the music's tune */
+  hiss(core, _k, arg = 0) {
+    const t = core.ctx.currentTime, k = jit(0.08);
+    if (!arg) { noise(core, { t, type: 'bandpass', f0: 5200 * k, f1: 3900 * k, q: 1.3, peak: 0.07, attack: 0.006, dec: 0.07, dst: out(core, 0.95) }); return; }
+    const d = out(core, 0.85);
+    noise(core, { t, type: 'bandpass', f0: 5600 * k, f1: 2300 * k, q: 0.9, peak: 0.17, attack: 0.012, dec: 0.62, dst: d });
+    noise(core, { t: t + 0.03, type: 'highpass', f0: 6500, peak: 0.05, attack: 0.02, dec: 0.3, dst: d });
+  },
   /** [ENG-W6MUD] a jackfruit whistling through the air (pieces/jackfruitPiece.ts). `arg` 0: off it goes, up and away, fainter; else it comes down for
    *  this many tenths of a second, lower and louder all the way to the ground */
   fruitWhistle(core, _k, arg = 0) {

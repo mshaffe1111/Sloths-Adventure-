@@ -147,6 +147,7 @@ import { DUG, dugCatch, dugGrab, dugStep, dugTurnTo, holdsOn, roofLeadsUp, type 
 import { oneScreenView } from './oneScreen.ts'; // (ENG-W6LIGHTS)
 import { CLAW, clawCatch, clawStep, clawUnder, isTop, type ClawRoot, type ClawState } from './clawRoot.ts'; // (ENG-W6CLAW)
 import type { OpenWaterPiece } from './pieces/openWaterPiece.ts'; // (ENG-SWIM)
+import type { HeatPiece } from './pieces/heatPiece.ts'; // (ENG-W9HEAT)
 import { sayLook, startTravel, stepTravel, travelEye, type Travel, type TravelRow } from './lookAlong.ts'; // [ENG-W6TIDE]
 import { carry as carrySettle } from './vineFeel.ts'; // (ENG-SWIM)
 import { depthAt } from './swim.ts'; // (ENG-SWIM)
@@ -1121,6 +1122,7 @@ export class GameEngine {
     // [ENG-W6TIDE]
     had: (name) => e.moments.includes(name),
     openWater: () => e.openW,
+    heat: () => e.heatP, // (ENG-W9HEAT)
     headGiver: () => (e.pieces.find((q) => 'takeHead' in q) as unknown as import('./twoBodies.ts').HeadGiver | undefined) ?? null,
     flag: () => e.checkpoint ?? { x: e.currentStage.spawnX, y: e.currentStage.spawnY },
     flagAt: (x, y) => { e.checkpoint = { x, y }; },
@@ -1138,6 +1140,7 @@ export class GameEngine {
     neighbourAt: (id) => (e.pieces.find((q) => q.kind === 'neighbours') as NeighboursPiece | undefined)?.where(id) ?? null,
     herdGap: (k) => (e.pieces.find((q) => q.kind === 'neighbours') as NeighboursPiece | undefined)?.gapAt(k) ?? null,
     get swings() { return e.swingId; },
+    get flick() { return e.input.state.jumpHeld; }, // (ENG-W5D)
     setDown: (x, y, facing) => {
       Object.assign(e.player, { x, y, facing, vx: 0, vy: 0, grounded: true });
       e.setDownThumb('way');
@@ -2030,7 +2033,7 @@ export class GameEngine {
     // (a stage may show more of the world than usual: 4-7, where the next ledge is far across and far below)
     // (one room is seen from wall to wall: ENG-W7DIG)
     const room = this.currentStage?.room;
-    const wide = room ? { port: room.x1 - room.x0 + 2 * ROOM_SEE } : this.proto?.view ?? this.proto?.w4?.view;
+    const wide = room ? { port: room.x1 - room.x0 + 2 * ROOM_SEE, land: room.land /* (ENG-W5D) */ } : this.proto?.view ?? this.proto?.w4?.view;
     const base = usualZoom(w, h, levelH, wide);
     const t = Math.min(1, this.introT / INTRO_ZOOM_SECS);
     const ease = 1 - Math.pow(1 - t, 3);
@@ -2987,6 +2990,7 @@ export class GameEngine {
     if (this.dugP?.holds) this.dragSpeed *= this.dugP.still(this.input.state, p); // (ENG-W6LIGHTS: the hall is falling: he stands and looks)
     // [ENG-W6BASKET] (in a basket he shuffles, and a flick is him getting out of it)
     if (this.basket) this.dragSpeed *= this.basket.steer(this.input.state, this.pieceHost);
+    if (p.grounded) for (const q of this.pieces) if (q.footPace) this.dragSpeed *= q.footPace(); // (ENG-W9HEAT: hot ground)
     // [/ENG-W6BASKET]
     this.drowsyShow += (this.drowsy - this.drowsyShow) * Math.min(1, dt * 4);
     if (this.drowsy > 0) {
@@ -3719,7 +3723,7 @@ export class GameEngine {
         // and a piece's rising air, 4-6's wake, pieces/divePiece.ts lifts)
         const lift = (this.currentStage.config.worldIndex === 9 && ventLift(this.currentStage.zones, p.x, p.y - 32, this.gameTime)) || !!this.w4?.inUpdraft(p.x, p.y - 32) || piecesLift(this.pieces, p.x, p.y - 32);
         // (pouring water folds the leaf: World 4's falls cannot be glided through, w4Play.ts inPour)
-        const glideCap = glideStep(this.glide, { has: this.skills.has('glide') && p.leapt === undefined /* (ENG-SWIM: a leap out of the water is a leap: a thumb left up on the glass opened the leaf over it; his second flick opens it) */ && !this.w4?.inPour(p.x, p.y) && !this.kit?.holding, airborne: !p.grounded && !p.climbing, held: this.input.state.jumpHeld, vy: p.vy, lift }, dt);
+        const glideCap = glideStep(this.glide, { has: !this.pieces.some((q) => q.noLeaf?.()) /* (ENG-W5D) */ && this.skills.has('glide') && p.leapt === undefined /* (ENG-SWIM: a leap out of the water is a leap: a thumb left up on the glass opened the leaf over it; his second flick opens it) */ && !this.w4?.inPour(p.x, p.y) && !this.kit?.holding, airborne: !p.grounded && !p.climbing, held: this.input.state.jumpHeld, vy: p.vy, lift }, dt);
         p.vy = glideBrake(p.vy, glideCap, dt);
         // (riding it: the camera keeps his own height from then until he is down or holds on, updateCamera's `riding`: the hop rule's
         //  return after a ride, the view sinking faster than his leaf, put his head over the clear view)
@@ -5640,6 +5644,8 @@ export class GameEngine {
       a0.t += dt;
       // (a touch jab that may yet be taken back waits in its wind-up: CT-17)
       if (a0.want === 'punch' && this.gameTime < this.jabHold) a0.t = Math.min(a0.t, Math.max(t0, a0.move.startup - 1e-3));
+      // (ENG-W5D: a tap a piece takes is no punch)
+      if (!a0.sounded && a0.t >= a0.move.startup && a0.want === 'punch' && this.pieces.some((q) => q.tap?.(this.pieceHost))) { this.endAttack(); this.atkQueue = null; this.syncAttackPose(); return; }
       if (!a0.sounded && a0.t >= a0.move.startup) {
         a0.sounded = true;
         this.onStrikeBegin(a0.move);
@@ -5983,9 +5989,11 @@ export class GameEngine {
 
   /** the stage's runtime pieces from its own data (pieces/index.ts): every registered kind is asked; a kind it lays none of starts none */
   private startPieces() {
+    this.heatP = null;
     this.pieces = startPieces(this.currentStage, this.pieceHost);
     this.stroke = (this.pieces.find((q) => q.kind === 'stroke') as import('./pieces/strokePiece.ts').StrokePiece | undefined) ?? null; // (ENG-W6STROKE)
     this.openW = (this.pieces.find((q) => q.kind === 'openWater') as OpenWaterPiece | undefined) ?? null; // (ENG-SWIM)
+    this.heatP = (this.pieces.find((q) => q.kind === 'heat') as HeatPiece | undefined) ?? null; // (ENG-W9HEAT)
     for (const q of this.pieces) if (q.placed) { q.placed(this.pieceHost); this.openW?.respawn(); } // (ENG-W6LIGHTS: a stage's first picture has its lights as they are)
     this.basket = (this.pieces.find((q) => q.kind === 'basket') as BasketPiece | undefined) ?? null; // (ENG-W6BASKET)
     this.dugAll = this.pieces.filter((q) => q.kind === 'dugHall') as DugHallPiece[];
@@ -9142,7 +9150,7 @@ export class GameEngine {
     // trunk at a wall stay whole in the view, R-165.669 cameraFollow.ts camXRange; any other stage keeps the level's own sides)
     const towerWalls = (this.currentStage as { gen2?: { tower?: unknown } }).gen2?.tower ? this.walls : null;
     const room = this.currentStage.room; // (one room, and nothing beside it: ENG-W7DIG)
-    const [camLo, camHi] = room ? roomXRange(room, vw) : camXRange(this.currentStage.config.levelWidth, vw, towerWalls);
+    const [camLo, camHi] = room ? roomXRange(room, vw, p) : camXRange(this.currentStage.config.levelWidth, vw, towerWalls);
     this.camera.x = Math.max(camLo, Math.min(camHi, this.camera.x));
     // (on a turning spire the view's middle is always him: walking turns the spire, spire.ts spireCamX)
     if (this.spire) this.camera.x = spireCamX(this.doorRun ? doorFrame(this.doorRun).centre : p.x, vw);
@@ -9988,6 +9996,7 @@ export class GameEngine {
   private get nightPiece(): boolean { return this.pieces.some((q) => q.veilLook?.fireflies === false); }
   /** ENG-SWIM: the stage's open water (openWater.ts, its running piece), or none */
   private openW: OpenWaterPiece | null = null;
+  private heatP: HeatPiece | null = null; // (ENG-W9HEAT)
   /** a liana the ink's own piece draws (pieces/strokePiece.ts) */
   private ownLiana(v: Vine): boolean { return !!this.currentStage.stroke && v.vineType === 'swing_liana' && !v.line; }
   private stroke: import('./pieces/strokePiece.ts').StrokePiece | null = null; // (ENG-W6STROKE)

@@ -1,0 +1,67 @@
+/**
+ * hoardWays — IS THERE STILL A WAY? (twoHands.ts; World 9; ENG-W5D). A level's rooms as places, and how he gets from one to the next: free, by a vine (two in his hands: the older falls), with a
+ * thing in his hand, or through a door that is open. From any state (where he is, where each thing is) it finds the shortest way to the end, or says that there is none.
+ * Laid with the level it says whether the level can be played at all (hoardFaults); in play it is why NOBODY IS EVER LOCKED OUT: with no way left, what he lacks comes home (twoHands.ts).
+ */
+import type { ThingKind } from './twoHands.ts';
+
+export interface Place { name: string; x0: number; x1: number; top: number; floor: number }
+/** from place to place (by their place in the list); `needs`: this in a hand; `open`: this door open; `vine`; `off`: over an edge, so a thing falls there too when he puts it down at it. `at`: x where he sets out, for the hands */
+export interface Way { from: number; to: number; needs?: ThingKind; open?: number; vine?: true; off?: true; at: number }
+export interface HoardMap { places: readonly Place[]; ways: readonly Way[]; /** the place the level ends in */ end: number }
+
+/** where a thing is: in his hand (HAND), in shape k (IN + k), or in a place */
+export const HAND = -1, IN = 100;
+export interface State { him: number; at: number[]; /** what he holds, the older first */ held: number[] }
+export type Move = { do: 'take' | 'put' | 'fit' | 'out'; thing: number; shape?: number } | { do: 'go'; way: Way };
+interface Laid { things: ReadonlyArray<{ kind: ThingKind }>; shapes: ReadonlyArray<{ kind: ThingKind; x: number; floor: number }>; doors: ReadonlyArray<{ by: readonly number[] }> }
+
+export const placeOf = (m: HoardMap, x: number, y: number): number => m.places.findIndex((p) => x >= p.x0 && x < p.x1 && y > p.top && y <= p.floor + 14);
+const keyOf = (s: State) => `${s.him}|${s.at.join()}|${s.held.join()}`;
+
+export function* movesFrom(r: Laid, m: HoardMap, s: State): Generator<[Move, State]> {
+  const open = (d: number) => r.doors[d].by.every((k) => s.at.includes(IN + k)), set = (i: number, to: number, held: number[], him = s.him): State => ({ him, at: s.at.map((q, n) => (n === i ? to : q)), held });
+  for (const way of m.ways) {
+    if (way.from !== s.him || (way.open !== undefined && !open(way.open)) || (way.needs && !s.held.some((i) => r.things[i].kind === way.needs))) continue;
+    if (way.vine && s.held.length > 1) { const [old, ...rest] = s.held, low = m.places[way.to].floor > m.places[way.from].floor ? way.to : way.from; yield [{ do: 'go', way }, set(old, low, rest, way.to)]; } else yield [{ do: 'go', way }, { ...s, him: way.to }];
+  }
+  for (let i = 0; i < r.things.length; i++) {
+    if (s.at[i] === s.him && s.held.length < 2) yield [{ do: 'take', thing: i }, set(i, HAND, [...s.held, i])];
+    if (s.at[i] === HAND) yield [{ do: 'put', thing: i }, set(i, s.him, s.held.filter((q) => q !== i))];
+    for (let k = 0; k < r.shapes.length; k++) {
+      if (placeOf(m, r.shapes[k].x, r.shapes[k].floor) !== s.him) continue;
+      if (s.at[i] === HAND && r.shapes[k].kind === r.things[i].kind && !s.at.includes(IN + k)) yield [{ do: 'fit', thing: i, shape: k }, set(i, IN + k, s.held.filter((q) => q !== i))];
+      if (s.at[i] === IN + k && s.held.length < 2) yield [{ do: 'out', thing: i, shape: k }, set(i, HAND, [...s.held, i])];
+    }
+  }
+}
+/** the shortest way to the end from here, in moves; null: there is none */
+export function wayOut(r: Laid, m: HoardMap, from: State): Move[] | null {
+  const seen = new Map<string, { back: string; move: Move } | null>([[keyOf(from), null]]);
+  let now = [from];
+  while (now.length) {
+    const next: State[] = [];
+    for (const s of now) {
+      if (s.him === m.end) { const out: Move[] = []; for (let k = keyOf(s), q = seen.get(k); q; q = seen.get(q.back)) out.unshift(q.move); return out; }
+      for (const [move, to] of movesFrom(r, m, s)) { const k = keyOf(to); if (!seen.has(k)) { seen.set(k, { back: keyOf(s), move }); next.push(to); } }
+    }
+    now = next;
+  }
+  return null;
+}
+/** every state he can bring about, and those from which there is no way to the end */
+export function deadEnds(r: Laid, m: HoardMap, from: State): { all: number; dead: State[] } {
+  const seen = new Map([[keyOf(from), from]]), back = new Map<string, string[]>(), todo = [from];
+  while (todo.length) { const s = todo.pop()!; for (const [, to] of movesFrom(r, m, s)) { const k = keyOf(to), b = back.get(k); if (b) b.push(keyOf(s)); else back.set(k, [keyOf(s)]); if (!seen.has(k)) { seen.set(k, to); todo.push(to); } } }
+  const good = new Set([...seen].filter(([, s]) => s.him === m.end).map(([k]) => k)), list = [...good];
+  while (list.length) for (const k of back.get(list.pop()!) ?? []) if (!good.has(k)) { good.add(k); list.push(k); }
+  return { all: seen.size, dead: [...seen].filter(([k]) => !good.has(k)).map(([, s]) => s) };
+}
+/** what must go home so that there is a way again: one thing, else two, else all that is not in his hands */
+export function comesHome(r: Laid, m: HoardMap, s: State, home: readonly number[]): number[] {
+  if (wayOut(r, m, s)) return [];
+  const loose = s.at.map((q, i) => [q, i]).filter(([q]) => q !== HAND).map(([, i]) => i), sent = (list: number[]): State => ({ ...s, at: s.at.map((q, i) => (list.includes(i) ? home[i] : q)) });
+  for (const i of loose) if (wayOut(r, m, sent([i]))) return [i];
+  for (const i of loose) for (const k of loose) if (i < k && wayOut(r, m, sent([i, k]))) return [i, k];
+  return loose;
+}

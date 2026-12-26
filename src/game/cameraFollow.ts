@@ -777,10 +777,13 @@ export function camXRange(levelW: number, vw: number, walls: { minX: number; max
 }
 /** a stage that is one room (GeneratedStage.room): this much of the wall at each side is seen with it (px), so that he, his back to it, is whole */
 export const ROOM_SEE = 30;
+/** a room with a way out at its right (ENG-W5D): once he is past `from`, on that floor, the view may go on with him, to `x1` */
+export interface RoomOut { from: number; floor: number; x1: number }
 /** ...and the camera's range there: never past that, and in its middle where the view is as wide */
-export function roomXRange(room: { x0: number; x1: number }, vw: number): [number, number] {
-  const mid = (room.x0 + room.x1 - vw) / 2, lo = room.x0 - ROOM_SEE, hi = room.x1 + ROOM_SEE - vw;
-  return hi <= lo ? [mid, mid] : [lo, hi];
+export function roomXRange(room: { x0: number; x1: number; out?: RoomOut }, vw: number, him?: { x: number; y: number }): [number, number] {
+  const mid = (room.x0 + room.x1 - vw) / 2, lo = room.x0 - ROOM_SEE, hi = room.x1 + ROOM_SEE - vw, o = room.out;
+  const [a, b] = hi <= lo ? [mid, mid] : [lo, hi];
+  return o && him && him.x > o.from && him.y <= o.floor + 1 ? [a, Math.max(b, o.x1 + ROOM_SEE - vw)] : [a, b];
 }
 /** the camera's left edge, moved just enough to keep his middle (at px) HERO_KEEP px inside a view `vw` wide (or centred, if narrower) */
 export function keepHeroX(camX: number, px: number, vw: number): number {

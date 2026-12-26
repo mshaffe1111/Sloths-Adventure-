@@ -1,0 +1,82 @@
+/**
+ * A HAND FOR 9-8's GRAY TOY (ENG-W5D): looks at the running game after each of its steps and says what the thumb wants. `route`: where he goes, in order: { x, y (the floor he is to stand on), from?
+ * (he takes off this near, px), wait?: 'gate' n (he stands there till gate n is open), hold?: s }. Whatever comes at him on his own way he hops, if there is room over him.
+ * who: 'late' (0.25 s behind what he sees; before a gate he keeps his thumb pushed), 'child' (0.3 s behind, stops to look now and then, hops for nothing), 'never' (never stands still, not even before a gate: he goes to and fro).
+ * One self-contained function: it is sent into the page as text.
+ */
+export function hand98(e, route, who, seed) {
+  let n = 0, s = seed * 9301 + 7, wait = 0, idle = 1.5, last = null, tries = 0, back = 1, pressT = 0, hop = false, held = 0, lastX = 0, steps = 0, high = 0, high1 = 0;
+  const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+  const piece = () => e.pieces.find((q) => q.kind === 'behindHim'), lag = { late: 0.25, child: 0.3, never: 0.1 }[who], queue = [];
+  const see = () => { const p = e.player, q = piece(); return { t: e.gameTime, x: p.x, y: p.y, g: p.grounded, c: !!p.climbing, vy: p.vy, it: q.it.it && { ...q.it.it }, knot: q.it.knot, up: [...q.up], burn: q.burn }; };
+  /** @type {any} */
+  const at = { get n() { return n; }, get tries() { return tries; } };
+  let starts = 0;
+  at.pad = () => {
+    const now = see(), out = {};
+    queue.push(now);
+    while (queue.length > 1 && queue[1].t <= now.t - lag) queue.shift();
+    const old = queue[0], q = piece();
+    // (put back to the knot: from the first step of the way after it)
+    if (q.it.count.zings > tries) { tries = q.it.count.zings; }
+    if (now.burn > 0) { last = 'burn'; return out; }
+    if (last === 'burn') { last = null; high = high1 = 0; n = starts; wait = 0.5 + (who === 'child' ? rnd() : 0); idle = 0.8 + rnd() * 2.5; }
+    // (he looks; what comes near him ends that)
+    if (wait > 0) { wait -= 1 / 30; if (!old.it || (who !== 'never' && Math.hypot(old.it.x - now.x, old.it.y - now.y) > 190)) return out; wait = 0; }
+    // (he fell short of where he was going: from the step before)
+    while (now.g && n > starts && route[n].y <= route[n - 1].y && now.y > route[n - 1].y + 20 && !route[n].climb) n--;
+    const w = route[n];
+    if (!w) return out;
+    if (w.knot !== undefined && now.knot >= w.knot && Math.abs(now.x - w.x) < 30 && now.g) { starts = ++n; wait = who === 'never' ? 0.1 : 0.4 + rnd() * 0.6; return out; }
+    if (w.hold) { if (q.it.stays || (Math.abs(now.x - w.x) < 40 && now.g)) { out[w.hold > 0 ? 'right' : 'left'] = true; return out; } }
+    // (up a vine: straight up till he stands at its top)
+    if (w.climb && now.y > w.y + 6 && Math.abs(now.x - w.x) < (now.c ? 40 : 12)) { out.up = true; return out; }
+    if (w.off && now.y > w.off + 30) { n++; return at.pad(); }
+    const there = Math.abs(now.x - w.x) < (w.near ?? 14) && Math.abs(now.y - w.y) < 6 && now.g;
+    // (through it already)
+    if (w.gate !== undefined && Math.abs(now.y - w.y) < 6 && (now.x - q.row.gates[w.gate].x) * (w.x - q.row.gates[w.gate].x) < 0) { n++; return at.pad(); }
+    // (a hop for its sake: up, and up again near the top)
+    if (w.high && (there || high || (now.g && Math.abs(now.x - w.x) < 48))) {
+      // (he stops under it first)
+      if (!high && Math.abs(e.player.vx) > 25) return out;
+      if (!high) { high = 1; out.press = out.jump = true; return out; }
+      if (high === 1) { if (now.g && ++high1 > 6) { high = high1 = 0; } else if (!now.g && now.vy > -220) { high = 2; out.press = out.jump = true; } else out.jump = true; return out; }
+      if (now.vy < 0) { out.jump = true; return out; }
+      if (now.g) { high = high1 = 0; n++; return at.pad(); }
+      return out;
+    }
+    if (w.leap && (high || (Math.abs(now.y - w.y) < 6 && now.g && (now.x - w.x) * w.leap >= 0))) {
+      out[w.leap > 0 ? 'right' : 'left'] = true;
+      if (!high) { high = 1; out.press = out.jump = true; return out; }
+      if (high === 1) { if (now.g && ++high1 > 6) { high = high1 = 0; } else if (!now.g && now.vy > -220) { high = 2; out.press = out.jump = true; } else out.jump = true; return out; }
+      if (now.vy < 0) { out.jump = true; return out; }
+      if (now.g) { high = high1 = 0; n++; return at.pad(); }
+      return out;
+    }
+    if (there && w.knot === undefined && !w.leap) {
+      if (w.gate !== undefined && old.up[w.gate] < 1) { if (who === 'never') { if (++steps % 9 === 0) back = -back; out[back > 0 ? 'right' : 'left'] = true; return out; } if (who === 'late' || q.row.rings?.some((l) => l.floor === now.y && Math.abs(l.x - now.x) < 24)) { out[q.row.gates[w.gate].x > now.x ? 'right' : 'left'] = true; return out; } }
+      else { n++; return at.pad(); }
+    }
+    const dx = w.x - now.x, side = w.leap ? (now.x > w.x ? 'left' : 'right') : Math.abs(dx) > (there ? 99 : 6) ? (dx > 0 ? 'right' : 'left') : null;
+    if (side) out[side] = true;
+    // (a child stops and looks, now and then)
+    if (who === 'child' && now.g && (idle -= 1 / 30) < 0) { idle = 2 + rnd() * 3; wait = 0.25 + rnd() * 0.5; }
+    let jump = false;
+    if (now.g && w.y < now.y - 20 && Math.abs(dx) < (w.from ?? 110)) jump = true;
+    // (a wall before him: over it)
+    held = side && now.g && Math.abs(now.x - lastX) < 1 ? held + 1 : 0; lastX = now.x;
+    if (held > 2 && !q.row.gates.some((g) => Math.abs(g.x - now.x) < 60 && now.y > g.top && now.y <= g.floor)) jump = true;
+    // what comes at him on his level: over it
+    const z = old.it;
+    // (the thread says how it comes: where they meet it is up in the air, and he runs under it)
+    let high0 = false;
+    if (z && now.g && side) { const way = side === 'right' ? 1 : -1, T = q.it.thread; let best = 1e9; for (const m of T) { const off = Math.abs(m.x - (now.x + way * 285 * (m.t - T[0].t))); if (off < best && m.t - T[0].t < 0.8) { best = off; high0 = off < 30 && now.y - m.y > 58; } } }
+    if (z && now.g && !high0 && Math.abs(z.y - now.y) < 60) { const d = z.x - now.x, close = (z.f > 0 ? 285 : -285) * lag, sees = d + close; if (Math.abs(sees) < 150 && (side ? Math.sign(d) === (side === 'right' ? 1 : -1) : true) && Math.sign(d) !== z.f) jump = true; }
+    if (jump && !hop) { out.press = true; pressT = 0.32; }
+    hop = jump;
+    if (now.vy < 0 && !now.g && pressT > 0) { out.jump = true; } if (out.press) out.jump = true;
+    pressT -= 1 / 30;
+    return out;
+  };
+  return at;
+}
