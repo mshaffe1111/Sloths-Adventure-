@@ -138,6 +138,8 @@ export interface BellyRow {
   x: number; y: number; size?: number;
   /** he sleeps and breathes: a breath in and out takes `s`; `at`: so far on as the level starts (s). Full he throws far, empty he only gives a little */ breath?: { s: number; at: number };
   /** she looks for shade: as he comes near she rolls to here (x), the edge of the soft earth, looks at it, pants, and shifts about till a tree stands there */ seeks?: number;
+  /** he lies in the way, on the cool earth: a tree near him, and he goes into its shade; or whoever jumps on him long enough has him roll off to here (x) */ yields?: number;
+  /** each time he is landed on he rolls a bit further (ROLLS) toward the second of these, hard by a wall: there he sleeps on in its shade. Who waits long at the wall has him come by himself */ rolls?: readonly [number, number];
   /** he is only here if the one of this place in the list was given shade (he finds the cub again that he helped) */ helped?: number;
 }
 /** a low roof over the way: its underside at `y` from x0 to x1. On a whole stick he sits too high for it: he knocks his head and is thrown back; on a worn one he goes under */
@@ -149,9 +151,13 @@ export function airOf(b: { s: number; at: number }, t: number): number {
   return u < FULL.in ? soft(u / FULL.in) : u < FULL.in + FULL.holds ? 1 : u < FULL.in + FULL.holds + FULL.out ? 1 - soft((u - FULL.in - FULL.holds) / FULL.out) : 0;
 }
 export interface Strip { x0: number; x1: number; y: number }
-export const BELLY = { w: 118, h: 46, /** all of him, head to hind paws, carries (px): off the belly it is only a small bounce, this high */ body: 224, small: 130, /** he goes up this far (px) at the least, this share of a longer fall, and never further than */ rise: 300, gives: 0.84, most: 640 } as const;
+export const BELLY = { w: 118, h: 46, /** all of him, head to hind paws, carries (px): off the belly it is only a small bounce, this high */ body: 224, small: 130, /** he goes up this far (px) at the least, this share of a longer fall, and never further than */ rise: 300, gives: 0.84, /** who breathes gives more than he got: full after full he goes higher each time */ breathes: 1.25, most: 640 } as const;
 /** how high a belly throws who fell `fall` px onto it: the long fall gives the long bounce */
-export const bellyRise = (fall: number, size = 1): number => (size < 1 ? BELLY.rise * size : Math.max(BELLY.rise, Math.min(BELLY.most, fall * BELLY.gives)));
+export const bellyRise = (fall: number, size = 1, gives: number = BELLY.gives): number => (size < 1 ? BELLY.rise * size : Math.max(BELLY.rise, Math.min(BELLY.most, fall * gives)));
+/** so many times on the same one: he has had enough and rolls off (BellyRow.yields), or, one who breathes, he falls in step with him who jumps */
+export const ENOUGH = 8;
+/** so far with each landing (px); who has come down so often at the wall without him sees him come */
+export const ROLLS = { step: 135, comes: 6 } as const;
 /**
  * HOW FAR A HALF WORN STICK GOES over hot ground, from a cool place to the next (px): a sure hand, thumb to one side, on what is left of a stick worn halfway; measured (stick.test.ts), and no gap may
  * be wider. In a gap a belly counts as ground to come down on

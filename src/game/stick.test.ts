@@ -196,8 +196,8 @@ test('the last stick stays by the pool, small and burnt, whatever he brings', ()
   const { k } = playPepper('normal', [0, 1, 2], 120); assert.ok(k.last); assert.ok(Math.abs(k.last!.x - T.basin) < 300); assert.ok(!k.trees.some((t) => t.x > T.low[0]));
 });
 for (const every of [8, 11, 15, 19]) test(`a flick every ${every} frames over soft earth, whatever it plants: he never goes without a stick, and is never put back`, () => {
-  for (const bed of [T.beds[0], T.beds[2], T.one.bed]) {
-    const up = bed === T.one.bed ? T.one.up : 0, { sim, k } = pepperToy('normal'); k.run.has = true; k.run.left = STICK.hots; sim.frame({}); sim.stand(bed[0] - 60, T.y - up); sim.frame({}); sim.frame({ press: true, jump: true, right: true });
+  for (const bed of [T.beds[0], T.beds[2], T.two.bed]) {
+    const up = bed === T.two.bed ? T.two.up : 0, { sim, k } = pepperToy('normal'); k.run.has = true; k.run.left = STICK.hots; sim.frame({}); sim.stand(bed[0] - 60, T.y - up); sim.frame({}); sim.frame({ press: true, jump: true, right: true });
     let bare = 0;
     for (let j = 0; j < 420 && sim.p.x < bed[1] + 200; j++) { const m = j % every; sim.frame({ right: true, press: m === 3, jump: m >= 3 }); bare = k.run.has ? 0 : bare + 1; assert.ok(bare < 16, `bed ${bed[0]}: without for ${bare} frames at ${Math.round(sim.p.x)}, ${j}`); }
     assert.ok(!k.log.some((l) => l.what === 'red'));

@@ -37,9 +37,7 @@ export function childPepper(s: Setting, seed: number, kind: 'child' | 'never' | 
 /** a place that wants a tree: its soft earth, the ground's height and that of what he must get up to (px over the ground), and from where on he is there */
 const CLIMBS = [
   { bed: LAST, up: 0, to: T.wall, past: T.top[0] },
-  { bed: T.one.bed, up: T.one.up, to: T.two.up, past: T.two.rest[0] },
   { bed: T.two.bed, up: T.two.up, to: T.three.up, past: T.two.gorge[1] },
-  { bed: T.three.bed, up: T.three.up, to: T.four.up, past: T.four.rest[0] },
   { bed: T.four.bed, up: T.four.up, to: T.four.wall, past: T.four.shelf[0] },
 ] as const;
 /** plays from the start to the door, or `cap` s; `beds`: the beds of the wide field it means to plant in (0 to 2). `slow`: it stands so long (s) at every flag, as one who looks */
@@ -64,15 +62,15 @@ export function playPepper(s: Setting, beds: readonly number[] = [0, 1, 2], cap 
     if (x > T.step[0] - 200 && x < T.step[0] && up < T.step[2]) { frame({ jump: true, down: falls, right: x <= T.step[0] - 60 }); continue; }
     // the rock behind the bellies: only the last belly takes him up there
     if (x > T.bellies[2] - 40 && x < T.rest[0] && up < T.rest[2]) { frame(up > 150 ? { jump: true, right: true } : to(T.bellies[2], 12)); continue; }
-    // the sleepers: from a full one on to the next; from an empty one up and down over him till he is full
-    if (x > T.sleepers[0][0] - 60 && x < T.hotS[1]) {
-      const n = k.log.length, last = k.log.at(-1);
+    // those who breathe: from a full one on to the next; from an empty one up and down over him till he is full. Two against each other: to and fro, till one throws high enough for the rock behind them
+    const breath = [{ at: T.sleepers, up: 0, to: 0, x1: T.pair[0][0] - 130 }, { at: T.pair, up: 0, to: T.restS[2], x1: T.hotS[1] }, { at: T.three.pair, up: T.three.up, to: T.four.up, x1: T.three.hot[1] }].find((q) => x > q.at[0][0] - 130 && x < q.x1 && up > q.up - 20);
+    if (breath) {
+      const n = k.log.length, last = k.log.at(-1), xs = breath.at.map((q) => q[0]), near = xs.reduce((a, q, m) => (Math.abs(q - x) < Math.abs(xs[a] - x) ? m : a), 0);
       if (n !== seen && last && (last.what === 'belly' || last.what === 'paws' || last.what === 'lands')) {
         seen = n;
-        const i = T.sleepers.reduce((a, q, m) => (Math.abs(q[0] - x) < Math.abs(T.sleepers[a][0] - x) ? m : a), 0);
-        goal = last.what === 'belly' ? i + 1 : last.what === 'paws' ? i : Math.max(0, T.sleepers.findIndex((q) => q[0] > x - 40));
+        goal = last.what === 'belly' ? (breath.to ? (near === 1 && last.n! + 53 > breath.to - breath.up + 6 ? 9 : 1 - near) : near + 1) : last.what === 'paws' ? near : Math.max(0, xs.findIndex((q) => q > x - 40));
       }
-      if (goal >= T.sleepers.length) frame({ jump: true, right: up > 160 }); else frame(to(T.sleepers[goal][0], 24));
+      if (goal >= xs.length) frame({ jump: true, right: !breath.to || up > breath.to - 20 }); else frame(to(xs[goal], 24));
       continue;
     }
     // on the shelf: up and down over him who breathes there till he is full
@@ -83,6 +81,14 @@ export function playPepper(s: Setting, beds: readonly number[] = [0, 1, 2], cap 
       if (i < 0) frame({ jump: true, right: true }); else if (last?.what === 'paws') frame({ jump: true, right: true }); else frame(to(T.sleepersU[i][0], 20));
       continue;
     }
+    // he has to be fetched: on him, the thumb to the wall as he is landed on, and down on him again; at the wall up over it
+    if (x > T.one.hot[0] - 20 && x < T.two.rest[0] && up > T.one.up - 20 && up < T.two.up + 300) {
+      const o = k.big[k.row.bellies!.findIndex((q) => q.rolls)], there = o.x > T.one.to - 4, aim = o.t >= 0 ? o.to : o.x;
+      frame(there && !falls ? { jump: true, right: true } : falls && up < T.one.up + 110 && Math.abs(aim - x) < 50 ? { jump: true, right: true } : to(aim, 16)); continue;
+    }
+    // somebody lies on the earth before the wall: with a tree near him he goes there; he waits for that on its crown
+    const wait = k.trees.find((q) => q.x > T.beds[2][0] - 20 && q.x < T.beds[2][1] + 20), lies = k.big[k.row.bellies!.findIndex((q) => q.x === T.inWay)];
+    if (wait && lies.x > T.beds[3][0] && !lies.snug && x > wait.x - 60 && x < T.beds[3][0] && up < 400) { frame(to(wait.x, 20)); continue; }
     const bed = T.beds.findIndex((b) => x > b[0] + 10 && x < b[1] - 24);
     if (bed >= 0 && bed < T.beds.length - 1 && beds.includes(bed) && !done.has(bed) && falls) { frame({ jump: true, down: true }); if (!k.run.on) done.add(bed); continue; }
     // down in the gorge: a tree there too, and from its crown up the far side

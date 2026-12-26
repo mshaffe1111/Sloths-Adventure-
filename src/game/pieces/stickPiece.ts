@@ -7,7 +7,7 @@ import { inW9, wearW9 } from '../w9Paint.ts';
 import { sound } from '../audio.ts';
 import { PHYS } from '../physics.ts';
 import { speedFor } from '../sneeze.ts';
-import { BELLY, FRIEND, FULL, HEAD, SHADE, STICK, airOf, bellyRise, bodyOf, friendAt, newStick, shareOf, stepStick, type StickLaid, type StickRun } from '../stick.ts';
+import { BELLY, ENOUGH, FRIEND, FULL, HEAD, SHADE, ROLLS, STICK, airOf, bellyRise, bodyOf, friendAt, newStick, shareOf, stepStick, type StickLaid, type StickRun } from '../stick.ts';
 import { drawBasin, drawBasinFront, drawBellyTurned, drawCarried, drawEarth, drawEye, drawOnStick, drawShade, drawSprout, drawStanding, drawTree, pegUp, stampChip, stampPuff, warmStick } from '../stickArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 
@@ -128,7 +128,7 @@ export class StickPiece implements StagePiece {
     for (const ev of stepStick(r, dt, hands, { grounded: p.grounded, rises, hot: this.hotAt(host, p.x, p.y), soft: this.softAt(p.x, p.y) }, p.vx, this.hots)) {
       this.log.push({ t: host.t, what: ev.what === 'throws' && ev.deep ? 'deep' : ev.what, x: p.x, y: p.y, n: r.left });
       if (ev.what === 'pull') sound.playWhoosh();
-      else if (ev.what === 'lands') { this.count(host.steer ?? 0, !!ev.deep, p.x, p.y); if (ev.deep) this.shoots(host); if (ev.hot && !ev.soft) { this.burst(p.x + p.facing * 13, p.y, ev.deep ? 5 : 3, true); this.chips.push({ x: p.x + p.facing * 13, y: p.y - 8, vx: p.facing * -70, vy: -190, t: 0 }); if (r.left === 1) { sound.playLog(); this.burst(p.x + p.facing * 13, p.y - 20, 6, true); } } if (ev.soft) { this.bud = 0.55; sound.playLeafPickup(); } }
+      else if (ev.what === 'lands') { this.count(host.steer ?? 0, !!ev.deep, p.x, p.y); this.waits(host); if (ev.deep) this.shoots(host); if (ev.hot && !ev.soft) { this.burst(p.x + p.facing * 13, p.y, ev.deep ? 5 : 3, true); this.chips.push({ x: p.x + p.facing * 13, y: p.y - 8, vx: p.facing * -70, vy: -190, t: 0 }); if (r.left === 1) { sound.playLog(); this.burst(p.x + p.facing * 13, p.y - 20, 6, true); } } if (ev.soft) { this.bud = 0.55; sound.playLeafPickup(); } }
       else if (ev.what === 'throws') {
         // (at the foot of a tree the roots spring too: up through its leaves in one)
         const foot = ev.deep ? undefined : this.trees.find((q) => q.plat !== null && Math.abs(q.y - p.y) < 14 && Math.abs(q.x - p.x) < q.w * 0.5);
@@ -261,7 +261,7 @@ export class StickPiece implements StagePiece {
       // (he who planted it sees who it was for)
       if (Math.abs(p.x - o.x) < 460) { BOX.x0 = Math.min(p.x, o.x) - 100; BOX.x1 = Math.max(p.x, o.x) + 100; BOX.y0 = p.y - 120; BOX.y1 = rows[i].y + 20; host.frame(BOX); }
       if (pl) { pl.broken = u < 1; if (u >= 1) { const b = bodyOf({ ...rows[i], x: o.x }, this.hot); pl.x = b.x; pl.width = b.width; } }
-      if (u >= 1 && o.seek === 1) { o.seek = 2; o.t = -1; o.from = o.to = o.x; return; }
+      if (u >= 1 && o.seek === 1) { o.seek = 2; o.t = -1; o.from = o.to = o.x; const w = rows[i].rolls; if (w && o.x >= w[1] - 1) { o.snug = true; sound.playGlide(1); } return; }
       if (u >= 1) { o.snug = true; this.burst(o.x, rows[i].y, 4, false); sound.playGlide(1); }
     });
   }
@@ -281,7 +281,7 @@ export class StickPiece implements StagePiece {
     this.row.bellies?.forEach((q, i) => {
       if (q.helped !== undefined) { const pl = host.platforms.find((o) => o.id === this.row.bellyIds[i]); if (pl) pl.broken = !this.big[q.helped].snug; return; }
       if (!q.breath) return;
-      const a = airOf(q.breath, host.t), was = this.air[i], pl = host.platforms.find((o) => o.id === this.row.bellyIds[i]);
+      const a = Math.max(airOf(q.breath, host.t), host.t - (this.step2[i] ?? -9) < 0.35 ? 1 : 0), was = this.air[i], pl = host.platforms.find((o) => o.id === this.row.bellyIds[i]);
       this.air[i] = a;
       if (pl) pl.y = q.y - BELLY.h * (q.size ?? 1) * (FULL.low + (FULL.high - FULL.low) * a);
       // (what he lets go of is seen at his nose)
@@ -314,11 +314,34 @@ export class StickPiece implements StagePiece {
     if (p.grounded) this.top = p.y;
     if (i < 0 || (this.friend && i === this.row.bellyIds.length - 1)) return;
     this.oof[i] = host.t; if (this.big[i].t < 0 && !this.big[i].snug) this.big[i].eye = 0.6;
-    const size = this.row.bellies?.[i]?.size ?? 1, full = Math.abs(p.x - this.big[i].x) <= (BELLY.w / 2) * size + 12 && this.air[i] >= FULL.throws, rise = full ? bellyRise(fall, size) : BELLY.small * size;
+    const size = this.row.bellies?.[i]?.size ?? 1, mid = Math.abs(p.x - this.big[i].x) <= (BELLY.w / 2) * size + 12;
+    if (mid && this.same.i === i && this.same.n >= ENOUGH && this.row.bellies?.[i]?.breath) { this.air[i] = 1; this.step2[i] = host.t; }
+    const full = mid && this.air[i] >= FULL.throws, own = this.row.bellies?.[i], rise = full ? bellyRise(fall, size, own?.breath ? BELLY.breathes : BELLY.gives) : BELLY.small * size;
+    this.enough(i, full, host);
     host.toss?.(speedFor(rise, PHYS.gravUp, dt));
     r.touch = 0; r.pull = false; r.air = 0;
     sound.playBounce(); host.shake(0.16 + 0.2 * Math.max(0, rise - BELLY.rise) / (BELLY.most - BELLY.rise));
     this.log.push({ t: host.t, what: full ? 'belly' : 'paws', x: p.x, y: p.y, n: Math.round(rise) });
+  }
+  /** how often he has come down on the same one, and nowhere else between */
+  private same = { i: -1, n: 0 };
+  /** ... who breathes with him since then */
+  private readonly step2: number[] = [];
+  private atWall = 0;
+  private go(o: StickPiece['big'][number], to: number) { o.seek = 1; o.from = o.x; o.to = to; o.t = 0; o.eye = 0.9; sound.playLog(); }
+  /** he comes down on the ground there: is he waiting at the wall for somebody? */
+  private waits(host: PieceHost) {
+    const p = host.player, i = this.row.bellies?.findIndex((q) => q.rolls && Math.abs(q.y - p.y) < 14 && p.x > q.rolls[1] - 200 && p.x < q.rolls[1] + 140) ?? -1, o = this.big[i];
+    if (!o || o.snug || o.t >= 0) return;
+    if (++this.atWall >= ROLLS.comes) { this.atWall = 0; this.go(o, this.row.bellies![i].rolls![1]); }
+  }
+  private enough(i: number, full: boolean, host: PieceHost) {
+    const way = this.row.bellies![i].rolls, him = this.big[i];
+    if (way) { if (full && him.t < 0 && !him.snug) this.go(him, Math.min(way[1], him.x + ROLLS.step)); return; }
+    this.same = this.same.i === i ? { i, n: this.same.n + 1 } : { i, n: 1 };
+    const q = this.row.bellies![i], o = this.big[i];
+    if (q.yields === undefined || this.same.n < ENOUGH || o.t >= 0 || o.snug || o.seek) return;
+    this.go(o, q.yields);
   }
   /** the last one comes in too (stick.ts FRIEND) */
   private comes(dt: number, host: PieceHost) {
