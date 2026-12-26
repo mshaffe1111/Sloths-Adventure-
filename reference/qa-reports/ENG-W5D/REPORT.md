@@ -390,3 +390,8 @@ Code: 2ab6cafc56fc17bbfa4b1c2cc9649ac5a9d1444e, in 9-8's hash above.
 - **The hot floor really needs the sock:** without it he sits down, hops up and trots back, no heart. No leaf, hop or bounce of the stick gets him over.
 - A shape takes its thing from 60 px. The sock in the wall looks at him.
 - Hands: 31, 35 and 42 to 51 s; on the page 39 s both ways up. 42 of 42 tests, tsc 0. The table for two and the empty hands that knock are to do.
+
+## 12-26, afternoon: 9-8's petals, its place in the game, 9-9 whole in gray (written 3:59 PM ET; paused by the lead)
+- **Petals:** in paint the tower was drawn over them, and a toy page left their picture out. Both cured in 2ee3051ab; the flags are the knots and were always seen. Tested.
+- **9-8 in its place:** e8bf7b904. Played whole in the real game by the sure hand, both ways up: 2:12, no bump.
+- **9-9 whole in gray:** b8e19ca86, work in progress. Pictures and plays: w99-1226/. What is open and what was not checked: TURNOVER.md.

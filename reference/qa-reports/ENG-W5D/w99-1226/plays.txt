@@ -1,0 +1,5 @@
+# w99 (9-9 whole in gray) by one finger on the built page, 12-26, late hand; a little before b8e19ca86 (the way out hidden, things apart and the ground filled came after)
+upright normal late 1: AT THE DOOR 124.2 s, {"taken":5,"put":2,"thrown":0,"fits":3,"out":0,"lost":0}; view 440 by 952
+  0.0 opens1, 2.4 takes0, 3.8 in, 6.2 outOf, 6.4 puts0, 7.0 lands0, 7.9 takes1, 9.9 bounces, 10.7 bounces, 11.6 bounces, 11.9 rope0, 12.8 takes2, 14.5 clang, 15.2 clang, 16.2 clang, 16.2 fits2, 16.2 opens0, 18.1 hangs1, 18.6 shuts1, 0.0 opens2, 21.1 takes0, 21.6 puts0, 22.0 lands0, 22.7 takes1, 23.6
+sideways normal late 1: AT THE DOOR 128.1 s, {"taken":5,"put":2,"thrown":0,"fits":3,"out":0,"lost":0}; view 1169 by 540
+  0.0 opens1, 2.6 takes0, 3.9 in, 6.3 outOf, 6.5 puts0, 7.2 lands0, 8.0 takes1, 11.3 bounces, 12.1 bounces, 13.0 bounces, 13.3 rope0, 14.2 takes2, 15.9 clang, 16.7 clang, 17.4 fits2, 17.5 opens0, 19.3 hangs1, 19.8 shuts1, 0.0 opens2, 22.3 takes0, 22.8 puts0, 23.2 lands0, 23.9 takes1, 24.7 takes0, 26
