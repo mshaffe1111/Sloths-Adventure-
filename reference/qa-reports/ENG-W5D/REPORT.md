@@ -360,3 +360,33 @@ Code: 57346b855418506f77b22080851bb35bf0e9a3fc. It takes the place of cacd62937f
 - **Finger plays (CHECKED, w98-1225/plays.txt):** 8, both ways up, all out in 51 to 66 s.
 - One earlier play took 92 s with six catches at the dead end, while my test suite loaded the machine; the same hand alone on the machine 52 s and none.
 - **Tests:** 88 of 88 (cameraFollow, behindHim, behindHimPlay, copyHand, twoHands, twoHandsPlay, heatGround, pieceSounds); tsc 0; generality PASS. Not the full suite.
+
+## 12-26: 9-8 as the full level, in ART-W6's paint (written 3:04 PM ET)
+Code: 21555be6f9f5df78d746825f2c3d9779e0f851e3, on main b1670be5f; ART-W6's paint up to bcf92a10e is in it. Toys: w98p (paint), w98 (gray). Pictures and plays: w98-1226/.
+**The lead's rulings:** the floor counts the moment he stands on it, and what follows him waits till he has come by the knot (if he does not find it, a small light goes from him to it); on the three vines a thumb held to one side carries him over all three; Round and round shows the round once with a light after the second catch; the tenth floor is only climbed, with a window and the whole cloth far off in it; last of all the needle sews a small sloth beside the bird. No word but the one line. Petals and flags are in.
+**Found on the page today, and cured:**
+- **One gate kept a slow child for good.** "It rides away", Easy, sideways: 44 catches in a row. The gate opened about a second before what follows him was there. Headless, a hand half a second behind was lost there in 9 of 12. Now, once it has had him on a floor, it stays by the lamp that opens his gate, 0.8 s, then 1.6 s; the first try is as it was. And a lamp that rode away from him three times rides home and stays. The same hand now: 0 of 48 lost. A test holds it, red without the rule.
+- **The bird was a tangle** once a whole real way was sewn in. Her beak, feathers and feet stay themselves now; his wiggles are down her front, back and wing. A test holds it, red with the old picture.
+- The small sloth in green thread was a snowman: he is brown now, with fur, a light face and his eye patch.
+**Times, from the first step to the end card, by hands I wrote:**
+
+| Hand | Headless | On the page, paint |
+|---|---|---|
+| sure | 2:02 to 2:07, no catch | 2:20 both ways up, no catch |
+| child | middle 2:08 to 2:13, slowest 2:31 | 2:27 (Easy, upright, before the cure) |
+| small, half a second behind | middle 2:18 to 2:20, slowest 2:36 | 2:45 sideways, 2:56 upright, 4 and 5 catches |
+| never stops | 1:54 to 1:56 | 2:26 upright, 2:33 sideways, 2 catches each |
+
+**Where catches fall** (24 small hands, Normal): the first turn 22, "It rides away" 22, the first floor 6, "Under it" 4, all others 1 or none. Middle 2 for a whole level, most 5 (Easy 7).
+**Checks:** 45 of 45 in behindHim, behindHimPlay and threadPicture; tsc 0; generality PASS (at 89c7838ec). Drawing: at most 337 pictures and 3.3 screens a frame, far inside the limits. The whole suite: its first third green at c592294aa; the rest runs now on 21555be6f.
+**Not trusted:** no child has played it; sideways it is out of the picture 6 to 8% of the time (it lights nothing there); nobody has listened to it. It is a toy still: LEVEL_98 in world9.ts and taking out Dot's "way.9-8" are to do.
+
+## 12-26: the thin floor over a wall, an engine fault (written 3:04 PM ET)
+ee3d7f4b8e1f9348a2354382905bcf48aa80658e, one commit on main, given to ENG-W6MUD for 0.10.28. He came down on a thin floor with a wall close under it and sank up to 24 px into it for one frame. Red with the old call. Levels with such a floor: 3-4, 5-1 to 5-9, 6-7, 7-1, 7-2, 7-4 to 7-7, 7-10.
+
+## 12-26: 9-9's two cures (written 3:04 PM ET)
+Code: 2ab6cafc56fc17bbfa4b1c2cc9649ac5a9d1444e, in 9-8's hash above.
+- **Always a way, on paper:** 804 states, none without a way to the end (12-25: 171 of 438). What shuts behind him lets a rope down that brings the thing back. The shortest way: 19 moves, the hot floor crossed three times.
+- **The hot floor really needs the sock:** without it he sits down, hops up and trots back, no heart. No leaf, hop or bounce of the stick gets him over.
+- A shape takes its thing from 60 px. The sock in the wall looks at him.
+- Hands: 31, 35 and 42 to 51 s; on the page 39 s both ways up. 42 of 42 tests, tsc 0. The table for two and the empty hands that knock are to do.
