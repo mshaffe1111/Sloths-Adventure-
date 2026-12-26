@@ -1,0 +1,9 @@
+S='/tmp/claude-0/s/814435744300/scratchpad/val/'
+L=["Two new stages in World 8! Nobody to fight there. They all need to go to bed.",
+"8-7: seven little ones walk in their sleep. I'm the wall, and I'm the bridge!",
+"8-8: the whole tree is up! I bump them from below, then roll them into bed.",
+"I can't lose a heart in either one. So I take my time. I like that!"]
+print([len(x) for x in L]); q=lambda x:"'"+x.replace("'","\\'")+"'"
+p=S+'src/game/whatsNew.ts'; s=open(p,encoding='utf8').read(); k="export const WHATS_NEW: Release[] = [\n"; assert s.count(k)==1
+e="  {\n    version: '0.10.27',\n    date: '2026-12-26',\n    title: 'Everybody to bed',\n    items: [\n"+''.join(f"      {q(x)},\n" for x in L)+"    ],\n  },\n"
+open(p,'w',encoding='utf8').write(s.replace(k,k+e)); p=S+'package.json'; s=open(p).read(); assert s.count('"version": "0.10.26"')==1; open(p,'w').write(s.replace('"version": "0.10.26"','"version": "0.10.27"'))
