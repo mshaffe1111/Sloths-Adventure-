@@ -252,3 +252,12 @@ test("an otter's card stands by him, whichever way Pokey faces and however near 
   }
   assert.ok(far > 0, 'the control: without it a card goes far somewhere');
 });
+
+test("the narrator's line (7-5, 'Petal') is said wherever he is, needs nobody on the screen, goes out as the narrator's, and is never a lesson or a warning", () => {
+  const text = 'Every statue faces the temple, waiting for someone to finish a sentence.', none = { x0: 0, x1: 400, y0: 0, y1: 800 };
+  assert.equal(speakerFault({ x: 500, story: 'Petal' }, []), null, 'no face is asked for');
+  assert.equal(mayBeSaid({ x: 500, story: 'Petal' }, [], 520, none), true);
+  for (const kind of ['teach', 'warn'] as const) assert.match(speakerFault({ x: 500, story: 'Petal', [kind]: true }, []) ?? '', /narrator/);
+  const l = engineGuideLine(text, '7-55', { dot: false, who: 'Petal', laid: true });
+  assert.equal(l?.who, 'Petal'); assert.equal(l?.text, text);
+});

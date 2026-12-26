@@ -1,0 +1,6 @@
+import '../../src/game/headlessDom.ts';
+import { LEVEL_65 } from '../../src/game/direct/level65.ts';
+import { layDirect } from '../../src/game/direct/lay.ts';
+import { generateAllLevels } from '../../src/game/worldsData.ts';
+const c = { ...generateAllLevels().find((l) => l.id === '6-5')!, unlocked: true };
+for (const s of ['normal', 'easy'] as const) try { layDirect(c, LEVEL_65.layouts[0][s], s); console.log(s, 'laid'); } catch (e) { console.log(s, String((e as Error).message).split('; ').join('\n  ')); }

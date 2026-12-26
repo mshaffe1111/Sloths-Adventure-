@@ -1,0 +1,6 @@
+normal sure     to the top 40/40  13.4 s  put back a play at each 0.00 0.00 0.00  of those the sill went first 0.00 0.00 0.00  the sill's seconds left as he took it: worst 0.17 tenth 0.27 middle 0.57
+normal ordinary to the top 40/40  13.7 s  put back a play at each 0.00 0.00 0.00  of those the sill went first 0.00 0.00 0.00  the sill's seconds left as he took it: worst 0.00 tenth 0.20 middle 0.53
+normal child    to the top 40/40  14.3 s  put back a play at each 0.05 0.00 0.00  of those the sill went first 0.05 0.00 0.00  the sill's seconds left as he took it: worst 0.00 tenth 0.10 middle 0.50
+easy   sure     to the top 40/40  15.4 s  put back a play at each 0.00 0.00 0.00  of those the sill went first 0.00 0.00 0.00  the sill's seconds left as he took it: worst 0.50 tenth 0.60 middle 0.67
+easy   ordinary to the top 40/40  15.8 s  put back a play at each 0.00 0.00 0.00  of those the sill went first 0.00 0.00 0.00  the sill's seconds left as he took it: worst 0.33 tenth 0.47 middle 0.67
+easy   child    to the top 40/40  16.2 s  put back a play at each 0.00 0.00 0.00  of those the sill went first 0.00 0.00 0.00  the sill's seconds left as he took it: worst 0.07 tenth 0.30 middle 0.60

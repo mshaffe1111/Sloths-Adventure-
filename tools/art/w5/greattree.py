@@ -161,9 +161,12 @@ def tree(sheet):
     # the boughs, behind the trunk: their roots go into it, a leaf crown on each end and fork
     for i, (side, up, reach, th) in enumerate(((-1, 560, 540, 190), (1, 1010, 540, 200), (-1, 1560, 540, 185), (1, 2060, 530, 190), (-1, 2640, 540, 180), (1, 3120, 530, 170), (-1, 3680, 530, 160), (1, 4130, 510, 150), (-1, 4560, 470, 130))):
         h = (FOOT + (TOP - FOOT) * up / TALL) / 2; at = lambda q, dy: px(side * (h + q * reach), up + dy)
-        for q, dy, w in ((.6, 235, 330), (.92, 60, 380)): stamp(can, LEAF[(i + int(q * 3)) % 2], *inside(at(q, dy + 26), w), w * K, i % 2)
+        crown = lambda q, dy, w: stamp(can, LEAF[(i + int(q * 3)) % 2], *inside(at(q, dy + 26), w), w * K, i % 2)
+        crown(.92, 60, 380)
         limb(can, sheet, [px(side * (h - 60), up - 210), at(.16, -120), at(.34, 40), at(.62, 215)], [th * .62 * K, th * .4 * K, th * .16 * K], roll=.5, start=i * 90)
-        limb(can, sheet, [px(side * (h - 120), up - 250), at(.2, -170), at(.55, 40), at(1, 30)], [th * 1.5 * K, th * K, th * .66 * K, th * .24 * K], roll=.08 if side < 0 else .7, start=i * 140)
+        # (its leaves go OVER the fork's end: laid behind it, the end stood in front of them sawn off flat, 5-7, 12-23)
+        crown(.6, 235, 330)
+        limb(can, sheet, [px(side * (h - 120), up - 250), at(.2, -170), at(.55, 40), at(1, 30)], [th * 1.5 * K, th * K, th * .66 * K, th * .24 * K], ends=.1, roll=.08 if side < 0 else .7, start=i * 140)
         stamp(can, LEAF[(i + 1) % 2], *inside(at(.88, -4), 260), 260 * K, i % 2 == 0)
     # the trunk: great columns grown together, each running down into a root. The outer ones first
     for i, (a, c, w, end) in enumerate(((-.37, -520, .26, 70), (.37, 530, .26, 70), (-.27, -350, .34, 80), (.28, 370, .34, 80), (-.13, -190, .36, 110), (.15, 210, .36, 110), (.01, 20, .40, 180))):

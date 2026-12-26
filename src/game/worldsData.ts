@@ -160,6 +160,7 @@ export const WORLDS_DATA: WorldInfo[] = [
     bossName: 'Stone Idol Golem',
     bossTitle: 'Monolith Protector',
     bossQuote: 'None... may... pass. Take... your time.',
+    lair: { goalWords: 'Find out what the big one wants', description: 'Find out what the big one wants.' },
     ambientType: 'ancient_echo',
     palette: {
       skyTop: '#475569',
@@ -387,13 +388,15 @@ export function generateAllLevels(): LevelConfig[] {
         levelHeight,
         description: spec?.desc
           ? spec.desc.replace('{n}', String(spec.goal ?? targetCount))
-          : `Face ${world.bossName}. Watch for the warning before each attack, then hit back.`,
+          : world.lair?.description ?? `Face ${world.bossName}. Wait for the warning, then hit back.`,
         unlocked,
         completed,
         stars,
         highScore,
         bestTime,
         ...(travel ? { travel } : {}),
+        ...(spec?.asides === false ? { asides: false as const } : {}),
+        ...(objType === 'boss_lair' && world.lair ? { goalWords: world.lair.goalWords } : {}),
       });
     });
   });

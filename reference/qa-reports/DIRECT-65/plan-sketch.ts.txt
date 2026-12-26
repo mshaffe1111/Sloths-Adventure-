@@ -1,0 +1,49 @@
+/** THROWAWAY (DIRECT-65): 6-5's row as real data, to measure it before the plan. Never pushed as game code. */
+import type { Beat, DirectLayout, Floor, Setting } from './lay.ts';
+export const W = 900, BED = 1160, H = 1500;
+export function sketch65(s: Setting): { layout: DirectLayout; marks: Record<string, number> } {
+  const easy = s === 'easy', e = easy ? 12 : 0, up = (u: number) => W - u;
+  const F = (x0: number, x1: number, u: number): Floor => ({ x0, x1, y: up(u) });
+  const gray = (x0: number, x1: number, roots: Array<[number, number, number]> = []) => ({ kind: 'gray' as const, x0: x0 + e, x1: x1 - e, y: W, bed: BED, ...(roots.length ? { roots: roots.map(([a, b, u]) => ({ x0: a - e, x1: b + e, up: u })) } : {}) });
+  const beats: Beat[] = [], m: Record<string, number> = {};
+  // 1 FOLLOW DOT: five roots, no two gaps alike
+  const r1: Array<[number, number, number]> = [[666, 816, 20], [900, 1030, 44], [1134, 1254, 26], [1346, 1466, 60], [1592, 1742, 30]];
+  beats.push({ name: '1 follow dot', x0: 0, x1: 2000, floors: [F(0, 600 + e, 60), F(1832 - e, 2050, 70), F(2050, 2680, 110), F(2680, 3040 + e, 50)], flags: [{ x: 300, floor: up(60) }, { x: 1960, floor: up(70) }],
+    water: [gray(600, 1832, r1)], dot: [{ x0: 460, x1: 1990, first: [{ x: 570, floor: up(60) }, ...r1.map(([a, b, u]) => ({ x: (a + b) / 2, floor: up(u) })), { x: 1890, floor: up(70) }] }] });
+  // 2,3 THE DOCK: one basket, a sleepy one
+  beats.push({ name: '3 be still', x0: 2000, x1: 3040, lunch: [{ x0: 2380, x1: 2960, floor: up(110), at: [2270], otters: [{ x: 2490, sleepy: true }, { x: 2800, floor: up(50) }] }] });
+  // the hop over: two roots, a spear between them
+  beats.push({ name: '3b over', x0: 3040, x1: 3700, floors: [F(3640 - e, 4370, 120)], flags: [{ x: 3710, floor: up(120) }], water: [gray(3040, 3640, [[3150, 3270, 40], [3400, 3520, 64]])], rings: [{ at: 3335, up: 'spear' }] });
+  // 4 TWO TAKE TURNS: down onto the rafts
+  beats.push({ name: '4 by turns', x0: 3700, x1: 5000, floors: [F(4370, 4700, 70), F(4700, 4990 + e, 30)], lunch: [{ x0: 4040, x1: 4900, floor: up(120), at: [3930], otters: [{ x: 4150 }, { x: 4350 }, { x: 4580, floor: up(70) }, { x: 4820, floor: up(30) }] }] });
+  // the ladder of roots up
+  beats.push({ name: '4b up', x0: 5000, x1: 5700, floors: [F(5120 - e, 5250 + e, 80), F(5370 - e, 5480 + e, 160), F(5600 - e, 5770, 110), F(5770, 6180 + e, 90)], flags: [{ x: 5660, floor: up(110) }], water: [gray(4990, 5120), gray(5250, 5370), gray(5480, 5600)] });
+  // 5 OUT, OVER, IN: three gaps, three different leaps
+  const c = [[6180, 6300, 50], [6600, 6726, 84], [7030, 7160, 70]] as const;
+  beats.push({ name: '5 restack', x0: 5700, x1: 7700, floors: [F(6300 - e, 6600 + e, 50), F(6726 - e, 7030 + e, 84), F(7160 - e, 7470, 70), F(7470, 7800 + e, 30)], water: c.map(([a, b]) => gray(a, b)),
+    lunch: [{ x0: 5960, x1: 7560, floor: up(80), at: [[5850, up(90)], [6385, up(50)], [6830, up(84)], [7250, up(70)]], otters: [{ x: 6070, floor: up(90) }, { x: 6240 - 90, floor: up(90) }, { x: 6480, floor: up(50) }, { x: 6570, floor: up(50) }, { x: 6900, floor: up(84) }, { x: 7005, floor: up(84) }, { x: 7370, floor: up(70) }], passer: [7780, 7540] }] });
+  // 6 BACK AS WELL AS ON: his basket meets a stack; back and up onto a crate, and over it; the other basket comes by up there
+  beats.push({ name: '6 back and up', x0: 7700, x1: 9300, floors: [F(7920 - e, 8380, 100), F(8380, 8700, 50), F(8700, 9090, 262), F(9090, 9500 + e, 200), { x0: 8430 - e, x1: 8590 + e, y: up(168), thin: 26, style: 'log' }], flags: [{ x: 7980, floor: up(100) }, { x: 9440, floor: up(200) }], water: [gray(7800, 7920)],
+    lunch: [{ x0: 8260, x1: 9220, floor: up(170), at: [[8170, up(100)], [8790, up(262)]], otters: [{ x: 8330, floor: up(100) }, { x: 8530, floor: up(50) }, { x: 8900, floor: up(262) }, { x: 9140, floor: up(200) }] }] });
+  // down again
+  beats.push({ name: '6b down', x0: 9300, x1: 10000, floors: [F(9620 - e, 9740 + e, 180), F(9870 - e, 10260, 60)], flags: [{ x: 9930, floor: up(60) }], water: [gray(9500, 9620), gray(9740, 9870)] });
+  // 7 ONLY TASTING: five rafts
+  const line = (name: string, x: number, n: number, pitch: number, far: number, tail: number, after: Partial<Beat>, extra: { at?: Array<[number, number]>; breaks?: number; otters?: Array<{ x: number; floor?: number }> } = {}) => {
+    const q = { x0: x, x1: x + n * pitch, pitch, floor: up(28) };
+    beats.push({ name, x0: x - 100, x1: q.x1 + tail, ...after, water: [gray(x - e, q.x1 + e), ...(after.water ?? [])],
+      lunch: [{ x0: x - 10, x1: q.x1 + far, floor: up(28), at: [[x - 110, up(60)], ...(extra.at ?? [])], otters: [...Array.from({ length: Math.ceil(n / 2) }, (_, i) => ({ x: Math.round(x + (0.9 + i * 2.1) * pitch), post: 62 })).filter((o) => o.x < q.x1 - 30), ...(extra.otters ?? [])], queue: q, ...(extra.breaks ? { breaks: extra.breaks } : {}) }] });
+    return q;
+  };
+  const q1 = line('7 only tasting', 10260, 5, 140, 200, 700, { floors: [F(10960, 11360 + e, 28), F(11456 - e, 11590 + e, 96), F(11700 - e, 11960, 90), F(11960, 12200, 60)], flags: [{ x: 11760, floor: up(90) }], water: [gray(11360, 11456), gray(11590, 11700)] }, { otters: [{ x: 11060 }] });
+  // 8 THE CRUX: eight rafts, a gap, the lid breaks, the roots with the spear behind
+  const q2x = 12200, q2e = q2x + 8 * 130;
+  const q2 = line('8 the crux', q2x, 8, 130, 700, 2000, { floors: [F(q2e, q2e + 260 + e, 28), F(q2e + 380 - e, q2e + 800 + e, 28), F(q2e + 1180 - e, q2e + 1320 + e, 100), F(q2e + 1425 - e, q2e + 1560 + e, 176), F(q2e + 1680 - e, q2e + 2100 + e, 240)], flags: [{ x: q2e + 755, floor: up(28) }, { x: q2e + 1760, floor: up(240) }],
+    water: [gray(q2e + 260, q2e + 380), gray(q2e + 800, q2e + 1180, [[q2e + 910, q2e + 1050, 40]]), gray(q2e + 1320, q2e + 1425), gray(q2e + 1560, q2e + 1680)], rings: [{ at: [q2e + 855, q2e + 1115], up: 'spear' }] },
+    { at: [[q2e + 460, up(28)]], breaks: q2e + 640, otters: [{ x: q2e + 100 }, { x: q2e + 230 }, { x: q2e + 560 }, { x: q2e + 690 }] });
+  // 9 SHE LANDS AHEAD: and on the last one she stays
+  const z = q2e + 2100, r9: Array<[number, number, number]> = [[z + 130, z + 250, 210], [z + 350, z + 460, 230], [z + 545, z + 665, 200], [z + 750, z + 1300, 214]];
+  beats.push({ name: '9 she stays', x0: z, x1: z + 1300, floors: r9.map(([a, b, u], i) => F(a - e, i === 3 ? b : b + e, u)), water: r9.map(([a], i) => gray(i ? r9[i - 1][1] : z, a)),
+    dot: [{ x0: z - 160, x1: z + 1290, first: [{ x: z - 40, floor: up(240) }, ...r9.map(([a, b, u], i) => ({ x: i === 3 ? a + 28 : (a + b) / 2, floor: up(u) }))] }] });
+  Object.assign(m, { q1: q1.x0, q2: q2.x0, z, width: z + 1300 });
+  return { layout: { width: z + 1300, height: H, spawn: process.env.SPAWN ? { x: Number(process.env.SPAWN.split(',')[0]), floor: up(Number(process.env.SPAWN.split(',')[1])) } : { x: 170, floor: up(60) }, exit: { x: z + 1010, floor: up(214) }, beats }, marks: m };
+}

@@ -39,16 +39,16 @@ export function playTwo(setting: Setting, who: Who, seed: number, first: 0 | 1 =
     const at = row.findIndex((q) => h.on() === q.id);
     if (h.on() === sky.id) return end('out', true);
     if (at < 0) {
-      // (on their floor: up on the low palm, once it lies there)
+      // (on their floor: up on the low palm, once it is held out)
       if (h.on() !== floor.id) return end('somewhere');
-      if (two.pair.palms[0].phase !== 'low') { h.frame({}); continue; }
+      if (!two.pair.held(0)) { h.frame({}); continue; }
       h.hop(row[0]); continue;
     }
-    // (he waits for it to go up; then the other's; from there, once they have the vine, straight up on to it)
-    if (two.pair.palms[at].phase !== 'up' || (at && two.pair.vine < 1)) { h.frame({}); continue; }
+    // (the other's is held out as he stands on the first; from there, once they have the vine, straight up and once more in the air, on to it)
+    if (at ? two.pair.vine < 1 : !two.pair.held(1)) { h.frame({}); continue; }
     if (idle) h.wait(idle); else h.wait(h.rnd() * h.late);
     if (!at) h.hop(row[1]);
-    else { h.frame({ press: true, jump: true, up: true }); for (let k = 0; k < 20 && !sim.p.climbing && !sim.p.grounded; k++) h.frame({ jump: k < 6, up: k < 6 }); rest = sim.t; continue; }
+    else { h.frame({ press: true, jump: true, up: true }); for (let k = 0; k < 40 && !sim.p.climbing && !sim.p.grounded; k++) h.frame({ jump: true, up: true, ...(k === 10 ? { press: true } : {}) }); rest = sim.t; continue; }
     while (!sim.p.grounded && sim.t < stop) h.frame({});
     if (h.on() === floor.id) falls++;
   }

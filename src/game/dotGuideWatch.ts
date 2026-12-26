@@ -113,7 +113,7 @@ export interface StruggleHelp {
   /** what got him, for a death */
   cause?: DeathCause;
 }
-export type DeathCause = 'fall' | 'foe' | 'other' | 'water' | 'crumble' | 'gapWide' | 'vine' | 'pushLog';
+export type DeathCause = 'fall' | 'foe' | 'other' | 'water' | 'crumble' | 'gapWide' | 'vine' | 'pushLog' | 'breath';
 
 export const STRUGGLE = {
   /** two deaths this close together count as the same spot (px) */
@@ -123,7 +123,7 @@ export const STRUGGLE = {
   turns: 6,
   /** a turn counts once he has gone this far the one way (px): a twitch of the thumb is not a turn */
   turnPx: 40,
-  /** progress: this far further right, or this far higher, than his best so far */
+  /** progress: this far past the ground he has covered so far, to either side, or up or down */
   progressDx: 60,
   progressDy: 80,
   /** the stuck help comes at most this often */
@@ -141,6 +141,8 @@ export const STRUGGLE_LINES: Record<StruggleKind | `death-${DeathCause}`, string
   'death-crumble': dotText('help.twice.crumble', 'Shaky branches drop. Keep moving!'),
   'death-gapWide': dotText('help.twice.gapWide', 'Flick up again midair for the far side.'),
   'death-vine': dotText('help.twice.vine', 'Slide straight up. It always climbs.'),
+  // (a pond whose pads breathe, breathAim.ts BREATH_HELP: who stops to look on each pad is who drowns there; the lead, 12-25)
+  'death-breath': dotText('help.twice.breath', "Don't stop on the pads. Keep hopping!"),
   'death-pushLog': dotText('help.pushLog', 'Slide into the log and keep holding.'),
   death: dotText('help.twice.generic', 'That spot again. Slow down and look first.'),
   stuck: dotText('help.stuck15', 'This way, Pokey! Try over here.'),
@@ -148,18 +150,33 @@ export const STRUGGLE_LINES: Record<StruggleKind | `death-${DeathCause}`, string
 };
 /**
  * The help after a second death in one spot, by what got him (DOT-10). On Tips the plain three (a fall, an animal, anything else); on
- * Help the specific line for the cause, the log first (Easy players lost the most lives at "Push the log").
+ * Help the specific line for the cause, the log first (Easy players lost the most lives at "Push the log"). At a breathing pond its own line
+ * on both: "slow down and look" is what drowns him there.
  */
 export function deathLine(cause: DeathCause, specific: boolean): string {
+  if (cause === 'breath') return STRUGGLE_LINES['death-breath'];
   if (!specific) return STRUGGLE_LINES[cause === 'fall' ? 'death-fall' : cause === 'foe' ? 'death-foe' : 'death-other'];
   return STRUGGLE_LINES[`death-${cause}`];
 }
 
+/**
+ * The breathing pond's line is due NOW, as the help ladder's is (helpLadder.ts helpGuideLine, pushHelpLine): not after Tips' 30 s gap, nor while
+ * he blinks. The stage's warning of that water, which he has now fallen in twice, gives way to it: unread, it stayed up three times its reading
+ * time, and he was over the pond, or out of lives, before Dot could say how (2-2 on the page, upright, 12-25).
+ */
+export const POND_DUE = { soon: true, anyway: true } as const;
+export function pondRoom(q: { clear(f: (l: { stageWarn?: true }) => boolean, now: number, at?: boolean): void }, now: number): void {
+  q.clear((l) => !!l.stageWarn, now, true);
+}
+
 export class StruggleWatch {
-  private deaths: { x: number; y: number }[] = [];
-  private helpedSpots: { x: number; y: number }[] = [];
+  private deaths: { x: number; y: number; pond?: string }[] = [];
+  private helpedSpots: { x: number; y: number; pond?: string }[] = [];
   private bestX = -Infinity;
   private bestY = Infinity;
+  /** and the furthest left and the lowest he has been: new ground is progress whichever way it lies */
+  private leftX = Infinity;
+  private lowY = -Infinity;
   private lastStuckAt = -Infinity;
   private clock = 0;
   private airKicks = 0;
@@ -172,23 +189,24 @@ export class StruggleWatch {
 
   /** a new run of the stage, or a respawn: progress counts from here */
   restart(x: number, y: number): void {
-    this.bestX = x;
-    this.bestY = y;
+    this.bestX = this.leftX = x;
+    this.bestY = this.lowY = y;
     this.airKicks = 0;
     this.turns = 0;
     this.dir = 0;
     this.turnX = x;
   }
 
-  /** he lost a life at (x, y) */
-  death(x: number, y: number, cause: DeathCause, specific = false): StruggleHelp | null {
-    const same = this.deaths.some((d) => Math.abs(d.x - x) < STRUGGLE.spotDx && Math.abs(d.y - y) < STRUGGLE.spotDy);
-    this.deaths.push({ x, y });
+  /** he lost a life at (x, y); `pond`: at a breathing pond (breathAim.ts breathFellAt), which is one spot from bank to bank */
+  death(x: number, y: number, cause: DeathCause, specific = false, pond?: string): StruggleHelp | null {
+    const here = (d: { x: number; y: number; pond?: string }) => (pond || d.pond ? d.pond === pond : Math.abs(d.x - x) < STRUGGLE.spotDx && Math.abs(d.y - y) < STRUGGLE.spotDy);
+    const same = this.deaths.some(here);
+    this.deaths.push({ x, y, pond });
     if (!same) return null;
     // once per spot
-    if (this.helpedSpots.some((d) => Math.abs(d.x - x) < STRUGGLE.spotDx && Math.abs(d.y - y) < STRUGGLE.spotDy)) return null;
-    this.helpedSpots.push({ x, y });
-    return { kind: 'death', cause, key: `struggle:death:${Math.round(x / 100)}`, text: deathLine(cause, specific) };
+    if (this.helpedSpots.some(here)) return null;
+    this.helpedSpots.push({ x, y, pond });
+    return { kind: 'death', cause, key: `struggle:death:${pond ?? Math.round(x / 100)}`, text: deathLine(cause, specific) };
   }
 
   /** a kick: three in a row with nothing in reach is a thumb that meant to run */
@@ -226,9 +244,12 @@ export class StruggleWatch {
         this.airKicks = kicks;
       }
     }
-    if (x > this.bestX + STRUGGLE.progressDx || y < this.bestY - STRUGGLE.progressDy) {
+    // (a level may set off left, 6-7, or lead down: he was called stuck there on the right way, the lead, 12-23)
+    if (x > this.bestX + STRUGGLE.progressDx || y < this.bestY - STRUGGLE.progressDy || x < this.leftX - STRUGGLE.progressDx || y > this.lowY + STRUGGLE.progressDy) {
       this.bestX = Math.max(this.bestX, x);
       this.bestY = Math.min(this.bestY, y);
+      this.leftX = Math.min(this.leftX, x);
+      this.lowY = Math.max(this.lowY, y);
       this.turns = 0;
       return null;
     }
@@ -255,4 +276,14 @@ export class StruggleWatch {
     this.lastStuckAt = this.clock;
     return { kind: 'stuck', key: `struggle:stuck:${Math.round(this.clock / 1000)}`, text: STRUGGLE_LINES.stuck };
   }
+}
+
+/** how far under his feet a floor still is one he hops on (px): more than a jump's own rise */
+const FLOOR_UNDER = 260;
+/** What he does now needs his eyes (TickEnv.eyes): he is on a vine or a rope, or in the air with no floor under him. A hop on a floor does not */
+export function needsEyes(v: GuideView): boolean {
+  if (v.flight) return false;
+  if (v.climbing || v.swinging || v.hanging) return true;
+  if (v.grounded) return false;
+  return !v.platforms.some((p) => !p.broken && v.px >= p.x && v.px <= p.x + p.width && p.y >= v.py - 4 && p.y <= v.py + FLOOR_UNDER);
 }

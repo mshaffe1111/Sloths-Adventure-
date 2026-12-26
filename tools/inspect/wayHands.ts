@@ -1,0 +1,73 @@
+/**
+ * THE HAND-MADE LEVELS A BOT CANNOT READ, PLAYED WHOLE BY THEIR OWNERS' OWN HANDS (ENG-BOTS2; the lead, 12-24: "until a bot can read a level, its owner's recorded hand through the whole level is
+ * the proof, played by the test with its time in it"). One place for all who ask how long a level is: handMadePace.test.ts (wayPace.ts) and stageQuality.test.ts.
+ *
+ *   quick     the owner's sure hand, who knows the way and never waits for himself
+ *   typical   his ordinary one
+ *
+ * Each plays the level in its OWN PLACE in the world, from its start to its door, by the game's own touch, hearts and all: chairToy (direct/chairsToy.ts) hands him that in place of the toy.
+ * A level leaves this list the day the bots can play it (castBots.ts). 7-3 and 7-8 never stood on it: their bots play them.
+ *
+ *   npx tsx tools/inspect/wayHands.ts --stage 7-1 [--who quick|typical] [--setting normal|easy] [--seed 1] [--json]
+ */
+import { pathToFileURL } from 'node:url';
+import '../../src/game/headlessDom.ts';
+import { chairToy, inPlace } from '../../src/game/direct/chairsToy.ts';
+import type { Pad, RealPlay } from '../../src/game/realPlay.ts';
+import type { Setting } from '../../src/game/direct/lay.ts';
+import { HALL75_TOY, hall75Layout, MARKS_75 } from '../../src/game/direct/hall75Harness.ts';
+import { pilot } from '../engine/d75pilot.mjs';
+import { HANDS } from '../difficulty/hand.ts';
+import { fightPlay } from './golemRing.ts';
+import { play72 } from '../difficulty/climb72.ts';
+import { play79 } from '../difficulty/hall79Hand.ts';
+import { ride74 } from '../difficulty/level74Hand.ts';
+import { play76 } from '../difficulty/level76Hand.ts';
+import { playHeavy } from '../difficulty/heavyHand.ts';
+import { playRoad } from '../difficulty/road71Hand.ts';
+
+export type Pace2 = 'quick' | 'typical';
+/** he is at the door, or where he was when he stopped */
+type Played = { out: boolean; at: string };
+const who = (w: Pace2) => (w === 'quick' ? 'sure' : 'ordinary') as 'sure' | 'ordinary';
+/** 7-5 by DIRECT-63's pilot, which plays the page and the engine alike (d75pilot.mjs): it wants to see where the sentries are, and says what the thumb does */
+function play75(s: Setting, w: Pace2, seed: number): Played {
+  const r = chairToy(HALL75_TOY, hall75Layout, s), e = r.e as unknown as { exitOn: boolean; pieces: Array<{ kind: string }> }, M = MARKS_75[s], p = r.p;
+  const k = e.pieces.find((q) => q.kind === 'sentry') as unknown as { halls?: unknown[]; hall?: unknown; men: { men: Array<{ x: number; phase: string; moss: number; given: number; row: { id: string; dust?: unknown; comes?: unknown } }> } };
+  let z = seed * 7919; const rnd = () => (z = (z * 16807) % 2147483647) / 2147483647, late = HANDS[who(w)].late;
+  const go = pilot(M as never, { rnd, sloppy: late, looks: w === 'quick' ? 0 : 2 }) as (q: object) => Pad;
+  for (let n = 0; n < 420 * 30 && !e.exitOn; n++) r.frame(go({ x: p.x, y: p.y, vy: p.vy, g: p.grounded, heavy: !!k.halls?.length || !!k.hall, doors: k.halls ?? (k.hall ? [k.hall] : []), men: k.men.men.map((m) => ({ x: m.x, id: m.row.id, dust: m.row.dust, comes: !!m.row.comes, phase: m.phase, moss: m.moss, given: m.given })) }));
+  return { out: e.exitOn, at: `x ${Math.round(p.x)}, y ${Math.round(p.y)}` };
+}
+export const WAY_HANDS: Readonly<Record<string, (setting: Setting, w: Pace2, seed: number) => Played>> = {
+  '7-1': (s, w, n) => { const q = playRoad(s, who(w), n); return { out: q.done, at: q.at }; },
+  '7-2': (s, w, n) => { const q = play72(s, who(w), n); return { out: q.done, at: q.at }; },
+  '7-4': (s, w, n) => ride74(s, w === 'quick' ? 'sure' : 'late', true, n),
+  '7-5': play75,
+  '7-6': (s, w, n) => play76(s, who(w), n),
+  '7-7': (s, w, n) => { const q = playHeavy(s, who(w), n); return { out: q.done, at: q.log.join('; ') }; },
+  '7-9': (s, w, n) => { const q = play79(s, who(w), n); return { out: q.done, at: q.at }; },
+  '7-10': (s, w, n) => { const q = fightPlay(w === 'quick' ? 'knows it' : 'ordinary', s, n); return { out: q.home, at: q.at }; },
+};
+/** the hand's run: at the door or not, the hearts it cost, and the level in play */
+export interface HandRun extends Played { hearts: number; seconds: number }
+export function handRun(stage: string, setting: Setting, w: Pace2, seed = 1, onFrame?: (sim: RealPlay) => void): HandRun {
+  const play = WAY_HANDS[stage];
+  let sim: RealPlay | undefined, frames = 0;
+  const q = inPlace(stage, seed, (r) => {
+    sim = r; r.useRealInput(undefined, true); r.safe = false;
+    const step = r.frame.bind(r); r.frame = (pad) => { step(pad); frames++; onFrame?.(r); };
+  }, () => play(setting, w, seed));
+  // (his last steps to the door, if his owner's hand stops before it)
+  const e = sim!.e as unknown as { exitOn: boolean; fightWon?: boolean; statHeartsLost: number }, there = () => e.exitOn || !!e.fightWon; // (a guardian's level is won, and ends by itself)
+  for (let k = 0; q.out && !there() && k < 1500; k++) sim!.frame(k < 240 ? { right: true } : {});
+  return { out: q.out && there(), at: q.out && !there() ? `he stands before the door (x ${Math.round(sim!.p.x)}, y ${Math.round(sim!.p.y)})` : q.at, hearts: e.statHeartsLost, seconds: frames / 30 };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
+  for (const id of arg('--stage') ? [arg('--stage')!] : Object.keys(WAY_HANDS)) for (const s of (arg('--setting') ? [arg('--setting')] : ['normal', 'easy']) as Setting[]) for (const w of (arg('--who') ? [arg('--who')] : ['quick', 'typical']) as Pace2[]) {
+    const q = handRun(id, s, w, Number(arg('--seed') ?? 1));
+    console.log(process.argv.includes('--json') ? JSON.stringify({ stage: id, setting: s, who: w, ...q }) : `${id} ${s} ${w}: ${q.out ? 'at the door' : `NOT at the door: ${q.at}`}, ${q.seconds.toFixed(0)} s, ${q.hearts} hearts`);
+  }
+}

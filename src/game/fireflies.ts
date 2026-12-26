@@ -158,6 +158,7 @@ export function layBars(rows: readonly FirefliesLaid[], platforms: Platform[]): 
     if (!(b.x1 - b.x0 >= 24 && b.x1 - b.x0 <= 60)) bad.push(`${name} are ${b.x1 - b.x0} px thick: 24 to 60`);
     if (!by.length || foot - p.y < BARS_LEAST) { bad.push(`${name} stand ${by.length ? Math.round(foot - p.y) : 0} px over the ground beside them: ${BARS_LEAST} or more, or he jumps them`); continue; }
     p.art = 'stilt';
+    p.bars = true;
     // (the earth runs on under them: the floor before them goes as far as they do)
     const under = platforms.find((q) => q !== p && q.type === 'solid' && Math.abs(q.x + q.width - b.x0) < 1 && Math.abs(q.y - foot) < 1);
     if (under) under.width += b.x1 - b.x0;

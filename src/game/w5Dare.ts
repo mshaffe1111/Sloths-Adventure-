@@ -10,8 +10,8 @@ import type { Platform } from './types.ts';
 
 /** what Dot says the first time (the lead's words, 12-22, direct-55.txt; w5Lines.ts and dotTips.ts read them here) */
 export const DARE_TEACH = {
-  /** the first golden post in view (the lead, 12-22 10:10 AM: one card, not two) */
-  post: 'A resting place! Duck to pick it, but then it\'s gone.',
+  /** the first golden post in view: how, what he gets, then the price (the lead, 12-23: the old card said only what he loses, and "it" could be the flower) */
+  post: 'Duck to pick it. It wakes sleeping stumps! But this rest goes.',
   /** the first warm steam in view */
   warmSteam: 'Warm steam! Open your leaf and ride it.',
   /** a wilted post in view, only while he carries an orchid */

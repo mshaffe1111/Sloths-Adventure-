@@ -1,13 +1,13 @@
 /**
  * wheelsArt — A WHEEL HE TURNS, ITS PIPE AND ITS BUCKETS drawn (wheels.ts, ENG-W6TIDE). NAMED STAND-INS, through one lookup each: the wheel is World 6's
- * painted sluice wheel (w6PropsData.ts), its disc cut out and turned; the pipe is a root, code-drawn, the water in it a brighter line behind its head; the
- * bucket is the floats' boat (tideArt.ts). Baked once: no gradient, filter or clip in a frame (PERFORMANCE-RULES §2).
+ * painted sluice wheel (w6PropsData.ts), its disc cut out and turned; its pipe is old bamboo
+ * (millPipe.ts); the bucket is the floats' boat (tideArt.ts). Baked once: no gradient, filter or clip in a frame (PERFORMANCE-RULES §2).
  */
 import { trackAtlas } from './atlasLoader.ts';
 import type { WaterView } from './openWaterArt.ts';
 import { drawFloat } from './tideArt.ts';
 import { W6_WATER_FRAMES, W6_WATER_URL } from './w6PropsData.ts';
-import { along } from './lookAlong.ts';
+import { drawMillPipe, loadMillPipe } from './millPipe.ts';
 import { BUCKET, type WheelRow } from './wheels.ts';
 
 type G = CanvasRenderingContext2D;
@@ -18,6 +18,7 @@ const F = W6_WATER_FRAMES['sluice-wheel'];
 let sheet: HTMLImageElement | null = null;
 const parts: { stand?: HTMLCanvasElement; disc?: HTMLCanvasElement; post?: HTMLCanvasElement } = {};
 export function warmWheels(): void {
+  loadMillPipe();
   if (sheet || typeof Image === 'undefined') return;
   const im = (sheet = new Image()), gone = () => { sheet = null; };
   trackAtlas(im, W6_WATER_URL, () => bake(im), gone, gone);
@@ -56,35 +57,8 @@ export function drawTurnWheel(ctx: G, x: number, floor: number, a: number, v: Wa
   } else ctx.drawImage(parts.disc, D.x - F.ax - D.rx, D.y - F.ay - D.ry, D.rx * 2, D.ry * 2), ctx.drawImage(parts.post, -F.ax, -F.ay);
   ctx.restore();
 }
-/** its pipe, a hollow root: dry, or with its water as far as `wet` px along it, the head of it bright */
-export function drawPipe(ctx: G, w: WheelRow, at: readonly number[], wet: number, time: number, v: WaterView): void {
-  const P = w.pipe!, len = at[at.length - 1];
-  const seen = (i: number) => Math.max(P[i][0], P[i + 1][0]) > v.x0 - 30 && Math.min(P[i][0], P[i + 1][0]) < v.x1 + 30 && Math.max(P[i][1], P[i + 1][1]) > v.y0 - 30 && Math.min(P[i][1], P[i + 1][1]) < v.y1 + 30;
-  const line = (to: number) => {
-    let any = false, pen = false;
-    ctx.beginPath();
-    for (let i = 0; i + 1 < P.length && at[i] < to; i++) {
-      if (!seen(i)) { pen = false; continue; }
-      const e = at[i + 1] <= to ? P[i + 1] : along({ pts: P as Array<readonly [number, number]>, at: at as number[] }, to);
-      if (!pen) ctx.moveTo(P[i][0], P[i][1]);
-      ctx.lineTo(e[0], e[1]);
-      any = pen = true;
-    }
-    return any;
-  };
-  ctx.save();
-  ctx.lineCap = ctx.lineJoin = 'round';
-  for (const [c, t] of [['#241d18', 30], ['#5b4a3a', 24], ['#77634d', 13], ['#2c2621', 9]] as const) { ctx.strokeStyle = c; ctx.lineWidth = t; if (line(len)) ctx.stroke(); }
-  if (wet > 0) {
-    for (const [c, t] of [['#58b8b0', 9], ['#c9f4e6', 4]] as const) { ctx.strokeStyle = c; ctx.lineWidth = t; if (line(wet)) ctx.stroke(); }
-    if (wet < len) {
-      const [x, y] = along({ pts: P as Array<readonly [number, number]>, at: at as number[] }, wet);
-      ctx.fillStyle = 'rgba(214, 252, 240, 0.9)';
-      ctx.beginPath(); ctx.arc(x, y, 13 + Math.sin(time * 30) * 2, 0, 7); ctx.fill();
-    }
-  }
-  ctx.restore();
-}
+/** its pipe: dry, or with its water as far as `wet` px along it, the head of it bright */
+export function drawPipe(ctx: G, w: WheelRow, at: readonly number[], wet: number, time: number, v: WaterView): void { drawMillPipe(ctx, w.pipe!, at, wet, time, v); }
 /** the rope, and one bucket hung on it, its floor's middle at (x, y) */
 export function drawRope(ctx: G, x: number, top: number, bottom: number, w: number, v: WaterView): void {
   if (x < v.x0 - w || x > v.x1 + w) return;

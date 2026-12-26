@@ -1,6 +1,6 @@
 /**
  * RIGHT HELD THE WHOLE WAY (the lead, 12-23: a thumb must always do something): the three carvings dug on the engine by digHand.ts, each hand, each way of playing, both settings; the hall falls;
- * then a child who knows one thing: right, held, and never let go. Red: he stops for good at a place from which neither up nor right takes him on, unless it is the right end of a tunnel he dug no further, with a road
+ * then a child who knows one thing: right, held, and never let go. Red: he stops for good at a place from which neither up nor right nor the two together (a lump of what fell, ENG-W7DIG) takes him on, unless it is the right end of a tunnel he dug no further, with a road
  * back out of it; or he is hurt, or he falls out of the world.
  *   npx tsx tools/inspect/dugRight.ts [--seeds 1-7]
  */
@@ -17,7 +17,7 @@ import { digHand, type Kind } from '../difficulty/digHand.ts';
 import { playStep, roadTo, whereNow } from './dugPlay.ts';
 
 const HAND = { left: { left: true }, right: { right: true }, up: { up: true }, down: { down: true } } as const, i0 = process.argv.indexOf('--seeds'), [a, b] = (i0 > 0 ? process.argv[i0 + 1] : '1-7').split('-').map(Number);
-const T = { halls: 0, out: 0, up: 0, right: 0, back: 0, red: 0, hangs: 0, longest: 0 }, ends = new Map<string, number>();
+const T = { halls: 0, out: 0, up: 0, hop: 0, right: 0, back: 0, red: 0, hangs: 0, longest: 0 }, ends = new Map<string, number>();
 for (const [kind, way] of [['dig', 'short'], ['dig-second', 'short'], ['dig-deep', 'short'], ['dig-deep', 'neat'], ['dig-deep', 'greedy']] as Array<[string, Kind]>) for (const who of ['sure', 'ordinary', 'child'] as const) for (const set of ['normal', 'easy'] as const) for (let seed = a; seed <= (b ?? a); seed++) {
   const r = chairToy(DIG_TOY, (s) => digHallLayout(s, kind, seed), set), find = <X,>(k: string) => (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === k) as unknown as X, W = find<PicturePiece>('picture'), H = find<DugHallPiece>('dugHall');
   for (let i = 0; i < 300 && r.p.x < DUG_ROW.x0 + BAY.w / 2 - 30; i++) r.frame({ right: true });
@@ -42,6 +42,8 @@ for (const [kind, way] of [['dig', 'short'], ['dig-second', 'short'], ['dig-deep
   r.frame({});
   if (go({ up: true })) { T.up++; continue; }
   r.frame({}); if (go({ right: true })) { T.right++; continue; }
+  // (what fell lies before him, dugLumps.ts: right, and a flick up)
+  { r.frame({}); const x0 = r.p.x; for (let i = 0; i < 60; i++) r.frame({ right: true, press: i === 20, jump: i >= 20 && i < 23 }); if (r.p.x > x0 + 60) { T.hop++; continue; } }
   // (a dead end of his own digging, rock on its right: he has to turn back. There must be a road out from it, and the first of it must go by thumb)
   for (let i = 0; i < 90 && !whereNow(H.hall, r); i++) r.frame({});
   const at = whereNow(H.hall, r), road = at && roadTo(H.hall, at, (q) => q.c === 9 && q.r === H.hall.falls!.door.r);
@@ -49,5 +51,5 @@ for (const [kind, way] of [['dig', 'short'], ['dig-second', 'short'], ['dig-deep
   for (const s of (road ?? []).slice(0, 3)) if (ok && !s.drop) ok = playStep(H.hall, r, s.to).ok;
   if (ok) { T.back++; ends.set(kind, (ends.get(kind) ?? 0) + 1); } else say(`nothing takes him on (${at ? nodeKey(at) : 'nowhere'}, ${road ? road.length : 'no'} steps out)`);
 }
-console.log(`dugRight ${a}-${b ?? a}: ${T.halls} halls, right held the whole way: ${T.out} out by the door, ${T.up} stopped where up takes him on, ${T.right} where right does, ${T.back} in a dead end of his own, where turning back does (${[...ends].map(([k, n]) => `${k} ${n}`).join(', ')}); ${T.hangs} times he hung and went on; longest ${T.longest.toFixed(0)} s; ${T.red} RED`);
+console.log(`dugRight ${a}-${b ?? a}: ${T.halls} halls, right held the whole way: ${T.out} out by the door, ${T.up} stopped where up takes him on, ${T.right} where right does, ${T.hop} at a lump a flick up takes him over, ${T.back} in a dead end of his own, where turning back does (${[...ends].map(([k, n]) => `${k} ${n}`).join(', ')}); ${T.hangs} times he hung and went on; longest ${T.longest.toFixed(0)} s; ${T.red} RED`);
 process.exit(T.red ? 1 : 0);

@@ -1,0 +1,35 @@
+diff --git a/src/game/pieces/sentryPiece.ts b/src/game/pieces/sentryPiece.ts
+index b1a9c6667..46e47e03a 100644
+--- a/src/game/pieces/sentryPiece.ts
++++ b/src/game/pieces/sentryPiece.ts
+@@ -16,7 +16,7 @@ import { SENTRY, Sentries, type Man, type SentryWay, type SentryEvent, type Sent
+ /** at the door he stands no longer than this till it opens (s) */
+ const DOOR = 3.95;
+ /** and with too few of them awake he has stood there so long, in all: then whoever was forgotten wakes by himself, and comes (s). Nobody is held at a door for good: there is no way back over the holes */
+-const FORGOTTEN = 6;
++const FORGOTTEN = 6; /** AT THE DOOR is this near its plate (px), whatever he does there: a child who waits hops, punches and wanders (READ-1, 12-24); further off it starts again */ const ABOUT = 300;
+ export class SentryPiece implements StagePiece {
+   readonly kind = 'sentry';
+   readonly layers: readonly PieceLayer[] = ['world', 'front', 'screen'];
+@@ -111,16 +111,17 @@ export class SentryPiece implements StagePiece {
+     const p = host.player;
+     this.tilesOf(h, dt, host, true);
+     const w = h.row.words, q = h.row.plate, at = p.grounded && p.x > q.x0 - 60 && !h.open && Math.abs(p.vx) < 20;
+-    this.doorT = at ? this.doorT + dt : p.x < q.x0 - 60 || h.open ? 0 : this.doorT;
++    const about = !h.open && p.x < h.row.door && p.x > q.x0 - ABOUT; this.stood = about ? this.stood + dt : 0;
++    const some = this.stood > FORGOTTEN; // (somebody was forgotten: from here on his time runs on, however he hops)
++    this.doorT = at || (some && about) ? this.doorT + dt : p.x < q.x0 - 60 || h.open ? 0 : this.doorT;
+     const come = this.men.men.filter((m) => m.row.comes && m.phase !== 'asleep').length;
+     // (THE FORGOTTEN FRIEND: he has done nothing wrong, and cannot get back to him. The nearest who sleeps on this side of the door wakes by himself, as many as are missing)
+-    if (at && p.x < h.row.door) this.stood += dt;
+-    if (this.stood > FORGOTTEN && at && p.x < h.row.door && come < h.wants) { const left = this.men.men.filter((m) => m.row.comes && m.phase === 'asleep' && m.x < h.row.door).sort((m, o) => Math.abs(m.x - p.x) - Math.abs(o.x - p.x))[0]; if (left) this.men.rouse(this.men.men.indexOf(left)); }
++    if (some && come < h.wants) { const left = this.men.men.filter((m) => m.row.comes && m.phase === 'asleep' && m.x < h.row.door).sort((m, o) => Math.abs(m.x - p.x) - Math.abs(o.x - p.x))[0]; if (left) this.men.rouse(this.men.men.indexOf(left)); }
+     if (w && this.doorT > 3 && h.count < h.wants && come < h.wants) this.says(w.two, host);
+     // (nobody stands with a still thumb: who is waited for at the door hurries; and whoever is still out of the picture as it gets late has come nearer meanwhile, whatever he was
+     //  doing: the first in time for the face to take its breath, the last at four seconds. The lead, 12-23)
+     this.men.haste = this.doorT > 0.3;
+-    if (at) { const edge = this.leftOf(host) - 30, from = Math.min(edge, q.x0 - 100), need = (q.x0 + dentsOf(h.wants)[h.wants - 1] - from) / SENTRY.hurry; this.men.men.forEach((m, i) => {
++    if (at || some) { const edge = this.leftOf(host) - 30, from = Math.min(edge, q.x0 - 100), need = (q.x0 + dentsOf(h.wants)[h.wants - 1] - from) / SENTRY.hurry; this.men.men.forEach((m, i) => {
+       if (!m.row.comes || m.stands || m.phase === 'asleep' || (m.late && (m.phase === 'hears' || m.phase === 'opens')) || m.x > from - 20) return; const by = m.phase === 'awake' || m.phase === 'inside' || m.pit ? DOOR - this.men.breath : DOOR; if (this.doorT <= by - need) return;
+       this.men.bring(i, from - (this.men.men.some((o) => o !== m && Math.abs(o.x - from) < SENTRY.gap) ? SENTRY.gap : 0));
+     }); }

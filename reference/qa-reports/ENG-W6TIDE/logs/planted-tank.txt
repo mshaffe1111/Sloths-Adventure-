@@ -1,0 +1,9 @@
+RED   no gate: he walks in under it  <- the raft in its tank: up because he stands on it, the gate shut behind him; down once he i
+RED   the water rises and the raft does not  <- the raft in its tank: up because he stands on it, the gate shut behind him; down once he i
+RED   it never comes down  <- the raft in its tank: up because he stands on it, the gate shut behind him; down once he i
+RED   it goes with nobody on it  <- the raft in its tank: up because he stands on it, the gate shut behind him; down once he i
+RED   something in it passes  <- the raft in its tank: up because he stands on it, the gate shut behind him; down once he i
+RED   no landing at its door passes  <- the raft in its tank: up because he stands on it, the gate shut behind him; down once he i
+RED   over five seconds up  <- the raft in its tank: up because he stands on it, the gate shut behind him; down once he i
+RED   a floor drawn as a dark box passes  <- a floor 50 to 89 px thick is refused: it was drawn as a dark box down to the foot of the p
+8 of 8 planted faults turn the test red

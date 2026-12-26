@@ -17,6 +17,7 @@ import { buildGen2Stage } from './gen2/pipeline.ts';
 import { listedStage } from './gen2/listed.ts';
 import type { Difficulty } from './difficulty.ts';
 import type { LevelConfig } from './types.ts';
+import { rolledSample } from './rolledSample.ts';
 
 const cfgOf = (id: string) => ({ ...generateAllLevels().find((l) => l.id === id)!, unlocked: true });
 /** a config that writes down the dials each time the build reads it (the build reads its config from start to end) */
@@ -38,8 +39,8 @@ test('R-165.251: the helper sets the swing for each setting and puts the caller\
   applySetting('normal');
 });
 
-// (1-7 a listed World 1 stage with lianas, 7-2 a gen2 world rolled with no list, 2-1 an old-generator stage: each path of generateStage)
-for (const id of ['1-7', '7-2', '2-1']) for (const d of ['easy', 'normal'] as const) {
+// (1-7 a listed World 1 stage with lianas, 8-7 a climb of a gen2 world, which gen2 does not roll, 2-1 an old-generator stage: each path of generateStage)
+for (const id of ['1-7', '8-7', '2-1']) for (const d of ['easy', 'normal'] as const) {
   test(`R-165.251: generateStage builds ${id} ${d} on ${d}'s dials while the caller's stand at ${other(d)} (a tool's)`, () => {
     applySetting(other(d));
     const seen: Array<Difficulty | null> = [];
@@ -160,7 +161,7 @@ test("R-165.258: 8-5 lays its tayra on Easy as on Normal, built as a phone build
   assert.deepEqual(kinds(e), kinds(n), '8-5 Easy keeps every kind Normal lays');
   assert.deepEqual(plan(e), plan(n), "and lays Normal's plan");
 });
-for (const id of ['8-5', '6-1', '7-5', '8-3']) {
+for (const id of ['8-5', rolledSample('8-1', '8-6'), rolledSample('8-9', '8-8'), '8-3']) {
   test(`R-165.258: ${id} Easy lays Normal's plan and only Normal's kinds of animal, whatever the caller's dials (layouts 1-2)`, () => {
     const c = cfgOf(id);
     for (const v of [1, 2]) for (const dials of ['easy', 'normal'] as const) {
@@ -182,13 +183,17 @@ for (const id of ['8-5', '6-1', '7-5', '8-3']) {
 // (the judge too, R-165.251's last hole: game.test.ts and w7Game.test.ts judged 7-9 layout 2's Easy, now built on Easy's swing as a
 // phone builds it, with validateStage on the caller's Normal swing: Normal's grab misses Easy's lianas, "exit platform 157 is not
 // reachable" and 61 more. A gen2 stage is judged on its own setting's dials, whoever asks. Red before, green after)
-test("R-165.251: validateStage judges a gen2 stage on its own setting's dials, whatever the caller's (7-9 layout 2, Easy)", async () => {
+// (7-9 is laid by hand since 12-24, and no roll left reads otherwise on the wrong swing: so the dials the walk itself runs on are asked, red without the rule)
+test("R-165.251: validateStage judges a gen2 stage on its own setting's dials, whatever the caller's (a stage on lianas, layout 2, Easy)", async () => {
   const { validateStage } = await import('./levelCheck.ts');
   setLayoutVariant(2);
   let st;
-  try { st = easyStage(withGoals(generateStage(cfgOf('7-9'), 'easy'))); } finally { setLayoutVariant(null); }
+  try { st = easyStage(withGoals(generateStage(cfgOf(rolledSample('8-3', '8-5')), 'easy'))); } finally { setLayoutVariant(null); }
+  assert.ok(st.vines.some((v) => v.vineType === 'swing_liana'), 'it has a liana');
   applySetting('normal');
-  assert.deepEqual(validateStage(st).errors, [], 'judged with the caller at Normal');
+  const on: Array<Difficulty | null> = [];
+  assert.deepEqual(validateStage(st, { inspect: () => { on.push(dialsSetting()); } }).errors, [], 'judged with the caller at Normal');
+  assert.deepEqual([...new Set(on)], ['easy'], 'walked on its own swing');
   applySetting('easy');
   assert.deepEqual(validateStage(st).errors, [], 'judged with the caller at Easy');
   applySetting('normal');

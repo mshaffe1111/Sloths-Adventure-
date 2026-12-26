@@ -1,0 +1,46 @@
+diff --git a/tools/team/share.sh b/tools/team/share.sh
+index 9cfccf988..c50cde7a9 100755
+--- a/tools/team/share.sh
++++ b/tools/team/share.sh
+@@ -17,7 +17,7 @@ BASE=${SHARE_DIR:-$HOME/shares}/$HASH; TREE=$BASE/tree; OUT=$BASE/$(basename "$L
+ mkdir -p "$OUT"
+ export OUT FILE_SEC
+ if ! git -C "$REPO" cat-file -e "$HASH^{commit}" 2>/dev/null; then git -C "$REPO" fetch -q origin "$HASH" || git -C "$REPO" fetch -q origin; fi
+-[ -d "$TREE" ] || git -C "$REPO" worktree add --detach -f "$TREE" "$HASH" >/dev/null 2>&1 || { echo "could not check out $HASH"; exit 2; }
++[ -d "$TREE" ] || git -C "$REPO" worktree add --detach -f "$TREE" "$HASH" >"$BASE/checkout.txt" 2>&1 || { echo "could not check out $HASH:"; tail -2 "$BASE/checkout.txt"; df -h "$BASE" | tail -1; git -C "$REPO" worktree remove --force "$TREE" 2>/dev/null; exit 2; }
+ cd "$TREE" || exit 2
+ [ "$(git rev-parse HEAD)" = "$HASH" ] || { echo "$TREE stands at $(git rev-parse HEAD), not $HASH"; exit 2; }
+ [ -z "$(git status --porcelain)" ] || { echo "$TREE is not clean:"; git status --porcelain | head; exit 2; }
+diff --git a/tools/team/sharesplit.mjs b/tools/team/sharesplit.mjs
+index 1f6dea280..4e0595608 100644
+--- a/tools/team/sharesplit.mjs
++++ b/tools/team/sharesplit.mjs
+@@ -1,6 +1,7 @@
+ #!/usr/bin/env node
+ // The whole test suite in shares, and the shares added up again (tools/team/share.sh runs one; the lead, 12-23).
+ //   node tools/team/sharesplit.mjs split <times.tsv> <n> <out dir>     every test file of THIS tree, in n lists of about the same minutes, the longest first
++//        ... <out dir> <file> ...    the files named after it are left out of the n lists and make one more by themselves (w3Tower: 40 minutes, alone on a machine)
+ //   node tools/team/sharesplit.mjs add <hash> <results.tsv> ...        the shares' results in one table: one hash, every file of this tree once, every red by name
+ // times.tsv: "<file>\t<minutes>" a line; a file with no time counts as UNTIMED minutes, and those are spread over the shares like any other.
+ import { execFileSync } from 'node:child_process';
+@@ -45,9 +46,11 @@ export function add(hash, files, results) {
+ 
+ const [cmd, ...a] = process.argv.slice(2);
+ if (process.argv[1]?.endsWith('sharesplit.mjs')) {
+-  if (cmd === 'split' && a.length === 3) {
++  if (cmd === 'split' && a.length >= 3) {
+     const minutes = new Map(readFileSync(a[0], 'utf8').split('\n').filter((l) => l && !l.startsWith('#')).map((l) => { const [f, m] = l.split('\t'); return [f, Number(m)]; }));
+-    const files = suite(), lists = split(files, minutes, Number(a[1]));
++    const files = suite(), alone = a.slice(3), none = alone.filter((f) => !files.includes(f));
++    if (none.length) { console.error(`no file of the suite: ${none.join(' ')}`); process.exit(2); }
++    const lists = split(files.filter((f) => !alone.includes(f)), minutes, Number(a[1])).concat(alone.length ? split(alone, minutes, 1) : []);
+     mkdirSync(a[2], { recursive: true });
+     lists.forEach((l, i) => { writeFileSync(join(a[2], `share-${i + 1}.txt`), l.files.join('\n') + '\n'); console.log(`share-${i + 1}: ${l.files.length} files, ${Math.round(l.min)} minutes, first ${l.files[0]}`); });
+     const un = files.filter((f) => !minutes.has(f));
+@@ -61,5 +64,5 @@ if (process.argv[1]?.endsWith('sharesplit.mjs')) {
+     for (const [f, r] of bad) console.log(`${r.result} ${f} (${r.fail} of ${r.pass + r.fail} cases)`);
+     for (const f of faults) console.log(`FAULT ${f}`);
+     process.exit(bad.length || faults.length ? 1 : 0);
+-  } else { console.error('split <times.tsv> <n> <out dir>  |  add <hash> <results.tsv> ...'); process.exit(2); }
++  } else { console.error('split <times.tsv> <n> <out dir> [files alone]  |  add <hash> <results.tsv> ...'); process.exit(2); }
+ }

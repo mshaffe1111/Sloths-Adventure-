@@ -1,5 +1,5 @@
 /**
- * 7-1's BEATS 1 TO 7 IN GRAY on one toy row (ENG-STEPFOOT; DIRECT-62's plan, reference/design/v2/w7-1-plan.md, its numbers from w7-1-model/clock.mjs): `window.__play('7-88')`, DEV
+ * 7-1's BEATS 1 TO 7 IN GRAY on one toy row (ENG-STEPFOOT; DIRECT-62's plan, reference/design/v2/w7-1-plan.md, its numbers from w7-1-model/clock.mjs): `window.__play('7-79')`, DEV
  * only; in no world's list. A toy HARNESS (generalitycheck.ts exempts *Harness.ts). Flat gray, no words, nothing that hurts. Beats 8 and 9: crackHarness.ts.
  *
  *   1 'the first door'       a doorstep that is a toe, a petal 200 back (he starts between the two: he would have it already, coming past it); what he trod on answers behind him
@@ -13,7 +13,7 @@
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 import type { FaceRow } from '../faceStone.ts';
 
-export const OPEN_DOOR_TOY = '7-88';
+export const OPEN_DOOR_TOY = '7-79';
 export const SEVEN = {
   floor: 900, spawn: 500, up: 40, tall: 200, lintel: 420,
   one: { petal: 410, toe: 610, door: 790 },

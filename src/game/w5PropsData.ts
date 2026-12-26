@@ -3,7 +3,7 @@
 //   tea table      teaTable (for two: two cups and the card; the card's words are the game's), teaTableNapkin (one cup, the napkin)
 //   soft chairs    armchairRose, armchairLilac (+2): the chairs that tug him toward them as he passes (DON'T SIT)
 //   tea            teapot, teapot2 (no steam: the game draws its sleepy puffs), teacup, teacup2
-//   cakes          cupcake, cupcake2, cakeSponge, cakeCherry, cakePlate (+2), cakeTier (+2); cakeIcon, cakeIcon2: 64 px tall, for pickups
+//   cakes          cupcake2, cakeSponge, cakeCherry, cakePlate (+2), cakeTier2; cakeIcon, cakeIcon2: 64 px tall, for pickups
 //   Meeca's trunks trunkTall, trunkShort, trunkA, trunkB, trunkC, fernStump: blank bark, the game scratches the words on
 //   plants         fern (the find's fern clump), orchidSprout (+2), mossRoot (+2)
 //   orchids        orchidOpen, orchidHalf, orchidClosed (the closing-orchid platform's three states), orchidOpen2, orchidHalf2,
@@ -11,8 +11,8 @@
 //   bell           bell, bell2: the pink bell flower ("in plain sight, look for a pink bell")
 //   silk           silkThread (a dewy thread), silkSpan (a thread strung between two forks, strands hanging), silkBridge, silkSheet
 //   doilies        doily (flat, round), doilyStool (on a wooden disc), doilyLong (a long lace ledge)
-//   visitors       wrappedArmchair (+2), wrappedChair (+2), wrappedStool, wrappedCup (+2), silkLump
-//   cocoons        cocoonHanging, cocoonHangingTorn, cocoonWrapped (lying), cocoonTorn (lying, burst open)
+//   visitors       wrappedArmchair, wrappedStool, wrappedCup2, silkLump
+//   cocoons        cocoonWrapped (lying), cocoonTorn (lying, burst open)
 //   exit           totem, totem2 (the exit totem, lit), totemDark (shut), arch, arch2, lantern, lantern2
 //   checkpoint     flag, flag2 (the lace pennant)
 //
@@ -35,13 +35,9 @@ export const W5_FRAMES = {
   cakePlate: { x: 980, y: 1326, w: 270, h: 154 },
   cakePlate2: { x: 1404, y: 1407, w: 239, h: 140 },
   cakeSponge: { x: 824, y: 1315, w: 152, h: 156 },
-  cakeTier: { x: 824, y: 1143, w: 194, h: 168 },
   cakeTier2: { x: 1504, y: 1239, w: 192, h: 164 },
-  cocoonHanging: { x: 1896, y: 0, w: 82, h: 273 },
-  cocoonHangingTorn: { x: 1788, y: 0, w: 99, h: 302 },
   cocoonTorn: { x: 188, y: 1604, w: 139, h: 104 },
   cocoonWrapped: { x: 880, y: 1484, w: 191, h: 119 },
-  cupcake: { x: 620, y: 1329, w: 112, h: 147 },
   cupcake2: { x: 1936, y: 1235, w: 112, h: 150 },
   doily: { x: 1620, y: 308, w: 270, h: 274 },
   doilyLong: { x: 1076, y: 1551, w: 617, h: 114 },
@@ -87,10 +83,6 @@ export const W5_FRAMES = {
   trunkShort: { x: 656, y: 930, w: 110, h: 206 },
   trunkTall: { x: 244, y: 0, w: 220, h: 460 },
   wrappedArmchair: { x: 908, y: 437, w: 259, h: 271 },
-  wrappedArmchair2: { x: 880, y: 712, w: 213, h: 218 },
-  wrappedChair: { x: 1620, y: 0, w: 162, h: 304 },
-  wrappedChair2: { x: 1776, y: 818, w: 118, h: 216 },
-  wrappedCup: { x: 604, y: 1480, w: 115, h: 84 },
   wrappedCup2: { x: 604, y: 1568, w: 111, h: 78 },
   wrappedStool: { x: 0, y: 1311, w: 121, h: 160 },
 } satisfies Record<string, W5Frame>;

@@ -16,6 +16,7 @@ import { FADE_K, GUIDE, GuideQueue, type GuideLine } from './dotGuide.ts';
 import { DotSay } from './dotSay.ts';
 import { forgetSent } from './tipMemory.ts';
 import { FIRST_OF } from './dotTips.ts';
+import { W5_TEACH } from './w5Kit.ts';
 
 type E = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 const ENV = { danger: false, moveCount: () => 0 } as never;
@@ -81,22 +82,29 @@ test('2b a line never starts in a room not its own, though the word that he has 
   assert.equal(back.cur?.line.key, 'joke', 'in its own room it goes up');
 });
 
-/** he is stood through `stops` (x, floor, seconds; between two on one floor he walks), the page's queue listening: each card, where it went up and came down */
-function play(id: string, stops: ReadonlyArray<readonly [number, number, number]>, knows = true) {
+/** a card: the room it went up and came down in, how long it stood, and how much of that out of its room (ms) */
+type Card = { text: string; up: number; down?: number; ms?: number; t: number; past: number };
+/** the cards that went on past their room's door (the frame of the door itself is none), but for the rules said to stay (GuideOpts.stays) */
+const strays = (cards: Card[], stays: ReadonlySet<string>): Card[] => cards.filter((c) => !stays.has(c.text) && c.past > 70);
+
+/** (`loose`, a plant: a line of these words is told no room, as if the engine forgot it) he is stood through `stops` (x, floor, seconds; between two on one floor he walks), the page's queue listening: each card, where it went up and came down */
+function play(id: string, stops: ReadonlyArray<readonly [number, number, number]>, knows = true, loose?: RegExp) {
   try { localStorage.clear(); } catch { /* none */ }
   forgetSent();
   setDifficulty('normal');
   const sim = new RealPlay(id, 1), e = sim.e as unknown as E;
   const q = queue(), dot = new DotSay(q, 'reminders', new Set(knows ? Object.values(FIRST_OF).flatMap((k) => [k, `mech:${k}`]) : []), new Set());
   let clock = 0;
-  const cards: Array<{ text: string; up: number; down?: number; ms?: number; t: number }> = [], tags: unknown[] = [];
+  const cards: Card[] = [], tags: unknown[] = [], stays = new Set<string>();
   const room = (): number => e.w5?.rooms?.at ?? -1;
   e.callbacks.onGuide = (text: string, s: number, passed?: boolean, o: E = {}) => {
+    if (loose?.test(text)) o = { ...o, room: undefined };
     if (o.leaves !== undefined) return q.leaveRoom(o.leaves, clock);
     if (passed) { const l = engineGuideLine(text, id, { dot: true }); if (l) q.clear((w) => w.key === l.key, clock); return; }
     if (!text) return;
     tags.push(o.room);
     const l = engineGuideLine(text, id, { dot: true, ms: s * 1000, ...o });
+    if (l && o.stays) stays.add(l.text);
     if (l) dot.say({ ...l, ...(o.place ? { place: o.place } : {}), ...(o.room !== undefined ? { room: o.room } : {}) }, clock);
   };
   let at = stops[0];
@@ -109,20 +117,25 @@ function play(id: string, stops: ReadonlyArray<readonly [number, number, number]
       q.tick(clock, { ...(ENV as object), px: sim.p.x, roomDoor: !!e.w5?.rooms?.atDoor(sim.p), room: e.w5?.rooms?.here } as never);
       q.onScreen(clock);
       dot.keep(clock);
+      for (const c of cards) if (c.down === undefined && room() !== c.up) c.past += 1000 / 30;
       for (const ev of q.drain()) {
-        if (ev.type === 'start') cards.push({ text: ev.show.line.text, up: room(), t: clock });
+        if (ev.type === 'start') cards.push({ text: ev.show.line.text, up: room(), t: clock, past: 0 });
         else { const c = [...cards].reverse().find((k) => k.text === ev.show.line.text && k.down === undefined); if (c) { c.down = room(); c.ms = clock - c.t; } }
       }
     }
     at = stop;
   }
-  return { cards, tags, rooms: (e.w5?.rooms?.row.rooms ?? []) as Array<{ id?: string; x0: number; x1: number; door: { x: number; floor: number }; out: { x: number; floor: number } }> };
+  return { cards, tags, stays, e, rooms: (e.w5?.rooms?.row.rooms ?? []) as Array<{ id?: string; x0: number; x1: number; door: { x: number; floor: number }; out: { x: number; floor: number } }> };
 }
 
 test('3 5-9: the leap\'s words come down at the empty room\'s door, and its joke is said there or not at all', () => {
-  const rooms = play('5-9', [[160, 4776, 0.1]]).rooms, k = rooms.findIndex((r) => r.id === 'empty'), r = rooms[k], next = rooms[k + 1];
+  const { rooms, e } = play('5-9', [[160, 4776, 0.1]]), k = rooms.findIndex((r) => r.id === 'empty'), r = rooms[k], next = rooms[k + 1];
+  // (where the level says the words of the leap: the floor under that place, so a level that moves takes the test with it)
+  const said = e.proto.hints.find((h: E) => /leaf/i.test(h.text) && h.x < r.door.x && h.x > r.door.x - 1200), [hi, lo] = said.band;
+  const step = e.platforms.find((p: E) => p.x <= said.x + 15 && p.x + p.width >= said.x + 15 && p.y >= hi && p.y <= lo);
+  assert.ok(step, 'a floor where the words of the leap are said');
   // (from the leap's near step, past its hollow, through the empty room and into the next one, at a run)
-  const { cards } = play('5-9', [[2680, 2579, 2.5], [r.door.x, r.door.floor, 2.5], [r.x1 - 60, r.door.floor, 0], [next.door.x + 40, next.door.floor, 6]]);
+  const { cards } = play('5-9', [[said.x + 15, step.y, 2.5], [r.door.x, r.door.floor, 2.5], [r.x1 - 60, r.door.floor, 0], [next.door.x + 40, next.door.floor, 6]]);
   const leap = cards.find((c) => /leaf/i.test(c.text)), joke = cards.find((c) => /just a chair/i.test(c.text));
   assert.ok(leap && leap.up === -1, `the leap's words, before the door: ${JSON.stringify(cards)}`);
   assert.equal(leap.down, k, 'down the frame he is in the empty room');
@@ -134,9 +147,14 @@ test('3 5-9: the leap\'s words come down at the empty room\'s door, and its joke
 test('3b a new save, every lesson still to come: no card stands in a room it was not said for, and a thing is spoken of in its own room', () => {
   const rooms = play('5-9', [[160, 4776, 0.1]]).rooms;
   const stops = rooms.flatMap((r) => [[r.door.x, r.door.floor, 1.2], [(r.door.x + r.out.x) / 2, r.door.floor, 0.4]] as Array<[number, number, number]>);
-  const { cards } = play('5-9', stops, false);
+  const { cards, stays } = play('5-9', stops, false);
   assert.ok(cards.length >= 4, `${cards.length} cards`);
-  for (const c of cards) assert.ok(c.down === undefined || c.down === c.up || (c.ms ?? 0) > 0 && c.down === c.up + 1, JSON.stringify(c));
+  // (a rule for every room after it is said to stay, GuideOpts.stays: it alone may pass a door. A second one is a decision: add it here by its words)
+  assert.deepEqual([...stays], [W5_TEACH.moon], 'the lines said to stay');
+  assert.deepEqual(strays(cards, stays), []);
+  // (planted: a line that is NOT said to stay and is told no room goes on past the door, and this check sees it)
+  const loose = play('5-9', stops, false, /just a chair/);
+  assert.deepEqual([...new Set(strays(loose.cards, loose.stays).map((c) => c.text))], ['That\'s it? It\'s just a chair?'], 'planted');
   const pour = cards.find((c) => /pours/i.test(c.text));
   assert.ok(!pour || rooms[pour.up]?.id !== 'empty', `the round's butler, spoken of in the empty room: ${JSON.stringify(cards)}`);
 });

@@ -23,6 +23,10 @@ import type { Gen2Stage } from './types.ts';
 import { W6_ROOM_STAGES } from './worlds/w6.ts';
 import { W7_ROOM_STAGES } from './worlds/w7.ts';
 import { W8_ROOM_STAGES } from './worlds/w8Rooms.ts';
+import { DIRECT_LEVELS } from '../direct/registry.ts';
+
+/** what gen2 ever built of Worlds 6 to 8 (6-8, 7-2, 7-4, 7-8, 8-4, 8-7 and the tens it never did); a stage laid by hand since is rolled no more */
+const EVER = ['6-1', '6-2', '6-3', '6-4', '6-5', '6-6', '6-7', '6-9', '7-1', '7-3', '7-5', '7-6', '7-7', '7-9', '8-1', '8-2', '8-3', '8-5', '8-6', '8-8', '8-9'];
 
 const levels = generateAllLevels();
 const lv = (id: string): LevelConfig => ({ ...levels.find((l) => l.id === id)!, unlocked: true });
@@ -39,9 +43,14 @@ function played(id: string, variant: number, easy: boolean): Played {
   }
 }
 
-test('gen2 builds World 6 but 6-8, World 7 but its ascents (7-2, 7-4, 7-8), and World 8 but 8-4, 8-7 and 8-10, each from the kit its 16 shipped rolls were curated on', () => {
-  assert.deepEqual(Object.keys(GEN2_STAGES).sort(), ['6-1', '6-2', '6-3', '6-4', '6-5', '6-6', '6-7', '6-9', '7-1', '7-3', '7-5', '7-6', '7-7', '7-9', '8-1', '8-2', '8-3', '8-5', '8-6', '8-8', '8-9']);
+test('gen2 builds World 6 but 6-8, World 7 but its ascents (7-2, 7-4, 7-8), and World 8 but 8-4, 8-7 and 8-10, less every stage laid by hand since, each from the kit its 16 shipped rolls were curated on', () => {
+  assert.deepEqual(Object.keys(GEN2_STAGES).sort(), EVER.filter((id) => !DIRECT_LEVELS[id]));
   for (const id of ['5-7', '5-8', '5-9', '6-8', '7-2', '7-4', '7-8', '7-10', '8-4', '8-7']) assert.equal(isGen2Stage(lv(id)), false, id);
+  // (one or the other, never both: a level laid by hand is what the game plays, on both settings)
+  for (const id of EVER.filter((q) => DIRECT_LEVELS[q])) {
+    assert.equal(isGen2Stage(lv(id)), false, id);
+    for (const s of ['normal', 'easy'] as const) { const st = generateStage(lv(id), s) as { direct?: boolean; gen2?: unknown }; assert.ok(st.direct && !st.gen2, `${id} ${s}: the hand-made level is the one played`); }
+  }
   for (const id of Object.keys(GEN2_STAGES)) {
     const e = GEN2_SEEDS[id];
     assert.ok(e, `${id}: no curated rolls in seeds.ts`);
@@ -79,8 +88,6 @@ test('every shipped roll, Normal and Easy, as the game plays it: the checker pas
         if (st.config.worldIndex === 5) assert.ok(st.proto?.w5, `${at}: World 5's extras reach the engine`);
         if (st.config.worldIndex === 6) assert.ok((st.proto?.gen2 as { w6?: unknown } | undefined)?.w6, `${at}: World 6's extras reach the engine`);
         if (st.config.worldIndex === 7) assert.ok((st.proto?.gen2 as { w7?: unknown } | undefined)?.w7, `${at}: World 7's extras reach the engine`);
-        // (7-7 hides the Thorn Gate on a ledge over the start, reached by a mushroom behind him: stageGenerator addSecrets)
-        if (id === '7-7') assert.ok(st.collectibles.some((c) => c.type === 'thorn_gate' && c.x < st.spawnX + 400), `${at}: the secret gate`);
         if (st.config.worldIndex === 8) assert.ok((st.proto?.gen2 as { w8?: unknown } | undefined)?.w8, `${at}: World 8's extras reach the engine`);
         // (a gauntlet's goal: Normal's share of what the stage holds, Easy's lower; every animal it counts stands before the shrine)
         if (st.config.objectiveType === 'gauntlet') {
@@ -146,7 +153,8 @@ test("World 5 is all laid by hand now: 5-9, the last to leave gen2, asks for Wor
   const on = { hand: true, paint: true, ctest: false };
   assert.deepEqual(Object.keys(GEN2_STAGES).filter((id) => id.startsWith('5-')), []);
   const sheets = stageSheets(lv('5-9'), on);
-  assert.deepEqual(sheets, ['kit:1', 'kit:5', 'w5-props', 'dress', 'water-signs', 'dress:5', 'perch', 'stage-art', 'gate:5', 'pit-water:5']);
+  // (ENG-W6MUD 12-25: 'dress' and 'dress:5' out of this list, as in stageSheets.test.ts, for the direct levels lay no dressing and no longer load it; dressLoad.test.ts holds the rule, stricter)
+  assert.deepEqual(sheets, ['kit:1', 'kit:5', 'w5-props', 'water-signs', 'perch', 'stage-art', 'gate:5', 'pit-water:5']);
   assert.deepEqual(sheets, stageSheets(lv('5-7'), on), 'the same as the direct level two stages before it');
 });
 

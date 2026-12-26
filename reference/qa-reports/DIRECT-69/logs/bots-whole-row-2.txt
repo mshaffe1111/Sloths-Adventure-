@@ -1,0 +1,15 @@
+normal LAID 24798 1@0 | 2@2000 | 3@3240 | 4@5454 | 5@7822 | 6@9988 | 6b@12252 | 7@14312 | 7b@15432 | 8@16898 | 9@22428 | 10@23998
+easy LAID 24542 1@0 | 2@1992 | 3@3230 | 4@5420 | 5@7752 | 6@9862 | 6b@12148 | 7@14200 | 7b@15312 | 8@16770 | 9@22186 | 10@23742
+adult normal 1 shrine 141s tries 0 back - harm - 
+middle normal 1 shrine 155s tries 1 back 11065(6) harm - 
+kid normal 1 shrine 144s tries 2 back 5235(3) 11034(6) harm - 
+child normal 1 shrine 185s tries 0 back - harm - 
+expert normal 1 shrine 152s tries 0 back - harm - 
+adult normal 2 shrine 139s tries 0 back - harm - 
+kid normal 2 shrine 141s tries 0 back - harm - 
+child normal 2 shrine 198s tries 0 back - harm - 
+kid easy 1 shrine 134s tries 0 back - harm - 
+expert normal 2 shrine 153s tries 0 back - harm - 
+middle normal 2 shrine 153s tries 2 back 5235(3) 11072(6) harm - 
+child easy 1 time 300s tries 0 back - harm - 
+DONE

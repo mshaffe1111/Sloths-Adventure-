@@ -73,6 +73,28 @@ test('3. THE CATCH: out of a glide he takes the root by its end, his leaf shut; 
   assert.ok(hold(r, { right: true }, () => r.p.x > T.c.x0 + 60, 60) > 0);
   for (const no of [{ down: true }, { left: true, jump: true }] as Pad[]) assert.equal(glideToC(new RealPlay(CLAW_ROOT_TOY, 1), T, no), false, `${s} ${k}: never against his wish`);
 }));
+test('from below: hopped up to from lower footing it is `claw-below` as well as a catch; fallen or glided on to it is a catch alone (6-2)', () => each((s, k, T, r) => {
+  const did = (q: RealPlay): string[] => { const e = q.e as unknown as { waterDid(w: string): void }, was = e.waterDid.bind(q.e), out: string[] = []; e.waterDid = (w) => { out.push(w); was(w); }; return out; };
+  const saw = (b: string[]) => b.filter((w) => w === 'claw-catch' || w === 'claw-below');
+  // (run off a ledge higher than its underside, falling on to its end: from some way off he takes it)
+  const above = [90, 120, 150, 180, 210].map((off) => {
+    const c = off === 90 ? r : new RealPlay(CLAW_ROOT_TOY, 1), b = did(c);
+    c.platforms.push({ ...c.platforms[0], id: 9998, x: T.c.x0 - off - 160, y: T.c.y, width: 160, height: 24 });
+    c.stand(T.c.x0 - off - 90, T.c.y);
+    hold(c, { right: true }, () => hangs(c) || c.p.y > T.c.y + 240, 90);
+    return hangs(c) ? saw(b) : null;
+  }).filter((q) => q !== null);
+  assert.ok(above.length > 0, `${s} ${k}: caught in a fall`);
+  for (const q of above) assert.deepEqual(q, ['claw-catch']);
+  // (a floor under the same root, a hop beneath it)
+  const q = new RealPlay(CLAW_ROOT_TOY, 1), b = did(q), root = (q.e as unknown as { clawRoots: Array<{ x0: number; y: number; thick: number }> }).clawRoots.find((c) => c.x0 === T.c.x0)!, y = root.y + root.thick + 170;
+  q.platforms.push({ ...q.platforms[0], id: 9999, x: T.c.x0 + 90, y, width: 140, height: 24 });
+  q.stand(T.c.x0 + 160, y);
+  hold(q, {}, () => q.p.grounded, 20);
+  flickUp(q);
+  assert.ok(hold(q, { jump: true }, () => hangs(q), 60) > 0, 'he takes hold');
+  assert.deepEqual(saw(b), ['claw-catch', 'claw-below']);
+}));
 test('4. UNDER TO UNDER: a fresh slide down lets go, the thumb lifted: the same root never takes him back, the one below does', () => each((s, k, T, r) => {
   glideToC(r, T, { right: true, jump: true }); hold(r, { right: true }, () => r.p.x >= clawSpan({ ...T.c, id: 0, thick: 38 })[1] - 1, 200); r.frame({});
   let back = false; r.frame({ down: true });

@@ -1,0 +1,18 @@
+???? 7-3 normal adult 2: shrine 104 s, thumb taken 30 times, helped on 1: set down here 3 times
+     [{"x":3255,"y":1700,"t":43.4,"dur":0,"what":"set down here 3 times","step":null,"dip":null,"puzzle":false,"rescued":true}]
+     395 s any: 3400,1700 -> 3400,1700
+     410 s any: 3638,1220 -> 3726,1220
+     428 s stand: 3942,689 -> 3942,1000
+out  7-3 normal adult 5: shrine 132 s, thumb taken 31 times, helped on 0
+???? 7-3 normal adult 8: shrine 156 s, thumb taken 25 times, helped on 1: set down here 3 times
+     [{"x":3097,"y":1684,"t":94.6,"dur":0,"what":"set down here 3 times","step":null,"dip":null,"puzzle":false,"rescued":true}]
+     319 s stand: 3374,1700 -> 3374,1700
+     332 s any: 3619,1700 -> 3687,1700
+     349 s down: 3680,1300 -> 3680,1300
+???? 7-3 normal adult 11: shrine 166 s, thumb taken 117 times, helped on 2: fell back down from here 3 times | set down here 3 times
+     [{"x":2962,"y":1540,"t":108.4,"dur":0,"what":"fell back down from here 3 times","step":null,"dip":null,"puzzle":false,"rescued":true},{"x":3735,"y":1460,"t":164.2,"dur":0,"what":"set down here 3 times","step":null,"dip":null,"puzzle":false,"rescued":true}]
+     1609 s stand: 3296,1700 -> 3296,1700
+     1623 s stand: 3296,1700 -> 3296,1700
+     1639 s left: 3296,1700 -> 2847,1695
+7-3 normal adult: 4 runs, 3 not through by itself, thumb taken 204 times, 21 s
+   where the thumb was taken (x, y in thousands): 0,1.5: 2 | 1,1.5: 89 | 2,1: 4 | 3,1: 3 | 3,1.5: 99 | 4,0.5: 2 | 4,1: 3 | 4,1.5: 2

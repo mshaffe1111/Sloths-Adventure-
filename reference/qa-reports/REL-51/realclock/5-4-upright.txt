@@ -1,0 +1,4 @@
+5-4 upright: 3191 screen frames, gap middle 16.7 p95 33.3 p99 50 worst 100 ms, quality ended at 2
+  gaps of 80 ms or more: 83.3@569,1005 100@673,1005 83.3@702,1005 83.3@1025,1100 83.4@10449,650
+  100 ms at x 673 y 1005: paintTile protoArt.ts 57 | drawGroundChunks protoArt.ts 57 | drawGround protoArt.ts 56 | drawBankArt protoArt.ts 55 | drawImage 42 | drawEnd groundPaint.ts 35 | end protoArt.ts 35 | drawImage inkBox.ts 26 | restore 23
+  78 ms at x 10449 y 650: restore 26 | drawGroundChunks protoArt.ts 23 | paintTile protoArt.ts 22 | drawBankArt protoArt.ts 20 | drawGround protoArt.ts 20 | drawImage 16 | (anon) w5PadsLook.ts 16 | drawPadsBack w5PadsLook.ts 16 | drawBack w5Play.ts 16

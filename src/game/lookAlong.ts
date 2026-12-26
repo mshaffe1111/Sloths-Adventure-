@@ -10,7 +10,7 @@ import type { Platform } from './types.ts';
 
 export interface Eye { x: number; y: number }
 /** the picture's way: the middle of the picture goes through `path`, `go` s there, `hold` s on its end, `back` s home */
-export interface TravelRow { path: ReadonlyArray<readonly [number, number]>; go: number; hold: number; back: number; /** the water goes on running while the rest is held (a wheel's) */ runs?: true }
+export interface TravelRow { path: ReadonlyArray<readonly [number, number]>; go: number; hold: number; back: number; /** from the way's end, after `stay` s, on to a second place in `on` s: `hold` is then on that one */ then?: { at: readonly [number, number]; stay: number; on: number }; /** the water goes on running while the rest is held (a wheel's) */ runs?: true; /** a line goes with it: its card stays up (SAY_LOOK) */ said?: true }
 export interface Travel extends TravelRow {
   /** the whole way, from where the picture stood; how far along it each point is, and its length (px) */
   pts: Array<readonly [number, number]>; at: number[]; len: number;
@@ -42,13 +42,15 @@ export function along(l: Pick<Travel, 'pts' | 'at'>, d: number): [number, number
   const a = l.pts[i - 1], b = l.pts[i], u = l.at[i] > l.at[i - 1] ? Math.max(0, Math.min(1, (d - l.at[i - 1]) / (l.at[i] - l.at[i - 1]))) : 1;
   return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
 }
-export const travelTime = (l: TravelRow): number => l.go + l.hold + l.back;
+export const travelTime = (l: TravelRow): number => l.go + (l.then ? l.then.stay + l.then.on : 0) + l.hold + l.back;
 /** the picture's middle now */
 export function travelEye(l: Travel): Eye {
   const home = (p: Eye, u: number): Eye => ({ x: p.x + (l.from.x - p.x) * soft(u), y: p.y + (l.from.y - p.y) * soft(u) }), last = l.pts[l.pts.length - 1], end = { x: last[0], y: last[1] };
   if (l.cut) return home(l.cut, (l.t - l.cut.t) / TRAVEL.quick);
-  if (l.still) return l.t < travelTime(l) - 0.05 ? end : l.from;
-  if (l.t >= l.go + l.hold) return home(end, (l.t - l.go - l.hold) / l.back);
+  const n = l.then, far = n ? { x: n.at[0], y: n.at[1] } : end, off = l.go + (n ? n.stay : 0), there = off + (n ? n.on : 0);
+  if (l.still) return l.t >= travelTime(l) - 0.05 ? l.from : l.t < there ? end : far;
+  if (l.t >= there + l.hold) return home(far, (l.t - there - l.hold) / l.back);
+  if (n && l.t >= l.go) { const u = soft((l.t - off) / n.on); return { x: end.x + (far.x - end.x) * u, y: end.y + (far.y - end.y) * u }; }
   // (its corners rounded: the middle of a short stretch of the way, shorter near both its ends)
   const d = travelled(l.t / l.go, 1) * l.len, r = Math.min(TRAVEL.round, d, l.len - d);
   let x = 0, y = 0;
@@ -61,6 +63,14 @@ export function stepTravel(l: Travel, press: boolean, dt: number): boolean {
   if (press && !l.cut && l.t < all - TRAVEL.quick) l.cut = l.still ? { t: l.t - TRAVEL.quick, ...l.from } : { t: l.t, ...travelEye(l) };
   l.t += dt;
   return l.cut ? l.t < l.cut.t + TRAVEL.quick - 1e-6 : l.t < all - 1e-6;
+}
+
+/** A LINE THAT LOOKS AT WHAT IT SPEAKS OF (direct/lay.ts Say.look, ENG-W7DIG): over to it, long enough to see it, and home; none if it stands well inside his picture already. He stays in the picture at its edge, or nobody sees where it is from him */
+export const SAY_LOOK = { go: 0.6, hold: 1.2, back: 0.5, /** well inside (px); and so far inside he is kept */ inside: 70, him: 90 } as const;
+export function sayLook(at: readonly [number, number], v: { x: number; y: number; w: number; h: number }, him: Eye): TravelRow | null {
+  const L = SAY_LOOK, near = (q: number, p: number, side: number) => { const far = Math.max(0, side / 2 - L.him); return Math.max(p - far, Math.min(p + far, q)); };
+  if (at[0] > v.x + L.inside && at[0] < v.x + v.w - L.inside && at[1] > v.y + L.inside && at[1] < v.y + v.h - L.inside) return null;
+  return { path: [[near(at[0], him.x, v.w), near(at[1], him.y, v.h)]], go: L.go, hold: L.hold, back: L.back, said: true };
 }
 
 // ───────────── a level's own

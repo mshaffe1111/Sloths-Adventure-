@@ -1,0 +1,31 @@
+PLAY 1, 12/23/2026, 7:56:22 PM, Normal, he always comes, sound on
+out behind him in 10.7 s
+stood and let him come: 2 times, 3.5 s in all, the longest 3.0 s; ran 3.2 s
+1 knocks, 1 in the floor, over the hat 1, taken back 0
+2.8 s knocked, he was 3.5 stripes off: in after 3.1 s
+7.0 s over the hat
+
+PLAY 2, 12/23/2026, 7:56:33 PM, Normal, he always comes, sound on
+out behind him in 10.2 s
+stood and let him come: 1 times, 3.6 s in all, the longest 3.6 s; ran 3.2 s
+1 knocks, 1 in the floor, over the hat 1, taken back 0
+1.3 s knocked, he was 4.4 stripes off: in after 4.6 s
+6.5 s over the hat
+
+PLAY 3, 12/23/2026, 7:56:53 PM, Normal, he always comes, sound on
+out behind him in 18.9 s
+stood and let him come: 4 times, 8.2 s in all, the longest 3.1 s; ran 4.2 s
+2 knocks, 1 in the floor, over the hat 1, taken back 1
+5.4 s knocked, he was 0.9 stripes off: he had him first
+7.0 s taken back from x 606
+11.2 s knocked, he was 3.4 stripes off: in after 3.0 s
+15.2 s over the hat
+
+PLAY 4, 12/23/2026, 7:57:12 PM, Normal, he always comes, sound on
+out behind him in 18.6 s
+stood and let him come: 2 times, 3.5 s in all, the longest 2.9 s; ran 8.7 s
+1 knocks, 1 in the floor, over the hat 1, taken back 2
+2.7 s taken back from x 1086
+6.7 s taken back from x 1086
+10.9 s knocked, he was 3.4 stripes off: in after 3.0 s
+14.9 s over the hat

@@ -7,7 +7,7 @@
  * It says whether each ending can be done, how long it takes and how often he is rubbed out. It cannot say which is more fun.
  */
 import { pathToFileURL } from 'node:url';
-import { DIG_DEEP, DIG_FIRST, DIG_SECOND, DigGame, type DigSpec } from '../../src/game/pictures/dig.ts';
+import { DIG_DEEP, DIG_FIRST, DIG_SECOND, DIG_SHORT, DigGame, type DigSpec } from '../../src/game/pictures/dig.ts';
 import { DX, DY, WAYS, dice, type Way } from '../../src/game/pictures/picture.ts';
 import { HANDS, type Who } from './hand.ts';
 
@@ -76,6 +76,8 @@ export function digHand(g: DigGame, who: Who, seed: number, kind: Kind = 'short'
       since = t;
       return null;
     }
+    // (greedy: what lies in the earth first, while nobody is near him)
+    if (kind === 'greedy' && !trap && !g.beasts.some((b) => b.state === 'walk' && Math.hypot(b.x - h.x, b.y - h.y) < 3)) { const w = toward(g, (x, y) => g.seeds.some((q) => !q.got && q.x === x && q.y === y), 8); if (w) return w; }
     // (sleepers: he goes and opens their rooms, all of them before he goes to a stone; one room at a time where the way on is behind them)
     const walls = spec.end === 'face', up = g.beasts.some((b) => b.state !== 'gone' && b.state !== 'sleep'), stone = g.stones.some((s) => s.state !== 'gone');
     const z = g.beasts.filter((b) => b.state === 'sleep').sort((a, b) => Math.hypot(a.x - hx, a.y - hy) - Math.hypot(b.x - hx, b.y - hy))[0];
@@ -127,7 +129,7 @@ function main() {
   const i = process.argv.indexOf('--n'), n = i > 0 ? Number(process.argv[i + 1]) : 60;
   const mean = (v: number[]) => (v.length ? v.reduce((a, b) => a + b, 0) / v.length : NaN);
   const mid = (v: number[]) => { const o = [...v].sort((a, b) => a - b); return `${o[o.length >> 2]?.toFixed(0)} to ${o[(o.length * 3) >> 2]?.toFixed(0)}`; };
-  for (const [name, spec, kind] of [['dig 1', DIG_FIRST], ['dig 2', DIG_SECOND], ['dig 3 short ', DIG_DEEP, 'short'], ['dig 3 neat  ', DIG_DEEP, 'neat'], ['dig 3 greedy', DIG_DEEP, 'greedy']] as Array<[string, DigSpec, Kind?]>) for (const who of ['sure', 'ordinary', 'child'] as const) {
+  for (const [name, spec, kind] of [['dig 1', DIG_FIRST], ['dig 1, four rows', DIG_SHORT], ['dig 2', DIG_SECOND], ['dig 3 short ', DIG_DEEP, 'short'], ['dig 3 neat  ', DIG_DEEP, 'neat'], ['dig 3 greedy', DIG_DEEP, 'greedy']] as Array<[string, DigSpec, Kind?]>) for (const who of ['sure', 'ordinary', 'child'] as const) {
     const q = Array.from({ length: n }, (_, k) => play(spec, who, k + 1, 240, kind)), ok = q.filter((p) => p.done);
     console.log(`${name} ${who.padEnd(8)} done ${ok.length} of ${n}, ${mean(ok.map((p) => p.seconds)).toFixed(0)} s (middle half ${mid(ok.map((p) => p.seconds))}, longest ${Math.max(0, ...ok.map((p) => p.seconds)).toFixed(0)}); rubbed out ${mean(q.map((p) => p.rubs)).toFixed(1)} a play, never ${q.filter((p) => !p.rubs).length}; beasts sent off by a stone ${mean(q.map((p) => p.sent)).toFixed(1)}, two or more under a stone in ${q.filter((p) => p.sent >= 2).length}, at once in ${q.filter((p) => p.pairs).length}; seeds ${mean(q.map((p) => p.seeds)).toFixed(1)}; stayed away ${mean(q.map((p) => p.away)).toFixed(1)}; pushed at something shut ${mean(q.map((p) => p.stuck)).toFixed(1)} s`);
   }

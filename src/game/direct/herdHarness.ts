@@ -50,7 +50,7 @@ export const neighboursRow = (setting: Setting) => {
   const g = setting === 'easy' ? 62 : 76, HIGH = WHO.heron.high!;
   const a = along(760, g, [{ who: 'manatee' }, { who: 'turtle', hold: 3 }, { who: 'turtle', hold: 2.6 }]);
   // (room for the heron's own body between its head and the bank)
-  const room = easy(setting) ? 108 : 120, b0 = a.x1 + 460, b = along(b0, g, [{ who: 'turtle' }, { who: 'calf', by: 90 }, { who: 'heron', face: 'left' }]), step = b.x1 + room - g + 20, bx = b.x1 + room - g, ledge = step + 360;
+  const room = easy(setting) ? 108 : 120, b0 = a.x1 + 460, b = along(b0, g, [{ who: 'turtle' }, { who: 'calf', by: 90 }, { who: 'heron', face: 'left' }]), step = b.x1 + room - g + (easy(setting) ? 5 : 10), bx = b.x1 + room - g, ledge = step + 360;
   const c0 = ledge + 480, c = along(c0, setting === 'easy' ? 58 : 70, [{ who: 'caiman', face: 'left', yawns: 'near' }, { who: 'caiman', face: 'left' }, { who: 'caiman', yawns: 'on' }]);
   const d0 = c.x1 + 480, d = along(d0, setting === 'easy' ? 58 : 70, [{ who: 'turtle', hold: 3 }, { who: 'caiman', face: 'left', yawns: 'near' }, { who: 'manatee', id: 'mum' }, { who: 'heron', face: 'left' }]);
   return { g, a, b0, b, bx, step, ledge, c0, c, d0, d, end: d.x1 + room - (setting === 'easy' ? 58 : 70), high: TOP - HIGH - 14, width: d.x1 + 1350 };

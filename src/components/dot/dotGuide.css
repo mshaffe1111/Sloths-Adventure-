@@ -31,6 +31,7 @@
 /* a story panel holding play (StagePanel.tsx): her card is hidden at once, with no fade, so nothing of it lies over the story's words;
    the line comes back after the panel closes (DotGuide.tsx `story`, ENG-CAM39 job 15) */
 .dg-root[data-story='1'] .dg-bub { visibility: hidden !important; animation: none !important; }
+.dg-bub.faint { opacity: .16 !important; }
 .dg-bub.out { visibility: visible; animation: dg-out .3s ease-in both; }
 @keyframes dg-in { from { opacity: 0; scale: .86; } to { opacity: 1; scale: 1; } }
 @keyframes dg-out { from { opacity: 1; } to { opacity: 0; } }
@@ -82,7 +83,7 @@
 .dg-perch.on { opacity: 1; }
 /* Skip tips, on her very first tip: a real button (at least 44 pt), and the short note after it */
 .dg-skip { pointer-events: auto; align-self: flex-end; min-width: 96px; min-height: 44px; margin: -4px -8px -8px 0; padding: 0; border: 0; background: none;
-  cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; display: flex; align-items: center; justify-content: center; }
+  cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; display: flex; align-items: center; justify-content: center; }
 .dg-skip span { display: inline-block; padding: 6px 13px 7px; border-radius: 13px; font: 700 14px/1 var(--font-ui); color: #fff3d6;
   background: linear-gradient(180deg, #8a5a2c, #5e3a18); border: 2px solid #3a2414; box-shadow: inset 0 1px 0 rgba(255, 230, 190, .35), 0 2px 0 #2a1608; }
 .dg-skip:active span { transform: translateY(1px); box-shadow: inset 0 1px 0 rgba(255, 230, 190, .35); }
@@ -98,7 +99,8 @@
 }
 /* R-165.175: her card takes a tap while it is up (it clears it); one left unread fades slowly over its last 1.2 s (DotGuide.tsx
    SLOW_FADE_MS); +N for the cards waiting; 1-1's lesson for the tap under her words */
-.dg-bub.in { pointer-events: auto; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; min-height: 44px; }
+/* (a slide that begins on it is his steering thumb, dotCardHit.ts: the browser may not take it for a scroll, nor a rest for a selection) */
+.dg-bub.in { pointer-events: auto; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; min-height: 44px; }
 .dg-bub.out.slow { animation-duration: 1.2s; animation-timing-function: linear; }
 .dg-hint { font-size: 14px !important; font-weight: 600; font-style: italic; color: #6b4421; opacity: .92; }
 .dg-more { position: absolute; top: -12px; right: 8px; min-width: 26px; padding: 1px 7px 2px; border-radius: 11px; font: 700 13px/1.3 var(--font-ui);

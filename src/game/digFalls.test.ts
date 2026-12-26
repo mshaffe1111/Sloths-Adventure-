@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import './headlessDom.ts';
 import { GameEngine } from './engine.ts';
+import { setLean } from './lean.ts';
 import { DT, type RealPlay } from './realPlay.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { DUG_ROW } from './direct/dugHarness.ts';
@@ -67,7 +68,7 @@ for (const [name, w, h, zoom] of [['upright', 390, 844, 0.85], ['sideways', 844,
   // (as the engine gives it: the view's size in the stage's px, the layer drawn at the stage's scale)
   const view = { get x() { return sim.p.x - 120; }, y: 500, w: w / zoom, h: h / zoom, zoom }, host = { view, get t() { return sim.e.gameTime; }, player: sim.p, platforms: [] } as never;
   // a canvas that knows where it stands, how much of it is covered, and what hole there is in that
-  let m = { a: zoom as number, e: 0, f: 0 }, hole = 0, dark = 0, bad = 0, frames = 0, first: PictureLook | null = null;
+  let m = { a: zoom as number, e: 0, f: 0 }, hid = 0, hole = 0, dark = 0, bad = 0, frames = 0, first: PictureLook | null = null;
   const kept: Array<typeof m> = [], state: Record<string, unknown> = { globalAlpha: 1 }, holes: number[] = [], went: number[] = [], drawn: number[][] = [], can: Record<string, unknown> = {
     save: () => { kept.push({ ...m, ...{ alpha: state.globalAlpha } } as never); }, restore: () => { const q = kept.pop()! as typeof m & { alpha: number }; m = { a: q.a, e: q.e, f: q.f }; state.globalAlpha = q.alpha; },
     scale: (k: number) => { m = { ...m, a: m.a * k }; }, translate: (x: number, y: number) => { m = { a: m.a, e: m.e + m.a * x, f: m.f + m.a * y }; },
@@ -93,8 +94,14 @@ for (const [name, w, h, zoom] of [['upright', 390, 844, 0.85], ['sideways', 844,
     for (const c of T.went.keys()) if (!went.includes(c)) { went.push(c); assert.equal(hole, 0, 'every shaft goes while the picture is whole'); }
     if ((H.mode as string) === 'breath') assert.equal(hole, 0);
     holes.push(hole);
+    // (ENG-LIGHT: a lean level draws nothing under it, just as long as it lies whole over the view; any other level draws it all as ever)
+    const seen = { x0: 0, x1: 9, y0: 0, y1: 9 };
+    assert.equal(H.hides(seen), null, 'not lean: nothing is left out');
+    setLean(true); try { assert.equal(!!H.hides(seen), hole === 0 && dark === 1, `lean, frame ${frames}: hidden while it covers, and not a frame longer`); } finally { setLean(false); }
+    if (hole === 0) hid++;
   }
   assert.equal(H.mode, 'open');
+  assert.ok(hid > 30, `${hid} frames of it lie whole over the stage`);
   assert.ok(frames > 60, `${frames}`);
   assert.equal(bad, 0, 'till then in every frame of it: at its place, at its size, and nothing of the stage beside it');
   // (at the last each square of it lies on its bay, and he stands in it where he stands in the stage)
@@ -170,18 +177,19 @@ test('no leap is blind: beside his shaft the view sinks till where he would land
   }
 });
 
-test('his thumb still held right as the hall falls takes him to the edge of his shaft, not over it; pressed anew it does; so does a jump', () => {
-  for (const how of ['anew', 'jump'] as const) {
+test('his thumb still held right as the hall falls takes him to the edge of his shaft and keeps him there a moment; held on it takes him over; so does pressing anew, and a jump, at once', () => {
+  for (const how of ['held', 'anew', 'jump'] as const) {
     const { sim, W, H } = set('normal'), edge = DUG_ROW.x0 + 3 * BAY.w;
     sim.useRealInput();
     // (a thumb held on from the picture is not his any more, inputEngine.ts takeThumbs: this one came down while it fell)
     for (let i = 0; i < 30 && W.run; i++) sim.frame({});
     for (let i = 0; i < 200 && H.mode !== 'open'; i++) sim.frame({ right: true });
-    for (let i = 0; i < 90; i++) { sim.frame({ right: true }); assert.ok(sim.p.grounded && sim.p.x < edge, `frame ${i}: ${edge - sim.p.x}`); }
-    assert.ok(edge - sim.p.x < 30, `right at it: ${edge - sim.p.x}, ${sim.p.vx}`);
+    // (there he sees where he stands before anything can happen to him)
+    let there = 0; for (let i = 0; i < 90 && there < FALLS.lip * 30 - 4; i++) { sim.frame({ right: true }); assert.ok(sim.p.grounded && sim.p.x < edge, `frame ${i}: ${edge - sim.p.x}`); if (edge - sim.p.x < 18) there++; }
+    assert.ok(there > 15, `right at it: ${edge - sim.p.x}, ${sim.p.vx}`);
     if (how === 'anew') sim.frame({});
-    for (let i = 0; i < 40; i++) sim.frame({ right: true, jump: how === 'jump' && i < 12, press: how === 'jump' && i === 0 });
-    assert.ok(sim.p.x > edge + 30, `${how}: over it (${sim.p.x - edge})`);
+    for (let i = 0; i < (how === 'held' ? 50 : 14); i++) sim.frame({ right: true, jump: how === 'jump' && i < 12, press: how === 'jump' && i === 0 });
+    assert.ok(sim.p.x > edge + 6 || !sim.p.grounded, `${how}: over it (${sim.p.x - edge})`);
   }
 });
 
@@ -332,7 +340,7 @@ test('dig under a petal, lose the petal: what stands on the third hall is on the
     const { sim, H, g, until } = dug('dig-deep', who, seed, 'normal', way), fell = g.stands.filter((s) => s.fell >= 0).map((s) => s.x), under = g.squares.filter((q) => q.y === 1).map((q) => q.x);
     assert.deepEqual(g.stands.map((s) => `${s.x} ${s.what}`), ['1 petal', '2 petal', '3 petal', '4 petal', '5 heart', '6 petal']);
     assert.deepEqual(fell, g.stands.map((s) => s.x).filter((x) => under.includes(x)));
-    const things = () => sim.e.collectibles.filter((q: Collectible) => !q.collected && (q.type === 'flower' || q.type === 'heart')).map((q: Collectible) => Math.round((q.x - DUG_ROW.x0) / BAY.w - 0.5)).sort();
+    const things = () => sim.e.collectibles.filter((q: Collectible) => !q.collected && !(H.hall.finds ?? []).includes(q.id) /* (the seeds he dug up: dugFinds.test.ts) */ && (q.type === 'flower' || q.type === 'heart')).map((q: Collectible) => Math.round((q.x - DUG_ROW.x0) / BAY.w - 0.5)).sort();
     assert.deepEqual(things(), [1, 2, 3, 4, 5, 6], 'all of it stands till the hall falls');
     until(() => H.mode === 'open', () => ({}), 12, 'it falls');
     // (at once: it went down in the picture, and goes once)

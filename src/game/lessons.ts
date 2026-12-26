@@ -275,6 +275,8 @@ function forced(): 'off' | 'all' | null {
   }
 }
 
+/** the moment a lesson gives as it is taught (a level's own words that say the same are not said then: direct/lay.ts Say.unless) */
+export const lessonMoment = (id: LessonId): string => `lesson:${id}`;
 export function lessonsSeen(): Set<LessonId> {
   if (forced() === 'all') return new Set();
   try {
@@ -315,6 +317,8 @@ export function lessonInputMode(): InputMode {
 // ───────────────────────────── noticing the first of each ─────────────────────────────
 
 export interface LessonScene {
+  /** the level ends by itself, or its shrine is to say nothing: the goal's lesson is not for it */
+  noGoal?: true;
   /** the hero */
   px: number;
   py: number;
@@ -548,7 +552,7 @@ export function pickLesson(s: LessonScene, seen: ReadonlySet<LessonId>): LessonI
   // (and "not behind him" the way the stage travels: on a climb or a way down x is not the way on, so the door may be either side; the
   //  old test, c.x >= px - 40, read a run right only, and on 2-6 (a climb) it kept the door out of the ask's band: no goal line at all)
   const notBehind = (x: number) => (s.travel === 'left' ? x <= s.px + 80 : s.travel === 'up' || s.travel === 'down' ? true : x >= s.px - 40);
-  { const sh = want('shrine') ? s.collectibles.find((c) => !c.collected && c.type === 'exit_totem' && notBehind(c.x) && goalAskable(Math.hypot(c.x - s.px, c.y - s.py))) : undefined;
+  { const sh = want('shrine') && !s.noGoal ? s.collectibles.find((c) => !c.collected && c.type === 'exit_totem' && notBehind(c.x) && goalAskable(Math.hypot(c.x - s.px, c.y - s.py))) : undefined;
     if (sh) return pin('shrine', sh.x); }
   return null;
 }
@@ -608,7 +612,7 @@ export const LESSON_DOT: Record<LessonId, { ids: string[]; topic: TopicId; pad?:
   // (World 5's bounce is a flower: the lead, 12-22)
   bounce: { ids: ['lesson.bounce'], topic: 'mushroom', inWorld: { 5: ['lesson.bounce.bloom'] } },
   // (a crumbling piece in a look that names its own tip says that instead: the turning spire's stone ledges, spire/spireArt.ts LEDGE_LOOK)
-  crumble: { ids: ['lesson.crumble'], topic: 'crumble' },
+  crumble: { ids: ['lesson.crumble'], topic: 'crumble', inWorld: { 7: ['lesson.crumble.tile'] } },
   moving: { ids: ['lesson.moving'], topic: 'moving' },
   water: { ids: ['lesson.water'], topic: 'gap' },
   fruit: { ids: ['lesson.fruit'], topic: 'petal' },
@@ -679,6 +683,9 @@ export function lessonDotLine(id: LessonId, mode: InputMode = lessonInputMode(),
   const tip = lookTips.get(id);
   return lessonStep(id, tip ? [tip.tip, ...d.ids.slice(1)] : d.inWorld?.[world] ?? d.ids, 0, mode);
 }
+
+/** every lesson's name */
+export const LESSON_IDS = Object.keys(LESSON_DOT) as readonly LessonId[];
 
 /**
  * the lesson said by whoever is with Pokey: Dot's lines are hers while she is there, his own thought while she is away (wayside.ts

@@ -3,7 +3,8 @@ import type { Material } from './materials.ts';
 import type { Way } from './picture.ts';
 
 /** his own colours in any material */
-const H = { fur: '#a8683c', dark: '#6b3f22', cream: '#f0dcb8', eye: '#fffbe8', ink: '#26262b' } as const;
+export const HIM = { fur: '#a8683c', dark: '#6b3f22', cream: '#f0dcb8', eye: '#fffbe8', ink: '#26262b' } as const;
+const H = HIM;
 export const TAU = Math.PI * 2;
 export const dot = (ctx: CanvasRenderingContext2D, x: number, y: number, r: number, c: string) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); };
 /** how far a held stone and he shake (cells): more the longer he holds it */
@@ -17,6 +18,8 @@ export interface HimLook {
   faint: boolean;
   /** he holds a stone up, this long (s) */
   hold?: number;
+  /** he waves, so far through it (0 to 1): this is him */
+  wave?: number;
 }
 
 export function drawHim(ctx: CanvasRenderingContext2D, p: HimLook, C: Material) {
@@ -41,7 +44,12 @@ export function drawHim(ctx: CanvasRenderingContext2D, p: HimLook, C: Material) 
   dot(ctx, 0.05, -0.16, 0.27, H.fur); dot(ctx, 0.12, -0.13, 0.19, H.cream);
   dot(ctx, 0.04, -0.14, 0.065, H.dark); dot(ctx, 0.22, -0.14, 0.065, H.dark); dot(ctx, 0.05, -0.15, 0.028, H.eye); dot(ctx, 0.23, -0.15, 0.028, H.eye);
   dot(ctx, 0.14, -0.06, 0.035, H.ink);
-  if (!up) dot(ctx, 0.32 + step, 0.12, 0.08, H.dark);
+  const w = p.wave ?? 1;
+  if (w < 1) {
+    // (one paw out and up beside his head, over and back three times)
+    const lift = Math.min(1, w * 6, (1 - w) * 6), a = Math.sin(w * Math.PI * 6), x = 0.32 + lift * (0.13 + 0.09 * a), y = 0.12 - lift * (0.5 - 0.06 * a);
+    ctx.strokeStyle = H.dark; ctx.lineWidth = 0.12; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0.24, 0.1); ctx.quadraticCurveTo(0.24 + 0.2 * lift, 0.06, x, y); ctx.stroke(); dot(ctx, x, y, 0.1, H.dark);
+  } else if (!up) dot(ctx, 0.32 + step, 0.12, 0.08, H.dark);
   ctx.restore();
   ctx.globalAlpha = 1;
   if (p.rubbing) for (let i = 0; i < 6; i++) { ctx.globalAlpha = 0.7 * p.whole; dot(ctx, p.x + Math.cos(i * 2.1) * 0.5, p.y + 0.6 - 1.2 * p.whole + Math.sin(i * 3.3) * 0.14, 0.13, C.light); }

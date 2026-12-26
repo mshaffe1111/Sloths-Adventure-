@@ -1,0 +1,11 @@
+on c8787cc33385eb8e1c4699d4f800a863145599ce
+clean: 0 red; 
+a thumb left down through a fall never holds again (as it was): 2 red;   error: 'seed 34: both down, and off,hold (hangs)'   code: 'ERR_ASSERTION' 
+pointed at nothing, that hand never finds a hold (as it was): 1 red;   error: 'seed 7: both down, and hold,out (hangs)'   code: 'ERR_ASSERTION' 
+put back where it was, it goes elsewhere: 1 red;   error: |-     -20, 6: his old hold 
+just in time is too late: 0 red; 
+a hand never looks as it gets there: 9 red;   error: |-     higher on the glass, higher on the wall 
+the ledge on the way is not kept: 1 red;   error: |-     the ledge on the way, once he has been over it 
+the stage left, his thumbs are not given back: 1 red;   error: |-     Expected values to be strictly equal: 
+the thunder does not roll: 1 red;   error: |-     The expression evaluated to a falsy value: 
+just in time is too late, after the test's own cure: 1 red

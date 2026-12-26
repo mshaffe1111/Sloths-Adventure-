@@ -97,7 +97,7 @@ test('one picture is one drawImage a frame, only its part in view, inside the pi
 
 test("the solid trunk (ENG-W5G): its table is of the picture that ships; what it hides is a box of the view inside the wood by a margin, at the tree's foot too, and nothing beside it", () => {
   const pic = readFileSync(new URL('../assets/w5tree/w5-greattree.webp', import.meta.url));
-  assert.equal(createHash('sha256').update(pic).digest('hex').slice(0, 16), 'baf6e1e09852504a', 'a new picture: run tools/art/w5/trunksolid.py, put its table in greatTreeArt.ts and its hash here');
+  assert.equal(createHash('sha256').update(pic).digest('hex').slice(0, 16), 'dd4e9ccc9cfeb210', 'a new picture: run tools/art/w5/trunksolid.py, put its table in greatTreeArt.ts and its hash here');
   const box = backdropBox(TREE), k = 1056 / box.w, ky = 3090 / box.h;
   let most = 0, foot = 0;
   for (let y0 = box.y - 200; y0 < G; y0 += 37) for (const [w, h] of [[440, 952], [1169, 540]]) for (const x0 of [X - w / 2, X - w, X + 60, X - 1200]) {

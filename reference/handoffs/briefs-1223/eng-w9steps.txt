@@ -1,0 +1,51 @@
+WORLD 9, THE FIRST TOY: FIVE STEPS, AND THE SIXTH MELTS THE FIRST. Engine line, one sitting (2 hours), tag engine. Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Branch t-eng-w9steps, yours alone, on t-eng-w7face or whatever holds the gray toy page and
+`build.py --toy` by then (ask the lead for the hash to start from). Messages reach you only through ReadNotifications.
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq`: reference/RULES.md, reference/cards/engine.md. The start hook's "THE LAWS", lead.md, PM.md and roles are retired. Times from `TZ=America/New_York date`; hashes pasted from git; push within 30 minutes.
+Drafted by SCOUT-W6, 12-23. Gray and code-drawn: no paint, no level, in no world's list.
+READ: reference/design/v2/w9-deeper.md on t-w6-scout, 9-3 only. ENG-W7FACE's REPORT.md, for how a toy page and a play log are made.
+
+THE QUESTION: does a person start pouring in front of his own feet without stopping, and laugh when the first step melts behind him? 9-3 and the Drake stand on it.
+
+THE RULE. Pokey has a pot of water. Water on lava is a step: black, solid, his. HE CAN HAVE FIVE (EASY SEVEN, the lead's ruling). Pour one more and the oldest melts.
+  Nothing melts until he pours. No timer, no refill, no number on the screen.
+  CELLS. The lava is a row of places 100 px wide, side by side. A step fills one. Water always goes to the first place in front of him that has no step, if that is within 160 px of his middle; otherwise it splashes and nothing is spent.
+  THE PUNCH THUMB POURS, in this toy and in World 9 (the pot is in that hand: no punch, no mega punch while he carries it).
+    tap    lava in front: one step. A step in front that he is not standing on: he knocks it out, and has it back.
+    hold   he keeps pouring, one place after another, as he walks. A hold never knocks anything out.
+  A tap within 0.4 s of his last step never knocks: a quick double tap must not undo itself.
+  THE OLDEST is the one poured longest ago, but NEVER the one he is standing on: then the next oldest goes.
+
+WHAT HE SEES
+  0.0 s    the pot tips on the next drawn frame. Late, it feels broken.
+  0.10 s   the water lands: a hiss, a puff, the place goes dark red.
+  0.25 s   black, and it holds him. HOLD AND RUN MUST WORK: at full speed (285 px a second, physics.ts maxRun) the next place is hard before his foot is there, every time, on both settings.
+  The melt: as the sixth is poured, the first glows, cracks and sinks over 0.6 s. It holds him for the first 0.4. The one that would go NEXT has a thin red edge all the time, so it can be seen before it matters.
+  The lava: a miss costs nothing here. He yelps, hops back to the last solid ground, and the steps stay as they are.
+
+THREE PLACES, left to right. px are my sums from physics.ts: fly them.
+  THE LEAF. He owns it by World 9, and with it he crosses about 640 px (reachGlide 543, plus what reference/specs/reach.md says it is short). His double jump alone does about 410. So 1 and 2 are TUNNELS: a flat roof 24 px over his head the whole way across, no room to fly.
+  (At 24 I make a jump, a second jump and the leaf about 155 px together. At 40 it is about 250, too near the 300 of gap 1.)
+  Sweep it with the leaf and the double jump, both settings, off both banks and off every step: no crossing without pouring.
+  1. A GAP OF THREE, 300 px, under the roof. He stands at the edge with a pot. No words.
+  2. A GAP OF EIGHT, 800 px, under the roof. The first step melts as he pours the sixth. This is the toy. On Easy it is the eighth pour that melts one, so he still sees it, once.
+  3. UP, in the open. A ledge 330 px above a strip of lava two places wide. A second pour on a step makes it one taller (90 px, still one of the five). His double jump rises under 200, so he needs two stacked, and one beside them to get up on. The leaf only goes out and down.
+     Here a tap at a step beside him makes it TALLER if he is facing it from the same height, and knocks it out if it is already two tall. This is the shakiest rule on the page. If it needs explaining, say so, and drop 3.
+
+HE CAN NEVER BE STUCK: from any step, on any bank, with any five laid in any order, he can reach a bank again. Prove it for the two tunnels by trying every state (few enough: the cells that have a step, their order, where he stands).
+
+HAVE, read first: inputEngine.ts (the punch thumb: tap and hold), the rule that a tap uses a piece in reach instead of punching, pieces/grayPiece.ts, src/toy/FaceToyApp.tsx, levelCheck.ts "WALK-UNDER SLOTS" (a low roof he walks under).
+NEW: `pourSteps` (the state: which places, in what order, who is standing where; plain and pure, no canvas), its piece, one row in direct/lay.ts (a strip of lava: where, how many places, how many steps he may have). Nothing in it knows World 9 or the number five. The Drake's cave will use the same row, and so will lava
+  that can be turned (not in this toy).
+
+WHAT WOULD PROVE IT WRONG (agreed before anyone plays; the numbers are my judgment)
+  Who plays: the lead, then Matt, then a child if there is one to hand. Told nothing but "he has a pot". No bot counts for a to d.
+  a. HE STOPS TO COUNT: at gap 2 he stands still for more than 3 seconds, twice or more, once he has seen one melt. The five should be felt, not counted. Try six. If six is the same, the melting is a worry and not a joke.
+  b. HE WATCHES THE WRONG END: he falls in front because he is looking behind. The melt is too loud: make it quieter before changing any number.
+  c. HE KNOCKS OUT A STEP HE WANTED, more than once in a play. Then a tap only ever pours, and knocking out goes on another touch or goes away.
+  d. HE THINKS HE HAS RUN OUT: he stops at the fifth and looks for water. Then the sixth pour is not inviting enough: the pot must look full, always.
+  RIGHT looks like this: at gap 2 he is walking and pouring at once by the halfway mark, and when the first one goes he says something out loud and keeps walking.
+
+PROOF: played to its end on both settings and both shapes with real touch events (hold and run; tap by tap; tap, tap, tap as fast as a thumb goes; hold, let go, turn round, hold); planted faults go red (the melt takes the one he stands on; a hold knocks one out; a step hard a tenth of a second late; the roof 60 px higher, so the leaf
+gets across); the never-stuck count, printed; a log per play of every pour, every melt, every knock, every stop over a second, every splash; stills of one step hot, one black, five with the red edge, the melt, both shapes, looked at by you; the lock (no live stage moves: with no such row the piece does nothing, and the punch thumb is as it was); tsc; generality.
+A PAGE FOR MATT: `python3 tools/testlink/build.py --toy steps`, five, six and seven on a small switch, tried by you, NOT put anywhere: the lead plays it and hands it to him.
+REPORT: reference/qa-reports/ENG-W9STEPS/REPORT.md, worst first, CHECKED or REPORTED. CLOCK: gap 1 playable in 40 minutes, sent to the lead before 2 and 3; all three in two hours. If it runs over, cut place 3, never a check. Every commit [skip ci].

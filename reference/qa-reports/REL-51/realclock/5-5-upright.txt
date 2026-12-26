@@ -1,0 +1,4 @@
+5-5 upright: 4414 screen frames, gap middle 16.7 p95 33.3 p99 50 worst 66.7 ms, quality ended at 1
+  gaps of 80 ms or more: none
+  74 ms at x 873 y 2710: drawGroundChunks protoArt.ts 43 | drawImage 39 | sheetsSince protoArt.ts 24 | paintTile protoArt.ts 23 | (anon) protoArt.ts 23 | drawGround protoArt.ts 22 | drawBankArt protoArt.ts 22 | (program) 16 | drawImage inkBox.ts 16
+  71 ms at x 14410 y 1600: renderScenery scenery.ts 52 | drawImage 46 | drawHigh highBackdrop.ts 32 | drawFitted scenery.ts 21 | drawStrip scenery.ts 21 | lightStrip scenery.ts 21 | lay scenery.ts 21 | stampSoft softStamp.ts 13 | (program) 10

@@ -147,7 +147,7 @@ function bake(l: Limb, cut: Box, light: WoodLight | null, foot: { y: number; h: 
   c.fillRect(b.x0 - 4, b.y0 - 4, b.x1 - b.x0 + 8, b.y1 - b.y0 + 8);
   home();
   const mood = light?.length ? light.reduce((m, q) => (Math.abs(q.at - (from[1] - foot.y) / foot.h) < Math.abs(m.at - (from[1] - foot.y) / foot.h) ? q : m)).mood : null;
-  if (mood && MOOD_LOOK[mood].wood) { c.globalAlpha = l.walk || l.twig ? 0.5 : 0.9; c.fillStyle = MOOD_LOOK[mood].wood!; c.fillRect(b.x0 - 4, b.y0 - 4, b.x1 - b.x0 + 8, b.y1 - b.y0 + 8); c.globalAlpha = 1; }
+  if (mood && MOOD_LOOK[mood].wood) { const own = MOOD_LOOK[mood].limb; c.globalAlpha = own ? 1 : l.walk || l.twig ? 0.5 : 0.9; c.fillStyle = own ?? MOOD_LOOK[mood].wood!; c.fillRect(b.x0 - 4, b.y0 - 4, b.x1 - b.x0 + 8, b.y1 - b.y0 + 8); c.globalAlpha = 1; }
   c.restore();
   home();
   c.lineJoin = 'round';

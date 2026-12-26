@@ -1143,6 +1143,11 @@ export function blockBeside(feetY: number, height: number, block: { y: number; h
   return feetY > block.y + 6 && feetY - height < block.y + block.height;
 }
 
+/** would he stand in a wall here (by more than the 2 px the walls push back)? */
+export function inWall(platforms: ReadonlyArray<{ x: number; y: number; width: number; height: number; type: string; broken?: boolean }>, x: number, feet: number, height: number): boolean {
+  return platforms.some((q) => !q.broken && q.type === 'solid' && q.height >= WALL_H && x + 19 > q.x + 2 && x - 19 < q.x + q.width - 2 && blockBeside(feet, height, q));
+}
+
 /**
  * Is there room to stand on a block's top at the edge she comes over (`side` -1: its left edge, 1: its right)? Not when another solid
  * sits on that top there (a gate's wall on its door): that lip is part of one wall, and hoisting onto it put her in the wall (engine.ts,
@@ -1161,4 +1166,20 @@ export function lipHasRoom(
     if (q.x < x1 && q.x + q.width > x0 && q.y < block.y - 1 && q.y + q.height > block.y - height * 0.5) return false;
   }
   return true;
+}
+/** a step this high or lower is no wall to the landing help (setInWall; px) */
+export const SET_STEP = 40;
+/**
+ * Would the landing help set him INTO A WALL (engine.ts, FORGIVE.landPx: a jump that falls a few px short is set on to the ledge)? From `x` to `to`, on to a top at `top`: a solid he
+ * is not in yet, as high as a wall to him there and too high to hoist himself over (`mantle`), that he would stand in by more than the 2 px the walls push back. Inside, a wall is
+ * no wall, and he walked through it (ENG-W6HERD, 7-7's room 4: a gate right at the far edge of a gap). A wall that leaves him room to stand at the edge is none of
+ * this, nor is a low step (`SET_STEP`, 5-1's seats, 28 to 32 px): the help carries him over that, as ever
+ */
+export function setInWall(
+  platforms: ReadonlyArray<{ x: number; y: number; width: number; height: number; type: string; broken?: boolean }>,
+  x: number, to: number, top: number, height: number, mantle: number,
+): boolean {
+  const half = 19, inside = (at: number, q: { x: number; width: number }) => at + half > q.x + 2 && at - half < q.x + q.width - 2;
+  for (const q of platforms) if (inside(to, q) && !q.broken && q.type === 'solid' && q.height >= WALL_H && q.y < top - Math.max(mantle, SET_STEP) && blockBeside(top, height, q) && !inside(x, q)) return true;
+  return false;
 }

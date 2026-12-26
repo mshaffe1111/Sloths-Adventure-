@@ -1,0 +1,60 @@
+diff --git a/src/game/pieces/tidePiece.ts b/src/game/pieces/tidePiece.ts
+index 4f244e8b6..e8c0b1dde 100644
+--- a/src/game/pieces/tidePiece.ts
++++ b/src/game/pieces/tidePiece.ts
+@@ -98,6 +98,12 @@ export class TidePiece implements StagePiece {
+     q.water.x0 = Math.min(...on.map((b) => b.w0));
+     q.water.x1 = Math.max(...on.map((b) => b.w1));
+   }
++  /** the floors whose sand lies in the air now: all of them while it is out, and as it moves those it has not reached. Never a puddle's floor while the puddle is there */
++  bareSand(q: TideNow): readonly Bed[] {
++    if (q.y >= DRY || !q.sand) return q.y >= DRY ? q.sand ?? q.all : [];
++    if (!q.move || q.sand.length === q.all.length) return [];
++    return q.all.filter((b) => !q.sand!.includes(b) && !q.puddles.some((u) => u.row.y === u.y && b.y > u.y && b.w0 >= u.x0 - 6 && b.w1 <= u.x1 + 6));
++  }
+   /** the open water's row and pool as this tide stands */
+   private sync(q: TideNow) {
+     const w = q.water, swims = !q.gray && q.y < DRY && Math.min(q.clear, q.row.bed) - q.y >= (q.clear >= q.row.bed ? SWIM.minDepth : TIDE.swims);
+@@ -324,7 +330,9 @@ export class TidePiece implements StagePiece {
+         for (const m of q.masts) drawMast(ctx, m.row, m.up, host.t, v);
+       } else if (layer === 'front') {
+         // (its sand while it is out: the same floors the water has its own sand on, fitted to the banks' faces by that piece)
+-        if (q.y >= DRY) drawWetFloor(ctx, r, q.sand ?? q.all, host.t, v);
++        // (and while it comes or goes, the floors it stands under keep theirs: `wet` leaves them out of the water's own list until it is over them)
++        const bare = this.bareSand(q);
++        if (bare.length) drawWetFloor(ctx, r, bare, host.t, v);
+         if (this.murky(q)) drawMurk(ctx, r, q.clear, r.bed, host.t, v);
+       }
+     }
+diff --git a/src/game/tide.test.ts b/src/game/tide.test.ts
+index 42f1578be..9815f05ce 100644
+--- a/src/game/tide.test.ts
++++ b/src/game/tide.test.ts
+@@ -140,6 +140,27 @@ test('the pour that carries him: a second, away from the hole, whatever his thum
+   assert.throws(() => onToy(() => new RealPlay(LOW_TOY, 1), flats((t) => { t.moves[0].gush!.carries = 5000; })), /its pour carries him to x/);
+ });
+ 
++test('as the sea comes in no floor is ever without its sand: the water\'s own, or, until it is over it, the wet sand of low tide', () => {
++  // (6-4, 12-23: the first low floor wet, every higher one lost its sand till the water was there: the whole floor blinked brown, a step stood bare for a second)
++  onToy(() => {
++    const r = new RealPlay(LOW_TOY, 1);
++    dig(r, F.sea[0], 'sea');
++    const p = piece<TidePiece>(r, 'tide'), q = tide(r), seen = new Set<string>();
++    (water(r) as unknown as { fitted: boolean }).fitted = true; // (the page fits the sand to the banks as it first draws)
++    run(r, 200, {}, () => {
++      const bare = p.bareSand(q);
++      for (const b of q.all) {
++        if (b.y > F.ground + 20 && q.puddles.some((u) => u.row.y === u.y)) continue; // (the puddle's own floor, while it lies there)
++        const water = !!q.sand?.includes(b), dry = bare.includes(b);
++        assert.ok(water || dry, `the floor at x ${Math.round(b.w0)}, y ${Math.round(b.y)} has no sand with the sea at ${Math.round(q.y)}`);
++        assert.ok(!(water && dry && q.move), `the floor at x ${Math.round(b.w0)} has it twice`);
++        seen.add(water ? 'water' : 'dry');
++      }
++    });
++    assert.ok(seen.has('water') && seen.has('dry'), 'both were seen');
++  }, flats((_t, L) => { L.beats[0].floors!.push({ x0: 1700, x1: 1900, y: 1000 }); }));
++});
++
+ test('under a rock that hangs in it the water goes on: a floor of its own there, and its tint with no gap', () => {
+   onToy(() => {
+     const r = new RealPlay(LOW_TOY, 1), beds = water(r).beds[tide(r).row.water] as Bed[], rock = [1700, 1900];

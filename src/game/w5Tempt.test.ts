@@ -123,7 +123,7 @@ test('saves written by 0.10.19 open unchanged: one with every World 5 medal keep
   for (const k of ['all', 'none'] as const) {
     const raw = JSON.parse(file[k].sloth_badges) as ReturnType<typeof parseBadgeStore>, s = parseBadgeStore(file[k].sloth_badges);
     assert.deepEqual({ ...s, counters: 0 }, { ...raw, counters: 0 });
-    assert.deepEqual(s.counters, { ...raw.counters, roadOrchids: 0 }, `${k}: every old count as it was`);
+    assert.deepEqual(s.counters, { ...raw.counters, roadOrchids: 0, fallsWhole: 0 }, `${k}: every old count as it was`);
     const now = award(s, ctx(), 2);
     assert.deepEqual(now.fresh.filter((b) => W5_MEDALS.test(b.id)), [], `${k}: no medal for opening the game`);
     assert.deepEqual(now.store.earned, raw.earned);

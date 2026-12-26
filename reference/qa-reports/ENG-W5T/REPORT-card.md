@@ -58,3 +58,15 @@ Source `512f90e90df3f92f87d011aca5853f437d2d6409`, on the join `07239fcd281a6732
 - The lead's upright still of 5-6 (x 6,180) did not come up in a child's play, seed 1, on this base: the card stood clear before too. The proof is the same line sideways.
 - Not played: Easy, other seeds, worlds other than 5 (but for the doors). Where nothing on the screen is clear the card may still cover the way ahead.
 - I called w5MoonStamp's red "a busy machine" after re-running another file. It was red on the base every time, alone: four pools, a test that said three. The join has its cure.
+
+## 5-9 sideways again, on the J9 set (12-23, 1:04 PM ET)
+
+Built page of `42ee15427db402668c6e48de9d65765cf2d5ad6e` (ENG-W5JOIN's 700680beb and one test), Normal, seed 1, sideways, door reached by both, drift 0 px.
+
+| play | frames | card up | on him | on something live | on its subject | on his next landing | card jumps |
+|---|---|---|---|---|---|---|---|
+| kid | 6,435 | 1,554 | 0 | 0 | 0 | **0** | 13 |
+| adult | 4,548 | 1,365 | 0 | 0 | 0 | **0** | 7 |
+
+My earlier count on the old 5-9 had 12 frames on his next landing. The level has moved since, so this says today's 5-9 is clean on these two plays; it does
+not say the old place was cured in the engine.

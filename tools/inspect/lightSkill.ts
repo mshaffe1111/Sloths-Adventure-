@@ -77,6 +77,8 @@ interface Bot {
   way: number;
   prog: { target(p: PlayerState, ahead: number): { x: number; y: number } | null };
 }
+/** the widest dark gap he hops (px), and how long a light may take to come round again (half seconds) */
+const HOP = 165, ROUND = 120;
 /** on the dry, at the edge of gray he would swim: off into it when he can get across, else he waits there */
 export function lightBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
   const b = bot as Bot, rows = (b.sim.stage as { openWater?: OpenWaterRow[] }).openWater;
@@ -93,6 +95,9 @@ export function lightBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
   const goal = safeAt(r, rows, waysOut(r, b.sim.platforms).filter((q) => q !== here && (q.x - here.x) * dir > 0), x, dir);
   // (a gap one hop clears is a hop, as anywhere)
   if ((goal - lip) * dir < 120) return null;
+  // (and so is one a jump clears where no light falls, in all of a round, on the two places he would come down at: he waits for a light that comes,
+  //  never for one that does not; SCOUT-W6, 6-9's dark gaps of 158 and 160)
+  if ((goal - lip) * dir <= HOP && !Array.from({ length: ROUND }, (_, s) => s).some((s) => w.litAt(lip + dir * 26, s / 2) && w.litAt(lip + dir * 62, s / 2))) return null;
   // (lit where he comes down, as he does and a moment after: a fall into the dark gives no second)
   const at = Math.max(0, left) / 285 + 0.2;
   if ([0, 0.2, 0.5].every((s) => w.litAt(lip + dir * 26, at + s) && w.litAt(lip + dir * 62, at + s)) && through(w, lip + dir * 40, dir, goal, at)) return { pad: dir > 0 ? { right: true } : { left: true } };

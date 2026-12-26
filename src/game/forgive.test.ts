@@ -19,6 +19,7 @@ import { easyHoldSoften } from './easyMode.ts';
 import { buildProtoStage, HAND_STAGES } from './protoStage.ts';
 import { levelConfig } from './realPlay.ts';
 import type { Platform } from './types.ts';
+import { rolledSample } from './rolledSample.ts';
 
 const Y = 600;
 const EDGE = 1000;
@@ -131,9 +132,9 @@ function face(id: string, h: number): boolean {
   return Math.abs(sim.p.y - (Y - h)) < 1 && sim.p.x > EDGE;
 }
 
-test('G4 a jump into a 90 px face carries over its lip, in World 1 and in a generated world (6-3)', () => {
+test('G4 a jump into a 90 px face carries over its lip, in World 1 and in a generated world', () => {
   assert.ok(face('1-3', 90), 'World 1');
-  assert.ok(face('6-3', 90), 'World 6, generated');
+  assert.ok(face(rolledSample('6-3', '8-3', '8-5'), 90), 'a rolled stage');
 });
 
 test('G8 the validator: an Easy step that needs a full-hold jump fails; one a 70% hold climbs passes', () => {

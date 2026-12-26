@@ -1,0 +1,10 @@
+THE SHARED HAND (version 1.1), ENG-W6HERD's herdHand.ts on 6-3's own lines, 200 crossings a hand, Normal, herd at b72fa2e57. Rough: its habits are guesses.
+old = five backs, 3 s, 104 px, all alike; dec = the lead's decisions as first laid (the turtle at 2.4 s; now 2.7, not measured again)
+old line 1, normal: ordinary about  0 in 100 miss (0 of 200); 8.4 s each
+old line 1, normal: child    about  1 in 100 miss (1 of 200: 1 fall); where: leap 6 1; 8.5 s each
+old line 2, normal: ordinary about  0 in 100 miss (0 of 200); 8.2 s each
+old line 2, normal: child    about  3 in 100 miss (6 of 200: 6 fall); where: leap 6 6; 8.3 s each
+dec line 1, normal: ordinary about  4 in 100 miss (8 of 200: 8 fall); where: leap 3 8; 8.9 s each
+dec line 1, normal: child    about  2 in 100 miss (4 of 200: 4 fall); where: leap 3 4; 9.0 s each
+dec line 2, normal: ordinary about  2 in 100 miss (4 of 200: 4 fall); where: leap 4 4; 8.8 s each
+dec line 2, normal: child    about 12 in 100 miss (24 of 200: 24 fall); where: leap 4 24; 8.8 s each

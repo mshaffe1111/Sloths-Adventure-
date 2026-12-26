@@ -1,0 +1,22 @@
+tools: bots69.ts (scratch), real touch input, whole level, draft of 1:18 PM on 9c329d67d plus one line of fireflies.ts:253; 'sealed door' = he reached the door (today's goal, a hunt, keeps it shut)
+adult easy 2 sealed door 125s tries 0 back - harm - 
+adult easy 3 sealed door 125s tries 0 back - harm - 
+adult easy 4 sealed door 125s tries 0 back - harm - 
+adult normal 2 sealed door 129s tries 0 back - harm - 
+adult normal 3 sealed door 127s tries 0 back - harm - 
+adult normal 4 sealed door 127s tries 0 back - harm - 
+child normal 2 sealed door 189s tries 0 back - harm - 
+child normal 3 sealed door 194s tries 1 back 18634(8) harm - 
+child normal 4 sealed door 197s tries 1 back 18628(8) harm - 
+expert normal 2 sealed door 142s tries 0 back - harm - 
+expert normal 3 sealed door 140s tries 0 back - harm - 
+expert normal 4 sealed door 146s tries 0 back - harm - 
+kid easy 2 sealed door 126s tries 0 back - harm - 
+kid easy 3 sealed door 125s tries 0 back - harm - 
+kid easy 4 sealed door 126s tries 0 back - harm - 
+kid normal 2 sealed door 129s tries 0 back - harm - 
+kid normal 3 sealed door 128s tries 0 back - harm - 
+kid normal 4 sealed door 129s tries 0 back - harm - 
+middle normal 2 sealed door 147s tries 1 back 5216(3) harm - 
+middle normal 3 sealed door 178s tries 3 back 18653(8) 18618(8) 18663(8) harm - 
+middle normal 4 sealed door 170s tries 2 back 18627(8) 18651(8) harm - 

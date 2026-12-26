@@ -16,8 +16,21 @@ export function whereNow(h: DugHall, r: RealPlay): DugNode | null {
   return on === undefined ? null : { c: on, r: row, s: 'F' };
 }
 const go = (d: number): Pad => (d > 0 ? { right: true } : d < 0 ? { left: true } : {});
+/** a lump of what fell lies before him as he goes that way on a floor (dugLumps.ts): he hops, and holds his way till he is over it. Null: nothing of the kind */
+export function lumpHop(h: DugHall, r: RealPlay, d: number): Pad | null {
+  const p = r.p, way = go(d);
+  if (!d || holdOf(r)) return null;
+  const q = (h.lumps ?? []).map((id) => r.platforms.find((k) => k.id === id)!).find((k) => !k.broken && p.y > k.y - 60 && p.y < k.y + k.height + 4 && (d > 0 ? k.x - p.x < 62 && p.x < k.x + k.width / 2 : p.x - k.x - k.width < 62 && p.x > k.x + k.width / 2));
+  if (!q || (p.grounded && p.y < q.y + 2)) return null;
+  // (a flick, soon over: held up there his hands would take the tunnel's roof)
+  return p.grounded ? { ...way, press: true, jump: true } : way;
+}
 /** the thumb for one step, from the side he is on to the next */
 export function thumbFor(h: DugHall, r: RealPlay, at: DugNode, to: DugNode, t: number): Pad {
+  const pad = thumbOn(h, r, at, to, t);
+  return (at.s === 'F' && lumpHop(h, r, pad.right ? 1 : pad.left ? -1 : 0)) || pad;
+}
+function thumbOn(h: DugHall, r: RealPlay, at: DugNode, to: DugNode, t: number): Pad {
   const p = r.p, q = holdOf(r), dx = Math.sign(to.c - at.c), side = to.s === 'R' ? 1 : -1;
   if (at.s === 'F') {
     if (to.s === 'F') return go(dx);
@@ -34,12 +47,15 @@ export function thumbFor(h: DugHall, r: RealPlay, at: DugNode, to: DugNode, t: n
 export interface DugStepRun { ok: boolean; frames: number; why?: string }
 /** plays one step of the map; ok: he is on `to`, not another side, and never fell */
 export function playStep(h: DugHall, r: RealPlay, to: DugNode, most = 240, each?: () => void): DugStepRun {
-  let at = whereNow(h, r), air = 0;
+  let at = whereNow(h, r), air = 0, way = 0;
   for (let f = 0; f < most; f++) {
     const now = whereNow(h, r);
     if (now) { at = now; air = 0; } else if (!holdOf(r) && ++air > 20) return { ok: false, frames: f, why: `in the air from ${at ? nodeKey(at) : '?'} on the way to ${nodeKey(to)}` };
     if (now && nodeKey(now) === nodeKey(to)) return { ok: true, frames: f };
-    r.frame(at && now ? thumbFor(h, r, now, to, f) : {});
+    // (in the air over a lump his thumb stays where it was)
+    const pad = at && now ? thumbFor(h, r, now, to, f) : lumpHop(h, r, way) ?? {};
+    if (now) way = pad.right ? 1 : pad.left ? -1 : 0;
+    r.frame(pad);
     each?.();
   }
   return { ok: false, frames: most, why: `still at ${at ? nodeKey(at) : '?'}, not at ${nodeKey(to)}` };

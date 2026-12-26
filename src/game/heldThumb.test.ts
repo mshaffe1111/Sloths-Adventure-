@@ -123,8 +123,8 @@ test("Meeca's trunk: a slide held at a carving spot waits a moment, then walks h
 test("7-4: the floor goes from under him with his thumb held, and on the slide the thumb still steers", () => {
   setDifficulty('normal');
   const sim = new RealPlay('7-4', 1), inp = sim.useRealInput();
-  const run = (sim.e as unknown as { slideRun: { phase: string; st: { crumbleX: number }; sim: { x: number } } }).slideRun;
-  sim.stand(run.st.crumbleX - 160, sim.p.y);
+  const run = (sim.e as unknown as { slideRun: { phase: string; st: { crumbleX: number; breaks: { y: number } }; sim: { x: number } } }).slideRun;
+  sim.stand(run.st.crumbleX - 160, run.st.breaks.y);
   let k = 0;
   for (; k < 30 * 8 && run.phase !== 'slide'; k++) sim.frame({ right: true });
   assert.equal(run.phase, 'slide');

@@ -18,6 +18,7 @@ import { FILL_TRIM } from './groundTrimData.ts';
 import { lookHash } from './artRoll.ts';
 import { canvasLost } from './canvasLost.ts';
 import { cropToBox } from './drawThrift.ts';
+import { isLean } from './lean.ts';
 
 type C = CanvasRenderingContext2D;
 
@@ -441,6 +442,15 @@ const UNDER_KEEP = 4;
 const UNDER_RES = 3;
 const underBakes = new Map<string, HTMLCanvasElement | null>();
 
+/** the part of a picture (`pw` x `ph` px, laid over `on`) that a square `box` of the ground sees: whole px of the picture and a few over, which the filter reads; null: none of it */
+export function partFor(box: { x0: number; y0: number; x1: number; y1: number }, on: { x: number; y: number; w: number; h: number }, pw: number, ph: number): { sx: number; sy: number; sw: number; sh: number; x: number; y: number; w: number; h: number } | null {
+  if (on.x > box.x1 || on.x + on.w < box.x0 || on.y > box.y1 || on.y + on.h < box.y0) return null;
+  const kx = pw / on.w, ky = ph / on.h, OVER = 8;
+  const sx = Math.max(0, Math.floor((box.x0 - on.x) * kx) - OVER), ex = Math.min(pw, Math.ceil((box.x1 - on.x) * kx) + OVER);
+  const sy = Math.max(0, Math.floor((box.y0 - on.y) * ky) - OVER), ey = Math.min(ph, Math.ceil((box.y1 - on.y) * ky) + OVER);
+  return { sx, sy, sw: ex - sx, sh: ey - sy, x: on.x + sx / kx, y: on.y + sy / ky, w: (ex - sx) / kx, h: (ey - sy) / ky };
+}
+
 /**
  * A bank's painted underside where open space lies under it (R-165.441, protoArt.ts drawBankArt): the lip's own turf underside (the moss
  * band's rooty lower half and the roots hanging from it) laid along the soil's bottom edge `edge(x)` over x0..x1, `hide` units of it up
@@ -507,6 +517,12 @@ export function drawUnderside(ctx: C, w: number, key: string, x0: number, x1: nu
     }
   }
   if (!cv) return false;
+  // (ENG-LIGHT, lean: a square of the ground takes its own part of it; the whole of a wide one was read again for every square it crosses, 15 ms of a 20 ms square)
+  if (isLean() && paintBox) {
+    const q = partFor(paintBox, { x: x0, y: oy, w: W, h: H }, cv.width, cv.height);
+    if (q) ctx.drawImage(cv, q.sx, q.sy, q.sw, q.sh, q.x, q.y, q.w, q.h);
+    return true;
+  }
   ctx.drawImage(cv, x0, oy, W, H);
   return true;
 }
@@ -671,6 +687,8 @@ export function endPieceIn(w: number, x: number): number {
 
 /** how far the wobble's centre keeps out from the bank's other side (its swing is at most 19), and the depth it eases out over */
 export const FACE_CLEAR = 28, FACE_EASE = 120;
+/** the worlds whose bank ends go on down from the painted rock's foot without a jump (the worlds built before keep their proven picture till they are looked at) */
+const FACE_JOINS: ReadonlySet<number> = new Set([7]);
 /** how far under its walking line a held pillar begins to lean: its painted rock is gone by there (protoArt.ts, 246) */
 const SWAY_FROM = 236;
 
@@ -710,12 +728,15 @@ export function endFace(w: number, x: number, y: number, bottom: number, right: 
   // that side, the soil's outline crossed itself, and past the floor's end nothing was painted from about 240 under the wall's foot down:
   // the lead's corner still, ENG-GROUND-e. Its centre keeps FACE_CLEAR out from that side, eased in over FACE_EASE, the wobble kept)
   const base = inner === undefined ? lx : right ? Math.max(lx, inner + FACE_CLEAR) : Math.min(lx, inner - FACE_CLEAR);
-  for (let yy = ly + 24; yy < bottom + 24; yy += 24) {
+  const down = (hold === undefined ? undefined : HELD_DOWN[w]) ?? 24;
+  for (let yy = ly + down; yy < bottom + 24; yy += down) {
     const t = yy - ly;
     const wob = 10 * Math.sin(t / 41 + lookHash(seed, 3) * 6) + 6 * Math.sin(t / 17 + lookHash(seed, 5) * 6) + (lookHash(seed + yy, 9) - 0.5) * 6;
     const u = Math.min(1, t / FACE_EASE), at = lx + (base - lx) * u * u * (3 - 2 * u);
     // (held: the edge keeps where the held face ends, its wobble smaller)
-    pts.push([hold === undefined ? at + dir * wob : lx + dir * wob * rough + sway(yy), yy]);
+    // (FACE_JOINS: the wobble grows out of where the painted rock ends. All of it at once stood up to 25 back from that rock's foot, which hung there as a square block over a square bite: 7-5, DIRECT-63)
+    const grown = FACE_JOINS.has(w) && hold === undefined ? Math.min(1, t / FACE_EASE) ** 1.5 : 1;
+    pts.push([hold === undefined ? at + dir * wob * grown : lx + dir * wob * rough + sway(yy), yy]);
   }
   return pts;
 }
@@ -734,7 +755,12 @@ export function heldBack(back: number, hold: number): number {
 const HELD_TOP = 46.35, HELD_STEP = 6.25;
 const HELD_EDGE: Readonly<Record<number, readonly number[]>> = {
   5: [3.1, 8.9, 14.1, 18.8, 20.8, 20.8, 24, 27.6, 28.7, 28.7, 27.1, 25, 25, 23.4, 21.9, 21.9, 24.5, 28.7, 30.7, 37, 38, 39.1, 41.7, 42.2, 40.6, 38, 36.5, 37.5, 40.1, 38.5, 38.5, 39.9],
+  // (measured as World 5's was: each row's last pixel of its body, the median of 25 rows; it gives World 5's own row back within 0.5 on average)
+  6: [5.2, 11.5, 15.1, 16.2, 25.0, 25.0, 24.0, 24.5, 28.7, 33.4, 33.4, 31.3, 30.2, 29.7, 27.1, 27.6, 28.7, 29.7, 35.4, 40.6, 40.6, 40.6, 42.2, 45.3, 46.9, 45.9, 42.7, 42.2, 44.8, 45.3, 44.8, 42.2],
 };
+/** how far apart the points of a held face's edge stand under its rock (world units; 24 where none is named): World 6's hang in clear and gray water to the screen's
+ *  end, and at 24 their corners read as cut paper */
+const HELD_DOWN: Readonly<Record<number, number>> = { 6: 6 };
 /** how far back from its end the painted face of piece `e` stands, `d` under the walking line */
 function paintedBack(w: number, e: GroundSheet['end'], d: number): number {
   const fine = HELD_EDGE[w], line = (t: readonly number[], f: number) => { const i = Math.max(0, Math.min(t.length - 1, Math.floor(f))), n = Math.min(t.length - 1, i + 1); return t[i] + (t[n] - t[i]) * Math.max(0, Math.min(1, f - i)); };

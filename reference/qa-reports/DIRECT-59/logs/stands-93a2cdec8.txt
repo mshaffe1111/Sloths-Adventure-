@@ -1,0 +1,4 @@
+normal child stands over 5 s: 2% of the play; thirsty 2000: 1x 7 | cloth 2150: 3x 6.5 | seating 1300: 2x 5.5 | last 7450: 1x 5.3 | seating 1350: 4x 4.9 | round 3750: 2x 4.9 | answered 7750: 1x 4.5 | empty 3750: 1x 4.4 | way 1650: 1x 4.1
+normal kid stands over 5 s: 2% of the play; last 7450: 4x 5.4 | seating 1300: 4x 5 | answered 7750: 3x 5 | seating 1350: 2x 4.8 | empty 3700: 2x 4.3 | round 3750: 1x 4.3
+easy child stands over 5 s: 3% of the play; same 4700: 1x 8.3 | seating 1350: 6x 5.7 | round 3750: 4x 5.2 | cloth 2150: 1x 4.7 | empty 3750: 1x 4.6 | way 3600: 1x 4.1
+easy kid stands over 5 s: 1% of the play; empty 3750: 5x 5.1 | seating 1300: 4x 5 | seating 1350: 2x 4.8 | round 3750: 1x 4.8

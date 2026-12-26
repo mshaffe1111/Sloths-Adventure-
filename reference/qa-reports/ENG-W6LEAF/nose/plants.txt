@@ -1,0 +1,8 @@
+PLANT [a nose is a floor like any other] -> not ok 12 - THE NOSE: landing on it leaves every stone of it|
+PLANT [the throw by the plain sum] -> not ok 18 - what it credits a throw with is never more than |not ok 20 - normal: trodden on, a breath of 2 s, and each of|not ok 21 - easy: trodden on, a breath of 2.5 s, and each of|
+PLANT [it throws whoever has hopped off] -> not ok 22 - hopped off, it sneezes without him; and it can b|
+PLANT [one short lean carries him to the wall] -> not ok 20 - normal: trodden on, a breath of 2 s, and each of|not ok 21 - easy: trodden on, a breath of 2.5 s, and each of|not ok 25 - a short lean takes him over the ledge beside him|
+PLANT [the check is thrown too high] -> not ok 18 - what it credits a throw with is never more than |
+PLANT [the check knows a stone's first place only] -> not ok 16 - the check climbs a shaft by the stones alone, no|
+PLANT [a second jump on the way up] -> not ok 20 - thrown up he has no second jump, so a sneeze is |
+PLANT [the storey's top is the top of the stage] -> not ok 12 - THE NOSE: landing on it leaves every stone of it

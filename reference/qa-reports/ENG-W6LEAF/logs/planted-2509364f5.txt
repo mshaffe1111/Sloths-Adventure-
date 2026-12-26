@@ -1,0 +1,10 @@
+on 2509364f541331998952537d3ec29f61d0022c84
+clean: 0 red; 
+the vine ends at the roof (as it was): 1 red;   error: "6-81 normal shut, leaf 0, 390x844 at 1.1: the vine's top is a cut end, 170 px inside the picture"   code: 'ERR_ASSERTION' 
+no knot: 1 red;   error: "6-81 normal shut, leaf 0, 390x844 at 1.1: the leaf's stalk is not wound round its vine"   code: 'ERR_ASSERTION' 
+a gap between two lengths of the vine: 1 red;   error: '6-81 normal shut, leaf 0, 390x844 at 1.1: a gap in the vine at 43'   code: 'ERR_ASSERTION' 
+all of them open, the one too: 1 red;   error: |-     normal: leaf 5 (shut) 
+the others do not open at noon: 2 red;   error: "6-82 normal at the end, leaf 0, 390x844 at 1.1: the leaf's stalk is not wound round its vine"   code: 'ERR_ASSERTION' 
+the one that stays shut keeps him: 1 red;   error: 'normal: it does not keep him: a flick, and he is off'   code: 'ERR_ASSERTION' 
+it does not shake for him: 1 red;   error: 'normal: it shakes as he comes to it'   code: 'ERR_ASSERTION' 
+no step back: 1 red;   error: 'heron steps back: 0 px'   code: 'ERR_ASSERTION' 

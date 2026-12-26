@@ -1,0 +1,24 @@
+up 4/4  read whole 0/4  (3.7 to 3.7 s)  x 1038 on neighbours:yawned | That rock yawned at me.
+up 4/4  read whole 0/4  (4.1 to 4.1 s)  x 1942 on neighbours:yawned | I'm not tired. I'm... haaah. Stop that!
+up 4/4  read whole 4/4  (5.5 to 5.5 s)  x 3034 | He'll hold you. He won't hold you long.
+up 2/4  read whole 0/4  (0 to 1.5 s)  x 4162 | Down for the fish. Up to swallow.
+      adult normal sideways played: dropped after 2.5 s at x 4773, up then: nothing
+      adult normal upright new: dropped after 2.5 s at x 4773, up then: nothing
+up 4/4  read whole 0/4  (1.5 to 2.3 s)  x 7192 | Not the end with the teeth.
+up 4/4  read whole 0/4  (1.5 to 1.9 s)  x 13180 | Low branch! Up and hang!
+up 4/4  read whole 0/4  (1.7 to 1.9 s)  x 16184 on herd:near | Is that... are they RUNNING?
+up 4/4  read whole 0/4  (1.8 to 1.8 s)  x 20970 on neighbours:breathes | She breathes in...
+up 4/4  read whole 0/4  (1.5 to 1.5 s)  x 23054 on herd:yawned | There's always one who's late.
+up 4/4  read whole 1/4  (3.6 to 7.2 s)  x 1025 on neighbours:yawned | That rock yawned at me.
+up 4/4  read whole 0/4  (3.9 to 4 s)  x 1915 on neighbours:yawned | I'm not tired. I'm... haaah. Stop that!
+up 4/4  read whole 4/4  (5.5 to 5.5 s)  x 2942 | He'll hold you. He won't hold you long.
+up 1/4  read whole 0/4  (0 to 1.5 s)  x 4009 | Down for the fish. Up to swallow.
+      kid easy upright new: dropped after 2.7 s at x 4621, up then: That rock yawned at me.
+      adult easy sideways new: dropped after 2.2 s at x 4618, up then: nothing
+      adult easy upright played: dropped after 2.2 s at x 4618, up then: nothing
+up 4/4  read whole 0/4  (2.3 to 2.4 s)  x 6951 | Not the end with the teeth.
+up 4/4  read whole 0/4  (1.5 to 1.6 s)  x 12645 | Low branch! Up and hang!
+up 4/4  read whole 0/4  (1.7 to 1.8 s)  x 15550 on herd:near | Is that... are they RUNNING?
+up 4/4  read whole 0/4  (2.7 to 2.7 s)  x 19518 on neighbours:breathes | She breathes in...
+up 4/4  read whole 2/4  (1.5 to 5.4 s)  x 21243 on herd:yawned | There's always one who's late.
+EXIT 0

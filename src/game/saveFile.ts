@@ -52,6 +52,7 @@ export const ALLOWED: RegExp[] = [
   /^sloth_ease_in$/, // the stages played since a switch from Easy to Normal, while Easy's help fades out (difficulty.ts, LV-7)
   /^sloth_w5_cakes$/, // whether any cake was eaten in World 5 (w5Kit.ts: the Queen's line, and the badge for eating none)
   /^sloth_w5_carved$/, // what Meeca carved in her stage, and where (meecaCarved.ts: 5-6 shows it to Pokey)
+  /^sloth_w7_thanked$/, // whether the stone sentry he woke in 7-5 thanked him (friendThanked.ts: in 7-8 he is awake for him)
   // sloth_coach_done, sloth_hint_v3 and sloth_howto_seen are NOT here on purpose: a help message is shown once per device. The sound
   // settings belong to the device too: a loaded file does not change this phone's mute or volumes (they were in the file up to 0.9.6;
   // an old file's are dropped as it is read)

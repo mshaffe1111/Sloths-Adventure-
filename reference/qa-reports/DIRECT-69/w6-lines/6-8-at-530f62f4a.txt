@@ -1,0 +1,14 @@
+up 4/8  read whole 4/8  (0 to 4 s)  x 0 | She's waiting.
+      kid easy upright new: the engine never said it
+      adult easy sideways new: the engine never said it
+      kid easy sideways played: the engine never said it
+      adult easy upright played: the engine never said it
+up 4/8  read whole 4/8  (0 to 4 s)  x 480 | Sleep. I'll keep watch.
+      kid easy upright new: the engine never said it
+      adult easy sideways new: the engine never said it
+      kid easy sideways played: the engine never said it
+      adult easy upright played: the engine never said it
+up 8/8  read whole 8/8  (5 to 5 s)  x 700 on heron:up | That bit of paper just flew off.
+up 8/8  read whole 8/8  (4.5 to 5.8 s)  x 930 | That's not me. That's the sun.
+up 8/8  read whole 0/8  (1.5 to 1.5 s)  x 1060 | It's coming out of your foot!
+EXIT

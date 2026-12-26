@@ -46,6 +46,8 @@ export const THIN_STEP = {
   /** the highest one jump brings him back up (px; Normal's, the lower): walked in under a step onto a floor no further down than this, he
    *  hops back (a stair of boughs), and it is no fault */
   back: 111,
+  /** a hold a flick of the thumb brings him up to from where he fell off a stone that leaves by itself (px; a touch flick rises 97) */
+  near: 95,
   /** ... if that floor lies under all of where he comes down (px past the joint): from a step off its end to a run's fall of `back` */
   under: [12, 106],
   /** how far past a floor's end his middle still stands on it (px; engine.ts onFloor: STAND_SIDE of his 44, no early help) */

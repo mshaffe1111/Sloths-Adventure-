@@ -15,6 +15,8 @@ export interface ThumbReader {
   /** it lifted, or the browser took it away */
   up(id: number, t: number): void;
   reset(): void;
+  /** it reads four ways and a tap and nothing else: the drawn pad shows that (PadController.tsx) */
+  readonly four?: true;
 }
 
 export type FourWayDir = 'left' | 'right' | 'up' | 'down';
@@ -23,6 +25,8 @@ export const FOUR_WAY = {
   step: 24,
   /** the first way a finger says is believed this soon (px), if it goes twice as far that way as across: a flick must not wait */
   first: 12,
+  /** a finger down and up again this soon (ms) that went nowhere is a tap */
+  tap: 280,
 } as const;
 
 /**
@@ -31,6 +35,7 @@ export const FOUR_WAY = {
  * at the last turn, the first right never having been let go.) The newest finger is the thumb.
  */
 export class FourWay implements ThumbReader {
+  readonly four = true as const;
   way: FourWayDir | null = null;
   private id: number | null = null;
   /** said, and nobody has looked yet */
@@ -39,8 +44,12 @@ export class FourWay implements ThumbReader {
   private y = 0;
   /** the furthest it has got on its way since the last look */
   private tip = 0;
-  down(id: number, x: number, y: number) { this.id = id; this.x = x; this.y = y; this.tip = 0; }
+  /** the finger that may be a tap, from when; and one that was, not yet asked about */
+  private touch: { id: number; t: number; x: number; y: number } | null = null;
+  private tapped = false;
+  down(id: number, x: number, y: number, t = -1e9) { this.id = id; this.x = x; this.y = y; this.tip = 0; this.touch = { id, t, x, y }; }
   move(id: number, x: number, y: number) {
+    if (this.touch?.id === id && Math.hypot(x - this.touch.x, y - this.touch.y) >= FOUR_WAY.first) this.touch = null;
     if (id !== this.id) return;
     let mx = x - this.x, my = y - this.y;
     // (back the way it came is measured from the furthest it got, or a straight turn back would take nearly twice the travel)
@@ -54,8 +63,13 @@ export class FourWay implements ThumbReader {
     this.tip = 0;
     this.unread = this.way = Math.abs(mx) >= Math.abs(my) ? (mx > 0 ? 'right' : 'left') : my > 0 ? 'down' : 'up';
   }
-  up(id: number) { if (id === this.id) this.id = this.way = null; }
-  reset() { this.id = this.way = this.unread = null; }
+  up(id: number, t = 1e9) {
+    if (this.touch?.id === id) { if (t - this.touch.t <= FOUR_WAY.tap) this.tapped = true; this.touch = null; }
+    if (id === this.id) this.id = this.way = null;
+  }
+  reset() { this.id = this.way = this.unread = this.touch = null; this.tapped = false; }
+  /** has he tapped since this was last asked */
+  readTap(): boolean { const q = this.tapped; this.tapped = false; return q; }
   /** the way now, asked once a step */
   read(): FourWayDir | null { const w = this.way ?? this.unread; this.unread = null; return w; }
 }

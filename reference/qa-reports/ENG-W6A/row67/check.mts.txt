@@ -1,0 +1,3 @@
+import './src/game/headlessDom.ts';
+const { layDirect } = await import('./src/game/direct/lay.ts'); const { threadFixtureLevel } = await import('./src/game/threadFixtureStage.ts'); const { validateStage } = await import('./src/game/levelCheck.ts'); const { millToyLayout, MILL_TOY } = await import('./src/game/direct/millHarness.ts') as any;
+for (const s of ['normal','easy'] as const) { try { const st = layDirect(threadFixtureLevel(MILL_TOY ?? '6-74'), millToyLayout(s), s); const v = validateStage(st); console.log(s, 'lays', v.errors.slice(0,8)); } catch (e) { console.log(s, 'THROWS', String((e as Error).message).slice(0, 2500)); } }

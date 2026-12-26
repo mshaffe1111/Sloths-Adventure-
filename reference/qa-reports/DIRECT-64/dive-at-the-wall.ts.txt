@@ -1,0 +1,14 @@
+import '../src/game/headlessDom.ts';
+import { RealPlay, withFixtureConfig } from '../src/game/realPlay.ts';
+import { DIRECT_LEVELS } from '../src/game/direct/registry.ts';
+import { threadFixtureLevel } from '../src/game/threadFixtureStage.ts';
+import { plan64, BED, PLAN64 } from '../src/game/direct/plan64Harness.ts';
+DIRECT_LEVELS[PLAN64] = { id: PLAN64, layouts: [{ normal: plan64('normal'), easy: plan64('easy') }] } as any;
+withFixtureConfig(threadFixtureLevel(PLAN64), () => {
+  const S = new RealPlay(PLAN64, 1), e = (S as any).e; S.useRealInput(); for (const p of S.platforms as any[]) if (p.mud) p.broken = true;
+  e.moments.push('open:sea'); S.stand(12700, BED - 170); for (let i = 0; i < 210; i++) S.frame({});
+  for (const [name, wall, far, x] of [['third hole', 7760, 7510, 8000], ['stern', 3130, 2890, 3300], ['first hole', 1640, 1390, 1850]] as const) for (const [how, pad] of [['left and down together, held 6 s', () => ({ left: true, down: true })], ['down first, then left at the bottom', (up: number, f: number) => (f < 75 ? { down: true } : { left: true, down: true })]] as const) {
+    S.fly(x, BED - 690, 0, 0, 1); let low = 999, t = -1; for (let f = 0; f < 180; f++) { S.frame(pad(BED - S.p.y, f) as any); low = Math.min(low, BED - S.p.y); if (S.p.x < far - 20) { t = f; break; } }
+    console.log(`${name} (wall ${wall}): ${how}: ${t >= 0 ? `through in ${(t / 30).toFixed(1)} s` : `NOT through, at x ${Math.round(S.p.x)}, up ${Math.round(BED - S.p.y)}`}, deepest ${Math.round(low)}`);
+  }
+});

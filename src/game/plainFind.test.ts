@@ -2,6 +2,7 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { RealPlay, withFixtureConfig } from './realPlay.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect } from './direct/lay.ts';
@@ -35,6 +36,22 @@ test('in the water: a find in plain sight is taken at a touch, both settings; th
 });
 test('one without a picture of its own is refused in words; every one that has a row has a find and a picture', () => {
   const cfg = threadFixtureLevel(GLOW_TOY);
-  assert.throws(() => layDirect(cfg, withFind('w7_pocket', 170, true)('normal'), 'normal'), /'w7_pocket' lies in plain sight and has no picture/);
+  assert.throws(() => layDirect(cfg, withFind('w8_pocket', 170, true)('normal'), 'normal'), /'w8_pocket' lies in plain sight and has no picture/);
   for (const [id, r] of Object.entries(PLAIN_FINDS)) assert.ok(FIND_BY_ID[id] && PLAIN_FRAMES[r.frame], id);
+  // (one that is painted: its cut-out is there, and it is the thing on the find's own card)
+  for (const [id, r] of Object.entries(PLAIN_FINDS)) { const f = PLAIN_FRAMES[r.frame]; if ('painted' in f) { assert.ok(fs.existsSync(`src/assets/pickups/${f.painted.name}.webp`), id); assert.equal((FIND_BY_ID[id] as { icon?: string }).icon, f.painted.name); } }
+});
+test('on dry ground he takes it walking over it, no crouch, both settings', () => {
+  for (const s of ['normal', 'easy'] as const) {
+    setDifficulty(s);
+    const L = glowToyLayout(s), sp = L.spawn, lay = { ...L, beats: L.beats.map((b, i) => (i ? b : { ...b, finds: [{ id: 'w6_keepsake', x: sp.x + 120, floor: sp.floor, plain: true as const }] })) };
+    DIRECT_LEVELS[GLOW_TOY] = { id: GLOW_TOY, layouts: [{ normal: lay, easy: lay }] };
+    try {
+      withFixtureConfig(threadFixtureLevel(GLOW_TOY), () => {
+        const r = new RealPlay(GLOW_TOY, 1), c = (r.e as unknown as { collectibles: Array<{ type: string; collected: boolean }> }).collectibles.find((q) => q.type === 'find')!;
+        r.safe = true; for (let i = 0; i < 60 && !c.collected; i++) r.frame({ right: true });
+        assert.ok(c.collected, s);
+      });
+    } finally { delete DIRECT_LEVELS[GLOW_TOY]; }
+  }
 });

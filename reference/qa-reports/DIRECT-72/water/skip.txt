@@ -1,0 +1,4 @@
+sneezed to 530, the stone not asked: 1188 leans; he lands so high over the floor (px: how many leans) {"0":716,"70":464,"508":8}
+sneezed to 530, the stone asked first: 1188 leans; he lands so high over the floor (px: how many leans) {"0":663,"70":171,"430":346,"508":8}
+sneezed to 490, the stone not asked: 1188 leans; he lands so high over the floor (px: how many leans) {"0":724,"70":464}
+sneezed to 490, the stone asked first: 1188 leans; he lands so high over the floor (px: how many leans) {"0":643,"70":165,"430":380}

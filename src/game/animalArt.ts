@@ -3,11 +3,12 @@
  * (chairArt.ts). Each is told by ONE big thing of its own, in its outline, so it is still itself at thirty pixels: jaws, long ears, two great round eyes, a pale muzzle, pointed ears; eyes on
  * top of the head, a trunk, a hooked beak and a crest, ears at the sides, a snout. NAMED STAND-INS, code-drawn flat, till their paint. A head fills a box one unit wide, its middle at 0, 0.
  */
-export const ANIMALS = ['crocodile', 'hare', 'owl', 'bear', 'cat', 'frog', 'elephant', 'parrot', 'monkey', 'pig'] as const;
+import { stoneHead } from './friendStone.ts';
+export const ANIMALS = ['crocodile', 'hare', 'owl', 'bear', 'cat', 'frog', 'elephant', 'toucan', 'monkey', 'pig'] as const;
 /** these two are seen from the side, looking to the right */
 export const FROM_THE_SIDE: ReadonlySet<number> = new Set([0, 7]);
-export interface AnimalInk { /** the animal */ fur: string; /** its pale parts: a muzzle, a beak, teeth */ pale: string; /** eyes lit */ light: string; ink: string }
-export interface AnimalLook { /** eyes open, 0 to 1 */ open: number; /** where they look, -1 to 1 */ x?: number; y?: number }
+export interface AnimalInk { /** out of carved stone (friendStone.ts): awake in its own colours, asleep in the wall, the flat one of the carving; unset, drawn here in these inks */ how?: 'awake' | 'wall' | 'flat'; /** the animal */ fur: string; /** its pale parts: a muzzle, a beak, teeth */ pale: string; /** eyes lit */ light: string; ink: string }
+export interface AnimalLook { /** eyes open, 0 to 1 */ open: number; /** where they look, -1 to 1 */ x?: number; y?: number; /** one eye only: the other stays shut */ one?: true }
 const TAU = Math.PI * 2;
 type C = CanvasRenderingContext2D;
 const dot = (c: C, x: number, y: number, r: number, f: string) => { c.fillStyle = f; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); };
@@ -16,7 +17,7 @@ const poly = (c: C, f: string, ...p: number[]) => { c.fillStyle = f; c.beginPath
 const line = (c: C, s: string, w: number, ...p: number[]) => { c.strokeStyle = s; c.lineWidth = w; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]); c.stroke(); };
 /** an eye: shut it is a line, open a round light with a pupil that looks at him */
 function eye(c: C, x: number, y: number, r: number, k: AnimalInk, l: AnimalLook) {
-  if (l.open < 0.12) { c.strokeStyle = k.ink; c.lineWidth = 0.035; c.lineCap = 'round'; c.beginPath(); c.arc(x, y - r * 0.3, r * 0.85, 0.15 * Math.PI, 0.85 * Math.PI); c.stroke(); return; }
+  if (l.open < 0.12 || (l.one && x > 0)) { c.strokeStyle = k.ink; c.lineWidth = 0.035; c.lineCap = 'round'; c.beginPath(); c.arc(x, y - r * 0.3, r * 0.85, 0.15 * Math.PI, 0.85 * Math.PI); c.stroke(); return; }
   oval(c, x, y, r + 0.022, (r + 0.022) * (0.4 + 0.6 * l.open), k.ink);
   oval(c, x, y, r, r * l.open, k.light);
   dot(c, x + (l.x ?? 0) * r * 0.4, y + (l.y ?? 0) * r * 0.4 * l.open, r * 0.5 * Math.min(1, 0.5 + l.open), k.ink);
@@ -77,7 +78,7 @@ const HEADS: Array<(c: C, k: AnimalInk, l: AnimalLook) => void> = [
     line(c, k.fur, 0.16, 0, 0.0, 0, 0.32, 0.12, 0.42); for (const y of [0.1, 0.19, 0.28]) line(c, k.ink, 0.02, -0.05, y, 0.05, y);
     for (const d of [-1, 1]) eye(c, 0.12 * d, -0.13, 0.05, k, l);
   },
-  // parrot: from the side, a hooked beak and a crest thrown up
+  // toucan (the lead, 12-23: a toucan everywhere): from the side, a great hooked beak and a crest thrown up
   (c, k, l) => {
     for (const [x, y] of [[-0.42, -0.36], [-0.26, -0.47], [-0.06, -0.49]]) line(c, k.fur, 0.1, -0.08, -0.16, x, y);
     oval(c, -0.08, 0.06, 0.3, 0.34, k.fur);
@@ -105,6 +106,7 @@ const HEADS: Array<(c: C, k: AnimalInk, l: AnimalLook) => void> = [
 ];
 /** one animal's head, `size` wide, its middle at (x, y) */
 export function drawAnimal(c: CanvasRenderingContext2D, animal: number, x: number, y: number, size: number, ink: AnimalInk, look: AnimalLook): void {
+  if (ink.how && stoneHead(c, animal, x, y, size, ink.how, look)) return;
   c.save(); c.translate(x, y); c.scale(size, size);
   HEADS[animal % HEADS.length](c, ink, look);
   c.restore();

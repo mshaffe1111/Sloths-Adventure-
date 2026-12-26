@@ -317,7 +317,7 @@ export function gateWidth(world: number): number {
  * flat block with sheer sides, is not drawn (the lead, 12-23: "looks pasted on"): the posts stand in the ground, and on a stage in an hour of its own the wood
  * takes the hour (skyHours.ts), the light in the way through stays as painted
  */
-const GATE_FOOT: Record<number, { y: number; way: readonly [number, number, number, number] }> = { 6: { y: 541, way: [162, 121, 170, 420] } };
+const GATE_FOOT: Record<number, { y: number; way: readonly [number, number, number, number]; /** what of the slab rises beside the posts, left off: from this height on only what lies between these two; and how deep its feet go into the floor (px) */ posts?: readonly [from: number, x0: number, x1: number]; sinks?: number }> = { 6: { y: 541, way: [162, 121, 170, 420] }, 7: { y: 545, way: [170, 120, 152, 425], posts: [510, 57, 440], sinks: 12 } };
 const gateBodies = new Map<string, HTMLCanvasElement>();
 let gateHour = '';
 function gateBody(img: HTMLImageElement, f: ArtFrame, foot: (typeof GATE_FOOT)[number], shut: boolean): HTMLCanvasElement | null {
@@ -329,6 +329,7 @@ function gateBody(img: HTMLImageElement, f: ArtFrame, foot: (typeof GATE_FOOT)[n
   c.width = f.w; c.height = foot.y;
   const g = c.getContext('2d'), hour = skyHour();
   if (!g) return null;
+  if (foot.posts) { const [from, x0, x1] = foot.posts; g.beginPath(); g.rect(0, 0, f.w, from); g.rect(x0, from, x1 - x0, foot.y - from); g.clip(); }
   g.drawImage(img, f.x, f.y, f.w, foot.y, 0, 0, f.w, foot.y);
   if (hour) {
     layHour(g, hour.wood, 0, 0, f.w, foot.y);
@@ -351,7 +352,7 @@ export function drawGateArt(ctx: CanvasRenderingContext2D, world: number, ground
   if (foot) {
     const c = gateBody(img, f, foot, locked), k = GATE_H / f.h;
     // (its posts' feet a little down in the turf)
-    if (c) ctx.drawImage(c, -f.ax * k, ground + 4 - foot.y * k, f.w * k, foot.y * k);
+    if (c) ctx.drawImage(c, -f.ax * k, ground + (foot.sinks ?? 4) - foot.y * k, f.w * k, foot.y * k);
   } else blitAt(ctx, img, f, 0, ground, GATE_H);
   if (!locked) {
     // (motes drifting up out of the way through)

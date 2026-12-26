@@ -30,7 +30,7 @@ export class FootprintsPiece implements StagePiece {
   }
 
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost): void {
-    const v = host.view, x0 = v.x - 20, x1 = v.x + v.w / v.zoom + 20, y0 = v.y - 20, y1 = v.y + v.h / v.zoom + 20;
+    const v = host.view, x0 = v.x - 20, x1 = v.x + v.w + 20, y0 = v.y - 20, y1 = v.y + v.h + 20;
     for (const t of this.trails) {
       const f = t.floor;
       if (f.broken || f.y < y0 || f.y > y1 || f.x > x1 || f.x + f.width < x0) continue;

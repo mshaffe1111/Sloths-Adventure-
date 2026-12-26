@@ -171,7 +171,10 @@ test('the engine stops him at the shrine, so nothing in a hand-built stage lies 
     if (DIRECT_LEVELS[id]) directSeen.add(id);
     for (const [s, st] of builds(id, plan)) {
       if (st.config.objectiveType === 'ascent' || !(st.exitTotemX > 0)) continue;
-      const past = st.collectibles.filter((c) => c.type !== 'exit_totem' && c.x > st.exitTotemX + PAST_SHRINE);
+      // (beyond is the way he travels at the end, as the level check and the engine's wall have it. A stage that goes UP has no wall at its shrine: there all of it has to lie
+      //  inside the walls it does have; 6-4 goes out and comes home, and its door is at its left: DIRECT-64)
+      const travel = st.config.travel ?? 'right', ahead = travel === 'left' ? -1 : 1, walls = MODES[travel].bounds({ levelWidth: st.config.levelWidth, exit: { x: st.exitTotemX, y: st.exitTotemY }, spawn: { x: st.spawnX, y: st.spawnY } });
+      const past = st.collectibles.filter((c) => c.type !== 'exit_totem' && (travel === 'up' ? c.x < walls.minX || c.x > walls.maxX : (c.x - st.exitTotemX) * ahead > PAST_SHRINE));
       assert.equal(past.length, 0, `${id} ${s}: ${past.map((c) => `${c.type} at ${Math.round(c.x)}`).join(', ')} past the shrine at ${Math.round(st.exitTotemX)}`);
     }
   }

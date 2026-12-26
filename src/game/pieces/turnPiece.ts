@@ -70,7 +70,7 @@ export class TurnPiece implements StagePiece {
     w.done = true;
     w.v *= 2.4;
     host.shake(0.2);
-    sound.playRock();
+    sound.playKnock();
     host.moment?.(wheelTurned(w.row.id));
     const look = wheelLook(w.row);
     if (look) host.travel?.(look);
@@ -92,7 +92,7 @@ export class TurnPiece implements StagePiece {
     });
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
-    const h = host.view, v = { x0: h.x - 8, y0: h.y - 8, x1: h.x + h.w / h.zoom + 8, y1: h.y + h.h / h.zoom + 8 };
+    const h = host.view, v = { x0: h.x - 8, y0: h.y - 8, x1: h.x + h.w + 8, y1: h.y + h.h + 8 };
     if (layer === 'back') { for (const w of this.wheels) if (w.row.pipe) drawPipe(ctx, w.row, w.at, w.wet, host.t, v); return; }
     for (const t of this.thorns) drawThorns(ctx, t, v);
     for (const c of this.chains) {

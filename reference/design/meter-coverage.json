@@ -19,21 +19,11 @@
    "channel": null,
    "rows": []
   },
-  "beat:butlers": {
-   "bot": null,
-   "channel": null,
-   "rows": []
-  },
   "beat:cages": {
    "bot": "tools/inspect/firsttimer.ts#FirstTimerRun.cagePlan",
    "channel": "tools/difficulty/score.ts#cageChallenges",
    "rows": [],
    "note": "a reed cage by its data: at his height a stop and punch (CAGE_BITS.punch); hung up a climbing vine the climb plus a punch from the vine (CAGE_BITS.vine, the engine airKick reach); BUILD-23d"
-  },
-  "beat:cakes": {
-   "bot": null,
-   "channel": null,
-   "rows": []
   },
   "beat:capuchin guards": {
    "bot": null,
@@ -50,22 +40,12 @@
    "channel": null,
    "rows": []
   },
-  "beat:chairs": {
-   "bot": null,
-   "channel": null,
-   "rows": []
-  },
   "beat:chase": {
    "bot": "tools/inspect/firsttimer.ts#FirstTimerRun.intend",
    "channel": "tools/difficulty/score.ts#chaseChallenges",
    "rows": [
     "16"
    ]
-  },
-  "beat:cocoons": {
-   "bot": null,
-   "channel": null,
-   "rows": []
   },
   "beat:crumbling branches": {
    "bot": null,
@@ -85,20 +65,6 @@
    "bot": null,
    "channel": null,
    "rows": []
-  },
-  "beat:humming threads": {
-   "bot": null,
-   "channel": null,
-   "rows": [
-    "43"
-   ]
-  },
-  "beat:orchids": {
-   "bot": null,
-   "channel": null,
-   "rows": [
-    "40"
-   ]
   },
   "beat:patience spots": {
    "bot": null,
@@ -163,37 +129,11 @@
    "rows": [],
    "note": "beats.ts off(): a rolling nut or fruit the route never meets; one it meets is priced where it meets him (rollingChallenges). In the code since ENG-CL (7); its entry added by FIX-22"
   },
-  "beat:seamstress": {
-   "bot": null,
-   "channel": null,
-   "rows": []
-  },
-  "beat:silk sheets": {
-   "bot": null,
-   "channel": null,
-   "rows": [
-    "39"
-   ]
-  },
   "beat:surging falls": {
    "bot": null,
    "channel": null,
    "rows": [
     "49"
-   ]
-  },
-  "beat:swaying orchids": {
-   "bot": null,
-   "channel": null,
-   "rows": [
-    "23"
-   ]
-  },
-  "beat:teapots": {
-   "bot": null,
-   "channel": null,
-   "rows": [
-    "30"
    ]
   },
   "beat:thorn vines": {

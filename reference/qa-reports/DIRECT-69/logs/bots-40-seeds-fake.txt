@@ -1,0 +1,19 @@
+castBots 6-9, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 36/40; under the floor 0; time median 173.4 s (min 168.1); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 4: shrine rescued x1  (seeds 6,35,16,37)
+        rescued at: x 7414 (a 180 px wall ahead, an open drop ahead, the way on is 180 p) 1; x 7421 (a 180 px wall ahead, an open drop ahead, the way on is 180 p) 1; x 7389 (a 180 px wall ahead, an open drop ahead, the way on is 180 p) 1; x 7427 (a 180 px wall ahead, an open drop ahead, the way on is 180 p) 1
+kid    easy   PASS 39/40; under the floor 0; time median 165.3 s (min 161.3); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 27)
+        rescued at: x 5023 (the same death 3 times) 1
+adult  normal PASS 40/40; under the floor 0; time median 173.6 s (min 169.8); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 40/40; under the floor 0; time median 162 s (min 159.3); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 35/40; under the floor 0; time median 235.1 s (min 223); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 5: shrine rescued x1  (seeds 14,26,29,10,40)
+        rescued at: x 7427 (a 180 px wall ahead, an open drop ahead, the way on is 180 p) 1; x 7408 (a 180 px wall ahead, an open drop ahead, the way on is 180 p) 1; x 7408 (a drop of 326 px ahead, the way on is 180 px up) 1; x 7416 (a 180 px wall ahead, an open drop ahead, the way on is 180 p) 1; x 7421 (a 180 px wall ahead, an open drop ahead, the way on is 180 p) 1
+child  easy   PASS 40/40; under the floor 0; time median 205.8 s (min 192.1); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 39/40; under the floor 0; time median 193.2 s (min 184.8); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 2)
+        rescued at: x 7410 (a drop of 326 px ahead, the way on is 180 px up) 1
+middle easy   PASS 40/40; under the floor 0; time median 177.8 s (min 169.9); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 40/40; under the floor 0; time median 186.4 s (min 178.2); hits 0 lives 2 (water 2); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+EXIT 0

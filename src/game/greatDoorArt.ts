@@ -1,4 +1,5 @@
-/** greatDoorArt — the first door, code-drawn and gray: a great face in a wall and its toe, the toy's look until its paint (the same carving as the Golem's). */
+/** greatDoorArt — the first door, a great face in a wall and its toe: its paint is askStone.ts's; code-drawn and gray, the toy's look, only till the picture is in. */
+import { askDoor } from './askStone.ts';
 import { DOOR, type GreatDoorLaid } from './greatDoor.ts';
 
 const INK = '#26262b', EDGE = '#5b5b63', BODY = '#9a9aa2', TOP = '#c9c9cf', RAISED = '#b4b4bc', LIGHT = '#fffbe8', DARK = '#17171b';
@@ -17,6 +18,7 @@ function eye(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, ope
 
 export function drawGreatDoor(ctx: CanvasRenderingContext2D, l: GreatDoorLaid, q: { near: number; far: number; mouth: number; toe: number }, him: { x: number; y: number }, t: number, asleep: boolean) {
   const x = l.x - DOOR.w / 2, y = l.floor - DOOR.h, w = DOOR.w, F = l.floor, breath = asleep ? Math.sin(t * 1.5) * 1.6 : 0;
+  if (askDoor(ctx, l.x, F, q, him, breath, F - DOOR.mouth + 7 + (DOOR.mouth - DOOR.lip - 7) * q.mouth, l.toe - l.toeW / 2, x + 14, DOOR.gives * q.toe)) return;
   // the wall it is carved in, a little wider than the face
   ctx.fillStyle = EDGE; ctx.fillRect(x, y, w, DOOR.h);
   ctx.fillStyle = BODY; ctx.fillRect(x + 4, y + 5, w - 8, DOOR.h - 5);

@@ -17,6 +17,9 @@ import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './thr
 import { RINGS_TOY, ringsRow, ringsToyLayout } from './direct/ringsHarness.ts';
 import { HERD_TOY, herdRow, herdToyLayout } from './direct/herdHarness.ts';
 import { APART, HIM, RINGS, RINGS_SEEN, RISERS, ringsAt, ringsTimes, SEE, type RingsPhase, type RingsRow } from './ringsUp.ts';
+import { ROOT_TALL } from './openWater.ts';
+import { rootLook } from './pieces/openWaterPiece.ts';
+import { setPlace } from './w6StiltArt.ts';
 import { paintRings, RINGS_FRAMES, type RingsFrame } from './ringsArt.ts';
 import { validateStage } from './levelCheck.ts';
 import { setDifficulty } from './difficulty.ts';
@@ -130,6 +133,29 @@ test('under him: it rings where he stood, it does not follow his step, and a ste
   }
 });
 
+test('the one that follows him: hit once where he stands, he is left alone there for as long as he stands still; a step, and it rings under him again', () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    onToy(() => {
+      const root = ringsRow(s).c.row.roots![0], r = at((root.x0 + root.x1) / 2), w = piece(r), q = w.now.find((n) => n.row.at === 'him')!, life = () => r.p.hp + 100 * (r.e as unknown as { lives: number }).lives;
+      const was = life();
+      let n = 0;
+      while (r.p.invincibleTimer <= 0.5 && n++ < 400) r.frame({});
+      assert.ok(n < 400, `${s}: it had him`);
+      run(r, 60, {});
+      const now = life();
+      assert.equal(now, was - 1, `${s}: one heart`);
+      let rang = 0;
+      run(r, 1000, {}, () => { if (q.phase === 'rise' || q.phase === 'hang') rang++; });
+      assert.ok(life() === now && rang === 0, `${s}: 33 s and nothing more (${rang} frames of it, ${now - life()} lost)`);
+      run(r, 8, { right: true });
+      n = 0;
+      while (q.phase !== 'rings' && n++ < 300) r.frame({});
+      assert.ok(n < 300, `${s}: he has moved: it rings again`);
+    });
+  }
+});
+
 test('the rows: every bad row throws, in words; the toy is right on both settings', () => {
   const base = (easy: boolean): { L: DirectLayout; r: { -readonly [K in keyof RingsRow]: RingsRow[K] }; rows: RingsRow[] } => {
     const r: RingsRow = { at: 645, up: 'otter' }, rows = [r];
@@ -156,11 +182,17 @@ test('the rows: every bad row throws, in words; the toy is right on both setting
     [/the root at x 930 is 100 px wide, under 138: nowhere on it to step out of the way/, ({ L, r }) => { r.at = 'him'; r.up = 'fish'; r.x0 = 900; r.x1 = 1100; (L.beats[0].water![0].roots as Array<{ x0: number; x1: number; up: number }>)[1].x1 = 1030; }],
     [/no safe dry place to read it from inside 440 by 450 px/, ({ L, r }) => { r.at = 1120; r.high = 300; (L.beats[0].water![0] as { roots?: unknown }).roots = []; }],
     [/its root at x 610 is not in it, 40 px or more/, ({ L }) => { L.beats[0].water![0].roots = [{ x0: 610, x1: 800, up: 20 }]; }],
+    [/its root at x 690 is 200 px over the water: 14 to 190/, ({ L }) => { L.beats[0].water![0].roots = [{ x0: 690, x1: 840, up: 200 }]; }],
   ];
   for (const [words, f, s] of bad) assert.throws(build(f, s), words);
   // (the same two, far enough apart in time, are right; and Easy asks for more than Normal)
   assert.doesNotThrow(build(({ r }) => { r.at = [885, 900]; r.turn = 1.5; }));
   assert.ok(APART.easy > APART.normal);
+  // (over plain gray a root may stand on long legs, and they reach down into the water at every width a level may lay; where a light lets him swim, no higher than he climbs out)
+  const tall = (lit: boolean) => ({ L }: ReturnType<typeof base>) => { const w = L.beats[0].water![0] as { roots?: unknown; lights?: unknown }; w.roots = [{ x0: 690, x1: 840, up: 180 }, { x0: 930, x1: 1080, up: 20 }, { x0: 1170, x1: 1410, up: 20 }]; if (lit) w.lights = [{ id: 'a', x: 1000, r: 200, from: 'none' }]; };
+  assert.doesNotThrow(build(tall(false)));
+  assert.throws(build(tall(true)), /its root at x 690 is 180 px over the water: 14 to 70/);
+  for (let w = 90; w <= 600; w += 5) for (const l of rootLook(0, w, 0, 0, ROOT_TALL)) assert.ok(setPlace(l.set!, l.x, l.y, l.w, l.over!, l.flip).foot >= ROOT_TALL + 24, `${w} wide: its legs end over the water`);
   for (const s of BOTH) { setDifficulty(s); assert.deepEqual(validateStage(layDirect(threadFixtureLevel(RINGS_TOY), ringsToyLayout(s), s)).errors, [], s); }
 });
 

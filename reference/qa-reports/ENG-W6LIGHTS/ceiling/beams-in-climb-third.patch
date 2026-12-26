@@ -1,0 +1,35 @@
+diff --git a/src/game/direct/thirdHarness.ts b/src/game/direct/thirdHarness.ts
+index a6a31dbe9d..a846be349f 100644
+--- a/src/game/direct/thirdHarness.ts
++++ b/src/game/direct/thirdHarness.ts
+@@ -21,7 +21,7 @@ export const STOREYS: readonly Storey[] = [
+   { h: 495, stones: [[378, 82], [300, 165], [378, 248], [300, 330], [378, 412]], beams: 3, petals: [1, 4], far: [1] },
+   { h: 420, stones: [], beams: 0, petals: [], far: [], nose: { x: 210, over: 70, up: 490 } },
+ ];
+-export interface BeamAt { x0: number; x1: number; y: number }
++export interface BeamAt { x0: number; x1: number; y: number; thick?: number }
+ /** where everything stands, in the world's px: the floors' heights from the foot up, the stones' places in their one order, the beams, the footholds */
+ export function thirdPlaces(): { x0: number; wall: number; stair: number; ys: number[]; places: StonePlace[]; beams: Array<BeamAt & { k: number; i: number }>; pegs: Array<{ x: number; y: number }> } {
+   const T = THIRD, stair = T.margin, wall = stair + T.room, x0 = wall + T.wall, ys = [STOREYS.reduce((a, s) => a + s.h, 0) + T.head];
+@@ -49,7 +49,7 @@ export function thirdToyLayout(_s: Setting, from = 0): DirectLayout {
+     // the wall: open as a door at the floor and, from the second beam on, as a window over every other beam
+     const open = [...(k <= STOREYS.length ? [y - T.door] : [])], sills = P.beams.filter((b) => b.k === k && b.i && b.i % 2 === 0).map((b) => b.y);
+     let foot = open[0];
+-    for (const sill of [...sills, up]) { if (foot - sill > T.beam) { floors.push(slab(P.wall, P.x0, sill, foot - sill)); solid.push({ x0: P.wall, x1: P.x0, y: foot - T.beam }); } foot = sill - T.door; }
++    for (const sill of [...sills, up]) { if (foot - sill > T.beam) { solid.push({ x0: P.wall, x1: P.x0, y: sill, thick: foot - sill }); } foot = sill - T.door; }
+     s.petals.forEach((i) => { const [x, h] = s.stones[i]; petals.push({ x: P.x0 + x, floor: y - h, n: 1 }); });
+     // (a stone bird's place: till its art is there, only the petal it sleeps on)
+     P.beams.filter((b) => b.k === k && s.far.includes(b.i)).forEach((b) => petals.push({ x: b.i % 2 ? b.x0 + 48 : b.x1 - 48, floor: b.y, n: 1 }));
+@@ -57,11 +57,10 @@ export function thirdToyLayout(_s: Setting, from = 0): DirectLayout {
+   });
+   floors.push(...P.pegs.map((q) => slab(q.x - T.peg / 2, q.x + T.peg / 2, q.y, 14)));
+   // TILL THE BEAM PIECE IS THERE (ENG-W6LIGHTS): plain floors, which his head goes up through
+-  floors.push(...solid.filter((q) => q.x1 - q.x0 > 100).map((q) => slab(q.x0, q.x1, q.y, T.beam)));
+   return {
+     width, height: base + T.foot, spawn: { x: P.x0 + (from ? 80 : 210), floor: P.ys[from] }, exit: { x: right + 300, floor: top },
+     beats: [{
+-      name: 'beside the green water', x0: 0, x1: width, floors, petals,
++      name: 'beside the green water', x0: 0, x1: width, floors, petals, beams: solid.map((q) => ({ thick: T.beam, ...q })),
+       climbStones: [{ x0: P.x0, x1: right, stones: [0, 1, 2].map((i) => ({ places: P.places.filter((_, n) => n % 3 === i), ...(i === 2 ? { sleepy: T.sleepy } : {}) })) }],
+       // the green water comes out of the nose and runs down the whole shaft
+       wallWater: [{ x0: P.x0 + 182, x1: P.x0 + 238, top: P.ys[STOREYS.length - 1] - 40, bottom: base, foot: 'pool', stone: [182 + T.wall + T.room, 182] }],

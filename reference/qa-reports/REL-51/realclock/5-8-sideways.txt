@@ -1,0 +1,10 @@
+5-8 sideways: 4952 screen frames, gap middle 16.7 p95 33.4 p99 50 worst 100 ms, quality ended at 1
+  gaps of 80 ms or more: 83.3@825,1090 100@863,1090 83.4@4217,1436 83.4@7998,1410 100@8026,1410 83.4@8055,1410 83.4@8093,1410 99.9@8121,1410
+  89 ms at x 8121 y 1410: drawImage 53 | stampSoft softStamp.ts 27 | (program) 23 | drawGroundChunks protoArt.ts 20 | shine w5MoonLook.ts 18 | (anon) w5MoonLook.ts 18 | drawMoonBack w5MoonLook.ts 18 | drawBack w5Play.ts 18
+  82 ms at x 8026 y 1410: (program) 33 | restore 21 | drawW5 w5Art.ts 21 | drawPennant w5Look.ts 21 | drawFlag w5Play.ts 21 | drawWaterAndFlags engine.ts 21 | drawImage 19 | drawGroundChunks protoArt.ts 16 | paintTile protoArt.ts 15
+  81 ms at x 7998 y 1410: (program) 31 | drawImage 21 | restore 20 | drawW5 w5Art.ts 20 | drawPennant w5Look.ts 20 | drawFlag w5Play.ts 20 | drawWaterAndFlags engine.ts 20 | paintTile protoArt.ts 16 | drawGroundChunks protoArt.ts 16
+  78 ms at x 8093 y 1410: (program) 35 | restore 21 | drawW5 w5Art.ts 21 | drawPennant w5Look.ts 21 | drawFlag w5Play.ts 21 | drawWaterAndFlags engine.ts 21 | drawImage 18 | stampSoft softStamp.ts 10 | staySky w5LightLook.ts 10
+  74 ms at x 863 y 1090: drawImage 26 | restore 19 | drawW5 w5Art.ts 19 | drawPennant w5Look.ts 19 | drawFlag w5Play.ts 19 | drawWaterAndFlags engine.ts 19 | drawGroundChunks protoArt.ts 17 | drawBack w5Play.ts 17 | paintTile protoArt.ts 17
+  72 ms at x 8055 y 1410: restore 52 | drawLightRow w5LightLook.ts 31 | drawLight w5Play.ts 31 | drawPennant w5Look.ts 22 | drawFlag w5Play.ts 22 | drawWaterAndFlags engine.ts 22 | drawW5 w5Art.ts 21 | drawGapMist w5GapMist.ts 9
+  71 ms at x 4217 y 1436: restore 40 | drawStandard heroSprite.ts 40 | drawHeroSprite heroSprite.ts 40 | drawHeroSloth vectorArt.ts 40 | (program) 18
+  70 ms at x 11674 y 1680: drawImage 33 | (anon) w5MoonLook.ts 31 | drawMoonBack w5MoonLook.ts 31 | drawBack w5Play.ts 31 | put w5MoonLook.ts 30 | (program) 23

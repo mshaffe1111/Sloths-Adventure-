@@ -18,8 +18,8 @@ export const FALL_PRICES: readonly FallPrice[] = ['heart', 'rest', 'life'];
 /** a stage's prices, as laid (direct/lay.ts): every drop's, and a beat's own over x0..x1 */
 export interface FallPrices { all: FallPrice; at?: Array<{ x0: number; x1: number; price: FallPrice }> }
 
-/** a world's own price for its hand-made levels' drops, by its number (world data): World 5's, from the lead's bar of 12-22 */
-export const WORLD_FALL: Readonly<Record<number, FallPrice>> = { 5: 'heart' };
+/** a world's own price for its hand-made levels' drops, by its number (world data): World 5's, from the lead's bar of 12-22; World 7's the same (three of its levels said it themselves) */
+export const WORLD_FALL: Readonly<Record<number, FallPrice>> = { 5: 'heart', 7: 'heart' };
 
 /**
  * PUT-BACKS AT ONE PIECE BEFORE DOT SAYS ITS MOVE (the help ladder's first rung, helpRung.ts; reference/specs/help.md §4), by what the world's
@@ -27,7 +27,7 @@ export const WORLD_FALL: Readonly<Record<number, FallPrice>> = { 5: 'heart' };
  * Only her words: the later rungs keep their counts. Unset: the ladder's own 3. A hand-made level may say its own (DirectLayout.helpAt)
  */
 export const HEART_HELP_AT = 2;
-export const WORLD_HELP_AT: Readonly<Record<number, number>> = { 5: HEART_HELP_AT };
+export const WORLD_HELP_AT: Readonly<Record<number, number>> = { 5: HEART_HELP_AT, 7: HEART_HELP_AT };
 
 export const fallPriceAt = (f: FallPrices | undefined, x: number): FallPrice => f?.at?.find((q) => x >= q.x0 && x < q.x1)?.price ?? f?.all ?? 'life';
 
@@ -72,11 +72,19 @@ export class LedgeMemory {
     this.last = [];
   }
 
-  /** where he is set down (feet), having fallen at `fellX`; null: he has stood on no ground since the last forget() */
-  back(platforms: readonly Platform[], enemies: ReadonlyArray<Pick<Enemy, 'x' | 'y' | 'defeated'>>, fellX: number): { x: number; y: number } | null {
+  /** where he is set down (feet), having fallen at `fellX`; null: he has stood on no ground since the last forget(). `safe`: what had him reaches some ground too (a
+   *  spear out of the gray, theV.ts): the last place he stood on that it does not reach, a ledge further back if it must be; none he remembers: null, his flag */
+  back(platforms: readonly Platform[], enemies: ReadonlyArray<Pick<Enemy, 'x' | 'y' | 'defeated'>>, fellX: number, safe?: (x: number, feet: number) => boolean): { x: number; y: number } | null {
     while (this.last.length && !this.still(platforms.find((q) => q.id === this.last[this.last.length - 1].id))) this.last.pop();
-    const l = this.last[this.last.length - 1];
-    if (!l) return null;
+    for (let k = this.last.length - 1; safe && k >= 0; k--) {
+      const at = this.still(platforms.find((q) => q.id === this.last[k].id)) ? this.placeOn(this.last[k], platforms, enemies, fellX, safe) : null;
+      if (at) return at;
+    }
+    const l = safe ? undefined : this.last[this.last.length - 1];
+    return l ? this.placeOn(l, platforms, enemies, fellX) : null;
+  }
+  /** a place on that ledge with room for him and nobody by it; with `safe`, one that is, or null */
+  private placeOn(l: Ledge, platforms: readonly Platform[], enemies: ReadonlyArray<Pick<Enemy, 'x' | 'y' | 'defeated'>>, fellX: number, safe?: (x: number, feet: number) => boolean): { x: number; y: number } | null {
     const x0 = l.x + IN, x1 = l.x + l.w - IN, in_ = Math.min(BACK, l.w / 2);
     const want = Math.max(x0, Math.min(x1, fellX >= l.at ? Math.min(l.at, l.x + l.w - in_) : Math.max(l.at, l.x + in_)));
     // (away from the edge he left by first, then the other way)
@@ -86,10 +94,10 @@ export class LedgeMemory {
     const clear = (x: number) => !enemies.some((e) => !e.defeated && Math.abs(e.x - x) < FOE && e.y > l.y - 160 && e.y < l.y + 20);
     let room: number | null = null;
     for (let d = 0; d <= l.w; d += 20) for (const x of d ? [want + inward * d, want - inward * d] : [want]) {
-      if (x < x0 || x > x1 || !roomy(x)) continue;
+      if (x < x0 || x > x1 || !roomy(x) || (safe && !safe(x, l.y))) continue;
       if (clear(x)) return { x, y: l.y };
       room ??= x;
     }
-    return { x: room ?? want, y: l.y };
+    return safe && room === null ? null : { x: room ?? want, y: l.y };
   }
 }
