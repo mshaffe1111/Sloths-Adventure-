@@ -181,7 +181,7 @@ export interface GeneratedStage {
   /** THE RUNE ONLY HE CAN BREAK (golemFight.ts; pieces/golemPiece.ts; direct/lay.ts Beat.fight; DIRECT-65), beside `copies` */
   fight?: import('./golemFight.ts').FightRow;
   /** the stage is one room: the view never leaves it sideways (cameraFollow.ts roomXRange; direct/lay.ts DirectLayout.room) */
-  room?: { x0: number; x1: number };
+  room?: { x0: number; x1: number; roams?: true };
   /** THE HALLS HE DUG (dugHall.ts; pieces/dugHallPiece.ts; direct/lay.ts Beat.dug; ENG-W6LIGHTS): he holds any side of any square of it */
   dug?: import('./dugHall.ts').DugHall[];
   /** drawn lean (direct/lay.ts DirectLayout.lean, lean.ts; ENG-LIGHT) */
@@ -247,6 +247,8 @@ export interface GeneratedStage {
   greatBird?: import('./greatBird.ts').GreatBirdRow;
   /** its door says nothing as he goes in (engine.ts SHRINE_LINE): where the door is somebody who opens her eyes (the great bird; the lead, 12-23) */
   quietDoor?: true;
+  /** its open door does not call "Touch the door!" either (sanctuaryDoor.ts): 8-6, where nobody says a word at the end (the lead, 12-25) */
+  noDoorCall?: true;
   inDark?: import('./roofLeaf.ts').InDark[];
   /** HIS CLIMB PAINTS THE PICTURE (stroke.ts; pieces/strokePiece.ts runs and draws it; direct/lay.ts DirectLayout.stroke, ENG-W6STROKE) */
   stroke?: import('./stroke.ts').StrokeRow;
@@ -305,6 +307,12 @@ export interface GeneratedStage {
   faces?: import('./faceStone.ts').FaceLaid[];
   /** the laid halls of the golem (hall.ts; direct/lay.ts Beat.golemHalls, run by pieces/hallPiece.ts) */
   golemHalls?: import('./hall.ts').HallLaid[];
+  /** two worlds on one tree (dream.ts; direct/lay.ts Beat.dreams, run by pieces/dreamPiece.ts) */
+  dream?: import('./dream.ts').DreamLaid;
+  /** the wood of the Night-Wing Monarch (monarch.ts; direct/lay.ts Beat.monarch, run by pieces/monarchPiece.ts; DIRECT-65) */
+  monarch?: ReadonlyArray<import('./monarch.ts').MonarchRow>;
+  /** a guardian met, not fought (guardian.ts; direct/lay.ts Beat.guardian, run by pieces/guardianPiece.ts; ENG-W6HERD) */
+  guardian?: import('./guardian.ts').GuardianRow;
   /** the level check's alone (hallView.ts): the shut doors of those halls */
   hallDoors?: import('./puzzleCheck.ts').KitWall[];
   /** the laid cracked tiles (crackTile.ts; direct/lay.ts Beat.cracks, run by pieces/crackPiece.ts) */
@@ -328,6 +336,8 @@ export interface GeneratedStage {
   beams?: import('./pieces/beamPiece.ts').BeamLaid[];
   /** (ENG-W6MUD) oldHouse.ts */
   houses?: import('./oldHouse.ts').HouseRow[];
+  /** a flight over the treetops (swoop.ts; direct/lay.ts Beat.swoop; pieces/swoopPiece.ts) (ENG-SWIM) */
+  swoop?: import('./swoop.ts').SwoopRow;
   /** the tree of night animals (nightTree.ts; direct/lay.ts Beat.nightTree; pieces/nightTreePiece.ts) (ENG-W6LIGHTS) */
   nightTree?: import('./pieces/nightTreePiece.ts').NightTreeLaid;
   /** grandmother's footsteps (tiptoe.ts; direct/lay.ts Beat.tiptoe; pieces/tiptoePiece.ts) (ENG-W6LIGHTS) */
@@ -346,6 +356,8 @@ export interface GeneratedStage {
   stonePrints?: import('./stonePrints.ts').StonePrints[];
   /** stones in the floor with a letter in them (slabRow.ts; direct/lay.ts Beat.slabs, run by pieces/slabPiece.ts) */
   slabs?: import('./slabRow.ts').SlabRow[];
+  /** the little ones who do what his voice says, and the moths (woodVoice.ts; direct/lay.ts Beat.woodVoice, run by pieces/woodVoicePiece.ts; ENG-W6BASKET) */
+  woodVoice?: import('./woodVoice.ts').WoodRow;
   /** a slab that comes out of the wall over a hole he keeps falling into (helpSlab.ts; direct/lay.ts Beat.helps, run by pieces/helpSlabPiece.ts) */
   helps?: import('./helpSlab.ts').HelpLaid[];
   /** the rolling head he rides (headRoll.ts; direct/lay.ts Beat.heads, run by pieces/headPiece.ts; ENG-W7HEAD) */
@@ -360,6 +372,8 @@ export interface GeneratedStage {
   golemBrow?: import('./brow.ts').BrowLaid;
   /** a gray toy: drawn flat, with no paint (pieces/grayPiece.ts) */
   gray?: true | 'night';
+  /** what may grow along its floors (grows.ts): [] nothing; not said: all its world has */
+  grows?: readonly string[];
   /** A ROOM WITH ITS OWN LIGHT, its whole view painted by its piece: the world's sky is not drawn under it, and none of its haze, hanging leaves or edge shade is laid over it (7-10: upright they lay brown over the giant and over his one line; DIRECT-65) */
   ownLight?: true;
   /** it has no door: a piece of it says when it is over (StagePiece.ends); its exit is only the place the way leads to */

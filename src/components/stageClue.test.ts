@@ -20,3 +20,7 @@ test("World 6's cards: what he finds is what its level left there, and no card h
   const names = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((m) => stageSpec(6, m)?.name);
   for (let m = 1; m <= 10; m++) assert.ok(!names.includes(STAGE_CLUES[`6-${m}`].title), `6-${m} ${STAGE_CLUES[`6-${m}`].title}`);
 });
+test("8-6's card is true: nobody woke up is said to him who woke nobody, which is what its third star is for (SwoopPiece.star); every other level says the same with any stars", () => {
+  assert.equal(getStageClue('8-6').title, 'Nobody Woke Up');
+  for (const n of [1, 2]) { assert.ok(!/nobody woke/i.test(getStageClue('8-6', n).text)); for (const id of Object.keys(STAGE_CLUES)) if (id !== '8-6') assert.equal(getStageClue(id, n), getStageClue(id), id); }
+});

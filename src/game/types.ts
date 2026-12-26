@@ -134,6 +134,10 @@ export interface PlayerState {
   teeter?: -1 | 0 | 1;
   /** where he is drawn, px from where he stands: a step back from a ledge's end while he stands at it (engine.ts edgeOffset) */
   drawDx?: number;
+  /** he hangs by his hands from a stem that leans this far (radians; a piece holds him there: pieces/dreamPiece.ts), drawn as on a vine */
+  grips?: number;
+  /** ... and yawns as he hangs there, so far through it (0 to 1; heroClips.ts yawnFrame) */
+  yawns?: number;
   /** no ground shadow under him this frame (World 5: on a trolley's seat, narrower than the shadow: w5Play.ts) */
   noShadow?: boolean;
   /** the level top he stands on, when his shadow is to keep to it (World 5; polish.ts topRun, set by engine.ts as he is drawn) */
@@ -145,6 +149,8 @@ export interface PlayerState {
   pushing?: boolean;
   /** game time he reached the exit, while the cheer plays before the stage clears (heroClips.ts) */
   cheerAt?: number;
+  /** ... and he waves instead, without a sound (StagePiece.softly) */
+  cheerSoft?: true;
   /** World 5's soft ground on him (w5Play.ts, w5Kit.ts SOFT): his droop step (0 eyes open .. 3 heaviest) and a seat's hold (sinking in,
    *  held, popping off), for his sleepy frames (heroStandard.ts stdPick). Unset: nothing soft on him */
   sleepy?: { droop: 0 | 1 | 2 | 3; seat: 'sink' | 'held' | 'pop' | null };

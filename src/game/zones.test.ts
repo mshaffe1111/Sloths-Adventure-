@@ -17,6 +17,7 @@ import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { W5_ROWS, w5Faults } from './w5OwnRowsHarness.ts';
 import { DARK_PROP } from './gen2/dark.ts';
 import { isGen2Stage } from './gen2/game.ts';
+import { crestsOf, type SwoopRow } from './swoop.ts';
 import { validateStage } from './levelCheck.ts';
 import { CHAIR } from './chairWall.ts';
 import { HALL, wide, type HallLaid } from './hall.ts';
@@ -134,6 +135,8 @@ type Place = { x0: number; x1: number; top: number; bottom: number };
 const NIGHT_ROWS: Readonly<Record<string, { kind: string; at(row: never): Place[] }>> = {
   sleepwalk: { kind: 'sleepwalkers', at: (r: { gaps: ReadonlyArray<{ x0: number; x1: number; y: number }> }) => r.gaps.map((g) => ({ x0: g.x0, x1: g.x1, top: g.y, bottom: g.y })) }, // (8-7: the gaps he bridges)
   nightTree: { kind: 'night tree', at: (r: NightTreeLaid) => { const out: Place[] = []; for (let t: NightTreeLaid | undefined = r; t; t = t.next) if (t.row.beasts.length) for (const b of t.row.boughs) { const y = boughY(t.row, b.up); out.push({ x0: t.row.x + b.x0, x1: t.row.x + b.x1, top: y, bottom: y }); } return out; } }, // (8-8: the boughs its animals stroll on, tree after tree)
+  // (8-6: over all the air between its first crown and its last bed, a storey over the one to under the other. He crosses it in the air, so it counts where he comes to the ground on both sides of it, and the level check comes to the far side only by flying it: swoopView.ts; ENG-SWIM)
+  swoop: { kind: 'flight', at: (r: SwoopRow) => { const c = crestsOf(r), a = c[0], b = c[c.length - 1]; return a && b ? [{ x0: a.x + a.flat[1], x1: b.x - b.flat[0], top: Math.min(a.y, b.y) - 260, bottom: Math.max(a.y, b.y) + 260 }] : []; } },
 };
 const nightLaid = (s: object): Array<Place & { kind: string }> => Object.entries(NIGHT_ROWS).flatMap(([row, q]) => { const v = (s as Record<string, unknown>)[row]; return v ? q.at(v as never).map((k) => ({ ...k, kind: q.kind })) : []; });
 /** the pieces of `kind` (DIRECT_PIECE_ROWS) in the BUILT stage, by its list of the row's name */
@@ -457,7 +460,7 @@ test('a hand-made World 6 level holds the tide or the open gray water, built and
 });
 
 test("World 8's night counts where he can come to it, and nothing else does: each level laid by hand by its own kind, which nothing but the thing itself in the BUILT stage gives; that taken out, empty, or lifted out of his reach, it has none", () => {
-  const OWN: Readonly<Record<string, string>> = { '8-7': 'sleepwalkers', '8-8': 'night tree' }, up = 30000;
+  const OWN: Readonly<Record<string, string>> = { '8-6': 'flight', '8-7': 'sleepwalkers', '8-8': 'night tree' }, up = 30000;
   const mine = levels.filter((q) => q.worldIndex === 8 && DIRECT_LEVELS[q.id] && !['ascent', 'boss_lair'].includes(q.objectiveType) && !q.secret); assert.deepEqual(mine.map((l) => l.id), Object.keys(OWN), 'every such level is asked by name');
   for (const l of mine) for (const d of ['normal', 'easy'] as const) {
     const s = generateStage(l, d), reach = validateStage(s).reachableIds, kinds = (more: object) => [...new Set(handLaid({ ...s, ...more } as typeof s, reach).map((q) => q.kind))].filter((k) => HAND_KINDS[8].includes(k));

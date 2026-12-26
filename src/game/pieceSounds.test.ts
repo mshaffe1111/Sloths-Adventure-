@@ -31,6 +31,8 @@ const SAYS: ReadonlyArray<readonly [piece: string, word: Word, n: number, why: s
   ['roofLeafPiece', 'VineGrab', 2, 'a tug on the vine, his and the firefly\'s'],
   ['roofLeafPiece', 'Knock', 2, 'a leaf that shakes and stays; a leaf that sticks (was a rock that lands)'],
   ['theVPiece', 'Knock', 1, 'the V burps (was the mushroom\'s boing)'],
+  ['thornHedgePiece', 'Bounce', 1, 'S-1, a gray toy: the arm that costs nothing tosses him back, soft (by its word; nobody has listened to it here yet)'],
+  ['thornHedgePiece', 'VineGrab', 1, 'S-1, a gray toy: the arm pulls its hole shut, a tug at the vines for each bite of it (nobody has listened to it here yet)'],
   ['tidePiece', 'Knock', 1, 'the mast stands up, or lies down (was a rock that lands: it is wood)'],
   ['turnPiece', 'Knock', 1, 'the wheel comes round (was a rock that lands)'],
   // World 7
@@ -66,11 +68,19 @@ const SAYS: ReadonlyArray<readonly [piece: string, word: Word, n: number, why: s
   ['rollerPiece', 'Knock', 3, 'its laugh, three times a second; it sets off, it is in, it goes over the edge; the arm that points taps (were the boing, a landing rock)'],
   ['sentryPiece', 'FlowerPickup', 2, 'petals, and he has them'],
   ['sentryPiece', 'Knock', 1, 'a tile breaks (was a landing rock)'],
-  ['tiptoePiece', 'TreeClimb', 1, 'he climbs the rungs inside, with her on his back'],
-  ['tiptoePiece', 'Knock', 1, 'she sits bolt upright and looks at him'],
+  ['woodVoicePiece', 'FlowerPickup', 1, 'a little one is home (a gray toy, 8-9)'],
   ['twoBodiesPiece', 'VineGrab', 1, 'the vine is down'],
   ['twoBodiesPiece', 'Knock', 1, 'it sits (was a landing rock)'],
   ['waysPiece', 'Knock', 3, 'a stone is out, it is shut, the door (were a landing rock)'],
+  // World 8
+  ['dreamPiece', 'VineGrab', 1, 'he takes hold of a flower that hangs on its stalk'],
+  ['dreamPiece', 'Knock', 2, 'his foot on the giant\'s ear; the thumb is off and his eyes begin to close (was the wind chime: a wooden clatter, and in World 4 it says a gust is coming)'],
+  ['tiptoePiece', 'TreeClimb', 1, 'he climbs the rungs inside, with her on his back'],
+  ['tiptoePiece', 'Knock', 1, 'she sits bolt upright and looks at him'],
+  // World 8 (8-6 in gray, ENG-SWIM: chosen by what this list and sfxRec.ts say of each recording, NOT by ear yet)
+  ['swoopPiece', 'Jump', 2, 'he leaps off a crown: his own jump, as everywhere; and she who turns over throws him up'],
+  ['swoopPiece', 'LeafPickup', 2, 'his feet brush into the treetops; the great leaf comes down on the smallest one: leaves, both'],
+  ['swoopPiece', 'VineGrab', 1, 'he takes the great leaf by its stalk: a tug, as roofLeafPiece'],
 ];
 
 /** what stands in the code: piece -> word -> how often */

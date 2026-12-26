@@ -5,7 +5,7 @@
  */
 import { sound } from '../audio.ts';
 import { drawHeroSprite } from '../heroSprite.ts';
-import { HEDGE_ROW, SITS, WALL } from '../direct/thornHedgeHarness.ts';
+import { HEDGE_ROW, hedgePlays, SITS, WALL } from '../direct/thornHedgeHarness.ts';
 import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { HEDGE, ThornHedge, type Arm } from '../thornHedge.ts';
 import { crunch } from '../thornHedgeSound.ts';
@@ -13,6 +13,8 @@ import type { Platform } from '../types.ts';
 
 const C = { leaf: '#5f7d58', dark: '#3f5740', rim: '#2c3b30', thorn: '#2f3a31', wound: '#c9d6a8', bark: '#7b6652', bark2: '#5f4e40', ring: '#a48a6d', body: '#565a63', body2: '#6b7079', face: '#8b909a', ink: '#33363d', red: '#ff4a32', claw: '#e6e0d0' };
 const HALF = 22, HIGH = 48;
+/** leaves that are tired of him: from their green towards straw */
+const mix = (a: string, b: string, k: number) => `#${[1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - k) + parseInt(b.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('')}`;
 const some = (n: number) => { const q = Math.sin(n * 91.7) * 43758.5; return q - Math.floor(q); };
 interface Bit { x: number; y: number; vx: number; vy: number; t: number; r: number; w: number }
 
@@ -31,12 +33,18 @@ export class ThornHedgePiece implements StagePiece {
   private shook = 0;
   private at = { x: 0, y: 0 };
   private near = false;
+  /** how deep each row is seen to be: bitten at once, closing in a moment */
+  private readonly shown: number[];
+  /** s since round two began */
+  private second = 9;
+  /** a bite was begun as the finger came down; it is not yet sure that it is no flick */
+  private early = false;
   private struck = -1;
   private knock = 9;
   /** the tops of what still stands under a hole: [the platform, its row, how deep it lies] */
   private readonly tops: Array<readonly [Platform, number, number]>;
   constructor(host: PieceHost) {
-    const R = HEDGE_ROW; this.it = new ThornHedge(R, host.easy);
+    const R = HEDGE_ROW; const w = hedgePlays.way; this.it = new ThornHedge(R, host.easy, w === 'two' ? 2 : 1, w === 'both'); this.shown = this.it.depth.map(() => 0); if (w === 'two') this.second = 0;
     this.tops = host.platforms.filter((q) => q.art === 'kit' && q.x >= R.x - 1 && q.x < R.x + R.deep * R.bite[0] && q.y < R.floor - 1).map((q) => [q as Platform, Math.round((R.floor - q.y) / R.bite[1]), Math.round((q.x - R.x) / R.bite[0])] as const);
     this.floors();
   }
@@ -44,20 +52,26 @@ export class ThornHedgePiece implements StagePiece {
   private floors() { const d = this.it.depth; for (const [q, r, c] of this.tops) q.broken = !(d[r] > c && d[r - 1] <= c); }
   private note(host: PieceHost, what: string) { this.log.push({ t: +host.t.toFixed(2), what }); }
 
-  get takesTap(): ((want: 'punch' | 'kick' | 'mega') => void) | undefined { return this.near ? this.tap : undefined; }
+  get takesTap(): ((want: 'punch' | 'kick' | 'mega') => void) | undefined { return this.near || this.bit < 0.2 ? this.tap : undefined; }
   private asked = 0;
-  private readonly tap = () => { this.asked = HEDGE.chews + 0.1; };
+  private readonly tap = () => { if (!this.early) this.asked = HEDGE.chews + 0.1; this.early = false; };
+  tapBegins() { if (this.near) { this.asked = HEDGE.chews + 0.1; this.early = true; } }
+  tapUndone() { if (!this.early) return; this.early = false; this.asked = 0; if (this.it.unbite()) { this.bits = []; this.bit = 9; this.log.pop(); this.floors(); } }
+  /** his last heart: the holes stay (S-1 alone) */
+  respawn() { this.it.life(); this.asked = 0; this.early = false; this.struck = -1; }
 
   step(dt: number, host: PieceHost) {
     const p = host.player, it = this.it, R = HEDGE_ROW;
     this.bit += dt; this.no += dt; this.hit += dt; this.knock += dt; this.shook = Math.max(0, this.shook - dt * 4); this.asked = Math.max(0, this.asked - dt);
     for (const b of this.bits) { b.t += dt; b.vy += 900 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.w += b.vx * dt * 0.05; } this.bits = this.bits.filter((b) => b.t < 0.8);
     // (what stands stops him, in the air as on the floor)
-    const stop = it.stop(p.y, HALF); if (p.x > stop && p.x < R.x + R.deep * R.bite[0] + HALF) { p.x = stop; if (p.vx > 0) p.vx = 0; }
+    // (and as it closes it puts him out, no quicker than he could run)
+    const end = R.x + R.deep * R.bite[0], stop = Math.min(it.stop(p.y, HALF), it.goesOn && it.round === 1 ? end - HALF : Infinity); if (p.x > stop && p.x < end + HALF) { p.x = Math.max(stop, p.x - 330 * dt - Math.max(0, p.vx * dt)); if (p.vx > 0) p.vx = 0; }
+    this.second += dt; for (let r = 0; r < this.shown.length; r++) this.shown[r] = it.depth[r] > this.shown[r] ? it.depth[r] : Math.max(it.depth[r], this.shown[r] - dt / 0.14);
     const there = it.near(p.x, p.y, p.facing); this.near = there || it.near(p.x, p.y, p.facing, HEDGE.steps);
     // (he has eaten himself a hole and it is a step off: his next bite takes him in, nobody has to walk him)
-    if (this.asked > 0 && this.near && !there && !it.shut) { p.x = Math.min(it.stop(p.y, HALF), p.x + HEDGE.walks * dt); this.asked = Math.max(this.asked, dt * 2); }
-    if (this.asked > 0 && this.near && it.shut) { this.asked = 0; if (this.no > 0.2) { this.no = 0; this.shook = 0.5; this.at = { x: p.x + 40, y: p.y - 40 }; sound.playThorns(); this.note(host, 'thorns: no bite'); } }
+    if (this.asked > 0 && this.near && !there) { p.x = Math.min(it.stop(p.y, HALF), p.x + HEDGE.walks * dt); this.asked = Math.max(this.asked, dt * 2); }
+    if (this.asked > 0 && this.near && it.rowsAt(p.y).every((r) => it.barred(r) || it.depth[r] >= R.deep)) { this.asked = 0; if (this.no > 0.2) { this.no = 0; this.shook = 0.5; this.at = { x: p.x + 40, y: p.y - 40 }; sound.playThorns(); this.note(host, 'thorns: no bite'); } }
     if (this.asked > 0) {
       const b = it.bite(p.x, p.y, p.facing);
       if (b) {
@@ -67,7 +81,10 @@ export class ThornHedgePiece implements StagePiece {
         if (it.through) { this.note(host, 'through'); sound.playThorns(); host.shake(0.25); }
       }
     }
-    const now = it.step(dt);
+    const was = it.round, now = it.step(dt);
+    if (it.grew >= 0) { this.floors(); this.shook = 0.6; this.at = { x: it.face(it.grew), y: R.floor - (it.grew + 0.5) * R.bite[1] }; sound.playVineGrab(); this.note(host, `closes: ${it.depth.join('')}`); }
+    if (now === 'grows') { sound.playThorns(); host.shake(0.3); this.note(host, 'grows shut'); }
+    if (it.round !== was) { this.second = 0; this.struck = -1; this.note(host, 'round two'); }
     if (now === 'red') { sound.playBossTell(11); sound.playThorns(); this.note(host, 'red'); }
     if (now === 'out') { sound.playWhoosh(); this.note(host, `arm ${it.arms}: ${Math.round(R.x - it.sweep().x0)} px out`); }
     if (it.mood === 'out' && this.struck !== it.arms && it.t >= HEDGE.out && this.knock > 1) { this.knock = 0; host.shake(0.3); sound.playGiantFist(); }
@@ -76,7 +93,7 @@ export class ThornHedgePiece implements StagePiece {
       if (!this.pays) { host.toss?.(300, -260); sound.playBounce(); }
     }
     // (upright from the roots to his face; sideways the game's own view holds it all)
-    const v = host.view, up = v.h > v.w; host.frame(up ? { x0: R.roots[0] + 36, x1: SITS - 20, y0: R.floor - 330, y1: R.floor + 24, foot: 0.6, wide: 1.3, rate: 4 } : { x0: R.roots[0], x1: SITS + 90, y0: R.floor - 344, y1: R.floor + 40, wide: 1.12, rate: 4 });
+    const v = host.view, up = v.h > v.w; host.frame(up ? { x0: R.roots[0] + 36, x1: SITS - 20, y0: R.floor - 500, y1: R.floor + 24, foot: 0.77, wide: 1.3, rate: 4 } : { x0: R.roots[0], x1: SITS + 90, y0: R.floor - 500, y1: R.floor + 40, wide: 1.12, rate: 4 });
   }
   private pays = false;
   hurts(): PieceHurt | null { if (!this.pays) return null; this.pays = false; return { amount: 1, fromX: HEDGE_ROW.x + 60 }; }
@@ -107,6 +124,7 @@ export class ThornHedgePiece implements StagePiece {
     const it = this.it, R = HEDGE_ROW, red = it.mood === 'red' ? Math.min(1, it.t / 0.25) : it.mood === 'out' ? 1 : it.mood === 'back' ? 1 - Math.min(1, it.t / HEDGE.back) : 0;
     if (layer === 'world') { this.roots(ctx); this.him(ctx, red, host.t); this.hedge(ctx, host.t, red); if (it.mood === 'red' || it.mood === 'out') this.light(ctx, it.sweep(), red, it.mood === 'red' ? it.t : 9); return; }
     const a = it.arm(); if (a) this.arm(ctx, a);
+    if (this.second > 0.3 && this.second < 3.4) for (const [i, line] of ['It grows back.', 'So come back.'].entries()) this.says(ctx, line, SITS - 92, R.floor - 336 + i * 32, 26);
     for (const b of this.bits) { ctx.save(); ctx.globalAlpha = Math.min(1, (0.8 - b.t) * 4); ctx.translate(b.x, Math.min(b.y, R.floor - 3)); ctx.rotate(b.w); ctx.fillStyle = b.r > 7 ? C.leaf : C.dark; ctx.beginPath(); ctx.ellipse(0, 0, b.r, b.r * 0.45, 0, 0, 7); ctx.fill(); ctx.restore(); }
   }
   /** old brown wood, round and worn: nothing green on it, and a little light */
@@ -134,21 +152,22 @@ export class ThornHedgePiece implements StagePiece {
       else { ctx.strokeStyle = '#d7d9de'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x + d, y - 248 + b, 8, 0.4, Math.PI - 0.4); ctx.stroke(); }
     }
     ctx.strokeStyle = C.dark; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(x - 70, y - 20); ctx.quadraticCurveTo(x + 20, y - 200, x + 130, y - 90); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x - 84, y - 150); ctx.quadraticCurveTo(x + 10, y - 60, x + 110, y - 180); ctx.stroke();
-    if (red > 0.4 && this.it.mood === 'red') { ctx.fillStyle = '#fffbe8'; ctx.font = "800 30px 'Outfit', sans-serif"; ctx.textAlign = 'center'; ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.strokeText('Run.', x - 30, y - 322); ctx.fillText('Run.', x - 30, y - 322); ctx.textAlign = 'start'; }
+    if (red > 0.4 && this.it.mood === 'red') this.says(ctx, 'Run.', x - 30, y - 322, 30);
   }
+  private says(ctx: CanvasRenderingContext2D, line: string, x: number, y: number, size: number) { ctx.fillStyle = '#fffbe8'; ctx.font = `800 ${size}px 'Outfit', sans-serif`; ctx.textAlign = 'center'; ctx.lineWidth = 6; ctx.lineJoin = 'round'; ctx.strokeStyle = C.ink; ctx.strokeText(line, x, y); ctx.fillText(line, x, y); ctx.textAlign = 'start'; }
   private hedge(ctx: CanvasRenderingContext2D, t: number, red: number) {
-    const it = this.it, R = HEDGE_ROW, [w, h] = R.bite, sway = (y: number) => Math.sin(t * 1.7 + y * 0.03) * 1.5 + (this.shook > 0 ? Math.sin(t * 70) * 5 * this.shook * Math.max(0, 1 - Math.abs(y - this.at.y) / 110) : 0) + (red ? Math.sin(t * 46 + y) * 2.2 * red : 0);
+    const it = this.it, R = HEDGE_ROW, [w, h] = R.bite, sway = (y: number) => Math.sin(t * 1.7 + y * 0.03) * 1.5 + (this.shook > 0 ? Math.sin(t * 70) * 5 * this.shook * Math.max(0, 1 - Math.abs(y - this.at.y) / 110) : 0) + (red ? Math.sin(t * 46 + y) * 2.2 * red : 0), pale = 0.75 * it.pale, dark = mix(C.dark, '#8d8763', pale), leaf = mix(C.leaf, '#c3bb8b', pale), leaf2 = mix('#547050', '#b3aa78', pale);
     for (let r = R.high - 1; r >= 0; r--) {
-      const x0 = it.face(r), x1 = R.x + R.deep * w, y = R.floor - (r + 1) * h, s = sway(y); if (x0 >= x1) continue;
-      ctx.fillStyle = C.dark; ctx.fillRect(x0 + s, y, x1 - x0, h + 1);
-      for (let i = 0; i < R.deep * 2; i++) { const n = r * 40 + i, x = R.x + (i + 0.5) * (w / 2); if (x < x0 + 5) continue; ctx.fillStyle = some(n) > 0.45 ? C.leaf : '#547050'; ctx.beginPath(); ctx.ellipse(x + s, y + 6 + some(n + 0.2) * (h - 12), 13, 7, some(n + 0.5) * 3, 0, 7); ctx.fill(); }
+      const x0 = R.x + this.shown[r] * w, x1 = R.x + R.deep * w, y = R.floor - (r + 1) * h, s = sway(y); if (x0 >= x1) continue;
+      ctx.fillStyle = dark; ctx.fillRect(x0 + s, y, x1 - x0, h + 1);
+      for (let i = 0; i < R.deep * 2; i++) { const n = r * 40 + i, x = R.x + (i + 0.5) * (w / 2); if (x < x0 + 5) continue; ctx.fillStyle = some(n) > 0.45 ? leaf : leaf2; ctx.beginPath(); ctx.ellipse(x + s, y + 6 + some(n + 0.2) * (h - 12), 13, 7, some(n + 0.5) * 3, 0, 7); ctx.fill(); }
       for (let i = 0; i < 4; i++) { const n = r * 9 + i + 300, x = R.x + some(n) * (x1 - R.x); if (x < x0 + 8) continue; const yy = y + some(n + 0.4) * h, d = some(n + 0.7) * 6; ctx.fillStyle = C.thorn; ctx.beginPath(); ctx.moveTo(x + s, yy); ctx.lineTo(x + s + Math.cos(d) * 17, yy + Math.sin(d) * 17); ctx.lineTo(x + s + Math.cos(d + 1.3) * 7, yy + Math.sin(d + 1.3) * 7); ctx.fill(); }
       // (its near side: thorns where it is whole, the marks of his teeth where it is not)
       if (it.depth[r] === 0) { ctx.fillStyle = C.thorn; for (let i = 0; i < 3; i++) { const yy = y + 8 + i * 14; ctx.beginPath(); ctx.moveTo(x0 + s + 2, yy - 6); ctx.lineTo(x0 + s - 15, yy - 2); ctx.lineTo(x0 + s + 2, yy + 5); ctx.fill(); } }
       else {
         ctx.fillStyle = C.wound; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(x0 + s + 1, y + 8 + i * 14, 8, -Math.PI / 2, Math.PI / 2); ctx.fill(); }
         // (red eyes: thorns stand up out of the bitten place, and nobody bites there now)
-        const up = 21 * Math.min(1, red * 1.6); if (up > 1) { ctx.fillStyle = C.thorn; for (let i = 0; i < 3; i++) { const yy = y + 8 + i * 14; ctx.beginPath(); ctx.moveTo(x0 + s + 7, yy - 7); ctx.lineTo(x0 + s - up, yy - 2 + (i % 2) * 4); ctx.lineTo(x0 + s + 7, yy + 7); ctx.fill(); } }
+        const up = it.barred(r) ? 21 * Math.min(1, red * 1.6) : 0; if (up > 1) { ctx.fillStyle = C.thorn; for (let i = 0; i < 3; i++) { const yy = y + 8 + i * 14; ctx.beginPath(); ctx.moveTo(x0 + s + 7, yy - 7); ctx.lineTo(x0 + s - up, yy - 2 + (i % 2) * 4); ctx.lineTo(x0 + s + 7, yy + 7); ctx.fill(); } }
       }
     }
   }

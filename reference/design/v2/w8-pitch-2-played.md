@@ -71,3 +71,6 @@ By touch, stepped clock, Normal, both ways up; picture `pics/ferry-played.jpg`. 
 - **YES:** the back answers at the first step; the open mouth by itself says "away from there"; about 3 s from the tell to the teeth for who only stands; upright the teeth stay in the picture through the tip; the head going up and snapping at air is funny.
 - **WORST: the bite does not look like one.** The mouth opens out over the water, away from him. He slides on to the TOP of the head, stands on the shut snout, and loses a heart (upper right). The head has to turn back over the shoulder with the tell, the mouth open towards him, so he slides IN and is spat out.
 - **After a bite** he is thrown to the tail, and 2.7 s after the bite the tail throws him off again, with no thumb down: "the tail is safe" is taken back at once. Let the bite throw him to the middle.
+
+## S-1, rounds one and two (Sat 12-26, 3:55 PM)
+All of it in `s1-hedge.md`. It stands on the guardians' tree 31740772c as one commit, 4c794b9fb31d964e2a4f211a5473c96b9b2dbddb: check THAT out to play it. The tip of this branch only carries papers and a merge nobody has run whole: never ship or build on it. (What is said above about round one's tree 9b9836c47 is past.)

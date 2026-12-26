@@ -55,3 +55,42 @@ test('the red light shows to the px what the arm will sweep, and never the roots
   for (let i = 0; i < 2000 && !h.through; i++) { h.bite(at(h), R.floor, 1); h.step(DT); if (h.mood === 'red' || h.mood === 'out') { const s = h.sweep(), a = h.arm(); assert.ok(s.x0 > R.roots[1]); if (a) assert.ok(a.x0 >= s.x0 - 1e-6 && a.y0 === s.y0 && a.y1 === s.y1); } }
   assert.ok(h.through);
 });
+
+const floorAt = (h: ThornHedge) => at(h);
+/** round two: always the low hole, or up in the high one first and down on the floor while the arm goes out over him */
+function two(o: { every: number; late: number; high?: boolean; easy?: boolean }) {
+  const h = new ThornHedge(R, o.easy, 2); let t = 0, next = 0, hits = 0, x = R.x - HALF, at = !!o.high, moves = 0, was = false;
+  while (!h.through && t < 120) {
+    t += DT; moves -= DT; h.step(DT);
+    if (o.high) { const want = h.shut && h.t > o.late ? h.hole[0] < 2 : h.shut || h.mood === 'back' ? at : true; if (want !== at && moves <= 0) { at = want; moves = at ? 0.9 : 0.5; } if (moves <= 0 && t >= next) { const y = at ? R.floor - 2 * R.bite[1] : R.floor; if (h.bite(Math.min(h.stop(y, HALF), R.x + R.deep * R.bite[0]), y, 1)) next = t + o.every; } if (h.mood === 'out' && h.t < DT && (h.hole[0] >= 2) === at && moves <= 0) hits++; continue; }
+    const flees = h.shut && (h.mood !== 'red' || h.t > o.late); x += Math.max(-285 * DT, Math.min(285 * DT, (flees ? R.roots[1] - 30 : floorAt(h)) - x)); const hit = h.strikes(x, R.floor, HALF, HIGH); if (hit && !was) hits++; was = hit;
+    if (!flees && t >= next && h.bite(x, R.floor, 1)) next = t + o.every;
+  }
+  return { h, t, hits };
+}
+test('round two: only the hole the arm came through closes, each time by less, and at last not at all', () => {
+  const h = new ThornHedge(R, false, 2), high = R.floor - 4 * R.bite[1];
+  h.bite(at(h), R.floor, 1); h.step(0.2); for (let i = 0; i < 3; i++) { h.bite(at(h, high), high, 1); h.step(0.2); }
+  const low = h.depth[0] + h.depth[1]; while (h.mood !== 'back') h.step(DT); while (h.mood === 'back') h.step(DT);
+  assert.equal(h.depth[0] + h.depth[1], low, 'the low one stays'); assert.equal(h.depth[4] + h.depth[5], 0, 'the high one is shut'); assert.equal(h.tired, 1);
+  for (let i = 1; i < HEDGE.shuts.length; i++) assert.ok(HEDGE.shuts[i] <= HEDGE.shuts[i - 1]);
+});
+test('round two: through with the low hole alone, quicker with one up there for his arm, and nobody who runs is struck', () => {
+  const low = two({ every: 0.33, late: 0.3 }), high = two({ every: 0.33, late: 0.3, high: true }), slow = two({ every: 0.6, late: 0.7 });
+  for (const p of [low, high, slow]) { assert.ok(p.h.through); assert.equal(p.hits, 0); assert.ok(p.t < 45, `${p.t}`); }
+  assert.ok(high.t < low.t - 2, `${high.t.toFixed(1)} against ${low.t.toFixed(1)}`);
+});
+test('while the arm is out up there he may eat on below; in its own hole he may not', () => {
+  const h = new ThornHedge(R, false, 2), high = R.floor - 3 * R.bite[1]; while (h.mood === 'still') { h.bite(at(h, high), high, 1); h.step(0.2); }
+  assert.equal(h.bite(at(h, high), high, 1), null); assert.ok(h.bite(at(h), R.floor, 1));
+});
+test('a finger that was a flick after all never bit; one that is surely a tap has', () => {
+  const h = new ThornHedge(R), was = JSON.stringify(h.depth); h.bite(at(h), R.floor, 1); h.step(0.1); assert.ok(h.unbite()); assert.equal(JSON.stringify(h.depth), was); assert.equal(h.bites, 0); assert.equal(h.since, 0); assert.ok(!h.unbite());
+  h.step(1); h.bite(at(h), R.floor, 1); h.step(HEDGE.sure + 0.01); assert.ok(!h.unbite());
+  const k = new ThornHedge(R); for (let i = 0; i < HEDGE.wakes; i++) { k.step(0.2); k.bite(at(k), R.floor, 1); } assert.equal(k.step(DT), null, 'no red eyes before it is sure'); assert.ok(k.unbite());
+});
+test('through round one it all closes, and round two begins; a life lost leaves the holes', () => {
+  const h = new ThornHedge(R, false, 1, true); let t = 0; while (h.round === 1 && t < 60) { t += DT; h.bite(at(h), R.floor, 1); h.step(DT); }
+  assert.equal(h.round, 2); assert.ok(h.depth.every((d) => d === 0));
+  h.bite(at(h), R.floor, 1); const was = JSON.stringify(h.depth); h.life(); assert.equal(JSON.stringify(h.depth), was); assert.equal(h.tired, 1);
+});

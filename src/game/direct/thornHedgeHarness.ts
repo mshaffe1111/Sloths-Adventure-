@@ -7,10 +7,14 @@ import type { DirectLayout, Floor, Setting } from './lay.ts';
 
 export const HEDGE_TOY = '7-49';
 const F = 1250, L = 400;
-export const HEDGE_ROW: HedgeRow = { x: L + 218, floor: F, bite: [22, 44], deep: 7, high: 7, roots: [L, L + 96] };
+export const HEDGE_ROW: HedgeRow = { x: L + 218, floor: F, bite: [22, 44], deep: 7, high: 11, roots: [L, L + 96] };
 /** he sits behind it, this far over; the room's right wall */
 export const SITS = L + 474, WALL = L + 640;
-export function hedgeLayout(_s: Setting): DirectLayout {
+/** which of its rounds the page plays: both one after the other, or one alone */
+export type HedgeWay = 'both' | 'one' | 'two';
+export const hedgePlays: { way: HedgeWay } = { way: 'both' };
+export function hedgeLayout(_s: Setting, way: HedgeWay = 'both'): DirectLayout {
+  hedgePlays.way = way;
   const R = HEDGE_ROW, [w, h] = R.bite, block = (x0: number, x1: number, y: number, thin?: number, kit?: true): Floor => ({ x0, x1, y, style: 'moss_stone', ...(thin ? { thin } : {}), ...(kit ? { kit } : {}) });
   return {
     width: WALL + 400, height: 2100, spawn: { x: L + 60, floor: F }, exit: { x: R.x + R.deep * w + 60, floor: F }, gray: true,

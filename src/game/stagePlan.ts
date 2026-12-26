@@ -52,6 +52,13 @@ export interface StageSpec {
 
 const S = (type: StageSpec['type'], name: string, desc?: string, goal?: number): StageSpec => ({ type, name, desc, goal });
 
+/** WORLD 8 ON THE MAP, 8-1 to 8-9 (the lead, 12-25): nothing in it is a sprint */
+const W8_MAP: ReadonlyArray<import('./types.ts').MapWord> = [
+  { word: 'Last light', icon: 'leaf' }, { word: 'Dreaming', icon: 'flower' }, { word: 'Catch me', icon: 'paw' },
+  { word: 'Small lights', icon: 'sparkle' }, { word: 'Moth ride', icon: 'glide' }, { word: 'Long glide', icon: 'glide' },
+  { word: 'Bedtime', icon: 'home' }, { word: 'Lullaby', icon: 'moon' }, { word: 'Quiet walk', icon: 'fern' },
+];
+
 /** stages 1-9 of each world (the tenth is the guardian's lair) */
 export const STAGE_PLAN: Record<number, StageSpec[]> = {
   // ACT I · THE TRAIL
@@ -195,20 +202,21 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     { ...S('sprint', "The Golem's Hall", 'Get all four of you through the hall.'), travel: 'stay', end: 'all four through the\u00a0hall' },
   ],
   // ACT III · THE IRON ROAD
-  8: [
+  8: ([
     S('sprint', 'As the Light Goes', 'Keep going as the light goes. The fireflies will show the way.'),
-    S('harvest', 'Night Blooms', 'Gather the pale night blooms by firefly light.'),
+    // (8-2 is a direct level (direct/level82.ts): two worlds on one tree; nothing is counted. The words: the lead's pick, 12-25)
+    { ...S('sprint', 'Night Blooms', 'Hold on to a flower. Then let go.'), end: 'wake up by the\u00a0door', untimed: true },
     S('vine_runner', 'Long Swings', 'Swing through the dark treetops.'),
     // 8-4 is the special stage, the Firefly Lantern Run (w8Lantern.ts; Matt's pick and the lead's approved name and goal, 2026-10-29)
     S('sprint', 'Lantern Run', 'Carry the firefly jar through the dark treetops.'),
     S('vine_runner', 'Next Branch', 'Next branch, then the one after.'),
-    S('sprint', 'Glide by Moonlight', 'Glide from tree to tree by moonlight.'),
+    { ...S('sprint', 'Glide by Moonlight', "Don't wake anybody."), end: "don't wake anybody", untimed: true }, // (its third star: nobody woken, SwoopPiece.star)
     // (direct/level87.ts: it ends by itself, when Dot is in bed with the seven)
     { ...S('stealth', 'The Tallest Tree', 'Get the little sleepwalkers home to bed.'), travel: 'stay', end: 'get them to\u00a0bed', untimed: true, noTrail: true, asides: false, map: { word: 'Bedtime', icon: 'home' } },
     // (8-8 is a direct level, direct/level88.ts: three trees put to bed, and it ends by itself when he sleeps; its third star is for the petals that hop out of the beds)
     { ...S('stealth', 'Light Sleepers', 'The whole tree is up. Put them all to bed.'), untimed: true, travel: 'stay', end: 'put the whole tree to\u00a0bed', map: { word: 'Lullaby', icon: 'moon' } },
     S('gauntlet', "Monarch's Wood", "Fight through the Monarch's wood and reach the shrine."),
-  ],
+  ] as StageSpec[]).map((q, i): StageSpec => ({ ...q, map: W8_MAP[i] })),
   9: [
     S('sprint', 'Pepper Air', 'Run through the hot, peppery air of the volcanic jungle.'),
     S('ascent', 'Rising Heat', 'Climb the warm ledges up the volcano.'),

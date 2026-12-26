@@ -18,7 +18,7 @@ import { drawFx, fxFrame } from './bossFx.ts';
 import { makeTintedCanvas, type Coat } from './heroTint.ts';
 import { trackAtlas } from './atlasLoader.ts';
 import { rimFor, rimOn } from './heroRim.ts';
-import { clipPick, heroClipsAreLive, heroClipsLive, pairSway } from './heroClips.ts';
+import { clipPick, heroClipsAreLive, heroClipsLive, pairSway, yawnFrame } from './heroClips.ts';
 import type { HeldSheet } from './heldSheet.ts';
 import { drawVineHang } from './heroVine.ts';
 import { drawSwimHero } from './heroSwim.ts';
@@ -300,6 +300,9 @@ export function drawHeroSprite(ctx: CanvasRenderingContext2D, p: PlayerState, ti
   if (p.swim && drawSwimHero(ctx, p, time)) return true;
   // holding a vine: Matt's vine-swing pictures, his hands round the real liana (heroVine.ts)
   if (p.isVineSwinging && drawVineHang(ctx, p, 1, time)) return true;
+  // hanging from a bloom's stem, a piece holds him there (dreamPiece.ts)
+  if (p.grips !== undefined && p.yawns !== undefined) { const y = yawnFrame(p.yawns); if (y && drawStandard(ctx, p, time, { name: y.name, bob: 0 }, y.img, y.f, y.k)) return true; }
+  if (p.grips !== undefined && drawVineHang(ctx, { ...p, swingAngle: p.grips, swingAngularVelocity: 0 }, 1, time)) return true;
   // on a shimmy rope: Matt's hand-over-hand pictures, his paws round the painted rope (heroRope.ts)
   if (p.hanging && drawRopeHang(ctx, p, time, events.ropeTravel)) return true;
   // the standard hero (heroStandard.ts), when switched on and loaded, draws every pose it has a frame for
@@ -395,6 +398,14 @@ export function drawHeroSprite(ctx: CanvasRenderingContext2D, p: PlayerState, ti
   drawSheet(ctx, src, f.x, f.y, f.w, f.h, dx, dy, f.w * fk, f.h * fk);
   ctx.restore();
   return true;
+}
+
+/** THE TOP OF HIS HEAD as he stands, and as he lands (from his feet, looking right, px; measured off hero-standard.webp: the first painted row, and the middle of the sixth under it) */
+const HEADS: Readonly<Record<string, readonly [number, number]>> = { idle: [7.8, -89], blink: [7.3, -89], land: [6.9, -67.2], recover: [4, -69], spring_squash: [11.6, -46.7] };
+/** where it is now, in the world: for whoever sits on it (8-6: Dot; ENG-SWIM) */
+export function headTop(p: PlayerState, time: number): { x: number; y: number } {
+  const ch = stdPick(p, time, events), [x, y] = HEADS[ch?.name ?? 'idle'] ?? HEADS.idle;
+  return { x: p.x + (p.grounded ? p.drawDx ?? 0 : 0) + p.facing * p.squashX * x, y: p.y + p.squashY * (y + (ch?.bob ?? 0)) };
 }
 
 /** the flat shadow disc at his feet (drawn about his own point), `w` px either side; on a top narrower than itself it keeps to that top
