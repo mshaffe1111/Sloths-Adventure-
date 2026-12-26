@@ -149,6 +149,19 @@ def fire():
     P = Pic(26, 30); X, Y = 13, 17
     for k, c in ((1., (232, 104, 30)), (.84, (252, 168, 58)), (.64, (255, 218, 118)), (.42, (255, 248, 222))): o = smooth([(0, 7), (5.4, 4.6), (7, 0), (5, -5), (2.4, -8), (.6, -13.5), (-1.4, -8), (-4.6, -5.4), (-7, 0), (-5.4, 4.6), (0, 7)], 90)[:, :2]; P.lay(c, P.poly([(X + a * k, Y + b * k + (1 - k) * 1.4) for a, b in o], 2.))
     put('spark', P, X, Y); P = Pic(14, 8); thread(P, [(2.6, 4.4), (7, 3.4), (11.4, 4.2)], 2.8, np.array((24, 84, 62.)), np.array((58, 156, 112.)), np.array((150, 214, 170.)), .7, twist=2.2); put('stitch', P, 7, 4); P = Pic(14, 8); thread(P, [(2.6, 4.4), (7, 3.4), (11.4, 4.2)], 2.8, np.array((132, 34, 78.)), np.array((214, 82, 138.)), np.array((255, 176, 204.)), .7, twist=2.2); put('stitch-rose', P, 7, 4)
+def window():
+    """a window in the tower's back wall, 150 x 170 of open air, its arch laid by hand; 0, 0 is the middle of its sill"""
+    P = Pic(214, 230); X, B = 107, 208; r = np.random.default_rng(21); R = 75; top = B - 170; cy = top + R; inside = np.where(P.y < cy, np.hypot(P.x - X, P.y - cy) - R, np.maximum(np.abs(P.x - X) - R, P.y - B))
+    def stone(m, seed, k=1.): m = m > 0; d = np.where(m, -nd.distance_transform_edt(m), nd.distance_transform_edt(~m)) / P.Z; ys = np.nonzero(m.any(1))[0] / P.Z; t = k * (1 + .09 * np.random.default_rng(seed).normal(0, 1)); shape(P, d, ST0 * t, ST1 * .86 * t, ST2 * .92 * t, ys[0], ys[-1], 1.4, 1.5)
+    n = 9
+    for i in range(n):  # (the arch: nine wedges, no two the same)
+        a0, a1 = math.pi + math.pi * (i + .05) / n, math.pi + math.pi * (i + .95) / n; out_ = R + 19 + r.uniform(-3, 4) + (6 if i == n // 2 else 0); a = np.arctan2(P.y - cy, P.x - X); a = np.where(a > 0, a - 2 * math.pi, a) + 2 * math.pi; rr = np.hypot(P.x - X, P.y - cy); stone((a > a0) & (a < a1) & (rr > R + .5) & (rr < out_) & (P.y < cy), 40 + i)
+    for s_ in (-1, 1):
+        y = cy + 1.5
+        while y < B - 6: h = min(r.uniform(20, 34), B - y); h = h if B - y - h > 12 else B - y; w = 18 + r.uniform(-3, 7); u = (P.x - X) * s_; stone((u > R + .5) & (u < R + w) & (P.y > y) & (P.y < y + h - 1.6), int(60 + y + s_)); y += h
+    stone(np.maximum(sdb(P, X - 99, B, X + 99, B + 15, 3), 0) <= 0, 90, 1.12); P.on(np.array((206, 214, 232.)), np.exp(-((P.y - B - 2.2) / 1.1) ** 2) * (np.abs(P.x - X) < 95) * .55)
+    # (the wall is thick: its depth is seen on the right and under the arch)
+    deep = np.clip(1 - (-inside) / 11, 0, 1) * (inside < 0) * np.clip((P.x - X) / 40 + .15 + .6 * (P.y < cy), 0, 1); P.lay((17, 19, 29), np.clip(deep * 1.6, 0, .92)); thread(P, [(X - 60, B + 9), (X - 52, B + 15), (X - 55, B + 20)], 2.1, TH0 * .7, TH1 * .7, TH2 * .74, .85); put('window', P, X, B)
 def vine():
     """two stems wound round each other, 60 px that go on over and under themselves; the green the game's own vines have, in this tower's light"""
     P = Pic(22, 60); V0, V1, V2 = np.array((56, 66, 34.)), np.array((118, 132, 58.)), np.array((190, 200, 104.)); y = P.y; w = 2 * math.pi / 30
@@ -159,7 +172,7 @@ def vine():
     put('vine', P, 11, 0)
 if __name__ == '__main__':
     import time
-    for f in (lambda: lamp(0), lambda: lamp(1), flame, lambda: bowl(0), lambda: bowl(1), lambda: knot(0), lambda: knot(1), gate, lambda: ring(0), lambda: ring(1), seesaw, bud, rail, cords, mended, wayout, fire, vine, cloth): f()
+    for f in (lambda: lamp(0), lambda: lamp(1), flame, lambda: bowl(0), lambda: bowl(1), lambda: knot(0), lambda: knot(1), gate, lambda: ring(0), lambda: ring(1), seesaw, bud, rail, cords, mended, wayout, window, fire, vine, cloth): f()
     order = sorted(OUT, key=lambda n: -OUT[n][0].height); W = 1500; x = y = rowh = 0; T, at = {}, {}
     for n in order:
         im, ax, ay, z = OUT[n]
