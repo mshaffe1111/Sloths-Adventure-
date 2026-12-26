@@ -18,6 +18,10 @@ spot, the help ladder's third put-back at one piece, a piece of a level that fin
 6. "Wait for the log" only with a log near him; otherwise "Flick up a little before the edge." Off a swinging vine: "Let it swing. Then flick up." Off a
    rope: the level's own rope line (only 4-4 has one), otherwise the general one.
 
+**Then `2-at-a-rope-creep-along.patch`, on top of it** (the lead, 12-26: ropes get "Slide your thumb to creep along."): the general line at ropes is gone; 4-4 keeps its
+own rope line, as ruled before. The help ladder has the same words at his third fall, so the same words from the other helper within 20 s of play are not said
+twice. failedHelp.test.ts 11 of 11, that rule red when taken out; the 510 tests on Dot's lines and queue green.
+
 **Counted again, the same 70 levels, 235 lines due after falls (Tips / Help):**
 
 | | before | after |

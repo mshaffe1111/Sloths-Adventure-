@@ -1,0 +1,81 @@
+diff --git a/src/game/dotGuide.ts b/src/game/dotGuide.ts
+index d23c831664..61bbfa988d 100644
+--- a/src/game/dotGuide.ts
++++ b/src/game/dotGuide.ts
+@@ -205,7 +205,7 @@ export const GUIDE = {
+ } as const;
+ 
+ /** help for who has just failed (GuideLine.failed): one line starts this long after the one before it, at the least (ms) */
+-export const FAILED = { apartMs: 6000 } as const;
++export const FAILED = { apartMs: 6000, /** the same words by another helper within this time are the same help (ms of play) */ sameMs: 20000 } as const;
+ /** the help ladder's own (helpLadder.ts helpGuideLine keys it as any engine line) */
+ const isLadder = (l: GuideLine): boolean => !!l.failed && l.key.startsWith('engine:');
+ 
+@@ -1118,6 +1118,10 @@ export class GuideQueue {
+         const h = this.heard.get(norm(w.line.text));
+         // (a card cut short mid-read is the same saying, being finished: not a repeat; nor a first-time lesson a level's line came in over,
+         //  said once more, unless its move has been done since)
++        // (help for who has just failed is never a repeat, but for the words the other helper has only just said: at a rope both the watch and the
++        //  ladder say "Slide your thumb to creep along.", at his second and his third fall there)
++        const f = this.failedLine;
++        if (w.line.failed && f && isLadder(f) !== isLadder(w.line) && sameWords(f.text, w.line.text) && this.played(now) - this.failedAt < FAILED.sameMs) return false;
+         if (h && !w.back && !w.line.failed && ((h.n >= this.repeatMax && !w.again) || (w.line.move && env.moveCount(w.line.move) > h.base))) {
+           if (w.line.next) skipped.push(w.line.next);
+           return false;
+diff --git a/src/game/dotGuideWatch.ts b/src/game/dotGuideWatch.ts
+index 7cff9e9235..322d31cd41 100644
+--- a/src/game/dotGuideWatch.ts
++++ b/src/game/dotGuideWatch.ts
+@@ -144,9 +144,9 @@ export const STRUGGLE_LINES: Record<StruggleKind | `death-${DeathCause}`, string
+   'death-vine': dotText('help.twice.vine', 'Slide straight up. It always climbs.'),
+   // (a pond whose pads breathe, breathAim.ts BREATH_HELP: who stops to look on each pad is who drowns there; the lead, 12-25)
+   'death-breath': dotText('help.twice.breath', "Don't stop on the pads. Keep hopping!"),
+-  // (who fell off a swinging vine, and off a rope he creeps along where the level has no rope line of its own; the lead, 12-25)
++  // (who fell off a swinging vine, and off a rope he creeps along; the lead, 12-25 and 12-26)
+   'death-swing': dotText('help.twice.swing', 'Let it swing. Then flick up.'),
+-  'death-rope': dotText('help.twice.generic', 'That spot again. Slow down and look first.'),
++  'death-rope': dotText('lesson.rope.creep', 'Slide your thumb to creep along.'),
+   'death-pushLog': dotText('help.pushLog', 'Slide into the log and keep holding.'),
+   death: dotText('help.twice.generic', 'That spot again. Slow down and look first.'),
+   stuck: dotText('help.stuck15', 'This way, Pokey! Try over here.'),
+diff --git a/src/game/failedHelp.test.ts b/src/game/failedHelp.test.ts
+index 91792bb90b..455d35c745 100644
+--- a/src/game/failedHelp.test.ts
++++ b/src/game/failedHelp.test.ts
+@@ -11,7 +11,7 @@ import { DotSay } from './dotSay.ts';
+ import type { DotHelp } from './dotGuideHelp.ts';
+ import { deathCause, deathLine, ropeLine, StruggleWatch, waterWarned } from './dotGuideWatch.ts';
+ import { engineGuideLine } from './dotLines.ts';
+-import { helpGuideLine, MOVE_LINES, pushHelpLine } from './helpLadder.ts';
++import { helpGuideLine, MOVE_LINES, pushHelpLine, rungSaid } from './helpLadder.ts';
+ 
+ const RIVER = "This river's deep. Don't touch the water!", RISING = 'The water is rising! Free them and get back to the bank!', JUMP = MOVE_LINES.single.touch;
+ /** the page's queue on a setting; `at` runs what is sent at each time (ms), and what starts comes back with its time */
+@@ -133,14 +133,15 @@ test('"Wait for the log" only where there is one: any other water is a fall like
+   assert.equal(deathLine('fall', true), 'Flick up a little before the edge.');
+ });
+ 
+-test('who fell off a swinging vine is told to let it swing; off a rope, the level\'s own line about its ropes, else the general one; whoever stood in between, the edge again', () => {
++const CREEP = 'Slide your thumb to creep along.';
++test('who fell off a swinging vine is told to let it swing; off a rope, to creep along, or the level\'s own line about its ropes; whoever stood in between, the edge again', () => {
+   const at = { x: 3000, y: 600, foe: false }, none = { platforms: [], lostTo: 'water' } as never;
+   for (const lostTo of ['water', 'pit'] as const) for (const held of ['swing', 'rope'] as const) assert.equal(deathCause({ platforms: [], lostTo } as never, { ...at, held }, true), held);
+   assert.equal(deathCause(none, { ...at, held: null }, true), 'fall');
+   assert.equal(deathCause({ platforms: [], lostTo: 'hurt' } as never, { ...at, held: 'rope' }, false), 'other', 'hit while he hung there: no fall');
+   for (const help of [false, true]) {
+     assert.equal(deathLine('swing', help), 'Let it swing. Then flick up.');
+-    assert.equal(deathLine('rope', help), 'That spot again. Slow down and look first.');
++    assert.equal(deathLine('rope', help), CREEP);
+   }
+   const v = new RealPlay('4-4', 1).e.guideView(emptyGuideView()), own = ropeLine(v)!;
+   assert.equal(own.text, "Soldiers' ropes! Grab on. Tap once to let go.");
+@@ -149,3 +150,9 @@ test('who fell off a swinging vine is told to let it swing; off a rope, the leve
+   assert.equal(w.death(3000, 600, 'rope', false, undefined, own.text)?.text, own.text);
+   assert.equal(ropeLine(new RealPlay('3-5', 1).e.guideView(emptyGuideView())), undefined, 'ropes, and no line about them');
+ });
++
++test('at a rope both helpers have the same words: he hears them once there, and again at the next rope', () => {
++  const w = new StruggleWatch(), off = (x: number) => ({ dot, now }: { dot: DotSay; now: number }) => { const h = w.death(x, 600, 'rope'); if (h) dot.say({ key: h.key, text: h.text, kind: 'struggle', who: 'Dot', source: 'struggle', failed: true, pastX: x }, now); };
++  const o = page('reminders', [[5000, off(3000)], [9000, off(3000)], [26500, (p) => { rungSaid(CREEP); rung(CREEP)(p); }], [50000, off(6000)], [54000, off(6000)]], 90000);
++  assert.deepEqual(o.filter((q) => q.text === CREEP).map((q) => Math.round(q.t / 1000)), [9, 54], JSON.stringify(o));
++});
