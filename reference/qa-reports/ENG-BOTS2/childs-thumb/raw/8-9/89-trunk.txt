@@ -1,0 +1,18 @@
+called from x 4950: she looks from x 5034, 95 up; his hop 0.2 s later: on her back
+called from x 4950: she looks from x 5034, 95 up; his hop 0.6 s later: on her back
+called from x 5000: she looks from x 5084, 95 up; his hop 0.2 s later: on her back
+called from x 5000: she looks from x 5084, 95 up; his hop 0.6 s later: on her back
+called from x 5030: she looks from x 5114, 95 up; his hop 0.2 s later: on her back
+called from x 5030: she looks from x 5114, 95 up; his hop 0.6 s later: on her back
+called from x 5060: she looks from x 5144, 95 up; his hop 0.2 s later: on her back
+called from x 5060: she looks from x 5144, 95 up; his hop 0.6 s later: on her back
+called from x 5090: she looks from x 5006, 95 up; his hop 0.2 s later: on her back
+called from x 5090: she looks from x 5006, 95 up; his hop 0.6 s later: on her back
+called from x 5110: she looks from x 5026, 95 up; his hop 0.2 s later: on her back
+called from x 5110: she looks from x 5026, 95 up; his hop 0.6 s later: on her back
+called from x 5125: she looks from x 5041, 95 up; his hop 0.2 s later: on her back
+called from x 5125: she looks from x 5041, 95 up; his hop 0.6 s later: on her back
+called from x 5140: she looks from x 5056, 95 up; his hop 0.2 s later: on her back
+called from x 5140: she looks from x 5056, 95 up; his hop 0.6 s later: on her back
+called from x 5151: she looks from x 5403, 95 up, on the wing; his hop 0.2 s later: NOT on her (he is at x 5151, 95 up)
+called from x 5151: she looks from x 5403, 95 up, on the wing; his hop 0.6 s later: NOT on her (he is at x 5151, 95 up)

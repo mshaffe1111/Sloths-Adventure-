@@ -1,0 +1,32 @@
+8-9 normal plain  : through 16/16; whole 215 s (186 to 347), the last one home 209 s; little ones taken 0.9, Dot stirred 2.4 (never in 1 of 16), calls 33, went back for one 0.1x, stands still 129 s
+   1 the first two calls                    11 s (most 21), tries 1.5, taken 0.0
+   2 the first moth                         12 s (most 15), tries 1.0, taken 0.0
+   3 the second moth and the far bough      14 s (most 25), tries 1.1, taken 0.0
+   4 the quiet place                         8 s (most 10), tries 1.0, taken 0.1
+   5 the sleeper on the moss                17 s (most 31), tries 2.1, taken 0.0
+   6 the pair of moths                      17 s (most 55), tries 1.4, taken 0.7
+   7 the trunk: on her back                 16 s (most 20), tries 1.1, taken 0.0
+   8 two backs over the hole                23 s (most 51), tries 2.8, taken 0.0
+   9 the restless pair                      23 s (most 110), tries 2.3, taken 0.1
+   10 the first flower                      11 s (most 14), tries 1.0, taken 0.0
+   11 the second flower                     14 s (most 19), tries 1.0, taken 0.0
+   12 the long log                          17 s (most 21), tries 1.1, taken 0.0
+   13 back for the littlest                  5 s (most 11), tries 1.0, taken 0.0
+   14 home on his back                      12 s (most 20), tries 1.0, taken 0.0
+   15 their mother, and out                  6 s (most 6), tries 1.0, taken 0.0
+8-9 normal sure   : through 16/16; whole 148 s (135 to 169), the last one home 142 s; little ones taken 0.2, Dot stirred 0.2 (never in 13 of 16), calls 29, went back for one 0.0x, stands still 80 s
+   1 the first two calls                     9 s (most 19), tries 1.4, taken 0.0
+   2 the first moth                          8 s (most 9), tries 1.0, taken 0.0
+   3 the second moth and the far bough      10 s (most 10), tries 1.0, taken 0.0
+   4 the quiet place                         4 s (most 4), tries 1.0, taken 0.0
+   5 the sleeper on the moss                11 s (most 12), tries 2.0, taken 0.0
+   6 the pair of moths                      15 s (most 16), tries 1.0, taken 0.0
+   7 the trunk: on her back                 10 s (most 11), tries 1.0, taken 0.0
+   8 two backs over the hole                11 s (most 12), tries 1.0, taken 0.0
+   9 the restless pair                      19 s (most 31), tries 1.6, taken 0.2
+   10 the first flower                       8 s (most 9), tries 1.0, taken 0.0
+   11 the second flower                     12 s (most 13), tries 1.0, taken 0.0
+   12 the long log                          10 s (most 12), tries 1.0, taken 0.0
+   13 back for the littlest                  2 s (most 7), tries 1.0, taken 0.0
+   14 home on his back                      10 s (most 11), tries 1.0, taken 0.0
+   15 their mother, and out                  6 s (most 6), tries 1.0, taken 0.0
