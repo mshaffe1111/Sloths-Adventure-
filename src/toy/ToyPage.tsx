@@ -93,6 +93,7 @@ const CSS = `
 .ft-line { position: absolute; z-index: 60; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 12%); width: max-content; max-width: calc(100% - 32px); margin: 0; text-align: center; pointer-events: none; background: #fffbe8; border-radius: 10px; padding: 8px 14px; }
 @media (orientation: landscape) { .ft-line.aside { left: auto; right: calc(env(safe-area-inset-right, 0px) + 20px); transform: none; max-width: 34%; } }
 .ft-pick { position: absolute; z-index: 80; left: calc(env(safe-area-inset-left, 0px) + 10px); top: calc(env(safe-area-inset-top, 0px) + 62px); display: grid; gap: 8px; min-width: 236px; background: #fff; border-radius: 14px; padding: 12px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25); }
+@media (orientation: landscape) { .ft-pick { grid-template-columns: 1fr 1fr; max-height: calc(100% - 74px); overflow: auto; } .ft-pick .ft-row { grid-column: 1 / -1; } }
 .ft-row { display: flex; gap: 8px; }
 .ft-row > button { flex: 1; }
 .ft-over { position: absolute; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; background: rgba(217, 217, 222, 0.6); }
