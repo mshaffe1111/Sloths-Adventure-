@@ -180,6 +180,30 @@ test('the boulder as it runs is the boulder of the tool: 150 plays by chance on 
   assert.ok(beats > 3000 && caught > 100 && cold > 500, `${beats} beats, ${caught} caught, ${cold} with it cold`);
 });
 
+test('two boulders: from every coloring it can be done, nobody gets stuck, and most of a child\'s hands need them to meet; as they run they are the tool\'s, beat by beat; where they meet they sleep for good', async () => {
+  const T = await import('../../tools/engine/flipwall2.mjs' as string), w = T.prep(read(WALLS95.two.map((l) => l.replace('2', 'o')).join('\n'))), o = { p: w.enter, q: w.cells.findIndex((q: { r: number; c: number }) => q.r === 0 && q.c === 6), hits: 1 };
+  const a = T.solve(w, colors(w).map((m) => T.from(w, m)), o); assert.ok(a.stuck === 0 && a.d.every((d: number) => d < Infinity));
+  assert.ok(T.play(w, o, 500, { jumps: 0 }).never < 0.02 && T.play(w, { ...o, hits: 0 }, 500, { jumps: 0 }).never > 0.3, 'the meeting is what it is about');
+  let seed = 9, beats = 0, caught = 0, met = 0, cold = 0; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  for (let p = 0; p < 1200; p++) {
+    const f = new FlipWall(wall95('two')), dt = f.beatS / 24, S = f.row.steps, c0 = w.cells[w.start], mine: number[] = w.cells.map((q: { r: number; c: number }) => S.findIndex((a) => Math.abs(a.x - (q.c - c0.c) * FLIP.dx) < 1 && Math.round(a.y / FLIP.dy) === q.r - c0.r));
+    let s = T.from(w);
+    for (let n = 0; n < 40; n++) {
+      const opts: number[] = [...w.his[s.he], ...(n && (s.black >> s.he) & 1 && rnd() < 0.3 ? [s.he] : [])], to = opts[Math.floor(rnd() * opts.length)], was = s;
+      s = T.beat(w, s, to, o);
+      if (was.a < 0 && was.clock + 1 >= 2 && (s.he === o.p || s.he === o.q)) break;
+      if (to !== was.he) f.flick((w.cells[to].c - w.cells[was.he].c) * FLIP.dx, (w.cells[to].r - w.cells[was.he].r) * FLIP.dy);
+      f.says.length = 0; let c = false; for (let i = 0; i < (n ? 24 : 26) && !c; i++) { f.step(dt); c = f.says.includes('caught'); }
+      beats++; if (!c && !f.reds) break;
+      assert.equal(c, !!s.caught, `play ${p}, beat ${n + 1}: caught`); if (c) { caught++; break; }
+      const at = (it: FlipWall['it']) => (!it || it.phase === 'away' || it.phase === 'drop' ? -1 : mine.indexOf(it.phase === 'leap' ? it.to : it.at)); if (s.ca || s.cb) cold++;
+      assert.deepEqual([w.cells.map((_: unknown, i: number) => +!f.steps[mine[i]].red).join(''), mine.indexOf(f.at), at(f.it), at(f.mate), !!f.it?.met], [w.cells.map((_: unknown, i: number) => (s.black >> i) & 1).join(''), s.he, s.a, s.b, !!s.sl], `play ${p}, beat ${n + 1}`);
+      if (s.sl && !was.sl) { met++; assert.equal(f.it!.at, f.mate!.at); }
+    }
+  }
+  assert.ok(beats > 2000 && caught > 60 && met > 100 && cold > 200, `${beats} beats, ${caught} caught, ${met} met, ${cold} cold`);
+});
+
 test('he jumps on it: its step is black, it is cold and still, and he stands higher; it wakes when he is off; caught, he begins this wall again with every color as it was; after three misses it stays cold longer', () => {
   const w = new FlipWall(lastWall95()), until = (f: () => boolean, s = 6) => { for (let t = 0; t < s && !f(); t += DT) w.step(DT); assert.ok(f()); };
   hop(w, UR); hop(w, UR); assert.equal(w.at, 2); assert.equal(w.aim(-1, -1.2), null, 'the ledge is out of reach');

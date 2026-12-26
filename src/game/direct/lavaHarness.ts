@@ -9,7 +9,7 @@ import type { DirectLayout, Floor, Setting } from './lay.ts';
 export const LAVA_TOY = '9-95';
 /** the same in its paint, at noon (ART-W6; crustPaint.ts): a number of its own, so the gray one stays gray */
 export const LAVA_PAINT_TOY = '9-97';
-/** THE WALLS, from the bottom up, drawn as tools/engine/flipwall.mjs reads them: `o` red, `b` black, `S` he begins on it, `B` the boulder comes down on it, `x` only the boulder can reach it; and `^`
+/** THE WALLS, from the bottom up, drawn as tools/engine/flipwall.mjs reads them: `o` red, `b` black, `S` he begins on it, `B` the boulder comes down on it, `2` the second one, `x` only the boulder can reach it; and `^`
  *  the ground at the first one's foot. `jump` is SCOUT-W7's. `hunt`: the boulder's first hop is onto a step that was black, straight down to him; it can be done without the jump, however he has colored it.
  *  `lead`: all of it black but the one he cannot reach; in every short way the boulder's landing on that one is the end. `five`: the hop everybody makes first, up to the right, costs nine; left first, and it is five */
 export const WALLS95 = {
@@ -18,6 +18,7 @@ export const WALLS95 = {
   hunt: ['o...B', '.o.b.', 'o.o.b', '...S.'],
   jump: ['o.o.o', '.B.S.', 'o.o.o'],
   lead: ['...B.b', 'b.S.b.', '.b.x..'],
+  two: ['B.o.o.2', '.o.S.o.', '..o.o..'],
 } as const;
 export type Wall95 = keyof typeof WALLS95;
 /** a far step lies this much lower than its place in the wall (px): out of his reach, and seen to be */
@@ -32,10 +33,11 @@ export function wallOf(pic: readonly string[], x: number, y: number, o: Partial<
   const steps: FlipRow['steps'] = [], black: number[] = [], far: number[] = [], more: Partial<FlipRow> = {};
   for (let r = pic.length - 1; r >= 0; r--) [...pic[r]].forEach((ch, c) => {
     if (ch === '*') more.out = at(r, c);
-    if (!'obSBx'.includes(ch)) return;
+    if (!'obSB2x'.includes(ch)) return;
     if (ch === 'b') black.push(steps.length);
     if (ch === 'S') more.start = steps.length;
     if (ch === 'B') more.boulder = steps.length;
+    if (ch === '2') more.boulder2 = steps.length;
     if (ch === 'x') far.push(steps.length);
     const q = at(r, c); steps.push(ch === 'x' ? { x: q.x, y: q.y + LOWER } : q);
   });

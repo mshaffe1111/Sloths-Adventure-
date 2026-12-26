@@ -15,8 +15,8 @@ export function beat(w, s, to, o) { let { black, he, a, b, clock, ca, cb, sl } =
   const wa = ca > 0, wb = cb > 0; if (ca > 1 || (ca && he !== a)) ca--; if (cb > 1 || (cb && he !== b)) cb--;
   clock = clock ? 0 : 1; if (clock) return { black, he, a, b, clock, ca, cb, sl };
   const na = wa ? a : hunts(w, a, he), nb = wb ? b : hunts(w, b, he);
-  if (na === nb) { if (na === he && !(wa || wb)) return { black, he, a: na, b: nb, clock, ca, cb, sl, caught: true }; if (o.hits) return { black: black | bit(na), he, a: na, b: nb, clock: 0, ca: 0, cb: 0, sl: 1 }; }
   if ((!wa && na === he) || (!wb && nb === he)) return { black, he, a: na, b: nb, clock, ca, cb, sl, caught: true };
+  if (na === nb) { if (o.hits) return { black: black | bit(na), he, a: na, b: nb, clock: 0, ca: 0, cb: 0, sl: 1 }; }
   if (!wa) { a = na; black ^= bit(a); } if (!wb) { b = nb; black ^= bit(b); }
   return { black, he, a, b, clock, ca, cb, sl }; }
 const key = (s) => ((((((s.black * 16 + s.he) * 16 + s.a + 1) * 16 + s.b + 1) * 2 + (s.clock & 1)) * 8 + s.ca) * 8 + s.cb) * 2 + s.sl + (s.a < 0 ? s.clock * 1e13 : 0);
