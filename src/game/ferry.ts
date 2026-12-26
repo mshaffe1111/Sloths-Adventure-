@@ -32,7 +32,7 @@ export const FERRY = {
   /** shut in his mouth for a beat (s), and then spat out to here: the middle, never the tail, for that is where he has to learn to go */ shut: 0.6, spat: -60, /** round one: who stands at the tail when it is time for the last tip may come down by himself, so long (s) */ teases: 2.6,
   /** the throw: the least and what the hardest bite puts on it (px/s); from here back the tail end throws; so hard is a great one; two of them */ up: 400, more: 600, /** a great one, from here up: it reaches the liana wherever it swings */ flies: [1040, 1160], back: -50, great: 0.62, greats: 2,
   /** after so many misses the water rocks him up, on Easy (px/s) */ helps: 2, rocks: 300,
-  /** ROUND THREE: level is under this; the far bank after so long level (s); each weighs so much of Pokey; how fast they wander, how close they stand (px); how steep their weight can make it */ level: 8 * D, swims: 20, each: 0.42, strolls: 30, close: 34, heels: 15 * D,
+  /** ROUND THREE: level is under this; the far bank after so long level (s); each weighs so much of Pokey; how fast they wander, how close they stand (px); how steep their weight can make it */ level: 8 * D, swims: 20, each: 0.42, strolls: 22, close: 34, /** before they come to look, each stops and only turns his eyes, so long (s), one a little after the other */ stops: 1, after: 0.25, heels: 15 * D,
   /** when they step on (how far he has swum, 0 to 1); how long one floats round (s) */ boards: [0, 0.22, 0.5], /** so long Pokey stands at one end (s), so far out (px), and they all come to see what he is looking at */ curious: 5, out: 45, /** who fell in is fetched: so much of the way back */ fetch: 0.08, floats: 2.6, grips: 1.8,
 } as const;
 /** what round two does, in order: which side he tips down, or a bite; from `again` on, over and over */
@@ -43,7 +43,7 @@ export interface FerryRow { /** the middle of the back, and how high it lies at 
 export type FerryMode = 'bank' | 'calm' | 'tell' | 'tip' | 'air' | 'bite' | 'dunk' | 'gape' | 'slam' | 'swims' | 'done';
 export type FerryEvent = 'on' | 'snaps' | 'tell' | 'tip' | 'clack' | 'won' | 'bite' | 'nod' | 'shove' | 'gives' | 'dunk' | 'gape' | 'slam' | 'throws' | 'great' | 'caught' | 'boards' | 'oh' | 'looks' | 'done';
 export interface Rider { x: number; /** he stands on him */ on: boolean; /** and came down this step so fast (px/s) */ lands?: number; /** he hangs on the liana */ hangs?: boolean; /** his thumb: which way it pushes, and how long it has done just that (s) */ thumb?: { way: -1 | 0 | 1; for: number } }
-export interface Guest { s: number; v: number; /** floats round to the tail, so long still (s) */ swims: number; /** seconds since he last said it */ said: number; /** just climbed on, he holds on tight, so long still (s) */ grips: number }
+export interface Guest { s: number; v: number; /** floats round to the tail, so long still (s) */ swims: number; /** seconds since he last said it */ said: number; /** just climbed on, he holds on tight, so long still (s) */ grips: number; /** he has stopped, so long still (s) */ stops: number }
 
 export const ferryFaults = (r: FerryRow): string[] => [...(r.water <= r.y ? ['the back lies under the water'] : []), ...(Math.abs(r.bank - r.y) > 90 ? ['the tail is no ramp: its end is too far from the back'] : []), ...(r.round === 2 && !r.vine ? ['round two throws him to a liana, and there is none'] : [])];
 
@@ -126,15 +126,15 @@ export class Ferry {
   }
   /** round three, a step: who is on, where they wander, how it lies; the angle it goes to */
   private ferry(dt: number, lever: number, s: number, on: boolean, out: FerryEvent[]): number {
-    const F = FERRY, G = this.guests; if (G.length < F.boards.length && this.far >= F.boards[G.length] && this.t > 1.5) { G.push({ s: F.root + 20, v: 0, swims: 0, said: 9, grips: F.grips }); out.push('boards'); }
+    const F = FERRY, G = this.guests; if (G.length < F.boards.length && this.far >= F.boards[G.length] && this.t > 1.5) { G.push({ s: F.root + 20, v: 0, swims: 0, said: 9, grips: F.grips, stops: 0 }); out.push('boards'); }
     const level = Math.abs(this.angle) < F.level; if (on || !level) this.count[level ? 'level' : 'tilted'] += dt; if (level && on && G.length && G.every((g) => g.swims <= 0)) this.far = Math.min(1, this.far + dt / F.swims);
     if (level) this.misses = 0; else this.misses += dt / 3;
     // (they come to see what he is looking at: so he cannot stand at one end for ever, nor hold his thumb there)
-    const end = s > F.out ? 1 : s < -F.out ? -1 : 0; this.stood = end && end === this.end ? this.stood + dt : 0; this.end = end; if (this.stood > F.curious && end && this.side !== end) { this.side = end; out.push('looks'); }
+    const end = s > F.out ? 1 : s < -F.out ? -1 : 0; this.stood = end && end === this.end ? this.stood + dt : 0; this.end = end; if (this.stood > F.curious && end && this.side !== end) { this.side = end; G.forEach((g, i) => { g.stops = F.stops + i * F.after; }); out.push('looks'); }
     let w = lever; for (const [i, g] of G.entries()) {
       g.said += dt; if (g.swims > 0) { if ((g.swims -= dt) <= 0) { g.swims = 0; g.s = F.root + 20; g.v = 0; g.grips = F.grips; } continue; }
       // (each to his own place at the end they like, one behind the other; and downhill, whether he likes it or not)
-      const want = this.side * (F.neck - 40 - i * F.close), stroll = Math.max(-F.strolls, Math.min(F.strolls, (want - g.s) * 1.4)), a = this.angle, slide = (g.grips -= dt) <= 0 && Math.abs(a) > F.slips * 2 ? 420 * Math.sin(a) : 0; g.v += (stroll + slide - g.v) * Math.min(1, dt * 3); g.s += g.v * dt;
+      const want = this.side * (F.neck - 40 - i * F.close), stroll = (g.stops -= dt) > 0 ? 0 : Math.max(-F.strolls, Math.min(F.strolls, (want - g.s) * 1.4)), a = this.angle, slide = (g.grips -= dt) <= 0 && Math.abs(a) > F.slips * 2 ? 420 * Math.sin(a) : 0; g.v += (stroll + slide - g.v) * Math.min(1, dt * 3); g.s += g.v * dt;
       if (g.s > F.neck - 4 || g.s < F.root + 6) { g.swims = F.floats; g.said = 0; this.count.ohs++; if (!(this.easy && this.still)) this.far = Math.max(F.boards[G.length - 1], this.far - F.fetch); out.push('oh'); continue; } w += (F.each * g.s) / 185;
     }
     if (this.far >= 1) this.go('done'); return w * F.heels;
