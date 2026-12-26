@@ -1,0 +1,32 @@
+normal leaf 35 (tree 10, on, x 8045, y 5170): who looks loses 0 of 9; who only holds on 4 of 9
+normal leaf 36 (tree 10, on, x 8205, y 5150): who looks loses 5 of 9; who only holds on 3 of 9
+normal leaf 38 (tree 10, up, x 7970, y 5020): who looks loses 0 of 9; who only holds on 7 of 9
+normal leaf 42 (tree 11, up, x 9170, y 4810): who looks loses 0 of 9; who only holds on 3 of 9
+normal leaf 53 (tree 14, on, x 11905, y 4820): who looks loses 0 of 18; who only holds on 18 of 18
+normal leaf 56 (tree 15, on, x 12275, y 4830): who looks loses 1 of 9; who only holds on 0 of 9
+normal leaf 59 (tree 15, up, x 12210, y 4685): who looks loses 0 of 9; who only holds on 9 of 9
+normal leaf 68 (tree 18, up, x 13185, y 3475): who looks loses 1 of 9; who only holds on 0 of 9
+normal leaf 69 (tree 18, up, x 13270, y 3370): who looks loses 2 of 9; who only holds on 0 of 9
+normal leaf 73 (tree 19, up, x 13590, y 2755): who looks loses 0 of 18; who only holds on 18 of 18
+normal leaf 74 (tree 19, up, x 13685, y 2540): who looks loses 8 of 18; who only holds on 18 of 18
+normal leaf 75 (tree 19, up, x 13585, y 2405): who looks loses 3 of 18; who only holds on 18 of 18
+normal leaf 80 (tree 20, up, x 13820, y 1840): who looks loses 6 of 9; who only holds on 9 of 9
+normal leaf 81 (tree 20, up, x 13735, y 1735): who looks loses 0 of 9; who only holds on 3 of 9
+normal leaf 83 (tree 20, both, x 13650, y 1450): who looks loses 4 of 18; who only holds on 18 of 18
+normal: 15 leaves cost somebody something; in all, who looks loses 30 of 612, who only holds on 128 of 612
+easy leaf 36 (tree 10, on, x 8045, y 5170): who looks loses 0 of 9; who only holds on 6 of 9
+easy leaf 37 (tree 10, on, x 8205, y 5150): who looks loses 0 of 9; who only holds on 2 of 9
+easy leaf 39 (tree 10, up, x 7970, y 5020): who looks loses 0 of 9; who only holds on 3 of 9
+easy leaf 53 (tree 13, up, x 11400, y 4660): who looks loses 0 of 15; who only holds on 9 of 15
+easy leaf 55 (tree 14, on, x 11905, y 4820): who looks loses 0 of 18; who only holds on 18 of 18
+easy leaf 56 (tree 14, up, x 11680, y 4650): who looks loses 0 of 12; who only holds on 1 of 12
+easy leaf 61 (tree 15, up, x 12210, y 4685): who looks loses 0 of 9; who only holds on 9 of 9
+easy leaf 71 (tree 18, up, x 13270, y 3370): who looks loses 2 of 9; who only holds on 0 of 9
+easy leaf 76 (tree 19, up, x 13590, y 2755): who looks loses 0 of 18; who only holds on 18 of 18
+easy leaf 77 (tree 19, up, x 13685, y 2540): who looks loses 0 of 18; who only holds on 18 of 18
+easy leaf 78 (tree 19, up, x 13585, y 2405): who looks loses 0 of 18; who only holds on 9 of 18
+easy leaf 83 (tree 20, up, x 13820, y 1840): who looks loses 4 of 9; who only holds on 6 of 9
+easy leaf 84 (tree 20, up, x 13735, y 1735): who looks loses 0 of 9; who only holds on 9 of 9
+easy leaf 86 (tree 20, both, x 13560, y 1658): who looks loses 0 of 18; who only holds on 18 of 18
+easy leaf 87 (tree 20, both, x 13650, y 1450): who looks loses 4 of 18; who only holds on 18 of 18
+easy: 15 leaves cost somebody something; in all, who looks loses 10 of 648, who only holds on 144 of 648

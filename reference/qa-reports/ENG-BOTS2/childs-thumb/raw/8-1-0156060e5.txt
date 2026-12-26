@@ -1,0 +1,14 @@
+8-1 normal plain : through 24/24, tries lost 2.5 (most 6), 153 s
+8-1 normal taught: through 24/24, tries lost 3.5 (most 10), 166 s
+8-1 normal double: through 24/24, tries lost 2.0 (most 5), 161 s
+8-1 normal again : through 24/24, tries lost 3.1 (most 7), 166 s
+   normal leaf at tree 12, on: lost 2 of 44 without; double 1 of 1
+   normal thrown at tree 21: lost 0 of 4 without; double 1 of 3
+   normal thrown at tree 7: lost 0 of 5 without; double 1 of 7
+   normal thrown at tree 9: lost 0 of 0 without; taught 8 of 65, double 2 of 3
+   normal thrown at tree 14: lost 0 of 0 without; taught 10 of 48
+8-1 easy plain : through 24/24, tries lost 1.2 (most 3), 150 s
+8-1 easy taught: through 24/24, tries lost 0.8 (most 3), 163 s
+8-1 easy double: through 24/24, tries lost 1.1 (most 3), 163 s
+8-1 easy again : through 24/24, tries lost 1.4 (most 4), 152 s
+   easy leaf at tree 10, up: lost 0 of 0 without; double 1 of 9
