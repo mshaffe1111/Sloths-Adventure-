@@ -129,7 +129,7 @@ About 2:35. A quick hand hardly less than 1:50: he swims at his own speed.
 | 8-10 | let her come, fall asleep | she stays awake |
 
 - **How hard,** tries lost child / grown-up, aims: 1-10 on Normal 2 / 1, 2-10 4 / 1.
-- **Old games:** "used" means used by a level, as far as our papers say. **Qix:** none; a card for 9-8, not picked. **Lode Runner:** none; a card for 9-6, not picked. **Bubble Bobble:** none; a card for 9-2, not picked. **Sonic (1991):** none; Sonic 2 (6-5) and Sonic & Knuckles (6-9) are. Tower Toppler would have been my first thought for the snake round a trunk, but it is 4-9.
+- **Old games:** "used" means used by a level, as far as our papers say. **Qix:** none; a card for 9-8, not picked. **Lode Runner:** none; a card for 9-6, not picked. **Bubble Bobble:** none; a card for 9-2, not picked. **Sonic (1991): USED, I had it wrong at first:** 4-7 is built on it (the slide). The seesaw is another moment of it. Sonic 2 (6-5) and Sonic & Knuckles (6-9) are used too. Tower Toppler would have been my first thought for the snake round a trunk, but it is 4-9.
 - *Looked up:* in Qix one draws a line and closes it off; in Lode Runner guards get stuck in holes and one walks over them, no fighting; Sonic's Star Light Zone has seesaws with an iron ball as counterweight. *From memory:* that one can stand on the bubbles in Bubble Bobble.
 
 # For the lead
