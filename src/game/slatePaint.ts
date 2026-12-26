@@ -6,7 +6,7 @@ import { trackAtlas } from './atlasLoader.ts';
 
 const url = (n: string) => (n === 'bigone' ? new URL('../assets/w8/bigone.webp', import.meta.url).href : n === 'bigone-eye' ? new URL('../assets/w8/bigone-eye.webp', import.meta.url).href : n === 'lidfur' ? new URL('../assets/w8/lidfur.webp', import.meta.url).href : n.startsWith('moth-') ? new URL(`../assets/w8/moth-${n.slice(5)}.webp`, import.meta.url).href : new URL(`../assets/w8/slate-${n}.webp`, import.meta.url).href);
 /** the picture's own corner, seen from the piece's left edge and the road (px, up is plus) */
-export const SLATE = { burrow: [-16, 200], door: [-92, 180], 'door-glow': [-82, 130], quiet: [-35, 366], dip: [-12, 4], 'dip-grass': [-12, 34], bed: [-24, 400], 'bed-up': [-2, 200] } as const;
+export const SLATE = { burrow: [-16, 200], door: [-92, 180], 'door-glow': [-82, 130], quiet: [-35, 366], dip: [-12, 4], 'dip-grass': [-12, 34], bed: [-24, 400], 'bed-up': [-2, 200], pit: [-60, 110], 'pit-far': [-60, 110], 'pit-mid': [-65, 40] } as const;
 export type SlatePiece = keyof typeof SLATE;
 /** ... and her who sleeps there: ART-W6's moon moth of 8-5, small (tools/art/w8/mothsmall.py): how wide in the world (px), and where in the picture (0..1 from its top) her foot or her middle lies */
 export const MOTH = { folded: [92, 0.985], sits: [92, 0.985], raised: [147, 0.566], out: [177, 0.576], 'body-open': [60, 0.5], 'body-shut': [60, 0.5] } as const;
@@ -21,6 +21,11 @@ export function loadSlate(): boolean {
 /** a piece whose left edge stands at x, on the road at y; `up` px over it. False while its picture is not in */
 export function drawSlate(g: CanvasRenderingContext2D, n: SlatePiece, x: number, y: number, up = 0): boolean {
   loadSlate(); const im = pics.get(n); if (!im || !there.has(n)) return false; const [l, t] = SLATE[n]; g.drawImage(im, x + l, y - t - up, im.width / 2, im.height / 2); return true;
+}
+/** a hole from x0 to x1, its bed at y: old roots over both corners and down where the bed goes in under the wall, grass along its edge; in a wide one more grass in the middle (reference/art/w8-pit/pit.py) */
+export function drawSlatePit(g: CanvasRenderingContext2D, x0: number, x1: number, y: number): boolean {
+  if (x1 - x0 > 230) drawSlate(g, 'pit-mid', (x0 + x1) / 2, y);
+  if (!drawSlate(g, 'pit', x0, y)) return false; g.save(); g.translate(x1, 0); g.scale(-1, 1); drawSlate(g, 'pit-far', 0, y); g.restore(); return true;
 }
 /** the moth, her foot (asleep, or sitting), her middle (flying) or her face alone (`wide` px) at x, y */
 export function drawSlateMoth(g: CanvasRenderingContext2D, n: MothPose, x: number, y: number, wide: number = MOTH[n][0]): boolean {
