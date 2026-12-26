@@ -1,0 +1,38 @@
+// READ-2: a hand on a built page whose clock runs only while a command runs. node hand.mjs <dist> <out> <port> [u|s]; then: curl --data '<cmds>' 127.0.0.1:<port>
+// w500 wait; r500/l500 lean that long; j/jr400/jl400 flick up (leaning) held; k/kr400/kl400 the same with a second flick in the air; d400 drag down; t195,300 tap; b195,700,200 press there (while leaning: B); hr/hl hold a lean on; h0 let go; f flick with the other thumb; s still
+import fs from 'node:fs'; import http from 'node:http'; import path from 'node:path'; import { createRequire } from 'node:module';
+const { chromium } = createRequire('/tmp/claude-0/s/006933365555/scratchpad/wt76/package.json')('playwright');
+const [dist, out, port, shape = 'u'] = process.argv.slice(2), LATE = +(process.argv[10] ?? 200), RAGGED = +(process.argv[11] ?? 0), [W, H] = shape === 's' ? [844, 390] : [390, 844]; fs.mkdirSync(out, { recursive: true });
+const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
+const files = http.createServer((q, r) => { const f = path.join(dist, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html')); if (!fs.existsSync(f)) { r.statusCode = 404; r.end(); return; } r.setHeader('content-type', TYPE[path.extname(f)] ?? 'application/octet-stream'); fs.createReadStream(f).pipe(r); });
+await new Promise((ok) => files.listen(0, '127.0.0.1', ok));
+const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] }), ctx = await browser.newContext({ viewport: { width: W, height: H }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 }), page = await ctx.newPage(), errors = [];
+page.on('pageerror', (e) => errors.push(e.message.slice(0, 200))); const T0 = Date.UTC(2026, 0, 1, 12), sleep = (ms) => new Promise((ok) => setTimeout(ok, ms)), STEP = 17;
+await page.addInitScript(({ upto, easy, dot }) => { const L = localStorage; if (L.getItem('sloth_howto_seen')) return; L.setItem('sloth_howto_seen', '1'); L.setItem('sloth_coach_done', '1'); L.setItem('sloth_difficulty', easy ? 'easy' : 'normal'); L.setItem('sloth_lessons', JSON.stringify(['foe','nostomp','eagle','tough','gap','climb','climbdown','swing','rope','bounce','crumble','moving','water','fruit','heart','cage','idol','power','checkpoint','shrine'])); if (dot) L.setItem('sloth_dot_help', dot); const [W, M] = upto.split('-').map(Number); for (let w = 1; w <= W; w++) { L.setItem(`sloth_story_w${w}`, '1'); L.setItem(`sloth_mid_w${w}`, '1'); for (let m = 1; m <= 10; m++) if (w < W || m < M) L.setItem(`sloth_lvl_${w}-${m}`, JSON.stringify({ completed: true, stars: 2, highScore: 3000, bestTime: 140 })); } }, { upto: process.argv[7] ?? '8-4', easy: process.argv[8] === 'easy', dot: process.argv[9] ?? '' });
+await page.clock.install({ time: T0 }); await page.clock.pauseAt(T0 + 1000); await page.goto(`http://127.0.0.1:${files.address().port}/index.html?${process.argv[6] ?? ''}`);
+for (let i = 0; i < 600; i++) { await page.clock.runFor(34); await sleep(30); if (await page.evaluate(() => ((typeof window.__engine === 'function' ? window.__engine() : window.__toy?.engine?.())?.gameTime ?? 0) > 0.05)) break; }
+
+// READ-2's flying hand for 8-6 after one cold play: it holds; short of height it dives a moment; after a landing it lifts the thumb and presses again. Real touches, LATE ms late, each dive RAGGED ms off at random.
+let now = 0, n = 0, held = false; const cdp = await ctx.newCDPSession(page), log = (m) => { const l = `${(now / 1000).toFixed(1)} ${m}`; console.log(l); fs.appendFileSync(path.join(out, 'run.log'), l + '\n'); }, seen = [];
+const eye = () => page.evaluate(() => { const e = window.__engine(), q = e?.pieces.find((z) => z.kind === 'swoop'), p = e?.player; if (!q) return null; const f = q.f, C = q.crests; return { px: p.x, py: p.y, x: f.x, y: f.y, vx: f.vx, vy: f.vy, mode: f.mode, crest: q.crest, lost: q.lost, woken: q.woken, bumps: q.bumps, done: q.done, on: !!q.taken || f.x > 0, last: C.length - 1, c: C.map((c) => [c.x + (c.flat?.[0] ?? 0), c.x + (c.flat?.[1] ?? 0), c.y, !!c.land]), g: [0, 100, 200, 300].map((d) => q.tops.at(f.x + d)) }; });
+const send = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts }), P = [W * 0.72, H * 0.8]; const thumb = async (on) => { if (on === held) return; held = on; await send(on ? 'touchStart' : 'touchEnd', on ? [{ id: 1, x: P[0], y: P[1] }] : []); };
+let me = null, prev = {}; const tick = async () => { await page.clock.runFor(34); now += 34; me = await eye(); seen.push([now, me]); if (seen.length > 40) seen.shift(); if (Math.floor(now / 250) !== Math.floor((now - 34) / 250)) await page.screenshot({ type: 'jpeg', quality: 70, path: path.join(out, `f${(now / 1000).toFixed(2).padStart(6, '0')}.jpg`) }); if (me && prev && (me.lost !== prev.lost || me.woken !== prev.woken)) log(`lost ${me.lost} woken ${me.woken} at x ${Math.round(me.x)} y ${Math.round(me.y)} crest ${me.crest}`); if (me && prev && me.crest !== prev.crest) log(`crest ${me.crest} of ${me.last}`); prev = me ?? {}; };
+const wait = async (ms) => { for (let t = 0; t < ms; t += 34) await tick(); }, late = () => { for (let i = seen.length - 1; i >= 0; i--) if (seen[i][0] <= now - LATE && seen[i][1]) return seen[i][1]; return me; };
+await wait(4600); await send('touchStart', [{ id: 9, x: W * 0.25, y: H * 0.8 }]); await tick(); await send('touchMove', [{ id: 9, x: W * 0.25 + 44, y: H * 0.8 }]); const x0 = me?.px; for (let i = 0; i < 160; i++) { await tick(); if (i > 20 && Math.abs(me.px - x0) > 885) break; } await send('touchEnd', []); await wait(700);
+log(`leaf in hand? player ${Math.round(me.px)},${Math.round(me.py)} flight ${Math.round(me.x)},${Math.round(me.y)} ${me.mode}`);
+let misses = 0, prevMode = ''; const rnd = () => (Math.random() - 0.5) * 2 * RAGGED;
+try { while (!me.done && now < 420000) {
+  const s = late();
+  if (me.mode === 'perch') { await thumb(false); await wait(170); await thumb(true); for (let i = 0; i < 12 && me.mode === 'perch'; i++) await tick(); await wait(300); continue; }
+  if (!/air|fly|glide|fold|open|hold|fall|dive/.test(me.mode) && me.mode !== prevMode) log('mode ' + me.mode); prevMode = me.mode;
+  if (!held) { await thumb(true); await wait(200); continue; }
+  const N = s.c.findIndex((c) => c[1] > s.x + 20), c = s.c[N]; if (!c) { await tick(); continue; }
+  const inside = s.x > c[0] - 10, need = (Math.max(0, c[0] - s.x) / 170) * 95, spare = c[2] - 34 - (s.y + need), over = s.g[0] - s.y, ahead = Math.min(s.g[1], s.g[2]) - s.y;
+  if (N === s.last && c[3]) { const mid = (c[0] + c[1]) / 2, dx = mid - s.x; if (dx < 95 && over > 220) { await thumb(false); await wait(260); await thumb(true); await wait(300); } else await tick(); continue; }
+  // over a gap, sinking, short of height, and room under him: a dive, as long as he is short
+  if (!inside && s.vy > 20 && over > 240 && ahead > 130 && (spare < 25)) { const d = Math.min(560, Math.max(330, 330 + Math.min(230, over - 300) * 0.6)) + rnd(); await thumb(false); await wait(d); await thumb(true); await wait(500); continue; }
+  await tick();
+}
+log(`DONE lost ${me.lost} woken ${me.woken} bumps ${me.bumps}`); await thumb(false); await wait(5500); await send('touchStart', [{ id: 9, x: W * 0.25, y: H * 0.8 }]); await tick(); await send('touchMove', [{ id: 9, x: W * 0.25 + 44, y: H * 0.8 }]); await wait(3800); await send('touchEnd', []); await wait(11000);
+} catch (e) { log('ERR ' + e.message.slice(0, 200)); }
+log(`end: lost ${me?.lost} crest ${me?.crest}`); await browser.close(); process.exit(0);
