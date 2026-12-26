@@ -234,3 +234,12 @@ How I played, for all of today: as yesterday, the built page in a browser, the c
   2. **At the second wall, half the picture is black rock,** and I don't see how high it is or that a jaguar lies on top.
 - Small: "Touch the door!" hangs beside the door, not over it.
 - Not put back once; no page errors.
+
+## 9-2, two new chimneys, at 91587f36b (cold; 1:38 to 1:41 PM; upright, Normal; nothing of the builder's read)
+**What do I think the smoke on the floor means, and where do I build next?** "Here it gets through. Stand in it." On the RIGHT, under the door. Understood at the first glance. My smoke ring went up beside me, came down on the other side straight through the ceiling, left a ring up there and lay down as a ring on the floor. (`92-2-two-new-chimneys.jpg`, left)
+- **"Where? Ask up there": NOT YET.** The question is good, the answer is clear, but **I can't act on it.** I'm standing in my own draft. At the first step to the right it throws me up, twice out of twice, and I land on the TOP floor on the right. From there I can't build from below, it gets hot, I fan myself, and going left the draft carries me up again. After some 20 s the level built the right chimney by itself. So I never built it, though I'd known where for all that time.
+  - What would make it a yes: a draft that leads against solid stone gives out after one bump. Or the first step out of it carries me sideways, not up.
+  - The marks fade after about 13 s, just while I'm stuck up there.
+- **"Down to go up": YES.** Light falls through the one cracked plate, a post stands in my way. Up on the left, over the post, down through the hole, and I stand in the light; two hops, out. In 15 s, without a word. The title says it exactly. (right picture)
+  - What the blue light in the middle is I don't know. I went through it and nothing happened.
+- The ring on the floor looks like the light patch in the other room. Good: the same sign for the same thing.
