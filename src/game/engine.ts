@@ -4852,7 +4852,7 @@ export class GameEngine {
         this.currentStage.config.timeLimit,
         p.hp / p.maxHp,
         // (where nothing is counted, being here is all of it: a level that ends by itself was asked before its end counted, and 7-8, with no clock either, never gave a third star)
-        objType === 'boss_lair' ? (bossDefeated ? 1 : 0) : isQuotaType || this.mc ? currentProgress / Math.max(1, this.currentStage.config.targetCount) : 1,
+        objType === 'boss_lair' ? (bossDefeated ? 1 : 0) : this.pieces.some((q) => q.star === false) ? 0 /* (StagePiece.star) */ : isQuotaType || this.mc ? currentProgress / Math.max(1, this.currentStage.config.targetCount) : 1,
         this.statLivesLost
       );
 
@@ -5062,6 +5062,7 @@ export class GameEngine {
     sound.setIntensity(Math.min(1, v));
     sound.setLowHealth(this.lives <= 1 && p.hp <= 1);
     sound.setMusicState(this.musicState(near));
+    sound.lullaby(!!this.pieceMusic()?.lullaby);
   }
 
   /**
@@ -5074,6 +5075,7 @@ export class GameEngine {
    *   boss    the fight's phase, 1 to 3 (0 when there is none, or it has fallen)
    */
   private musicState(near: number) {
+    const full = this.pieceMusic()?.full ?? null;
     const p = this.player;
     const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
     let danger = clamp01((300 - near) / 120);
@@ -5081,12 +5083,15 @@ export class GameEngine {
     const boss = this.boss && !this.boss.defeated ? Math.max(1, Math.min(3, this.boss.phase)) : 0;
     const exitItem = boss ? undefined : this.collectibles.find((c) => c.type === 'exit_totem' && !c.isLocked);
     // (ENG-W5H: and in a moonflower's light the piece fills in the same way, as far as the stare has him: w5Moon.ts)
-    const exit = Math.max(exitItem ? clamp01((900 - Math.abs(exitItem.x - p.x)) / 500) : 0, this.w5?.stare ?? 0);
+    // (a piece that has a say in it has no way out to swell towards)
+    const exit = full !== null ? 0 : Math.max(exitItem ? clamp01((900 - Math.abs(exitItem.x - p.x)) / 500) : 0, this.w5?.stare ?? 0);
     const room = this.kit?.inRoom ?? -1;
     const puzzle = room >= 0 && !this.kit!.solved(room) ? 1 : 0;
     // (a hum stage: the band's layers, and the recorded piece rests: adaptive.ts humBand)
-    return { danger: boss ? 0 : danger, dark: this.darkShow, exit, puzzle, boss, band: this.humMusic ? this.humMusic.layers : null };
+    return { danger: boss ? 0 : danger, dark: this.darkShow, exit, puzzle, boss, band: this.humMusic ? this.humMusic.layers : null, full };
   }
+  /** a piece of the stage has a say in how full the music is (StagePiece.music) */
+  private pieceMusic() { for (const q of this.pieces) { const m = q.music?.(); if (m) return m; } return null; }
 
   // ===========================================================================================
   // The boss fight (rules live in bossAI.ts and bossDefs.ts; this is the part that touches the world)
@@ -8707,6 +8712,8 @@ export class GameEngine {
   private readonly wantPartSeen = new WeakMap<object, string>();
   /** the want kit's boxes Dot's card keeps clear of (guideView: GuideView.wants), refilled in place */
   private readonly guideWants: Box[] = [];
+  /** whom he must see through the HUD (StagePiece.mustSee), refilled in place */
+  private readonly mustSee: Box[] = [];
   /** the guide's keep-outs when a shelter joins the wants' (guideView), refilled in place */
   private readonly guideKeep: Box[] = [];
   /** (GuideView.dangers, filled in place) */
@@ -9674,7 +9681,7 @@ export class GameEngine {
     const cfg = this.currentStage.config;
     out.live = !this.isGameOver;
     out.flight = !!this.dotRun;
-    out.dotOut = !!this.w4?.dotOut() || !!this.w5?.rude?.dotOut() || !!this.basket?.dotOut(); // (ENG-W5G: or at a ribbon; ENG-W6BASKET: or in a basket with him)
+    out.dotOut = !!this.w4?.dotOut() || !!this.w5?.rude?.dotOut() || this.pieces.some((q) => q.dotOut?.()); // (ENG-W5G: or at a ribbon; ENG-W6BASKET: or in a basket with him; ENG-W6LIGHTS: or over his bed)
     out.dotAway = dotOffBy(this.currentStage, p.x);
     out.slide = !!this.slideRun?.sliding;
     out.lostWatch = !!this.currentStage.lostPlaces?.length || this.pieces.some((q) => q.helps);
@@ -9744,6 +9751,7 @@ export class GameEngine {
     const keep = this.guideKeep;
     keep.length = 0;
     if (this.pieces.length) piecesGuideWants(this.pieces, keep);
+    this.mustSee.length = 0; for (const q of this.pieces) q.mustSee?.(this.mustSee); out.mustSee = this.mustSee;
     this.w5?.feast?.guideWants(this.player, keep); // (ENG-W5D: the jellies he is coming down on)
     if (shelter || keep.length) {
       for (const b of wantsOut) keep.push(b);

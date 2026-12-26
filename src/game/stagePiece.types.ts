@@ -309,6 +309,8 @@ export interface StagePiece {
   /** the boxes (world px) of what this piece shows that the stage is ABOUT right now (4-2's feather while it drifts): pushed onto `out`,
    *  they join Dot's `must` set (GuideView.wants, dotGuidePerch.ts placeBubble), so her card never covers them (ENG-CAM39 job 15) */
   guideWants?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
+  /** the boxes (world px) of whom he must SEE now, wherever they are: the goal's sign, where it hangs over one, goes all but away till it is past (hud/seeThrough.ts; the hearts, the lives and the Menu stay). ENG-W6LIGHTS */
+  mustSee?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
   /** the boxes (world px) of what this piece has LIVE now that may cost him, and its warning (GuideView.dangers): no card is put on one, and one that comes
    *  under a card moves it (rings on the water and what comes up in them, pieces/ringsPiece.ts, ENG-W6A) */
   /**
@@ -328,8 +330,18 @@ export interface StagePiece {
   readonly noStrands?: true;
   /** on a stage that ends by itself (GeneratedStage.endsSelf): it ends now, where he stands. The engine then does all that a touched door does */
   ends?(): boolean;
+  /**
+   * HOW FULL THE MUSIC IS while this piece has a say in it, asked again and again: `full` 1 as ever, less and it gets thinner (the drums go, then the figures, the bass, the chords), 0 the tune alone
+   * (adaptive.ts); `lullaby`: the stage's piece gives way to Meeca's lullaby. null: nothing to say. Said no more, or the stage left or begun again, and the whole music is back (ENG-W6LIGHTS)
+   */
+  music?(): { full: number; lullaby?: boolean } | null;
+  /** WHAT THE THIRD STAR IS FOR on a level with no clock behind it (stagePlan.ts StageSpec.untimed): has he done it? Something the level can give, asked as it ends. A piece that has nothing of the kind
+   *  leaves it out (ENG-W6MUD, the lead 12-25) */
+  readonly star?: boolean;
   /** the level's own ending is playing: the HUD steps aside (hearts, sign, all of it) till it is over */
   ending?(): boolean;
+  /** Dot is out in the stage itself, drawn by this piece: no second one by him (GuideView.dotOut) */
+  dotOut?(): boolean;
   /** how far he is, 0 to 1, for the bar at the top, where his place cannot say it (halls one beside the other, entered by doors); unset: the travel mode's */
   far?(): number;
   /** he has reached the open exit (the door's own moment begins): a piece's exit moment starts here */

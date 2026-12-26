@@ -21,6 +21,7 @@ import { giftAt } from './sleepwalk.ts';
 import { onChairToy } from './direct/chairsToy.ts';
 import { SLEEP_TOY, sleepPainted } from './direct/sleepwalkHarness.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
+import { PETAL, type NightTreeLaid } from './pieces/nightTreePiece.ts';
 
 // (the game's stages, as a browser builds them: protoStage.ts protoStageEnabled reads `location`)
 const g = globalThis as { location?: unknown };
@@ -64,7 +65,9 @@ test('the rules themselves: a crowded screen, a row and a petal below a jump are
 
 /**
  * The petals he meets on his way, also those a level's own pieces hold and the stage's list has not: what lay in the rock of a hall that falls where he dug, where it comes out (dugView.ts); a Golem's hall's
- * own (hall.ts HallRow: hanging there, over the piece he comes in on, or the slalom of its rides: in the middle of each shaft); the petals of Matt's slide, all down the chute (its stretch in the level's x)
+ * own (hall.ts HallRow: hanging there, over the piece he comes in on, or the slalom of its rides: in the middle of each shaft); the petals of Matt's slide, all down the chute (its stretch in the level's x); those of 8-8's
+ * trees, which hop out of a hollow as somebody is in bed there: a hollow holds one, or two of one cap, so with more beds to fill than one side has hollows the other side has a petal, whoever goes where. Only what is
+ * sure counts (played: directLevel88.test.ts)
  */
 function met(st: GeneratedStage): Array<{ x: number; y: number; late?: boolean }> {
   const s = dugView(st), out: Array<{ x: number; y: number; late?: boolean }> = s.collectibles.filter((c) => isPetal(c, s));
@@ -74,6 +77,9 @@ function met(st: GeneratedStage): Array<{ x: number; y: number; late?: boolean }
   }
   // (and what comes down on to him once all of the little ones are over: on the way home and up, never before; only what the stage has really laid there)
   for (const r of [s.sleepwalk, s.sleepwalk?.ground?.up]) for (const k of r?.gifts ?? []) { const at = giftAt(r!.gaps[k]); if (s.collectibles.some((c) => c.type === 'flower' && c.hidden && c.x === at.x && c.y === at.y)) out.push({ ...at, late: true }); }
+  for (let q = (s as { nightTree?: NightTreeLaid }).nightTree; q; q = q.next) for (const end of [-1, 1] as const) {
+    if (q.row.beasts.filter((b) => !b.twin).length > q.row.hollows.filter((h) => h.end !== end).length) out.push({ x: end < 0 ? q.row.x + PETAL.far : q.row.x + q.row.w - PETAL.far, y: q.row.floor });
+  }
   const slide = (s as { proto?: { slide?: SlideStage } }).proto?.slide;
   if (slide?.normal.petals.length) for (let x = slide.breaks.x0; x <= slide.outAt.x; x += 100) out.push({ x, y: slide.breaks.y });
   return out;
@@ -114,4 +120,9 @@ test('out and back: the level that walks home again keeps the rule along its who
     const only = (keep: (c: (typeof all)[number]) => boolean): GeneratedStage => ({ ...st, collectibles: all.filter(keep) }); assert.equal(roadFaults(only(() => false)).length, 1); assert.ok(roadFaults(only((c) => !c.hidden)).length > 0, 'the way home is bare'); assert.ok(roadFaults(only((c) => !!c.hidden)).length > 0, 'the way out is bare');
     assert.equal(roadFaults({ ...only(() => false), sleepwalk: undefined }).length, 1, 'any stage like it, whatever it is made of'); assert.ok(roadGaps(roadOf(st), met(st), 0).every(([a, b]) => b - a <= SPREAD_MAX));
   }
+});
+test('planted: 8-8 with nobody in its trees has no petal on its way, and with its animals one at both ends of every tree but the first', () => {
+  const st = generateStage({ ...levels.find((l) => l.id === '8-8')!, unlocked: true }, 'normal'), bare = (t: NightTreeLaid): NightTreeLaid => ({ ...t, row: { ...t.row, beasts: [] }, ...(t.next ? { next: bare(t.next) } : {}) }), w = (st as { nightTree?: NightTreeLaid }).nightTree!;
+  assert.deepEqual(met({ ...st, nightTree: bare(w) } as typeof st), []); assert.ok(petalGaps(st, []).some(([a, b]) => b - a > 2 * 840 + 400));
+  const two = w.next!, last = two.next!; assert.deepEqual(met(st).map((q) => q.x), [w.row.x + w.row.w - PETAL.far, ...[two, last].flatMap((t) => [t.row.x + PETAL.far, t.row.x + t.row.w - PETAL.far])]);
 });
