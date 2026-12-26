@@ -25,8 +25,8 @@ export function level85Layout(s: Setting): DirectLayout {
     return petals.length ? { ...b, petals } : b;
   });
   const meet = L.moths!.find((m) => m.meets)!, first = L.moths!.find((m) => m.buds.length)!;
-  beats[0] = { ...beats[0], says: [{ x: meet.x - 330, text: GRAB_85, passX: meet.x1 + 40 }] };
-  const i = beats.findIndex((b) => b.x0 <= first.x - 200 && b.x1 > first.x - 200); beats[i] = { ...beats[i], says: [{ x: first.x - 420, text: LIGHT_85, passX: first.x1 + 60 }] };
+  beats[0] = { ...beats[0], says: [{ x: meet.x - 330, text: GRAB_85, teach: true, passX: meet.x1 + 40 }] };
+  const i = beats.findIndex((b) => b.x0 <= first.x - 200 && b.x1 > first.x - 200); beats[i] = { ...beats[i], says: [{ x: first.x - 420, text: LIGHT_85, teach: true, passX: first.x1 + 60 }] };
   return { ...L, beats };
 }
 export const LEVEL_85: DirectLevel = { id: '8-5', layouts: [{ normal: level85Layout('normal'), easy: level85Layout('easy') }] };

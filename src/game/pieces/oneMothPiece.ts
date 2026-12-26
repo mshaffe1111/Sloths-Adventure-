@@ -74,6 +74,14 @@ export class OneMothPiece implements StagePiece {
   }
   places(host: PieceHost): boolean { return this.leg.places(host); }
   respawn() { this.leg.respawn(); }
+  /** a card never lies on her, nor on the light he is to push her on to: the flowers near her, the lamp she makes for (the game itself, 12-26: "Push her onto the light" lay on the light) */
+  guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) {
+    const m = this.her(), r = this.rows[this.at], box = (x: number, y: number, w: number, up: number, down: number) => out.push({ x0: x - w, x1: x + w, y0: y - up, y1: y + down });
+    if (m.mode === 'gone') return;
+    box(m.x, m.y, 84, 62, 56);
+    r.buds.forEach((b, i) => { if (!m.spent[i] && b.x > m.x - 60 && b.x < m.x + 330) box(b.x, b.y, 48, 44, 40); });
+    for (const L of r.lamps ?? []) if (Math.abs(L.x - m.x) < 330) { box(L.x, L.y, 26, 34, 34); if (L.flower) box(L.flower.x, L.flower.y, 48, 44, 40); }
+  }
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean { return this.leg.drawHero(ctx, host); }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     // (the part he is in last: she flies in front of the others' buds)

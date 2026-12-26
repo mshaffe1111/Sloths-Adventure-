@@ -26,10 +26,12 @@ const T0 = Date.UTC(2026, 0, 1, 12), sleep = (ms) => new Promise((ok) => setTime
 await page.clock.install({ time: T0 }); await page.clock.pauseAt(T0 + 1000);
 const game = arg('game', ''), still = (n) => page.screenshot({ path: path.join(out, `${n}.png`) });
 if (game) await page.addInitScript((easy) => { const L = localStorage; L.setItem('sloth_howto_seen', '1'); L.setItem('sloth_coach_done', '1'); L.setItem('sloth_difficulty', easy ? 'easy' : 'normal'); }, has('easy'));
+// (who comes to World 8 has the lessons of seven worlds behind him; `--new`: a phone that has heard none)
 await page.goto(game || arg('url', '') || `http://127.0.0.1:${server.address().port}/index.html`, { timeout: 180000 });
 if (game) {
   for (let i = 0; i < 600 && !(await page.evaluate(() => typeof window.__play === 'function')); i++) { await page.clock.runFor(200); await sleep(300); }
   for (let i = 0; i < 20; i++) { await page.clock.runFor(100); await sleep(50); }
+  if (!has('new')) await page.evaluate(async () => { const m = await import('/src/game/lessons.ts'); for (const id of m.LESSON_IDS) m.markLessonSeen(id); });
   await page.evaluate(() => { window.__play('8-5', 1); window.__toy = { engine: () => { const e = window.__engine; return typeof e === 'function' ? e() : e; } }; });
   // (the goal card, as he sees it; it goes by itself)
   for (let i = 0; i < 14; i++) { await page.clock.runFor(100); await sleep(150); } await still('goal-card');
@@ -54,7 +56,8 @@ let r2 = Number(arg('seed', 1)) * 104729 + 7; const dice = () => (r2 = (Math.imu
 const cdp = await ctx.newCDPSession(page), T = { x: W * 0.5, y: H * 0.74, home: W * 0.5, down: false };
 const send = (type) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: T.x, y: T.y, id: 1 }] });
 let played = 0, shot = 0; const seen = [];
-const wait = async () => { await page.clock.runFor(STEP); played += STEP; const s = await see(); seen.push(s); if (has('shots') && played >= 1000 * Number(arg('from', 0)) && seen.length % Number(arg('every', 9)) === 0 && shot < 170) await page.screenshot({ path: path.join(out, `${String(++shot).padStart(3, '0')}.png`) }); return s; };
+let words = ''; // (`--game`: what is said to him, as it is on the page)
+const wait = async () => { await page.clock.runFor(STEP); played += STEP; const s = await see(); seen.push(s); if (game && seen.length % 6 === 0) { const w = await page.evaluate(() => [...document.querySelectorAll('[class*="dot"],[class*="dg"]')].filter((q) => q.children.length < 8 && q.checkVisibility?.({ opacityProperty: true }) !== false).map((q) => q.textContent.trim()).filter((t) => t.length > 6).sort((a, b) => a.length - b.length)[0] ?? ''); if (w !== words) { words = w; console.log(`${(played / 1000).toFixed(1).padStart(5)} s  SAID '${w}' at ${Math.round(s.x)}`); } } if (has('shots') && played >= 1000 * Number(arg('from', 0)) && seen.length % Number(arg('every', 9)) === 0 && shot < 170) await page.screenshot({ path: path.join(out, `${String(++shot).padStart(3, '0')}.png`) }); return s; };
 const old = () => seen[Math.max(0, seen.length - 1 - Math.round(react / STEP))];
 const lean = async (d) => { if (!T.down) { T.down = true; T.x = T.home; T.y = H * 0.74; await send('touchStart'); await wait(); } const to = T.home + 36 * d; if (Math.abs(T.x - to) > 2) { T.x = to; } T.x += seen.length % 2 ? 0.5 : -0.5; await send('touchMove'); };
 const lift = async () => { if (T.down) { T.down = false; await send('touchEnd'); await wait(); } };
@@ -191,7 +194,7 @@ while (played < limit && !s.done) {
   const b = s.bud, goes = b && (o.mode === 'drop' || o.mode === 'bud') ? b.on * 0.55 : o.mode === 'thrown' ? o.mv * 0.25 : o.mv * (late + 0.15), to = (b && o.mode === 'drop' ? b.x : o.mx) + goes + err - o.x - s.vx * 0.12;
   await lean(to > 14 ? 1 : to < -34 ? -1 : 0); await wait();
 }
-if (game) { await lift(); let card = false; for (let i = 0; i < 200 && !card; i++) { await page.clock.runFor(100); await sleep(60); card = await page.evaluate(() => !!document.querySelector('.clr-hero')); if (i === 25) await still('story'); if (i > 25) await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => /skip scene/i.test(b.textContent))?.click()); } for (let i = 0; i < 60; i++) { await page.clock.runFor(100); await sleep(60); } await still('end-card'); console.log(card ? 'the end card is up: ' + (await page.evaluate(() => document.querySelector('.clr-hero').parentElement.innerText.replace(/\s+/g, ' ').slice(0, 260))) : 'NO END CARD'); await browser.close(); server.close(); process.exit(card && !errors.length ? 0 : 1); }
+if (game) { await lift(); let card = false; for (let i = 0; i < 200 && !card; i++) { await page.clock.runFor(100); await sleep(60); card = await page.evaluate(() => !!document.querySelector('.clr-hero')); if (i === 25) await still('story'); if (i > 25) await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => /skip scene/i.test(b.textContent))?.click()); } for (let i = 0; i < 60; i++) { await page.clock.runFor(100); await sleep(60); } await still('end-card'); console.log(`petals only she brings him to: ${last.petalsGot} (${last.which}); stars ${await page.evaluate(() => document.querySelectorAll('.clr-hero [class*=star].on, .clr-hero [class*=star].lit, .clr-hero [class*=star].got').length)}`); console.log(card ? 'the end card is up: ' + (await page.evaluate(() => document.querySelector('.clr-hero').parentElement.innerText.replace(/\s+/g, ' ').slice(0, 260))) : 'NO END CARD'); await browser.close(); server.close(); process.exit(card && !errors.length ? 0 : 1); }
 s = await see();
 for (; told < s.log.length; told++) console.log(`${(played / 1000).toFixed(1).padStart(5)} s  ${s.log[told].join(' ')}`);
 if (has('small')) { let was = ''; for (const q of seen) { const k = q.acts && !(q.moon >= 0) && !q.home && q.high < 44 ? `${q.mode} ${q.li ? `lamp ${q.li.at}${q.li.dark ? ' dark' : ''} round ${q.li.round === null ? '-' : Math.round(q.li.round / 45) * 45}` : ''}` : ''; if (k && k !== was) console.log(`small: ${q.t.toFixed(1)} s ${q.high.toFixed(0)} px ${k}`); was = k; } }
