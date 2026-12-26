@@ -56,6 +56,8 @@ export type Thing = keyof typeof THING_AT;
 const STONES = new CarvedSheet<keyof typeof STONE_AT>(new URL('../assets/w9/w9-thread-stone.webp', import.meta.url).href, STONE_AT as unknown as Record<keyof typeof STONE_AT, readonly number[]>, 1);
 const THINGS = new CarvedSheet<Thing>(new URL('../assets/w9/w9-thread.webp', import.meta.url).href, THING_AT as unknown as Record<Thing, readonly number[]>, 1);
 const SKY = new URL('../assets/w9/w9quiet-far.webp', import.meta.url).href;
+/** how far across that night its volcano stands */
+const VOLCANO = 0.737;
 let sky: HTMLImageElement | null = null, skyIn = false, worn = false;
 const loadSky = () => { if (!sky && typeof Image !== 'undefined') { const im = (sky = new Image()); trackAtlas(im, SKY, () => { skyIn = true; }, () => { sky = null; }, () => { sky = null; skyIn = false; }); } return skyIn; };
 /** a level begins: in its paint, or gray */
@@ -84,7 +86,7 @@ export function paintTower<R extends Rect>(g: G, v: View, T: TowerIn, floors: re
   shades();
   // (the night: only where it is seen, past the tower's left wall, over its top, and out by the door)
   const wall = T.x0 - 60, out = v.x < wall || v.y < T.top || v.x + v.w > T.x1;
-  if (out && sky && skyIn) { const k = Math.max((v.h * 1.05) / sky.height, (v.w * 0.62) / sky.width), w = sky.width * k; for (let x = v.x - 4 - ((((v.x * 0.06 + w * 0.3) % w) + w) % w); x < v.x + v.w; x += w) g.drawImage(sky, x, v.y - 6, w + 1, sky.height * k); }
+  if (out && sky && skyIn) { const k = Math.max((v.h * 1.05) / sky.height, (v.w * 0.62) / sky.width), w = sky.width * k, /* (the volcano stands in the picture as he sets out, both ways up) */ off = (v.x - 40) * 0.2 + w * VOLCANO - v.w * (v.h > v.w ? 0.68 : 0.5); for (let x = v.x - 4 - (((off % w) + w) % w); x < v.x + v.w; x += w) g.drawImage(sky, x, v.y - 6, w + 1, sky.height * k); }
   tiles(g, 'wall', v, wall, T.top, T.x1, T.foot, T.x0 - 14, T.foot - 26);
   if (aside) { const y = Math.max(T.top, v.y - 2), h = Math.min(T.foot, v.y + v.h + 2) - y; if (h > 0) { g.drawImage(aside, T.x0, y, 74, h); g.save(); g.translate(T.x1, 0); g.scale(-1, 1); g.drawImage(aside, 0, y, 74, h); g.restore(); } }
   const seen = floors.filter((q) => !hidden(q) && q.x < v.x + v.w && q.x + q.width > v.x && q.y < v.y + v.h + 4 && q.y + q.height > v.y - 60);
