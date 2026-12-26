@@ -18,7 +18,9 @@ export const DREAM_SHEET = new CarvedSheet<Part>(new URL('../../assets/w8/blooms
 export const HIM_SHEET = new CarvedSheet<keyof typeof HIM_AT>(new URL('../../assets/w8/giant.webp', import.meta.url).href, HIM_AT as unknown as Record<keyof typeof HIM_AT, readonly number[]>, 1);
 /** HE HIMSELF, ASLEEP, AS BIG AS A HILL, painted strand by strand at his full size, the places to stand folds of his own fur (ART-W6: reference/art/w8-mountain/mountain.py); the px in it are from his top left */
 export const MOUNTAIN = new CarvedSheet<keyof typeof MT_AT>(new URL('../../assets/w8/mountain.webp', import.meta.url).href, MT_AT as unknown as Record<keyof typeof MT_AT, readonly number[]>, 1);
-const FAR = new URL('../../assets/backdrops/w8night-far.webp', import.meta.url).href, MID = new URL('../../assets/backdrops/w8night-mid.webp', import.meta.url).href;
+/** THE MOON COMES UP over the old jungle (reference/art/w8-blooms/moonrise.py): the night is this level's own. `MOON`: how far across the picture it stands */
+const MOON = 0.336;
+const FAR = new URL('../../assets/backdrops/w8rise-far.webp', import.meta.url).href, MID = new URL('../../assets/backdrops/w8rise-mid.webp', import.meta.url).href;
 const pics = new Map<string, { im: HTMLImageElement; ok: boolean }>();
 const pic = (url: string): HTMLImageElement | null => {
   if (typeof Image === 'undefined') return null;
@@ -76,7 +78,8 @@ export function sky(c: G, v: View, t: number, side: Side, ground: number) {
     return;
   }
   const f = pic(FAR), m = pic(MID); if (!f || !m) return;
-  const k = Math.max((v.h * 1.06) / f.height, 0.55), w = f.width * k; for (let x = v.x - 40 - mod(v.x * 0.08 + w * 0.2, w); x < v.x + v.w + 40; x += w) c.drawImage(f, x, v.y - 20, w + 1, f.height * k);
+  // (so wide that there is never a second moon in the picture; and as the level begins the one there is stands before him, both ways up: ART-W6)
+  const k = Math.max((v.h * 1.06) / f.height, v.w / 0.84 / f.width), w = f.width * k; for (let x = v.x - 40 - mod(v.x * 0.06 + w * MOON - v.w * 0.6 - 40, w); x < v.x + v.w + 40; x += w) c.drawImage(f, x, v.y - 20, w + 1, f.height * k);
   // (the wood in between sinks away as he climbs)
   const j = Math.min(0.62, (v.h * 0.85) / m.height), mw = m.width * j, mh = m.height * j, y = v.y + v.h - mh + 30 + Math.max(0, ground - v.y - v.h) * 0.16;
   if (y < v.y + v.h) for (let x = v.x - 40 - mod(v.x * 0.2, mw); x < v.x + v.w + 40; x += mw) c.drawImage(m, 0, 4, m.width, m.height - 4, x, y, mw + 1, mh);
