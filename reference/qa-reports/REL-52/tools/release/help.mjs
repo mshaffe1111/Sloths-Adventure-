@@ -3,9 +3,10 @@ import { createRequire } from 'node:module';
 const { chromium } = createRequire('/home/user/Sloths-Adventure-/tools/perf/')('playwright'); const [port, id, slow = '1', n = '3'] = process.argv.slice(2); let seen = 0;
 const b = await chromium.launch();
 for (let k = 0; k < +n; k++) {
-  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true, serviceWorkers: 'block' }), p = await ctx.newPage(), errs = []; p.setDefaultTimeout(120000); p.on('pageerror', (e) => errs.push(e.message.slice(0, 100)));
+  const ctx = await b.newContext({ viewport: process.env.SIDE ? { width: 844, height: 390 } : { width: 390, height: 844 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true, serviceWorkers: 'block' }), p = await ctx.newPage(), errs = []; p.setDefaultTimeout(120000); p.on('pageerror', (e) => errs.push(e.message.slice(0, 100)));
   await p.addInitScript((NR) => { window.__noRule = NR === '1'; const all = []; Object.defineProperty(window, '__engine', { configurable: true, get: () => all.filter((e) => e.currentStage).pop() ?? all[all.length - 1], set: (e) => { all.push(e); } }); }, process.env.NORULE ?? '');
   await p.goto(`http://127.0.0.1:${port}/?lessons=off`); await p.evaluate(() => { localStorage.setItem('sloth_howto_seen', '1'); localStorage.setItem('sloth_coach_done', '1'); });
+  if (process.env.HELP) await p.evaluate((h) => localStorage.setItem('sloth_dot_help', h), process.env.HELP);
   await p.goto(`http://127.0.0.1:${port}/?lessons=off&layout=0&autostart=1&level=${id}`);
   for (let i = 0; i < 90; i++) { if (await p.evaluate(() => !!window.__engine?.currentStage && document.documentElement.dataset.hud === 'vine' && document.documentElement.dataset.hudCard !== '1')) break; if (await p.evaluate(() => !!document.querySelector('.sp-next'))) await p.keyboard.press('Escape'); await p.waitForTimeout(400); }
   await p.waitForTimeout(1500); if (await p.evaluate(() => window.__engine.isPaused)) { await p.locator('button:has-text("Resume")').first().click(); } await p.waitForTimeout(2500); const cdp = await ctx.newCDPSession(p); if (+slow > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: +slow });
