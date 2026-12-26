@@ -42,5 +42,5 @@ Cause as I read it: "Tips" says only lines marked as the first of their kind (do
 
 ## How far to trust this
 
-The clock stood while I thought. Lost: sideways one fall, upright one dark on purpose and some falls when my hand ran on blindly after a loss; none of them the level's fault. No heart lost. Easy not played. No sound, no frame rate judged. No game file changed.
+The clock stood while I thought. Lost: sideways a fall or two, upright one dark on purpose and several falls, all where my hand ran on blindly; none of them the level's fault. No heart lost. Easy not played. No sound, no frame rate judged. No game file changed.
 plays/: every move, both hands.
