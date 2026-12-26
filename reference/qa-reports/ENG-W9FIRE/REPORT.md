@@ -167,3 +167,36 @@ Full suite, lock, drawcheck, clipcheck, chunkcheck, artcheck; a real phone; any 
 
 ## Learned
 A creature a child should know again must be the only one of its kind in the picture, and its face must be in the picture as it arrives, upright too. A thumb on the built page loses more than the same thumb headless (4 hearts against 2): a mercy is counted there.
+
+# 9-4 in paint, ready for a page (Sat 12-26, 3:00 PM ET)
+Page: `--toy w94p`. ART-W6's abaaea33e is merged in; the night has their red-brown and my long soft fade over the hills. Pictures 94-14, 94-15.
+
+**The one who never dodges** was the level, not the paint: 199 s on Normal and 241 s on Easy without it. Now the next coal leaps over him after two misses at a lamp, not three; who was helped so at two lamps running is helped after one, till he does one himself; the light that goes first shows its thing twice, not three times; a coal that lit nothing no longer flies far off before the next comes. At the very first lamp it stays three: a hit costs nothing there, and the child's thumb learns the hop on the third.
+
+**Found by the draw check, mine, mended:** in paint, sideways, the first picture threw if it was drawn before anything had moved (the height of the dark was no number yet), and every picture after it stood askew for the rest of the level. The toy page moves first, so no play there showed it; the real game would have. `fireDraw.test.ts` draws all my pieces on 9-3, 9-4 and 9-4 in paint, from the first picture to the door, on a canvas that minds a number that is none; planted fault caught.
+**And:** at the five lamps, sideways, 53 pictures a frame were shrunk more than 2.5 times (32 are allowed). Small lamps are drawn from a copy of the sheet half as big: 12.
+
+| 9-4 in paint, by me, on this build | Result |
+|---|---|
+| tsc; generalitycheck; artcheck | 0 errors; PASS; PASS |
+| fireLine, tapCoal, pieceSounds, ciTests; fireDraw | 41; 2 pass |
+| drawcheck, ten places, one at each lamp and the mat, both ways up | PASS: at most 6.8 screens drawn a frame (7.5 allowed), 245 pictures (400) |
+| Bots, all five, Normal and Easy; the search player (lampRoadReach) | 18 of 18, 132 to 202 s, one hit; 4 pass |
+| Built page | see the table below |
+
+Built page, both ways up:
+| Thumb | Normal, upright / sideways | Easy, upright / sideways |
+|---|---|---|
+| child's | 122.9 / 124.0 s | 125.5 / 128.6 s |
+| late | 135.5 / 135.5 s * | 141.3 s * / 141.2 s |
+| never dodges | 159.2 / 158.0 s | 168.1 s * / 169.2 s |
+
+\* on 922a68b50, before the two mends in the drawing; the rules are the same. One heart lost in all: the child's thumb sideways on Normal, at x 4310, both times. Longest still thumb 3.9 s for the child's and the late one; the one who never dodges holds right against the edge of the dark up to 8.0 s.
+One of the plays on 922a68b50 (child, upright, Easy) ended without a word; played again twice, and once on this build, it won.
+
+The draw check sets him down where every lamp before him is cold and counts a black picture: a PASS there says nothing. With `PERF_BOOT=/tools/engine/lampsboot.ts` the lamps behind him burn; `PERF_SPOT_AT` names the places.
+
+**Not checked:** a real phone; sounds by ear; the full suite, the lock, clipcheck, chunkcheck. 9-4 is in no world's list yet (`direct/world9.ts`).
+
+## Learned
+A picture may be drawn before the first step: no number a piece draws with may start as none. And look at what a check measured before believing its PASS: 0.02 screens a frame was the whole story.

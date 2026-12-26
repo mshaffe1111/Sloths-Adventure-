@@ -2,7 +2,7 @@
  * pieces/lampRoadPiece — THE LAMPS HE LIGHTS BY LETTING THE FIRE PAST HIM on the piece hook (lampRoad.ts has the rules; its coals are fireLine.ts's, run by `Fires`; ENG-W9FIRE). What is lit stays lit, a lost
  * life and all. It holds him at the end of the light (never a step into the dark), and paints the dark. It names no stage.
  */
-import { inEmber, paintPosts, paintLamp, paintStep, paintWick, wearEmber } from '../emberPaint.ts';
+import { emberDots, inEmber, paintPosts, paintLamp, paintStep, paintWick, wearEmber } from '../emberPaint.ts';
 import { sound } from '../audio.ts';
 import { drawEmber, drawGlow } from '../emberArt.ts';
 import { catches, lightEnd, SHOW, showing, stepPlay, litAt, newStand, ROAD, standNow, staysLit, stepStand, type Did, type Lamp, type LampRoadRow, type LampStand, type StandRun } from '../lampRoad.ts';
@@ -71,7 +71,7 @@ export class LampRoadPiece implements StagePiece {
   private keeps: { until: number; box: Parameters<PieceHost['frame']>[0] } | null = null;
   private looked = false;
   constructor(readonly row: LampRoadRow) {
-    this.runs = row.stands.map(newStand);
+    this.runs = row.stands.map(newStand); this.darkY = row.stands[0].floor; // (from the first picture on: one may be drawn before anything has moved)
     this.meetLit = (row.meets ?? []).map(() => -1); this.sent = this.meetLit.map(() => false);
     this.shownEnd = lightEnd(row, this.runs);
     this.fires = new Fires((q, what, host) => this.fire(q, what, host));
@@ -169,7 +169,7 @@ export class LampRoadPiece implements StagePiece {
     // (the light has gone on: the picture stays a moment on the lamp that burns now)
     if (this.keeps && this.t < this.keeps.until) host.frame(this.keeps.box);
     for (let i = this.petals.length - 1; i >= 0; i--) { const q = this.petals[i], tx = p.x, ty = p.y - 46; if ((q.t += dt) < 0) continue; const k = Math.min(1, dt * (2 + q.t * 9)); q.x += (tx - q.x) * k; q.y += (ty - q.y) * k - (q.t < 0.25 ? 260 * dt : 0); if (q.t > 0.4 && Math.hypot(tx - q.x, ty - q.y) < 26) { host.petal?.(q.x, q.y); this.petals.splice(i, 1); } }
-    { const y = (n ?? { s: this.row.stands[this.row.stands.length - 1] }).s.floor; this.darkY = Number.isFinite(this.darkY) ? this.darkY + (y - this.darkY) * Math.min(1, dt * 3) : y; }
+    { const y = (n ?? { s: this.row.stands[this.row.stands.length - 1] }).s.floor; this.darkY += (y - this.darkY) * Math.min(1, dt * 3); }
     this.fires.step(dt, host);
     this.atEdge(dt, host);
     this.wicks(host);
@@ -238,7 +238,7 @@ export class LampRoadPiece implements StagePiece {
   respawn() { this.fires.clear(); this.met.clear(); this.meetLit.forEach((a, i) => { this.sent[i] = a >= 0; }); this.up = true; this.stood = NaN; const n = this.now; if (n) { this.keeps = null; Object.assign(n.r.play, { i: 0, phase: 'shows', t: -1, thrown: false }); n.r.since = -1; n.r.acts.length = n.r.queue.length = 0; } }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
-    const v = host.view, x1 = v.x + v.w, y1 = v.y + v.h;
+    const v = host.view, x1 = v.x + v.w, y1 = v.y + v.h; if (inEmber()) emberDots(ctx.getTransform().a);
     if (layer === 'world') {
       const last = this.lastLit();
       if (inEmber()) { ctx.fillStyle = `rgba(16, 6, 14, ${(0.5 - 0.24 * last).toFixed(3)})`; ctx.fillRect(v.x - 20, v.y - 20, v.w + 40, v.h + 40); } // (the night lies over the wood and the road; the lamps take it off again, and the last one most of it)
@@ -306,7 +306,7 @@ export class LampRoadPiece implements StagePiece {
   private ahead(): Array<{ x: number; y: number; floor: number }> { return (this.posts ??= this.row.stands.flatMap((s) => [...s.lamps].reverse().map((l) => ({ x: l.x, y: s.floor - l.up, floor: s.floor })).sort((a, b) => a.x - b.x))); }
   private posts?: Array<{ x: number; y: number; floor: number }>;
   /** the road the dark lies on now, as drawn (it glides from one height to the next) */
-  private darkY = NaN;
+  private darkY: number;
   private readonly pools = new Map<number, Array<{ x: number; y: number; r: number; k: number }>>();
   private pool(ctx: CanvasRenderingContext2D, i: number, s: LampStand, next: number, on: number, host: PieceHost) {
     let q = this.pools.get(i);
