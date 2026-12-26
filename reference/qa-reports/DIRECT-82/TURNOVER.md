@@ -1,46 +1,41 @@
-# Turnover: 8-2 "Night Blooms" (DIRECT-65, Fri 12-25, 5:42 PM ET)
+# Turnover: 8-2 "Night Blooms" (DIRECT-65, Sat 12-26, 3:24 PM ET)
 
-**No person has played it.** Every play below was by my scripted thumb (0.3 s slow), on this machine.
+**No child has played it, and no phone has shown it.** The lead played 5fd08ed06 whole by touch, both ways up (136 s, 142 s, no fall); READ-2 read it cold and says YES to f16f2f3f7.
 
-## What to join
-- Branch `t-direct-65`. **The last hash of the game: 1056cce0963b00f4e5d6418ff761e225da769411.** What comes after it there: tests that named the old 8-2, this note and the tools beside it. **Join the branch's last hash.**
-- In it: main 0.10.25 (f4ea3b3b5), World 8's list (9720453e4), ENG-W6MUD's stars (e823ab22f), ART-W6's mountain (1de4dbfde).
-- 8-2's place in the game alone: a61012fee. The two paint commits after the full tests' hash: 25e565017 (the stems) and 1056cce09 (the line across the bark).
-- LEAVE OUT, when World 8 is joined: 8-9's piece and what hangs on it (woodVoice.ts, its piece, test and harness): ENG-W6BASKET's count. The boss toy is 8-73 there, not 8-70.
-- In `inputEngine.ts` `resting.see(...)` stands first in `countTouches`; a test in restingFinger.test.ts goes red if anything returns before it.
-- gen2/curate.test.ts and gen2/doubleTaught.test.ts want at least three World 8 stages still rolled: in the tree with all nine they need another answer.
+## The hash
+**f16f2f3f7a0ed6f899d3bdbe5057c599cf31419f** on `t-direct-65`, joined by ENG-W6MUD for tonight's second release. It stands on the release head b92343b8d; in it ENG-W5F's second flick (9c3c3ad33) and ART-W6's sky (0a1532f49). What comes after it on the branch is notes only.
 
-## What is green, and where
-**On 1056cce09 (the last hash of the game):** tsc; generalitycheck; artcheck; drawcheck for 8-2 alone, in the real game, both ways up (5.6 screens a frame at the most, limit 7.5; 0 gradients); 225 of 225 art and hero tests; dream, dreamCheck, directLevel82, monarch, fonts, pieceSounds, ciTests; finds and flowerReach.
-
-**The full list, on 61d827919 (before the two paint commits): NOT THROUGH, and stopped.** My two-hour limit for one background command ended it at 6:29 PM. 1,818 tests passed; the last file it reported is src/game/gen2/worlds/w3Tower.test.ts, about number 290 of the 969 files of its first part. **Most of src/game from g to z has no result on this hash, nor on a8ba60895**, and the second part (344 files: audio, src/game a to f) did not start; on a8ba60895 that part gave 3,277 passed and four red, mended since.
-Tomorrow: run it in pieces of under two hours, the slow src/game/gen2 files (222 of them, most of the time) apart from the rest, on the last hash.
-
-**Red in it, all of them tests that named the old rolled 8-2, none about the level:**
-| Test | What I did (this hash, after 1056cce09; tests only) |
+## New since yesterday
+| What | Why |
 |---|---|
-| gen2/w8Game, the list of rolled stages | asks those not laid by hand, as w6Game does. Green |
-| gen2/walkedPath D | its sample is another World 8 stage still rolled. Green |
-| gen2/worlds/w8, the gates of each stage | only those still rolled. Green |
-| rootCreep, ropeCatch (six tests) | they borrow a stage as an empty stand: another one now. Green |
-| petals, two screens without a petal | 8-2 is no longer let off. Green, and stricter |
-| **gen2/worlds/w8Fair (the whole file)** | **RED, and left red: it needs the lead's ruling.** Its three tests are fairness rules of the old rolled 8-2 (fungus stairs, one seed). World 7's such files were taken out when its levels got their places (5365910268). 8-5 still has fungus steps, so the first test could go on there till 8-5 is laid |
+| A low bough under each of the first two flowers, in the world he comes back to | Who let go once more, as he had just been told, fell into the mist: 4.5 tries a play, now 0.4 (ENG-BOTS2's child thumb) |
+| A second flick leaves him in the flower: 0.75 s, on Easy 1.15 s | On Easy it threw him off 8 times a play, now about once |
+| THE WALK before the tree: one sleep, one waking (2,590 px, two flowers) | A quick hand came through in 114 s; two minutes is the least. Now 121 s Normal, 128 s Easy |
+| Ten flags where there were four; 22 petals, the third star at 17 | A flag every 2,300 px at the most (levels.test.ts) |
+| The moon over the jungle, more stars each time he wakes | ART-W6; the lead's pick over my own sky |
+| He falls asleep far from the tapir: it comes in from behind, over the edge of the picture | It was left behind on the walk |
+| READ-2's finds: the blind log end, the flower that seemed dead, the tapir's face, its turning about, its going off to its bed, the cuts in long logs, Dot's card, the clouds under the giant, the goal's sign off his eye | Each has a test, but the pictures |
 
-(`R-165.312` shows as "not ok" and is a known TODO, not a failure.)
-I searched every test that names '8-2' and ran each; one that takes 8-2 out of a list by some other way could still turn up. Known list in /src: `grep -rnE "'8-2'" src --include=*.test.ts`.
+`the-last-day.jpg` shows six of these places, both ways up.
 
-## What is not checked
-A phone, a real thumb, the sounds by ear, the slow gates for the whole game (drawcheck was asked for 8-2 alone; clipcheck and paintcheck not at all), the new pictures in the master catalog, a whole play by touch since a8ba60895 (after it only the level check and paint changed).
+## Green on f16f2f3f7
+tsc; 104 tests of 8-2 and its neighbours; finds; flowerReach; generality; artcheck; paintcheck for 8-2 (32 builds); drawcheck for 8-2, both ways up. Dot's three lines were seen in the game itself on Normal (on 56ea09fc7).
+Running as I write: clipcheck, and the 693 test files that never ran or are new (`tools` has the way to run them). One red so far, dressLoad.test.ts, for 8-2, 8-7 and 8-8 alike; ENG-W6MUD's tree has the cure.
+Not run by me: the slow gen2 files. The release's full run at GitHub has them.
 
-## Where Matt's page stands
-The lead has 8d02e9995 (ten of ten plays won), if it has not been changed since. Everything after it: the words, the stars, the lighter drawing, the lost child's lines, the stems.
+## Not checked
+A phone, a real thumb, the sounds by ear, the new pictures in the master catalog, my own whole touch play on f16f2f3f7 (the last one was on 5fd08ed06: upright 0 falls, sideways 1).
 
 ## Open
-0. **The ruling on w8Fair** (above). Then the full list to its end on the last hash; the lead: 8-2's join is among tomorrow's first.
-1. **Help for who is stuck: one rule for all levels.** ENG-BOTS2 builds it once, after the lead's go (their count: reference/qa-reports/ENG-BOTS2/unseen-help/README.md on t-eng-bots2). In the same commit my `now` goes out, and a `struggle:lost` line its piece asks for again is no repeat. The gap and the busy limit must be off for `struggle:lost`, or 8-2's first help comes at 30 s again; dream.test.ts holds it. `helped` stays. I read it before it joins.
-   **It is built, and waits for me to read it (NOT READ YET):** t-eng-bots2 3e03ef2d28a22bbd9cc8c55fbe0497a4ae14e29e, reference/qa-reports/ENG-BOTS2/unseen-help/1-help-for-who-has-just-failed.patch (made on 0949a72e1c), README beside it. Look hardest at dotGuide.ts `failedWaits` (two lost lines closer than 6 s wait) and `played` (reading time counts only while he plays), and `waterWarned` in dotGuideWatch.ts. As it joins, `now` goes from engine.ts, dotLines.ts, stagePiece.types.ts and dream.test.ts, that test's numbers unchanged; nobody has run dream.test.ts with the rule yet.
-2. 8-10: DIRECT-62 paints it from this branch; the play is frozen.
+1. While he stands before the giant, a joke of Dot's can lie over his eye (seen only when he was set there by a script). Cure, one line, not in: `guideWants` in dreamPiece.ts calls `this.mustSee(out)` too.
+2. The leaps from the tapir's back at x 15740 and 17700 are the hardest in the level: about one fall in four plays of an ordinary hand on Normal, none on Easy.
+3. ENG-BOTS2's rule for help that comes too late (t-eng-bots2 3e03ef2d28a22bbd9cc8c55fbe0497a4ae14e29e, unseen-help/1-help-for-who-has-just-failed.patch): I have NOT read it. Look hardest at `failedWaits` and `played` in dotGuide.ts and `waterWarned` in dotGuideWatch.ts; then `now` goes from engine.ts, dotLines.ts, stagePiece.types.ts and dream.test.ts, that test's numbers unchanged.
+4. DIRECT-68's w8Says.test.ts (07e8361f8) is not in this branch. 8-2 sends nothing by host.tip, so it has nothing to name there.
+
+## What I learned
+- A test hand on a slow machine lies: each touch took 70 ms to arrive, so its flick was too slow to be one, and the level looked broken. Send the moves of one flick together.
+- "He knows the rule" hands never repeat a move. The child's thumb, which does again what it was just taught, found in an hour what a hundred plays of mine had not.
+- Files that never ran are where the reds are: eight about 8-2 in one day, two of them real faults of the level.
 
 ## To go on
-`$S/push.sh` was only in my scratch folder. It ran tsc, then dream, dreamCheck, directLevel82, fonts, monarch, pieceSounds and ciTests, then finds and flowerReach (3 minutes), then generalitycheck. `tools/` here has the scripts I played and looked with (SCRATCH is any folder): `realplay` a whole play in the real game to the end card, `lost` the three lines and the stars, `spots` stills of any place, `stress` the lost-finger hunt, `count4` the drawing count.
-Rebuild the page: `python3 tools/testlink/build.py --toy w82`. The rest of the story: REPORT.md.
+`tools/`: `realplay` a whole play in the real game to the end card (closes the note, `at=dream,12240,2900` sets him down and writes a trace), `fall` where an ordinary hand falls, `lost` the three lines and the stars, `spots` stills of any place, `stress` the lost-finger hunt, `count4` the drawing count. The page: `python3 tools/testlink/build.py --toy w82`. The rest of the story: REPORT.md.

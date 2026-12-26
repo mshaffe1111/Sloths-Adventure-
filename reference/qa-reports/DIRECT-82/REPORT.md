@@ -2,6 +2,12 @@
 **No person has played it.** W8-PITCH-2 played the gray level (5c6d893e3, YES) and the paint up to the mountain (a4fd3bd15: hops YES, paint not yet, for dark patches in the rock; they are gone).
 Toy: `python3 tools/testlink/build.py --toy w82`. The paint: `reference/art/w8-blooms/NOTE.md`. $0.
 
+## The day of the release (Sat 12-26, 3:24 PM ET)
+
+- What changed and why: TURNOVER.md. Pictures: `the-last-day.jpg`.
+- **Two real faults came from others' hands, not mine:** ENG-BOTS2's child thumb (letting go once more dropped him) and READ-2's cold play (a log that ends in the dark; a flower that seemed dead).
+- **Two came from tests that had never run:** under two minutes for a quick hand, and four flags where the rule asks ten.
+
 ## The stems (4:51 PM ET, 12-25; paint only)
 
 - `the-stems.jpg`: no stem ends in the air any more, awake or asleep, the mangoes' neither. They go up out of the picture, into the rock over them, or to the next flower up on the same stem. The bends stand still in the world, for this picture climbs with him. One whose flower is far down under the picture fades out.

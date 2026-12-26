@@ -1,0 +1,3 @@
+import '/home/user/Sloths-Adventure-/src/game/headlessDom.ts';
+import { dreamWalk } from '/home/user/Sloths-Adventure-/src/game/dreamPlays.ts';
+for (const s of ['normal','easy'] as const) { const by=new Map<string,number>(); let n=0; for(let k=1;k<=16;k++){ let px=0,py=0,w=''; const at:string[]=[]; let f=0, gx=0,gy=0; const q=dreamWalk({late:.3,off:15,loose:true,seed:k*71+6,fork:k%2?'waits':'find',past:k%3?'high':'low'},s,420,'level',(t,H,p)=>{ if(H.falls!==f){f=H.falls;at.push(`${w} left ${Math.round(gx/20)*20},${Math.round(gy)} fell ${Math.round(px/40)*40}`);} px=p.x; w=H.world; if(p.grounded){gx=p.x;gy=p.y;} }); n+=q.falls; for(const a of at) by.set(a,(by.get(a)??0)+1);} console.log(s,n/16,[...by].sort((a,b)=>b[1]-a[1])); }

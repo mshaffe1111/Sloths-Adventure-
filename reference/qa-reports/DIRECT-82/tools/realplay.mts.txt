@@ -32,11 +32,14 @@ const look = () => page.evaluate(LOOK) as Promise<See>;
 let held: number | null = null, up: number | null = null, k = 0;
 const L = (d: number) => ({ x: w * 0.24 + d * 50, y: h * 0.82, id: 1 }), R = (dy: number) => ({ x: w * 0.78, y: h * 0.82 - dy, id: 2 }), all = () => [...(held !== null ? [L(held)] : []), ...(up !== null ? [R(up)] : [])];
 const steer = async (d: number) => { if ((held ?? 0) === d) return; if (held !== null) { if (d) { held = d; await send('touchMove', all()); return; } const q = L(held); held = null; await send('touchEnd', [q]); /* (the one that lifts) */ return; } held = 0; await send('touchStart', all()); held = d * 0.5; await send('touchMove', all()); held = d; await send('touchMove', all()); };
-const flick = async () => { if (up !== null) return; up = 0; await send('touchStart', all()); up = 24; await send('touchMove', all()); up = 56; await send('touchMove', all()); setTimeout(() => { const q = R(56); up = null; send('touchEnd', [q]).catch(() => {}); }, 100 + rnd() * 150); };
+const FL: number[] = []; const flick = async () => { if (up !== null) return; FL.push(Date.now()); up = 0; const a = send('touchStart', all()); up = 24; const b_ = send('touchMove', all()); up = 56; const c = send('touchMove', all()); await Promise.all([a, b_, c]); setTimeout(() => { const q = R(56); up = null; send('touchEnd', [q]).catch(() => {}); }, 100 + rnd() * 150); };
 const shot = async (name: string) => page.screenshot({ path: path.join(out, `${how}-${set === 'easy' ? 'easy-' : ''}${String(k++).padStart(3, '0')}-${name}.jpg`), type: 'jpeg', quality: 84 });
-const t0 = Date.now(); let foot = 0, next = 0, two = 0, logged = 0, pic = 0, hang: number | null = null, on = false, warned = false, s = await look(), slow = 0, was = Date.now(), going: ReturnType<typeof thumbs> = null;
+if (val('at')) { const [W_, X_, Y_] = val('at')!.split(','); await page.evaluate(`(() => { const e = window.__engine(), d = e.pieces.find((q) => q.kind === 'dream'); d.hangs = null; d.doors = 9; d.met = true; if (d.world !== '${W_}') d.set(e, '${W_}'); Object.assign(e.player, { x: ${X_}, y: ${Y_}, vx: 0, vy: 0, grips: undefined, yawns: undefined }); Object.assign(d.tapir, { x: ${X_} - 200, y: ${Y_} });
+ window.__tr = []; for (const k of ['touchstart','touchmove','touchend','touchcancel']) window.addEventListener(k, (ev) => window.__tr.push('   ' + k + ' ' + performance.now().toFixed(0) + ' stamp ' + ev.timeStamp.toFixed(0) + ' ' + [...ev.touches].map((q) => q.identifier + ':' + Math.round(q.clientX) + ',' + Math.round(q.clientY)).join(' ') + ' changed ' + [...ev.changedTouches].map((q) => q.identifier).join() + ' on ' + (ev.target.className?.baseVal ?? ev.target.className ?? ev.target.tagName)), true); const st = d.step.bind(d); d.step = (dt, h) => { st(dt, h); const p = e.player, i = e.input; window.__tr.push([e.gameTime.toFixed(2), Math.round(p.x), Math.round(p.y), Math.round(p.vx), Math.round(p.vy), p.grounded ? 1 : 0, p.jumpsLeft, i.state.right ? 'R' : i.state.left ? 'L' : '-', i.state.jumpPressed ? 'J' : i.state.jumpHeld ? 'j' : '', i.touchesDown, dt.toFixed(3)].join(' ')); }; })()`); }
+const t0 = Date.now(); let shut = 0; let foot = 0, next = 0, two = 0, logged = 0, pic = 0, hang: number | null = null, on = false, warned = false, s = await look(), slow = 0, was = Date.now(), going: ReturnType<typeof thumbs> = null;
 while (Date.now() - t0 < MOST * 1000) {
   s = await look(); slow = Math.max(slow, Date.now() - was); was = Date.now(); if (s.over) break;
+  if (Date.now() - shut > 1500) { shut = Date.now(); if (await page.evaluate("(() => { const b = [...document.querySelectorAll('button')].find((q) => q.textContent.trim() === 'Close'); if (b) b.click(); return !!b; })()")) { console.log('closed the note at', s.t.toFixed(1)); await steer(0); } }
   if (s.stands && s.hang === null) foot = s.y;
   const seen = s.t >= FROM && s.t <= TO;
   if (s.log.length > logged) { const q = s.log.at(-1)!; logged = s.log.length; if (seen) { was = Date.now(); if (q.what === 'tapir smells') setTimeout(() => void shot('smells').catch(() => {}), 330); else await shot(q.what.replaceAll(' ', '-')); } }
@@ -54,7 +57,7 @@ while (Date.now() - t0 < MOST * 1000) {
   if (two && Date.now() > two && up === null) { two = 0; await flick(); }
   await wait(12);
 }
-await steer(0); await wait(500); await shot('end');
+await steer(0); if (val('at')) { const tr = await page.evaluate('window.__tr') as string[]; fs.writeFileSync(path.join(out, 'trace.txt'), tr.join('\n') + '\n' + JSON.stringify(FL)); } await wait(500); await shot('end');
 console.log(how, set, JSON.stringify(H8), s.over ? 'WON' : 'NOT WON', s.t.toFixed(1), 's, falls', s.falls, 'doors', s.doors, 'finds', s.finds, 'slowest look', slow, 'ms, page errors', bad); console.log(s.log.map((q) => `${q.t.toFixed(1)} ${q.what} ${q.at}`).join(' | '));
 for (let i = 0; i < 6; i++) { await page.waitForTimeout(2500); await shot('card' + i); } console.log(await page.evaluate("document.body.innerText.replace(/\\n+/g,' | ').slice(0,500)"));
 await b.close(); srv.close();
