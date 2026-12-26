@@ -161,3 +161,14 @@ test('ON NORMAL TOO DOT TEACHES IT (READ-2, 12-26: not a word of hers came there
     assert.ok(!heard('reminders', things as string[]), `${k}, Tips, once taught`); assert.ok(heard('reminders', things.filter((t) => t !== firstOf(HOME_SAYS[k])) as string[]), `${k}, after the others`);
   }
 });
+
+test("\"It's cold. Sit with it.\": he who fidgets beside the cold one in the dark, or stands a step too far off, is told, once, after four seconds near it; he who sits with it from the first is not, and it lifts him home", () => {
+  for (const setting of SETTINGS) for (const [way, off, moves] of [['fidgets', -50, true], ['too far off', 130, false], ['sits', -40, false]] as const) {
+    const { rp, said, pc } = play(setting), r = pc.rows[1], s = pc.runs[1], c = r.flowers.findIndex((f) => f.sits), f = r.flowers[c]; assert.ok(c >= 0);
+    pc.runs[0].phase = 'done'; pc.at = 1; s.phase = 'home'; s.awake = 0; s.deep = true; r.flowers.forEach((_, i) => { s.taken[i] = i === c; }); s.given = [c]; rp.p.x = f.x + off; rp.p.y = f.floor; rp.p.vx = 0; rp.frame({}); said.length = 0;
+    const at: number[] = []; let lifted = false;
+    for (let t = 0; t < 9 * 30 && !lifted; t++) { rp.frame(moves ? (Math.floor(t / 8) % 2 ? { left: true } : { right: true }) : {}); for (const q of said.splice(0)) if (q.t === HOME_SAYS.sit) at.push(t / 30); lifted = s.lift === c; }
+    if (way === 'sits') { assert.deepEqual(at, [], `${setting}: he sits, and hears nothing`); assert.ok(lifted, `${setting}: and it lifts him`); }
+    else { assert.ok(at.length >= 1 && at[0] > 3.5 && at[0] < 5, `${setting}, ${way}: ${at}`); assert.ok(at.length <= 2, `${setting}, ${way}: ${at}`); }
+  }
+});
