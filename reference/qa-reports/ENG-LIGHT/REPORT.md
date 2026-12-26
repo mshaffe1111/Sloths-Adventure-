@@ -4,7 +4,7 @@
 - **For 0.10.26: c2550c4d368ce4d7e07cedd80ba7c34f4d8138ac** (on 9cb9895cc), with ENG-W6A, the lead's yes: 7-7's creeper sheet asked for with the level, 7-4's cracking floor, the late forest cut a size at a time.
   CHECKED: tsc 0, build, chunk check, generality, 143 touched test files (1,179 tests), 38 by-hand files (w3Row31 and darkChannel need two files of `reference/` that my sparse tree lacks; green with them). NOT RUN: lock, seeds 1-12, draw check (this session was refused them; only Matt can allow them, typed in this session).
 - **World 8 `lean`: c90b1930ab70fc1e082905f4df0d535d5c4cb43b**, two commits, with ENG-W6MUD; never 00d83722c alone (it turned 8-7's test red).
-- **World 8's price: `w8/PRICE.md`.** All nine measured whole, all under the bar with `lean`. They were measured on seven different hashes; not all nine again on one joined tree.
+- **World 8's price: `w8/PRICE.md`.** All nine measured whole, all under the bar with `lean`. They were measured on eight different hashes; not all nine again on one joined tree.
 - **Open**: the first skid of every level unpacks the whole effects sheet, 68 ms here (`w8/PRICE.md`, long frames). One line would cure it, but px move in live levels: the lead's word first. See whether 1-1's one long frame is this.
 - **To measure again**: `w8/walk7.mjs.txt` with the road scripts beside it; what each level needs (its input, its thumb) stands in the walk by its id.
 
