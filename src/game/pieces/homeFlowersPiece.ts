@@ -39,7 +39,6 @@ const STANDS = 3.2;
 /** so far past the cold one and nothing given, he is not going to (px) */
 const PASSED = 180;
 /** put back with the old thumb still down he is told after a second, and again every so many (s) */
-const AGAIN = 6;
 /** he stands at the shut gate the second time: the moment a wayside line waits for (wayside.ts) */
 const GATE_AGAIN = 'home:gate';
 /** what he does that gets him somewhere: the lost watch counts these (homeWords.ts) */
@@ -152,8 +151,8 @@ export class HomeFlowersPiece implements StagePiece {
     // (ON THE BEAT ANY FRESH TOUCH IS A FLICK, from the moment it comes down: a child with one thumb lifts and presses. A thumb that stays down is none)
     const on = !!host.glass?.().on, flick = this.flick || (on && !this.wasOn); this.flick = false; this.wasOn = on;
     // (put back with the old thumb still down he stands, and nothing runs while he does: no light nods off, no dark comes)
-    const waited = this.waits; this.waits = this.fresh.holds() ? waited + dt : 0;
-    if (this.waits >= 1 && Math.floor((this.waits - 1) / AGAIN) !== Math.floor((waited - 1) / AGAIN)) host.say?.(HOME_SAYS.lift);
+    // ("Lift your thumb" is the engine's to say, as in every level: liftAgain.ts)
+    this.waits = this.fresh.holds() ? this.waits + dt : 0;
     stepHome(r, s, this.holdsHim() ? 0 : dt, p, this.easy, (e, i) => {
       this.note(e, i, p.x);
       if (e === 'wakes') { this.flash = 1; sound.playFlowerPickup(3); } else if (e === 'nods') { sound.playPot(s.awake); if (s.awake === 1 && s.phase === 'out' && !r.turns) this.tells(host, 'oneLeft'); } else if (e === 'last') sound.playWhoosh();
@@ -307,7 +306,7 @@ export class HomeFlowersPiece implements StagePiece {
     if (!c?.cold || !this.onRoad(r, c) || !(taken < 2 ** r.flowers.length) || lost.length !== 2 * this.rows.length) return false;
     this.runs.forEach((s, n) => { if (n < k) s.phase = 'done'; s.lost[0] = lost[2 * n]; s.lost[1] = lost[2 * n + 1]; }); this.at = k; this.kept = true; this.come = come / 10000;
     const s = this.run; s.phase = 'out'; s.last = i; s.breath = 1; s.awake = awake; s.nod = nod / 1000; s.given = r.flowers.flatMap((_, n) => (bit(given, n) ? [n] : [])); r.flowers.forEach((_, n) => { s.taken[n] = bit(taken, n); s.took[n] = bit(took, n); });
-    const q = this.restAt(c); host.setBack(q.x, q.floor); return true;
+    const q = this.restAt(c); host.setBack(q.x, q.floor, 'way'); return true;
   }
   /** HOW FAR HE HAS COME, for the bar at the top (0..1): along every road out and home again, one after the other, and never back */
   far(): number { return this.come; }
@@ -331,7 +330,7 @@ export class HomeFlowersPiece implements StagePiece {
     const l = this.lost.step(dt, this, p, this.easy, this.deeds, s.lift >= 0 || this.looking > 0 || this.waits > 0);
     if (l) host.help?.(l.text, { key: l.key, ...(l.at ? { at: l.at } : {}) });
   }
-  private putBack(host: PieceHost) { const b = backTo(this.row, this.run); host.setBack(b.x, b.floor); this.fresh.setBack(); }
+  private putBack(host: PieceHost) { const b = backTo(this.row, this.run); host.setBack(b.x, b.floor, 'loss'); this.fresh.setBack(); }
   respawn() { this.wet.t = NaN; this.runs[this.at] = newHome(this.row); }
   /** home, and a breath to look back at who is still awake */
   ends(): boolean { return this.runs.at(-1)!.phase === 'done' && this.after > BREATH + (this.rows[0].lamp ? GATE.opens + LOOKS.takes + GATE.moth - 0.6 : 0.9); }

@@ -10,7 +10,7 @@ import { LOST } from './lostWatch.ts';
 
 export const HOME_SAYS = {
   hop: 'Hop into a flower.', in: 'Follow Flicker, up the steps.', on: 'Take the lights home to bed.', trunk: 'Home again! The flowers will carry you.', gate: 'Not yet! On past the gate.',
-  cold: "This one's cold. Give it a light.", sit: "It's cold. Sit with it.", tree: 'Up the tree!', back: 'Stand in a flower. Then tap.', oneLeft: 'One light left! Find a flower.', lift: 'Lift your thumb. Then push again.',
+  cold: "This one's cold. Give it a light.", sit: "It's cold. Sit with it.", tree: 'Up the tree!', back: 'Stand in a flower. Then tap.', oneLeft: 'One light left! Find a flower.',
 } as const;
 export type HomeSay = keyof typeof HOME_SAYS;
 type Where = { rows: readonly HomeRow[]; runs: readonly HomeRun[]; at: number };

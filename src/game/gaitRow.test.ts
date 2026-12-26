@@ -159,13 +159,30 @@ test('a miss: the first of the stretch is spared (the beat flashes, nothing take
 
 test('a thumb held down gets nowhere: 60 s of it, and he is never past the print he held when the stop began by more than one stop\'s run', () => {
   for (const setting of SETTINGS) {
-    const { log, piece, walk } = play(setting, 1800, (c) => ({ right: c.walk.s.phase === 'walk' ? behind(c) : true }), 760);
+    // (put back, the push he was caught with is an old one and does nothing (freshThumb.ts): this hand lifts for a frame and pushes again, every time)
+    let seen = 0;
+    const { log, piece, walk } = play(setting, 1800, (c) => { if (c.piece.knocks.length > seen) { seen = c.piece.knocks.length; return {}; } return { right: c.walk.s.phase === 'walk' ? behind(c) : true }; }, 760);
     const to = new Set(piece.knocks.map((k) => k.to.x));
     assert.ok(piece.knocks.length >= 15, `${piece.knocks.length} stamps`);
     assert.equal(to.size, 1, `every stamp puts him back on the same print: ${[...to]}`);
     assert.ok(Math.max(...log.map((fr) => fr.x)) < WALK.to, `never out of its stretch: his furthest ${Math.round(Math.max(...log.map((fr) => fr.x)))}, its end ${WALK.to}`);
     assert.equal(walk.s.phase !== 'rest', true);
     assert.equal(log.at(-1)!.hp, log[0].hp);
+  }
+});
+
+test('THE HELD THUMB ITSELF, never lifted: stamped once, and then 60 s of it do nothing; no heart, no life; one new push and he goes', () => {
+  for (const setting of SETTINGS) {
+    let at = NaN;
+    const { log, piece, sim, e } = play(setting, 400 + 1800, (c) => { if (c.piece.knocks.length && Number.isNaN(at)) at = c.f; return { right: true }; }, 760);
+    assert.ok(at < 400, `${setting}: stamped at frame ${at}`);
+    assert.equal(piece.knocks.length, 1);
+    const k = piece.knocks[0], still = log.slice(at + 3);
+    assert.ok(still.length >= 1790 && still.every((fr) => Math.abs(fr.x - k.to.x) < 3), 'he stands where it put him');
+    assert.deepEqual([log.at(-1)!.hp, log.at(-1)!.lives, e.statHeartsLost], [log[0].hp, log[0].lives, 0]);
+    sim.frame({});
+    for (let i = 0; i < 6; i++) sim.frame({ right: true });
+    assert.ok(sim.p.x > k.to.x + 8, `a new push: ${sim.p.x} from ${k.to.x}`);
   }
 });
 
