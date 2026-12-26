@@ -1,0 +1,118 @@
+0.0 lost 0 woken 0 at x 2970 y 900 crest 0
+0.0 crest 0 of 26
+10.2 leaf in hand? player 2988,900 flight 2988,900 perch
+10.7 mode rise
+14.1 crest 1 of 26
+14.7 mode rise
+17.1 mode rise
+18.0 crest 2 of 26
+18.8 mode rise
+21.1 mode rise
+22.0 crest 3 of 26
+22.5 mode rise
+25.0 mode rise
+26.0 lost 1 woken 0 at x 5512 y 1363 crest 3
+27.3 dropped at 4914 mode perch woken 0 bumps 0 lost 1
+27.5 mode rise
+29.9 mode rise
+31.9 mode rise
+33.1 crest 4 of 26
+34.0 mode rise
+35.9 mode rise
+37.6 mode rise
+37.8 crest 5 of 26
+40.1 mode rise
+42.2 crest 6 of 26
+42.4 mode rise
+44.4 mode rise
+45.3 crest 7 of 26
+45.8 mode rise
+47.9 mode rise
+50.1 crest 8 of 26
+50.2 mode rise
+52.4 mode rise
+53.2 lost 2 woken 0 at x 9036 y 1243 crest 8
+53.2 mode down
+54.9 mode rise
+56.9 mode rise
+61.4 mode rise
+62.9 mode rise
+66.2 lost 3 woken 0 at x 10356 y 1126 crest 8
+66.2 mode down
+67.9 mode rise
+69.9 mode rise
+70.7 mode climb
+71.0 crest 9 of 26
+74.1 mode rise
+75.7 mode rise
+76.2 crest 10 of 26
+78.9 lost 4 woken 0 at x 10354 y 1129 crest 10
+78.9 mode down
+80.6 mode rise
+82.7 mode rise
+84.3 crest 11 of 26
+86.8 mode rise
+88.4 mode rise
+88.8 mode climb
+88.9 crest 12 of 26
+92.0 mode rise
+93.6 mode rise
+94.4 crest 13 of 26
+97.0 mode rise
+98.5 crest 14 of 26
+99.0 mode rise
+102.4 mode rise
+103.3 mode climb
+103.5 crest 15 of 26
+104.3 mode rise
+106.5 mode rise
+108.2 mode rise
+109.0 crest 16 of 26
+111.3 mode rise
+111.9 mode settle
+112.1 crest 17 of 26
+112.9 mode rise
+115.1 mode rise
+116.8 mode rise
+118.7 crest 18 of 26
+119.5 mode rise
+121.9 mode rise
+123.5 mode rise
+123.6 mode settle
+124.4 crest 19 of 26
+125.0 mode rise
+127.3 mode rise
+129.2 crest 20 of 26
+129.4 mode rise
+131.3 mode rise
+132.1 crest 21 of 26
+132.7 mode rise
+134.6 mode rise
+136.1 mode climb
+136.4 crest 22 of 26
+136.9 mode rise
+139.1 mode rise
+140.9 crest 23 of 26
+141.1 mode rise
+143.2 mode rise
+145.3 crest 24 of 26
+147.5 mode rise
+149.3 mode rise
+151.1 mode rise
+151.8 mode settle
+151.9 crest 25 of 26
+152.4 mode rise
+153.4 mode rise
+155.3 lost 5 woken 0 at x 21801 y 979 crest 25
+155.3 mode down
+156.2 mode rise
+158.3 lost 6 woken 0 at x 21800 y 986 crest 25
+158.3 mode down
+159.2 mode rise
+161.2 lost 7 woken 0 at x 21800 y 986 crest 25
+161.2 mode down
+162.0 mode rise
+163.7 mode settle
+165.0 crest 26 of 26
+172.1 DONE lost 7 woken 0 bumps 0
+192.5 end: lost 7 crest 26
