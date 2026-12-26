@@ -320,3 +320,24 @@ How often I was caught, upright (my thumb is clumsy, so only as a comparison): f
 
 Sideways: all sixteen floors to the door. The second bud and the lamp of "Under it" are cut off above while he runs; where he stands still at "Under it", the view opens and shows it. Good like that.
 Limits: clock stepped by me, so nothing about speed or how hard it feels; no sound; Easy not played; no page errors.
+
+## 8-3, the REAL level (834ed35a0, petals in; dev server of the game, Normal, Sat 12-26, 2:23 to 3:05 PM). May it go to Matt tonight? **YES.** One small rest of the fault, at one monkey.
+
+**Whole, by touch, both ways up:** upright to the exit, five hearts, 40 of 40 petals (3:13 on the clock, more than a minute of it me standing still); sideways 2:16, five hearts, 40 of 40. No page errors. This is a careful thumb: flicks when the eyes open, holds a side at the wide ones. The built game opens at 8-3 as well, without errors (only opened, not played).
+
+**The first flick at every wide gap.** 14 gaps, no side / toward her / away, 22 moments from 0.15 to 3.3 s after the catch. He is put into her hands through the engine, from then on real touches. Not counting the very first monkey, where there is ground everywhere: 858 first flicks upright.
+
+| | first flick ends below or back at an earlier one |
+|---|---|
+| before the cure (aa66d126f) | **118 of 858** |
+| after the cure (834ed35a0) | **4 of 858** |
+
+Sideways after the cure, 11 moments instead of 22: none.
+
+**The rest (all 4):** monkey 36 (counted from 0; the last hanging one of the fifth climb, purple bough, x 11323), side held, flicked as he swings back (phase 2.51). She lets go, he flies back to the LEFT past the pale one of the climb below (34), nobody has him, and he lands on the bough where the climb began. No heart lost. The same cause as before: the guard lets every pale one count (`rows[who]?.back`), those below too. Tried in steps of 0.066 s it hits once in each swing of 1.5 s, so about one flick in twenty there with a side held.
+
+**A random thumb that flicks up to six times** (eleven gaps with nobody sitting on the other side, 5 tries each): side held 47 of 55 across, without 29 of 55. No heart lost. The two where nothing works without a side: monkey 23 (0 of 5) and monkey 40 (0 of 5). There all hangs on the words.
+
+**For the link tonight:** `build.py` refuses this tree: 445 files, 35 free under 480, at least 40 must stay free. The game itself is built, only the map for publishing is not written.
+
+Limits: clock stepped by me, so nothing about how hard it feels; no sound; Easy not played; the trial is in `83-first-flick.js`.
