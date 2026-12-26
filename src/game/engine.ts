@@ -4536,7 +4536,7 @@ export class GameEngine {
         const climbs = this.mode.travel === 'up' || this.mode.travel === 'down', below = p.y - (c.y + 26), under = climbs && !cloth && !close && !p.ducking && p.grounded && below >= 26 && below < FERN_UNDER.up && Math.abs(p.x - c.x) < FERN_UNDER.side;
         if (!by && c.fernBy) c.fernPasses = (c.fernPasses ?? 0) + 1;
         c.fernBy = by;
-        if (by || under) {
+        if ((by || under) && !this.pieces.some((q) => q.lettingOut?.())) {
           const stageId = this.currentStage.config.id;
           const taught = seenSkills().has('mech:hushFern');
           if (!taught && !tipHeard(stageId, 'fern:near')) {

@@ -216,6 +216,10 @@ export class NightTreePiece implements StagePiece {
   guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) { const r = this.tree.r, n = r.nest; if (!this.doors && n) { const x = r.x + n.x, y = boughY(r, n.up); out.push({ x0: x - 44, y0: y - 100, x1: x + 44, y1: y + 10 }); } }
   /** she sits over his bed */
   dotOut(): boolean { return this.dot >= 0; }
+  /** to and fro is how it is played, and the tree itself helps who gets nowhere: no "Try over here." that points out into the sky (played, 12-26) */
+  readonly helps = true;
+  /** all in bed, and his own hollow is lit (or he is by the doors already) */
+  lettingOut(): boolean { return !!this.doors || this.tree.calm >= 0; }
   /** he sleeps, a while of nothing but that: the level is over (a stage that ends by itself) */
   ends(): boolean { const T = this.tree; return !T.r.next && !T.r.again && T.him.bed > SLEPT; }
   holdsHim() { return !!this.fresh?.holds() || !!this.doors?.holdsHim(); }

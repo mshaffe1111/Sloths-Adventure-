@@ -342,6 +342,8 @@ export interface StagePiece {
   ending?(): boolean;
   /** Dot is out in the stage itself, drawn by this piece: no second one by him (GuideView.dotOut) */
   dotOut?(): boolean;
+  /** what it asked of him is done and it shows him the way out of here: no tip about anything else in the place opens now, for he is leaving it (engine.ts, the fern's; the lead, 12-26) */
+  lettingOut?(): boolean;
   /** how far he is, 0 to 1, for the bar at the top, where his place cannot say it (halls one beside the other, entered by doors); unset: the travel mode's */
   far?(): number;
   /** he has reached the open exit (the door's own moment begins): a piece's exit moment starts here */
