@@ -13,7 +13,7 @@ export type Style = 'on' | 'up' | 'read' | 'new' | 'stay';
 interface Spot { x: number; y: number; half: number; leaf: number; tree: number; vine?: true }
 export class SunHand {
   private past: LeafIs[][] = [];
-  private held = 0; private seed: number; private off = 0; private wait = 0; private to: Spot | null = null; private way: 'on' | 'up' = 'on'; private asked = -1; private flung = false; private late = 0; private wasOn = false; private fell = false; private last: 'on' | 'up' = 'on'; private falls = 0; private upto = 0; private hang = 0; private slip = 0; private dark = 0; private on = -1;
+  private held = 0; private seed: number; private off = 0; private wait = 0; private to: Spot | null = null; private way: 'on' | 'up' = 'on'; private asked = -1; private flung = false; private late = 0; private wasOn = false; private fell = false; private last: 'on' | 'up' = 'on'; private falls = 0; private upto = 0; private hang = 0; private slip = 0; private dark = 0; private on = -1; private still0 = 0;
   /** steps it did nothing, the longest of them; what it chose at each tree */
   /** on the way out: so often it does not wait for the lights (0 to 1) */ hasty = 0;
   still = 0; most = 0; readonly chose: string[] = [];
@@ -60,6 +60,11 @@ export class SunHand {
       const here = i >= 0 ? this.leaf(i) : last && p.x < last.land ? { x: last.x, y: S.row.trees[S.tree].y, half: 90, leaf: -1, tree: S.tree } : t >= 0 ? this.bough(t) : null;
       if (i !== this.on) { this.on = i; if (i >= 0 && this.looks) this.wait = this.looks; }
       if (!here) { // on the ground under it all: on to the next bough, and up
+        // (a low bank before the first tree has stopped him: a hop, as he sees it)
+        if (!S.tree && p.x < S.row.trees[0].x && p.y > S.row.trees[0].y + 20) { this.still0 = p.vx < 5 ? this.still0 + 1 : 0; if (this.still0 <= this.react) return { right: true }; this.still0 = 0; this.to = { ...this.bough(0), x: p.x + 90 }; this.off = 0; this.slip = 9; this.held = 1; return { press: true, jump: true, right: true }; }
+        // (on the treetop his vine hangs from: from there down to the first leaf beyond the vine that is open, the high one first; both shut, he waits)
+        const V = S.row.trees[S.tree].vine; if (V && Math.abs(p.y - V.top) < 6) { const n = (['up', 'on'] as const).map((w) => L.findIndex((l) => l.of === S.tree && l.way === w && l.x > V.x)).find((q) => q >= 0 && seen[q] === 'open'); if (n === undefined) return {};
+          this.to = this.leaf(n); this.way = L[n].way!; this.off = 0; if (p.x < V.x - 32) return { right: true }; this.held = 1; return { press: true, jump: true, right: true }; }
         const own = this.bough(S.tree); if (S.tree && S.row.trees[S.tree - 1].ground && p.x > own.x - 80 && p.y > own.y + 20) { if (p.x > own.x + 50) return { left: true }; this.to = own; this.off = 0; this.held = 1; this.wasOn = false; this.fell = true; return { press: true, jump: true }; } // (he leapt at a shut leaf: back up, and the other way)
         const n = this.bough(Math.min(S.tree + 1, S.row.trees.length - 1)); if (p.y < n.y + 20 || Math.abs(p.x - n.x) > n.half + 10) return { right: true };
         this.to = n; this.off = 0; this.held = 1; return { press: true, jump: true };

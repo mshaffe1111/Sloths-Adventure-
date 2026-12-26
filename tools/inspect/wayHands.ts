@@ -28,6 +28,7 @@ import { playRoad } from '../difficulty/road71Hand.ts';
 import { playSleep } from '../difficulty/sleepWalkHand.ts';
 
 import { playTree } from '../difficulty/nightTreeHand.ts';
+import { sunPlay } from './sunGames.ts';
 
 export type Pace2 = 'quick' | 'typical';
 /** he is at the door, or where he was when he stopped */
@@ -51,6 +52,8 @@ export const WAY_HANDS: Readonly<Record<string, (setting: Setting, w: Pace2, see
   '7-7': (s, w, n) => { const q = playHeavy(s, who(w), n); return { out: q.done, at: q.log.join('; ') }; },
   '7-9': (s, w, n) => { const q = play79(s, who(w), n); return { out: q.done, at: q.at }; },
   '7-10': (s, w, n) => { const q = fightPlay(w === 'quick' ? 'knows it' : 'ordinary', s, n); return { out: q.home, at: q.at }; },
+  // (ENG-W5T's, sunHand.ts: he reads how near the shadow is at every tree. The sure one sees it 0.2 s late and never stops on a leaf; the ordinary one 0.4 s, and looks 0.3 s on every leaf before he hops on)
+  '8-1': (s, w, n) => { const q = w === 'quick' ? sunPlay('level', 6, 'read', n, 420, false, s) : sunPlay('level', 12, 'read', n, 420, false, s, 9); return { out: q.home, at: `tree ${q.P.sun.tree}, x ${Math.round(q.p.x)}, y ${Math.round(q.p.y)}, ${q.falls} falls` }; },
   '8-7': playSleep, // (ENG-W6HERD's hand)
   '8-8': playTree, // (ENG-W6LIGHTS's hand)
 };

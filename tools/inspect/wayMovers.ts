@@ -65,6 +65,9 @@ const OF: Record<string, (q: never, p: Him, dir: number, on: number) => Stir> = 
     if (t.stare || own.some((s) => s.eye >= 0 || (s.ear > STIRS.hears && Math.abs(p.vx) > 40))) return 'deed';
     return t.gifts[t.at] >= 0 && t.gifts[t.at] < STIRS.gift ? 'watch' : null;
   },
+  // the last sun (sunLeaves.ts LastSun): it asks him to stand still in it, thumb off, till it goes: that is the deed, as it is under the giant's sentence; then the star comes and the first leaf is opened for
+  // him: on its way because he stood there (ENG-W5T). Walking up to it, or standing beside it, is nothing
+  sun: (q: { sun: { last?: { stood: number; out: number; at: number } } }) => { const l = q.sun.last; return !l ? null : l.out < 0 ? (l.stood > 0 ? 'deed' : null) : l.at < 0 ? 'watch' : null; },
   // a carving, before it begins for him and after it is done
   picture: (q: { run?: unknown }) => (q.run ? 'watch' : null),
 };
