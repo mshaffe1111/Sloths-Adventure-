@@ -27,8 +27,8 @@ export function play(s: 'normal' | 'easy', who: string, seed: number) {
   }
   return { ok: sim.p.x >= T.exit.x - 40, t: sim.t - t0, x: sim.p.x, lost, up, coats: coat.log.filter((e) => e.what === 'mud').length, takes: coat.log.filter((e) => e.what === 'takes' || e.what === 'given').length, robbed: coat.log.filter((e) => e.what === 'takes' && T.coat.hunters[e.who].who === 'small').length, most };
 }
-for (const s of ['normal', 'easy'] as const) for (const who of ['knows', 'kind', 'child', 'late', 'never']) test(`${s}: the thumb "${who}" gets to the door`, (tc) => {
-  for (let seed = 1; seed <= (who === 'knows' || who === 'kind' || who === 'never' ? 1 : 5); seed++) {
+for (const s of ['normal', 'easy'] as const) for (const who of ['knows', 'kind', 'child', 'late', 'never', 'hops']) test(`${s}: the thumb "${who}" gets to the door`, (tc) => {
+  for (let seed = 1; seed <= (who === 'knows' || who === 'kind' || who === 'never' || who === 'hops' ? 1 : 5); seed++) {
     const r = play(s, who, seed);
     tc.diagnostic(`${s} ${who} ${seed}: ${r.ok ? '' : 'NOT AT THE DOOR '}${r.t.toFixed(0)} s, x ${Math.round(r.x)}, hearts ${r.lost}, coats ${r.coats}, taken ${r.takes} (${r.robbed} by a greedy one), ledges at ${r.up.join(' ')}, stood ${r.most.toFixed(1)}`);
     assert.ok(r.ok, `seed ${seed}: ${JSON.stringify(r)}`); assert.ok(r.most < 4, `stood ${r.most.toFixed(1)} s`);

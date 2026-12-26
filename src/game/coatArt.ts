@@ -30,7 +30,7 @@ const oval = (g: G, x: number, y: number, a: number, b: number, fill: string, li
 const size = (who: HunterKind) => (who === 'big' ? 1.5 : 1);
 
 /** a cat's head, its middle at 0, 0, 25 px round: hot (tongue out), glad (eyes shut), shy (looking aside) */
-function head(g: G, mood: 'hot' | 'glad' | 'shy' | 'tired' | 'sad' | 'smile', ears: 'own' | 'coat') {
+function head(g: G, mood: 'wants' | 'hot' | 'glad' | 'shy' | 'tired' | 'sad' | 'smile', ears: 'own' | 'coat') {
   if (ears === 'own' && mood === 'sad') for (const d of [-1, 1]) { g.beginPath(); g.moveTo(d * 16, -19); g.lineTo(d * 45, -14); g.lineTo(d * 27, 3); g.closePath(); g.fillStyle = FUR; g.fill(); g.stroke(); g.beginPath(); g.moveTo(d * 23, -14); g.lineTo(d * 38, -12); g.lineTo(d * 28, -3); g.closePath(); g.fillStyle = HOT; g.fill(); } // (they hang)
   else if (ears === 'own') for (const d of [-1, 1]) { g.beginPath(); g.moveTo(d * 24, -8); g.lineTo(d * 22, -34); g.lineTo(d * 5, -23); g.closePath(); g.fillStyle = FUR; g.fill(); g.stroke(); g.beginPath(); g.moveTo(d * 19, -14); g.lineTo(d * 19, -26); g.lineTo(d * 11, -21); g.closePath(); g.fillStyle = HOT; g.fill(); }
   oval(g, 0, 0, 27, 23, FUR);
@@ -45,6 +45,7 @@ function head(g: G, mood: 'hot' | 'glad' | 'shy' | 'tired' | 'sad' | 'smile', ea
   g.lineWidth = 2.4; g.beginPath();
   if (mood === 'hot') { g.moveTo(-14, -8); g.lineTo(-7, -4); g.lineTo(-14, -1); g.moveTo(14, -8); g.lineTo(7, -4); g.lineTo(14, -1); g.stroke(); g.beginPath(); g.ellipse(0, 12, 6, 5, 0, 0, TAU); g.fillStyle = LINE; g.fill(); oval(g, 3, 18, 4.5, 8, '#e58a94'); }
   else if (mood === 'glad') { g.arc(-10, -5, 5, 0.1, Math.PI - 0.1); g.moveTo(15, -4.5); g.arc(10, -5, 5, 0.1, Math.PI - 0.1); g.moveTo(-8, 9); g.quadraticCurveTo(-4, 15, 0, 9); g.quadraticCurveTo(4, 15, 8, 9); g.stroke(); }
+  else if (mood === 'wants') { for (const x of [-10, 10]) { oval(g, x, -6, 7.5, 8, '#ffffff'); oval(g, x + 3, -5, 4.2, 5, LINE, false); oval(g, x + 4.4, -7.4, 1.5, 1.5, '#ffffff', false); } g.beginPath(); g.moveTo(-18, -17); g.quadraticCurveTo(-11, -23, -4, -18); g.moveTo(4, -18); g.quadraticCurveTo(11, -23, 18, -17); g.moveTo(-3, 12); g.quadraticCurveTo(1, 9, 5, 12); g.stroke(); }
   else if (mood === 'tired') { g.moveTo(-15, -4); g.lineTo(-6, -4); g.moveTo(6, -4); g.lineTo(15, -4); g.moveTo(-5, 12); g.quadraticCurveTo(0, 9, 5, 12); g.stroke(); oval(g, 5, 15, 3.5, 5, '#e58a94'); }
   else if (mood === 'smile') { oval(g, -9, -5, 5.5, 5.5, '#ffffff'); oval(g, 11, -5, 5.5, 5.5, '#ffffff'); oval(g, -12, -4, 2.6, 2.6, LINE, false); oval(g, 8, -4, 2.6, 2.6, LINE, false); g.beginPath(); g.moveTo(-10, 9); g.quadraticCurveTo(-1, 19, 9, 9); g.moveTo(-16, -13); g.quadraticCurveTo(-10, -17, -4, -13); g.moveTo(5, -13); g.quadraticCurveTo(11, -17, 17, -13); g.stroke(); }
   else if (mood === 'sad') { oval(g, -10, -4, 5.5, 5.5, '#ffffff'); oval(g, 10, -4, 5.5, 5.5, '#ffffff'); oval(g, -10, -1, 2.4, 2.4, LINE, false); oval(g, 10, -1, 2.4, 2.4, LINE, false); g.beginPath(); g.moveTo(-18, -10); g.lineTo(-6, -15); g.moveTo(18, -10); g.lineTo(6, -15); g.moveTo(-7, 14); g.quadraticCurveTo(0, 8, 7, 14); g.stroke(); }
@@ -59,6 +60,8 @@ const popped = () => pic('popped', 124, 110, 62, 104, (g) => {
   for (const d of [-1, 1]) { g.lineWidth = 16; g.strokeStyle = LINE; g.beginPath(); g.moveTo(d * 20, -34); g.quadraticCurveTo(d * 42, -34, d * 48, -56); g.stroke(); g.lineWidth = 10; g.strokeStyle = FUR; g.stroke(); g.lineWidth = 3; g.strokeStyle = LINE; oval(g, d * 49, -60, 9, 8, FUR); }
   g.translate(0, -62); head(g, 'hot', 'own');
 });
+/** half out of the ash, all eyes, looking to the right: may he have it? His paws on the edge */
+const begs = () => pic('begs', 80, 104, 40, 98, (g) => { g.beginPath(); g.moveTo(-26, 4); g.bezierCurveTo(-30, -34, -20, -46, 0, -46); g.bezierCurveTo(20, -46, 30, -34, 26, 4); g.closePath(); g.fillStyle = FUR; g.fill(); g.stroke(); oval(g, 2, -18, 14, 18, '#d8cfc8', false); g.save(); g.translate(2, -56); head(g, 'wants', 'own'); g.restore(); oval(g, -15, -22, 8, 6, FUR); });
 const putsOn = () => pic('puts', 100, 104, 50, 98, (g) => { g.beginPath(); g.moveTo(-34, 4); g.bezierCurveTo(-38, -40, -22, -52, 0, -52); g.bezierCurveTo(22, -52, 38, -40, 34, 4); g.closePath(); g.fillStyle = MUD; g.fill(); g.stroke(); oval(g, -14, -18, 9, 7, MUDDARK, false, 0.4); oval(g, 17, -30, 7, 5, MUDLIGHT, false); g.translate(0, -58); head(g, 'glad', 'coat'); });
 /** him on his feet, on all fours, looking right: with the coat over his back, or without */
 const walks = (coat: boolean) => pic(coat ? 'walks' : 'back', 134, 102, 62, 96, (g) => { for (const x of [-34, -16, 14, 30]) { g.fillStyle = FUR; g.beginPath(); g.roundRect(x - 7, -26, 14, 27, 6); g.fill(); g.stroke(); } oval(g, -4, -36, 44, 22, FUR); g.lineWidth = 9; g.strokeStyle = LINE; g.beginPath(); g.moveTo(-44, -40); g.quadraticCurveTo(-60, -56, -48, -72); g.stroke(); g.lineWidth = 5; g.strokeStyle = FUR; g.stroke(); g.lineWidth = 3; g.strokeStyle = LINE; if (coat) { g.beginPath(); g.moveTo(-44, -30); g.bezierCurveTo(-46, -66, 24, -66, 26, -34); g.bezierCurveTo(10, -24, -8, -34, -22, -24); g.bezierCurveTo(-30, -20, -36, -26, -44, -30); g.fillStyle = MUD; g.fill(); g.stroke(); } g.translate(36, -54); head(g, coat ? 'shy' : 'shy', 'own'); });
@@ -89,7 +92,7 @@ const paw = () => pic('paw', 110, 170, 55, 20, (g) => { g.beginPath(); g.moveTo(
 const blob = () => pic('blob', 60, 44, 30, 22, (g) => { g.beginPath(); g.moveTo(-26, 8); g.bezierCurveTo(-30, -20, 30, -20, 26, 8); g.bezierCurveTo(20, 18, 8, 10, 2, 18); g.bezierCurveTo(-6, 10, -18, 18, -26, 8); g.fillStyle = MUD; g.fill(); g.strokeStyle = MUDDARK; g.stroke(); });
 
 /** (under the title card) every picture is made now */
-export function warmCoat(): void { ash(); peek(); popped(); putsOn(); walks(true); walks(false); sits(); sadly(); smiles(); cups(); lifting(); coat(); asleep(); flat(); puddle(); paw(); blob(); catShadow(); }
+export function warmCoat(): void { ash(); peek(); popped(); begs(); putsOn(); walks(true); walks(false); sits(); sadly(); smiles(); cups(); lifting(); coat(); asleep(); flat(); puddle(); paw(); blob(); catShadow(); }
 
 export const drawPuddle = (ctx: G, q: PuddleRow): void => put(ctx, puddle(), q.x, q.y, q.w / 152, 1);
 /** a hunter where he is, and what he does; `t` the game's time */
@@ -102,6 +105,14 @@ export function drawHunter(ctx: G, row: HunterRow, h: HunterRun, t: number, /** 
     else put(ctx, peek(), row.x + s, row.y - 8 * z + 2.5 * Math.sin(t * 2 + row.x) - (h.phase === 'shivers' ? 5 : 0), z, z);
     put(ctx, ash(), row.x + s * 0.5, row.y, z, z);
     return;
+  }
+  if (h.phase === 'begs') {
+    const u = 1 - (1 - Math.min(1, h.t / 0.25)) ** 2, d = h.way, lean = 5 * u + 2 * Math.sin(t * 2.2);
+    ctx.save(); ctx.beginPath(); ctx.rect(row.x - 130, row.y - 170, 260, 164); ctx.clip();
+    put(ctx, begs(), row.x + d * lean, row.y - 6 + (1 - u) * 90, d, 1);
+    // (the nearer one: a paw out as far as it goes, and it opens and shuts)
+    if (h.first) { const w = 0.5 + 0.5 * Math.sin(t * 5), x0 = row.x + d * (lean + 18), y0 = row.y - 36 + (1 - u) * 90, x1 = row.x + d * (30 + 46 * u + 7 * w), y1 = row.y - 50 + (1 - u) * 90 - 3 * w; ctx.lineCap = 'round'; ctx.strokeStyle = LINE; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo((x0 + x1) / 2, y0 + 4, x1, y1); ctx.stroke(); ctx.strokeStyle = FUR; ctx.lineWidth = 10; ctx.stroke(); ctx.strokeStyle = LINE; ctx.lineWidth = 3; for (const k of [-1, 0, 1]) oval(ctx, x1 + d * (7 + 3 * w), y1 + k * (4 + 3 * w), 5, 4, FUR); oval(ctx, x1, y1, 9, 8, FUR); }
+    ctx.restore(); put(ctx, ash(), row.x, row.y, z, z); return;
   }
   if (!far) put(ctx, ash(), row.x, row.y, z * 1.15, z * 0.5);
   // (up on his ledge he fishes it up over the edge first)

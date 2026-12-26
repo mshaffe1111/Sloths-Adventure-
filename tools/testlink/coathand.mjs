@@ -4,12 +4,13 @@
  *   kind   the same, and gives to the small tired one first, and stays a moment
  *   child  has not: runs right, hops over half of what shivers, late; stops beside a big one now and then to look at him; at the wall tries the ledge; no coat: back to the mud
  *   late   has understood, but stops 0.9 s now and then, and hops 0.35 s late
+ *   hops   a child who hops over every greedy one, and so stands at the bare wall of the fifth place with his coat
  *   never  holds right, always, and hops over nobody; only when a wall has stopped him and two tries did not help does he go back for mud
  * It says { d: -1 | 0 | 1, hop: true | undefined, climb: true | undefined (straight up) }. `s`: { t, x, y, g, c (he climbs), still, on, floors: [{ x0, x1, y }], shelves, puddles, hunters: [{ x, y, who, phase, gives, given, follows }] }
  */
 export function coatHand(who, rnd) {
   let last = -1, stop = 0, next = 2, hopAt = -1, hopped = -9, skip = new Set(), met = new Set(), tried = 0, back = false, pick = {}, kind = false;
-  const free = who === 'child' || who === 'never';
+  const free = who === 'child' || who === 'never' || who === 'hops';
   return (s) => {
     const dt = last < 0 ? 0 : s.t - last; last = s.t;
     const n = Math.max(0, s.floors.findIndex((q) => s.x >= q.x0 - 4 && s.x <= q.x1 + 4)), f = s.floors[n], wall = f.x1, up = s.floors[n + 1];

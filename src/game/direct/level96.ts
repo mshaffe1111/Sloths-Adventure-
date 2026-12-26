@@ -33,7 +33,7 @@ export const PLACES: readonly Place[] = [
   { name: 'to whom', w: 1450, mud: [230, 825], hot: [[320, 480], [915, 1240]], who: [{ x: 630, who: 'big', left: true }, { x: 1130, who: 'small', left: true }, { x: wall(1450), who: 'big', left: true }], shelf: [540, 1250],
     petals: [[710, UP + 50], [800, UP + 50], [890, UP + 50], [980, UP + 50], [1070, UP + 50], [1160, UP + 50], [1350, UP + 90]] },
   { name: 'where', w: 1300, mud: [230], hot: [[320, 560], [860, 1060]], who: [{ x: 700, who: 'big', left: true, follows: [420, wall(1300)] }], petals: [[960, 60], [1180, 60]] },
-  { name: 'let them', w: 1330, rise: PILED, mud: [230], hot: [[320, 1040]], who: [{ x: 570, who: 'small', left: true, pile: true }, { x: 860, who: 'small', left: true, pile: true }], petals: [[570, 150], [715, 60], [860, 150], [1180, 60]] },
+  { name: 'let them', w: 1330, rise: PILED, mud: [230], hot: [[320, 1040]], who: [{ x: 570, who: 'small', left: true, pile: true }, { x: 960, who: 'small', left: true, pile: true }], petals: [[570, 150], [765, 60], [960, 150], [1180, 60]] },
   { name: 'past a robber', w: 1500, mud: [230], hot: [[320, 480], [760, 1120]], who: [{ x: 620, who: 'big', left: true, follows: [420, wall(1500)] }, { x: 960, who: 'small', left: true }], petals: [[960, 150], [1240, 60]] },
   { name: 'up to him', w: 760, mud: [230], hot: [[320, 520]], who: [] },
   { name: 'upstairs', w: 900, flag: 205, mud: [], hot: [[290, 640]], who: [{ x: BIG + 2, who: 'big', tail: true }, { x: 390, who: 'small', left: true }, { x: wall(900), who: 'big', left: true }], petals: [[390, 150], [620, 60]] },

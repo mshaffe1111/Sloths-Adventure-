@@ -50,7 +50,7 @@ export class CoatPiece implements StagePiece {
     this.stepAside(dt, host);
     // (nor is he warmed while he is made to stand there)
     if (r.on || this.aside || this.lifted) heat?.coolHim();
-    this.watch(host);
+    this.watch(host); this.shows(host);
     L.hunters.forEach((h, i) => {
       const q = r.hunters[i], bed = bedOf(h, q), on = q.phase === 'sleeps';
       this.lies(host, L.ids[i], on, q.x, h.y, bed.w, bed.lift + bed.h);
@@ -81,6 +81,13 @@ export class CoatPiece implements StagePiece {
       BOX.x0 = Math.min(p.x - 40, h.gives - 70, s.x - 80); BOX.x1 = Math.max(p.x + 40, s.x + 90); BOX.y0 = h.y - 190; BOX.y1 = h.y + 40;
       host.frame(BOX);
     });
+  }
+  /** at the bare wall in his coat: the picture goes back so far that the nearer of the two who beg is in it */
+  private shows(host: PieceHost) {
+    const p = host.player, i = this.run.hunters.findIndex((h) => h.phase === 'begs' && h.first); if (i < 0) return;
+    const h = this.run.hunters[i], y = this.laid.hunters[i].y; if (Math.abs(p.x - h.x) > COAT.begs.seen) return;
+    BOX.x0 = Math.min(h.x, p.x) - 44; BOX.x1 = Math.max(h.x, p.x) + 30; BOX.y0 = y - 190; BOX.y1 = y + 40;
+    host.frame(BOX);
   }
   /** he holds the coat out */
   private get holds(): boolean { return this.run.on && this.run.hold > COAT.give.shows && this.grounded; }

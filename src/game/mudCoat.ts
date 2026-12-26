@@ -8,6 +8,7 @@
  *   ONE FOLLOWS  a big one with `follows` gets up when Pokey comes by in a coat, and trots after him; he lies down where he gets it, and near the end of his way he shuffles up to the wall. So Pokey leads
  *              him to where a step is wanted. In the wrong place? Fresh mud goes by, and he gets up and follows again; and from then on a short stop on the way does not lay him down.
  *   THREE OTHER WAYS UP  each is somebody he has helped, who helps him in his own way (the lead, 12-26):
+ *                (Pokey hopped over both and stands at the bare wall with his coat: they come up out of the ash and look after it, and the nearer one stretches a paw. The picture shows him)
  *      a TAIL    a big one with `tail` sits up on the ledge; Pokey holds the coat up to him from below; he falls asleep up there, and his tail slides down: a climb
  *      a PILE    little ones with `pile`: whoever has a coat trots to the wall and lies down, the second on top of the first: robbers make the stairs
  *      a LIFT    a big one with `lifts`: his small one has a coat now, he himself has none, and smiles: he cups his paws, and lifts Pokey up
@@ -39,6 +40,8 @@ export const COAT = {
   kind: 3, longer: 1.6,
   /** he puts it on (s); walks with it (px/s); looks at the small one before he goes, and rubs his neck after (s) */
   puts: 1, walks: 130, looks: 0.8,
+  /** (a pile) he stands at the bare wall, this near (px), still in his coat: they come up and beg; till he is this far from it again; so far off at most, to be in an upright picture with him */
+  begs: { from: 130, till: 420, seen: 390 },
   /** he steps aside in so long (s), so far from the middle of a small one, a big one (px); looks down till then, and at us till then (s) */
   steps: 0.24, aside: { small: 78, big: 68 }, down: 1, us: 1.9,
   /** coat gone: nothing hurts him for so long (s) */
@@ -66,11 +69,11 @@ export interface CoatRow { puddles: PuddleRow[]; hunters: HunterRow[]; /** the e
 /** as the stage holds it: each hunter's step (a platform, there once he sleeps), and the tired one's */
 export interface CoatLaid extends CoatRow { ids: number[]; tired: number[]; /** each tail's climb, or -1 */ tails: number[] }
 
-export type HunterPhase = 'ash' | 'shivers' | 'up' | 'sinks' | 'puts' | 'looks' | 'brings' | 'comes' | 'shy' | 'follows' | 'trots' | 'offers' | 'lifts' | 'sleeps';
-export interface HunterRun { phase: HunterPhase; t: number; /** his middle now */ x: number; bumps: number; /** he has just bumped him */ sorry: boolean; /** the tired one behind him sleeps */ given: boolean; /** (a big one) Pokey is beside him without a coat: so long now (s) */ sad: number; /** his small one has just had a coat: he is not sad now, till Pokey has walked off; `glad`: Pokey gave it himself, so long ago (s); -1: not so */ calm: boolean; glad: number; /** (a pile) which one he is in it, from the ground: 0, 1; -1: not in it */ nth: number; way: 1 | -1; /** (one who follows) so often he was woken where no step is wanted */ woken: number }
+export type HunterPhase = 'ash' | 'shivers' | 'up' | 'sinks' | 'puts' | 'looks' | 'brings' | 'comes' | 'shy' | 'follows' | 'begs' | 'trots' | 'offers' | 'lifts' | 'sleeps';
+export interface HunterRun { phase: HunterPhase; t: number; /** his middle now */ x: number; bumps: number; /** he has just bumped him */ sorry: boolean; /** the tired one behind him sleeps */ given: boolean; /** (a big one) Pokey is beside him without a coat: so long now (s) */ sad: number; /** his small one has just had a coat: he is not sad now, till Pokey has walked off; `glad`: Pokey gave it himself, so long ago (s); -1: not so */ calm: boolean; glad: number; /** (a pile) which one he is in it, from the ground: 0, 1; -1: not in it */ nth: number; way: 1 | -1; /** (one who follows) so often he was woken where no step is wanted */ woken: number; /** (begging) no other one begs nearer to Pokey: he stretches a paw */ first: boolean }
 /** `on`: he has a coat; `bare`: he had one, and it is gone; `safe`: nothing hurts him so long */
 export interface CoatRun { on: boolean; bare: boolean; safe: number; hunters: HunterRun[]; paw: number; /** he holds it out: for so long now (s), to whom (which way: 1 or -1) */ hold: number; to: 1 | -1; /** where he has been staying */ at: number; /** how long he has stood, or pushed or hopped on one spot */ stays: number; spot: number; /** in the air: where he hopped off; NaN: on the ground */ off: number; /** he stays by one who lifts him: so long now (s) */ asks: number; /** who he holds it out to sits over him, on a ledge */ high: boolean; /** and he takes it after so long (s, pushing) */ need: number }
-export const newCoatRun = (l: CoatRow): CoatRun => ({ on: false, bare: false, safe: 0, hold: 0, to: 1, at: -1e9, stays: 0, spot: -1e9, off: NaN, asks: 0, high: false, need: COAT.give.busy, hunters: l.hunters.map((h) => ({ phase: h.who === 'big' ? 'shy' : 'ash', t: 0, x: h.x, bumps: 0, sorry: false, given: false, sad: 0, calm: false, glad: -1, nth: -1, way: 1, woken: 0 })), paw: -1 });
+export const newCoatRun = (l: CoatRow): CoatRun => ({ on: false, bare: false, safe: 0, hold: 0, to: 1, at: -1e9, stays: 0, spot: -1e9, off: NaN, asks: 0, high: false, need: COAT.give.busy, hunters: l.hunters.map((h) => ({ phase: h.who === 'big' ? 'shy' : 'ash', t: 0, x: h.x, bumps: 0, sorry: false, given: false, sad: 0, calm: false, glad: -1, nth: -1, way: 1, woken: 0, first: false })), paw: -1 });
 export type CoatEvent = { what: 'mud' | 'shivers' | 'pops' | 'takes' | 'given' | 'wakes' | 'follows' | 'lies' | 'lifts' | 'bump' | 'gives' | 'sleeps' | 'paw' | 'plop'; who: number };
 
 export const inPuddle = (q: PuddleRow, x: number, y: number): boolean => Math.abs(x - q.x) < q.w / 2 - 6 && Math.abs(y - q.y) < 8;
@@ -113,6 +116,8 @@ export function stepCoat(l: CoatRow, r: CoatRun, dt: number, him: { x: number; y
     const h = r.hunters[i], K = HUNTER[row.who], dx = him.x - h.x, level = him.y <= row.y + 8 && him.y > row.y - K.tall;
     h.t += dt;
     const takes = () => { r.on = false; r.bare = true; r.safe = COAT.safe; h.way = dx >= 0 ? 1 : -1; go(h, 'puts'); out.push({ what: 'takes', who: i }); };
+    // (a pile: he stands at the bare wall, and would not let go of his coat: whoever could lie there asks for it)
+    if (row.pile !== undefined && r.on && (h.phase === 'ash' || h.phase === 'up' || h.phase === 'sinks') && row.pile - him.x < COAT.begs.from && dx > K.reach && Math.abs(him.y - row.y) < 190) go(h, 'begs');
     switch (h.phase) {
       case 'ash':
         // (only for who is down there with him, not for who walks over him on a ledge)
@@ -125,6 +130,12 @@ export function stepCoat(l: CoatRow, r: CoatRun, dt: number, him: { x: number; y
           if (r.safe <= 0) { h.bumps++; h.sorry = true; r.safe = COAT.safe; out.push({ what: 'bump', who: i }); go(h, 'sinks'); break; }
         }
         if (h.t >= COAT.up && !(easy && Math.abs(dx) < COAT.waits && Math.abs(him.y - row.y) < 190)) go(h, 'sinks');
+        break;
+      // (he never bumps from here: he only asks. With the coat back at his side, he has it)
+      case 'begs':
+        h.way = dx >= 0 ? 1 : -1; h.first = !l.hunters.some((q, k) => k !== i && r.hunters[k].phase === 'begs' && q.pile === row.pile && Math.abs(r.hunters[k].x - him.x) < Math.abs(dx));
+        if (level && Math.abs(dx) < K.reach && r.on) { takes(); break; }
+        if (!r.on || row.pile! - him.x > COAT.begs.till && dx < 0 || Math.abs(him.y - row.y) > 240) go(h, 'sinks');
         break;
       case 'sinks': if (h.t >= COAT.rest + (h.sorry ? COAT.sorry : 0)) go(h, 'ash'); break;
       case 'puts':
@@ -197,6 +208,7 @@ export function coatFaults(l: CoatRow, floors: ReadonlyArray<{ x0: number; x1: n
     if (h.follows && (h.who !== 'big' || !on(h.follows[0], K.w / 2, h.y) || !on(h.follows[1], K.w / 2, h.y) || h.x < h.follows[0] || h.x > h.follows[1])) out.push(`${at}: his way ${h.follows[0]}..${h.follows[1]} is not all on his floor, or he does not sit on it, or he is a small one`);
     if (h.tail) { const foot = floors.find((q) => q.x0 < h.tail!.x && q.x1 > h.tail!.x && q.y > h.y && Math.abs(q.y - h.tail!.bottom - TAIL_OVER) < 6); if (h.who !== 'big' || !foot || Math.abs(h.x - h.tail.x) > COAT.give.big) out.push(`${at}: his tail at ${h.tail.x} does not come down before a floor under him, near enough to hold a coat up to him`); }
     if (h.pile !== undefined && (h.who !== 'small' || Math.abs(f.x1 - h.pile) > 1 || l.hunters.filter((q) => q.pile === h.pile).length !== 2)) out.push(`${at}: a pile is two little ones, at the wall where their floor ends`);
+    if (h.pile !== undefined && !l.hunters.some((q) => q.pile === h.pile && h.pile! - q.x <= COAT.begs.seen)) out.push(`${at}: who stands at the bare wall at ${h.pile} does not see whom to go back for: the nearer one ${COAT.begs.seen} px off at most`);
     if (h.lifts && (h.gives === undefined || !on(h.lifts.x, 20, h.lifts.y) || Math.abs(h.lifts.x - h.x) > 200)) out.push(`${at}: he lifts to ${h.lifts.x}, ${h.lifts.y}: no floor there, or too far, or he has no small one to be glad about`);
     if (h.gives !== undefined && h.who !== 'big') out.push(`${at}: a small one hands nothing on`);
     if (h.gives !== undefined && !on(h.gives, HUNTER.small.w / 2, h.y)) out.push(`${at}: the small one at ${h.gives} does not lie on his floor`);

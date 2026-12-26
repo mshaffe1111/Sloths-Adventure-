@@ -60,7 +60,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
       if (q.on && q.g) await once('coat');
       for (const h of q.hunters) if (['brings', 'comes'].includes(h.phase)) await once(h.phase);
       if (k >= 0) await once(`${k}-${q.hunters[k].phase}`);
-      if (q.hunters.some((h) => h.phase === 'lifts' && h.at > 0.5)) await once('lifted'); if (q.hunters.filter((h) => h.pile && h.phase === 'sleeps' && h.at > 0.5 && Math.abs(h.x - q.x) < 160).length === 2) await once('piled'); if (q.holds && q.hunters.some((h) => h.tail && Math.abs(h.tail.x - q.x) < 130)) await once('holds-up');
+      if (q.hunters.some((h) => h.phase === 'lifts' && h.at > 0.5)) await once('lifted'); if (q.hunters.some((h) => h.phase === 'begs' && h.at > 1)) await once('begged'); if (q.hunters.filter((h) => h.pile && h.phase === 'sleeps' && h.at > 0.5 && Math.abs(h.x - q.x) < 160).length === 2) await once('piled'); if (q.holds && q.hunters.some((h) => h.tail && Math.abs(h.tail.x - q.x) < 130)) await once('holds-up');
       if (q.holds) await once('holds'); if (q.sad >= 0) await once('sad'); if (q.glad > 0.3) await once('smiles'); if (q.glad > 2) await once('smiles-at-him');
       if (q.look) await once(`looks-${q.look}`);
       if (q.paw > 0) await once('paw'); if (q.paw > 0.85) await once('plop'); if (q.paw > 1.9) await once('cloud');
