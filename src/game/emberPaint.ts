@@ -60,3 +60,9 @@ export function paintWick(g: G, x: number, y0: number, end: number, dx: number, 
 }
 /** the doorstep with its mat, its middle at x, on the road at y */
 export function paintStep(g: G, x: number, y: number): void { stamp(g, 'step', x - 110, y - 8); }
+/** the lamps that stand in the night past `e`, as outlines a little lighter than it, the nearest plainest; nothing in it is as light as a coal */
+export function paintPosts(g: G, e: number, x1: number, posts: ReadonlyArray<{ x: number; y: number; floor: number }>): void {
+  g.fillStyle = 'rgb(74, 32, 33)'; const al = g.globalAlpha; let i = 0;
+  for (const p of posts) { if (p.x < e + 60 || p.x > x1 + 40) continue; g.globalAlpha = al * (0.55 - Math.min(0.3, i++ * 0.1)); g.beginPath(); g.moveTo(p.x - 24, p.y); g.lineTo(p.x + 24, p.y); g.lineTo(p.x + 12, p.y + 17); g.lineTo(p.x + 4, p.y + 17); g.lineTo(p.x + 4, p.floor - 7); g.lineTo(p.x + 17, p.floor - 7); g.lineTo(p.x + 17, p.floor); g.lineTo(p.x - 17, p.floor); g.lineTo(p.x - 17, p.floor - 7); g.lineTo(p.x - 4, p.floor - 7); g.lineTo(p.x - 4, p.y + 17); g.lineTo(p.x - 12, p.y + 17); g.closePath(); g.fill(); }
+  g.globalAlpha = al;
+}

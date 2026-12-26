@@ -2,7 +2,7 @@
  * pieces/lampRoadPiece — THE LAMPS HE LIGHTS BY LETTING THE FIRE PAST HIM on the piece hook (lampRoad.ts has the rules; its coals are fireLine.ts's, run by `Fires`; ENG-W9FIRE). What is lit stays lit, a lost
  * life and all. It holds him at the end of the light (never a step into the dark), and paints the dark. It names no stage.
  */
-import { inEmber, paintLamp, paintStep, paintWick, wearEmber } from '../emberPaint.ts';
+import { inEmber, paintPosts, paintLamp, paintStep, paintWick, wearEmber } from '../emberPaint.ts';
 import { sound } from '../audio.ts';
 import { drawEmber, drawGlow } from '../emberArt.ts';
 import { catches, lightEnd, SHOW, showing, stepPlay, litAt, newStand, ROAD, standNow, staysLit, stepStand, type Did, type Lamp, type LampRoadRow, type LampStand, type StandRun } from '../lampRoad.ts';
@@ -22,12 +22,14 @@ const DARK = '13, 11, 17', IRON = '#8b8a94', WICK = '#c8b28a';
 
 /** the dark over the hills: black up to so high over the road (px), thinner over so many more, and at last this dark (1: black) */
 const HILLS = { low: 150, fades: 90, thin: 0.79 } as const;
+/** the night of World 9 is a deep red-brown, no black: the hills go over into it without a seam (ART-W6); and it comes over so long a way (px) from the end of the light */
+const NIGHT = '19, 7, 11', DEEPENS = 200;
 /** where the light goes over into the dark, across; and up to the hills: made once */
 function softEdge(): HTMLCanvasElement | null {
   if (typeof document === 'undefined') return null;
   const c = document.createElement('canvas'), W = (c.width = 56), H = (c.height = 24), g = c.getContext('2d'); if (!g) return null;
-  const at = [[0, 0], [0.3, 0.16], [0.6, 0.62], [0.85, 0.93], [1, 1]] as const;
-  for (let x = 0; x < W; x++) { const u = x / (W - 1), k = at.findIndex((q) => q[0] >= u) || 1, [a, b] = [at[k - 1], at[k]], dark = a[1] + ((b[1] - a[1]) * (u - a[0])) / (b[0] - a[0]); for (let y = 0; y < H; y++) { g.fillStyle = `rgba(${DARK}, ${(dark * (HILLS.thin + ((1 - HILLS.thin) * y) / (H - 1))).toFixed(3)})`; g.fillRect(x, y, 1, 1); } }
+  const at = [[0, 0], [0.12, 0.14], [0.28, 0.54], [0.46, 0.82], [0.7, 0.95], [1, 1]] as const;
+  for (let x = 0; x < W; x++) { const u = x / (W - 1), k = at.findIndex((q) => q[0] >= u) || 1, [a, b] = [at[k - 1], at[k]], dark = a[1] + ((b[1] - a[1]) * (u - a[0])) / (b[0] - a[0]); for (let y = 0; y < H; y++) { g.fillStyle = `rgba(${NIGHT}, ${(dark * (HILLS.thin + ((1 - HILLS.thin) * y) / (H - 1))).toFixed(3)})`; g.fillRect(x, y, 1, 1); } }
   return c;
 }
 
@@ -242,7 +244,7 @@ export class LampRoadPiece implements StagePiece {
         s.lamps.forEach((l, k) => { if (l.x > this.shownEnd + 70) return; this.lamp(ctx, l, s, i, k, host.t); if (l.petal && this.burn(i, k) < 1) drawLoosePetal(ctx, l.x, s.floor - l.up - 9, host.t); });
       });
       this.row.meets?.forEach((m, i) => { if (m.lamp.x < v.x - 160 || m.lamp.x > Math.min(x1 + 60, this.shownEnd + 70)) return; const a = this.meetLit[i], u = a < 0 ? 0 : Math.min(1, (this.t - a) / ROAD.burns); this.lampAt(ctx, m.lamp, m.floor, u, 0, i, 0, 1, host.t); if (u < 0.5) drawLoosePetal(ctx, m.lamp.x, m.floor - m.lamp.up - 9, host.t); });
-      if (this.row.mat) this.mat(ctx, this.row.mat);
+      if (this.row.mat) this.mat(ctx, this.row.mat, last);
       this.fires.drawUnder(ctx, host);
       return;
     }
@@ -281,17 +283,22 @@ export class LampRoadPiece implements StagePiece {
    * coals come from and what waits for him stands, it is black. `floor`: the road he is on
    */
   private night(ctx: CanvasRenderingContext2D, e: number, v: PieceHost['view'], floor: number) {
-    const y0 = v.y - 20, y1 = v.y + v.h + 20, low = floor - HILLS.low, high = low - HILLS.fades, m = ctx.getTransform(), x = (Math.round(m.a * (e + 82) + m.e) - m.e) / m.a /* on a dot of the screen: no hairline where the two meet */, across = x - e + 30, w = v.x + v.w + 20 - x;
+    const y0 = v.y - 20, y1 = v.y + v.h + 20, low = floor - HILLS.low, high = low - HILLS.fades, m = ctx.getTransform(), x = (Math.round(m.a * (e - 30 + DEEPENS) + m.e) - m.e) / m.a /* on a dot of the screen: no hairline where the two meet */, across = x - e + 30, w = v.x + v.w + 20 - x;
     this.soft ??= softEdge();
     if (this.soft) {
       const [W, H] = [this.soft.width, this.soft.height];
       ctx.drawImage(this.soft, 0, 0, W, 1, e - 30, y0, across, Math.max(0, high - y0)); ctx.drawImage(this.soft, 0, 0, W, H, e - 30, high, across, low - high); ctx.drawImage(this.soft, 0, H - 1, W, 1, e - 30, low, across, Math.max(0, y1 - low));
     }
-    if (w <= 0) return;
-    const g = ctx.createLinearGradient(0, high, 0, low); g.addColorStop(0, `rgba(${DARK}, ${HILLS.thin})`); g.addColorStop(1, `rgba(${DARK}, 1)`);
-    ctx.fillStyle = g; ctx.fillRect(x, y0, w, y1 - y0);
+    if (w > 0) {
+      const g = ctx.createLinearGradient(0, high, 0, low); g.addColorStop(0, `rgba(${NIGHT}, ${HILLS.thin})`); g.addColorStop(1, `rgba(${NIGHT}, 1)`);
+      ctx.fillStyle = g; ctx.fillRect(x, y0, w, y1 - y0);
+    }
+    paintPosts(ctx, e, v.x + v.w + 20, this.ahead());
   }
   private soft: HTMLCanvasElement | null = null;
+  /** the lamps further on, as they stand: their outlines in the night say that there is more road */
+  private ahead(): Array<{ x: number; y: number; floor: number }> { return (this.posts ??= this.row.stands.flatMap((s) => [...s.lamps].reverse().map((l) => ({ x: l.x, y: s.floor - l.up, floor: s.floor })).sort((a, b) => a.x - b.x))); }
+  private posts?: Array<{ x: number; y: number; floor: number }>;
   /** the road the dark lies on now, as drawn (it glides from one height to the next) */
   private darkY = NaN;
   private readonly pools = new Map<number, Array<{ x: number; y: number; r: number; k: number }>>();
@@ -335,8 +342,9 @@ export class LampRoadPiece implements StagePiece {
     if (paint) return;
     ctx.fillStyle = IRON; ctx.beginPath(); ctx.moveTo(l.x - 24, y); ctx.lineTo(l.x + 24, y); ctx.lineTo(l.x + 13, y + 17); ctx.lineTo(l.x - 13, y + 17); ctx.closePath(); ctx.fill();
   }
-  private mat(ctx: CanvasRenderingContext2D, m: { x: number; floor: number }) {
-    if (inEmber()) { paintStep(ctx, m.x, m.floor); return; }
+  private mat(ctx: CanvasRenderingContext2D, m: { x: number; floor: number }, /** how far the last light has come */ last: number) {
+    // (what it says is read when the light comes to it, not before)
+    if (inEmber()) { ctx.globalAlpha = 0.12 + 0.88 * Math.min(1, last * 2); paintStep(ctx, m.x, m.floor); ctx.globalAlpha = 1; return; }
     ctx.fillStyle = '#9c7f58'; ctx.fillRect(m.x - 66, m.floor - 5, 132, 9);
     ctx.fillStyle = '#b49a72'; ctx.fillRect(m.x - 62, m.floor + 18, 124, 48);
     ctx.fillStyle = '#2b2320'; ctx.textAlign = 'center'; ctx.font = '800 21px Outfit, sans-serif'; ctx.fillText('WELCOME', m.x, m.floor + 40); ctx.font = '700 11px Outfit, sans-serif'; ctx.fillText('GO AWAY', m.x, m.floor + 57); ctx.textAlign = 'start';
