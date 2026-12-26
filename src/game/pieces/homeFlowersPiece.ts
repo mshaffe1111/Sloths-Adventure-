@@ -13,7 +13,7 @@ import { drawHeroSloth } from '../vectorArt.ts';
 import { drawBranchArt } from '../protoArt.ts';
 import { BIG, DarkSheet, glints, hole, HOME_ART, lip, post, soft, stalk, trunk, warmGround } from '../homeFlowersArt.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
-import { aheadOf, backTo, bedOf, bends, besideCold, coldBy, bowOf, dirOf, flight, type Flower, headOf, HOME, leanOf, type HomeEvent, type HomeRow, type HomeRun, liftAt, lose, lasts, newHome, nextLight, roadBack, type Place, stepHome, touches } from '../homeFlowers.ts';
+import { aheadOf, backTo, BED, bedOf, bends, besideCold, coldBy, bowOf, dirOf, flight, type Flower, headOf, HOME, leanOf, type HomeEvent, type HomeRow, type HomeRun, liftAt, lose, lasts, newHome, nextLight, roadBack, type Place, stepHome, touches } from '../homeFlowers.ts';
 
 type G = CanvasRenderingContext2D;
 const TAU = Math.PI * 2;
@@ -23,6 +23,7 @@ const BREATH = 0.7;
 const GREAT = { up: 760, along: 150 } as const;
 /** THE TUNE: a scale with no wrong neighbours, in half tones, low to high and down again */
 const TUNE = [0, 2, 4, 7, 9, 12, 14, 16, 19, 16, 14, 12, 9, 7, 4, 2] as const;
+const GOODNIGHT = [12, 9, 7, 4, 2, 0] as const;
 /** notes of the tune together (half tones): what shines or chimes here. (Not the wind chime: its recording is a wooden clatter, pieceSounds.test.ts) */
 const chord = (...semis: number[]): void => { for (const n of semis) sound.playRoadStep(n); };
 /** ON FOOT IN THE DARK HALF THE WOOD WAKES BEFORE HIM: every so many px a seedling opens, so far ahead of his foot (upright, what lies behind him is out of the picture), and on over a gap to the next bough,
@@ -39,6 +40,9 @@ const STANDS = 3.2;
 /** so far past the cold one and nothing given, he is not going to (px) */
 const PASSED = 180;
 /** put back with the old thumb still down he is told after a second, and again every so many (s) */
+/** THE GREAT TREE'S OWN LIGHTS, all over its crown, from its middle (px): how far each lies from his, 0..1 (`d`: so it wakes), how far down (`h`: so it goes out). None where his own hang, nor in the bough he stands on */
+const FOLK = Array.from({ length: 90 }, (_, i) => ({ a: (i * 0.7548776662) % 1, b: (i * 0.5698402909) % 1 })).map(({ a, b }, i) => ({ x: (a - 0.5) * 640, y: -290 + b * 420, r: 2.6 + (i % 3) * 0.7 })).filter((q) => Math.hypot(q.x, q.y) > 100 && Math.hypot(q.x / 330, (q.y + 80) / 230) < 1)
+  .map((q) => ({ ...q, d: Math.min(1, (Math.hypot(q.x, q.y) - 100) / 280), h: (q.y + 290) / 420 }));
 /** he stands at the shut gate the second time: the moment a wayside line waits for (wayside.ts) */
 const GATE_AGAIN = 'home:gate';
 /** what he does that gets him somewhere: the lost watch counts these (homeWords.ts) */
@@ -179,7 +183,9 @@ export class HomeFlowersPiece implements StagePiece {
       host.frame(b);
     }
     // (each light that goes up to bed has its note)
-    if (r.foot && s.phase === 'bed') { const n = (t: number) => Math.floor((t / bedOf(r)) * 7.5); if (n(s.bedT) !== n(s.bedT - dt) && n(s.bedT) < 6) sound.playRoadStep(TUNE[5 - n(s.bedT)]); }
+    if (r.foot && s.phase === 'bed') { const n = (t: number) => Math.floor((t / BED.up) * 7.5), o = (t: number) => Math.floor(((t - BED.out) / (BED.dark - BED.out)) * GOODNIGHT.length); if (n(s.bedT) !== n(s.bedT - dt) && n(s.bedT) < 6) sound.playRoadStep(TUNE[5 - n(s.bedT)]);
+      // (and as they go out the same tune goes down to its lowest note)
+      if (o(s.bedT) !== o(s.bedT - dt) && o(s.bedT) >= 0 && o(s.bedT) < GOODNIGHT.length) sound.playRoadStep(GOODNIGHT[o(s.bedT)]); }
     this.leaptFor(dt, p); if (this.at === 0 && r.lamp && s.phase === 'out' && s.t <= dt * 1.5 && !this.picked) { this.picked = true; this.note('jar', -1, p.x); chord(7, 12); } this.sitsBy(dt, host); this.talks(dt, host); this.comeOn(p.x); this.glows(dt); this.grounds(dt, p.x); this.walks(dt, host); this.flies(dt, p); this.looksAhead(dt, host); this.sees(dt, p); this.flown(dt);
     // (THE GREAT FLOWER HE WAKES ON looks as if it threw him, and so it does: a hop off it is a high soft one, towards home)
     const great = r.dark && s.phase === 'before' ? r.bed : s.phase === 'home' && !s.deep && s.lift < 0 ? r.quiet : undefined;
@@ -558,14 +564,20 @@ export class HomeFlowersPiece implements StagePiece {
     if (Number.isNaN(this.metAt.t) && p.grounded && Math.abs(p.y - q.floor) < 6 && Math.abs(p.x - q.x) < 100) { this.metAt.t = host.t; this.metAt.x = x; this.metAt.y = q.floor; }
     drawDotFrame(ctx, 'perch', x, q.floor - (f.h * k) / 2 + 2, k, p.x < x ? -1 : 1);
   }
-  /** the lights go up to bed in the crown, and sleep there */
+  /** the lights go up to bed in the crown, the whole tree answers, and then it is LIGHTS OUT (homeFlowers.ts BED); after that his own glow on, low, as night lights do, and full again for the last look back */
   private toBed(ctx: G, r: HomeRow, s: HomeRun, t: number) {
-    const { x, floor } = r.bed, cx = x + dirOf(r) * 80, high = this.high(r);
-    const up = s.phase === 'home' || s.phase === 'done' ? 1 : s.phase === 'bed' ? s.bedT / bedOf(r) : 0;
-    if (up > 0) for (let k = 0; k < HOME.lights - 1 - s.given.length - (s.firstTo >= 0 ? 1 : 0); k++) {
+    const { x, floor } = r.bed, cx = x + dirOf(r) * 80, high = this.high(r), up = s.phase === 'home' || s.phase === 'done' ? 1 : s.phase === 'bed' ? Math.min(1, s.bedT / (r.foot ? BED.up : bedOf(r))) : 0; if (up <= 0) return;
+    const T = r.foot && s.phase === 'bed' ? s.bedT : NaN, on = (from: number) => Math.max(0, Math.min(1, (T - from) / 0.35));
+    // (who lives there: each wakes as the light reaches it, and goes out in its turn, the topmost first)
+    if (T > BED.stirs && T < BED.dark) for (const q of FOLK) {
+      const a = on(BED.stirs + q.d * (BED.all - BED.stirs - 0.35)) * (1 - on(BED.out + q.h * (BED.dark - BED.out - 0.9)));
+      if (a > 0) this.dot(ctx, cx + q.x, floor - high + q.y, q.r + 0.5 * Math.sin(t * 2.4 + q.x), a * 0.85);
+    }
+    for (let k = 0; k < HOME.lights - 1 - s.given.length - (s.firstTo >= 0 ? 1 : 0); k++) {
       // (six of the seven: the last one sleeps on in the jar, dark, until 8-9)
       const u = Math.max(0, Math.min(1, r.foot ? up * 2.4 - k * 0.26 : up * 1.7 - k * 0.1)), e = u * u * (3 - 2 * u), a = (k / (HOME.lights - 1)) * TAU, tx = cx + Math.cos(a) * 66, ty = floor - high + Math.sin(a) * 60;
-      this.dot(ctx, x + (tx - x) * e + Math.sin(u * 9 + k) * 18 * (1 - e), floor - 50 + (ty - floor + 50) * e, 5 + Math.sin(t * 2 + k), 1);
+      const low = !r.foot || s.phase === 'done' ? 0 : s.phase === 'home' ? 1 : on(BED.dark - 0.75 + k * 0.1), glow = 1 - low * (0.6 - 0.12 * Math.sin(t * 1.3 + k));
+      this.dot(ctx, x + (tx - x) * e + Math.sin(u * 9 + k) * 18 * (1 - e), floor - 50 + (ty - floor + 50) * e, 5 + Math.sin(t * 2 + k), glow);
     }
   }
   private dot(ctx: G, x: number, y: number, r: number, a: number) {
@@ -656,7 +668,7 @@ export class HomeFlowersPiece implements StagePiece {
       if (row.quiet) at(row.quiet.x, row.quiet.floor - 50, 240, 0.95 * (q.phase === 'home' ? (q.deep ? Math.max(0.35, 1 - q.deepT / 3) : 1) : 0.3));
       for (const f of row.flowers) if (f.find && q.phase === 'home') at(f.find.to.x, f.find.to.floor, 150, 0.8);
       if (row.dark) { at(row.bed.x, row.bed.floor - 50, 240, 0.95 * (q.phase === 'before' ? 1 : Math.max(0.35, 1 - q.t / 3))); return; }
-      if (q.phase === 'home' || q.phase === 'bed' || q.phase === 'done') at(row.bed.x + dirOf(row) * 30, row.bed.floor - 160, 330, 0.95); else at(row.bed.x + dirOf(row) * 80, row.bed.floor - 340, 150, 0.45);
+      if (q.phase === 'home' || q.phase === 'bed' || q.phase === 'done') { /* (and with its lights out the tree is dark again, but for his own) */ const o = !row.foot || q.phase === 'done' ? 0 : q.phase === 'home' ? 1 : Math.max(0, Math.min(1, (q.bedT - BED.out) / (BED.dark - BED.out))); at(row.bed.x + dirOf(row) * 30, row.bed.floor - 160, 330, 0.95 - 0.4 * o); } else at(row.bed.x + dirOf(row) * 80, row.bed.floor - 340, 150, 0.45);
     });
     // (a cold one is seen, shut, in his own light and a little of its own)
     if (s.phase === 'out') r.flowers.forEach((f, i) => { if (f.cold && s.taken[i]) at(f.x, headOf(f).floor + 40, 230, 0.9); });

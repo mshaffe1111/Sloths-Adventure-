@@ -130,7 +130,12 @@ export const coldBy = (r: HomeRow, s: Pick<HomeRun, 'phase' | 'taken'>, h: Hero)
 /** how many lights his jar holds now */
 export const jarOf = (r: HomeRow, s: Pick<HomeRun, 'given'>): number => (r.awake ?? HOME.lights) - s.given.length;
 /** how long they take to bed (s): up in the crown, one by one */
-export const bedOf = (r: HomeRow): number => (r.foot ? 3.6 : HOME.bed);
+/**
+ * LIGHTS OUT, at the great tree (s): his lights are up in the crown by `up`; from `stirs` on the whole tree answers them, light after light, outward from his, till `all`; then from `out` on they go out, one by
+ * one, from the top down as windows do at bedtime, his own the last, dark by `dark`; and at `ends` the first comes down to him and it is homeward (the lead, 12-26: a few seconds more by a thing to look at)
+ */
+export const BED = { up: 3.6, stirs: 2.3, all: 4.4, out: 4.9, dark: 7.7, ends: 8.4 } as const;
+export const bedOf = (r: HomeRow): number => (r.foot ? BED.ends : HOME.bed);
 /** his breath, whole, in the dark (s) */
 export const breathOf = (easy: boolean): number => (easy ? HOME.breathEasy : HOME.breath);
 /** the cold one in the dark he is beside, on his feet (its number, -1 none) */
