@@ -1,0 +1,26 @@
+side easy no second tap down on a crown 10x, thrown back within 4 s 0x; tries lost 0; 1 2 3 4 5 6 7 8 9 10
+side easy second tap down on a crown 10x, thrown back within 4 s 2x; tries lost 2; 1 2 3 4! 5 6! 7 8 9 9
+up normal no second tap down on a crown 10x, thrown back within 4 s 1x; tries lost 3; 1 1 2 3 4 5 6 7 8 9!
+up normal second tap down on a crown 8x, thrown back within 4 s 2x; tries lost 3; 1 2 3 4! 5 6 7 8!
+9.8 a letter: closed
+19.4 up into flower 0 again, dream, falls 0
+29.1 up into flower 1 again, awake, falls 2
+37.8 up into flower 2 again, dream, falls 4
+up normal {"late":0.3,"fork":"waits","past":"high"} NOT WON 43.8 s, falls 4 doors 8 finds 0 slowest look 816 ms, page errors 0
+16.1 hangs awake 0 | 19.2 asleep 0 | 19.9 hangs dream 0 | 21.2 tapir lies 5140 | 21.2 awake 0 | 22.0 falls 3505 | 22.0 hangs dream 0 | 23.5 tapir lies 5140 | 23.5 awake 0 | 24.3 falls 3513 | 24.3 hangs awake 0 | 25.2 asleep 0 | 28.0 hangs dream 1 | 28.9 tapir lies 5140 | 28.9 awake 1 | 29.7 hangs awake 1 | 30.3 asleep 1 | 31.2 falls 4235 | 31.2 hangs awake 1 | 32.1 asleep 1 | 32.9 falls 4217 | 32.9 hangs dream 1 | 33.8 tapir lies 5140 | 33.8 awake 1 | 36.7 hangs awake 2 | 37.6 asleep 2 | 37.6 tapir looks 5140 | 38.3 hangs dream 2 | 39.0 tapir lies 4850 | 39.0 awake 2
+11.2 a letter: closed
+second flick 1100 ms after the first, flower 0: OFF IT
+second flick 1100 ms after the first, flower 0: OFF IT
+second flick 1100 ms after the first, flower 0: OFF IT
+second flick 1100 ms after the first, flower 0: OFF IT
+second flick 1100 ms after the first, flower 0: OFF IT
+second flick 1100 ms after the first, flower 0: OFF IT
+second flick 1100 ms after the first, flower 0: OFF IT
+second flick 1100 ms after the first, flower 0: OFF IT
+second flick 1100 ms after the first, flower 0: OFF IT
+second flick 1100 ms after the first, flower 0: OFF IT
+second flick 1100 ms after the first, flower 0: OFF IT
+second flick 1100 ms after the first, flower 0: OFF IT
+second flick 1100 ms after the first, flower 0: OFF IT
+side easy {"late":0.3,"fork":"waits","past":"high"} NOT WON 48.9 s, falls 12 doors 0 finds 0 slowest look 1003 ms, page errors 0
+15.7 hangs awake 0 | 16.4 hops off 0 | 17.5 falls 3592 | 18.4 hangs awake 0 | 19.1 hops off 0 | 20.2 falls 3597 | 21.1 hangs awake 0 | 21.8 hops off 0 | 22.9 falls 3600 | 23.8 hangs awake 0 | 24.5 hops off 0 | 25.6 falls 3606 | 26.5 hangs awake 0 | 27.2 hops off 0 | 28.3 falls 3608 | 29.2 hangs awake 0 | 29.9 hops off 0 | 31.0 falls 3585 | 31.8 hangs awake 0 | 32.5 hops off 0 | 33.7 falls 3608 | 34.5 hangs awake 0 | 35.2 hops off 0 | 36.3 falls 3590 | 37.2 hangs awake 0 | 37.9 hops off 0 | 39.0 falls 3604 | 39.8 hangs awake 0 | 40.6 hops off 0 | 41.7 falls 3608 | 42.5 hangs awake 0 | 43.3 hops off 0 | 44.4 falls 3605 | 45.2 hangs awake 0 | 46.0 hops off 0 | 47.1 falls 3599 | 47.9 hangs awake 0 | 48.6 hops off 0
