@@ -32,6 +32,7 @@ import { playTree } from '../difficulty/nightTreeHand.ts';
 import { sunPlay } from './sunGames.ts';
 
 import { playGlide } from '../difficulty/glideHand.ts';
+import { playHome } from '../difficulty/homeHand.ts';
 
 export type Pace2 = 'quick' | 'typical';
 /** he is at the door, or where he was when he stopped */
@@ -59,6 +60,7 @@ export const WAY_HANDS: Readonly<Record<string, (setting: Setting, w: Pace2, see
   '8-1': (s, w, n) => { const q = w === 'quick' ? sunPlay('level', 6, 'read', n, 420, false, s) : sunPlay('level', 12, 'read', n, 420, false, s, 9); return { out: q.home, at: `tree ${q.P.sun.tree}, x ${Math.round(q.p.x)}, y ${Math.round(q.p.y)}, ${q.falls} falls` }; },
   // (two worlds in one tree, asleep and awake by turns: no bot knows a flower. Quick goes straight on past the find; the ordinary one flicks as people do)
   '8-2': (s, w, n) => { const q = dreamWalk(w === 'quick' ? { late: 0.15, off: 10, seed: n } : { late: 0.35, off: 25, loose: true, fork: 'waits', past: 'high', seed: n }, s, 400, 'level'); return { out: q.won, at: `${q.log.at(-1) ? JSON.stringify(q.log.at(-1)) : 'the start'}, ${q.t.toFixed(0)} s in` }; },
+  '8-4': playHome, // (DIRECT-68's hand)
   '8-6': playGlide, // (ENG-SWIM's hand)
   '8-3': playCatch, // (ENG-W5E's hand)
   '8-7': playSleep, // (ENG-W6HERD's hand)
