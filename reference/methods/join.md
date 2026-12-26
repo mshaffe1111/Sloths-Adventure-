@@ -1,5 +1,5 @@
 # Method: one tree that every lane joins
-Last proven: 2026-12-24, t-eng-w6a, World 7 (0.10.24): 30 joins in one afternoon, one red found after the freeze. Owner of the last update: ENG-W6A.
+Last proven: 2026-12-25, t-eng-w6a, 0.10.25: 30 joins, the whole suite on two machines, one last full run, no red after the freeze. Owner of the last update: ENG-W6A.
 ## When to use it
 Many lanes build one release at once, and one session holds the tree that ships.
 ## Steps
@@ -10,9 +10,18 @@ Many lanes build one release at once, and one session holds the tree that ships.
 5. Painted things: `tools/perf/thingsee.mjs` and the draw check on every level the join touched.
 6. Push when the tests have ANSWERED. A run that a time limit cut off is no answer: long tests go in the background.
 7. Tell the lead the hash, what ran on it, and what did not.
-8. Freeze: one hash, sent to everybody in one go, every check on that hash; the parts shared out over the free sessions.
+8. **Rehearse the next joins on a throwaway copy before their yes comes** (`git merge --no-commit`, or the patch with `git apply`): a clash is then found hours early, and the join itself takes minutes.
+9. After every join write down the hash of the tree (`git rev-parse HEAD^{tree}`). With the list of steps anybody can build the same tree again and prove it.
+10. What may have to come out again goes in as ONE commit (`git merge --squash`), and the tree without it is built and tested beside the other while the question is open.
+11. Freeze: one hash, sent to everybody in one go, every check on that hash; the parts shared out over the free sessions.
 ## Pitfalls we already paid for
 - 12-24: 46 test files picked by hand at 7-6's join missed `helpVoice.test.ts`; touched.ts names it. Found after the freeze, a second GitHub run paid for it.
 - 12-24: 7-1's arcades were pushed while their test had been cut off by a limit of my own. It was green when it ran again; it might not have been.
 - 12-24: a big branch fetched whole nearly filled the disk. Take one commit's change with `gh api repos/<repo>/compare/<base>...<hash>` and `git apply`.
 - 12-24: a stopped test run went on by itself, because its queue (xargs) lived on. Stop the queue first, then the tests.
+- 12-25: a long run started loose (setsid, nohup) does not keep the container awake, and died with it. Start it as a tracked background task.
+- 12-25: "chunkcheck green" was sent to the lead in the same breath as the check, and the check had failed. A message goes out after the answer, never beside it.
+- 12-25: a picture made by many hands is looked at over a bright colour nobody painted with: holes in it show at once (the monkeys' hands, the coati's legs).
+- 12-25: two lanes had cured one fault in two ways, in different lines of one file; git joined both without a word, and one cure forbade what the other allowed. Where two changes meet in ONE file, read the joined file, not only the conflicts.
+- 12-25: the lists of files were to be recorded "by adding only", so that nothing got lost. It would have kept for good what a join had just taken out. Record afresh, and name what went, one by one.
+- 12-25: what may have to come out alone gets its own full run after the run of everything else: a red in it is its own, and nobody guesses.

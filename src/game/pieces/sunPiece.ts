@@ -129,7 +129,7 @@ export class SunPiece implements StagePiece {
     this.dim += ((S.lights(p.x, p.y - 30) && !(E && this.up_ > 0.35) ? 0 : 1) - this.dim) * Math.min(1, dt * 7);
     // under the lowest thing between his last tree and the next: gone
     const from = trees[S.tree], to = trees[S.tree + 1] ?? from;
-    if (p.y > Math.max(from.y, to.y) + (S.row.deep ?? 330)) { this.say('falls', host); this.back(); this.missed(host); host.setBack(from.x, from.y); this.fresh.setBack(); }
+    if (p.y > Math.max(from.y, to.y) + (S.row.deep ?? 330)) { this.say('falls', host); this.back(); this.missed(host); host.setBack(from.x, from.y, 'loss'); this.fresh.setBack(); }
     // the view: him, more of what comes than of what is gone, and both ways, the low and the high. It stands still over one tree's question; up the last trunk it goes a leaf at a time
     if (p.grounded) this.floor = p.y;
     if (S.carried) { host.frame({ x0: p.x - 190, x1: p.x + 510, y0: this.floor - 330, y1: this.floor + (this.low(host) ? 60 : 200), foot: host.view.h > host.view.w ? 0.72 : 0.95, still: 'both' }); return; }

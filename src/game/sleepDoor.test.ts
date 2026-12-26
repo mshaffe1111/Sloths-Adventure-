@@ -29,6 +29,25 @@ test('the first time over him, noses met or not: from his middle on a flick lets
 test('they stand nose to nose, and he lets go, sooner or later: it slips over, the row steps back, nobody falls, and all seven are in bed soon', () => {
   for (const easy of [false, true]) for (const late of [0, 0.5, 1, DOOR.nose[easy ? 1 : 0] - 0.2]) { const r = start(easy); on(r, 14, () => r.noses > 0); on(r, late); r.leave(); assert.equal(r.shuts, 1, `${late}`); assert.ok(r.slipped); for (let t = 0; t < 0.45; t += DT) r.step(DT, air); r.take(0, hang); on(r, 14, () => r.done); assert.ok(r.done, `${easy} ${late}`); assert.equal(count(r, 'falls'), 0); assert.ok(r.t < 22); }
 });
+/** the level's own tree: both bunches on their pegs under the door's floor, `first` up before the other; he stands by the first of the four, or not; and then he hangs there */
+const upstairs = (easy: boolean, first: 0 | 1, aside: boolean) => {
+  const up = sleepLayout('level').sleepwalk!.ground!.up!, r = new Sleepwalk(up, easy), y = up.doors![0], k = up.gaps.findIndex((g) => g.y === y), g = up.gaps[k], away: Him = { x: 470, y: 1050, vx: 0, vy: 0, grounded: true }, here: Him = { x: (g.x0 + g.x1) / 2, y: y + 6, vx: 0, vy: 90, grounded: false }; r.met = 1;
+  for (const den of [0, 1]) { const goes = den ? -1 : 1, i = up.ladders!.findIndex((l) => l.y1 === y && l.x > here.x === goes < 0), l = up.ladders![i]; r.walkers.filter((w) => w.den === den).forEach((w, n) => Object.assign(w, { how: 'climbs', slot: undefined, ladder: i, rung: 3, across: 3, side: goes, dir: goes, nap: false, t: 0, x: l.x, y: y + 30 + 30 * n + (den === first ? 0 : 90), back: { x: l.x, y, dir: goes } })); }
+  for (let t = 0; t < 14; t += DT) r.step(DT, away); const row = r.walkers.filter((w) => w.den >= 0).map((w) => w.how).join(' '); if (aside) { const at: Him = { x: Math.min(...r.walkers.filter((w) => w.den === 1).map((w) => w.x)) - 22, y, vx: 0, vy: 0, grounded: true }; for (let t = 0; t < 3; t += DT) r.step(DT, at); }
+  r.take(k, here); return { r, here, row, S: r.walkers.filter((w) => w.den === 0).at(-1)! };
+};
+test('in the level: whichever bunch is up first, sent away by him or not, both lie down in their rows; and he only has to hang there: they meet on him, and soon he is told (three of the four stood 3 px short of their places, and nobody ever came: SCOUT-W6)', () => {
+  for (const easy of [false, true]) for (const first of [0, 1] as const) for (const aside of [false, true]) {
+    const { r, here, row } = upstairs(easy, first, aside), who = `${easy ? 'Easy' : 'Normal'}, ${first ? 'the four' : 'the three'} first, ${aside ? 'sent away' : 'left alone'}`; assert.equal(row, 'in in in in in in in', who); let told = -1, t = 0; for (; t < 16 && told < 0; t += DT) { r.step(DT, here); if (r.told) told = t; }
+    assert.ok(r.noses >= 1, `${who}: they meet`); assert.ok(told > 0, `${who}: he is told`); assert.equal(count(r, 'falls'), 0);
+  }
+});
+test('and should nobody come at all, he is told when the small one has stood on him for 6 s; one flick, and it is over', () => {
+  for (const easy of [false, true]) {
+    const { r, here, S } = upstairs(easy, 0, false), four = r.walkers.filter((w) => w.den === 1), hold = () => four.forEach((w) => Object.assign(w, { how: 'waits', t: 0 })); let stands = -1, told = -1; for (let t = 0; t < 24 && told < 0; t += DT) { hold(); const x = S.x; r.step(DT, here); if (stands < 0 && S.how === 'walks' && S.x === x && S.x > here.x) stands = t; if (r.told) told = t; }
+    assert.equal(r.noses, 0); assert.ok(stands > 0 && told - stands > DOOR.alone - 0.3 && told - stands < DOOR.alone + 0.3, `${stands} ${told}`); r.leave(); assert.equal(r.shuts, 1); for (let t = 0; t < 1.5; t += DT) { hold(); r.step(DT, { ...here, y: here.y - 30 }); } assert.equal(S.across, S.rung);
+  }
+});
 test('nobody is ever inside anybody', () => {
   const r = start(); let least = 99, who = ''; const look = () => { const on_ = r.walkers.filter((w) => Math.abs(w.y - G.y) < 24 && w.how !== 'home'); on_.forEach((a, i) => on_.slice(i + 1).forEach((b) => { const d = Math.hypot(a.x - b.x, (a.y - b.y) * 1.5); if (d < least) { least = d; who = `${r.t.toFixed(1)} s: ${r.walkers.indexOf(a)} ${a.how} ${a.x.toFixed(0)}, ${r.walkers.indexOf(b)} ${b.how} ${b.x.toFixed(0)}`; } })); return false; };
   on(r, 14, () => { look(); return r.noses > 1; }); on(r, 1, look); r.leave(); for (let t = 0; t < 0.45; t += DT) { r.step(DT, air); look(); } r.take(0, hang); on(r, 14, () => { look(); return r.done; }); assert.ok(r.done); assert.ok(least > 13, `${least.toFixed(1)} px at ${who}`);

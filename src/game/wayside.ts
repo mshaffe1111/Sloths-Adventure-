@@ -287,6 +287,8 @@ export const WAYSIDE: Record<number, WorldWay> = {
       6: dot('start', 'Shh. They\'re all asleep. I won\'t say another word till the ground.'),
       // (7: none. 8-7 is hand-made, direct/level87.ts: there he goes down as it begins, Dot is awake beside him, and she says there what helps)
       // (8: none. 8-8 is hand-made, direct/level88.ts, and says its own lines itself, where they belong)
+      // (the story's plant; it stood on 8-8 till that level was laid by hand, and goes on to 8-5 with its new level: the lead, 12-26)
+      9: dot('near', 'Those hunters left a net behind, tied shut with a bow. A bow, Pokey. With loops.'),
     },
     hurt: [
       hDot('Ow. Oh, that was you. I\'m so used to it being me.', 1, 5),
