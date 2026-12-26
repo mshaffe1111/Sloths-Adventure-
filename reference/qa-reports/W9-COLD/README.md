@@ -227,7 +227,7 @@ How I played, for all of today: as yesterday, the built page in a browser, the c
 - **Does the level answer?** Yes, and now to the end: it settles beside him, he looks at it, the gate opens, it walks with him step for step and goes through the door one step after him. (`98-3-step-for-step.jpg`) Please don't touch that any more.
 - I've known the level since yesterday, so "understood" here means: what the screen says to somebody who doesn't know it, as far as I can still judge that.
 
-## 9-1 at 44968b4df, sideways, Easy, to the door (1:30 to 1:33 PM, 68 s). **YES.**
+## 9-1 at 44968b4df, sideways, Easy, to the door (until 1:30 PM, 68 s). **YES.**
 - The tree, the jaguar in its shade, the volcano behind; at the end pool, jaguar, tree and door all in one picture. (`91-3-sideways.jpg`) The jaguar's face is whole here; it's cut off only upright.
 - **Two things, both only sideways:**
   1. **From the top, the bellies downhill lie at the very bottom edge,** the next one half cut off, while the upper half of the picture is sky. That's the best stretch of the level, and I'm steering toward somebody I hardly see. Move the picture down there.
