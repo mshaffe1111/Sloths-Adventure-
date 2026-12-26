@@ -145,7 +145,7 @@ export const STAGE_LINES: Record<string, string> = {
   '9-5': 'Opened my leaf over the vents and the hot air carried me up. Nice to be carried, for once.',
   '9-6': 'Cleared the hunters off the ash fields. Everything here is gray, including them, and eventually me.',
   '9-7': 'Climbed the lava steps. Cooled, they told me. I checked every one with a claw first. That took a while.',
-  '9-8': "Picked up the thread Pell keeps dropping. He's sewing the seam shut, very badly. I think it's on purpose.",
+  '9-8': "Followed Pell's thread up a tower. Something small did everything I did, a breath behind me. Good company.",
   '9-9': "Fought through the Drake's hoard. Gold everywhere, and not one teacup. I think that's what he's missing.",
   '9-10': 'He lost his place in his own speech. I helped him find it. Then I put his fire out.',
   // World 10 · Stormy Highlands Fortress

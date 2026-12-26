@@ -9,7 +9,7 @@
  *   run    four storeys, a lamp on each       all    a lamp over the seesaw, a lamp where it throws him                last   the ring, and the way out
  */
 import type { BehindRow } from '../behindHim.ts';
-import type { DirectLayout, Floor, Setting } from './lay.ts';
+import type { DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
 
 /** a storey of it to begin at (the toy's) */
 export type Way98 = 'whole' | 'turn' | 'hop' | 'cords' | 'row' | 'throw' | 'shaft' | 'slide' | 'round' | 'under' | 'stair' | 'run' | 'all' | 'last';
@@ -60,6 +60,8 @@ export function level98(_s: Setting, way: Way98 = 'whole'): DirectLayout {
     room: { x0: X0, x1: X1, land: LAND, in: { to: X0 + 30, floor: F, x0: 0, over: 420 }, out: { from: X0 + 464, floor: LAST, x1: DOOR + 134 } },
     beats: [{
       name: 'the thread', x0: 0, x1: WIDE,
+      // (World 9's album, on the floor with the window, before its knot: nothing follows him up here till he has come by that, so he may look as long as he likes)
+      finds: [at({ x: 112, floor: LOOK, id: 'w9_book' })],
       climbs: [vine(34, HOP, TURN), vine(466, CORDS, HOP), vine(34, ROW, CORDS), vine(462, THROW, ROW), vine(466, SHAFT, REST), ...[[162, SHAFT - 430], [250, OVER], [338, SHAFT - 430]].map(([x, y]) => ({ ...vine(x, y, SHAFT), field: { again: 0.24 } })), vine(466, SLIDE, OVER), vine(34, LOOK, SLIDE), vine(466, ROUND, LOOK), vine(38, UNDER, ROUND), vine(462, STAIR, UNDER)],
       floors: [
         // (a way in at its foot; at its right the mountain)
@@ -95,7 +97,7 @@ export function level98(_s: Setting, way: Way98 = 'whole'): DirectLayout {
       // (on his way, behind the gates he has opened, up the vines; never by a lamp that hangs high: his hop there has no other reason, and that is the question)
       petals: [
         { x: 380, floor: F, n: 3, apart: 180 },
-        ...([[320, BACK], [170, BACK], [230, FIRST], [300, TURN], [190, REST], [360, REST], [120, LOOK], [330, LOOK], [330, OVER], [390, OVER], [420, UNDER], [230, RUN], [200, RUN2], [420, RUN2], [330, RUN3], [80, RUN3], [190, RUN4], [440, RUN4], [560, LAST], [640, LAST]] as const).map(([x, floor]) => ({ x: X0 + x, floor, n: 1 })),
+        ...([[320, BACK], [170, BACK], [230, FIRST], [300, TURN], [190, REST], [360, REST], [250, LOOK], [400, LOOK], [330, OVER], [390, OVER], [420, UNDER], [230, RUN], [200, RUN2], [420, RUN2], [330, RUN3], [80, RUN3], [190, RUN4], [440, RUN4], [560, LAST], [640, LAST]] as const).map(([x, floor]) => ({ x: X0 + x, floor, n: 1 })),
         ...([[34, HOP + 60], [466, CORDS + 130], [34, ROW + 130], [462, THROW + 130], [466, SHAFT + 130], [466, SLIDE + 130], [34, LOOK + 130], [466, ROUND + 130], [38, UNDER + 130], [462, STAIR + 130]] as const).map(([x, floor]) => ({ x: X0 + x, floor, n: 1 })),
         { x: X0 + 40, floor: REST + 170, n: 1 }, { x: X0 + 57, floor: LAST + 250, n: 1 },
       ],
@@ -114,13 +116,17 @@ export function level98(_s: Setting, way: Way98 = 'whole'): DirectLayout {
         boards: [{ x: 150, floor: THROW, half: 92, throws: TOSS + 60 }, { x: 145, floor: ALL, half: 88, throws: TOSS + 70 }].map(at),
         lies: { x0: 300, x1: X0 + 50, floor: F },
         cloth: { x: DOOR, floor: LAST },
-        sights: [at({ x: 290, floor: LOOK })],
+        // (over to the right: sideways the board with his way on it hangs in the middle of the screen, and the cloth would be behind it)
+        sights: [at({ x: 336, floor: LOOK })],
         // (round the stone, as he should: up the step, over it, down, and back underneath)
         shows: [{ knot: 10, after: 2, v: 230, way: ([[380, -26], [150, -26], [136, -84], [190, -146], [330, -146], [372, -110], [384, -26], [150, -26]] as const).map(([x, y]) => [X0 + x, ROUND + y] as const) }],
       },
     }],
   };
 }
+/** the same level in its paint (ART-W6; threadPaint.ts): its piece paints the whole view, so nothing of a world's own lies under it or over it (as 8-2: ownLight; the flat drawing stands till the pictures are in) */
+export const paint98 = (s: Setting, way: Way98 = 'whole'): DirectLayout => { const L = level98(s, way), R = L.room!; return { ...L, lean: true, ownLight: true, /* (nobody says a word in it, and the one beside him is another) */ dotAway: true, beats: L.beats.map((b) => (b.behind ? { ...b, behind: { ...b.behind, painted: { x0: R.x0, x1: R.x1, top: LAST - 240, foot: F } } } : b)) }; };
+export const LEVEL_98: DirectLevel = { id: '9-8', layouts: [{ normal: paint98('normal'), easy: paint98('easy') }] };
 /** the shortest way through it that asks everything (from its left wall, as above) */
 const G = { cords: 3, shaft: 6, slide: 7, wicks: 8, dead: 9, run: 10, last: 11 } as const;
 const ROUTE: readonly Step98[] = ([

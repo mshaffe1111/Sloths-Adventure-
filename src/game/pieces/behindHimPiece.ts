@@ -31,6 +31,8 @@ const R0 = (rings: BehindRow['rings'], k: number) => rings![k >= 0 ? k : rings!.
 export class BehindHimPiece implements StagePiece {
   readonly kind = 'behindHim';
   readonly layers: readonly PieceLayer[] = ['world', 'front'];
+  /** in its paint it lays the whole tower over the picture: what lies about in it is drawn after */
+  get paintsOver(): 'world' | undefined { return this.row.painted ? 'world' : undefined; }
   readonly it: Behind;
   /** how far up each gate is (0..1) */
   readonly up: number[];
