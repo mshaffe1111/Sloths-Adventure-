@@ -21,35 +21,36 @@ const STONE_AT = {
 const THING_AT = {
   gate: [0, 0, 102, 990, -17, -326, 34, 330],
   pole: [106, 0, 78, 768, -13, -252, 26, 256],
-  cloth: [188, 0, 528, 500, -14, -12, 264, 250],
-  'way-out': [720, 0, 360, 438, -60, -140, 120, 146],
-  mended: [1084, 0, 312, 228, -52, -38, 104, 76],
-  bud: [0, 994, 150, 222, -25, -9, 50, 74],
-  spool: [154, 994, 192, 216, -32, -8, 64, 72],
-  lamp: [350, 994, 144, 198, -24, -14, 48, 66],
-  'lamp-lit': [498, 994, 144, 198, -24, -14, 48, 66],
-  vine: [646, 994, 66, 180, -11, 0, 22, 60],
-  ring: [716, 994, 120, 174, -20, -36, 40, 58],
-  'ring-warm': [840, 994, 120, 174, -20, -36, 40, 58],
-  patch: [964, 994, 174, 168, -29, -27, 58, 56],
-  wedge: [1142, 994, 192, 162, -32, -50, 64, 54],
-  knot: [1338, 994, 144, 150, -24, -46, 48, 50],
-  'knot-tied': [0, 1220, 144, 150, -24, -46, 48, 50],
-  flower: [148, 1220, 318, 144, -53, -15, 106, 48],
-  bowl: [470, 1220, 282, 120, -47, -14, 94, 40],
-  'bowl-lit': [756, 1220, 282, 120, -47, -14, 94, 40],
-  peg: [1042, 1220, 72, 120, -12, -37, 24, 40],
-  pull: [1118, 1220, 90, 120, -15, -14, 30, 40],
-  flame: [1212, 1220, 66, 108, -11, -33, 22, 36],
-  spark: [1282, 1220, 78, 90, -13, -17, 26, 30],
-  stop: [1364, 1220, 84, 78, -13, -7, 28, 26],
-  loop: [1452, 1220, 48, 78, -8, -14, 16, 26],
-  seat: [0, 1374, 270, 72, -45, -4, 90, 24],
-  yard: [274, 1374, 840, 72, -140, -12, 280, 24],
-  plank: [0, 1450, 600, 66, -100, -10.7, 200, 22],
-  rail: [604, 1450, 450, 66, 0, -6, 150, 22],
-  stitch: [1058, 1450, 42, 24, -7, -4, 14, 8],
-  'stitch-rose': [1104, 1450, 42, 24, -7, -4, 14, 8],
+  window: [188, 0, 642, 690, -107, -208, 214, 230],
+  cloth: [834, 0, 528, 500, -14, -12, 264, 250],
+  'way-out': [0, 994, 360, 438, -60, -140, 120, 146],
+  mended: [364, 994, 312, 228, -52, -38, 104, 76],
+  bud: [680, 994, 150, 222, -25, -9, 50, 74],
+  spool: [834, 994, 192, 216, -32, -8, 64, 72],
+  lamp: [1030, 994, 144, 198, -24, -14, 48, 66],
+  'lamp-lit': [1178, 994, 144, 198, -24, -14, 48, 66],
+  vine: [1326, 994, 66, 180, -11, 0, 22, 60],
+  ring: [0, 1436, 120, 174, -20, -36, 40, 58],
+  'ring-warm': [124, 1436, 120, 174, -20, -36, 40, 58],
+  patch: [248, 1436, 174, 168, -29, -27, 58, 56],
+  wedge: [426, 1436, 192, 162, -32, -50, 64, 54],
+  knot: [622, 1436, 144, 150, -24, -46, 48, 50],
+  'knot-tied': [770, 1436, 144, 150, -24, -46, 48, 50],
+  flower: [918, 1436, 318, 144, -53, -15, 106, 48],
+  bowl: [0, 1614, 282, 120, -47, -14, 94, 40],
+  'bowl-lit': [286, 1614, 282, 120, -47, -14, 94, 40],
+  peg: [572, 1614, 72, 120, -12, -37, 24, 40],
+  pull: [648, 1614, 90, 120, -15, -14, 30, 40],
+  flame: [742, 1614, 66, 108, -11, -33, 22, 36],
+  spark: [812, 1614, 78, 90, -13, -17, 26, 30],
+  stop: [894, 1614, 84, 78, -13, -7, 28, 26],
+  loop: [982, 1614, 48, 78, -8, -14, 16, 26],
+  seat: [1034, 1614, 270, 72, -45, -4, 90, 24],
+  yard: [0, 1738, 840, 72, -140, -12, 280, 24],
+  plank: [844, 1738, 600, 66, -100, -10.7, 200, 22],
+  rail: [0, 1814, 450, 66, 0, -6, 150, 22],
+  stitch: [454, 1814, 42, 24, -7, -4, 14, 8],
+  'stitch-rose': [500, 1814, 42, 24, -7, -4, 14, 8],
 } as const;
 export type Thing = keyof typeof THING_AT;
 const STONES = new CarvedSheet<keyof typeof STONE_AT>(new URL('../assets/w9/w9-thread-stone.webp', import.meta.url).href, STONE_AT as unknown as Record<keyof typeof STONE_AT, readonly number[]>, 1);
@@ -89,6 +90,19 @@ export function paintTower<R extends Rect>(g: G, v: View, T: TowerIn, floors: re
   const seen = floors.filter((q) => !hidden(q) && q.x < v.x + v.w && q.x + q.width > v.x && q.y < v.y + v.h + 4 && q.y + q.height > v.y - 60);
   // (what hangs over the wall throws its dark down on it)
   if (shade) for (const q of seen) if (q.width < 600 && q.y > T.top && q.y + q.height < T.foot - 4 && q.x >= T.x0 - 1) g.drawImage(shade, q.x, q.y + q.height - 1, q.width, Math.min(34, 12 + q.width * 0.08));
+}
+/** A WINDOW in the back wall, the middle of its sill at x, y, 150 wide and 170 high: the night, the mountain's shoulder, and far up on it, small, a corner of the cloth on its pole, moving. False: no picture yet. (Name its middle among what `mends` keeps clear of) */
+export function paintWindow(g: G, x: number, y: number, t: number): boolean {
+  if (!inThread() || !sky) return false; const p = THINGS.part('cloth'), R = 75;
+  g.save(); g.beginPath(); g.moveTo(x - R, y); g.lineTo(x - R, y - 95); g.arc(x, y - 95, R, Math.PI, 0); g.lineTo(x + R, y); g.closePath(); g.save(); g.clip();
+  g.drawImage(sky, sky.width * 0.3, 0, 520, 600, x - R, y - 172, 2 * R + 2, 174);
+  // (the crag it stands on, small and far)
+  const crag = [[-46, -4], [-45, 18], [-33, 21], [-32, 40], [-18, 44], [-16, 60], [-6, 62], [-5, 72], [74, 75], [80, 90]] as const; g.save(); g.beginPath(); crag.forEach(([a, b], i) => (i ? g.lineTo(x + a, y - b) : g.moveTo(x + a, y - b))); g.lineTo(x + 80, y + 4); g.closePath(); g.save(); g.clip(); g.translate(x, y); g.scale(0.42, 0.42); tiles(g, 'rock', { x: -130, y: -230, w: 330, h: 240 }, -130, -230, 200, 10, -60, -40); g.fillStyle = 'rgba(14, 16, 28, 0.42)'; g.fillRect(-130, -230, 330, 240); g.restore(); g.strokeStyle = '#0d0e15'; g.lineWidth = 2; g.stroke(); g.restore();
+  g.beginPath(); crag.slice(1, 9).forEach(([a, b], i) => (i ? g.lineTo(x + a, y - b + 1.6) : g.moveTo(x + a, y - b + 1.6))); g.strokeStyle = 'rgba(150, 162, 196, 0.6)'; g.lineWidth = 1.1; g.stroke();
+  // (the cloth on its two poles, its red hem, blown a little)
+  const X = x + 12, Y = y - 73, W = 42, h = 40, sway = 2.2 * Math.sin(t * 1.3); g.lineCap = 'round'; for (const [c, q] of [['#0d0e15', 3.6], ['#6a5650', 2]] as const) { g.strokeStyle = c; g.lineWidth = q; g.beginPath(); g.moveTo(X - 3, Y); g.lineTo(X - 3, Y - 47); g.moveTo(X + W + 3, Y); g.lineTo(X + W + 3, Y - 47); g.moveTo(X - 6, Y - 45); g.lineTo(X + W + 6, Y - 45); g.stroke(); }
+  if (p) { const n = 8, k = p.c.height / p.h, ox = 14 * k, oy = 13 * k, sw = 235 * k, sh = 222 * k, at = (u: number) => X + sway * u * u; for (let i = 0; i < n; i++) g.drawImage(p.c, ox, oy + (sh / n) * i, sw, sh / n, at(i / n), Y - 44 + (h / n) * i, W, h / n + 0.5); g.setLineDash([2.6, 2.2]); g.strokeStyle = '#a8464a'; g.lineWidth = 1.3; g.lineCap = 'butt'; g.beginPath(); g.moveTo(at(0) + 3, Y - 41); g.lineTo(at(0) + W - 3, Y - 41); g.lineTo(at(1) + W - 3, Y - 7); g.lineTo(at(1) + 3, Y - 7); g.closePath(); g.stroke(); g.setLineDash([]); }
+  g.restore(); g.restore(); THINGS.put(g, 'window', x, y); return true;
 }
 /** THE WAY OUT behind the cloth: a crag of the mountain's own columns, and in it a hole with the hoard's light */
 export function paintWayOut(g: G, v: View, x: number, floor: number, end: number): void {
