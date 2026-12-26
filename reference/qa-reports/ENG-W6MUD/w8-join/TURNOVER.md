@@ -6,7 +6,7 @@
 |---|---|---|
 | 8-1 | ENG-W5T 9f693773bee09138e011c1c4267af12c073e464c | ENG-W5T on 9f693773b: draw check, clipcheck, build, chunkcheck pass; 570 of 1,330 test files run, the rest still going; its rule "a fall must end" (levels.test.ts, by directLevel81.test.ts) waits for the lead's yes; not played by me yet |
 | 8-6 | ENG-SWIM ede38f0639c3f603c3b6b64caaa5b75aa7f88090 | their next hash (READ-1's finds, the Monarch's one outline in five places); a hand of its own for the two minutes; **red:** "last flag too far from goal" |
-| 8-7 | ENG-W6HERD 52ad021b09abda648a44cd16cd73347e59081f98 | nothing. Played by touch to its card both ways up, three stars; 126 s Normal, 134 s Easy; draw check passed one hash earlier (40e696362) |
+| 8-7 | ENG-W6HERD 52ad021b09abda648a44cd16cd73347e59081f98 | nothing of the level. Their e0232933834fb0377d5a6198421d92ee9c00f904 changes only `weatherDrift.test.ts`, which is cured in the tree already: at the join take theirs. Their whole suite on 52ad021b0: 9,817 of 9,819, that one red and a known to-do. Played by touch to its card both ways up, three stars; 126 s Normal, 134 s Easy; draw check passed one hash earlier (40e696362) |
 | 8-8 | ENG-W6LIGHTS 2a8314d9fd5df668da8bca677306b2c3d8d9ddcf | 554c8307c (its petals in the general rule), then nothing. 137 s Normal, 130 s Easy; draw check PASS |
 | 8-2, 8-3, 8-4, 8-5, 8-9 | the old ones | see the order below |
 
