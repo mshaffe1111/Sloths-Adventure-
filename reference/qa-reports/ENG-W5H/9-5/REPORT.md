@@ -44,7 +44,7 @@ On a road: back on the last plate or rock that held him, a heart on Normal, none
 - The goal sign said "reach the shrine"; there is none. "Climb to the top."
 
 ## The last picture's cost
-At first 2,012 pictures and 2,800 fills and strokes a frame, sideways. Now 453 and 1 (upright 386): from so far off the plants of a floor are one small picture and the lights behind petals are not drawn (`src/game/farView.ts`, a marked line each in engine.ts, terrain.ts, readable.ts, vectorArt.ts, stageArt.ts; a test holds that no other piece opens so wide). The limit is 400: sideways it is over for the last five seconds. Not run: drawcheck (it does not know this level yet), a phone.
+At first 2,012 pictures and 2,800 fills and strokes a frame, sideways. Now 453 and 1 (upright 386): from so far off the plants of a floor are one small picture and the lights behind petals are not drawn (`src/game/farView.ts`, a marked line each in engine.ts, terrain.ts, readable.ts, vectorArt.ts, stageArt.ts; a test holds that no other piece opens so wide). The limit is 400: sideways it is over for the last five seconds. The draw gate on the level itself passes (`DRAWCHECK_SCENARIOS=9-57`): 139 pictures a frame upright, 193 sideways; its four spots do not see the last picture. Not run: a phone.
 
 ## What a child won't see
 - That his own way home is what turned the plates red.
@@ -59,7 +59,7 @@ At first 2,012 pictures and 2,800 fills and strokes a frame, sideways. Now 453 a
 ## Not mine to say
 - Which find lies at the end of road 2's spur (its place is there: `tower95().find`; nothing lies on it).
 - Old words for 9-5: `src/components/stageClue.ts:112` "The Mountain Breathes", vents; `src/game/pokeyJournal.ts:145` the leaf over the vents.
-- To paint (ART-W6): the lift's stone, the small ledges, his "I can't".
+- To paint (ART-W6): the lift's stone, the small ledges, two sleeping boulders. His "I can't" is theirs and in: arms crossed, he shakes his head. They take the hanging twigs out of 9-5's sky.
 
 ---
 
