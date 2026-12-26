@@ -10,7 +10,7 @@ import { setDifficulty } from '../../src/game/difficulty.ts';
 import { FOOT, flipNext } from '../../src/game/flipStep.ts';
 import type { FlipPiece } from '../../src/game/pieces/flipPiece.ts';
 const N = Number(process.argv[2] ?? 5), sure = process.argv.includes('sure'), easy = process.argv.includes('easy'), tell = process.argv.includes('--tell'), s = easy ? 'easy' : 'normal';
-let aim = 1; let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+let aim = 1, up1 = false; let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 const H = sure ? { wait: [0.05, 0.2], looks: 1, jumps: 0.5, early: 4, stop: 0 } : { wait: [0.35, 0.9], looks: 0.75, jumps: 0.3, early: 16, stop: 0.35 };
 setDifficulty(s); DIRECT_LEVELS[LEVEL_95] = { id: LEVEL_95, layouts: [{ normal: level95Layout('normal'), easy: level95Layout('easy') }] };
 const T = tower95(s), all: number[] = [], parts: number[][] = [], losts: number[] = []; let home = 0;
@@ -48,15 +48,24 @@ withFixtureConfig(threadFixtureLevel(LEVEL_95), () => {
         const lizard = road.lizard && road.went <= i - 1 && i > 0 && i <= road.row.lizard!.takes.length;
         if (rest > 0 && !road.steps[road.on]?.red) pad = {};
         else if (lizard) pad = {};
+        else if (road.it && !['away', 'cold'].includes(road.it.phase) && road.row.chase!.by.includes(road.on) && Math.abs(p.y - road.row.plates[road.on].y) < 4) {
+          // (it comes: he stands on black till it leaps at him, goes up as it leaps, and comes down on its back; behind him it is no matter)
+          const by = road.row.chase!.by, me = by.indexOf(road.on), its = by.indexOf(road.it.phase === 'leap' ? road.it.to : road.it.at), d = me - its, late = sure ? 0.06 : 0.02 + rnd() * 0.2;
+          if (road.it.phase === 'leap' && road.it.to === road.on) pad = road.it.t > late ? { jump: true, press: true } : {};
+          else if (d < 0 || d >= 3 || (d === 1 && road.it.phase === 'sits' && road.it.t < 0.1 && rnd() < 0.3)) pad = { [way > 0 ? 'right' : 'left']: true, ...(edge < 10 + rnd() * H.early ? { jump: true, press: true } : {}) };
+          else if (road.steps[road.on].red) pad = { jump: true, press: true };
+        }
         else { const jump = !last && (gap > 0 ? edge < 10 + rnd() * H.early : Math.abs(goal - p.x) < 70); pad = { [way > 0 ? 'right' : 'left']: true, ...(jump ? { jump: true, press: true } : {}) }; }
       } else if (!p.grounded) {
         const j = path.findIndex((q, a) => a > 0 && road && q === next), to = next ?? path[Math.min(path.length - 1, 1 + path.findLastIndex((q) => q.y >= p.y - 300 && Math.abs((q.x0 + q.x1) / 2 - p.x) < 260))]; void j;
         const tgt = path.find((q, a) => a === aim) ?? to, gx = (tgt.x0 + tgt.x1) / 2, way = gx > p.x ? 1 : -1;
-        pad = { ...(Math.abs(gx - p.x) > 12 ? { [way > 0 ? 'right' : 'left']: true } : {}), jump: p.vy < 0, ...(dbl && p.vy > -10 ? (dbl = 0, { jump: true, press: true }) : {}) };
+        pad = { ...(!up1 && Math.abs(gx - p.x) > 12 ? { [way > 0 ? 'right' : 'left']: true } : {}), jump: p.vy < 0, ...(dbl && p.vy > -10 ? (dbl = 0, { jump: true, press: true }) : {}) };
       }
       if (p.grounded && here) aim = Math.min(i + 1, path.length - 1);
+      if (road.thrown) { dbl = 1; const b = road.row.plates[road.it!.at]; aim = Math.min(path.length - 1, 1 + path.findIndex((q) => Math.abs((q.x0 + q.x1) / 2 - b.x) < 1 && q.y === b.y)); }
+      up1 = p.grounded ? !(pad.left || pad.right) && !!pad.press : up1 && !road.thrown;
       r.frame(pad);
-      if (road.fell > fell) { lost++; rest = 0.5; dbl = 0; where.push(`r${Math.ceil(k / 2)}:${aim}`); }
+      if (road.fell > fell) { lost++; rest = 0.5; dbl = 0; where.push(`r${Math.ceil(k / 2)}:${aim}${road.last && !('plate' in road.last) && road.row.chase && road.last === road.row.chase.home ? 'B' : ''}`); }
       if (++stuck > 30 * 120) { where.push(`STUCK at ${p.x.toFixed(0)},${p.y.toFixed(0)} stand ${i}`); break; }
     }
     secs.push(t - t0); if (f.ends()) home++;

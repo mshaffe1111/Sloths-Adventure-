@@ -84,21 +84,23 @@ export function tower95(s: Setting): Tower95 {
   const w4 = wall95('jump'); rows.push(w4);
   y = w3.foot.y + top(w3) - 205 - low(w4) + top(w4);
 
-  // road 2: the lizard goes ahead. Two plates at each place, one over the other; it takes one of them
+  // road 2: the lizard goes ahead. Two plates at each place, one over the other; it takes one of them. (Under the turn only the low one: the way back hangs over it, and he struck his head)
   r = y - T.head;
   head(r);
-  const gaps = [130, 140, 150, 150, 160, 150, 160].map(g), takes: number[] = [], lanes: PlateSpot[] = [], high = 96;
+  const gaps = [130, 140, 150, 150, 160, 150, 160, 150].map(g), takes: number[] = [], lanes: PlateSpot[] = [], high = 96;
   let px = side + 250, py = r;
-  gaps.forEach((gap, i) => { px += gap; if (i % 3 === 2) py -= 30; lanes.push({ x: px + 47, y: py, black: true }, { x: px + 47, y: py - high, black: true }); takes.push(2 * i + [0, 1, 1, 0, 1, 0, 1][i]); px += FLIP.w; });
+  gaps.forEach((gap, i) => { px += gap; if (i % 3 === 2) py -= 30; lanes.push({ x: px + 47, y: py, black: true }, ...(i < 6 ? [{ x: px + 47, y: py - high, black: true as const }] : [])); takes.push(i < 6 ? 2 * i + [0, 1, 1, 0, 1, 0][i] : 6 + i); px += FLIP.w; });
   const t2 = { x: px + g(130), y: py - 40 };
   rock(t2.x, t2.x + 280, t2.y, 110);
   rock(t2.x + 160, t2.x + 270, t2.y - 105, 24); rock(t2.x + 5, t2.x + 115, t2.y - 205, 24);
-  const u2 = row(t2.x + 5, t2.y - 205, -1, [[g(170), 30], [g(250), 10], [g(185), 40], [g(170), -30], [g(255), 10], [g(160), 40]]);
+  const u2 = row(t2.x + 5, t2.y - 205, -1, [[g(160), 30], [g(150), 0], [g(155), 30], [g(250), 10], [g(180), -30], [g(250), 10], [g(160), 30]]);
   up = u2.y - 24;
   rock(Math.max(u2.x - g(140), side + 201), side + 200, up, 90); shelf(up);
   over(takes.map((k) => lanes[k])); over(u2.plates); petals.push({ x: t2.x + 90, floor: t2.y, n: 3 });
   paths.push([{ x0: side - 47, x1: side + 250, y: r }, ...on(takes.map((k) => lanes[k])), { x0: t2.x, x1: t2.x + 280, y: t2.y }, { x0: t2.x + 160, x1: t2.x + 270, y: t2.y - 105 }, { x0: t2.x + 5, x1: t2.x + 115, y: t2.y - 205 }, ...on(u2.plates), { x0: side - 47, x1: Math.max(side + 200, u2.x - g(140)), y: up }]);
-  const road2: RoadRow = { from: { x: side, floor: r }, lift: { x: side, floor: up }, lava: r + T.lava, x0: side - 60, x1: t2.x + 500, plates: [...lanes, ...u2.plates], lizard: { at: { x: side + 205, y: r }, takes, home: { x: t2.x + 235, y: t2.y } } };
+  // (it comes down on the third of them and keeps to those three: he meets it once, and soon)
+  const back2 = [2, 1, 0].map((k) => lanes.length + k);
+  const road2: RoadRow = { from: { x: side, floor: r }, lift: { x: side, floor: up }, lava: r + T.lava, x0: side - 60, x1: t2.x + 500, plates: [...lanes, ...u2.plates], lizard: { at: { x: side + 205, y: r }, takes, home: { x: t2.x + 235, y: t2.y } }, chase: { by: back2, home: { x: t2.x + 60, y: t2.y - 205 } } };
   const lead = wall95('lead'), w5 = at(lead, X, up - T.over - low(lead));
   rows.push({ ...w5, road: road2 });
   const w6 = wall95('two'); rows.push(w6);
