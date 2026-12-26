@@ -18,3 +18,11 @@ Built game, common tree 83548bb69fbe8276a5001bbb86a093809f439ab4, the first less
 **Two swallowers.** The setting: on Tips a help line got through only if its key began in a certain way. Cured in 83548bb69. The repeat: `REPEAT.plain = 1` in src/game/dotSay.ts, the same words once a level, whatever the key; src/game/dotGuide.ts drops them. Still there. A level's help says the same words twice on purpose.
 
 **A trap for whoever tests this:** on Tips she keeps 30 s between two lines, and a line waits 20 s and is gone. Set down in the tower just after Pokey's own line, I got silence there too, which proved nothing; I threw that run out and waited 36 s before the next.
+
+## The repeat is cured: seen on the screen (3:17 PM ET)
+
+Built game, d5693066dd290e2b103bcaf39cd15083d32f97b1, Normal, the same two plays (picture: words-the-second-time.jpg).
+
+- **8-4, the second call at the gate, he only stands there.** Sent at 27.0 s, behind the first card; seen at 36.3 s upright and 37.4 s sideways, as the first goes (35.8 s). Dot flies over to Flicker and stays there till 49 s. Then she is quiet; I waited to 75 s.
+- **8-1, the tower, on a page where the lesson had said the line already.** Tree 19: sent at the third miss, seen 1.6 s later. Tree 20 right after it: sent at the third miss, waits behind the card from tree 19, seen 5.5 s later. Three times in one play, each time where it was needed.
+- Not played: 8-4's dead end, and its taught lines later as help.
