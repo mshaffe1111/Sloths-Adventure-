@@ -15,7 +15,7 @@ await new Promise((r) => srv.listen(0, '127.0.0.1', r));
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] }); let bad = 0;
 const G = T.y, HIGH = [...T.steps.map((q) => q[3]), T.basin], g = T.two.gorge;
 /** a place that wants a tree: its soft earth, the ground there, the ground he must get up to, and from where on he is over (level91.ts) */
-const CLIMBS = [[T.beds[3], 0, T.wall, T.top[0]], [T.two.low, T.two.up - T.two.deep, T.three.up, g[1]], [T.two.bed, T.two.up, T.three.up, g[0]], [T.four.bed, T.four.up, T.four.wall, T.four.shelf[0]]];
+const CLIMBS = [[T.beds[3], 0, T.wall, T.top[0]], [T.two.low, T.two.up - T.two.deep, T.pillar.up, g[1]], [T.two.bed, T.two.up, T.pillar.up, g[0]], [T.pillar.low, T.pillar.up - T.pillar.deep, T.three.up, T.pillar.gorge[1]], [T.pillar.bed, T.pillar.up, T.three.up, T.pillar.gorge[0]], [T.four.bed, T.four.up, T.four.wall, T.four.shelf[0]]];
 for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 390]].filter((q) => !arg('only', '') || q[0] === arg('only', ''))) for (const who of arg('who', 'late,child,steady,holds').split(',')) {
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), page = await ctx.newPage(), errs = [];
   page.on('pageerror', (e) => errs.push(e.message.slice(0, 160)));
@@ -84,7 +84,7 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
     const c = CLIMBS.find((q) => s.x > q[0][0] - 10 && s.x < q[3] && over > q[1] - 20 && over < q[2] + 260);
     if (c) {
       const foot = G - c[1], tree = s.trees.find((q) => Math.abs(q.y - foot) < 30 && q.x > c[0][0] - 40 && q.x < c[0][1] + 40 && q.h + 232 > c[2] - c[1] - 40), mid = (c[0][0] + c[0][1]) / 2;
-      if (!tree && c[0] === T.two.low && over > T.two.up) { await steer(1); await wait(16); continue; }
+      if (!tree && ((c[0] === T.two.low && over > T.two.up) || (c[0] === T.pillar.low && over > T.pillar.up))) { await steer(1); await wait(16); continue; }
       if (!tree) { const d = mid - s.x; await steer(Math.abs(d) > 70 ? Math.sign(d) : 0); if (s.x > c[0][0] + 16 && s.x < c[0][1] - 16) await down(); await wait(16); continue; }
       const out = over > c[2] - 4, above = s.y < foot - tree.h + 6, d = Math.min(tree.x + (s.y < foot - tree.h - 6 ? tree.w / 2 - 24 : 16), c[3] - 24) - s.x;
       await steer(out || (above && !falls) ? 1 : Math.abs(d) > 24 ? Math.sign(d) : 0); if (!out) await down(); await wait(16); continue;

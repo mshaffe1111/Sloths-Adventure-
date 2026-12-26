@@ -65,7 +65,7 @@ test('in the engine: on the stick no leaf opens and no second jump is spent, how
 });
 for (const s of ['normal', 'easy'] as const) {
   test(`${s}: a hand that knows gets to the basin, planting in every bed, or leaving one out, and loses no heart`, () => {
-    for (const beds of [[0, 1, 2], [0, 2], [1, 2]]) { const r = playPepper(s, beds, 90); assert.ok(r.won, `beds ${beds}: x ${Math.round(r.sim.p.x)}`); assert.ok(r.k.splash > 0); assert.equal(r.sim.p.hp, r.sim.p.maxHp); }
+    for (const beds of [[0, 1, 2], [0, 2], [1, 2]]) { const r = playPepper(s, beds, 140); assert.ok(r.won, `beds ${beds}: x ${Math.round(r.sim.p.x)}`); assert.ok(r.k.splash > 0); assert.equal(r.sim.p.hp, r.sim.p.maxHp); }
   });
   test(`${s}: a thumb that only ever holds on, to the right, and never pulls: he shows it himself where he is stuck, and gets there`, () => {
     const r = childPepper(s, 1, 'never', 360); assert.ok(r.won, `x ${r.x}`); assert.ok(r.trees.length > 0);

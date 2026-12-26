@@ -37,7 +37,8 @@ export function childPepper(s: Setting, seed: number, kind: 'child' | 'never' | 
 /** a place that wants a tree: its soft earth, the ground's height and that of what he must get up to (px over the ground), and from where on he is there */
 const CLIMBS = [
   { bed: LAST, up: 0, to: T.wall, past: T.top[0] },
-  { bed: T.two.bed, up: T.two.up, to: T.three.up, past: T.two.gorge[1] },
+  { bed: T.two.bed, up: T.two.up, to: T.pillar.up, past: T.two.gorge[1] },
+  { bed: T.pillar.bed, up: T.pillar.up, to: T.three.up, past: T.pillar.gorge[1] },
   { bed: T.four.bed, up: T.four.up, to: T.four.wall, past: T.four.shelf[0] },
 ] as const;
 /** plays from the start to the door, or `cap` s; `beds`: the beds of the wide field it means to plant in (0 to 2). `slow`: it stands so long (s) at every flag, as one who looks */
@@ -92,10 +93,11 @@ export function playPepper(s: Setting, beds: readonly number[] = [0, 1, 2], cap 
     const bed = T.beds.findIndex((b) => x > b[0] + 10 && x < b[1] - 24);
     if (bed >= 0 && bed < T.beds.length - 1 && beds.includes(bed) && !done.has(bed) && falls) { frame({ jump: true, down: true }); if (!k.run.on) done.add(bed); continue; }
     // down in the gorge: a tree there too, and from its crown up the far side
-    const g = T.two.gorge, gt = k.trees.find((q) => q.plat !== null && q.x > g[0] && q.x < g[1]);
-    if (x > g[0] && x < g[1] && up < T.three.up && (gt || up < T.two.up)) {
-      if (!gt) frame({ ...to((g[0] + g[1]) / 2, 40), down: falls });
-      else { const crown = up > T.two.up - T.two.deep + gt.h - 6; frame(crown ? { jump: true, down: falls, right: !falls } : { ...to(gt.x, 20), down: falls && Math.abs(gt.x - x) < gt.w / 2 }); }
+    const pit = [{ g: T.two.gorge, up: T.two.up, deep: T.two.deep, to: T.pillar.up }, { g: T.pillar.gorge, up: T.pillar.up, deep: T.pillar.deep, to: T.three.up }].find((q) => x > q.g[0] && x < q.g[1]);
+    const gt = pit && k.trees.find((q) => q.plat !== null && q.x > pit.g[0] && q.x < pit.g[1]);
+    if (pit && up < pit.to && (gt || up < pit.up)) {
+      if (!gt) frame({ ...to((pit.g[0] + pit.g[1]) / 2, 40), down: falls });
+      else { const crown = up > pit.up - pit.deep + gt.h - 6; frame(crown ? { jump: true, down: falls, right: !falls } : { ...to(gt.x, 20), down: falls && Math.abs(gt.x - x) < gt.w / 2 }); }
       continue;
     }
     // a place that wants a tree: in with the stick, up on the crown, deep off it, over

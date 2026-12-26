@@ -31,11 +31,14 @@ Also from SCOUT-W7: on foot he no longer walks through who lies there, the paws 
 - One bounce at the foot of a tree takes him up through its leaves. Who only pushes at a wall with a stick in his hands hops onto it by himself after 2.5 s. Whoever is landed on opens an eye.
 - Still open: two who breathe against each other in place of the fourth wall, and the seconds that go with it; the camera a fifth lower.
 
+## The half minute more (Sat, after 3:20 PM; state and checks in TURNOVER.md)
+The table above is the way before it. New: two who breathe against each other, full after full he goes higher (after the sleepers, and on the stairs in place of the fourth wall); somebody on the earth before the first wall, who goes where there is shade or has had enough after eight jumps; one to be fetched to the first stair's wall; a pillar in the gorge. The quick thumb needs 117 and 127 s now, the child 116 and 140, the late one 172 and 197.
+
 ## CHECKED (9ba2df9be, before these)
 - Built painted page, real touches, Normal, all out: upright late 140, child 144, holds 134, steady 108 s; sideways late 176, child 113, steady 128, holds 132 s. The two late runs are from just before the door moved 170 px on. Middle: 133 s.
 - In the engine, Normal and Easy: a hand that knows all of it 86 s, twelve random children each about 110 s, all out. Who only holds on and never pulls gets there in about 4.5 minutes.
 - 28 tests of the stick; tsc, generality PASS; draw check 9-91 and 9-92 PASS (before the pool's last change).
-- Full suite: running since 2:27 PM, 3212 tests passed so far, none failed
+- Full suite: 3212 tests passed, none failed, then stopped by my time limit; not run to its end
 ## NOT CHECKED
 A real child, a phone, Easy on the page, sounds by ear (the knock on the rock is new), the lock of the live levels.
 ## What I do not trust

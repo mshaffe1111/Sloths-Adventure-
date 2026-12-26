@@ -138,7 +138,7 @@ export interface StickRow { soft: readonly Strip[]; stands?: ReadonlyArray<{ x: 
 /** `size`: a cub, this share of a big one: a small bounce, whatever he fell */
 export interface BellyRow {
   x: number; y: number; size?: number;
-  /** he sleeps and breathes: a breath in and out takes `s`; `at`: so far on as the level starts (s). Full he throws far, empty he only gives a little */ breath?: { s: number; at: number };
+  /** he sleeps and breathes: a breath in and out takes `s`; `at`: so far on as the level starts (s). Full he throws far, empty he only gives a little. `joins`: who has jumped about there long enough (ENOUGH) has him breathe in step with him */ breath?: { s: number; at: number; joins?: boolean };
   /** she looks for shade: as he comes near she rolls to here (x), the edge of the soft earth, looks at it, pants, and shifts about till a tree stands there */ seeks?: number;
   /** he lies in the way, on the cool earth: a tree near him, and he goes into its shade; or whoever jumps on him long enough has him roll off to here (x) */ yields?: number;
   /** each time he is landed on he rolls a bit further (ROLLS) toward the second of these, hard by a wall: there he sleeps on in its shade. Who waits long at the wall has him come by himself */ rolls?: readonly [number, number];
@@ -158,6 +158,8 @@ export const BELLY = { w: 118, h: 46, /** all of him, head to hind paws, carries
 export const bellyRise = (fall: number, size = 1, gives: number = BELLY.gives): number => (size < 1 ? BELLY.rise * size : Math.max(BELLY.rise, Math.min(BELLY.most, fall * gives)));
 /** so many times on the same one: he has had enough and rolls off (BellyRow.yields), or, one who breathes, he falls in step with him who jumps */
 export const ENOUGH = 8;
+/** ... or on this one and his neighbor together so often */
+export const ENOUGH2 = 14;
 /** so far with each landing (px); who has come down so often at the wall without him sees him come */
 export const ROLLS = { step: 135, comes: 6 } as const;
 /**
