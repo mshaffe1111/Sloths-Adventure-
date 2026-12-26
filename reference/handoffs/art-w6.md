@@ -1,6 +1,19 @@
-# ART-W6: turnover, 12-25, 5:47 PM ET
+# ART-W6: turnover, 12-26, early afternoon ET
 
-Branch `t-art-w6` only. Everything $0, nothing bought, no Hugging Face tool. Each picture goes to its level's helper as ONE commit on their newest hash; my branch only carries it ("take that hash, never the carrier").
+Branch `t-art-w6` only. Everything $0. Each picture goes to its level's helper as ONE commit on their newest hash; my branch only carries it.
+
+## 12-26
+| Level | Hash | Joined? | Not checked by me |
+|---|---|---|---|
+| 8-5 the way in (wood, hole, rays, arch) | 5949b551d + 2696be446 | yes, in ENG-W5F's 707929fe5 (their own crowns over it); lead: yes | a phone, Easy |
+| 8-2 its own night: the moon comes up, 8-1's star by it, four more each waking | 0a1532f4981c65d0017369fa391122c9fc27affb on t-direct-65 cb8a167ef | lead: yes as it is; DIRECT-65 joins it | a whole play, a phone |
+| lava line in 9-1/9-5 | f56f52bbf (t-eng-w5h), 6897f4fd8 (t-eng-w6leaf) | told both | 9-1 not looked at |
+| 9-4 second paint, on the whole level | abaaea33e7fed44e3cccf3c4af55b6288cda1d80 on t-eng-w9fire 4f0cb362b | told ENG-W9FIRE | drawcheck, Easy, a phone |
+
+**Next (the lead, 12-26): 9-8's art list at 3 PM.** Then the list below, points 2, 4, 5 (only "I can't" and the twigs are left), 6, 7. The 8-2 maker: `reference/art/w8-blooms/moonrise.py` (in that commit).
+
+---
+(12-25)
 
 ## Handed over today, and who joins it
 | Level | Hash | On | Joined? | Not checked by me |
