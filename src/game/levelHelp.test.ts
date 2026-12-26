@@ -11,6 +11,9 @@ import { setDifficulty } from './difficulty.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import type { StageHint } from './protoStage.ts';
 import { RealPlay } from './realPlay.ts';
+import { FADE_K, GuideQueue } from './dotGuide.ts';
+import { engineGuideLine } from './dotLines.ts';
+import { DotSay } from './dotSay.ts';
 import { forgetSent } from './tipMemory.ts';
 import { GAVE_AWAY_LINE, ROCK_HIT_LINE } from './w4Play.ts';
 import { RUDE_LINES } from './w5Rude.ts';
@@ -51,6 +54,27 @@ test("the kits' own lines after it went wrong are heard on Normal, once each: a 
   for (const id of rocks) assert.equal(heardAfter(id, (e) => { const r = e.proto!.w4!.rocks![0]; return { x: r.x, y: r.land }; }, ROCK_HIT_LINE), 1, `${id}: hit by its first rock, again and again`);
   assert.equal(heardAfter('4-8', (e) => { const m = e.proto!.w4!.monkeys!.find((q) => q.job === 'lookout')!; return { x: (m.x0 + m.x1) / 2, y: m.y }; }, GAVE_AWAY_LINE), 1, '4-8: seen by a lookout');
   assert.equal(heardAfter('5-7', (e) => { const g = e.proto!.w5!.rude!.tugs!.find((q) => q.refuse)!; return { x: g.x, y: g.y }; }, RUDE_LINES.refuse), 1, '5-7: at the drawer');
+});
+
+/** what goes up on the card on this setting, and when (s), of lines sent at these times: the page's own queue */
+function shown(sent: ReadonlyArray<{ t: number; text: string; key?: string; at?: { x: number; y: number } }>, help: 'reminders' | 'teach', taps = true, seconds = 90): Array<[string, number]> {
+  const q = Object.assign(new GuideQueue(true), { fadeK: FADE_K, readDone: true, seesScreen: true }), dot = new DotSay(q, help, new Set(), new Set()), up: Array<[string, number]> = [], left = [...sent];
+  for (let clock = 0; clock < seconds * 1000; clock += 33) {
+    while (left.length && left[0].t * 1000 <= clock) { const s = left.shift()!; dot.say(engineGuideLine(s.text, '8-1', { dot: true, ms: 3000, ...(s.key ? { lost: { key: s.key, ...(s.at ? { at: s.at } : {}) } } : { teach: true }) })!, clock); }
+    q.tick(clock, { danger: false, moveCount: () => 0 } as never); q.onScreen(clock); dot.keep(clock);
+    for (const ev of q.drain()) if (ev.type === 'start') up.push([ev.show.line.text, Math.round(clock / 1000)]); 
+    if (taps && q.cur && clock - q.cur.startedAt > 6000) q.tap(clock);
+  }
+  return up;
+}
+test('the same help a second time is SEEN a second time, on Normal and on Easy, and never within 20 s of the first (SCOUT-W6, 12-26)', () => {
+  for (const help of ['reminders', 'teach'] as const) {
+    const far = shown([{ t: 5, text: 'Stay on the leaf.', key: 'sun.throw' }, { t: 50, text: 'Stay on the leaf.', key: 'sun.throw.20' }], help); assert.equal(far.length, 2, `${help}, 45 s apart: ${JSON.stringify(far)}`);
+    // (Dot's second rung comes 8 to 12 s after the first, with the same words, and there she flies to the place)
+    for (const taps of [true, false]) { const near = shown([{ t: 5, text: 'Up the tree!', key: 'lost:1' }, { t: 17, text: 'Up the tree!', key: 'lost:2', at: { x: 9, y: 9 } }], help, taps); assert.equal(near.length, 2, `${help}, her second rung: ${JSON.stringify(near)}`); assert.ok(near[1][1] - near[0][1] >= 20, JSON.stringify(near)); }
+  }
+  // (a line that is no help stays once a stage: Matt, 10-29)
+  assert.equal(shown([{ t: 5, text: 'Stay on the leaf.' }, { t: 50, text: 'Stay on the leaf.' }], 'reminders').length, 1);
 });
 
 test('and this sees a mute one (planted): the same words sent as plain talk are never heard on Normal', () => {

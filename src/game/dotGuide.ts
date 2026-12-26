@@ -222,6 +222,8 @@ export function storyWaits(up: boolean, endT: number, t: number): boolean {
  * back once, after it): a stage's opening words held the gap's lesson back past 2-2's first river.
  */
 export const CALM = { startMs: 2500, gapMs: 10000, repeatMax: 2, moveCapMs: 12000, goneMs: 2500, nearMs: 30000 } as const;
+/** the same words of HELP (GuideLine.help) come again no sooner than this after they last went up (SCOUT-W6, 12-26: 8-1's throw line, heard in the lesson, was never seen in the tower, eleven misses long) */
+export const HELP_AGAIN_MS = 20000;
 /** "Tips" (dotTips.ts): at least this long from one line's start to the next's, for everything but the urgent lines (a warning, the
  *  locked exit, a first-time hazard about to hit, a lesson's next step) */
 export const TIPS_GAP_MS = 30000;
@@ -510,7 +512,7 @@ export class GuideQueue {
   private startedAt = -1e9;
   /** when the lines of the last 30 s started (Tips' TIPS_BUSY) */
   private starts: number[] = [];
-  private heard = new Map<string, { n: number; base: number }>();
+  private heard = new Map<string, { n: number; base: number; /** when it last went up (ms) */ at: number }>();
   /** (calm) when each line was last started, by key (for SAME_TIP) */
   private saidAt = new Map<string, number>();
   /** ENG-CARDLIFE (3): his x where each card first went up this stage (begin; the last tick's env.px) */
@@ -796,7 +798,8 @@ export class GuideQueue {
   }
 
   push(line: GuideLine, now: number): void {
-    if (!line.text || this.has(line.key, line.text)) return;
+    // (Dot's second rung, the same words with the place she flies to, waits behind the first while that is still up; it was dropped)
+    if (!line.text || (line.help && line.at ? this.has(line.key, '') : this.has(line.key, line.text))) return;
     // (calm: a warning said often enough this stage, or one saying what another said a moment ago, is not said: tick's rules, here
     // too, for a warning that cuts in at once. 1-7's "Hide! Into a bush!" came 10 s after "Slide down in a bush to hide!")
     if (this.calm && line.kind === 'danger' && ((this.heard.get(norm(line.text))?.n ?? 0) >= this.repeatWarn || SAME_TIP.get(line.key)?.some((k) => now - (this.saidAt.get(k) ?? -1e9) < CALM.nearMs))) return;
@@ -977,6 +980,7 @@ export class GuideQueue {
     if (goal && !this.waiting.some((w) => this.ownFirst(w) && !heldBack(w.line, env) && !env?.hush?.(w.line))) return goal;
     for (const w of this.waiting) {
       if (heldBack(w.line, env) || env?.hush?.(w.line)) continue;
+      if (w.line.help && !w.back && now - (this.heard.get(norm(w.line.text))?.at ?? -Infinity) < HELP_AGAIN_MS) continue; // (it waits, and holds nobody up)
       // (a stage's own teach line outranks the stock lines of its priority waiting with it, R-165.147: 1-3's trap tip queued behind the
       // gap's and the foe's lessons and came after the first trap)
       // (and a story line the stage's data lays goes before the asides and the plain information waiting with it: GuideLine.laid)
@@ -1007,7 +1011,7 @@ export class GuideQueue {
     this.starts = [...this.starts.filter((t) => now - t < BUSY_WINDOW_MS), now];
     this.goneSince = -1;
     const k = norm(line.text);
-    this.heard.set(k, { n: (this.heard.get(k)?.n ?? 0) + 1, base });
+    this.heard.set(k, { n: (this.heard.get(k)?.n ?? 0) + 1, base, at: now });
     this.saidAt.set(line.key, now);
     if (!this.firstAt.has(line.key) && this.lastEnv?.px !== undefined) this.firstAt.set(line.key, this.lastEnv.px);
     this.history = [line, ...this.history.filter((h) => h.key !== line.key)].slice(0, GUIDE.historyN);
@@ -1094,9 +1098,10 @@ export class GuideQueue {
       if (general(w.line) && env.behind?.(w.line)) return false;
       if (this.calm && !isUrgent(w.line)) {
         const h = this.heard.get(norm(w.line.text));
+        // (HELP is no reminder: who misses the same thing again further on is told again, and she flies there with the same words the second time. Whoever sends it counts his misses; HELP_AGAIN_MS apart, `best`)
         // (a card cut short mid-read is the same saying, being finished: not a repeat; nor a first-time lesson a level's line came in over,
         //  said once more, unless its move has been done since)
-        if (h && !w.back && ((h.n >= this.repeatMax && !w.again) || (w.line.move && env.moveCount(w.line.move) > h.base))) {
+        if (h && !w.back && ((h.n >= this.repeatMax && !w.again && !w.line.help) || (w.line.move && env.moveCount(w.line.move) > h.base))) {
           if (w.line.next) skipped.push(w.line.next);
           return false;
         }
