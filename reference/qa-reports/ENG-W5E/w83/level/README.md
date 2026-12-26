@@ -76,7 +76,7 @@ Not good yet, first: on Normal a second flick 0.75 s or more after the first sti
 - Read: no file of the monkeys' own differs from 946647046; every line I added to a shared file is there or rightly combined.
 - By touch to the end card, no fall in any: Normal upright 0.3 s and sideways 0.5 s on 88d1f5391 (joined-88d1f5391.jpg); Easy sideways 0.3 s, three stars, 40 of 40, and upright 0.4 s, in the SHIPPING build of 6d4eb1ef8, in by the title and Continue (card-easy-shipping-build.jpg).
 - 8-3's own tests and those round the join on 6d4eb1ef8: 82, 80 pass. The 2 red are not 8-3's: levels.test, "8-2 has water below the spawn", and stageBackdrops.test, whose list does not know 'w8rise' yet. 8-2 and 8-3 no longer stand under one sky.
-- By others (reported): ENG-W6MUD the lock and 8-3's draw check on the joined tree; SCOUT-W7 1,392 first flicks on 1f97fe0a8, none lost; ENG-BOTS2 yes; the lead sideways on the joined tree, 121 s.
+- By others (reported): ENG-W6MUD the lock and 8-3's draw check on the joined tree; SCOUT-W7 960 first flicks upright on 946647046, none lost, and the whole level upright on Normal (their first count on 1f97fe0a8, none of 1,392, was wrong: the same trial, made stricter, finds 24 of 960 lost there, at the three places cured since); ENG-BOTS2 yes; the lead sideways on the joined tree, 121 s.
 **Not run on the joined trees:** clipcheck (begun, stopped on the lead's word, no result; it passed on aa66d126f with 46 known), the full list, a real phone, ears.
 **For later, none of it tonight:**
 1. One shared piece for the second flick (ENG-W5F's secondFlick.ts), with 8-3's rule: only a flick that would throw him to nobody is dropped.
