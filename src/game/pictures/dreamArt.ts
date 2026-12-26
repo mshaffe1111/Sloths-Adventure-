@@ -20,6 +20,8 @@ export const HIM_SHEET = new CarvedSheet<keyof typeof HIM_AT>(new URL('../../ass
 export const MOUNTAIN = new CarvedSheet<keyof typeof MT_AT>(new URL('../../assets/w8/mountain.webp', import.meta.url).href, MT_AT as unknown as Record<keyof typeof MT_AT, readonly number[]>, 1);
 /** THE MOON COMES UP over the old jungle (reference/art/w8-blooms/moonrise.py): the night is this level's own. `MOON`: how far across the picture it stands */
 const MOON = 0.336;
+/** THE STARS THAT ARE OUT, by where they stand in that picture (px; moonrise.py measured the open sky). The first is the one 8-1 ends with: it stands alone by the moon as he comes, and `MORE` come out each time he wakes */
+const STARS: ReadonlyArray<readonly [number, number]> = [[880, 178], [1040, 47], [313, 120], [518, 59], [1932, 12], [695, 70], [479, 277], [129, 266], [110, 13], [621, 131], [279, 335], [2058, 113], [2024, 305], [974, 126], [18, 290], [209, 57], [544, 190], [797, 107], [20, 53], [338, 11], [411, 121], [879, 92], [343, 213], [1161, 21], [111, 110], [836, 13], [393, 323], [434, 9], [87, 197], [941, 19], [493, 133], [437, 201], [2019, 36], [610, 25], [2126, 220], [187, 323], [2100, 316], [755, 8], [1258, 7]], MORE = 4;
 const FAR = new URL('../../assets/backdrops/w8rise-far.webp', import.meta.url).href, MID = new URL('../../assets/backdrops/w8rise-mid.webp', import.meta.url).href;
 const pics = new Map<string, { im: HTMLImageElement; ok: boolean }>();
 const pic = (url: string): HTMLImageElement | null => {
@@ -69,7 +71,7 @@ function bank(c: G, v: View, n: Part, x0: number, y: number, near: string) {
   ramp(c, `rgba(${near}, 0)`, `rgb(${near})`, v.x - 40, at, v.w + 80, p.h * 0.28); const foot = v.y + v.h + 40 - y - p.h; if (foot > 0) { c.fillStyle = `rgb(${near})`; c.fillRect(v.x - 40, y + p.h - 0.5, v.w + 80, foot + 0.5); }
 }
 /** behind everything. `ground`: where the forest's floor is, so that the wood sinks away as he climbs */
-export function sky(c: G, v: View, t: number, side: Side, ground: number) {
+export function sky(c: G, v: View, t: number, side: Side, ground: number, /** how often he has woken, and how long ago the last time (s) */ woken = 0, since = 9) {
   if (side === 'dream') {
     ramp(c, '#5c4aa0', '#b08ed6', v.x - 40, v.y - 40, v.w + 80, v.h + 80);
     for (let k = 0; k < 8; k++) S.put(c, 'star', v.x + mod(k * 0.37 * v.w + 90 - v.x * 0.1 + t * 3, v.w + 120) - 60, v.y + mod(50 + k * 137 + k * k * 29 - v.y * 0.08, v.h * 0.62), false, 0.42 + 0.2 * (k % 3) + 0.05 * Math.sin(t * 0.9 + k * 1.7), 0.66 + 0.24 * Math.sin(t * 0.7 + k * 2.1));
@@ -79,7 +81,15 @@ export function sky(c: G, v: View, t: number, side: Side, ground: number) {
   }
   const f = pic(FAR), m = pic(MID); if (!f || !m) return;
   // (so wide that there is never a second moon in the picture; and as the level begins the one there is stands before him, both ways up: ART-W6)
-  const k = Math.max((v.h * 1.06) / f.height, v.w / 0.84 / f.width), w = f.width * k; for (let x = v.x - 40 - mod(v.x * 0.06 + w * MOON - v.w * 0.6 - 40, w); x < v.x + v.w + 40; x += w) c.drawImage(f, x, v.y - 20, w + 1, f.height * k);
+  const k = Math.max((v.h * 1.06) / f.height, v.w / 0.84 / f.width), w = f.width * k; for (let x = v.x - 40 - mod(v.x * 0.06 + w * MOON - v.w * 0.6 - 40, w); x < v.x + v.w + 40; x += w) {
+    c.drawImage(f, x, v.y - 20, w + 1, f.height * k);
+    for (let i = Math.min(STARS.length, 1 + woken * MORE) - 1; i >= 0; i--) {
+      const X = x + STARS[i][0] * k; if (X < v.x - 40 || X > v.x + v.w + 40) continue;
+      // (one after the other, as he looks up; each comes a little too big)
+      const own = i > (woken - 1) * MORE && i > 0 ? Math.max(0, Math.min(1, (since - 0.5 - ((i - 1) % MORE) * 0.35) / 0.5)) : 1; if (own <= 0) continue;
+      const big = i ? 0.3 + 0.13 * ((i * 7) % 3) : 0.8; S.put(c, 'star', X, v.y - 20 + STARS[i][1] * k, false, big * (own + 0.5 * Math.sin(own * Math.PI)) * (1 + 0.07 * Math.sin(t * 1.3 + i * 2.1)), (i ? 0.72 + 0.2 * Math.sin(t * 0.8 + i * 1.9) : 1) * own);
+    }
+  }
   // (the wood in between sinks away as he climbs)
   const j = Math.min(0.62, (v.h * 0.85) / m.height), mw = m.width * j, mh = m.height * j, y = v.y + v.h - mh + 30 + Math.max(0, ground - v.y - v.h) * 0.16;
   if (y < v.y + v.h) for (let x = v.x - 40 - mod(v.x * 0.2, mw); x < v.x + v.w + 40; x += mw) c.drawImage(m, 0, 4, m.width, m.height - 4, x, y, mw + 1, mh);
