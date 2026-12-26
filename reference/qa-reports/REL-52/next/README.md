@@ -17,3 +17,4 @@
 - `dot-help-after-a-fall.patch` (12-26): the two changes of 0.10.27 that cancelled each other (8-8's fern rule and the help after two falls), cured, with a test; cut on 1bcb87737. Page check: `tools/release/help.mjs <port> <level> <slowdown> <times>` on a dev server.
 - `w8game-list-without-8-8.patch` (12-26): the one red of run 51998918387, a test whose list still held 8-8; DIRECT-65's cure, cut on 4f4881911.
 - `version-0.10.28.patch` (12-26): package.json to 0.10.28, "Up past bedtime", four lines, cut on 9433c005b (0.10.27 in it). Text tests 92 of 92. The lead's yes: 12-26, 4:20 PM ET (seven lights: counted).
+- `two-stamps-0.10.28.patch` (12-26): two clock times in DIRECT-810/REPORT.md that ran ahead of their commits; `tools/timecheck.mjs` (in the full run) was red on cdd625b62. Cut on that.
