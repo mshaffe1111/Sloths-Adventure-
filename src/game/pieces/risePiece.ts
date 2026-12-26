@@ -2,6 +2,7 @@
  * pieces/risePiece — EVERY HOLE LETS THE HEAT IN on the piece hook (9-2; ENG-W5G; riseHeat.ts has the rule, riseArt.ts the look, direct/lay.ts Beat.rises lays it). It stops his head at each crust, breaks it,
  * floats him and throws him. His paws on a hole's edge are ceilingStone.ts's own. It never hurts him, and names no stage. `log`: what happened and when, for the tests.
  */
+import { inRise, paintSide, wearRise } from '../risePaint.ts';
 import { sound } from '../audio.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
@@ -493,13 +494,14 @@ if (this.thrown) {
     if (layer === 'world') {
       if (this.row.rest !== undefined) drawPractice(ctx, this.row.x - 300, this.ys[this.row.rest] - 215, host.t);
       drawBack(ctx, this.row, this.ys); { const { base, roof } = sectionOf(this.row, Math.min(this.at, this.row.floors.length - 1)); drawDay(ctx, this.row, this.ys, this.run, base, roof, host.t); } drawSmoke(ctx, this.smokes, host.t);
+      if (inRise()) for (const w of host.platforms) if (w.art === 'kit' && w.style && w.width === 44 && w.x < v.x + v.w + 40 && w.x + w.width > v.x - 40) paintSide(ctx, w.x, w.width, w.y, w.y + w.height, w.x > this.row.x, w.height > 100, v.y - 20, v.y + v.h + 20);
       drawHeat(ctx, this.row, this.ys, this.run, host.easy, host.t, q.phase === 'stuck' || q.phase === 'comes' ? q.phase : q.phase === 'lid' ? 'stuck' : null);
       if (this.gifts) for (const [k, g] of this.gifts.at.entries()) if (!g.had) drawCollectible(ctx, Object.assign(this.petal, { id: 900 + k, type: 'flower', botanicalVariant: 'hibiscus', x: this.midX(this.gifts.c) + 16 * Math.sin(host.t * 2.4 + k * 1.1), y: g.y + 5 * Math.sin(host.t * 5 + k), collected: false }), host.t, this.place9.worldIndex, this.place9.miniIndex);
       drawWalls(ctx, this.row, this.ys, WALL_W, host.t); drawCrusts(ctx, this.row, this.ys, this.run, this.bump, v.y, v.y + v.h); if (this.row.heals !== undefined) drawGrown(ctx, this.row, this.ys, this.run, host.easy, Math.max(this.tread / HEAL.bears, this.alone > HEAL.alone - 1.2 ? 0.5 + 0.5 * Math.abs(Math.sin(host.t * 22)) : 0), this.at, host.t); drawPuffs(ctx, this.puffs); drawGlow(ctx, this.row, this.ys, this.run, this.reach, host.t);
       drawThick(ctx, this.row, this.ys, this.end, p, host.t);
       if (this.chick) drawChick(ctx, this.chick, this.midX(this.nestC), this.ys[this.row.chick!.f + 1] + RISE.thick, this.run.free, p, host.t);
       if (this.end?.phase === 'gone') drawPlume(ctx, this.midX(this.end.c), this.ys[this.ys.length - 1], q.phase === 'waves' ? q.t : -1, Math.sign(p.x - this.midX(this.end.c)) || 1, host.t);
-      drawCat(ctx, q, RISE.sticks, host.t);
+      drawCat(ctx, q, RISE.sticks, host.t, this.catOn !== undefined && this.run.holes[this.catOn] === q.c);
       return;
     }
     drawBits(ctx, this.bits); drawSteam(ctx, p, this.heat, this.hot, host.t);
@@ -518,4 +520,4 @@ if (this.thrown) {
     return drawHotHim(ctx, p, this.heat, this.hot, host.t);
   }
 }
-export const RISE_PIECE: PieceKind = { id: 'rise', start: (stage) => (stage.rises?.length ? new RisePiece(stage.rises[0], stage) : null) };
+export const RISE_PIECE: PieceKind = { id: 'rise', start: (stage) => { if (!stage.rises?.length) return null; wearRise(!stage.gray); return new RisePiece(stage.rises[0], stage); } };
