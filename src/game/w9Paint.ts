@@ -8,9 +8,9 @@ import { W9_PAINT } from './w9PaintData.ts';
 
 type G = CanvasRenderingContext2D;
 export type W9Name = keyof typeof W9_PAINT;
-type Sheet = 'ground' | 'pepper';
-const DOTS = 3, URL_OF: Record<Sheet, () => string> = { ground: () => new URL('../assets/w9/w9-ground.webp', import.meta.url).href, pepper: () => new URL('../assets/w9/w9-pepper.webp', import.meta.url).href };
-const ims: Partial<Record<Sheet, HTMLImageElement>> = {}, there: Record<Sheet, boolean> = { ground: false, pepper: false };
+type Sheet = 'ground' | 'pepper' | 'sleeper' | 'pool';
+const DOTS = 3, URL_OF: Record<Sheet, () => string> = { ground: () => new URL('../assets/w9/w9-ground.webp', import.meta.url).href, pepper: () => new URL('../assets/w9/w9-pepper.webp', import.meta.url).href, sleeper: () => new URL('../assets/w9/w9-sleeper.webp', import.meta.url).href, pool: () => new URL('../assets/w9/w9-pool.webp', import.meta.url).href };
+const ims: Partial<Record<Sheet, HTMLImageElement>> = {}, there: Record<Sheet, boolean> = { ground: false, pepper: false, sleeper: false, pool: false };
 /** asks for the sheet; true once it is here */
 export function loadW9(s: Sheet): boolean {
   if (!ims[s] && typeof Image !== 'undefined') { const im = (ims[s] = new Image()); trackAtlas(im, URL_OF[s](), () => { there[s] = true; }, () => { delete ims[s]; }, () => { delete ims[s]; there[s] = false; }); }
@@ -22,7 +22,7 @@ export const wearW9 = (paint: boolean) => { painted = paint; };
 export const inW9 = (s: Sheet): boolean => painted && loadW9(s);
 /** a picture with its left upper corner at x, y, `w` x `h` (as it was painted, if not said); of it only what lies from `u` on, `du` wide, and from the top `dv` down (px of the world) */
 export function stampW9(g: G, n: W9Name, x: number, y: number, w?: number, h?: number, u = 0, du?: number, dv?: number): void {
-  const [s, sx, sy, sw, sh] = W9_PAINT[n], k = n === 'lava' ? 2 : DOTS, cw = du ?? sw / k - u, ch = dv ?? sh / k;
+  const [s, sx, sy, sw, sh] = W9_PAINT[n], k = n === 'lava' || s === 'pool' ? 2 : DOTS, cw = du ?? sw / k - u, ch = dv ?? sh / k;
   g.drawImage(ims[s]!, sx + u * k, sy, cw * k, ch * k, x, y, w ?? cw, h ?? ch);
 }
 /** a strip that repeats, from x0 to x1: its pattern lies in the world, not on the strip's start */
@@ -64,10 +64,17 @@ export function drawCrustW9(g: G, x: number, y: number, w: number, state: 'whole
 }
 /** one of the big ones, flat on his back, his belly's middle at x, on the ground at y; `way` 1: his head to the right. `k`: how full his belly is now (1: as he lies, he breathes a little), `dent`: how far it gives
  *  in its middle under him who lands on it (px). His back, then the belly alone, then his near legs before it: three pictures, one place */
-export function drawJaguarBack(g: G, x: number, y: number, way: 1 | -1, k: number, dent: number): void {
-  const W = 262, MX = 124, GR = 122; g.save(); g.translate(x, y); g.scale(way, 1); stampW9(g, 'jag-back', -MX, -GR);
+export function drawJaguarBack(g: G, x: number, y: number, way: 1 | -1, k: number, dent: number, /** how full of air he is, 0 to 1 (one who breathes: 9-1's sleepers); undefined: he only lies there */ air?: number, snug = false, /** he rolls: his shadow stays on the ground */ rolls = false): void {
+  const W = 262, MX = 124, GR = 122, S = inW9('sleeper'); g.save(); g.translate(x, y); g.scale(way, 1); if (S && !rolls) stampW9(g, 'jag-shade', -MX, -7); stampW9(g, S ? 'jag-bare' : 'jag-back', -MX, -GR);
+  // (full to bursting, or sunk in between his haunch and his ribs: two pictures of the same belly, and the plain one between them; each only a little higher or lower than it is painted. They go over into each other as he breathes)
+  const n = (m: 'jag-belly' | 'jag-full' | 'jag-flat', f: number, a = 1) => { if (a <= 0) return; const was = g.globalAlpha; g.globalAlpha = was * a; if (dent < 0.6) stampW9(g, m, -MX, -GR * f, W, GR * f, 0, W, GR); else slices(m, f); g.globalAlpha = was; };
   // (it gives where he lands and swells beside it; each slice leans as the line does there, so that its edge meets the next one's)
-  if (dent < 0.6) stampW9(g, 'jag-belly', -MX, -GR * k, W, GR * k, 0, W, GR);
-  else { const top = (q: number) => 1 - (dent * Math.exp(-((q / 27) ** 2)) - dent * 0.3 * Math.exp(-(((Math.abs(q) - 50) / 15) ** 2))) / 60; for (let i = 0, N = 44, w = W / N; i < N; i++) { const a = i * w, f0 = top(a - MX) * k, f1 = top(a + w - MX) * k; g.save(); g.transform(1, (-60 * (f1 - f0)) / w, 0, 1, a - MX, 0); stampW9(g, 'jag-belly', 0, -GR * f0, w + 0.6, GR * f0, a, w, GR); g.restore(); } }
-  stampW9(g, 'jag-legs', -MX, -GR + dent * 0.12); g.restore();
+  const slices = (m: 'jag-belly' | 'jag-full' | 'jag-flat', f: number) => { const top = (q: number) => 1 - (dent * Math.exp(-((q / 27) ** 2)) - dent * 0.3 * Math.exp(-(((Math.abs(q) - 50) / 15) ** 2))) / 60; for (let i = 0, N = 44, w = W / N; i < N; i++) { const a = i * w, f0 = top(a - MX) * f, f1 = top(a + w - MX) * f; g.save(); g.transform(1, (-60 * (f1 - f0)) / w, 0, 1, a - MX, 0); stampW9(g, m, 0, -GR * f0, w + 0.6, GR * f0, a, w, GR); g.restore(); } };
+  if (!S || air === undefined) n('jag-belly', k);
+  else { const u = air < 0.5 ? air * 2 : air * 2 - 1, soft = u * u * (3 - 2 * u); if (air < 0.5) { n('jag-flat', 1 + 0.18 * u); n('jag-belly', 0.8 + 0.2 * u, soft); } else { n('jag-belly', 1 + 0.08 * u); n('jag-full', 0.93 + 0.07 * u + 0.012 * Math.sin(performance.now() / 90) * (air > 0.98 ? 1 : 0), soft); } }
+  stampW9(g, 'jag-legs', -MX, -GR + dent * 0.12); if (S && snug) stampW9(g, 'jag-snug', EYE.x - 26, EYE.y - 26); g.restore();
 }
+/** where his eye is in those pictures (px from the middle of his belly, and the ground) */
+const EYE = { x: 115.2, y: -43.8 } as const;
+/** one eye open, half: who goes there. False: that picture is not in */
+export function drawJaguarEye(g: G, x: number, y: number, way: 1 | -1, size: number): boolean { if (!inW9('sleeper')) return false; g.save(); g.translate(x, y); g.scale(way * size, size); stampW9(g, 'jag-eye', EYE.x - 13, EYE.y - 12); g.restore(); return true; }
