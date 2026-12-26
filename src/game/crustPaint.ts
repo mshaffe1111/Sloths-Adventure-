@@ -62,7 +62,11 @@ export function paintStep95(g: G, x: number, y: number, red: boolean, hot: numbe
   if (!red && since < 0.5) { const u = since / 0.5, a = g.globalAlpha; g.globalAlpha = a * (1 - u) * 0.8; for (const s of [-1, 1]) { const z = 0.55 + 0.5 * u; g.save(); g.translate(s * (38 + 16 * u), 4 - 20 * u); g.scale(s * z, z); stamp(g, 'puff', -22, -22); g.restore(); } g.globalAlpha = a; }
 }
 /** the post under a step that has carried him up, from y0 down to y1 */
-export function paintPost(g: G, x: number, y0: number, y1: number): void { for (let q = y0; q < y1; q += 60) { const h = Math.min(60, y1 - q); stamp(g, 'post', x - 20, q, 0, 40, h); } }
+export function paintPost(g: G, x: number, y0: number, y1: number, /** each piece of it drawn so many times as long */ long = 1): void {
+  g.save(); g.translate(0, y0); g.scale(1, long);
+  for (let q = 0, end = (y1 - y0) / long; q < end; q += 60) { const h = Math.min(60, end - q); stamp(g, 'post', x - 20, q, 0, 40, h); }
+  g.restore();
+}
 export const paintLedge = (g: G, x: number, y: number): void => stamp(g, 'ledge', x - 86, y - 24);
 export const paintNub = (g: G, x: number, y: number): void => stamp(g, 'nub', x - 50, y - 22);
 /** the shadow of who comes down: `u` 0..1 how near it is */

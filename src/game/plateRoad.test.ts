@@ -2,10 +2,12 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { BOULDER, FLIP } from './flipStep.ts';
 import { PLATE, PlateRoad, roadFaults, type RoadRow } from './plateRoad.ts';
 import { tower95 } from './direct/level95.ts';
 import type { Platform } from './types.ts';
+import { FAR_FROM } from './farView.ts';
 import { play95 } from '../../tools/engine/whole95.ts';
 
 const DT = 1 / 30, Y = 500, SET = ['normal', 'easy'] as const;
@@ -65,4 +67,9 @@ test('every road is sound, and every hop on it, out and home, is one he can make
 
 test('the whole level is played home on both settings, by a sure hand and by a child\'s: in two minutes or more, and under six', { timeout: 240_000 }, () => {
   for (const s of SET) for (const sure of [true, false]) for (const seed of [11, 7930, 15849]) { const p = play95(s, sure, seed); assert.ok(p.home && p.s >= 120 && p.s < 360, `${s}, ${sure ? 'sure' : 'child'}, ${seed}: ${p.home ? 'home' : 'not home'} in ${p.s.toFixed(0)} s, lost ${p.where.join(' ')}`); assert.equal(p.parts.length, 11); }
+});
+
+test('the view from far off is the last picture\'s alone: no piece\'s frame but the end of 9-5 asks to open so wide that plants and lights are drawn small', () => {
+  const dir = new URL('./pieces/', import.meta.url), wides = fs.readdirSync(dir).filter((f) => f.endsWith('.ts') && !f.endsWith('.test.ts')).flatMap((f) => [...fs.readFileSync(new URL(f, dir), 'utf8').matchAll(/\bwide(?::| =) (\d+(?:\.\d+)?)/g)].map((m) => [f, +m[1]] as const));
+  assert.ok(wides.length > 2, 'the pieces were read'); assert.deepEqual(wides.filter(([, w]) => w > FAR_FROM), [['flipPiece.ts', 20]]);
 });
