@@ -2,6 +2,24 @@
 
 8-10 on the map is the Night-Wing Monarch's own level: three rounds in one stage, nobody is beaten. The old fight is out.
 
+## Last hash: 55d0089d3 (after DIRECT-54 played round two on d7093f25b)
+They got to her side alone, no heart lost, 86 s and 79 s. Two things were left, and I found a third:
+1. **She was gone in under half a second** when she heard him. Now she flies 1.3 s, wings wide, wherever she goes; over his head where the tree is on his other side. Sideways she is in the picture nearly all the way. Upright a phone shows about 500 of the 920 px between two trees: he sees her go to the edge, and from there her round sign shows where she is.
+2. **The flower before her nose** could be hopped into. On the first page it still works; from the second on she hears who is up there before her in 1.5 s, and behind her is the way. On the low road and its stairs, and on Easy, her ear is as gentle as before.
+3. **Mine, cured:** whoever opened his eyes again before his dream was open left her waiting for ever.
+
+| hand, round two, without a screen | d7093f25b | 55d0089d3 |
+|---|---|---|
+| hops into the flower before her, every time | won, 44 s | never past page one (100 s), no heart lost |
+| slow and lost first, by the low road | 55 s | 55 s |
+| late, clumsy hops, by the low road | 48 s | 48 s |
+| sure, takes the near flower where it works | 44 s | 50 s |
+| slow, dawdles before her | 35 s | 38 s (it has to go round now) |
+
+Built page by touch, rounds 1 / 2 / 3: Normal upright 41 / 51 / 39 s, sideways 41 / 51 / 39 s, Easy upright 29 / 32 / 31 s; all won, no heart lost. The hopper by touch: page one, then none in 75 s, no heart lost. Easy sideways was not played again.
+Gates on 55d0089d3: tsc, 360 tests near it, drawcheck (8-10, 8-71, 8-72), chunkcheck, artcheck, knowncheck, generality: pass. Tests changed for the new rule: which flower, how soon she looks up, asleep in her flowers, how long she flies; new: the hopper and the slow hands.
+**Not cured, for a ruling:** Dot says her line once. A child who misses it has only the white rings and her wings to tell him why the near flower fails.
+
 ## Second round, after two cold players (d7093f25b)
 READ-1 played it at 9b9836c47 to the end three times, DIRECT-54 played its first minutes. What they found, worst first, and what it is now:
 
