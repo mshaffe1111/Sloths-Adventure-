@@ -24,7 +24,7 @@ const DT = 1 / 30;
 export class ChildThumb {
   private seed: number; private t = 0; private was: Pad = {}; private had: string | null = null; private lost = 0;
   /** the second flick, at; the thumb that lies: from, till, and which way; off the glass: from, till; the same again: how many yet, the next one at, which way */
-  private second = Infinity; private lie = { a: Infinity, b: 0, pad: {} as Pad }; private off = { a: Infinity, b: 0 }; private more = { n: 0, at: 0, pad: {} as Pad }; private flick: Pad = {}; private down = 0; /** a try lost by those flicks themselves starts no new round of them (3 or 4 it is) */ private calm = 0;
+  private second = Infinity; private lie = { a: Infinity, b: 0, pad: {} as Pad }; private off = { a: Infinity, b: 0 }; private more = { n: 0, at: 0, pad: {} as Pad }; private flick: Pad = {}; /** when he last flicked, or set his finger down (s) */ private flickAt = -99; private down = 0; /** a try lost by those flicks themselves starts no new round of them (3 or 4 it is) */ private calm = 0;
   /** what it did, and when (s): `at` the name of what had him */
   readonly did: Array<{ habit: Habit; t: number; at: string | null }> = [];
   constructor(private readonly habits: ReadonlySet<Habit>, seed = 1, private readonly setting: 'normal' | 'easy' = 'normal', /** how many of the catches he does it at (0 to 1): the same dice for every habit */ private readonly often = 1, /** the level is one question, any finger on the glass or none (`jump`: it is down): then the thumb that lies is a finger left down, and a flick is a tap */ private readonly glass = false) { this.seed = seed * 6271 + 101; }
@@ -37,8 +37,8 @@ export class ChildThumb {
       // (the thumb that brought him here: which way it pushed in the step before)
       if (H.has('lies') && (this.was.left || this.was.right || (this.glass && this.was.jump))) { this.lie = { a: t, b: t + this.from(CHILD.lies), pad: this.glass ? { jump: true } : ways(this.was) }; note('lies'); }
       if (H.has('looks')) { const a = t + this.from(CHILD.sees); this.off = { a, b: a + this.from(CHILD.looks) }; note('looks'); }
-      // (the flick that brought him is not long ago: the second one of it falls into his being held)
-      if (H.has('double')) this.second = Math.min(this.second, t + this.from([0.03, CHILD.double[this.setting][1] - 0.3]));
+      // (the second flick is counted from the FIRST, as READ-1 measured it: if that one brought him here and its time is not up, it falls into his being held. Who came without a flick has no second one)
+      if (H.has('double')) { const [a, b] = CHILD.double[this.setting], at = this.flickAt + a + (b - a) * this.rnd(); if (at > t) this.second = at; }
     }
     this.had = see.held;
     if (see.lost > this.lost) { this.lost = see.lost; if (H.has('again') && t > this.calm) { this.calm = t + 6; this.more = { n: CHILD.again.n[0] + Math.floor(this.rnd() * 2), at: t + 0.05, pad: this.flick }; note('again'); } }
@@ -48,8 +48,9 @@ export class ChildThumb {
     // (he notices it, and lifts it before he does anything else)
     if (t >= this.lie.a && t < this.lie.b + 0.2) out = t < this.lie.b ? this.lie.pad : {};
     if (t >= this.off.a && t < this.off.b) out = {};
+    if (this.glass ? out.jump && !this.was.jump : out.press) this.flickAt = t;
     if (out.press) { this.flick = out; const [a, b, p] = CHILD.double[this.setting]; if (H.has('double') && this.rnd() < p) this.second = t + this.from([a, b]); }
-    else if (t >= this.second) { this.second = Infinity; this.down = t + 0.12; note('double'); out = { ...out, press: true, jump: true }; }
+    else if (t >= this.second) { this.second = Infinity; this.flickAt = -99; this.down = t + 0.12; note('double'); out = { ...out, press: true, jump: true }; }
     else if (t < this.down && !out.jump) out = { ...out, jump: true };
     return (this.was = out);
   }

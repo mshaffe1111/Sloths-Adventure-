@@ -1,5 +1,6 @@
 8-6 normal plain : through 16/16, tries lost 14.7 (most 20), 196 s
 8-6 normal taught: through 16/16, tries lost 13.8 (most 18), 195 s
+   for nothing: soft before crown 1 20x; soft before crown 2 18x; soft before crown 3 16x; soft before crown 4 16x; soft before crown 5 16x; soft before crown 6 16x; soft before crown 7 16x; soft before crown 8 16x; soft before crown 9 16x; thump before crown 10 23x; soft before crown 10 15x; flank before crown 12 4x; thump before crown 13 22x; soft before crown 13 10x; thump before crown 14 15x; soft before crown 14 16x; soft before crown 15 18x; soft before crown 16 16x; thump before crown 17 20x; soft before crown 17 17x; thump before crown 18 12x; soft before crown 18 16x; thump before crown 19 13x; soft before crown 19 16x; soft before crown 20 16x; soft before crown 21 16x; soft before crown 22 16x; soft before crown 23 16x; soft before crown 25 34x; soft before crown 26 16x; thump before crown 1 8x; thump before crown 5 7x; flank before crown 7 5x; thump before crown 9 16x; thump before crown 12 18x; soft before crown 12 9x; flank before crown 14 1x; thump before crown 2 6x; thump before crown 3 2x; thump before crown 7 5x; thump before crown 16 15x; flank before crown 5 2x; thump before crown 15 6x; thump before crown 25 4x; soft before crown 24 8x; soft before crown 11 3x; thump before crown 4 5x; thump before crown 24 1x; thump before crown 11 11x; flank before crown 10 4x; woke before crown 17 2x; thump before crown 20 1x; flank before crown 13 1x; woke before crown 14 2x; flank before crown 16 2x; flank before crown 9 1x
    normal down on crown 12: lost 6 of 19 without; taught 17 of 36
    normal down on crown 14: lost 1 of 18 without; taught 4 of 20
    normal down on crown 17: lost 8 of 25 without; taught 14 of 31
@@ -7,21 +8,7 @@
    normal down on crown 24: lost 0 of 2 without; taught 3 of 14
 8-6 easy plain : through 16/16, tries lost 0.0 (most 0), 145 s
 8-6 easy taught: through 16/16, tries lost 0.1 (most 1), 145 s
-8-6 normal plain : through 16/16, tries lost 14.7 (most 20), 196 s
-8-6 normal double: through 16/16, tries lost 15.8 (most 21), 203 s
-   normal down on crown 4: lost 4 of 27 without; double 7 of 8
-   normal swung up after crown 6: lost 5 of 21 without; double 3 of 5
-   normal down on crown 7: lost 0 of 16 without; double 5 of 7
-   normal swung up after crown 10: lost 0 of 16 without; double 1 of 5
-   normal down on crown 11: lost 15 of 31 without; double 14 of 14
-   normal down on crown 12: lost 6 of 19 without; double 6 of 9
-   normal down on crown 14: lost 1 of 18 without; double 3 of 8
-   normal down on crown 18: lost 4 of 20 without; double 3 of 7
-8-6 easy plain : through 16/16, tries lost 0.0 (most 0), 145 s
-8-6 easy double: through 16/16, tries lost 0.9 (most 4), 150 s
-   easy down on crown 4: lost 0 of 16 without; double 3 of 6
-   easy down on crown 20: lost 0 of 16 without; double 1 of 8
-   easy swung up after crown 21: lost 0 of 16 without; double 1 of 6
+   for nothing: soft before crown 1 23x; soft before crown 2 16x; soft before crown 3 16x; soft before crown 4 16x; soft before crown 5 16x; soft before crown 6 16x; soft before crown 7 16x; soft before crown 8 16x; soft before crown 9 19x; soft before crown 10 16x; soft before crown 12 16x; soft before crown 14 16x; soft before crown 15 17x; soft before crown 16 16x; soft before crown 17 16x; thump before crown 17 1x; woke before crown 17 1x; soft before crown 18 16x; soft before crown 19 16x; soft before crown 20 16x; soft before crown 21 16x; soft before crown 22 16x; soft before crown 23 16x; soft before crown 25 31x; soft before crown 26 16x; thump before crown 1 5x; soft before crown 11 2x
 8-6 normal plain : through 16/16, tries lost 14.7 (most 20), 196 s
 8-6 normal again : through 16/16, tries lost 14.8 (most 20), 192 s
    normal swung up after crown 4: lost 4 of 20 without; again 4 of 4
@@ -92,3 +79,30 @@
    easy swung up after crown 23: lost 0 of 16 without; looks 6 of 7
    easy swung up after crown 24: lost 0 of 16 without; looks 4 of 4, lies 1 of 3
    easy thrown up from crown 9: lost 0 of 0 without; looks 1 of 1
+# the second tap, timed from the first, at 1 catch in 4; then at every one
+8-6 normal plain : through 16/16, tries lost 14.7 (most 20), 196 s
+   thump before crown 10 29x; flank before crown 12 3x; thump before crown 13 11x; thump before crown 14 26x; thump before crown 16 15x; thump before crown 17 18x; thump before crown 1 8x; thump before crown 5 7x; thump before crown 7 10x; thump before crown 9 25x; thump before crown 11 18x; thump before crown 12 23x; thump before crown 2 6x; thump before crown 3 3x; flank before crown 7 5x; woke before crown 14 12x; thump before crown 18 8x; thump before crown 21 4x; thump before crown 19 4x; thump before crown 4 6x; flank before crown 15 1x; flank before crown 16 1x; flank before crown 5 4x; flank before crown 10 3x; thump before crown 15 3x; woke before crown 15 1x; thump before crown 22 3x; flank before crown 9 1x
+8-6 normal double: through 16/16, tries lost 14.7 (most 20), 196 s
+   thump before crown 10 29x; flank before crown 12 3x; thump before crown 13 11x; thump before crown 14 26x; thump before crown 16 15x; thump before crown 17 18x; thump before crown 1 9x; thump before crown 5 7x; thump before crown 7 10x; thump before crown 9 25x; thump before crown 11 18x; thump before crown 12 23x; thump before crown 25 3x; thump before crown 2 6x; thump before crown 3 3x; flank before crown 7 5x; woke before crown 14 12x; thump before crown 18 8x; thump before crown 21 4x; thump before crown 19 4x; thump before crown 4 6x; flank before crown 15 1x; flank before crown 16 1x; flank before crown 5 4x; flank before crown 10 3x; thump before crown 15 3x; woke before crown 15 1x; thump before crown 22 3x; flank before crown 9 1x
+   normal swung up after crown 6: lost 5 of 21 without; double 2 of 5
+   normal swung up after crown 11: lost 3 of 19 without; double 2 of 5
+   normal down on crown 14: lost 1 of 18 without; double 1 of 2
+   normal swung up after crown 15: lost 1 of 17 without; double 1 of 6
+8-6 easy plain : through 16/16, tries lost 0.0 (most 0), 145 s
+   thump before crown 1 5x
+8-6 easy double: through 16/16, tries lost 0.1 (most 1), 145 s
+   thump before crown 1 6x; thump before crown 9 1x; woke before crown 9 1x; thump before crown 13 1x
+8-6 normal double: through 16/16, tries lost 14.0 (most 20), 189 s
+   thump before crown 10 27x; flank before crown 12 3x; thump before crown 13 8x; thump before crown 14 23x; thump before crown 16 15x; thump before crown 17 15x; thump before crown 1 11x; thump before crown 5 7x; thump before crown 7 11x; thump before crown 9 24x; thump before crown 11 18x; thump before crown 12 22x; thump before crown 25 4x; thump before crown 2 8x; thump before crown 3 3x; flank before crown 7 7x; woke before crown 14 10x; thump before crown 18 5x; thump before crown 21 4x; thump before crown 19 3x; thump before crown 4 6x; flank before crown 15 1x; flank before crown 16 1x; flank before crown 5 4x; flank before crown 10 3x; thump before crown 15 2x; woke before crown 9 1x; woke before crown 15 1x; thump before crown 22 3x; flank before crown 9 1x
+   normal swung up after crown 4: lost 0 of 0 without; double 4 of 20
+   normal swung up after crown 6: lost 0 of 0 without; double 7 of 23
+   normal swung up after crown 9: lost 0 of 0 without; double 2 of 19
+   normal swung up after crown 11: lost 0 of 0 without; double 3 of 19
+   normal swung up after crown 13: lost 0 of 0 without; double 9 of 25
+   normal down on crown 1: lost 0 of 0 without; double 1 of 7
+   normal down on crown 14: lost 0 of 0 without; double 2 of 2
+8-6 easy double: through 16/16, tries lost 0.4 (most 2), 145 s
+   thump before crown 1 7x; thump before crown 9 5x; woke before crown 9 5x; thump before crown 13 4x; thump before crown 19 2x; thump before crown 15 2x; thump before crown 17 1x; woke before crown 17 1x
+# from the last time the finger went down to being down on the crown
+normal from the last time the finger went down to being down on the crown (middle, s): 0: 0.00  1: 1.63  2: 1.40  3: 1.33  4: 1.57  5: 1.57  6: 2.53  7: 1.27  8: 2.97  9: 3.90  10: 2.67  11: 4.40  12: 4.13  13: 2.87  14: 1.53  15: 3.67  16: 2.97  17: 1.97  18: 2.30  19: 1.83  20: 2.13  21: 1.50  22: 2.30  23: 1.97  24: 6.37  25: 1.23  26: 0.83
+easy from the last time the finger went down to being down on the crown (middle, s): 0: 0.00  1: 1.57  2: 1.93  3: 1.83  4: 2.27  5: 2.13  6: 2.50  7: 1.90  8: 2.50  9: 2.07  10: 2.17  12: 2.03  14: 1.87  15: 1.87  16: 2.33  17: 1.70  18: 2.50  19: 2.17  20: 2.37  21: 1.87  22: 2.50  23: 2.23  25: 1.67  26: 0.87

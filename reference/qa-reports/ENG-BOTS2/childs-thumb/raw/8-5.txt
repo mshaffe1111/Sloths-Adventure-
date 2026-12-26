@@ -1,0 +1,36 @@
+8-5 first normal plain : through 24/24, tries lost 0.0 (most 0), 5 s
+8-5 first normal double: through 24/24, tries lost 0.0 (most 0), 5 s
+8-5 first normal lies  : through 24/24, tries lost 2.2 (most 9), 11 s
+8-5 first normal again : through 24/24, tries lost 0.0 (most 0), 5 s
+8-5 first normal looks : through 24/24, tries lost 1.8 (most 10), 10 s
+   normal first: moth: lost 0 of 48 without; lies 51 of 52, looks 44 of 60
+8-5 first easy plain : through 24/24, tries lost 0.0 (most 0), 5 s
+8-5 first easy double: through 24/24, tries lost 0.0 (most 1), 5 s
+8-5 first easy lies  : through 24/24, tries lost 1.8 (most 8), 10 s
+8-5 first easy again : through 24/24, tries lost 0.0 (most 0), 5 s
+8-5 first easy looks : through 24/24, tries lost 1.4 (most 5), 10 s
+   easy first: moth: lost 0 of 48 without; lies 44 of 44, looks 34 of 50
+8-5 stairs normal plain : through 24/24, tries lost 0.0 (most 0), 8 s
+8-5 stairs normal double: through 24/24, tries lost 0.0 (most 0), 8 s
+8-5 stairs normal lies  : through 24/24, tries lost 2.2 (most 8), 16 s
+8-5 stairs normal again : through 24/24, tries lost 0.0 (most 0), 8 s
+8-5 stairs normal looks : through 24/24, tries lost 2.3 (most 10), 14 s
+   normal stairs: moth: lost 0 of 72 without; lies 51 of 52, looks 54 of 68
+8-5 stairs easy plain : through 24/24, tries lost 0.0 (most 0), 8 s
+8-5 stairs easy double: through 24/24, tries lost 0.0 (most 0), 8 s
+8-5 stairs easy lies  : through 24/24, tries lost 2.4 (most 9), 16 s
+8-5 stairs easy again : through 24/24, tries lost 0.0 (most 0), 8 s
+8-5 stairs easy looks : through 24/24, tries lost 2.2 (most 10), 14 s
+   easy stairs: moth: lost 0 of 72 without; lies 57 of 57, looks 53 of 66
+8-5 last normal plain : through 24/24, tries lost 0.0 (most 0), 17 s
+8-5 last normal double: through 24/24, tries lost 0.0 (most 1), 16 s
+8-5 last normal lies  : through 21/24, tries lost 6.0 (most 18), 41 s; stopped at last | last | last
+8-5 last normal again : through 24/24, tries lost 0.0 (most 0), 17 s
+8-5 last normal looks : through 24/24, tries lost 1.0 (most 7), 21 s
+   normal last: moth: lost 0 of 120 without; lies 98 of 145, looks 8 of 78
+8-5 last easy plain : through 24/24, tries lost 0.0 (most 0), 17 s
+8-5 last easy double: through 24/24, tries lost 0.3 (most 1), 17 s
+8-5 last easy lies  : through 24/24, tries lost 2.6 (most 12), 25 s
+8-5 last easy again : through 24/24, tries lost 0.0 (most 0), 17 s
+8-5 last easy looks : through 24/24, tries lost 0.3 (most 1), 17 s
+   easy last: moth: lost 0 of 120 without; lies 49 of 73

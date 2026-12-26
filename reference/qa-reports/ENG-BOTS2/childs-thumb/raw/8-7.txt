@@ -2,23 +2,6 @@
 8-7 normal taught: through 16/16, tries lost 0.0 (most 0), 192 s
 8-7 easy plain : through 16/16, tries lost 0.0 (most 0), 157 s
 8-7 easy taught: through 15/16, tries lost 0.0 (most 0), 205 s; stopped at x 542, y 456, home home home home home home home
-8-7 normal plain : through 16/16, tries lost 0.0 (most 0), 146 s
-8-7 normal double: through 16/16, tries lost 1.0 (most 4), 164 s
-   left with somebody on him, at once 18x
-   normal gap 0 at y 1500: lost 0 of 34 without; double 3 of 15
-   normal gap 1 at y 1500: lost 0 of 32 without; double 2 of 13
-   normal gap 2 at y 1500: lost 0 of 33 without; double 3 of 12
-   normal gap 3 at y 1500: lost 0 of 32 without; double 4 of 20
-   normal gap 4 at y 1500: lost 0 of 28 without; double 4 of 9
-8-7 easy plain : through 16/16, tries lost 0.0 (most 0), 157 s
-8-7 easy double: through 15/16, tries lost 3.5 (most 16), 188 s; stopped at x 1106, y 803, climbs climbs climbs climbs climbs climbs climbs
-   left with somebody on him, at once 28x; left with somebody on him 13x
-   easy gap 0 at y 1500: lost 0 of 34 without; double 8 of 19
-   easy gap 1 at y 1500: lost 0 of 32 without; double 5 of 14
-   easy gap 2 at y 1500: lost 0 of 32 without; double 6 of 13
-   easy gap 3 at y 1500: lost 0 of 32 without; double 4 of 17
-   easy gap 4 at y 1500: lost 0 of 26 without; double 2 of 11
-   easy gap 0 at y 1350: lost 0 of 16 without; double 2 of 13
 8-7 normal lies  : through 16/16, tries lost 0.1 (most 1), 161 s
    left with somebody on him, at once 1x
 8-7 normal again : through 16/16, tries lost 0.0 (most 0), 146 s
@@ -27,3 +10,14 @@
    left with somebody on him, at once 3x
 8-7 easy again : through 16/16, tries lost 0.0 (most 0), 157 s
 8-7 easy looks : through 16/16, tries lost 0.0 (most 0), 159 s
+# the second flick, timed from the first, at 3 catches in 10; then at every one
+8-7 normal plain : through 24/24, tries lost 0.0 (most 0), 146 s
+8-7 normal double: through 24/24, tries lost 0.0 (most 0), 148 s
+8-7 easy plain : through 24/24, tries lost 0.0 (most 0), 157 s
+8-7 easy double: through 24/24, tries lost 0.1 (most 1), 164 s
+   left with somebody on him, at once 3x
+   easy gap 3 at y 1500: lost 0 of 48 without; double 3 of 16
+8-7 normal double: through 24/24, tries lost 0.0 (most 0), 150 s
+8-7 easy double: through 23/24, tries lost 0.6 (most 3), 172 s; stopped at x 1106, y 803, climbs climbs climbs climbs climbs climbs climbs
+   left with somebody on him, at once 13x
+   easy gap 3 at y 1500: lost 0 of 0 without; double 8 of 16

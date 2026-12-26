@@ -1,0 +1,8 @@
+const R='/tmp/claude-0/s/827842345022/scratchpad/w89/'; await import(R+'src/game/headlessDom.ts');
+const {RealPlay}=await import(R+'src/game/realPlay.ts'); const {playMoth}=await import(R+'tools/difficulty/mothHand.ts');
+// from the n-th catch on he does nothing at all (or his thumb lies to the right): how long does he hang, and what becomes of him
+for(const s of ['normal','easy']) for(const part of ['first','stairs','last']) for(const [name,pad] of [['nothing',{}],['thumb right',{right:true}]] as const) { const out:string[]=[];
+ for(let n=1;n<=5;n++){ const proto=(RealPlay as any).prototype, frame=proto.frame; let k=0,c=0,was=false,at=-1,off=-1,miss=-1,P:any,m0=0,lit:number[]=[]; class Stop extends Error{}
+  proto.frame=function(p:any){ P??=this.e.pieces.find((q:any)=>q.kind==='moth'); if(at<0) frame.call(this,p); else frame.call(this,pad); k++; const on=!!P.on; if(on&&!was&&at<0&&++c===n){at=k; m0=P.log.length;} was=on; if(at>=0){ if(!on&&!P.stand&&off<0) off=k; for(const e of P.log.slice(m0)) if(e.what==='miss'&&miss<0) miss=k; if(on){const b=P.on.row.buds, i=b.findIndex((q:any,j:number)=>!P.on.spent?.[j]&&Math.abs(P.on.x-q.x)<(q.near??42)); if(i>=0) lit.push((k-at)/30);} if(miss>=0||k-at>20*30) throw new Stop(); } };
+  try{ const q=playMoth(part,'wait',0.3,1,60,false,s); out.push(at<0?'-':`over`);}catch(e){ if(!(e instanceof Stop)) throw e; out.push(`catch ${n}: ${off<0?'hangs on 20 s':`off after ${((off-at)/30).toFixed(1)} s`}${miss>=0?', falls':''}${lit.length?` (a bud under her from ${lit[0].toFixed(1)} to ${lit.at(-1)!.toFixed(1)} s)`:''}`);} finally{proto.frame=frame;} if(out.at(-1)==='-'||out.at(-1)==='over'){out.pop();break;} }
+ console.log(`${s} ${part}, ${name}: ${out.join('; ')}`); }

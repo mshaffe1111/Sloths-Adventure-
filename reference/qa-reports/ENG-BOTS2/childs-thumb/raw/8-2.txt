@@ -12,17 +12,6 @@
    easy flower 1: lost 0 of 24 without; taught 48 of 96
 8-2 normal plain : through 24/24, tries lost 0.3 (most 1), 126 s
    hops off flower 16 1x; lost at x 11007, awake: back to flower 17 1x; lost at x 11031, awake: back to flower 16 1x
-8-2 normal double: through 24/24, tries lost 1.7 (most 4), 142 s
-   hops off flower 1 4x; hops off flower 11 1x; hops off flower 20 1x; hops off flower 12 1x; hops off flower 10 1x; hops off flower 19 1x; hops off flower 14 1x
-8-2 easy plain : through 24/24, tries lost 0.1 (most 1), 131 s
-   hops off flower 14 1x
-8-2 easy double: through 24/24, tries lost 1.4 (most 4), 153 s
-   hops off flower 12 9x; hops off flower 18 6x; hops off flower 2 16x; lost at x 4882, awake: back to flower 2 1x; hops off flower 3 8x; lost at x 6122, dream: back to flower 3 1x; hops off flower 5 4x; hops off flower 11 9x; hops off flower 1 8x; hops off flower 6 6x; hops off flower 8 13x; hops off flower 13 7x; hops off flower 14 25x; hops off flower 19 11x; hops off flower 10 7x; hops off flower 0 5x; lost at x 4861, awake: back to flower 2 1x; hops off flower 9 12x; hops off flower 16 7x; hops off flower 4 6x; lost at x 4877, awake: back to flower 2 1x; lost at x 4878, awake: back to flower 2 1x; hops off flower 7 10x; lost at x 4880, awake: back to flower 2 1x; hops off flower 17 3x; lost at x 4876, awake: back to flower 2 1x; lost at x 4885, awake: back to flower 2 1x; lost at x 4862, awake: back to flower 2 2x; lost at x 4864, awake: back to flower 2 1x; lost at x 4874, awake: back to flower 2 1x; lost at x 4875, awake: back to flower 2 1x; lost at x 4870, awake: back to flower 2 1x; lost at x 6104, dream: back to flower 3 1x; lost at x 4869, awake: back to flower 2 1x; lost at x 4886, awake: back to flower 2 1x; lost at x 4887, awake: back to flower 2 1x; lost at x 6114, dream: back to flower 3 1x
-   easy flower 0: lost 0 of 24 without; double 5 of 15
-   easy flower 1: lost 0 of 24 without; double 8 of 15
-   easy flower 3: lost 0 of 24 without; double 3 of 20
-8-2 normal plain : through 24/24, tries lost 0.3 (most 1), 126 s
-   hops off flower 16 1x; lost at x 11007, awake: back to flower 17 1x; lost at x 11031, awake: back to flower 16 1x
 8-2 normal again : through 24/24, tries lost 0.7 (most 4), 128 s
    hops off flower 16 1x; lost at x 11007, awake: back to flower 17 1x; lost at x 11031, awake: back to flower 16 1x
 8-2 normal lies  : through 24/24, tries lost 0.2 (most 2), 164 s
@@ -42,3 +31,22 @@
    hops off flower 14 1x
 8-2 easy looks : through 24/24, tries lost 0.1 (most 1), 145 s
    hops off flower 14 3x; lost at x 11036, awake: back to flower 14 1x; lost at x 11047, awake: back to flower 16 1x; lost at x 11054, awake: back to flower 13 1x; lost at x 11047, awake: back to flower 17 1x; lost at x 11044, awake: back to flower 14 1x; lost at x 11045, awake: back to flower 16 1x
+# the second flick, timed from the first, at 4 catches in 10; then at every one
+8-2 normal plain : through 24/24, tries lost 0.3 (most 1), 126 s
+   hops off flower 16 1x; lost at x 11007, awake: back to flower 17 1x; lost at x 11031, awake: back to flower 16 1x
+8-2 normal double: through 24/24, tries lost 1.3 (most 4), 140 s
+   hops off flower 1 4x; hops off flower 18 2x; hops off flower 20 2x; hops off flower 2 2x; lost at x 4862, awake: back to flower 2 1x; hops off flower 10 2x; hops off flower 3 2x; lost at x 6119, dream: back to flower 3 1x; hops off flower 13 1x; hops off flower 8 2x; hops off flower 21 2x; hops off flower 6 2x; lost at x 4875, awake: back to flower 2 1x; hops off flower 19 1x; hops off flower 16 2x; hops off flower 7 1x; hops off flower 15 1x
+8-2 easy plain : through 24/24, tries lost 0.1 (most 1), 131 s
+   hops off flower 14 1x
+8-2 easy double: through 24/24, tries lost 1.3 (most 3), 152 s
+   hops off flower 3 12x; hops off flower 7 22x; hops off flower 9 16x; hops off flower 11 9x; hops off flower 13 13x; hops off flower 0 7x; hops off flower 8 10x; hops off flower 16 15x; hops off flower 5 6x; hops off flower 6 6x; hops off flower 14 19x; hops off flower 17 6x; lost at x 6130, dream: back to flower 3 1x; hops off flower 4 10x; hops off flower 18 10x; hops off flower 2 10x; lost at x 4881, awake: back to flower 2 1x; hops off flower 19 11x; lost at x 4874, awake: back to flower 2 1x; hops off flower 10 3x; lost at x 4877, awake: back to flower 2 1x; hops off flower 15 2x; hops off flower 1 1x; lost at x 4879, awake: back to flower 2 1x; hops off flower 12 4x; lost at x 4860, awake: back to flower 2 1x; lost at x 4863, awake: back to flower 2 1x; lost at x 4862, awake: back to flower 2 1x; lost at x 6106, dream: back to flower 3 1x; lost at x 4869, awake: back to flower 2 1x; lost at x 4864, awake: back to flower 2 1x; lost at x 4878, awake: back to flower 2 1x; lost at x 6115, dream: back to flower 3 1x
+   easy flower 0: lost 0 of 24 without; double 7 of 17
+   easy flower 1: lost 0 of 24 without; double 1 of 9
+   easy flower 3: lost 0 of 24 without; double 6 of 19
+8-2 normal double: through 24/24, tries lost 0.8 (most 2), 142 s
+   hops off flower 15 4x; hops off flower 18 5x; hops off flower 14 3x; hops off flower 1 2x; hops off flower 12 6x; hops off flower 10 3x; hops off flower 4 2x; hops off flower 8 2x; hops off flower 11 2x; hops off flower 16 2x; hops off flower 7 2x; hops off flower 2 2x; lost at x 4877, awake: back to flower 2 1x; hops off flower 3 1x; hops off flower 13 2x; lost at x 4871, awake: back to flower 2 1x; hops off flower 21 1x; hops off flower 20 1x
+8-2 easy double: through 24/24, tries lost 1.7 (most 4), 178 s
+   hops off flower 2 14x; lost at x 4868, awake: back to flower 2 1x; hops off flower 4 32x; hops off flower 6 15x; hops off flower 8 29x; hops off flower 9 9x; hops off flower 10 30x; hops off flower 11 40x; hops off flower 14 56x; hops off flower 16 22x; hops off flower 18 47x; hops off flower 19 23x; hops off flower 0 7x; lost at x 4875, awake: back to flower 2 1x; hops off flower 3 22x; hops off flower 7 65x; hops off flower 12 32x; lost at x 4878, awake: back to flower 2 1x; lost at x 6113, dream: back to flower 3 2x; lost at x 4889, awake: back to flower 2 1x; hops off flower 13 40x; hops off flower 1 3x; lost at x 4867, awake: back to flower 2 1x; hops off flower 5 4x; hops off flower 17 29x; lost at x 4876, awake: back to flower 2 3x; lost at x 4874, awake: back to flower 2 1x; lost at x 6126, dream: back to flower 3 1x; lost at x 4879, awake: back to flower 2 1x; lost at x 4892, awake: back to flower 2 1x; hops off flower 15 4x; lost at x 11352, awake: back to flower 14 1x; lost at x 6114, dream: back to flower 3 1x; lost at x 4862, awake: back to flower 2 1x; lost at x 4857, awake: back to flower 2 1x; lost at x 6115, dream: back to flower 3 1x; lost at x 6121, dream: back to flower 3 1x; lost at x 4858, awake: back to flower 2 1x
+   easy flower 0: lost 0 of 0 without; double 7 of 27
+   easy flower 1: lost 0 of 0 without; double 3 of 18
+   easy flower 3: lost 0 of 0 without; double 12 of 37
