@@ -102,6 +102,7 @@ export function drawHunter(ctx: G, row: HunterRow, h: HunterRun, t: number, /** 
   if (!far) put(ctx, ash(), row.x, row.y, z * 1.15, z * 0.5);
   if (h.phase === 'puts') { const u = Math.min(1, h.t / COAT.puts); put(ctx, putsOn(), h.x, row.y, z * (1 + 0.05 * Math.sin(u * Math.PI * 4)), z * (u < 0.7 ? 1 : 1 - 0.35 * ((u - 0.7) / 0.3))); return; }
   if (h.phase === 'looks') { put(ctx, putsOn(), h.x, row.y, z, z); return; }
+  if (h.phase === 'follows') { const goes = Math.abs(px - h.x) > COAT.heels + 4; put(ctx, walks(false), h.x, row.y - (goes ? Math.abs(Math.sin(t * 12)) * 5 : 0), (px > h.x ? 1 : -1) * z * 0.95, z * 0.95); return; }
   if (h.phase === 'brings' || h.phase === 'comes') { put(ctx, walks(h.phase === 'brings'), h.x, row.y - Math.abs(Math.sin(t * 9)) * 3, h.way * z * 0.95, z * 0.95); return; }
   if (h.phase === 'shy') {
     // (he scratches; he looks over to where Pokey is, and away again when Pokey is close)

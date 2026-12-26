@@ -31,7 +31,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
     const e = window.__toy?.engine?.(), c = e?.pieces?.find((q) => q.kind === 'coat'), z = e?.pieces?.find((q) => q.kind === 'heat'); if (!c) return null;
     const p = e.player, L = c.laid;
     return { t: e.gameTime, x: p.x, y: p.y, g: p.grounded, vx: p.vx, vy: p.vy, hp: p.hp, on: c.run.on, paw: c.run.paw, look: c.looks, holds: c.holds, sad: c.run.hunters.findIndex((h) => h.sad > 0.4), glad: Math.max(...c.run.hunters.map((h) => h.glad)), heat: z.heat, sits: z.sits, easy: e.pieceHost.easy, log: c.log.map((q) => q.what), floors: window.__floors ??= e.platforms.filter((q) => q.art !== 'kit' && q.width > 400 && q.height > 40).map((q) => ({ x0: q.x, x1: q.x + q.width, y: q.y })).sort((a, b) => a.x0 - b.x0),
-      shelf: { x0: 2790, x1: 3500, y: 1346 }, puddles: L.puddles, hunters: L.hunters.map((h, i) => ({ ...h, phase: c.run.hunters[i].phase, given: c.run.hunters[i].given })) };
+      shelves: window.__shelves ??= e.platforms.filter((q) => q.art !== 'kit' && q.width > 400 && q.height <= 40).map((q) => ({ x0: q.x, x1: q.x + q.width, y: q.y })), exit: e.currentStage.shrine?.x ?? L.paw.x + 320, puddles: L.puddles, hunters: L.hunters.map((h, i) => ({ ...h, x: c.run.hunters[i].x, phase: c.run.hunters[i].phase, given: c.run.hunters[i].given })) };
   });
   const cdp = await ctx.newCDPSession(page), tx = width * 0.4, ty = height * 0.8;
   let on = 0, n = 0;
@@ -48,12 +48,12 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
     if (argv.includes('easy')) { await page.locator('.ft-chip').tap(); await page.getByRole('button', { name: 'Normal' }).tap(); q = await until((s) => s.easy && s.g && s.t > 0.4 && s.t < 9, 20, 'it is not Easy'); }
     let r = 17; const hand = coatHand(who, () => { r = (r * 1664525 + 1013904223) >>> 0; return r / 4294967296; }), t0 = q.t; let hp = q.hp, lost = 0, falls = 0, up2 = 0;
     await shot('start');
-    for (const end = Date.now() + 230000; ; await page.waitForTimeout(12)) {
+    for (const end = Date.now() + 420000; ; await page.waitForTimeout(12)) {
       q = await S();
-      if (q.x > 5030) break;
-      if (Date.now() > end) throw new Error(`230 s and still at ${Math.round(q.x)}, ${Math.round(q.y)}`);
+      if (q.x > q.exit - 45) break;
+      if (Date.now() > end) throw new Error(`420 s and still at ${Math.round(q.x)}, ${Math.round(q.y)}`);
       if (q.hp < hp) lost += hp - q.hp; hp = q.hp;
-      const m = hand({ ...q, still: Math.abs(q.vx) < 60, exit: 5080 }), k = q.hunters.findIndex((h) => Math.abs(h.x - q.x) < 260 && Math.abs(h.y - q.y) < 260 && !['ash', 'sinks'].includes(h.phase));
+      const m = hand({ ...q, still: Math.abs(q.vx) < 60 }), k = q.hunters.findIndex((h) => Math.abs(h.x - q.x) < 260 && Math.abs(h.y - q.y) < 260 && !['ash', 'sinks'].includes(h.phase));
       if (q.on && q.g) await once('coat');
       for (const h of q.hunters) if (['brings', 'comes'].includes(h.phase)) await once(h.phase);
       if (k >= 0) await once(`${k}-${q.hunters[k].phase}`);

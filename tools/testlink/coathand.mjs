@@ -1,28 +1,30 @@
 /**
  * WHOSE THUMB PLAYS 9-6 (ENG-W9HEAT): what a thumb wants to do now, from what stands on the screen. Used headless (src/game/coatThumbs.test.ts) and on the built page (coatplay.mjs), so both play alike.
- *   knows  has understood: hops over the greedy ones, goes to a big one, stands still and gives
+ *   knows  has understood: hops over the greedy ones, leads who follows to the ledge, goes to a big one, stands still and gives
  *   kind   the same, and gives to the small tired one first, and stays a moment
- *   child  has not: runs right, hops over half of what shivers, late; stops beside a big one now and then to look at him; at the wall tries the ledge, then stands and looks; no coat: back to the mud
+ *   child  has not: runs right, hops over half of what shivers, late; stops beside a big one now and then to look at him; at the wall tries the ledge; no coat: back to the mud
  *   late   has understood, but stops 0.9 s now and then, and hops 0.35 s late
- *   never  holds right, always, and hops over nobody; only when the wall has stopped him and two tries did not help does he let go for a moment, and with no coat go back
- * It says { d: -1 | 0 | 1, hop: true | undefined }. `s`: { t, x, y, g, on, floors: [{ x0, x1, y }], shelf, puddles, hunters: [{ x, y, who, phase, gives, given }] }
+ *   never  holds right, always, and hops over nobody; only when a wall has stopped him and two tries did not help does he go back for mud
+ * It says { d: -1 | 0 | 1, hop: true | undefined }. `s`: { t, x, y, g, still, on, floors: [{ x0, x1, y }], shelves, puddles, hunters: [{ x, y, who, phase, gives, given, follows }] }
  */
 export function coatHand(who, rnd) {
-  let last = -1, stop = 0, next = 2, hopAt = -1, hopped = -9, skip = new Set(), met = new Set(), tried = 0, back = false, pick = {};
+  let last = -1, stop = 0, next = 2, hopAt = -1, hopped = -9, skip = new Set(), met = new Set(), tried = 0, back = false, pick = {}, kind = false;
   const free = who === 'child' || who === 'never';
   return (s) => {
     const dt = last < 0 ? 0 : s.t - last; last = s.t;
-    const f = s.floors.find((q) => s.x >= q.x0 - 4 && s.x <= q.x1 + 4 && s.y <= q.y + 8 && s.y > q.y - 232) ?? s.floors[0], wall = f.x1;
-    const mine = s.hunters.filter((h) => Math.abs(h.y - f.y) < 8), bigs = mine.filter((h) => h.who === 'big'), mud = s.puddles.filter((q) => Math.abs(q.y - f.y) < 8).sort((a, b) => Math.abs(a.x - s.x) - Math.abs(b.x - s.x))[0];
+    const n = Math.max(0, s.floors.findIndex((q) => s.x >= q.x0 - 4 && s.x <= q.x1 + 4)), f = s.floors[n], wall = f.x1, up = s.floors[n + 1];
+    const at = (y) => Math.abs(y - f.y) < 8, mine = s.hunters.filter((h) => at(h.y)), bigs = mine.filter((h) => h.who === 'big'), muds = (q) => s.puddles.filter((p) => Math.abs(p.y - q.y) < 8);
+    const mud = muds(f).sort((a, b) => Math.abs(a.x - s.x) - Math.abs(b.x - s.x))[0];
     const go = (x, near = 12) => (Math.abs(x - s.x) < near ? 0 : x > s.x ? 1 : -1), hop = (gap = 0.7) => (s.t - hopped > gap ? ((hopped = s.t), true) : undefined);
-    const S = s.shelf, over = (q) => S && q.x > S.x0 && q.x < S.x1 && Math.abs(S.y - q.y) < 260 && S.y < q.y;
+    const S = s.shelves.find((q) => q.x0 >= f.x0 && q.x1 <= f.x1), over = (q) => S && q.x > S.x0 && q.x < S.x1;
     if (!bigs.length) return { d: 1 };
     // on the shelf, or flying off it: over the gap to the ledge
     if (S && Math.abs(s.y - S.y) < 6 && s.g && s.x < S.x1 + 20) return s.x > S.x1 - 50 ? { d: 1, hop: hop() } : { d: 1 };
-    if (S && S.x0 > f.x0 && S.x1 < wall && !s.g && s.y < S.y + 40 && s.y > S.y - 230 && s.x > S.x1 - 60 && s.x < wall) return { d: 1 };
-    // somebody sleeps: from his back up (the nearest one)
+    if (S && !s.g && s.y < S.y + 40 && s.x > S.x1 - 60) return { d: 1 };
+    // somebody sleeps where he is a step: from his back up (the nearest one); but upstairs has no mud, and somebody there waits: first for a coat
     const step = bigs.filter((h) => h.phase === 'sleeps' && (over(h) || h.x + 100 > wall)).sort((a, b) => Math.abs(a.x - s.x) - Math.abs(b.x - s.x))[0];
-    if (step) {
+    const upstairs = up && !muds(up).length && s.hunters.some((h) => Math.abs(h.y - up.y) < 8 && h.who === 'big' && h.phase !== 'sleeps');
+    if (step && !(upstairs && !s.on && (!free || back))) {
       const on = s.g && s.y < f.y - 80;
       if (!s.g) return { d: !over(step) && s.y < step.y - 150 ? 1 : go(step.x, 8), up: true };
       // (up to him, then straight up: a run and a hop go over him)
@@ -30,25 +32,32 @@ export function coatHand(who, rnd) {
       if (!on) return { d: 0, hop: s.still ? hop() : undefined, once: true, up: true };
       return over(step) ? { d: go(step.x, 30), hop: hop(), up: true } : s.x < step.x - 30 ? { d: 1 } : { d: 1, hop: hop(), up: true };
     }
-    // somebody is just putting it on: he waits beside him, or looks on
-    if (bigs.some((h) => h.phase === 'puts' && Math.abs(h.x - s.x) < 120) && !free) return { d: 0 };
+    // somebody is just putting it on: he waits beside him
+    if (bigs.some((h) => h.phase === 'puts' && Math.abs(h.x - s.x) < 150) && !free) return { d: 0 };
     // a stop now and then, never by a greedy one
     if ((who === 'late' || who === 'child') && s.t > next && s.g && !mine.some((h) => h.who === 'small' && Math.abs(h.x - s.x) < 260)) { stop = s.t + (who === 'late' ? 0.9 : 0.3 + 0.8 * rnd()); next = stop + 1.8 + 2 * rnd(); }
     if (s.t < stop) return { d: 0 };
     if (s.on) {
       back = false;
-      if (who === 'kind') { const w = bigs.find((h) => h.gives !== undefined && !h.given && h.phase === 'shy'); if (w) { met.add('kind'); return Math.abs(w.gives - 40 - s.x) < 20 ? { d: 0 } : leap(go(w.gives - 40)); } }
-      if (!free) { const to = bigs.filter((h) => h.phase === 'shy'), k = (pick[f.y] ??= rnd() < 0.5 ? 0 : 9), h = to[Math.min(k, to.length - 1)]; if (!h) return { d: 0 }; return s.g && Math.abs(h.x - s.x) < 70 ? { d: 0 } : leap(go(h.x)); }
+      if (who === 'kind') { const w = bigs.find((h) => h.gives !== undefined && !h.given && (h.phase === 'shy' || h.phase === 'follows')); if (w) { kind = true; return Math.abs(w.gives - 40 - s.x) < 20 ? { d: 0 } : leap(go(w.gives - 40)); } }
+      if (!free) {
+        const to = bigs.filter((h) => !['puts', 'sleeps'].includes(h.phase) || (h.phase === 'sleeps' && h.follows && h.follows[1] - h.x > 4)), k = (pick[f.y] ??= rnd() < 0.5 ? 0 : 9), h = to[Math.min(k, to.length - 1)];
+        if (!h || ['looks', 'brings', 'comes'].includes(h.phase)) return { d: 0 };
+        // (who follows: on ahead to the ledge, never so far that he loses sight, and there stand still)
+        if (h.follows && h.phase !== 'sleeps' && (h.gives === undefined || h.given)) { if (h.x - s.x > 330) return leap(1); if (s.x - h.x > 330) return { d: 0 }; return s.x < h.follows[1] + 30 ? leap(1) : { d: 0 }; }
+        return s.g && Math.abs(h.x - s.x) < 70 ? { d: 0 } : leap(go(h.x));
+      }
       // (a child stops to look at a big one, half the time)
-      if (who === 'child') for (const h of bigs) if (h.phase === 'shy' && Math.abs(h.x - s.x) < 60 && !met.has(h.x)) { met.add(h.x); if (rnd() < 0.5) { stop = s.t + 1.2; next = stop + 2; return { d: 0 }; } }
-      if (s.x > wall - 60) { tried += dt; if (tried > 3) { tried = 0; met.clear(); } if (tried > 1.5) return { d: 0 }; return { d: 1, hop: s.g ? hop(0.6) : undefined, up: true }; }
-      tried = 0;
+      if (who === 'child') for (const h of bigs) if ((h.phase === 'shy' || h.phase === 'follows') && Math.abs(h.x - s.x) < 60 && !met.has(h.x)) { met.add(h.x); if (rnd() < 0.5) { stop = s.t + 1.2; next = stop + 2; return { d: 0 }; } }
+      if (s.x > wall - 60) return { d: 1, hop: s.g ? hop(0.6) : undefined, up: true };
       return leap(1);
     }
-    if (who === 'kind' && met.has('kind')) { met.delete('kind'); stop = s.t + 3.6; return { d: 0 }; }
-    if (!free) return leap(go(mud.x));
+    if (kind) { kind = false; stop = s.t + 3.6; return { d: 0 }; }
+    // no coat: to the mud; none on this floor: down again
+    if (!free) return leap(mud ? go(mud.x) : -1);
+    if (!mud) back = true;
     if (!back) { if (s.x > wall - 60) { tried += dt; if (tried > 1.5) { back = true; tried = 0; } return { d: 1, hop: s.g ? hop(0.6) : undefined, up: true }; } return leap(1); }
-    return leap(go(mud.x));
+    return leap(mud ? go(mud.x) : -1);
 
     /** on his way `d`: who is about to pop out is hopped over (or not) */
     function leap(d) {

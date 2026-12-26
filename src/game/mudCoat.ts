@@ -2,8 +2,11 @@
  * mudCoat — A COAT OF WET MUD, AND WHO WANTS IT (ENG-W9HEAT for 9-6, 12-25; direct/lay.ts Beat.coat lays it, pieces/coatPiece.ts plays it, coatArt.ts draws it).
  *
  *   A PUDDLE   he runs into it and has a coat: nothing warms him in it. He has it till somebody takes it.
- *   HE GIVES   beside anybody who is hot and has no coat he stands still for half a breath (GIVE.wait), holds it out, and they take it. Standing still with the coat IS giving: no other touch.
+ *   HE GIVES   beside anybody who is hot and has no coat he stands still for half a breath (COAT.give.wait), holds it out, and they take it. No other touch. Pushing on at a wall or against them, or
+ *              hopping there, gives as well, a little later: that is what a child does (SCOUT-W7, the lead, 12-26). Only who goes by does not give.
  *   BIG ONES ASK  they sit there without a coat, scratch an ear, look sideways, and never take and never hurt. He comes without mud: they look, see that there is none, and are sad.
+ *   ONE FOLLOWS  a big one with `follows` gets up when Pokey comes by in a coat, and trots after him; he lies down where he gets it, and near the end of his way he shuffles up to the wall. So Pokey leads
+ *              him to where a step is wanted. In the wrong place? Fresh mud goes by, and he gets up and follows again.
  *   LITTLE ONES GRAB  a hump in the ash, there to see: ears and a nose. He comes near: it shivers (a warning), and out he pops, for a moment. In a coat: he has it. Bare: a bump, and a heart (Easy: only
  *              the bump). Easy: with nothing in his paws he waits, up, till Pokey is gone. A hop goes over him.
  *   WHO HAS IT  sighs, puts it on, lies down and sleeps for good.
@@ -21,7 +24,9 @@ export const COAT = {
   /** after a bump he stays under this much longer (s): time to see what he wants, and to go */
   sorry: 2.6,
   /** he gives: this near beside a big one, a small one (px from their middles); still for so long (s); he holds it out from `shows` on */
-  give: { big: 128, small: 92, wait: 0.8, shows: 0.22 },
+  give: { big: 128, small: 92, wait: 0.8, shows: 0.22, /** pushing or hopping on the spot, so long; the spot is so wide to each side (px) */ busy: 1.3, spot: 46 },
+  /** who follows: he sees a coat from this far; keeps this far off (a short stop gives him nothing), and comes this near once Pokey has stood so long (s); so fast (px/s); from this near to the end of his way he shuffles up to it */
+  sees: 440, wakes: 120, heels: 146, close: 96, stood: 0.7, trots: 165, shuffles: 150,
   /** Pokey has walked off when he is this far (px); a big one whose small one Pokey was kind to looks over to him so long (s), and then at Pokey */
   walked: 330, over: 1.7,
   /** (Easy) who pops out and gets nothing stays up till Pokey is this far (px) */
@@ -42,17 +47,17 @@ export const HUNTER = { small: { reach: 46, tall: 74, w: 112, h: 52 }, big: { re
 export type HunterKind = keyof typeof HUNTER;
 
 export interface PuddleRow { x: number; w: number; y: number }
-export interface HunterRow { x: number; y: number; who: HunterKind; /** a small tired one lies here: he gets the first coat */ gives?: number; /** he sleeps with his head to the left (his back to a wall on his right) */ left?: true }
+export interface HunterRow { x: number; y: number; who: HunterKind; /** a small tired one lies here: he gets the first coat */ gives?: number; /** he trots after a coat, between these two (his middle) */ follows?: readonly [number, number]; /** he sleeps with his head to the left (his back to a wall on his right) */ left?: true }
 export interface CoatRow { puddles: PuddleRow[]; hunters: HunterRow[]; /** the end: here a big paw comes up behind him and gives him mud, and a cloud comes over */ paw?: { x: number; y: number } }
 /** as the stage holds it: each hunter's step (a platform, there once he sleeps), and the tired one's */
 export interface CoatLaid extends CoatRow { ids: number[]; tired: number[] }
 
-export type HunterPhase = 'ash' | 'shivers' | 'up' | 'sinks' | 'puts' | 'looks' | 'brings' | 'comes' | 'shy' | 'sleeps';
+export type HunterPhase = 'ash' | 'shivers' | 'up' | 'sinks' | 'puts' | 'looks' | 'brings' | 'comes' | 'shy' | 'follows' | 'sleeps';
 export interface HunterRun { phase: HunterPhase; t: number; /** his middle now */ x: number; bumps: number; /** he has just bumped him */ sorry: boolean; /** the tired one behind him sleeps */ given: boolean; /** (a big one) Pokey is beside him without a coat: so long now (s) */ sad: number; /** his small one has just had a coat: he is not sad now, till Pokey has walked off; `glad`: Pokey gave it himself, so long ago (s); -1: not so */ calm: boolean; glad: number; way: 1 | -1 }
 /** `on`: he has a coat; `bare`: he had one, and it is gone; `safe`: nothing hurts him so long */
-export interface CoatRun { on: boolean; bare: boolean; safe: number; hunters: HunterRun[]; paw: number; /** he holds it out: for so long now (s), to whom (which way: 1 or -1) */ hold: number; to: 1 | -1 }
-export const newCoatRun = (l: CoatRow): CoatRun => ({ on: false, bare: false, safe: 0, hold: 0, to: 1, hunters: l.hunters.map((h) => ({ phase: h.who === 'big' ? 'shy' : 'ash', t: 0, x: h.x, bumps: 0, sorry: false, given: false, sad: 0, calm: false, glad: -1, way: 1 })), paw: -1 });
-export type CoatEvent = { what: 'mud' | 'shivers' | 'pops' | 'takes' | 'given' | 'bump' | 'gives' | 'sleeps' | 'paw' | 'plop'; who: number };
+export interface CoatRun { on: boolean; bare: boolean; safe: number; hunters: HunterRun[]; paw: number; /** he holds it out: for so long now (s), to whom (which way: 1 or -1) */ hold: number; to: 1 | -1; /** where he has been staying */ at: number; /** how long he has stood, or pushed or hopped on one spot */ stays: number; spot: number }
+export const newCoatRun = (l: CoatRow): CoatRun => ({ on: false, bare: false, safe: 0, hold: 0, to: 1, at: -1e9, stays: 0, spot: -1e9, hunters: l.hunters.map((h) => ({ phase: h.who === 'big' ? 'shy' : 'ash', t: 0, x: h.x, bumps: 0, sorry: false, given: false, sad: 0, calm: false, glad: -1, way: 1 })), paw: -1 });
+export type CoatEvent = { what: 'mud' | 'shivers' | 'pops' | 'takes' | 'given' | 'wakes' | 'follows' | 'bump' | 'gives' | 'sleeps' | 'paw' | 'plop'; who: number };
 
 export const inPuddle = (q: PuddleRow, x: number, y: number): boolean => Math.abs(x - q.x) < q.w / 2 - 6 && Math.abs(y - q.y) < 8;
 const go = (h: HunterRun, phase: HunterPhase) => { h.phase = phase; h.t = 0; };
@@ -64,14 +69,18 @@ export function stepCoat(l: CoatRow, r: CoatRun, dt: number, him: { x: number; y
     if (!r.on) out.push({ what: 'mud', who: -1 });
     r.on = true; r.bare = false;
   }
-  // he stands still beside somebody who has none: he holds it out, and they take it
-  const near = r.on && him.grounded && him.still ? whoAsks(l, r, him.x, him.y) : null;
-  if (!near) r.hold = 0;
+  if (Math.abs(him.x - r.spot) > COAT.give.spot) { r.spot = him.x; r.stays = 0; }
+  r.stays += dt;
+  // he stays beside somebody who has none: he holds it out, and they take it (standing sooner; pushing on or hopping there a little later; going by, never)
+  const near = r.on ? whoAsks(l, r, him.x, him.y, !him.grounded) : null;
+  if (!near) { r.hold = 0; r.at = -1e9; }
   else {
-    r.hold += dt; r.to = near.x >= him.x ? 1 : -1;
-    if (r.hold >= COAT.give.wait) {
-      r.hold = 0; r.on = false; r.bare = true; r.safe = COAT.safe;
+    if (Math.abs(him.x - r.at) > COAT.give.spot) { r.at = him.x; r.hold = 0; }
+    r.hold += dt * (him.still && him.grounded ? COAT.give.busy / COAT.give.wait : 1); r.to = near.x >= him.x ? 1 : -1;
+    if (r.hold >= COAT.give.busy && him.grounded) {
       const h = r.hunters[near.i];
+      r.hold = 0; r.at = -1e9;
+      r.on = false; r.bare = true; r.safe = COAT.safe;
       if (near.tired) { h.given = true; h.calm = true; h.glad = 0; out.push({ what: 'given', who: near.i }); } else { h.way = him.x >= h.x ? 1 : -1; go(h, 'puts'); out.push({ what: 'takes', who: near.i }); }
     }
   }
@@ -94,6 +103,9 @@ export function stepCoat(l: CoatRow, r: CoatRun, dt: number, him: { x: number; y
         break;
       case 'sinks': if (h.t >= COAT.rest + (h.sorry ? COAT.sorry : 0)) go(h, 'ash'); break;
       case 'puts':
+        // (near the end of his way he shuffles up to the wall, before he lies down)
+        if (row.follows && (row.gives === undefined || h.given) && row.follows[1] - h.x < COAT.shuffles) h.x = Math.min(row.follows[1], h.x + COAT.trots * dt);
+        if (row.follows && (row.gives === undefined || h.given) && row.follows[1] - h.x < COAT.shuffles && row.follows[1] - h.x > 0.5) break;
         if (h.t < COAT.puts) break;
         if (row.gives !== undefined && !h.given) go(h, 'looks'); else { go(h, 'sleeps'); out.push({ what: 'sleeps', who: i }); }
         break;
@@ -106,14 +118,23 @@ export function stepCoat(l: CoatRow, r: CoatRun, dt: number, him: { x: number; y
         break;
       }
       // (he sits there and asks; he sees there is no mud, and is sad)
+      case 'follows': {
+        // (a coat goes by: after it; there is none any more: he sits down where he is)
+        const off = r.stays > COAT.stood ? COAT.close : COAT.heels, want = Math.min(row.follows![1], Math.max(row.follows![0], him.x - Math.sign(dx) * off));
+        if (!r.on || Math.abs(dx) > COAT.sees + 60) { go(h, 'shy'); break; }
+        if (Math.abs(dx) > off && Math.abs(want - h.x) > 3) { h.way = want > h.x ? 1 : -1; h.x += Math.sign(want - h.x) * Math.min(COAT.trots * dt, Math.abs(want - h.x)); }
+        break;
+      }
       case 'shy': {
+        if (row.follows && r.on && Math.abs(dx) < COAT.sees && Math.abs(him.y - row.y) < 130 && h.t > 0.3) { go(h, 'follows'); out.push({ what: 'follows', who: i }); break; }
         const by = Math.abs(dx) < (h.calm ? COAT.walked : COAT.give.big + 20) && Math.abs(him.y - row.y) < 240;
         if (h.glad >= 0) h.glad += dt;
         if (!by) { h.calm = false; h.glad = -1; }
         h.sad = by && !h.calm && !r.on && Math.abs(him.y - row.y) < 8 ? h.sad + dt : 0;
         break;
       }
-      case 'sleeps': break;
+      // (one who follows, asleep where no step is wanted: fresh mud goes by, and he is up again)
+      case 'sleeps': if (row.follows && r.on && him.grounded && row.follows[1] - h.x > 4 && Math.abs(dx) < COAT.wakes && him.y <= row.y + 8 && him.y >= row.y - K.h - 8 && h.t > 1) { go(h, 'follows'); out.push({ what: 'wakes', who: i }); } break;
     }
   });
   if (l.paw && r.paw < 0 && him.grounded && Math.abs(him.y - l.paw.y) < 8 && Math.abs(him.x - l.paw.x) < 24) { r.paw = 0; out.push({ what: 'paw', who: -1 }); }
@@ -121,13 +142,13 @@ export function stepCoat(l: CoatRow, r: CoatRun, dt: number, him: { x: number; y
 }
 
 /** who beside him has no coat and wants one: the nearest; a tired small one too */
-export function whoAsks(l: CoatRow, r: CoatRun, x: number, y: number): { i: number; x: number; tired: boolean } | null {
+export function whoAsks(l: CoatRow, r: CoatRun, x: number, y: number, /** in a hop, beside him: beside him */ hops = false): { i: number; x: number; tired: boolean } | null {
   let best: { i: number; x: number; tired: boolean } | null = null, least = Infinity;
   l.hunters.forEach((row, i) => {
-    if (Math.abs(y - row.y) > 8) return;
+    if (y > row.y + 8 || y < row.y - (hops ? 230 : 8)) return;
     const h = r.hunters[i], look = (at: number, reach: number, tired: boolean) => { const d = Math.abs(at - x); if (d < reach && d < least) { least = d; best = { i, x: at, tired }; } };
-    if (h.phase === 'shy') look(h.x, COAT.give.big, false);
-    if (row.gives !== undefined && !h.given && h.phase === 'shy') look(row.gives, COAT.give.small, true);
+    if (h.phase === 'shy' || h.phase === 'follows') look(h.x, COAT.give.big, false);
+    if (row.gives !== undefined && !h.given && (h.phase === 'shy' || h.phase === 'follows')) look(row.gives, COAT.give.small, true);
   });
   return best;
 }
@@ -140,10 +161,13 @@ export function coatFaults(l: CoatRow, floors: ReadonlyArray<{ x0: number; x1: n
     const at = `the hump at ${h.x}`, K = HUNTER[h.who], f = on(h.x, K.w / 2, h.y);
     if (!f) { out.push(`${at}: no floor under all of him as he sleeps, at ${h.y}`); return; }
     // (a gap beside him that Pokey fits in, with a wall over it: whoever drops in there jumps at the wall for ever)
-    const gap = f.x1 - (h.x + K.w / 2); if (gap > 12 && gap < 110 && floors.some((q) => Math.abs(q.x0 - f.x1) < 1 && q.y < h.y - 60)) out.push(`${at}: ${Math.round(gap)} px between him as he sleeps and the wall at ${f.x1}: a pocket; 12 or less, or 110 or more`);
+    const gap = f.x1 - ((h.follows?.[1] ?? h.x) + K.w / 2); if (gap > 12 && gap < 110 && floors.some((q) => Math.abs(q.x0 - f.x1) < 1 && q.y < h.y - 60)) out.push(`${at}: ${Math.round(gap)} px between him as he sleeps and the wall at ${f.x1}: a pocket; 12 or less, or 110 or more`);
+    if (h.follows && (h.who !== 'big' || !on(h.follows[0], K.w / 2, h.y) || !on(h.follows[1], K.w / 2, h.y) || h.x < h.follows[0] || h.x > h.follows[1])) out.push(`${at}: his way ${h.follows[0]}..${h.follows[1]} is not all on his floor, or he does not sit on it, or he is a small one`);
     if (h.gives !== undefined && h.who !== 'big') out.push(`${at}: a small one hands nothing on`);
     if (h.gives !== undefined && !on(h.gives, HUNTER.small.w / 2, h.y)) out.push(`${at}: the small one at ${h.gives} does not lie on his floor`);
-    if (!l.puddles.some((q) => Math.abs(q.y - h.y) < 1 && q.x >= f.x0 && q.x <= f.x1)) out.push(`${at}: no mud on his floor: he can never be given any`);
+    // (or at the foot of it: on the floor that ends where his begins)
+    const has = (p: { x0: number; x1: number; y: number }) => l.puddles.some((q) => Math.abs(q.y - p.y) < 1 && q.x >= p.x0 && q.x <= p.x1);
+    if (!has(f) && !floors.some((p) => Math.abs(p.x1 - f.x0) < 1 && p.y > f.y && p.y - f.y < 260 && has(p))) out.push(`${at}: no mud on his floor, nor at the foot of it: he can never be given any`);
     if (h.who === 'small' && l.puddles.some((q) => Math.abs(q.y - h.y) < 1 && Math.abs(q.x - h.x) < q.w / 2 + COAT.easyNear)) out.push(`${at}: mud nearer than he feels him come (${COAT.easyNear}, on Easy): he pops out over the puddle`);
     for (const o of l.hunters.slice(i + 1)) if (Math.abs(o.y - h.y) < 1 && Math.abs(o.x - h.x) < K.w / 2 + HUNTER[o.who].w / 2 + 60) out.push(`${at}: the one at ${o.x} is too near: both take hold of him at once`);
   });

@@ -29,7 +29,7 @@ export class CoatPiece implements StagePiece {
   step(dt: number, host: PieceHost) {
     const p = host.player, r = this.run, heat = host.heat?.() ?? null, L = this.laid;
     this.bump = null; this.now.length = 0;
-    HIM.x = p.x; HIM.y = p.y; HIM.grounded = p.grounded; HIM.still = Math.abs(p.vx) < 12 && !host.steer && !this.aside;
+    HIM.x = p.x; HIM.y = p.y; HIM.grounded = this.grounded = p.grounded; HIM.still = Math.abs(p.vx) < 12 && !host.steer && !this.aside;
     stepCoat(L, r, dt, HIM, host.easy, this.now);
     for (const e of this.now) {
       this.log.push({ t: host.t, ...e });
@@ -37,7 +37,7 @@ export class CoatPiece implements StagePiece {
       else if (e.what === 'shivers') sound.playHiss(0);
       else if (e.what === 'pops') sound.playWhoosh();
       else if (e.what === 'given') { sound.playSplash(2); sound.playStoneSighs(1); host.moment?.(COAT_MOMENTS.takes); this.aside = { from: p.x, to: L.hunters[e.who].gives! + COAT.aside.small, t: 0, held: !this.seen }; this.seen = true; }
-      else if (e.what === 'takes') { sound.playHiss(1); host.moment?.(COAT_MOMENTS.takes); const h = L.hunters[e.who]; this.aside = { from: p.x, to: h.x + COAT.aside[h.who], t: 0, held: !this.seen }; this.seen = true; }
+      else if (e.what === 'takes') { sound.playHiss(1); host.moment?.(COAT_MOMENTS.takes); const h = L.hunters[e.who]; this.aside = { from: p.x, to: this.liesAt(e.who) + COAT.aside[h.who], t: 0, held: !this.seen }; this.seen = true; }
       else if (e.what === 'gives') sound.playSplash(2);
       else if (e.what === 'sleeps') { sound.playStoneSighs(1.2); host.moment?.(COAT_MOMENTS.sleeps); }
       else if (e.what === 'bump') { const x = r.hunters[e.who].x; if (host.easy) { sound.playLand(0.8); host.toss?.(300, p.x < x ? -190 : 190); } else this.bump = { amount: 1, fromX: x }; }
@@ -46,10 +46,12 @@ export class CoatPiece implements StagePiece {
     // (nor is he warmed while he is made to stand there)
     if (r.on || this.aside) heat?.coolHim();
     this.watch(host);
-    L.hunters.forEach((h, i) => { this.lies(host, L.ids[i], r.hunters[i].phase === 'sleeps', h.x, h.y, HUNTER[h.who].w); if (h.gives !== undefined) this.lies(host, L.tired[i], r.hunters[i].given, h.gives, h.y, HUNTER.small.w); });
+    L.hunters.forEach((h, i) => { this.lies(host, L.ids[i], r.hunters[i].phase === 'sleeps', r.hunters[i].x, h.y, HUNTER[h.who].w); if (h.gives !== undefined) this.lies(host, L.tired[i], r.hunters[i].given, h.gives, h.y, HUNTER.small.w); });
     // (after the paw a cloud comes, stands over him and goes along: shade, from somebody)
     if (r.paw >= COAT.plop) { CLOUD.x = p.x + 260 * Math.max(0, 1 - (r.paw - COAT.plop) / 1.1); CLOUD.y = L.paw!.y; heat?.coolNow(CLOUD.x - 90, CLOUD.x + 90, CLOUD.y, true); }
   }
+  /** where he will lie: here, or (one who follows, near the end of his way) up at the wall */
+  private liesAt(i: number): number { const h = this.laid.hunters[i], s = this.run.hunters[i], end = h.follows?.[1]; return end !== undefined && (h.gives === undefined || s.given) && end - s.x < COAT.shuffles ? end : s.x; }
   /** one step to the side he goes on to: whoever has the coat keeps his face free */
   private stepAside(dt: number, host: PieceHost) {
     const a = this.aside, p = host.player;
@@ -71,20 +73,21 @@ export class CoatPiece implements StagePiece {
     });
   }
   /** he holds the coat out */
-  private get holds(): boolean { return this.run.on && this.run.hold > COAT.give.shows; }
+  private get holds(): boolean { return this.run.on && this.run.hold > COAT.give.shows && this.grounded; }
+  private grounded = false;
   /** what he does aside now: he looks down, he looks at us; null: neither */
   private get looks(): 'look_down' | 'shock' | null { const a = this.aside; return !a || a.t <= COAT.steps ? null : a.t < COAT.down ? 'look_down' : 'shock'; }
   /** who sleeps is a floor, and shade */
   private lies(host: PieceHost, id: number, on: boolean, x: number, y: number, w: number) {
     const q = host.platforms.find((f) => f.id === id);
-    if (q) q.broken = !on;
+    if (q) { q.broken = !on; if (on) q.x = x - q.width / 2; }
     if (on) host.heat?.()?.coolNow(x - w / 2 - BESIDE, x + w / 2 + BESIDE, y, true);
   }
   hurts() { return this.bump; }
   stops() { const a = this.aside; return (this.run.paw >= 0 && this.run.paw < COAT.paw) || (!!a && a.t > 0 && a.t < (a.held ? COAT.us : COAT.steps)); }
   holdsHim() { return this.stops(); }
   /** (a lost life takes his coat; who sleeps sleeps on, and who is on his way with a coat has brought it) */
-  respawn() { const r = this.run; r.on = false; r.hold = 0; this.aside = null; r.safe = 0; r.paw = -1; this.bump = null; r.hunters.forEach((h, i) => { if (h.phase === 'sleeps' || h.phase === 'shy') return; const l = this.laid.hunters[i]; if (l.gives !== undefined && (h.phase === 'looks' || h.phase === 'brings' || h.phase === 'comes' || (h.phase === 'puts' && !h.given))) { h.given = true; h.x = l.x; h.phase = 'shy'; } else h.phase = h.phase === 'puts' ? 'sleeps' : 'ash'; h.t = 0; }); }
+  respawn() { const r = this.run; r.on = false; r.hold = 0; r.at = -1e9; this.aside = null; r.safe = 0; r.paw = -1; this.bump = null; r.hunters.forEach((h, i) => { if (h.phase === 'sleeps' || h.phase === 'shy') return; if (h.phase === 'follows') { h.phase = 'shy'; h.t = 0; return; } const l = this.laid.hunters[i]; if (l.gives !== undefined && (h.phase === 'looks' || h.phase === 'brings' || h.phase === 'comes' || (h.phase === 'puts' && !h.given))) { h.given = true; h.x = l.x; h.phase = 'shy'; } else h.phase = h.phase === 'puts' ? 'sleeps' : 'ash'; h.t = 0; }); }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, L = this.laid, r = this.run, t = host.t, sees = (x: number, y: number) => x > v.x - 200 && x < v.x + v.w + 200 && y > v.y - 60 && y < v.y + v.h + 200;
@@ -101,7 +104,7 @@ export class CoatPiece implements StagePiece {
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
     const look = this.looks, p = host.player;
     if (look && p.grounded) return drawStoryHim(ctx, p, look);
-    if (this.holds) return drawHoldsOut(ctx, p, this.run.to, (this.run.hold - COAT.give.shows) / (COAT.give.wait - COAT.give.shows), host.t);
+    if (this.holds) return drawHoldsOut(ctx, p, this.run.to, (this.run.hold - COAT.give.shows) / (COAT.give.busy - COAT.give.shows), host.t);
     return this.run.on && drawCoated(ctx, p, host.t);
   }
 }
