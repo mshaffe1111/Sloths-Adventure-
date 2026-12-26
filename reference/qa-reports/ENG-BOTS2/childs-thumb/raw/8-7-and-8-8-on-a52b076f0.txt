@@ -1,0 +1,28 @@
+8-7 normal plain : through 24/24, tries lost 0.0 (most 0), 146 s
+8-7 normal taught: through 24/24, tries lost 0.0 (most 0), 192 s
+8-7 normal double: through 24/24, tries lost 0.0 (most 0), 148 s
+8-7 normal lies  : through 23/24, tries lost 0.0 (most 1), 159 s; stopped at x 542, y 456, home home home home home home home walks
+   left with somebody on him, at once 1x
+8-7 normal again : through 24/24, tries lost 0.0 (most 0), 146 s
+8-7 normal looks : through 24/24, tries lost 0.0 (most 0), 150 s
+8-7 easy plain : through 24/24, tries lost 0.0 (most 0), 157 s
+8-7 easy taught: through 23/24, tries lost 0.0 (most 0), 200 s; stopped at x 542, y 456, home home home home home home home
+8-7 easy double: through 24/24, tries lost 0.1 (most 1), 164 s
+   left with somebody on him, at once 3x
+8-7 easy lies  : through 24/24, tries lost 0.1 (most 3), 171 s
+   left with somebody on him, at once 3x
+8-7 easy again : through 24/24, tries lost 0.0 (most 0), 157 s
+8-7 easy looks : through 24/24, tries lost 0.0 (most 0), 159 s
+   easy gap 3 at y 1500: lost 0 of 48 without; double 3 of 16
+8-8 normal plain : through 24/24, tries lost 0.4 (most 3), 140 s
+8-8 normal double: through 24/24, tries lost 3.0 (most 5), 161 s
+8-8 normal lies  : through 24/24, tries lost 2.5 (most 11), 158 s
+8-8 normal again : through 24/24, tries lost 0.6 (most 6), 140 s
+8-8 normal looks : through 24/24, tries lost 3.8 (most 8), 174 s
+   normal thrown up: lost 10 of 1429 without; lies 17 of 133, again 10 of 10
+8-8 easy plain : through 24/24, tries lost 0.3 (most 2), 143 s
+8-8 easy double: through 24/24, tries lost 1.2 (most 4), 148 s
+8-8 easy lies  : through 24/24, tries lost 1.2 (most 3), 153 s
+8-8 easy again : through 24/24, tries lost 0.3 (most 2), 143 s
+8-8 easy looks : through 24/24, tries lost 2.9 (most 8), 168 s
+   easy thrown up: lost 6 of 2035 without; again 6 of 6

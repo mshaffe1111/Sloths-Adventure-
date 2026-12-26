@@ -1,0 +1,12 @@
+8-7 normal, does not mind the petals: home 12/12, 145 s, petals 13.0 of 13; falls in all 0
+8-7 normal, flicks up at a petal 0.1 s after he sees it: home 12/12, 151 s, petals 13.0 of 13; flicked 96 times, with somebody on him 72, dropped by it 0; falls in all 0
+8-7 normal, flicks up at a petal 0.2 s after he sees it: home 12/12, 152 s, petals 12.0 of 13; flicked 96 times, with somebody on him 60, dropped by it 0; falls in all 0
+8-7 normal, flicks up at a petal 0.35 s after he sees it: home 12/12, 147 s, petals 8.1 of 13; flicked 91 times, with somebody on him 10, dropped by it 10; falls in all 10
+8-7 normal, flicks up at a petal 0.5 s after he sees it: home 12/12, 146 s, petals 13.0 of 13; flicked 72 times, with somebody on him 0, dropped by it 0; falls in all 0
+8-7 normal, flicks up at a petal 0.8 s after he sees it: home 12/12, 148 s, petals 13.0 of 13; flicked 72 times, with somebody on him 0, dropped by it 0; falls in all 0
+8-7 easy, does not mind the petals: home 12/12, 157 s, petals 13.0 of 13; falls in all 0
+8-7 easy, flicks up at a petal 0.1 s after he sees it: home 12/12, 163 s, petals 13.0 of 13; flicked 96 times, with somebody on him 72, dropped by it 0; falls in all 0
+8-7 easy, flicks up at a petal 0.2 s after he sees it: home 12/12, 163 s, petals 12.0 of 13; flicked 95 times, with somebody on him 60, dropped by it 0; falls in all 0
+8-7 easy, flicks up at a petal 0.35 s after he sees it: home 12/12, 164 s, petals 9.3 of 13; flicked 89 times, with somebody on him 22, dropped by it 8; falls in all 8
+8-7 easy, flicks up at a petal 0.5 s after he sees it: home 12/12, 158 s, petals 13.0 of 13; flicked 72 times, with somebody on him 0, dropped by it 0; falls in all 0
+8-7 easy, flicks up at a petal 0.8 s after he sees it: home 12/12, 157 s, petals 13.0 of 13; flicked 72 times, with somebody on him 0, dropped by it 0; falls in all 0
