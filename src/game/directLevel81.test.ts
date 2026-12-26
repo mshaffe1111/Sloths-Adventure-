@@ -16,6 +16,7 @@ import { asNativeApp, run, step } from './saveEngineHarness.ts';
 import { stageBackdropStem } from './stageBackdrops.ts';
 import { engineGuideLine } from './dotLines.ts';
 import { helpAllows } from './dotGuideHelp.ts';
+import { withRun } from './playRecords.ts';
 import { hurtLine, stageLine, waysideApplies } from './wayside.ts';
 
 const BOTH = ['normal', 'easy'] as const;
@@ -96,4 +97,8 @@ test('Dot\'s help is heard on Normal too, whose own setting lets only a struggle
   const tower = heard(({ r, P }, T) => { const k = T.findIndex((t, i) => !!t.lean && P.sun.row.leaves.some((l, n) => l.of === i && P.sun.needs(n))), n = P.sun.row.leaves.findIndex((l, i) => l.of === k && P.sun.needs(i)), L = P.sun.row.leaves[n]; P.sun.reach(k); for (let i = 0; i < 4; i++) { P.sun.again(); Object.assign(r.p, { x: L.x, y: L.y, vx: 0, vy: 0 }); for (let t = 0; t < 4; t++) r.frame({}); for (let t = 0; t < 110; t++) r.frame({ press: t === 0, jump: t < 8, left: t > 4 }); } });
   const night = heard(({ r, P }, T) => { const O = P.sun.row.last!.out!, up = P.sun.row.leaves.findIndex((l) => l.lamp && l.x > O.boughs[0].x1), L = P.sun.row.leaves[up]; P.sun.reach(T.length - 1); P.sun.last!.out = 5; P.sun.last!.at = P.sun.last!.n; Object.assign(r.p, { x: O.boughs[0].x0 + 60, y: O.boughs[0].y, vx: 0, vy: 0 }); for (let i = 0; i < 3; i++) { for (let t = 0; t < 40; t++) r.frame({}); Object.assign(P.sun.leaves[up], { is: 'open', t: 0 }); Object.assign(r.p, { x: L.x, y: L.y, vx: 0, vy: 0 }); for (let t = 0; t < 4; t++) r.frame({}); for (let t = 0; t < 60; t++) r.frame({ right: t < 20 }); } });
   for (const [where, lines, text] of [['the lesson', lesson, THROW_LINE.text], ['the tower', tower, THROW_LINE.text], ['the night', night, LAMP_LINE.text]] as const) { const l = lines.find((q) => q.text === text); assert.ok(l, `${where}: she says it`); assert.ok(helpAllows(l, 'reminders', new Set()), `${where}: and Normal lets it through`); assert.ok(!helpAllows({ ...l, help: undefined }, 'reminders', new Set()), 'planted: not known for help, it is dropped'); }
+});
+test('who falls in it has fallen, as its report says it: no heart, no life, and yet no clean run in the journal; who does not fall has one', () => {
+  const play = (falls: number) => { const { r, e, P } = open('normal'), T = P.sun.row.trees; r.safe = false; P.sun.reach(12); for (let i = 0; i < falls; i++) { r.p.x = T[12].x + 300; r.p.y = T[12].y + 150; r.p.vy = 300; r.p.grounded = false; for (let t = 0; t < 120; t++) r.frame({}); } const s = (e as unknown as { buildStats(win: boolean, stars: number): StageStats }).buildStats(true, 2); return { s, first: withRun(null, s, { finds: [], medals: [], now: 1e12 }).first! }; };
+  const fell = play(2), whole = play(0); assert.deepEqual([fell.s.livesLost, fell.s.heartsLost, fell.first.ff], [0, 0, 2]); assert.equal(whole.first.ff, undefined);
 });

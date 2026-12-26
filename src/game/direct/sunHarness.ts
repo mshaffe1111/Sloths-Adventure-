@@ -23,6 +23,8 @@ const STEP = { x: 950, up: 56 } as const;
 const HANGS = 14;
 /** Easy: the shadow comes at this share of its pace */
 const EASY_V = 0.8;
+/** and up the golden tree a leaf holds him so much longer after it has begun to shake (s) */
+const EASY_HOLDS = 0.3;
 function grove(forks: readonly Fork[], end?: { kept: Steps; /** the last bough goes so far, and the sun lies so far along it (px) */ bough: number; sun: number; /** and beyond the last leaf there is ground */ land: number; /** the way out (OUT) */ out?: true }, s: Setting = 'normal', F: number = FLOOR, /** the first bough's middle: the ground from where he starts goes 75 px beyond it */ start = 420): { layout: DirectLayout; row: SunRow } {
   const trees: SunTree[] = [], leaves: LeafRow[] = [], floors: Floor[] = [], climbs: Climb[] = [], air: Array<{ x: number; y: number }> = [], flags: Array<{ x: number; floor: number }> = [];
   let x = start, y = F, nook: SunRow['nook'], find: SunRow['find'];
@@ -50,6 +52,8 @@ function grove(forks: readonly Fork[], end?: { kept: Steps; /** the last bough g
     }
     x += f.next[0]; y -= f.next[1];
   }
+  // (up the golden tree a leaf shakes longer yet on Easy)
+  if (s === 'easy') leaves.forEach((l) => { if (l.of !== undefined && trees[l.of].lean) l.holds = (l.holds ?? 0) + EASY_HOLDS; });
   trees.push({ x, y, edge: end ? x - 200 : x + 40 });
   end?.kept.forEach(([dx, up], i) => leaves.push({ x: x + dx, y: y - up, kept: true, ...(end.out && KEPT_PETALS.includes(i) ? { petal: true as const } : {}) }));
   const X = x + (end?.land ?? 0), out = end?.out ? { boughs: OUT.boughs.map(([a, b, up]) => ({ x0: X + a, x1: X + b, y: y - up })), low: OUT.low.map(([a, b, up]) => ({ x0: X + a, x1: X + b, y: y - up })), steps: OUT.steps.map(([a, b, up]) => ({ x0: X + a, x1: X + b, y: y - up })), door: { x: X + OUT.door[0], y: y - OUT.door[1] } } : undefined;
@@ -79,7 +83,7 @@ export const FORKS: readonly Fork[] = [
   { is: 'the low way is a trap: up', light: -0.35, skip: 2, high: 1, breath: 0.6, comes: true, on: [[185, 0], [345, 0], [490, 10]], up: [[120, 90, 150, 0.8], [325, 225, 150]], next: [640, 120] },
   // (every step a child must make: the next leaf's near edge is within 50 px or so of straight up, for a thumb that leans late: READ-1 measured 28 to 56 px after 0.3 s. Only the leap he may choose is wide)
   // the sun is nearly gone: its last light lies flat and rises. No petals, no way but up; and where he can't leap so high, the shadow lifts him
-  { is: 'the climb', light: 1.1, lean: 6, v: 850, on: [], up: [[60, 125, 150], [150, 250, 150], [50, 390, 150], [150, 530, 150]], next: [80, 660] },
+  { is: 'the climb', light: 1.1, lean: 6, v: 850, on: [], up: [[60, 92, 150], [150, 225, 150], [50, 362, 150], [150, 505, 150]], next: [80, 645] },
   { is: 'still up or on, two ladders at once: right, two steps and a petal, going dark, and it throws him; left, three steps, gold', light: 0.85, lean: 6, v: 800, bare: 'first', on: [[130, 14], [135, 244]], up: [[-185, 105], [-225, 215], [-140, 320]], easy: [[-100, 80]], both: [[40, 392], [130, 525], [45, 655]], next: [90, 790] },
   { is: 'quicker', light: 0.7, lean: 6, v: 850, on: [], up: [[90, 145], [185, 360, 112, 0.5], [85, 495], [185, 710, 112, 0.5]], next: [90, 845] }, // (who is thrown on to its second leaf, or its fourth, has the time to see where he is: 0.5 s more, 12-26)
   { is: 'near the top, two ladders once more, the other way round', light: 0.8, lean: 6, v: 800, bare: 'first', on: [[-125, 14], [-95, 244]], up: [[190, 105], [210, 215], [145, 320, 112, 0.6]], easy: [[105, 85]], both: [[20, 397, 112, 0.6], [60, 605], [150, 735]], next: [282, 950] }, // (who stays on its second high leaf is thrown on to these two: they hold 0.6 s longer, or both were shut as he came down; ENG-BOTS2, 12-26)

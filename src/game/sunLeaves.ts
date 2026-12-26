@@ -46,11 +46,13 @@ export const SUN = {
   find: { side: 60, over: 90 },
   /** THE THROW FORGIVES: a leap so shortly before the leaf would fold throws him too (s); it stirs so long before that (s), to be seen; and where only the throw gets him on, a leaf folds so much slower (s) */
   early: { leap: 0.28, stirs: 0.4, slower: 0.3 },
+  /** UP THE GOLDEN TREE (the climbs): a leaf shakes so much longer before it shuts (s). There every hop hangs on seeing it shake, and a child sees it, thinks, and jumps half a second later (READ-2 and ENG-BOTS2, 12-26) */
+  climb: 0.6,
   /** the throw's lesson helps him after he fell short so often */
   short: 2,
   /** THE THROW HE HAS NOT NOTICED: from a leaf with nothing over it in his own reach (`reach`, px) he leapt before it folded, and so often at one tree: from then on its leaves tremble so much longer (s), and where
    *  he needs the throw the shadow is at his leaf almost as he lands (so many times as fast): his next leap is the one that throws him, and he sees it */
-  often: { missed: 5, holds: 0.6, by: 7, reach: 190 },
+  often: { missed: 5, /* (up the golden tree: he fell there so often. It was five; a slow thumb lost five tries on each of two trees, 12-26) */ fell: 2, holds: 0.6, by: 7, reach: 190 },
   /** for a leaf he stands on it comes so far past its middle (px) */
   comes: 60,
   /** and when he has stood there still so long (s) it comes so many times as fast: he waits to be thrown, and it lets him wait no longer than a child does */
@@ -152,9 +154,11 @@ export class Sun {
   /** is there nothing over this leaf that his own leap gets to, on this tree or the next bough */
   needs(i: number): boolean { const l = this.row.leaves[i], t = this.row.trees[(l?.of ?? -1) + 1]; if (!l || l.of === undefined || !t || l.kept || l.lamp) return false; const over = [/* (the other ladder's leaves are no way on from here) */ ...this.row.leaves.filter((q) => q.of === l.of && (!q.way || !l.way || q.way === l.way)), t].map((q) => l.y - q.y).filter((d) => d > 20); return over.length > 0 && Math.min(...over) > SUN.often.reach; }
   /** he missed the throw so often here, or lost this tree of a climb so often: the shadow is patient with him now */
-  private get helped(): boolean { return this.missed >= SUN.often.missed || (this.fell >= SUN.often.missed && !!this.row.trees[this.tree].lean); }
+  private get helped(): boolean { return this.missed >= SUN.often.missed || (this.fell >= SUN.often.fell && !!this.row.trees[this.tree].lean); }
+  /** one of the golden tree's: there he has to see it shake */
+  climbs(i: number): boolean { const l = this.row.leaves[i]; return l.of !== undefined && !!this.row.trees[l.of].lean; }
   /** a leaf trembles so long (s) */
-  trembles(l: LeafRow): number { return SUN.droop + (l.holds ?? 0) + (this.hard.has(l) ? SUN.early.slower : 0) + (l.of === this.tree && this.helped ? SUN.often.holds : 0); }
+  trembles(l: LeafRow): number { return SUN.droop + (l.holds ?? 0) + (this.hard.has(l) ? SUN.early.slower : 0) + (l.of !== undefined && this.row.trees[l.of].lean ? SUN.climb : 0) + (l.of === this.tree && this.helped ? SUN.often.holds : 0); }
   /** he walked back to an earlier bough, and stands there: the shadow goes back with him, and that tree asks him again */
   returns(i: number): void { if (i >= this.tree) return; this.tree = i; this.fell = 0; this.again(); this.fell = 0; }
   /** the run goes on from a flag on this tree's bough: as after a fall there, but where the shadow wakes it is yet to wake */
