@@ -56,3 +56,11 @@ They work with `handplay.mjs` (one page per port) and expect to lie in `/tmp/han
 - `fly6.py <port> live 40 200 <late ms> <secs>` flies 8-6 (the lateness spreads 80 ms to either side); `dive.py <port> <crest>/<px past the edge>/<px over the bottom>` one valley.
 - `d.py <port> <out> <name> cmds…` plays 8-2 (runs, hops, flowers); `hill4.py <port>` climbs its giant.
 - `fly7.py <port> held|live 40 200 <late ms> <secs>` flies the painted 8-6. `pol.py <port> <out> <secs> <stop x>` plays 8-2 from wherever he stands, one rule per ledge (`rules.py`, fits fda4e9b2f; the word `held` at the end holds the clock, better for painted pages); `hill6.py <port> <out> held|live` then climbs the giant; `wander.py`, same arguments as `pol.py`, makes random moves to look for traps.
+
+## S-1, round one, gray: "One bite at a time" (built and played Sat 12-26, by W8-PITCH-2)
+- **Runs on** World 8's tree 9b9836c47 (a piece's own tap, `takesTap`, is only there; not on 4f4881911, not on t-eng-w6herd at cf51b5172). On this branch the files lie ready, but taps do nothing.
+  `git checkout 9b9836c47`, then `git checkout t-w8-pitch-2 -- src/game/thornHedge.ts src/game/thornHedge.test.ts src/game/thornHedgeSound.ts src/game/direct/thornHedgeHarness.ts src/game/pieces/thornHedgePiece.ts src/toy/ThornHedgeToyApp.tsx tools/testlink/vite.thornhedge.config.ts`, then `npx vite build -c tools/testlink/vite.thornhedge.config.ts`.
+- **Picture:** `pics/s1-hedge-gray.jpg` (a bite; the red through his hole; safe at the old roots; below, the same sideways).
+- **Found by playing, and cured:** who never ran was the quickest (4.8 s, no heart). Now thorns stand up in the hole while the eyes are red, and no bite takes. And two bites deep a tap was a punch in the air: now a tap takes him a step in.
+- **Hands (stepped clock, script):** careful 12.5 s, no heart; 0.7 s late 15.3 s, no heart; never runs 9.3 s, two hearts; struck once and then runs 11.9 s, no heart; Easy, never runs 12.8 s, no heart. Live, both ways up: about 13 s, no heart.
+- **Open:** a bite comes 0.2 to 0.27 s after the finger goes down (the game waits to see that it is no flick); nobody has heard the crunch; the round is short; no child and no real thumb yet.
