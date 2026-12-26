@@ -465,13 +465,14 @@ test('a hand-made World 6 level holds the tide or the open gray water, built and
 });
 
 test("World 8's night counts where he can come to it, and nothing else does: each level laid by hand by its own kind, which nothing but the thing itself in the BUILT stage gives; that taken out, empty, or lifted out of his reach, it has none", () => {
-  const OWN: Readonly<Record<string, string>> = { '8-1': 'sun leaves', '8-6': 'flight', '8-7': 'sleepwalkers', '8-8': 'night tree' }, up = 30000;
+  const OWN: Readonly<Record<string, string>> = { '8-1': 'sun leaves', '8-3': 'catch', '8-6': 'flight', '8-7': 'sleepwalkers', '8-8': 'night tree' }, up = 30000;
   const mine = levels.filter((q) => q.worldIndex === 8 && DIRECT_LEVELS[q.id] && !['ascent', 'boss_lair'].includes(q.objectiveType) && !q.secret); assert.deepEqual(mine.map((l) => l.id), Object.keys(OWN), 'every such level is asked by name');
   for (const l of mine) for (const d of ['normal', 'easy'] as const) {
     const s = generateStage(l, d), reach = validateStage(s).reachableIds, kinds = (more: object) => [...new Set(handLaid({ ...s, ...more } as typeof s, reach).map((q) => q.kind))].filter((k) => HAND_KINDS[8].includes(k));
     assert.deepEqual(kinds({}), [OWN[l.id]], `${l.id} (${d})`);
     assert.deepEqual(kinds(Object.fromEntries(Object.keys(NIGHT_ROWS).map((r) => [r, undefined]))), [], `${l.id} (${d}): none laid`);
     if (l.id === '8-1') { const w = s.sun!, but = (leaves: typeof w.row.leaves) => kinds({ sun: { ...w, row: { ...w.row, leaves } } }); assert.deepEqual(but([]), [], 'a shadow and no leaf'); assert.deepEqual(but(w.row.leaves.map((q) => ({ ...q, y: q.y - up }))), [], 'out of his reach'); }
+    if (l.id === '8-3') { const w = s.troop!; assert.deepEqual(kinds({ troop: { ...w, monkeys: [] } }), [], 'a night with no monkey in it'); assert.deepEqual(kinds({ troop: { ...w, monkeys: w.monkeys.map((q) => ({ ...q, y: q.y - up })) } }), [], 'out of his reach'); }
     if (l.id === '8-7') { const w = s.sleepwalk!; assert.deepEqual(kinds({ sleepwalk: { ...w, gaps: [] } }), [], 'walkers and no gap to bridge'); assert.deepEqual(kinds({ sleepwalk: { ...w, gaps: w.gaps.map((g) => ({ ...g, y: g.y - up })) } }), [], 'out of his reach'); }
     if (l.id === '8-8') { const change = (t: NightTreeLaid, row: (q: NightTreeLaid['row']) => NightTreeLaid['row']): NightTreeLaid => ({ ...t, row: row(t.row), ...(t.next ? { next: change(t.next, row) } : {}) }), w = s.nightTree!; assert.deepEqual(kinds({ nightTree: change(w, (q) => ({ ...q, beasts: [] })) }), [], 'a tree with nobody in it'); assert.deepEqual(kinds({ nightTree: change(w, (q) => ({ ...q, floor: q.floor - up })) }), [], 'out of his reach'); }
   }

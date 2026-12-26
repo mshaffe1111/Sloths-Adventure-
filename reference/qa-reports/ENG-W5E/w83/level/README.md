@@ -37,3 +37,11 @@
 - **The real level, by touch in the game, 0.3 s hand** (game-upright-443.jpg, game-sideways-443.jpg, game-end-sideways-443.jpg; dev server, one to three commits before 443aed332): 2:08 upright, 2:06 sideways on the card, no fall. Smallest 52.9 px upright, 40.6 px sideways. Two stars: a little one dropped. A hand of 0.12 s: 1:59, none dropped, three stars (the last card in game-upright-443.jpg).
 - **Pictures a frame:** 300 sideways at the chain, now 265 in a whole play: the monkeys are laid in fewer strips from a view of 1300 px on (strips-before-above-after-below.jpg).
 - **On 443aed332:** drawcheck of 8-3 both ways up, paintcheck of 8-3, pace (124 s on both settings) pass.
+
+## The full test list and three plays to the end (Fri 12-25, 11:55 PM ET)
+Not good yet, first: 8-3 has no petals at all (15,309 px, Matt's rule of 10-30 allows about 2,080), one stretch of 3,480 px without a flag (20 to 22 s to play again), and it stands beside 8-2 under the same sky. Each waits for the lead.
+- **The whole list on a99c626f4**, in eight parts: 10,080 tests, 10,056 pass, 23 red, 1 known to-do. Cured since, each run again by itself and green: the seed table (levels.test), walkedPath.test, the night's row for 8-3 with two planted reds (zones.test).
+- **8-3's own, red till the lead rules:** levels.test (flags; "vine-swing stages have swing vines"), petals.test, stageBackdrops.test.
+- **Red before 8-3 came, and lower with it:** stageQuality.test (147 neighbouring flowers, now 141, more than 150 wanted). platformPlan.test: 19 stages, 20 wanted (19 already without 8-3).
+- **Played by touch to the end on Normal, in the test browser** (cards-final.jpg): upright 0.3 s 2:12, sideways 0.3 s 2:09, no fall and no hit; upright 0.5 s 2:42, one fall, one heart. Two stars each time: a little one was dropped. Smallest 52.9 px upright, 40.6 px sideways.
+- **Not run:** the lock, clipcheck, all stages through paintcheck and drawcheck, a real phone, ears; Easy by touch.
