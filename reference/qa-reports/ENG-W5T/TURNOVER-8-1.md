@@ -50,3 +50,14 @@
 2. `handMadePace`, both settings: the quick bot is lifted on, nothing can be read. It wants 8-1's own hand in `tools/inspect/wayHands.ts`. `stageQuality`'s "played: NaN s" is probably the same cause.
 3. `petals`, "spread out": 16,582 px without a petal, from x 300. If the level's piece holds them, `met()` in `petals.test.ts` is the place; the pattern, with a planted red, is ENG-W6LIGHTS's for 8-8, 554c8307c7e56997f2bd800935abaa04d2f9aa6d.
 4. `climbTime`'s 6 is 8-7's: ENG-W6MUD compared the names on the release tree and on theirs. It waits for the lead.
+
+## The whole list on 9f693773b, ended 9:02 PM: 1,314 of 1,330 test files green, 16 red (`w81-level/full-9f693773b.txt`)
+
+The reds not yet on ENG-W6MUD's list were run again on the joined tree 4eae0f652.
+
+- **8-1's, open:** `handMadePace` and `stageQuality` "played: NaN s" (its own hand), `heldUp` (three climbs), `petals` (16,582 px), `wayside` "every world has lines" (the lead's word).
+- **8-1's, and new, nobody had it:** `safeStart.test.ts`: the first 1,300 px of a stage of Worlds 8 to 10 must be plain ground without a break; 8-1's ends at 495. Red on 4eae0f652 too, with 8-6 (ends at 3020) and 8-7 (at 1080). In 8-1 a fall costs neither heart nor life; the rule's reason is that a new player keeps his lives. Not touched; the lead's word.
+- **8-1's, cured:** `dotLines` (2619cac49).
+- **8-7's, and new:** `handMade.test.ts`: the vine at 1060 tops out in the bough 846-1080, both settings. Red on 4eae0f652 too.
+- **Red here, green on 4eae0f652:** `helpVoice`, `zones`, `weatherDrift`, `gen2/worlds/w8`, and `levels.test.ts`'s "missing seed for 8-1" (ENG-W6MUD has the row).
+- **Others', known:** `levels` (8-6's last flag), `wayside` "plants and payoffs" (8-5's bow), `settingDials` (ENG-W6MUD's), `climbTime`, `platformPlan`, `stageQuality` "neighbouring flowers" (three floors, the lead's word).

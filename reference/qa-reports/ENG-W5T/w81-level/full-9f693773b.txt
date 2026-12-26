@@ -1,0 +1,26 @@
+# 9f693773bee09138e011c1c4267af12c073e464c: the seven gates and the 1,330 test files, Fri 12-25, ended 9:02 PM ET
+build 0
+chunkcheck 0
+artcheck 0
+knowncheck 0
+generality 0
+drawcheck 0
+clipcheck 0
+gates-finished
+RED 1 src/game/climbTime.test.ts
+RED 1 src/game/dotLines.test.ts
+RED 1 src/game/gen2/worlds/w8.test.ts
+RED 1 src/game/handMade.test.ts
+RED 1 src/game/handMadePace.test.ts
+RED 1 src/game/heldUp.test.ts
+RED 1 src/game/helpVoice.test.ts
+RED 1 src/game/levels.test.ts
+RED 1 src/game/platformPlan.test.ts
+RED 1 src/game/petals.test.ts
+RED 1 src/game/safeStart.test.ts
+RED 1 src/game/settingDials.test.ts
+RED 1 src/game/stageQuality.test.ts
+RED 1 src/game/weatherDrift.test.ts
+RED 1 src/game/wayside.test.ts
+RED 1 src/game/zones.test.ts
+ok files: 1314
