@@ -685,6 +685,8 @@ export interface Rope {
 
 export interface Collectible {
   id: number;
+  /** (8-3) it hangs on the way of a throw from hands to hands (troop.ts TroopRow.petals): the reach check of who walks and jumps is not its judge, troopView.ts onAThrow is */
+  thrown?: true;
   /** a petal laid on a required hop's arc (petals.ts arcPetals, by the stage's brief): shown and picked like any petal, never counted
    *  by a share goal (goals.ts goalCounts), as a crumbling limb's petal is not: a bonus over the hop, never what the door asks for */
   arc?: true;

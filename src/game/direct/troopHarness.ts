@@ -27,6 +27,10 @@ export function troopAloneLayout(_s: Setting): DirectLayout {
   };
 }
 
+/** in the level: a petal on the way of the good throws (whose, and how far from her bough): where nine of ten of them come by, clear of every hand and every bough, and no throw goes that is caught by nobody (tools/difficulty/troopPetals.ts).
+ *  None where the pale one's way and the friend's are one (the 15th), and none off the two whose friends sleep in turns: there he looks at eyes. */
+const PETALS: ReadonlyArray<readonly [number, number, number]> = [[0, 101, 206], [2, 152, 140], [3, -125, 166], [4, 124, 157], [6, 135, 131], [8, 167, 140], [9, 150, 161], [10, 167, 140], [11, 205, 88], [13, 152, 140], [17, 174, 114], [18, 300, 253], [19, 424, 285],
+  [21, 158, 125], [22, -164, 94], [23, 185, 42], [25, 164, 94], [27, -164, 94], [28, 164, 94], [29, 118, 191], [32, 144, 157], [33, -135, 131], [35, 152, 140], [36, 132, 198], [39, 144, 157], [40, 156, 108], [42, 156, 108], [44, 112, 180]];
 const D = 246, UP = 135;
 /** the pairs of eyes over the way in: x, how high over it, how big; they open one after the other, higher and higher */
 const PAIRS: ReadonlyArray<readonly [number, number, number]> = [[583, 150, 1], [817, 235, 0.9], [1063, 180, 0.8], [1297, 300, 1], [1603, 240, 0.9], [1610, 430, 0.85], [1837, 350, 1], [1830, 520, 0.9]];
@@ -89,9 +93,11 @@ function catchLayout(s: Setting, level: boolean): DirectLayout {
           { x: x6, y: p6, first: true as const }, { x: xA, y: yA, to: [2] }, { x: xA + 300, y: yA - 120, back: true as const }, { x: xB, y: y6, dozes: { every: eye * 2 - 0.2, open: eye }, to: [2] }, { x: xB + 300, y: y6 - 120, back: true as const },
           { x: xC, y: y7, tug: easy ? 3 : 4, to: [2] }, { x: xC + TUG.apart, y: y7, back: true as const, tugs: true as const }, { x: l5 + 200, y: L5, sits: 200 },
         ] : []),
-      ], ...(level ? { hearts: true as const, trunks: [...[700, 1180, 1720].map((x) => ({ x, y: F0 })), { x: x1 + D / 2, y: F0 }, { x: x2 + D / 2 }, { x: x2 + D + 390 }, { x: x2 + D + 790 }, { x: e2 + 60 }, { x: x3 + D / 2 }, { x: x3 + D * 2 + 130 }, { x: c1 - 215 }, { x: c1 + 260 }, { x: c2 + 215 }, { x: lm + 890 }, { x: x4 + N / 2 }, { x: x4 + N + TUG.apart + 60 }, { x: x5 + D / 2 }, { x: x5 + D * 2 + 60 }, { x: x6 + D / 2 }, { x: xA + 370 }, { x: xB + 380 }, { x: xC + TUG.apart / 2 + 60 }, { x: l5 + 520 }, { x: W - 420 }], shade: { x0: x4 - 420, x1: x4 + N + D + 260, y0: high - 300, y1: LM + 40, at: eye * 2, every, lasts: 1 } } : {}), help: 'Hold to a side: wider!', words: [{ at: level ? 6 : 4, text: 'Hold to a side: wider!' }, { at: level ? 14 : 12, text: 'Let go early, and low!', robbed: true }],
+      ], ...(level ? { petals: PETALS, hearts: true as const, trunks: [...[700, 1180, 1720].map((x) => ({ x, y: F0 })), { x: x1 + D / 2, y: F0 }, { x: x2 + D / 2 }, { x: x2 + D + 390 }, { x: x2 + D + 790 }, { x: e2 + 60 }, { x: x3 + D / 2 }, { x: x3 + D * 2 + 130 }, { x: c1 - 215 }, { x: c1 + 260 }, { x: c2 + 215 }, { x: lm + 890 }, { x: x4 + N / 2 }, { x: x4 + N + TUG.apart + 60 }, { x: x5 + D / 2 }, { x: x5 + D * 2 + 60 }, { x: x6 + D / 2 }, { x: xA + 370 }, { x: xB + 380 }, { x: xC + TUG.apart / 2 + 60 }, { x: l5 + 520 }, { x: W - 420 }], shade: { x0: x4 - 420, x1: x4 + N + D + 260, y0: high - 300, y1: LM + 40, at: eye * 2, every, lasts: 1 } } : {}), help: 'Hold to a side: wider!', words: [{ at: level ? 6 : 4, text: 'Hold to a side: wider!' }, { at: level ? 14 : 12, text: 'Let go early, and low!', robbed: true }],
       // (where he is set down again: before the first of the next climb)
       rests: [{ x0: l1, x1: x2 + 330, y: L1, at: x2 - 170 }, { x0: l2, x1: x3 + 110, y: L2, at: x3 - 170 }, { x0: l3, x1: eC, y: L3, at: xc - 170 }, { x0: lm, x1: x4 + 110, y: LM, at: x4 - 170 }, ...(level ? [{ x0: l4, x1: x5 + 110, y: L4, at: x5 - 170 }, { x0: m5, x1: x6 + 110, y: M5, at: x6 - 170 }] : []), { x0: l5, x1: W, y: L5, at: l5 + 330 }] },
+      // (and one or two on every bough, where he walks)
+      ...(level ? { petals: [[640, F0], [1010, F0], [2060, F0], [l1 + 425, L1], [l2 + 329, L2], [l3 + 450, L3], [lm + 518, LM], [lm + 858, LM], [l4 + 453, L4], [m5 + 472, M5], [l5 + 631, L5], [l5 + 1811, L5]].map(([x, floor]) => ({ x, floor, n: 1 })) } : {}),
       // 5
       babies: { x: l5 + 1000, y: L5 - 262, floor: L5, count: easy ? (level ? 14 : 9) : level ? 14 : 12, home: l5 + 1310, ...(level ? { pale: easy ? 6 : 7 } : {}) },
       // (the find: the other troop's pale one costs you; and she is the one who lifts you to him)

@@ -17,6 +17,7 @@ import { PHYS } from './physics.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 import type { RealPlay } from './realPlay.ts';
 import { dugCols, leftOf, type DugHall } from './dugHall.ts';
+import { playCatch } from '../../tools/difficulty/catchHand.ts';
 
 const levels = generateAllLevels();
 /** the two that are not Pokey's to walk: Dot's flight has no floor and Meeca's walk ends at a tree, so each is held to its own bar, on every roll, in its own test
@@ -134,6 +135,26 @@ function sunBack(s: GeneratedStage): string[] {
   if (last) for (let x = last.land + 10; x < s.exitTotemX; x += 20) { const y = T[T.length - 1].y; if (!F.some((p) => x >= p.x && x <= p.x + p.width && p.y > y - 700 && p.y <= y + 10)) { out.push(`on the way out nothing is under ${Math.round(x)}`); break; } }
   return out;
 }
+/** the most a fall may cost him where hands carry him from flag to flag (s) */
+const THROWN_LOST = 30;
+/**
+ * A LEVEL WHERE HE IS THROWN FROM HANDS TO HANDS (8-3, troop.ts; ENG-W5E; the lead's ruling, 12-26). Over a stretch where only hands carry him no flag can stand, and he flies it far faster than he walks: so a stretch of
+ * 2300 px or more is judged by what a fall there costs him, in seconds, THROWN_LOST at most. Played in the real engine by the slowest hand that gets through (0.5 s), who falls when he is over the middle of it (six tenths of the
+ * way), on both settings: from the fall till he stands at the next flag, with the slower swing she has for who has fallen. Every shorter stretch, and the last, by the 2300 and 2000 px of every level
+ */
+function thrownBack(s: GeneratedStage): string[] {
+  const xs = [0, ...(s.checkpoints ?? []).map((c) => c.x).sort((a, b) => a - b)], out: string[] = s.exitTotemX - xs[xs.length - 1] >= 2000 ? ['last flag too far from goal'] : [];
+  xs.slice(1).forEach((x, i) => {
+    if (x - xs[i] < 2300) return; if (!s.troop!.monkeys.some((m) => m.x > xs[i] && m.x < x && !m.sits)) { out.push(`flag gap ${x - xs[i]}, and nobody there to throw him`); return; }
+    for (const set of ['normal', 'easy'] as const) { const q = playCatch(set, 'slow', 1, undefined, { falls: xs[i] + (x - xs[i]) * 0.6, to: x }).took2; if (!(q <= THROWN_LOST)) out.push(`${set}: ${q.toFixed(1)} s from a fall past ${xs[i]} till he stands at ${x}`); }
+  });
+  return out;
+}
+test('thrownBack can go red: 8-3 with the flag after its moon taken out costs more than 30 s, and a stretch with nobody to throw him is a gap as anywhere', () => {
+  const s = generateStage(walked.find((l) => l.id === '8-3')!), xs = s.checkpoints!.map((c) => c.x), far = xs.findIndex((x, i) => i > 0 && x - xs[i - 1] >= 2300); assert.deepEqual(thrownBack(s), []); assert.ok(far > 0);
+  const gone = thrownBack({ ...s, checkpoints: s.checkpoints!.filter((_, i) => i !== far) }); assert.equal(gone.length, 2, gone.join('; ')); assert.ok(gone.every((q) => / s from a fall /.test(q)), gone.join('; '));
+  assert.match(thrownBack({ ...s, troop: { ...s.troop!, monkeys: [] } }).join(), /nobody there to throw him/);
+});
 /** the halls a stage lets fall where he dug, each from side to side */
 function hallsIn(s: GeneratedStage): Array<{ x0: number; x1: number }> { return ((s as unknown as { dug?: DugHall[] }).dug ?? []).filter((h) => h.falls).map((h) => ({ x0: h.x0, x1: leftOf(h, dugCols(h)) })); }
 
@@ -187,7 +208,7 @@ test('every level has a flag every ~1500px (never more than 2300 apart) and a li
       assert.ok(s.exitTotemX - xs[xs.length - 1] < 2000, `${l.id}: last flag too far from goal`);
     } else if (!builtOnGen2(l)) {
       // (each tree of the leaves that fold is a place to come back to, on a level where a fall costs neither a heart nor a life, and only there: sunBack)
-      const faults = s.sun ? sunBack(s) : flagGaps(s, SAFE_STRETCH.filter((q) => q.id === l.id));
+      const faults = s.sun ? sunBack(s) : s.troop ? thrownBack(s) : flagGaps(s, SAFE_STRETCH.filter((q) => q.id === l.id));
       assert.deepEqual(faults, [], `${l.id}: ${faults.join('; ')}`);
     }
     // (a gen2 stage of a world whose pits are soft has no water but its sections' own creeks (World 6's water gaps): a fall lands in a
@@ -343,7 +364,9 @@ test('random layouts are not stuck in "safe mode": vine-swing stages really have
     const stage = generateStage(l);
     // (the old generator's swing chunks, or a gen2 stage's lianas: World 6's swing stages; or a DIRECT level's lianas, its hanging lines:
     //  4-4 'Both Hands', DIRECT-44, found by the property, never by its id)
-    if ((stage.meta?.chunks ?? []).some((c) => c.startsWith('swing')) || ((isGen2Stage(l) || stage.direct) && stage.vines.some((v) => v.vineType === 'swing_liana'))) withSwing++;
+    if ((stage.meta?.chunks ?? []).some((c) => c.startsWith('swing')) || ((isGen2Stage(l) || stage.direct) && stage.vines.some((v) => v.vineType === 'swing_liana'))
+      // (or a direct level whose night monkeys swing him from hand to hand and throw him on, troop.ts: their arms are its lianas; the lead's ruling, 12-26)
+      || (stage.direct && (stage.troop?.monkeys ?? []).some((m) => !m.sits && !m.asleep && !m.back))) withSwing++;
   }
   setLayoutVariant(null);
   assert.equal(withSwing, Math.min(12, vineLevels.length), 'a Vine Swing stage came out without a single swing');
