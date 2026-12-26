@@ -20,8 +20,8 @@ import { eased, moved, ROAD } from './dreamHarness.ts';
 /** and before it THE WALK (12-26: a sure hand came through in 114 s, and two minutes is the least a level may be; the lead: the hops ask one thing with what he knows by then): from bough to bough over the mist. Awake
  *  they end; asleep they go on from there, and awake again. Under each of its two flowers there is something in either world: who lets go once more never falls. Where he wakes there is room for the tapir */
 const HALF = 6645, WALK = 2590, WALKS = {
-  awake: [[HALF, 400, 170], [HALF + 295, 305, 150], [HALF + 585, 400, 170], /* (under the flower, awake) */ [HALF + 810, 506, 160], /* (where he wakes) */ [HALF + 1665, 496, 310], [HALF + 2080, 400, 150], [HALF + 2350, 365, 130]] as Bough[],
-  dream: [[HALF + 790, 440, 300], [HALF + 1215, 340, 170], [HALF + 1510, 400, 170], /* (under the flower, asleep) */ [HALF + 1730, 506, 160]] as Bough[],
+  awake: [[HALF, 400, 170], [HALF + 295, 305, 150], [HALF + 585, 400, 170], /* (under the flower, awake) */ [HALF + 810, 506, 160], /* (where he wakes) */ [HALF + 1665, 496, 310], [HALF + 2080, 400, 150], [HALF + 2330, 385, 165]] as Bough[],
+  dream: [[HALF + 790, 440, 300], [HALF + 1180, 370, 200], [HALF + 1510, 400, 170], /* (under the flower, asleep) */ [HALF + 1730, 506, 160]] as Bough[],
   blooms: [{ x: HALF + 890, y: 258 }, { x: HALF + 1810, y: 258 }] as Bloom[],
 };
 const FOOT: Bough = [HALF + WALK, 400, 695, 1800], FLIGHTS = 2, RISE = 598, /** the crown over the tree: a stretch under the stars, nothing asked; and it lies far enough behind to be led past the first of the two fruits */ CROWN = 420;
