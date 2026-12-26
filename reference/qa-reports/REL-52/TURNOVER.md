@@ -1,10 +1,11 @@
-# REL-52, the release lane: turnover note (12-26, 3:32 PM ET)
+# REL-52, the release lane: turnover note (12-26, 4:49 PM ET)
 
 ## Where things stand
 - **Live: 0.10.26, "Three stars at the top"**, PR #103, main `b1670be5fa1bc4610ffd698127ad79426233b890` (its tree is the tested `d19f04f2c`), merged 6:09 PM, APK `sloths-adventure-0.10.26-71.apk` 6:13 PM, website 6:57 PM. All green.
 - **0.10.25** the same day: PR #102, website 3:27 PM, APK `sloths-adventure-0.10.25-70.apk`.
 - The text of 0.10.26 is one file, ENG-W6A's: `reference/qa-reports/ENG-W6A/PR-0.10.26.md` on `t-eng-w6a`.
-- **Now: 0.10.27, "Everybody to bed (8-7 and 8-8)"**, frozen at `59f8dc8d1f114e4e371064fdb4ef4937b34b54cf` on `t-eng-w6a`, run 52004268203 since 3:28 PM (12-26). Green: last hash of the text and a yes to the lead, who opens the pull request; Matt merges. Then `watch27.sh`'s pattern (head.ref is `t-eng-w6a`), `apk27.sh <run>`, `pub.sh <merge commit>`.
+- **0.10.27, "Everybody to bed (8-7 and 8-8)"**, PR #104, merged 12-26 4:47 PM ET, main `b0cafde91458c9e906c05f05bcfc17f74ac251ad` (its tree is the tested `59f8dc8d1`). APK run 52013451190, website run 52013451198: to be checked.
+- **Next: 0.10.28, "Up past bedtime"** (8-1, 8-2, 8-3, 8-4, 8-6): ENG-W6MUD's tree, last after 8-3's commit; ENG-W6A joins on `t-eng-w6a`; words and version `next/version-0.10.28.patch`, the lead's yes 4:20 PM. Read only what changed since `59f8dc8d1` (the lead: the week's allowance; don't repeat what builders and GitHub proved).
   - The ONE text: `next/PR-0.10.27.md` here. Run 51998918387 on `4f4881911` had one red (a test's list with 8-8).
   - A second release tonight with whichever of 8-1, 8-2, 8-4, 8-6 are green. For later: 8-7's pink sky on a slow line (0.10.28); 8-8 fetches four sunrise pictures it never shows (417 KB); the shrine's last line in every world comes with 8-1.
 - **Learned on 0.10.27:**
