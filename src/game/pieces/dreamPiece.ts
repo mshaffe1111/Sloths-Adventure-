@@ -435,6 +435,7 @@ export class DreamPiece implements StagePiece {
   /** how clearly each bough of the world he is not in stands there as a line (0 to 1) */
   private readonly lines = new Map<string, number>();
   private outlines(dt: number, p: { x: number; y: number }) {
+    if (this.row.bare) return; // (a lean level shows him none: the bat's flowers carry him to her, not on to a bough, and the line read as a drawing left over. The lead, 12-26)
     for (const O of ['awake', 'dream'] as const) {
       const list = this.boughs(O), want = new Set<number>();
       if (this.world !== 'hill') {

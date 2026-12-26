@@ -349,3 +349,6 @@ test('round two: Dot says why the near flower fails the first time he is heard, 
     P.word = { text: 'x' }; P.does('looks', host); P.does('looks', host); assert.equal(P.word.text, 'x'); P.word = null; P.page = null; P.does('looks', host); assert.equal((P.word as unknown as { text: string }).text, DOT_SAYS.heard);
   }
 });
+test('round two: no line of the other world\'s boughs stands anywhere, awake or in the dream', () => {
+  let n = 0; monarchTwo({ at: 3, late: 0.3 }, 'normal', 40, (_t, _m, _p, D) => { n += [...(D as unknown as { lines: Map<string, number> }).lines.values()].filter((a) => a > 0).length; }); assert.equal(n, 0);
+});

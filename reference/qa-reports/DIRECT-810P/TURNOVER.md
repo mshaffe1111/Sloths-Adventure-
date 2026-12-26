@@ -20,6 +20,8 @@ Built page by touch, rounds 1 / 2 / 3: Normal upright 41 / 51 / 39 s, sideways 4
 Gates on 55d0089d3: tsc, 360 tests near it, drawcheck (8-10, 8-71, 8-72), chunkcheck, artcheck, knowncheck, generality: pass. Tests changed for the new rule: which flower, how soon she looks up, asleep in her flowers, how long she flies; new: the hopper and the slow hands.
 **After it, on the lead's yes:** Dot says her line the first time he is heard and every third time from then on, on both settings, never over another line. Played by touch upright on Normal: heard six times in 80 s, she spoke at the first and the fourth. On Easy he was heard once there and she spoke; the later times are proved by the test only. The page builder accepts this state (421 files). Not run again on it: drawcheck.
 
+**The faint bar under the bough in round two** (the lead, on cf7515489) was the outline of the dream's bough, as 8-2 shows the next one. Here it told nothing. Gone, awake and in the dream; 8-2 keeps its own.
+
 ## Second round, after two cold players (d7093f25b)
 READ-1 played it at 9b9836c47 to the end three times, DIRECT-54 played its first minutes. What they found, worst first, and what it is now:
 
