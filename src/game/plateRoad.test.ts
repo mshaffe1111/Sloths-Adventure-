@@ -11,6 +11,7 @@ import { RealPlay, withFixtureConfig } from './realPlay.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import type { FlipPiece } from './pieces/flipPiece.ts';
+import { setDifficulty } from './difficulty.ts';
 import { FAR_FROM } from './farView.ts';
 import { play95 } from '../../tools/engine/whole95.ts';
 
@@ -43,6 +44,12 @@ test('who falls is back on the plate that held him last, it is black and there, 
   const b = lay(1); b.stand(-1, 195); b.run(0.1); b.air(400, Y + 300); assert.equal(b.run(1), 'lost'); assert.equal(b.r.back(b.tiles).x, 300 - PLATE.inside);
 });
 
+test('the lava has him wherever he goes in: beyond the road\'s ends, and where there is ground under it; he is never set back down there (READ-2 leapt off the far end, and walked along the bottom)', () => {
+  for (const x of [-400, 1500, 9000]) { const a = lay(2); a.stand(1); a.run(0.2); a.air(x, Y + 200 + PLATE.under + 1); assert.equal(a.run(0.1), 'lost', `at x ${x}`); }
+  const row: RoadRow = { lava: Y + 200, x0: 0, x1: 3000, plates: [{ x: 500, y: Y }] }, r = new PlateRoad(row, false), bed = { id: 7, x: -9000, y: Y + 330, width: 20000, height: 60 } as unknown as Platform, top = { id: 1, x: 0, y: Y, width: 300, height: 60 } as unknown as Platform;
+  r.step(DT, { x: 100, y: Y, vy: 0, grounded: true }, 1, [undefined], [top, bed]); assert.equal(r.step(DT, { x: 2900, y: Y + 330, vy: 0, grounded: true }, 7, [undefined], [top, bed]), true); assert.equal(r.back([undefined]).y, Y);
+});
+
 test('the boulder: it comes only when he is on its road, hops to him every two beats, goes home when he is off it; its back throws him up and makes it cold; under it, or beside it on its plate, it has him', () => {
   for (const easy of [false, true]) {
     const chase = { by: [2, 1, 0], home: { x: 100, y: Y } }, B = easy ? BOULDER.beat.easy : BOULDER.beat.normal, a = lay(3, { chase }, easy), it = () => a.r.it!;
@@ -64,6 +71,9 @@ test('every road is sound, and every hop on it, out and home, is one he can make
     const T = tower95(s), roads = T.rows.map((r) => r.road).filter((r) => r !== undefined); assert.equal(T.rows.length, 7); assert.equal(roads.length, 4);
     for (const r of roads) assert.deepEqual(roadFaults(r, T.floors.map((f) => ({ x0: f.x0, x1: f.x1, y: f.y }))), []);
     T.paths.forEach((path, k) => path.slice(1).forEach((b, i) => { const a = path[i], gap = Math.max(0, b.x0 - a.x1, a.x0 - b.x1), up = a.y - b.y; assert.ok(gap <= 252 && up <= 125 && gap + Math.max(0, up) <= 270, `${s} road ${k}, hop ${i}: ${gap} px over, ${up} up`); }));
+    // (each of the three roads that turn ends at a rock he cannot get onto, from the road or from the turn's ledges: a double jump is 185)
+    const ends = T.floors.filter((q) => q.x1 - q.x0 === 300 && T.floors.some((b) => Math.abs(b.x1 - q.x0) < 1 && b.y > q.y + 200)); assert.equal(ends.length, 3);
+    for (const q of ends) assert.ok(T.floors.filter((b) => b.x1 <= q.x0 + 1 && b.x1 > q.x0 - 260 && b.y > q.y).every((b) => b.y - q.y > 195), `${s}: up onto the rock at ${q.x0}`);
     // (the lead, 12-26: on Normal a heart at each road's head, where his flag stands; on Easy the walls give theirs)
     assert.deepEqual(T.hearts.length, s === 'normal' ? 3 : 0); for (const h of T.hearts) assert.ok(T.flags.some((f) => f.floor === h.floor && Math.abs(f.x - h.x) < 120));
   }
@@ -71,6 +81,35 @@ test('every road is sound, and every hop on it, out and home, is one he can make
 
 test('the whole level is played home on both settings, by a sure hand and by a child\'s: in two minutes or more, and under six', { timeout: 240_000 }, () => {
   for (const s of SET) for (const sure of [true, false]) for (const seed of [11, 7930, 15849]) { const p = play95(s, sure, seed); assert.ok(p.home && p.s >= 120 && p.s < 360, `${s}, ${sure ? 'sure' : 'child'}, ${seed}: ${p.home ? 'home' : 'not home'} in ${p.s.toFixed(0)} s, lost ${p.where.join(' ')}`); assert.equal(p.parts.length, 11); }
+});
+
+test('the lava of the real level has him at once, on every road and at every place, and sets him back on something over it: a heart on Normal, none on Easy; every petal lies over a floor or a plate, and none in a rock', () => {
+  DIRECT_LEVELS[LEVEL_95] = { id: LEVEL_95, layouts: [{ normal: level95Layout('normal'), easy: level95Layout('easy') }] };
+  for (const s of SET) { setDifficulty(s); withFixtureConfig(threadFixtureLevel(LEVEL_95), () => {
+    const r = new RealPlay(LEVEL_95, 1), e = r.e as unknown as { pieces: Array<{ kind: string }>; currentStage: { platforms: Platform[]; collectibles: Array<{ type: string; x: number; y: number }> } }, f = e.pieces.find((q) => q.kind === 'flip') as unknown as FlipPiece, p = r.p, st = e.currentStage, wide = Math.max(...st.platforms.map((q) => q.x + q.width)); let drops = 0;
+    const run = (secs: number, until: () => boolean) => { for (let t = 0; t < secs; t += DT) { r.frame({}); if (until()) return true; } return false; };
+    for (const q of st.collectibles.filter((c) => c.type === 'flower')) {
+      assert.ok(st.platforms.some((b) => q.x > b.x - 30 && q.x < b.x + b.width + 30 && b.y > q.y && b.y < q.y + 130), `${s}: a petal over nothing at ${q.x}, ${q.y}`);
+      assert.ok(!st.platforms.some((b) => b.height > 60 && q.x > b.x - 14 && q.x < b.x + b.width + 14 && q.y > b.y + 4 && q.y < b.y + b.height), `${s}: a petal in the rock at ${q.x}, ${q.y}`);
+    }
+    run(1, () => false);
+    for (let g = 0; g < 7; g++) {
+      if (!f.on) {
+        const k = f.walk ? f.k + 1 : f.k, road = f.roads[k]!, lava = road.row.lava, end = road.row.lift ?? { x: f.rows[k].foot.x, floor: f.rows[k].foot.y };
+        for (let x = 10; x < wide - 10; x += 45) {
+          // (he has stood on the road; then he goes in here)
+          const q = road.row.plates[0]; road.steps[0].red = false; Object.assign(p, { x: q.x, y: q.y - 1, vx: 0, vy: 0 }); assert.ok(run(1, () => road.on === 0), `${s}, road ${g}`);
+          const fell = road.fell; Object.assign(p, { x, y: lava - 6, vx: 0, vy: 300, grounded: false });
+          assert.ok(run(0.4, () => road.fell > fell), `${s}, wall ${k + 1}'s road, x ${x}: the lava does not have him`);
+          assert.ok(run(2, () => p.grounded && p.y < lava), `${s}, wall ${k + 1}'s road, x ${x}: not back over it, he is at ${p.x}, ${p.y}`); drops++;
+        }
+        Object.assign(p, { x: end.x + (road.row.lift ? 100 : 0), y: end.floor - 1, vx: 0, vy: 0 }); run(0.5, () => false); Object.assign(p, { x: end.x, y: end.floor - 1, vx: 0, vy: 0 });
+      }
+      assert.ok(run(6, () => f.on && f.wall.still && !(f as unknown as { lift: unknown }).lift), `${s}, wall ${g + 1}`); if (f.k === 6) break;
+      const was = f.k; f.wall.steps.forEach((q) => { q.red = false; }); (f.wall as unknown as { beat: number }).beat = 0; assert.ok(run(8, () => (f.k > was || f.walk) && !(f as unknown as { lift: unknown }).lift), `${s}: up from wall ${was + 1}`);
+    }
+    assert.ok(f.k === 6 && drops > 4 * 140, `${s}: ${drops} drops, wall ${f.k + 1}`);
+  }); }
 });
 
 test('on a wall he is pressed as he lands and stands at his full height after; on its ground too (he stood a tenth shorter there for good, ART-W6)', () => {

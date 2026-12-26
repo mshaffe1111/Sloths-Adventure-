@@ -72,7 +72,7 @@ export class PlateRoad {
       this.on = i; this.off = 0; this.last = { plate: i };
     } else {
       this.off += dt;
-      const f = p.grounded ? floors.find((q) => q.id === standing) : undefined;
+      const f = p.grounded ? floors.find((q) => q.id === standing && q.y < this.row.lava) : undefined;
       if (f) { this.on = -1; this.last = { x: Math.max(f.x + Math.min(PLATE.inside, f.width / 2), Math.min(f.x + f.width - Math.min(PLATE.inside, f.width / 2), p.x)), y: f.y }; }
     }
     this.steps.forEach((s, k) => {
@@ -83,7 +83,8 @@ export class PlateRoad {
     });
     this.stepLizard(dt, p);
     if (this.stepIt(dt, p, tiles)) { this.last = this.row.chase!.home; this.fell++; this.says.push('caught'); this.starts(); return true; }
-    if (p.grounded || p.y < this.row.lava + PLATE.under || p.x < this.row.x0 || p.x > this.row.x1 || !this.last) return false;
+    // (wherever he goes in, beyond the road's ends too, and though there is ground under the lava: READ-2 leapt off its far end and walked on along the bottom)
+    if (p.y < this.row.lava + PLATE.under || !this.last) return false;
     this.fell++; this.says.push('fell');
     return true;
   }
