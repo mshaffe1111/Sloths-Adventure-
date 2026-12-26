@@ -51,8 +51,9 @@ test('a put-back that takes nothing is one fall: a soft fall, a teaching river, 
     r.frame(); assert.deepEqual(told(said()), [1, 0, 0], 'a teaching river');
   });
   play('3-2', 'normal', (r, e, said) => { const q = e.currentStage.safeWater[0]; Object.assign(r.p, { x: (q.x0 + q.x1) / 2, y: e.currentStage.waterY + 40, vx: 0, vy: 60, grounded: false }); r.frame(); assert.deepEqual(told(said()), [1, 0, 0], 'a teaching pool'); assert.ok(Math.abs(r.p.x - q.backX) < 30); });
-  play('8-1', 'normal', (r, e, said) => {
-    const z = e.proto.watch.find((q: Any) => q.setback !== undefined), x = (z.x0 + z.x1) / 2; Object.assign(r.p, { x, ducking: false });
+  // (a bat run's stretch laid here by hand: no stage of the game rolls one any more, World 8 is laid level by level)
+  play('1-2', 'normal', (r, e, said) => {
+    const z = { x0: r.p.x + 100, x1: r.p.x + 500, setback: r.p.x + 20 }; e.proto.watch = [z]; const x = (z.x0 + z.x1) / 2; Object.assign(r.p, { x, ducking: false });
     Object.assign(e.watch, { phase: 'pass', seen: true, diveT: 0 }); e.proto.bushes = [];
     for (let i = 0; i < 90 && r.p.x === x; i++) e.updateWatch(1 / 30);
     assert.equal(r.p.x, z.setback); assert.deepEqual(told(said()), [1, 0, 0], 'the bats shoo him back');

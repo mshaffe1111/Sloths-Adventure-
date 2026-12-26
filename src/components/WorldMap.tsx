@@ -8,13 +8,12 @@ import { testUnlockOn } from '../game/testUnlock.ts';
 import type { LevelConfig } from '../game/types.ts';
 import { WORLDS_DATA, stageDescription } from '../game/worldsData.ts';
 import { difficulty, subscribeDifficulty } from '../game/difficulty.ts';
-import { WorldThumb, requestThumbs } from './VistaCanvas.tsx';
 import { SceneBackdrop } from './title/TitleScene.tsx';
 import { Plaque } from './KitParts.tsx';
 import { SaveLoadDialog } from './SaveLoadDialog.tsx';
 import { HeroPose } from './HeroPose.tsx';
 import { KitPiece } from './icons/index.tsx';
-import { PaintedIcon, paint } from './icons/PaintedIcon.tsx';
+import { PaintedIcon, paint, type PaintedName } from './icons/PaintedIcon.tsx';
 import { Crest } from './icons/Crest.tsx';
 import { stageTypeInfo } from './icons/stageTypes.ts';
 import { MEECA_STAGE_ID } from '../game/extraStages.ts';
@@ -117,12 +116,6 @@ export const WorldMap: React.FC<WorldMapProps> = ({
     return () => window.clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [picked?.id, pickedOpen]);
-
-  // paint the little world pictures one by one, this world first
-  useEffect(() => {
-    requestThumbs([activeWorldId, ...WORLDS_DATA.map((w) => w.id).filter((id) => id !== activeWorldId)]);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   // trail geometry follows the space it is given
   const trailRef = useRef<HTMLDivElement | null>(null);
@@ -296,7 +289,7 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                 className={`map-node ${open ? (lvl.completed ? 'done' : 'ready') : 'locked'} ${isBoss ? 'boss' : ''} ${sel ? 'sel' : ''} ${isNext ? 'next' : ''}`}
                 data-type={lvl.objectiveType}
                 style={{ left: p.x - size / 2, top: p.y - size / 2, width: size, height: size, ['--i' as string]: i }}
-                aria-label={`Stage ${lvl.id}: ${lvl.name}, ${type.label}${lvl.completed ? `, ${lvl.stars} stars` : open ? '' : ', locked'}`}
+                aria-label={`Stage ${lvl.id}: ${lvl.name}, ${lvl.map?.word ?? type.label}${lvl.completed ? `, ${lvl.stars} stars` : open ? '' : ', locked'}`}
               >
                 {isBoss ? (
                   <Crest world={lvl.worldIndex} size={size} locked={!open} className="map-crest" />
@@ -331,9 +324,9 @@ export const WorldMap: React.FC<WorldMapProps> = ({
             {picked.miniIndex === 10 && <Crest world={picked.worldIndex} size={50} locked={!pickedOpen} className="map-card-crest" />}
             <div className="min-w-0 flex-1">
               <div className="wm-card-k">
-                {picked.miniIndex !== 10 && <PaintedIcon name={paint(stageTypeInfo(picked.objectiveType).icon)} size={20} />}
+                {picked.miniIndex !== 10 && <PaintedIcon name={(picked.map?.icon as PaintedName | undefined) ?? paint(stageTypeInfo(picked.objectiveType).icon)} size={20} />}
                 <span>
-                  Stage {picked.id} &middot; {stageTypeInfo(picked.objectiveType).label}
+                  Stage {picked.id} &middot; {picked.map?.word ?? stageTypeInfo(picked.objectiveType).label}
                 </span>
               </div>
               <div className="wm-card-name">{picked.name}</div>
@@ -345,7 +338,7 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                       <PaintedIcon key={n} name="star" size={19} className={n <= picked.stars ? 'on' : 'pic-off'} />
                     ))}
                   </span>
-                  {picked.completed && <span>Best {fmtTime(picked.bestTime)}</span>}
+                  {picked.completed && !picked.untimed && <span>Best {fmtTime(picked.bestTime)}</span>}
                   {picked.completed && picked.highScore > 0 && <span>{picked.highScore.toLocaleString()} pts</span>}
                 </div>
               ) : (

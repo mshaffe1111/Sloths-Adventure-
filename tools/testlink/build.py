@@ -176,6 +176,10 @@ def build_toy(toy: str, here: Path = HERE, first: str = '') -> int:
     for b in bad:
         print(f'toy {toy}: FAIL: {b}')
     size = sum(p.stat().st_size for p in dist.rglob('*') if p.is_file()) / 1e6
+    # (a picture the toy draws and the list leaves out is one empty pixel, and nothing says so: 8-6's leaf, 12-24. The page is opened and looked at)
+    if subprocess.run(['node', 'tools/testlink/blanks.mjs', str(dist)], cwd=REPO).returncode:
+        print(f'toy {toy}: FAIL: it draws pictures that are not in it (above)')
+        return 1
     print(f'toy {toy}: {count_files(dist)} files, {size:.0f} MB, largest {largest_mb(dist):.1f} MB -> {dist}/index.html (built only: not put anywhere)')
     return 1 if bad else 0
 

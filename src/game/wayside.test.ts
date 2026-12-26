@@ -309,8 +309,8 @@ test('the fern hint is said where the level lays a fern, and nowhere else: every
   } finally { setDifficulty('normal'); }
   assert.deepEqual(bad, []);
   // (the ones that lay one: a keepsake in 5, in World 4 on 4-2, up the spray (DIRECT-42, the lead's ruling 12-14); a book in 8; Dot's pocket in 6 of Worlds 4-9; the Notch in 1-4.
-  //  Not 6-6: her feather lies in plain sight there, and its hint sent him to look for a plant that is not there; the lead, 12-23. Nor 6-5: her rattle does too)
-  const want = generateAllLevels().filter((q) => !q.secret && q.objectiveType !== 'boss_lair' && q.miniIndex <= 9).filter((q) => { const w = q.worldIndex, m = q.miniIndex, k = findForStage(w, m)?.kind; return q.id !== '6-6' && q.id !== '6-5' && !buried.has(q.id) /* (7-6's ribbon, in the rock: the lead, 12-24) */ && !!k && k !== 'note' && k !== 'snail' && (m === (w === 4 ? 2 : 5) || m === 8 || (m === 6 && w >= 4 && w <= 9) || (w === 1 && m === 4)); }).map((q) => q.id);
+  //  Not 6-6: her feather lies in plain sight there, and its hint sent him to look for a plant that is not there; the lead, 12-23. Nor 6-5: her rattle does too. Nor 8-6: her map hangs on the dead top, 12-25)
+  const want = generateAllLevels().filter((q) => !q.secret && q.objectiveType !== 'boss_lair' && q.miniIndex <= 9).filter((q) => { const w = q.worldIndex, m = q.miniIndex, k = findForStage(w, m)?.kind; return q.id !== '6-6' && q.id !== '6-5' && q.id !== '8-6' && !buried.has(q.id) /* (7-6's ribbon, in the rock: the lead, 12-24) */ && !!k && k !== 'note' && k !== 'snail' && (m === (w === 4 ? 2 : 5) || m === 8 || (m === 6 && w >= 4 && w <= 9) || (w === 1 && m === 4)); }).map((q) => q.id);
   assert.deepEqual(ferned, want);
 });
 
