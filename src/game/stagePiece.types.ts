@@ -10,6 +10,7 @@
  */
 import type { StageStats } from './badges.ts';
 import type { StageClock } from './clock.ts';
+import type { SetDown } from './freshThumb.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 import type { Platform, PlayerState, Rope } from './types.ts';
 
@@ -95,7 +96,7 @@ export interface PieceHost {
    * set him down at (x, feet y) with nothing lost, as a soft fall does (a short safe time, the view cut to him, every crumbled platform
    * whole): a giant's stamp knocks him back to its last firm print (gait.ts). Never a heart
    */
-  setBack(x: number, y: number, /** a heart went for this one already: one fall, not two (engine.ts fellFree) */ paid?: boolean): void;
+  setBack(x: number, y: number, /** a loss, or the way on: may the thumb that is down walk him on? (freshThumb.ts SetDown) */ as: SetDown, /** a heart went for this one already: one fall, not two (engine.ts fellFree) */ paid?: boolean): void;
   /** a piece that puts him back by its own hand, not by `setBack`, says so: one more fall for the General's count (engine.ts fellFree) */
   fell?(): void;
   /** from now a lost heart or life puts him back here, when it is further on than the place he would have come back to (a firm print) */
@@ -191,9 +192,11 @@ export interface PieceHost {
   forgetGround?(): void;
   /** his thumbs as they are, held by a piece or not (freshThumb.ts, dream.ts): `on`, one is on the glass, or a key or button down; the way it pushes; and how many new inputs there have been
    *  (InputEngine.moves: a new touch, a new way, a flick). Unset: no input */
-  glass?(): { on: boolean; pushes: -1 | 0 | 1; moves: number };
+  glass?(): { on: boolean; pushes: -1 | 0 | 1; moves: number; /** the finger that steers and where it is, across (css px); null: none does, or it is a key */ finger?: { id: number; x: number; lean?: -1 | 0 | 1 } | null };
   /** the way his thumb is held now (pieces/turnPiece.ts: pushing on against a wheel), 0 for neither */
   readonly steer?: -1 | 0 | 1;
+  /** [ENG-W5F] s since a flick of his last made a jump, on the ground or in the air (pieces/secondFlick.ts) */
+  readonly flicked?: number;
   /** the picture leaves him, goes this way and comes back; the world is held meanwhile, and any press ends it (lookAlong.ts) */
   travel?(row: import('./lookAlong.ts').TravelRow): void;
   /** how long ago (s) this line of the level's was said, this run; Infinity: it was not (heard on another day it is not said again) (ENG-W7DIG) */
@@ -286,6 +289,8 @@ export interface StagePiece {
   readonly paintsOver?: 'under' | 'back' | 'world';
   /** draw on one of its layers (ctx is in world px for 'back', 'world' and 'front', screen px for 'screen') */
   draw?(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost): void;
+  /** THE LINES IT TEACHES BY `host.tip`, every one: Normal's own setting says such a line only if its words stand in dotTips.ts FIRST_OF, and is silent otherwise. w8Says.test.ts holds that each is heard */
+  teaches?(): readonly string[];
   /** he has respawned at a flag: put back what his run changed (a required piece is whole again, STAGE-RULES) */
   respawn?(host: PieceHost): void;
   /** what he did in a carved picture, the squares in his order, once, as it is done (PieceHost.handOut): the hall that falls where he dug (dugHallPiece.ts) */
@@ -364,6 +369,8 @@ export interface StagePiece {
   ending?(): boolean;
   /** Dot is out in the stage itself, drawn by this piece: no second one by him (GuideView.dotOut) */
   dotOut?(): boolean;
+  /** what it asked of him is done and it shows him the way out of here: no tip about anything else in the place opens now, for he is leaving it (engine.ts, the fern's; the lead, 12-26) */
+  lettingOut?(): boolean;
   /** how far he is, 0 to 1, for the bar at the top, where his place cannot say it (halls one beside the other, entered by doors); unset: the travel mode's */
   far?(): number;
   /** how far the door has its light, 0 to 1, where this piece gives it that: a dark one has little glow about it and no "Touch the door!" on it [ENG-W5T] */

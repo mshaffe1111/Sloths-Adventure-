@@ -12,6 +12,8 @@
  */
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 import { DOOR, type Box, type SleepRow } from '../sleepwalk.ts';
+import { LIANA_WIDE } from '../sleepGround.ts';
+import { CLIMB_CLEAR } from '../vineTop.ts';
 
 export const SLEEP_TOY = '8-70';
 export type SleepWay = 'level' | 'tree' | 'five' | 'six' | 'bridge' | 'meet' | 'ground' | 'door';
@@ -94,12 +96,14 @@ function levelLayout(): DirectLayout {
   // (he comes down first: out on the top bough, on the right, through where the trunk's side would be, and a liana hangs from its end down past every floor)
   const top = T.nest.y, tip = side + 150, W = (f: Floor) => f.x0 === side && f.y < top, ledge = floors.findIndex((f) => f.y === top && f.x1 === side); floors[ledge] = { ...floors[ledge], x1: tip }; floors.splice(floors.findIndex(W), 1);
   const all = boxes(floors, land.height); // (upstairs the ground is still there under him, and its gaps hold him as before)
-  return { ...land, sleepwalk: { ...L, boxes: all, ground: { ...L.ground!, up: { ...T, boxes: all, gaps: [...T.gaps, ...L.gaps], ends: [...T.ends!, { x: tip, y: top, dir: 1 }] } } }, spawn: { x: side - 45, floor: top }, beats: [{ name: 'they have walked off, and home again', x0: 0, x1: land.width, floors, climbs: [{ x: tip - 20, top: top + 4, bottom: foot - 190 }] }] };
+  // (petals: two down the liana, and along the ground on the way out, never by one of those who are lost. On the way home, and up the tree, one comes down on to him in every gap that all of them have crossed: it is for lying still, and calls him off nobody)
+  const petal = (x: number, y: number) => ({ x, floor: y + 34, n: 1 }), o = side - 170, y = L.ground!.home.y, petals = [petal(tip + CLIMB_CLEAR, top + 250), petal(tip + CLIMB_CLEAR, top + 600), ...[530, 1100, 1890, 2678, 2940].map((x) => petal(o + x, y - 34))];
+  return { ...land, sleepwalk: { ...L, gifts: L.gaps.map((_, k) => k).filter((k) => k !== L.ground!.dozes) /* (there the last of them falls asleep on him, and he rolls over with it) */, boxes: all, ground: { ...L.ground!, up: { ...T, gifts: T.meets!.map((q) => T.gaps.findIndex((g) => g.y === q)), boxes: all, gaps: [...T.gaps, ...L.gaps], ends: [...T.ends!, { x: tip, y: top, dir: 1 }] } } }, spawn: { x: side - 45, floor: top }, beats: [{ name: 'they have walked off, and home again', x0: 0, x1: land.width, floors, petals, /* (clear in front of the bough's end: 20 px behind it he slid down through the wood) */ climbs: [{ x: tip + CLIMB_CLEAR, top: top + 4, bottom: foot - 190, wide: LIANA_WIDE }] }] };
 }
 /** the same in its own paint (sleepArt.ts): the engine paints the ground and the night, the piece the tree and whoever is on it. Not one floor stands elsewhere; behind the last tree, where nobody comes, the bank goes on */
 export function sleepPainted(way: SleepWay = 'tree', s: Setting = 'normal'): DirectLayout {
   const { gray: _, ...L } = sleepLayout(way, s), row = L.sleepwalk!, up = row.ground?.up;
-  return { ...L, sleepwalk: { ...row, painted: true, ...(up ? { ground: { ...row.ground!, up: { ...up, painted: true } } } : {}) }, beats: L.beats.map((b) => ({ ...b, floors: b.floors?.map((f) => (f.thin === 24 || f.x1 - f.x0 < 50 ? { ...f, kit: true as const } : f)).concat(row.ground ? [stone(Math.max(...row.boxes.map((q) => q.x1)) - 40, L.width, row.ground.home.y)] : []), /* (the liana hangs from the bough's end) */ climbs: b.climbs?.map((q) => ({ ...q, hung: q.x + 20 })) })) };
+  return { ...L, sleepwalk: { ...row, painted: true, ...(up ? { ground: { ...row.ground!, up: { ...up, painted: true } } } : {}) }, beats: L.beats.map((b) => ({ ...b, floors: b.floors?.map((f) => (f.thin === 24 || f.x1 - f.x0 < 50 ? { ...f, kit: true as const } : f)).concat(row.ground ? [stone(Math.max(...row.boxes.map((q) => q.x1)) - 40, L.width, row.ground.home.y)] : []), /* (the liana hangs from the bough's end) */ climbs: b.climbs?.map((q) => ({ ...q, hung: q.x - CLIMB_CLEAR })) })) };
 }
 /** is it asked for in paint: in the address, or by the painted page, which is nothing else (toy/SleepPaintToyApp.tsx) */
 const isPainted = (): boolean => !!(globalThis as { __sleepPaint?: true }).__sleepPaint || (typeof location !== 'undefined' && new URLSearchParams(location.search).has('paint'));

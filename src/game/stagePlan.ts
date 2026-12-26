@@ -207,8 +207,8 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     { ...S('sprint', 'As the Light Goes', 'The sun is going down. Stay in what is left of it.'), end: 'stay in the sun', untimed: true },
     S('harvest', 'Night Blooms', 'Gather the pale night blooms by firefly light.'),
     S('vine_runner', 'Long Swings', 'Swing through the dark treetops.'),
-    // 8-4 is the special stage, the Firefly Lantern Run (w8Lantern.ts; Matt's pick and the lead's approved name and goal, 2026-10-29)
-    S('sprint', 'Lantern Run', 'Carry the firefly jar through the dark treetops.'),
+    // (8-4 is a direct level (direct/level84.ts), out and home again; its words and its star the lead's, 12-25)
+    { ...S('sprint', 'Lights Out', "A jar of lights, and it's past their bedtime."), travel: 'stay', end: 'take the lights home\u00a0to\u00a0bed', untimed: true },
     S('vine_runner', 'Next Branch', 'Next branch, then the one after.'),
     { ...S('sprint', 'Glide by Moonlight', "Don't wake anybody."), end: "don't wake anybody", untimed: true }, // (its third star: nobody woken, SwoopPiece.star)
     // (direct/level87.ts: it ends by itself, when Dot is in bed with the seven)

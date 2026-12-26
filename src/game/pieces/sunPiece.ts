@@ -114,7 +114,7 @@ export class SunPiece implements StagePiece {
     this.wayOut(dt, host, on);
     // (who hops at the trunk beyond the leaf, or right under it, and has never been on it, falls short as much as who has: SCOUT-W6's child, 60 s and not a word)
     if (own.throws && S.tree < last && !p.grounded && p.vy < -300 && p.x > own.x + 150) this.tried = true;
-    if (own.throws && S.tree < last && p.grounded) { if (on >= 0) this.tried = true; else if (this.tried && Math.abs(p.y - own.ground!) < 8) { this.tried = false; this.say('short', host); if (++S.short === THROW_LINE.after) host.help?.(THROW_LINE.text, { key: 'sun.throw', at: { x: own.x + 200, y: own.y - 90 } }); } }
+    if (own.throws && S.tree < last && p.grounded) { if (on >= 0) this.tried = true; else if (this.tried && Math.abs(p.y - own.ground!) < 8) { this.tried = false; this.say('short', host); if (++S.short === THROW_LINE.after) host.help?.(THROW_LINE.text, { key: 'struggle:lost:sun.throw', at: { x: own.x + 200, y: own.y - 90 } }); } }
     trees.forEach((t, i) => { if (i > S.tree && p.grounded && (this.arrived(host, i) || /* (down from the high way he may come to its first leaf before its bough) */ (on >= 0 && (S.leaves[on].row.of ?? -1) >= i))) { const was = S.trunk; S.reach(i); if (was && !S.trunk) this.fades = { ahead: was.ahead, wide: was.wide, t: 0 }; this.say('tree', host, i); } });
     if (on >= 0 && on !== this.stood) { const w = S.leaves[on].row.way, last = [...this.log].reverse().find((q) => q.what === 'on' || q.what === 'up' || q.what === 'tree' || q.what === 'falls'); if (w && last?.what !== w) this.say(w, host, on); }
     S.leaves.forEach((l, i) => { if (!l.row.petal || this.has.has(i) || l.is === 'shut') return; if (Math.hypot(p.x - l.row.x, p.y - p.height / 2 - (l.row.y - 46)) < SUN.near) { this.has.add(i); this.say('petal', host, i); host.petal?.(l.row.x, l.row.y - 46); } });
@@ -131,7 +131,7 @@ export class SunPiece implements StagePiece {
     this.dim += ((S.lights(p.x, p.y - 30) && !(E && this.up_ > 0.35) ? 0 : 1) - this.dim) * Math.min(1, dt * 7);
     // under the lowest thing between his last tree and the next: gone
     const from = trees[S.tree], to = trees[S.tree + 1] ?? from;
-    if (p.y > Math.max(from.y, to.y) + (S.row.deep ?? 330)) { if (S.tree === last && E && E.at < 0) this.ranBy = true; this.say('falls', host); this.back(); this.missed(host); host.setBack(from.x, from.y); this.fresh.setBack(); }
+    if (p.y > Math.max(from.y, to.y) + (S.row.deep ?? 330)) { if (S.tree === last && E && E.at < 0) this.ranBy = true; this.say('falls', host); this.back(); this.missed(host); host.setBack(from.x, from.y, 'loss'); this.fresh.setBack(); }
     // the view: him, more of what comes than of what is gone, and both ways, the low and the high. It stands still over one tree's question; up the last trunk it goes a leaf at a time
     if (p.grounded) this.floor = p.y;
     if (S.carried) { host.frame({ x0: p.x - 190, x1: p.x + 510, y0: this.floor - 330, y1: this.floor + (this.low(host) ? 60 : 200), foot: host.view.h > host.view.w ? 0.72 : 0.95, still: 'both' }); return; }
@@ -154,7 +154,7 @@ export class SunPiece implements StagePiece {
     if (Math.hypot(S.carried.x - O.door.x, S.carried.y - O.door.y) < 90 || this.door > 0) { if (!this.door) { this.say('opens', host); sound.playGate(); } this.door = Math.min(1, this.door + dt / 0.7); }
     if (!this.whirl && E.hop > 1.9 && p.grounded && Math.abs(p.vx) > 90 && Math.abs(p.x - R.land - 330) < 40) { this.whirl = host.t; this.wind = Math.sign(p.vx); }
     if (!p.grounded) return;
-    if (on >= 0 && S.leaves[on].row.lamp) this.above = true; else if ([...O.low, ...O.steps].some((b) => p.x > b.x0 && p.x < b.x1 && Math.abs(p.y - b.y) < 8)) { if (this.above) { this.above = false; this.say('drops', host); S.carried.fell++; if (++this.drops === LAMP_LINE.after) host.help?.(LAMP_LINE.text, { key: 'sun.lamp', at: { x: S.carried.x, y: S.carried.y - 60 } }); } }
+    if (on >= 0 && S.leaves[on].row.lamp) this.above = true; else if ([...O.low, ...O.steps].some((b) => p.x > b.x0 && p.x < b.x1 && Math.abs(p.y - b.y) < 8)) { if (this.above) { this.above = false; this.say('drops', host); S.carried.fell++; if (++this.drops === LAMP_LINE.after) host.help?.(LAMP_LINE.text, { key: 'struggle:lost:sun.lamp', at: { x: S.carried.x, y: S.carried.y - 60 } }); } }
   }
   /** how far tree `i`'s bough goes */
   private readonly boughs = new Map<number, { x0: number; x1: number } | null>();
@@ -164,7 +164,7 @@ export class SunPiece implements StagePiece {
   private bough(host: PieceHost, i: number): { x0: number; x1: number } | null { if (!this.boughs.has(i)) { const t = this.sun.row.trees[i], q = host.platforms.find((f) => !this.laid.ids.includes(f.id) && Math.abs(f.y - t.y) < 4 && f.x <= t.x && f.x + f.width >= t.x); let x1 = q ? q.x + q.width : 0; /* (and the floor that goes on from its end: far into the hollow trunk he had not arrived, and no quiet came) */ if (q) for (let more = true; more; ) { const n = host.platforms.find((f) => !this.laid.ids.includes(f.id) && Math.abs(f.y - q.y) < 4 && f.x <= x1 + 1 && f.x + f.width > x1 + 1); more = !!n; if (n) x1 = n.x + n.width; } this.boughs.set(i, q ? { x0: q.x, x1 } : null); } return this.boughs.get(i)!; }
   private backOn = 0; private tryFrom = -1; private thrownFrom = -1;
   /** he missed the throw once more at this tree: after three times Dot says how (at the lesson its own count does) */
-  private missed(host: PieceHost): void { const S = this.sun, t = S.row.trees[S.tree]; if (this.tryFrom < 0 || t.throws) return; this.tryFrom = -1; this.say('missed', host); if (++S.missed === THROW_LINE.after) host.help?.(THROW_LINE.text, { key: `sun.throw.${S.tree}`, at: { x: t.x, y: this.floor - 150 } }); }
+  private missed(host: PieceHost): void { const S = this.sun, t = S.row.trees[S.tree]; if (this.tryFrom < 0 || t.throws) return; this.tryFrom = -1; this.say('missed', host); if (++S.missed === THROW_LINE.after) host.help?.(THROW_LINE.text, { key: `struggle:lost:sun.throw.${S.tree}`, at: { x: t.x, y: this.floor - 150 } }); }
   /** the leaf that threw him, and when (host.t): it springs up after him */
   private sprung = { leaf: -1, t: -9, x: 0, y: 0 };
   private back(): void { this.sun.again(); this.stood = -1; this.floors(); }

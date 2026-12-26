@@ -11,9 +11,18 @@
   .clr-scrim > .clr-card.clr-won .clr-hero::before { width: 100px; height: 100px; margin-left: -50px; }
   .clr-scrim > .clr-card.clr-won .clr-main { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.65fr); column-gap: 10px; row-gap: 6px; align-items: center; }
   .clr-scrim > .clr-card.clr-won .clr-main > * { grid-column: 1 / -1; }
-  .clr-scrim > .clr-card.clr-won .clr-main > :first-child { grid-column: 1; }
-  .clr-scrim > .clr-card.clr-won .clr-main > .clr-praise { grid-column: 2; align-items: flex-start; text-align: left; margin: 0; }
+  /* (the row of stars and medals begins at its left edge: with several medals it is wider than its column, and in the middle it slid under Dot) */
+  .clr-scrim > .clr-card.clr-won .clr-main > :first-child { grid-column: 1; align-items: flex-start; }
+  .clr-scrim > .clr-card.clr-won .clr-starrow { justify-content: flex-start; }
+  /* (five or six medals at once: the words "New medals" give them their room, and the praise keeps its own) */
+  .clr-scrim > .clr-card.clr-won .clr-medals:has(> :nth-child(6)) .clr-medals-k { display: none; }
+  .clr-scrim > .clr-card.clr-won .clr-main > .clr-praise { grid-column: 2; align-items: flex-end; text-align: right; margin: 0; }
   .clr-scrim > .clr-card.clr-won .clr-praise b { font-size: 19px; }
+  /* (at the end of the row, clear of the medals beside the stars; a line of two halves, 8-4, one under the other) */
+  .clr-scrim > .clr-card.clr-won .clr-main > .clr-praise.both { flex-direction: column; align-items: flex-end; text-align: right; gap: 1px; }
+  .clr-scrim > .clr-card.clr-won .clr-praise.both b, .clr-scrim > .clr-card.clr-won .clr-praise.both span { font-size: 16px; line-height: 1.12; }
+  /* (Dot at his other hand, looking his way: on this card the stars begin right beside him, and she sat on the first of them; tools/perf/clipcheck.mjs `dotOff`) */
+  .clr-scrim > .clr-card.clr-won .clr-dot { right: auto; left: 0; scale: -1 1; }
   .clr-scrim > .clr-card.clr-won .clr-stars svg { width: 28px; height: 28px; }
   .clr-scrim > .clr-card.clr-won .clr-stars svg:nth-child(2) { width: 36px; height: 36px; }
   .clr-scrim > .clr-card.clr-won .clr-chips { margin: 0; }

@@ -26,7 +26,7 @@ export interface NightTreeLaid { row: NightTreeRow; ids: number[]; /** one petal
 type Put = (p: { x: number; y: number; width: number; height: number }) => number;
 export const layNightTree = (r: NightTreeRow, put: Put, petal: (x: number, y: number) => number): NightTreeLaid => ({ row: r, ids: r.boughs.map((b) => put({ x: r.x + b.x0, y: boughY(r, b.up), width: b.x1 - b.x0, height: TREE.thick })), petals: r.beasts.map((_, i) => petal(r.x + 130 + i * 56, r.floor - 40)) /* (till one is in bed, not there: Collectible.hidden; a place each, for the level check) */, ...(r.via ? { via: layTiptoe(r.via, put) } : {}), ...(r.next ? { next: layNightTree(r.next, put, petal) } : {}) });
 /** a petal hops out of the hollow as somebody is in bed: so far along the bough, so high (px), in so long (s), and lies so high over it */
-const PETAL = { far: 96, high: 56, t: 0.7, lies: 30 } as const;
+export const PETAL = { far: 96, high: 56, t: 0.7, lies: 30 } as const;
 /** he has come to a tree: this long after it (s) */
 const COMES = 1.2;
 /** he has slept so long: that is the end (s) */
@@ -216,6 +216,10 @@ export class NightTreePiece implements StagePiece {
   guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) { const r = this.tree.r, n = r.nest; if (!this.doors && n) { const x = r.x + n.x, y = boughY(r, n.up); out.push({ x0: x - 44, y0: y - 100, x1: x + 44, y1: y + 10 }); } }
   /** she sits over his bed */
   dotOut(): boolean { return this.dot >= 0; }
+  /** to and fro is how it is played, and the tree itself helps who gets nowhere: no "Try over here." that points out into the sky (played, 12-26) */
+  readonly helps = true;
+  /** all in bed, and his own hollow is lit (or he is by the doors already) */
+  lettingOut(): boolean { return !!this.doors || this.tree.calm >= 0; }
   /** he sleeps, a while of nothing but that: the level is over (a stage that ends by itself) */
   ends(): boolean { const T = this.tree; return !T.r.next && !T.r.again && T.him.bed > SLEPT; }
   holdsHim() { return !!this.fresh?.holds() || !!this.doors?.holdsHim(); }
