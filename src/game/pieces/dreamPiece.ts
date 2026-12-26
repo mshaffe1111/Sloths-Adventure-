@@ -75,6 +75,9 @@ export class DreamPiece implements StagePiece {
   /** the last dream is still to be dreamed: there is no door before it (a thin line), and its flower takes whoever comes by it, running or not: the giant is never missed (the lead, 12-24) */
   private owed(): boolean { return !!this.row.hill && !this.woke; }
   private woke = false;
+  /** how often he has woken, and when last (s): so many more stars are out (pictures/dreamArt.ts STARS) */
+  private wakings = 0;
+  private wokeAt = -9;
   /** where this flower leads from here */
   private to(i: number): World { return this.world !== 'awake' ? 'awake' : this.row.blooms[i].beetle ? 'hill' : 'dream'; }
   /** the boughs of a world */
@@ -257,6 +260,7 @@ export class DreamPiece implements StagePiece {
     if (to === 'dream') { this.gone.clear(); const f = this.at; if (this.eats !== null && !(f!.step && (q.decoy || q.x < f!.x))) { this.gone.add(this.eats); this.eats = null; } } /* (eaten, for the next dream; by the one after it has grown again: there is always a way on. And at one that makes it his step it is still, if he falls asleep before he is past it) */ this.scent = null;
     // (it follows him in every dream: from however far. What he has walked since he woke it has slept through; it comes in from behind, over the edge of the picture)
     const l = this.tapir; if (to === 'dream' && l && this.met && Math.hypot(l.x - q.x, l.y - q.y) > TAPIR.lost) Object.assign(l, { x: q.x - Math.sign(q.x - l.x || 1) * TAPIR.comes, y: q.y + 200 });
+    if (to === 'awake') { this.wakings++; this.wokeAt = host.t; }
     this.set(host, to);
     this.hangs = null; this.off = 0; this.doors++; this.free = 0.7; this.spent = i; this.stood = null; this.ups = 0;
     this.wash = 0.001; this.from = { x: q.x, y: q.y };
@@ -451,7 +455,7 @@ export class DreamPiece implements StagePiece {
   private roof(all: readonly Bough[], x: number, y: number, top: number): number { return all.reduce((m, o) => (o[3] !== undefined && x > o[0] && x < o[0] + o[2] && o[1] + o[3] < y ? Math.max(m, o[1] + o[3] - 6) : m), top - 30); }
   private inPaint(c: Ctx, host: PieceHost, w: 'awake' | 'dream') {
     const v = host.view, r = this.row, seen = (q: Bough) => q[0] < v.x + v.w + 80 && q[0] + q[2] > v.x - 80 && q[1] < v.y + v.h + 80 && q[1] + (q[3] ?? 90) > v.y - 60, O = w === 'awake' ? 'dream' : 'awake', all = [...r.both, ...r[w]];
-    art.sky(c, v, host.t, w, r.mist);
+    art.sky(c, v, host.t, w, r.mist, this.wakings, host.t - this.wokeAt);
     for (const q of r.trunks ?? []) art.tree(c, v, q, w);
     if (w === 'dream') art.cloudBefore(c, v, host.t);
     for (const q of all) if (q[3] !== undefined && seen(q)) art.thick(c, v, q, all, w);

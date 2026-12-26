@@ -62,7 +62,7 @@ type Part = keyof PaintedSet;
 const PARTS: Part[] = ['far', 'mid', 'near', 'sky', 'midup'];
 
 /** (ENG-LIGHT) sets with a far country and a sky of their own, and the trees and near strip of these: a climb's (w5LightRow.ts RISE), and 5-6's tea hour */
-export const TREES_OF: Partial<Record<string, string>> = { w5high1: 'w5twi1', w5high2: 'w5night', w5tea: 'w5dusk2' };
+export const TREES_OF: Partial<Record<string, string>> = { w5high1: 'w5twi1', w5high2: 'w5night', w5tea: 'w5dusk2', w8rise: 'w8night' };
 
 /** one place, later (hourRow.ts): the trees and near bank of `trees`, under the far strip and sky of `sky` */
 export const lateStem = (trees: string, sky: string): string => `${trees}>${sky}`;
