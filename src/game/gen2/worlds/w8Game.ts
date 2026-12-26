@@ -13,7 +13,7 @@ import { W8_ROOM_SECTIONS, W8R_STAGE, w8RoomsFor } from './w8Rooms.ts';
 import { W8_SECTIONS, W8_STAGE_ONLY } from './w8Sections.ts';
 import { W8_SWING_SECTIONS } from './w8Swing.ts';
 
-/** the stages of World 8 the game builds with gen2 (8-4 Lantern Run is the world's special, hand-built: w8Lantern.ts, Matt's pick;
+/** the stages of World 8 the game builds with gen2 (8-4 is laid by hand: direct/level84.ts;
  *  8-7 The Tallest Tree is an ascent, hand-built; 8-10 is the guardian's lair) */
 export const W8_GAME_STAGES = ['8-1', '8-2', '8-3', '8-5', '8-6', '8-8', '8-9'] as const;
 

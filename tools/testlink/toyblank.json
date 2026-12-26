@@ -12,6 +12,10 @@
     "backdrops/w7-mid.webp",
     "backdrops/w7-near.webp",
     "backdrops/w7-sky.webp",
+    "backdrops/w8gray-far.webp",
+    "backdrops/w8gray-mid.webp",
+    "backdrops/w8gray-near.webp",
+    "backdrops/w8gray-sky.webp",
     "ground/w7.webp",
     "kits/w7.webp",
     "props/gates/w7.webp",
@@ -24,7 +28,6 @@
    "the engine asks for it on every stage; a gray toy has none of it": [
     "bosses/boss-fx.webp",
     "flora/flowers-atlas.webp",
-    "flora/leaves-atlas.webp",
     "flora/plants-atlas.webp",
     "props/stage-art.webp",
     "proto/props-atlas.webp"

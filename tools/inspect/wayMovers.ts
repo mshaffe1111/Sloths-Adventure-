@@ -71,6 +71,9 @@ const OF: Record<string, (q: never, p: Him, dir: number, on: number) => Stir> = 
     if ((q.over ?? 0) > 0) return 'watch'; const w = q.wood; if (w.words.some((k) => !k.dot && !k.low && k.t < STIRS.now)) return 'deed';
     return w.ride || w.kids.some((k) => k.mode === 'comes' && Math.abs(k.x - p.x) < STIRS.near) || w.moths.some((m) => (m.at === 'feelers' || m.at === 'flies') && Math.abs(m.x - p.x) < STIRS.near) ? 'watch' : null;
   },
+  // the last sun (sunLeaves.ts LastSun): it asks him to stand still in it, thumb off, till it goes: that is the deed, as it is under the giant's sentence; then the star comes and the first leaf is opened for
+  // him: on its way because he stood there (ENG-W5T). Walking up to it, or standing beside it, is nothing
+  sun: (q: { sun: { last?: { stood: number; out: number; at: number } } }) => { const l = q.sun.last; return !l ? null : l.out < 0 ? (l.stood > 0 ? 'deed' : null) : l.at < 0 ? 'watch' : null; },
   // a carving, before it begins for him and after it is done
   picture: (q: { run?: unknown }) => (q.run ? 'watch' : null),
 };

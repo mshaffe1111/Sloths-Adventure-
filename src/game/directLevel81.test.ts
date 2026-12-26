@@ -6,7 +6,7 @@ import { getStageClue } from '../components/stageClue.ts';
 import { setDifficulty } from './difficulty.ts';
 import { sunPaintLayout } from './direct/sunHarness.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
-import { LEVEL_81 } from './direct/level81.ts';
+import { LEVEL_81, WALK_81 } from './direct/level81.ts';
 import type { SunPiece } from './pieces/sunPiece.ts';
 import { RealPlay } from './realPlay.ts';
 import type { StageStats } from './badges.ts';
@@ -21,7 +21,7 @@ const open = (s: (typeof BOTH)[number]) => { setDifficulty(s); const r = new Rea
 test('the game plays the painted one under its own number, on both settings: no gray, no animals, no clock, nothing counted', () => {
   assert.equal(DIRECT_LEVELS['8-1'], LEVEL_81);
   for (const s of BOTH) {
-    assert.deepEqual(LEVEL_81.layouts[0][s], { ...sunPaintLayout(s), lean: true }); const { e, P } = open(s), st = e.currentStage;
+    const L = LEVEL_81.layouts[0][s]; assert.deepEqual({ ...L, beats: L.beats.map(({ says: _says, ...b }) => b) }, { ...sunPaintLayout(s), lean: true }); const { e, P } = open(s), st = e.currentStage;
     assert.ok(P && P.ownAir, 'its piece, and in paint'); assert.equal(st.gray, undefined); assert.equal(st.enemies.length, 0); assert.deepEqual(st.collectibles.map((q) => q.type), ['exit_totem']); assert.equal(st.config.timeLimit, 0); assert.equal(st.config.objectiveType, 'sprint');
   }
   assert.equal(stageBackdropStem('8-1'), 'w8sunset', 'it begins in the last light');
@@ -37,8 +37,13 @@ test('the shrine ends it, and the third star is for standing by the leaf somebod
   const past = end(false), was = end(true); assert.equal(past.stars, 2); assert.equal(was.stars, 3);
   const said = getStageClue('8-1', 2), usual = getStageClue('8-1', 3); assert.notEqual(said.text, usual.text); assert.equal(said.text, "Somebody tied a leaf open, up high. I'd love to know who.", 'the lead\'s words, 12-25: curious, never cross'); assert.equal(getStageClue('8-2', 2), getStageClue('8-2', 3), 'a level with no such line keeps its clue');
 });
-test('its words: Pokey says one line on the way, halfway; nothing hurts him there, so nobody says he is hurt', () => {
-  assert.ok(waysideApplies({ worldIndex: 8, miniIndex: 1 })); const l = stageLine(8, 1)!; assert.equal(l.who, 'Pokey'); assert.equal(l.at, 'half'); assert.ok(hurtLine(8, 1), 'the world has such lines');
+test('its words: Pokey says one line on the way, his own, on the long bough before the first great trunk; none of the wayside\'s; nothing hurts him there, so nobody says he is hurt', () => {
+  assert.ok(waysideApplies({ worldIndex: 8, miniIndex: 1 })); assert.equal(stageLine(8, 1), undefined); assert.ok(hurtLine(8, 1), 'the world has such lines');
+  assert.equal(WALK_81, "I'm not running. This is walking, with a reason.");
+  for (const s of BOTH) {
+    const b = LEVEL_81.layouts[0][s].beats[0], T = b.sun!.trees, says = b.says!; assert.equal(says.length, 1); const q = says[0]; assert.deepEqual([q.text, q.story], [WALK_81, 'Pokey']);
+    const on = b.floors!.find((f) => q.x > f.x0 && q.x < f.x1 && T.some((t) => t.trunk && t.vine && t.y === f.y && t.x < f.x1 && t.x > f.x0))!; assert.ok(on && on.x1 - q.x > 550, 'a run and a breath of bough after it'); assert.ok(q.passX! > on.x1);
+  }
 });
 test('nothing in it can take a heart, on either setting: he falls at every tree of it, and in the way out, with nothing to keep him from harm, and is back near where he was', () => {
   for (const s of BOTH) {

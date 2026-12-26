@@ -128,6 +128,10 @@ def gaps(wood):
 def mid(wood):
     a = np.array(tint(gaps(wood), (44, 47, 68), (194, 200, 209), .84)).astype(float); k = .30 * np.clip(1 - np.abs(np.arange(H) / H - .76) / .17, 0, 1)[:, None, None]; a[..., :3] += (MIST - a[..., :3]) * k; return to(a)
 
+def low(im, over=230):
+    """its lowest rows go down softly into one even dark: under them the game goes on in the last row's colour, and in a hole a level line stood where the leaves ended (the lead, 12-26)"""
+    a = np.array(im).astype(float); flat = a[-1, :, :3].mean(axis=0) * .9; h = a.shape[0]; k = np.clip((np.arange(h) - (h - over)) / (over - 6), 0, 1); k = (k * k * (3 - 2 * k))[:, None, None]; a[..., :3] += (flat - a[..., :3]) * k; return to(a)
+
 if __name__ == '__main__':
     out, stem = sys.argv[1], (sys.argv[2:] + ['w8gray'])[0]; os.makedirs(out, exist_ok=True); w = crowned()
-    for n, im in (('far', far(w)), ('sky', sky()), ('mid', mid(w)), ('near', tint(load('near'), (24, 26, 38), (214, 218, 214), .7))): im.save(f'{out}/{stem}-{n}.webp', quality=84, method=5); print(n, im.size, os.path.getsize(f'{out}/{stem}-{n}.webp') // 1024, 'KB')
+    for n, im in (('far', far(w)), ('sky', sky()), ('mid', mid(w)), ('near', low(tint(load('near'), (24, 26, 38), (214, 218, 214), .7)))): im.save(f'{out}/{stem}-{n}.webp', quality=84, method=5); print(n, im.size, os.path.getsize(f'{out}/{stem}-{n}.webp') // 1024, 'KB')

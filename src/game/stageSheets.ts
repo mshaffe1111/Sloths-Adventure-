@@ -229,7 +229,7 @@ export function stageSheets(cfg: Pick<LevelConfig, 'id' | 'worldIndex' | 'object
   }
   if (built && w >= 2 && w <= 5) out.push(`w${w}-props`);
   // (Worlds 1, 2 and 5 on their built stages, and Worlds 8-10 on every stage: the dressing sets' sheet, artDress.ts dressSets)
-  if (((built && !direct && (w === 1 || w === 2 || w === 5)) || w >= 8) && cfg.objectiveType !== 'boss_lair') out.push('dress');
+  if (((built && !direct && (w === 1 || w === 2 || w === 5)) || (w >= 8 && !direct)) && cfg.objectiveType !== 'boss_lair') out.push('dress');
   // (Worlds 8-10: the pieces set into their banks' faces, w810FaceArt.ts)
   if (w >= 8 && cfg.objectiveType !== 'boss_lair' && !hasSkin(cfg.id)) out.push('faces810');
   // (World 8's fungus steps and knot perches: 8-2's and 8-5's steps, 8-3's perches)

@@ -12,7 +12,7 @@ import { generateStage } from './stageGenerator.ts';
 import type { StagePiece } from './stagePiece.types.ts';
 
 for (const s of ['normal', 'easy'] as const) test(`${s}: the level is the painted one, whole, with no gray left and nobody of the old climb in it`, () => {
-  const st = generateStage(levelConfig('8-7'), s); assert.equal(st.gray, undefined); assert.ok(st.sleepwalk?.painted && st.sleepwalk.ground?.up?.painted); assert.equal(st.enemies.length, 0); assert.equal(st.collectibles.length, 0);
+  const st = generateStage(levelConfig('8-7'), s); assert.equal(st.gray, undefined); assert.ok(st.sleepwalk?.painted && st.sleepwalk.ground?.up?.painted); assert.equal(st.enemies.length, 0); assert.ok(st.collectibles.every((q) => q.type === 'flower'), 'petals, and nothing else to pick up'); assert.equal(st.collectibles.length, 13);
   assert.deepEqual(JSON.parse(JSON.stringify(LEVEL_87.layouts[0][s])), JSON.parse(JSON.stringify({ ...sleepPainted('level', s), lean: true }))); // (`lean`: all of World 8, world8.ts)
 });
 test('no door is asked for and nothing is counted: it ends by itself, and its card says what he is here for', () => {

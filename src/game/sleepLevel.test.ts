@@ -54,6 +54,40 @@ test('the liana hangs clear in front of the bough he comes from, in gray and in 
   }
   assert.ok(near >= 5 && far >= 5, `${near} ${far}`);
 });
+test('on the way out a thumb held right takes him over every gap after a moment, with nobody near; with one of them near he stays lying, and so he does on the way home', () => {
+  const at = (g: { x0: number; x1: number; y: number }, dir: 1 | -1, near: boolean) => {
+    const { t, q } = level(), L = q.land_; Object.assign(t.p, { x: dir > 0 ? g.x0 - 80 : g.x1 + 80, y: g.y, vx: 0, vy: 0, climbing: false }); for (let k = 0; k < 6; k++) t.frame({}); L.walkers.forEach((w, i) => { if (near && !i) { L.of[i].found = L.of[i].fooled = true; Object.assign(w, { how: 'waits', t: 0, x: g.x1 + 20, y: g.y, dir: -1 }); } });
+    let lay = 0; for (let k = 0; k < 75; k++) { t.frame(dir > 0 ? { right: true } : { left: true }); if (q.run.hangs) lay++; } return { lay: lay / 30, x: t.p.x, hangs: !!q.run.hangs };
+  };
+  const G = level().q.land_.row.gaps; for (const g of G.slice(0, 3)) { const o = at(g, 1, false); assert.ok(o.lay > 0.7 && o.lay < 1.1, `${g.x0}: he lay ${o.lay} s`); assert.ok(o.x > g.x1 + 60, `${g.x0}: ${o.x}`); }
+  assert.ok(at(G[0], 1, true).hangs, 'one near him'); assert.ok(at(G[1], -1, false).hangs, 'homeward');
+});
+test('a petal comes down on to him in a gap once everybody he has found is over it: never on the way out, never while one of them is on him or still to come, and he has it without moving', () => {
+  type Item = { type: string; x: number; y: number; hidden?: boolean; collected: boolean }; const { t, q } = level(), L = q.land_, k = 2, g = L.row.gaps[k], all = (t.e as unknown as { collectibles: Item[] }).collectibles, mid = (g.x0 + g.x1) / 2, own = all.find((c) => c.type === 'flower' && c.x === mid && Math.abs(c.y - g.y) < 40)!;
+  assert.ok(own.hidden); Object.assign(t.p, { x: mid, y: g.y - 12, vx: 0, vy: 60, grounded: false, climbing: false }); for (let i = 0; i < 60; i++) t.frame({}); assert.equal(q.run.hangs?.gap, k); assert.ok(own.hidden && !own.collected, 'on the way out');
+  for (const [i, x] of [[0, g.x1 + 60], [1, g.x1 + 100], [2, g.x1 + 260]] as const) { L.of[i].found = L.of[i].fooled = true; Object.assign(L.walkers[i], { how: 'walks', t: 0, x, y: g.y, dir: -1, back: { x: g.x1 + 14, y: g.y, dir: -1 } }); }
+  const his = () => L.walkers.slice(0, 3), over = () => his().every((w) => w.x < g.x0); let came = -1, near = 0, had = 0; for (let i = 0; i < 360 && !own.collected; i++) { t.frame({}); if (came < 0 && !own.hidden) { came = i; assert.ok(his().filter((w) => w.x >= g.x0).length <= 1 && his().every((w) => w.x < mid), his().map((w) => `${w.how}${Math.round(w.x)}`).join(' ')); } if (!over()) { assert.ok(!own.collected); near = i; } if (own.collected) had = i; }
+  assert.ok(came > 0 && own.collected, `came ${came}`); assert.ok(had - near <= 6, `he has it as the last one steps off him: ${had - near} frames later`); assert.equal(q.run.hangs?.gap, k, 'he has not moved'); assert.equal(all.filter((c) => c.type === 'flower' && c.hidden).length, 5, 'and no other came');
+});
+test('a second flick up to 1.25 s after the one that brought him (Easy; Normal 0.7) drops nobody, up or leaning to a side; a later one lets go; and with nobody on him he is out at once, however soon', () => {
+  const play = (easy: boolean, after: number, lean: 0 | 1 | -1, walker: boolean) => {
+    const t = chairToy(SLEEP_TOY, (s) => sleepLayout('level', s), easy ? 'easy' : 'normal'), q = (t.e as unknown as { pieces: Piece[] }).pieces.find((z) => z.kind === 'sleepwalk')!, L = q.land_, g = L.row.gaps[2]; t.frame({}); Object.assign(t.p, { x: g.x0 - 60, y: g.y, vx: 0, vy: 0, climbing: false }); for (let k = 0; k < 8; k++) t.frame({});
+    let k = 0; for (; k < 60 && !L.hangs; k++) t.frame({ right: true, press: k === 0, jump: k < 4 }); assert.ok(L.hangs, 'his flick brings him into the gap'); if (walker) { L.of[0].found = L.of[0].fooled = true; Object.assign(L.walkers[0], { how: 'walks', t: 0, x: g.x1 + 4, y: g.y, dir: -1, back: { x: g.x1 + 14, y: g.y, dir: -1 } }); }
+    for (; k < after * 30; k++) { t.frame({}); const w = L.walkers[0]; if (walker && w.x < g.x1 - 40) w.x = g.x1 - 40; /* (she is always on him, not half over) */ } const keys = lean > 0 ? { right: true } : lean < 0 ? { left: true } : {}; let out = -1; for (let i = 0; i < 24; i++) { const w = L.walkers[0]; if (walker && L.hangs && w.x < g.x1 - 40) w.x = g.x1 - 40; t.frame(i < 5 ? { ...keys, press: i === 0, jump: true } : {}); if (out < 0 && !L.hangs) out = i; }
+    return { out, fell: L.log.filter((e) => e.what === 'falls').length };
+  };
+  for (const lean of [0, 1, -1] as const) {
+    for (const s of [0.85, 1, 1.15, 1.25]) assert.deepEqual(play(true, s, lean, true), { out: -1, fell: 0 }, `Easy, ${s} s after, lean ${lean}`); assert.deepEqual(play(false, 0.7, lean, true), { out: -1, fell: 0 }, `Normal, lean ${lean}`);
+    assert.ok(play(true, 1.7, lean, true).out >= 0, `Easy, late, lean ${lean}`); assert.ok(play(false, 1.2, lean, true).out >= 0, `Normal, late, lean ${lean}`); for (const easy of [true, false]) { const { out } = play(easy, 0.9, lean, false); assert.ok(out >= 0 && out <= 4, `nobody on him, lean ${lean}: ${out}`); }
+  }
+});
+test('who springs off as the petal comes down on him has it; and it is not left hanging in the gap', () => {
+  type Item = { type: string; x: number; y: number; hidden?: boolean; collected: boolean }; for (const wait of [1, 4, 8, 12]) {
+    const { t, q } = level(), L = q.land_, k = 2, g = L.row.gaps[k], mid = (g.x0 + g.x1) / 2, own = (t.e as unknown as { collectibles: Item[] }).collectibles.find((c) => c.type === 'flower' && c.x === mid && Math.abs(c.y - g.y) < 40)!; Object.assign(t.p, { x: mid, y: g.y - 12, vx: 0, vy: 60, grounded: false, climbing: false }); for (let i = 0; i < 60; i++) t.frame({});
+    L.of[0].found = L.of[0].fooled = true; Object.assign(L.walkers[0], { how: 'walks', t: 0, x: g.x1 + 40, y: g.y, dir: -1, back: { x: g.x1 + 14, y: g.y, dir: -1 } }); let i = 0; for (; i < 200 && own.hidden; i++) t.frame({}); assert.ok(!own.hidden); for (let n = 0; n < wait; n++) t.frame({}); if (own.collected) continue;
+    for (let n = 0; n < 6; n++) t.frame({ press: n === 0, jump: true }); assert.equal(q.run.hangs, null, `${wait} frames on: he is off`); assert.ok(own.collected, `${wait} frames on: he has it`); assert.equal(L.log.filter((e) => e.what === 'falls').length, 0);
+  }
+});
 test('he goes up with five: she asks, once; he may go out again, and whom he finds then she counts; the bed waits for the others', () => {
   const { t, q, wait } = level(), L = q.land_, h = L.row.ground!.home, put = (x: number, y = h.y) => Object.assign(t.p, { x, y, vx: 0, vy: 0, climbing: false }); put(h.x + 120); wait(0.3); assert.equal(q.run, L);
   L.walkers.forEach((w, i) => { if (i < 5) { L.of[i].found = L.of[i].fooled = true; Object.assign(w, { how: 'home', t: 0, x: h.x + GROUND.heap * i, y: h.y }); } }); wait(0.5); const g = q.tree.run.row.gaps[1], x = (g.x0 + g.x1) / 2; put(x); wait(0.5); assert.equal(q.tree.n, 5);

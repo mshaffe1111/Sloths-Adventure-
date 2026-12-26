@@ -20,8 +20,9 @@ export class PartSheet {
     trackAtlas(img, this.url, () => { this.there = true; for (const n of Object.keys(this.parts)) this.cut(n); }, () => { this.im = null; }, () => { this.im = null; this.there = false; this.cuts.clear(); });
     return this.there;
   }
+  /** (nothing is cut before the picture is in: a part asked for in the first frames would be cut out of nothing and kept so, 8-4's jar, 12-25) */
   cut(n: string): HTMLCanvasElement | null {
-    const had = this.cuts.get(n); if ((had && !canvasLost(had, this.name)) || !this.im) return had ?? null;
+    const had = this.cuts.get(n); if ((had && !canvasLost(had, this.name)) || !this.im || !this.there) return had ?? null;
     const p = this.parts[n], c = document.createElement('canvas'); c.width = p[2]; c.height = p[3]; c.getContext('2d')?.drawImage(this.im, p[0], p[1], p[2], p[3], 0, 0, p[2], p[3]); this.cuts.set(n, c); return c;
   }
   /** a part with its own (0, 0) at (x, y) */

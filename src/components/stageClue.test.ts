@@ -24,3 +24,11 @@ test("8-1's and 8-6's cards are true: nobody woke up is said to him who woke nob
   assert.equal(getStageClue('8-6').title, 'Nobody Woke Up');
   for (const n of [1, 2]) { assert.ok(!/nobody woke/i.test(getStageClue('8-6', n).text)); for (const id of Object.keys(STAGE_CLUES)) if (id !== '8-6' && id !== '8-1') assert.equal(getStageClue(id, n), getStageClue(id), id); }
 });
+
+test("a clue's own picture (8-4's jar) is the part of the sheet it says, and the sheet is as large as it says", async () => {
+  const { readFileSync } = await import('node:fs'), pics = Object.entries(STAGE_CLUES).filter(([, c]) => c.pic); assert.deepEqual(pics.map(([id]) => id), ['8-4']);
+  for (const [id, c] of pics) {
+    const b = readFileSync(new URL(c.pic!.url)), at = b.indexOf('VP8X'); assert.ok(at > 0, id); assert.deepEqual([1 + b.readUIntLE(at + 12, 3), 1 + b.readUIntLE(at + 15, 3)], [...c.pic!.size], id);
+  }
+  assert.deepEqual([...STAGE_CLUES['8-4'].pic!.part], (JSON.parse(readFileSync(new URL('../assets/w8/home.json', import.meta.url), 'utf8')) as Record<string, number[]>).jarBig.slice(0, 4));
+});

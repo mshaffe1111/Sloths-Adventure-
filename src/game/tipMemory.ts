@@ -71,6 +71,12 @@ export function unsend(stageId: string, id: string): void {
   }
 }
 
+/** a line (in the engine's words) was taken away before it was ever shown (GuideQueue.over): the tips it carried may be sent again */
+export function unsendLine(text: string): void {
+  for (const { stageId, id } of byText.get(text) ?? []) sent.get(stageId)?.delete(id);
+  byText.delete(text);
+}
+
 /** write a tip down as heard straight away (a tip with no line: the engine's own memory of a moment) */
 export function keep(stageId: string, id: string): void {
   try {

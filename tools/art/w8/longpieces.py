@@ -1,8 +1,10 @@
 """8-9's two long pieces ($0), out of ART-W6's burrow (src/assets/w8/slate-burrow.webp): the trunk too high for two hops (the same opening at its foot, the wood between it and the mossy top longer), and the
 long log on the road (the opening alone, its moss the log's back, drawn out between its two ends). Two dots are one px of the world.
-     python3 tools/art/w8/longpieces.py   -> src/assets/w8/slate-trunk.webp (190 wide, 425 high), slate-log.webp (470 wide, 95 high), slate-root.webp (a root over a hole of 310, too thin for him; the little ones run on it)"""
+     python3 tools/art/w8/longpieces.py   -> src/assets/w8/slate-trunk.webp (190 wide, 425 high), slate-log.webp (470 wide, 95 high)
+(slate-root.webp, the root over the hole too wide for him: ART-W6's, reference/art/w8-pit/across.py)"""
 import numpy as np; from PIL import Image
 B = Image.open('src/assets/w8/slate-burrow.webp').convert('RGBA'); W, H = B.size; A = np.asarray(B).astype(float)
+for y in range(10): A[y, A[y, :, :3].mean(-1) < 60, 3] = 0 # (a black line over the moss, left of the cutting)
 def fade(parts, axis, n):
     """one after another, each melting into the next over n dots (premultiplied, so no dark seam)"""
     pre = lambda q: np.dstack([q[..., :3] * q[..., 3:] / 255, q[..., 3:]]); out = pre(parts[0])
@@ -36,20 +38,3 @@ for x, r in ((70, (292, 372)), (250, (84, 236)), (520, (196, 236)), (more - 90, 
 over(mid, run(grass, more + 48), 380 - top); over(mid, run(moss, more + 48), 8)
 o = fade([low[:, :end + 24], mid, low[:, W - end - 24:]], 1, 48); o[:8] = 0
 im = Image.fromarray(size(o).astype(np.uint8)); im.save('src/assets/w8/slate-log.webp', quality=86, alpha_quality=90, method=6); print('log', im.size, 'road at', (400 - top) * k)
-# the root over the hole: the trunk's own bark laid on its side, bent and thinner in its middle, lit from above and inked like the trunk's edge; two side roots hang from it
-L, Hh = 2 * 356, 150; bark = np.asarray(U.crop((bb[0] + 30, 60, bb[0] + 150, 400)).rotate(90, expand=True).resize((L, 120), Image.LANCZOS)).astype(float); r = np.zeros((Hh, L, 4))
-def strand(path, half, tone=1.0):
-    """along path(x) -> y, half as thick as half(x)"""
-    for x in range(L):
-        h = half(x)
-        if h <= 0.6: continue
-        c = path(x)
-        for y in range(max(0, int(c - h - 2)), min(Hh, int(c + h + 3))):
-            d = (y - c) / h; a = np.clip((1 - abs(d)) * h + 0.5, 0, 1)
-            if a <= 0: continue
-            lit = np.interp(d, [-1, -0.55, 0.1, 1], [1.28, 1.2, 0.95, 0.6]) * tone; ink = np.clip(((1 - abs(d)) * h) / 2.6, 0.18, 1); q = bark[int(np.clip(60 + d * 34, 0, 119)), x, :3] * lit * ink
-            r[y, x, :3] = r[y, x, :3] * (1 - a) + q * a; r[y, x, 3] = max(r[y, x, 3], 255 * a)
-S = np.sin; main = lambda x: 40 + 7 * S(x / 88) + 3 * S(x / 31 + 1); thick = lambda x: 11.5 + 9 * (abs(x - L / 2) / (L / 2)) ** 2.2 + 1.2 * S(x / 23)
-for x0, long, deep in ((150, 88, 74), (452, -96, 82), (560, 54, 46)):
-    strand(lambda x: main(x0) + deep * np.clip((x - x0) / long, 0, 1) ** 1.5, lambda x: 7.5 * (1 - (x - x0) / long) ** 0.8 if 0 <= (x - x0) / long < 1 else 0, 0.82)
-strand(main, thick); save(r, 'root')
