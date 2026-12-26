@@ -899,6 +899,19 @@ export class GuideQueue {
     this.clear((l) => l.room === room, now, true);
   }
 
+  /** what is up and what waits, now */
+  lines(): GuideLine[] { return [...(this.cur ? [this.cur.line] : []), ...this.waiting.map((w) => w.line)]; }
+  /**
+   * These lines are over, for he is somewhere else (dotBehind.ts SetDown): as in leaveRoom, up it goes at once, read or not, and waiting it is never said. The level's own lines and an urgent one stay. One he never had
+   * the time to see is handed back (takeDropped, and here): its thing teaches it when he is by it again
+   */
+  over(those: readonly GuideLine[], now: number): GuideLine[] {
+    const gone = new Set(those.filter(general)), c = this.cur, unseen: GuideLine[] = []; if (!gone.size) return unseen;
+    for (const w of this.waiting) if (gone.has(w.line) && !this.saidAt.has(w.line.key)) unseen.push(w.line);
+    if (c && gone.has(c.line) && (now - c.startedAt < GUIDE.minShowMs || (this.seesScreen && !c.onScreen))) unseen.push(c.line);
+    this.dropped.push(...unseen); this.clear((l) => gone.has(l), now, true); return unseen;
+  }
+
   /** the lines the queue's own rules dropped before they were ever said (tick), since the last takeDropped */
   private dropped: GuideLine[] = [];
   /** take the lines dropped unseen since the last call (DotGuide: a lesson among them is handed back to the engine as untaught) */

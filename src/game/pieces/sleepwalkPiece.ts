@@ -5,16 +5,19 @@ import { PHYS } from '../physics.ts';
 import { GroundWalk, LIANA_WIDE, SMALL } from '../sleepGround.ts';
 import { CLIMB_CLEAR } from '../vineTop.ts';
 import { GRAB_REACH } from '../vinePair.ts';
-import { belly, BRIDGE, Sleepwalk, WALK, type Gap, type Walker } from '../sleepwalk.ts';
+import { belly, BRIDGE, giftAt, Sleepwalk, WALK, type Gap, type Walker } from '../sleepwalk.ts';
 import { bedOf, drawDotAsleep, drawFace, drawHammock, drawPale, drawCurled, drawYawn, drawNest, drawNestFront, drawTall, drawPond, drawSleeper, drawThing, drawTree, drawTrunk, loadSleepers, stepsOf, type Pose } from '../sleepArt.ts';
 import { drawDotFrame, flyFrame, warmDot } from '../dotSprite.ts';
 import { drawSpeech, speechBox } from '../speechArt.ts';
 import { stayAwake } from '../heroClips.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
+import type { Collectible } from '../types.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 
 /** he ran into a gap and his thumb still pushes on: so long he lies there all the same (s) */
 const HELD = 0.8;
+/** a petal for him under them: from so far over him (px), and so long on its way (s) */
+const GIFT = { from: 64, secs: 0.45 } as const;
 const FUR = '#a8794f', DARK = '#7b5537', PALE = '#e3c9a3', INK = '#2b2b30', TINT = ['#7fa0d8', '#e08a72', '#7dbb68', '#e0b94c', '#a986d0', '#5cb8bd', '#dd7fae'], /** a lullaby everybody knows: three little ones over him are its first line, the four its second; and with all of them in bed it plays to its end */ SONG = [4, 4, 7, 4, 7, 12, 11], END = [4, 4, 7, 4, 4, 7, 4, 7, 12, 11, 9, 9, 7], /** they walk into him, and into one another: up a chord */ BUMP = [-8, -5, 0, 4], BEAT = [0, 0.3, 0.6, 1.3, 1.6, 1.9, 2.6, 2.9, 3.2, 3.8, 4.4, 4.7, 5];
 type G = CanvasRenderingContext2D;
 /** nobody stirs for so long, and he is shown where (s) */
@@ -29,7 +32,7 @@ const dot = (c: G, x: number, y: number, r: number, f: string, ry = r) => { c.fi
 export class SleepwalkPiece implements StagePiece {
   readonly kind = 'sleepwalk'; readonly layers: readonly PieceLayer[]; /** to and fro is how it is played, and Dot says here what helps: never a second Dot with "Try over here." */ readonly helps = true as const;
   run: Sleepwalk; /** the way his thumb already pushed when he came into the gap (0: let go since); how fast he flies to the gap he is off to (px/s) */ private came = 0; private fly = 0; /** the way his thumb pushed when he flew off */ private flew = 0; /** he let go by a lean alone, with a gap a floor up on that side: a flick that comes later still takes him there (which gap he left, the way, since when, how many jumps he had left) */ private late?: { from: number; dir: number; t: number; left: number }; /** since when his thumb leans to one side, while he hangs (-1: it does not) */ private leans = -1; /** he stood on a floor the step before */ private stood = false; /** s into the lullaby, from when the last of them is in bed (-1: not yet) */ private sung = -1; /** how many stand against him, one behind the other */ private bumps = 0; /** which ways off a bridge he has gone once: till then the way he needs is shown */ private readonly done = { up: false, side: false, down: false, wall: false }; /** lights on their way from him to where he is needed: each flies straight there, wherever he goes meanwhile */ private lights: Array<{ x: number; y: number; tx: number; ty: number; t: number; secs: number }> = []; private spark = 0; /** notes yet to come */ private after: Array<{ t: number; semi: number }> = []; /** s till they mumble again */ private mumble = 0;
-  constructor(readonly root: Sleepwalk['row'], easy: boolean) { this.run = this.fresh(easy); this.layers = root.painted ? ['under', 'world', 'front', 'glow'] : ['world', 'front']; if (root.painted) { loadSleepers(); warmDot(); this.noStrands = this.evenLight = true; } }
+  constructor(readonly root: Sleepwalk['row'], easy: boolean, collectibles: readonly Collectible[] = []) { for (const row of [root, root.ground?.up]) for (const k of row?.gifts ?? []) { const at = giftAt(row!.gaps[k]), c = collectibles.find((q) => q.hidden && q.type === 'flower' && q.x === at.x && q.y === at.y); if (c) this.gifts.push({ c, up: row !== root, gap: k, y: at.y, t: -1 }); } this.run = this.fresh(easy); this.layers = root.painted ? ['under', 'world', 'front', 'glow'] : ['world', 'front']; if (root.painted) { loadSleepers(); warmDot(); this.noStrands = this.evenLight = true; } }
   /** where he is: Dot looks at him */ private himX = 0; private view: PieceHost['view'] | null = null; /** the night's dark edge would take the light off them where they climb, high up on an upright phone (StagePiece.evenLight) */ readonly evenLight?: true; /** his creeper is what hangs here, nothing else (the lead's law, 12-25: a strand that sways beside a climb reads as one) */ readonly noStrands?: true;
   /** its own paint, once the picture is in (sleepArt.ts); until then, and in the gray toy, the gray */
   private get painted(): boolean { return !!this.root.painted && loadSleepers(); }
@@ -111,7 +114,19 @@ export class SleepwalkPiece implements StagePiece {
     const y0 = at?.y ?? g.y, x0 = at?.x ?? x(g); if (at && to) v = Math.min(v, Math.sqrt(2 * PHYS.gravUp * Math.max(60, (v * v) / (2 * PHYS.gravUp) - (g.y - y0))));
     const high = (v * v) / (2 * PHYS.gravUp), t = to ? v / PHYS.gravUp + Math.sqrt((2 * Math.max(1, high - (y0 - to.y) + 10)) / PHYS.gravDown) : 0; this.fly = to ? (x(to) - x0) / t : 0; this.flew = dir; host.toss?.(v, to ? this.fly : dir * PHYS.maxRun);
   }
+  /** the petals that come down on to him (SleepRow.gifts): which half, which gap, where to, since when (s; -1: not yet) */
+  private readonly gifts: Array<{ c: Collectible; up: boolean; gap: number; y: number; t: number }> = [];
+  private give(dt: number, host: PieceHost) {
+    for (const g of this.gifts) {
+      if (g.c.collected) continue; const r = g.up ? this.tree?.run : this.land_;
+      if (g.t < 0) { if (r !== this.run || r?.hangs?.gap !== g.gap || !r.allOver(g.gap, true)) continue; g.t = 0; g.c.hidden = undefined; }
+      if (g.t < GIFT.secs) { g.t = Math.min(GIFT.secs, g.t + dt); const u = g.t / GIFT.secs; g.c.y = g.y - GIFT.from * (1 - u * (2 - u)); }
+      // (while he hangs the engine picks up nothing for him; is he gone before it is down, it hangs there as any petal does)
+      else if (r === this.run && r?.hangs?.gap === g.gap && r.allOver(g.gap)) { g.c.collected = true; host.petal?.(g.c.x, g.c.y); }
+    }
+  }
   step(dt: number, host: PieceHost) {
+    this.give(dt, host);
     const p = host.player; if (this.lies) this.lies.t += dt; this.still = host.steer || p.ducking || p.climbing || (!p.grounded && !this.run.hangs) || Math.abs(p.vx) > WALK.still ? 0 : this.still + dt;
     // (while they cross him he already sees where they go next)
     // (the whole width of the tree, and what is over him: that is where they go next)
@@ -458,4 +473,4 @@ export class SleepwalkPiece implements StagePiece {
     c.restore();
   }
 }
-export const SLEEPWALK_PIECE: PieceKind = { id: 'sleepwalk', start: (stage, host) => (stage.sleepwalk ? new SleepwalkPiece(stage.sleepwalk, host.easy) : null) };
+export const SLEEPWALK_PIECE: PieceKind = { id: 'sleepwalk', start: (stage, host) => (stage.sleepwalk ? new SleepwalkPiece(stage.sleepwalk, host.easy, stage.collectibles) : null) };

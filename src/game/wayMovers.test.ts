@@ -32,6 +32,10 @@ test('his friends coming after him, the head or the hand that carries him, a cha
   assert.deepEqual([now({ kind: 'picture', run: {} }), now({ kind: 'picture', run: null }), now({ kind: 'dugHall' })], ['watch', null, null]);
   assert.deepEqual([[], [{ what: 'click' }], [{ what: 'click' }, { what: 'stands' }]].map((log) => now({ kind: 'twoBodies', log })), [null, 'watch', null]);
 });
+test('the last sun (8-1): while he stands in it for it, that is the deed; the star and the first leaf on their way, he waits; walking up to it, the leaves after it, and a level that has none: nothing', () => {
+  const P = { x: 1000, y: 600, vx: 0, grounded: true }, on = (last?: { stood: number; out: number; at: number }) => stirs([{ kind: 'sun', sun: { last } }] as never, P, 0, -1, () => undefined);
+  assert.deepEqual([on({ stood: 0.3, out: -1, at: -1 }), on({ stood: 0.9, out: 1.2, at: -1 }), on({ stood: 0, out: -1, at: -1 }), on({ stood: 0.9, out: 4, at: 0 }), on()], ['deed', 'watch', null, null, null] as Stir[]);
+});
 test('the sleepwalkers: while one really walks over him he holds still for it; near him on its way, he waits for it; he hangs there with nobody on him, or one asleep on him, or far off: nothing; Dot in bed, it is over', () => {
   const W = (how: string, x = 1100, y = 600) => ({ how, x, y }), sleep = (hangs: boolean, over: object[], walkers: object[] = []) => ({ kind: 'sleepwalk', run: { hangs: hangs ? { gap: 0 } : null, over: () => over, walkers, done: false } });
   assert.deepEqual([now(sleep(true, [{}])), now(sleep(true, [])), now(sleep(true, [{ nap: true }])), now(sleep(false, []))], ['deed', null, null, null]);

@@ -100,6 +100,16 @@ export function layerMix(role: Role, s: MusicState): number {
 /** a part begins to go at `from` (MusicState.full), is gone at `to`, and so much of it stays */
 const THINS: Partial<Record<Role, readonly [from: number, to: number, left: number]>> = { perc: [1, 0.6, 0], stab: [1, 0.6, 0], counter: [0.85, 0.4, 0], color: [0.8, 0.3, 0], low: [0.6, 0.1, 0], bed: [0.5, 0, 0.3] };
 
+/**
+ * AS THE MUSIC THINS THE SOUNDS GO DOWN WITH IT (the lead, 12-26, on Matt's "the sound is too loud, especially the sound effects": 8-8's flag chime stood 6 dB over a tree that was nearly asleep): dB for every effect, and
+ * for a flag's chime, the loudest of them, all told. Measured whole at the game's own output (tools/audio/levelLoud.mjs): the music loses nothing down to 0.65, 4 dB at 0.3, 6 at 0.1. AT THE
+ * OUTPUT the sounds go about half as far and the chime as far as the music; what is asked for here is more, for the mixer's compressor gives most of it back (4.5 dB asked of the chime were 1.8 heard). A level whose music is whole (`full` 1, null or unset) is not touched
+ */
+export function soundsUnder(full: number | null | undefined): { all: number; chime: number } {
+  const lost = typeof full === 'number' ? 11 * Math.max(0, 0.65 - clamp01(full)) : 0;
+  return lost ? { all: -0.8 * lost, chime: -2.3 * lost } : { all: 0, chime: 0 };
+}
+
 /** how much fuller (+) or emptier (-) the state makes the piece: added to its intensity before the intensity gates are read */
 export function intensityLift(s: MusicState): number {
   // (small for danger and the exit: the game already raises the intensity when an animal is near, and their layers carry the change)

@@ -37,8 +37,8 @@ const SAYS: ReadonlyArray<readonly [file: string, call: string, n: number, who: 
   ['pieces/mothLightPiece.ts', "setBack(Math.max(this.stood.x0 + 90, this.stood.x1 - MOTH_LIGHT.back), this.stood.y, 'loss')", 1, '8-5: he fell at a light: back on his bank'],
   ['pieces/mothFlyPiece.ts', "setBack(Math.max(this.stood.x0 + 90, this.stood.x1 - FLY.back), this.stood.y, 'loss')", 1, '8-5: he let go of her too early, or never: back on his bank'],
   ['pieces/mothPiece.ts', "setBack(this.stood.x - FREE.back, this.stood.y, 'loss')", 2, '8-5: he fell in a gap; past the last moth, at the great one'],
-  ['pieces/sunPiece.ts', "setBack(from.x, from.y, 'loss')", 1, '8-1: he fell: back on the tree he left'],
   ['pieces/strokePiece.ts', "setBack(fell.x, fell.y, 'loss')", 1, 'he fell off the paper birds'],
+  ['pieces/sunPiece.ts', "setBack(from.x, from.y, 'loss')", 1, 'he fell between two trees of 8-1: back at the last one'],
 ];
 /** the call that opens at `i`, to its own closing bracket */
 const call = (src: string, i: number): string => { let d = 0; for (let k = i; k < src.length; k++) { if (src[k] === '(') d++; else if (src[k] === ')' && --d === 0) return src.slice(i, k + 1); } return src.slice(i); };
@@ -102,8 +102,10 @@ test('a teaching river (2-1\'s own water, its vine taken away) is a loss: held o
   assert.ok(Math.abs(r.p.x - back.backX) < 6, `${r.p.x} on the bank at ${back.backX}`);
   goes(r);
 });
-test('8-1\'s sleeping bats are a loss: scared back with the thumb held on, he stands at the bough\'s start', () => {
-  const r = new RealPlay('8-1', 1, levelConfig('8-1')), e = r.e as unknown as Real, z = e.proto.watch.find((q) => q.setback !== undefined)!;
+test('sleeping bats (8-1\'s, till it was laid by hand) are a loss: scared back with the thumb held on, he stands at the bough\'s start', () => {
+  // (their stretch laid here by hand, on 1-2's first bank: no stage rolls one any more, 8-1 is laid by hand since 12-25; fallsCount.test.ts does the same)
+  const r = new RealPlay('1-2', 1, levelConfig('1-2')), e = r.e as unknown as Real, bank = r.platforms.find((q) => r.p.x >= q.x && r.p.x <= q.x + q.width && q.width > 600)!, z = { x0: r.p.x + 40, x1: r.p.x + 400, setback: r.p.x, calm: [3, 5] } as unknown as Real['proto']['watch'][number]; assert.ok(bank);
+  e.proto.watch = [z];
   const floor = r.platforms.find((q) => z.setback! >= q.x && z.setback! <= q.x + q.width && q.x + q.width >= z.x0 + 200)!;
   e.enemies.length = 0;
   r.stand(z.x0 + 150, floor.y);
