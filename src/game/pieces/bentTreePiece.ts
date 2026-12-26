@@ -539,10 +539,13 @@ export class BentTreePiece implements StagePiece {
         ctx.globalAlpha = 1;
       }
     }
+    // (nothing is drawn that the view does not touch: a level has thirty of them)
+    const V = host.view, seen = (x0: number, x1: number, y0: number, y1: number) => x1 > V.x && x0 < V.x + V.w && y1 > V.y && y0 < V.y + V.h;
     if (layer === 'world') for (const r of this.rows) {
+      for (const q of r.sleepers ?? []) if (seen(q.x0 - 60, q.x1 + 50, q.floor - q.h - 30, q.floor + 10)) drawSleeper(ctx, q.x0, q.x1, q.floor, q.h, host.t, host.player.grounded && host.player.x > q.x0 && host.player.x < q.x1 && Math.abs(host.player.y - q.floor + q.h) < 6 ? 1 : 0);
+      if (r !== this.at && !seen(r.x - 420, r.x + 420, r.floor - 420, r.floor + 60)) continue;
       if (clear > 0.02 && r !== day) { if (clear > 0.98) continue; ctx.globalAlpha = 1 - clear; } else ctx.globalAlpha = 1;
       const on = this.at === r && (this.state === 'on' || this.state === 'whips' || this.state === 'pinned'), held = r.pinned && !this.rolled.has(r);
-      for (const q of r.sleepers ?? []) drawSleeper(ctx, q.x0, q.x1, q.floor, q.h, host.t, host.player.grounded && host.player.x > q.x0 && host.player.x < q.x1 && Math.abs(host.player.y - q.floor + q.h) < 6 ? 1 : 0);
       this.tree(ctx, r, on ? this.bend : held ? { k: PINNED.k, side: -1 } : this.free(host, r), this.breath(host, r), host.t);
       if (r.pinned) this.sleeperOn(ctx, r, host.t);
       const l = this.leaf.get(r);

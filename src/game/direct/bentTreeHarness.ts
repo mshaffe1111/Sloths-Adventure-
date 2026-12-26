@@ -88,13 +88,13 @@ function lowerTrees(x: number, floor: number): Half {
     { dx: 310, up: 450, breath: true, old: true, back: 118, front: 410 },
   ]), up = rows[rows.length - 1], W = { x: up.x + 330, floor: up.floor - 455 };
   up.land = W;
-  // WALK 2, before the mouth: a ledge, two steps, and at its end somebody asleep on a tree
-  const P = W.x + 1100, [pin, last] = laid(P, W.floor, { breath: true, pinned: true, flag: true }, [{ dx: 330, up: 455, breath: true, back: 118, flag: true }]);
+  // WALK 2, before the mouth: up and down twice, and at its end somebody asleep on a tree
+  const P = W.x + 1720, [pin, last] = laid(P, W.floor, { breath: true, pinned: true, flag: true }, [{ dx: 330, up: 455, breath: true, back: 118, flag: true }]);
   last.mouth = { x: last.x + LEVEL.mouth.dx, y: last.floor - LEVEL.mouth.up };
   const all = [...rows, pin, last];
   return {
     rows: all,
-    ground: [{ x0: 0, x1: rows[0].ledge!.x1, y: floor }, ...S.map((q) => ({ x0: q.x0, x1: q.x1, y: floor - q.h, thin: q.h })), { x0: x - 470, x1: x - 250, y: floor - 262, thin: 262 }, ...ledges(rows.slice(1)), ...walk(W.x - 96, P + LEDGE.front, W.floor, [[380, 210, 92], [590, 190, 184]]), ...ledges([last])],
+    ground: [{ x0: 0, x1: rows[0].ledge!.x1, y: floor }, ...S.map((q) => ({ x0: q.x0, x1: q.x1, y: floor - q.h, thin: q.h })), { x0: x - 470, x1: x - 250, y: floor - 262, thin: 262 }, ...ledges(rows.slice(1)), ...walk(W.x - 96, P + LEDGE.front, W.floor, [[380, 210, 92], [590, 190, 184], [1000, 180, 92], [1180, 170, 184]]), ...ledges([last])],
     flags: [...all.filter((q) => q.flag && !q.pinned).slice(1).map((q) => ({ x: q.x - 66, floor: q.floor })), { x: W.x + 90, floor: W.floor }],
   };
 }
