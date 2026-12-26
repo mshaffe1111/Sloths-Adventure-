@@ -205,7 +205,7 @@ export const GUIDE = {
 } as const;
 
 /** help for who has just failed (GuideLine.failed): one line starts this long after the one before it, at the least (ms) */
-export const FAILED = { apartMs: 6000 } as const;
+export const FAILED = { apartMs: 6000, /** the same words by another helper within this time are the same help (ms of play) */ sameMs: 20000 } as const;
 /** the help ladder's own (helpLadder.ts helpGuideLine keys it as any engine line) */
 const isLadder = (l: GuideLine): boolean => !!l.failed && l.key.startsWith('engine:');
 
@@ -1118,6 +1118,10 @@ export class GuideQueue {
         const h = this.heard.get(norm(w.line.text));
         // (a card cut short mid-read is the same saying, being finished: not a repeat; nor a first-time lesson a level's line came in over,
         //  said once more, unless its move has been done since)
+        // (help for who has just failed is never a repeat, but for the words the other helper has only just said: at a rope both the watch and the
+        //  ladder say "Slide your thumb to creep along.", at his second and his third fall there)
+        const f = this.failedLine;
+        if (w.line.failed && f && isLadder(f) !== isLadder(w.line) && sameWords(f.text, w.line.text) && this.played(now) - this.failedAt < FAILED.sameMs) return false;
         if (h && !w.back && !w.line.failed && ((h.n >= this.repeatMax && !w.again) || (w.line.move && env.moveCount(w.line.move) > h.base))) {
           if (w.line.next) skipped.push(w.line.next);
           return false;

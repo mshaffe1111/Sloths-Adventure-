@@ -11,7 +11,7 @@ import { DotSay } from './dotSay.ts';
 import type { DotHelp } from './dotGuideHelp.ts';
 import { deathCause, deathLine, ropeLine, StruggleWatch, waterWarned } from './dotGuideWatch.ts';
 import { engineGuideLine } from './dotLines.ts';
-import { helpGuideLine, MOVE_LINES, pushHelpLine } from './helpLadder.ts';
+import { helpGuideLine, MOVE_LINES, pushHelpLine, rungSaid } from './helpLadder.ts';
 
 const RIVER = "This river's deep. Don't touch the water!", RISING = 'The water is rising! Free them and get back to the bank!', JUMP = MOVE_LINES.single.touch;
 /** the page's queue on a setting; `at` runs what is sent at each time (ms), and what starts comes back with its time */
@@ -133,14 +133,15 @@ test('"Wait for the log" only where there is one: any other water is a fall like
   assert.equal(deathLine('fall', true), 'Flick up a little before the edge.');
 });
 
-test('who fell off a swinging vine is told to let it swing; off a rope, the level\'s own line about its ropes, else the general one; whoever stood in between, the edge again', () => {
+const CREEP = 'Slide your thumb to creep along.';
+test('who fell off a swinging vine is told to let it swing; off a rope, to creep along, or the level\'s own line about its ropes; whoever stood in between, the edge again', () => {
   const at = { x: 3000, y: 600, foe: false }, none = { platforms: [], lostTo: 'water' } as never;
   for (const lostTo of ['water', 'pit'] as const) for (const held of ['swing', 'rope'] as const) assert.equal(deathCause({ platforms: [], lostTo } as never, { ...at, held }, true), held);
   assert.equal(deathCause(none, { ...at, held: null }, true), 'fall');
   assert.equal(deathCause({ platforms: [], lostTo: 'hurt' } as never, { ...at, held: 'rope' }, false), 'other', 'hit while he hung there: no fall');
   for (const help of [false, true]) {
     assert.equal(deathLine('swing', help), 'Let it swing. Then flick up.');
-    assert.equal(deathLine('rope', help), 'That spot again. Slow down and look first.');
+    assert.equal(deathLine('rope', help), CREEP);
   }
   const v = new RealPlay('4-4', 1).e.guideView(emptyGuideView()), own = ropeLine(v)!;
   assert.equal(own.text, "Soldiers' ropes! Grab on. Tap once to let go.");
@@ -148,4 +149,10 @@ test('who fell off a swinging vine is told to let it swing; off a rope, the leve
   w.death(3000, 600, 'rope', false, undefined, own.text);
   assert.equal(w.death(3000, 600, 'rope', false, undefined, own.text)?.text, own.text);
   assert.equal(ropeLine(new RealPlay('3-5', 1).e.guideView(emptyGuideView())), undefined, 'ropes, and no line about them');
+});
+
+test('at a rope both helpers have the same words: he hears them once there, and again at the next rope', () => {
+  const w = new StruggleWatch(), off = (x: number) => ({ dot, now }: { dot: DotSay; now: number }) => { const h = w.death(x, 600, 'rope'); if (h) dot.say({ key: h.key, text: h.text, kind: 'struggle', who: 'Dot', source: 'struggle', failed: true, pastX: x }, now); };
+  const o = page('reminders', [[5000, off(3000)], [9000, off(3000)], [26500, (p) => { rungSaid(CREEP); rung(CREEP)(p); }], [50000, off(6000)], [54000, off(6000)]], 90000);
+  assert.deepEqual(o.filter((q) => q.text === CREEP).map((q) => Math.round(q.t / 1000)), [9, 54], JSON.stringify(o));
 });

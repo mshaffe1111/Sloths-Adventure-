@@ -144,9 +144,9 @@ export const STRUGGLE_LINES: Record<StruggleKind | `death-${DeathCause}`, string
   'death-vine': dotText('help.twice.vine', 'Slide straight up. It always climbs.'),
   // (a pond whose pads breathe, breathAim.ts BREATH_HELP: who stops to look on each pad is who drowns there; the lead, 12-25)
   'death-breath': dotText('help.twice.breath', "Don't stop on the pads. Keep hopping!"),
-  // (who fell off a swinging vine, and off a rope he creeps along where the level has no rope line of its own; the lead, 12-25)
+  // (who fell off a swinging vine, and off a rope he creeps along; the lead, 12-25 and 12-26)
   'death-swing': dotText('help.twice.swing', 'Let it swing. Then flick up.'),
-  'death-rope': dotText('help.twice.generic', 'That spot again. Slow down and look first.'),
+  'death-rope': dotText('lesson.rope.creep', 'Slide your thumb to creep along.'),
   'death-pushLog': dotText('help.pushLog', 'Slide into the log and keep holding.'),
   death: dotText('help.twice.generic', 'That spot again. Slow down and look first.'),
   stuck: dotText('help.stuck15', 'This way, Pokey! Try over here.'),
