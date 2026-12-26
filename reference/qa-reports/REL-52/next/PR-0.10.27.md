@@ -15,7 +15,7 @@
 - **Worlds 3 and 4 open sooner on a slow line:** fifteen of their levels fetched a sheet of puzzle pieces, 547 KB, that they never draw. The menu's painted backdrop stops coming once he has tapped Play.
 - **The world map opens with less to load:** it no longer paints ten small pictures nobody saw, one of which fetched a guardian's sheet, 495 KB.
 - The line about the net tied shut with a bow stands on the old 8-9 for now (it was 8-8's), till the new 8-5 has it; the Night Harpy's card says World 9, where she is met first now.
-- **What's New** (the lead's yes): "Two new stages in World 8! Nobody to fight, and I can't lose a heart there." / "8-7: seven little ones walk in their sleep. I'm the wall, and I'm the bridge!" / "8-8: the whole tree is up! I bump them from below, then roll them into bed." / "If I fall twice in one spot, Dot tells me what to do. Thank you, Dot!"
+- **What's New** (the lead's yes): "Two new stages in World 8! Nobody to fight, and I can't lose a heart there." / "8-7: seven little ones walk in their sleep. I'm the wall, and I'm the bridge!" / "8-8: the whole tree is up! I bump them from below, then roll them into bed." / "If I keep falling in one spot, Dot tells me what to do. Thank you, Dot!"
 
 ## What changed
 | Commits | From | In one line |

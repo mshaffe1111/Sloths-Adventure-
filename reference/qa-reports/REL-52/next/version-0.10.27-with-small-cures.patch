@@ -12,7 +12,7 @@ index c1a48a3a48..6e0d7063cf 100644
    "scripts": {
      "dev": "vite --port=3000 --host=0.0.0.0",
 diff --git a/src/game/whatsNew.ts b/src/game/whatsNew.ts
-index 79688b0ce6..30f954afb8 100644
+index 79688b0ce6..de15609376 100644
 --- a/src/game/whatsNew.ts
 +++ b/src/game/whatsNew.ts
 @@ -19,6 +19,17 @@ export interface Release {
@@ -27,7 +27,7 @@ index 79688b0ce6..30f954afb8 100644
 +      'Two new stages in World 8! Nobody to fight, and I can\'t lose a heart there.',
 +      '8-7: seven little ones walk in their sleep. I\'m the wall, and I\'m the bridge!',
 +      '8-8: the whole tree is up! I bump them from below, then roll them into bed.',
-+      'If I fall twice in one spot, Dot tells me what to do. Thank you, Dot!',
++      'If I keep falling in one spot, Dot tells me what to do. Thank you, Dot!',
 +    ],
 +  },
    {
