@@ -109,7 +109,7 @@ export class MothPiece implements StagePiece {
   /** she lifts him: so far his thumb has swung them aside (px) */
   private swung = 0;
   private readonly easy: boolean;
-  constructor(host: PieceHost, rows: readonly MothRow[], great?: GreatMoth) { this.finale = !!rows[0]?.ends; this.fresh = new FreshThumb(host); this.easy = host.easy; this.moon = great ? { at: great, t: NaN, x: great.x, y: great.y, ox: 0, oy: 0 } : null; this.moths = rows.map(newMoth); this.looked = rows.map(() => 0); this.got = rows.map((r) => (r.lift?.petals ?? []).map(() => 0)); this.sprung = rows.map((r) => r.buds.map(() => 9)); this.wide = rows.map((r) => r.buds.map(() => 0)); }
+  constructor(host: PieceHost, rows: readonly MothRow[], great?: GreatMoth) { this.finale = !!rows[0]?.ends; this.fresh = new FreshThumb(host); this.easy = host.easy; this.moon = great ? { at: great, t: NaN, x: great.x, y: great.y, ox: 0, oy: 0 } : null; this.moths = rows.map(newMoth); for (const m of this.moths) m.easy = host.easy; this.looked = rows.map(() => 0); this.got = rows.map((r) => (r.lift?.petals ?? []).map(() => 0)); this.sprung = rows.map((r) => r.buds.map(() => 9)); this.wide = rows.map((r) => r.buds.map(() => 0)); }
 
   /** from the second miss on she is kinder; from the fourth, all the way. Where he learns it (`free`), and on Easy, she is from the first: who kicks when the bud is open must meet her again */
   private get soon(): number { const n = this.misses < 2 ? 0 : Math.max(this.moths[this.last]?.row.enough ? LAST_KIND : 0, Math.min(1, (this.misses - 0.5) / 3.5)); const free = this.moths[this.last]?.row.free; return this.easy ? free ? MOTH.kind.easy : Math.max(LEARNS, n) : free ? Math.max(LEARNS, n) : n; }

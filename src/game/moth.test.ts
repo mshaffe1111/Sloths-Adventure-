@@ -6,7 +6,7 @@ import { DT, type Pad } from './realPlay.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { mayHurt } from './mayHurt.ts';
 import { FIRST_GAP, MOTH_ROW, MOTH_TOY, mothLayout, type MothPart } from './direct/mothHarness.ts';
-import { BUD, MOTH, budOpens, budUnder, newMoth, stepMoth, takeMoth } from './moth.ts';
+import { BUD, MOTH, budOpens, budUnder, newMoth, stepMoth, takeMoth, type Moth } from './moth.ts';
 import type { MothPiece } from './pieces/mothPiece.ts';
 import { playMoth } from '../../tools/difficulty/mothHand.ts';
 
@@ -305,4 +305,17 @@ test('a hand that only mashes, on Easy too, never waits for her: set back she is
     const log = playMoth('first', 'mash', 0.3, seed, 60, false, setting).log, takes = log.filter((l) => l.what === 'take').length;
     assert.ok(takes >= 8, `${setting}, hand ${seed}: she had him ${takes} times in a minute`);
   }
+});
+
+test('the child who looks first: on Easy she carries him a second longer from the second catch on, slower, so that the light under her is longer there too (ENG-BOTS2; the lead, 12-26); Normal is as it was', () => {
+  const second = (part: 'first' | 'stairs', set: 'normal' | 'easy') => {
+    const sim = chairToy(MOTH_TOY, (z) => mothLayout(part, z), set), p = sim.p, big = sim.platforms.filter((q) => q.height > 120).sort((a, b) => a.x - b.x), m = (sim.e.pieces as unknown as Array<{ kind: string; moths: Moth[] }>).find((z) => z.kind === 'moth')!.moths[0], edge = big[0].x + big[0].width;
+    sim.stand(edge - 150, big[0].y); let c = 0, held = false, holds = 0, lit = 0, off = -1;
+    for (let t = 0; t < 14 && !(c === 2 && !held && holds); t += DT) {
+      const h = m.mode === 'held'; if (h && !held) { c++; holds = lit = 0; } held = h; if (h) { holds += DT; if (budUnder(m) >= 0) lit += DT; } if (h && c === 1 && lit > 0.2 && off < 0) off = 0;
+      sim.frame({ right: !h || c === 1, press: (c === 0 && p.grounded && p.x > edge - 70) || off === 0, jump: (c === 0 && (!p.grounded || p.x > edge - 70)) || (off >= 0 && off < 5) }); if (off >= 0) off++;
+    }
+    return { c, holds, lit };
+  };
+  for (const part of ['first', 'stairs'] as const) { const n = second(part, 'normal'), e = second(part, 'easy'); assert.deepEqual([n.c, e.c], [2, 2]); assert.ok(e.holds - n.holds >= 0.9, `${part}: ${n.holds.toFixed(1)} s, on Easy ${e.holds.toFixed(1)} s`); assert.ok(e.lit > n.lit * 1.8, `${part}: lit ${n.lit.toFixed(1)} s, on Easy ${e.lit.toFixed(1)} s`); }
 });
