@@ -1,0 +1,26 @@
+8-1 normal plain : through 24/24, tries lost 2.1 (most 5), 156 s
+8-1 normal taught: through 24/24, tries lost 1.9 (most 4), 166 s
+8-1 easy plain : through 24/24, tries lost 1.1 (most 4), 151 s
+8-1 easy taught: through 24/24, tries lost 0.7 (most 2), 164 s
+normal leaf 50 (tree 13, up, x 10920, y 4810): who looks loses 0 of 9; who only holds on 3 of 9
+normal leaf 53 (tree 14, on, x 11905, y 4820): who looks loses 0 of 18; who only holds on 18 of 18
+normal leaf 59 (tree 15, up, x 12210, y 4740): who looks loses 1 of 18; who only holds on 8 of 18
+normal leaf 68 (tree 18, up, x 13185, y 3505): who looks loses 2 of 9; who only holds on 0 of 9
+normal leaf 69 (tree 18, up, x 13270, y 3400): who looks loses 3 of 9; who only holds on 0 of 9
+normal leaf 73 (tree 19, up, x 13590, y 2785): who looks loses 0 of 18; who only holds on 18 of 18
+normal leaf 74 (tree 19, up, x 13685, y 2570): who looks loses 7 of 18; who only holds on 18 of 18
+normal leaf 75 (tree 19, up, x 13585, y 2435): who looks loses 1 of 18; who only holds on 18 of 18
+normal leaf 80 (tree 20, up, x 13820, y 1870): who looks loses 8 of 9; who only holds on 6 of 9
+normal leaf 83 (tree 20, both, x 13650, y 1480): who looks loses 4 of 18; who only holds on 18 of 18
+normal: 10 leaves cost somebody something; in all, who looks loses 26 of 603, who only holds on 107 of 603
+easy leaf 53 (tree 13, up, x 11390, y 4660): who looks loses 0 of 18; who only holds on 6 of 18
+easy leaf 55 (tree 14, on, x 11905, y 4820): who looks loses 0 of 18; who only holds on 18 of 18
+easy leaf 71 (tree 18, up, x 13270, y 3400): who looks loses 2 of 9; who only holds on 0 of 9
+easy leaf 76 (tree 19, up, x 13590, y 2785): who looks loses 0 of 18; who only holds on 12 of 18
+easy leaf 77 (tree 19, up, x 13685, y 2570): who looks loses 2 of 18; who only holds on 18 of 18
+easy leaf 78 (tree 19, up, x 13585, y 2435): who looks loses 0 of 18; who only holds on 12 of 18
+easy leaf 83 (tree 20, up, x 13820, y 1870): who looks loses 4 of 9; who only holds on 3 of 9
+easy leaf 84 (tree 20, up, x 13735, y 1765): who looks loses 0 of 9; who only holds on 9 of 9
+easy leaf 86 (tree 20, both, x 13560, y 1688): who looks loses 0 of 18; who only holds on 18 of 18
+easy leaf 87 (tree 20, both, x 13650, y 1480): who looks loses 6 of 18; who only holds on 18 of 18
+easy: 10 leaves cost somebody something; in all, who looks loses 14 of 627, who only holds on 114 of 627

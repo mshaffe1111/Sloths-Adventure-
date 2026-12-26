@@ -1,0 +1,42 @@
+8-3 (slow, wider) normal plain : through 24/24, tries lost 2.7 (most 5), 161 s
+   a little one dropped 50x; caught by nobody, thrown by 28 5x; set back, thrown by 28 5x; hearts lost 1 11x; caught by nobody, thrown by 26 3x; set back, thrown by 26 3x; caught by nobody, thrown by 23 1x; set back, thrown by 23 1x; caught by nobody, thrown by 24 1x; set back, thrown by 24 1x; caught by nobody, thrown by 36 2x; set back, thrown by 36 2x; hearts lost 2 2x; caught by nobody, thrown by 25 2x; set back, thrown by 25 2x; caught by nobody, thrown by 29 1x; set back, thrown by 29 1x
+8-3 (slow, wider) normal taught: through 24/24, tries lost 2.0 (most 6), 138 s
+   caught by nobody, thrown by 33 4x; set back, thrown by 33 4x; hearts lost 1 8x; a little one dropped 39x; caught by nobody, thrown by 25 1x; set back, thrown by 25 1x; caught by nobody, thrown by 36 3x; set back, thrown by 36 3x
+   normal held by 33: lost 0 of 29 without; taught 4 of 32
+8-3 (slow, wider) easy plain : through 24/24, tries lost 0.7 (most 3), 154 s
+   caught by nobody, thrown by 33 1x; set back, thrown by 33 1x; a little one dropped 14x; caught by nobody, thrown by 25 2x; set back, thrown by 25 2x
+8-3 (slow, wider) easy taught: through 24/24, tries lost 0.8 (most 3), 136 s
+   a little one dropped 13x; caught by nobody, thrown by 33 5x; set back, thrown by 33 5x; caught by nobody, thrown by 36 1x; set back, thrown by 36 1x
+   easy held by 33: lost 1 of 27 without; taught 5 of 30
+8-3 (typical, wider) normal plain : through 24/24, tries lost 0.0 (most 0), 129 s
+8-3 (typical, wider) normal double: through 24/24, tries lost 0.0 (most 0), 126 s
+8-3 (typical, wider) easy plain : through 24/24, tries lost 0.0 (most 0), 130 s
+8-3 (typical, wider) easy double: through 24/24, tries lost 0.5 (most 2), 129 s
+   caught by nobody, thrown by 25 4x; set back, thrown by 25 4x; a little one dropped 9x
+   easy held by 25: lost 0 of 24 without; double 4 of 11
+# a second flick at every catch
+8-3 (typical, wider) normal double: through 24/24, tries lost 0.0 (most 0), 126 s
+8-3 (typical, wider) easy double: through 24/24, tries lost 0.7 (most 3), 127 s
+   caught by nobody, thrown by 28 3x; set back, thrown by 28 3x; a little one dropped 14x
+   easy held by 28: lost 0 of 0 without; double 3 of 26
+# on the page
+up normal 30 s, x 5627, held by 15, falls: none
+up normal 60 s, x 9960, held by 25, falls: none
+up normal 90 s, x 12924, held by 43, falls: none
+up normal 120 s, x 14457, held by 0, falls: none
+up normal react 0.4, holds wide everywhere: falls none
+side easy 30 s, x 6074, held by 0, falls: none
+side easy 60 s, x 9860, held by 26, falls: none
+side easy 90 s, x 13295, held by 45, falls: none
+side easy 120 s, x 14386, held by 0, falls: none
+side easy react 0.4, holds wide everywhere: falls none
+up normal 30 s, x 5747, held by 15, falls: none
+up normal 60 s, x 10032, held by 0, falls: none
+up normal 90 s, x 12979, held by 43, falls: none
+up normal 120 s, x 14385, held by 0, falls: none
+up normal react 0.3, as he is asked, a second flick 0.6 s after each: falls none; second flicks while held by 4 9 10 11 12 15 16 19 19 20 20 23 24 25 28 29 30 30 30 30 34 36 37 41 43 45 45 45 45 0 0 0 0 0 0 0 0 0 0 0
+side easy 30 s, x 5576, held by 15, falls: none
+side easy 60 s, x 10366, held by 28, falls: none
+side easy 90 s, x 13213, held by 45, falls: none
+side easy 120 s, x 14393, held by 0, falls: none
+side easy react 0.3, as he is asked, a second flick 0.9 s after each: falls none; second flicks while held by 4 5 9 10 11 12 15 16 19 19 20 20 20 23 24 25 26 28 29 30 30 34 36 37 41 43 45 45 45 45 0 0 0 0 0 0 0 0 0
