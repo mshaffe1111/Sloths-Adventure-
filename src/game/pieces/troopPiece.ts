@@ -14,7 +14,7 @@ import { CHAIN, beatOf } from '../chain.ts';
 import { TUG, TugRun } from '../tug.ts';
 import { ChainRun, drawLink, holdsAt } from './chainRun.ts';
 import { HOLDS, paintBank, paintHis, paintLog, paintNight, nightStands, paintShade, paintSitter, paintTrunk, paintWood, painted } from '../troopPaint.ts';
-import { LINGERS, TEACH, TROOP, catchNote, caughtBy, eyesOpen, flown, hurl, onward, flyStep, leanIn, openFor, handsAt, hangAt, throwAt, wayAt, whirlAt, type Fly, type MonkeyRow, type TroopRow } from '../troop.ts';
+import { LINGERS, TEACH, TROOP, catchNote, caughtBy, eyesOpen, flown, hurl, landsOn, onward, flyStep, leanIn, openFor, handsAt, hangAt, throwAt, wayAt, whirlAt, type Fly, type MonkeyRow, type TroopRow } from '../troop.ts';
 
 /** what happened, for the toy's page and the tests */
 export interface TroopLog { t: number; what: 'joins' | 'pale' | 'catch' | 'throw' | 'miss' | 'down' | 'asks' | 'back' | 'set' | 'heave' | 'yank' | 'wins' | 'spared'; who: number }
@@ -131,8 +131,8 @@ export class TroopPiece implements StagePiece {
   private get rows(): readonly MonkeyRow[] { return this.rowsNow ?? this.row.monkeys; }
   /** the friend he is to go to hangs far across, or only a lean gets him there: which way (0: neither). Who has fallen in this climb, or been thrown back, has it so on every one of them */
   private wideTo(on: readonly number[]): -1 | 0 | 1 { const m = this.row.monkeys[this.by], k = on.find((q) => !this.row.monkeys[q].back); if (k === undefined) return 0; const dx = this.row.monkeys[k].x - m.x; return Math.abs(dx) >= TROOP.far || this.rocks >= 0 || this.falls > 0 ? (dx < 0 ? -1 : 1) : 0; }
-  /** where only his own lean gets him on: how, said while he only hangs there, and at once if he has fallen from here. In words: nothing is ever drawn on the glass (Matt, 10-26) */
-  get tells(): string | null { const m = this.row.monkeys[this.by]; return m?.does && this.row.help && this.rocks >= 0 && !this.thumb && this.idle <= m.does && (this.idle >= TEACH.fidgets || this.falls > 0) ? this.row.help : null; }
+  /** where only his own lean gets him on: how, said while he only hangs there, and at once if he has fallen from here or she has just held on to him. In words: nothing is ever drawn on the glass (Matt, 10-26) */
+  get tells(): string | null { const m = this.row.monkeys[this.by]; return m?.does && this.row.help && this.rocks >= 0 && !this.thumb && this.idle <= m.does && (this.idle >= TEACH.fidgets || this.falls > 0 || this.spared > 0) ? this.row.help : null; }
   /** two have him at once (tug.ts); and whose tugs he has won */
   private tug: TugRun | null = null;
   private readonly won = new Set<number>();
@@ -234,8 +234,10 @@ export class TroopPiece implements StagePiece {
       // (kept: not on the very first edge of the moment, but a twentieth of a second into it)
       const well = lands && goes(0.05).by === nowTo;
       const late = this.kept > 0 && !well && host.t > this.kept && !this.whirl, goesNow = this.kept ? well || late : flick && !this.whirl;
-      // (a wide one, and it would go into nothing: the first time she holds on to him and swings on, a little wider for his trouble; the second time he has his way; who has fallen here already, the third)
-      if (goesNow && wide && nowTo < 0 && this.spared < (this.falls > 0 ? 2 : 1)) { this.spared++; this.kept = 0; sound.playWhoosh(); this.say('spared', this.by); }
+      // (who really has him then: the pale one who laughs too hard catches nobody, he flies by her)
+      const who = goesNow && nowTo >= 0 && this.tired(nowTo) ? landsOn(rows.map((q, k) => (this.tired(k) ? { ...q, asleep: true as const } : q)), this.by, now.fly, host.t) : nowTo;
+      // (a wide one, and it would go into nothing, or down to those of the climb he has come from (SCOUT-W7, 12-26: the reckoning called them somebody, and he fell): the first time she holds on to him and swings on, a little wider for his trouble; the second time he has his way; who has fallen here already, the third)
+      if (goesNow && wide && !(on.includes(who) || rows[who]?.back) && this.spared < (this.falls > 0 ? 2 : 1)) { this.spared++; this.kept = 0; sound.playWhoosh(); this.say('spared', this.by); }
       else if (goesNow) {
         this.kept = 0;
         this.fly = now.fly;
