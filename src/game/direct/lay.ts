@@ -169,6 +169,7 @@ import { deckAt, FLOATS, lowMark, mastFloors, rowOf, tideFaults, tideMomentNames
 import { wallWays, type StageHands } from '../hands.ts'; // (ENG-W6LEAF)
 import { wallWaterFaults, type WallWaterRow } from '../wallWater.ts'; // (ENG-W6LEAF)
 import { greatBirdFaults, type GreatBirdRow } from '../greatBird.ts'; // (ENG-W6LEAF)
+import { giftAt } from '../sleepwalk.ts'; // (ENG-W6HERD)
 import { birdFaults, petalAt, newBirdRun, type BirdLaid, type BirdRow } from '../stoneBird.ts'; // (ENG-W6LEAF)
 import { missFaults, type MissFloorRow } from '../missFall.ts'; // (ENG-W6LEAF)
 import { NOSE, noseFaults, type NoseLaid, type NoseRow } from '../sneeze.ts'; // (ENG-W6LEAF)
@@ -2430,6 +2431,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`);
     for (const q of b.birds ?? []) { const at = petalAt(newBirdRun(q)); pick({ type: 'flower', botanicalVariant: 'hibiscus', x: at.x, y: at.y, arc: true, own: true }); birds.push({ ...q, petal: collectibles[collectibles.length - 1].id }); }
   }
+  // (ENG-W6HERD: a petal for him under all of them, once they are over: there, and not to be seen before)
+  for (const r of [L.sleepwalk, L.sleepwalk?.ground?.up]) for (const k of r?.gifts ?? []) pick({ type: 'flower', botanicalVariant: 'hibiscus', ...giftAt(r!.gaps[k]), hidden: true });
   const fallAll = L.fall ?? WORLD_FALL[config.worldIndex], fallAt = L.beats.filter((b) => b.fall !== undefined).map((b) => ({ x0: b.x0, x1: b.x1, price: b.fall! }));
   // (ENG-W6HERD: the neighbours and the herds: their backs, floors of their own, and the arches he hangs from, once the water is right)
   const neighbours = layNeighbours(L.beats, { water, platforms, ropes, easy: setting === 'easy', id: () => pid++, level: config.id });

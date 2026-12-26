@@ -31,6 +31,10 @@ export class GroundWalk extends Sleepwalk {
   /** so many are with him: found, and not in the water, on a leaf or round the stump again */
   get with(): number { return this.walkers.filter((w, i) => this.of[i].found && w.how !== 'falls' && w.how !== 'floats' && w.how !== 'joins' && (w.how !== 'lost' || this.of[i].turn > 0)).length; }
   get found(): number { return this.of.filter((q) => q.found).length; }
+  /** everybody he has found is over this gap, homeward */
+  override allOver(k: number, nearly = false): boolean {
+    const g = this.row.gaps[k], to = nearly ? (g.x0 + g.x1) / 2 : g.x0; return (this.crossed[k] > 0 || nearly) && this.found > 0 && this.walkers.some((w, i) => this.of[i].found && (this.crossed[k] > 0 || (w.how === 'walks' && w.dir < 0 && w.x > g.x0 && w.x < to))) && this.walkers.every((w, i) => !this.of[i].found || w.how === 'home' || (w.x < to && w.how !== 'hops'));
+  }
   /** enough are found, all of those sit at their door, and he is there */
   get ready(): boolean { return this.came && this.found >= this.row.enough && this.walkers.every((w, i) => !this.of[i].found || w.how === 'home'); }
   /** nobody is left out: over the ground alone it ends with all of them; with a tree it does not end here */
