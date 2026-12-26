@@ -204,3 +204,24 @@ test('a row that cannot be played is said', () => {
   assert.equal(behindFaults({ ...row, gates: [{ x: 0, top: 0, floor: 200, by: [99] }] }).length, 1);
   assert.equal(behindFaults({ ...row, lanterns: [...row.lanterns, { x: row.knots[1].x + 20, y: row.knots[1].floor - 40 }] }).length, 1);
 });
+
+test('PETALS: most of them lie on the way itself, and none by a lamp that hangs high', () => {
+  const { r, q } = open('whole', 'normal'), P = (r.e as unknown as { collectibles: Array<{ type: string; x: number; y: number }> }).collectibles.filter((c) => c.type === 'flower');
+  assert.ok(P.length >= 28, `${P.length}`);
+  for (const p of P) for (const [n, l] of q.row.lanterns.entries()) if (l.near && !l.cord) assert.ok(Math.abs(p.x - l.x) > l.near + 24 || Math.abs(p.y - l.y) > 80, `a petal at ${p.x - S98.x0}, ${p.y} by lamp ${n}`);
+  const h = hand98(r.e, behindRoute('whole'), 'late', 1);
+  for (let k = 0; k < 30 * 150 && !q.it.stays; k++) r.frame(h.pad());
+  assert.ok(r.p.fruitsCollected !== undefined);
+  const got = (r.e as unknown as { liveStats(): { floraCollected: number; floraTotal: number } }).liveStats();
+  assert.ok(got.floraCollected >= (got.floraTotal - 2) * 0.85, `${got.floraCollected} of ${got.floraTotal} without looking for any`);
+});
+
+test('A FLAG IS A KNOT: opened again at one of them, he has it, and the way goes on from there', () => {
+  const { r, q } = open('whole', 'normal'), F = (r.e as unknown as { currentStage: { checkpoints: Array<{ x: number; y: number }> } }).currentStage.checkpoints;
+  assert.equal(F.length, 3);
+  for (const f of F) {
+    r.stand(f.x, f.y);
+    for (let k = 0; k < 90; k++) r.frame({});
+    assert.deepEqual([q.it.home.x, q.it.home.floor, q.it.count.zings, Math.round(r.p.y)], [f.x, f.y, 0, f.y]);
+  }
+});
