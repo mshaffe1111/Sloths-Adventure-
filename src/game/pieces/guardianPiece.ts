@@ -58,9 +58,9 @@ export class GuardianPiece implements StagePiece {
   places(host: PieceHost): boolean { const p = host.player; return !this.hurt && p.hp > 0 && !!this.g.round.places?.(p); }
   holdsHim() { return this.g.part === 'end' || !!this.g.round.holds || this.fresh.holds(); }
   /** nobody is struck here */
-  takesTap() {}
+  takesTap() { if (this.g.part === 'plays') this.g.round.tap?.(); }
   private readonly count: PageCount = { rounds: 0, round: 0, need: 0, read: 0, glows: 0, plain: true };
-  windows() { const g = this.g; return this.row.windows === false || g.part === 'over' ? null : Object.assign(this.count, { rounds: g.rounds.length, round: g.i, need: g.need, read: g.have, glows: g.part === 'plays' ? g.round.glows ?? 0 : 0 }); }
+  windows() { const g = this.g; return this.row.windows === false || g.part === 'over' ? null : Object.assign(this.count, { rounds: g.rounds.length, round: g.i, need: g.need, needs: g.needs, read: g.have, glows: g.part === 'plays' ? g.round.glows ?? 0 : 0 }); }
   far() { return this.g.far; }
   /** (a stage that ends by itself, and no boss's: a toy) */
   ends() { return this.done; }
