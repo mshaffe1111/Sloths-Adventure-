@@ -11,14 +11,20 @@ const X = 700, WALL = 44, RIM = 236, FOOT = 400, LAND = 430;
 /** the shafts: each floor from the lowest up */
 const L = (cells = 'ttt') => ({ up: RISE.low, cells }), H = (cells = 'ttt') => ({ up: RISE.high, cells });
 export const RISE_CATS: Readonly<Record<string, readonly number[]>> = { all: [8, 11] };
+/** the walls; and the ways in which his first answer is behind him */
+const WALLS: Readonly<Record<string, RiseRow['walls']>> = { down: [{ f: 1, c: 1 }] }, LATER = ['ask', 'down'];
 export const RISE_WAYS: Readonly<Record<string, RiseRow['floors']>> = {
   // the whole of it, four chimneys, and each asks one new thing (the lead, 12-25): make a line; make it THERE (the roof is thin in one place); somebody sits in it; and the last, both at once, under a floor too thick
   all: [L(), L(), H(), L(), L(), H('ppt'), L(), L(), H(), L(), L(), H('kpp')],
+  // stretch 5, by itself: no place in the roof looks thin; the answer to his puff comes down through the one that is
+  ask: [L(), L(), H('pph')],
+  // stretch 8, by itself: a wall cuts the lowest storey in two, he on the left; the roof is thin on the right; the way there is down through an old gap
+  down: [L('tot'), L(), H('ppt')],
   // step 1: two low, one too high, and out
   one: [{ up: RISE.low, cells: 'ttt' }, { up: RISE.low, cells: 'ttt' }, { up: RISE.high, cells: 'ttt' }],
 };
 export function riseLayout(way = 'all', _s: Setting = 'normal'): DirectLayout {
-  const floors = RISE_WAYS[way], high = floors.reduce((a, f) => a + f.up, 0), G = high + 500, row: RiseRow = { x: X, y: G, floors, ...(RISE_CATS[way] ? { cats: RISE_CATS[way] } : {}) }, ys = riseYs(row), top = ys[ys.length - 1], w = floors[0].cells.length * RISE.w, right = X + w, width = right + X;
+  const floors = RISE_WAYS[way], high = floors.reduce((a, f) => a + f.up, 0), G = high + 500, row: RiseRow = { x: X, y: G, floors, ...(RISE_CATS[way] ? { cats: RISE_CATS[way] } : {}), ...(WALLS[way] ? { walls: WALLS[way] } : {}), ...(LATER.includes(way) ? { later: true as const } : {}) }, ys = riseYs(row), top = ys[ys.length - 1], w = floors[0].cells.length * RISE.w, right = X + w, width = right + X;
   const slab = (x0: number, x1: number, y: number, thin?: number): Floor => ({ x0, x1, y, style: 'moss_stone', ...(thin ? { thin } : {}) });
   return {
     width, height: G + FOOT, spawn: { x: X + 60, floor: G }, exit: { x: right - 58, floor: top }, gray: true, room: { x0: X, x1: right, land: LAND },

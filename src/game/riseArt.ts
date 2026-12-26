@@ -3,7 +3,7 @@
  * is light that climbs: it fills a hole from below, then stands in it; out of a chimney it is a white rush.
  */
 import { CEIL } from './ceilingStone.ts';
-import { FIRST, RISE, fullOf, heatFoot, linesOf, openAt, type RiseRow, type RiseRun } from './riseHeat.ts';
+import { ASK, FIRST, RISE, fullOf, heatFoot, linesOf, openAt, type RiseRow, type RiseRun } from './riseHeat.ts';
 type G = CanvasRenderingContext2D;
 const C = { rock: '#55555f', rockTop: '#77777f', under: '#3a3a43', thin: '#a9a9b2', thinTop: '#c9c9d0', thinUnder: '#7d7d87', crack: '#6a6a74', joint: '#2c2c33', new: '#26262b', last: '#8b8b95', back: '#43434c', back2: '#4b4b55', heat: '#fff6dc' } as const;
 const DEEP = 12;
@@ -16,6 +16,7 @@ export function drawCrusts(ctx: G, row: RiseRow, ys: readonly number[], run: Ris
     const Y = ys[f];
     if (Y > y1 + 40 || Y < y0 - 40) continue;
     [...row.floors[f - 1].cells].forEach((k, c) => {
+      if (k === 'o') { broken(ctx, row.x + c * RISE.w, Y); return; }
       const x = row.x + c * RISE.w, hole = openAt(run, f, c), b = bump.get(`${f}:${c}`) ?? 0, y = Y - Math.sin(Math.min(1, b) * Math.PI) * 5, thin = k === 't';
       const slab = (a: number, w: number) => {
         ctx.fillStyle = thin ? C.thinUnder : C.under; ctx.beginPath(); ctx.moveTo(a, y + RISE.thick); ctx.lineTo(a + w, y + RISE.thick); ctx.lineTo(a + w - 4, y + RISE.thick + DEEP); ctx.lineTo(a + 4, y + RISE.thick + DEEP); ctx.fill();
@@ -37,6 +38,21 @@ export function drawCrusts(ctx: G, row: RiseRow, ys: readonly number[], run: Ris
       }
       ctx.fillStyle = C.joint; ctx.fillRect(x - 1, y + 6, 2, RISE.thick - 6);
     });
+  }
+}
+/** where the crust has always been missing: torn stumps at both sides, nothing round about it */
+function broken(ctx: G, x: number, Y: number): void {
+  ctx.fillStyle = C.rock;
+  for (const [a, d] of [[x, 1], [x + RISE.w, -1]]) { ctx.beginPath(); ctx.moveTo(a, Y); ctx.lineTo(a + 13 * d, Y); ctx.lineTo(a + 5 * d, Y + 12); ctx.lineTo(a + 10 * d, Y + 20); ctx.lineTo(a, Y + RISE.thick + DEEP); ctx.fill(); }
+}
+/** a wall across one storey; and through the gap beside it, from a lamp on the floor there, light comes up: still and cool, no heat */
+export function drawWalls(ctx: G, row: RiseRow, ys: readonly number[], w: number, t: number): void {
+  for (const q of row.walls ?? []) {
+    const x = row.x + q.c * RISE.w, Y = ys[q.f], F = ys[q.f - 1], gap = row.floors[q.f - 1].cells.indexOf('o', q.c), m = row.x + (gap + 0.5) * RISE.w;
+    const g = ctx.createLinearGradient(0, F, 0, Y - 90); g.addColorStop(0, 'rgba(196,222,255,.62)'); g.addColorStop(0.55, 'rgba(196,222,255,.34)'); g.addColorStop(1, 'rgba(196,222,255,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(m - 16, F - 14); ctx.lineTo(m + 16, F - 14); ctx.lineTo(m + 92, Y - 90); ctx.lineTo(m - 92, Y - 90); ctx.closePath(); ctx.fill();
+    ctx.save(); ctx.translate(m, F); ctx.globalAlpha *= 0.9 + 0.1 * Math.sin(t * 2.1); ctx.fillStyle = '#d6e8ff'; ctx.beginPath(); ctx.ellipse(0, -15, 12, 14, 0, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = C.new; ctx.lineWidth = 3; ctx.stroke(); ctx.fillStyle = C.new; ctx.fillRect(-11, -4, 22, 4); ctx.restore();
+    ctx.fillStyle = C.rock; ctx.fillRect(x, Y, w, F - Y); ctx.fillStyle = C.rockTop; ctx.fillRect(x, Y, 4, F - Y); ctx.fillStyle = C.under; for (let y = Y + 34; y < F - 8; y += 34) ctx.fillRect(x + 4, y, w - 4, 3);
   }
 }
 /** the shaft's own back wall: dark, so that the heat, which is light, is what he sees */
@@ -140,6 +156,16 @@ export function drawAnswer(ctx: G, q: { t: number; x: number; y: number; at: num
   if (q.t < FIRST.comes || q.t > FIRST.melts + 1) return;
   const u = Math.min(1, (q.t - FIRST.comes) / (FIRST.lands - FIRST.comes)), on = Math.max(0, q.t - FIRST.lands), y = q.floor - 24 - 760 * (1 - u) ** 1.5, sq = on > 0 && on < 0.35 ? 1 - 0.35 * Math.sin((on / 0.35) * Math.PI) : 1;
   ctx.save(); ctx.globalAlpha *= q.t > FIRST.melts ? 1 - (q.t - FIRST.melts) : 1; ctx.translate(q.at + 10 * Math.sin(q.t * 6) * (1 - u), y + (1 - sq) * 14); ctx.rotate(0.35 * Math.sin(q.t * 5) * (1 - u) + (on > 0 ? 0.05 * Math.sin(t * 3) : 0)); ctx.scale(1.15 / sq, 1.15 * sq); smoke(ctx, 'sausage', 1); ctx.restore();
+}
+/** THE ANSWER THAT SHOWS WHERE: down through the thin place of the roof, to the floor right under it; there it lies flat, and its shape stays in both, pale, a while */
+export function drawAsk(ctx: G, q: { t: number }, x: number, roof: number, floor: number, t: number): void {
+  if (q.t < ASK.comes) return;
+  const on = q.t - ASK.lands, u = Math.min(1, (q.t - ASK.comes) / (ASK.lands - ASK.comes)), left = Math.min(1, Math.max(0, (ASK.marks - on) / ASK.fades));
+  ctx.save(); ctx.globalAlpha *= left * (0.82 + 0.18 * Math.sin(t * 4)); ctx.translate(x, roof + RISE.thick / 2 + 4); ctx.scale(1.05, 0.62); smoke(ctx, 'egg', 1); ctx.restore();
+  ctx.save(); ctx.globalAlpha *= left;
+  if (on < 0) { ctx.translate(x + 7 * Math.sin(q.t * 7) * (1 - u), roof - 40 + (floor - 26 - roof + 40) * u ** 1.5); ctx.scale(0.9, 1.1); smoke(ctx, 'egg', 1); ctx.restore(); return; }
+  // (it lies there, a little out of round, breathing)
+  const sq = on < 0.35 ? 1 - 0.55 * Math.sin((on / 0.35) * (Math.PI / 2)) : 0.45; ctx.translate(x, floor - 9 - 12 * sq); ctx.scale(1.15 + 0.03 * Math.sin(t * 3), sq); smoke(ctx, 'egg', 1); ctx.restore();
 }
 /** what comes back from above, in its order: a sausage, a square, a ring that is nearly one */
 export const SMOKES = ['sausage', 'square', 'egg'] as const;
