@@ -6,7 +6,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import { sound } from '../audio.ts';
 import { DOT_FRAMES, drawDotFrame, warmDot } from '../dotSprite.ts';
 import { FLICKER_CLIPS } from '../flickerClips.ts';
-import { drawFx, warmBossFx } from '../bossFx.ts';
+import { drawFx } from '../bossFx.ts';
 import { coldNear, comes, HOME_SAYS, type HomeSay, Lost } from '../homeWords.ts';
 import { FreshThumb } from '../freshThumb.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
@@ -128,7 +128,7 @@ export class HomeFlowersPiece implements StagePiece {
   private readonly lights = new DarkSheet();
   /** the light that comes down out of its bed to a flower he took: where to, and since when (s) */
   private down: { x: number; y: number; t: number; from?: { x: number; y: number } } | null = null;
-  constructor(private readonly stage: GeneratedStage, host: PieceHost) { this.rows = stage.homeFlowers!; this.runs = this.rows.map((r) => newHome(r)); this.easy = host.easy; this.fresh = new FreshThumb(host); warmDot(); HOME_ART.load(); warmBossFx(); if (this.rows[0].leads) FLICKER_CLIPS.only(['glow']); }
+  constructor(private readonly stage: GeneratedStage, host: PieceHost) { this.rows = stage.homeFlowers!; this.runs = this.rows.map((r) => newHome(r)); this.easy = host.easy; this.fresh = new FreshThumb(host); warmDot(); HOME_ART.load(); if (this.rows[0].leads) FLICKER_CLIPS.only(['glow']); }
   get row(): HomeRow { return this.rows[this.at]; }
   get run(): HomeRun { return this.runs[this.at]; }
 
