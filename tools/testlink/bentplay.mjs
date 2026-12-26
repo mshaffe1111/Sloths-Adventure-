@@ -67,15 +67,15 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([n,
         const w0 = q.t; let x = -1, since = Date.now(), high = false, looks = Date.now() + 1500;
         const L = { x: hand === 'left' ? 90 : W * 0.4, y: H * 0.74, id: 1 }, R = { x: W - 80, y: H * 0.7, id: 2 };
         let held = null; const push = async () => { await send('touchStart', [L]); for (let k = 8; k <= 56; k += 8) await send('touchMove', [(held = { ...L, x: L.x + k })]); }, off_ = async () => { if (held) { await send('touchEnd', [held]); held = null; } };
-        // (--one: with the thumb that walks him: up, and for the second jump down a little and up again)
+        // (--one: with the thumb that walks him: up; for the second jump it lifts, comes down again and goes up)
         const slide = async (d) => { for (let k = 1; k <= 3; k++) { await send('touchMove', [{ ...held, y: held.y + (d * k) / 3 }]); await page.waitForTimeout(16); } held = { ...held, y: held.y + d }; };
-        const flick = async () => { if (one) { await slide(-52); await page.waitForTimeout(280); await slide(26); return; } const f = (d) => [held, { ...R, y: R.y - d }].filter(Boolean); await send('touchStart', f(0)); await send('touchMove', f(26)); await send('touchMove', f(56)); await page.waitForTimeout(300); await send('touchEnd', [{ ...R, y: R.y - 56 }]); }; // (touchEnd names the finger that LEAVES the glass)
+        const flick = async (twice = false) => { if (one) { if (twice) { await off_(); await send('touchStart', [(held = L)]); } await slide(-52); await page.waitForTimeout(260); return; } const f = (d) => [held, { ...R, y: R.y - d }].filter(Boolean); await send('touchStart', f(0)); await send('touchMove', f(26)); await send('touchMove', f(56)); await page.waitForTimeout(300); await send('touchEnd', [{ ...R, y: R.y - 56 }]); }; // (touchEnd names the finger that LEAVES the glass)
         await page.waitForTimeout(thumb === 'sure' ? 150 : 450); await push();
         for (;;) {
           const z = await st(); if (z.state !== 'off' || z.done) break;
           if (z.t - w0 > 60) throw new Error(`on foot: stuck at ${z.x},${z.y}`);
           if (Math.abs(z.x - x) > 3) { x = z.x; since = Date.now(); }
-          if (Date.now() - since > (thumb === 'sure' ? 90 : 260)) { await flick(); if (high) { await page.waitForTimeout(40); await flick(); } if (one) { await off_(); await push(); } high = !high; since = Date.now() + 420; } else if (Date.now() - since < 0 && z.vx > 200) high = false;
+          if (Date.now() - since > (thumb === 'sure' ? 90 : 260)) { await flick(); if (high) { if (!one) await page.waitForTimeout(40); await flick(true); } if (one) { await off_(); await push(); } high = !high; since = Date.now() + 420; } else if (Date.now() - since < 0 && z.vx > 200) high = false;
           if (thumb === 'child' && Date.now() > looks) { await off_(); await page.waitForTimeout(400 + roll() * 800); await push(); looks = Date.now() + 1500 + roll() * 2500; since = Date.now(); }
           await page.waitForTimeout(16);
         }
