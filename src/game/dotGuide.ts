@@ -939,11 +939,12 @@ export class GuideQueue {
   /** what is up and what waits, now */
   lines(): GuideLine[] { return [...(this.cur ? [this.cur.line] : []), ...this.waiting.map((w) => w.line)]; }
   /**
-   * These lines are over, for he is somewhere else (dotBehind.ts SetDown): as in leaveRoom, up it goes at once, read or not, and waiting it is never said. The level's own lines and an urgent one stay. One he never had
+   * These lines are over, for he is somewhere else (dotBehind.ts SetDown): as in leaveRoom, up it goes at once, read or not, and waiting it is never said. The level's own lines and an urgent one stay, and so does help for
+   * who has just failed (GuideLine.failed): it is about the place he fell at, and is read at his flag, a screen and more away (REL-52, 12-26: every such line was gone the moment he was set back). One he never had
    * the time to see is handed back (takeDropped, and here): its thing teaches it when he is by it again
    */
   over(those: readonly GuideLine[], now: number): GuideLine[] {
-    const gone = new Set(those.filter(general)), c = this.cur, unseen: GuideLine[] = []; if (!gone.size) return unseen;
+    const gone = new Set(those.filter((l) => general(l) && !l.failed)), c = this.cur, unseen: GuideLine[] = []; if (!gone.size) return unseen;
     for (const w of this.waiting) if (gone.has(w.line) && !this.saidAt.has(w.line.key)) unseen.push(w.line);
     if (c && gone.has(c.line) && (now - c.startedAt < GUIDE.minShowMs || (this.seesScreen && !c.onScreen))) unseen.push(c.line);
     this.dropped.push(...unseen); this.clear((l) => gone.has(l), now, true); return unseen;
