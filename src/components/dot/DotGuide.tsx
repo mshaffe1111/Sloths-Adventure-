@@ -20,7 +20,8 @@ import { helpGuideLine, helpLadderOn, helpLineOnScreen, isHelpLine, pushHelpLine
 import { dotAwayFromGuide, emptyGuideView, offScreen, toScreenX, toScreenY, viewNow, type GuidePlatform, type GuideView, type GuideW5 } from '../../game/dotGuideView.ts';
 import { helpVoice, SPEAKER_KIND, SPEAKER_TAB, speakerOn, type SayWho } from '../../game/speaker.ts';
 import { viewMid } from '../../game/heroPoint.ts';
-import { hiddenFindX, thingBehind } from '../../game/dotBehind.ts';
+import { hiddenFindX, SetDown, thingBehind, thingOff } from '../../game/dotBehind.ts';
+import { unsendLine } from '../../game/tipMemory.ts';
 import {
   aheadRect,
   bubbleMaxW,
@@ -375,6 +376,9 @@ export class GuideRun {
   linesHold = (): boolean => this.queue.ownPending(this.clock);
   /** the thing a line is about (GuideLine.pastX) is behind him, the way the stage travels (dotBehind.ts; ENG-DQ) */
   behind = (l: GuideLine): boolean => l.pastX !== undefined && thingBehind(l.pastX, this.view);
+  readonly setDown = new SetDown();
+  linesNow = (): GuideLine[] => this.queue.lines();
+  thingOff = (l: GuideLine): boolean => thingOff(l, this.view);
   /** the line's speaker stands in the stage and none of them is on the screen, or it is Dot's and she is away here (dotAway.ts): not said (TickEnv.voiceless; speaker.ts) */
   voiceless = (l: GuideLine): boolean => (l.who === 'Dot' && !!this.view.dotAway) || (!!SPEAKER_KIND[l.who] && !speakerOn(l.who, this.view.w5, this.view.px, viewNow(this.view)));
   /** a place (world px) is off the screen (GuideLine.moment) */
@@ -1274,6 +1278,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         laidSoon: () => laidSoon(v.hints, v.px, v.travel === 'right' ? 1 : v.travel === 'left' ? -1 : 0, repeatHoldPx(v.vx)),
         // (ENG-47FIX item 3: a wayside card waits for the level's own line laid within a whole card's reach, dotGuide wholeHoldPx)
         laidWhole: () => laidSoon(v.hints, v.px, v.travel === 'right' ? 1 : v.travel === 'left' ? -1 : 0, wholeHoldPx(v.vx)) };
+      // (set down in another place: a tip whose thing is not to be seen there is over, dotBehind.ts SetDown)
+      for (const l of run.queue.over(run.setDown.step(v, run.clock, run.linesNow, run.thingOff), run.clock)) if (l.said) unsendLine(l.said);
       run.queue.tick(run.clock, run.lastEnv);
       // (a line up its minimum time is heard: its tip, its lesson and its thing are kept, DOT-1)
       run.dotSay.keep(run.clock);
