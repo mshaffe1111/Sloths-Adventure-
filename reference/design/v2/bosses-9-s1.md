@@ -79,8 +79,8 @@ About 2:35. A quick hand hardly less than 2:00: a coal needs its time.
 - **Round 2:** it closes again behind every bite. But slower each time, and paler. High or low: where do I want that arm?
 - **Round 3:** through! The thorns let go of him and go for Pokey. **His arm comes down once more: between them.**
 - **Funny:** "Mmm. Bitter." He eats the monster.
-- **We learn:** nobody ever came back a second time.
-- **End:** one last thorn, in his paw. He holds quite still. Pull. *Plop.* "It is very loud in here."
+- **We learn:** nobody ever came back twice.
+- **End:** one last thorn, in his paw. He holds still. Pull. *Plop.* "It is very loud in here."
 
 ### Idea B: BITE IT IN TWO (Centipede, 1981: it comes down row by row, and every hit makes two of it)
 **"Now there are two!"** One long thorn vine creeps down through the hollow, branch by branch, to Thornbark's feet.
