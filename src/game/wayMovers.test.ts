@@ -6,6 +6,7 @@ import { closing, KNOWN, STIRS, stirs, type Stir } from '../../tools/inspect/way
 import { PACE, Watch } from '../../tools/inspect/wayPace.ts';
 import { WAY_HANDS } from '../../tools/inspect/wayHands.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
+import { BED } from './homeFlowers.ts';
 
 const HIM = { x: 1000, y: 600, vx: 0, grounded: true }, GATE = 77;
 const now = (q: object, dir = 0, on = -1): Stir => stirs([q as { kind: string }], HIM, dir, on, (id) => (id === GATE ? 1400 : undefined));
@@ -35,6 +36,12 @@ test('his friends coming after him, the head or the hand that carries him, a cha
 test('the last sun (8-1): while he stands in it for it, that is the deed; the star and the first leaf on their way, he waits; walking up to it, the leaves after it, and a level that has none: nothing', () => {
   const P = { x: 1000, y: 600, vx: 0, grounded: true }, on = (last?: { stood: number; out: number; at: number }) => stirs([{ kind: 'sun', sun: { last } }] as never, P, 0, -1, () => undefined);
   assert.deepEqual([on({ stood: 0.3, out: -1, at: -1 }), on({ stood: 0.9, out: 1.2, at: -1 }), on({ stood: 0, out: -1, at: -1 }), on({ stood: 0.9, out: 4, at: 0 }), on()], ['deed', 'watch', null, null, null] as Stir[]);
+});
+test('the flowers (8-4): holding still with the cold one till it is warm is the deed; his lights on their way to bed and the tree going out after them, he watches; dark, beside it but not still, warm, or on the road: nothing; home at the gate, it is over', () => {
+  const home = (phase: string, more: { sat?: number; warm?: number; bedT?: number; foot?: boolean } = {}) => ({ kind: 'homeFlowers', at: 0, sat: more.sat ?? 0, rows: [{ foot: more.foot === false ? undefined : {} }], runs: [{ phase, bedT: more.bedT ?? 0, warm: more.warm ?? 0 }] });
+  assert.deepEqual([now(home('home', { sat: 0.5, warm: 0.2 })), now(home('home', { sat: 0, warm: 0.2 })), now(home('home', { sat: 4, warm: 1 })), now(home('out', { sat: 1 }))], ['deed', null, null, null]);
+  assert.deepEqual([now(home('bed', { bedT: 1 })), now(home('bed', { bedT: BED.dark - 0.1 })), now(home('bed', { bedT: BED.dark + 0.1 })), now(home('bed', { bedT: 3, foot: false }))], ['watch', 'watch', null, null]);
+  assert.deepEqual([closing([home('done')]), closing([home('home')]), closing([home('bed')])], [true, false, false]);
 });
 test('the sleepwalkers: while one really walks over him he holds still for it; near him on its way, he waits for it; he hangs there with nobody on him, or one asleep on him, or far off: nothing; Dot in bed, it is over', () => {
   const W = (how: string, x = 1100, y = 600) => ({ how, x, y }), sleep = (hangs: boolean, over: object[], walkers: object[] = []) => ({ kind: 'sleepwalk', run: { hangs: hangs ? { gap: 0 } : null, over: () => over, walkers, done: false } });
