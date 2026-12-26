@@ -16,7 +16,7 @@ Upright 5:53 to the last cub (yesterday 3:55), about 45 s of it stuck at the tru
 
 ## 1. The tall trunk: I did not find it out by myself
 
-Seven tries, 40 s, no hint. My sixth idea was the right one (land on a moth), and the level answered it with "no":
+Six tries, 40 s, no hint. The fourth and fifth were the right idea (land on a moth), and the level answered with "no":
 
 - The moth that carries looks exactly like the ones that followed him from the place before. He falls straight through those (picture 1, second frame).
 - Called from the right end of the branch, where one stands to look up, she hovers **behind** the trunk, out of reach. Another sits beside him instead (picture 1, first two frames, upright; picture 2, sideways, 106.9 s). From the middle of the branch it works at once (frames 3 and 4).
