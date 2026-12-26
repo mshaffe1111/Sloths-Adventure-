@@ -46,7 +46,7 @@ Only 7-10 is made new. STILL OLD punch fights from October, live and winnable: 1
 
 ## THE LEAD'S RULINGS, to send when the lanes start
 - ENG-W6MUD: climbTime's 7 becomes 6, YES (8-7 is laid by hand). 10-9's list: the recorder names what any layout can have. Third full level for SCOUT-W6: 8-1.
-- ENG-W5T: the line that 8-1's falls end, proven by their own test: YES. ENG-W5E: the snail's hint is ENG-W5E's own, "Long Swings. Pale one, twice! Let go late. She throws high." (truer than the older approved one; tell ENG-W6MUD). 8-3 keeps `w8night`; 8-2 gets a sky of its own (DIRECT-65 looks at `w8first` first).
+- ENG-W5T: the line that 8-1's falls end, proven by their own test: YES. The "every fall must end" line for 8-1 is that same yes. wayside.test.ts stays as it is (stages 2 to 9): Pokey's halfway line in 8-1 leaves wayside.ts and stands in the level's own lines (`say.8-1.…`, the door that test already names for a level laid by hand). The words stay; if that door cannot carry Pokey's voice, say so before touching any test. ENG-W5E: the snail's hint is ENG-W5E's own, "Long Swings. Pale one, twice! Let go late. She throws high." (truer than the older approved one; tell ENG-W6MUD). 8-3 keeps `w8night`; 8-2 gets a sky of its own (DIRECT-65 looks at `w8first` first).
 - ENG-SWIM: the last flag gets a branch of its own as 8-4 has, only for a level where no life can be lost: YES.
 - DIRECT-65: w8Fair: the row about steps without a trunk goes to 8-5, the two about the old rolled 8-2 go with it: YES.
 - ENG-W5F: the firefly she goes after with him in tow: YES. ENG-W89: the pit's edge is the level line where the wood behind turns lighter; the one pillow where he carries her stays the exception.
