@@ -1,0 +1,36 @@
+normal, flower 1: it has him 0.13 s after his flick (yes)
+   a second flick up: 0.3 s held; 0.45 s held; 0.6 s OFF, x 159; 0.7 s OFF, x 159; 0.85 s OFF, x 159; 1 s OFF, x 159; 1.25 s OFF, x 159
+   a second flick right: 0.3 s held; 0.45 s held; 0.6 s OFF, x 159; 0.7 s OFF, x 159; 0.85 s OFF, x 159; 1 s OFF, x 159; 1.25 s OFF, x 159
+   a second flick left: 0.3 s held; 0.45 s held; 0.6 s OFF, x -159; 0.7 s OFF, x -159; 0.85 s OFF, x -159; 1 s OFF, x -159; 1.25 s OFF, x -159
+   left lying, right, 5 s: held
+   left lying, left, 5 s: held
+   off to look, 2 s: held
+   pulls down, 1 s: OFF
+   he calls, and flicks so long after: 0.3 s off, 0 dropped; 0.7 s off, 0 dropped; 1.25 s off, 2 dropped; 2 s off, 1 dropped; 3 s off, 0 dropped
+normal, flower 2: it has him 0.33 s after his flick (yes)
+   a second flick up: 0.3 s held; 0.45 s held; 0.6 s held; 0.7 s held; 0.85 s OFF, x 214; 1 s OFF, x 214; 1.25 s OFF, x 214
+   a second flick right: 0.3 s held; 0.45 s held; 0.6 s held; 0.7 s held; 0.85 s OFF, x 214; 1 s OFF, x 214; 1.25 s OFF, x 214
+   a second flick left: 0.3 s held; 0.45 s held; 0.6 s held; 0.7 s held; 0.85 s OFF, x -214; 1 s OFF, x -214; 1.25 s OFF, x -214
+   left lying, right, 5 s: held
+   left lying, left, 5 s: held
+   off to look, 2 s: held
+   pulls down, 1 s: OFF
+   he calls, and flicks so long after: 0.3 s off, 0 dropped; 0.7 s off, 0 dropped; 1.25 s off, 2 dropped; 2 s off, 3 dropped; 3 s off, 1 dropped
+easy, flower 1: it has him 0.13 s after his flick (yes)
+   a second flick up: 0.3 s held; 0.45 s held; 0.6 s OFF, x 159; 0.7 s OFF, x 159; 0.85 s OFF, x 159; 1 s OFF, x 159; 1.25 s OFF, x 159
+   a second flick right: 0.3 s held; 0.45 s held; 0.6 s OFF, x 159; 0.7 s OFF, x 159; 0.85 s OFF, x 159; 1 s OFF, x 159; 1.25 s OFF, x 159
+   a second flick left: 0.3 s held; 0.45 s held; 0.6 s OFF, x -159; 0.7 s OFF, x -159; 0.85 s OFF, x -159; 1 s OFF, x -159; 1.25 s OFF, x -159
+   left lying, right, 5 s: held
+   left lying, left, 5 s: held
+   off to look, 2 s: held
+   pulls down, 1 s: OFF
+   he calls, and flicks so long after: 0.3 s off, 0 dropped; 0.7 s off, 0 dropped; 1.25 s off, 2 dropped; 2 s off, 1 dropped; 3 s off, 0 dropped
+easy, flower 2: it has him 0.33 s after his flick (yes)
+   a second flick up: 0.3 s held; 0.45 s held; 0.6 s held; 0.7 s held; 0.85 s OFF, x 214; 1 s OFF, x 214; 1.25 s OFF, x 214
+   a second flick right: 0.3 s held; 0.45 s held; 0.6 s held; 0.7 s held; 0.85 s OFF, x 214; 1 s OFF, x 214; 1.25 s OFF, x 214
+   a second flick left: 0.3 s held; 0.45 s held; 0.6 s held; 0.7 s held; 0.85 s OFF, x -214; 1 s OFF, x -214; 1.25 s OFF, x -214
+   left lying, right, 5 s: held
+   left lying, left, 5 s: held
+   off to look, 2 s: held
+   pulls down, 1 s: OFF
+   he calls, and flicks so long after: 0.3 s off, 0 dropped; 0.7 s off, 0 dropped; 1.25 s off, 2 dropped; 2 s off, 3 dropped; 3 s off, 1 dropped
