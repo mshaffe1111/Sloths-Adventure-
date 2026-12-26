@@ -50,7 +50,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
     if (shots && s.t > shot * +opt('every', 1.25)) { await page.screenshot({ path: path.join(out, `${name}-${String(shot).padStart(3, '0')}.png`) }); shot++; }
   }
   await lift(); const s = await S(); await page.waitForTimeout(1300); await page.screenshot({ path: path.join(out, `${name}-end.png`) });
-  const whole = (await page.evaluate(() => window.__toy.engine().gameTime)) - 1.3, log = await page.evaluate(() => window.__toy.engine().pieces.find((q) => q.kind === 'sleepwalk').run.log);
+  console.log(name, "petals", await page.evaluate(() => { const q = window.__toy.engine().collectibles.filter((c) => c.type === "flower"); return `${q.filter((c) => c.collected).length} of ${q.length}, left: ${q.filter((c) => !c.collected).map((c) => Math.round(c.x) + "," + Math.round(c.y) + (c.hidden ? " never came" : "")).join(" | ")}`; })); const whole = (await page.evaluate(() => window.__toy.engine().gameTime)) - 1.3, log = await page.evaluate(() => window.__toy.engine().pieces.find((q) => q.kind === 'sleepwalk').run.log);
   console.log(`${name}, hand ${late} s${argv.includes('--easy') ? ', Easy' : ''}: ${s.done ? 'HOME' : 'NOT DONE'} at ${s.t.toFixed(1)} s, the whole round ${whole.toFixed(0)} s, ${log.filter((e) => e.what === 'falls').length} fell, ${log.filter((e) => e.what === 'takes').length} bridges, longest without a move ${longest.toFixed(1)} s`);
   if (!s.done || whole > opt('long', 130)) console.log('   the trail:\n    ', trail.map((q) => q[1]).join('\n     '));
   console.log('  ', log.filter((e) => !['on', 'off'].includes(e.what)).map((e) => `${e.t.toFixed(1)} ${e.what}${e.who ?? ''}${e.n !== undefined ? `/${e.n}` : ''}`).join(', '));
