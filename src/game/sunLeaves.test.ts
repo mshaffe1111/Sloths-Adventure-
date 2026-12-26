@@ -127,7 +127,7 @@ test('on the real pictures the level has a light and an air of its own; in gray 
   // a leaf throws up no dust, a bough does
   const l0 = paint.sun!.row.leaves[0], t0 = paint.sun!.row.trees[1]; assert.equal(paint.dustless!(l0.x, l0.y), true); assert.equal(paint.dustless!(t0.x, t0.y), false);
   // the night: on the real pictures only, not begun at the start, and whole before the first star can be
-  assert.deepEqual(paint.hourBy!(), { set: NIGHT.set, k: 0, near: false }); assert.equal(gray.hourBy!(), null); assert.ok(NIGHT.over < SUN.end.stand + SUN.end.star); assert.deepEqual(paint.sun!.row, gray.sun!.row);
+  const { lit, ...hour } = paint.hourBy!() as { set: string; k: number; near: boolean; lit?: string }; assert.deepEqual(hour, { set: NIGHT.set, k: 0, near: false }); assert.match(lit!, /^255, 150, 24, 0\.\d+$/, 'and the evening gold is asked for, to be laid into its paint once'); assert.equal(gray.hourBy!(), null); assert.ok(NIGHT.over < SUN.end.stand + SUN.end.star); assert.deepEqual(paint.sun!.row, gray.sun!.row);
 });
 test('leaves one over another share one stem that winds, each on its own arm; a pair is one plant; a leaf alone grows from out of sight; and open, folding and shut are three pictures', () => {
   const stair = Array.from({ length: 8 }, (_, k) => ({ x: 1000 + (k % 2 ? 60 : -60), y: 2000 - k * 130 })), g = growLeaves([...stair, { x: 3000, y: 2000 }, { x: 3020, y: 1850 }, { x: 4000, y: 2000 }]);
