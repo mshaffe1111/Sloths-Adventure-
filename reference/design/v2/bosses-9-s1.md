@@ -73,7 +73,7 @@ About 2:35. A quick hand hardly less than 2:00: a coal needs its time.
 **So this may be the hardest of all,** and it is the only one where the guardian is on Pokey's side from the first second. *Not he is the enemy. The thorns are.*
 
 ### Idea A: ONE BITE AT A TIME (Yars' Revenge, 1982: nibble through the shield, and back to the safe strip)
-**"Nibble, and run!"** Round him stands a hedge of thorns, higher than Pokey can hop. Sloths eat leaves.
+**"Nibble, and run!"** Round him stands a hedge of thorns, too high to hop. Sloths eat leaves.
 - **Thumb:** run, hop; a tap is a bite.
 - **Round 1:** six bites make a hole. His eyes go red: the thorns throw his arm out, **through the very hole.** Back to the old roots, where nothing grows.
 - **Round 2:** it closes again behind every bite. But slower each time, and paler. High or low: where do I want that arm?
