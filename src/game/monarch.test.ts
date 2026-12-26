@@ -342,3 +342,10 @@ test('round two: she goes on to the next tree in plain sight, over more than a s
   const n = new Monarch(TWO_ROW, false), at = { x: 1210, y: TWO_ROW.floor, grounded: true }, W = { on: false, woke: null, hangs: true }; n.pages = 2; n.spared = true;
   while (n.up < 3) n.step(1 / 30, at, true, 1, W); for (let i = 0; i < 25; i++) n.step(1 / 30, at, false, 1, W); assert.ok(n.mode === 'settles' && n.over); const was = n.count.comes; for (let i = 0; i < 30 * 12 && n.count.comes === was; i++) n.step(1 / 30, at, true, 1, W); assert.ok(n.count.comes > was, 'she never came again');
 });
+test('round two: Dot says why the near flower fails the first time he is heard, and every third time from then on, on both settings; never over another line', () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const t = monarchToy(s), sim = t.sim, P = t.q as unknown as { does: (e: string, h: unknown) => void; word: { text: string } | null; page: object | null }, host = (sim.e as unknown as { pieceHost: object }).pieceHost, said: number[] = [];
+    for (let i = 1; i <= 8; i++) { P.word = null; P.does('looks', host); if ((P.word as { text: string } | null)?.text === DOT_SAYS.heard) said.push(i); } assert.deepEqual(said, [1, 4, 7], s);
+    P.word = { text: 'x' }; P.does('looks', host); P.does('looks', host); assert.equal(P.word.text, 'x'); P.word = null; P.page = null; P.does('looks', host); assert.equal((P.word as unknown as { text: string }).text, DOT_SAYS.heard);
+  }
+});

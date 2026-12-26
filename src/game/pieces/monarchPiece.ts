@@ -178,7 +178,7 @@ export class MonarchPiece implements StagePiece {
       if (!host.easy) { this.hurt = { amount: 1, fromX: p.x, hold: true }; this.soon = true; this.log.push({ t: host.t, what: 'hurt', near: 0 }); }
     } else if (e === 'down') { const D = this.dreams; host.setDown?.(this.row.start, this.lands(), p.facing as 1 | -1); if (D) { D.hangs = { i: 0, t: 0, bend: 0 }; D.off = 0; } else this.fresh.setBack(); }
     else if (e === 'stirs') sound.playRoadStep(-5);
-    else if (e === 'looks') { sound.playStoneHears(); if (!this.heard) { this.heard = true; this.say(DOT_SAYS.heard, 3.6); } }
+    else if (e === 'looks') { sound.playStoneHears(); if (this.heard-- <= 0 && !this.word && !this.page) { this.heard = 2; this.say(DOT_SAYS.heard, 3.6); } }
     else if (e === 'moves') { if (m.near({ x: p.x, y: p.y, grounded: p.grounded }) < 700) sound.playWhoosh(); } // (awake he hears her pass)
     else if (e === 'beside' && this.r3) { this.word = null; this.page = { i: m.pages, left: 1.6, up: 0, x: m.x, y: m.y, side: this.side }; sound.playLand(0.3); } // (he hangs there already)
     else if (e === 'beside') { this.word = null; /* (and while she reads nobody else says anything) */ if (this.swing <= 0 || !this.page || this.page.i === m.pages) { this.side = this.holds(p.x < m.x ? -1 : 1); this.swing = 0; this.swung = { x: p.x, y: p.y }; } this.page = { i: m.pages, left: 1.6, up: 0, x: m.x, y: m.y, side: this.side }; sound.playLand(0.3); }
@@ -192,7 +192,8 @@ export class MonarchPiece implements StagePiece {
     if (this.soon) { this.soon = false; return null; }
     const h = this.hurt; this.hurt = null; return h;
   }
-  private soon = false; private heard = false;
+  private soon = false; /** he is heard so often yet till Dot says why again: the first time, and every third from then on (the lead, 12-26); where another line stands, the next time */
+  private heard = 0;
   /** nobody strikes anybody here: a tap only turns her page, and a thumb that rests on the glass only keeps his eyes open (ENG-W6BASKET's hook) */
   takesTap() { this.m.turn(); const from = BOOK.after + BOOK.opens - BOOK.turn, u = this.book - from; if (u > 0.4 && this.book < BOOK_ENDS - BOOK.shuts) this.book = Math.max(this.book, from + BOOK.leaf * Math.ceil(u / BOOK.leaf)); }
   private get bringing() { return this.brings !== null && this.brings < SEAM.down; }

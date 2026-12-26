@@ -2,7 +2,7 @@
 
 8-10 on the map is the Night-Wing Monarch's own level: three rounds in one stage, nobody is beaten. The old fight is out.
 
-## Last hash: 55d0089d3 (after DIRECT-54 played round two on d7093f25b)
+## The last changes: 55d0089d3 (after DIRECT-54 played round two on d7093f25b)
 They got to her side alone, no heart lost, 86 s and 79 s. Two things were left, and I found a third:
 1. **She was gone in under half a second** when she heard him. Now she flies 1.3 s, wings wide, wherever she goes; over his head where the tree is on his other side. Sideways she is in the picture nearly all the way. Upright a phone shows about 500 of the 920 px between two trees: he sees her go to the edge, and from there her round sign shows where she is.
 2. **The flower before her nose** could be hopped into. On the first page it still works; from the second on she hears who is up there before her in 1.5 s, and behind her is the way. On the low road and its stairs, and on Easy, her ear is as gentle as before.
@@ -18,7 +18,7 @@ They got to her side alone, no heart lost, 86 s and 79 s. Two things were left, 
 
 Built page by touch, rounds 1 / 2 / 3: Normal upright 41 / 51 / 39 s, sideways 41 / 51 / 39 s, Easy upright 29 / 32 / 31 s; all won, no heart lost. The hopper by touch: page one, then none in 75 s, no heart lost. Easy sideways was not played again.
 Gates on 55d0089d3: tsc, 360 tests near it, drawcheck (8-10, 8-71, 8-72), chunkcheck, artcheck, knowncheck, generality: pass. Tests changed for the new rule: which flower, how soon she looks up, asleep in her flowers, how long she flies; new: the hopper and the slow hands.
-**Not cured, for a ruling:** Dot says her line once. A child who misses it has only the white rings and her wings to tell him why the near flower fails.
+**After it, on the lead's yes:** Dot says her line the first time he is heard and every third time from then on, on both settings, never over another line. Played by touch upright on Normal: heard six times in 80 s, she spoke at the first and the fourth. On Easy he was heard once there and she spoke; the later times are proved by the test only. The page builder accepts this state (421 files). Not run again on it: drawcheck.
 
 ## Second round, after two cold players (d7093f25b)
 READ-1 played it at 9b9836c47 to the end three times, DIRECT-54 played its first minutes. What they found, worst first, and what it is now:
