@@ -1,0 +1,24 @@
+// turn27.mjs <port> <outdir>: 8-7 and 8-8 on the page (dev server): he has played a while, the phone is turned both ways, the app goes away and comes back. Nothing of the run may start anew, nothing may go on while he is away
+import { createRequire } from 'node:module'; import fs from 'node:fs';
+const { chromium } = createRequire('/home/user/Sloths-Adventure-/tools/perf/')('playwright'); const [port, out] = process.argv.slice(2);
+const b = await chromium.launch(); let bad = 0; const UP = { width: 390, height: 844 }, SIDE = { width: 844, height: 390 };
+for (const id of (process.env.IDS ?? '8-7,8-8').split(',')) {
+  const ctx = await b.newContext({ viewport: UP, deviceScaleFactor: 1, hasTouch: true, isMobile: true, serviceWorkers: 'block' }), p = await ctx.newPage(), errs = []; await p.addInitScript(() => { const all = []; Object.defineProperty(window, '__engine', { configurable: true, get: () => all.filter((e) => e.currentStage).pop() ?? all[all.length - 1], set: (e) => { all.push(e); } }); }); p.on('pageerror', (e) => errs.push(String(e.message).slice(0, 160)));
+  const cdp = await ctx.newCDPSession(p), turn = (q) => cdp.send('Emulation.setDeviceMetricsOverride', { width: q.width, height: q.height, deviceScaleFactor: 1, mobile: true, screenOrientation: q.width > q.height ? { type: 'landscapePrimary', angle: 90 } : { type: 'portraitPrimary', angle: 0 } }); p.setDefaultTimeout(90000);
+  await p.goto(`http://127.0.0.1:${port}/?lessons=off`); await p.evaluate(() => { localStorage.setItem('sloth_howto_seen', '1'); localStorage.setItem('sloth_coach_done', '1'); });
+  await p.goto(`http://127.0.0.1:${port}/?lessons=off&autostart=1&level=${id}`);
+  for (let i = 0; i < 90; i++) { if (await p.evaluate(() => { const e = window.__engine; return !!e?.currentStage && document.documentElement.dataset.hud === 'vine' && document.documentElement.dataset.hudCard !== '1'; })) break; if (await p.evaluate(() => !!document.querySelector('.sp-next'))) await p.keyboard.press('Escape'); await p.waitForTimeout(500); }
+  await p.waitForTimeout(3000); if (await p.evaluate(() => window.__engine.isPaused)) { await p.locator('button:has-text("Resume")').first().click(); await p.waitForTimeout(1000); }
+  const shot = async (f) => fs.writeFileSync(f, Buffer.from((await cdp.send('Page.captureScreenshot', { format: 'png' })).data, 'base64'));
+  for (const [k, ms] of [['ArrowLeft', 900], ['ArrowRight', 700], ['ArrowUp', 200], ['ArrowLeft', 600]]) { await p.keyboard.down(k); await p.waitForTimeout(ms); await p.keyboard.up(k); await p.waitForTimeout(300); }
+  await p.waitForTimeout(1500);
+  const read = () => p.evaluate(() => { const e = window.__engine, q = e.pieces.find((q) => q.kind === 'nightTree' || q.kind === 'sleepwalk'); const T = q.tree, g = q.ground ?? q.run;
+    return { id: e.currentStage.config.id, x: Math.round(e.player.x), y: Math.round(e.player.y), hp: e.player.hp, lives: e.lives, hurt: e.statHeartsLost, lost: e.statLivesLost, score: e.runScore, t: +e.gameTime.toFixed(2), tree: q.kind === 'nightTree' ? { time: +T.time.toFixed(1), modes: T.beasts.map((b) => b.mode).join(' ') } : { who: Object.keys(q).slice(0, 14).join(' ') }, paused: e.isPaused, w: innerWidth }; });
+  const same = (a, q) => ['id', 'hp', 'lives', 'hurt', 'lost'].every((f) => a[f] === q[f]) && q.t >= a.t;
+  const a = await read(); await shot(`${out}/${id}-1-up.png`); await turn(SIDE); await p.waitForTimeout(2500); const s = await read(); await shot(`${out}/${id}-2-side.png`); await turn(UP); await p.waitForTimeout(2000); const u = await read(); await shot(`${out}/${id}-2b-up.png`);
+  const vis = (h) => p.evaluate((h) => { Object.defineProperty(document, 'hidden', { value: h, configurable: true }); Object.defineProperty(document, 'visibilityState', { value: h ? 'hidden' : 'visible', configurable: true }); document.dispatchEvent(new Event('visibilitychange')); }, h);
+  await vis(true); await p.waitForTimeout(300); const h0 = await read(); await p.waitForTimeout(3000); const h = await read(); await vis(false); await p.waitForTimeout(1200); const v = await read(); await shot(`${out}/${id}-3-back.png`); await p.locator('button:has-text("Resume")').first().click(); await p.waitForTimeout(1500); const r = await read(); await shot(`${out}/${id}-4-on.png`);
+  const ok = same(a, s) && same(s, u) && same(u, h) && h0.t === h.t && h.paused && v.t === h.t && same(h, r) && r.t > h.t && !r.paused && !errs.length; if (!ok) bad++;
+  console.log(`${ok ? 'PASS' : 'FAIL'} ${id}`); for (const [n, q] of [['up', a], ['side', s], ['up', u], ['away', h0], ['away+3s', h], ['back', v], ['resumed', r]]) console.log(`  ${n} ${JSON.stringify(q)}`); console.log(`  page errors ${errs.length} ${errs[0] ?? ''}`); await ctx.close();
+}
+await b.close(); console.log(bad ? `FAIL ${bad}` : 'PASS all'); process.exit(bad ? 1 : 0);
