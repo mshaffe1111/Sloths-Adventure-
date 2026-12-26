@@ -3,6 +3,7 @@ long log on the road (the opening alone, its moss the log's back, drawn out betw
      python3 tools/art/w8/longpieces.py   -> src/assets/w8/slate-trunk.webp (190 wide, 425 high), slate-log.webp (470 wide, 95 high), slate-root.webp (a root over a hole of 310, too thin for him; the little ones run on it)"""
 import numpy as np; from PIL import Image
 B = Image.open('src/assets/w8/slate-burrow.webp').convert('RGBA'); W, H = B.size; A = np.asarray(B).astype(float)
+for y in range(10): A[y, A[y, :, :3].mean(-1) < 60, 3] = 0 # (a black line over the moss, left of the cutting)
 def fade(parts, axis, n):
     """one after another, each melting into the next over n dots (premultiplied, so no dark seam)"""
     pre = lambda q: np.dstack([q[..., :3] * q[..., 3:] / 255, q[..., 3:]]); out = pre(parts[0])
