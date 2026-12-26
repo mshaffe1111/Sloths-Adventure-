@@ -395,10 +395,10 @@ export class WoodVoicePiece implements StagePiece {
     // (turned over in its sleep it has rolled on to its side, and he walks by before it)
     if (lie > 0) { ctx.translate(m.lay * 10 * lie, -R - 13 * lie); ctx.rotate(m.lay * 1.15 * lie); ctx.translate(0, R); }
     if (to) ctx.rotate(to * 0.26 * Math.min(1, m.t / 0.25)); /* (she leans home) */
-    const cy = -R - (m.at === 'looks' ? 5 : 1), up = air ? Math.sin(t * 17) : 0;
+    const cy = -R - (m.at === 'looks' ? 5 : 1), hovers = m.at === 'looks' && !!m.air, up = air || hovers ? Math.sin(t * (hovers ? 13 : 17)) : 0;
     // (in paint she is ART-W6's: asleep under her wings, sitting up as soon as she has heard, or on the wing)
-    if (!(skinOn() && (air ? drawSlateMoth(ctx, up > 0 ? 'raised' : 'out', 0, cy - 4) : drawSlateMoth(ctx, home ? 'folded' : 'sits', seek * 0.4, m.y > this.row.door.floor - 8 && !high ? 3 : 0)))) {
-    if (air || m.at === 'feelers') { const open = air ? 1 : 0.3 + 0.5 * lift, q = 1.28 * R; for (const s of [-1, 1]) { ctx.save(); ctx.translate(0, cy); ctx.scale(s * open, 1);
+    if (!(skinOn() && (air || hovers ? drawSlateMoth(ctx, up > 0 ? 'raised' : 'out', 0, cy - 4 + (hovers ? 4 * Math.sin(t * 3) : 0)) : drawSlateMoth(ctx, home ? 'folded' : 'sits', seek * 0.4, m.y > this.row.door.floor - 8 && !high ? 3 : 0)))) {
+    if (air || hovers || m.at === 'feelers') { const open = air || hovers ? 1 : 0.3 + 0.5 * lift, q = 1.28 * R; for (const s of [-1, 1]) { ctx.save(); ctx.translate(0, cy); ctx.scale(s * open, 1);
       ctx.fillStyle = '#c8c6d6'; ctx.beginPath(); ctx.ellipse(q * 1.2, q * (0.45 - 0.12 * up), q * 0.62, q * 0.42, 0.45, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#b4b2c4'; ctx.beginPath(); ctx.ellipse(q * 1.5, -q * (0.35 + 0.35 * up), q * 1.1, q * (0.62 + 0.12 * up), -0.45 - 0.35 * up, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); } }
     ctx.fillStyle = '#fbf6e4'; ctx.beginPath(); ctx.ellipse(0, cy, R * (1 + breath), R * (1 - breath) * (home ? 0.94 : 1), 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ebe3c9'; for (const [x, y, q] of [[0.16, -0.66, 0.13], [-0.62, -0.42, 0.09]] as const) { ctx.beginPath(); ctx.arc(x * R, cy + y * R, q * R, 0, 7); ctx.fill(); }
     // (the blanket: two wings laid one over the other before it)

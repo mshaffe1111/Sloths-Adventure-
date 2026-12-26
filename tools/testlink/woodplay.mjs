@@ -2,6 +2,7 @@
  *  JITTER=<n>: the same hand with another rhythm at every step (how long it thinks, how quick its second flick is, how near the edge it jumps, and now and then it stands and looks): one rhythm finds only one kind of fault.
  *  8-94: all of it, with the quiet place (he stands still there) and, with FIND=1, the old one of the find.
  *  FROM=last (8-95): begin at the last stretch, all three with him. ONE=1: there he only holds on, and never calls.
+ *  8-9: the real level, in the game itself (PORT: a vite dev server), to its end card.
  *  8-92: with the second pair of moths and the long log. FROM=pair: begin at the trunk, all three with him.
  *    PAGE=tools/testlink/dist-toy-w89: on the BUILT page (before a hash goes out, always)
  *    PORT=5250 node tools/testlink/woodplay.mjs <8-97|8-96|8-95|8-94> <up|side> <slow> [normal|easy] [stills folder]      a vite dev server on PORT */
@@ -41,7 +42,7 @@ if (process.env.FIND) { /* (somebody answered from above: up again by the low bo
 await mark('C');
 }
 {
-  const Q = id === '8-94' || id === '8-92' ? 520 : 0, S = 440 + Q, pillows = id !== '8-97', long = id === '8-92', full = id === '8-94' || long, X = long ? 2930 : 0, N = long ? 1340 : 0, last = id === '8-95' || full, asleep = async () => (await see()).kids.some((k) => k.asleep), two = (x0, x1) => until((z) => z.kids.every((k) => k.asleep || (k.mode === 'sits' && k.x > x0 && k.x < x1)), 5);
+  const Q = id === '8-94' || (id === '8-92' || id === '8-9') ? 520 : 0, S = 440 + Q, pillows = id !== '8-97', long = (id === '8-92' || id === '8-9'), full = id === '8-94' || long, X = long ? 2930 : 0, N = long ? 1340 : 0, last = id === '8-95' || full, asleep = async () => (await see()).kids.some((k) => k.asleep), two = (x0, x1) => until((z) => z.kids.every((k) => k.asleep || (k.mode === 'sits' && k.x > x0 && k.x < x1)), 5);
   // (the sleeper: from a bough beyond her pillow, she stays; from the bough before it, they run over her)
   if (process.env.FROM !== 'last') { if (process.env.FROM !== 'pair') {
   if (full) { await to(3150); await sleep(2600); await still('they lean on him'); await sleep(1500); await still('not asleep'); await sleep(4200); await still('held it open'); await think(); await climb(3500 + 150); await call('she nods off'); await two(3410, 3590); await think(); await to(3240); await call('over her'); await until((z) => z.kids.every((k) => !k.asleep), 5); await think(); await climb(3500 + 150); await call(); await mark('Q and S'); }
@@ -79,6 +80,7 @@ await mark('C');
       await to(9690, false); await steer(0); await until((z) => z.g && Math.abs(z.vx) < 20, 1); if (!(await up(820))) { await to(9640); await hop(1, 1); } await to(9712); await hop(1, 1); await to(9950, false); await still('two stumps on the way home'); await until((z) => z.y > 780 && z.g, 3); await still('a step down'); await to(10056); await hop(1, 1); await to(10290, false); await still('and she sleeps'); await until((z) => z.y > 780 && z.g, 3); await still('quiet'); await to(10585); await until((z) => z.kids[2].mode === 'home', 3); await mark('R'); await until((z) => z.kids.every((k) => k.mode === 'home'), 6); } else {
     await to(5530 + Q + X); if (!(await see()).kids.every((k) => k.mode === 'home')) await call('home'); } }
   else await to(4215 + S); await until((z) => z.kids.every((k) => k.mode === 'home'), 6); await mark('home'); await sleep(6200); await still('she looks'); await sleep(3000); await still('the end');
+  if (id === '8-9' && !built) { await steer(1); for (const [n, t] of [['through the door', 2600], ['the end card', 5000], ['the end card, whole', 6000]]) { await sleep(t); if (n !== 'through the door') await steer(0); await still(n); } process.exit(0); }
 }
 if (process.env.LOG) console.log(await p.evaluate(() => window.__engine().pieces.find((q) => q.kind === 'woodVoice').log.filter((e) => e.what !== 'feelers').map((e) => `${e.t.toFixed(1)} ${e.what} ${Math.round(e.x)},${900 - Math.round(e.y)}`).join('; ')));
 const q = await see(); console.log(`${id} ${way} ${setting}${seed0 ? ` rhythm ${seed0}` : ''}, hand ${slow / 1000} s: ${q.kids.filter((k) => k.mode === 'home').length} of ${q.kids.length} home${q.elder ? `, the old one ${q.elder}` : ''} | ${lost.join(' | ')} | calls ${q.calls}, her words ${q.said}`); built?.srv.close(); await b.close(); process.exit(q.kids.every((k) => k.mode === 'home') ? 0 : 1);
