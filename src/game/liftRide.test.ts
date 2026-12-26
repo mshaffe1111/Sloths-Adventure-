@@ -93,3 +93,11 @@ test('pickFloor: in the basket when it sits flush on the path, on the path or th
   assert.equal(pickFloor([ledge, basket], 450), ledge);
   assert.equal(pickFloor([], 0), undefined);
 });
+
+test('a thin floor he fell on is never fallen through to the wall right under it, whichever comes first in the stage (ENG-W5D, 9-8)', () => {
+  const floor = { x: 0, y: 100, width: 400, type: 'solid' }, wall = { x: 190, y: 124, width: 12, type: 'solid' };
+  assert.equal(pickFloor([wall, floor], 196, 94), floor);
+  assert.equal(pickFloor([floor, wall], 196, 94), floor);
+  // (from under the floor's top, a step's height: as it was, the stage's order)
+  assert.equal(pickFloor([wall, floor], 196, 110), wall);
+});

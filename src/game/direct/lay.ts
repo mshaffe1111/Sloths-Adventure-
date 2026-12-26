@@ -42,7 +42,7 @@ import { railEnds, railFaults, railY } from '../predators/rail.ts';
 import { HUSH, hushFaults, lanternPost, type Border, type Lantern, type LeafStrip } from '../hush.ts';
 import { FIND_BY_ID } from '../finds.ts';
 import type { CopyRow } from '../copyHand.ts'; // (ENG-W7DIG)
-import { BEHIND, behindFaults, type BehindRow } from '../behindHim.ts'; // (ENG-W5D)
+import { BEHIND, behindFaults, ownFloors, type BehindRow } from '../behindHim.ts'; // (ENG-W5D)
 import { HANDS2, hoardFaults, type HoardRow } from '../twoHands.ts'; // (ENG-W5D)
 import { slideFaults, slideOf, slideSlabs, type SlideRow, type SlideStage } from '../w7Slide.ts'; // (ENG-W5D)
 import { DUG_MOMENTS, SHUT, dugBlocks, dugCols, dugOver, dugFaults, holeFaults, BAY as DUG_BAY, topOf as dugTop, type DugHall } from '../dugHall.ts'; // (ENG-W6LIGHTS)
@@ -232,7 +232,7 @@ export interface Floor { x0: number; x1: number; y: number; /** a piece draws it
 /** a root under the roof: its two ends, the floor it hangs over and how far over it (the rope he hangs and creeps under) */
 /** (each end is set under a giant glow-cap, CAP, unless `bare`) */
 export interface Root { x0: number; x1: number; floor: number; up: number; bare?: true; /** the only way on (a root over water) */ required?: boolean; /** petals along it, this many, evenly */ petals?: number }
-export interface Climb { x: number; top: number; bottom: number; /** World 5: orchids stand out of its bark where a hand goes, left and right, softly lit: the way up is the brightest upright thing there (w5RoomsLook.ts drawHolds) */ holds?: true; /** taken only by a thumb straight up (types.ts Vine.straight) */ straight?: true; /** its foot is in the air: a creeper over the end of a ledge, that end's x (hungVine.ts), never a post */ hung?: number }
+export interface Climb { x: number; top: number; bottom: number; /** World 5: orchids stand out of its bark where a hand goes, left and right, softly lit: the way up is the brightest upright thing there (w5RoomsLook.ts drawHolds) */ holds?: true; /** taken only by a thumb straight up (types.ts Vine.straight) */ straight?: true; /** its foot is in the air: a creeper over the end of a ledge, that end's x (hungVine.ts), never a post */ hung?: number; /** side by side with others: a push goes from one to the next, hand over hand (vineField.ts; ENG-W5D) */ field?: true }
 /**
  * A SOLDIERS' TAUT LINE (World 4, 4-4 "Both Hands"; ENG-44A P1): a line strung from `x0` to `x1` at `y` (its ends' height; it sags a
  * little between them, rope.ts ROPE_SAG), the rope he hangs from and creeps along hand over hand (a Rope with look 'line', required).
@@ -1066,7 +1066,7 @@ export interface DirectLayout {
   /** it ends by itself, with no door (GeneratedStage.endsSelf): its own piece says when (StagePiece.ends; 7-9's brow, 7-8's last door) */
   endsSelf?: true;
   /** the level is one room: the view never goes past its sides (cameraFollow.ts roomXRange) */
-  room?: { x0: number; x1: number; /** sideways the view is this tall (ENG-W5D) */ land?: number; /** its way out at the right (cameraFollow.ts RoomOut) */ out?: { from: number; floor: number; x1: number } };
+  room?: { x0: number; x1: number; /** sideways the view is this tall (ENG-W5D) */ land?: number; /** its way out at the right (cameraFollow.ts RoomOut) */ out?: import('../cameraFollow.ts').RoomOut; in?: import('../cameraFollow.ts').RoomIn };
 }
 /** a direct level: its stage id and its hand-made layouts (today one; another is one more block), each on both settings */
 export interface DirectLevel {
@@ -1446,7 +1446,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       vines.push({ id: vineId, x: d.x, topY: d.top, bottomY: d.bottom, swaySpeed: 0, swayPhase: 0, vineType: 'tree_climb', rope: true, off: true } as Vine);
       letDowns.push({ vineId, x: d.x, top: d.top, bottom: d.bottom, knot: d.knot, rope: { x0: R.x0, x1: R.x1, y: R.floor - R.up }, after: [], bi });
     }
-    for (const c of b.climbs ?? []) vines.push({ id: vines.length + 1, x: c.x, topY: c.top, bottomY: c.bottom, swaySpeed: 1.1, swayPhase: (c.x * 0.013) % 6.28, vineType: 'tree_climb', ...(c.holds ? { holds: true as const } : {}), ...(c.straight ? { straight: true as const } : {}), ...(c.hung !== undefined ? { hung: c.hung } : {}) } as Vine);
+    for (const c of b.climbs ?? []) vines.push({ id: vines.length + 1, x: c.x, topY: c.top, bottomY: c.bottom, swaySpeed: 1.1, swayPhase: (c.x * 0.013) % 6.28, vineType: 'tree_climb', ...(c.holds ? { holds: true as const } : {}), ...(c.field ? { field: true as const } : {}), ...(c.straight ? { straight: true as const } : {}), ...(c.hung !== undefined ? { hung: c.hung } : {}) } as Vine);
     for (const t of b.threads ?? []) {
       const th: Thread = { ...t, id: threads.length + 1 };
       if (th.climb) vines.push(vineOfThread(th, (th.vineId = vines.length + 1)));
@@ -2134,6 +2134,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const badGates = gateRows.flatMap((g) => gateFaults(g, platforms, easy));
   if (badGates.length) throw new Error(`direct level ${config.id}: ${badGates.join('; ')}`);
   for (const g of behind?.row.gates ?? []) { behind!.gates.push(pid); platforms.push({ id: pid++, x: g.x - BEHIND.gate / 2, y: g.top, width: BEHIND.gate, height: g.floor - g.top, type: 'solid', art: 'kit', shuts: true } as Platform); } // (ENG-W5D)
+  // (its seesaws' two ends each, then its buds: thin, he hops up through them; the piece moves them and opens them, ENG-W5D)
+  for (const f of behind ? ownFloors(behind.row) : []) { behind!.gates.push(pid); platforms.push({ id: pid++, x: f.x - f.w / 2, y: f.y, width: f.w, height: 12, type: 'solid', art: 'kit', broken: f.shut, ...(f.end ? { rises: true as const } : {}) } as Platform); }
   for (const d of hoard?.row.doors ?? []) { hoard!.doors.push(pid); platforms.push({ id: pid++, x: d.x - HANDS2.door / 2, y: d.top, width: HANDS2.door, height: d.floor - d.top, type: 'solid', art: 'kit', shuts: true } as Platform); } // (ENG-W5D)
   const winchGates: Gate[] = [];
   for (const g of gateRows) {

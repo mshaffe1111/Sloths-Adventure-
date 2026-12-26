@@ -5,12 +5,15 @@ import { behindLayout, behindRoute, THREAD98_TOY, type Way98 } from '../game/dir
 import type { BehindHimPiece } from '../game/pieces/behindHimPiece.ts';
 
 const TOY: Toy = {
-  id: THREAD98_TOY, ways: [['whole', 'The whole'], ['turn', 'The first turn'], ['hop', 'A hop for nothing'], ['row', 'Two, and a ring'], ['under', 'Under it'], ['two', 'Two lanterns'], ['last', 'The last ring']], lay: (way, setting) => { now = way as Way98; return behindLayout(setting, now); },
+  id: THREAD98_TOY, ways: [['whole', 'The whole'], ['turn', 'It hangs behind me'], ['hop', 'A hop for nothing'], ['cords', 'Three cords'], ['row', 'Two, and a ring'], ['throw', 'It throws me'], ['shaft', 'It climbs too'], ['slide', 'It rides away'], ['round', 'Round and round'], ['under', 'Under it'], ['stair', 'My stair'], ['run', 'At a run'], ['all', 'All of it'], ['last', 'The last ring']], lay: (way, setting) => { now = way as Way98; return behindLayout(setting, now); },
   line: 'It does what I did.',
-  gone: (pieces) => ((pieces.find((q) => q.kind === 'behindHim') as unknown as BehindHimPiece | undefined)?.it.t ?? 0) > 4,
+  // (said when it first comes, and gone 4 s later: before that there is no 'it')
+  gone: (pieces) => { const b = (pieces.find((q) => q.kind === 'behindHim') as unknown as BehindHimPiece | undefined)?.it; if (!b || b.t < 0.1) { came = Infinity; return false; } if (b.it) came = Math.min(came, b.t); return b.t > came + 4; },
+  here: () => came < Infinity,
 };
 /** (which one he plays now, and the way through it, for the hand that plays the built page: tools/testlink/w9play.mjs) */
 let now: Way98 = 'whole';
+let came = Infinity;
 (window as unknown as { __route9?: unknown }).__route9 = () => behindRoute(now);
 /** (never over him: low, under the first floor; sideways at the top) */
 const LINE = '.ft .ft-line { bottom: calc(env(safe-area-inset-bottom, 0px) + 5%); } @media (orientation: landscape) { .ft .ft-line { bottom: auto; top: calc(env(safe-area-inset-top, 0px) + 8px); } }';

@@ -1,0 +1,30 @@
+/** HIS WHOLE WAY, SEWN (threadPicture.ts; World 9's 9-8; ENG-W5D): a bird, whatever way he came, and his own way in it. */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { sew, WIGGLE, type Dot2 } from './threadPicture.ts';
+
+const way = (f: (u: number) => Dot2, n = 900): Dot2[] => Array.from({ length: n }, (_, k) => f(k));
+const plain = sew([]), off = (q: ReturnType<typeof sew>) => q.map((s, k) => Math.hypot(s.x - plain[k].x, s.y - plain[k].y));
+
+test('the bird: inside her box, whole, in five threads; her beak on the back of her head, three feathers in her tail', () => {
+  assert.equal(plain.filter((s) => s.under).length, 5);
+  assert.ok(plain.every((s) => s.x > 0 && s.x < 100 && s.y > 0 && s.y < 100));
+  // (she looks to the left: her eye there, and the longest thing at her head to the right)
+  const eye = plain.at(-1)!, beak = plain.filter((s) => s.y < 30).reduce((a, s) => (s.x > a.x ? s : a));
+  assert.ok(eye.x < 45 && beak.x > 90);
+  const tail = plain.slice(0, Math.floor(plain.length * 0.4)).filter((s, k, q) => k > 0 && k + 1 < q.length && s.x + s.y > q[k - 1].x + q[k - 1].y && s.x + s.y >= q[k + 1].x + q[k + 1].y && s.x + s.y > 160);
+  assert.equal(tail.length, 3, 'three feathers');
+});
+
+test('a straight way leaves her plain; every hop is a wiggle, a lap is a bigger one, where on the line it was on his way; and she is still a bird', () => {
+  const flat = off(sew(way((k) => ({ x: k * 12, y: 0 })))), hops = off(sew(way((k) => ({ x: k * 12, y: k % 30 < 10 ? -90 * Math.sin((k % 30) * 0.314) : 0 }))));
+  assert.ok(Math.max(...flat.slice(60, 500)) < 0.6, `${Math.max(...flat.slice(60, 500))}`);
+  assert.ok(Math.max(...hops) > 1.5 && Math.max(...hops) <= WIGGLE.most + 0.01);
+  const once = off(sew(way((k) => ({ x: k * 12, y: k > 300 && k < 320 ? -150 : 0 })))), at = once.indexOf(Math.max(...once)) / once.length;
+  assert.ok(Math.abs(at - 0.345) < 0.05, `his one hop a third of the way is at ${at.toFixed(2)} of the line`);
+});
+
+test('two who came by other ways have other birds', () => {
+  const a = sew(way((k) => ({ x: 200 * Math.sin(k * 0.05), y: -k * 5 }))), b = sew(way((k) => ({ x: 200 * Math.sin(k * 0.08), y: -k * 5 })));
+  assert.ok(a.filter((s, k) => Math.hypot(s.x - b[k].x, s.y - b[k].y) > 1).length > a.length * 0.3);
+});
