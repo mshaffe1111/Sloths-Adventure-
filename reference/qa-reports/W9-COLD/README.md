@@ -296,3 +296,27 @@ Smaller:
 
 Sideways: whole to the end in one go, 35 s, everything in view. The menu button covers the lid upstairs for a moment.
 Limits: clock stepped by me, no sound, nothing about how hard it feels. After the fourth try at the gate I read the rule in the code (the 36 px), so from there on not cold. Easy not played.
+
+## 9-8 whole, sixteen questions (c592294aa, toy w98, Normal; upright to the door, then sideways to the door)
+
+**YES. It is the strongest level of World 9.** Three things to do before it is full, in this order.
+
+![The light lands on the other end and throws him; three vines, three lamps; three rounds, three flames; his own stair; the run; the cloth](98-whole.jpg)
+
+I have known this level since yesterday (three shorter versions). So I am cold to the new floors and the cloth, not to the rule.
+
+**1. Does one know the rule without being told?** Yes. The line hangs from the spool, the light runs along it, on the first floor, before anything hard comes. "It does what I did." stands there while it happens and never comes again. I can't say how it would be without those words. What I did NOT know by myself: that the ring on the gate is held (I stood before it and was caught; on the next try I pushed on, and he took hold). A real thumb pushes on anyway.
+
+**2. Which one is one too many? The tenth: the two lamps that ride side by side.** The ninth has the "oh!" (jump where the lamp WILL be, not where it is). The tenth asks the same once more, only narrower, and has nothing new to show. It has no name in the menu either. And from the eighth to the thirteenth there are six floors in a row to think about, without a breath. Take it out and put a floor there that is only climbed, like the seventh. Don't take out: the seesaw (the best moment), round and round, my stair, the run.
+How often I was caught, upright (my thumb is clumsy, so only as a comparison): floors 1 to 7: 1, 2, 4, 0, 1, 1, 0; vines 5; it rides away 1; the two lamps 4; round and round 6; under it 1; my stair 6; the run 4; all of it 0; last ring 1.
+"All of it" on the first try, because the floors before had taught me every piece of it. That is as good as it gets.
+
+**3. What do you feel at the cloth?** First a real "oh!": the light that chased me is a needle, the spools were thread the whole time. Then it's beautiful, it sews, it comes back and sits down beside him. And then a small question: a bird. Whose? For sixteen floors it does what I did, and at the end it does something that I didn't do. If the bird belongs to the story, leave it, but let it put ONE thing of mine beside it: a small sloth in the corner, last of all, before it comes back. Then the level answers whoever has grown fond of it. (Guess, not tried.)
+
+**What to repair, worst first:**
+1. **He is caught while he catches his breath.** Up the vine, floor done, he stands still and looks: about a second and a half later the light is there and throws him back to the BEGINNING of the floor he has just finished. The new spool only counts once he has walked to it: 100 px away after the vines, 230 px after "Under it". Happened to me on exactly those two, the longest ones. Every child stands still there. Let the new floor count as soon as he stands on it (or let the light go out at the top of the vine).
+2. **On the three vines, holding sideways goes only one vine far.** Then he hangs there, thumb still held, till the light has him. It wants a new swipe for each. If held, let him go on.
+3. **Round and round:** I first hopped to and fro on the small shelf, four times, and ran into my own light each time. That it's meant as a circle one sees only once one does it. One flame burning after the first pass helps a lot. A few worn marks on the floor in a circle would be enough.
+
+Sideways: all sixteen floors to the door. The second bud and the lamp of "Under it" are cut off above while he runs; where he stands still at "Under it", the view opens and shows it. Good like that.
+Limits: clock stepped by me, so nothing about speed or how hard it feels; no sound; Easy not played; no page errors.
