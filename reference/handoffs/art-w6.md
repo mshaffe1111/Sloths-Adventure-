@@ -11,8 +11,11 @@ Branch `t-art-w6` only. Everything $0. Each picture goes to its level's helper a
 | 9-4 second paint, on the whole level | abaaea33e7fed44e3cccf3c4af55b6288cda1d80 on t-eng-w9fire 4f0cb362b | told ENG-W9FIRE | drawcheck, Easy, a phone |
 | 8-9's two holes: roots and grass | e2118dda95a4e7bee459e4701b114c13be222f60 on 62711737f | told ENG-W89 | a play, drawcheck, a phone |
 | 9-8 whole in paint (page w98p), window, night | bcf92a10e982150b1de52489e188fb345d695a2e | lead: yes to all of it; told ENG-W5D | drawcheck, Easy, a phone |
+| 9-1's sleepers breathe, eye, teapot, dawn sky | cbbc6e3f4f01c94731abf089445f16db45b46428 on 9ba2df9be | told ENG-W6LEAF | sideways the late thumb is not out in 200 s, with or without my paint; drawcheck, a phone |
+| 9-5 he shakes his head (heroNo.ts) | cb0d8f9182796657f9aaac37fd82a00835e8e4e3 on 3375334c4 | told ENG-W5H, lead to look first | a whole play, drawcheck |
 
-**Next:** what the lead and ENG-W5D say about 9-8. Then the list below, points 4, 5 (only "I can't" and the twigs are left), 6, 7. The 8-2 maker: `reference/art/w8-blooms/moonrise.py` (in that commit).
+9-8 is joined (89c7838ec, ENG-W5D changed `Sewing` in threadPaint.ts: take the file from there). 8-2 is joined (56ea09fc7).
+**Next:** the lead's answer. Left: 9-1's stump with its ember and chips; 9-5's hanging twigs at noon (ask ENG-W5H); 8-9's littlest on his back and the long log, if the longer wood holds; 9-6 when the lead says so; 9-1's "straight line with brown streaks behind the pool, upright" (READ-1; not found, still asked for).
 
 ---
 (12-25)
