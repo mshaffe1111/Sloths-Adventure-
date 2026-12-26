@@ -379,4 +379,4 @@ export class StickPiece implements StagePiece {
     for (const q of this.puffs) { const u = q.t / q.for; stampPuff(ctx, q.x, q.y, q.r * (0.7 + 0.8 * u), 1 - u, q.dark); }
   }
 }
-export const STICK_PIECE: PieceKind = { id: 'stick', start: (stage, host) => { if (!stage.stick) return null; wearW9(!stage.gray); inW9('pepper'); return new StickPiece(stage.stick, !!host.easy, stage.hotGround); } };
+export const STICK_PIECE: PieceKind = { id: 'stick', start: (stage, host) => { if (!stage.stick) return null; wearW9(!stage.gray); inW9('pepper'); inW9('sleeper'); return new StickPiece(stage.stick, !!host.easy, stage.hotGround); } };

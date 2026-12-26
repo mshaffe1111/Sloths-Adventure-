@@ -27,4 +27,11 @@ export const W9_PAINT = {
   'wet': ['pepper', 0, 1552, 900, 78],
   'burnt': ['pepper', 904, 1552, 90, 48],
   'peg': ['pepper', 998, 1552, 90, 36],
-} as const satisfies Record<string, readonly ['ground' | 'pepper', number, number, number, number]>;
+  // (made by reference/art/w9-pepper/sleepers.py)
+  'jag-full': ['sleeper', 0, 0, 786, 384],
+  'jag-flat': ['sleeper', 790, 0, 786, 384],
+  'jag-bare': ['sleeper', 0, 388, 786, 384],
+  'jag-snug': ['sleeper', 790, 388, 120, 132],
+  'jag-eye': ['sleeper', 914, 388, 78, 72],
+  'jag-shade': ['sleeper', 0, 776, 786, 42],
+} as const satisfies Record<string, readonly ['ground' | 'pepper' | 'sleeper', number, number, number, number]>;
