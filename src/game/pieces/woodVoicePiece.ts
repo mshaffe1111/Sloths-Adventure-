@@ -64,6 +64,8 @@ export class WoodVoicePiece implements StagePiece {
       if (e.what === 'shoved') { let side = p.x < e.x ? -1 : 1; if (this.walled(host, e.x + side * 72) && !this.walled(host, e.x - side * 72)) side = -side; /* (never into something solid: he came out on its other side) */ { const d = e.x + side * 72 - p.x; p.x += Math.sign(d) * Math.min(Math.abs(d), NUDGE.step); } if (p.vx * side < 0) p.vx = 0; if (this.shoved > 0) continue; this.shoved = 0.8; this.wood.push(e.who, p.x); host.toss?.(NUDGE.up, side * NUDGE.along); sound.playWhoosh(); this.log.push({ ...e, t: host.t }); continue; }
       this.log.push({ ...e, t: host.t });
       if (e.what === 'call') { if (H) { this.lids = Math.max(0, this.lids - 0.32); this.nod *= 0.4; } /* (his own call keeps him awake) */ sound.playPuzzle('press'); this.lean = this.wood.kids.some((k) => k.hm > 0 && (k.mode === 'sits' || k.mode === 'comes') && k.seen >= WOOD.word.meets) ? LEAN.stays : 0; } // (called, and somebody is too far off: the picture leans back to them, or their "...hm?" stands at the edge they are at: no arrow (the lead, 12-25))
+      else if (e.what === 'mounts') sound.playPuzzle('press');
+      else if (e.what === 'set off') { this.swing = { from: [p.x, p.y], to: [e.x, e.y], t: 0 }; p.facing = e.x < p.x ? -1 : 1; sound.playWhoosh(); }
       else if (e.what === 'hangs') { this.sway.x = this.sway.v = 0; sound.playPuzzle('press'); p.facing = 1; }
       else if (e.what === 'slips') sound.playWhoosh();
       else if (e.what === 'swings') { this.swing = { from: [p.x, p.y], to: [e.x, e.y], t: 0 }; p.facing = e.who < 0 ? -1 : 1; sound.playWhoosh(); }
@@ -75,7 +77,7 @@ export class WoodVoicePiece implements StagePiece {
       else if (e.what === 'word') { sound.playStoneSigh(); host.shake(0.1); }
       else if (e.what === 'lands' || e.what === 'feelers') sound.playWhoosh();
       else if (e.what === 'caught' || e.what === 'lifts') sound.playCrumble();
-      else if (e.what === 'nods off' || e.what === 'turns back' || e.what === 'picks up' || e.what === 'strokes') sound.playStoneSigh();
+      else if (e.what === 'nods off' || e.what === 'turns back' || e.what === 'picks up' || e.what === 'strokes' || e.what === 'stirs') sound.playStoneSigh();
       else if (e.what === 'trodden') sound.playCrumble();
       else if (e.what === 'wakes') sound.playPuzzle('press');
       else if (e.what === 'home') sound.playFlowerPickup(3);
@@ -156,6 +158,7 @@ export class WoodVoicePiece implements StagePiece {
   }
   /** he hangs from the bloom */
   places(host: PieceHost) {
+    { const q = this.wood.seat, p = host.player; if (q) { const u = Math.min(1, this.wood.ride!.t / 0.12); p.x += (q.x - p.x) * u; p.y += (q.y - p.y) * u; p.vx = p.vy = 0; p.grounded = true; return true; } }
     const S = this.swing, L = WOOD.bloom.swing; if (S) {
       const p = host.player, u = Math.min(1, (S.t += 1 / 30) / L.long); p.x = S.from[0] + (S.to[0] - S.from[0]) * u; p.y = S.from[1] + (S.to[1] - 3 - S.from[1]) * u - Math.sin(Math.PI * u) * L.high; p.vx = (S.to[0] - S.from[0]) / L.long * (u < 1 ? 1 : 0.2); p.vy = u < 1 ? 0 : 120; p.grounded = false; if (u >= 1) this.swing = null; return true;
     }
@@ -163,6 +166,8 @@ export class WoodVoicePiece implements StagePiece {
     // (a push gets no one off the flower, but it is answered: he swings that way, and back when it is over)
     const W = WOOD.bloom.sway, D = this.sway, way = host.steer ?? 0; D.v += ((way * W.far - D.x) * W.pull - D.v * W.calm) / 30; D.x = Math.max(-W.most, Math.min(W.most, D.x + D.v / 30));
     p.x += (B.x + D.x - p.x) * (this.wood.hang!.t < 0.4 ? 0.3 : 0.8); p.y += (f - Math.abs(D.x) * 0.16 - p.y) * 0.3; p.vx = p.vy = 0; p.grounded = false; return true; }
+  /** he stands till she sleeps again on his back */
+  holdsHim() { return this.wood.stirred > 0; }
   /** in paint he is the bridge himself: both paws on the flower, a foot on each bank */
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean { const B = this.wood.hang?.at, p = host.player; return !!B && skinOn() && drawBridge(ctx, p.x, p.y, B.hole, B.floor, this.nod); }
   /** a tap is his voice */
@@ -375,7 +380,7 @@ export class WoodVoicePiece implements StagePiece {
    *  asleep, no moon and no lamp */
   private moth(ctx: CanvasRenderingContext2D, m: Moth, t: number) {
     const air = m.at === 'flies' || m.at === 'back' || m.at === 'carries', home = m.at === 'home', awake = !home, lie = home && m.over ? this.lies.get(m) ?? 0 : 0, R = 28, breath = home ? 0.03 * Math.sin(t * 1.6) : 0, lift = m.at === 'feelers' ? Math.min(1, m.t / 0.15) : awake ? 1 : 0, seek = m.at === 'looks' ? Math.sign(Math.sin(m.t * 5)) * 4 : 0;
-    const high = this.perch.get(m) ?? 0; ctx.save(); ctx.translate(m.x, m.y - (air ? 34 : 0) - high); ctx.lineJoin = ctx.lineCap = 'round'; ctx.strokeStyle = C.ink; ctx.lineWidth = 3;
+    const high = this.perch.get(m) ?? 0; ctx.save(); ctx.translate(m.x, m.y - (air ? 34 : 0) - high + (this.wood.ride?.m === m && !air ? WOOD.back.dip * Math.sin(Math.PI * Math.min(1, this.wood.ride.t / WOOD.back.gives)) : 0)); /* (she gives under him) */ ctx.lineJoin = ctx.lineCap = 'round'; ctx.strokeStyle = C.ink; ctx.lineWidth = 3;
     // (turned over in its sleep it has rolled on to its side, and he walks by before it)
     if (lie > 0) { ctx.translate(m.lay * 10 * lie, -R - 13 * lie); ctx.rotate(m.lay * 1.15 * lie); ctx.translate(0, R); }
     const cy = -R - (m.at === 'looks' ? 5 : 1), up = air ? Math.sin(t * 17) : 0;
