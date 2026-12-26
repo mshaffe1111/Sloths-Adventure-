@@ -12,7 +12,7 @@
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { validateStage, type CheckGraph } from './levelCheck.ts';
+import { validateStage, walkUnderSlotsAll, type CheckGraph } from './levelCheck.ts';
 import { setDifficulty } from './difficulty.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { layout810 } from './direct/level810.ts';
@@ -76,7 +76,9 @@ test('planted: a pit with no way up; a landing over 15 s from where he was; a dr
   assert.ok(stairs.some((e) => /^asleep: off the .* no way back up, nor to her/.test(e)), stairs.join('; ').slice(0, 400));
 });
 test('the four places, played: no heart, and back on the floor he left in under 5 s; and what the check says of each is no less than what the hand took', () => {
-  const st = stage(); let g: CheckGraph | null = null; validateStage(st, { inspect: (x) => { g = x; } });
+  const st = stage(); let g: CheckGraph | null = null;
+  // (the rule for roads would call these, and no others: awake two in the first wood and one in the third; the fourth is in the dream)
+  assert.deepEqual(walkUnderSlotsAll(st), []); assert.deepEqual(walkUnderSlotsAll({ ...st, monarch: undefined }).map((q) => /x=(\d+)/.exec(q.text)![1]), ['480', '2480', '7720']); validateStage(st, { inspect: (x) => { g = x; } });
   // (as if he could be beside her from nowhere: only the way back to the floor he left)
   const bare = (k: string) => k.replace(/~\d+$/, ''), G = g! as CheckGraph; // (a floor between two trunks goes by a piece's name in there)
   const adj = new Map<string, Set<string>>(); for (const [k, to] of G.adj) for (const q of to) (adj.get(bare(k)) ?? adj.set(bare(k), new Set()).get(bare(k))!).add(bare(q));

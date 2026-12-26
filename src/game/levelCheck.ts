@@ -898,6 +898,8 @@ export interface WalkUnderSlot { id: string; text: string; /** the floor he walk
 /** every walk-under slot on a stage, known ones included (walkUnderSlot.known.json lists the live ones found the day the rule landed) */
 export function walkUnderSlotsAll(stage: GeneratedStage): WalkUnderSlot[] {
   // (a hand-made level: every step up onto a thin floor he cannot walk, this rule's among them; THIN_STEP.fromWorld: its scope)
+  // (a level of rounds has no road for a fall to cost: dreamCheck.ts asks what each fall costs, off every floor's end, roundFalls.ts. ENG-W6MUD, the lead 12-26)
+  if (stage.monarch) return [];
   if (stage.direct && stage.config.worldIndex >= THIN_STEP.fromWorld) return thinSteps(stage);
   const out: WalkUnderSlot[] = [];
   // (ground he walks on as it stands: a solid floor, or a fragile one before it goes; a moving, drifting or bouncing piece is no place to
