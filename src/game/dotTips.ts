@@ -109,7 +109,6 @@ export const FIRST_OF: Readonly<Record<string, string>> = {
   "This one's cold. Give it a light.": 'homeGift',
   'Up the tree!': 'homeTree',
   "It's cold. Sit with it.": 'homeSit',
-  'One light left! Find a flower.': 'homeLow',
   // (the zones' first lines, engine.ts ZONE_LINE: the same things the stage hints teach, so each is said once)
   'Sticky webs! They slow you down.': 'web',
   'The tide rises and falls.': 'tide',

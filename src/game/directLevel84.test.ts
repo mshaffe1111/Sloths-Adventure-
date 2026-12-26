@@ -16,7 +16,9 @@ import { dirOf, headOf, HOME, homeFaults } from './homeFlowers.ts';
 import { asNativeApp, run, step } from './saveEngineHarness.ts';
 import { firstOf } from './dotTips.ts';
 import { helpAllows } from './dotGuideHelp.ts';
+import { FADE_K, GuideQueue } from './dotGuide.ts';
 import { engineGuideLine } from './dotLines.ts';
+import { DotSay } from './dotSay.ts';
 import { praiseFor } from '../components/stageSummary.ts';
 import type { StageStats } from './badges.ts';
 import { RealPlay } from './realPlay.ts';
@@ -170,5 +172,18 @@ test("\"It's cold. Sit with it.\": he who fidgets beside the cold one in the dar
     for (let t = 0; t < 9 * 30 && !lifted; t++) { rp.frame(moves ? (Math.floor(t / 8) % 2 ? { left: true } : { right: true }) : {}); for (const q of said.splice(0)) if (q.t === HOME_SAYS.sit) at.push(t / 30); lifted = s.lift === c; }
     if (way === 'sits') { assert.deepEqual(at, [], `${setting}: he sits, and hears nothing`); assert.ok(lifted, `${setting}: and it lifts him`); }
     else { assert.ok(at.length >= 1 && at[0] > 3.5 && at[0] < 5, `${setting}, ${way}: ${at}`); assert.ok(at.length <= 2, `${setting}, ${way}: ${at}`); }
+  }
+});
+
+test('"One light left!" is said as the last one is left, on Normal, though two lines have just been said (READ-2, 12-26: at the gate it lost its turn and never came); once a visit, and not on the short road where nothing goes out', () => {
+  for (const first of [true, false]) {
+    const { rp, pc } = play('normal'), r = pc.rows[1], s = pc.runs[1], e = rp.e as unknown as { pieceHost: { tip?(k: string, t: string, n: number): void; say?(t: string): void }; callbacks: { onGuide?: (t: string, n: number, passed?: boolean, o?: object) => void } };
+    const q = Object.assign(new GuideQueue(true), { fadeK: FADE_K, readDone: true, seesScreen: true }), dot = new DotSay(q, 'reminders', new Set(), new Set()), up: Array<{ t: string; at: number }> = []; let clock = 0;
+    e.callbacks.onGuide = (t, n, passed, o = {}) => { const l = t && !passed ? engineGuideLine(t, '8-4', { dot: true, ms: n * 1000, ...o }) : null; if (l) dot.say(l, clock); };
+    const run = (secs: number, keep: () => void) => { for (let i = 0; i < secs * 30; i++) { keep(); rp.frame({}); clock += 1000 / 30; q.tick(clock, { danger: false, moveCount: () => 0 } as never); q.onScreen(clock); dot.keep(clock); for (const ev of q.drain()) if (ev.type === 'start') up.push({ t: ev.show.line.text, at: clock }); } };
+    const still = () => { s.nod = 0; }, f = r.flowers.findIndex((w, i) => i > 6 && !w.cold && !w.sits); pc.runs[0].phase = 'done'; pc.at = 1; s.phase = 'out'; s.awake = 2; s.taken.fill(true); rp.p.x = r.flowers[f].x; rp.p.y = r.flowers[f].floor;
+    if (first) { e.pieceHost.tip!('t:gate', HOME_SAYS.gate, 3); run(9, still); e.pieceHost.tip!('t:hop', HOME_SAYS.hop, 3); run(6, still); assert.equal(up.filter((u) => u.t !== HOME_SAYS.oneLeft).length, 2, `two are said: ${up.map((u) => u.t)}`); }
+    up.length = 0; const from = clock; s.awake = 2; s.nod = HOME.nods - 0.1; run(3, () => {}); const mine = up.filter((u) => u.t === HOME_SAYS.oneLeft); assert.equal(mine.length, 1, `${first ? 'after two lines' : 'alone'}: ${up.map((u) => u.t)}`); assert.ok(mine[0].at - from < 2500, `${mine[0].at - from} ms`);
+    s.awake = 2; s.nod = HOME.nods - 0.1; run(20, () => { s.shutT = NaN; s.breath = 1; }); assert.equal(up.filter((u) => u.t === HOME_SAYS.oneLeft).length, 1, 'once a visit');
   }
 });

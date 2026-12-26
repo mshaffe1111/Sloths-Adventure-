@@ -14,7 +14,7 @@ export const HOME_SAYS = {
 } as const;
 export type HomeSay = keyof typeof HOME_SAYS;
 /** what is taught where he comes to it, once (the piece's `tells`): each a first time in dotTips.ts, or Normal never hears it. The others are for him who is lost */
-export const HOME_TEACHES = ['hop', 'trunk', 'gate', 'cold', 'tree', 'sit', 'oneLeft'] as const satisfies readonly HomeSay[];
+export const HOME_TEACHES = ['hop', 'trunk', 'gate', 'cold', 'tree', 'sit'] as const satisfies readonly HomeSay[];
 export type HomeTeach = (typeof HOME_TEACHES)[number];
 type Where = { rows: readonly HomeRow[]; runs: readonly HomeRun[]; at: number };
 const near = (h: Hero, q: Place, d: number): boolean => Math.abs(h.x - q.x) < d;
