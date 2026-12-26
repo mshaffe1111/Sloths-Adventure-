@@ -26,6 +26,11 @@ export interface BentTreeRow {
   ledge?: { x0: number; x1: number };
   /** AN OLD TREE, thick and stiff: it gives to a thumb less, and the breath alone does not move it. Only who HOLDS it bent as the breath begins has the breath with him: it takes hold then */
   old?: true;
+  /** IT HAS GROWN LEANING: left alone it stands bent so far to the right (to the left: minus; a part of the thumb's full bend). Pulled against that it gives so much less, pulled with it so much more; as
+   *  far as it is SEEN bent he flies, as ever */
+  lean?: number;
+  /** SOMEBODY'S BED: one sleeps round its foot. Bent softly (SOFT) it sleeps on; jerked, it stirs and the tree slips out of his hand. After three it has moved over, asleep */
+  bed?: true;
   /** a throw from here goes to a piece of ground he WALKS on, not to a tree: its place (where to land); `guide`: the one of smoke goes ahead of him from there to the next tree, and sits down at its table */
   land?: { x: number; floor: number; guide?: true };
   /** A SLEEPER HOLDS IT DOWN: it lies bent over to the left as far as it goes. He comes to it, climbs on; the sleeper turns over and rolls off; and up it goes, with him */
@@ -107,11 +112,13 @@ export function pullOf(dx: number, dy: number, facing: 1 | -1, /** the full bend
 /** an old tree: the thumb's full bend is this much of another's; the breath, if he held it as that began, adds this much; held: bent at least so far (of a full pull). Bent `tired` times for nothing its wood
  *  is tired for good: it gives to a thumb as any other, and the breath has hold of it whenever he pulls. A thumb that never holds still gets on, too */
 export const OLD = { gives: 0.8, adds: 0.65, held: 0.45, tired: 5 } as const;
+/** softly: bent faster than this (of a full bend, 1/s) it adds up, and at `wakes` the one asleep stirs (on Easy at half as much again); it calms down so fast; after so many it moves over */
+export const SOFT = { rate: 1.1, wakes: 0.3, calms: 0.5, moves: 3 } as const;
 /** a tree's leaves take him out of the air when he comes this near their middle, which is this far over the tip (px, from his middle, `mid` over his feet) */
 export const CROWN = { r: 60, over: 14, mid: 36, /** an old tree's is wider */ old: 20 } as const;
 /** a pull and the breath together: one bend. An old tree: `took`, the breath had hold of it as it began */
-export function withBreath(p: Bend, breath: number, old = false, took = false, tired = false): Bend {
-  const s = old ? p.side * p.k * (tired ? 1 : OLD.gives) - (took ? OLD.adds * breath : 0) : p.side * p.k - BREATH.adds * breath;
+export function withBreath(p: Bend, breath: number, old = false, took = false, tired = false, lean = 0): Bend {
+  const s = lean + (old ? p.side * p.k * (tired ? 1 : OLD.gives) - (took ? OLD.adds * breath : 0) : p.side * p.k - BREATH.adds * breath);
   return { k: Math.abs(s), side: s < 0 ? -1 : 1 };
 }
 /** the tip, bent (from the foot) */
