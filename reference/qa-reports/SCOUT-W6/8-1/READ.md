@@ -26,5 +26,5 @@ The shadow coming up behind him the first time. The tied leaf up on the high tre
 ## Honest
 
 - CHECKED: both plays from the map to the end card, by touch; the 128 s in 71 of its pictures, one every 1.8 s; how the lines at 1 and 2 are counted, read in the code afterwards (src/game/pieces/sunPiece.ts).
-- NOT looked at: sound, a real phone, frame rate, the built game (this was the development page). Once, on opening the page, the browser said "process is not defined"; an ordinary browser on the same page did not say it again. Not traced.
+- NOT looked at: sound, a real phone, frame rate, the built game (this was the development page). ("process is not defined", which I first noted here, came from my own script, not from the game.)
 - **To put right about 8-7 (12-25):** I played it with `?lessons=off`. That also silences Dot's helping lines, here at least. So the "silent standstill" there may not be silent in the real game. I look again on the release head, with everything on, and say so either way.
