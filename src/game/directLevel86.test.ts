@@ -22,6 +22,7 @@ import { stageBackdropStem } from './stageBackdrops.ts';
 import { chance, NEVER, person, PEOPLE } from '../../tools/inspect/swoopPeople.ts';
 import { crestsOf, petalsOf, treetopsOf } from './swoop.ts';
 import { pickupCheck } from './petalPass.ts';
+import { LIFT_LINE } from './liftAgain.ts';
 import { praiseFor } from '../components/stageSummary.ts';
 import { getStageClue } from '../components/stageClue.ts';
 import type { StageStats } from './badges.ts';
@@ -157,7 +158,7 @@ test('how to land is said when it is wanted: after a hard fall on somebody, and 
   for (let k = 0; k < 2; k++) q.log.push({ what: 'open', v: 900, t: 0, x: 0, y: 0 }); step(r); assert.equal(words[words.length - 1], null);
   Object.assign(q, { falls: 9 }); over(z.x, n - 1); step(r, 30); assert.equal(q.woken, 1); step(r, 200); assert.equal(words[words.length - 1], 'Land softly: leaf open!', 'and it stays'); r.e.stop();
   const b = run(ID, 1), said: Array<string | null> = []; Object.assign(b.e.callbacks, { onPieceWords: (w: string | null) => said.push(w) }); b.e.isRunning = true; const p = flight(b); p.part = 'flies'; Object.assign(p, { sat: 9 }); for (let k = 0; k < 2; k++) p.log.push({ what: 'open', v: 900, t: 0, x: 0, y: 0 });
-  p.crest = n - 1; Object.assign(p.f, { mode: 'glide', x: z.x + 330, y: z.y - 300, vx: 170, vy: 60, dropped: false }); p.thumb.down(1); for (let i = 0; i < 200 && !p.lost; i++) step(b); step(b, 60); assert.equal(p.lost, 1); assert.ok(!said.some(Boolean), said.join()); b.e.stop();
+  p.crest = n - 1; Object.assign(p.f, { mode: 'glide', x: z.x + 330, y: z.y - 300, vx: 170, vy: 60, dropped: false }); p.thumb.down(1); for (let i = 0; i < 200 && !p.lost; i++) step(b); step(b, 60); assert.equal(p.lost, 1); assert.deepEqual(said.filter(Boolean), [LIFT_LINE], 'only that his thumb is still down'); b.e.stop();
 });
 
 test('the card: "without a single bump" only if there was none; thrown back or an eye opened, it says that; somebody woken, his journal line says it and the card does not say it twice; and a phone that cuts him off changes nothing of it', () => {
@@ -185,4 +186,13 @@ test('nobody can lose a life on it, nor a heart: whatever a thumb does, on the w
     for (let t = 0; t < 45; t += DT) { const h = hand(q, r.e.gameTime); if (h !== held) { held = h; if (h) q.thumb.down(1); else q.thumb.up(1); } step(r); if (q.f.mode === 'perch' && !(q as unknown as { slide: unknown }).slide) assert.ok(q.crests.some((c) => q.f.x >= c.x - c.flat[0] - 30 && q.f.x <= c.x + c.flat[1] + 30 && Math.abs(q.f.y - c.y) < 3) || q.masts.some((m) => Math.abs(m.x - q.f.x) < 3), `he stands at ${q.f.x}, ${q.f.y}`); }
     assert.ok(q.sentBack > 2, `hand ${s}: ${q.sentBack} times thrown back`); assert.deepEqual([r.e.player.hp, r.e.player.lives], [hp, lives]); r.e.stop();
   }
+});
+
+test('down on a crown with the thumb still down he stands, and is told why by the house\'s own words (liftAgain.ts; READ-2, 12-26: 5 s on one treetop): up a second after he is down at the latest, gone as he lifts, at every landing anew; never for who lifts in time, never on the last bed', () => {
+  const r = run(ID, 1), log: Array<[string | null, number]> = []; Object.assign(r.e.callbacks, { onPieceWords: (w: string | null) => log.push([w, r.e.gameTime]) }); r.e.isRunning = true;
+  const q = flight(r), n = q.crests.length - 1, down = (i: number) => { q.crest = i; const c = q.crests[i]; Object.assign(q.f, { mode: 'settle', x: c.x + (i === n ? 26 : 0), y: c.y - 40, vx: 0, vy: 150, rested: true, stale: false }); q.thumb.down(1); let k = 0; for (; k < 60 && q.f.mode !== 'perch'; k++) step(r); assert.equal(q.f.mode, 'perch'); return r.e.gameTime; };
+  q.part = 'flies'; Object.assign(q, { sat: 9 }); for (let k = 0; k < 2; k++) q.log.push({ what: 'open', v: 900, t: 0, x: 0, y: 0 }); step(r);
+  for (const i of [3, 14, 24]) { const t = down(i), had = log.length; step(r, 90); const up = log.slice(had).find((e) => e[0]); assert.equal(up?.[0], LIFT_LINE, `crown ${i}`); assert.ok(up![1] - t < 0.7, `crown ${i}: ${(up![1] - t).toFixed(2)} s`); assert.equal(q.f.mode, 'perch'); q.thumb.up(1); step(r, 2); assert.equal(log.at(-1)![0], null, 'he has lifted it'); q.thumb.down(1); step(r, 3); assert.notEqual(q.f.mode, 'perch', 'and a new push flies him'); q.thumb.up(1); }
+  { const had = log.length; down(5); step(r, 9); q.thumb.up(1); step(r, 60); assert.ok(!log.slice(had).some((e) => e[0]), 'he lifted in time'); }
+  { const had = log.length; down(n); step(r, 60); assert.ok(!log.slice(had).some((e) => e[0] === LIFT_LINE), 'the last bed'); } r.e.stop();
 });

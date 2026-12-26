@@ -33,6 +33,7 @@ import { drawSky } from '../swoopSky.ts';
 import { HerThree } from '../swoopHer.ts';
 import { PetalsInTheAir } from '../swoopPetals.ts';
 import type { Collectible } from '../types.ts';
+import { LIFT_LINE, LiftAgain } from '../liftAgain.ts';
 import { kinOf, peekAt, sleepersReady } from '../swoopSleepers.ts';
 import { BEATS, drawBedLight, drawBigShadow, drawGap, drawHanging, drawOwnShadow, paintOwnShadow, HANG, HANGS_SHORT, drawMoonStone, drawSleeper, drawTreetops, drawWindow, sketchHills, sketchMoon, warmTreetops } from '../swoopArt.ts';
 
@@ -93,8 +94,6 @@ const HUSHES = 2.2, HOW = 'Hold to fly. Let go to fall.';
 /** and from the first valley on, till he has been swung up twice, the whole of it; and THE ONE LAW OF WAKING (the lead, 12-25), said as it happens: after a hard fall on somebody, so long (s) and so often, and at
  *  the last bed from the first miss till he is down */
 const DIVE = 'Fall long, then hold: up you go!', SOFT = 'Land softly: leaf open!', SAYS = { long: 4, times: 3 } as const;
-/** a thumb still down since he came down is no hold; where he learns to, it is one after so long (s) */
-const MEANS = 0.9;
 /** somebody asleep: where, on which crown (or in which wave's dip), and when he woke */
 interface Asleep { x: number; y: number; crown: number; dip: number; woke: number; /** one eye, since when */ peeks: number; /** him on his belly, since when */ sat: number; /** rolling over to there, from when (game time) */ roll?: { from: number; to: number; at: number } }
 interface Bit { x: number; y: number; vx: number; vy: number; at: number; c: number; r: number }
@@ -217,13 +216,15 @@ export class SwoopPiece implements StagePiece {
   /** (from the leaf in his paws till he has been swung up out of a drop twice, never on his own feet; and never over Dot's one line: when that is gone. How to land goes before how to fly) */
   words(): string | null {
     if (this.part !== 'flies' || !this.hushes() || !Number.isNaN(this.home)) return null;
+    if (this.lift.on) return LIFT_LINE;
     if (this.t - this.told < SAYS.long || (this.shutOver && this.nearBy())) return SOFT;
     return this.log.filter((e) => e.what === 'open').length < 2 ? (this.crest ? DIVE : HOW) : null;
   }
   /** from the moment he takes the leaf she sits on his head, till the picture goes dark at the last bed: how long (s) */
   dotOut(): boolean { return !this.gray && this.part !== 'walks' && this.part !== 'foot' && !this.done; }
   private sat = 0;
-  private stood = 0;
+  /** he holds an old push for nothing: the house's own rule, begun anew at every landing */
+  private lift = new LiftAgain();
   private opened = false; private beat = -9;
   soundsLike(): { tune: number; air?: 'wind_only' } { return this.part === 'flies' && Number.isNaN(this.home) ? ONLY_WIND : NIGHT_TUNE; }
   settle() { if (!this.gray) { this.pictures(); warmTreetops(this.row); } warmHeroRope(); }
@@ -241,8 +242,9 @@ export class SwoopPiece implements StagePiece {
     // (and the one he ran in with, still lying there a good while after: "hold to fly", it says, and he holds)
     if (this.thumb.lies && !this.log.length && !this.thumb.held && host.t - this.since > ENDS.means) { this.thumb.counts(); this.f.stale = false; }
     const f = this.f; this.turnsOver(dt, host);
-    // (down on the first crown of all, where he learns it, his thumb still down since he flew: "hold", it says, and he holds, and stood there; READ-1, 12-25, 2.6 s. After so long it is one. Nowhere else)
-    this.stood = f.mode === 'perch' && f.stale && this.thumb.held && !this.back && !this.slide && this.crests[this.crest].learns ? this.stood + dt : 0; if (this.stood > MEANS) f.stale = false;
+    // (down on a crown with his thumb still down since he flew, that push is an old one and does nothing, as in every level: and as in every level he is told so, liftAgain.ts, each time anew. Dot has given her word, so the
+    //  plain words say it: words())
+    if (f.mode === 'perch' && f.stale && this.thumb.held && !this.back && !this.slide && Number.isNaN(this.home)) this.lift.step(dt, true, f); else this.lift = new LiftAgain();
     // (the second shadow is heard as she is seen: as her wings open, and at every beat of them, swoopArt.ts drawBigShadow)
     const open = !!this.other()?.held; if (open && (!this.opened || Math.floor(host.t / BEATS) !== Math.floor((host.t - dt) / BEATS)) && host.t - this.beat > 0.7) { sound.playSheBeats(); this.beat = host.t; } this.opened = open;
     // (beside her a thumb down is "ready", and tips her over: it is she who throws him)

@@ -9,9 +9,11 @@ export interface StageClue {
   text: string;
   /** what it says instead when he has not won every star: for a card that would not be true then */
   less?: { title: string; text: string };
+  /** its own picture beside it (kit icon); unset: the heart fruit, as on every card */
+  icon?: 'moon';
 }
 
-const C = (title: string, text: string, less?: StageClue['less']): StageClue => ({ title, text, ...(less ? { less } : {}) });
+const C = (title: string, text: string, less?: StageClue['less'], icon?: StageClue['icon']): StageClue => ({ title, text, ...(less ? { less } : {}), ...(icon ? { icon } : {}) });
 
 export const STAGE_CLUES: Record<string, StageClue> = {
   // ── World 1 · Emerald Canopy
@@ -101,7 +103,7 @@ export const STAGE_CLUES: Record<string, StageClue> = {
   '8-3': C('Moon Shadow', 'Something passes in front of the moon, and the whole branch goes dark.'),
   '8-4': C('Tiptoes', 'Every bat is still asleep. You have never tiptoed better.'),
   '8-5': C('Hover-Sitting', 'Dot rests on your head. She says it is hover-sitting. It is sitting.'),
-  '8-6': C('Nobody Woke Up', 'I crossed a whole wood tonight, and nobody woke up. Not one.', { title: 'Almost Nobody', text: 'I crossed a whole wood tonight. Somebody opened one eye, and went back to sleep.' }),
+  '8-6': C('Nobody Woke Up', 'I crossed a whole wood tonight, and nobody woke up. Not one.', { title: 'Almost Nobody', text: 'I crossed a whole wood tonight. Somebody opened one eye, and went back to sleep.' }, 'moon'),
   '8-7': C('Smoke in the North', 'From the top of the tallest tree you can see smoke in the north.'),
   '8-8': C('Soft Wings', 'Wingbeats overhead, very soft. Somebody up there is writing things down.'),
   '8-9': C('A Torn Page', 'A page caught in the branches, in neat writing: "He said petal again."'),
@@ -135,7 +137,7 @@ const ONWARD = C('The Trail Goes On', 'Meeca\'s trail goes on, north.');
 
 export function getStageClue(levelId: string, stars = 3): StageClue {
   const c = STAGE_CLUES[levelId] ?? ONWARD;
-  return stars < 3 && c.less ? c.less : c;
+  return stars < 3 && c.less ? { ...c.less, ...(c.icon ? { icon: c.icon } : {}) } : c;
 }
 
 /** the card's heading. Worlds 1 to 5 are Meeca's trail; from World 6 on what he finds is mostly somebody else's, so it is the find's own name alone (the lead, 12-23): one

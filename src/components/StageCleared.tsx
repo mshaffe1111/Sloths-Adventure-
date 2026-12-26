@@ -279,7 +279,7 @@ export const StageCleared: React.FC<StageClearedProps> = ({ levelConfig, starsEa
             </div>
           ) : (
             <div className="clr-clue">
-              <PaintedIcon name="heart" size={30} className="shrink-0 mt-0.5" />
+              <PaintedIcon name={clue.icon ?? 'heart'} size={30} className="shrink-0 mt-0.5" />
               <div>
                 <h3>{clueHeading(levelConfig.worldIndex, clue)}</h3>
                 <p>{clue.text}</p>
