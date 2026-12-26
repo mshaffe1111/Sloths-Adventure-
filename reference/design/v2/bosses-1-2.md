@@ -23,7 +23,7 @@ On paper only. **Nothing here is played or built.** *Read* = I read it in the co
 ### Idea B: FOUR HOLES (Lode Runner, 1983: you can't fight, but a hole holds somebody for you)
 **"Cork the hole he's not in!"** He lives inside the great branch and looks out of one knothole after another.
 - **Thumb:** run, hop, tap the pod that hangs over a hole. It drops in: corked.
-- **Round 1:** four holes. The bark bulges where he's coming. Tap while he's there, and it bounces off his crown: "Ssloth."
+- **Round 1:** four holes. The bark bulges where he's coming. Tap while he's there: it bounces off his crown: "Ssloth."
 - **Round 2:** he comes out of two holes at once: the head from one, the tail from another. Only the head hurts.
 - **Round 3:** two holes left. He pushes corks out from below, unless Pokey stands on them.
 - **Funny:** head and tail meet at the last hole. "What are you doing on my branch?" he asks his tail.
