@@ -44,6 +44,12 @@ test('handed on: the small one gets the first, the big one comes home and asks f
 test('or Pokey gives it to the tired one himself: the big one looks on, and is next', () => {
   const q = run(TWO), h = q.r.hunters[0]; q.go(0, 0.1); q.go(480, 1, 0, true); assert.deepEqual(q.log.map((e) => e.what), ['mud', 'given']); assert.ok(h.given && h.phase === 'shy' && !q.r.on); q.go(0, 0.1); q.go(740, 3, 0, true); assert.equal(h.phase, 'sleeps');
 });
+test('Pokey was kind to the small one: the big one smiles, and is not sad though Pokey stands there with nothing; he walks off and comes again without mud: then he is', () => {
+  const q = run(TWO), h = q.r.hunters[0]; q.go(0, 0.1); q.go(480, 1, 0, true); assert.ok(h.given && h.glad >= 0); q.go(600, 6); assert.ok(h.glad > COAT.over && h.sad === 0);
+  q.go(700 - COAT.walked - 10, 0.2); assert.equal(h.glad, -1); q.go(640, 1); assert.ok(h.sad > 0.5);
+  // (and when he has handed it on himself, he comes home and is not sad at once)
+  const p = run(TWO), b = p.r.hunters[0]; p.go(0, 0.1); p.go(740, 8, 0, true); assert.ok(b.given && b.phase === 'shy' && b.sad === 0 && b.glad === -1);
+});
 test('a level is told in words what is wrong with it', () => {
   assert.deepEqual(coatFaults(ONE, FL), []); assert.deepEqual(coatFaults(TWO, FL), []);
   const said = (l: Partial<CoatRow>, f = FL) => coatFaults({ ...ONE, ...l }, f).join('; ');

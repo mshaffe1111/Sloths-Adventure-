@@ -1,6 +1,7 @@
 /**
  * WHOSE THUMB PLAYS 9-6 (ENG-W9HEAT): what a thumb wants to do now, from what stands on the screen. Used headless (src/game/coatThumbs.test.ts) and on the built page (coatplay.mjs), so both play alike.
  *   knows  has understood: hops over the greedy ones, goes to a big one, stands still and gives
+ *   kind   the same, and gives to the small tired one first, and stays a moment
  *   child  has not: runs right, hops over half of what shivers, late; stops beside a big one now and then to look at him; at the wall tries the ledge, then stands and looks; no coat: back to the mud
  *   late   has understood, but stops 0.9 s now and then, and hops 0.35 s late
  *   never  holds right, always, and hops over nobody; only when the wall has stopped him and two tries did not help does he let go for a moment, and with no coat go back
@@ -36,6 +37,7 @@ export function coatHand(who, rnd) {
     if (s.t < stop) return { d: 0 };
     if (s.on) {
       back = false;
+      if (who === 'kind') { const w = bigs.find((h) => h.gives !== undefined && !h.given && h.phase === 'shy'); if (w) { met.add('kind'); return Math.abs(w.gives - 40 - s.x) < 20 ? { d: 0 } : leap(go(w.gives - 40)); } }
       if (!free) { const to = bigs.filter((h) => h.phase === 'shy'), k = (pick[f.y] ??= rnd() < 0.5 ? 0 : 9), h = to[Math.min(k, to.length - 1)]; if (!h) return { d: 0 }; return s.g && Math.abs(h.x - s.x) < 70 ? { d: 0 } : leap(go(h.x)); }
       // (a child stops to look at a big one, half the time)
       if (who === 'child') for (const h of bigs) if (h.phase === 'shy' && Math.abs(h.x - s.x) < 60 && !met.has(h.x)) { met.add(h.x); if (rnd() < 0.5) { stop = s.t + 1.2; next = stop + 2; return { d: 0 }; } }
@@ -43,6 +45,7 @@ export function coatHand(who, rnd) {
       tried = 0;
       return leap(1);
     }
+    if (who === 'kind' && met.has('kind')) { met.delete('kind'); stop = s.t + 3.6; return { d: 0 }; }
     if (!free) return leap(go(mud.x));
     if (!back) { if (s.x > wall - 60) { tried += dt; if (tried > 1.5) { back = true; tried = 0; } return { d: 1, hop: s.g ? hop(0.6) : undefined, up: true }; } return leap(1); }
     return leap(go(mud.x));
