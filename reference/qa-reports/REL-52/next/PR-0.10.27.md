@@ -1,7 +1,7 @@
 <!-- the first line is the pull request's title; the text starts under it. ___ : still to come -->
 # 0.10.27: Everybody to bed (8-7 and 8-8)
 
-**0.10.27, "Everybody to bed".** Head: `t-eng-w6a`, frozen at `4f48819113c5dd87c27eb3c493d8579a6a3bce54` (tree `ebb640afff173fdfe46eeb405dc1895c7834c7c3`). Its full run on GitHub: 51998918387: ___. Built on 0.10.26 (PR #103, main `b1670be5fa1bc4610ffd698127ad79426233b890`, which is in it).
+**0.10.27, "Everybody to bed".** Head: `t-eng-w6a`, frozen at `___` (tree `___`). Its full run on GitHub: ___. The run before it, 51998918387 on `4f48819113c5dd87c27eb3c493d8579a6a3bce54`, had one red: a test whose list of World 8's computer-made stages still held 8-8. The game was right, the list one too long; the frozen commit changes that one test file and nothing else. Built on 0.10.26 (PR #103, main `b1670be5fa1bc4610ffd698127ad79426233b890`, which is in it).
 **Merging:** please use **"Create a merge commit"** (the other two buttons would stop the live site from publishing).
 
 ![8-7, The Tallest Tree](https://github.com/mshaffe1111/Sloths-Adventure-/blob/ace7dc148cc4a8d622c67c9ef9af3df97edcf3e9/reference/pictures/0.10.27/8-7.jpg?raw=true)
@@ -46,6 +46,7 @@
 | `b625073ef` | ENG-W6A, DIRECT-68's guard | A carved part is never cut out of a picture that is not in yet |
 | `050e10408` | ENG-W6A | The picture lists hold what any layout of a level can ask for |
 | `4f4881911` | REL-52 | Version 0.10.27 and What's New |
+| `___` | DIRECT-65's cure, ENG-W6A | The list of World 8's computer-made stages leaves out those laid by hand (a test) |
 
 ## The checks
 | Check | On | By | Result |
@@ -68,12 +69,13 @@
 | 8-7 played whole in the game, upright and sideways | `149ccb56c` | the lead | home in 2:11 and 2:15, nobody lost (REPORTED) |
 | 8-8 played whole in the game by touch, upright and sideways | `149ccb56c` | the lead | home in 2:40 and 2:54, no heart lost, no page error; one fault found, the fern's tip over the three doors, cured in `410da6ead` (REPORTED) |
 | Both again, whole, on the joined tree with the cure | `ba4613f1a` | the lead | "through and good" (REPORTED) |
-| The whole suite and every gate, run 51998918387 | `4f4881911` | GitHub | ___ |
+| The whole suite and every gate, run 51998918387 | `4f4881911` | GitHub | all twelve test parts through, one red: `gen2/w8Game.test.ts`, its list with 8-8 in it; every other job that ended green |
+| The same again, run ___ | `___`, the frozen commit | GitHub | ___ |
 
 ## Play Store §6
 | # | Item | Proof |
 |---|---|---|
-| 1, 2 | Insets; Back on a new screen | clipcheck in run 51998918387: ___; no new screen |
+| 1, 2 | Insets; Back on a new screen | clipcheck in run ___: ___; no new screen |
 | 3, 4 | Nothing sent, nothing loaded from the web | the store build of `4f4881911`: "Store build check passed", no tracking, ads, collector, service worker or outside addresses (CHECKED) |
 | 5 | Sound stops in the background | 8-7, 8-8, 1-2, 4-4 and 7-8 on `ba4613f1a`: on while he plays, stopped while the app is away, on again after Resume (CHECKED) |
 | 6 | Leaving, coming back and rotating keep the place | 8-7 and 8-8 on `ba4613f1a`, turned both ways, sent away, brought back: place, hearts, lives and who is in bed stay, nothing goes on while he is away, no page error (CHECKED) |
@@ -82,7 +84,7 @@
 
 ## Not checked, and known
 - **No phone:** all of it in a browser of a phone's size.
-- **The frozen commit itself** differs from `ba4613f1a` only in the version and What's New; what is said of that one was not run again.
+- **The frozen commit itself** differs from `ba4613f1a` only in the version, What's New and one test file; what is said of that one was not run again.
 - **A lesson for the next join:** two changes to what Dot says are tried together on the page with real falls; no test of either lane could see that they cancelled each other.
 - **On a slow line** 8-7 opens under World 8's pink evening sky, and the night fades in after some seconds, as the live 8-7 does today; 8-8 fetches four pictures of a sunrise (417 KB) that it never shows.
 - **5-M, Meeca's stage, has no petals.** It never had; the rule had not seen it, because the stage has no exit. It stands by name among the stages without petals now (the lead's word, 12-26: a finished world is not gone back over).
