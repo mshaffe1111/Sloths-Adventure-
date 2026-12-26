@@ -65,6 +65,12 @@ const OF: Record<string, (q: never, p: Him, dir: number, on: number) => Stir> = 
     if (t.stare || own.some((s) => s.eye >= 0 || (s.ear > STIRS.hears && Math.abs(p.vx) > 40))) return 'deed';
     return t.gifts[t.at] >= 0 && t.gifts[t.at] < STIRS.gift ? 'watch' : null;
   },
+  // the wood where whoever speaks is heard (woodVoice.ts; 8-9, ENG-W6BASKET). His call is his deed, as a punch is elsewhere. Whom he has called is on the way to him, or the moth is, or she flies home with
+  // him on her back: that he watches. A moth asleep, a little one that sits and waits, or one asleep on his back is nothing
+  woodVoice: (q: { wood: { words: ReadonlyArray<{ t: number; dot: boolean; low?: true; text: string }>; kids: ReadonlyArray<{ mode: string; x: number; asleep: boolean }>; moths: ReadonlyArray<{ at: string; x: number }>; ride: unknown }; /** the last picture: they are home, and who sleeps there opens her wings over them (s) */ over?: number }, p) => {
+    if ((q.over ?? 0) > 0) return 'watch'; const w = q.wood; if (w.words.some((k) => !k.dot && !k.low && k.t < STIRS.now)) return 'deed';
+    return w.ride || w.kids.some((k) => k.mode === 'comes' && Math.abs(k.x - p.x) < STIRS.near) || w.moths.some((m) => (m.at === 'feelers' || m.at === 'flies') && Math.abs(m.x - p.x) < STIRS.near) ? 'watch' : null;
+  },
   // a carving, before it begins for him and after it is done
   picture: (q: { run?: unknown }) => (q.run ? 'watch' : null),
 };

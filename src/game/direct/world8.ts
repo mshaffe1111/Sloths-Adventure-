@@ -20,7 +20,7 @@ import { LEVEL_87 } from './level87.ts';
 
 import { LEVEL_88 } from './level88.ts';
 
-// (8-9's import, ENG-W6BASKET)
+import { LEVEL_89 } from './level89.ts';
 
 // (8-10's import, DIRECT-65)
 
@@ -41,7 +41,7 @@ export const WORLD_8: readonly DirectLevel[] = [
 
   LEVEL_88,
 
-  // (8-9: LEVEL_89, here)
+  LEVEL_89,
 
   // (8-10: LEVEL_810, here)
 
