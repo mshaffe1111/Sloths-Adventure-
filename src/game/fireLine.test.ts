@@ -1,4 +1,4 @@
-/** FIRE ALONG A LINE and the LAMP ROAD (fireLine.ts, lampRoad.ts, gaze.ts and their pieces; ENG-W9FIRE), in the real engine: a second of warning, each height has its answer and a flick is enough, a lamp for each let by, nobody stuck, nobody in the dark, and what is heard and seen really is */
+/** FIRE ALONG A LINE and the LAMP ROAD (fireLine.ts, lampRoad.ts, and their pieces; ENG-W9FIRE), in the real engine: a second of warning, each height has its answer and a flick is enough, a lamp for each let by, nobody stuck, nobody in the dark, and what is heard and seen really is */
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -7,11 +7,8 @@ import { chairToy } from './direct/chairsToy.ts';
 import type { DirectLayout } from './direct/lay.ts';
 import { LEVEL_94, level94Layout, S94, STANDS_94 } from './direct/level94.ts';
 import { FIRE, fireAsks, fireFaults, fireGlow, fireRoom, fireTouches, newFire, stepFire, type FireKind, type FireRow } from './fireLine.ts';
-import { GAZE, gazeFaults } from './gaze.ts';
 import { catches, copyOf, litAt, ROAD, roadFaults } from './lampRoad.ts';
 import type { FirePiece } from './pieces/firePiece.ts';
-import type { GazePiece } from './pieces/gazePiece.ts';
-import type { HeatPiece } from './pieces/heatPiece.ts';
 import type { LampRoadPiece } from './pieces/lampRoadPiece.ts';
 import { PHYS } from './physics.ts';
 import type { RealPlay } from './realPlay.ts';
@@ -164,15 +161,6 @@ test('at the end of the light: a foot into the dark, back, and a look over his s
   let first = 0; for (let i = 0; i < 90; i++) { hold(); o.r.frame({ right: true }); if (edge.edge.t >= 0) first++; } assert.ok(first > 40 && first < 52, `${first} steps`); assert.equal(o.r.p.x, STANDS_94[0].edge - ROAD.hold);
   for (let i = 0; i < 12; i++) { hold(); o.r.frame({ left: true }); } let again = 0; for (let i = 0; i < 90; i++) { hold(); o.r.frame({ right: true }); if (edge.edge.t >= 0) again++; } assert.ok(again > 12 && again < 22, `${again} steps`);
   for (let i = 0; i < 12; i++) { hold(); o.r.frame({ left: true }); } for (let i = 0; i < 40 && edge.edge.t < 0; i++) { hold(); o.r.frame({ right: true }); } assert.ok(edge.edge.t >= 0); hold(); o.r.frame({ press: true, jump: true }); hold(); o.r.frame({ jump: true }); assert.ok(edge.edge.t < 0 && !o.r.p.grounded);
-});
-test('the warm look: who goes on under it gets hot, and slower, and on Normal sits down in the end, and no heart is gone; who stands, or ducks, is let go before he is hot; it never rests longer than two seconds', () => {
-  for (const set of SETS) for (const how of ['runs', 'stands', 'ducks'] as const) {
-    const r = flat(set, [], { hot: [], gazes: [{ x0: 1200, x1: 1900, floor: 1000 }] }).r, o = { r, G: pieces(r).find((q) => q.kind === 'gaze') as unknown as GazePiece }; r.stand(1250, 1000); const hp = o.r.p.hp, H = pieces(o.r).find((q) => q.kind === 'heat') as unknown as HeatPiece; let on = 0, most = 0, back = 1, hot = 0, sat = 0;
-    for (let i = 0; i < 240; i++) { const f = o.G.runs[0].phase === 'on'; on = f ? on + 1 / 30 : 0; most = Math.max(most, on); hot = Math.max(hot, H.heat); if (H.sits) sat++; if (o.r.p.x > 1510) back = -1; if (o.r.p.x < 1250) back = 1; o.r.frame(how === 'runs' ? { right: back > 0, left: back < 0 } : how === 'ducks' && f ? { down: true } : {}); }
-    const got = o.G.log.map((q) => q.what); assert.ok(got.includes('finds'), `${set} ${how}: ${got.join()}`); assert.equal(o.r.p.hp, hp); assert.ok(most <= GAZE.most + 0.1, `${most}`);
-    if (how === 'runs') { assert.ok(hot > 0.5, `${set}: ${hot}`); assert.equal(sat > 30, set === 'normal', `${set}: sat ${sat} steps`); } else { assert.ok(hot < 0.2 && most < 1 && !sat, `${set} ${how}: ${hot}, ${most}`); }
-  }
-  assert.match(gazeFaults({ x0: 0, x1: 100, floor: 1 }, []).join(), /before it finds him/);
 });
 test('the whole sketch: three thumbs, late, a child\'s, one that never stops, at the door on both settings; no life lost, and he looks back once', () => {
   for (const set of SETS) for (const who of WHO) {

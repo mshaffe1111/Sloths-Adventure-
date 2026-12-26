@@ -5,7 +5,6 @@
  */
 import { fireAsks } from '../../src/game/fireLine.ts';
 import type { EmberBranchPiece } from '../../src/game/pieces/emberBranchPiece.ts';
-import type { GazePiece } from '../../src/game/pieces/gazePiece.ts';
 import type { LampRoadPiece } from '../../src/game/pieces/lampRoadPiece.ts';
 import type { TapCoalPiece } from '../../src/game/pieces/tapCoalPiece.ts';
 
@@ -14,7 +13,7 @@ export const WHO: readonly Who[] = ['late', 'child', 'never'];
 export interface FirePad { left?: boolean; right?: boolean; down?: boolean; press?: boolean; jump?: boolean; punch?: boolean }
 interface Game { pieces: ReadonlyArray<{ kind: string }>; player: { x: number; y: number; grounded: boolean; vx: number; ducking?: boolean; hanging?: boolean; hp: number }; platforms: ReadonlyArray<{ x: number; y: number; width: number; height: number; broken?: boolean }>; gameTime: number; exitOn?: boolean; exitTotemReached?: boolean }
 /** what a thumb keeps in mind */
-interface Mind { tapped: number; since: number; hopped: number; down: number; /** the way he hopped */ way: number }
+interface Mind { tapped: number; hopped: number; down: number; /** the way he hopped */ way: number }
 const pieceOf = <T>(e: Game, kind: string) => e.pieces.find((q) => q.kind === kind) as unknown as T | undefined;
 
 /** the slow coal: he walks to where it is and taps it; null: none is there for him now */
@@ -30,13 +29,11 @@ export function coalPad(e: Game, who: Who, s: Mind): FirePad | null {
   return tap(who === 'late' ? 0.9 : 0.45);
 }
 
-/** the lamp road: he goes to the light's end, stands where the next one has to fly, and answers what comes; the look: he stands still (late: after a while; never: not at all) */
+/** the lamp road: he goes to the light's end, stands where the next one has to fly, and answers what comes */
 export function roadPad(e: Game, who: Who, s: Mind): FirePad {
-  const R = pieceOf<LampRoadPiece>(e, 'lampRoad'), G = pieceOf<GazePiece>(e, 'gaze'), p = e.player, t = e.gameTime, n = R?.now ?? null;
+  const R = pieceOf<LampRoadPiece>(e, 'lampRoad'), p = e.player, t = e.gameTime, n = R?.now ?? null;
   // (each burn teaches: a child was too soon, and waits a little longer the next time)
   const burnt = R?.fires.log.filter((q) => q.what === 'touch').length ?? 0;
-  const looked = G?.runs.some((g) => g.phase === 'on') ?? false;
-  if (!looked) s.since = t;
   const ask = R ? fireAsks(R.fires.list, { x: p.x, y: p.y, vx: p.vx, grounded: p.grounded, ducking: p.ducking }, who === 'late' ? 0.3 : who === 'child' ? 0.46 - 0.05 * Math.min(4, burnt) : 0.36) : null;
   // (a flick thumb lifts after 0.1 to 0.25 s)
   if (t - s.hopped < (who === 'late' ? 0.1 : who === 'child' ? 0.16 : 0.24) && !p.grounded) return { jump: true, right: s.way > 0, left: s.way < 0 };
@@ -47,7 +44,6 @@ export function roadPad(e: Game, who: Who, s: Mind): FirePad {
     if (act === 'duck') { s.down = t + ask.inS + 0.32; return { down: true }; }
     if (p.grounded && t - s.hopped > 0.5) { s.hopped = t; s.way = who === 'never' ? 1 : 0; return { press: true, jump: true, right: who === 'never' }; }
   }
-  if (looked && who !== 'never' && t - s.since > (who === 'late' ? 0.55 : 0.2)) return {};
   if (n && p.x > n.s.x0 && !n.s.on) {
     // (a wick that ends high: up on what stands there; he sees it does not reach when one has gone by under it)
     const high = n.s.lamps.some((l, k) => n.r.lit[k] < 0 && l.wick > 100), stone = high && n.r.under ? e.platforms.find((q) => q.y < n.s.floor && q.y > n.s.floor - 100 && q.x > n.s.x0 - 10 && q.x + q.width < n.s.edge + 10) : undefined;
@@ -102,6 +98,6 @@ export function branchPad(e: Game, who: Who, s: Mind): FirePad {
 export const won = (e: Game): boolean => (e.pieces.some((q) => q.kind === 'lampRoad' || q.kind === 'emberBranch') ? !!e.exitOn || !!e.exitTotemReached : !!pieceOf<TapCoalPiece>(e, 'tapCoal')?.runs.every((c) => c.phase === 'lit'));
 /** a thumb, for a whole play */
 export function handFor(who: Who): (e: Game) => FirePad {
-  const s: Mind = { tapped: -9, since: 0, hopped: -9, down: -9, way: 0 };
+  const s: Mind = { tapped: -9, hopped: -9, down: -9, way: 0 };
   return (e) => (pieceOf(e, 'emberBranch') ? branchPad(e, who, s) : coalPad(e, who, s) ?? roadPad(e, who, s));
 }

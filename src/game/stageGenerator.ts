@@ -331,9 +331,8 @@ export interface GeneratedStage {
   tapCoals?: import('./tapCoal.ts').TapCoalRow[];
   /** [ENG-W9FIRE] fire along a line (fireLine.ts; Beat.fires; pieces/firePiece.ts) */
   fires?: import('./fireLine.ts').FireRow[];
-  /** [ENG-W9FIRE] the lamps he lights by letting the fire past him (lampRoad.ts); the warm look (gaze.ts) */
+  /** [ENG-W9FIRE] the lamps he lights by letting the fire past him (lampRoad.ts) */
   lampRoad?: import('./lampRoad.ts').LampRoadRow;
-  gazes?: import('./gaze.ts').GazeRow[];
   /** [ENG-W9FIRE] branches over the fire (emberBranch.ts) */
   emberBranch?: import('./emberBranch.ts').EmberRow;
   /** the plain beams that stop his head (beam.ts; direct/lay.ts Beat.beams; pieces/beamPiece.ts) (ENG-W6LIGHTS) */

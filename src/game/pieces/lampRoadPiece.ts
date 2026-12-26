@@ -14,8 +14,10 @@ import { drawHeroSprite } from '../heroSprite.ts';
 
 export const ROAD_MOMENTS = { glow: 'road:glow', lamp: 'road:lamp', copies: 'road:copies', petal: 'road:petal', all: 'road:all' } as const;
 const NOTES = [0, 4, 7, 9, 12, 14, 16, 19] as const;
-/** at the end of the light (s): a foot into the dark, back out of it by then, and the look over his shoulder; how far the foot goes in (px) */
-const EDGE = { foot: 0.28, back: 0.95, look: 0.6, reach: 22 } as const;
+/** AT THE END OF THE LIGHT, as one tries cold water: he lifts one foot, stretches it out low, and it is gone in the dark; he feels about with it; pulls it out, quick, and shudders; then the look over his shoulder. Till when (s), which of his
+ *  painted kick's pictures (a leg out before him, the other stands), and how far he leans in (px) */
+const DIP: ReadonlyArray<readonly [number, number, number]> = [[0.1, 0, 0], [0.22, 8, 3], [0.5, 7, 9], [0.6, 8, 8], [0.82, 7, 11], [0.92, 8, 9], [1.16, 7, 12], [1.22, 8, 2], [1.3, 0, -5]];
+const EDGE = { out: DIP[DIP.length - 1][0], shudders: 0.3, look: 0.65, pictures: 10 } as const;
 const DARK = '13, 11, 17', IRON = '#8b8a94', WICK = '#c8b28a';
 
 export class LampRoadPiece implements StagePiece {
@@ -147,23 +149,24 @@ export class LampRoadPiece implements StagePiece {
   }
   /** he looks back, once */
   stops(): boolean { return this.looks > 0; }
-  /** AT THE END OF THE LIGHT he does not stand as at a wall: he puts a foot into the dark, draws back with his arms up, and looks over his shoulder; the next times only the look. Only how he is DRAWN: a thumb that wants
-   *  anything else has him at once, and so has a coal that is near */
+  /** AT THE END OF THE LIGHT he does not stand as at a wall: he tries the dark with a foot (DIP), and looks over his shoulder; the next times only the look. Only how he is DRAWN: a thumb that wants anything else has him
+   *  at once, and so has a coal that is near */
   private atEdge(dt: number, host: PieceHost) {
     const p = host.player, ask = fireAsks(this.fires.list, this.fires.body(host), 0.9), free = p.grounded && !p.ducking && !p.punching && !p.kicking && !ask;
     if (!free || !this.now) { this.edge.t = -1; return; }
     const pushes = host.steer === 1 && Math.abs(p.x - (this.end - ROAD.hold)) < 1.5;
     if (pushes) this.edge.pushed += dt; else if (host.steer) { this.edge.pushed = 0; this.edge.t = -1; this.edge.done = false; }
-    if (this.edge.t < 0 && pushes && this.edge.pushed > 0.1 && !this.edge.done) { this.edge.t = this.edge.seen ? EDGE.back : 0; this.edge.done = this.edge.seen = true; this.log.push({ t: host.t, what: 'edge', stand: this.now.i }); }
-    if (this.edge.t >= 0 && (this.edge.t += dt) > EDGE.back + EDGE.look) this.edge.t = -1;
+    if (this.edge.t < 0 && pushes && this.edge.pushed > 0.1 && !this.edge.done) { this.edge.t = this.edge.seen ? EDGE.out + EDGE.shudders : 0; this.edge.done = this.edge.seen = true; this.log.push({ t: host.t, what: 'edge', stand: this.now.i }); }
+    if (this.edge.t >= 0 && (this.edge.t += dt) > EDGE.out + EDGE.shudders + EDGE.look) this.edge.t = -1;
   }
   private readonly edge = { t: -1, pushed: 0, seen: false, done: false };
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
     const u = this.edge.t, p = host.player;
     if (u < 0) return false;
-    if (u >= EDGE.back) return drawHeroSprite(ctx, { ...p, facing: -1 }, host.t);
-    const inn = u < EDGE.foot ? u / EDGE.foot : Math.max(0, 1 - (u - EDGE.foot) / (EDGE.back - EDGE.foot) / 0.6);
-    return drawHeroSprite(ctx, { ...p, x: p.x + EDGE.reach * inn, facing: 1, ...(u < EDGE.foot ? { vx: 90 } : { vx: 0, edgeSide: 1 as const, teeter: 0 as const }) }, host.t);
+    if (u >= EDGE.out + EDGE.shudders) return drawHeroSprite(ctx, { ...p, facing: -1 }, host.t);
+    if (u >= EDGE.out) return drawHeroSprite(ctx, { ...p, vx: 0, facing: 1, x: p.x - 4 + 2.4 * Math.sin(u * 85) * (1 - (u - EDGE.out) / EDGE.shudders) }, host.t);
+    const [, picture, lean] = DIP.find((q) => u < q[0])!;
+    return drawHeroSprite(ctx, { ...p, vx: 0, facing: 1, x: p.x + lean, attackMove: 'kick', attackU: (picture + 0.5) / EDGE.pictures }, host.t);
   }
   /** where the light ends he stops: never a step into what he cannot see */
   rock(host: PieceHost) { const p = host.player, e = this.end - ROAD.hold; if (this.now && p.x > e && p.x < e + 200) { p.x = e; if (p.vx > 0) p.vx = 0; } }

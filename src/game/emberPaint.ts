@@ -60,5 +60,3 @@ export function paintWick(g: G, x: number, y0: number, end: number, dx: number, 
 }
 /** the doorstep with its mat, its middle at x, on the road at y */
 export function paintStep(g: G, x: number, y: number): void { stamp(g, 'step', x - 110, y - 8); }
-/** the look from high above: from `top` down on x, on the ground at y; `half`: half the patch */
-export function paintLook(g: G, x: number, y: number, top: number, lean: number, half: number, k: number): void { const a = g.globalAlpha, op = g.globalCompositeOperation; g.globalCompositeOperation = 'lighter'; g.globalAlpha = a * k; g.save(); g.transform(1, 0, -lean / Math.max(1, y - top), 1, x, y); stamp(g, 'beam', -90 * (half / 74), top - y, 180 * (half / 74), y - top); g.restore(); stamp(g, 'patch', x - 90 * (half / 80), y - 15, 180 * (half / 80), 36); g.globalAlpha = a; g.globalCompositeOperation = op; }
