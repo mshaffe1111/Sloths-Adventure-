@@ -20,7 +20,7 @@ const AWAY = 0.8;
 type Leg = MothPiece | AlongPiece | MothLightPiece | MothMeetPiece | MothQuietPiece;
 export class OneMothPiece implements StagePiece {
   readonly kind = 'moth';
-  readonly layers: readonly PieceLayer[] = ['world', 'front'];
+  readonly layers: readonly PieceLayer[] = ['wall', 'world', 'front'];
   readonly legs: ReadonlyArray<Leg>;
   at = 0;
   /** for the hands and the tests: how often she has changed the part */
@@ -70,8 +70,8 @@ export class OneMothPiece implements StagePiece {
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean { return this.leg.drawHero(ctx, host); }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     // (the part he is in last: she flies in front of the others' buds)
-    this.legs.forEach((q, i) => { if (i !== this.at) q.draw(ctx, layer, host); });
-    this.leg.draw(ctx, layer, host);
+    this.legs.forEach((q, i) => { if (i !== this.at && q.layers.includes(layer)) q.draw(ctx, layer, host); });
+    if (this.leg.layers.includes(layer)) this.leg.draw(ctx, layer, host);
   }
 }
 

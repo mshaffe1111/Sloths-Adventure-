@@ -1,6 +1,6 @@
 /**
  * 8-5's WAY IN PLAYED ON THE BUILT PAGE, by touch (ENG-W5F; as lightplay.mjs): python3 tools/testlink/build.py --toy w85, then
- *   node tools/testlink/wayplay.mjs <out dir> [--as sees|holds|hops] [--straight] [--wide] [--paint (the page w85p)] [--react 300] [--seed 1] [--limit 60] [--shots --every 9]
+ *   node tools/testlink/wayplay.mjs <out dir> [--as sees|holds|hops] [--straight] [--wide] [--paint (the page w85p)] [--react 300] [--seed 1] [--limit 60] [--shots --every 9 [--dpr 2]]
  * `sees`: up the boughs, on to her, and a push 0.2 to 1.2 s after he has seen that he hangs; `--straight`: the push goes straight up, no thumb to the side. `holds`: never pushes. `hops`: does not take the hint and only hops at the bank, till he hangs.
  */
 import fs from 'node:fs';
@@ -16,7 +16,7 @@ const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
 const server = http.createServer((q, r) => { const f = path.join(dist, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html')); if (!f.startsWith(dist) || !fs.existsSync(f)) { r.statusCode = 404; r.end(); return; } r.setHeader('content-type', TYPE[path.extname(f)] ?? 'application/octet-stream'); fs.createReadStream(f).pipe(r); });
 await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
-const ctx = await browser.newContext({ viewport: { width: W, height: H }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 }), page = await ctx.newPage(), errors = [];
+const ctx = await browser.newContext({ viewport: { width: W, height: H }, isMobile: true, hasTouch: true, deviceScaleFactor: Number(arg('dpr', 1)) }), page = await ctx.newPage(), errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
 const T0 = Date.UTC(2026, 0, 1, 12), sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
 await page.clock.install({ time: T0 }); await page.clock.pauseAt(T0 + 1000);
