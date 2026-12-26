@@ -316,7 +316,7 @@ How often I was caught, upright (my thumb is clumsy, so only as a comparison): f
 **What to repair, worst first:**
 1. **He is caught while he catches his breath.** Up the vine, floor done, he stands still and looks: about a second and a half later the light is there and throws him back to the BEGINNING of the floor he has just finished. The new spool only counts once he has walked to it: 100 px away after the vines, 230 px after "Under it". Happened to me on exactly those two, the longest ones. Every child stands still there. Let the new floor count as soon as he stands on it (or let the light go out at the top of the vine).
 2. **On the three vines, holding sideways goes only one vine far.** Then he hangs there, thumb still held, till the light has him. It wants a new swipe for each. If held, let him go on.
-3. **Round and round:** I first hopped to and fro on the small shelf, four times, and ran into my own light each time. That it's meant as a circle one sees only once one does it. One flame burning after the first pass helps a lot. A few worn marks on the floor in a circle would be enough.
+3. **Round and round:** I first hopped about on the small shelf and to and fro over it, and was caught six times before I went in a circle. That it's meant as a circle one sees only once one does it. One flame burning after the first pass helps a lot. A few worn marks on the floor in a circle would be enough.
 
 Sideways: all sixteen floors to the door. The second bud and the lamp of "Under it" are cut off above while he runs; where he stands still at "Under it", the view opens and shows it. Good like that.
 Limits: clock stepped by me, so nothing about speed or how hard it feels; no sound; Easy not played; no page errors.
