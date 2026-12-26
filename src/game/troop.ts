@@ -36,8 +36,8 @@ export const TROOP = {
   leanOn: 2.4, leanOff: 3,
   /** so long after she has scooped him off a bough his thumb is still at the jump that brought him there: no flick (s) */
   jumped: 0.35,
-  /** a child's flick is often two (READ-1, measured: 0.3 to 0.7 s apart, on Easy up to 1.25): one that comes so soon after the one that brought him to her, and would throw him to nobody, does nothing (s; the numbers of ENG-W5F's secondFlick.ts) */
-  second: 0.75, secondEasy: 1.15,
+  /** a child's flick is often two (READ-1, measured: 0.3 to 0.7 s apart, on Easy up to 1.25): one that comes so soon after the one that brought him to her, and would throw him to nobody, does nothing (s; ENG-W5F's secondFlick.ts; on Easy 1.3, as 8-7: with 1.15 the slowest double flicks still fell, ENG-BOTS2 12-26) */
+  second: 0.75, secondEasy: 1.3,
   /** its hands take him to its own swing this fast (1/s) */
   draw: 9,
   /** the one who is thrown to opens its eyes and holds up its hands this long before the moment (s): a thumb needs it */

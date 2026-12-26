@@ -217,19 +217,31 @@ test('the bough he stood on last is his only while he is about there: put down f
 /** the bough he would be set back on from her: the last one before her */
 const homeOf = (m: MonkeyRow) => [...L.troop!.rests!].filter((q) => q.at < m.x + 200 && q.y > m.y).sort((p, q) => q.at - p.at)[0];
 test('no first flick is a fall (SCOUT-W7, 12-26: three of six were, thrown down to those of the climb he had come from, whom the reckoning called somebody): from everybody whose friend is only for a wide throw, at any moment, a side held or none, he is caught, or she holds on to him; and once she has, the words are there at once', () => {
-  type Priv = { take(i: number, x: number, y: number, d: number): void; wideTo(on: readonly number[]): number; falls: number; fly: unknown; spared: number; best: number; home: unknown }; const { r, t } = start(1), q = t as unknown as Priv, lost: string[] = [];
+  type Priv = { take(i: number, x: number, y: number, d: number): void; wideTo(on: readonly number[]): number; falls: number; fly: unknown; spared: number; best: number; home: unknown; had: number[]; robbed: boolean }; const { r, t } = start(1), q = t as unknown as Priv, lost: string[] = [];
   let wides = 0, held = 0, said = 0;
   rows.forEach((m, i) => {
     if (m.sits || m.back || m.asleep || m.chain || m.tug) return;
     for (const side of [0, 1, -1]) for (let d = 0.4; d < 2.6; d += 0.2) {
-      q.fly = null; q.take(i, m.x, m.y + 150, 1); q.falls = 0; q.best = 99; q.home = homeOf(m); r.frame({}); if (!q.wideTo(onward(rows, i))) return; if (!side && d === 0.4) wides++;
+      q.fly = null; q.take(i, m.x, m.y + 150, 1); q.falls = 0; q.best = 99; q.home = homeOf(m); q.had.length = 0; r.frame({}); if (!q.wideTo(onward(rows, i))) return; if (!side && d === 0.4) wides++;
       const t0 = r.t; let flicked = -1; for (let f = 0; f < 200; f++) {
         const now = flicked < 0 && r.t - t0 >= d; if (now) flicked = r.t; r.frame({ right: side > 0, left: side < 0, press: now }); if (flicked < 0) continue;
         const after = t.log.filter((l) => l.t >= flicked - 0.001), first = after.find((l) => l.what === 'spared' || l.what === 'throw'); if (!first) continue;
         if (first.what === 'spared') { held++; if (m.does && !side) { assert.ok(t.tells, 'the words, at once'); said++; } break; }
-        // (caught; or he stands: on a friend's bough it is the way on, anywhere else he has lost his climb by it)
+        // (caught; or he stands: on a friend's bough it is the way on, anywhere else, or in the hands of somebody he has come by already, he has lost his climb by it)
         const end = after.find((l) => l.what === 'catch' || l.what === 'pale' || l.what === 'set'), stands = r.p.grounded && !end; if (!end && !stands) continue;
-        if (stands ? !onward(rows, i).some((k) => rows[k].sits && Math.abs(r.p.y - rows[k].y) < 12) : end!.what === 'set') lost.push(`${i + 1}, side ${side}, ${d.toFixed(1)} s: ${stands ? `he stands at ${Math.round(r.p.x - m.x)}, ${Math.round(r.p.y - m.y)}` : 'set back'}`); break;
+        if (stands ? !onward(rows, i).some((k) => rows[k].sits && Math.abs(r.p.y - rows[k].y) < 12) : end!.what === 'set' || (end!.what === 'catch' && end!.who < i)) lost.push(`${i + 1}, side ${side}, ${d.toFixed(1)} s: ${stands ? `he stands at ${Math.round(r.p.x - m.x)}, ${Math.round(r.p.y - m.y)}` : 'set back'}`); break;
+      }
+    }
+  });
+  // (and leaned all the way, at every moment of the swing: from the 36th one in a hundred went by a pale one of the climb below, SCOUT-W7)
+  rows.forEach((m, i) => {
+    if (m.sits || m.back || m.asleep || m.chain || m.tug) return;
+    for (const lean of [0, 1]) for (let k = 0; k < 90; k += 2) {
+      q.fly = null; q.take(i, m.x, m.y + 150, 1); q.had.length = 0; Object.assign(q, { robbed: false, falls: 0, best: 99, home: homeOf(m), whirl: 0, lean, brought: -9, phase: (k / 90) * Math.PI * 2 }); if (!q.wideTo(onward(rows, i))) return;
+      const from = t.log.length; for (let f = 0; f < 120; f++) {
+        r.frame({ press: f === 0, right: lean > 0 }); const after = t.log.slice(from), end = after.find((l) => l.what === 'spared' || l.what === 'catch' || l.what === 'pale' || l.what === 'set');
+        if (!end && !(r.p.grounded && !q.fly)) { if (f > 30 && !after.some((l) => l.what === 'throw')) break; continue; }
+        if (end ? end.what === 'set' || (end.what === 'catch' && end.who < i) : !onward(rows, i).some((z) => rows[z].sits && Math.abs(r.p.y - rows[z].y) < 12)) lost.push(`${i + 1}, lean ${lean}, moment ${k} of 90`); break;
       }
     }
   });
@@ -252,7 +264,7 @@ test("the second half of a child's double flick throws him to nobody no more (EN
     const r = chairToy(TROOP_TOY, (s) => troopPartLayout(s, 1, true), easy ? 'easy' : 'normal'), t = r.e.pieces.find((q: { kind: string }) => q.kind === 'troop') as unknown as TroopPiece, q = t as unknown as { take(i: number, x: number, y: number, d: number): void; home: unknown; falls: number; fly: unknown; brought: number; had: number[] }, own = troopLevelLayout(easy ? 'easy' : 'normal').beats[0].troop!.monkeys, lost: string[] = []; let twos = 0;
     own.forEach((m, i) => {
       if (m.sits || m.back || m.asleep || m.chain || m.tug || onward(own, i).some((k) => own[k].sits || own[k].chain || own[k].tug)) return;
-      for (const gap of [0.3, 0.45, 0.6, 0.7, ...(easy ? [0.9, 1.1] : [])]) {
+      for (const gap of [0.3, 0.45, 0.6, 0.7, ...(easy ? [0.9, 1.1, 1.2, 1.25] : [])]) {
         q.fly = null; q.take(i, m.x, m.y + 150, 1); q.home = homeOf(m); q.falls = 0; q.brought = -9; q.had.length = 0; r.frame({}); let first = -1, second = -1; const dx = own[onward(own, i)[0]].x - m.x;
         for (let f = 0; f < 240; f++) {
           const go = first < 0 && t.cue, two = first >= 0 && second < 0 && r.t - first >= gap; if (go) first = r.t; if (two) second = r.t;

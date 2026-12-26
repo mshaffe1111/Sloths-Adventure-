@@ -57,3 +57,14 @@ Not good yet, first: 8-3 has no petals at all (15,309 px, Matt's rule of 10-30 a
 
 **Checked since the section above:** zones.test 24 of 24. The lock, 4eae0f652 against df9a50efe, 16 layouts, both settings, 3,264 builds: 101 of 102 stages unchanged, only 8-3 moved.
 **Not run:** clipcheck (begun and stopped on the lead's word, no result), all stages through paintcheck and drawcheck, Easy by touch, a real phone, ears. The full list has not been run again since a99c626f4.
+
+## Sat 12-26: petals, and four cures of the throws (level 1f97fe0a8e8ffe495eacf065bf140f2bcd03f96f)
+Not good yet, first: on Normal a second flick 0.75 s or more after the first still throws him to nobody in the climb without a floor (28 of 88 tries at 23, 25, 26 and 28). Nobody has played it on a phone, and nobody has heard it.
+- **Petals:** 40. 28 hang on the way of the good throws, where at least 79 % and mostly all of the recorded flights come by (tools/difficulty/troopPetals.ts), 12 on the boughs. No throw knows of one: the same hand is in the same place at every frame with them and without. One that hangs on no good throw is red. He takes what he comes by while they have him (StagePiece.picks). Stills: petals-whole-level-first-lay.jpg (three then still sat on the ends of logs; a second one by the moon is gone), petals-climbs-1f97.jpg (as it is).
+- **The first wrong flick at a wide gap is never a fall** (SCOUT-W7): those of the climb below, and a pale one too tired to catch, were counted as somebody who would have him.
+- **Who is promised a catch gets it** (ENG-BOTS2): past 900 px/s he was given up about 0.1 s over the bough.
+- **The second half of a double flick does nothing where nobody would have him** (ENG-BOTS2): 0.75 s, on Easy 1.15 s.
+- **A flick too early, for a moment that then does not come, does not drop him.** And once she has held on to him the words how to lean are there at once.
+- **Flags:** the stretch by the moon is judged by what a fall there costs, 30 s at most: about 24 s for the slow hand on both settings; 46 to 58 s with the flag taken out, red.
+- **Third star** on the card: card-three-stars.jpg (0.12 s thumb, 40 of 40 petals). Easy by touch to its end both ways up (before the throw cures).
+- **Changed test:** "one on the way back is held on to, once, and the second goes": the second flick now comes 0.75 s later, and one after 0.1 s must do nothing (the lead's yes, 2:41 PM).
