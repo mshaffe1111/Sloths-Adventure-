@@ -31,3 +31,16 @@ Written 2:52 PM ET, 12-26. Hash 6cb07219fed84f71f11bcb1151d0fd95dd357d01 (t-dire
 - 8-4's own end card with its own words: clipcheck opens the general one only.
 - drawcheck looks at 4 spots on the way, not at the dark ride home; the speed walk went through all of it.
 - Easy, and a real phone.
+
+# Once more, with the four slim trees (3:23 PM ET, 12-26)
+Hash f14d13ef72b89a9626de21ee07968e46a5e0f52b (t-direct-68). **drawcheck PASSES both ways up, and so does the whole road, the dark ride home included.**
+
+| | Screens a frame, upright | Sideways | Limit |
+|---|---|---|---|
+| drawcheck as the gate runs it, 4 spots | 3.83 | 4.33 | 7.5 |
+| the whole road, 731 frames counted, one in six (roadcount.mjs.txt) | 5.30, abed up in the tree | 4.88, the same place | 7.5 |
+| of that, the dark | 4.27 | 4.42, on the ride | 7.5 |
+
+- The gate's four spots miss the dearest place: up in the tree, abed, a third more than any of them. Still well under the limit.
+- Nearest to a limit: small pictures drawn much shrunk, sideways, 25.8 of 32 at 28 s (homeFlowersArt.ts `soft`, partSheet.ts `putDown`).
+- The road count is the drawcheck's own counter (instrument.js) and its own judge and limits, on a road of mine recorded again on this hash (home, no fall). It is not a gate; nothing in the level or the tools was changed.

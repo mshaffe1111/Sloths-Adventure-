@@ -1,0 +1,46 @@
+lv 8-4 upright {"frames":4115,"played":true,"W":14410,"H":3100,"tall":false,"canvas":[800,1760]}
+upright lv 8-4: set off 11 of 11: home:jar home:turns home:flies home:gives home:bed home:empty home:deep home:warms home:throws home:home home:gate
+upright lv 8-4: the picture jumped 34 times at 2 places a round (2 rounds) (x3930 by 1847, x10844 by 10516); not in the picture 8.8% of 4116 steps; would have cost a heart: 0 steps; set back on the road 1 times
+upright 731 frames counted at 137 places; most screens: 5.30 at 70 s x331 (road 1 bed); 5.27 at 69 s x331 (road 1 bed); 5.27 at 71 s x331 (road 1 bed) | in the dark: 4.27 at 0 s (road 1 done DARK) | dark places 48
+upright lv 8-4 x1: middle 18.8 p95 38.6 worst 78 ms (4116 frames, every one drawn at 800x1760@q0) | over 33.4: 572 | over 50: 18 | over 85: 0 | to lv: 1.000x middle, 1.000x p95
+lv 8-4 sideways {"frames":4115,"played":true,"W":14410,"H":3100,"tall":false,"canvas":[1760,800]}
+sideways lv 8-4: set off 11 of 11: home:jar home:turns home:flies home:gives home:bed home:empty home:deep home:warms home:throws home:home home:gate
+sideways lv 8-4: the picture jumped 33 times at 2 places a round (2 rounds) (x3930 by 1809, x10844 by 10394); not in the picture 8.3% of 4116 steps; would have cost a heart: 0 steps; set back on the road 1 times
+sideways 731 frames counted at 137 places; most screens: 4.88 at 70 s x331 (road 1 bed); 4.88 at 72 s x331 (road 1 bed); 4.87 at 69 s x331 (road 1 bed) | in the dark: 4.42 at 93 s (road 1 home DARK rides) | dark places 48
+sideways lv 8-4 x1: middle 19.7 p95 43.1 worst 70.7 ms (4116 frames, every one drawn at 1760x800@q0) | over 33.4: 680 | over 50: 42 | over 85: 0 | to lv: 1.000x middle, 1.000x p95
+draw check: 8-4 at q0, upright and sideways, 4 spots each
+
+✓ 8-4 port
+    gradients 0.20 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.30 (limit 7.5)
+    drawImageCalls 145.00 (limit 400)
+    fillStrokeCalls 77.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 9.00 (limit 32)
+  note shrunkOver2_5x 9.00 at spot 83 (x 3595) (reported; fails over 32)
+      src/game/homeFlowersArt.ts:235:5 (glints) 0.71/frame  
+      src/game/partSheet.ts:46:12 (put) 0.39/frame  
+      src/game/partSheet.ts:53:16 (putDown) 0.17/frame  
+      src/game/homeFlowersArt.ts:29:4 (soft) 0.14/frame  
+      src/game/homeFlowersArt.ts:29:4 (soft) 0.10/frame  
+✓ 8-4 land
+    gradients 0.20 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.88 (limit 7.5)
+    drawImageCalls 161.00 (limit 400)
+    fillStrokeCalls 91.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 25.80 (limit 32)
+  note shrunkOver2_5x 25.80 at spot 55 (x 1197) (reported; fails over 32)
+      src/game/homeFlowersArt.ts:29:4 (soft) 1.73/frame  
+      src/game/partSheet.ts:53:16 (putDown) 1.46/frame  
+      src/game/partSheet.ts:46:12 (put) 0.97/frame  
+      src/game/sheetBake.ts:105:13 (drawSheet) 0.46/frame  
+      src/game/homeFlowersArt.ts:29:4 (soft) 0.14/frame  
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (0 s; raw results in /tmp/claude-0/s/964286206446/scratchpad/84/rc)
