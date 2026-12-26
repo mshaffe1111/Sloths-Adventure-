@@ -46,7 +46,7 @@ Only 7-10 is made new. STILL OLD punch fights from October, live and winnable: 1
 5. SCOUT-W7 cold: 9-2, 9-6, 9-1, then 9-4 and 9-8's three changes. Pages for 9-8, 9-1, 9-4 after that.
 
 ## THE LEAD'S RULINGS, to send when the lanes start
-- ENG-W6MUD: climbTime's 7 becomes 6, YES (8-7 is laid by hand). 10-9's list: the recorder names what any layout can have. Third full level for SCOUT-W6: 8-1.
+- ENG-W6MUD: climbTime's 7 to 6 waits with the other two counts (4a, 7:25 PM, wins over the lead's earlier yes). 10-9's list: the recorder names what any layout can have. Third full level for SCOUT-W6: 8-1.
 - ENG-W5T: the line that 8-1's falls end, proven by their own test: YES. The "every fall must end" line for 8-1 is that same yes. wayside.test.ts stays as it is (stages 2 to 9): Pokey's halfway line in 8-1 leaves wayside.ts and stands in the level's own lines (`say.8-1.…`, the door that test already names for a level laid by hand). The words stay; if that door cannot carry Pokey's voice, say so before touching any test. ENG-W5E: the snail's hint is ENG-W5E's own, "Long Swings. Pale one, twice! Let go late. She throws high." (truer than the older approved one; tell ENG-W6MUD). 8-3 keeps `w8night`; 8-2 gets a sky of its own (DIRECT-65 looks at `w8first` first).
 - ENG-SWIM: the last flag gets a branch of its own as 8-4 has, only for a level where no life can be lost: YES.
 - DIRECT-65: w8Fair: the row about steps without a trunk goes to 8-5, the two about the old rolled 8-2 go with it: YES.
@@ -67,7 +67,7 @@ Red on it, all known: 8-8's bow (until 8-5 has the line), 8-6's last flag too fa
 | 8-4 | DIRECT-68 | c94241ca83ccb827e1d6583bc6868eea0f58c38f, 2:15, full list owed, end card to look at | reference/design/v2/w8-4-TURNOVER.md |
 | 8-5 | ENG-W5F | a521e7766999d97fc3e455e02a65ba2e3b10ac7c, 1:35 to 1:45, seconds missing | reference/qa-reports/ENG-W5F/w85/TURNOVER.md |
 | 8-6 | ENG-SWIM | fb78d547ba31136c1ae9156c5c731d6c47c47c6c, three valleys in, 2:04 (REPORTED); first: why one finger play lost 13 tries; the older one is in the tree | reference/qa-reports/ENG-SWIM/8-6/REPORT.md |
-| 8-7 | ENG-W6HERD | in the tree; SCOUT-W6: not yet, one silent standstill, then yes | reference/qa-reports/SCOUT-W6/8-7/READ.md on t-w6-scout |
+| 8-7 | ENG-W6HERD | e0232933834fb0377d5a6198421d92ee9c00f904, ENG-W6MUD has it to lay. The silent standstill is cured (52ad021b0, READ-2's yes by thumb). Full suite on 52ad021b0: 9,817 of 9,819, one to-do, one red; its test now finds `foot` by name, CHECKED by the lead: as strict. Owed: clipcheck, drawcheck, paintcheck on this hash (all REPORTED 7:37 PM) | reference/qa-reports/SCOUT-W6/8-7/READ.md on t-w6-scout |
 | 8-8 | ENG-W6LIGHTS | in the tree; frame time passes; suite's last parts running | t-eng-w6lights |
 | 8-9 | ENG-W89 | the littlest carried home, gray and painted: 62711737f17b38c8cca3d9bafe435d6e616d5503, 1:43 without the end scene; DIRECT-58 reads it | reference/qa-reports/ENG-W89/TURNOVER.md |
 | 8-10 | DIRECT-62 | c1707db7bd4016e74ac7ded608006d02630bc8fa, one level, won both ways up, not switched on | reference/qa-reports/DIRECT-810P/TURNOVER.md |
