@@ -43,3 +43,10 @@
 - Red, not mine: `wayside.test.ts`, "plants and payoffs" (8-8's bow has a new home, the lead's); `climbTime.test.ts` ("old climbs: 6").
 - The gates on 9f693773b all pass: build, chunkcheck, artcheck, knowncheck, generality, drawcheck, clipcheck. The whole list of test files still runs on that hash.
 - Measured after the row went in: tsc clean; the 98 test files that read the line table, 1,151 of 1,153 tests pass, the two reds in `wayside.test.ts` above.
+
+## First tomorrow (ENG-W6MUD's word, 7:24 PM, from ENG-W6LIGHTS's run of the reds on the joined tree 4eae0f652; not run or looked at by me yet)
+
+1. `heldUp`, Normal: a climb hangs on air at 2495,5020, at 8320,4282 and at 10070,4282. Look at the three on the screen first: is it seen? Then the cure.
+2. `handMadePace`, both settings: the quick bot is lifted on, nothing can be read. It wants 8-1's own hand in `tools/inspect/wayHands.ts`. `stageQuality`'s "played: NaN s" is probably the same cause.
+3. `petals`, "spread out": 16,582 px without a petal, from x 300. If the level's piece holds them, `met()` in `petals.test.ts` is the place; the pattern, with a planted red, is ENG-W6LIGHTS's for 8-8, 554c8307c7e56997f2bd800935abaa04d2f9aa6d.
+4. `climbTime`'s 6 is 8-7's: ENG-W6MUD compared the names on the release tree and on theirs. It waits for the lead.
