@@ -13,6 +13,7 @@ import { generateStage, setLayoutVariant } from '../../src/game/stageGenerator.t
 import { builtStageKeys } from '../../src/game/stageManifest.ts';
 import { plainUrls } from '../../src/game/plainSheets.ts';
 import { start } from '../../src/game/stagePreload.ts';
+import { stageSheets } from '../../src/game/stageSheets.ts';
 import { generateAllLevels } from '../../src/game/worldsData.ts';
 
 const LIST = new URL('../../src/game/stageFiles.json', import.meta.url), AT = '/src/assets/';
@@ -20,9 +21,10 @@ export interface Lists { files: string[]; levels: Record<string, number[][]> }
 export const readLists = (): Lists => JSON.parse(readFileSync(LIST, 'utf8')) as Lists;
 /** the levels that are rolled: a hand-made one is the same every time */
 export const rolled = (): string[] => generateAllLevels().map((l) => l.id).filter((id) => !DIRECT_LEVELS[id]);
-/** the sheets that some of a level's first `most` layouts ask for */
+/** the sheets a level asks for whatever its layout is (stageSheets.ts), and those that some of its first `most` layouts ask for besides */
 export function sheetsOf(id: string, most: number): Set<string> {
   const l = generateAllLevels().find((q) => q.id === id), out = new Set<string>(); if (!l) return out;
+  for (const k of stageSheets(l, { hand: true, paint: true })) out.add(k);
   for (let v = 1; v <= most; v++) {
     setLayoutVariant(v);
     for (const s of ['normal', 'easy'] as const) { const st = generateStage({ ...l, unlocked: true }, s); for (const k of builtStageKeys((s === 'easy' ? easyStage(st) : st) as never)) out.add(k); }
