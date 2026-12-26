@@ -1,7 +1,7 @@
 # The hedge, "One bite at a time", gray (READ-1, Sat 12-26)
 
 W8-PITCH-2's files at fca29034f on 9b9836c47, Normal, scripted touches, no sound. Upright once (first bite at 9.5 s, over at 27 s), sideways twice (a masher 11 s; running each time about 16.5 s).
-**Not fully cold:** looking up how to open it I read eight lines too many: the red eyes, the safe roots and the list of what was cured. The first ten seconds I still answer as I saw them, but trust the rest more.
+**Not fully cold:** looking up how to open it I read eight lines too many: the red eyes, the safe roots and the list of what was cured. I played the first ten seconds as a stranger would, but I knew the red eyes and the roots were coming, so trust my answers about those less.
 
 **YES, keep it: eating a hole towards a sleeping giant is the best first idea for a fight I have read. Fix number 1 before anything is painted.**
 
