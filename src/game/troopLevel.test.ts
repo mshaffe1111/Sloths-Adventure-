@@ -168,7 +168,10 @@ test('a wide throw: a flick through the bottom of the swing, on the way there, w
   for (const lean of [false, true]) { hangs(way > 0 ? 0.3 : Math.PI + 0.3); r.frame({ press: true, right: lean }); for (let f = 0; f < 45 && !t.log.some((l) => l.what === 'catch' || l.what === 'miss'); f++) r.frame({ right: lean && f < 3 }); assert.deepEqual(seen().slice(0, 2), ['throw', 'catch'], `leaned ${lean}: ${seen()}`); assert.equal(t.by, i + 1); }
   // (on the way back, and nobody there at all: not even she he came from)
   const back = Array.from({ length: 40 }, (_, k) => (way > 0 ? Math.PI * 0.62 : Math.PI * 1.62) + k * 0.05).find((f) => [0, 0.1, 0.2, 0.3].every((d) => hurl(rows, i, f + d, 0, 0).by < 0))!; assert.ok(back > 0);
-  hangs(back); r.frame({ press: true }); r.frame({}); assert.deepEqual(seen(), ['spared']); assert.equal(t.by, i, 'she has him still'); r.frame({}); q.phase = back; r.frame({ press: true }); r.frame({}); assert.deepEqual(seen(), ['spared', 'throw']);
+  hangs(back); r.frame({ press: true }); r.frame({}); assert.deepEqual(seen(), ['spared']); assert.equal(t.by, i, 'she has him still'); r.frame({});
+  // (at once again: the second half of the same flick, and nothing; ENG-BOTS2, 12-26. A second flick, by itself: he has his way)
+  q.phase = back; r.frame({ press: true }); r.frame({}); assert.deepEqual(seen(), ['spared']); assert.equal(t.by, i);
+  for (let k = 0; k < Math.ceil(TROOP.second * 30); k++) r.frame({}); q.phase = back; r.frame({ press: true }); r.frame({}); assert.deepEqual(seen(), ['spared', 'throw']);
 });
 
 test('the pale one who has had him three times laughs too hard to catch him: he flies by her, to his friend', () => {
