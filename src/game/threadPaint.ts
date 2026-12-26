@@ -152,15 +152,26 @@ export function paintPlank(g: G, a: { x: number; y: number }, b: { x: number; y:
 export function paintFlame(g: G, x: number, y: number, h: number, t: number): void { g.save(); g.translate(x, y); g.scale(Math.min(1, 0.55 + h / 50) * (1 + 0.05 * Math.sin(t * 19)), h / 28); g.transform(1, 0, 0.09 * Math.sin(t * 7.3), 1, 0, 0); THINGS.put(g, 'flame', 0, 0); g.restore(); }
 /** the stitches of his way, each laid once on a picture of their own */
 export class Sewing {
-  private c: HTMLCanvasElement | null = null; private n = 0; private last: { x: number; y: number } | null = null; private over = 0;
-  constructor(private readonly w: number, private readonly h: number) {}
+  private c: HTMLCanvasElement | null = null; private n = 0; private last: { x: number; y: number } | null = null; private over = 0; private way: { x: number; y: number } | null = null;
+  /** `ink`: another color than the picture's own green, and how big a stitch is */
+  constructor(private readonly w: number, private readonly h: number, private readonly ink?: { color: string; size: number }) {}
+  private dyed: HTMLCanvasElement | null = null;
+  /** one stitch, lying along x, its middle at 0, 0 */
+  private stitch(k: G): void {
+    if (!this.ink) { THINGS.put(k, 'stitch', 0, 0); return; }
+    if (!this.dyed) { const c = document.createElement('canvas'), d = c.getContext('2d'); c.width = 64; c.height = 32; if (!d) return; const lay = () => { d.save(); d.translate(32, 16); d.scale(4, 4); THINGS.put(d, 'stitch', 0, 0); d.restore(); }; lay(); d.globalCompositeOperation = 'color'; d.fillStyle = this.ink.color; d.fillRect(0, 0, 64, 32); d.globalCompositeOperation = 'destination-in'; lay(); this.dyed = c; }
+    k.drawImage(this.dyed, -8 * this.ink.size, -4 * this.ink.size, 16 * this.ink.size, 8 * this.ink.size);
+  }
   /** as far as `n` of them */
   draw(g: G, x: number, y: number, q: ReadonlyArray<{ x: number; y: number; under?: boolean }>, n: number, at: (i: number) => { x: number; y: number }): void {
-    if (!this.c) { this.c = document.createElement('canvas'); this.c.width = this.w * 2; this.c.height = this.h * 2; } const k = this.c.getContext('2d'); if (!k) return; if (n < this.n) { k.clearRect(0, 0, this.c.width, this.c.height); this.n = 0; this.last = null; }
+    if (!this.c) { this.c = document.createElement('canvas'); this.c.width = this.w * 2; this.c.height = this.h * 2; } const k = this.c.getContext('2d'); if (!k) return; if (n < this.n) { k.clearRect(0, 0, this.c.width, this.c.height); this.n = 0; this.last = this.way = null; }
     k.save(); k.scale(2, 2);
     for (; this.n < n; this.n++) {
-      const a = at(this.n), p = { x: a.x - x, y: a.y - y }; if (q[this.n].under || !this.last) { this.last = p; this.over = 0; continue; }
-      let l = this.last, d = Math.hypot(p.x - l.x, p.y - l.y); while (d + this.over >= 8.4) { const u = (8.4 - this.over) / (d || 1), e = { x: l.x + (p.x - l.x) * u, y: l.y + (p.y - l.y) * u }; k.save(); k.translate((l.x + e.x) / 2, (l.y + e.y) / 2); k.rotate(Math.atan2(p.y - l.y, p.x - l.x) + 0.1 * Math.sin(this.n * 2.3)); THINGS.put(k, 'stitch', 0, 0); k.restore(); l = e; d = Math.hypot(p.x - l.x, p.y - l.y); this.over = 0; }
+      const a = at(this.n), p = { x: a.x - x, y: a.y - y }; if (q[this.n].under || !this.last) { this.last = p; this.over = 0; this.way = null; continue; }
+      const long = 8.4 * (this.ink?.size ?? 1), v = this.way, D = Math.hypot(p.x - this.last.x, p.y - this.last.y) || 1, to = { x: (p.x - this.last.x) / D, y: (p.y - this.last.y) / D };
+      // (at a sharp corner, a beak's tip, a feather's: the stitch he was in ends in the corner, and the next one begins there)
+      if (v && v.x * to.x + v.y * to.y < 0.1) { if (this.over > long * 0.4) { k.save(); k.translate(this.last.x - (v.x * long) / 2, this.last.y - (v.y * long) / 2); k.rotate(Math.atan2(v.y, v.x)); this.stitch(k); k.restore(); } this.over = 0; }
+      this.way = to; let l = this.last, d = Math.hypot(p.x - l.x, p.y - l.y); while (d + this.over >= long) { const u = (long - this.over) / (d || 1), e = { x: l.x + (p.x - l.x) * u, y: l.y + (p.y - l.y) * u }; k.save(); k.translate((l.x + e.x) / 2, (l.y + e.y) / 2); k.rotate(Math.atan2(p.y - l.y, p.x - l.x) + 0.1 * Math.sin(this.n * 2.3)); this.stitch(k); k.restore(); l = e; d = Math.hypot(p.x - l.x, p.y - l.y); this.over = 0; }
       this.over += d; this.last = p;
     }
     k.restore(); g.drawImage(this.c, x, y, this.w, this.h);

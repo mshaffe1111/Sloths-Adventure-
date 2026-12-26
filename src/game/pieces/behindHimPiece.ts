@@ -7,11 +7,11 @@ import { Behind, BEHIND, type BehindRow } from '../behindHim.ts';
 import { PHYS } from '../physics.ts';
 import { glowCopies, glowScaleNow, pickGlow } from '../glow.ts';
 import { drawHeroSprite, heroStill } from '../heroSprite.ts';
-import { inThread, mends, onStone, paintFlame, paintFloors, paintGate, paintPlank, paintRail, paintTower, paintVine, paintWayOut, thing, wearThread, type Mend } from '../threadPaint.ts';
+import { inThread, mends, onStone, paintFlame, paintFloors, paintGate, paintPlank, paintRail, paintTower, paintVine, paintWayOut, paintWindow, thing, wearThread, type Mend } from '../threadPaint.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
 import { ThreadCloth } from './threadCloth.ts';
-import { drawWindow } from './threadSights.ts';
+import { drawWindow, SIGHT } from './threadSights.ts';
 
 const C = { stone: '#8b8b98', dark: '#2a2a31', edge: '#c3c3cf', thread: '#e9e4d6', iron: '#17171c', cold: '#4b4b56', warm: '#ffcf7a', hot: '#fff6dc' };
 /**
@@ -224,7 +224,7 @@ export class BehindHimPiece implements StagePiece {
   private things(ctx: CanvasRenderingContext2D, host: PieceHost) {
     const it = this.it, R = this.row, paint = !!R.painted && inThread();
     if (paint) this.tower(ctx, host);
-    for (const w of R.sights ?? []) drawWindow(ctx, w.x, w.floor, host.t);
+    else for (const w of R.sights ?? []) drawWindow(ctx, w.x, w.floor, host.t);
     // (a rail for each that rides, a stop at either end)
     for (const l of R.lanterns) if (l.rides) { const y = l.y - 74; if (paint) { paintRail(ctx, l.x - 22, l.rides.x1 + 22, y); continue; } for (const [c, w] of [[C.iron, 10], [C.stone, 5]] as const) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(l.x - 22, y + 9); ctx.lineTo(l.x - 22, y); ctx.lineTo(l.rides.x1 + 22, y); ctx.lineTo(l.rides.x1 + 22, y + 9); ctx.stroke(); } }
     // what a lantern works: a cord from it along the stone to its gate, and the light runs along it
@@ -374,8 +374,9 @@ export class BehindHimPiece implements StagePiece {
   private tower(ctx: CanvasRenderingContext2D, host: PieceHost) {
     const T = this.row.painted!, v = host.view, V = { x: v.x - 6, y: v.y - 6, w: v.w + 12, h: v.h + 12 }, floors = host.platforms, no = (q: (typeof floors)[number]) => !!q.broken || this.plats.includes(q);
     paintTower(ctx, V, T, floors, no);
-    this.mended ??= mends(T, floors.filter((q) => !no(q)), [...this.row.lanterns, ...this.row.knots.map((k) => ({ x: k.x, y: k.floor - 20 })), ...this.row.gates.flatMap((q) => Array.from({ length: Math.ceil((q.floor - q.top) / 90) }, (_, i) => ({ x: q.x, y: q.top + i * 90 }))), ...this.vines.flatMap((q) => Array.from({ length: Math.ceil((q.bottomY - q.topY) / 90) }, (_, i) => ({ x: q.x, y: q.topY + i * 90 })))]);
+    this.mended ??= mends(T, floors.filter((q) => !no(q)), [...this.row.lanterns, ...this.row.knots.map((k) => ({ x: k.x, y: k.floor - 20 })), ...this.row.gates.flatMap((q) => Array.from({ length: Math.ceil((q.floor - q.top) / 90) }, (_, i) => ({ x: q.x, y: q.top + i * 90 }))), ...this.vines.flatMap((q) => Array.from({ length: Math.ceil((q.bottomY - q.topY) / 90) }, (_, i) => ({ x: q.x, y: q.topY + i * 90 }))), ...(this.row.sights ?? []).flatMap(({ x, floor }) => [{ x, y: floor - SIGHT.sill - 80 }, { x: x - 50, y: floor - SIGHT.sill - 20 }, { x: x + 50, y: floor - SIGHT.sill - 20 }])]);
     for (const m of this.mended) if (m.y > V.y - 60 && m.y < V.y + V.h + 80) thing(ctx, m.n, m.x, m.y, m.flip, 1, 0.8);
+    for (const w of this.row.sights ?? []) if (!paintWindow(ctx, w.x, w.floor - SIGHT.sill, host.t)) drawWindow(ctx, w.x, w.floor, host.t);
     if (this.row.cloth) paintWayOut(ctx, V, this.door, this.row.cloth.floor, this.door + 264);
     paintFloors(ctx, V, T, floors, no);
     for (const q of this.vines) paintVine(ctx, V, q.x, q.topY, q.bottomY);

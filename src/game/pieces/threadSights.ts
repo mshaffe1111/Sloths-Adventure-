@@ -1,6 +1,6 @@
 /**
  * pieces/threadSights — WHAT THERE IS TO SEE ON THE WAY UP (World 9's 9-8; ENG-W5D; behindHimPiece.ts calls it): a window in the tower's back wall, and through it, far up and small, a corner of the
- * cloth that hangs at the end; and the small light that goes the way round before him, once, when he does not find it. NAMED STAND-INS, code-drawn: ART-W6 paints the window.
+ * cloth that hangs at the end; and the small light that goes the way round before him, once, when he does not find it. Code-drawn, for the gray toy and till the pictures are in; in the painted level the window is threadPaint.ts's paintWindow.
  */
 export const SIGHT = { w: 150, h: 170, sill: 60 } as const;
 

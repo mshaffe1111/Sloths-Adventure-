@@ -17,12 +17,13 @@ const BIRD: ReadonlyArray<ReadonlyArray<readonly [number, number]>> = [
   [[54, 75], [55, 90], [48, 93], [55, 90], [61, 92]],
   [[34, 29], [37, 32], [34, 35], [31, 32], [34, 29]],
 ];
-/** ...AND LAST OF ALL, beside her, small: a sloth. Round his back and his belly, an arm up to her, his face with its two dark patches */
+/** ...AND LAST OF ALL, beside her, small: a sloth who looks up at her. His head, his body with its foot, an arm out to her, the dark patch at his eye, his nose and his smile */
 const SLOTH: ReadonlyArray<ReadonlyArray<readonly [number, number]>> = [
-  [[17, 82], [22, 86], [22, 93], [15, 96], [7, 95], [4, 89], [7, 83], [5, 77], [8, 71], [14, 69], [20, 72], [21, 78], [17, 82], [12, 84], [7, 83]],
-  [[19, 86], [25, 83], [29, 78]],
-  [[10, 76], [12, 79], [10, 77]],
-  [[16, 76], [15, 79], [16, 77]],
+  [[16, 82.5], [20, 81], [23, 78], [21.5, 75], [19.5, 71], [14.5, 67.6], [8.5, 68.6], [4.8, 73], [4.6, 78], [8, 82], [12, 83], [16, 82.5]],
+  [[8, 83], [5, 87], [4.4, 92], [7.5, 96], [14, 96.6], [21, 96.6], [21.5, 94.4], [18, 93.4], [18.8, 88], [16.5, 83]],
+  [[15, 86], [21, 85.5], [27, 80.5], [29.2, 82.6], [23, 89], [17, 91]],
+  [[10.5, 77.4], [13.6, 75.4], [16.6, 75.6]],
+  [[17, 80], [19.6, 79.8]],
 ];
 /** how much of his own way is left in the line: a wiggle is so many of the box's hundredths for a hundred px of it, and never more than this */
 export const WIGGLE = { per100: 3.3, most: 4.8, /** what counts as a wiggle: whatever is off the middle of so much of his way (px, either side) */ over: 260, stitches: 900 } as const;

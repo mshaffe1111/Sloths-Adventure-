@@ -1,6 +1,6 @@
 /**
  * WORLD 9's GRAY TOYS BY ONE FINGER on the BUILT page (ENG-W5D): python3 tools/testlink/build.py --toy w98 (or w99), then
- *   node tools/testlink/w9play.mjs <w98|w99> <out dir> [way: whole|turn|hop|row|under|two|last; w99: two] [normal|easy] [hand: w98 late|child|never, w99 sure|late|child|greedy] [seed] [every: a still each so many s] [shots]
+ *   node tools/testlink/w9play.mjs <w98|w98p|w99> <out dir> [way: whole|turn|hop|row|slide|under|last (w98p, w98: the same level in paint, and gray); w99: two] [normal|easy] [hand: w98 late|child|never, w99 sure|late|child|greedy] [seed] [every: a still each so many s] [shots]
  * both ways up at once, real touch events from outside the page; it sets nothing in the game. SECS=100: no longer than that. Ends 1 if he is not at the end, or the page cried out.
  */
 import fs from 'node:fs';
@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { hand98 } from './w98hand.mjs';
 import { hand99 } from './w99hand.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), `dist-toy-${process.argv[2]}`), toy = process.argv[2], hand = { w98: hand98, w99: hand99 }[toy], first = { w98: 'whole', w99: 'two' }[toy], [out, way = first, set = 'normal', who = 'late', seed = '1', every = '0'] = process.argv.slice(3), shots = process.argv.includes('shots');
+const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), `dist-toy-${process.argv[2]}`), toy = process.argv[2], hand = { w98: hand98, w98p: hand98, w99: hand99 }[toy], first = { w98: 'whole', w98p: 'whole', w99: 'two' }[toy], [out, way = first, set = 'normal', who = 'late', seed = '1', every = '0'] = process.argv.slice(3), shots = process.argv.includes('shots');
 fs.mkdirSync(out, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg' };
 const srv = http.createServer((q, r) => { const f = path.join(dist, decodeURIComponent(q.url.split('?')[0]).replace(/^\/$/, '/index.html')); if (!f.startsWith(dist) || !fs.existsSync(f)) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] ?? 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
@@ -62,7 +62,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
   await page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 60000 });
   const pick = async (text) => { await page.tap('.ft-chip'); await page.getByRole('button', { name: text, exact: true }).tap(); await page.waitForTimeout(300); await page.waitForFunction(() => window.__toy.engine().player.grounded); };
   if (set === 'easy') { await page.tap('.ft-chip'); await page.getByRole('button', { name: 'Normal', exact: true }).tap(); await page.waitForTimeout(400); }
-  if (way !== first) await pick({ turn: 'The first turn', hop: 'A hop for nothing', row: 'Two, and a ring', under: 'Under it', two: 'Two lanterns', last: 'The last ring' }[way]);
+  if (way !== first) await pick({ turn: 'The first turn', hop: 'A hop for nothing', row: 'Two, and a ring', slide: 'It rides away, and a window', under: 'Under it', two: 'Two lanterns', last: 'The last ring' }[way]);
   await page.waitForTimeout(700);
   await page.evaluate(`window.__hand9 = ${hand.toString()}`);
   const shot = (n) => page.screenshot({ path: path.join(out, `${way}-${name}-${n}.jpg`), type: 'jpeg', quality: 85 });

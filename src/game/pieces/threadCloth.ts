@@ -6,12 +6,12 @@
 import { sound } from '../audio.ts';
 import { inThread, Sewing, thing } from '../threadPaint.ts';
 import type { PieceHost } from '../stagePiece.types.ts';
-import { sew, type Dot2, type Stitch } from '../threadPicture.ts';
+import { BIRDS, sew, type Dot2, type Stitch } from '../threadPicture.ts';
 
 /** he stops so far before it (px); how wide and high it is; it flies there, sews, comes back, they look, he takes it down (s); how much quicker for a tap */
 export const CLOTH = { stops: 158, w: 236, h: 226, there: 0.5, sews: 7.2, back: 0.6, looks: 3, down: 0.8, quick: 3 } as const;
 const T1 = CLOTH.there, T2 = T1 + CLOTH.sews, T3 = T2 + CLOTH.back, T4 = T3 + CLOTH.looks, T5 = T4 + CLOTH.down;
-const C = { linen: '#d8d0bd', weave: 'rgba(90,80,60,0.16)', hem: '#a99f88', pole: '#17171c', wood: '#6d6d7a', thread: '#2f8f6a', gold: '#d9a441', green: 'rgba(60,160,110,0.30)', rose: 'rgba(205,70,130,0.34)' };
+const C = { linen: '#d8d0bd', weave: 'rgba(90,80,60,0.16)', hem: '#a99f88', pole: '#17171c', wood: '#6d6d7a', thread: '#2f8f6a', gold: '#d9a441', green: 'rgba(60,160,110,0.30)', rose: 'rgba(205,70,130,0.34)', /** and the small sloth's */ brown: '#8a5230', fur: 'rgba(158,96,48,0.62)', face: '#f0dcb4', mask: '#4a2c1c' };
 
 export class ThreadCloth {
   /** since he stopped before it (s); -1: not yet */
@@ -20,8 +20,13 @@ export class ThreadCloth {
   private sewn: Stitch[] = [];
   private from: Dot2 = { x: 0, y: 0 };
   private ticks = 0;
+  /** the threads of the small sloth beside her */
+  private small: Stitch[] = [];
   /** in paint: his way, stitch by stitch, on a picture of its own */
   private readonly thread = new Sewing(CLOTH.w, CLOTH.h);
+  private readonly brown = new Sewing(CLOTH.w, CLOTH.h, { color: C.brown, size: 0.66 });
+  /** where each of its threads begins, and one past the last */
+  private ends: number[] = [];
   constructor(readonly x: number, readonly floor: number) {}
   get done() { return this.t >= T5; }
   /** he stands before it, and it is not down yet */
@@ -44,7 +49,7 @@ export class ThreadCloth {
     if (this.done) return;
     if (this.t < 0) {
       if (Math.abs(p.y - this.floor) > 6 || !p.grounded || p.x < this.x - CLOTH.stops) return;
-      this.t = 0; this.from = { ...it }; this.sewn = sew(way);
+      this.t = 0; this.from = { ...it }; this.sewn = sew(way); this.ends = [...this.sewn.flatMap((s, i) => (s.under ? [i] : [])), this.sewn.length]; this.small = this.sewn.slice(this.ends[BIRDS]);
     }
     const was = this.t;
     this.t += dt * this.rate;
@@ -82,23 +87,29 @@ export class ThreadCloth {
     ctx.restore();
   }
   private picture(ctx: CanvasRenderingContext2D, paint = false) {
-    const q = this.sewn, n = Math.floor(this.far * q.length);
+    const q = this.sewn, n = Math.floor(this.far * q.length), his = this.ends[BIRDS];
     if (n < 2) return;
     // (whole, she takes on her colors)
     const color = Math.max(0, Math.min(1, (this.t - T2) / 1));
     if (color > 0) {
       const line = (from: number, to: number) => { ctx.beginPath(); for (let i = from; i < to; i++) { const a = this.at(q[i]); if (i === from) ctx.moveTo(a.x, a.y); else ctx.lineTo(a.x, a.y); } ctx.closePath(); };
-      const body = q.findIndex((s, i) => i > 0 && s.under);
-      ctx.save(); line(0, body); ctx.clip(); ctx.globalAlpha *= color; ctx.fillStyle = C.green; ctx.fillRect(this.x - CLOTH.w / 2, this.floor - CLOTH.h, CLOTH.w, CLOTH.h);
+      ctx.save(); line(0, this.ends[1]); ctx.clip(); ctx.globalAlpha *= color; ctx.fillStyle = C.green; ctx.fillRect(this.x - CLOTH.w / 2, this.floor - CLOTH.h, CLOTH.w, CLOTH.h);
       const throat = this.at({ x: 31, y: 46 }); ctx.fillStyle = C.rose; ctx.beginPath(); ctx.ellipse(throat.x, throat.y, 24, 15, 0.5, 0, 7); ctx.fill(); ctx.restore();
+      // (and he takes on his: his fur, his light face)
+      ctx.save(); ctx.globalAlpha *= color; ctx.fillStyle = C.fur; for (const k of [1, 0, 2]) { line(this.ends[BIRDS + k], this.ends[BIRDS + k + 1]); ctx.fill(); }
+      const face = this.at({ x: 16.2, y: 77.4 }); ctx.fillStyle = C.face; ctx.beginPath(); ctx.ellipse(face.x, face.y, 10.5, 8, 0.15, 0, 7); ctx.fill();
+      const eye = this.at({ x: 14, y: 76 }); ctx.fillStyle = C.mask; ctx.beginPath(); ctx.ellipse(eye.x, eye.y, 6.4, 3.4, -0.35, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(eye.x + 1.8, eye.y - 1, 1.1, 0, 7); ctx.fill();
+      const nose = this.at({ x: 21.6, y: 76.8 }); ctx.fillStyle = C.mask; ctx.beginPath(); ctx.ellipse(nose.x, nose.y, 2.5, 1.9, 0.3, 0, 7); ctx.fill(); ctx.restore();
     }
-    if (paint) { this.thread.draw(ctx, this.x - CLOTH.w / 2, this.floor - CLOTH.h, q, n, (i) => this.at(q[i])); return; }
+    if (paint) { const X = this.x - CLOTH.w / 2, Y = this.floor - CLOTH.h; this.thread.draw(ctx, X, Y, q, Math.min(n, his), (i) => this.at(q[i])); if (n > his) this.brown.draw(ctx, X, Y, this.small, n - his, (i) => this.at(this.small[i])); return; }
     ctx.lineCap = ctx.lineJoin = 'round';
-    ctx.beginPath();
-    for (let i = 0; i < n; i++) { const a = this.at(q[i]); if (q[i].under) ctx.moveTo(a.x, a.y); else ctx.lineTo(a.x, a.y); }
-    ctx.strokeStyle = 'rgba(40,30,20,0.35)'; ctx.lineWidth = 5; ctx.save(); ctx.translate(0, 1.5); ctx.stroke(); ctx.restore();
-    ctx.strokeStyle = C.thread; ctx.lineWidth = 3.4; ctx.stroke();
-    // (stitch by stitch)
-    ctx.strokeStyle = C.gold; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]); ctx.stroke(); ctx.setLineDash([]);
+    for (const [from, to, c, fine] of [[0, Math.min(n, his), C.thread, 1], [his, n, C.brown, 0.7]] as const) {
+      if (to - from < 2) continue;
+      ctx.beginPath(); for (let i = from; i < to; i++) { const a = this.at(q[i]); if (q[i].under) ctx.moveTo(a.x, a.y); else ctx.lineTo(a.x, a.y); }
+      ctx.strokeStyle = 'rgba(40,30,20,0.35)'; ctx.lineWidth = 5 * fine; ctx.save(); ctx.translate(0, 1.5); ctx.stroke(); ctx.restore();
+      ctx.strokeStyle = c; ctx.lineWidth = 3.4 * fine; ctx.stroke();
+      // (stitch by stitch)
+      ctx.strokeStyle = C.gold; ctx.lineWidth = 1.5 * fine; ctx.setLineDash([5, 4]); ctx.stroke(); ctx.setLineDash([]);
+    }
   }
 }
