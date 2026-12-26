@@ -203,3 +203,11 @@ test('where only a lean gets him on, a thumb that flicks at random and never lea
   assert.ok(on, `he gets on to ${to + 1}`); assert.equal(falls, TROOP.twice, 'by the third time');
   assert.ok(soon.slice(0, TROOP.twice).every((l) => l < 0.05) && soon[TROOP.twice] > 0.3, `she leans for him only then: ${soon}`);
 });
+
+test('the bough he stood on last is his only while he is about there: put down far below by a flag or a fresh start, in the air, he falls to the ground there and is not lifted up to it', () => {
+  for (const by of ['a flag', 'put there'] as const) {
+    const { r, t } = start(5), low = L.floors![0]; for (let f = 0; f < 30; f++) r.frame({}); assert.ok((t as unknown as { home?: unknown }).home, 'he has a bough');
+    Object.assign(r.p, { x: low.x0 + 200, y: low.y - 60, vx: 0, vy: 0, grounded: false }); if (by === 'a flag') t.respawn();
+    for (let f = 0; f < 60; f++) r.frame({}); assert.ok(Math.abs(r.p.y - low.y) < 6, `${by}: he is at ${Math.round(r.p.y)}, not on the ground at ${low.y}`); assert.ok(!t.log.some((l) => l.what === 'set'), by);
+  }
+});

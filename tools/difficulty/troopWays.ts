@@ -64,6 +64,14 @@ rows.forEach((m, i) => {
     }
     return;
   }
+  // (both have him: one flick wins no tug. By who flicks as she calls, sooner or later; by who only mashes; and by who does nothing)
+  if (m.tug) for (const [how, every, after] of [['at her call', 0, 3], ['at her call', 0, 9], ['at her call', 0, 15], ['mashing', 8, 0], ['mashing', 20, 0], ['nothing at all', 0, -1]] as const) {
+    g = fresh(); again(); const first = rows.slice(0, i + 1).reduce((a, q, j) => (q.first ? j : a), 0), fl = floors.findIndex((f) => Math.abs(rows[first].y + 330 - f.y) < 8 && rows[first].x < f.x1 && rows[first].x > f.x0);
+    Object.assign(g.r.p, { x: floors[fl].x0 + 60, y: floors[fl].y - 1, vx: 0, vy: 0 }); for (let z = 0; z < 6; z++) g.r.frame({});
+    g.t.take(first, rows[first].x, rows[first].y + 150, 1); g.t.take(i, m.x, m.y + 150, 1); let due = -1, was = false; const n = g.t.log.length;
+    let end = ''; for (let f = 0; f < 60 * 30 && !end; f++) { const asks = g.t.cue; if (asks && !was && after >= 0 && !every) due = f + after; was = asks; g.r.frame({ press: every ? f % every === 5 : f === due }); if (g.r.died) end = 'heart'; else if (g.b.part !== 'wait') end = 'turn'; else if (g.t.by >= 0 && g.t.by !== i && !rows[g.t.by].tugs) end = `m${g.t.by + 1}`; else if (g.t.by < 0 && g.r.p.grounded) end = `f${floorAt(g.r.p.x, g.r.p.y) + 1}`; }
+    add(`m${i + 1}`, end || `m${i + 1}`, `${how}${every ? `, every ${(every / 30).toFixed(1)} s` : after >= 0 ? `, ${(after / 30).toFixed(1)} s after` : ''}: ${g.t.log.slice(n).map((q) => q.what).filter((q, k, l) => q !== l[k - 1]).join(' ')}`);
+  }
   for (const lean of [0, 0.5, 1]) for (let k = 0; k < 24; k++) for (const later of m.dozes || rows.some((q, j) => j > i && j <= i + 2 && q.dozes) ? [0, 1.3, 2.6] : [0]) {
     if (g.r.died) g = fresh();
     again();

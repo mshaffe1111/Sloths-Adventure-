@@ -28,7 +28,7 @@ const hisPaws = (m: { x: number; y: number }, a: number, h: { x: number; y: numb
 
 export const TROOP_SAYS = { first: 'Flick up: they let go!' } as const;
 export class TroopPiece implements StagePiece {
-  readonly kind = 'troop';
+  readonly kind = 'troop'; /** (a fall costs nothing on Easy) */ readonly neverOnEasy = true;
   readonly layers: readonly PieceLayer[] = ['world'];
   /** who has him (-1 none), the swing's phase, how far it leans */
   by = -1;
@@ -86,6 +86,9 @@ export class TroopPiece implements StagePiece {
   private last = -1;
   /** the last bough he stood on */
   private home: NonNullable<TroopRow['rests']>[number] | undefined;
+  /** how high he was a step ago */
+  private high = Infinity;
+  private seenAt = Infinity;
   private easy = false;
   /** he has flicked a little too soon: it holds on to him till this time at the most, for the moment */
   kept = 0;
@@ -100,7 +103,7 @@ export class TroopPiece implements StagePiece {
   private stands: FreshThumb | null = null;
   holdsHim(): boolean { return this.has || !!this.stands?.holds(); }
   carries(): boolean { return this.has; }
-  respawn() { this.by = -1; this.tug = null; this.fly = null; this.next = -1; }
+  respawn() { this.by = -1; this.tug = null; this.fly = null; this.next = -1; this.home = undefined; }
 
   /** how far he hangs out now */
   private angle(): number { return this.shows >= 0 ? this.side() * TEACH.far * Math.sin((this.shows / TEACH.slow) * Math.PI) : this.whirl > 0 ? this.round * whirlAt(1 - this.whirl / TROOP.whirl, (Math.PI * 2) / this.beat) : hangAt(this.phase, this.lean) + this.shakes(); }
@@ -174,6 +177,7 @@ export class TroopPiece implements StagePiece {
   step(dt: number, host: PieceHost) {
     if (this.row.level) this.speaks(host);
     this.t = host.t; this.easy = host.easy;
+    this.high = this.seenAt; this.seenAt = host.player.y;
     const p = host.player, rows = this.rows, thumb = host.held ?? { steer: 0, jump: false }, flick = thumb.jump && !this.pressed && this.jumped <= 0; this.jumped = Math.max(0, this.jumped - dt);
     this.pressed = thumb.jump; this.thumb = thumb.steer;
     for (const [i, c] of this.chains) if (i !== this.by && c.on) c.phase += c.w * dt;
@@ -286,6 +290,8 @@ export class TroopPiece implements StagePiece {
     } else {
       // (lost: back at once to the last bough he stood on)
       if (p.grounded) this.home = (this.row.rests ?? []).find((q) => Math.abs(q.y - p.y) < 6 && p.x > q.x0 - 24 && p.x < q.x1 + 24) ?? this.home;
+      // (put down far below by something else, a flag or a fresh start: nobody falls so far in one step. The bough he had is not his any more, or he would be lifted up to it)
+      if (p.y - this.high > TROOP.lost + 200) this.home = undefined;
       const h = this.home;
       if (h && !p.grounded && p.y > h.y + TROOP.lost) { this.fly = null; return this.sets(h, host); }
       // (the first of them reaches down for him as he comes under it)
@@ -389,9 +395,9 @@ export class TroopPiece implements StagePiece {
     return true;
   }
 
-  /** lost over the dark: back at once to the last bough he stood on. In a level it costs him a heart, once at each bough */
+  /** lost over the dark: back at once to the last bough he stood on. In a level it costs him a heart, once at each bough; on Easy nothing, as every fall there (fallPrice.ts) */
   private sets(h: NonNullable<TroopRow['rests']>[number], host: PieceHost): void {
-    const pays = this.row.hearts && !this.paid.has(h); if (pays) { this.paid.add(h); this.due = true; }
+    const pays = this.row.hearts && !host.easy && !this.paid.has(h); if (pays) { this.paid.add(h); this.due = true; }
     host.setBack(h.at, h.y, pays); (this.stands ??= new FreshThumb(host)).setBack(); this.say('set', this.begun);
   }
   /** she to whom the pale one tosses him back is woken by his shout: her eyes fly open, however they were (nobody is lost for what another did) */
