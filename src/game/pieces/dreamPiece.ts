@@ -447,7 +447,7 @@ export class DreamPiece implements StagePiece {
     }
   }
   /** in paint, and the paint is there */
-  private paint(): boolean { return !!this.row.painted && art.painted(!!this.row.hill); }
+  private paint(): boolean { return !!this.row.painted && art.painted(); }
   /** how far up a stem goes that hangs over (x, y): into the rock over it, or out of the picture */
   private roof(all: readonly Bough[], x: number, y: number, top: number): number { return all.reduce((m, o) => (o[3] !== undefined && x > o[0] && x < o[0] + o[2] && o[1] + o[3] < y ? Math.max(m, o[1] + o[3] - 6) : m), top - 30); }
   private inPaint(c: Ctx, host: PieceHost, w: 'awake' | 'dream') {

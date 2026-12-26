@@ -7503,6 +7503,7 @@ export class GameEngine {
     // stepDown; after the last life, once he takes Continue, continueFromCheckpoint)
     if (reason !== 'hurt') this.rungPutBack(this.player.x, true);
     this.player.downed = reason === 'hurt';
+    this.stepWords(); // (what a piece has at the top stands as it is now while the world holds)
     this.player.vx = 0;
     this.camera.trauma = Math.max(this.camera.trauma, 0.25);
     this.down = { t: 0, reason, last };

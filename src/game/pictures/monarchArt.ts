@@ -13,7 +13,7 @@ interface Row { x0: number; x1: number; floor: number; boughs: ReadonlyArray<{ x
 export const MONARCH_SHEET = new CarvedSheet<Part>(new URL('../../assets/w8/monarch.webp', import.meta.url).href, AT as unknown as Record<Part, readonly number[]>, 1);
 const S = MONARCH_SHEET, D = wood.DREAM_SHEET;
 /** is it all in? */
-export const painted = (): boolean => { const a = S.load(), b = wood.painted(false); return a && b; };
+export const painted = (): boolean => { const a = S.load(), b = wood.painted(); return a && b; };
 
 type Col = readonly [number, number, number, number];
 /** HER HALL, awake: the night wood of 8-2, great trunks behind, her boughs before them, the forest's floor under it */

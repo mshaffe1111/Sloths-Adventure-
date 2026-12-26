@@ -19,7 +19,7 @@ import { BOSS_STORIES, bossPanels } from './storyBosses.ts';
 import { generateAllLevels, stageDescription } from './worldsData.ts';
 import { layout810 } from './direct/level810.ts';
 import { ROUND_ROW, TWO_ROW, WOOD_ROW } from './direct/monarchHarness.ts';
-import type { MonarchRow } from './monarch.ts';
+import { DOT_SAYS, type MonarchRow } from './monarch.ts';
 import type { DreamPiece } from './pieces/dreamPiece.ts';
 import type { MonarchNights } from './pieces/monarchNights.ts';
 
@@ -97,10 +97,37 @@ test('a round won leads to the next, with the hearts he has; the third won is th
   const was = o.e.runScore; wins(o); assert.equal(o.e.fightWon, true); for (let i = 0; i < 20; i++) o.sim.frame({}); assert.ok(o.e.runScore - was >= 20000 + 2000 * 3 && o.e.runScore - was < 30000);
 });
 
-test('a lost life puts him back at the start of the round he is in, never in the first', () => {
-  const o = open(); wins(o); for (let i = 0; i < 90; i++) o.sim.frame({});
-  o.e.loseLife('pit'); for (let i = 0; i < 30 * 6; i++) o.sim.frame({});
-  assert.equal(o.q.round, 1); assert.ok(o.p.x > o.q.m.row.x0 && o.p.x < o.q.m.row.x1); assert.equal(o.p.hp, o.p.maxHp);
+test('a lost life puts him back at the start of the round he is in, never in the first, with every heart', () => {
+  // (the engine's own put-back: RealPlay only notes a lost life)
+  const back = (GameEngine.prototype as unknown as { respawnAtCheckpoint: (why: string) => void }).respawnAtCheckpoint;
+  // (a thumb on the glass all the while: a heart goes only while his eyes are open)
+  // (and no flower holds him as it is lost: the test after this one)
+  const o = open(), awake = (n: number) => { for (let i = 0; i < n; i++) { (o.sim.e as unknown as { input: { touchesDown: number } }).input.touchesDown = 1; o.sim.frame({}); } }; for (const r of [0, 1, 2]) {
+    awake(90);
+    assert.equal(o.q.round, r); const R = o.q.m.row; o.D.hangs = null; (o.sim.e as unknown as { heroCarried: boolean }).heroCarried = false; o.p.x = R.x1 - 200; o.p.hp = 0; back.call(o.e, 'hurt'); assert.equal(o.p.x, R.start); assert.equal(o.p.hp, o.p.maxHp);
+    awake(60);
+    assert.equal(o.q.round, r); assert.ok(o.p.x > R.x0 && o.p.x < R.x1 && Math.abs(o.p.y - R.floor) < 260); if (r === 1) assert.deepEqual([o.D.world, (o.D.hangs as { i: number } | null)?.i], ['awake', 0], 'in the first flower again');
+    wins(o);
+  }
+  assert.equal(o.e.fightWon, true);
+});
+
+test('he never shuts his eyes: Dot tells him once, and once more after each lost life; nobody is cross with him for it', () => {
+  // (a real lost life is not played here, RealPlay has none: what the piece does as he is put back. What it looks like: reference/qa-reports/DIRECT-810P)
+  const o = open(), input = (o.sim.e as unknown as { input: { touchesDown: number } }).input, q = o.q as unknown as { now: { word: { text: string } | null }; respawn: (h: unknown) => void };
+  let told = 0, was = ''; const goes = (secs: number) => { for (let i = 0; i < 30 * secs; i++) { input.touchesDown = 1; o.sim.frame({}); const w = q.now.word?.text ?? ''; if (w !== was && w === DOT_SAYS.now) told++; was = w; } };
+  goes(40); assert.equal(told, 1); assert.ok(o.q.m.count.taken >= 3);
+  q.respawn(null); goes(40); assert.equal(told, 2); q.respawn(null); goes(20); assert.equal(told, 3);
+});
+
+test('his last heart costs a life in every round, also out of a flower: the engine is asked for it in a step in which nobody holds him', () => {
+  for (const r of [0, 1]) {
+    const o = open(), e = o.sim.e as unknown as { input: { touchesDown: number }; heroCarried: boolean; loseLife: (why: string) => void }; let asked = 0, held = false; e.loseLife = () => { asked++; held = e.heroCarried; };
+    if (r) wins(o);
+    o.sim.safe = false; o.p.invincibleTimer = 0;
+    for (let i = 0; i < 30 * 60 && !asked; i++) { e.input.touchesDown = 1; o.p.hp = Math.min(o.p.hp, 1); o.sim.frame({}); }
+    assert.equal(o.q.round, r); assert.equal(asked, 1, `round ${r + 1}: no life was asked for`); assert.equal(held, false, `round ${r + 1}: he is still held, and the engine takes none`);
+  }
 });
 
 test('the view may go as far as the trunks of the wood he is in, and no further (the engine lays it by this, cameraFollow.ts roomXRange)', () => {
