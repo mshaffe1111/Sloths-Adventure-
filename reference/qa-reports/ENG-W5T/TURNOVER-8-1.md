@@ -2,6 +2,14 @@
 
 **It is in the common tree for tonight's release.** Hash 15b0dd272ea9c272c9122dcea66a61c8508cf823 on t-eng-w5t, joined by ENG-W6MUD. That is 4b2c55292edf3f8781e216850b3898c2eb580d7d and two tests of mine set right.
 
+## Since then, for 0.10.29: the golden tree (trees 17 to 20), cfd1158fa26219a0cbe61fd1d3fb66697e075d6b
+- A leaf there shakes twice as wide, rocks, and shuts 0.6 s later (0.9 on Easy). The first leaf is one plain hop up. The shadow is patient after two falls at one tree, it was five. On Easy Dot says how at the first leaf that has to throw him.
+- A thumb 0.5 s late that does as Dot says: up every one of the four trees at the third try at the latest, both settings (ENG-BOTS2's child, 40 plays each from the foot); 0.7 s late on Easy too. Before: five tries each at trees 18 and 19 on Normal.
+- By touch on Easy with that slow thumb, both ways up: third try, second, first, first. The whole level by touch on Normal: 2:15 to the card.
+- The journal: a fall that costs nothing is kept in the record (`FirstClear.ff`), and "Not one fall" and its like are said to nobody who has one.
+- Draw check of 8-1: PASS. NOT run: clipcheck, the long list.
+- **Open, not the golden tree:** on Easy the same slow, obedient thumb gets through the whole level in only 5 of 24 plays; it sticks at trees 12 and 14 (x 9790, 11560). 0.3 s more on every leaf did not cure it. Seen in the engine only; part of it may be the hand's.
+
 ## Checked
 - On 4b2c55292: build, chunkcheck, artcheck, knowncheck, and the draw check over the whole list of levels: PASS.
 - 337 test files on 4b2c55292, those that name 8-1 or the background first. Six were red: two of mine (cured in 15b0dd272), three of 8-6, one of 8-4 and 8-6. Stopped there on the lead's word: the joined tree runs the list.
