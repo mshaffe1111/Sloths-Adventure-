@@ -6,9 +6,10 @@
 type C = CanvasRenderingContext2D;
 const ease = (u: number) => { const k = Math.max(0, Math.min(1, u)); return k * k * (3 - 2 * k); };
 /** when (s from his coming): it is there; it looks round; it gets up; the cup */
-export const TEA = { comes: 0.5, looks: 0.9, rises: 1.5, stands: 2.3, cup: 2.6, done: 3.3, blown: 1.3 } as const;
+export const TEA = { comes: 0.5, looks: 0.9, rises: 1.5, stands: 2.3, cup: 2.6, done: 3.3, blown: 1.3, /** nobody touches a thing, this long after: he climbs down and sits on it (SEAT: that chair, from the table's middle; its seat's height) */ asks: 0.9 } as const;
+export const SEAT = { x: -104, up: 40 } as const;
 /** `x`, `y`: the floor under the table's middle; `t`: since he came; `gone`: since the breath came back (minus: not yet) */
-export function drawSmokeTable(c: C, x: number, y: number, t: number, gone: number, /** the one of smoke is on its way here still: its chair is empty */ empty = false): void {
+export function drawSmokeTable(c: C, x: number, y: number, t: number, gone: number, /** the one of smoke is on its way here still: its chair is empty */ empty = false, /** since he sat down on the small chair: then it takes the big one (minus: he has not) */ seat = -1): void {
   const g = gone < 0 ? 0 : gone / TEA.blown;
   if (g >= 1) return;
   c.save(); c.translate(x, y); c.lineCap = 'round'; c.lineJoin = 'round';
@@ -24,13 +25,13 @@ export function drawSmokeTable(c: C, x: number, y: number, t: number, gone: numb
   part(5, () => cup(-12 - 28 * ease((t - TEA.cup) / 0.5), 74, 0.95, 2));
   // the one of smoke: on the chair, looking at the table; it turns its head to him (up and to the left), gets up, stands behind the table and holds an arm out to the chair
   if (!empty) part(3, () => {
-    const look = ease((t - TEA.looks) / 0.3), up = ease((t - TEA.rises) / (TEA.stands - TEA.rises)), at = -104 + 116 * up, foot = -40 - 2 * up - 30 * Math.sin(Math.PI * up), point = ease((t - TEA.cup) / 0.4);
+    const look = ease((t - TEA.looks) / 0.3), up = ease((t - TEA.rises) / (TEA.stands - TEA.rises)), sat = ease((seat - 0.5) / 0.9), at = -104 + 116 * up + 128 * sat, foot = -40 - 2 * up - 30 * Math.sin(Math.PI * up) - 52 * sat - 40 * Math.sin(Math.PI * sat), point = ease((t - TEA.cup) / 0.4) * (1 - sat);
     c.beginPath(); c.ellipse(at, foot - 34, 19, 27, 0, 0, 7); c.fill();
     // (legs: hanging off the chair, then under it)
-    c.lineWidth = 9; for (const d of [-1, 1]) { c.beginPath(); c.moveTo(at + d * 8, foot - 12); c.quadraticCurveTo(at + d * 9 + 24 * (1 - up), foot - 8, at + d * 10 + 26 * (1 - up), foot + 20 + 16 * up); c.stroke(); }
+    c.lineWidth = 9; for (const d of [-1, 1]) { c.beginPath(); c.moveTo(at + d * 8, foot - 12); c.quadraticCurveTo(at + d * 9 + 24 * (1 - up) - 24 * sat, foot - 8, at + d * 10 + 26 * (1 - up) - 34 * sat, foot + 20 + 16 * up * (1 - sat) + 12 * sat); c.stroke(); }
     c.beginPath(); c.arc(at + 5 - 9 * look, foot - 70 - 3 * look, 18, 0, 7); c.fill();
     c.lineWidth = 9; c.beginPath(); c.moveTo(at - 12, foot - 48); c.quadraticCurveTo(at - 34 - 14 * point, foot - 30 - 26 * point, at - 26 - 62 * point, foot + 2 - 40 * point); c.stroke();
-    c.beginPath(); c.moveTo(at + 12, foot - 48); c.quadraticCurveTo(at + 40, foot - 34, at + 40, foot - 4 - 16 * Math.sin(t * 3) * 0.2); c.stroke();
+    c.beginPath(); c.moveTo(at + 12, foot - 48); c.quadraticCurveTo(at + 40 - 66 * sat, foot - 34, at + 40 - 84 * sat, foot - 4 - 16 * Math.sin(t * 3) * 0.2 - 10 * sat); c.stroke();
     // (two eyes, the only time it has any: shut a moment as it sees who is there)
     c.globalAlpha *= look; c.fillStyle = '#8a8a95'; const shut = t > TEA.looks + 0.45 && t < TEA.looks + 0.6 ? 0.15 : 1; for (const d of [-1, 1]) { c.beginPath(); c.ellipse(at - 6 + d * 6, foot - 75, 2.6, 3.4 * shut, 0, 0, 7); c.fill(); }
   });

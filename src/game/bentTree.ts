@@ -152,6 +152,8 @@ export class PullThumb implements ThumbReader {
   /** let go with this pull, or tapped, and nobody has looked yet */
   let: { dx: number; dy: number; full: number } | null = null;
   tapped = false;
+  /** a finger of his is on the glass */
+  get on() { return this.id !== null; }
   /** the glass (css px); unset: no edge is known */
   glass: { w: number; h: number } | null = null;
   /** how long the full bend is for THIS thumb, from where it came down and the way it pulls: BENT.pull, or what it has to the edge */
