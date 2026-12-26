@@ -8,7 +8,8 @@
 - By touch on Easy with that slow thumb, both ways up: third try, second, first, first. The whole level by touch on Normal: 2:15 to the card.
 - The journal: a fall that costs nothing is kept in the record (`FirstClear.ff`), and "Not one fall" and its like are said to nobody who has one.
 - Draw check of 8-1: PASS. NOT run: clipcheck, the long list.
-- **Open, not the golden tree:** on Easy the same slow, obedient thumb gets through the whole level in only 5 of 24 plays; it sticks at trees 12 and 14 (x 9790, 11560). 0.3 s more on every leaf did not cure it. Seen in the engine only; part of it may be the hand's.
+- **Trees 12 and 14 on Easy, cured in 4b0880368f4b49f472d0a81181f674715c113f0c:** it was the leaf, not the hand. Thrown on, he came down on a leaf that was folding already and shut 0.45 s later. Those leaves shake 0.9 and 0.6 s longer now (`Fork.slow`, Easy only). The child 0.5 s late that does as Dot says gets through the whole level in 24 of 24 plays, it was 5.
+- **Left:** that child still loses 3.8 tries a play, who does not wait 1.0. With 0.6 s more at trees 9, 10, 11, 13 and 15 too it was 1.5 (tried, not kept: nothing else was to move).
 
 ## Checked
 - On 4b2c55292: build, chunkcheck, artcheck, knowncheck, and the draw check over the whole list of levels: PASS.
