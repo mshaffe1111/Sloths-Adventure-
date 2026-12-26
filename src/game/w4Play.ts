@@ -123,7 +123,11 @@ export interface W4Extras {
 
 /** what the engine lends World 4 each frame */
 /** a kit tip's extras (W4Host.tip) */
+/** said after it went wrong, so they are help (TipOpts.help; the lead's words, 12-26: eight at most) */
+export const ROCK_HIT_LINE = 'Ouch! Go once the rock has fallen.', GAVE_AWAY_LINE = 'It saw you! Drop some fruit first.';
 export interface TipOpts {
+  /** HELP, said once after it went wrong: heard on Normal too, never on Quiet (GuideLine.help) */
+  help?: true;
   thing?: string;
   at?: number;
   who?: 'Dot' | 'Pokey';
@@ -467,7 +471,7 @@ export class W4Play {
         const vx = p.vx;
         h.hurt(air ? 0 : p.x >= r.x ? 1 : -1);
         if (air) p.vx = vx;
-        h.tip('w4:rockHit', 'Ouch! Stop before the shadow, and go once the rock has fallen', 3.2);
+        h.tip('w4:rockHit', ROCK_HIT_LINE, 3.2, { help: true });
       }
     });
     if (this.rockHit.size > 64) this.rockHit.clear();
@@ -488,7 +492,7 @@ export class W4Play {
       if (!this.rockHit.has(key) && p.invincibleTimer <= 0 && rockHits(r, h.t, p.x, p.y, 64)) {
         this.rockHit.add(key);
         h.hurt(p.x >= r.x ? 1 : -1);
-        h.tip('w4:rockHit', 'Ouch! Stop before the shadow, and go once the rock has fallen', 3.2);
+        h.tip('w4:rockHit', ROCK_HIT_LINE, 3.2, { help: true });
       }
       if (h.t - r.at > HORN_ROCK_LIFE) this.hornRocks.splice(k, 1);
     }
@@ -787,7 +791,7 @@ export class W4Play {
             // (a gatekeeper shoos him back a step, and calls nobody: the lead's ruling A, 12-15; any other lookout calls the Sovereign)
             if (keeper) this.shoo = { until: h.t + CAP.shooFor, dir: p.x >= s.x ? 1 : -1 };
             else h.screech(s.x);
-            h.tip('w4:screech', 'It gave you away! Knock some fruit down, and it will be too busy to look', 3.6);
+            h.tip('w4:screech', GAVE_AWAY_LINE, 3.6, { help: true });
           }
         }
         if (ev.ate) {

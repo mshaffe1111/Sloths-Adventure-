@@ -39,6 +39,7 @@ const SAYS: ReadonlyArray<readonly [file: string, call: string, n: number, who: 
   ['pieces/homeFlowersPiece.ts', "setBack(b.x, b.floor, 'loss')", 1, '8-4: he fell in the water, or the dark shut on him'],
   ['pieces/homeFlowersPiece.ts', "setBack(q.x, q.floor, 'way')", 1, '8-4: the app was closed on the way home, and opens at his flower: a start, nothing was lost'],
   ['pieces/strokePiece.ts', "setBack(fell.x, fell.y, 'loss')", 1, 'he fell off the paper birds'],
+  ['pieces/troopPiece.ts', "setBack(h.at, h.y, 'loss', pays)", 1, 'the night monkeys lost him over the dark: back on his last bough'],
   ['pieces/sunPiece.ts', "setBack(from.x, from.y, 'loss')", 1, 'he fell between two trees of 8-1: back at the last one'],
 ];
 /** the call that opens at `i`, to its own closing bracket */

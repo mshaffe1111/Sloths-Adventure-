@@ -87,10 +87,17 @@ const SAYS: ReadonlyArray<readonly [piece: string, word: Word, n: number, why: s
   // World 8 (8-4's gray level, DIRECT-68: chosen by what this list says of each recording, NOT by ear yet)
   ['homeFlowersPiece', 'FlowerPickup', 1, 'he hops into a flower and has its light: petals, as sentryPiece'],
   ['homeFlowersPiece', 'Bounce', 4, 'a flower springs him up: bent down under him, on a head, twice on a double one, off the great flower; soft, as the branch of jackfruitPiece'],
+  // World 8 (8-3's catches and each baby caught are notes: troop.ts catchNote)
+  ['babiesPiece', 'Bounce', 1, 'a baby bounces off a sleeping mother, and likes it: soft and fleshy, as the recording is'],
+  ['babiesPiece', 'Knock', 2, 'his feet hook on to the wooden bough; the last one holds on and laughs (were a creaking vine, the mushroom\'s boing)'],
+  ['troopPiece', 'Knock', 3, 'the pale one has him, and her small laugh; she steals one out of the chain; in the tug a flick of his own, when nobody called: a small yank (were a creaking vine, and the mushroom\'s boing with it)'],
   // World 8 (8-6 in gray, ENG-SWIM: chosen by what this list and sfxRec.ts say of each recording, NOT by ear yet)
   ['swoopPiece', 'Jump', 2, 'he leaps off a crown: his own jump, as everywhere; and she who turns over throws him up'],
   ['swoopPiece', 'LeafPickup', 2, 'his feet brush into the treetops; the great leaf comes down on the smallest one: leaves, both'],
   ['swoopPiece', 'VineGrab', 1, 'he takes the great leaf by its stalk: a tug, as roofLeafPiece'],
+  // World 8
+  ['dreamPiece', 'VineGrab', 1, 'he takes hold of a flower that hangs on its stalk'],
+  ['dreamPiece', 'Knock', 2, 'his foot on the giant\'s ear; the thumb is off and his eyes begin to close (was the wind chime: a wooden clatter, and in World 4 it says a gust is coming)'],
 ];
 
 /** what stands in the code: piece -> word -> how often */

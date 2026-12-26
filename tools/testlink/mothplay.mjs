@@ -2,6 +2,7 @@
  * 8-5's MOTH PLAYED ON THE BUILT PAGE, by touch (ENG-W5F; the page's clock held, as crownsplay.mjs): python3 tools/testlink/build.py --toy w85, then
  *   node tools/testlink/mothplay.mjs <out dir> [--wide] [--paint (the page w85p)] [--react 300] [--stays] [--seed 1] [--way whole|stairs|last] [--off] [--mash] [--stay] [--easy] [--on | --back] [--twice (a second flick after each that brought him to her)] [--petals] [--finds] [--limit 140] [--shots [--every 9] [--from s]]
  * `--url http://127.0.0.1:5785/`: a dev server (`TOY=w85 npx vite -c tools/testlink/vite.testlink.config.ts --port 5785`), while no page can be built.
+ * `--game http://127.0.0.1:3000/`: the REAL game on a dev server (`npx vite --port 3000`), 8-5 from its goal card to its end card; stills of both always, every tip as it comes.
  * One thumb: it leans by dragging, flicks up to jump and to kick off, stays on the glass to hold the leaf, and lifts to flick again. It acts on what it saw `react` ms ago, and never aims truer than some px.
  * Where he brings her along (oneMothPiece.ts) it walks her over; `--petals`: it goes for the four on the way.
  * Prints every take, kick and miss. Exit 1: not over in time, or the page threw.
@@ -23,13 +24,26 @@ const ctx = await browser.newContext({ viewport: { width: W, height: H }, isMobi
 page.on('pageerror', (e) => errors.push(e.message));
 const T0 = Date.UTC(2026, 0, 1, 12), sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
 await page.clock.install({ time: T0 }); await page.clock.pauseAt(T0 + 1000);
-await page.goto(arg('url', '') || `http://127.0.0.1:${server.address().port}/index.html`, { timeout: 180000 });
+const game = arg('game', ''), still = (n) => page.screenshot({ path: path.join(out, `${n}.png`) });
+if (game) await page.addInitScript((easy) => { const L = localStorage; L.setItem('sloth_howto_seen', '1'); L.setItem('sloth_coach_done', '1'); L.setItem('sloth_difficulty', easy ? 'easy' : 'normal'); }, has('easy'));
+await page.goto(game || arg('url', '') || `http://127.0.0.1:${server.address().port}/index.html`, { timeout: 180000 });
+if (game) {
+  for (let i = 0; i < 600 && !(await page.evaluate(() => typeof window.__play === 'function')); i++) { await page.clock.runFor(200); await sleep(300); }
+  for (let i = 0; i < 20; i++) { await page.clock.runFor(100); await sleep(50); }
+  await page.evaluate(() => { window.__play('8-5', 1); window.__toy = { engine: () => { const e = window.__engine; return typeof e === 'function' ? e() : e; } }; });
+  // (the goal card, as he sees it; it goes by itself)
+  for (let i = 0; i < 14; i++) { await page.clock.runFor(100); await sleep(150); } await still('goal-card');
+  for (let i = 0; i < 400 && !(await page.evaluate(() => window.__toy.engine()?.gameTime > 0.1)); i++) { await page.clock.runFor(100); await sleep(80); if (i % 20 === 19) await page.evaluate(() => [...document.querySelectorAll('[data-start="true"]')].at(-1)?.click()); }
+}
 for (let i = 0; i < 900 && !(await page.evaluate(() => !!window.__toy?.engine?.()?.pieces?.length)); i++) { await page.clock.runFor(100); await sleep(50); }
 for (let i = 0; i < 25; i++) { await page.clock.runFor(100); await sleep(20); }
 const way = arg('way', 'whole'), NAME = { whole: 'The whole toy', stairs: 'The stairs', last: 'The last gap, and the moon' }[way];
 if (way !== 'whole') { await page.evaluate(() => document.querySelector('.ft-chip').click()); await page.clock.runFor(200); if (!(await page.evaluate((w) => { const b = [...document.querySelectorAll('.ft-pick button')].find((q) => q.textContent === w); b?.click(); return !!b; }, NAME))) throw new Error(`no button '${NAME}'`); for (let i = 0; i < 30; i++) { await page.clock.runFor(100); await sleep(20); } }
-if (has('easy')) { await page.evaluate(() => { if (!document.querySelector('.ft-pick')) document.querySelector('.ft-chip').click(); }); await page.clock.runFor(200); await page.evaluate(() => [...document.querySelectorAll('.ft-pick button')].find((q) => q.textContent === 'Normal').click()); for (let i = 0; i < 30; i++) { await page.clock.runFor(100); await sleep(20); } }
-const see = () => page.evaluate(() => {
+if (has('easy') && !game) { await page.evaluate(() => { if (!document.querySelector('.ft-pick')) document.querySelector('.ft-chip').click(); }); await page.clock.runFor(200); await page.evaluate(() => [...document.querySelectorAll('.ft-pick button')].find((q) => q.textContent === 'Normal').click()); for (let i = 0; i < 30; i++) { await page.clock.runFor(100); await sleep(20); } }
+let last = null;
+const see = async () => (last = (await look()) ?? { ...last, done: true }); // (the game takes its engine away as he goes in at the door)
+const look = () => page.evaluate(() => {
+  if (!window.__toy.engine()) return null;
   const e = window.__toy.engine(), p = e.player, q = e.pieces.find((z) => z.kind === 'moth'), ends = e.platforms.map((z) => z.x + z.width).sort((a, b) => a - b);
   let i = q.moths.findIndex((m) => p.x < m.row.x1 + 20); if (q.on) i = q.moths.indexOf(q.on); const m = q.moths[i] ?? q.moths[q.moths.length - 1];
   return { acts: !!q.carries?.() || !!q.on, high: (72 * innerWidth) / e.camera.viewportWidth, keep: e.collectibles.some((z) => z.findId === 'w8_keepsake' && z.collected), t: e.gameTime, x: p.x, y: p.y, vx: p.vx, g: !!p.grounded, on: !!q.on, petalsGot: q.got.flat().filter((z) => z > 0).length, stand: q.stand ? q.stand.t : -1, petals: m.row.lift?.petals ?? [], got: (q.got[q.moths.indexOf(m)] ?? []).filter((z) => z > 0).length, hung: q.on ? m.t : 0, i, mx: m.x, my: m.y, mv: m.vx, mode: m.mode, bud: m.row.buds[m.bud] ?? null, kicks: m.kicks, enough: m.row.enough ?? 99, buds: m.row.buds.map((b, k) => ({ x: b.x, near: b.near ?? 42, spent: m.spent[k] })),
@@ -177,6 +191,7 @@ while (played < limit && !s.done) {
   const b = s.bud, goes = b && (o.mode === 'drop' || o.mode === 'bud') ? b.on * 0.55 : o.mode === 'thrown' ? o.mv * 0.25 : o.mv * (late + 0.15), to = (b && o.mode === 'drop' ? b.x : o.mx) + goes + err - o.x - s.vx * 0.12;
   await lean(to > 14 ? 1 : to < -34 ? -1 : 0); await wait();
 }
+if (game) { await lift(); let card = false; for (let i = 0; i < 200 && !card; i++) { await page.clock.runFor(100); await sleep(60); card = await page.evaluate(() => !!document.querySelector('.clr-hero')); if (i === 25) await still('story'); if (i > 25) await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => /skip scene/i.test(b.textContent))?.click()); } for (let i = 0; i < 60; i++) { await page.clock.runFor(100); await sleep(60); } await still('end-card'); console.log(card ? 'the end card is up: ' + (await page.evaluate(() => document.querySelector('.clr-hero').parentElement.innerText.replace(/\s+/g, ' ').slice(0, 260))) : 'NO END CARD'); await browser.close(); server.close(); process.exit(card && !errors.length ? 0 : 1); }
 s = await see();
 for (; told < s.log.length; told++) console.log(`${(played / 1000).toFixed(1).padStart(5)} s  ${s.log[told].join(' ')}`);
 if (has('small')) { let was = ''; for (const q of seen) { const k = q.acts && !(q.moon >= 0) && !q.home && q.high < 44 ? `${q.mode} ${q.li ? `lamp ${q.li.at}${q.li.dark ? ' dark' : ''} round ${q.li.round === null ? '-' : Math.round(q.li.round / 45) * 45}` : ''}` : ''; if (k && k !== was) console.log(`small: ${q.t.toFixed(1)} s ${q.high.toFixed(0)} px ${k}`); was = k; } }

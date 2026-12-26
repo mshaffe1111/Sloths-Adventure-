@@ -1,0 +1,10 @@
+import { createRequire } from 'node:module'; const { chromium } = createRequire(process.cwd() + '/package.json')('playwright');
+const b = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
+for (const [id, fx, fy, set] of [['4-4', 3130, 720, 'normal'], ['2-1', 24358, 852, 'normal'], ['4-4', 3130, 720, 'easy']]) {
+ const ctx = await b.newContext({ viewport:{width:390,height:844}, deviceScaleFactor:1, isMobile:true, hasTouch:true }), p = await ctx.newPage(); p.on('pageerror',e=>console.log('ERR',e.message.slice(0,160)));
+ await p.goto('http://127.0.0.1:5273/?fixture=golem-hall',{timeout:120000}); await p.waitForFunction(()=>window.__play,null,{timeout:90000}); await p.waitForTimeout(2500);
+ await p.evaluate(async ([id,set])=>{ const D = await import('/src/game/difficulty.ts'); D.setDifficulty(set); window.E=()=>typeof window.__engine==='function'?window.__engine():window.__engine; window.__play(id); },[id,set]); await p.waitForTimeout(7000);
+ const info = await p.evaluate(([fx,fy])=>{ const e=E(), c=(e.currentStage.checkpoints??[]).map(c=>[c.x,c.y]).sort((a,b)=>Math.hypot(a[0]-fx,a[1]-fy)-Math.hypot(b[0]-fx,b[1]-fy))[0]; if(!c) return null; e.checkpoint={x:c[0],y:c[1]}; e.player.x=c[0]; e.player.y=c[1]; e.player.vx=0; window.L=[]; const ll=e.loseLife.bind(e); e.loseLife=(...a)=>{ L.push([+e.gameTime.toFixed(1), Math.round(e.player.x), a[0]]); return ll(...a); }; return [e.currentStage.config.id, c, e.lives, e.gameTime.toFixed(1)]; },[fx,fy]);
+ const cdp = await ctx.newCDPSession(p), send=(type,touchPoints)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints}); await p.waitForTimeout(600); const P=(d)=>({x:95+d,y:690,id:1}); await send('touchStart',[P(0)]); await send('touchMove',[P(25)]); await send('touchMove',[P(50)]);
+ await p.waitForTimeout(16000); const out = await p.evaluate(()=>{ const e=E(); return { lost:L, lives:e.lives, over:e.isGameOver, x:Math.round(e.player.x), t:e.gameTime.toFixed(1) }; }); console.log(id, set, JSON.stringify(info), JSON.stringify(out)); await p.screenshot({path:`/tmp/claude-0/s/017655336675/scratchpad/live-${id}-${set}.png`}); await ctx.close(); }
+await b.close();

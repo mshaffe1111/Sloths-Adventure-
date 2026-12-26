@@ -9,14 +9,15 @@ export interface StageClue {
   text: string;
   /** what it says instead when he has not won every star: for a card that would not be true then */
   less?: { title: string; text: string };
-  /** its own picture beside it in place of the red fruit: a part of a sheet the level has drawn already (src/assets/<sheet>.webp, `size` its px; x, y, w, h in it) */
+  /** its own picture beside it in place of the red fruit: a kit icon, or `pic`, a part of a sheet the level has drawn already (src/assets/<sheet>.webp, `size` its px; x, y, w, h in it) */
+  icon?: 'moon';
   pic?: CluePic;
 }
 export interface CluePic { url: string; size: readonly [number, number]; part: readonly [number, number, number, number] }
 /** 8-4's jar, dark, as it hangs at his hip (w8/home.json `jar`; stageClue.test.ts holds the numbers to the sheet) */
 const DARK_JAR: CluePic = { url: new URL('../assets/w8/home.webp', import.meta.url).href, size: [1358, 3299], part: [1068, 2482, 171, 300] };
 
-const C = (title: string, text: string, less?: StageClue['less']): StageClue => ({ title, text, ...(less ? { less } : {}) });
+const C = (title: string, text: string, less?: StageClue['less'], icon?: StageClue['icon']): StageClue => ({ title, text, ...(less ? { less } : {}), ...(icon ? { icon } : {}) });
 
 export const STAGE_CLUES: Record<string, StageClue> = {
   // ── World 1 · Emerald Canopy
@@ -102,11 +103,11 @@ export const STAGE_CLUES: Record<string, StageClue> = {
   '7-10': C('An Unfinished Sentence', 'The Golem is still working on his sentence. He waves you on, slowly.'),
   // ── World 8 · Twilight Treetops (Dot is back)
   '8-1': { ...C('Fireflies', 'The fireflies come out one by one. Flicker nods to each of them.'), less: { title: 'Held Open', text: "Somebody tied a leaf open, up high. I'd love to know who." } },
-  '8-2': C('Night Blooms', 'The night blooms only open after dark. They understand slow.'),
+  '8-2': C('Night Blooms', 'Two big orange eyes looked at you. They have shut again.'),
   '8-3': C('Moon Shadow', 'Something passes in front of the moon, and the whole branch goes dark.'),
   '8-4': { ...C('A Dark Jar', 'The jar is dark now. It is a little heavier than an empty jar.'), pic: DARK_JAR },
   '8-5': C('Hover-Sitting', 'Dot rests on your head. She says it is hover-sitting. It is sitting.'),
-  '8-6': C('Nobody Woke Up', 'I crossed a whole wood tonight, and nobody woke up. Not one.', { title: 'Almost Nobody', text: 'I crossed a whole wood tonight. Somebody opened one eye, and went back to sleep.' }),
+  '8-6': C('Nobody Woke Up', 'I crossed a whole wood tonight, and nobody woke up. Not one.', { title: 'Almost Nobody', text: 'I crossed a whole wood tonight. Somebody opened one eye, and went back to sleep.' }, 'moon'),
   '8-7': C('Smoke in the North', 'From the top of the tallest tree you can see smoke in the north.'),
   '8-8': C('Soft Wings', 'Wingbeats overhead, very soft. Somebody up there is writing things down.'),
   '8-9': C('A Torn Page', 'A page caught in the branches, in neat writing: "He said petal again."'),
@@ -138,9 +139,9 @@ export const STAGE_CLUES: Record<string, StageClue> = {
 /** a stage with no clue of its own (the secret stages): the trail goes on */
 const ONWARD = C('The Trail Goes On', 'Meeca\'s trail goes on, north.');
 
-export function getStageClue(levelId: string, stars = 3): StageClue {
+export function getStageClue(levelId: string, stars = 3, /** the level says so itself (badges.ts StageStats.less) */ less = false): StageClue {
   const c = STAGE_CLUES[levelId] ?? ONWARD;
-  return stars < 3 && c.less ? c.less : c;
+  return (stars < 3 || less) && c.less ? { ...c.less, ...(c.icon ? { icon: c.icon } : {}) } : c;
 }
 
 /** the card's heading. Worlds 1 to 5 are Meeca's trail; from World 6 on what he finds is mostly somebody else's, so it is the find's own name alone (the lead, 12-23): one

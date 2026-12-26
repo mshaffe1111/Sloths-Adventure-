@@ -205,13 +205,15 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
   8: ([
     // (8-1 is a direct level (direct/level81.ts): the hill's shadow comes after him, and the great leaves fold in it; the shrine alone opens its exit)
     { ...S('sprint', 'As the Light Goes', 'The sun is going down. Stay in what is left of it.'), end: 'stay in the sun', untimed: true },
-    S('harvest', 'Night Blooms', 'Gather the pale night blooms by firefly light.'),
-    S('vine_runner', 'Long Swings', 'Swing through the dark treetops.'),
+    // (8-2 is a direct level (direct/level82.ts): two worlds on one tree; nothing is counted. The words: the lead's pick, 12-25)
+    { ...S('sprint', 'Night Blooms', 'Hold on to a flower. Then let go.'), end: 'wake up by the\u00a0door', untimed: true, map: { word: 'Dreaming', icon: 'moon' } },
+    // (direct/level83.ts: the night monkeys play catch with him; its third star: he let no little one fall, BabiesPiece.star)
+    { ...S('vine_runner', 'Long Swings', 'Let the night monkeys throw you across.'), end: 'let the monkeys throw\u00a0you', untimed: true },
     // (8-4 is a direct level (direct/level84.ts), out and home again; its words and its star the lead's, 12-25)
     { ...S('sprint', 'Lights Out', "A jar of lights, and it's past their bedtime."), travel: 'stay', end: 'take the lights home\u00a0to\u00a0bed', untimed: true },
     // (direct/level85.ts: one offended moth all through; its third star is the four petals only she brings him to, OneMothPiece.star)
     { ...S('vine_runner', 'Next Branch', 'Next branch, then the one after.'), end: 'cross by moth', untimed: true },
-    { ...S('sprint', 'Glide by Moonlight', "Don't wake anybody."), end: "don't wake anybody", untimed: true }, // (its third star: nobody woken, SwoopPiece.star)
+    { ...S('stealth', 'Glide by Moonlight', "Don't wake anybody."), end: "don't wake anybody", untimed: true }, // (its third star: nobody woken, SwoopPiece.star)
     // (direct/level87.ts: it ends by itself, when Dot is in bed with the seven)
     { ...S('stealth', 'The Tallest Tree', 'Get the little sleepwalkers home to bed.'), travel: 'stay', end: 'get them to\u00a0bed', untimed: true, noTrail: true, asides: false },
     // (8-8 is a direct level, direct/level88.ts: three trees put to bed, and it ends by itself when he sleeps; its third star is for the petals that hop out of the beds)

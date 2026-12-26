@@ -1,0 +1,10 @@
+const R='/tmp/claude-0/s/017655336675/scratchpad/wt-ht/src/game/';
+await import(R+'headlessDom.ts'); const { RealPlay, levelConfig } = await import(R+'realPlay.ts'); const { setDifficulty } = await import(R+'difficulty.ts');
+import { readFileSync } from 'node:fs';
+/** THE 62 FLAGS (held-thumb/worlds-*.txt): put back there by the engine, the thumb held on for 60 s and nothing else: how many lives, where is he? Life lost: the engine's own way back, as in play */
+const S='/tmp/claude-0/s/017655336675/scratchpad/'; const secs = Number(process.argv[2] ?? 60);
+const rows = [...readFileSync(S+'fl1.txt','utf8').split('\n'), ...readFileSync(S+'fl2.txt','utf8').split('\n')].map((l) => /^(\d-\d+) (normal|easy) flag at (-?\d+), (-?\d+): a life/.exec(l)).filter(Boolean) as RegExpExecArray[]; let alive = 0, lost = 0; const out: string[] = [];
+let key = '', r: any; for (const [, id, set, X, Y] of rows) { if (key !== id+set) { setDifficulty(set as any); r = new RealPlay(id, 1, levelConfig(id)); key = id+set; } const e = r.e as any, c = (r.stage.checkpoints ?? []).find((c: any) => Math.round(c.x) === +X && Math.round(c.y) === +Y); if (!c) { out.push(`${id} ${set} ${X}: NO SUCH FLAG`); continue; }
+  const tr = e.mode?.travel ?? 'right', pad = tr === 'left' ? { left: true } : { right: true }; r.stand(c.x, c.y); r.safe = false; e.isGameOver = false; e.checkpoint = { x: c.x, y: c.y }; for (let f = 0; f < 3; f++) r.frame(pad); r.died = false; r.p.hp = r.p.maxHp; e.respawnAtCheckpoint('pit'); let n = 0, x = r.p.x;
+  for (let f = 0; f < secs*30; f++) { r.frame(pad); if (r.died) { n++; r.died = false; e.isGameOver = false; r.p.hp = r.p.maxHp; if (n > 5) break; e.respawnAtCheckpoint('pit'); } } if (n) lost++; else alive++; out.push(`${id} ${set} ${X}: lives lost ${n}, moved ${Math.round(r.p.x - x)} px, hearts ${r.p.hp}/${r.p.maxHp}`); }
+console.log('flags', rows.length, 'alive', alive, 'lost a life', lost); console.log(out.filter((o) => !/lost 0, moved -?[0-9] px, hearts (\d+)\/\1$/.test(o)).join('\n')); process.exit(0);

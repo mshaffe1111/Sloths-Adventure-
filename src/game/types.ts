@@ -134,6 +134,10 @@ export interface PlayerState {
   teeter?: -1 | 0 | 1;
   /** where he is drawn, px from where he stands: a step back from a ledge's end while he stands at it (engine.ts edgeOffset) */
   drawDx?: number;
+  /** he hangs by his hands from a stem that leans this far (radians; a piece holds him there: pieces/dreamPiece.ts), drawn as on a vine */
+  grips?: number;
+  /** ... and yawns as he hangs there, so far through it (0 to 1; heroClips.ts yawnFrame) */
+  yawns?: number;
   /** no ground shadow under him this frame (World 5: on a trolley's seat, narrower than the shadow: w5Play.ts) */
   noShadow?: boolean;
   /** the level top he stands on, when his shadow is to keep to it (World 5; polish.ts topRun, set by engine.ts as he is drawn) */
@@ -685,6 +689,8 @@ export interface Rope {
 
 export interface Collectible {
   id: number;
+  /** (8-3) it hangs on the way of a throw from hands to hands (troop.ts TroopRow.petals): the reach check of who walks and jumps is not its judge, troopView.ts onAThrow is */
+  thrown?: true;
   /** a petal laid on a required hop's arc (petals.ts arcPetals, by the stage's brief): shown and picked like any petal, never counted
    *  by a share goal (goals.ts goalCounts), as a crumbling limb's petal is not: a bonus over the hop, never what the door asks for */
   arc?: true;

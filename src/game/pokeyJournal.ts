@@ -128,8 +128,8 @@ export const STAGE_LINES: Record<string, string> = {
   'S-1': "Thornbark fought exactly like me, only meaner. I'd always wondered what I look like angry. Not great.",
   // World 8 · Twilight Treetops
   '8-1': "The sun went to bed and the leaves went with it. Somebody held the last ones open for me. I didn't see who.",
-  '8-2': 'Picked night blooms by firefly light. They only open after dark. I respect a flower that keeps my hours.',
-  '8-3': "Long swings through the dark. I couldn't see the next vine until I had it. That's faith, or bad planning.",
+  '8-2': 'Fell asleep a lot today. Climbed up somebody enormous and stood on his eyelid. He woke up. It was me.',
+  '8-3': "Some monkeys threw me across the night. I've never been so fast. Nobody asked me.",
   '8-4': 'Put the fireflies to bed. The flowers carried me home, one to the next. I could get used to that.',
   '8-5': "Borrowed a moth. Several times. The same one. I've said sorry, and it's thinking about it.",
   '8-6': "Crossed a whole wood without touching the ground. Everyone was asleep. I landed as softly as I could. I know how I'd feel.",
