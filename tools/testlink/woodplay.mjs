@@ -3,7 +3,7 @@
  *  8-94: all of it, with the quiet place (he stands still there) and, with FIND=1, the old one of the find.
  *  FROM=last (8-95): begin at the last stretch, all three with him. ONE=1: there he only holds on, and never calls.
  *  8-9: the real level, in the game itself (PORT: a vite dev server), to its end card.
- *  8-92: with the second pair of moths and the long log. FROM=pair: begin at the trunk, all three with him.
+ *  8-92: with the second pair of moths and the long log. FROM=pair: begin at the trunk, all three with him. LOUD=1: a second hop up there first, so that Dot speaks.
  *    PAGE=tools/testlink/dist-toy-w89: on the BUILT page (before a hash goes out, always)
  *    PORT=5250 node tools/testlink/woodplay.mjs <8-97|8-96|8-95|8-94> <up|side> <slow> [normal|easy] [stills folder]      a vite dev server on PORT */
 import { createRequire } from 'node:module'; import fs from 'node:fs'; const { chromium } = createRequire(import.meta.url)('playwright');
@@ -52,7 +52,7 @@ await mark('C');
   for (let i = 0; i < 3 && (await asleep()); i++) { await still('one is missing'); await climbBack(3725 + S); await hop(1, -1); await steer(0); await to(3277 + S); await call('back for her'); await to(3540 + S); await until((z) => z.kids.every((k) => !k.asleep), 4); await still('she wakes'); await think(); await to(3585 + S); await call('and out, all'); await down(3645 + S, 3725 + S); await steer(0); }
   await mark('D'); }
   if (long) { // (the restless pair: from the bough's far half, and once more while the littlest runs; then the long log: her first, over her bed, and them)
-    for (let i = 0; i < 4; i++) { await to(4870, false); await hop(1, 1); await steer(0); await until((z) => Math.abs(z.vx) < 20, 1); if (await up(820)) break; await to(4760); } await to(5000); await call('a trunk across his way'); const moth = 5; await until((z) => z.moths[moth] === 'looks', 4); await sleep(150); await still('she sits down by him');
+    for (let i = 0; i < 4; i++) { await to(4870, false); await hop(1, 1); await steer(0); await until((z) => Math.abs(z.vx) < 20, 1); if (await up(820)) break; await to(4760); } await to(5000); if (process.env.LOUD) { await hop(2, 0); for (let i = 0; i < 4; i++) { await sleep(600); if (i === 1) await still('Dot has spoken before the trunk'); const q = await see(); console.log('LOUD', q.said, Math.round(q.x), q.moths.map((m, k) => `${m}${Math.round(q.mx[k])}`).slice(2, 7).join(' ')); } } await call('a trunk across his way'); const moth = 5; await until((z) => z.moths[moth] === 'looks', 4); await sleep(150); await still('she sits down by him');
     for (let i = 0; i < 4; i++) { if ((await see()).moths[moth] !== 'looks') { await call(); await until((z) => z.moths[moth] === 'looks', 4); } const q = await see(), m = q.mx[moth]; await steer(Math.sign(m - q.x)); await flick(); await until((z) => Math.abs(z.x - m) < 22 || z.ride, 0.8); await steer(0); await until((z) => z.ride || z.g, 1.2); if ((await see()).ride) break; }
     await sleep(120); await still('she gives a little'); await sleep(900); await still('home on her back'); await until((z) => !z.ride && z.g && z.y < 500, 4); await to(5338); await call('and they come through'); await sleep(700); await still('up on the trunk'); await down3(); await mark('M');
     { // (two backs: she who sleeps beyond the hole)
