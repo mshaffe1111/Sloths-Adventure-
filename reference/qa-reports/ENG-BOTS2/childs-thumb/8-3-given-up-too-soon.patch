@@ -1,0 +1,13 @@
+diff --git a/src/game/pieces/troopPiece.ts b/src/game/pieces/troopPiece.ts
+index bb5b4319e1..64ad6c3d77 100644
+--- a/src/game/pieces/troopPiece.ts
++++ b/src/game/pieces/troopPiece.ts
+@@ -278,7 +278,7 @@ export class TroopPiece implements StagePiece {
+       if (by >= 0 && rows[by].back) this.robbed = true;
+       const y1 = q.y + HANG_DROP, floor = q.vy > 0 ? host.platforms.find((f) => !f.broken && q.x > f.x && q.x < f.x + f.width && f.y >= y0 - 1 && f.y <= y1) : undefined;
+       if (by >= 0) this.take(by, q.x, q.y, q.vx);
+-      else if (floor || q.vy > 900) {
++      else if (floor || (q.vy > 900 && landsOn(rows, this.from, q, host.t) < 0)) {
+         // (down: on something, or past every hand: he falls as ever from here)
+         Object.assign(p, { x: q.x, y: floor ? floor.y - 1 : y1, vx: floor ? 0 : q.vx, vy: floor ? 40 : q.vy, hanging: false });
+         if (floor && rows.some((m) => m.sits && Math.abs(q.x - m.x) <= m.sits + 40 && Math.abs(floor.y - m.y) < 4)) this.falls = 0; else this.falls++;

@@ -1,0 +1,12 @@
+normal
+  thrown by 1 (to 2, 470 px across, 330 px lower, an old one on her bough): given up lean 0: 4 of 119 | lean 0.25: 53 of 121 | lean 0.5: 71 of 123 | lean 0.75: 76 of 125 | lean 1: 79 of 126
+  thrown by 15 (to 17, 415 px across, 270 px lower, an old one on her bough): given up lean 0: 0 of 38 | lean 0.25: 0 of 42 | lean 0.5: 0 of 41 | lean 0.75: 27 of 66 | lean 1: 47 of 84
+  thrown by 30 (to 32, 415 px across, 270 px lower, an old one on her bough): given up lean 0: 0 of 118 | lean 0.25: 0 of 119 | lean 0.5: 23 of 121 | lean 0.75: 55 of 122 | lean 1: 69 of 123
+  thrown by 37 (to 39, 415 px across, 270 px lower, an old one on her bough): given up lean 0: 0 of 38 | lean 0.25: 0 of 42 | lean 0.5: 0 of 41 | lean 0.75: 27 of 66 | lean 1: 47 of 84
+  thrown by 45 (to 47, 415 px across, 270 px lower, an old one on her bough): given up lean 0: 0 of 118 | lean 0.25: 0 of 119 | lean 0.5: 23 of 121 | lean 0.75: 55 of 122 | lean 1: 69 of 123
+easy
+  thrown by 1 (to 2, 470 px across, 330 px lower, an old one on her bough): given up lean 0: 4 of 119 | lean 0.25: 53 of 121 | lean 0.5: 71 of 123 | lean 0.75: 76 of 125 | lean 1: 79 of 126
+  thrown by 15 (to 17, 415 px across, 270 px lower, an old one on her bough): given up lean 0: 0 of 38 | lean 0.25: 0 of 42 | lean 0.5: 0 of 41 | lean 0.75: 27 of 66 | lean 1: 47 of 84
+  thrown by 30 (to 32, 415 px across, 270 px lower, an old one on her bough): given up lean 0: 0 of 118 | lean 0.25: 0 of 119 | lean 0.5: 23 of 121 | lean 0.75: 55 of 122 | lean 1: 69 of 123
+  thrown by 37 (to 39, 415 px across, 270 px lower, an old one on her bough): given up lean 0: 0 of 38 | lean 0.25: 0 of 42 | lean 0.5: 0 of 41 | lean 0.75: 27 of 66 | lean 1: 47 of 84
+  thrown by 45 (to 47, 415 px across, 270 px lower, an old one on her bough): given up lean 0: 0 of 118 | lean 0.25: 0 of 119 | lean 0.5: 23 of 121 | lean 0.75: 55 of 122 | lean 1: 69 of 123
