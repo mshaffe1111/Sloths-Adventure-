@@ -393,7 +393,7 @@ export class MonarchPiece implements StagePiece {
     if (m.mode !== 'reads' && m.mode !== 'won' && this.held === null) this.bird(c, p.x - p.facing * 3, /* (he crouches as he lands, and she goes down with his head: from the flower to the bough she stood in the air a moment; the lead, 12-26) */ this.dreams?.hangs || p.climbing ? p.y - 82 : headTop(p, host.t).y + 7, this.eyes(p), host);
     else if (this.swing >= 1) this.bird(c, p.x, p.y + 8, m.mode === 'comes' && m.up ? this.eyes(p) : this.side, host);
     else if (this.taking >= 1) this.bird(c, p.x - p.facing * 3, p.y - 82, p.facing as 1 | -1, host);
-    if (this.word && this.dream < 0.5 && this.held !== null) this.bubble(c, this.word.text, p.x, p.y + 76, C.word, v); // (he hangs: Dot is under him, and so are her words)
+    if (this.word && this.dream < 0.5 && (this.held !== null || this.off)) this.bubble(c, this.word.text, p.x, p.y + 76, C.word, v); // (he hangs: Dot is under him, and so are her words; and in his dream, where the bat hangs over him, looking up)
     else if (this.word && this.dream < 0.5) this.bubble(c, this.word.text, p.x, p.y - 92 - 66 * Math.max(1, Math.min(1.8, (0.88 * v.w) / (c.canvas?.clientWidth || v.w))), C.word, v, true); // (over the tips of the feathers)
     // (he drops off: the note goes up over the bough, out of his way)
     if (this.page) { const u = this.taking > 0 ? Math.min(1, this.taking * 2) : m.mode === 'reads' || m.mode === 'won' ? 0 : Math.min(1, (1.6 - this.page.left) / 0.25); c.save(); c.beginPath(); /* (it goes out below and comes up above: never across him) */ const off = this.taking > 0; /* (she has him by the feet: it makes room under them, and never comes up over her) */ /* (and above only once she is off: it opened over her face as she let go of the bough; the lead, 12-26) */ this.pale = off ? 1 : u < 0.5 ? 1 - 2 * u : Math.max(0, Math.min(1, this.page.up / 0.12, this.page.left / 0.12)); if (this.pale > 0.02) this.bubble(c, pageAt(this.row.from, this.page.i, m.easy), this.page.x, this.page.y + (off ? 214 + 62 * u : u < 0.5 ? 214 : -76), C.page, v); this.pale = 1; c.restore(); }
@@ -447,7 +447,7 @@ export class MonarchPiece implements StagePiece {
       c.globalAlpha = 1;
     }
     if (m.mode === 'hangs' && x > v.x - 320 && x < v.x + v.w + 320) this.hearing(c, x, m.y + MONARCH.head, t);
-    if (!out) { if (this.paint) art.ring(c, x, y + 4, 58, 86, left, t); else { c.strokeStyle = C.gold; c.lineWidth = 6; c.beginPath(); c.ellipse(x, y, 52, 82, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * left); c.stroke(); } for (let i = 0; i < 3; i++) { const u = (t * 0.4 + i / 3) % 1; this.note(c, x + 62 + u * 26, y + 10 - u * 60, 22, 1 - u); } return; }
+    if (!out) { if (m.over && m.mode === 'settles') return; /* (she flies: she has no place yet) */ if (this.paint) art.ring(c, x, y + 4, 58, 86, left, t); else { c.strokeStyle = C.gold; c.lineWidth = 6; c.beginPath(); c.ellipse(x, y, 52, 82, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * left); c.stroke(); } for (let i = 0; i < 3; i++) { const u = (t * 0.4 + i / 3) % 1; this.note(c, x + 62 + u * 26, y + 10 - u * 60, 22, 1 - u); } return; }
     const X = out < 0 ? v.x + 44 : v.x + v.w - 44, Y = Math.max(v.y + 150, Math.min(v.y + v.h * 0.6, y));
     if (this.paint) { art.spot(c, X, Y, 32); art.ring(c, X, Y, 34, 34, left, t); } else {
     c.fillStyle = 'rgba(38,32,58,0.85)'; c.beginPath(); c.arc(X, Y, 32, 0, 7); c.fill(); c.strokeStyle = C.gold; c.lineWidth = 6; c.beginPath(); c.arc(X, Y, 32, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * left); c.stroke(); }
@@ -576,7 +576,7 @@ export class MonarchPiece implements StagePiece {
     // (never under 17 px on the glass, both ways up)
     const s = Math.max(19, (17 * v.w) / (c.canvas?.clientWidth || v.w)), L = s * 1.26;
     c.font = `700 ${s.toFixed(1)}px 'Outfit', sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
-    const most = Math.min(v.w - 60, 15.3 * s), lines = ['']; for (const w of text.split(' ')) { const l = `${lines.at(-1)} ${w}`.trim(); if (c.measureText(l).width > most) lines.push(w); else lines[lines.length - 1] = l; }
+    const most = Math.min(v.w - 60, 15.3 * s), lines = art.lines(c, text, most);
     const w = Math.max(...lines.map((l) => c.measureText(l).width)) / 2 + 14, h = lines.length * L + 14; if (foot) y -= h / 2; const px = v.w / (c.canvas?.clientWidth || v.w); y = Math.min(Math.max(y, v.y + h / 2 + 8 * px), v.y + v.h - h / 2 - 8 * px); const high = y - h / 2 < v.y + 74 * px, /* (as high as the page windows and the menu, it stands clear of them) */ X = Math.max(v.x + w + (high ? 66 * px : 8), Math.min(v.x + v.w - w - (high ? 140 * px : 8), x));
     // (it opens and shuts, box and words as one: faded, the box was seen before its words)
     c.save(); c.translate(X, y); c.scale(this.pale, this.pale); c.translate(-X, -y);

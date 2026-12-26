@@ -204,6 +204,13 @@ export function lids(c: G, w: number, h: number, t: number) {
   c.drawImage(night, 0, 0, w, h); for (let k = 0; k < 9; k++) mini(c, 'star', 32, (g, m) => D.put(g, 'star', m, m, false, 0.4), ((k * 0.37 + 0.11) % 1) * w, ((k * 0.23 + 0.05) % 0.62) * h, 0.5 + 0.22 * (k % 3), 0.35 + 0.25 * Math.sin(t * 0.8 + k * 2.1));
 }
 
+/** a few words in lines no wider than `most`: where they fall into two sentences and each has room, one under the other, so that no word stands alone */
+export function lines(c: G, text: string, most: number): string[] {
+  const fill = (t: string, by: RegExp) => t.split(by).reduce<string[]>((q, b) => { const l = `${q.at(-1) ?? ''} ${b}`.trim(); if (q.length && c.measureText(l).width <= most) q[q.length - 1] = l; else q.push(b); return q; }, []);
+  const all = fill(text, / /); if (all.length !== 2) return all;
+  const cuts = [...text.matchAll(/[.!?,] /g)].map((m) => [text.slice(0, m.index + 1), text.slice(m.index + 2)]).filter((q) => q.every((l) => c.measureText(l).width <= most)), long = (q: readonly string[]) => Math.max(...q.map((l) => c.measureText(l).width));
+  const at = cuts.length ? cuts : text.split(' ').map((_, i, w) => [w.slice(0, i).join(' '), w.slice(i).join(' ')]).filter((q) => q[0] && q.every((l) => c.measureText(l).width <= most)); return at.length ? at.reduce((a, b) => (long(b) < long(a) ? b : a)) : all;
+}
 /** HER BOOK (the last picture): `n` leaves on two rings of vine, `at` how many are turned (1.5: the second is half over), each with its lines on it, set in `font`. (x, y) is the middle of its top edge, `w` its width */
 export function book(c: G, x: number, y: number, w: number, leaves: readonly (readonly string[])[], at: number, a: number, font: (px: number) => string) {
   const p = S.part('leaf'); if (!p || a <= 0.01) return; const k = w / 519, h = 372 * k, n = leaves.length, i = Math.min(n - 1, Math.floor(at)), u = i === n - 1 ? 0 : at - i;
@@ -214,7 +221,7 @@ export function book(c: G, x: number, y: number, w: number, leaves: readonly (re
     c.save(); c.scale(1, sy); c.drawImage(p.c, -w / 2, 0, w, h); if (dim > 0) { c.globalAlpha *= dim; c.globalCompositeOperation = 'source-over'; c.fillStyle = '#2a1c3c'; c.fillRect(-w * 0.485, h * 0.03, w * 0.97, h * 0.94); c.globalAlpha = a; }
     if (words) {
       c.fillStyle = '#4b2c25'; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; const L = leaves[j], px = w * 0.0545, most = w * 0.8; c.font = font(px);
-      const set = L.map((t) => t.split(' ').reduce<string[]>((q, b) => { const l = `${q.at(-1) ?? ''} ${b}`.trim(); if (q.length && c.measureText(l).width <= most) q[q.length - 1] = l; else q.push(b); return q; }, [])), all = set.reduce((q, l) => q + l.length, 0), gap = Math.min(px * 1.3, (h * 0.84 - all * px * 1.28) / Math.max(1, L.length)); let at0 = h * 0.52 - (all * px * 1.28 + gap * (L.length - 1)) / 2 + px;
+      const set = L.map((t) => lines(c, t, most)), all = set.reduce((q, l) => q + l.length, 0), gap = Math.min(px * 1.3, (h * 0.84 - all * px * 1.28) / Math.max(1, L.length)); let at0 = h * 0.52 - (all * px * 1.28 + gap * (L.length - 1)) / 2 + px;
       set.forEach((l) => { l.forEach((t) => { c.fillText(t, -most / 2, at0); at0 += px * 1.28; }); at0 += gap; });
     }
     c.restore();

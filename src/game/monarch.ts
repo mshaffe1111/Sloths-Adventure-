@@ -189,8 +189,9 @@ export class Monarch {
       }
       case 'stands': if (this.t >= MONARCH.stands) this.away(out); break;
       case 'settles': {
+        if (this.over && dream?.hangs && !dream.on) this.t = 0; // (she sets out over him only once his dream is open: he is to see it from the start)
         const u = Math.min(1, this.t / (this.over ? MONARCH.crosses : MONARCH.settles)), e = u * u * (3 - 2 * u), q = this.perch!;
-        this.x = this.from.x + (q.x - this.from.x) * e; this.y = this.from.y + (q.y - this.from.y) * e - (this.over ? 130 * Math.sin(Math.PI * e) : 0);
+        this.x = this.from.x + (q.x - this.from.x) * e; this.y = this.over ? this.from.y + (q.y - this.from.y) * (1 - (1 - e) ** 5) - 25 * Math.sin(Math.PI * e) /* (up over his flower at once, and then along under the page windows) */ : this.from.y + (q.y - this.from.y) * e;
         if (u >= 1) { this.go('hangs'); out.push('hangs'); }
         break;
       }

@@ -274,7 +274,8 @@ test('round two: where he saw her with his eyes shut, there she hangs again, and
 test('round two: where she has to go to the other side of him, she flies over his head, slowly, and his eyes are shut: he sees it', () => {
   const m = new Monarch(TWO_ROW, false), him = { x: 1210, y: TWO_ROW.floor, grounded: true }; m.pages = 2; m.spared = true; const D = { on: true, woke: null, hangs: true };
   while (m.up < 3) m.step(1 / 30, him, true, 1, { ...D, on: false }); const from = Math.sign(m.x - him.x); let t = 0, above = Infinity;
-  while (m.mode !== 'hangs') { m.step(1 / 30, him, false, 1, D); if (m.mode === 'settles') { t += 1 / 30; if (Math.abs(m.x - him.x) < 60) above = Math.min(above, him.y - 45 - m.y); } }
+  for (let i = 0; i < 45; i++) m.step(1 / 30, him, false, 1, { ...D, on: false }); assert.ok(m.mode === 'settles' && Math.sign(m.x - him.x) === from, 'the dream is not open yet: she waits');
+  while ((m.mode as string) !== 'hangs') { m.step(1 / 30, him, false, 1, D); if (m.mode === 'settles') { t += 1 / 30; if (Math.abs(m.x - him.x) < 60) above = Math.min(above, him.y - 45 - m.y); } }
   assert.ok(Math.sign(m.x - him.x) === -from && t > 1.5 && above > 120, `${t} ${above}`);
 });
 test('round two: only a flick into a flower catches it, a hop past it does not; what she hears is half a round of 300 px, the long road under her is outside', () => {
