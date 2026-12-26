@@ -20,7 +20,9 @@
 
 ## Green on f16f2f3f7
 tsc; 104 tests of 8-2 and its neighbours; finds; flowerReach; generality; artcheck; paintcheck for 8-2 (32 builds); drawcheck for 8-2, both ways up. Dot's three lines were seen in the game itself on Normal (on 56ea09fc7).
-Running as I write: clipcheck, and the 693 test files that never ran or are new (`tools` has the way to run them). One red so far, dressLoad.test.ts, for 8-2, 8-7 and 8-8 alike; ENG-W6MUD's tree has the cure.
+**The falls** (a0c26d24f1d37d4a52ed2375094451803ea3952b, tests only, on ENG-W6MUD's joined tree 6d4eb1ef8): off both ends of every floor and in every gap of both worlds, both settings, in the real engine, unprotected: he ends on ground, hearts and lives whole (175 drops awake, 185 asleep on Normal). Without the mist it is red. levels.test.ts there: 20 of 20.
+**Stopped on the lead's word at 3:54 PM:** the 693 files that never ran or are new. 1,203 tests in about 200 of them passed; nine red, none about the level itself: dressLoad (cured on the joined tree), and eight of 8-7's, because its toy and my boss toy had the same number (cured there: MONARCH_TOY is 8-73, DREAM_TOY 8-20). The rest of the 693 has no result from me; the release's full run has them.
+**clipcheck: NOT CHECKED.** My own limit of 30 minutes cut it off; no breach in what it had seen.
 Not run by me: the slow gen2 files. The release's full run at GitHub has them.
 
 ## Not checked
