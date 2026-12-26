@@ -79,7 +79,7 @@ export class FlipPiece implements StagePiece {
   private give(host: PieceHost) { this.on = false; this.away = true; host.thumbs?.(null); }
 
   step(dt: number, host: PieceHost) {
-    const p = host.player;
+    const p = host.player; this.press *= 1 - Math.min(1, dt * 14);
     this.up.forEach((t, i) => { this.up[i] = t + dt; });
     // (a wall he has left behind has come to rest: its picture's clocks run on)
     this.walls.forEach((w, i) => { if (i < this.k || !Number.isNaN(this.over)) for (const q of w.steps) q.since += dt; });
@@ -96,6 +96,7 @@ export class FlipPiece implements StagePiece {
     if (this.lift) { this.rise(dt, host); return; }
     const w = this.wall;
     w.step(dt);
+    if (w.still !== this.stood) { this.stood = w.still; this.press = w.still ? 1 : -0.6; }
     const says = w.says.splice(0);
     for (const s of says) { this.log.push({ t: host.t, wall: this.k, what: s, at: w.at }); this.say(s, host); }
     const tell = w.row.tell;
@@ -145,10 +146,13 @@ export class FlipPiece implements StagePiece {
     if (n.t > FLIP.nope.tries + FLIP.nope.shakes - 0.05) w.facing = n.f;
     return { x: 0, y: 0 };
   }
+  /** how flat he is pressed as he lands (1), or drawn long as he leaps (under 0): the engine's own landing never ends where a floor lies under a wall's step, and never comes where none does */
+  private press = 0;
+  private stood = true;
   private readonly his = { x: 0, y: 0, vx: 0, vy: 0, grounded: true };
   private put(host: PieceHost, x: number, y: number, grounded: boolean, vx = 0, vy = 0) { Object.assign(this.his, { x, y, vx, vy, grounded }); this.places(host); }
   /** (after the engine's own step too: no floor of the stage is under him, and he neither sinks a hair nor reels as at a ledge's end. It never says `true`: that would spare him every heart) */
-  places(host: PieceHost): boolean { if (!this.on) return false; Object.assign(host.player, this.his, { climbing: false, hanging: false, teeter: 0, drawDx: 0, facing: this.wall.facing }); return false; }
+  places(host: PieceHost): boolean { if (!this.on) return false; Object.assign(host.player, this.his, { climbing: false, hanging: false, teeter: 0, drawDx: 0, facing: this.wall.facing, squashX: 1 + 0.12 * this.press, squashY: 1 - 0.12 * this.press }); return false; }
   /** the next wall: its `start` right over the step he stands on, all of it clear of this one */
   private next(host: PieceHost) {
     const r = this.rows[this.k + 1], w = this.wall;

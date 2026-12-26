@@ -5,8 +5,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { BOULDER, FLIP } from './flipStep.ts';
 import { PLATE, PlateRoad, roadFaults, type RoadRow } from './plateRoad.ts';
-import { tower95 } from './direct/level95.ts';
+import { LEVEL_95, level95Layout, tower95 } from './direct/level95.ts';
 import type { Platform } from './types.ts';
+import { RealPlay, withFixtureConfig } from './realPlay.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { threadFixtureLevel } from './threadFixtureStage.ts';
+import type { FlipPiece } from './pieces/flipPiece.ts';
 import { FAR_FROM } from './farView.ts';
 import { play95 } from '../../tools/engine/whole95.ts';
 
@@ -67,6 +71,16 @@ test('every road is sound, and every hop on it, out and home, is one he can make
 
 test('the whole level is played home on both settings, by a sure hand and by a child\'s: in two minutes or more, and under six', { timeout: 240_000 }, () => {
   for (const s of SET) for (const sure of [true, false]) for (const seed of [11, 7930, 15849]) { const p = play95(s, sure, seed); assert.ok(p.home && p.s >= 120 && p.s < 360, `${s}, ${sure ? 'sure' : 'child'}, ${seed}: ${p.home ? 'home' : 'not home'} in ${p.s.toFixed(0)} s, lost ${p.where.join(' ')}`); assert.equal(p.parts.length, 11); }
+});
+
+test('on a wall he is pressed as he lands and stands at his full height after; on its ground too (he stood a tenth shorter there for good, ART-W6)', () => {
+  DIRECT_LEVELS[LEVEL_95] = { id: LEVEL_95, layouts: [{ normal: level95Layout('normal'), easy: level95Layout('easy') }] };
+  withFixtureConfig(threadFixtureLevel(LEVEL_95), () => {
+    const r = new RealPlay(LEVEL_95, 1), f = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'flip') as unknown as FlipPiece, p = r.p as unknown as { x: number; y: number; squashX: number; squashY: number }, foot = f.rows[0].foot;
+    for (let i = 0; i < 20; i++) r.frame({}); Object.assign(p, { x: foot.x, y: foot.y - 1 }); for (let i = 0; i < 40; i++) r.frame({});
+    assert.ok(f.on); assert.ok(Math.abs(p.squashX - 1) < 0.01 && Math.abs(p.squashY - 1) < 0.01, `${p.squashX}`);
+    f.wall.flick(0.66, -0.75); let most = 0, least = 9; for (let i = 0; i < 40; i++) { r.frame({}); most = Math.max(most, p.squashX); least = Math.min(least, p.squashX); } assert.ok(most > 1.05 && least < 0.97, `as he lands: ${most}`); assert.ok(Math.abs(p.squashX - 1) < 0.01);
+  });
 });
 
 test('the view from far off is the last picture\'s alone: no piece\'s frame but the end of 9-5 asks to open so wide that plants and lights are drawn small', () => {
