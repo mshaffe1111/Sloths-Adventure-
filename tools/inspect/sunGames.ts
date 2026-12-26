@@ -1,4 +1,5 @@
 /** "Up or on?" played by the reading hand, five ways (sunHand.ts):  npx tsx tools/inspect/sunGames.ts [first] [plays] [style] */
+import { guideCard } from '../../src/game/guideShown.ts';
 import '../../src/game/headlessDom.ts';
 import { chairToy } from '../../src/game/direct/chairsToy.ts';
 import { SUN } from '../../src/game/sunLeaves.ts';
@@ -92,6 +93,27 @@ export function sunStays(leaf: number, setting: 'normal' | 'easy' = 'normal') {
   S.lean = T.lean ?? SUN.lean; S.foot = T.edge + S.lean * (S.row.floor - T.y); S.reach(L.of!); put(T.x, T.y); for (let t = 0; t < 32; t++) r.frame({}); if (!S.holds(leaf)) return { s: NaN, over: 0, after: 0 };
   put(L.x, L.y); let t = 0; for (; t < 900 && S.leaves[leaf].is !== 'folds'; t++) { r.frame({}); if (!r.p.grounded || Math.abs(r.p.y - L.y) > 6) put(L.x, L.y); } if (t === 900) return { s: Infinity, over: 0, after: 0 };
   const N = S.row.trees[L.of! + 1], off = () => S.edge(N.y) - N.edge; put(N.x, N.y); r.frame({}); const over = off(); for (let k = 0; k < 40; k++) r.frame({}); return { s: t / 30, over, after: off() };
+}
+/** he stands on leaf `leaf`; Dot's card comes up `after` s into its shake, is `comes` s on its way and lies there for `lies` s. How far the shadow came and how long the leaf shook while the card was waited for,
+ *  how long both held, and how long the leaf shook from then till it shut */
+export function sunCard(leaf: number, after: number, comes: number, lies: number, setting: 'normal' | 'easy' = 'normal', card = { text: 'Stay on the leaf. When it shakes, jump!', waits: false }) {
+  const { r, S, P } = onLeaf(leaf, setting), l = S.leaves[leaf], frames = (s: number): number => Math.round(s * 30); for (let t = 0; t < frames(after); t++) r.frame({});
+  const foot = S.foot; let held = 0, crept = 0, shook = 0, t = 0;
+  try { for (; t < 900 && l.is === 'folds'; t++) { guideCard(t < frames(comes) ? { n: 7, ...card, lies: false } : t < frames(comes + lies) ? { n: 7, ...card, lies: true } : null); r.frame({}); if (S.waits) { held++; crept = Math.max(crept, S.foot - foot); shook = Math.max(shook, l.t); } } } finally { guideCard(null); }
+  return { held: held / 30, crept, shook, then: (t - held) / 30, long: S.trembles(l.row), leaps: P.log.filter((q) => q.what === 'leaps').length };
+}
+/** he stands on leaf `leaf` and leaps `late` s after it has shut (under 0: before that). How high over the leaf he comes */
+export function sunLate(leaf: number, late: number, setting: 'normal' | 'easy' = 'normal') {
+  const { r, S, P, L } = onLeaf(leaf, setting), l = S.leaves[leaf]; let top = 0;
+  for (let t = 0; t < 120 && (late < 0 ? l.t < S.trembles(l.row) + late - 1e-6 : l.is === 'folds'); t++) r.frame({});
+  for (let k = 1; k < Math.round(late * 30); k++) r.frame({});
+  r.frame({ press: true, jump: true }); for (let k = 0; k < 40; k++) { r.frame({ jump: k < 14 }); top = Math.max(top, L.y - r.p.y); }
+  return { top, thrown: P.log.some((q) => q.what === 'leaps') };
+}
+function onLeaf(leaf: number, setting: 'normal' | 'easy') {
+  const r = chairToy(SUN_TOY, (s) => sunLayout('level', s), setting), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'sun') as unknown as SunPiece, S = P.sun, L = S.row.leaves[leaf], T = S.row.trees[L.of!];
+  S.lean = T.lean ?? SUN.lean; S.foot = T.edge + S.lean * (S.row.floor - T.y); S.reach(L.of!); Object.assign(r.p, { x: L.x, y: L.y, vx: 0, vy: 0 });
+  for (let t = 0; t < 900 && S.leaves[leaf].is !== 'folds'; t++) r.frame({}); return { r, P, S, L };
 }
 /** THE GOLDEN TREE by a slow thumb that does as Dot says: from tree `k`'s bough up the first ladder, on every leaf it waits till it sees it shake, `late` s after that it jumps, once more in the air, and steers for the next leaf over it
  *  (READ-2's and ENG-BOTS2's hands). So often it falls before it is on the next bough */

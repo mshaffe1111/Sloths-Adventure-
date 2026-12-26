@@ -16,6 +16,7 @@ import { MoveWatch, StruggleWatch, deathCause, ropeLine, waterWarned, inDanger, 
 import { SKIP_ARM_MS, SKIP_DONE, SKIP_DONE_MS, dotHelp, helpAllows, markMoveDone, markSkillSeen, markSkipOffered, markTapLearned, movesDone, offersSkip, seenSkills, skipTapCounts, skipTips, tapLearned, type DotHelp } from '../../game/dotGuideHelp.ts';
 import { recorder } from '../../game/playRecorder.ts';
 import { cardTrail, touchTime } from '../../game/dotCardHit.ts';
+import { guideCard } from '../../game/guideShown.ts';
 import { helpGuideLine, helpLadderOn, helpLineOnScreen, isHelpLine, pushHelpLine } from '../../game/helpLadder.ts';
 import { dotAwayFromGuide, emptyGuideView, offScreen, toScreenX, toScreenY, viewNow, type GuidePlatform, type GuideView, type GuideW5 } from '../../game/dotGuideView.ts';
 import { helpVoice, SPEAKER_KIND, SPEAKER_TAB, speakerOn, type SayWho } from '../../game/speaker.ts';
@@ -1331,6 +1332,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       // (a story card read and left: off the screen, its place in the queue kept, Showing.away)
       if (run.show?.away) takeDown(run.show);
       const cur = run.show;
+      // (a piece whose world runs on under her card holds still for it: guideShown.ts; ENG-W5T)
+      guideCard(cur ? { n: cur.n, text: cur.line.said ?? cur.line.text, waits: !!cur.hint, lies: !!cur.onScreen } : null);
       // a story line counts as heard (and is not said again on a replay) once it has been up 1.5 s
       if (cur && cur.line.source === 'story' && !run.storyMarked && run.clock - cur.startedAt >= 1500) {
         run.storyMarked = true;

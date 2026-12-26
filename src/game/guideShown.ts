@@ -5,6 +5,15 @@
  * stuck helper's "told", World 5's hold while she says it, and the recorder's `dot` and `stuckHelp` moments. A line her setting dropped,
  * or one that waited in her queue until it was old news, was never given.
  */
+/**
+ * The card that stands now (ENG-W5T): its words as the engine sent them, whether it says it will wait for him (TAP_HINT), and whether it is
+ * on the screen yet or Dot is still on her way with it. A piece whose world runs on under a card holds still for it (PieceHost.card).
+ */
+export interface GuideCard { n: number; text: string; waits: boolean; lies: boolean }
+let card: GuideCard | null = null;
+export function guideCard(c: GuideCard | null): void { card = c; }
+export function cardNow(): GuideCard | null { return card; }
+
 let shown: string[] = [];
 /** reports kept for an engine that is not reading them (a tool, a test, between stages): the oldest go first */
 const KEEP = 32;
