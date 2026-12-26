@@ -44,4 +44,19 @@
 | child | 150 to 245 s | 0 to 3 | 166 to 199 s | 0 |
 | holds right | 150 s | 1 | 150 s | 0 |
 
-(The page plays and the tests are running; their numbers come with the next commit.)
+## Measured on the built page, a finger on the glass, upright and sideways, fourteen plays, all to the door
+| thumb | Normal | hearts | Easy | hearts |
+|---|---|---|---|---|
+| has understood | 98 and 100 s | 0 | not on the page | |
+| kind | 101 and 128 s | 0 | not on the page | |
+| late | 157 and 168 s | 0 and 1 | not on the page | |
+| child | 201 and 206 s | 0 and 2 | 173 and 213 s | 0 |
+| holds right | 152 and 153 s | 1 and 1 | 152 and 155 s | 0 |
+
+## Tests, on cb2a8f681 (the code has not changed since)
+- 9-6's own, its thumbs, the heat, piece hook and sounds, the CI list, Easy's hearts: 78 of 78. levels.test.ts, every direct level, sound, hero, the link's own: 754 of 754. tsc, the generality check.
+- Not run: the full list, the draw check, the lock against main.
+
+## Seen, and not mended
+- Who follows and lies down at the wall throws his shade a little way up on it (the others do not).
+
