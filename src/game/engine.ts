@@ -5646,7 +5646,7 @@ export class GameEngine {
     if (inp.punchCancel) {
       inp.punchCancel = false;
       if (this.atkQueue?.want === 'punch') this.atkQueue = null;
-      if (this.atk?.want === 'punch' && this.atk.t < this.atk.move.startup) this.atk = null;
+      if (this.atk?.want === 'punch' && this.atk.t < this.atk.move.startup) { this.atk = null; this.tapTaker()?.tapUndone?.(); }
     }
     let want: AttackWant | null = null;
     if (inp.megaPunchPressed) want = 'mega';
@@ -5697,7 +5697,7 @@ export class GameEngine {
         // (a jump kick ends the moment he lands if another press is waiting: it used to play on along the ground and swallow the punch)
         this.atkQueue = null;
         if (a) this.endAttack();
-        this.startAttack(q.want, q.face);
+        this.startAttack(q.want, q.face); this.tapTaker()?.tapBegins?.(q.want);
       }
     }
     this.syncAttackPose();

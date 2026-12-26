@@ -403,6 +403,9 @@ export interface StagePiece {
   drawHero?(ctx: CanvasRenderingContext2D, host: PieceHost): boolean;
   /** his tap is this piece's, not a punch (8-9: his voice): called once for each, when it is sure that the finger did not go on to be a flick; no arm goes up and he runs on. Every other blow is no blow either */
   takesTap?(want: 'punch' | 'kick' | 'mega'): void;
+  /** the same tap, the moment the finger comes down (S-1: a bite must be quick): `takesTap` still follows, or, if the finger went on to be a flick, `tapUndone`: then it never was */
+  tapBegins?(want: 'punch' | 'kick' | 'mega'): void;
+  tapUndone?(): void;
   /** he is held where he is this step: no thumb of his moves him (the engine takes what is held for the frame, and gives it back) */
   holdsHim?(): boolean;
   /** it has the whole picture dark this frame (a way through a door): nothing under it is seen, and the ground of the place he comes to is painted a few squares a frame */
