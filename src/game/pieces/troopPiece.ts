@@ -11,7 +11,6 @@ import { drawMonkey } from '../troopArt.ts';
 import { drawCollectible, drawHeroSloth } from '../vectorArt.ts';
 import { sound } from '../audio.ts';
 import { CHAIN, beatOf } from '../chain.ts';
-import { FreshThumb } from '../freshThumb.ts';
 import { TUG, TugRun } from '../tug.ts';
 import { ChainRun, drawLink, holdsAt } from './chainRun.ts';
 import { HOLDS, paintBank, paintHis, paintLog, paintNight, nightStands, paintShade, paintTroop, paintSitter, paintTrunk, paintWood, painted } from '../troopPaint.ts';
@@ -99,11 +98,10 @@ export class TroopPiece implements StagePiece {
   constructor(readonly row: TroopRow, private readonly tall: number, /** (in paint) the way out, drawn over our night */ private readonly out?: { item: Collectible; world: number; mini: number }) { row.monkeys.forEach((m, i) => { if (m.chain) this.chains.set(i, new ChainRun(m, m.chain, 1)); }); this.freeAt = row.monkeys.map(() => -9); this.up = row.monkeys.map(() => 0); }
 
   private get has(): boolean { return this.by >= 0 || !!this.fly; }
-  /** set back with the thumb still down he stands till a fresh one moves him (freshThumb.ts) */
-  private stands: FreshThumb | null = null;
+  // (set back with the thumb still down he stands till a fresh one moves him: the engine's own, freshThumb.ts)
   /** the petals on the way of a throw are his (TroopRow.petals) */
   picks(): boolean { return this.has; }
-  holdsHim(): boolean { return this.has || !!this.stands?.holds(); }
+  holdsHim(): boolean { return this.has; }
   carries(): boolean { return this.has; }
   respawn() { this.by = -1; this.tug = null; this.fly = null; this.next = -1; this.home = undefined; }
 
@@ -400,7 +398,7 @@ export class TroopPiece implements StagePiece {
   /** lost over the dark: back at once to the last bough he stood on. In a level it costs him a heart, once at each bough; on Easy nothing, as every fall there (fallPrice.ts) */
   private sets(h: NonNullable<TroopRow['rests']>[number], host: PieceHost): void {
     const pays = this.row.hearts && !host.easy && !this.paid.has(h); if (pays) { this.paid.add(h); this.due = true; }
-    host.setBack(h.at, h.y, pays); (this.stands ??= new FreshThumb(host)).setBack(); this.say('set', this.begun);
+    host.setBack(h.at, h.y, 'loss', pays); this.say('set', this.begun);
   }
   /** she to whom the pale one tosses him back is woken by his shout: her eyes fly open, however they were (nobody is lost for what another did) */
   private woken = { i: -1, till: 0 };
