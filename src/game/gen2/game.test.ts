@@ -153,7 +153,8 @@ test("World 5 is all laid by hand now: 5-9, the last to leave gen2, asks for Wor
   const on = { hand: true, paint: true, ctest: false };
   assert.deepEqual(Object.keys(GEN2_STAGES).filter((id) => id.startsWith('5-')), []);
   const sheets = stageSheets(lv('5-9'), on);
-  assert.deepEqual(sheets, ['kit:1', 'kit:5', 'w5-props', 'dress', 'water-signs', 'dress:5', 'perch', 'stage-art', 'gate:5', 'pit-water:5']);
+  // (ENG-W6MUD 12-25: 'dress' and 'dress:5' out of this list, as in stageSheets.test.ts, for the direct levels lay no dressing and no longer load it; dressLoad.test.ts holds the rule, stricter)
+  assert.deepEqual(sheets, ['kit:1', 'kit:5', 'w5-props', 'water-signs', 'perch', 'stage-art', 'gate:5', 'pit-water:5']);
   assert.deepEqual(sheets, stageSheets(lv('5-7'), on), 'the same as the direct level two stages before it');
 });
 
