@@ -23,7 +23,7 @@ class GrayPiece implements StagePiece {
   constructor(private readonly out: { x: number; y: number } | null, private readonly look: typeof DAY, private readonly flags: ReadonlyArray<{ x: number; y: number; reached?: boolean }>, private readonly petals: readonly Collectible[], private readonly finds: readonly Collectible[], /** what he climbs: a green line with leaves (DIRECT-58: a way up nobody saw) */ private readonly vines: ReadonlyArray<{ x: number; topY: number; bottomY: number; rope?: boolean }> = [], private readonly waters: ReadonlyArray<{ kind: 'clear' | 'gray'; x0: number; x1: number; y: number; bed: number }> = []) {}
   step() {}
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
-    const GRAY = this.look, v = host.view, w = v.w / v.zoom + 80, h = v.h / v.zoom + 80, x0 = v.x - 40, y0 = v.y - 40;
+    const GRAY = this.look, v = host.view, w = v.w + 80, h = v.h + 80, /* (the view is in world px already: divided once more, a picture nearer than 1 had a black strip at its right) */ x0 = v.x - 40, y0 = v.y - 40;
     ctx.fillStyle = GRAY.back;
     ctx.fillRect(x0, y0, w, h);
     ctx.fillStyle = GRAY.upright;
