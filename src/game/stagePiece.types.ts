@@ -203,6 +203,8 @@ export interface PieceHost {
   readonly steer?: -1 | 0 | 1;
   /** [ENG-W5F] s since a flick of his last made a jump, on the ground or in the air (pieces/secondFlick.ts) */
   readonly flicked?: number;
+  /** (ENG-W5E) what his thumbs say while a piece holds him (StagePiece.holdsHim), read before they are taken from him; null: none does */
+  readonly held?: { readonly steer: -1 | 0 | 1; readonly jump: boolean } | null;
   /** the picture leaves him, goes this way and comes back; the world is held meanwhile, and any press ends it (lookAlong.ts) */
   travel?(row: import('./lookAlong.ts').TravelRow): void;
   /** how long ago (s) this line of the level's was said, this run; Infinity: it was not (heard on another day it is not said again) (ENG-W7DIG) */
@@ -417,6 +419,8 @@ export interface StagePiece {
   takesTap?(want: 'punch' | 'kick' | 'mega'): void;
   /** he is held where he is this step: no thumb of his moves him (the engine takes what is held for the frame, and gives it back) */
   holdsHim?(): boolean;
+  /** while this piece places him (`places`) he still takes what he comes by: his own flight, in play, and no played ending (8-3, ENG-W5E). Unset: he takes nothing while he is placed */
+  picks?(): boolean;
   /** it has the whole picture dark this frame (a way through a door): nothing under it is seen, and the ground of the place he comes to is painted a few squares a frame */
   allDark?(): boolean;
   /** what this piece adds to the stage's report as it ends (badges.ts StageStats), or nothing */

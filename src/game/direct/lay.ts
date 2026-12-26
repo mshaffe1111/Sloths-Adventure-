@@ -883,6 +883,12 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   birds?: BirdRow[];
   /** (ENG-W6LEAF) THE GREAT STONE BIRD (greatBird.ts), one a stage: it sleeps on a gate, the level's exit in it; the goal met, he leaps to its feet and it carries him off, up or along a `way`. Checked: greatBirdFaults */
   greatBird?: GreatBirdRow;
+  /** (ENG-W5E) the night monkeys who play catch with him (troop.ts; pieces/troopPiece.ts) */
+  troop?: import('../troop.ts').TroopRow;
+  /** (ENG-W5E) ... and then their babies want it, and he is the one who throws (babies.ts; pieces/babiesPiece.ts) */
+  babies?: import('../babies.ts').BabiesRow;
+  /** (ENG-W5E) who watches him come in, and the smallest one with her jar of light (smallest.ts; pieces/smallestPiece.ts) */
+  smallest?: import('../smallest.ts').SmallestRow;
   /** WHAT STANDS FAR OFF (pieces/afarPiece.ts): 7-1's great face asleep in its tree, the window over the ring of chairs. Checked: afarFaults */
   afar?: Afar[];
   /** (ENG-W6LIGHTS) WALLS OF CHAIRS, and CHAIRS ALONE (chairWall.ts): a wall comes out in the order he filled its carving in (`from`: the PictureRow.id, laid before it).
@@ -1763,6 +1769,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       searchFerns.push({ x: f.x, y: f.floor, holds: f.holds, ...(relic !== undefined ? { relic } : {}), ...(f.thing ? { thing: f.thing } : {}), ...(f.name ? { name: thingWords(f.name) } : {}), ...(f.say ? { say: f.say } : {}), beat: b.name, ...(f.door ? { doorRow: true as const } : {}) });
     }
     for (const h of b.hollows ?? []) hollowRows.push({ ...h, beat: b.name });
+    for (const [k, dx, dy] of b.troop?.petals ?? []) { const m = b.troop!.monkeys[k]; pick({ type: 'flower', botanicalVariant: 'hibiscus', thrown: true, x: Math.round(m.x + dx), y: Math.round(m.y + dy) }); } // (8-3: on the way of a good throw)
     for (const p of b.petals ?? []) for (let i = 0; i < p.n; i++) pick({ type: 'flower', botanicalVariant: 'hibiscus', x: p.x + i * (p.apart ?? 170), y: p.floor - PETAL_UP });
     for (const r of b.trolleys ?? []) {
       const tr: Trolley = { x0: r.x0, x1: r.x1, y: r.floor, home: r.home ? (r.home === 'left' ? -1 : 1) : L.spawn.x <= r.x0 ? 1 : -1, ...(r.start !== undefined ? { start: r.start } : {}), ...(r.id ? { id: r.id } : {}), ...(r.rail ? { rail: { x0: 0, x1: 0, plank: 0, ...(r.rail === 'only' ? { only: true as const } : {}) } } : {}) };
@@ -2532,6 +2539,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(swoop ? { quietDoor: true as const, noDoorCall: true as const } : {}), // (ENG-SWIM: nobody says a word at its door, and the door does not call)
     ...(L.beats.some((b) => b.hands) ? { hands: L.beats.find((b) => b.hands)!.hands } : {}), ...(roofs.length ? { roofLeaves: roofs } : {}), ...(inDark.length ? { inDark } : {}), // (ENG-W6LEAF)
     ...(L.stroke ? { stroke: L.stroke } : {}), // (ENG-W6STROKE)
+    ...(L.beats.some((b) => b.troop) ? { troop: { ...(L.beats.some((b) => b.troop?.level) ? { level: true as const } : {}), monkeys: L.beats.flatMap((b) => b.troop?.monkeys ?? []), words: L.beats.flatMap((b) => b.troop?.words ?? []), ...(L.beats.some((b) => b.troop?.help) ? { help: L.beats.find((b) => b.troop?.help)!.troop!.help } : {}), rests: L.beats.flatMap((b) => b.troop?.rests ?? []), ...(L.beats.some((b) => b.troop?.hearts) ? { hearts: true as const } : {}), ...(L.beats.some((b) => b.troop?.shade) ? { shade: L.beats.find((b) => b.troop?.shade)!.troop!.shade } : {}), ...(L.beats.some((b) => b.troop?.trunks) ? { trunks: L.beats.flatMap((b) => b.troop?.trunks ?? []) } : {}) } } : {}), ...(L.beats.some((b) => b.smallest) ? { smallest: L.beats.find((b) => b.smallest)!.smallest } : {}), ...(L.beats.some((b) => b.babies) ? { babies: L.beats.find((b) => b.babies)!.babies } : {}), // (ENG-W5E)
     ...(neighbours ? { neighbours } : {}), // (ENG-W6HERD)
     ...(dare ? { dare, ...(dare.steams.length ? { updrafts: [...updrafts, ...dives.map(wakeDraft), ...dare.steams.map(steamDraft)] } : {}) } : {}), // [ENG-W5F]
     ...(fallPrice ? { fallPrice } : {}),

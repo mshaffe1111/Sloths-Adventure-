@@ -68,6 +68,11 @@ const OF: Record<string, (q: never, p: Him, dir: number, on: number) => Stir> = 
   // the last sun (sunLeaves.ts LastSun): it asks him to stand still in it, thumb off, till it goes: that is the deed, as it is under the giant's sentence; then the star comes and the first leaf is opened for
   // him: on its way because he stood there (ENG-W5T). Walking up to it, or standing beside it, is nothing
   sun: (q: { sun: { last?: { stood: number; out: number; at: number } } }) => { const l = q.sun.last; return !l ? null : l.out < 0 ? (l.stood > 0 ? 'deed' : null) : l.at < 0 ? 'watch' : null; },
+  // the night monkeys (troop.ts, chain.ts, tug.ts; ENG-W5E): somebody holds out her hands to him, or two pull at him: now is his moment. Held, or in the air between two of them, he sees it come: that is
+  // watching, and for 4 s at the most. Walking on under them with nobody's hands on him is nothing
+  troop: (q: { by: number; cue: boolean; fly?: unknown; tug?: unknown }) => (q.cue || (q.by >= 0 && q.tug) ? 'deed' : q.by >= 0 || q.fly ? 'watch' : null),
+  // ... and his turn (babies.ts): a mother opens her eyes for the one in his hands; it flies; it holds on to him and will not be thrown
+  babies: (q: { part: string; asks: boolean }) => (q.part === 'throws' ? (q.asks ? 'deed' : 'watch') : q.part === 'climb' || q.part === 'slows' ? 'watch' : null),
   // a carving, before it begins for him and after it is done
   picture: (q: { run?: unknown }) => (q.run ? 'watch' : null),
 };
