@@ -111,7 +111,8 @@ test('after a fall at any tree of the level, who looks 0.3 s before every hop ge
     assert.ok(sunAfterFall(i, react, 'up', seed, looks).there, `tree ${i} (${f.is}): up, react ${react}, looks ${looks}`);
     if (!f.trunk && !sunAfterFall(i, react, 'on', seed, looks).there) wrong.add(i);
   } });
-  assert.deepEqual([...wrong].map((i) => FORKS[i].comes === true), [true, true], `low goes wrong at ${[...wrong]}`);
+  // (two trees till 12-26. At the trap tree the high way's second leaf hangs in a throw's reach now, so who went low by mistake there and does as Dot says is saved by it: a taught move is never worse than leaving it)
+  assert.ok(wrong.size >= 1 && [...wrong].every((i) => FORKS[i].comes === true), `low goes wrong at ${[...wrong]}`);
 });
 test('the petal beside the first vine: a straight climb goes by it, a leap that leans gets it', () => {
   assert.equal(sunVine('straight').petal, false); for (const up of [90, 150, 210, 280]) assert.equal(sunVine('leans', up).petal, true, `a leap from ${up} over the bough`);
@@ -193,6 +194,7 @@ test('the way out, played: who waits never falls; who does not wait falls to the
     const two = sunOut(0, seed, react, false); assert.ok(two.home && !two.drops && two.t < a.t + 9, `two lights: ${two.t}, all: ${a.t}`); few += two.t; all += a.t; }
   assert.ok(few > all, `with two lights ${few} s in six plays, with all ${all}`);
   for (const hasty of [0.12, 0.3, 1]) for (const seed of [1, 2, 3, 4]) { const b = sunOut(hasty, seed), a = sunOut(0, seed); assert.ok(b.home && !b.falls && b.openFirst); assert.ok(b.drops <= 3, `${hasty} ${seed}: he fell ${b.drops} times`); assert.ok(b.t > a.t - 6 && b.t < a.t + 6, `${hasty} ${seed}: ${b.t}, who waits ${a.t}`); }
+  // (who does not wait was a second or more behind till 12-26, for the walk back. The lead: nobody walks back; the long bough leads on, so the low road is about as quick)
   assert.equal(LAMP_LINE.after, 2); assert.ok(LAMP_LINE.text.split(' ').length <= 8);
 });
 test('at night nobody walks back: whose thumb only pushes right, and hops where something stops him, is home without one step back; at the first trunk the leaf opens over his head, in his picture, within a second and a half (SCOUT-W6: a wall, 900 px too far, and 128 s without a word)', () => {

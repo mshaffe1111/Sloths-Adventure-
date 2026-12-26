@@ -20,7 +20,6 @@ const SAYS: ReadonlyArray<readonly [file: string, call: string, n: number, who: 
   ['engine.ts', "respawnAtCheckpoint('pit', true, true, 'way')", 1, 'a run the phone cut off starts at its flag: a start, nothing was lost'],
   ['engine.ts', "respawnAtCheckpoint('pit', true, false, 'loss')", 3, 'a fall with a price, back at his last rest; caught by a chase: a heart; the hunter\'s tangle: a heart'],
   ['engine.ts', "lanternSetBack(this.checkpoint.x, this.checkpoint.y, 'loss')", 1, 'stuck in a valley of the moss'],
-  ['engine.ts', "lanternSetBack(at.x, at.y, 'loss')", 2, '8-4: his jar is empty; he fell'],
   ['engine.ts', "lanternSetBack(this.softAt.x, this.softAt.y, 'loss')", 1, 'a fall that costs a heart'],
   ['engine.ts', "lanternSetBack(x, y, 'loss')", 1, 'a fall with a price, back on the ledge he left'],
   ['engine.ts', 'lanternSetBack(x, y, as)', 1, 'PieceHost.setBack hands it on'],
@@ -37,6 +36,8 @@ const SAYS: ReadonlyArray<readonly [file: string, call: string, n: number, who: 
   ['pieces/mothLightPiece.ts', "setBack(Math.max(this.stood.x0 + 90, this.stood.x1 - MOTH_LIGHT.back), this.stood.y, 'loss')", 1, '8-5: he fell at a light: back on his bank'],
   ['pieces/mothFlyPiece.ts', "setBack(Math.max(this.stood.x0 + 90, this.stood.x1 - FLY.back), this.stood.y, 'loss')", 1, '8-5: he let go of her too early, or never: back on his bank'],
   ['pieces/mothPiece.ts', "setBack(this.stood.x - FREE.back, this.stood.y, 'loss')", 2, '8-5: he fell in a gap; past the last moth, at the great one'],
+  ['pieces/homeFlowersPiece.ts', "setBack(b.x, b.floor, 'loss')", 1, '8-4: he fell in the water, or the dark shut on him'],
+  ['pieces/homeFlowersPiece.ts', "setBack(q.x, q.floor, 'way')", 1, '8-4: the app was closed on the way home, and opens at his flower: a start, nothing was lost'],
   ['pieces/strokePiece.ts', "setBack(fell.x, fell.y, 'loss')", 1, 'he fell off the paper birds'],
   ['pieces/sunPiece.ts', "setBack(from.x, from.y, 'loss')", 1, 'he fell between two trees of 8-1: back at the last one'],
 ];

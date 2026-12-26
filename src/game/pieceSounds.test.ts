@@ -84,6 +84,9 @@ const SAYS: ReadonlyArray<readonly [piece: string, word: Word, n: number, why: s
   ['mothLightPiece', 'Knock', 6, 'his hands close on her feet, and again as the flower has thrown her up; he lets go of her, and pushes off her over the flower; his paws close on the jar; the jar catches on its hook'],
   ['mothPiece', 'Bounce', 2, 'the bud throws her back up; the shut one bursts under him: soft and fleshy, as the recording is'],
   ['mothPiece', 'Knock', 11, 'the great one sets him down; his hands close, on her feet (and once more by the last edge, if he has every petal; and she sets him down on the moon), on the moon, on an edge; her feet close on his paws; he kicks off her; he comes down on the shut bud; she bumps into the rock with him, on either side (the grips were a creaking vine: there is none)'],
+  // World 8 (8-4's gray level, DIRECT-68: chosen by what this list says of each recording, NOT by ear yet)
+  ['homeFlowersPiece', 'FlowerPickup', 1, 'he hops into a flower and has its light: petals, as sentryPiece'],
+  ['homeFlowersPiece', 'Bounce', 4, 'a flower springs him up: bent down under him, on a head, twice on a double one, off the great flower; soft, as the branch of jackfruitPiece'],
   // World 8 (8-6 in gray, ENG-SWIM: chosen by what this list and sfxRec.ts say of each recording, NOT by ear yet)
   ['swoopPiece', 'Jump', 2, 'he leaps off a crown: his own jump, as everywhere; and she who turns over throws him up'],
   ['swoopPiece', 'LeafPickup', 2, 'his feet brush into the treetops; the great leaf comes down on the smallest one: leaves, both'],

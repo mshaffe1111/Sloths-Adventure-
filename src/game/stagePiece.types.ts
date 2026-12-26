@@ -291,6 +291,8 @@ export interface StagePiece {
   readonly paintsOver?: 'under' | 'back' | 'world';
   /** draw on one of its layers (ctx is in world px for 'back', 'world' and 'front', screen px for 'screen') */
   draw?(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost): void;
+  /** THE LINES IT TEACHES BY `host.tip`, every one: Normal's own setting says such a line only if its words stand in dotTips.ts FIRST_OF, and is silent otherwise. w8Says.test.ts holds that each is heard */
+  teaches?(): readonly string[];
   /** he has respawned at a flag: put back what his run changed (a required piece is whole again, STAGE-RULES) */
   respawn?(host: PieceHost): void;
   /** what he did in a carved picture, the squares in his order, once, as it is done (PieceHost.handOut): the hall that falls where he dug (dugHallPiece.ts) */

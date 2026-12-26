@@ -32,7 +32,7 @@ function grove(forks: readonly Fork[], end?: { kept: Steps; /** the last bough g
     trees.push({ x, y, edge: x + first[0] - v * (f.light + (s === 'easy' ? f.breath ?? 0 : 0)) + lean * first[1], ...(f.v || s === 'easy' ? { v: s === 'easy' ? v * EASY_V : v } : {}), ...(f.comes ? { comes: true as const } : {}), ...(f.wakes ? { wakes: true as const } : {}), ...(f.hollow ? { rest: true as const } : {}), ...(f.throws ? { throws: true as const } : {}), ...(f.ground ? { ground: y + f.ground } : {}), ...(f.lean ? { lean, close: true as const } : {}), ...(f.trunk ? { trunk: f.trunk } : {}), ...(f.vine ? { vine: { x: x + f.vine[0], top: y - f.vine[1], bottom: y - f.vine[2] } } : {}) });
     if (f.flag !== undefined) flags.push({ x: x + f.flag, floor: y });
     if (f.air) air.push({ x: x + f.air[0], y: y - f.air[1] });
-    f.on.forEach(([dx, up], i) => leaves.push({ x: x + dx, y: y - up, way: 'on', of: trees.length - 1, ...((f.bare && !(f.bare === 'first' && !i)) || f.skip === i ? {} : { petal: true as const }) }));
+    f.on.forEach(([dx, up, w], i) => leaves.push({ x: x + dx, y: y - up, ...(w ? { w } : {}), way: 'on', of: trees.length - 1, ...((f.bare && !(f.bare === 'first' && !i)) || f.skip === i ? {} : { petal: true as const }) }));
     if (f.hollow) { trees[trees.length - 1].ledges = f.up.map(([dx, up]) => ({ x: x + dx, y: y - up })); f.up.forEach(([dx, up]) => floors.push({ x0: x + dx - 60, x1: x + dx + 60, y: y - up, thin: 26 })); }
     else f.up.forEach(([dx, up, w, holds], i) => leaves.push({ x: x + dx, y: y - up, ...(w ? { w } : {}), ...(holds ? { holds } : {}), way: 'up', of: trees.length - 1, ...(f.high === i ? { petal: true as const } : {}) }));
     if (s === 'easy') f.easy?.forEach(([dx, up]) => leaves.push({ x: x + dx, y: y - up, way: 'up', of: trees.length - 1 }));
@@ -71,17 +71,17 @@ const LESSON: Fork = { is: 'low can be shut: over ground, where it costs nothing
 export const FORKS: readonly Fork[] = [
   LESSON, SHUTS, BOTH,
   { is: 'low is quick and has the light; the high way has a leap as wide as he can go, over nothing', light: 0.8, skip: 1, high: 1, on: [[185, 0], [345, 10], [505, 0]], up: [[110, 150], [415, 230]], easy: [[262, 200]], next: [690, 0] },
-  { is: 'the next tree is high, and the low way nearly gone', light: -0.1, comes: true, skip: 2, high: 1, on: [[185, 0], [345, 20], [490, 50]], up: [[110, 150], [330, 290]], next: [640, 210] },
-  { is: 'a great trunk before the sun: hold on to the vine till the light comes', light: 2.9, high: 1, run: 560, air: [462, 290], trunk: { ahead: 420, wide: 260 }, vine: [370, 520, -30], on: [[185, 0], [570, 0]], up: [[110, 150], [580, 290]], next: [730, 0] },
+  { is: 'the next tree is high, and the low way nearly gone', light: -0.1, comes: true, skip: 2, high: 1, on: [[185, 0], [345, 20], [490, 50]], up: [[110, 92, 150, 0.5], [320, 232]], next: [640, 210] },
+  { is: 'a great trunk before the sun: hold on to the vine till the light comes', light: 2.9, high: 1, run: 560, air: [462, 290], trunk: { ahead: 420, wide: 260 }, vine: [370, 520, -30], on: [[185, 0], [565, 0, 160]], up: [[110, 150], [575, 290, 160]], next: [730, 0] },
   { is: 'down: low is a drop, and quick', light: 0.6, skip: 1, high: 1, on: [[200, -110], [380, -140]], up: [[130, 130], [430, 200]], easy: [[280, 170]], next: [600, 0] },
-  { is: 'the trunk once more, the hill close behind it', light: 2.1, high: 1, run: 420, trunk: { ahead: 240, wide: 220 }, vine: [370, 520, -30], on: [[185, 0], [570, 0]], up: [[110, 150], [590, 300]], next: [750, 130] },
+  { is: 'the trunk once more, the hill close behind it', light: 2.1, high: 1, run: 420, trunk: { ahead: 240, wide: 220 }, vine: [370, 520, -30], on: [[185, 0], [565, 0, 160]], up: [[110, 150], [580, 300, 160]], next: [750, 130] },
   { is: 'a crown over the way: the treetops lie dark already, low is gold: on', light: 0.9, skip: 1, trunk: { ahead: 430, wide: 800, stays: true }, on: [[185, 0], [345, 10]], up: [[120, 180], [330, 290]], next: [530, 0] },
-  { is: 'the low way is a trap: up', light: -0.35, skip: 2, high: 1, breath: 0.6, comes: true, on: [[185, 0], [345, 0], [490, 10]], up: [[120, 145, 150, 0.5], [325, 230, 150]], next: [640, 120] },
+  { is: 'the low way is a trap: up', light: -0.35, skip: 2, high: 1, breath: 0.6, comes: true, on: [[185, 0], [345, 0], [490, 10]], up: [[120, 90, 150, 0.8], [325, 225, 150]], next: [640, 120] },
   // (every step a child must make: the next leaf's near edge is within 50 px or so of straight up, for a thumb that leans late: READ-1 measured 28 to 56 px after 0.3 s. Only the leap he may choose is wide)
   // the sun is nearly gone: its last light lies flat and rises. No petals, no way but up; and where he can't leap so high, the shadow lifts him
-  { is: 'the climb', light: 1.1, lean: 6, v: 850, on: [], up: [[60, 145], [150, 280], [50, 415], [150, 550]], next: [80, 690] },
+  { is: 'the climb', light: 1.1, lean: 6, v: 850, on: [], up: [[60, 125, 150], [150, 250, 150], [50, 390, 150], [150, 530, 150]], next: [80, 660] },
   { is: 'still up or on, two ladders at once: right, two steps and a petal, going dark, and it throws him; left, three steps, gold', light: 0.85, lean: 6, v: 800, bare: 'first', on: [[130, 14], [135, 244]], up: [[-185, 105], [-225, 215], [-140, 320]], easy: [[-100, 80]], both: [[40, 392], [130, 525], [45, 655]], next: [90, 790] },
-  { is: 'quicker', light: 0.7, lean: 6, v: 850, on: [], up: [[90, 145], [185, 360], [85, 495], [185, 710]], next: [90, 845] },
+  { is: 'quicker', light: 0.7, lean: 6, v: 850, on: [], up: [[90, 145], [185, 360, 112, 0.5], [85, 495], [185, 710, 112, 0.5]], next: [90, 845] }, // (who is thrown on to its second leaf, or its fourth, has the time to see where he is: 0.5 s more, 12-26)
   { is: 'near the top, two ladders once more, the other way round', light: 0.8, lean: 6, v: 950, bare: 'first', on: [[-125, 14], [-125, 244]], up: [[190, 105], [230, 215], [145, 320]], easy: [[105, 85]], both: [[-30, 397], [60, 605], [150, 735]], next: [282, 950] },
 ];
 /** THE WAY OUT, from the ground beyond the last leaf on [from, to, how much higher] (px): he brings the light. Its first shut leaf hangs over solid ground and is the only way up; then two flights of shut leaves, each over
@@ -99,6 +99,7 @@ const LID = 6;
 /** the hollow trunk (px from its door): how wide it is inside, where the patch lies, how long the room at the top is */
 const HOLLOW = { wide: 470, patch: 410, room: 250 } as const;
 const REST: Fork = { is: 'a hollow trunk: the shadow waits at the door', light: 0.4, hollow: true, on: [], up: [[300, 120], [120, 235]], next: [350, 330] };
+/* (12-26: where the low way is shut as he comes, the first leaf of the high one is one plain hop up, not two: whoever does as Dot says comes there late, with the shadow at his heels, and lost a try in three) */
 /** THE WAY IN: evening, all of it gold, no shadow anywhere yet. He may take every way there is, and learns by it that a leaf carries him, that there are two ways, and to climb a vine, before anything comes after him.
  *  At the end of a long bough he looks back once: there it is */
 const FAR = 15;

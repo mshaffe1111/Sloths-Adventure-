@@ -241,7 +241,7 @@ export const StageCleared: React.FC<StageClearedProps> = ({ levelConfig, starsEa
           </div>
 
           {!secret && (
-            <div className={`clr-praise${landed >= starsEarned && counted ? ' in' : ''}`}>
+            <div className={`clr-praise${stats?.deed ? ' both' : ''}${landed >= starsEarned && counted ? ' in' : ''}`}>
               <b>{praise.title}</b>
               <span>{praise.sub}</span>
             </div>
@@ -279,7 +279,11 @@ export const StageCleared: React.FC<StageClearedProps> = ({ levelConfig, starsEa
             </div>
           ) : (
             <div className="clr-clue">
-              <PaintedIcon name="heart" size={30} className="shrink-0 mt-0.5" />
+              {clue.pic ? (
+                <svg className="clr-cluepic shrink-0" style={{ width: (40 * clue.pic.part[2]) / clue.pic.part[3] }} viewBox={clue.pic.part.join(' ')} aria-hidden="true">
+                  <image href={clue.pic.url} width={clue.pic.size[0]} height={clue.pic.size[1]} />
+                </svg>
+              ) : <PaintedIcon name="heart" size={30} className="shrink-0 mt-0.5" />}
               <div>
                 <h3>{clueHeading(levelConfig.worldIndex, clue)}</h3>
                 <p>{clue.text}</p>
