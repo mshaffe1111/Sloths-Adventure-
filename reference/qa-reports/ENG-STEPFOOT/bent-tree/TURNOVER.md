@@ -1,9 +1,9 @@
-# 9-7, the turnover (ENG-STEPFOOT, Sat 12-26, 2:55 PM)
+# 9-7, the turnover (ENG-STEPFOOT, Sat 12-26, 3:08 PM)
 
 **Next step: a second stranger plays the whole level by hand (does a child read the row of old trees?). Nothing is running.**
 
 ## Where it is
-- **The page:** `8e19f94645bf45e1c919e79343c1e987a2ef7d0c` on main b1670be5f. The head of t-eng-stepfoot is that tree with my reports on it: `python3 tools/testlink/build.py --toy bent`. It starts with the six trees; the switch has "The whole level" and the parts.
+- **The page:** `1207fdc4ec9caacba040b203471689549a53c4f2` on main b1670be5f. The head of t-eng-stepfoot is that tree with my reports on it: `python3 tools/testlink/build.py --toy bent`. It starts with the six trees; the switch has "The whole level" and the parts.
 - **The files:** the rules `src/game/bentTree.ts`; what runs them `src/game/pieces/bentTreePiece.ts`; the looks `bentDayLook.ts`, `smokeTable.ts`, `bentSleepers.ts`; the stages `src/game/direct/bentTreeHarness.ts` (`lowerTrees`, `upperTrees`, `wholeLevel`); tests `src/game/bentTree.test.ts`; the players `tools/testlink/bentplay.mjs` (`--toy whole --thumb sure|child|late|wild --hand left|right --one --easy`); the sounds `tools/audio/mountainSnore.mjs`.
 - **The plan:** `reference/design/v2/w9-7-plan.md`. Pictures are made with `looks/*.mjs.txt` (copy one to tools/testlink/_look.mjs, run it with the dist folder and an out folder, delete it).
 
