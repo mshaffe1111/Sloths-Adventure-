@@ -1,6 +1,6 @@
 # 9-7 VENT RIDING, the real level: the plan (ENG-STEPFOOT, Fri 12-25, for the lead)
 
-**Nothing here is built but trees 1 to 6 and the mouth (gray, f78fb04a7).** Seconds are sums from the gray page's test thumbs, not a played level. Matt has not answered yet; if his thumb says no, this page falls with it.
+**Built whole in gray, Sat 12-26** (the page's switch, "The whole level"): 28 trees and three walks. What is laid is in `src/game/direct/bentTreeHarness.ts` (`lowerTrees`, `upperTrees`), what it measured in `reference/qa-reports/ENG-STEPFOOT/bent-tree/REPORT.md`. The tree numbers and the seconds below are the first plan's.
 
 **In one line:** up a sleeping mountain from tree to tree, one breath at a time. **The rule that never changes: how far it is bent is how far he flies.** Only WHEN to let go changes.
 
@@ -16,7 +16,11 @@ Once, near the top, the smoke makes a table with **two cups.** Pokey sits a mome
 | **THE COUGH** | none | **The mouth takes him. Dark. A tickle. "Hck... HAAA!"** and it throws him out of a higher hole, over the whole day on its one road | 10 s |
 | **3. Close to the sleeper,** nearly night. The cough has spoilt his sleep | 11, 12: **short, short, LONG.** 13-15: old, old, old. 16: **no wind at all.** 17, 18 and the last mouth | each lesson turned round once more, below | 45 s |
 
-**Sum: about 2:10 with the short walks between (petals, a warm floor, a sleeper to step round). That is thin.** If a quick player comes in under 2:00, I add trees to part 3, never waiting.
+**This sum was wrong: 18 trees were 1:04 by a sure thumb.** So (the lead's yes, 12-26) more trees, never waiting, and three walks, each with one thing in it:
+1. **At the foot, 9-6's hunters asleep:** whoever lies is a step; the last ledge there is out of any jump's reach but from a sleeper's back.
+2. **Before the mouth, one asleep on a tree's tip,** holding it down. He steps up beside it, it stirs, it rolls off, and the tree throws him: the one throw that is not his.
+3. **To the smoke table, the one of smoke goes ahead,** up and down the same steps, and never looks round. Who touches nothing at the table gets to sit on the small chair, and it sits down too (the lead, 12-26).
+The last mouth: dark, then a light further in: 9-8's lantern.
 
 ## What each lesson becomes the second time
 - **"Wait for the wind" → not for the first one.** After the cough he breathes short, short, long. A short breath gives too little, and it shows before he lets go. The ear has it first: *hff, hff, HAAAA.*

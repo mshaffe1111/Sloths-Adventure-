@@ -62,3 +62,22 @@ Commit 4a2e080724e9512629c4a42041aa7683df252058. The pull 75 px, less near an ed
 # The whole level laid (work in progress, on the page's switch: "The whole level")
 
 Eighteen trees, five flags, the first half by itself (lowerTrees). A sure hand: **64 s**, not the 2:10 the plan had added up. Child 111 and 120 s, late 101 s, the one that never stops 221 and 239 s. Runs: three-thumbs-whole.txt.
+
+# The whole level: 28 trees, three walks (Sat 12-26)
+
+Commit 8e19f94645bf45e1c919e79343c1e987a2ef7d0c on main b1670be5f, on the page's switch: "The whole level". Runs: three-thumbs-whole-12-26.txt; pictures: whole-upright.jpg, whole-sideways.jpg. The thumbs are programs; nobody has played this build by hand.
+
+| Thumb | upright | sideways |
+|---|---|---|
+| sure (knows each bend; 4 % off), walks with one thumb | 124 s | 124 s |
+| a child's (15 % off), one thumb | 183 s, 15 misses | 194 s, 18 misses |
+| a child's, Easy | 175 s | 166 s |
+| late | 151 s | 151 s |
+| never stops (an earlier build of today, before the lead's three points) | 402 s | 352 s |
+
+- **24 trees were 105 to 109 s**, so there are 28. No pull is held still longer than 3.8 s by the sure thumb (the limit is 4), after the pauses in the breath were cut by 0.15 s. The six trees on the page's start have those shorter pauses too.
+- He is 49 px or more upright and 45 or more sideways at every throw, and whole in the picture at every look.
+- **The lead's three (12-26):** (1) after two misses Dot says the cure of the last one, on every tree: let go too soon "Hold on tight... then it breathes." ("Wait... it breathes." on the first windy ones), flown over "Not so far..." (my draft). The fault: a miss that sets him a tree back wiped out why he had missed. (2) Who touches nothing at the smoke table sits down on the small chair, and the one of smoke takes the big one; the table stands; any touch takes him back up. His pose there is his crouch: a sitting picture comes with the paint. (3) The next tree's leaves are in the picture before he pulls: the camera goes ahead once his landing is certain. The two farthest kinds lose 4 px of leaf at the top. On the tree with the view over the day it holds only once that look is over.
+- **Changed outside 9-7's own files:** a frame may ask the camera to climb faster than 11 px a frame (`step`, engine.ts two lines, stagePiece.types.ts, cameraFollow.ts). Nothing else asks for it.
+
+**CHECKED:** tsc 0; generality PASS; 478 tests of the trees, sounds, cameras and bosses pass; the page's smoke OK. **NOT RUN:** the full suite, drawcheck, clipcheck, paintcheck, the bots, the level check.
