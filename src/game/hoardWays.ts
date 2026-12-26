@@ -5,29 +5,31 @@
  */
 import type { ThingKind } from './twoHands.ts';
 
-export interface Place { name: string; x0: number; x1: number; top: number; floor: number }
+export interface Place { name: string; x0: number; x1: number; top: number; floor: number; /** what he puts down here does not stay: it is rolled out to that place */ sheds?: number }
 /** from place to place (by their place in the list); `needs`: this in a hand; `open`: this door open; `vine`; `off`: over an edge, so a thing falls there too when he puts it down at it. `at`: x where he sets out, for the hands */
-export interface Way { from: number; to: number; needs?: ThingKind; open?: number; vine?: true; off?: true; at: number }
+export interface Way { from: number; to: number; needs?: ThingKind; open?: number; /** by a rope that hangs there once it was let down */ rope?: number; /** who comes this way lets that rope down, for good */ makes?: number; vine?: true; off?: true; at: number }
 export interface HoardMap { places: readonly Place[]; ways: readonly Way[]; /** the place the level ends in */ end: number }
 
 /** where a thing is: in his hand (HAND), in shape k (IN + k), or in a place */
 export const HAND = -1, IN = 100;
-export interface State { him: number; at: number[]; /** what he holds, the older first */ held: number[] }
+export interface State { him: number; at: number[]; /** what he holds, the older first */ held: number[]; /** the ropes that hang, a bit each */ made?: number }
 export type Move = { do: 'take' | 'put' | 'fit' | 'out'; thing: number; shape?: number } | { do: 'go'; way: Way };
 interface Laid { things: ReadonlyArray<{ kind: ThingKind }>; shapes: ReadonlyArray<{ kind: ThingKind; x: number; floor: number }>; doors: ReadonlyArray<{ by: readonly number[] }> }
 
 export const placeOf = (m: HoardMap, x: number, y: number): number => m.places.findIndex((p) => x >= p.x0 && x < p.x1 && y > p.top && y <= p.floor + 14);
-const keyOf = (s: State) => `${s.him}|${s.at.join()}|${s.held.join()}`;
+const keyOf = (s: State) => `${s.him}|${s.at.join()}|${s.held.join()}|${s.made ?? 0}`;
 
 export function* movesFrom(r: Laid, m: HoardMap, s: State): Generator<[Move, State]> {
-  const open = (d: number) => r.doors[d].by.every((k) => s.at.includes(IN + k)), set = (i: number, to: number, held: number[], him = s.him): State => ({ him, at: s.at.map((q, n) => (n === i ? to : q)), held });
+  const open = (d: number) => r.doors[d].by.every((k) => s.at.includes(IN + k)), set = (i: number, to: number, held: number[], him = s.him, made = s.made ?? 0): State => ({ him, made, at: s.at.map((q, n) => (n === i ? to : q)), held });
   for (const way of m.ways) {
-    if (way.from !== s.him || (way.open !== undefined && !open(way.open)) || (way.needs && !s.held.some((i) => r.things[i].kind === way.needs))) continue;
-    if (way.vine && s.held.length > 1) { const [old, ...rest] = s.held, low = m.places[way.to].floor > m.places[way.from].floor ? way.to : way.from; yield [{ do: 'go', way }, set(old, low, rest, way.to)]; } else yield [{ do: 'go', way }, { ...s, him: way.to }];
+    const made = (s.made ?? 0) | (way.makes === undefined ? 0 : 1 << way.makes);
+    if (way.from !== s.him || (way.rope !== undefined && !((s.made ?? 0) & (1 << way.rope))) || (way.open !== undefined && !open(way.open)) || (way.needs && !s.held.some((i) => r.things[i].kind === way.needs))) continue;
+    if (way.vine && s.held.length > 1) { const [old, ...rest] = s.held, low = m.places[way.to].floor > m.places[way.from].floor ? way.to : way.from; yield [{ do: 'go', way }, set(old, low, rest, way.to, made)]; } else yield [{ do: 'go', way }, { ...s, him: way.to, made }];
   }
   for (let i = 0; i < r.things.length; i++) {
     if (s.at[i] === s.him && s.held.length < 2) yield [{ do: 'take', thing: i }, set(i, HAND, [...s.held, i])];
-    if (s.at[i] === HAND) yield [{ do: 'put', thing: i }, set(i, s.him, s.held.filter((q) => q !== i))];
+    // (a tap puts down what he took last, never the other)
+    if (s.held.at(-1) === i) yield [{ do: 'put', thing: i }, set(i, m.places[s.him].sheds ?? s.him, s.held.filter((q) => q !== i))];
     for (let k = 0; k < r.shapes.length; k++) {
       if (placeOf(m, r.shapes[k].x, r.shapes[k].floor) !== s.him) continue;
       if (s.at[i] === HAND && r.shapes[k].kind === r.things[i].kind && !s.at.includes(IN + k)) yield [{ do: 'fit', thing: i, shape: k }, set(i, IN + k, s.held.filter((q) => q !== i))];

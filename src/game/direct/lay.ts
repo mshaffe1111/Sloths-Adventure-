@@ -1336,7 +1336,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const lunch: LunchRow[] = [], sitters: SitRow[] = [], naps: NapRow[] = []; // (ENG-W6BASKET)
   const theV: VRow[] = []; // (ENG-W6A)
   let slide: SlideRow | undefined; // (ENG-W5D)
-  let hoard: { row: HoardRow; doors: number[] } | undefined; // (ENG-W5D)
+  let hoard: { row: HoardRow; doors: number[]; ropes?: number[] } | undefined; // (ENG-W5D)
   let behind: { row: BehindRow; gates: number[] } | undefined; // (ENG-W5D)
   let fight: Beat['fight'];
   let nightTree: NightTreeLaid | undefined; // (ENG-W6LIGHTS)
@@ -1854,7 +1854,9 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       const bad = hoardFaults(b.hoard);
       if (hoard) bad.push('two hoards: one on a level');
       if (bad.length) throw new Error(`direct level ${config.id}: a thing in each hand: ${bad.join('; ')}`);
-      hoard = { row: b.hoard, doors: [] };
+      hoard = { row: b.hoard, doors: [], ropes: [] };
+      // (rolled up: their climbs are not there till he lets them down)
+      for (const r of b.hoard.ropes ?? []) { const id = vines.length + 1; hoard.ropes!.push(id); vines.push({ id, x: r.x, topY: r.top, bottomY: r.bottom, swaySpeed: 0, swayPhase: 0, vineType: 'tree_climb', rope: true, off: true } as Vine); }
     }
     if (b.behind) {
       const bad = behindFaults(b.behind);
@@ -2480,7 +2482,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(fireflies.length ? { fireflies } : {}), // (ENG-W6LIGHTS)
     ...(dugs.length ? { dug: dugs } : {}), // (ENG-W6LIGHTS)
     ...(slideLinks.length ? { links: slideLinks } : {}), // (ENG-W5D)
-    ...(behind ? { behind } : {}), ...(behind?.row.gates.some((g) => g.out) ? { quietDoor: true as const } : {}), /* (nobody says a word there) */ ...(hoard ? { hoard } : {}), ...(copies ? { copies } : {}), ...(fight ? { fight } : {}), ...(L.room ? { room: L.room } : {}), // (ENG-W7DIG)
+    ...(behind ? { behind } : {}), ...(behind?.row.gates.some((g) => g.out) ? { quietDoor: true as const } : {}), /* (nobody says a word there) */ ...(hoard ? { hoard, quietDoor: true as const } : {}), ...(copies ? { copies } : {}), ...(fight ? { fight } : {}), ...(L.room ? { room: L.room } : {}), // (ENG-W7DIG)
     ...(L.hours ? { hours: L.hours } : {}), // (ENG-LIGHT)
     ...(L.hourOut ? { hourOut: L.hourOut } : {}), // (SCOUT-W6)
     ...(L.dotAway ? { dotAway: true as const } : {}), // (ENG-W6LIGHTS)

@@ -18,7 +18,7 @@ export function hand99(e, _way, who, seed) {
     if ((p.grounded && (ask -= 1 / 30) <= 0) || !plan) { const n = it.plan(him); if (n) plan = n; ask = 0.2; }
     const w = plan?.[0];
     // (on a vine with nothing thought out yet: down it)
-    if (!w) { if (plan) out.right = true; else if (p.climbing) out.down = true; return out; }
+    if (!w) { const h = q.row.hot; if (h && p.x > h.x0 - 30 && p.x < h.x1 + 30) out[p.x > (h.x0 + h.x1) / 2 ? 'right' : 'left'] = true; else if (plan) out.right = true; else if (p.climbing) out.down = true; return out; }
     const name = w.do === 'go' ? `to ${m.places[w.way.to].name}` : `${w.do} the ${it.things[w.thing].kind}`;
     if (name !== last) { last = name; done++; wait = slow; up = false; return out; }
     const go = (x, near) => { if (Math.abs(p.x - x) <= near && p.grounded && Math.abs(p.vx) < 30) return true; if (Math.abs(p.x - x) > near) out[p.x < x ? 'right' : 'left'] = true; return false; };
@@ -40,8 +40,9 @@ export function hand99(e, _way, who, seed) {
       go(x, 8); ask = Math.min(ask, 0.05); return out;
     }
     const t = it.things[w.thing];
-    if (w.do === 'take') { if (!t.free) { out[p.x < 600 || p.x > t.x ? 'right' : 'left'] = true; return out; } go(t.x, 4); return out; }
-    if (w.do === 'put') { out.tap = true; wait = 0.3 + slow; plan = null; return out; }
+    if (w.do === 'take') { if (!t.free) { const c = m.places[it.state(him)?.him ?? 0]; out[c.x1 - t.x > 90 && (t.x - c.x0 < 90 || p.x > t.x) ? 'right' : 'left'] = true; return out; } go(t.x, 4); return out; }
+    // (beside a filled shape a tap takes that thing out: a step away first)
+    if (w.do === 'put') { const k = q.row.shapes.findIndex((h, i) => Math.abs(h.x - p.x) < 76 && Math.abs(h.floor - p.y) < 40 && (it.filled(i) >= 0 || h.kind === t.kind)); if (k >= 0) { out[m.places[it.state(him)?.him ?? 0].x0 < q.row.shapes[k].x - 130 ? 'left' : p.x < q.row.shapes[k].x ? 'left' : 'right'] = true; return out; } out.tap = true; wait = 0.3 + slow; plan = null; return out; }
     if (go(q.row.shapes[w.shape].x, 22)) { out.tap = true; wait = 0.3 + slow; plan = null; }
     return out;
   };

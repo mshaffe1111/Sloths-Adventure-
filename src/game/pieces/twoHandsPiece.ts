@@ -8,7 +8,7 @@ import { HoardTools, type ToolEvent } from '../hoardTools.ts';
 import { drawHeroSprite } from '../heroSprite.ts';
 import { glowCopies, glowScaleNow, pickGlow } from '../glow.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
-import type { Platform } from '../types.ts';
+import type { Platform, Vine } from '../types.ts';
 
 const C = { iron: '#17171c', bar: '#c3c3cf', dust: '#8d8a86', hole: '#3a3a42', lid: '#b9bcc9', stick: '#a58f78', sock: '#d9d2c4', rim: '#26262c', lit: '#fff6dc', cord: '#17171c' };
 
@@ -44,9 +44,13 @@ export class TwoHandsPiece implements StagePiece {
   /** the way he last went, for the hand on a vine */
   private open = 0;
   private stirs = -1;
+  /** since each rope was let down (s) */
+  private readonly fell: Array<number | undefined> = [];
+  /** since somebody has moved into the sock in the wall (s) */
+  private lives = 0;
   readonly told: Array<{ t: number; what: string; n?: number }> = [];
 
-  constructor(readonly row: HoardRow, private readonly ids: readonly number[], private readonly floors: readonly Platform[]) {
+  constructor(readonly row: HoardRow, private readonly ids: readonly number[], private readonly floors: readonly Platform[], private readonly ropes: readonly Vine[] = []) {
     // (loose boards over a shaft let a thing through, not him)
     const own = new Set(ids);
     const under = (x: number, y: number) => floors.reduce((a, q) => (own.has(q.id) || q.broken || q.height <= 16 || x < q.x || x > q.x + q.width || q.y < y || q.y >= a ? a : q.y), Infinity);
@@ -62,7 +66,8 @@ export class TwoHandsPiece implements StagePiece {
   }
   private him(host: PieceHost) { const p = host.player; return { x: p.x, y: p.y, facing: p.facing, climbing: !!p.climbing }; }
   private tell(e: HandsEvent) {
-    this.told.push({ t: this.it.t, what: e.what, n: 'thing' in e ? e.thing : e.door });
+    this.told.push({ t: this.it.t, what: e.what, n: 'thing' in e ? e.thing : 'rope' in e ? e.rope : e.door });
+    if (e.what === 'rope') { this.ropes[e.rope].off = false; this.fell[e.rope] = 0; sound.playPuzzle('drop'); return; }
     if (e.what === 'takes' || e.what === 'out') sound.playPuzzle('pick');
     else if (e.what === 'puts' || e.what === 'throws') { this.open = 0.35; sound.playPuzzle('throw'); }
     else if (e.what === 'lands') sound.playPuzzle('drop');
@@ -72,7 +77,7 @@ export class TwoHandsPiece implements StagePiece {
     else sound.playPuzzle('gate');
   }
   tap(host: PieceHost): boolean {
-    const e = this.it.tap(this.him(host));
+    const e = this.it.tap(this.him(host), this.tools.worn ? 'sock' : undefined);
     if (!e) return false;
     e.forEach((q) => this.tell(q));
     return true;
@@ -81,7 +86,10 @@ export class TwoHandsPiece implements StagePiece {
     if (!this.plats.length || !host.platforms.includes(this.plats[0])) this.plats = this.ids.map((id) => host.platforms.find((q) => q.id === id)!);
     this.open = Math.max(0, this.open - dt);
     this.stirs = this.it.held.length < 2 ? this.it.near(this.him(host)) : -1;
+    for (let k = 0; k < this.fell.length; k++) { const f = this.fell[k]; if (f !== undefined) this.fell[k] = f + dt; }
+    { const h = this.row.hot, k = this.row.shapes.findIndex((s) => s.kind === 'sock'); if (h) host.heat?.()?.hotNow(h.x0, h.x1, h.floor); this.lives = k >= 0 && this.it.filled(k) >= 0 && (this.lives > 0 || Math.abs(host.player.x - this.row.shapes[k].x) > 120) ? this.lives + dt : 0; }
     for (let k = 0; k < this.glow.length; k++) this.glow[k] = Math.max(0, this.glow[k] - dt * 1.4);
+    { const h = this.row.hot, x = host.player.x; if (h) this.it.hotSide = this.tools.side || (x < (h.x0 + h.x1) / 2 ? -1 : 1); }
     for (const e of this.it.step(dt, this.him(host))) this.tell(e);
     this.work(dt, host);
     const p = host.player, B = this.row.sees;
@@ -101,7 +109,7 @@ export class TwoHandsPiece implements StagePiece {
     ev.length = 0;
     this.hopT += dt; this.clangT += dt;
     const does = T.step(dt, { x: p.x, y: p.y, vx: p.vx, vy: p.vy, facing: p.facing, grounded: p.grounded, climbing: !!p.climbing, steer: host.steer ?? 0, flick: !!host.flick }, !!H?.isHot(p.x, p.y), ev);
-    if (T.worn) H?.coolHim();
+    if (T.worn || T.sits > 0 || T.trots) H?.coolHim();
     this.limp0 = !!does.limp;
     if (does.vy !== undefined) { if (does.vy < p.vy) host.toss?.(-does.vy, does.vx); else p.vy = does.vy; } else if (does.vx !== undefined) p.vx = does.vx;
     for (const e of ev) {
@@ -110,11 +118,15 @@ export class TwoHandsPiece implements StagePiece {
       else if (e === 'sockHops') { this.hopT = 0; sound.playStep(); }
       else if (e === 'bounces') { this.hopT = 0; sound.playBounce(); }
       else if (e === 'clang') { this.clangT = 0; sound.playStoneClick(); }
+      else if (e === 'yelps') { sound.playHiss(0); sound.playLand(0.5); }
+      else if (e === 'trots') sound.playStep();
       else if (e === 'bump') sound.playHitImpact(false);
     }
   }
   noLeaf() { return this.tools.noLeaf; }
   stops() { return this.limp0; }
+  /** (sat down on the hot floor, or trotting back: his thumb does nothing, no hop either) */
+  holdsHim() { return this.tools.sits > 0 || this.tools.trots; }
   respawn() { this.tools.reset(); }
   /** in the sock: him from his middle up, and the sock */
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
@@ -168,6 +180,16 @@ export class TwoHandsPiece implements StagePiece {
       if (inIt >= 0) this.at(ctx, s.kind, s.x, s.floor - 11, { turn: this.stirs === k ? Math.sin(it.t * 11) * 0.13 : 0 });
       if (this.glow[k] > 0) { ctx.globalAlpha = this.glow[k]; ctx.strokeStyle = C.lit; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(s.x - 28, s.floor - 58, 56, 58, 7); ctx.stroke(); ctx.globalAlpha = 1; }
     });
+    // the ropes: rolled at the top till he stands there, then down
+    (R.ropes ?? []).forEach((r, k) => {
+      const u = Math.min(1, (this.fell[k] ?? 0) / 0.45), y = r.top + 8 + (r.bottom - r.top - 14) * u;
+      const line = (c: string, w: number) => { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(r.x, r.top + 4); ctx.lineTo(r.x, y); ctx.stroke(); };
+      if (u > 0) { line(C.iron, 8); line(C.stick, 4.5); for (let q = r.top + 34; q < y; q += 34) { ctx.fillStyle = C.iron; ctx.beginPath(); ctx.arc(r.x, q, 6.5, 0, 7); ctx.fill(); ctx.fillStyle = C.stick; ctx.beginPath(); ctx.arc(r.x, q, 4.5, 0, 7); ctx.fill(); } }
+      if (u < 1) { const q = u > 0 ? y : r.top - 10; ctx.strokeStyle = C.iron; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(r.x, q, 9, 0, 7); ctx.stroke(); ctx.strokeStyle = C.stick; ctx.lineWidth = 4.5; ctx.stroke(); }
+    });
+    // SOMEBODY LIVES IN THE SOCK, once it hangs in the wall and he has gone on: two eyes over its rim, and they blink. He comes back for it, and they duck
+    { const k = R.shapes.findIndex((s) => s.kind === 'sock'); if (k >= 0 && this.lives > 0.8) { const s = R.shapes[k], u = Math.min(1, (this.lives - 0.8) * 3), shut = this.lives % 3.1 < 0.13;
+      for (const q of [-7, 3]) { ctx.fillStyle = C.iron; ctx.beginPath(); ctx.arc(s.x + q, s.floor - 50 - 6 * u, 5.5 * u, 0, 7); ctx.fill(); if (!shut) { ctx.fillStyle = C.lit; ctx.beginPath(); ctx.arc(s.x + q, s.floor - 50 - 6 * u, 4 * u, 0, 7); ctx.fill(); ctx.fillStyle = C.iron; ctx.beginPath(); ctx.arc(s.x + q + 1.5, s.floor - 50 - 6 * u, 1.8 * u, 0, 7); ctx.fill(); } } } }
     // the hole a coal comes out of glows till its lid is on; the coals
     for (const c of R.coals ?? []) if (it.filled(c.from) < 0) { const s = R.shapes[c.from]; this.shine(ctx, s.x, s.floor - 26, 42, 0.5 + 0.12 * Math.sin(it.t * 5)); }
     for (const c of this.tools.coals) { this.shine(ctx, c.x, c.y - HANDS2.coal, 34, 0.7); ctx.save(); ctx.translate(c.x, c.y - HANDS2.coal); ctx.rotate(c.turn); ctx.fillStyle = '#3a2a28'; ctx.beginPath(); ctx.arc(0, 0, HANDS2.coal, 0, 7); ctx.fill(); ctx.strokeStyle = '#ff8a3c'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-10, -4); ctx.lineTo(0, 3); ctx.lineTo(9, -5); ctx.moveTo(0, 3); ctx.lineTo(-2, 11); ctx.stroke(); ctx.restore(); }
@@ -187,4 +209,4 @@ export class TwoHandsPiece implements StagePiece {
     });
   }
 }
-export const TWO_HANDS_PIECE: PieceKind = { id: 'twoHands', start: (stage, host) => (stage.hoard ? new TwoHandsPiece(stage.hoard.row, stage.hoard.doors, host.platforms) : null) };
+export const TWO_HANDS_PIECE: PieceKind = { id: 'twoHands', start: (stage, host) => (stage.hoard ? new TwoHandsPiece(stage.hoard.row, stage.hoard.doors, host.platforms, (stage.hoard.ropes ?? []).map((id) => stage.vines.find((v) => v.id === id)!)) : null) };
