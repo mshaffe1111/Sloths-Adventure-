@@ -15,6 +15,7 @@ import { sound } from '../audio.ts';
 import { vibrate } from '../haptics.ts';
 import { trackAtlas } from '../atlasLoader.ts';
 import { inCrust, paintBoulder, paintDrop, paintLava95, paintLedge, paintNub, paintPost, paintStep95, wearCrust } from '../crustPaint.ts';
+import { drawHeroNo, loadHeroNo } from '../heroNo.ts';
 import { BOULDER, FLIP, FlickThumb, FlipStep, FlipWall, FOOT, LIZARD, OUT, type BoulderRun, type FlipPlace, type FlipRow, type FlipSay, type LizardRun } from '../flipStep.ts';
 
 export const RISE = {
@@ -99,7 +100,7 @@ export class FlipPiece implements StagePiece {
     for (const s of says) { this.log.push({ t: host.t, wall: this.k, what: s, at: w.at }); this.say(s, host); }
     const tell = w.row.tell;
     if (!tell || w.tries < tell.after || w.knows || w.whole) this.dot = null; else if (!this.dot) { this.dot = tell.say; host.tip?.('flips:back', tell.say, 6); }
-    const N = w.nope, n = N && w.still ? this.tries(N) : null;
+    const N = w.nope, n = N && w.still ? this.tries(N) : null; this.no = N && n && N.t >= FLIP.nope.tries ? { u: (N.t - FLIP.nope.tries) / FLIP.nope.shakes, f: N.f } : null;
     if (n) this.put(host, w.x + n.x, w.y - n.y, n.y === 0, 0, n.y ? -120 : 0); else this.put(host, w.x, w.y, w.still, w.hop ? (w.hop.x1 - w.hop.x0) / w.hop.T : 0, w.fall ? w.fall.v : w.hop ? (w.hop.t < w.hop.T / 2 ? -200 : 200) : 0);
     if (says.includes('off')) { this.give(host); p.vx = w.facing * 200; return; }
     if (w.at === OUT && w.still) { this.over = 0; host.show(); return; }
@@ -133,6 +134,9 @@ export class FlipPiece implements StagePiece {
     host.show(); sound.playCrumble();
     return true;
   }
+  /** he shakes his head (heroNo.ts): how far through it, and the way he looks */
+  private no: { u: number; f: 1 | -1 } | null = null;
+  drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean { const q = this.no; return !!q && this.on && q.u < 1 && drawHeroNo(ctx, host.player.x, host.player.y, q.f, q.u); }
   /** a hop he cannot make: out he goes, a little, and back; then he shakes his head */
   private tries(n: NonNullable<FlipWall['nope']>): { x: number; y: number } {
     const u = n.t / FLIP.nope.tries, w = this.wall;
@@ -432,4 +436,4 @@ function drawLizard(ctx: CanvasRenderingContext2D, l: LizardRun, hisX: number, t
   ctx.drawImage(img, f[0], f[1], f[2], f[3], -f[4], -f[5], f[2], f[3]);
   ctx.restore();
 }
-export const FLIP_PIECE: PieceKind = { id: 'flip', start: (stage: GeneratedStage, host) => (stage.flips?.length ? (wearCrust(!stage.gray), new FlipPiece(stage.flips, host.easy)) : null) };
+export const FLIP_PIECE: PieceKind = { id: 'flip', start: (stage: GeneratedStage, host) => (stage.flips?.length ? (wearCrust(!stage.gray), loadHeroNo(), new FlipPiece(stage.flips, host.easy)) : null) };
