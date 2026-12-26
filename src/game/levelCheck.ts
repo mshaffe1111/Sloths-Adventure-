@@ -1762,7 +1762,8 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     //  at the end: a stage whose last leg runs LEFT (config.travel 'left', gen2 legs) has its shrine at its left end, ENG-27)
     const ahead = cfg.travel === 'left' ? -1 : 1;
     // (ENG-W6MUD: a stage that goes UP has no wall at its shrine, stageModes.ts `up`: he goes on both sides of it, whatever its goal)
-    const noWall = cfg.travel === 'up';
+    //  Nor has one that goes nowhere (`stay`: 7-9, 8-7, 8-8), the same bounds in stageModes.ts: 8-7's petals lie all along its foot. realPlay.test.ts holds this to the engine's own walls
+    const noWall = cfg.travel === 'up' || cfg.travel === 'stay';
     if (cfg.objectiveType !== 'ascent' && !noWall && stage.exitTotemX > 0 && (c.x - stage.exitTotemX) * ahead > PAST_SHRINE) errors.push(`${c.type} #${c.id} lies past the shrine, where he cannot go`);
     // (ENG-W6MUD: in the open where it is laid, not at the top of the water it is fetched from)
     const at = asLaid(c);
