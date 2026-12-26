@@ -3,6 +3,22 @@
 Design: SCOUT-W7's (`t-w7-scout`, w7-4-two-heads). Data: `src/game/direct/level74.ts`. Page: `python3 tools/testlink/build.py --toy way`; in the real game: `?fixture=level74`.
 Pictures: `real-game-upright.jpg`, `real-game-sideways.jpg` (the real game, a late hand by touch, from the first head to the door).
 
+## Speed, the seven spots and the vine (12-24)
+
+| whole level beside 4-3, `walk7.mjs` (ENG-LIGHT), late hand, gray on | upright | sideways |
+|---|---|---|
+| 1108e965c (ENG-LIGHT's number) | 1.36 | not walked |
+| with ENG-LIGHT's ca020147f | 1.26 | |
+| and the world through the plain filter | 1.18 | |
+| and the slide's dark edges laid into its light, every wall one piece (003b47bdb) | **1.15** | **0.92** |
+
+Bar 1.2. By place, upright: the slide 32 to 33 ms for 4-3's 23.5, the tower 23 to 28, the last look 37. The picture, gray OFF, finest filter against plain: at most 0.16 % of px differ by more than 8 of 255 where the plain one is used; Pokey keeps the finest. The slide against the old way: under 1 %.
+**Not hidden in this number:** World 7's painted ground and backdrop are drawn under the gray, about 14 ms a frame in the tower. They are left in. Measure again when the paint is on.
+Lock against 1108e965c, 8 layouts, both settings: 102 of 102 the same. Draw check: pass.
+
+**Seven "walk-under slots" (ENG-W6A's level check):** each was the seam between two blocks of one wall, with stone on it: nobody can stand there. Every wall is one piece now: 7 and 7 before, OK and OK after.
+**The first vine** ran through the loose stones that stop the first floor's end; it hangs beside them (x 5838).
+
 ## The lead's playthrough of e38068ff39: two finds (12-23, 11:38 PM ET)
 
 **1. Upright he never got out of the bottom.** The lead's run itself (seed 5) got out here both ways up, so it hangs on timing. With every touch coming up to 0.3 s late it stood still here too, CHECKED step by step: the thumb of the test script lay on the glass, thought it was steering, the game had no direction from it, and it never moved again. The low palm was held out all that time. That this is what happened to the lead is LIKELY, not proven: their log was not seen. Cure: after half a second of no answer the script lifts the thumb and puts it down afresh (level74play.mjs).
@@ -13,7 +29,9 @@ NOT done as asked: the palm stays where it is, in the middle left; it does not c
 
 Bottom floor by touch in the real game, touches late by up to 0, 0.15 and 0.3 s: out, both ways up. Up to 0.5 s late: upright out in 78 s, sideways not out in 80 s (the script's jumps miss at that lag). One run (0.3 s, seed 5) died here for lack of memory and was not repeated.
 
-**Not run on this version:** the whole level by touch, the draw check, the whole suite, clip and paint checks.
+**The whole level by touch on this version (1108e965c, the lead's seed 5, late, flick, Normal):** out both ways up, 224 s upright, 232 s sideways, 0 hearts, 0 page errors. Draw check: pass. **Not run on it:** the whole suite, clip and paint checks.
+
+**Next, not taken yet:** ENG-LIGHT's ca020147f (`lean: true`): his slide 32 -> 25 ms a frame upright, 40 -> 28 sideways; the whole level still 1.33 over the 1.2 bar upright.
 
 ## Slow players on floor 18 (ENG-BOTS2's find, 12-23)
 

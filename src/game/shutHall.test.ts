@@ -17,11 +17,13 @@ const open = (s: 'normal' | 'easy' = 'normal') => {
   return { r, halls: of('dugHall') as unknown as DugHallPiece[], pics: of('picture')[0] as unknown as PicturePiece, flag: () => (r.e as unknown as { checkpoint: { x: number } | null }).checkpoint };
 };
 
-test('right held and nothing else, from the first step: it takes him to the wall behind the picture and into it, at its own flag; so from the flag before each of the three', () => {
+test('right held and nothing else, but for one hop over the lintel that lies in the empty hall, from the first step: it takes him to the wall behind the picture and into it, at its own flag; so from the flag before each of the three', () => {
   for (const s of ['normal', 'easy'] as const) for (const k of [0, 1, 2]) {
     const { r, halls, pics, flag } = open(s), h = halls[k].hall;
     if (k) r.stand(h.x0 - 200, h.y);
-    let f = 0; for (; f < 12 * 30 && !pics.run; f++) r.frame({ right: true });
+    // (the lintel, level76.ts S76.fallen: he comes to a stand at it)
+    let f = 0, hops = 0; for (; f < 12 * 30 && !pics.run; f++) { const hop = !k && f > 10 && r.p.grounded && r.p.vx < 1 && r.p.x < h.x0 - 300; if (hop) hops++; r.frame({ right: true, press: hop, jump: hop }); }
+    assert.equal(hops, k ? 0 : 1);
     assert.ok(pics.run, `${s}, picture ${k + 1}: he is in it (${(r.p.x - h.x0).toFixed(0)} px into the hall)`);
     assert.ok(r.p.x < h.x0 + SHUT.at && r.p.x > h.x0); assert.equal(pics.runs.at(-1)!.wall, k);
     assert.ok(Math.abs(flag()!.x - (h.x0 - 90)) < 60, `his flag is the one before it (${flag()?.x}, ${h.x0 - 90})`);

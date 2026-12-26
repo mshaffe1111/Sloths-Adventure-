@@ -38,17 +38,19 @@ const MID: Record<number, string> = {
 
 const GRUNT = say('Gruntlewick');
 const SQ = say('Squirrel');
+/** the whole of a picture, its small ones too: no nearer to whoever speaks */
+const WIDE_ALL = { zoom: 1, focusX: 0.5 };
 
 const W1 = chapter({ name: C1, w: 1, m: 'day', cue: 'journey', i: 0.4, base: { particles: 'petals' } }, [
   // ART HOOK: the squirrel family under the old vine, and their sign THE SLOTH (reference/ART-TO-GET.md)
   N('The squirrels who lived under the old vine had put up a sign years ago, the day Pokey sat on that vine for two days without moving. It still said THE SLOTH, with an arrow pointing up.',
-    'P:walk@.3', { p: pan(1.1, 0.3, 0.5, 1.2, 0.45, 0.58, 8) }),
-  N('They\'d been watching him leave for two days now. He was almost out of sight.', 'P:walk@.42', { sting: 'laugh' }),
-  SQ('Hey! Sloth! Where are you going?', 'P:idle@.42', { cue: 'comedy', i: 0.4 }),
-  P('North.', 'P:talk@.42'),
-  SQ('North! At that speed? See you next year!', 'P:idle@.42'),
-  N('Somewhere behind the squirrel, a lot of smaller squirrels laughed.', 'P:idle@.42', { sting: 'laugh' }),
-  P('I\'ll write.', 'P:walk@.42', { cue: 'journey', i: 0.4 }),
+    'SG@.3*.85 SQ:laughing@.54*.9 P:walk@.78', { p: WIDE_ALL }),
+  N('They\'d been watching him leave for two days now. He was almost out of sight.', 'SG@.3*.85 SQ:shocked@.54*.9 P:walk@.8', { sting: 'laugh', p: WIDE_ALL }),
+  SQ('Hey! Sloth! Where are you going?', 'SG@.3*.85 SQ:shocked@.54*.9 P:idle@.8<', { cue: 'comedy', i: 0.4, p: WIDE_ALL }),
+  P('North.', 'SG@.3*.85 SQ:shocked@.54*.9 P:talk@.8<', { p: WIDE_ALL }),
+  SQ('North! At that speed? See you next year!', 'SG@.3*.85 SQ:laughing@.54*.9 P:idle@.8<', { p: WIDE_ALL }),
+  N('Somewhere behind the squirrel, a lot of smaller squirrels laughed.', 'SQ:kids@.28*.95 SQ:laughing@.56*.9 P:idle@.78<', { sting: 'laugh', p: WIDE_ALL }),
+  P('I\'ll write.', 'SQ:kids@.28*.95 SQ:laughing@.56*.9 P:walk@.8', { cue: 'journey', i: 0.4, p: WIDE_ALL }),
   N('The first petal was stuck to the bark of a kapok tree, pressed flat, at about the height of someone being marched past. Pokey peeled it off with one claw and held it like it might wake up.',
     'P:idle@.3', { p: pan(1.1, 0.4, 0.5, 1.25, 0.5, 0.58, 8) }),
   P('She pressed it flat. With a soldier on each arm.', 'P:talk@.3', { cue: 'tender', i: 0.4 }),
@@ -84,7 +86,7 @@ const W1_MID = chapter({ name: MID[1], w: 1, m: 'day', cue: 'tender', i: 0.35, b
   D('I\'ve got another one. I was saving it. You looked like you needed it.', 'P:tired@.3 D@.62^.4'),
   D('"Pokey. I\'m fine. I have a window, a chair, a blanket that smells like mothballs, and a lieutenant who says sorry every time he brings the oatmeal. Everyone is very polite. I am fine. Love, M."',
     'P:happy@.3 D@.62^.4', { cue: 'tender', i: 0.4 }),
-  N('Far away, in a tower, a sloth sat up straight at a desk by a window. She had been sitting that way for an hour.', 'MS:wait@.5', { w: 10, m: 'dusk', cue: 'tender', i: 0.35, p: { particles: 'none', zoom: 1.35, focusX: 0.5 } }),
+  N('Far away, in a tower, a sloth sat up straight at a desk by a window. She had been sitting that way for an hour.', 'MS:write@.41*.8%', { w: 10, m: 'dusk', cue: 'tender', i: 0.35, p: { plate: 'cell', plateX: 0.63, particles: 'none', zoom: 1, focusX: 0.5 } }),
   P('Let me see it.', 'P:talk@.3 D@.62^.4', { w: 1, m: 'day', p: { particles: 'petals' } }),
   N('He ran a claw under the writing. The words sat on the line, evenly, from one edge of the paper to the other.', 'P:think@.3 D@.62^.4'),
   P('She falls off the end of the line. Always. She runs out of room and writes the last word on top.', 'P:worried@.3 D@.62^.4', { cue: 'sorrow', i: 0.3 }),
@@ -202,7 +204,7 @@ const W5 = chapter({ name: C5, w: 5, m: 'day', cue: 'comedy', i: 0.4, base: { pa
   N('The Orchid Sanctuary was the loveliest place on the whole road, and Pokey was counting the insides of his own eyelids.', 'P:tired@.3', { cue: 'bloom', i: 0.4, p: pan(1.05, 0.2, 0.5, 1.25, 0.7, 0.55, 9) }),
   N('It was barely afternoon, and the orchids were already closing, a few at a time.', 'P:worried@.3', { cue: 'dread', i: 0.3 }),
   N('On the trunk of the first tree, someone had carved a message with something small and sharp. The letters were shaky, as if they\'d been cut in a hurry. POKEY. DON\'T SIT. M.',
-    'P:surprised@.3 D@.62^.4', { cue: 'meeca', i: 0.4, sting: 'bloom', p: { zoom: 1.5, focusX: 0.4 } }),
+    'CV@.7 P:surprised@.26 D@.44^.36', { cue: 'meeca', i: 0.4, sting: 'bloom', p: WIDE_ALL }),
   P('She got away from them.', 'PF:happy+worried@.4', { cue: 'tender', i: 0.4 }),
   D('She what? No. I followed that column the whole way up. She walked the whole way, Pokey, I watched her—', 'P:surprised@.3 D:yelp@.62^.4'),
   N('Dot stopped and looked at the letters again.', 'P:idle@.3 D@.62^.4', { cue: 'hush', i: 0.2 }),
@@ -284,13 +286,15 @@ const W7 = chapter({ name: C7, w: 7, m: 'dusk', cue: 'reveal', i: 0.3, base: { p
   N('An eleventh chair stood a little apart from the ring, plain, with no carving at all. Dry leaves lay on the seat. In the middle was a deep dent, worn by someone who\'d sat there often, and then stopped.',
     '=', { cue: 'dread', i: 0.35 }),
   P('Ten, and him.', 'P:talk@.3 FL@.385^.44*.8>', { cue: 'sorrow', i: 0.3 }),
-  N('From the shadows, something very large began to speak. It took four minutes to say good morning.', 'P:idle@.3 B7~@.84< FL@.385^.44*.8>', { cue: 'comedy', i: 0.4, sting: 'laugh' }),
+  N('From the shadows, something very large said, "Goo..." and stopped to rest.', 'P:idle@.3 B7~@.8*1.25< FL@.385^.44*.8>', { cue: 'comedy', i: 0.4, sting: 'laugh' }),
 ]);
 
+const STONE = 'ST@.64', UP = { 1: { seq: [{ at: 0, frame: 'look_up' }] } };
 const W7_MID = chapter({ name: MID[7], w: 7, m: 'dusk', cue: 'sorrow', i: 0.3, base: { particles: 'sparkles' } }, [
-  P('Excuse me. Do you know the way up?', 'P:talk@.3 FL@.385^.44*.8>', { cue: 'comedy', i: 0.3 }),
-  N('The statue said nothing.', 'P:idle@.3 FL@.385^.44*.8>'),
-  P('Thanks for not interrupting.', 'P:happy@.3 FL@.385^.44*.8>', { sting: 'laugh' }),
+  // (he looks up at it, and it is the same stone in the same place till he goes on)
+  P('Excuse me. Do you know the way up?', `${STONE} P@.26 FL@.4^.44*.8>`, { cue: 'comedy', i: 0.3, x: UP }),
+  N('The statue said nothing.', `${STONE} P@.26 FL@.4^.44*.8>`, { x: UP }),
+  P('Thanks for not interrupting.', `${STONE} P:happy@.26 FL@.4^.44*.8>`, { sting: 'laugh' }),
   N('Further in, he stopped to listen to the quiet.', 'P:tired@.3 FL@.385^.44*.8>', { cue: 'sorrow', i: 0.3 }),
   P('Dot would say this place is older than the river, and she\'d have a number. She\'d have it written down.', 'P:talk@.3 FL@.385^.44*.8>', { cue: 'tender', i: 0.3 }),
   N('He left a gap after it, for the answer. Flicker didn\'t fill it.', 'P:tired@.3 FL@.385^.44*.8>'),
@@ -423,7 +427,7 @@ const W10 = chapter({ name: C10, w: 10, m: 'storm', cue: 'dread', i: 0.4, base: 
 const W10_MID = chapter({ name: MID[10], w: 10, m: 'storm', cue: 'sorrow', i: 0.3, base: { particles: 'rain' } }, [
   N('Halfway up the mountain, the thunder stopped for a while. In the gap, from far above, Pokey heard something that wasn\'t thunder.', 'P:tired@.3 FL@.385^.44*.8>', { cue: 'hush', i: 0.15, p: pan(1.1, 0.3, 0.6, 1.3, 0.5, 0.3, 8) }),
   N('It was a voice, singing softly, and the tune was one he knew.', 'PF:surprised@.4', { cue: 'meeca', i: 0.4, sting: 'bloom' }),
-  N('At a barred window at the top of the mountain, Meeca was singing with her eyes closed and her back straight. She had sung it every night since they brought her up.', 'MF:drowsy+weary@.5', { cue: 'meeca', i: 0.5 }),
+  N('At a window at the top of the mountain, Meeca was singing with her eyes closed. She had sung it every night since they brought her up.', 'MS:sing_heart@.66*.9%', { cue: 'meeca', i: 0.5, p: { plate: 'cell', plateX: 1, particles: 'none', zoom: 1.25, focusX: 0.7 } }),
   P('Meeca.', 'PF:happy@.4', { cue: 'meeca', i: 0.5 }),
   N('He couldn\'t make out the words from this far away. He took the next step, and the next, and found that he was humming. Up on the wall, one collar went dark for a moment, and came on again.', 'P:determined@.3 FL@.385^.44*.8>', { cue: 'resolve', i: 0.6, p: { particles: 'petals' } }),
   // Dot comes back halfway up (STORY-REVIEW-2026-10-27.md item 10): the night before, she asked Flicker not to let her stop halfway

@@ -44,7 +44,7 @@ export class Thumbs {
 export interface ChairPlay { climbs: number; falls: number; wrong: number; /** where he fell from, and what he was after */ fell: string[] }
 class Climber {
   readonly play: ChairPlay = { climbs: 0, falls: 0, wrong: 0, fell: [] };
-  private hop: Hop | null = null; private goal = ''; private readonly done = new Set<number>(); private ask: AskHand | null = null; private wall = -1; private aloft = false; private high = false; /** going down: the lowest chair he has stood on; 0, he has been on them all */ private low = 0; private was: { x: number; y: number };
+  private hop: Hop | null = null; private goal = ''; private readonly done = new Set<number>(); private ask: AskHand | null = null; private wall = -1; private aloft = false; private high = false; /** going down: the lowest chair he has stood on; 0, he has been on them all */ private low = 0; private was: { x: number; y: number }; /** when he was last looked at (the run's clock, s) */ private at = -1;
   constructor(private readonly r: RealPlay, private readonly C: ChairWallPiece, private readonly react: number, private readonly knows: number, private readonly seed: number, private readonly thumbs: Thumbs) { this.was = { x: r.p.x, y: r.p.y }; }
   private mid = (q: Platform) => ({ x: q.x + q.width / 2, y: q.y });
   /** to a place, one goal at a time; a goal he has not reached in three seconds he tries afresh */
@@ -55,8 +55,10 @@ class Climber {
   private fall(from: string) { this.play.falls++; this.play.fell.push(from); }
   private go(): Pad | null {
     const p = this.r.p, on = this.r.standingOn, W = this.C.walls;
-    // (put back at a flag: a fall into water, and all of it from there again)
-    if (Math.hypot(p.x - this.was.x, p.y - this.was.y) > 150) { if (this.hop && this.goal) this.fall(`put back, after ${this.goal}`); this.hop = null; this.goal = ''; this.low = 0; this.high = false; }
+    // (put back at a flag, from one step to the next: a fall into water, and all of it from there again. Where this thumb was not asked for a while another skill's has walked him on:
+    //  that is no fall, and was noted as one 38 times in 7-3, DIRECT-61)
+    const t = (this.r.e as unknown as { gameTime: number }).gameTime, next = t - this.at < 0.12; this.at = t;
+    if (Math.hypot(p.x - this.was.x, p.y - this.was.y) > 150) { if (next && this.hop && this.goal) this.fall(`put back, after ${this.goal}`); this.hop = null; this.goal = ''; this.low = 0; this.high = false; }
     this.was = { x: p.x, y: p.y };
     if (!p.grounded) return this.wall >= 0 && this.ask ? this.ask.pad(p, on) : this.hop?.pad(p) ?? null;
     // (he stands on a chair of one, or by the foot of one that is open and not climbed yet)

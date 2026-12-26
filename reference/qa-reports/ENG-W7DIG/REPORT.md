@@ -8,6 +8,59 @@ A page that opens on the crossing, for Matt: `--toy dig --first cross`, in `dist
 the water. Matt's is built at 7062a1498.
 Walk to the big carving, stand still, and he is in. Thumb anywhere. The "•••" chip holds the pictures, stone or fireflies, sound, and the plays written down.
 
+## World 7's last doors say one sentence (12-24, 6:46 PM): for the release after World 7
+MIND THE STEP. THE FLOOR IS NOT VERY GOOD. READ-1 found three words missing (7-2, 7-5, 7-8: never laid) and two cut upright (7-3, 7-4; 7-6's too). `words/eight-upright.jpg`, `words/eight-sideways.jpg`.
+1. **For the sheet of eight he was put at the door by hand**, and what lights IS and NOT was set off by hand. 7-2, 7-5 and 7-8 were then played from their start to the door on the real page, both ways up, Normal, one seed, no heart lost: the levels' own hands (7-8: the middle bot's thumbs, recorded) through the game's touch calls, the last steps by a finger on the glass (`words/played-to-the-door.jpg`). No real person has played them, and Easy only without a page.
+2. **7-2, upright:** the slab's left edge leaves the picture once he is inside the bird's gate; the word itself stays whole.
+3. 7-1 (MIND), 7-7 (NOT, on its stone figure before the door) and 7-9 stand as they were. 7-9 looked at, both ways up: GOOD. first, then the whole sentence over him, all of it in the picture (`words/good-on-the-brow.jpg`; its ending was run through quickly by hand).
+
+On a gate the sign lies in the place of its top stone (`LIT.lintel`): beside the door an upright phone cuts it, higher up the progress bar or the menu's leaf covers it sideways. What the door calls ("Touch the door!") stands under it; 7-1's sign had hidden it.
+Held by `wordsByDoors.test.ts`. The check for hanging stone (`hang.ts`) now counts a sign on a gate as held by the gate: 7-5's gate stands on a step that floats, as steps may.
+CHECKED on d33fc8187 (after it only this report and stills): levels.test whole, slotcheck (3264 builds, none), paintcheck, thingsee, the draw check (7 levels, both ways), nothing hangs in World 7, 192 tests of these levels, every level played to its door without a page on both settings. The lock against World 7's head 02a120c50: 93 of 100 stages unchanged; 7-1 to 7-6 and 7-8 differ in words, columns and the door's call, no platform.
+
+## 7-6, a fresh push up under his own roof (12-24, 5:18 PM): for the release after World 7, not in d8424dcd8
+READ-1's find: he hangs from his own roof, the thumb has lifted and pushes up again. A slow push was not heard, a quick one let him fall. Now, where that roof leads up, a fresh push, slow or quick, does what the held one does.
+1. **What it takes away:** under such a roof a quick flick straight up no longer lets him go. Down does, the Jump button does, and a leaning flick only when it is fast (READ-1: 50 px over and up in 150 ms, not in 180; on the Pad at any speed). Down is the way off: no tip should count on the lean. Under a roof that leads up nowhere all is as before.
+2. The touch code is not changed: the engine tells the thumb that such a roof is a climb (`roofLeadsUp`, engine.ts onVine).
+CHECKED: a child's finger, Normal seed 3, both ways up, at the door (upright one heart lost on the last floor); pace whole; 193 tests. NOT run: Easy by finger, DIRECT-64's holds, READ-1.
+
+**d8424dcd8, the hash that went to ENG-W6A:** paintcheck, draw check, slotcheck, thingsee pass; the lock against ca0a30f00: 98 of 100 stages unchanged, 7-6 and 7-3 differ (7-3 by ENG-W6MUD's two rows, in the World 7 tree already). DIRECT-64: no dead hold in 2,590, 144 of 144 runs at the door. READ-1: go. Under a roof he looks the way he goes (up carried him along it backwards; found by looking, cured).
+
+## 7-6, the two dead corners and the narrow push (12-24, 4:34 PM), worst first
+1. **Changed for everybody who climbs his own wall:** up held under a roof that leads up at its other end now goes on along that roof and round it. Before, he hung in the corner. A thumb that leans does what a straight one does.
+2. **Corner B (x 6,714) was not stood in again:** the play that led there runs otherwise now. What cures it is asked of every hold in 300 random halls (29,386 holds, `dugHall.test.ts`): up, up leaning the way the road goes, or a flick that leans there, one of them moves him.
+3. A push away from the wall he hangs on does nothing half way up it, as before: holding on is safe. Up works there.
+
+| | now |
+|---|---|
+| The short push (18 px) | Counts on a wall he dug, nowhere else (`InputEngine.onDug`). READ-1's no to 607342368 on trees |
+| Trees, lianas, nets | One finger while he holds them: the same words as 0.10.23, 20,000 strokes and 20,000 on the Pad (`tools/qa/climbSame.ts 1d238af0b`, jump help off). 69 strokes differ, 44 with a second finger, 25 begun before he took hold; all from the thumb commits READ-1 passed |
+| Corner A (x 13,368), both settings | Up, and up with right, take him out on top: DIRECT-64's own tool, seed 16 |
+| A roof that leads up nowhere | A flick that leans into the wall lets him off it |
+| The second carving's line | "No cats this time. I just want to sit beside him.", 3.5 s before it opens |
+| The dead end's line | "Dead end. That cracked stone behind me?" |
+
+CHECKED with the corners in: a child's finger, Normal seed 3, both ways up, at the door, no heart lost; pace whole on both settings. NOT run with them in: Easy by finger, paintcheck, draw check, thingsee, lock, slotcheck. The full list is running on 1b0f0663c, the hash before the corners; red so far only climbTop.test.ts, red on the World 7 tree without this.
+
+## 7-6 after READ-1's cold play: b204e1fdc (12-24, 4:00 PM), worst first
+1. **Nobody has read these cures cold yet.** READ-1 has the hash and the places.
+2. **On Easy the child's finger fell once on the last floor, both ways up** (one seed); it cost no heart in the end and he came to the door. On Normal, another seed, he did not fall.
+3. **The second carving opens later the first time:** it waits till "No cats this time. Just reach him." has stood 2.6 s, about 1.5 s of standing at it.
+4. The hash carries ENG-W6LIGHTS's thumb commits (607342368 and its parents), which touch every level. The lead lets them into World 7's tree only after READ-1's go.
+
+| READ-1's place | now |
+|---|---|
+| A push to the side on the claw wall did nothing | One cure, ENG-W6LIGHTS's, in the touch code, for every climb. Mine in the engine is out. `dugTouch.test.ts` green on theirs alone |
+| The wall that ends the road, a dead end | After 5 s there Pokey says "Dead end. That cracked stone above me?", now "behind me" (Dot is away in World 7). Upright the picture goes over to the stone and back, he still in it, the card up. Sideways the stone is in view, nothing moves. Whoever has cracked it hears nothing. `dead-end-upright.jpg`; the new wall, `beat4-wall-sideways.jpg` |
+| The rule changes without a word | The line above, before the carving opens: nothing lies over an open one |
+| What the stone is for | Claw marks and arrow under the nearest stone after the first catch, not the third; the cat still gets slower only at the third |
+| "Reach the shrine" | The card says "dig your own way down" (`stagePlan.ts`, the level's own words) |
+
+A fault of my own on the way: upright the first version of the dead end's card vanished as the picture moved; the tests were green. Found on the page, cured, and the test asks for it now.
+
+CHECKED on b204e1fdc: the finger (child) on the dev page, Normal seed 3 and Easy seed 5, both ways up, at the door; the lock over 100 stages, 16 layouts (against 9d1684c25: only World 7 and 6-7 differ, 6-7 by READ-1's plank). CHECKED on the join before it: 148 tests of level, touch and carvings. CHECKED on b204e1fdc: the pace, whole on both settings (Normal 136 s, longest quiet 3.9 s of 4; Easy 140 s, 3.8 s).
+ENG-W6MUD's, on 317797ff3 (same but for touch code): paintcheck, draw check, thingsee pass. Slotcheck on b204e1fdc: 3264 builds, none found. NOT KNOWN YET: the full list (ENG-W6MUD runs it).
+
 ## 7-6 after ENG-W6MUD's two reads (12-23, 9:45 to 10:00 PM), worst first
 1. **The friend's hole and the honest fingers have been read by nobody cold.** Both come from ENG-W6MUD's reads; they know the level now.
 2. **Left as it was:** the brown crust does not break from below (6 s of trying); the low step in a tunnel says nothing; in the slab room the way back up on the right of a fallen slab took 5 tries.
@@ -304,3 +357,51 @@ He sees a strip of ribbon carved in the picture, bottom left, under the cat that
 - 74 other checks (every hand-laid level in the registry and 7-4, both settings) say the same, word for word, with the views and without.
 - Left red, not mine: 7-8 lays no find; 7-4 has seven walk-under slots in this check.
 - CHECKED: types, generality, dugView 4 of 4, finds.test and findsPlaced.test with 7-6 in its place (only 7-8 red), the shipping build and chunkcheck.
+
+## The friend's hole has a roof, and the carved ribbon is blue (the lead's yes and READ-1's look, 12-24)
+
+- **READ-1, cold, on one still:** the carved ribbon was the LAST thing they saw, yellow, "a ribbon, a banana skin or a little pair of trousers", and the blue one in the hall was "another one". Now it is carved in the same blue, with a faint light that comes and goes, and dug up it goes up over his head for 1.6 s. **Nobody cold has seen the new one yet.** READ-1 would not go for it on a first play: it lies away from the goal, and that is meant.
+- **Beat 7:** a low roof (115 over the road) and a wider hole (433; before, 248): a `step` of floor, then the hand. The roof alone was not enough: under the lowest one a well-timed double jump still got over. Now 0 of 2,475 timings on each setting, by the phone's own touch; a smaller set of them is in directLevel76.test.ts.
+- Whoever goes back over the edge while the hand is up does not get under it, and loses nothing as it comes down (tested).
+- The level check reads no low roof, so it does not know that the friend must be met; the level's own test does.
+- By finger, real app, both ways up: child Normal seed 2 (216 / 197 s, slow machine) and ordinary Easy seed 1 (147 / 154 s): ribbon fetched, through the hand, at the door, no heart lost, no page error.
+- Pictures: `second-dig.jpg`, `ribbon-and-roof.jpg` (they replace ribbon-in-the-rock.jpg).
+
+## Flags in 7-6 (ENG-W6A in the lead's name, 12-24)
+
+- **For the lead to say yes to: the flag test counts a hall he digs differently now.** A hall is 2,880 px wide and stands whole till he has dug it, so no flag can stand in it, and the rule is under 2,300 px along x. In levels.test.ts `flagGaps` leaves out the hall's own width, of one hall between two flags and no more; two halls in one gap, or too much road beside one, stay red (planted). The reason it may: nothing in a hall costs him anything. Proof in directLevel76.test.ts: a minute of wild thumbs in each of the three halls, dug by three hands, both settings, 18 halls: no heart, no fall out of it.
+- New flags: where the second hall ends, where the third ends, and before beat 5 (its drop is the first that costs). Where the first hall ends the second's own flag stands, 210 px on. Seven in all.
+- Put back past the halls they are as he dug them; only a crust that went under him is whole again (tested: a life lost in beat 5).
+- With 7-6 in its real place the flag test is green. levels.test.ts is red for 7-8 (its exit, on this older base) and for a missing seed row for 7-6, which ENG-W6A's registration brings or not.
+- By finger, real app, both ways up: ordinary Normal seed 2 142 / 140 s, child Easy seed 3 164 / 256 s; no heart lost, no page error.
+
+### The flag test, as the lead ruled it (12-24)
+
+**What I first gave as the proof was weak.** The "minute of wild thumbs in 18 halls" ran from the sill, and the thumbs ran about on the hall's roof: in the run I looked into he was never lower than one row in 20 s. My planted hurt in the second row did not go red, and that is how I found it (eab8f5ca4 was pushed with that test red). Now he is set down on EVERY floor of the hall he dug, and goes wild from each.
+
+A hall's width is left out of a gap only when (a) nothing in it can cost him: `direct/hallCosts.ts` digs every hall of every stage in the list, two hands, both settings, and lets his thumb go wild for 3 s from every floor in it, in levels.test.ts itself; (b) a flag stands within 300 px past its way out; (c) it is the only hall in the gap. Planted red: something that hurts from the second row down, or in one single square of the lowest row; its foot gone; something that puts him back; no flag past it; two halls in one gap. directLevel76.test.ts keeps the long run, 10 s from every floor, three hands: no heart, no fall out of it, no set-back. On this branch no hall is in the list, for 7-6 is registered in ENG-W6A's tree; I put it in its place for the run and took it out again.
+
+### The ribbon is a bow (the lead, 12-24)
+
+`src/game/bowArt.ts`, one drawing for both places, the carving and the hall: two loops, a knot, two short tails, the same blue. ribbon-blue.webp is gone. Drawn in code: ENG-W6MUD paints it with 7-6, and then theirs takes its place. By finger, real app, both ways up, child Normal seed 2: dug up, fetched, its card shut, at the door; no heart lost, no page error. **Nobody cold has seen the bow.** READ-2 on the strip before it: seen second of all, "a ribbon or a scarf", and they would go for it before the face. Pictures: `bow.jpg`, `second-dig.jpg`.
+
+## 7-6 in paint, and something for the thumb to do (12-24, 2:28 PM; on ENG-W6MUD's f9322b358)
+
+- **A dead thumb, found by ENG-W6MUD's film and mended:** in the corner of a wall and a roof, "left" with "up" still held did nothing at all, and "left" alone nothing from 7 px under the roof on. He hung there 20 s. Now the thumb away from the wall takes him along the roof, from up to 26 px under it, up held or not (dugHall.ts `DUG.corner`; dugHall.test.ts). It was there before the paint, in all three halls.
+- **ENG-BOTS2's pace test** (their 5-way-hands.patch on my tree): before, 5.9 s and 4.2 s with nothing to do and 26 in 100 of the level in such stretches on Normal; now whole on both settings: 3.9 s the longest, 18 in 100.
+- The cure: a fallen lintel of old court stone lies across the way, past each hall's way out, and one in the empty hall at the start. A plain hop. 54 high: under 50 the game lets him walk through a stone.
+- **What that changes, for the lead to know:** the empty hall is not quite empty any more, and whoever only holds right from the first step no longer comes to the first picture by itself: he stands at the lintel till he hops. Three tests held right there and hop once now (shutHall, w7Moments, directLevel76). The two runs on the list alone would have left 21 in 100, over the fifth.
+- Finger, real app, painted, both ways up: ordinary Normal seed 2 154 / 156 s with the ribbon, 0 hearts; child Easy seed 1 166 / 160 s, one miss on the last floor upright (Easy: put back, no heart); before the dead thumb's cure ordinary Normal seed 1 twice, 148 / 148 and 137 / 136 s. No page error.
+- Red in levels.test.ts and not 7-6's: 6-7 has a walk-under slot at x 5498 on this base.
+- NOT run on this hash: draw check, paintcheck, the bots.
+- Seen as its builder, on 193 stills of ordinary Normal seed 1 (150 / 152 s, 0 hearts), pictures `painted-upright.jpg`, `painted-sideways.jpg`, `painted-four-sideways.jpg`, `painted-three-upright.jpg`: the bow is the one blue thing in the rock; his floors, holds and ways out read at once. One small thing for the painter: the light line on a lintel's top sticks out past its two ends.
+
+### His world stays dimmed round the picture (the lead's third cure, 12-24)
+
+From the picture's last frame till the hall opens, the stage lies round it just as it did while he dug: the same picture, at the same place, no darker (pictureRun.ts `world`; dugHallPiece.ts drawFall). It was one flat slate. And it is kept as sharp as the screen, up to two px a css px (it was half a px, the "big dots"); on a phone in lean it stays small and soft, as before. Tested (pictureWorld.test.ts), draw check 7-6 PASS both ways up with it. Finger: ordinary Normal seed 3, both ways up. The frame times on a real weak phone are not measured. Pictures: falls-in-its-world-upright.jpg, -sideways.jpg.
+
+### A slow thumb on his own walls (12-24, 3:20 PM)
+
+On a wall he dug, a slide to the side did nothing unless it was quick (the tree trunk's guard against a climbing thumb that drifts, CT-4), and a finger that then lay still never got anything. My finger hung on it sideways twice in four runs in hall 2 (child, seed 3); READ-1 found it cold in hall 3 (60 px left, held 1.5 s: nothing). Now such a wall reads a slide as a climbing net does (engine.ts `onNet`). dugTouch.test.ts plays it through the whole touch chain: 80, 300 and 700 ms, both widths; a drifting thumb still climbs straight up, a flick up and over still leaps; the cure taken out, it is red. After it: child Normal seed 3, both ways up, at the door, 213 / 219 s, no heart lost.
+
+Beat 8's hanging wall let him jump up into its foot: `roof: true` (tested, both settings).

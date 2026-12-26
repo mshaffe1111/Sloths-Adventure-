@@ -5,6 +5,7 @@
  */
 import { HEAD, type NapLook, type RollerLook } from './roller.ts';
 import { stoneSleeper, stoneStander } from './sleeperStone.ts';
+import { stoneHollow } from './heavyStone.ts';
 
 const INK = '#26262b', EDGE = '#5b5b63', BODY = '#a6a6ae', TOP = '#c9c9cf', RAISED = '#bcbcc4', LIGHT = '#fffbe8';
 
@@ -103,6 +104,7 @@ export function drawSigh(ctx: CanvasRenderingContext2D, x: number, y: number, d:
 }
 /** the near rim of its hollow, in front of it: it lies IN the floor */
 export function drawRim(ctx: CanvasRenderingContext2D, x: number, floor: number, half: number) {
+  if (stoneHollow(ctx, x, floor, half, true)) return;
   ctx.fillStyle = EDGE; ctx.beginPath(); ctx.moveTo(x - half - 26, floor + 7); ctx.lineTo(x - half - 3, floor + 7); ctx.quadraticCurveTo(x, floor + 25, x + half + 3, floor + 7); ctx.lineTo(x + half + 26, floor + 7); ctx.lineTo(x + half + 26, floor + 40); ctx.lineTo(x - half - 26, floor + 40); ctx.closePath(); ctx.fill();
 }
 
@@ -119,6 +121,7 @@ export function drawSlip(ctx: CanvasRenderingContext2D, x: number, floor: number
 
 /** the little one's hollow: a dish carved round, worn smooth; and the wall that goes down */
 export function drawHollow(ctx: CanvasRenderingContext2D, x: number, floor: number, half: number) {
+  if (stoneHollow(ctx, x, floor, half)) return;
   ctx.fillStyle = EDGE; ctx.fillRect(x - half - 26, floor, 2 * half + 52, 40);
   ctx.fillStyle = TOP; ctx.fillRect(x - half - 26, floor, 26, 7); ctx.fillRect(x + half, floor, 26, 7);
   ctx.fillStyle = '#d9d9de'; ctx.beginPath(); ctx.arc(x, floor + 12 - half, half + 3, 0.05, Math.PI - 0.05); ctx.closePath(); ctx.save(); ctx.clip(); ctx.fillRect(x - half - 4, floor - 1, 2 * half + 8, 16); ctx.restore();

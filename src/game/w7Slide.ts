@@ -607,6 +607,17 @@ export interface SlideRow {
   seed?: number;
   /** stretches of the course this level leaves out, for each setting (s from its start, [from, to], in order): what comes after moves up. Unset: the whole course. Checked: cutFaults */
   cuts?: { normal: SlideCuts; easy: SlideCuts };
+  /** petals of the level's own (DIRECT-58): so many s before the course ends, and the lane (0 left, 1 middle, 2 right). Checked: ownPetalFaults */
+  petals?: { normal: OwnPetals; easy: OwnPetals };
+}
+type OwnPetals = ReadonlyArray<{ before: number; lane: 0 | 1 | 2 }>;
+/** the course with a level's own petals on it */
+export function withPetals(c: SlideCourse, own: OwnPetals = []): SlideCourse {
+  return own.length ? { ...c, petals: [...c.petals, ...own.map((q) => ({ z: Math.round((c.length - q.before * c.speed) * 10) / 10, x: (q.lane - 1) * SLIDE.lane, y: 0.35 }))].sort((a, b) => a.z - b.z) } : c;
+}
+/** what can't be right about them, in words: too late to be seen in the white at the end, off the course, within half a second of a thing in that lane */
+export function ownPetalFaults(c: SlideCourse, own: OwnPetals): string[] {
+  return own.flatMap((q) => { const z = c.length - q.before * c.speed, on = c.obstacles.find((o) => (o.kind === 'gap' || o.lanes.includes(q.lane)) && z > o.z - 0.5 * c.speed && z < o.z + o.len + 0.5 * c.speed), who = `${c.easy ? 'Easy' : 'Normal'}: the petal ${q.before} s before the slide's end`; return [...(q.before >= 1.5 && z > 0 ? [] : [`${who}: 1.5 s or more, and on the slide`]), ...(on ? [`${who}: within half a second of a ${on.kind}`] : [])]; });
 }
 export type SlideCuts = ReadonlyArray<readonly [number, number]>;
 /** the course without these stretches (DIRECT-58, the lead 12-23: 7-4's slide at half its length, its first lesson of each kind and its best stretch kept). A flag in one stands at the join */
@@ -649,12 +660,15 @@ export function slideFaults(r: SlideRow, platforms: readonly Platform[], world: 
   if (r.out.x < 0 || r.out.x > world.width || r.out.y < 0 || r.out.y > world.height) bad.push(`he comes out at (${r.out.x}, ${r.out.y}), outside the world`);
   if (platforms.some((p) => p.type === 'solid' && r.out.x > p.x && r.out.x < p.x + p.width && r.out.y > p.y && r.out.y - 84 < p.y + p.height)) bad.push(`he comes out inside something solid (x ${r.out.x}, y ${r.out.y})`);
   if (r.cuts) bad.push(...cutFaults(buildCourse(r.seed ?? 1, false), r.cuts.normal), ...cutFaults(buildCourse(r.seed ?? 1, true), r.cuts.easy));
+  if (r.petals) for (const easy of [false, true]) bad.push(...ownPetalFaults(cutCourse(buildCourse(r.seed ?? 1, easy), r.cuts?.[easy ? 'easy' : 'normal']), r.petals[easy ? 'easy' : 'normal']));
   return bad;
 }
+/** the row's own course: cut, and with its own petals */
+const courseOf = (r: SlideRow, easy: boolean): SlideCourse => withPetals(cutCourse(buildCourse(r.seed ?? 1, easy), r.cuts?.[easy ? 'easy' : 'normal']), r.petals?.[easy ? 'easy' : 'normal']);
 /** the row as the engine runs it: `ids`, its two pieces that go */
 export function slideOf(r: SlideRow, ids: number[]): SlideStage {
   const seed = r.seed ?? 1;
-  return { seed, breaks: { ...r.breaks }, crumbleIds: ids, crumbleX: r.breaks.x0 + 40, outAt: { ...r.out }, chamberFlag: { x: r.flag.x, y: r.flag.floor }, normal: cutCourse(buildCourse(seed, false), r.cuts?.normal), easy: cutCourse(buildCourse(seed, true), r.cuts?.easy) };
+  return { seed, breaks: { ...r.breaks }, crumbleIds: ids, crumbleX: r.breaks.x0 + 40, outAt: { ...r.out }, chamberFlag: { x: r.flag.x, y: r.flag.floor }, normal: courseOf(r, false), easy: courseOf(r, true) };
 }
 
 /** what the engine needs about the slide that is not a platform: the crumble, the chute's two courses, the chamber */

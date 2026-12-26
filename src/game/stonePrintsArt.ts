@@ -3,7 +3,7 @@
  * made once, as the level is, and stamped: no path, no gradient in a frame. A painted one takes the place of `makeDust` or `makeWindow`, and nothing else changes.
  */
 import { canvasLost } from './canvasLost.ts';
-import { hallWindow, loadHall } from './hallStone.ts';
+import { hallBeam, hallDustLay, hallFoot, hallMote, hallWindow, loadHall } from './hallStone.ts';
 import { feetAtWindow, feetOf, STONE_PRINT, type StoneFoot, type StonePrints } from './stonePrints.ts';
 
 type G = CanvasRenderingContext2D;
@@ -18,6 +18,7 @@ const sheet = (x: number, y: number, w: number, h: number, z: number): [Pic, G] 
  *  as pebbles lying there, 12-23) */
 function foot(g: G, f: StoneFoot, floor: number) {
   g.save(); g.translate(f.x, floor + (f.near ? 17 : 5.5)); if (f.way < 0) g.scale(-1, 1);
+  if (hallFoot(g, !!f.way)) { g.restore(); return; }
   const L = STONE_PRINT.long, dent = (d: number) => {
     g.beginPath();
     if (f.way) { const a = -L / 2 - d; g.moveTo(a, 0); g.bezierCurveTo(a, -4 - d, -7, -3.2 - d, 1, -4.6 - d); g.quadraticCurveTo(8 + d, -5 - d, 8 + d, 0); g.quadraticCurveTo(8 + d, 5 + d, 1, 4.6 + d); g.bezierCurveTo(-7, 3.2 + d, a, 4 + d, a, 0); for (const [x, y] of [[11.5, -3.9], [13.6, 0], [11.5, 3.9]] as const) { g.moveTo(x + 3.6 + d, y); g.ellipse(x, y, 3.6 + d, 1.75 + d * 0.7, 0, 0, 7); } }
@@ -34,12 +35,15 @@ function makeDust(p: StonePrints, from: number, to: number, feet: readonly Stone
   // (how deep it lies at x: nothing at its ends, uneven between)
   const deep = (x: number) => Math.min(1, (x - a) / DUST.runs, (b - x) / DUST.runs) * (0.82 + 0.18 * Math.sin(x * 0.043) * Math.sin(x * 0.017 + 2)), lip = (x: number) => F + 6 + (DUST.under - 9) * deep(x) + 3.4 * deep(x) * Math.sin(x * 0.19 + 3 * Math.sin(x * 0.031));
   for (let x = a; x < b; x += DUST.cut) {
-    const w = Math.min(DUST.cut, b - x), made = sheet(x, F - DUST.over - 1, w, DUST.over + DUST.under + 4, DUST.z); if (!made) return out; const [pic, g] = made;
+    const w = Math.min(DUST.cut + 1, b - x) /* (one px into the next: two cut side by side let the wall through between them) */, made = sheet(x, F - DUST.over - 1, w, DUST.over + DUST.under + 4, DUST.z); if (!made) return out; const [pic, g] = made;
     const body = (d: number) => { g.beginPath(); g.moveTo(x - 4, F + 6); for (let u = x - 4; u <= x + w + 4; u += 3) g.lineTo(u, F + 1 - (DUST.over - 1) * Math.max(0, deep(u))); for (let u = x + w + 4; u >= x - 4; u -= 3) g.lineTo(u, lip(u) + d); g.closePath(); };
     g.save(); g.beginPath(); g.rect(a, F - 20, b - a, 60); g.clip();
+    // (its paint: hallStone.ts's)
+    if (!hallDustLay(g, x, x + w, F, (u) => Math.max(0, deep(u)))) {
     g.fillStyle = 'rgba(38, 34, 30, 0.35)'; body(2.4); g.fill(); g.fillStyle = '#b9ae94'; body(0); g.fill(); g.save(); body(-3.2); g.clip(); g.fillStyle = '#d8ceb5'; g.fillRect(x - 4, F - 10, w + 8, 60);
     for (let i = Math.floor(x / 5); i < (x + w) / 5; i++) { const u = i * 5 + 4 * rough(i), v = F - 2 + 18 * rough(i + 0.5) * 1.4; g.fillStyle = rough(i + 0.3) > 0.5 ? '#e8e0ca' : '#c3b89e'; g.fillRect(u, v, 1.6 + 1.6 * rough(i + 0.7), 1.3); }
-    g.restore(); for (const f of feet) if (f.x > x - 40 && f.x < x + w + 40) foot(g, f, F);
+    g.restore(); }
+    for (const f of feet) if (f.x > x - 40 && f.x < x + w + 40) foot(g, f, F);
     g.restore(); out.push(pic);
   }
   return out;
@@ -49,7 +53,7 @@ function makeWindow(x: number, floor: number): Pic | null {
   const W = WINDOW, half = W.w / 2, low = floor - W.sill, top = low - W.h, made = sheet(x - half - W.spill, top - W.top, W.w + 2 * W.spill, W.top + W.h + W.sill + 6, W.z); if (!made) return null; const [pic, g] = made;
   const hole = (d: number) => { g.beginPath(); g.moveTo(x - half - d, low + d); g.lineTo(x - half - d, top + 44); g.bezierCurveTo(x - half - d, top + 6 - d, x - 24, top - d, x, top - d); g.bezierCurveTo(x + 24, top - d, x + half + d, top + 6 - d, x + half + d, top + 44); g.lineTo(x + half + d, low + d); g.closePath(); };
   // (its light falls the way the wind blows: down to the floor, a patch there)
-  const l = g.createLinearGradient(0, top, 0, floor); l.addColorStop(0, 'rgba(255, 243, 200, 0.5)'); l.addColorStop(1, 'rgba(255, 243, 200, 0.16)'); g.fillStyle = l; g.beginPath(); g.moveTo(x - half, low - 40); g.lineTo(x + half, top + 30); g.lineTo(x + half + 66, floor); g.lineTo(x - half + 20, floor); g.closePath(); g.fill();
+  if (!hallBeam(g, x, low)) { const l = g.createLinearGradient(0, top, 0, floor); l.addColorStop(0, 'rgba(255, 243, 200, 0.5)'); l.addColorStop(1, 'rgba(255, 243, 200, 0.16)'); g.fillStyle = l; g.beginPath(); g.moveTo(x - half, low - 40); g.lineTo(x + half, top + 30); g.lineTo(x + half + 66, floor); g.lineTo(x - half + 20, floor); g.closePath(); g.fill(); }
   // (its paint: hallStone.ts's)
   if (hallWindow(g, x, low)) return pic;
   // the stones round it, each a little other
@@ -79,7 +83,7 @@ export class StoneTrail {
   /** what the wind carries in: bits of dust, down from the window and along the floor the way he went */
   wind(g: G, t: number, from: number, to: number): void {
     const p = this.row, w = p.window; if (w === undefined || w < from - 400 || w > to + 400) return; const way = p.stretches[0][1] < p.stretches[0][0] ? -1 : 1; g.fillStyle = '#f3ead0';
-    for (let i = 0; i < 9; i++) { const k = rough(i + 0.2), u = (t * (0.13 + 0.07 * k) + i / 9) % 1, x = w + way * (-40 + 60 * rough(i) + 330 * u), y = p.floor - 12 - (WINDOW.sill + 60 * k) * (1 - u) ** 2 - 7 * Math.sin(u * 17 + i); g.globalAlpha = 0.85 * Math.min(1, u * 6, (1 - u) * 4); g.fillRect(x, y, 3.2, 3.2); }
+    for (let i = 0; i < 9; i++) { const k = rough(i + 0.2), u = (t * (0.13 + 0.07 * k) + i / 9) % 1, x = w + way * (-40 + 60 * rough(i) + 330 * u), y = p.floor - 12 - (WINDOW.sill + 60 * k) * (1 - u) ** 2 - 7 * Math.sin(u * 17 + i); g.globalAlpha = 0.85 * Math.min(1, u * 6, (1 - u) * 4); if (!hallMote(g, x, y, 0.8)) g.fillRect(x, y, 3.2, 3.2); }
     g.globalAlpha = 1;
   }
 }

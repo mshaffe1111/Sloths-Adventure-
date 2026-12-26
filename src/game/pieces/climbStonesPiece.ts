@@ -77,7 +77,7 @@ export class ClimbStonesPiece implements StagePiece {
       c.stones.forEach((s, i) => {
         const r = this.runs[k][i], to = r.phase === 'breath' ? r.to : Math.min(r.at + 1, s.places.length - 1), seen = to === r.at || this.sees(s.places[to], host);
         if (r.phase === 'breath' && r.trod && r.t === 0 && !seen) this.waited += dt;
-        const ev = stepStone(s, r, dt, { y: this.feet, on: mine === i, ground: p.grounded && !home && mine < 0, other: mine >= 0 && mine !== i && !home, seen, breath: breathNow(host.easy), storey });
+        const ev = stepStone(s, r, dt, { y: this.feet, on: mine === i, ground: p.grounded && !home && mine < 0, other: mine >= 0 && mine !== i && !home, seen, breath: breathNow(host.easy), stay: host.easy && !s.home ? STONE.stayEasy : 0, storey });
         if (s.sly) slyStone(r, s.places[0], p.x, p.y);
         this.place(k, i);
         const right = s.home ? undefined : this.forks[k].find((f) => f.stone === i && f.place === r.at);

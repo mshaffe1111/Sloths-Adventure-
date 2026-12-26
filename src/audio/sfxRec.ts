@@ -12,7 +12,7 @@
  * recFor() turns the game's old effect names (Conductor.fx) into the new ones; it is pure, so the tests check the mapping.
  */
 import type { AudioCore } from './core.ts';
-import { ENEMY_ORDER, unpackHit } from './combat.ts';
+import { ENEMY_ORDER, unpackHit, type Material } from './combat.ts';
 import { TAKE_DB } from './sfxRecLevels.ts';
 
 /** what he is walking on: each has its own footsteps */
@@ -39,6 +39,9 @@ export const RULES: Readonly<Record<string, Partial<Rule>>> = {
   /** a stone that moves: never faster than twice a second (the lead, 12-24); one that clicks home */
   stoneMoves: { gap: 0.5, cap: 1, pitch: 0.04, gain: 1 },
   stoneClick: { gap: 0.25, cap: 1, pitch: 0.06, gain: 1.5 },
+  stoneDoor: { gap: 0.5, cap: 1, pitch: 0.03, gain: 0.5 },
+  giantFist: { gap: 0.1, cap: 1, pitch: 0.04, gain: 0.5 },
+  rockFalls: { gap: 0.5, cap: 1, pitch: 0.05, gain: 1.5 },
   rockWarn: { gap: 0.8, cap: 1, pitch: 0.04 },
   flower: { gap: 0.09, cap: 3, pitch: 0.004, gain: 1.5 },
   stepMoss: { gap: 0.17, cap: 2, pitch: 0.04, gain: 1.5 },
@@ -83,6 +86,8 @@ export interface RecCall {
   /** whose rule it goes by (how often, how many at once), when that is not the recording's own */
   as?: string;
   takes?: number[];
+  /** take by take, so much on top (dB): only the takes that stand out come down */
+  trim?: Readonly<Record<number, number>>;
   /** a level on top of the take's own and the mix's (dB): one recording played softer or louder by what it means (the log's knock) */
   db?: number;
   /** how fast the take is played, and so how high: 1 as recorded; slower is bigger (a stone door 0.6), quicker is smaller. The rule's own wobble comes on top. Kept to REC_SPEED (World 7; ENG-W6LIGHTS) */
@@ -96,6 +101,21 @@ export const REC_SPEED = [0.5, 1.8] as const;
  * Normal (a beat under the music, never a cue that shouts) and louder on Easy (2-1.md: "the knock louder"), so a child hears when to hop.
  */
 export const KNOCK_DB = { normal: -9, easy: -3 } as const;
+
+/**
+ * The three stars (dB on each one's own level); the third is the door's chime and 7-10's third place too. Set where they play (ENG-W5T, 12-24; Matt, 11-11: "too loud, especially the sound effects"):
+ * on the end card the third stands 3 dB over the second and about 1 under the victory's loudest, and as the door's chime it stays 1.4 under 1-1's music (it stood 2 over).
+ */
+export const STAR_DB: readonly number[] = [-3, -9, -16];
+
+/**
+ * THE BLOWS STAY JUST UNDER THE MUSIC (ENG-W5T, 12-24; Matt, 11-11: "too loud, especially the sound effects"; the lead: as far as the rule asks and no further, so a fight still hits). Measured before the
+ * mixer, each against its own world's music at its loudest: the plain heavy blow stood 6 dB over it (1-8), on fur 8 (3-9), a light one on feathers 4 (the eagles), on a shell 1 (2-5), a guardian's 1.
+ * Take by take: the soft takes keep their weight.
+ */
+export const HIT_TRIM: Readonly<Partial<Record<Material, Readonly<Record<number, number>>>>> = {
+  generic: { 3: -11.3, 4: -6.5, 5: -10.2 }, guardian: { 3: -3.1, 5: -2 }, fur: { 3: -14.6, 4: -9.2, 5: -13.1 }, feather: { 1: -7.2, 2: -4.3 }, armor: { 3: -2.4, 5: -0.5 },
+};
 
 const PUZZLE: Readonly<Record<string, string>> = { gate: 'gate', chime: 'windChime' };
 
@@ -147,6 +167,15 @@ export function recFor(name: string, arg: number | undefined, surface: Surface =
       const k = Math.max(0, Math.min(1, a));
       return { fx: 'crumble', as: 'stoneMoves', speed: 1.4 - 0.75 * k, db: -5 * (1 - k) };
     }
+    // (one great stone that comes down once, World 7: the falling rock's recording, 10 dB over World 4's many, which are kept soft; `arg`: so much more, dB, where the music is louder; ENG-W5T)
+    case 'rockFalls':
+      return { fx: 'rock', as: 'rockFalls', db: 10 + a };
+    // (a great stone door opens: the greatest of the stones that move, on its own, so that an eye that opened just before it never takes its place)
+    case 'stoneDoor':
+      return { fx: 'crumble', as: 'stoneDoor', speed: 0.65, db: 8 };
+    // (7-10: the heavy blow's recording alone stands up to 3 dB over his music's loudest, at every punch; so much down, with the star and the crumbs on the same frame, it stays under)
+    case 'giantFist':
+      return { fx: 'hit_generic', as: 'giantFist', takes: [3, 4, 5], db: -9 };
     case 'stoneClick':
       return { fx: 'pz_press', as: 'stoneClick', speed: 1.2, db: -2 };
     case 'punch':
@@ -165,7 +194,7 @@ export function recFor(name: string, arg: number | undefined, surface: Surface =
     case 'power':
       return { fx: 'power', takes: [Math.max(0, Math.min(2, Math.round(a)))] };
     case 'star':
-      return { fx: 'star', takes: [Math.max(0, Math.min(2, Math.round(a)))] };
+      return { fx: 'star', takes: [Math.max(0, Math.min(2, Math.round(a)))], db: STAR_DB[Math.max(0, Math.min(2, Math.round(a)))] };
     case 'land':
     case 'landing': {
       const s = arg ?? 0.4;
@@ -179,11 +208,11 @@ export function recFor(name: string, arg: number | undefined, surface: Surface =
       return { fx: { moss: 'stepMoss', wood: 'stepWood', stone: 'stepStone', water: 'stepWater' }[surface] };
     case 'hit': {
       const { heavy, material } = unpackHit(a);
-      return { fx: `hit_${material}`, takes: heavy ? [3, 4, 5] : [0, 1, 2] };
+      return { fx: `hit_${material === 'guardian' ? 'generic' : material}`, takes: heavy ? [3, 4, 5] : [0, 1, 2], trim: HIT_TRIM[material] };
     }
     case 'defeat': {
       const kind = ENEMY_ORDER[Math.round(a)] as string | undefined;
-      if (!kind) return { fx: 'hit_generic', takes: [3, 4, 5] };
+      if (!kind) return { fx: 'hit_generic', takes: [3, 4, 5], trim: HIT_TRIM.generic };
       return { fx: `ko_${kind === 'ant_hazard' ? 'ant' : kind}` };
     }
     case 'puzzle':
@@ -261,7 +290,7 @@ export function playRec(core: AudioCore, call: RecCall, opts: { pan?: number; db
   src.buffer = list[k];
   src.playbackRate.value = Math.max(REC_SPEED[0], Math.min(REC_SPEED[1], call.speed ?? 1)) * (1 + (Math.random() * 2 - 1) * r.pitch);
   const g = c.createGain();
-  const db = (TAKE_DB[call.fx]?.[k] ?? 0) + (MIX_DB[call.fx] ?? 0) + (call.db ?? 0) + (opts.db ?? 0) + (Math.random() * 2 - 1) * r.gain;
+  const db = (TAKE_DB[call.fx]?.[k] ?? 0) + (MIX_DB[call.fx] ?? 0) + (call.db ?? 0) + (call.trim?.[k] ?? 0) + (opts.db ?? 0) + (Math.random() * 2 - 1) * r.gain;
   g.gain.value = Math.pow(10, db / 20);
   src.connect(g);
   let node: AudioNode = g;

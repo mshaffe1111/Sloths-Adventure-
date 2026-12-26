@@ -1,20 +1,84 @@
 # DIRECT-62: 6-2 "Flat Water", the report
 
-**State (12:11 PM ET, Thu 12-24): 7-7's ONE HASH is 338fa02402b07f720bd14cfcff73fa2efca89931** (only papers after it): READ-1's finds 1 to 5 cured (ENG-W6HERD ec6da74d7, find 4 mine), room 4's endless wait too, main's release in it. 6-2 is accepted whole on 882f5717a3b0f21b0e80707795f612c2ddf48ee1.
-**Exact next step:** READ-1 rereads the end. Then, if the lead wants it, the silence below; then paint.
+**State (7:18 PM ET, Thu 12-24): the words against the picture, 1 to 8, 10 and the carving are in, for after World 7.** The list: WORDS-AND-PICTURES.md; before and after: words/. READ-1's words are a commit of their own (928271245). What we own and never show: OWNED-NOT-USED.md.
 
-| Checked on it | Result |
+| What | Files |
 |---|---|
-| Tests around it; types; generality; art check | 177 green; clean |
-| Draw check 7-57 | PASS both ways up |
-| Lock | 3,200 builds of 100 stages, nothing changed since the join with main |
-| The road by thumb, one wrong push in rooms 1 and 3 | Normal 288 s upright, 316 sideways; Easy 302 and 326; no fault, 5 hearts |
-| Scripted hand; the double-jumper | 24 of 24 (192 to 212 s); over no wall |
-| THE END WITH NOBODY BROUGHT, looked at both ways up (7-7/nobody-brought-*.jpg) | he sits up and looks after Pokey; the giant opens its eyes, points back up the way, looks there and at Pokey. The view does not jump as Pokey leaves the slope |
+| the small ones (squirrels, sign, snail, carving, the Queen without her collar) | storySmall.ts, storySmallWho.ts; cast codes SQ SG SN CV QU |
+| Dot white with flour | storyFlour.ts; DF |
+| tea at four | plate tea-four, made of two paintings of ours (tools/story-delivery/tea_at_four.py) |
+| which part of a painting an upright phone shows; a plate's own floor sideways | plateX (story.ts), groundWide (plateData.ts) |
 
-**One silence left:** whoever comes back from the giant for him stands on his RIGHT, and leaning left on him gets no answer at all (played 5 s). Hop over and lean right, and he goes. No trap, but it is the same kind of nothing as find 1.
-**NOT RUN:** the full suite on t-direct-62, clipcheck, a real phone; nobody has heard the new sounds; bots over the live levels by me (ENG-LANDWALL has a report of theirs).
-**After that:** paint (ground, vines, hollows, the great hand, the arms), petals, the tree with the face, the Thorn Gate, Dot's ledge; two lines in finds.ts that still put the bear behind a fern.
+Open: the little table for two (World 5's opener): none owned, waits. Not run: the full suite, a real phone, clipcheck.
+
+The state before it:
+
+**State (5:32 PM ET, Thu 12-24): the story pictures of the other worlds, for after World 7.** World 7's part ended with cf5421108 and is in the freeze.
+
+**Two faults of mine, both told to the lead:** (1) with the gray gate gone, World 7 fell through to World 1's sun shafts: light bars over 22 pictures from d454c52ad to cf5421108. The list has no last case any more, and a test holds it. (2) My tool drew the scenes without the step in which the player gives most of them a painting of their own, so I called things live that nobody sees, and said 30 for World 7 where it is 22. `npx tsx tools/story-delivery/unpainted.ts` counts them as the player does.
+
+| World, without a painting of its own | Pictures | Now |
+|---|---|---|
+| 4: a white block for a waterfall | 1 (prologue 57) | its own cliffs and falls (stories/worlds-3-and-4-in-the-player.jpg) |
+| 3: flat cones, dotted lines | 8 (the horn memory) | its own painting, and 3-4's painted glow threads from the ceiling (storyThreads.ts) |
+| 8: a drawn moon, the second in the sky | 83 sideways, 2 upright | out; the painting's own stays, upright it stands big behind the trees (stories/world-8-one-moon.jpg, world-8-all-83.jpg) |
+| 9: a drawn volcano | 49 | out; the painting's own stands there upright (stories/thornbark-and-world-9.jpg) |
+| 2: a drawn river, bright blue where the words say brown | 39 sideways | out; the painting's own river (stories/worlds-2-and-6-as-they-are-and-a-trial.jpg) |
+| 6: drawn sticks for hanging roots, and upright too big | 9 | out; upright the painting at its size (the same picture) |
+| 5: webs of straight white lines in the corners; upright, one leaf filled the screen | 11 upright, 24 sideways | out; upright the painting at its size (stories/w5-garden-upright-before-over-after.jpg) |
+| 10: upright, bare rock: the castle stood over the top of the screen | 12 | the castle and the moon whole, fitted between the top of the screen and the ground (castleSprites.ts `tall`; stories/w10-castle-upright-before-over-after.jpg). Sideways as it was |
+| the ending, "Home was exactly the way they'd left it" and the three after it | 4, both ways | stood in the rain before the General's castle (the hill before it is World 10's, and a place goes on till the next is named). Now World 1 at dusk, on the painting it has; a test holds it (stories/home-upright-before-over-after.jpg) |
+| 7: Thornbark's nights, upright | 10 and 2 after the ending | a lighter veil and moonlight, as the storms got on 10-30 |
+| all: leaf strands swaying from the top edge (life.ts, code-drawn) | every picture without a painting | none in a story picture any more; the LEVELS of Worlds 1 to 5 and 8 to 10 still have them |
+
+Seen in World 5's own paintings, not mine to mend (ART): in w5-mid.webp the orchid high on the left has lost its top petal to the cutting out, and the crown of its tree fades to nothing; in w5-near.webp a single leaf hangs in the empty sky. The levels show them too.
+
+The state before it:
+
+**State (4:30 PM ET, Thu 12-24): three story pictures of World 7.** The statue (cc862293f) is accepted and with ENG-W6A. The other two wait for the lead's eye, not joined.
+
+| What | Now |
+|---|---|
+| Pokey asks a statue the way, and none was there | 7-7's standing stone (storyStatue.ts), in the three pictures he speaks to it (7-7/the-statue-said-nothing.jpg) |
+| The ending: "all ten chairs were full" over empty ruins | the Golem, his eyes on them, and 7-3's ten friends on their chairs, all looking up at him (storyTen.ts; 7-7/ten-chairs-full.jpg) |
+| Upright, every World 7 story picture stood before a flat brown wall | the same painting, cut wrongly: it was fitted to the tall screen, 1,558 high. Now it ends its trees at the top of the screen (storyTall.ts); all 30 before and after: 7-7/upright-before-and-after.jpg |
+| Other worlds' story pictures | SEE BELOW: what was written here ("live in the game") was mostly wrong |
+| For after World 7 (ART-W6) | the ending cards' straight cut edges: fade some 60 px, the mask made once (storyArt.ts drawEndCard) |
+
+The state before it:
+
+**State (3:59 PM ET, Thu 12-24): SCOUT-W6's sweep for what hangs in the air is answered on f555e80fb** (base t-eng-w6a cce42c3c7).
+
+| What | Now |
+|---|---|
+| the stone post by the Thorn Gate ended 70 px over the ground | a leafy creeper over the slab's end (hungVine.ts, `Climb.hung`; 7-7/the-gate-creeper.jpg). It begins over his head so that nobody climbs to the gate by accident; what he climbs has not moved. It was the only such post in World 7 |
+| the flat gray door frame behind Thornbark | gone, and from every World 7 story picture without a plate of its own: 30 counted, the Golem's farewell and five of the ending's among them (7-7/the-gray-gate-gone.jpg, all 30 before and after, each looked at with its words: none needed a door). OPEN, not mine: the ending's line about the Golem and the ten full chairs stands over empty ruins; and in the middle chapter Pokey asks a statue the way ("The statue said nothing.") and none stands before him. It carried a glowing cross |
+| Checks | levels.test.ts whole, 7-7, stones, 7-2, story: 263 green; slotcheck 3,264 builds, 0 slots; lock: only 7-7's own 32 of 3,200 changed; draw check PASS |
+
+The state before it:
+
+**State (2:48 PM ET, Thu 12-24): 7-7 "Heavy Sleeper" is PAINTED, JOINED and in its real place** (the one World 7 tree, t-eng-w6a 22391befc, is in this branch). The lead played it whole on 22283f0c4 and counts it; the four things they asked for after that are in. 6-2 is accepted whole on 882f5717a3b0f21b0e80707795f612c2ddf48ee1.
+**Exact next step:** ENG-W6A joins the hash; ENG-BOTS2 reads the pace again. Nothing else is waiting in 7-7's files.
+
+| What the lead asked after playing it | Result |
+|---|---|
+| Something for the thumb on the long way down (8.0 s on Normal, 9.3 on Easy with nothing to do) | two petals 95 px over the ground: walking under them he has neither, a jump under each has both. ENG-BOTS2's reader: whole on both settings, longest quiet stretch 3.6 s (4 allowed) |
+| The card over the bear | It was worse than I had told him: sideways and on a short phone it lay there most of the time. Now 0 of 519 looks on four screen sizes (7-7/the-card-off-the-bear.jpg): the piece names the bear's box and every card keeps off it |
+| The last flag behind the pole | 43 px on, clear of it. ENG-W6LEAF's thingsee: all 18 things seen whole, both settings, both ways up (7-7/things-seen.txt) |
+| Clip check; trap finder | clip: no new breach (its one stale entry was 7-10's and is gone from the tree). Traps: every place tried, nothing he does not get out of, both settings |
+| Does it say "Heavy Sleeper"? | seen on the map's card, the title and the start card, both ways up |
+
+| Checked | On | Result |
+|---|---|---|
+| Whole road by thumb in the real game | 22283f0c4 | Normal 325 s upright, 336 sideways, 5 hearts, no page error, all three lines read whole. Easy on a343a1533: 335 and 354 |
+| The end alone by thumb | 83c72b09d | both ways up, no fault |
+| Lock | 22283f0c4 | 3,200 builds, only 7-7's own 32 changed |
+| Draw check 7-57; types; generality; every room looked at in paint, both ways up | the head | PASS; clean |
+| Tests: 7-7, stones, arms, finds, Dot, petals, reach, levels | the head | 498 green; one red, 7-1's petals |
+| Scripted hand | 83c72b09d | 24 of 24, 191 to 211 s |
+
+**NOT RUN:** the full suite on t-direct-62, a real phone, the whole road by thumb since the two new petals (only its end); nobody has listened to it in this lane (ENG-W5T has).
+**Waits for Matt:** the carved statues in the soil; the name.
 
 ## The last round: its lines, and the shallows in paint (882f5717a)
 | What | Result |

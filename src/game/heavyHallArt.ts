@@ -1,6 +1,7 @@
 /** heavyHallArt — the look of heavyHall.ts: the cracked tile, the sand and its ramp, the plate with its dents, the door that is a face. Its paint is hallStone.ts's; code-drawn and gray only till the picture is in. */
-import { hallDoorway, hallGate, hallPit, hallPlate, hallTile } from './hallStone.ts';
+import { hallCrumb, hallDoorway, hallGate, hallMote, hallPit, hallPlate, hallTile } from './hallStone.ts';
 import { dentsOf, HEAVY, type HeavyHall, type Tile } from './heavyHall.ts';
+import { drawPickup } from './pickupSprites.ts';
 import { SENTRY } from './sentryMan.ts';
 
 type G = CanvasRenderingContext2D;
@@ -24,7 +25,7 @@ export function drawTile(g: G, c: Tile, t: number): void {
   g.fillStyle = INK; g.fillRect(0, 0, w, HEAVY.thick); g.fillStyle = u ? '#c0a98a' : '#b4ab9c'; g.fillRect(2.5, 2.5, w - 5, HEAVY.thick - 5); g.fillStyle = 'rgba(255, 255, 255, 0.35)'; g.fillRect(2.5, 2.5, w - 5, 4);
   g.strokeStyle = INK; g.lineWidth = 2 + 3 * u; g.lineCap = 'round'; for (const L of CRACKS) { g.beginPath(); L.forEach(([a, b], i) => { if (i) g.lineTo(a * w, 2 + b * (HEAVY.thick - 4)); else g.moveTo(a * w, 2 + b * (HEAVY.thick - 4)); }); g.stroke(); }
   }
-  if (u) { g.fillStyle = '#d6c79f'; for (let i = 0; i < 8; i++) { const k = (t * 2.2 + i * 0.13) % 1; g.globalAlpha = 1 - k; g.fillRect(((i * 53) % (w - 8)) + 4, HEAVY.thick + k * 46, 3, 5); } g.globalAlpha = 1; }
+  if (u) { g.fillStyle = '#d6c79f'; for (let i = 0; i < 8; i++) { const k = (t * 2.2 + i * 0.13) % 1; g.globalAlpha = 1 - k; const sx = ((i * 53) % (w - 8)) + 4, sy = HEAVY.thick + k * 46; if (!hallCrumb(g, i % 4 === 0, sx, sy + 2, 0.8)) g.fillRect(sx, sy, 3, 5); } g.globalAlpha = 1; }
   g.restore();
 }
 /** behind everybody: the face in its wall, and the plate before it */
@@ -54,7 +55,7 @@ export function drawPlate(g: G, h: HeavyHall): void {
 }
 /** one petal of Meeca's, coming down */
 export function drawHallPetal(g: G, x: number, y: number, t: number): void {
-  g.save(); g.translate(x, y); g.fillStyle = 'rgba(255, 236, 170, 0.45)'; g.beginPath(); g.arc(0, 0, 19, 0, 7); g.fill(); g.rotate(Math.sin(t * 5) * 0.5); g.beginPath(); g.moveTo(0, 13); g.bezierCurveTo(-15, 4, -13, -13, -3, -13); g.quadraticCurveTo(0, -9, 3, -13); g.bezierCurveTo(13, -13, 15, 4, 0, 13); g.closePath();
+  g.save(); g.translate(x, y); if (!hallMote(g, 0, 0, 5)) { g.fillStyle = 'rgba(255, 236, 170, 0.45)'; g.beginPath(); g.arc(0, 0, 19, 0, 7); g.fill(); } g.rotate(Math.sin(t * 5) * 0.5); if (drawPickup(g, 'petal', 30)) { g.restore(); return; } g.beginPath(); g.moveTo(0, 13); g.bezierCurveTo(-15, 4, -13, -13, -3, -13); g.quadraticCurveTo(0, -9, 3, -13); g.bezierCurveTo(13, -13, 15, 4, 0, 13); g.closePath();
   g.fillStyle = '#ef7fa6'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#7c2346'; g.stroke(); g.beginPath(); g.moveTo(0, 10); g.lineTo(0, -5); g.lineWidth = 1.3; g.strokeStyle = 'rgba(124, 35, 70, 0.6)'; g.stroke(); g.restore();
 }
 /** their own small doorway in the wall: a worn arch, dark inside; `x` its middle, `y` the floor. Too low for him: he is 84, it is 82 */

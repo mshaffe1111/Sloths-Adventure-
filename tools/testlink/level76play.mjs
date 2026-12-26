@@ -1,5 +1,5 @@
 /**
- * THE WHOLE OF 7-6 BY A FINGER, start to door (ENG-W7DIG; direct/level76.ts): node tools/testlink/level76play.mjs <out dir> [normal|easy] [ordinary|sure|child] [seed] [film] [why] [seeks: he goes for Dot's ribbon, and its card is read and shut by a tap] [beat=5] [app=<port>]
+ * THE WHOLE OF 7-6 BY A FINGER, start to door (ENG-W7DIG; direct/level76.ts): node tools/testlink/level76play.mjs <out dir> [normal|easy] [ordinary|sure|child] [seed] [film] [why] [stills: each still as a file of its own, twice as sharp] [seeks: he goes for Dot's ribbon, and its card is read and shut by a tap] [beat=5] [app=<port>]
  * On the built page (build.py --toy palm, its "Whole level"), both ways up. The practice hand (tools/difficulty/level76Hand.ts) looks at the running game after each of its steps and says what
  * the thumb wants; one finger does it with real touch events through the browser: slides, flicks, lifts. It sets nothing in the game. A still at each beat, at each lump of what fell in his tunnels, as he slides down a shaft and every few seconds, how long each beat took,
  * any page error; `film`: the same as level76-<way up>.mp4, the game's picture with the finger on it and its own sound. `why`: what it wanted and what the game had of it, frame by frame, why-<way up>.txt. Ends 1 if he is not at the door or the page cried out.
@@ -96,7 +96,7 @@ const play = ([set, whose, n, why, seeks]) => {
 };
 let bad = 0;
 const shoot = async ([name, width, height]) => {
-  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, isMobile: true, hasTouch: true }), page = await ctx.newPage(), errors = [], cdp = await ctx.newCDPSession(page);
+  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: process.argv.includes('stills') ? 2 : 1, isMobile: true, hasTouch: true }), page = await ctx.newPage(), errors = [], cdp = await ctx.newCDPSession(page);
   if (film) await page.addInitScript(tape);
   page.on('pageerror', (e) => errors.push(e.message.slice(0, 200)));
   page.on('console', (m) => { if (m.type() === 'error' && !/404/.test(m.text())) errors.push(m.text().slice(0, 300)); });
@@ -142,6 +142,7 @@ const shoot = async ([name, width, height]) => {
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', `${b}.webm`, '-r', '30', '-c:v', 'libx264', '-crf', '26', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', `${b}.mp4`]);
     fs.unlinkSync(`${b}.webm`);
   }
+  if (process.argv.includes('stills')) stills.forEach((s, i) => fs.writeFileSync(path.join(out, `${name}-${String(i).padStart(3, '0')}-${(s.t / 1000).toFixed(0)}s-beat${s.n}.jpg`), Buffer.from(s.b, 'base64')));
   const w = name === 'upright' ? 195 : 422, h = name === 'upright' ? 422 : 195, cols = name === 'upright' ? 9 : 4, sheet = await browser.newPage({ viewport: { width: cols * (w + 6), height: Math.ceil(stills.length / cols) * (h + 24) } });
   await sheet.setContent(`<body style="margin:0;font:13px sans-serif;display:flex;flex-wrap:wrap;gap:6px 6px">${stills.map((s) => `<div style="width:${w}px"><img width=${w} height=${h} src="data:image/jpeg;base64,${s.b}"><br>${(s.t / 1000).toFixed(0)} s, beat ${s.n}</div>`).join('')}</body>`);
   await sheet.waitForTimeout(300);

@@ -1,7 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { cardTrail } from '../game/dotCardHit.ts';
 import { InputEngine } from '../game/inputEngine.ts';
-import { PAD, PadInput, followAnchor, clampKnob, pickButton, BUTTON_REACH, type PadButtonSpot } from '../game/padControl.ts';
+import { PAD, PadFingers, PadInput, clampKnob, pickButton, BUTTON_REACH, type PadButtonSpot } from '../game/padControl.ts';
 import type { PadSide } from '../game/controlPrefs.ts';
 import { TextGlyph } from './icons/TextGlyph.tsx';
 
@@ -17,6 +17,7 @@ import { TextGlyph } from './icons/TextGlyph.tsx';
  *
  * In a carved picture (thumbs.ts `four`) the pad goes four ways and shows it, there is no Punch and no Kick, and a tap anywhere else on the
  * buttons' side is the picture's tap (READ-2, 12-23: it showed left and right only, though he digs down too).
+ * Where the whole glass is one question (thumbs.ts `touched`; 8-6: hold to fly) there is no pad and no button: any finger anywhere is the answer (ENG-SWIM).
  */
 interface Props {
   inputEngine: InputEngine;
@@ -48,27 +49,34 @@ export const PadController: React.FC<Props> = ({ inputEngine, side }) => {
   }, [shown]);
   const [down, setDown] = useState<Set<Btn>>(new Set());
   const [four, setFour] = useState(!!inputEngine.thumbs?.four);
+  /** the whole glass is one question (thumbs.ts `touched`): nothing of the pad is to be seen, and every finger goes to whoever asks */
+  const [whole, setWhole] = useState(!!inputEngine.thumbs?.touched);
 
-  const st = useRef({
-    padId: -1,
-    ax: 0,
-    ay: 0,
-  });
   // what the pad and the Jump button mean (padControl.ts PadInput)
   const drive = useRef<PadInput | null>(null);
   if (!drive.current) drive.current = new PadInput(inputEngine);
   const P = drive.current;
 
-  const padRelease = () => {
-    st.current.padId = -1;
-    P.padUp();
-    setShown(false);
-  };
+  // whose finger the pad is and the buttons' (padControl.ts PadFingers): it says what to draw and which button is pressed
+  const act = useRef({ press: (_b: Btn) => {}, letGo: (_b: Btn) => {} });
+  const fingers = useRef<PadFingers<Btn> | null>(null);
+  if (!fingers.current) {
+    fingers.current = new PadFingers<Btn>(P, {
+      shown: setShown,
+      place: (ax, ay, dx, dy) => {
+        const k = clampKnob(dx, dy);
+        geo.current = { ax, ay, kx: k.x, ky: k.y };
+        place();
+      },
+      press: (b) => act.current.press(b),
+      letGo: (b) => act.current.letGo(b),
+    });
+  }
+  const F = fingers.current;
 
   const releaseAll = () => {
-    fingerBtn.current.clear();
+    F.clear();
     P.punchButton(false);
-    padRelease();
     P.jumpButton(false);
     setDown(new Set());
   };
@@ -80,8 +88,16 @@ export const PadController: React.FC<Props> = ({ inputEngine, side }) => {
     inputEngine.onCleared = () => P.restate();
     // (off a climb's top to its one ledge: the thumb's lean from the climb is no push, padControl.ts bareTop)
     inputEngine.onBareTop = (bare) => P.bareTop(bare);
-    inputEngine.onThumbs = (r) => setFour(!!r?.four);
+    inputEngine.onThumbs = (r) => {
+      setFour(!!r?.four);
+      setWhole(!!r?.touched);
+      asked.current.clear();
+      if (!r?.touched) return;
+      releaseAll();
+      if (r.wantsOld) for (const id of glass.current) { asked.current.add(id); r.down(id, 0, 0, performance.now(), true); }
+    };
     setFour(!!inputEngine.thumbs?.four);
+    setWhole(!!inputEngine.thumbs?.touched);
     return () => {
       inputEngine.onFocusLost = null;
       inputEngine.onCleared = null;
@@ -113,41 +129,34 @@ export const PadController: React.FC<Props> = ({ inputEngine, side }) => {
       return n;
     });
 
+  // ---- the whole glass (thumbs.ts `touched`): every finger, before the pad or a button hears of it ----
+  /** the fingers down now, and those the reader has been told of */
+  const glass = useRef(new Set<number>()), asked = useRef(new Set<number>());
+  const told = (what: 'down' | 'move' | 'up', id: number, x: number, y: number, t: number): boolean => {
+    if (what === 'down') glass.current.add(id); else if (what === 'up') glass.current.delete(id);
+    const r = inputEngine.thumbs;
+    if (!r?.touched) return false;
+    if (what === 'up') { asked.current.delete(id); r.up(id, t); return true; }
+    const old = what === 'move' && !asked.current.has(id);
+    if (what === 'down' || old) { asked.current.add(id); r.down(id, x, y, t, old ? true : undefined); }
+    if (what === 'move') r.move(id, x, y, t);
+    return true;
+  };
+  const first = (what: 'down' | 'move' | 'up') => (e: React.TouchEvent) => { let own = false; each(e, (id, x, y) => { own = told(what, id, x, y, e.timeStamp) || own; }); if (own) e.stopPropagation(); };
+
   // ---- the pad ----
-  const padFinger = (id: number, x: number, y: number) => {
-    const s = st.current;
-    if (s.padId !== -1) return;
-    s.padId = id;
-    s.ax = x;
-    s.ay = y;
-    geo.current = { ax: s.ax, ay: s.ay, kx: 0, ky: 0 };
-    setShown(true);
+  const each = (e: React.TouchEvent, f: (id: number, x: number, y: number) => void) => {
+    for (let i = 0; i < e.changedTouches.length; i++) f(e.changedTouches[i].identifier, e.changedTouches[i].clientX, e.changedTouches[i].clientY);
   };
-  const padStart = (e: React.TouchEvent) => padFinger(e.changedTouches[0].identifier, e.changedTouches[0].clientX, e.changedTouches[0].clientY);
-  const padTo = (id: number, x: number, y: number) => {
-    const s = st.current;
-    if (id !== s.padId) return;
-    s.ax = followAnchor(s.ax, x);
-    const dx = x - s.ax;
-    const dy = y - s.ay;
-    P.pad(dx, dy);
-    const k = clampKnob(dx, dy);
-    geo.current = { ax: s.ax, ay: s.ay, kx: k.x, ky: k.y };
-    place();
-  };
-  const padMove = (e: React.TouchEvent) => {
-    for (let i = 0; i < e.changedTouches.length; i++) padTo(e.changedTouches[i].identifier, e.changedTouches[i].clientX, e.changedTouches[i].clientY);
-  };
-  const padEnd = (e: React.TouchEvent) => {
-    for (let i = 0; i < e.changedTouches.length; i++) if (e.changedTouches[i].identifier === st.current.padId) padRelease();
-  };
+  const padStart = (e: React.TouchEvent) => each(e, (id, x, y) => F.padDown(id, x, y));
+  const padMove = (e: React.TouchEvent) => each(e, (id, x, y) => F.padMove(id, x, y));
+  const padEnd = (e: React.TouchEvent) => each(e, (id) => F.up(id));
 
   // ---- the buttons ----
   // one touch area covers the buttons' half of the screen, and each finger presses the button nearest it (pickButton): a touch that
   // missed a button by a few px did nothing (polish report CT-18). The buttons themselves are only drawn.
   const btnEls = useRef<Partial<Record<Btn, HTMLDivElement | null>>>({});
-  const fingerBtn = useRef(new Map<number, Btn>());
-  const press = (b: Btn) => {
+  act.current.press = (b: Btn) => {
     mark(b, true);
     if (b === 'jump') P.jumpButton(true);
     else if (b === 'kick') {
@@ -155,9 +164,7 @@ export const PadController: React.FC<Props> = ({ inputEngine, side }) => {
       inputEngine.triggerHaptic(25);
     } else P.punchButton(true);
   };
-  const letGo = (b: Btn) => {
-    // (two fingers on one button: it is let go when the last one lifts)
-    if ([...fingerBtn.current.values()].includes(b)) return;
+  act.current.letGo = (b: Btn) => {
     mark(b, false);
     if (b === 'jump') P.jumpButton(false);
     else if (b === 'punch') P.punchButton(false);
@@ -174,26 +181,20 @@ export const PadController: React.FC<Props> = ({ inputEngine, side }) => {
       if (four) inputEngine.thumbs?.down(id, x, y, t);
       return;
     }
-    const again = [...fingerBtn.current.values()].includes(b);
-    fingerBtn.current.set(id, b);
-    if (!again) press(b);
+    F.btnDown(id, b, performance.now());
   };
   const btnsStart = (e: React.TouchEvent) => {
     e.stopPropagation();
-    for (let i = 0; i < e.changedTouches.length; i++) btnFinger(e.changedTouches[i].identifier, e.changedTouches[i].clientX, e.changedTouches[i].clientY, e.timeStamp);
+    each(e, (id, x, y) => btnFinger(id, x, y, e.timeStamp));
   };
+  /** a finger lifted off the buttons' side, or a card's wherever it was: one that pressed no button was the carved picture's */
   const btnOff = (id: number, t = performance.now()) => {
-    const b = fingerBtn.current.get(id);
-    if (!b) {
-      if (four) inputEngine.thumbs?.up(id, t);
-      return;
-    }
-    fingerBtn.current.delete(id);
-    letGo(b);
+    if (four && !F.has(id)) inputEngine.thumbs?.up(id, t);
+    F.up(id);
   };
   const btnsEnd = (e: React.TouchEvent) => {
     e.stopPropagation();
-    for (let i = 0; i < e.changedTouches.length; i++) btnOff(e.changedTouches[i].identifier, e.timeStamp);
+    each(e, (id) => btnOff(id, e.timeStamp));
   };
 
   // ---- a thumb that went down on one of Dot's cards and is no tap (dotCardHit.ts setGame): the pad's, or the button's it went down by, as on the glass beside the card ----
@@ -203,19 +204,16 @@ export const PadController: React.FC<Props> = ({ inputEngine, side }) => {
       const r = el?.getBoundingClientRect();
       return !!r && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
     };
-    const off = (id: number) => {
-      if (id === st.current.padId) padRelease();
-      btnOff(id);
-    };
     cardTrail.setGame({
       down: (id, x, y) => {
         inputEngine.source = 'pad';
-        if (inside(areas.current.pad, x, y)) padFinger(id, x, y);
+        if (told('down', id, x, y, performance.now())) return;
+        if (inside(areas.current.pad, x, y)) F.padDown(id, x, y);
         else if (inside(areas.current.btns, x, y)) btnFinger(id, x, y);
       },
-      move: padTo,
-      up: off,
-      cancel: off,
+      move: (id, x, y) => void (told('move', id, x, y, performance.now()) || F.padMove(id, x, y)),
+      up: (id) => void (told('up', id, 0, 0, performance.now()) || btnOff(id)),
+      cancel: (id) => void (told('up', id, 0, 0, performance.now()) || btnOff(id)),
     });
     return () => cardTrail.setGame(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -232,9 +230,15 @@ export const PadController: React.FC<Props> = ({ inputEngine, side }) => {
     <div
       className="fixed inset-0 z-30 pointer-events-none select-none touch-none"
       style={{ ['--b' as string]: 'clamp(54px, 15vh, 80px)' }}
-      onTouchStartCapture={() => {
+      onTouchStartCapture={(e) => {
         inputEngine.source = 'pad';
+        // (a finger whose lift was never reported is let go: it must not hold the pad, as in TouchController.tsx, CT-16)
+        F.keepOnly(Array.from(e.touches, (t) => t.identifier));
+        first('down')(e);
       }}
+      onTouchMoveCapture={first('move')}
+      onTouchEndCapture={first('up')}
+      onTouchCancelCapture={first('up')}
     >
       {/* the pad's half of the screen */}
       <div
@@ -249,7 +253,7 @@ export const PadController: React.FC<Props> = ({ inputEngine, side }) => {
         {/* the ghost pad that shows where to put a thumb. It stays mounted (and never takes a touch) because a touch that began on an element which then unmounts stops reporting its moves */}
         <div
           className={`absolute left-1/2 bottom-[18%] -translate-x-1/2 ${four ? BESIDE[side] : ''} grid place-items-center rounded-full border-2 border-white/30 bg-white/10 text-white/50 font-black pointer-events-none transition-opacity`}
-          style={{ width: PAD.radius * 2 + 28, height: PAD.radius * 2 + 28, opacity: shown ? 0 : 1 }}
+          style={{ width: PAD.radius * 2 + 28, height: PAD.radius * 2 + 28, opacity: shown || whole ? 0 : 1 }}
         >
           {four ? (
             <span className="absolute inset-0" aria-hidden="true">
@@ -284,9 +288,9 @@ export const PadController: React.FC<Props> = ({ inputEngine, side }) => {
         onTouchCancel={btnsEnd}
       />
       {/* Jump sits nearest the thumb's rest; Punch beside it, Kick above */}
-      <Button label="Kick" away={four} className="from-rose-400 to-rose-600 border-rose-200/80" down={down.has('kick')} size="1" style={pos('calc(var(--b) * 0.45)', 'calc(var(--b) * 1.45)')} el={(d) => (btnEls.current.kick = d)} {...hit} />
-      <Button label="Punch" away={four} className="from-amber-300 to-amber-500 border-amber-100/80" down={down.has('punch')} size="1" style={pos('calc(var(--b) * 1.55)', 'calc(var(--b) * 0.7)')} el={(d) => (btnEls.current.punch = d)} {...hit} />
-      <Button label="Jump" className="from-emerald-400 to-emerald-600 border-emerald-100/80" down={down.has('jump')} size="1.2" style={pos('calc(var(--b) * 0.1)', '0px')} el={(d) => (btnEls.current.jump = d)} {...hit} />
+      <Button label="Kick" away={four || whole} className="from-rose-400 to-rose-600 border-rose-200/80" down={down.has('kick')} size="1" style={pos('calc(var(--b) * 0.45)', 'calc(var(--b) * 1.45)')} el={(d) => (btnEls.current.kick = d)} {...hit} />
+      <Button label="Punch" away={four || whole} className="from-amber-300 to-amber-500 border-amber-100/80" down={down.has('punch')} size="1" style={pos('calc(var(--b) * 1.55)', 'calc(var(--b) * 0.7)')} el={(d) => (btnEls.current.punch = d)} {...hit} />
+      <Button label="Jump" away={whole} className="from-emerald-400 to-emerald-600 border-emerald-100/80" down={down.has('jump')} size="1.2" style={pos('calc(var(--b) * 0.1)', '0px')} el={(d) => (btnEls.current.jump = d)} {...hit} />
     </div>
   );
 };

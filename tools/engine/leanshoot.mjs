@@ -42,7 +42,7 @@ const till = async (h, i, phase, t = 0, cap = 9000) => {
   throw new Error(`stone ${i} never ${phase}`);
 };
 const SCENES = {
-  /** 7-7 whole (DIRECT-62; direct/heavyHarness.ts): room 1 by keys as a child goes at it (up the vine, on the way he walks, off the wrong edge, its laugh); each door; the rest and the step up */
+  /** 7-7 whole (DIRECT-62; direct/level77.ts): room 1 by keys as a child goes at it (up the vine, on the way he walks, off the wrong edge, its laugh); each door; the rest and the step up */
   async heavy(h) {
     const st = state(h), kb = h.page.keyboard, doors = await h.read(() => window.__engine().pieces.find((q) => q.kind === 'roller').rows.map((q) => q.edges.bounds)), arms = await h.read(() => window.__engine().pieces.find((q) => q.kind === 'roller').rows.at(-1).edges.arms);
     const until = async (f, a, cap = 9000) => { for (let k = 0; k < cap / 34; k++) { if (await h.read(f, a)) return true; await h.step(34); } return false; };

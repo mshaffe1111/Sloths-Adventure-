@@ -11,7 +11,8 @@ import { HUD_BAND } from '../cameraFollow.ts';
 import { sound } from '../audio.ts';
 import { introCardUp } from '../introCard.ts';
 import { comesInAt, eyesOf, HALL, headroom, hisPiece, hisWay, hopOf, left, placeKey, newHall, rideEnds, stepHall, wayAt, wide, type HallEvent, type HallLaid, type HallRun, type Piece } from '../hall.ts';
-import { drawHall, drawPalm, drawPetal, drawSentry, type Petal } from '../hallArt.ts';
+import { browHides } from '../browArt.ts';
+import { drawHall, drawPalm, hallHides, drawPetal, drawSentry, type Petal } from '../hallArt.ts';
 import { Palms } from '../hallPalm.ts';
 
 const fresh = (r: HallLaid): HallLaid => ({ ...r, solid: [...r.solid] });
@@ -34,7 +35,9 @@ const SHUT = [0, 0, 0, 0] as const;
 
 export class HallPiece implements StagePiece {
   readonly kind = 'hall';
-  readonly layers: readonly PieceLayer[] = ['world', 'front', 'screen'];
+  readonly layers: readonly PieceLayer[] = ['world', 'screen'];
+  /** (nobody says a word till GOOD.; a ride is run to and fro, and after wrong ones the right hand lifts a finger. "Try over here." stood over the door he had come in by) */
+  readonly helps = true;
   /** the halls as they are now: a floor that has shut is plain floor in them */
   rows: HallLaid[];
   readonly runs: HallRun[];
@@ -167,7 +170,7 @@ export class HallPiece implements StagePiece {
     this.pass(dt, host);
   }
   /** he is through a door: here he stands, and here a lost life brings him back from now on, whichever way the level runs (hallView.ts hallRests) */
-  private rest(host: PieceHost, x: number, y: number) { host.setBack(x, y); host.flagAt?.(x, y); }
+  private rest(host: PieceHost, x: number, y: number) { host.setBack(x, y, 'way'); host.flagAt?.(x, y); }
   private pass(dt: number, host: PieceHost) {
     const w = this.way!, T = w.kind === 'door' ? DOOR : UP, p = host.player, r = this.rows[this.now], s = this.runs[this.now], W = r ? wide(r) : 0;
     w.t += dt;
@@ -212,7 +215,7 @@ export class HallPiece implements StagePiece {
     const p = host.player, down = p.y - r.y - (r.floors - 1) * HALL.floor;
     if (down < FELL) return;
     const by = s.three.reduce((a, b) => (Math.abs(b.x - (p.x - r.x)) < Math.abs(a.x - (p.x - r.x)) ? b : a));
-    host.setBack(r.x + by.x, r.y + s.g * HALL.floor);
+    host.setBack(r.x + by.x, r.y + s.g * HALL.floor, 'loss');
     s.log = [[s.t, by.x]];
     this.stood = false;
     this.palms.list = []; this.palms.f = s.g;
@@ -326,28 +329,28 @@ export class HallPiece implements StagePiece {
     this.runs[k].pieces.forEach((q, i) => { this.plats[k][i].y = r.y + q.g * HALL.floor; });
   }
 
+  allDark() { return this.way?.kind === 'door' && this.dark() >= 1; }
   /** how dark it is on the way through (0..1) */
   private dark(): number {
     const w = this.way, T = w?.kind === 'door' ? DOOR : UP;
     return !w ? 0 : w.t < T.dark ? w.t / T.dark : w.t < T.dark + T.still ? 1 : Math.max(0, 1 - (w.t - T.dark - T.still) / T.light);
   }
 
+  /** (ENG-LIGHT) behind his hall's stones nothing of the sky is drawn (hallArt.ts hallHides) */
+  hides(v: { x0: number; x1: number; y0: number; y1: number }) {
+    const r = this.rows[this.now], o = this.inBrow ? this.brow!.at : r; if (!o) return null;
+    const own = { x0: v.x0 - o.x, x1: v.x1 - o.x, y0: v.y0 - o.y, y1: v.y1 - o.y }, h = this.inBrow ? browHides(own) : hallHides(r, own);
+    return h && { x0: h.x0 + o.x, x1: h.x1 + o.x, y0: h.y0 + o.y, y1: h.y1 + o.y };
+  }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view;
-    if (layer === 'front') {
-      // (up the stair behind the wall: only there it goes dark, he in it)
-      if (this.way?.kind !== 'stair') return;
-      const r = this.rows[this.now], d = r.stair!;
-      ctx.fillStyle = `rgba(13,15,20,${this.dark().toFixed(3)})`;
-      ctx.fillRect(r.x + (d < 0 ? -140 : wide(r) - 70), r.y - 150, 210, (r.floors - 1) * HALL.floor + 150);
-      return;
-    }
     if (layer === 'screen') {
-      const a = this.way?.kind === 'door' ? this.dark() : 0;
+      // (through a door, and up the stair behind the wall: he goes into the dark and comes out of it)
+      const a = this.dark();
       if (a > 0) { ctx.fillStyle = `rgba(13,15,20,${a.toFixed(3)})`; ctx.fillRect(0, 0, v.w, v.h); }
       return;
     }
-    const x0 = v.x - 200, x1 = v.x + v.w / v.zoom + 200;
+    const x0 = v.x - 200, x1 = v.x + v.w + 200;
     if (this.inBrow) {
       this.brow!.draw(ctx, host);
       const q = this.brow!.petalAt();
@@ -355,11 +358,11 @@ export class HallPiece implements StagePiece {
       return;
     }
     this.rows.forEach((r, k) => {
-      if (r.x + wide(r) + r.pass[0] + r.pass[1] < x0 || r.x - r.pass[0] - r.pass[1] > x1) return;
+      if (r.x + wide(r) + 960 < x0 || r.x - 960 > x1) return;
       const s = this.runs[k];
       ctx.save();
       ctx.translate(r.x, r.y);
-      drawHall(ctx, r, s, k === this.now ? this.eyes : SHUT, host.player.x - r.x);
+      drawHall(ctx, r, s, k === this.now ? this.eyes : SHUT, host.player.x - r.x, [v.x - r.x - 4, v.x + v.w - r.x + 4, v.y - r.y - 4, v.y + v.h - r.y + 4]);
       if (k === this.now) for (const q of this.palms.list) drawPalm(ctx, r, q, s.t);
       for (const q of [...s.three].sort((a, b) => a.x - b.x)) drawSentry(ctx, q, (wayAt(r, s, q.x) ?? s.g * HALL.floor) - hopOf(q), s.t);
       ctx.restore();

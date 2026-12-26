@@ -47,6 +47,8 @@ for (const [orient, viewport] of [['upright', { width: 400, height: 880 }], ['si
   });
   const cdp = await ctx.newCDPSession(p), run = async (ms) => { for (let t = 0; t < ms; t += 50) { await p.clock.runFor(50); await sleep(3); } };
   const set = (body) => body && p.evaluate((s) => { const e = window.__engine(), q = e.pieces.find((k) => k.fight), pl = e.player; pl.hp = 5; new Function('q', 'f', 'H', 'pl', s)(q, q.fight, q.holes, pl); }, body);
+  /** ONE ROOM, ONE PRICE: no moment may take much longer than another. The counts above were in order while rounds two and three took 85 ms beside 36: the walls' pictures were unpacked in every frame (12-24). Under 20 ms it is only noise */
+  const took = [];
   for (const [name, ...does] of MOMENTS) {
     for (let i = 0; i < does.length; i += 2) { await set(does[i]); await run(does[i + 1]); }
     if (shots) await p.screenshot({ path: path.join(shots, `${orient}-${name.replace(/\W+/g, '-')}.png`), scale: 'css' });
@@ -62,9 +64,11 @@ for (const [orient, viewport] of [['upright', { width: 400, height: 880 }], ['si
     const over = Object.entries(M).filter(([k, v]) => v > lim[k].max), mid = (v) => [...v].sort((a, z) => a - z)[v.length >> 1] ?? NaN;
     if (!F.length) { breaches++; console.log(`${orient} ${name}: NOT READ`); continue; }
     breaches += over.length;
+    took.push([name, mid(T.d)]);
     console.log(orient.padEnd(9), name.padEnd(18), `fills and strokes ${M.fillStrokeCalls}, pictures ${M.drawImageCalls} (${M.drawImageScreens.toFixed(2)} screens), clips ${M.clips}, gradients ${M.gradients}, shadows ${M.shadowOrFilter} | 4x slower: draw ${mid(T.d).toFixed(1)} ms, worst ${Math.max(...T.d).toFixed(1)}; update ${mid(T.u).toFixed(1)}`, over.length ? `OVER: ${over.map(([k, v]) => `${k} ${v} > ${lim[k].max}`).join(', ')}` : 'ok');
     if (over.length) for (const s of r.sites.filter((q) => q.n['set shadowBlur>0'] || q.n.createLinearGradient || q.n.createRadialGradient).slice(0, 5)) console.log('   ', s.site, s.fn, JSON.stringify(s.n));
   }
+  { const least = Math.min(...took.map((q) => q[1])); for (const [name, ms] of took) if (ms > least * 1.7 && ms > 20) { breaches++; console.log(`${orient} ${name}: ${ms.toFixed(1)} ms beside ${least.toFixed(1)}: SOMETHING IS MADE IN EVERY FRAME`); } }
   // (the same reading of a stage that ships, on this machine, at its start: the milliseconds mean something only beside it)
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
   await p.evaluate(() => window.__play('7-3')); for (let i = 0; i < 16; i++) { await p.clock.runFor(250); await sleep(200); }

@@ -1,4 +1,4 @@
-/** crossArt — the look of the court crossed from above (cross.ts): flat gray and code-drawn, the toy's look until its paint. The floor is seen from
+/** crossArt — the look of the court crossed from above (cross.ts): carved stone (crossPaint.ts, ENG-W6MUD); flat gray and code-drawn until that picture is in. The floor is seen from
  *  above and everybody on it from in front (the lead's ruling): a giant is his feet and his shins like tree trunks, going up out of the
  *  picture and fading, so nobody small is ever hidden. Drawn in cells. */
 import { CROSS, type CrossGame, type LaneNow, type Walker } from './cross.ts';
@@ -6,6 +6,11 @@ import type { Square } from './picture.ts';
 import type { Material } from './materials.ts';
 import { TAU, dot, drawHim } from './himArt.ts';
 import { drawAnimal } from '../animalArt.ts'; // [ENG-W6LIGHTS]
+import { drawFloor, drawRaft, drawStill, drawStream, footOf, legOf, loadCross, put, putHim } from './crossPaint.ts'; // [ENG-W6MUD]
+import { MATERIALS } from './materials.ts'; // [ENG-W6MUD]
+
+/** [ENG-W6MUD] this frame is drawn in carved stone (crossPaint.ts); not: the flat gray look below, until the picture is in, and in any other material */
+let stone = false;
 
 /** a shin fades out over this many squares above its foot, in this many flat steps (no gradient made per frame) */
 const SHIN = { up: 1.5, steps: 6, wide: 0.27 } as const;
@@ -14,6 +19,11 @@ const SHIN = { up: 1.5, steps: 6, wide: 0.27 } as const;
 const STREAM = 0.65;
 
 function floor(ctx: CanvasRenderingContext2D, g: CrossGame, C: Material) {
+  if (stone && drawFloor(ctx, g)) {
+    for (const l of g.lanes) if (l.water) drawStream(ctx, g, l.y, l.way, g.t * STREAM);
+    for (const e of g.landings) { if (e.x0 > 0) drawStill(ctx, -0.5, e.x0 - 0.7, e.y, g.t); if (e.x1 < g.cols - 1) drawStill(ctx, e.x1 + 0.7, g.cols - 0.5, e.y, g.t); }
+    return;
+  }
   ctx.fillStyle = C.open;
   ctx.fillRect(-0.5, -0.5, g.cols, g.rows);
   for (const l of g.lanes) {
@@ -37,8 +47,7 @@ function floor(ctx: CanvasRenderingContext2D, g: CrossGame, C: Material) {
     ctx.stroke();
   }
   // (a bank that ends: still water beside it, and its own cut side, thick as no slab is, so that it is ground that stops and nothing that goes)
-  const q = g.spec.landing;
-  if (q) for (const [a, b, at, d] of [[-0.5, q.x0 - 0.5, q.x0 - 0.5, -1], [q.x1 + 0.5, g.cols - 0.5, q.x1 + 0.5, 1]] as const) {
+  for (const q of g.landings) for (const [a, b, at, d] of [[-0.5, q.x0 - 0.5, q.x0 - 0.5, -1], [q.x1 + 0.5, g.cols - 0.5, q.x1 + 0.5, 1]] as const) {
     if (b - a < 0.01) continue;
     ctx.fillStyle = C.water; ctx.fillRect(a, q.y - 0.5, b - a, 1);
     ctx.strokeStyle = C.ripple; ctx.lineWidth = 0.05; ctx.lineCap = 'round'; ctx.beginPath();
@@ -58,16 +67,24 @@ function small(ctx: CanvasRenderingContext2D, x: number, y: number, k: number, s
   ctx.save();
   // (`back`: turned the other way, on his back with its face out past his head)
   ctx.translate(x, y); ctx.scale(back ? -s : s, s);
-  if (arms) {
-    ctx.strokeStyle = C.beast; ctx.lineWidth = 0.1; ctx.lineCap = 'round';
+  if (arms) for (const line of stone ? [C.ink, '#8a6f56'] : [C.beast]) {
+    ctx.strokeStyle = line; ctx.lineWidth = stone && line === C.ink ? 0.15 : 0.1; ctx.lineCap = 'round';
     ctx.beginPath(); for (const d of [-1, 1]) { ctx.moveTo(0.14 * d, 0.3); ctx.lineTo(0.38 * d, 0.3 - 0.24 * arms); ctx.lineTo((0.46 - 0.04 * arms) * d, 0.3 - 0.66 * arms); } ctx.stroke();
   }
-  dot(ctx, 0, 0.3, 0.17, C.beast); dot(ctx, 0, 0.33, 0.1, C.loose);
+  if (stone) put(ctx, 'body', 0, 0.31, false, 1.1); else { dot(ctx, 0, 0.3, 0.17, C.beast); dot(ctx, 0, 0.33, 0.1, C.loose); }
   drawAnimal(ctx, k, 0, -0.06, 0.82, { how: 'flat', fur: C.beast, pale: C.mark, light: C.light, ink: C.ink }, { open: 1, x: look.x * 30, y: look.y * 30 });
   ctx.restore();
 }
 
 function chairs(ctx: CanvasRenderingContext2D, g: CrossGame, C: Material) {
+  if (stone) {
+    for (const x of g.spec.chairs) {
+      const at = g.squares.findIndex((q) => q.x === x);
+      put(ctx, g.turned(x) ? 'chairShut' : at < 0 ? 'chairEmpty' : 'chairTaken', x, 0);
+      if (at >= 0) small(ctx, x, 0.02, at + (g.spec.first ?? 0), 0.95, C);
+    }
+    return;
+  }
   for (let x = 0; x < g.cols; x++) {
     if (!g.spec.chairs.includes(x)) {
       ctx.fillStyle = C.hard; ctx.fillRect(x - 0.5, -0.5, 1, 1);
@@ -96,6 +113,7 @@ function chairs(ctx: CanvasRenderingContext2D, g: CrossGame, C: Material) {
 const slide = (l: LaneNow) => (l.water && l.t < CROSS.land ? -l.way * (1 - l.t / CROSS.land) : 0);
 /** the eleventh chair: plain, nothing cut in it, no wall round it */
 function plain(ctx: CanvasRenderingContext2D, q: Square, C: Material) {
+  if (stone) { put(ctx, 'plain', q.x, q.y); return; }
   ctx.fillStyle = C.edge; ctx.beginPath(); ctx.roundRect(q.x - 0.36, q.y - 0.44, 0.72, 0.88, 0.08); ctx.fill();
   ctx.fillStyle = C.loose; ctx.beginPath(); ctx.roundRect(q.x - 0.3, q.y - 0.38, 0.6, 0.4, 0.05); ctx.fill();
   ctx.beginPath(); ctx.roundRect(q.x - 0.3, q.y + 0.06, 0.6, 0.3, 0.05); ctx.fill();
@@ -105,10 +123,12 @@ function floats(ctx: CanvasRenderingContext2D, g: CrossGame, l: LaneNow, C: Mate
   const off = slide(l), h = g.him, on = h.state === 'in' && h.hop >= 1 && h.y === l.y ? g.pair(l, h.x) : -1;
   for (let x = 0; x < g.cols; x++) if (g.shadow(l, x) && !g.foot(l, x)) {
     const u = 1 - (g.beat(l) - l.t) / g.spec.shadow;
+    if (stone) { put(ctx, 'ring', x, l.y + 0.04, false, 0.5 + 0.42 * u, 0.35 + 0.65 * u); continue; }
     ctx.strokeStyle = C.ripple; ctx.lineWidth = 0.05; ctx.globalAlpha = 0.3 + 0.7 * u;
     for (const r of [0.2, 0.36]) { ctx.beginPath(); ctx.ellipse(x, l.y + 0.04, r * (0.7 + 0.4 * u), r * 0.55 * (0.7 + 0.4 * u), 0, 0, TAU); ctx.stroke(); }
     ctx.globalAlpha = 1;
   }
+  if (stone && l.who === 'slab') { drawRaft(ctx, g, l, off); return; }
   // (one more square than the board at each side, so nothing pops in or out as it slides)
   for (let x = -1; x <= g.cols; x++) {
     if (!g.foot(l, x)) continue;
@@ -122,6 +142,12 @@ function floats(ctx: CanvasRenderingContext2D, g: CrossGame, l: LaneNow, C: Mate
     }
     // (a turtle: its shell, its head out the way it swims; about to go down it pulls it in, and gone it is a shade under the water)
     const under = l.under.get(g.pair(l, x)), going = under === undefined && g.pair(l, x) === on && g.stood > CROSS.sink - CROSS.warn, low = going ? 0.05 + Math.sin(g.t * 26) * 0.02 : 0;
+    if (stone) {
+      const sunk = under === undefined ? 0 : Math.min(1, under * 1.8);
+      if (sunk > 0) put(ctx, 'turtleUnder', X, l.y + 0.05, l.way < 0, 0.94, sunk);
+      if (sunk < 1) put(ctx, going || sunk > 0 ? 'turtleIn' : 'turtle', X, l.y + low, l.way < 0, 1, 1 - sunk);
+      continue;
+    }
     ctx.globalAlpha = under === undefined ? 1 : under < 0.4 ? 1 - under * 1.8 : 0.28;
     if (!going && under === undefined) { dot(ctx, X + 0.38 * l.way, l.y - 0.02, 0.13, C.beast); dot(ctx, X + 0.42 * l.way, l.y - 0.06, 0.035, C.mark); }
     for (const d of [-0.24, 0.24]) if (!going) dot(ctx, X + d, l.y + 0.28, 0.1, C.beast);
@@ -163,14 +189,16 @@ export function drawCross(ctx: CanvasRenderingContext2D, g: CrossGame, cell: num
   ctx.scale(cell, cell);
   ctx.beginPath(); ctx.rect(0, 0, g.cols, g.rows); ctx.clip();
   ctx.translate(0.5, 0.5);
+  stone = C === MATERIALS.stone && loadCross(); // [ENG-W6MUD]
   floor(ctx, g, C);
   // (the way out, at his feet where he starts)
-  ctx.fillStyle = C.light; ctx.fillRect(S.start.x - 0.34, S.start.y + 0.34, 0.68, 0.16);
+  if (stone) put(ctx, 'way', S.start.x, S.start.y + 0.4); else { ctx.fillStyle = C.light; ctx.fillRect(S.start.x - 0.34, S.start.y + 0.34, 0.68, 0.16); }
   for (const l of g.lanes) if (l.water) floats(ctx, g, l, C);
   if (S.eleventh) plain(ctx, S.eleventh, C);
   // the shadow of the next foot, before it comes down
   for (const l of g.lanes) if (!l.water) for (let x = 0; x < g.cols; x++) if (g.shadow(l, x)) {
     const u = 1 - (g.beat(l) - l.t) / S.shadow;
+    if (stone) { put(ctx, 'shade', x, l.y + 0.2, false, 0.8 + 0.3 * u, 0.4 + 0.6 * u); continue; }
     ctx.globalAlpha = 0.25 + 0.45 * u; ctx.fillStyle = C.ink;
     ctx.beginPath(); ctx.ellipse(x, l.y + 0.18, 0.24 + 0.22 * u, 0.14 + 0.12 * u, 0, 0, TAU); ctx.fill();
     ctx.globalAlpha = 1;
@@ -185,9 +213,9 @@ export function drawCross(ctx: CanvasRenderingContext2D, g: CrossGame, cell: num
     }
   });
   // (every shin first, then the chairs, every foot, and everybody small last: no leg ever hides a chair, a small one or him)
-  feet((l, x, lift) => shin(ctx, x, l.y, stick(l, x), lift, C));
+  feet((l, x, lift) => { if (!stone) shin(ctx, x, l.y, stick(l, x), lift, C); else if (!stick(l, x)) put(ctx, legOf(l.who as Walker), x, l.y - lift, l.way < 0, 1, 0.92); });
   chairs(ctx, g, C);
-  feet((l, x, lift) => foot(ctx, x, l.y, l.who as Walker, stick(l, x), lift, C));
+  feet((l, x, lift) => { if (stone) put(ctx, stick(l, x) ? 'stick' : footOf(l.who as Walker), x, l.y + 0.06 - lift, l.way < 0); else foot(ctx, x, l.y, l.who as Walker, stick(l, x), lift, C); });
   // (the small ones still waiting; the next one is the one on his back)
   const on = g.squares.length;
   S.waiting.forEach((w, i) => {
@@ -220,7 +248,12 @@ export function drawCross(ctx: CanvasRenderingContext2D, g: CrossGame, cell: num
       ctx.globalAlpha = 1;
     }
     if (whole > 0.6 && on < S.chairs.length) small(ctx, x - (h.facing === 'left' ? -0.3 : 0.3), y - 0.36, on + (S.first ?? 0), 0.62, C, undefined, 0, h.facing !== 'left');
-    drawHim(ctx, { x, y, facing: h.facing === 'up' || h.facing === 'down' ? 'right' : h.facing, moving: u < 1, t: g.t, faint: false, whole, rubbing: h.state === 'rub' }, C);
+    if (stone) {
+      if (whole > 0) putHim(ctx, x, y, h.facing === 'left', u < 1, h.facing === 'up' ? -1 : h.facing === 'down' ? 1 : 0, whole);
+      // (the dust of the stone he is rubbed out of)
+      if (h.state === 'rub') for (let i = 0; i < 6; i++) { ctx.globalAlpha = 0.7 * whole; dot(ctx, x + Math.cos(i * 2.1) * 0.5, y + 0.6 - 1.2 * whole + Math.sin(i * 3.3) * 0.14, 0.13, '#d8ccb0'); }
+      ctx.globalAlpha = 1;
+    } else drawHim(ctx, { x, y, facing: h.facing === 'up' || h.facing === 'down' ? 'right' : h.facing, moving: u < 1, t: g.t, faint: false, whole, rubbing: h.state === 'rub' }, C);
   }
   ctx.restore();
 }

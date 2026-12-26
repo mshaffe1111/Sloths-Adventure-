@@ -12,7 +12,7 @@ import { drawOldWall, drawWallSplash, drawWallWater, tendWallWater, wallWaterBak
 
 class WallWaterPiece implements StagePiece {
   readonly kind = 'wallWater';
-  readonly layers: readonly PieceLayer[] = ['under', 'world'];
+  readonly layers: readonly PieceLayer[] = ['wall', 'world']; // (behind the flags: on 'under' the old wall hid five of 7-2's seven; found by tools/perf/thingsee.mjs, 12-24)
   /** the ledges across each, found once (which floors there are never changes; that one has gone is read as it is drawn) */
   private readonly ledges: Platform[][];
   /** (a test's: the pictures it stamps, by name) */
@@ -33,12 +33,12 @@ class WallWaterPiece implements StagePiece {
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const h = host.view, v = this.seen;
-    if (layer === 'under') tendWallWater(this.rows, this.ledges);
+    if (layer === 'wall') tendWallWater(this.rows, this.ledges);
     v.x0 = h.x; v.x1 = h.x + h.w; v.y0 = h.y; v.y1 = h.y + h.h;
     this.rows.forEach((w, i) => {
       const [l, r] = w.stone ?? [40, 40];
       if (w.x1 + r < v.x0 || w.x0 - l > v.x1 || w.top - (w.crown?.h ?? 0) > v.y1 + 40 || w.bottom < v.y0 - 40) return;
-      if (layer === 'under') { drawOldWall(ctx, w, v); for (const q of w.set ?? []) if (q.x + q.w > v.x0 && q.x - q.w < v.x1 && q.y + 260 > v.y0 && q.y - 420 < v.y1) drawW7Thing(ctx, q.n, q.look, q.x, q.y, q.w, q.flip); if (w.x1 > v.x0 && w.x0 < v.x1) drawWallWater(ctx, w, this.ledges[i], host.t, v); }
+      if (layer === 'wall') { drawOldWall(ctx, w, v); for (const q of w.set ?? []) if (q.x + q.w > v.x0 && q.x - q.w < v.x1 && q.y + 260 > v.y0 && q.y - 420 < v.y1) drawW7Thing(ctx, q.n, q.look, q.x, q.y, q.w, q.flip); if (w.x1 > v.x0 && w.x0 < v.x1) drawWallWater(ctx, w, this.ledges[i], host.t, v); }
       else if (w.x1 + 40 > v.x0 && w.x0 - 40 < v.x1) drawWallSplash(ctx, w, this.ledges[i], host.t, v);
     });
   }

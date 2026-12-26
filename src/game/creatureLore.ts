@@ -16,7 +16,6 @@ export const CREATURE_LORE: Record<string, string> = {
   tayra: 'A tayra will steal anything left out: fruit, eggs, a note, a hat. It stands up to sniff before it runs. Hop over it and keep your satchel shut.',
   caiman: 'Spectacled caimans float in the gray of the mangrove with only their eyes showing. Stomping does nothing: their backs are armour. They are very proud of this.',
   harpy: 'The night harpy is the eagle\'s cousin, who works the late shift. It slides in low and stomps. Dot will not talk about it, which means it scared her once.',
-  frog: 'Poison dart frogs are small, bright and completely sure of themselves. Everything in the jungle knows not to touch them. Pokey touched one once, very nearly. He doesn\'t talk about it either.',
   // ── met on the road ──
   royal_guard: 'The River King\'s guard has stood at the same gate for twenty years and has never once been told what he is guarding. He blocks anyone in front of him, out of habit.',
   glowworms: "Glowworms are the babies of a tiny fly, the fungus gnat. Each one hangs sticky threads and glows to bring insects to them. Glowing gnat babies live in Brazil's rainforests too. Real ones dim slowly when bothered. These ones wait for a sloth to stand still.",

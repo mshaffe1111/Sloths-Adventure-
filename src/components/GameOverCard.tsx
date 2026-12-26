@@ -5,7 +5,7 @@ import type { LevelConfig } from '../game/types.ts';
 import type { StageStats } from '../game/badges.ts';
 import { HeroPose } from './HeroPose.tsx';
 import { ClrChips, ClrRibbon, type ChipSpec } from './ClrParts.tsx';
-import { floraChip, totalKills, tuckeredLine } from './stageSummary.ts';
+import { floraChip, showsScore, totalKills, tuckeredLine } from './stageSummary.ts';
 import { shouldOfferHelp } from '../game/assist.ts';
 
 /** how long the card takes no taps after it opens (AN-1) */
@@ -49,7 +49,7 @@ export const GameOverCard: React.FC<GameOverCardProps> = ({ levelConfig, score, 
   // with the extra-lives offer on the card, Pokey lies down smaller so the card still fits an upright phone (it ran off a 400 x 720 one)
   const heroH = Math.round(Math.max(offerHelp ? 64 : 90, Math.min(170, (typeof window !== 'undefined' ? window.innerHeight : 700) * (offerHelp ? 0.14 : 0.24))));
   // (no "Score 0" when nothing was scored: UI-12)
-  const chips: ChipSpec[] = score > 0 ? [{ label: 'Score', value: score.toLocaleString(), colour: '#fde68a' }] : [];
+  const chips: ChipSpec[] = showsScore(score) ? [{ label: 'Score', value: score.toLocaleString(), colour: '#fde68a' }] : [];
   if (stats && stats.timeSec > 0) chips.push({ label: 'Time', value: fmtTime(stats.timeSec) });
   // (the same chip as the win card's: on a gather stage, of the goal, as the HUD's bar counts it; stageSummary.ts floraChip, UI-10)
   const flora = floraChip(stats);

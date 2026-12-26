@@ -10,6 +10,7 @@
  */
 import type { StageStats } from './badges.ts';
 import type { StageClock } from './clock.ts';
+import type { SetDown } from './freshThumb.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 import type { Platform, PlayerState, Rope } from './types.ts';
 
@@ -17,6 +18,8 @@ import type { Platform, PlayerState, Rope } from './types.ts';
  * Where in the frame a piece draws (engine.ts render, in this order):
  *   'far'    in view px, behind EVERYTHING in the world: after the painted scenery strips, before the deep-fall mist and the world
  *            transform; a piece of far scenery with its own parallax (pieces/viewPiece.ts: 4-8's view of her spire)
+ *   'wall'   in the world, before the water, the flags and all else in it: a building that is the whole view, its floors its own (StagePiece.covers `floors`; 7-8's
+ *            tower): flags, finds, hearts and he stand in front of it (ENG-W6LEAF)
  *   'under'  in the world, over the river's body, BEHIND the ground's earth and every platform: a piece that passes behind the banks
  *            (2-7's mail boat, on the water of each river and out of sight behind the bank's face between them; ENG-27d, the lead's
  *            ruling 11-21). Painted ground: protoArt.ts drawProtoScene draws it just before its ground; drawn ground: before the platforms
@@ -29,8 +32,8 @@ import type { Platform, PlayerState, Rope } from './types.ts';
  *   'glow'   after the DARK veil (zoneArt.ts drawDarkness), in view px (world px less the view's left and top): what glows in the dark
  *            and lights nothing (an eye pair far back, eyes.ts). Everything drawn before it is under the dark; this is over it
  */
-export type PieceLayer = 'far' | 'under' | 'back' | 'world' | 'front' | 'screen' | 'glow';
-export const PIECE_LAYERS: readonly PieceLayer[] = ['far', 'under', 'back', 'world', 'front', 'screen', 'glow'];
+export type PieceLayer = 'far' | 'wall' | 'under' | 'back' | 'world' | 'front' | 'screen' | 'glow';
+export const PIECE_LAYERS: readonly PieceLayer[] = ['far', 'wall', 'under', 'back', 'world', 'front', 'screen', 'glow'];
 
 /** what a piece may read of the engine: live, each read the engine's own value now */
 export interface PieceHost {
@@ -93,11 +96,15 @@ export interface PieceHost {
    * set him down at (x, feet y) with nothing lost, as a soft fall does (a short safe time, the view cut to him, every crumbled platform
    * whole): a giant's stamp knocks him back to its last firm print (gait.ts). Never a heart
    */
-  setBack(x: number, y: number, /** a heart went for this one already: one fall, not two (engine.ts fellFree) */ paid?: boolean): void;
+  setBack(x: number, y: number, /** a loss, or the way on: may the thumb that is down walk him on? (freshThumb.ts SetDown) */ as: SetDown, /** a heart went for this one already: one fall, not two (engine.ts fellFree) */ paid?: boolean): void;
   /** a piece that puts him back by its own hand, not by `setBack`, says so: one more fall for the General's count (engine.ts fellFree) */
   fell?(): void;
   /** from now a lost heart or life puts him back here, when it is further on than the place he would have come back to (a firm print) */
   respawnAt(x: number, y: number): void;
+  /** A PLACE KEPT WITHOUT A FLAG (ENG-SWIM, 8-6: no word and no flag up there): a run the phone cuts off comes back here (flagResume.ts), and the piece is given `held` again (StagePiece.resume). Whole numbers, 0 and up */
+  keep?(x: number, y: number, held: readonly number[]): void;
+  /** he has this find of the stage's (finds.ts id): kept at once, and nothing opens and nobody speaks till he is at the door (ENG-SWIM) */
+  take?(findId: string): void;
   /**
    * Dot says this line now, as a must on every help setting (a giant's rule said again after his put-backs, gait.ts REMIND). Unset on
    * a host that has no guide (a test's)
@@ -183,10 +190,15 @@ export interface PieceHost {
   flagAt?(x: number, y: number): void;
   /** the ground he stood on before now is no place to put him back on (it lies under water) */
   forgetGround?(): void;
+  /** his thumbs as they are, held by a piece or not (freshThumb.ts, dream.ts): `on`, one is on the glass, or a key or button down; the way it pushes; and how many new inputs there have been
+   *  (InputEngine.moves: a new touch, a new way, a flick). Unset: no input */
+  glass?(): { on: boolean; pushes: -1 | 0 | 1; moves: number; /** the finger that steers and where it is, across (css px); null: none does, or it is a key */ finger?: { id: number; x: number; lean?: -1 | 0 | 1 } | null };
   /** the way his thumb is held now (pieces/turnPiece.ts: pushing on against a wheel), 0 for neither */
   readonly steer?: -1 | 0 | 1;
   /** the picture leaves him, goes this way and comes back; the world is held meanwhile, and any press ends it (lookAlong.ts) */
   travel?(row: import('./lookAlong.ts').TravelRow): void;
+  /** how long ago (s) this line of the level's was said, this run; Infinity: it was not (heard on another day it is not said again) (ENG-W7DIG) */
+  sinceSaid?(text: string): number;
   // [/ENG-W6TIDE]
   /** both his thumbs are this reader's from now on (thumbs.ts, inputEngine.ts takeThumbs), or given back (null) (ENG-W6LEAF) */
   thumbs?(reader: import('./thumbs.ts').ThumbReader | null): void;
@@ -260,12 +272,23 @@ export interface StagePiece {
   carries?(): boolean;
   /** (ENG-W7SENTRY) a short moment of this piece's: his thumb does nothing while it lasts, and he stands (they hold the door for him, and he looks back) */
   stops?(): boolean;
+  /** (ENG-W5T) its level has a light and an air of its own: none of the world's hanging leaves, drifting lights, haze and edge shade is laid over it (scenery.ts renderOverlay) */
+  readonly ownAir?: boolean;
+  /** (ENG-W5T) what stands under his feet here throws up no dust: a leaf (engine.ts spawnJumpDust) */
+  dustless?(x: number, y: number): boolean;
+  /** (ENG-W5T) the hour turns when this piece says, not at a place: to the painting `set`, `k` of the way (0..1), once `near` is true so far that its strips are to be fetched. Null: not this piece's */
+  hourBy?(): { set: string; k: number; near: boolean } | null;
   /** one fixed step (dt s) */
   step(dt: number, host: PieceHost): void;
   /** it has him on his back: his thumb does nothing for this step, and what he holds is his again after (pieces/copyHandPiece.ts) */
   readonly limp?: boolean;
+  /** (ENG-W6LEAF) IT PAINTS WHAT STANDS BEHIND HIM OVER THE PICTURE: a wall, a hall, a house, a great tree, a storm sky; and in which of its layers. What he must see is then drawn after that layer,
+   *  whichever piece comes first (pieces/index.ts seenAfter): it hid flags in five levels, two of them live. A piece that paints such a thing on 'wall' need not say so: that lies behind the flags */
+  readonly paintsOver?: 'under' | 'back' | 'world';
   /** draw on one of its layers (ctx is in world px for 'back', 'world' and 'front', screen px for 'screen') */
   draw?(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost): void;
+  /** THE LINES IT TEACHES BY `host.tip`, every one: Normal's own setting says such a line only if its words stand in dotTips.ts FIRST_OF, and is silent otherwise. w8Says.test.ts holds that each is heard */
+  teaches?(): readonly string[];
   /** he has respawned at a flag: put back what his run changed (a required piece is whole again, STAGE-RULES) */
   respawn?(host: PieceHost): void;
   /** what he did in a carved picture, the squares in his order, once, as it is done (PieceHost.handOut): the hall that falls where he dug (dugHallPiece.ts) */
@@ -278,6 +301,8 @@ export interface StagePiece {
   lifts?(x: number, y: number): boolean;
   /** (ENG-LIGHT) what of the view this piece paints over whole and solid, behind the ground (world px, pushed onto `out`): nothing of the backdrop is drawn under it */
   covers?(host: PieceHost, out: import('./protoArt.ts').WaterCover[]): void;
+  /** the one box of this view that is solid with this piece's own walls for certain (world px), or null: the backdrop is cut to what is open beside it (backdropOpen.ts), as beside a great tree's trunk */
+  hides?(view: { x0: number; x1: number; y0: number; y1: number }): { x0: number; x1: number; y0: number; y1: number } | null;
   /** (ENG-LIGHT) ... and how far down from the view's top it hangs solid before the backdrop, side to side (world y), or nothing */
   coversTo?(host: PieceHost): number | undefined;
   /** the lights this piece cuts in the dark veil this frame (world px, pushed onto `out`): Dot's lamp (pieces/lampPiece.ts). Returns the
@@ -289,6 +314,19 @@ export interface StagePiece {
   readonly guideThings?: readonly import('./dotGuideView.ts').GuideW5[];
   /** (ENG-W6A) under the title card, once every sheet the stage asked for is in: what it draws from is made now, so nothing is baked in play */
   settle?(): void;
+  /** WHAT IS TO BE HEARD while this piece has him (asked every step): so much of the level's tune (0 to 1), and the air round him in place of the world's own (audio/ambience.ts). Both go back when the level ends (ENG-SWIM) */
+  /** Dot is out here in the stage, in this piece's own picture: no second one by him (GuideView.dotOut) */
+  dotOut?(): boolean;
+  /** the plain words over the stage while its own way of moving is new to him (PieceWords.tsx), or null; nobody's voice. Asked every step (ENG-SWIM) */
+  words?(): string | null;
+  /** nobody says a word now: every card goes, up or waiting (GuideView.hushAll; ENG-SWIM: 8-6, in the air) */
+  hushes?(): boolean;
+  soundsLike?(): { tune: number; air?: 'wind_only' };
+  /** the level starts, and the last run of it was cut off at a place this piece had kept (PieceHost.keep): go on from there. False: it cannot, and he starts at the beginning */
+  resume?(host: PieceHost, held: readonly number[]): boolean;
+  /** (ENG-W5T) what this piece holds that a flag must keep (whole numbers, 0 and up): given back by `restored` when a run the phone cut off goes on at that flag, he stands there already. One piece a level */
+  forFlag?(): number[];
+  restored?(host: PieceHost, held: readonly number[]): void;
   /** [ENG-W6LIGHTS] every piece of the stage has started, before its first picture */
   placed?(host: PieceHost): void;
   /** [ENG-W6LIGHTS] a priced drop at x puts him back here, not on the last ledge he left (Flicker's lantern); null: the ledge, as ever */
@@ -296,6 +334,8 @@ export interface StagePiece {
   /** the boxes (world px) of what this piece shows that the stage is ABOUT right now (4-2's feather while it drifts): pushed onto `out`,
    *  they join Dot's `must` set (GuideView.wants, dotGuidePerch.ts placeBubble), so her card never covers them (ENG-CAM39 job 15) */
   guideWants?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
+  /** the boxes (world px) of whom he must SEE now, wherever they are: the goal's sign, where it hangs over one, goes all but away till it is past (hud/seeThrough.ts; the hearts, the lives and the Menu stay). ENG-W6LIGHTS */
+  mustSee?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
   /** the boxes (world px) of what this piece has LIVE now that may cost him, and its warning (GuideView.dangers): no card is put on one, and one that comes
    *  under a card moves it (rings on the water and what comes up in them, pieces/ringsPiece.ts, ENG-W6A) */
   /**
@@ -307,14 +347,34 @@ export interface StagePiece {
   guideDangers?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
   /** what Dot reads of the light this frame (3-4's hum, dotLight.ts): a piece that makes her light writes `out` (on: true); others leave it */
   dotLight?(host: PieceHost, out: import('./dotLight.ts').DotLight): void;
+  /** it helps who gets nowhere by itself, and to go to and fro is how it is played: the guide's back-and-forth watch ("Try over here.") keeps quiet on its stage */
+  readonly helps?: true;
+  /** (ENG-W6HERD) no dark edge round the picture on its stage: who matters is high up or far out in it, and must not lose light there (scenery.ts drawVignette) */
+  readonly evenLight?: true;
+  /** (ENG-W6HERD) no leaf strands swaying before the picture's top edge on its stage: they hang there as a climb does (life.ts renderSwayLeaves) */
+  readonly noStrands?: true;
   /** on a stage that ends by itself (GeneratedStage.endsSelf): it ends now, where he stands. The engine then does all that a touched door does */
   ends?(): boolean;
+  /**
+   * HOW FULL THE MUSIC IS while this piece has a say in it, asked again and again: `full` 1 as ever, less and it gets thinner (the drums go, then the figures, the bass, the chords), 0 the tune alone
+   * (adaptive.ts); `lullaby`: the stage's piece gives way to Meeca's lullaby. null: nothing to say. Said no more, or the stage left or begun again, and the whole music is back (ENG-W6LIGHTS)
+   */
+  music?(): { full: number; lullaby?: boolean } | null;
+  /** WHAT THE THIRD STAR IS FOR on a level with no clock behind it (stagePlan.ts StageSpec.untimed): has he done it? Something the level can give, asked as it ends. A piece that has nothing of the kind
+   *  leaves it out (ENG-W6MUD, the lead 12-25) */
+  readonly star?: boolean;
   /** the level's own ending is playing: the HUD steps aside (hearts, sign, all of it) till it is over */
   ending?(): boolean;
+  /** Dot is out in the stage itself, drawn by this piece: no second one by him (GuideView.dotOut) */
+  dotOut?(): boolean;
   /** how far he is, 0 to 1, for the bar at the top, where his place cannot say it (halls one beside the other, entered by doors); unset: the travel mode's */
   far?(): number;
+  /** how far the door has its light, 0 to 1, where this piece gives it that: a dark one has little glow about it and no "Touch the door!" on it [ENG-W5T] */
+  doorLit?(): number;
   /** he has reached the open exit (the door's own moment begins): a piece's exit moment starts here */
   exit?(host: PieceHost): void;
+  /** nobody may be woken here: at the door he does not cheer, he waves, his mouth shut; and the door does not chime, `exit` says what is heard (ENG-SWIM: pieces/swoopPiece.ts) */
+  readonly softly?: true;
   /** a tap during the exit's moment: a piece's exit moment ends now, at its end state */
   skip?(): void;
   /** its exit moment is still playing: the clear card waits for it (each piece bounds its own; a tap ends it, `skip`) */
@@ -333,6 +393,8 @@ export interface StagePiece {
   readonly oneScreen?: FocusBox;
   /** while a piece carries him: it lays the picture's top left corner (world px) after the view has eased on, or leaves it (ENG-W6LEAF: pieces/greatBirdPiece.ts) */
   layView?(host: PieceHost, cam: { x: number; y: number }): void;
+  /** a stage that shows more of the world than usual (its `view`) comes in to every level's own nearness while he goes on foot: 0 its own wide view, 1 the usual (ENG-SWIM: pieces/swoopPiece.ts) */
+  comesIn?(): number;
   /** while it carries him through open air: how far the painted backdrop is let down to the bottom of the view (0..1, scenery.ts letBackdropDown) (ENG-W6LEAF) */
   backdropLow?(host: PieceHost): number;
   /**
@@ -343,6 +405,8 @@ export interface StagePiece {
   drawHero?(ctx: CanvasRenderingContext2D, host: PieceHost): boolean;
   /** he is held where he is this step: no thumb of his moves him (the engine takes what is held for the frame, and gives it back) */
   holdsHim?(): boolean;
+  /** it has the whole picture dark this frame (a way through a door): nothing under it is seen, and the ground of the place he comes to is painted a few squares a frame */
+  allDark?(): boolean;
   /** what this piece adds to the stage's report as it ends (badges.ts StageStats), or nothing */
   stats?(): Partial<StageStats> | undefined;
 }

@@ -1,6 +1,6 @@
 /**
  * litWordArt — a word cut in a slab of stone, and lit (litWord.ts): one look for every level of World 7. Both pictures of a word, dark and lit, are made once and kept (its glow is
- * many soft strokes: never made in a frame); a frame draws one of them, or while it lights the lit one over the dark. A stand-in until the slab is painted: the letters stay.
+ * many soft strokes: never made in a frame); a frame draws one of them, or while it lights the lit one over the dark. The slab is climbStone.ts's carved one, as long as the word; drawn only till its picture is in.
  */
 import { FONT_UI } from './fonts.ts';
 import { LIT } from './litWord.ts';

@@ -1,7 +1,7 @@
 /**
  * w7FaceArt — World 7's bank faces dressed with Matt's painted World 7 set dressing (src/assets/w6to10/props-made w7c and its second look
  * w7c-b), so the deep stone under the floor is not one block repeated down half an upright screen (STAGE-RULES §5b items 2 and 6, QA
- * 2026-10-29): fig roots breaking through under the floor's lip, a sloth statue buried to its chest in the soil.
+ * 2026-10-29): a sloth statue buried to its chest in the soil.
  * One piece every FACE_EVERY px or so along a bank, chosen and placed by its spot (the same bank always looks the same), clipped to the
  * bank's face, never over the floor's top band. Pictures only: nothing here is solid.
  *
@@ -14,9 +14,9 @@ import type { Platform } from './types.ts';
 export const W7_FACE_URLS = [new URL('../assets/w6to10/props-made/w7c.webp', import.meta.url).href, new URL('../assets/w6to10/props-made/w7c-b.webp', import.meta.url).href] as const;
 type F = { x: number; y: number; w: number; h: number };
 /** the frames of each look (w7c.json, w7c-b.json) */
-const FRAMES: ReadonlyArray<Record<'figs' | 'statue', F>> = [
-  { figs: { x: 0, y: 472, w: 463, h: 403 }, statue: { x: 0, y: 0, w: 253, h: 468 } },
-  { figs: { x: 0, y: 456, w: 467, h: 374 }, statue: { x: 0, y: 0, w: 244, h: 452 } },
+const FRAMES: ReadonlyArray<{ statue: F }> = [
+  { statue: { x: 0, y: 0, w: 253, h: 468 } },
+  { statue: { x: 0, y: 0, w: 244, h: 452 } },
 ];
 /** about how far apart the pieces stand along a bank (px), and how far under the floor's top the face starts */
 const FACE_EVERY = 520;
@@ -89,29 +89,28 @@ export function drawW7Face(ctx: CanvasRenderingContext2D, p: Platform, bottom: n
       const look = hash01(at, 7) < 0.5 ? 0 : 1;
       const img = imgs[look]!;
       const flip = hash01(at, 9) < 0.5;
-      // (fig roots only under the floor's lip; lower down a statue now and then. No fallen column: lying in the soil face with nothing
+      // (a statue now and then. No fallen column: lying in the soil face with nothing
       // under it, it read as a slab hanging in the air, the lead's QA 2026-10-29)
-      if (row > 0 && r < 0.6) continue;
-      const kind = row === 0 && r < 0.6 ? 'figs' : 'statue';
-      const f = FRAMES[look][kind];
-      // fig roots hang from just under the floor's lip; a statue is buried to its chest
-      const w = Math.min(kind === 'figs' ? 230 : 110, p.width - 30);
+      // (and no fig roots any more either: the ground of World 7 has its own brown ones painted in it, and these lay over them bright red, a leaf or two loose in the soil and
+      // their ends cut off straight; ART-W6's sweep, 12-24. They still hang on 7-2's old walls, drawW7Thing)
+      if (r < 0.6) continue;
+      const f = FRAMES[look].statue;
+      // a statue is buried to its chest
+      const w = Math.min(110, p.width - 30);
       // (the whole piece inside its bank, EDGE px in from both ends: a piece cut off at the bank's edge left a ruler-straight seam)
       if (p.width < w + 2 * EDGE) continue;
       const x = Math.max(p.x + EDGE, Math.min(p.x + p.width - EDGE - w, x0));
       const h = (w * f.h) / f.w;
       const base = top + row * ROW_EVERY;
-      const y = kind === 'figs' ? base - 30 : base + 30;
+      const y = base + 30;
       ctx.save();
       ctx.translate(x + w / 2, y);
       // (a statue sits IN the soil: a soft dark hollow round it, so it is set into the bank, not pasted on)
-      if (kind === 'statue') {
-        const g = ctx.createRadialGradient(0, h * 0.55, w * 0.2, 0, h * 0.55, w * 0.95);
-        g.addColorStop(0, 'rgba(14, 12, 9, 0.5)');
-        g.addColorStop(1, 'rgba(14, 12, 9, 0)');
-        ctx.fillStyle = g;
-        ctx.fillRect(-w, h * 0.55 - w, w * 2, w * 2);
-      }
+      const g = ctx.createRadialGradient(0, h * 0.55, w * 0.2, 0, h * 0.55, w * 0.95);
+      g.addColorStop(0, 'rgba(14, 12, 9, 0.5)');
+      g.addColorStop(1, 'rgba(14, 12, 9, 0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(-w, h * 0.55 - w, w * 2, w * 2);
       if (flip) ctx.scale(-1, 1);
       ctx.drawImage(img, f.x, f.y, f.w, f.h, -w / 2, 0, w, h);
       ctx.restore();
@@ -129,6 +128,13 @@ const THINGS: ReadonlyArray<Record<WallThing, F>> = [
 /** how much of the wall's own dark lies on them */
 const THING_DARK = 0.46;
 const things = new Map<string, HTMLCanvasElement>();
+/** its box in the world: its foot (roots, a column: its middle) at y, its middle at x, w wide */
+export function thingBox(n: WallThing, look: 0 | 1, x: number, y: number, w: number): { x0: number; x1: number; top: number; bottom: number } {
+  const f = THINGS[look][n], h = (w * f.h) / f.w, top = n === 'roots' || n === 'column' ? y - h / 2 : y - h;
+  return { x0: x - w / 2, x1: x + w / 2, top, bottom: top + h };
+}
+/** THE ROOTS HANGING ON A STAGE'S OLD WALLS (GeneratedStage.wallWater's set), brown and not to be climbed: where, so that a test can keep them away from every way up */
+export const wallRoots = (rows: ReadonlyArray<{ set?: ReadonlyArray<{ n: WallThing; look: 0 | 1; x: number; y: number; w: number }> }>) => rows.flatMap((r) => (r.set ?? []).filter((q) => q.n === 'roots').map((q) => thingBox(q.n, q.look, q.x, q.y, q.w)));
 /** one of them, its foot (roots, a column: its middle) at y, its middle at x, w wide */
 export function drawW7Thing(ctx: CanvasRenderingContext2D, n: WallThing, look: 0 | 1, x: number, y: number, w: number, flip = false) {
   if (!w7FaceReady() || typeof document === 'undefined') return;
@@ -141,10 +147,13 @@ export function drawW7Thing(ctx: CanvasRenderingContext2D, n: WallThing, look: 0
     const g = c.getContext('2d');
     if (!g) return;
     g.drawImage(imgs[look]!, f.x, f.y, f.w, f.h, 0, 0, c.width, c.height);
-    g.globalCompositeOperation = 'source-atop'; g.fillStyle = `rgba(16, 24, 22, ${THING_DARK})`; g.fillRect(0, 0, c.width, c.height);
+    g.globalCompositeOperation = 'source-atop';
+    // (roots in the wall's own gray-brown: orange, they read as a way up; only what is green and leafy is one. The lead, 12-24)
+    if (n === 'roots') { g.fillStyle = 'rgba(78, 71, 64, 0.62)'; g.fillRect(0, 0, c.width, c.height); }
+    g.fillStyle = `rgba(16, 24, 22, ${THING_DARK})`; g.fillRect(0, 0, c.width, c.height);
     things.set(key, c);
   }
-  const top = n === 'roots' || n === 'column' ? y - h / 2 : y - h;
+  const { top } = thingBox(n, look, x, y, w);
   if (!flip) { ctx.drawImage(c, x - w / 2, top, w, h); return; }
   ctx.save(); ctx.translate(x, top); ctx.scale(-1, 1); ctx.drawImage(c, -w / 2, 0, w, h); ctx.restore();
 }

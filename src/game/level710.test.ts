@@ -1,5 +1,6 @@
 /** 7-10 IN ITS PLACE (DIRECT-65): World 7's guardian is the room where nobody is beaten, on the map, in the story, in the save. What happens in it: golemFight.test.ts. */
 import './headlessDom.ts';
+import { builtStageKeys } from './stageManifest.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -11,7 +12,6 @@ import { setDifficulty } from './difficulty.ts';
 import { bossPanels, bossSpeaksFirst, BOSS_STORIES } from './storyBosses.ts';
 import { sceneList, scenePanels, unlockedScenes } from './sceneList.ts';
 import { AFTER_BOSS, nextAfterBoss } from './storyChapters.ts';
-import { GOLEM_TALK, golemTalk, MATT_SAID_YES, word710 } from './words710.ts';
 import { storyBefore } from '../components/screenFlow.ts';
 import { goalInfo } from '../components/hud/goalInfo.ts';
 
@@ -22,6 +22,9 @@ test('the level the map opens is the room, on both settings: no guardian to stri
   for (const s of ['normal', 'easy'] as const) {
     const st = generateStage(LVL(), s);
     assert.ok(st.fight && st.copies, `${s}: the fight is laid`);
+    assert.equal(st.ownLight, true, 'the world lays no haze over him'); assert.equal(st.gray, undefined);
+    assert.ok(!builtStageKeys(st).includes('crumble'), 'none of the ruins\' own kit is seen in his room: not waited for');
+    assert.ok(st.platforms.every((p) => p.art === 'hidden'), 'and no ground of its own under his');
     assert.equal(st.boss ?? null, null); assert.equal(st.arena ?? null, null);
   }
   assert.equal(LVL().objectiveType, 'boss_lair', "it is still World 7's guardian: its medal, its stars and World 8 hang on that");
@@ -69,14 +72,16 @@ test('won, the level ends by itself, once, with points on its card for the findi
   assert.equal(score, 20000 + 2000 * r.p.hp);
 });
 
-// ── the words that wait for Matt (words710.ts) ──
-test('every word that waits for Matt comes from the one table, and his yes is one line of it', () => {
-  const src = readFileSync(new URL('./words710.ts', import.meta.url), 'utf8');
-  assert.equal(src.match(/MATT_SAID_YES: boolean = /g)?.length, 1);
-  assert.deepEqual(BOSS_STORIES[7].defeat, GOLEM_TALK[MATT_SAID_YES ? 'next' : 'now']); assert.deepEqual(golemTalk(true), GOLEM_TALK.next);
-  assert.equal(bossPanels(7, 'defeat', 'Stone Idol Golem')[0].chapter, `${MATT_SAID_YES ? 'MUCH BETTER' : 'VICTORY'} · STONE IDOL GOLEM`);
-  assert.equal(bossPanels(7, 'defeat', 'Stone Idol Golem', false, true)[0].chapter, 'MUCH BETTER · STONE IDOL GOLEM');
-  const list = sceneList(), ctx = { finds: [], thornHeart: false, bossName: () => 'Stone Idol Golem' }, text = (id: string) => scenePanels(list.find((e) => e.id === id)!, ctx).map((p) => p.text).join(' ');
-  assert.equal(list.find((e) => e.id === 'beaten7')!.title, word710('scene')); assert.equal(list.find((e) => e.id === 'beaten7')!.hint, word710('hint')); assert.equal(list.find((e) => e.id === 'mem_photograph')!.hint, word710('hint'));
-  assert.ok(text('mem_photograph').includes(word710('hollow'))); assert.ok(text('boss8').includes(word710('eighth')));
+// ── the words (SCOUT-W7's page; Matt's yes, 12-24) ──
+test('nobody talks as if he had lost: his talk, its card, the scene in the list, the photograph, the next guardian, Pokey\'s journal', () => {
+  const list = sceneList(), ctx = { finds: [], thornHeart: false, bossName: () => 'Stone Idol Golem' }, of = (id: string) => list.find((e) => e.id === id)!, text = (id: string) => scenePanels(of(id), ctx).map((p) => p.text).join(' ');
+  const talk = bossPanels(7, 'defeat', 'Stone Idol Golem');
+  assert.equal(talk[0].chapter, 'MUCH BETTER · STONE IDOL GOLEM'); assert.equal(bossPanels(6, 'defeat', 'Marsh Reaver')[0].chapter, 'VICTORY · MARSH REAVER');
+  assert.deepEqual(talk.map((p) => `${p.speaker === 'Pokey' ? 'P' : 'G'}: ${p.text}`), [
+    'G: In... under... an hour. You are... so... fast.', 'P: Say that again. Slower. I want to enjoy it.', 'G: It... is gone. The way up... is open. None... may... pass... quickly.', 'P: Finally. Somebody I can keep up with.',
+    'G: I... have... waited... a thousand... years. For...', 'P: Take your time.', 'G: I... always... do.', 'G: Behind... the itch... there is... a photograph. The General asked me... to keep it... from you. I am... sorry. I do not... think... I should.',
+  ]);
+  assert.deepEqual([of('beaten7').title, of('beaten7').hint, of('mem_photograph').hint], ['The Thousand-Year Itch', 'Meet the guardian of World 7.', 'Meet the guardian of World 7.']); assert.equal(of('beaten6').title, 'Marsh Reaver Falls');
+  assert.match(text('mem_photograph'), /Where it had itched, a hollow\. Inside, wrapped in cloth, a photograph\./); assert.match(text('boss8'), /They say you have met seven of us\./);
+  const src = readFileSync(new URL('./pokeyJournal.ts', import.meta.url), 'utf8'); assert.match(src, /A stone listened\. Politely\./); assert.match(src, /I walked up and down on him all evening\. He says it helped\./);
 });

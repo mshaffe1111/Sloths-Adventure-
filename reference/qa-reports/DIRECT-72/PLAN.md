@@ -18,7 +18,11 @@ The level is `src/game/direct/level72.ts`, its tests `src/game/directLevel72.tes
 ### What the look taught
 - A bank open on both sides must be about 200 px wide or more: narrower, its two broken edges cross and nothing is painted, though he still bumps into it.
 - A bank right under another's corner gets no painted edge; let it stand out a hand (16 px).
-- A brown vine laid at the wall's very corner is drawn on the wall; anywhere else it has a pale flat pillar behind it.
+- NEVER MORE THAN 4 S WITH NOTHING TO DO (ENG-BOTS2's pace test, 12-24): two heaves of old paving to hop on (the first bird sleeps on the first) and a worn hollow to hop out of, level72.ts GROUND_72 `heaved`, `worn`, `heavedB`.
+- A rock face with a ruler's cut: the painter takes its side for closed when ANY higher bank begins at that very x, or one rests on it. Lay its foot as a piece of its own, 4 px in and 6 px under, and a carved course over the joint. The garden's ground runs 70 px in under the second wall for the same reason.
+- The roots painted into the old wall (temple-walls.webp) are thin and gray-brown now: tools/art/w7/dimroots.py.
+- EASY WAITS FOR HIM (the lead, 12-24; ENG-BOTS2 measured that over 2.4 s of thinking nobody got up): a stone stays 7 s under his feet on Easy (climbStones.ts STONE.stayEasy); hopped off, it goes on as quick as ever. Counted with `climb72.ts --easy --think 3.5`: up every time, no heart. Normal goes by the breath, to the frame.
+- A way up stands clear in front of the wall's corner (vineTop.ts CLIMB_CLEAR, 26 px; handMade.test.ts asks it) and is drawn in green leaf (climbStone.ts, ART-W6). Nothing brown hangs beside it: what is green and leafy is the way up, nothing else looks like one (the lead, 12-24; look/garden-vine.jpg).
 - Where the first stone of a storey stands, a wall must be beside it.
 
 ## The game

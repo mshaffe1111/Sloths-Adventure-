@@ -41,6 +41,8 @@ export const TWO = {
   /** a head rolls up the arm; settles; the three-cornered one sits crooked for so long, and turns; an eye opens; a look at each other; one stands up, or sits down; a palm is held out; the round one's
    *  hand goes to the vine, and the other's; so long after he is on it; the vine comes down, or goes up (s) */
   rolls: 0.9, settle: 0.45, crooked: 0.55, turns: 0.8, opens: 0.35, looks: 1.1, stand: 1.0, moves: 0.5, grips: [0.9, 0.45], takes: 0.6, draws: 0.8,
+  /** a loose stone is so high, the row so wide (px); one falls so long after the one under it, and is dust so long after it has come down (s) */
+  stone: 60, stones: 30, next: 0.07, dust: 0.45,
   /** he stands on the edge so long, and they sit down (s). The last look down at them, from so far under the edge on (px) till he is so near the door (px), or, with no door on their edge, so far from them;
    *  the view at most so many times as wide as it is, and asked for with as much more room as he runs in so long (s); so much of it on either side of him (px) */
   /** he is down on their floor again so long, and they let go of the vine: sitting down and a palm held out is 1.5 s more, so within 2 s it is there for him (the lead, 12-23) */ falls: 0.3, leaves: 0.3, nears: 150, byDoor: 90, far: 500, wideLast: 4, lead: 0.4, ahead: 120,
@@ -55,9 +57,10 @@ export const seated = (n: 0 | 1): number => TWO.rolls + TWO.settle + (n ? TWO.cr
 export const side = (k: number): -1 | 1 => (k ? 1 : -1);
 
 /** `x`: the middle between them; `floor`: what they sit on; `sky`: the edge he climbs out by (the beat's own floor) */
-export interface TwoBodiesRow { x: number; floor: number; sky: number }
+export interface TwoBodiesRow { x: number; floor: number; sky: number; /** LOOSE STONES stand on the edge's end, from this height down (px, world y), till the friends have stood up and he has been down with them: who falls in from above comes down to them,
+   *  whichever way he leans, and not out past them (DIRECT-58, 12-24: whoever held right on 7-4 never met them) */ shut?: number }
 /** the ids of their platforms: knees (while both sit there whole), and the two palms (there while they are held out, never moving); the vine's id; and on which side of it the edge begins */
-export interface TwoBodiesLaid extends TwoBodiesRow { laps: readonly number[]; palms: readonly number[]; vine: number; lip: -1 | 1 }
+export interface TwoBodiesLaid extends TwoBodiesRow { laps: readonly number[]; palms: readonly number[]; vine: number; lip: -1 | 1; /** the loose stones' platform */ stones?: number }
 
 type Span = { x0: number; x1: number; y: number };
 /** the side of the vine on which the edge begins, near enough to it and long enough to land on; 0: neither */
@@ -73,6 +76,7 @@ export function twoBodiesFaults(r: TwoBodiesRow, floors: ReadonlyArray<Span>): s
   if (!(sky >= TWO.sky[0] && sky <= TWO.sky[1])) out.push(`${at}: the edge he climbs out by is ${sky} px over their floor: ${TWO.sky[0]} to ${TWO.sky[1]}`);
   if (!lipSide(r, floors)) out.push(`${at}: no edge at y ${r.sky} that begins ${TWO.lip[0]} to ${TWO.lip[1]} px beside their vine (x ${v}), so x0 ${v + TWO.lip[0]} to ${v + TWO.lip[1]}, or x1 ${v - TWO.lip[1]} to ${v - TWO.lip[0]}, and 120 long`);
   if (floors.some((q) => Math.abs(q.y - r.sky) < 1 && q.x0 < v + TWO.lip[0] && q.x1 > v - TWO.lip[0])) out.push(`${at}: the edge at y ${r.sky} lies over their vine (x ${v})`);
+  if (r.shut !== undefined && !(sky - (r.floor - r.shut) < 0 && r.sky - r.shut >= 3 * TWO.stone)) out.push(`${at}: its loose stones from y ${r.shut} to the edge at ${r.sky}: over the edge, three stones or more`);
   const step = floors.find((q) => q.y < r.floor - 1 && q.y > r.sky + 1 && q.x1 > r.x - TWO.clear && q.x0 < r.x + TWO.clear);
   if (step) out.push(`${at}: a floor at y ${step.y}, x ${step.x0} to ${step.x1}, is a step past them: none within ${TWO.clear} px between their floor and the edge`);
   return out;
@@ -80,7 +84,8 @@ export function twoBodiesFaults(r: TwoBodiesRow, floors: ReadonlyArray<Span>): s
 
 export function layTwoBodies(r: TwoBodiesRow, floors: ReadonlyArray<Span>, put: (p: Omit<Platform, 'id'>) => Platform, hang: (v: Omit<Vine, 'id'>) => Vine): TwoBodiesLaid {
   const top = (x: number, y: number, half: number, more: object) => put({ x: x - half, y, width: half * 2, height: 18, type: 'solid', art: 'kit', ...more } as Omit<Platform, 'id'>).id;
-  return { ...r, laps: [-1, 1].map((d) => top(r.x + d * TWO.neck, r.floor - TWO.lap, TWO.lapHalf, { broken: true, rises: true })), palms: TWO.held.map((y, k) => top(r.x + side(k) * TWO.col, r.floor - y, TWO.half, { broken: true, rises: true })),
+  const d = lipSide(r, floors) || 1, up = floors.find((q) => Math.abs(q.y - r.sky) < 1 && Math.abs((d > 0 ? q.x0 : q.x1) - r.x - TWO.vine) <= TWO.lip[1] + 1), stones = r.shut === undefined || !up ? undefined : put({ x: d > 0 ? up.x0 : up.x1 - TWO.stones, y: r.shut, width: TWO.stones, height: r.sky - r.shut, type: 'solid', art: 'kit', rises: true } as Omit<Platform, 'id'>).id;
+  return { ...r, ...(stones === undefined ? {} : { stones }), laps: [-1, 1].map((d) => top(r.x + d * TWO.neck, r.floor - TWO.lap, TWO.lapHalf, { broken: true, rises: true })), palms: TWO.held.map((y, k) => top(r.x + side(k) * TWO.col, r.floor - y, TWO.half, { broken: true, rises: true })),
     // (a climb like any other; its piece draws it: Vine.rope)
     vine: hang({ x: r.x + TWO.vine, topY: r.sky, bottomY: r.floor - TWO.curled, swaySpeed: 0, swayPhase: 0, vineType: 'tree_climb', rope: true, wide: TWO.wide }).id, lip: lipSide(r, floors) || 1 };
 }

@@ -15,7 +15,6 @@
 import type { FirstClear, PlayRecord } from './playRecords.ts';
 import { isPetalStage } from './stagePlan.ts';
 import { dotPresent } from './wayside.ts';
-import { word710 } from './words710.ts';
 
 export const POKEY_JOURNAL: Record<number, string> = {
   1: "Left home. Dot says I forgot something. I didn't. I checked.",
@@ -118,24 +117,24 @@ export const STAGE_LINES: Record<string, string> = {
   // World 7 · Ancient Ruins
   '7-1': 'The temple door was standing open, so I went in. I knocked anyway. Habit.',
   '7-2': 'Climbed a wall with three stones. They kept coming back for me.',
-  '7-3': "Put ten chairs back in order. Didn't sit in a single one.",
+  '7-3': 'Put ten chairs back in order. Only sat in the eleventh.',
   '7-4': "The floor gave way and I slid down a stone chute, dodging statues. Fastest I've ever gone. I didn't care for it.",
   '7-5': 'Knocked on a lot of sentries. Three got up and came along. Nobody said a word.',
   '7-6': "Dug a hole upstairs. It fell out downstairs. I've started knocking first.",
   '7-7': 'Pushed a stone home. It laughed at me the whole way.',
-  '7-8': word710('journal78'),
-  '7-9': word710('journal79'),
+  '7-8': 'Climbed to the top of the temple. Turned to tell Dot the view was good. A stone listened. Politely.',
+  '7-9': 'I walked up and down on him all evening. He says it helped.',
   '7-10': 'The Golem called me fast. It took him a while to say it. I made him say it twice.',
   'S-1': "Thornbark fought exactly like me, only meaner. I'd always wondered what I look like angry. Not great.",
   // World 8 · Twilight Treetops
-  '8-1': "Tiptoed past a boa asleep on the branch. I didn't wake him. I know exactly how that feels.",
+  '8-1': "The sun went to bed and the leaves went with it. Somebody held the last ones open for me. I didn't see who.",
   '8-2': 'Picked night blooms by firefly light. They only open after dark. I respect a flower that keeps my hours.',
   '8-3': "Long swings through the dark. I couldn't see the next vine until I had it. That's faith, or bad planning.",
-  '8-4': 'Carried a jar of fireflies through the dark. It kept going dim. The flowers helped. So did not dawdling, for once.',
+  '8-4': 'Put the fireflies to bed. The flowers carried me home, one to the next. I could get used to that.',
   '8-5': "A flower threw me up into the next tree. I hadn't asked it to. It seemed very pleased with itself.",
-  '8-6': 'Glided tree to tree by moonlight. The night wind had other plans. I had a leaf.',
-  '8-7': 'Climbed the tallest tree to see the way ahead. I could see the fortress. It could probably see me.',
-  '8-8': "Night hunters, a harpy and all. They're quick in the dark. I'm slow in any light, which confused them.",
+  '8-6': "Crossed a whole wood without touching the ground. Everyone was asleep. I landed as softly as I could. I know how I'd feel.",
+  '8-7': 'Seven little ones walked over my stomach in their sleep. Eight, if you count Dot. She was counting.',
+  '8-8': "Put a whole tree to bed. One of them was only pretending. I wasn't.",
   '8-9': "The Monarch's wood is darker than the grotto. Dot didn't say a word about it. She was being brave for me.",
   '8-10': "The Monarch says the night is hers. I've been up through most of it lately. We came to an arrangement.",
   // World 9 · Volcanic Jungle

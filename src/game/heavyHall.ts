@@ -31,6 +31,8 @@ export interface HeavyRow {
   goOn?: true;
   /** with `goOn`, the last door: once he is through, they walk on to this x by themselves, and stand before it side by side; the goodbye is there */
   sill?: number;
+  /** with `sill`: they say goodbye as soon as they all stand there and he and they are in one picture, whichever way he looks and whatever he does, once; and they set out for it at his heels (7-5: who ran on never saw it; the lead, 12-24). Unset: when he stands and looks back at them */
+  onSight?: true;
   /** what is said: at the first moss; when he has stood at the door three seconds with too few */
   words?: { moss: string; two: string };
 }
@@ -105,6 +107,7 @@ export function heavyFaults(h: HeavyRow, floors: ReadonlyArray<{ x0: number; x1:
   if (!(h.door - p.x1 >= 0 && h.door - p.x1 <= 60)) bad.push(`the door at x ${h.door}: right beside the plate, 0 to 60 px`);
   if (!on(h.door + HEAVY.past + 60, p.floor)) bad.push(`the door at x ${h.door}: no floor past it`);
   if (h.sill !== undefined) { const n = comes.filter((x) => x < p.x0).length, back = h.sill - SENTRY.sill - (n - 1) * SENTRY.apart; if (!h.goOn) bad.push(`the door at x ${h.door}: a sill, and they stay at the door: goOn`); if (back < h.door + HEAVY.past) bad.push(`the sill at x ${h.sill}: ${n} of them stand before it, back to x ${back}: ${HEAVY.past} px or more past the door at ${h.door}`); for (let x = h.door; x < h.sill - 4; x += 20) if (!on(x, p.floor)) { bad.push(`the sill at x ${h.sill}: no floor on their way to it at x ${x}, y ${p.floor}`); break; } }
+  if (h.onSight && h.sill === undefined) bad.push(`the door at x ${h.door}: a goodbye on sight is said at a sill, and it has none`);
   if (comes.filter((x) => x < p.x0).length < wants) bad.push(`the plate at x ${p.x0} wants ${wants === 1 ? 'one who comes' : `${wants === 2 ? 'two' : 'three'} who come`} along, and there are ${comes.filter((x) => x < p.x0).length} before it`);
   return bad;
 }

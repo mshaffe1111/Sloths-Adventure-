@@ -1,12 +1,12 @@
 /**
- * 7-7 WHOLE, PLAYED ON FOOT FROM THE FIRST DOOR TO THE LAST (DIRECT-62; direct/heavyHarness.ts, toy 7-57) by ENG-W6HERD's hand (brinkHand.ts), which knows the right rows. So it says
+ * 7-7 WHOLE, PLAYED ON FOOT FROM THE FIRST DOOR TO THE LAST (DIRECT-62; direct/level77.ts, toy 7-57) by ENG-W6HERD's hand (brinkHand.ts), which knows the right rows. So it says
  * that the whole can be walked in one go, and how long that takes; whether anybody finds the way is for a person to say.
  *   npx tsx tools/difficulty/heavyHand.ts [--n 4]
  */
 import '../../src/game/headlessDom.ts';
 import { pathToFileURL } from 'node:url';
 import { chairToy } from '../../src/game/direct/chairsToy.ts';
-import { HEAVY_ROOMS, HEAVY_TOY, heavyLayout, isRest } from '../../src/game/direct/heavyHarness.ts';
+import { HEAVY_ROOMS, HEAVY_TOY, heavyLayout, isRest } from '../../src/game/direct/level77.ts';
 import type { BrinkRoom } from '../../src/game/direct/brinkLay.ts';
 import type { RollerPiece } from '../../src/game/pieces/rollerPiece.ts';
 import { playBrink } from './brinkHand.ts';
@@ -26,9 +26,11 @@ export function playHeavy(setting: 'normal' | 'easy', who: Who, seed: number, be
   const arms = (i: number) => {
     const s = piece.stones.find((z) => z.row === i)!, a = piece.rows[i].edges!.arms!, o = piece.arms[i]!, till = (pad: () => object, done: () => boolean, cap: number) => { for (const end = sim.t + cap; sim.t < end && !done(); ) sim.frame(pad()); return done(); };
     let held = 0; const over = (d: 1 | -1, near: () => boolean) => () => { held -= 1 / 30; const pad = d > 0 ? { right: true } : { left: true }; if (p.grounded && near() && held <= 0) { held = 0.4; return { ...pad, press: true, jump: true }; } return { ...pad, jump: held > 0.1 }; };
+    // (on the way down he jumps for a petal that hangs over it: whoever's thumb is held right has something to do there)
+    const high = () => sim.collectibles.some((c) => c.type === 'flower' && !c.collected && c.y < p.y - 80 && c.x - p.x > 30 && c.x - p.x < 110);
     const back = till(over(-1, () => p.x - s.r.x - 26 < 90 && p.x > s.r.x), () => p.x < s.r.x - 30 && p.grounded, 6);
     till(() => ({}), () => Math.abs(p.vx) < 1, 1);
-    return back && till(() => ({ right: true }), () => s.r.loose, 9) && till(over(1, () => p.x > a.x - 160 && p.x < a.x + 40), () => p.x > a.x + 110 && p.grounded, 20) && till(() => (Math.abs(p.x - a.x - STANDS.at) < 12 ? {} : p.x > a.x + STANDS.at ? { left: true } : { right: true }), () => o.k >= 1, 20);
+    return back && till(() => ({ right: true }), () => s.r.loose, 9) && till(over(1, () => (p.x > a.x - 160 && p.x < a.x + 40) || high()), () => p.x > a.x + 110 && p.grounded, 20) && till(() => (Math.abs(p.x - a.x - STANDS.at) < 12 ? {} : p.x > a.x + STANDS.at ? { left: true } : { right: true }), () => o.k >= 1, 20);
   };
   const until = (pad: () => object, done: () => boolean, cap: number) => { for (const end = sim.t + cap; sim.t < end && !done(); ) sim.frame(pad()); return done(); };
   const got = () => sim.collectibles.some((c) => c.findId === 'w7_keepsake' && c.collected);

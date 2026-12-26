@@ -11,6 +11,8 @@
  *   clear   clear water top to foot, at 0, 0.1, 0.45 and 1; always the friendliest thing in the picture
  *   gray    gray water top to foot, at 0, 0.45 and 1; flat, never any light in it, and GRAY at every hour, only a breath of the hour in it; darker than the clear by GAP at every hour, and never so dark that it reads as the earth beside it (skyHours.test.ts)
  */
+import { isLean } from './lean.ts'; // (ENG-LIGHT)
+
 export type Rgba = readonly [number, number, number, number];
 export interface SkyHour {
   earth: Rgba;
@@ -204,15 +206,26 @@ export function layHour(g: CanvasRenderingContext2D, c: Rgba, x: number, y: numb
     if (keep.width < cv.width || keep.height < cv.height) { keep.width = Math.max(keep.width, cv.width); keep.height = Math.max(keep.height, cv.height); }
     const k = keep.getContext('2d');
     if (k) {
-      k.clearRect(0, 0, keep.width, keep.height);
-      k.drawImage(cv, 0, 0);
+      // (drawn lean, lean.ts: kept, and cut clear again, only in the box itself, in whole px. A square of ground whose hour turns is laid in 24 rows, and each copied the whole
+      //  square twice: 25 ms a square; and each cut made what is half clear in all the OTHER rows clearer once more, so the earth's soft edges went hard)
+      let X = 0, Y = 0, W = cv.width, H = cv.height;
+      const m = isLean() ? g.getTransform() : null;
+      if (m && Math.abs(m.b) < 1e-9 && Math.abs(m.c) < 1e-9) {
+        const xs = [m.a * x + m.e, m.a * (x + w) + m.e], ys = [m.d * y + m.f, m.d * (y + h) + m.f];
+        X = Math.max(0, Math.floor(Math.min(...xs) + 1e-3)); Y = Math.max(0, Math.floor(Math.min(...ys) + 1e-3));
+        W = Math.min(cv.width, Math.ceil(Math.max(...xs) - 1e-3)) - X; H = Math.min(cv.height, Math.ceil(Math.max(...ys) - 1e-3)) - Y;
+        if (W <= 0 || H <= 0) return;
+      }
+      k.clearRect(X, Y, W, H);
+      k.drawImage(cv, X, Y, W, H, X, Y, W, H);
       g.globalCompositeOperation = 'color';
       g.fillStyle = `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${Math.min(0.92, c[3] * HUE).toFixed(3)})`;
       g.fillRect(x, y, w, h);
       g.save();
       g.setTransform(1, 0, 0, 1, 0, 0);
       g.globalCompositeOperation = 'destination-in';
-      g.drawImage(keep, 0, 0, cv.width, cv.height, 0, 0, cv.width, cv.height);
+      if (m) { g.beginPath(); g.rect(X, Y, W, H); g.clip(); }
+      g.drawImage(keep, X, Y, W, H, X, Y, W, H);
       g.restore();
     }
   }

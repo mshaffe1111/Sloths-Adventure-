@@ -26,6 +26,8 @@ export interface FadePiece {
   y1: number;
   /** faded now */
   on: boolean;
+  /** all but away now: somebody he must see is under it (GuideView.mustSee) */
+  clear?: boolean;
 }
 
 /** do world boxes a and b overlap? */
@@ -57,6 +59,13 @@ export function needsUnder(v: GuideView, x0: number, y0: number, x1: number, y1:
   return false;
 }
 
+/** is somebody he must see (a piece's own, StagePiece.mustSee) under screen box (x0, y0, x1, y1)? */
+export function mustSeeUnder(v: Pick<GuideView, 'zoom' | 'camX' | 'camY' | 'mustSee'>, x0: number, y0: number, x1: number, y1: number): boolean {
+  const who = v.mustSee, z = v.zoom; if (!who) return false;
+  for (let i = 0; i < who.length; i++) { const b = who[i]; if (over(b.x0, b.y0, b.x1, b.y1, v.camX + x0 / z, v.camY + y0 / z, v.camX + x1 / z, v.camY + y1 / z)) return true; }
+  return false;
+}
+
 /** run once a frame: fades each piece with something it must not hide under it (and brings it back when clear). Returns how many are faded. */
 export function fadeCovered(v: GuideView, pieces: readonly FadePiece[]): number {
   let n = 0;
@@ -67,7 +76,9 @@ export function fadeCovered(v: GuideView, pieces: readonly FadePiece[]): number 
       p.on = on;
       p.el.classList.toggle('vh-see', on);
     }
-    if (on) n++;
+    const clear = v.live && p.x1 > p.x0 && mustSeeUnder(v, p.x0, p.y0, p.x1, p.y1);
+    if (clear !== !!p.clear) { p.clear = clear; p.el.classList.toggle('vh-clear', clear); }
+    if (on || clear) n++;
   }
   return n;
 }
@@ -76,11 +87,11 @@ export function fadeCovered(v: GuideView, pieces: readonly FadePiece[]): number 
 export function measurePieces(root: ParentNode, into: FadePiece[]): FadePiece[] {
   const els = Array.from(root.querySelectorAll('[data-hud-fade]'));
   // (a piece that went away lets go of its fade)
-  for (const p of into) if (p.on && !els.includes(p.el)) p.el.classList.remove('vh-see');
+  for (const p of into) if ((p.on || p.clear) && !els.includes(p.el)) p.el.classList.remove('vh-see', 'vh-clear');
   into.length = 0;
   for (const el of els) {
     const r = el.getBoundingClientRect();
-    into.push({ el, x0: r.left, y0: r.top, x1: r.right, y1: r.bottom, on: el.classList.contains('vh-see') });
+    into.push({ el, x0: r.left, y0: r.top, x1: r.right, y1: r.bottom, on: el.classList.contains('vh-see'), clear: el.classList.contains('vh-clear') });
   }
   return into;
 }

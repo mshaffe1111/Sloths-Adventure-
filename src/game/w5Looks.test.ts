@@ -71,7 +71,8 @@ test('a bough that breaks shows it at rest in World 5, by a picture of its own; 
     const own = w > 1 && !!KIT_FRAMES[w]?.branch, sheet = own ? `kits/w${w}` : 'props-atlas';
     const whole = own ? KIT_FRAMES[w]!.branch! : PROTO_FRAMES.branch, creak = own ? KIT_FRAMES[w]!.branchCreak! : PROTO_FRAMES.branchCreak;
     const a = (await scene(w, [solid])).draws, b = (await scene(w, [brk])).draws;
-    assert.ok(a.some((d) => inside(d, sheet, whole)) && !a.some((d) => d.src.includes('dry-bough')), `world ${w}: the solid bough is its whole picture`);
+    // (World 7's short ledges have pictures of their own length: shortSlab.test.ts)
+    assert.ok(a.some((d) => (w === 7 ? d.src.includes('short-slab') : inside(d, sheet, whole))) && !a.some((d) => d.src.includes('dry-bough')), `world ${w}: the solid bough is its whole picture`);
     if (w !== 5) {
       const key = (ds: Draw[]) => ds.map((d) => [d.src, d.x, d.y, d.w, d.h]);
       assert.deepEqual(key(b), key(a), `world ${w}: at rest as it always was`);

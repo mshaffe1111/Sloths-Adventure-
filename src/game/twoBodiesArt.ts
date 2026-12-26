@@ -1,5 +1,5 @@
 /** twoBodiesArt — the two waiting friends and their heads out of carved stone (ART-W6: twoHeadsArt.ts has the parts, heads.webp their paint); the poses and all the timing are twoBodies.ts's
- *  (ENG-STEPFOOT), as in the gray stand-in this replaces. One is round all over, one three-cornered, down to the hollow its head belongs in. The vine alone is green: only a green vine is climbed. */
+ *  (ENG-STEPFOOT), as in the gray stand-in this replaces. One is round all over, one three-cornered, down to the hollow its head belongs in. The vine alone is green, and only once it comes down: only a green vine is climbed. */
 import { ease, headLook, seated, shoulderAt, side, TWO, vineEnd, type Pair, type TwoBodiesLaid } from './twoBodies.ts';
 import { drawArm, drawHand, drawRoller, drawTrunk, drawVineRun, KEEPER_DEEP, SEAT, twoHeadsReady, wristOf, type HandKind } from './twoHeadsArt.ts';
 type G = CanvasRenderingContext2D;
@@ -21,7 +21,7 @@ function plain(g: G, r: TwoBodiesLaid, p: Pair) {
     if (p.home(n)) { g.beginPath(); g.arc(x, r.floor - up - R + TWO.sinks, R, 0, 7); g.fill(); }
     if (p.held(n)) { g.fillStyle = '#e4dcc8'; g.fillRect(r.x + side(n) * TWO.col - TWO.half, r.floor - TWO.held[n], TWO.half * 2, 14); }
   }
-  g.strokeStyle = '#4d7a34'; g.lineWidth = 12; g.beginPath(); g.moveTo(r.x + TWO.vine + r.lip * 58, r.sky - 2); g.lineTo(r.x + TWO.vine, r.sky + 24); g.lineTo(r.x + TWO.vine, r.floor - vineEnd(p)); g.stroke();
+  g.strokeStyle = p.vine > 0.5 ? '#4d7a34' : '#7d7466'; g.lineWidth = 12; g.beginPath(); g.moveTo(r.x + TWO.vine + r.lip * 58, r.sky - 2); g.lineTo(r.x + TWO.vine, r.sky + 24); g.lineTo(r.x + TWO.vine, r.floor - vineEnd(p)); g.stroke();
   g.restore();
 }
 /** the vine: over the edge's lip, down to its end; what is not drawn down yet is curled up there, and a small curl stays, so that its end is seen before their arms; it hangs a little loose till they have it. World 7's own painted liana, green (vine.py), laid along its way. `far`: seen from far back it is laid in longer pieces */
@@ -32,7 +32,7 @@ function vine(g: G, r: TwoBodiesLaid, p: Pair, t: number, far: boolean) {
   for (let a = 9.4; a > 0; a -= far ? 0.7 : 0.22) { const q = curl * (1 - a / 11); way.push([at(foot - curl) - r.lip * (curl - Math.cos(a) * q), foot - curl + Math.sin(a) * q, Math.min(1, 0.4 + (9.4 - a) * 0.16)]); }
   for (let y = foot - curl; y > y0 + 34; y -= loose > 0.1 && !far ? 26 : 70) way.push([at(y), y]);
   for (let u = 0; u <= 1; u += 0.14) { const v = 1 - u; way.push([v * v * x + 2 * u * v * (x + r.lip * 4) + u * u * (x + r.lip * 58), v * v * (y0 + 30) + 2 * u * v * (y0 - 14) + u * u * (y0 - 2), u < 0.5 ? 1 : 1.55 - u * 1.1]); }
-  drawVineRun(g, way);
+  drawVineRun(g, way, 1 - taut);
 }
 
 /** the two of them, whole or not, sitting, standing, holding out their palms, holding the vine, asleep; `came`: how each head lay in its hand; `eyes`: where each looks */

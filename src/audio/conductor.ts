@@ -15,7 +15,7 @@ import { PHRASE_VOICE, type PhraseName } from './phrases.ts';
 import { Ambience, type AmbientType } from './ambience.ts';
 import { FarBell } from './farBell.ts'; // (ENG-W6MUD)
 import { StoneBreath } from './stoneBreath.ts'; // (ENG-W6MUD)
-import { SAY_AGAIN, stoneSaid, type StoneSay } from './stoneVoice.ts'; // (ENG-W5T)
+import { maySay, stoneSaid, type StoneSay } from './stoneVoice.ts'; // (ENG-W5T)
 import { WaterRun } from './waterRun.ts'; // (ENG-W5T)
 import { COMBO_WINDOW, nextVariant } from './combat.ts';
 import { AudioCore, SFX_BUS } from './core.ts';
@@ -32,6 +32,7 @@ import { DrumSchedule, type DrumBeat, type DrumKind } from './drum.ts';
 import { taiko, woodblock } from './instruments.ts';
 import { CueClock, HUM_LEVEL, SOFT_TONE, humVoice, type HumBuses } from './humVoice.ts';
 import { HumPointVoice } from './humPointVoice.ts';
+import { lineFree, musicTurn } from './line.ts';
 import { STINGS } from './stingers.ts';
 import { busLevels, DEFAULT_MUSIC, DEFAULT_SFX } from './volumeCurve.ts';
 
@@ -196,6 +197,7 @@ export class Conductor {
           // (through the quiet places' own gain, quietBus.ts: the music can sink away and nothing else with it)
           this.quietBus = new QuietBus(core, this.wantQuiet);
           this.loops = new LoopPlayer(ctx, this.quietBus.input, m.manifest, m.musicUrl);
+          this.loops.line = musicTurn;
           if (this.wantTheme) this.startTheme(this.wantTheme, this.wantOpts, true);
         })
         .catch(() => {});
@@ -242,7 +244,7 @@ export class Conductor {
       .then((m) => {
         const need = new Set<string>();
         for (const n of STORY_STING_NAMES) for (const v of stingVoices(n)) for (const g of m.VOICE_GROUPS[v] ?? []) if (!core.orch.has(g)) need.add(g);
-        return need.size ? m.loadOrch(core, need) : undefined;
+        return need.size ? m.loadOrch(core, need, true) : undefined;
       })
       .catch(() => {});
   }
@@ -312,7 +314,8 @@ export class Conductor {
     void loops.play(rec, fade, !!opts.restart).then(() => {
       if (!opts.form || loops.playing !== rec) return;
       this.aheadTimer = setTimeout(() => {
-        if (loops.playing === rec) loops.prefetch(AFTER_STAGE);
+        // (and only once the line is nobody's: 1 MB, and he has the whole level to play before it is heard)
+        if (loops.playing === rec) void lineFree().then(() => { if (loops.playing === rec) loops.prefetch(AFTER_STAGE); });
       }, (fade + 1) * 1000);
     });
   }
@@ -330,7 +333,7 @@ export class Conductor {
         for (const n of Object.keys(STINGS)) for (const v of stingVoices(n)) voices.add(v);
         const need = new Set<string>();
         for (const v of voices) for (const g of m.VOICE_GROUPS[v] ?? []) need.add(g);
-        return m.loadOrch(core, need);
+        return m.loadOrch(core, need, true);
       })
       .catch(() => {});
   }
@@ -381,9 +384,9 @@ export class Conductor {
 
   // ---- a quiet place (quietBus.ts, game/quietPlace.ts; ENG-W5E)
   private quietBus: QuietBus | null = null;
-  private wantQuiet = false;
+  private wantQuiet: boolean | number = false;
   /** the music sinks away (over about two seconds), or comes back. Asked every step: only a change does anything */
-  quiet(on: boolean) {
+  quiet(on: boolean | number) {
     this.wantQuiet = on;
     this.quietBus?.set(on);
   }
@@ -431,7 +434,7 @@ export class Conductor {
     const core = this.core;
     if (!core || this.muted || core.ctx.state !== 'running') return;
     const now = core.ctx.currentTime;
-    if (say !== 'ha' && now - (this.saidAt.get(say) ?? -9) < SAY_AGAIN) return;
+    if (!maySay(say, now, this.saidAt)) return;
     this.saidAt.set(say, now);
     if (!voiceReady('golem')) void import('./voice.ts').then((m) => m.loadVoices(core, ['golem'])).catch(() => {});
     for (const q of stoneSaid(say, beat)) playSyllable(core, 'golem', q, 1, q.at);

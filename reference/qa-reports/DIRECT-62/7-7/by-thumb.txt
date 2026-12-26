@@ -1,3 +1,68 @@
+22283f0c4 (painted, joined, nine petals), the real game, NORMAL
+upright  room hand: out in 10 s, 1 pushes, 0 laughed at; by the game's own clock 10 s
+sideways room hand: out in 10 s, 1 pushes, 0 laughed at; by the game's own clock 10 s
+upright  room 1: out in 47 s, 7 pushes, 1 laughed at; by the game's own clock 47 s
+sideways room 1: out in 49 s, 7 pushes, 1 laughed at; by the game's own clock 49 s
+upright  room 2: out in 45 s, 7 pushes, 0 laughed at; by the game's own clock 45 s
+sideways room 2: out in 46 s, 7 pushes, 0 laughed at; by the game's own clock 46 s
+upright  room 3: out in 75 s, 11 pushes, 1 laughed at; by the game's own clock 75 s
+sideways room 3: out in 79 s, 11 pushes, 1 laughed at; by the game's own clock 79 s
+upright  room 4: out in 26 s, 3 pushes, 0 laughed at; by the game's own clock 26 s
+sideways room 4: out in 27 s, 3 pushes, 0 laughed at; by the game's own clock 27 s
+upright  room 6: out in 61 s, 9 pushes, 0 laughed at; by the game's own clock 61 s
+sideways room 6: out in 65 s, 9 pushes, 0 laughed at; by the game's own clock 65 s
+upright  the slope in 8 s; the arms: he was there before it, the word 3.7 s after the bump; out in 27 s; by the game's own clock 27 s
+upright  THE WHOLE ROAD, first door to the way out: 325 s, Normal, in the real game, 5 hearts at the end
+upright  said, 6.5 s: PokeyWhat's so funny?
+upright  said, 11.2 s: PokeyI can push. I can't pull.
+upright  said, 7.5 s: PokeyA ledge just Dot's size, for complaining from. I check it anyway.
+sideways the slope in 8 s; the arms: he was there before it, the word 3.7 s after the bump; out in 27 s; by the game's own clock 27 s
+sideways THE WHOLE ROAD, first door to the way out: 336 s, Normal, in the real game, 5 hearts at the end
+sideways said, 6.5 s: PokeyWhat's so funny?
+sideways said, 12.0 s: PokeyI can push. I can't pull.
+sideways said, 0.4 s: PokeyA ledge just Dot's size, for complaining from. I check it anyway.
+sideways said, 6.4 s: PokeyA ledge just Dot's size, for complaining from. I check it anyway.
+sideways said, 0.3 s: PokeyA ledge just Dot's size, for complaining from. I check it anyway.
+leanplay: all done, no page errors
+
+the head with ten petals and the last flag moved: the end alone (--from arms), NORMAL, on 83c72b09d
+sideways the slope in 9 s; the arms: he was there before it, the word 3.7 s after the bump; out in 27 s; by the game's own clock 27 s
+sideways THE WHOLE ROAD, first door to the way out: 49 s, Normal, in the real game, 5 hearts at the end
+upright  the slope in 9 s; the arms: he was there before it, the word 3.7 s after the bump; out in 27 s; by the game's own clock 27 s
+upright  THE WHOLE ROAD, first door to the way out: 49 s, Normal, in the real game, 5 hearts at the end
+leanplay: all done, no page errors
+
+a343a1533 (before the petals), EASY
+upright  room hand: out in 11 s, 1 pushes, 0 laughed at; by the game's own clock 11 s
+sideways room hand: out in 13 s, 1 pushes, 0 laughed at; by the game's own clock 13 s
+upright  room 1: out in 48 s, 7 pushes, 1 laughed at; by the game's own clock 48 s
+sideways room 1: out in 51 s, 7 pushes, 1 laughed at; by the game's own clock 51 s
+upright  room 2: out in 47 s, 7 pushes, 0 laughed at; by the game's own clock 47 s
+sideways room 2: out in 52 s, 7 pushes, 0 laughed at; by the game's own clock 52 s
+upright  room 3: out in 75 s, 11 pushes, 1 laughed at; by the game's own clock 75 s
+sideways room 3: out in 77 s, 11 pushes, 1 laughed at; by the game's own clock 77 s
+upright  room 4: out in 27 s, 3 pushes, 0 laughed at; by the game's own clock 27 s
+sideways room 4: out in 28 s, 3 pushes, 0 laughed at; by the game's own clock 28 s
+upright  room 6: out in 65 s, 9 pushes, 0 laughed at; by the game's own clock 65 s
+sideways room 6: out in 71 s, 9 pushes, 0 laughed at; by the game's own clock 71 s
+upright  the slope in 9 s; the arms: he was there before it, the word 3.7 s after the bump; out in 30 s; by the game's own clock 30 s
+upright  THE WHOLE ROAD, first door to the way out: 335 s, Easy, in the real game, 5 hearts at the end
+upright  said, 6.5 s: PokeyWhat's so funny?
+upright  said, 10.2 s: PokeyI can push. I can't pull.
+upright  said, 7.5 s: PokeyA ledge just Dot's size, for complaining from. I check it anyway.
+upright  said, 2.7 s: PokeyTry over here.
+upright  said, 8.3 s: PokeyTry over here.
+sideways the slope in 9 s; the arms: he was there before it, the word 3.7 s after the bump; out in 30 s; by the game's own clock 30 s
+sideways THE WHOLE ROAD, first door to the way out: 354 s, Easy, in the real game, 5 hearts at the end
+sideways said, 6.6 s: PokeyWhat's so funny?
+sideways said, 10.3 s: PokeyI can push. I can't pull.
+sideways said, 0.3 s: PokeyA ledge just Dot's size, for complaining from. I check it anyway.
+sideways said, 6.9 s: PokeyA ledge just Dot's size, for complaining from. I check it anyway.
+sideways said, 1.7 s: PokeyTry over here.
+sideways said, 0.9 s: PokeyTry over here.
+sideways said, 8.2 s: PokeyTry over here.
+leanplay: all done, no page errors
+
 THE ONE HASH, 338fa0240, the built toy page: NORMAL
 upright  room hand: out in 10 s, 1 pushes, 0 laughed at; by the game's own clock 10 s
 sideways room hand: out in 12 s, 1 pushes, 0 laughed at; by the game's own clock 12 s

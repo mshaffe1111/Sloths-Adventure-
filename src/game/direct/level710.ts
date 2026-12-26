@@ -13,7 +13,7 @@ export const RING_ROW = { x0: 370, x1: 810, floor: F, width: 1180, /** (deep und
 export function layout710(_s: Setting): DirectLayout {
   const R = RING_ROW, S = R.slab, U = R.under, L = F + U.deep, last = U.x + 5 * U.w, block = (x0: number, x1: number, y: number, thin?: number): Floor => ({ x0, x1, y, style: 'moss_stone', ...(thin ? { thin } : {}) });
   return {
-    width: R.width, height: R.height, spawn: { x: R.spawn, floor: F }, exit: { x: 1080, floor: F }, gray: true, room: { x0: R.x0, x1: R.x1 },
+    width: R.width, height: R.height, spawn: { x: R.spawn, floor: F }, exit: { x: 1080, floor: F }, ownLight: true, room: { x0: R.x0, x1: R.x1 },
     beats: [{
       name: 'he finishes what I began', x0: 0, x1: R.width,
       floors: [
@@ -28,7 +28,7 @@ export function layout710(_s: Setting): DirectLayout {
         ...[0, 1, 2].map((k) => block(S.x - S.w / 2 + k * 12, S.x + S.w / 2 - k * 12, F - (S.h / 3) * (k + 1), S.h / 3)),
       ],
       climbs: [{ x: R.vine.x, top: F - R.vine.high, bottom: F }],
-      flags: [{ x: U.heap.x1 + 22, floor: F }],
+      flags: [{ x: U.heap.x1 + 22, floor: F, own: true }] /* (golemPiece.ts draws it, in round two) */,
       copies: { x0: R.x0, x1: R.x1, floor: F, lies: R.lies, vine: { x: R.vine.x, high: R.vine.high } },
       fight: { side: -1, high: R.rune, slab: { x0: S.x - S.w / 2, x1: S.x + S.w / 2 }, under: { ...U } },
     }],

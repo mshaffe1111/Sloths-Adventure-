@@ -4,6 +4,9 @@
  * never get lost, and he is out from wherever any thumb left them.
  */
 import { hallRests } from './hallView.ts';
+import { holdsThem } from './hallArt.ts';
+import { StruggleWatch } from './dotGuideWatch.ts';
+import { emptyGuideView } from './dotGuideView.ts';
 import { BROW, breathOf, gripAt, levelAt, PARTS } from './brow.ts';
 import { setIntroCardUp } from './introCard.ts';
 import './headlessDom.ts';
@@ -277,7 +280,10 @@ test('nobody is left behind: in hall 4 he gets over the holes to the door by him
     for (let i = 0; i < 30 * 40 && !there; i++) {
       const x = t.x(), p = t.sim.p, ps = t.s().pieces, hole = p.grounded && wayAt(r, t.s(), x - 26) === null;
       if (t.s().g !== 1 || t.s().ride || ps.filter((q) => q.g === 1).length > 1) break;
+      const fell = t.h.log.filter((q) => q.what === 'missed').length;
       t.sim.frame({ left: true, press: hole || (!p.grounded && p.vy > 0 && p.vy < 90), jump: true });
+      // (fallen and back beside the three: the push he fell with is an old one and does nothing (freshThumb.ts), so this hand lifts and pushes again, as a person does)
+      if (t.h.log.filter((q) => q.what === 'missed').length > fell) t.sim.frame({});
       if (t.x() < 20 && t.sim.p.grounded) there = t.sim.t;
     }
     // (on Easy these jumps carry him differently: he is set there)
@@ -286,6 +292,22 @@ test('nobody is left behind: in hall 4 he gets over the holes to the door by him
     for (let i = 0; i < 90; i++) { t.sim.frame({ left: true }); assert.ok(t.x() > 0 && !isOut(t), `${setting}: he went out without them`); }
     assert.equal(eyesOf(r, t.s(), t.x(), 1), 1);
   }
+});
+
+test('THE HELD THUMB ITSELF, in hall 4 on Easy: he falls once into the dark, and then 60 s of it do nothing: no second fall, no heart, not out without them; the hall goes on as for one who stands, and a new push moves him', () => {
+  const t = toy('easy', 4), missed = () => t.h.log.filter((q) => q.what === 'missed').length, e = t.sim.e as unknown as { lives: number; statHeartsLost: number }, was = [t.sim.p.hp, e.lives];
+  while (!t.s().rides.some((q) => q.kind === 'down') && t.sim.t < 30) t.sim.frame(good(t));
+  for (let i = 0; i < 30 * 40 && !missed(); i++) t.sim.frame({ left: true });
+  assert.equal(missed(), 1, 'he walked into a hole');
+  t.sim.frame({ left: true });
+  let from = t.x();
+  for (let i = 0; i < 30 * 60; i++) { t.sim.frame({ left: true }); assert.ok(Math.abs(t.x() - from) < 3 || t.s().ride, `he walked: ${from} to ${t.x()}`); if (t.s().ride) from = t.x(); }
+  assert.deepEqual([missed(), isOut(t), t.sim.p.hp, e.lives, e.statHeartsLost], [1, false, was[0], was[1], 0]);
+  while (t.s().ride) t.sim.frame({ left: true });
+  const x = t.x(), d = x > wide(t.r) / 2 ? 'left' : 'right';
+  t.sim.frame({});
+  for (let i = 0; i < 4; i++) t.sim.frame({ [d]: true });
+  assert.ok(Math.abs(t.x() - x) > 4, `a new push: ${x} to ${t.x()}`);
 });
 
 test('he walks on while one goes round: they fall in behind him as ever', () => {
@@ -544,6 +566,29 @@ test('a life lost in any hall, or on the great face, brings him back to that hal
   }
 });
 
+test('nobody tells him he is lost while he runs a slalom to and fro: a hand that plays it right would be called stuck, and the guide keeps quiet here', () => {
+  const t = toy('normal', 0), watchHim = new StruggleWatch(), view = (t.sim.e as unknown as { guideView(o: unknown): { lostWatch?: boolean } }).guideView(emptyGuideView());
+  let said = 0;
+  while (!t.h.inBrow && t.sim.t < 240) { t.sim.frame(t.s()?.ride ? chase(t) : good(t)); if (watchHim.step(1000 / 30, t.sim.p.x, t.sim.p.y)) said++; }
+  assert.ok(said > 0, 'the watch by itself would never have spoken: this test proves nothing');
+  assert.equal(view.lostWatch, true);
+});
+
+test('the long fingers at the ends of a ride come up once and fold away once: never down and up again as the floor lands, never gone from one picture to the next', () => {
+  for (const hall of [1, 3, 4, 6, 7, 8] as const) {
+    const t = toy('normal', hall); let was = 0, ups = 0, rising = false, most = 0, seen = 0;
+    while (!isOut(t) && t.sim.t < 60) {
+      t.sim.frame(good(t));
+      const s = t.s(), c = s.ride?.q ?? s.pieces.find((q) => holdsThem(s, q) > 0), v = c ? holdsThem(s, c) : 0;
+      most = Math.max(most, Math.abs(v - was)); seen = Math.max(seen, v);
+      if (v > was + 1e-6 && !rising) { ups++; rising = true; } else if (v < was - 1e-6) rising = false;
+      was = v;
+    }
+    assert.ok(seen > 0.99 && most < 0.3, `hall ${hall}: ${most.toFixed(2)} in one picture`);
+    assert.ok(ups <= t.s().rides.length + 1, `hall ${hall}: up ${ups} times on ${t.s().rides.length} rides`);
+  }
+});
+
 test('every fall ends: dropped into each dark shaft under each hall, he is back on his feet beside the three within three seconds, no heart and no life gone (there is no water under this level)', () => {
   let shafts = 0;
   for (const setting of ['normal', 'easy'] as const) for (const [hall, row] of [[1, HALL1], [2, HALL2], [3, HALL3], [4, HALL4], [6, HALL6], [7, HALL7], [8, HALL8]] as const) {
@@ -703,6 +748,14 @@ test('at a door he is held while it is dark: a thumb that pushes on does not mov
   assert.equal(t.h.now, 1);
   for (let i = 0; i < 20; i++) t.sim.frame({ right: true });
   assert.ok(t.sim.p.x > x + 60 && held === 11);
+});
+
+test('through a door the picture is all dark for four frames from the one the view jumps in, and he is held for them all: the ground of the next hall is painted behind it (protoArt.ts GroundSeen, the lead, 12-24)', () => {
+  const t = toy('normal', 0);
+  while (!t.h.log.some((q) => q.what === 'door') && t.sim.t < 30) t.sim.frame(good(t));
+  const dark: string[] = [];
+  for (let i = 0; i < 20; i++) { t.sim.frame({ right: true }); if (t.h.allDark()) dark.push(`${t.h.now}${t.h.holdsHim() ? '' : ' free'}`); else assert.ok(t.h.now === 0 || dark.length > 0, 'he is through before it is dark'); }
+  assert.deepEqual(dark, ['1', '1', '1', '1']);
 });
 
 test('a hall written wrong says so', () => {

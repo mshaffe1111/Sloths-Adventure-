@@ -1,4 +1,4 @@
-import type { FourWay, FourWayDir, ThumbReader } from './thumbs.ts';
+import { KEY_THUMB, type FourWay, type FourWayDir, type ThumbReader } from './thumbs.ts';
 import { vibrate } from './haptics.ts';
 import type { InputState } from './types.ts';
 import { isEasy } from './difficulty.ts';
@@ -61,6 +61,8 @@ export class InputEngine {
   public onRope = false;
   /** the engine says he holds a climbable net (net.ts): there a slide climbs any way, across as well as up and down, both at once */
   public onNet = false;
+  /** the engine says he holds a wall of a hall he dug (dugHall.ts): there, and on no tree or vine, a short plain push sideways counts */
+  public onDug = false;
   /** the engine says he stands inside a bush (or fern) a watcher's stretch hides him in: there a slide down hides him even mid-run */
   public inCover = false;
   /** the engine says, every frame: a mega punch can start (it is not cooling down), so a held thumb only announces one that will happen */
@@ -71,10 +73,20 @@ export class InputEngine {
   public takeThumbs(reader: ThumbReader | null) {
     if (this.thumbs === reader) return;
     this.clearAll();
+    this.keyDown = false;
     reader?.reset();
     this.thumbs = reader;
     this.onThumbs?.(reader);
   }
+  /** a reader of the whole glass (ThumbReader.touched), every step: Jump on the keys, or one held for him after a pause in mid-air (carry), is a finger down; the first real finger ends the carry. Is it held at all?
+   *  (ENG-SWIM) */
+  public askKeys(t: number): boolean {
+    const r = this.thumbs, on = !!r?.touched && this.state.jumpHeld;
+    if (on && this.carried && r.touched!()) { this.dropCarry(); return true; }
+    if (on !== this.keyDown) { this.keyDown = on; if (on) r!.down(KEY_THUMB, 0, 0, t); else r?.up(KEY_THUMB, t); }
+    return on || !!r?.touched?.();
+  }
+  private keyDown = false;
   /** the drawn pad registers here: somebody owns the thumbs from now on, or (null) nobody does (PadController.tsx) */
   public onThumbs: ((reader: ThumbReader | null) => void) | null = null;
   /** a carved picture's way now (pictures/pictureRun.ts): its thumb's (FourWay), else the keys' or the pad's, the newest one held */
@@ -116,6 +128,8 @@ export class InputEngine {
    * was eaten).
    */
   public moves = 0;
+  /** which finger steers and where it is now, across (css px), or null: the touch layer says it (freshThumb.ts) */
+  public steerFinger: (() => { id: number; x: number; lean?: -1 | 0 | 1 } | null) | null = null;
   /** what resume() put back as held (carry): taken away again at the first fresh input */
   private carried: { jump: boolean; dir: -1 | 0 | 1 } | null = null;
   private padPrev = { left: false, right: false, up: false, down: false, jump: false, punch: false, kick: false, mega: false };
@@ -317,6 +331,7 @@ export class InputEngine {
     // (the engine's flags too: the input lives for the whole app, and a carving spot, a swing or a bush must not outlive their stage, CT-20)
     this.carveSpot = false;
     this.thumbs?.reset();
+    this.keyDown = false;
     this.keyWay = null;
     this.keyWas = 0;
     this.state.touchHold = false;

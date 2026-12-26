@@ -62,7 +62,7 @@ export const TouchController: React.FC<TouchControllerProps> = ({ inputEngine, w
       },
       () => window.innerWidth,
       // jump help (game/jumpHelp.ts): the recogniser asks whether it is on, and whether he is in the air with a second jump to spare
-      { steerHand, assist: () => jumpHelp() !== 'off', air: () => inputEngine.airJumpReady, megaReady: () => inputEngine.megaReady, refined: refinedControls, kickNear: () => inputEngine.kickNear, thumbs: () => inputEngine.thumbs, onVine: () => inputEngine.onVine, onSwing: () => inputEngine.onSwing, onRope: () => inputEngine.onRope, onNet: () => inputEngine.onNet, inCover: () => inputEngine.inCover },
+      { steerHand, assist: () => jumpHelp() !== 'off', air: () => inputEngine.airJumpReady, megaReady: () => inputEngine.megaReady, refined: refinedControls, kickNear: () => inputEngine.kickNear, thumbs: () => inputEngine.thumbs, onVine: () => inputEngine.onVine, onSwing: () => inputEngine.onSwing, onRope: () => inputEngine.onRope, onNet: () => inputEngine.onNet, onDug: () => inputEngine.onDug, inCover: () => inputEngine.inCover },
     );
   }
   const G = gestures.current;
@@ -113,10 +113,13 @@ export const TouchController: React.FC<TouchControllerProps> = ({ inputEngine, w
     inputEngine.onCleared = () => G.restate();
     // (off a climb's top to its one ledge: the thumb's lean from the climb is no push, touchGestures.ts bareTop)
     inputEngine.onBareTop = (bare) => G.bareTop(bare);
+    // (which finger steers and where: a put-back's old thumb is told from a new push, freshThumb.ts)
+    inputEngine.steerFinger = () => G.steerFinger();
     return () => {
       inputEngine.onFocusLost = null;
       inputEngine.onCleared = null;
       inputEngine.onBareTop = null;
+      inputEngine.steerFinger = null;
     };
   }, [G, inputEngine]);
 

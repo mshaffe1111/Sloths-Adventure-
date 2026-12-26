@@ -73,6 +73,9 @@ export interface WaysRow {
   winds?: readonly WindRow[];
   /** the flags on the way: whoever comes back at this floor finds his friend at this stand, awake, and all under them as they had left it (DIRECT-68: he was at the foot again, and Pokey halfway up) */
   rests?: ReadonlyArray<{ floor: number; at: string }>;
+  /** (ENG-W6LEAF) what there is to see on the way, one thing in a storey: only pictures in the wall or on it, no floor and no sign. `flag` (tied at x, y; `dir`: the way the wind blows it), `nest` in its niche
+   *  (the middle of its foot), `crack` with the evening behind it (its middle), `marks` scratched into the wall, going up to the right (the first one's foot) */
+  sights?: Array<{ what: 'flag' | 'nest' | 'crack' | 'marks'; x: number; y: number; dir?: 1 | -1 }>;
   /** the dark inside: a picture, and never over him */
   dark?: { x0: number; x1: number; y0: number; y1: number };
 }

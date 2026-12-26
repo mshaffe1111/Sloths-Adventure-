@@ -12,8 +12,8 @@
  *   HALL 8   six pieces: it begins like 6 the other way round, and then the old answer runs out. With the last ride he lies there hand in hand from wall to wall
  *   THE BROW the biggest piece of all lies across the hall and tips: he has to be level. Part by part he comes together, and opens his eyes (brow.ts). The level ends there, by itself
  *
- * (Hall 5 of the plan is out, ruled 12-23.) Nobody says a word till the end. Easy is the same halls; what is kinder there is the pieces' own (hall.ts, brow.ts). Not in the registry yet:
- * played as 7-59 (hallHarness.ts). `gray`: the hall and the golem are gray stand-ins till his stone is painted; the sentries are the real ones.
+ * (Hall 5 of the plan is out, ruled 12-23.) Nobody says a word till the end. Easy is the same halls; what is kinder there is the pieces' own (hall.ts, brow.ts).
+ * The hall, the hands and the sleeper are carved (holdStone.ts), the hour is World 7's own (skyHours.ts).
  */
 import type { HallRow } from '../hall.ts';
 import type { DirectLayout, Setting } from './lay.ts';
@@ -39,7 +39,7 @@ export function build79(_s: Setting): DirectLayout {
   // (he comes from afar and has to walk up to them under their eyes: he is late, that is the joke; and the goal card is gone by the time he is there (SCOUT-W7, 12-23))
   const P = PLACE, at = (k: number) => P.x + k * APART, n = ROW.length;
   return {
-    width: at(n) + 1600, height: P.y + 2300, spawn: { x: P.x - P.runs, floor: P.y }, exit: { x: at(n), floor: P.y }, gray: 'night', endsSelf: true,
+    width: at(n) + 1600, height: P.y + 2300, spawn: { x: P.x - P.runs, floor: P.y }, exit: { x: at(n), floor: P.y }, endsSelf: true,
     beats: [...ROW.map((r, k) => ({ name: `hall ${k + 1}`, x0: k ? at(k) - 700 : 0, x1: at(k) + APART - 700, floors: [], golemHalls: [{ ...r, x: at(k), y: P.y, pass: k ? [200, 200] as const : [P.pass[0], 200] as const }] })), { name: 'the brow', x0: at(n) - 700, x1: at(n) + 1600, floors: [], golemBrow: { x: at(n), y: P.y } }],
   };
 }

@@ -71,7 +71,8 @@ function fly(setting: 'easy' | 'normal', waitS: number, want?: string): { sent: 
       const now = e.help.count(PIECE);
       if (now > n) {
         n = now;
-        wait = waitS;
+        // (at the least one frame: set back, the push he fell with is an old one and does nothing (freshThumb.ts); this hand lifts and pushes again at once)
+        wait = Math.max(waitS, DT);
         if (firstBack < 0) firstBack = t;
         lastBack = t;
         if (sentAt >= 0) backsInWindow++;
@@ -114,6 +115,26 @@ for (const setting of ['normal', 'easy'] as const) {
     assert.ok(f.upS >= 2, `the line was up ${f.upS} s (a set-back every ${f.cycleS} s, ${f.setBacks} more set-backs before the engine took it down)`);
   });
 }
+
+test('THE HELD THUMB ITSELF, never lifted: set back once, he stands on his log for a minute, nothing more is counted against him and the ladder has nothing to say; a new push and he goes', () => {
+  for (const setting of ['normal', 'easy'] as const) {
+    setDifficulty(setting);
+    const r = withPlaySeed(SEED, () => new RealPlay('1-1', 1)), e = r.e as unknown as Eng;
+    try {
+      r.safe = false;
+      const [log] = hole(e, e.currentStage.meta.pieces.find((q) => q.k === PIECE)!);
+      r.stand(Math.max(log.x + 20, log.x + log.width - 140), log.y);
+      for (let i = 0; i < 30 * 10 && !e.help.count(PIECE); i++) r.frame({ right: true });
+      r.frame({ right: true });
+      const x = r.p.x;
+      for (let i = 0; i < 30 * 60; i++) r.frame({ right: true });
+      assert.deepEqual([e.help.count(PIECE), Math.abs(r.p.x - x) < 3, r.said.some((q) => HELP_LINES.has(q.text))], [1, true, false], setting);
+      r.frame({});
+      for (let i = 0; i < 6; i++) r.frame({ right: true });
+      assert.ok(r.p.x > x + 8, `${setting}: a new push`);
+    } finally { e.stop(); setDifficulty('normal'); }
+  }
+});
 
 test('the harness is honest: standing still 2 s after each set-back, the same line does come up (so the red above is the pace, not the test)', () => {
   const f = fly('normal', 2);

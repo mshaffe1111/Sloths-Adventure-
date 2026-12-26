@@ -3,6 +3,7 @@
  * through: great square stones, dark, and he sees their UNDERSIDE, a deep slab going back over his head. A face lies across it asleep, looking down; open, the stone stands up at the back of its
  * hole like a lid, and its face looks out at him from there.
  */
+import { HALL } from './dugPaint.ts'; // [ENG-W6MUD]
 import { CEIL, fallWide, isShut, stoneLeft, type CeilingRow, type CeilingStone } from './ceilingStone.ts';
 
 const G = { top: '#8d8d96', front: '#5e5e68', front2: '#666670', under: '#44444d', under2: '#4a4a54', joint: '#2c2c33', edge: '#26262b', light: '#fffbe8', face: '#b9b9c2', faceEdge: '#8b8b95', dark: '#1d1d22' } as const;
@@ -35,6 +36,14 @@ export function drawCeiling(ctx: CanvasRenderingContext2D, r: CeilingRow, stones
   const T = CEIL.thick, rim = (CEIL.w - CEIL.hole) / 2;
   stones.forEach((s, i) => {
     const x = stoneLeft(r, i), shut = isShut(s), dy = s.bump >= 0 ? -Math.sin((s.bump / CEIL.shake) * Math.PI) * 4 : 0, y = r.y + dy;
+    // [ENG-W6MUD] a plain stone and a cracked one, carved (hall.py `roof`): the light in the crack runs out to its corners as it goes, and dust comes down
+    if (s.kind !== 'F' && HALL.load()) {
+      if (!shut) { if (s.kind !== 'c') for (const a of [0, CEIL.w - rim]) { const p = HALL.part('roof0')!, k = p.c.width / p.w; ctx.drawImage(p.c, (a - p.x) * k, 0, rim * k, p.c.height, x + a, y + p.y, rim, p.h); } return; }
+      const u = s.kind === 'c' && s.phase === 'breath' ? Math.min(1, s.t / CEIL.crack) : 0, q = u ? Math.sin(s.t * 70) * 1.6 : 0;
+      HALL.put(ctx, s.kind === 'c' ? 'roofCrack' : (['roof0', 'roof1', 'roof2'] as const)[(i * 2 + Math.round(r.x / CEIL.w)) % 3], x + q, y);
+      if (u) { HALL.put(ctx, 'roofGoes', x + q, y, false, 1, u); for (let k = 0; k < 9; k++) { const v = (s.t * (1.6 + (k % 3) * 0.4) + k * 0.31) % 1; ctx.globalAlpha = 1 - v; ctx.fillStyle = '#b8ab90'; ctx.beginPath(); ctx.arc(x + 14 + ((k * 47) % 112), y + T + DEEP + v * 64, 1.6 + (k % 3) * 0.8, 0, TAU); ctx.fill(); } ctx.globalAlpha = 1; }
+      return;
+    }
     // what is seen of it from below, going back: each stone its own, narrower as it goes
     const under = (a: number, b: number, f: string) => { ctx.fillStyle = f; ctx.beginPath(); ctx.moveTo(a, y + T); ctx.lineTo(b, y + T); ctx.lineTo(b - 5, y + T + DEEP); ctx.lineTo(a + 5, y + T + DEEP); ctx.closePath(); ctx.fill(); };
     if (shut) {
@@ -71,6 +80,11 @@ function crack(ctx: CanvasRenderingContext2D, m: number, y: number, u: number, d
 /** a cracked stone on its way down, and lying: flat, its corners gone, the bits of them about it */
 export function drawFallen(ctx: CanvasRenderingContext2D, x: number, s: CeilingStone) {
   const f = s.fall!, m = x + CEIL.w / 2, w = fallWide(s) / 2, T = CEIL.thick, y = f.y;
+  if (HALL.load()) { // [ENG-W6MUD]
+    const p = HALL.part('roofDown')!, k = w / 60, u = s.t / 0.5; ctx.drawImage(p.c, m + (p.x - 60) * k, y + p.y, p.w * k, p.h);
+    if (f.lies && u < 1) { ctx.globalAlpha = 0.5 * (1 - u); ctx.fillStyle = '#b8ab90'; for (const d of [-1, 1]) for (const q of [0, 1, 2]) { ctx.beginPath(); ctx.arc(m + d * (w + 10 + u * 46 + q * 9), y + T - 6 - q * 7 * u, 7 + 9 * u - q * 2, 0, TAU); ctx.fill(); } ctx.globalAlpha = 1; }
+    return;
+  }
   ctx.fillStyle = G.front2; ctx.beginPath(); ctx.moveTo(m - w, y); ctx.lineTo(m + w, y); ctx.lineTo(m + w + 6, y + T * 0.55); ctx.lineTo(m + w - 2, y + T); ctx.lineTo(m - w + 4, y + T); ctx.lineTo(m - w - 6, y + T * 0.5); ctx.closePath(); ctx.fill();
   ctx.fillStyle = G.top; ctx.fillRect(m - w, y, w * 2, 6); crack(ctx, m, y, 0.3, T);
   if (f.lies) { ctx.fillStyle = G.front; for (const [a, h, b] of [[-w - 30, 13, 17], [-w - 14, 19, 15], [-w - 4, 8, 7], [w - 2, 17, 15], [w + 13, 11, 16]]) { ctx.beginPath(); ctx.moveTo(m + a, y + T); ctx.lineTo(m + a + 3, y + T - h); ctx.lineTo(m + a + b, y + T - h + 4); ctx.lineTo(m + a + b + 2, y + T); ctx.fill(); }

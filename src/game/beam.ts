@@ -6,7 +6,7 @@
 import type { Slab } from './ceilingStone.ts';
 
 /** from x0 to x1, its top at `y` (what he stands on), `thick` px deep (unset: 24; as deep as a wall over a doorway) */
-export interface BeamRow { x0: number; x1: number; y: number; thick?: number }
+export interface BeamRow { x0: number; x1: number; y: number; thick?: number; /** (ENG-W6MUD) laid of old court wall, stone by stone (courtWall.ts): looks only */ stone?: 'court' }
 export const BEAM = { thick: 24, thin: 16, deep: 900, narrow: 24, /** so much room under it, or his head is at it before he hops */ room: 100, /** a knock is heard no more often than this (s) */ again: 0.2 } as const;
 export const thickOf = (r: BeamRow): number => r.thick ?? BEAM.thick;
 /** the beams as one storey holds him: of one height and depth, together, so that two end to end are one */

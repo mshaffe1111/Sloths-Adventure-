@@ -40,7 +40,8 @@ const { setGroundStacks } = await import('../../src/game/protoArt.ts');
 const { stackZonesOf } = await import('../../src/game/groundStack.ts');
 const { stagePaintInput } = await import('./paintStage.ts');
 const { paintFalls } = await import('./paintFall.ts');
-const { sideWalls } = await import('./sideWall.ts');
+const { unwalled } = await import('../../src/game/courtWall.ts');
+const { drawnIn, sideWalls } = await import('./sideWall.ts');
 
 const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
 const N = Number(arg('--layouts') ?? 16);
@@ -107,7 +108,8 @@ for (const c of levels) {
     if (!inp) continue;
     const ck = `${c.worldIndex}|${inp.key}`;
     if (!cache.has(ck)) cache.set(ck, new Map());
-    const r = paintFalls(st.platforms, inp.f, cache.get(ck)!);
+    // (what is laid in old court stone is its own piece's to draw, courtWall.ts unwalled: the ground's painter never sees it, nor does the plain drawing, engine.ts paintedPlats)
+    const r = paintFalls(unwalled(st.platforms), inp.f, cache.get(ck)!);
     if (r.breaches.length) row.hit++;
     for (const b of r.breaches) {
       const id = idOf(c.id, b);
@@ -118,7 +120,8 @@ for (const c of levels) {
     }
     // (R-165.434: a side-on wall painted as backdrop soil, tools/engine/sideWall.ts. No known list: main had 0 the day it started,
     // so every one fails)
-    for (const w of sideWalls(st.platforms, inp.f)) {
+    // (nor one a tower's own painter draws in every view it is seen in, waysArt.ts towerPaints: 7-8)
+    for (const w of sideWalls(st.platforms, inp.f, drawnIn(st.ways))) {
       row.hit++;
       newLines.push(`${c.id} ${setting} seed ${seed} x ${w.x} y ${w.y}: SIDE-ON WALL '${w.style}' ${w.w}x${w.h}, its ${w.side} side open ${w.open} px: ${w.why} (R-165.434)`);
     }

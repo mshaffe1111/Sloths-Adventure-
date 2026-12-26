@@ -39,6 +39,8 @@ export const litBy = (a: Arch, men: readonly number[]): number => men.reduce((m,
 /** THE WALL IT RUNS IN, behind everything: the last of the hall's back wall, stones gone from its top, in the noon's own haze: nothing to stand on (courtWall.ts LineBack). (With a foot at the floor's height it lay over a hole like a bridge, 12-24) */
 const WALL = { over: 132, under: 150, past: 74, air: 'rgba(196, 180, 136, 0.5)' } as const;
 export const galleryWall = (w: SentryWay): LineBack => ({ x: w.x0 - WALL.past, y: w.floor - WALL.over, w: w.x1 - w.x0 + 2 * WALL.past, h: WALL.over + WALL.under, seed: Math.round(w.x0), air: WALL.air, worn: 0.07, gone: true, dark: WALL.over - 26 });
+/** the same old wall round a window over the floor at `floor`, its middle at x: it hangs in no air */
+export const windowWall = (x: number, floor: number): LineBack => ({ x: x - 176, y: floor - 306, w: 352, h: 316, seed: Math.round(x), air: WALL.air, worn: 0.1, gone: true });
 /** ... and under it the hole he may fall into is dark all the way down. Both behind the ground and every post that stands in it */
 export function drawGalleryWall(g: G, w: SentryWay, back: LineBack, foot: number): void {
   if (!drawLineBack(g, back)) return; const y = w.floor + WALL.under - 1; if (foot > y) { g.fillStyle = SHAFT; g.fillRect(back.x, y, back.w, foot - y); }

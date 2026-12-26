@@ -317,6 +317,8 @@ export function lessonInputMode(): InputMode {
 // ───────────────────────────── noticing the first of each ─────────────────────────────
 
 export interface LessonScene {
+  /** the level ends by itself, or its shrine is to say nothing: the goal's lesson is not for it */
+  noGoal?: true;
   /** the hero */
   px: number;
   py: number;
@@ -531,7 +533,8 @@ export function pickLesson(s: LessonScene, seen: ReadonlySet<LessonId>): LessonI
   }
   { const rv = want('water') ? s.rivers.find((r) => (r.x0 <= s.px + NEAR.thing && r.x1 >= s.px - 40) && s.py >= 0 && Math.abs(r.x0 - s.px) <= 500 && waterNear(r, s.px, s.py, s.platforms)) : undefined;
     if (rv) return pin('water', rv.x0); }
-  const col = (types: string[]) => s.collectibles.find((c) => !c.collected && types.includes(c.type) && near(c.x, c.y, NEAR.thing));
+  // (a flower that is not there yet is nothing to speak of: its piece shows it when it is time, Collectible.hidden)
+  const col = (types: string[]) => s.collectibles.find((c) => !c.collected && !(c.hidden && c.type === 'flower') && types.includes(c.type) && near(c.x, c.y, NEAR.thing));
   if (want('cage') && col(['cage'])) return 'cage';
   if (want('power') && col(POWERS)) return 'power';
   // (only when he is hurt: at full health a heart cannot be taken, and the lesson waits for the next heart after a hit)
@@ -550,7 +553,7 @@ export function pickLesson(s: LessonScene, seen: ReadonlySet<LessonId>): LessonI
   // (and "not behind him" the way the stage travels: on a climb or a way down x is not the way on, so the door may be either side; the
   //  old test, c.x >= px - 40, read a run right only, and on 2-6 (a climb) it kept the door out of the ask's band: no goal line at all)
   const notBehind = (x: number) => (s.travel === 'left' ? x <= s.px + 80 : s.travel === 'up' || s.travel === 'down' ? true : x >= s.px - 40);
-  { const sh = want('shrine') ? s.collectibles.find((c) => !c.collected && c.type === 'exit_totem' && notBehind(c.x) && goalAskable(Math.hypot(c.x - s.px, c.y - s.py))) : undefined;
+  { const sh = want('shrine') && !s.noGoal ? s.collectibles.find((c) => !c.collected && c.type === 'exit_totem' && notBehind(c.x) && goalAskable(Math.hypot(c.x - s.px, c.y - s.py))) : undefined;
     if (sh) return pin('shrine', sh.x); }
   return null;
 }

@@ -9,7 +9,7 @@ import { BEAM, beamSlabs, thickOf, type BeamRow } from '../beam.ts';
 import { drawBeam } from '../beamArt.ts';
 
 export interface BeamLaid { row: BeamRow; id: number }
-export const layBeam = (r: BeamRow, put: (p: { x: number; y: number; width: number; height: number }) => number): BeamLaid => ({ row: r, id: put({ x: r.x0, y: r.y, width: r.x1 - r.x0, height: thickOf(r) }) });
+export const layBeam = (r: BeamRow, put: (p: { x: number; y: number; width: number; height: number; stone?: 'court' }) => number): BeamLaid => ({ row: r, id: put({ x: r.x0, y: r.y, width: r.x1 - r.x0, height: thickOf(r), ...(r.stone ? { stone: r.stone } : {}) }) });
 
 export class BeamPiece implements StagePiece {
   readonly kind = 'beam';
@@ -36,7 +36,7 @@ export class BeamPiece implements StagePiece {
   respawn() { this.was = null; }
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
     const v = host.view, x0 = v.x - 20, x1 = v.x + v.w / v.zoom + 20, y0 = v.y - BEAM.deep, y1 = v.y + v.h / v.zoom + 20;
-    for (const { row: r } of this.laid) if (r.x0 < x1 && r.x1 > x0 && r.y > y0 && r.y < y1) drawBeam(ctx, r);
+    for (const { row: r } of this.laid) if (!r.stone && r.x0 < x1 && r.x1 > x0 && r.y > y0 && r.y < y1) drawBeam(ctx, r);
   }
 }
 export const BEAM_PIECE: PieceKind = { id: 'beam', start: (stage) => (stage.beams?.length ? new BeamPiece(stage.beams) : null) };

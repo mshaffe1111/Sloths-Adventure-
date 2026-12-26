@@ -8,13 +8,12 @@ import { testUnlockOn } from '../game/testUnlock.ts';
 import type { LevelConfig } from '../game/types.ts';
 import { WORLDS_DATA, stageDescription } from '../game/worldsData.ts';
 import { difficulty, subscribeDifficulty } from '../game/difficulty.ts';
-import { WorldThumb, requestThumbs } from './VistaCanvas.tsx';
 import { SceneBackdrop } from './title/TitleScene.tsx';
 import { Plaque } from './KitParts.tsx';
 import { SaveLoadDialog } from './SaveLoadDialog.tsx';
 import { HeroPose } from './HeroPose.tsx';
 import { KitPiece } from './icons/index.tsx';
-import { PaintedIcon, paint } from './icons/PaintedIcon.tsx';
+import { PaintedIcon, paint, type PaintedName } from './icons/PaintedIcon.tsx';
 import { Crest } from './icons/Crest.tsx';
 import { stageTypeInfo } from './icons/stageTypes.ts';
 import { MEECA_STAGE_ID } from '../game/extraStages.ts';
@@ -118,12 +117,6 @@ export const WorldMap: React.FC<WorldMapProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [picked?.id, pickedOpen]);
 
-  // paint the little world pictures one by one, this world first
-  useEffect(() => {
-    requestThumbs([activeWorldId, ...WORLDS_DATA.map((w) => w.id).filter((id) => id !== activeWorldId)]);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
   // trail geometry follows the space it is given
   const trailRef = useRef<HTMLDivElement | null>(null);
   const [box, setBox] = useState({ w: 800, h: 200 });
@@ -140,14 +133,16 @@ export const WorldMap: React.FC<WorldMapProps> = ({
   const nodes = useMemo(() => {
     const n = worldLevels.length || 10;
     const { w, h } = box;
-    const wide = w >= 640 && w > h * 1.25;
+    // (a phone on its side, the smallest too: one row. In three it folded over itself in the 74 px a 568 x 320 screen left it)
+    const wide = w >= 440 && w > h * 1.25;
     // room at the ends for the big boss crest (and its picked outline) so it never touches the screen edge
     const padX = wide ? Math.max(40, Math.min(60, w * 0.06)) : 46;
     const pts: { x: number; y: number }[] = [];
     if (wide) {
       for (let i = 0; i < n; i++) {
         const t = i / (n - 1);
-        pts.push({ x: padX + t * (w - padX * 2), y: h * 0.56 + Math.sin(i * 0.95 + 0.5) * h * 0.17 });
+        // (on a low strip it winds a little less, a little higher: the stars under the stages stay off the card)
+        pts.push({ x: padX + t * (w - padX * 2), y: h * (h < 130 ? 0.5 : 0.56) + Math.sin(i * 0.95 + 0.5) * h * (h < 130 ? 0.13 : 0.17) });
       }
     } else {
       // upright: three rows (4/3/3 for ten stages, Matt 2026-11-01), winding back and forth so the trail fills the screen
@@ -171,7 +166,10 @@ export const WorldMap: React.FC<WorldMapProps> = ({
   // the stages are drawn bigger when there is room between them (a portrait phone has two rows of five)
   const gap = nodes.pts.length > 1 ? Math.min(...nodes.pts.slice(1).map((p, i) => Math.hypot(p.x - nodes.pts[i].x, p.y - nodes.pts[i].y))) : 80;
   const nodeSize = nodes.wide ? Math.max(34, Math.min(46, box.w / 17)) : Math.max(36, Math.min(46, gap * 0.56));
-  const bossSize = Math.round(nodeSize * 1.5);
+  // (upright on a small phone the rows stand close: the boss's crest, its picked ring too, stays clear of the stage above and its stars)
+  const lairAt = nodes.pts[nodes.pts.length - 1];
+  const lairRoom = nodes.wide || !lairAt ? Infinity : Math.min(...nodes.pts.slice(0, -2).map((p) => Math.hypot(p.x - lairAt.x, p.y - lairAt.y)));
+  const bossSize = Math.round(Math.max(nodeSize * 1.1, Math.min(nodeSize * 1.5, 2 * (lairRoom - nodeSize / 2 - 18))));
   // (each piece a little longer than the gap between them, so a rope or a chain reads as one line and stones as a row of steps)
   const trailPieces = TRAILS[activeWorldId] ?? TRAILS[1];
   const pieceLen = nodeSize * 1.15;
@@ -227,12 +225,12 @@ export const WorldMap: React.FC<WorldMapProps> = ({
         <button type="button" className="wm-arrow" onClick={() => go(-1)} disabled={activeWorldId <= 1} aria-label="Previous world">
           <PaintedIcon name="back" size={28} />
         </button>
-        <button type="button" className="wm-name" onClick={() => setWorldsOpen(true)} aria-label={`World ${curWorld.id}, ${curWorld.name}. Choose a world`}>
+        <button type="button" className="wm-name" style={{ '--n': curWorld.name.length } as React.CSSProperties} onClick={() => setWorldsOpen(true)} aria-label={`World ${curWorld.id}, ${curWorld.name}. Choose a world`}>
           <span className="wm-kick">
             World {curWorld.id} of {WORLDS_DATA.length}
             {newLookSoon(curWorld.id) && <span className="map-soon">New look coming soon</span>}
           </span>
-          <Plaque as="h1" className={`wm-plaque${curWorld.name.length > 18 ? ' long' : ''}`}>
+          <Plaque as="h1" className="wm-plaque">
             {curWorld.name}
           </Plaque>
           <span className="wm-prog">
@@ -256,7 +254,7 @@ export const WorldMap: React.FC<WorldMapProps> = ({
       </header>
 
       {/* the trail */}
-      <div ref={trailRef} className="relative z-10 flex-1 min-h-0">
+      <div ref={trailRef} className="wm-trail relative z-10 flex-1 min-h-0">
         <svg key={activeWorldId} className="map-trail absolute inset-0 w-full h-full pointer-events-none" viewBox={`0 0 ${box.w} ${box.h}`} aria-hidden="true">
           {/* the road: this world's own painted pieces laid along the path (Matt, 2026-10-30: vine rope, stepping stones, glowworm
               roots, clouds, orchid stems, boardwalk, temple steps, moonlit roots, cooled lava, iron chain), in full colour where Pokey
@@ -277,7 +275,7 @@ export const WorldMap: React.FC<WorldMapProps> = ({
           const type = stageTypeInfo(lvl.objectiveType);
           const isNext = i === nextIdx;
           // Pokey stands on the node's top edge; near the top of the trail he is drawn a little smaller so he never rides up under the title
-          const pokeyH = Math.round(Math.max(44, Math.min(70, p.y - size / 2 + 6)));
+          const pokeyH = Math.round(Math.max(nodes.wide && box.h < 130 ? 36 : 44, Math.min(70, p.y - size / 2 + 6)));
           return (
             <React.Fragment key={lvl.id}>
               {isNext && <span className={`map-ring ${isBoss ? 'boss' : ''}`} style={{ left: p.x - size / 2, top: p.y - size / 2, width: size, height: size }} aria-hidden="true" />}
@@ -291,7 +289,7 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                 className={`map-node ${open ? (lvl.completed ? 'done' : 'ready') : 'locked'} ${isBoss ? 'boss' : ''} ${sel ? 'sel' : ''} ${isNext ? 'next' : ''}`}
                 data-type={lvl.objectiveType}
                 style={{ left: p.x - size / 2, top: p.y - size / 2, width: size, height: size, ['--i' as string]: i }}
-                aria-label={`Stage ${lvl.id}: ${lvl.name}, ${type.label}${lvl.completed ? `, ${lvl.stars} stars` : open ? '' : ', locked'}`}
+                aria-label={`Stage ${lvl.id}: ${lvl.name}, ${lvl.map?.word ?? type.label}${lvl.completed ? `, ${lvl.stars} stars` : open ? '' : ', locked'}`}
               >
                 {isBoss ? (
                   <Crest world={lvl.worldIndex} size={size} locked={!open} className="map-crest" />
@@ -326,9 +324,9 @@ export const WorldMap: React.FC<WorldMapProps> = ({
             {picked.miniIndex === 10 && <Crest world={picked.worldIndex} size={50} locked={!pickedOpen} className="map-card-crest" />}
             <div className="min-w-0 flex-1">
               <div className="wm-card-k">
-                {picked.miniIndex !== 10 && <PaintedIcon name={paint(stageTypeInfo(picked.objectiveType).icon)} size={20} />}
+                {picked.miniIndex !== 10 && <PaintedIcon name={(picked.map?.icon as PaintedName | undefined) ?? paint(stageTypeInfo(picked.objectiveType).icon)} size={20} />}
                 <span>
-                  Stage {picked.id} &middot; {stageTypeInfo(picked.objectiveType).label}
+                  Stage {picked.id} &middot; {picked.map?.word ?? stageTypeInfo(picked.objectiveType).label}
                 </span>
               </div>
               <div className="wm-card-name">{picked.name}</div>
@@ -340,7 +338,7 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                       <PaintedIcon key={n} name="star" size={19} className={n <= picked.stars ? 'on' : 'pic-off'} />
                     ))}
                   </span>
-                  {picked.completed && <span>Best {fmtTime(picked.bestTime)}</span>}
+                  {picked.completed && !picked.untimed && <span>Best {fmtTime(picked.bestTime)}</span>}
                   {picked.completed && picked.highScore > 0 && <span>{picked.highScore.toLocaleString()} pts</span>}
                 </div>
               ) : (

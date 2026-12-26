@@ -1,5 +1,5 @@
-/** 7-7 "HEAVY SLEEPER" WHOLE, IN GRAY, as one page (DIRECT-62): python3 tools/testlink/build.py --toy heavy. From the start, or from any of its rooms (direct/heavyHarness.ts) */
-import { HEAVY_ROOMS, HEAVY_TOY, heavyLayout } from '../game/direct/heavyHarness.ts';
+/** 7-7 "HEAVY SLEEPER" WHOLE, IN GRAY, as one page (DIRECT-62): python3 tools/testlink/build.py --toy heavy. From the start, or from any of its rooms (direct/level77.ts) */
+import { HEAVY_ROOMS, HEAVY_TOY, heavyLayout } from '../game/direct/level77.ts';
 import type { RollerPiece } from '../game/pieces/rollerPiece.ts';
 import { ToyPage, type Toy } from './ToyPage.tsx';
 

@@ -213,11 +213,13 @@ export type Fx = (core: AudioCore, key: KeyInfo, a?: number) => void;
 
 /** per-effect loudness trim (set by runFx): the layered recipes are written for shape, this evens out loudness */
 let TRIM = 1;
-const out = (core: AudioCore, rev = 0) => {
+const out = (core: AudioCore, rev = 0, db = 0) => {
   const g = core.withReverb(core.sfx, rev);
-  g.gain.value = TRIM;
+  g.gain.value = TRIM * 10 ** (db / 20);
   return g;
 };
+/** the hunters' strikes and the start of a level stay just under the music (dB; sfxRec.ts HIT_TRIM has the rule and the day) */
+export const UNDER = { ocelot: -2.4, jaguar: -5.7, boa: -4, start: -4 } as const;
 
 /** [ENG-W7HEAD] a big stone throat: a rough low voice through a mouth (`mouth`: its formants, [Hz, q, loudness]); `rattle`: it flutters so many times a second (a snore) */
 const throat = (core: AudioCore, dst: AudioNode, o: { t: number; len: number; f0: number; f1: number; mouth: ReadonlyArray<readonly [number, number, number]>; peak: number; attack: number; rattle?: number }) => {
@@ -326,6 +328,13 @@ export const SFX: Record<string, Fx> = {
     tone(core, { t, f0: f * 2, dec: 0.4, attack: 0.012, peak: 0.04, dst: d });
   },
 
+  /** [ENG-W6HERD] a sleepwalker's foot on him (pieces/sleepwalkPiece.ts): one small music-box note (`arg`: its semitones over the C of 523 Hz; +100: softer yet, under the tune) */
+  sleepNote(core, _k, arg = 0) {
+    const t = core.ctx.currentTime, low = arg > 50, d = out(core, 0.7), f = 523.2 * 2 ** ((low ? arg - 100 : arg) / 12), p = low ? 0.025 : 0.06;
+    tone(core, { t, f0: f, dec: 0.5, attack: 0.008, peak: p, dst: d });
+    tone(core, { t, f0: f * 2, dec: 0.22, attack: 0.008, peak: p * 0.3, dst: d });
+  },
+
   /** a stone with a face hears him (pieces/facePiece.ts): one low note from inside the stone, at once, with a knock of grit on its front */
   stoneHears(core) {
     const t = core.ctx.currentTime, d = out(core, 0.8);
@@ -365,9 +374,35 @@ export const SFX: Record<string, Fx> = {
   /** [ENG-W5T] the giant wakes (pieces/golemPiece.ts): one long low breath out of a mountain, falling, dust in it; his own voice comes under it (stoneVoice.ts). `arg` 1: he sleeps, the same breath
    *  slower and far softer */
   giantBreath(core, _k, arg = 0) {
-    const t = core.ctx.currentTime, d = out(core, 0.8), v = arg ? 0.48 : 1, long = arg ? 1.6 : 1;
+    const t = core.ctx.currentTime, d = out(core, 0.8), v = arg ? 0.8 : 1.6, long = arg ? 1.6 : 1;
     noise(core, { t, type: 'bandpass', f0: 620, f1: 230, q: 0.9, peak: 0.42 * v, attack: 0.35 * long, dec: 1.1 * long, dst: d, pink: true });
     noise(core, { t: t + 0.1, type: 'bandpass', f0: 1500, f1: 700, q: 1.2, peak: 0.07 * v, attack: 0.3 * long, dec: 0.8 * long, dst: d, pink: true });
+  },
+  /** [ENG-SWIM] a big soft one sighs in her sleep before she turns over (swoopTurns.ts) */
+  sheSighs(core) {
+    // (in through the nose, short, and then out, long, falling, with a very low contented hum under it)
+    const t = core.ctx.currentTime, d = out(core, 0.8);
+    noise(core, { t, type: 'bandpass', f0: 800, f1: 1300, q: 1.2, peak: 0.1, attack: 0.3, dec: 0.12, dst: d, pink: true });
+    noise(core, { t: t + 0.42, type: 'bandpass', f0: 1250, f1: 480, q: 0.9, peak: 0.24, attack: 0.12, dec: 0.85, dst: d, pink: true });
+    for (const [r, peak] of [[1, 0.03], [2, 0.022], [3, 0.012]] as const) tone(core, { t: t + 0.46, f0: 196 * r, f1: 130 * r, sweep: 0.7, attack: 0.14, dec: 0.6, peak, dst: d });
+  },
+  /** [ENG-SWIM] a big soft one flops over on a bed of leaves (swoopTurns.ts): a round soft weight, no knock in it, and the leaves under her after it */
+  sheFlops(core) {
+    const t = core.ctx.currentTime, d = out(core, 1.1);
+    tone(core, { t, f0: 110, f1: 58, sweep: 0.16, attack: 0.02, dec: 0.28, peak: 0.2, dst: d });
+    noise(core, { t, type: 'lowpass', f0: 1100, f1: 260, q: 0.7, peak: 0.34, attack: 0.012, dec: 0.2, dst: d, pink: true });
+    noise(core, { t: t + 0.05, type: 'bandpass', f0: 2300, f1: 1300, q: 0.8, peak: 0.2, attack: 0.06, dec: 0.45, dst: d, pink: true });
+  },
+  /** [ENG-SWIM] one slow beat of very large wings a way off (8-6's second shadow): a soft push of air down, and a smaller one as they come up. Nothing in it is a knock: he may just think he heard it */
+  sheBeats(core) {
+    const t = core.ctx.currentTime, d = out(core, 1.1);
+    noise(core, { t, type: 'bandpass', f0: 900, f1: 380, q: 0.8, peak: 0.5, attack: 0.07, dec: 0.26, dst: d, pink: true });
+    noise(core, { t: t + 0.34, type: 'bandpass', f0: 1300, f1: 820, q: 1, peak: 0.18, attack: 0.09, dec: 0.2, dst: d, pink: true });
+  },
+  /** [ENG-SWIM] a hollow tree full of small sleepers breathes out (swoopBreath.ts): one soft breath, two seconds, falling; many noses, so two a little apart. Softer than a sleeper's snore */
+  sleepersBreathe(core) {
+    const t = core.ctx.currentTime, d = out(core, 0.8);
+    for (const [at, f0, f1, peak] of [[0, 760, 340, 0.085], [0.12, 1180, 560, 0.04]] as const) noise(core, { t: t + at, type: 'bandpass', f0, f1, q: 1, peak, attack: 0.55, dec: 1.35, dst: d, pink: true });
   },
   /** [ENG-W6HERD] one word out of a very great stone (pieces/rollerPiece.ts, the arms): far down, it swells, opens and is shut off */
   stoneWord(core) {
@@ -463,7 +498,7 @@ export const SFX: Record<string, Fx> = {
   // ----------------------------------------------------------------- predators (a: 0 telegraph, 1 launch, 2 impact)
   ocelotCall(core, _k, a = 0) {
     const t = core.ctx.currentTime;
-    const d = out(core, 0.15);
+    const d = out(core, 0.15, a === 2 ? UNDER.ocelot : 0);
     const pj = jit(0.1);
     if (a === 0) {
       noise(core, { t, type: 'bandpass', f0: 2900 * pj, f1: 1800, q: 1.1, peak: 0.2, dec: byVar([0.3, 0.4, 0.24, 0.34]), attack: 0.04, dst: d });
@@ -480,7 +515,7 @@ export const SFX: Record<string, Fx> = {
 
   jaguarCall(core, _k, a = 0) {
     const t = core.ctx.currentTime;
-    const d = out(core, 0.3);
+    const d = out(core, 0.3, a === 2 ? UNDER.jaguar : 0);
     if (a === 0) {
       // a low rolling growl
       const pj = jit(0.1);
@@ -522,7 +557,7 @@ export const SFX: Record<string, Fx> = {
 
   boaCall(core, _k, a = 0) {
     const t = core.ctx.currentTime;
-    const d = out(core, 0.2);
+    const d = out(core, 0.2, a === 2 ? UNDER.boa : 0);
     if (a === 0) {
       // a long hiss with a rattle at the end
       const hd = byVar([0.5, 0.65, 0.4, 0.55]);
@@ -578,7 +613,7 @@ export const SFX: Record<string, Fx> = {
   /** the first beat of a level */
   levelStart(core, key) {
     const t = core.ctx.currentTime;
-    const d = out(core, 0.35);
+    const d = out(core, 0.35, UNDER.start);
     congaHi(core, d, t, 0.7);
     [0, 2, 4].forEach((n, i) => note(core, marimba, t + 0.05 + i * 0.1, ladder(key, n), 0.8, d));
   },

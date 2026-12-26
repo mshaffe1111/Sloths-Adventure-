@@ -42,6 +42,8 @@ export const DUG = {
   hang: 0.5,
   /** his hand this far under the top of a wall: up he goes, onto it (px) */
   top: 14,
+  /** and this far under a roof, his thumb away from the wall: up to it, and along it (px) */
+  corner: 26,
 } as const;
 
 /** a dig laid as a hall: `x0` its left side, `y` its floor (the top of row 1), rows of '.' dug and '#' rock. Row 0 is the hall's own air, all of it open */
@@ -241,6 +243,8 @@ export interface DugHold {
   look?: number;
   /** how long down has been held on under a roof by the thumb that brought him (s) */
   under?: number;
+  /** up held at a wall's top took him under its roof, and on it this way, to the end that leads up: for as long as up is held, the thumb leaning into that wall or not */
+  out?: -1 | 1;
   /** a jump pressed as he turned on to it, and the way it leaned: his as soon as he holds */
   leap?: -1 | 0 | 1;
   /** the thumb that walked him off is still down, away from the wall: for so long since he has hold (s); undefined once it has been anything else */
@@ -337,6 +341,8 @@ function upFrom(h: DugHall, c: number, r: number, x: number): -1 | 0 | 1 {
   for (const d of [-1, 1] as const) for (let k = c; k >= 0 && k < dugCols(h) && !rockAt(h, k, r); k += d) if (!rockAt(h, k, r - 1)) { const at = Math.abs((d < 0 ? leftOf(h, k + 1) : leftOf(h, k)) - x); if (at < far) { far = at; best = d; } break; }
   return best;
 }
+/** he hangs from a roof one end of which leads up: there up is a way to go, held or fresh, as on the wall he came from, and to a thumb it is one climb (engine.ts onVine; READ-1, 12-24) */
+export const roofLeadsUp = (h: DugHall, s: DugHold): boolean => s.on === 'roof' && upFrom(h, colAt(h, s.hx), rowAt(h, s.hy + 1), s.hx) !== 0;
 /** one frame of holding on: changes `s`, says where his feet are and whether he left it */
 export function dugStep(h: DugHall, s: DugHold, pad: DugPad, dt: number): DugPlace {
   if (pad.y !== 1) s.fresh = true;
@@ -363,7 +369,8 @@ export function dugStep(h: DugHall, s: DugHold, pad: DugPad, dt: number): DugPla
     // (a jump off a roof is only letting go of it: up there is nothing to leap to, and READ-1 pressed it and nothing came)
     if (pad.jump) return at('drop');
     // (up held: to the nearest end of this roof that leads up, and round it. ENG-W6MUD climbed past a pocket of his own, took its roof, and "up" did nothing for 12 s)
-    if (pad.y < 0 && !pad.x) { const d = upFrom(h, colAt(h, s.hx), r, s.hx); if (d) pad = { ...pad, x: d, y: 0 }; }
+    if (pad.y >= 0) s.out = undefined;
+    if (pad.y < 0 && (!pad.x || pad.x === -(s.out ?? 0))) { const d = s.out ?? upFrom(h, colAt(h, s.hx), r, s.hx); if (d) pad = { ...pad, x: d, y: 0 }; }
     if (!pad.x) return at();
     const c = colAt(h, s.hx - pad.x * 0.01), X = face(h, c, pad.x), nx = s.hx + pad.x * CLAW.speed * dt;
     // (out by the way out: the roof over that is the level's own, how long nobody here knows. The hall's ends with the hall, and there he lets go: DIRECT-58, ENG-W7DIG)
@@ -382,17 +389,22 @@ export function dugStep(h: DugHall, s: DugHold, pad: DugPad, dt: number): DugPla
     return at();
   }
   const c = colAt(h, s.hx - s.d), wall = rowAt(h, s.hy + 0.01), early = s.leap;
-  s.leap = undefined;
+  s.leap = s.out = undefined;
   if (early !== undefined && early !== s.d) return { ...at('leap'), lean: early };
   if (pad.jump && pad.lean !== s.d) return at('leap');
+  // (a jump that leans into the wall is only up, but under a roof that leads up nowhere there is no up: there it lets him off, away from the wall)
+  if (pad.jump && rockAt(h, c, wall - 1) && s.hy - topOf(h, wall) <= DUG.corner && !upFrom(h, c, wall, s.hx - s.d * DUG.body)) return { ...at('leap'), lean: -s.d as -1 | 1 };
   if (pad.y < 0) s.slip = undefined;
   if (s.slip && pad.y > 0) return at('drop');
   if (s.kept !== undefined && (s.kept += dt) >= DUG.hang) return at('drop');
-  // (at a wall's top under a roof, the thumb away from the wall: on along the roof)
-  if (pad.x === -s.d && !pad.y && rockAt(h, c, wall - 1) && s.hy - topOf(h, wall) <= 6) {
+  // (at a wall's top under a roof, the thumb away from the wall: on along the roof. So with up held as well, and from a little lower, up the last of it first: a finger let go of up some px too soon hung in that
+  //  corner for good, "left" doing nothing; ENG-W6MUD's film of 7-6, 12-24)
+  const under0 = pad.x === -s.d && pad.y <= 0 && rockAt(h, c, wall - 1) ? s.hy - topOf(h, wall) : Infinity;
+  if (under0 <= 6) {
     Object.assign(s, { on: 'roof', hx: s.hx - s.d * DUG.body, hy: topOf(h, wall) });
     return at();
   }
+  if (under0 <= DUG.corner) pad = { ...pad, x: 0, y: -1 };
   // (steered toward the rock at its foot, where there is room under it: round it)
   if (pad.x === s.d && !pad.y) { const r = rowAt(h, s.hy + 0.01); if (!rockAt(h, c + s.d, r + 1) && !rockAt(h, c, r + 1) && topOf(h, r + 1) - s.hy < DUG.foot) pad = { ...pad, y: 1 }; }
   if (pad.y !== 1) s.slide = s.down = undefined;
@@ -403,7 +415,14 @@ export function dugStep(h: DugHall, s: DugHold, pad: DugPad, dt: number): DugPla
   const ny = s.hy + (pad.y < 0 ? -DUG.climb : slides(h, s, c, wall, dt)) * dt;
   if (pad.y < 0) {
     const top = topOf(h, wall);
-    if (rockAt(h, c, wall - 1)) { s.hy = Math.max(top, ny); return at(); } // INNER: a roof over him
+    if (rockAt(h, c, wall - 1)) { // INNER: a roof over him
+      s.hy = Math.max(top, ny);
+      // (and up goes on: along it, to the end of it that leads up. In that corner up, right, up and right, and a jump that leaned right were all dead: DIRECT-64 found him there twice in 144 runs of 7-6. The lead, 12-24:
+      //  of the three natural thumbs, the way the road goes, up and a flick up, one always moves him)
+      const x = s.hx - s.d * DUG.body, d = s.hy > top ? 0 : upFrom(h, c, wall, x);
+      if (d) Object.assign(s, { on: 'roof', hx: x, hy: top, out: d });
+      return at();
+    }
     if (rockAt(h, c + s.d, wall - 1)) { s.hy = ny; return at(); } // (the wall goes on)
     s.hy = ny;
     if (ny > top + DUG.top) return at();

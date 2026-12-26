@@ -161,11 +161,25 @@ export function drawKeeper(ctx: C, kind: Kind, x: number, y: number, s: KeeperPo
 }
 /** a run of the green vine (it repeats, 210 px), laid along a way from its end up, a slice to each step. A point's third number: how thick it is there (1 whole): with it the stem goes bare, for a bend */
 const RUN = 210;
-export function drawVineRun(ctx: C, way: ReadonlyArray<readonly [number, number, number?]>) {
-  const p = TWO_HEADS_PARTS.twoVine, k = p[2] / p[6]; if (!ready || !sheet) return; let done = 0;
+let dryVine: HTMLCanvasElement | null = null, dryOf: HTMLImageElement | null = null;
+/** the same vine withered, gray and brown: green is what he can climb, and curled up it is not yet (the lead, 12-24) */
+function dried(): HTMLCanvasElement | null {
+  if (dryOf === sheet && dryVine) return dryVine; if (!sheet || typeof document === 'undefined') return null;
+  const p = TWO_HEADS_PARTS.twoVine, c = document.createElement('canvas'), q = c.getContext('2d'); if (!q) return null; c.width = p[2]; c.height = p[3];
+  q.drawImage(sheet, p[0], p[1], p[2], p[3], 0, 0, p[2], p[3]); q.globalCompositeOperation = 'color'; q.fillStyle = '#7d7466'; q.fillRect(0, 0, p[2], p[3]); q.globalCompositeOperation = 'destination-in'; q.drawImage(sheet, p[0], p[1], p[2], p[3], 0, 0, p[2], p[3]);
+  dryOf = sheet; return (dryVine = c);
+}
+/** `dry`: how withered it is (1 gray .. 0 green) */
+export function drawVineRun(ctx: C, way: ReadonlyArray<readonly [number, number, number?]>, dry = 0) {
+  const gray = dry > 0.01 ? dried() : null, was = ctx.globalAlpha;
+  if (!gray || dry < 0.99) vineRun(ctx, way);
+  if (gray) { ctx.globalAlpha = was * dry; vineRun(ctx, way, gray); ctx.globalAlpha = was; }
+}
+function vineRun(ctx: C, way: ReadonlyArray<readonly [number, number, number?]>, other?: HTMLCanvasElement) {
+  const q = TWO_HEADS_PARTS.twoVine, p = other ? [0, 0, ...q.slice(2)] : q, k = p[2] / p[6], im = other ?? sheet; if (!ready || !im) return; let done = 0;
   for (let i = 1; i < way.length; i++) {
     const [ax, ay] = way[i - 1], [bx, by] = way[i], L = Math.hypot(bx - ax, by - ay); if (L < 0.01) continue;
     let from = RUN - (done % RUN) - L; if (from < 0) { done += RUN - (done % RUN); from = RUN - L; }
-    ctx.save(); ctx.translate(ax, ay); ctx.rotate(Math.atan2(by - ay, bx - ax) + Math.PI / 2); const z = way[i][2]; if (z === undefined) ctx.drawImage(sheet, p[0], p[1] + from * k, p[2], L * k, p[4], -L - 0.4, p[6], L + 0.8); else ctx.drawImage(sheet, p[0] + (-p[4] - 8) * k, p[1] + from * k, 16 * k, L * k, -8 * z, -L - 1.2, 16 * z, L + 2.4); ctx.restore(); done += L;
+    ctx.save(); ctx.translate(ax, ay); ctx.rotate(Math.atan2(by - ay, bx - ax) + Math.PI / 2); const z = way[i][2]; if (z === undefined) ctx.drawImage(im, p[0], p[1] + from * k, p[2], L * k, p[4], -L - 0.4, p[6], L + 0.8); else ctx.drawImage(im, p[0] + (-p[4] - 8) * k, p[1] + from * k, 16 * k, L * k, -8 * z, -L - 1.2, 16 * z, L + 2.4); ctx.restore(); done += L;
   }
 }

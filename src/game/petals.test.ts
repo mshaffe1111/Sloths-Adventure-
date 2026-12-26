@@ -11,6 +11,12 @@ import { generateStage, setLayoutVariant } from './stageGenerator.ts';
 import { withGoals } from './goals.ts';
 import { easyStage } from './easyMode.ts';
 import { pickupCheck } from './petalPass.ts';
+import { dugView } from './dugView.ts';
+import { hallDoorsThrough } from './hallView.ts';
+import { HALL, left } from './hall.ts';
+import type { SlideStage } from './w7Slide.ts';
+import type { GeneratedStage } from './stageGenerator.ts';
+import { PETAL, type NightTreeLaid } from './pieces/nightTreePiece.ts';
 import { busiestScreen, clumpExtras, isPetal, PER_SCREEN, petalGaps, rowExtras } from './petals.ts';
 
 // (the game's stages, as a browser builds them: protoStage.ts protoStageEnabled reads `location`)
@@ -53,6 +59,26 @@ test('the rules themselves: a crowded screen, a row and a petal below a jump are
   assert.equal(clumpExtras([p(1, 0, 0), p(2, 90, 0)]).size, 0);
 });
 
+/**
+ * The petals he meets on his way, also those a level's own pieces hold and the stage's list has not: what lay in the rock of a hall that falls where he dug, where it comes out (dugView.ts); a Golem's hall's
+ * own (hall.ts HallRow: hanging there, over the piece he comes in on, or the slalom of its rides: in the middle of each shaft); the petals of Matt's slide, all down the chute (its stretch in the level's x); those of 8-8's
+ * trees, which hop out of a hollow as somebody is in bed there: a hollow holds one, or two of one cap, so with more beds to fill than one side has hollows the other side has a petal, whoever goes where. Only what is
+ * sure counts (played: directLevel88.test.ts)
+ */
+function met(st: GeneratedStage): Array<{ x: number; y: number }> {
+  const s = dugView(st), out: Array<{ x: number; y: number }> = s.collectibles.filter((c) => isPetal(c, s));
+  for (const h of s.golemHalls ?? []) {
+    for (const [x, y] of h.petals ?? []) out.push({ x: h.x + x, y: h.y + y });
+    if (h.petal || h.open) h.cols.forEach((_c, i) => out.push({ x: h.x + left(i) + HALL.piece / 2, y: h.y }));
+  }
+  for (let q = (s as { nightTree?: NightTreeLaid }).nightTree; q; q = q.next) for (const end of [-1, 1] as const) {
+    if (q.row.beasts.filter((b) => !b.twin).length > q.row.hollows.filter((h) => h.end !== end).length) out.push({ x: end < 0 ? q.row.x + PETAL.far : q.row.x + q.row.w - PETAL.far, y: q.row.floor });
+  }
+  const slide = (s as { proto?: { slide?: SlideStage } }).proto?.slide;
+  if (slide?.normal.petals.length) for (let x = slide.breaks.x0; x <= slide.outAt.x; x += 100) out.push({ x, y: slide.breaks.y });
+  return out;
+}
+
 test('spread out (Matt, 2026-10-30): the long petal-free stretches are few; every world but its special stages runs at most 2 screens without a petal', () => {
   // (4-D and 8-2 hold no petals by design: Dot's stage and 8-2's night blooms; 1-7's long liana run is left to the swing checks)
   const open = new Set(['4-D', '8-2', '1-7']);
@@ -67,7 +93,15 @@ test('spread out (Matt, 2026-10-30): the long petal-free stretches are few; ever
       setLayoutVariant(null);
     }
     // (every bare stretch of the stage is named at once, not the longest alone)
-    for (const g of petalGaps(st, st.collectibles.filter((c) => isPetal(c, st)))) if (g[1] - g[0] > 2 * 840 + 400) long.push(`${l.id}: ${Math.round(g[1] - g[0])} px from ${Math.round(g[0])}`);
+    // (a hall's door he steps through sets him down in the next hall: what lies between is wall, and no way of his. The way to it and on from it counts, whichever way he goes: hallView.ts)
+    const doors = hallDoorsThrough(st), way = ([a, b]: [number, number]) => { const d = doors.find((q) => q.from <= b && q.to >= a); return d ? Math.abs(a - d.from) + Math.abs(b - d.to) : b - a; };
+    for (const g of petalGaps(st, met(st))) if (way(g) > 2 * 840 + 400) long.push(`${l.id}: ${Math.round(way(g))} px from ${Math.round(g[0])}`);
   }
   assert.deepEqual(long, []);
+});
+
+test('planted: 8-8 with nobody in its trees has no petal on its way, and with its animals one at both ends of every tree but the first', () => {
+  const st = generateStage({ ...levels.find((l) => l.id === '8-8')!, unlocked: true }, 'normal'), bare = (t: NightTreeLaid): NightTreeLaid => ({ ...t, row: { ...t.row, beasts: [] }, ...(t.next ? { next: bare(t.next) } : {}) }), w = (st as { nightTree?: NightTreeLaid }).nightTree!;
+  assert.deepEqual(met({ ...st, nightTree: bare(w) } as typeof st), []); assert.ok(petalGaps(st, []).some(([a, b]) => b - a > 2 * 840 + 400));
+  const two = w.next!, last = two.next!; assert.deepEqual(met(st).map((q) => q.x), [w.row.x + w.row.w - PETAL.far, ...[two, last].flatMap((t) => [t.row.x + PETAL.far, t.row.x + t.row.w - PETAL.far])]);
 });

@@ -54,6 +54,10 @@ export interface PictureLook {
   /** him alone (PictureGame.drawHim), whoever asks sets the place and the size */
   him?(ctx: CanvasRenderingContext2D, at: { x: number; y: number } | null, whole: number, rubbing: boolean): void;
   round: string;
+  /** the stage as it stood behind it, dimmed, just as it lay round the picture: it stays there while what he dug falls (7-6; the lead, 12-24: one flat slate took its place). False: not kept for a screen this size */
+  world?(ctx: CanvasRenderingContext2D, w: number, h: number): boolean;
+  /** he is out again: its memory is given back */
+  free?(): void;
   /** what he dug up in it, by square: out in the hall each lies where it lay (dugHallPiece.ts) */
   found?: readonly Square[];
 }

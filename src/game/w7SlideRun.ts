@@ -6,7 +6,7 @@
  * engine's, through `SlideHost`.
  */
 import { SlideSim, type SlideStage } from './w7Slide.ts';
-import { drawCrumble, drawFall, drawHallLight, drawSlide, prewarmSlide, warmSlide } from './w7SlideArt.ts';
+import { drawCrumble, drawFall, drawHallLight, drawSlide, dropRush, prewarmSlide, warmSlide } from './w7SlideArt.ts';
 import type { InputState } from './types.ts';
 import { sound } from './audio.ts';
 import { FONT_UI } from './fonts.ts';
@@ -18,6 +18,8 @@ export interface SlideHost {
   shake(n: number): void;
   /** the crumble: these platforms are gone */
   dropFloor(ids: number[]): void;
+  /** ... and that it will, a second ahead: the ground without it is painted meanwhile (protoArt.ts groundGoes) */
+  floorGoes?(ids: number[]): void;
   /** out of the chute: put him side-on at this spot, moving right */
   comeOut(x: number, y: number): void;
 }
@@ -59,6 +61,13 @@ export class SlideRun {
     return this.phase === 'slide';
   }
 
+  /** (ENG-LIGHT) the next of the flume's eight warm drawings, under the title card (stageReady.ts, with a breath between two, so the card never stands still for all of them): they were made in his
+   *  first second on the floor. False: there is none left, or its pictures are not in yet and overlay() makes the rest as ever */
+  settleNext(W: number, H: number, dpr: number): boolean {
+    if (this.warmed >= 8 || !prewarmSlide(this.sim, W, H, dpr, this.warmed)) return false;
+    return ++this.warmed < 8;
+  }
+
   /** a line of his, in the bubble (World 7: his own voice) */
   line(text: string, seconds: number) {
     this.say = { text, t: seconds };
@@ -83,6 +92,7 @@ export class SlideRun {
       if (p.x + 40 >= this.st.crumbleX && p.x < at.x1 && Math.abs(p.y - at.y) < 500) {
         this.phase = 'crack';
         this.t = 0;
+        this.host.floorGoes?.(this.st.crumbleIds);
         this.line('Uh oh. This floor...', 1.6);
         this.host.shake(0.5);
         // the rumble and the crack (SOUNDS in the README: classic effects, for the sound helper to tune)
@@ -156,6 +166,7 @@ export class SlideRun {
         this.phase = 'out';
         this.host.comeOut(this.st.outAt.x, this.st.outAt.y);
         sound.playLevelStart();
+        dropRush();
         this.cameOut();
       }
     }
@@ -167,8 +178,8 @@ export class SlideRun {
   }
 
   /** the slide's picture (css px; the engine has set the scale) */
-  draw(ctx: CanvasRenderingContext2D, W: number, H: number, dpr: number) {
-    drawSlide(ctx, this.sim, W, H, dpr, this.say);
+  draw(ctx: CanvasRenderingContext2D, W: number, H: number, dpr: number, stands = false) {
+    drawSlide(ctx, this.sim, W, H, dpr, this.say, stands);
   }
 
   /**

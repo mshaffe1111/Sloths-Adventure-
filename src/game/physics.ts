@@ -1143,6 +1143,11 @@ export function blockBeside(feetY: number, height: number, block: { y: number; h
   return feetY > block.y + 6 && feetY - height < block.y + block.height;
 }
 
+/** would he stand in a wall here (by more than the 2 px the walls push back)? */
+export function inWall(platforms: ReadonlyArray<{ x: number; y: number; width: number; height: number; type: string; broken?: boolean }>, x: number, feet: number, height: number): boolean {
+  return platforms.some((q) => !q.broken && q.type === 'solid' && q.height >= WALL_H && x + 19 > q.x + 2 && x - 19 < q.x + q.width - 2 && blockBeside(feet, height, q));
+}
+
 /**
  * Is there room to stand on a block's top at the edge she comes over (`side` -1: its left edge, 1: its right)? Not when another solid
  * sits on that top there (a gate's wall on its door): that lip is part of one wall, and hoisting onto it put her in the wall (engine.ts,

@@ -24,7 +24,7 @@ The ten friends awake, asleep and leaving, their chairs, his own chair, the colu
 | 15 | **The giants' shins** going by behind the terrace | not built; no size yet | about 1,950 to 2,500 | nobody | he is small, they are not looking. PROPOSED: far, slow, never in front of a chair. Needs a piece as well as paint |
 
 ## The two carvings (ENG-W7DIG's `pictures/crossArt.ts`)
-Nine squares by nine. On its wall 216 x 216, its middle 128 up, at x 900 and 3,322. Open on an upright phone a square is about 41 of the screen's px, sideways too: **whatever is painted is judged at that size.**
+Nine squares by nine. On its wall 216 x 216, its middle 128 up, at x 900 and 3,392. Open on an upright phone a square is about 41 of the screen's px, sideways too: **whatever is painted is judged at that size.**
 | | What | Squares | What it must say |
 |---|---|---|---|
 | a | the frame on the wall, waiting and done | 9 x 9 and its edge | waiting: come here. Done: his five in their chairs |
