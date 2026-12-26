@@ -66,11 +66,11 @@ About 2:30. A quick hand that knows it: about 1:15.
 **Who he is** *(read)*: he crowned himself. Meeca made him the crown of flowers Pokey picked (2-2), and it stays crooked. Everybody has to wait for him. He has to bite something first, as a matter of pride. **At the end of the game he ferries the village across, three at a time.** Nothing today shows how he got there.
 **What a child can do by now** *(read)*: hop on drifting logs, lead a line of little ones, drop from a vine on to a log, get past snapping turtles, keep a beat, ring his bell.
 
-### Idea A: THE FERRY (Sonic the Hedgehog, 1991: the seesaw. The heavy end goes down)
+### Idea A: THE FERRY (Circus Atari, 1980: the seesaw. One lands on this end, the other flies up)
 **"Run up! Away from the teeth!"** The one place he can't bite is his own back.
 - **Thumb:** run, hop.
-- **Round 1, at the bank:** jaws in front, tail behind like a ramp. On his back! He lifts his tail, the back tips towards the teeth. Run up.
-- **Round 2, on the river:** he tips both ways. Then his tail slams and throws Pokey up to a vine. Let go, land on him.
+- **Round 1, at the bank:** jaws in front, tail behind like a ramp. On his back! The back tips towards the teeth. Run up.
+- **Round 2, on the river:** he bites, his chin slams down, and his tail end throws Pokey up. **The harder he bites, the higher I fly.**
 - **Round 3:** three villagers take him for the ferry and step on. Now he daren't tip: "They'll TELL everyone!" They all drift to one end. **Pokey runs to the other, to keep him level.**
 - **Funny:** the villagers. "Oh." They notice nothing.
 - **We learn:** he likes being needed.
@@ -94,14 +94,15 @@ It is the only one that shows how he becomes who he is in the end: the king who 
 |---|---|---|
 | Before | he snaps at the bank, clack, far too short. The tail lies there like a ramp | 10 s |
 | 1 | on; three tips towards the teeth, each steeper | 35 s |
-| 2 | four tips, either way, two throws up to a vine | 50 s |
+| 2 | four tips, either way; a small throw by itself, then two great ones up to a vine | 50 s |
 | 3 | one villager, then two, then three; two shifts of weight | 45 s |
 | End | far bank, over he goes, the crown floats | 15 s |
 
 About 2:35. A quick hand hardly less than 1:50: he swims at his own speed.
 - **A heart goes only** at the jaws, or in the water. Then he throws Pokey back on to his tail with a flick: start of the round only when all hearts are gone.
-- **Before each tip** his eye rolls back to look, and the shoulder on that side sinks, 0.8 s. Before a throw the tail goes high, 1.2 s.
-- **Easy:** round 1 costs nothing, he tips half as steep, and the throw always sets him down on the vine.
+- **Before each tip** his eye rolls back to look, and the shoulder on that side sinks, 0.8 s. **Before a bite** the jaws go up and stay open, 1.2 s, and one can hear him breathe in.
+- **The throw, round 2 (the lead's word: who lands harder flies higher).** It is his chin that lands and Pokey who flies, as with the two clowns. **How hard he bites is up to Pokey:** stand far back by the tail, and it is a cross little snap, and a small hop up. Go up close to the teeth, let him see you, and he puts everything into it. Then run for the tail: 1.2 s, about 340 px. That throw reaches the vine. So one has to dare. Two such throws win the round. *(The numbers are for gray to say.)*
+- **Easy:** round 1 costs nothing, he tips half as steep, he waits 1.8 s before he bites, and from halfway up his back every bite is a great one.
 - **In round 3 nobody falls in for good:** a villager who slides floats round to the tail and climbs on again. "Oh."
 - **Dot:** "Get on his back! He can't bite there!" (8 words). Round 3: "Keep him level!" (3)
 
@@ -129,8 +130,8 @@ About 2:35. A quick hand hardly less than 1:50: he swims at his own speed.
 | 8-10 | let her come, fall asleep | she stays awake |
 
 - **How hard,** tries lost child / grown-up, aims: 1-10 on Normal 2 / 1, 2-10 4 / 1.
-- **Old games:** "used" means used by a level, as far as our papers say. **Qix:** none; a card for 9-8, not picked. **Lode Runner:** none; a card for 9-6, not picked. **Bubble Bobble:** none; a card for 9-2, not picked. **Sonic (1991): USED, I had it wrong at first:** 4-7 is built on it (the slide). The seesaw is another moment of it. Sonic 2 (6-5) and Sonic & Knuckles (6-9) are used too. Tower Toppler would have been my first thought for the snake round a trunk, but it is 4-9.
-- *Looked up:* in Qix one draws a line and closes it off; in Lode Runner guards get stuck in holes and one walks over them, no fighting; Sonic's Star Light Zone has seesaws with an iron ball as counterweight. *From memory:* that one can stand on the bubbles in Bubble Bobble.
+- **Old games:** "used" means used by a level, as far as our papers say. **Qix:** none; a card for 9-8, not picked. **Lode Runner:** none; a card for 9-6, not picked. **Bubble Bobble:** none; a card for 9-2, not picked. **Circus Atari (1980), the lead's root for the Ferry:** no level uses it. It was an idea for 8-3, on the World 8 pages, and not taken. It isn't on Matt's two lists. My first root, Sonic (1991), is used by 4-7. Tower Toppler would have been my first thought for the snake round a trunk, but it is 4-9.
+- *Looked up:* in Qix one draws a line and closes it off; in Lode Runner guards get stuck in holes and one walks over them, no fighting; in Circus Atari a clown bounces off either end of a seesaw at the targets above. *From our own papers (`w9-deeper.md`), not found again today:* one lands on this end, the other flies off that one. *From memory:* that one can stand on the bubbles in Bubble Bobble.
 
 # For the lead
 1. **Gray first, one evening each:** 1-10: one bough, a body that follows, *gk!* If nobody laughs at *gk!*, take B. 2-10: a back that tips, teeth at one end, then three blocks that drift. If balancing is no fun, end after round 2 with the throw.
