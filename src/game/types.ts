@@ -706,6 +706,8 @@ export interface Collectible {
   under?: number;
   /** he stands on the door's own floor, or took off from it (sanctuaryDoor.ts onDoorFloor): only then does the open door call */
   here?: boolean;
+  /** exit_totem: how far it has its light, 0 to 1 (StagePiece.doorLit); unset: all of it */
+  lit?: number;
   /** the sanctuary door, sealed, with the new HUD (beta): how many of the goal are still missing (the door shows it) */
   missing?: number;
   /** a relic drawn as one of Meeca's trail marks (the mixer's 1-5 marks goal): her M cut in a slab of bark, glowing; or a petal drawn

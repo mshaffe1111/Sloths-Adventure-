@@ -120,8 +120,30 @@ function flagGaps(s: GeneratedStage, safe: ReadonlyArray<{ x0: number; x1: numbe
   return out;
 }
 
+/**
+ * A LEVEL WHERE EVERY TREE IS A PLACE HE IS PUT BACK AT (8-1's boughs, sunLeaves.ts; ENG-W5T; the lead's ruling, 12-25). THIS RULE HOLDS ONLY FOR A LEVEL WHERE A FALL COSTS NEITHER A HEART NOR A LIFE: a
+ * lost life would take him back to his flag, and then the flags' own 2300 is the rule. Here a fall sets him down on his last tree, whole (directLevel81.test.ts drops him at every one, unprotected, on both settings). So the walk a fall can cost is from tree to tree, not from flag to flag: each has a floor, and none is 2300 px or more from the next, along and up. Beyond the last tree, on the way out, nothing puts him
+ * back at all: there a floor lies under every place from the ground beyond the last leaf to the door, never deeper than 700 px under it
+ */
+function sunBack(s: GeneratedStage): string[] {
+  const row = s.sun!.row, T = row.trees, out: string[] = [], leaves = new Set(s.sun!.ids), F = s.platforms.filter((p) => !leaves.has(p.id)), last = row.last;
+  T.forEach((t, i) => {
+    if (!F.some((p) => t.x >= p.x && t.x <= p.x + p.width && Math.abs(p.y - t.y) <= 2)) out.push(`he comes back at tree ${i}, ${Math.round(t.x)}, ${Math.round(t.y)}, and no floor is there`);
+    const n = T[i + 1], far = n ? Math.hypot(n.x - t.x, n.y - t.y) : last ? last.land - t.x : 0; if (far >= 2300) out.push(`${Math.round(far)} px from tree ${i} to the next place to come back to`);
+  });
+  if (last) for (let x = last.land + 10; x < s.exitTotemX; x += 20) { const y = T[T.length - 1].y; if (!F.some((p) => x >= p.x && x <= p.x + p.width && p.y > y - 700 && p.y <= y + 10)) { out.push(`on the way out nothing is under ${Math.round(x)}`); break; } }
+  return out;
+}
 /** the halls a stage lets fall where he dug, each from side to side */
 function hallsIn(s: GeneratedStage): Array<{ x0: number; x1: number }> { return ((s as unknown as { dug?: DugHall[] }).dug ?? []).filter((h) => h.falls).map((h) => ({ x0: h.x0, x1: leftOf(h, dugCols(h)) })); }
+
+test('sunBack can go red: a tree 2300 px on from the one before, one with no floor, and a hole on the way out are each named', () => {
+  const s = generateStage(walked.find((l) => l.id === '8-1')!), row = s.sun!.row, bough = (i: number) => s.platforms.find((p) => !s.sun!.ids.includes(p.id) && Math.abs(p.y - row.trees[i].y) <= 2 && row.trees[i].x >= p.x && row.trees[i].x <= p.x + p.width)!;
+  assert.deepEqual(sunBack(s), []);
+  const far = structuredClone({ ...s, sun: s.sun }) as GeneratedStage; (far.sun!.row.trees as unknown[]).splice(6, 5); assert.ok(sunBack(far).some((q) => / px from tree 5 /.test(q)), sunBack(far).join());
+  const gone = bough(8).id; assert.ok(sunBack({ ...s, platforms: s.platforms.filter((p) => p.id !== gone) }).some((q) => /tree 8/.test(q)));
+  const low = row.last!.land + 900; assert.ok(sunBack({ ...s, platforms: s.platforms.filter((p) => !(low >= p.x && low <= p.x + p.width) || s.sun!.ids.includes(p.id)) }).some((q) => /way out/.test(q)));
+});
 
 test('flagGaps: a loop is walked in its met order from the spawn (a 2400 gap in that order is RED); a stage without order by x as before', () => {
   const st = (cps: Array<{ x: number; order?: number }>, spawnX: number, exit: number) => ({ spawnX, exitTotemX: exit, checkpoints: cps.map((c) => ({ y: 0, reached: false, ...c })) }) as unknown as GeneratedStage;
@@ -164,7 +186,8 @@ test('every level has a flag every ~1500px (never more than 2300 apart) and a li
       assert.ok(longest >= 2300, `${l.id}: no stretch is over the rule now: take it off knownFindsHarness.ts`);
       assert.ok(s.exitTotemX - xs[xs.length - 1] < 2000, `${l.id}: last flag too far from goal`);
     } else if (!builtOnGen2(l)) {
-      const faults = flagGaps(s, SAFE_STRETCH.filter((q) => q.id === l.id));
+      // (each tree of the leaves that fold is a place to come back to, on a level where a fall costs neither a heart nor a life, and only there: sunBack)
+      const faults = s.sun ? sunBack(s) : flagGaps(s, SAFE_STRETCH.filter((q) => q.id === l.id));
       assert.deepEqual(faults, [], `${l.id}: ${faults.join('; ')}`);
     }
     // (a gen2 stage of a world whose pits are soft has no water but its sections' own creeks (World 6's water gaps): a fall lands in a
@@ -185,6 +208,9 @@ test('every level has a flag every ~1500px (never more than 2300 apart) and a li
     else if (s.fallPrice && s.waterY === undefined) continue;
     // (nor does the lantern run: every fall sets him back at his last flower, lantern.test.ts drops him into every gap in the real engine)
     else if ((s as { proto?: { lantern?: unknown } }).proto?.lantern && s.waterY === undefined) continue;
+    // (nor do the leaves that fold: every fall sets him back on his last tree, whole, or ends on a floor under the way; directLevel81.test.ts drops him at three places between every two trees and along the way out, in
+    //  the real engine, unprotected, on both settings. ENG-W5T)
+    else if (s.sun && s.waterY === undefined) continue;
     // (nor do the sleepwalkers: every fall ends in his own hands, he is their bridge. directLevel87.test.ts drops him into every gap of the built ground in the real engine, edge to edge, both settings, four speeds,
     //  pulling down and out again: red without his catch, and red for a gap that has none. The lead's ruling, 12-25)
     else if (s.sleepwalk && s.waterY === undefined) continue;

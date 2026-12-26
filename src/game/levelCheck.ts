@@ -15,6 +15,7 @@ import { tideCheck } from './tideCheck.ts';
 import { waysCheck } from './waysCheck.ts'; // (ENG-W6MUD)
 import { asLaid, isDeck, swimView } from './openWater.ts'; // (ENG-SWIM)
 import { clawLinks, lianaRoots } from './clawReach.ts'; // (ENG-W6CLAW)
+import { sunThrows } from './sunLeaves.ts'; // (ENG-W5T)
 import { neighbourView } from './neighbours.ts'; // (ENG-W6HERD)
 import { airOf, heldFaults, noWayBack, type Held } from './wayBack.ts'; // (ENG-W6HERD)
 import { driftView } from './basketRow.ts'; // (ENG-W6BASKET)
@@ -1526,6 +1527,8 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
       }
     }
 
+    // (the throw off a leaf that folds, 8-1: sunLeaves.ts; ENG-W5T)
+    if (stage.sun) { const { row, ids } = stage.sun; for (const q of sunThrows(row)) { const to = plats.find((p) => Math.abs(p.y - q.y) < 2 && p.x <= q.x && p.x + p.width >= q.x); if (to) link(`p${ids[q.from]}`, pid(to)); } }
     // (ENG-W6CLAW: the marked roots' undersides, clawReach.ts: rolled to, caught, let go of)
     if (stage.clawRoots?.length) for (const [a, b] of clawLinks(stage.clawRoots, ground, allowGlide, allowDouble)) link(a, b);
 

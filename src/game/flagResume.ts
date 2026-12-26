@@ -26,6 +26,8 @@ export interface HeldRun {
   seen: string[];
   /** the golden orchid posts, each one's state (pieces/darePiece.ts held); absent on a stage with none, and in older saves [ENG-W5F] */
   posts?: number[];
+  /** what the level's own piece held at the flag (StagePiece.forFlag / restored); absent on a level with none (ENG-W5T) */
+  flagged?: number[];
   /** what a piece kept with a place of its own, where no flag stands (StagePiece.resume); absent at a flag (ENG-SWIM) */
   piece?: number[];
 }
@@ -65,7 +67,7 @@ function heldRun(v: unknown): HeldRun | null {
   if (!isNum(r.t) || r.t < 0 || !isNum(r.lives) || r.lives < 1 || !isNum(r.score)) return null;
   if (!isIndexList(r.got) || !isIndexList(r.beat) || !isCounts(r.n) || !isCounts(r.kills)) return null;
   if (!Array.isArray(r.seen) || !r.seen.every((k) => typeof k === 'string')) return null;
-  return { t: r.t, lives: r.lives, score: r.score, got: r.got, beat: r.beat, n: r.n, kills: r.kills, seen: r.seen, ...(isIndexList(r.posts) ? { posts: r.posts } : {}), ...(isIndexList(r.piece) && r.piece.length ? { piece: r.piece } : {}) };
+  return { t: r.t, lives: r.lives, score: r.score, got: r.got, beat: r.beat, n: r.n, kills: r.kills, seen: r.seen, ...(isIndexList(r.posts) ? { posts: r.posts } : {}), ...(isIndexList(r.flagged) ? { flagged: r.flagged } : {}), ...(isIndexList(r.piece) && r.piece.length ? { piece: r.piece } : {}) };
 }
 
 /** the flag to start this stage at, and the run it puts back, if the last run of this same stage was cut off at one (recently) */
