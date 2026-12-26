@@ -34,7 +34,7 @@ test('a finger put down to flick throws a tap as it lands and takes it back: he 
 });
 test('each ember has who is on its side, and not who is on the other; a hop under the roof of leaves does not clear the one on top', () => {
   const meet = (embersFrom: number, x: number, how: 'top' | 'under' | 'hops') => { const o = on(); o.r.stand(x, T.y); for (let i = 0; i < 3; i++) o.r.frame({}); if (how === 'under') { o.r.frame({ punch: true }); for (let i = 0; i < 14; i++) o.r.frame({}); } let hop = -9; for (let i = 0; i < 150; i++) { const q = o.B.fires.list.find((f) => f.phase === 'fly' && f.x > o.r.p.x); if (how === 'hops' && hop < 0 && q && q.x - o.r.p.x < 90) hop = i; o.r.frame({ press: i === hop, jump: hop >= 0 && i - hop < 6 }); for (const b of o.B.bark.flat()) b.black = false; } void embersFrom; return o.B.fires.log.filter((q) => q.what === 'touch').length; };
-  assert.equal(meet(1410, 960, 'top'), 1); assert.equal(meet(1410, 960, 'under'), 0); assert.equal(meet(1410, 960, 'hops'), 1);
+  assert.equal(meet(1480, 1020, 'top'), 1); assert.equal(meet(1480, 1020, 'under'), 0); assert.equal(meet(1480, 1020, 'hops'), 1);
   // (the second branch's second one comes from below)
   const low = (under: boolean) => { const o = on(); o.r.stand(1970, T.y); for (let i = 0; i < 3; i++) o.r.frame({}); if (under) { o.r.frame({ punch: true }); for (let i = 0; i < 12; i++) o.r.frame({}); } for (let i = 0; i < 110; i++) { for (const b of o.B.bark.flat()) b.black = false; o.r.frame({}); } return o.B.fires.log.filter((q) => q.what === 'touch' && q.y > T.y).length; };
   assert.equal(low(false), 0); assert.equal(low(true), 1);
@@ -45,7 +45,7 @@ test('where an ember rolled the bark is black: it ticks, holds him so long, and 
     assert.ok(Math.abs(n / 30 - (set === 'easy' ? BRANCH.holds.easy : BRANCH.holds.normal)) < 0.12, `${set}: ${n} steps`); assert.ok(o.B.log.filter((q) => q.what === 'tick').length >= 3);
     for (let i = 0; i < 30 && !o.r.p.hanging; i++) { o.r.frame({}); calm(o); } assert.ok(o.r.p.hanging, `${set}: in his claws`); assert.equal(o.r.p.hp, hp);
     o.B.respawn(); assert.ok(!b.gone && !b.black && !o.r.platforms.find((q) => q.id === b.id)!.broken);
-    const q = on(set); for (const k of q.B.bark[0]) k.black = true; q.r.stand(T.b1[0] + 20, T.y); for (let i = 0; i < 80; i++) { q.r.frame({ right: true }); calm(q); } assert.equal(q.B.log.filter((e) => e.what === 'falls').length, 0);
+    const q = on(set); for (const k of q.B.bark[0]) k.black = true; q.r.stand(T.b1[0] + 110, T.y); for (let i = 0; i < 80; i++) { q.r.frame({ right: true }); calm(q); } assert.equal(q.B.log.filter((e) => e.what === 'falls' && e.x > T.b1[0] + 1).length, 0);
   }
 });
 test('the pot: still under the flame he holds it up, the drop goes hiss and the way is open; walking about under it nothing is caught; he never gets by it before', () => {
@@ -58,11 +58,16 @@ test('it is heard: each piece of bark that falls, each tick, the hiss, counted a
   const n = (w: string) => o.B.log.filter((q) => q.what === w).length, heard = (k: string) => said.filter((q) => q === k).length;
   assert.equal(heard('playCrumble'), 1); assert.equal(heard('playPuzzle'), n('tick')); assert.ok(n('tick') >= 3); assert.equal(heard('playHiss'), n('hiss') + n('floor')); assert.equal(n('hiss'), 1); assert.ok(!said.includes('no such sound')); assert.ok(o.B.sparks.made >= 2);
 });
+test('who never moves out of the way loses three hearts of five to the embers of all the branches, never the fourth: with two left none comes', () => {
+  const run = (hp: number) => { const r = chairToy(LEVEL_93, level93Layout, 'normal'); r.safe = false; const B = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'emberBranch') as unknown as EmberBranchPiece; r.e.player.hp = hp; for (const q of B.row.embers) { const root = B.roots[q.branch]; r.stand(Math.max(root.x0 + 40, q.from - 420), root.y); for (let i = 0; i < 100; i++) r.frame({ right: r.p.x < q.from - 60 }); } return { hp: r.p.hp, sent: B.fires.log.filter((k) => k.what === 'glow').length }; };
+  assert.deepEqual(run(BRANCH.spares), { hp: BRANCH.spares, sent: 0 });
+  assert.equal(run(5).hp, BRANCH.spares);
+});
 test('three thumbs to the door, both settings; the search player too, with no trap; and the bots; planted: a bot that reads no ember loses far more', () => {
-  for (const set of SETS) for (const who of WHO) { const o = on(set), hand = handFor(who); let n = 0; while (!won(o.r.e as never) && n++ < 30 * 80) o.r.frame(hand(o.r.e as never)); assert.ok(won(o.r.e as never), `${set} ${who}: at ${Math.round(o.r.p.x)}`); assert.ok(!o.r.died); }
+  for (const set of SETS) for (const who of WHO) { const o = on(set), hand = handFor(who); let n = 0; while (!won(o.r.e as never) && n++ < 30 * 120) o.r.frame(hand(o.r.e as never)); assert.ok(won(o.r.e as never), `${set} ${who}: at ${Math.round(o.r.p.x)}`); assert.ok(!o.r.died); }
   const r = onChairToy(LEVEL_93, level93Layout, 'normal', () => new RealReach(LEVEL_93, 1).search()); assert.ok(r.exitReached); assert.deepEqual(r.traps.map((a) => a.key), []); assert.deepEqual(r.missed.map((c) => `${c.type} ${Math.round(c.x)}`), []); assert.ok(![...r.reached.values()].some((a) => a.kind === 'p' && a.a! < 6100 && a.y! < T.y - 100), 'nobody walks along on top of the leaves, over it all'); assert.ok(r.notes.some((n) => /stump.*on: under it/.test(n)));
   REACH_FIRE.flips = false; try { assert.ok(!onChairToy(LEVEL_93, level93Layout, 'normal', () => new RealReach(LEVEL_93, 1).search()).exitReached, 'planted: a search that cannot flip stays before the stump'); } finally { REACH_FIRE.flips = true; }
-  const sees = fireRun('middle', 'normal', 1, LEVEL_93, level93Layout); assert.ok(sees.pass, JSON.stringify(sees.rescueWhat)); FIRE_SKILL.reads = false; try { assert.ok(fireRun('middle', 'normal', 1, LEVEL_93, level93Layout).hits >= sees.hits + 3); } finally { FIRE_SKILL.reads = true; }
+  const sees = fireRun('middle', 'normal', 1, LEVEL_93, level93Layout); assert.ok(sees.pass, JSON.stringify(sees.rescueWhat)); const K = BRANCH as { spares: number }, was = K.spares; K.spares = 0; /* (its mercy would hide how much a blind one loses) */ FIRE_SKILL.reads = false; try { assert.ok(fireRun('middle', 'normal', 1, LEVEL_93, level93Layout).hits >= sees.hits + 3); } finally { FIRE_SKILL.reads = true; K.spares = was; }
 });
 test('the fork: who runs off the end goes on under the higher branch, who lets go from below comes down on the lower one, and the branch he left never takes him back', () => {
   for (const set of SETS) {

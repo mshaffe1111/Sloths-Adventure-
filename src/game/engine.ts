@@ -7277,6 +7277,9 @@ export class GameEngine {
       sound.playVineGrab();
     }
     const root = this.clawRoots.find((r) => r.id === this.claw!.root)!;
+    // [ENG-W9FIRE] (it moves, and he with it, stickInsect.ts)
+    this.claw.x += root.x0 - (this.claw.at ?? root.x0);
+    this.claw.at = root.x0;
     // [ENG-W9FIRE] (from below too; one that comes while he is still going round waits till he is there)
     if (root.tap && this.branchTap()) this.clawTapped = true;
     const flips = root.tap && this.clawTapped && this.claw.mode === 'under';

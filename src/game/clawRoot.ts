@@ -49,6 +49,8 @@ export interface ClawRoot {
   /** [ENG-W9FIRE] A TAP flips him, over or under, and is never a punch on it (World 9's branches); and its top is laid in pieces about so wide (px), each its own floor: one may fall off (emberBranch.ts) */
   tap?: true;
   slice?: number;
+  /** [ENG-W9FIRE] it is somebody (stickInsect.ts): it holds itself up, may move, and is drawn by its own piece */
+  alive?: true;
   /** he may take hold of it from the air */
   catch?: true;
   /** the ends he can go round */
@@ -183,7 +185,7 @@ export function clawRootFaults(rows: readonly ClawRoot[], platforms: ReadonlyArr
   for (const r of rows) {
     const at = `the claw root at x ${Math.round(r.x0)}`;
     if (r.x1 - r.x0 < 60) out.push(`${at}: ${Math.round(r.x1 - r.x0)} px long, under 60`);
-    if (!r.from && !r.trunk && !r.grows) out.push(`${at}: held up by nothing: say \`from\` (it arches down at that end), \`trunk\`, or \`grows\` (out of a stilt or a big root beside it)`);
+    if (!r.from && !r.trunk && !r.grows && !r.alive) out.push(`${at}: held up by nothing: say \`from\` (it arches down at that end), \`trunk\`, or \`grows\` (out of a stilt or a big root beside it)`);
     for (const end of [-1, 1] as const) if (r.grows === 'both' || r.grows === (end < 0 ? 'left' : 'right')) {
       const side = end < 0 ? 'left' : 'right';
       if (!r.grown?.some((g) => g.end === end)) out.push(`${at}: its ${side} end (x ${Math.round(end < 0 ? r.x0 : r.x1)}) grows out of nothing: no stilt there with ${GROW.over} px of it over and under the root, and no solid side ${GROW.wall} px tall or more within ${GROW.wallGap} px`);
@@ -228,6 +230,8 @@ export interface ClawState {
   x: number;
   /** the thumb has been off "down" since he came: from now on down lets go */
   fresh: boolean;
+  /** [ENG-W9FIRE] where its left end was a step ago: one that moves takes him with it */
+  at?: number;
 }
 
 export type ClawEvent = 'top' | 'drop' | 'hop' | null;

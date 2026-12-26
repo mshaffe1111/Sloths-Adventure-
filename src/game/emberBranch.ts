@@ -12,6 +12,8 @@ export interface EmberRow {
   lava: number;
   /** each ember: which of the level's marked branches, which side, where it comes out and ends, how near he is when it does */
   embers: Array<{ branch: number; side: 1 | -1; from: number; to: number; ahead: number }>;
+  /** this piece of a branch's top falls off by itself, with nobody on it, once it is black and he is so near (px): he has seen it before it can be his */
+  falls?: { branch: number; piece: number; near: number };
   /** the flame that drips, high over this place on this floor; and how high */
   flame?: { x: number; floor: number; up: number };
 }
@@ -23,6 +25,8 @@ export const BRANCH = {
   /** black bark holds him so long in all (s), and ticks so often */
   holds: { normal: 0.7, easy: 1 }, ticks: 0.18,
   /** the flame drips every so often (s), a drop falls so fast (px/s/s); he stands so near under it (px), still for so long, and the pot is up (s) */
+  /** two in a row have had him: the next one glows so much longer (s); three: the next one stays away. And with so few hearts left none comes at all: embers never take his last */
+  kind: 2, wait: 0.6, lets: 3, spares: 2,
   drip: 1.7, drop: 900, under: 34, still: 0.22,
   /** the pot is this high over his feet (px) */
   pot: 122,

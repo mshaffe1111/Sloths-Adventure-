@@ -56,6 +56,7 @@ const play = ([who]) => {
     // (the slow coal out of the picture, in seconds)
     const C = e.pieces.find((q) => q.kind === 'tapCoal'), v = e.camera;
     for (const c of C?.runs ?? []) if (!['wait', 'lit', 'lamp'].includes(c.phase) && (c.x < v.x || c.x > v.x + v.viewportWidth || c.y < v.y || c.y > v.y + v.viewportHeight)) { R.out = (R.out ?? 0) + dt; (R.outs ??= new Set()).add(`${c.phase} after ${c.taps} taps`); }
+    if (e.player.hp < (R.hp ?? R.hearts)) R.log.push(`${(e.gameTime - R.t0).toFixed(0)} s at x ${Math.round(e.player.x)}`); R.hp = e.player.hp;
     if (R.still > R.most) { R.most = R.still; R.at = e.player.x; }
   };
 };
@@ -73,7 +74,7 @@ await Promise.all(jobs.map(async ([who, name]) => {
   await page.evaluate(play, [who]);
   const t0 = Date.now(); let k = 0, end = null;
   while (Date.now() - t0 < most * 1000) {
-    const q = await page.evaluate(() => { const e = window.__toy.engine(), R = window.__run; return { won: window.__hands.won(e) || !!document.querySelector('.ft-again'), t: e.gameTime - R.t0, x: Math.round(e.player.x), hp: e.player.hp, h0: R.hearts, most: R.most, at: Math.round(R.at), vw: Math.round(e.camera.viewportWidth), out: R.out ?? 0, again: R.again ?? 0, outs: [...(R.outs ?? [])].join(', '), cry: window.__cry }; });
+    const q = await page.evaluate(() => { const e = window.__toy.engine(), R = window.__run; return { won: window.__hands.won(e) || !!document.querySelector('.ft-again'), t: e.gameTime - R.t0, x: Math.round(e.player.x), hp: e.player.hp, h0: R.hearts, most: R.most, at: Math.round(R.at), vw: Math.round(e.camera.viewportWidth), out: R.out ?? 0, again: R.again ?? 0, lost: R.log.join(', '), outs: [...(R.outs ?? [])].join(', '), cry: window.__cry }; });
     if (q.cry) errors.push(q.cry);
     end = q;
     if (q.won || q.cry) break;
@@ -83,7 +84,7 @@ await Promise.all(jobs.map(async ([who, name]) => {
   await page.screenshot({ path: path.join(out, `${who}-${name}-end.jpg`), type: 'jpeg', quality: 85 });
   if (!end.won) { const why = await page.evaluate(() => { const e = window.__toy.engine(), of = (k) => e.pieces.find((q) => q.kind === k), R = of('lampRoad'), H = of('heat'), p = e.player; return JSON.stringify({ p: { x: p.x, y: p.y, vx: p.vx, vy: p.vy, g: p.grounded, duck: p.ducking }, held: { ...e.input.state }, road: R && { t: R.t, stood: R.stood, now: R.now?.i, run: R.now?.r, air: R.fires.list.map((q) => ({ ...q })), last: R.fires.log.slice(-4) }, heat: H?.run, finger: window.__f }); }); fs.writeFileSync(path.join(out, `${who}-${name}-why.json`), why); console.log(why.slice(0, 1500)); }
   if (!end.won || errors.length) bad++;
-  console.log(`${who} ${name}${easy ? ' easy' : ''}: ${end.won ? 'WON' : 'NOT WON'} in ${end.t.toFixed(1)} s, x ${end.x}, hearts ${end.h0} -> ${end.hp}, thumb still at most ${end.most.toFixed(1)} s (at x ${end.at}), the slow coal out of the picture ${end.out.toFixed(1)} s${end.outs ? ` (${end.outs})` : ''}${end.again ? `; ${end.again} lost moves sent again` : ''}${errors.length ? ` ERRORS ${errors.slice(0, 3).join(' | ')}` : ''}`);
+  console.log(`${who} ${name}${easy ? ' easy' : ''}: ${end.won ? 'WON' : 'NOT WON'} in ${end.t.toFixed(1)} s, x ${end.x}, hearts ${end.h0} -> ${end.hp}, thumb still at most ${end.most.toFixed(1)} s (at x ${end.at}), the slow coal out of the picture ${end.out.toFixed(1)} s${end.outs ? ` (${end.outs})` : ''}${end.lost ? `; a heart at ${end.lost}` : ''}${end.again ? `; ${end.again} lost moves sent again` : ''}${errors.length ? ` ERRORS ${errors.slice(0, 3).join(' | ')}` : ''}`);
   await ctx.close();
 }));
 await browser.close(); srv.close();

@@ -331,6 +331,8 @@ export interface GeneratedStage {
   tapCoals?: import('./tapCoal.ts').TapCoalRow[];
   /** [ENG-W9FIRE] fire along a line (fireLine.ts; Beat.fires; pieces/firePiece.ts) */
   fires?: import('./fireLine.ts').FireRow[];
+  /** [ENG-W9FIRE] marked branches that are stick insects (stickInsect.ts) */
+  sticks?: import('./stickInsect.ts').StickRow[];
   /** [ENG-W9FIRE] the lamps he lights by letting the fire past him (lampRoad.ts) */
   lampRoad?: import('./lampRoad.ts').LampRoadRow;
   /** [ENG-W9FIRE] branches over the fire (emberBranch.ts) */

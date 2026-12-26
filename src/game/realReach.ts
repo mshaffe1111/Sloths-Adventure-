@@ -65,6 +65,7 @@ import { catches } from './lampRoad.ts'; // [ENG-W9FIRE]
 import type { LampRoadPiece } from './pieces/lampRoadPiece.ts'; // [ENG-W9FIRE]
 import type { TapCoalPiece } from './pieces/tapCoalPiece.ts'; // [ENG-W9FIRE]
 import type { EmberBranchPiece } from './pieces/emberBranchPiece.ts'; // [ENG-W9FIRE]
+import type { StickInsectPiece } from './pieces/stickInsectPiece.ts'; // [ENG-W9FIRE]
 import type { Trolley } from './w5Kit.ts'; // (ENG-W5D)
 
 export type NodeKind = 'p' | 'v' | 'r' | 'l' | 'b' | 'n';
@@ -221,7 +222,7 @@ export const REACH_CHAIR = { ladder: true };
 export const REACH_PADS = { tune: true, rung: true };
 /** [ENG-W9FIRE] the lamp road (lampRoad.ts) and the slow coal (tapCoal.ts): at the stand that holds him he answers each coal as the fire's own rule asks (fireLine.ts fireAsks), from the footing whose height reaches
  *  the wick, till the lamps burn; and he taps the coal home till it stays. Only the engine's own lamps open the road. A planted fault turns one off (lampRoadReach.test.ts) */
-export const REACH_FIRE = { taps: true, /** a branch he flips on (emberBranch.ts) */ flips: true, /** ... whose burnt bark is whole again as each try begins, as after every set-back */ whole: true };
+export const REACH_FIRE = { taps: true, /** a branch he flips on (emberBranch.ts) */ flips: true, /** ... whose burnt bark is whole again as each try begins, as after every set-back */ whole: true, /** a branch that is somebody (stickInsect.ts): he rides it */ rides: true };
 
 /** World 5's second half (ENG-W5D): a pot in the middle of his floor (5-5), Dot's tug, the thirsty flower, the trolley's rail and the creep under a cloth (5-6), the note on the empty chair (5-7),
  *  the moonflowers' steps (5-8), the one-screen rooms (5-9), a crumbling step whole again after each try (5-7); on unless planted off (w5ReachPieces.test.ts plants each off: RED) */
@@ -1704,6 +1705,22 @@ export class RealReach {
       this.notes.push(`the stump at ${Math.round(q.x0)}, ${way > 0 ? 'on' : 'back'}: ${on ? 'under it' : 'no way'}`);
       if (on) { this.add(this.standAnchor(on, sim.p.x), a.key); changed = true; }
     }
+    // (a branch that is somebody: from where he has got on it he rides it across, out of the way of each ember by a tap; where it is then he can get off. One that lets itself down is there from then on)
+    const sticks = all.find((q) => q.kind === 'stick') as unknown as StickInsectPiece | undefined;
+    sticks?.runs.forEach((s, i) => {
+      const r = sticks.roots[i], id = r.tops![0].id, pl = sim.platforms.find((q) => q.id === id)!, a = [...this.reached.values()].find((q) => q.kind === 'p' && q.id === id);
+      if (s.phase === 'home') { if (sticks.rows[i].comes && !this.stumps.has(`stick:${i}`)) { this.stumps.add(`stick:${i}`); this.requeue(); changed = true; } return; }
+      if (!a || !REACH_FIRE.rides || !sticks.rows[i].steps.length) return;
+      sim.stand(r.x0 + 150, r.y);
+      let wait = 0;
+      for (let f = 0; f < 30 * 40 && (s.phase as string) !== 'home'; f++, this.frames++) {
+        const p = sim.p, q = sticks.fires.list.find((k) => k.phase === 'fly' && !k.past && k.x > p.x - 10 && k.x - p.x < 190), flip: boolean = !!q && (q.spec.side < 0) === !!p.hanging && wait <= 0;
+        wait = flip ? 14 : wait - 1; sim.frame({ punch: flip });
+      }
+      this.notes.push(`stick insect ${i + 1}: ${(s.phase as string) === 'home' ? 'across' : 'not across'}`);
+      if ((s.phase as string) !== 'home') return;
+      this.stretches.delete(id); this.openArea.clear(); this.add(this.standAnchor(pl, r.x0 + 150), a.key); changed = true;
+    });
     const f0 = boughs?.row.flame;
     if (f0 && !boughs!.drip.done && this.standingNear(f0.x - 10, f0.x + 10, f0.floor, 40)) {
       sim.stand(f0.x, f0.floor);

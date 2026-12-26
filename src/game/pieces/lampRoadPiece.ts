@@ -20,14 +20,16 @@ const DIP: ReadonlyArray<readonly [number, number, number]> = [[0.1, 0, 0], [0.2
 const EDGE = { out: DIP[DIP.length - 1][0], shudders: 0.3, look: 0.65, pictures: 10 } as const;
 const DARK = '13, 11, 17', IRON = '#8b8a94', WICK = '#c8b28a';
 
-/** the dark over the hills: black up to so high over the road (px), thinner over so many more, and at last this dark (1: black) */
-const HILLS = { low: 150, fades: 90, thin: 0.79 } as const;
+/** the dark over the hills: black up to so high over the road (px), then softly thinner over so many more, and at last this dark (1: black): the far mountain sinks into it, with no line anywhere (the lead, 12-26) */
+const HILLS = { low: 70, fades: 400, thin: 0.77 } as const;
+/** how dark, `u` of the way down from where it is thinnest (0) to where it is black (1) */
+const nightAt = (u: number): number => HILLS.thin + (1 - HILLS.thin) * u * u * (3 - 2 * u);
 /** where the light goes over into the dark, across; and up to the hills: made once */
 function softEdge(): HTMLCanvasElement | null {
   if (typeof document === 'undefined') return null;
-  const c = document.createElement('canvas'), W = (c.width = 56), H = (c.height = 24), g = c.getContext('2d'); if (!g) return null;
+  const c = document.createElement('canvas'), W = (c.width = 56), H = (c.height = 48), g = c.getContext('2d'); if (!g) return null;
   const at = [[0, 0], [0.3, 0.16], [0.6, 0.62], [0.85, 0.93], [1, 1]] as const;
-  for (let x = 0; x < W; x++) { const u = x / (W - 1), k = at.findIndex((q) => q[0] >= u) || 1, [a, b] = [at[k - 1], at[k]], dark = a[1] + ((b[1] - a[1]) * (u - a[0])) / (b[0] - a[0]); for (let y = 0; y < H; y++) { g.fillStyle = `rgba(${DARK}, ${(dark * (HILLS.thin + ((1 - HILLS.thin) * y) / (H - 1))).toFixed(3)})`; g.fillRect(x, y, 1, 1); } }
+  for (let x = 0; x < W; x++) { const u = x / (W - 1), k = at.findIndex((q) => q[0] >= u) || 1, [a, b] = [at[k - 1], at[k]], dark = a[1] + ((b[1] - a[1]) * (u - a[0])) / (b[0] - a[0]); for (let y = 0; y < H; y++) { g.fillStyle = `rgba(${DARK}, ${(dark * nightAt(y / (H - 1))).toFixed(3)})`; g.fillRect(x, y, 1, 1); } }
   return c;
 }
 
@@ -288,7 +290,7 @@ export class LampRoadPiece implements StagePiece {
       ctx.drawImage(this.soft, 0, 0, W, 1, e - 30, y0, across, Math.max(0, high - y0)); ctx.drawImage(this.soft, 0, 0, W, H, e - 30, high, across, low - high); ctx.drawImage(this.soft, 0, H - 1, W, 1, e - 30, low, across, Math.max(0, y1 - low));
     }
     if (w <= 0) return;
-    const g = ctx.createLinearGradient(0, high, 0, low); g.addColorStop(0, `rgba(${DARK}, ${HILLS.thin})`); g.addColorStop(1, `rgba(${DARK}, 1)`);
+    const g = ctx.createLinearGradient(0, high, 0, low); for (let k = 0; k <= 8; k++) g.addColorStop(k / 8, `rgba(${DARK}, ${nightAt(k / 8).toFixed(3)})`);
     ctx.fillStyle = g; ctx.fillRect(x, y0, w, y1 - y0);
   }
   private soft: HTMLCanvasElement | null = null;

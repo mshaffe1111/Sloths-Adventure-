@@ -56,3 +56,8 @@ export class Sparks {
   }
   get live(): number { return this.list.length; }
 }
+/** the small leaves on a branch, from `x0` to `x1`: in a breath of `wind` they all lie over the way it goes */
+export function branchLeaves(ctx: CanvasRenderingContext2D, r: { x0: number; x1: number; y: number }, x0: number, x1: number, t: number, wind: boolean) {
+  ctx.strokeStyle = '#7fa06a'; ctx.fillStyle = '#7fa06a'; ctx.lineWidth = 3;
+  for (let x = r.x0 + 60; x < r.x1 - 20; x += 124) { if (x < x0 || x > x1) continue; const a = wind ? -1.05 + 0.14 * Math.sin(t * 26 + x) : 0.12 * Math.sin(t * 1.7 + x), s = x + Math.sin(a) * 26, y = r.y - Math.cos(a) * 26; ctx.beginPath(); ctx.moveTo(x, r.y); ctx.quadraticCurveTo(x, r.y - 14, s, y); ctx.stroke(); ctx.beginPath(); ctx.ellipse(s, y, 9, 4.5, a - Math.PI / 2, 0, Math.PI * 2); ctx.fill(); }
+}

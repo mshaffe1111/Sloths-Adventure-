@@ -5,7 +5,7 @@
 import { sound } from '../audio.ts';
 import type { ClawRoot } from '../clawRoot.ts';
 import { barkOf, BRANCH, emberFire, newDrip, stepBark, stepDrip, type Bark, type EmberRow } from '../emberBranch.ts';
-import { drawEmber, drawGlow, EMBER, Sparks } from '../emberArt.ts';
+import { branchLeaves, drawEmber, drawGlow, EMBER, Sparks } from '../emberArt.ts';
 import { drawHeroSprite } from '../heroSprite.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
@@ -16,7 +16,9 @@ export class EmberBranchPiece implements StagePiece {
   readonly kind = 'emberBranch';
   readonly neverOnEasy = true as const;
   readonly layers: readonly PieceLayer[] = ['world', 'front'];
-  readonly fires = new Fires();
+  /** how many in a row have had him */
+  private hits = 0;
+  readonly fires = new Fires((_q, what) => { if (what === 'touch') this.hits++; else if (what === 'past') this.hits = 0; });
   readonly sparks = new Sparks();
   readonly bark: Bark[][];
   readonly drip = newDrip();
@@ -41,17 +43,23 @@ export class EmberBranchPiece implements StagePiece {
     const p = host.player;
     this.row.embers.forEach((q, i) => {
       const d = q.from - p.x, near = d > 0 && d <= q.ahead;
-      if (near && !this.near[i]) { this.fires.send({ ...emberFire(q, this.roots[q.branch]), side: q.side }, host); host.moment?.(BRANCH_MOMENTS.ember); }
+      if (near && !this.near[i] && p.hp - this.fires.list.filter((k) => k.phase !== 'gone' && !k.past).length <= BRANCH.spares) { /* (none for him: those on their way are counted as hits) */ }
+      else if (near && !this.near[i] && this.hits >= BRANCH.lets) this.hits = 0;
+      else if (near && !this.near[i]) { this.fires.send({ ...emberFire(q, this.roots[q.branch]), side: q.side, ...(this.hits >= BRANCH.kind ? { wait: BRANCH.wait } : {}) }, host); host.moment?.(BRANCH_MOMENTS.ember); }
       this.near[i] = near;
     });
-    // (upright the fire under him stays in the picture)
-    if (host.view.h > host.view.w && p.y < this.row.lava) host.focus({ x0: p.x - 30, x1: p.x + 30, y0: p.y - 200, y1: Math.min(this.row.lava + 36, p.y + 380) });
+    // (the fire under him stays in the picture: upright there is room; sideways the view opens a little for it. On one that is somebody its own piece frames them both, stickInsectPiece.ts)
+    if (p.x > (this.roots[0]?.x0 ?? 0) - 200 && p.y < this.row.lava && !this.roots.some((r) => r.alive && p.x > r.x0 - 60 && p.x < r.x1 + 40)) {
+      if (host.view.h > host.view.w) host.focus({ x0: p.x - 30, x1: p.x + 30, y0: p.y - 200, y1: Math.min(this.row.lava + 36, p.y + 380) });
+      else host.frame({ x0: p.x - 120, x1: p.x + 420, y0: Math.min(p.y, this.high(p.x)) - 96, y1: this.row.lava + 12, wide: 1.25 });
+    }
     this.fires.step(dt, host);
     this.sparks.step(dt);
     // (what an ember rolls over is black)
     for (const q of this.fires.list) if (q.phase === 'fly' && q.spec.side > 0) this.roots.forEach((r, k) => { if (Math.abs(r.y - q.spec.y) > 1) return; for (const b of this.bark[k]) if (!b.black && q.x > b.x0 && q.x < b.x1) { b.black = true; this.note('black', b.x0, host); } });
+    const show = this.row.falls, first = show && Math.abs(p.x - this.bark[show.branch][show.piece].x0) < show.near ? this.bark[show.branch][show.piece] : null;
     for (const list of this.bark) for (const b of list) {
-      const ev = stepBark(b, dt, p.grounded && host.standingOnId === b.id, host.easy);
+      const ev = stepBark(b, dt, b === first || (p.grounded && host.standingOnId === b.id), host.easy);
       if (!ev) continue;
       this.note(ev, b.x0, host);
       if (ev === 'tick') { this.say('tick', () => sound.playPuzzle('press')); continue; }
@@ -60,7 +68,7 @@ export class EmberBranchPiece implements StagePiece {
       this.sparks.burst((b.x0 + b.x1) / 2, f?.y ?? p.y, 9, 90, true); this.say('falls', () => sound.playCrumble()); host.moment?.(BRANCH_MOMENTS.falls);
     }
     for (let i = this.crumbs.length - 1; i >= 0; i--) { const c = this.crumbs[i]; c.v += 1500 * dt; c.y += c.v * dt; if (c.y > this.row.lava) this.crumbs.splice(i, 1); }
-    if (this.since >= 0) this.since += dt;
+    if (this.since >= 0) { this.since += dt; if (this.since > 0.7) this.drip.pot = Math.max(0, this.drip.pot - dt * 5); } // (and he puts the pot away)
     const f = this.row.flame, ev = f ? stepDrip(this.drip, f, dt, p) : null;
     if (f && ev) {
       this.note(ev, f.x, host);
@@ -68,6 +76,8 @@ export class EmberBranchPiece implements StagePiece {
       else if (ev === 'floor') { this.say('floor', () => sound.playHiss(0)); this.sparks.burst(f.x, f.floor - 4, 6, 110); }
     }
   }
+  /** the top of the branch he is on or under (px) */
+  private high(x: number): number { return this.roots.filter((r) => x > r.x0 - 60 && x < r.x1 + 60).reduce((m, r) => Math.min(m, r.y), Infinity); }
   hurts() { return this.fires.hurts(); }
   /** the way on is shut by the flame till it is out */
   rock(host: PieceHost) { const f = this.row.flame, p = host.player; if (f && !this.drip.done && p.x > f.x + 46 && p.x < f.x + 200 && p.y > f.floor - 300) { p.x = f.x + 46; if (p.vx > 0) p.vx = 0; } }
@@ -115,8 +125,7 @@ export class EmberBranchPiece implements StagePiece {
       }
       // the leaves: they bend the way the breath goes before an ember comes, and all the while it is there
       const wind = this.fires.list.some((q) => Math.abs(q.spec.y - (q.spec.side > 0 ? r.y : r.y + r.thick)) < 1 && q.spec.from > r.x0 - 200 && q.spec.from < r.x1 + 400);
-      ctx.strokeStyle = '#7fa06a'; ctx.fillStyle = '#7fa06a'; ctx.lineWidth = 3;
-      for (let x = r.x0 + 60; x < r.x1 - 20; x += 124) { if (x < x0 || x > x1) continue; const a = wind ? -1.05 + 0.14 * Math.sin(t * 26 + x) : 0.12 * Math.sin(t * 1.7 + x), s = x + Math.sin(a) * 26, y = r.y - Math.cos(a) * 26; ctx.beginPath(); ctx.moveTo(x, r.y); ctx.quadraticCurveTo(x, r.y - 14, s, y); ctx.stroke(); ctx.beginPath(); ctx.ellipse(s, y, 9, 4.5, a - Math.PI / 2, 0, Math.PI * 2); ctx.fill(); }
+      if (!r.alive) branchLeaves(ctx, r, x0, x1, t, wind); // (one that is somebody has its own: stickInsectPiece.ts)
     });
     for (const c of this.crumbs) { ctx.fillStyle = '#15131a'; ctx.fillRect(c.x, c.y, c.w * 0.45, 14); ctx.fillRect(c.x + c.w * 0.52, c.y + 9, c.w * 0.4, 13); }
     this.fires.drawUnder(ctx, host);

@@ -11,6 +11,7 @@ import type { Pad, RealPlay } from '../../src/game/realPlay.ts';
 import { fireAsks, type Fire } from '../../src/game/fireLine.ts';
 import { footingFor } from '../../src/game/lampRoad.ts';
 import type { EmberBranchPiece } from '../../src/game/pieces/emberBranchPiece.ts';
+import type { StickInsectPiece } from '../../src/game/pieces/stickInsectPiece.ts';
 import type { FirePiece } from '../../src/game/pieces/firePiece.ts';
 import type { LampRoadPiece } from '../../src/game/pieces/lampRoadPiece.ts';
 import type { TapCoalPiece } from '../../src/game/pieces/tapCoalPiece.ts';
@@ -75,14 +76,18 @@ function onBranch(bot: Bot, B: EmberBranchPiece, m: Mind): { pad: Pad; wait: boo
   const p = bot.sim.p, t = bot.sim.t, f = B.row.flame, under = !!p.hanging, late = bot.who.thumb[0];
   if (f && p.grounded && !B.drip.done && Math.abs(p.y - f.floor) < 8 && p.x > f.x - 24) return { pad: p.x > f.x + 24 ? { left: true } : {}, wait: true };
   const r = B.roots.find((q) => p.x >= q.x0 - 4 && p.x <= q.x1 + 4 && Math.abs((under ? p.y - q.thick - 86 : p.y) - q.y) < 6);
+  { const K = (bot.sim.e.pieces as ReadonlyArray<{ kind: string }>).find((q) => q.kind === 'stick') as unknown as StickInsectPiece | undefined; if (!r && p.grounded && K?.runs.some((q, i) => (q.phase === 'up' || q.phase === 'down') && K.roots[i].x0 > p.x && K.roots[i].x0 - p.x < 150)) return { pad: {}, wait: true }; }
   if (!r) return null;
-  const mine = FIRE_SKILL.reads && B.fires.list.some((q) => q.phase === 'fly' && !q.past && (q.spec.side < 0) === under && Math.abs(q.spec.y - (under ? r.y + r.thick : r.y)) < 2 && q.x > p.x - 10 && q.x - p.x < 190 + 480 * late);
+  // (on one that is somebody he stays till it is across; and where one lets itself down for him, he waits)
+  const K = (bot.sim.e.pieces as ReadonlyArray<{ kind: string }>).find((q) => q.kind === 'stick') as unknown as StickInsectPiece | undefined, ride = K && K.roots.indexOf(r) >= 0 && K.runs[K.roots.indexOf(r)].phase !== 'home';
+  const mine = FIRE_SKILL.reads && [...B.fires.list, ...(K?.fires.list ?? [])].some((q) => q.phase === 'fly' && !q.past && (q.spec.side < 0) === under && Math.abs(q.spec.y - (under ? r.y + r.thick : r.y)) < 2 && q.x > p.x - 10 && q.x - p.x < 190 + 480 * late);
   const stump = r.stumps?.find((q) => p.x > q.x0 - 64 && p.x < q.x1 + 24), spark = FIRE_SKILL.reads && B.fires.list.some((q) => q.phase === 'fly' && q.spec.side < 0 && q.x > p.x - 50 && q.x - p.x < 330), ready = t - m.tap > 0.45;
   const tap = () => { m.tap = t; return { pad: { punch: true, right: true }, wait: false }; };
   // (he does not come up, or go down, into one that is just there)
   const there = (side: 1 | -1) => FIRE_SKILL.reads && B.fires.list.some((q) => q.phase === 'fly' && !q.past && q.spec.side === side && Math.abs(q.spec.y - (side < 0 ? r.y + r.thick : r.y)) < 2 && q.x > p.x - 50 && q.x - p.x < 200);
   if (stump && !under && p.grounded && p.x < stump.x0) return spark || !ready ? { pad: {}, wait: true } : tap();
   if (stump && under) return { pad: { right: true }, wait: false };
+  if (ride) { const d = (r.x0 + r.x1) / 2 - 40 - p.x; if (ready && mine) { m.tap = t; return { pad: { punch: true }, wait: true }; } return { pad: Math.abs(d) > 34 && !under ? { right: d > 0, left: d < 0 } : {}, wait: Math.abs(d) <= 34 || under }; }
   if (ready && (mine || (under && t - m.tap > 1.1 && !there(1)))) return tap();
   return under ? { pad: { right: true }, wait: false } : null;
 }

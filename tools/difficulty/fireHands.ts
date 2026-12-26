@@ -6,6 +6,7 @@
 import { fireAsks } from '../../src/game/fireLine.ts';
 import { footingFor, litAt } from '../../src/game/lampRoad.ts';
 import type { EmberBranchPiece } from '../../src/game/pieces/emberBranchPiece.ts';
+import type { StickInsectPiece } from '../../src/game/pieces/stickInsectPiece.ts';
 import type { LampRoadPiece } from '../../src/game/pieces/lampRoadPiece.ts';
 import type { TapCoalPiece } from '../../src/game/pieces/tapCoalPiece.ts';
 
@@ -92,12 +93,22 @@ export function branchPad(e: Game, who: Who, s: Mind): FirePad {
   const B = pieceOf<EmberBranchPiece>(e, 'emberBranch')!, p = e.player, t = e.gameTime, under = !!p.hanging, f = B.row.flame;
   if (f && Math.abs(p.x - f.x) < 20 && !B.drip.done && p.grounded) return {};
   const burnt = B.fires.log.filter((q) => q.what === 'touch').length, sees = who === 'late' ? 170 + 25 * Math.min(4, burnt) : who === 'child' ? 270 - 20 * Math.min(4, burnt) : 200;
-  const mine = B.fires.list.some((q) => q.phase === 'fly' && !q.past && q.x > p.x - 10 && q.x - p.x < sees && Math.abs(q.y - (under ? p.y - 71 : p.y - 15)) < 24), root = B.roots.find((r) => p.x >= r.x0 - 4 && p.x <= r.x1 + 4 && Math.abs((under ? p.y - 124 : p.y) - r.y) < 6);
+  // (a branch that is somebody, over the fire: he stays on it, off its ends, till it is across)
+  const K = pieceOf<StickInsectPiece>(e, 'stick'), list = [...B.fires.list, ...(K?.fires.list ?? [])];
+  const mine = list.some((q) => q.phase === 'fly' && !q.past && q.x > p.x - 10 && q.x - p.x < sees && Math.abs(q.y - (under ? p.y - 71 : p.y - 15)) < 24), root = B.roots.find((r) => p.x >= r.x0 - 4 && p.x <= r.x1 + 4 && Math.abs((under ? p.y - 124 : p.y) - r.y) < 6);
   const tap = (): FirePad => { s.tapped = t; return { punch: true, right: true }; };
   // (a stump across the top: under it, but not into a spark that comes there; and under it he does not try to come up)
   const stump = root?.stumps?.find((q) => p.x > q.x0 - 60 && p.x < q.x1 + 24);
   if (root && stump && !under && p.x < stump.x0) { if (B.fires.list.some((q) => q.phase === 'fly' && q.spec.side < 0 && q.x > p.x - 50 && q.x - p.x < 330)) return {}; return t - s.tapped > 0.42 ? tap() : {}; }
   if (stump && under) return { right: true };
+  // (there is no way on yet, and somebody is letting himself down there: he waits)
+  if (K?.runs.some((q, i) => (q.phase === 'up' || q.phase === 'down') && K.roots[i].x0 > p.x && K.roots[i].x0 - p.x < 110)) return {};
+  const alive = root && K ? K.roots.indexOf(root) : -1;
+  if (root && alive >= 0 && K!.runs[alive].phase !== 'home') {
+    if (t - s.tapped > 0.42 && (mine || (who === 'never' && t - s.tapped > 0.9))) return { ...tap(), right: false };
+    if (who === 'never') return { right: p.x < root.x1 - 60 };
+    const to = (root.x0 + root.x1) / 2 - 40, d = to - p.x; return Math.abs(d) > 30 && p.grounded ? { right: d > 0, left: d < 0 } : {};
+  }
   if (root && t - s.tapped > 0.42) {
     if (mine) return tap();
     if (who === 'never' && t - s.tapped > 0.9 && (p.grounded || under)) return tap();

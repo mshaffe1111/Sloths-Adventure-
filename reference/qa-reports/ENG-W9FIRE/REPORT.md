@@ -130,3 +130,40 @@ On the build before (its last road 90 px longer): Normal 6 of 6 and Easy 4 of 4 
 
 ## Learned
 `git fetch --depth=N` of a commit my own branch is built on cuts this clone's history there, and the toy build then says main's release is missing. The release was not missing. Fetch such a commit without `--depth`.
+
+# 9-3's second half in gray, and 9-4 whole (Sat 12-26, 2:20 PM ET)
+Pages: `--toy w93`, `--toy w94` (gray), `--toy w94p` (ART-W6's paint). Pictures: 93-5 to 93-8, 94-10 to 94-13. The beats of 9-4: `reference/design/v2/w9-4-beats.md`.
+
+## 9-3, the second half: the branch has knees
+Whom he grows fond of, and the answer: **the stick insect with a leaf on its head. He rides it, and after the hiss it comes down over the last fire, its face at his edge, looks at him, and is the way to the door.** Nothing to do for it, nothing to lose.
+6. The next branch hangs by six legs. Over or under each ember as before; one that runs past him to its tail tickles it, it giggles, takes a step with him on it, and opens its eyes a bit wider. One that has him goes out on him: no heart, only no step. 7. A longer one, with the leaf: five steps. 8. The flame, the pot, the hiss, and who comes.
+
+| The lead's four | What it does now |
+|---|---|
+| no four hearts lost by the never-stopping thumb | after two in a row the next one glows 0.6 s longer; after three one stays away; with two hearts left (those on their way counted) none is sent. Embers on the insects take none at all |
+| black bark is seen to fall once where it costs nothing | the first piece falls by itself as he comes to the first branch |
+| named before it is laid | the insect, above |
+| sideways the lava is in the picture | yes, on every branch and insect |
+
+Found by looking, and mended: two insects with a leaf in one picture sideways (the one he rode climbs into its leaves behind him first now); upright its head was out of the picture as it came (it comes face first, and the flame hangs nearer the edge).
+
+| 9-3, by me, on this build | Result |
+|---|---|
+| tsc; generalitycheck; smoke of w93 and w94 | 0 errors; PASS; clean |
+| stickInsect, emberBranch | 8, 10 pass |
+| World 6, whose roots I touched: clawRoot, clawRootCost, clawRootPlay; theV; heldUp, 62, 66, 67, 68, 69; flowerReach | all pass, before the last changes, which touch only the insect, the embers and the level file |
+| Built page | child 64.0 s upright, 63.6 s sideways, no heart lost, longest still thumb 3.3 s; late Easy 64.1 s |
+| ... never-stops, on this build | 110.2 s upright, 116.6 s sideways, three hearts of five lost both times |
+| ... of the build before (the flame 180 px further from the edge) | late 60.8 and 60.9 s; Easy child 65.2, late 62.9; Normal never-stops 115 and 116 s |
+| Bots, all five | 18 of 18 on this build, 36 of 36 on the one before; hits only for the middle bot on Normal, 1 to 3 in a set |
+
+It is **1:04 long**: as a full level it has to grow to 2:00.
+
+## 9-4 whole
+2:03 for the child's thumb on Normal, both ways up (122.9 and 122.7 s on this build, one heart lost once). All nine built plays won on 4f0cb362b: late 2:16, Easy 2:09 to 2:21, never-stops 3:19 to 4:01. Since then only the night's edge changed: the hard line in the hills is gone.
+
+## Not checked
+Full suite, lock, drawcheck, clipcheck, chunkcheck, artcheck; a real phone; any sound by ear; w94p played whole. 9-3 and 9-4 are in no world's list yet. The never-stopping thumb lies still up to 8.3 s in 9-4, held right against the edge of the dark.
+
+## Learned
+A creature a child should know again must be the only one of its kind in the picture, and its face must be in the picture as it arrives, upright too. A thumb on the built page loses more than the same thumb headless (4 hearts against 2): a mercy is counted there.

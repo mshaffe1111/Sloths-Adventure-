@@ -113,6 +113,7 @@ import { HALL_PIECE } from './hallPiece.ts';
 import { AFAR_PIECE } from './afarPiece.ts'; // (DIRECT-64)
 import { PICTURE_PIECE } from './picturePiece.ts';
 import { TAP_COAL_PIECE } from './tapCoalPiece.ts'; // (ENG-W9FIRE)
+import { STICK_INSECT_PIECE } from './stickInsectPiece.ts'; // (ENG-W9FIRE)
 import { FIRE_PIECE } from './firePiece.ts'; // (ENG-W9FIRE)
 import { LAMP_ROAD_PIECE } from './lampRoadPiece.ts'; // (ENG-W9FIRE)
 import { EMBER_BRANCH_PIECE } from './emberBranchPiece.ts'; // (ENG-W9FIRE)
@@ -132,7 +133,7 @@ PIECE_KINDS.push(FIST_VINE_PIECE, SNEEZE_PIECE, CLIMB_STONES_PIECE, MISS_FALL_PI
 PIECE_KINDS.unshift(WALL_WATER_PIECE); // (ENG-W6LEAF: an old wall lies under every other piece)
 PIECE_KINDS.push(ROLLER_PIECE); // (ENG-W6HERD)
 PIECE_KINDS.push(HEAT_PIECE); // (ENG-W9HEAT: World 9's)
-PIECE_KINDS.push(EMBER_BRANCH_PIECE, LAMP_ROAD_PIECE, FIRE_PIECE, TAP_COAL_PIECE); // the dark of the lamp road lies under the fire of the others // (ENG-W9FIRE)
+PIECE_KINDS.push(EMBER_BRANCH_PIECE, STICK_INSECT_PIECE, LAMP_ROAD_PIECE, FIRE_PIECE, TAP_COAL_PIECE); // the dark of the lamp road lies under the fire of the others // (ENG-W9FIRE)
 PIECE_KINDS.push(WAYS_PIECE); // (ENG-W6MUD: 7-8's tower)
 PIECE_KINDS.splice(PIECE_KINDS.indexOf(GRAY_PIECE) + 1, 0, LIT_WORD_PIECE); // (ENG-W6HERD: behind what stands there, and never behind a gray toy's own backdrop)
 
