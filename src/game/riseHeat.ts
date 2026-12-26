@@ -12,6 +12,7 @@
  *   THE CORK (`cat`): on the floor it names, the first line he makes is stopped by somebody cross who floats up it and sticks fast. The heat pushes; pop: up he goes, through the roof over him.
  *   THREE LIFTS THAT FALL SHORT of the same roof, and two holes open in one line by themselves (RISE.kind, lineFor).
  *   THE LAST FLOOR (k): no head and no heat breaks it. Thrown at it he leaves a crack; a ring of smoke comes down from above, just as round as his holes, lies down on it, and the heat lifts both.
+ *   A LINE UNDER SOLID ROCK bumps his head once, and is spent: cold, and its holes are his way down (SCOUT-W7 knew where to build and never got there, his own draft threw him up each time he passed).
  *   A HIGH ROOF HE HAS COME THROUGH CLOSES BEHIND HIM as soon as his feet are over it: a landing. Nobody falls back past it, and nobody is ever shut in under it with his holes crusted over (blind hands were).
  *   Each new hole takes the heat's breath: it still holds him a moment (RISE.holds), so he can step off, and is gone till it has found its way again.
  *
@@ -46,21 +47,24 @@ export const GIFT = { n: 7, roof: 70, near: 46, cheer: 0.8 } as const;
 /** THE FIRST ANSWER (s from his first hole; he stands and looks up): his puff is gone over the picture; theirs comes; it lies before his feet; he is free; and it melts */
 export const FIRST = { off: 102, gone: 0.95, comes: 1.25, lands: 2.05, free: 2.5, melts: 6 } as const;
 /** WHERE? ASK UP THERE (s from the hole that asks): a roof whose thin place (h) looks like all the rest. His puff goes up; the answer comes down through that very place, falls under it to the floor he is on, and
- *  leaves its mark there and on the roof, so long; a new hole asks again once the mark is so old */
-export const ASK = { comes: 1.0, lands: 1.9, marks: 12, fades: 2, again: 5 } as const;
-/** t thin crust, p plain rock (never breaks), k the last floor's: too thick; h thin, and looks plain (a high roof's); o none at all, from the first: an old gap, no hole of his, and no heat in it */
-export type RiseCell = 't' | 'p' | 'k' | 'h' | 'o';
+ *  leaves its mark there and on the roof till his line stands there; then it fades so long */
+export const ASK = { comes: 1.0, lands: 1.9, fades: 2 } as const;
+/** QUICK! where crust grows back (RiseRow.heals): so long a hole stays open, Normal and Easy (s); a new one in line with it gives both their time again. What has grown back bears him this long (s), no more, and no hop onto it at all: he
+ *  always gets down again to where he can begin, and nobody is shut in */
+export const HEAL = { open: 3.5, openEasy: 5.5, bears: 0.35, /** the line that is opened for him stays so much longer (s) */ helped: 12 } as const;
+/** f too thick for him; somebody who is popped at it goes through (RiseRow.friend). t thin crust, p plain rock (never breaks), k the last floor's: too thick; h thin, and looks plain (a high roof's); o none at all, from the first: an old gap, no hole of his, and no heat in it */
+export type RiseCell = 't' | 'p' | 'k' | 'h' | 'o' | 'f';
 /** the column that is thin and does not look it, in floor f; -1: none */
 export const hiddenIn = (row: RiseRow, f: number): number => row.floors[f - 1]?.cells.indexOf('h') ?? -1;
 /** a shaft: its left end, the ground's y, and its floors from the lowest up: how high over the last one, and its cells ('ttt') */
-export interface RiseRow { x: number; y: number; floors: ReadonlyArray<{ up: number; cells: string }>; /** the floors (from 1) whose line the cork stops, once each: right under a high roof */ cats?: readonly number[]; /** a wall from the floor under floor f up to it, at the left side of column c */ walls?: ReadonlyArray<{ f: number; c: number }>; /** he has had his first answer in a chimney before */ later?: true }
+export interface RiseRow { x: number; y: number; floors: ReadonlyArray<{ up: number; cells: string }>; /** the floors (from 1) whose line the cork stops, once each: right under a high roof */ cats?: readonly number[]; /** a wall from the floor under floor f up to it, at the left side of column c */ walls?: ReadonlyArray<{ f: number; c: number }>; /** from this floor up a hole in a low floor grows shut again (HEAL) */ heals?: number; /** I CAN'T, WHO CAN? the ocelot, glad to see him, sits on floor f at column c, right under the place (f) only he breaks */ friend?: { f: number; c: number }; /** he has had his first answer in a chimney before */ later?: true }
 /** how thick such a wall is (px) */
 export const WALL_W = 20;
 /** each floor's y; [0] the ground */
 export const riseYs = (r: RiseRow): number[] => r.floors.reduce<number[]>((a, f) => [...a, a[a.length - 1] - f.up], [r.y]);
 
-export interface RiseRun { holes: number[]; /** old holes crusting over */ shuts: Array<{ f: number; c: number; t: number; /** it bears him already, it only looks new */ solid?: true }>; /** since the last hole was made (s), and its column */ since: number; last: number }
-export const newRise = (floors: number): RiseRun => ({ holes: Array(floors + 1).fill(-1), shuts: [], since: Infinity, last: -1 });
+export interface RiseRun { holes: number[]; /** the column of a line that has knocked him on solid rock: its heat is spent, till a new hole is made; -1 */ cold: number; /** how long each floor's hole has been open (s), and the column where one grew shut, -1 */ age: number[]; weak: number[]; /** old holes crusting over */ shuts: Array<{ f: number; c: number; t: number; /** it bears him already, it only looks new */ solid?: true }>; /** since the last hole was made (s), and its column */ since: number; last: number }
+export const newRise = (floors: number): RiseRun => ({ holes: Array(floors + 1).fill(-1), cold: -1, age: Array(floors + 1).fill(0), weak: Array(floors + 1).fill(-1), shuts: [], since: Infinity, last: -1 });
 /** is there a hole in floor f at column c (one crusting over is one still) */
 export const openAt = (r: RiseRun, f: number, c: number): boolean => r.holes[f] === c || r.shuts.some((q) => q.f === f && q.c === c && !q.solid);
 /** he has broken floor f's crust at column c */
@@ -69,7 +73,20 @@ export function breakAt(r: RiseRun, f: number, c: number): void {
   if (old >= 0 && old !== c) r.shuts.push({ f, c: old, t: 0 });
   r.shuts = r.shuts.filter((q) => !(q.f === f && q.c === c));
   r.holes[f] = c;
-  r.since = 0; r.last = c;
+  r.since = 0; r.last = c; r.weak[f] = -1; r.cold = -1;
+  for (const g of [f - 1, f, f + 1]) if (r.holes[g] === c) r.age[g] = 0;
+}
+export const healsAt = (row: RiseRow, f: number): boolean => row.heals !== undefined && f >= row.heals && row.floors[f - 1]?.up === RISE.low;
+/** crust grows back over each hole that has been open so long; `keep`: not over this one now. The floors it has closed */
+export function stepHeal(row: RiseRow, r: RiseRun, dt: number, easy: boolean, keep: (f: number, c: number) => boolean): number[] {
+  const done: number[] = [];
+  for (let f = 1; f < r.holes.length; f++) {
+    if (r.holes[f] < 0 || !healsAt(row, f)) continue;
+    r.age[f] += dt;
+    if (r.age[f] < (easy ? HEAL.openEasy : HEAL.open) || keep(f, r.holes[f])) continue;
+    r.shuts.push({ f, c: r.holes[f], t: 0 }); r.weak[f] = r.holes[f]; r.holes[f] = -1; done.push(f);
+  }
+  return done;
 }
 /** the floor he starts from under the next high roof (0: the ground), and that roof's floor (the last one, if none is high) */
 export function sectionOf(row: RiseRow, f: number): { base: number; roof: number } {
@@ -89,6 +106,13 @@ export function overIt(row: RiseRow, r: RiseRun, f: number): boolean {
   r.shuts.push({ f, c: r.holes[f], t: 0, solid: true }); r.holes[f] = -1;
   return true;
 }
+/** he is down again under a line that is spent: its upper hole grows shut, and the lower one has its heat back, which carries a small hop up as before (cold, it shut in whoever has only small hops) */
+export function warmAgain(r: RiseRun, at: number): void {
+  const q = linesOf(r).find((k) => k.c === r.cold && k.n > 1);
+  if (!q) { r.cold = -1; return; }
+  if (at > q.top - 2) return;
+  r.shuts.push({ f: q.top, c: q.c, t: 0 }); r.holes[q.top] = -1; r.cold = -1; r.since = 0; r.last = q.c;
+}
 /** three in one line: the lowest shuts as soon as he is over it, and bears him: he falls two floors, never three. While he is still under it, it is his way up, and stays */
 export function noThree(r: RiseRun, ys: readonly number[], y: number): void {
   for (let f = 1; f + 2 < r.holes.length; f++) { const c = r.holes[f]; if (c >= 0 && r.holes[f + 1] === c && r.holes[f + 2] === c && y <= ys[f]) { r.shuts.push({ f, c, t: 0, solid: true }); r.holes[f] = -1; } }
@@ -99,7 +123,7 @@ export function stepRise(r: RiseRun, dt: number, inIt: (f: number, c: number) =>
   for (const q of r.shuts) q.t += dt;
   // (he stays in one that would shut: then it is the floor's hole, and the other shuts. It waited for him, the heat held him in it, and that had no end)
   for (const q of r.shuts.filter((k) => !k.solid && k.t >= RISE.waits && inIt(k.f, k.c))) {
-    const old = r.holes[q.f]; r.shuts = r.shuts.filter((k) => k !== q); r.holes[q.f] = q.c;
+    const old = r.holes[q.f]; r.shuts = r.shuts.filter((k) => k !== q); r.holes[q.f] = q.c; r.age[q.f] = 0; r.weak[q.f] = -1;
     if (old >= 0 && old !== q.c) r.shuts.push({ f: q.f, c: old, t: 0 });
   }
   const done = r.shuts.filter((q) => q.t >= RISE.close && (q.solid || !inIt(q.f, q.c)));
@@ -128,7 +152,7 @@ export function heatAt(row: RiseRow, ys: readonly number[], r: RiseRun, x: numbe
   const c = Math.floor((x - row.x) / RISE.w), full = fullOf(r, easy) >= 1, last = !full && r.since < RISE.holds && r.last === c;
   if ((!full && !last) || Math.abs(x - row.x - (c + 0.5) * RISE.w) > RISE.half) return null;
   for (const q of linesOf(r)) {
-    if (q.c !== c || y > heatFoot(ys, q) + 1 || (ys[q.top + 1] !== undefined && y < ys[q.top + 1] + RISE.thick)) continue;
+    if (q.c !== c || c === r.cold || y > heatFoot(ys, q) + 1 || (ys[q.top + 1] !== undefined && y < ys[q.top + 1] + RISE.thick)) continue;
     return { ...q, last };
   }
   return null;
@@ -150,15 +174,17 @@ export function riseFaults(r: RiseRow): string[] {
   if (!r.floors.length || n < 3 || n > 6) bad.push(`${at}: ${n} cells wide: 3 to 6 (upright he sees three)`);
   r.floors.forEach((f, i) => {
     const me = `${at}, floor ${i + 1}`;
-    if (/[^tpkho]/.test(f.cells) || f.cells.length !== n) bad.push(`${me}: cells '${f.cells}': ${n} letters, t thin, p plain, k the last floor, h thin and hidden, o a gap`);
+    if (/[^tpkhof]/.test(f.cells) || f.cells.length !== n) bad.push(`${me}: cells '${f.cells}': ${n} letters, t thin, p plain, k the last floor, h thin and hidden, o a gap, f a friend's`);
+    if (f.cells.includes('f') && (f.up !== RISE.high || /[tkh]/.test(f.cells) || r.friend?.f !== i || f.cells[r.friend.c] !== 'f')) bad.push(`${me}: f is one place in a high roof of plain rock, right over the friend`);
     if (f.cells.includes('h') && (f.up !== RISE.high || /[tk]/.test(f.cells) || f.cells.indexOf('h') !== f.cells.lastIndexOf('h'))) bad.push(`${me}: h is one place in a high roof of plain rock`);
     if (f.cells.includes('o') && (f.up === RISE.high || r.floors[i + 1]?.up === undefined)) bad.push(`${me}: a gap belongs in a low floor, under another`);
     if (f.cells.includes('k') && (i < r.floors.length - 1 || f.cells.includes('t') || f.up !== RISE.high)) bad.push(`${me}: k is the last floor's, a high one, plain rock beside it`);
-    if (!/[tkh]/.test(f.cells)) bad.push(`${me}: nothing thin in it: no way up`);
+    if (!/[tkhf]/.test(f.cells)) bad.push(`${me}: nothing thin in it: no way up`);
     if (f.up !== RISE.low && f.up !== RISE.high) bad.push(`${me}: ${f.up} high: ${RISE.low} he can knock, ${RISE.high} only a chimney`);
     // (a high one: two low ones under it since the last high one, which is shut; and one column thin in all three, or no chimney ever stands there)
     if (f.up === RISE.high && (i < 2 || r.floors[i - 1].up === RISE.high || r.floors[i - 2].up === RISE.high || lineFor(r, i + 1, 0) < 0)) bad.push(`${me}: high, and no two holes in one line can be made under it`);
   });
+  if (r.friend && r.floors[r.friend.f]?.cells[r.friend.c] !== 'f') bad.push(`${at}: the friend on floor ${r.friend.f}: he sits right under the place only he breaks`);
   // (a wall: with a gap beside it on the far side, or whoever is on the near one never gets over; he passes it on the floor above)
   for (const w of r.walls ?? []) if (r.floors[w.f - 1]?.up !== RISE.low || w.c < 1 || w.c >= n || !r.floors[w.f - 1].cells.slice(w.c).includes('o') || !r.floors[w.f - 1].cells.slice(0, w.c).includes('t')) bad.push(`${at}: the wall under floor ${w.f}: a low storey's, thin crust on this side of it, a gap on the other`);
   for (const k of r.cats ?? []) if (r.floors[k]?.up !== RISE.high || k < 2) bad.push(`${at}: the cork on floor ${k}: it belongs under a high roof, on a line of two`);

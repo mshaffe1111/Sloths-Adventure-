@@ -3,7 +3,7 @@
  * is light that climbs: it fills a hole from below, then stands in it; out of a chimney it is a white rush.
  */
 import { CEIL } from './ceilingStone.ts';
-import { ASK, FIRST, RISE, fullOf, heatFoot, linesOf, openAt, warmed, type RiseRow, type RiseRun } from './riseHeat.ts';
+import { ASK, FIRST, HEAL, healsAt, RISE, fullOf, heatFoot, linesOf, openAt, warmed, type RiseRow, type RiseRun } from './riseHeat.ts';
 type G = CanvasRenderingContext2D;
 const C = { rock: '#55555f', rockTop: '#77777f', under: '#3a3a43', thin: '#a9a9b2', thinTop: '#c9c9d0', thinUnder: '#7d7d87', crack: '#6a6a74', joint: '#2c2c33', new: '#26262b', last: '#8b8b95', back: '#43434c', back2: '#4b4b55', heat: '#fff6dc' } as const;
 const DEEP = 12;
@@ -20,7 +20,7 @@ export function drawCrusts(ctx: G, row: RiseRow, ys: readonly number[], run: Ris
       const x = row.x + c * RISE.w, hole = openAt(run, f, c), b = bump.get(`${f}:${c}`) ?? 0, y = Y - Math.sin(Math.min(1, b) * Math.PI) * 5, thin = k === 't';
       const slab = (a: number, w: number) => {
         ctx.fillStyle = thin ? C.thinUnder : C.under; ctx.beginPath(); ctx.moveTo(a, y + RISE.thick); ctx.lineTo(a + w, y + RISE.thick); ctx.lineTo(a + w - 4, y + RISE.thick + DEEP); ctx.lineTo(a + 4, y + RISE.thick + DEEP); ctx.fill();
-        ctx.fillStyle = k === 'k' ? C.last : thin ? C.thin : C.rock; ctx.fillRect(a, y, w, RISE.thick);
+        ctx.fillStyle = k === 'k' || k === 'f' ? C.last : thin ? C.thin : C.rock; ctx.fillRect(a, y, w, RISE.thick);
         ctx.fillStyle = thin ? C.thinTop : C.rockTop; ctx.fillRect(a, y, w, 6);
       };
       const rim = (RISE.w - RISE.hole) / 2, shut = run.shuts.find((q) => q.f === f && q.c === c);
@@ -38,6 +38,23 @@ export function drawCrusts(ctx: G, row: RiseRow, ys: readonly number[], run: Ris
       }
       ctx.fillStyle = C.joint; ctx.fillRect(x - 1, y + 6, 2, RISE.thick - 6);
     });
+  }
+}
+/** QUICK! crust that grows back: dark new teeth come in from both rims of a hole, further and further, and shiver in its last second; and what has grown shut is dark, and cracks under him */
+export function drawGrown(ctx: G, row: RiseRow, ys: readonly number[], run: RiseRun, easy: boolean, tread: number, at: number, t: number): void {
+  const life = easy ? HEAL.openEasy : HEAL.open;
+  for (let f = 1; f < ys.length; f++) {
+    if (!healsAt(row, f)) continue;
+    const c = run.holes[f], w = run.weak[f], Y = ys[f];
+    if (c >= 0) {
+      const u = Math.min(1, run.age[f] / life), m = row.x + (c + 0.5) * RISE.w, late = run.age[f] > life - 1 ? 2 * Math.sin(t * 40) : 0, len = 6 + 40 * u;
+      ctx.fillStyle = C.new; ctx.strokeStyle = C.thinUnder; ctx.lineWidth = 2;
+      for (const d of [-1, 1]) { const a = m + (d * RISE.hole) / 2; ctx.beginPath(); ctx.moveTo(a, Y + 2); ctx.lineTo(a - d * len, Y + 7 + late); ctx.lineTo(a - d * len * 0.55, Y + 13); ctx.lineTo(a - d * len * 0.86, Y + 19 - late); ctx.lineTo(a - d * len * 0.4, Y + 24); ctx.lineTo(a, Y + 28); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+    } else if (w >= 0) {
+      const x = row.x + (w + 0.5) * RISE.w, sag = f === at ? tread * 7 : 0;
+      ctx.fillStyle = C.new; ctx.fillRect(x - RISE.hole / 2, Y + 1 + sag, RISE.hole, RISE.thick - 4); ctx.strokeStyle = C.thin; ctx.lineWidth = 2 + 2 * (f === at ? tread : 0); ctx.beginPath();
+      for (const k of [-1, 1]) { ctx.moveTo(x + k * 52, Y + 6 + sag); ctx.lineTo(x + k * 30, Y + 17 + sag); ctx.lineTo(x + k * 14, Y + 8 + sag); ctx.lineTo(x, Y + 18 + sag); } ctx.stroke();
+    }
   }
 }
 /** where the crust has always been missing: torn stumps at both sides, nothing round about it */
@@ -68,7 +85,7 @@ export function drawDay(ctx: G, row: RiseRow, ys: readonly number[], run: RiseRu
   const f = row.floors[roof - 1];
   if (!f || f.up !== RISE.high || !f.cells.includes('p')) return;
   [...f.cells].forEach((k, c) => {
-    if (k !== 't' && k !== 'k') return;
+    if (k !== 't' && k !== 'k' && k !== 'f') return;
     const m = row.x + (c + 0.5) * RISE.w, Y = ys[roof] + RISE.thick, F = ys[base], g = ctx.createLinearGradient(0, Y, 0, F);
     g.addColorStop(0, 'rgba(238,240,250,.34)'); g.addColorStop(1, 'rgba(238,240,250,.15)'); ctx.fillStyle = g;
     ctx.beginPath(); ctx.moveTo(m - 20, Y); ctx.lineTo(m + 20, Y); ctx.lineTo(m + 38, F); ctx.lineTo(m - 38, F); ctx.closePath(); ctx.fill();
@@ -82,6 +99,7 @@ export function drawDay(ctx: G, row: RiseRow, ys: readonly number[], run: RiseRu
 export function drawHeat(ctx: G, row: RiseRow, ys: readonly number[], run: RiseRun, easy: boolean, t: number, cork: 'comes' | 'stuck' | null = null): void {
   const full = cork === 'comes' ? 0 : fullOf(run, easy), a0 = ctx.globalAlpha;
   for (const q of linesOf(run)) {
+    if (q.c === run.cold) continue;
     const x = row.x + (q.c + 0.5) * RISE.w, foot = heatFoot(ys, q), roof = ys[q.top + 1], high = roof === undefined || ys[q.top] - roof >= RISE.high;
     const head = cork && q.n > 1 ? ys[q.top] + 40 : q.n > 1 ? (roof === undefined ? ys[q.top] - 420 : roof + RISE.thick) : high ? ys[q.top] - RISE.hang - 70 : roof + RISE.thick;
     if (full < 1) {
@@ -113,7 +131,7 @@ export function drawGlow(ctx: G, row: RiseRow, ys: readonly number[], run: RiseR
   if (reach <= 0) return;
   for (let f = 1; f < ys.length; f++) {
     const c = run.holes[f];
-    if (c < 0) continue;
+    if (c < 0 || c === run.cold) continue;
     const m = row.x + (c + 0.5) * RISE.w, [a, b] = warmed(row, f, c, reach), Y = ys[f];
     for (const [x0, x1] of [[a, m - RISE.hole / 2], [m + RISE.hole / 2, b]]) {
       if (x1 <= x0) continue;
@@ -127,7 +145,7 @@ export function drawGlow(ctx: G, row: RiseRow, ys: readonly number[], run: RiseR
 /** the ocelot, round as a pillow, in gray. Stuck he is cross, and swells and shakes; popped free he is startled, then glad; on the roof he waves */
 export function drawCat(ctx: G, q: { phase: string; t: number; x: number; y: number; vy: number }, sticks: number, t: number): void {
   if (q.phase === 'none') return;
-  const mood = q.phase === 'flies' || (q.phase === 'sits' && q.t < 0.9) ? 'wow' : q.phase === 'sits' || q.phase === 'home' || q.phase === 'waves' || q.phase === 'waits' ? 'glad' : 'cross';
+  const mood = q.phase === 'flies' || (q.phase === 'sits' && q.t < 0.9) ? 'wow' : q.phase === 'sits' || q.phase === 'home' || q.phase === 'waves' || q.phase === 'waits' || q.phase === 'friend' || q.phase === 'lid' ? 'glad' : 'cross';
   const u = q.phase === 'stuck' ? Math.min(1, q.t / sticks) : 0, big = 1 + 0.14 * u * u, shake = u > 0.3 ? Math.sin(t * 60) * 3 * u : 0, spin = q.phase === 'flies' ? q.t * 7 : q.phase === 'comes' ? 0.12 * Math.sin(t * 5) : 0;
   const hop = mood === 'glad' && q.phase === 'sits' ? Math.abs(Math.sin(t * 3)) * 3 : 0;
   ctx.save(); ctx.translate(q.x + shake, q.y - 34 - hop); ctx.rotate(spin); ctx.scale(big, big * (q.phase === 'flies' ? 1.15 : 1));
@@ -176,7 +194,7 @@ export function drawAnswer(ctx: G, q: { t: number; x: number; y: number; at: num
 /** THE ANSWER THAT SHOWS WHERE: down through the thin place of the roof, to the floor right under it; there it lies flat, and its shape stays in both, pale, a while */
 export function drawAsk(ctx: G, q: { t: number }, x: number, roof: number, floor: number, t: number): void {
   if (q.t < ASK.comes) return;
-  const on = q.t - ASK.lands, u = Math.min(1, (q.t - ASK.comes) / (ASK.lands - ASK.comes)), left = Math.min(1, Math.max(0, (ASK.marks - on) / ASK.fades));
+  const on = q.t - ASK.lands, u = Math.min(1, (q.t - ASK.comes) / (ASK.lands - ASK.comes)), left = Math.min(1, Math.max(0, (2 * ASK.fades - on) / ASK.fades));
   ctx.save(); ctx.globalAlpha *= left * (0.82 + 0.18 * Math.sin(t * 4)); ctx.translate(x, roof + RISE.thick / 2 + 4); ctx.scale(1.05, 0.62); smoke(ctx, 'egg', 1); ctx.restore();
   ctx.save(); ctx.globalAlpha *= left;
   if (on < 0) { ctx.translate(x + 7 * Math.sin(q.t * 7) * (1 - u), roof - 40 + (floor - 26 - roof + 40) * u ** 1.5); ctx.scale(0.9, 1.1); smoke(ctx, 'egg', 1); ctx.restore(); return; }

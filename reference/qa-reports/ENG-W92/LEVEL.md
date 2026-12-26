@@ -18,8 +18,11 @@ Together about 2:05 for a sure thumb. If it plays shorter, another question goes
 **New to build:** a hole that is always there; thin rock that looks like the rest; crust that grows back; a wall in one storey; the gap in the wall with its flag; a roof only the ocelot breaks; the answer coming down at a given place. No new kind of piece: all of it in riseHeat.ts and risePiece.ts.
 **Least sure of:** 5 (does a child link the falling shape with the place?) and 8 (does anybody drop on purpose?). I build those two first, each as one chimney, before the rest.
 
-## Where it stands (Sat 12-26, 1:35 PM)
-- **Stretch 5 and 8 are built**, each as one chimney: the page's switch, "Where? Ask up there" and "Down to go up". Pictures in ask-down/.
-- **Shorter than guessed:** a sure thumb needs 9 to 10 s for 5 (guess 13) and 9 to 12 s for 8 (guess 13). So the whole would come to about 1:57; one more question may be needed. I count again when all stand.
-- **Out of SCOUT-W7's cold read (YES, c07bd928a):** sideways he chose his place before he had seen the roof. Now a thin place in a high roof lets a little daylight fall to the floors under it, so it is in the picture; a hidden one stays dark.
-- The branch holds main's release 0.10.26 (b1670be5f): the page builder asks for it.
+## Where it stands (Sat 12-26, 2:10 PM)
+- **4, 5, 7, 8 and 9 are built**, each as one chimney on the page's switch; 1, 2, 3 and 10 stand in the sketch ("The shaft"). Not built: 6 (the rest) and 10 with all of it; and the whole in one piece.
+- **Seconds of a sure thumb, counted:** 4: 8. 5: 9 to 10. 7: 6. 8: 9 to 12. 9: 9. With 1 to 3 and 10 out of the sketch (about 40) and the rest (a guess, 8) that is **about 1:30, not 2:05.** Two or three more questions are needed, no more floors.
+- **5 cured (SCOUT-W7):** a line under solid rock bumps his head once and is spent, cold; its holes are his way down, and down there the lower one warms again. The mark lies till he has built. Played SCOUT-W7's way: out in 12 s.
+- **7:** a hole lives 3.5 s (Easy 5.5), a new one in its line gives both their time again. What has grown back gives way under him: nobody is shut in up there.
+- **9:** a hole under the ocelot and he shuffles aside; a whole line, and he hops in and opens the roof.
+- Out of the first cold read: a thin place in a high roof lets daylight fall to the floors under it.
+- The branch holds main's release 0.10.26 (b1670be5f).

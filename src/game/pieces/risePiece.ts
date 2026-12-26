@@ -8,13 +8,13 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Platform } from '../types.ts';
 import { PHYS } from '../physics.ts';
 import { CEIL, holdUnder, newPaws, pawsOn, slabsOf, type CeilingStone, type Paws } from '../ceilingStone.ts';
-import { ASK, breakAt, breaks, FIRST, hiddenIn, WALL_W, warmed, fullOf, GIFT, heatAt, linesOf, newRise, openAt, RISE, riseV, lineFor, sectionOf, noThree, overIt, riseYs, stepRise, type RiseRow, type RiseRun } from '../riseHeat.ts';
+import { ASK, breakAt, breaks, FIRST, HEAL, hiddenIn, stepHeal, warmAgain, WALL_W, warmed, fullOf, GIFT, heatAt, linesOf, newRise, openAt, RISE, riseV, lineFor, sectionOf, noThree, overIt, riseYs, stepRise, type RiseRow, type RiseRun } from '../riseHeat.ts';
 import { HEAT, newHeatRun, paceOf, stepHeat, type HeatRun } from '../heatGround.ts';
 import { askHeat, drawHotHim, drawSteam, drawStoryPose, hotFoot, warmHeat } from '../heatArt.ts';
 import { heroStill } from '../heroSprite.ts';
 import { drawCollectible } from '../vectorArt.ts';
 import type { Collectible } from '../types.ts';
-import { drawAnswer, drawAsk, drawBack, drawWalls, drawBits, drawCat, drawCheer, drawDay, drawGlow, drawSmoke, drawThick, SMOKES, type Smoke, drawCrusts, drawHeat, drawPlume, drawPuffs, type Bit } from '../riseArt.ts';
+import { drawAnswer, drawAsk, drawBack, drawWalls, drawBits, drawCat, drawCheer, drawDay, drawGlow, drawGrown, drawSmoke, drawThick, SMOKES, type Smoke, drawCrusts, drawHeat, drawPlume, drawPuffs, type Bit } from '../riseArt.ts';
 
 export interface RiseLaid { row: RiseRow; /** each floor's cells: the middle, and its two rims, by platform id */ ids: Array<Array<{ mid: number; rims: [number, number] }>>; walls: number[] }
 export function layRise(row: RiseRow, put: (p: { x: number; y: number; width: number; height: number }) => number): RiseLaid {
@@ -22,7 +22,7 @@ export function layRise(row: RiseRow, put: (p: { x: number; y: number; width: nu
   return { row, ids: row.floors.map((f, i) => [...f.cells].map((_, c) => { const x = row.x + c * RISE.w, one = (a: number, width: number) => put({ x: a, y: ys[i + 1], width, height: RISE.thick }); return { mid: one(x + rim, RISE.hole), rims: [one(x, rim), one(x + RISE.w - rim, rim)] }; })), walls: (row.walls ?? []).map((w) => put({ x: row.x + w.c * RISE.w, y: ys[w.f], width: WALL_W, height: row.floors[w.f - 1].up })) };
 }
 export const RISE_MOMENTS = { hole: 'rise:hole', floats: 'rise:floats', line: 'rise:line', thrown: 'rise:thrown', short: 'rise:short', cork: 'rise:cork', pop: 'rise:pop', crack: 'rise:crack', ring: 'rise:ring', out: 'rise:out', answer: 'rise:answer', shows: 'rise:shows', kind: 'rise:kind' } as const;
-export type RiseWhat = 'hole' | 'bump' | 'floats' | 'thrown' | 'shut' | 'blows' | 'fell' | 'cork' | 'pop' | 'crack' | 'ring' | 'out' | 'sits' | 'kind' | 'answer' | 'shows' | 'petal' | 'cheer';
+export type RiseWhat = 'hole' | 'bump' | 'floats' | 'thrown' | 'shut' | 'blows' | 'fell' | 'cork' | 'pop' | 'crack' | 'ring' | 'out' | 'sits' | 'kind' | 'answer' | 'heals' | 'gives' | 'shows' | 'petal' | 'cheer';
 const GAP: CeilingStone = { kind: 'c', phase: 'open', t: 0, bump: -1, blink: 0 };
 const OPEN: CeilingStone = { kind: 'o', phase: 'open', t: 0, bump: -1, blink: 0 }, SHUT: CeilingStone = { kind: 'p', phase: 'shut', t: 0, bump: -1, blink: 0 };
 
@@ -59,7 +59,7 @@ export class RisePiece implements StagePiece {
   private short = 0; private under = -1;
   /** the cork: which of his floors, where he is, how long so */
   private nth = 0;
-  cat: { phase: 'none' | 'waits' | 'comes' | 'stuck' | 'flies' | 'sits' | 'home' | 'waves'; t: number; c: number; x: number; y: number; vy: number; over?: boolean } = { phase: 'none', t: 0, c: 0, x: 0, y: 0, vy: 0 };
+  cat: { phase: 'none' | 'friend' | 'lid' | 'waits' | 'comes' | 'stuck' | 'flies' | 'sits' | 'home' | 'waves'; t: number; c: number; x: number; y: number; vy: number; over?: boolean } = { phase: 'none', t: 0, c: 0, x: 0, y: 0, vy: 0 };
   /** the last floor: his crack, the ring on its way, lying there, lifting him; -1: not yet */
   end: { c: number; t: number; phase: 'crack' | 'lies' | 'lifts' | 'gone' } | null = null;
   /** what somebody up there sends back for his puffs */
@@ -71,6 +71,7 @@ export class RisePiece implements StagePiece {
     this.run = newRise(laid.row.floors.length); askHeat();
     this.mids = laid.ids.map((f) => f.map((q) => stage.platforms.find((p) => p.id === q.mid) as Platform));
     this.gone = laid.ids.flatMap((f, i) => f.flatMap((q, c) => (laid.row.floors[i].cells[c] === 'o' ? q.rims.map((id) => stage.platforms.find((p) => p.id === id) as Platform) : [])));
+    if (laid.row.friend && !laid.row.cats?.length) this.befriend();
     if (laid.row.later) this.first = { t: 99, x: 0, y: 0, at: 0, floor: 0, cut: true };
     const w = laid.row.x + laid.row.floors[0].cells.length * RISE.w, at = (x: number, y: number) => stage.platforms.some((q) => x > q.x && x < q.x + q.width && Math.abs(q.y - y) < 6) && !stage.platforms.some((q) => x > q.x && x < q.x + q.width && q.y < y - 6 && q.y + q.height > y - CEIL.tall);
     this.sides = this.ys.map((y) => [at(laid.row.x - 12, y), at(w + 12, y)]);
@@ -90,8 +91,11 @@ export class RisePiece implements StagePiece {
   private readonly petal = {} as Collectible;
   private readonly place9: GeneratedStage['config'];
   settle() { warmHeat(new Set()); }
+  /** the floor whose line he stops: as a cork, or later where he sits and waits for him */
+  private get catOn(): number | undefined { return this.row.cats?.[this.nth] ?? (this.cat.phase === 'none' ? undefined : this.row.friend?.f); }
+  private befriend() { const q = this.row.friend!; Object.assign(this.cat, { phase: 'friend', t: 9, c: q.c, x: this.midX(q.c), y: this.ys[q.f], vy: 0, over: false }); }
   /** the cork is fast in this hole */
-  private corked(f: number, c: number) { return this.cat.phase === 'stuck' && this.row.cats?.[this.nth] === f && this.cat.c === c; }
+  private corked(f: number, c: number) { return (this.cat.phase === 'stuck' || this.cat.phase === 'lid') && this.catOn === f && this.cat.c === c; }
   private place() { this.mids.forEach((q, i) => q.forEach((p, c) => { p.broken = this.row.floors[i].cells[c] === 'o' || (openAt(this.run, i + 1, c) && !this.corked(i + 1, c)); })); for (const p of this.gone) p.broken = true; }
 
   step(dt: number, host: PieceHost) {
@@ -105,11 +109,13 @@ export class RisePiece implements StagePiece {
     for (const q of this.puffs) q.t += dt;
     this.puffs = this.puffs.filter((q) => q.t < 1.3);
     noThree(this.run, this.ys, p.y);
+    this.grows(dt, host, inIt);
     // (a high roof he has come out over: shut, now)
     if (p.x > this.row.x - 20 && p.x < this.row.x + this.mids[0].length * RISE.w + 20) for (let f = 1; f < this.ys.length; f++) if (p.y <= this.ys[f] && this.run.holes[f] >= 0 && !(this.end && this.end.phase === 'lifts') && overIt(this.row, this.run, f)) { this.at = Math.max(this.at, f); this.best = Math.max(this.best, f); }
     if (p.grounded) {
       const f = this.ys.findIndex((y) => Math.abs(p.y - y) < 4);
       if (f >= 0 && p.x > this.row.x - 30 && p.x < this.row.x + this.mids[0].length * RISE.w + 30) { if (f < this.at) this.say(host, 'fell', f, this.at - f); this.at = f; this.best = Math.max(this.best, f); }
+      if (this.run.cold >= 0) warmAgain(this.run, this.at);
       this.stood = p.y; this.paws = this.ys.map(newPaws); this.thrown = false; this.floated = false;
       // (tired of him: till he has stood clear of the holes, or a while)
       this.rest += dt; if (this.rest > RISE.rests || !linesOf(this.run).some((q) => Math.abs(p.x - this.midX(q.c)) < RISE.half + 12)) this.hung = 0;
@@ -118,7 +124,7 @@ export class RisePiece implements StagePiece {
     this.kindly(host); this.warm(dt, host); this.cork(dt, host); this.last(dt, host); this.home(dt, host); this.answers(dt, host);
     if (!p.grounded) this.rest = 0;
     // THE HEAT HAS HIM (a corked line has none)
-    const h = p.climbing || p.hanging || this.cat.phase === 'stuck' || this.cat.phase === 'comes' || this.lastOne ? null : heatAt(this.row, this.ys, this.run, p.x, p.y, host.easy);
+    const h = p.climbing || p.hanging || this.cat.phase === 'stuck' || this.cat.phase === 'comes' || this.lastOne ? null : this.lidOff(heatAt(this.row, this.ys, this.run, p.x, p.y, host.easy));
     // (nothing over it that his head can break: it tires of him)
     if (h && !h.last && this.ys[h.top] - p.y > 8 && !breaks(this.row, h.top + 1, h.c, h.n > 1)) this.hung += dt;
     if (h && this.hung <= RISE.tires) {
@@ -138,6 +144,18 @@ export class RisePiece implements StagePiece {
     this.dt = dt; this.was = { x: p.x, y: p.y };
     this.place();
   }
+  /** crust grows back over his holes; and what has grown back gives way under him */
+  private tread = 0;
+  private grows(dt: number, host: PieceHost, inIt: (f: number, c: number) => boolean) {
+    if (this.row.heals === undefined) return;
+    const p = host.player, busy = this.thrown || !!this.end || ['comes', 'stuck', 'flies'].includes(this.cat.phase), line = linesOf(this.run).filter((q) => q.n > 1);
+    // (never while he is thrown through it, or somebody sits in the line)
+    for (const f of stepHeal(this.row, this.run, dt, host.easy, (f, c) => busy || inIt(f, c) || (this.cat.phase === 'lid' && this.cat.c === c && line.some((q) => q.c === c && f <= q.top && f > q.top - q.n)))) { this.say(host, 'heals', f, this.run.weak[f]); sound.playLand(0.3); this.short += 0.5; }
+    const f = this.at, c = this.run.weak[f] ?? -1;
+    this.tread = p.grounded && c >= 0 && this.run.holes[f] < 0 && Math.abs(p.y - this.ys[f]) < 4 && Math.abs(p.x - this.midX(c)) < RISE.hole / 2 - 8 ? this.tread + dt + (this.rest < dt * 1.5 ? HEAL.bears : 0) : 0;
+    if (this.tread < HEAL.bears) return;
+    this.tread = 0; this.run.shuts = this.run.shuts.filter((q) => q.f !== f || q.c !== c); this.say(host, 'gives', f, c); this.open(host, f, c);
+  }
   /** three lifts that fell short of one roof: two holes open in one line by themselves, as he stands clear of them */
   private kindly(host: PieceHost) {
     const p = host.player, { roof } = sectionOf(this.row, this.at);
@@ -148,8 +166,11 @@ export class RisePiece implements StagePiece {
     this.short = 0; this.say(host, 'kind', roof, c);
     if (this.run.holes[a] !== c) this.open(host, a, c);
     if (this.run.holes[a + 1] !== c) this.open(host, a + 1, c);
+    if (this.row.heals !== undefined) for (const f of [a, a + 1]) this.run.age[f] = -HEAL.helped;
     host.moment?.(RISE_MOMENTS.kind);
   }
+  /** (no heat goes by whoever sits in the hole) */
+  private lidOff<T extends { c: number } | null>(h: T): T | null { return h && this.cat.phase === 'lid' && h.c === this.cat.c && this.run.holes[this.catOn ?? 0] === h.c ? null : h; }
   /** he stands and looks up after his first puff */
   private get watches() { return !!this.first && !this.first.cut && this.first.t < FIRST.free; }
   private answer(dt: number, host: PieceHost) {
@@ -182,7 +203,9 @@ export class RisePiece implements StagePiece {
       sound.playGlide(2); this.crumbs(q.roof, q.c);
     }
     if (was < ASK.lands && q.t >= ASK.lands) { sound.playLand(0.5); this.say(host, 'shows', q.f, q.c); host.moment?.(RISE_MOMENTS.shows); }
-    if (q.t > ASK.lands + ASK.marks || this.at >= q.roof) this.ask = null;
+    // (it lies there till he has built)
+    if (this.run.holes[q.roof - 1] !== q.c || this.run.holes[q.roof - 2] !== q.c) q.t = Math.min(q.t, ASK.lands + ASK.fades);
+    if (q.t > ASK.lands + 2 * ASK.fades || this.at >= q.roof) this.ask = null;
   }
   /** crumbs out of the underside of floor f there: it gives */
   private crumbs(f: number, c: number) { for (let i = 0; i < 7; i++) this.bits.push({ x: this.midX(c) - 42 + i * 14, y: this.ys[f] + RISE.thick + 6, vx: (i - 3) * 14, vy: 20 + ((i * 37) % 60), s: 6 + (i % 3) * 2, t: 0 }); }
@@ -190,7 +213,7 @@ export class RisePiece implements StagePiece {
   private gift(host: PieceHost) {
     // (the line under HIS roof: the one he came up by still stands in the chimney below, and it was looked at instead)
     const mine = sectionOf(this.row, Math.min(this.at, this.row.floors.length - 1)).roof;
-    const p = host.player, l = this.end || fullOf(this.run, host.easy) < 1 ? undefined : linesOf(this.run).find((q) => q.n > 1 && (q.top + 1 === mine || q.top === mine) && this.row.floors[mine - 1].up === RISE.high && this.row.floors[mine - 1].cells[q.c] !== 'p');
+    const p = host.player, l = this.end || fullOf(this.run, host.easy) < 1 ? undefined : linesOf(this.run).find((q) => q.n > 1 && (q.top + 1 === mine || q.top === mine) && this.row.floors[mine - 1].up === RISE.high && this.row.floors[mine - 1].cells[q.c] !== 'p' && (this.row.floors[mine - 1].cells[q.c] !== 'f' || openAt(this.run, mine, q.c)));
     if (!l || this.gave.has(mine) || this.cat.phase === 'stuck' || this.cat.phase === 'comes') { if (this.gifts && !this.gifts.at.some((q) => q.had)) this.gifts = null; }
     else if (!this.gifts || this.gifts.c !== l.c || this.gifts.roof !== mine) {
       const foot = this.ys[l.top - 2] - RISE.low, head = this.ys[mine] + RISE.thick + GIFT.roof, n = GIFT.n;
@@ -215,7 +238,7 @@ export class RisePiece implements StagePiece {
     this.blown = full ? this.blown + dt : 0;
     const f = this.at, c = this.run.holes[f] ?? -1, here = p.grounded && Math.abs(p.y - this.ys[f]) < 4 && p.x > this.row.x && p.x < this.row.x + this.mids[0].length * RISE.w;
     const [w0, w1] = f > 0 && c >= 0 ? warmed(this.row, f, c, RISE.warm + RISE.spreads * this.blown) : [0, 0];
-    this.hot = here && full && f > 0 && c >= 0 && p.x > w0 && p.x < w1;
+    this.hot = here && full && f > 0 && c >= 0 && c !== this.run.cold && p.x > w0 && p.x < w1;
     const ev = stepHeat(this.heat, dt, { hot: this.hot, cool: p.grounded && !this.hot, runs: Math.abs(p.vx) > HEAT.runs }, host.easy);
     if (ev === 'cooled') sound.playHiss(1);
     if (ev === 'sits') { p.vx = 0; sound.playLand(0.5); this.say(host, 'sits', f, c); }
@@ -228,13 +251,30 @@ export class RisePiece implements StagePiece {
   /** how far out the floor is hot round its hole now (px), 0: not */
   private get reach() { return this.blown > 0 ? RISE.warm + RISE.spreads * this.blown : 0; }
 
+  private pops(host: PieceHost, f: number) { this.say(host, 'pop', f, this.cat.c); sound.playBounce(); host.shake(0.3); host.moment?.(RISE_MOMENTS.pop); }
   /** THE CORK: he comes up the first line under his roof, sticks, and pops */
   private cork(dt: number, host: PieceHost) {
-    const q = this.cat, f = this.row.cats?.[this.nth], p = host.player;
+    const q = this.cat, p = host.player;
+    // (long after the last one he stopped, he sits further up, and waits for him: out of the picture he goes there)
+    if (this.row.friend && this.row.cats?.length && this.nth === this.row.cats.length - 1 && q.phase === 'sits' && this.at > this.row.cats[this.nth] + 3 && this.at < sectionOf(this.row, this.row.friend.f).base) { this.nth++; this.befriend(); }
+    const f = this.catOn;
     q.t += dt;
     // (he sits where he came down, till the next line of his)
     if (f === undefined) return;
     const Y = this.ys[f], under = this.ys[f - 1];
+    if (q.phase === 'friend' || q.phase === 'lid') {
+      // (his floor opens under him: he shuffles to its edge and looks in; he was a lid on it, and shut Pokey in up there. A whole line blows: in he hops, glad, and it takes him)
+      const n = this.mids[0].length, open = this.run.holes[f] === q.c, line = open && this.run.holes[f - 1] === q.c && fullOf(this.run, host.easy) >= 1, m = this.midX(q.c), to = open && !line ? m + (q.c < n / 2 ? 108 : -108) : m;
+      q.x += (to - q.x) * Math.min(1, dt * 7); q.y = Y - Math.min(24, Math.abs(to - q.x) * 0.5);
+      if (!line) { q.phase = 'friend'; q.t = 0; return; }
+      if (q.phase === 'friend') { if (Math.abs(q.x - m) > 14) return; q.phase = 'lid'; q.t = 0; sound.playLand(0.4); }
+      q.y = Y + 26;
+      if (q.t < 0.7) return;
+      Object.assign(q, { phase: 'flies', t: 0, vy: -RISE.pops });
+      this.pops(host, f);
+      if (p.grounded && Math.abs(p.y - Y) < 4 && Math.abs(p.x - q.x) < RISE.hole / 2) host.toss?.(RISE.pops);
+      return;
+    }
     if (q.phase === 'sits' && q.t > 0.5 && this.row.cats?.[this.nth + 1] !== undefined && this.at > f) { this.nth++; q.phase = 'waits'; return; }
     if (q.phase === 'none' || q.phase === 'waits') {
       const l = linesOf(this.run).find((k) => k.top === f && k.n > 1);
@@ -258,14 +298,14 @@ export class RisePiece implements StagePiece {
       const on = p.grounded && Math.abs(p.y - Y) < 4 && Math.abs(p.x - q.x) < RISE.hole / 2;
       if (q.t < (on ? Math.min(RISE.sticks, 1.2) : RISE.sticks)) return;
       Object.assign(q, { phase: 'flies', t: 0, vy: -RISE.pops });
-      this.say(host, 'pop', f, q.c); sound.playBounce(); host.shake(0.3); host.moment?.(RISE_MOMENTS.pop);
+      this.pops(host, f);
       this.run.since = Math.max(this.run.since, RISE.fill);
       if (on) host.toss?.(RISE.pops);
       return;
     }
     // (up, through the roof if it is thin there, or bonk; then down beside the hole, and he sits, crosser)
     const roof = this.ys[f + 1], n = this.mids[0].length, to = this.midX(q.c < n - 1 ? q.c + 1 : q.c - 1);
-    if (q.vy < 0 && q.y > roof && q.y + q.vy * dt <= roof + 60) { if (openAt(this.run, f + 1, q.c) || breaks(this.row, f + 1, q.c, true)) { if (!openAt(this.run, f + 1, q.c)) this.open(host, f + 1, q.c); q.vy = -620; q.over = true; } else { this.bump.set(`${f + 1}:${q.c}`, 0.01); sound.playKnock(); host.shake(0.2); q.vy = 60; q.over = false; } }
+    if (q.vy < 0 && q.y > roof && q.y + q.vy * dt <= roof + 60) { if (openAt(this.run, f + 1, q.c) || breaks(this.row, f + 1, q.c, true) || this.row.floors[f].cells[q.c] === 'f') { if (!openAt(this.run, f + 1, q.c)) this.open(host, f + 1, q.c); q.vy = -620; q.over = true; } else { this.bump.set(`${f + 1}:${q.c}`, 0.01); sound.playKnock(); host.shake(0.2); q.vy = 60; q.over = false; } }
     q.vy += 1900 * dt; q.y += q.vy * dt;
     const land = q.over ? roof : Y;
     if (q.over ? q.y < roof : q.vy > 0) q.x += Math.sign(to - q.x) * Math.min(Math.abs(to - q.x), 300 * dt);
@@ -326,7 +366,7 @@ export class RisePiece implements StagePiece {
     // (his first of all: he stands and looks after it)
     if (!this.first) this.first = { t: 0, x, y, at: x, floor: this.ys[0] }; else this.puffs.push({ x, y, t: 0 });
     const { roof } = sectionOf(this.row, Math.min(this.at, this.row.floors.length - 1)), hid = hiddenIn(this.row, roof);
-    if (hid >= 0 && f < roof && (!this.ask || this.ask.t > ASK.lands + ASK.again)) this.ask = { t: 0, c: hid, roof, f: -1 };
+    if (hid >= 0 && f < roof && !this.ask && !(this.run.holes[roof - 1] === hid && this.run.holes[roof - 2] === hid)) this.ask = { t: 0, c: hid, roof, f: -1 };
     sound.playKnock(); sound.playCrumble(); host.shake(0.12); host.moment?.(RISE_MOMENTS.hole);
     this.place();
   }
@@ -369,10 +409,12 @@ if (this.thrown) {
       } else if (c >= 0) {
         if (this.row.floors[f - 1].cells[c] === 'k' && !this.end && this.thrown) { this.hung = 9; this.end = { c, t: 0, phase: 'crack' }; this.say(host, 'crack', f, c); sound.playRockWarn(); host.shake(0.25); host.moment?.(RISE_MOMENTS.crack); }
         // (from under it, the cork: up he goes)
-        if (this.corked(f, c)) this.cat.t = RISE.sticks;
+        if (this.corked(f, c) && this.cat.phase === 'stuck') this.cat.t = RISE.sticks;
         // (held against it by the heat, he knocks once, not each step)
         // (thrown at plain rock where another place is thin: that one lets go a few crumbs)
         if (host.t - this.knockedAt > 0.4 && this.row.floors[f - 1].up >= RISE.high && hiddenIn(this.row, f) >= 0) this.crumbs(f, hiddenIn(this.row, f));
+        // (solid rock: that line has no more for him)
+        if (this.thrown && this.row.floors[f - 1].cells[c] === 'p' && this.run.cold !== c) { this.run.cold = c; sound.playHiss(1); }
         if (host.t - this.knockedAt > 0.4) { this.say(host, 'bump', f, c); this.bump.set(`${f}:${c}`, 0.01); sound.playKnock(); }
         this.knockedAt = host.t;
       }
@@ -386,9 +428,9 @@ if (this.thrown) {
     const v = host.view, p = host.player, q = this.cat;
     if (layer === 'world') {
       drawBack(ctx, this.row, this.ys); { const { base, roof } = sectionOf(this.row, Math.min(this.at, this.row.floors.length - 1)); drawDay(ctx, this.row, this.ys, this.run, base, roof, host.t); } drawSmoke(ctx, this.smokes, host.t);
-      drawHeat(ctx, this.row, this.ys, this.run, host.easy, host.t, q.phase === 'stuck' || q.phase === 'comes' ? q.phase : null);
+      drawHeat(ctx, this.row, this.ys, this.run, host.easy, host.t, q.phase === 'stuck' || q.phase === 'comes' ? q.phase : q.phase === 'lid' ? 'stuck' : null);
       if (this.gifts) for (const [k, g] of this.gifts.at.entries()) if (!g.had) drawCollectible(ctx, Object.assign(this.petal, { id: 900 + k, type: 'flower', botanicalVariant: 'hibiscus', x: this.midX(this.gifts.c) + 16 * Math.sin(host.t * 2.4 + k * 1.1), y: g.y + 5 * Math.sin(host.t * 5 + k), collected: false }), host.t, this.place9.worldIndex, this.place9.miniIndex);
-      drawWalls(ctx, this.row, this.ys, WALL_W, host.t); drawCrusts(ctx, this.row, this.ys, this.run, this.bump, v.y, v.y + v.h); drawPuffs(ctx, this.puffs); drawGlow(ctx, this.row, this.ys, this.run, this.reach, host.t);
+      drawWalls(ctx, this.row, this.ys, WALL_W, host.t); drawCrusts(ctx, this.row, this.ys, this.run, this.bump, v.y, v.y + v.h); if (this.row.heals !== undefined) drawGrown(ctx, this.row, this.ys, this.run, host.easy, this.tread / HEAL.bears, this.at, host.t); drawPuffs(ctx, this.puffs); drawGlow(ctx, this.row, this.ys, this.run, this.reach, host.t);
       drawThick(ctx, this.row, this.ys, this.end, p, host.t);
       if (this.end?.phase === 'gone') drawPlume(ctx, this.midX(this.end.c), this.ys[this.ys.length - 1], q.phase === 'waves' ? q.t : -1, Math.sign(p.x - this.midX(this.end.c)) || 1, host.t);
       drawCat(ctx, q, RISE.sticks, host.t);
