@@ -15,7 +15,7 @@ import { heroStill } from '../heroSprite.ts';
 import { dayBox, drawDay } from '../bentDayLook.ts';
 import { BENT, BREATH, COUGH, CROWN, OLD, PINNED, ROUGH, ROUGH_ROUND, ROW, ROW_ROUND, BREATH_ROUND, bendFor, breathAt, kindAt, roughAt, rowAt, landsAt, pullOf, PullThumb, throwOf, tipAt, withBreath, type Bend, type BentTreeRow } from '../bentTree.ts';
 
-const NEAR = 26, /** a miss is looked at this long (s) */ LOOK = 0.45, /** he is lost this far under his tree (px) */ UNDER = 250;
+const NEAR = 26, /** a miss is looked at this long (s) */ LOOK = 0.45, /** and he is gone in the mist after this */ SUNK = 0.12, /** he is lost this far under his tree (px) */ UNDER = 250;
 /** the hop to the tree (s, px); the one of smoke: after so many misses, its flight again every so often (s) */
 const HOP = { s: 0.32, up: 46 } as const, SMOKE = { after: 3, every: 2.2, /** his pull goes back this long, and is held at the least so long (s) */ pulls: 0.7, holds: 0.5 } as const;
 /** the look over the day: this long, and how fast it comes and goes (s, 1/s) */
@@ -23,7 +23,7 @@ const GAZE = { s: 3.4, rate: 2.6 } as const;
 /** sideways: the picture never opens wider than this for a throw (times the usual) */
 const NEAR_VIEW = 1.345;
 /** a throw takes him up 300 to 500 px in under a second: the picture may go this far with him in a frame (px; half his own speed as he leaves the tree) */
-const RISE = 20;
+const RISE = 20, /** and back up to his tree after a fall */ BACK = 38;
 const UPRIGHT: Bend = { k: 0, side: 1 };
 export interface Shot extends Bend { tree: number; /** where he came down, off the tree's foot */ x: number; y: number; fell: boolean; /** a tree's leaves took him: the fine shot */ caught?: true; t: number }
 export class BentTreePiece implements StagePiece {
@@ -158,7 +158,7 @@ export class BentTreePiece implements StagePiece {
     const r = this.sure(host) ?? this.at!, n = this.next(r), p = host.player;
     if (!n) return;
     if (r.day && this.state === 'on' && this.gaze < GAZE.s) { const d = dayBox(host.view.h > host.view.w); host.frame({ x0: r.x + d.x0, x1: r.x + d.x1, y0: r.floor + d.y0, y1: r.floor + d.y1, wide: 2.1, rate: 3 }); return; }
-    const near = { step: RISE, ...(r.day ? { rate: 4 } : {}) }; // (back from the look over the day before he can have pulled)
+    const near = { step: this.state === 'flies' ? RISE : BACK, ...(r.day ? { rate: 4 } : {}) }; // (back from the look over the day before he can have pulled)
     // (the leaves he aims at are in it too, whole: of the farthest ones, sideways, as much as leaves him his 45 px)
     const q = r.mouth || r.land || r.goal ? null : this.rows[this.rows.indexOf(r) + 1], y0 = Math.min(r.floor - 270, n.y - (q ? BENT.tall + (q.old ? 72 : 50) : r.mouth ? 170 : 110));
     const on = n.x > r.x, end = 62;
@@ -166,7 +166,7 @@ export class BentTreePiece implements StagePiece {
     // (sideways the picture stands close, and still: his tree's foot at its very edge, the next one's leaves at the other: he is 45 px there, never less)
     // (no wider than that takes: frame() would leave room for the hearts' band over it as well)
     const wide = Math.max(1, Math.min(NEAR_VIEW, Math.max((r.floor + 2 - y0) / (WORLD_VIEW_H * 0.995), ((x1 - x0 + 40) * host.view.h) / host.view.w / WORLD_VIEW_H)));
-    if (host.view.w > host.view.h) { host.frame({ x0, x1, y0, y1: Math.max(r.floor + 2, this.state === 'flies' || this.state === 'lost' ? Math.min(p.y, r.floor + UNDER - 30) + 40 : -Infinity), foot: 0.995, still: 'both', wide, ...near }); return; }
+    if (host.view.w > host.view.h) { host.frame({ x0, x1, y0, y1: Math.max(r.floor + 2, this.state === 'flies' || (this.state === 'lost' && this.t < SUNK) ? Math.min(p.y, r.floor + UNDER - 30) + 40 : -Infinity), foot: 0.995, still: 'both', wide, ...near }); return; }
     host.frame({ x0, x1, y0: Math.min(y0, this.state === 'flies' ? p.y - 110 : Infinity), y1: r.floor + 2, ...near });
   }
 
@@ -316,7 +316,9 @@ export class BentTreePiece implements StagePiece {
       return;
     }
     // (he fell: nothing goes dark. The place he went down in is looked at for a moment, and he is on the tree again)
-    if (this.state === 'lost') { Object.assign(p, { vx: 0, vy: 0, y: r.floor + UNDER + 60 }); if (this.t >= LOOK) { this.miss(); this.fallen(host); } return; }
+    if (this.state === 'lost') { // (the mist has him; and while the place is still looked at the picture starts back up, so the next leaves are in it when he may pull again)
+      const u = Math.max(0, Math.min(1, (this.t - SUNK) / (LOOK - SUNK)));
+      Object.assign(p, { vx: 0, vy: 0, y: r.floor + (UNDER + 60) * (1 - u) - (BENT.tall - 60) * u }); if (this.t >= LOOK) { this.miss(); this.fallen(host); } return; }
     // (he flies: the throw is the tree's to the end, nobody steers it and no breath moves it)
     if (this.t > 2 * dt && p.grounded) { this.down(host, false); return; }
     if (p.y > r.floor + UNDER) { this.down(host, true); return; }
@@ -389,6 +391,7 @@ export class BentTreePiece implements StagePiece {
     if ((this.state === 'done' || this.state === 'inside') && this.at?.mouth) return true;
     // (on the chair: crouched, the nearest of his painted poses to sitting; his own picture comes with the paint)
     if (this.state === 'sits' && this.t >= 0.5) { ctx.save(); ctx.translate(host.player.x, host.player.y); const drawn = heroStill(ctx, 'duck', false); ctx.restore(); return drawn; }
+    if (this.state === 'lost' && this.t > SUNK) return true;
     if (this.state !== 'cough') return false;
     const p = host.player, t = this.t, blink = (t * 1.7) % 1 < 0.12 ? 0.12 : 1, eyes = (big: number) => { ctx.fillStyle = '#ffffff'; for (const d of [-1, 1]) { ctx.beginPath(); ctx.ellipse(d * 9, 0, 6 * big, 7 * big * blink, 0, 0, 7); ctx.fill(); } ctx.fillStyle = '#26262b'; for (const d of [-1, 1]) { ctx.beginPath(); ctx.arc(d * 9 - 1, 0, 2.6 * blink, 0, 7); ctx.fill(); } };
     ctx.save(); ctx.translate(p.x, p.y - 44);
