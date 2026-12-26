@@ -4,7 +4,7 @@ import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chairToy } from './direct/chairsToy.ts';
-import { behindLayout, behindRoute, S98, THREAD98_TOY, type Way98 } from './direct/behindHarness.ts';
+import { behindLayout, behindPaintLayout, behindRoute, S98, THREAD98_TOY, type Way98 } from './direct/behindHarness.ts';
 import { by } from './direct/level98.ts';
 import { BEHIND, behindFaults } from './behindHim.ts';
 import type { RealPlay } from './realPlay.ts';
@@ -249,6 +249,11 @@ test('HOLDING HELPS, once before the end: at the gate over the last seesaw it is
   const free = secs(false), held = secs(true);
   assert.ok(free >= 0 && free < 0.8, `without: ${free.toFixed(2)} s`);
   assert.ok(held > free + 0.3, `with it: ${held.toFixed(2)} s`);
+});
+
+test('PAINTED OVER NOTHING: in paint the tower is laid over the picture, so petals and finds are drawn after it (12-26: nobody could see them)', () => {
+  const over = (lay: typeof behindLayout) => (chairToy(THREAD98_TOY, (s) => lay(s, 'whole'), 'normal').e as unknown as { pieces: Array<{ kind: string; paintsOver?: string }> }).pieces.find((k) => k.kind === 'behindHim')!.paintsOver;
+  assert.equal(over(behindPaintLayout), 'world'); assert.equal(over(behindLayout), undefined);
 });
 
 test('HE CATCHES HIS BREATH: up every vine, thrown or carried up, he stands where he comes out as long as he likes; nothing comes before he has come by the knot', () => {
