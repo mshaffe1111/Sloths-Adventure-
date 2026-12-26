@@ -10,7 +10,7 @@ import { LEVEL_81 } from './level81.ts';
 
 // (8-3's import, ENG-W5E)
 
-// (8-4's import, DIRECT-68)
+import { LEVEL_84 } from './level84.ts';
 
 // (8-5's import, ENG-W5F)
 
@@ -31,7 +31,7 @@ export const WORLD_8: readonly DirectLevel[] = [
 
   // (8-3: LEVEL_83, here)
 
-  // (8-4: LEVEL_84, here)
+  LEVEL_84,
 
   // (8-5: LEVEL_85, here)
 

@@ -78,7 +78,7 @@ export type Mutator =
   | { kind: 'chase'; reach: 'same'; speed: number } // 1-8's collapse behind him (chase.ts)
   | { kind: 'rising'; reach: 'same'; clock: ClockId } // 6-8's tide (risingTide.ts); a shrinking safe zone
   | { kind: 'auto-scroll'; reach: 'same'; speed: number; edge: 'push' | 'setback' } // planned
-  | { kind: 'meter'; reach: 'same'; drainS: number; refill: 'spots'; empty: 'slow' } // 8-4's jar (lantern.ts); warmth
+  | { kind: 'meter'; reach: 'same'; drainS: number; refill: 'spots'; empty: 'slow' } // a light he carries; warmth
   | { kind: 'watchers'; reach: 'same' } // stealth: cover in bushes hides him (engine.ts:1500)
   | { kind: 'camouflage'; reach: 'same'; stillS: number } // planned: still or slow hides him anywhere
   | { kind: 'tether'; reach: 'changes'; lengthPx: number; breaks: readonly ('thorn' | 'hazard' | 'fall')[] } // planned (R-165.110)

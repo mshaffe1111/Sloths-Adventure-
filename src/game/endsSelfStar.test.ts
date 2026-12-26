@@ -17,3 +17,7 @@ function end(id: string, hearts?: number, star = true): number {
 test('there are such levels, 7-8 among them', () => { assert.ok(own.includes('7-8')); });
 for (const id of own) test(`${id}: three stars with every heart kept, and not with half of them gone`, () => { assert.equal(end(id), 3); assert.ok(end(id, 2) < 3); });
 test('8-7 asks something for its star: every heart kept is not enough', () => { assert.equal(end('8-7', undefined, false), 2); assert.equal(end('8-7'), 3); });
+for (const id of own) test(`${id}: and where its third star is for a thing he does (StagePiece.star), not without it`, (t) => {
+  if (!(new RealPlay(id, 1).e as unknown as Inside).pieces.some((k) => k.star !== undefined)) return t.diagnostic('it is for hearts alone');
+  assert.equal(end(id, undefined, false), 2);
+});
