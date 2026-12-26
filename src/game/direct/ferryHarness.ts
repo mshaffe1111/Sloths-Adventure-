@@ -1,21 +1,30 @@
 /**
- * THE FERRY, its three rounds, each alone, a gray toy (2-10, Crocus Rex; reference/design/v2/bosses-1-2.md; DIRECT-64; ferry.ts, pieces/ferryPiece.ts, direct/lay.ts Beat.ferry): `?fixture=ferry`, DEV only; in no
- * world's list. A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its id. A bank, his tail on it like a ramp, his back, his teeth; and water.
+ * THE FERRY, a gray toy (2-10, Crocus Rex; reference/design/v2/bosses-1-2.md; DIRECT-64; ferry.ts, pieces/ferryPiece.ts, direct/lay.ts Beat.ferry) on the guardians' frame (guardian.ts): `?fixture=ferry`, DEV only; in no
+ * world's list. A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its id. A bank, his tail on it like a ramp, his back, his teeth; and water. His words are here.
  */
 import type { DirectLayout, Setting } from './lay.ts';
-import { FERRY, type FerryRound, type FerryRow } from '../ferry.ts';
+import type { GuardianRow } from '../guardian.ts';
+import { FERRY, type FerryRow } from '../ferry.ts';
 
 export const FERRY_TOY = '2-70';
 export const FERRY_WORDS = { name: 'The Ferry', description: 'He cannot bite his own back.' } as const;
-const GROUND = 1200, X = 1120;
-export const FERRY_LAID: FerryRow = { x: X, y: GROUND - 40, bank: GROUND, water: GROUND + 60, round: 1 };
-/** rounds two and three are out on the river: no bank, the tail in the water. Over the tail end of round two a liana */
-const RIVER = { x: 2600, y: GROUND - 40, bank: GROUND + 22, water: GROUND + 60 }, VINE = { s: -120, up: 225 };
-export const FERRY_ROWS: Readonly<Record<FerryRound, FerryRow>> = { 1: FERRY_LAID, 2: { ...RIVER, round: 2, vine: VINE }, 3: { ...RIVER, round: 3 } };
-export function ferryLayout(round: FerryRound = 1): DirectLayout {
-  const row = FERRY_ROWS[round], width = row.x + 900; return {
+const GROUND = 1200, X = 1120, Y = GROUND - 40, ON = { start: X - 60, floor: Y, comes: 'stays' } as const;
+export const FERRY_GUARDIAN: GuardianRow = {
+  cast: 'ferryman', name: 'Crocus Rex', won: 'UPSIDE DOWN', need: 3, easyNeed: 2, seam: { secs: 2.4 },
+  rounds: [{ start: 380, floor: GROUND }, ON, ON],
+  words: [
+    { when: 'opens', round: 0, who: 'Dot', text: "Get on his back! He can't bite there!" }, { when: 'free', round: 0, text: 'Ptoo! All fur.' }, { when: 'help', round: 0, who: 'Dot', text: 'When he tips, run up to his tail!' }, { when: 'won', round: 0, text: 'Hmpf. Then we go where it is deep.' },
+    { when: 'opens', round: 1, text: 'Come closer. I can hardly see you.' }, { when: 'free', round: 1, text: 'Ptoo! Still fur.' }, { when: 'help', round: 1, who: 'Dot', text: 'Let him see you close. Then run to his tail!' }, { when: 'won', round: 1, text: 'My jaw is tired. Is that the village?' },
+    { when: 'opens', round: 2, who: 'Dot', text: "They're coming along! Keep him level!" }, { when: 'help', round: 2, who: 'Dot', text: 'They all go one way? You go the other!' },
+    { when: 'given', text: 'Oh, hold on tight, then.' }, { when: 'end', at: 2, text: 'Upside down!' },
+  ],
+  end: { moments: [[0.3, 'off'], [1.5, 'rolls']], lasts: 5 },
+};
+/** the liana hangs over the tail's end of the back */
+export const FERRY_LAID: FerryRow = { x: X, y: Y, bank: GROUND, water: GROUND + 60, vine: { s: -120, up: 225 }, guardian: FERRY_GUARDIAN };
+export function ferryLayout(_s?: Setting): DirectLayout {
+  const row = FERRY_LAID, width = row.x + 900; return {
     width, height: GROUND + 500, spawn: { x: 380, floor: GROUND }, exit: { x: 200, floor: GROUND }, endsSelf: true, gray: true,
-    beats: [{ name: 'his back', x0: 0, x1: width, floors: [{ x0: 0, x1: X + FERRY.bank, y: GROUND, style: 'moss_stone' }], ferry: row, ...(row.vine ? { lianas: [{ x: row.x + row.vine.s, top: row.y - row.vine.up - 330, bottom: row.y - row.vine.up, free: true }] } : {}) }],
+    beats: [{ name: 'his back', x0: 0, x1: width, floors: [{ x0: 0, x1: X + FERRY.bank, y: GROUND, style: 'moss_stone' }], ferry: row, lianas: [{ x: row.x + row.vine.s, top: row.y - row.vine.up - 330, bottom: row.y - row.vine.up, free: true }] }],
   };
 }
-export const ferryToyLayout = (_s: Setting): DirectLayout => ferryLayout();

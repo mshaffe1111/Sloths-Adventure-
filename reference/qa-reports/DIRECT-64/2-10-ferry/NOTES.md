@@ -1,5 +1,7 @@
 # 2-10 THE FERRY, three rounds in gray (DIRECT-64)
 
+**Older than TURNOVER.md: read that first. The numbers, hearts and Easy rules here are from before the guardians' frame.**
+
 Written 3:40 PM ET, 12-26. `python3 tools/testlink/build.py --toy w210`; the three rounds are in the menu, top left. The rule: `src/game/ferry.ts`; carried and drawn by `src/game/pieces/ferryPiece.ts`; its test `src/game/ferry.test.ts` (12). It stands on 8-4's tree 6cb07219fed84f71f11bcb1151d0fd95dd357d01. Only the rules: how the rounds follow each other, the hearts on the screen and the end come from ENG-W6HERD's frame.
 
 **In one line: uphill is safe, in every round.** In round one against him, in round two for the great throw, in round three to hold him level.

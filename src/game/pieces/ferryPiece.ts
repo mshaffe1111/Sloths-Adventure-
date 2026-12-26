@@ -1,31 +1,92 @@
 /**
- * pieces/ferryPiece — THE FERRY (ferry.ts has the rule; direct/lay.ts Beat.ferry lays it; 2-10 in gray, its three rounds; DIRECT-64): the back he runs on is ONE floor, put at every step where the back is
- * under him; his feet slip on it as the rule says; the bite, the dunk, the tail's push and the slam of his chin throw him; the three from the village stand on it too. Drawn in gray: a crocodile of plain shapes, whole and turned about his middle, his tail up the bank.
+ * pieces/ferryPiece — THE FERRY (ferry.ts has the rule; the guardians' frame, guardian.ts, has the rounds, hearts, words and end; direct/lay.ts Beat.ferry lays it; 2-10 in gray; DIRECT-64). The frame's own piece, with a
+ * back under it: ONE floor, put at every step where the back is under him; his feet slip on it as the rule says; the bite, the dunk, the tail's push and the slam of his chin throw him; the three from the village
+ * stand on it too. BETWEEN THE ROUNDS HE SWIMS: the bank goes away behind them, the liana on its bough comes by, and goes. Drawn in gray: a crocodile of plain shapes, whole and turned about his middle, his tail up the bank.
  */
-import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+import type { FocusBox, PieceHost, PieceKind, PieceLayer } from '../stagePiece.types.ts';
+import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Platform, Vine } from '../types.ts';
 import { vineAngle } from '../physics.ts';
-import { Ferry, FERRY, type FerryEvent, type FerryRow, type Guest } from '../ferry.ts';
+import { GUARDIANS, type Guardian, type GuardDoes, type GuardHim, type GuardianCast, type GuardRound, type GuardTell } from '../guardian.ts';
+import { Ferry, FERRY, type FerryEvent, type FerryRound, type FerryRow, type Guest } from '../ferry.ts';
+import { GuardianPiece } from './guardianPiece.ts';
 import { sound } from '../audio.ts';
 
 export interface FerryLaid { row: FerryRow; /** the floor's id */ id: number }
+/** THE RIVER GOES BY between two rounds: so far (px), so fast (px/s), and so it sets off (px/s²) */
+export const GOES = { by: 1400, fast: 640, sets: 700, /** he hangs on the liana so long, and is let down: caught, and as the round is over (s) */ hangs: 1.8, over: 0.7 } as const;
+/** A ROUND FOR THE FRAME: the back's own rule. What happened to it, the piece says (`tells`); what it costs, the frame */
+export class FerryRule implements GuardRound {
+  f: Ferry; /** got, and misses at x, since the last step */ private got = 0; private bad: number[] = []; hangs = false;
+  constructor(readonly row: FerryRow, readonly n: FerryRound, readonly easy: boolean, readonly need: number) { this.f = new Ferry(row, n, easy, need); }
+  tells(e: FerryEvent | 'splash') {
+    if ((e === 'won' && this.n === 1 && this.f.dir > 0) || e === 'caught' || e === 'part') this.got++; const x = this.row.x + FERRY.tip; if (e === 'bite' || e === 'splash') this.bad.push(x);
+    // (a wet seat and who fell in cost nothing: they are no miss. On Easy nothing does, and there they count, so that who gets nowhere is given it)
+    else if (this.easy && (e === 'dunk' || e === 'oh')) this.bad.push(this.row.x + FERRY.rest);
+  }
+  step(_dt: number, _him: GuardHim, tell: GuardTell) { for (; this.got > 0; this.got--) tell.got(); for (const x of this.bad.splice(0)) tell.missed(x); }
+  again() { this.f = new Ferry(this.row, this.n, this.easy, this.need); this.got = 0; this.bad = []; }
+  given() { this.f.give(); }
+  get glows() { const f = this.f; return f.mode === 'air' || (f.mode === 'slam' && f.up > 0) ? 1 : 0; }
+}
+const of = (g: Guardian): Ferry => (g.round as FerryRule).f;
+/** the way to s, for who knows it */
+const to = (s: number, at: number): GuardDoes => (Math.abs(s - at) < 14 ? {} : { goes: s < at ? 1 : -1 });
+export const FERRYMAN: GuardianCast = {
+  rounds: (row, easy) => { throw new Error(`${row.name}, ${easy ? 'easy' : 'normal'}: his rounds need his back (FerryPiece)`); },
+  draw() { /* the piece draws him, for he is its floor */ },
+  mouth(g) {
+    const f = of(g), R = f.row, F = FERRY, rolled = g.i === 2 && (g.part === 'end' || g.part === 'over') && g.t > 1.9, x = R.x + F.neck + (f.turned ? 20 : 60), y = R.y + F.neck * Math.sin(f.angle) - (rolled ? 100 : 84);
+    return { x, y, head: { x0: R.x + F.neck - 50, x1: R.x + F.tip, y: y + 50 } };
+  },
+  // THE TEETH ARE ALWAYS IN THE PICTURE: from him to the jaws' tip; and the liana, when he may be thrown to it
+  look(g, p, view): FocusBox | null {
+    const f = of(g), R = f.row, F = FERRY, two = g.i === 1; if (p.x < R.x + F.bank - 330) return null;
+    const flies = two && ((g.round as FerryRule).hangs || p.y < R.y - 150), high = two ? (flies ? Math.min(R.y - 190, p.y - 110) : R.y - R.vine.up - 10) : R.y - 190;
+    return { x0: Math.min(p.x - 40, R.x + F.root - 20), x1: R.x + F.tip, y0: high, wide: view.h > view.w ? 1.5 : 1.2, y1: flies ? R.y + 60 : R.water + (two ? 24 : 50), rate: 2.6 };
+  },
+  hears(e, host, g) { if (e.what === 'got') sound.playRoadStep([0, 4, 7][Math.min(2, g.have - 1)] ?? 0); else if (e.what === 'won') sound.playRoadStep(12); else if (e.what === 'moment' && e.name === 'rolls') { sound.playSplash(); host.shake(0.3); } },
+  knows(g, him): GuardDoes {
+    const r = g.round as FerryRule, f = r.f, s = f.s(him.x); if (g.part !== 'plays') return { off: true }; if (r.hangs) return {}; if (s < FERRY.rest - 20) return { goes: 1 };
+    if (r.n === 3) { const w = f.guests.reduce((q, z) => q + (z.swims > 0 ? 0 : FERRY.each * z.s), 0); return to(s, Math.max(-185, Math.min(160, -w))); }
+    if (f.mode === 'tip') return f.dir > 0 ? to(s, -170) : to(s, 150); if (r.n === 1) return to(s, -10);
+    return f.mode === 'gape' ? to(s, f.t < (f.easy ? 0.7 : 0.45) ? 120 : -150) : f.mode === 'slam' ? {} : to(s, 60);
+  },
+};
+GUARDIANS.ferryman = FERRYMAN;
 type C = CanvasRenderingContext2D;
-export class FerryPiece implements StagePiece {
-  readonly kind = 'ferry'; readonly layers: readonly PieceLayer[] = ['world', 'front']; readonly neverOnEasy = true as const; readonly helps = true as const;
-  readonly f: Ferry; readonly log: Array<{ t: number; what: FerryEvent | 'splash'; s: number; a: number }> = [];
-  private hurt: PieceHurt | null = null; private toss: { in: number; up: number; vx: number } | null = null; /** thrown, he flies where he was thrown: a thumb held towards the teeth flew him straight back into them */ private flies: { vx: number; t: number } | null = null; private push = 0; private was = NaN; /** how far the tail stands up, 0 to 1 */ private stood = 0; private inside = false; /** how far his head is turned back, 0 to 1 */ private face = 0; /** water flung up, 1 to 0 */ private drops = 0; private over = false; private shown = false; private shake = 0;
-  constructor(readonly laid: FerryLaid, easy: boolean, private readonly liana?: Vine) { this.f = new Ferry(laid.row, easy); }
+export class FerryPiece extends GuardianPiece {
+  readonly helps = true as const;
+  readonly said: Array<{ t: number; round: number; what: FerryEvent | 'splash'; s: number; a: number }> = [];
+  private toss: { in: number; up: number; vx: number } | null = null; /** thrown, he flies where he was thrown: a thumb held towards the teeth flew him straight back into them */ private flies: { vx: number; t: number } | null = null; private push = 0; private was = NaN; /** how far the tail stands up, 0 to 1 */ private stood = 0; private inside = false; /** how far his head is turned back, 0 to 1 */ private face = 0; /** water flung up, 1 to 0 */ private drops = 0; private shown = false; private shake = 0;
+  private thumb = { way: 0 as -1 | 0 | 1, for: 0 }; private hung = 0; /** the river runs past him (px) */ private ran = 0; /** how far he has swum from the bank (px), and how fast he goes */ private gone = 0; private speed = 0; private seen: Ferry; private readonly bank: Platform | undefined; private readonly bankX: number; private readonly vineX: number; private fetched = false;
+  constructor(readonly laid: FerryLaid, host: PieceHost, room: (r: NonNullable<GeneratedStage['room']>) => void, private readonly liana: Vine) {
+    const row = laid.row; GUARDIANS.ferryman = { ...FERRYMAN, rounds: (g, easy) => ([1, 2, 3] as const).map((n) => new FerryRule(row, n, easy, (easy ? g.easyNeed : undefined) ?? g.need)) };
+    super(row.guardian, host, room); this.seen = this.f; this.bank = host.platforms.find((q) => q.id !== laid.id && Math.abs(q.x + q.width - row.x - FERRY.bank) < 1); this.bankX = this.bank?.x ?? 0; this.vineX = liana.x; this.passes();
+  }
+  private get rule() { return this.g.round as FerryRule; }
+  get f(): Ferry { return this.rule.f; }
   private floor(host: PieceHost): Platform { return host.platforms.find((q) => q.id === this.laid.id)!; }
-  private thumb = { way: 0 as -1 | 0 | 1, for: 0 }; private met = false; private hung = 0; /** the river runs past him (px) */ private ran = 0;
+  /** the bank and the liana, where the river has them now */
+  private passes() { if (this.bank) this.bank.x = this.bankX - this.gone; this.liana.x = this.vineX + GOES.by - this.gone; }
+  /** the frame's step, and what it brought: the next round's back lies as this one's lay */
+  private frame(dt: number, host: PieceHost) {
+    super.step(dt, host); const f = this.f; if (f === this.seen) return;
+    if (f.round > this.seen.round) { f.angle = this.seen.angle; f.turn = this.seen.turn; } this.seen = f; this.fetched = false;
+  }
   step(dt: number, host: PieceHost): void {
-    const f = this.f, R = f.row, F = FERRY, p = host.player, fl = this.floor(host);
-    // (rounds two and three begin out on the river, on his back)
-    if (f.round > 1 && !this.met) { this.met = true; fl.y = f.surface(R.x - 60); host.setDown?.(R.x - 60, fl.y, 1); return; }
-    const on = host.standingOnId === fl.id && p.grounded, before = f.surface(p.x), lands = on && Number.isFinite(this.was) ? this.was : 0, hangs = p.isVineSwinging || p.climbing; this.was = on ? NaN : Math.max(0, p.vy);
+    const f = this.f, g = this.g, R = f.row, F = FERRY, p = host.player, fl = this.floor(host);
+    const on = host.standingOnId === fl.id && p.grounded, before = f.surface(p.x), lands = on && Number.isFinite(this.was) ? this.was : 0, hangs = p.isVineSwinging || p.climbing; this.was = on ? NaN : Math.max(0, p.vy); this.rule.hangs = hangs;
     const way = host.steer ?? 0; this.thumb = way === this.thumb.way ? { way, for: this.thumb.for + dt } : { way, for: 0 };
-    for (const e of f.step(dt, { x: p.x, on, lands, hangs, thumb: this.thumb })) this.does(e, host);
+    for (const e of f.step(dt, { x: p.x, on, lands, hangs, thumb: this.thumb })) { this.rule.tells(e); this.does2(e, host); }
+    // (out on the river nothing of it begins before the frame says so)
+    if (f.round > 1 && g.part === 'opens') f.t = 0;
     // (who only hangs there is let down again)
-    this.hung = hangs ? this.hung + dt : 0; if (this.hung > 5) { this.hung = 0; host.letGo(); }
+    this.hung = hangs ? this.hung + dt : 0; if (this.hung > (g.part === 'plays' ? GOES.hangs : GOES.over)) { this.hung = 0; host.letGo(); }
+    // HE SWIMS: from the bank to the liana, from the liana to the village
+    const goal = GOES.by * Math.min(2, g.i + (g.part === 'seam' && !hangs && (g.i > 0 || g.t > 0.6) ? 1 : 0)), left = goal - this.gone; if (left > 0) { this.speed = Math.min(GOES.fast, this.speed + GOES.sets * dt, Math.max(60, Math.sqrt(2 * GOES.sets * left))); const by = Math.min(left, this.speed * dt); this.gone += by; this.ran += by; this.passes(); } else this.speed = 0;
+    // (won, and he is not on the back: the tail throws him on to it, for the bank goes)
+    if (g.part === 'seam' && !this.fetched && f.s(p.x) < F.rest && p.grounded) { this.fetched = true; this.push = 1; sound.playWhoosh(); this.fling(F.spat, 1000, 0, f.s(p.x)); }
     if (on && f.slip) p.x += f.slip * dt;
     // (his tail stands up: who is on the back stays on it. And over the neck he goes only where the teeth are)
     this.stood += ((f.stands ? 1 : 0) - this.stood) * Math.min(1, dt * 9); const edge = R.x + F.rest, neck = R.x + F.teeth; if (!f.stands) this.inside = false; else if (p.x >= edge) this.inside = true; else if (this.inside) { p.x = edge; if (p.vx < 0) p.vx = 0; }
@@ -39,39 +100,42 @@ export class FerryPiece implements StagePiece {
     else if (this.flies) { if (hangs || (this.flies.t += dt) > 1.2 || (this.flies.t > 0.1 && p.grounded)) this.flies = null; else p.vx = this.flies.vx; }
     this.push = Math.max(0, this.push - dt * 1.6); this.shake = Math.max(0, this.shake - dt * 3); this.drops = Math.max(0, this.drops - dt * 1.5); if (f.round === 3) this.ran += dt * (f.mode === 'swims' && Math.abs(f.angle) < F.level && f.guests.length ? 150 : 20);
     // (past the jaws there is only water: back on the bank, or on his back)
-    if (!on && !hangs && p.y > Math.max(R.water, y) + 46 && p.x > R.x + F.bank) { sound.playSplash(); this.say('splash', host); if (!f.easy) this.hurt = { amount: 1, fromX: p.x, hold: true }; const back = f.round === 1 ? { x: R.x + F.bank - 60, y: R.bank } : { x: R.x - 60, y: f.surface(R.x - 60) }; host.setBack(back.x, back.y, 'loss'); }
-    // THE TEETH ARE ALWAYS IN THE PICTURE: from him to the jaws' tip; and the liana, when he may be thrown to it
-    const flies = !!R.vine && (hangs || p.y < R.y - 150), high = R.vine ? (flies ? Math.min(R.y - 190, p.y - 110) : R.y - R.vine.up - 10) : R.y - 190; if (p.x > R.x + F.bank - 330) host.frame({ x0: Math.min(p.x - 40, R.x + F.root - 20), x1: R.x + F.tip, y0: high, wide: host.view.h > host.view.w ? 1.5 : 1.2, y1: flies ? R.y + 60 : R.water + (R.vine ? 24 : 50), rate: 2.6 });
+    if (!on && !hangs && p.y > Math.max(R.water, y) + 46 && p.x > R.x + F.bank - this.gone) { sound.playSplash(); this.say('splash', host); this.rule.tells('splash'); const back = this.gone < 1 ? { x: R.x + F.bank - 60, y: R.bank } : { x: R.x - 60, y: f.surface(R.x - 60) }; host.setBack(back.x, back.y, 'loss'); }
     // (upright his teeth are out of the picture from the bank: once, the picture goes over to them and comes back; any press ends it)
-    const v = host.view; if (!this.shown && f.mode === 'bank' && f.time > 0.9) { this.shown = true; if (v.x + v.w < R.x + F.tip - 40) host.travel?.({ path: [[R.x + F.neck - 40, v.y + v.h / 2]], go: 0.8, hold: 1, back: 0.6, runs: true }); }
+    const v = host.view; if (!this.shown && f.mode === 'bank' && f.round === 1 && f.time > 0.9) { this.shown = true; if (v.x + v.w < R.x + F.tip - 40) host.travel?.({ path: [[R.x + F.neck - 40, v.y + v.h / 2]], go: 0.8, hold: 1, back: 0.6, runs: true }); }
+    this.frame(dt, host);
   }
-  private say(what: FerryEvent | 'splash', host: PieceHost) { this.log.push({ t: +host.t.toFixed(2), what, s: Math.round(this.f.s(host.player.x)), a: Math.round((this.f.angle * 180) / Math.PI) }); }
-  private does(e: FerryEvent, host: PieceHost) {
+  /** a throw that lands him at `to` on the back */
+  private fling(to: number, up: number, wait: number, s: number) { const air = up / 1900 + Math.sqrt((up * up) / 1900 / 2500); this.toss = { in: wait, up, vx: (to - s) / air }; }
+  private say(what: FerryEvent | 'splash', host: PieceHost) { this.said.push({ t: +host.t.toFixed(2), round: this.f.round, what, s: Math.round(this.f.s(host.player.x)), a: Math.round((this.f.angle * 180) / Math.PI) }); }
+  private does2(e: FerryEvent, host: PieceHost) {
     const f = this.f, s = f.s(host.player.x); this.say(e, host);
-    /** a throw that lands him at `to` */ const fling = (to: number, up: number, wait = 0) => { const air = up / 1900 + Math.sqrt((up * up) / 1900 / 2500); this.toss = { in: wait, up, vx: (to - s) / air }; };
+    const fling = (to: number, up: number, wait = 0) => this.fling(to, up, wait, s);
     if (e === 'snaps' || e === 'clack') { sound.playLogKnock(false); this.shake = 1; } if (e === 'tell') sound.playBossTell(2); if (e === 'tip') sound.playWhoosh();
-    if (e === 'bite') { sound.playLogKnock(false); if (!f.easy) this.hurt = { amount: 1, fromX: f.row.x + FERRY.tip, hold: true }; fling(FERRY.spat, 640, FERRY.shut); host.shake(0.25); }
+    if (e === 'bite') { sound.playLogKnock(false); fling(FERRY.spat, 640, FERRY.shut); host.shake(0.25); }
     if (e === 'dunk') { sound.playSplash(); fling(-20, 480, 0.1); this.drops = 1; }
     // (his chin lands and he flies: straight up, to where the liana hangs; whoever stands nearer to the middle only hops)
     if (e === 'gape') sound.playWhoosh(); if (e === 'slam') { sound.playLogKnock(false); this.shake = 1; this.drops = 0.4 + 0.6 * f.hard; host.shake(0.15 + 0.35 * f.hard); if (s >= FERRY.back && s <= FERRY.chop) host.toss?.(260); }
     if (e === 'throws') { sound.playBounce(); // (it swings by itself: he is thrown to where its foot will be as he gets there; nobody aims a throw he did not aim)
-      const v = this.liana, air = f.up / 1900, to = v ? v.x + Math.sin(vineAngle(v, host.vineClock + air)) * (v.bottomY - v.topY) * 0.85 - f.row.x : s; this.toss = { in: 0, up: f.up, vx: Math.sign(to - s || 1) * Math.max(45, Math.abs(to - s) / air) }; } if (e === 'caught') host.shake(0.1);
+      const v = this.liana, air = f.up / 1900, to = v.x + Math.sin(vineAngle(v, host.vineClock + air)) * (v.bottomY - v.topY) * 0.85 - f.row.x; this.toss = { in: 0, up: f.up, vx: Math.sign(to - s || 1) * Math.max(45, Math.abs(to - s) / air) }; } if (e === 'caught') host.shake(0.1);
     if (e === 'oh') sound.playSplash(); if (e === 'boards') sound.playStep();
-    if (e === 'nod') { sound.playBounce(); fling(-70, 480); } if (e === 'shove') { sound.playWhoosh(); this.push = 1; fling(30, 420); } if (e === 'won') host.shake(0.2); if (e === 'done') this.over = true;
+    if (e === 'nod') { sound.playBounce(); fling(-70, 480); } if (e === 'shove') { sound.playWhoosh(); this.push = 1; fling(30, 420); } if (e === 'won') host.shake(0.2);
   }
-  hurts(): PieceHurt | null { const h = this.hurt; this.hurt = null; return h; }
   /** shut in his mouth he is not drawn */
   drawHero(): boolean { return this.f.holds && this.f.t > 0.1; }
-  respawn(): void { this.hurt = null; this.toss = this.flies = null; if (this.f.round > 1) this.met = false; }
-  ends(): boolean { return this.over; }
+  /** he begins the round again: on the bank, or on the back lying level */
+  private lies(host: PieceHost) { this.toss = this.flies = null; this.stood = 0; this.inside = false; this.gone = GOES.by * Math.min(2, this.g.i); this.speed = 0; this.passes(); this.floor(host).y = this.f.surface(this.g.at.start); }
+  respawn(host: PieceHost): void { super.respawn(host); this.seen = this.f; this.lies(host); }
+  resume(host: PieceHost, held: readonly number[]): boolean { const i = held[0]; if (i > 0 && i < 3) this.floor(host).y = this.laid.row.y; const ok = super.resume(host, held); if (ok) { this.seen = this.f; this.lies(host); } return ok; }
   guideDangers(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void { const R = this.f.row; if (this.f.mode === 'tell' || this.f.mode === 'tip') out.push({ x0: R.x + 180, y0: R.y - 160, x1: R.x + FERRY.tip, y1: R.y + 160 }); }
-  draw(c: C, layer: PieceLayer, host: PieceHost): void {
+  draw(c: C, layer: PieceLayer, host: PieceHost): void { if (layer === 'world' || layer === 'front') this.paint(c, layer, host); super.draw(c, layer, host); }
+  private paint(c: C, layer: PieceLayer, host: PieceHost): void {
     const f = this.f, R = f.row, F = FERRY, t = host.t;
     if (layer === 'front') { // the water before him
-      const v = host.view, x0 = f.round > 1 ? v.x : Math.max(v.x, R.x + F.bank); c.save(); c.globalAlpha = 0.72; c.fillStyle = '#7d8790'; c.beginPath(); c.moveTo(x0, v.y + v.h); for (let x = x0; x <= v.x + v.w + 12; x += 12) c.lineTo(x, R.water + 4 * Math.sin(x * 0.03 + t * 1.6) + 10 * f.turn * Math.sin(x * 0.05 - t * 5) * Math.max(0, 1 - Math.abs(x - R.x) / 600)); c.lineTo(v.x + v.w, v.y + v.h); c.closePath(); c.fill();
+      const v = host.view, x0 = Math.max(v.x, R.x + F.bank - this.gone); c.save(); c.globalAlpha = 0.72; c.fillStyle = '#7d8790'; c.beginPath(); c.moveTo(x0, v.y + v.h); for (let x = x0; x <= v.x + v.w + 12; x += 12) c.lineTo(x, R.water + 4 * Math.sin(x * 0.03 + t * 1.6) + 10 * f.turn * Math.sin(x * 0.05 - t * 5) * Math.max(0, 1 - Math.abs(x - R.x) / 600)); c.lineTo(v.x + v.w, v.y + v.h); c.closePath(); c.fill();
       c.globalAlpha = 0.5; c.strokeStyle = '#e8ecef'; c.lineWidth = 3; c.beginPath(); for (let x = x0; x <= v.x + v.w + 12; x += 12) { const y = R.water + 4 * Math.sin(x * 0.03 + t * 1.6); if (x === x0) c.moveTo(x, y); else c.lineTo(x, y); } c.stroke(); this.river(c, host); c.restore(); return;
     }
-    if (this.liana) { // the bough the liana hangs from, right across the picture
+    if (Math.abs(this.liana.x - R.x) < 1100) { // the bough the liana hangs from, right across the picture
       const v = host.view, L = this.liana, y = L.topY - 6, x0 = v.x - 20, x1 = v.x + v.w + 20; c.save(); c.fillStyle = '#74706c'; c.strokeStyle = '#57534f'; c.lineWidth = 3; c.beginPath(); c.moveTo(x0, y - 22); for (let x = Math.ceil(x0 / 40) * 40; x < x1; x += 40) c.lineTo(x, y - 24 + 5 * Math.sin(x * 0.021)); c.lineTo(x1, y - 22); c.lineTo(x1, y + 8); for (let x = Math.floor(x1 / 40) * 40; x > x0; x -= 40) c.lineTo(x, y + 8 + 4 * Math.sin(x * 0.017)); c.closePath(); c.fill(); c.stroke(); c.restore(); }
     const body = '#8b9186', dark = '#5d6359', belly = '#b9bdb1', a = f.angle, mad = f.dir > 0, up = f.mode === 'tell' && mad ? 1 : f.mode === 'tip' && mad ? 0.7 : f.mode === 'gape' ? 0.6 + 1.2 * f.hard : 0;
     // the tail: it lies on the bank, and curls up behind whoever waits on it
@@ -95,14 +159,14 @@ export class FerryPiece implements StagePiece {
     if (f.mode === 'done' && f.t > 0.5) { c.fillStyle = body; c.beginPath(); c.arc(8, -34, 15, 0, 7); c.fill(); c.beginPath(); c.arc(8, -36, 11, 0.4, 2.7); c.stroke(); } else { c.fillStyle = '#26262b'; c.beginPath(); c.arc(8 + 8 * (face > 0.5 ? (f.mode === 'air' ? 0 : 0.8) : back), -34 - (back < 0 ? 3 : 0), f.mode === 'air' ? 4.5 : 6.5, 0, 7); c.fill(); }
     // his crown, always crooked
     c.translate(-14, -44); c.rotate(-0.28 + 0.5 * f.turn); c.fillStyle = '#d9d2b0'; c.beginPath(); c.moveTo(-20, 0); c.lineTo(-24, -24); c.lineTo(-10, -12); c.lineTo(0, -28); c.lineTo(10, -12); c.lineTo(24, -24); c.lineTo(20, 0); c.closePath(); c.fill(); c.stroke(); c.restore();
-    c.restore(); if (over === 1) { c.save(); c.translate(R.x + 70, R.y - 128); c.fillStyle = '#fffbe8'; c.strokeStyle = '#26262b'; c.lineWidth = 2; c.beginPath(); c.roundRect(-84, -22, 168, 36, 11); c.fill(); c.stroke(); c.fillStyle = '#26262b'; c.font = "700 21px 'Outfit', sans-serif"; c.textAlign = 'center'; c.fillText('Upside down!', 0, 3); c.restore(); }
+    c.restore();
     for (const [i, g] of f.guests.entries()) this.guest(c, g, i);
   }
   /** the water flung up, and in round three what passes by: reeds, and at last the far bank */
   private river(c: C, host: PieceHost): void {
     const f = this.f, R = f.row, F = FERRY, v = host.view; c.globalAlpha = 0.9; if (this.drops > 0) { c.fillStyle = '#eef2f4'; const x = f.dir < 0 && f.mode === 'dunk' ? R.x + F.rest : R.x + F.neck + 60, u = 1 - this.drops; for (let i = 0; i < 9; i++) { c.beginPath(); c.arc(x + (i - 4) * 26 * (0.5 + u), R.water - Math.sin(Math.PI * Math.min(1, u * 1.1)) * (50 + 34 * ((i * 7) % 4)), 6, 0, 7); c.fill(); } }
-    if (f.round !== 3) return; c.strokeStyle = '#6a746f'; c.lineWidth = 5; c.lineCap = 'round'; const step = 260, at = -(this.ran % step); for (let x = Math.floor(v.x / step) * step + at; x < v.x + v.w + step; x += step) for (const d of [0, 14, 30]) { c.beginPath(); c.moveTo(x + d, R.water + 70); c.lineTo(x + d + 5, R.water + 14 - d); c.stroke(); }
-    const bank = R.x + F.tip - 14 + (1 - f.far) * 1500; if (bank < v.x + v.w) { c.globalAlpha = 1; c.fillStyle = '#6f6d78'; c.fillRect(bank, R.y - 6, v.x + v.w - bank + 4, 700); c.fillStyle = '#8b8994'; c.fillRect(bank, R.y - 6, v.x + v.w - bank + 4, 7); }
+    if (this.gone < 1) return; c.strokeStyle = '#6a746f'; c.lineWidth = 5; c.lineCap = 'round'; const step = 260, at = -(this.ran % step); for (let x = Math.floor(v.x / step) * step + at; x < v.x + v.w + step; x += step) for (const d of [0, 14, 30]) { c.beginPath(); c.moveTo(x + d, R.water + 70); c.lineTo(x + d + 5, R.water + 14 - d); c.stroke(); }
+    if (f.round !== 3) return; const bank = R.x + F.tip - 14 + (1 - f.far) * 1500; if (bank < v.x + v.w) { c.globalAlpha = 1; c.fillStyle = '#6f6d78'; c.fillRect(bank, R.y - 6, v.x + v.w - bank + 4, 700); c.fillStyle = '#8b8994'; c.fillRect(bank, R.y - 6, v.x + v.w - bank + 4, 7); }
   }
   /** one from the village, in gray: a round body, a hat, eyes that notice nothing */
   private guest(c: C, g: Guest, i: number): void {
@@ -113,4 +177,4 @@ export class FerryPiece implements StagePiece {
     if (g.said < 1.4) { c.rotate(0); c.fillStyle = '#fffbe8'; c.strokeStyle = '#26262b'; c.lineWidth = 2; c.beginPath(); c.roundRect(-24, -104, 48, 30, 9); c.fill(); c.stroke(); c.fillStyle = '#26262b'; c.font = "700 18px 'Outfit', sans-serif"; c.textAlign = 'center'; c.fillText('Oh.', 0, -83); } c.restore();
   }
 }
-export const FERRY_PIECE: PieceKind = { id: 'ferry', start: (stage, host) => (stage.ferry ? new FerryPiece(stage.ferry, host.easy, stage.ferry.row.vine && stage.vines.find((v) => v.vineType !== 'tree_climb')) : null) };
+export const FERRY_PIECE: PieceKind = { id: 'ferry', start: (stage, host) => (stage.ferry ? new FerryPiece(stage.ferry, host, (r) => { stage.room = r; }, stage.vines.find((v) => v.vineType !== 'tree_climb')!) : null) };
