@@ -162,8 +162,9 @@ function slices(c: G, n: Part, x: number, y: number, w: number) {
   const p = S.part(n); if (!p) return;
   const E = 0.24, W = w + 18, X = x - 9, e = Math.min(p.w * E, W * 0.46), sw = p.c.width, sh = p.c.height;
   c.drawImage(p.c, 0, 0, sw * E, sh, X, y + p.y, e, p.h); 
-  // (its middle as often as it takes: a long bough is a longer bough, and not one pulled long)
-  const mid = W - 2 * e, n1 = Math.max(1, Math.round(mid / (p.w * (1 - 2 * E)))), step = mid / n1; for (let k = 0; k < n1; k++) c.drawImage(p.c, sw * E, 0, sw * (1 - 2 * E), sh, X + e + k * step - 0.3, y + p.y, step + 0.6, p.h);
+  // (its middle as often as it takes: a long bough is a longer bough, and not one pulled long. Every other one is turned about, so its ends meet: a straight cut showed at each join, READ-2, 12-26)
+  const mid = W - 2 * e, n0 = Math.max(1, Math.round(mid / (p.w * (1 - 2 * E)))), n1 = n0 % 2 ? n0 : mid / (p.w * (1 - 2 * E)) > n0 ? n0 + 1 : n0 - 1, step = mid / n1;
+  for (let k = 0; k < n1; k++) { const x0 = X + e + k * step; if (k % 2 === 0) { c.drawImage(p.c, sw * E, 0, sw * (1 - 2 * E), sh, x0 - 0.3, y + p.y, step + 0.6, p.h); continue; } c.save(); c.translate(x0 + step, 0); c.scale(-1, 1); c.drawImage(p.c, sw * E, 0, sw * (1 - 2 * E), sh, -0.3, y + p.y, step + 0.6, p.h); c.restore(); }
   c.drawImage(p.c, sw * (1 - E), 0, sw * E, sh, X + W - e, y + p.y, e, p.h);
 }
 /** a bough, and its shade on the tree behind it */
@@ -173,7 +174,17 @@ export function bough(c: G, q: Bough, trees: ReadonlyArray<readonly [number, num
   slices(c, D ? 'boughD' : 'boughA', q[0], q[1], q[2]);
 }
 /** NOT YET: the next one of the other side that he can reach, a breath of it, its own painted outline */
-export function faint(c: G, q: Bough, seenFrom: Side, a: number) { const was = c.globalAlpha; c.globalAlpha = was * a; slices(c, seenFrom === 'awake' ? 'faintA' : 'faintD', q[0], q[1], q[2]); c.globalAlpha = was; }
+export function faint(c: G, q: Bough, seenFrom: Side, a: number) {
+  const n = seenFrom === 'awake' ? 'faintA' : 'faintD', p = S.part(n), was = c.globalAlpha; if (!p) return;
+  // (put together once, whole, and then drawn at once: thin paint over thin paint showed as a line at every join. The last few are kept)
+  const id = `${n}${q[2]}`, k = p.c.width / p.w, w = Math.ceil((q[2] + 18) * k); let o = LONG.get(id);
+  if (!o) { o = document.createElement('canvas'); o.width = w; o.height = p.c.height; const g = o.getContext('2d')!, e = Math.min(Math.round(p.c.width * 0.24), w >> 1), m = p.c.width - 2 * e, mid = w - 2 * e, n0 = Math.max(1, Math.round(mid / m)), n1 = n0 % 2 ? n0 : n0 + 1;
+    g.drawImage(p.c, 0, 0, e, o.height, 0, 0, e, o.height); g.drawImage(p.c, p.c.width - e, 0, e, o.height, w - e, 0, e, o.height);
+    for (let t = 0; t < n1; t++) { const x0 = e + Math.round((t * mid) / n1), x1 = e + Math.round(((t + 1) * mid) / n1); g.save(); if (t % 2) { g.translate(x0 + x1, 0); g.scale(-1, 1); } g.drawImage(p.c, e, 0, m, o.height, x0, 0, x1 - x0, o.height); g.restore(); }
+    if (LONG.size >= 6) LONG.delete(LONG.keys().next().value!); LONG.set(id, o); }
+  c.globalAlpha = was * a; c.drawImage(o, q[0] - 9, q[1] + p.y, w / k, p.h); c.globalAlpha = was;
+}
+const LONG = new Map<string, HTMLCanvasElement>();
 
 /** its stem: dusky violet, or pale lilac: not green, or somebody climbs it. It hangs from high up, so it goes out over the top of the picture (`top`), or up into the rock over it. Its bends stand still in the world: the picture
  *  climbs with him, and it does not swim. `bx`: where his thumb leans it to; `a`: how much of it is seen; `tx`: where it comes from, if another flower hangs on it higher up: one stem, and not two side by side */

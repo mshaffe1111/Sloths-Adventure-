@@ -15,8 +15,8 @@ registerHooks({ load: (url, ctx, next) => (url.endsWith('.css') ? { format: 'mod
 const { WorldMap } = await import('./WorldMap.tsx');
 
 const levels = generateAllLevels().filter((l) => l.miniIndex < 10);
-test('the levels with a word of their own on the map: today 8-7 and 8-8, the ones of World 8 laid by hand; none twice, none of a run or a race, 14 letters at the most, each with a painted icon', () => {
-  const w = levels.filter((l) => l.map); assert.deepEqual(w.map((l) => l.id), ['8-7', '8-8']);
+test('the levels with a word of their own on the map: today 8-2, 8-7 and 8-8, the ones of World 8 laid by hand; none twice, none of a run or a race, 14 letters at the most, each with a painted icon', () => {
+  const w = levels.filter((l) => l.map); assert.deepEqual(w.map((l) => l.id), ['8-2', '8-7', '8-8']);
   for (const l of w) { const { word, icon } = l.map!; assert.ok(word.length <= 14 && !/sprint|race|\brun/i.test(word), `${l.id}: ${word}`); assert.ok((PAINTED_NAMES as readonly string[]).includes(icon) && icon !== 'sprint', `${l.id}: ${icon}`); }
   assert.equal(new Set(w.map((l) => l.map!.word)).size, w.length);
 });
