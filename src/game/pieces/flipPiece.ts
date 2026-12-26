@@ -136,7 +136,7 @@ export class FlipPiece implements StagePiece {
   }
   /** he shakes his head (heroNo.ts): how far through it, and the way he looks */
   private no: { u: number; f: 1 | -1 } | null = null;
-  drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean { const q = this.no; return !!q && this.on && q.u < 1 && drawHeroNo(ctx, host.player.x, host.player.y, q.f, q.u); }
+  drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean { const q = this.no; return !!q && this.on && q.u < 1 && drawHeroNo(ctx, host.player.x, host.player.y, q.f, q.u, host.player.squashX, host.player.squashY); }
   /** a hop he cannot make: out he goes, a little, and back; then he shakes his head */
   private tries(n: NonNullable<FlipWall['nope']>): { x: number; y: number } {
     const u = n.t / FLIP.nope.tries, w = this.wall;

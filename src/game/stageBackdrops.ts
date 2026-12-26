@@ -46,6 +46,9 @@ const TOY_SKY: Record<number, Record<number, string>> = { 6: { 83: 'w6gold' }, 7
 /** every far-only strip set (it has a far strip of its own, and borrows its world's middle and near strips) */
 export const FAR_ONLY: readonly string[] = [...new Set(Object.values(FAR_BY_STAGE).flatMap((m) => Object.values(m)))];
 
+/** skies with nothing over them: no strand hangs from the screen's top edge, for there is no crown it could hang from (World 9's noon: ART-W6, ENG-W5H) */
+export const BARE_SKY: ReadonlySet<string> = new Set(['w9noon']);
+
 /** the strip set a stage plays in, if it has one of its own ('w1sunrise', 'w5dusk1', ...); null: the world's own */
 export function stageBackdropStem(stageId: string): string | null {
   const w5 = w5BackdropStem(stageId);
