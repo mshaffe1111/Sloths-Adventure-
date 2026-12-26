@@ -10,7 +10,9 @@ Everything before, with every hash and ruling: `reference/archive/status/2026-12
 2. **0.10.28, tonight:** whichever of 8-1 (ENG-W5T), 8-2 (DIRECT-65), 8-4 (DIRECT-68), 8-6 (ENG-SWIM) are green; READ-2 reads.
 3. **World 8 closed:** 8-3 (ENG-W5E), 8-5 (ENG-W5F + ART-W6), 8-9 (ENG-W6BASKET), 8-10 (DIRECT-62).
 4. **World 9 into full levels:** 9-1 ENG-W6LEAF, 9-2 ENG-W5G, 9-4 and 9-3 ENG-W9FIRE, 9-5 ENG-W5H, 9-7 ENG-STEPFOOT, 9-8 ENG-W5D; SCOUT-W7 reads. Word from each at 4:00 PM. 9-6 (ENG-W7DIG) not started.
-5. The lead's pages for him: 8-7 DONE 1:15 PM (again from f9948cb02 once played, folder w87z); 8-4 and gray 9-8 DONE; 8-3 waits for a hash with main in it (asked ENG-W5E).
+5. The lead's pages for him: 8-7 DONE 1:15 PM (again from f9948cb02 once played, folder w87z); 8-4 and gray 9-8 DONE; 8-3 DONE. Real 8-3 with petals 331116f7e5275d1cf948a21c09e716cbb8cee4f5, tests running; into 0.10.28 if it stands by 5 PM.
+0.10.27's head now b92343b8d2ba9b84d167198758d7bd5e858dbde0 (standstill in). Small cures 84c7664bdb338174e2ef6df17a0bb51c9294fe6a, CI run 51990682836, about 2:15 PM.
+8-4 in the game: READ-2 NOT YET (Dot's lines missing on Normal). 9-2's chimneys 5 and 8 stand, 91587f36b8312b5b79f53baab81506b63adbf8eb; SCOUT-W7 reads 5's smoke cold.
 RULED TODAY: 8-7's start, a bough that holds him passes safeStart only if the engine shows 8 s of running either way and a hop off its end cost nothing (a rule, no level named, two planted reds). The net with the bow: old 8-9 for 0.10.27, then the new 8-5. Flowers by a second layout: ENG-W5E e058421e7ccfb09605c01ce8f478ee0b13e6325c. W8_MAP: only rows 7 and 8 in 0.10.27; the shrine's new last line stays out of it (every world: the lead looks first). 8-9: the moth's back, the whisper, quiet feet: YES. 9-1's four, 9-2's ten lines (no hearts): YES. 9-5 Normal: a heart at the head of each road.
 0.10.27 GOES UP ON ENG-W6A'S BRANCH t-eng-w6a (nobody may push a t-eng-w6mud-27): main, small cures, ENG-W6MUD's head, REL-52's version last. The full run starts ONLY on the lead's word, after the lead has played the head.
 PLAYED BY THE LEAD in the built game, 149ccb56ca5d86eea3291908a04ffa539376defa, by touch, both ways up (CHECKED 1:25 PM): 8-7 home 2:11 and 2:15, nobody lost; 8-8 home 2:54 and 2:40. FOUND: the fern's tip stood over 8-8's three doors.
@@ -38,11 +40,11 @@ Not seen by anyone yet: the APK or the live site on a real phone. Test link: slu
 |---|---|---|
 | 8-1 | painted 4f18e0de0 | 031b2980-bed8-476f-b62c-3f27631df615, 1798232969-126b |
 | 8-2 | painted 8d02e9995 | 86c4f584-227f-4857-bec2-f6ca03f3a333, 1798229774-624f |
-| 8-3 | painted, wide throws cured 109e2b66f6cb9fb50be0554e89f529060a28906f (folder w83x) | 6dea1718-f37a-4295-ae6a-162bcf6160a9, 1798239580-1f1e |
+| 8-3 | painted, wide throws forgiving 4a0aed7f47e15218783f12d3c86ddafc40a86608 (folder w83y), 1:42 PM; played home 4 times by touch, 2:03 to 2:28, 1 fall in 126 throws (CHECKED) | 6dea1718-f37a-4295-ae6a-162bcf6160a9, 1798310450-d1e5 |
 | 8-4 | painted 33e868ebeb86708337088db2088b1fafdb587b20 (folder w84v), 1:34 PM; its twin 922d7b88c played home both ways up, 2:08 and 2:09 (CHECKED) | 7aea96a2-c4be-45d1-b2ba-8ac8e528aa0d, 1798310014-e7a2 |
 | 8-5 | painted b189b0fa9a6956e7bce8d8e83465f5d70dee1fec (folder w85w), NEW 5:52 PM | dde480d6-950a-4536-920b-eceb00d92473, 1798239160-77ed |
 | 8-6 | painted f5aa51f64 | 0a7b3e10-8e06-4d6f-ae70-0913ce227640, 1798223780-edd9 |
-| 8-7 | painted 0d2bd2ee7b2d34b8c5b58490732e2ed424e6924d (folder w87y), 1:15 PM; played home by touch both ways up (CHECKED) | 510441b0-99a7-431a-accd-4f0ee854a6c5, 1798308893-52f9 |
+| 8-7 | painted f9948cb0241ae7bb1f45c1c195106d8434073b1d (folder w87z), 1:36 PM; played home by touch both ways up (CHECKED) | 510441b0-99a7-431a-accd-4f0ee854a6c5, 1798310165-059f |
 | 8-8 | painted ec73ff8bc | b1e0f31e-fa57-49fb-829c-d196d6f64542, 1798231829-3c31 |
 | 8-9 | painted 54abd2465 | 6fe66560-6729-4a62-afcb-30f5a54488fe, 1798237534-5525 |
 | 8-10 | painted 780c71617 | c3eba8a1-0425-4b57-8134-eba33e359a82, 1798236532-ae48 |
