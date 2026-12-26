@@ -59,7 +59,13 @@ At first 2,012 pictures and 2,800 fills and strokes a frame, sideways. Now 453 a
 ## Not mine to say
 - Which find lies at the end of road 2's spur (its place is there: `tower95().find`; nothing lies on it).
 - Old words for 9-5: `src/components/stageClue.ts:112` "The Mountain Breathes", vents; `src/game/pokeyJournal.ts:145` the leaf over the vents.
-- To paint (ART-W6): the lift's stone, the small ledges, two sleeping boulders. His "I can't" is theirs and in: arms crossed, he shakes his head. They take the hanging twigs out of 9-5's sky.
+- Joined from ART-W6: "I can't" (arms crossed, he shakes his head), the twigs out of 9-5's sky. Cured, their find: on wall 1's ground he stood a tenth shorter for good; now he is pressed only as he lands, on every wall (in the test).
+
+## To paint, worst first (15-to-paint-ledges-lift-two-asleep.jpg)
+1. **The ledges at the roads' turns, six of them**, 110 to 120 px wide, 24 high: dark slabs of the night on a pale noon, and tilted, so his feet stand off them at one end. He must stand on every one.
+2. **The lift at a road's end** (three; and the same stone at each road's head): only one more black step, half sunk in the rock's edge. Nothing says "step on me, I go up". 94 px wide like a step.
+3. **Two boulders asleep, wall 6**: one picture twice, the one before the other, with the same crack and the same face. They should lie against each other as two. Room: one step, 94 px, 58 high.
+Nothing is gray any more in the paint; these three are borrowed.
 
 ---
 
