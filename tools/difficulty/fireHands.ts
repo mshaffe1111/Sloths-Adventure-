@@ -4,6 +4,7 @@
  * stops: it runs, and taps all the time. Each has only what the picture shows him: where things are, how high.
  */
 import { fireAsks } from '../../src/game/fireLine.ts';
+import { footingFor, litAt } from '../../src/game/lampRoad.ts';
 import type { EmberBranchPiece } from '../../src/game/pieces/emberBranchPiece.ts';
 import type { LampRoadPiece } from '../../src/game/pieces/lampRoadPiece.ts';
 import type { TapCoalPiece } from '../../src/game/pieces/tapCoalPiece.ts';
@@ -45,10 +46,22 @@ export function roadPad(e: Game, who: Who, s: Mind): FirePad {
     if (p.grounded && t - s.hopped > 0.5) { s.hopped = t; s.way = who === 'never' ? 1 : 0; return { press: true, jump: true, right: who === 'never' }; }
   }
   if (n && p.x > n.s.x0 && !n.s.on) {
-    // (a wick that ends high: up on what stands there; he sees it does not reach when one has gone by under it)
-    const high = n.s.lamps.some((l, k) => n.r.lit[k] < 0 && l.wick > 100), stone = high && n.r.under ? e.platforms.find((q) => q.y < n.s.floor && q.y > n.s.floor - 100 && q.x > n.s.x0 - 10 && q.x + q.width < n.s.edge + 10) : undefined;
-    if (stone && !(p.grounded && p.y < n.s.floor - 20)) return towards(e, s, stone.x + stone.width / 2);
-    if (stone) return {};
+    // (a wick that ends high: up on what stands there, step by step, or down again; he sees it does not reach when one has gone by under it)
+    const steps = e.platforms.filter((q) => !q.broken && q.y < n.s.floor && q.y > n.s.floor - 130 && q.x > n.s.x0 - 10 && q.x + q.width < n.s.edge + 10), foot = n.r.under && !n.s.copies ? footingFor(n.s, n.r, [...steps, { x: n.s.x0 - 10, width: 60, y: n.s.floor }]) : null;
+    if (foot && who !== 'never' && !(p.grounded && Math.abs(p.y - foot.y) < 4)) {
+      const by = p.y - foot.y > 100 && p.grounded ? steps.find((q) => p.y - q.y > 20 && p.y - q.y < 100) ?? foot : foot;
+      return towards(e, s, by.x + by.width / 2);
+    }
+    if (steps.length && who !== 'never' && (foot || n.r.under)) return {};
+    // (the light goes first: a child does it after it as soon as it is done, late when it has waited a while; never hops)
+    if (n.s.shows) {
+      const q = n.r.play, want = n.s.shows[Math.min(q.round, n.s.shows.length - 1)][q.i];
+      if (litAt(n.s, n.r) >= 0) return {};
+      if (who === 'never') { if (p.grounded && t - s.hopped > 0.9) { s.hopped = t; s.way = 0; return { press: true, jump: true }; } return {}; }
+      if (q.phase !== 'waits' || !p.grounded || p.ducking || t - Math.max(s.hopped, s.down) < (who === 'late' ? 1 : 0.35)) return {};
+      if (want === 'high') { s.down = t + 0.3; return { down: true }; }
+      s.hopped = t; s.way = 0; return { press: true, jump: true };
+    }
     // (where they do what he did: a child hops, ducks, hops, to see it do it; late does nothing, and they come; never hops all the time)
     if (n.s.copies && who !== 'late' && !R!.fires.list.length && !n.r.queue.length && p.grounded && t - s.hopped > 0.75 && t - n.r.since > 0.8 && n.r.acts.length < n.r.lit.filter((a) => a < 0).length) {
       s.hopped = t; s.way = 0;

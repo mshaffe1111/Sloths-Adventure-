@@ -62,7 +62,7 @@ test('THE LITTLE COAL COMES WITH HIM: out of the bowl when the lamp burns, after
   }
   // (and in 9-4: it lies on the mat before he is at the door)
   for (const set of SETS) for (const who of WHO) {
-    const r = chairToy(LEVEL_94, level94Layout, set), P = (k: string) => (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === k), R = P('lampRoad') as unknown as LampRoadPiece, C = P('tapCoal') as unknown as TapCoalPiece; r.safe = false; R.runs.forEach((q, i) => { if (i < 6) { q.done = true; q.lit.fill(0); } }); r.stand(STANDS_94[6].x0 - 40, S94.floor);
+    const r = chairToy(LEVEL_94, level94Layout, set), P = (k: string) => (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === k), R = P('lampRoad') as unknown as LampRoadPiece, C = P('tapCoal') as unknown as TapCoalPiece; r.safe = false; R.runs.forEach((q, i) => { if (i < STANDS_94.length - 1) { q.done = true; q.lit.fill(0); } }); r.stand(STANDS_94.at(-1)!.x0 - 40, S94.floor);
     const hand = handFor(who); let n = 0; while (!won(r.e as never) && n++ < 1500) r.frame(hand(r.e as never)); assert.ok(won(r.e as never), `${set} ${who}`); assert.equal(C.little.get(0)!.phase, 'lies', `${set} ${who}`); assert.ok(C.heard.includes('out') && C.heard.includes('lies'));
   }
 });

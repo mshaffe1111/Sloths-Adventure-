@@ -1677,14 +1677,16 @@ export class RealReach {
     }
     if (n && !n.s.on) {
       // (where he stands is what it flies at: the first footing of the stand he has got to from which something thrown there reaches the wick)
-      const kinds: FireKind[] = n.s.copies ? ['low', 'high'] : n.s.throws, wick = n.s.lamps.find((l, k) => !l.petal && n.r.lit[k] < 0)!;
+      const kinds: FireKind[] = n.s.copies || n.s.shows ? ['low', 'high'] : n.s.throws, wick = n.s.lamps.find((l, k) => !l.petal && n.r.lit[k] < 0) ?? n.s.lamps[0]; // (all of them lit, and the light not gone on yet: he waits there)
       const spots = [...this.reached.values()].filter((a) => a.kind === 'p' && a.b! > n.s.x0 && a.a! < n.s.edge && a.y! <= n.s.floor).sort((a, b) => b.y! - a.y!);
       const a = spots.find((q) => kinds.some((kind) => catches(wick, n.s.floor, { kind, y: q.y!, side: 1 })));
       if (a) {
         sim.stand((Math.max(n.s.x0 + 20, a.a!) + Math.min(n.s.edge - 40, a.b!)) / 2, a.y!);
         for (let f = 0; f < 30 * 24 && !n.r.done; f++, this.frames++) {
           const p = sim.p, ask = fireAsks(road!.fires.list, { x: p.x, y: p.y, vx: p.vx, grounded: p.grounded, ducking: p.ducking }, 0.3);
-          sim.frame({ press: ask?.act === 'hop' && p.grounded, jump: !p.grounded || ask?.act === 'hop', down: ask?.act === 'duck' });
+          // (where the light goes first, he does it after it)
+          const q = n.r.play, want = n.s.shows && q.phase === 'waits' && p.grounded && !p.ducking && f % 12 === 0 ? n.s.shows[Math.min(q.round, n.s.shows.length - 1)][q.i] : null;
+          sim.frame({ press: (ask?.act === 'hop' || want === 'low') && p.grounded, jump: !p.grounded || ask?.act === 'hop' || want === 'low', down: ask?.act === 'duck' || want === 'high' });
         }
         changed = n.r.done;
         this.notes.push(`lamp road, stand ${n.i + 1}: ${changed ? 'lit' : 'still dark'}`);

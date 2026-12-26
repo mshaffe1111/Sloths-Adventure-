@@ -9,6 +9,7 @@
  */
 import type { Pad, RealPlay } from '../../src/game/realPlay.ts';
 import { fireAsks, type Fire } from '../../src/game/fireLine.ts';
+import { footingFor } from '../../src/game/lampRoad.ts';
 import type { EmberBranchPiece } from '../../src/game/pieces/emberBranchPiece.ts';
 import type { FirePiece } from '../../src/game/pieces/firePiece.ts';
 import type { LampRoadPiece } from '../../src/game/pieces/lampRoadPiece.ts';
@@ -41,15 +42,21 @@ export function fireBotStep(bot: Bot): { pad: Pad; wait: boolean } | null {
   if (ask?.act === 'hop' && p.grounded && t - m.hop > 0.6) { m.hop = t; return reply({ press: true, jump: true }); }
   if (t - m.hop < 0.6) return reply({ jump: true });
   if (at && n) {
-    const stone = n.s.lamps.some((l, k) => l.wick > 100 && n.r.lit[k] < 0) && road!.log.some((q) => q.what === 'under' && q.stand === n.i) ? bot.sim.platforms.find((q) => !q.broken && q.y < n.s.floor && q.y > n.s.floor - 100 && q.x >= n.s.x0 && q.x + q.width <= n.s.edge) : undefined;
-    if (stone && !(p.grounded && p.y <= stone.y + 1)) {
-      const d = stone.x + stone.width / 2 - p.x, side = Math.sign(d);
-      if (p.grounded && Math.abs(d) < stone.width / 2 + 60 && Math.abs(d) > stone.width / 2 + 16 && t - m.stone > 0.5) { m.stone = t; return reply({ press: true, jump: true, right: side > 0, left: side < 0 }); }
-      const under = p.grounded && Math.abs(d) <= stone.width / 2 + 16;
+    // (which footing the next cold lamp needs, by how high its cord ends: up step by step, or down again; read once one has gone by under it)
+    const steps = n.r.under && !n.s.copies ? bot.sim.platforms.filter((q) => !q.broken && q.y < n.s.floor && q.y > n.s.floor - 130 && q.x >= n.s.x0 && q.x + q.width <= n.s.edge) : [], foot = steps.length ? footingFor(n.s, n.r, [...steps, { x: n.s.x0 - 10, width: 60, y: n.s.floor }]) : null;
+    if (foot && !(p.grounded && Math.abs(p.y - foot.y) < 4)) {
+      const by = p.grounded && p.y - foot.y > 100 ? steps.find((q) => p.y - q.y > 20 && p.y - q.y < 100) ?? foot : foot, d = by.x + by.width / 2 - p.x, side = Math.sign(d), up = by.y < p.y - 10;
+      if (up && p.grounded && Math.abs(d) < by.width / 2 + 60 && Math.abs(d) > by.width / 2 + 16 && t - m.stone > 0.5) { m.stone = t; return reply({ press: true, jump: true, right: side > 0, left: side < 0 }); }
+      const under = up && p.grounded && Math.abs(d) <= by.width / 2 + 16;
       return reply({ right: under ? side < 0 : side > 0, left: under ? side > 0 : side < 0, jump: t - m.stone < 0.3 });
     }
-    // (in the light, a few steps from the dark)
-    if (stone) return reply({});
+    // (the light goes first: he does it after it, with his own thumb)
+    if (n.s.shows && p.x > n.s.x0 + 60) {
+      const q = n.r.play, want = n.s.shows[Math.min(q.round, n.s.shows.length - 1)][q.i];
+      if (q.phase === 'waits' && p.grounded && !p.ducking && t - Math.max(m.hop, m.down) > 0.3 + bot.who.thumb[0]) { if (want === 'high') { m.down = t + 0.3; return reply({}, true); } m.hop = t; return reply({ press: true, jump: true }); }
+      return reply({});
+    }
+    if (steps.length) return reply({});
     if (p.x > n.s.x0 + 110) return reply({});
   }
   if (tap && FIRE_SKILL.taps) for (const [i, r] of tap.rows.entries()) {
