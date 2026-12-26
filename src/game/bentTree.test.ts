@@ -252,9 +252,9 @@ const onFoot = (t: Toy, to: BentTreeRow, most = 25) => {
   }
   return time(t) - from;
 };
-test('the whole level, twenty-eight trees and three walks: every ledge can be had with the bend its tree asks for, at its moment, on both settings; the walks on foot; no heart is lost', () => {
+test('the whole level, thirty trees and three walks: every ledge can be had with the bend its tree asks for, at its moment, on both settings; the walks on foot; no heart is lost', () => {
   for (const setting of ['normal', 'easy'] as const) {
-    const t = toy('whole', setting), hp = t.e.player.hp, rows = t.P.rows; assert.equal(rows.length, 28);
+    const t = toy('whole', setting), hp = t.e.player.hp, rows = t.P.rows; assert.equal(rows.length, 30);
     for (let i = 0; i < rows.length; i++) {
       if (t.P.state === 'off') onFoot(t, rows[i]);
       t.until(() => t.P.at === rows[i] && (t.P.state === 'on' || t.P.state === 'pinned'), 330, `on tree ${i + 1}`);
@@ -270,6 +270,11 @@ test('the whole level, twenty-eight trees and three walks: every ledge can be ha
     }
     t.until(() => t.P.ends(), 160, 'done'); assert.equal(t.e.player.hp, hp);
   }
+});
+test('no two trees in a row ask the same of the thumb: another side, another moment, or a bend that is plainly another', () => {
+  const t = toy('whole'), rows = t.P.rows, P = t.P as unknown as { at: BentTreeRow | null };
+  const asks = rows.map((r) => { P.at = r; const a = t.P.asks!; return r.pinned ? 'his turn off' : r.mouth ? 'in with it' : [a.side, a.k > 1 ? (r.old ? 'held before it' : r.breath) : 'any', a.k > 1 ? '' : a.k] as const; });
+  for (let i = 1; i < rows.length; i++) { const a = asks[i - 1], b = asks[i]; if (typeof a === 'string' || typeof b === 'string') { assert.notEqual(a, b); continue; } assert.ok(a[0] !== b[0] || a[1] !== b[1] || (a[2] !== '' && Math.abs(Number(a[2]) - Number(b[2])) >= 0.1), `trees ${i} and ${i + 1}: ${a} | ${b}`); }
 });
 test('the high ledge at the foot: from the ground no jump gets him up; from the sleeper\'s back he does', () => {
   const t = toy('whole', 'easy'), p = t.e.player as unknown as { x: number; y: number; vx: number; vy: number; grounded: boolean }, floor = t.P.rows[0].floor, x = t.P.rows[0].x;

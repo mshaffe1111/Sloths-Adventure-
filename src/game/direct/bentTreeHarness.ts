@@ -56,7 +56,7 @@ function coughRows(): BentTreeRow[] {
   return [{ x, floor, far: LEVEL.far, breath: true, ledge: { x0: x - 300, x1: x + LEDGE.front }, mouth: { ...m, cough: c } }, ...up];
 }
 /**
- * THE WHOLE OF 9-7 IN GRAY (reference/design/v2/w9-7-plan.md): twenty-eight trees and three walks. THE FIRST HALF STANDS BY ITSELF (lowerTrees), so that it can change without the second: that only
+ * THE WHOLE OF 9-7 IN GRAY (reference/design/v2/w9-7-plan.md): thirty trees and three walks. THE FIRST HALF STANDS BY ITSELF (lowerTrees), so that it can change without the second: that only
  * asks where the first mouth is. What he walks on is each half's `ground`.
  */
 type Step = { dx: number; up: number; back?: number; front?: number } & Partial<BentTreeRow>;
@@ -81,10 +81,10 @@ function lowerTrees(x: number, floor: number): Half {
     { dx: 165, up: 260 }, { dx: 260, up: 260 }, // not all the way; nearly
     { dx: -230, up: 280 }, { dx: 200, up: 260 }, // the other side, and back
     { dx: 250, up: 260, breath: true }, // a breath begins, and any moment will do
-    { dx: 250, up: 260, breath: true, flag: true }, // WAIT FOR THE WIND
+    { dx: 200, up: 260, breath: true, flag: true }, // WAIT FOR THE WIND
     { dx: 310, up: 450, breath: true, old: true, back: 118, front: 410 }, // BE THERE BEFORE IT
     { dx: 330, up: 455, breath: true, back: 96 }, // thin again; and from it to the left: the wind that helps is the other one
-    { dx: -310, up: 450, breath: true, back: 118 }, { dx: -300, up: 450, breath: true, back: 118 }, // twice that way; and to the right once more
+    { dx: -310, up: 450, breath: true, back: 118 }, { dx: 165, up: 260, breath: true }, // and near: now the wind is too much
     { dx: 310, up: 450, breath: true, old: true, back: 118, front: 410 },
   ]), up = rows[rows.length - 1], W = { x: up.x + 330, floor: up.floor - 455 };
   up.land = W;
@@ -102,13 +102,17 @@ function lowerTrees(x: number, floor: number): Half {
 function upperTrees(m: { x: number; y: number }): Half {
   const rough = { breath: 'rough', risk: true } as const, row = { breath: 'row', old: true, risk: true, back: 100 } as const;
   const rows = laid(m.x - 2300, m.y - 490, { ...rough, flag: true, day: true }, [
-    { dx: 330, up: 510, back: 96, ...rough }, { dx: 330, up: 510, back: 96, ...rough }, { dx: 330, up: 510, back: 96, ...rough }, // short, short, LONG
-    { dx: 320, up: 510, ...row, flag: true }, { dx: 330, up: 455, ...row }, { dx: 330, up: 455, ...row }, { dx: 330, up: 455, ...row }, { dx: 330, up: 455, ...row }, // one breath for each
+    // (no two in a row ask the same of his thumb: another side, another bend or another moment at every tree)
+    { dx: 330, up: 510, back: 96, ...rough }, // short, short, LONG
+    { dx: -300, up: 450, back: 96, ...rough }, // and after the long one it draws in: to the left
+    { dx: 200, up: 260, ...rough, old: true, back: 100 }, // near: between them
+    // (one breath for each: in to the left, out to the right, a small one of his own in the still, out, in, out. Laid so that nobody lands just after the breath he needs)
+    { dx: 330, up: 455, ...row, flag: true }, { dx: -310, up: 450, ...row }, { dx: 330, up: 455, ...row, old: undefined }, { dx: 200, up: 260, ...row }, { dx: 330, up: 455, ...row }, { dx: -310, up: 450, ...row },
   ]), up = rows[rows.length - 1], W = { x: up.x + 330, floor: up.floor - 455, guide: true as const };
   up.land = W;
   // WALK 3: the one of smoke goes ahead of him, up and down, and sits down at its table. There stands the still tree: none at all
   const [still, ...rest] = laid(W.x + 1560, W.floor, { breath: 'row', still: { table: 215 }, flag: true, back: 100, front: 445 } as Partial<BentTreeRow>, [
-    { dx: 165, up: 260, breath: true, back: 80 }, { dx: 330, up: 455, breath: true, back: 96 }, { dx: -310, up: 450, breath: true, old: true, back: 118 }, { dx: 310, up: 450, breath: true, back: 118 }, // it breathes again, all he has learned once more: the wind, the other wind, the old one; and the last mouth
+    { dx: 165, up: 260, breath: true, back: 80 }, { dx: 330, up: 455, breath: true, back: 96 }, { dx: -310, up: 450, breath: true, back: 118 }, { dx: 165, up: 260, breath: true, old: true, back: 118 }, { dx: 310, up: 450, breath: true, back: 118 }, // it breathes again, all he has learned once more: the wind, the other wind, near, the old one; and the last mouth
   ]), e = rest[rest.length - 1];
   e.mouth = { x: e.x + LEVEL.mouth.dx, y: e.floor - LEVEL.mouth.up, light: true };
   const all = [...rows, still, ...rest];

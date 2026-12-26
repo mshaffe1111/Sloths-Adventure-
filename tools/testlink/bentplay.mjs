@@ -42,7 +42,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([n,
   let cut = 0, looks = 0;
   const until = async (f, s, what) => { for (const end = Date.now() + s * 1000; Date.now() < end; await page.waitForTimeout(12)) { const q = await st(); if (q.state === 'on' || q.state === 'flies' || (q.state === 'cough' && q.out >= 0) || q.state === 'landed') { looks++; if (!q.whole) cut++; } if (f(q)) return q; } throw new Error(`${what}: ${JSON.stringify(await st())}`); };
   const shot = (k) => page.screenshot({ path: path.join(out, `${n}-${toy}${thumb}-${k}.jpg`), type: 'jpeg', quality: 84 });
-  const crowns = [], px = [], still = [], know = {}, zooms = [], says = [];
+  const crowns = [], spent = {}, px = [], still = [], know = {}, zooms = [], says = [];
   let rough = 0, unseen = 0, smoked = 0, fine = 0;
   try {
     await page.goto(url); await page.waitForFunction(() => window.__toy?.engine?.()?.pieces?.length, null, { timeout: 60000 });
@@ -56,10 +56,12 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([n,
       await until((q) => q.state === 'on', 6, 'to the tree'); await send('touchEnd', []);
     }
     await page.waitForTimeout(500);
-    let i = 0;
+    let i = 0, last = null;
     for (;;) {
       const q = await until((z) => z.state === 'on' || z.state === 'off' || z.done, 16, 'the next tree');
       if (q.done) break;
+      if (last) spent[last.k] = (spent[last.k] ?? 0) + q.t - last.t;
+      last = { k: q.tree, t: q.t };
       if (q.rest) { await until((z) => z.done, 12, 'the end'); break; }
       if (q.t - q0.t > 420) throw new Error('not done in 420 s');
       if (q.state === 'off') {
@@ -92,7 +94,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([n,
         // (it sees where he is and what tree that is for 0.35 s; an old one it holds before the wind, the others it pulls when the wind is there)
         await page.waitForTimeout(350 + roll() * 150);
         const thin = q.windy && !q.old && !q.still && !q.mouth && q.asks > 1, pull = q.mouth ? 0.7 : q.old || thin ? 1 : Math.min(1, q.asks), from = { x: hand === 'left' ? 90 : W - 90, y: H * 0.62, id: 1 }, len = 12 + pull * 63 * (1 + off() * 0.04), to = (u) => ({ ...from, x: from.x + side * 0.85 * len * u, y: from.y + 0.52 * len * u });
-        if (q.old) await until((z) => z.breath <= 0, 8, 'before the wind');
+        if (q.old) await until((z) => (q.dx > 0 ? 1 : -1) * z.breath <= 0, 8, 'before the wind');
         { const g = await st(); crowns.push([g.tip, g.crown, q.tree + 1]); } await send('touchStart', [from]); for (let k = 1; k <= 7; k++) { await send('touchMove', [to(k / 7)]); await page.waitForTimeout(20); }
         const h0 = (await st()).t;
         if (q.mouth) await until((z) => z.breath < -0.4, 9, 'the breath in');
@@ -103,12 +105,12 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([n,
         w.n++; if (s.caught) fine++; says.push(`${q.tree + 1}:${s.k.toFixed(2)}${s.caught ? '*' : made ? '+' : '-'}@${(d.t - q0.t).toFixed(0)}`);
         continue;
       }
-      const sick = q.rough && thumb !== 'wild' ? (rough++ ? 0.75 : 0.2) : 0;
+      const way = q.dx > 0 ? 1 : -1, sick = q.rough && way > 0 && !q.old && !w.flown && thumb !== 'wild' ? (rough++ ? 0.75 : 0.2) : 0; // (way: the breath that helps from here. Flown over it once, it has seen that no wind is needed)
       const habit = q.mouth && !wild, waits = !wild && !sick && (habit || q.old || ((thumb !== 'child' || q.misses >= 2) && w.want > 1));
       if (habit) w.want = 1;
       // (at the old tree out of habit too: it sees the wind blow, pulls, lets go. After a miss the late one, after two the child, has seen that it gives nothing so, and holds the pull till the wind comes)
       const holds = q.old && !wild && w.n >= (thumb === 'child' ? 2 : 1);
-      if (q.old && !wild) { w.want = 1.4; if (!holds) await until((z) => z.breath > 0.3, 8, 'the wind'); else await until((z) => z.breath <= 0, 8, 'before the wind'); }
+      if (q.old && !wild) { w.want = 1.4; if (!holds) await until((z) => way * z.breath > 0.3, 8, 'the wind'); else await until((z) => way * z.breath <= 0, 8, 'before the wind'); }
       const far = wild ? 0.2 + roll() * 1.1 : (sick ? 1 : Math.min(1, w.want)) * (thumb === 'child' ? 1 + off() * 0.15 : 1 + off() * 0.05), len = Math.min(78, 12 + far * 63), slope = wild ? roll() * 1.3 : 0.5 + off() * (thumb === 'child' ? 0.4 : 0.15);
       const from = { x: hand === 'left' ? 90 : W - 90, y: H * 0.62, id: 1 }, to = (u) => ({ ...from, x: from.x + side * (wild && roll() < 0.12 ? -1 : 1) * Math.cos(slope) * len * u, y: from.y + Math.sin(slope) * len * u });
       const steps = wild ? 4 : 9;
@@ -129,12 +131,12 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([n,
       if (thumb === 'look') await shot(`${String(i).padStart(2, '0')}c-down`);
       const made = !s.fell && (!!s.caught || Math.abs(s.y + q.up) < 8); if (s.caught) fine++; w.n++;
       says.push(`${q.tree + 1}:${s.k.toFixed(2)}${s.caught ? '*' : made ? '+' : s.fell ? '-' : '='}`);
-      if (!made && !wild && !q.old) { const far = over !== null && over > Math.abs(q.dx); if (far) w.hi = Math.min(w.hi, s.k); else w.lo = Math.max(w.lo, s.k); if (w.hi - w.lo < 0.06) { w.lo = Math.max(0.1, w.lo - 0.2); w.hi = Math.min(1.5, w.hi + 0.2); } w.want = Math.min(1.36, far ? (w.lo + w.hi) / 2 : Math.max((w.lo + Math.min(w.hi, w.lo + 0.45)) / 2, w.lo + 0.1)); }
+      if (!made && !wild && !q.old) { const far = over !== null && over > Math.abs(q.dx); if (far) { w.hi = Math.min(w.hi, s.k); w.flown = true; } else w.lo = Math.max(w.lo, s.k); if (w.hi - w.lo < 0.06) { w.lo = Math.max(0.1, w.lo - 0.2); w.hi = Math.min(1.5, w.hi + 0.2); } w.want = Math.min(1.36, far ? (w.lo + w.hi) / 2 : Math.max((w.lo + Math.min(w.hi, w.lo + 0.45)) / 2, w.lo + 0.1)); }
       await page.waitForTimeout(wild ? 60 : 250);
     }
     const q = await st(); await shot('99-done');
     console.log(`${n} ${toy} ${thumb} ${hand}${easy ? ' easy' : ''}: DONE in ${(q.t - q0.t).toFixed(0)} s, ${q.shots.length} throws (${fine} into the leaves), misses by tree ${Object.keys(know).map((k) => know[k].n - 1).join(' ')}; he is ${(84 * Math.min(...zooms)).toFixed(0)} px on the glass at the least; ledge or tree out of the picture as he lets go: ${unseen}; throws after three misses: ${smoked}; he was not whole in the picture ${cut} of ${looks} looks`);
-    console.log(`   ${says.join(' ')}\n   the next leaves, px under the top as he begins to pull, the three highest (tip, leaves, tree): ${crowns.sort((a, b) => a[0] - b[0]).slice(0, 3).map((z) => z.join(',')).join(' ')}\n   px by throw (!: the way on not all in the picture): ${px.join(' ')}${still.length ? `\n   the pull held still, the longest: ${still.sort((a, b) => b[0] - a[0]).slice(0, 5).map((z) => `${z[0].toFixed(1)}s@${z[2]}`).join(' ')}; on a tree before he pulls: ${still.sort((a, b) => b[1] - a[1]).slice(0, 5).map((z) => `${z[1].toFixed(1)}s@${z[2]}`).join(' ')}` : ''}`);
+    console.log(`   ${says.join(' ')}\n   s by tree (with the way there and every miss): ${Object.entries(spent).map(([k, v]) => `${Number(k) + 1}:${v.toFixed(0)}`).join(' ')}\n   the next leaves, px under the top as he begins to pull, the three highest (tip, leaves, tree): ${crowns.sort((a, b) => a[0] - b[0]).slice(0, 3).map((z) => z.join(',')).join(' ')}\n   px by throw (!: the way on not all in the picture): ${px.join(' ')}${still.length ? `\n   the pull held still, the longest: ${still.sort((a, b) => b[0] - a[0]).slice(0, 5).map((z) => `${z[0].toFixed(1)}s@${z[2]}`).join(' ')}; on a tree before he pulls: ${still.sort((a, b) => b[1] - a[1]).slice(0, 5).map((z) => `${z[1].toFixed(1)}s@${z[2]}`).join(' ')}` : ''}`);
   } catch (e) { bad++; console.log(`${n} ${thumb} FAIL ${e.message}\n   ${says.join(' ')}`); await shot('fail'); }
   if (errors.length) { bad++; console.log(`${n} errors: ${errors.join(' | ')}`); }
   await ctx.close();
