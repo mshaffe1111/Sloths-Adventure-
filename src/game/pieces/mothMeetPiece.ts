@@ -204,7 +204,9 @@ export class MothMeetPiece implements StagePiece {
     ctx.restore();
   }
 }
-export const MOTH_MEET_PIECE: PieceKind = { id: 'mothMeet', start: (stage, host) => ((mothPaint.on = !stage.gray), mothPaint.on && (loadNightWood(), loadInWood(), crownsThere()), stage.moths?.length === 1 && stage.moths[0].meets ? new MothMeetPiece(host, stage.moths[0]) : null) };
+/** the pictures of the wood she is met in, asked for as a level with her begins, and in no other (pieceLoads.test.ts) */
+export const warmWood = (): void => { loadNightWood(); loadInWood(); crownsThere(); };
+export const MOTH_MEET_PIECE: PieceKind = { id: 'mothMeet', start: (stage, host) => { mothPaint.on = !stage.gray; if (!(stage.moths?.length === 1 && stage.moths[0].meets)) return null; if (mothPaint.on) warmWood(); return new MothMeetPiece(host, stage.moths[0]); } };
 /** gray: stars, each always in its own place; `there`: how much of one is seen at (x, y), 0..1; none before a rock */
 export function drawStars(ctx: CanvasRenderingContext2D, x0: number, x1: number, y0: number, y1: number, alpha: number, there: (x: number, y: number) => number, rocks: PieceHost['platforms']): void {
   const near = rocks.filter((q) => !q.broken && q.x < x1 && q.x + q.width > x0 && q.y < y1 + 80);

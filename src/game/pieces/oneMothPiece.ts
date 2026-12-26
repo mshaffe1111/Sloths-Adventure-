@@ -10,7 +10,7 @@ import { AlongPiece, near } from './alongPiece.ts';
 import { MothPiece } from './mothPiece.ts';
 import { MothLightPiece } from './mothLightPiece.ts';
 import { MothFlyPiece } from './mothFlyPiece.ts';
-import { MothMeetPiece } from './mothMeetPiece.ts';
+import { MothMeetPiece, warmWood } from './mothMeetPiece.ts';
 import { MothQuietPiece } from './mothQuietPiece.ts';
 
 /** how cross she already is as each part begins (0..1): a little more each time, and a little less for having carried him */
@@ -90,4 +90,4 @@ export class OneMothPiece implements StagePiece {
   }
 }
 
-export const ONE_MOTH_PIECE: PieceKind = { id: 'moth', start: (stage, host) => ((mothPaint.on = !stage.gray), stage.moths && stage.moths.length > 1 && stage.moths.some((r) => r.along || r.fly) ? new OneMothPiece(host, stage.moths, stage.greatMoth) : null) };
+export const ONE_MOTH_PIECE: PieceKind = { id: 'moth', start: (stage, host) => ((mothPaint.on = !stage.gray), stage.moths && stage.moths.length > 1 && stage.moths.some((r) => r.along || r.fly) ? (mothPaint.on && warmWood(), new OneMothPiece(host, stage.moths, stage.greatMoth)) : null) };
