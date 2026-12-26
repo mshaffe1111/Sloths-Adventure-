@@ -6,7 +6,7 @@ import { BOULDER, FLIP } from './flipStep.ts';
 import { PLATE, PlateRoad, roadFaults, type RoadRow } from './plateRoad.ts';
 import { tower95 } from './direct/level95.ts';
 import type { Platform } from './types.ts';
-import { play95 } from '../../tools/engine/hand95.ts';
+import { play95 } from '../../tools/engine/whole95.ts';
 
 const DT = 1 / 30, Y = 500, SET = ['normal', 'easy'] as const;
 /** a road of `n` plates, 250 px apart, between two rocks; and him, set where the test wants him */

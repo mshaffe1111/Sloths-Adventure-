@@ -1,6 +1,6 @@
 // 9-5 WHOLE, PLAYED WITH NO SCREEN by the hands of hand95.ts: how long it takes, what is lost and where.
 //   npx tsx tools/engine/play95.ts [plays] [sure|child] [easy] [--tell]
-import { play95 } from './hand95.ts';
+import { play95 } from './whole95.ts';
 const N = Number(process.argv[2] ?? 5), sure = process.argv.includes('sure'), s = process.argv.includes('easy') ? 'easy' : 'normal', all: ReturnType<typeof play95>[] = [];
 for (let n = 0; n < N; n++) {
   const p = play95(s, sure, 11 + 7919 * n, process.argv.includes('--tell')); all.push(p);
