@@ -1,3 +1,43 @@
+# 9-1 Pepper Air, the full level (ENG-W6LEAF, Sat 12-26)
+
+**Pages:** gray `python3 tools/testlink/build.py --toy w91`, painted `--toy w91p`. Places: `src/game/direct/level91.ts`. Still a toy page: not in `direct/world9.ts`, no pull request.
+
+## The way, and what each place asks
+| | Asks | Built on |
+|---|---|---|
+| Bare feet | one small hot plate before he has a stick | nothing yet |
+| The stand, the high step | stay on the glass; pull down once | |
+| Three bellies | steer | |
+| Three who breathe | **wait** for the full one | the bellies |
+| No shade | the stick is a tree; a cub on a hot plate, nobody has to | pulling down |
+| The low roof | a **worn** stick is the right one | wear |
+| Three under the rock | go while they are **empty**: the same rule, the other way round | the breathing, the roof |
+| His own stairs, four of them | a tall tree each; one over a gorge; one after hot ground; one up to somebody who breathes. The hard place | all of it |
+| The peak, six bellies down | hold on and look; the cub he helped lies by its mother | the bellies |
+| The pool | the last one comes in after him; his last stick stays, small and burnt, with one leaf | |
+
+## Four things the players taught me
+- **The gorge** put my pretend children back 13 times a run. It has soft earth now: whoever falls in grows a tree there and gets up on either side. Since then nobody is put back on the stairs.
+- **A tree that was too small** at a wall was a trap. A stick pushed in deep on its crown makes it shoot up a bit (8 px). A fresh stick is quicker.
+- **Who goes back a step and comes again** counted as not stuck, and was not shown the pull. He does now.
+- **Who walked straight on** at the pool never saw the jaguar come in. He wades in the water now, and the picture holds both, upright too (SCOUT-W7).
+
+Also from SCOUT-W7: on foot he no longer walks through who lies there, the paws lift him onto the belly. From a high edge the picture shows who lies below.
+
+## CHECKED
+- Built painted page, real touches, Normal, all out: upright late 140, child 144, holds 134, steady 108 s; sideways late 176, child 113, steady 128, holds 132 s. The two late runs are from just before the door moved 170 px on. Middle: 133 s.
+- In the engine, Normal and Easy: a hand that knows all of it 86 s, twelve random children each about 110 s, all out. Who only holds on and never pulls gets there in about 4.5 minutes.
+- 28 tests of the stick; tsc, generality PASS; draw check 9-91 and 9-92 PASS (before the pool's last change).
+- Full suite: @@
+## NOT CHECKED
+A real child, a phone, Easy on the page, sounds by ear (the knock on the rock is new), the lock of the live levels.
+## What I do not trust
+- Who knows it all needs under 1:30. The two minutes are a first time's.
+- My random children pull often. A real one who never pulls hangs about at each wall.
+- The restless thumb is still put back one to three times on the wide field.
+
+---
+
 # 9-1 Pepper Air, third round (ENG-W6LEAF, Fri 12-25)
 
 **Pages:** gray `python3 tools/testlink/build.py --toy w91`, painted `--toy w91p` (ART-W6's 4e1006ea5 is in): one layout, one set of rules.
@@ -28,14 +68,3 @@ A real child, a phone, Easy on the page, sounds by ear, the full suite, the lock
 - One jaguar only lies near soft earth. Who plants just at the wall gives shade to nobody.
 - He sleeps half behind the trunk and half behind Pokey. Small trees cover only his head.
 - The restless thumb is still put back three times.
-
-## The real level's other 80 seconds (a proposal; nothing of it is built)
-1. **Bare feet first (8 s).** One small hot plate before the stand: he hops, "ow". Now he knows what the stick is for.
-2. **Thorns between the plates (10 s).** Feet don't go there, the stick does. New: on it he is safer than beside it.
-3. **The sleeper who breathes (12 s).** His belly goes up and down, slowly. Up it throws far, down only a little. New: he waits for it.
-4. **The low roof (10 s).** A pushed-in stick bumps his head; a worn one just fits under. New: a stump is good for something.
-5. **Three soft places up a slope (12 s).** Each crown is the next step. New: he plants his own stairs.
-6. **The cub on the hot plate (10 s).** No shade near, soft earth beside it. Nobody has to. Who plants there finds it on the stairs later, asleep on its mother.
-7. **The peak (8 s).** The picture goes back once over the burnt land: only his trees are green, somebody lies under each. Far up, a throat is cleared.
-8. **Two big ones nose to nose over a gorge (10 s).** Belly to belly and back, higher each time, then over. New: he gathers height.
-Together 80 s. If one must go: 8 first, then 2.

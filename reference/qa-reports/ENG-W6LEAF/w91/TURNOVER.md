@@ -1,4 +1,8 @@
-# 9-1 Pepper Air: turnover (ENG-W6LEAF, Fri 12-25, evening)
+# 9-1 Pepper Air: turnover (ENG-W6LEAF, Sat 12-26)
+
+**Sat 12-26:** the full level is built on the toy pages (REPORT.md, first part). Places moved to `src/game/direct/level91.ts`; `stickHarness.ts` keeps the toys. Thumbs now: `npx tsx tools/testlink/pepperplay.mjs` (it reads the places itself). Next: SCOUT-W7's read, Easy on the page, then words, finds, pictures and the two lines in `direct/world9.ts`.
+
+Below: Friday's note.
 
 **Where it stands:** a finished toy, gray and painted, not a level. Not on main, not in `direct/world9.ts`, no pull request. Branch t-eng-w6leaf, on main f4ea3b3b5, with t-eng-w7face bcbdfd7f8 (heat) and ART-W6's 4e1006ea5 (paint) merged in.
 

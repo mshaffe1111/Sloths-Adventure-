@@ -12,6 +12,8 @@ import { drawBasin, drawBasinFront, drawBellyTurned, drawCarried, drawEarth, dra
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 
 /** a tree: how long it grows (s); how tall and wide from a stump and from a whole stick (px); he takes a stick this near (off a tree: anywhere under its crown), this soon after it stands */
+/** how fast he goes in the pool (px a second) */
+const WADES = 95;
 export const TREE = { /** a stick pushed in deep on its crown makes a small tree shoot up a bit (px), never over a tall one: who keeps at it gets there, who brings a fresh stick is there sooner */ shoots: 8, grows: 0.55, low: 98, high: 172, narrow: 130, wide: 236, reach: 60, snaps: 0.22, crown: 22 } as const;
 /** the basin is wider than a bounce is long: nobody bounces over it, and the last belly's throw ends in it */
 /** his own hop, thumb left there (px) */
@@ -305,10 +307,10 @@ export class StickPiece implements StagePiece {
     const home = this.row.bellies![n], id = this.row.bellyIds[n], pl = host.platforms.find((q) => q.id === id), edge = this.hot.find((o) => home.x > o.x0 && home.x < o.x1 && Math.abs(o.y - home.y) < 12)?.x1 ?? home.x;
     if (!pl || b.x - home.x > 700) return;
     const was = this.friend, f = (this.friend = friendAt(host.t - this.splash, home, edge, b)), on = f.in && p.grounded && host.standingOnId === id;
+    // (both of them whole in the picture from the moment he lets himself go, his face too)
+    if (f.turn > 0 && Math.abs(p.x - b.x) < 230) { BOX.x0 = Math.min(p.x, f.x + this.drift) - 130; BOX.x1 = Math.max(p.x + 40, f.x + this.drift + 150); BOX.y0 = Math.min(p.y - 110, f.y - 90); BOX.y1 = b.y + 30; host.frame(BOX); host.focus(BOX); }
     if (!f.in) { if (f.turn > 0) pl.broken = true; if (was && !was.turn && f.turn > 0) sound.playLog(); return; }
     if (this.hiss2 < 0) { this.hiss2 = host.t; pl.broken = false; pl.y = b.y - FRIEND.belly; sound.playSplash(2); host.shake(0.2); this.burst(f.x, b.y - 8, 9, false); this.log.push({ t: host.t, what: 'friend', x: f.x, y: b.y }); }
-    // (both of them whole in the picture, his face too)
-    if (Math.abs(p.x - b.x) < 190) { BOX.x0 = Math.min(p.x, f.x) - 130; BOX.x1 = Math.max(p.x + 40, f.x + this.drift + 150); BOX.y0 = p.y - 110; BOX.y1 = b.y + 30; host.frame(BOX); host.focus(BOX); }
     const go = on ? Math.min(FRIEND.drift * dt, FRIEND.to - FRIEND.at - this.drift) : 0;
     this.drift += go; f.x += this.drift;
     if (on) p.x += go;
@@ -328,6 +330,8 @@ export class StickPiece implements StagePiece {
   private feet(dt: number, host: PieceHost) {
     const p = host.player, b = this.row.basin, door = host.heat?.();
     if (b && this.splash < 0 && p.grounded && Math.abs(p.x - b.x) < BASIN / 2 && Math.abs(p.y - b.y) < 14) { this.splash = host.t; sound.playSplash(2); this.burst(b.x, b.y - 8, 9, false); this.log.push({ t: host.t, what: 'hiss', x: p.x, y: p.y }); if (this.run.has) { p.vx = 0; this.run.on = this.run.has = false; this.last = { x: b.x + 236, y: b.y }; sound.playLog(); } }
+    // (in the water he wades: so he is still there when somebody comes in after him)
+    if (b && this.splash >= 0 && p.grounded && Math.abs(p.x - b.x) < BASIN / 2 + 10 && Math.abs(p.y - b.y) < 20) p.vx = Math.max(-WADES, Math.min(WADES, p.vx));
     if (this.run.on) door?.coolHim();
     this.pawed(host);
     const hot = p.grounded && !this.run.on && this.hotAt(host, p.x, p.y), lands = hot && !this.stood;
