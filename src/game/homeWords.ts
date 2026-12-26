@@ -13,6 +13,9 @@ export const HOME_SAYS = {
   cold: "This one's cold. Give it a light.", sit: "It's cold. Sit with it.", tree: 'Up the tree!', back: 'Stand in a flower. Then tap.', oneLeft: 'One light left! Find a flower.',
 } as const;
 export type HomeSay = keyof typeof HOME_SAYS;
+/** what is taught where he comes to it, once (the piece's `tells`): each a first time in dotTips.ts, or Normal never hears it. The others are for him who is lost */
+export type HomeTeach = 'hop' | 'trunk' | 'gate' | 'cold' | 'tree' | 'sit' | 'oneLeft';
+export const HOME_TEACHES: readonly HomeTeach[] = ['hop', 'trunk', 'gate', 'cold', 'tree', 'sit', 'oneLeft'];
 type Where = { rows: readonly HomeRow[]; runs: readonly HomeRun[]; at: number };
 const near = (h: Hero, q: Place, d: number): boolean => Math.abs(h.x - q.x) < d;
 /** he has drunk from a flower */
@@ -21,7 +24,7 @@ const drank = (r: HomeRow, s: HomeRun): boolean => r.flowers.some((f, i) => !f.c
 const byTree = (r: HomeRow, h: Hero): boolean => !!r.foot && near(h, r.foot, 330);
 
 /** the line for where he has just come to, or none (each is said once: the piece remembers) */
-export function comes({ rows, runs, at }: Where, h: Hero): HomeSay | null {
+export function comes({ rows, runs, at }: Where, h: Hero): HomeTeach | null {
   const r = rows[at], s = runs[at], stands = h.grounded && s.lift < 0;
   if (!at && r.turns) {
     if (s.phase === 'home') return !stands || !Number.isNaN(s.firstT) ? null : near(h, r.door, 330) ? 'gate' : near(h, r.bed, 420) ? 'trunk' : null;

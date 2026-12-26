@@ -101,6 +101,15 @@ export const FIRST_OF: Readonly<Record<string, string>> = {
   "The roots go dark. Stay in the firefly's light.": 'firefly',
   'Too high. Stay close to the firefly, Pokey.': 'firefly',
   'High water swells that root door shut.': 'w6water',
+  // World 8's 8-4 Lights Out (homeWords.ts HOME_SAYS: no rows, keyed by their words): what she teaches where he comes to it. Without this Normal's Tips never says one of them (READ-2, 12-26: he stood
+  // 13 s before the first open flower and heard nothing; the toy page shows every line, so nobody saw it). directLevel84.test.ts holds every one of them
+  'Hop into a flower.': 'homeHop',
+  'Home again! The flowers will carry you.': 'homeRide',
+  'Not yet! On past the gate.': 'homeGate',
+  "This one's cold. Give it a light.": 'homeGift',
+  'Up the tree!': 'homeTree',
+  "It's cold. Sit with it.": 'homeSit',
+  'One light left! Find a flower.': 'homeLow',
   // (the zones' first lines, engine.ts ZONE_LINE: the same things the stage hints teach, so each is said once)
   'Sticky webs! They slow you down.': 'web',
   'The tide rises and falls.': 'tide',

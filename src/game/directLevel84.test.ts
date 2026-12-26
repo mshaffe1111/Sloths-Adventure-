@@ -10,10 +10,11 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { LEVEL_84 } from './direct/level84.ts';
 import { setDifficulty } from './difficulty.ts';
 import { stageBackdropStem } from './stageBackdrops.ts';
-import { HOME_SAYS, Lost, nextPlace } from './homeWords.ts';
+import { HOME_SAYS, HOME_TEACHES, Lost, nextPlace } from './homeWords.ts';
 import { clearFlag, flagFor } from './flagResume.ts';
 import { dirOf, headOf, HOME, homeFaults } from './homeFlowers.ts';
 import { asNativeApp, run, step } from './saveEngineHarness.ts';
+import { firstOf } from './dotTips.ts';
 import { helpAllows } from './dotGuideHelp.ts';
 import { engineGuideLine } from './dotLines.ts';
 import { praiseFor } from '../components/stageSummary.ts';
@@ -148,5 +149,15 @@ test('THE GREAT TREE: whoever keeps pushing the way he ran lets go of a trunk af
       assert.ok(low < y + 30, `${setting}, trunk at ${v.x}, pushing ${push}: ${low - y} px down`);
     }
     assert.ok(r.foot);
+  }
+});
+
+test('ON NORMAL TOO DOT TEACHES IT (READ-2, 12-26: not a word of hers came there): each of her lessons is said on Tips the first time, each on its own, and on Help; none on Quiet, nor on Tips again', () => {
+  const things = HOME_TEACHES.map((k) => firstOf(HOME_SAYS[k])); assert.equal(new Set(things).size, HOME_TEACHES.length); assert.ok(!things.includes(undefined), `${things}`);
+  for (const k of HOME_TEACHES) {
+    const l = engineGuideLine(HOME_SAYS[k], '8-4', { dot: true })!; assert.ok(l, k);
+    const heard = (help: 'reminders' | 'teach' | 'quiet', seen: string[]) => helpAllows(l, help, new Set(seen.flatMap((t) => [t, `mech:${t}`])));
+    assert.ok(heard('reminders', []), `${k}, Tips`); assert.ok(heard('teach', []), `${k}, Help`); assert.ok(!heard('quiet', []), `${k}, Quiet`);
+    assert.ok(!heard('reminders', things as string[]), `${k}, Tips, once taught`); assert.ok(heard('reminders', things.filter((t) => t !== firstOf(HOME_SAYS[k])) as string[]), `${k}, after the others`);
   }
 });
