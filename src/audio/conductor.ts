@@ -33,7 +33,7 @@ import { taiko, woodblock } from './instruments.ts';
 import { CueClock, HUM_LEVEL, SOFT_TONE, humVoice, type HumBuses } from './humVoice.ts';
 import { HumPointVoice } from './humPointVoice.ts';
 import { MonarchHum, type HumAt } from './monarchHum.ts'; // (DIRECT-65)
-import { lineFree } from './line.ts';
+import { lineFree, musicTurn } from './line.ts';
 import { STINGS } from './stingers.ts';
 import { busLevels, DEFAULT_MUSIC, DEFAULT_SFX } from './volumeCurve.ts';
 
@@ -200,7 +200,7 @@ export class Conductor {
           // (through the quiet places' own gain, quietBus.ts: the music can sink away and nothing else with it)
           this.quietBus = new QuietBus(core, this.wantQuiet);
           this.loops = new LoopPlayer(ctx, this.quietBus.input, m.manifest, m.musicUrl);
-          this.loops.line = lineFree;
+          this.loops.line = musicTurn;
           if (this.wantTheme) this.startTheme(this.wantTheme, this.wantOpts, true);
         })
         .catch(() => {});

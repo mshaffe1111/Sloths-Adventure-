@@ -88,6 +88,7 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["help.swingGrab", "", "guide", "help", null, "Flick up into the vine to grab it.", null, "flick-up", "vine"],
   ["help.swingLeap", "", "guide", "help", null, "Flick up at the front of the swing.", null, "flick-up", "landing"],
   ["help.turnBack", "", "guide", "help", null, "Slide the other way to turn back.", null, "slide", "pokey"],
+  ["help.twice.breath", "", "guide", "help", null, "Don't stop on the pads. Keep hopping!", null, null, "lily pads"],
   ["help.twice.crumble", "", "guide", "help", null, "Shaky branches drop. Keep sliding!", null, null, "crumbling branch"],
   ["help.twice.foe", "", "guide", "help", null, "Tap to punch it before it gets close.", null, "tap", "the foe that hit him"],
   ["help.twice.gap", "", "guide", "help", null, "Flick up a little before the edge.", null, "flick-up", "gap edge"],

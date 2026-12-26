@@ -8,6 +8,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { TouchGestures, type GestureEnv, type GestureSink } from './touchGestures.ts';
 import { TouchRig, stroke } from './touchRig.ts';
+import { RealPlay, type Pad } from './realPlay.ts';
+import type { Platform } from './types.ts';
 
 type Dir = 'left' | 'right' | 'none';
 function glass(W: number, flip: boolean, help: boolean, near: boolean, on: { vine?: boolean; dug?: boolean } = {}) {
@@ -198,4 +200,106 @@ test('IN THE GAME: from either half one stroke up and over carries him that way 
     const near = flies(0.3, 60, 560); for (const fx of [0.53, 0.72]) { const far = flies(fx, 60, 560), curl = flies(fx, 60, 34); if (!(far.x > near.x * 0.55 && far.up > 60)) bad.push(`${w}, ${s}, from ${fx}: ${far.x} px over, ${far.up} up; from the steering half ${near.x}`); if (Math.abs(curl.x) > 4 || !(curl.up > 60)) bad.push(`${w}, ${s}, the curl from ${fx}: ${curl.x} px over, ${curl.up} up`); }
   }
   all(bad);
+});
+
+/**
+ * PUT BACK WITH THE THUMB STILL DOWN, HE STANDS TILL IT IS A NEW PUSH (engine.ts oldThumb, freshThumb.ts; DIRECT-59, 12-24). The engine's two put-backs, the soft fall and the flag, on the real engine
+ * at 30 fps. Before, the pause on his steering ended after 0.35 s whatever the thumb did: in 4-4 one held thumb ran him off the same edge three times in three seconds, and the game was over.
+ * (Who sets him down, and why: setDowns.test.ts. What he is told if he holds on: liftAgain.test.ts)
+ */
+type Finger = { id: number; x: number } | null;
+type Inside = { softOn: boolean; softAt: { x: number; y: number } | null; softFall(): boolean; checkpoint: { x: number; y: number }; respawnAtCheckpoint(why: string): void; input: { steerFinger: (() => Finger) | null } };
+const HELD: Pad = { right: true };
+/** a bare floor; he runs right, holding it, and the engine puts him back at 900 */
+function back(by: 'soft fall' | 'flag', finger: Finger = null) {
+  const r = new RealPlay('1-1', 1), e = r.e as unknown as Inside;
+  r.bare([{ id: 1, x: 0, y: 800, width: 6000, height: 40, type: 'solid' } as Platform]);
+  if (finger) e.input.steerFinger = () => ({ ...finger });
+  r.stand(400, 800);
+  const run = (frames: number, pad: Pad) => { for (let i = 0; i < frames; i++) r.frame(pad); return r.p.x; };
+  run(20, HELD);
+  if (by === 'flag') { e.checkpoint = { x: 900, y: 800 }; e.respawnAtCheckpoint('pit'); } else { e.softOn = true; e.softAt = { x: 900, y: 800 }; assert.ok(e.softFall()); }
+  /** frames from this push till he moves */
+  const answers = (pads: Pad[]) => { for (let i = 0; i < 60; i++) { r.frame(pads[Math.min(i, pads.length - 1)]); if (Math.abs(r.p.vx) > 5) return i + 1; } return Infinity; };
+  return { r, run, answers };
+}
+for (const by of ['soft fall', 'flag'] as const) {
+  test(`${by}: the push he was put back with does nothing, however long it is held`, () => {
+    const t = back(by), x = t.run(1, HELD);
+    assert.ok(Math.abs(t.run(30 * 20, HELD) - x) < 3, `${x} to ${t.r.p.x}`);
+  });
+  test(`${by}: a new push is answered at once, in the pause and long after it`, () => {
+    for (const waited of [3, 30, 150]) for (const [name, pads] of [
+      ['let go and pushed', [{}, HELD]], ['turned', [{ left: true }]], ['a flick', [{ right: true, press: true, jump: true }, { right: true, jump: true }]],
+    ] as Array<[string, Pad[]]>) {
+      const t = back(by);
+      t.run(waited, HELD);
+      const n = t.answers(pads);
+      assert.ok(n <= pads.length + 1, `${name}, ${waited} frames after: ${n} frames`);
+    }
+  });
+  test(`${by}: a flick frees the held push for good, not for the flick alone`, () => {
+    const t = back(by);
+    t.run(40, HELD);
+    t.run(4, { right: true, press: true, jump: true });
+    // (the finger that flicked may send him no way for a while, then the same way again: touchGestures.ts)
+    t.run(8, {});
+    const x = t.r.p.x;
+    assert.ok(t.run(60, HELD) > x + 200, `${x} to ${t.r.p.x}`);
+  });
+  test(`${by}: the same thumb moved a clear 30 px is a new push; one that only creeps is not; another finger is`, () => {
+    const f = { id: 1, x: 100 }, t = back(by), e = t.r.e as unknown as Inside;
+    e.input.steerFinger = () => ({ ...f });
+    // (put back once more, now that a finger is known)
+    e.checkpoint = { x: 900, y: 800 };
+    e.respawnAtCheckpoint('pit');
+    const x = t.run(5, HELD);
+    for (let i = 0; i < 180; i++) { f.x += 41 / 180; t.run(1, HELD); }
+    assert.ok(Math.abs(t.r.p.x - x) < 3, `crept: ${x} to ${t.r.p.x}`);
+    f.x += 16; t.run(1, HELD); f.x += 16;
+    assert.ok(t.answers([HELD]) <= 2, 'moved 32 px');
+    e.respawnAtCheckpoint('pit');
+    t.run(20, HELD);
+    f.id = 2;
+    assert.ok(t.answers([HELD]) <= 2, 'another finger');
+  });
+}
+test('put back with no thumb down: the first push is answered as ever', () => {
+  const t = back('flag');
+  t.run(30, {});
+  assert.ok(t.answers([HELD]) <= 2);
+});
+/** the same by real fingers: he runs, thumb 1 held; set back at 900; the thumb lies dead still */
+function lies(by: 'soft fall' | 'flag', ms: number) {
+  const r = new TouchRig('1-1', 1, 390), e = r.r.e as unknown as Inside & { pieceHost: { setBack(x: number, y: number, as: 'loss'): void }; oldThumb: { holds(): boolean }; respawnAtCheckpoint(why: string, take: boolean, note: boolean, as: 'loss'): void };
+  r.input.steerFinger = () => r.g.steerFinger();
+  r.r.bare([{ id: 1, x: 0, y: 2000, width: 9000, height: 300, type: 'solid' } as Platform]);
+  r.r.stand(1000, 2000); r.clear(); r.run(200);
+  r.push(stroke(1, [[0, 90, 690], [60, 140, 690]], false)); r.run(600);
+  assert.ok(r.p.vx > 100, 'he runs');
+  const back = () => { if (by === 'flag') { e.checkpoint = { x: 900, y: 2000 }; e.respawnAtCheckpoint('pit', true, true, 'loss'); } else e.pieceHost.setBack(900, 2000, 'loss'); r.run(ms); };
+  return { r, e, back };
+}
+test('LIFTED WITHOUT A TREMBLE, by real fingers: the thumb lay dead still since he was put back, and lifts where it lay; the game knows, and the next push moves him at once, by the same finger or another', () => {
+  for (const by of ['soft fall', 'flag'] as const) for (const ms of [40, 200, 900, 4000]) for (const next of [1, 2]) {
+    const { r, e, back } = lies(by, ms), say = `${by}, ${ms} ms, finger ${next}`;
+    back();
+    assert.ok(e.oldThumb.holds() && Math.abs(r.p.x - 900) < 3, `${say}: he stands`);
+    r.push([{ t: 0, k: 'u', id: 1, x: 140, y: 690 }]); r.run(80);
+    assert.equal(e.oldThumb.holds(), false, `${say}: it is off`);
+    const t0 = r.now; let at = Infinity;
+    r.push(stroke(next, [[0, 90, 690], [50, 140, 690]], false)); r.run(400, () => { if (at === Infinity && Math.abs(r.p.vx) > 5) at = r.now - t0; });
+    assert.ok(at < 120, `${say}: he goes after ${at} ms`);
+  }
+});
+test('A THUMB THAT LAY STILL WHILE A PIECE HAD THE THUMBS (thumbs.ts: a carved picture) is not heard till it moves: put back then, its first tremble is the old push all the same; lifted and put down, it is a new one', () => {
+  const { r, e, back } = lies('soft fall', 500);
+  (r.g as unknown as { env: { thumbs(): unknown } }).env.thumbs = () => r.input.thumbs;
+  r.input.takeThumbs({ down() {}, move() {}, up() {}, reset() {} }); r.run(200); r.input.takeThumbs(null); r.run(100);
+  back();
+  r.push([{ t: 0, k: 'm', id: 1, x: 141, y: 690 }, { t: 30, k: 'm', id: 1, x: 142, y: 690 }]); r.run(2000);
+  assert.ok(Math.abs(r.p.x - 900) < 3 && e.oldThumb.holds(), `a tremble ran him to ${r.p.x}`);
+  r.push([{ t: 0, k: 'u', id: 1, x: 142, y: 690 }]); r.run(50);
+  r.push(stroke(2, [[0, 90, 690], [50, 140, 690]], false)); r.run(300);
+  assert.ok(r.p.x > 910, 'a new push');
 });

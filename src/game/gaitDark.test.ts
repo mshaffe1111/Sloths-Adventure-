@@ -17,6 +17,7 @@ import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
+import { PushAgain } from './pushAgain.ts';
 import { setDifficulty } from './difficulty.ts';
 import { DARK, DARK_LEVEL, EASY, GAIT_TOY, NORMAL, TOY, gaitCfg } from './direct/gaitHarness.ts';
 import { withGaitToy } from './direct/gaitPlayHarness.ts';
@@ -341,6 +342,7 @@ function playDark(setting: 'normal' | 'easy', size: { w: number; h: number }, mo
         return has(r) && S.x1 - DARK_PAD >= left && S.x0 + DARK_PAD <= right;
       };
       let stage = 0, jumped = false;
+      const again = new PushAgain(e, 0.3);
       const dimWas = [0, 0, 0];
       for (let f = 0; f < 30 * 240; f++) {
         const had = piece.runs.map((r) => has(r));
@@ -369,7 +371,8 @@ function playDark(setting: 'normal' | 'easy', size: { w: number; h: number }, mo
         if (stage === 4) { if (close.s.phase === 'stand' && inView(close)) stage = 5; else pad = { right: true }; }
         // (the closing: he holds still; the wall broken, he watches it walk off into the dark, and walks out)
         if (stage === 5 && close.s.broke && !has(close)) pad = { right: true };
-        sim.frame(pad);
+        // (a foot came down on him: put back, the push he holds is an old one and does nothing (freshThumb.ts); this hand sees that he stands, lifts and pushes again)
+        sim.frame(again.pad(pad));
         seen.frames++;
         seen.maxWide = Math.max(seen.maxWide, e.frameWide as number);
         const n = piece.runs.filter(inView).length;
