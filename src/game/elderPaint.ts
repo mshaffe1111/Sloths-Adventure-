@@ -29,9 +29,11 @@ export function loadElder(): boolean {
   return there;
 }
 function stamp(g: G, n: keyof typeof AT, x: number, y: number) { const [sx, sy, w, h] = AT[n]; g.drawImage(im!, sx, sy, w, h, x, y, w / DOTS, h / DOTS); }
+/** (named one by one: a name put together reads as every sheet's walk to the art gate, artuse.mjs) */
+const WALK = ['walk0', 'walk1', 'walk2', 'walk3', 'walk4', 'walk5', 'walk6', 'walk7', 'walk8', 'walk9', 'walk10', 'walk11'] as const;
 /** him at 0, 0, looking right: `gone`: how far he has walked (px); `wings` 0..1: how far they are out */
 export function drawElder(g: G, gone: number, wings: number, t: number): boolean {
-  if (!loadElder()) return false; const n = `walk${((Math.floor((gone / STRIDE) * STEPS) % STEPS) + STEPS) % STEPS}` as keyof typeof AT, wing = (s: 1 | -1) => { g.save(); g.globalAlpha *= wings; g.translate(-2, -50); g.rotate(-0.55 + s * 0.16 + 0.42 * Math.sin(t * 46 + (s > 0 ? 0 : 0.6))); g.scale(-1, 1); stamp(g, 'wing', -4, -28); g.restore(); };
+  if (!loadElder()) return false; const n = WALK[((Math.floor((gone / STRIDE) * STEPS) % STEPS) + STEPS) % STEPS], wing = (s: 1 | -1) => { g.save(); g.globalAlpha *= wings; g.translate(-2, -50); g.rotate(-0.55 + s * 0.16 + 0.42 * Math.sin(t * 46 + (s > 0 ? 0 : 0.6))); g.scale(-1, 1); stamp(g, 'wing', -4, -28); g.restore(); };
   if (wings > 0.05) wing(-1); g.save(); g.scale(1, 1 + 0.012 * Math.sin(t * 1.5)); stamp(g, n, -FOOT[0], -FOOT[1]); g.restore(); if (wings > 0.05) wing(1); return true;
 }
 /** his face from the front, its middle at x, y; `k` 1: 68 px across */
