@@ -268,6 +268,6 @@ How I played, for all of today: as yesterday, the built page in a browser, the c
   - **440 wide:** 3 flicks, 3 across. **420 wide:** 5 flicks, 3 across, nobody lost, twice she held on to him.
   - **246/265 to the left ("Two at once"):** 6 flicks, 4 across, 1 lost. **200/240 ("The high climb"):** 3 flicks, 2 across, 1 lost.
   - Small numbers, a blind hand, no person. But it isn't "almost impossible" any more.
-- **What's left:** who doesn't hold a side there doesn't get across, whatever the moment. So everything hangs on the words "Hold to a side: wider!". They must come before the first flick, not after the first fall. When exactly they come I haven't checked.
+- **What's left:** who doesn't hold a side there doesn't get across, whatever the moment. So everything hangs on the words "Hold to a side: wider!". They come about 2.4 s after the catch, if he does nothing (seen in pictures 0.3 s apart). Whoever flicks sooner has never read them. Let them stand there from the catch on, the first time.
 - Three of the six losses came at the very first flick, without her holding on to him first. I don't know why; the moments: no side at the bottom of the swing; wrong side on the way back; right side on the way back.
 - Not checked: sideways, Easy. No page errors.
