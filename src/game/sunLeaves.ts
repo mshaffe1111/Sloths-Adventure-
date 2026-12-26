@@ -78,9 +78,12 @@ export class LastSun {
   hop = 9;
   private on = 0;
   constructor(readonly n: number) {}
-  open(i: number): boolean { return i === this.at || (i === this.at - 1 && this.at > 0); }
+  /** he fell among its leaves so often */
+  private fell = 0;
+  /** (who does not wait for it found the third one shut every time: after a fall it keeps one leaf ahead of him; SCOUT-W6, 12-26) */
+  open(i: number): boolean { return i === this.at || (i === this.at - 1 && this.at > 0) || (this.fell > 0 && this.at >= 0 && i === this.at + 1); }
   /** he fell: it comes back for him */
-  again(): void { if (this.at >= 0) { this.at = 0; this.hop = 0; } this.on = 0; }
+  again(): void { if (this.at >= 0) { if (this.at < this.n) this.fell++; this.at = 0; this.hop = 0; } this.on = 0; }
   step(dt: number, inIt: boolean, /** the kept leaf he stands on, or -1; as many as there are: he is over */ on: number): 'out' | 'star' | 'holds' | 'away' | null {
     this.hop += dt;
     if (this.out < 0) { /* (he runs through it, or leaves it: it is as it was) */ this.stood = inIt ? this.stood + dt : Math.max(0, this.stood - 2 * dt); if (this.stood < SUN.end.stand) return null; this.out = 0; return 'out'; }
@@ -89,7 +92,7 @@ export class LastSun {
     if (this.at < 0) { if (this.out < SUN.end.go) return null; this.at = 0; this.hop = 0; return 'holds'; }
     this.on = on >= this.at ? this.on + dt : 0;
     // (from the last one it is off as he touches it, and if he was too quick for it, when he is over)
-    if (this.at < this.n && (this.on > SUN.end.next || (on >= this.n - 1 && on >= this.at))) { this.at = on >= this.n ? this.n : this.at + 1; this.hop = 0; this.on = 0; return this.at < this.n ? 'holds' : 'away'; }
+    if (this.at < this.n && (this.on > (this.fell ? 0 : SUN.end.next) || (on >= this.n - 1 && on >= this.at))) { this.at = on >= this.n ? this.n : Math.min(this.n, Math.max(this.at, on) + 1); this.hop = 0; this.on = 0; return this.at < this.n ? 'holds' : 'away'; }
     return null;
   }
 }
