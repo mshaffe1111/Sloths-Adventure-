@@ -80,7 +80,7 @@ export function tower95(s: Setting): Tower95 {
   // (its end looks like one: a treat, and a rock too high to leap)
   rock(fx, fx + 170, spur.y, 110); rock(fx + 170, fx + 170 + END.w, spur.y - END.up, END.up + 110); lie(fx - 12, fx + 170, spur.y, 3);
   rock(t1.x + 170, t1.x + 290, t1.y - 105, 24); rock(t1.x + 10, t1.x + 130, t1.y - 205, 24);
-  const u1 = row(t1.x + 10, t1.y - 205, -1, [[g(150), 36], [g(170), 30], [g(250), 0], [g(165), 40], [g(180), 36]]);
+  const u1 = row(t1.x + 10, t1.y - 205, -1, [[g(150), 36], [g(170), 30], [g(195), 0], [g(165), 40], [g(180), 36]]);
   let up = u1.y - 24;
   rock(Math.max(u1.x - g(140), side + 201), side + 200, up, 90); shelf(up);
   over(o1.plates); over(u1.plates); lie(t1.x, t1.x + 300, t1.y, 3); turn(t1.x + 230, t1.y - 105, t1.x + 70, t1.y - 205);
@@ -100,14 +100,14 @@ export function tower95(s: Setting): Tower95 {
   const t2 = { x: px + g(130), y: py - 40 };
   rock(t2.x, t2.x + 280, t2.y, 110);
   rock(t2.x + 160, t2.x + 270, t2.y - 105, 24); rock(t2.x + 5, t2.x + 115, t2.y - 205, 24);
-  const u2 = row(t2.x + 5, t2.y - 205, -1, [[g(160), 30], [g(150), 0], [g(155), 30], [g(250), 10], [g(180), -30], [g(250), 10], [g(160), 30]]);
+  const u2 = row(t2.x + 5, t2.y - 205, -1, [[g(160), 30], [g(150), 0], [g(155), 30], [g(195), 10], [g(180), -30], [g(195), 10], [g(160), 30]]);
   up = u2.y - 24;
   rock(Math.max(u2.x - g(140), side + 201), side + 200, up, 90); shelf(up);
   over(takes.map((k) => lanes[k])); over(u2.plates); lie(t2.x, t2.x + 280, t2.y, 3); turn(t2.x + 215, t2.y - 105, t2.x + 60, t2.y - 205); rock(t2.x + 280, t2.x + 280 + END.w, t2.y - END.turn, END.turn + 110);
   paths.push([{ x0: side - 47, x1: side + 250, y: r }, ...on(takes.map((k) => lanes[k])), { x0: t2.x, x1: t2.x + 280, y: t2.y }, { x0: t2.x + 160, x1: t2.x + 270, y: t2.y - 105 }, { x0: t2.x + 5, x1: t2.x + 115, y: t2.y - 205 }, ...on(u2.plates), { x0: side - 47, x1: Math.max(side + 200, u2.x - g(140)), y: up }]);
   // (it comes down on the third of them and keeps to those three: he meets it once, and soon)
   const back2 = [2, 1, 0].map((k) => lanes.length + k);
-  const road2: RoadRow = { from: { x: side, floor: r }, lift: { x: side, floor: up }, lava: r + T.lava, x0: side - 60, x1: t2.x + 500, plates: [...lanes, ...u2.plates], lizard: { at: { x: side + 205, y: r }, takes, home: { x: t2.x + 235, y: t2.y } }, chase: { by: back2, home: { x: t2.x + 60, y: t2.y - 205 } } };
+  const road2: RoadRow = { from: { x: side, floor: r }, lift: { x: side, floor: up }, lava: r + T.lava, x0: side - 60, x1: t2.x + 500, plates: [...lanes, ...u2.plates], lizard: { at: { x: side + 205, y: r }, takes, home: { x: t2.x + 246, y: t2.y - 105 } }, chase: { by: back2, home: { x: t2.x + 60, y: t2.y - 205 } } };
   const lead = wall95('lead'), w5 = at(lead, X, up - T.over - low(lead));
   rows.push({ ...w5, road: road2 });
   const w6 = wall95('two'); rows.push(w6);

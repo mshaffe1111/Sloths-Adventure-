@@ -2,7 +2,7 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BOULDER, FLIP, FlickThumb, FlipWall, FOOT, OUT, boulderNext, fewest, flipFaults, type FlipRow } from './flipStep.ts';
+import { BOULDER, FLIP, FlickPair, FlickThumb, FlipWall, FOOT, OUT, boulderNext, fewest, flipFaults, type FlipRow } from './flipStep.ts';
 import { LAVA_TOY, lastWall95, lavaToyLayout, wall95, WALLS95, wallOf } from './direct/lavaHarness.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { RealPlay, withFixtureConfig } from './realPlay.ts';
@@ -69,15 +69,25 @@ test('it sinks: he drops to the step right below, which turns over too; over lav
   run(w, 2); assert.ok(w.says.includes('burn')); assert.equal(w.at, FOOT);
 });
 
-test('one flick is one step: the nearest way to it is meant; a flick in the air waits for the landing; a level one between two means neither', () => {
+test('one flick is one step: the nearest way to it is meant; a flick in the air waits for the landing; a level one between two is never lost: the red one, else up, never where the boulder is', () => {
   const w = new FlipWall(row(FIVE));
   assert.equal(w.aim(0.95, -0.3), 1, 'askew, and only one step that side');
   hop(w, UL); assert.equal(w.aim(0, -1), 2, 'straight up, with one step up there');
   hop(w, UR); assert.equal(w.at, 2); assert.equal(w.aim(1, 0), 1, 'down right is the only one to that side');
   const m = new FlipWall(row(['# #', ' # ', '# #', ' ^ ']));
   m.flick(...UR); m.step(DT); m.flick(...UL); run(m, 1); assert.equal(m.landed, 2, 'the second waited'); assert.equal(m.at, m.row.steps.findIndex((q) => q.x === 1000 && q.y === 1000 - 2 * FLIP.dy));
-  assert.equal(m.aim(1, 0.05), null); assert.notEqual(m.aim(0.9, -0.5), null);
+  const up = m.row.steps.findIndex((q) => q.x > 1000 && q.y < 1000 - 2 * FLIP.dy), low = m.row.steps.findIndex((q) => q.x > 1000 && q.y > 1000 - 2 * FLIP.dy);
+  assert.ok(up >= 0 && low >= 0); m.steps[up].red = m.steps[low].red = true; assert.equal(m.aim(1, 0.05), up); m.steps[up].red = false; assert.equal(m.aim(1, 0.05), low, 'the red one'); m.steps[low].red = false; assert.equal(m.aim(1, 0.05), up);
+  m.it = { at: up, phase: 'sits', t: 0, to: up, x: 0, y: 0 }; assert.equal(m.aim(1, 0.05), low, 'not onto the boulder'); m.it = null; assert.notEqual(m.aim(0.9, -0.5), null);
   assert.equal(m.aim(...DR), 1);
+});
+
+test('a lean and a flick together are one hop, whichever comes first, of one thumb or two; each alone is one too, a moment later only where it could mean two; two quick hops stay two', () => {
+  const got: string[] = []; let torn = true; const q = new FlickPair(() => torn, (x, y) => got.push(`${Math.abs(x) < 0.4 ? '' : x > 0 ? 'r' : 'l'}${Math.abs(y) < 0.4 ? '' : y > 0 ? 'd' : 'u'}`)), wait = (s: number) => { for (let t = 0; t < s - 1e-6; t += DT) q.step(DT); }, take = () => { wait(0.4); return got.splice(0).join(' '); };
+  q.hear(1, 0); wait(0.1); q.hear(0, -1); assert.equal(take(), 'ru', 'READ-2\'s own: 0.11 s of lean, and the flick');
+  q.hear(0, 1); wait(0.1); q.hear(-1, 0.1); assert.equal(take(), 'ld'); q.hear(0.66, -0.75); wait(0.1); q.hear(1, 0); assert.equal(take(), 'ru', 'the lean comes after');
+  q.hear(1, 0); assert.equal(got.length, 0); assert.equal(take(), 'r'); torn = false; q.hear(1, 0); assert.deepEqual(got, ['r'], 'only one step there: at once'); wait(0.1); q.hear(0, -1); assert.equal(take(), 'r');
+  q.hear(0.66, -0.75); wait(0.2); q.hear(-0.66, -0.75); assert.equal(take(), 'ru lu'); q.hear(0.66, -0.75); wait(0.1); q.hear(-0.66, 0.75); assert.equal(take(), 'ru ld', 'back the way he came is meant');
 });
 
 test('the thumb: a long slide is one flick; turned, it is the next, lifted or not; a rest says nothing', () => {

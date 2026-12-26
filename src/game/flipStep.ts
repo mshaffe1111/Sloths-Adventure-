@@ -32,6 +32,7 @@ export const FLIP = {
   near: 96, off: 150, /** ... and he walks the rest by himself (px/s) */ walk: 420,
   /** a thumb gone this far has said a way (css px); it says another when it has turned this much (the cosine), or lifted */
   flick: 20, turn: 0.45, /** back the way it came: this near to straight back (the cosine) */ straight: 0.8,
+  /** a lean and a flick that come so close together (s) are one hop: that is how he jumps to a side everywhere else (READ-2, 12-26) */ pair: 0.15, /** level, or straight up: less than this much of the other way (the part of 1) */ plain: 0.42,
   /** a flick this much off a step's own way (the cosine) is not meant for it */
   aim: 0.55,
   /** all black: this long (s) before it is told */
@@ -208,10 +209,17 @@ export class FlipWall {
     if (!this.still) { if (!this.fall) this.next = { x, y }; return; }
     this.go(x, y);
   }
+  /** would a flick this way, with a bit more up or down, or more to a side, mean another step? */
+  torn(x: number, y: number): boolean {
+    if (!this.still) return true;
+    const n = Math.hypot(x, y) || 1, plain = Math.abs(y) / n < FLIP.plain ? 'level' : Math.abs(x) / n < FLIP.plain ? 'straight' : null; if (!plain) return false;
+    const s = plain === 'level' ? [this.aim(x / n, -0.8), this.aim(x / n, 0.8)] : [this.aim(-0.8, y / n), this.aim(0.8, y / n)];
+    return s[0] !== s[1];
+  }
   /** the step a flick from here means: the one whose way is nearest its own */
   aim(x: number, y: number): number | null {
     const a = this.place(this.at), n = Math.hypot(x, y) || 1;
-    let best: number | null = null, most: number = FLIP.aim, second = -1;
+    let best: number | null = null, most: number = FLIP.aim, second = -1, other = -1;
     const next = flipNext(this.row, this.at);
     if (this.row.short !== undefined && this.at === this.row.short && this.onIt) next.push(OUT);
     for (const i of next) {
@@ -219,10 +227,13 @@ export class FlipWall {
       const b = this.place(i), d = Math.hypot(b.x - a.x, b.y - a.y);
       // (straight up or down between two: the side he faces)
       const c = ((b.x - a.x) * x + (b.y - a.y) * y) / (d * n) + (Math.sign(b.x - a.x) === this.facing ? 0.03 : 0);
-      if (c > most) { second = best === null ? -1 : most; most = c; best = i; } else if (c > second) second = c;
+      if (c > most) { second = best === null ? -1 : most; other = best ?? -1; most = c; best = i; } else if (c > second) { second = c; other = i; }
     }
-    // (level, with one over it and one under it as near: he meant neither for certain, and a wrong hop costs him)
-    if (best !== null && Math.abs(y) / n < 0.2 && most - second < 0.15) return null;
+    // (level, with one over it and one under it as near: the one the boulder is not on, else the red one, else up. He hopped on the spot there, and it cost READ-2 a heart on a step that sank)
+    if (best !== null && best >= 0 && other >= 0 && Math.abs(y) / n < 0.2 && most - second < 0.15) {
+      const on = (i: number) => [this.it, this.mate].some((q) => q && q.phase !== 'away' && q.phase !== 'cold' && (q.phase === 'leap' ? q.to : q.at) === i), worth = (i: number) => (on(i) ? 0 : 4) + (this.steps[i].red ? 2 : 0) + (this.place(i).y < a.y ? 1 : 0);
+      return worth(best) >= worth(other) ? best : other;
+    }
     return best;
   }
   /** he stands on the boulder */
@@ -412,6 +423,27 @@ export function fewest(r: FlipRow, first?: number): number | null {
   return null;
 }
 
+/**
+ * A LEAN AND A FLICK TOGETHER ARE ONE HOP, whichever comes first, of one thumb or of two: everywhere else that is a jump to the side. A plain one (level, or straight) that could mean two steps waits a moment for its other
+ * half; who has just been heard hears no second half as a hop of its own.
+ */
+export class FlickPair {
+  private half: { x: number; y: number; t: number } | null = null;
+  private last = { x: 0, y: 0, ago: Infinity };
+  constructor(private readonly torn: (x: number, y: number) => boolean, private readonly go: (x: number, y: number) => void) {}
+  private plain(x: number, y: number): 'level' | 'straight' | null { return Math.abs(y) < FLIP.plain ? 'level' : Math.abs(x) < FLIP.plain ? 'straight' : null; }
+  private say(x: number, y: number) { this.half = null; this.last = { x, y, ago: 0 }; this.go(x, y); }
+  /** (x and y: a way, one long) */
+  hear(x: number, y: number) {
+    const p = this.plain(x, y), h = this.half, l = this.last;
+    if (h) { const q = this.plain(h.x, h.y); if (p === q) return; const side = q === 'level' ? h.x : x, up = q === 'level' ? y : h.y; this.say(0.66 * Math.sign(side), 0.75 * Math.sign(up)); return; }
+    if (l.ago < FLIP.pair && x * l.x + y * l.y > -0.3) return;
+    if (p && this.torn(x, y)) { this.half = { x, y, t: 0 }; return; }
+    this.say(x, y);
+  }
+  step(dt: number) { this.last.ago += dt; const h = this.half; if (h && (h.t += dt) >= FLIP.pair) this.say(h.x, h.y); }
+  reset() { this.half = null; this.last.ago = Infinity; }
+}
 /**
  * ONE THUMB, ONE FLICK, ONE STEP. A long slide is still one: the thumb says a way when it has gone FLIP.flick px, and the next only once it has turned, or lifted. So a thumb that never leaves the
  * glass plays too: and as it comes back to where its flick began that is only its way back, and says nothing; past there it is a flick the other way.

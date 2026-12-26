@@ -16,7 +16,7 @@ import { vibrate } from '../haptics.ts';
 import { trackAtlas } from '../atlasLoader.ts';
 import { inCrust, paintBoulder, paintDrop, paintLava95, paintLedge, paintNub, paintPost, paintStep95, wearCrust } from '../crustPaint.ts';
 import { drawHeroNo, loadHeroNo } from '../heroNo.ts';
-import { BOULDER, FLIP, FlickThumb, FlipStep, FlipWall, FOOT, LIZARD, OUT, type BoulderRun, type FlipPlace, type FlipRow, type FlipSay, type LizardRun } from '../flipStep.ts';
+import { BOULDER, FLIP, FlickPair, FlickThumb, FlipStep, FlipWall, FOOT, LIZARD, OUT, type BoulderRun, type FlipPlace, type FlipRow, type FlipSay, type LizardRun } from '../flipStep.ts';
 
 export const RISE = {
   /** the lift to the next wall (s), and a step of it comes up in so long, so long after the one before, from so deep (px) */
@@ -38,6 +38,7 @@ export class FlipPiece implements StagePiece {
   /** the walls that have come up so far, each where it stands */
   readonly walls: FlipWall[] = [];
   readonly thumb: FlickThumb;
+  private readonly pair: FlickPair;
   /** the wall he is at, and whether his thumb is its now */
   k = 0;
   on = false;
@@ -68,14 +69,15 @@ export class FlipPiece implements StagePiece {
     this.walls.push(new FlipWall(rows[0], easy)); this.up.push(9);
     this.lava = rows[0].road?.lava ?? rows[0].bed + 260;
     this.roads = rows.map((r) => (r.road ? new PlateRoad(r.road, easy) : null));
-    this.thumb = new FlickThumb((x, y) => { if (!this.lift && Number.isNaN(this.over)) this.wall.flick(x, y); });
+    this.pair = new FlickPair((x, y) => this.wall.torn(x, y), (x, y) => { if (!this.lift && Number.isNaN(this.over)) this.wall.flick(x, y); });
+    this.thumb = new FlickThumb((x, y) => this.pair.hear(x, y));
   }
   get wall(): FlipWall { return this.walls[this.k]; }
   /** the road he is on: that to the first wall till he is at it, then one that has set him down */
   private get road(): PlateRoad | null { return this.on ? null : this.roads[this.walk ? this.k + 1 : this.k]; }
   /** the wall he is at is done, and he is on the road to the next */
   walk = false;
-  private take(host: PieceHost) { this.on = true; host.thumbs?.(this.thumb); const w = this.wall; w.toFoot(); if (w.at === FOOT) w.x = host.player.x; /* (he walks the last of it himself) */ w.facing = host.player.facing < 0 ? -1 : 1; }
+  private take(host: PieceHost) { this.on = true; this.pair.reset(); host.thumbs?.(this.thumb); const w = this.wall; w.toFoot(); if (w.at === FOOT) w.x = host.player.x; /* (he walks the last of it himself) */ w.facing = host.player.facing < 0 ? -1 : 1; }
   private give(host: PieceHost) { this.on = false; this.away = true; host.thumbs?.(null); }
 
   step(dt: number, host: PieceHost) {
@@ -95,6 +97,7 @@ export class FlipPiece implements StagePiece {
     if (!Number.isNaN(this.over)) { this.end(dt, host); return; }
     if (this.lift) { this.rise(dt, host); return; }
     const w = this.wall;
+    this.pair.step(dt);
     w.step(dt);
     if (w.still !== this.stood) { this.stood = w.still; this.press = w.still ? 1 : -0.6; }
     const says = w.says.splice(0);
