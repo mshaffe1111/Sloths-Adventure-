@@ -191,11 +191,14 @@ test('the high wick: from the floor one goes under it and it stays cold, and onl
   const q = road('normal'); at(q, FIVE); const ends = [q.R.end]; n = 0; while (!q.R.runs[FIVE].done && n++ < 1500) { const a = fireAsks(q.R.fires.list, { x: q.r.p.x, y: q.r.p.y, vx: 0, grounded: q.r.p.grounded, ducking: q.r.p.ducking }, 0.3); q.r.frame({ press: a?.act === 'hop', jump: a?.act === 'hop' || !q.r.p.grounded, down: a?.act === 'duck' }); if (q.R.end !== ends.at(-1)) ends.push(q.R.end); }
   assert.ok(q.R.runs[FIVE].done); assert.deepEqual(ends.slice(0, 5), STANDS_94[FIVE].edges);
 });
-test('nobody is held for ever: he only stands there, and every coal has him; after three the next one leaps over him, and his lamp is lit', () => {
+test('nobody is held for ever: he only stands there, and every coal has him; after two (three where a touch costs nothing) the next one leaps over him, and his lamp is lit; helped so at two stands running, after one; and who does the next by himself is as well trusted as ever', () => {
   for (const set of SETS) for (const k of STANDS_94.keys()) if (!STANDS_94[k].on) {
     const o = road(set); o.r.safe = true; at(o, k); let n = 0; while (!o.R.runs[k].done && n++ < 30 * 60) o.r.frame({ left: o.r.p.x > STANDS_94[k].x0 + 130, right: o.r.p.x < STANDS_94[k].x0 + 20 });
-    assert.ok(o.R.runs[k].done, `${set}, stand ${k + 1}`); { const n = o.R.fires.log.filter((q) => q.what === 'touch').length; assert.ok(STANDS_94[k].shows ? n === 0 : STANDS_94[k].copies || STANDS_94[k].lamps.length > 2 ? n >= ROAD.lets && n <= 9 : n === ROAD.lets, `${set}, stand ${k + 1}: ${n}`); }
+    assert.ok(o.R.runs[k].done, `${set}, stand ${k + 1}`); { const n = o.R.fires.log.filter((q) => q.what === 'touch').length; assert.ok(STANDS_94[k].shows ? n === 0 : STANDS_94[k].copies || STANDS_94[k].lamps.length > 2 ? n >= ROAD.lets && n <= 9 : n === ROAD.lets + (STANDS_94[k].teach ? 1 : 0), `${set}, stand ${k + 1}: ${n}`); }
   }
+  const o = road('normal'), h = o.R as unknown as { helped: number }; o.r.safe = true; const hits = (k: number) => { at(o, k); const was = o.R.fires.log.filter((q) => q.what === 'touch').length; let n = 0; while (!o.R.runs[k].done && n++ < 30 * 60) o.r.frame({ left: o.r.p.x > STANDS_94[k].x0 + 130, right: o.r.p.x < STANDS_94[k].x0 + 20 }); return o.R.fires.log.filter((q) => q.what === 'touch').length - was; };
+  h.helped = ROAD.tired; assert.equal(hits(2), ROAD.lets - 1 + (STANDS_94[2].teach ? 1 : 0)); assert.equal(h.helped, ROAD.tired + 1);
+  const q = road('normal'), g = q.R as unknown as { helped: number }; at(q, 2); g.helped = 1; let n = 0; while (!q.R.runs[2].done && n++ < 900) answers(q); assert.ok(q.R.runs[2].done); assert.equal(g.helped, 0);
 });
 test('at the end of the light: a foot into the dark, back, and a look over his shoulder; the next time only the look; it is only how he is drawn, and a thumb that wants something else has him at once', () => {
   const o = road('normal'), edge = o.R as unknown as { edge: { t: number } }; at(o, 0, 700); o.R.runs[0].next = 1e9; o.R.runs[0].since = 0; const hold = () => { o.R.runs[0].next = 1e9; };
@@ -206,7 +209,7 @@ test('at the end of the light: a foot into the dark, back, and a look over his s
 test('the whole sketch: three thumbs, late, a child\'s, one that never stops, at the door on both settings; no life lost, and he looks back once', () => {
   for (const set of SETS) for (const who of WHO) {
     const o = road(set), hand = handFor(who); let n = 0; while (!won(o.r.e as never) && n++ < 30 * 220) o.r.frame(hand(o.r.e as never));
-    assert.ok(won(o.r.e as never), `${set} ${who}: at ${Math.round(o.r.p.x)}`); assert.ok(o.r.t < 215, `${o.r.t}`); assert.ok(o.r.p.hp > 0 && !o.r.died, `${set} ${who}`); assert.equal(o.R.log.filter((q) => q.what === 'back').length, 1);
+    assert.ok(won(o.r.e as never), `${set} ${who}: at ${Math.round(o.r.p.x)}`); assert.ok(o.r.t < 180, `${o.r.t}`); assert.ok(o.r.p.hp > 0 && !o.r.died, `${set} ${who}`); assert.equal(o.R.log.filter((q) => q.what === 'back').length, 1);
   }
 });
 test('never one coal too many: the lamps lit, nothing is in the air behind him, and as many were let by as there are lamps', () => {

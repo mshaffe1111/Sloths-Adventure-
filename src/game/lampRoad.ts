@@ -3,8 +3,8 @@
  * height of the floor he stands on. Let by, it flies on to the lamp behind him, catches its wick and burns up into the bowl; the lamp shines forward over him, onto the next piece of road. A coal that
  * finds him in its way is out, and another comes. A wick that ends high up is reached only by a coal that flies high: so he chooses where to stand, and of two lamps side by side which one burns.
  * THEY DO WHAT HE DID (`copies`): nothing comes. A light rests in the dark. He hops, and it hops; he ducks, and it ducks, at once; and what he did hangs there as a small light, low or high. Then they
- * come, in his order and as far apart as he did it. Who does nothing gets what he did last on the way. Nobody waits for ever, and nobody is held for ever: twice hit at a stand, they come further apart and touch him
- * only with their heart (never slower: a slow one is harder to hop). Three times: the next one leaps over him, and his lamp is lit.
+ * come, in his order and as far apart as he did it. Who does nothing gets what he did last on the way. Nobody waits for ever, and nobody is held for ever: one that has hit him at a stand, and the next touch him
+ * only with their heart (never slower: a slow one is harder to hop). Twice, or two that lit nothing: the next one leaps over him, and his lamp is lit; who has been helped so at two stands is helped after one.
  * Pure rules (no canvas, no engine, no stage): run by pieces/lampRoadPiece.ts, laid by direct/lay.ts Beat.lampRoad.
  */
 import { FIRE, fireY, type FireKind, type FireThrow } from './fireLine.ts';
@@ -48,10 +48,12 @@ export const ROAD = {
   burns: 0.4, opens: 0.7,
   /** he is held this far before the dark (px), and slowed over so many */
   hold: 22,
-  /** hits at one stand till they are kinder; and so much longer between */
-  kind: 2, wait: 1.5,
+  /** hits at one stand till they are kinder */
+  kind: 1,
   /** so many hits at one stand, or so many that went by and lit nothing, and the next one leaps over him: nobody is held for ever */
-  lets: 3, idle: 3,
+  lets: 2, idle: 2, // (one hit more where a touch costs nothing: he learns it there himself)
+  /** helped so at so many stands, one after the other: from then on after one less */
+  tired: 2,
   /** where they do what he did: so many in a row that lit nothing, and what comes is what a cold lamp there still needs */
   helps: 2,
   /** one that meets him on the run: out of the dark so far ahead (px), so fast (px/s) */
@@ -108,7 +110,7 @@ export function copyOf(acts: readonly Did[], did: readonly Did[], n: number, t: 
  * one step at the stand he is at: what is thrown now, or nothing. `t`: the piece's time; `flying`: how many are in the air; `act`: he has just hopped, or ducked; `did`: all he did on the way
  */
 export function stepStand(s: LampStand, r: StandRun, t: number, flying: number, act: FireKind | null, did: readonly Did[], easy: boolean): FireKind | null {
-  const longer = (easy ? 1.3 : 1) * (r.hits >= ROAD.kind ? ROAD.wait : 1);
+  const longer = easy ? 1.3 : 1;
   if (r.since < 0) { r.since = t; r.next = t + ROAD.first; }
   if (s.copies) {
     if (r.queue.length) return t < r.queue[0].t ? null : r.queue.shift()!.kind;
@@ -132,7 +134,7 @@ export const SHOW = {
   /** it begins so long after he is there, or after the last lamp burns (s); one thing takes so long with its rest (s) */
   before: 0.45, each: 0.72,
   /** he has so long for his next thing, then it shows him again (s); got wrong: so long, then again (s); shown so often, and it lights the lamp for him all the same */
-  waits: 2.3, oh: 0.5, most: 3,
+  waits: 2.3, oh: 0.5, most: 2,
   /** it is glad so long, then it throws (s), and at this pace (px/s): a gift, no danger, and nobody waits for it */
   glad: 0.55, pace: 400,
   /** each round he has got it dares so much further out to him (px), never nearer to him than this; the last lamp burning, it is back in the dark so far */
