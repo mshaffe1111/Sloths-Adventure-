@@ -23,7 +23,7 @@ Written 2:52 PM ET, 12-26. Hash 6cb07219fed84f71f11bcb1151d0fd95dd357d01 (t-dire
 - **DIRECT-68's road is printed as REFUSED in its log, and that was my doing:** I had first put the quiet look over the wood on 8-4's list, and that road leaves it out. A quick player may leave it out, and by walklist.mjs's own rule such a thing is not on a list. I took it off afterwards. Both roads have all 11 now (checked in the headless game). Its numbers above are worked out from the frames that walk saved; I did not walk it again.
 
 ## To take over (DIRECT-68)
-- `8-4.json` to tools/perf/roads/8-4.json: 4,115 frames, Normal, no fall, all the lights he can take. Yours does as well; one of the two is enough.
+- `8-4.json` to tools/perf/roads/8-4.json: 4,115 frames, Normal, no fall, 14 flowers woken, with the look over the wood and the look back. Yours wakes 16 and is shorter; one of the two is enough.
 - `walklist.patch`: 8-4's list of 11, and one line that reads the flowers' own log. With `names('home:gate')` alone a walk that never got dark would count.
 - `road84.mts.txt` makes the road again when the level changes (tools/perf/road84.mts). It reads what the hand sees out of your homeplay.mjs, so it goes with it.
 
