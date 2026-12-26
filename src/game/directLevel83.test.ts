@@ -38,7 +38,7 @@ test('the third star: he let no little one fall. One fallen, and it is two', () 
   const good = plays(false), bad = plays(true); assert.deepEqual(good, { star: true, fell: 0 }); assert.ok(bad.fell >= 1 && !bad.star, JSON.stringify(bad));
   assert.equal(calculateLevelStars(900, c.timeLimit, 1, good.star ? 1 : 0, 0), 3); assert.equal(calculateLevelStars(900, c.timeLimit, 1, bad.star ? 1 : 0, 0), 2); assert.ok(BABIES.does > 0);
 });
-test('no fall leaves the world: dropped into every gap between the boughs, at any speed, he is set down on the last one he stood on, for one heart and never a second at the same', () => {
+test('no fall leaves the world: dropped into every gap between the boughs, at any speed, he is set down on the last one he stood on, for one heart and never a second at the same (Easy: for none)', () => {
   for (const s of ['normal', 'easy'] as const) {
     setDifficulty(s); const st = generateStage(levelConfig(ID), s), r = new RealPlay(ID, 1), rests = st.troop!.rests!; let drops = 0; const floors = st.platforms.filter((q) => q.type === 'solid'); assert.equal(st.waterY, undefined);
     for (let i = 0; i < 20; i++) r.frame({});
@@ -49,7 +49,7 @@ test('no fall leaves the world: dropped into every gap between the boughs, at an
         r.safe = false; r.p.invincibleTimer = 0; const hp = r.p.hp; Object.assign(r.p, { x, y: h.y + 40, vx: 0, vy, grounded: false }); let f = 0; for (; f < 150 && !(f > 5 && r.p.grounded); f++) r.frame({});
         const at = `${s}: from bough ${i + 1}, at ${Math.round(x)}, ${vy} px/s`; assert.ok(r.p.grounded, `${at}: he is still falling at ${Math.round(r.p.y)}`); assert.ok(Math.abs(r.p.y - h.y) < 8 || floors.some((q) => Math.abs(q.y - r.p.y) < 8), at); paid += hp - r.p.hp;
       }
-      assert.equal(paid, i ? 1 : paid, `${s}: bough ${i + 1} took ${paid} hearts`);
+      assert.equal(paid, s === 'easy' ? 0 : i ? 1 : paid, `${s}: bough ${i + 1} took ${paid} hearts`);
     });
     assert.ok(drops > 100, `${s}: only ${drops} drops`);
   }
