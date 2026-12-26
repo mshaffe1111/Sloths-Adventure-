@@ -5,11 +5,21 @@
 **Little ones grab, big ones ask, and one of them follows. To stay beside somebody with the coat IS giving.**
 
 ## What I do not trust, worst first
-1. **Whether place 4 is found:** he trots after the coat, and lies down where he gets it. Who gives at once has him asleep far from the ledge. Fresh mud going by wakes him, so nobody is stuck, but whether a child then thinks "I lead him" only a child can say.
-2. **The hand that knows needs 95 s, not 2:10.** It never looks, never doubts. Late ones need 1:45 to 2:45, children's 2:30 to 4:05.
-3. **A child's road can be long:** one of five plays took 4 minutes, robbed six times.
-4. All ledges are the same height, and the way up is the same every time: a hop on his back, a jump. Ten times.
-5. The coat in his paw and the shorts are stand-ins. No real phone, nobody has heard it.
+1. **Whether place 4 is found:** he trots after the coat, and lies down where he gets it. Nobody is stuck, but whether a child then thinks "I lead him" only a child can say.
+2. **Whether place 5 is found:** till then a greedy one is to be hopped over. Here nobody sits under the ledge, and he is to let them have it. Who is robbed sees it by himself (the robber trots to the wall and lies down there); who hops over both stands at a bare wall with his coat, and has to go back.
+3. **A child still needs over three minutes on the page:** 3:13 to 3:24 (it was 3:21 to 3:33). Without a page it is 2:20 to 2:47 on Normal, 2:07 to 3:00 on Easy.
+4. **The hand that knows needs 94 s, as before:** the new ways up are no slower than the old one, so they gave it no seconds.
+5. Seven of the ten climbs are still a hop on a sleeper's back.
+6. The coat in his paw, the shorts, the tail, the lift: all stand-ins. The top one of the pile is a tall bundle, not yet a cat curled up. No real phone, nobody has heard it.
+
+## Three other ways up (the lead, Saturday 2:09 PM)
+| place | whom has he helped | how that one helps him |
+|---|---|---|
+| 5 let them | two greedy little ones | whoever has a coat trots to the wall and lies down, the second on top of the first. That ledge is 258 high: from one of them no jump gets there, from both one does, with an early second hop or a late one |
+| 7 up to him | a big one up on the ledge, a paw hanging down | Pokey holds the coat up to him; he falls asleep up there, and his tail comes down: a climb |
+| 8 for somebody else | the tired little one | the big one, who has no coat himself, cups his paws and lifts Pokey up. (Bring him a coat too, and he sleeps, and is a step like the others) |
+
+**A rule I changed:** a stop of a second beside the one who follows laid him down in the wrong place, in one play six times over. Once fresh mud has woken him there, away from the wall he takes it only after twice as long. At the wall it is as before.
 
 ## The places, each a new question
 | | question | what is new |
@@ -18,10 +28,10 @@
 | 2 keep it | can you keep it? | a greedy little one on the way: hop |
 | 3 to whom | who gets it? | two big ones: over the shelf with petals, or low and long |
 | 4 where | where does he lie down? | he follows the coat |
-| 5 two greedy | down between them | two in a row |
+| 5 let them | what if they have it? | the robbers are the stairs |
 | 6 past a robber | two things at once | lead him, and hop |
-| 7 up with it | will you carry it up? | mud only at the foot, the next one a storey higher |
-| 8 for somebody else | who needs it more? | the tired little one; the big one hands it on, or smiles when Pokey does it |
+| 7 up to him | how do you give it to somebody up there? | hold it up; his tail; then mud up the tail, past a greedy one, to the next big one |
+| 8 for somebody else | who needs it more? | the tired little one; the big one hands it on, or smiles when Pokey does it; then he lifts him |
 | 9 all of it | | one puddle, a greedy one, one who follows and has a tired one beside him, the ledge |
 | 10 the end | | the paw, mud on his head, a cloud |
 
@@ -35,28 +45,27 @@
 - He trotted so close that any short stop gave him the coat. Now he keeps 146 px off, and comes near when Pokey has stood for 0.7 s.
 - Hopping at the ledge beside the big one did not count: the hop was too high for the check. It does now, and it is tested.
 
-## Measured, without a page (five plays each for child and late)
+## Measured, without a page (five plays each for child and late), all to the door
 | thumb | Normal | hearts | Easy | hearts |
 |---|---|---|---|---|
-| has understood | 95 s | 0 | the same | 0 |
-| kind (the tired one first) | 98 s | 0 | the same | 0 |
-| late | 105 to 163 s | 0 | the same, about | 0 |
-| child | 150 to 245 s | 0 to 3 | 166 to 199 s | 0 |
-| holds right | 150 s | 1 | 150 s | 0 |
+| has understood | 94 s | 0 | 95 s | 0 |
+| kind (the tired one first) | 96 s | 0 | 96 s | 0 |
+| late | 106 to 115 s | 0 | 101 to 119 s | 0 |
+| child | 140 to 167 s | 0 to 3 | 127 to 180 s | 0 |
+| holds right | 146 s | 0 | 147 s | 0 |
 
 ## Measured on the built page, a finger on the glass, upright and sideways, fourteen plays, all to the door
 | thumb | Normal | hearts | Easy | hearts |
 |---|---|---|---|---|
 | has understood | 98 and 100 s | 0 | not on the page | |
-| kind | 101 and 128 s | 0 | not on the page | |
-| late | 157 and 168 s | 0 and 1 | not on the page | |
-| child | 201 and 206 s | 0 and 2 | 173 and 213 s | 0 |
-| holds right | 152 and 153 s | 1 and 1 | 152 and 155 s | 0 |
+| kind | 100 and 110 s | 0 | not on the page | |
+| late | 154 and 155 s | 0 | not on the page | |
+| child | 193 and 195 s | 2 and 2 | 195 and 204 s | 0 |
+| holds right | 149 and 152 s | 0 | 151 and 155 s | 0 |
 
-## Tests, on cb2a8f681 (the code has not changed since)
-- 9-6's own, its thumbs, the heat, piece hook and sounds, the CI list, Easy's hearts: 78 of 78. levels.test.ts, every direct level, sound, hero, the link's own: 754 of 754. tsc, the generality check.
+A robbed Pokey has new mud and stands there again within 8 s, reckoned at a run (a test).
+
+## Tests, on 35064cda1 (the code has not changed since)
+- 9-6's own, its thumbs, the heat, piece hook and sounds, the CI list, Easy's hearts: 88 of 88. levels.test.ts, every direct level, sound, hero, the link's own: 754 of 754. tsc, the generality check.
+- Each new way was broken on purpose, seven faults: six turned their own test red. The seventh (the lift no longer telling the engine it holds him) did not: no test sees that one.
 - Not run: the full list, the draw check, the lock against main.
-
-## Seen, and not mended
-- Who follows and lies down at the wall throws his shade a little way up on it (the others do not).
-
