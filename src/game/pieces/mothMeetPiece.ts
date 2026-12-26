@@ -138,7 +138,7 @@ export class MothMeetPiece implements StagePiece {
       if (!this.quiet) { ctx.save(); ctx.globalAlpha = this.out; drawMoth(ctx, this.m, host.t, this.has, this.mode === 'sits' ? this.m.x + 100 : host.player.x); ctx.restore(); } // (she looks at her stars, not at him)
       return;
     }
-    if (W.x0 < x1 && W.x1 > x0) { this.foot = Math.min(v.y + v.h + 20, W.floor + 700); this.wood(ctx, Math.max(x0, W.x0), Math.min(x1, W.x1), W.floor, host.t, host); }
+    if (W.x0 < x1 && W.x1 > x0) { this.foot = Math.min(v.y + v.h + 20, W.floor + 700); this.wood(ctx, Math.max(x0, W.x0), mothPaint.on && this.out < 1 ? x1 : Math.min(x1, W.x1), W.floor, host.t, host); }
     if (this.said) sayWords(ctx, this.said, host, overHer(host, this.m));
   }
   /** gray: stars over the roof, and none under it */
@@ -182,7 +182,7 @@ export class MothMeetPiece implements StagePiece {
     ctx.globalAlpha = (paint ? 0.1 : C.dark) * (1 - k); ctx.fillStyle = C.veil; if (k < 1) ctx.fillRect(x0, y - 900, x1 - x0, floor - y + 2100);
     ctx.globalAlpha = 1 - k; ctx.fillStyle = C.over; if (k < 1 && !inn) ctx.fillRect(x0, y - 900, x1 - x0, 912); // (over the ceiling: nothing to see from down there)
     if (leaves) { const v1 = this.foot, b = Math.min(x1, W.x1); if (k > 0 && v1 > y + 60) { ctx.globalAlpha = k; drawLeafDeep(ctx, x0, b, y + 60, v1, y); } ctx.globalAlpha = high ? k : 1; if (!high || k > 0) drawLeafRoof(ctx, x0, b, y, k < 1 ? W.light : null, t, inn ? k : 1); ctx.globalAlpha = 1;
-      if (high && k < 1) drawCanopy(ctx, this.crowns ??= layCanopy(W.x0, W.x1 - 60, y, W.light), host.view, 1 - k, k, t, () => this.shine(ctx, 1 - k)); else if (inn && k < 1) drawCrown(ctx, x0, b, y, y - 900, 1 - k, W.light); } else {
+      if (high && k < 1) drawCanopy(ctx, this.crowns ??= layCanopy(W.x0, W.x1 + 700, y, W.light), host.view, 1 - k, k, t, () => this.shine(ctx, 1 - k)); else if (inn && k < 1) { if (x1 > b) { ctx.globalAlpha = 1 - k; drawLeafRoof(ctx, b, x1, y, null, t); ctx.globalAlpha = 1; } drawCrown(ctx, x0, x1, y, y - 900, 1 - k, W.light); } /* (from down there the crown goes on over the bank too: its bare rock stood at the picture's edge) */ } else {
     ctx.globalAlpha = k; ctx.fillStyle = C.mass; if (k > 0) ctx.fillRect(x0, y + 26, x1 - x0, floor - y + 700);
     ctx.globalAlpha = 1; ctx.beginPath(); ctx.fillStyle = C.mass;
     for (let c = Math.floor(x0 / 46); c * 46 < Math.min(x1 + 46, W.x1 - 40); c++) { const h = Math.abs(Math.sin(c * 12.9898) * 43758.5) % 1, x = c * 46, r = 34 + 16 * h, s = 2 * Math.sin(t * 1.3 + c), d = Math.min(leavesHang(W, x - r), leavesHang(W, x), leavesHang(W, x + r)) < 60 ? 0.3 : 1; ctx.moveTo(x + r, y + 34 * d + s); ctx.ellipse(x, y + 34 * d + s, r * (0.6 + 0.4 * d), (26 + 14 * h) * d, 0, 0, 7); }

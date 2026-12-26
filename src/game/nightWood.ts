@@ -62,7 +62,7 @@ export function drawWoodBack(g: G, x0: number, x1: number, floor: number, cam: n
 export function drawCrown(g: G, x0: number, x1: number, y: number, top: number, a: number, thin: { x: number; half: number }): void {
   const w = IN.crown[2] / 2, h = IN.crown[3] / 2, y0 = y + 46 - h, was = g.globalAlpha; g.globalAlpha = was * a; if (top < y0) { g.fillStyle = '#050b1c'; g.fillRect(x0, top, x1 - x0, y0 - top + 1); }
   const l = thin.x - thin.half + 22, r = thin.x + thin.half - 22, [sx, sy] = IN.crown;
-  for (const [p0, p1, high] of [[x0, Math.min(l, x1), h], [Math.max(l, x0), Math.min(r, x1), h - 42], [Math.max(r, x0), x1, h]] as const) for (let q = Math.floor(p0 / w) * w; q < p1; q += w) { const c = Math.max(p0, q), d = Math.min(p1, q + w); if (d > c) g.drawImage(inside[1].im!, sx + (c - q) * 2, sy, (d - c + 1) * 2, high * 2, c, y0, d - c + 1, high); }
+  for (const [p0, p1, high] of [[x0, Math.min(l, x1), h], [Math.max(l, x0), Math.min(r, x1), h - 62], [Math.max(r, x0), x1, h]] as const) for (let q = Math.floor(p0 / w) * w; q < p1; q += w) { const c = Math.max(p0, q), d = Math.min(p1, q + w); if (d > c) g.drawImage(inside[1].im!, sx + (c - q) * 2, sy, (d - c + 1) * 2, high * 2, c, y0, d - c + 1, high); }
   g.globalAlpha = was;
 }
 export interface Hang { x: number; what: 'hang0' | 'hang1' | 'hang2' | 'loop' | 'rope'; k: number }
@@ -78,7 +78,7 @@ export function drawHangs(g: G, hangs: readonly Hang[], x0: number, x1: number, 
   g.globalAlpha = was;
 }
 /** the thin place: a hole in the leaves with the night in it; `rays`: what falls through it on to the step (it lies behind him) */
-export function drawHole(g: G, x: number, y: number, a: number, what: 'hole' | 'rays' = 'hole'): void { const was = g.globalAlpha; g.globalAlpha = was * a; put(g, what, x - 170, y - 150); g.globalAlpha = was; }
+export function drawHole(g: G, x: number, y: number, a: number, what: 'hole' | 'rays' = 'hole'): void { const was = g.globalAlpha; g.globalAlpha = was * a; put(g, what, x - 170, y - (what === 'hole' ? 170 : 150)); g.globalAlpha = was; } // (the hole and its arch well over his head: their leaves cut its top to points, the lead, 12-26)
 /** her light goes by over the leaves: they stand before it, bright between them, most where she is */
 export function drawLitLeaves(g: G, x: number, y: number, half: number, a: number, t: number): void {
   const was = g.globalAlpha, n = 16, w = (2 * half) / n;
