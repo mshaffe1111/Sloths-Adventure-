@@ -1480,7 +1480,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       const bad = coat ? ['a second coat of mud (one a level)'] : coatFaults(b.coat, L.beats.flatMap((q) => q.floors ?? []));
       if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`);
       const lies = (x: number, y: number, who: keyof typeof HUNTER) => { const K = HUNTER[who]; platforms.push({ id: pid++, x: x - K.w / 2 + 6, y: y - K.h, width: K.w - 12, height: 20, type: 'solid', art: 'kit', broken: true, rises: true } as Platform); return pid - 1; };
-      coat = { ...b.coat, ids: b.coat.hunters.map((h) => lies(h.x, h.y, h.who)), tired: b.coat.hunters.map((h) => (h.gives === undefined ? -1 : lies(h.gives, h.y, 'small'))) };
+      const tails = b.coat.hunters.map((h) => { if (!h.tail) return -1; const id = vines.length + 1; vines.push({ id, x: h.tail.x, topY: h.y, bottomY: h.tail.bottom, swaySpeed: 0, swayPhase: 0, vineType: 'tree_climb', rope: true, off: true, wakes: true } as Vine); return id; });
+      coat = { ...b.coat, tails, ids: b.coat.hunters.map((h) => lies(h.x, h.y, h.who)), tired: b.coat.hunters.map((h) => (h.gives === undefined ? -1 : lies(h.gives, h.y, 'small'))) };
     }
     for (const n of b.noses ?? []) { // (ENG-W6LEAF)
       // (a stone that climbs may be what catches him: its places count as thin floors)

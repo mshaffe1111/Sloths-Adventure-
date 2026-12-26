@@ -5,7 +5,7 @@
  *   child  has not: runs right, hops over half of what shivers, late; stops beside a big one now and then to look at him; at the wall tries the ledge; no coat: back to the mud
  *   late   has understood, but stops 0.9 s now and then, and hops 0.35 s late
  *   never  holds right, always, and hops over nobody; only when a wall has stopped him and two tries did not help does he go back for mud
- * It says { d: -1 | 0 | 1, hop: true | undefined }. `s`: { t, x, y, g, still, on, floors: [{ x0, x1, y }], shelves, puddles, hunters: [{ x, y, who, phase, gives, given, follows }] }
+ * It says { d: -1 | 0 | 1, hop: true | undefined, climb: true | undefined (straight up) }. `s`: { t, x, y, g, c (he climbs), still, on, floors: [{ x0, x1, y }], shelves, puddles, hunters: [{ x, y, who, phase, gives, given, follows }] }
  */
 export function coatHand(who, rnd) {
   let last = -1, stop = 0, next = 2, hopAt = -1, hopped = -9, skip = new Set(), met = new Set(), tried = 0, back = false, pick = {}, kind = false;
@@ -13,17 +13,33 @@ export function coatHand(who, rnd) {
   return (s) => {
     const dt = last < 0 ? 0 : s.t - last; last = s.t;
     const n = Math.max(0, s.floors.findIndex((q) => s.x >= q.x0 - 4 && s.x <= q.x1 + 4)), f = s.floors[n], wall = f.x1, up = s.floors[n + 1];
-    const at = (y) => Math.abs(y - f.y) < 8, mine = s.hunters.filter((h) => at(h.y)), bigs = mine.filter((h) => h.who === 'big'), muds = (q) => s.puddles.filter((p) => Math.abs(p.y - q.y) < 8);
+    const at = (y) => Math.abs(y - f.y) < 8, mine = s.hunters.filter((h) => at(h.y)), bigs = s.hunters.filter((h) => h.who === 'big' && (h.tail ? Math.abs(h.tail.bottom + 18 - f.y) < 8 : at(h.y))).map((h) => (h.tail ? { ...h, x: h.tail.x } : h)), pile = mine.filter((h) => h.pile !== undefined), muds = (q) => s.puddles.filter((p) => Math.abs(p.y - q.y) < 8);
     const mud = muds(f).sort((a, b) => Math.abs(a.x - s.x) - Math.abs(b.x - s.x))[0];
     const go = (x, near = 12) => (Math.abs(x - s.x) < near ? 0 : x > s.x ? 1 : -1), hop = (gap = 0.7) => (s.t - hopped > gap ? ((hopped = s.t), true) : undefined);
     const S = s.shelves.find((q) => q.x0 >= f.x0 && q.x1 <= f.x1), over = (q) => S && q.x > S.x0 && q.x < S.x1;
-    if (!bigs.length) return { d: 1 };
+    if (s.c) return { d: 0, climb: true };
+    // (off the top of a tail he has only to come down on the ledge)
+    if (up && !s.g && s.y < up.y + 24 && bigs.some((h) => h.tail)) return { d: 1 };
+    if (!bigs.length && !pile.length) return { d: 1 };
+    // two greedy ones, and nobody by the ledge: they are to have it, one after the other
+    if (pile.length && !pile.every((h) => h.phase === 'sleeps')) {
+      if (stop > s.t) return { d: 0 };
+      const next = pile.filter((h) => !['puts', 'trots', 'sleeps'].includes(h.phase)).sort((a, b) => Math.abs(a.x - s.x) - Math.abs(b.x - s.x))[0];
+      if (free) { if (s.on && !back) { if (s.x < wall - 60) return leap(1); tried += dt; if (tried < 1.5) return { d: 1, hop: s.g ? hop(0.6) : undefined, up: true }; back = true; tried = 0; } if (s.on && next) return { d: go(next.x) }; }
+      if (s.on) return next ? { d: go(next.x) } : { d: go(wall - 200) };
+      if (!next) return leap(go(wall - 200, 30));
+      if (free && !back) { if (s.x < wall - 60) return leap(1); tried += dt; if (tried < 1.5) return { d: 1, hop: s.g ? hop(0.6) : undefined, up: true }; tried = 0; back = true; }
+      return leap(go(mud.x));
+    }
     // on the shelf, or flying off it: over the gap to the ledge
     if (S && Math.abs(s.y - S.y) < 6 && s.g && s.x < S.x1 + 20) return s.x > S.x1 - 50 ? { d: 1, hop: hop() } : { d: 1 };
     if (S && !s.g && s.y < S.y + 40 && s.x > S.x1 - 60) return { d: 1 };
     // somebody sleeps where he is a step: from his back up (the nearest one); but upstairs has no mud, and somebody there waits: first for a coat
-    const step = bigs.filter((h) => h.phase === 'sleeps' && (over(h) || h.x + 100 > wall)).sort((a, b) => Math.abs(a.x - s.x) - Math.abs(b.x - s.x))[0];
-    const upstairs = up && !muds(up).length && s.hunters.some((h) => Math.abs(h.y - up.y) < 8 && h.who === 'big' && h.phase !== 'sleeps');
+    const step = bigs.filter((h) => h.phase === 'sleeps' && !h.tail && (over(h) || h.x + 100 > wall)).sort((a, b) => Math.abs(a.x - s.x) - Math.abs(b.x - s.x))[0] ?? (pile.length ? { x: wall - 54, y: f.y - 36 } : undefined);
+    // his tail is down: up it, straight
+    const tail = bigs.find((h) => h.tail && h.phase === 'sleeps');
+    const upstairs = up && !muds(up).length && s.hunters.some((h) => Math.abs(h.y - up.y) < 8 && h.who === 'big' && !h.tail && h.phase !== 'sleeps');
+    if (tail && !(upstairs && !s.on && (!free || back))) return Math.abs(tail.x - s.x) > 14 ? leap(go(tail.x)) : { d: 0, hop: s.g ? hop() : undefined, once: true, up: true };
     if (step && !(upstairs && !s.on && (!free || back))) {
       const on = s.g && s.y < f.y - 80;
       if (!s.g) return { d: !over(step) && s.y < step.y - 150 ? 1 : go(step.x, 8), up: true };
@@ -39,7 +55,7 @@ export function coatHand(who, rnd) {
     if (s.t < stop) return { d: 0 };
     if (s.on) {
       back = false;
-      if (who === 'kind') { const w = bigs.find((h) => h.gives !== undefined && !h.given && (h.phase === 'shy' || h.phase === 'follows')); if (w) { kind = true; return Math.abs(w.gives - 40 - s.x) < 20 ? { d: 0 } : leap(go(w.gives - 40)); } }
+      if (who === 'kind' || who === 'knows') { const w = bigs.find((h) => who === 'kind' || h.lifts) && bigs.find((h) => h.gives !== undefined && !h.given && (h.phase === 'shy' || h.phase === 'follows')); if (w) { kind = true; return Math.abs(w.gives - 40 - s.x) < 20 ? { d: 0 } : leap(go(w.gives - 40)); } }
       if (!free) {
         const to = bigs.filter((h) => !['puts', 'sleeps'].includes(h.phase) || (h.phase === 'sleeps' && h.follows && h.follows[1] - h.x > 4)), k = (pick[f.y] ??= rnd() < 0.5 ? 0 : 9), h = to[Math.min(k, to.length - 1)];
         if (!h || ['looks', 'brings', 'comes'].includes(h.phase)) return { d: 0 };
@@ -53,6 +69,8 @@ export function coatHand(who, rnd) {
       return leap(1);
     }
     if (kind) { kind = false; stop = s.t + 3.6; return { d: 0 }; }
+    // his small one has it, or is about to: to him, and stay there
+    const lifts = bigs.find((h) => h.lifts && h.phase !== 'shy'); if (lifts && !free) return { d: go(lifts.x - 30, 24) };
     // no coat: to the mud; none on this floor: down again
     if (!free) return leap(mud ? go(mud.x) : -1);
     if (!mud) back = true;

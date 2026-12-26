@@ -5,9 +5,9 @@ import './headlessDom.ts';
 import { DT, type Pad, type RealPlay } from './realPlay.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { COAT_TOY, COAT_TOY_ROW as T, coatToyLayout } from './direct/coatHarness.ts';
-import { UP } from './direct/level96.ts';
+import { PILED, UP } from './direct/level96.ts';
 import type { Setting } from './direct/lay.ts';
-import { COAT, HUNTER, coatFaults, newCoatRun, stepCoat, type CoatEvent, type CoatRow, type HunterPhase } from './mudCoat.ts';
+import { COAT, HELP, HUNTER, PILE, coatFaults, newCoatRun, stepCoat, type CoatEvent, type CoatRow, type HunterPhase } from './mudCoat.ts';
 import type { CoatPiece } from './pieces/coatPiece.ts';
 import type { HeatPiece } from './pieces/heatPiece.ts';
 
@@ -37,6 +37,9 @@ test('one who follows: after the coat at some distance, near once Pokey has stoo
   q.go(1000, COAT.stood + 0.4 + COAT.give.wait, 0, true); assert.equal(h.phase, 'puts'); const lies = h.x; q.go(1100, 3); assert.equal(h.phase, 'sleeps'); assert.equal(h.x, lies);
   q.go(h.x, 5); assert.equal(h.phase, 'sleeps', 'bare, he sleeps on'); q.go(0, 0.1); q.go(h.x - 80, 0.1); assert.equal(h.phase, 'follows'); for (let x = h.x; x <= 1210; x += 130 * DT) q.go(x, DT); q.go(1210, 4, 0, true); q.go(1210, 2); assert.equal(h.phase, 'sleeps'); assert.equal(h.x, 1200);
   q.go(0, 0.1); q.go(1150, 5); assert.equal(h.phase, 'sleeps', 'he is a step now'); q.go(1200, 3, -HUNTER.big.h); assert.equal(h.phase, 'sleeps');
+  // (a stop of a second laid him down in the wrong place; woken, the same stop does not; standing on does, and at the wall it takes no longer than ever)
+  const w = run(FOL), z = w.r.hunters[0]; w.go(0, 0.1); w.go(640, 1.1, 0, true); assert.equal(z.phase, 'puts'); w.go(300, 3); w.go(0, 0.1); w.go(z.x - 60, 0.1); assert.equal(z.woken, 1); w.go(300, 0.3); w.go(z.x + 40, 1.1, 0, true); assert.ok(w.r.on, 'not again'); w.go(z.x + 40, 1.1, 0, true); assert.ok(!w.r.on, 'but if he means it');
+  const e = run(FOL), y = e.r.hunters[0]; y.woken = 2; y.x = 1190; e.go(0, 0.1); e.go(1190, 1.1, 0, true); assert.equal(y.phase, 'puts', 'at the wall as ever');
   const on = run(FOL), b = on.r.hunters[0]; b.phase = 'sleeps'; b.x = 700; b.t = 5; on.r.on = true; on.go(700, 0.1, -HUNTER.big.h); assert.equal(b.phase, 'follows', 'mud on his back wakes him too');
 });
 test('Easy: who reaches out and gets nothing waits, up, till Pokey has gone; Normal: he goes down again', () => {
@@ -62,6 +65,25 @@ test('Pokey was kind to the small one: the big one smiles, and is not sad though
   // (and when he has handed it on himself, he comes home and is not sad at once)
   const p = run(TWO), b = p.r.hunters[0]; p.go(0, 0.1); p.go(740, 8, 0, true); assert.ok(b.given && b.phase === 'shy' && b.sad === 0 && b.glad === -1);
 });
+const PIL: CoatRow = { puddles: [{ x: 0, w: 120, y: 0 }], hunters: [{ x: 500, y: 0, who: 'small', pile: 1200 }, { x: 800, y: 0, who: 'small', pile: 1200 }] }, FLP = [{ x0: -500, x1: 1200, y: 0 }, { x0: 1200, x1: 2000, y: -PILED }];
+test('a pile: whoever has a coat trots to the wall and lies down; the second on top of the first, whichever of them it is', () => {
+  for (const [a, b] of [[0, 1], [1, 0]]) {
+    const q = run(PIL), one = q.r.hunters[a], two = q.r.hunters[b], has = (i: number) => { q.go(0, 0.1); q.go(PIL.hunters[i].x, 1.2); assert.ok(!q.r.on && q.r.hunters[i].phase === 'puts'); };
+    has(a); q.go(0, COAT.puts + 0.1); assert.equal(one.phase, 'trots'); q.go(0, 5); assert.equal(one.phase, 'sleeps'); assert.equal(one.nth, 0); assert.equal(one.x, 1200 - PILE[0].off); assert.equal(two.nth, -1);
+    has(b); q.go(0, 6); assert.equal(two.phase, 'sleeps'); assert.equal(two.nth, 1); assert.equal(two.x, 1200 - PILE[1].off);
+  }
+});
+const TAI: CoatRow = { puddles: [{ x: 0, w: 120, y: 0 }], hunters: [{ x: 690, y: -UP, who: 'big', tail: { x: 574, bottom: -18 } }] }, FLT = [{ x0: -500, x1: 600, y: 0 }, { x0: 600, x1: 2000, y: -UP }];
+test('who sits up on the ledge asks down here: he has it from under his edge, never from beside him up there; without mud he is sad', () => {
+  const q = run(TAI), h = q.r.hunters[0]; q.go(560, 2, 0, true); assert.ok(h.sad > 1); q.go(0, 0.1); q.go(690, 3, -UP, true); assert.ok(q.r.on, 'not from up there'); q.go(574 - COAT.give.big - 5, 3, 0, true); assert.ok(q.r.on, 'too far');
+  q.go(560, 0.5, 0, true); assert.ok(q.r.high && q.r.hold > 0); q.go(560, 0.5, 0, true); assert.equal(h.phase, 'puts'); q.go(560, 2); assert.equal(h.phase, 'sleeps');
+});
+const LIF: CoatRow = { puddles: [{ x: 0, w: 120, y: 0 }], hunters: [{ x: 1112, y: 0, who: 'big', gives: 830, lifts: { x: 1240, y: -UP } }] }, FLL = [{ x0: -500, x1: 1200, y: 0 }, { x0: 1200, x1: 2000, y: -UP }];
+test('who lifts: only once his small one has a coat, from Pokey or from himself; Pokey stays by him with nothing; going by, never; with a coat he has it, and sleeps', () => {
+  const q = run(LIF), h = q.r.hunters[0]; q.go(1080, 5, 0, true); assert.equal(h.phase, 'shy', 'not before'); q.go(0, 0.1); q.go(800, 1, 0, true); assert.ok(h.given); assert.equal(h.phase as HunterPhase, 'offers'); q.go(800, 2, 0, true); assert.equal(h.phase, 'offers', 'from afar he does not');
+  for (let x = 900; x < 1190; x += 285 * DT) q.go(x, DT); assert.equal(h.phase, 'offers'); q.go(900, 0.1); q.go(1080, COAT.give.wait - 0.1, 0, true); assert.equal(h.phase, 'offers'); q.go(1080, 0.2, 0, true); assert.equal(h.phase, 'lifts'); q.go(1240, HELP.down, -UP); assert.equal(h.phase, 'offers', 'and he would again');
+  const p = run(LIF), b = p.r.hunters[0]; p.go(0, 0.1); p.go(1080, 1, 0, true); assert.equal(b.phase, 'puts'); p.go(600, 8); assert.ok(b.given); assert.equal(b.phase as HunterPhase, 'offers'); p.go(0, 0.1); p.go(1080, 3, 0, true); assert.equal(b.phase, 'sleeps', 'a coat of his own');
+});
 test('a level is told in words what is wrong with it', () => {
   assert.deepEqual(coatFaults(ONE, FL), []); assert.deepEqual(coatFaults(TWO, FL), []);
   const said = (l: Partial<CoatRow>, f = FL) => coatFaults({ ...ONE, ...l }, f).join('; ');
@@ -69,6 +91,10 @@ test('a level is told in words what is wrong with it', () => {
   assert.match(said({ puddles: [] }), /never be given any/); assert.deepEqual(coatFaults(FOL, FL), []); assert.match(said({ hunters: [{ x: 600, y: 0, who: 'big', follows: [400, 3000] }] }), /his way/); assert.match(said({ hunters: [{ x: 500, y: 0, who: 'small', follows: [400, 700] }] }), /his way/);
   assert.deepEqual(coatFaults({ puddles: [{ x: 0, w: 120, y: 0 }], hunters: [{ x: 900, y: -218, who: 'big' }] }, [{ x0: -500, x1: 600, y: 0 }, { x0: 600, x1: 1600, y: -218 }]), [], 'mud at the foot of his floor'); assert.match(said({ puddles: [{ x: 300, w: 120, y: 0 }] }), /pops out over the puddle/); assert.match(said({ hunters: [{ x: 500, y: 0, who: 'small' }, { x: 640, y: 0, who: 'big' }] }), /too near/);
   assert.match(said({ hunters: [{ x: 1990, y: 0, who: 'big' }] }), /no floor under all of him/); assert.match(said({ puddles: [{ x: 0, w: 60, y: 0 }] }), /runs over it/); assert.match(said({ hunters: [{ x: 500, y: 0, who: 'big', gives: 3000 }] }), /does not lie on his floor/); assert.match(said({ hunters: [{ x: 500, y: 0, who: 'small', gives: 700 }] }), /hands nothing on/);
+  assert.deepEqual(coatFaults(PIL, FLP), []); assert.deepEqual(coatFaults(TAI, FLT), []); assert.deepEqual(coatFaults(LIF, FLL), []);
+  const alone = coatFaults({ ...PIL, hunters: PIL.hunters.slice(1) }, FLP).join(); assert.match(alone, /two little ones/); assert.match(coatFaults({ ...PIL, hunters: PIL.hunters.map((h) => ({ ...h, pile: 1000 })) }, FLP).join(), /two little ones/);
+  assert.match(coatFaults({ ...TAI, hunters: [{ ...TAI.hunters[0], tail: { x: 574, bottom: -90 } }] }, FLT).join(), /his tail/); assert.match(coatFaults({ ...TAI, hunters: [{ ...TAI.hunters[0], x: 900 }] }, FLT).join(), /his tail/);
+  assert.match(coatFaults({ ...LIF, hunters: [{ ...LIF.hunters[0], lifts: { x: 1150, y: -UP } }] }, FLL).join(), /he lifts/); assert.match(coatFaults({ ...LIF, hunters: [{ x: 1112, y: 0, who: 'big', lifts: { x: 1240, y: -UP } }] }, FLL).join(), /he lifts/);
 });
 
 /** hops to the right as high as he can, again and again, from x: how high did his feet get him to stand */
@@ -80,8 +106,10 @@ const tries = (sim: RealPlay, from: number, y: number, ledge: number, past = -1e
   return false;
 };
 /** who is the step at each ledge: the last big one of each place */
-const WALLS = T.floors.slice(0, -1).map((f) => [H.findLastIndex((h) => h.y === f.y && h.who === 'big'), f.x1] as const), LAST = H.findIndex((h) => h.gives !== undefined && !h.follows), SMALL = 1;
-const asleep = (q: ReturnType<typeof toy>) => { q.coat.run.safe = 1e9; q.coat.run.hunters.forEach((z, i) => { z.phase = 'sleeps'; z.x = H[i].follows?.[1] ?? H[i].x; }); q.sim.frame({}); q.sim.frame({}); };
+const WALLS = T.floors.slice(0, -1).map((f) => [H.findLastIndex((h) => h.y === f.y && h.who === 'big' && !h.tail), f.x1] as const).filter(([i]) => i >= 0), LAST = H.findIndex((h) => h.gives !== undefined && !h.follows), SMALL = 1;
+/** the other three ways: two little ones on each other, a tail, a lift */
+const PILES = H.flatMap((h, i) => (h.pile === undefined ? [] : [i])), TAILED = H.findIndex((h) => h.tail), LIFTS = H.findIndex((h) => h.lifts);
+const asleep = (q: ReturnType<typeof toy>) => { q.coat.run.safe = 1e9; q.coat.run.hunters.forEach((z, i) => { z.phase = 'sleeps'; z.x = H[i].follows?.[1] ?? H[i].x; if (H[i].pile !== undefined) { z.nth = PILES.indexOf(i); z.x = H[i].pile! - PILE[z.nth].off; } }); q.sim.frame({}); q.sim.frame({}); };
 for (const s of S) test(`${s}: no jump gets him up a ledge, the lip and the leaf too; from the back of who sleeps there it does, an early second hop or a late one`, () => {
   for (const [i, x] of WALLS) {
     const h = { ...H[i], x: H[i].follows?.[1] ?? H[i].x }, top = h.y - UP, g = toy(s); g.coat.run.safe = 1e9; assert.equal(tries(g.sim, x, h.y, top), false, `bare to the ledge at ${x}`);
@@ -103,7 +131,7 @@ test('in a coat nothing warms him; beside who sleeps, and on him, it is cool', (
   coat.run.hunters[1].phase = 'sleeps'; sim.stand(H[1].x + 70, H[1].y); sim.frame({}); sim.frame({}); assert.equal(heat.run.heat, 0); assert.ok(!heat.isHot(H[1].x + 70, H[1].y));
 });
 test('a lost life takes his coat; who sleeps sleeps on, who asks asks on, and nobody is left on his way', () => {
-  for (const at of ['puts', 'looks', 'brings', 'comes'] as HunterPhase[]) { const { sim, coat } = toy('normal'); sim.frame({}); const h = coat.run.hunters[LAST]; h.phase = at; h.x = H[LAST].x - 170; coat.run.hunters[1].phase = 'sleeps'; coat.run.on = true; coat.respawn(); assert.equal(coat.run.on, false); assert.equal(coat.run.hunters[1].phase, 'sleeps'); assert.equal(coat.run.hunters[0].phase, 'shy'); assert.ok(h.given && h.phase === 'shy' && h.x === H[LAST].x); }
+  for (const at of ['puts', 'looks', 'brings', 'comes'] as HunterPhase[]) { const { sim, coat } = toy('normal'); sim.frame({}); const h = coat.run.hunters[LAST]; h.phase = at; h.x = H[LAST].x - 170; coat.run.hunters[1].phase = 'sleeps'; coat.run.on = true; coat.respawn(); assert.equal(coat.run.on, false); assert.equal(coat.run.hunters[1].phase, 'sleeps'); assert.equal(coat.run.hunters[0].phase, 'shy'); assert.ok(h.given && h.phase === 'offers' && h.x === H[LAST].x); }
 });
 for (const s of S) test(`${s}: bare, a little one's bump is ${s === 'easy' ? 'no heart, he is thrown back' : 'a heart, and one only'}; a big one's never; in a coat it is none`, () => {
   const { sim, coat } = toy(s), hp = sim.p.hp; sim.stand(H[1].x, H[1].y); sim.wait(1.3); assert.equal(sim.p.hp, s === 'easy' ? hp : hp - 1); if (s === 'easy') assert.ok(Math.abs(sim.p.x - H[1].x) > 20); assert.equal(coat.log.filter((e) => e.what === 'bump').length, 1);
@@ -130,5 +158,25 @@ test('after a coat is taken he steps aside, so the face stays free; the first ti
 test('while a coat is handed on the picture holds all three of them, upright too, and lets go when he is home', () => {
   const { sim, coat } = toy('normal'), h = H[LAST]; let asked = 0, wide = 0; const host = (sim.e as unknown as { pieceHost: { frame(b: { x0: number; x1: number }): void } }).pieceHost, was = host.frame.bind(host);
   host.frame = (b) => { if (b.x0 <= h.gives! - 60 && b.x1 >= h.x) { asked++; wide = Math.max(wide, b.x1 - b.x0); } was(b); };
-  coat.run.on = true; sim.stand(h.x - 20, h.y); sim.wait(2.2); assert.ok(asked > 10); assert.ok(wide <= 440, `${wide} px: an upright picture is 440`); let n = 0; while (coat.run.hunters[LAST].phase !== 'shy' && n++ < 300) sim.frame({}); asked = 0; sim.wait(0.5); assert.equal(asked, 0);
+  coat.run.on = true; sim.stand(h.x - 20, h.y); sim.wait(2.2); assert.ok(asked > 10); assert.ok(wide <= 440, `${wide} px: an upright picture is 440`); let n = 0; while (coat.run.hunters[LAST].phase !== 'offers' && n++ < 300) sim.frame({}); asked = 0; sim.wait(0.5); assert.equal(asked, 0);
+});
+test('robbed, he has new mud and stands there again within 8 s (at a run, 285 px/s, a climb at 220)', () => {
+  for (const h of H) { if (h.who !== 'small') continue; const n = T.floors.findIndex((f) => f.y === h.y), here = P.filter((q) => q.y === h.y && q.x < h.x).map((q) => h.x - q.x), foot = T.floors[n - 1], below = P.filter((q) => foot && q.y === foot.y).map((q) => h.x - q.x), s = here.length ? (2 * Math.min(...here)) / 285 : (2 * Math.min(...below)) / 285 + (foot.y - h.y) / 220 + 0.4; assert.ok(s < 8, `the one at ${h.x}: ${s.toFixed(1)} s`); }
+});
+for (const s of S) test(`${s}: the pile: neither from the ground nor from one of them does he get up that ledge; from the two of them he does, an early second hop or a late one, and one hop at a time gets him on to them`, () => {
+  const f = T.floors.find((q) => q.x1 === H[PILES[0]].pile)!, top = f.y - PILED, one = () => { const q = toy(s); asleep(q); const z = q.coat.run.hunters[PILES[1]]; z.phase = 'ash'; z.nth = -1; q.coat.run.safe = 1e9; q.sim.frame({}); return q; };
+  assert.equal(tries(toy(s).sim, f.x1, f.y, top), false); assert.equal(tries(one().sim, f.x1, f.y - PILE[0].h, top), false);
+  for (const second of [3, 6, 9, 12, 15, 18]) { const q = toy(s); asleep(q); q.sim.stand(f.x1 - PILE[1].off, f.y - PILE[0].h - PILE[1].h); q.sim.frame({}); let up = false; for (let k = 0; k < 90 && !up; k++) { q.sim.frame({ right: true, jump: k < 12 || (k >= second && k < second + 12), press: k === 0 || k === second }); up = q.sim.p.grounded && q.sim.p.y <= top + 1; } assert.ok(up, `second hop after ${(second * DT).toFixed(2)} s`); }
+  const q = toy(s); asleep(q); q.sim.stand(f.x1 - 60, f.y); const at = new Set<number>(); for (let k = 0; k < 90; k++) { q.sim.frame({ jump: k % 30 < 12, press: k % 30 === 0 }); if (q.sim.p.grounded) at.add(Math.round(f.y - q.sim.p.y)); } assert.ok(at.has(PILE[0].h + PILE[1].h), [...at].join());
+});
+for (const s of S) test(`${s}: the tail: there is none to climb till he sleeps; then up it, only up held, he stands on the ledge; and no jump gets him up there without it`, () => {
+  const h = H[TAILED], foot = T.floors.find((q) => q.x1 === h.tail!.x + 26)!, climb = (q: ReturnType<typeof toy>) => { q.sim.stand(h.tail!.x, foot.y); let held = false; for (let k = 0; k < 75; k++) { q.sim.frame({ up: true, jump: k < 8, press: k === 0 }); held ||= !!q.sim.p.climbing; } return [held, q.sim.p.y <= h.y + 1 && q.sim.p.x > foot.x1 - 20] as const; };
+  const g = toy(s); g.coat.run.safe = 1e9; assert.deepEqual(climb(g), [false, false]); assert.equal(tries(g.sim, foot.x1, foot.y, h.y), false);
+  const q = toy(s); asleep(q); q.coat.run.hunters[TAILED].t = HELP.tail + 0.1; q.sim.frame({}); assert.deepEqual(climb(q), [true, true]);
+  // (from the wall, holding right and hopping, as a child does: the hop takes hold of it)
+  const c = toy(s); c.coat.run.on = true; c.sim.stand(foot.x1 - 200, foot.y); let held = false; for (let k = 0; k < 12 / DT && !held; k++) { c.sim.frame({ right: true, jump: k % 30 < 12, press: k % 30 === 0 }); held = !!c.sim.p.climbing; } assert.ok(held);
+});
+for (const s of S) test(`${s}: the lift: he stands by the big one whose small one he has helped, and is set down on the ledge, no heart lost, without a thumb; pushing at the wall does it too`, () => {
+  const h = H[LIFTS], hp = toy(s).sim.p.hp;
+  for (const right of [false, true]) { const q = toy(s); q.coat.run.on = true; q.sim.stand(h.gives! - 30, h.y); q.sim.wait(1.2); const z = q.coat.run.hunters[LIFTS]; assert.ok(z.given && z.phase === 'offers', z.phase); q.sim.stand(right ? h.x - 150 : h.x - 30, h.y); for (let k = 0; k < 4 / DT && !(q.sim.p.grounded && q.sim.p.y < h.y - 100); k++) q.sim.frame({ right }); q.sim.wait(0.5); assert.ok(q.sim.p.grounded && Math.abs(q.sim.p.y - h.lifts!.y) < 2 && q.sim.p.x > h.lifts!.x - 25, `${q.sim.p.x}, ${q.sim.p.y}`); assert.equal(q.sim.p.hp, hp); }
 });

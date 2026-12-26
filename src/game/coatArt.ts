@@ -6,7 +6,7 @@
  */
 import type { PlayerState } from './types.ts';
 import { drawPaintedHim, drawStoryHim, shadowOf } from './heatArt.ts';
-import { COAT, HUNTER, type HunterKind, type HunterRow, type HunterRun, type PuddleRow } from './mudCoat.ts';
+import { COAT, HELP, HUNTER, bedOf, type HunterKind, type HunterRow, type HunterRun, type PuddleRow } from './mudCoat.ts';
 
 type G = CanvasRenderingContext2D;
 const TAU = Math.PI * 2, K = 1.5;
@@ -69,6 +69,10 @@ const smiles = () => pic('smile', 104, 116, 52, 110, (g) => { g.beginPath(); g.m
 const sadly = () => pic('sad', 110, 116, 55, 110, (g) => { g.beginPath(); g.moveTo(-32, 3); g.bezierCurveTo(-36, -34, -20, -50, 0, -50); g.bezierCurveTo(20, -50, 36, -34, 32, 3); g.closePath(); g.fillStyle = FUR; g.fill(); g.stroke(); oval(g, 0, -16, 15, 17, '#d8cfc8', false); g.save(); g.translate(0, -54); head(g, 'sad', 'own'); g.restore(); for (const d of [-1, 1]) { g.lineWidth = 14; g.strokeStyle = LINE; g.beginPath(); g.moveTo(d * 26, -28); g.quadraticCurveTo(d * 30, -14, d * 13, -15); g.stroke(); g.lineWidth = 8; g.strokeStyle = FUR; g.stroke(); g.lineWidth = 3; g.strokeStyle = LINE; } });
 /** the coat off him, held up by its hood: round ears, two short arms, it drips */
 const coat = () => pic('coat', 60, 76, 30, 8, (g) => { for (const d of [-1, 1]) { oval(g, d * 15, 6, 7, 7, MUD); oval(g, d * 15, 6, 3.4, 3.6, MUDLIGHT, false); } g.beginPath(); g.moveTo(-13, 2); g.bezierCurveTo(-8, -5, 8, -5, 13, 2); g.lineTo(15, 20); g.lineTo(27, 34); g.lineTo(18, 41); g.lineTo(15, 36); g.lineTo(18, 60); g.quadraticCurveTo(0, 66, -18, 60); g.lineTo(-15, 36); g.lineTo(-18, 41); g.lineTo(-27, 34); g.lineTo(-15, 20); g.closePath(); g.fillStyle = MUD; g.fill(); g.stroke(); oval(g, -5, 30, 5, 4, MUDDARK, false); oval(g, 7, 46, 4, 3, MUDDARK, false); });
+/** glad: his paws cupped before him, low: step on */
+const cups = () => pic('cups', 116, 116, 58, 110, (g) => { g.beginPath(); g.moveTo(-32, 3); g.bezierCurveTo(-36, -34, -20, -50, 0, -50); g.bezierCurveTo(20, -50, 36, -34, 32, 3); g.closePath(); g.fillStyle = FUR; g.fill(); g.stroke(); oval(g, 0, -18, 15, 17, '#d8cfc8', false); g.save(); g.translate(0, -58); head(g, 'smile', 'own'); g.restore(); for (const d of [-1, 1]) { g.lineWidth = 14; g.strokeStyle = LINE; g.beginPath(); g.moveTo(d * 27, -30); g.quadraticCurveTo(d * 36, -8, d * 9, -9); g.stroke(); g.lineWidth = 8; g.strokeStyle = FUR; g.stroke(); g.lineWidth = 3; g.strokeStyle = LINE; } oval(g, -10, -9, 11, 6, FUR); oval(g, 10, -9, 11, 6, FUR); });
+/** up on his toes: `lifts`, his paws at the top of the picture (143 over his feet) */
+const lifting = () => pic('lifting', 90, 156, 45, 152, (g) => { g.beginPath(); g.moveTo(-26, 2); g.bezierCurveTo(-30, -44, -20, -72, 0, -72); g.bezierCurveTo(20, -72, 30, -44, 26, 2); g.closePath(); g.fillStyle = FUR; g.fill(); g.stroke(); oval(g, 0, -30, 13, 24, '#d8cfc8', false); for (const d of [-1, 1]) { g.lineWidth = 15; g.strokeStyle = LINE; g.beginPath(); g.moveTo(d * 22, -58); g.bezierCurveTo(d * 40, -84, d * 36, -112, d * 13, -139); g.stroke(); g.lineWidth = 9; g.strokeStyle = FUR; g.stroke(); g.lineWidth = 3; g.strokeStyle = LINE; } oval(g, -12, -141, 12, 6, FUR); oval(g, 12, -141, 12, 6, FUR); g.translate(0, -82); g.scale(0.92, 0.92); head(g, 'smile', 'own'); });
 /** he sleeps: 112 by 52, his flat back at the top of it (a big one is the same, larger) */
 const asleep = () => pic('asleep', 176, 78, 88, 70, (g) => {
   g.lineWidth = 9; g.beginPath(); g.moveTo(-50, -10); g.quadraticCurveTo(-72, -6, -60, -26); g.stroke(); g.lineWidth = 5; g.strokeStyle = FUR; g.stroke(); g.lineWidth = 3; g.strokeStyle = LINE;
@@ -85,7 +89,7 @@ const paw = () => pic('paw', 110, 170, 55, 20, (g) => { g.beginPath(); g.moveTo(
 const blob = () => pic('blob', 60, 44, 30, 22, (g) => { g.beginPath(); g.moveTo(-26, 8); g.bezierCurveTo(-30, -20, 30, -20, 26, 8); g.bezierCurveTo(20, 18, 8, 10, 2, 18); g.bezierCurveTo(-6, 10, -18, 18, -26, 8); g.fillStyle = MUD; g.fill(); g.strokeStyle = MUDDARK; g.stroke(); });
 
 /** (under the title card) every picture is made now */
-export function warmCoat(): void { ash(); peek(); popped(); putsOn(); walks(true); walks(false); sits(); sadly(); smiles(); coat(); asleep(); flat(); puddle(); paw(); blob(); catShadow(); }
+export function warmCoat(): void { ash(); peek(); popped(); putsOn(); walks(true); walks(false); sits(); sadly(); smiles(); cups(); lifting(); coat(); asleep(); flat(); puddle(); paw(); blob(); catShadow(); }
 
 export const drawPuddle = (ctx: G, q: PuddleRow): void => put(ctx, puddle(), q.x, q.y, q.w / 152, 1);
 /** a hunter where he is, and what he does; `t` the game's time */
@@ -100,11 +104,17 @@ export function drawHunter(ctx: G, row: HunterRow, h: HunterRun, t: number, /** 
     return;
   }
   if (!far) put(ctx, ash(), row.x, row.y, z * 1.15, z * 0.5);
+  // (up on his ledge he fishes it up over the edge first)
+  if (h.phase === 'puts' && row.tail && h.t < 0.4) { const u = 1 - h.t / 0.4; reaches(ctx, h.x, row.y, row.tail, t, 40 + 60 * u, true); put(ctx, sits(), h.x, row.y, z, z); return; }
   if (h.phase === 'puts') { const u = Math.min(1, h.t / COAT.puts); put(ctx, putsOn(), h.x, row.y, z * (1 + 0.05 * Math.sin(u * Math.PI * 4)), z * (u < 0.7 ? 1 : 1 - 0.35 * ((u - 0.7) / 0.3))); return; }
   if (h.phase === 'looks') { put(ctx, putsOn(), h.x, row.y, z, z); return; }
   if (h.phase === 'follows') { const goes = Math.abs(px - h.x) > COAT.heels + 4; put(ctx, walks(false), h.x, row.y - (goes ? Math.abs(Math.sin(t * 12)) * 5 : 0), (px > h.x ? 1 : -1) * z * 0.95, z * 0.95); return; }
   if (h.phase === 'brings' || h.phase === 'comes') { put(ctx, walks(h.phase === 'brings'), h.x, row.y - Math.abs(Math.sin(t * 9)) * 3, h.way * z * 0.95, z * 0.95); return; }
+  if (h.phase === 'offers') { const side = h.glad >= 0 && h.glad < COAT.over ? 1 : px < h.x ? 1 : -1; put(ctx, h.glad >= 0 && h.glad < COAT.over ? smiles() : cups(), h.x, row.y, side * z, z * (1 + 0.012 * Math.sin(t * 3))); return; }
+  if (h.phase === 'lifts') { const u = Math.max(0, Math.min(1, (h.t - HELP.on) / (HELP.up - HELP.on))), k = u * u * (3 - 2 * u); if (k < 0.12) put(ctx, cups(), h.x, row.y, z, z); else put(ctx, lifting(), h.x, row.y, z * (1.06 - 0.06 * k), z * (0.62 + 0.38 * k)); return; }
+  if (h.phase === 'trots') { put(ctx, walks(true), h.x, row.y - Math.abs(Math.sin(t * 13)) * 5, h.way * 0.7, 0.7); return; }
   if (h.phase === 'shy') {
+    if (row.tail) reaches(ctx, h.x, row.y, row.tail, t, h.sad > 0.25 ? 58 : 74 + 5 * Math.sin(t * 2.3));
     // (he scratches; he looks over to where Pokey is, and away again when Pokey is close)
     const side = px < h.x ? 1 : -1;
     // (his small one has a coat, from Pokey's own hand: over to him, then to Pokey)
@@ -113,18 +123,32 @@ export function drawHunter(ctx: G, row: HunterRow, h: HunterRun, t: number, /** 
     else put(ctx, sits(), h.x, row.y, side * z, z * (1 + 0.012 * Math.sin(t * 13) * (Math.sin(t * 1.3 + row.x) > 0.2 ? 1 : 0)));
     return;
   }
-  sleeper(ctx, h.x, row.y, row.who, t, row.left, wall);
+  if (row.tail) drawTail(ctx, row.tail, row.y, h.x, Math.min(1, h.t / HELP.tail), t);
+  const bed = bedOf(row, h); sleeper(ctx, h.x, row.y - bed.lift, row.who, t, row.left, wall, bed, !!row.tail);
 }
 const catShadow = () => { const q = asleep(); return shadowOf('asleep', q.c, q.w, 28, 14, 72); };
 /** who sleeps in a coat; the top of his back is where Pokey stands, so only his belly breathes */
-function sleeper(ctx: G, x: number, y: number, who: HunterKind, t: number, left = false, wall = false): void {
+function sleeper(ctx: G, x: number, y: number, who: HunterKind, t: number, left = false, wall = false, W: { w: number; h: number; lift?: number } = HUNTER[who], /** his floor ends behind him */ edge = false): void {
   // (his shade on the ground is he himself, round ears and all)
-  const W = HUNTER[who], d = left ? -1 : 1, q = asleep(), dark = catShadow(), sx = (W.w / 112) * 1.18;
-  ctx.save(); if (wall) { ctx.beginPath(); ctx.rect(x - 300, y - 10, 300 + W.w / 2 + 2, 60); ctx.clip(); } ctx.translate(x, y); ctx.scale(d * sx, 1); ctx.drawImage(dark, -q.ox, -4, q.w, who === 'big' ? 32 : 25); ctx.restore();
+  const d = left ? -1 : 1, q = asleep(), dark = catShadow(), sx = (W.w / 112) * 1.18;
+  if (!W.lift) { ctx.save(); if (wall || edge) { ctx.beginPath(); ctx.rect(edge ? x - W.w / 2 - 2 : x - 300, y - 10, edge ? 400 : 300 + W.w / 2 + 2, 60); ctx.clip(); } ctx.translate(x, y); ctx.scale(d * sx, 1); ctx.drawImage(dark, -q.ox, -4, q.w, who === 'big' ? 32 : 25); ctx.restore(); }
   put(ctx, asleep(), x, y, d * (W.w / 112) * (1 + 0.012 * Math.sin(t * 1.9)), W.h / 52);
   const a = ctx.globalAlpha; ctx.strokeStyle = '#6a6a74'; ctx.lineWidth = 2.6; ctx.lineJoin = 'round';
   for (let k = 0; k < 2; k++) { const u = (t * 0.45 + k / 2 + x * 0.001) % 1, s = 5 + 6 * u, zx = x + d * W.w * 0.42 - (left ? 10 : 0) + 10 * u + 5 * Math.sin(u * 6), zy = y - W.h - 4 - 34 * u; ctx.globalAlpha = a * Math.sin(u * Math.PI); ctx.beginPath(); ctx.moveTo(zx, zy); ctx.lineTo(zx + s, zy); ctx.lineTo(zx, zy + s); ctx.lineTo(zx + s, zy + s); ctx.stroke(); }
   ctx.globalAlpha = a;
+}
+/** one long tail, over the edge and down before the wall: `u` of it is out */
+function drawTail(ctx: G, l: { x: number; bottom: number }, y: number, from: number, u: number, t: number): void {
+  const end = y - 24 + (l.bottom + 6 - y + 24) * (1 - (1 - u) ** 2);
+  const line = () => { ctx.beginPath(); ctx.moveTo(from - 60, y - 26); ctx.quadraticCurveTo(l.x, y - 44, l.x, y - 6); for (let q = y - 6; q < end; q += 12) ctx.lineTo(l.x + 2.5 * Math.sin(q * 0.05 + t * 1.4), q); };
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = LINE; ctx.lineWidth = 17; line(); ctx.stroke(); ctx.strokeStyle = FUR; ctx.lineWidth = 11; ctx.stroke();
+  ctx.strokeStyle = DARK; ctx.lineWidth = 4; for (let q = y + 14; q < end - 8; q += 26) { ctx.beginPath(); ctx.moveTo(l.x - 5, q); ctx.lineTo(l.x + 5, q + 2); ctx.stroke(); }
+  ctx.restore();
+}
+/** he sits up there and lets one paw hang down over the edge */
+function reaches(ctx: G, x: number, y: number, l: { x: number; bottom: number }, t: number, down: number, has = false): void {
+  const px = l.x + 4 + 3 * Math.sin(t * 1.7), py = y + down;
+  ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = LINE; ctx.lineWidth = 20; ctx.beginPath(); ctx.moveTo(x - 34, y - 46); ctx.quadraticCurveTo(l.x, y - 40, px, py); ctx.stroke(); ctx.strokeStyle = FUR; ctx.lineWidth = 14; ctx.stroke(); ctx.lineWidth = 3; ctx.strokeStyle = LINE; oval(ctx, px, py + 4, 13, 11, FUR); if (has) put(ctx, coat(), px, py + 24, 0.9, 0.9); ctx.restore();
 }
 export function drawTired(ctx: G, x: number, y: number, given: boolean, t: number): void { if (given) sleeper(ctx, x, y, 'small', t); else put(ctx, flat(), x, y, 1, 1 + 0.05 * Math.sin(t * 5)); }
 
@@ -141,9 +165,10 @@ export function drawCoated(ctx: G, p: PlayerState, t: number): boolean {
   return did;
 }
 /** he holds his coat out to somebody on his `to` side; `u` 0..1: it comes nearer */
-export function drawHoldsOut(ctx: G, p: PlayerState, to: 1 | -1, u: number, t: number): boolean {
+export function drawHoldsOut(ctx: G, p: PlayerState, to: 1 | -1, u: number, t: number, /** to somebody over him: up over his head */ high = false): boolean {
   if (!drawStoryHim(ctx, { ...p, facing: to }, 'talk_a')) return false;
-  put(ctx, coat(), p.x + (p.drawDx ?? 0) + to * (40 + 12 * Math.max(0, Math.min(1, u))), p.y - 60, 0.9, 0.9 * (1 + 0.03 * Math.sin(t * 7)));
+  const k = Math.max(0, Math.min(1, u));
+  put(ctx, coat(), p.x + (p.drawDx ?? 0) + to * (high ? 40 - 34 * k : 40 + 12 * k), p.y - 60 - (high ? 38 * k : 0), 0.9, 0.9 * (1 + 0.03 * Math.sin(t * 7)));
   return true;
 }
 /** (a gray stand-in) bare, once he has had a coat: big white shorts with spots */
