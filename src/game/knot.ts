@@ -10,14 +10,14 @@
  */
 export interface Pt { x: number; y: number }
 export interface Bough { x0: number; x1: number; y: number; thick: number }
-export interface KnotRow { /** the room, one screen */ x0: number; x1: number; floor: number; boughs: readonly Bough[]; /** where his tail is fast (his hollow) */ hole: Pt; /** once round is not enough: so often, on Normal and on Easy */ turns: Readonly<Record<'normal' | 'easy', number>> }
+export interface KnotRow { /** the room, one screen */ x0: number; x1: number; floor: number; boughs: readonly Bough[]; /** a stump to hop up by, from the floor on to it and from it on to the bough, one hop each */ stumps?: ReadonlyArray<{ x0: number; x1: number; up: number }>; /** where his tail is fast (his hollow) */ hole: Pt; /** once round is not enough: so often, on Normal and on Easy */ turns: Readonly<Record<'normal' | 'easy', number>> }
 export const KNOT = {
   /** his body is so thick (px), and goes round a corner so far off the wood; each time round lies so much further out */ thick: 22, off: 13, lay: 19,
-  /** he comes after him so fast (px/s; Pokey runs 285), and stops so far from him */ fast: { normal: 215, easy: 170 }, near: 74, /** the last turn is closed: so much faster, he has him now */ dash: 2.4,
+  /** he comes after him so fast (px/s; Pokey runs 285), and stops so far from him */ fast: { normal: 215, easy: 170 }, near: 92, /** the last turn is closed: so much faster, he has him now */ dash: 2.4,
   /** he stands: no further than this to either side in so long (px, s) */ still: 46, stands: 0.6,
   /** he rears from this near (px), so long (s), strikes so far beyond, is back after so long; then nothing for so long */ rears: 150, rear: { normal: 1.2, easy: 1.9 }, bite: 34, out: 0.13, back: 0.35, rest: { normal: 1.1, easy: 1.8 },
   /** the first one of all falls short by itself: so one sees what he does before it can cost anything */ free: 1,
-  /** wound up: he strains, so long till it gives (s); his head is short of Pokey by this at the least (px) */ gk: 1.5, short: 46,
+  /** wound up: he strains, so long till it gives (s); his head is short of Pokey by this at the least (px) */ gk: 1.5, short: 80,
   /** no more of a turn than this (of one) in so long (s): Dot goes round, and he looks after her; and so long: he goes after her himself */ gain: 0.2, dot: { normal: 20, easy: 20 }, leads: { normal: Infinity, easy: 40 }, lap: 3.2,
 } as const;
 const cross = (a: Pt, b: Pt, c: Pt) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x), dist = (a: Pt, b: Pt) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -64,6 +64,9 @@ export class Knot {
   private angle(p: Pt): number { const m = this.mid(); return Math.atan2(p.y - m.y, p.x - m.x); }
   get turns(): number { return this.row.turns[this.set]; }
   /** his head, and the way it looks */
+  private last: { left: number; far: number; t: number } | null = null;
+  /** so much of him lies coiled in his hollow yet (px): wound up, the last of it runs out as he comes to Pokey */
+  get coil(): number { return !this.last ? Math.max(0, this.long - this.out) : this.mode === 'follows' ? this.last.left * Math.max(0, Math.min(1, (this.leash.length - this.out - KNOT.short) / this.last.far)) : 0; }
   /** wound up he lunges along his own line, and is pulled short: so far on (px) */
   private get lunge(): number { return this.mode === 'gk' || this.mode === 'tied' ? this.on * Math.min(1, this.since / KNOT.out + (this.mode === 'tied' ? 1 : 0)) * (this.mode === 'tied' ? 0.4 : 1 - 0.3 * Math.abs(Math.sin(this.since * 16)) * Math.max(0, 1 - this.since)) : 0; }
   get head(): Pt { const l = this.leash.upTo(this.out + this.lunge).at(-1)!; if (this.mode !== 'strikes' && this.mode !== 'back') return l; const u = this.mode === 'strikes' ? Math.min(1, this.since / KNOT.out) : 1 - Math.min(1, this.since / KNOT.back); return { x: l.x + (this.aim.x - l.x) * u, y: l.y + (this.aim.y - l.y) * u }; }
@@ -82,11 +85,12 @@ export class Knot {
     if (n > this.best + KNOT.gain) { this.best = n; this.slow = 0; this.shown = false; } else { this.best = Math.min(this.best, n + 2 * KNOT.gain); this.slow += dt; }
     if (!lap && this.mode === 'follows' && n < this.turns) { const go = this.slow > KNOT.leads[this.set]; if (go || (this.slow > KNOT.dot[this.set] && !this.shown)) { this.shown = true; this.dot = 0; this.leads = go; this.from = this.angle(him); out.push({ what: go ? 'leads' : 'dot' }); } }
     // HE COMES: along the line, and no further than he is long
-    const all = this.leash.length, want = Math.min(all - KNOT.near, this.long);
+    // (the last turn is closed: he has him now! All there is of him shoots out, right up to Pokey, and ends a hand short)
+    const all = this.leash.length, wound = n >= this.turns && !this.leads; if (wound && !this.last) this.last = { left: Math.max(0, this.long - this.out), far: Math.max(1, all - this.out - KNOT.short), t: this.t }; if (!wound && this.mode === 'follows') this.last = null;
+    const want = Math.min(all - (wound ? KNOT.short : KNOT.near), wound ? Infinity : this.long);
     if (this.mode === 'follows') {
       this.out = want < this.out ? Math.max(0, want) : Math.min(want, this.out + KNOT.fast[this.set] * (n >= this.turns ? KNOT.dash : 1) * dt); this.rest -= dt; const far = all - this.out, bent = this.leash.upTo(this.out).length !== this.leash.line.length;
-      // WOUND UP: he has seen him, strikes, and it is too short
-      if (n >= this.turns && !this.leads && (this.out > this.long * 0.72 || far < KNOT.rears)) { this.on = Math.max(0, Math.min(64, far - KNOT.short)); this.aim = { ...him }; this.go('gk'); out.push({ what: 'gk' }); }
+      if (wound && (far < KNOT.short + 60 || this.t - this.last!.t > 1.6)) { this.on = Math.max(0, Math.min(64, far - KNOT.short)); this.aim = { ...him }; this.go('gk'); out.push({ what: 'gk' }); }
       else if (!this.leads && !bent && stands && far < KNOT.rears && this.rest <= 0) { this.aim = { x: him.x, y: him.y }; this.go('rears'); out.push({ what: 'rears' }); }
     } else if (this.mode === 'rears') { this.out = Math.min(this.out, Math.max(0, all)); if (this.since >= KNOT.rear[this.set]) { const h = this.leash.upTo(this.out).at(-1)!, d = dist(h, this.aim), free = this.strikes++ < KNOT.free, reach = free ? Math.max(0, d - KNOT.short) : Math.min(d, KNOT.rears + KNOT.bite); this.aim = { x: h.x + ((this.aim.x - h.x) * reach) / Math.max(1, d), y: h.y + ((this.aim.y - h.y) * reach) / Math.max(1, d) }; this.go('strikes'); out.push({ what: 'strikes' }); } }
     else if (this.mode === 'strikes') { if (this.since >= KNOT.out) { const bites = dist(this.aim, him) < KNOT.bite && this.strikes > KNOT.free; this.go('back'); out.push({ what: bites ? 'bites' : 'misses' }); return { out, bites }; } }
@@ -99,6 +103,7 @@ export class Knot {
 /** what is wrong with a row */
 export function knotFaults(r: KnotRow, tall = 89, wide = 38): string[] {
   const out: string[] = [], w = r.x1 - r.x0; if (w > 640) out.push(`${w} wide: upright he would be under 45 px tall (640 at the most)`); if (!r.boughs.length) out.push('nothing to run round');
+  for (const s of r.stumps ?? []) { if (s.up > 78) out.push(`a stump ${s.up} up: one hop (97) must go well over it (78 at the most)`); for (const b of r.boughs) { const gap = Math.max(b.x0 - s.x1, s.x0 - b.x1), rise = r.floor - b.y - s.up; if (gap < 2 * wide) out.push('no room between the stump and the bough'); if (rise > 78) out.push(`${rise} up from the stump to the bough: more than one easy hop`); } }
   for (const b of r.boughs) { const up = r.floor - b.y; if (up - b.thick < tall + 12) out.push(`he cannot run under a bough ${up} up`); if (up > 135) out.push(`a bough ${up} up: two hops (167) must go well over it (135 at the most)`); if (b.x0 - r.x0 < 3 * wide || r.x1 - b.x1 < 3 * wide) out.push('no room to go round it at an end'); }
   return out;
 }

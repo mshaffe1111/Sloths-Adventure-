@@ -19,14 +19,15 @@ export class KnotPiece implements StagePiece {
   rock(host: PieceHost) { const p = host.player; p.x = Math.max(this.row.x0 + 19, Math.min(this.row.x1 - 19, p.x)); }
   hurts(): PieceHurt | null { if (!this.bit || this.easy) return null; this.bit = false; return { amount: 1, fromX: this.knot.head.x }; }
   guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) { const h = this.knot.head; out.push({ x0: h.x - 50, y0: h.y - 50, x1: h.x + 50, y1: h.y + 50 }); }
-  draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) { if (layer === 'world') { this.back(ctx); this.line(ctx); } else this.front(ctx, host.t); }
+  draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) { if (layer === 'world') { this.back(ctx); this.line(ctx); this.head(ctx, host.t); } else this.front(ctx, host.t); }
   /** the wood, and his hollow with what is left of him in it */
   private back(c: CanvasRenderingContext2D) {
     const r = this.row, k = this.knot; c.save(); c.lineJoin = c.lineCap = 'round';
     for (const b of r.boughs) { c.fillStyle = '#6f6f79'; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.roundRect(b.x0, b.y, b.x1 - b.x0, b.thick, 8); c.fill(); c.stroke(); }
+    for (const s of r.stumps ?? []) { c.fillStyle = '#6f6f79'; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.roundRect(s.x0, r.floor - s.up, s.x1 - s.x0, s.up + 2, [8, 8, 0, 0]); c.fill(); c.stroke(); }
     c.fillStyle = '#3a3a42'; c.beginPath(); c.ellipse(r.hole.x, r.hole.y, 40, 46, 0, 0, 7); c.fill();
     // (what is not out lies coiled: rings, as many as there is of him)
-    const left = Math.max(0, k.long - k.out), rings = left / 130; for (let i = 0; i < rings; i++) { const w = Math.min(1, rings - i), y = r.hole.y + 32 - i * 13; c.strokeStyle = INK; c.lineWidth = 17; c.globalAlpha = w; c.beginPath(); c.ellipse(r.hole.x + 12, y, 36 - i * 2, 8, 0, 0, 7); c.stroke(); c.strokeStyle = i % 2 ? BODY : BACK; c.lineWidth = 12; c.stroke(); } c.restore();
+    const left = k.coil, rings = left / 130; for (let i = 0; i < rings; i++) { const w = Math.min(1, rings - i), y = r.hole.y + 32 - i * 13; c.strokeStyle = INK; c.lineWidth = 17; c.globalAlpha = w; c.beginPath(); c.ellipse(r.hole.x + 12, y, 36 - i * 2, 8, 0, 0, 7); c.stroke(); c.strokeStyle = i % 2 ? BODY : BACK; c.lineWidth = 12; c.stroke(); } c.restore();
   }
   /** his line as it is drawn: each time round a little further out, a spiral */
   private get pts(): Pt[] {
@@ -40,8 +41,8 @@ export class KnotPiece implements StagePiece {
     const pts = this.pts, pull = this.pull; c.save(); c.lineJoin = c.lineCap = 'round'; const path = () => { c.beginPath(); pts.forEach((q, i) => { if (!i) c.moveTo(q.x, q.y); else if (i === pts.length - 1) c.lineTo(q.x, q.y); else { const a = pts[i - 1], b = pts[i + 1], R = Math.min(16, Math.hypot(q.x - a.x, q.y - a.y) / 2, Math.hypot(b.x - q.x, b.y - q.y) / 2); c.arcTo(q.x, q.y, b.x, b.y, R); } }); };
     path(); c.strokeStyle = INK; c.lineWidth = KNOT.thick; c.stroke(); c.strokeStyle = BODY; c.lineWidth = KNOT.thick - 6; c.stroke(); c.strokeStyle = pull ? '#fff' : BACK; c.lineWidth = 4; c.setLineDash([3, 20]); c.stroke(); c.setLineDash([]); c.restore();
   }
-  /** his head, over everything */
-  private front(c: CanvasRenderingContext2D, t: number) {
+  /** his head: Pokey is before it, always to be seen */
+  private head(c: CanvasRenderingContext2D, t: number) {
     const k = this.knot, pts = this.pts, pull = this.pull; c.save(); c.lineJoin = c.lineCap = 'round';
     // (his head: at him it looks; reared it is up and shakes; wound up, its eyes come out)
     const h = pts.at(-1)!, to = k.mode === 'rears' || k.mode === 'strikes' ? k.aim : k.leads ? k.dotAt() : k.leash.end, f = to.x < h.x ? -1 : 1, up = k.mode === 'rears' ? Math.min(1, k.since / 0.3) : 0, x = h.x - f * 16 * up + (up ? Math.sin(t * 40) * 1.6 : 0), y = h.y - 26 * up;
@@ -50,6 +51,10 @@ export class KnotPiece implements StagePiece {
     const open = k.mode === 'strikes' ? 1 : up ? 0.5 : pull ? 0.7 : 0; if (open) { c.fillStyle = INK; c.beginPath(); c.moveTo(6, 4); c.lineTo(32, -4 * open); c.lineTo(30, 6 + 10 * open); c.closePath(); c.fill(); }
     if (pull) { c.strokeStyle = DARK; c.lineWidth = 5; c.beginPath(); c.moveTo(24, 8); c.quadraticCurveTo(36, 12, 34, 24 + 2 * Math.sin(t * 9)); c.stroke(); }
     const e = pull ? 8 : 5.5; c.fillStyle = '#fff'; c.strokeStyle = INK; c.lineWidth = 2; c.beginPath(); c.arc(8, -9, e, 0, 7); c.fill(); c.stroke(); c.fillStyle = INK; c.beginPath(); c.arc(8 + (pull ? 0 : 2), -9, pull ? 2.2 : 2.8, 0, 7); c.fill(); c.restore();
+  }
+  /** what he says, and Dot */
+  private front(c: CanvasRenderingContext2D, t: number) {
+    const k = this.knot, { x, y } = this.pts.at(-1)!;
     if (k.mode === 'gk') { c.save(); c.font = '800 34px Outfit, sans-serif'; c.textAlign = 'center'; c.lineWidth = 7; c.strokeStyle = '#fffbe8'; c.fillStyle = INK; const s = Math.min(1, k.since / 0.12); c.translate(x, y - 40); c.scale(s, s); c.strokeText('gk!', 0, 0); c.fillText('gk!', 0, 0); c.restore(); }
     if (k.dot >= 0) { const d = k.dotAt(), q = k.dotAt(Math.min(1, k.dot + 0.02)); if (!drawDotFrame(c, flyFrame(t), d.x, d.y, 0.55, q.x < d.x ? -1 : 1)) { c.fillStyle = '#2f9e6b'; c.beginPath(); c.arc(d.x, d.y, 10, 0, 7); c.fill(); } }
   }
