@@ -38,7 +38,9 @@ export type MothPart = 'whole' | 'first' | 'stairs' | 'last' | 'along' | 'light'
 export const LIGHT_WAY = { edge: 760, waits: [-40, 128], bank: 560, gaps: [
   { lamps: [{ on: 270, up: 225, r: 122 }], gap: 450, high: 100 },
   { lamps: [{ on: 270, up: 225, r: 122 }], gap: 450, high: 100, petal: [315, 395] },
-  { lamps: [{ on: 230, up: 225, r: 118 }, { on: 550, up: 225, r: 122, dir: -1, after: true }], gap: 750, high: 100 }] } as const;
+  { lamps: [{ on: 230, up: 225, r: 118 }, { on: 550, up: 225, r: 122, dir: -1, after: true }], gap: 750, high: 100 },
+  // LAMP, FLOWER, LAMP (the lead, 12-26): the second jar is dark till the flower throws her up to it
+  { lamps: [{ on: 230, up: 235, r: 118 }, { on: 870, up: 245, r: 122, dir: -1, after: true, flower: [625, 30, 56, 120] }], gap: 1070, high: 100 }] } as const;
 /** HE THROWS THE LIGHT (a trial by itself; pieces/mothLightPiece.ts THROW): the jar hangs so far back from the edge and so high; she sulks so far back and so high over the bank: that high she passes over him. The first is
  *  wide open to a miss, the second higher */
 export const THROW_WAY = { edge: 900, bank: 700, gaps: [{ lamps: [{ on: 235, up: 265, r: 118, jar: [150, 60, 106], waits: [-310, 175] }], gap: 412, high: 138 }, { lamps: [{ on: 240, up: 270, r: 118, jar: [150, 60, 94], waits: [-275, 184] }], gap: 418, high: 138 },
@@ -54,18 +56,18 @@ function alongRun(edge: number, F: number, H: number, end: number): { beats: Bea
     row: { x: o + A.she, y: F - 128, x1: b2, buds: [], along: true, chase: { from: b1 + A.chase.from, mid: b1 + A.chase.mid, floor: F, petal: 0 }, petals: [{ x: b1 + A.petals.first[0], y: F - A.petals.first[1] }, { x: e1 + A.petals.last[0], y: F - A.petals.last[1] }] } };
 }
 /** the lamps' gaps, from where the bank before them ends (`edge`) on floor F; the last bank is `end` wide */
-interface Lamps { bank: number; gaps: ReadonlyArray<{ gap: number; high: number; petal?: readonly number[]; lamps: ReadonlyArray<{ on: number; up: number; r: number; dir?: -1; after?: true; foot?: true; jar?: readonly number[]; waits?: readonly number[] }> }> }
+interface Lamps { bank: number; gaps: ReadonlyArray<{ gap: number; high: number; petal?: readonly number[]; lamps: ReadonlyArray<{ on: number; up: number; r: number; dir?: -1; after?: true; flower?: readonly number[]; foot?: true; jar?: readonly number[]; waits?: readonly number[] }> }> }
 function lightRun(edge: number, F: number, H: number, end: number, L: Lamps = LIGHT_WAY): { beats: Beat[]; row: MothRow; x: number; F: number } {
   const beats: Beat[] = [], lamps: NonNullable<MothRow['lamps']>[number][] = [], petals: Array<{ x: number; y: number }> = [];
   let e = edge, b = edge;
   L.gaps.forEach((q, k) => {
-    for (const z of q.lamps) lamps.push({ x: e + z.on, y: F - z.up, r: z.r, waits: { x: e + (z.waits ?? LIGHT_WAY.waits)[0], y: F - (z.waits ?? LIGHT_WAY.waits)[1] }, ...(z.dir ? { dir: z.dir } : {}), ...(z.after ? { after: z.after } : {}), ...(z.foot ? { foot: z.foot } : {}), until: e + q.gap - 18, ...(z.jar ? { jar: { x: e - z.jar[0], y: F - z.jar[1], near: z.jar[2] } } : {}) });
+    for (const z of q.lamps) lamps.push({ x: e + z.on, y: F - z.up, r: z.r, waits: { x: e + (z.waits ?? LIGHT_WAY.waits)[0], y: F - (z.waits ?? LIGHT_WAY.waits)[1] }, ...(z.dir ? { dir: z.dir } : {}), ...(z.after ? { after: z.after } : {}), ...(z.flower ? { flower: { x: e + z.flower[0], y: F + z.flower[1], near: z.flower[2], on: z.flower[3], tells: true as const } } : {}), ...(z.foot ? { foot: z.foot } : {}), until: e + q.gap - 18, ...(z.jar ? { jar: { x: e - z.jar[0], y: F - z.jar[1], near: z.jar[2] } } : {}) });
     if (q.petal) petals.push({ x: e + q.petal[0], y: F - q.petal[1] });
     b = e + q.gap; F -= q.high; e = b + (k === L.gaps.length - 1 ? end : L.bank);
     if (beats.length) beats[beats.length - 1].x1 = b;
     beats.push({ name: `past the lamps, ${k + 1}`, x0: b, x1: e, floors: [down(b, e, F, H)], flags: [{ x: k === L.gaps.length - 1 ? e - 160 : b + 140, floor: F }] });
   });
-  return { beats, x: e, F, row: { x: lamps[0].waits.x, y: lamps[0].waits.y, x1: b - 40, buds: [], lamps, petals } };
+  return { beats, x: e, F, row: { x: lamps[0].waits.x, y: lamps[0].waits.y, x1: b - 40, buds: [], lamps, petals, /** (in the dark, from lamp to flower) */ holds: 2.6 } };
 }
 function lightLayout(L: Lamps & { edge: number } = LIGHT_WAY): DirectLayout {
   const edge = L.edge, F = 1700, H = F + 620, R = lightRun(edge, F, H, MOTH_ROW.look, L);

@@ -59,7 +59,7 @@ test('who grabs her and never flicks stands again, in every entry of the menu an
       tried++;
     }
   }
-  assert.equal(tried, 3 * (8 + 1 + 1 + 1 + 1 + 3)); // (the light that flies away is one more in the whole)
+  assert.equal(tried, 3 * (9 + 1 + 1 + 1 + 1 + 4)); // (the light that flies away is one more in the whole; lamp, flower, lamp one more in it and at the lamps)
 });
 
 test('with every petal she is not cross at the end: she waits by the edge, flies him round the great moon and sets him on it, and they fly on together; one petal short she wears the three he has, and she goes', () => {
