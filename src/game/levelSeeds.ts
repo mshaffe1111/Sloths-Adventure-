@@ -75,6 +75,7 @@ export const LEVEL_ATTEMPTS: Record<string, number> = {
   '7-9': 0,
   '7-10': 0,
   '8-1': 0,
+  '8-3': 0,
   '8-4': 0,
   '8-6': 0,
   '8-7': 0,
