@@ -29,7 +29,7 @@ const open = (s: 'normal' | 'easy' = 'normal') => {
   return { sim, e, p: sim.p, q: e.pieces.find((k) => k.kind === 'monarch') as unknown as MonarchNights, D: e.pieces.find((k) => k.kind === 'dream') as unknown as DreamPiece };
 };
 /** the round he is in is won, and its last pictures have run */
-const wins = (o: ReturnType<typeof open>) => { const r = o.q.round; o.q.m.mode = 'won'; o.q.m.perch ??= o.q.m.row.perches[0]; for (let i = 0; i < 30 * 12 && o.q.round === r && !o.e.fightWon; i++) o.sim.frame({}); };
+const wins = (o: ReturnType<typeof open>) => { const r = o.q.round; o.q.m.mode = 'won'; o.q.m.perch ??= o.q.m.row.perches[0]; for (let i = 0; i < 30 * 20 && o.q.round === r && !o.e.fightWon; i++) o.sim.frame({}); };
 
 const LVL = () => generateAllLevels().find((l) => l.id === '8-10')!;
 
@@ -147,4 +147,10 @@ test('the view may go as far as the trunks of the wood he is in, and no further 
 test('the phone cut him off in the second round: there he goes on', () => {
   const o = open(), host = (o.sim.e as unknown as { pieceHost: Parameters<MonarchNights['resume']>[0] }).pieceHost;
   assert.equal(o.q.resume(host, [0]), false); assert.equal(o.q.resume(host, [9]), false); assert.equal(o.q.resume(host, [1]), true); o.sim.frame({}); assert.equal(o.q.round, 1);
+});
+
+test('the last picture: her book turns all her pages once, in 6 to 8 s, by itself; then she sleeps; a tap turns on, and never ends it; it comes in the last round only', () => {
+  const o = open(); for (const r of [0, 1]) { o.q.now.book = 0; wins(o); assert.equal(o.q.round, r + 1); }
+  const run = (tap: boolean) => { const q = o.q.now; q.m.mode = 'won'; q.m.perch ??= q.m.row.perches[0]; q.book = 0; (q as unknown as { over: number }).over = 0; let n = 0; for (; (q as unknown as { over: number }).over === 0 && n < 900; n++) { if (tap && n % 6 === 0) q.takesTap(); o.sim.frame({}); } return n / 30; };
+  const slow = run(false), quick = run(true); assert.ok(slow > 6.5 && slow < 8 && quick > 1.4 && quick < slow - 2, `${slow} ${quick}`); assert.equal(o.e.fightWon, false);
 });

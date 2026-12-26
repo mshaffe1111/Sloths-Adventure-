@@ -108,13 +108,65 @@ add('fold-h', moon(wing, True), -AX, -AY); add('fold-u', moon(up(wing), True), -
 EX, EY = 212, 370
 add('ear-h', moon(ear, True), -EX, -EY); add('ear-u', moon(up(ear), True), -(W - EX), -(H - EY)); add('wrap', moon(wrap, True, 9), -AX, -AY); add('claw', moon(claw, True), -178, -386); add('yawn-h', yawn, -20, -22); add('yawn-u', up(yawn), -20, -22)
 add('ghost', ghost, -AX, -AY); add('dotHid', hid, -126, -247)
-# HIS LIDS, from inside: the dark fur round his own eyes (w8/mountain.webp, ART-W6), a tile that meets itself, dimmed for the night
-M = A('w8/mountain.webp').crop((1190, 540, 1400, 760)).filter(ImageFilter.GaussianBlur(.5)); q = np.asarray(M, float)[..., :3]; low = np.asarray(M.filter(ImageFilter.GaussianBlur(40)), float)[..., :3]; q = (q - low) * .9 + low.mean((0, 1)); q = q * .72 + np.array([4, 2, 10]); q = np.concatenate([np.concatenate([q, q[:, ::-1]], 1), np.concatenate([q[::-1], q[::-1, ::-1]], 1)], 0); fur8 = Image.fromarray(np.dstack([q.clip(0, 255), np.full(q.shape[:2], 255)]).astype('uint8'), 'RGBA'); add('lidfur', fur8, 0, 0)
+# HIS LIDS, from inside: the dark fur round his own eyes (w8/mountain.webp, ART-W6), laid on and on in patches that are cut where they meet with the least to see (no mirror image: it stood there as a seam down
+# the middle, the lead 12-26), a tile that goes on into itself; plum for the night, and quiet
+def quilt(src, w, h, B=72, O=24, seed=8):
+    r = np.random.default_rng(seed); s = B - O; ny, nx = -(-h // s) + 1, -(-w // s) + 1; out = np.zeros((ny * s + O, nx * s + O, 3)); H8, W8 = src.shape[:2]
+    def cut(e):  # the way of least difference down through e
+        c = e.copy()
+        for i in range(1, len(c)): p = np.pad(c[i - 1], 1, constant_values=1e9); c[i] += np.minimum(np.minimum(p[:-2], p[1:-1]), p[2:])
+        k = int(c[-1].argmin()); m = np.zeros_like(e)
+        for i in range(len(c) - 1, -1, -1):
+            m[i, k:] = 1
+            if i: lo = max(0, k - 1); k = lo + int(c[i - 1][lo:k + 2].argmin())
+        return m
+    for j in range(ny):
+        for i in range(nx):
+            y, x = j * s, i * s; best = None
+            for _ in range(140):
+                v, u = r.integers(0, H8 - B), r.integers(0, W8 - B); p = src[v:v + B, u:u + B]; e = 0
+                if i: e += ((p[:, :O] - out[y:y + B, x:x + O]) ** 2).sum()
+                if j: e += ((p[:O] - out[y:y + O, x:x + B]) ** 2).sum()
+                if best is None or e < best[0]: best = (e, p)
+            p = best[1]; m = np.ones((B, B))
+            if i: m[:, :O] = np.minimum(m[:, :O], cut(((p[:, :O] - out[y:y + B, x:x + O]) ** 2).sum(-1)))
+            if j: m[:O] = np.minimum(m[:O], cut(((p[:O] - out[y:y + O, x:x + B]) ** 2).sum(-1).T).T)
+            m = np.asarray(Image.fromarray((m * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(1.6)), float)[..., None] / 255
+            if not i and not j: m[:] = 1
+            out[y:y + B, x:x + B] = out[y:y + B, x:x + B] * (1 - m) + p * m
+    return out
+
+
+def endless(q, w, h, f=56):
+    """its far edges run over into its near ones"""
+    q = q[:h + f, :w + f].copy(); u = np.linspace(0, 1, f); u = u * u * (3 - 2 * u)
+    q[:, :f] = q[:, w:w + f] * (1 - u[None, :, None]) + q[:, :f] * u[None, :, None]; q[:f] = q[h:h + f] * (1 - u[:, None, None]) + q[:f] * u[:, None, None]; return q[:h, :w]
+
+
+M = A('w8/mountain.webp').crop((1130, 500, 1430, 780)); q = np.asarray(M, float)[..., :3]; low = np.asarray(M.filter(ImageFilter.GaussianBlur(22)), float)[..., :3]; q = q - low; q = endless(quilt(q, 420 + 80, 440 + 80), 420, 440)
+q = q.mean(-1, keepdims=True) * np.array([1.05, .85, 1.0]) + np.array([62, 42, 66]); add('lidfur', Image.fromarray(np.dstack([q.clip(0, 255), np.full(q.shape[:2], 255)]).astype('uint8'), 'RGBA'), 0, 0)
 # HER BED: the wood's own moss and small flowers (blooms.webp mossA), thin at both ends
 bl = json.load(open(os.path.join(R, 'src/assets/w8/blooms.json')))['mossA']; mo = A('w8/blooms.webp').crop((bl[0], bl[1], bl[0] + bl[2], bl[1] + bl[3])); q = np.asarray(mo, float); xs = np.arange(mo.width) / mo.width; q[..., 3] *= np.clip(np.minimum(xs, 1 - xs) / .22, 0, 1)[None, :] ** .8 * (np.arange(mo.height)[:, None] < 44 - 14 * np.abs(xs - .5)[None, :] * 2); q[..., :3] *= 1.18; add('bed', Image.fromarray(q.clip(0, 255).astype('uint8'), 'RGBA'), -mo.width / 2, 0)
 add('eye', eye('eyes3'), -37, -37); add('half', eye('eyes2'), -37, -37); add('page', page, -page.width / 2, -page.height / 2)
 for n, c in (('plumeGold', (1.0, .86, .46)), ('plumeWhite', (1.04, 1.04, 1.04))): add(n, tint(F, c), -F.width / 2, -F.height)
 add('spread-u', moon(spread, True), -215 * 1.3, -110 * 1.3); s2 = spread.transpose(Image.FLIP_TOP_BOTTOM); add('spread-h', moon(s2, True), -215 * 1.3, -(152 - 110) * 1.3)
+# HIS LASHES, five, each its own bend, thin to nothing, the light on one side: they hang from the edge of his lid (0, 0 is where the first one grows; one every 28)
+def lash(bend, long, k=6):
+    im = Image.new('RGBA', (28 * k, 64 * k)); d = ImageDraw.Draw(im)
+    for i in range(400):
+        u = i / 399; x = 14 + bend * u * u; y = 2 + long * u; r = 1.9 * (1 - u) ** .8 + .12; d.ellipse([(x - r) * k, (y - r) * k, (x + r) * k, (y + r) * k], fill=(26, 14, 26, 255))
+        if .06 < u < .8: r2 = r * .3; d.ellipse([(x - r * .45 - r2) * k, (y - r2) * k, (x - r * .45 + r2) * k, (y + r2) * k], fill=(96, 62, 66, 255))
+    return im.resize((28, 64), Image.LANCZOS)
+row5 = Image.new('RGBA', (140, 64))
+for i, (b5, l5) in enumerate(((3, 44), (5, 52), (7, 38), (4, 56), (8, 47))): row5.paste(lash(b5, l5), (28 * i, 0))
+add('lashes', row5, 0, 0)
+# A LEAF OF HER BOOK, with nothing written on it (the last picture turns all her pages once; the words are set by the game): the same scroll, its ink taken out from what lies round it, twice as big, the grain put back
+w9 = S.crop((166, 112, 384, 268)).convert('RGB'); q = np.asarray(w9, float); clean = np.asarray(w9.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(7)), float)
+L9 = (520, 372); big9 = np.asarray(Image.fromarray(clean.astype('uint8')).resize(L9, Image.BICUBIC), float); rng9 = np.random.default_rng(5); yy, xx = np.mgrid[0:L9[1], 0:L9[0]]
+soft = lambda k, a: (lambda z: (z - z.mean()) / z.std() * a)(np.asarray(Image.fromarray((rng9.random((L9[1] // k + 2, L9[0] // k + 2)) * 255).astype('uint8')).resize((L9[0], L9[1]), Image.BICUBIC), float))
+edge = np.minimum(np.minimum(xx, L9[0] - 1 - xx), np.minimum(yy, L9[1] - 1 - yy)) - 7 - soft(26, 2.6) - soft(7, 1.3); body = big9.mean((0, 1)) + (big9 - big9.mean((0, 1))) * .5 + (soft(2, 1.6) + soft(9, 2.2) + soft(60, 3.5))[..., None] + np.array([20, 20, 30]); worn = np.clip(1 - edge / 34, 0, 1)[..., None] ** 1.7
+body = body * (1 - worn * .42) + np.array([150, 96, 58]) * worn * .42; line = np.clip(1.6 - np.abs(edge - 1.2), 0, 1)[..., None] * .55; body = body * (1 - line) + np.array([92, 52, 40]) * line
+add('leaf', Image.fromarray(np.dstack([body.clip(0, 255), np.clip(edge + .5, 0, 1) * 255]).astype('uint8'), 'RGBA'), -L9[0] / 2, 0)
 
 if __name__ == '__main__':
     # (what is only ever seen small is kept small: a big picture shrunk every frame is what a phone pays for)
