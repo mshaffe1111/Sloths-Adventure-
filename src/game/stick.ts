@@ -20,7 +20,7 @@ export const STICK = {
 } as const;
 
 /** what his hands say this step */
-export interface Hands { /** a thumb is on the glass (or jump held) */ held: boolean; /** pulled down, or flicked again, just now */ pull: boolean }
+export interface Hands { /** a thumb is on the glass (or jump held) */ held: boolean; /** pulled down, or flicked again, just now */ pull: boolean; /** it was only a flick of a thumb put down anew: he goes as deep, but it burns no more than any landing (who hops everywhere is not made to pay for it) */ hop?: boolean }
 export interface StickRun {
   has: boolean;
   /** he is on it, in the air or for the moment it touches */
@@ -29,6 +29,8 @@ export interface StickRun {
   left: number;
   /** pushed in: it goes deep at the next landing */
   pull: boolean;
+  /** ... by a flick (Hands.hop) */
+  hop?: boolean;
   /** it touches the ground now, this long still (s); 0: it does not */
   touch: number;
   /** since he last left the ground on it (s) */
@@ -73,11 +75,11 @@ export function stepStick(r: StickRun, dt: number, hands: Hands, u: Under, vx: n
     r.touch = 0;
     if (r.left <= 0) { r.has = r.on = false; out.push({ what: 'gone' }); return out; }
     out.push({ what: 'throws', rise: r.soft && !r.pull ? Math.min(STICK.softRise, riseOf(shareOf(r, hots), false)) : riseOf(shareOf(r, hots), r.pull), deep: r.pull });
-    r.pull = false; r.air = 0;
+    r.pull = r.hop = false; r.air = 0;
     return out;
   }
   r.air += dt;
-  if (hands.pull && !r.pull && r.air >= STICK.settle) { r.pull = true; out.push({ what: 'pull' }); }
+  if (hands.pull && !r.pull && r.air >= STICK.settle) { r.pull = true; r.hop = hands.hop; out.push({ what: 'pull' }); }
   if (!u.grounded) return out;
   // (in soft earth a stick pushed in stays, and so does one he gets off: it stands there by itself)
   if (u.soft && (r.pull || !hands.held)) { r.on = false; r.has = false; r.pull = false; out.push({ what: 'plants' }); return out; }
@@ -85,7 +87,7 @@ export function stepStick(r: StickRun, dt: number, hands: Hands, u: Under, vx: n
   r.vx = vx;
   r.soft = u.soft;
   r.touch = r.pull ? STICK.deep : u.soft ? STICK.sinks : STICK.touch;
-  if (u.hot && !u.soft) r.left = Math.max(0, r.left - (r.pull ? 2 : 1));
+  if (u.hot && !u.soft) r.left = Math.max(0, r.left - (r.pull && !r.hop ? 2 : 1));
   out.push({ what: 'lands', deep: r.pull, hot: u.hot, soft: u.soft });
   return out;
 }
@@ -94,15 +96,25 @@ export function stepStick(r: StickRun, dt: number, hands: Hands, u: Under, vx: n
  * THE GLASS, WATCHED: how many fingers are on it, and has one just been pulled down. It takes nothing from the touch layer (touchGestures.ts reads the same fingers as ever);
  * TouchController.tsx tells it each finger. A pull is quick and mostly down, from wherever the thumb is: after a flick up it is nowhere near where it was put
  */
-export const PULL = { px: 26, ms: 170, slant: 1.2 } as const;
+export const PULL = { px: 26, ms: 170, slant: 1.2, /** a flick so long after the thumb sank (ms) still ends that pull */ after: 700 } as const;
 export class GlassWatch {
   private readonly f = new Map<number, Array<{ t: number; x: number; y: number }>>();
   private pulled = false;
+  /** how high this finger has been since it came down, and when it last sank from there, slowly or quick */
+  private readonly high = new Map<number, number>();
+  private sankAt = -1e9;
+  private last = 0;
   get on(): number { return this.f.size; }
-  down(id: number, x: number, y: number, t: number) { this.f.set(id, [{ t, x, y }]); }
+  /** a flick up after the thumb has sunk is the end of a slow pull. A thumb put down anew that flicks is only a hop (READ-1: who hops everywhere burned his stick twice as fast) */
+  get sank(): boolean { return this.last - this.sankAt < PULL.after; }
+  down(id: number, x: number, y: number, t: number) { this.f.set(id, [{ t, x, y }]); this.high.set(id, y); this.last = t; this.sankAt = -1e9; }
   move(id: number, x: number, y: number, t: number) {
     const h = this.f.get(id);
     if (!h) return;
+    this.last = t;
+    const hi = Math.min(y, this.high.get(id) ?? y);
+    this.high.set(id, hi);
+    if (y - hi >= PULL.px) { this.sankAt = t; this.high.set(id, y - PULL.px); }
     // (from its highest place in the last moments)
     while (h.length > 1 && (t - h[0].t > PULL.ms || h[0].y >= h[1].y)) h.shift();
     h.push({ t, x, y });
@@ -110,7 +122,7 @@ export class GlassWatch {
     for (const q of h) if (q.y < top.y) top = q;
     if (y - top.y >= PULL.px && y - top.y >= PULL.slant * Math.abs(x - top.x) && t - top.t <= PULL.ms) { this.pulled = true; h.length = 0; h.push({ t, x, y }); }
   }
-  up(id: number) { this.f.delete(id); }
+  up(id: number) { this.f.delete(id); this.high.delete(id); }
   keepOnly(ids: readonly number[]) { for (const id of [...this.f.keys()]) if (!ids.includes(id)) this.f.delete(id); }
   takePull(): boolean { const q = this.pulled; this.pulled = false; return q; }
 }
@@ -125,6 +137,7 @@ export interface StickRow { soft: readonly Strip[]; stands?: ReadonlyArray<{ x: 
 export interface BellyRow {
   x: number; y: number; size?: number;
   /** he sleeps and breathes: a breath in and out takes `s`; `at`: so far on as the level starts (s). Full he throws far, empty he only gives a little */ breath?: { s: number; at: number };
+  /** she looks for shade: as he comes near she rolls to here (x), the edge of the soft earth, looks at it, pants, and shifts about till a tree stands there */ seeks?: number;
   /** he is only here if the one of this place in the list was given shade (he finds the cub again that he helped) */ helped?: number;
 }
 /** a low roof over the way: its underside at `y` from x0 to x1. On a whole stick he sits too high for it: he knocks his head and is thrown back; on a worn one he goes under */

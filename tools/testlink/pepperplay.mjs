@@ -1,7 +1,7 @@
 /**
  * PEPPER AIR'S PAGE, PLAYED ON THE BUILT PAGE by one thumb of real touch events in real time (ENG-W6LEAF; direct/stickHarness.ts), both ways up:
- *   npx tsx tools/testlink/pepperplay.mjs <out dir> [--only upright] [--who late,child,steady,holds] [--shots 1] [--page w91p, the painted one]
- * late: knows the way, sees everything 0.3 s late. child: holds on, lifts its flicks, pulls now and then where it gets no further. holds: once on it, it only holds on to the right, and never pulls. steady: never stops: right all the way, up and down again and again.
+ *   npx tsx tools/testlink/pepperplay.mjs <out dir> [--only upright] [--who late,child,steady,holds] [--shots 1] [--easy 1] [--page w91p, the painted one]
+ * late: knows the way, sees everything 0.3 s late. child: holds on, lifts its flicks, pulls now and then where it gets no further. holds: once on it, it only holds on to the right, and never pulls. flicks: a flick every half second. steady: never stops: right all the way, up and down again and again.
  * Red if one of them does not get out, or the page throws.
  */
 import fs from 'node:fs'; import http from 'node:http'; import path from 'node:path'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url';
@@ -20,6 +20,8 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), page = await ctx.newPage(), errs = [];
   page.on('pageerror', (e) => errs.push(e.message.slice(0, 160)));
   await page.goto(`http://127.0.0.1:${srv.address().port}/`); await page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 90000 });
+  // (the page's own switch: its little menu, Normal)
+  if (arg('easy', '')) { await page.tap('button'); await page.getByText('Normal', { exact: true }).tap(); await page.waitForTimeout(900); const again = page.getByText('Easy', { exact: true }); if (await again.isVisible()) await page.tap('button'); await page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded); }
   const cdp = await ctx.newCDPSession(page), wait = (ms) => page.waitForTimeout(ms); let at = null, dir = 0;
   const send = (type) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ id: 1, x: at[0], y: at[1] }] });
   const X0 = width * (name === 'upright' ? 0.6 : 0.8), Y0 = height * 0.8;
@@ -39,6 +41,8 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
     const falls = s.vy > 60 && !s.g, stuck = Date.now() - farAt > 2500;
     if (s.end) { await steer(1); await wait(30); continue; }
     if (who === 'holds') { if (s.g && !s.on && !now.on && s.has) { await up(); await wait(40); await steer(1); await flick(); await wait(250); } else await steer(1); await wait(16); continue; }
+    // (flicks: right all the way, and a flick about every half second, whatever is under him: the hands of a child who hops everywhere, READ-1)
+    if (who === 'flicks') { await steer(1); if (Date.now() - beat > 520) { beat = Date.now(); await up(); await wait(30); await flick(); await steer(1); } await wait(16); continue; }
     if (who === 'steady') {
       // (put back, he is told "lift your thumb, then push again", liftAgain.ts)
       if (now.last === 'red' || (stuck && Math.abs(now.x - still) < 1 && Date.now() - stillAt > 3000)) { stillAt = Date.now(); await up(); await wait(250); }
@@ -86,8 +90,8 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
   }
   await up(); await snap('end');
   const log = await page.evaluate(() => window.__toy.engine().pieces.find((q) => q.kind === 'stick').log.map((l) => l.what)), n = (w) => log.filter((q) => q === w).length;
-  console.log(`${name} ${who}: ${s.won || (await look()).won ? 'OUT' : 'NOT OUT'} in ${((Date.now() - t0) / 1000).toFixed(0)} s, x ${Math.round(s.x)}; ${n('on')} times on it, ${n('lands')} landings, ${n('pull')} pulls, ${n('plants')} planted, ${n('gone')} burnt out, ${n('red')} red${errs.length ? `, PAGE ERRORS ${errs}` : ''}`);
-  if (arg('log', '')) console.log(await page.evaluate(() => JSON.stringify([window.__toy.engine().pieces.find((q) => q.kind === 'stick').log.slice(-40).map((l) => [+l.t.toFixed(1), l.what, Math.round(l.x), Math.round(l.y), l.n]), window.__toy.engine().player.y, window.__toy.engine().input.state])));
+  console.log(`${name} ${who}${arg('easy', '') ? ` (Easy, ${await page.evaluate(() => window.__toy.engine().pieces.find((q) => q.kind === 'stick').hots)} landings a stick)` : ''}: ${s.won || (await look()).won ? 'OUT' : 'NOT OUT'} in ${((Date.now() - t0) / 1000).toFixed(0)} s, x ${Math.round(s.x)}; ${n('on')} times on it, ${n('lands')} landings, ${n('pull')} pulls, ${n('plants')} planted, ${n('gone')} burnt out, ${n('red')} red${errs.length ? `, PAGE ERRORS ${errs}` : ''}`);
+  if (arg('log', '')) console.log(await page.evaluate(() => JSON.stringify([window.__toy.engine().pieces.find((q) => q.kind === 'stick').log.filter((l, i, a) => i > a.length - 41 || (l.what === "red" || l.what === "gone" || l.what === "plants")).map((l) => [+l.t.toFixed(1), l.what, Math.round(l.x), Math.round(l.y), l.n]), window.__toy.engine().player.y, window.__toy.engine().input.state])));
   if (errs.length || !(s.won || (await look()).won)) bad++;
   await ctx.close();
 }

@@ -5,7 +5,7 @@
  *   the stand      sticks, FOR VISITORS. One hot stretch; a step only a stick pushed in gets up
  *   the bellies    three big ones on their backs; only a belly throws him as high as the rock behind them
  *   the sleepers   three who breathe: full they throw far, empty they give a little. HE WAITS, for the first time
- *   no shade       hot all the way, soft earth in three places (Easy four): the stick is a tree. A big one near the first, A CUB near the second: whoever gets a tree beside him comes into its shade
+ *   no shade       hot all the way, soft earth in three places (Easy four): the stick is a tree. A CUB looks for shade at the first, its mother lies between the first and the second: whoever gets a tree beside him comes into it
  *   the wall       it wants a tall tree
  *   the low roof   on a new stick he knocks his head; A WORN ONE goes under
  *   under the rock three more who breathe, with a low rock over them: FULL they throw him against it. He goes while they are empty: what he learned, the other way round
@@ -27,7 +27,7 @@ export const PEPPER = {
   /** three who breathe: x, and how far on in their breath. The next is only reached from a full one; the last lies hard by the rock */
   hotS: [3650, 4810], breath: 2.6, sleepers: [[3920, 0], [4250, 1.1], [4740, 0.4]], restS: [4810, 5170, 250], standS: 4990, standT: 5220,
   /** NO SHADE IN SIGHT: hot all the way, soft earth in three places (Easy: four), a wall at its end. Past the second hang petals: no jump, no tree and no plain bounce gets that high, a stick pushed in does, a half worn one too */
-  hot3: [5270, 7450], beds: [[5750, 5890], [6450, 6590], [7180, 7450]], easyBed: [6820, 6940], belly4: 6150, /** a cub on a hot plate: nobody has to */ cubHot: 6730, petals: 6970, high: 150,
+  hot3: [5270, 7450], beds: [[5750, 5890], [6450, 6590], [7180, 7450]], easyBed: [6820, 6940], belly4: 6150, /** the first of them has a cub looking for shade: it rolls to its edge and waits there; nobody has to. Its mother lies on by herself */ cubHot: 5996, cubSeeks: 5938, petals: 6970, high: 150,
   /** the wall wants a tall tree */
   wall: 350, top: [7450, 7730], stand5: 7590,
   /** THE LOW ROOF: hot ground at the wall's height, and a rock over it; `lowRoof`: its underside over that ground */
@@ -43,14 +43,14 @@ export const PEPPER = {
   peak: [12780, 13130, 1905], stand6: 12950,
   /** and down: each belly lies lower than the last, each fall is longer, each bounce too, and each lies a little short of where he comes down who only holds on; the last one is into the basin */
   steps: [[13130, 13490, 1555, 13320], [13490, 13830, 1435, 13590], [13830, 14210, 1315, 13925], [14210, 14600, 1195, 14300], [14600, 15010, 1075, 14695], [15010, 15450, 955, 15110]], /** beside the third its cub, if he gave it shade: half the size, a small bounce, no difference in the way */ cub: 14120,
-  /** the top of each of those flights, his feet: petals hang there */ tops: [[13479, 1968], [13758, 1890], [14102, 1806], [14484, 1715], [14884, 1622], [15311, 1521]], low: [15450, 16400, 835], basin: 15640, /** a few steps from the pool: whoever walks straight on still sees who comes in after him */ exit: 16140,
+  /** the top of each of those flights, his feet: petals hang there */ tops: [[13479, 1968], [13758, 1890], [14102, 1806], [14484, 1715], [14884, 1622], [15311, 1521]], low: [15450, 16300, 835], basin: 15640, /** a few steps from the pool: whoever walks straight on still sees who comes in after him */ exit: 16030,
 } as const;
 export function pepperLayout(s: Setting): DirectLayout {
   const T = PEPPER, strip = (q: readonly number[], up = 0) => ({ x0: q[0], x1: q[1], y: G - up }), g = (x0: number, x1: number, up = 0): Floor => ({ x0, x1, y: G - up, style: 'moss_stone' });
   const W = T.low[1], beds = s === 'easy' ? [T.beds[0], T.beds[1], T.easyBed, T.beds[2]] : T.beds, stand = (x: number, up = 0) => ({ x, y: G - up }), flag = (x: number, up = 0) => ({ x, floor: G - up });
   const bellies: BellyRow[] = [
     ...T.bellies.map((x) => ({ x, y: G })), ...T.sleepers.map(([x, at]) => ({ x, y: G, breath: { s: T.breath, at } })), ...T.sleepersU.map(([x, at]) => ({ x, y: G - T.wall, breath: { s: T.breath, at } })),
-    { x: T.belly4, y: G }, { x: T.cubHot, y: G, size: 0.5 }, { x: T.four.sleeper[0], y: G - T.four.wall, breath: { s: T.breath, at: T.four.sleeper[1] } }, ...T.steps.slice(0, -1).map((q) => ({ x: q[3], y: G - q[2] })),
+    { x: T.belly4, y: G }, { x: T.cubHot, y: G, size: 0.5, seeks: T.cubSeeks }, { x: T.four.sleeper[0], y: G - T.four.wall, breath: { s: T.breath, at: T.four.sleeper[1] } }, ...T.steps.slice(0, -1).map((q) => ({ x: q[3], y: G - q[2] })),
   ];
   bellies.push({ x: T.cub, y: G - T.steps[2][2], size: 0.5, helped: bellies.findIndex((q) => q.x === T.cubHot) }, ...T.steps.slice(-1).map((q) => ({ x: q[3], y: G - q[2] })));
   return {

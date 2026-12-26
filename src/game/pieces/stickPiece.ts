@@ -12,9 +12,15 @@ import { drawBasin, drawBasinFront, drawBellyTurned, drawCarried, drawEarth, dra
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 
 /** a tree: how long it grows (s); how tall and wide from a stump and from a whole stick (px); he takes a stick this near (off a tree: anywhere under its crown), this soon after it stands */
+/** she sees him so far off (px); a breath each so many seconds; shifts about so far (px), so often */
+const SEEK = { sees: 430, pants: 0.9, shifts: 3, often: 1.7 };
+/** pushing at a wall, a stick in his hands, so long (s) */
+const SHOWS = 2.5;
+/** from his splash on, so long (s): he looks, rolls, falls in (1.4 s), the picture goes back to them, and they lie there */
+const BATH = 4.4;
 /** how fast he goes in the pool (px a second) */
 const WADES = 95;
-export const TREE = { /** a stick pushed in deep on its crown makes a small tree shoot up a bit (px), never over a tall one: who keeps at it gets there, who brings a fresh stick is there sooner */ shoots: 8, grows: 0.55, low: 98, high: 172, narrow: 130, wide: 236, reach: 60, snaps: 0.22, crown: 22 } as const;
+export const TREE = { /** a stick pushed in deep on its crown makes a small tree shoot up a bit (px), never over a tall one: who keeps at it gets there, who brings a fresh stick is there sooner */ shoots: 8, /** ... and at its foot he is thrown so far over its crown (px) */ roots: 34, grows: 0.55, low: 98, high: 172, narrow: 130, wide: 236, reach: 60, snaps: 0.22, snapsNew: 0.12, crown: 22 } as const;
 /** the basin is wider than a bounce is long: nobody bounces over it, and the last belly's throw ends in it */
 /** his own hop, thumb left there (px) */
 const HOP = 104;
@@ -37,7 +43,7 @@ export class StickPiece implements StagePiece {
   /** which way each big one's head lies: this way and that, and never against a rock */
   private readonly heads: ReadonlyArray<1 | -1>;
   /** where each lies now; `t`: how long he has been rolling into a tree's shade (s; -1: he lies as he was laid), from where, to where; snug: he sleeps in it; `eye`: he has opened one, this long still (s) */
-  readonly big: Array<{ x: number; from: number; to: number; t: number; snug: boolean; eye: number }>;
+  readonly big: Array<{ x: number; from: number; to: number; t: number; snug: boolean; eye: number; /** (she who looks for shade) 0: not yet; 1: on her way there; from 2 on: there, the seconds */ seek: number }>;
   /** a thumb was on the glass as this was last asked */
   private held = false;
   /** he is just up from fanning himself (s) */
@@ -87,7 +93,7 @@ export class StickPiece implements StagePiece {
   constructor(readonly row: StickLaid, easy: boolean, private readonly hot: ReadonlyArray<{ x0: number; x1: number; y: number }> = []) {
     this.hots = easy ? STICK.easyHots : STICK.hots;
     this.run = newStick(this.hots, !row.stands?.length);
-    this.big = (row.bellies ?? []).map((q) => ({ x: q.x, from: q.x, to: q.x, t: -1, snug: false, eye: 0 }));
+    this.big = (row.bellies ?? []).map((q) => ({ x: q.x, from: q.x, to: q.x, t: -1, snug: false, eye: 0, seek: 0 }));
     this.air = (row.bellies ?? []).map((q) => (q.breath ? airOf(q.breath, 0) : 1));
     this.heads = (row.bellies ?? []).map((q, i) => { const h = hot.find((o) => q.x > o.x0 && q.x < o.x1 && Math.abs(o.y - q.y) < 12); return h && h.x1 - q.x < 125 ? -1 : h && q.x - h.x0 < 125 ? 1 : i % 2 ? -1 : 1; });
   }
@@ -124,7 +130,9 @@ export class StickPiece implements StagePiece {
       if (ev.what === 'pull') sound.playWhoosh();
       else if (ev.what === 'lands') { this.count(host.steer ?? 0, !!ev.deep, p.x, p.y); if (ev.deep) this.shoots(host); if (ev.hot && !ev.soft) { this.burst(p.x + p.facing * 13, p.y, ev.deep ? 5 : 3, true); this.chips.push({ x: p.x + p.facing * 13, y: p.y - 8, vx: p.facing * -70, vy: -190, t: 0 }); if (r.left === 1) { sound.playLog(); this.burst(p.x + p.facing * 13, p.y - 20, 6, true); } } if (ev.soft) { this.bud = 0.55; sound.playLeafPickup(); } }
       else if (ev.what === 'throws') {
-        host.toss?.(speedFor(ev.rise, PHYS.gravUp, dt), r.vx);
+        // (at the foot of a tree the roots spring too: up through its leaves in one)
+        const foot = ev.deep ? undefined : this.trees.find((q) => q.plat !== null && Math.abs(q.y - p.y) < 14 && Math.abs(q.x - p.x) < q.w * 0.5);
+        host.toss?.(speedFor(foot ? Math.max(ev.rise, foot.h + TREE.roots) : ev.rise, PHYS.gravUp, dt), r.vx);
         this.was = false;
         sound.playBounce();
         this.burst(p.x + p.facing * 13, p.y, ev.deep ? 4 : 2, false);
@@ -193,9 +201,10 @@ export class StickPiece implements StagePiece {
     // a whole stick off a tree he stands under, or off the stand
     // (on foot he takes a breath over it; bouncing by, or flying past with none, he has it in passing, and comes down on it)
     const flies = !p.grounded && !r.has && !p.climbing && !p.hanging && !p.isVineSwinging, by = r.on || flies ? 140 : 12, at = (x: number, y: number, reach: number = TREE.reach) => Math.abs(x - p.x) < reach && y - p.y < by && y - p.y > -12;
-    const src = this.splash < 0 && (p.grounded || r.on || flies) ? (this.trees.find((q) => q.t >= TREE.grows && (at(q.x, q.y, q.w * 0.52 + 14) || (p.grounded && host.standingOnId === q.plat))) ?? this.row.stands?.find((q) => at(q.x, q.y))) : undefined;
+    const src = this.splash < 0 && (p.grounded || r.on || flies) ? (this.trees.find((q) => (q.t >= TREE.grows || !r.has) && (at(q.x, q.y, q.w * 0.52 + 14) || (p.grounded && host.standingOnId === q.plat))) ?? this.row.stands?.find((q) => at(q.x, q.y))) : undefined;
     this.near = src && (!r.has || r.left < this.hots) ? this.near + dt : 0;
-    if (!src || this.near < (r.on || flies ? dt : TREE.snaps)) return;
+    // (who jumps or walks off as he plants one never goes without: he snaps it off the tree as it shoots up)
+    if (!src || this.near < (r.on || flies ? dt : (src as Partial<Tree>).t! < TREE.grows ? TREE.snapsNew : TREE.snaps)) return;
     this.near = 0; r.has = true; r.left = this.hots; if (!r.on) r.pull = false;
     if (flies) { r.on = true; r.touch = 0; r.air = 0; }
     this.cool = { x: src.x, y: src.y };
@@ -242,6 +251,7 @@ export class StickPiece implements StagePiece {
     }
     this.big.forEach((o, i) => {
       o.eye = Math.max(0, o.eye - dt);
+      this.seeks(o, i, dt, host);
       if (p.grounded && !this.run.on && !o.snug && o.t < 0 && Math.abs(p.x - o.x) < 130 * (rows[i].size ?? 1) && Math.abs(p.y - rows[i].y) < 12) o.eye = 0.5;
       if (o.t < 0 || o.snug) return;
       const pl = host.platforms.find((z) => z.id === this.row.bellyIds[i]), over = Math.max(0.45, Math.abs(o.to - o.from) / SHADE.pace);
@@ -251,8 +261,18 @@ export class StickPiece implements StagePiece {
       // (he who planted it sees who it was for)
       if (Math.abs(p.x - o.x) < 460) { BOX.x0 = Math.min(p.x, o.x) - 100; BOX.x1 = Math.max(p.x, o.x) + 100; BOX.y0 = p.y - 120; BOX.y1 = rows[i].y + 20; host.frame(BOX); }
       if (pl) { pl.broken = u < 1; if (u >= 1) { const b = bodyOf({ ...rows[i], x: o.x }, this.hot); pl.x = b.x; pl.width = b.width; } }
+      if (u >= 1 && o.seek === 1) { o.seek = 2; o.t = -1; o.from = o.to = o.x; return; }
       if (u >= 1) { o.snug = true; this.burst(o.x, rows[i].y, 4, false); sound.playGlide(1); }
     });
+  }
+  /** she who looks for shade (stick.ts BellyRow.seeks): there she lies at the edge of the bare earth, one eye on it, pants, and now and then shifts about */
+  private seeks(o: StickPiece['big'][number], i: number, dt: number, host: PieceHost) {
+    const q = this.row.bellies![i], p = host.player;
+    if (q.seeks === undefined || o.snug || o.t >= 0) return;
+    if (!o.seek) { if (Math.abs(p.x - q.seeks) < SEEK.sees) { o.seek = 1; o.from = o.x; o.to = q.seeks; o.t = 0; sound.playLog(); } return; }
+    const was = o.seek; o.seek += dt; o.eye = 0.2;
+    if (Math.floor(o.seek / SEEK.pants) !== Math.floor(was / SEEK.pants)) for (let k = 0; k < 2; k++) this.puffs.push({ x: o.x + this.heads[i] * 58, y: q.y - 34 - k * 6, vx: this.heads[i] * 22, vy: -30 - 10 * k, r: 4 + k, t: 0, for: 0.7, dark: false });
+    o.x = o.to + SEEK.shifts * Math.max(0, Math.sin((o.seek - 2) * SEEK.often)) * Math.sin((o.seek - 2) * 17);
   }
   /** how far round he is as he rolls: once over, the way he goes */
   private turnOf(o: { from: number; to: number; x: number; t: number; snug: boolean }): number { return o.t < 0 || o.snug || o.to === o.from ? 0 : Math.sign(o.to - o.from) * Math.PI * 2 * ((o.x - o.from) / (o.to - o.from)); }
@@ -293,7 +313,7 @@ export class StickPiece implements StagePiece {
     const fall = p.y - this.top, i = p.grounded ? this.row.bellyIds.indexOf(host.standingOnId ?? -1) : -1;
     if (p.grounded) this.top = p.y;
     if (i < 0 || (this.friend && i === this.row.bellyIds.length - 1)) return;
-    this.oof[i] = host.t;
+    this.oof[i] = host.t; if (this.big[i].t < 0 && !this.big[i].snug) this.big[i].eye = 0.6;
     const size = this.row.bellies?.[i]?.size ?? 1, full = Math.abs(p.x - this.big[i].x) <= (BELLY.w / 2) * size + 12 && this.air[i] >= FULL.throws, rise = full ? bellyRise(fall, size) : BELLY.small * size;
     host.toss?.(speedFor(rise, PHYS.gravUp, dt));
     r.touch = 0; r.pull = false; r.air = 0;
@@ -308,7 +328,7 @@ export class StickPiece implements StagePiece {
     if (!pl || b.x - home.x > 700) return;
     const was = this.friend, f = (this.friend = friendAt(host.t - this.splash, home, edge, b)), on = f.in && p.grounded && host.standingOnId === id;
     // (both of them whole in the picture from the moment he lets himself go, his face too)
-    if (f.turn > 0 && Math.abs(p.x - b.x) < 230) { BOX.x0 = Math.min(p.x, f.x + this.drift) - 130; BOX.x1 = Math.max(p.x + 40, f.x + this.drift + 150); BOX.y0 = Math.min(p.y - 110, f.y - 90); BOX.y1 = b.y + 30; host.frame(BOX); host.focus(BOX); }
+    if ((f.in || f.turn > 0) && (this.exitHolds() || Math.abs(p.x - b.x) < 230)) { BOX.x0 = Math.min(p.x, f.x + this.drift) - 130; BOX.x1 = Math.max(p.x + 40, f.x + this.drift + 150); BOX.y0 = Math.min(p.y - 110, f.y - 90); BOX.y1 = b.y + 30; host.frame(BOX); host.focus(BOX); }
     if (!f.in) { if (f.turn > 0) pl.broken = true; if (was && !was.turn && f.turn > 0) sound.playLog(); return; }
     if (this.hiss2 < 0) { this.hiss2 = host.t; pl.broken = false; pl.y = b.y - FRIEND.belly; sound.playSplash(2); host.shake(0.2); this.burst(f.x, b.y - 8, 9, false); this.log.push({ t: host.t, what: 'friend', x: f.x, y: b.y }); }
     const go = on ? Math.min(FRIEND.drift * dt, FRIEND.to - FRIEND.at - this.drift) : 0;
@@ -327,6 +347,18 @@ export class StickPiece implements StagePiece {
     sound.playBounce();
     this.log.push({ t: host.t, what: 'paws', x: p.x, y: p.y, n: BELLY.small });
   }
+  /** a stick in his hands and he only pushes against a wall: after a while he hops onto it by himself, and so sees how */
+  private pushed = 0;
+  private shows(dt: number, host: PieceHost) {
+    const p = host.player, pushes = p.grounded && this.run.has && !this.run.on && !this.sits && !!host.steer && Math.abs(p.vx) < 20;
+    this.pushed = pushes ? this.pushed + dt : 0;
+    if (this.pushed > SHOWS) { this.pushed = 0; host.toss?.(speedFor(HOP, PHYS.gravUp, dt)); this.was = true; }
+  }
+  /** at the pool's end the card waits till who comes in after him is in, and the two of them have had a moment of it; a tap ends it */
+  private door = false;
+  exit() { this.door = true; }
+  skip() { this.door = false; }
+  exitHolds(): boolean { return this.door && this.splash >= 0 && !!this.row.basin && this.now - this.splash < BATH; }
   private feet(dt: number, host: PieceHost) {
     const p = host.player, b = this.row.basin, door = host.heat?.();
     if (b && this.splash < 0 && p.grounded && Math.abs(p.x - b.x) < BASIN / 2 && Math.abs(p.y - b.y) < 14) { this.splash = host.t; sound.playSplash(2); this.burst(b.x, b.y - 8, 9, false); this.log.push({ t: host.t, what: 'hiss', x: p.x, y: p.y }); if (this.run.has) { p.vx = 0; this.run.on = this.run.has = false; this.last = { x: b.x + 236, y: b.y }; sound.playLog(); } }
@@ -340,6 +372,7 @@ export class StickPiece implements StagePiece {
     if (hot) door?.warmHim((lands ? FEET.lands : 0) + dt * FEET.stands);
     const sat = this.sits; this.sits = !!door?.sits;
     // (a thumb that stayed on the glass while he fanned himself counts as soon as he is up: he hops onto his stick)
+    this.shows(dt, host);
     this.up = sat && !this.sits ? 0.12 : this.sits ? 0 : this.up - dt;
     if (this.up > 0 && this.run.has && !this.run.on && this.held && p.grounded) { this.up = 0; host.toss?.(speedFor(HOP, PHYS.gravUp, dt)); this.was = true; return; }
     // (with a stick in his hands he gets up and goes on; but who sits down a second time and nothing cooled him between is put back as well)

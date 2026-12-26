@@ -24,11 +24,18 @@
 
 Also from SCOUT-W7: on foot he no longer walks through who lies there, the paws lift him onto the belly. From a high edge the picture shows who lies below.
 
-## CHECKED
+## After READ-1's cold read (YES for Matt) and the lead's order of 2:45 PM
+- **A flick over soft earth never costs him the stick.** Whoever jumps or walks off as he plants it snaps a fresh one off the tree as it shoots up. The pretend child who flicks twice a second used to end in 9 set-backs and never got out; now it gets out in 139 and 167 s with none and one. A flick burns no more than any landing.
+- **The end waits.** Whoever runs straight to the door still sees the splash; the picture opens and holds him and the bathing jaguar for a moment. A tap ends it.
+- **The cub stays a cub in the air**, and it is at the first patch now: as he comes it rolls to the edge of the bare earth and waits there, one eye open. Plant, and it sleeps in the shade; later it lies by its mother on the way down.
+- One bounce at the foot of a tree takes him up through its leaves. Who only pushes at a wall with a stick in his hands hops onto it by himself after 2.5 s. Whoever is landed on opens an eye.
+- Still open: two who breathe against each other in place of the fourth wall, and the seconds that go with it; the camera a fifth lower.
+
+## CHECKED (9ba2df9be, before these)
 - Built painted page, real touches, Normal, all out: upright late 140, child 144, holds 134, steady 108 s; sideways late 176, child 113, steady 128, holds 132 s. The two late runs are from just before the door moved 170 px on. Middle: 133 s.
 - In the engine, Normal and Easy: a hand that knows all of it 86 s, twelve random children each about 110 s, all out. Who only holds on and never pulls gets there in about 4.5 minutes.
 - 28 tests of the stick; tsc, generality PASS; draw check 9-91 and 9-92 PASS (before the pool's last change).
-- Full suite: @@
+- Full suite: running since 2:27 PM, 3212 tests passed so far, none failed
 ## NOT CHECKED
 A real child, a phone, Easy on the page, sounds by ear (the knock on the rock is new), the lock of the live levels.
 ## What I do not trust

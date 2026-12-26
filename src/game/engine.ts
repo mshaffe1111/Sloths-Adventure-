@@ -1154,10 +1154,10 @@ export class GameEngine {
     shownBefore: (what) => { const was = e.shown.has(what); e.shown.add(what); return was; },
     wins: (points = 0) => { if (!this.fightWon) this.runScore += points; this.fightWon = true; }, // (DIRECT-65: a boss's level won by a piece)
     hands: (mine) => { // (ENG-W6LEAF)
-      const s = e.input.state, down = s.down, flick = s.jumpPressed, pulled = (e.input.glass?.takePull() ?? false) || (down && !e.handsDown) || flick;
+      const s = e.input.state, down = s.down, flick = s.jumpPressed, sank = (e.input.glass?.takePull() ?? false) || (down && !e.handsDown), pulled = sank || flick;
       e.handsDown = down;
       if (mine) s.down = s.jumpPressed = false;
-      return { held: s.jumpHeld || (e.input.glass?.on ?? 0) > 0, pull: pulled };
+      return { held: s.jumpHeld || (e.input.glass?.on ?? 0) > 0, pull: pulled, hop: flick && !sank && !e.input.glass?.sank };
     },
     toss: (up, vx) => {
       e.player.vy = -up;
