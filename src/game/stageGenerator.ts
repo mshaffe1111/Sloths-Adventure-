@@ -181,7 +181,9 @@ export interface GeneratedStage {
   /** THE ONE BEHIND HIM (behindHim.ts; pieces/behindHimPiece.ts; direct/lay.ts Beat.behind; ENG-W5D); `gates`: its gates' platforms */
   behind?: { row: import('./behindHim.ts').BehindRow; gates: readonly number[] };
   /** A THING IN EACH HAND (twoHands.ts; pieces/twoHandsPiece.ts; direct/lay.ts Beat.hoard; ENG-W5D); `doors`: its doors' platforms */
-  hoard?: { row: import('./twoHands.ts').HoardRow; doors: readonly number[]; /** its rolled ropes' vines */ ropes?: readonly number[] };
+  hoards?: ReadonlyArray<{ row: import('./twoHands.ts').HoardRow; doors: readonly number[]; /** its rolled ropes' vines */ ropes?: readonly number[] }>;
+  /** SOMEBODY WHO KNOCKS (visit.ts; pieces/visitPiece.ts; Beat.visit; ENG-W5D); `door`: its door's platform */
+  visit?: { row: import('./visit.ts').VisitRow; door: number };
   /** THE RUNE ONLY HE CAN BREAK (golemFight.ts; pieces/golemPiece.ts; direct/lay.ts Beat.fight; DIRECT-65), beside `copies` */
   fight?: import('./golemFight.ts').FightRow;
   /** the stage is one room: the view never leaves it sideways (cameraFollow.ts roomXRange; direct/lay.ts DirectLayout.room) */

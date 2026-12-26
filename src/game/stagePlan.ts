@@ -208,7 +208,7 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     S('sprint', 'Vent Riding', 'Open your leaf over the vents and ride the hot air.'),
     S('purge', 'Ash Fields', 'Clear the hunters off the ash fields.'),
     S('ascent', 'Lava Steps', 'Climb the cooled lava steps.'),
-    { ...S('ascent', "Pell's Thread", 'One loose thread goes into the old tower. Follow it up.'), end: 'follow the thread\u00a0up' },
+    { ...S('sprint', "Pell's Thread", 'One loose thread goes into the old tower. Follow it up.'), travel: 'up', end: 'follow the thread\u00a0up' },
     S('gauntlet', "The Drake's Hoard", "Fight through the Drake's hoard and reach the shrine."),
   ],
   10: [
