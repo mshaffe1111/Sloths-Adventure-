@@ -13,14 +13,14 @@
 ## Played by touch, on the toy's built page (a script's hand, no person yet)
 | Hand | Result |
 |---|---|
-| Normal, 0.13 s late: 390 upright, 360 upright, sideways | home in 14.5, 14.0, 15.7 s, no heart |
+| Normal, 0.13 s late: 390 upright, 360 upright, sideways | home in 15.7, 15.2, 17.0 s, no heart |
 | Easy, the same three | home in 13.5, 8.8, 11.6 s, no heart |
 | Normal, 0.3 s late, upright | home in 16.6 s, no heart |
 | Normal, 0.5 s late, upright | **not home in 60 s**, no heart |
 | Easy, only left and right; Easy, only stands | home in 51 s both, no heart: he follows Dot |
 | Normal, only stands, 14 s | 4 hearts |
 
-The hand knows the way. The pitch guesses 35 s for a child's first time; nobody has tried.
+(Times: till the page stops, about a second after he is tied.) The hand knows the way. The pitch guesses 35 s for a child's first time; nobody has tried.
 
 ## What I changed from the pitch
 - No vine and liana yet: a low stump at the wall and the bough 130 up make the way round two single hops. At 150 up two hops cleared it by only 17 px, and by touch hardly anybody got up.
