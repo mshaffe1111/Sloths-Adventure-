@@ -1,0 +1,20 @@
+8-1 normal taught: through 3/3, tries lost 4.0 (most 7), 329 s
+   for nothing: leaf 47 (tree 12, up, x 9110) 2x; leaf 61 (tree 16, up, x 11920) 3x; leaf 62 (tree 16, up, x 11740) 3x; leaf 78 (tree 19, up, x 12575) 3x
+8-1 normal plain : through 24/24, tries lost 3.4 (most 12), 162 s
+8-1 normal taught: through 24/24, tries lost 3.8 (most 9), 189 s
+   for nothing: leaf 47 (tree 12, up, x 9110) 19x; leaf 61 (tree 16, up, x 11920) 25x; leaf 62 (tree 16, up, x 11740) 24x; leaf 78 (tree 19, up, x 12575) 29x
+8-1 normal again : through 24/24, tries lost 4.5 (most 12), 167 s
+8-1 easy plain : through 24/24, tries lost 0.8 (most 2), 146 s
+8-1 easy taught: through 24/24, tries lost 1.2 (most 5), 184 s
+   for nothing: leaf 63 (tree 16, up, x 11920) 20x; leaf 64 (tree 16, up, x 11740) 24x; leaf 81 (tree 19, up, x 12575) 29x; leaf 48 (tree 12, up, x 9110) 20x; leaf 54 (tree 14, on, x 10635) 1x
+8-1 easy again : through 24/24, tries lost 1.0 (most 2), 147 s
+   easy leaf at tree 15, on: lost 0 of 72 without; taught 5 of 33
+8-1 normal plain : through 24/24, tries lost 3.4 (most 12), 162 s
+8-1 normal double: through 24/24, tries lost 4.0 (most 9), 175 s
+   normal thrown at tree 11: lost 0 of 29 without; double 2 of 19
+   normal thrown at tree 12: lost 0 of 1 without; double 4 of 10
+   normal thrown at tree 14: lost 0 of 0 without; double 1 of 7
+   normal leaf at tree 9, up: lost 0 of 0 without; double 1 of 1
+8-1 easy plain : through 24/24, tries lost 0.8 (most 2), 146 s
+8-1 easy double: through 24/24, tries lost 1.2 (most 4), 160 s
+   easy thrown at tree 10: lost 0 of 72 without; double 3 of 24
