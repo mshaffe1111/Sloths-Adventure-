@@ -13,7 +13,7 @@ export const STICK = {
   touch: 0.034, deep: 0.1,
   /** in soft earth, not pushed: it sinks a little, stays this long, and throws him only so high */
   sinks: 0.13, softRise: 84,
-  /** a pull counts from this long after the flick that threw him up: a thumb falls back by itself */
+  /** a pull counts from this long after the flick that got him up on it: a thumb falls back by itself. (From bounce to bounce nobody flicks: there every pull counts, a late one goes deep at the next landing; ENG-BOTS2) */
   settle: 0.16,
   /** pushing on, and still on the same spot (px) for so many landings: the next time he pushes it in by himself, and so sees how */
   stuck: 4, spot: 16,
@@ -27,6 +27,8 @@ export interface StickRun {
   on: boolean;
   /** landings on hot ground left in it */
   left: number;
+  /** he is up from the flick that got him on it, not from a bounce */
+  flicked?: boolean;
   /** pushed in: it goes deep at the next landing */
   pull: boolean;
   /** ... by a flick (Hands.hop) */
@@ -64,7 +66,7 @@ export function stepStick(r: StickRun, dt: number, hands: Hands, u: Under, vx: n
   if (!r.has) return out;
   if (!r.on) {
     if (!u.rises) return out;
-    r.on = true; r.air = 0; r.pull = false; r.touch = 0;
+    r.on = r.flicked = true; r.air = 0; r.pull = false; r.touch = 0;
     out.push({ what: 'on' });
     return out;
   }
@@ -75,11 +77,11 @@ export function stepStick(r: StickRun, dt: number, hands: Hands, u: Under, vx: n
     r.touch = 0;
     if (r.left <= 0) { r.has = r.on = false; out.push({ what: 'gone' }); return out; }
     out.push({ what: 'throws', rise: r.soft && !r.pull ? Math.min(STICK.softRise, riseOf(shareOf(r, hots), false)) : riseOf(shareOf(r, hots), r.pull), deep: r.pull });
-    r.pull = r.hop = false; r.air = 0;
+    r.pull = r.hop = r.flicked = false; r.air = 0;
     return out;
   }
   r.air += dt;
-  if (hands.pull && !r.pull && r.air >= STICK.settle) { r.pull = true; r.hop = hands.hop; out.push({ what: 'pull' }); }
+  if (hands.pull && !r.pull && (!r.flicked || r.air >= STICK.settle)) { r.pull = true; r.hop = hands.hop; out.push({ what: 'pull' }); }
   if (!u.grounded) return out;
   // (in soft earth a stick pushed in stays, and so does one he gets off: it stands there by itself)
   if (u.soft && (r.pull || !hands.held)) { r.on = false; r.has = false; r.pull = false; out.push({ what: 'plants' }); return out; }

@@ -5,7 +5,7 @@
 import { FULL } from './stick.ts';
 import { heroStill } from './heroSprite.ts';
 import type { PlayerState } from './types.ts';
-import { drawEarthW9, drawJaguarBack, drawShadeW9, inW9, stampW9 } from './w9Paint.ts'; // (in paint: ART-W6's pictures, by the same names and in the same places)
+import { drawEarthW9, drawJaguarBack, drawShadeW9, inW9, stampW9, drawJaguarEye } from './w9Paint.ts'; // (in paint: ART-W6's pictures, by the same names and in the same places)
 
 const K = 2;
 export const LOOK = { /** a whole stick, and the last stump (px) */ long: 150, short: 62, /** it is drawn this much longer than its picture is */ tall: 1.3, /** its peg over its foot, whole and short: his toes stand on it */ peg: 46, pegShort: 5 /* (what burns is under his toes: whole he rides high over the ground, at the last he hops on a stump) */ } as const;
@@ -54,8 +54,11 @@ const crown = () => pic('crown', 240, 90, (c) => {
 export const stickLen = (share: number): number => LOOK.short + (LOOK.long - LOOK.short) * share;
 export const pegUp = (share: number): number => LOOK.pegShort + (LOOK.peg - LOOK.pegShort) * share;
 /** the stick itself, its foot at 0,0, standing straight up; what is burnt is gone from its foot */
-function stampStick(ctx: CanvasRenderingContext2D, share: number, peg: boolean) {
-  if (inW9('pepper')) { const h = stickLen(share) + 8; stampW9(ctx, 'stick', -15, -h + 4, 30, h, 0, 30, h / LOOK.tall); if (share < 0.999) stampW9(ctx, 'burnt', -15, -9); if (peg) stampW9(ctx, 'peg', -15, -pegUp(share) - 4); return; }
+function stampStick(ctx: CanvasRenderingContext2D, share: number, peg: boolean, /** one landing left in it: its foot is coal, and the fire in that comes and goes */ last = false) {
+  if (inW9('pepper')) {
+    const h = stickLen(share) + 8, coal = last && inW9('sleeper'), w = h - (coal ? 12 : 0); stampW9(ctx, 'stick', -15, -h + 4, 30, w, 0, 30, w / LOOK.tall);
+    if (peg) stampW9(ctx, 'peg', -15, -pegUp(share) - 4); // (the coal before it: it hid the fire)
+    if (coal) { const t = performance.now() / 1000, a = ctx.globalAlpha; stampW9(ctx, 'coal', -20, -33); ctx.globalAlpha = a * (0.68 + 0.22 * Math.sin(t * 7.3) + 0.1 * Math.sin(t * 17.9)); stampW9(ctx, 'coal-hot', -20, -33); ctx.globalAlpha = a; } else if (share < 0.999) stampW9(ctx, 'burnt', -15, -9); return; }
   const cv = stick(), h = stickLen(share) + 8;
   ctx.drawImage(cv, 0, 0, cv.width, (h / LOOK.tall) * K, -15, -h + 4, 30, h);
   if (share < 0.999) ctx.drawImage(burnt(), -15, -9, 30, 16);
@@ -65,33 +68,43 @@ const leaf = () => pic('leaf', 52, 36, (c) => { c.fillStyle = '#f6f7f8'; c.strok
 /** a big one flat on his back: legs and head flop, the belly is what there is of him */
 const flop = () => pic('flop', 220, 40, (c) => { c.strokeStyle = INK; c.lineWidth = 15; c.beginPath(); c.moveTo(70, 26); c.quadraticCurveTo(44, 8, 34, 30); c.moveTo(150, 26); c.quadraticCurveTo(170, 6, 182, 28); c.stroke(); c.strokeStyle = '#8e8e97'; c.lineWidth = 10; c.stroke(); c.fillStyle = '#8e8e97'; c.strokeStyle = INK; c.lineWidth = 2.5; c.beginPath(); c.arc(198, 24, 14, 0, 7); c.fill(); c.stroke(); c.beginPath(); c.arc(192, 36, 4, 0, 7); c.arc(207, 35, 4, 0, 7); c.fill(); c.stroke(); c.lineWidth = 2; c.beginPath(); c.moveTo(193, 22); c.lineTo(199, 26); c.moveTo(199, 22); c.lineTo(193, 26); c.stroke(); });
 const belly = () => pic('belly', 130, 66, (c) => { c.fillStyle = '#8e8e97'; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.ellipse(65, 60, 62, 56, 0, Math.PI, 0); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#eceef0'; c.beginPath(); c.ellipse(65, 58, 44, 44, 0, Math.PI, 0); c.closePath(); c.fill(); c.fillStyle = INK; c.beginPath(); c.arc(65, 24, 3, 0, 7); c.fill(); });
-export function drawBelly(ctx: CanvasRenderingContext2D, x: number, y: number, t: number, hit: number, f: 1 | -1 = 1, size = 1, snug = false, air?: number) {
-  if (size !== 1) { ctx.save(); ctx.translate(x, y); ctx.scale(size, size); drawBelly(ctx, 0, 0, t, hit, f, 1, snug, air); ctx.restore(); return; }
+export function drawBelly(ctx: CanvasRenderingContext2D, x: number, y: number, t: number, hit: number, f: 1 | -1 = 1, size = 1, snug = false, air?: number, rolls = false) {
+  if (size !== 1) { ctx.save(); ctx.translate(x, y); ctx.scale(size, size); drawBelly(ctx, 0, 0, t, hit, f, 1, snug, air, rolls); ctx.restore(); return; }
   const a = t - hit, k = a < 0.5 ? 1 - 0.5 * Math.cos(a * 22) * Math.exp(-a * 7) : air !== undefined ? FULL.low + (FULL.high - FULL.low) * air : snug ? 1.03 + 0.07 * Math.sin(t * 1.25) : 1 + 0.05 * Math.sin(t * 2.2 + x);
-  if (inW9('pepper')) { const hit_ = a < 0.6 ? Math.cos(a * 20) * Math.exp(-a * 6.5) : 0; drawJaguarBack(ctx, x, y, f, a < 0.6 ? 1 - 0.10 * hit_ : air !== undefined ? FULL.low + (FULL.high - FULL.low) * air : snug ? 1.03 + 0.055 * Math.sin(t * 1.25) : 1 + 0.03 * Math.sin(t * 2.2 + x), Math.max(0, 24 * hit_)); return; }
+  if (inW9('pepper')) { const hit_ = a < 0.6 ? Math.cos(a * 20) * Math.exp(-a * 6.5) : 0; drawJaguarBack(ctx, x, y, f, a < 0.6 ? 1 - 0.10 * hit_ : air !== undefined ? FULL.low + (FULL.high - FULL.low) * air : snug ? 1.03 + 0.055 * Math.sin(t * 1.25) : 1 + 0.03 * Math.sin(t * 2.2 + x), Math.max(0, 24 * hit_), a < 0.6 && air !== undefined ? Math.max(air, 0.25) : air, snug, rolls); return; }
   ctx.save(); ctx.translate(x, y - 36); ctx.scale(f, 1); ctx.drawImage(flop(), -110, 0, 220, 40); ctx.restore();
   const h = 54 * k, w = 124 * (2 - k); ctx.drawImage(belly(), x - w / 2, y - h, w, h + 2);
 }
 const ember = () => pic('ember', 26, 26, (c) => { for (const [r, a] of [[12, 0.22], [9, 0.35], [6, 0.7], [3.4, 1]] as const) { c.globalAlpha = a; c.fillStyle = r > 5 ? '#ff9a3c' : '#fff0b8'; c.beginPath(); c.arc(13, 13, r, 0, 7); c.fill(); } });
 /** one eye open: who goes there */
 const eye = () => pic('eye', 14, 12, (c) => { c.fillStyle = '#ffe9a0'; c.strokeStyle = INK; c.lineWidth = 1.8; c.beginPath(); c.ellipse(7, 6, 5, 4, 0, 0, 7); c.fill(); c.stroke(); c.fillStyle = INK; c.beginPath(); c.arc(7, 6, 1.9, 0, 7); c.fill(); });
-export function drawEye(ctx: CanvasRenderingContext2D, x: number, y: number, f: 1 | -1, size: number) { const paint = inW9('pepper'), dx = (paint ? 100 : 88) * size * f, dy = (paint ? 51 : 14) * size; ctx.drawImage(eye(), x + dx - 10, y - dy - 8.5, 20, 17); }
+export function drawEye(ctx: CanvasRenderingContext2D, x: number, y: number, f: 1 | -1, size: number) { if (inW9('pepper') && drawJaguarEye(ctx, x, y, f, size)) return; const paint = inW9('pepper'), dx = (paint ? 100 : 88) * size * f, dy = (paint ? 51 : 14) * size; ctx.drawImage(eye(), x + dx - 10, y - dy - 8.5, 20, 17); }
 /** a first leaf or two out of soft earth: this is ground that grows things */
 export function drawSprout(ctx: CanvasRenderingContext2D, x: number, y: number, k: number) { const w = k ? 26 : 20, h = w * 0.7; if (inW9('pepper')) stampW9(ctx, 'leaf', x - w / 2, y - h - 2, w, h); else ctx.drawImage(leaf(), x - w / 2, y - h - 2, w, h); }
-/** a burnt bit of the stick */
-export function stampChip(ctx: CanvasRenderingContext2D, x: number, y: number, a: number) { ctx.globalAlpha = Math.max(0, a); ctx.drawImage(burnt(), x - 13, y - 7, 26, 14); ctx.globalAlpha = 1; }
+const CHIPS = ['chip-a', 'chip-b', 'chip-c'] as const;
+/** a burnt bit of the stick, turning over as it flies; `n`: which of the three */
+export function stampChip(ctx: CanvasRenderingContext2D, x: number, y: number, a: number, n = 0) {
+  if (inW9('sleeper')) { ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, a * 2.6)); ctx.translate(x, y); ctx.rotate((1 - a) * (n % 2 ? -8 : 7) + n * 1.3); stampW9(ctx, CHIPS[n % 3], -12, -7); ctx.restore(); return; }
+  ctx.globalAlpha = Math.max(0, a); ctx.drawImage(burnt(), x - 13, y - 7, 26, 14); ctx.globalAlpha = 1; }
 /** ... as he rolls: turned about the middle of him */
 export function drawBellyTurned(ctx: CanvasRenderingContext2D, x: number, y: number, turn: number, t: number, f: 1 | -1, hit = -9, size = 1, snug = false, air?: number) {
   if (!turn) { drawBelly(ctx, x, y, t, hit, f, size, snug, air); return; }
-  ctx.save(); ctx.translate(x, y - (38 + 60 * Math.abs(Math.sin(turn))) * size); /* (he is longer than he is high: no head in the rock) */ ctx.rotate(turn); drawBelly(ctx, 0, 38 * size, t, -9, f, size, snug, air); ctx.restore(); /* (a cub is a cub in the air, too) */
+  ctx.save(); ctx.translate(x, y - (38 + 60 * Math.abs(Math.sin(turn))) * size); /* (he is longer than he is high: no head in the rock) */ ctx.rotate(turn); drawBelly(ctx, 0, 38 * size, t, -9, f, size, snug, air, true); ctx.restore(); /* (a cub is a cub in the air, too) */
 }
 const bowl = () => pic('bowl', 220, 60, (c) => { c.fillStyle = '#c9d6db'; c.fillRect(20, 6, 180, 44); c.fillStyle = '#5d5d66'; c.strokeStyle = INK; c.lineWidth = 3; for (const x of [2, 194]) { c.beginPath(); c.rect(x, 0, 24, 56); c.fill(); c.stroke(); } });
 const pot = () => pic('pot', 50, 46, (c) => { c.fillStyle = '#a5a5ae'; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.moveTo(8, 14); c.quadraticCurveTo(0, 44, 25, 44); c.quadraticCurveTo(50, 44, 42, 14); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.moveTo(4, 13); c.lineTo(46, 13); c.stroke(); });
 /** the basin he jumps into with both feet; its pot stands on its rim till he is in */
-export function drawBasin(ctx: CanvasRenderingContext2D, x: number, y: number, waits: boolean) { if (inW9('pepper')) { /* (its two columns keep their width, only the water between them is as wide as it must be) */ stampW9(ctx, 'bowl', x - 178, y - 8, 34, 60, 0, 30); stampW9(ctx, 'bowl', x - 144.5, y - 8, 289, 60, 30, 160); stampW9(ctx, 'bowl', x + 144, y - 8, 34, 60, 190, 30); if (waits) stampW9(ctx, 'pot', x + 134, y - 52); return; } ctx.drawImage(bowl(), x - 178, y - 8, 356, 60); if (waits) ctx.drawImage(pot(), x + 134, y - 52, 50, 46); }
+export function drawBasin(ctx: CanvasRenderingContext2D, x: number, y: number, waits: boolean) { if (inW9('pepper') && inW9('pool')) { stampW9(ctx, 'pool', x - 215, y - 34); if (waits) stampW9(ctx, 'pot', x + 134, y - 52); else { /* (his leap has washed it in: it swims there, and nods) */ const t = performance.now() / 1000; ctx.save(); ctx.translate(x + 112 + 2 * Math.sin(t * 0.9), y - 13 + 1.6 * Math.sin(t * 2.1)); ctx.rotate(0.2 + 0.09 * Math.sin(t * 1.7)); stampW9(ctx, 'pot', -25, -30); ctx.restore(); } return; } ctx.drawImage(bowl(), x - 178, y - 8, 356, 60); if (waits) ctx.drawImage(pot(), x + 134, y - 52, 50, 46); }
 /** the water over his feet, before him, while he stands in it; and the great hiss as he goes in: `u` 0..1 */
-export function drawBasinFront(ctx: CanvasRenderingContext2D, x: number, y: number, u: number, u2 = 1) {
-  if (inW9('pepper')) { const t = performance.now() / 1000; stampW9(ctx, 'wet', x - 149 + 1.5 * Math.sin(t * 1.3), y - 18 + 0.8 * Math.sin(t * 2.1), 298, 24); } else { ctx.fillStyle = '#c9d6db'; ctx.fillRect(x - 148, y - 13, 296, 14); ctx.fillStyle = '#eef4f6'; ctx.fillRect(x - 148, y - 14, 296, 3); }
+export function drawBasinFront(ctx: CanvasRenderingContext2D, x: number, y: number, u: number, u2 = 1, /** who is in it: the middle of each, and how wide it is where the water meets it */ who: ReadonlyArray<readonly [number, number]> = []) {
+  if (inW9('pepper') && inW9('pool')) {
+    // (the water before them, their light rings on its line, then the stones of its edge; and a little steam goes up from it, always)
+    const t = performance.now() / 1000, was = ctx.globalAlpha; stampW9(ctx, 'pool-veil', x - 215 + 1.5 * Math.sin(t * 1.3), y - 34 + 0.7 * Math.sin(t * 2.1));
+    for (const [at, wide] of who) { const w = wide * (1 + 0.04 * Math.sin(t * 2.6 + at)); stampW9(ctx, 'pool-ring', at - w / 2, y - 21, w, 16); }
+    stampW9(ctx, 'pool-rim', x - 215, y - 34);
+    for (let i = 0; i < 4; i++) { const k = (t * 0.16 + i * 0.27) % 1; ctx.globalAlpha = was * 0.55 * Math.sin(k * Math.PI); stampW9(ctx, 'pool-steam', x - 118 + ((i * 89) % 240) + 5 * Math.sin(t + i), y - 58 - 62 * k, 30 + 12 * k, 54 + 14 * k); }
+    ctx.globalAlpha = was;
+  } else { ctx.fillStyle = '#c9d6db'; ctx.fillRect(x - 148, y - 13, 296, 14); ctx.fillStyle = '#eef4f6'; ctx.fillRect(x - 148, y - 14, 296, 3); }
   for (const [w, at] of [[u, x], [u2, x - 60]] as const) if (w < 1) for (let i = 0; i < 13; i++) { const k = (i * 0.618) % 1, up = (Math.sin(i * 12.9898) * 43758.5453) % 1, v = Math.min(1, w * 1.25 - k * 0.2); if (v > 0) stampPuff(ctx, at + (k - 0.5) * 190 * (0.5 + v * 0.7), y - 20 - 230 * v * (0.45 + 0.55 * Math.abs(up)), 16 + 34 * v, 1 - v, false); }
 }
 /** him on the stick: hugging it, his toes on the peg. `down` 0..1: how deep it is pressed now; `lean`: the tilt (radians) */
@@ -100,7 +113,7 @@ export function drawOnStick(ctx: CanvasRenderingContext2D, p: PlayerState, share
   ctx.save();
   ctx.translate(p.x, p.y);
   ctx.rotate(lean);
-  ctx.save(); ctx.translate(f * 17, 0); ctx.rotate(f * 0.05); ctx.scale(1, 1 - down * 0.14); /* (one landing left in it: it trembles, and its foot glows) */ if (last) ctx.translate(1.3 * Math.sin(p.y * 1.7 + p.x), 0); stampStick(ctx, share, true); if (last) { ctx.drawImage(ember(), -13, -17, 26, 26); } if (bud > 0) { const u = Math.min(1, bud * 4); if (inW9('pepper')) stampW9(ctx, 'leaf', -26 * u, -stickLen(share) - 30 * u, 52 * u, 36 * u); else ctx.drawImage(leaf(), -26 * u, -stickLen(share) - 30 * u, 52 * u, 36 * u); } ctx.restore();
+  ctx.save(); ctx.translate(f * 17, 0); ctx.rotate(f * 0.05); ctx.scale(1, 1 - down * 0.14); /* (one landing left in it: it trembles, and its foot glows) */ if (last) ctx.translate(1.3 * Math.sin(p.y * 1.7 + p.x), 0); stampStick(ctx, share, true, last); if (last && !inW9('sleeper')) ctx.drawImage(ember(), -13, -17, 26, 26); if (bud > 0) { const u = Math.min(1, bud * 4); if (inW9('pepper')) stampW9(ctx, 'leaf', -26 * u, -stickLen(share) - 30 * u, 52 * u, 36 * u); else ctx.drawImage(leaf(), -26 * u, -stickLen(share) - 30 * u, 52 * u, 36 * u); } ctx.restore();
   ctx.translate(-f * 3, -pegUp(share) * (1 - down * 0.5));
   // (pulled in: he hangs his weight on it)
   ctx.scale(f * (1 + down * 0.16), (1 - down * 0.24) * (pulled ? 0.93 : 1));

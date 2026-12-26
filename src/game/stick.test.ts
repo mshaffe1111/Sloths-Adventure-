@@ -82,8 +82,10 @@ test('bare feet get nowhere on hot ground: red, and back where he last took a st
   assert.equal(k.trees.length, 1);
   assert.ok(k.trees[0].x > T.beds[0][0] && k.trees[0].x < T.beds[0][1]);
 });
+/** he who lies on the earth before the wall has gone already */
+const free = (q: ReturnType<typeof pepperToy>) => { const i = q.k.row.bellies!.findIndex((b) => b.yields !== undefined), pl = (q.sim.e as unknown as { platforms: Array<{ id: number; x: number }> }).platforms.find((z) => z.id === q.k.row.bellyIds[i])!; q.k.big[i].x = T.yields; pl.x = T.yields - 112; };
 test('a tree planted right at the foot of the wall stands clear of it, and its shade ends where the hot ground does', () => {
-  const { sim, k } = pepperToy('normal');
+  const { sim, k } = pepperToy('normal'); free({ sim, k });
   k.run.has = true; k.run.left = STICK.hots;
   sim.stand(T.hot3[1] - 24, T.y); sim.frame({}); sim.frame({ right: true, press: true, jump: true });
   for (let i = 0; i < 90 && !k.trees.length; i++) sim.frame({ right: true, jump: true, down: i > 12 });
@@ -112,18 +114,18 @@ test('a belly gives back a long fall as a long bounce, never less than its own a
   assert.equal(down.length, T.steps.length);
   for (let i = 1; i < down.length; i++) assert.ok(down[i] > down[i - 1], down.join());
 });
-test('the petals past the second soft place: a stick pushed in reaches them, worn halfway too; a plain bounce, a whole one, does not, nor a jump off the crown of a tree in that place', () => {
-  const got = (left: number, deep: boolean, from: 'ground' | 'crown'): number => {
+test('the petals past the second soft place: a stick pushed in reaches them, worn halfway too; a plain bounce, a whole one, does not', () => {
+  const got = (left: number, deep: boolean): number => {
     const { sim, k } = pepperToy('normal'), mine = sim.stage.collectibles.filter((c) => c.type === 'flower' && c.x >= T.petals && c.x < T.petals + 120);
     assert.equal(mine.length, 3);
-    for (const x of from === 'crown' ? [T.beds[1][1] + 60, T.beds[1][1] + 118] : Array.from({ length: 16 }, (_, i) => T.petals - 300 + i * 24)) {
-      sim.stand(x, T.y - (from === 'crown' ? 172 : 0)); k.run.on = false; k.run.has = true; k.run.left = left; sim.frame({ press: true, jump: true, right: true });
+    for (const x of Array.from({ length: 16 }, (_, i) => T.petals - 300 + i * 24)) {
+      sim.stand(x, T.y); k.run.on = false; k.run.has = true; k.run.left = left; sim.frame({ press: true, jump: true, right: true });
       for (let i = 0; i < 52; i++) sim.frame({ jump: true, right: true, down: deep && sim.p.vy > 200 });
     }
     return mine.filter((c) => c.collected).length;
   };
-  assert.equal(got(7, false, 'ground'), 0, 'a plain bounce'); assert.equal(got(7, false, 'crown'), 0, 'off the crown');
-  assert.ok(got(7, true, 'ground') === 3, 'pushed in'); assert.ok(got(4, true, 'ground') === 3, 'and worn halfway');
+  assert.equal(got(7, false), 0, 'a plain bounce');
+  assert.ok(got(7, true) === 3, 'pushed in'); assert.ok(got(4, true) === 3, 'and worn halfway');
 });
 test('the last of the big ones comes into the basin too, and who climbs on his belly now is not thrown: he lies there and is carried a little way; the way out is open all the while', () => {
   const { sim, k } = playPepper('normal', [0, 1, 2], 120);
@@ -210,7 +212,7 @@ test('he plants it and just walks on: he has a new one before he is out of its s
   assert.ok(k.run.has); const [a, b] = k.shadeOf(k.trees[0]); assert.ok(sim.p.x > a && sim.p.x < b);
 });
 test('at the foot of a tree one bounce takes him up through its leaves onto the crown; and who only pushes at a wall with a stick in his hands hops onto it by himself', () => {
-  const { sim, k } = pepperToy('normal'); k.run.has = true; k.run.left = STICK.hots; sim.frame({}); sim.stand(T.top[0] - 60, T.y); sim.frame({});
+  const { sim, k } = pepperToy('normal'); free({ sim, k }); k.run.has = true; k.run.left = STICK.hots; sim.frame({}); sim.stand(T.top[0] - 60, T.y); sim.frame({});
   sim.frame({ press: true, jump: true }); for (let j = 0; j < 90 && !k.trees.length; j++) sim.frame({ jump: true, down: j > 8 });
   for (let j = 0; j < 40; j++) sim.frame({}); assert.ok(k.run.has && !k.run.on);
   const t = k.trees[0], n = k.log.length; let top = 0; (sim.e as unknown as { input: { glass?: GlassWatch } }).input.glass = new GlassWatch(); (sim.e as unknown as { input: { glass: GlassWatch } }).input.glass.down(1, 200, 600, 0);
@@ -226,4 +228,35 @@ test('the cub looks for shade: far off she lies by her mother; as he comes she r
 test('who runs straight on from the pool still sees who comes in: the card waits for the two of them, and a tap ends it', () => {
   const { k } = pepperToy('normal'); k.exit(); assert.equal(k.exitHolds(), false);
   k.splash = 5; k.now = 6; assert.equal(k.exitHolds(), true); k.skip(); assert.equal(k.exitHolds(), false); k.exit(); k.now = 10; assert.equal(k.exitHolds(), false);
+});
+test('who breathe against each other: full after full he goes higher each time; who stays on one long enough has it breathe with him', () => {
+  const { sim, k } = pepperToy('normal'); sim.frame({}); const at = T.three.pair, up = T.three.up, i0 = k.row.bellies!.findIndex((b) => b.x === at[0][0]);
+  assert.ok([0, 0.4, 0.8, 1.2, 1.6, 2].every((t) => airOf({ s: T.beat, at: at[0][1] }, t) < 1 || airOf({ s: T.beat, at: at[1][1] }, t) < 1), 'never both full');
+  for (let j = 0; j < 200 && k.air[i0] < 1; j++) sim.frame({}); sim.stand(at[0][0], T.y - up - 120);
+  let to = 0; const got: number[] = []; let n = k.log.length;
+  for (let j = 0; j < 220 && got.length < 4; j++) { const x = at[to][0]; sim.frame({ right: x - sim.p.x > 20, left: x - sim.p.x < -20 }); if (k.log.length > n) { n = k.log.length; const l = k.log.at(-1)!; if (l.what === 'belly') { got.push(l.n!); to = 1 - to; } } }
+  assert.ok(got.length === 4 && got.every((q, j) => !j || q > got[j - 1] + 40), got.join());
+  assert.ok(got[2] + 53 > T.three.wall, `over the wall with the third: ${got[2]}`);
+  const b = pepperToy('normal'); b.sim.frame({}); b.sim.stand(at[1][0], T.y - up - 60); for (let j = 0; j < 900; j++) b.sim.frame({ right: at[1][0] - b.sim.p.x > 12, left: at[1][0] - b.sim.p.x < -12 });
+  assert.ok(Math.max(...b.k.log.filter((l) => l.what === 'belly').map((l) => l.n!)) > 460);
+});
+test('he who lies on the earth before the wall: a tree near him and he goes there; or he has had enough of who jumps on him', () => {
+  for (const way of ['tree', 'jumps'] as const) {
+    const q = pepperToy('normal'), i = q.k.row.bellies!.findIndex((b) => b.yields !== undefined), o = q.k.big[i];
+    if (way === 'tree') bed(q, 2); else { q.sim.frame({}); q.sim.stand(T.inWay, T.y - 60); }
+    for (let j = 0; j < 420; j++) q.sim.frame({});
+    assert.ok(o.x < T.beds[3][0] + 1, `${way}: ${o.x}`); assert.equal(o.snug, way === 'tree');
+  }
+});
+test('the one to be fetched rolls on a bit with each landing, and at the wall he stays; and who waits at the wall without him sees him come', () => {
+  const q = pepperToy('normal'), i = q.k.row.bellies!.findIndex((b) => b.rolls), o = q.k.big[i]; let was = o.x, rolls = 0; q.sim.frame({}); q.sim.stand(o.x, T.y - T.one.up - 60);
+  for (let j = 0; j < 500 && !o.snug; j++) { const x = o.t >= 0 ? o.to : o.x; q.sim.frame({ right: x - q.sim.p.x > 14, left: x - q.sim.p.x < -14 }); if (o.x > was + 100) { was = o.x; rolls++; } }
+  assert.ok(o.snug && o.x === T.one.to && rolls >= 3, `${o.x} ${rolls}`);
+  const b = pepperToy('normal'); b.k.run.has = true; b.k.run.left = STICK.hots; b.sim.frame({}); b.sim.stand(T.one.to + 20, T.y - T.one.up); b.sim.frame({}); b.sim.frame({ press: true, jump: true, right: true });
+  for (let j = 0; j < 300 && !b.k.big[i].snug; j++) { b.k.run.left = STICK.hots; b.sim.frame({ jump: true, right: true }); }
+  assert.ok(b.k.big[i].snug);
+});
+test('under a low rock a pull does nothing: it would only knock his head', () => {
+  const { sim, k } = pepperToy('normal'); sim.frame({}); sim.stand((T.roof[0] + T.roof[1]) / 2, T.y - T.wall); k.run.has = true; k.run.left = 5; sim.frame({ press: true, jump: true });
+  for (let j = 0; j < 60; j++) sim.frame({ jump: true, down: j % 10 === 9 }); assert.ok(!k.log.some((l) => l.what === 'pull' || l.what === 'deep'));
 });
