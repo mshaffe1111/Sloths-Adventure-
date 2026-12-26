@@ -14,9 +14,9 @@ import { TreeHand, type Pad } from '../inspect/treeHand.ts';
 export const HANDS88 = { quick: { react: 4, thumb: 3, reads: true }, typical: { react: 9, thumb: 6, reads: false } } as const;
 /** the glass takes so many steps more */
 const GLASS = 3;
-export function playTree(s: Setting, who: keyof typeof HANDS88, seed = 1): { out: boolean; at: string } {
+export function playTree(s: Setting, who: keyof typeof HANDS88, seed = 1, /** looks on, each step */ look?: (P: NightTreePiece) => void): { out: boolean; at: string } {
   const H = HANDS88[who], r = chairToy(NIGHT_TREE_TOY, level88Layout, s), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'nightTree') as unknown as NightTreePiece, over = () => (r.e as unknown as { exitTotemReached: boolean }).exitTotemReached;
   const h = new TreeHand(P, H.react, false, seed * 7 + 3, H.reads), due: Pad[] = []; h.lag = GLASS; h.thumb = H.thumb; if (H.thumb) h.sloppy = { x: 25, vy: 180 };
-  for (let f = 0; f < 420 * 30 && !over(); f++) { due.push(P.ends() ? {} : h.pad(r.p)); r.frame(due.length > GLASS ? due.shift()! : {}); }
+  for (let f = 0; f < 420 * 30 && !over(); f++) { due.push(P.ends() ? {} : h.pad(r.p)); r.frame(due.length > GLASS ? due.shift()! : {}); look?.(P); }
   const T = P.tree; return { out: over(), at: `${P.doors ? 'the doors' : `a tree of ${T.beasts.length}`}: ${T.beasts.map((b) => `${b.kind} ${b.mode}`).join(', ')}` };
 }
