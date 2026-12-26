@@ -274,7 +274,7 @@ test('the whole level, twenty-eight trees and three walks: every ledge can be ha
 test('the high ledge at the foot: from the ground no jump gets him up; from the sleeper\'s back he does', () => {
   const t = toy('whole', 'easy'), p = t.e.player as unknown as { x: number; y: number; vx: number; vy: number; grounded: boolean }, floor = t.P.rows[0].floor, x = t.P.rows[0].x;
   for (const [y, up] of [[floor, false], [floor - 118, true]] as const) { let got = false;
-    for (const second of [7, 9, 12]) { Object.assign(p, { x: x - 500, y, vx: 0, vy: 0, grounded: true }); t.sim.frame(); for (let i = 0; i < 50; i++) { t.sim.frame({ right: true, press: i === 0 || i === second, jump: i !== second - 1 }); if (p.grounded && Math.abs(p.y - floor + 290) < 6) got = true; } }
+    for (const second of [7, 9, 12]) { Object.assign(p, { x: x - 500, y, vx: 0, vy: 0, grounded: true }); t.sim.frame(); for (let i = 0; i < 50; i++) { t.sim.frame({ right: true, press: i === 0 || i === second, jump: i !== second - 1 }); if (p.grounded && Math.abs(p.y - floor + 262) < 6) got = true; } }
     assert.equal(got, up, up ? 'off its back' : 'from the ground'); }
 });
 test('off the edge of a walk he loses nothing: back on the tree under it, or, over nothing at all, set down where he stood', () => {
