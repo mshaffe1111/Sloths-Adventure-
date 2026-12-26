@@ -44,7 +44,7 @@ export class StickPiece implements StagePiece {
   private up = 0;
   private readonly puffs: Puff[] = [];
   /** what hot ground breaks off the stick, falling */
-  private readonly chips: Array<{ x: number; y: number; vx: number; vy: number; t: number }> = [];
+  private readonly chips: Array<{ x: number; y: number; vx: number; vy: number; t: number; /** which of the three it looks like */ n: number }> = [];
   private was = false;
   private near = 0;
   private top = Infinity;
@@ -81,6 +81,9 @@ export class StickPiece implements StagePiece {
   private wasX = NaN;
   /** how full each breathing one is */
   readonly air: number[];
+  private chipped = 0;
+  /** a bit flies off it */
+  private chip(x: number, y: number, vx: number, vy: number) { this.chips.push({ x, y, vx, vy, t: 0, n: this.chipped++ }); }
   /** the last stick, beside the pool: it stays as it is, small and burnt, with one green leaf */
   last: { x: number; y: number } | null = null;
   private sat = 0;
@@ -122,7 +125,7 @@ export class StickPiece implements StagePiece {
     for (const ev of stepStick(r, dt, hands, { grounded: p.grounded, rises, hot: this.hotAt(host, p.x, p.y), soft: this.softAt(p.x, p.y) }, p.vx, this.hots)) {
       this.log.push({ t: host.t, what: ev.what === 'throws' && ev.deep ? 'deep' : ev.what, x: p.x, y: p.y, n: r.left });
       if (ev.what === 'pull') sound.playWhoosh();
-      else if (ev.what === 'lands') { this.count(host.steer ?? 0, !!ev.deep, p.x, p.y); if (ev.deep) this.shoots(host); if (ev.hot && !ev.soft) { this.burst(p.x + p.facing * 13, p.y, ev.deep ? 5 : 3, true); this.chips.push({ x: p.x + p.facing * 13, y: p.y - 8, vx: p.facing * -70, vy: -190, t: 0 }); if (r.left === 1) { sound.playLog(); this.burst(p.x + p.facing * 13, p.y - 20, 6, true); } } if (ev.soft) { this.bud = 0.55; sound.playLeafPickup(); } }
+      else if (ev.what === 'lands') { this.count(host.steer ?? 0, !!ev.deep, p.x, p.y); if (ev.deep) this.shoots(host); if (ev.hot && !ev.soft) { this.burst(p.x + p.facing * 13, p.y, ev.deep ? 5 : 3, true); this.chip(p.x + p.facing * 13, p.y - 8, p.facing * -70, -190); if (ev.deep) this.chip(p.x + p.facing * 13, p.y - 8, p.facing * 55, -150); if (r.left === 1) { sound.playLog(); this.burst(p.x + p.facing * 13, p.y - 20, 6, true); } } if (ev.soft) { this.bud = 0.55; sound.playLeafPickup(); } }
       else if (ev.what === 'throws') {
         host.toss?.(speedFor(ev.rise, PHYS.gravUp, dt), r.vx);
         this.was = false;
@@ -130,7 +133,7 @@ export class StickPiece implements StagePiece {
         this.burst(p.x + p.facing * 13, p.y, ev.deep ? 4 : 2, false);
         if (ev.deep) host.shake(0.1);
       } else if (ev.what === 'plants') this.plant(p.x + p.facing * 13, p.y, host);
-      else if (ev.what === 'gone') { this.burst(p.x, p.y - 10, 7, true); sound.playLog(); }
+      else if (ev.what === 'gone') { this.burst(p.x, p.y - 10, 7, true); for (const k of [-1, 0, 1]) this.chip(p.x + p.facing * 13 + 5 * k, p.y - 14, 85 * k + 12, -200 - 45 * (1 - Math.abs(k))); sound.playLog(); }
     }
     if (r.on) {
       // (no second jump on a stick; the touch layer is told there is one, so that a sink and a flick is heard: it is a pull)
@@ -375,7 +378,7 @@ export class StickPiece implements StagePiece {
     for (const s of this.row.stands ?? []) if (s.x > a - 40 && s.x < b + 40) for (const [i, d] of [-22, 0, 20].entries()) drawStanding(ctx, s.x + d, s.y, 1, (i - 1) * 0.12);
     if (this.last) drawStanding(ctx, this.last.x, this.last.y, 0.1, 0.1);
     if (this.run.has && !this.run.on) drawCarried(ctx, p, this.share);
-    for (const q of this.chips) stampChip(ctx, q.x, q.y, 1 - q.t / 0.7);
+    for (const q of this.chips) stampChip(ctx, q.x, q.y, 1 - q.t / 0.7, q.n);
     for (const q of this.puffs) { const u = q.t / q.for; stampPuff(ctx, q.x, q.y, q.r * (0.7 + 0.8 * u), 1 - u, q.dark); }
   }
 }

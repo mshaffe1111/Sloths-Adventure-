@@ -54,8 +54,11 @@ const crown = () => pic('crown', 240, 90, (c) => {
 export const stickLen = (share: number): number => LOOK.short + (LOOK.long - LOOK.short) * share;
 export const pegUp = (share: number): number => LOOK.pegShort + (LOOK.peg - LOOK.pegShort) * share;
 /** the stick itself, its foot at 0,0, standing straight up; what is burnt is gone from its foot */
-function stampStick(ctx: CanvasRenderingContext2D, share: number, peg: boolean) {
-  if (inW9('pepper')) { const h = stickLen(share) + 8; stampW9(ctx, 'stick', -15, -h + 4, 30, h, 0, 30, h / LOOK.tall); if (share < 0.999) stampW9(ctx, 'burnt', -15, -9); if (peg) stampW9(ctx, 'peg', -15, -pegUp(share) - 4); return; }
+function stampStick(ctx: CanvasRenderingContext2D, share: number, peg: boolean, /** one landing left in it: its foot is coal, and the fire in that comes and goes */ last = false) {
+  if (inW9('pepper')) {
+    const h = stickLen(share) + 8, coal = last && inW9('sleeper'), w = h - (coal ? 12 : 0); stampW9(ctx, 'stick', -15, -h + 4, 30, w, 0, 30, w / LOOK.tall);
+    if (peg) stampW9(ctx, 'peg', -15, -pegUp(share) - 4); // (the coal before it: it hid the fire)
+    if (coal) { const t = performance.now() / 1000, a = ctx.globalAlpha; stampW9(ctx, 'coal', -20, -33); ctx.globalAlpha = a * (0.68 + 0.22 * Math.sin(t * 7.3) + 0.1 * Math.sin(t * 17.9)); stampW9(ctx, 'coal-hot', -20, -33); ctx.globalAlpha = a; } else if (share < 0.999) stampW9(ctx, 'burnt', -15, -9); return; }
   const cv = stick(), h = stickLen(share) + 8;
   ctx.drawImage(cv, 0, 0, cv.width, (h / LOOK.tall) * K, -15, -h + 4, 30, h);
   if (share < 0.999) ctx.drawImage(burnt(), -15, -9, 30, 16);
@@ -78,8 +81,11 @@ const eye = () => pic('eye', 14, 12, (c) => { c.fillStyle = '#ffe9a0'; c.strokeS
 export function drawEye(ctx: CanvasRenderingContext2D, x: number, y: number, f: 1 | -1, size: number) { if (inW9('pepper') && drawJaguarEye(ctx, x, y, f, size)) return; const paint = inW9('pepper'), dx = (paint ? 100 : 88) * size * f, dy = (paint ? 51 : 14) * size; ctx.drawImage(eye(), x + dx - 10, y - dy - 8.5, 20, 17); }
 /** a first leaf or two out of soft earth: this is ground that grows things */
 export function drawSprout(ctx: CanvasRenderingContext2D, x: number, y: number, k: number) { const w = k ? 26 : 20, h = w * 0.7; if (inW9('pepper')) stampW9(ctx, 'leaf', x - w / 2, y - h - 2, w, h); else ctx.drawImage(leaf(), x - w / 2, y - h - 2, w, h); }
-/** a burnt bit of the stick */
-export function stampChip(ctx: CanvasRenderingContext2D, x: number, y: number, a: number) { ctx.globalAlpha = Math.max(0, a); ctx.drawImage(burnt(), x - 13, y - 7, 26, 14); ctx.globalAlpha = 1; }
+const CHIPS = ['chip-a', 'chip-b', 'chip-c'] as const;
+/** a burnt bit of the stick, turning over as it flies; `n`: which of the three */
+export function stampChip(ctx: CanvasRenderingContext2D, x: number, y: number, a: number, n = 0) {
+  if (inW9('sleeper')) { ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, a * 2.6)); ctx.translate(x, y); ctx.rotate((1 - a) * (n % 2 ? -8 : 7) + n * 1.3); stampW9(ctx, CHIPS[n % 3], -12, -7); ctx.restore(); return; }
+  ctx.globalAlpha = Math.max(0, a); ctx.drawImage(burnt(), x - 13, y - 7, 26, 14); ctx.globalAlpha = 1; }
 /** ... as he rolls: turned about the middle of him */
 export function drawBellyTurned(ctx: CanvasRenderingContext2D, x: number, y: number, turn: number, t: number, f: 1 | -1, hit = -9, size = 1, snug = false, air?: number) {
   if (!turn) { drawBelly(ctx, x, y, t, hit, f, size, snug, air); return; }
@@ -100,7 +106,7 @@ export function drawOnStick(ctx: CanvasRenderingContext2D, p: PlayerState, share
   ctx.save();
   ctx.translate(p.x, p.y);
   ctx.rotate(lean);
-  ctx.save(); ctx.translate(f * 17, 0); ctx.rotate(f * 0.05); ctx.scale(1, 1 - down * 0.14); /* (one landing left in it: it trembles, and its foot glows) */ if (last) ctx.translate(1.3 * Math.sin(p.y * 1.7 + p.x), 0); stampStick(ctx, share, true); if (last) { ctx.drawImage(ember(), -13, -17, 26, 26); } if (bud > 0) { const u = Math.min(1, bud * 4); if (inW9('pepper')) stampW9(ctx, 'leaf', -26 * u, -stickLen(share) - 30 * u, 52 * u, 36 * u); else ctx.drawImage(leaf(), -26 * u, -stickLen(share) - 30 * u, 52 * u, 36 * u); } ctx.restore();
+  ctx.save(); ctx.translate(f * 17, 0); ctx.rotate(f * 0.05); ctx.scale(1, 1 - down * 0.14); /* (one landing left in it: it trembles, and its foot glows) */ if (last) ctx.translate(1.3 * Math.sin(p.y * 1.7 + p.x), 0); stampStick(ctx, share, true, last); if (last && !inW9('sleeper')) ctx.drawImage(ember(), -13, -17, 26, 26); if (bud > 0) { const u = Math.min(1, bud * 4); if (inW9('pepper')) stampW9(ctx, 'leaf', -26 * u, -stickLen(share) - 30 * u, 52 * u, 36 * u); else ctx.drawImage(leaf(), -26 * u, -stickLen(share) - 30 * u, 52 * u, 36 * u); } ctx.restore();
   ctx.translate(-f * 3, -pegUp(share) * (1 - down * 0.5));
   // (pulled in: he hangs his weight on it)
   ctx.scale(f * (1 + down * 0.16), (1 - down * 0.24) * (pulled ? 0.93 : 1));

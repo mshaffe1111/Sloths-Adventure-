@@ -34,4 +34,10 @@ export const W9_PAINT = {
   'jag-snug': ['sleeper', 790, 388, 120, 132],
   'jag-eye': ['sleeper', 914, 388, 78, 72],
   'jag-shade': ['sleeper', 0, 776, 786, 42],
+  // (reference/art/w9-pepper/ember.py)
+  'coal': ['sleeper', 996, 388, 120, 138],
+  'coal-hot': ['sleeper', 1120, 388, 120, 138],
+  'chip-a': ['sleeper', 1244, 388, 72, 42],
+  'chip-b': ['sleeper', 1320, 388, 72, 42],
+  'chip-c': ['sleeper', 1396, 388, 72, 42],
 } as const satisfies Record<string, readonly ['ground' | 'pepper' | 'sleeper', number, number, number, number]>;
