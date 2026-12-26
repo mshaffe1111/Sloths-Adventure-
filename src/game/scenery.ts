@@ -24,7 +24,7 @@ import { composeClusters } from './placement.ts';
 import { warmFloraArt, sceneryFlowers, paintShrub } from './paintedScenery.ts';
 import { isRich } from './rainforest.ts';
 import { drawHigh, dropHigh, highCover, highOf, highTop, highReady, type Climb } from './highBackdrop.ts';
-import { backdropStage, canopyFor, paintedFor, peekPainted, onPaintedReady, hasPainted, keepOnly, onSetGone, setFailed, setIn, fetchSets, setNamed, showNamed, lateStem, FADE_IN_MS, type PaintedSet } from './paintedBackdrops.ts';
+import { backdropStage, shownStem, canopyFor, paintedFor, peekPainted, onPaintedReady, hasPainted, keepOnly, onSetGone, setFailed, setIn, fetchSets, setNamed, showNamed, lateStem, FADE_IN_MS, type PaintedSet } from './paintedBackdrops.ts';
 import { hourShown, SKY_HOURS, skyHour } from './skyHours.ts'; // (ENG-W6A)
 import { isLean } from './lean.ts'; // (ENG-LIGHT)
 import { w5Mood, type W5Mood } from './w5Backdrop.ts';
@@ -433,20 +433,23 @@ onPaintedReady((world) => {
 const nowMs = (): number => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 
 /** a sky-coloured stand-in for a painted world whose strips are still decoding: a few pixels wide, drawn stretched across the tile */
-const skies = new WeakMap<Look, HTMLCanvasElement>();
-function waitingSky(look: Look): HTMLCanvasElement {
-  const hit = skies.get(look);
+const skies = new Map<string, HTMLCanvasElement>();
+/** its colours, top and foot: the world's own sky; but where a set shows another hour than its world's look, that set's own (read off its far strip): World 8's look runs down to rose, and its night stood in pink */
+export const standInSky = (look: Pick<Look, 'sky'>, stem: string): readonly [string, string] => SET_SKY[stem] ?? [look.sky[0], look.sky[look.sky.length - 1]];
+const SET_SKY: Readonly<Record<string, readonly [string, string]>> = { w8night: ['#0b1238', '#235f96'] };
+function waitingSky(look: Look, world: number): HTMLCanvasElement {
+  const [top, foot] = standInSky(look, shownStem(world)), key = top + foot, hit = skies.get(key);
   if (hit) return hit;
   const cv = document.createElement('canvas');
   cv.width = 4;
   cv.height = H;
   const c = cv.getContext('2d')!;
   const g = c.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, look.sky[0]);
-  g.addColorStop(1, look.sky[look.sky.length - 1]);
+  g.addColorStop(0, top);
+  g.addColorStop(1, foot);
   c.fillStyle = g;
   c.fillRect(0, 0, 4, H);
-  skies.set(look, cv);
+  skies.set(key, cv);
   return cv;
 }
 
@@ -1579,7 +1582,7 @@ function ensure(world: number): LayerSet {
   }
   if (hasPainted(world)) {
     const set: LayerSet = {
-      world, seed: getSceneSeed(), far: waitingSky(look), hills: null, mid: clearStrip(), near: null,
+      world, seed: getSceneSeed(), far: waitingSky(look, world), hills: null, mid: clearStrip(), near: null,
       front: buildFront(look, world, false), clouds: [], hazed: true, painted: true, waiting: true,
     };
     sets.set(key, set);
@@ -2869,13 +2872,13 @@ function lateCut(ctx: CanvasRenderingContext2D, world: number, camX: number, cam
   }
 }
 /** the plain sky over a forest that came late, as much of it as is left (lateCut): the very picture it stood in, its grade in it */
-const plain = new WeakMap<Look, HTMLCanvasElement>();
+const plain = new WeakMap<HTMLCanvasElement, HTMLCanvasElement>();
 function plainSky(ctx: CanvasRenderingContext2D, look: Look, set: LayerSet, camX: number, vw: number, vh: number, ps: number, yOff: number): void {
   const a = set.late ? 1 - fadeIn(set.at) : 0;
   if (a <= 0) return;
-  let cv = plain.get(look);
+  const from = waitingSky(look, set.world);
+  let cv = plain.get(from);
   if (!cv || canvasLost(cv, 'plain sky')) {
-    const from = waitingSky(look);
     cv = document.createElement('canvas');
     cv.width = from.width;
     cv.height = from.height;
@@ -2883,7 +2886,7 @@ function plainSky(ctx: CanvasRenderingContext2D, look: Look, set: LayerSet, camX
     g.drawImage(from, 0, 0);
     g.fillStyle = rgba(look.grade[0], look.grade[1]);
     g.fillRect(0, 0, cv.width, cv.height);
-    plain.set(look, cv);
+    plain.set(from, cv);
   }
   const was = ctx.globalAlpha;
   ctx.globalAlpha = a;
@@ -2946,7 +2949,7 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
     };
     const strips = () => {
       // (the stand-in sky is a plain gradient: it still fills the whole view, at the view's own scale)
-      if (fa < 1) drawStrip(ctx, waitingSky(look), 'far', 0.05, camX, vw, vh, s, yo * 0.3);
+      if (fa < 1) drawStrip(ctx, waitingSky(look, world), 'far', 0.05, camX, vw, vh, s, yo * 0.3);
       ctx.globalAlpha = fa;
       drawStrip(ctx, set.far, 'far', 0.05, camX, vw, vh, farScale(set.sky, vh, ps, yo * 0.3), yo * 0.3, set.sky ?? null, farScale(set.sky, vh, ps, farMax));
       if (rv) {
