@@ -9,6 +9,7 @@ import { PHYS } from '../physics.ts';
 import { sound } from '../audio.ts';
 import { vibrate } from '../haptics.ts';
 import { drawSleeper } from '../bentSleepers.ts';
+import { drawHeroSits, loadHeroSits } from '../heroSits.ts';
 import { drawSmokeTable, drawSmokeWalker, TEA, SEAT } from '../smokeTable.ts';
 import { WORLD_VIEW_H } from '../cameraFollow.ts';
 import { heroStill } from '../heroSprite.ts';
@@ -390,7 +391,7 @@ export class BentTreePiece implements StagePiece {
     // (in the mouth and in the dark: nothing of him to be seen)
     if ((this.state === 'done' || this.state === 'inside') && this.at?.mouth) return true;
     // (on the chair: crouched, the nearest of his painted poses to sitting; his own picture comes with the paint)
-    if (this.state === 'sits' && this.t >= 0.5) { ctx.save(); ctx.translate(host.player.x, host.player.y); const drawn = heroStill(ctx, 'duck', false); ctx.restore(); return drawn; }
+    if (this.state === 'sits' && this.t >= 0.5) { const t = this.t; if (drawHeroSits(ctx, host.player.x, host.player.y, 1, t > 3 && t % 4.6 > 3.1, Math.sin(t * 1.9))) return true; ctx.save(); ctx.translate(host.player.x, host.player.y); const drawn = heroStill(ctx, 'duck', false); ctx.restore(); return drawn; }
     if (this.state === 'lost' && this.t > SUNK) return true;
     if (this.state !== 'cough') return false;
     const p = host.player, t = this.t, blink = (t * 1.7) % 1 < 0.12 ? 0.12 : 1, eyes = (big: number) => { ctx.fillStyle = '#ffffff'; for (const d of [-1, 1]) { ctx.beginPath(); ctx.ellipse(d * 9, 0, 6 * big, 7 * big * blink, 0, 0, 7); ctx.fill(); } ctx.fillStyle = '#26262b'; for (const d of [-1, 1]) { ctx.beginPath(); ctx.arc(d * 9 - 1, 0, 2.6 * blink, 0, 7); ctx.fill(); } };
@@ -617,4 +618,4 @@ export class BentTreePiece implements StagePiece {
     ctx.restore();
   }
 }
-export const BENT_TREE_PIECE: PieceKind = { id: 'bentTree', start: (stage: GeneratedStage) => (stage.bentTrees?.length ? new BentTreePiece(stage.bentTrees) : null) };
+export const BENT_TREE_PIECE: PieceKind = { id: 'bentTree', start: (stage: GeneratedStage) => { if (!stage.bentTrees?.length) return null; if (stage.bentTrees.some((r) => r.still)) loadHeroSits(); return new BentTreePiece(stage.bentTrees); } };
