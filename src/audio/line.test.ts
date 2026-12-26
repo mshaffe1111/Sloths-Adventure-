@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { dropWhenHeld, holdLine, lineAhead, lineFree, lineHeld, lineIdle } from './line.ts';
+import { dropWhenHeld, goesFirst, holdLine, lineAhead, lineFree, lineHeld, lineIdle, musicTurn } from './line.ts';
 
 const sleep = (ms: number) => new Promise<void>((r) => { setTimeout(r, ms); });
 
@@ -19,3 +19,9 @@ test('what is heard minutes from now waits for a line nobody needs: no level ope
   lineAhead(true); await lineIdle(20, 5); lineAhead(false);
 });
 test('a level dropped halfway, whose pictures nobody waits for any more, lets the line go by itself', async () => { holdLine(20); assert.ok(lineHeld()); await sleep(40); assert.ok(!lineHeld()); });
+test('the music lets the rest of the sounds by: not before the level is in, not while they come, not for ever, and at once when none are on their way', async () => {
+  let on = 0; const hear = () => { on++; }, go = holdLine(); void lineFree().then(() => goesFirst(new Promise((_, no) => { setTimeout(() => no(new Error('the line died')), 150); }))); void musicTurn().then(hear);
+  await sleep(80); assert.equal(on, 0, 'a level opens'); go(); await sleep(110); assert.equal(on, 0, 'the sounds are coming'); await sleep(90); assert.equal(on, 1, 'they are done, or failed');
+  void musicTurn().then(hear); await sleep(90); assert.equal(on, 2, 'nothing goes first now');
+  goesFirst(new Promise(() => {})); void musicTurn(30).then(hear); await sleep(140); assert.equal(on, 3, 'sounds that never come do not silence it');
+});
