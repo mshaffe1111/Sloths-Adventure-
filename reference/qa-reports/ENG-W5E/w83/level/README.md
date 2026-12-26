@@ -45,3 +45,15 @@ Not good yet, first: 8-3 has no petals at all (15,309 px, Matt's rule of 10-30 a
 - **Red before 8-3 came, and lower with it:** stageQuality.test (147 neighbouring flowers, now 141, more than 150 wanted). platformPlan.test: 19 stages, 20 wanted (19 already without 8-3).
 - **Played by touch to the end on Normal, in the test browser** (cards-final.jpg): upright 0.3 s 2:12, sideways 0.3 s 2:09, no fall and no hit; upright 0.5 s 2:42, one fall, one heart. Two stars each time: a little one was dropped. Smallest 52.9 px upright, 40.6 px sideways.
 - **Not run:** the lock, clipcheck, all stages through paintcheck and drawcheck, a real phone, ears; Easy by touch.
+
+## Turnover: stopped Sat 12-26, 12:10 AM ET, on the lead's word
+**Where it stands:** the level is df9a50efebe4337d87a1681b306b3995acd3fcd4, laid on ENG-W6MUD's 4eae0f6527821e53774807b8489b35dcf5dc5017. Not to be joined yet: rulings 1 to 3 are not built. The lead's rulings (12:10 AM; they stand in reference/STATUS.md on claude/practical-hopper-ddpvwh):
+1. **Flags** (levels.test): judged by seconds, 30 at most, measured with the slowest hand that gets through and counting the time after a fall, both settings; red when a flag is taken out. So far only 20 to 22 s, Normal, 3 plays a hand, no fall in that stretch: the slow hand with a fall, and Easy, are still to be measured.
+2. **Vines** (levels.test): the monkeys' arms count, by the property, as many as the test asks of vines.
+3. **Petals** (petals.test): 8-3 is not let off. On the arc of the good throw, one or two on each bough, at most 6 on a screen, none that only a bad throw reaches. Then by touch again, both ways up. (directLevel83.test.ts says today that the level holds only the door and the find: that line changes with it.)
+4. **Sky:** 8-3 keeps w8night; 8-2 gets its own.
+5. **Hint:** the built one stays: "Long Swings. Pale one, twice! Let go late. She throws high."
+6. **The sampling floors** (stageQuality's flowers, platformPlan, climbTime): no number goes down; the test reads a second layout. They are on ENG-W6MUD's list.
+
+**Checked since the section above:** zones.test 24 of 24. The lock, 4eae0f652 against df9a50efe, 16 layouts, both settings, 3,264 builds: 101 of 102 stages unchanged, only 8-3 moved.
+**Not run:** clipcheck (begun and stopped on the lead's word, no result), all stages through paintcheck and drawcheck, Easy by touch, a real phone, ears. The full list has not been run again since a99c626f4.
