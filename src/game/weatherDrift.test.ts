@@ -67,13 +67,22 @@ test('the petals are drawn by renderDrift and left out of the overlay when the g
 });
 
 test("on a stage the frame's foot clumps are never drawn, either way up: every one is code-drawn and the screen's bottom edge is soil (BUILD-24c)", async () => {
-  // (the engine's own call: its last argument is `foot`; the scenery's baked layers cannot be drawn headless (no 2D canvas), so this reads
+  // (the engine's own call, its argument `foot` read by its place in renderOverlay's own list: `strands` came after it, ENG-W6HERD; the scenery's baked layers cannot be drawn headless (no 2D canvas), so this reads
   // the one line that decides it, as the game runs it. RED if the stage passes foot true, or by orientation, as it did at 622fa1b4)
   const fs = await import('node:fs');
   const src = fs.readFileSync(new URL('./engine.ts', import.meta.url), 'utf8');
   const calls = [...src.matchAll(/renderOverlay\(ctx, world\.id,[^;]*\);/g)].map((m) => m[0]);
   assert.equal(calls.length, 1, `the engine draws the overlay once: ${calls.join(' | ')}`);
-  assert.match(calls[0], /, false\);$/, `the stage asks for no foot clumps: ${calls[0]}`);
+  const split = (list: string): string[] => { // (by the commas that stand in no bracket)
+    const out = ['']; let deep = 0;
+    for (const c of list) { if ('([{'.includes(c)) deep++; if (')]}'.includes(c)) deep--; if (c === ',' && !deep) out.push(''); else out[out.length - 1] += c; }
+    return out.map((a) => a.trim());
+  };
+  const sig = /export function renderOverlay\(([^\n]*)\) \{\n/.exec(fs.readFileSync(new URL('./scenery.ts', import.meta.url), 'utf8'));
+  assert.ok(sig, "renderOverlay's own list of arguments is found");
+  const at = split(sig[1].replace(/\/\*.*?\*\//g, '')).findIndex((a) => /^foot\b/.test(a));
+  assert.ok(at > 0, 'renderOverlay has an argument `foot`');
+  assert.equal(split(calls[0].slice('renderOverlay('.length, -2))[at], 'false', `the stage asks for no foot clumps: ${calls[0]}`);
   // (and every world's foot clump is one of the code-drawn kinds: a PAINTED clump would be a new kind, and may come back sideways)
   const { ENV } = await import('./envKit.ts');
   for (const [w, kit] of Object.entries(ENV)) if (kit?.front) assert.ok(['reed', 'fern', 'rock'].includes(kit.front), `world ${w}: foot clump '${kit.front}'`);
