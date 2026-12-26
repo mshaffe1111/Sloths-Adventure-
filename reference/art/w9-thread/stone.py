@@ -44,7 +44,7 @@ def strip(W, H, seed, base, Z=2):
             bw = b - a; U, V = xx - a - sh, yy - rng.uniform(-.3, .5) * 0; r = 3.2; dx = np.abs(U - bw / 2) - (bw / 2 - .8 - r); dy = np.abs(V - H / 2 + .2) - (H / 2 - .9 - r); d = np.hypot(np.maximum(dx, 0), np.maximum(dy, 0)) + np.minimum(np.maximum(dx, dy), 0) - r
             k = np.clip(.5 - d * Z * .8, 0, 1)[..., None]; t = 1 + .10 * np.random.default_rng(seed + i * 5).normal(0, 1); lit = np.interp(V / H, (0, .16, .24, .7, 1), (1.02, 1., .80, .62, .42)); z = np.array(base) * t * lit[..., None]; topl = np.clip((3.6 - V) / 1.4, 0, 1)[..., None]; z = z + (np.array((178, 186, 208.)) * (.93 + .07 * t) - z) * topl * .82; c = c * (1 - k) + z * k
     c *= (1 + .05 * noise(h, w, 1.6, seed + 7) + .03 * noise(h, w, .7, seed + 9))[..., None]; a = np.full((h, w, 1), 255.); return np.dstack([np.clip(c, 0, 255), a])
-wall = blocks(480, 480, (62, 54, 70, 58, 66, 52, 64, 54), 5, (43, 47, 65), (18, 19, 29), .10, crack=0, soft=.62)
+wall = blocks(480, 480, (62, 54, 70, 58, 66, 52, 64, 54), 5, (48, 53, 73), (20, 21, 32), .10, crack=0, soft=.62)
 face = blocks(320, 320, (44, 40, 46, 38, 42, 36, 40, 34), 11, (76, 81, 102), (24, 25, 37), .10, (40, 84), crack=0)
 g = np.asarray(Image.open(f'{root}/src/assets/ground/w9.webp').convert('RGB').crop((0, 0, 1024, 1024)).resize((768, 768), Image.LANCZOS)).astype(np.float32); 
 def meet(a, n):   # (its lower and right edge run over into what begins again there)
@@ -60,5 +60,12 @@ sheet.save(f'{out}/w9-thread-stone.webp', quality=82, method=6); json.dump(T, op
 
 # --- the night outside: World 9's own, its fires far off and almost out: nothing out there is as warm as his spark
 n = np.asarray(Image.open(f'{root}/src/assets/backdrops/w9night-far.webp').convert('RGB')).astype(np.float32); v = n @ np.array((.42, .42, .16), np.float32); hot = np.clip((n[..., 0] - n[..., 2] - 120) / 110, 0, 1) * np.clip((n[..., 1] - 40) / 110, 0, 1)
-cold = np.stack([np.interp(v, (0, 20, 60, 120, 200), t) for t in ((8, 17, 35, 62, 96), (10, 21, 42, 74, 110), (18, 36, 68, 108, 146))], -1); cold = cold * (1 - .55 * hot[..., None]) + np.array((168, 92, 66)) * .55 * hot[..., None]
+cold = np.stack([np.interp(v, (0, 20, 60, 120, 200), t) for t in ((8, 17, 35, 62, 96), (10, 21, 42, 74, 110), (18, 36, 68, 108, 146))], -1); smo = np.clip(hot * 1.15, 0, 1)[..., None] * .74; cold = cold * (1 - smo) + (np.array((196, 92, 54)) + np.array((40, 58, 40)) * np.clip((v - 120) / 80, 0, 1)[..., None]) * smo
+# (a few stars, high up, where the sky is open and nothing burns)
+h, w = v.shape; rng = np.random.default_rng(98); yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); calm = G(np.abs(v - G(v, (0, 0), 6)), (0, 0), 8) < 1.6; put = []
+for _ in range(4000):
+    x, y = rng.uniform(8, w - 8), rng.uniform(6, h * .40) * rng.uniform(.25, 1)
+    if len(put) > 95 or not calm[int(y), int(x)] or v[int(y), int(x)] > 34 or hot[int(y), int(x)] > .03 or any(np.hypot(x - a, y - b) < 52 for a, b in put): continue
+    put.append((x, y)); q = rng.choice((1.2, 1.7, 2.5), p=(.55, .33, .12)); f = rng.uniform(.5, .95) * (1.1 - y / (h * .5)); sl = np.s_[max(0, int(y) - 12):int(y) + 13, max(0, int(x) - 12):int(x) + 13]; dx, dy = xx[sl] - x, yy[sl] - y; k = np.exp(-(dx * dx + dy * dy) / (2 * (q * .8) ** 2)) + (q > 2) * .55 * (np.exp(-np.abs(dx) / 3.2 - np.abs(dy) * 1.5) + np.exp(-np.abs(dy) / 3.2 - np.abs(dx) * 1.5)); cold[sl] = cold[sl] + (np.array((226, 232, 246)) - cold[sl]) * np.clip(k * f, 0, 1)[..., None]
+print(len(put), 'stars')
 Image.fromarray(np.clip(cold, 0, 255).round().astype(np.uint8)).save(f'{out}/w9quiet-far.webp', quality=82, method=6)

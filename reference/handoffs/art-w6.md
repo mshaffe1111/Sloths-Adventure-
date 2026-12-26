@@ -10,7 +10,7 @@ Branch `t-art-w6` only. Everything $0. Each picture goes to its level's helper a
 | lava line in 9-1/9-5 | f56f52bbf (t-eng-w5h), 6897f4fd8 (t-eng-w6leaf) | told both | 9-1 not looked at |
 | 9-4 second paint, on the whole level | abaaea33e7fed44e3cccf3c4af55b6288cda1d80 on t-eng-w9fire 4f0cb362b | told ENG-W9FIRE | drawcheck, Easy, a phone |
 | 8-9's two holes: roots and grass | e2118dda95a4e7bee459e4701b114c13be222f60 on 62711737f | told ENG-W89 | a play, drawcheck, a phone |
-| 9-8 whole in paint (page w98p) | 7aa43196899234e221aaa68f7a9510377c0ba43d | told ENG-W5D | drawcheck, Easy, a phone; the lead has not seen it yet |
+| 9-8 whole in paint (page w98p), window, night | bcf92a10e982150b1de52489e188fb345d695a2e | lead: yes to all of it; told ENG-W5D | drawcheck, Easy, a phone |
 
 **Next:** what the lead and ENG-W5D say about 9-8. Then the list below, points 4, 5 (only "I can't" and the twigs are left), 6, 7. The 8-2 maker: `reference/art/w8-blooms/moonrise.py` (in that commit).
 
