@@ -211,3 +211,22 @@ test('the bough he stood on last is his only while he is about there: put down f
     for (let f = 0; f < 60; f++) r.frame({}); assert.ok(Math.abs(r.p.y - low.y) < 6, `${by}: he is at ${Math.round(r.p.y)}, not on the ground at ${low.y}`); assert.ok(!t.log.some((l) => l.what === 'set'), by);
   }
 });
+test('no first flick is a fall (SCOUT-W7, 12-26: three of six were, thrown down to those of the climb he had come from, whom the reckoning called somebody): from everybody whose friend is only for a wide throw, at any moment, a side held or none, he is caught, or she holds on to him; and once she has, the words are there at once', () => {
+  type Priv = { take(i: number, x: number, y: number, d: number): void; wideTo(on: readonly number[]): number; falls: number; fly: unknown; spared: number; best: number; lifted?: unknown }; const { r, t } = start(1), q = t as unknown as Priv, lost: string[] = [];
+  let wides = 0, held = 0, said = 0;
+  rows.forEach((m, i) => {
+    if (m.sits || m.back || m.asleep || m.chain || m.tug) return;
+    for (const side of [0, 1, -1]) for (let d = 0.4; d < 2.6; d += 0.2) {
+      q.fly = null; q.take(i, m.x, m.y + 150, 1); q.falls = 0; q.best = 99; r.frame({}); if (!q.wideTo(onward(rows, i))) return; if (!side && d === 0.4) wides++;
+      const t0 = r.t; let flicked = -1; for (let f = 0; f < 200; f++) {
+        const now = flicked < 0 && r.t - t0 >= d; if (now) flicked = r.t; r.frame({ right: side > 0, left: side < 0, press: now }); if (flicked < 0) continue;
+        const after = t.log.filter((l) => l.t >= flicked - 0.001), first = after.find((l) => l.what === 'spared' || l.what === 'throw'); if (!first) continue;
+        if (first.what === 'spared') { held++; if (m.does && !side) { assert.ok(t.tells, 'the words, at once'); said++; } break; }
+        // (caught; or he stands: on a friend's bough it is the way on, anywhere else he has lost his climb by it)
+        const end = after.find((l) => l.what === 'catch' || l.what === 'pale' || l.what === 'set'), stands = r.p.grounded && !end; if (!end && !stands) continue;
+        if (stands ? !onward(rows, i).some((k) => rows[k].sits && Math.abs(r.p.y - rows[k].y) < 12) : end!.what === 'set') lost.push(`${i + 1}, side ${side}, ${d.toFixed(1)} s: ${stands ? `he stands at ${Math.round(r.p.x - m.x)}, ${Math.round(r.p.y - m.y)}` : 'set back'}`); break;
+      }
+    }
+  });
+  assert.deepEqual(lost, []); assert.ok(wides >= 6 && held > 20 && said > 0, `${wides} wide, held ${held}, said ${said}`);
+});
