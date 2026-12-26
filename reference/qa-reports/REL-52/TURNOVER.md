@@ -1,10 +1,14 @@
-# REL-52, the release lane: turnover note (12-25, 6:59 PM ET)
+# REL-52, the release lane: turnover note (12-26, 1:15 PM ET)
 
 ## Where things stand
 - **Live: 0.10.26, "Three stars at the top"**, PR #103, main `b1670be5fa1bc4610ffd698127ad79426233b890` (its tree is the tested `d19f04f2c`), merged 6:09 PM, APK `sloths-adventure-0.10.26-71.apk` 6:13 PM, website 6:57 PM. All green.
 - **0.10.25** the same day: PR #102, website 3:27 PM, APK `sloths-adventure-0.10.25-70.apk`.
 - The text of 0.10.26 is one file, ENG-W6A's: `reference/qa-reports/ENG-W6A/PR-0.10.26.md` on `t-eng-w6a`.
-- **Next:** nothing is open in this lane. Second reader of the next joined tree, on the lead's word.
+- **Now: 0.10.27, "Everybody to bed" = main + 8-7 + 8-8** (the lead, 12-26, 1:08 PM). Joiner ENG-W6MUD, branch `t-eng-w6mud-27` (not on GitHub yet at 1:15 PM). This lane is the second reader; a second release tonight with whichever of 8-1, 8-2, 8-4, 8-6 are green.
+  - Version and words: `next/version-0.10.27-8-7-and-8-8.patch`, the lead's yes 1:16 PM; the LAST commit, without [skip ci], pushed only on the lead's word after they have played the head: that push starts the full run.
+  - Ruled today: the net with the bow stands in the old 8-9 till the new 8-5 is in; climbTime and platformPlan read a second layout, no number lowered; 8-7's start gets a rule of its own from ENG-W6HERD (read it hard); map words of rows 7 and 8 only.
+  - To read on the head: old levels unmoved by the lock; no stand-in art; no other World 8 level laid; the shrine's last line (cream, larger, in every world) came with 8-1 and is out unless the lead says yes; `tools/release/hearts27.mts.txt` again for What's New line 4 (0 hearts in 24 wild hands on 4eae0f652).
+  - Scripts: `tools/release/head27.sh`, `run27.sh <run>`, `watch27.sh`, `apk27.sh <run>`.
 
 ## What the release lane does after the merge, in this order
 1. `git fetch origin main`; main's tree must be the frozen commit's tree (`git rev-parse <hash>^{tree}` of both).

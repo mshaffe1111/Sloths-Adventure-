@@ -1,0 +1,24 @@
+// hearts27.mts <seeds> : wild thumbs on 8-7 and 8-8, hurtable: does a heart or a life ever go? One plant per level proves that the count sees a hurt.
+import './src/game/headlessDom.ts';
+import { setDifficulty } from './src/game/difficulty.ts';
+import { RealPlay } from './src/game/realPlay.ts';
+const N = Number(process.argv[2] ?? 4);
+const rnd = (s: number) => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+for (const id of ['8-7', '8-8']) for (const d of ['normal', 'easy'] as const) {
+  let lost = 0, died = 0, over = 0, low = 0, span: number[] = [1e9, -1e9];
+  for (let s = 1; s <= N; s++) {
+    setDifficulty(d); const r = new RealPlay(id, 1), q = rnd(s * 7919 + (d === 'easy' ? 1 : 0)); let won = false; (r.e as any).callbacks.onVictory = () => { won = true; };
+    for (let i = 0; i < 20; i++) r.frame({}); r.safe = false; r.p.invincibleTimer = 0; const hp = r.p.hp; let dir = 1, hold = 0, jump = 0, down = false;
+    for (let i = 0; i < 7200 && !won; i++) {
+      if (--hold <= 0) { const k = q(); dir = k < 0.42 ? 1 : k < 0.84 ? -1 : 0; hold = 6 + Math.floor(q() * 90); down = q() < 0.12; }
+      const press = jump <= 0 && q() < 0.05; if (press) jump = 4 + Math.floor(q() * 14); jump--;
+      r.frame({ left: dir < 0, right: dir > 0, down, jump: jump > 0, press, punch: q() < 0.02, ...(q() < 0.01 ? { kick: (dir || 1) as 1 | -1 } : {}) });
+      if (r.p.hp < hp) { lost++; console.log(`  ${id} ${d} hand ${s}: a heart at ${Math.round(r.p.x)},${Math.round(r.p.y)} t ${r.t.toFixed(1)}`); r.p.hp = hp; }
+      if (r.died) { died++; console.log(`  ${id} ${d} hand ${s}: a life at ${Math.round(r.p.x)},${Math.round(r.p.y)}`); break; }
+      low = Math.max(low, r.p.y); span = [Math.min(span[0], r.p.x), Math.max(span[1], r.p.x)];
+    }
+    if (won) over++;
+    if (s === 1) { r.p.invincibleTimer = 0; const h = r.p.hp; (r.e as any).damagePlayer(1, r.p.x + 20); if (r.p.hp >= h) console.log(`  ${id} ${d}: THE PLANT WAS NOT SEEN`); }
+  }
+  console.log(`${id} ${d}: ${N} wild hands, 4 min each: hearts lost ${lost}, lives lost ${died}, ended ${over}; he was at x ${Math.round(span[0])} to ${Math.round(span[1])}, lowest y ${Math.round(low)}`);
+}
