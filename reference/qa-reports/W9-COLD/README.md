@@ -341,3 +341,27 @@ Sideways after the cure, 11 moments instead of 22: none.
 **For the link tonight:** `build.py` refuses this tree: 445 files, 35 free under 480, at least 40 must stay free. The game itself is built, only the map for publishing is not written.
 
 Limits: clock stepped by me, so nothing about how hard it feels; no sound; Easy not played; the trial is in `83-first-flick.js`.
+
+### 8-3 again at 1f97fe0a8 (the newest, for tonight; 3:05 to 3:23 PM). **YES, without a rest.**
+First flicks at the wide gaps: 696 upright, 696 sideways, 0 lost, also at monkey 36 (150 flicks there each way up, in steps of 0.066 s). 420 quick double flicks (0.06 to 0.5 s apart, upright): none caught and then lost. Whole from start to exit, five hearts, 40 of 40 each: upright Normal 2:18, sideways Normal 2:13, upright Easy 2:19. Not played: sideways Easy.
+
+## 9-6 whole, ten places (40047fa8f, toy w96, gray, Normal; upright and sideways, both to the door; 3:23 to 3:30 PM)
+
+**YES. The warmest level of World 9.** I knew the first three places from earlier today; from the fourth on it was new to me. Nothing read about it beforehand.
+
+![Two asleep on top of each other are the stair; the tail is the rope; it gives my coat to the tired little one; it lifts me up; and at the end somebody gives ME the coat, and a cloud gives shade](96-whole.jpg)
+
+- **Is the turn found?** Yes, and every place has its own, without a word: asleep, its back is the stair; the one in the ground grabs the coat as I pass; one follows me as long as I'm muddy; two sleep on top of each other, and only both together are high enough (with one I just missed it, three times: that says it by itself); one sits up on the edge, and its tail hangs down as a rope.
+- **Is it fun?** Yes. The stack and the tail are the best two ideas.
+- **Does the level answer whoever he grows fond of?** Yes, more than any other. The big one takes my coat, looks round, gives it to the tired little one, and then lifts me up the wall in its own hands. And at the very end, when I have given everything away and stand there in my shorts, a paw comes out of the ground and puts the coat on ME. Please don't touch those two any more.
+
+**The two things that would make it better:**
+1. **Whoever is sad should look to where the mud is.** At the eighth place there is none: it lies one terrace further down, by the tail, out of the picture. I went down because I know the level by now. A child stands before the big sad one and jumps. If I stand by it without a coat for a few seconds, let it look or point towards the nearest mud. That helps in every place, and it needs no word.
+2. **The way back for mud is the same every time.** Seven times I ran back over the hot ground without a coat and then the same stretch again. In places 2, 3, 5 and 6 that's fine, there it IS the riddle. In the tenth it's twice in a row, and by then I know. One mud there further right, between the one in the ground and the tired one, would take one of the two away.
+
+Smaller:
+- Pushing right against the wall now counts as giving. That was my wish from noon, and it works.
+- On the way back at the fifth place I sat down once on the hot ground and fanned myself. No heart lost in the whole level (not looked at in numbers, seen in the pictures).
+- The one under the flowers (third place) and the one I jumped over (eighth) never got a coat from me, and the level says nothing about it. That's fine; if somebody goes back to them, it should be worth it. Not tried.
+Sideways: everything in view, both terraces at once, even better than upright.
+Limits: clock stepped by me, no sound, nothing about how hard it feels; Easy not played; no page errors.
