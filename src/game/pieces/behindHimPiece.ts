@@ -309,13 +309,6 @@ export class BehindHimPiece implements StagePiece {
       for (let x = a + (near ? 34 : 0); x <= L.x1; x += 9) ctx.lineTo(x, L.floor - 3 - 3.2 * Math.sin(x * 0.041) * Math.sin(x * 0.013) - (Math.floor(x / 260) % 3 === 1 ? 5 * Math.abs(Math.sin(x * 0.024)) : 0));
       ctx.stroke();
     }
-    // (and at the first knot he winds it round his wrist: round and round, and tight)
-    if (this.winds >= 0 && this.winds < WINDS) {
-      const u = this.winds / WINDS, p = host.player, x = p.x + p.facing * 15, y = p.y - 34, r = 15 * (1 - u) + 5, turns = Math.min(3, u * 4.2);
-      ctx.strokeStyle = C.thread; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.moveTo(it.home.x, it.home.floor - 22);
-      for (let a = 0; a <= turns * 6.28; a += 0.3) ctx.lineTo(x + Math.cos(a + host.t * 7) * r, y + Math.sin(a + host.t * 7) * r * 0.55);
-      ctx.stroke();
-    }
     this.cloth?.draw(ctx, host);
     // THE THREAD, where he went: from it (or from the knot, till it comes) to his wrist
     const T = it.thread, p = host.player;
@@ -373,6 +366,13 @@ export class BehindHimPiece implements StagePiece {
     const it = this.it, q = it.it, p = host.player;
     for (const b of this.bits) { ctx.globalAlpha = Math.min(1, b.t * 4); ctx.fillStyle = C.warm; ctx.fillRect(b.x - 1.5, b.y - 1.5, 3, 3); }
     ctx.globalAlpha = 1;
+    // (and at the first knot he winds it round his wrist: round and round, and tight)
+    if (this.winds >= 0 && this.winds < WINDS) {
+      const u = this.winds / WINDS, p = host.player, x = p.x + p.facing * 23, y = p.y - 27, r = 13 * (1 - u) + 6, turns = Math.min(3, u * 4.2);
+      ctx.strokeStyle = C.thread; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.moveTo(it.home.x, it.home.floor - 22);
+      for (let a = 0; a <= turns * 6.28; a += 0.3) ctx.lineTo(x + Math.cos(a + host.t * 7) * r, y + Math.sin(a + host.t * 7) * r * 0.55);
+      ctx.stroke();
+    }
     if (this.burn > 0) {
       // (it runs round him, and back down what was left of the thread to the knot)
       const k = 1 - this.burn / BEHIND.burnt, K = it.home;
