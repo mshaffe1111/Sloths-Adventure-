@@ -626,3 +626,13 @@ test('and nothing of it moves him: over the first two the same thumb flies the s
   // (12-25: with a crown a little longer there was no way for her at all, and the search for one took 51 s)
   for (const s of ['normal', 'easy'] as const) { const r = { ...swoopRow('painted', s), x: 3001 }, t = performance.now(); assert.ok(shadowWay(r)?.length, s); assert.ok(performance.now() - t < 6000, `${s}: ${((performance.now() - t) / 1000).toFixed(1)} s`); }
 });
+test('WHERE TO, before he goes (READ-2, 12-26: "the leap into the big valley starts blind"): as he stands at the edge of a crown, the phone turned or not, the top of the next one is in the picture; the last bed alone he comes to falling', () => {
+  // (upright the picture is as wide as one valley: how far along he sees there is asked above, as he glides up to where he lets go)
+  const row = swoopRow('painted'), blind: string[] = [];
+  for (const [w, h, name] of [[1688, 780, 'turned'], [720, 1558, 'upright']] as const) for (let i = 1; i < row.waves.length - 1; i++) {
+    const q = new SwoopPiece(row), host = Object.assign(hostAt(), { view: { x: 0, y: 0, w, h } }) as unknown as PieceHost & { t: number }, c = q.crests[i], next = q.crests[i + 1], cam = { x: 0, y: c.y - 400 }; q.part = 'flies'; q.crest = i;
+    Object.assign(q.f, { mode: 'perch', x: c.x + c.flat[1] - 16, y: c.y, rested: true, stale: false }); for (let k = 0; k < 60; k++) { q.layView(host, cam); }
+    const under = cam.y + h - next.y, along = cam.x + w - (next.x - next.flat[0]), over = q.f.y - 120 - cam.y; if (under < 40 || (name === 'turned' && along < 20) || next.y < cam.y || over < 0) blind.push(`${name}, crown ${i}: ${Math.round(under)} px of the next one under its top, ${Math.round(along)} along, he ${Math.round(over)} from the picture's top`);
+  }
+  assert.deepEqual(blind, []);
+});

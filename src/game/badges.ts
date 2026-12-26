@@ -58,6 +58,8 @@ export interface StageStats {
   found?: { words: string; got: number; of: number; /** each thing: its painted icon's id (fernPiece.ts THINGS), its name, found */ things?: Array<{ id?: string; name: string; found: boolean }> };
   /** the level's own piece knows how it went better than the hearts do (8-6: nobody can lose one there, and he was thrown back all the same): said on the card in place of the card's own praise (stageSummary.ts) */
   praise?: { title: string; sub: string };
+  /** and what he found is told in its other words, whatever his stars (stageClue.ts `less`): the first would not be true (8-6: somebody opened an eye) */
+  less?: true;
   timeSec: number;
   timeLimit: number;
   /** longest stomp chain and combo this stage */

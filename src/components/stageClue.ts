@@ -135,9 +135,9 @@ export const STAGE_CLUES: Record<string, StageClue> = {
 /** a stage with no clue of its own (the secret stages): the trail goes on */
 const ONWARD = C('The Trail Goes On', 'Meeca\'s trail goes on, north.');
 
-export function getStageClue(levelId: string, stars = 3): StageClue {
+export function getStageClue(levelId: string, stars = 3, /** the level says so itself (badges.ts StageStats.less) */ less = false): StageClue {
   const c = STAGE_CLUES[levelId] ?? ONWARD;
-  return stars < 3 && c.less ? { ...c.less, ...(c.icon ? { icon: c.icon } : {}) } : c;
+  return (stars < 3 || less) && c.less ? { ...c.less, ...(c.icon ? { icon: c.icon } : {}) } : c;
 }
 
 /** the card's heading. Worlds 1 to 5 are Meeca's trail; from World 6 on what he finds is mostly somebody else's, so it is the find's own name alone (the lead, 12-23): one

@@ -66,7 +66,7 @@ const EDGE = 26, ROLL = { from: 130, in: 24 } as const;
 /** missed the same crown this often, the leaf is kinder over its bed: with each miss more he may open so much sooner, and later (share), at most so many times. On Easy so over the last bed from the first try: who lets go there opens too late (W8-PITCH-2, 12-25) */
 const KIND = { after: 2, more: 0.18, most: 3 } as const;
 /** where he is in the picture: so far in from its left; and upright and sideways the crests lie this far down it, and he never nearer its top or further down than this (shares) */
-const VIEW = { /** what stands over his middle head first: his feet (px) */ head: 78, beside: 0.4, before: 0.06, in: { up: 0.15, side: 0.24 }, crest: { up: 0.4, side: 0.4 }, home: { up: 0.62, side: 0.84 }, least: { up: 0.13, side: 0.05 }, most: { up: 0.66, side: 0.68 }, ease: 7, dive: 15, /** the next wave is laid in the picture so far before its crest, and so much is seen under its lowest leaves (px) */ soon: 150, under: 34, /** so much of the picture's top the bar takes (px); and carried up by a breath, upright, he stands so far in, to see further on */ bar: 112, ahead: 0.12 } as const;
+const VIEW = { /** what stands over his middle head first: his feet (px) */ head: 78, /** so much of the picture's top is the garland's: his leaf keeps under it (share) */ top: 0.04, beside: 0.4, before: 0.06, in: { up: 0.15, side: 0.24 }, crest: { up: 0.4, side: 0.4 }, home: { up: 0.62, side: 0.84 }, least: { up: 0.13, side: 0.05 }, most: { up: 0.66, side: 0.68 }, ease: 7, dive: 15, /** the next wave is laid in the picture so far before its crest, and so much is seen under its lowest leaves (px) */ soon: 150, under: 34, /** so much of the picture's top the bar takes (px); and carried up by a breath, upright, he stands so far in, to see further on */ bar: 112, ahead: 0.12 } as const;
 /** the light on the last bed calls after so many tries lost there: to let go while he is so far past the crest's edge (px, from and to), to open so low over the bed (px); dim before, and it swells
  *  in so long (s) */
 const CALL = { after: 2, at: [95, 200], low: 330, dim: -0.6, swells: 0.1 } as const;
@@ -203,14 +203,17 @@ export class SwoopPiece implements StagePiece {
   /** the night's tune, half as loud as elsewhere, on his feet and again on the last bed; between them only the wind, and somebody's wings (the lead, 12-25) */
   /** THE THIRD STAR is the goal: he woke nobody, all the way (no clock here, stagePlan.ts `untimed`) */
   get star(): boolean { return this.woken === 0; }
-  /** "without a single bump" only if there was none (the lead, 12-25). Thrown back, or somebody opened one eye: that is what the card says; and with somebody woken his own journal line says it, so not twice */
+  /** THE CARD SAYS WHAT IS TRUE, ONCE (the lead, 12-25 and 12-26): "without a single bump" only if there was none; and "nobody woke up, not one" only if nobody so much as opened an eye: else his journal line says so,
+   *  and nothing else does */
   private rough = false;
-  stats(): { praise: { title: string; sub: string } } | undefined {
-    if (!this.rough && !this.sentBack && !this.bumps && !this.woken) return undefined;
-    return { praise: { title: 'Slow and steady!', sub: this.woken ? 'The sloth way, and it works.' : 'Somebody opened one eye, and went back to sleep.' } };
+  private eyes = false;
+  private get stirredOne(): boolean { return this.eyes || this.bumps + this.woken > 0; }
+  stats(): { praise: { title: string; sub: string }; less?: true } | undefined {
+    if (!this.rough && !this.sentBack && !this.stirredOne) return undefined;
+    return { praise: { title: 'Slow and steady!', sub: 'The sloth way, and it works.' }, ...(this.stirredOne ? { less: true as const } : {}) };
   }
-  /** what a phone that cuts him off keeps: the crown, how many woke, was there a bump, the valleys that help */
-  private keeps(i = this.crest): number[] { return [i, this.woken, +(this.rough || this.sentBack + this.bumps > 0), ...this.helped]; }
+  /** what a phone that cuts him off keeps: the crown, how many woke, was there a bump (1) or an eye open (2), the valleys that help */
+  private keeps(i = this.crest): number[] { return [i, this.woken, +(this.rough || this.sentBack > 0) + 2 * +this.stirredOne, ...this.helped]; }
   /** (Dot keeps her word: from his first leap, or a moment after he has the leaf, to the ground not one line, hers or anybody's; the lead, 12-25) */
   hushes(): boolean { return this.dotOut() && (this.log.length > 0 || this.crest > 0 || this.sat > HUSHES); }
   /** (from the leaf in his paws till he has been swung up out of a drop twice, never on his own feet; and never over Dot's one line: when that is gone. How to land goes before how to fly) */
@@ -465,7 +468,7 @@ export class SwoopPiece implements StagePiece {
   /** the phone cut his flight off: he stands on the last crown he had come to; on the last bed, with the leaf still to be given; or already at the foot of the wood */
   resume(host: PieceHost, held: readonly number[]): boolean {
     const [i, woken = 0, rough = 0, ...helped] = held, last = this.crests.length - 1, c = this.crests[i], foot = this.row.foot; if (!(i > 0) || i > last + 1 || (i > last && !foot)) return false;
-    this.took = true; this.back = null; this.slide = null; this.since = host.t; this.t = host.t; this.camY = NaN; this.camIn = -1; this.woken = woken; this.rough = rough > 0;
+    this.took = true; this.back = null; this.slide = null; this.since = host.t; this.t = host.t; this.camY = NaN; this.camIn = -1; this.woken = woken; this.rough = rough % 2 > 0; this.eyes = rough >= 2;
     if (!c) { this.crest = last; this.part = 'foot'; this.home = host.t; host.setDown?.(foot!.x, foot!.y, 1); return true; }
     this.part = 'flies'; this.crest = i; this.her.resume(i); for (const h of helped) this.helped.add(h);
     const b = i === last ? bedsOn(c).reduce((p, q) => (q[1] - q[0] > p[1] - p[0] ? q : p)) : null, x = b ? c.x + (b[0] + b[1]) / 2 : this.placeOn(i);
@@ -507,7 +510,7 @@ export class SwoopPiece implements StagePiece {
     this.over += ((this.rig.headDown ? VIEW.head : RIG_OVER) - this.over) * (this.rig.headDown ? 0.3 : 0.5);
     // (NEVER BLIND, sideways above all: as soon as he comes to a crest the picture goes down till the bottom of the next dip, and the bed after it, are whole in it, with him and his leaf still
     //  under its top: tools/inspect/swoopSeen.ts measures it)
-    if (!home) { const n = this.soonOver(), next = this.crests[n + 1], low = Math.max(dipOf(this.row, this.crests, n).y, next.land ? next.y : -Infinity) + VIEW.under; y = Math.max(y, Math.min(low - v.h, f.y - this.over - 0.02 * v.h)); }
+    if (!home) { const n = this.soonOver(), next = this.crests[n + 1], low = Math.max(dipOf(this.row, this.crests, n).y, next.land ? next.y : -Infinity) + VIEW.under; y = Math.max(y, Math.min(low - v.h, f.y - this.over - VIEW.top * v.h)); }
     // (a crown that stands high over this one stays in it, under the bar, while he falls and swings up to it; the bare bottom of the dip may go. And going up on a breath he sees the dead top there is to reach)
     if (!home && b.y < a.y - 100 && f.mode !== 'perch') y = Math.min(y, b.y - VIEW.bar);
     const m = (f.lifted && !f.dropped) || (f.mode !== 'dive' && this.lungs.some((q) => f.x > q.c.x - q.c.flat[0] - 300 && f.x < q.c.x + q.c.flat[1])) ? this.masts.find((q) => Number.isNaN(q.found) && q.x > f.x && q.x < f.x + v.w) : undefined, carried = !home && f.lifted && !f.dropped && f.mode === 'glide';
@@ -515,7 +518,7 @@ export class SwoopPiece implements StagePiece {
     if (!home) y = Math.max(y, f.y + 30 - v.h);
     this.camY = Number.isNaN(this.camY) ? y : this.camY + (y - this.camY) * Math.min(1, (home ? (this.part === 'lays' ? 14 : 2.6) : f.mode === 'dive' ? VIEW.dive : VIEW.ease) / 30);
     // (never his leaf out of the top, however quick he goes up)
-    if (!home) this.camY = Math.min(this.camY, f.y - this.over - 0.02 * v.h);
+    if (!home) this.camY = Math.min(this.camY, f.y - this.over - VIEW.top * v.h);
     // (upright: beside her he stands further in, or she is cut off behind him; and on the crest before her nearer the edge, so that the whole of her turning over is seen)
     const by = up === 'up' && f.mode === 'perch' && !this.back ? (this.crests[this.crest].turns ? VIEW.beside : this.crests[this.crest + 1]?.turns ? VIEW.before : undefined) : undefined;
     this.camIn += ((home ? 0.42 : by ?? (carried && up === 'up' ? VIEW.ahead : VIEW.in[up])) - this.camIn) * (this.camIn < 0 ? 1 : 2.6 / 30);
