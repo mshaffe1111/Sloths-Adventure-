@@ -51,20 +51,29 @@ export const FIRST = { off: 102, gone: 0.95, comes: 1.25, lands: 2.05, free: 2.5
 export const ASK = { comes: 1.0, lands: 1.9, fades: 2 } as const;
 /** QUICK! where crust grows back (RiseRow.heals): so long a hole stays open, Normal and Easy (s); a new one in line with it gives both their time again. What has grown back bears him this long (s), no more, and no hop onto it at all: he
  *  always gets down again to where he can begin, and nobody is shut in */
-export const HEAL = { open: 3.5, openEasy: 5.5, bears: 0.35, /** the line that is opened for him stays so much longer (s) */ helped: 12 } as const;
-/** f too thick for him; somebody who is popped at it goes through (RiseRow.friend). t thin crust, p plain rock (never breaks), k the last floor's: too thick; h thin, and looks plain (a high roof's); o none at all, from the first: an old gap, no hole of his, and no heat in it */
-export type RiseCell = 't' | 'p' | 'k' | 'h' | 'o' | 'f';
+export const HEAL = { open: 5, openEasy: 7, bears: 0.35, /** the line that is opened for him stays so much longer (s) */ helped: 12 } as const;
+/** HE COPIES ME, THE WRONG WAY ROUND (cells m, a whole roof of them): solid from below; so long after each hole of his (s) somebody up there makes one in it, at the mirrored column, and it stays till the next.
+ *  Only in the middle do they meet */
+export const COPY = { after: 0.7 } as const;
+/** WHO NEEDS IT FIRST? (RiseRow.chick): a line blows under the little one, and so long after it hops in it flies (s), so fast (px/s); and so long is the nest on its way out of the thin place (s) */
+export const CHICK = { waits: 0.5, flies: 620, off: 1.1 } as const;
+/** m, n: see COPY, CHICK (n thin, with the nest in it); q the last floor's, and looks plain. f too thick for him; somebody who is popped at it goes through (RiseRow.friend). t thin crust, p plain rock (never breaks), k the last floor's: too thick; h thin, and looks plain (a high roof's); o none at all, from the first: an old gap, no hole of his, and no heat in it */
+export type RiseCell = 't' | 'p' | 'k' | 'h' | 'o' | 'f' | 'm' | 'n' | 'q';
+/** a floor of solid rock from wall to wall: nothing goes through it; the way on is outside (RiseRow.rest) */
+export const solidFloor = (row: RiseRow, f: number): boolean => /^p+$/.test(row.floors[f - 1]?.cells ?? '');
+/** where a stretch ends: a high roof, or solid rock */
+const ends = (row: RiseRow, f: number): boolean => row.floors[f - 1].up >= RISE.high || solidFloor(row, f);
 /** the column that is thin and does not look it, in floor f; -1: none */
-export const hiddenIn = (row: RiseRow, f: number): number => row.floors[f - 1]?.cells.indexOf('h') ?? -1;
+export const hiddenIn = (row: RiseRow, f: number): number => row.floors[f - 1]?.cells.search(/[hq]/) ?? -1;
 /** a shaft: its left end, the ground's y, and its floors from the lowest up: how high over the last one, and its cells ('ttt') */
-export interface RiseRow { x: number; y: number; floors: ReadonlyArray<{ up: number; cells: string }>; /** the floors (from 1) whose line the cork stops, once each: right under a high roof */ cats?: readonly number[]; /** a wall from the floor under floor f up to it, at the left side of column c */ walls?: ReadonlyArray<{ f: number; c: number }>; /** from this floor up a hole in a low floor grows shut again (HEAL) */ heals?: number; /** I CAN'T, WHO CAN? the ocelot, glad to see him, sits on floor f at column c, right under the place (f) only he breaks */ friend?: { f: number; c: number }; /** he has had his first answer in a chimney before */ later?: true }
+export interface RiseRow { x: number; y: number; floors: ReadonlyArray<{ up: number; cells: string }>; /** the floors (from 1) whose line the cork stops, once each: right under a high roof */ cats?: readonly number[]; /** a wall from the floor under floor f up to it, at the left side of column c */ walls?: ReadonlyArray<{ f: number; c: number }>; /** from this floor up a hole in a low floor grows shut again (HEAL) */ heals?: number; /** I CAN'T, WHO CAN? the ocelot, glad to see him, sits on floor f at column c, right under the place (f) only he breaks */ friend?: { f: number; c: number }; /** A REST: on floor `rest` the wall is open on the left (the way out of the level stops him on the right), and on the one over it, which is solid rock: out, a breath of air, a step up, and in again */ rest?: number; /** the little one on floor f at column c, whose nest hangs in the thin place (n) of the roof over it */ chick?: { f: number; c: number }; /** he has had his first answer in a chimney before */ later?: true }
 /** how thick such a wall is (px) */
 export const WALL_W = 20;
 /** each floor's y; [0] the ground */
 export const riseYs = (r: RiseRow): number[] => r.floors.reduce<number[]>((a, f) => [...a, a[a.length - 1] - f.up], [r.y]);
 
-export interface RiseRun { holes: number[]; /** the column of a line that has knocked him on solid rock: its heat is spent, till a new hole is made; -1 */ cold: number; /** how long each floor's hole has been open (s), and the column where one grew shut, -1 */ age: number[]; weak: number[]; /** old holes crusting over */ shuts: Array<{ f: number; c: number; t: number; /** it bears him already, it only looks new */ solid?: true }>; /** since the last hole was made (s), and its column */ since: number; last: number }
-export const newRise = (floors: number): RiseRun => ({ holes: Array(floors + 1).fill(-1), cold: -1, age: Array(floors + 1).fill(0), weak: Array(floors + 1).fill(-1), shuts: [], since: Infinity, last: -1 });
+export interface RiseRun { holes: number[]; /** the column of a line that has knocked him on solid rock: its heat is spent, till a new hole is made; -1 */ cold: number; /** the floor whose hole somebody up there makes, 0: none; it has no heat of its own */ above: number; /** the nest is out of its place */ free: boolean; /** how long each floor's hole has been open (s), and the column where one grew shut, -1 */ age: number[]; weak: number[]; /** old holes crusting over */ shuts: Array<{ f: number; c: number; t: number; /** it bears him already, it only looks new */ solid?: true }>; /** since the last hole was made (s), and its column */ since: number; last: number }
+export const newRise = (floors: number): RiseRun => ({ holes: Array(floors + 1).fill(-1), cold: -1, above: 0, free: false, age: Array(floors + 1).fill(0), weak: Array(floors + 1).fill(-1), shuts: [], since: Infinity, last: -1 });
 /** is there a hole in floor f at column c (one crusting over is one still) */
 export const openAt = (r: RiseRun, f: number, c: number): boolean => r.holes[f] === c || r.shuts.some((q) => q.f === f && q.c === c && !q.solid);
 /** he has broken floor f's crust at column c */
@@ -91,13 +100,13 @@ export function stepHeal(row: RiseRow, r: RiseRun, dt: number, easy: boolean, ke
 /** the floor he starts from under the next high roof (0: the ground), and that roof's floor (the last one, if none is high) */
 export function sectionOf(row: RiseRow, f: number): { base: number; roof: number } {
   let roof = f + 1, base = Math.min(f, row.floors.length);
-  while (roof < row.floors.length && row.floors[roof - 1].up < RISE.high) roof++;
-  while (base > 0 && row.floors[base - 1].up < RISE.high) base--;
+  while (roof < row.floors.length && !ends(row, roof)) roof++;
+  while (base > 0 && !ends(row, base)) base--;
   return { base, roof: Math.min(roof, row.floors.length) };
 }
 /** the column a line for this roof can stand in: thin in the two floors under it, and in it; the nearest to column `by` */
 export function lineFor(row: RiseRow, roof: number, by: number): number {
-  const ok = [...row.floors[roof - 1].cells].flatMap((q, c) => (q !== 'p' && row.floors[roof - 2]?.cells[c] === 't' && row.floors[roof - 3]?.cells[c] === 't' ? [c] : []));
+  const n = row.floors[roof - 1].cells.length, ok = [...row.floors[roof - 1].cells].flatMap((q, c) => (q !== 'p' && (q !== 'm' || c === n - 1 - c) && row.floors[roof - 2]?.cells[c] === 't' && row.floors[roof - 3]?.cells[c] === 't' ? [c] : []));
   return ok.sort((a, b) => Math.abs(a - by) - Math.abs(b - by))[0] ?? -1;
 }
 /** his feet are over floor f: a high one closes behind him, and bears him from this moment */
@@ -133,7 +142,7 @@ export function stepRise(r: RiseRun, dt: number, inIt: (f: number, c: number) =>
 /** the lines of holes: column, the highest floor of it, how many (1, 2) */
 export function linesOf(r: RiseRun): Array<{ c: number; top: number; n: number }> {
   const out: Array<{ c: number; top: number; n: number }> = [];
-  for (let f = 1; f < r.holes.length; f++) { const c = r.holes[f]; if (c >= 0 && r.holes[f + 1] !== c) out.push({ c, top: f, n: r.holes[f - 1] === c && f > 1 ? 2 : 1 }); }
+  for (let f = 1; f < r.holes.length; f++) { const c = r.holes[f]; if (c >= 0 && r.holes[f + 1] !== c && !(f === r.above && r.holes[f - 1] !== c)) out.push({ c, top: f, n: r.holes[f - 1] === c && f > 1 ? 2 : 1 }); }
   return out;
 }
 /** the floor that gets hot round floor f's hole at column c, from x to x: no further than the floor goes (a gap ends it) */
@@ -174,16 +183,19 @@ export function riseFaults(r: RiseRow): string[] {
   if (!r.floors.length || n < 3 || n > 6) bad.push(`${at}: ${n} cells wide: 3 to 6 (upright he sees three)`);
   r.floors.forEach((f, i) => {
     const me = `${at}, floor ${i + 1}`;
-    if (/[^tpkhof]/.test(f.cells) || f.cells.length !== n) bad.push(`${me}: cells '${f.cells}': ${n} letters, t thin, p plain, k the last floor, h thin and hidden, o a gap, f a friend's`);
+    if (/[^tpkhofmnq]/.test(f.cells) || f.cells.length !== n) bad.push(`${me}: cells '${f.cells}': ${n} letters, t thin, p plain, k the last floor, h thin and hidden, o a gap, f a friend's, m the mirror's, n the nest's, q the last one hidden`);
+    if (f.cells.includes('m') && (f.up !== RISE.high || /[^m]/.test(f.cells) || n % 2 === 0)) bad.push(`${me}: m is a whole high roof, of an uneven number of cells`);
+    if (f.cells.includes('n') !== (r.chick?.f === i) || (f.cells.includes('n') && (f.up !== RISE.high || /[^np]/.test(f.cells) || f.cells[r.chick!.c] === 'n'))) bad.push(`${me}: n is one place in a high roof, and the little one sits under it, in another column`);
     if (f.cells.includes('f') && (f.up !== RISE.high || /[tkh]/.test(f.cells) || r.friend?.f !== i || f.cells[r.friend.c] !== 'f')) bad.push(`${me}: f is one place in a high roof of plain rock, right over the friend`);
     if (f.cells.includes('h') && (f.up !== RISE.high || /[tk]/.test(f.cells) || f.cells.indexOf('h') !== f.cells.lastIndexOf('h'))) bad.push(`${me}: h is one place in a high roof of plain rock`);
     if (f.cells.includes('o') && (f.up === RISE.high || r.floors[i + 1]?.up === undefined)) bad.push(`${me}: a gap belongs in a low floor, under another`);
-    if (f.cells.includes('k') && (i < r.floors.length - 1 || f.cells.includes('t') || f.up !== RISE.high)) bad.push(`${me}: k is the last floor's, a high one, plain rock beside it`);
-    if (!/[tkhf]/.test(f.cells)) bad.push(`${me}: nothing thin in it: no way up`);
+    if (/[kq]/.test(f.cells) && (i < r.floors.length - 1 || f.cells.includes('t') || f.up !== RISE.high)) bad.push(`${me}: k is the last floor's, a high one, plain rock beside it`);
+    if (!/[tkhfmnq]/.test(f.cells) && r.rest !== i) bad.push(`${me}: nothing thin in it: no way up`);
     if (f.up !== RISE.low && f.up !== RISE.high) bad.push(`${me}: ${f.up} high: ${RISE.low} he can knock, ${RISE.high} only a chimney`);
     // (a high one: two low ones under it since the last high one, which is shut; and one column thin in all three, or no chimney ever stands there)
-    if (f.up === RISE.high && (i < 2 || r.floors[i - 1].up === RISE.high || r.floors[i - 2].up === RISE.high || lineFor(r, i + 1, 0) < 0)) bad.push(`${me}: high, and no two holes in one line can be made under it`);
+    if (f.up === RISE.high && (i < 2 || ends(r, i) || ends(r, i - 1) || lineFor(r, i + 1, 0) < 0)) bad.push(`${me}: high, and no two holes in one line can be made under it`);
   });
+  if (r.rest !== undefined && (r.floors[r.rest - 1]?.up !== RISE.high || r.floors[r.rest]?.up !== RISE.low || !solidFloor(r, r.rest + 1) || r.floors[r.rest + 1]?.up !== RISE.low)) bad.push(`${at}: the rest on floor ${r.rest}: a landing, solid rock over it, a low storey over that`);
   if (r.friend && r.floors[r.friend.f]?.cells[r.friend.c] !== 'f') bad.push(`${at}: the friend on floor ${r.friend.f}: he sits right under the place only he breaks`);
   // (a wall: with a gap beside it on the far side, or whoever is on the near one never gets over; he passes it on the floor above)
   for (const w of r.walls ?? []) if (r.floors[w.f - 1]?.up !== RISE.low || w.c < 1 || w.c >= n || !r.floors[w.f - 1].cells.slice(w.c).includes('o') || !r.floors[w.f - 1].cells.slice(0, w.c).includes('t')) bad.push(`${at}: the wall under floor ${w.f}: a low storey's, thin crust on this side of it, a gap on the other`);

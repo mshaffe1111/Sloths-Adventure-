@@ -10,12 +10,25 @@ export const RISE_TOY = '9-92';
 const X = 700, WALL = 44, RIM = 236, FOOT = 400, LAND = 430;
 /** the shafts: each floor from the lowest up */
 const L = (cells = 'ttt') => ({ up: RISE.low, cells }), H = (cells = 'ttt') => ({ up: RISE.high, cells });
-export const RISE_CATS: Readonly<Record<string, readonly number[]>> = { all: [8, 11] };
+export const RISE_CATS: Readonly<Record<string, readonly number[]>> = { all: [8, 11], level: [8] };
 /** the walls; and the ways in which his first answer is behind him */
-const WALLS: Readonly<Record<string, RiseRow['walls']>> = { down: [{ f: 1, c: 1 }] }, LATER = ['ask', 'down', 'two', 'quick', 'friend'], MORE: Readonly<Record<string, Partial<RiseRow>>> = { quick: { heals: 1 }, friend: { friend: { f: 2, c: 2 } } };
+const WALLS: Readonly<Record<string, RiseRow['walls']>> = { down: [{ f: 1, c: 1 }], level: [{ f: 24, c: 1 }] }, LATER = ['ask', 'down', 'two', 'quick', 'friend', 'copy', 'chick', 'rest'], MORE: Readonly<Record<string, Partial<RiseRow>>> = { quick: { heals: 1 }, friend: { friend: { f: 2, c: 2 } }, chick: { chick: { f: 2, c: 2 } }, rest: { rest: 3 }, level: { heals: 21, rest: 19, chick: { f: 28, c: 2 }, friend: { f: 31, c: 2 } } };
 export const RISE_WAYS: Readonly<Record<string, RiseRow['floors']>> = {
   // the whole of it, four chimneys, and each asks one new thing (the lead, 12-25): make a line; make it THERE (the roof is thin in one place); somebody sits in it; and the last, both at once, under a floor too thick
   all: [L(), L(), H(), L(), L(), H('ppt'), L(), L(), H(), L(), L(), H('kpp')],
+  // THE WHOLE LEVEL (LEVEL.md), each stretch one new question
+  level: [
+    L(), L(), H(), /* 1 a line */ L(), L(), H('ppt'), /* 2 there */ L(), L(), H(), /* 3 the ocelot, a cork */
+    L('tpp'), L(), L(), H('ppt'), /* 4 which two */ L(), L(), H('hpp'), /* 5 where? ask */ L(), L(), H('mmm'), /* A he copies me, the wrong way round */
+    L('ppp'), /* 6 the rest: out, and in again over it; from here crust grows back */ L(), L(), H('tpp'), /* 7 quick */ L('tot'), L(), H('ppt'), /* 8 down to go up */
+    L(), L(), H('npp'), /* B who needs it first */ L(), L(), H('ppf'), /* 9 who can */ L(), L(), H('pqp'), /* 10 all of it, and out */
+  ],
+  // A, by itself: he copies me, the wrong way round
+  copy: [L(), L(), H('mmm')],
+  // B, by itself: who needs it first
+  chick: [L(), L(), H('npp')],
+  // stretch 6, by itself, with a chimney before and after
+  rest: [L(), L(), H(), L('ppp'), L(), L(), H()],
   // stretch 4, by itself: three low floors, the lowest thin only on the wrong side: the line starts one floor up
   two: [L('tpp'), L(), L(), H('ppt')],
   // stretch 7, by itself: crust grows back
@@ -31,12 +44,16 @@ export const RISE_WAYS: Readonly<Record<string, RiseRow['floors']>> = {
 };
 export function riseLayout(way = 'all', _s: Setting = 'normal'): DirectLayout {
   const floors = RISE_WAYS[way], high = floors.reduce((a, f) => a + f.up, 0), G = high + 500, row: RiseRow = { x: X, y: G, floors, ...(RISE_CATS[way] ? { cats: RISE_CATS[way] } : {}), ...(WALLS[way] ? { walls: WALLS[way] } : {}), ...(LATER.includes(way) ? { later: true as const } : {}), ...MORE[way] }, ys = riseYs(row), top = ys[ys.length - 1], w = floors[0].cells.length * RISE.w, right = X + w, width = right + X;
+  const rest = row.rest;
   const slab = (x0: number, x1: number, y: number, thin?: number): Floor => ({ x0, x1, y, style: 'moss_stone', ...(thin ? { thin } : {}) });
   return {
-    width, height: G + FOOT, spawn: { x: X + 60, floor: G }, exit: { x: right - 58, floor: top }, gray: true, room: { x0: X, x1: right, land: LAND },
+    width, height: G + FOOT, spawn: { x: X + 60, floor: G }, exit: { x: right - 58, floor: top }, gray: true, room: { x0: X, x1: right, land: LAND, ...(rest === undefined ? {} : { far: w / 2 + 40 }) },
     beats: [{
       name: 'the shaft', x0: 0, x1: width,
-      floors: [slab(0, width, G), slab(X - WALL, X, top - RIM, G - top + RIM), slab(right, right + WALL, top - RIM, G - top + RIM)],
+      floors: [slab(0, width, G), slab(right, right + WALL, top - RIM, G - top + RIM), ...(rest === undefined ? [slab(X - WALL, X, top - RIM, G - top + RIM)]
+        // (the wall open over the landing, a sill, and open again over it; out there a balcony, a step, a flag, and a tree so tall that nobody goes past it)
+        : [slab(X - WALL, X, top - RIM, ys[rest + 2] + RISE.thick - top + RIM), slab(X - WALL, X, ys[rest + 1], RISE.thick), slab(X - WALL, X, ys[rest], G - ys[rest]), slab(X - 340, X - WALL, ys[rest], 60), slab(X - 260, X - 160, ys[rest] - 68, 26), slab(X - 400, X - 340, ys[rest] - 700, 760)])],
+      ...(rest === undefined ? {} : { flags: [{ x: X - 110, floor: ys[rest] }] }),
       rises: [row],
     }],
   };
