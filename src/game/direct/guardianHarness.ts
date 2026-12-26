@@ -133,7 +133,7 @@ export const WATCHMAN: GuardianCast = {
     return [new Looks(R[0], N as Num, need), new Listens(R[1], N as Num, need), new FallsAsleep(R[2], N as Num, need)];
   },
   mouth: (g) => { const x = roomOf(g.round).cx; return { x: x + 8, y: F - HEAD - 76, head: { x0: x - 66, x1: x + 66, y: F - HEAD + 6 } }; },
-  look: (g, p, v) => { const R = roomOf(g.round); return g.part === 'walks' ? null : { x0: Math.min(R.x0 - 10, p.x - 40), x1: Math.max(R.x1 + 10, p.x + 40), y0: F - (v.w > v.h ? 480 : 420), y1: F + 60, wide: 1.9, still: 'both', foot: 0.62, rate: 3 }; },
+  look: (g, p, v) => { const R = roomOf(g.round); return g.part === 'walks' ? null : { x0: Math.min(R.x0 - 10, p.x - 40), x1: Math.max(R.x1 + 10, p.x + 40), y0: F - (v.w > v.h ? 338 : 420), y1: F + (v.w > v.h ? 24 : 60), wide: 1.9, still: 'both', foot: 0.62, rate: 3 }; },
   draw(c: C2, layer: PieceLayer, host, g) {
     const t = host.t;
     if (layer === 'world') {
