@@ -272,6 +272,9 @@ export interface PieceHurt {
   hold?: boolean;
 }
 
+/** `need` in each of `rounds`; he is in `round` (0 first) and has `read` of its; so many more would be his this very moment: `glows` */
+export interface PageCount { rounds: number; round: number; need: number; read: number; glows: number }
+
 /** one piece running on this stage */
 export interface StagePiece {
   /** (ENG-W6LEAF) the stage's dark is this piece's: its own words teach it, never the zone's fallback ("So dark. Follow the fireflies.") */
@@ -335,6 +338,8 @@ export interface StagePiece {
   dotOut?(): boolean;
   /** the plain words over the stage while its own way of moving is new to him (PieceWords.tsx), or null; nobody's voice. Asked every step (ENG-SWIM) */
   words?(): string | null;
+  /** small windows at the top, one for each thing he is read or given over the level's rounds (PageWindows.tsx; 8-10's nine pages), or null. Asked every step (DIRECT-62) */
+  windows?(): PageCount | null;
   /** nobody says a word now: every card goes, up or waiting (GuideView.hushAll; ENG-SWIM: 8-6, in the air) */
   hushes?(): boolean;
   soundsLike?(): { tune: number; air?: 'wind_only' };
