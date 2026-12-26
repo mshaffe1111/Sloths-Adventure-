@@ -40,7 +40,7 @@ export interface Stand95 { x0: number; x1: number; y: number }
 export function tower95(s: Setting): Tower95 {
   const n = s === 'normal', g = (px: number) => Math.round(n ? px : px * 0.82), style = 'moss_stone' as const;
   const rows: FlipRow[] = [], floors: Floor[] = [], petals: Tower95['petals'] = [], flags: Tower95['flags'] = [], hearts: Tower95['hearts'] = [];
-  const rock = (a: number, b: number, y: number, thin?: number): Stand95 => { const f = { x0: Math.min(a, b), x1: Math.max(a, b), y }; floors.push({ ...f, style, ...(thin ? { thin } : {}) }); return f; };
+  const rock = (a: number, b: number, y: number, thin?: number): Stand95 => { const f = { x0: Math.min(a, b), x1: Math.max(a, b), y }; floors.push({ ...f, style, ...(thin ? { thin } : {}), ...(thin === 24 ? { kit: true as const } /* (a ledge at a turn: the piece draws it) */ : {}) }); return f; };
   const paths: Stand95[][] = [], on = (q: readonly PlateSpot[]): Stand95[] => q.map((p) => ({ x0: p.x - FLIP.w / 2, x1: p.x + FLIP.w / 2, y: p.y }));
   const over = (q: ReadonlyArray<{ x: number; y: number }>, up = 52) => { for (const p of q) petals.push({ x: p.x, floor: p.y - up, n: 1 }); };
   /** so many petals along a floor, from end to end */
