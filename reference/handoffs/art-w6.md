@@ -1,21 +1,35 @@
-# ART-W6: turnover, 12-26, early afternoon ET
+# ART-W6: turnover, Sat 12-26, 4:06 PM ET
 
-Branch `t-art-w6` only. Everything $0. Each picture goes to its level's helper as ONE commit on their newest hash; my branch only carries it.
+**PAUSED by the lead (3:53 PM): no new work until the lead writes "go on". One exception: a picture ENG-W5F (8-5), ENG-W89 (8-9) or DIRECT-62 (8-10) needs because their level is held up.**
+Branch `t-art-w6` only. Everything $0. Each picture goes to its level's helper as ONE commit on their newest hash; my branch only carries it (take the hash, never the carrier).
 
-## 12-26
+## Where the ocelot stands (9-2)
+`50f46e6a5ee7262d12b114d59952dc3fd5650023` on ENG-W5G's 9be0c6b15 (t-eng-w5g). **ENG-W5G has not been told: they are paused too; tell them first when the lead says go on.** Page: `python3 tools/testlink/build.py --toy w92p`. Look first: `reference/art/w9-rise/in-the-level.webp`, `the-ocelot.webp`.
+- Painted and wired (risePaint.ts; the gray page w92 is as it was): their wishes 1 to 4 and most of 9: the ocelot (cross, startled, glad, looking in, in the hole, waving), the crust (thin, solid, too thick with its dent, grown back, teeth, torn rims, stumps), the smoke shapes, the heat (breath and rush), the shaft's back and side walls, the warm floor beside a hole.
+- Checked: tsc, 68 tests, generality, artcheck; `riseplay.mjs` (friend, quick) got out both ways up before one last small change (the rush fades out over an open roof); not played after it. Never looked at: the whole level in paint, the ring he flies off in, the crossed cat stuck in a hole, the mark on the floor, the balcony. Not checked: the draw check (the heat is put together on its own canvas each frame: measure it), Easy, a phone.
+- Still gray, in this order: the chick and the bag nest (7, 8), the last hole's plume (6), balcony, trunk and treetops (11), daylight (5, code may do), the low wall and its gap (10). The lamp waits for DIRECT-59.
+
+## 12-26, handed over
 | Level | Hash | Joined? | Not checked by me |
 |---|---|---|---|
-| 8-5 the way in (wood, hole, rays, arch) | 5949b551d + 2696be446 | yes, in ENG-W5F's 707929fe5 (their own crowns over it); lead: yes | a phone, Easy |
-| 8-2 its own night: the moon comes up, 8-1's star by it, four more each waking | 0a1532f4981c65d0017369fa391122c9fc27affb on t-direct-65 cb8a167ef | lead: yes as it is; DIRECT-65 joins it | a whole play, a phone |
-| lava line in 9-1/9-5 | f56f52bbf (t-eng-w5h), 6897f4fd8 (t-eng-w6leaf) | told both | 9-1 not looked at |
-| 9-4 second paint, on the whole level | abaaea33e7fed44e3cccf3c4af55b6288cda1d80 on t-eng-w9fire 4f0cb362b | told ENG-W9FIRE | drawcheck, Easy, a phone |
-| 8-9's two holes: roots and grass | e2118dda95a4e7bee459e4701b114c13be222f60 on 62711737f | told ENG-W89 | a play, drawcheck, a phone |
-| 9-8 whole in paint (page w98p), window, night | bcf92a10e982150b1de52489e188fb345d695a2e | lead: yes to all of it; told ENG-W5D | drawcheck, Easy, a phone |
-| 9-1's sleepers breathe, eye, teapot, dawn sky | cbbc6e3f4f01c94731abf089445f16db45b46428 on 9ba2df9be | told ENG-W6LEAF | sideways the late thumb is not out in 200 s, with or without my paint; drawcheck, a phone |
-| 9-5 he shakes his head (heroNo.ts) | cb0d8f9182796657f9aaac37fd82a00835e8e4e3 on 3375334c4 | told ENG-W5H, lead to look first | a whole play, drawcheck |
+| 9-1 the pool, the ember, the sleepers, all in one | da01cf536ef612b008784ee617f7e8b3aabb1d43 on 55535c688 | yes, merged by ENG-W6LEAF | a whole play, drawcheck, a phone |
+| 9-5 ledges, lift, the two asleep | e7e8d3c1ca3dbe37fef7ea4100a4e53571ff43f6 on 1fd4f0cbb | told ENG-W5H, no answer yet | Easy, drawcheck, a phone; sideways three lives went in wall 7 (asked them) |
+| 9-5 he shakes his head, no twigs at noon | afd37c2d2e36d96f331a5aa6a244c5fa85909bdf | yes (f3fa7ccf8) | drawcheck, a phone |
+| 9-7 he sits on a chair (heroSits.ts) | 3a5dcfda6746eef6d74dbbd05da9c08bae2b61b7 on 88b738d75 | told ENG-STEPFOOT, no answer yet | him climbing down to it by himself, drawcheck, a phone |
+| 8-9 the deep hole's root and line, the two pits | 3006e535a8531076219538c306c6505623e8a75f on f40126643 | yes (ENG-W89 kept their own cure for the line) | a play, a phone |
+| 9-8 whole in paint | bcf92a10e982150b1de52489e188fb345d695a2e | yes (89c7838ec) | drawcheck, Easy, a phone |
+| 9-4 second paint | abaaea33e7fed44e3cccf3c4af55b6288cda1d80 | yes (959360f3a; take that as base) | |
+| 8-2 its own night | 0a1532f4981c65d0017369fa391122c9fc27affb | yes (56ea09fc7) | |
+| 8-5 the way in | 5949b551d + 2696be446 | yes (707929fe5) | |
+8-10's lids are DIRECT-62's own; my strip (reference/art/w8-lids) was never wired.
 
-9-8 is joined (89c7838ec, ENG-W5D changed `Sewing` in threadPaint.ts: take the file from there). 8-2 is joined (56ea09fc7).
-**Next:** the lead's answer. Left: 9-1's stump with its ember and chips; 9-5's hanging twigs at noon (ask ENG-W5H); 8-9's littlest on his back and the long log, if the longer wood holds; 9-6 when the lead says so; 9-1's "straight line with brown streaks behind the pool, upright" (READ-1; not found, still asked for).
+## After "go on", in this order
+1. **9-2**, as above.
+2. **9-1, the line with brown streaks:** FOUND by ENG-W6LEAF, mine to cure. Upright, on the LAST FLIGHT, the backdrop's painted ground ends in a straight edge about 40 px over the pool's rim, brown streaks under it (x 15,150 to 15,700 in 9ba2df9be, his feet 150 to 500 px over the pool). Still: t-read-1 8763090b8, reference/qa-reports/READ-1/cold-9-1-painted-9ba2df9be/4-teapot-streaks-and-shadow.jpg. In 8-9 the same fault was cured in the picture: the near strip melts into its own last row (reference/art/w8-pit/across.py, last line).
+3. **9-7's own hour:** the list comes from ENG-STEPFOOT once DIRECT-54's read is through.
+4. **9-3's stick insect:** knees, and feet that hold on to the leaves above, so nobody takes it for a plank on ropes (ENG-W9FIRE, pictures 93-5 to 93-8).
+5. **2-10's crocodile (DIRECT-64):** not out of a slice of him, but painted new it can be done at $0 (reference/art/w2-ferry/ferry-trial.webp, a first try, too much like a wall). Only after 2-10 is said yes to in gray.
+6. 8-9's littlest on his back, if asked; 9-6 when the lead says so.
 
 ---
 (12-25)
@@ -44,4 +58,6 @@ Branch `t-art-w6` only. Everything $0. Each picture goes to its level's helper a
 - `reference/art/looks/`: `join.sh` (a commit on somebody's hash without a checkout; it refuses if they changed a file under me), `carry.sh`, and the scripts that take the stills. They name this session's scratch folder: change S at the top.
 - A sky's strips changed or new: `node tools/perf/stripink.mjs`. After a new sheet layout, the table AT in its .ts is written anew from the maker's .json, and the .webp copied in: forget one and the picture is scrambled.
 - A long comment put into a one-line function eats the rest of the line (the wicks were gone for an hour).
+- `mrg.sh` makes a merge commit of their hash and mine. Never `| tee /dev/stderr` in a command here: it empties what was printed before (a check's result was lost twice).
+- Between jobs call ReadNotifications, and before every new picture too: the pause of 3:53 PM was read 11 minutes late.
 - Paint must be told apart without color: put one still in plain gray beside the others.
