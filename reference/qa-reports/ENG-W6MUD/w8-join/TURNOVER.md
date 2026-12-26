@@ -4,7 +4,7 @@
 ## What is in it, and what each still owes
 | | In the tree | Owes |
 |---|---|---|
-| 8-1 | ENG-W5T 9f693773bee09138e011c1c4267af12c073e464c | their own full checks still run; its rule "a fall must end" (levels.test.ts, by directLevel81.test.ts) waits for the lead's yes; not played by me yet |
+| 8-1 | ENG-W5T 9f693773bee09138e011c1c4267af12c073e464c | ENG-W5T on 9f693773b: draw check, clipcheck, build, chunkcheck pass; 570 of 1,330 test files run, the rest still going; its rule "a fall must end" (levels.test.ts, by directLevel81.test.ts) waits for the lead's yes; not played by me yet |
 | 8-6 | ENG-SWIM ede38f0639c3f603c3b6b64caaa5b75aa7f88090 | their next hash (READ-1's finds, the Monarch's one outline in five places); a hand of its own for the two minutes; **red:** "last flag too far from goal" |
 | 8-7 | ENG-W6HERD 52ad021b09abda648a44cd16cd73347e59081f98 | nothing. Played by touch to its card both ways up, three stars; 126 s Normal, 134 s Easy; draw check passed one hash earlier (40e696362) |
 | 8-8 | ENG-W6LIGHTS 2a8314d9fd5df668da8bca677306b2c3d8d9ddcf | nothing. 137 s Normal, 130 s Easy; draw check PASS |
@@ -16,7 +16,8 @@ Also in it: `direct/world8.ts`, the map's own words and pictures, no best time o
 1. `wayside.test.ts`, "plants and payoffs": the bow on the net goes from 8-8 to 8-5. Red on purpose until 8-5 is laid; the lead: cure it no other way.
 2. `levels.test.ts`, "every level has a flag": 8-6, "last flag too far from goal". ENG-SWIM knows.
 3. `climbTime.test.ts`: "old climbs: 6", it asks for 7. Proven: the seven were 8-7, 9-2, 9-7, 10-2, 10-4, 10-5, 10-8, and 8-7 is laid by hand now. The number wants the lead's word (it went down the same way with World 7).
-4. `dotLines.test.ts` (reported by ENG-W5E, 6:57 PM, not run by me): 8-1's aside "I'm not running. This is walking, with a reason." has no approved line in `dotLines.ts`. ENG-W5T has been told.
+4. `dotLines.test.ts`: 8-1's aside had no approved line. **Cured by ENG-W5T in 2619cac49918a71791a267a2e42e0fdca59b5576, NOT yet in the tree: join it first thing** (two files since 9f693773b: one row in `dotLinesData.ts`, their note).
+5. `wayside.test.ts`, "every world has lines, in the right places": it allows a line on stages 2 to 9 only, and 8-1's stands on a first stage. ENG-W5T asks the lead.
 
 ## CHECKED and NOT
 - CHECKED on the tree before 8-1 (cccee92f4): the lock, all 100 stages, only 8-6, 8-7 and 8-8 moved; the draw check on those three, both ways up; build, chunkcheck.
