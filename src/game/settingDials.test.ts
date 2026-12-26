@@ -161,7 +161,8 @@ test("R-165.258: 8-5 lays its tayra on Easy as on Normal, built as a phone build
   assert.deepEqual(kinds(e), kinds(n), '8-5 Easy keeps every kind Normal lays');
   assert.deepEqual(plan(e), plan(n), "and lays Normal's plan");
 });
-for (const id of ['8-5', rolledSample('8-1', '8-6', '8-2'), rolledSample('8-9', '8-8'), ...rolledOf(['8-3'])]) {
+// (every stage of World 8 the generator still makes: 8-5 and 8-9 in 0.10.28)
+for (const id of [rolledSample('8-5', '8-9'), ...rolledOf(['8-1', '8-2', '8-3', '8-6', '8-8', '8-9'])]) {
   test(`R-165.258: ${id} Easy lays Normal's plan and only Normal's kinds of animal, whatever the caller's dials (layouts 1-2)`, () => {
     const c = cfgOf(id);
     for (const v of [1, 2]) for (const dials of ['easy', 'normal'] as const) {
