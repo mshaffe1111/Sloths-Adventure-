@@ -174,28 +174,32 @@ export class Sleepwalk {
   /** that way the bough ends in the air */
   private endless(d: { y: number; dir: 1 | -1 }): boolean { return !!this.row.ends?.some((e) => Math.abs(e.y - d.y) < 20 && e.dir === d.dir); }
   /** he has come to stand there, further on than they are (not on his way by to a gap: they walked off it lap after lap, while he hung elsewhere on that floor) */
-  private stands(d: { x: number; y: number; dir: 1 | -1 }, him: Him, far = 24): boolean { return !this.hangs && him.grounded && Math.abs(him.vx) < WALK.still && Math.abs(him.y - d.y) < 40 && (him.x - d.x) * d.dir >= far && !this.row.ladders?.some((l) => l.from === -d.dir && !l.over && Math.abs(l.y0 - d.y) < 20 && (him.x - l.x) * d.dir < 12); }
+  private stands(d: { x: number; y: number; dir: 1 | -1 }, him: Him, far = 24): boolean { return !this.hangs && him.grounded && Math.abs(him.vx) < WALK.still && Math.abs(him.y - d.y) < 40 && this.past(d, him, far); }
+  /** he is further on than who stands at `d`, and than the pegs they find on the way back */
+  private past(d: { x: number; y: number; dir: 1 | -1 }, him: Him, far = 24): boolean { return (him.x - d.x) * d.dir >= far && !this.row.ladders?.some((l) => l.from === -d.dir && !l.over && Math.abs(l.y0 - d.y) < 20 && (him.x - l.x) * d.dir < 12); }
+  /** it is over its gap, and goes to (or sits at) a bough's end behind that gap */
+  private outward(w: Walker): boolean { return (w.how === 'walks' || w.how === 'sits') && w.den >= 0 && w.slot === undefined && !w.turn && w.across >= w.rung && this.endless(w) && this.ahead(w) < 0; }
   /** the openings that want a wall, till he stands in one: somebody is on its way there, or asleep over it on the pegs, and has not been turned there yet */
   openings(him: Him): Array<{ x: number; y: number; dir: 1 | -1 }> {
-    return (this.row.ends ?? []).filter((e) => !(this.stands({ x: e.x - 60 * e.dir, y: e.y, dir: e.dir }, him, 4)) && this.walkers.some((w) => w.den >= 0 && w.slot === undefined && w.how !== 'home' && (w.how === 'climbs' ? w.nap && Math.abs(this.row.ladders![w.ladder].y1 - e.y) < 20 && this.heads(w) === e.dir && this.ahead({ x: this.row.ladders![w.ladder].x, y: e.y, dir: e.dir }) < 0 : Math.abs(w.y - e.y) < 40 && Math.abs(w.back.y - e.y) < 20 && w.back.dir === e.dir && w.across < w.rung && this.ahead(w.back) < 0)));
+    return (this.row.ends ?? []).filter((e) => !(this.stands({ x: e.x - 60 * e.dir, y: e.y, dir: e.dir }, him, 4)) && this.walkers.some((w) => (this.outward(w) && w.dir === e.dir && Math.abs(w.y - e.y) < 20) || (w.den >= 0 && w.slot === undefined && w.how !== 'home' && (w.how === 'climbs' ? w.nap && Math.abs(this.row.ladders![w.ladder].y1 - e.y) < 20 && this.heads(w) === e.dir && this.ahead({ x: this.row.ladders![w.ladder].x, y: e.y, dir: e.dir }) < 0 : Math.abs(w.y - e.y) < 40 && Math.abs(w.back.y - e.y) < 20 && w.back.dir === e.dir && w.across < w.rung && this.ahead(w.back) < 0))));
   }
-  /** he is there already */
-  at(q: { gap: number; x: number; y: number }, him: Him): boolean { return q.gap >= 0 ? this.hangs?.gap === q.gap : Math.abs(him.y - q.y) < 20 && Math.abs(him.x - q.x) < 90; }
+  /** he is there already (at a bough's end: past the first of them; in their middle he is no wall, and they sleep on: READ-2, 12-25) */
+  at(q: { gap: number; x: number; y: number; first?: { x: number; y: number; dir: 1 | -1 } }, him: Him): boolean { return q.gap >= 0 ? this.hangs?.gap === q.gap : Math.abs(him.y - q.y) < 20 && (q.first ? this.past(q.first, him) : Math.abs(him.x - q.x) < 90); }
   /** whom he is told to turn (which row) */ team = -1;
   /** where he is needed next: the gap (or the bough's end) before the bunch lowest down, and of two on one floor the nearer. `waits`: it stands still till he comes. Null: nobody asks for him */
-  want(him: Him): { gap: number; x: number; y: number; who: Walker; waits: boolean } | null {
-    const out: Array<{ gap: number; x: number; y: number; who: Walker; waits: boolean }> = [];
+  want(him: Him): { gap: number; x: number; y: number; who: Walker; waits: boolean; /** at a bough's end: where the first of them is, and its way */ first?: { x: number; y: number; dir: 1 | -1 } } | null {
+    const out: Array<NonNullable<ReturnType<Sleepwalk['want']>>> = [];
     // (they have met, and both rows face the gap still: he is shown one row, the one that was nearer when they lay down, and always that one)
     const rows = this.walkers.filter((w) => this.inRow(w) && w.nap); if (this.met >= 1 && rows.length === 2 && !this.isDoor(rows[0].y) && rows.every((w) => w.dir === w.back.dir)) { if (!rows.some((w) => w.den === this.team)) this.team = rows.sort((a, b) => Math.abs(a.x - him.x) - Math.abs(b.x - him.x))[0].den; const w = rows.find((q) => q.den === this.team)!; return { gap: -1, x: w.x + w.dir * 20, y: w.y, who: w, waits: true }; }
     // (Dot at the edge of her gap)
     const e = this.eighth; if (e && e.how === 'walks' && e.across < e.rung) { const k = this.ahead({ x: e.x, y: e.y, dir: e.dir }), g = this.row.gaps[k]; if (g) return { gap: k, x: (g.x0 + g.x1) / 2, y: g.y, who: e, waits: !!e.teeters }; }
     for (const w of this.walkers) {
       if (w.den < 0) continue; const own = this.walkers.filter((m) => m.den === w.den && m !== w), behind = own.some((m) => m.how !== 'home' && m.how !== 'climbs' && m.rung <= w.rung);
-      const first = w.how === 'climbs' && !behind && !own.some((m) => m.how === 'climbs' && m.ladder === w.ladder && m.y < w.y) && !own.some((m) => m.rung > w.rung), held = (w.how === 'floats' && w.t > WALK.rest + WALK.back) || (w.how === 'sits' && this.foremost(w)), door = w.how === 'in' && !!w.nap;
-      if (!first && !held && !door) continue;
-      const from = first ? { x: w.x, y: this.row.ladders![w.ladder].y1, dir: this.heads(w) } : w.how === 'sits' ? w : w.back, gap = this.ahead(from), g = this.row.gaps[gap], end = this.row.ends?.find((e) => Math.abs(e.y - from.y) < 20 && e.dir === from.dir);
+      const first = w.how === 'climbs' && !behind && !own.some((m) => m.how === 'climbs' && m.ladder === w.ladder && m.y < w.y) && !own.some((m) => m.rung > w.rung), held = (w.how === 'floats' && w.t > WALK.rest + WALK.back) || (w.how === 'sits' && this.foremost(w)), door = w.how === 'in' && !!w.nap, /* (not asked for yet, but nowhere else either: the next thing is there) */ goes = w.how === 'walks' && this.outward(w);
+      if (!first && !held && !door && !goes) continue;
+      const from = first ? { x: w.x, y: this.row.ladders![w.ladder].y1, dir: this.heads(w) } : w.how === 'sits' || goes ? w : w.back, gap = this.ahead(from), g = this.row.gaps[gap], end = this.row.ends?.find((e) => Math.abs(e.y - from.y) < 20 && e.dir === from.dir);
       if (!g && !end) continue; // (nobody needs him there)
-      out.push({ gap, x: g ? (g.x0 + g.x1) / 2 : end ? end.x - 30 * end.dir : from.x, y: from.y, who: w, waits: held || door || (first && !!w.nap) });
+      out.push({ gap, x: g ? (g.x0 + g.x1) / 2 : end ? end.x - 30 * end.dir : from.x, y: from.y, who: w, waits: held || door || (first && !!w.nap), ...(!g && end ? { first: { x: from.x, y: from.y, dir: from.dir } } : {}) });
     }
     // (one thing at a time: on one floor the opening that wants a wall comes before the gap)
     return out.sort((a, b) => (Math.abs(a.y - b.y) > 20 ? b.y - a.y : +(b.gap < 0) - +(a.gap < 0) || Math.abs(a.x - him.x) - Math.abs(b.x - him.x)))[0] ?? null;

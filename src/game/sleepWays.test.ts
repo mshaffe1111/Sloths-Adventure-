@@ -107,6 +107,41 @@ for (const side of [-1, 1] as const) test(`the last floor but one, ${side < 0 ? 
   const own = r.walkers.filter((w) => w.den === (side < 0 ? 0 : 1)), k = r.walkers.indexOf(own[0]); r.walkers.forEach((w) => { if (!own.includes(w)) Object.assign(w, { how: 'home', t: 9, x: row.nest.x, y: row.nest.y }); }); own.forEach((w, i) => Object.assign(w, { how: 'walks', slot: undefined, x: row.nest.x - side * i * 18, y, dir: side, t: 0, back: { x: row.nest.x, y, dir: side } })); assert.ok(k >= 0 && up >= 0);
   // (he hangs on: they come over him, find their pegs only on the way back, and sit down at the end)
   r.take(gap, hang); for (let t = 0; t < 20; t += DT) r.step(DT, hang); assert.equal(falls(), 0); assert.ok(own.every((w) => w.how === 'sits' && (w.x - g.x0) * side > 0), own.map((w) => w.how).join()); assert.ok(r.want(hang), 'and he is told');
-  // (he goes and stands there: they get up, he turns them, and up they go)
+  // (he comes down in their middle: he is no wall there, they sleep on, and he is told where to stand; it is lit, too. READ-2 stood there 20 s without a word)
+  const line = own.map((w) => w.x).sort((a, b) => (a - b) * side), mid: Him = { x: (line[0] + line.at(-1)!) / 2, y, vx: 0, vy: 0, grounded: true }; r.leave(); for (let t = 0; t < 6; t += DT) r.step(DT, mid); assert.ok(own.every((w) => w.how === 'sits')); const ask = r.want(mid)!; assert.ok(ask.gap < 0 && (ask.x - line.at(-1)!) * side > 0); assert.ok(!r.at(ask, mid)); assert.ok(r.idle > 4); assert.ok(r.openings(mid).some((e) => e.x === end.x && e.y === y));
+  // (he goes past them and stands there: they get up, he turns them, and up they go)
   r.leave(); const him: Him = { x: end.x - 16 * side, y, vx: 0, vy: 0, grounded: true }; for (let t = 0; t < 12; t += DT) r.step(DT, him); assert.equal(falls(), 0); assert.ok(own.every((w) => w.how === 'climbs' && w.ladder === up), own.map((w) => `${w.how} ${Math.round(w.x)}`).join());
+});
+test('the last floor but one: while one bunch is still on its way to the bough\'s end nobody sends him to the other gap, though the others wait there (READ-2: the wrong board for half a second)', () => {
+  const row = rowOf('level'), y = TREE.foot - TREE.storey * 6, r = new Sleepwalk(row), g = row.gaps.filter((q) => q.y === y).sort((a, b) => a.x0 - b.x0)[0], gap = row.gaps.indexOf(g), hang: Him = { x: (g.x0 + g.x1) / 2, y: y + 6, vx: 0, vy: 90, grounded: false }, lad = row.ladders!.findIndex((l) => l.y1 === y && l.dir === 1 || l.y1 === y && l.from === 1);
+  r.walkers.forEach((w, i) => { if (w.den === 0) Object.assign(w, { how: 'walks', slot: undefined, x: 660 - i * 18, y, dir: -1, t: 0, back: { x: 665, y, dir: -1 } }); else Object.assign(w, { how: 'climbs', slot: undefined, ladder: lad, rung: 5, across: 5, side: -1, nap: true, x: 690, y: y + 20 * (i - 2), dir: 1 }); });
+  const own = r.walkers.filter((w) => w.den === 0); r.take(gap, hang); let seen = 0;
+  for (let t = 0; t < 20 && !own.every((w) => w.how === 'sits'); t += DT) { r.step(DT, hang); if (own.every((w) => w.x < g.x0) && own.some((w) => w.how === 'walks')) { seen++; const q = r.want(hang); assert.ok(q && q.gap < 0 && q.x < g.x0, `asked for at ${q?.x}`); assert.ok(r.idle < 0.2); } } assert.ok(seen > 5, `${seen}`);
+});
+/** every pile he may come down in, on every floor of the level: they sit at a bough's end (the two walls, both ends of the last floor but one), so many of them; or two rows at the meeting face the gap */
+const PILES = (() => { const row = rowOf('level'); return row.ends!.filter((e) => row.boxes.some((b) => b.y === e.y && (b.x0 === e.x || b.x1 === e.x) && b.y > row.nest.y)).flatMap((e) => [1, 2, 3, 4].map((n) => ({ e, n }))); })();
+test('there are such piles on three floors, and one floor has two', () => { assert.deepEqual([...new Set(PILES.map(({ e }) => `${e.y} ${e.dir}`))].length, 4); });
+for (const { e, n } of PILES) test(`at the bough's end ${e.dir < 0 ? 'left' : 'right'} on y ${e.y}, ${n} of them: wherever in the pile he stops, they get up, or he is told`, () => {
+  const row = rowOf('level'); for (let off = 12; off < 230; off += 6) {
+    const r = new Sleepwalk(row), who = r.walkers.filter((w) => w.den === (n > 3 ? 1 : 0)).slice(0, n), rung = 9; r.walkers.forEach((w) => { if (!who.includes(w)) Object.assign(w, { how: 'home', t: 9, x: row.nest.x, y: row.nest.y }); });
+    who.forEach((w, i) => { const x = e.x - e.dir * (62 + 22 * i); Object.assign(w, { how: 'sits', slot: undefined, x, y: e.y, dir: e.dir, t: 1, rung, across: rung, seat: x, from: { x, y: e.y }, back: { x: e.x - e.dir * 180, y: e.y, dir: e.dir } }); });
+    const him: Him = { x: e.x - e.dir * off, y: e.y, vx: 0, vy: 0, grounded: true }; let moved = false; for (let t = 0; t < 7 && !moved; t += DT) { r.step(DT, him); moved = who.some((w) => w.how !== 'sits'); }
+    const q = r.want(him); assert.ok(moved || (r.idle > 4 && q && q.gap < 0 && !r.at(q, him) && (q.x - him.x) * e.dir > -40), `${off} px from the end: ${who.map((w) => `${w.how} ${Math.round(w.x)}`).join()}, told after ${r.idle.toFixed(1)} s, ${q && r.at(q, him)}`);
+  }
+});
+test('the meeting, once they have met: wherever by either row he stops, they answer, or he is told', () => {
+  const row = rowOf('level'), y = row.meets![0], g = row.gaps.find((q) => q.y === y)!, floors = row.boxes.filter((b) => b.y === y); let told = 0, stirred = 0;
+  for (let x = Math.min(...floors.map((b) => b.x0)) + 16; x < Math.max(...floors.map((b) => b.x1)) - 16; x += 6) { if (x > g.x0 - 6 && x < g.x1 + 6) continue;
+    const r = new Sleepwalk(row); r.crossed.fill(3); r.met = 1; r.walkers.forEach((w) => { const d = w.den ? -1 : 1, i = r.walkers.filter((m) => m.den === w.den).indexOf(w), X = (d > 0 ? g.x0 : g.x1) - d * (64 + 22 * i); Object.assign(w, { how: 'in', slot: i, x: X, y, dir: d, t: 2, rung: 3, across: 2, nap: i === 0, back: { x: X, y, dir: d } }); });
+    const him: Him = { x, y, vx: 0, vy: 0, grounded: true }; let up = false; for (let t = 0; t < 8 && !up; t += DT) { r.step(DT, him); up = r.stirs.length > 0 || r.piles.length > 0 || r.walkers.some((w) => w.how !== 'in'); }
+    const q = r.want(him); if (up) stirred++; else { told++; assert.ok(r.idle > 4 && q && !r.at(q, him), `at ${x}: told after ${r.idle.toFixed(1)} s, there ${q && r.at(q, him)}, ${q?.x}`); }
+  } assert.ok(stirred > 3, `${stirred} ${told}`);
+});
+for (const side of [-1, 1] as const) test(`the last floor but one, ${side < 0 ? 'left' : 'right'}: he need not wait till they sit. As soon as the last of them is off his tummy he may hop over them, and they walk into him`, () => {
+  const row = rowOf('level'), y = TREE.foot - TREE.storey * 6, r = new Sleepwalk(row), g = row.gaps.filter((q) => q.y === y).sort((a, b) => (a.x0 - b.x0) * -side)[0], end = row.ends!.find((e) => e.y === y && e.dir === side)!, gap = row.gaps.indexOf(g), hang: Him = { x: (g.x0 + g.x1) / 2, y: y + 6, vx: 0, vy: 90, grounded: false }, own = r.walkers.filter((w) => w.den === (side < 0 ? 0 : 1));
+  r.walkers.forEach((w) => { if (!own.includes(w)) Object.assign(w, { how: 'home', t: 9, x: row.nest.x, y: row.nest.y }); }); own.forEach((w, i) => Object.assign(w, { how: 'walks', slot: undefined, x: row.nest.x - side * i * 18, y, dir: side, t: 0, back: { x: row.nest.x, y, dir: side } }));
+  r.take(gap, hang); let t = 0; const edge = side < 0 ? g.x0 : g.x1; for (; t < 12 && !own.every((w) => (w.x - edge) * side > 4); t += DT) r.step(DT, hang); assert.ok(own.some((w) => w.how === 'walks'), 'they are on their way still'); const over = t;
+  // (a leap of 0.5 s, past them)
+  r.leave(); for (let k = 0; k < 15; k++) r.step(DT, { x: hang.x + (end.x - 16 * side - hang.x) * (k / 15), y: y - 70, vx: 300 * side, vy: 0, grounded: false }); const him: Him = { x: end.x - 16 * side, y, vx: 0, vy: 0, grounded: true };
+  for (t = 0; t < 12 && !own.every((w) => w.how === 'climbs'); t += DT) r.step(DT, him); assert.ok(own.every((w) => w.how === 'climbs'), own.map((w) => w.how).join()); assert.equal(r.log.filter((q) => q.what === 'falls').length, 0); assert.ok(over < 3 && t < 6, `${over} ${t}`);
 });
