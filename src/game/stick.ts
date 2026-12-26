@@ -120,9 +120,21 @@ export class GlassWatch {
  * takes one from (none: he has one from the start), the big ones who lie on their backs (`bellies`: the belly's middle and the ground under it; it throws him highest, stick or feet, and burns nothing),
  * the basin at the end (its middle, its water's top), and one look ahead (`look`): once, as he takes a stick on foot between x0 and x1, the picture goes to `to` and comes back
  */
-export interface StickRow { soft: readonly Strip[]; stands?: ReadonlyArray<{ x: number; y: number }>; bellies?: readonly BellyRow[]; basin?: { x: number; y: number }; look?: { x0: number; x1: number; to: readonly [number, number] } }
+export interface StickRow { soft: readonly Strip[]; stands?: ReadonlyArray<{ x: number; y: number }>; bellies?: readonly BellyRow[]; basin?: { x: number; y: number }; look?: { x0: number; x1: number; to: readonly [number, number] }; roofs?: readonly Strip[] }
 /** `size`: a cub, this share of a big one: a small bounce, whatever he fell */
-export interface BellyRow { x: number; y: number; size?: number }
+export interface BellyRow {
+  x: number; y: number; size?: number;
+  /** he sleeps and breathes: a breath in and out takes `s`; `at`: so far on as the level starts (s). Full he throws far, empty he only gives a little */ breath?: { s: number; at: number };
+  /** he is only here if the one of this place in the list was given shade (he finds the cub again that he helped) */ helped?: number;
+}
+/** a low roof over the way: its underside at `y` from x0 to x1. On a whole stick he sits too high for it: he knocks his head and is thrown back; on a worn one he goes under */
+export const HEAD = 78;
+/** how full a breathing one is now, 0 to 1: he fills slowly, holds, and lets it go */
+export const FULL = { in: 0.42, holds: 0.26, out: 0.18, /** from here he throws */ throws: 0.6, /** his belly's height, empty and full, as a share */ low: 0.62, high: 1.16 } as const;
+export function airOf(b: { s: number; at: number }, t: number): number {
+  const u = ((((t + b.at) / b.s) % 1) + 1) % 1, soft = (q: number) => q * q * (3 - 2 * q);
+  return u < FULL.in ? soft(u / FULL.in) : u < FULL.in + FULL.holds ? 1 : u < FULL.in + FULL.holds + FULL.out ? 1 - soft((u - FULL.in - FULL.holds) / FULL.out) : 0;
+}
 export interface Strip { x0: number; x1: number; y: number }
 export const BELLY = { w: 118, h: 46, /** all of him, head to hind paws, carries (px): off the belly it is only a small bounce, this high */ body: 224, small: 130, /** he goes up this far (px) at the least, this share of a longer fall, and never further than */ rise: 300, gives: 0.84, most: 640 } as const;
 /** how high a belly throws who fell `fall` px onto it: the long fall gives the long bounce */
@@ -166,4 +178,4 @@ export function bodyOf(q: BellyRow, hot: readonly Strip[]): { x: number; width: 
 }
 /** `spares`: ledges that are not there yet, for the crowns */
 export interface StickLaid extends StickRow { spares: readonly number[]; /** the bellies' own ledges, in their order */ bellyIds: readonly number[] }
-export const STICK_SPARES = 10;
+export const STICK_SPARES = 16;

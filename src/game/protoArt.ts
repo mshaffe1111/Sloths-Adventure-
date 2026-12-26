@@ -2356,6 +2356,8 @@ export function pitsOf(banks: readonly Platform[], cs: ReturnType<typeof groundC
   // (a low pier standing in an open drop is no pit's floor: the shade, laid from lip to lip down to the pier's top, hung over the open air
   // beside it as a grey band with a dead level foot, 5-4 x 6900; the drop's own mist is its depth, w5GapMist.ts)
   if (GAPS_MENDED.has(kitWorld) || skyHour()) for (const [k, o] of pits) if (openBeside(o) || o.pieces.some((q) => q.lit)) pits.delete(k);
+  // (World 9: a floor laid `lit` is a step down in the sun, no pit: the shade stood over it as a gray box with a level top; ENG-W6LEAF)
+  if (kitWorld === 9) for (const [k, o] of pits) if (o.pieces.some((q) => q.lit)) pits.delete(k);
   return pits;
 }
 /**
