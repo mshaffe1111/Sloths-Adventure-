@@ -10,7 +10,9 @@ Everything before, with every hash and ruling: `reference/archive/status/2026-12
 2. **0.10.28, tonight:** whichever of 8-1 (ENG-W5T), 8-2 (DIRECT-65), 8-4 (DIRECT-68), 8-6 (ENG-SWIM) are green; READ-2 reads.
 3. **World 8 closed:** 8-3 (ENG-W5E), 8-5 (ENG-W5F + ART-W6), 8-9 (ENG-W6BASKET), 8-10 (DIRECT-62).
 4. **World 9 into full levels:** 9-1 ENG-W6LEAF, 9-2 ENG-W5G, 9-4 and 9-3 ENG-W9FIRE, 9-5 ENG-W5H, 9-7 ENG-STEPFOOT, 9-8 ENG-W5D; SCOUT-W7 reads. Word from each at 4:00 PM. 9-6 (ENG-W7DIG) not started.
-5. The lead's pages for him: 8-7, 8-4, 8-3, gray 9-8.
+5. The lead's pages for him: 8-7 DONE 1:15 PM; 8-4, 8-3 and gray 9-8 wait for hashes with main in them (asked).
+RULED TODAY: 8-7's start, a bough that holds him passes safeStart only if the engine shows 8 s of running either way and a hop off its end cost nothing (a rule, no level named, two planted reds). The net with the bow: old 8-9 for 0.10.27, then the new 8-5. Flowers by a second layout: ENG-W5E e058421e7ccfb09605c01ce8f478ee0b13e6325c. W8_MAP: only rows 7 and 8 in 0.10.27; the shrine's new last line stays out of it (every world: the lead looks first). 8-9: the moth's back, the whisper, quiet feet: YES. 9-1's four, 9-2's ten lines (no hearts): YES. 9-5 Normal: a heart at the head of each road.
+REL-52 starts the CI run on t-eng-w6mud-27 ONLY on the lead's word, after the lead has played the head.
 
 ## MATT'S WORDS THAT STEER
 - 12-25, 5:21 PM: "Going to have an early day. Lets stop at 615p". Every lane pushed its work, wrote a turnover note and stopped. No lane look is set. Start again on his word.
@@ -34,7 +36,7 @@ Not seen by anyone yet: the APK or the live site on a real phone. Test link: slu
 | 8-4 | painted 43a267944 | 7aea96a2-c4be-45d1-b2ba-8ac8e528aa0d, 1798228837-06a1 |
 | 8-5 | painted b189b0fa9a6956e7bce8d8e83465f5d70dee1fec (folder w85w), NEW 5:52 PM | dde480d6-950a-4536-920b-eceb00d92473, 1798239160-77ed |
 | 8-6 | painted f5aa51f64 | 0a7b3e10-8e06-4d6f-ae70-0913ce227640, 1798223780-edd9 |
-| 8-7 | painted 52ad021b0 | 510441b0-99a7-431a-accd-4f0ee854a6c5, 1798233729-edb2 |
+| 8-7 | painted 0d2bd2ee7b2d34b8c5b58490732e2ed424e6924d (folder w87y), 1:15 PM; played home by touch both ways up (CHECKED) | 510441b0-99a7-431a-accd-4f0ee854a6c5, 1798308893-52f9 |
 | 8-8 | painted ec73ff8bc | b1e0f31e-fa57-49fb-829c-d196d6f64542, 1798231829-3c31 |
 | 8-9 | painted 54abd2465 | 6fe66560-6729-4a62-afcb-30f5a54488fe, 1798237534-5525 |
 | 8-10 | painted 780c71617 | c3eba8a1-0425-4b57-8134-eba33e359a82, 1798236532-ae48 |
@@ -49,7 +51,7 @@ Only 7-10 is made new. STILL OLD punch fights from October, live and winnable: 1
 2. DIRECT-68's find: `partSheet.ts` cut a part out of its picture before the picture was in and kept the blank for the whole stage. World 7's stone pieces use the same file: LOOK WHETHER THE LIVE GAME HAS IT, cure in the next release. New rule for builders: a level is looked at in the game itself, not only on its toy page.
 3. 8-3: the thumb that flicks quite at random is lost at monkey 20 again and again (CHECKED: 9 and 6 times in 150 s; before the cure 8 and 9). CURE IN (REPORTED 6:20 PM): 4f20c38256686d735eceeb2fdd95bc17b9a2a775, 109e2b66f plus one commit, `--toy w83p`: build, play by touch with a random thumb both ways up, then his page.
 4. 8-5's opening is not good enough (CHECKED, told Matt): upright a black empty sky over a straight strip of leaves, the lamp's light a hard triangle with plain white dots. ENG-W5F with ART-W6.
-4a. 8-7's page: 0d2bd2ee7b2d34b8c5b58490732e2ed424e6924d `--toy w87p`: the first vine hangs in front of the bough (on his page now he slides down through the wood; stills CHECKED by the lead), main's release merged in. Build, play, his page; then the suite, clipcheck, drawcheck, paintcheck. The cure alone, 6f151c86bbeebecd6d497e321ff54ab06609a04d, is with ENG-W6MUD. 8-8's newest hash 554c8307c7e56997f2bd800935abaa04d2f9aa6d (ENG-W6LIGHTS, REPORTED 7:24 PM: plays as 2a8314d9f, only tests changed). The common tree 4eae0f652 is still RED for 8-1 and 8-6 (pace and timing not readable, three of 8-1's climbs hang on air, 8-6's last flag, petals, story lines, settingDials); ENG-W6MUD has the list. RULED: climbTime, platformPlan and stageQuality ask for a least number of GENERATED stages; no number is lowered now. THE WAY (from ENG-W5E, 10:31 PM): the numbers stay and the test reads more, a second layout of each stage still made by the computer. ENG-W5E does it for stageQuality's flowers (150 and 3% stay); ENG-W6MUD tries the same for climbTime and platformPlan.
+4a. The cure alone, 6f151c86bbeebecd6d497e321ff54ab06609a04d, is with ENG-W6MUD. 8-8's newest hash 554c8307c7e56997f2bd800935abaa04d2f9aa6d (ENG-W6LIGHTS, REPORTED 7:24 PM: plays as 2a8314d9f, only tests changed). The common tree 4eae0f652 is still RED for 8-1 and 8-6 (pace and timing not readable, three of 8-1's climbs hang on air, 8-6's last flag, petals, story lines, settingDials); ENG-W6MUD has the list. RULED: climbTime, platformPlan and stageQuality ask for a least number of GENERATED stages; no number is lowered now. THE WAY (from ENG-W5E, 10:31 PM): the numbers stay and the test reads more, a second layout of each stage still made by the computer. ENG-W5E does it for stageQuality's flowers (150 and 3% stay); ENG-W6MUD tries the same for climbTime and platformPlan.
 4b. 8-4's page: 033f0b84afff42de9fe85edb17c6630536f07ec5 `--toy w84level`, its six test parts green (REPORTED 6:47 PM): build, play, his page. 8-5's page hash passed its 8,372 tests (REPORTED 6:43 PM); ask him if the lights are too easy. 8-2: about 670 test files never run on its branch, so its join comes after that run.
 5. SCOUT-W7 cold: 9-2, 9-6, 9-1, then 9-4 and 9-8's three changes. Pages for 9-8, 9-1, 9-4 after that.
 
