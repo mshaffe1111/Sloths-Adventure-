@@ -1,23 +1,60 @@
 # 8-6 "Glide by Moonlight", the whole toy (ENG-SWIM, 12-24, 5:36 PM ET)
 
-On Matt's phone: the fifth hash, 7:16 PM, code `2a9d450144951fb69a2edbb18e5c0d0ad9dd1605` on t-eng-swim. The section just below is newer and not on his phone. Page: `python3 tools/testlink/build.py --toy w86`. It opens on the PLAIN GRAY SKETCH (no paint, no bar, no hearts); the switch has six empty waves, landing alone, on and on, and the whole flight on the painted wood for the workshop.
+On Matt's phone on 12-24: the fifth hash, 7:16 PM, code `2a9d450144951fb69a2edbb18e5c0d0ad9dd1605` on t-eng-swim. The sections below are newer. Page: `python3 tools/testlink/build.py --toy w86`. It opens on the PLAIN GRAY SKETCH (no paint, no bar, no hearts); the switch has six empty waves, landing alone, on and on, and the whole flight on the painted wood for the workshop.
 Pictures: `last-bed.webp` (from the last crest to the end, both ways up), `dips-sideways.webp` (the two dips with sleepers, the phone turned), `sketch-upright.webp`, `sketch-sideways.webp`, `whole-upright.webp` (painted, the big shadow still a butterfly in it), `parachute.jpg`. Numbers: `hands.txt`.
 
-## TURNOVER, WORK IN PROGRESS (12-25, 6:03 PM), code `fb78d547ba31136c1ae9156c5c731d6c47c47c6c`. NOT THE HASH FOR READ-1 OR READ-2 YET
-World 8's joined tree `23a6affba17f3c9fb73bc925d704e8998520d927` and ART-W6's painted Dozer eyes `a2d916c8259265cd97fe26d9bec79b1325dc415f` are in.
+## FOR THE RELEASE (12-26, 3:56 PM), code `adad642f925714c073ade8ccc42817bae9a45032`
+The level is `2314f0c637afee8cb85dc06d4fabb38f53850ff8`; the last commit only teaches a check of all levels the flight, on ENG-W6MUD's joined tree `6d4eb1ef8a62d87a467585292a354db61ddf5dd1`. `2314f0c63` is `16765bd12137728cfdcd2d7500b201f10b6444b0` (READ-2's YES, report on `t-read-2`, `8934910c10`) with World 8's common tree `83548bb69fbe8276a5001bbb86a093809f439ab4` joined. ENG-W6MUD joins what came after.
+Pictures: `level-upright.webp`, `level-sideways.webp` (Normal), `level-easy-upright.webp`: the whole level, by touch, on the shipping build of `16765bd12`. `card-almost-nobody.webp`: the card in 8-4's new layout, on the joined one (the opened eye was put into the game's memory for the picture). Numbers: `hands.txt`, counted anew on the joined code.
 
-**Done: READ-1's eight.** One law of waking (`swoopPiece.ts` `hits`): with the leaf open nobody wakes, a hard fall wakes whoever he hits, everywhere; learned on the first step down, where it costs nothing. A level walk in (leaf his after 4.0 s, one thumb). "Fall long, then hold: up you go!" from the first valley. "Now I may talk again." on the ground. The card's line. Easy: more rising air, all of it after two misses, narrower only where he flies over. No line on the trunk. Also mine: off a belly at the last bed a press was a hop that woke them all; he is home now.
-**Done: the three valleys (the lead's yes, 5:00 PM)**, `swoopHer.ts`: she combs the treetops, she turns over, she comes beside him; seen both ways up on the shipping build. The Monarch's one outline in three of five places; the window's two pictures (`walk`, `look`) are paint, ART-W6's.
-**Length**, 12 runs a hand, whole level: Normal, who knows it 124 s in the middle (121 to 145), ordinary 125; Easy, ordinary 130. (Before: 107 to 111.)
+**What came since the first hash as the level**
+- **Yesterday's 13 lost tries were the script's, not the level's.** Its finger reached the glass 0.07 to 0.10 s later than the hand reckoned with; a person feels that lateness and allows for it. The hand now does too. Old and new code lose the same tries at every crown when the lateness is the same. Flights by touch since then: 0 or 1 try lost.
+- **Petals in the air**, 43 (47 with the walk's), along the dive and the swing up: they show the way. No test's number was touched. Every one is caught by ordinary hands, the hardest by 23 of 80 flights (`hands.txt`), and the reach check of all levels now asks the flight's own rules of each (`swoopView.ts` `onAFlight`), with no exception for 8-6; one moved off its flight is red.
+- **The walk in is 1,310 px of plain ground** before anything can happen (`safeStart.test.ts` asks 1,300).
+- **The last flag** has a question of its own in `levels.test.ts`, as 8-4 has, only for a level where no life can be lost (the lead's yes, 12-26).
+- **The thumb still down after a landing**: about a second later the board says "Lift your thumb. Then push again." It is the house's rule (`liftAgain.ts`), not one of 8-6's own.
+- **The card says one true thing.** Thrown back, nobody woken: "Slow and steady!" and "Nobody Woke Up". An eye opened: "Almost Nobody", never the other. The moon stands beside it in place of the heart fruit. With the join, 8-4 and 8-6 use one field for it (`deed`); mine (`praise`) is gone.
+- **The big valley, the phone turned:** the next crown is in the picture before he leaps.
 
-**OPEN, first thing next time**
-1. The last two flights by real finger on Normal lost far more than the hands in the engine do: upright 13 (182 s in the air), earlier today 2 and 3 on the same script. Easy lost 1 and 1. NOT UNDERSTOOD: the script's own lag, or the level. Fly seed 5 again on a quiet machine, look at where, before any hash.
-2. `levels.test.ts` "every level has a flag every ~1500px" is red on 8-6, "last flag too far from goal" (REPORTED by DIRECT-68 and ENG-W6MUD; I have not run it). A flag nearer the last bed, or a branch of its own as 8-4 has, which needs the lead's yes.
-   Also red on 8-6 (REPORTED by ENG-W6MUD, 7:24 PM, from ENG-W6LIGHTS' run on World 8's tree `4eae0f6527821e53774807b8489b35dcf5dc5017`; I have not run it): `petals.test.ts` "spread out", 20,353 px without a petal, from x 2100. The place to say that the flight holds them is `met()` there; 8-8 did it in `554c8307c7e56997f2bd800935abaa04d2f9aa6d`, with a planted red. (Their other two, `handMadePace` and `stageQuality`, wanted 8-6's own hand: it is in since `a80e4a9b0f`; the two tests themselves I have not run.)
-3. The whole test suite has never run to its end on 8-6 as the level. Run it once on the final hash. `handMadePace` and `stageQuality` not run either; the hand's numbers say they pass.
-4. Not run on this code: draw check (last PASS on `3ffc0fb88`, before the three valleys and `lean`), paint check, menu check, the lock of Worlds 1 to 7 (only 8-6's own files and the results card's praise changed since).
-5. `hands.txt`, the star counts and the strips (`level-*.webp`) are from before today's changes.
-6. The door is not in the picture upright at the foot of the wood (READ-1); left, the twelve pairs of eyes need the road.
+**Length:** by the level's own hand 129 s, who knows it 126 to 127 s (both settings, on `16765bd12`); by touch from the start to the card 2:16 to 2:25.
+
+**Tries lost, 40 flights a hand, all 40 get home**
+| Hand | Normal: middle, 9 in 10 | woke nobody | Easy: middle, 9 in 10 | woke nobody |
+|---|---|---|---|---|
+| ordinary, 0.3 s late | 0, 4 | 31 | 0, 0 | 37 |
+| slow, 0.5 s late | 1, 4 | 18 | 0, 1 | 35 |
+
+**WATCH: the last bed, on Normal.** READ-2's running hand lost three tries there in all five goes, and READ-2's own cold play lost about 25 s there. My hands lose none, because they know beforehand what a new player does not: here one falls LOW before opening. Who folds for a quarter second, as at every valley, opens high, is lifted, and sails over the bed. After two such misses the light on the bed calls him to open low, after three the air sets him down in it: READ-2's hand got in on the fourth try each time, after about ten seconds. Nobody can be stuck. Not changed tonight; if Matt stops anywhere, it will be here. The first thing I would try: the light calls after the first miss.
+
+**CHECKED**
+| Check | Result | On |
+|---|---|---|
+| Whole flights by touch, map to card, Normal and Easy, both ways up | no error; 0, 0, 0 and 1 try lost | `2314f0c63` |
+| The card in 8-4's layout: nobody woke and never thrown back, both ways up; an eye opened (three stars), upright; somebody woken (two stars), sideways | true and whole | `2314f0c63` |
+| The toy page `--toy w86`, its own walk to the end | PASS | `2314f0c63` |
+| Types; backdrop rows (`stripink --check`) | PASS | `2314f0c63` |
+| Draw check on 8-6, both ways up | PASS | `adad642f9` |
+| `directLevel86` 15, `swoop`, `petals`, `directLevel83`; generality; types | pass | `adad642f9` |
+| `flowerReach.test.ts`, asked of 8-6, 8-3, 1-9 and 1-1 only | pass | `adad642f9` |
+| The wide test list, stopped twice before its end (the joined tree runs it once, the lead, 12-26): 2,405 passes, 2 red (`climbTime` "old climbs: 6"; `dotLines`, 8-1's aside), neither 8-6's | not whole | `16765bd12` |
+| The same, 2,541 passes, 0 red, as far as `easyMode` in the alphabet | not whole | `2314f0c63` |
+
+**RED ON THE JOINED TREE, not 8-6's** (the same four without my commit; told ENG-W6MUD, 3:54 PM): `levels` "8-2 has water below the spawn"; `safeStart`, the start on a bough; `zones` twice, 8-2.
+
+**NOT RUN by me on this code:** the menu check (the end card's layout changed with the join; the card for "thrown back, nobody woken" I have not seen in it, READ-2 saw it on `16765bd12`), the paint check, the lock of Worlds 1 to 7 (REPORTED good by ENG-W6MUD on the join), `flowerReach` over all levels, the gen2 tests. **Not seen by anybody:** a real phone; the sound by ear.
+
+### TURNOVER: what is left, in this order
+1. The release's full run at GitHub is the first whole run of the tests on 8-6. Anything red that names 8-6 is a fault of mine to take up here.
+2. The last bed on Normal, if Matt stops there (WATCH, above).
+3. A line for What's New, if wanted: "8-6: I glide over a whole sleeping wood by moonlight. Shh. Nobody wakes up!"
+4. The workshop's toys 8-60 to 8-67 (`threadFixtureStage.ts`; no player comes to them). The level, its hand and its tests are laid from `swoopHarness.ts`, so only the entries go, not the file.
+5. Her two pictures in the lit window (`walk`, `look`) still have the old outline: paint, ART-W6's. The door is not in the picture upright at the foot of the wood.
+6. The old rolled 8-6's rows in the generator go when World 8's last rolled level is laid.
+
+**Learned** (for the next builder of a level with rules of its own)
+- A level that moves him in a new way must teach EVERY check that asks "can he get there": level check, reach check, pace, flags, start. I taught the first and heard of the others one red at a time. Look for them all on the first day: `grep -l "outOfReach\|validateStage\|WAY_HANDS" src/game/*.test.ts`.
+- My hands knew the last bed beforehand and so never lost there; a new player does. A hand that brings its habit from the valley before to a new thing finds what a hand that knows cannot.
+- Run the wide list once before the first hash goes to a reader, not after the last.
 
 ## 8-6 IS THE LEVEL (12-25, 4:04 PM), code `bab3096eb5059484743043701845d4fcfc0e0a61`
 It is 8-6 in the game now: `src/game/direct/level86.ts`, in World 8's shared list `direct/world8.ts`. The old rolled 8-6 is not played any more. Main 0.10.25 (`f4ea3b3b5`) and ENG-W6MUD's `e823ab22f` are in. Pictures, all from the SHIPPING build, played by finger from the map to the results card: `level-upright.webp`, `level-sideways.webp` (Normal), `level-easy-upright.webp`.
