@@ -58,7 +58,7 @@ export class MothHand {
     if (leg.kind === 'mothLight') return this.light(s, o, leg as MothLightPiece);
     if (leg.kind === 'mothFly') return this.flight(s, o, leg as MothFlyPiece);
     // (where it is quiet: on, over the stump)
-    if (leg.kind === 'mothQuiet' && s.g && this.sim.platforms.some((z) => !z.broken && z.height < 120 && z.y + z.height > s.y - 6 && z.y < s.y - 50 && z.x > s.x && z.x - s.x < 62)) return this.flick(1);
+    if (leg.kind === 'mothQuiet' && s.g && this.sim.platforms.some((z) => !z.broken && z.height > 44 && z.height < 120 && z.y + z.height > s.y - 6 && z.y < s.y - 44 && z.x > s.x && z.x - s.x < 62)) return this.flick(1);
     if (leg instanceof MothPiece && !leg.moths[0].row.ends) return this.gaps(s, o, leg);
     return { right: true };
   }

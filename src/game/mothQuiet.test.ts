@@ -24,7 +24,7 @@ test('who only puts the phone down is never carried off; who walks through is no
   const { sim, p, piece } = toy(); sim.stand(900, piece.m.y + 36);
   for (let t = 0; t < 40; t += DT) { sim.frame({}); assert.ok(p.grounded && !piece.carries()); }
   const b = toy(); b.sim.stand(230, b.piece.m.y + 36); let t = 0;
-  const stump = b.sim.platforms.find((q) => q.height > 50 && q.height < 100)!; let up = 0; // (one hop on the way: a stump, 12-26)
+  const stump = b.sim.platforms.find((q) => q.height > 44 && q.height < 100)!; let up = 0; // (one hop on the way: a stump, 12-26)
   for (; t < 9 && b.p.x < b.Q.x1; t += DT) { const at = b.p.grounded && b.p.y > stump.y + 20 && stump.x - b.p.x > 0 && stump.x - b.p.x < 60; if (at) up = 6; b.sim.frame({ right: true, press: at, jump: up-- > 0 }); }
   assert.ok(t < 5.5, `through in ${t.toFixed(1)} s`); assert.deepEqual(says(b.piece).filter((z) => z !== 'look'), []);
 });

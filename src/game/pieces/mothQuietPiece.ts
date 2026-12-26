@@ -118,7 +118,8 @@ export class MothQuietPiece implements StagePiece {
       if (p.isDoubleJumping && p.jumpsLeft === 0) { this.lets(host, 'off'); host.toss?.(260, m.vx); this.said = { text: 'Thank you!', t: -0.2 }; sound.playKnock(); return false; }
       this.ox *= 0.72; this.oy *= 0.72; p.x = m.x + this.ox; p.y = m.y + MOTH.hang + this.oy; p.vx = m.vx; p.vy = 0; p.grounded = false;
       if (Math.abs(m.vx) > 30) p.facing = m.vx < 0 ? -1 : 1;
-      const q = host.platforms.find((z) => !z.broken && p.x > z.x - 10 && p.x < z.x + z.width + 10 && p.y >= z.y - 2 && p.y < z.y + 40);
+      // (on her way up she sets him down nowhere: not on the stump she passes over)
+      const q = m.vy < 0 ? undefined : host.platforms.find((z) => !z.broken && p.x > z.x - 10 && p.x < z.x + z.width + 10 && p.y >= z.y - 2 && p.y < z.y + 40);
       if (q) { p.y = q.y - 3; p.vy = 60; p.vx = 0; this.said = { text: 'Thank you!', t: -0.3 }; this.lets(host, q.y < this.Q.floor - 20 ? 'bough' : 'down'); return false; }
       return true;
     }

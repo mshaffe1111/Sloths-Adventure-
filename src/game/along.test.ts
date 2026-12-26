@@ -74,15 +74,16 @@ test('the two petals hang out of reach of his own two hops; over the last gap a 
     for (let k = 0; k < 70 && !(n > 3 && p.grounded); k++) { if (n < 0 && p.x > edge - start) n = 0; else if (n >= 0) n++; sim.frame(n < 0 ? { right: true } : { right: true, jump: true, press: n === 0 || n === second }); }
     assert.equal(piece.got[gap], 0, `alone, gap ${gap + 1}, ${start} px before the edge, ${second}`);
   }
-  const push = (gap: 1, after: number, off: number) => {
+  const push = (gap: 1, after: number, off: number, from = 200) => {
     const { sim, p, big, piece } = toy(), edge = big[gap].x + big[gap].width;
-    piece.m.x = edge - 160; piece.m.y = big[gap].y - 128; sim.stand(edge - 200, big[gap].y);
+    piece.m.x = edge - 160; piece.m.y = big[gap].y - 128; sim.stand(edge - from, big[gap].y);
     let hung = 0, since = 0;
     for (let t = 0; t < 7; t += DT) { const pad: Pad = { right: true }; if (piece.has === 'hangs') { hung += DT; if (hung >= after) pad.press = pad.jump = true; } else if (hung) pad.jump = (since += DT) < off; sim.frame(pad); if (hung && p.grounded && p.x > big[gap + 1].x) return piece.got[gap] > 0; if (piece.log.some((l) => l.what === 'fell')) return null; }
     return null;
   };
   for (const off of [0.1, 0.25, 99]) {
-    for (const s of [1.3, 1.4, 1.5]) assert.equal(push(1, s, off), true, `last gap, pushed off after ${s} s, the finger down ${off} s`);
+    // (at a walk and at his full pace, as he comes in the level: 12-26, there he swung past under it, however well he pushed off)
+    for (const from of [200, 260]) for (const s of [1.1, 1.3, 1.4, 1.5, 1.6]) assert.equal(push(1, s, off, from), true, `last gap, from ${from} px back, pushed off after ${s} s, the finger down ${off} s`);
   }
 });
 
