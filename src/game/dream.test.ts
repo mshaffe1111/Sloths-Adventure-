@@ -461,6 +461,13 @@ test('READ-2, 12-26: awake he comes to its back first, its nose lies the way he 
   const t = level(), H = t.h as unknown as { set(host: unknown, w: string): void; met: boolean; last: number }, k = t.h.row.blooms.findIndex((q) => q.decoy && q.x > 9000), f = t.h.row.blooms[k], T = t.h.tapir!; t.h.doors = 5; H.met = true; Object.assign(T, { x: f.x - 60, y: f.y + 140 }); H.set(t.sim.e, 'dream'); H.last = k; t.h.hangs = { i: k, t: 0, bend: 0 };
   let at = 0; for (let i = 0; i < 150 && t.h.world === 'dream'; i++) { at = T.x; t.sim.frame({}); } assert.ok(f.x - at > 130 && T.x < at, `it hung about by him till he woke: ${Math.round(at)}, and lay at ${Math.round(T.x)}`);
 });
+test('READ-2, 12-26: woken on to its back he hops straight up, and the flower has him again, the first time, at every flower where it lies right under it', () => {
+  for (const k of [2, 7, 8, 11]) {
+    const t = level(), H = t.h as unknown as { set(host: unknown, w: string): void; met: boolean; last: number }, f = t.h.row.blooms[k], T = t.h.tapir!; t.h.doors = 5; H.met = true; Object.assign(T, { x: f.x, y: f.y + 200 }); H.set(t.sim.e, 'dream'); H.last = k; t.h.hangs = { i: k, t: 0, bend: 0 };
+    for (let i = 0; i < 240 && (t.h.hangs || !t.sim.p.grounded); i++) t.sim.frame({}); assert.ok(t.h.world === 'awake' && Math.abs(T.x - f.x) < 60, `flower ${k}: it lies under him`); t.run(0.6);
+    t.sim.frame({ press: true, jump: true, up: true }); for (let i = 0; i < 45 && !t.h.hangs; i++) t.sim.frame({ jump: i < 9 }); assert.equal((t.h.hangs as { i: number } | null)?.i, k, `flower ${k}: he hops up, and it is dead`);
+  }
+});
 test('8-2, its petals, its bell and its flags: each petal in one world only; the bell is on the way; never more than two screens without a petal, but in the last dream', () => {
   const t = level(), T = (t.h as unknown as { things: { petals: Array<{ it: { x: number; y: number; hidden?: boolean; collected: boolean }; in: string }>; bell?: { collected: boolean }; flags: Array<{ closed?: boolean; reached: boolean }> } }).things, W = t.h as unknown as { set(host: unknown, w: string): void };
   assert.ok(T.petals.length === t.h.row.petals!.length && T.petals.length >= 18 && T.bell && T.flags.length === 10);

@@ -99,7 +99,7 @@ export class DreamPiece implements StagePiece {
   }
   /** where his last hop began, and which way (1, -1, 0: straight up): a flower he hops AWAY from does not take him back */
   private hop: { x: number; y: number; dir: number } | null = null; private vyWas = 0; private ups = 0;
-  private hops(p: PieceHost['player']) { if (p.grounded) this.hop = null; else if (p.vy < -250 && this.vyWas > p.vy + 150) { const first = !this.hop; this.hop = { x: p.x, y: first ? p.y : this.hop!.y, dir: Math.abs(p.vx) < 40 ? 0 : Math.sign(p.vx) }; /* (on its back, right under the flower he fell from: twice up from there, and he means the flower) */ if (first) this.ups = this.hop.dir ? 0 : this.ups + 1; if (this.ups > 1) this.spent = -1; } this.vyWas = p.grounded ? 0 : p.vy; }
+  private hops(p: PieceHost['player']) { if (p.grounded) this.hop = null; else if (p.vy < -250 && this.vyWas > p.vy + 150) { const first = !this.hop; this.hop = { x: p.x, y: first ? p.y : this.hop!.y, dir: Math.abs(p.vx) < 40 ? 0 : Math.sign(p.vx) }; /* (on its back, right under the flower he fell from, or in it: twice up from there, and he means the flower; and once will do if he comes straight down again: see `back0`) */ if (first) this.ups = this.hop.dir ? 0 : this.ups + 1; if (this.ups > 1) this.spent = -1; } this.vyWas = p.grounded ? 0 : p.vy; }
   private leaves(x: number) { const h = this.hop; return !!h && (x - h.x) * h.dir < -18; }
   private hang(host: PieceHost, i: number) {
     this.hangs = { i, t: 0, bend: 0 };
@@ -205,7 +205,9 @@ export class DreamPiece implements StagePiece {
     } else {
       if (p.grounded) { this.free = 0; if (host.standingOnId >= 0 && host.standingOnId !== this.row.tapirId) this.spent = -1; }
       // (no flower grows in the beetle's dream: his own eyelid is the way out)
-      const i = this.world === 'hill' || this.free > 0 || p.vy < -430 ? -1 : b.findIndex((q, k) => k !== this.spent && (!this.may || this.may(k)) && !this.leaves(q.x) && (!q.low || (this.hop?.y ?? -Infinity) > q.y + DREAM.arm - 30) && (q.beetle ? !this.woke : !p.grounded) && Math.abs(q.x - p.x) < DREAM.near && p.y - (q.y + DREAM.arm) > -DREAM.above && p.y - (q.y + DREAM.arm) < DREAM.below);
+      // (hopped straight up off its back and coming down again, his thumb still: the flower he woke from has him. Who steers is on his way, and it lets him go. READ-2 thought it dead, 12-26)
+      const back0 = (x: number) => this.ups > 0 && p.vy > 60 && !host.steer && Math.abs(p.x - x) < 34;
+      const i = this.world === 'hill' || this.free > 0 || p.vy < -430 ? -1 : b.findIndex((q, k) => (k !== this.spent || back0(q.x)) && (!this.may || this.may(k)) && !this.leaves(q.x) && (!q.low || (this.hop?.y ?? -Infinity) > q.y + DREAM.arm - 30) && (q.beetle ? !this.woke : !p.grounded) && Math.abs(q.x - p.x) < DREAM.near && p.y - (q.y + DREAM.arm) > -DREAM.above && p.y - (q.y + DREAM.arm) < DREAM.below);
       if (i >= 0) { this.hang(host, i); sound.playVineGrab(); }
       else if (p.y > this.row.mist || (this.row.deep && this.world !== 'hill' && (this.stood || this.doors > 0) && p.y > (this.stood?.y ?? b[this.last].y + DREAM.arm) + this.row.deep)) {
         // (the mist sets him back on the last bough he stood on in this world. Has he stood on none since the door, he woke, or slept, over nothing: he hangs on that flower again as he came to it)
@@ -342,6 +344,8 @@ export class DreamPiece implements StagePiece {
     if (this.room < 0) { if (Math.abs(p.x - t.x) > TAPIR.near) return; this.room = 0; sound.playHeadSnore(0, 0.6); this.log.push({ t: host.t, what: 'tapir opens one eye', at: Math.round(t.x) }); }
     const was = this.room, shut = this.blocks(); this.room += dt;
     const u = Math.max(0, Math.min(1, (this.room - TAPIR.looks - TAPIR.waits) / TAPIR.moves)); t.x = D.x + (D.to - D.x) * u * u * (3 - 2 * u); q.x = t.x - TAPIR.w / 2;
+    // (he does not stand in its sleeping face: he stops at its nose till it has moved over for him. READ-2, 12-26)
+    const nose = t.x - TAPIR.nose - 14; if (u < 1 && p.grounded && p.x > nose && p.x < t.x - TAPIR.w / 2 + 4) { p.x = Math.max(nose, p.x - 260 * dt); p.vx = Math.min(0, p.vx); }
     if (shut && !this.blocks()) this.doorIs(true);
     const done = TAPIR.looks + TAPIR.waits + TAPIR.moves; if (was < done && this.room >= done) { sound.playLand(0.4); this.log.push({ t: host.t, what: 'tapir has made room', at: Math.round(t.x) }); }
   }
@@ -488,6 +492,8 @@ export class DreamPiece implements StagePiece {
     if (w === 'awake' && r.doze) art.who(c, r.doze.eyes[0], r.doze.y, this.room - TAPIR.looks, TAPIR.eyes);
     this.door(c, w); this.fruit(c, host, w); this.beast(c, host, w); this.lies(c, host, w);
   }
+  /** himself, asleep: his eye is what he climbs to, and the goal's sign goes from before it (READ-2, 12-26) */
+  mustSee(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void { const H = this.row.hill; if (this.world === 'hill' && H) { const x = H.x + HILL.eye[0] * H.k, y = H.y + HILL.eye[1] * H.k; out.push({ x0: x - 170, y0: y - 120, x1: x + 170, y1: y + 90 }); } }
   /** the flowers near him: what Dot says of one is never written over it (READ-2, 12-26: "Wake up." lay on the flower) */
   guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void { const x = this.at1; for (const f of this.row.blooms) if (!f.beetle && Math.abs(f.x - x) < 420) out.push({ x0: f.x - 52, y0: f.y - 60, x1: f.x + 52, y1: f.y + 62 }); }
   /** the level's petals, its bell and its flags, in the world they are in: so a growing ring shows and hides them with it */

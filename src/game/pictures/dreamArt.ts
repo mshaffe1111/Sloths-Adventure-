@@ -243,6 +243,9 @@ export function himself(c: G, v: View, t: number, H: { x: number; y: number; k: 
   }
   // the ground, and the cloud before him: where the page he came from ended, his foot and his belly go down into it
   ramp(c, '#7fb08c', '#4f8876', v.x - 40, floor, v.w + 80, 700); for (let x = Math.floor((v.x - 40) / m.w) * m.w; x < v.x + v.w + 40; x += m.w) c.drawImage(m.c, x, floor + m.y, m.w + 0.6, m.h);
+  // (and under the ground the clouds again: upright there was nothing but flat green down there, READ-2, 12-26)
+  const q = v.y + v.h > floor + 60 ? MOUNTAIN.part('cloud') : undefined;
+  if (q) { for (let k = 0; k < 4; k++) { const y = floor + 34 + 120 * k, step = q.w * 0.8; if (y > v.y + v.h) break; for (let x = v.x - 40 - mod(v.x - k * 0.47 * q.w, step) - step; x < v.x + v.w + 40; x += step) c.drawImage(q.c, x, y, q.w, q.h); } ramp(c, 'rgba(79, 136, 118, 0)', 'rgba(79, 136, 118, 0.75)', v.x - 40, floor + 90, v.w + 80, 460); }
   MOUNTAIN.put(c, 'cloud', H.x, H.y);
   return true;
 }
