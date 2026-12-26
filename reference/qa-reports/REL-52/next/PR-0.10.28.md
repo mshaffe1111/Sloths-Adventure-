@@ -1,7 +1,6 @@
-<!-- the first line is the pull request's title; the text starts under it. ___ : still to come -->
+<!-- the text of PR #105, as the lead opened it 12-26, 6:42 PM -->
 # 0.10.28: Up past bedtime (8-1, 8-2, 8-3, 8-4 and 8-6)
-
-**0.10.28, "Up past bedtime".** Head: `t-eng-w6a`, frozen at `7f130bdda9e45a2f321fa63326b6628523b7d2da` (tree `9115956041cfadd4f9fe31158ce462164322e886`). Its full run on GitHub: 52021024355: ___. The run before it, 52013691171 on `cdd625b6281cb079c0b03c10b6a0ecee08609e5c`, had three red jobs with four causes, all cured since and named below. Built on 0.10.27 (PR #104, main `b0cafde91458c9e906c05f05bcfc17f74ac251ad`, which is in it).
+**0.10.28, "Up past bedtime".** Head: `t-eng-w6a`, frozen at `7f130bdda9e45a2f321fa63326b6628523b7d2da` (tree `9115956041cfadd4f9fe31158ce462164322e886`). Its full run on GitHub: 52021024355: green, 37 jobs. The run before it, 52013691171 on `cdd625b6281cb079c0b03c10b6a0ecee08609e5c`, had three red jobs with four causes, all cured since and named below. Built on 0.10.27 (PR #104, main `b0cafde91458c9e906c05f05bcfc17f74ac251ad`, which is in it).
 **Merging:** please use **"Create a merge commit"** (the other two buttons would stop the live site from publishing).
 
 ## What a player gets
@@ -47,14 +46,14 @@
 | The build, chunk sizes, 970 pictures; What's New looked at both ways up | `e9c212d65`, `cdd625b62` | ENG-W6A | PASS (REPORTED) |
 | Old against new, 94 plays, for the thin floors | ENG-W5D's `ee3d7f4b8` | ENG-W5D | nothing else moved (REPORTED) |
 | Played whole by touch, on Normal | the joined trees before the frozen head: 8-1 and 8-6 on `b80050471`, 8-2 and 8-3 on `88d1f5391`, 8-4 on `9433c005b` | the lead | 8-1 134.6 s, upright and sideways, no fall; 8-2 143 s and 8-3 121 s, sideways; 8-4 134.3 and 134.5 s; 8-6 131.9 s upright and 132.4 s sideways, one try lost (REPORTED) |
-| 8-2 and 8-3 upright | `7f130bdda` | the lead | ___ (the lead fills this in) |
+| 8-2 and 8-3 upright | `7f130bdda` | the lead | 8-2 148.4 s, no fall; 8-3 122.4 s, nobody lost over the dark (CHECKED) |
 | The first full run, 52013691171 | `cdd625b62` | GitHub | three red jobs, above; all twelve test parts through (CHECKED) |
-| The full run of the frozen commit, 52021024355 | `7f130bdda` | GitHub | ___ |
+| The full run of the frozen commit, 52021024355 | `7f130bdda` | GitHub | green, 37 jobs (CHECKED) |
 
 ## Play Store §6
 | # | Item | Proof |
 |---|---|---|
-| 1, 2 | Insets; Back on a new screen | clipcheck in run 52021024355: ___; no new screen |
+| 1, 2 | Insets; Back on a new screen | clipcheck in run 52021024355: pass; no new screen |
 | 3, 4 | Nothing sent, nothing loaded from the web | the store build of `7f130bdda`: "Store build check passed", no tracking, ads, collector, service worker or outside addresses (CHECKED) |
 | 5 | Sound stops in the background | 8-1, 8-2, 8-3, 8-4 and 8-6 on `cdd625b62` (CHECKED) |
 | 6 | Leaving, coming back and rotating keep the place | the same five, turned both ways, sent away, brought back (CHECKED). In the app, a place kept in an old layout of these levels is not used: the level begins at its start (read) |
