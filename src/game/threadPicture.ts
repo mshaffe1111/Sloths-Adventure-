@@ -25,8 +25,13 @@ const SLOTH: ReadonlyArray<ReadonlyArray<readonly [number, number]>> = [
   [[10.5, 77.4], [13.6, 75.4], [16.6, 75.6]],
   [[17, 80], [19.6, 79.8]],
 ];
+/** HOW LOOSE HER LINE IS, thread by thread, point by point (0..1 of a wiggle): her beak on wrong is the joke and stays a beak, her feathers and feet stay feathers and feet, her face has no second beak; his way
+ *  is all down her front, her back and round her wing */
+const LOOSE: ReadonlyArray<number | readonly number[]> = [
+  [0.4, 0.35, 0.2, 0.35, 0.4, 0.35, 0.2, 0.35, 0.4, 0.35, 0.2, 0.4, 1, 1, 1, 1, 1, 0.7, 0.5, 0.6, 0.9, 1, 0.7, 0.4, 0.3, 0.15, 0.3, 0.6, 1, 1, 0.6], 0.8, 0.35, 0.35,
+];
 /** how much of his own way is left in the line: a wiggle is so many of the box's hundredths for a hundred px of it, and never more than this */
-export const WIGGLE = { per100: 3.3, most: 4.8, /** what counts as a wiggle: whatever is off the middle of so much of his way (px, either side) */ over: 260, stitches: 900 } as const;
+export const WIGGLE = { per100: 4.4, most: 4.8, /** what counts as a wiggle: whatever is off the middle of so much of his way (px, either side) */ over: 260, stitches: 900 } as const;
 
 /** a line through its points, round at the corners */
 function smooth(q: ReadonlyArray<readonly [number, number]>, each = 8): Dot2[] {
@@ -43,6 +48,9 @@ function smooth(q: ReadonlyArray<readonly [number, number]>, each = 8): Dot2[] {
 const LINES = [...BIRD, ...SLOTH].map((b) => smooth(b));
 /** so many of its threads are the bird's; the rest are his */
 export const BIRDS = BIRD.length;
+
+/** ...at a place along a thread, in the smooth line's points */
+function loose(n: number, i: number): number { const q = LOOSE[n] ?? 0; if (typeof q === 'number') return q; const k = Math.min(q.length - 1, i / 8), a = Math.floor(k), b = Math.min(q.length - 1, a + 1); return q[a] + (q[b] - q[a]) * (k - a); }
 
 /** his way, sewn. A way too short to be one gives the bird alone */
 export function sew(way: readonly Dot2[]): Stitch[] {
@@ -61,6 +69,8 @@ export function sew(way: readonly Dot2[]): Stitch[] {
     const n = b - a, dx = ((way[i].x - sx / n) * W.per100) / 100, dy = ((way[i].y - sy / n) * W.per100) / 100, l = Math.hypot(dx, dy), k = l > W.most ? W.most / l : 1;
     off.push({ x: dx * k, y: dy * k });
   }
+  // (a thread bends, it does not jump: each place takes a little of its neighbors)
+  const soft = off.map((_, i) => { let x = 0, y = 0, n = 0; for (let k = Math.max(0, i - 2); k <= Math.min(off.length - 1, i + 2); k++) { x += off[k].x; y += off[k].y; n++; } return { x: x / n, y: y / n }; });
   const out: Stitch[] = [];
   let gone = 0, j = 0;
   LINES.forEach((l, n) => {
@@ -72,7 +82,7 @@ export function sew(way: readonly Dot2[]): Stitch[] {
       const d = Math.hypot(l[i + 1].x - l[i].x, l[i + 1].y - l[i].y) || 1, f = Math.min(1, (u - s) / d), here = ((gone + u) / all) * total;
       while (j + 1 < at.length && at[j + 1] <= here) j++;
       // (a line begins and ends where it should; an eye is small, and keeps its shape)
-      const w = off.length && n < BIRDS - 1 ? Math.min(1, u / 6, (long[n] - u) / 6) * (n ? 0.6 : 1) : 0, o = off[j] ?? { x: 0, y: 0 };
+      const w = off.length ? Math.min(1, u / 6, (long[n] - u) / 6) * loose(n, i + f) : 0, o = soft[j] ?? { x: 0, y: 0 };
       out.push({ x: l[i].x + (l[i + 1].x - l[i].x) * f + o.x * w, y: l[i].y + (l[i + 1].y - l[i].y) * f + o.y * w, under: k === 0 });
     }
     gone += long[n];

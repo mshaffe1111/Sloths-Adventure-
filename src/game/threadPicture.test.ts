@@ -30,3 +30,13 @@ test('two who came by other ways have other birds', () => {
   const a = sew(way((k) => ({ x: 200 * Math.sin(k * 0.05), y: -k * 5 }))), b = sew(way((k) => ({ x: 200 * Math.sin(k * 0.08), y: -k * 5 })));
   assert.ok(a.filter((s, k) => Math.hypot(s.x - b[k].x, s.y - b[k].y) > 1).length > a.length * 0.3);
 });
+
+test('whatever way he came, her beak stays a beak, on wrong, and her three feathers stay three: his wiggles are down her front, her back and round her wing', () => {
+  const wild = sew(way((k) => ({ x: k * 6, y: k % 24 < 12 ? 0 : -190 }))), moved = off(wild), first = plain.findIndex((s, k) => k > 0 && s.under);
+  const tips = plain.map((s, k) => ({ ...s, k })).slice(0, first).filter((s) => s.x > 60 && (s.y < 26 || s.y > 74)), body = plain.map((s, k) => ({ ...s, k })).slice(0, first).filter((s) => s.x < 45 && s.y > 40);
+  assert.ok(tips.length > 60 && Math.max(...tips.map((s) => moved[s.k])) < WIGGLE.most * 0.45, `tips ${Math.max(...tips.map((s) => moved[s.k]))}`);
+  assert.ok(Math.max(...body.map((s) => moved[s.k])) > WIGGLE.most * 0.6, `front ${Math.max(...body.map((s) => moved[s.k]))}`);
+  // (and he beside her, small, is as he is: nothing of it touches him)
+  const his = plain.map((s, k) => (s.under ? k : -1)).filter((k) => k >= 0)[BIRDS];
+  assert.ok(Math.max(...moved.slice(his)) === 0);
+});
