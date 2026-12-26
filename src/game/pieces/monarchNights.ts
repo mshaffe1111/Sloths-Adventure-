@@ -4,7 +4,7 @@
  */
 import { roomOf, type MonarchRow } from '../monarch.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
-import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+import type { PageCount, PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { MonarchPiece } from './monarchPiece.ts';
 
 export class MonarchNights implements StagePiece {
@@ -14,7 +14,7 @@ export class MonarchNights implements StagePiece {
   readonly neverOnEasy = true as const;
   /** which round, and the round itself */
   round = 0; now: MonarchPiece;
-  private won = false;
+  private won = false; private glowing = 0; private opens = 0;
   /** the host as it is, but that a round won is told here first */
   private told!: PieceHost;
   constructor(private readonly rows: readonly MonarchRow[], host: PieceHost, private readonly room: (r: NonNullable<GeneratedStage['room']>) => void) { this.now = this.begins(0, host); }
@@ -26,12 +26,12 @@ export class MonarchNights implements StagePiece {
   private goes(i: number, host: PieceHost) {
     const R = this.rows[i], p = host.player;
     host.dreamer?.()?.respawn(host); p.noShadow = undefined;
-    this.begins(i, host); host.setDown?.(R.start, R.floor, 1); host.keep?.(R.start, R.floor, [i]);
+    if (this.now.dims > 0) this.opens = 1; this.begins(i, host); host.setDown?.(R.start, R.floor, 1); host.keep?.(R.start, R.floor, [i]);
   }
   get m() { return this.now.m; }
   get log() { return this.now.log; }
   get lids() { return this.now.lids; }
-  step(dt: number, host: PieceHost) { this.now.step(dt, this.told); if (this.won) this.goes(this.round + 1, host); }
+  step(dt: number, host: PieceHost) { this.opens = Math.max(0, this.opens - dt / 0.45); this.now.step(dt, this.told); this.glowing = this.now.glows(host); if (this.won) this.goes(this.round + 1, host); }
   respawn(_host: PieceHost) { this.now.respawn(); }
   resume(host: PieceHost, held: readonly number[]): boolean { const i = held[0]; if (!(i > 0 && i < this.rows.length)) return false; this.goes(i, host); return true; }
   hurts(): PieceHurt | null { return this.now.hurts(); }
@@ -39,8 +39,14 @@ export class MonarchNights implements StagePiece {
   holdsHim() { return this.now.holdsHim(); }
   takesTap() { this.now.takesTap(); }
   drawHero(c: CanvasRenderingContext2D, host: PieceHost) { return this.now.drawHero(c, host); }
-  draw(c: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) { this.now.draw(c, layer, host); }
-  glows(host: PieceHost) { return this.now.glows(host); }
+  draw(c: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
+    this.now.draw(c, layer, host);
+    // (from the second wood to the third she carries nobody: the picture goes dark a moment, lights and all, and it is another place)
+    const a = layer === 'glow' ? Math.max(this.now.dims, this.opens) : 0; if (a > 0) { c.fillStyle = `rgba(20, 20, 36, ${a.toFixed(3)})`; c.fillRect(-40, -40, host.view.w + 80, host.view.h + 80); }
+  }
+  /** her nine pages, at the top of the picture: read, and those he would have for letting go this moment */
+  private readonly count: PageCount = { rounds: 0, round: 0, need: 0, read: 0, glows: 0 };
+  windows() { const m = this.now.m; return Object.assign(this.count, { rounds: this.rows.length, round: this.round, need: m.need, read: m.pages, glows: this.glowing }); }
   /** nine pages, three a round (Easy: two) */
   far() { return (this.round + this.now.far()) / this.rows.length; }
   /** Dot sits on his head, facing backward, and says her own few words there: no second one by him, and nobody else's card over the wood */

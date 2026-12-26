@@ -25,7 +25,7 @@ const scatter = (i: number): number => { const v = Math.sin(i * 127.1 + 311.7) *
 /** so near under a flower must his flick begin (px) */
 const INTO = 85;
 /** THE SECOND SEAM (the lead, 12-24): her sixth page read, she yawns, looks at him, misses the bough with one foot, and is off without him; he wakes by himself and looks after her (s) */
-const ALONE = { yawns: 0.3, looks: 1.1, slips: 1.45, off: 2.05, ends: 3.1 } as const;
+const ALONE = { yawns: 0.3, looks: 1.1, slips: 1.45, off: 2.05, ends: 3.1, dims: 0.4 } as const;
 /** how dark it is outside his light, round by round: it gets thin */
 const DARK = [0.9, 0.9, 0.72] as const;
 const SEAM = { rests: 0.7, takes: 0.5, off: 0.9, down: 1, up: 0.7 } as const;
@@ -182,6 +182,8 @@ export class MonarchPiece implements StagePiece {
   /** nobody strikes anybody here: a tap only turns her page, and a thumb that rests on the glass only keeps his eyes open (ENG-W6BASKET's hook) */
   takesTap() { this.m.turn(); }
   private get bringing() { return this.brings !== null && this.brings < SEAM.down; }
+  /** the second seam goes dark at its very end (0 to 1): the next wood is another place (monarchNights.ts opens it again) */
+  get dims() { return Math.max(0, Math.min(1, (this.alone - ALONE.ends + ALONE.dims) / ALONE.dims)); }
   /** the second seam: how long it has gone (s), or -1 */
   private get alone() { return this.m.mode === 'won' && !!this.row.flowers ? this.over : -1; }
   /** where his feet are as she sets him down: on the floor, or hanging in the first flower */
