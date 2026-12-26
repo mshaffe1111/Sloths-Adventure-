@@ -54,6 +54,14 @@ test('the liana hangs clear in front of the bough he comes from, in gray and in 
   }
   assert.ok(near >= 5 && far >= 5, `${near} ${far}`);
 });
+test('on the way out a thumb held right takes him over every gap after a moment, with nobody near; with one of them near he stays lying, and so he does on the way home', () => {
+  const at = (g: { x0: number; x1: number; y: number }, dir: 1 | -1, near: boolean) => {
+    const { t, q } = level(), L = q.land_; Object.assign(t.p, { x: dir > 0 ? g.x0 - 80 : g.x1 + 80, y: g.y, vx: 0, vy: 0, climbing: false }); for (let k = 0; k < 6; k++) t.frame({}); L.walkers.forEach((w, i) => { if (near && !i) { L.of[i].found = L.of[i].fooled = true; Object.assign(w, { how: 'waits', t: 0, x: g.x1 + 20, y: g.y, dir: -1 }); } });
+    let lay = 0; for (let k = 0; k < 75; k++) { t.frame(dir > 0 ? { right: true } : { left: true }); if (q.run.hangs) lay++; } return { lay: lay / 30, x: t.p.x, hangs: !!q.run.hangs };
+  };
+  const G = level().q.land_.row.gaps; for (const g of G.slice(0, 3)) { const o = at(g, 1, false); assert.ok(o.lay > 0.7 && o.lay < 1.1, `${g.x0}: he lay ${o.lay} s`); assert.ok(o.x > g.x1 + 60, `${g.x0}: ${o.x}`); }
+  assert.ok(at(G[0], 1, true).hangs, 'one near him'); assert.ok(at(G[1], -1, false).hangs, 'homeward');
+});
 test('he goes up with five: she asks, once; he may go out again, and whom he finds then she counts; the bed waits for the others', () => {
   const { t, q, wait } = level(), L = q.land_, h = L.row.ground!.home, put = (x: number, y = h.y) => Object.assign(t.p, { x, y, vx: 0, vy: 0, climbing: false }); put(h.x + 120); wait(0.3); assert.equal(q.run, L);
   L.walkers.forEach((w, i) => { if (i < 5) { L.of[i].found = L.of[i].fooled = true; Object.assign(w, { how: 'home', t: 0, x: h.x + GROUND.heap * i, y: h.y }); } }); wait(0.5); const g = q.tree.run.row.gaps[1], x = (g.x0 + g.x1) / 2; put(x); wait(0.5); assert.equal(q.tree.n, 5);
