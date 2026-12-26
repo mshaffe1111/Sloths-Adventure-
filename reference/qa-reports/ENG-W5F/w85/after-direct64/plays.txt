@@ -1,0 +1,50 @@
+== the toy's page, real touches: whole toy, stairs, last gap
+w1  whole react 300 upright: OVER, 2 petals in 62.9 s, petals 2, misses 0 (none)
+w2  whole react 300 sideways: OVER, 3 petals in 58.6 s, petals 3, misses 0 (none)
+w3  whole react 300 upright: OVER, 4 petals in 64.6 s, petals 4, misses 0 (none)
+w4  whole react 300 sideways: OVER, 3 petals in 62.2 s, petals 3, misses 0 (none)
+w5  whole react 500 upright: OVER, 1 petals in 64.4 s, petals 1, misses 0 (none)
+w6  whole react 500 upright: OVER, 3 petals in 66.4 s, petals 3, misses 0 (none)
+w7  whole react 500 sideways: OVER, 3 petals in 82.4 s, petals 3, misses 2 (moth 3: 1, moth 5: 1)
+w8  whole react 300 upright: OVER, 3 petals in 64.7 s, petals 3, misses 0 (none)
+w9  whole MASH upright: NOT over in 60.0 s, petals 0, misses 0 (none)
+s1  stairs react 300 upright: OVER, 1 petals in 13.5 s, petals 1, misses 0 (none)
+s2  stairs react 500 upright: OVER, 1 petals in 13.8 s, petals 1, misses 0 (none)
+s3  stairs react 300 sideways: OVER, 1 petals in 13.5 s, petals 1, misses 0 (none)
+s4  stairs react 500 sideways: OVER, 1 petals in 13.7 s, petals 1, misses 0 (none)
+L1  last react 300 upright: OVER in 22.8 s, petals 0, misses 0 (none)
+L2  last react 300 sideways: OVER in 22.0 s, petals 0, misses 0 (none)
+L3  last react 500 upright: OVER in 25.0 s, petals 0, misses 0 (none)
+L4  last react 300 upright LEANS BACK: OVER in 27.1 s, petals 0, misses 0 (none)
+L5  last react 500 upright LEANS BACK: OVER in 25.2 s, petals 0, misses 0 (none)
+L6  last react 300 upright: NOT over in 60.0 s, petals 0, misses 7 (moth 1: 7)
+e1  last react 300 upright: OVER in 24.0 s, petals 0, misses 0 (none)
+e2  last react 300 sideways: OVER in 22.0 s, petals 0, misses 0 (none)
+== bring her along by itself
+a1  along, knows, react 300 upright: OVER in 13.5 s, pushed her off 1, fell 0, petals 1 of 2
+a2  along, knows, react 300 sideways: OVER in 16.8 s, pushed her off 2, fell 0, petals 2 of 2
+a3  along, knows, react 300 upright: OVER in 17.9 s, pushed her off 2, fell 1, petals 2 of 2
+a4  along, hops, react 300 upright: OVER in 23.9 s, pushed her off 3, fell 0, petals 1 of 2
+a5  along, leaves, react 300 upright: OVER in 25.3 s, pushed her off 2, fell 1, petals 0 of 2
+a6  along, hops, react 300 sideways: OVER in 20.5 s, pushed her off 3, fell 1, petals 0 of 2
+a7  along, leaves, react 500 upright: OVER in 25.2 s, pushed her off 2, fell 1, petals 0 of 2
+a8  along, hops, react 500 upright: OVER in 25.6 s, pushed her off 4, fell 1, petals 1 of 2
+== a2c8a12c8 (Matt's phone), engine: grab her, never flick, 30 s
+whole moth 1 thumb none held 3.5 s, lowest 490 px under the bank, stands after 6.4 s
+whole moth 2 thumb none held 3.1 s, lowest 859 px under the bank, stands after 3.7 s
+whole moth 3 thumb none held 6.6 s, lowest 1300 px under the bank, stands after 6.9 s
+whole moth 1 thumb right held 3.5 s, lowest 475 px under the bank, stands after 6.3 s
+whole moth 2 thumb right held 3.1 s, lowest 851 px under the bank, stands after 3.7 s
+whole moth 3 thumb right held 6.5 s, lowest 1324 px under the bank, stands after 6.9 s
+whole moth 1 thumb left held 3.5 s, lowest 490 px under the bank, stands after 6.4 s
+whole moth 2 thumb left held 3.1 s, lowest 859 px under the bank, stands after 3.7 s
+whole moth 3 thumb left held 6.6 s, lowest 1300 px under the bank, stands after 6.9 s
+first moth 1 thumb none held 3.5 s, lowest 490 px under the bank, stands after 5.5 s
+first moth 1 thumb right held 3.5 s, lowest 475 px under the bank, stands after 5.4 s
+first moth 1 thumb left held 3.5 s, lowest 490 px under the bank, stands after 5.5 s
+stairs moth 1 thumb none held 3.1 s, lowest 669 px under the bank, stands after 3.5 s
+stairs moth 1 thumb right held 3.1 s, lowest 661 px under the bank, stands after 3.5 s
+stairs moth 1 thumb left held 3.1 s, lowest 669 px under the bank, stands after 3.5 s
+last moth 1 thumb none held 30.0 s, lowest 6529 px under the bank, stands NEVER in 30 s
+last moth 1 thumb right held 30.0 s, lowest 6529 px under the bank, stands NEVER in 30 s
+last moth 1 thumb left held 30.0 s, lowest 6529 px under the bank, stands NEVER in 30 s

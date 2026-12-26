@@ -460,7 +460,7 @@ export const DOT_HINTS: Record<string, string> = {
   w7_pocket: 'Falling Floors. My ribbon fell too. Find it for me?',
   w7_snail: 'The Hollow Crowns. Ten chairs, and not one is for him.',
   w8_note: "Night Blooms, near the start. One flower doesn't sleep. It rings.",
-  w8_keepsake: 'Next Branch. Crouch by the ferns. Then the next one.',
+  w8_keepsake: "Next Branch. Stand very still. She'll take you to the ferns.",
   w8_book: "Light Sleepers, the middle tree. One fern isn't only a fern.",
   w8_pocket: "Glide by Moonlight. My map! Up the dead tree. Fall long!",
   w8_snail: "Long Swings. Pale one, twice! Let go late. She throws high.",

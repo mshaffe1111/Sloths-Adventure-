@@ -1,0 +1,87 @@
+Every flick lifts the finger 0.1 to 0.25 s after it began, unless it says so. == the toy's page, real touches: whole toy (w), last gap (L; w9 finger stays, wa Easy, wb mashes)
+w1  whole react 300 upright: OVER, 1 petals in 69.3 s, petals 1, misses 1 (moth 5: 1)
+w2  whole react 300 sideways: OVER, 1 petals in 64.3 s, petals 1, misses 1 (moth 5: 1)
+w3  whole react 500 upright: OVER, 1 petals in 61.4 s, petals 1, misses 0 (none)
+w4  whole react 500 sideways: OVER, 1 petals in 81.0 s, petals 1, misses 2 (moth 5: 2)
+w5  whole react 300 upright: OVER, 3 petals in 65.7 s, petals 3, misses 0 (none)
+w6  whole react 300 sideways: OVER, 3 petals in 68.8 s, petals 3, misses 1 (moth 3: 1)
+w7  whole react 300 upright LEANS BACK: OVER, 1 petals in 62.6 s, petals 1, misses 0 (none)
+w8  whole react 500 sideways LEANS BACK: OVER, 1 petals in 86.2 s, petals 1, misses 2 (moth 5: 2)
+w9  whole react 300 upright: OVER, 1 petals in 58.9 s, petals 1, misses 0 (none)
+wa  whole react 300 upright EASY: OVER, 1 petals in 60.8 s, petals 1, misses 0 (none)
+wb  whole MASH upright: NOT over in 180.1 s, petals 0, misses 2 (moth 1: 2)
+L1  last react 300 upright: OVER in 23.6 s, petals 0, misses 0 (none)
+L2  last react 300 sideways: OVER in 21.5 s, petals 0, misses 0 (none)
+L3  last react 500 upright: OVER in 24.5 s, petals 0, misses 0 (none)
+== bring her along by itself
+a1  along, knows, react 300 upright: OVER in 12.9 s, pushed her off 1, fell 0, petals 0 of 2
+a2  along, knows, react 300 sideways: OVER in 14.0 s, pushed her off 2, fell 0, petals 1 of 2
+a3  along, knows, react 300 upright: OVER in 17.3 s, pushed her off 2, fell 0, petals 2 of 2
+a4  along, hops, react 300 upright: OVER in 21.8 s, pushed her off 4, fell 0, petals 0 of 2
+a5  along, leaves, react 500 upright: OVER in 14.4 s, pushed her off 2, fell 1, petals 0 of 2
+a6  along, hops, react 300 sideways: OVER in 21.8 s, pushed her off 4, fell 0, petals 0 of 2
+a7  along, leaves, react 300 upright: OVER in 14.4 s, pushed her off 2, fell 1, petals 0 of 2
+a8  along, knows, react 500 upright: OVER in 17.6 s, pushed her off 2, fell 0, petals 1 of 2
+a9  along, knows, react 300 sideways: OVER in 17.3 s, pushed her off 2, fell 0, petals 1 of 2
+b1  along, knows, react 300 upright: OVER in 17.3 s, pushed her off 2, fell 0, petals 1 of 2
+== the lamps by themselves
+s1  light, sees, react 300 upright: OVER in 15.6 s, let go 4, fell 0, she came after him 1, caught again 0, he is at least 37 px tall on the ground and 37 in the air, petal no
+s2  light, sees, react 300 sideways: OVER in 15.8 s, let go 4, fell 0, she came after him 1, caught again 0, he is at least 47 px tall on the ground and 41 in the air, petal no
+== engine, 12 plays each, 120 s
+first wait 0.3: over 12 of 12, first go 12, misses middle 0 most 0, s middle 4.2
+first wait 0.5: over 12 of 12, first go 12, misses middle 0 most 0, s middle 4.2
+first back 0.3: over 12 of 12, first go 12, misses middle 0 most 0, s middle 4.6
+first back 0.5: over 12 of 12, first go 12, misses middle 0 most 0, s middle 4.5
+first stay 0.3: over 12 of 12, first go 12, misses middle 0 most 0, s middle 4.2
+first stay 0.5: over 12 of 12, first go 12, misses middle 0 most 0, s middle 4.2
+first off 0.3: over 12 of 12, first go 2, misses middle 4 most 18, s middle 20.0
+first mash 0.3: over 0 of 12, first go 0, misses middle 23 most 27, s middle 120.0
+first mashleaf 0.3: over 12 of 12, first go 10, misses middle 0 most 3, s middle 3.4
+first run 0.3: over 0 of 12, first go 0, misses middle 38 most 38, s middle 120.0
+first new 0.3: over 12 of 12, first go 9, misses middle 0 most 1, s middle 4.2
+first new 0.5: over 12 of 12, first go 9, misses middle 0 most 1, s middle 4.3
+stairs wait 0.3: over 12 of 12, first go 12, misses middle 0 most 0, s middle 7.8
+stairs wait 0.5: over 12 of 12, first go 12, misses middle 0 most 0, s middle 8.1
+stairs back 0.3: over 12 of 12, first go 12, misses middle 0 most 0, s middle 8.0
+stairs back 0.5: over 12 of 12, first go 12, misses middle 0 most 0, s middle 8.3
+stairs stay 0.3: over 12 of 12, first go 12, misses middle 0 most 0, s middle 7.8
+stairs stay 0.5: over 12 of 12, first go 12, misses middle 0 most 0, s middle 8.1
+stairs off 0.3: over 12 of 12, first go 1, misses middle 2 most 4, s middle 14.9
+stairs mash 0.3: over 0 of 12, first go 0, misses middle 32 most 33, s middle 120.0
+stairs mashleaf 0.3: over 0 of 12, first go 0, misses middle 6 most 9, s middle 120.0
+stairs run 0.3: over 0 of 12, first go 0, misses middle 27 most 27, s middle 120.0
+stairs new 0.3: over 12 of 12, first go 8, misses middle 0 most 3, s middle 7.8
+stairs new 0.5: over 12 of 12, first go 9, misses middle 0 most 2, s middle 8.1
+last wait 0.3: over 12 of 12, first go 12, misses middle 0 most 0, s middle 15.3
+last wait 0.5: over 12 of 12, first go 12, misses middle 0 most 0, s middle 16.3
+last back 0.3: over 12 of 12, first go 12, misses middle 0 most 0, s middle 16.2
+last back 0.5: over 12 of 12, first go 12, misses middle 0 most 0, s middle 16.4
+last stay 0.3: over 12 of 12, first go 12, misses middle 0 most 0, s middle 15.3
+last stay 0.5: over 12 of 12, first go 12, misses middle 0 most 0, s middle 16.3
+last off 0.3: over 0 of 12, first go 0, misses middle 24 most 24, s middle 120.0
+last mash 0.3: over 0 of 12, first go 0, misses middle 32 most 33, s middle 120.0
+last mashleaf 0.3: over 0 of 12, first go 0, misses middle 5 most 7, s middle 120.0
+last run 0.3: over 0 of 12, first go 0, misses middle 27 most 27, s middle 120.0
+last new 0.3: over 12 of 12, first go 6, misses middle 1 most 6, s middle 17.8
+last new 0.5: over 12 of 12, first go 6, misses middle 1 most 6, s middle 18.6
+== engine: the lamps, let go after 0..350 degrees of the round: O over, a her hands again, f fell, > the next lamp
+lamp 1 0.1 right   aaaaaaaaaaOOOOOOOOfffffffffffffffaaa
+lamp 1 0.25 right  aaaaaaaaaaaOOOOOOOOffffffffffffffaaa
+lamp 1 0.1 off     aaaaaaaaaOOOOOOOOffffffffffffffaaaaa
+lamp 1 0.25 off    aaaaaaaaaaaOOOOOOOOffffffffffffffaaa
+lamp 1 held        aaaaaaOOOOOOOOOOOOOffffffffffffaaaaa
+lamp 2 0.1 right   aAAAAAAAAA*OOOOOOOfffffffffffffffaaa
+lamp 2 0.25 right  aAAAAAAAAAAOOOOOOOOffffffffffffffaaa
+lamp 2 0.1 off     aAAAAAAAA**OOOOOOffffffffffffffaaaaa
+lamp 2 0.25 off    aAAAAAAAAAAOOOOOOOOffffffffffffffaaa
+lamp 2 held        aAAAAA*****OOOOOOOOffffffffffffaaaaa
+lamp 3 0.1 right   aaaaaa>>>>>>>>>>>>>>>>>ffffffffffaaa
+lamp 3 0.25 right  aaaaaa>>>>>>>>>>>>>>>>>ffffffffffaaa
+lamp 3 0.1 off     aaaaaa>>>>>>>>>>>>>>>>>ffffffffaaaaa
+lamp 3 0.25 off    aaaaaa>>>>>>>>>>>>>>>>>ffffffffffaaa
+lamp 3 held        aaaaaa>>>>>>>>>>>>>>>>>fffffff>>>aaa
+lamp 4 0.1 right   ffffffffffffOOOOOOOOOOOffffffffffaff
+lamp 4 0.25 right  aaaaafffffffOOOOOOOOOOOffffffffffaaa
+lamp 4 0.1 off     ffffffffffffOOOOOOOffffffaaaaaaaaaff
+lamp 4 0.25 off    aaaaafffffffOOOOOOOOOOOffffffffffaaa
+lamp 4 held        aaaaaaaaffffOOOOOOOOOOOOOOOOOOOaaaaa

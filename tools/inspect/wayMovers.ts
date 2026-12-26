@@ -58,6 +58,13 @@ const OF: Record<string, (q: never, p: Him, dir: number, on: number) => Stir> = 
   // where two rows stand nose to nose on him, holding on is the wrong thing: they try again and again, and whoever is stuck there is not busy (ENG-BOTS2)
   sleepwalk: (q: { run: { hangs: unknown; over(): ReadonlyArray<{ nap?: boolean }>; walkers: ReadonlyArray<{ x: number; y: number; how: string }>; noses?: number; shuts?: unknown } }, p) =>
     (q.run.hangs && q.run.over().some((w) => !w.nap) ? (q.run.noses && !q.run.shuts ? 'watch' : 'deed') : q.run.walkers.some((w) => ['walks', 'climbs', 'hops', 'floats'].includes(w.how) && Math.abs(w.x - p.x) < STIRS.near / 2 && Math.abs(w.y - p.y) < 320) ? 'watch' : null),
+  // the offended moth (oneMothPiece.ts; 8-5, ENG-W5F): while she has him over a flower, round a light or behind the firefly she steers, and WHEN he lets go is all of it: that is the deed. What he has set going is on
+  // its way: she falls to a flower and comes back up to him, lifts him, is after a firefly with him in tow, comes to the light he threw; he says he is sorry and she looks at him. Walking under her is nothing
+  moth: (q: { leg?: { kind: string; has?: boolean | string; on?: { mode: string } | null; stand?: unknown; jar?: string; moths?: ReadonlyArray<{ mode: string }> }; stops?(): boolean }) => {
+    const l = q.leg; if (!l) return null; const m = l.on?.mode ?? l.moths?.[0]?.mode ?? '';
+    if (l.kind !== 'along' && l.kind !== 'mothQuiet' && (l.has === true || m === 'held' || l.stand)) return 'deed';
+    return q.stops?.() || l.has === 'tows' || l.has === 'hangs' || ['lifts', 'drop', 'bud', 'thrown'].includes(m) || l.jar === 'flies' || l.jar === 'hooked' ? 'watch' : null;
+  },
   // the night tree (nightTree.ts, tiptoe.ts; ENG-W6LIGHTS). By the three doors, the little one on his back: an ear that has heard him goes up while he moves, and he has to stand before it is all the way up, or
   // an eye is open on him, or he is looked at: that is the deed, as it is under the basket's ears; what a sleeper gives the little one is on its way. In a tree: all of them are in bed, and the last bed is lit
   // for him (Dot comes, he lies down). Nobody hears him, everybody strolls far off: nothing

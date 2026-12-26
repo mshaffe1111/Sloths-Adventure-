@@ -1,0 +1,20 @@
+g1  light, guesses, react 300 upright: NOT over in 90.0 s, let go 22, fell 12, she came after him 1, caught again 8, he is at least 39 px tall on the ground and 41 in the air, petal no
+g2  light, guesses, react 300 sideways: OVER in 74.5 s, let go 20, fell 8, she came after him 2, caught again 7, he is at least 46 px tall on the ground and 39 in the air, petal yes
+g3  light, guesses, react 300 upright: OVER in 29.0 s, let go 7, fell 2, she came after him 1, caught again 1, he is at least 31 px tall on the ground and 41 in the air, petal yes
+m1  light, mash, react 300 upright: NOT over in 60.1 s, let go 18, fell 16, she came after him 0, caught again 2, he is at least 64 px tall on the ground and 31 in the air, petal no
+p1  light, sees, react 300 upright: OVER in 17.0 s, let go 4, fell 0, she came after him 1, caught again 0, he is at least 31 px tall on the ground and 41 in the air, petal yes
+p2  light, sees, react 300 sideways: OVER in 17.0 s, let go 4, fell 0, she came after him 1, caught again 0, he is at least 47 px tall on the ground and 41 in the air, petal yes
+p3  light, sees, react 300 upright: OVER in 17.0 s, let go 4, fell 0, she came after him 1, caught again 0, he is at least 31 px tall on the ground and 41 in the air, petal yes
+p4  light, sees, react 500 upright: OVER in 17.3 s, let go 4, fell 0, she came after him 1, caught again 0, he is at least 31 px tall on the ground and 41 in the air, petal yes
+p5  light, sees, react 500 sideways: OVER in 16.9 s, let go 4, fell 0, she came after him 1, caught again 0, he is at least 47 px tall on the ground and 41 in the air, petal yes
+p6  light, sees, react 300 upright: OVER in 16.9 s, let go 4, fell 0, she came after him 1, caught again 0, he is at least 31 px tall on the ground and 41 in the air, petal yes
+p7  light, sees, react 300 sideways: OVER in 16.7 s, let go 4, fell 0, she came after him 1, caught again 0, he is at least 47 px tall on the ground and 41 in the air, petal yes
+p8  light, sees, react 500 upright: OVER in 17.2 s, let go 4, fell 0, she came after him 1, caught again 0, he is at least 31 px tall on the ground and 41 in the air, petal yes
+r1  light, sees, react 500 upright: OVER in 17.4 s, let go 4, fell 0, she came after him 1, caught again 0, he is at least 31 px tall on the ground and 41 in the air, petal no
+r2  light, sees, react 500 sideways: OVER in 16.9 s, let go 4, fell 0, she came after him 1, caught again 0, he is at least 47 px tall on the ground and 40 in the air, petal no
+s1  light, sees, react 300 upright: OVER in 16.7 s, let go 4, fell 0, she came after him 1, caught again 0, he is at least 31 px tall on the ground and 41 in the air, petal no
+s2  light, sees, react 300 sideways: OVER in 16.9 s, let go 4, fell 0, she came after him 1, caught again 0, he is at least 47 px tall on the ground and 41 in the air, petal yes
+whole react 300 upright: OVER, 2 petals in 63.8 s, petals 2, misses 0 (none)
+whole react 300 sideways: OVER, 1 petals in 60.8 s, petals 1, misses 0 (none)
+whole react 300 upright: OVER, 6 petals in 73.4 s, petals 6, misses 0 (none)
+whole react 500 upright LEANS BACK: OVER, 1 petals in 88.0 s, petals 1, misses 2 (moth 5: 2)

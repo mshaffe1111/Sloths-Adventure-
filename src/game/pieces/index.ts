@@ -114,6 +114,13 @@ import { ROLLER_PIECE } from './rollerPiece.ts'; // (ENG-W6HERD)
 import { SLEEPWALK_PIECE } from './sleepwalkPiece.ts'; // (ENG-W6HERD)
 import { LIT_WORD_PIECE } from './litWordPiece.ts'; // (ENG-W6HERD)
 import { GRAY_PIECE } from './grayPiece.ts';
+import { MOTH_PIECE } from './mothPiece.ts'; // (ENG-W5F: World 8)
+import { ALONG_PIECE } from './alongPiece.ts'; // (ENG-W5F)
+import { MOTH_FLY_PIECE } from './mothFlyPiece.ts'; // [ENG-W5F]
+import { MOTH_LIGHT_PIECE } from './mothLightPiece.ts'; // [ENG-W5F] a trial
+import { ONE_MOTH_PIECE } from './oneMothPiece.ts'; // (ENG-W5F)
+import { MOTH_MEET_PIECE } from './mothMeetPiece.ts'; // [ENG-W5F]
+import { MOTH_QUIET_PIECE } from './mothQuietPiece.ts'; // [ENG-W5F]
 import { HALL_PIECE } from './hallPiece.ts';
 import { DREAM_PIECE } from './dreamPiece.ts';
 import { MONARCH_PIECE } from './monarchNights.ts'; // (DIRECT-65)
@@ -139,6 +146,7 @@ PIECE_KINDS.push(FIST_VINE_PIECE, SNEEZE_PIECE, CLIMB_STONES_PIECE, MISS_FALL_PI
 PIECE_KINDS.unshift(WALL_WATER_PIECE); // (ENG-W6LEAF: an old wall lies under every other piece)
 PIECE_KINDS.push(TIPTOE_PIECE); // (ENG-W6LIGHTS)
 PIECE_KINDS.push(ROLLER_PIECE, SLEEPWALK_PIECE); // (ENG-W6HERD)
+PIECE_KINDS.push(MOTH_PIECE, ALONG_PIECE, ONE_MOTH_PIECE, MOTH_LIGHT_PIECE, MOTH_MEET_PIECE, MOTH_QUIET_PIECE, MOTH_FLY_PIECE); // (ENG-W5F: 8-5)
 PIECE_KINDS.push(SWOOP_PIECE); // (ENG-SWIM: 8-6's flying)
 PIECE_KINDS.push(WAYS_PIECE); // (ENG-W6MUD: 7-8's tower)
 PIECE_KINDS.push(WOOD_VOICE_PIECE); // (ENG-W6BASKET: 8-9)

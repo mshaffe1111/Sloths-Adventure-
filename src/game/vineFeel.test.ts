@@ -74,7 +74,7 @@ test('a push from outside the climb (a bough he climbed into) is drawn from wher
 // trunk and a jump at one, the vault off a top facing each way, the push between two field vines and the leap across. Proven on World 1's
 // tower (1-4: cleared vines, a vine field), 1-5 (a trunk standing at its bough's very end) and World 6's 6-1, on both settings.
 // (once 6-1 is laid by hand, another rolled stage with trunks to climb)
-for (const [id, seed] of [['1-4', 1], ['1-5', 1], [rolledSample('6-1', '8-5', '7-5'), 1]] as const) {
+for (const [id, seed] of [['1-4', 1], ['1-5', 1], [rolledSample('6-1', '7-5', '8-5'), 1]] as const) {
   test(`${id}: every vine move draws with no snap (worst jerk 12 px, was 17-50) while the body snaps exactly as before`, () => {
     for (const d of ['normal', 'easy'] as const) {
       setDifficulty(d);

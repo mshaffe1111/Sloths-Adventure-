@@ -186,6 +186,8 @@ export interface GeneratedStage {
   dug?: import('./dugHall.ts').DugHall[];
   /** drawn lean (direct/lay.ts DirectLayout.lean, lean.ts; ENG-LIGHT) */
   lean?: true;
+  /** none of the world's lit dressing (direct/lay.ts DirectLayout.clearNight, clearNight.ts) [ENG-W5F] */
+  clearNight?: true;
   /** Dot is away for the whole level (direct/lay.ts DirectLayout.dotAway; ENG-W6LIGHTS): the engine says none of its own lines */
   dotAway?: true;
   /** the hour turns as he goes (hourRow.ts, ENG-LIGHT) */
@@ -380,6 +382,9 @@ export interface GeneratedStage {
   travel?: import('./scenery.ts').Travel;
   /** a gray toy: drawn flat, with no paint (pieces/grayPiece.ts) */
   gray?: true | 'night';
+  /** THE OFFENDED MOTH (moth.ts; pieces/mothPiece.ts runs and draws it; ENG-W5F) */
+  moths?: readonly import('./moth.ts').MothRow[];
+  greatMoth?: import('./moth.ts').GreatMoth;
   /** what stands over him as he steps into its door, instead of its world's line (engine.ts SHRINE_LINE): at most eight words, in cream */
   doorSays?: string;
   /** nothing of its world's own hangs, drifts or shades before the picture (direct/lay.ts DirectLayout.bareAir) (DIRECT-68) */

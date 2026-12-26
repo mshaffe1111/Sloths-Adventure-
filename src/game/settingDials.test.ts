@@ -152,7 +152,7 @@ for (const d of process.argv[2].split(',')) {
 const plan = (st: unknown) => (st as { gen2: { plan: Array<{ template: string }> } }).gen2.plan.map((p) => p.template);
 const kinds = (st: { enemies: Array<{ type: string }> }) => [...new Set(st.enemies.map((e) => e.type))].sort();
 test("R-165.258: 8-5 lays its tayra on Easy as on Normal, built as a phone builds each (the engine's dials set first)", () => {
-  const c = cfgOf('8-5');
+  const c = cfgOf(rolledSample('8-5')); // (its old roll: laid by hand since 12-26)
   applySetting('easy');
   const e = generateStage(c, 'easy');
   applySetting('normal');

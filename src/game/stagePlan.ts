@@ -211,7 +211,8 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     { ...S('vine_runner', 'Long Swings', 'Let the night monkeys throw you across.'), end: 'let the monkeys throw\u00a0you', untimed: true },
     // (8-4 is a direct level (direct/level84.ts), out and home again; its words and its star the lead's, 12-25)
     { ...S('sprint', 'Lights Out', "A jar of lights, and it's past their bedtime."), travel: 'stay', end: 'take the lights home\u00a0to\u00a0bed', untimed: true },
-    S('vine_runner', 'Next Branch', 'Next branch, then the one after.'),
+    // (direct/level85.ts: one offended moth all through; its third star is the four petals only she brings him to, OneMothPiece.star)
+    { ...S('vine_runner', 'Next Branch', 'Next branch, then the one after.'), end: 'cross by moth', untimed: true },
     { ...S('stealth', 'Glide by Moonlight', "Don't wake anybody."), end: "don't wake anybody", untimed: true }, // (its third star: nobody woken, SwoopPiece.star)
     // (direct/level87.ts: it ends by itself, when Dot is in bed with the seven)
     { ...S('stealth', 'The Tallest Tree', 'Get the little sleepwalkers home to bed.'), travel: 'stay', end: 'get them to\u00a0bed', untimed: true, noTrail: true, asides: false },

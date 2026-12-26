@@ -726,6 +726,17 @@ export function drawKitColumn(ctx: CanvasRenderingContext2D, n: Name, cx: number
     ctx.drawImage(img, f.x, f.y, f.w, f.h, cx - w / 2, y, w, h);
   }
 }
+/** [ENG-W5F] the kit's great tree (its 'wall' picture, roots and all) standing on `foot`, `w` wide, up to `top`: once whole, and above it its upper part again and again, every other one upside down, so that bark meets
+ *  its own bark. False until the kit has loaded */
+export function drawKitTree(ctx: CanvasRenderingContext2D, cx: number, top: number, foot: number, w: number): boolean {
+  if (!protoArtReady() || foot <= top) return false;
+  const { img, f } = pieceOf('wall'), k = w / f.w, x = cx - w / 2, part = f.h * 0.42, h = part * k;
+  for (let y = foot - f.h * k - h, over = true; y + h > top; y -= h, over = !over) {
+    ctx.save(); ctx.translate(x, over ? y + h : y); ctx.scale(1, over ? -1 : 1); ctx.drawImage(img, f.x, f.y + 2, f.w, part - 2, 0, -1, w, h + 2); ctx.restore();
+  }
+  ctx.drawImage(img, f.x, f.y + 2, f.w, f.h - 2, x, foot - f.h * k, w, f.h * k);
+  return true;
+}
 /** one piece of the painted World 1 kit filling a box (the journal's demo scenes); false until the kit has loaded */
 export function drawKitPiece(ctx: CanvasRenderingContext2D, n: Name, x: number, y: number, w: number, h: number): boolean {
   if (!protoArtReady()) return false;
@@ -1932,6 +1943,8 @@ function releaseWallChunks() {
   wallChunks = null;
 }
 
+/** kits whose root wall has no moss on its top: it starts under the bank's own grass, or its bare bark stands over it as a strip (8-5's cliffs; ART-W6, 12-25) */
+const BARE_WALL: ReadonlySet<number> = new Set([8]);
 /** the face of the high canopy wall: the painted root wall, once, from its mossy lip down to the ground */
 export function drawWallArt(ctx: CanvasRenderingContext2D, x: number, top: number, bottom: number, w: number): boolean {
   if (!protoArtReady()) return false;
@@ -2397,7 +2410,7 @@ function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks:
     // (World 7's high ledges are faced with the temple wall: no root wall beside it)
     if (how.isWall && !high) {
       const wallBottom = banks.find((q) => Math.abs(q.x + q.width - p.x) < 2)!.y + SOIL_TUCK;
-      drawWallArt(ctx, p.x, p.y, wallBottom, 230);
+      drawWallArt(ctx, p.x + (BARE_WALL.has(kitWorld) ? 14 : 0) /* [ENG-W5F] (its flared foot stood out past the cliff, a pale blue notch in the corner: READ-1, 12-25) */, p.y + (BARE_WALL.has(kitWorld) ? 34 : 0), wallBottom, 230);
     }
     // (every bank, moss floors too, is the painted ground: the moss strip is for the journal's small scenes)
     // (a World 7 high ledge's sides over a floor HIGH_LEDGE or more below: the soil wraps round the wall's corner there, w7TempleArt.ts)
