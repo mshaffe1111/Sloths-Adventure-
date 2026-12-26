@@ -1,4 +1,69 @@
-# 9-5 LAVA STEPS in gray (ENG-W5H, Fri 12-25)
+# 9-5 LAVA STEPS, THE WHOLE LEVEL (ENG-W5H, Sat 12-26)
+
+**State:** the full level stands, both settings, in gray and in ART-W6's paint: seven walls, and four roads between them. `python3 tools/testlink/build.py --toy w95l`; in the game `window.__play('9-57')` (paint) or `'9-56'` (gray). Base main b1670be5f.
+**Next step:** SCOUT-W7 reads it cold; a real child's thumb; then it is joined to World 9's list as 9-5.
+
+## The level
+| Part | What is new in it | Half of a child's hands need, Normal / Easy |
+|---|---|---|
+| road 1 | red plates under his ordinary feet | 11 / 11 s |
+| walls 1, 2 | the flick; which one first? | 4 / 4, 9 / 9 |
+| road 2, out and home | the way back is over the way out; a spur for who looks round | 18 / 17 |
+| wall 3 | the boulder hunts; the lizard shows him its back | 10 / 7 |
+| wall 4 | jump on it | 18 / 17 |
+| road 3 | the lizard runs ahead and leaves some red; on the way home the boulder comes at him on the road | 26 / 26 |
+| wall 5 | lead it to the far step | 18 / 29 |
+| wall 6 | TWO boulders: bring them together and they sleep for good | 24 / 24 |
+| road 4 | rest, petals | 14 / 14 |
+| wall 7 | a step short: up from its back | 14 / 20 |
+
+The end: it comes to sit beside him and sleeps. The camera steps back, the lava goes down, and his whole day stands there black under the volcano (stills 9 and 10).
+
+## Counted (the real engine, model hands, 300 plays each; `npx tsx tools/engine/play95.ts 300 child`)
+| Hand | Home | Half in | 9 of 10 in | Hearts lost, half / 9 of 10 |
+|---|---|---|---|---|
+| child, Normal | 300 of 300 | 190 s | 232 s | 5 / 9 |
+| child, Easy | 300 of 300 | 192 s | 232 s | 3 / 6 |
+| sure, Normal | 300 of 300 | 155 s | 184 s | 3 / 4 |
+| sure, Easy | 300 of 300 | 166 s | 204 s | 2 / 4 |
+
+None of 1,000 more child plays was under 2:00; the slowest took 5:56.
+Where a child's hearts go, a play: Normal wall 6 1.5, wall 3 0.9, wall 5 0.9, wall 4 0.8, wall 7 0.8, road 3 0.4. Easy wall 6 1.2, wall 5 1.0, wall 4 and 7 0.4 each, road 3 0.3.
+By touches on the built page (`tools/testlink/w95whole.mjs`), four plays, four times home, no page error: sure upright 159 s, sure sideways 161, child upright Easy 237, child sideways 257.
+Wall 5 took 78 s of 162 in the sketch's count. Here half of a child's hands need 18 to 19 s on Normal and 29 on Easy; over a minute need 5 of 100 and 11 of 100. I tried its help after the 2nd and 4th miss instead of your 3rd and 5th: no gain (4.4 against 4.8 of 100 on Normal, 12.4 against 10.8 on Easy). It stays as you ruled.
+
+## A fall
+On a road: back on the last plate or rock that held him, a heart on Normal, none on Easy. The boulder's road: back at its head. Walls as before. Normal has a heart at the head of each road, where his flag stands; Easy gives one for each whole wall (the lead, 12-26).
+
+## Found and cured today
+- Thrown up off the boulder's back on the road he had no second jump, and just missed the next plate. He has it again.
+- On the last px of a plate he and the boulder could stand side by side for good (1 play in 300). It has him now, as on a wall.
+- Upright the boulder sat outside the picture before it leapt. The view now holds both.
+- The last wall: one hand in ten lost 30 hearts there, jumping on it on the wrong step. After the third miss it comes down on the right one and waits.
+- The posts under the lifts ended in the air once the lava was gone. Each stands on something.
+- The goal sign said "reach the shrine"; there is none. "Climb to the top."
+
+## The last picture's cost
+At first 2,012 pictures and 2,800 fills and strokes a frame, sideways. Now 453 and 1 (upright 386): from so far off the plants of a floor are one small picture and the lights behind petals are not drawn (`src/game/farView.ts`, a marked line each in engine.ts, terrain.ts, readable.ts, vectorArt.ts, stageArt.ts; a test holds that no other piece opens so wide). The limit is 400: sideways it is over for the last five seconds. Not run: drawcheck (it does not know this level yet), a phone.
+
+## What a child won't see
+- That his own way home is what turned the plates red.
+- That two boulders can be brought together. Wall 6 can be done without that, about every second time; a child's hand loses most there.
+
+## What I don't trust
+- **"Harder than World 8" is not measured.** I found no such count for World 8's levels.
+- Model hands say how long and where; nothing about fun, or whether the boulder on the road scares or delights.
+- Sideways he is about 7 px high in the last picture. The tower reads; he hardly does.
+- The slowest tenth on Easy needs almost four minutes.
+
+## Not mine to say
+- Which find lies at the end of road 2's spur (its place is there: `tower95().find`; nothing lies on it).
+- Old words for 9-5: `src/components/stageClue.ts:112` "The Mountain Breathes", vents; `src/game/pokeyJournal.ts:145` the leaf over the vents.
+- To paint (ART-W6): the lift's stone, the small ledges, his "I can't".
+
+---
+
+# BEFORE IT: THE SKETCH in gray (Fri 12-25)
 
 **State:** the whole sketch runs on its own page, both ways up. `python3 tools/testlink/build.py --toy w95`; under `•••` each wall can be tried alone. Base main f4ea3b3b5. All ten of the lead's words of 12-25 are in it.
 **Next step:** SCOUT-W7 reads it again. Then a real child's thumb; then paint.
