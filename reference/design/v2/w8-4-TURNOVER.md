@@ -1,31 +1,29 @@
-# 8-4 "Lights Out": turnover (DIRECT-68, Fri 12-25, 6:00 PM)
-**Branch t-direct-68, work in progress.** The level is whole and can be played from end to end; nothing in it is half built. What it is and why: `w8-4-level.md`, "In its place" and READ-2's table.
-
-## Found and mended in the last hour: his jar was missing in the game
-Played in the game itself, the jar was nowhere, only its lights; on the toy page it was there. **Why:** `PartSheet.cut` cut a part out of its picture before the picture had come in, and kept the blank piece for the whole stage. Since the jar stands on its step from the first frame, it was asked for too early every time; a toy page has its pictures built in, so it cannot show this. **Mended for every level that uses `PartSheet`** (World 7's stone too): nothing is cut before the picture is in; `partSheet.test.ts` fails without the change. **For the next builder: a level is seen in the game itself, not only on its toy page, after every change to its pictures.**
-Seen after it, in the game, upright, by scripted touch: home at 136.5 s on the wall clock (2:15 on the card), nobody lost, the jar in every picture (`reference/qa-reports/DIRECT-84/join/in-the-game-with-jar.jpg`).
+# 8-4 "Lights Out": turnover (DIRECT-68, Sat 12-26, 2:23 PM)
+**Branch t-direct-68. Game code at 6cb07219fed84f71f11bcb1151d0fd95dd357d01**; it holds main b1670be5f (0.10.26) and World 8's common tree 1556e947f. READ-2 played 822ba845c card to card both ways up: YES. What it is and why: `w8-4-level.md`.
 
 ## Not done, worst first
-1. **The whole suite has not run on this state.** Not on 41e7d46ba either. It comes first.
-2. **Not played sideways in the game itself** since the arch and the jar's mending, and not in the built game, only on the dev server. `node tools/testlink/homeplay.mjs <out> --level --game http://localhost:<port>/ --take low --only sideways`.
-3. **The end card:** the still caught it with two stars and an empty space where 8-4's own words go ("You gave one away. / It lit your way home."). Probably still coming in; not checked. Look at it settled.
-4. **Speed not measured with the arch.** Twelve tall heads and their stems are more to draw. ENG-LIGHT offered to walk it once more: send the hash.
-5. **No stranger has met the cold one in the dark.** Does a child leave the thumb off by itself? It breathes and glows; after 4 s near it Dot says "It's cold. Sit with it."
-6. drawcheck, clipcheck, paintcheck: not run on 8-4.
-7. The new sounds (picking up the jar, the bud, the warming) are asked for by name, never heard.
+1. **The whole suite on 6cb07219f**: started 2:20 PM, six parts; the lead has the result when it is through.
+2. **drawcheck, clipcheck, paintcheck**: no result for 8-4 yet (a drawcheck beside the suite ran the machine out of memory; run them one after the other).
+3. **Speed with the arch and the tree's lights**: the one walk (roadwalk.mjs, 127bd15be) needs a road for 8-4; a hand's play is recorded, privately.
+4. No child has met the cold one in the dark.
 
-## Two reds on the common tree, not from 8-4 (ENG-W6MUD knows)
-- `wayside.test.ts`: wants the line with the bow in 8-8, which is gone.
-- `levels.test.ts`: wants flags in 8-6.
+## Done since Friday
+- **His jar was missing in the game itself**: `PartSheet.cut` cut parts out of a picture that was not in yet, and kept the blank ones. Mended for all who use it (`partSheet.test.ts`).
+- **On Normal Dot taught nothing in the game itself**: Tips drops a piece's `host.tip` line without a sound unless its words are in `dotTips.ts` FIRST_OF. `w8Says.test.ts` holds it for every hand-made level of World 8; a piece names its lines by `teaches()`. "One light left!" goes as a warning, so it waits behind no lesson.
+- **Lights out happens**: at the great tree the crown answers his lights, then all go out from the top down (`homeFlowers.ts` BED), 4.8 s.
+- **The end card**: both halves of the line held sideways; the dark jar's own picture (`StageClue.pic`).
+- **The safe start** (`safeStart.test.ts`): one rule with ENG-W6HERD's; over water that only wets him the ground may end.
+- The splash comes from the small sheet; the bosses' 507 KB are no longer fetched for it.
+
+## What this taught (for the next builder)
+- **A toy page is not the game.** It has its pictures built in, it shows every line, and it has no other lines to compete with. All three faults above could be seen only in the game itself.
+- **Read the card, not what was sent to it**: `homeplay.mjs --game` counts a line of Dot's only when it stands on the screen.
 
 ## General files changed for 8-4: look at these first when joining
-- `levelCheck.ts`: a flower's throw is a way on to a bough; a stage that ends by itself and goes nowhere (`endsSelf`, `stay`) has no shrine to lie past.
-- `levels.test.ts`: 8-4 has no flag pole; instead every place he is put back at has a floor, and none is 2,300 px from the next.
-- `lookAlong.ts`: `stays`, so long no press ends a look. `badges.ts` and `stageSummary.ts`: `deed`, what the end card names first.
-- `endsSelfStar.test.ts`: every level with a star of its own gives two without it.
-
-## The suite for the painted page (033f0b84a)
-Parts 1, 2 and 3 finished and green. 4, 5 and 6 were cut off once by the two-hour limit and run again from the start; at 5:46 PM nothing red in them, none finished. They write to a scratch folder that goes with this container.
+- `partSheet.ts`; `stagePiece.types.ts` (`teaches`); `stageClue.ts` and `StageCleared.tsx` (`pic`, `both`), `index.css`, `cleared.css`.
+- `levelCheck.ts`: a flower's throw is a way on to a bough; a stage that ends by itself and goes nowhere has no shrine to lie past.
+- `levels.test.ts`: 8-4 has no flag pole; every place he is put back at has a floor, and none is 2,300 px from the next.
+- `lookAlong.ts`: `stays`. `badges.ts`, `stageSummary.ts`: `deed`. `endsSelfStar.test.ts`.
 
 ## Hands
-The model hands and the still scripts are private and not in the repository. In it: `tools/testlink/homeplay.mjs` (touch, toy or game) and `src/game/directLevel84.test.ts`.
+The model hands and still scripts are private. In the repository: `tools/testlink/homeplay.mjs` (touch, toy or game) and `src/game/directLevel84.test.ts`.

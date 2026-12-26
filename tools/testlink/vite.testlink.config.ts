@@ -34,8 +34,9 @@ function gitCommit(): string {
 // such literal becomes an import of 'x.webp?url' (the same url, or the same data: url once inlined), so the picture is a module of its
 // own and goes in the art packs below with every other one. (Template-literal names already go through import.meta.glob ?url.)
 /** pictures under this many KB are inlined (test link only; 100, not 96, since 12-23: ENG-LIGHT's six backdrops left 39 files free where 40 must be, so the
- *  fourteen or so between the two go into the packs; 112 with World 6's nine skies in, which left one file of room at 100) */
-export const INLINE_KB = 112;
+ *  fourteen or so between the two go into the packs; 112 with World 6's nine skies in, which left one file of room at 100;
+ *  124 with World 8's pictures, 446 files at 112: DIRECT-62, 12-26) */
+export const INLINE_KB = 124;
 /** an art pack's most bytes: the artifact takes 16 MB a file, and LINK-ROOM's goal keeps every file under 13 MB (build.py MAX_FILE_MB) */
 export const ART_PACK = 11_000_000;
 export const NEW_URL_ART = /new URL\(\s*(['"])([^'"`$\n]+?\.(?:webp|png))\1\s*,\s*import\.meta\.url\s*\)/g;

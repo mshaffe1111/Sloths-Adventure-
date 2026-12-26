@@ -116,7 +116,7 @@ export interface PieceHost {
   /**
    * Dot's HELP when he is lost (lostWatch.ts, ENG-37B): struggle help in the level's own words, through her one queue (one voice at a
    * time), said on Help and Tips, never on Quiet. `key` is the rung's own (said once); `at` is where she flies to (world px), a little way
-   * toward the place. Unset on a host that has no guide (a test's)
+   * toward the place. SENT HERE IT IS HELP, whatever the key's name (GuideLine.help). Unset on a host that has no guide (a test's)
    */
   help?(text: string, o: { key: string; at?: { x: number; y: number } }): void;
   /** shake the view (0..1 added to the camera's trauma, which dies away by itself; the player's shake setting scales it) */
