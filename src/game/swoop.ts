@@ -264,7 +264,7 @@ export interface Crown {
 }
 /** A WAVE: so much air between his crown and the next (px, edge to edge, a basin not counted), its dip this deep under the lower of the two, and the next this much higher (px; under 0, lower).
  *  NO TWO ALIKE IN A ROW: a narrow shallow one wants a short fold, a wide deep one a long one, so no steady beat fits them and he has to look */
-export interface Wave { air: number; deep: number; up: number; /** the crown it comes to */ crown?: Crown; /** who sleeps in the dip, each one's middle from its bottom: leaves brushed beside one wake them all */ nest?: readonly number[]; /** its bottom is level this far to each side (unset: 0): room to sweep across over a nest */ basin?: number; /** warm air rises out of it from the first (0 to 1; SWOOP.air): over who sleeps there, and where he is still learning */ warm?: number; /** what the second shadow does over it, and he after her (swoopHer.ts): only to be seen */ her?: 'combs' | 'rolls' | 'beside' }
+export interface Wave { air: number; deep: number; up: number; /** the crown it comes to */ crown?: Crown; /** who sleeps in the dip, each one's middle from its bottom: leaves brushed beside one wake them all */ nest?: readonly number[]; /** its bottom is level this far to each side (unset: 0): room to sweep across over a nest */ basin?: number; /** warm air rises out of it from the first (0 to 1; SWOOP.air): over who sleeps there, and where he is still learning */ warm?: number; /** petals in the air of it: each along from its bottom, and so high over that (px; swoopPetals.ts) */ petals?: ReadonlyArray<readonly [number, number]>; /** what the second shadow does over it, and he after her (swoopHer.ts): only to be seen */ her?: 'combs' | 'rolls' | 'beside' }
 /** ONE FLIGHT OVER THE TREETOPS, as a level lays it (direct/lay.ts Beat.swoop): from the tree he stands on at (x, y), wave by wave to the one he comes down on */
 export interface SwoopRow {
   x: number;
@@ -302,6 +302,8 @@ export const crestsOf = (r: SwoopRow): Crest[] => {
 };
 /** the bottom of the dip of wave i */
 export const dipOf = (r: SwoopRow, c: readonly Crest[], i: number): { x: number; y: number } => ({ x: (c[i].x + c[i].flat[1] + c[i + 1].x - c[i + 1].flat[0]) / 2, y: Math.max(c[i].y, c[i + 1].y) + r.waves[i].deep });
+/** the petals in the air of the valleys: where, and in which wave */
+export const petalsOf = (r: SwoopRow): Array<{ x: number; y: number; wave: number }> => { const c = crestsOf(r); return r.waves.flatMap((w, i) => { const d = dipOf(r, c, i); return (w.petals ?? []).map(([x, up]) => ({ x: d.x + x, y: d.y - up, wave: i })); }); };
 /** his leap from a crown (px/s) */
 export const leapFrom = (c: Crown): number => (c.spring ? Math.sqrt(2 * SWOOP.rise * c.spring) : SWOOP.leap);
 /** how much of the world a flight shows, sideways its height and upright its width (px; protoStage.ts view): the whole of the next wave, before he has to choose.

@@ -31,6 +31,8 @@ import { greatReady } from '../swoopGreat.ts';
 import { hemReady, layRim } from '../swoopTops.ts';
 import { drawSky } from '../swoopSky.ts';
 import { HerThree } from '../swoopHer.ts';
+import { PetalsInTheAir } from '../swoopPetals.ts';
+import type { Collectible } from '../types.ts';
 import { kinOf, peekAt, sleepersReady } from '../swoopSleepers.ts';
 import { BEATS, drawBedLight, drawBigShadow, drawGap, drawHanging, drawOwnShadow, paintOwnShadow, HANG, HANGS_SHORT, drawMoonStone, drawSleeper, drawTreetops, drawWindow, sketchHills, sketchMoon, warmTreetops } from '../swoopArt.ts';
 
@@ -74,6 +76,8 @@ const TIPS = 62;
 /** the find, in notes (half tones of World 8's scale, as homeFlowersPiece.ts): two, high and small. The wind chime's recording is a wooden clatter */
 const FOUND = [12, 19] as const;
 /** ... he is down on the last bed; he is at the door; and they are awake: two notes too near each other, low */
+/** a petal: one of these, small and high, one after the other */
+const PETAL_NOTES = [7, 9, 12, 14, 16, 14, 12, 9] as const;
 const HOME = [0, 7, 12] as const, DOOR = [7, 12, 16] as const, WOKE = [-5, -4] as const;
 const notes = (all: readonly number[]): void => { for (const n of all) sound.playRoadStep(n); };
 /** LOST IN THE SAME VALLEY so often, air rises out of it, so much; and after so many more, all of it (swoop.ts SWOOP.air; W8-PITCH-2 lost 25 in one valley, the lead: "quietly") */
@@ -178,7 +182,10 @@ export class SwoopPiece implements StagePiece {
   private bits: Bit[] = [];
   private readonly out: SwoopEvent[] = [];
   private brushed = 0;
-  constructor(readonly row: SwoopRow, /** a plain gray sketch, over the gray toy's flat night (grayPiece.ts) */ private readonly gray = false) {
+  /** the petals in the air of the valleys */
+  readonly petals: PetalsInTheAir;
+  constructor(readonly row: SwoopRow, /** a plain gray sketch, over the gray toy's flat night (grayPiece.ts) */ private readonly gray = false, /** the stage's own petals the flight has hold of */ petals: Collectible[] = []) {
+    this.petals = new PetalsInTheAir(petals); if (!gray) this.petals.ready();
     if (!gray) this.pictures();
     this.layers = [...(gray ? ['world', 'front'] : ['under', 'back', 'front']) as PieceLayer[], ...(row.foot ? ['screen' as const] : [])]; if (row.walk) this.part = 'walks';
     this.tops = treetopsOf(row); this.crests = crestsOf(row); this.f = newFlight(row.x - 30, row.y);
@@ -284,6 +291,7 @@ export class SwoopPiece implements StagePiece {
     // (dim till it is time; one swell to let go, as he comes to where he should; dim; one swell to open. "Here" is not "now": W8-PITCH-2)
     if (this.crests[this.crest].quiet && Number.isNaN(this.watcher.seen)) { const w = this.watcher; w.still = f.mode === 'perch' && !held && !this.back ? w.still + dt : 0; if (w.still >= QUIET.still) w.seen = host.t; }
     { const c = this.crests[this.crest], on = f.x - c.x - c.flat[1], calls = !this.back && this.nearBy() && this.missed >= CALL.after && f.mode !== 'settle' && (f.mode === 'dive' || !f.dropped), now = f.mode === 'dive' ? on > 0 && this.tops.at(f.x) - f.y < CALL.low : f.mode !== 'perch' && on > CALL.at[0] && on < CALL.at[1]; this.call += ((calls ? (now ? 1 : CALL.dim) : 0) - this.call) * Math.min(1, dt / CALL.swells); }
+    if (!this.back && f.mode !== 'down') for (const c of this.petals.step(host.t, f.x, f.y)) { host.picks?.(c); notes([PETAL_NOTES[this.petals.got % PETAL_NOTES.length]]); }
     if (this.her.step(host.t, f, this.crest, this.other(), this.out.some((e) => e.what === 'open'), !!this.back, this.tops)) sound.playSheBeats();
     // ── how he lies in the air, and how far the leaf is open
     if (!this.back) this.rig.step(dt, f, null);
@@ -553,7 +561,7 @@ export class SwoopPiece implements StagePiece {
       for (const q of this.asleep) if (q.x > v.x - 60 && q.x < v.x + v.w + 60) { const w = host.t - q.woke, turned = q.roll ? Math.max(0, Math.min(1, (host.t - q.roll.at) / TURN.over)) : 0; if (turned) { ctx.save(); ctx.translate(q.x, q.y - 18 - 14 * Math.sin(turned * Math.PI)); ctx.rotate(Math.sign(q.roll!.to - q.roll!.from) * turned * Math.PI * 2); ctx.translate(-q.x, 18 - q.y); } const small = q.crown === this.crests.length - 1 && last.small !== undefined && Math.abs(q.x - last.x - last.small) < 1; const less = this.gray ? 0.7 : 0.86; if (small) { ctx.save(); ctx.translate(q.x, q.y); ctx.scale(less, less); ctx.translate(-q.x, -q.y); } drawSleeper(ctx, q.x, q.y, host.t - q.sat < 0.6 ? 0 : host.t, !(w >= 0 && w < AWAKE.stare + AWAKE.shut) ? -1 : w, w - AWAKE.stare, f.x, peekAt(host.t - q.peeks), Math.max(0, 1 - (host.t - q.sat) / 0.6) || 0, this.gray ? undefined : kinOf(q, this.asleep, last.x + (last.small ?? NaN))); if (this.gray && !small) drawCover(ctx, q.x, q.y, host.t, w >= 0 && w < AWAKE.stare + AWAKE.shut); if (small) ctx.restore(); if (turned) ctx.restore(); }
       if (this.part === 'walks') drawGrowingLeaf(ctx, this.grows, this.crests[0].y, host.t);
       if (this.part === 'lays') { const q = this.smallest(); drawLaidLeaf(ctx, f.x + 17, f.y - 26, q.x, q.y, Math.min(1, (host.t - this.since) / ENDS.over), host.t, this.gray ? 0.7 : 0.86); }
-      this.her.draw(ctx, false, v.x, v.x + v.w);
+      this.her.draw(ctx, false, v.x, v.x + v.w); if (!this.gray) this.petals.draw(ctx, host.t, v.x, v.x + v.w, f);
       const o = this.other(), way = this.her.leaves && this.way && !this.back && f.mode !== 'perch' ? shadowAt(this.way, f.x) : o, how = way && this.her.look(way.x, f.x, this.crest); // (on her way up and away she is still to be seen)
       this.comes = way ? Math.min(1, this.comes + 1 / 18) : 0;
       this.rig.dot = this.gray ? null : o ? 'side' : 'sits'; // (Dot sees the second shadow, and says nothing)
@@ -585,4 +593,4 @@ export class SwoopPiece implements StagePiece {
     }
   }
 }
-export const SWOOP_PIECE: PieceKind = { id: 'swoop', start: (stage: GeneratedStage) => (stage.swoop ? new SwoopPiece(stage.swoop, !!stage.gray) : null) };
+export const SWOOP_PIECE: PieceKind = { id: 'swoop', start: (stage: GeneratedStage) => (stage.swoop ? new SwoopPiece(stage.swoop, !!stage.gray, stage.collectibles.filter((c) => c.type === 'flower' && c.held && c.own)) : null) };

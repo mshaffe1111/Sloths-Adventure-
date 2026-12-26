@@ -18,6 +18,8 @@ const DEEP = '#10161c';
 const NIGHT = [9, 15, 28] as const, INSIDE = 28;
 /** how dark the wood is so far (px) under the line from crown to crown */
 const DARK = [[0, 0], [91, 0.03], [260, 0.3], [468, 0.5], [780, 0.62], [1300, 0.74]] as const, GRID = 6;
+/** where the painted wood begins (x): behind him as he walks in, further than a turned phone sees (12-26: his way in is longer than it was, and the wood ended in a straight cut in the picture) */
+const begins = (r: SwoopRow, c: Crest): number => c.x - SWOOP_ENDS - (r.walk ? 1900 : 1300);
 /** THE LOWEST LEAVES OF A VALLEY LIE IN THE MOON (W8-PITCH-2 and the lead, 12-25: in gray there was a clear line, in paint nobody saw where he would hit, or when to open; and upright a third of the phone was black).
  *  The dark keeps off them: whole for `keeps` px under the line he hits, gone `fades` px deeper, `dim` of it even there. And the moon lays a light of its own on them, `lit` px down: `moon` on a side, `floor` more where it
  *  runs level (that is where he would hit), the more the deeper; nothing at a crown, which is light anyway, however deep it lies (the last bed got a white patch) */
@@ -25,8 +27,8 @@ const EDGE = { keeps: 34, fades: 150, dim: 0.05, moon: 0.42, floor: 0.5, level: 
 function bake(r: SwoopRow): Pic[] {
   const c = crestsOf(r), T = treetopsOf(r), out: Pic[] = [];
   const clumps: Array<{ x: number; y: number; s: number; k: number }> = [];
-  for (let x = c[0].x - SWOOP_ENDS - 1420, k = 0, far = 0; x < c[c.length - 1].x + c[c.length - 1].flat[1] + 2020; x += 2) { const s = T.slope(x); far += 2 * Math.hypot(1, s); if (far >= EVERY) { far = 0; clumps.push({ x, y: T.at(x), s, k: k++ }); } }
-  const cuts = [c[0].x - SWOOP_ENDS - 1300, ...c.map((q) => q.x), c[c.length - 1].x + c[c.length - 1].flat[1] + 1900];
+  for (let x = begins(r, c[0]) - 120, k = 0, far = 0; x < c[c.length - 1].x + c[c.length - 1].flat[1] + 2020; x += 2) { const s = T.slope(x); far += 2 * Math.hypot(1, s); if (far >= EVERY) { far = 0; clumps.push({ x, y: T.at(x), s, k: k++ }); } }
+  const cuts = [begins(r, c[0]), ...c.map((q) => q.x), c[c.length - 1].x + c[c.length - 1].flat[1] + 1900];
   // (how deep each picture goes; and where two meet, the higher of the two feet: to there both go down into one dark, or the deeper one showed its crowns beside the other's end)
   const foot = cuts.slice(1).map((x1, i) => { let lo = -1e9; for (let x = cuts[i]; x <= x1 + (hemReady() ? 700 : 0); x += 10) lo = Math.max(lo, T.at(x)); return lo + UNDER; }), meet = cuts.map((_, i) => Math.min(foot[i - 1] ?? 1e9, foot[i] ?? 1e9));
   for (let i = 0; i < cuts.length - 1; i++) {
@@ -44,7 +46,7 @@ function bake(r: SwoopRow): Pic[] {
     for (let x = x0 - 5; x <= x1 + 5; x += 5) g.lineTo(x, hemReady() ? inside(x) : T.at(x) + 14);
     g.lineTo(x1 + 5, y1); g.fill();
     if (hemReady()) {
-      layHem(g, T, c[0].x - SWOOP_ENDS - 1420, x0, x1, DENSITY);
+      layHem(g, T, begins(r, c[0]) - 120, x0, x1, DENSITY);
       // (the moon stands over the wood: its crowns are light, its dips dark, down to one same dark: measured from the line from crown to crown, so that two pictures meet with no seam)
       const p = c[i - 1] ?? c[0], q = c[i] ?? c[c.length - 1], [r0, g0, b0] = NIGHT, i_ = i;
       // (both, the dark and the moon, are worked out on a coarse grid, a dot every GRID px, and laid on smoothly: strip by strip they took longer than the whole wood)

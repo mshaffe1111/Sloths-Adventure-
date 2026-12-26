@@ -12,6 +12,7 @@ import { missionOf, SKILL_BY_ID } from './skills.ts';
 import { isGen2Stage } from './gen2/game.ts';
 import { builtOnGen2 } from './stageGenerator.ts';
 import { hallRests } from './hallView.ts';
+import { crestsOf, treetopsOf } from './swoop.ts';
 import type { SlideCourse } from './w7Slide.ts';
 import { PHYS } from './physics.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
@@ -163,6 +164,19 @@ test('flagGaps: a loop is walked in its met order from the spawn (a 2400 gap in 
   assert.deepEqual([dugBy([900, 4000], 1000), dugBy([900, 4181], 1000), dugBy([4000], -1400), dugBy([900, 6900], 1000, 3890)], [[], ['flag gap 3281'], ['flag gap 4000'], ['flag gap 6000']]);
 });
 
+/** a flight's places to come back to: each crown, on the leaves he stands on, and the foot of the wood, on a floor; what is wrong with them */
+function flightRests(s: Pick<GeneratedStage, 'swoop' | 'platforms' | 'spawnX' | 'exitTotemX'>): string[] {
+  const row = s.swoop!, T = treetopsOf(row), at = crestsOf(row).map((c) => ({ x: c.x, y: c.y })), foot = row.foot, out: string[] = [];
+  for (const c of at) if (Math.abs(T.at(c.x) - c.y) > 2 || !T.crown(c.x)) out.push(`he comes back at ${Math.round(c.x)}, ${Math.round(c.y)}, and no crown is there`);
+  if (foot && !s.platforms.some((p) => !p.broken && foot.x >= p.x && foot.x <= p.x + p.width && Math.abs(p.y - foot.y) <= 2)) out.push(`he comes back at ${foot.x}, ${foot.y}, and no floor is there`);
+  const xs = [s.spawnX, ...at.map((c) => c.x), ...(foot ? [foot.x] : []), s.exitTotemX]; for (let i = 1; i < xs.length; i++) if (xs[i] - xs[i - 1] >= 2300) out.push(`${Math.round(xs[i] - xs[i - 1])} px between two places to come back to, from ${Math.round(xs[i - 1])}`);
+  return out;
+}
+test("planted: a flight's places to come back to: two of them 2,300 px apart, a foot of the wood with no floor", () => {
+  const s = generateStage({ ...levels.find((l) => l.id === '8-6')!, unlocked: true }), row = s.swoop!; assert.deepEqual(flightRests(s), []);
+  assert.match(flightRests({ ...s, swoop: { ...row, waves: row.waves.map((w, i) => (i === 5 ? { ...w, air: 2400 } : w)) } }).join(), /px between two places to come back to/);
+  assert.match(flightRests({ ...s, swoop: { ...row, foot: { ...row.foot!, y: row.foot!.y + 300 } } }).join(), /no floor is there/);
+});
 test('every level has a flag every ~1500px (never more than 2300 apart) and a lives-safe spawn', () => {
   for (const l of walked) {
     if (l.objectiveType === 'boss_lair' || l.objectiveType === 'ascent') continue;
@@ -187,7 +201,10 @@ test('every level has a flag every ~1500px (never more than 2300 apart) and a li
       assert.ok(s.exitTotemX - xs[xs.length - 1] < 2000, `${l.id}: last flag too far from goal`);
     } else if (!builtOnGen2(l)) {
       // (each tree of the leaves that fold is a place to come back to, on a level where a fall costs neither a heart nor a life, and only there: sunBack)
-      const faults = s.sun ? sunBack(s) : flagGaps(s, SAFE_STRETCH.filter((q) => q.id === l.id));
+      // (A FLIGHT HAS NO FLAG WHERE NO LIFE CAN BE LOST ON IT, and only there: nothing on the level hurts, and directLevel86.test.ts plays that nothing takes a heart or a life. What the rule is for holds all the same:
+      //  every place he is put back at, each crown and the foot of the wood, has ground under him, and none is further from the next than two flags may be. The lead's yes, 12-26)
+      if (s.swoop) assert.deepEqual([s.enemies.length, (s.zones ?? []).length, s.waterY, s.fallPrice ?? null], [0, 0, undefined, null], `${l.id}: a life can be lost here: it needs its flags`);
+      const faults = s.swoop ? flightRests(s) : s.sun ? sunBack(s) : flagGaps(s, SAFE_STRETCH.filter((q) => q.id === l.id));
       assert.deepEqual(faults, [], `${l.id}: ${faults.join('; ')}`);
     }
     // (a gen2 stage of a world whose pits are soft has no water but its sections' own creeks (World 6's water gaps): a fall lands in a
@@ -214,6 +231,9 @@ test('every level has a flag every ~1500px (never more than 2300 apart) and a li
     // (nor do the sleepwalkers: every fall ends in his own hands, he is their bridge. directLevel87.test.ts drops him into every gap of the built ground in the real engine, edge to edge, both settings, four speeds,
     //  pulling down and out again: red without his catch, and red for a gap that has none. The lead's ruling, 12-25)
     else if (s.sleepwalk && s.waterY === undefined) continue;
+    // (nor does a flight: the leaves stop every fall and throw him back on his last crown. directLevel86.test.ts plays it in the real engine with four thumbs that do not know how, one never held: thrown back every
+    //  time, on a crown, his hearts and lives whole. ENG-SWIM)
+    else if (s.swoop && s.waterY === undefined) continue;
     // (and a level laid by hand whose ground goes from edge to edge with no gap, every floor over a floor below it: the spire's own proof, asked of the built stage. 8-8's three trees)
     else if (DIRECT_LEVELS[l.id] && s.waterY === undefined && !spireFallFaults(s).length) continue;
     else assert.ok(s.waterY !== undefined && s.waterY > s.spawnY, `${l.id} has water below the spawn`);

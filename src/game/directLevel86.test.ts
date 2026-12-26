@@ -19,8 +19,9 @@ import { BEATS } from './swoopArt.ts';
 import { asNativeApp, levelConfig, run, step } from './saveEngineHarness.ts';
 import { InputEngine } from './inputEngine.ts';
 import { stageBackdropStem } from './stageBackdrops.ts';
-import { person, PEOPLE } from '../../tools/inspect/swoopPeople.ts';
-import { crestsOf, treetopsOf } from './swoop.ts';
+import { chance, NEVER, person, PEOPLE } from '../../tools/inspect/swoopPeople.ts';
+import { crestsOf, petalsOf, treetopsOf } from './swoop.ts';
+import { pickupCheck } from './petalPass.ts';
 import { praiseFor } from '../components/stageSummary.ts';
 import { getStageClue } from '../components/stageClue.ts';
 import type { StageStats } from './badges.ts';
@@ -166,4 +167,22 @@ test('the card: "without a single bump" only if there was none; thrown back or a
   assert.equal(card({ woken: 2, sentBack: 3 }, 2).sub, 'The sloth way, and it works.'); assert.match(getStageClue(ID, 2).text, /opened one eye/);
   asNativeApp(true); clearFlag();
   try { const a = run(ID, 1); a.e.isRunning = true; const p = flight(a); p.part = 'flies'; Object.assign(p.f, { mode: 'perch', x: p.crests[0].x, y: p.crests[0].y, stale: false, rested: true }); p.bumps = 1; fly(a, (q) => q.crest === 3); const b = run(ID, 1); b.e.start(); assert.match(flight(b).stats()!.praise.sub, /one eye/); for (const r of [a, b]) r.e.stop(); } finally { asNativeApp(false); clearFlag(); }
+});
+
+test("the petals of the valleys: a flight comes by every one of them, both settings; planted, one hung too high and one behind the wood are each refused by the level check; caught, they count on the card, without a number or a spark, and a flower's sound", () => {
+  const laid = (s: 'normal' | 'easy') => generateStage(levelConfig(ID), s), faults = (st: ReturnType<typeof laid>) => pickupCheck(st);
+  for (const s of ['normal', 'easy'] as const) { const st = laid(s), air = st.collectibles.filter((c) => c.type === 'flower' && c.held && c.own); assert.equal(air.length, petalsOf(st.swoop!).length); assert.ok(air.length > 40, `${air.length}`); assert.deepEqual(faults(st), [], s); }
+  const st = laid('normal'), row = st.swoop!, moved = (n: number, at: readonly [number, number]) => { const waves = row.waves.map((w, i) => (i === n ? { ...w, petals: [at, ...w.petals!.slice(1)] } : w)), swoop = { ...row, waves }, was = petalsOf(row), now = petalsOf(swoop); return { ...st, swoop, collectibles: st.collectibles.map((c) => { const k = c.held && c.own ? was.findIndex((p) => Math.round(p.x) === c.x && Math.round(p.y) === c.y) : -1; return k < 0 ? c : { ...c, x: Math.round(now[k].x), y: Math.round(now[k].y) }; }) } as typeof st; };
+  assert.deepEqual(faults(moved(3, [-80, 260])), []); for (const at of [[-80, 1500], [0, -160]] as const) { const bad = faults(moved(3, at)); assert.equal(bad.length, 1, bad.join('; ')); assert.match(bad[0], /out of reach/); }
+  const r = run(ID, 1); r.e.isRunning = true; const q = flight(r), one = q.petals.all[0], score = r.e.runScore, loud = sound.playFlowerPickup, was = one.held; let heard = 0; sound.playFlowerPickup = () => { heard++; }; assert.ok(was);
+  try { q.part = 'flies'; q.crest = 1; Object.assign(q.f, { mode: 'glide', x: one.x - 50, y: one.y + 40, vx: 170, vy: 60, stale: false }); q.thumb.down(1); for (let i = 0; i < 8; i++) step(r); } finally { sound.playFlowerPickup = loud; }
+  assert.ok(one.collected && !one.held); assert.deepEqual([r.e.runScore - score, r.e.player.fruitsCollected, (r.e.floatingTexts as unknown[]).length, heard, q.petals.got], [100, 1, 0, 0, 1]); r.e.stop();
+});
+
+test('nobody can lose a life on it, nor a heart: whatever a thumb does, on the way in, in the air and at the foot of the wood (levels.test.ts asks no flag of it for that); and every place he is put back at has a crown under him', () => {
+  for (const s of [1, 2, 3, 4]) {
+    const r = run(ID, 1); r.e.isRunning = true; const q = flight(r), hand = s === 4 ? NEVER : chance(s), hp = r.e.player.hp, lives = r.e.player.lives; let held = false; q.part = 'flies'; q.crest = [1, 8, 16, 3][s - 1]; Object.assign(q.f, { mode: 'perch', x: q.crests[q.crest].x, y: q.crests[q.crest].y, stale: false, rested: true });
+    for (let t = 0; t < 45; t += DT) { const h = hand(q, r.e.gameTime); if (h !== held) { held = h; if (h) q.thumb.down(1); else q.thumb.up(1); } step(r); if (q.f.mode === 'perch' && !(q as unknown as { slide: unknown }).slide) assert.ok(q.crests.some((c) => q.f.x >= c.x - c.flat[0] - 30 && q.f.x <= c.x + c.flat[1] + 30 && Math.abs(q.f.y - c.y) < 3) || q.masts.some((m) => Math.abs(m.x - q.f.x) < 3), `he stands at ${q.f.x}, ${q.f.y}`); }
+    assert.ok(q.sentBack > 2, `hand ${s}: ${q.sentBack} times thrown back`); assert.deepEqual([r.e.player.hp, r.e.player.lives], [hp, lives]); r.e.stop();
+  }
 });

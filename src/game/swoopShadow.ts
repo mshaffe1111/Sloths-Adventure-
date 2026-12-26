@@ -2,7 +2,7 @@
  * swoopShadow — THE WAY OVER, worked out by his own rules (swoop.ts; 8-6, ENG-SWIM): where to let go and where to hold on every wave to the end, with room for a thumb that is a little early
  * or a little late. The second shadow flies it, always by HIS PLACE and never by a clock: where he is on the way, half a second further on. No engine, no stage.
  */
-import { airOut, bedsOn, BREATH, onMast, crestsOf, dipOf, leapFrom, newFlight, SLEEPER, SWOOP, swoopStep, treetopsOf, type Crest, type Flight, type SwoopEvent, type SwoopRow, type Treetops } from './swoop.ts';
+import { airOut, bedsOn, BREATH, onMast, crestsOf, dipOf, leapFrom, newFlight, petalsOf, SLEEPER, SWOOP, swoopStep, treetopsOf, type Crest, type Flight, type SwoopEvent, type SwoopRow, type Treetops } from './swoop.ts';
 
 const DT = 1 / 30;
 /** no way over a wave is looked for from more flights than this */
@@ -58,6 +58,21 @@ export function flownFaults(row: SwoopRow): string[] {
   flown.set(key, bad); return bad;
 }
 const flown = new Map<string, string[]>();
+/** THE PETALS HE CAN COME TO (swoop.ts petalsOf, in its order): for each, is there a flight over its valley, from a stand on the crown before it, that passes by it, near enough, and gets on */
+export function petalsFlown(row: SwoopRow, /** how near is near enough, and how far over his feet that is measured (px) */ reach: number, over: number): boolean[] {
+  const key = `${reach} ${over} ${JSON.stringify(row)}`, had = caught.get(key); if (had) return had;
+  const c = crestsOf(row), T = treetopsOf(row), all = petalsOf(row), out = all.map(() => false);
+  row.waves.forEach((w, i) => {
+    const mine = all.flatMap((p, k) => (p.wave === i ? [k] : [])); if (!mine.length) return;
+    const to = c[i + 1], bed = to.land ? bedsOn(to).reduce((a, b) => (b[1] - b[0] > a[1] - a[0] ? b : a)) : null, lip = c[i].x + c[i].flat[1], from: Flight = { ...newFlight(c[i].breath ? c[i].x - c[i].flat[0] + 36 : lip - 20, c[i].y), rested: true }; // (on a tree that breathes from its rim, or he has not the whole breath)
+    for (let x = lip; x < lip + 240 && mine.some((k) => !out[k]); x += 28) for (let d = 0.3; d < 1.6; d += DT * 2) {
+      const { path, ok } = tryWave(from, x, d, to, row, c, i, T, bed, leapFrom(c[i]), true); if (!ok && !(bed && path.some((q) => q.x > to.x - to.flat[0] && q.y < to.y))) continue;
+      for (const k of mine) out[k] ||= path.some((q) => Math.hypot(q.x - all[k].x, q.y - over - all[k].y) < reach);
+    }
+  });
+  caught.set(key, out); return out;
+}
+const caught = new Map<string, boolean[]>();
 /** THE SECOND SHADOW'S OWN WAY: from the crest it comes in over to the last crest, never on over the last bed. Worked out once a row, however often he starts again */
 export function shadowWay(row: SwoopRow): WayPoint[] | null {
   if (row.shadow === undefined) return null;

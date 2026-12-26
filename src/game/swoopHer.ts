@@ -7,6 +7,7 @@
  */
 import { dipOf, type Crest, type Flight, type SwoopRow, type Treetops } from './swoop.ts';
 import { drawPetal, petalsReady } from './petalSprites.ts';
+import { WHITE } from './swoopPetals.ts';
 
 export type HerTrick = 'combs' | 'rolls' | 'beside';
 export const HERS = {
@@ -20,8 +21,6 @@ export const HERS = {
   beside: { ahead: 0.5, more: 130, slows: 1.5, off: 112, stays: 1.8, up: 0.8, small: 0.45 },
 } as const;
 const soft = (u: number): number => { const q = Math.max(0, Math.min(1, u || 0)); return q * q * (3 - 2 * q); };
-/** (of the river's sheet the white ones: pale by moonlight) */
-const WHITE = [3, 4, 8, 10, 11].map((i) => (i + 0.5) / 7919);
 interface Petal { x: number; y: number; c: number; rot: number; size: number; /** she lifts every second one, the others are his */ hers: boolean; /** since when it is in the air (game time) */ up: number; way: number }
 
 export class HerThree {
