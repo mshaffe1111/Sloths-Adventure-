@@ -1,0 +1,14 @@
+// can each moved pickup be taken in the real engine, on this tree's own build? He stands on the floor under it (a piece the check reaches) and walks or jumps at it
+import './src/game/headlessDom.ts';
+import fs from 'node:fs';
+import { RealPlay } from './src/game/realPlay.ts';
+import { setDifficulty } from './src/game/difficulty.ts';
+const A = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')), B = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));
+const key = (c: any) => `${c.type}@${Math.round(c.x)},${Math.round(c.y)}`; const res: any = {};
+for (const k of Object.keys(A)) { const [id, s, v] = k.split(' '); const other = new Set(B[k].col.map(key)); const want = A[k].col.filter((c: any) => !other.has(key(c))); if (!want.length) continue;
+  setDifficulty(s as any); const r: any = new RealPlay(id, Number(v)), p = r.p; const reach = new Set(A[k].reach); res[k] = [];
+  for (const w of want) { const c = (r.e.collectibles ?? r.stage.collectibles).find((q: any) => key(q) === key(w)); if (!c) { res[k].push(`${key(w)}: NOT IN THE PLAYED STAGE`); continue; }
+    const floors = r.platforms.filter((q: any) => !q.broken && q.x - 5 < w.x && q.x + q.width + 5 > w.x && q.y >= w.y && q.y < w.y + 260 && reach.has(q.id)).sort((a: any, b: any) => a.y - b.y); let how = '';
+    for (const q of floors) for (const d of [1, -1]) for (const j of ['walk', 'jump', 'double']) { if (how) break; for (const back of [40, 90, 140]) { if (how) break; c.collected = false; const x = w.x - d * back; if (x < q.x + 4 || x > q.x + q.width - 4) continue; r.stand(x, q.y); for (let f = 0; f < 50; f++) { r.frame({ right: d > 0, left: d < 0, ...(j !== 'walk' && f === 2 ? { press: true, jump: true } : j !== 'walk' && f > 2 ? { jump: true } : {}), ...(j === 'double' && f === 13 ? { press: true, jump: true } : {}) }); if (c.collected) { how = `${j} from p${q.id}`; break; } } } }
+    res[k].push(`${key(w)}: ${how || 'NOT TAKEN'}`); } }
+for (const k in res) { const t = res[k].filter((q: string) => !/NOT/.test(q)); console.log(`${k}: ${t.length} of ${res[k].length} taken; find: ${res[k].filter((q: string) => q.startsWith('find')).join('; ')}; not: ${res[k].filter((q: string) => /NOT/.test(q)).join('; ') || 'none'}`); }

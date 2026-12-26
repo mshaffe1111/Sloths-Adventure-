@@ -1,0 +1,4 @@
+still stills/yawn-915x412-base.png: game +yawn s held at 4.667 zoom 0.7140 he at 35200,780
+still stills/yawn-915x412-head.png: game +yawn s held at 4.667 zoom 0.7118 he at 35200,780
+still stills/yawn-412x915-base.png: game +yawn s held at 4.800 zoom 0.8815 he at 35200,780
+still stills/yawn-412x915-head.png: game +yawn s held at 4.667 zoom 0.8432 he at 35200,780

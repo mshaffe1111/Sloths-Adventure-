@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: a knot over the ground (4-9): his middle inside its drawn rim is in the knot's spot, outside it is not
+ok 1 - a knot over the ground (4-9): his middle inside its drawn rim is in the knot's spot, outside it is not
+  ---
+  duration_ms: 2.525108
+  type: 'test'
+  ...
+# Subtest: a knot on a net (4-5): his middle inside its drawn rim is in the knot's spot, outside it is not
+ok 2 - a knot on a net (4-5): his middle inside its drawn rim is in the knot's spot, outside it is not
+  ---
+  duration_ms: 0.182408
+  type: 'test'
+  ...
+# Subtest: a frond (4-3): his middle inside its drawn rim is on its spot, outside it is not (the child's 4676 was over the old rim)
+ok 3 - a frond (4-3): his middle inside its drawn rim is on its spot, outside it is not (the child's 4676 was over the old rim)
+  ---
+  duration_ms: 0.223647
+  type: 'test'
+  ...
+# Subtest: a slit's hold place (4-5), Normal: his middle inside its drawn rim holds it, outside it does not
+ok 4 - a slit's hold place (4-5), Normal: his middle inside its drawn rim holds it, outside it does not
+  ---
+  duration_ms: 0.261706
+  type: 'test'
+  ...
+# Subtest: a slit's hold place (4-5), Easy: his middle inside its drawn rim holds it, outside it does not
+ok 5 - a slit's hold place (4-5), Easy: his middle inside its drawn rim holds it, outside it does not
+  ---
+  duration_ms: 0.217856
+  type: 'test'
+  ...
+# Subtest: the tangle (4-5): its place is bigger than its mark (left as it is), so his middle anywhere inside the drawn rim is beside her
+ok 6 - the tangle (4-5): its place is bigger than its mark (left as it is), so his middle anywhere inside the drawn rim is beside her
+  ---
+  duration_ms: 0.384466
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 413.095152

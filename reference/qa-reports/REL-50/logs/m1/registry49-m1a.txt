@@ -1,0 +1,3 @@
+HEAD e9faaaec66dd6dc42b087f07498dadfa7eaa4ab9
+registrycheck 4-9: a hand-made level, its sheets registered (its preload row covers both settings' builds)
+EXIT 0

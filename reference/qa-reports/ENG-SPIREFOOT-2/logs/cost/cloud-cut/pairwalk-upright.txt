@@ -1,0 +1,8 @@
+live 4-9 upright {"frames":3689,"W":36540,"H":2800,"tall":false,"canvas":[780,1688]}
+rel 4-9 upright {"frames":3689,"W":36540,"H":2800,"tall":false,"canvas":[780,1688]}
+cut 4-9 upright {"frames":3689,"W":36540,"H":2800,"tall":false,"canvas":[780,1688]}
+of43 4-3 upright {"frames":2106,"W":21000,"H":2000,"tall":false,"canvas":[780,1688]}
+upright live 4-9 x1: middle 19 p95 27.9 worst 90.3 ms (3689 frames, every one drawn at 780x1688@q0) | over 33.4: 40 | over 50: 2 | over 85: 1 at x20137,y1590 90.3 | to live: 1.000x middle, 1.000x p95
+upright rel 4-9 x1: middle 31.4 p95 43.7 worst 112.7 ms (3689 frames, every one drawn at 780x1688@q0) | over 33.4: 1305 | over 50: 71 | over 85: 3 at x2239,y2400 112.7; x20175,y1590 106.6; x21828,y1590 88.7 | to live: 1.653x middle, 1.566x p95
+upright cut 4-9 x1: middle 29.8 p95 42.2 worst 109.4 ms (3689 frames, every one drawn at 780x1688@q0) | over 33.4: 929 | over 50: 32 | over 85: 3 at x2239,y2400 109.4; x20175,y1590 101.1; x21828,y1590 85.3 | to live: 1.568x middle, 1.513x p95
+upright of43 4-3 x1: middle 22.5 p95 39.3 worst 123.2 ms (2106 frames, every one drawn at 780x1688@q0) | over 33.4: 298 | over 50: 30 | over 85: 5 at x770,y1500 100; x780,y1500 123.2; x2870,y1500 122.1; x17785,y820 110.4; x19200,y820 93.3 | to live: 1.184x middle, 1.409x p95

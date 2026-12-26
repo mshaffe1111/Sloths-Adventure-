@@ -1,0 +1,3 @@
+=== join 18fe5f89e
+-- roll 0 alone, with the list rules: seed 8 rerolls 0 plats 130 errors []
+-- roll 0 alone, pipeline only: seed 8 rerolls 0 plats 130 errors []

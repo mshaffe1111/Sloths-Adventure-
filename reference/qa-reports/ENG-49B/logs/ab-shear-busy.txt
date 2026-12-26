@@ -1,0 +1,9 @@
+49a rep1 SPIREPROF spire-412x915-x1 frames=598 fps=29.13 work p50=26 p95=39.9 max=98.5 draw p95=39.3 gaps>50=9 worstGap=102.5 quality=0/1 hero={"x":7
+49a rep1 SPIREPROF spire-915x412-x1 frames=603 fps=29.71 work p50=18 p95=30.6 max=58 draw p95=30.1 gaps>50=8 worstGap=73.4 quality=0 hero={"x":7866,"
+head rep1 SPIREPROF spire-412x915-x1 frames=550 fps=26.48 work p50=25.3 p95=51.2 max=100.2 draw p95=50.9 gaps>50=57 worstGap=131.2 quality=0/1 hero={"
+head rep1 SPIREPROF spire-915x412-x1 frames=611 fps=29.85 work p50=20.7 p95=30.1 max=46.8 draw p95=29.7 gaps>50=3 worstGap=73.2 quality=0 hero={"x":79
+49a rep2 SPIREPROF spire-412x915-x1 frames=585 fps=28.59 work p50=25.9 p95=39.2 max=65.4 draw p95=38.8 gaps>50=13 worstGap=70.8 quality=0/1 hero={"x"
+49a rep2 SPIREPROF spire-915x412-x1 frames=610 fps=29.96 work p50=18.1 p95=29.3 max=45.9 draw p95=28.7 gaps>50=5 worstGap=65.9 quality=0 hero={"x":78
+head rep2 SPIREPROF spire-412x915-x1 frames=569 fps=27.39 work p50=25.5 p95=41.4 max=71.1 draw p95=40.6 gaps>50=31 worstGap=71.3 quality=0/1 hero={"x"
+head rep2 SPIREPROF spire-915x412-x1 frames=613 fps=29.96 work p50=20.4 p95=29.3 max=44.1 draw p95=29.1 gaps>50=5 worstGap=71.9 quality=0 hero={"x":78
+EXIT 0

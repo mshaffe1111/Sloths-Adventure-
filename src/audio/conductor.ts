@@ -10,7 +10,13 @@
  * Browsers only allow audio after a tap or key press, so nothing is created until `unlock()` is called from a
  * user gesture; scene changes asked for before that are remembered and start the moment audio is allowed.
  */
+import { QuietBus } from './quietBus.ts';
+import { PHRASE_VOICE, type PhraseName } from './phrases.ts';
 import { Ambience, type AmbientType } from './ambience.ts';
+import { FarBell } from './farBell.ts'; // (ENG-W6MUD)
+import { StoneBreath } from './stoneBreath.ts'; // (ENG-W6MUD)
+import { maySay, stoneSaid, type StoneSay } from './stoneVoice.ts'; // (ENG-W5T)
+import { WaterRun } from './waterRun.ts'; // (ENG-W5T)
 import { COMBO_WINDOW, nextVariant } from './combat.ts';
 import { AudioCore, SFX_BUS } from './core.ts';
 import type { KeyInfo } from './music.ts';
@@ -21,11 +27,12 @@ import { playRec, recFor, recForPuzzle, type Surface } from './sfxRec.ts';
 import { playSyllable, voiceReady } from './voiceBank.ts';
 import { Speech, voiceOf, type Tone } from './voiceLine.ts';
 import { playSting, STORY_STING_NAMES, stingDuck, stingVoices } from './stingers.ts';
-import { CALM, type MusicState } from './adaptive.ts';
+import { CALM, soundsUnder, type MusicState } from './adaptive.ts';
 import { DrumSchedule, type DrumBeat, type DrumKind } from './drum.ts';
 import { taiko, woodblock } from './instruments.ts';
 import { CueClock, HUM_LEVEL, SOFT_TONE, humVoice, type HumBuses } from './humVoice.ts';
 import { HumPointVoice } from './humPointVoice.ts';
+import { lineFree, musicTurn } from './line.ts';
 import { STINGS } from './stingers.ts';
 import { busLevels, DEFAULT_MUSIC, DEFAULT_SFX } from './volumeCurve.ts';
 
@@ -97,6 +104,9 @@ export class Conductor {
   private ctx: AudioContext | null = null;
   private core: AudioCore | null = null;
   private amb: Ambience | null = null;
+  private bell: FarBell | null = null; // (ENG-W6MUD)
+  private breath: StoneBreath | null = null; // (ENG-W6MUD)
+  private water: WaterRun | null = null; // (ENG-W5T)
   private loops: LoopPlayer | null = null;
   private timer: ReturnType<typeof setInterval> | null = null;
 
@@ -184,7 +194,10 @@ export class Conductor {
       void import('./musicFiles.ts')
         .then((m) => {
           if (this.core !== core) return;
-          this.loops = new LoopPlayer(ctx, core.music, m.manifest, m.musicUrl);
+          // (through the quiet places' own gain, quietBus.ts: the music can sink away and nothing else with it)
+          this.quietBus = new QuietBus(core, this.wantQuiet);
+          this.loops = new LoopPlayer(ctx, this.quietBus.input, m.manifest, m.musicUrl);
+          this.loops.line = musicTurn;
           if (this.wantTheme) this.startTheme(this.wantTheme, this.wantOpts, true);
         })
         .catch(() => {});
@@ -231,7 +244,7 @@ export class Conductor {
       .then((m) => {
         const need = new Set<string>();
         for (const n of STORY_STING_NAMES) for (const v of stingVoices(n)) for (const g of m.VOICE_GROUPS[v] ?? []) if (!core.orch.has(g)) need.add(g);
-        return need.size ? m.loadOrch(core, need) : undefined;
+        return need.size ? m.loadOrch(core, need, true) : undefined;
       })
       .catch(() => {});
   }
@@ -275,6 +288,8 @@ export class Conductor {
       if (opts.intensity !== undefined) this.setIntensity(opts.intensity);
       return;
     }
+    // (another piece for another place: a quiet place holds only the stage it is in, and the stage asks again each step)
+    this.quiet(false);
     this.wantKey = key;
     this.wantTheme = id;
     this.wantOpts = opts;
@@ -299,7 +314,8 @@ export class Conductor {
     void loops.play(rec, fade, !!opts.restart).then(() => {
       if (!opts.form || loops.playing !== rec) return;
       this.aheadTimer = setTimeout(() => {
-        if (loops.playing === rec) loops.prefetch(AFTER_STAGE);
+        // (and only once the line is nobody's: 1 MB, and he has the whole level to play before it is heard)
+        if (loops.playing === rec) void lineFree().then(() => { if (loops.playing === rec) loops.prefetch(AFTER_STAGE); });
       }, (fade + 1) * 1000);
     });
   }
@@ -317,7 +333,7 @@ export class Conductor {
         for (const n of Object.keys(STINGS)) for (const v of stingVoices(n)) voices.add(v);
         const need = new Set<string>();
         for (const v of voices) for (const g of m.VOICE_GROUPS[v] ?? []) need.add(g);
-        return m.loadOrch(core, need);
+        return m.loadOrch(core, need, true);
       })
       .catch(() => {});
   }
@@ -336,8 +352,10 @@ export class Conductor {
    * beat's mood. Only the fields given change; the music answers on its next bar line, with fades.
    */
   setMusicState(s: Partial<MusicState>) {
+    const was = soundsUnder(this.mstate.full).all;
     this.mstate = { ...this.mstate, ...s };
     this.loops?.setState(s);
+    if (soundsUnder(this.mstate.full).all !== was) this.applyVolumes(false);
   }
 
   get musicState(): MusicState {
@@ -366,6 +384,27 @@ export class Conductor {
     if (move === 'swell') this.setIntensity(this.intensity + 0.2);
   }
 
+  // ---- a quiet place (quietBus.ts, game/quietPlace.ts; ENG-W5E)
+  private quietBus: QuietBus | null = null;
+  private wantQuiet = false;
+  /** the music sinks away (over about two seconds), or comes back. Asked every step: only a change does anything */
+  quiet(on: boolean) {
+    this.wantQuiet = on;
+    this.quietBus?.set(on);
+  }
+  /** one line of a theme, alone, soft (phrases.ts). No sound (muted, not started): nothing */
+  phrase(name: PhraseName): number {
+    const core = this.core;
+    if (!core || !this.quietBus || this.muted || core.ctx.state !== 'running') return 0;
+    return this.quietBus.play(name);
+  }
+  /** fetch the line's own recording ahead of it (a stage with a quiet place, as it starts and as he comes in) */
+  warmPhrase() {
+    const core = this.core;
+    if (!core || this.muted || core.orch.has(PHRASE_VOICE.inst)) return;
+    void import('./orchLoader.ts').then((m) => m.loadOrch(core, [PHRASE_VOICE.inst])).catch(() => {});
+  }
+
   /** dip the music to `level` for `hold` seconds, then ease back */
   duck(level: number, hold: number, release = 1.0) {
     const core = this.core;
@@ -378,6 +417,45 @@ export class Conductor {
   }
 
   // ------------------------------------------------------------------------------------------- ambience
+
+  /** [ENG-W6MUD] the lunch bell, far off (farBell.ts), and the birds go quiet with it (ambience.ts hush). No sound (muted, not started): nothing. */
+  farBell(side: -1 | 0 | 1, birds: boolean) {
+    const core = this.core;
+    if (!core || this.muted || core.ctx.state !== 'running') return;
+    (this.bell ??= new FarBell(core)).ring(side);
+    if (birds) this.amb?.hush();
+  }
+  /** a stone with a face breathes in, `u` of the way through its breath, `left` s to go: asked every step (stoneBreath.ts); out: it moves. No sound: nothing */
+  breathIn(key: string, u: number, left: number, side: number) { const b = this.breathing(); b?.in(key, u, left, side); }
+  breathOut(key: string, side: number) { this.breathing()?.out(key, side); }
+  /** every breath over now: a put-back, another level */
+  cutBreath() { this.breath?.stop(); }
+  private readonly saidAt = new Map<StoneSay, number>();
+  /** a stone that is somebody says something without a word (stoneVoice.ts; ENG-W5T): the giant's laugh, beat by beat, his waking, a small one's grumble. His voice not here yet: it is fetched, and this once is silent */
+  stoneSays(say: StoneSay, beat = 0) {
+    const core = this.core;
+    if (!core || this.muted || core.ctx.state !== 'running') return;
+    const now = core.ctx.currentTime;
+    if (!maySay(say, now, this.saidAt)) return;
+    this.saidAt.set(say, now);
+    if (!voiceReady('golem')) void import('./voice.ts').then((m) => m.loadVoices(core, ['golem'])).catch(() => {});
+    for (const q of stoneSaid(say, beat)) playSyllable(core, 'golem', q, 1, q.at);
+    if (say === 'ha') this.speechDip(0.5);
+  }
+  /** water runs down beside him, `wide` px of it, `near` 0..1, on this side (-1..1): asked again and again while it does, silent by itself when nobody asks (waterRun.ts; ENG-W5T). No sound: nothing */
+  waterRuns(wide: number, near: number, side: number) {
+    const core = this.core;
+    if (core && !this.muted && core.ctx.state === 'running') (this.water ??= new WaterRun(core)).at(wide, near, side);
+  }
+  private breathing(): StoneBreath | null {
+    const core = this.core;
+    return !core || this.muted || core.ctx.state !== 'running' ? null : (this.breath ??= new StoneBreath(core));
+  }
+  /** both cut now: a pause, a put-back, another level [/ENG-W6MUD] */
+  cutFarBell() {
+    this.bell?.stop();
+    this.amb?.wake();
+  }
 
   setAmbient(type: AmbientType | null) {
     this.wantAmbient = type;
@@ -398,13 +476,20 @@ export class Conductor {
     playRec(core, recForPuzzle(kind));
   }
 
+  /** a recorded effect, softer and to one side: how far off a thing is */
+  far(fx: string, db: number, pan: number) {
+    const core = this.core;
+    if (core && !this.muted && core.ctx?.state === 'running') playRec(core, { fx, db }, { pan });
+  }
   fx(name: string, arg?: number) {
     const core = this.core;
     if (!core || this.muted || !core.ctx || core.ctx.state !== 'running') return;
     // the recorded set (sfxRec.ts) plays everything it covers, with its own takes, gaps and caps
     const rec = recFor(name, arg, this.surface);
     if (rec) {
-      playRec(core, rec);
+      // (a flag's chime goes further down than the rest as the music thins: adaptive.ts soundsUnder)
+      const under = soundsUnder(this.mstate.full);
+      playRec(core, rec, name === 'checkpoint' ? { db: under.chime - under.all } : undefined);
       return;
     }
     if (!SFX[name]) return;
@@ -524,6 +609,7 @@ export class Conductor {
     core.amb.gain.cancelScheduledValues(t);
     const amb = busLevels(this.musicVol, this.sfxVol).sfx;
     core.amb.gain.setTargetAtTime(p ? 0.18 * amb : 0.6 * amb, t, 0.1);
+    if (p) this.cutFarBell(); // (ENG-W6MUD)
   }
 
   setLowHealth(on: boolean) {
@@ -692,15 +778,15 @@ export class Conductor {
     set(core.master.gain, this.muted ? 0 : this.ducked ? 0.25 : 1);
     // (the sliders on an even-decibel bar; the louder one is the overall level, set after the dynamics, the other the balance before
     // them: volumeCurve.ts, R-165.125)
-    const lv = busLevels(this.musicVol, this.sfxVol);
+    const lv = busLevels(this.musicVol, this.sfxVol), under = 10 ** (soundsUnder(this.mstate.full).all / 20);
     set(core.out.gain, lv.out);
     set(core.music.gain, MUSIC_LEVEL * lv.music);
-    set(core.sfx.gain, SFX_BUS * lv.sfx);
+    set(core.sfx.gain, SFX_BUS * lv.sfx * under);
     set(core.amb.gain, (this.paused ? 0.18 : 0.6) * lv.sfx);
     // the reverb and echo tails follow the same volumes as the dry sound
     set(core.sends.music.gain, lv.music);
     set(core.musicEchoSend.gain, lv.music);
-    set(core.sends.sfx.gain, lv.sfx);
+    set(core.sends.sfx.gain, lv.sfx * under);
     set(core.sends.amb.gain, (this.paused ? 0.3 : 1) * lv.sfx);
   }
 

@@ -1,0 +1,29 @@
+draw check: 4-7 at q0, upright and sideways, 4 spots each
+[land 23:29:39] 4-7 land 37s 4 spots, 32 counted frames, 119 sites 
+[port 23:29:40] 4-7 port 37s 4 spots, 32 counted frames, 101 sites 
+
+✓ 4-7 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.99 (limit 7.5)
+    drawImageCalls 57.00 (limit 400)
+    fillStrokeCalls 440.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 4-7 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.66 (limit 7.5)
+    drawImageCalls 91.00 (limit 400)
+    fillStrokeCalls 440.00 (limit 1800)
+    clips 3.00 (limit 19)
+    shrunkOver2_5x 1.00 (limit 32)
+  note shrunkOver2_5x 1.00 at spot 0 (x 400) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (57 s; raw results in /tmp/drawcheck-to6Yip)
+EXIT 0

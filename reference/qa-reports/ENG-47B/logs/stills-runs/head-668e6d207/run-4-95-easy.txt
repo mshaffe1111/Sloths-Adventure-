@@ -1,0 +1,14 @@
+shot /tmp/claude-0/s/416289399975/stills-final/4-95-easy-mid-slide-upright.jpg {"hit":true,"x":833,"y":714,"vx":457,"vy":226,"onMoss":true,"v":510,"lipX":2850,"restX":2000}
+shot /tmp/claude-0/s/416289399975/stills-final/4-95-easy-rise-upright.jpg {"hit":true,"x":1372,"y":899,"vx":441,"vy":-76,"onMoss":true,"v":448,"lipX":2850,"restX":2000}
+shot /tmp/claude-0/s/416289399975/stills-final/4-95-easy-rest-upright.jpg {"hit":true,"x":1679,"y":860,"vx":0,"vy":0,"onMoss":true,"v":0,"lipX":2850,"restX":2000}
+shot /tmp/claude-0/s/416289399975/stills-final/4-95-easy-at-lip-upright.jpg {"hit":true,"x":2716,"y":1100,"vx":442,"vy":-133,"onMoss":true,"v":462,"lipX":2850,"restX":2000}
+shot /tmp/claude-0/s/416289399975/stills-final/4-95-easy-off-lip-upright.jpg {"hit":true,"x":2900,"y":985,"vx":300,"vy":-323,"onMoss":false,"v":null,"lipX":2850,"restX":2000}
+frame gaps upright easy: n 558 over 9.4 s, median 17 ms p95 17 ms max 33 ms, over 50 ms 0
+shot /tmp/claude-0/s/416289399975/stills-final/4-95-easy-mid-slide-sideways.jpg {"hit":true,"x":833,"y":714,"vx":457,"vy":226,"onMoss":true,"v":510,"lipX":2850,"restX":2000}
+shot /tmp/claude-0/s/416289399975/stills-final/4-95-easy-rise-sideways.jpg {"hit":true,"x":1372,"y":899,"vx":441,"vy":-76,"onMoss":true,"v":448,"lipX":2850,"restX":2000}
+shot /tmp/claude-0/s/416289399975/stills-final/4-95-easy-rest-sideways.jpg {"hit":true,"x":1679,"y":860,"vx":0,"vy":0,"onMoss":true,"v":0,"lipX":2850,"restX":2000}
+shot /tmp/claude-0/s/416289399975/stills-final/4-95-easy-at-lip-sideways.jpg {"hit":true,"x":2716,"y":1100,"vx":442,"vy":-133,"onMoss":true,"v":462,"lipX":2850,"restX":2000}
+shot /tmp/claude-0/s/416289399975/stills-final/4-95-easy-off-lip-sideways.jpg {"hit":true,"x":2900,"y":985,"vx":300,"vy":-323,"onMoss":false,"v":null,"lipX":2850,"restX":2000}
+frame gaps sideways easy: n 560 over 9.4 s, median 17 ms p95 17 ms max 33 ms, over 50 ms 0
+EXIT 0
+EXIT 0

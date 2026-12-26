@@ -1,0 +1,6 @@
+7-3 upright: squares read 1108, null boxes 211, cut 53, paint outside its box 0 (max alpha 0), paint left undrawn 0
+8-4 upright: squares read 627, null boxes 92, cut 143, paint outside its box 0 (max alpha 0), paint left undrawn 0
+  3-1-sky: page failed (page.evaluate: TypeError: Cannot read properties of null (reading 'platforms')), attempt 1
+  3-1-sky: page failed (page.evaluate: TypeError: Cannot read properties of null (reading 'platforms')), attempt 2
+TOTAL upright: squares read 1735, null boxes 303, cut 196, paint outside a box or left undrawn 1
+EXIT 1

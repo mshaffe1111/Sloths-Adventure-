@@ -1,0 +1,75 @@
+TAP version 13
+# Subtest: 4-7's shape: the wayside card cut by the level's teach line, he runs on 9,000 px: it is not said again
+not ok 1 - 4-7's shape: the wayside card cut by the level's teach line, he runs on 9,000 px: it is not said again
+  ---
+  duration_ms: 40.473735
+  type: 'test'
+  location: '/tmp/claude-0/s/125141740634/scratchpad/wt-base/src/game/waysideOnce.test.ts:42:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    cut at 1000 ms: said once: x25200@5000, x30160@21533
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/125141740634/scratchpad/wt-base/src/game/waysideOnce.test.ts:48:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: pin: a wayside card cut before Dot has landed with it (never on screen) still comes next, wherever he is (queueThree 4c)
+ok 2 - pin: a wayside card cut before Dot has landed with it (never on screen) still comes next, wherever he is (queueThree 4c)
+  ---
+  duration_ms: 26.855001
+  type: 'test'
+  ...
+# Subtest: pin: cut near its spot (he stands while the teach line is read), it still comes back once, within LATE.px of where it went up
+ok 3 - pin: cut near its spot (he stands while the teach line is read), it still comes back once, within LATE.px of where it went up
+  ---
+  duration_ms: 39.307093
+  type: 'test'
+  ...
+# Subtest: item 3: the wayside card waits for the level's teach line laid just ahead, then shows once, whole, after it
+not ok 4 - item 3: the wayside card waits for the level's teach line laid just ahead, then shows once, whole, after it
+  ---
+  duration_ms: 13.361771
+  type: 'test'
+  location: '/tmp/claude-0/s/125141740634/scratchpad/wt-base/src/game/waysideOnce.test.ts:68:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    once: start story:half x25200, end story:half x25503, start engine:say.4-7.warm x25503, end engine:say.4-7.warm x27641, start story:half x29930, end story:half x32077
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/125141740634/scratchpad/wt-base/src/game/waysideOnce.test.ts:89:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: item 3 pin: with no level line laid ahead, the wayside card starts at once, as before
+ok 5 - item 3 pin: with no level line laid ahead, the wayside card starts at once, as before
+  ---
+  duration_ms: 20.192599
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 3
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 737.37726
+EXIT 1

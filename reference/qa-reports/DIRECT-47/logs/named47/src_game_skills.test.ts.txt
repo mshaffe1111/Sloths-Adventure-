@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: missionOf puts stages in game order
+ok 1 - missionOf puts stages in game order
+  ---
+  duration_ms: 0.749213
+  type: 'test'
+  ...
+# Subtest: skills come from cleared stages only
+ok 2 - skills come from cleared stages only
+  ---
+  duration_ms: 0.159217
+  type: 'test'
+  ...
+# Subtest: a skill is guaranteed only from its required stage on, which is after the stage that teaches it
+ok 3 - a skill is guaranteed only from its required stage on, which is after the stage that teaches it
+  ---
+  duration_ms: 0.114931
+  type: 'test'
+  ...
+# Subtest: newlyLearned fires once, on the teaching stage
+ok 4 - newlyLearned fires once, on the teaching stage
+  ---
+  duration_ms: 0.143595
+  type: 'test'
+  ...
+# Subtest: no stage needs a rope before the skill is guaranteed, and every stage stays beatable
+ok 5 - no stage needs a rope before the skill is guaranteed, and every stage stays beatable
+  ---
+  duration_ms: 145403.230537
+  type: 'test'
+  ...
+# Subtest: the validator refuses a required rope in a stage entered before the skill is taught
+ok 6 - the validator refuses a required rope in a stage entered before the skill is taught
+  ---
+  duration_ms: 319.595775
+  type: 'test'
+  ...
+# Subtest: Leaf Glide is taught by 4-1 (when the ledge gives way) and needed from 4-2 (First Glide, DIRECT-42; it was 4-7 The Long Drop)
+ok 7 - Leaf Glide is taught by 4-1 (when the ledge gives way) and needed from 4-2 (First Glide, DIRECT-42; it was 4-7 The Long Drop)
+  ---
+  duration_ms: 0.237192
+  type: 'test'
+  ...
+# Subtest: lastStageBefore: the last stage before each skill may be required, moving with its requiredFromStage (no stage of its own)
+ok 8 - lastStageBefore: the last stage before each skill may be required, moving with its requiredFromStage (no stage of its own)
+  ---
+  duration_ms: 0.148374
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 146893.817713

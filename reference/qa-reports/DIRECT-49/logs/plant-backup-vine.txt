@@ -1,0 +1,3 @@
+not ok 5 - the only way up to a ring is its own climb at its start: no vine from the ring below along a ring's stretch, none on a crumbling ledge
+  error: |-
+    normal: the climbs

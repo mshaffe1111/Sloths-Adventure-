@@ -1,0 +1,67 @@
+TAP version 13
+# Subtest: until the cloud is in, the rock runs on down out of the view: no cut then either
+ok 1 - until the cloud is in, the rock runs on down out of the view: no cut then either
+  ---
+  duration_ms: 4.218494
+  type: 'test'
+  ...
+# Subtest: wherever the foot is on screen the rock goes on into the cloud and ends only under solid white, laid after it to the view's foot
+ok 2 - wherever the foot is on screen the rock goes on into the cloud and ends only under solid white, laid after it to the view's foot
+  ---
+  duration_ms: 34.633983
+  type: 'test'
+  ...
+# Subtest: with the foot off the screen the cloud costs nothing: not one call; and the backdrop is never drawn under the solid white
+ok 3 - with the foot off the screen the cloud costs nothing: not one call; and the backdrop is never drawn under the solid white
+  ---
+  duration_ms: 0.992778
+  type: 'test'
+  ...
+# Subtest: no two rows of the bank have a puff at the same place along; the solid row is the one under the last px that lets anything through
+ok 4 - no two rows of the bank have a puff at the same place along; the solid row is the one under the last px that lets anything through
+  ---
+  duration_ms: 0.264542
+  type: 'test'
+  ...
+# Subtest: the wall is one tile laid round and copied down: whole px, one tile from copy to copy, its rows one to one, nothing missed or laid twice
+not ok 5 - the wall is one tile laid round and copied down: whole px, one tile from copy to copy, its rows one to one, nothing missed or laid twice
+  ---
+  duration_ms: 10.792106
+  type: 'test'
+  location: '/tmp/claude-0/s/233374068272/scratchpad/headv/w/src/game/spireFoot.test.ts:1:6221'
+  failureType: 'testCodeFailure'
+  error: |-
+    440x952, the view's top at 60: copy 1 is off the wall's line by 1 px
+    
+    361 !== 360
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 360
+  actual: 361
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/233374068272/scratchpad/headv/w/src/game/spireFoot.test.ts:153:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a hop or a climb on one spot lays nothing round again; a step round does; and the copies move with the view, never a px apart from its line
+ok 6 - a hop or a climb on one spot lays nothing round again; a step round does; and the copies move with the view, never a px apart from its line
+  ---
+  duration_ms: 1.8101
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 5
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 450.014267
+EXIT 1

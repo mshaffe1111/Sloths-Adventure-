@@ -1,0 +1,109 @@
+diff --git a/src/game/gen2/pipeline.ts b/src/game/gen2/pipeline.ts
+index e77f497c8..cbace55e9 100644
+--- a/src/game/gen2/pipeline.ts
++++ b/src/game/gen2/pipeline.ts
+@@ -4749,7 +4749,7 @@ export const laidAsks = (st: Gen2Stage): NonNullable<Laid['asks']> => ASKS.get(s
+  * levelCheck on the stage as this difficulty will play it: an Easy purge or gauntlet is held to easyMode's goal (budget.quota.check,
+  * round(0.6 x the goal)), which the engine's easyStage sets at play; the stage itself keeps the designed goal in its config
+  */
+-export function checkStage(st: GeneratedStage, budget: StageBudget): ReturnType<typeof validateStage> {
++export function checkStage(st: GeneratedStage, budget: StageBudget, air = true): ReturnType<typeof validateStage> {
+   const cfg = st.config;
+   const held = budget.quota.check === cfg.targetCount ? st : { ...st, config: { ...cfg, targetCount: budget.quota.check } };
+   // (a stage of legs: no run leg laid over another (legs.ts legOverlaps; 2-7's design, Pushback 1: a leg laid back left at the ground of
+@@ -4757,10 +4757,10 @@ export function checkStage(st: GeneratedStage, budget: StageBudget): ReturnType<
+   // cannot mend it, and the swaps spent the pool: refuseNotThrow.test's rule), ENG-27)
+   const legsLaid = (st as Partial<Gen2Stage>).gen2?.tower?.legs;
+   const over = legsLaid ? legOverlaps(legsLaid) : [];
+-  if (over.length) return { ...validateStage(held, { slots: false }), ok: false, errors: over.map((e) => `legs: ${e}`) };
++  if (over.length) return { ...validateStage(held, { slots: false, air }), ok: false, errors: over.map((e) => `legs: ${e}`) };
+   // (1-1 links level jumps by the flown arcs too, R-165.61; every other stage exactly as before)
+   // (the walk-under slot rule judges the finished stage only: slots false in the roll, levelCheck.ts CheckOptions.slots)
+-  const res0 = judgedOnArcs(budget.id) ? validateStage(held, { arcs: linkArcs(budget.difficulty, budget.id), slots: false }) : validateStage(held, { slots: false });
++  const res0 = judgedOnArcs(budget.id) ? validateStage(held, { arcs: linkArcs(budget.difficulty, budget.id), slots: false, air }) : validateStage(held, { slots: false, air });
+   // (every log river is held to riverLay's fairness: logs a hop apart and evenly spaced, a beat he can count, a bank to board from and the
+   // next log's tell in view; riverFaults, the same rule the hand-built World 2 is held to. A stage with no log river gets nothing)
+   const wet = [...riverFaults(st, budget.difficulty).map((e) => `river: ${e}`), ...padFaults(st).map((e) => `pads: ${e}`), ...snapFaults(st, budget.difficulty).map((e) => `snap: ${e}`), ...beatCastFaults(st, budget.world).map((e) => `cast: ${e}`), ...wheelFaults(st, budget.difficulty).map((e) => `wheel: ${e}`)];
+@@ -4770,7 +4770,7 @@ export function checkStage(st: GeneratedStage, budget: StageBudget): ReturnType<
+   // (and a creaky limb laid before its lesson is over: creak.ts. One after it may be the way, Matt's rule)
+   if (!st.platforms.some(needless)) return res;
+   const bareSt = { ...held, platforms: held.platforms.filter((p) => !needless(p)) };
+-  const bare = judgedOnArcs(budget.id) ? validateStage(bareSt, { arcs: linkArcs(budget.difficulty, budget.id), slots: false }) : validateStage(bareSt, { slots: false });
++  const bare = judgedOnArcs(budget.id) ? validateStage(bareSt, { arcs: linkArcs(budget.difficulty, budget.id), slots: false, air }) : validateStage(bareSt, { slots: false, air });
+   const need = bare.errors.filter((e) => !/^(flower|leaf|heart) #/.test(e)).map((e) => `crumbling tiles needed: ${e}`);
+   return need.length ? { ...res, ok: false, errors: [...res.errors, ...need] } : res;
+ }
+@@ -4825,7 +4825,7 @@ type Verdict = { ok: true; thin?: boolean } | { ok: false; swap?: number; reroll
+  *   a purge's or gauntlet's animals short of its goal: a longer stage (the caller adds a section);
+  *   anything else (another quota short): a whole re-roll.
+  */
+-export function checkAndRepair(b: Built, budget: StageBudget, repairs: Repair[], tried: Set<string>, landings = true): Verdict {
++export function checkAndRepair(b: Built, budget: StageBudget, repairs: Repair[], tried: Set<string>, landings = true, air = true): Verdict {
+   const st = b.stage;
+   // (a rolled graph's teach or test whose block can be walked round is swapped: the place rule comes before the level check)
+   // (and one whose laid exit left the corridor: the way on is lost past it, whichever section comes next)
+@@ -4859,7 +4859,7 @@ export function checkAndRepair(b: Built, budget: StageBudget, repairs: Repair[],
+     if (fix.moved) repairs.push({ kind: 'stretch', note: `landings: ${fix.moved} petal(s) moved off a dead zone` });
+   }
+   for (let it = 0; it < 8; it++) {
+-    const res = checkStage(st, budget);
++    const res = checkStage(st, budget, air);
+     if (res.ok) {
+       const fights = fightsForGoal(budget);
+       const before = st.enemies.filter((e) => e.x <= st.exitTotemX - 200).length;
+@@ -5370,7 +5370,7 @@ function buildRolledOn(req: BuildRequest): Gen2Stage {
+       if (e instanceof TowerRefusal) throw new Error(`gen2 ${req.config.id} (easy): Normal's plan refused on Easy: ${e.message}`);
+       throw e;
+     }
+-    const v = checkAndRepair(b, budget, repairs, new Set());
++    const v = checkAndRepair(b, budget, repairs, new Set(), true, !R);
+     const st = b.stage;
+     const fast = gen2Model(st, MODEL_FAST);
+     st.gen2.modelled = { typical: Math.round(gen2Model(st, MODEL_TYPICAL) * 10) / 10, fast: Math.round(fast * 10) / 10 };
+@@ -5389,7 +5389,7 @@ function buildRolledOn(req: BuildRequest): Gen2Stage {
+   if (req.replay) {
+     const repairs: Repair[] = [];
+     const b = assemble(req, budget, graph, req.replay.seed, { plan: req.replay.plan, recent: req.recent, usedVersions: req.usedVersions });
+-    const v = checkAndRepair(b, budget, repairs, new Set());
++    const v = checkAndRepair(b, budget, repairs, new Set(), true, false);
+     const st = b.stage;
+     st.gen2.rerolls = req.replay.rerolls;
+     st.gen2.repairs = repairs;
+diff --git a/src/game/levelCheck.ts b/src/game/levelCheck.ts
+index b6489ca99..940322c19 100644
+--- a/src/game/levelCheck.ts
++++ b/src/game/levelCheck.ts
+@@ -519,6 +519,8 @@ export interface WindLaneRead {
+ 
+ /** how the check treats a stage's falls and boulders (World 4) */
+ export interface CheckOptions {
++  /** SCRATCH: false: the air test is not asked (a replayed proven plan) */
++  air?: boolean;
+   /** boulders to leave where they stand (platform ids): otherwise the check rolls a fall's boulder into its slot once he can get behind it */
+   frozen?: ReadonlySet<number>;
+   /** handed the graph the check walked last (its pieces of ground, its links, what was reached), for tests that ask more of it */
+@@ -1047,6 +1049,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
+   const tooFar = (kind: 'ledge' | 'climb', gap: number, dy: number, b: Platform): boolean =>
+     gap > airSet.bound[kind].gap(Math.floor(dy), b.type === 'solid' && b.height >= WALL_H);
+   const airLedge = (a: Platform, b: Platform): boolean => {
++    if (opts.air === false) return true;
+     if (goes(a) || goes(b) || !room(b)) return true;
+     const [ax0, ax1] = ext(a), [bx0, bx1] = ext(b);
+     if (!wallNear(Math.min(ax0, bx0) - BODY_HALF, Math.max(ax1, bx1) + BODY_HALF, a.y - airSet.bound.ledge.top - BODY_H, Math.max(a.y, b.y))) return true;
+@@ -1054,6 +1057,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
+     return landsFrom(a, { x0: ax0, x1: ax1, y0: a.y, y1: a.y }, 'ledge', b);
+   };
+   const airClimb = (v: Vine, b: Platform): boolean => {
++    if (opts.air === false) return true;
+     if (goes(b) || !room(b)) return true;
+     // (his body on the climb: the engine holds him at the vine's x, his 19 px half each side, engine.ts)
+     const x0 = v.x - 19, x1 = v.x + 19, [bx0, bx1] = ext(b);
+@@ -1099,7 +1103,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
+     // (the air between a take-off and a landing, airPath.ts: the walls as above, and every solid piece that stands where it is as a lid)
+     floods.clear();
+     roomMemo.clear();
+-    air = airWorld({ walls: blocks, lids: plats.filter((p) => p.type === 'solid' && !p.broken && !p.push && !p.lift && !p.wheel), half: BODY_HALF, height: BODY_H, land: airSet.bound.land, lo: stripLo, hi: stripHi }, plats);
++    if (opts.air !== false) air = airWorld({ walls: blocks, lids: plats.filter((p) => p.type === 'solid' && !p.broken && !p.push && !p.lift && !p.wheel), half: BODY_HALF, height: BODY_H, land: airSet.bound.land, lo: stripLo, hi: stripHi }, plats);
+ 
+     // 1. jumps between platforms (only compare neighbours within a plausible horizontal window)
+     // To the right the window is 460 px. To the left a platform can only be reached if the gap is within the furthest any jump

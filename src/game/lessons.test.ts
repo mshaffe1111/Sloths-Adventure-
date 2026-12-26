@@ -58,16 +58,20 @@ test('a trunk whose top is the floor he stands on gets the climb-down lesson, on
   // (3-1's tower: a wall-to-wall floor, its way on a trunk down from its top, flush with the floor; he stands on that floor)
   const floor = { x: 700, y: 500, width: 700, type: 'solid' };
   const trunk = { x: 1120, topY: 500, bottomY: 850, vineType: 'tree_climb' };
+  // (the tower's next storey under the trunk's foot, and the stage's travel, down: the trunk is a way down, vinePair.ts wayDownTrunk;
+  //  ENG-47FIX job 1)
+  const below = { x: 700, y: 860, width: 700, type: 'solid' };
+  const tower = (o: NonNullable<Parameters<typeof scene>[0]>) => scene({ travel: 'down', ...o, platforms: [...(o.platforms ?? []), below] });
   const climbed = new Set<LessonId>(['climb']);
-  assert.equal(pickLesson(scene({ vines: [trunk], platforms: [floor] }), climbed), 'climbdown');
+  assert.equal(pickLesson(tower({ vines: [trunk], platforms: [floor] }), climbed), 'climbdown');
   // (at a trunk's top at a floor's end, where the trunk stands just off it, within the grab's reach: the same)
-  assert.equal(pickLesson(scene({ vines: [{ ...trunk, x: 1430 }], platforms: [floor], px: 1380, view: { x0: 1000, x1: 1700, y0: 100, y1: 700 } }), climbed), 'climbdown');
+  assert.equal(pickLesson(tower({ vines: [{ ...trunk, x: 1430 }], platforms: [floor], px: 1380, view: { x0: 1000, x1: 1700, y0: 100, y1: 700 } }), climbed), 'climbdown');
   // not: a trunk he climbs UP from the ground (its top far above him), a trunk out of reach along the floor, a top with no floor at it,
   // or once it has been said
-  assert.equal(pickLesson(scene({ vines: [{ ...trunk, topY: 200 }], platforms: [floor] }), climbed), null);
-  assert.equal(pickLesson(scene({ vines: [{ ...trunk, x: 1300 }], platforms: [floor] }), climbed), null);
-  assert.equal(pickLesson(scene({ vines: [trunk], platforms: [{ ...floor, y: 700 }] }), climbed), null);
-  assert.equal(pickLesson(scene({ vines: [trunk], platforms: [floor] }), new Set<LessonId>(['climb', 'climbdown'])), null);
+  assert.equal(pickLesson(tower({ vines: [{ ...trunk, topY: 200 }], platforms: [floor] }), climbed), null);
+  assert.equal(pickLesson(tower({ vines: [{ ...trunk, x: 1300 }], platforms: [floor] }), climbed), null);
+  assert.equal(pickLesson(tower({ vines: [trunk], platforms: [{ ...floor, y: 700 }] }), climbed), null);
+  assert.equal(pickLesson(tower({ vines: [trunk], platforms: [floor] }), new Set<LessonId>(['climb', 'climbdown'])), null);
   // its Dot line is the approved one (dotLinesData.ts lesson.climb.down), on each control
   assert.equal(lessonDotLine('climbdown', 'screen')!.text, 'Slide your thumb down to climb down.');
   assert.equal(lessonDotLine('climbdown', 'pad')!.text, 'Hold Pad down to climb down it.');
@@ -82,14 +86,18 @@ test("at a way-down trunk's top the lesson is the climb DOWN, never the grab: it
   // line came 11 s later; pickLesson asked for the grab first at a trunk whose top is the floor he stands on)
   const floor = { x: 700, y: 500, width: 700, type: 'solid' };
   const trunk = { x: 1120, topY: 500, bottomY: 850, vineType: 'tree_climb' };
+  // (the tower's next storey under the trunk's foot, and the stage's travel, down: the trunk is a way down, vinePair.ts wayDownTrunk;
+  //  ENG-47FIX job 1)
+  const below = { x: 700, y: 860, width: 700, type: 'solid' };
+  const tower = (o: NonNullable<Parameters<typeof scene>[0]>) => scene({ travel: 'down', ...o, platforms: [...(o.platforms ?? []), below] });
   // (a fresh save, nothing had: the climb down, not the grab)
-  assert.equal(pickLesson(scene({ vines: [trunk], platforms: [floor] }), none), 'climbdown');
-  assert.equal(pickLesson(scene({ vines: [{ ...trunk, x: 1430 }], platforms: [floor], px: 1380, view: { x0: 1000, x1: 1700, y0: 100, y1: 700 } }), none), 'climbdown');
+  assert.equal(pickLesson(tower({ vines: [trunk], platforms: [floor] }), none), 'climbdown');
+  assert.equal(pickLesson(tower({ vines: [{ ...trunk, x: 1430 }], platforms: [floor], px: 1380, view: { x0: 1000, x1: 1700, y0: 100, y1: 700 } }), none), 'climbdown');
   // (once the climb down is had, the grab is not asked at that top either)
-  assert.equal(pickLesson(scene({ vines: [trunk], platforms: [floor] }), new Set<LessonId>(['climbdown'])), null);
+  assert.equal(pickLesson(tower({ vines: [trunk], platforms: [floor] }), new Set<LessonId>(['climbdown'])), null);
   // (still: a trunk he climbs UP from the floor gets the grab; and a way-down trunk he stands BESIDE at its foot, under its top)
-  assert.equal(pickLesson(scene({ vines: [{ ...trunk, topY: 200 }], platforms: [floor] }), none), 'climb');
-  assert.equal(pickLesson(scene({ vines: [trunk], platforms: [floor, { x: 700, y: 840, width: 700, type: 'solid' }], py: 840, view: { x0: 700, x1: 1400, y0: 400, y1: 1000 } }), none), 'climb');
+  assert.equal(pickLesson(tower({ vines: [{ ...trunk, topY: 200 }], platforms: [floor] }), none), 'climb');
+  assert.equal(pickLesson(tower({ vines: [trunk], platforms: [floor, { x: 700, y: 840, width: 700, type: 'solid' }], py: 840, view: { x0: 700, x1: 1400, y0: 400, y1: 1000 } }), none), 'climb');
 });
 
 test('a gap in the ground ahead gets its lesson, but a step or a join does not', () => {
@@ -109,7 +117,10 @@ test('pick-ups and the exit: one lesson each, the cage before the fruit beside i
   assert.equal(pickLesson(scene({ collectibles: [{ type: 'relic', x: 1150, y: 300, collected: false }] }), none), 'idol');
   assert.equal(pickLesson(scene({ collectibles: [{ type: 'relic', x: 1150, y: 300, collected: false, hidden: true }] }), none), null, 'not a hidden one');
   assert.equal(pickLesson(col('powerup_magnet'), none), 'power');
-  assert.equal(pickLesson(col('exit_totem'), none), 'shrine');
+  // (the goal's: asked by his distance to the door, within GOAL_ASK_PX and never inside GOAL_FLOOR_PX, where it would blink: ENG-47FIX
+  //  job 2, the lead's ruling 12-20 3:41 PM. 680 px ahead: asked; 150 px, beside him: not)
+  assert.equal(pickLesson(scene({ collectibles: [{ type: 'exit_totem', x: 1680, y: 480, collected: false }] }), none), 'shrine');
+  assert.equal(pickLesson(col('exit_totem'), none), null, 'not inside the floor');
   assert.equal(pickLesson(scene({ collectibles: [{ type: 'fruit', x: 1150, y: 480, collected: true }] }), none), null, 'already taken');
   const both = scene({ collectibles: [{ type: 'fruit', x: 1100, y: 480, collected: false }, { type: 'cage', x: 1200, y: 480, collected: false }] });
   assert.equal(pickLesson(both, none), 'cage');

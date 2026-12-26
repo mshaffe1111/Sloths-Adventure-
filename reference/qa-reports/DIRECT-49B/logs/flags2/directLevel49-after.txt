@@ -1,0 +1,65 @@
+TAP version 13
+# Subtest: the registry: 4-9 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it
+ok 1 - the registry: 4-9 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it
+  ---
+  duration_ms: 35.178927
+  type: 'test'
+  ...
+# Subtest: the words, verbatim: Dot's three teach lines (one row each), the panel, the journal, the snail's line; nothing else is laid
+ok 2 - the words, verbatim: Dot's three teach lines (one row each), the panel, the journal, the snail's line; nothing else is laid
+  ---
+  duration_ms: 2.266304
+  type: 'test'
+  ...
+# Subtest: the design, in order: the foot, six rings each with its one move and its flag, the doors, the look down, her ledge and her door
+ok 3 - the design, in order: the foot, six rings each with its one move and its flag, the doors, the look down, her ledge and her door
+  ---
+  duration_ms: 5.788664
+  type: 'test'
+  ...
+# Subtest: a miss lands on the ring below: under every gap of a ring, a zone of the ring below, from before the gap to 175 px past it
+ok 4 - a miss lands on the ring below: under every gap of a ring, a zone of the ring below, from before the gap to 175 px past it
+  ---
+  duration_ms: 1.394403
+  type: 'test'
+  ...
+# Subtest: no way round a move: a pillar where each ring starts and between each two uses of its move; each zone below has one back-up vine, its own use's, never one past a gap he has not crossed
+ok 5 - no way round a move: a pillar where each ring starts and between each two uses of its move; each zone below has one back-up vine, its own use's, never one past a gap he has not crossed
+  ---
+  duration_ms: 1.446215
+  type: 'test'
+  ...
+# Subtest: the first use of each move that bridges a gap is strict: wider than a double jump with the leaf (615 px from the lip), by a clear margin
+ok 6 - the first use of each move that bridges a gap is strict: wider than a double jump with the leaf (615 px from the lip), by a clear margin
+  ---
+  duration_ms: 0.248478
+  type: 'test'
+  ...
+# Subtest: every zone of the ring below has its top exactly on the ring grid (ENG-SPIRECRUMBLE: a landing re-forms the crumbles above only there)
+ok 7 - every zone of the ring below has its top exactly on the ring grid (ENG-SPIRECRUMBLE: a landing re-forms the crumbles above only there)
+  ---
+  duration_ms: 1.314453
+  type: 'test'
+  ...
+# Subtest: Easy is never harder: the same rows; wider crumbling ledges with shorter hops, the fronds faster, the band lower, the gusts gentler, a heart by every flag
+ok 8 - Easy is never harder: the same rows; wider crumbling ledges with shorter hops, the fronds faster, the band lower, the gusts gentler, a heart by every flag
+  ---
+  duration_ms: 1.607799
+  type: 'test'
+  ...
+# Subtest: the game's own checks, both settings: the level check, the spire draws every kind on it, every door comes out on a floor
+ok 9 - the game's own checks, both settings: the level check, the spire draws every kind on it, every door comes out on a floor
+  ---
+  duration_ms: 172.7966
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1328.119126
+EXIT 0

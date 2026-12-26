@@ -1,0 +1,29 @@
+// every link the air rule drops on 1-1, flown on the real engine (RealPlay.frame -> GameEngine.update): _fly.ts <links.json> <k> <n> <out>
+import '../../src/game/headlessDom.ts';
+import fs from 'node:fs';
+import { RealPlay } from '../../src/game/realPlay.ts';
+import { setDifficulty } from '../../src/game/difficulty.ts';
+const [file, k, n, out] = [process.argv[2], Number(process.argv[3]), Number(process.argv[4]), process.argv[5]];
+const L = JSON.parse(fs.readFileSync(file, 'utf8')) as any[]; const mine = L.filter((_, i) => i % n === k); mine.sort((a, b) => (a.s + a.v < b.s + b.v ? -1 : 1));
+const V0 = process.argv[6] === 'run' ? [285] : [0];
+const v0s = (v: number[]) => (v[0] === 0 ? [0, 6, 12, 20, 30] : [0]);
+let r: any, at = '', flights = 0; const res: any[] = [];
+const fresh = (q: any) => { const id = `${q.s}${q.v}`; if (id !== at) { setDifficulty(q.s); r = new RealPlay('1-1', q.v); at = id; for (let i = 0; i < 45; i++) r.frame({}); } };
+for (const q of mine) { fresh(q); const e = r.e, p = r.p;
+  const A = e.platforms.find((o: any) => o.id === q.a.id), B = e.platforms.find((o: any) => o.id === q.b.id);
+  // (never inside stone: his body, 44 wide and 48 tall, clear of every block 50 px tall or more, as the engine's walls push him out)
+  const inStone = (x: number) => e.platforms.some((o: any) => o.type === 'solid' && !o.broken && o.height >= 50 && o.id !== A.id && x + 21 > o.x && x - 21 < o.x + o.width && A.y > o.y + 1 && A.y - 48 < o.y + o.height);
+  const stand = (x: number) => { if (inStone(x)) return false; for (const o of e.platforms) if (o.type === 'fragile') { o.broken = false; o.fragileTimer = undefined; } r.stand(x, A.y); p.vx = 0; p.vy = 0; p.jumpsLeft = 2; p.climbing = false; p.isVineSwinging = false; p.invincibleTimer = 1e6; e.hitstopTimer = 0; r.frame({}); return p.grounded && r.standingOn === A.id && Math.abs(p.y - A.y) < 2 && Math.abs(p.x - x) < 4; };
+  // where he can stand on it: all along a small piece; the 340 px nearest the landing on a long one
+  let x0 = A.x - 18, x1 = A.x + A.width + 18; if (A.width > 380) { if (B.x + B.width / 2 > A.x + A.width / 2) x0 = x1 - 340; else x1 = x0 + 340; }
+  const spots: number[] = []; const step = Math.max(6, (x1 - x0) / 40); for (let x = x0; x <= x1; x += step) if (stand(x)) spots.push(x);
+  let ok: any = null; const pick = spots.length <= 9 ? spots : Array.from({ length: 9 }, (_, i) => spots[Math.round((i * (spots.length - 1)) / 8)]);
+  fly: for (const RU of v0s(V0)) for (const x of pick) for (const d of [1, -1]) for (const sw of [99, 5, 10, 15]) for (const v0 of V0) for (const j of ['off', 'short', 'full', 'd6', 'd10', 'd13', 'd15', 'd17', 'd20', 'd24']) {
+    if (!stand(x)) continue; p.vx = v0 * d; flights++;
+    const T = v0 === 0 ? RU : 0; const d2 = j[0] === 'd' ? T + Number(j.slice(1)) : -1; let left = false;
+    for (let f = 0; f < 110; f++) { const dir = f < T + sw ? d : -d; const press = (j !== 'off' && f === T && (p.grounded || T === 0)) || f === d2; const hold = j === 'short' ? f >= T && f < T + 2 : j === 'off' ? false : (f >= T && f < T + 11 && f !== d2) || (d2 > 0 && f >= d2 && f < d2 + 11);
+      r.frame({ right: dir > 0, left: dir < 0, ...(press ? { press: true, jump: true } : hold ? { jump: true } : {}) });
+      if (!p.grounded) left = true; else if (left || r.standingOn !== A.id) { if (r.standingOn === B.id && Math.abs(p.y - B.y) < 3) { ok = { x: Math.round(x - A.x), d, sw, v0, ru: T, j, f }; break fly; } break; }
+      if (p.y > Math.max(A.y, B.y) + 140) break; } }
+  res.push({ s: q.s, v: q.v, from: q.from, to: q.to, ax: A.x, ay: A.y, aw: A.width, bx: B.x, by: B.y, bw: B.width, spots: spots.length, ok }); }
+fs.writeFileSync(out, JSON.stringify(res)); console.log('links', res.length, 'flights', flights, 'done', res.filter((q) => q.ok).length, 'nowhere to stand', res.filter((q) => !q.spots).length);

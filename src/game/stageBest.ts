@@ -17,6 +17,8 @@ export interface StageBest {
   timeMode?: Difficulty;
   /** a stage with a hum (3-4): each phrase's best, [most TRUE, its notes] (humReplay.ts mergeHumBest). Absent on every other stage */
   hum?: HumBest;
+  /** a stage with golden orchid posts: the most he carried home in one run (w5Dare.ts). Absent on every other stage, and in older saves [ENG-W5F] */
+  orchids?: number;
 }
 
 /**
@@ -39,7 +41,7 @@ export function readStageResult(raw: string | null | undefined): Pick<StageBest,
   return { completed: !!r.completed, stars: Math.min(3, Math.floor(num(r.stars))), highScore: num(r.highScore), bestTime: num(r.bestTime) };
 }
 
-export function mergeBest(prev: Partial<StageBest> | null | undefined, run: { stars: number; score: number; time: number; hum?: readonly PhraseTally[] }, mode: Difficulty): StageBest {
+export function mergeBest(prev: Partial<StageBest> | null | undefined, run: { stars: number; score: number; time: number; hum?: readonly PhraseTally[]; orchids?: number }, mode: Difficulty): StageBest {
   const p = prev ?? {};
   // (read as readStageResult reads it: a damaged or edited record cannot keep a best no run can beat)
   const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) && v > 0 ? v : 0);
@@ -66,5 +68,6 @@ export function mergeBest(prev: Partial<StageBest> | null | undefined, run: { st
   // (a stage's hum: each phrase keeps its best; a record with none and a run with none add nothing, so every other stage's is as it was)
   const hum = mergeHumBest(p.hum, run.hum);
   if (hum) out.hum = hum;
+  if (run.orchids !== undefined || num(p.orchids)) out.orchids = Math.max(num(p.orchids), num(run.orchids)); // [ENG-W5F]
   return out;
 }

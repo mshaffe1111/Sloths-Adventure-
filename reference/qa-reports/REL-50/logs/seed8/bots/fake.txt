@@ -1,0 +1,10 @@
+castBots 1-7, seeds 7; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 1/1; under the floor 0; time median 195 s (min 195); hits 4 lives 0 (foe:eagle 4); cleared none; told of traps 0/1; first trap sprung 0/1; traps sprung 0/0; turned back 0; left 9
+kid    easy   PASS 1/1; under the floor 0; time median 176.1 s (min 176.1); hits 1 lives 0 (foe:eagle 1); cleared none; told of traps 0/1; first trap sprung 0/1; traps sprung 0/0; turned back 0; left 9
+adult  normal PASS 1/1; under the floor 0; time median 200.7 s (min 200.7); hits 4 lives 0 (foe:eagle 4); cleared none; told of traps 0/1; first trap sprung 0/1; traps sprung 0/0; turned back 0; left 9
+adult  easy   PASS 1/1; under the floor 0; time median 193 s (min 193); hits 1 lives 0 (foe:eagle 1); cleared none; told of traps 0/1; first trap sprung 0/1; traps sprung 0/0; turned back 0; left 9
+child  normal PASS 1/1; under the floor 0; time median 479.1 s (min 479.1); hits 1 lives 0 (foe:eagle 1); cleared none; told of traps 0/1; first trap sprung 0/1; traps sprung 0/0; turned back 0; left 9
+child  easy   PASS 1/1; under the floor 0; time median 340.7 s (min 340.7); hits 1 lives 0 (foe:eagle 1); cleared none; told of traps 0/1; first trap sprung 0/1; traps sprung 0/0; turned back 0; left 9
+middle normal PASS 1/1; under the floor 0; time median 248.9 s (min 248.9); hits 6 lives 0 (foe:eagle 6); cleared none; told of traps 0/1; first trap sprung 0/1; traps sprung 0/0; turned back 0; left 9
+middle easy   PASS 1/1; under the floor 0; time median 264.9 s (min 264.9); hits 1 lives 0 (foe:eagle 1); cleared none; told of traps 0/1; first trap sprung 0/1; traps sprung 0/0; turned back 0; left 9
+expert normal PASS 1/1; under the floor 0; time median 228 s (min 228); hits 4 lives 0 (foe:eagle 4); cleared none; told of traps 0/1; first trap sprung 0/1; traps sprung 0/0; turned back 0; left 9

@@ -1,0 +1,50 @@
+calm? {"x":14770,"y":860,"m":["want:cub:calm","want:cub:lie","want:jaguarCub"],"vx":0}
+normal up 0  ENGINE  14770  It's scared of us. Let's show it we're not scary.  null
+normal up 1.2  ENGINE  14770  Pokey. He's wearing one. He's only little.  null
+normal up 1.2  MOMENT  14770  want:cub:calm
+normal up 1.2  MOMENT  14770  want:cub:lie
+normal up 1.2  MOMENT  14770  want:jaguarCub
+normal up 1.3  CARD  14770  DotPokey. He's wearing one. He's only little.Tap here when you've read it. I'll wait!
+normal up 2.6  CARD  15092  Dot+1Pokey. He's wearing one. He's only little.Tap here when you've read it. I'll wait!
+normal up 2.9  MOMENT  15174  want:cub:collar
+normal up 3.4  CARD  15331  DotFlick up to hop up or over.Skip tips
+normal up 4.1  CARD  15368  Dot+1Flick up to hop up or over.Skip tips
+normal up 4.3  MOMENT  15368  want:cub:go
+normal up 5.9  CARD  15368  
+normal up 6.4  CARD  15368  DotPokey. He's wearing one. He's only little.
+normal up 7.9  MOMENT  15368  want:cub:lift
+normal up 8.8  CARD  15588  Dot+1Pokey. He's wearing one. He's only little.
+normal up 9.1  CARD  15680  DotPokey. He's wearing one. He's only little.
+normal up 10.1  CARD  15956  
+normal up 10.1  ENGINE  15966  Meeca said be kind to them.  {"id":"want:cub:beside","x":15965.9222222222,"y":1070}
+normal up 10.1  MOMENT  15966  want:cub:beside
+normal up 10.2  MOMENT  15975  want:cub:done
+normal up 10.3  CARD  16021  Pokey+1Meeca said be kind to them.
+normal up 12.5  CARD  16629  PokeyMeeca said be kind to them.
+normal up 15.1  CARD  17348  
+SEEN ON THE CARD: true
+calm? {"x":14770,"y":860,"m":["want:cub:calm","want:cub:lie","want:jaguarCub"],"vx":0}
+easy up 0  ENGINE  14770  It's scared of us. Let's show it we're not scary.  null
+easy up 1.2  ENGINE  14770  Pokey. He's wearing one. He's only little.  null
+easy up 1.2  MOMENT  14770  want:cub:calm
+easy up 1.2  MOMENT  14770  want:cub:lie
+easy up 1.2  MOMENT  14770  want:jaguarCub
+easy up 1.3  CARD  14770  DotPokey. He's wearing one. He's only little.Tap here when you've read it. I'll wait!
+easy up 2.6  CARD  15101  Dot+1Pokey. He's wearing one. He's only little.Tap here when you've read it. I'll wait!
+easy up 2.9  MOMENT  15174  want:cub:collar
+easy up 3.4  CARD  15331  DotFlick up to hop up or over.Skip tips
+easy up 4.1  CARD  15368  Dot+1Flick up to hop up or over.Skip tips
+easy up 4.3  MOMENT  15368  want:cub:go
+easy up 5.9  CARD  15368  
+easy up 6.2  CARD  15368  DotPokey. He's wearing one. He's only little.
+easy up 7.9  MOMENT  15368  want:cub:lift
+easy up 8.8  CARD  15606  Dot+1Pokey. He's wearing one. He's only little.
+easy up 9.1  CARD  15680  DotPokey. He's wearing one. He's only little.
+easy up 10.1  CARD  15947  
+easy up 10.1  ENGINE  15966  Meeca said be kind to them.  {"id":"want:cub:beside","x":15965.9222222222,"y":1070}
+easy up 10.1  MOMENT  15966  want:cub:beside
+easy up 10.2  MOMENT  15975  want:cub:done
+easy up 10.4  CARD  16030  Pokey+1Meeca said be kind to them.
+easy up 12.4  CARD  16592  PokeyMeeca said be kind to them.
+easy up 15.2  CARD  17357  
+SEEN ON THE CARD: true

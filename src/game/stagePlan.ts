@@ -8,9 +8,10 @@
  * Constraints the lineups keep (the generator and the skills rely on them):
  *   - 1-3 is a stage of World 1 that teaches the rope on clearing it (skills.ts), and 1-4 may need the rope;
  *   - no Vine Swing before mission 4 (the swing piece unlocks there, stageGenerator UNLOCK);
- *   - 7-7 is a search (the secret gate stands in it, secret.ts).
+ *   - 7-7 holds the secret gate (secret.ts), laid by its own file.
  */
 import type { ObjectiveType } from './types.ts';
+import { W7_NAMES } from './w7Names.ts';
 
 export interface StageSpec {
   type: Exclude<ObjectiveType, 'boss_lair'>;
@@ -29,6 +30,8 @@ export interface StageSpec {
   count?: number;
   /** which way the route leads when it is not the mission's usual way (a climb goes up, the rest right): 4-7 goes down the cliff */
   travel?: import('./stageKit.types.ts').Travel;
+  /** false: nobody says a wayside line there, on the way or when he is hurt (wayside.ts waysideApplies; the lead, 12-23, for 6-4) */
+  asides?: false;
   /** the stage's own pictures for what it gathers (pickupSprites.ts names, src/assets/pickups): `find` its golden find, `petal` Meeca's
    *  petals; unset, the world's usual. Data, read by the draw through stageLooks: no draw line names a stage */
   looks?: { find?: string; petal?: string };
@@ -36,6 +39,15 @@ export interface StageSpec {
    *  petals"): 'petals' counts Meeca's petals as a harvest does (goals.ts goalCountsPetals: the share, the sealed exit, the counter).
    *  Unset, the mission's own goal. Data: no engine line names a stage */
   gathers?: 'petals';
+  /** what he is here to do where nothing is counted, for the goal card ("This stage: find what Dot left you"). Unset, the words of its kind (goalInfo.ts DIST) */
+  end?: string;
+  /** no clock behind it: the third star is not for a run (rules.ts calculateLevelStars) but for what the level itself can give, which its piece says (StagePiece.star); no piece says so: for hearts and
+   *  lives alone. For a level that is quiet or slow on purpose (the lead, 12-25) */
+  untimed?: true;
+  /** no trail in the HUD (types.ts LevelConfig.noTrail) */
+  noTrail?: true;
+  /** its own word and small picture on the map (types.ts LevelConfig.map). Unset, those of its kind */
+  map?: import('./types.ts').MapWord;
 }
 
 const S = (type: StageSpec['type'], name: string, desc?: string, goal?: number): StageSpec => ({ type, name, desc, goal });
@@ -120,45 +132,67 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     S('ascent', 'Together', 'Rope nets across the falls. Climb them together.'),
     // (4-6 is a direct level (direct/level46.ts): the giant eagle dives down her falls for fish, and he rides the wind she leaves up)
     S('ascent', 'Mid-Dive', 'Her falls, the tallest. Ride the wind she leaves.'),
-    { ...S('sprint', 'The Long Drop', 'Glide down the long drops to the shrine.'), travel: 'down' },
+    // (4-7 is a direct level (direct/level47.ts): wet moss all the way down, the speed from the ground)
+    S('sprint', 'Off the Edge', 'Wet moss all the way down. The mountain does the running.'),
     // (4-8 is a direct level (direct/level48.ts): her cliff climbed floor by floor past the General's lookouts. Its goal is the shrine at
     //  the top: nobody to free on it now (a 'rescue' locks the exit behind freed animals), and its time is in the gatekeepers' waits, which
     //  the climb model (climbTime.ts, every World 3-4 'ascent') does not read)
     S('sprint', 'Her Cliff, Floor by Floor', 'Her cliff, five floors. A lookout on every one.'),
-    S('gauntlet', 'The Aerie', "Fight through the Sovereign's aerie and reach the shrine."),
+    // (4-9 is a direct level (direct/level49.ts): her spire turns as he climbs round it. Its goal is her door at the top, as 4-7's and 4-8's
+    //  direct rows: no count (the old gauntlet's guards went with the old stage), and its time is in the spire's turns, which the climb
+    //  model (climbTime.ts, every World 3-4 'ascent') does not read)
+    S('sprint', 'Nothing Climbs My Cliffs', 'Her spire turns as you climb. Round and round, up to her door.'),
   ],
   5: [
-    S('sprint', 'The Loveliest Place', 'Run through the loveliest place on the road. Do not stop.'),
-    S('stealth', "Don't Sit", 'POKEY. DON\'T SIT. Stay hidden and keep moving.'),
-    S('harvest', 'Closing Orchids', 'The orchids are closing early. Gather them before they do.'),
-    S('vine_runner', 'Silk Bridges', 'Swing across on the silk, and do not admire it.'),
-    S('rescue', 'Caught in Silk', 'Free the creatures wrapped in the silk.'),
-    S('relic_hunt', 'Where She Ran', 'She got away from them here, for one night. Follow where she ran.'),
-    S('stealth', "Don't Touch the Silk", 'Every thread hums. Keep out of sight.'),
-    S('ascent', 'Up the Bloom Trees', 'Climb the bloom trees above the webs.'),
-    S('gauntlet', "The Queen's Garden", "Fight through the Queen's garden and reach the shrine."),
+    // (5-1 is a direct level (direct/level51.ts): a stroll over bark, soft things beside the way; the shrine alone opens its exit)
+    S('sprint', "Don't Sit", 'Meeca cut a rule in the bark. Stroll on, and mind the cushions.'),
+    // (5-2 is a direct level (direct/level52.ts): the polite chairs that creep up behind him; the shrine alone opens its exit)
+    S('sprint', 'Manners', "The chairs have lovely manners. Don't turn your back on them."),
+    // (5-3 is a direct level (direct/level53.ts): a feast at bug size; the shrine alone opens its exit)
+    S('sprint', 'Not One Crumb', 'The feast is as big as a forest. Not one crumb.'),
+    // (5-4 is a direct level (direct/level54.ts): leaves that open in a tune; the shrine alone opens its exit)
+    S('sprint', 'The Leaf Song', 'The web has a tune in it. Listen, then walk.'),
+    // (5-5 is a direct level (direct/level55.ts): the golden orchid posts; the shrine alone opens its exit)
+    S('sprint', 'The Golden Dare', 'Gold orchids on the resting places. Take one if you dare.'),
+    // (5-6 is a direct level (direct/level56.ts): the tables and the butlers; the shrine alone opens its exit)
+    S('sprint', 'No Tea, Thank You', "Nobody can offer you tea if you're under the table."),
+    // (5-7 is a direct level (direct/level57.ts): one big tree, three ways up at every storey; the road leads up)
+    S('ascent', 'Just for a Minute', 'One big tree, and everyone in it is asleep. Climb quietly.'),
+    S('sprint', 'Where She Stopped', 'The prettiest valley on the road. Keep walking.'),
+    // (5-9 is a direct level (direct/level59.ts): one-screen rooms up the parlour stairs; no count, the shrine alone opens its exit)
+    S('sprint', 'Table for One', "Five courses. Don't touch any of them."),
   ],
   6: [
-    S('vine_runner', 'The Root Maze', 'Swing root to root over the black water.'),
-    S('stealth', 'Flat Water', 'Water that flat has something under it. Stay hidden.'),
-    S('vine_runner', 'Root to Root', 'Keep swinging. The water is watching.'),
-    S('sprint', 'Low Tide', 'Cross the mudflats while the tide is out.'),
-    S('purge', 'The Spear', 'Chase the hunters out of the mangrove.'),
-    S('sprint', 'Lights in the Roots', 'The roots go dark. Let the firefly light the way.'),
-    S('vine_runner', 'Through the Roots', 'Raise the water, lower the water, and find what Dot left you.'),
+    // (6-1 is a direct level (direct/level61.ts): the floor breaks, and the water is clear; the shrine alone opens its exit)
+    S('sprint', 'The Root Maze', "Swim where it's clear. Hop where it's gray."),
+    // (6-2 is a direct level (direct/level62.ts): somebody hungry under the roots; the shrine alone opens its exit)
+    S('sprint', 'Flat Water', 'Feed him, or hang on.'),
+    // (6-3 is a direct level (direct/level63.ts): the neighbours' backs and the slow stampede; the shrine alone opens its exit)
+    S('sprint', 'Root to Root', 'Everyone here is a stepping stone. Say thank you.'),
+    // (6-4 is a direct level (direct/level64.ts): out along the sea floor, home over the top; its door stands over the start, so the road leads up. When he is hurt nobody speaks: the lead, 12-23)
+    { ...S('sprint', 'Low Tide', 'The door is up there. The sea is out.'), travel: 'up', asides: false },
+    // (6-5 is a direct level (direct/level65.ts): two in one basket; the shrine alone opens its exit)
+    S('sprint', 'The Spear', 'Keep up with Dot.'),
+    S('sprint', 'Lights in the Roots', 'The roots go dark. Flicker doesn\'t.'),
+    { ...S('vine_runner', 'The Old Mill', 'Three wheels. Find what Dot left you.'), end: 'find what Dot left you' },
     S('ascent', 'Stilt Climb', 'Climb the stilt roots up out of the swamp.'),
-    S('gauntlet', 'Blackwater', 'Fight through the blackwater and reach the shrine.'),
+    // (6-9 is a direct level (direct/level69.ts): the shrine alone opens its exit)
+    S('sprint', 'Everybody Was There', 'Hang on. Let the light in.'),
   ],
   7: [
-    S('sprint', 'The Open Door', 'The temple door stands open. Go in.'),
-    S('ascent', 'Brown Vines', 'Climb the old walls where the vines have gone brown.'),
-    S('relic_hunt', 'Ten Chairs', 'Search the courtyard of the ten stone chairs. Find {n} relics.', 4),
-    S('ascent', 'The Way Up', 'Climb up through the temple. Nobody here will tell you the way.'),
-    S('purge', 'Stone Sentries', 'Clear the guards out of the halls.'),
-    S('sprint', 'Falling Floors', 'Run before the old floors crumble.'),
-    S('relic_hunt', 'The Photograph', 'Search the ruins. Something here was left for Meeca\'s family. Find {n} relics.', 4),
-    S('ascent', 'The Upper Temple', 'Climb to the top of the temple.'),
-    S('gauntlet', "The Golem's Hall", "Fight through the Golem's hall and reach the shrine."),
+    // (World 7 is direct levels: direct/world7.ts. Nothing is counted in it; what they were played with as toys, 12-24)
+    // (7-1's door is back over the climb)
+    { ...S('sprint', 'The Open Door', 'The temple door stands open. Go in.'), travel: 'up', end: 'the temple door stands open. Go\u00a0in.' },
+    S('ascent', W7_NAMES.two, "Climb the old wall. Don't get comfortable."),
+    { ...S('sprint', 'The Hollow Crowns', 'Give everybody back their chair.'), end: 'give everybody back\u00a0their\u00a0chair' },
+    // (it goes down first: the card does not tell the joke before the floor does)
+    { ...S('sprint', 'The Way Up', 'Climb up through the temple. Nobody here will tell you the way.'), travel: 'down', end: 'find the way\u00a0up' },
+    { ...S('sprint', 'Stone Sentries', 'Find out who is awake.'), end: 'find out who is\u00a0awake' },
+    { ...S('sprint', 'Falling Floors', 'Dig your way down. The floors are old.'), end: 'dig your own way\u00a0down' },
+    // (the Thorn Gate stands in it: secret.ts, Beat.thornGate)
+    { ...S('sprint', W7_NAMES.seven, 'Somebody small is a long way from home.'), end: 'somebody small is a\u00a0long way from\u00a0home' },
+    S('ascent', W7_NAMES.eight, 'Climb the tower. He takes the other side.'),
+    { ...S('sprint', "The Golem's Hall", 'Get all four of you through the hall.'), travel: 'stay', end: 'all four through the\u00a0hall' },
   ],
   // ACT III · THE IRON ROAD
   8: [
@@ -169,8 +203,10 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     S('sprint', 'Lantern Run', 'Carry the firefly jar through the dark treetops.'),
     S('vine_runner', 'Next Branch', 'Next branch, then the one after.'),
     S('sprint', 'Glide by Moonlight', 'Glide from tree to tree by moonlight.'),
-    S('ascent', 'The Tallest Tree', 'Climb the tallest tree to see the way ahead.'),
-    S('purge', 'Night Hunters', 'Drive off the night hunters.'),
+    // (direct/level87.ts: it ends by itself, when Dot is in bed with the seven)
+    { ...S('stealth', 'The Tallest Tree', 'Get the little sleepwalkers home to bed.'), travel: 'stay', end: 'get them to\u00a0bed', untimed: true, noTrail: true, asides: false, map: { word: 'Bedtime', icon: 'home' } },
+    // (8-8 is a direct level, direct/level88.ts: three trees put to bed, and it ends by itself when he sleeps; its third star is for the petals that hop out of the beds)
+    { ...S('stealth', 'Light Sleepers', 'The whole tree is up. Put them all to bed.'), untimed: true, travel: 'stay', end: 'put the whole tree to\u00a0bed', map: { word: 'Lullaby', icon: 'moon' } },
     S('gauntlet', "Monarch's Wood", "Fight through the Monarch's wood and reach the shrine."),
   ],
   9: [
@@ -292,8 +328,6 @@ function GOAL_WORDS(world: number, type: string): { verb: string; one: string; m
     const w = ({ 1: ['mark', 'marks'], 3: ['keepsake', 'keepsakes'], 5: ['message', 'messages'], 9: ['thread', 'threads'] } as Record<number, string[]>)[world] ?? ['relic', 'relics'];
     return { verb: 'Find', one: w[0], many: w[1] };
   }
-  // (4-9 The Aerie counts the capuchin guards, and its counter says "guards": the goal says the same)
-  if (type === 'gauntlet' && world === 4) return { verb: 'Defeat', one: 'guard', many: 'guards' };
   // (World 2's purge, 2-5: nobody is hurt in World 2, the snappers are only chased off (the story keeper's conflict 1, KEEPER-25))
   const own = PURGE_WORDS[world];
   // (and its gauntlet, 2-9's court: the snappers are chased off there too, the story keeper's lines-2-9.md)
@@ -307,8 +341,6 @@ function GOAL_WORDS(world: number, type: string): { verb: string; one: string; m
 export function countWord(world: number, type: string): string {
   if (type === 'harvest') return world === 1 ? 'petals' : world === 8 ? 'night blooms' : 'flowers';
   if (type === 'relic_hunt') return ({ 1: 'marks', 3: 'keepsakes', 5: 'messages', 9: 'threads' } as Record<number, string>)[world] ?? 'relics';
-  // (4-9 The Aerie: the capuchin guards the wind blows off their ledges)
-  if (type === 'gauntlet' && world === 4) return 'guards';
   // (World 2's gauntlet, 2-9, counts its snappers: the story keeper's countWord, lines-2-9.md)
   if ((type === 'purge' || type === 'gauntlet') && PURGE_WORDS[world]) return PURGE_WORDS[world][1];
   if (type === 'purge' || type === 'gauntlet') return 'predators';

@@ -1,0 +1,143 @@
+TAP version 13
+# \# the vault carries him 32.0 px out before he is back at the top's height; with a grab's 54: 86.0 px
+# Subtest: normal, upright: the ledge on the right only: each way a thumb still leans left at the top, he lands on the ledge
+ok 1 - normal, upright: the ledge on the right only: each way a thumb still leans left at the top, he lands on the ledge
+  ---
+  duration_ms: 762.431416
+  type: 'test'
+  ...
+# Subtest: normal, sideways: the ledge on the right only: each way a thumb still leans left at the top, he lands on the ledge
+ok 2 - normal, sideways: the ledge on the right only: each way a thumb still leans left at the top, he lands on the ledge
+  ---
+  duration_ms: 382.026575
+  type: 'test'
+  ...
+# Subtest: easy, upright: the ledge on the right only: each way a thumb still leans left at the top, he lands on the ledge
+ok 3 - easy, upright: the ledge on the right only: each way a thumb still leans left at the top, he lands on the ledge
+  ---
+  duration_ms: 560.589742
+  type: 'test'
+  ...
+# Subtest: easy, sideways: the ledge on the right only: each way a thumb still leans left at the top, he lands on the ledge
+ok 4 - easy, sideways: the ledge on the right only: each way a thumb still leans left at the top, he lands on the ledge
+  ---
+  duration_ms: 236.951315
+  type: 'test'
+  ...
+# Subtest: normal, upright: a child who means it keeps it: a push away made at the top or in the air takes him off the bare side
+ok 5 - normal, upright: a child who means it keeps it: a push away made at the top or in the air takes him off the bare side
+  ---
+  duration_ms: 146.01943
+  type: 'test'
+  ...
+# Subtest: normal, sideways: a child who means it keeps it: a push away made at the top or in the air takes him off the bare side
+ok 6 - normal, sideways: a child who means it keeps it: a push away made at the top or in the air takes him off the bare side
+  ---
+  duration_ms: 117.890282
+  type: 'test'
+  ...
+# Subtest: easy, upright: a child who means it keeps it: a push away made at the top or in the air takes him off the bare side
+ok 7 - easy, upright: a child who means it keeps it: a push away made at the top or in the air takes him off the bare side
+  ---
+  duration_ms: 194.528274
+  type: 'test'
+  ...
+# Subtest: easy, sideways: a child who means it keeps it: a push away made at the top or in the air takes him off the bare side
+ok 8 - easy, sideways: a child who means it keeps it: a push away made at the top or in the air takes him off the bare side
+  ---
+  duration_ms: 148.156956
+  type: 'test'
+  ...
+# Subtest: normal: the keys: Left held since before the top goes to the ledge; Left pressed at the top or in the air goes left
+ok 9 - normal: the keys: Left held since before the top goes to the ledge; Left pressed at the top or in the air goes left
+  ---
+  duration_ms: 171.697133
+  type: 'test'
+  ...
+# Subtest: normal: the Pad: a thumb up and leaning left all the climb lands on the ledge; pushed further left in the air, it takes him left
+ok 10 - normal: the Pad: a thumb up and leaning left all the climb lands on the ledge; pushed further left in the air, it takes him left
+  ---
+  duration_ms: 165.719891
+  type: 'test'
+  ...
+# Subtest: easy: the keys: Left held since before the top goes to the ledge; Left pressed at the top or in the air goes left
+ok 11 - easy: the keys: Left held since before the top goes to the ledge; Left pressed at the top or in the air goes left
+  ---
+  duration_ms: 281.531521
+  type: 'test'
+  ...
+# Subtest: easy: the Pad: a thumb up and leaning left all the climb lands on the ledge; pushed further left in the air, it takes him left
+ok 12 - easy: the Pad: a thumb up and leaning left all the climb lands on the ledge; pushed further left in the air, it takes him left
+  ---
+  duration_ms: 210.085824
+  type: 'test'
+  ...
+# Subtest: with ledges on both sides, none, or another climb in reach on the bare side, a held side goes that way as before
+ok 13 - with ledges on both sides, none, or another climb in reach on the bare side, a held side goes that way as before
+  ---
+  duration_ms: 243.55449
+  type: 'test'
+  ...
+# Subtest: the bare side: read from the ledges and the engine's own reach, the vault's carry and a grab
+ok 14 - the bare side: read from the ledges and the engine's own reach, the vault's carry and a grab
+  ---
+  duration_ms: 0.768459
+  type: 'test'
+  ...
+# Subtest: straight up always climbs, and with nothing held the vault goes to the ledge as before
+ok 15 - straight up always climbs, and with nothing held the vault goes to the ledge as before
+  ---
+  duration_ms: 164.396006
+  type: 'test'
+  ...
+# Subtest: the left thumb kept held after the landing, the up thumb kept down: he stands on the ledge, no walk off it, no second vault
+ok 16 - the left thumb kept held after the landing, the up thumb kept down: he stands on the ledge, no walk off it, no second vault
+  ---
+  duration_ms: 51.135144
+  type: 'test'
+  ...
+# Subtest: the left thumb kept held after the landing, the up thumb lifted: he stands on the ledge, no walk off it, no second vault
+ok 17 - the left thumb kept held after the landing, the up thumb lifted: he stands on the ledge, no walk off it, no second vault
+  ---
+  duration_ms: 51.471668
+  type: 'test'
+  ...
+# Subtest: on the ledge the same thumb pressed anew, without lifting, moves him from that change on: across to the other side, or back to the middle and out again
+ok 18 - on the ledge the same thumb pressed anew, without lifting, moves him from that change on: across to the other side, or back to the middle and out again
+  ---
+  duration_ms: 152.034654
+  type: 'test'
+  ...
+# Subtest: a side held TOWARD the ledge since before the top steers him all the way: through the vault and on along the ledge, no stop
+ok 19 - a side held TOWARD the ledge since before the top steers him all the way: through the vault and on along the ledge, no stop
+  ---
+  duration_ms: 50.124012
+  type: 'test'
+  ...
+# Subtest: anything else he does ends it, left still held: a jump, a hit, a respawn; and it never carries into the next climb
+ok 20 - anything else he does ends it, left still held: a jump, a hit, a respawn; and it never carries into the next climb
+  ---
+  duration_ms: 206.951892
+  type: 'test'
+  ...
+# Subtest: 3-7 normal, the climb at x 7,924: a fresh push right and a flick at the top take the petal over the bare side, on touch
+ok 21 - 3-7 normal, the climb at x 7,924: a fresh push right and a flick at the top take the petal over the bare side, on touch
+  ---
+  duration_ms: 26.698707
+  type: 'test'
+  ...
+# Subtest: 3-7 easy, the climb at x 7,924: a fresh push right and a flick at the top take the petal over the bare side, on touch
+ok 22 - 3-7 easy, the climb at x 7,924: a fresh push right and a flick at the top take the petal over the bare side, on touch
+  ---
+  duration_ms: 24.878593
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5641.314594

@@ -1,0 +1,2 @@
+1-5: 108 rows | pass 108 -> 108 | rescues 0 -> 0 | not at the shrine 0 -> 0 | lives lost 18 -> 18 | moved 1, worse 0
+    kid easy 5 137.8 -> 134.8 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 1     

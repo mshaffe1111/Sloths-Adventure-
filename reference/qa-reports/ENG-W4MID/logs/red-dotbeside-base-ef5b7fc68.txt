@@ -1,0 +1,119 @@
+ef5b7fc68282fd7d68a0088ef4966203cdedaed5
+TAP version 13
+# /tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/dotBesideFrond.test.ts:8
+# import { frondDotAt } from './w4Play.ts';
+#          ^
+# SyntaxError: The requested module './w4Play.ts' does not provide an export named 'frondDotAt'
+#     at ModuleJob._instantiate (node:internal/modules/esm/module_job:226:21)
+#     at async ModuleJob.run (node:internal/modules/esm/module_job:335:5)
+#     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+#     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+# Node.js v22.23.5
+# Subtest: src/game/dotBesideFrond.test.ts
+not ok 1 - src/game/dotBesideFrond.test.ts
+  ---
+  duration_ms: 514.090942
+  type: 'test'
+  location: '/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/dotBesideFrond.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 4-9 ground knot, Normal: he on the spot (its ends and middle), she beside him at his shoulders, never over his body
+not ok 2 - 4-9 ground knot, Normal: he on the spot (its ends and middle), she beside him at his shoulders, never over his body
+  ---
+  duration_ms: 2.324042
+  type: 'test'
+  location: '/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/dotBesideKnot.test.ts:19:5'
+  failureType: 'testCodeFailure'
+  error: '4-9 ground knot him 7340: Dot at 7362,3152 is over his body'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/dotBesideKnot.test.ts:27:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: 4-9 ground knot, Easy: he on the spot (its ends and middle), she beside him at his shoulders, never over his body
+not ok 3 - 4-9 ground knot, Easy: he on the spot (its ends and middle), she beside him at his shoulders, never over his body
+  ---
+  duration_ms: 0.324894
+  type: 'test'
+  location: '/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/dotBesideKnot.test.ts:19:5'
+  failureType: 'testCodeFailure'
+  error: '4-9 ground knot him 7340: Dot at 7362,3152 is over his body'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/dotBesideKnot.test.ts:27:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: 4-5 net knot, Normal: he on the spot (its ends and middle), she beside him at his shoulders, never over his body
+not ok 4 - 4-5 net knot, Normal: he on the spot (its ends and middle), she beside him at his shoulders, never over his body
+  ---
+  duration_ms: 0.242604
+  type: 'test'
+  location: '/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/dotBesideKnot.test.ts:19:5'
+  failureType: 'testCodeFailure'
+  error: '4-5 net knot him 2640: Dot at 2702,3338 is over his body'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/dotBesideKnot.test.ts:27:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 4-5 net knot, Easy: he on the spot (its ends and middle), she beside him at his shoulders, never over his body
+not ok 5 - 4-5 net knot, Easy: he on the spot (its ends and middle), she beside him at his shoulders, never over his body
+  ---
+  duration_ms: 0.171686
+  type: 'test'
+  location: '/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/dotBesideKnot.test.ts:19:5'
+  failureType: 'testCodeFailure'
+  error: '4-5 net knot him 2640: Dot at 2702,3338 is over his body'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/888229378640/scratchpad/wt-base/src/game/dotBesideKnot.test.ts:27:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 0
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 526.167221
+EXIT 1

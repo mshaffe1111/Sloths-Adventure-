@@ -1,0 +1,22 @@
+== tsc
+tsc exit 0
+== build
+  - plugin vite:css transform (10 calls)
+See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
+
+== chunkcheck
+  ok       264,093 B    3,730,211 spare  assets/w6-ytX5NVTP.js
+chunkcheck: PASS
+== artcheck
+  src/assets/w6to10/bosses/thornbark-anim-2.webp 2048x6942
+PASS
+== knowncheck
+✓ src/game/artUse.allow.json: 208 entries
+PASS
+== generality
+generality check: 103 engine files (310 exempt under the engine folders), 26 literals, 26 known
+PASS
+== roadmapcheck
+roadmap check: shallow clone, proofs cannot be checked (fetch-depth 0): FAIL
+== timecheck
+time-stamp check: couldn't run (a shallow clone: blame needs the full history (git fetch --unshallow; CI checks out with fetch-depth 0)): FAIL

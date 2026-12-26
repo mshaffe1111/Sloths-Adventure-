@@ -1,0 +1,14 @@
+412x915: he stops: 36 places, the most a px changes 2 of 255, 30282 values changed
+412x915 turn 0 (x 30240): rock: most 129, mean 4.44; rim: most 87, mean 10.46; beside: most 5, mean 0.59
+412x915 turn 1 (x 30350): rock: most 116, mean 3.52; rim: most 69, mean 8.39; beside: most 3, mean 0.21
+412x915 turn 2 (x 30460): rock: most 88, mean 2.57; rim: most 60, mean 5.80; beside: most 3, mean 0.11
+412x915 turn 3 (x 30570): rock: most 77, mean 2.69; rim: most 58, mean 5.79; beside: most 137, mean 0.26
+412x915 turn 4 (x 30680): rock: most 126, mean 3.61; rim: most 61, mean 8.87; beside: most 4, mean 0.43
+412x915 turn 5 (x 30790): rock: most 141, mean 4.75; rim: most 85, mean 9.99; beside: most 5, mean 0.66
+915x412: he stops: 36 places, the most a px changes 1 of 255, 15004 values changed
+915x412 turn 0 (x 30240): rock: most 81, mean 4.10; rim: most 35, mean 11.28; beside: most 6, mean 0.11
+915x412 turn 1 (x 30350): rock: most 134, mean 3.85; rim: most 70, mean 8.90; beside: most 135, mean 0.10
+915x412 turn 2 (x 30460): rock: most 63, mean 2.41; rim: most 54, mean 5.34; beside: most 4, mean 0.07
+915x412 turn 3 (x 30570): rock: most 107, mean 3.18; rim: most 30, mean 6.63; beside: most 126, mean 0.09
+915x412 turn 4 (x 30680): rock: most 131, mean 4.34; rim: most 39, mean 8.94; beside: most 25, mean 0.10
+915x412 turn 5 (x 30790): rock: most 144, mean 4.97; rim: most 90, mean 10.60; beside: most 6, mean 0.11

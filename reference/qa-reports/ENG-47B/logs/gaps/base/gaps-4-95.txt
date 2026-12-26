@@ -1,0 +1,4 @@
+run 4-95 normal upright: shrine NOT reached, hearts lost 0, lives lost 4, moments missed none; frame gaps n 3591 median 17 p95 17 max 33 ms, over 50 ms 0 (NO stills)
+run 4-95 normal sideways: shrine NOT reached, hearts lost 0, lives lost 4, moments missed none; frame gaps n 3597 median 17 p95 17 max 33 ms, over 50 ms 0 (NO stills)
+EXIT 1
+EXIT 1

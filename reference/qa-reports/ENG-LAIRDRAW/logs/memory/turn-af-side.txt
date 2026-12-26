@@ -1,0 +1,11 @@
+sideways 0 10800 {"a":"w5","b":"w5","k":0} held w5 cam 10307 vw 1169
+sideways 1 12600 {"a":"w5","b":"w5dusk1","k":0} held w5,w5dusk1 cam 12164 vw 1169
+sideways 2 14200 {"a":"w5","b":"w5dusk1","k":0} held w5,w5dusk1 cam 13792 vw 1169
+sideways 3 16000 {"a":"w5","b":"w5dusk1","k":0.91375} held w5,w5dusk1 cam 15564 vw 1169
+sideways 4 17500 {"a":"w5","b":"w5dusk1","k":1} held w5,w5dusk1 cam 17064 vw 1169
+sideways 5 19000 {"a":"w5","b":"w5dusk1","k":1} held w5,w5dusk1 cam 18711 vw 1169
+sideways 6 20300 {"a":"w5dusk1","b":"w5dusk1","k":0} held w5dusk1 cam 19864 vw 1169
+sideways 7 17000 {"a":"w5","b":"w5dusk1","k":1} held w5,w5dusk1 cam 16694 vw 1169
+sideways 8 14200 {"a":"w5","b":"w5dusk1","k":0} held w5,w5dusk1 cam 13792 vw 1169
+sideways 9 10800 {"a":"w5","b":"w5","k":0} held w5 cam 10307 vw 1169
+errors 0

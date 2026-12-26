@@ -1,0 +1,13 @@
+head 76e0c1c38 + VERSION/whatsNew (uncommitted) start 2:35 PM
+src/game/whatsNew.test.ts tests 4 pass 4 fail 0 EXIT 0
+src/game/directLevel34.test.ts tests 9 pass 9 fail 0 EXIT 0
+src/game/directLevel37.test.ts tests 12 pass 12 fail 0 EXIT 0
+src/game/directLevel48.test.ts tests 8 pass 8 fail 0 EXIT 0
+src/game/gen2/worlds/w2Arc23.test.ts tests 6 pass 6 fail 0 EXIT 0
+src/game/gen2/worlds/w2Arc24.test.ts tests 6 pass 6 fail 0 EXIT 0
+src/game/gen2/worlds/w2Arc27.test.ts tests 9 pass 9 fail 0 EXIT 0
+src/game/gen2/worlds/w2Arc29.test.ts tests 14 pass 14 fail 0 EXIT 0
+src/game/playerText.test.ts tests 82 pass 82 fail 0 EXIT 0
+src/game/story32.test.ts tests 2 pass 2 fail 0 EXIT 0
+src/game/storyStyle.test.ts tests 8 pass 8 fail 0 EXIT 0
+src/game/directLevel47.test.ts tests 12 pass 12 fail 0 EXIT 0

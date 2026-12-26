@@ -1,0 +1,112 @@
+TAP version 13
+# SEAM bank x 14049 14336 after 2624 nstrips 68
+#   \#312 src [992,2368,32,256] quad [[14320,1068.59],[14336.5,1066.55],[14336.5,1194.55],[14320,1196.59]] alpha 2.66743993410766e-46 isStrip true clips 0
+#   \#313 src [992,2624,32,256] quad [[14320,1068.59],[14336.5,1066.55],[14336.5,1194.55],[14320,1196.59]] alpha 2.4451532729320216e-46 isStrip true clips 0
+#   \#314 src [0,2624,32,256] quad [[14336,1066.54],[14352.5,1066.84],[14352.5,1194.84],[14336,1194.54]] alpha 2.66743993410766e-46 isStrip true clips 0
+# SEAM bank x 14689 14848 after 2880 nstrips 74
+#   \#287 src [992,2624,32,256] quad [[14832,1056.51],[14848.5,1061.4],[14848.5,1189.4],[14832,1184.51]] alpha 6.600411108091104e-35 isStrip true clips 0
+#   \#288 src [992,2880,32,256] quad [[14832,1056.51],[14848.5,1061.4],[14848.5,1189.4],[14832,1184.51]] alpha 6.050376849083512e-35 isStrip true clips 0
+#   \#289 src [0,2880,32,256] quad [[14848,1061.14],[14864.5,1069.43],[14864.5,1197.43],[14848,1189.14]] alpha 6.600411108091104e-35 isStrip true clips 0
+# SEAM bank x 15102 15360 after 2368 nstrips 65
+#   \#7 src undefined quad [[15341,1467.92],[15573,1467.92],[15573,1468.42],[15341,1468.42]] alpha 0.06340378197999626 isStrip false clips 2
+#   \#9 src undefined quad [[15341,1468.42],[15573,1468.42],[15573,1468.92],[15341,1468.92]] alpha 0.012060118708097058 isStrip false clips 2
+#   \#11 src undefined quad [[15341,1468.92],[15573,1468.92],[15573,1469.42],[15341,1469.42]] alpha 0.0038232856861046085 isStrip false clips 2
+#   \#13 src undefined quad [[15341,1469.42],[15573,1469.42],[15573,1469.93],[15341,1469.93]] alpha 0.0016968754046226804 isStrip false clips 2
+#   \#15 src undefined quad [[15341,1469.93],[15573,1469.93],[15573,1470.43],[15341,1470.43]] alpha 0.0009682948638169373 isStrip false clips 2
+#   \#17 src undefined quad [[15341,1470.43],[15573,1470.43],[15573,1470.93],[15341,1470.93]] alpha 0.0006753291208156252 isStrip false clips 2
+#   \#19 src undefined quad [[15341,1470.93],[15573,1470.93],[15573,1471.44],[15341,1471.44]] alpha 0.0005566394644320189 isStrip false clips 2
+#   \#21 src undefined quad [[15341,1471.44],[15573,1471.44],[15573,1471.94],[15341,1471.94]] alpha 0.0005293957086644845 isStrip false clips 2
+#   \#23 src undefined quad [[15341,1471.94],[15573,1471.94],[15573,1472.44],[15341,1472.44]] alpha 0.0005293957086644845 isStrip false clips 2
+#   \#25 src undefined quad [[15341,1472.44],[15573,1472.44],[15573,1472.94],[15341,1472.94]] alpha 0.0005293957086644845 isStrip false clips 2
+#   \#27 src undefined quad [[15341,1472.94],[15573,1472.94],[15573,1473.45],[15341,1473.45]] alpha 0.0005293957086644845 isStrip false clips 2
+#   \#29 src undefined quad [[15341,1473.45],[15573,1473.45],[15573,1473.95],[15341,1473.95]] alpha 0.0005293957086644845 isStrip false clips 2
+#   \#31 src undefined quad [[15341,1473.95],[15573,1473.95],[15573,1474.45],[15341,1474.45]] alpha 0.0005145140781444221 isStrip false clips 2
+#   \#33 src undefined quad [[15341,1474.45],[15573,1474.45],[15573,1474.95],[15341,1474.95]] alpha 0.00047302100732631486 isStrip false clips 2
+#   \#35 src undefined quad [[15341,1474.95],[15573,1474.95],[15573,1475.46],[15341,1475.46]] alpha 0.00041002420035981087 isStrip false clips 2
+#   \#37 src undefined quad [[15341,1475.46],[15573,1475.46],[15573,1475.96],[15341,1475.96]] alpha 0.00033387684886441744 isStrip false clips 2
+#   \#39 src undefined quad [[15341,1475.96],[15573,1475.96],[15573,1476.46],[15341,1476.46]] alpha 0.0002543310742732124 isStrip false clips 2
+#   \#41 src undefined quad [[15341,1476.46],[15573,1476.46],[15573,1476.97],[15341,1476.97]] alpha 0.00018037581719192172 isStrip false clips 2
+#   \#43 src undefined quad [[15341,1476.97],[15573,1476.97],[15573,1477.47],[15341,1477.47]] alpha 0.0001184495573725756 isStrip false clips 2
+#   \#45 src undefined quad [[15341,1477.47],[15573,1477.47],[15573,1477.97],[15341,1477.97]] alpha 0.00007156099986886777 isStrip false clips 2
+#   \#47 src undefined quad [[15341,1477.97],[15573,1477.97],[15573,1478.47],[15341,1478.47]] alpha 0.00003947397089540732 isStrip false clips 2
+#   \#49 src undefined quad [[15341,1478.47],[15573,1478.47],[15573,1478.98],[15341,1478.98]] alpha 0.000019700603907708015 isStrip false clips 2
+#   \#51 src undefined quad [[15341,1478.98],[15573,1478.98],[15573,1479.48],[15341,1479.48]] alpha 0.000008797182113626056 isStrip false clips 2
+#   \#53 src undefined quad [[15341,1479.48],[15573,1479.48],[15573,1479.98],[15341,1479.98]] alpha 0.000003466170832788113 isStrip false clips 2
+#   \#55 src undefined quad [[15341,1479.98],[15573,1479.98],[15573,1480.48],[15341,1480.48]] alpha 0.0000011836094871409435 isStrip false clips 2
+#   \#57 src undefined quad [[15341,1480.48],[15573,1480.48],[15573,1480.99],[15341,1480.99]] alpha 3.419922343029235e-7 isStrip false clips 2
+#   \#59 src undefined quad [[15341,1480.99],[15573,1480.99],[15573,1481.49],[15341,1481.49]] alpha 8.084885539050601e-8 isStrip false clips 2
+#   \#61 src undefined quad [[15341,1481.49],[15573,1481.49],[15573,1481.99],[15341,1481.99]] alpha 1.4865757281478712e-8 isStrip false clips 2
+#   \#63 src undefined quad [[15341,1481.99],[15573,1481.99],[15573,1482.5],[15341,1482.5]] alpha 1.9524151268300166e-9 isStrip false clips 2
+#   \#65 src undefined quad [[15341,1482.5],[15573,1482.5],[15573,1483],[15341,1483]] alpha 1.538539109160966e-10 isStrip false clips 2
+#   \#67 src undefined quad [[15341,1483],[15573,1483],[15573,1483.5],[15341,1483.5]] alpha 4.041323927286697e-12 isStrip false clips 2
+#   \#395 src [992,2880,32,256] quad [[15344,1061.04],[15360.5,1060.62],[15360.5,1188.62],[15344,1189.04]] alpha 2.66743993410766e-46 isStrip true clips 0
+#   \#396 src [992,2368,32,256] quad [[15344,1061.04],[15360.5,1060.62],[15360.5,1188.62],[15344,1189.04]] alpha 2.4451532729320216e-46 isStrip true clips 0
+#   \#397 src [0,2368,32,256] quad [[15360,1060.61],[15376.5,1060.63],[15376.5,1188.63],[15360,1188.61]] alpha 2.66743993410766e-46 isStrip true clips 0
+# SEAM bank x 16805 16896 after 2368 nstrips 53
+#   \#154 src [992,2880,32,256] quad [[16880,1038.59],[16896.5,1040.62],[16896.5,1168.62],[16880,1166.59]] alpha 1.633229908527167e-23 isStrip true clips 0
+#   \#155 src [992,2368,32,256] quad [[16880,1038.59],[16896.5,1040.62],[16896.5,1168.62],[16880,1166.59]] alpha 1.497127416149903e-23 isStrip true clips 0
+#   \#156 src [0,2368,32,256] quad [[16896,1040.33],[16912.5,1049.36],[16912.5,1177.36],[16896,1168.33]] alpha 1.633229908527167e-23 isStrip true clips 0
+# SEAM bank x 17125 17408 after 2624 nstrips 65
+#   \#0 src [1024,0,1024,1024] quad [[17400,1200],[18000.6,1200],[18000.6,1800.6],[17400,1800.6]] alpha 1 isStrip false clips 1
+#   \#68 src [1024,0,1024,1024] quad [[17400,1200],[18000.6,1200],[18000.6,1800.6],[17400,1800.6]] alpha 4.041323927286697e-12 isStrip false clips 1
+#   \#233 src [1024,0,1024,1024] quad [[17400,1200],[18000.6,1200],[18000.6,1800.6],[17400,1800.6]] alpha 6.600411108091104e-35 isStrip false clips 2
+#   \#323 src [992,2368,32,256] quad [[17392,1042.79],[17408.5,1038.77],[17408.5,1166.77],[17392,1170.79]] alpha 2.66743993410766e-46 isStrip true clips 0
+#   \#324 src [992,2624,32,256] quad [[17392,1042.79],[17408.5,1038.77],[17408.5,1166.77],[17392,1170.79]] alpha 2.4451532729320216e-46 isStrip true clips 0
+#   \#325 src [0,2624,32,256] quad [[17408,1038.95],[17424.5,1033.22],[17424.5,1161.22],[17408,1166.95]] alpha 2.66743993410766e-46 isStrip true clips 0
+#   \#331 src [1024,0,1024,1024] quad [[17400,1200],[18000.6,1200],[18000.6,1800.6],[17400,1800.6]] alpha 2.66743993410766e-46 isStrip false clips 2
+# SEAM bank x 18382 18432 after 2368 nstrips 54
+#   \#71 src undefined quad [[18426.66,1456],[18667,1456],[18667,1602],[18426.66,1602]] alpha 4.041323927286697e-12 isStrip false clips 1
+#   \#305 src [992,2880,32,256] quad [[18416,1043.59],[18432.5,1044.89],[18432.5,1172.89],[18416,1171.59]] alpha 2.66743993410766e-46 isStrip true clips 0
+#   \#306 src [992,2368,32,256] quad [[18416,1043.59],[18432.5,1044.89],[18432.5,1172.89],[18416,1171.59]] alpha 2.4451532729320216e-46 isStrip true clips 0
+#   \#307 src [0,2368,32,256] quad [[18432,1044.64],[18448.5,1052.81],[18448.5,1180.81],[18432,1172.64]] alpha 2.66743993410766e-46 isStrip true clips 0
+# Subtest: the out-and-back toy: the painted underside hangs its roots below the ceiling line (banks and pools), over their own spans only
+not ok 1 - the out-and-back toy: the painted underside hangs its roots below the ceiling line (banks and pools), over their own spans only
+  ---
+  duration_ms: 1567.583933
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/zzprobe.test.ts:278:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    a hard seam where one strip gives way to the next
+    + actual - expected
+    
+    + [
+    +   'bank x 14049: a hard seam at x 14336',
+    +   'bank x 14689: a hard seam at x 14848',
+    +   'bank x 15102: a hard seam at x 15360',
+    +   'bank x 16805: a hard seam at x 16896',
+    +   'bank x 17125: a hard seam at x 17408',
+    +   'bank x 18382: a hard seam at x 18432'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'bank x 14049: a hard seam at x 14336'
+    1: 'bank x 14689: a hard seam at x 14848'
+    2: 'bank x 15102: a hard seam at x 15360'
+    3: 'bank x 16805: a hard seam at x 16896'
+    4: 'bank x 17125: a hard seam at x 17408'
+    5: 'bank x 18382: a hard seam at x 18432'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/zzprobe.test.ts:389:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+    run (node:internal/test_runner/harness:307:12)
+    test (node:internal/test_runner/harness:316:12)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/zzprobe.test.ts:278:1)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2564.315597

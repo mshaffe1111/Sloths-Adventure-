@@ -1,0 +1,123 @@
+ENG-ZOOMFLUSH extra items, base 590cd46b7 (5181) vs head 147af56ec (5182), started 4:43 PM ET
+=== RE-DECODES in play, 4-9 x 35200 sideways, early traces
+RESULT 4-9 915x412: frames 350, after 1 s worst 159.4 ms at t 10130 zoom 0.661, over 50 ms 2, zoom min 0.463
+base 4-9: in play (after he is put there): 25 whole-sheet decodes, 4 re-decodes, 3 on the main thread (214 ms), main-thread re-decodes 2 (148 ms)
+  +   747 ms   74.6 ms cid 76   1536x1918  RE-DECODE ThreadPoolForegroundWorker
+  +   829 ms   69.5 ms cid 537  1824x1800  new       ThreadPoolForegroundWorker
+  +   860 ms   65.4 ms cid 536  2560x2720  new       CrRendererMain
+  +   899 ms   60.6 ms cid 538  1862x1790  new       ThreadPoolForegroundWorker
+  +   960 ms   60.6 ms cid 539  1818x1290  new       ThreadPoolForegroundWorker
+  +  1021 ms   88.6 ms cid 540  1922x1798  new       ThreadPoolForegroundWorker
+  +  1110 ms   78.2 ms cid 541  1998x1718  new       ThreadPoolForegroundWorker
+  +  1188 ms   85.6 ms cid 542  2008x1988  new       ThreadPoolForegroundWorker
+  +  1274 ms   16.1 ms cid 543  1630x512   new       ThreadPoolForegroundWorker
+  +  1290 ms   58.2 ms cid 544  1804x1804  new       ThreadPoolForegroundWorker
+  +  1348 ms   40.1 ms cid 545  1932x1100  new       ThreadPoolForegroundWorker
+  +  1389 ms   73.5 ms cid 546  2036x1888  new       ThreadPoolForegroundWorker
+  +  1462 ms   31.4 ms cid 548  1882x800   new       ThreadPoolForegroundWorker
+  +  1494 ms   56.3 ms cid 549  2021x1472  new       ThreadPoolForegroundWorker
+  +  1550 ms   56.1 ms cid 550  1432x2037  new       ThreadPoolForegroundWorker
+  +  1607 ms   66.4 ms cid 551  1859x1945  new       ThreadPoolForegroundWorker
+  +  1673 ms   53.4 ms cid 552  1780x1616  new       ThreadPoolForegroundWorker
+  +  1727 ms   82.7 ms cid 553  1942x1982  new       ThreadPoolForegroundWorker
+  +  1810 ms  100.8 ms cid 554  2044x2016  new       ThreadPoolForegroundWorker
+  +  1911 ms   85.8 ms cid 555  2038x1860  new       ThreadPoolForegroundWorker
+  +  1997 ms   88.4 ms cid 556  2010x1920  new       ThreadPoolForegroundWorker
+  +  2085 ms   73.8 ms cid 547  2032x1766  new       ThreadPoolForegroundWorker
+  +  8734 ms   25.7 ms cid 61   1024x1264  RE-DECODE CrRendererMain
+  + 10003 ms   42.7 ms cid 61   1024x1264  RE-DECODE ThreadPoolForegroundWorker
+  + 10167 ms  122.5 ms cid 244  1712x2310  RE-DECODE CrRendererMain
+RESULT 4-9 915x412: frames 359, after 1 s worst 32.8 ms at t 9304 zoom 0.521, over 50 ms 0, zoom min 0.463
+head 4-9: in play (after he is put there): 23 whole-sheet decodes, 2 re-decodes, 1 on the main thread (57 ms), main-thread re-decodes 0 (0 ms)
+  +  1524 ms   72.5 ms cid 539  1824x1800  new       ThreadPoolForegroundWorker
+  +  1553 ms   56.6 ms cid 538  2560x2720  new       CrRendererMain
+  +  1597 ms   42.9 ms cid 540  1818x1290  new       ThreadPoolForegroundWorker
+  +  1640 ms   69.9 ms cid 541  1998x1718  new       ThreadPoolForegroundWorker
+  +  1710 ms   63.2 ms cid 542  1922x1798  new       ThreadPoolForegroundWorker
+  +  1773 ms   63.0 ms cid 543  1862x1790  new       ThreadPoolForegroundWorker
+  +  1837 ms   69.3 ms cid 544  2008x1988  new       ThreadPoolForegroundWorker
+  +  1906 ms   15.0 ms cid 545  1630x512   new       ThreadPoolForegroundWorker
+  +  1921 ms   68.0 ms cid 546  1804x1804  new       ThreadPoolForegroundWorker
+  +  1990 ms   45.2 ms cid 547  1932x1100  new       ThreadPoolForegroundWorker
+  +  2035 ms   90.1 ms cid 548  2036x1888  new       ThreadPoolForegroundWorker
+  +  2125 ms   75.4 ms cid 549  2032x1766  new       ThreadPoolForegroundWorker
+  +  2201 ms   30.0 ms cid 550  1882x800   new       ThreadPoolForegroundWorker
+  +  2231 ms   66.3 ms cid 551  2021x1472  new       ThreadPoolForegroundWorker
+  +  2297 ms   60.1 ms cid 552  1432x2037  new       ThreadPoolForegroundWorker
+  +  2358 ms   67.5 ms cid 553  1859x1945  new       ThreadPoolForegroundWorker
+  +  2425 ms   53.8 ms cid 554  1780x1616  new       ThreadPoolForegroundWorker
+  +  2479 ms   85.0 ms cid 555  1942x1982  new       ThreadPoolForegroundWorker
+  +  2565 ms   92.5 ms cid 556  2044x2016  new       ThreadPoolForegroundWorker
+  +  2657 ms   82.7 ms cid 557  2038x1860  new       ThreadPoolForegroundWorker
+  +  2740 ms   86.1 ms cid 558  2010x1920  new       ThreadPoolForegroundWorker
+  +  4509 ms    8.3 ms cid 12   512x511    RE-DECODE ThreadPoolForegroundWorker
+  + 10338 ms   29.1 ms cid 428  1024x1264  RE-DECODE ThreadPoolForegroundWorker
+=== MEMORY (renderer, memory-infra dump), 8 s into play
+-- base
+MEM 4-9 915x412 35200:780 +8s ok=true: renderer private footprint 549 MB | discardable 0 | malloc 0 | partition_alloc 0 | skia 0 | cc 0 | canvas 0 | blink_gc 0 | v8 0 | gpu 0 | web_cache 0 | blink_objects 0 MB
+MEM 4-9 915x412 35200:780 +8s ok=true: renderer private footprint 0 MB | discardable 520 | malloc 376 | partition_alloc 321 | skia 13 | cc 496 | canvas 87 | blink_gc 19 | v8 29 | gpu 0 | web_cache 34 | blink_objects 6 MB
+-- head
+MEM 4-9 915x412 35200:780 +8s ok=true: renderer private footprint 684 MB | discardable 0 | malloc 0 | partition_alloc 0 | skia 0 | cc 0 | canvas 0 | blink_gc 0 | v8 0 | gpu 0 | web_cache 0 | blink_objects 0 MB
+MEM 4-9 915x412 35200:780 +8s ok=true: renderer private footprint 0 MB | discardable 537 | malloc 489 | partition_alloc 315 | skia 14 | cc 507 | canvas 85 | blink_gc 19 | v8 29 | gpu 0 | web_cache 28 | blink_objects 6 MB
+-- base
+MEM 1-1 915x412 - +8s ok=true: renderer private footprint 607 MB | discardable 0 | malloc 0 | partition_alloc 0 | skia 0 | cc 0 | canvas 0 | blink_gc 0 | v8 0 | gpu 0 | web_cache 0 | blink_objects 0 MB
+MEM 1-1 915x412 - +8s ok=true: renderer private footprint 0 MB | discardable 508 | malloc 407 | partition_alloc 298 | skia 13 | cc 488 | canvas 103 | blink_gc 20 | v8 33 | gpu 0 | web_cache 24 | blink_objects 6 MB
+-- head
+MEM 1-1 915x412 - +8s ok=true: renderer private footprint 686 MB | discardable 0 | malloc 0 | partition_alloc 0 | skia 0 | cc 0 | canvas 0 | blink_gc 0 | v8 0 | gpu 0 | web_cache 0 | blink_objects 0 MB
+MEM 1-1 915x412 - +8s ok=true: renderer private footprint 0 MB | discardable 529 | malloc 480 | partition_alloc 291 | skia 22 | cc 500 | canvas 103 | blink_gc 17 | v8 33 | gpu 0 | web_cache 18 | blink_objects 6 MB
+=== LOAD (ready line under the card; live from navigation), 3 reps each
+-- base 1-1 915x412
+READY 1-1 915x412 rep 1: live at 4857 ms from navigation; ready 1-1: 6 keys, 69 sheets drawn once, backdrop fits 28.3 MB, 6 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1878 ms
+READY 1-1 915x412 rep 2: live at 4939 ms from navigation; ready 1-1: 6 keys, 69 sheets drawn once, backdrop fits 28.3 MB, 6 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1723 ms
+READY 1-1 915x412 rep 3: live at 4892 ms from navigation; ready 1-1: 6 keys, 69 sheets drawn once, backdrop fits 28.3 MB, 6 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1841 ms
+-- head 1-1 915x412
+READY 1-1 915x412 rep 1: live at 4931 ms from navigation; ready 1-1: 6 keys, 69 sheets drawn once, backdrop fits 28.3 MB, 6 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1200 ms
+READY 1-1 915x412 rep 2: live at 5242 ms from navigation; ready 1-1: 6 keys, 69 sheets drawn once, backdrop fits 28.3 MB, 6 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1407 ms
+READY 1-1 915x412 rep 3: live at 5186 ms from navigation; ready 1-1: 6 keys, 69 sheets drawn once, backdrop fits 28.3 MB, 6 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1247 ms
+-- base 1-1 412x915
+READY 1-1 412x915 rep 1: live at 6756 ms from navigation; ready 1-1: 6 keys, 7 sheets drawn once, backdrop fits 45.4 MB, 5 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 907 ms
+READY 1-1 412x915 rep 2: live at 5681 ms from navigation; ready 1-1: 6 keys, 69 sheets drawn once, backdrop fits 45.4 MB, 5 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 2188 ms
+READY 1-1 412x915 rep 3: live at 5713 ms from navigation; ready 1-1: 6 keys, 69 sheets drawn once, backdrop fits 45.4 MB, 5 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1938 ms
+-- head 1-1 412x915
+READY 1-1 412x915 rep 1: live at 5455 ms from navigation; ready 1-1: 6 keys, 69 sheets drawn once, backdrop fits 45.4 MB, 5 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1272 ms
+READY 1-1 412x915 rep 2: live at 5282 ms from navigation; ready 1-1: 6 keys, 69 sheets drawn once, backdrop fits 45.4 MB, 5 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1233 ms
+READY 1-1 412x915 rep 3: live at 4551 ms from navigation; ready 1-1: 6 keys, 69 sheets drawn once, backdrop fits 45.4 MB, 5 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1193 ms
+-- base 4-9 915x412
+READY 4-9 915x412 rep 1: live at 5321 ms from navigation; ready 4-9: 5 keys, 64 sheets drawn once, backdrop fits 31.5 MB, 2 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1781 ms
+READY 4-9 915x412 rep 2: live at 5237 ms from navigation; ready 4-9: 5 keys, 64 sheets drawn once, backdrop fits 31.5 MB, 2 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1839 ms
+READY 4-9 915x412 rep 3: live at 5885 ms from navigation; ready 4-9: 5 keys, 64 sheets drawn once, backdrop fits 31.5 MB, 2 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1970 ms
+-- head 4-9 915x412
+READY 4-9 915x412 rep 1: live at 5442 ms from navigation; ready 4-9: 5 keys, 64 sheets drawn once, backdrop fits 31.5 MB, 2 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1340 ms
+READY 4-9 915x412 rep 2: live at 4451 ms from navigation; ready 4-9: 5 keys, 65 sheets drawn once, backdrop fits 31.5 MB, 2 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1414 ms
+READY 4-9 915x412 rep 3: live at 4174 ms from navigation; ready 4-9: 5 keys, 65 sheets drawn once, backdrop fits 31.5 MB, 2 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1497 ms
+-- base 4-9 412x915
+READY 4-9 412x915 rep 1: live at 5956 ms from navigation; ready 4-9: 5 keys, 64 sheets drawn once, backdrop fits 54.9 MB, 1 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1990 ms
+READY 4-9 412x915 rep 2: live at 5392 ms from navigation; ready 4-9: 5 keys, 65 sheets drawn once, backdrop fits 38.8 MB, 1 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 2582 ms
+READY 4-9 412x915 rep 3: live at 6337 ms from navigation; ready 4-9: 5 keys, 64 sheets drawn once, backdrop fits 54.9 MB, 1 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 2287 ms
+-- head 4-9 412x915
+READY 4-9 412x915 rep 1: live at 5526 ms from navigation; ready 4-9: 5 keys, 64 sheets drawn once, backdrop fits 54.9 MB, 1 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1654 ms
+READY 4-9 412x915 rep 2: live at 5900 ms from navigation; ready 4-9: 5 keys, 64 sheets drawn once, backdrop fits 54.9 MB, 1 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1677 ms
+READY 4-9 412x915 rep 3: live at 5748 ms from navigation; ready 4-9: 5 keys, 64 sheets drawn once, backdrop fits 54.9 MB, 1 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1546 ms
+=== PIXEL A/B (head server; the sheets are the same files on both)
+belly-scratch.webp 1056x1230 / bitmap 1056x1230: x1: 1258823 of 5195520 channel values differ (max 255); x0.661: 578914 of 2269896 channel values differ (max 255); x0.37: 208251 of 711620 channel values differ (max 255); x1.32: 2365238 of 9055424 channel values differ (max 255)
+cheer.webp 1744x860 / bitmap 1744x860: x1: 1156466 of 5999360 channel values differ (max 255); x0.661: 548211 of 2619616 channel values differ (max 255); x0.37: 190664 of 820440 channel values differ (max 255); x1.32: 2232838 of 10451080 channel values differ (max 255)
+hurt.webp 1312x1230 / bitmap 1312x1230: x1: 1412920 of 6455040 channel values differ (max 255); x0.661: 665168 of 2819484 channel values differ (max 255); x0.37: 234886 of 882700 channel values differ (max 255); x1.32: 2734530 of 11251072 channel values differ (max 255)
+idle-yawn.webp 1712x2310 / bitmap 1712x2310: x1: 2844391 of 15818880 channel values differ (max 255); x0.661: 1336796 of 6914256 channel values differ (max 255); x0.37: 470740 of 2164860 channel values differ (max 255); x1.32: 5475155 of 27562960 channel values differ (max 255)
+look-around.webp 1192x2266 / bitmap 1192x2266: x1: 2785926 of 10804288 channel values differ (max 255); x0.661: 1316722 of 4721696 channel values differ (max 255); x0.37: 459741 of 1478232 channel values differ (max 255); x1.32: 5380797 of 18819372 channel values differ (max 255)
+move-climb.webp 1160x813 / bitmap 1160x813: x1: 618463 of 3772320 channel values differ (max 255); x0.661: 293164 of 1647516 channel values differ (max 255); x0.37: 115821 of 516516 channel values differ (max 255); x1.32: 1180695 of 6571052 channel values differ (max 255)
+move-cross.webp 1848x205 / bitmap 1848x205: x1: 229725 of 1515360 channel values differ (max 255); x0.661: 107845 of 664768 channel values differ (max 255); x0.37: 42867 of 207936 channel values differ (max 255); x1.32: 436071 of 2643876 channel values differ (max 255)
+move-hook.webp 1888x206 / bitmap 1888x206: x1: 206608 of 1555712 channel values differ (max 255); x0.661: 95736 of 678912 channel values differ (max 255); x0.37: 34446 of 212496 channel values differ (max 255); x1.32: 389110 of 2711296 channel values differ (max 255)
+move-jab.webp 1800x418 / bitmap 1800x418: x1: 269241 of 3009600 channel values differ (max 255); x0.661: 127780 of 1313760 channel values differ (max 255); x0.37: 44601 of 412920 channel values differ (max 255); x1.32: 511977 of 5246208 channel values differ (max 255)
+move-kick.webp 1624x410 / bitmap 1624x410: x1: 252550 of 2663360 channel values differ (max 255); x0.661: 116907 of 1163132 channel values differ (max 255); x0.37: 42344 of 365408 channel values differ (max 255); x1.32: 474904 of 4639616 channel values differ (max 255)
+move-kick2.webp 1992x440 / bitmap 1992x440: x1: 317448 of 3505920 channel values differ (max 255); x0.661: 150346 of 1532988 channel values differ (max 255); x0.37: 53806 of 480524 channel values differ (max 255); x1.32: 614272 of 6109796 channel values differ (max 255)
+move-mega.webp 2816x416 / bitmap 2816x416: x1: 513867 of 4685824 channel values differ (max 255); x0.661: 240076 of 2047100 channel values differ (max 255); x0.37: 85348 of 641872 channel values differ (max 255); x1.32: 971272 of 8162532 channel values differ (max 255)
+move-run.webp 1144x426 / bitmap 1144x426: x1: 366448 of 1949376 channel values differ (max 255); x0.661: 170264 of 852768 channel values differ (max 255); x0.37: 60602 of 267336 channel values differ (max 255); x1.32: 696743 of 3394480 channel values differ (max 255)
+move-walk.webp 1184x651 / bitmap 1184x651: x1: 474417 of 3083136 channel values differ (max 255); x0.661: 226306 of 1346760 channel values differ (max 255); x0.37: 88947 of 422232 channel values differ (max 255); x1.32: 900665 of 5370468 channel values differ (max 255)
+push.webp 1912x1176 / bitmap 1912x1176: x1: 1476681 of 8994048 channel values differ (max 255); x0.661: 686929 of 3928512 channel values differ (max 255); x0.37: 245020 of 1230180 channel values differ (max 255); x1.32: 2773948 of 15668992 channel values differ (max 255)
+step-back.webp 1640x410 / bitmap 1640x410: x1: 521493 of 2689600 channel values differ (max 255); x0.661: 242994 of 1175056 channel values differ (max 255); x0.37: 85665 of 369056 channel values differ (max 255); x1.32: 982825 of 4685060 channel values differ (max 255)
+teeter.webp 1536x402 / bitmap 1536x402: x1: 333499 of 2469888 channel values differ (max 255); x0.661: 154754 of 1079960 channel values differ (max 255); x0.37: 54402 of 338528 channel values differ (max 255); x1.32: 630251 of 4307472 channel values differ (max 255)
+wave.webp 1440x2277 / bitmap 1440x2277: x1: 2982969 of 13115520 channel values differ (max 255); x0.661: 1412064 of 5731040 channel values differ (max 255); x0.37: 556420 of 1795144 channel values differ (max 255); x1.32: 5755155 of 22857624 channel values differ (max 255)
+hero-climb2.webp 1637x385 / bitmap 1637x385: x1: 358271 of 2520980 channel values differ (max 255); x0.661: 172978 of 1099312 channel values differ (max 255); x0.37: 72950 of 344208 channel values differ (max 255); x1.32: 686888 of 4391152 channel values differ (max 255)
+hud-atlas.webp 1024x1264 / bitmap 1024x1264: x1: 966606 of 5177344 channel values differ (max 255); x0.661: 424391 of 2263888 channel values differ (max 255); x0.37: 163548 of 709488 channel values differ (max 255); x1.32: 1747495 of 9020544 channel values differ (max 255)
+PIXAB 20 sheets, 20 with any difference
+EXIT 0

@@ -1,0 +1,27 @@
+import '../../src/game/headlessDom.ts';
+import { setDifficulty } from '../../src/game/difficulty.ts';
+import { generateAllLevels } from '../../src/game/worldsData.ts';
+import { ledgeOut } from '../../src/game/vineTop.ts';
+import { FirstTimerRun, FT_ADULT } from './firsttimer.ts';
+const ids = generateAllLevels().map((l) => l.id).filter((i) => /^[1-4]-\d+$/.test(i));
+let climbs = 0, flagged = 0;
+for (const s of ['normal', 'easy'] as const) for (const id of ids) {
+  setDifficulty(s);
+  const r: any = new FirstTimerRun(id, 1, { ...FT_ADULT, setting: s } as any, { cap: 1 } as any);
+  const P = r.sim.platforms, V = r.sim.vines as any[], pts = r.prog.pts as any[], C = (r.sim.e.collectibles ?? r.sim.stage.collectibles) as any[];
+  for (const v of V) {
+    if (v.vineType !== 'tree_climb' || v.field) continue;
+    const L = ledgeOut(v, P, -1), R = ledgeOut(v, P, 1); if (!!L === !!R) continue;
+    climbs++; const d = L ? 1 : -1, out: string[] = [];
+    const near = (x: number, y: number) => (x - v.x) * d >= 24 && (x - v.x) * d <= 340 && y >= v.topY - 260 && y <= v.topY + 120;
+    // the way on: the route climbs to the top here, and the first point 48 px out from the vine after that is on the bare side
+    for (let i = 1; i < pts.length; i++) if (Math.abs(pts[i].x - v.x) <= 40 && Math.abs(pts[i].y - v.topY) <= 60 && pts.slice(Math.max(0, i - 12), i).some((q) => Math.abs(q.x - v.x) <= 40 && q.y > pts[i].y + 60)) {
+      const n = pts.slice(i, i + 60).find((q) => Math.abs(q.x - v.x) >= 48);
+      if (n && (n.x - v.x) * d > 0) { out.push(`THE WAY ON goes there (${Math.round(n.x)},${Math.round(n.y)}${n.rope ? ' rope' : ''})`); break; } }
+    const under = (x: number, y: number) => P.some((q: any) => !q.broken && x >= q.x - 10 && x <= q.x + q.width + 10 && q.y >= y - 10 && q.y <= y + 130);
+    for (const c of C) if (near(c.x, c.y) && c.type !== 'exit_totem') out.push(`${c.type} ${Math.round((c.x - v.x) * d)} out, ${Math.round(v.topY - c.y)} over the top${under(c.x, c.y) ? ' (over a floor)' : ' IN THE AIR'}`);
+    for (const w of V) if (w !== v && !w.off) { if (w.vineType === 'tree_climb' ? near(w.x, Math.min(Math.max(v.topY, w.topY), w.bottomY)) : near(w.x, w.bottomY) || near(w.x, (w.topY + w.bottomY) / 2)) out.push(`${w.vineType === 'tree_climb' ? 'climb' : 'vine'} ${Math.round((w.x - v.x) * d)} out, y ${Math.round(w.topY)}..${Math.round(w.bottomY)}`); }
+    if (out.length) { flagged++; console.log(`${id} ${s} climb x ${Math.round(v.x)} y ${Math.round(v.topY)}..${Math.round(v.bottomY)}, ledge ${L ? 'LEFT' : 'RIGHT'}: ${out.join('; ')}`); }
+  }
+}
+console.log(`one-sided climbs ${climbs}, with something on the bare side ${flagged}`);

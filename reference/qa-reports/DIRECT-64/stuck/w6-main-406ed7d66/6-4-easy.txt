@@ -1,0 +1,11 @@
+6-4 easy: 464 places, 10212 tries, 225 s, every place tried; 55 to look at
+   55 single spots where one plain move is too short; at least half the wild runs get out, in both worlds: 3710, 1340 | 3715, 1340 | 6827, 1348 | 6909, 1348 | 7241, 1360 | 7280, 1255 | 7071, 1272 | 8755, 1400
+   PIT x 8746 to 9056, y 1400: plain moves off its floor: 0 from the left end, 0 from the right, 6 from between
+   PIT x 9266 to 9606, y 1390: plain moves off its floor: 0 from the left end, 0 from the right, 8 from between
+   PIT x 9746 to 10126, y 1390: plain moves off its floor: 1 from the left end, 1 from the right, 13 from between
+   SLIP into the wall 6080-6420 y450-1145, 2x, first from 6667, 1362
+   SLIP into the wall 7436-7686 y450-1125, 1x, first from 7280, 1255
+   SLIP into the wall 9811-10061 y450-1220, 2x, first from 8522, 1310
+   SLIP into the wall 9300-9400 y1120-1240, 5x, first from 9294, 1390
+   SLIP into the wall 12326-12926 y1130-1260, 2x, first from 13066, 1390
+rc 0

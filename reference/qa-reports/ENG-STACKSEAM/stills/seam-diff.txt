@@ -1,0 +1,13 @@
+base vs main at each strip change: the 80x60 css box around the change on the line (2x pixels), mean and max abs RGB diff; and the tone step across the change (mean over the box rows of |col B+1 - col B-1|) on each
+upright  x14336: diff mean 0.52 max 8 | step across the change base 1.6 main 1.7
+upright  x14848: diff mean 1.28 max 46 | step across the change base 5.8 main 5.9
+upright  x15360: diff mean 2.32 max 49 | step across the change base 0.9 main 0.8
+upright  x16896: diff mean 3.97 max 45 | step across the change base 3.5 main 3.2
+upright  x17408: diff mean 2.15 max 38 | step across the change base 1.8 main 2.3
+upright  x18432: diff mean 2.35 max 36 | step across the change base 3.2 main 3.7
+sideways x14336: diff mean 0.95 max 17 | step across the change base 1.7 main 1.7
+sideways x14848: diff mean 2.84 max 34 | step across the change base 4.6 main 5.1
+sideways x15360: diff mean 1.09 max 12 | step across the change base 4.6 main 4.8
+sideways x16896: diff mean 1.51 max 17 | step across the change base 3.2 main 3.2
+sideways x17408: diff mean 1.55 max 21 | step across the change base 6.3 main 6.4
+sideways x18432: diff mean 1.05 max 15 | step across the change base 5.9 main 6.0

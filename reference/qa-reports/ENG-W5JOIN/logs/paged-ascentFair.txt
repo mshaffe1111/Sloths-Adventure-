@@ -1,0 +1,62 @@
+TAP version 13
+# Subtest: every ascent layout the generator builds keeps all of it inside the strip the hero can walk
+ok 1 - every ascent layout the generator builds keeps all of it inside the strip the hero can walk
+  ---
+  duration_ms: 11989.62045
+  type: 'test'
+  ...
+# Subtest: the ascent a player is given (a random layout, checked) can be climbed
+ok 2 - the ascent a player is given (a random layout, checked) can be climbed
+  ---
+  duration_ms: 26216.050906
+  type: 'test'
+  ...
+# Subtest: the layouts that used to have no way up are fixed (same seeds as the audit: 7-4/787875, 8-4/633784, 9-4/206527, 10-4/652245, 10-4/737943)
+not ok 3 - the layouts that used to have no way up are fixed (same seeds as the audit: 7-4/787875, 8-4/633784, 9-4/206527, 10-4/652245, 10-4/737943)
+  ---
+  duration_ms: 16.782497
+  type: 'test'
+  location: '/tmp/claude-0/s/501908524124/scratchpad/a52/src/game/ascentFair.test.ts:1:1894'
+  failureType: 'testCodeFailure'
+  error: |-
+    7-4 variant 787875
+    + actual - expected
+    
+    + [
+    +   'platform 1 spans -200..900 of 8200',
+    +   'platform 17 spans 7160..8200 of 8200'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'platform 1 spans -200..900 of 8200'
+    1: 'platform 17 spans 7160..8200 of 8200'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/501908524124/scratchpad/a52/src/game/ascentFair.test.ts:64:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the validator knows the clamp: a platform beyond the world edge does not count, and a vine out there cannot be grabbed
+ok 4 - the validator knows the clamp: a platform beyond the world edge does not count, and a vine out there cannot be grabbed
+  ---
+  duration_ms: 145.452527
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 44146.935237
+EXIT 1 (45 s)

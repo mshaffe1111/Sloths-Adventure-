@@ -1,0 +1,8 @@
+844x390 spawn: base n 64 p50 13.6 p95 17.4  |  jobs1-2 n 64 p50 13.4 p95 15.7  |  job3 n 64 p50 12.3 p95 16.0
+844x390 foot, far face: base n 64 p50 17.9 p95 23.6  |  jobs1-2 n 64 p50 16.3 p95 24.4  |  job3 n 64 p50 15.2 p95 21.4
+844x390 ring 2 catch floor: base n 64 p50 15.4 p95 18.2  |  jobs1-2 n 64 p50 15.8 p95 19.6  |  job3 n 64 p50 13.5 p95 17.4
+844x390 ring 3 (foot off screen): base n 64 p50 15.0 p95 16.8  |  jobs1-2 n 64 p50 14.5 p95 17.1  |  job3 n 64 p50 12.7 p95 15.2
+844x390 spawn, one frame's calls: base drawImage 86 fillRect 1 clip 2 all 222 covered 6.05 screens  |  jobs1-2 drawImage 89 fillRect 1 clip 2 all 226 covered 6.55 screens  |  job3 drawImage 70 fillRect 1 clip 2 all 165 covered 6.31 screens
+844x390 foot, far face, one frame's calls: base drawImage 91 fillRect 1 clip 2 all 242 covered 5.77 screens  |  jobs1-2 drawImage 94 fillRect 1 clip 2 all 246 covered 6.27 screens  |  job3 drawImage 71 fillRect 1 clip 2 all 179 covered 6.04 screens
+844x390 ring 2 catch floor, one frame's calls: base drawImage 129 fillRect 1 clip 2 all 345 covered 6.21 screens  |  jobs1-2 drawImage 129 fillRect 1 clip 2 all 346 covered 6.21 screens  |  job3 drawImage 108 fillRect 1 clip 2 all 283 covered 5.90 screens
+844x390 ring 3 (foot off screen), one frame's calls: base drawImage 92 fillRect 0 clip 1 all 259 covered 4.30 screens  |  jobs1-2 drawImage 92 fillRect 0 clip 1 all 260 covered 4.30 screens  |  job3 drawImage 73 fillRect 0 clip 1 all 199 covered 3.99 screens

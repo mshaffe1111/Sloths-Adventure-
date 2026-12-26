@@ -1,0 +1,10 @@
+=== join
+quiet {"quiet":3.4,"outro":874,"x":2554}
+used keys [ 'route', 'samples', 'br', 'time', 'perMin' ] route keys [
+  'segs',
+  'traced',
+  'presumedHops',
+  'addedLinks',
+  'stops',
+  'skippedStops'
+]

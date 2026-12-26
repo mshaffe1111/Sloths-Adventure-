@@ -1,0 +1,103 @@
+J5 code 075c25bc8 (drawcheck b052053ec); lock, toys seed 1, -s = seeds 2-12, joint, tierBots, checks
+== art
+PASS
+EXIT 0 (1 s)
+== bar-b-s
+{"toy":"5-97","bot":"kid","setting":"normal","seed":9,"end":"shrine","pass":false,"rescues":1,"lives":0,"hits":0,"time":34.9,"sits":0,"held":0,"inside":0,"ok":false}
+COUNTS runs 792 bad 1 (bad by toy {"5-97":1})
+EXIT 0 (253 s)
+== bar-b
+COUNTS runs 72 bad 0
+EXIT 0 (24 s)
+== bar-c-s
+COUNTS runs 693 bad 0
+EXIT 0 (97 s)
+== bar-c
+COUNTS runs 63 bad 0
+EXIT 0 (23 s)
+== bar-d-s
+COUNTS runs 594 bad 0
+EXIT 0 (77 s)
+== bar-d
+COUNTS runs 54 bad 0
+EXIT 0 (20 s)
+== bar-e-s
+COUNTS runs 495 bad 0 falls 2 groups crossed 787/792
+EXIT 0 (77 s)
+== bar-e
+COUNTS runs 45 bad 0 falls 0 groups crossed 71/72
+EXIT 0 (18 s)
+== bar-f-s
+COUNTS take none runs 495 bad 0 accidents 0 picked 0 planted 0 lives 0
+EXIT 0 (31 s)
+== bar-f
+COUNTS take none runs 45 bad 0 accidents 0 picked 0 planted 0 lives 0
+EXIT 0 (13 s)
+== bar-g-s
+COUNTS runs 594 bad 0
+EXIT 0 (144 s)
+== bar-g
+COUNTS runs 54 bad 0
+EXIT 0 (22 s)
+== bar-h-s
+COUNTS runs 495 bad 0
+EXIT 0 (148 s)
+== bar-h
+COUNTS runs 45 bad 0
+EXIT 0 (21 s)
+== bar-light-s
+COUNTS runs 495 bad 0
+EXIT 0 (94 s)
+== bar-light
+COUNTS runs 45 bad 0
+EXIT 0 (14 s)
+== endcheck
+PASS w7 game : rock see-through 0.07% (26/37209; lower fifth 0.00%) worst rows (units under the walk) 80:25 100:1; roots' gap soil 0.00% (info)
+PASS w8 game : rock see-through 0.00% (0/36498; lower fifth 0.00%); roots' gap soil 0.00% (info)
+PASS w9 game : rock see-through 0.28% (103/36577; lower fifth 0.00%) worst rows (units under the walk) 120:102 100:1; roots' gap soil 0.00% (info)
+PASS w10 game : rock see-through 0.19% (70/36656; lower fifth 0.00%) worst rows (units under the walk) 140:51 80:16 40:3; roots' gap soil 0.00% (info)
+endcheck: PASS (every world's bank end is solid rock; the plant is RED)
+EXIT 0 (22 s)
+== endslab
+EXIT 0 (4 s)
+== gen
+PASS
+EXIT 0 (1 s)
+== joint-s
+COUNTS runs 27 bad 0
+EXIT 0 (127 s)
+== joint
+COUNTS runs 9 bad 0
+EXIT 0 (20 s)
+== known
+PASS
+EXIT 0 (0 s)
+== lock-0
+EXIT 0 (118 s)
+== lock-1
+EXIT 0 (115 s)
+== lock-2
+EXIT 0 (247 s)
+== lock-3
+EXIT 0 (176 s)
+== lock-4
+EXIT 0 (149 s)
+== lock-5
+EXIT 0 (134 s)
+== lock-6
+EXIT 0 (82 s)
+== lock-7
+EXIT 0 (32 s)
+== stepfoot
+EXIT 0 (74 s)
+== tierBots
+EXIT 0 (323 s)
+== draw
+PASS (799 s; raw results in /tmp/drawcheck-gjoJKf)
+EXIT 0 (798 s)
+== page-up
+COUNTS toys 14 bad 0 errors 0
+EXIT 0 (395 s)
+== page-side
+COUNTS toys 14 bad 0 errors 0
+EXIT 0 (423 s)

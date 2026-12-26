@@ -1,0 +1,46 @@
+diff --git a/src/game/levelCheck.ts b/src/game/levelCheck.ts
+index b3066d8d3..bde13c175 100644
+--- a/src/game/levelCheck.ts
++++ b/src/game/levelCheck.ts
+@@ -579,6 +579,7 @@ class AirReachMemo {
+ }
+ /** the air test's reach by height, by everything it reads (validateStageOn reachOf) */
+ const AIR_REACH = new Map<string, { ledge: AirReachMemo; climb: AirReachMemo }>();
++export const AIR_INST = { peakKeys: 0, keys: new Set<string>(), farPeak: 0, sizeOf: () => { let far = 0; for (const m of AIR_REACH.values()) far += (m.ledge as any).far.size + (m.climb as any).far.size; return { keys: AIR_REACH.size, bytes: AIR_REACH.size * 2 * 65536 * 8, farEntries: far }; } };
+ const BODY_HALF = 16;
+ const BODY_H = 48;
+ let headRise = 0;
+@@ -908,6 +909,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
+   const reachKey = `${allowDouble}|${opts.hold || 0}|${allowGlide}|${opts.arcs ? `${opts.arcs.single.gap},${opts.arcs.double.gap}` : '-'}|${PHYS.jumpV}|${PHYS.maxRun}|${PHYS.treeHopV}|${PHYS.treeLeapV}`;
+   let reachMemos = AIR_REACH.get(reachKey);
+   if (!reachMemos) AIR_REACH.set(reachKey, (reachMemos = { ledge: new AirReachMemo(), climb: new AirReachMemo() }));
++  AIR_INST.keys.add(reachKey); if (AIR_REACH.size > AIR_INST.peakKeys) AIR_INST.peakKeys = AIR_REACH.size;
+   const reachMemoOf = reachMemos;
+   const reachOf = (kind: 'ledge' | 'climb', dy: number): number => {
+     const d = Math.round(dy);
+diff --git a/src/game/physics.ts b/src/game/physics.ts
+index 118a721cf..bbb886081 100644
+--- a/src/game/physics.ts
++++ b/src/game/physics.ts
+@@ -329,8 +329,13 @@ function reachTable(v0: number, vx: number, dbl: boolean, dt: number, glide = fa
+ }
+ 
+ /** the value for this height difference: the whole table is filled the first time any height in its range is asked */
++export const INST = { minDy: Infinity, maxDy: -Infinity, minFar: Infinity, maxFar: -Infinity, farAsks: 0, kinds: new Set<string>(), farKinds: new Set<string>(), seenPeak: 0 };
++export function instFar(): { tables: number; farEntries: number; farBytesEst: number } { let tables = 0, farEntries = 0; for (const m of reachTables.values()) for (const l of m.values()) for (const t of l) { tables++; farEntries += t.far.size; } return { tables, farEntries, farBytesEst: farEntries * 40 }; }
+ function reachAt(t: ReachTable, dy: number): number {
+   const step = Math.round(dy / 2);
++  if (dy < INST.minDy) INST.minDy = dy; if (dy > INST.maxDy) INST.maxDy = dy;
++  INST.kinds.add(`${t.v0}|${t.vx}|${t.dbl}|${t.dt}|${t.glide}`);
++  if (step < -REACH_OFFSET || step > REACH_OFFSET) { INST.farAsks++; INST.farKinds.add(`${t.v0}|${t.vx}|${t.dbl}|${t.dt}|${t.glide}`); if (dy < INST.minFar) INST.minFar = dy; if (dy > INST.maxFar) INST.maxFar = dy; }
+   const i = step + REACH_OFFSET;
+   if (i >= 0 && i < REACH_SIZE) {
+     const hit = t.vals[i];
+@@ -459,6 +464,7 @@ function fillFar(t: ReachTable): void {
+       if (b.y > lowest) lowest = b.y;
+     }
+   }
++  if (seen.size > INST.seenPeak) INST.seenPeak = seen.size;
+ }
+ 
+ const dropReachCache = new Map<number, number>();

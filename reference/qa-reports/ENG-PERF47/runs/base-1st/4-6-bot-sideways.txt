@@ -1,0 +1,3 @@
+{"stage":"4-6","bot":"adult","setting":"normal","orient":"sideways","wall":8,"end":"PB_STOP","g":5.1,"x":1249,"exitX":20100,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[30,30],"endText":"×3 300","gaps":{"n":233,"median":17,"p95":17,"max":33,"over50":0}}
+BOTSTART {"importMs":31,"ctorMs":0,"at":8023,"preMs":165,"preAt":3805} LARGEST [7140,50,0.33,200,0] FIRST5S_OVER50 []
+EXIT 0

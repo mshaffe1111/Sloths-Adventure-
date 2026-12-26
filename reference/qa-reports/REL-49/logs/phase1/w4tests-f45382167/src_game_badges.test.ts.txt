@@ -1,0 +1,178 @@
+TAP version 13
+# Subtest: about a hundred medals, ids unique, every tier there and one platinum
+ok 1 - about a hundred medals, ids unique, every tier there and one platinum
+  ---
+  duration_ms: 0.805116
+  type: 'test'
+  ...
+# Subtest: the medals add up to exactly 5,000 points, platinum is 500, and each tier has fixed points
+ok 2 - the medals add up to exactly 5,000 points, platinum is 500, and each tier has fixed points
+  ---
+  duration_ms: 0.239477
+  type: 'test'
+  ...
+# Subtest: nothing is about finishing a stage quickly
+ok 3 - nothing is about finishing a stage quickly
+  ---
+  duration_ms: 2.411739
+  type: 'test'
+  ...
+# Subtest: the World Masters and the separate guardian medals are gone
+ok 4 - the World Masters and the separate guardian medals are gone
+  ---
+  duration_ms: 0.127218
+  type: 'test'
+  ...
+# Subtest: a fresh game has no medals
+ok 5 - a fresh game has no medals
+  ---
+  duration_ms: 0.619622
+  type: 'test'
+  ...
+# Subtest: no silver or gold comes from playing one ordinary stage
+ok 6 - no silver or gold comes from playing one ordinary stage
+  ---
+  duration_ms: 0.51647
+  type: 'test'
+  ...
+# Subtest: "without taking a hit" means no heart and no life lost, on every medal that says it (audit C things-12a)
+ok 7 - "without taking a hit" means no heart and no life lost, on every medal that says it (audit C things-12a)
+  ---
+  duration_ms: 0.94704
+  type: 'test'
+  ...
+# Subtest: single-stage medals need a win and the right stats
+ok 8 - single-stage medals need a win and the right stats
+  ---
+  duration_ms: 1.115531
+  type: 'test'
+  ...
+# Subtest: green thumb needs every flower, and enough of them to mean something
+ok 9 - green thumb needs every flower, and enough of them to mean something
+  ---
+  duration_ms: 0.532903
+  type: 'test'
+  ...
+# Subtest: hard single-stage feats need the right stage and a win
+ok 10 - hard single-stage feats need the right stage and a win
+  ---
+  duration_ms: 1.47489
+  type: 'test'
+  ...
+# Subtest: the story moments: Dot's flight without a scratch, Meeca's warnings without a hint, the Queen's cake
+ok 11 - the story moments: Dot's flight without a scratch, Meeca's warnings without a hint, the Queen's cake
+  ---
+  duration_ms: 1.808278
+  type: 'test'
+  ...
+# Subtest: counters add up across stages and tiers unlock
+ok 12 - counters add up across stages and tiers unlock
+  ---
+  duration_ms: 0.393997
+  type: 'test'
+  ...
+# Subtest: the new counters (from 2026-10-26) add up: play time, swings, punches, kicks, friends freed, World 5
+ok 13 - the new counters (from 2026-10-26) add up: play time, swings, punches, kicks, friends freed, World 5
+  ---
+  duration_ms: 0.343905
+  type: 'test'
+  ...
+# Subtest: Ghost Walk: ten clears without a hit, over any number of stages
+ok 14 - Ghost Walk: ten clears without a hit, over any number of stages
+  ---
+  duration_ms: 0.315331
+  type: 'test'
+  ...
+# Subtest: naturalist needs all 18 journal creatures: the 11 predators and the 7 met on the road (the glowworms, the 3-1 card, KIT-W3a; the eaglets' card retired, REL-48)
+ok 15 - naturalist needs all 18 journal creatures: the 11 predators and the 7 met on the road (the glowworms, the 3-1 card, KIT-W3a; the eaglets' card retired, REL-48)
+  ---
+  duration_ms: 1.109426
+  type: 'test'
+  ...
+# Subtest: a save from before the eaglets' card retired still loads, and the journal's 18 cards and the Naturalist medal count right
+ok 16 - a save from before the eaglets' card retired still loads, and the journal's 18 cards and the Naturalist medal count right
+  ---
+  duration_ms: 0.818592
+  type: 'test'
+  ...
+# Subtest: a perfect save earns every record-based medal; world medals follow their world
+ok 17 - a perfect save earns every record-based medal; world medals follow their world
+  ---
+  duration_ms: 0.494976
+  type: 'test'
+  ...
+# Subtest: the extra stages (4-D, 5-M) are part of "every stage", the secret Hollow is not
+ok 18 - the extra stages (4-D, 5-M) are part of "every stage", the secret Hollow is not
+  ---
+  duration_ms: 3.075592
+  type: 'test'
+  ...
+# Subtest: finishing the game: Easy is a silver, Normal a gold (and gives the silver too)
+ok 19 - finishing the game: Easy is a silver, Normal a gold (and gives the silver too)
+  ---
+  duration_ms: 0.760662
+  type: 'test'
+  ...
+# Subtest: Quiet Wings: a whole world cleared with Dot on Quiet
+ok 20 - Quiet Wings: a whole world cleared with Dot on Quiet
+  ---
+  duration_ms: 0.520674
+  type: 'test'
+  ...
+# Subtest: platinum needs all three: Normal finished, 3 stars everywhere, every find
+ok 21 - platinum needs all three: Normal finished, 3 stars everywhere, every find
+  ---
+  duration_ms: 0.993404
+  type: 'test'
+  ...
+# Subtest: earned medals stay earned
+ok 22 - earned medals stay earned
+  ---
+  duration_ms: 0.38567
+  type: 'test'
+  ...
+# Subtest: coats unlock by points: 250, 750, 1,500 and 2,500
+ok 23 - coats unlock by points: 250, 750, 1,500 and 2,500
+  ---
+  duration_ms: 0.087011
+  type: 'test'
+  ...
+# Subtest: progress is reported for count-based medals
+ok 24 - progress is reported for count-based medals
+  ---
+  duration_ms: 0.082984
+  type: 'test'
+  ...
+# Subtest: the stored record is validated
+ok 25 - the stored record is validated
+  ---
+  duration_ms: 0.249787
+  type: 'test'
+  ...
+# Subtest: an older saved record (no new counters) loads with zeros and keeps what it had
+ok 26 - an older saved record (no new counters) loads with zeros and keeps what it had
+  ---
+  duration_ms: 0.329379
+  type: 'test'
+  ...
+# Subtest: the world names match the game
+ok 27 - the world names match the game
+  ---
+  duration_ms: 0.060052
+  type: 'test'
+  ...
+# Subtest: every medal has its painted emblem and tier medallion in the medal sheet
+ok 28 - every medal has its painted emblem and tier medallion in the medal sheet
+  ---
+  duration_ms: 0.124756
+  type: 'test'
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 779.142443

@@ -1,0 +1,48 @@
+clean: green
+RED  corner cut | not ok 8 - his line follows a run, a hop and a climb to within half its own width, and a s
+RED  a stop starts a new run | not ok 9 - stopping never breaks it: a minute stood still keeps nothing and starts nothing
+RED  never thinned | not ok 10 - it is never cut: an hour of climbing thins it, both ends stay, the runs stay, 
+RED  no blot on a put-back | not ok 11 - a put-back leaves a blot and lifts the brush; a deep fall leaves one; a hop do
+RED  brush not lifted | not ok 11 - a put-back leaves a blot and lifts the brush; a deep fall leaves one; a hop do
+RED  no blot on a fall | not ok 11 - a put-back leaves a blot and lifts the brush; a deep fall leaves one; a hop do
+RED  a hop blots | not ok 11 - a put-back leaves a blot and lifts the brush; a deep fall leaves one; a hop do
+RED  dabs not told to the grid | not ok 13 - no forest is left out where a dab let it be seen, and the paper over him is
+RED  box takes touched squares | not ok 12 - the paper: the box said to be solid never holds a square a dab reached, and it
+RED  the tap does nothing | not ok 15 - the look back: the card waits for it, under 8 s, and a tap ends it at once
+RED  the card does not wait | not ok 15 - the look back: the card waits for it, under 8 s, and a tap ends it at once
+RED  the picture held from the start | not ok 16 - what it holds: the paper under 2 MB, his line 21 KB, the picture nothing until
+RED  fast is thick | not ok 17 - the brush: thin when he is fast, thick when he is slow, thickest where he come
+RED  never dry | not ok 17 - the brush: thin when he is fast, thick when he is slow, thickest where he come
+RED  dry all the way up too | not ok 17 - the brush: thin when he is fast, thick when he is slow, thickest where he come
+RED  a landing not pressed | not ok 17 - the brush: thin when he is fast, thick when he is slow, thickest where he come
+RED  no pool where he stands | not ok 17 - the brush: thin when he is fast, thick when he is slow, thickest where he come
+RED  colour asked of ink says painted | not ok 13 - no forest is left out where a dab let it be seen, and the paper over him is
+RED  lay skips the faults | not ok 1 - a good row is laid, and each bad one is refused in words
+RED  ink roots are no floors | not ok 2 - the bed of the water it stands in is never drawn as ground: a floor at or under
+RED  he is moved | not ok 14 - it asks nothing of him: he is never moved, hurt or held, on either setting
+RED  colour hard at its rim | not ok 18 - any piece asks one question and is drawn in ink or in colour, and stands in th
+RED  dabs soak no colour | not ok 13 - no forest is left out where a dab let it be seen, and the paper over him is
+RED  the picture in one step | not ok 18 - any piece asks one question and is drawn in ink or in colour, and stands in th
+RED  the sun by the door | not ok 19 - the sun: the row's, or low behind the crown on the side the door is not
+RED  the creaking branch never breaks | not ok 5 - a fall from the paper birds puts him back on the ground he left for them; no ot
+RED  its hold is lost | not ok 1 - src/game/stroke.test.ts
+RED  late pictures never made | not ok 6 - its pictures are made however late their sheets come: none at the start, all of
+RED  the bed is drawn | not ok 2 - the bed of the water it stands in is never drawn as ground: a floor at or under
+RED  every floor hidden | not ok 2 - the bed of the water it stands in is never drawn as ground: a floor at or under
+RED  looks shown one by one | not ok 18 - any piece asks one question and is drawn in ink or in colour, and stands in th
+RED  no look after the last dab | not ok 18 - any piece asks one question and is drawn in ink or in colour, and stands in th
+RED  half inked for ever | not ok 18 - any piece asks one question and is drawn in ink or in colour, and stands in th
+RED  birds: any fall far below counts | not ok 5 - a fall from the paper birds puts him back on the ground he left for them; no ot
+RED  birds: no put-back | not ok 5 - a fall from the paper birds puts him back on the ground he left for them; no ot
+GREEN (missed) birds: put back on the rim | 
+RED  birds: said each step | not ok 5 - a fall from the paper birds puts him back on the ground he left for them; no ot
+RED  birds: no breath asked | not ok 4 - a paper bird: refused without its breath or too wide; it holds always the same 
+RED  birds: they fall | not ok 4 - a paper bird: refused without its breath or too wide; it holds always the same 
+RED  birds: coloured | not ok 4 - a paper bird: refused without its breath or too wide; it holds always the same 
+RED  birds: they crumble aloud | not ok 5 - a fall from the paper birds puts him back on the ground he left for them; no ot
+RED  clear water in ink | not ok 3 - clear water never has the gray's ink over it: gone within half a second of turn
+RED  it turns in a blink | not ok 3 - clear water never has the gray's ink over it: gone within half a second of turn
+GREEN (missed) made though he stands | 
+RED  half inked where all is painted | not ok 18 - any piece asks one question and is drawn in ink or in colour, and stands in th
+43 of 45 planted faults turn it red
+the two missed, after their tests were made stricter (d5d6d643d): both RED

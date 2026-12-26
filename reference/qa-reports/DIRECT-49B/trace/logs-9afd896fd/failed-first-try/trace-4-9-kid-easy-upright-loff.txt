@@ -1,0 +1,9 @@
+# 4-9-kid-easy-upright-loff on 9afd896fd (vite dev, pagebot49.mjs, loff)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/225086279628/scratchpad/wt-head/reference/qa-reports/DIRECT-49/trace/trace.py", line 5, in <module>
+    log = json.load(open(sys.argv[1])); spots = json.load(open(sys.argv[2])); setting = sys.argv[3]
+                    ~~~~^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/user/Sloths-Adventure-/reference/qa-reports/DIRECT-49B/trace/logs-9afd896fd/4-9-kid-easy-upright-loff/log.json'

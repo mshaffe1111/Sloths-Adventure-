@@ -1,0 +1,4 @@
+=== main
+normal refusals 1
+    {"line":"the quiet line: 5.1 s with nothing to do at x 19300, over 4 s (the goal run-out excluded)","slot":8}
+easy refusals 0

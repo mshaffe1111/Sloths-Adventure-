@@ -1,0 +1,228 @@
+TAP version 13
+# \# row 1, a knot on a net (4-51), normal: engine said it at [2.1] s; on the card at [2.1] s; Dot out at 2.1 s
+# \# row 1, a knot on a net (4-51), normal: done 4.67 s after the card went up; card down 4.67 s after it went up
+# \# row 1, a knot on a net (4-51), easy: engine said it at [2.1] s; on the card at [2.1] s; Dot out at 2.1 s
+# \# row 1, a knot on a net (4-51), easy: done 4.50 s after the card went up; card down 4.50 s after it went up
+# \# row 1, a timed knot on a net (4-53), normal: engine said it at [2.1] s; on the card at [2.1] s; Dot out at 2.1 s
+# \# row 1, a timed knot on a net (4-53), normal: done 4.67 s after the card went up; card down 4.67 s after it went up
+# \# row 1, a timed knot on a net (4-53), easy: engine said it at [2.1] s; on the card at [2.1] s; Dot out at 2.1 s
+# \# row 1, a timed knot on a net (4-53), easy: done 4.50 s after the card went up; card down 4.50 s after it went up
+# \# row 2, the tangle (4-54), normal: engine said it at [2.1] s; on the card at [2.1] s; Dot out at 0.03 s
+# \# row 2, the tangle (4-54), normal: done 4.40 s after the card went up; card down 4.40 s after it went up
+# \# row 2, the tangle (4-54), easy: engine said it at [2.1] s; on the card at [2.1] s; Dot out at 0.03 s
+# \# row 2, the tangle (4-54), easy: done 3.63 s after the card went up; card down 3.63 s after it went up
+# \# row 3, a knot over the ground (4-39), normal: engine said it at [2] s; on the card at [2.5] s; Dot out at 2 s
+# \# row 3, a knot over the ground (4-39), normal: done 0.60 s after the card went up; card down 1.50 s after it went up
+# \# row 3, a knot over the ground (4-39), easy: engine said it at [2] s; on the card at [2.5] s; Dot out at 2 s
+# \# row 3, a knot over the ground (4-39), easy: done 0.43 s after the card went up; card down 1.50 s after it went up
+# \# row 4, a frond (4-34), normal: engine said it at [2] s; on the card at [2.5] s; Dot out at 2 s
+# \# row 4, a frond (4-34), normal: done 4.37 s after the card went up; card down 4.37 s after it went up
+# \# row 4, a frond (4-34), easy: engine said it at [2] s; on the card at [2.5] s; Dot out at 2 s
+# \# row 4, a frond (4-34), easy: done 4.37 s after the card went up; card down 4.37 s after it went up
+# Subtest: row 1, a knot on a net (4-51), normal: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+ok 1 - row 1, a knot on a net (4-51), normal: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+  ---
+  duration_ms: 53.321254
+  type: 'test'
+  ...
+# Subtest: row 1, a knot on a net (4-51), normal: in the place it is never said, and the piece works
+ok 2 - row 1, a knot on a net (4-51), normal: in the place it is never said, and the piece works
+  ---
+  duration_ms: 6.877483
+  type: 'test'
+  ...
+# Subtest: row 1, a knot on a net (4-51), normal: the card comes down the moment the piece is done
+ok 3 - row 1, a knot on a net (4-51), normal: the card comes down the moment the piece is done
+  ---
+  duration_ms: 35.436932
+  type: 'test'
+  ...
+# Subtest: row 1, a knot on a net (4-51), easy: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+ok 4 - row 1, a knot on a net (4-51), easy: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+  ---
+  duration_ms: 24.403363
+  type: 'test'
+  ...
+# Subtest: row 1, a knot on a net (4-51), easy: in the place it is never said, and the piece works
+ok 5 - row 1, a knot on a net (4-51), easy: in the place it is never said, and the piece works
+  ---
+  duration_ms: 8.958118
+  type: 'test'
+  ...
+# Subtest: row 1, a knot on a net (4-51), easy: the card comes down the moment the piece is done
+ok 6 - row 1, a knot on a net (4-51), easy: the card comes down the moment the piece is done
+  ---
+  duration_ms: 26.738145
+  type: 'test'
+  ...
+# Subtest: row 1, a timed knot on a net (4-53), normal: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+ok 7 - row 1, a timed knot on a net (4-53), normal: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+  ---
+  duration_ms: 63.917342
+  type: 'test'
+  ...
+# Subtest: row 1, a timed knot on a net (4-53), normal: in the place it is never said, and the piece works
+ok 8 - row 1, a timed knot on a net (4-53), normal: in the place it is never said, and the piece works
+  ---
+  duration_ms: 34.051707
+  type: 'test'
+  ...
+# Subtest: row 1, a timed knot on a net (4-53), normal: the card comes down the moment the piece is done
+ok 9 - row 1, a timed knot on a net (4-53), normal: the card comes down the moment the piece is done
+  ---
+  duration_ms: 65.456582
+  type: 'test'
+  ...
+# Subtest: row 1, a timed knot on a net (4-53), easy: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+ok 10 - row 1, a timed knot on a net (4-53), easy: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+  ---
+  duration_ms: 49.996021
+  type: 'test'
+  ...
+# Subtest: row 1, a timed knot on a net (4-53), easy: in the place it is never said, and the piece works
+ok 11 - row 1, a timed knot on a net (4-53), easy: in the place it is never said, and the piece works
+  ---
+  duration_ms: 7.312633
+  type: 'test'
+  ...
+# Subtest: row 1, a timed knot on a net (4-53), easy: the card comes down the moment the piece is done
+ok 12 - row 1, a timed knot on a net (4-53), easy: the card comes down the moment the piece is done
+  ---
+  duration_ms: 47.622835
+  type: 'test'
+  ...
+# Subtest: row 2, the tangle (4-54), normal: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+ok 13 - row 2, the tangle (4-54), normal: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+  ---
+  duration_ms: 70.636668
+  type: 'test'
+  ...
+# Subtest: row 2, the tangle (4-54), normal: in the place it is never said, and the piece works
+ok 14 - row 2, the tangle (4-54), normal: in the place it is never said, and the piece works
+  ---
+  duration_ms: 32.867978
+  type: 'test'
+  ...
+# Subtest: row 2, the tangle (4-54), normal: the card comes down the moment the piece is done
+ok 15 - row 2, the tangle (4-54), normal: the card comes down the moment the piece is done
+  ---
+  duration_ms: 32.75196
+  type: 'test'
+  ...
+# Subtest: row 2, the tangle (4-54), easy: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+ok 16 - row 2, the tangle (4-54), easy: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+  ---
+  duration_ms: 40.47516
+  type: 'test'
+  ...
+# Subtest: row 2, the tangle (4-54), easy: in the place it is never said, and the piece works
+ok 17 - row 2, the tangle (4-54), easy: in the place it is never said, and the piece works
+  ---
+  duration_ms: 21.067259
+  type: 'test'
+  ...
+# Subtest: row 2, the tangle (4-54), easy: the card comes down the moment the piece is done
+ok 18 - row 2, the tangle (4-54), easy: the card comes down the moment the piece is done
+  ---
+  duration_ms: 21.454616
+  type: 'test'
+  ...
+# Subtest: row 3, a knot over the ground (4-39), normal: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+ok 19 - row 3, a knot over the ground (4-39), normal: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+  ---
+  duration_ms: 25.615917
+  type: 'test'
+  ...
+# Subtest: row 3, a knot over the ground (4-39), normal: in the place it is never said, and the piece works
+ok 20 - row 3, a knot over the ground (4-39), normal: in the place it is never said, and the piece works
+  ---
+  duration_ms: 5.856012
+  type: 'test'
+  ...
+# Subtest: row 3, a knot over the ground (4-39), normal: the card comes down the moment the piece is done
+ok 21 - row 3, a knot over the ground (4-39), normal: the card comes down the moment the piece is done
+  ---
+  duration_ms: 9.710825
+  type: 'test'
+  ...
+# Subtest: row 3, a knot over the ground (4-39), easy: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+ok 22 - row 3, a knot over the ground (4-39), easy: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+  ---
+  duration_ms: 38.098759
+  type: 'test'
+  ...
+# Subtest: row 3, a knot over the ground (4-39), easy: in the place it is never said, and the piece works
+ok 23 - row 3, a knot over the ground (4-39), easy: in the place it is never said, and the piece works
+  ---
+  duration_ms: 1.572557
+  type: 'test'
+  ...
+# Subtest: row 3, a knot over the ground (4-39), easy: the card comes down the moment the piece is done
+ok 24 - row 3, a knot over the ground (4-39), easy: the card comes down the moment the piece is done
+  ---
+  duration_ms: 21.421847
+  type: 'test'
+  ...
+# Subtest: row 4, a frond (4-34), normal: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+ok 25 - row 4, a frond (4-34), normal: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+  ---
+  duration_ms: 28.245845
+  type: 'test'
+  ...
+# Subtest: row 4, a frond (4-34), normal: in the place it is never said, and the piece works
+ok 26 - row 4, a frond (4-34), normal: in the place it is never said, and the piece works
+  ---
+  duration_ms: 5.116478
+  type: 'test'
+  ...
+# Subtest: row 4, a frond (4-34), normal: the card comes down the moment the piece is done
+ok 27 - row 4, a frond (4-34), normal: the card comes down the moment the piece is done
+  ---
+  duration_ms: 22.623102
+  type: 'test'
+  ...
+# Subtest: row 4, a frond (4-34), easy: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+ok 28 - row 4, a frond (4-34), easy: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+  ---
+  duration_ms: 24.181561
+  type: 'test'
+  ...
+# Subtest: row 4, a frond (4-34), easy: in the place it is never said, and the piece works
+ok 29 - row 4, a frond (4-34), easy: in the place it is never said, and the piece works
+  ---
+  duration_ms: 10.128366
+  type: 'test'
+  ...
+# Subtest: row 4, a frond (4-34), easy: the card comes down the moment the piece is done
+ok 30 - row 4, a frond (4-34), easy: the card comes down the moment the piece is done
+  ---
+  duration_ms: 14.904982
+  type: 'test'
+  ...
+# Subtest: normal: in a net knot's place, held sideways, the knot's view keeps him and his ring at least SLIT_CUE.edge in from the left edge (the lead, 12-20)
+ok 31 - normal: in a net knot's place, held sideways, the knot's view keeps him and his ring at least SLIT_CUE.edge in from the left edge (the lead, 12-20)
+  ---
+  duration_ms: 18.069141
+  type: 'test'
+  ...
+# Subtest: easy: in a net knot's place, held sideways, the knot's view keeps him and his ring at least SLIT_CUE.edge in from the left edge (the lead, 12-20)
+ok 32 - easy: in a net knot's place, held sideways, the knot's view keeps him and his ring at least SLIT_CUE.edge in from the left edge (the lead, 12-20)
+  ---
+  duration_ms: 16.181827
+  type: 'test'
+  ...
+# Subtest: the lines as the page builds them: Dot's, on Tips and on Help
+ok 33 - the lines as the page builds them: Dot's, on Tips and on Help
+  ---
+  duration_ms: 0.582061
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 33
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3247.320355

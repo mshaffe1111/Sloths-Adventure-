@@ -1,0 +1,4 @@
+{"tag":"piece-off-1-spire-412x915-x1-q0","frames":642,"fps":30,"work":{"p50":21.9,"p95":26.3,"max":29},"draw":{"p50":21.7,"p95":26.1},"gapsOver50":0,"worstGap":48.2,"quality":[0],"hero":{"x":7875,"y":1200,"zoom":0.9363636363636364}}
+{"tag":"piece-off-2-spire-412x915-x1-q0","frames":633,"fps":30,"work":{"p50":18.4,"p95":21.4,"max":25.2},"draw":{"p50":18.2,"p95":21.3},"gapsOver50":0,"worstGap":35.6,"quality":[0],"hero":{"x":7807,"y":1200,"zoom":0.9363636363636364}}
+{"tag":"sheet-off-1-spire-412x915-x1-q0","frames":642,"fps":30.01,"work":{"p50":24.6,"p95":28.4,"max":34.8},"draw":{"p50":24.3,"p95":28.1},"gapsOver50":0,"worstGap":50,"quality":[0],"hero":{"x":7884,"y":1200,"zoom":0.9363636363636364}}
+{"tag":"sheet-off-2-spire-412x915-x1-q0","frames":636,"fps":30.01,"work":{"p50":20.6,"p95":23.2,"max":24.6},"draw":{"p50":20.4,"p95":22.9},"gapsOver50":0,"worstGap":34.8,"quality":[0],"hero":{"x":7829,"y":1200,"zoom":0.9363636363636364}}

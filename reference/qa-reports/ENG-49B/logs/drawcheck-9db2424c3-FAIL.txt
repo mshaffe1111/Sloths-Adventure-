@@ -1,0 +1,123 @@
+draw check: 4-96, 4-97, 4-75, 4-98, 4-76 at q0, upright and sideways, 4 spots each
+[land 18:24:44] 4-96 land 39s 4 spots, 32 counted frames, 35 sites 
+[port 18:24:50] 4-96 port 46s 4 spots, 32 counted frames, 37 sites 
+[land 18:25:20] 4-97 land 37s 4 spots, 33 counted frames, 31 sites 
+[port 18:25:34] 4-97 port 43s 4 spots, 32 counted frames, 31 sites 
+[land 18:25:57] 4-75 land 37s 4 spots, 32 counted frames, 39 sites 
+[port 18:26:18] 4-75 port 44s 4 spots, 32 counted frames, 39 sites 
+[land 18:26:34] 4-98 land 37s 4 spots, 32 counted frames, 43 sites 
+[port 18:27:00] 4-98 port 42s 4 spots, 32 counted frames, 43 sites 
+[land 18:27:10] 4-76 land 36s 4 spots, 32 counted frames, 38 sites 
+[port 18:27:41] 4-76 port 42s 4 spots, 32 counted frames, 38 sites 
+
+✓ 4-96 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.47 (limit 7.5)
+    drawImageCalls 353.00 (limit 400)
+    fillStrokeCalls 20.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 4-97 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.52 (limit 7.5)
+    drawImageCalls 245.00 (limit 400)
+    fillStrokeCalls 4.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✗ 4-75 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.95 (limit 7.5)
+    drawImageCalls 401.00 (limit 400)
+  ✗ drawImageCalls 401.00 at spot 1 (x 3763) > limit 400
+      src/game/spire/spireArt.ts:224 (shearStamp) 338.25/frame  | ctx.drawImage(img, u, v, uw, vh, 0, 0, Rr - L, h);
+      src/game/spire/spireCtx.ts:133 (drawImage) 11.75/frame  | (this.ctx.drawImage as (i: CanvasImageSource, ...r: number[]) => void)(img, ...a);
+      src/game/scenery.ts:1496 (mistDrift) 5.00/frame  | ctx.drawImage(pic, x - rx, vh * (0.55 + i * 0.07) - ry, rx * 2, ry * 2);
+      src/game/scenery.ts:2085 (drawFitted) 4.00/frame  | if (sw > 0 && sh2 > 0) ctx.drawImage(cv, sx, sy, sw, sh2, (dx + sx * r) / k, (y0 + sy * r)
+      src/game/scenery.ts:2089 (drawFitted) 4.00/frame  | if (gap > 0 && f.foot) ctx.drawImage(f.foot, 0, 0, FOOT_W, FOOT_H, px, top + dh - 1 / k, (
+    fillStrokeCalls 13.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 1.75 (limit 32)
+  note shrunkOver2_5x 1.75 at spot 0 (x 2761) (reported; fails over 32)
+      src/game/spire/spireCtx.ts:133 (drawImage) 0.44/frame  | (this.ctx.drawImage as (i: CanvasImageSource, ...r: number[]) => void)(img, ...a);
+✓ 4-98 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.16 (limit 7.5)
+    drawImageCalls 299.00 (limit 400)
+    fillStrokeCalls 11.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✗ 4-76 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.99 (limit 7.5)
+    drawImageCalls 468.00 (limit 400)
+  ✗ drawImageCalls 468.00 at spot 0 (x 2211) > limit 400
+      src/game/spire/spireArt.ts:224 (shearStamp) 400.50/frame  | ctx.drawImage(img, u, v, uw, vh, 0, 0, Rr - L, h);
+      src/game/scenery.ts:1496 (mistDrift) 5.00/frame  | ctx.drawImage(pic, x - rx, vh * (0.55 + i * 0.07) - ry, rx * 2, ry * 2);
+      src/game/scenery.ts:2085 (drawFitted) 4.00/frame  | if (sw > 0 && sh2 > 0) ctx.drawImage(cv, sx, sy, sw, sh2, (dx + sx * r) / k, (y0 + sy * r)
+      src/game/scenery.ts:2089 (drawFitted) 4.00/frame  | if (gap > 0 && f.foot) ctx.drawImage(f.foot, 0, 0, FOOT_W, FOOT_H, px, top + dh - 1 / k, (
+      src/game/spire/spireCtx.ts:133 (drawImage) 1.75/frame  | (this.ctx.drawImage as (i: CanvasImageSource, ...r: number[]) => void)(img, ...a);
+    fillStrokeCalls 11.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 4-96 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 3.92 (limit 7.5)
+    drawImageCalls 221.00 (limit 400)
+    fillStrokeCalls 17.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 4-97 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 3.92 (limit 7.5)
+    drawImageCalls 128.00 (limit 400)
+    fillStrokeCalls 2.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 4-75 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.17 (limit 7.5)
+    drawImageCalls 313.00 (limit 400)
+    fillStrokeCalls 11.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 4-98 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.75 (limit 7.5)
+    drawImageCalls 258.00 (limit 400)
+    fillStrokeCalls 11.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 4-76 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.19 (limit 7.5)
+    drawImageCalls 311.00 (limit 400)
+    fillStrokeCalls 9.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.13 (limit 32)
+  note shrunkOver2_5x 0.13 at spot 3 (x 2581) (reported; fails over 32)
+      src/game/spire/spireCtx.ts:133 (drawImage) 0.03/frame  | (this.ctx.drawImage as (i: CanvasImageSource, ...r: number[]) => void)(img, ...a);
+
+played 10 of 10 asked (scenario x orientation)
+
+FAIL: 2 breach(es) (240 s; raw results in /tmp/drawcheck-mb4gl8)
+EXIT 1

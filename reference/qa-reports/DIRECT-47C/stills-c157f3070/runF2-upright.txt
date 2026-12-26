@@ -1,0 +1,19 @@
+  SHOT F2-45526-up-the-climb-later {"x":45526,"y":5979,"g":129.5,"bub":""}
+  SHOT shrine after the shrine
+  SHOT sail after the shrine
+  SHOT into-white after the shrine
+  SHOT clear after the shrine
+{"stage":"4-7","bot":"adult","setting":"normal","orient":"upright","wall":172,"end":"shrine","g":146.7,"x":49354,"exitX":49390,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[29,29],"endText":"STAGE CLEARED! Stage 4-7 · Off the Edge Normal NEW MEDALS Flawless! Every flower gathered, not a scratch. TIME 2:27 SCORE 14,650 BEST New! PETALS 66/66 HITS TAK","missedShots":[]}
+  SAID 3.3s x614: DotFlick up to hop up or over.Skip tips
+  SAID 7.2s x2115: DotOn wet moss you slide. You can still jump!Tap here when you've read it. I'll wait!
+  SAID 31.7s x13071: DotJump at the edge for the high road!
+  SAID 52s x20045: DotA shadow means a rock. Jump it!
+  SAID 56.6s x22103: Dot+1A shadow means a rock. Jump it!
+  SAID 58.3s x22572: DotA flag! Fall, and you start again here.
+  SAID 63.6s x24759: Dot+1A flag! Fall, and you start again here.
+  SAID 66.4s x25542: DotWarm air off the falls! Open your leaf and ride it up.
+  SAID 66.9s x25690: Dot+1Warm air off the falls! Open your leaf and ride it up.
+  SAID 79.6s x31576: DotSlide your thumb up to climb.
+  SAID 80.2s x31576: Dot+1Slide your thumb up to climb.
+  SAID 94.5s x34526: Dot turns her bare patch away so it won't show. It shows.
+  SAID 143.3s x48726: DotReach the shrine to finish the stage.

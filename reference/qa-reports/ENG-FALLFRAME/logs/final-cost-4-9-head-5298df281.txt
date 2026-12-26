@@ -1,0 +1,15 @@
+draw check: 4-9 at q0, upright and sideways, 4 spots each
+[land 01:37:20] uncut spots: 4-9 land spot 0 (x 1100): cut vs uncut 348 channel values differ (largest 1), 10 draws put back; control 0
+[port 01:37:22] uncut spots: 4-9 port spot 0 (x 1100): cut vs uncut 0 channel values differ (largest 0), 13 draws put back; control 0
+[land 01:37:26] uncut spots: 4-9 land spot 1 (x 7500): cut vs uncut 0 channel values differ (largest 0), 10 draws put back; control 0
+[land 01:37:29] 4-9 land 33s 2 spots, 16 counted frames, 41 sites 
+[port 01:37:30] uncut spots: 4-9 port spot 1 (x 7500): cut vs uncut 0 channel values differ (largest 0), 16 draws put back; control 0
+[port 01:37:37] 4-9 port 42s 2 spots, 16 counted frames, 41 sites 
+
+✓ 4-9 port
+✓ 4-9 land
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (60 s; raw results in /tmp/drawcheck-YaEsdP)
+EXIT 0

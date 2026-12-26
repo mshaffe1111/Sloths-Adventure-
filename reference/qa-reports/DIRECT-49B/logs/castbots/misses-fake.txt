@@ -1,0 +1,18 @@
+kid normal s15 x 28491 (ring 5's stretch, its zone's vine 741 px behind): other: backed out by the climb at x 27750 3 times
+kid normal s17 x 9337 (ring 2's stretch, its zone's vine 1237 px behind): other: backed out by the climb at x 8100 3 times
+kid normal s23 x 5454 (ring 1's stretch, its zone's vine 334 px behind): other: backed out by the climb at x 5120 3 times
+kid normal s39 x 9330 (ring 2's stretch, its zone's vine 1230 px behind): other: backed out by the climb at x 8100 3 times
+child normal s15 x 6132 (ring 1's stretch, its zone's vine 1012 px behind): other: backed out by the climb at x 5120 8 times
+kid normal s8 x 28491 (ring 5's stretch, its zone's vine 741 px behind): other: backed out by the climb at x 27750 3 times
+kid normal s10 x 5454 (ring 1's stretch, its zone's vine 334 px behind): other: backed out by the climb at x 5120 3 times
+kid normal s18 x 5454 (ring 1's stretch, its zone's vine 334 px behind): other: backed out by the climb at x 5120 3 times
+kid normal s18 x 9551 (ring 2's stretch, its zone's vine 1451 px behind): other: backed out by the climb at x 8100 3 times
+kid normal s22 x 7958 (ring 2's stretch, its zone's vine 1058 px behind): other: backed out by the climb at x 6900 3 times
+kid normal s22 x 9551 (ring 2's stretch, its zone's vine 1451 px behind): other: backed out by the climb at x 8100 3 times
+kid normal s22 x 28491 (ring 5's stretch, its zone's vine 741 px behind): other: backed out by the climb at x 27750 3 times
+kid normal s26 x 5454 (ring 1's stretch, its zone's vine 334 px behind): other: backed out by the climb at x 5120 3 times
+kid normal s26 x 6196 (ring 1's stretch, its zone's vine 1076 px behind): other: backed out by the climb at x 5120 3 times
+kid normal s32 x 5454 (ring 1's stretch, its zone's vine 334 px behind): other: backed out by the climb at x 5120 3 times
+kid normal s36 x 5454 (ring 1's stretch, its zone's vine 334 px behind): other: backed out by the climb at x 5120 3 times
+kid normal s38 x 5454 (ring 1's stretch, its zone's vine 334 px behind): other: backed out by the climb at x 5120 3 times
+MISSES {"other":17}

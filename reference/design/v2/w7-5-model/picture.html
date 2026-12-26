@@ -1,0 +1,45 @@
+<html><body style="margin:0;background:#e9e6df;font-family:Helvetica,Arial,sans-serif;color:#26231f"><svg id=s width=1180 height=940 viewBox="0 0 1180 940"></svg><script>
+const NS='http://www.w3.org/2000/svg',S=document.getElementById('s');let O='';const a=(q)=>O+=q;
+const T=(x,y,t,o={})=>a(`<text x="${x}" y="${y}" font-size="${o.s||15}" font-weight="${o.b?700:400}" text-anchor="${o.a||'start'}" fill="${o.c||'#26231f'}">${t}</text>`);
+const R=(x,y,w,h,f,o='')=>a(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`);
+const px=60,py=62,k=390/560,HX=(x)=>px+x*k,base=py+742,HY=(u)=>base-u*k; // u: px over the lowest floor
+T(px,34,'The hard hall, held upright: 390 by 844, all of it in view from the flag',{s:20,b:1});
+R(px,py,390,844,'#cfcac0','rx="26"');a(`<clipPath id=c><rect x="${px}" y="${py}" width="390" height="844" rx="26"/></clipPath><g clip-path="url(#c)">`);
+R(px,py,390,120,'#bdb7ab');T(px+14,py+30,'hearts, menu, as ever',{s:12,c:'#6b655b'});
+R(px,HY(760),390,760*k,'#ddd8cd');
+// stripes of noon light, one every 110 px: a sentry walks one a second
+for(let i=0;i<6;i++){const x=HX(5+i*110);a(`<polygon points="${x+18},${HY(760)} ${x+40},${HY(760)} ${x+22},${HY(0)} ${x},${HY(0)}" fill="#f6eecb" opacity=".85"/>`);}
+for(let f=0;f<4;f++){R(px,HY(f*200),390,f?12:28,'#8d877b');}
+const face=(f,x,open)=>{const w=90*k;R(HX(x)-w/2,HY(f*200)-1,w,open?34:20,open?'#4d483f':'#6f695e','rx="3"');if(!open)a(`<path d="M${HX(x)-16} ${HY(f*200)+7}h9M${HX(x)+7} ${HY(f*200)+7}h9M${HX(x)-7} ${HY(f*200)+14}h14" stroke="#fff" stroke-width="2.4"/>`);};
+for(const [f,x] of [[0,40],[0,400],[1,160],[1,400],[2,160],[2,400]]){const X=HX(x),y0=HY(f*200),y1=HY(f*200+200);a(`<path d="M${X-9} ${y0}V${y1-14}M${X+9} ${y0}V${y1-14}" stroke="#5d5950" stroke-width="3"/>`);for(let y=y0-8;y>y1-8;y-=13)a(`<path d="M${X-9} ${y}h18" stroke="#5d5950" stroke-width="2.4"/>`);}
+face(1,280,true);face(3,280,false);
+const sentry=(x,u,o={})=>{const X=HX(x),y=HY(u),c=o.c||'#57616b';if(o.sunk){a(`<rect x="${X-20}" y="${y-5}" width="40" height="5" rx="2" fill="${c}"/><rect x="${X-12}" y="${y-26}" width="24" height="22" fill="${c}"/>`);return;}R(X-13,y-50,26,50,c,'rx="4"');R(X-9,y-63,18,14,'#7b858f','rx="3"');const l=o.lift?16:0;R(X-17,y-66-l,34,5,c,'rx="2"');R(X-10,y-86-l,20,21,c);if(o.lift)a(`<path d="M${X+12} ${y-44}L${X+22} ${y-62}L${X+14} ${y-66-l}" stroke="${c}" stroke-width="5" fill="none"/>`);if(o.p)a(`<rect x="${X-6}" y="${y-72-l*.3}" width="12" height="9" fill="#d98a2b" transform="rotate(-12 ${X} ${y-66})"/>`);};
+sentry(286,200,{sunk:1});sentry(90,400,{lift:1,c:'#46525d'});sentry(455,600);a(`<rect x="${HX(455)+7}" y="${HY(600)-64}" width="11" height="8" fill="#d98a2b" transform="rotate(10 ${HX(455)+12} ${HY(600)-60})"/><rect x="${HX(286)+8}" y="${HY(200)-2}" width="11" height="7" fill="#d98a2b"/>`);
+R(HX(530)-9,HY(600)-15,18,14,'#d98a2b','transform="rotate(8 '+HX(530)+' '+HY(608)+')"');
+// Pokey, 76 px tall in the world
+a(`<ellipse cx="${HX(352)}" cy="${HY(200)-24}" rx="15" ry="24" fill="#9c6236"/><circle cx="${HX(352)-2}" cy="${HY(200)-42}" r="13" fill="#b47a49"/>`);
+a(`<path d="M${HX(75)} ${HY(0)}v-46" stroke="#3b6b57" stroke-width="4"/><path d="M${HX(75)} ${HY(0)-46}l26 8l-26 9z" fill="#3b6b57"/>`);
+// the frame on the wall for the four pieces
+const fx=px+145,fy=py+128;R(fx,fy,100,62,'#a59e90','rx="4"');R(fx+4,fy+4,45,26,'#d2ccbf');R(fx+51,fy+4,45,26,'#d2ccbf');R(fx+4,fy+32,45,26,'#efe9da');R(fx+18,fy+34,14,24,'#57616b');R(fx+51,fy+32,45,26,'#d2ccbf');
+a('</g>');R(px,py,390,844,'none','rx="26" stroke="#26231f" stroke-width="3"');T(px+195,py+815,'thumbs',{a:'middle',s:13,c:'#6b655b'});
+const L=(x1,y1,x2,y2)=>a(`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#26231f" stroke-width="1.4"/><circle cx="${x1}" cy="${y1}" r="3.2" fill="#26231f"/>`);
+const N=(y,x1,y1,h,t)=>{L(x1,y1,486,y-5);T(492,y,h,{b:1,s:16});t.forEach((q,i)=>T(492,y+20+i*18,q));};
+N(120,fx+100,fy+20,'The frame on the wall',['He brings the first piece with him. The others go','in one after another, always in the same order.']);
+N(222,HX(530)+8,HY(600)-8,'The one lying there',['He stands beside it. Pokey must draw him off.']);
+N(318,HX(535),HY(500),'The light is the clock',['One stripe is one second of a sentry’s walk, on Easy too.','Two stripes from the stone or more: knock.']);
+N(424,HX(90)+18,HY(400)-76,'The first one lifts his hat',['before he sets off. Every time. Pokey has what was','under it. The other two only set off.']);
+N(528,HX(300),HY(200)-14,'Up to his hat',['Six seconds. Pokey runs over it and takes the corner','that sticks out. Then the floor lifts him out.']);
+N(640,HX(75)+24,HY(0)-34,'The flag',['Nobody starts on this floor: he may look first.']);
+// the tablet
+T(492,712,'What the frame shows, one piece at a time',{b:1,s:16});
+const F=(x,n)=>{const y=726,w=150,h=112,on=(q)=>n>=q;R(x,y,w,h,'#a59e90','rx="4"');a(`<clipPath id=t${n}><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#t${n})">`);
+ const cells=[[0,0,75,56,2],[0,56,75,56,1],[75,56,75,56,3],[75,0,75,56,4]];for(const [cx,cy,cw,ch,q] of cells){a(`<clipPath id=q${n}${q}><rect x="${x+cx+1.5}" y="${y+cy+1.5}" width="${cw-3}" height="${ch-3}"/></clipPath>`);if(!on(q)){R(x+cx+1.5,y+cy+1.5,cw-3,ch-3,'#c9c3b6');continue;}
+ a(`<g clip-path="url(#q${n}${q})">`);R(x+cx,y+cy,cw,ch,'#efe9da');const c='#57616b';
+ // the tall one on the left, his arm going up to the right; the guest low on the right; ladder and hat in the last piece
+ R(x+26,y+44,24,68,c);R(x+30,y+24,17,18,'#7b858f','rx="3"');a(`<path d="M${x+48} ${y+58}L${x+90} ${y+27}" stroke="${c}" stroke-width="9"/>`);
+ R(x+80,y+22,30,5,c);R(x+86,y+5,18,18,c);
+ a(`<ellipse cx="${x+100}" cy="${y+92}" rx="10" ry="17" fill="#9c6236"/><circle cx="${x+100}" cy="${y+76}" r="9" fill="#b47a49"/>`);
+ a(`<path d="M${x+122} ${y}V${y+54}M${x+138} ${y}V${y+54}" stroke="#5d5950" stroke-width="3"/>`);for(let i=0;i<6;i++)a(`<path d="M${x+122} ${y+5+i*10}h16" stroke="#5d5950" stroke-width="2.4"/>`);
+ a('</g>');}a('</g>');T(x+w/2,y+h+18,['one','two','three','four'][n-1],{a:'middle',b:1});};
+[1,2,3,4].forEach((n,i)=>F(492+i*166,n));T(492,886,'Three of them: somebody big, his arm up over somebody small. The fourth: his hat is in his hand.');
+S.innerHTML=O;</script></body></html>

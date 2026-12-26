@@ -1,0 +1,20 @@
+  SHOT 1-top {"x":200,"y":1000,"g":0,"bub":""}
+  SHOT 2-rest-moss-line {"x":2237,"y":1120,"g":7.8,"bub":"DotOn wet moss you slide. You can still jump!Tap here when y"}
+  SHOT 4-lipB-leaf-over-catch {"x":8611,"y":2307,"g":21.6,"bub":""}
+  SHOT 4b-leaf-gap {"x":10765,"y":2651,"g":26.1,"bub":""}
+  SHOT 5-fork-roads-line {"x":14140,"y":3529,"g":34.7,"bub":"DotJump at the edge for the high road!Skip tips"}
+  SHOT 6-rest-pool-panel {"x":17090,"y":4000,"g":43.9,"bub":"DotJump at the edge for the high road!Skip tips"}
+  SHOT 6b-leaf-fork {"x":18631,"y":4289,"g":48.2,"bub":"DotJump at the edge for the high road!Skip tips"}
+  SHOT 7-rock-shadow {"x":21135,"y":5131,"g":55.1,"bub":"DotA shadow means a rock. Jump it!"}
+  SHOT 7-spray-lift {"x":26651,"y":6119,"g":68.8,"bub":"DotWarm air off the falls! Open your leaf and ride it up."}
+  SHOT 7b-climb {"x":31375,"y":6990,"g":78.9,"bub":"DotWarm air off the falls! Open your leaf and ride it up."}
+  SHOT 7c-leaf-chain {"x":33482,"y":6043,"g":105,"bub":""}
+  SHOT 8-long-one-fall {"x":37717,"y":4033,"g":126.7,"bub":""}
+  SHOT 8-pipe {"x":40525,"y":4511,"g":132,"bub":""}
+  SHOT 8b-three-rocks {"x":44539,"y":5859,"g":141.1,"bub":""}
+  SHOT shrine after the shrine
+  SHOT sail after the shrine
+  SHOT into-white after the shrine
+  SHOT clear after the shrine
+{"stage":"4-7","bot":"adult","setting":"normal","orient":"sideways","wall":188,"end":"shrine","g":172.9,"x":49358,"exitX":49390,"lost":[],"hits":0,"rescues":2,"rescueWhy":[{"t":89,"x":30253,"y":6958,"stuck":"{\"x\":30568,\"y\":7540,\"t\":89,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":153.5,"x":44858,"y":5997,"stuck":"{\"x\":45162,\"y\":6581,\"t\":153.5,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0}],"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[27,27],"endText":"STAGE CLEARED! Stage 4-7 · Off the Edge Normal NEW MEDALS Flawless! TIME 2:27 SCORE 10,344 BEST – PETALS 48/56 FOES 0 HITS 0 Meeca's trail: Soft Landing Moss at","missedShots":[]}
+EXIT 0

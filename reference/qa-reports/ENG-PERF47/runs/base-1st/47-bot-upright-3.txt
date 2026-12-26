@@ -1,0 +1,4 @@
+{"stage":"4-7","bot":"adult","setting":"normal","orient":"upright","wall":7,"end":"PB_STOP","g":5.2,"x":1655,"exitX":49390,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[29,29],"endText":"×3 1,200 +900 Dot Flick up to hop up or over. Skip tips","gaps":{"n":252,"median":17,"p95":17,"max":50,"over50":0}}
+BOTSTART {"importMs":26,"ctorMs":0,"at":8007,"preMs":442,"preAt":4274} LARGEST [11997,50,4.93,1497,1] FIRST5S_OVER50 []
+  SAID 2.7s x659: DotFlick up to hop up or over.Skip tips
+EXIT 0

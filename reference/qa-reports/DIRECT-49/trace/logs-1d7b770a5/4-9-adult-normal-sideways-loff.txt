@@ -1,0 +1,24 @@
+{"stage":"4-9","bot":"adult","setting":"normal","orient":"sideways","wall":220,"end":"shrine","g":211.2,"x":36005,"exitX":36040,"lost":[],"hits":0,"rescues":2,"rescueWhy":[{"t":163.7,"x":26991,"y":1320,"stuck":"{\"x\":26991,\"y\":1320,\"t\":155.2,\"dur\":8.5,\"what\":\"the way on is 270 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":177.9,"x":28491,"y":1316,"stuck":"{\"x\":28491,\"y\":1320,\"t\":168.8,\"dur\":9,\"what\":\"a 270 px wall ahead, in a dip 270 px deep, an open drop ahead, the way on is 270 px up\",\"step\":270,\"dip\":270,\"puzzle\":false,\"rescued\":false}","lives":0}],"taps":5,"cardTaps":5,"pageErrors":0,"consoleErrors":0,"err":"","plats":[88,88],"endText":"STAGE CLEARED! Stage 4-9 · Nothing Climbs My Cliffs Normal NEW MEDALS Not a scratch! TIME 3:31 SCORE 7,250 BEST New! PETALS 48/49 FOES 0 HITS 0 Meeca's trail: T"}
+  SAID 1.4s x683: BEAT 00-foot
+  SAID 2s x840: BEAT 01-turn-line
+  SAID 2.6s x996: DotWalk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 7.7s x2133: Dot+1Walk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 8.8s x2418: BEAT 02-ring1-frond
+  SAID 9.3s x2435: DotA fern! Stand still beside it, and it grows.Skip tips
+  SAID 43.8s x7183: BEAT 03-ring2-crumble
+  SAID 80.7s x12356: DotA door! Slide your thumb up to go through.
+  SAID 80.7s x12356: BEAT 04-door-line
+  SAID 83.1s x12884: BEAT 05-door-mouth
+  SAID 85s x13469: BEAT 06-far-face
+  SAID 89.8s x14484: BEAT 07-ring3-band
+  SAID 124.7s x19851: DotChimes! Wind's coming.
+  SAID 125.3s x20040: Dot+1Chimes! Wind's coming.
+  SAID 127.3s x20287: BEAT 08-ring4-gust
+  SAID 130s x21031: DotGusts blow on a beat. Watch the leaves.
+  SAID 151.6s x26483: BEAT 09-ring5-glide
+  SAID 196.8s x32550: BEAT 10-ring6-dead-end
+  SAID 202s x33986: BEAT 11-ring6-door
+  SAID 206.9s x35231: BEAT 12-look-down
+  SAID 210s x35802: BEAT 13-her-ledge
+  SAID 210.6s x35968: BEAT 14-her-door
+EXIT 0

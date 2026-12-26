@@ -1,0 +1,24 @@
+HEAD 7763ff0fe8831d482be8361d4364e6f593c4a388 tools/engine/sideWall.test.ts
+TAP version 13
+# Subtest: a side-on wall painted as bank soil is caught: 2-6 GREEN as built, RED with a 24 x 94 face, GREEN at 60 wide
+ok 1 - a side-on wall painted as bank soil is caught: 2-6 GREEN as built, RED with a 24 x 94 face, GREEN at 60 wide
+  ---
+  duration_ms: 1112.991632
+  type: 'test'
+  ...
+# Subtest: 1-6's posts and 8-1's sliver: RED without the narrow-bank drawer, GREEN with it; the post's shaft meets the collider and the sliver is part of one painted bank
+ok 2 - 1-6's posts and 8-1's sliver: RED without the narrow-bank drawer, GREEN with it; the post's shaft meets the collider and the sliver is part of one painted bank
+  ---
+  duration_ms: 5888.396758
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7532.832096
+EXIT 0

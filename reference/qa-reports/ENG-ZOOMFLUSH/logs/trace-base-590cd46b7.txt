@@ -1,0 +1,33 @@
+ENG-ZOOMFLUSH trace of base 590cd46b7, 4-9 sideways 915x412 at x 35200, the run's one slow frame: render 105 ms at zoom 0.599 (trace started after he was put there; zf.mjs TRACE=)
+TASK 255873653 107.73
+       0.0   107.7 CrRendererMain       RunTask {}
+       0.0   107.7 CrRendererMain       ThreadControllerImpl::RunTask {"src_file": "cc/trees/proxy_impl.cc", "src_func": "ScheduledActionSendBeginMainFrame", "src_line": 854}
+       0.0   107.7 CrRendererMain       ProxyMain::BeginMainFrame {"begin_frame_id": 1150, "main_frame_pipeline": {"main_frame_id": 1982688251506029745, "step": "BEGIN_MAIN_FRAME"}}
+       0.0   105.7 CrRendererMain       WebFrameWidgetImpl::BeginMainFrame {"frameTime": 255873098}
+       0.0   105.7 CrRendererMain       Blink.Animate.UpdateTime {"preFCP": false}
+       0.0   105.7 CrRendererMain       PageAnimator::serviceScriptedAnimations {}
+       0.1   105.7 CrRendererMain       FrameRequestCallbackCollection::ExecuteFrameCallbacks {}
+       0.3   105.4 CrRendererMain       FireAnimationFrame {"data": {"frame": "F39738667FCD79E078BB4DC71EB48BF3", "id": 1614}}
+       0.3   105.4 CrRendererMain       AsyncTask Run {}
+       0.3   105.4 CrRendererMain       FunctionCall {"data": {"columnNumber": 15, "frame": "F39738667FCD79E078BB4DC71EB48BF3", "functionName": "GameEngine.loop", "isolate": "14536775998788802951", "line
+      18.8    86.6 CrRendererMain       SoftwareImageDecodeCache::GetDecodedImageForDrawInternal {"key": "frame_key[content_id: 299,frame_index: 0]\ntype[Original]\nis_nearest_neightbor[0]\nsrc_rect[0,0 214x210]\ntarget_size[1712x2310]\ntarget_col
+      18.8    86.6 CrRendererMain       SoftwareImageDecodeCache::DecodeImageIfNecessary {"key": "frame_key[content_id: 299,frame_index: 0]\ntype[Original]\nis_nearest_neightbor[0]\nsrc_rect[0,0 214x210]\ntarget_size[1712x2310]\ntarget_col
+      20.7    84.7 CrRendererMain       SoftwareImageDecodeCacheUtils::DoDecodeImage - decode {}
+      20.7    84.7 CrRendererMain       DecodingImageGenerator::getPixels {"client_id": 3, "frame index": 0}
+      20.7    84.7 CrRendererMain       Decode LazyPixelRef {"LazyPixelRef": 1549}
+      20.7    84.7 CrRendererMain       ImageFrameGenerator::decodeAndScale {"generator": "0x18cc13cc72c0"}
+      20.8    84.6 CrRendererMain       ImageFrameGenerator::decode {}
+      20.8    84.6 CrRendererMain       ImageDecoder::DecodeFrameBufferAtIndex {}
+      20.8    84.6 CrRendererMain       Decode Image {"imageType": "webp"}
+TASK 255873657 107.676
+Traceback (most recent call last):
+  File "/home/user/Sloths-Adventure-/reference/qa-reports/ENG-ZOOMFLUSH/tools/longtask.py", line 15, in <module>
+    for e in sorted(inside,key=lambda e:e['ts']): print('  %8.1f %7.1f %-20s %s %s'%((e['ts']-t0)/1000,e['dur']/1000,names.get((e['pid'],e['tid']),e['tid'])[:20],e['name'],json.dumps(e.get('args',{}))[:150]))
+                                                  ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+--- the same, traced from before the stage opens (TRACE_EARLY=1): every decode of idle-yawn.webp (1712x2310) — once at stage ready (src_rect 4x4: stageReady.ts warm), again at the yawn
+    8172 ms   87.1 ms CrRendererMain               SoftwareImageDecodeCache::GetDecodedImageForDrawInternal frame_key[content_id: 333,frame_index: 0] | type[Original] | is_nearest_neightbor[0] | src_rect[0,0 4x4] | target_size[1712x2310] | target_color_params[color_space: {primaries:BT709, transfer:SRGB, ma
+   19170 ms   96.9 ms CrRendererMain               SoftwareImageDecodeCache::GetDecodedImageForDrawInternal frame_key[content_id: 333,frame_index: 0] | type[Original] | is_nearest_neightbor[0] | src_rect[0,0 214x210] | target_size[1712x2310] | target_color_params[color_space: {primaries:BT709, transfer:SRGB
+--- 1-1, the same early trace: decoded once at stage ready, never again (its first draw in play at 3849 ms cost nothing)
+    9108 ms   91.7 ms CrRendererMain               SoftwareImageDecodeCache::GetDecodedImageForDrawInternal frame_key[content_id: 348,frame_index: 0] | type[Original] | is_nearest_neightbor[0] | src_rect[0,0 4x4] | target_size[1712x2310] | target_color_params[color_space: {primaries:BT709, transfer:SRGB, ma

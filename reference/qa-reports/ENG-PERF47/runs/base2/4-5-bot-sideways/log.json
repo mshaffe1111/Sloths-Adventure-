@@ -1,0 +1,243 @@
+{
+ "log": [
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "x": 200,
+   "y": 4200,
+   "g": 0.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": false,
+   "frames": 0,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "bub": "",
+   "exitX": 17270,
+   "panel": null
+  },
+  {
+   "x": 200,
+   "y": 4200,
+   "g": 1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": false,
+   "frames": 0,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "bub": "",
+   "exitX": 17270,
+   "panel": null
+  },
+  {
+   "x": 200,
+   "y": 4200,
+   "g": 1.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": false,
+   "frames": 0,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "bub": "",
+   "exitX": 17270,
+   "panel": null
+  },
+  {
+   "x": 273,
+   "y": 4200,
+   "g": 2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 9,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    20,
+    20
+   ],
+   "bub": "",
+   "exitX": 17270,
+   "panel": null
+  },
+  {
+   "x": 411,
+   "y": 4200,
+   "g": 2.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 24,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    20,
+    20
+   ],
+   "bub": "",
+   "exitX": 17270,
+   "panel": null
+  },
+  {
+   "x": 549,
+   "y": 4200,
+   "g": 3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 39,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    20,
+    20
+   ],
+   "bub": "DotRun through petals to pick them up.Tap here when you've read it. I'll wait!",
+   "exitX": 17270,
+   "panel": null
+  },
+  {
+   "x": 687,
+   "y": 4200,
+   "g": 3.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 54,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    20,
+    20
+   ],
+   "bub": "",
+   "exitX": 17270,
+   "panel": null
+  },
+  {
+   "x": 835,
+   "y": 4200,
+   "g": 4.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 70,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    20,
+    20
+   ],
+   "bub": "DotA net! Climb it any way: up, down or across.Skip tips",
+   "exitX": 17270,
+   "panel": null
+  },
+  {
+   "x": 973,
+   "y": 4200,
+   "g": 4.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 85,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    20,
+    20
+   ],
+   "bub": "DotA net! Climb it any way: up, down or across.Skip tips",
+   "exitX": 17270,
+   "panel": null
+  },
+  {
+   "x": 1111,
+   "y": 4200,
+   "g": 5.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 100,
+   "done": "PB_STOP",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    20,
+    20
+   ],
+   "bub": "DotA net! Climb it any way: up, down or across.Skip tips",
+   "exitX": 17270,
+   "panel": null
+  }
+ ],
+ "said": [
+  "3s x549: DotRun through petals to pick them up.Tap here when you've read it. I'll wait!",
+  "4.1s x835: DotA net! Climb it any way: up, down or across.Skip tips"
+ ],
+ "errs": [],
+ "cerrs": [],
+ "det": {
+  "lives": [],
+  "hits": [],
+  "respawns": 0,
+  "beads": {
+   "fetch": 0,
+   "refetch": 0,
+   "set": 0,
+   "toss": 0,
+   "throw": 0,
+   "cradle": 0
+  },
+  "t0": 1.7333333333333354,
+  "text": "×3\n300\nDot\n\nA net! Climb it any way: up, down or across.\n\nSkip tips"
+ }
+}

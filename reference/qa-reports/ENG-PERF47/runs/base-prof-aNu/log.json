@@ -1,0 +1,282 @@
+{
+ "log": [
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "x": 200,
+   "y": 1000,
+   "g": 0.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": false,
+   "frames": 0,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "bub": "",
+   "exitX": 49390,
+   "panel": null
+  },
+  {
+   "x": 200,
+   "y": 1000,
+   "g": 0.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 0,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    29,
+    29
+   ],
+   "bub": "",
+   "exitX": 49390,
+   "panel": null
+  },
+  {
+   "x": 374,
+   "y": 1000,
+   "g": 1.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 20,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    29,
+    29
+   ],
+   "bub": "",
+   "exitX": 49390,
+   "panel": null
+  },
+  {
+   "x": 512,
+   "y": 1000,
+   "g": 1.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 35,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    29,
+    29
+   ],
+   "bub": "",
+   "exitX": 49390,
+   "panel": null
+  },
+  {
+   "x": 659,
+   "y": 1000,
+   "g": 2.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 51,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    29,
+    29
+   ],
+   "bub": "",
+   "exitX": 49390,
+   "panel": null
+  },
+  {
+   "x": 799,
+   "y": 936,
+   "g": 3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 66,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    29,
+    29
+   ],
+   "bub": "DotFlick up to hop up or over.Skip tips",
+   "exitX": 49390,
+   "panel": null
+  },
+  {
+   "x": 950,
+   "y": 1019,
+   "g": 3.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 82,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    29,
+    29
+   ],
+   "bub": "DotFlick up to hop up or over.Skip tips",
+   "exitX": 49390,
+   "panel": null
+  },
+  {
+   "x": 1151,
+   "y": 1044,
+   "g": 4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 97,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    29,
+    29
+   ],
+   "bub": "DotFlick up to hop up or over.Skip tips",
+   "exitX": 49390,
+   "panel": null
+  },
+  {
+   "x": 1397,
+   "y": 1075,
+   "g": 4.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 113,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    29,
+    29
+   ],
+   "bub": "DotFlick up to hop up or over.Skip tips",
+   "exitX": 49390,
+   "panel": null
+  },
+  {
+   "x": 1655,
+   "y": 1108,
+   "g": 5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 128,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    29,
+    29
+   ],
+   "bub": "DotFlick up to hop up or over.Skip tips",
+   "exitX": 49390,
+   "panel": null
+  },
+  {
+   "x": 1912,
+   "y": 1120,
+   "g": 5.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 143,
+   "done": "PB_STOP",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    29,
+    29
+   ],
+   "bub": "DotFlick up to hop up or over.Skip tips",
+   "exitX": 49390,
+   "panel": null
+  }
+ ],
+ "said": [
+  "3s x799: DotFlick up to hop up or over.Skip tips"
+ ],
+ "errs": [],
+ "cerrs": [],
+ "det": {
+  "lives": [],
+  "hits": [],
+  "respawns": 0,
+  "beads": {
+   "fetch": 0,
+   "refetch": 0,
+   "set": 0,
+   "toss": 0,
+   "throw": 0,
+   "cradle": 0
+  },
+  "t0": 0.7666666666666666,
+  "text": "×3\n1,200\n+900\nDot\n\nFlick up to hop up or over.\n\nSkip tips"
+ }
+}

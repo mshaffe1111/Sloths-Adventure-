@@ -1,0 +1,21 @@
+== 4-1 915x412 rep 1 head
+SPIREPROF 4-1-915x412-x1-q0 frames=422 fps=20.05 work p50=31.4 p95=51.9 max=66.1 draw p95=50.9 gaps>50=150 worstGap=167.4 quality=0 hero={"x":541,"y":6320,"zoom":0.762962962962963}
+== 4-1 915x412 rep 1 base
+SPIREPROF 4-1-915x412-x1-q0 frames=390 fps=18.53 work p50=32.9 p95=51.8 max=67.3 draw p95=51.8 gaps>50=229 worstGap=167.6 quality=0 hero={"x":541,"y":6320,"zoom":0.762962962962963}
+== 4-1 915x412 rep 2 head
+SPIREPROF 4-1-915x412-x1-q0 frames=442 fps=21.17 work p50=31.1 p95=45.1 max=52.7 draw p95=44.5 gaps>50=137 worstGap=145.1 quality=0 hero={"x":541,"y":6239,"zoom":0.762962962962963}
+== 4-1 915x412 rep 2 base
+SPIREPROF 4-1-915x412-x1-q0 frames=458 fps=21.89 work p50=29.8 p95=42.7 max=58.8 draw p95=42.7 gaps>50=119 worstGap=131.1 quality=0 hero={"x":541,"y":6304,"zoom":0.762962962962963}
+== 4-1 915x412 rep 3 head
+SPIREPROF 4-1-915x412-x1-q0 frames=430 fps=20.43 work p50=31.4 p95=46.5 max=59.3 draw p95=46.3 gaps>50=163 worstGap=183.2 quality=0 hero={"x":541,"y":6320,"zoom":0.762962962962963}
+== 4-1 915x412 rep 3 base
+SPIREPROF 4-1-915x412-x1-q0 frames=408 fps=19.46 work p50=32 p95=52.6 max=78.3 draw p95=52.6 gaps>50=178 worstGap=185.1 quality=0 hero={"x":541,"y":6320,"zoom":0.762962962962963}
+== 4-1 915x412 rep 4 head
+SPIREPROF 4-1-915x412-x1-q0 frames=365 fps=18.15 work p50=35.3 p95=52.4 max=67.7 draw p95=51.9 gaps>50=211 worstGap=145.2 quality=0 hero={"x":541,"y":6320,"zoom":0.762962962962963}
+== 4-1 915x412 rep 4 base
+SPIREPROF 4-1-915x412-x1-q0 frames=396 fps=18.68 work p50=33.3 p95=48.2 max=63.6 draw p95=47.7 gaps>50=199 worstGap=224.4 quality=0 hero={"x":541,"y":6320,"zoom":0.762962962962963}
+== 4-1 915x412 rep 5 head
+SPIREPROF 4-1-915x412-x1-q0 frames=390 fps=18.39 work p50=34.6 p95=53.3 max=62.2 draw p95=53.1 gaps>50=229 worstGap=123.2 quality=0 hero={"x":541,"y":6320,"zoom":0.762962962962963}
+== 4-1 915x412 rep 5 base
+SPIREPROF 4-1-915x412-x1-q0 frames=390 fps=18.59 work p50=34.5 p95=52.9 max=72.6 draw p95=52.1 gaps>50=186 worstGap=161.6 quality=0 hero={"x":541,"y":6320,"zoom":0.762962962962963}
+EXIT 0

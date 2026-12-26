@@ -1,0 +1,24 @@
+ENG-W5A drawcheck on the toys 5-81,5-82 (DRAWCHECK_SCENARIOS), head 4d1af76ad, clean worktree
+draw check: 5-81, 5-82 at q0, upright and sideways, 4 spots each
+[port 20:14:47] 5-81 port 84s 4 spots, 34 counted frames, 76 sites 
+[land 20:14:51] 5-81 land 83s 4 spots, 32 counted frames, 78 sites 
+[port 20:16:20] 5-82 port 93s 4 spots, 32 counted frames, 73 sites 
+[land 20:16:21] 5-82 land 90s 4 spots, 33 counted frames, 84 sites 
+
+✓ 5-81 port
+✓ 5-82 port
+  note shrunkOver2_5x 1.00 at spot 0 (x 550) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 0.75/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+✓ 5-81 land
+  note shrunkOver2_5x 4.00 at spot 1 (x 1425) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 2.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 5-82 land
+  note shrunkOver2_5x 4.00 at spot 3 (x 3300) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.52/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.21/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+
+played 4 of 4 asked (scenario x orientation)
+
+PASS (231 s; raw results in /tmp/drawcheck-cC4jg4)
+EXIT 0

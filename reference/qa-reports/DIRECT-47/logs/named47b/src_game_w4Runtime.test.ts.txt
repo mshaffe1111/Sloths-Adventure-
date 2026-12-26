@@ -1,0 +1,148 @@
+TAP version 13
+# Subtest: rocks (4-1): standing where one lands, the falling rock hurts him once a fall; a step aside, never
+ok 1 - rocks (4-1): standing where one lands, the falling rock hurts him once a fall; a step aside, never
+  ---
+  duration_ms: 229.091624
+  type: 'test'
+  ...
+# Subtest: the frond (its toy): standing still on its spot unrolls the bridge; leaving half way just stops it, and the rest finishes it
+ok 2 - the frond (its toy): standing still on its spot unrolls the bridge; leaving half way just stops it, and the rest finishes it
+  ---
+  duration_ms: 23.026807
+  type: 'test'
+  ...
+# Subtest: a plugged fall: sliding the boulder into its channel dries the fall, and its pool drains so the log sinks
+ok 3 - a plugged fall: sliding the boulder into its channel dries the fall, and its pool drains so the log sinks
+  ---
+  duration_ms: 26.368464
+  type: 'test'
+  ...
+# Subtest: pouring water: it pushes him down in the air and folds the leaf; out of it, the leaf opens
+ok 4 - pouring water: it pushes him down in the air and folds the leaf; out of it, the leaf opens
+  ---
+  duration_ms: 11.653206
+  type: 'test'
+  ...
+# Subtest: a surging fall pours and goes quiet on its own beat, in the running game
+ok 5 - a surging fall pours and goes quiet on its own beat, in the running game
+  ---
+  duration_ms: 73.777896
+  type: 'test'
+  ...
+# Subtest: Dot's knot: standing still under it, she flies up and picks it, and the vine drops; passing by does not
+ok 6 - Dot's knot: standing still under it, she flies up and picks it, and the vine drops; passing by does not
+  ---
+  duration_ms: 1596.100536
+  type: 'test'
+  ...
+# Subtest: the thief: it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his
+ok 7 - the thief: it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his
+  ---
+  duration_ms: 9.618417
+  type: 'test'
+  ...
+# Subtest: a lookout (toy 4-56): seen in the open it stares, then screeches and calls her; behind a curtain of water it sees nothing
+ok 8 - a lookout (toy 4-56): seen in the open it stares, then screeches and calls her; behind a curtain of water it sees nothing
+  ---
+  duration_ms: 11.506048
+  type: 'test'
+  ...
+# Subtest: a guard (4-8): on its feet it will not let him by; once a gust knocks it over he walks past
+ok 9 - a guard (4-8): on its feet it will not let him by; once a gust knocks it over he walks past
+  ---
+  duration_ms: 862.555885
+  type: 'test'
+  ...
+# Subtest: warm air (4-7): the open leaf rises in it; without the leaf he falls; far below the last ledge he is lost in the mist
+not ok 10 - warm air (4-7): the open leaf rises in it; without the leaf he falls; far below the last ledge he is lost in the mist
+  ---
+  duration_ms: 36.549594
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/w4Runtime.test.ts:284:1'
+  failureType: 'testCodeFailure'
+  error: 'a fall into the mist'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/w4Runtime.test.ts:306:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a freed chick (4-8): two blows tear the netting; once its parent arrives, its wings blow him along the stretch ahead
+ok 11 - a freed chick (4-8): two blows tear the netting; once its parent arrives, its wings blow him along the stretch ahead
+  ---
+  duration_ms: 589.803102
+  type: 'test'
+  ...
+# Subtest: the chimes (4-2): they ring while the gust warns and Dot says what they mean; the gust then pushes him in the air
+ok 12 - the chimes (4-2): they ring while the gust warns and Dot says what they mean; the gust then pushes him in the air
+  ---
+  duration_ms: 3.170914
+  type: 'test'
+  ...
+# Subtest: Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+not ok 13 - Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+  ---
+  duration_ms: 873.464518
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/w4Runtime.test.ts:395:1'
+  failureType: 'testCodeFailure'
+  error: '4-7: nothing Tips shows says "warm air" before the first of warm air at (26690, 6390)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/w4Runtime.test.ts:529:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the flags (World 4): a flag further on replaces the last one, an earlier one never does, and each puts him back on his feet
+not ok 14 - the flags (World 4): a flag further on replaces the last one, an earlier one never does, and each puts him back on his feet
+  ---
+  duration_ms: 532.259378
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/w4Runtime.test.ts:534:1'
+  failureType: 'testCodeFailure'
+  error: '4-7: the flag at (4450, 1558) does not hold him (at 4728, 1633)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/w4Runtime.test.ts:560:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: walking along the floor under a boulder never moves it, and it is no wall down there
+ok 15 - walking along the floor under a boulder never moves it, and it is no wall down there
+  ---
+  duration_ms: 569.011304
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 12
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7929.445295

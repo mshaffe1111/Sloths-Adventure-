@@ -6,6 +6,7 @@ import './headlessDom.ts';
 import { MODES, travelSpan } from './stageModes.ts';
 import { HelpLadder } from './helpLadder.ts';
 import { RealPlay } from './realPlay.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { stageSpec } from './stagePlan.ts';
 import { STAGE_TABLE } from './gen2/worlds/stageTable.ts';
@@ -72,18 +73,22 @@ test('up and down: height decides, the walls are the level (down keeps the shrin
   for (const t of Object.keys(MODES) as Travel[]) assert.equal(MODES[t].travel, t);
 });
 
-test('the data: 4-7 reads down, every climb reads up, the rest name nothing (right); and the data agrees with what the builders lay', () => {
+test('the data: a stage laid down reads down, every climb reads up, the rest name nothing (right); and the data agrees with what the builders lay', () => {
+  // (the old 4-7 (the leaf down the cliff, w4LongDrop) was the one stage read down by id; 4-7 is a direct moss level since DIRECT-47 (12-19)
+  //  and reads right: the way down is found by property, the stage table's rows laid down)
   // (and a LISTED stage-table stage whose plan lays it DOWN reads down: read from the table and the plan, never an id (the lead's ruling
   //  12-03, READY-31-a: 3-1 is laid down on purpose, stageTable.ts '3-1', stagePlan.ts travel 'down'))
   const downRows = Object.keys(STAGE_TABLE).filter((id) => { const [w, m] = id.split('-').map(Number); return stageSpec(w, m)?.travel === 'down'; });
+  // (and a DIRECT level goes the way its plan says, up, down or not at all, whatever its goal: read from the plan, never an id. 7-1 up, 7-4 down, 7-9 stays, 12-24)
+  const planned = new Map(Object.keys(DIRECT_LEVELS).flatMap((id) => { const [w, m] = id.split('-').map(Number), go = stageSpec(w, m)?.travel; return go ? [[id, go] as const] : []; }));
   for (const c of generateAllLevels()) {
-    const want = c.id === '4-7' || downRows.includes(c.id) ? 'down' : c.objectiveType === 'ascent' ? 'up' : undefined;
+    const want = downRows.includes(c.id) ? 'down' : planned.get(c.id) ?? (c.objectiveType === 'ascent' ? 'up' : undefined);
     assert.equal(c.travel, want, c.id);
   }
-  const drop = new RealPlay('4-7', 1);
-  assert.equal(drop.e.mode, MODES.down);
-  assert.equal(!!drop.e.proto?.w4?.descent, true, "4-7's builder still lays a way down");
+  if (!downRows.length) throw new Error('no stage is laid down: the down mode has nothing to read');
   for (const id of downRows) assert.equal(new RealPlay(id, 1).e.mode, MODES.down, `${id}: its builder lays it in the down mode`);
+  for (const [id, go] of planned) assert.equal(new RealPlay(id, 1).e.mode, MODES[go], `${id}: the game plays it in the ${go} mode`);
+  for (const go of ['up', 'down', 'stay'] as const) assert.ok([...planned.values()].includes(go), `a direct level that goes ${go} is asked`);
   assert.equal(new RealPlay('1-1', 1).e.mode, MODES.right);
 });
 
@@ -107,8 +112,11 @@ test('right in the engine (1-1): the wall just past the shrine, a later flag rep
   assert.equal(r.p.x, st.exitTotemX + SHRINE_STOP);
 });
 
-test('down in the engine (4-7): a lower flag is further on wherever it stands, the bar counts the lowest ledge stood on', () => {
-  const { r, bar } = play('4-7');
+test('down in the engine (the first shipped stage laid down): a lower flag is further on wherever it stands, the bar counts the lowest ledge stood on', () => {
+  // (it was the old 4-7 by id; found by property since DIRECT-47: the first stage whose data travels down)
+  const down = generateAllLevels().find((c) => !c.secret && c.travel === 'down');
+  if (!down) throw new Error('no shipped stage travels down');
+  const { r, bar } = play(down.id);
   const st = r.stage, byY = [...st.checkpoints!].sort((a, b) => a.y - b.y);
   r.stand(byY[2].x, byY[2].y); r.frame();
   assert.deepEqual(r.e.checkpoint, { x: byY[2].x, y: byY[2].y });

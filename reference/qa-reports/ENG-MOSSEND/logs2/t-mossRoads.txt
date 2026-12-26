@@ -1,0 +1,53 @@
+TAP version 13
+# Subtest: normal: the toy lays with its lip, and the level check reaches the high ledge's petals and the shrine
+ok 1 - normal: the toy lays with its lip, and the level check reaches the high ledge's petals and the shrine
+  ---
+  duration_ms: 108.750966
+  type: 'test'
+  ...
+# Subtest: normal: nothing pressed takes the low road (down on the slope, on to the floor); Jump at the lip takes the high road (the ledge)
+ok 2 - normal: nothing pressed takes the low road (down on the slope, on to the floor); Jump at the lip takes the high road (the ledge)
+  ---
+  duration_ms: 45.559405
+  type: 'test'
+  ...
+# Subtest: easy: the toy lays with its lip, and the level check reaches the high ledge's petals and the shrine
+ok 3 - easy: the toy lays with its lip, and the level check reaches the high ledge's petals and the shrine
+  ---
+  duration_ms: 29.303971
+  type: 'test'
+  ...
+# Subtest: easy: nothing pressed takes the low road (down on the slope, on to the floor); Jump at the lip takes the high road (the ledge)
+ok 4 - easy: nothing pressed takes the low road (down on the slope, on to the floor); Jump at the lip takes the high road (the ledge)
+  ---
+  duration_ms: 11.347245
+  type: 'test'
+  ...
+# Subtest: the builder's check (planted): a low road into a pit, and a lip with no high road, do not lay
+ok 5 - the builder's check (planted): a low road into a pit, and a lip with no high road, do not lay
+  ---
+  duration_ms: 3.32491
+  type: 'test'
+  ...
+# Subtest: normal: the real-engine search takes both roads: the shrine and every petal on the high ledge, no place strands him
+ok 6 - normal: the real-engine search takes both roads: the shrine and every petal on the high ledge, no place strands him
+  ---
+  duration_ms: 40.941685
+  type: 'test'
+  ...
+# Subtest: easy: the real-engine search takes both roads: the shrine and every petal on the high ledge, no place strands him
+ok 7 - easy: the real-engine search takes both roads: the shrine and every petal on the high ledge, no place strands him
+  ---
+  duration_ms: 37.878251
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1217.30716
+EXIT 0

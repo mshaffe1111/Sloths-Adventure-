@@ -1,0 +1,13 @@
+{('5-4', 'shrine'): 8} empty []
+up 8/8 read whole 8/8 (s 4.0..9.5) 5-4 x 200 Hands off the silk.
+up 8/8 read whole 5/8 (s 3.0..6.0) 5-4 x 3045 thing leafPad Watch first. They go in order.
+up 8/8 read whole 8/8 (s 5.0..15.0) 5-4 x 3390 on bell Did you hear that? Something heard that.
+up 7/8 read whole 7/8 (s 0..4.0) 5-4 x 4143 Don't admire it, either.
+         adult normal upright new: dropped after 2.7 s at x 4750, up then: Did you hear that? Something heard that.
+up 8/8 read whole 8/8 (s 4.0..12.0) 5-4 x 4773 You're admiring it.
+up 8/8 read whole 8/8 (s 4.0..4.0) 5-4 x 5893 I'm guarding you from it.
+up 8/8 read whole 8/8 (s 4.0..12.0) 5-4 x 6483 on pads:three:crossed Hm, hm, hmm.
+up 8/8 read whole 8/8 (s 5.5..5.5) 5-4 x 10878 They won't open. Don't look at that silk.
+up 8/8 read whole 8/8 (s 4.9..5.7) 5-4 x 11658 on silk:doorbell Just one little ring.
+up 8/8 read whole 8/8 (s 4.5..4.5) 5-4 x 16801 on bow It bowed. Why did it bow?
+up 8/8 read whole 8/8 (s 4.0..4.1) 5-4 x 17091 on bow It knows where we're going.

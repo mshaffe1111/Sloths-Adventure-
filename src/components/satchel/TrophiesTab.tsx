@@ -23,6 +23,7 @@ const MedalCell: React.FC<{ b: BadgeDef; got: boolean; onOpen: () => void }> = (
 /** the medal close up: its art big, its name, what it is for, its points, and how far along a counter is */
 export const MedalCloseup: React.FC<{ b: BadgeDef; got: boolean; ctx: EvalContext; onClose: () => void }> = ({ b, got, ctx, onClose }) => {
   const p = !got ? b.progress?.(ctx) : undefined;
+  const redo = got ? [] : b.redo?.(ctx) ?? [];
   return (
     <SatchelPopup title="Medal" label={b.name} onClose={onClose} className={`st-close st-${b.tier}`}>
       <div className="st-big">
@@ -33,6 +34,7 @@ export const MedalCloseup: React.FC<{ b: BadgeDef; got: boolean; ctx: EvalContex
       </div>
       <h2 className="st-name">{b.name}</h2>
       <p className="st-desc">{b.desc}</p>
+      {redo.length > 0 && <p className="st-desc st-redo">You had a treat in {redo.length > 1 ? `${redo.slice(0, -1).join(', ')} and ${redo[redo.length - 1]}` : redo[0]}. Clear {redo.length > 1 ? 'each' : 'it'} again without one.</p>}
       {p && p.need > 1 && (
         <div className="tr-pg st-pg" aria-label={unitLabel(b, p.have, p.need)}>
           <div className="tr-pgbar">

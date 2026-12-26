@@ -1,0 +1,28 @@
+diff --git a/src/game/groundPaint.ts b/src/game/groundPaint.ts
+index 73ff755d3..a7d31d710 100644
+--- a/src/game/groundPaint.ts
++++ b/src/game/groundPaint.ts
+@@ -322,20 +322,22 @@ export function shadeLip(ctx: C, w: number, x0: number, x1: number, y: number, v
+   //  the band 0.07 short of the soil at a 1x zoom, ENG-SOILSEAM's toy)
+   const tm = typeof ctx.getTransform === 'function' ? ctx.getTransform() : null, py = tm ? Math.hypot(tm.c, tm.d) : 0;
+   const n = Math.max(2, Math.ceil((e - a) / Math.max(LIP_SHADE_ROWS * r, py > 0 ? 1 / py : 0))), step = (e - a) / n;
++  const a0c = ctx.globalAlpha; // PLANT 2c
+   for (let i = 0; i < n; i++) {
+     // (whole for the 3 rows before the fade starts: the band's last whole rows take the soil's whole darkening)
+     const ya = a + i * step, mid = ya + step / 2, m0 = m - 3 * r;
+     const k = mid <= m0 ? (mid - a) / (m0 - a) : mid <= m ? 1 : (e - mid) / (e - m);
+     if (!(k > 0)) continue;
++    ctx.globalAlpha *= Math.min(1, k); // PLANT 2b: the alpha alone leaked (set before the save)
+     ctx.save();
+     ctx.beginPath();
+     ctx.rect(x0, ya, x1 - x0, step);
+     ctx.clip();
+     ctx.globalCompositeOperation = 'source-atop';
+-    ctx.globalAlpha *= Math.min(1, k);
+     shadeSoil(ctx, w, x0, x1, ya, ya + step, viewBottom, viewTop, depthAt);
+     ctx.restore();
+   }
++  ctx.globalAlpha = a0c; // PLANT 2c: the running product inside the lip, the alpha put back after it
+   return true;
+ }
+ 

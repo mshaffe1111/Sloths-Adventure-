@@ -1,0 +1,3 @@
+3-1: 108 rows | pass 0 -> 0 | rescues 474 -> 474 | not at the shrine 0 -> 0 | lives lost 101 -> 101 | moved 2, worse 0
+    child normal 6 355.2 -> 370.1 s, rescues 3 -> 3, lives 2 -> 2, hits 0 -> 0 [695, 695, 471] ['the same death 8 times', 'the same death 9 times', 'the same death 10 times'] -> [695, 695, 483] ['the same death 8 times', 'the same death 9 times', 'the same death 10 times']
+    kid normal 2 190.5 -> 188.2 s, rescues 3 -> 3, lives 1 -> 1, hits 0 -> 0 [695, 695, 466] ['the same death 3 times', 'the same death 4 times', 'the same death 5 times'] -> [695, 695, 466] ['the same death 3 times', 'the same death 4 times', 'the same death 5 times']

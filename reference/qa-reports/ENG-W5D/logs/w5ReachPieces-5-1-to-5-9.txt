@@ -1,0 +1,66 @@
+TAP version 13
+# Subtest: planted: 'pot' off, and 5-5 is RED: the shrine is never got to
+ok 1 - planted: 'pot' off, and 5-5 is RED: the shrine is never got to
+  ---
+  duration_ms: 3164.93165
+  type: 'test'
+  ...
+# shrine false, missed flower@7231 flower@7381 flower@7750 flower@9590
+# Subtest: planted: 'tug' off, and 5-6 is RED: the shrine is never got to
+ok 2 - planted: 'tug' off, and 5-6 is RED: the shrine is never got to
+  ---
+  duration_ms: 1851.352501
+  type: 'test'
+  ...
+# shrine false, missed flower@3927 flower@4179 flower@4497 flower@4817
+# Subtest: planted: 'rail' off, and 5-6 is RED: the shrine is never got to
+ok 3 - planted: 'rail' off, and 5-6 is RED: the shrine is never got to
+  ---
+  duration_ms: 5483.471475
+  type: 'test'
+  ...
+# shrine false, missed flower@10119 flower@10627 flower@10959 flower@11274
+# Subtest: planted: 'creep' off, and 5-6 is RED: a find is never got to
+ok 4 - planted: 'creep' off, and 5-6 is RED: a find is never got to
+  ---
+  duration_ms: 9109.562331
+  type: 'test'
+  ...
+# shrine true, missed find@6287
+# Subtest: planted: 'note' off, and 5-7 is RED: a find is never got to
+ok 5 - planted: 'note' off, and 5-7 is RED: a find is never got to
+  ---
+  duration_ms: 19222.021088
+  type: 'test'
+  ...
+# shrine true, missed find@1790
+# Subtest: planted: 'moon' off, and 5-8 is RED: the shrine is never got to
+ok 6 - planted: 'moon' off, and 5-8 is RED: the shrine is never got to
+  ---
+  duration_ms: 11092.649214
+  type: 'test'
+  ...
+# shrine false, missed flower@13368 flower@13470 flower@13776 flower@13970
+# Subtest: planted: 'rooms' off, and 5-9 is RED: the shrine is never got to
+ok 7 - planted: 'rooms' off, and 5-9 is RED: the shrine is never got to
+  ---
+  duration_ms: 8160.966763
+  type: 'test'
+  ...
+# shrine false, missed 
+# Subtest: planted: 'whole' off, and 5-7 is RED: a crumbling step an earlier try broke is never stood on
+ok 8 - planted: 'whole' off, and 5-7 is RED: a crumbling step an earlier try broke is never stood on
+  ---
+  duration_ms: 21643.567799
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 81140.687707
+EXIT 0

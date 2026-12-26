@@ -1,0 +1,2 @@
+realReach 4-7 normal: exitReached true; traps 0 []; dieOnly 0; reached 26; platforms 23; missed 0; trials 53; frames 14110; 1 s
+EXIT 0

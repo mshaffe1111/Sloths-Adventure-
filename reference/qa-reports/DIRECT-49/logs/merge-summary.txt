@@ -1,0 +1,10 @@
+spire EXIT 0 # pass 4 # fail 0 
+spireCatch EXIT 0 # pass 6 # fail 0 
+spireDoors EXIT 0 # pass 17 # fail 0 
+spireGlide EXIT 0 # pass 3 # fail 0 
+spireMoves EXIT 0 # pass 16 # fail 0 
+spireTop EXIT 0 # pass 17 # fail 0 
+directLevel48 EXIT 0 # pass 8 # fail 0 
+inventory EXIT 0 # pass 10 # fail 0 
+catalogMerge EXIT 0 # pass 1 # fail 0 
+storyNoTwice EXIT 0 # pass 5 # fail 0 

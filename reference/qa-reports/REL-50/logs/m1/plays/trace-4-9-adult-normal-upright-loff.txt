@@ -1,0 +1,7 @@
+# 4-9-adult-normal-upright-loff on 7763ff0fe (vite dev, pagebot49.mjs)
+{"stage":"4-9","bot":"adult","setting":"normal","orient":"upright","wall":213,"end":"shrine","g":201,"x":36005,"exitX":36040,"lost":[],"hits":0,"rescues":0,"taps":5,"cardTaps":5,"pageErrors":0,"consoleErrors":0,"err":"","plats":[88,88],"endText":"STAGE CLEARED! Stage 4-9 · Nothing Climbs My Cliffs Normal NEW MEDALS Flawless! Every flower gathered, not a scratch. TIME 3:21 SCORE 7,350 BEST New! PETALS 49/"}
+EXIT 0
+ok          700 -> x987    lag   287 @   2.6s  teach  Walk on. Her spire turns as you go!
+ok         2000 -> x2435   lag   435 @   9.5s  teach  A fern! Stand still beside it, and it gr
+ok        12284 -> x12368  lag    84 @  67.3s  teach  A door! Slide your thumb up to go throug
+BAR PASS

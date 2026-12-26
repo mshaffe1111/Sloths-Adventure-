@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: the map's star total is three a stage, counted from the stages (UI-11)
+ok 1 - the map's star total is three a stage, counted from the stages (UI-11)
+  ---
+  duration_ms: 3.157049
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 452.291433

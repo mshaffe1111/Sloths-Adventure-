@@ -75,8 +75,13 @@ export interface WorldInfo {
   bossName: string;
   bossTitle: string;
   bossQuote: string;
+  /** its guardian's level, where nobody is to be fought: what it asks, on its card and on the map */
+  lair?: { goalWords: string; description: string };
   ambientType: 'gentle_breeze' | 'river_flow' | 'deep_cave' | 'waterfall' | 'tropical_birds' | 'swamp_croaks' | 'ancient_echo' | 'twilight_crickets' | 'volcanic_hum' | 'thunderstorm';
 }
+
+/** a stage's own word on the map, and one of the painted icons (components/icons/PaintedIcon.tsx PAINTED_NAMES; mapWord.test.ts holds it to them) */
+export interface MapWord { word: string; icon: string }
 
 export interface LevelConfig {
   worldIndex: number; // 1-10
@@ -90,6 +95,14 @@ export interface LevelConfig {
   countSet?: true;
   name: string;
   objectiveType: ObjectiveType;
+  /** what its card asks for in the level's own words, after "This stage:", where it is not the shrine ("all four through the hall") */
+  goalWords?: string;
+  /** no clock behind it (stagePlan.ts StageSpec.untimed), so the map names no best time either: nobody is told to hurry through a quiet level (the lead, 12-25) */
+  untimed?: true;
+  /** what the map says beside its number, where the word of its kind would be untrue ("Sprint" on a level nobody runs in): the kind goes on choosing the music and the door (the lead, 12-25) */
+  map?: MapWord;
+  /** (ENG-W6HERD) no trail in the HUD: nothing here is walked along to its end, the level shows itself how far he is */
+  noTrail?: true;
   targetCount: number;
   timeLimit: number;  // seconds (0 = no limit)
   levelWidth: number;
@@ -102,17 +115,29 @@ export interface LevelConfig {
   bestTime: number;
   /** a hidden bonus level that is not part of the 100 (see secret.ts) */
   secret?: 'thornbark';
+  /** the stage ends at the next one's door (4-9's climb ends at her door, the guardian's line said there, once): cleared, it goes straight on
+   *  into the next stage, by that stage's own story before it, with no victory card between (screenFlow.ts straightOnTo) */
+  straightOn?: true;
   /** which way the route leads (stageModes.ts); unset is 'right'. The engine reads travel only from here */
   travel?: import('./stageKit.types.ts').Travel;
 }
 
 export interface PlayerState {
+  /** on a moss run (mossSlide.ts): the slope's angle under him (radians, y down); unset off the moss */
+  sliding?: number;
+  /** thrown into the air off the moss by a lip or a crest (engine.ts mossFrame), not by his own jump: until he lands, catches on or opens
+   *  the leaf (drawn in the painted flung frame, pieces/mossPiece.ts) */
+  flung?: boolean;
   /** down for a moment after losing a life (engine.ts lifeLost): drawn in his knocked-out pose (AN-1) */
   downed?: boolean;
   /** standing still right at the end of a ledge, facing out over it this way (1 its right end, -1 its left; engine.ts edgeOffset) */
   teeter?: -1 | 0 | 1;
   /** where he is drawn, px from where he stands: a step back from a ledge's end while he stands at it (engine.ts edgeOffset) */
   drawDx?: number;
+  /** no ground shadow under him this frame (World 5: on a trolley's seat, narrower than the shadow: w5Play.ts) */
+  noShadow?: boolean;
+  /** the level top he stands on, when his shadow is to keep to it (World 5; polish.ts topRun, set by engine.ts as he is drawn) */
+  shadowRun?: { x0: number; x1: number };
   /** standing still at a ledge's end, stepping back from it or settled there, the drop this way (1 its right end, -1 its left; 0 not at
    * one): the step-back and teeter clips play while he faces it (heroClips.ts) */
   edgeSide?: -1 | 0 | 1;
@@ -120,6 +145,9 @@ export interface PlayerState {
   pushing?: boolean;
   /** game time he reached the exit, while the cheer plays before the stage clears (heroClips.ts) */
   cheerAt?: number;
+  /** World 5's soft ground on him (w5Play.ts, w5Kit.ts SOFT): his droop step (0 eyes open .. 3 heaviest) and a seat's hold (sinking in,
+   *  held, popping off), for his sleepy frames (heroStandard.ts stdPick). Unset: nothing soft on him */
+  sleepy?: { droop: 0 | 1 | 2 | 3; seat: 'sink' | 'held' | 'pop' | null };
   x: number;
   y: number;
   vx: number;
@@ -142,7 +170,17 @@ export interface PlayerState {
   /** hanging from a rope (shimmy) */
   hanging?: boolean;
   /** swimming in calm water (swim.ts): the water's top, how far under he has dived (0..1), and seconds into his first swim's moment */
-  swim?: { surfaceY: number; under: number; first?: number };
+  /** (`open`, in open water (swim.ts SwimFeel, openWater.ts): how far through this stroke he is (0..1; unset: gliding), how far over onto
+   *  his back he has turned (0..1), and whether he is kicking up) */
+  swim?: { surfaceY: number; under: number; first?: number; open?: { stroke?: number; back: number; kick: boolean } };
+  /** leapt out of open water: seconds since, until he is down, holds on, jumps again or is back in it (openWaterPiece.ts draws him over it) */
+  leapt?: number;
+  /** he holds a side of the hall he dug (dugHall.ts, ENG-W6LIGHTS): how */
+  dugHold?: import('./dugHall.ts').DugHold;
+  /** going round a marked root (clawRoot.ts): how far through that turn he is, 0..1 (for the drawing only: pieces/clawRootPiece.ts); unset: he is not */
+  clawTurn?: number;
+  /** hanging under a marked root (clawRoot.ts): how long he has hung STILL (s), 0 while he creeps; unset: he hangs under none, or is still going round it */
+  clawStill?: number;
   /** how far the rope is drawn giving under him at his hands (world units, for the drawing only: ropeArt.ts ropeDip, heroRope.ts) */
   hangDip?: number;
   swingVineId?: number;
@@ -323,6 +361,8 @@ export interface BossEntity extends Enemy {
 }
 
 export interface Platform {
+  /** a gate that lies shut under the stone over it (faceStone.ts, greatDoor.ts): a jump that falls a little short of its top is not nudged on to it, or he stood in that stone */
+  shuts?: true;
   /** the laid section's uid and the piece's key it came from (`s4:gate`; gen2 pipeline): what a stage's own finish finds it by */
   tag?: string;
   id: number;
@@ -332,19 +372,46 @@ export interface Platform {
   height: number;
   type: 'solid' | 'fragile' | 'bouncy' | 'moving' | 'drift';
   fragileTimer?: number;
+  /** ENG-W5D: a bouncy platform's own throw (px/s up), where it is not the plain bounce: `throwV` one its piece proves every player gets
+   *  (LET IT BREAK's big jelly, w5Feast.ts dropFaults: the level check climbs by it); `swellV` one only a well-timed hop gets (a jelly's
+   *  swell: it may take a pickup, never the way on) */
+  throwV?: number;
+  /** (ENG-W6LEAF) the level check's alone (climbView.ts): it throws him this far up (px), with no second jump on the way */
+  throwUp?: number;
+  swellV?: number;
   /** World 7 ruin tiles: seconds the tile holds once stepped on (instead of the usual 1.1) */
   crumbleAfter?: number;
   /** a creaking limb (1-4 on, the mixer's creaky boughs; World 1's own branch art): seconds it holds once stepped on (instead of the usual
    *  1.1); unlike crumbleAfter it keeps the branch's look (the notch and the shake), not World 7's tiles */
   creak?: number;
+  /** how long a crumbling platform holds once he lands on it (seconds; the engine's 1.1 when absent): the hold ONLY, with no look of its
+   *  own (crumbleAfter is World 7's ruin tile and creak World 1's branch; both carry their look). A direct level's Floor.crumbleAfter
+   *  (direct/lay.ts) is laid here */
+  hold?: number;
   /** QUIET ground (moss; ENG-NOISE, 3-5.md): a landing on it makes no noise however far he fell (heroNoise.ts landingNoise reads it).
    *  Play only: its look is the piece's own art, never this field (World 1's 'moss_stone' style is a look, and it is not quiet) */
   quiet?: boolean;
+  /** SOFT ground (World 5's rule, w5Kit.ts SOFT): a cushion, a moss bed: his eyes droop on it, and stopped on it he sits, held in silk
+   *  until he wiggles free (w5Play.ts). Play only: its look is the piece's own art */
+  soft?: true;
   /** a MOONFLOWER step (3-4, ENG-MOON; moon.ts): solid only while the moon zone's beam has it open (it opens BLOOM s after the band
    *  reaches it, droops after the band leaves, then closes: the engine reads it as broken, and he falls through) */
   moonflower?: true;
+  /** SOFT MUD he digs through (softMud.ts, ENG-W6MUD): the way he pushes into its side this step (the engine's wall loop; 0: nobody). Never a place a fall sets him back on */
+  mud?: { push: -1 | 0 | 1 | 2; /** pushed by a swimmer this step */ wet?: boolean; /** it fills a hole in a floor */ plug?: boolean; /** a shut wall that hangs from rock: it is a wall up to here (that rock's top), and has no lip: he came up through the rock and over it */ over?: number };
+  /** A ROLLER he leans on (roller.ts, ENG-W6HERD): the way his shoulder is to it this step (the engine's wall loop; 0: not) */
+  lean?: { push: -1 | 0 | 1 };
+  /** the bed of a clear water (openWater.ts, ENG-SWIM): sand lies on it, so nothing that grows on land grows on it (draw only) */
+  bed?: true;
+  /** [ENG-W6TIDE] a floor a tide comes over (tide.ts): ground like any while the water is out, and no place to put him back on while it is under */
+  tide?: 'out' | 'under';
+  /** a wall of root bars (fireflies.ts layBars): its top is over his reach, so nothing there may tell him to stand on it */
+  bars?: true;
   /** drawn as bare bark: the branch picture without its bromeliad and moss (draw only) */
   bare?: boolean;
+  /** a painted piece draws the rock under this shelf itself (its own floor: the rest nook under its roof): the shelf painter draws its
+   *  lip only, no body of soil (lipShelf.ts; set as the pieces start, from PieceKind.paintsUnder; draw only) */
+  lipOnly?: true;
   /** the branch picture drawn this much thicker or thinner (0.8-1.3; draw only, the walkable top is unchanged) */
   thick?: number;
   /** draw only: the painted bough cut at these world x (a neighbour's end a hop away: their painted ends overlapped) */
@@ -353,6 +420,13 @@ export interface Platform {
   /** a boss ledge that starts cracking (becomes fragile) from this phase of the fight */
   crackFrom?: number;
   broken?: boolean;
+  /** a stone that leaves by itself: it goes when he has trodden on it or his friend lets go, and waits again within his reach wherever he comes down (climbStones.ts, twoWays.ts); 'home': it goes too, but only ever comes back where it was (a fork's wrong one): no hold to count on. Set only in the
+   *  level check's view of a stage (climbView.ts, waysCheck.ts), for its walk-under rule */
+  leaves?: true | 'home';
+  /** what flies up as it breaks is drawn by its own piece (a cookie's crumbs, w5FeastLook.ts): the engine throws no earth there */
+  ownCrumbs?: true;
+  /** it gets up and flies when its time is out (a paper bird, strokeBirds.ts): wings are heard, no crumbling */
+  flies?: true;
   /** a broken crumbling platform grows back at this game time (engine.ts), so nothing that breaks can ever be needed to finish */
   regrowAt?: number;
   moveRange?: number;
@@ -361,6 +435,9 @@ export interface Platform {
   swayOffset?: number;
   /** 'drift' platforms: a log carried across a river (see river.ts) */
   drift?: import('./river.ts').DriftInfo;
+  /** it takes him over, one way, while he stands on it (a trolley on its rail), said by the piece that moves it: the view shows the way over (cameraFollow.ts
+   *  RIDE_CAM) */
+  over?: true;
   /** 'roost_branch': World 8's painted roost branch as the bough (8-1's roost loft, batArt.ts drawRoostBough).
    *  'fungus_shelf': a bracket of the world's fungus, a set piece (World 8's fungus steps and knot perches): its look is never swapped */
   style?: 'branch' | 'log' | 'moss_stone' | 'ruin' | 'canopy_bridge' | 'fungus_shelf' | 'roost_branch';
@@ -389,8 +466,19 @@ export interface Platform {
   /** a floor that lifts whoever stands on it out of the ground it rests flush on (a bud's pad, patience.ts): of two floors level under his
    *  feet it is the one he stands on, as a moving one is (lift.ts pickFloor), so it never rises without him */
   rises?: true;
+  /** (ENG-W7HEAD) its piece moves him with it itself, his speed too: a jump off it is given none of its move again */
+  moves?: true;
+  /** (ENG-W7DIG) a block of a dug hall (dugHallPiece.ts): laid anew somewhere else as the hall changes, it was never a floor on the move, and a jump off it that very step keeps nothing of it */
+  relaid?: true;
   /** drawn by a painted piece instead of the platform look: the lift's basket, a step of the carved steps, a porch deck (riverArt.ts), World 4's fern bridge, a bud's pad (patience.ts), a pushed boulder and a pool's floating log (w4Play.ts), and World 4's little mossy rocks to hop (`rock`, protoArt drawRockArt), the mailbox post at a porch's dead end in 2-6 (`post`, a knot: `lip`), and 6-8's ledges in World 6's pieces (`stilt`, w6StiltArt.ts), and a direct level's lip rock under a laid lip's picture (`lipRock`, direct/lay.ts lipRocks) */
-  art?: 'lift' | 'steps' | 'porch' | 'frond' | 'boulder' | 'poolLog' | 'orchid' | 'kit' | 'rock' | 'post' | 'stilt' | 'hidden' | 'crownLily' | 'snapStone' | 'lipRock' | 'bud' | 'deck';
+  art?: 'lift' | 'steps' | 'porch' | 'frond' | 'boulder' | 'poolLog' | 'orchid' | 'kit' | 'rock' | 'post' | 'stilt' | 'hidden' | 'crownLily' | 'snapStone' | 'lipRock' | 'bud' | 'deck' | 'stumps' | 'limb' | 'claw';
+  /** (World 7) one of the old court wall's carved stones lies on it (courtStone.ts): looks only */
+  /** (World 7, DIRECT-52) an old wall that STANDS ON THE GROUND right under it: its paint ends at that ground's line, not a way down in the earth (w7TempleArt.ts groundUnder). Looks only */
+  stands?: true;
+  stone?: 'gate' | 'shaft' | 'mass' | 'terrace' /* (ENG-W6MUD: carvedStone.ts) */ | /** (ENG-W6MUD) a doorway's lintel that came down and lies across the way (courtWall.ts) */ 'fallen' | /** (ENG-W6MUD) a wall's end that stops him, 60 wide, from floor to roof (courtWall.ts) */ 'post' | /** (ENG-W6MUD) the bed under a painted channel: nobody sees it, and nothing paints it */ 'sunk' | /** old court wall of any size, laid stone by stone (courtWall.ts) */ 'court';
+  /** a piece's own block that IS the level's ground (the feast's tablecloth and cake, w5Feast.ts): a fall may set him back on it (fallPrice.ts), though a
+   *  piece draws it (`art` 'kit') */
+  ground?: true;
   /** one of the Sky Sovereign's rock pillars in 4-10 (sovereignFight.ts): its index. It is a wall with a top to stand on; it cracks, and broken it is a stump */
   pillar?: number;
   /** a knot of wood standing at the end of a high branch (4-6; a mailbox post on 2-6's porches): a little wall, so he cannot walk off it
@@ -411,6 +499,22 @@ export interface Platform {
   /** drawn as its own kind, never given another look for variety (platformPlan.ts planThin): a world whose painted kit draws its pieces,
    *  where variety comes from the sections (W1-ART-AUDIT §3.1, Matt's approval 11-05: gen2 World 1) */
   ownLook?: boolean;
+  /** (World 5) a floor low between two banks that is there to be landed on: no pit's shade is laid on it (protoArt.ts drawGround) */
+  lit?: boolean;
+  /** (World 5) a thin bough that hangs by silk threads from over the screen (protoArt.ts): drawn only; 'board' (World 6): old boards
+   *  on two lianas from over the screen (pieces/plankPiece.ts draws it, and it gives a little, in the picture only) */
+  hung?: boolean | 'board';
+  /** THE FLOOR THAT BREAKS: old planks on two ropes (plankWalk.ts; pieces/plankPiece.ts draws and sounds it): a 'fragile' floor in every rule (draw only) */
+  planks?: true;
+  /** [ENG-W6TIDE] a wreck's wood (hull.ts): no sand and no weed lies on it under water (draw only) */
+  hull?: true;
+  /** planks, or a hung board, that hang on OLD BROWN ROPE, never on lianas (a leaf means: climb this). A number: tied there (y), to something painted that he can see */
+  ropes?: true | number;
+  /** A ROOF (roofHold.ts, World 7): stone from below too. Every other block lets him rise up through its underside; this one stops his drawn
+   *  head there, and its end stops him in the air */
+  roof?: true;
+  /** a cracked tile where it fell (crackTile.ts): the stone with a face it lies on, by its platform's id: a foot that never leaves it */
+  weighs?: number;
   /** the art director's cut World 1 piece it is drawn as (w1CutArt.ts W1_CUT; gen2 World 1's w1Finish picks it) */
   cut?: string;
 }
@@ -465,6 +569,8 @@ export interface TreeStructure {
 }
 
 export interface Vine {
+  /** [ENG-W6HERD] a leap off it toward a ledge beside him is a step on to that ledge, never a flight over it (vineTop.ts stepOff) */
+  step?: boolean;
   /** phased to a runner's arrival (1-8 NEW 4; the `s` letter's dial phase: runner): its swing is eased to meet him at a full run off its
    *  lip, so he catches it in stride (runnerLiana.ts, pieces/runnerLianaPiece.ts). Unset: its plain self-swing */
   runner?: boolean;
@@ -499,12 +605,24 @@ export interface Vine {
   rope?: boolean;
   /** a silk line in World 5 (w5Kit.ts silkLine): it swings like a liana and is drawn as shining silk (terrain.ts) */
   silk?: boolean;
+  /** a climb whose foot is in the air, drawn as a creeper over the end of a ledge: that end's x (hungVine.ts) */
+  hung?: number;
+  /** World 5: a climb laid with orchids for holds (direct/lay.ts Climb.holds) */
+  holds?: true;
+  /** (ENG-W5E) a silk line that LETS GO (w5Pads.ts SILK): it holds him a moment, stretches and drops him, and never throws him; never one of
+   *  the stage's own vines, so no reach check credits it. `thin`: how near it is to letting go (0..1), drawn */
+  slip?: { thin: number };
+  /** (ENG-W6LEAF) a ROOF LEAF's vine (roofLeaf.ts): it hangs still, sinks under him, and its piece draws it. `holds`: it keeps him (its leaf is still opening, or
+   *  the pull together is on): a flick is a tug, never a let-go; `tugs`: those since the piece last looked; `go`: he lets go now, a flick it has kept */
+  roof?: { holds: boolean; tugs: number; go?: boolean };
   /**
    * a puzzle piece's climb (puzzleKit.ts: a sapling, a silk line, a vine ladder): the kit draws it and says what climbing it does, and
    * the level check leaves it out (a room's own check puts it in when it is there: puzzleCheck.ts)
    */
   kit?: boolean;
   /** not there now (a ladder still rolled up, a sapling bent over): it cannot be grabbed */
+/** (7-4: a vine beside a place he jumps about in) taken only by a thumb straight up: a jump with any lean to a side goes past it */
+  straight?: true;
   off?: boolean;
   /** `off` now, and a piece of the stage's own turns it on in play (a dark glowworm thread its fuse lights: thread.ts `needsLight`): the
    *  level check counts it as the climb it will be (levelCheck.ts); that the light reaches it is the bots' to prove on the stage */
@@ -514,6 +632,9 @@ export interface Vine {
    * `x` is between them): one grab takes both strands, from beside either (vinePair.ts climbReach). Unset: a single climb
    */
   pair?: number;
+  /** a climb held out to him (twoBodies.ts: two friends hold it over the palm he stands on): it is taken from this much further beside it (px), so that straight up takes it from anywhere on
+   *  what he stands on. Unset: a climb's own reach */
+  wide?: number;
   /** how fast a climb is climbed, up or down (px/s; vinePair.ts climbSpeedOf). Unset: CLIMB_SPEED, 220, every single climb */
   climbSpeed?: number;
   /**
@@ -554,6 +675,10 @@ export interface Rope {
    *  post picture's mist puff) sinks under that grass line and is clipped there (lineArt.ts drawTautLine); a post over the white keeps it */
   stand0?: number;
   stand1?: number;
+  /** (ENG-W6HERD) there is no ledge under its ends: he holds on there, as on a soldiers' line; only a jump or Down lets go (a herd's arch, neighbours.ts) */
+  held?: true;
+  /** (ENG-W6HERD) not to be caught now: he has let go of it onto the back that waited, and is on his way (pieces/neighboursPiece.ts) */
+  shut?: boolean;
 }
 
 export interface Collectible {
@@ -575,6 +700,10 @@ export interface Collectible {
   isLocked?: boolean;
   /** the open door has been touched (he is in it): its "Touch the door!" is no longer drawn (ENG-34L) */
   touched?: boolean;
+  /** a slab with a word lies on its lintel, from so far over its floor on (px; litWord.ts slabOver): what the open door calls stands under it */
+  under?: number;
+  /** he stands on the door's own floor, or took off from it (sanctuaryDoor.ts onDoorFloor): only then does the open door call */
+  here?: boolean;
   /** the sanctuary door, sealed, with the new HUD (beta): how many of the goal are still missing (the door shows it) */
   missing?: number;
   /** a relic drawn as one of Meeca's trail marks (the mixer's 1-5 marks goal): her M cut in a slab of bark, glowing; or a petal drawn
@@ -590,6 +719,8 @@ export interface Collectible {
   searchFern?: true;
   /** a hidden find sits in a Hush Fern and is found by crouching beside it; otherwise it is a Keeper's Bell flower you just touch */
   hidden?: boolean;
+  /** [ENG-W6LIGHTS] a find that lies in plain sight, as itself (plainFindArt.ts), where nobody could crouch: in the water, say. Taken at a touch. With `hidden` too: buried in the rock of a hall till he digs it up (dugHall.ts DugFalls.prize): not drawn, not taken */
+  plain?: true;
   /** how far the search has got, 0..1 (hidden finds) */
   search?: number;
   /** a Hush Fern: he is walking by it now, and how many times he has walked past it (Dot's "Hmm, that fern...", DOT-14) */
@@ -611,6 +742,10 @@ export interface Collectible {
    *  from that platform's left end and top; the engine sets it there every step (ridePickups.ts), so it goes where the platform goes, and
    *  while its log is under a bank it is hidden with it, never drawn or picked up */
   rides?: { id: number; dx: number; dy: number };
+  /** a piece of the stage has hold of it (a petal on a sleeper's nose, basketRow.ts NapRow): shown where the piece puts it, not to be picked up or drawn to him until it lets go */
+  held?: true;
+  /** its piece draws it, lying under something or carried off (pieces/stoneBirdPiece.ts, ENG-W6LEAF); taken as ever */
+  own?: true;
 }
 
 export interface Particle {
@@ -642,6 +777,8 @@ export interface FloatingText {
   life: number;
   maxLife: number;
   scale: number;
+  /** a thing it is never drawn over (world px): it stands beside it, `side` chosen as it is first drawn */
+  off?: { x0: number; x1: number; top: number; side?: -1 | 0 | 1 };
 }
 
 export interface Camera {

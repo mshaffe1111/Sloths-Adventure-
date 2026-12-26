@@ -8,6 +8,9 @@
  * Pure: the engine asks it each frame (engine.ts, the fragile platforms' step).
  */
 
+/** how long a crumbling platform holds once he lands on it, unless it says its own (seconds: engine.ts; Platform.hold, crumbleAfter, creak) */
+export const CRUMBLE_HOLD = 1.1;
+
 export const REGROW = {
   min: 30,
   max: 35,

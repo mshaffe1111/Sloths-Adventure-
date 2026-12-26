@@ -1,0 +1,77 @@
+/** SCRATCH, never committed to a level branch: DIRECT-58's plan of 6-6 laid as a gray toy, so the engine's own faults and bots read it */
+import type { DirectLayout, Floor, Setting } from './lay.ts';
+export const PLAN_TOY = '6-79';
+const LAND = 770, TOP = LAND + 14, BED = TOP + 260, BUNCH = LAND - 58, POD = LAND - 96;
+export interface Mark { beat: number; x0: number; x1: number; name: string }
+export function plan66(s: Setting): { layout: DirectLayout; marks: Mark[] } {
+  const easy = s === 'easy', beats: any[] = [], marks: Mark[] = [];
+  let x = 0, b: any;
+  const land = (x0: number, x1: number, y = LAND): Floor => ({ x0, x1, y });
+  const limb = (x0: number, x1: number, up: number): Floor => ({ x0, x1, y: LAND - up, thin: up > 200 ? 34 : 18, style: 'branch' });
+  const petal = (px: number, y: number) => b.petals.push({ x: px, floor: y + 40, n: 1 });
+  const beat = (n: number, name: string, night: number) => { if (b) { b.x1 = x; marks[marks.length - 1].x1 = x; } b = { name, x0: x, x1: x, floors: [], climbs: [], flags: [], water: [], petals: [], theV: [], fireflies: { night, bunches: [], lanterns: [] } }; beats.push(b); marks.push({ beat: n, x0: x, x1: x, name }); };
+  const bank = (w: number, y = LAND) => { b.floors.push(land(x, x + w, y)); x += w; };
+  const flag = (px: number) => b.flags.push({ x: px, floor: LAND });
+  /** gray from here, `w` wide */
+  const gray = (w: number, o: any = {}) => { const r = { kind: 'gray', x0: x, x1: x + w, y: TOP, bed: BED, ...o }; b.water.push(r); b.floors.push({ x0: x, x1: x + w, y: BED }); x += w; return r; };
+  const light = (id: string, px: number, r: number, o: any = {}) => ({ id, x: px, r, from: 'none', ...o });
+  const pod = (px: number, id: string, a: number, z: number) => b.fireflies.lanterns.push({ x: px, y: POD, light: id, stand: [a, z] });
+  const bunch = (px: number, y: number, o: any = {}) => b.fireflies.bunches.push({ x: px, y, ...o });
+  const OVER = TOP - 104, LOW = TOP - 34;
+
+  beat(1, '1 the next root is just like hers', 0.26);
+  { bank(2050); flag(300); for (const [a, z, up] of [[560, 760, 62], [900, 1070, 120], [1210, 1360, 180], [1500, 1700, 104]]) b.floors.push(limb(a, z, up)); }
+  beat(2, '2 a brush through them', 0.3);
+  { const a = x; bank(2300); flag(a + 60);
+    bunch(a + 420, BUNCH); // on the road, chest high
+    bunch(a + 1000, LAND - 96 - 52); // over a low hollow of petals: under it, upright
+    b.floors.push(limb(a + 1300, a + 1460, 70)); bunch(a + 1650, LAND - 52); // low: over it
+    bunch(a + 2040, LAND - 96 - 54); petal(a + 1000, LAND - 20); }
+  beat(3, '3 under, and under the water', 0.32);
+  { flag(x + 80); bank(240); const a = x;
+    gray(2060, { roots: [{ x0: a + 600, x1: a + 720, up: 22 }, { x0: a + 1340, x1: a + 1460, up: 22 }], lights: [light('w1', a + 300, 330), light('w2', a + 1030, 340), light('w3', a + 1760, 330)] });
+    bunch(a + 320, OVER, { light: 'w1' }); bunch(a + 1040, LOW, { light: 'w2' }); bunch(a + 1770, LOW, { light: 'w3' }); bank(260); }
+  beat(4, '4 he goes and sits in it', 0.34);
+  { flag(x + 60); bank(380);
+    const c = x; gray(820, { lights: [light('one', c + 410, easy ? 380 : 440)] }); pod(c + 32, 'one', c - 200, c - 4);
+    bank(520); flag(x - 420);
+    // ONE POOL IN TWO HALVES: at the lip he lights the first; on the root between, stopped by the gray ahead, he sees Flicker come and the water behind him go gray
+    const e = x; gray(1460, { roots: [{ x0: e + 630, x1: e + 830, up: 22 }], lights: [light('h1', e + 315, easy ? 300 : 340), light('h2', e + 1145, easy ? 300 : 340)] });
+    pod(e + 32, 'h1', e - 160, e - 4); pod(e + 770, 'h2', e + 650, e + 826); bank(560); flag(x - 480);
+    const d = x; gray(800, { lights: [light('two', d + 400, easy ? 370 : 430)] }); pod(d - 190, 'two', d - 290, d - 90); bank(240); }
+  beat(5, '5 two pools, one Flicker', 0.36);
+  { flag(x + 100); bank(420); const a = x;
+    gray(800, { lights: [light('a', a + 400, easy ? 370 : 430)] }); pod(a + 32, 'a', a - 200, a - 4);
+    bank(420); flag(x - 330); const c = x;
+    const roots = [110, 330, 550, 740].map((u) => ({ x0: c + u, x1: c + u + 100, up: 22 }));
+    gray(960, { roots, lights: [light('b', c + 480, easy ? 420 : 500)] }); pod(c - 40, 'b', c - 150, c - 4); bank(300); }
+  beat(6, '6 let go', 0.42);
+  { flag(x + 60); bank(620); const wall = x; // the bars, and the pod just before them
+    pod(wall + 250, 'c', wall - 146, wall - 4);
+    b.floors.push({ x0: wall, x1: wall + 40, y: LAND - 330, thin: 330, style: 'log' }); b.floors.push(land(wall, wall + 60)); x += 60;
+    // (the way on is AT the bars, where he stops: up the pale root, back over the road, up the next, and over the bars)
+    b.climbs.push({ x: wall - 40, top: LAND - 160, bottom: LAND }, { x: wall - 330, top: LAND - 330, bottom: LAND - 160 });
+    b.floors.push(limb(wall - 350, wall - 60, 160)); b.floors.push(limb(wall - 310, wall + 60, 330));
+    const c = x; gray(1090, { lights: [light('c', c + 780, 262)] });
+    b.floors.push(limb(c + 150, c + 270, 330)); b.floors.push(limb(c + 420, c + 640, 330));
+    // (a curtain of roots, down to a hand over the water: the leaf does not carry him past the drop)
+    b.floors.push({ x0: c + 900, x1: c + 932, y: 0, thin: TOP - 74, style: 'log' });
+    petal(c + 210, LAND - 380); petal(c + 530, LAND - 380); bank(400); }
+  beat(7, '7 the edge of the light', 0.4);
+  { flag(x + 110); bank(240); const a = x, W = 780, R = 130, r = 176, w = 4 * W + 3 * R, lights: any[] = [], roots: any[] = [], mud: any[] = [];
+    for (let i = 0; i < 4; i++) { const u = a + i * (W + R), l = u + r - 10, z = u + W - r + 10, secs = Math.abs(z - l) / 98; lights.push(light(`v${i}a`, l, r, { to: z, secs, wait: 0.8 }), light(`v${i}b`, z, r, { to: l, secs, wait: 0.8 }));
+      bunch(l, i >= 2 ? LOW : OVER, { light: `v${i}a` }); bunch(z, OVER, { light: `v${i}b` });
+      if (i < 3) { roots.push({ x0: u + W, x1: u + W + R, up: 22 }); mud.push({ x0: u + W + 20, x1: u + W + R - 20 }); } }
+    b.flags.push({ x: a + 2 * W + 1.5 * R, floor: TOP - 22 });
+    gray(w, { roots, lights }); b.theV.push({ x0: a + 20, x1: a + w - 20, reach: 40, mud }); bank(620); flag(x - 540); }
+  beat(8, '8 THE CRUX', 0.44);
+  { flag(x + 60); bank(300); const a = x, w = 3060, from = a + 170, to = a + w - 170, r = 190;
+    gray(w, { lights: [light('boat', from, r, { to, secs: (to - from) / 98 })] });
+    b.fireflies.lanterns.push({ x: from, y: TOP - 66, light: 'boat', stand: [a - 130, a - 12] });
+    for (const [u, y] of [[640, TOP - 140], [960, LOW], [1310, TOP - 140], [1700, LOW], [2010, TOP - 140], [2300, LOW], [2660, LOW]]) bunch(a + u, y, { dims: 'boat' }); }
+  beat(9, '9 the gap beside his head', 0.4);
+  { bank(1500); flag(x - 1360); b.fireflies.settle = { x0: x - 1100, x1: x - 500 }; }
+  b.x1 = x; marks[marks.length - 1].x1 = x;
+  for (const q of beats) { for (const k of ['climbs', 'flags', 'water', 'petals', 'theV']) if (!q[k].length) delete q[k]; if (!q.fireflies.bunches.length) delete q.fireflies.bunches; if (!q.fireflies.lanterns.length) delete q.fireflies.lanterns; }
+  return { layout: { width: x, height: 1400, spawn: { x: 170, floor: LAND }, exit: { x: x - 220, floor: LAND }, beats } as DirectLayout, marks };
+}

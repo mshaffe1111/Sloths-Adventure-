@@ -1,0 +1,15 @@
+draw check: 7-55 at q0, upright and sideways, 4 spots each
+[land 20:18:51] 7-55 land 64s 4 spots, 33 counted frames, 91 sites 
+[port 20:18:53] 7-55 port 63s 4 spots, 32 counted frames, 80 sites 
+
+✓ 7-55 port
+✓ 7-55 land
+  note shrunkOver2_5x 9.13 at spot 2 (x 15847) (reported; fails over 32)
+      src/game/sheetBake.ts:126 (drawSheet) 2.94/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.48/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.27/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/sentryArt.ts:128 (drawSentryMan) 0.03/frame  | if (m.naps && m.naps > 0.02 && !(stir > 0.05 && m.snores)) for (const k of [0, 0.5]) { con
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (111 s; raw results in /tmp/drawcheck-rsPjJ2)

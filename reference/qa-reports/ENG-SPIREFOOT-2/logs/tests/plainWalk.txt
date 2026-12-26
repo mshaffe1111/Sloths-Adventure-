@@ -1,0 +1,35 @@
+TAP version 13
+# Subtest: one-jump steps: a straight flick with the thumb lifted climbs every one or carries him past it onto safe ground, and every one climbs from its face (leaning either way), in Worlds 1 and 2, three rolls
+ok 1 - one-jump steps: a straight flick with the thumb lifted climbs every one or carries him past it onto safe ground, and every one climbs from its face (leaning either way), in Worlds 1 and 2, three rolls
+  ---
+  duration_ms: 39502.382521
+  type: 'test'
+  ...
+# Subtest: dips: every one is left with single flicks (no double or perfect jump needed), in Worlds 1 and 2, three rolls
+ok 2 - dips: every one is left with single flicks (no double or perfect jump needed), in Worlds 1 and 2, three rolls
+  ---
+  duration_ms: 14312.777908
+  type: 'test'
+  ...
+# Subtest: the relative dip check: a dip a single flick climbs out of passes; one only a double climbs out of FAILS (planted)
+ok 3 - the relative dip check: a dip a single flick climbs out of passes; one only a double climbs out of FAILS (planted)
+  ---
+  duration_ms: 292.077969
+  type: 'test'
+  ...
+# Subtest: one-jump steps still count an eagle that sees him at the face: its tell begun there fails the flick; calm, the face climbs (R-165.328, planted)
+ok 4 - one-jump steps still count an eagle that sees him at the face: its tell begun there fails the flick; calm, the face climbs (R-165.328, planted)
+  ---
+  duration_ms: 109.828536
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 56575.975335
+EXIT 0

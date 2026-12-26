@@ -12,6 +12,11 @@
 import type { LairArena, LairView } from './lairArt.ts';
 import { LairPlate, LairStrip } from './lairPlate.ts';
 import { drawFx, drawFxWave } from './bossFx.ts';
+import { fillAt, keptGradient } from './artKit.ts';
+import { vignette } from './lairKit.ts';
+
+/** the nest's eggs: one shell's light, laid on each (PERFORMANCE-RULES §2.3) */
+const EGG = {};
 
 function rand(i: number): number {
   const s = Math.sin(i * 127.1 + 311.7) * 43758.5453;
@@ -155,16 +160,18 @@ export function drawSovereignWorld(ctx: CanvasRenderingContext2D, a: LairArena, 
       const gx = nx + ex;
       const gy = f - 28 + ey;
       stamp(ctx, '255,200,120', gx, gy - 6, 78, 70, 0.28 + 0.1 * Math.sin(time * 1.4 + k));
-      const eg = ctx.createRadialGradient(gx - 6, gy - 12, 3, gx, gy, 26);
-      eg.addColorStop(0, '#fff6e2');
-      eg.addColorStop(0.6, '#e8d2ae');
-      eg.addColorStop(1, '#a88a62');
-      ctx.fillStyle = eg;
+      const eg = keptGradient(EGG, 0, () => {
+        const g = ctx.createRadialGradient(-6, -12, 3, 0, 0, 26);
+        g.addColorStop(0, '#fff6e2');
+        g.addColorStop(0.6, '#e8d2ae');
+        g.addColorStop(1, '#a88a62');
+        return g;
+      });
       ctx.strokeStyle = 'rgba(50, 30, 12, 0.55)';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.ellipse(gx, gy, 17, 23, 0, 0, Math.PI * 2);
-      ctx.fill();
+      fillAt(ctx, eg, gx, gy);
       ctx.stroke();
       ctx.fillStyle = 'rgba(96, 70, 44, 0.5)';
       for (let s = 0; s < 6; s++) {
@@ -243,11 +250,8 @@ export function drawSovereignWorld(ctx: CanvasRenderingContext2D, a: LairArena, 
 /** over everything: a soft vignette, a fast wisp of cloud now and then, and the storm's rain */
 export function drawSovereignFront(ctx: CanvasRenderingContext2D, v: LairView, time: number) {
   ctx.save();
-  const vg = ctx.createRadialGradient(v.vw / 2, v.vh * 0.55, Math.min(v.vw, v.vh) * 0.4, v.vw / 2, v.vh * 0.55, Math.max(v.vw, v.vh) * 0.8);
-  vg.addColorStop(0, 'rgba(20, 8, 40, 0)');
-  vg.addColorStop(1, `rgba(20, 8, 40, ${0.4 + 0.2 * storm})`);
-  ctx.fillStyle = vg;
-  ctx.fillRect(0, 0, v.vw, v.vh);
+  const shape = v.vw / v.vh;
+  vignette(ctx, v.vw, v.vh, 0.55, Math.min(shape, 1) * 0.4, Math.max(shape, 1) * 0.8, '20,8,40', 0.4 + 0.2 * storm, '20,8,40');
   // the painted grass and feathers along the bottom edge, nearer than anything
   STRIP.draw(ctx, v, Math.min(130, Math.max(90, v.vh * 0.22)), 0.95);
 

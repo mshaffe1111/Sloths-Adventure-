@@ -1,0 +1,6 @@
+{"shot":"frond43off","label":"head","setting":"normal","shape":"upright","file":"frond43off-head-normal-upright.png","x":956,"y":1500,"place":{"x0":980,"x1":1100,"y":1500},"counts":false,"cam":[778.0000000000002,881.4077669902917],"zoom":0.9363636363636364}
+{"shot":"frond43on","label":"head","setting":"normal","shape":"upright","file":"frond43on-head-normal-upright.png","x":1040,"y":1500,"place":{"x0":980,"x1":1100,"y":1500},"counts":true,"cam":[907.9999840088619,962.5485436851318],"zoom":0.9363636363636364}
+{"shot":"frond43off","label":"head","setting":"normal","shape":"sideways","file":"frond43off-head-normal-sideways.png","x":956,"y":1500,"place":{"x0":980,"x1":1100,"y":1500},"counts":false,"cam":[398.36407766990305,1100.0000000000005],"zoom":0.762962962962963}
+{"shot":"frond43on","label":"head","setting":"normal","shape":"sideways","file":"frond43on-head-normal-sideways.png","x":1040,"y":1500,"place":{"x0":980,"x1":1100,"y":1500},"counts":true,"cam":[590.3276564671485,1202.9999999958352],"zoom":0.762962962962963}
+all played
+EXIT 0

@@ -1,0 +1,51 @@
+[port 01:37:57] vite up on 5199
+[port 01:38:51] probe: 4-5 port spot 0: {"bytes":11848232,"largest":1048576,"tiles":16,"k":0.9090909090909091}
+[port 01:38:55] probe: 4-5 port spot 1: {"bytes":3124576,"largest":1048576,"tiles":6,"k":0.9090909090909091}
+[port 01:38:58] probe: 4-5 port spot 2: {"bytes":5642556,"largest":1048576,"tiles":10,"k":0.9090909090909091}
+[port 01:39:02] probe: 4-5 port spot 3: {"bytes":6046960,"largest":1048576,"tiles":12,"k":0.9090909090909091}
+[port 01:39:08] probe: 4-5 port spot 4: {"bytes":9818112,"largest":1048576,"tiles":12,"k":0.9090909090909091}
+[port 01:39:13] probe: 4-5 port spot 5: {"bytes":10149888,"largest":1048576,"tiles":12,"k":0.9090909090909091}
+[port 01:39:17] probe: 4-5 port spot 6: {"bytes":9620288,"largest":1048576,"tiles":12,"k":0.9090909090909091}
+[port 01:39:22] probe: 4-5 port spot 7: {"bytes":8055344,"largest":1048576,"tiles":12,"k":0.9090909090909091}
+[port 01:39:26] probe: 4-5 port spot 8: {"bytes":8139712,"largest":1048576,"tiles":11,"k":0.9090909090909091}
+[port 01:39:30] probe: 4-5 port spot 9: {"bytes":4063168,"largest":1048576,"tiles":7,"k":0.9090909090909091}
+[port 01:39:34] probe: 4-5 port spot 10: {"bytes":4718680,"largest":1048576,"tiles":10,"k":0.9090909090909091}
+[port 01:39:39] probe: 4-5 port spot 11: {"bytes":5619692,"largest":1048576,"tiles":9,"k":0.9090909090909091}
+[port 01:39:43] probe: 4-5 port spot 12: {"bytes":6358716,"largest":1048576,"tiles":12,"k":0.9090909090909091}
+[port 01:39:47] probe: 4-5 port spot 13: {"bytes":4440220,"largest":1048576,"tiles":7,"k":0.9090909090909091}
+[port 01:39:51] probe: 4-5 port spot 14: {"bytes":5158652,"largest":1048576,"tiles":10,"k":0.9090909090909091}
+[port 01:39:55] probe: 4-5 port spot 15: {"bytes":3286460,"largest":1048576,"tiles":6,"k":0.9090909090909091}
+[port 01:40:00] probe: 4-5 port spot 16: {"bytes":4964028,"largest":1048576,"tiles":10,"k":0.9090909090909091}
+[port 01:40:06] probe: 4-5 port spot 17: {"bytes":5432592,"largest":1048576,"tiles":9,"k":0.9090909090909091}
+[port 01:40:11] probe: 4-5 port spot 18: {"bytes":4364752,"largest":1048576,"tiles":8,"k":0.9090909090909091}
+[port 01:40:17] probe: 4-5 port spot 19: {"bytes":5330088,"largest":1048576,"tiles":9,"k":0.9090909090909091}
+[port 01:40:22] probe: 4-5 port spot 20: {"bytes":4219688,"largest":1048576,"tiles":6,"k":0.9090909090909091}
+[port 01:40:28] probe: 4-5 port spot 21: {"bytes":576576,"largest":294912,"tiles":2,"k":0.9090909090909091}
+[port 01:40:28] 4-5 port 130s 22 spots, 179 counted frames, 132 sites 
+[port 01:40:29] wrote /tmp/claude-0/s/486637740926/scratchpad/out-mem4/port.json
+[land 01:40:31] vite up on 5199
+[land 01:41:24] probe: 4-5 land spot 0: {"bytes":8509460,"largest":1048576,"tiles":12,"k":0.7407407407407407}
+[land 01:41:28] probe: 4-5 land spot 1: {"bytes":3697516,"largest":1048576,"tiles":6,"k":0.7407407407407407}
+[land 01:41:32] probe: 4-5 land spot 2: {"bytes":1978380,"largest":1048576,"tiles":6,"k":0.7407407407407407}
+[land 01:41:39] probe: 4-5 land spot 3: {"bytes":3822040,"largest":1048576,"tiles":8,"k":0.7407407407407407}
+[land 01:41:46] probe: 4-5 land spot 4: {"bytes":9724020,"largest":1048576,"tiles":12,"k":0.7407407407407407}
+[land 01:41:53] probe: 4-5 land spot 5: {"bytes":10123284,"largest":1048576,"tiles":13,"k":0.7407407407407407}
+[land 01:41:59] probe: 4-5 land spot 6: {"bytes":4974032,"largest":1048576,"tiles":6,"k":0.7407407407407407}
+[land 01:42:05] probe: 4-5 land spot 7: {"bytes":4201344,"largest":1048576,"tiles":6,"k":0.7407407407407407}
+[land 01:42:10] probe: 4-5 land spot 8: {"bytes":7649904,"largest":1048576,"tiles":8,"k":0.7407407407407407}
+[land 01:42:15] probe: 4-5 land spot 9: {"bytes":3136440,"largest":1048576,"tiles":6,"k":0.7407407407407407}
+[land 01:42:19] probe: 4-5 land spot 10: {"bytes":5114020,"largest":1048576,"tiles":8,"k":0.7407407407407407}
+[land 01:42:33] probe: 4-5 land spot 11: {"bytes":5130340,"largest":1048576,"tiles":10,"k":0.7407407407407407}
+[land 01:42:38] probe: 4-5 land spot 12: {"bytes":3215460,"largest":1048576,"tiles":8,"k":0.7407407407407407}
+[land 01:42:44] probe: 4-5 land spot 13: {"bytes":5620032,"largest":1048576,"tiles":10,"k":0.7407407407407407}
+[land 01:42:48] probe: 4-5 land spot 14: {"bytes":3522880,"largest":1048576,"tiles":8,"k":0.7407407407407407}
+[land 01:42:52] probe: 4-5 land spot 15: {"bytes":2290192,"largest":1048576,"tiles":8,"k":0.7407407407407407}
+[land 01:42:55] probe: 4-5 land spot 16: {"bytes":3293712,"largest":1048576,"tiles":8,"k":0.7407407407407407}
+[land 01:42:58] probe: 4-5 land spot 17: {"bytes":6539076,"largest":1048576,"tiles":13,"k":0.7407407407407407}
+[land 01:43:01] probe: 4-5 land spot 18: {"bytes":3622724,"largest":1048576,"tiles":9,"k":0.7407407407407407}
+[land 01:43:04] probe: 4-5 land spot 19: {"bytes":6202248,"largest":1048576,"tiles":13,"k":0.7407407407407407}
+[land 01:43:08] probe: 4-5 land spot 20: {"bytes":3526100,"largest":1048576,"tiles":9,"k":0.7407407407407407}
+[land 01:43:12] probe: 4-5 land spot 21: {"bytes":3495476,"largest":1048576,"tiles":8,"k":0.7407407407407407}
+[land 01:43:12] 4-5 land 136s 22 spots, 178 counted frames, 136 sites 
+[land 01:43:12] wrote /tmp/claude-0/s/486637740926/scratchpad/out-mem4/land.json
+EXIT 0

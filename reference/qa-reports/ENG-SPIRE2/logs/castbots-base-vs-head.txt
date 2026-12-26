@@ -1,0 +1,8 @@
+4-1: identical as written (every line but EXIT)
+4-2: identical as written (every line but EXIT)
+4-3: identical as written (every line but EXIT)
+4-4: identical as written (every line but EXIT)
+4-5: identical as written (every line but EXIT)
+4-6: identical as written (every line but EXIT)
+4-8: identical as written (every line but EXIT)
+4-7: identical once the order runs finished in (--par 2) is sorted out of the seed lists and the 'rescued at' lists (0 diff lines); headline PASS lines identical as written

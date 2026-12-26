@@ -1,0 +1,233 @@
+TAP version 13
+# Subtest: the slide's table ends exactly at the run's ends: mossAt at 0 and at its length is its first and last point; mossS agrees
+not ok 1 - the slide's table ends exactly at the run's ends: mossAt at 0 and at its length is its first and last point; mossS agrees
+  ---
+  duration_ms: 2.470783
+  type: 'test'
+  location: '/tmp/claude-0/s/475497287281/scratchpad/wt/base/src/game/mossEnd.test.ts:123:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    mossAt at the run's length is its last point
+    + actual - expected
+    
+      [
+    +   1399.5742331150357,
+    +   839.8722699345107
+    -   1400,
+    -   840
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 1400
+    1: 840
+  actual:
+    0: 1399.5742331150357
+    1: 839.8722699345107
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/475497287281/scratchpad/wt/base/src/game/mossEnd.test.ts:129:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: the slide hands him to the ground at the run's own end point (pure): either end, any speed
+not ok 2 - the slide hands him to the ground at the run's own end point (pure): either end, any speed
+  ---
+  duration_ms: 0.715595
+  type: 'test'
+  location: '/tmp/claude-0/s/475497287281/scratchpad/wt/base/src/game/mossEnd.test.ts:139:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   1399.5742331150357,
+    +   839.8722699345107
+    -   1400,
+    -   840
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 1400
+    1: 840
+  actual:
+    0: 1399.5742331150357
+    1: 839.8722699345107
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/475497287281/scratchpad/wt/base/src/game/mossEnd.test.ts:148:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: normal: a ground end reached on a slope (DIRECT-47's run) hands him to the floor; his speed carries on (nothing pressed, and Right held)
+not ok 3 - normal: a ground end reached on a slope (DIRECT-47's run) hands him to the floor; his speed carries on (nothing pressed, and Right held)
+  ---
+  duration_ms: 41.259429
+  type: 'test'
+  location: '/tmp/claude-0/s/475497287281/scratchpad/wt/base/src/game/mossEnd.test.ts:154:3'
+  failureType: 'testCodeFailure'
+  error: 'nothing pressed: still on the moss after 8 s, at (1399.6, 839.9) v 58.2'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    handedOn (/tmp/claude-0/s/475497287281/scratchpad/wt/base/src/game/mossEnd.test.ts:96:10)
+    TestContext.<anonymous> (/tmp/claude-0/s/475497287281/scratchpad/wt/base/src/game/mossEnd.test.ts:155:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: normal: the run's FIRST end, reached going LEFT on a slope, hands him to the floor there
+ok 4 - normal: the run's FIRST end, reached going LEFT on a slope, hands him to the floor there
+  ---
+  duration_ms: 8.490033
+  type: 'test'
+  ...
+# Subtest: normal: a ground end whose floor lies a hair under it (the builder's check allows 1 px) hands him down onto that floor
+not ok 5 - normal: a ground end whose floor lies a hair under it (the builder's check allows 1 px) hands him down onto that floor
+  ---
+  duration_ms: 7.136933
+  type: 'test'
+  location: '/tmp/claude-0/s/475497287281/scratchpad/wt/base/src/game/mossEnd.test.ts:163:3'
+  failureType: 'testCodeFailure'
+  error: 'a floor 0.5 px under the end: still on the moss after 8 s, at (1399.6, 839.9) v 58.2'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    handedOn (/tmp/claude-0/s/475497287281/scratchpad/wt/base/src/game/mossEnd.test.ts:96:10)
+    TestContext.<anonymous> (/tmp/claude-0/s/475497287281/scratchpad/wt/base/src/game/mossEnd.test.ts:166:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: normal: a ground end reached at a CRAWL hands him to the floor: down a slope, and up one (just making it over the top)
+not ok 6 - normal: a ground end reached at a CRAWL hands him to the floor: down a slope, and up one (just making it over the top)
+  ---
+  duration_ms: 16.072022
+  type: 'test'
+  location: '/tmp/claude-0/s/475497287281/scratchpad/wt/base/src/game/mossEnd.test.ts:171:3'
+  failureType: 'testCodeFailure'
+  error: 'down a slope at a crawl: still on the moss after 4 s, at (1399.6, 839.9) v 58.2'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    handedOn (/tmp/claude-0/s/475497287281/scratchpad/wt/base/src/game/mossEnd.test.ts:96:10)
+    crawl (/tmp/claude-0/s/475497287281/scratchpad/wt/base/src/game/mossEnd.test.ts:176:7)
+    TestContext.<anonymous> (/tmp/claude-0/s/475497287281/scratchpad/wt/base/src/game/mossEnd.test.ts:183:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: easy: a ground end reached on a slope (DIRECT-47's run) hands him to the floor; his speed carries on (nothing pressed, and Right held)
+not ok 7 - easy: a ground end reached on a slope (DIRECT-47's run) hands him to the floor; his speed carries on (nothing pressed, and Right held)
+  ---
+  duration_ms: 6.710475
+  type: 'test'
+  location: '/tmp/claude-0/s/475497287281/scratchpad/wt/base/src/game/mossEnd.test.ts:154:3'
+  failureType: 'testCodeFailure'
+  error: 'nothing pressed: still on the moss after 8 s, at (1399.6, 839.9) v 58.2'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    handedOn (/tmp/claude-0/s/475497287281/scratchpad/wt/base/src/game/mossEnd.test.ts:96:10)
+    TestContext.<anonymous> (/tmp/claude-0/s/475497287281/scratchpad/wt/base/src/game/mossEnd.test.ts:155:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: easy: the run's FIRST end, reached going LEFT on a slope, hands him to the floor there
+ok 8 - easy: the run's FIRST end, reached going LEFT on a slope, hands him to the floor there
+  ---
+  duration_ms: 5.328352
+  type: 'test'
+  ...
+# Subtest: easy: a ground end whose floor lies a hair under it (the builder's check allows 1 px) hands him down onto that floor
+not ok 9 - easy: a ground end whose floor lies a hair under it (the builder's check allows 1 px) hands him down onto that floor
+  ---
+  duration_ms: 5.202392
+  type: 'test'
+  location: '/tmp/claude-0/s/475497287281/scratchpad/wt/base/src/game/mossEnd.test.ts:163:3'
+  failureType: 'testCodeFailure'
+  error: 'a floor 0.5 px under the end: still on the moss after 8 s, at (1399.6, 839.9) v 58.2'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    handedOn (/tmp/claude-0/s/475497287281/scratchpad/wt/base/src/game/mossEnd.test.ts:96:10)
+    TestContext.<anonymous> (/tmp/claude-0/s/475497287281/scratchpad/wt/base/src/game/mossEnd.test.ts:166:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: easy: a ground end reached at a CRAWL hands him to the floor: down a slope, and up one (just making it over the top)
+not ok 10 - easy: a ground end reached at a CRAWL hands him to the floor: down a slope, and up one (just making it over the top)
+  ---
+  duration_ms: 3.046227
+  type: 'test'
+  location: '/tmp/claude-0/s/475497287281/scratchpad/wt/base/src/game/mossEnd.test.ts:171:3'
+  failureType: 'testCodeFailure'
+  error: 'down a slope at a crawl: still on the moss after 4 s, at (1399.6, 839.9) v 58.2'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    handedOn (/tmp/claude-0/s/475497287281/scratchpad/wt/base/src/game/mossEnd.test.ts:96:10)
+    crawl (/tmp/claude-0/s/475497287281/scratchpad/wt/base/src/game/mossEnd.test.ts:176:7)
+    TestContext.<anonymous> (/tmp/claude-0/s/475497287281/scratchpad/wt/base/src/game/mossEnd.test.ts:183:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 2
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5517.978516
+EXIT 1

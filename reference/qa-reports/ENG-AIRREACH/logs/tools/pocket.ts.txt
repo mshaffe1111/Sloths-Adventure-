@@ -1,0 +1,14 @@
+import './src/game/headlessDom.ts';
+import { RealPlay } from './src/game/realPlay.ts';
+import { setDifficulty } from './src/game/difficulty.ts';
+for (const [id, s, v, pid, roof] of [['9-3', 'easy', 12, 49, 48], ['9-3', 'normal', 12, 49, 48], ['9-5', 'easy', 7, 90, 89], ['10-3', 'easy', 9, 17, 16], ['10-3', 'normal', 9, 17, 16], ['10-3', 'easy', 5, 19, 18]] as any[]) {
+  setDifficulty(s); const r: any = new RealPlay(id, v), p = r.p; const q = r.platforms.find((o: any) => o.id === pid), t = r.platforms.find((o: any) => o.id === roof);
+  if (s === 'easy' && pid !== 19) console.log(id, 'roof', JSON.stringify(t), '\n   floor', JSON.stringify(q));
+  for (let i = 0; i < 20; i++) r.frame({}); let n = 0, inn = 0; const on: any = {};
+  // every way he could press on it from outside: over the roof and 240 px either side, standing, running, jumping, doubling, ducking, punching and kicking
+  for (let x = q.x - 240; x <= q.x + q.width + 240; x += 12) for (const how of ['run', 'jump', 'double', 'down', 'punch', 'kick', 'mega']) for (const dir of [1, -1]) {
+    r.fly(x, t.y - 40, dir * 200, 0, 1); n++; for (let f = 0; f < 70; f++) { r.frame({ right: dir > 0 && how !== 'down', left: dir < 0 && how !== 'down', ...(how === 'down' ? { down: true } : {}), ...((how === 'jump' && f === 12) || (how === 'double' && (f === 12 || f === 24)) ? { press: true, jump: true } : {}), ...(how === 'punch' && f % 14 === 0 ? { punch: true } : {}), ...(how === 'kick' && f % 14 === 0 ? { kick: 0 } : {}), ...(how === 'mega' ? { down: true, punch: f % 14 === 0 } : {}) }); if (r.standingOn === pid || (p.y > q.y - 30 && p.x > q.x + 20 && p.x < q.x + q.width - 20 && p.y < q.y + 60)) { inn++; break; } }
+    on[r.standingOn] = (on[r.standingOn] ?? 0) + 1; if (t.broken) { console.log('ROOF BROKE', how); t.broken = false; } }
+  const cols = (r.stage.collectibles as any[]).filter((c) => c.x > q.x && c.x < q.x + q.width && c.y > t.y + t.height - 2 && c.y < q.y + 10).map((c) => `${c.type}@${Math.round(c.x)},${Math.round(c.y)}`);
+  console.log(`${id} ${s} ${v}: ${n} tries from outside, in the pocket ${inn}; pickups laid in it here: ${cols.join(' ') || 'none'}; stood on ${JSON.stringify(on)}`);
+}

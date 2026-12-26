@@ -1,0 +1,21 @@
+# \# normal keys: jumps taken at frames 1 2 3 4 5 6 past the end; 12 lost
+# \# normal touch: jumps taken at frames 1 2 3 4 5 6 past the end; 31 lost
+# \# normal pad: jumps taken at frames 1 2 3 4 5 6 past the end; 12 lost
+# \# easy keys: jumps taken at frames 1 2 3 4 5 6 7 past the end; 12 lost
+# \# easy touch: jumps taken at frames 1 2 3 4 5 6 7 past the end; 31 lost
+# \# easy pad: jumps taken at frames 1 2 3 4 5 6 7 past the end; 12 lost
+not ok 1 - normal, keys: a jump pressed in the grace after a ledge's end is a full jump, whatever climb tops out beside it
+not ok 2 - normal, touch: a jump pressed in the grace after a ledge's end is a full jump, whatever climb tops out beside it
+not ok 3 - normal, pad: a jump pressed in the grace after a ledge's end is a full jump, whatever climb tops out beside it
+not ok 4 - easy, keys: a jump pressed in the grace after a ledge's end is a full jump, whatever climb tops out beside it
+not ok 5 - easy, touch: a jump pressed in the grace after a ledge's end is a full jump, whatever climb tops out beside it
+not ok 6 - easy, pad: a jump pressed in the grace after a ledge's end is a full jump, whatever climb tops out beside it
+ok 7 - normal: from the ledge itself the same: a jump beside a climb's top is never taken by it on its way up, the ledge level with the top or up to 14 px under it
+ok 8 - easy: from the ledge itself the same: a jump beside a climb's top is never taken by it on its way up, the ledge level with the top or up to 14 px under it
+ok 9 - normal: plainly reaching for the climb, he takes it: down, a climb that goes on up past the ledge, or a press after the grace
+ok 10 - easy: plainly reaching for the climb, he takes it: down, a climb that goes on up past the ledge, or a press after the grace
+not ok 11 - 3-7 normal, the let-down climb at x 10,024: a jump 0 to 3 frames past the ledge's end takes the shimmy root
+not ok 12 - 3-7 easy, the let-down climb at x 10,024: a jump 0 to 3 frames past the ledge's end takes the shimmy root
+# pass 4
+# fail 8
+EXIT 1

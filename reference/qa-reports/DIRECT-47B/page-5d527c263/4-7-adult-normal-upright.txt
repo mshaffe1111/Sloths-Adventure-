@@ -1,0 +1,23 @@
+{"stage":"4-7","bot":"adult","setting":"normal","orient":"upright","wall":160,"end":"shrine","g":146.2,"x":49396,"exitX":49390,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[29,29],"endText":"×3","gaps":{"n":9012,"median":17,"p95":17,"max":450,"over50":9}}
+  GAP>50 {"ms":450,"x":203,"g":1.1,"moss":false}
+  GAP>50 {"ms":67,"x":1497,"g":5,"moss":true}
+  GAP>50 {"ms":83,"x":17090,"g":43,"moss":false}
+  GAP>50 {"ms":67,"x":17090,"g":43,"moss":false}
+  GAP>50 {"ms":67,"x":17090,"g":43,"moss":false}
+  GAP>50 {"ms":67,"x":17090,"g":43,"moss":false}
+  GAP>50 {"ms":67,"x":17090,"g":43,"moss":false}
+  GAP>50 {"ms":67,"x":21271,"g":54.3,"moss":true}
+  GAP>50 {"ms":83,"x":21875,"g":55.4,"moss":false}
+  SAID 2.7s x659: DotFlick up to hop up or over.Skip tips
+  SAID 6.8s x2209: DotOn wet moss you slide. You can still jump!Tap here when you've read it. I'll wait!
+  SAID 30.8s x13034: DotJump at the edge for the high road!
+  SAID 51.8s x20226: DotA shadow means a rock. Jump it!
+  SAID 56.4s x22266: Dot+1A shadow means a rock. Jump it!
+  SAID 56.9s x22404: Dot+2A shadow means a rock. Jump it!
+  SAID 58.5s x22836: DotWarm air off the falls! Open your leaf and ride it up.
+  SAID 63s x24830: Dot+2Warm air off the falls! Open your leaf and ride it up.
+  SAID 65.1s x25392: DotWarm air off the falls! Open your leaf and ride it up.
+  SAID 79.3s x31776: DotSlide your thumb up to climb.
+  SAID 105.8s x35419: DotSlide your thumb down to climb down.
+  SAID 136s x46152: DotA flag! Fall, and you start again here.
+  SAID 141.7s x48926: DotReach the shrine to finish the stage.

@@ -64,6 +64,14 @@ export function buildW2Stage(config: LevelConfig, seed = 1, plan: W2Plan): Gener
   return st;
 }
 
+/** the most room between two flags on these stages (px; levels.test.ts holds every stage under 2300): the beats' own flags stood up to 3,630 apart (the lead,
+ *  12-22). stageGenerator.ts lays the ones between with easyMode.ts capFlagSpans, last, so nothing else of the stage moves */
+export const W2_FLAG_SPAN = 2290;
+/** and the most from the last flag to the shrine (the same test: under 2000) */
+export const W2_LAST_SPAN = 1990;
+/** the ground such a flag may stand on: the banks, never an island of a basin that floods */
+export const dryBanks = (st: { platforms: readonly Platform[] }): number[] => st.platforms.filter((p) => p.type === 'solid' && p.style === 'log').map((p) => p.id);
+
 function buildW2Plan(config: LevelConfig, seed: number, plan: W2Plan): GeneratedStage & { proto: ProtoExtras } {
   const R = stream(seed * 7 + 2);
   const P: Platform[] = [];

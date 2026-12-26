@@ -1,0 +1,155 @@
+TAP version 13
+# Subtest: the toy lays one moss run, as written, and the moss piece draws it behind the platforms
+ok 1 - the toy lays one moss run, as written, and the moss piece draws it behind the platforms
+  ---
+  duration_ms: 15.72641
+  type: 'test'
+  ...
+# Subtest: the run is laid out smooth: joined end to end, a dip bends up (curvature < 0), a crest bends down (> 0), no corner
+ok 2 - the run is laid out smooth: joined end to end, a dip bends up (curvature < 0), a crest bends down (> 0), no corner
+  ---
+  duration_ms: 1.209267
+  type: 'test'
+  ...
+# Subtest: normal: with no input he slides; the speed comes from the ground, a rise slows him, he rests on the rest pool and stays
+ok 3 - normal: with no input he slides; the speed comes from the ground, a rise slows him, he rests on the rest pool and stays
+  ---
+  duration_ms: 29.499749
+  type: 'test'
+  ...
+# Subtest: normal: the same slide twice is the same, frame for frame (the fixed step)
+ok 4 - normal: the same slide twice is the same, frame for frame (the fixed step)
+  ---
+  duration_ms: 10.070483
+  type: 'test'
+  ...
+# Subtest: normal: walking on from the rest pool takes him onto the next slope, where Right does nothing and the slope is his speed
+ok 5 - normal: walking on from the rest pool takes him onto the next slope, where Right does nothing and the slope is his speed
+  ---
+  duration_ms: 16.912265
+  type: 'test'
+  ...
+# Subtest: normal: a tap on a slope jumps off its face; he lands back on the moss and keeps sliding
+ok 6 - normal: a tap on a slope jumps off its face; he lands back on the moss and keeps sliding
+  ---
+  duration_ms: 3.95968
+  type: 'test'
+  ...
+# Subtest: normal: at the lip, Jump pressed and held opens the leaf over the gap to the landing; no jump drops him into the pit
+ok 7 - normal: at the lip, Jump pressed and held opens the leaf over the gap to the landing; no jump drops him into the pit
+  ---
+  duration_ms: 22.1347
+  type: 'test'
+  ...
+# Subtest: normal: hurt on the moss: a heart, the slide slowed, no knock-back
+ok 8 - normal: hurt on the moss: a heart, the slide slowed, no knock-back
+  ---
+  duration_ms: 3.193162
+  type: 'test'
+  ...
+# Subtest: easy: with no input he slides; the speed comes from the ground, a rise slows him, he rests on the rest pool and stays
+ok 9 - easy: with no input he slides; the speed comes from the ground, a rise slows him, he rests on the rest pool and stays
+  ---
+  duration_ms: 5.038838
+  type: 'test'
+  ...
+# Subtest: easy: the same slide twice is the same, frame for frame (the fixed step)
+ok 10 - easy: the same slide twice is the same, frame for frame (the fixed step)
+  ---
+  duration_ms: 5.926996
+  type: 'test'
+  ...
+# Subtest: easy: walking on from the rest pool takes him onto the next slope, where Right does nothing and the slope is his speed
+ok 11 - easy: walking on from the rest pool takes him onto the next slope, where Right does nothing and the slope is his speed
+  ---
+  duration_ms: 12.765191
+  type: 'test'
+  ...
+# Subtest: easy: a tap on a slope jumps off its face; he lands back on the moss and keeps sliding
+ok 12 - easy: a tap on a slope jumps off its face; he lands back on the moss and keeps sliding
+  ---
+  duration_ms: 2.215411
+  type: 'test'
+  ...
+# Subtest: easy: at the lip, Jump pressed and held opens the leaf over the gap to the landing; no jump drops him into the pit
+ok 13 - easy: at the lip, Jump pressed and held opens the leaf over the gap to the landing; no jump drops him into the pit
+  ---
+  duration_ms: 16.07043
+  type: 'test'
+  ...
+# Subtest: easy: hurt on the moss: a heart, the slide slowed, no knock-back
+ok 14 - easy: hurt on the moss: a heart, the slide slowed, no knock-back
+  ---
+  duration_ms: 1.518408
+  type: 'test'
+  ...
+# Subtest: the slide itself steps the same from the same start (pure), and he is never at rest on a slope
+ok 15 - the slide itself steps the same from the same start (pure), and he is never at rest on a slope
+  ---
+  duration_ms: 0.325821
+  type: 'test'
+  ...
+# Subtest: the builder's check: too steep, a ground end with no floor: neither lays; a basin is a fault only without the set-back (planted)
+ok 16 - the builder's check: too steep, a ground end with no floor: neither lays; a basin is a fault only without the set-back (planted)
+  ---
+  duration_ms: 1.832239
+  type: 'test'
+  ...
+# Subtest: normal: the level check slides the run: the landing over the gap is reached; with no moss, or past the leaf's reach, it is not
+ok 17 - normal: the level check slides the run: the landing over the gap is reached; with no moss, or past the leaf's reach, it is not
+  ---
+  duration_ms: 64.42313
+  type: 'test'
+  ...
+# Subtest: easy: the level check slides the run: the landing over the gap is reached; with no moss, or past the leaf's reach, it is not
+ok 18 - easy: the level check slides the run: the landing over the gap is reached; with no moss, or past the leaf's reach, it is not
+  ---
+  duration_ms: 29.350402
+  type: 'test'
+  ...
+# Subtest: normal: the real-engine search rides the slide: the shrine is reached from the top, no place strands him
+ok 19 - normal: the real-engine search rides the slide: the shrine is reached from the top, no place strands him
+  ---
+  duration_ms: 29.379278
+  type: 'test'
+  ...
+# Subtest: easy: the real-engine search rides the slide: the shrine is reached from the top, no place strands him
+ok 20 - easy: the real-engine search rides the slide: the shrine is reached from the top, no place strands him
+  ---
+  duration_ms: 20.19666
+  type: 'test'
+  ...
+# Subtest: a jump off the moss never takes his speed across: up an up-ramp (a lip) it keeps the slide's whole run, and rises off the face
+ok 21 - a jump off the moss never takes his speed across: up an up-ramp (a lip) it keeps the slide's whole run, and rises off the face
+  ---
+  duration_ms: 0.134988
+  type: 'test'
+  ...
+# Subtest: a valley is legal only because the engine sets him back from it: with the set-back taken away the check finds the trap (planted)
+ok 22 - a valley is legal only because the engine sets him back from it: with the set-back taken away the check finds the trap (planted)
+  ---
+  duration_ms: 0.691729
+  type: 'test'
+  ...
+# Subtest: normal: stopped in a valley he is set back to the flag after MOSS.stuck, nothing lost; Dot says so the first time only
+ok 23 - normal: stopped in a valley he is set back to the flag after MOSS.stuck, nothing lost; Dot says so the first time only
+  ---
+  duration_ms: 10.240484
+  type: 'test'
+  ...
+# Subtest: easy: stopped in a valley he is set back to the flag after MOSS.stuck, nothing lost; Dot says so the first time only
+ok 24 - easy: stopped in a valley he is set back to the flag after MOSS.stuck, nothing lost; Dot says so the first time only
+  ---
+  duration_ms: 12.643865
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1093.394701
+EXIT 0

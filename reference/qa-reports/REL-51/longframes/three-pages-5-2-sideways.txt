@@ -1,0 +1,12 @@
+sideways m2 5-2 x1: middle 27.3 p95 42.3 worst 162.2 | over 60: x793 87.8; x1753 97.4; x2038 68.4; x2959 69.8; x3073 64.4; x3529 77.4; x4327 63.1; x4432 69.5; x6493 60.7; x10939 62.7; x12326 162.2; x12336 149.1; x12421 82.6; x12431 67.9; x12469 63.2; x18007 91
+sideways 5-2: pictures unpacked on the main thread inside a frame: 10, 183 ms in all; off it or between frames: 1
+   f125 x 1753 frame 97.4 ms: 65 ms 2048x1782 | props-atlas.webp 2048x1782, never drawn before in the walk
+   f155 x 2038 frame 68.4 ms: 33 ms 2048x498 | no picture came back in it
+   f215 x 2608 frame 50.3 ms: 19.7 ms 1024x452 | plants-atlas.webp 1024x452, never drawn before in the walk
+   f383 x 4204 frame 40.8 ms: 17.2 ms 1024x1003 | no picture came back in it
+   f645 x 6693 frame 33 ms: 6.7 ms 1024x269 | no picture came back in it
+   f706 x 7272 frame 28 ms: 2.8 ms 448x196 | no picture came back in it
+   f1652 x 16259 frame 29.7 ms: 2.8 ms 448x196 | no picture came back in it
+   f1971 x 19290 frame 37.5 ms: 5.3 ms 633x399 | dry-bough.webp 633x399, never drawn before in the walk
+   f2085 x 20373 frame 31.6 ms: 4 ms 1024x146 | w4-grit.webp 1024x146, never drawn before in the walk
+   f2378 x 23156 frame 61.3 ms: 26.5 ms 2048x498 | no picture came back in it

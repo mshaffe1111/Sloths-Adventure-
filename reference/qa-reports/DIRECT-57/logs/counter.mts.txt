@@ -1,0 +1,10 @@
+import '/home/user/Sloths-Adventure-/src/game/headlessDom.ts';
+const R='/home/user/Sloths-Adventure-/';
+const { setDifficulty } = await import(R+'src/game/difficulty.ts'); const { CAST_BOTS, castRun } = await import(R+'tools/inspect/castBots.ts'); const { firstTimer } = await import(R+'tools/inspect/firsttimer.ts');
+const { MARKS_57, TREE57 } = await import(R+'src/game/direct/level57.ts');
+const [bot, seed]=process.argv.slice(2);
+for (const s of Object.keys((CAST_BOTS as any)[bot])) { setDifficulty(s as any); const lines=(MARKS_57 as any)[s].storeys.map((q:any)=>q.y); const at=(h:number)=>{let k=0; for(let i=0;i<lines.length;i++) if(h>=lines[i]-270) k=i+1; return k;};
+ // a fall: from the last floor he stood on to one more than 230 px under it
+ let back:any=null, nf=0; const waits:any[]=[]; let py=0, last=0, lx=0, falls:any[]=[], i=0;
+ const r=firstTimer('5-7', +seed, (CAST_BOTS as any)[bot][s], { cap:480, dotSetting:true, knows:['double','jump','glide'], realInput:true, onFrame:(sim:any)=>{ const p=sim.p, h=TREE57.ground-p.y; i++; if(h-py>280) falls.push({t:+(i/30).toFixed(0),from:at(last),x:Math.round(lx),h:Math.round(last),drop:9999}); py=h; if(back&&(p.grounded||p.climbing)&&h>=back.h-25&&(back.from===10?p.x>back.x-90:Math.abs(p.x-back.x)<260)){ waits.push({...back,s:+((i/30)-back.t).toFixed(1)}); back=null; } if(falls.length>nf){ nf=falls.length; const f=falls[nf-1]; if(!back) back={h:f.h,x:f.x,t:i/30,from:f.from}; } if(p.climbing){ last=h; lx=p.x; } else if(p.grounded){ if(last-h>230&&!(last>3650&&last<3760&&h<3260)) falls.push({t:+(i/30).toFixed(0),from:at(last),x:Math.round(lx),h:Math.round(last),drop:Math.round(last-h)}); last=h; lx=p.x; } } });
+ console.log(JSON.stringify({bot,s,seed:+seed,pass:r.end==='shrine'&&(r.stuck??[]).every((q:any)=>!q.rescued),time:r.time??480,end:r.end,resc:(r.stuck??[]).filter((q:any)=>q.rescued).length,lives:(r as any).lives??0,hits:Array.isArray((r as any).hits)?(r as any).hits.length:((r as any).hits??0),falls,waits,stuck:(r.stuck??[]).slice(0,4).map((q:any)=>({...q,x:Math.round(q.x)+'@'+Math.round(TREE57.ground-(q.y??0))}))})); }

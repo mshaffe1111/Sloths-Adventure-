@@ -1,0 +1,33 @@
+diff --git a/src/game/scenery.ts b/src/game/scenery.ts
+index ff5d58918..b33eb5517 100644
+--- a/src/game/scenery.ts
++++ b/src/game/scenery.ts
+@@ -2725,7 +2725,8 @@ function spareFits(im: Layer, n: number, grade?: string): void {
+   fits.set(im, live!);
+ }
+ /** a set's copies unpacked aside are let go (stripAside.ts) */
+-const letSetGo = (s: PaintedSet): void => { for (const im of [s.far, s.mid, s.near, s.sky, s.midup]) letAsideGo(im); };
++const stripsOf = (s: PaintedSet) => [s.far, s.mid, s.near, s.sky, s.midup];
++const letSetGo = (s: PaintedSet, keep: PaintedSet | null = null): void => { for (const im of stripsOf(s)) if (!keep || !stripsOf(keep).includes(im)) letAsideGo(im); };
+ // (a set let go by paintedBackdrops.ts, a new stage's start or a third world's: its fits with it)
+ onSetGone((set) => { for (const im of [set.far, set.mid, set.near]) if (im) freeFits(im); letSetGo(set); });
+ function freeFits(im: Layer): void {
+@@ -2909,14 +2910,16 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
+         fitAway = away;
+         const m = planned(q, g);
+         fitSliced = fitAway = false;
+-        // (every fit of it is cut: its unpacked copies go. Under the title card the lighter picture steps' are still to come: stageReady.ts)
+-        if (m === 'fit' && !warming && !going) letSetGo(q);
+         if (wait) fitBudget = kept;
+         return m;
+       };
+       fitBudget = warming ? Infinity : 1;
+       const mA = ltA ? plan(ltA, gA) : 'raw', mB = ltB ? plan(ltB, gB) : 'raw';
+       stripMode = 'raw';
++      // (every fit of a set is cut: its unpacked copies go. Under the title card the lighter picture steps' are still to come: stageReady.ts.
++      //  Not one the other light is still to be cut from: up a climb they are the same strips in two grades, and 5-7's evening, sent for every frame and
++      //  let go by its dusk the next, never came: READ-2, 12-23)
++      if (!warming && !going) for (const [q, m, o, mo] of [[ltA, mA, ltB, mB], [ltB, mB, ltA, mA]] as const) if (q && m === 'fit') letSetGo(q, mo === 'fit' ? null : o);
+       if (warming) return;
+       if (lt.pair.rise) {
+         // (BY HEIGHT: the same trees twice, so each strip of the second mood comes in over the first's own, column on column: no ghosts)

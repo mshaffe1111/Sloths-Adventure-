@@ -199,7 +199,7 @@ export const W8_MANIFEST: WorldManifest = {
   sections: [],
   handBuilt: ['8-4', '8-7', '8-10'],
   // (the dark is 8-1's, the roosts 8-2's (8-4 is hand-built now), the moonlight glides 8-6's; the shut shrine is said in each fight stage's own gate)
-  lessons: { ocelot: '3-9', jaguar: '3-9', boa: '1-9', tayra: '6-2', harpy: '8-8', [W8_LESSON.dark]: '8-1', [W8_LESSON.roost]: '8-2', [W8_LESSON.glide]: '8-6', [W8_LESSON.batRun]: '8-1', [W8_LESSON.bounce]: '8-5', [W8_LESSON.doze]: '8-1' },
+  lessons: { ocelot: '3-9', jaguar: '3-9', boa: '1-9', tayra: '6-5', harpy: '8-8', [W8_LESSON.dark]: '8-1', [W8_LESSON.roost]: '8-2', [W8_LESSON.glide]: '8-6', [W8_LESSON.batRun]: '8-1', [W8_LESSON.bounce]: '8-5', [W8_LESSON.doze]: '8-1' },
   tips: W8_TIPS,
 };
 

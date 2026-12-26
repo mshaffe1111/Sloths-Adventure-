@@ -1,0 +1,15 @@
+import '../../src/game/headlessDom.ts';
+import { RealPlay } from '../../src/game/realPlay.ts';
+import { setDifficulty } from '../../src/game/difficulty.ts';
+const near = (r: any, a: number, b: number, y: number) => r.platforms.filter((q: any) => q.x < b && q.x + q.width > a && q.y < y + 200 && q.y + q.height > y - 260).sort((m: any, n: any) => m.x - n.x).map((q: any) => `${q.id}:${q.type}${q.x}..${q.x + q.width}@${q.y}h${q.height}`).join('  ');
+setDifficulty('easy');
+let r: any = new RealPlay('1-1', 10); console.log('easy 10 (level 287):', near(r, 5500, 5960, 1485));
+for (const [v, a, b, dir, ay] of [[32, 21493, 21770, 1, 1029], [11, 17939, 17660, -1, 730], [37, 22714, 23001, 1, 1108]] as const) {
+  r = new RealPlay('1-1', v); for (let i = 0; i < 45; i++) r.frame({}); console.log(`easy ${v}:`, near(r, Math.min(a, b) - 120, Math.max(a, b) + 120, ay));
+  // a real run-up along the ledge, from 260 px back (or its other end), pressed at each px of the last 70 and up to 20 past the end; the second press at each beat; both held full
+  let best: string[] = [], n = 0, tried = 0; const A = r.platforms.find((q: any) => (dir > 0 ? q.x + q.width === a : q.x === a) && q.y === ay);
+  for (let press = -40; press <= 21; press += 3) for (let d2 = 6; d2 <= 24; d2++) for (const h of [11, 14]) { const p = r.p; const back = Math.min(260, A.width - 24);
+    r.stand(a - dir * back, ay); Object.assign(p, { vx: 0, vy: 0, jumpsLeft: 2, invincibleTimer: 1e6 }); let t = -1, res = ''; tried++;
+    for (let f = 0; f < 140; f++) { if (t < 0 && (p.x - a) * dir >= press - 9 && p.grounded) t = 0; const P = t === 0 || t === d2; r.frame({ right: dir > 0, left: dir < 0, ...(P ? { press: true, jump: true } : t > 0 && ((t < h && t < d2) || (t > d2 && t < d2 + h)) ? { jump: true } : {}) }); if (t >= 0) t++; if (t > 2 && p.grounded) { res = r.standingOn === r.platforms.find((q: any) => (dir > 0 ? q.x === b : q.x + q.width === b) && Math.abs(q.y - ay) < 90)?.id ? 'ON' : ''; break; } if (p.y > ay + 220) break; }
+    if (res) { n++; if (best.length < 4) best.push(`pressed ${press} px from the end, 2nd ${(d2 / 30).toFixed(2)} s, held ${(h / 30).toFixed(2)}`); } }
+  console.log(`   from a stand, his own run-up: lands ${n} of ${tried}; ${best.join(' | ')}`); }

@@ -1,0 +1,14 @@
+the Claw by the shared hand (version 1.1, 2026-12-23), 200 tries each; the habits are guesses: say "about"
+normal under  sure      misses   7 of 200 (4%) {"only ducked":7}
+normal under  ordinary  misses  11 of 200 (6%) {"only ducked":11}
+normal under  child     misses  18 of 200 (9%) {"only ducked":18}
+normal up     sure      misses   0 of 200 (0%) {}
+normal up     ordinary  misses   0 of 200 (0%) {}
+normal up     child     misses   5 of 200 (3%) {"hopped off":5}
+normal round  sure      misses   0 of 200 (0%) {}
+normal round  ordinary  misses   0 of 200 (0%) {}
+normal round  child     misses   0 of 200 (0%) {}
+normal catch  sure      misses   7 of 200 (4%) {"leaf shut early":7}
+normal catch  ordinary  misses   7 of 200 (4%) {"leaf shut early":7}
+normal catch  child     misses  14 of 200 (7%) {"leaf shut early":14}
+EXIT 0

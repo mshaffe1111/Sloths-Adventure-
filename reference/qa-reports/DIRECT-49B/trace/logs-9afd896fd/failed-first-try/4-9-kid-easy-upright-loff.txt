@@ -1,0 +1,17 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5249/index.html?autostart=1&level=4-9&layout=1&lessons=off
+Call log:
+[2m  - navigating to "http://127.0.0.1:5249/index.html?autostart=1&level=4-9&layout=1&lessons=off", waiting until "load"[22m
+
+    at /tmp/claude-0/s/225086279628/scratchpad/wt-head/reference/qa-reports/DIRECT-49/tools/pagebot49.mjs:123:12 {
+  log: [
+    '  - navigating to "http://127.0.0.1:5249/index.html?autostart=1&level=4-9&layout=1&lessons=off", waiting until "load"'
+  ],
+  name: 'Error'
+}
+
+Node.js v22.24.0
+EXIT 1

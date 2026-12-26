@@ -1,0 +1,13 @@
+4-9 normal: levelCheck ok true; shrine reached true; collected 50; missed 0; traps 0; dieOnly 0; level-check platforms the engine never reaches 17
+  door at x 12884: from p16.31 to p17.32
+  door at x 18916: from p42.40 to p43.41
+  door at x 24947: from p55.47 to p56.49
+  door at x 30979: from p69.55 to p70.58
+  door at x 33995: from p79.59 to p80.60
+4-9 easy: levelCheck ok true; shrine reached true; collected 56; missed 0; traps 0; dieOnly 0; level-check platforms the engine never reaches 17
+  door at x 12884: from p16.30 to p17.31
+  door at x 18916: from p42.39 to p43.40
+  door at x 24947: from p55.46 to p56.48
+  door at x 30979: from p69.56 to p70.57
+  door at x 33995: from p79.58 to p80.59
+EXIT 0

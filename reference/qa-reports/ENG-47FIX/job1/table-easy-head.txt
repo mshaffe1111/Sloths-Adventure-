@@ -1,0 +1,56 @@
+1-4	up	graph yes	base 38 first x1148 top10984	head 0 (none)	foot-goes-on 4	LOST 4 [x658 top1458; x618 top1018; x538 top1018; x458 top1018]	FALSE-KEPT 0
+1-5	right	graph yes	base 23 first x5500 top428	head 20 first x5500 top428	foot-goes-on 23	LOST 3 [x15114 top425; x24859 top396; x29195 top394]	FALSE-KEPT 0
+1-10	right	graph yes	base 1 first x780 top290	head 1 first x780 top290	foot-goes-on 1	LOST 0	FALSE-KEPT 0
+2-6	up	graph yes	base 14 first x1610 top6996	head 0 (none)	foot-goes-on 0	LOST 0	FALSE-KEPT 0
+2-7	left	graph yes	base 2 first x17197 top1220	head 1 first x17197 top1220	foot-goes-on 2	LOST 1 [x16388 top751]	FALSE-KEPT 0
+3-1	down	graph yes	base 21 first x1071 top580	head 21 first x1071 top580	foot-goes-on 21	LOST 0	FALSE-KEPT 0
+3-2	right	graph yes	base 1 first x4094 top590	head 0 (none)	foot-goes-on 0	LOST 0	FALSE-KEPT 0
+3-4	right	graph yes	base 3 first x9674 top2410	head 0 (none)	foot-goes-on 0	LOST 0	FALSE-KEPT 0
+3-6	right	graph yes	base 4 first x7476 top1100	head 1 first x8900 top500	foot-goes-on 1	LOST 0	FALSE-KEPT 0
+3-7	right	graph yes	base 7 first x500 top850	head 6 first x544 top1100	foot-goes-on 4	LOST 0	FALSE-KEPT 2 [x544 top1100; x1124 top1350]
+3-9	right	graph yes	base 1 first x14576 top860	head 1 first x14576 top860	foot-goes-on 1	LOST 0	FALSE-KEPT 0
+4-1	up	graph yes	base 19 first x536 top5800	head 0 (none)	foot-goes-on 0	LOST 0	FALSE-KEPT 0
+4-2	right	graph yes	base 16 first x736 top1680	head 13 first x2400 top560	foot-goes-on 8	LOST 1 [x8186 top1800]	FALSE-KEPT 6 [x2400 top560; x3830 top1980; x4950 top2040; x7840 top2100; x9450 top2160; x11050 top2220]
+4-3	right	graph yes	base 4 first x1124 top1500	head 4 first x1124 top1500	foot-goes-on 0	LOST 0	FALSE-KEPT 4 [x1124 top1500; x3924 top1340; x4844 top1340; x13284 top820]
+4-6	up	graph yes	base 10 first x2024 top6400	head 0 (none)	foot-goes-on 10	LOST 10 [x2024 top6400; x5124 top6000; x7104 top5600; x7884 top5200; x8664 top4800; x9444 top4400; x11784 top4000; x13304 top3620; x16724 top3240; x18224 top2390]	FALSE-KEPT 0
+4-7	right	graph yes	base 6 first x8906 top2480	head 0 (none)	foot-goes-on 0	LOST 0	FALSE-KEPT 0
+4-8	right	graph yes	base 7 first x3300 top1720	head 0 (none)	foot-goes-on 0	LOST 0	FALSE-KEPT 0
+4-9	right	graph yes	base 7 first x2263 top3606	head 1 first x9487 top2681	foot-goes-on 0	LOST 0	FALSE-KEPT 1 [x9487 top2681]
+5-M	right	graph NONE	base 10 first x4545 top345	head 0 (none)	foot-goes-on 0	LOST 0	FALSE-KEPT 0
+5-6	right	graph yes	base 8 first x1260 top552	head 1 first x15091 top522	foot-goes-on 4	LOST 3 [x1260 top552; x4148 top552; x5553 top537]	FALSE-KEPT 0
+5-8	up	graph yes	base 9 first x1055 top7091	head 0 (none)	foot-goes-on 1	LOST 1 [x1055 top7091]	FALSE-KEPT 0
+6-1	right	graph yes	base 6 first x7857 top408	head 0 (none)	foot-goes-on 5	LOST 5 [x7857 top408; x9427 top430; x16381 top415; x21431 top417; x28598 top417]	FALSE-KEPT 0
+6-6	right	graph yes	base 8 first x5502 top305	head 0 (none)	foot-goes-on 2	LOST 2 [x10365 top405; x27561 top460]	FALSE-KEPT 0
+6-7	right	graph yes	base 2 first x9926 top330	head 0 (none)	foot-goes-on 0	LOST 0	FALSE-KEPT 0
+6-8	up	graph yes	base 30 first x1050 top10404	head 0 (none)	foot-goes-on 11	LOST 11 [x1348 top9521; x988 top9521; x574 top9011; x386 top8032; x606 top8032; x1081 top7516; x599 top4270; x959 top4270; x1370 top3752; x922 top3246; x1346 top2733]	FALSE-KEPT 0
+7-2	up	graph yes	base 14 first x480 top8726	head 0 (none)	foot-goes-on 0	LOST 0	FALSE-KEPT 0
+7-3	right	graph yes	base 8 first x3417 top398	head 0 (none)	foot-goes-on 0	LOST 0	FALSE-KEPT 0
+7-5	right	graph yes	base 1 first x14159 top299	head 0 (none)	foot-goes-on 0	LOST 0	FALSE-KEPT 0
+7-7	right	graph yes	base 6 first x3307 top338	head 0 (none)	foot-goes-on 0	LOST 0	FALSE-KEPT 0
+7-8	up	graph yes	base 10 first x2913 top7263	head 0 (none)	foot-goes-on 0	LOST 0	FALSE-KEPT 0
+7-9	right	graph yes	base 1 first x9246 top331	head 0 (none)	foot-goes-on 0	LOST 0	FALSE-KEPT 0
+8-1	right	graph yes	base 7 first x7551 top297	head 1 first x7551 top297	foot-goes-on 1	LOST 0	FALSE-KEPT 0
+8-4	right	graph yes	base 5 first x6907 top728	head 0 (none)	foot-goes-on 0	LOST 0	FALSE-KEPT 0
+8-5	right	graph yes	base 23 first x834 top430	head 0 (none)	foot-goes-on 2	LOST 2 [x834 top430; x13083 top342]	FALSE-KEPT 0
+8-7	up	graph yes	base 11 first x620 top7726	head 0 (none)	foot-goes-on 0	LOST 0	FALSE-KEPT 0
+8-9	right	graph yes	base 14 first x2386 top276	head 0 (none)	foot-goes-on 2	LOST 2 [x21789 top324; x24802 top324]	FALSE-KEPT 0
+9-1	right	graph yes	base 2 first x15664 top324	head 1 first x15664 top324	foot-goes-on 1	LOST 0	FALSE-KEPT 0
+9-2	up	graph yes	base 13 first x1138 top7473	head 0 (none)	foot-goes-on 0	LOST 0	FALSE-KEPT 0
+9-3	right	graph yes	base 2 first x3125 top349	head 1 first x12906 top344	foot-goes-on 2	LOST 1 [x3125 top349]	FALSE-KEPT 0
+9-4	right	graph yes	base 6 first x1927 top383	head 1 first x14182 top219	foot-goes-on 3	LOST 2 [x1927 top383; x4228 top383]	FALSE-KEPT 0
+9-5	right	graph yes	base 3 first x1960 top324	head 1 first x12393 top318	foot-goes-on 1	LOST 0	FALSE-KEPT 0
+9-6	right	graph yes	base 1 first x15131 top347	head 1 first x15131 top347	foot-goes-on 1	LOST 0	FALSE-KEPT 0
+9-7	up	graph yes	base 10 first x1863 top7363	head 0 (none)	foot-goes-on 0	LOST 0	FALSE-KEPT 0
+9-8	right	graph yes	base 5 first x1941 top523	head 1 first x14887 top551	foot-goes-on 3	LOST 2 [x1941 top523; x3619 top543]	FALSE-KEPT 0
+9-9	right	graph yes	base 3 first x9036 top330	head 3 first x9036 top330	foot-goes-on 3	LOST 0	FALSE-KEPT 0
+10-1	right	graph yes	base 1 first x15429 top351	head 1 first x15429 top351	foot-goes-on 1	LOST 0	FALSE-KEPT 0
+10-2	up	graph yes	base 11 first x2396 top6314	head 0 (none)	foot-goes-on 0	LOST 0	FALSE-KEPT 0
+10-3	right	graph yes	base 11 first x2934 top300	head 3 first x6259 top348	foot-goes-on 5	LOST 2 [x17953 top383; x20487 top383]	FALSE-KEPT 0
+10-4	up	graph yes	base 13 first x852 top6976	head 0 (none)	foot-goes-on 0	LOST 0	FALSE-KEPT 0
+10-5	up	graph yes	base 10 first x1768 top7857	head 0 (none)	foot-goes-on 0	LOST 0	FALSE-KEPT 0
+10-6	right	graph yes	base 2 first x13030 top307	head 1 first x13030 top307	foot-goes-on 2	LOST 1 [x23378 top320]	FALSE-KEPT 0
+10-7	right	graph yes	base 1 first x16639 top330	head 1 first x16639 top330	foot-goes-on 1	LOST 0	FALSE-KEPT 0
+10-8	up	graph yes	base 11 first x480 top9451	head 0 (none)	foot-goes-on 0	LOST 0	FALSE-KEPT 0
+10-9	right	graph yes	base 2 first x10990 top349	head 1 first x18936 top325	foot-goes-on 2	LOST 1 [x10990 top349]	FALSE-KEPT 0
+COUNTS easy layout 1: stages with a way-down trunk base 54 head 24; trunks base 464 head 87; LOST (head drops, its foot goes on: read each) 54; FALSE-KEPT (head keeps, foot a dead end) 13
+EXIT 0

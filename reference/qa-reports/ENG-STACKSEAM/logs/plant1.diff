@@ -1,0 +1,13 @@
+diff --git a/src/game/groundStack.ts b/src/game/groundStack.ts
+index 49cc1e016..3262c8be9 100644
+--- a/src/game/groundStack.ts
++++ b/src/game/groundStack.ts
+@@ -397,7 +397,7 @@ export function drawUnderside(ctx: CanvasRenderingContext2D, w: number, p: Pick<
+         ctx.drawImage(s, sx, f.y, sw, f.h, xs, y - f.edge * h, dw, h);
+         // (the next strip's tail over the last BLEND before the change, fading in: at the change it runs on into its own head)
+         const to = (n + 1) * UNDER_W - xs;
+-        if (frames.length > 1 && to <= BLEND) {
++        if (frames.length > 1 && to <= BLEND && false) { // PLANT 1: the BLEND tail dropped
+           const g = frameAt(n + 1), hg = (UNDER_W * g.h) / g.w, a0 = ctx.globalAlpha;
+           ctx.globalAlpha = a0 * Math.min(1, Math.max(0, 1 - (to - (xe - xs) / 2) / BLEND));
+           ctx.drawImage(s, g.x + g.w - (to / UNDER_W) * g.w, g.y, ((xe - xs) * g.w) / UNDER_W, g.h, xs, y - g.edge * hg, dw, hg);

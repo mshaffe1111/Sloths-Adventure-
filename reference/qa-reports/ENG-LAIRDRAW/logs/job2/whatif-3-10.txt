@@ -1,0 +1,17 @@
+3-10 A mash  Easy   won 8/8 median 21 s hearts lost 1
+3-10 A mash  Normal won 8/8 median 21 s hearts lost 1
+3-10 A knows Easy   won 8/8 median 33 s hearts lost 1
+3-10 A knows Normal won 8/8 median 46 s hearts lost 3
+3-10 B mash  Easy   won 8/8 median 23 s hearts lost 1
+3-10 B mash  Normal won 8/8 median 24 s hearts lost 2
+3-10 B knows Easy   won 8/8 median 33 s hearts lost 1
+3-10 B knows Normal won 8/8 median 46 s hearts lost 3
+3-10 C mash  Easy   won 8/8 median 21 s hearts lost 2
+3-10 C mash  Normal won 8/8 median 23 s hearts lost 1
+3-10 C knows Easy   won 8/8 median 37 s hearts lost 1
+3-10 C knows Normal won 7/8 median 49 s hearts lost 3
+3-10 D mash  Easy   won 8/8 median 24 s hearts lost 2
+3-10 D mash  Normal won 8/8 median 32 s hearts lost 2
+3-10 D knows Easy   won 8/8 median 37 s hearts lost 1
+3-10 D knows Normal won 7/8 median 49 s hearts lost 3
+EXIT 0

@@ -1,3 +1,4 @@
+import './headlessDom.ts'; // (first: without a page the level list hands out stages nobody plays)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generateAllLevels, stageDescription } from './worldsData.ts';
@@ -12,10 +13,10 @@ const QUOTA = new Set(['harvest', 'purge', 'gauntlet', 'rescue', 'relic_hunt']);
 
 test("UI-22: a stage's map line names a count only where it is the engine's goal on every layout roll", () => {
   const levels = generateAllLevels().filter((l) => QUOTA.has(l.objectiveType));
-  let named = 0;
+  const named: string[] = [];
   for (const l of levels) {
     if (!/\d/.test(l.description)) continue;
-    named++;
+    named.push(l.id);
     // (both settings, the map line as the player sees it on each (WorldMap.tsx: worldsData.ts stageDescription, the setting's own goal,
     //  the lead's ruling B 12-10): a count it names must be that setting's goal on every roll)
     for (const setting of ['normal', 'easy'] as const) {
@@ -30,11 +31,10 @@ test("UI-22: a stage's map line names a count only where it is the engine's goal
       }
     }
   }
-  // (3-6, 7-3, 7-7, 9-8: the floor keeps the check from passing on stripped lines; 3-7 named a count until it became the hidden door,
-  // a sprint with no count (DIRECT-37, the brief's stagePlan row), so the floor is the four that still do. 2-3 named "Free 5 little ones" until BUILD-23
+  // (exactly these, so the check cannot pass on stripped lines. World 7's went with its rolled goals, 12-24. 2-3 named "Free 5 little ones" until BUILD-23
   // took the story keeper's line 8 (reference/story/lines-2-3.md: its goal counts who gets HOME, not who is freed, so "Free {n}" reads
   // wrong; the HUD gives the count): it names none, held to the keeper's words, so it can never name a wrong one)
-  assert.ok(named >= 4, `stages naming a count: ${named}`);
+  assert.deepEqual(named, ['3-6', '9-8']);
   const free23 = levels.find((l) => l.id === '2-3')!;
   assert.equal(free23.description, MISSION_23);
   assert.doesNotMatch(free23.description, /\d/);

@@ -1,0 +1,2 @@
+realReach 4-7 easy: exitReached true; traps 0 []; dieOnly 0; reached 26; platforms 23; missed 0; trials 45; frames 11660; 1 s
+EXIT 0

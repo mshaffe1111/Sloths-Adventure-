@@ -1,0 +1,101 @@
+# 87 test files on 11395e2b5: exits
+src_game_animalsGo.test.ts.txt:EXIT 0
+src_game_bankCull.test.ts.txt:EXIT 0
+src_game_botsRoomSkills.test.ts.txt:EXIT 0
+src_game_boughSpans.test.ts.txt:EXIT 0
+src_game_budArt.test.ts.txt:EXIT 0
+src_game_chasePiece.test.ts.txt:EXIT 0
+src_game_climbTop.test.ts.txt:EXIT 0
+src_game_columnDressFoot.test.ts.txt:EXIT 0
+src_game_deepRiverLid.test.ts.txt:EXIT 0
+src_game_diveLook.test.ts.txt:EXIT 0
+src_game_diveRow.test.ts.txt:EXIT 0
+src_game_drawCounts59.test.ts.txt:EXIT 0
+src_game_drawCountsLair.test.ts.txt:EXIT 0
+src_game_envW2.test.ts.txt:EXIT 0
+src_game_feastPlay.test.ts.txt:EXIT 0
+src_game_figures.test.ts.txt:EXIT 0
+src_game_footing.test.ts.txt:EXIT 0
+src_game_gapMist.test.ts.txt:EXIT 0
+src_game_gen2_columnDressLay.test.ts.txt:EXIT 0
+src_game_gen2_mossLay.test.ts.txt:EXIT 0
+src_game_gen2_worlds_w1Arc17.test.ts.txt:EXIT 0
+src_game_gen2_worlds_w2.test.ts.txt:EXIT 0
+src_game_gen2_worlds_w2Arc22.test.ts.txt:EXIT 0
+src_game_gen2_worlds_w2Arc23.test.ts.txt:EXIT 0
+src_game_gen2_worlds_w3.test.ts.txt:EXIT 0
+src_game_gen2_worlds_w3ThornGaps31.test.ts.txt:EXIT 0
+src_game_gen2_worlds_w3Thorns.test.ts.txt:EXIT 0
+src_game_gen2_worlds_w5.test.ts.txt:EXIT 0
+src_game_greatTree.test.ts.txt:EXIT 0
+src_game_groundEnd.test.ts.txt:EXIT 0
+src_game_groundInk.test.ts.txt:EXIT 0
+src_game_groundSeams.test.ts.txt:EXIT 0
+src_game_groundStack.test.ts.txt:EXIT 0
+src_game_groundWarm.test.ts.txt:EXIT 0
+src_game_helpLadder11.test.ts.txt:EXIT 0
+src_game_keepArt.test.ts.txt:EXIT 0
+src_game_levelHolds.test.ts.txt:EXIT 0
+src_game_lightHold.test.ts.txt:EXIT 0
+src_game_lightRow.test.ts.txt:EXIT 0
+src_game_lilyPaint.test.ts.txt:EXIT 0
+src_game_lipShelf.test.ts.txt:EXIT 0
+src_game_mixer_stumps.test.ts.txt:EXIT 0
+src_game_mixer_support.test.ts.txt:EXIT 0
+src_game_narrowBank.test.ts.txt:EXIT 0
+src_game_pacerBehindBanks.test.ts.txt:EXIT 0
+src_game_perchBody.test.ts.txt:EXIT 0
+src_game_perchFooting.test.ts.txt:EXIT 0
+src_game_perchVine.test.ts.txt:EXIT 0
+src_game_pieceHook.test.ts.txt:EXIT 0
+src_game_pitPocket.test.ts.txt:EXIT 0
+src_game_propsRow.test.ts.txt:EXIT 0
+src_game_qaW123.test.ts.txt:EXIT 0
+src_game_riverLook.test.ts.txt:EXIT 0
+src_game_rockClimb.test.ts.txt:EXIT 0
+src_game_rockLooks.test.ts.txt:EXIT 0
+src_game_roomWays.test.ts.txt:EXIT 0
+src_game_safeRiverPreload.test.ts.txt:EXIT 0
+src_game_shyRow.test.ts.txt:EXIT 0
+src_game_stackViewFloor.test.ts.txt:EXIT 0
+src_game_stageManifest.test.ts.txt:EXIT 0
+src_game_stageSheets.test.ts.txt:EXIT 0
+src_game_stepFoot.test.ts.txt:EXIT 0
+src_game_stumpRow.test.ts.txt:EXIT 0
+src_game_towerGround.test.ts.txt:EXIT 0
+src_game_trolleyRow.test.ts.txt:EXIT 0
+src_game_viewRow.test.ts.txt:EXIT 0
+src_game_w19Art.test.ts.txt:EXIT 0
+src_game_w1NewArt.test.ts.txt:EXIT 0
+src_game_w1Pits.test.ts.txt:EXIT 0
+src_game_w5Draw.test.ts.txt:EXIT 0
+src_game_w5Joined.test.ts.txt:EXIT 0
+src_game_w5LightOnce.test.ts.txt:EXIT 0
+src_game_w5Looks.test.ts.txt:EXIT 0
+src_game_w5Moon.test.ts.txt:EXIT 0
+src_game_w5NightWood.test.ts.txt:EXIT 0
+src_game_w5Order.test.ts.txt:EXIT 1
+src_game_w5QA5.test.ts.txt:EXIT 1
+src_game_w5RespawnStill.test.ts.txt:EXIT 0
+src_game_w5Rooms.test.ts.txt:EXIT 0
+src_game_w5Sight.test.ts.txt:EXIT 0
+src_game_w5Soft.test.ts.txt:EXIT 0
+src_game_w5SpiderView.test.ts.txt:EXIT 1
+src_game_w5Stage55.test.ts.txt:EXIT 1
+src_game_w5Stump.test.ts.txt:EXIT 0
+src_game_w5Trolley.test.ts.txt:EXIT 0
+src_game_weatherDrift.test.ts.txt:EXIT 0
+tools_engine_paintFall.test.ts.txt:EXIT 0
+# the four red ones (5-5) on the untouched base d271f7b46: the same tests red
+not ok 11 - 5-5: holding right from the start, every first-time line comes before its thing is within reach, the pouch scene and all
+not ok 12 - 5-5, strolling in at a reader's pace or running: the cocoons' line is up before the first cocoon is in reach, ahead of the flag's and the fern's
+not ok 1 - 5-5: every cocoon opens to three taps from the ground (or the branch) it hangs over, standing anywhere a fist reaches it
+not ok 7 - 5-5: while the pouch scene plays, Dot's bubble keeps off Pokey and off every cocoon still shut
+not ok 6 - 5-5: every spider hit, upright and sideways, comes after a crouch on screen for 0.6 s or more
+not ok 1 - 5-5 is hand-built: a rescue, about three minutes, in the dusk (the other take from 5-4), free 12 creatures
+not ok 7 - 5-5 in the real engine: the pouch scene plays at the rest branch in order, and standing there through it nothing holds him (bark)
+not ok 8 - 5-5 in the real engine: three taps free a creature, Dot says what to do first, and the goal counts it
+not ok 9 - 5-5 in the real engine: every cocoon off the web is freed by three taps from where it hangs
+not ok 11 - 5-5: the first cocoon is tied across the path: he cannot walk or hop past it until three taps punch it open
+not ok 12 - 5-5: the cocoons read: at his head, wriggling, eyes looking out, and Dot's ring on the first, upright and sideways
+not ok 13 - 5-5 in the real engine: the pouch scene plays on the calm stretch only: walked on past it, it waits, and the spiders after it are spiders

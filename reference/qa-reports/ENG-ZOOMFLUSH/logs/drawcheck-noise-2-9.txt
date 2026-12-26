@@ -1,0 +1,85 @@
+drawcheck 2-9 both shapes, base and head twice each alternating, alone, verbose: run-to-run noise vs the change, 5:42 PM ET
+== base run 1
+✓ 2-9 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.82 (limit 7.5)
+    drawImageCalls 53.00 (limit 400)
+    fillStrokeCalls 84.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 3.00 (limit 32)
+✓ 2-9 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.47 (limit 7.5)
+    drawImageCalls 121.00 (limit 400)
+    fillStrokeCalls 126.00 (limit 1800)
+    clips 4.00 (limit 19)
+    shrunkOver2_5x 13.50 (limit 32)
+      src/game/sheetBake.ts:125 (drawSheet) 3.41/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+PASS (63 s; raw results in /tmp/drawcheck-9btbay)
+== head run 1
+✓ 2-9 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.82 (limit 7.5)
+    drawImageCalls 53.00 (limit 400)
+    fillStrokeCalls 84.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 3.00 (limit 32)
+✓ 2-9 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.47 (limit 7.5)
+    drawImageCalls 121.00 (limit 400)
+    fillStrokeCalls 126.00 (limit 1800)
+    clips 4.00 (limit 19)
+    shrunkOver2_5x 13.50 (limit 32)
+      src/game/sheetBake.ts:127 (drawSheet) 3.41/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+PASS (69 s; raw results in /tmp/drawcheck-QbZwtw)
+== base run 2
+✓ 2-9 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.82 (limit 7.5)
+    drawImageCalls 53.00 (limit 400)
+    fillStrokeCalls 84.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 3.00 (limit 32)
+✓ 2-9 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.47 (limit 7.5)
+    drawImageCalls 121.00 (limit 400)
+    fillStrokeCalls 126.00 (limit 1800)
+    clips 4.00 (limit 19)
+    shrunkOver2_5x 13.50 (limit 32)
+      src/game/sheetBake.ts:125 (drawSheet) 3.41/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+PASS (69 s; raw results in /tmp/drawcheck-7t1YEN)
+== head run 2
+✓ 2-9 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.82 (limit 7.5)
+    drawImageCalls 53.00 (limit 400)
+    fillStrokeCalls 84.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 3.00 (limit 32)
+✓ 2-9 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.47 (limit 7.5)
+    drawImageCalls 121.00 (limit 400)
+    fillStrokeCalls 126.00 (limit 1800)
+    clips 4.00 (limit 19)
+    shrunkOver2_5x 11.00 (limit 32)
+      src/game/sheetBake.ts:127 (drawSheet) 2.59/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+PASS (68 s; raw results in /tmp/drawcheck-kCWIUu)

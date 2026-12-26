@@ -1,0 +1,124 @@
+# 5-1 (t-direct-51 d95e4249b with this head), with the mist, gold's new colours
+contrast 5-1 sideways over the gap at 12715, 60 under the lip {"pokey":{"dE":33,"L":60.4,"px":3561}}
+contrast 5-1 sideways over the gap at 12715, 130 under the lip {"pokey":{"dE":29,"L":60.3,"px":3600}}
+contrast 5-1 upright over the gap at 12715, 60 under the lip {"pokey":{"dE":24.3,"L":52.7,"px":5289}}
+contrast 5-1 upright over the gap at 12715, 130 under the lip {"pokey":{"dE":20.5,"L":52.6,"px":5364}}
+contrast 5-1 sideways over the gap at 17930, 60 under the lip {"pokey":{"dE":30.3,"L":60.5,"px":3666}}
+contrast 5-1 sideways over the gap at 17930, 130 under the lip {"pokey":{"dE":30.5,"L":59.7,"px":3564}}
+contrast 5-1 upright over the gap at 17930, 60 under the lip {"pokey":{"dE":22.2,"L":52.5,"px":5169}}
+contrast 5-1 upright over the gap at 17930, 130 under the lip {"pokey":{"dE":22.2,"L":52.2,"px":5100}}
+contrast 5-1 sideways over the gap at 22717, 60 under the lip {"pokey":{"dE":33.8,"L":60.4,"px":3702}}
+contrast 5-1 sideways over the gap at 22717, 130 under the lip {"pokey":{"dE":27.7,"L":59.6,"px":3567}}
+contrast 5-1 upright over the gap at 22717, 60 under the lip {"pokey":{"dE":24.6,"L":52.7,"px":5280}}
+contrast 5-1 upright over the gap at 22717, 130 under the lip {"pokey":{"dE":20,"L":52.5,"px":5292}}
+contrast 5-1 sideways over the gap at 26205, 60 under the lip {"pokey":{"dE":28.7,"L":58.6,"px":4353}}
+contrast 5-1 sideways over the gap at 26205, 130 under the lip {"pokey":{"dE":35.4,"L":56.4,"px":3492}}
+contrast 5-1 upright over the gap at 26205, 60 under the lip {"pokey":{"dE":23.3,"L":49.1,"px":6444}}
+contrast 5-1 upright over the gap at 26205, 130 under the lip {"pokey":{"dE":27.1,"L":51.8,"px":5277}}
+contrast 5-1 sideways over the gap at 29780, 60 under the lip {"pokey":{"dE":25.8,"L":54.6,"px":4341}}
+contrast 5-1 sideways over the gap at 29780, 130 under the lip {"pokey":{"dE":34.3,"L":56.9,"px":3588}}
+contrast 5-1 upright over the gap at 29780, 60 under the lip {"pokey":{"dE":23.1,"L":47.9,"px":6342}}
+contrast 5-1 upright over the gap at 29780, 130 under the lip {"pokey":{"dE":26.2,"L":51.8,"px":5121}}
+contrast 5-1 sideways over the gap at 30900, 60 under the lip {"pokey":{"dE":29.8,"L":57.6,"px":4521}}
+contrast 5-1 sideways over the gap at 30900, 130 under the lip {"pokey":{"dE":23,"L":55.4,"px":4467}}
+contrast 5-1 upright over the gap at 30900, 60 under the lip {"pokey":{"dE":19.9,"L":45.6,"px":4359}}
+contrast 5-1 upright over the gap at 30900, 130 under the lip {"pokey":{"dE":19,"L":42.7,"px":4758}}
+contrast 5-1 sideways 3034 {"pokey":{"dE":33,"L":53.5,"px":7695},"bark":{"dE":31.3},"spider":{"dE":32.9,"L":52.3,"px":7185}}
+contrast 5-1 upright 3034 {"pokey":{"dE":29.9,"L":47,"px":11277},"bark":{"dE":22.3},"spider":{"dE":21.5,"L":46.6,"px":9966}}
+contrast 5-1 sideways 7253 {"pokey":{"dE":29.6,"L":57.7,"px":6870},"pad":{"dE":45.2,"L":45.5,"px":3060},"bark":{"dE":30.7},"spider":{"dE":33.5,"L":39.3,"px":6714}}
+contrast 5-1 upright 7253 {"pokey":{"dE":23,"L":51.3,"px":10065},"pad":{"dE":28.3,"L":42.1,"px":4368},"bark":{"dE":21.8},"spider":{"dE":24.8,"L":38.2,"px":9555}}
+no page errors
+# the same gaps with no mist
+contrast 5-1 sideways over the gap at 12715, 60 under the lip {"pokey":{"dE":34.1,"L":60.2,"px":3510}}
+contrast 5-1 sideways over the gap at 12715, 130 under the lip {"pokey":{"dE":28.4,"L":60.9,"px":4194}}
+contrast 5-1 upright over the gap at 12715, 60 under the lip {"pokey":{"dE":25.3,"L":52.5,"px":5217}}
+contrast 5-1 upright over the gap at 12715, 130 under the lip {"pokey":{"dE":17.5,"L":49.6,"px":6168}}
+contrast 5-1 sideways over the gap at 17930, 60 under the lip {"pokey":{"dE":30.1,"L":60.9,"px":4020}}
+contrast 5-1 sideways over the gap at 17930, 130 under the lip {"pokey":{"dE":29.6,"L":61.5,"px":4491}}
+contrast 5-1 upright over the gap at 17930, 60 under the lip {"pokey":{"dE":22.8,"L":52.6,"px":5271}}
+contrast 5-1 upright over the gap at 17930, 130 under the lip {"pokey":{"dE":26.3,"L":52.8,"px":5529}}
+contrast 5-1 sideways over the gap at 22717, 60 under the lip {"pokey":{"dE":34.8,"L":59.7,"px":3576}}
+contrast 5-1 sideways over the gap at 22717, 130 under the lip {"pokey":{"dE":25.4,"L":61.4,"px":4506}}
+contrast 5-1 upright over the gap at 22717, 60 under the lip {"pokey":{"dE":24.8,"L":52.8,"px":5289}}
+contrast 5-1 upright over the gap at 22717, 130 under the lip {"pokey":{"dE":22.5,"L":53.1,"px":5943}}
+contrast 5-1 sideways over the gap at 26205, 60 under the lip {"pokey":{"dE":25.1,"L":58.3,"px":4521}}
+contrast 5-1 sideways over the gap at 26205, 130 under the lip {"pokey":{"dE":22,"L":53.8,"px":4524}}
+contrast 5-1 upright over the gap at 26205, 60 under the lip {"pokey":{"dE":21.5,"L":48.1,"px":6609}}
+contrast 5-1 upright over the gap at 26205, 130 under the lip {"pokey":{"dE":18.3,"L":47.2,"px":6642}}
+contrast 5-1 sideways over the gap at 29780, 60 under the lip {"pokey":{"dE":26,"L":54.6,"px":4341}}
+contrast 5-1 sideways over the gap at 29780, 130 under the lip {"pokey":{"dE":28.8,"L":51,"px":4458}}
+contrast 5-1 upright over the gap at 29780, 60 under the lip {"pokey":{"dE":23.6,"L":47.9,"px":6351}}
+contrast 5-1 upright over the gap at 29780, 130 under the lip {"pokey":{"dE":21.2,"L":47,"px":6552}}
+contrast 5-1 sideways over the gap at 30900, 60 under the lip {"pokey":{"dE":29.8,"L":57.6,"px":4521}}
+contrast 5-1 sideways over the gap at 30900, 130 under the lip {"pokey":{"dE":23,"L":55.4,"px":4467}}
+contrast 5-1 upright over the gap at 30900, 60 under the lip {"pokey":{"dE":20.2,"L":45.8,"px":4431}}
+contrast 5-1 upright over the gap at 30900, 130 under the lip {"pokey":{"dE":19.5,"L":42.7,"px":4758}}
+# the mood toys with the mist: over the gap, then on the ground
+contrast 5-90 sideways over the gap at 2230, 60 under the lip {"pokey":{"dE":40.9,"L":52.1,"px":4305}}
+contrast 5-90 sideways over the gap at 2230, 130 under the lip {"pokey":{"dE":53.3,"L":50.5,"px":3552}}
+contrast 5-90 upright over the gap at 2230, 60 under the lip {"pokey":{"dE":34.4,"L":43.1,"px":6567}}
+contrast 5-90 upright over the gap at 2230, 130 under the lip {"pokey":{"dE":41.8,"L":45.9,"px":5253}}
+contrast 5-91 sideways over the gap at 2230, 60 under the lip {"pokey":{"dE":32.4,"L":51,"px":4413}}
+contrast 5-91 sideways over the gap at 2230, 130 under the lip {"pokey":{"dE":37.4,"L":54.3,"px":3531}}
+contrast 5-91 upright over the gap at 2230, 60 under the lip {"pokey":{"dE":24.1,"L":44.5,"px":6486}}
+contrast 5-91 upright over the gap at 2230, 130 under the lip {"pokey":{"dE":27,"L":47.3,"px":5208}}
+contrast 5-92 sideways over the gap at 2230, 60 under the lip {"pokey":{"dE":43.9,"L":48.5,"px":4056}}
+contrast 5-92 sideways over the gap at 2230, 130 under the lip {"pokey":{"dE":50,"L":49.4,"px":3561}}
+contrast 5-92 upright over the gap at 2230, 60 under the lip {"pokey":{"dE":36.6,"L":38.4,"px":6423}}
+contrast 5-92 upright over the gap at 2230, 130 under the lip {"pokey":{"dE":41.7,"L":42.3,"px":5259}}
+contrast 5-94 sideways over the gap at 2230, 60 under the lip {"pokey":{"dE":35,"L":52.9,"px":4395}}
+contrast 5-94 sideways over the gap at 2230, 130 under the lip {"pokey":{"dE":46.5,"L":54.3,"px":3540}}
+contrast 5-94 upright over the gap at 2230, 60 under the lip {"pokey":{"dE":26.5,"L":43.6,"px":6492}}
+contrast 5-94 upright over the gap at 2230, 130 under the lip {"pokey":{"dE":34.3,"L":47.9,"px":5238}}
+contrast 5-90 upright 1150 {"pokey":{"dE":31.4,"L":44.8,"px":10866},"pad":{"dE":23.9,"L":37.8,"px":4308},"bark":{"dE":34.5},"spider":{"dE":27.5,"L":46.2,"px":9855}}
+contrast 5-90 sideways 1150 {"pokey":{"dE":43.3,"L":50.8,"px":7377},"soft":{"dE":34.1,"L":62.7,"px":5988},"pad":{"dE":30.7,"L":39.8,"px":2943},"bark":{"dE":47.5},"spider":{"dE":34.1,"L":47.5,"px":6786}}
+contrast 5-91 upright 1150 {"pokey":{"dE":29.6,"L":47.3,"px":10845},"pad":{"dE":23,"L":39.2,"px":4326},"bark":{"dE":34},"spider":{"dE":25.1,"L":34.9,"px":9687}}
+contrast 5-91 sideways 1150 {"pokey":{"dE":42.7,"L":53.5,"px":7338},"soft":{"dE":31.8,"L":62.3,"px":6009},"pad":{"dE":30,"L":40.9,"px":2988},"bark":{"dE":48.1},"spider":{"dE":32.5,"L":39.3,"px":6762}}
+contrast 5-92 upright 1150 {"pokey":{"dE":38.7,"L":39.9,"px":10938},"pad":{"dE":26.4,"L":32.9,"px":4344},"bark":{"dE":35.8},"spider":{"dE":28.9,"L":27.8,"px":9987}}
+contrast 5-92 sideways 1150 {"pokey":{"dE":50.5,"L":52.1,"px":7395},"soft":{"dE":34.2,"L":62.8,"px":6024},"pad":{"dE":31.9,"L":40.6,"px":2991},"bark":{"dE":49.1},"spider":{"dE":34.1,"L":35,"px":6744}}
+contrast 5-94 upright 1300 {"pokey":{"dE":27.3,"L":58.7,"px":10245},"pad":{"dE":29.7,"L":42.9,"px":726},"bark":{"dE":19.3},"spider":{"dE":23,"L":35.3,"px":9447}}
+contrast 5-94 sideways 1300 {"pokey":{"dE":39.6,"L":67.4,"px":6888},"pad":{"dE":32,"L":45.3,"px":3048},"bark":{"dE":25.7},"spider":{"dE":29.4,"L":42.2,"px":6621}}
+no page errors
+# the toys' gap with no mist
+contrast 5-90 upright over the gap at 2230, 60 under the lip {"pokey":{"dE":30.7,"L":43.1,"px":6726}}
+contrast 5-90 upright over the gap at 2230, 130 under the lip {"pokey":{"dE":26.7,"L":40.9,"px":6732}}
+contrast 5-90 sideways over the gap at 2230, 60 under the lip {"pokey":{"dE":36.9,"L":51.9,"px":4458}}
+contrast 5-90 sideways over the gap at 2230, 130 under the lip {"pokey":{"dE":36.2,"L":43.3,"px":4524}}
+contrast 5-91 upright over the gap at 2230, 60 under the lip {"pokey":{"dE":24.3,"L":44.5,"px":6726}}
+contrast 5-91 upright over the gap at 2230, 130 under the lip {"pokey":{"dE":21.8,"L":45.4,"px":6729}}
+contrast 5-91 sideways over the gap at 2230, 60 under the lip {"pokey":{"dE":32.9,"L":50.8,"px":4515}}
+contrast 5-91 sideways over the gap at 2230, 130 under the lip {"pokey":{"dE":31.8,"L":46.1,"px":4524}}
+contrast 5-92 upright over the gap at 2230, 60 under the lip {"pokey":{"dE":34.8,"L":37.2,"px":6711}}
+contrast 5-92 upright over the gap at 2230, 130 under the lip {"pokey":{"dE":33.4,"L":36.9,"px":6657}}
+contrast 5-92 sideways over the gap at 2230, 60 under the lip {"pokey":{"dE":40.3,"L":46.8,"px":4242}}
+contrast 5-92 sideways over the gap at 2230, 130 under the lip {"pokey":{"dE":39.2,"L":42.3,"px":4518}}
+contrast 5-94 upright over the gap at 2230, 60 under the lip {"pokey":{"dE":24.2,"L":44.7,"px":6726}}
+contrast 5-94 upright over the gap at 2230, 130 under the lip {"pokey":{"dE":20.8,"L":47.1,"px":6738}}
+contrast 5-94 sideways over the gap at 2230, 60 under the lip {"pokey":{"dE":33.4,"L":51.2,"px":4449}}
+contrast 5-94 sideways over the gap at 2230, 130 under the lip {"pokey":{"dE":32.1,"L":46.1,"px":4524}}
+# every open drop misted (7b8bde891 on ENG-W5C's join 2416a9b8c): newly misted gaps
+contrast 5-1 sideways over the gap at 2706, 60 under the lip {"pokey":{"dE":28.9,"L":60.2,"px":3564}}
+contrast 5-1 sideways over the gap at 2706, 130 under the lip {"pokey":{"dE":28.5,"L":59.9,"px":3546}}
+contrast 5-1 upright over the gap at 2706, 60 under the lip {"pokey":{"dE":18.4,"L":52.1,"px":5685}}
+contrast 5-1 upright over the gap at 2706, 130 under the lip {"pokey":{"dE":20.6,"L":52.2,"px":5130}}
+contrast 5-1 upright over the gap at 6065, 60 under the lip {"pokey":{"dE":23.5,"L":52.6,"px":5367}}
+contrast 5-1 upright over the gap at 6065, 130 under the lip {"pokey":{"dE":21.1,"L":52.4,"px":5337}}
+contrast 5-1 sideways over the gap at 6065, 60 under the lip {"pokey":{"dE":29.4,"L":61,"px":3714}}
+contrast 5-1 sideways over the gap at 6065, 130 under the lip {"pokey":{"dE":29.6,"L":60,"px":3498}}
+contrast 5-1 upright over the gap at 12115, 60 under the lip {"pokey":{"dE":22.8,"L":52.2,"px":5577}}
+contrast 5-1 upright over the gap at 12115, 130 under the lip {"pokey":{"dE":19.9,"L":52.1,"px":5121}}
+contrast 5-1 sideways over the gap at 12115, 60 under the lip {"pokey":{"dE":31.4,"L":60.2,"px":3630}}
+contrast 5-1 sideways over the gap at 12115, 130 under the lip {"pokey":{"dE":27,"L":59.7,"px":3540}}
+contrast 5-1 upright over the gap at 15580, 60 under the lip {"pokey":{"dE":24.2,"L":52.2,"px":5169}}
+contrast 5-1 upright over the gap at 15580, 130 under the lip {"pokey":{"dE":20.7,"L":52,"px":5667}}
+contrast 5-1 sideways over the gap at 15580, 60 under the lip {"pokey":{"dE":28.1,"L":58.8,"px":4404}}
+contrast 5-1 sideways over the gap at 15580, 130 under the lip {"pokey":{"dE":25.4,"L":60.9,"px":4275}}
+contrast 5-1 upright over the gap at 16600, 60 under the lip {"pokey":{"dE":24.2,"L":52.3,"px":5397}}
+contrast 5-1 upright over the gap at 16600, 130 under the lip {"pokey":{"dE":22.2,"L":52.3,"px":5283}}
+contrast 5-1 sideways over the gap at 16600, 60 under the lip {"pokey":{"dE":28.5,"L":61.1,"px":3984}}
+contrast 5-1 sideways over the gap at 16600, 130 under the lip {"pokey":{"dE":30.9,"L":59.5,"px":3525}}
+contrast 5-2 upright over the gap at 9760, 60 under the lip {"pokey":{"dE":21,"L":49.9,"px":4797}}
+contrast 5-2 upright over the gap at 9760, 130 under the lip {"pokey":{"dE":26.3,"L":49.7,"px":5028}}
+contrast 5-2 sideways over the gap at 9760, 60 under the lip {"pokey":{"dE":29.9,"L":53.2,"px":4104}}
+contrast 5-2 sideways over the gap at 9760, 130 under the lip {"pokey":{"dE":33,"L":54,"px":4155}}
+no page errors

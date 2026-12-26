@@ -1,0 +1,34 @@
+e859f49c9681983596be6c4194908ec8fa11c861
+draw check: 4-3, 4-5, 4-9 at q0, upright and sideways, 4 spots each
+[port 23:20:10] 4-3 port 52s 4 spots, 32 counted frames, 92 sites 
+[land 23:20:11] 4-3 land 52s 4 spots, 32 counted frames, 105 sites 
+[land 23:21:00] 4-5 land 49s 4 spots, 32 counted frames, 116 sites 
+[port 23:21:01] 4-5 port 50s 4 spots, 31 counted frames, 93 sites 
+[land 23:21:53] 4-9 land 54s 4 spots, 34 counted frames, 114 sites 
+[port 23:21:54] 4-9 port 54s 4 spots, 32 counted frames, 104 sites 
+
+✓ 4-3 port
+✓ 4-5 port
+✓ 4-9 port
+  note shrunkOver2_5x 2.00 at spot 2 (x 33257) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 0.50/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+✓ 4-3 land
+  note shrunkOver2_5x 4.00 at spot 1 (x 7900) (reported; fails over 32)
+      src/game/w4Play.ts:1527 (drawSettleGlow) 1.00/frame  | ctx.drawImage(mote, mx - 6, s.y - 12 - u * 46, 12, 12);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 4-5 land
+  note shrunkOver2_5x 1.00 at spot 0 (x 650) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.25/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+✓ 4-9 land
+  note shrunkOver2_5x 5.00 at spot 1 (x 18241) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 1.03/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.74/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.26/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/sheetBake.ts:125 (drawSheet) 0.12/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+
+played 6 of 6 asked (scenario x orientation)
+
+PASS (188 s; raw results in /tmp/drawcheck-gy6qJR)
+EXIT 0

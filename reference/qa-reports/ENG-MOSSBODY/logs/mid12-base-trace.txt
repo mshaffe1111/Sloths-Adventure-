@@ -1,0 +1,36 @@
+  3.07 single from 702,1000 hold 0.20 up 0.00 d2 0.39 2nd false -> 877,1016 ok
+  9.00 double from 2666,1200 hold 0.15 up 0.00 d2 0.44 2nd false -> 2832,1245 ok
+  21.07 double from 7394,2320 hold 0.70 up 0.00 d2 0.28 2nd true -> 7791,2356 ok
+  27.87 double from 9557,2560 hold 0.19 up 0.00 d2 0.45 2nd false -> 9727,2620 ok
+  40.43 single from 13305,3250 hold 0.14 up 0.00 d2 0.39 2nd false -> 13476,3313 FELL BACK
+  59.50 single from 17490,4080 hold 0.53 up 0.00 d2 0.26 2nd false -> 17811,4080 ok
+  64.87 double from 18414,4080 hold 0.41 up 0.00 d2 0.45 2nd false -> 18602,4156 FELL BACK
+  96.00 double from 21212,4910 hold 0.18 up 0.00 d2 0.61 2nd false -> 21382,4968 ok
+  108.70 single from 25215,5820 hold 0.18 up 0.00 d2 0.39 2nd false -> 25385,5880 FELL BACK
+  118.00 double from 27996,6080 hold 0.17 up 0.00 d2 0.51 2nd false -> 28166,6131 ok
+  133.90 no jump, ground 30446,6931 -> PUT BACK
+  135.37 single from 28008,6080 hold 0.17 up 0.00 d2 0.57 2nd false -> 28178,6137 ok
+  151.13 no jump, ground 30446,6931 -> PUT BACK
+  154.00 single from 28011,6080 hold 0.48 up 0.00 d2 0.37 2nd false -> 28190,6142 FELL BACK
+  169.80 no jump, ground 30440,6931 -> PUT BACK
+  171.23 double from 27979,6080 hold 0.42 up 0.00 d2 0.45 2nd false -> 28172,6134 ok
+  187.07 no jump, ground 30438,6932 -> PUT BACK
+  190.00 double from 27945,6080 hold 0.92 up 0.00 d2 0.36 2nd true -> 28654,6346 FELL BACK
+  204.73 no jump, ground 30440,6931 -> PUT BACK
+  206.80 double from 28005,6080 hold 0.33 up 0.00 d2 0.36 2nd false -> 28185,6139 ok
+  222.63 no jump, ground 30449,6930 -> PUT BACK
+  224.37 double from 28027,6080 hold 0.34 up 0.00 d2 0.37 2nd false -> 28229,6159 FELL BACK
+  240.10 no jump, ground 30447,6930 -> PUT BACK
+  252.27 double from 31228,6314 hold 0.18 up 0.00 d2 0.28 2nd false -> 31364,6330 FELL BACK
+  255.07 double from 31679,6330 hold 0.36 up 0.00 d2 0.41 2nd false -> 31872,6387 ok
+  262.27 single from 34162,6570 hold 0.25 up 0.00 d2 0.59 2nd false -> 34342,6625 ok
+  281.50 single from 40461,8100 hold 0.47 up 0.00 d2 0.45 2nd false -> 40641,8162 FELL BACK
+  294.67 no jump, ground 43092,8981 -> PUT BACK
+  296.40 double from 40466,8100 hold 0.19 up 0.00 d2 0.46 2nd false -> 40636,8160 ok
+  309.47 no jump, ground 43088,8982 -> PUT BACK
+  311.07 double from 40466,8100 hold 0.20 up 0.00 d2 0.53 2nd false -> 40646,8164 FELL BACK
+  324.07 no jump, ground 43100,8980 -> PUT BACK
+  326.47 double from 40456,8100 hold 0.24 up 0.00 d2 0.56 2nd false -> 40636,8160 ok
+  335.27 double from 43781,9380 hold 0.19 up 0.00 d2 0.42 2nd false -> 43776,9308 ok
+  341.10 single from 44131,8480 hold 0.16 up 0.00 d2 0.62 2nd false -> 44297,8516 ok
+  351.70 single from 48069,9240 hold 0.16 up 0.00 d2 0.43 2nd false -> 48207,9218 ok

@@ -33,3 +33,28 @@ export function cachedLinearGradient(
   }
   return g;
 }
+
+/** a radial gradient (circle x0,y0,r0 to circle x1,y1,r1), kept as cachedLinearGradient; a glow is built at the origin and filled translated */
+export function cachedRadialGradient(
+  ctx: CanvasRenderingContext2D,
+  x0: number,
+  y0: number,
+  r0: number,
+  x1: number,
+  y1: number,
+  r1: number,
+  stops: readonly (readonly [number, string])[],
+): CanvasGradient {
+  let m = caches.get(ctx);
+  if (!m) caches.set(ctx, (m = new Map()));
+  let key = `r${x0},${y0},${r0},${x1},${y1},${r1}`;
+  for (const [o, c] of stops) key += `|${o}:${c}`;
+  let g = m.get(key);
+  if (!g) {
+    if (m.size >= MAX) m.clear();
+    g = ctx.createRadialGradient(x0, y0, r0, x1, y1, r1);
+    for (const [o, c] of stops) g.addColorStop(o, c);
+    m.set(key, g);
+  }
+  return g;
+}

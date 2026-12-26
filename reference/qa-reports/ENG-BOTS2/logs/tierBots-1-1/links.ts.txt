@@ -1,0 +1,13 @@
+import '../../src/game/headlessDom.ts';
+import fs from 'node:fs';
+import { RealPlay } from '../../src/game/realPlay.ts';
+import { setDifficulty } from '../../src/game/difficulty.ts';
+import { validateAsJudged } from '../../src/game/levelCheck.ts';
+const [s, a, z] = [process.argv[2], Number(process.argv[3]), Number(process.argv[4])]; const out: any[] = [];
+for (let v = a; v <= z; v++) { setDifficulty(s as any); const r: any = new RealPlay('1-1', v); const G: any[] = [];
+  for (const no of [true, false]) { (globalThis as any).__noair = no; let g: any; validateAsJudged(r.stage, { inspect: (q: any) => (g = q) }); G.push({ adj: new Map([...g.adj].map(([k, q]: any) => [k, new Set(q)])), key: g.key, plats: g.plats }); }
+  const by = new Map(G[0].plats.map((p: any) => [G[0].key(p), p])); let n = 0, add = 0;
+  for (const [k, set] of G[0].adj as Map<string, Set<string>>) for (const t of set) if (!(G[1].adj.get(k)?.has(t))) { n++; const A: any = by.get(k), B: any = by.get(t); const f = (p: any) => p ? { id: p.id, x: p.x, y: p.y, w: p.width, h: p.height, t: p.type } : null; out.push({ s, v, from: k, to: t, a: f(A), b: f(B) }); }
+  for (const [k, set] of G[1].adj as Map<string, Set<string>>) for (const t of set) if (!(G[0].adj.get(k)?.has(t))) add++;
+  console.log(s, v, 'dropped', n, 'added', add, 'links', [...G[0].adj.values()].reduce((m: number, q: any) => m + q.size, 0)); }
+fs.writeFileSync(`${process.argv[5]}`, JSON.stringify(out));

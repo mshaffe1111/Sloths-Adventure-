@@ -1,0 +1,2 @@
+new 5-4 sideways q0, 30 readings: peak canvases 198.8 MB at x14410, decoded pictures 404.1 MB at x17260, both 602.9 MB at x14410
+live 5-4 sideways q0, 30 readings: peak canvases 164.1 MB at x14410, decoded pictures 430.5 MB at x7570, both 594.6 MB at x14410

@@ -1,0 +1,5 @@
+PLANT: the slope taken out of the projecting context (lift 0)
+not ok 1 - what stands on a ledge has its foot on the ledge's drawn top at its own point of the round: at the front, half way and at the rim (the exit's gate, 120 px wide)
+  error: "half way: the foot -10.2 px from the ledge's top (-10.2, 0.0, 20.3)"
+# pass 0
+# fail 1

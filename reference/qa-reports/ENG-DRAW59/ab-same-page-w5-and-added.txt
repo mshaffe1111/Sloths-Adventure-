@@ -1,0 +1,108 @@
+draw check: 5-2, 5-5, 5-7, 6-5, 9-6, 10-9 at q0, upright and sideways, 4 spots each
+[land 01:31:14] uncut spots: 5-2 land spot 0 (x 661): cut vs uncut 114 channel values differ (largest 1), 0 draws put back; control 0
+[port 01:31:15] uncut spots: 5-2 port spot 0 (x 661): cut vs uncut 17 channel values differ (largest 1), 0 draws put back; control 0
+[land 01:31:20] uncut spots: 5-2 land spot 1 (x 9836): cut vs uncut 906 channel values differ (largest 1), 0 draws put back; control 0
+[port 01:31:20] uncut spots: 5-2 port spot 1 (x 9836): cut vs uncut 14 channel values differ (largest 1), 0 draws put back; control 0
+[port 01:31:24] uncut spots: 5-2 port spot 2 (x 25853): cut vs uncut 10 channel values differ (largest 1), 0 draws put back; control 0
+[land 01:31:25] uncut spots: 5-2 land spot 2 (x 25853): cut vs uncut 6523 channel values differ (largest 2), 0 draws put back; control 0
+[port 01:31:29] uncut spots: 5-2 port spot 3 (x 45495): cut vs uncut 17 channel values differ (largest 1), 0 draws put back; control 0
+[port 01:31:29] 5-2 port 45s 4 spots, 33 counted frames, 136 sites 
+[land 01:31:29] uncut spots: 5-2 land spot 3 (x 45495): cut vs uncut 84 channel values differ (largest 1), 0 draws put back; control 0
+[land 01:31:29] 5-2 land 45s 4 spots, 33 counted frames, 152 sites 
+[land 01:32:00] uncut spots: 5-5 land spot 0 (x 558): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[port 01:32:01] uncut spots: 5-5 port spot 0 (x 558): cut vs uncut 2 channel values differ (largest 1), 0 draws put back; control 0
+[land 01:32:05] uncut spots: 5-5 land spot 1 (x 9307): cut vs uncut 1 channel values differ (largest 1), 0 draws put back; control 0
+[port 01:32:06] uncut spots: 5-5 port spot 1 (x 9307): cut vs uncut 1 channel values differ (largest 1), 0 draws put back; control 0
+[land 01:32:10] uncut spots: 5-5 land spot 2 (x 14034): cut vs uncut 2 channel values differ (largest 1), 0 draws put back; control 0
+[port 01:32:10] uncut spots: 5-5 port spot 2 (x 14034): cut vs uncut 1 channel values differ (largest 1), 0 draws put back; control 0
+[port 01:32:14] uncut spots: 5-5 port spot 3 (x 32029): cut vs uncut 16517 channel values differ (largest 31), 0 draws put back; control 0
+[land 01:32:14] uncut spots: 5-5 land spot 3 (x 32029): cut vs uncut 16385 channel values differ (largest 66), 0 draws put back; control 0
+[port 01:32:14] 5-5 port 45s 4 spots, 32 counted frames, 117 sites 
+[land 01:32:14] 5-5 land 45s 4 spots, 31 counted frames, 127 sites 
+[land 01:32:46] uncut spots: 5-7 land spot 0 (x 320): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[port 01:32:47] uncut spots: 5-7 port spot 0 (x 320): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[land 01:32:51] uncut spots: 5-7 land spot 1 (x 8786): cut vs uncut 11 channel values differ (largest 1), 0 draws put back; control 0
+[port 01:32:51] uncut spots: 5-7 port spot 1 (x 8786): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[port 01:32:56] uncut spots: 5-7 port spot 2 (x 21656): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[land 01:32:57] uncut spots: 5-7 land spot 2 (x 21656): cut vs uncut 3 channel values differ (largest 1), 0 draws put back; control 0
+[port 01:33:00] uncut spots: 5-7 port spot 3 (x 31869): cut vs uncut 3529 channel values differ (largest 1), 0 draws put back; control 0
+[port 01:33:00] 5-7 port 46s 4 spots, 33 counted frames, 130 sites 
+[land 01:33:02] uncut spots: 5-7 land spot 3 (x 31869): cut vs uncut 2971 channel values differ (largest 1), 0 draws put back; control 0
+[land 01:33:02] 5-7 land 47s 4 spots, 32 counted frames, 136 sites 
+[port 01:33:32] uncut spots: 6-5 port spot 0 (x 320): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[land 01:33:33] uncut spots: 6-5 land spot 0 (x 320): cut vs uncut 8 channel values differ (largest 3), 0 draws put back; control 0
+[port 01:33:36] uncut spots: 6-5 port spot 1 (x 7208): cut vs uncut 1128 channel values differ (largest 15), 0 draws put back; control 0
+[land 01:33:38] uncut spots: 6-5 land spot 1 (x 7208): cut vs uncut 1821 channel values differ (largest 26), 0 draws put back; control 0
+[port 01:33:40] uncut spots: 6-5 port spot 2 (x 12895): cut vs uncut 528 channel values differ (largest 9), 0 draws put back; control 0
+[land 01:33:43] uncut spots: 6-5 land spot 2 (x 12895): cut vs uncut 3506 channel values differ (largest 34), 0 draws put back; control 0
+[port 01:33:45] uncut spots: 6-5 port spot 3 (x 19320): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[port 01:33:45] 6-5 port 44s 4 spots, 32 counted frames, 83 sites 
+[land 01:33:48] uncut spots: 6-5 land spot 3 (x 19320): cut vs uncut 1742 channel values differ (largest 17), 0 draws put back; control 0
+[land 01:33:48] 6-5 land 46s 4 spots, 32 counted frames, 104 sites 
+[port 01:34:18] uncut spots: 9-6 port spot 0 (x 930): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[land 01:34:19] uncut spots: 9-6 land spot 0 (x 930): cut vs uncut 10010 channel values differ (largest 45), 0 draws put back; control 0
+[port 01:34:22] uncut spots: 9-6 port spot 1 (x 10903): cut vs uncut 2332 channel values differ (largest 21), 0 draws put back; control 0
+[land 01:34:24] uncut spots: 9-6 land spot 1 (x 10903): cut vs uncut 7163 channel values differ (largest 44), 0 draws put back; control 0
+[port 01:34:26] uncut spots: 9-6 port spot 2 (x 18158): cut vs uncut 417 channel values differ (largest 18), 0 draws put back; control 0
+[land 01:34:29] uncut spots: 9-6 land spot 2 (x 18158): cut vs uncut 2311 channel values differ (largest 27), 0 draws put back; control 0
+[port 01:34:30] uncut spots: 9-6 port spot 3 (x 25312): cut vs uncut 971 channel values differ (largest 8), 0 draws put back; control 0
+[port 01:34:30] 9-6 port 45s 4 spots, 34 counted frames, 122 sites 
+[land 01:34:33] uncut spots: 9-6 land spot 3 (x 25312): cut vs uncut 3576 channel values differ (largest 23), 0 draws put back; control 0
+[land 01:34:33] 9-6 land 46s 4 spots, 33 counted frames, 136 sites 
+[port 01:35:00] uncut spots: 10-9 port spot 0 (x 921): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[land 01:35:04] uncut spots: 10-9 land spot 0 (x 921): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[port 01:35:04] uncut spots: 10-9 port spot 1 (x 8124): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[port 01:35:08] uncut spots: 10-9 port spot 2 (x 16725): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[land 01:35:09] uncut spots: 10-9 land spot 1 (x 8124): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[port 01:35:13] uncut spots: 10-9 port spot 3 (x 26105): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[port 01:35:13] 10-9 port 43s 4 spots, 32 counted frames, 104 sites 
+[land 01:35:13] uncut spots: 10-9 land spot 2 (x 16725): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[land 01:35:18] uncut spots: 10-9 land spot 3 (x 26105): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[land 01:35:18] 10-9 land 44s 4 spots, 32 counted frames, 111 sites 
+
+✓ 5-2 port
+  note shrunkOver2_5x 0.38 at spot 1 (x 9836) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 0.12/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+✓ 5-5 port
+✓ 5-7 port
+✓ 6-5 port
+✓ 9-6 port
+✓ 10-9 port
+  note shrunkOver2_5x 0.25 at spot 2 (x 16725) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 0.06/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+✓ 5-2 land
+  note shrunkOver2_5x 10.00 at spot 3 (x 45495) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 2.73/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.52/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/protoArt.ts:983 (drawBranchArt) 0.48/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/stageArt.ts:96 (blitAt) 0.24/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+✓ 5-5 land
+  note shrunkOver2_5x 9.00 at spot 1 (x 9307) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 2.71/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.87/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 5-7 land
+  note shrunkOver2_5x 8.00 at spot 1 (x 8786) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 2.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/protoArt.ts:983 (drawBranchArt) 0.75/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+✓ 6-5 land
+  note shrunkOver2_5x 5.00 at spot 2 (x 12895) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 9-6 land
+  note shrunkOver2_5x 6.33 at spot 2 (x 18158) (reported; fails over 32)
+      src/game/protoArt.ts:983 (drawBranchArt) 3.55/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.52/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.42/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+✓ 10-9 land
+  note shrunkOver2_5x 10.25 at spot 2 (x 16725) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 2.19/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/sheetBake.ts:125 (drawSheet) 1.50/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/protoArt.ts:983 (drawBranchArt) 1.00/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.19/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+
+played 12 of 12 asked (scenario x orientation)
+
+PASS (300 s; raw results in /tmp/drawcheck-QaQf8f)
+EXIT 0

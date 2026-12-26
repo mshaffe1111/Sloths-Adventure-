@@ -13,7 +13,7 @@
  *      stay for the lair.)
  *   W1 lowland rainforest (the snake): shed skin, hollow logs, heliconia.
  */
-import { tone, mix, lighten, darken, rgba, type RNG, type Tone } from './artKit.ts';
+import { tone, mix, lighten, darken, rgba, opaqueMerge, type RNG, type Tone } from './artKit.ts';
 import { fernFrond } from './flora.ts';
 import { glowCopies, glowScale, pickGlow } from './glow.ts';
 import { leaf, bromeliad } from './rainforest.ts';
@@ -470,7 +470,7 @@ function orb(ctx: CanvasRenderingContext2D, x: number, y: number, R: number, r: 
 }
 export { orb };
 
-const orbweb: PlantFn = (ctx, x, y, s, _look, r) => {
+const orbweb: PlantFn = (ctx, x, y, s, look, r) => {
   // two stalks hold it up
   ctx.strokeStyle = '#3a5a2a';
   ctx.lineWidth = 2;
@@ -483,7 +483,10 @@ const orbweb: PlantFn = (ctx, x, y, s, _look, r) => {
   }
   // (no spider at its hub: a dark, spiky thing sitting in the grass by the path read as World 5's hazard, and QA v198 blamed hits on
   // it; only the real spiders, rimmed in ember, look like they bite)
+  const alpha = ctx.globalAlpha;
+  ctx.globalAlpha = alpha * (look.webs ?? 1);
   orb(ctx, x, y - s * 0.78, s * 0.72, r, false);
+  ctx.globalAlpha = alpha;
 };
 
 const cocoon: PlantFn = (ctx, x, y, s, _look, r) => {
@@ -627,6 +630,8 @@ const figroot: PlantFn = (ctx, x, y, s, look, r) => {
 
 // ───────────────────────────── W9: volcanic regrowth ─────────────────────────────
 
+/** the light threads of a lehua pompom */
+const LEHUA_HI = '#ff6a4a';
 /** ohia: a scorched, twisted little tree that is the first to come back, tipped with red lehua pompoms */
 const ohia: PlantFn = (ctx, x, y, s, look, r) => {
   const bark = tone('#3a2a26', '#0a0505');
@@ -651,14 +656,21 @@ const ohia: PlantFn = (ctx, x, y, s, look, r) => {
     leafSprayTiny(ctx, tx, ty, s * 0.22, tone(look.leaves[1] ?? '#c8c02a'), r);
     const col = '#e8281a';
     glowDot(ctx, tx, ty, s * 0.4, col, 0.3);
+    ctx.lineWidth = 1.6;
+    // (the 16 threads in their own order, each run of threads of one colour in one stroke: 11 strokes a tip in place of 16, every thread
+    //  stacked over the ones before it as it was, so the pompom's middle is the colour it was. An ohia blends its glow, so it is never
+    //  baked; it was 289 of 9-1's 1,820 fills and strokes a frame: ENG-DRAW59. A see-through colour strokes each thread alone.)
+    const merge = opaqueMerge(ctx, col, LEHUA_HI);
     for (let k = 0; k < 16; k++) {
+      const c = k % 3 ? col : LEHUA_HI;
+      if (!merge || k === 0 || c !== ((k - 1) % 3 ? col : LEHUA_HI)) {
+        ctx.strokeStyle = c;
+        ctx.beginPath();
+      }
       const a = (k / 16) * TAU;
-      ctx.strokeStyle = k % 3 ? col : '#ff6a4a';
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
       ctx.moveTo(tx, ty);
       ctx.lineTo(tx + Math.cos(a) * s * 0.17, ty + Math.sin(a) * s * 0.17);
-      ctx.stroke();
+      if (!merge || k === 15 || c !== ((k + 1) % 3 ? col : LEHUA_HI)) ctx.stroke();
     }
   }
 };
@@ -1085,22 +1097,6 @@ export const SWAYS: Record<string, SwayFn> = {
       const len = 120 + r() * 170;
       strand(c, x, len, 2, tone(look.vine.main).dark, r);
       leaf(c, x, len, 22, 8, Math.PI / 2, tone(look.vine.leaf), 0.1);
-    }
-  },
-  /** W6: wet grey moss and aerial roots hanging from the swamp canopy */
-  bogmoss: (c, look, variant, r) => {
-    const moss = tone(mix(look.leaves[2] ?? look.leaves[0], '#9aa88a', 0.5));
-    for (let k = 0; k < 6; k++) {
-      const x = 70 + k * 42 + r() * 20;
-      const len = 120 + r() * 190;
-      strand(c, x, len, 4 + r() * 3, k % 2 ? moss.mid : moss.light, r, 18);
-      bead(c, x, len + 3, 1.8);
-    }
-    for (let k = 0; k < 2 + (variant % 2); k++) {
-      const x = 110 + r() * 150;
-      const len = 150 + r() * 130;
-      strand(c, x, len, 2.4, '#3a2a1a', r, 6);
-      leaf(c, x, len, 20, 7, Math.PI / 2, tone(look.vine.leaf), 0.1);
     }
   },
   /** W3: root curtains and the silk lines of glowworms, each strung with beads of cold light */

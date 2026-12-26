@@ -1,0 +1,18 @@
+5-1-land-0.png: DIFFERS 260723 px of 1408000 (largest 167, box 0,0,1759,799)
+5-1-land-1.png: DIFFERS 294496 px of 1408000 (largest 64, box 0,0,1759,799)
+5-1-land-2.png: DIFFERS 201002 px of 1408000 (largest 68, box 0,0,1759,799)
+5-1-land-3.png: DIFFERS 226653 px of 1408000 (largest 61, box 0,0,1759,799)
+5-1-port-0.png: DIFFERS 279277 px of 1408000 (largest 128, box 0,12,799,1759)
+5-1-port-1.png: DIFFERS 314359 px of 1408000 (largest 49, box 0,0,799,1759)
+5-1-port-2.png: DIFFERS 269098 px of 1408000 (largest 57, box 0,0,799,1759)
+5-1-port-3.png: DIFFERS 275651 px of 1408000 (largest 106, box 0,0,799,1759)
+9-1-land-0.png: DIFFERS 857861 px of 1408000 (largest 206, box 0,0,1759,799)
+9-1-land-1.png: DIFFERS 1250090 px of 1408000 (largest 241, box 0,0,1759,799)
+9-1-land-2.png: DIFFERS 925238 px of 1408000 (largest 205, box 0,0,1759,799)
+9-1-land-3.png: DIFFERS 812043 px of 1408000 (largest 233, box 0,0,1759,799)
+9-1-port-0.png: DIFFERS 1358880 px of 1408000 (largest 18, box 0,0,799,1759)
+9-1-port-1.png: DIFFERS 1358789 px of 1408000 (largest 195, box 0,0,799,1759)
+9-1-port-2.png: DIFFERS 1358762 px of 1408000 (largest 159, box 0,0,799,1759)
+9-1-port-3.png: DIFFERS 1359013 px of 1408000 (largest 173, box 0,0,799,1759)
+spotdiff: 16 of 16 stills differ or are missing
+EXIT 1

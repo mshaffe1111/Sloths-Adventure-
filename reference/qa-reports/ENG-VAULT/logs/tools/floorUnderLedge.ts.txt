@@ -1,0 +1,12 @@
+import '../../src/game/headlessDom.ts';
+import { setDifficulty } from '../../src/game/difficulty.ts';
+import { RealPlay } from '../../src/game/realPlay.ts';
+import { generateAllLevels } from '../../src/game/worldsData.ts';
+import { bareTop } from '../../src/game/vineTop.ts';
+setDifficulty('normal'); const sum: string[] = []; let A = 0, B = 0;
+for (const id of generateAllLevels().map((l) => l.id).filter((i) => /^[1-4]-\d+$/.test(i))) { const r: any = new RealPlay(id, 1); let under = 0, n = 0; const xs: number[] = [];
+  for (const v of r.vines) if (v.vineType === 'tree_climb' && !v.field) { const b = bareTop(v, r.platforms, r.vines); if (!b) continue; n++;
+    // floor at the climb's foot running 60 px or more out UNDER the ledge: he can come back to the climb from there, away from the ledge's side held
+    const x = v.x - b * 60; if (r.platforms.some((q: any) => !q.broken && x >= q.x && x <= q.x + q.width && Math.abs(q.y - v.bottomY) <= 26)) { under++; xs.push(Math.round(v.x)); } }
+  A += n; B += under; if (n) sum.push(`${id}: ${under} of ${n}${under ? ` (x ${xs.slice(0, 8).join(' ')})` : ''}`); }
+console.log(sum.join('\n')); console.log('all', B, 'of', A);

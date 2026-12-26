@@ -1,0 +1,85 @@
+From 1d175cce94af331a1c225e4eec78f2d29f5a590f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 24 Dec 2026 18:52:07 +0000
+Subject: [PATCH] 6-7: a plank under the hop from the first raft's board to the
+ channel: who walked off the board stood 270 down between two walls for good
+ [skip ci]
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01FhBbYKkCVyom3z2DgKnGDs
+---
+ src/game/direct/level67.ts     |  2 +-
+ src/game/directLevel67.test.ts | 31 ++++++++++++++++++++++++++++++-
+ 2 files changed, 31 insertions(+), 2 deletions(-)
+
+diff --git a/src/game/direct/level67.ts b/src/game/direct/level67.ts
+index 8ffad1b6b..67cc84ec9 100644
+--- a/src/game/direct/level67.ts
++++ b/src/game/direct/level67.ts
+@@ -131,7 +131,7 @@ function mill(easy: boolean): { beat: Beat; end: number } {
+   /** `blunt`: its stump stands at its far end: under it he goes, and there is no coming up again. He lets go */
+   const thorn = (at: number, y: number, how?: 'caught' | 'blunt') => { b.clawRoots!.push({ x0: at, x1: at + 340, y, roll: true, ...(how === 'caught' ? { catch: true } : {}), grows: 'right', stumps: [stump(at + (how === 'caught' ? 24 : how ? 244 : 120), 90)] }); b.stiltRoots!.push({ x: at + 354, w: 56 }); };
+   // 1 the first raft: the high wheel's water
+-  floors.push(step(x0, x0 + 124, H), step(x0 + 124, x0 + 214, H - 90), step(x0 + 214, x0 + 416, H + 40), /* (the shaft's own floor, planks like the channels') */ wall(x0 + 214, x0 + 416, H + 10, H + 40), board(x0 + 416, x0 + 498, L)); flag(x0 + 165, H - 90);
++  floors.push(step(x0, x0 + 124, H), step(x0 + 124, x0 + 214, H - 90), step(x0 + 214, x0 + 416, H + 40), /* (the shaft's own floor, planks like the channels') */ wall(x0 + 214, x0 + 416, H + 10, H + 40), board(x0 + 416, x0 + 498, L), /* (a plank between it and the channel, one hop under both: who walked off its end stood 270 down between two walls, and never came out; stuckcheck.ts) */ board(x0 + 498, x0 + 568, L + 90)); flag(x0 + 165, H - 90);
+   b.tanks!.push({ id: 'lock', wheel: 'high', x0: x0 + 240, x1: x0 + 390, low: H - 90, high: L, door: -1 }); petal([x0 + 315, L + 70]);
+   // 2 the channel in the air: under, over, under, over, under
+   const c0 = x0 + 598, c1 = c0 + 1560;
+diff --git a/src/game/directLevel67.test.ts b/src/game/directLevel67.test.ts
+index d3dbcc866..ba9e15bc2 100644
+--- a/src/game/directLevel67.test.ts
++++ b/src/game/directLevel67.test.ts
+@@ -5,13 +5,14 @@
+ import './headlessDom.ts';
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+-import { build67, CELLAR, LAND, LINES_67, WHEELS_67 } from './direct/level67.ts';
++import { build67, CELLAR, LAND, LINES_67, MILL_LOW, WHEELS_67 } from './direct/level67.ts';
+ import type { DirectLayout } from './direct/lay.ts';
+ import { DIRECT_LEVELS } from './direct/registry.ts';
+ import { generateStage, type GeneratedStage } from './stageGenerator.ts';
+ import { generateAllLevels } from './worldsData.ts';
+ import { RealPlay } from './realPlay.ts';
+ import { DOUBLE_RISE } from './physics.ts';
++import { setDifficulty } from './difficulty.ts';
+ import { GRAY_ANKLE } from './openWater.ts';
+ import { stageAt } from './tide.ts';
+ import { busiestScreen, PER_SCREEN } from './petals.ts';
+@@ -105,6 +106,34 @@ test('every line is up long enough to be read, in 7 plays of 8 or more (the lead
+   try { for (const o of ORDERS.slice(1)) { TIDE_SKILL.order = ['first', ...o]; assert.deepEqual(read('kid', 'normal', true, false), lines, o.join(', ')); } } finally { TIDE_SKILL.order = had; }
+ });
+ 
++test('who walks off the board over the first raft is one hop under it and under the channel, and gets back up to either; there he stood 270 down between two walls for good (DIRECT-64)', () => {
++  for (const s of SETTINGS) {
++    setDifficulty(s);
++    try {
++      const sim = new RealPlay('6-7', 1), at = sim.platforms.find((q) => q.y === MILL_LOW && q.width === 30 && q.height > 200)!;
++      for (const back of [true, false]) {
++        sim.stand(at.x - 110, MILL_LOW);
++        for (let i = 0; i < 60; i++) sim.frame({ right: i < 14 });
++        assert.ok(sim.p.grounded && Math.abs(sim.p.y - MILL_LOW - 90) < 3, `${s}: he is at ${Math.round(sim.p.x)}, ${Math.round(sim.p.y)}`);
++        for (let i = 0; i < 70 && !(back && i > 8 && sim.p.grounded); i++) sim.frame({ press: i === 0, jump: true, left: back && i > 6, right: !back && i > 6 });
++        assert.ok(back ? sim.p.grounded && sim.p.x < at.x - 40 && sim.p.y <= MILL_LOW + 2 : sim.p.x > at.x + 60, `${s}, ${back ? 'back' : 'on'}: he is at ${Math.round(sim.p.x)}, ${Math.round(sim.p.y)}`);
++      }
++      // (and by any thumbs at all: 24 times a minute of wild play from down there. Before, one in twenty-four came out on Normal, under a wall in the frame he landed)
++      for (let run = 0; run < 24; run++) {
++        let n = 11 + run * 977, d = 1, out = false;
++        const chance = () => (n = (n * 1103515245 + 12345) % 2147483648) / 2147483648;
++        sim.stand(at.x - 35, MILL_LOW + 90);
++        for (let f = 0; f < 1800 && !out;) {
++          if (chance() < 0.3) d = -d;
++          const long = 8 + Math.floor(chance() * 45), u = chance(), flicks = u < 0.25 ? [] : [0, 6 + Math.floor(chance() * 12)], z = chance();
++          for (let k = 0; k < long && !out; k++, f++) { sim.frame({ left: d < 0, right: d > 0, up: z < 0.2, down: z > 0.2 && z < 0.4, jump: flicks.length > 0, press: flicks.includes(k) }); out = sim.p.x < at.x - 90 || sim.p.x > at.x + 60; }
++        }
++        assert.ok(out, `${s}, wild play ${run + 1}: still down there at ${Math.round(sim.p.x)}, ${Math.round(sim.p.y)}`);
++      }
++    } finally { setDifficulty('normal'); }
++  }
++});
++
+ test('the letter lies at the bottom of the pool: with every wheel turned by hand he dives to it and has it; with two of the three he cannot have it', () => {
+   const have = (turn: readonly string[]): boolean => {
+     const sim = new RealPlay('6-7', 1), at = stage('normal').wheels!;
+-- 
+2.43.0
+

@@ -1,0 +1,34 @@
+[
+ {
+  "shot": "slide74",
+  "label": "head",
+  "setting": "normal",
+  "shape": "upright",
+  "file": "slide74-head-normal-upright.png",
+  "x": 520,
+  "y": 580,
+  "place": null,
+  "counts": null,
+  "cam": [
+   387.9999999924554,
+   42.54854368932034
+  ],
+  "zoom": 0.9363636363636364
+ },
+ {
+  "shot": "slide74",
+  "label": "head",
+  "setting": "normal",
+  "shape": "sideways",
+  "file": "slide74-head-normal-sideways.png",
+  "x": 520,
+  "y": 580,
+  "place": null,
+  "counts": null,
+  "cam": [
+   70.3276699015457,
+   282.9999999999999
+  ],
+  "zoom": 0.762962962962963
+ }
+]

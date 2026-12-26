@@ -1,0 +1,5 @@
+# raw line diff of every build line, lcdump --layouts 16 on the code head (branch 66fe067b4 = code 701819995)
+vs 1234a6a7a (reference/qa-reports/ENG-SPIRE3/logs/job1-lcdump-head-1234a6a7a.txt): builds 3264 / 3264; 0 lines differ
+vs d9cf32de4 (reference/qa-reports/ENG-AIRFAST2/logs/lcdump-head-d9cf32de4.txt): builds 3264 / 3264; 0 lines differ
+COUNTS builds=3264 stages=102 buildsWithErrors=112 seconds=1285
+EXIT 0

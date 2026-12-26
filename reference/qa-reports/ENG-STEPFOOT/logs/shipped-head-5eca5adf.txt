@@ -1,0 +1,8 @@
+stepFoot: 26 stages, 1588 feet, bad 0
+EXIT 0
+stepFoot: 26 stages, 1520 feet, bad 0
+EXIT 0
+stepFoot: 25 stages, 1662 feet, bad 0
+EXIT 0
+stepFoot: 25 stages, 902 feet, bad 0
+EXIT 0

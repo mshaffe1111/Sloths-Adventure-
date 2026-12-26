@@ -1,0 +1,5 @@
+READYLINE ready 4-96: 4 keys, 70 sheets drawn once, backdrop fits 58.4 MB, 1 sheets' mipmaps, 0 still loading, 1524 ms
+SHEETS AT LIVE+ [{"src":"hero-standard.webp","w":1536,"cv":null,"r":1,"need":0.891,"short":false}]
+SHEETS AT END [{"src":"hero-standard.webp","w":1536,"cv":null,"r":1,"need":0.929,"short":false},{"src":"boss-fx.webp","w":2048,"cv":null,"r":1,"need":0.506,"short":false},{"src":"move-run.webp","w":1144,"cv":null,"r":1,"need":1.043,"short":false}]
+SPIREPROF spire-412x915-x1-q0 frames=607 fps=30 work p50=24.4 p95=29.4 max=31.9 draw p95=29.1 gaps>50=0 worstGap=49.8 quality=0 hero={"x":7854,"y":1200,"zoom":0.9363636363636364}
+EXIT 0

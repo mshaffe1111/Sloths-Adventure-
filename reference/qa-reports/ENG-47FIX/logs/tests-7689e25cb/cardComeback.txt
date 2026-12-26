@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: 4-8: the rocks teach cut by the rock-hit line 1,100 px past where it went up does not come back; the collar lands at its spot
+ok 1 - 4-8: the rocks teach cut by the rock-hit line 1,100 px past where it went up does not come back; the collar lands at its spot
+  ---
+  duration_ms: 7.672076
+  type: 'test'
+  ...
+# Subtest: the same when the rock-hit line is a must (stageWarn)
+ok 2 - the same when the rock-hit line is a must (stageWarn)
+  ---
+  duration_ms: 6.337236
+  type: 'test'
+  ...
+# Subtest: pin: a card cut near its spot still comes back in full
+ok 3 - pin: a card cut near its spot still comes back in full
+  ---
+  duration_ms: 16.507274
+  type: 'test'
+  ...
+# Subtest: pin: a must cut by another must is never dropped, however far he goes
+ok 4 - pin: a must cut by another must is never dropped, however far he goes
+  ---
+  duration_ms: 25.110562
+  type: 'test'
+  ...
+# Subtest: pin: on a climb (x stands still) a cut card comes back
+ok 5 - pin: on a climb (x stands still) a cut card comes back
+  ---
+  duration_ms: 30.859442
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 970.399096
+EXIT 0

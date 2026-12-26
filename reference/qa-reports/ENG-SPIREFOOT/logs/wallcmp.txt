@@ -1,0 +1,4 @@
+upright: 60 views, the tile 568 x 638 px; px over 24 off: 14270 of 51113184 (0.028%), the most in one row 43 of 568 (centre 300 camY 700.0 row 67), the worst px 55
+upright: the walk, 60 frames: px over 24 off a frame 249 on average, 1799 at most
+sideways: 60 views, the tile 462 x 520 px; px over 24 off: 3071 of 21106470 (0.015%), the most in one row 47 of 462 (centre 4970 camY 193.1 row 255), the worst px 95
+sideways: the walk, 60 frames: px over 24 off a frame 36 on average, 740 at most

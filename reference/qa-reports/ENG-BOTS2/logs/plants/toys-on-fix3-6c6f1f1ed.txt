@@ -1,0 +1,184 @@
+TAP version 13
+# Subtest: the adult (Normal): set down in a walled zone, he turns back to its climb 1,800 px behind him, never the one past the wall
+ok 1 - the adult (Normal): set down in a walled zone, he turns back to its climb 1,800 px behind him, never the one past the wall
+  ---
+  duration_ms: 2038.841292
+  type: 'test'
+  ...
+# Subtest: the kid (Easy): set down in a walled zone, he turns back to its climb 1,800 px behind him, never the one past the wall
+ok 2 - the kid (Easy): set down in a walled zone, he turns back to its climb 1,800 px behind him, never the one past the wall
+  ---
+  duration_ms: 1113.805728
+  type: 'test'
+  ...
+# Subtest: the adult (Normal): backing out by a climb whose ledge is on the side he came from (right), he tops out on the ledge the first time
+ok 3 - the adult (Normal): backing out by a climb whose ledge is on the side he came from (right), he tops out on the ledge the first time
+  ---
+  duration_ms: 700.713253
+  type: 'test'
+  ...
+# Subtest: the adult (Normal): backing out by a climb whose ledge is on the side he came from (left), he tops out on the ledge the first time
+ok 4 - the adult (Normal): backing out by a climb whose ledge is on the side he came from (left), he tops out on the ledge the first time
+  ---
+  duration_ms: 926.406183
+  type: 'test'
+  ...
+# Subtest: the kid (Easy): backing out by a climb whose ledge is on the side he came from (right), he tops out on the ledge the first time
+ok 5 - the kid (Easy): backing out by a climb whose ledge is on the side he came from (right), he tops out on the ledge the first time
+  ---
+  duration_ms: 1087.459274
+  type: 'test'
+  ...
+# Subtest: the kid (Easy): backing out by a climb whose ledge is on the side he came from (left), he tops out on the ledge the first time
+ok 6 - the kid (Easy): backing out by a climb whose ledge is on the side he came from (left), he tops out on the ledge the first time
+  ---
+  duration_ms: 1126.403587
+  type: 'test'
+  ...
+# Subtest: a frond's stand across a 120 px gap (4-9): the kid jumps the gap to it, never walks at it off the lip; no rescue
+ok 7 - a frond's stand across a 120 px gap (4-9): the kid jumps the gap to it, never walks at it off the lip; no rescue
+  ---
+  duration_ms: 2150.477344
+  type: 'test'
+  ...
+# Subtest: the adult (Normal): told of the leaf, he hops 4-9's crumbling stepping stones and never floats past one
+ok 8 - the adult (Normal): told of the leaf, he hops 4-9's crumbling stepping stones and never floats past one
+  ---
+  duration_ms: 1521.18078
+  type: 'test'
+  ...
+# Subtest: the kid (Easy): told of the leaf, he hops 4-9's crumbling stepping stones and never floats past one
+ok 9 - the kid (Easy): told of the leaf, he hops 4-9's crumbling stepping stones and never floats past one
+  ---
+  duration_ms: 995.269585
+  type: 'test'
+  ...
+# Subtest: told of the leaf, a single pressed late off a crumbling stone is flown as a single: the leaf's flick never comes before it
+ok 10 - told of the leaf, a single pressed late off a crumbling stone is flown as a single: the leaf's flick never comes before it
+  ---
+  duration_ms: 4550.215107
+  type: 'test'
+  ...
+# Subtest: told of the leaf, a gap he fell short of is tried with a double the next time, wherever he pressed from
+not ok 11 - told of the leaf, a gap he fell short of is tried with a double the next time, wherever he pressed from
+  ---
+  duration_ms: 4033.422393
+  type: 'test'
+  location: '/tmp/claude-0/s/827842345022/scratchpad/k3/src/game/_final.test.ts:363:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'seed 1: a single again from x 1223 after falling short from 1217',
+    +   'seed 1: a single again from x 1223 after falling short from 1223',
+    +   'seed 1: rescued ["backed out by the climb at x 1000 3 times"]',
+    +   'seed 2: a single again from x 1214 after falling short from 1217',
+    +   'seed 2: a single again from x 1223 after falling short from 1214',
+    +   'seed 2: rescued ["backed out by the climb at x 1000 3 times"]',
+    +   'seed 3: a single again from x 1214 after falling short from 1217',
+    +   'seed 3: a single again from x 1214 after falling short from 1214',
+    +   'seed 3: rescued ["backed out by the climb at x 1000 3 times"]',
+    +   'seed 4: a single again from x 1214 after falling short from 1227',
+    +   'seed 4: a single again from x 1205 after falling short from 1214',
+    +   'seed 4: rescued ["backed out by the climb at x 1000 3 times"]',
+    +   'seed 5: a single again from x 1214 after falling short from 1217',
+    +   'seed 5: a single again from x 1214 after falling short from 1214',
+    +   'seed 5: rescued ["backed out by the climb at x 1000 3 times"]',
+    +   'seed 6: a single again from x 1214 after falling short from 1217',
+    +   'seed 6: a single again from x 1214 after falling short from 1214',
+    +   'seed 6: rescued ["backed out by the climb at x 1000 3 times"]',
+    +   'seed 7: a single again from x 1214 after falling short from 1217',
+    +   'seed 7: a single again from x 1214 after falling short from 1214',
+    +   'seed 7: rescued ["backed out by the climb at x 1000 3 times"]',
+    +   'seed 8: a single again from x 1214 after falling short from 1217',
+    +   'seed 8: a single again from x 1205 after falling short from 1214',
+    +   'seed 8: rescued ["backed out by the climb at x 1000 3 times"]',
+    +   'seed 9: a single again from x 1214 after falling short from 1227',
+    +   'seed 9: a single again from x 1223 after falling short from 1214',
+    +   'seed 9: rescued ["backed out by the climb at x 1000 3 times"]',
+    +   'seed 10: a single again from x 1214 after falling short from 1217',
+    +   'seed 10: a single again from x 1214 after falling short from 1214',
+    +   'seed 10: rescued ["backed out by the climb at x 1000 3 times"]',
+    +   'seed 12: a single again from x 1223 after falling short from 1217',
+    +   'seed 12: a single again from x 1214 after falling short from 1223',
+    +   'seed 12: rescued ["backed out by the climb at x 1000 3 times"]',
+    +   'seed 13: a single again from x 1205 after falling short from 1217',
+    +   'seed 13: a single again from x 1214 after falling short from 1205',
+    +   'seed 13: rescued ["backed out by the climb at x 1000 3 times"]',
+    +   'seed 14: a single again from x 1214 after falling short from 1227',
+    +   'seed 14: a single again from x 1214 after falling short from 1214',
+    +   'seed 14: rescued ["backed out by the climb at x 1000 3 times"]',
+    +   'seed 16: a single again from x 1214 after falling short from 1227',
+    +   'seed 16: a single again from x 1214 after falling short from 1214',
+    +   'seed 16: rescued ["backed out by the climb at x 1000 3 times"]'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'seed 1: a single again from x 1223 after falling short from 1217'
+    1: 'seed 1: a single again from x 1223 after falling short from 1223'
+    2: 'seed 1: rescued ["backed out by the climb at x 1000 3 times"]'
+    3: 'seed 2: a single again from x 1214 after falling short from 1217'
+    4: 'seed 2: a single again from x 1223 after falling short from 1214'
+    5: 'seed 2: rescued ["backed out by the climb at x 1000 3 times"]'
+    6: 'seed 3: a single again from x 1214 after falling short from 1217'
+    7: 'seed 3: a single again from x 1214 after falling short from 1214'
+    8: 'seed 3: rescued ["backed out by the climb at x 1000 3 times"]'
+    9: 'seed 4: a single again from x 1214 after falling short from 1227'
+    10: 'seed 4: a single again from x 1205 after falling short from 1214'
+    11: 'seed 4: rescued ["backed out by the climb at x 1000 3 times"]'
+    12: 'seed 5: a single again from x 1214 after falling short from 1217'
+    13: 'seed 5: a single again from x 1214 after falling short from 1214'
+    14: 'seed 5: rescued ["backed out by the climb at x 1000 3 times"]'
+    15: 'seed 6: a single again from x 1214 after falling short from 1217'
+    16: 'seed 6: a single again from x 1214 after falling short from 1214'
+    17: 'seed 6: rescued ["backed out by the climb at x 1000 3 times"]'
+    18: 'seed 7: a single again from x 1214 after falling short from 1217'
+    19: 'seed 7: a single again from x 1214 after falling short from 1214'
+    20: 'seed 7: rescued ["backed out by the climb at x 1000 3 times"]'
+    21: 'seed 8: a single again from x 1214 after falling short from 1217'
+    22: 'seed 8: a single again from x 1205 after falling short from 1214'
+    23: 'seed 8: rescued ["backed out by the climb at x 1000 3 times"]'
+    24: 'seed 9: a single again from x 1214 after falling short from 1227'
+    25: 'seed 9: a single again from x 1223 after falling short from 1214'
+    26: 'seed 9: rescued ["backed out by the climb at x 1000 3 times"]'
+    27: 'seed 10: a single again from x 1214 after falling short from 1217'
+    28: 'seed 10: a single again from x 1214 after falling short from 1214'
+    29: 'seed 10: rescued ["backed out by the climb at x 1000 3 times"]'
+    30: 'seed 12: a single again from x 1223 after falling short from 1217'
+    31: 'seed 12: a single again from x 1214 after falling short from 1223'
+    32: 'seed 12: rescued ["backed out by the climb at x 1000 3 times"]'
+    33: 'seed 13: a single again from x 1205 after falling short from 1217'
+    34: 'seed 13: a single again from x 1214 after falling short from 1205'
+    35: 'seed 13: rescued ["backed out by the climb at x 1000 3 times"]'
+    36: 'seed 14: a single again from x 1214 after falling short from 1227'
+    37: 'seed 14: a single again from x 1214 after falling short from 1214'
+    38: 'seed 14: rescued ["backed out by the climb at x 1000 3 times"]'
+    39: 'seed 16: a single again from x 1214 after falling short from 1227'
+    40: 'seed 16: a single again from x 1214 after falling short from 1214'
+    41: 'seed 16: rescued ["backed out by the climb at x 1000 3 times"]'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/827842345022/scratchpad/k3/src/game/_final.test.ts:383:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 10
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 35025.185061
+EXIT 1

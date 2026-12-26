@@ -1,0 +1,3 @@
+3-1 sideways: squares read 299, null boxes 179, cut 70, paint outside its box 0 (max alpha 0), paint left undrawn 0
+TOTAL sideways: squares read 299, null boxes 179, cut 70, paint outside a box or left undrawn 0
+EXIT 0

@@ -1,0 +1,62 @@
+draw check: 4-5-falls, 4-42 at q0, upright and sideways, 4 spots each
+[port 19:00:13] uncut spots: 4-42 port spot 0 (x 450): cut vs uncut 34 channel values differ (largest 1), 6 draws put back; control 0
+[land 19:00:14] uncut spots: 4-42 land spot 0 (x 450): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[port 19:00:21] uncut spots: 4-42 port spot 1 (x 2350): cut vs uncut 0 channel values differ (largest 0), 7 draws put back; control 0
+[land 19:00:27] uncut spots: 4-42 land spot 1 (x 2350): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[port 19:00:39] uncut spots: 4-42 port spot 2 (x 2350): cut vs uncut 0 channel values differ (largest 0), 7 draws put back; control 0
+[land 19:00:44] uncut spots: 4-42 land spot 2 (x 2350): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[port 19:00:55] uncut spots: 4-42 port spot 3 (x 3350): cut vs uncut 0 channel values differ (largest 0), 4 draws put back; control 0
+[port 19:00:58] 4-42 port 74s 4 spots, 32 counted frames, 96 sites 
+[land 19:01:01] uncut spots: 4-42 land spot 3 (x 3350): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[land 19:01:09] 4-42 land 83s 4 spots, 32 counted frames, 108 sites 
+[port 19:01:25] uncut spots: 4-5-falls port spot 0 (x 4800): cut vs uncut 0 channel values differ (largest 0), 6 draws put back; control 0
+[land 19:01:35] uncut spots: 4-5-falls land spot 0 (x 4800): cut vs uncut 0 channel values differ (largest 0), 13 draws put back; control 0
+[port 19:01:38] 4-5-falls port 40s 1 spots, 8 counted frames, 67 sites 
+[land 19:01:50] 4-5-falls land 40s 1 spots, 8 counted frames, 71 sites 
+
+✓ 4-42 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 7.46 (limit 7.5)
+    drawImageCalls 75.00 (limit 400)
+    fillStrokeCalls 668.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 4-5-falls port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.98 (limit 7.5)
+    drawImageCalls 173.50 (limit 400)
+    fillStrokeCalls 230.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 4-42 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 7.22 (limit 7.5)
+    drawImageCalls 93.00 (limit 400)
+    fillStrokeCalls 933.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 1.00 (limit 32)
+  note shrunkOver2_5x 1.00 at spot 0 (x 450) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 4-5-falls land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.67 (limit 7.5)
+    drawImageCalls 183.75 (limit 400)
+    fillStrokeCalls 779.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 5.00 (limit 32)
+  note shrunkOver2_5x 5.00 at spot 0 (x 4800) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 4.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+
+played 4 of 4 asked (scenario x orientation)
+
+PASS (144 s; raw results in /tmp/drawcheck-xC8HxD)
+EXIT 0

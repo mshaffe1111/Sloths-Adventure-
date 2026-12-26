@@ -1,0 +1,14 @@
+shot /tmp/claude-0/s/416289399975/stills-base/4-95-easy-mid-slide-upright.jpg {"hit":true,"x":833,"y":714,"vx":457,"vy":226,"onMoss":true,"v":510,"lipX":2850,"restX":2000}
+shot /tmp/claude-0/s/416289399975/stills-base/4-95-easy-rise-upright.jpg {"hit":true,"x":1372,"y":899,"vx":441,"vy":-76,"onMoss":true,"v":448,"lipX":2850,"restX":2000}
+shot /tmp/claude-0/s/416289399975/stills-base/4-95-easy-rest-upright.jpg {"hit":true,"x":1679,"y":860,"vx":0,"vy":0,"onMoss":true,"v":0,"lipX":2850,"restX":2000}
+shot /tmp/claude-0/s/416289399975/stills-base/4-95-easy-at-lip-upright.jpg {"hit":true,"x":2730,"y":1096,"vx":429,"vy":-129,"onMoss":true,"v":448,"lipX":2850,"restX":2000}
+shot /tmp/claude-0/s/416289399975/stills-base/4-95-easy-off-lip-upright.jpg {"hit":true,"x":2910,"y":1063,"vx":300,"vy":-541,"onMoss":false,"v":null,"lipX":2850,"restX":2000}
+frame gaps upright easy: n 476 over 9.4 s, median 17 ms p95 33 ms max 100 ms, over 50 ms 5
+shot /tmp/claude-0/s/416289399975/stills-base/4-95-easy-mid-slide-sideways.jpg {"hit":true,"x":833,"y":714,"vx":457,"vy":226,"onMoss":true,"v":510,"lipX":2850,"restX":2000}
+shot /tmp/claude-0/s/416289399975/stills-base/4-95-easy-rise-sideways.jpg {"hit":true,"x":2670,"y":1113,"vx":492,"vy":-86,"onMoss":true,"v":499,"lipX":2850,"restX":2000}
+rest NOT REACHED in 60 s
+at-lip NOT REACHED in 60 s
+off-lip NOT REACHED in 60 s
+frame gaps sideways easy: n 3044 over 62.6 s, median 17 ms p95 33 ms max 117 ms, over 50 ms 23
+EXIT 1
+EXIT 1

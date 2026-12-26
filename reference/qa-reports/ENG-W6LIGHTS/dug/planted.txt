@@ -1,0 +1,20 @@
+RED  he may walk off while it falls | not ok 4 - he steps out on the sill: whole till then; a breath, and it
+RED  it falls at once, no breath | not ok 4 - he steps out on the sill: whole till then; a breath, and it
+RED  the picture falls and the blocks do not | not ok 4 - he steps out on the sill: whole till then; a breath, and it
+RED  a thin bay goes under a hand that keeps going | not ok 6 - a thin bay: whole till he treads on it; a breath after, it 
+RED  a thin bay never goes | not ok 6 - a thin bay: whole till he treads on it; a breath after, it 
+RED  put back, the thin floor stays gone | not ok 6 - a thin bay: whole till he treads on it; a breath after, it 
+RED  what stood on it stays in the air | not ok 6 - a thin bay: whole till he treads on it; a breath after, it 
+RED  no fall ever costs | not ok 7 - a fall of more than three rows costs a heart on Normal and 
+RED  it costs on Easy too | not ok 7 - a fall of more than three rows costs a heart on Normal and 
+RED  three rows cost already | not ok 7 - a fall of more than three rows costs a heart on Normal and 
+RED  he hangs on where the rock has gone | not ok 7 - a fall of more than three rows costs a heart on Normal and 
+RED  the sill is dug away | not ok 8 - whatever he dug, the hall it leaves has a road, before its 
+RED  a dig without a road is let through | not ok 8 - whatever he dug, the hall it leaves has a road, before its 
+RED  he is held over 5 s on Easy | not ok 11 - he digs it, and it falls: the three real carvings by thumb
+RED  done with the picture, nothing falls | not ok 11 - he digs it, and it falls: the three real carvings by thumb
+RED  it falls one square short of what he dug | not ok 11 - he digs it, and it falls: the three real carvings by thumb
+RED  the hall opens before his picture has grown | not ok 11 (green at first: the test had no floor under the time; it has one now)
+RED  a hall whose door is not the carving's is laid | not ok 12 - whatever a human hand digs in the three carvings, the hall
+RED  a hall nobody can dig is laid | not ok 12 - whatever a human hand digs in the three carvings, the hall
+RED  no way back asked for: walls he cannot climb are let through | not ok 3 - a hall that cannot be is refused in words; the check on his

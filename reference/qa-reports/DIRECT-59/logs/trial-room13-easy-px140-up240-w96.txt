@@ -1,0 +1,13 @@
+{"bot":"kid","s":"easy","seed":1,"ok":false,"end":"shrine","time":110.7,"rescues":1,"at":[1564],"what":["a drop of 261 px ahead"],"lives":0,"lost":0,"falls":[],"tries":[1,9],"secs":[27.7,77.1],"why":[]}
+{"bot":"kid","s":"easy","seed":2,"ok":false,"end":"shrine","time":82.2,"rescues":1,"at":[1274],"what":["a drop of 259 px ahead"],"lives":0,"lost":0,"falls":[],"tries":[1,6],"secs":[17.8,58.9],"why":[]}
+{"bot":"kid","s":"easy","seed":3,"ok":false,"end":"shrine","time":100.1,"rescues":1,"at":[1442],"what":["nothing in the way the bot can see"],"lives":0,"lost":0,"falls":[],"tries":[1,7],"secs":[27.5,67.1],"why":[]}
+{"bot":"kid","s":"easy","seed":4,"ok":false,"end":"shrine","time":85.8,"rescues":1,"at":[1564],"what":["a drop of 270 px ahead"],"lives":0,"lost":0,"falls":[],"tries":[1,5],"secs":[27.5,53.2],"why":[]}
+{"bot":"kid","s":"easy","seed":5,"ok":false,"end":"shrine","time":99.6,"rescues":1,"at":[1564],"what":["nothing in the way the bot can see"],"lives":0,"lost":0,"falls":[],"tries":[1,7],"secs":[27.5,66.5],"why":[]}
+{"bot":"kid","s":"easy","seed":6,"ok":false,"end":"shrine","time":86,"rescues":1,"at":[1564],"what":["nothing in the way the bot can see"],"lives":0,"lost":0,"falls":[],"tries":[1,5],"secs":[27.5,53.3],"why":[]}
+{"bot":"kid","s":"easy","seed":7,"ok":false,"end":"shrine","time":105.9,"rescues":1,"at":[1574],"what":["nothing in the way the bot can see"],"lives":0,"lost":0,"falls":[],"tries":[1,8],"secs":[27.6,72.2],"why":[]}
+{"bot":"kid","s":"easy","seed":8,"ok":false,"end":"shrine","time":97.4,"rescues":1,"at":[1564],"what":["a drop of 259 px ahead"],"lives":0,"lost":0,"falls":[],"tries":[1,7],"secs":[27.4,64.7],"why":[]}
+{"bot":"kid","s":"easy","seed":9,"ok":false,"end":"shrine","time":86.3,"rescues":1,"at":[1524],"what":["nothing in the way the bot can see"],"lives":0,"lost":0,"falls":[],"tries":[1,5],"secs":[27.6,53.7],"why":[]}
+{"bot":"kid","s":"easy","seed":10,"ok":false,"end":"shrine","time":76.5,"rescues":1,"at":[1514],"what":["nothing in the way the bot can see"],"lives":0,"lost":0,"falls":[],"tries":[1,6],"secs":[17.9,53.7],"why":[]}
+{"bot":"kid","s":"easy","seed":11,"ok":false,"end":"shrine","time":87,"rescues":1,"at":[1255],"what":["nothing in the way the bot can see"],"lives":0,"lost":0,"falls":[],"tries":[1,5],"secs":[27.3,54.7],"why":[]}
+{"bot":"kid","s":"easy","seed":12,"ok":false,"end":"shrine","time":87.8,"rescues":1,"at":[1164],"what":["a drop of 259 px ahead"],"lives":0,"lost":0,"falls":[],"tries":[1,7],"secs":[27.6,54.4],"why":[]}
+COUNTS runs 12 bad 12

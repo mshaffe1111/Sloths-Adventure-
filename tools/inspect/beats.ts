@@ -11,7 +11,6 @@ import { isKitSweeper, sweptZones } from '../../src/game/gen2/stillLay.ts';
 import { castDef } from '../../src/game/predators/registry.ts';
 import { immobile } from '../../src/game/predators/core.ts';
 import { DOT_HELP } from '../../src/game/w4Kit.ts';
-import { CHAIR, COCOON } from '../../src/game/w5Kit.ts';
 import { FALLS } from '../../src/game/waterfalls.ts';
 import { VINE } from '../../src/game/thornVine.ts';
 import { skillHeldAt } from '../../src/game/skills.ts';
@@ -198,10 +197,6 @@ export function findBeats(stage: Stage, route: Route, samples: Sample[]): BeatRe
       if (best < 0) off('capuchin thieves'); else addAs('capuchin thieves', best, 'P', 'capuchin thief', 1.5);
     }
   }
-  for (const s of stage.proto?.w5?.seamstresses ?? []) {
-    const i = firstIn(samples, { x0: s.x - 250, x1: s.x + 250, y0: s.y - 200, y1: s.y + 80 });
-    if (i < 0) off('seamstress'); else addAs('seamstress', i, 'C', 'the Seamstress (slip past)', 1.0);
-  }
 
   // ---- goal pieces and puzzles ----
   for (const c of stage.collectibles) {
@@ -212,10 +207,6 @@ export function findBeats(stage: Stage, route: Route, samples: Sample[]): BeatRe
       const i = firstIn(samples, { x0: c.x - 120, x1: c.x + 120, y0: c.y - 120, y1: c.y + 350 });
       if (i < 0) off('relics'); else addAs('relics', i, 'P', 'search a fern for a keepsake', TIME.relicSec + Math.abs(samples[i].y - c.y - 40) / 300);
     }
-  }
-  for (const c of stage.proto?.w5?.cocoons ?? []) {
-    const i = firstIn(samples, { x0: c.x - 120, x1: c.x + 120, y0: c.y - 120, y1: c.y + 350 });
-    if (i < 0) off('cocoons'); else addAs('cocoons', i, 'P', 'punch a cocoon open', COCOON.hits * 0.6 + 0.6);
   }
   for (const p of stage.platforms) {
     if (!p.push) continue;
@@ -269,38 +260,6 @@ export function findBeats(stage: Stage, route: Route, samples: Sample[]): BeatRe
   for (const v of stage.proto?.thorns ?? []) {
     const i = firstIn(samples, { x0: v.x - v.reach, x1: v.x + v.reach, y0: v.top, y1: v.bud + (v.below ?? VINE.below) });
     if (i < 0) off('thorn vines'); else addAs('thorn vines', i, 'Z', 'sleeping thorn vine', 1.0);
-  }
-  const w5 = stage.proto?.w5;
-  for (const c of w5?.chairs ?? []) {
-    // (a wrapped chair is the scenery of a guest who sat: it never pulls, w5Play.ts, so it is not something to do)
-    if (c.wrapped) continue;
-    const i = firstIn(samples, { x0: c.x - CHAIR.reach, x1: c.x + CHAIR.reach, y0: c.y - 90, y1: c.y + 40 });
-    if (i < 0) off('chairs'); else addAs('chairs', i, 'P', 'soft chair pulls (keep moving)');
-  }
-  for (const c of w5?.cakes ?? []) {
-    const i = firstIn(samples, { x0: c.x - 50, x1: c.x + 50, y0: c.y - 100, y1: c.y + 50 });
-    if (i < 0) off('cakes'); else addAs('cakes', i, 'P', 'jump the cake');
-  }
-  for (const b of w5?.butlers ?? []) {
-    const i = firstIn(samples, { x0: b.x - 220, x1: b.x + 220, y0: b.y - 160, y1: b.y + 60 });
-    if (i < 0) off('butlers'); else addAs('butlers', i, 'P', 'butler with a tray', 0.8);
-  }
-  for (const p of w5?.pots ?? []) {
-    const i = firstIn(samples, { x0: p.x - 130, x1: p.x + 130, y0: p.y - 160, y1: p.y + 60 });
-    if (i < 0) off('teapots'); else addAs('teapots', i, 'Z', 'teapot steam: go between puffs', 1.0);
-  }
-  // (a swaying orchid: the hop onto it is timed to its swing, as a puff is: the route reads the ledge as a moving platform)
-  for (const b of w5?.sways ?? []) {
-    const i = firstIn(samples, { x0: b.x - 130, x1: b.x + 130, y0: b.rootY - 400, y1: b.rootY + 40 });
-    if (i < 0) off('swaying orchids'); else addAs('swaying orchids', i, 'Z', 'swaying orchid: hop on as it swings near', 1.0);
-  }
-  for (const th of w5?.threads ?? []) {
-    const i = firstIn(samples, { x0: th.x0 - 20, x1: th.x1 + 20, y0: th.y - 110, y1: th.y + 60 });
-    if (i < 0) off('humming threads'); else addAs('humming threads', i, 'Z', 'humming thread: jump it');
-  }
-  for (const o of w5?.orchids ?? []) {
-    const i = firstIn(samples, { x0: o.x - o.w / 2 - 40, x1: o.x + o.w / 2 + 40, y0: o.y - 160, y1: o.y + 60 });
-    if (i < 0) off('orchids'); else addAs('orchids', i, 'P', 'closing orchid: time the jump', 0.6);
   }
 
   // ---- puzzle rooms (puzzleKit.ts): one beat where the route first comes into a room, as long as a quick player takes to work it ----
@@ -368,7 +327,6 @@ export function findBeats(stage: Stage, route: Route, samples: Sample[]): BeatRe
   for (const r of stage.rivers ?? []) {
     span({ x0: r.x0, x1: r.x1, y0: -1e9, y1: 1e9 }, 1e9, 'Z', 'river crossing: read the logs', 1.0, 'rivers');
   }
-  for (const s of w5?.sheets ?? []) span({ x0: s.x0, x1: s.x1, y0: s.top - 20, y1: s.bottom + 20 }, 1e9, 'Z', 'silk sheet: do not stop', 0, 'silk sheets');
   // (a LAID chase, any world: chase.ts ChaseLay on the stage, run by pieces/chasePiece.ts. Each stretch is pressure; its living forks
   // are not. And its rolling nuts and fruit, rolling.ts RollSpec: each a beat where it meets him, from rollMeetX to
   // its drop, a nut a hop, a fruit a pass under (do nothing, keep running: timed). The quiet line read 1-8's K3 as 18.2 s of nothing

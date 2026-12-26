@@ -1,0 +1,23 @@
+4-2: 108 rows | pass 108 -> 108 | rescues 0 -> 0 | not at the shrine 0 -> 0 | lives lost 0 -> 0 | moved 22, worse 0
+    kid easy 1 148.1 -> 147.8 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid easy 2 154.1 -> 153.5 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid easy 3 147.5 -> 147.1 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid easy 4 147.6 -> 147.3 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid easy 5 147.9 -> 147.4 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid easy 6 147.4 -> 147.2 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid easy 7 149.8 -> 149.4 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid easy 8 149.1 -> 148.4 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid easy 10 148.8 -> 147 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid easy 11 153.1 -> 152.5 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid easy 12 146.9 -> 146.3 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 1 148.4 -> 148 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 2 155.7 -> 148.9 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 4 152.9 -> 152.3 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 5 148.5 -> 148.1 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 6 155.3 -> 148.2 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 7 146.5 -> 146.8 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 8 146.1 -> 145.6 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 9 152.7 -> 159.3 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 10 149 -> 148.6 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 11 147.9 -> 147 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 12 146.4 -> 145.8 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     

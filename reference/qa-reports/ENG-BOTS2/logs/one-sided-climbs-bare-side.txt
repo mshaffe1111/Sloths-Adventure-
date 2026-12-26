@@ -1,0 +1,45 @@
+1-5 normal climb x 6340 y 419..584, ledge RIGHT: flower 130 out, 34 over the top (over a floor); climb 200 out, y 419..584
+1-5 normal climb x 6540 y 419..584, ledge RIGHT: flower 330 out, 34 over the top (over a floor); flower 130 out, 34 over the top (over a floor); climb 200 out, y 419..584
+1-5 normal climb x 9840 y 404..569, ledge RIGHT: climb 200 out, y 404..569
+1-5 normal climb x 10040 y 404..569, ledge RIGHT: flower 130 out, 34 over the top (over a floor); climb 200 out, y 404..569
+1-5 normal climb x 14017 y 452..617, ledge RIGHT: flower 190 out, -71 over the top (over a floor); flower 70 out, -71 over the top (over a floor)
+1-5 normal climb x 14273 y 452..617, ledge RIGHT: flower 194 out, 34 over the top (over a floor); flower 326 out, -71 over the top (over a floor); climb 256 out, y 452..617
+1-5 normal climb x 15056 y 452..617, ledge RIGHT: flower 293 out, -70 over the top IN THE AIR; flower 245 out, -45 over the top IN THE AIR; flower 198 out, -70 over the top IN THE AIR
+1-5 normal climb x 15754 y 452..617, ledge RIGHT: flower 229 out, 34 over the top (over a floor)
+1-5 normal climb x 19028 y 448..613, ledge RIGHT: flower 257 out, -73 over the top (over a floor); flower 82 out, -73 over the top (over a floor)
+1-5 normal climb x 19284 y 448..613, ledge RIGHT: flower 194 out, 34 over the top (over a floor); flower 338 out, -73 over the top (over a floor); climb 256 out, y 448..613
+1-5 normal climb x 19957 y 448..613, ledge RIGHT: flower 329 out, -45 over the top IN THE AIR; flower 283 out, -70 over the top IN THE AIR
+1-5 normal climb x 20213 y 448..613, ledge RIGHT: relic 194 out, 34 over the top (over a floor); climb 256 out, y 448..613
+1-5 normal climb x 20887 y 448..613, ledge RIGHT: flower 330 out, -45 over the top IN THE AIR; flower 283 out, -70 over the top IN THE AIR
+1-5 normal climb x 21143 y 448..613, ledge RIGHT: flower 194 out, 34 over the top (over a floor); climb 256 out, y 448..613
+1-5 normal climb x 28409 y 394..559, ledge RIGHT: flower 190 out, -72 over the top (over a floor); flower 70 out, -72 over the top (over a floor)
+1-5 normal climb x 28665 y 394..559, ledge RIGHT: flower 194 out, 34 over the top (over a floor); flower 326 out, -72 over the top (over a floor); climb 256 out, y 394..559
+1-5 normal climb x 29264 y 394..559, ledge RIGHT: flower 311 out, -96 over the top (over a floor); flower 267 out, -68 over the top IN THE AIR; flower 178 out, -96 over the top (over a floor)
+1-5 normal climb x 29942 y 394..559, ledge RIGHT: flower 226 out, 34 over the top (over a floor)
+1-10 normal climb x 780 y 290..540, ledge RIGHT: climb 60 out, y 140..540
+3-7 normal climb x 544 y 1100..1350, ledge LEFT: THE WAY ON goes there (596,850); climb 40 out, y 600..850
+3-7 normal climb x 7924 y 850..1600, ledge LEFT: flower 214 out, 94 over the top IN THE AIR
+3-7 normal climb x 10024 y 850..1600, ledge LEFT: flower 26 out, 94 over the top IN THE AIR; flower 276 out, 94 over the top IN THE AIR
+1-5 easy climb x 6360 y 430..595, ledge RIGHT: flower 135 out, 34 over the top (over a floor); climb 220 out, y 430..595
+1-5 easy climb x 6580 y 430..595, ledge RIGHT: flower 135 out, 34 over the top (over a floor); climb 220 out, y 430..595
+1-5 easy climb x 9902 y 459..624, ledge RIGHT: climb 220 out, y 459..624
+1-5 easy climb x 10122 y 459..624, ledge RIGHT: flower 135 out, 34 over the top (over a floor); climb 220 out, y 459..624
+1-5 easy climb x 14090 y 425..590, ledge RIGHT: flower 190 out, -71 over the top (over a floor); flower 70 out, -71 over the top (over a floor)
+1-5 easy climb x 14354 y 425..590, ledge RIGHT: flower 184 out, 34 over the top (over a floor); flower 334 out, -71 over the top (over a floor); climb 264 out, y 425..590
+1-5 easy climb x 15114 y 425..590, ledge RIGHT: flower 267 out, -70 over the top IN THE AIR; flower 193 out, -70 over the top IN THE AIR
+1-5 easy climb x 15784 y 425..590, ledge RIGHT: flower 201 out, 34 over the top (over a floor)
+1-5 easy climb x 19031 y 436..601, ledge RIGHT: heart 190 out, -79 over the top (over a floor)
+1-5 easy climb x 19295 y 436..601, ledge RIGHT: flower 184 out, 34 over the top (over a floor); climb 264 out, y 436..601
+1-5 easy climb x 19972 y 436..601, ledge RIGHT: flower 278 out, -70 over the top IN THE AIR
+1-5 easy climb x 20236 y 436..601, ledge RIGHT: relic 184 out, 34 over the top (over a floor); climb 264 out, y 436..601
+1-5 easy climb x 20914 y 436..601, ledge RIGHT: flower 278 out, -70 over the top IN THE AIR
+1-5 easy climb x 21178 y 436..601, ledge RIGHT: flower 184 out, 34 over the top (over a floor); climb 264 out, y 436..601
+1-5 easy climb x 24859 y 396..561, ledge RIGHT: flower 334 out, -73 over the top (over a floor)
+1-5 easy climb x 28592 y 394..559, ledge RIGHT: flower 184 out, 34 over the top (over a floor); climb 264 out, y 394..559
+1-5 easy climb x 29195 y 394..559, ledge RIGHT: flower 277 out, -90 over the top (over a floor); flower 229 out, -65 over the top IN THE AIR; flower 180 out, -90 over the top (over a floor)
+1-5 easy climb x 29845 y 394..559, ledge RIGHT: flower 198 out, 34 over the top (over a floor)
+1-10 easy climb x 780 y 290..540, ledge RIGHT: climb 60 out, y 140..540
+3-7 easy climb x 544 y 1100..1350, ledge LEFT: THE WAY ON goes there (596,850); climb 40 out, y 600..850
+3-7 easy climb x 7924 y 850..1600, ledge LEFT: flower 214 out, 94 over the top IN THE AIR
+3-7 easy climb x 10024 y 850..1600, ledge LEFT: flower 26 out, 94 over the top IN THE AIR; flower 276 out, 94 over the top IN THE AIR
+one-sided climbs 312, with something on the bare side 44

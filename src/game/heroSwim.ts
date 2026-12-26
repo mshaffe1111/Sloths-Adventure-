@@ -100,3 +100,61 @@ export function swimHeadY(p: PlayerState): number {
   if (!p.swim) return p.y - HERO_UNITS * HERO_SPRITE_SCALE;
   return p.swim.under > 0.5 ? p.y - SWIM.float + 10 : p.swim.surfaceY - 30;
 }
+
+/**
+ * OPEN WATER (openWater.ts, ENG-SWIM): the same sheet, his arm kept on the stroke that moves him, and STAND-INS cut from it for the poses the
+ * painter still owes (SWIM_OWED): lying on his back is the tread turned over backward, a leap, a dive and a kick up are the long glide
+ * turned the way he goes.
+ */
+export const SWIM_OWED = {
+  glide: 'the glide after a stroke, arms back along his sides, 2 frames, about 150 x 45',
+  back: 'floating on his back, paws on his belly, eyes shut, a slow breath, 4 frames, about 150 x 55',
+  leap: 'out of the water like a small dolphin: going up, over the top, coming down, 3 frames, about 130 x 90',
+  dive: 'nose down, tail end just under, 2 frames, about 120 x 100',
+  kick: 'straight up, arms over his head, 2 frames, about 80 x 130',
+  shake: 'shaking his fur dry on the bank, 4 frames, about 100 x 95',
+} as const;
+/** the crawl's frames on a stroke: the arm going through the water while it pulls him, then the long reach held while he glides, then the
+ *  arm coming over for the next (the sheet's own order, from the arm going in) */
+const CRAWL = { pull: [5, 6, 7, 0], glide: [1, 1, 2, 3, 4] } as const;
+const UNDER = { pull: [2, 3, 4, 5, 6], glide: [7, 0, 0, 1, 1] } as const;
+/** the frame a stroke shows: `u` 0..1 through it, the pull its first `pull` share */
+export function strokeFrame(set: { pull: readonly number[]; glide: readonly number[] }, u: number | undefined, pull: number): number {
+  if (u === undefined) return set.glide[0];
+  return u < pull ? set.pull[Math.min(set.pull.length - 1, Math.floor((u / pull) * set.pull.length))] : set.glide[Math.min(set.glide.length - 1, Math.floor(((u - pull) / (1 - pull)) * set.glide.length))];
+}
+const PULL_SHARE = 0.28 / 0.72;
+
+/** which picture shows in open water, and how it is turned (rad, before his facing) */
+export function openFrame(p: Pick<PlayerState, 'swim' | 'leapt' | 'vx' | 'vy'>, tilt: number): { move: SwimMoveName; i: number; rot: number } {
+  if (p.leapt !== undefined || !p.swim) return { move: 'under', i: 0, rot: tilt };
+  const s = p.swim, o = s.open!;
+  if (s.first !== undefined) return { move: 'first', i: s.first < 0.6 ? Math.min(3, Math.floor(s.first * 6.5)) : s.first < 0.75 ? 4 : 5, rot: 0 };
+  if (s.under > 0.35 || o.kick) return { move: 'under', i: o.kick ? 0 : strokeFrame(UNDER, o.stroke, PULL_SHARE), rot: tilt };
+  if (o.back > 0 || (o.stroke === undefined && Math.abs(p.vx) < 60)) return { move: 'tread', i: 0, rot: -1.36 * o.back * o.back * (3 - 2 * o.back) };
+  return { move: 'surf', i: strokeFrame(CRAWL, o.stroke, PULL_SHARE), rot: tilt * 0.6 };
+}
+
+/** draws him in open water, or leaping out of it; false when he is in neither or the sheet is still loading (the standard hero draws him) */
+export function drawOpenSwim(ctx: CanvasRenderingContext2D, p: PlayerState, time: number, tilt: number): boolean {
+  if (!(p.swim?.open || p.leapt !== undefined) || !swimAtlasReady()) return false;
+  const { move, i, rot } = openFrame(p, tilt);
+  const m = SWIM_MOVES[move];
+  const [fx, fy] = m.at[move === 'tread' ? Math.floor(time * (p.swim!.open!.back > 0.5 ? 2 : m.fps)) % m.at.length : i];
+  const k = unit(), back = p.swim?.open?.back ?? 0;
+  const bob = Math.sin(time * 2.4) * 1.5;
+  // (at the top each move sits on its waterline; under it, and in the air, he is where his body is)
+  const y = move === 'under' ? p.y - 30 : p.swim!.surfaceY + (p.y - SWIM.float - p.swim!.surfaceY) * 0.9 - LIFT[move] * (1 - back) + 4 * back + bob;
+  ctx.save();
+  ctx.translate(p.x, y);
+  ctx.scale(p.facing, 1);
+  if (rot) ctx.rotate(rot);
+  ctx.globalAlpha *= heroBlinkAlpha(p, time);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  // (turned onto his back he turns about his middle, a little under the waterline of the upright pose)
+  const ay = m.ay + (move === 'tread' ? 18 * back : 0);
+  drawSheet(ctx, heroCoatSheet(img!), fx, fy, m.w, m.h, -m.ax * k, -ay * k, m.w * k, m.h * k);
+  ctx.restore();
+  return true;
+}

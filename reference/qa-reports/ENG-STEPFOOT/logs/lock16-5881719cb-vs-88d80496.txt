@@ -1,0 +1,1 @@
+lock, 5881719cb against main 88d80496, 16 layouts, both settings: 102 stages, 3264 builds, 67831 values, 0 differ (lockall.ts --layouts 16, 8 parts, all EXIT 0)

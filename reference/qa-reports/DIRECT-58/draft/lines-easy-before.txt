@@ -1,0 +1,22 @@
+  SAID 2.8s x675: DotOne of these plants isn't like the others. Hmm.Tap here when you've read it. I'll wait!
+  SAID 3.4s x841: Dot+1One of these plants isn't like the others. Hmm.Tap here when you've read it. I'll wait!
+  SAID 5s x1274: DotFlick up to hop up or over.Skip tips
+  SAID 6.1s x1579: Dot+1Flick up to hop up or over.Skip tips
+  SAID 11.4s x3053: DotOne of these plants isn't like the others. Hmm.
+  SAID 13.5s x3553: Dot+2One of these plants isn't like the others. Hmm.
+  SAID 15.6s x4108: DotThe flower's breathing. Walk with it.
+  SAID 20.5s x5409: Dot+1The flower's breathing. Walk with it.
+  SAID 21.5s x5617: DotA flag! Fall, and you start again here.
+  SAID 41s x9208: DotAnyway! Did I tell you about my cousin's nest?
+  SAID 47.5s x10725: Dot+1Anyway! Did I tell you about my cousin's nest?
+  SAID 48.1s x10888: DotIt's a very bad nest. Keep walking.
+  SAID 51.3s x11697: Dot+1It's a very bad nest. Keep walking.
+  SAID 54.3s x12419: DotA sparkle on bare bark. Stand by it a moment.
+  SAID 55.2s x12599: Dot+1A sparkle on bare bark. Stand by it a moment.
+  SAID 70.7s x14487: DotWatch first. They go in order.
+  SAID 89.6s x16696: PokeyDot, did you see that?
+  SAID 90.3s x16899: Pokey+1Dot, did you see that?
+  SAID 92s x17378: PokeyDot, did you see that?
+  SAID 142.9s x25326: Pokey+1She stopped here.
+  SAID 145s x25925: PokeyShe stopped here.
+  SAID 157.6s x28373: DotReach the shrine to finish the stage.

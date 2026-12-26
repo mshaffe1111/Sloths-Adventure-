@@ -1,0 +1,26 @@
+out  7-9 normal seed 1: 221 s, 0 hearts, thumb taken 15 times
+out  7-9 normal seed 4: 242 s, 0 hearts, thumb taken 15 times
+out  7-9 normal seed 7: 223 s, 0 hearts, thumb taken 16 times
+out  7-9 normal seed 10: 197 s, 0 hearts, thumb taken 14 times
+out  7-9 normal seed 13: 232 s, 0 hearts, thumb taken 15 times
+out  7-9 normal seed 16: 233 s, 0 hearts, thumb taken 16 times
+out  7-9 normal seed 19: 221 s, 0 hearts, thumb taken 16 times
+out  7-9 normal seed 22: 203 s, 0 hearts, thumb taken 12 times
+out  7-9 normal seed 25: 260 s, 0 hearts, thumb taken 18 times
+out  7-9 normal seed 28: 211 s, 0 hearts, thumb taken 14 times
+out  7-9 normal seed 31: 226 s, 0 hearts, thumb taken 14 times
+out  7-9 normal seed 34: 265 s, 0 hearts, thumb taken 17 times
+out  7-9 normal seed 37: 196 s, 0 hearts, thumb taken 13 times
+out  7-9 normal seed 40: 247 s, 0 hearts, thumb taken 17 times
+out  7-9 normal seed 43: 246 s, 0 hearts, thumb taken 16 times
+out  7-9 normal seed 46: 206 s, 0 hearts, thumb taken 13 times
+out  7-9 normal seed 49: 253 s, 0 hearts, thumb taken 18 times
+out  7-9 normal seed 52: 201 s, 0 hearts, thumb taken 15 times
+out  7-9 normal seed 55: 230 s, 0 hearts, thumb taken 15 times
+out  7-9 normal seed 58: 222 s, 0 hearts, thumb taken 13 times
+out  7-9 normal seed 61: 258 s, 0 hearts, thumb taken 18 times
+out  7-9 normal seed 64: 247 s, 0 hearts, thumb taken 17 times
+out  7-9 normal seed 67: 221 s, 0 hearts, thumb taken 15 times
+out  7-9 normal seed 70: 256 s, 0 hearts, thumb taken 16 times
+out  7-9 normal seed 73: 229 s, 0 hearts, thumb taken 15 times
+7-9 normal: 25 runs, 0 held, thumb taken 383 times, 61 s

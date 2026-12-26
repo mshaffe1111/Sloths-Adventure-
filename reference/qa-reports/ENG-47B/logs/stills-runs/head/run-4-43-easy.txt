@@ -1,0 +1,13 @@
+shot /tmp/claude-0/s/416289399975/stills-head/4-43-easy-at-shrine-upright.jpg {"x":2507,"y":1000,"vx":120,"rocks":[]}
+shot /tmp/claude-0/s/416289399975/stills-head/4-43-easy-sailing-upright.jpg {"x":2673,"y":1156,"vx":70,"rocks":[]}
+shot /tmp/claude-0/s/416289399975/stills-head/4-43-easy-into-white-upright.jpg {"x":2788,"y":1525,"vx":70,"rocks":[]}
+run 4-43 easy upright: shrine reached, hearts lost 0, lives lost 0, moments missed none; frame gaps n 792 median 17 p95 33 max 50 ms, over 50 ms 0 (stills' captures included)
+shot /tmp/claude-0/s/416289399975/stills-head/4-43-easy-at-shrine-sideways.jpg {"x":2502,"y":1000,"vx":120,"rocks":[]}
+shot /tmp/claude-0/s/416289399975/stills-head/4-43-easy-sailing-sideways.jpg {"x":2672,"y":1155,"vx":70,"rocks":[]}
+shot /tmp/claude-0/s/416289399975/stills-head/4-43-easy-into-white-sideways.jpg {"x":2787,"y":1524,"vx":70,"rocks":[]}
+run 4-43 easy sideways: shrine reached, hearts lost 0, lives lost 0, moments missed none; frame gaps n 772 median 17 p95 33 max 83 ms, over 50 ms 3 (stills' captures included)
+  gap over 50 ms {"ms":67,"at":1.73,"x":751,"moss":true,"rocks":""}
+  gap over 50 ms {"ms":50,"at":3.88,"x":1703,"moss":true,"rocks":""}
+  gap over 50 ms {"ms":83,"at":9.25,"x":2510,"moss":false,"rocks":""}
+EXIT 0
+EXIT 0

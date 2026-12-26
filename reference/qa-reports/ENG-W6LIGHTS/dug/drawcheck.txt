@@ -1,0 +1,43 @@
+draw check: 7-83, 7-85, 7-81, 6-79 at q0, upright and sideways, 4 spots each
+[land 19:11:16] 7-83 land 50s 4 spots, 32 counted frames, 75 sites 
+[port 19:11:19] 7-83 port 54s 4 spots, 32 counted frames, 75 sites 
+[land 19:12:09] 7-85 land 53s 4 spots, 32 counted frames, 107 sites 
+[port 19:12:16] 7-85 port 57s 4 spots, 32 counted frames, 107 sites 
+[land 19:12:59] 7-81 land 50s 4 spots, 32 counted frames, 88 sites 
+[port 19:13:08] 7-81 port 52s 4 spots, 32 counted frames, 97 sites 
+[land 19:13:51] 6-79 land 52s 4 spots, 33 counted frames, 109 sites 
+[port 19:14:00] 6-79 port 52s 4 spots, 32 counted frames, 96 sites 
+
+✓ 7-83 port
+✓ 7-85 port
+✓ 7-81 port
+✓ 6-79 port
+  note shrunkOver2_5x 0.57 at spot 1 (x 3730) (reported; fails over 32)
+      src/game/firefliesArt.ts:107 (stampBug) 0.25/frame  | ctx.drawImage(c, x - f.w * f.ax * k, y - f.h * f.ay * k * long, f.w * k, f.h * k * long);
+✓ 7-83 land
+  note shrunkOver2_5x 5.00 at spot 0 (x 450) (reported; fails over 32)
+      src/game/sheetBake.ts:126 (drawSheet) 2.91/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 7-85 land
+  note shrunkOver2_5x 5.00 at spot 3 (x 4330) (reported; fails over 32)
+      src/game/sheetBake.ts:126 (drawSheet) 2.56/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 7-81 land
+  note shrunkOver2_5x 3.63 at spot 0 (x 800) (reported; fails over 32)
+      src/game/sheetBake.ts:126 (drawSheet) 2.72/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 6-79 land
+  note shrunkOver2_5x 3.33 at spot 1 (x 3730) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/firefliesArt.ts:107 (stampBug) 0.91/frame  | ctx.drawImage(c, x - f.w * f.ax * k, y - f.h * f.ay * k * long, f.w * k, f.h * k * long);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.24/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+
+played 8 of 8 asked (scenario x orientation)
+
+PASS (250 s; raw results in /tmp/drawcheck-YALh8H)
+
+real	4m9.608s
+user	0m46.954s
+sys	0m13.718s

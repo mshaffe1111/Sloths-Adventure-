@@ -1,0 +1,23 @@
+TAP version 13
+# Subtest: 4-7's shape: the wayside card cut by the level's teach line, he runs on 9,000 px: it is not said again
+ok 1 - 4-7's shape: the wayside card cut by the level's teach line, he runs on 9,000 px: it is not said again
+  ---
+  duration_ms: 26.096846
+  type: 'test'
+  ...
+# Subtest: pin: cut near its spot (he stands while the teach line is read), it still comes back once, within LATE.px of where it went up
+ok 2 - pin: cut near its spot (he stands while the teach line is read), it still comes back once, within LATE.px of where it went up
+  ---
+  duration_ms: 24.64348
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 528.403434
+EXIT 0

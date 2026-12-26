@@ -1,0 +1,78 @@
+TAP version 13
+# bots to the shrine: 10/10; the quickest 115.4 s
+# Subtest: the registry: 4-1 is its hand-made file on both settings, the same stage on every build; the name is the new 4-1, its line kept
+ok 1 - the registry: 4-1 is its hand-made file on both settings, the same stage on every build; the name is the new 4-1, its line kept
+  ---
+  duration_ms: 15.222606
+  type: 'test'
+  ...
+# Subtest: the lead's words, verbatim: the teach line ONE row in dotLinesData.ts, laid once by Dot before the first rock; the five panels by id
+ok 2 - the lead's words, verbatim: the teach line ONE row in dotLinesData.ts, laid once by Dot before the first rock; the five panels by id
+  ---
+  duration_ms: 0.408793
+  type: 'test'
+  ...
+# Subtest: the seven beats in order, end to end with no hole, both settings the same stretches
+ok 3 - the seven beats in order, end to end with no hole, both settings the same stretches
+  ---
+  duration_ms: 0.306922
+  type: 'test'
+  ...
+# Subtest: the first loose rock, taught safe: the line read in full before its warning can reach him at a run; her tug toward the overhang; the overhang out of reach
+ok 4 - the first loose rock, taught safe: the line read in full before its warning can reach him at a run; her tug toward the overhang; the overhang out of reach
+  ---
+  duration_ms: 0.249268
+  type: 'test'
+  ...
+# Subtest: a flag at the start of every pitch, none FLAG_SPAN or more apart; Easy a flag by every panel
+ok 5 - a flag at the start of every pitch, none FLAG_SPAN or more apart; Easy a flag by every panel
+  ---
+  duration_ms: 0.268371
+  type: 'test'
+  ...
+# Subtest: a miss costs a little, never a life: a catch ledge under every gap, the creep catch with a stair back to the near lip
+ok 6 - a miss costs a little, never a life: a catch ledge under every gap, the creep catch with a stair back to the near lip
+  ---
+  duration_ms: 4.771947
+  type: 'test'
+  ...
+# Subtest: Easy is never harder in any number: shallower catches, a lower root, half the rocks with longer warnings, every Normal flag and heart, a heart by every flag
+ok 7 - Easy is never harder in any number: shallower catches, a lower root, half the rocks with longer warnings, every Normal flag and heart, a heart by every flag
+  ---
+  duration_ms: 0.761083
+  type: 'test'
+  ...
+# Subtest: the horn once, far above, half way up the master; the top panels on firm ground past the last climb
+ok 8 - the horn once, far above, half way up the master; the top panels on firm ground past the last climb
+  ---
+  duration_ms: 0.172851
+  type: 'test'
+  ...
+# Subtest: the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+ok 9 - the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+  ---
+  duration_ms: 80.143043
+  type: 'test'
+  ...
+# Subtest: played: 4-1's teach line is said once, where the file put it, on both settings
+ok 10 - played: 4-1's teach line is said once, where the file put it, on both settings
+  ---
+  duration_ms: 38.933306
+  type: 'test'
+  ...
+# Subtest: played: every bot reaches the shrine on its own feet, both settings, no rescue
+ok 11 - played: every bot reaches the shrine on its own feet, both settings, no rescue
+  ---
+  duration_ms: 4623.653739
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5862.649123
+EXIT 0

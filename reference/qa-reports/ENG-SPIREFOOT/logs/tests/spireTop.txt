@@ -1,0 +1,123 @@
+TAP version 13
+# \# planted: hold 0 -> framed 0.03333333333333333 s (the check wants 2.5)
+# \# kid normal: her door at 6.3 s
+# \# kid easy: her door at 6.3 s
+# \# adult normal: her door at 6.3 s
+# \# adult easy: her door at 6.3 s
+# \# child normal: her door at 15.9 s
+# \# child easy: her door at 13.8 s
+# \# middle normal: her door at 8 s
+# \# middle easy: her door at 8.5 s
+# \# expert normal: her door at 9.1 s
+# Subtest: the look's rule: still on the spot LOOK.settle s begins it; it holds LOOK.hold s; a move ends it; once
+ok 1 - the look's rule: still on the spot LOOK.settle s begins it; it holds LOOK.hold s; a move ends it; once
+  ---
+  duration_ms: 29.987739
+  type: 'test'
+  ...
+# Subtest: normal: in the real engine the look widens the view down to the white, holds, comes back; a move ends it; the line once
+ok 2 - normal: in the real engine the look widens the view down to the white, holds, comes back; a move ends it; the line once
+  ---
+  duration_ms: 107.655388
+  type: 'test'
+  ...
+# Subtest: normal: her door: the exit is her door's mouth on her ledge, the feather lets go as he steps onto it and lies before her door
+ok 3 - normal: her door: the exit is her door's mouth on her ledge, the feather lets go as he steps onto it and lies before her door
+  ---
+  duration_ms: 1.733546
+  type: 'test'
+  ...
+# Subtest: easy: in the real engine the look widens the view down to the white, holds, comes back; a move ends it; the line once
+ok 4 - easy: in the real engine the look widens the view down to the white, holds, comes back; a move ends it; the line once
+  ---
+  duration_ms: 27.732636
+  type: 'test'
+  ...
+# Subtest: easy: her door: the exit is her door's mouth on her ledge, the feather lets go as he steps onto it and lies before her door
+ok 5 - easy: her door: the exit is her door's mouth on her ledge, the feather lets go as he steps onto it and lies before her door
+  ---
+  duration_ms: 1.525919
+  type: 'test'
+  ...
+# Subtest: PLANT: the look's hold cut to nothing (LOOK.hold 0) in the real engine: the view is framed for no time, so "it holds" goes red
+ok 6 - PLANT: the look's hold cut to nothing (LOOK.hold 0) in the real engine: the view is framed for no time, so "it holds" goes red
+  ---
+  duration_ms: 8.917072
+  type: 'test'
+  ...
+# Subtest: the bots: kid normal climbs to her door, with no rescue
+ok 7 - the bots: kid normal climbs to her door, with no rescue
+  ---
+  duration_ms: 557.042833
+  type: 'test'
+  ...
+# Subtest: the bots: kid easy climbs to her door, with no rescue
+ok 8 - the bots: kid easy climbs to her door, with no rescue
+  ---
+  duration_ms: 211.756101
+  type: 'test'
+  ...
+# Subtest: the bots: adult normal climbs to her door, with no rescue
+ok 9 - the bots: adult normal climbs to her door, with no rescue
+  ---
+  duration_ms: 40.409561
+  type: 'test'
+  ...
+# Subtest: the bots: adult easy climbs to her door, with no rescue
+ok 10 - the bots: adult easy climbs to her door, with no rescue
+  ---
+  duration_ms: 35.911344
+  type: 'test'
+  ...
+# Subtest: the bots: child normal climbs to her door, with no rescue
+ok 11 - the bots: child normal climbs to her door, with no rescue
+  ---
+  duration_ms: 162.058414
+  type: 'test'
+  ...
+# Subtest: the bots: child easy climbs to her door, with no rescue
+ok 12 - the bots: child easy climbs to her door, with no rescue
+  ---
+  duration_ms: 106.934764
+  type: 'test'
+  ...
+# Subtest: the bots: middle normal climbs to her door, with no rescue
+ok 13 - the bots: middle normal climbs to her door, with no rescue
+  ---
+  duration_ms: 71.835488
+  type: 'test'
+  ...
+# Subtest: the bots: middle easy climbs to her door, with no rescue
+ok 14 - the bots: middle easy climbs to her door, with no rescue
+  ---
+  duration_ms: 62.325716
+  type: 'test'
+  ...
+# Subtest: the bots: expert normal climbs to her door, with no rescue
+ok 15 - the bots: expert normal climbs to her door, with no rescue
+  ---
+  duration_ms: 49.907294
+  type: 'test'
+  ...
+# Subtest: the painted rock: the wall goes round C in whole tiles near its painted width, and the crown sits on a whole course (the rock's top on a mortar line)
+ok 16 - the painted rock: the wall goes round C in whole tiles near its painted width, and the crown sits on a whole course (the rock's top on a mortar line)
+  ---
+  duration_ms: 17.847766
+  type: 'test'
+  ...
+# Subtest: at the spire's top the view keeps what stands on the top ledge under the HUD band: the exit's gate and its call, upright and sideways, his feet in view
+ok 17 - at the spire's top the view keeps what stands on the top ledge under the HUD band: the exit's gate and its call, upright and sideways, his feet in view
+  ---
+  duration_ms: 31.606759
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3528.774228
+EXIT 0

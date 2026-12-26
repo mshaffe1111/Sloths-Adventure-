@@ -1,0 +1,9 @@
+3-10 mash     Easy   won 6/6  median 21 s  boss health left median 0%  hearts lost median 1  lives left median 3  openings used 23/23  first hit in an opening at 4 s  hurt by shadowStep 6
+3-10 mash     Normal won 6/6  median 21 s  boss health left median 0%  hearts lost median 1  lives left median 3  openings used 33/33  first hit in an opening at 3 s  hurt by shadowStep 10
+3-10 glow     Easy   won 6/6  median 35 s  boss health left median 0%  hearts lost median 4  lives left median 3  openings used 36/36  first hit in an opening at 4 s  hurt by clawCombo 14, shadowStep 7
+   said: -1s "He hides in the dark. Stand by a moon pool, dodge, and hit him where he glows!" | 1s "He fades away to come out behind you. With a moon pool at your back, the light catches him!" | 13s "He crouches and marks a spot, then pounces on it. Get out of the ring!" | 25s "The glowcaps are out! Watch for his eyes and the rings on the floor."
+3-10 glow     Normal won 6/6  median 38 s  boss health left median 0%  hearts lost median 3  lives left median 3  openings used 38/38  first hit in an opening at 3 s  hurt by clawCombo 12, shadowStep 7
+   said: -1s "He hides in the dark. Stand by a moon pool, dodge, and hit him where he glows!" | 1s "He fades away to come out behind you. With a moon pool at your back, the light catches him!" | 13s "He crouches and marks a spot, then pounces on it. Get out of the ring!" | 28s "The glowcaps are out! Watch for his eyes and the rings on the floor."
+3-10 glowaway Easy   won 6/6  median 36 s  boss health left median 0%  hearts lost median 3  lives left median 3  openings used 34/34  first hit in an opening at 3 s  hurt by clawCombo 11, shadowStep 2, pounce 1
+3-10 glowaway Normal won 6/6  median 44 s  boss health left median 0%  hearts lost median 4  lives left median 3  openings used 42/43  first hit in an opening at 3 s  hurt by clawCombo 13, shadowStep 5, streak 4, pounce 1
+EXIT 0

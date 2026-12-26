@@ -1,0 +1,62 @@
+shot /tmp/claude-0/s/416289399975/stills-base/4-42-normal-at-lip-upright.jpg {"x":1804,"y":895,"vx":600,"rocks":[]}
+shot /tmp/claude-0/s/416289399975/stills-base/4-42-normal-in-spray-upright.jpg {"x":2078,"y":912,"vx":483,"rocks":[]}
+run 4-42 normal upright: shrine NOT reached, hearts lost 0, lives lost 0, moments missed none; frame gaps n 2245 median 33 p95 50 max 150 ms, over 50 ms 38 (stills' captures included)
+  gap over 50 ms {"ms":150,"at":4.85,"x":1950,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":9.87,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":10,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":10.2,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":11.77,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":67,"at":11.93,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":67,"at":23.57,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":67,"at":23.78,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":33.08,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":33.62,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":35,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":36.42,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":37.38,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":37.95,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":38.68,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":40.2,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":40.35,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":40.53,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":40.72,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":42.35,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":42.7,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":44.22,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":44.73,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":67,"at":45.43,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":48.75,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":54.95,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":56.18,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":67,"at":56.38,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":56.6,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":57.68,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":58.01,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":67,"at":58.76,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":67,"at":58.83,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":83,"at":58.91,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":67,"at":58.98,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":67,"at":59.05,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":83,"at":59.13,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":59.31,"x":2581,"moss":false,"rocks":""}
+shot /tmp/claude-0/s/416289399975/stills-base/4-42-normal-at-lip-sideways.jpg {"x":1804,"y":895,"vx":600,"rocks":[]}
+shot /tmp/claude-0/s/416289399975/stills-base/4-42-normal-in-spray-sideways.jpg {"x":2078,"y":912,"vx":483,"rocks":[]}
+run 4-42 normal sideways: shrine NOT reached, hearts lost 0, lives lost 0, moments missed none; frame gaps n 2319 median 33 p95 33 max 117 ms, over 50 ms 16 (stills' captures included)
+  gap over 50 ms {"ms":117,"at":4.82,"x":1931,"moss":true,"rocks":""}
+  gap over 50 ms {"ms":50,"at":23.42,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":23.78,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":23.85,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":24.22,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":26.68,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":28.35,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":33.53,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":67,"at":33.6,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":67,"at":33.7,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":43.68,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":44.86,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":46.78,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":47.86,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":52.71,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":59.68,"x":2581,"moss":false,"rocks":""}
+EXIT 1
+EXIT 1

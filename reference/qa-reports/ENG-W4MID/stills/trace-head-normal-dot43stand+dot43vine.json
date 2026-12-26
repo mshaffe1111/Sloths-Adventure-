@@ -1,0 +1,66 @@
+[
+ {
+  "shot": "dot43stand",
+  "label": "head",
+  "setting": "normal",
+  "shape": "upright",
+  "file": "dot43stand-head-normal-upright.png",
+  "x": 700,
+  "y": 1500,
+  "place": null,
+  "counts": null,
+  "cam": [
+   567.9999999988822,
+   962.5485436893201
+  ],
+  "zoom": 0.9363636363636364
+ },
+ {
+  "shot": "dot43vine",
+  "label": "head",
+  "setting": "normal",
+  "shape": "upright",
+  "file": "dot43vine-head-normal-upright.png",
+  "x": 1124,
+  "y": 1650,
+  "place": null,
+  "counts": null,
+  "cam": [
+   991.9999999990714,
+   1022.8155339805826
+  ],
+  "zoom": 0.9363636363636364
+ },
+ {
+  "shot": "dot43stand",
+  "label": "head",
+  "setting": "normal",
+  "shape": "sideways",
+  "file": "dot43stand-head-normal-sideways.png",
+  "x": 700,
+  "y": 1500,
+  "place": null,
+  "counts": null,
+  "cam": [
+   250.32766990203206,
+   1202.9999999999995
+  ],
+  "zoom": 0.762962962962963
+ },
+ {
+  "shot": "dot43vine",
+  "label": "head",
+  "setting": "normal",
+  "shape": "sideways",
+  "file": "dot43vine-head-normal-sideways.png",
+  "x": 1124,
+  "y": 1650,
+  "place": null,
+  "counts": null,
+  "cam": [
+   674.3276699014211,
+   1352.9999964952606
+  ],
+  "zoom": 0.762962962962963
+ }
+]

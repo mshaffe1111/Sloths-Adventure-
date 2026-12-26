@@ -1,0 +1,19 @@
+b9b8e3103 EXIT 0 0 ENG-PERF47 job 2: a ground square is stamped whole or, where its paint
+a778ccbc4 EXIT 1 12 ENG-SOILSEAM: soil rows on the exact brick lattice (per-edge bleed cut
+5bcb7aa0f EXIT 1 12 ENG-SOILSEAM: every fill on the exact lattice, a cut edge's rows from 
+1d7882981 EXIT 1 12 ENG-SOILSEAM: groundSeams.test.ts judges the lattice and the lip rows;
+3f98ad73a EXIT 1 12 ENG-SOILSEAM: one piece a soil tile (a cut top or bottom stretched ove
+08b342cad EXIT 1 12 ENG-SOILSEAM: C (the lead 5:37 PM): each cut fill made clean once when
+06a93f126 EXIT 1 12 ENG-SOILSEAM: the moss join's rock lies under the turf with a soft top
+11aa994dc EXIT 1 12 ENG-SOILSEAM: the lip's keying fringe recoloured once at load (despill
+026ff9913 EXIT 1 12 ENG-SOILSEAM: despill only a lip whose edge is warm along most of it (
+e79aaf806 EXIT 1 12 ENG-SOILSEAM: a lip has a fringe only past FRINGE_LIP (9) along most o
+d34074f1d EXIT 1 12 ENG-SOILSEAM: the join's rock fades in from its old top down, never ab
+a066b4ff5 EXIT 1 12 ENG-SOILSEAM: the lip band's straight bottom faded out at each column'
+dfe92f440 EXIT 1 12 ENG-SOILSEAM: shadeLip follows the lip's own cover (up to where the ba
+3f9652f76 EXIT 1 12 ENG-SOILSEAM: the band's fade follows each column's edge down from the
+618721794 EXIT 1 12 ENG-SOILSEAM: the band's last whole rows take the soil's whole darkeni
+a698b6446 EXIT 1 12 ENG-SOILSEAM: the lip's darkening in strips 0.75 rows apart (the ramp'
+7bc5507ad EXIT 1 12 ENG-SOILSEAM: shadeLip's strips never under one device pixel tall (fro
+c5c433d56 EXIT 0 0 Merge pull request #93 from mshaffe1111/release-0.10.16
+DONE

@@ -1,4 +1,5 @@
 import type { GameScreen } from '../game/types.ts';
+import { bossSpeaksFirst } from '../game/storyBosses.ts';
 
 /**
  * Which screens let go of the stage that was playing (App.tsx stops its engine and drops it, which frees that stage's world).
@@ -62,18 +63,30 @@ export function startLoaded(engine: { start(): void; pause(): void }, pausedMean
 /**
  * What plays before a stage starts, whichever way it was entered (the title's button or keys, the map, a link). The game's first stage
  * has the prologue before it (who Pokey and Meeca are), and its world's arrival scene comes AFTER it, as the reward for clearing it;
- * every other world's first stage has that world's arrival scene; a guardian's stage its intro. `worldSeen` is the stage's world flag
+ * every other world's first stage has that world's arrival scene; a guardian's stage its intro, if he
+ * says anything before it (storyBosses.ts bossSpeaksFirst: 7-10's opens on him, asleep). `worldSeen` is the stage's world flag
  * (for the first stage, the prologue's). Audit C-05 / saves #9: the map's 1-1 played World 1's after-1-1 scene before it, the prologue
  * never, and the same scene again after the clear.
  */
 export function storyBefore(
-  lvl: { miniIndex: number; objectiveType?: string },
+  lvl: { miniIndex: number; objectiveType?: string; worldIndex?: number; secret?: unknown },
   o: { firstStage: boolean; worldSeen: boolean },
 ): 'prologue' | 'world_story' | 'boss_intro' | null {
   if (o.firstStage) return o.worldSeen ? null : 'prologue';
   if (lvl.miniIndex === 1 && !o.worldSeen) return 'world_story';
-  if (lvl.objectiveType === 'boss_lair') return 'boss_intro';
+  if (lvl.objectiveType === 'boss_lair' && bossSpeaksFirst(lvl)) return 'boss_intro';
   return null;
+}
+
+/**
+ * Where a cleared stage goes on to when it ends at the next one's door (LevelConfig.straightOn; 4-9 at her door, ENG-49B): the next stage
+ * in the game's list, which App.tsx starts at once (its own story before it plays first: storyBefore, her intro for 4-10's guardian), with
+ * no victory card between. Null for any other stage, or the last.
+ */
+export function straightOnTo<T extends { id: string; straightOn?: true }>(lvl: T, levels: readonly T[]): T | null {
+  if (!lvl.straightOn) return null;
+  const at = levels.findIndex((l) => l.id === lvl.id);
+  return at >= 0 && at + 1 < levels.length ? levels[at + 1] : null;
 }
 
 /**

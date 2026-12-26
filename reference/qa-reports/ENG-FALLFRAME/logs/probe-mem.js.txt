@@ -1,0 +1,2 @@
+const u = performance.getEntriesByType('resource').map((x) => x.name).find((n) => /\/src\/game\/netArt\.ts(\?|$)/.test(n)) ?? '/src/game/netArt.ts';
+return import(u).then((m) => { for (let i = 0; i < 40; i++) e.render(); return { ...m.netBakeBytes(), k: e.zoom }; });

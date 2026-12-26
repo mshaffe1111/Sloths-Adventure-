@@ -1,0 +1,3 @@
+shot /tmp/claude-0/s/161010691541/scratchpad/stills-base/4-7-normal-lipE-set-upright.jpg {"x":43125,"y":9380,"grounded":true}
+shot /tmp/claude-0/s/161010691541/scratchpad/stills-base/4-7-normal-lipE-set-sideways.jpg {"x":43125,"y":9380,"grounded":true}
+EXIT 0

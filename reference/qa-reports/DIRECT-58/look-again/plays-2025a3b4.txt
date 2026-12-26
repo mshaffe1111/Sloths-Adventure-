@@ -1,0 +1,3 @@
+5-8 easy layout 0 (seed 1) side: DOOR REACHED frame 4923/4923, 164.1 game s, hearts lost 0, lives lost 0, max drift 0 px
+5-8 normal layout 0 (seed 3) side: DOOR REACHED frame 4604/4604, 153.5 game s, hearts lost 0, lives lost 0, max drift 0 px
+5-8 normal layout 0 (seed 3) up: DOOR REACHED frame 4604/4604, 153.5 game s, hearts lost 0, lives lost 0, max drift 0 px

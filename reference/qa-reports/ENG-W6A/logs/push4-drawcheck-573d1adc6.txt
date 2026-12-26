@@ -1,0 +1,109 @@
+draw check: 6-1, 6-2, 6-3, 6-4, 6-5, 6-6, 6-7, 6-8, 6-9, 6-64, 6-70, 6-81, 6-83, 6-90 at q0, upright and sideways, 4 spots each
+[port 18:58:38] 6-1 port 63s 4 spots, 32 counted frames, 77 sites 
+[land 18:58:39] 6-1 land 64s 4 spots, 32 counted frames, 86 sites 
+[port 18:59:43] 6-2 port 65s 4 spots, 34 counted frames, 87 sites 
+[land 18:59:44] 6-2 land 65s 4 spots, 32 counted frames, 91 sites 
+[port 19:00:45] 6-3 port 62s 4 spots, 32 counted frames, 82 sites 
+[land 19:00:51] 6-3 land 67s 4 spots, 32 counted frames, 100 sites 
+[port 19:01:46] 6-4 port 61s 4 spots, 32 counted frames, 80 sites 
+[land 19:01:58] 6-4 land 67s 4 spots, 32 counted frames, 90 sites 
+[port 19:02:57] 6-5 port 71s 4 spots, 32 counted frames, 83 sites 
+[land 19:03:06] 6-5 land 67s 4 spots, 32 counted frames, 106 sites 
+[port 19:03:58] 6-6 port 61s 4 spots, 32 counted frames, 80 sites 
+[land 19:04:08] 6-6 land 63s 4 spots, 32 counted frames, 96 sites 
+[port 19:05:06] 6-7 port 68s 4 spots, 34 counted frames, 87 sites 
+[land 19:05:20] 6-7 land 71s 4 spots, 32 counted frames, 100 sites 
+[port 19:06:11] 6-8 port 65s 4 spots, 32 counted frames, 103 sites 
+[land 19:06:17] 6-8 land 58s 4 spots, 34 counted frames, 99 sites 
+[port 19:07:07] 6-9 port 56s 4 spots, 32 counted frames, 89 sites 
+[land 19:07:14] 6-9 land 57s 4 spots, 32 counted frames, 114 sites 
+[port 19:07:55] 6-64 port 47s 4 spots, 32 counted frames, 108 sites 
+[land 19:08:02] 6-64 land 48s 4 spots, 32 counted frames, 122 sites 
+[port 19:08:43] 6-70 port 48s 4 spots, 32 counted frames, 74 sites 
+[land 19:08:48] 6-70 land 46s 4 spots, 32 counted frames, 106 sites 
+[port 19:09:28] 6-81 port 45s 4 spots, 32 counted frames, 107 sites 
+[land 19:09:32] 6-81 land 44s 4 spots, 32 counted frames, 122 sites 
+[port 19:10:13] 6-83 port 45s 4 spots, 32 counted frames, 87 sites 
+[land 19:10:15] 6-83 land 43s 4 spots, 32 counted frames, 92 sites 
+[port 19:11:04] 6-90 port 51s 4 spots, 32 counted frames, 78 sites 
+[land 19:11:06] 6-90 land 51s 4 spots, 32 counted frames, 85 sites 
+
+✓ 6-1 port
+✓ 6-2 port
+✓ 6-3 port
+✓ 6-4 port
+✓ 6-5 port
+✓ 6-6 port
+✓ 6-7 port
+✓ 6-8 port
+  note shrunkOver2_5x 1.00 at spot 0 (x 615) (reported; fails over 32)
+      src/game/w6StiltArt.ts:220 (blit) 0.25/frame  | ctx.drawImage(own ?? img, f.x - ox, f.y - oy, f.w * cut, f.h, -w / 2, 0, w, h);
+      src/game/w6StiltArt.ts:220 (blit) 0.25/frame  | ctx.drawImage(own ?? img, f.x - ox, f.y - oy, f.w * cut, f.h, -w / 2, 0, w, h);
+      src/game/stageArt.ts:98 (blitAt) 0.13/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+✓ 6-9 port
+✓ 6-64 port
+✓ 6-70 port
+✓ 6-81 port
+✓ 6-83 port
+✓ 6-90 port
+✓ 6-1 land
+  note shrunkOver2_5x 2.00 at spot 1 (x 12172) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.75/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 6-2 land
+  note shrunkOver2_5x 4.00 at spot 1 (x 12636) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.75/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/creatureAnim.ts:276 (draw) 0.25/frame  | ctx.drawImage(baked, at.x * r + e, at.y * r + e, f.w * r - 2 * e, f.h * r - 2 * e, -f.ax *
+✓ 6-3 land
+  note shrunkOver2_5x 1.00 at spot 0 (x 320) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/creatureAnim.ts:276 (draw) 0.25/frame  | ctx.drawImage(baked, at.x * r + e, at.y * r + e, f.w * r - 2 * e, f.h * r - 2 * e, -f.ax *
+✓ 6-4 land
+  note shrunkOver2_5x 1.00 at spot 2 (x 18931) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 6-5 land
+  note shrunkOver2_5x 5.00 at spot 2 (x 12895) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 6-6 land
+  note shrunkOver2_5x 2.00 at spot 1 (x 10334) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 6-7 land
+  note shrunkOver2_5x 2.00 at spot 1 (x 10870) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/creatureAnim.ts:276 (draw) 0.25/frame  | ctx.drawImage(baked, at.x * r + e, at.y * r + e, f.w * r - 2 * e, f.h * r - 2 * e, -f.ax *
+✓ 6-8 land
+  note shrunkOver2_5x 8.00 at spot 2 (x 631) (reported; fails over 32)
+      src/game/w6StiltArt.ts:220 (blit) 0.97/frame  | ctx.drawImage(own ?? img, f.x - ox, f.y - oy, f.w * cut, f.h, -w / 2, 0, w, h);
+      src/game/w6Stilt.ts:83 (stretch) 0.76/frame  | if (a < HEAD) { const n = Math.min(b, HEAD) - a; if (n > 0) g.drawImage(h, 0, a, STILT.wid
+      src/game/w6Stilt.ts:86 (stretch) 0.76/frame  | g.drawImage(s, 0, at, SW, n, (STILT.shaft[0] - STILT.mid) * k, y * k, SW * k, n * k);
+      src/game/w6StiltArt.ts:220 (blit) 0.24/frame  | ctx.drawImage(own ?? img, f.x - ox, f.y - oy, f.w * cut, f.h, -w / 2, 0, w, h);
+      src/game/protoArt.ts:1170 (drawPerchArt) 0.24/frame  | if (baked) ctx.drawImage(baked, dx, dy, f.w * k, f.h * k);
+✓ 6-9 land
+  note shrunkOver2_5x 3.00 at spot 2 (x 14348) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 6-64 land
+  note shrunkOver2_5x 2.00 at spot 2 (x 5254) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 6-70 land
+  note shrunkOver2_5x 2.00 at spot 3 (x 8228) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 6-81 land
+  note shrunkOver2_5x 1.00 at spot 1 (x 1760) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 6-83 land
+✓ 6-90 land
+  note shrunkOver2_5x 4.00 at spot 1 (x 2335) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/mudArt.ts:119 (stampMud) 0.25/frame  | else ctx.drawImage(c.img, c.x, c.y, c.w, c.h, x - w / 2, y - h, w, h);
+
+played 28 of 28 asked (scenario x orientation)
+
+PASS (845 s; raw results in /tmp/drawcheck-avmXZr)

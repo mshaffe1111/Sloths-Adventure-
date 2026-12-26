@@ -1,0 +1,31 @@
+head 68c87905e12de442f5c0e9fa4847752edf6f40b6
+toybar start 11:05 AM
+toybar done 11:06 AM
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+COUNTS runs 27 bad 0
+lock done 11:11 AM
+EXIT 0
+EXIT 0
+EXIT 0
+EXIT 0
+
+lock, head 68c87905e against base 8b4c8a2d0:
+COUNTS builds 3264 (head 3264) stages 102 unchanged 102/102 moved 0 stages moved [] parts []

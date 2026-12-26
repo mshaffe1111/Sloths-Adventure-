@@ -1,0 +1,25 @@
+{"stage":"4-7","bot":"kid","setting":"easy","orient":"sideways","wall":171,"end":"shrine","g":157.2,"x":49362,"exitX":49390,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[27,27],"endText":"×3","gaps":{"n":9641,"median":17,"p95":17,"max":450,"over50":17},"heapMB":{"start":26.6,"shrine":31.8}}
+  GAP>50 {"ms":450,"x":203,"g":1.3,"moss":false}
+  GAP>50 {"ms":67,"x":245,"g":1.4,"moss":false}
+  GAP>50 {"ms":83,"x":17090,"g":48.8,"moss":false}
+  GAP>50 {"ms":67,"x":17090,"g":48.8,"moss":false}
+  GAP>50 {"ms":67,"x":17090,"g":48.8,"moss":false}
+  GAP>50 {"ms":67,"x":17090,"g":48.8,"moss":false}
+  GAP>50 {"ms":67,"x":17090,"g":48.8,"moss":false}
+  GAP>50 {"ms":83,"x":21164,"g":60.9,"moss":true}
+  GAP>50 {"ms":100,"x":21879,"g":62.4,"moss":false}
+  GAP>50 {"ms":67,"x":23345,"g":66.3,"moss":true}
+  GAP>50 {"ms":50,"x":25944,"g":74.3,"moss":true}
+  GAP>50 {"ms":67,"x":31426,"g":91.1,"moss":false}
+  GAP>50 {"ms":83,"x":32835,"g":96.2,"moss":true}
+  GAP>50 {"ms":83,"x":42119,"g":132.7,"moss":true}
+  GAP>50 {"ms":67,"x":42228,"g":132.9,"moss":true}
+  GAP>50 {"ms":67,"x":43283,"g":135.4,"moss":false}
+  GAP>50 {"ms":67,"x":45926,"g":147.5,"moss":false}
+  SAID 7.1s x2176: DotOn wet moss you slide. You can still jump!Tap here when you've read it. I'll wait!
+  SAID 36.3s x13117: DotJump at the edge for the high road!Skip tips
+  SAID 58.3s x20235: DotA shadow means a rock. Jump it!
+  SAID 63.4s x22224: Dot+1A shadow means a rock. Jump it!
+  SAID 64.4s x22501: DotWarm air off the falls! Open your leaf and ride it up.
+  SAID 70.5s x24775: Dot+1Warm air off the falls! Open your leaf and ride it up.
+EXIT 0

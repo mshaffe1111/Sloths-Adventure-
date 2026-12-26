@@ -1,0 +1,38 @@
+draw check: 5-1, 9-1 at q0, upright and sideways, 4 spots each
+[land 00:25:49] uncut spots: 5-1 land spot 0 (x 1029): cut vs uncut 84 channel values differ (largest 1), 0 draws put back; control 0
+[port 00:25:51] uncut spots: 5-1 port spot 0 (x 1029): cut vs uncut 16 channel values differ (largest 1), 0 draws put back; control 0
+[land 00:25:59] uncut spots: 5-1 land spot 1 (x 19732): cut vs uncut 84 channel values differ (largest 1), 0 draws put back; control 0
+[port 00:26:00] uncut spots: 5-1 port spot 1 (x 19732): cut vs uncut 73 channel values differ (largest 1), 0 draws put back; control 0
+[land 00:26:06] uncut spots: 5-1 land spot 2 (x 31333): cut vs uncut 57 channel values differ (largest 1), 0 draws put back; control 0
+[port 00:26:07] uncut spots: 5-1 port spot 2 (x 31333): cut vs uncut 16 channel values differ (largest 1), 0 draws put back; control 0
+[land 00:26:13] uncut spots: 5-1 land spot 3 (x 37999): cut vs uncut 3059 channel values differ (largest 1), 0 draws put back; control 0
+[land 00:26:13] 5-1 land 68s 4 spots, 34 counted frames, 143 sites 
+[port 00:26:13] uncut spots: 5-1 port spot 3 (x 37999): cut vs uncut 3931 channel values differ (largest 1), 0 draws put back; control 0
+[port 00:26:13] 5-1 port 69s 4 spots, 32 counted frames, 146 sites 
+[port 00:26:53] uncut spots: 9-1 port spot 0 (x 875): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[land 00:26:56] uncut spots: 9-1 land spot 0 (x 875): cut vs uncut 7651 channel values differ (largest 68), 0 draws put back; control 0
+[port 00:26:58] uncut spots: 9-1 port spot 1 (x 10323): cut vs uncut 4666 channel values differ (largest 47), 0 draws put back; control 0
+[land 00:27:02] uncut spots: 9-1 land spot 1 (x 10323): cut vs uncut 11346 channel values differ (largest 68), 0 draws put back; control 0
+[port 00:27:03] uncut spots: 9-1 port spot 2 (x 18075): cut vs uncut 2502 channel values differ (largest 29), 0 draws put back; control 0
+[land 00:27:07] uncut spots: 9-1 land spot 2 (x 18075): cut vs uncut 11931 channel values differ (largest 67), 0 draws put back; control 0
+[port 00:27:09] uncut spots: 9-1 port spot 3 (x 26140): cut vs uncut 601 channel values differ (largest 41), 0 draws put back; control 0
+[port 00:27:09] 9-1 port 55s 4 spots, 32 counted frames, 111 sites 
+[land 00:27:13] uncut spots: 9-1 land spot 3 (x 26140): cut vs uncut 4516 channel values differ (largest 67), 0 draws put back; control 0
+[land 00:27:13] 9-1 land 60s 4 spots, 32 counted frames, 124 sites 
+
+✓ 5-1 port
+✓ 9-1 port
+✓ 5-1 land
+  note shrunkOver2_5x 8.00 at spot 2 (x 31333) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 3.15/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/sheetBake.ts:125 (drawSheet) 1.18/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 9-1 land
+  note shrunkOver2_5x 5.00 at spot 1 (x 10323) (reported; fails over 32)
+      src/game/protoArt.ts:983 (drawBranchArt) 3.00/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+
+played 4 of 4 asked (scenario x orientation)
+
+PASS (162 s; raw results in /tmp/drawcheck-Q1exDX)
+EXIT 0

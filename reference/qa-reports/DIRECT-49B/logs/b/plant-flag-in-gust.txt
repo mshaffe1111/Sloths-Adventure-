@@ -1,0 +1,105 @@
+TAP version 13
+# Subtest: the registry: 4-9 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it
+ok 1 - the registry: 4-9 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it
+  ---
+  duration_ms: 24.098212
+  type: 'test'
+  ...
+# Subtest: the words, verbatim: Dot's three teach lines (one row each), the panel, the journal, the snail's line; nothing else is laid
+ok 2 - the words, verbatim: Dot's three teach lines (one row each), the panel, the journal, the snail's line; nothing else is laid
+  ---
+  duration_ms: 2.199591
+  type: 'test'
+  ...
+# Subtest: the design, in order: the foot, six rings each with its one move and its flag, the doors, the look down, her ledge and her door
+not ok 3 - the design, in order: the foot, six rings each with its one move and its flag, the doors, the look down, her ledge and her door
+  ---
+  duration_ms: 1.506796
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/directLevel49.test.ts:98:1'
+  failureType: 'testCodeFailure'
+  error: 'normal: the flag at 20500 in a gust lane'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/directLevel49.test.ts:123:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a miss lands on the ring below: under every gap of a ring, a zone of the ring below, from before the gap to 175 px past it
+ok 4 - a miss lands on the ring below: under every gap of a ring, a zone of the ring below, from before the gap to 175 px past it
+  ---
+  duration_ms: 1.54329
+  type: 'test'
+  ...
+# Subtest: no way round a move: a pillar where each ring starts and between each two uses of its move; each zone below has one back-up vine, its own use's, never one past a gap he has not crossed
+ok 5 - no way round a move: a pillar where each ring starts and between each two uses of its move; each zone below has one back-up vine, its own use's, never one past a gap he has not crossed
+  ---
+  duration_ms: 1.355879
+  type: 'test'
+  ...
+# Subtest: the first use of each move that bridges a gap is strict: wider than a double jump with the leaf (615 px from the lip), by a clear margin
+ok 6 - the first use of each move that bridges a gap is strict: wider than a double jump with the leaf (615 px from the lip), by a clear margin
+  ---
+  duration_ms: 0.388923
+  type: 'test'
+  ...
+# Subtest: every zone of the ring below has its top exactly on the ring grid (ENG-SPIRECRUMBLE: a landing re-forms the crumbles above only there)
+ok 7 - every zone of the ring below has its top exactly on the ring grid (ENG-SPIRECRUMBLE: a landing re-forms the crumbles above only there)
+  ---
+  duration_ms: 0.835927
+  type: 'test'
+  ...
+# Subtest: Easy is never harder: the same rows; wider crumbling ledges with shorter hops, the fronds faster, the band lower, the gusts gentler, a heart by every flag
+ok 8 - Easy is never harder: the same rows; wider crumbling ledges with shorter hops, the fronds faster, the band lower, the gusts gentler, a heart by every flag
+  ---
+  duration_ms: 1.767283
+  type: 'test'
+  ...
+# Subtest: the game's own checks, both settings: the level check, the spire draws every kind on it, every door comes out on a floor
+not ok 9 - the game's own checks, both settings: the level check, the spire draws every kind on it, every door comes out on a floor
+  ---
+  duration_ms: 103.701669
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/directLevel49.test.ts:259:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    normal: the level check
+    + actual - expected
+    
+    + [
+    +   'a checkpoint flag stands inside the wind zone at x=20320'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'a checkpoint flag stands inside the wind zone at x=20320'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/directLevel49.test.ts:264:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 7
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1086.0627

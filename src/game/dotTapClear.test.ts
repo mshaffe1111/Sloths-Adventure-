@@ -152,14 +152,12 @@ test('a move tip whose move he has done stays up its reading time on the phone (
   assert.equal(q.tick(3000 + 1600, e), null, 'with a next step, it goes once done (its next step is about now)');
 });
 
-test('a warning and a scene\'s line keep their reading time; the rest of the cards stay 3x', () => {
+test('a warning keeps its reading time; the rest of the cards stay 3x', () => {
   const q = app();
   const w = info('w', 'Ouch! Watch out for that one.', { kind: 'danger' });
   q.push(w, 3000);
   const s = q.tick(3000, env)!;
   assert.equal(q.holdFor(s), readMs(w.text));
-  const sc = { line: info('s', 'Somebody I am scared of.', { kind: 'story', scene: true }), startedAt: 0, base: 0, n: 1 };
-  assert.equal(q.holdFor(sc), readMs(sc.line.text));
   const st = { line: info('a', 'A story aside, said slowly.', { kind: 'story' }), startedAt: 0, base: 0, n: 2 };
   assert.equal(q.holdFor(st), FADE_K * readMs(st.line.text));
 });

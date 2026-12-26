@@ -1,0 +1,46 @@
+== 4-1-adult-normal-upright-fresh
+  base gust/chime: -
+  head gust/chime: -
+  CHANGED: base only [] ; head only ['lesson:checkpoint:0']
+== 4-1-kid-easy-sideways-fresh RUNNING
+== 4-2-adult-normal-upright-fresh
+  base gust/chime: x5471 Gusts blow on a beat. Watch the le | x5508 Hear the chimes? A gust is coming.
+  head gust/chime: -
+  CHANGED: base only ['engine:hint.4-2.leaf', 'lesson:gap:0', "engine:I've got you.", 'engine:Gusts blow on a beat. Watch the leaves.', 'engine:hint.4-2.gust', 'lesson:climbdown:0', 'lesson:climb:0', 'lesson:climb:1', 'engine:hint.4-2.warm', 'lesson:checkpoint:0', 'lesson:shrine:0'] ; head only []
+== 4-2-kid-easy-sideways-fresh
+  base gust/chime: x5028 Gusts blow on a beat. Watch the le | x5507 Hear the chimes? A gust is coming.
+  head gust/chime: x5037 Gusts blow on a beat. Watch the le | x5507 Hear the chimes? A gust is coming.
+  same cards
+== 4-3-adult-normal-upright-fresh
+  base gust/chime: x2093 When the chimes ring, a gust is co
+  head gust/chime: x1991 When the chimes ring, a gust is co
+  same cards
+== 4-3-kid-easy-sideways-fresh
+  base gust/chime: x2030 When the chimes ring, a gust is co
+  head gust/chime: x1993 When the chimes ring, a gust is co
+  CHANGED: base only ['lesson:shrine:0'] ; head only []
+== 4-4-adult-normal-upright-fresh
+  base gust/chime: x4390 When the chimes ring, a gust is co
+  head gust/chime: x4390 When the chimes ring, a gust is co
+  same cards
+== 4-4-kid-easy-sideways-fresh
+  base gust/chime: x4390 When the chimes ring, a gust is co
+  head gust/chime: x4390 When the chimes ring, a gust is co
+  same cards
+== 4-5-adult-normal-upright-fresh
+  base gust/chime: x10783 Chimes! Wind's coming. | x11674 Gusts blow on a beat. Watch the le
+  head gust/chime: x10765 Chimes! Wind's coming.
+  CHANGED: base only ['engine:Gusts blow on a beat. Watch the leaves.'] ; head only []
+== 4-5-kid-easy-sideways-fresh
+  base gust/chime: x11298 Gusts blow on a beat. Watch the le | x11884 Chimes! Wind's coming.
+  head gust/chime: x11104 Chimes! Wind's coming.
+  CHANGED: base only ['engine:Gusts blow on a beat. Watch the leaves.'] ; head only ['lesson:fruit:0']
+== 4-6-adult-normal-upright-fresh
+  base gust/chime: x11687 Chimes! Wind's coming. | x12498 Gusts blow on a beat. Watch the le
+  head gust/chime: x11687 Chimes! Wind's coming. | x12369 Gusts blow on a beat. Watch the le
+  CHANGED: base only ['lesson:checkpoint:0'] ; head only ['lesson:fruit:0']
+== 4-6-kid-easy-sideways-fresh
+  base gust/chime: x11707 Gusts blow on a beat. Watch the le | x12504 Chimes! Wind's coming.
+  head gust/chime: x11710 Gusts blow on a beat. Watch the le | x12405 Chimes! Wind's coming.
+  CHANGED: base only [] ; head only ['lesson:fruit:0']
+== 4-8-adult-normal-upright-fresh RUNNING

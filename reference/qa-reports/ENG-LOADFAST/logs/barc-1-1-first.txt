@@ -1,0 +1,36 @@
+== rep 1  19:50:28 up 39 min,  0 user,  load average: 0.61, 2.92, 2.71
+base 6de38171b LOAD 1-1 normal ms=166 plats=154
+base 6de38171b LOAD 1-1 easy ms=182 plats=154
+head d9cf32de4 LOAD 1-1 normal ms=250 plats=154
+head d9cf32de4 LOAD 1-1 easy ms=289 plats=154
+new 701819995 LOAD 1-1 normal ms=195 plats=154
+new 701819995 LOAD 1-1 easy ms=218 plats=154
+== rep 2  19:50:42 up 40 min,  0 user,  load average: 0.67, 2.86, 2.69
+base 6de38171b LOAD 1-1 normal ms=163 plats=154
+base 6de38171b LOAD 1-1 easy ms=172 plats=154
+head d9cf32de4 LOAD 1-1 normal ms=205 plats=154
+head d9cf32de4 LOAD 1-1 easy ms=241 plats=154
+new 701819995 LOAD 1-1 normal ms=195 plats=154
+new 701819995 LOAD 1-1 easy ms=225 plats=154
+== rep 3  19:50:48 up 40 min,  0 user,  load average: 0.80, 2.81, 2.68
+base 6de38171b LOAD 1-1 normal ms=165 plats=154
+base 6de38171b LOAD 1-1 easy ms=182 plats=154
+head d9cf32de4 LOAD 1-1 normal ms=239 plats=154
+head d9cf32de4 LOAD 1-1 easy ms=269 plats=154
+new 701819995 LOAD 1-1 normal ms=206 plats=154
+new 701819995 LOAD 1-1 easy ms=236 plats=154
+== rep 4  19:50:55 up 40 min,  0 user,  load average: 0.81, 2.78, 2.67
+base 6de38171b LOAD 1-1 normal ms=179 plats=154
+base 6de38171b LOAD 1-1 easy ms=239 plats=154
+head d9cf32de4 LOAD 1-1 normal ms=242 plats=154
+head d9cf32de4 LOAD 1-1 easy ms=230 plats=154
+new 701819995 LOAD 1-1 normal ms=231 plats=154
+new 701819995 LOAD 1-1 easy ms=216 plats=154
+== rep 5  19:51:02 up 40 min,  0 user,  load average: 1.16, 2.79, 2.67
+base 6de38171b LOAD 1-1 normal ms=162 plats=154
+base 6de38171b LOAD 1-1 easy ms=193 plats=154
+head d9cf32de4 LOAD 1-1 normal ms=280 plats=154
+head d9cf32de4 LOAD 1-1 easy ms=224 plats=154
+new 701819995 LOAD 1-1 normal ms=282 plats=154
+new 701819995 LOAD 1-1 easy ms=310 plats=154
+EXIT 0

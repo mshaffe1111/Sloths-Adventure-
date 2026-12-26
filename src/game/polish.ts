@@ -292,11 +292,40 @@ export function groundUnder(platforms: readonly Platform[], x: number, feetY: nu
   return best;
 }
 
+/** the run of level top (x0..x1) under x at this height: the thing he is over and whatever stands flush against it at the same top */
+export function topRun(platforms: readonly Platform[], x: number, top: number): { x0: number; x1: number } | undefined {
+  let run: { x0: number; x1: number } | undefined;
+  for (const p of platforms) if (!p.broken && Math.abs(p.y - top) < 3 && x >= p.x - 4 && x <= p.x + p.width + 4) { run = { x0: p.x, x1: p.x + p.width }; break; }
+  for (let grew = !!run; run && grew;) {
+    grew = false;
+    for (const p of platforms) {
+      const a = p.x, b = p.x + p.width;
+      if ((a >= run.x0 && b <= run.x1) || p.broken || Math.abs(p.y - top) >= 3 || a > run.x1 + 3 || b < run.x0 - 3) continue;
+      run.x0 = Math.min(run.x0, a);
+      run.x1 = Math.max(run.x1, b);
+      grew = true;
+    }
+  }
+  return run;
+}
+/** a shadow less than this many px across is not drawn at all */
+const SHADOW_MIN = 14;
+/** and it stays this far in from a narrow top's ends (px): such tops are painted round (icing, a cup's rim) */
+const SHADOW_IN = 4;
+/** the part of a shadow `w` either side of x that lies on a top narrower than the whole cast shadow (a cup, a cookie, a chair's back): its middle and
+ *  half width; null: nothing of it does. Undefined: the top is wide enough, the shadow is drawn whole */
+export function shadowOnTop(run: { x0: number; x1: number }, x: number, w: number): { x: number; w: number } | null | undefined {
+  if (run.x1 - run.x0 >= w * 3) return undefined;
+  const a = Math.max(run.x0 + SHADOW_IN, x - w), b = Math.min(run.x1 - SHADOW_IN, x + w);
+  return b - a < SHADOW_MIN ? null : { x: (a + b) / 2, w: (b - a) / 2 };
+}
+
 /**
  * A soft shadow on the ground under a character: a wide cast shadow thrown away from the light and a darker contact core.
- * It shrinks and fades as they leave the ground, so it is also a jump-height cue.
+ * It shrinks and fades as they leave the ground, so it is also a jump-height cue. `fit`: on a top narrower than itself it keeps to that top
+ * (shadowOnTop), never a grey disc hanging in the air either side (a World 5 cup, the lead 12-22).
  */
-export function drawGroundShadow(ctx: CanvasRenderingContext2D, rig: Rig, platforms: readonly Platform[], x: number, feetY: number, halfW: number, strength = 1) {
+export function drawGroundShadow(ctx: CanvasRenderingContext2D, rig: Rig, platforms: readonly Platform[], x: number, feetY: number, halfW: number, strength = 1, fit = false) {
   const top = groundUnder(platforms, x, feetY);
   if (top === undefined) return;
   const h = Math.max(0, top - feetY);
@@ -317,6 +346,9 @@ export function drawGroundShadow(ctx: CanvasRenderingContext2D, rig: Rig, platfo
     ctx.fill();
     ctx.restore();
   };
+  const run = fit ? topRun(platforms, x, top) : undefined, on = run && shadowOnTop(run, x, w);
+  if (on === null) return;
+  if (on) { blob(on.x, on.w, on.w * 0.26, Math.min(0.85, a * 1.25)); return; }
   // cast: thrown away from the light, longer when the light is low
   blob(x - rig.lx * w * 0.5, w * 1.5, w * 0.27, a * 0.6);
   // contact

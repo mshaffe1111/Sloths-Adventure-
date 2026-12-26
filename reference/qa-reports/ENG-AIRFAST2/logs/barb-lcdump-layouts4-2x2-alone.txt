@@ -1,0 +1,9 @@
+== run 1 base 6de38171b  01:05:20 up  1:43,  0 user,  load average: 0.97, 1.26, 3.15
+COUNTS builds=816 stages=102 buildsWithErrors=28 seconds=143
+== run 1 head d9cf32de4  01:07:43 up  1:46,  0 user,  load average: 1.07, 1.19, 2.86
+COUNTS builds=816 stages=102 buildsWithErrors=28 seconds=163
+== run 2 base 6de38171b  01:10:28 up  1:48,  0 user,  load average: 1.10, 1.14, 2.56
+COUNTS builds=816 stages=102 buildsWithErrors=28 seconds=137
+== run 2 head d9cf32de4  01:12:46 up  1:51,  0 user,  load average: 1.24, 1.16, 2.36
+COUNTS builds=816 stages=102 buildsWithErrors=28 seconds=163
+EXIT 0

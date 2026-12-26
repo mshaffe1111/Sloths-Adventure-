@@ -1,0 +1,4 @@
+HEAD db5991b365c2410e8af774c5fe2ec930d96f5807
+seedlist 1-7: the verdicts refuse 0 of 100 listed seeds
+seedlist 1-7: PASS (100 seeds, each clean on both settings)
+EXIT 0

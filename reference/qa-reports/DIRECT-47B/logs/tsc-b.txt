@@ -1,0 +1,15 @@
+error TS2688: Cannot find type definition file for 'vite-plugin-pwa/client'.
+  The file is in the program because:
+    Entry point of type library 'vite-plugin-pwa/client' specified in compilerOptions
+error TS2688: Cannot find type definition file for 'vite/client'.
+  The file is in the program because:
+    Entry point of type library 'vite/client' specified in compilerOptions
+npm notice
+npm notice New major version of npm available! 10.9.9 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+real	0m8.018s
+user	0m10.303s
+sys	0m1.098s

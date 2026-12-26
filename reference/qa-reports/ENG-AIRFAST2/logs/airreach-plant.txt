@@ -1,0 +1,4 @@
+PLANT: +  while (AIR_REACH.size >= Infinity) AIR_REACH.delete(AIR_REACH.keys().next().value as string);
+  error: 'kept 8 move sets (at most 4)'
+# pass 0
+# fail 1

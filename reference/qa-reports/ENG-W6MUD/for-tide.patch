@@ -1,0 +1,156 @@
+diff --git a/tools/inspect/tideSkill.ts b/tools/inspect/tideSkill.ts
+index 64355c3c9..6021af421 100644
+--- a/tools/inspect/tideSkill.ts
++++ b/tools/inspect/tideSkill.ts
+@@ -14,7 +14,7 @@ import type { Pad } from '../../src/game/realPlay.ts';
+ import type { Platform, PlayerState } from '../../src/game/types.ts';
+ import type { TidePiece } from '../../src/game/pieces/tidePiece.ts';
+ import type { TurnPiece } from '../../src/game/pieces/turnPiece.ts';
+-import type { TidePt } from './tideWay.ts';
++import { tideWay, type TidePt } from './tideWay.ts';
+ 
+ export const TIDE_SKILL = { on: true, /** the wheels in another order than the level's (6-7's six): the way is laid by it */ order: undefined as readonly string[] | undefined };
+ 
+@@ -88,7 +88,9 @@ export function tideBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
+   if (!TIDE_SKILL.on || !(st.tides?.length || st.wheels?.length)) return null;
+   const p = b.sim.p, turn = b.e.pieces.find((q) => q.kind === 'turn') as unknown as TurnPiece | undefined, tide = b.e.pieces.find((q) => q.kind === 'tide') as unknown as TidePiece | undefined;
+   // (a wheel that is turned is behind him, wherever he stood to turn it: the way on past it counts from now)
+-  const g = b.prog as unknown as { pin: number; pinFloor: number }, turned = turn?.wheels.filter((w) => w.done).length ?? 0;
++  const g = b.prog as unknown as { pin: number; pinFloor: number }, had = (b.e as unknown as { moments: readonly string[] }).moments;
++  // (the wheels turned, and the mud dug that lets a water in: home may run back over the way he came, and he set off on it with the wall still shut; ENG-W6MUD)
++  const turned = tideWay(st, TIDE_SKILL.order).stops.filter((q) => (q.wheel ? turn?.wheels.some((w) => w.row.id === q.wheel && w.done) : q.mud !== undefined && had.includes(q.name))).length;
+   if (g.pin < turned && b.prog.pins.length >= turned) { g.pin = turned; b.prog.cur = g.pinFloor = b.prog.pins[turned - 1]; }
+   // (and one he has only come near is not: he stood by it a moment and went back the way the water would have taken him)
+   if (g.pin > turned && turned < b.prog.pins.length) { g.pin = turned; b.prog.cur = Math.min(b.prog.cur, b.prog.pins[turned]); g.pinFloor = turned ? b.prog.pins[turned - 1] : 0; }
+diff --git a/tools/inspect/tideWalk.ts b/tools/inspect/tideWalk.ts
+index c12c4ffd2..0d869b4f7 100644
+--- a/tools/inspect/tideWalk.ts
++++ b/tools/inspect/tideWalk.ts
+@@ -44,6 +44,8 @@ export function walker(platforms: readonly Platform[], chains: readonly Chain[]
+     }
+     // (off its end, straight down)
+     if (up < 0) for (const [x, z] of [[p.x + 8, p.x - HALF - 8], [px1 - 8, px1 + HALF + 8]] as const) if (z > q.x + 2 && z < qx1 - 2 && clear(z - HALF + 3, z + HALF - 3, p.y - BODY, q.y - 2, [q]) && clear(z - HALF + 3, z + HALF - 3, p.y + 2, q.y - 2, [q, p], true)) link(p, x, q, z, [{ x, y: p.y }, { x: z, y: p.y + 8 }, { x: z, y: q.y }], 20);
++    // (two floors laid flush, side by side: he walks from one onto the other; ENG-W6MUD, 6-4's door ledge)
++    if (Math.abs(up) < 4 && gap > -4 && gap <= 0) { const right = q.x >= px1 - 4, x = right ? px1 - 6 : p.x + 6, z = right ? q.x + 6 : qx1 - 6; if (clear(Math.min(x, z) - HALF, Math.max(x, z) + HALF, q.y - BODY + 6, q.y - 2, [p, q])) link(p, x, q, z, [], 0); }
+     // (over a gap)
+     if (gap > 0) {
+       const right = q.x >= px1, x = right ? px1 - 8 : p.x + 8, z = right ? q.x + HALF : qx1 - HALF, l = Math.min(x, z), r = Math.max(x, z);
+diff --git a/tools/inspect/tideWay.ts b/tools/inspect/tideWay.ts
+index 400668ba6..2799fcaff 100644
+--- a/tools/inspect/tideWay.ts
++++ b/tools/inspect/tideWay.ts
+@@ -11,11 +11,12 @@ import { depthAt, SWIM } from '../../src/game/swim.ts';
+ import type { GeneratedStage } from '../../src/game/stageGenerator.ts';
+ import type { Platform } from '../../src/game/types.ts';
+ import { BUCKET, WHEEL } from '../../src/game/wheels.ts';
++import { mudDug, mudLeft, mudOnWay } from '../../src/game/softMud.ts'; // (ENG-W6MUD)
+ import { walker } from './tideWalk.ts';
+ 
+ export interface TidePt { x: number; y: number; rope?: true; swim?: true; /** up in a bucket of this chain */ ride?: string }
+-export interface TideStop { name: string; x: number; y: number; /** the wheel he pushes there, by its id */ wheel?: string }
+-export interface TideWay { pts: TidePt[]; /** which points he must stand at: the wheels, in order */ pins: number[]; stops: TideStop[]; bad: string[] }
++export interface TideStop { name: string; x: number; y: number; /** the wheel he pushes there, by its id */ wheel?: string; /** the mud he digs through there, by its id (ENG-W6MUD) */ mud?: string }
++export interface TideWay { pts: TidePt[]; /** which points he must stand at, in order: the wheels, and the mud that lets the water in */ pins: number[]; stops: TideStop[]; bad: string[] }
+ 
+ /** what there is to do, in the level's order; `order`: the wheels in another one */
+ export function tideStops(stage: GeneratedStage, order?: readonly string[]): TideStop[] {
+@@ -28,15 +29,24 @@ export function tideStops(stage: GeneratedStage, order?: readonly string[]): Tid
+     const w = m.when;
+     if ('wheel' in w) wheel(w.wheel);
+     else if ('wheels' in w) w.wheels.forEach(wheel);
+-    else if ('open' in w) out.push({ name: isOpen(w.open), x: w.at.x, y: w.at.floor });
++    else if ('open' in w) out.push({ name: isOpen(w.open), x: w.at.x, y: w.at.floor, mud: w.open });
+     else out.push({ name: climbedName(t.id, k), x: (w.x0 + w.x1) / 2, y: w.above });
+   });
+   return out;
+ }
+ const CELL = 20;
++/** a water's rooms, worked out once for each set of platforms (a leg asks for them at every pair of banks; ENG-W6MUD) */
++const ROOMS = new WeakMap<readonly Platform[], Map<string, ReturnType<typeof swimRooms>>>();
++function roomsOf(r: OpenWaterRow, platforms: readonly Platform[]): ReturnType<typeof swimRooms> {
++  let m = ROOMS.get(platforms);
++  if (!m) ROOMS.set(platforms, (m = new Map()));
++  const k = `${r.x0},${r.x1},${r.y},${r.bed}`, g = m.get(k) ?? swimRooms(r, r.y, r.bed, platforms);
++  m.set(k, g);
++  return g;
++}
+ /** the shortest swim from a to b in this water (b a point in it), as points for his feet; null: no way */
+ export function swimPath(r: OpenWaterRow, platforms: readonly Platform[], a: { x: number; y: number }, b: { x: number; y: number }): TidePt[] | null {
+-  const g = swimRooms(r, r.y, r.bed, platforms), up = 24;
++  const g = roomsOf(r, platforms), up = 24;
+   const near = (p: { x: number; y: number }): number => {
+     let best = -1, bd = Infinity;
+     for (let i = 0; i < g.room.length; i++) if (g.room[i] > 0) { const [x, y] = g.at(Math.floor(i / g.rows), i % g.rows), d = Math.hypot(x - p.x, y - (p.y - up)); if (d < bd) { bd = d; best = i; } }
+@@ -45,12 +55,14 @@ export function swimPath(r: OpenWaterRow, platforms: readonly Platform[], a: { x
+   const from = near(a), to = near(b);
+   if (from < 0 || to < 0 || g.room[from] !== g.room[to]) return null;
+   // (a little dearer close to wood, so it keeps off the corners; and deep down, for he floats)
+-  const cost = new Float64Array(g.room.length).fill(Infinity), back = new Int32Array(g.room.length).fill(-1), todo: Array<[number, number]> = [[0, from]];
++  const cost = new Float64Array(g.room.length).fill(Infinity), back = new Int32Array(g.room.length).fill(-1), todo: Array<[number, number]> = [];
++  // (a heap, the nearest on top: 6-4's sea took 12 s a leg by looking through the whole list for each cell; ENG-W6MUD)
++  const put = (q: [number, number]) => { let i = todo.push(q) - 1; while (i) { const u = (i - 1) >> 1; if (todo[u][0] <= q[0]) break; todo[i] = todo[u]; i = u; } todo[i] = q; };
++  const pull = (): [number, number] => { const top = todo[0], q = todo.pop()!; if (todo.length) { let i = 0; for (;;) { let c = 2 * i + 1; if (c >= todo.length) break; if (c + 1 < todo.length && todo[c + 1][0] < todo[c][0]) c++; if (todo[c][0] >= q[0]) break; todo[i] = todo[c]; i = c; } todo[i] = q; } return top; };
++  put([0, from]);
+   cost[from] = 0;
+   while (todo.length) {
+-    let m = 0;
+-    for (let i = 1; i < todo.length; i++) if (todo[i][0] < todo[m][0]) m = i;
+-    const [d, i] = todo.splice(m, 1)[0];
++    const [d, i] = pull();
+     if (i === to) break;
+     if (d > cost[i]) continue;
+     const c = Math.floor(i / g.rows), k = i % g.rows;
+@@ -62,7 +74,7 @@ export function swimPath(r: OpenWaterRow, platforms: readonly Platform[], a: { x
+       let tight = 0;
+       for (const [ex, ey] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const n = (x + ex) * g.rows + y + ey; if (x + ex >= 0 && x + ex < g.cols && y + ey >= 0 && y + ey < g.rows && g.room[n] <= 0) tight = 0.6; }
+       const e = d + Math.hypot(dc, dk) + tight + y * 0.004;
+-      if (e < cost[j]) { cost[j] = e; back[j] = i; todo.push([e, j]); }
++      if (e < cost[j]) { cost[j] = e; back[j] = i; put([e, j]); }
+     }
+   }
+   if (back[to] < 0 && to !== from) return null;
+@@ -77,7 +89,8 @@ const long = (pts: readonly TidePt[]): number => pts.reduce((a, q, i) => a + (i
+ 
+ /** one leg, a to b, on the stage as it stands: on foot (clear water a floor at its top, openWater.ts swimView; the buckets that run a ride), in the water, and
+  *  in and out of as many waters as it takes. The places it may change from one to the other: beside each bank and float he can climb onto */
+-export function tideLeg(view: GeneratedStage, a: At, b: At): TidePt[] | null {
++export function tideLeg(view: GeneratedStage, a: At, b: At, /** the heaps of mud he has dug so far: he swims only through those, on foot he digs any (ENG-W6MUD) */ dug: ReadonlySet<string> = new Set()): TidePt[] | null {
++  const wet = mudLeft(view as never, dug) as GeneratedStage; view = mudDug(view as never) as GeneratedStage;
+   const seats = new Set((view.buckets ?? []).flatMap((c) => c.ids)), runs = (view as { runs?: ReadonlySet<string> }).runs;
+   const chains = (view.buckets ?? []).filter((c) => runs?.has(c.id)).map((c) => ({ id: c.id, x: c.x, w: c.w ?? BUCKET.w, bottom: c.bottom, top: c.top }));
+   const foot = walker(swimView(view as never as { openWater?: OpenWaterRow[]; platforms: Platform[]; collectibles: Array<{ x: number; y: number }> }).platforms.filter((p) => !seats.has(p.id)), chains);
+@@ -98,7 +111,7 @@ export function tideLeg(view: GeneratedStage, a: At, b: At): TidePt[] | null {
+       left.forEach((j, n) => { const w = ways[n]; if (w) take(j, w.pts, w.cost + 1); });
+     }
+     // (a swim costs what it is long, and a little for getting in and out: a hop from raft to raft is the way where both go)
+-    if (s.wet) for (let j = 1; j < S.length; j++) if (!done[j] && S[j].wet && S[j].r === s.r) { const w = swimPath(s.r!, view.platforms, s.wet, S[j].wet!); if (w) take(j, w, long(w) + 90); }
++    if (s.wet) for (let j = 1; j < S.length; j++) if (!done[j] && S[j].wet && S[j].r === s.r) { const w = swimPath(s.r!, wet.platforms, s.wet, S[j].wet!); if (w) take(j, w, long(w) + 90); }
+   }
+   const legs: TidePt[][] = [];
+   for (let i = 1; back[i]; i = back[i]![0]) legs.unshift(back[i]![1]);
+@@ -111,18 +124,21 @@ export function tideWay(stage: GeneratedStage, order?: readonly string[]): TideW
+   const key = JSON.stringify([stage.config.id, stage.tides, stage.wheels, stage.buckets, stage.spawnX, stage.exitTotemX, stage.platforms.length, order]);
+   const had = cache.get(key);
+   if (had) return had;
+-  const stops = tideStops(stage, order), done = new Set<string>(), out: TideWay = { pts: [], pins: [], stops, bad: [] };
++  const stops = tideStops(stage, order), done = new Set<string>(), dug = new Set<string>(), out: TideWay = { pts: [], pins: [], stops, bad: [] };
+   let at = { x: stage.spawnX, y: stage.spawnY };
+-  const legs: Array<{ x: number; y: number; name: string; wheel?: string }> = [...stops, { name: 'the door', x: stage.exitTotemX, y: stage.exitTotemY ?? 0 }];
++  const legs: TideStop[] = [...stops, { name: 'the door', x: stage.exitTotemX, y: stage.exitTotemY ?? 0 }];
+   for (const s of legs) {
+     const view = { ...(stageAt(stage as never, (n) => done.has(n)) as GeneratedStage), runs: new Set((stage.buckets ?? []).filter((c) => done.has(wheelTurned(c.wheel))).map((c) => c.id)) } as GeneratedStage;
+     // (a wheel is pushed from the side he comes from: he stands beside its post)
+     const w = s.wheel ? stage.wheels!.find((q) => q.id === s.wheel)! : null, side = w ? (at.x <= w.x ? -1 : 1) : 0, to = w ? { x: w.x + side * (WHEEL.w / 2 + 22), y: s.y } : { x: s.x, y: s.y };
+-    const p = tideLeg(view, at, to) ?? (w ? tideLeg(view, at, { x: w.x - side * (WHEEL.w / 2 + 22), y: s.y }) : null);
++    const p = tideLeg(view, at, to, dug) ?? (w ? tideLeg(view, at, { x: w.x - side * (WHEEL.w / 2 + 22), y: s.y }, dug) : null);
+     if (!p) out.bad.push(`no way from x ${Math.round(at.x)}, y ${Math.round(at.y)} to ${s.name} (x ${Math.round(to.x)}, y ${Math.round(to.y)})${done.size ? `, with ${[...done].join(', ')} done` : ''}`);
+     else {
+       out.pts.push(...p);
+-      if (w) out.pins.push(out.pts.length - 1);
++      for (const id of mudOnWay(stage.softMud ?? [], p)) dug.add(id);
++      // (and the one he digs there: its opening is what this stop is)
++      if (!w) for (const d of stage.softMud ?? []) if (isOpen(d.id) === s.name) dug.add(d.id);
++      if (w || s.mud) out.pins.push(out.pts.length - 1);
+       const e = p[p.length - 1];
+       at = { x: e.x, y: e.y };
+     }

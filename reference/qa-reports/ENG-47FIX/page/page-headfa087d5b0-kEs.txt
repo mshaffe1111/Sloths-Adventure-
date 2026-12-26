@@ -1,0 +1,12 @@
+VICTORY {"timeSec":164,"stars":3,"score":12250,"g":168.33,"cheerAt":163.76666666665994,"exitHeld":2.63,"reachG":163.77,"cardText":"STAGE CLEARED! Stage 4-7 · Off the Edge Easy NEW MEDALS Flawless! TIME 2:44 SCORE 12,250 BEST New! PETALS 57/57 FOES 0 HITS 0 Meeca's trail: Soft Landing Moss at the bottom of the long drop, thick as "}
+{"stage":"4-7","bot":"kid","setting":"easy","orient":"sideways","wall":185,"end":"shrine","g":164.2,"x":49411,"exitX":49390,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[29,29],"endText":"STAGE CLEARED! Stage 4-7 · Off the Edge Easy NEW MEDALS Flawless! TIME 2:44 SCORE 12,250 BEST New! PETALS 57/57 FOES 0 HITS 0 Meeca's trail: Soft Landing Moss a"}
+  SAID 3.1s x816: DotFlick up to hop up or over.Skip tips
+  SAID 6.8s x2205: DotOn wet moss you slide. You can still jump!Tap here when you've read it. I'll wait!
+  SAID 25.1s x9323: DotFlick up into the trunk to grab it.
+  SAID 33.2s x12146: DotA flag! Fall, and you start again here.
+  SAID 35.8s x13089: DotJump at the edge for the high road!
+  SAID 57.2s x20063: DotA shadow means a rock. Jump it!
+  SAID 69.8s x24704: Dot turns her bare patch away so it won't show. It shows.
+  SAID 72.9s x25561: DotWarm air off the falls! Open your leaf and ride it up.
+  SAID 160.4s x48726: DotReach the shrine to finish the stage.
+EXIT 0

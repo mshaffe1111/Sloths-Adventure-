@@ -1,0 +1,12 @@
+shot /tmp/claude-0/s/416289399975/stills-final/4-43-normal-at-shrine-upright.jpg {"x":2509,"y":1000,"vx":120,"rocks":[]}
+shot /tmp/claude-0/s/416289399975/stills-final/4-43-normal-sailing-upright.jpg {"x":2672,"y":1154,"vx":70,"rocks":[]}
+shot /tmp/claude-0/s/416289399975/stills-final/4-43-normal-into-white-upright.jpg {"x":2787,"y":1522,"vx":70,"rocks":[]}
+run 4-43 normal upright: shrine reached, hearts lost 0, lives lost 0, moments missed none; frame gaps n 689 median 17 p95 17 max 117 ms, over 50 ms 1 (stills' captures included)
+  gap over 50 ms {"ms":117,"at":7.52,"x":2521,"moss":false,"rocks":""}
+shot /tmp/claude-0/s/416289399975/stills-final/4-43-normal-at-shrine-sideways.jpg {"x":2509,"y":1000,"vx":120,"rocks":[]}
+shot /tmp/claude-0/s/416289399975/stills-final/4-43-normal-sailing-sideways.jpg {"x":2672,"y":1154,"vx":70,"rocks":[]}
+shot /tmp/claude-0/s/416289399975/stills-final/4-43-normal-into-white-sideways.jpg {"x":2787,"y":1522,"vx":70,"rocks":[]}
+run 4-43 normal sideways: shrine reached, hearts lost 0, lives lost 0, moments missed none; frame gaps n 705 median 17 p95 17 max 100 ms, over 50 ms 1 (stills' captures included)
+  gap over 50 ms {"ms":100,"at":7.53,"x":2525,"moss":false,"rocks":""}
+EXIT 0
+EXIT 0

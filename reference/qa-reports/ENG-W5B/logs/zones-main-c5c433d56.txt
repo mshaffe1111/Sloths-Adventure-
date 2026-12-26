@@ -1,0 +1,5 @@
+zones.test.ts alone at main c5c433d56
+ok 1 - every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none
+# pass 1
+# fail 0
+EXIT

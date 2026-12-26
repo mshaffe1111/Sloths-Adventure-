@@ -1,0 +1,23 @@
+TAP version 13
+# Subtest: World 4 on Normal: quicker Sovereign, stronger gusts, rocks more often; the first of each kind as it was taught
+ok 1 - World 4 on Normal: quicker Sovereign, stronger gusts, rocks more often; the first of each kind as it was taught
+  ---
+  duration_ms: 13501.365481
+  type: 'test'
+  ...
+# Subtest: outside World 4 the pass changes nothing
+ok 2 - outside World 4 the pass changes nothing
+  ---
+  duration_ms: 256.410836
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14804.789526
+EXIT 0

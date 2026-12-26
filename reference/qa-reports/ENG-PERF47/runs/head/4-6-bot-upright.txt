@@ -1,0 +1,4 @@
+{"stage":"4-6","bot":"adult","setting":"normal","orient":"upright","wall":7,"end":"PB_STOP","g":5.2,"x":1157,"exitX":20100,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[30,30],"endText":"×3 300","gaps":{"n":211,"median":17,"p95":17,"max":50,"over50":0}}
+BOTSTART {"importMs":25,"ctorMs":0,"at":7548,"preMs":225,"preAt":2860} LARGEST [9605,50,3.7,752,1] FIRST5S_OVER50 []
+  SAID 2.6s x457: DotRun through petals to pick them up.Tap here when you've read it. I'll wait!
+EXIT 0

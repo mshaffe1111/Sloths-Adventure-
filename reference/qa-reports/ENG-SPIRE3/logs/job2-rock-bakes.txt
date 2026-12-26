@@ -1,0 +1,15 @@
+== base 412x915
+rock bake: canvas 2011x4320 at 5193 ms
+rock bake: canvas 2011x5040 at 12756 ms
+7202 ms: FRAME 120.2 ms zoom 0.631
+== head 412x915
+rock bake: canvas 2011x3632 at 6041 ms
+== base 915x412
+rock bake: canvas 2011x2880 at 5702 ms
+rock bake: canvas 2011x3600 at 12849 ms
+6912 ms: FRAME 99.2 ms zoom 0.565
+10079 ms: FRAME 112.2 ms zoom 0.661
+== head 915x412
+rock bake: canvas 2011x3632 at 5705 ms
+10107 ms: FRAME 111.8 ms zoom 0.661
+EXIT 0

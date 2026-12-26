@@ -1,0 +1,17 @@
+# 5-6-kid-easy-upright on df8ff2315 (vite dev, pagebot56.mjs, save: played)
+{"stage":"5-6","bot":"kid","setting":"easy","orient":"upright","wall":244,"end":"shrine","g":214.9,"x":25917,"exitX":25950,"lost":[],"hits":0,"rescues":0,"taps":9,"cardTaps":9,"pageErrors":0,"consoleErrors":0,"err":"","plats":[100,100],"endText":"STAGE CLEARED! Stage 5-6 · No Tea, Thank You Easy NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 3:22 SCORE 12,096 BEST – PETALS 56/109"}
+EXIT 0
+ok          350 -> x623    lag   273 @   2.6s  Pokey  Be rude. I'm not very good at that.
+ok         1790 -> x1870   lag    80 @   7.3s  teach  Slide down and creep under the cloth.
+ok         3737 -> x3938   lag   201 @  19.6s  Dot    I am.
+ok         4572 -> x4806   lag   234 @  24.9s  Butler Tea, sir? It is always warm.
+ok         5442 -> x5807   lag   365 @  29.7s  Dot    He pours, then he rests. Go then.
+ok         7252 -> x7353   lag   101 @  44.5s  Pokey  It smells lovely.
+ok         8242 -> x8509   lag   267 @  51.8s  Dot    Sorry! Not sorry. Sorry!
+ok        11394 -> x11535  lag   141 @  71.8s  Dot    EXCUSE ME! He's BUSY!
+ok        13999 -> x14147  lag   148 @  93.2s  Pokey  That one looks thirsty.
+ok        14059 -> x14600  lag   541 @ 101.0s  Dot    He pours wherever you are, Pokey.
+ok        23460 -> x23473  lag    13 @ 201.9s  Pokey  It has my name on it.
+ok        24490 -> x24594  lag   104 @ 207.1s  Pokey  No tea. Thank you.
+ok        24780 -> x25092  lag   312 @ 211.7s  Dot    That was the rudest thing you've ever sa
+BAR PASS

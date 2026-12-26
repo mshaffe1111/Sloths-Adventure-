@@ -1,0 +1,34 @@
+TAP version 13
+# Subtest: Dot's perch keeps off his box, centred on his middle (pokeyRect)
+ok 1 - Dot's perch keeps off his box, centred on his middle (pokeyRect)
+  ---
+  duration_ms: 0.911908
+  type: 'test'
+  ...
+# Subtest: the zone ahead of him on a vine reaches as far each side of his middle (aheadZone)
+ok 2 - the zone ahead of him on a vine reaches as far each side of his middle (aheadZone)
+  ---
+  duration_ms: 0.225135
+  type: 'test'
+  ...
+# Subtest: the ledge under his feet is the one his box stands on: a ledge ending 10 px left of his middle is under him (landingRects)
+ok 3 - the ledge under his feet is the one his box stands on: a ledge ending 10 px left of his middle is under him (landingRects)
+  ---
+  duration_ms: 0.248889
+  type: 'test'
+  ...
+# Subtest: the HUD goes see-through over him only where his box is (needsUnder)
+ok 4 - the HUD goes see-through over him only where his box is (needsUnder)
+  ---
+  duration_ms: 0.139815
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 591.5026

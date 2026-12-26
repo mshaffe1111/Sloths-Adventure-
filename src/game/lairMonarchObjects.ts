@@ -10,7 +10,12 @@
  */
 import type { Platform, TreeStructure, Vine } from './types.ts';
 import { monarchNight, sporeRgb } from './lairMonarch.ts';
-import { rand, stamp } from './lairKit.ts';
+import { fillAlong, keptGradient } from './artKit.ts';
+import { rand, stamp, unitLine } from './lairKit.ts';
+
+/** the cave's kept gradients: the strata and the ledges, laid wherever they stand; and the floor's slabs', by slab */
+const ROCK = {};
+const SLABS = {};
 
 interface Cam {
   x: number;
@@ -41,12 +46,9 @@ function drawFloor(ctx: CanvasRenderingContext2D, p: Platform, cam: Cam, time: n
   const k = monarchNight();
 
   // dark strata below the flowstone
-  const rock = ctx.createLinearGradient(0, top, 0, bottom);
-  rock.addColorStop(0, '#231a44');
-  rock.addColorStop(0.3, '#120c28');
-  rock.addColorStop(1, '#05030c');
-  ctx.fillStyle = rock;
-  ctx.fillRect(x0, top + 24, x1 - x0, bottom - top);
+  ctx.beginPath();
+  ctx.rect(x0, top + 24, x1 - x0, bottom - top);
+  fillAlong(ctx, keptGradient(ROCK, 0, () => unitLine(ctx, [[0, '#231a44'], [0.3, '#120c28'], [1, '#05030c']])), 0, top, 0, bottom);
   ctx.strokeStyle = 'rgba(150, 140, 230, 0.1)';
   ctx.lineWidth = 1.6;
   for (let y = 50; y < 230; y += 36) {
@@ -69,13 +71,14 @@ function drawFloor(ctx: CanvasRenderingContext2D, p: Platform, cam: Cam, time: n
     const bw = Math.min(x + slabW - 4, x1) - bx;
     if (bw <= 0) continue;
     const tone = rand(sd + 3);
-    const g = ctx.createLinearGradient(0, top, 0, top + slabH);
-    g.addColorStop(0, `rgb(${96 + tone * 20}, ${88 + tone * 18}, ${140 + tone * 20})`);
-    g.addColorStop(1, `rgb(${44 + tone * 10}, ${38 + tone * 10}, ${78 + tone * 12})`);
-    ctx.fillStyle = g;
+    // (the slab's own shade: made once, kept by the slab's number)
+    const g = keptGradient(SLABS, sd, () => unitLine(ctx, [
+      [0, `rgb(${96 + tone * 20}, ${88 + tone * 18}, ${140 + tone * 20})`],
+      [1, `rgb(${44 + tone * 10}, ${38 + tone * 10}, ${78 + tone * 12})`],
+    ]));
     ctx.beginPath();
     ctx.roundRect(bx, top, bw, slabH, [3, 3, 8, 8]);
-    ctx.fill();
+    fillAlong(ctx, g, 0, top, 0, top + slabH);
     // ripples where the water ran
     ctx.strokeStyle = 'rgba(220, 210, 255, 0.16)';
     ctx.lineWidth = 1.2;
@@ -121,10 +124,6 @@ function drawShelf(ctx: CanvasRenderingContext2D, p: Platform, time: number) {
   const sd = p.id * 13;
 
   // a limestone shelf, rounded and heavy, with flowstone teeth hanging from its underside
-  const g = ctx.createLinearGradient(0, top, 0, bot);
-  g.addColorStop(0, '#7d77ad');
-  g.addColorStop(1, '#2e2858');
-  ctx.fillStyle = g;
   ctx.strokeStyle = '#05030c';
   ctx.lineWidth = 2.4;
   ctx.beginPath();
@@ -141,7 +140,7 @@ function drawShelf(ctx: CanvasRenderingContext2D, p: Platform, time: number) {
   }
   ctx.lineTo(x0, bot - 8);
   ctx.closePath();
-  ctx.fill();
+  fillAlong(ctx, keptGradient(ROCK, 1, () => unitLine(ctx, [[0, '#7d77ad'], [1, '#2e2858']])), 0, top, 0, bot);
   ctx.stroke();
   // banding and a crack
   ctx.strokeStyle = 'rgba(215, 205, 255, 0.2)';
@@ -195,15 +194,11 @@ function drawHungSlab(ctx: CanvasRenderingContext2D, p: Platform, cam: Cam, time
   ctx.setLineDash([]);
   const top = p.y;
   const bot = p.y + Math.max(p.height, 22);
-  const g = ctx.createLinearGradient(0, top, 0, bot);
-  g.addColorStop(0, '#8b85bd');
-  g.addColorStop(1, '#383067');
-  ctx.fillStyle = g;
   ctx.strokeStyle = '#05030c';
   ctx.lineWidth = 2.4;
   ctx.beginPath();
   ctx.roundRect(p.x, top, p.width, bot - top, 6);
-  ctx.fill();
+  fillAlong(ctx, keptGradient(ROCK, 2, () => unitLine(ctx, [[0, '#8b85bd'], [1, '#383067']])), 0, top, 0, bot);
   ctx.stroke();
   ctx.strokeStyle = `rgba(${sporeRgb(k)}, ${0.6 + 0.3 * Math.sin(time * 2 + p.id)})`;
   ctx.lineWidth = 1.8;
@@ -242,11 +237,13 @@ function drawColumn(ctx: CanvasRenderingContext2D, t: TreeStructure, cam: Cam, t
   // stalactite and stalagmite grown together: fat at the ends, a waist in the middle
   const waist = 0.72;
   const mid = (top + bottom) / 2;
-  const g = ctx.createLinearGradient(t.x - half, 0, t.x + half, 0);
-  g.addColorStop(0, '#150e30');
-  g.addColorStop(0.45, '#6a638f');
-  g.addColorStop(1, '#1a1238');
-  ctx.fillStyle = g;
+  ctx.fillStyle = keptGradient(t, 0, () => {
+    const g = ctx.createLinearGradient(t.x - half, 0, t.x + half, 0);
+    g.addColorStop(0, '#150e30');
+    g.addColorStop(0.45, '#6a638f');
+    g.addColorStop(1, '#1a1238');
+    return g;
+  });
   ctx.strokeStyle = '#05030c';
   ctx.lineWidth = 2.6;
   ctx.beginPath();

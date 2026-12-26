@@ -7,8 +7,15 @@ Source: `tools/playtesters/profiles/` copied unchanged from t-w11-analyst@437a3a
 piecewise linear through the five points, tails carried on at the last span's slope). Times are the profile's ms / 1000.
 Run: `npx tsx tools/inspect/tierBots.ts --stage 1-1 --tiers child,middle,expert --seeds 1-40 --setting both --calibrate`.
 
+**12-25, DIRECT-59 (the held thumb, code a48a1df02 on t-eng-w6a-26's e004d8098; the lead's ruling, 12-24):** recommitted, taken once and kept as it fell. The rule that moved it: put back with the thumb still down, he stands till it is a NEW push; the hands lift and push again (`src/game/pushAgain.ts`: 0.3 s till they see it, the child 0.4 s, a tenth of a second off).
+- **29 of the 200 runs moved** (finish 27, second presses 29, put-backs 16, rescues 2, a stuck note 1), the other 171 identical. One cause, measured on the first look at the same 1-1 (12-24): every path that parted did so 0.37 s after a put-back, never anywhere else (`reference/qa-reports/DREAM-82/held-thumb/200-runs.txt`).
+- Put-backs over layouts 1 to 40: child Easy 6 -> 6, child Normal 119 -> 119, middle Easy 7 -> 7, middle Normal 23 -> 21, expert Normal 18 -> 25. No life in any run, all finish, rescues child Normal 2 -> 2, all five verdicts as they were.
+- **The expert on Normal is recorded on layouts 1 to 160** (`recordLayouts`), ruled before one of them was seen: his put-backs are few and stand near the bound, and by forties the OLD game read 0.45, 0.53, 0.38 and 0.53 a run. He has **80 in 160 runs: 0.50, exactly on the bound of 0.50, which is unchanged.** It passes with nothing to spare: the next change that costs him one put-back more fails here.
+- `top three pieces` stays judged on layouts 1 to 40, as it was made (`judgeRecord`): it compares only pieces with 5 runs on both sides, so more layouts bring in more pieces and it asks something else (on 160 the old game fails it too).
+Run: `npx tsx tools/inspect/tierBots.ts --stage 1-1 --tiers child,middle,expert --setting both --calibrate` (no `--seeds`: the record's own layouts).
+
 **The pin (enforced).** `tierBots.test.ts` runs in CLAUDE.md's checks and in CI (`.github/workflows/gates.yml`, job `rolled`). Any change to
-1-1, the engine or the bots that moves a run fails it: re-run the calibration (the command above, all tiers, both settings, variants 1-40),
+1-1, the engine or the bots that moves a run fails it: re-run the calibration (the command above, all tiers, both settings, the record's own layouts),
 check the table, and recommit `calibration-main.jsonl` in the same change.
 **11-11, INT-1-1 (C1's re-lay, A1, the help):** recommitted on the re-laid 1-1; the runs the bots were calibrated on (0.9.5's 1-1) are kept as
 `calibration-0.9.5.jsonl`. On the new layout the table no longer matches the testers' profiles, by design (no life lost in 1-1; put-backs a
@@ -31,6 +38,17 @@ run 0.05-2.05 against the testers' 1.5-3.8): the bots stand as calibrated on 0.9
 **12-14, ENG-W4 (t-eng-w4base, the merge of ENG-LIP's base b0b5e3613 and ENG-FALL 87b913b61):** recommitted, the command above on the merged code: against ENG-LIP's file 54 of 200 runs moved, against ENG-FALL's 34, 11 equal to neither (the two fixes meet on the same walk-offs); no end, life or rescue moved against either. Every verdict kept (child E, child N, middle E, middle N fail, expert N passes); finish p50 child E 293.9, child N 409.7, middle E 193.8, middle N 202.6, expert N 171.6 s; put-backs/run 0.15, 2.98, 0.2, 0.57, 0.45 (reference/qa-reports/ENG-W4/logs/calibration-merge.txt).
 
 **12-15, ENG-43A-BOTS (t-eng-43a-bots, code a2ada2ee2, the lead's 6:07 PM ruling 1):** recommitted: ONE run of 200 moved, child Normal variant 1, a label only: its "set down here 8 times" note (x 6855, t 101.4) now reads `rescued: true`, the rescue it fired (firsttimer.ts rescue(why): a loop's own note is the one a rescue flags, never an open one beside it; no note was flagged before). No finish, life, put-back, rescue or end moved. The re-run is the command above.
+
+**12-22, ENG-AIRREACH (t-eng-airreach, code b7ee0dcca, the lead's yes, 12-22):** recommitted: NINE runs of 200 moved, all Easy, the other 191 identical. One cause: the old route ran through a step's stone (a 52 to 55 px step standing across the join of two floors at one height), the refused link is one no flight makes, and the route now goes over the steps. The route differs on seven of the 80 layouts of 1-1, all Easy (1, 3, 8, 12, 18, 30, 38), and all nine runs are on them. No life, rescue, stuck note or end moved; no limit or pass line changed. Traced and flown: reference/qa-reports/ENG-AIRREACH/REPORT.md.
+- child Easy 1 (293.9 -> 291.6 s): p111 no longer runs on through step p110 to p107 at x 25,096; he hops over the steps.
+- middle Easy 1 (202.9 -> 199.7 s, put-backs 1 -> 0): the same join.
+- middle Easy 3 (finish the same, second presses only): p104 no longer runs on through step p103 to p100 at x 23,866; he hops over the steps.
+- child Easy 8 (279.4 -> 289.3 s): p116 no longer runs on through step p115 to p112 at x 25,453; he hops over the steps.
+- middle Easy 8 (180.9 -> 183.4 s): the same join.
+- child Easy 12 (294 -> 287.7 s): p110 no longer runs on through step p109 to p107 at x 25,982; he goes over p109.
+- middle Easy 12 (193.8 -> 190.5 s): the same join.
+- child Easy 38 (301.4 -> 300.8 s): p84 no longer runs on through step p83 to p80 at x 19,195; he hops over the steps.
+- middle Easy 38 (177.9 -> 181.7 s): the same join.
 
 ## Mapping: every field, its value, its source
 
@@ -197,3 +215,16 @@ The 9.4 s stand at middle v3 (x 24316, w1-log-stair-test) was not the pit rule. 
 rescued): 164e4cf8 50 stops in 30 of 40 runs (46 at an open drop); now 2 stops in 2 runs (v2 w1-root-stair-fork, v16
 w1-twin-mushroom-fork). Stills of the v16 stop: `middle-v16-stuck-sideways.jpg`, `-upright.jpg` (x 20873, 9.6 s, a mossy block in a
 144 px dip under a ledge with a mushroom, the floor mushroom ahead). The attempt-1 stills of the v3 stand are kept: `middle-v3-stuck-*.jpg`.
+
+## What a bot's count cannot see (the lead, 12-25)
+
+**A count is not done until the same thing has been looked at on the built page, by touch, upright and sideways.** A bot plays the engine; what the child sees
+is put on the screen by the page, with a clock and a queue of its own. Paid for on 12-25, with Dot's help for who keeps falling
+(reference/qa-reports/ENG-BOTS2/unseen-help/README.md): the count said 219 of 235 help lines were seen, and three levels on the page showed two faults it had
+not: "The water's rising!" stood in front of the help through three lost lives (2-8), and a card counted as unread for 21 s because Dot's clock stands
+still while he blinks (4-4). So:
+
+1. Count first, to find where. Take the worst three places of the count, not the nicest.
+2. Play those on the built page, both ways up, and write down what stood on the screen, when, and at which fall.
+3. What the page shows and the count does not is a hole in the count: put it into the count or its test, and count again.
+4. Report the two apart: "counted" and "seen on the page".

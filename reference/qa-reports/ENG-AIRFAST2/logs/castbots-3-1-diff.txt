@@ -1,0 +1,13 @@
+# castBots 3-1 --seeds 1-40 --setting both: 1234a6a7a (wt) vs head d9cf32de4 (not timed)
+rows: 1234a6a7a 360, head 360; rows differing: 0
+summary output (less its uptime line) differing: 0 lines
+kid    normal PASS 0/40; under the floor 0; time median - s 
+kid    easy   PASS 0/40; under the floor 0; time median - s 
+adult  normal PASS 0/40; under the floor 0; time median - s 
+adult  easy   PASS 0/40; under the floor 0; time median - s 
+child  normal PASS 0/40; under the floor 0; time median - s 
+child  easy   PASS 0/40; under the floor 0; time median - s 
+middle normal PASS 0/40; under the floor 0; time median - s 
+middle easy   PASS 0/40; under the floor 0; time median - s 
+expert normal PASS 0/40; under the floor 0; time median - s 
+EXIT 0

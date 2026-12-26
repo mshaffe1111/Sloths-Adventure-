@@ -1,0 +1,32 @@
+w5bshoot props at 3f5c3da0e
+upright normal 5-85
+shot 1-prop-pot-upright.png {"x":400,"y":900,"g":true} {"soft":"free"}
+shot 2-prop-cup-upright.png {"x":750,"y":900,"g":true} {"soft":"free"}
+shot 3-prop-rug-upright.png {"x":1100,"y":900,"g":true} {"soft":"free"}
+shot 4-him-on-the-pot-upright.png {"x":520,"y":850,"g":true} {"soft":"free"}
+shot 5-him-sat-on-the-rug-upright.png {"x":1243,"y":860,"g":true} {"soft":"held"}
+shot 6-props-up-the-step-upright.png {"x":2020,"y":850,"g":true} {"soft":"free"}
+sideways normal 5-85
+shot 1-prop-pot-sideways.png {"x":400,"y":900,"g":true} {"soft":"free"}
+shot 2-prop-cup-sideways.png {"x":750,"y":900,"g":true} {"soft":"free"}
+shot 3-prop-rug-sideways.png {"x":1100,"y":900,"g":true} {"soft":"free"}
+shot 4-him-on-the-pot-sideways.png {"x":520,"y":850,"g":true} {"soft":"free"}
+shot 5-him-sat-on-the-rug-sideways.png {"x":1243,"y":860,"g":true} {"soft":"held"}
+shot 6-props-up-the-step-sideways.png {"x":2020,"y":850,"g":true} {"soft":"free"}
+shots 12
+no page errors
+EXIT 0
+w5bshoot orchids at 3f5c3da0e
+upright normal 5-86
+shot 1-orchid-open-upright.png {"x":190,"y":900,"g":true} [1,1,1,1,1,1]
+shot 2-orchid-closing-upright.png {"x":456,"y":900,"g":true} [0.47,1,1,1,1,1]
+shot 3-orchid-closed-upright.png {"x":575,"y":900,"g":true} [0,1,1,1,1,1]
+shot 4-orchids-open-again-behind-him-upright.png {"x":1260,"y":900,"g":true} [1,1,1,0,1,1]
+sideways normal 5-86
+shot 1-orchid-open-sideways.png {"x":190,"y":900,"g":true} [1,1,1,1,1,1]
+shot 2-orchid-closing-sideways.png {"x":456,"y":900,"g":true} [0.47,1,1,1,1,1]
+shot 3-orchid-closed-sideways.png {"x":575,"y":900,"g":true} [0,1,1,1,1,1]
+shot 4-orchids-open-again-behind-him-sideways.png {"x":1260,"y":900,"g":true} [1,1,1,0,1,1]
+shots 8
+no page errors
+EXIT 0

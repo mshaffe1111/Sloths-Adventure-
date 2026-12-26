@@ -1,0 +1,14 @@
+5a5f7acc7
+ok 1 - child easy: every mapped number is its profile field
+ok 2 - child normal: every mapped number is its profile field
+ok 3 - middle easy: every mapped number is its profile field
+ok 4 - middle normal: every mapped number is its profile field
+ok 5 - expert normal: every mapped number is its profile field
+ok 6 - the committed calibration runs, judged again, give the committed table
+ok 7 - every tier and setting in the table has its 40 variants committed, once each
+ok 8 - the replay check (planted, R-165.317): one moved run among 200, outside the first three variants, is named, and every run is replayed
+ok 9 - every committed run (all 200) replays exactly as committed
+# tests 9
+# pass 9
+# fail 0
+EXIT 0

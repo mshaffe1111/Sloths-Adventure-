@@ -1,3 +1,4 @@
+import { dropWhenHeld, lineAhead } from '../../audio/line.ts';
 import React, { useEffect, useRef } from 'react';
 import { LEAVES_URL, warmLeaves } from '../../game/leafSprites.ts';
 import { LEAF_FRAMES } from '../../game/leafAtlasData.ts';
@@ -6,6 +7,7 @@ import { drawPaintedButterfly } from '../../game/butterflySprites.ts';
 import { drawPlantAt, plantsPainted } from '../../game/plantSprites.ts';
 import { frameAt, sharedMoments, timeline, type Cast, type ClipFrame, type Segment } from './clipPlayer.ts';
 import { MEECA_CAST, PAIR_LAUGH, POKEY_CAST } from './titleCast.ts';
+import { drawMeecaUnder, letMeecaUnderGo, wantMeecaUnder } from './meecaUnder.ts';
 
 /**
  * The living title scene (Matt, 2026-10-28: "a highly polished start screen"): one canvas, drawn at the game's own 30 frames a second.
@@ -56,6 +58,9 @@ interface World {
   /** the far strip out of focus (the depth of the scene), and the near strip turned over as a soft dark canopy over the top */
   farSoft: HTMLCanvasElement | null;
   canopy: HTMLCanvasElement | null;
+  /** its big strips were let go as a stage began (letTitleGo) and are not back yet; and when they came back (performance.now()) */
+  away?: boolean;
+  backAt?: number;
 }
 
 const DEFAULT_PAL: Palette = { light: [255, 226, 160], shade: [22, 44, 28], dark: 0.4 };
@@ -207,12 +212,21 @@ function loadWorld(n: number): World {
   const w: World = { far: null, mid: null, near: null, ready: false, pal: DEFAULT_PAL, ground: 0.78, beam: null, mist: null, farSoft: null, canopy: null };
   const parts = (['far', 'mid', 'near'] as const).filter((p) => stripUrl(n, p));
   let left = parts.length;
+  const coming: HTMLImageElement[] = [];
+  // (a level opens while they are still coming, 0.5 to 0.7 MB for a screen he has left: they stop, and the world is asked for anew when a menu shows it again. They were asked for as the map opened, and went out
+  //  seconds after his tap, a browser lets six through at a time: 2.4 s of 4-3's title card on a slow line, DIRECT-63 12-25)
+  const isIn = dropWhenHeld(() => {
+    for (const im of coming) { im.onload = im.onerror = null; if (!im.complete) im.src = ''; }
+    if (WORLD_CACHE.get(n) === w) WORLD_CACHE.delete(n);
+  });
   for (const p of parts) {
     const im = new Image();
+    coming.push(im);
     im.decoding = 'async';
     im.onload = im.onerror = () => {
       if (im.naturalWidth) w[p] = im;
-      if (--left === 0 && w.far) {
+      if (--left === 0) isIn();
+      if (left === 0 && w.far) {
         const finish = () => {
           w.pal = readPalette(w);
           if (w.near) w.ground = readGround(w.near);
@@ -220,6 +234,8 @@ function loadWorld(n: number): World {
           w.mist = makeMist(w.pal.light);
           const far = w.far!;
           w.farSoft = soften(far, far.naturalWidth, far.naturalHeight, 0.5, 5);
+          // (only the soft copy is ever drawn: the full painting, 13 MB, goes)
+          w.far = null;
           if (w.near) {
             const near = w.near;
             // the near foliage turned over and darkened: leaves hanging into the top of the picture, close and out of focus
@@ -246,6 +262,70 @@ function loadWorld(n: number): World {
 
 /** the worlds kept decoded: the one on show, the one coming next, and the first one (the title always opens on it) */
 const WORLD_CACHE = new Map<number, World>();
+/** the living paintings on screen now, and whether one is about to be (fetchTitle) */
+let shown = 0;
+let wanted = false;
+/** how long the middle and near strips take to fade in over the soft far painting when they come back (s) */
+const BACK_FADE = 0.4;
+
+/**
+ * A stage is starting: the menus' big middle and near strips are let go (32 MB a world, which used to stay decoded behind every stage). Its
+ * small soft pictures stay (about 5 MB), so a menu opens on its own painting at once, never on a blank, and its strips fade in over it.
+ */
+export function letTitleGo(): void {
+  if (shown) return;
+  wanted = false;
+  for (const w of WORLD_CACHE.values()) if (w.ready && (w.mid || w.near)) {
+    w.mid = w.near = null;
+    w.away = true;
+  }
+  // (and the pair's sheets, 31 MB of idles and up to 36 more of the moment playing as the title was left: the map and the title ask for
+  //  the idles as they open, loadCasts)
+  for (const live of [pokey, meeca]) if (live) for (const k of Object.keys(live.pics)) {
+    const pk = live.pics[k];
+    if (pk && 'close' in pk) pk.close();
+    live.pics[k] = undefined;
+  }
+  if (pairPic && 'close' in pairPic) pairPic.close();
+  pairPic = undefined;
+  letMeecaUnderGo(); // [ENG-W6MUD]
+}
+/** the worlds the title shows, in turn: it always opens on the first */
+export const TITLE_WORLDS = [1, 2, 4, 6, 3, 8, 5, 7, 9, 10];
+/**
+ * He is asked whether to leave the stage: what letTitleGo let go starts on its way back behind the question (he stays: it goes again).
+ * Resolves when the title could open whole, or after `ms`: the title waits for its pair in the dark, so the pause card stays up till then.
+ */
+export function fetchTitle(ms = 1500): Promise<void> {
+  wanted = true;
+  loadCasts();
+  loadLog();
+  const first = TITLE_WORLDS[0];
+  if (!WORLD_CACHE.has(first)) WORLD_CACHE.set(first, loadWorld(first));
+  for (const [n, w] of WORLD_CACHE) if (w.away) bringBack(n, w);
+  const w = WORLD_CACHE.get(first)!, until = performance.now() + ms;
+  const whole = () => w.ready && !!(w.mid || w.near) && logReady && !!pokey?.pics[POKEY_CAST.idle] && !!meeca?.pics[MEECA_CAST.idle];
+  return new Promise((res) => {
+    const look = () => (whole() || performance.now() > until ? res() : void window.setTimeout(look, 30));
+    look();
+  });
+}
+/** the strips let go, on their way back (loadWorld's own files, decoded before they are drawn) */
+function bringBack(n: number, w: World): void {
+  w.away = false;
+  const parts = (['mid', 'near'] as const).filter((p) => stripUrl(n, p));
+  const coming: HTMLImageElement[] = [];
+  let cut = false;
+  const isIn = dropWhenHeld(() => { cut = w.away = true; for (const im of coming) if (!im.complete) im.src = ''; });
+  void Promise.all(parts.map((p) => new Promise<HTMLImageElement | null>((res) => { coming.push(loadImage(stripUrl(n, p)!, res)); }))).then((ims) => {
+    isIn();
+    // (another stage began meanwhile: they stay away)
+    if (cut) return;
+    if (!shown && !wanted) { w.away = true; return; }
+    parts.forEach((p, i) => (w[p] = ims[i]));
+    w.backAt = performance.now();
+  });
+}
 
 function loadImage(url: string, done: (im: HTMLImageElement | null) => void): HTMLImageElement {
   const im = new Image();
@@ -277,10 +357,14 @@ interface LiveCast {
 /** a sheet held decoded: a big animation sheet drawn straight from an <img> is decoded again and again once memory is tight */
 type Pic = HTMLImageElement | ImageBitmap;
 function loadSheet(url: string, done: (pic: Pic | null) => void) {
-  loadImage(url, (im) => {
+  // (a level opens while it is still coming: the line is the level's, audio/line.ts)
+  let isIn = () => {};
+  const pic = loadImage(url, (im) => {
+    isIn();
     if (!im || typeof createImageBitmap !== 'function') return done(im);
     createImageBitmap(im).then(done, () => done(im));
   });
+  isIn = dropWhenHeld(() => { if (!pic.complete) pic.src = ''; });
 }
 let pokey: LiveCast | null = null;
 let meeca: LiveCast | null = null;
@@ -293,7 +377,7 @@ function ensure(live: LiveCast, sheet: string): boolean {
   if (have) return true;
   if (have === null) return false;
   const src = live.cast.sheets[sheet];
-  if (typeof src !== 'string') return false;
+  if (typeof src !== 'string' || (sheet !== live.cast.idle && lineAhead())) return false; // (the next level's files first, on a slow line: they stand idle meanwhile)
   live.pics[sheet] = null;
   loadSheet(src, (im) => {
     if (live.pics[sheet] === null) live.pics[sheet] = im ?? undefined;
@@ -318,7 +402,7 @@ function pairFrame(t: number): { pic: Pic; f: ClipFrame } | null {
     pairPic = undefined;
     return null;
   }
-  if (pairPic === undefined) {
+  if (pairPic === undefined && !lineAhead()) {
     pairPic = null;
     loadSheet(PAIR_LAUGH.url, (im) => {
       if (pairPic === null) pairPic = im ?? undefined;
@@ -336,6 +420,7 @@ function loadCasts() {
   if (!meeca) meeca = liveCast(MEECA_CAST, 5);
   ensure(pokey, POKEY_CAST.idle);
   ensure(meeca, MEECA_CAST.idle);
+  wantMeecaUnder(); // [ENG-W6MUD]
 }
 /** the frame to draw at time t (the idle's, while a moment's sheet is still on its way); fetches what comes next, lets go of the rest */
 function castFrame(live: LiveCast, t: number): { pic: Pic; f: ClipFrame } | null {
@@ -470,9 +555,10 @@ export const TitleScene = React.forwardRef<
       if (!s) {
         s = loadWorld(n);
         cache.set(n, s);
-      }
+      } else if (s.away) bringBack(n, s);
       return s;
     };
+    shown++;
     get(list[0]);
 
     // the life of the scene: fireflies, leaves, butterflies (positions are shares of the screen)
@@ -549,10 +635,11 @@ export const TitleScene = React.forwardRef<
       // which world is showing, how far into its turn, and the one before it while it fades out
       const idx = list.length > 1 ? Math.floor(arr / hold) % list.length : 0;
       const into = list.length > 1 ? arr - Math.floor(arr / hold) * hold : arr;
-      const cur = get(list[idx]);
+      // (while the next level's files are on their way this world stays, audio/line.ts: the next one's strips are 0.8 MB)
+      const cur = cache.has(list[idx]) || !lineAhead() ? get(list[idx]) : first;
       const nextN = list[(idx + 1) % list.length];
       if (list.length > 1) {
-        get(nextN);
+        if (!lineAhead()) get(nextN);
         for (const k of [...cache.keys()]) if (k !== list[0] && k !== list[idx] && k !== nextN && k !== list[(idx - 1 + list.length) % list.length]) cache.delete(k);
       }
       const prevW = list.length > 1 && arr > hold && into < FADE ? cache.get(list[(idx - 1 + list.length) % list.length]) : undefined;
@@ -600,7 +687,7 @@ export const TitleScene = React.forwardRef<
       };
       const light = reduced || backdrop ? Math.min(1, arr / 0.6) : ease(arr / 1.3);
 
-      if (light < 1 || !showing.far) {
+      if (light < 1 || !showing.farSoft) {
         c.fillStyle = '#0b1a13';
         c.fillRect(0, 0, w, h);
       }
@@ -635,8 +722,7 @@ export const TitleScene = React.forwardRef<
         c.translate(w / 2, h * 0.42);
         c.scale(kb, kb);
         c.translate(-w / 2, -h * 0.42);
-        const far = s.farSoft ?? s.far;
-        if (far && s.far) strip(far, s.far.naturalWidth, s.far.naturalHeight, reduced ? 0.8 : 2.4, -h * 0.02, h * 1.05);
+        if (s.farSoft) strip(s.farSoft, s.farSoft.width, s.farSoft.height, reduced ? 0.8 : 2.4, -h * 0.02, h * 1.05);
         c.restore();
         // middle
         c.save();
@@ -645,6 +731,9 @@ export const TitleScene = React.forwardRef<
         c.translate(w / 2, h * 0.42);
         c.scale(kb2, kb2);
         c.translate(-w / 2, -h * 0.42);
+        // (strips that were let go for a stage come back over the soft far painting)
+        const back = s.backAt === undefined ? 1 : Math.min(1, (now - s.backAt) / 1000 / BACK_FADE);
+        c.globalAlpha = alpha * light * back;
         if (s.mid) strip(s.mid, s.mid.naturalWidth, s.mid.naturalHeight, reduced ? 2 : 6, -h * 0.02, h * 1.04, reduced ? 0 : Math.sin(t * 0.35) * 0.005);
         c.restore();
         // light from the canopy (brighter as the title reveals itself)
@@ -683,6 +772,7 @@ export const TitleScene = React.forwardRef<
           camera(1);
           const nh = portrait ? Math.min(h * 0.5, w * 1.15) : h * 0.86;
           const nTop = groundY - s.ground * nh;
+          c.globalAlpha = alpha * light * back;
           strip(s.near, s.near.naturalWidth, s.near.naturalHeight, 0, nTop, nh, reduced ? 0 : Math.sin(t * 0.6 + 1) * 0.008);
           // under the strip, the floor of the forest in its shade
           const below = nTop + nh - 1;
@@ -761,6 +851,7 @@ export const TitleScene = React.forwardRef<
           const lc = lightCv.getContext('2d')!;
           lc.globalCompositeOperation = 'source-over';
           lc.clearRect(0, 0, lightCv.width, lightCv.height);
+          drawMeecaUnder(lc, f); // [ENG-W6MUD]
           lc.drawImage(pic, f.x, f.y, f.w, f.h, 0, 0, f.w, f.h);
           lc.globalCompositeOperation = 'source-atop';
           const gr = lc.createLinearGradient(0, fy - POKEY_CAST.height, 0, fy);
@@ -924,6 +1015,7 @@ export const TitleScene = React.forwardRef<
     raf = requestAnimationFrame(draw);
     return () => {
       cancelAnimationFrame(raf);
+      shown--;
       // keep only the first world, so coming back to the title is instant and the next visit starts from it
       for (const k of [...cache.keys()]) if (k !== list[0]) cache.delete(k);
     };

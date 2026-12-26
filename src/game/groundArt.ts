@@ -107,6 +107,16 @@ function fillCap(c: C, look: Look, world: number, kind: Kind, x0: number, x1: nu
   c.fillRect(x0, y - CAP_TOP, x1 - x0, CAP_H);
 }
 
+/** the pictures a stretch of this kind is filled from, made (each paints a whole tile the first time: up to 140 ms) and drawn once, a pixel */
+export function warmTreat(ctx: C, look: Look, world: number, kind: Kind) {
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  fillCap(ctx, look, world, kind, 0, 1, 0);
+  ctx.fillStyle = kind === 'layered' ? getSoil(ctx, look, world).soil : groundFace(ctx, look, world, kind);
+  ctx.fillRect(0, 0, 1, 1);
+  ctx.restore();
+}
+
 /** where stretch i is drawn solid: from its start (or half a fade after it) to half a fade past its end, under the next one's fade-in */
 function span(p: Platform, gp: GroundPlan, i: number): [number, number] {
   const regs = gp.regions;

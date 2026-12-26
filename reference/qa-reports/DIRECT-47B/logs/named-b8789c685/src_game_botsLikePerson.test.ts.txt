@@ -1,0 +1,71 @@
+TAP version 13
+# Subtest: the adult (Normal): set down in a walled zone, he turns back to its climb 1,800 px behind him, never the one past the wall
+ok 1 - the adult (Normal): set down in a walled zone, he turns back to its climb 1,800 px behind him, never the one past the wall
+  ---
+  duration_ms: 982.782705
+  type: 'test'
+  ...
+# Subtest: the kid (Easy): set down in a walled zone, he turns back to its climb 1,800 px behind him, never the one past the wall
+ok 2 - the kid (Easy): set down in a walled zone, he turns back to its climb 1,800 px behind him, never the one past the wall
+  ---
+  duration_ms: 612.193285
+  type: 'test'
+  ...
+# Subtest: the adult (Normal): a long vine caught in the air: he climbs it and steps on onto the top floor, never back off it
+ok 3 - the adult (Normal): a long vine caught in the air: he climbs it and steps on onto the top floor, never back off it
+  ---
+  duration_ms: 267.619182
+  type: 'test'
+  ...
+# Subtest: the kid (Easy): a long vine caught in the air: he climbs it and steps on onto the top floor, never back off it
+ok 4 - the kid (Easy): a long vine caught in the air: he climbs it and steps on onto the top floor, never back off it
+  ---
+  duration_ms: 197.89033
+  type: 'test'
+  ...
+# Subtest: the adult (Normal): on a crumble he never stands a beat
+ok 5 - the adult (Normal): on a crumble he never stands a beat
+  ---
+  duration_ms: 417.380399
+  type: 'test'
+  ...
+# Subtest: the kid (Easy): on a crumble he never stands a beat
+ok 6 - the kid (Easy): on a crumble he never stands a beat
+  ---
+  duration_ms: 387.394531
+  type: 'test'
+  ...
+# Subtest: a horn lookout's veils spread as 4-8's floor V: every bot waits at a veil's far side and crosses, no rescue
+ok 7 - a horn lookout's veils spread as 4-8's floor V: every bot waits at a veil's far side and crosses, no rescue
+  ---
+  duration_ms: 1397.650894
+  type: 'test'
+  ...
+# Subtest: the adult (Normal): told of the leaf, he hops 4-9's crumbling stepping stones and never floats past one
+ok 8 - the adult (Normal): told of the leaf, he hops 4-9's crumbling stepping stones and never floats past one
+  ---
+  duration_ms: 439.704125
+  type: 'test'
+  ...
+# Subtest: the kid (Easy): told of the leaf, he hops 4-9's crumbling stepping stones and never floats past one
+ok 9 - the kid (Easy): told of the leaf, he hops 4-9's crumbling stepping stones and never floats past one
+  ---
+  duration_ms: 345.346837
+  type: 'test'
+  ...
+# Subtest: 4-7's last moss run, its dip before the lip: the kid and the adult on Easy ride it, never "fell back down", no rescue
+ok 10 - 4-7's last moss run, its dip before the lip: the kid and the adult on Easy ride it, never "fell back down", no rescue
+  ---
+  duration_ms: 267.907361
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6687.601999
+EXIT 0

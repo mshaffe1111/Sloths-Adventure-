@@ -1,0 +1,35 @@
+TAP version 13
+# Subtest: normal: off the lip on the leaf, the spray lifts him onto the high ledge; with no spray (planted) he comes down in the basin
+ok 1 - normal: off the lip on the leaf, the spray lifts him onto the high ledge; with no spray (planted) he comes down in the basin
+  ---
+  duration_ms: 54.268544
+  type: 'test'
+  ...
+# Subtest: normal: the level check reaches the ledge by the spray only; the real-engine search strands him nowhere
+ok 2 - normal: the level check reaches the ledge by the spray only; the real-engine search strands him nowhere
+  ---
+  duration_ms: 115.997338
+  type: 'test'
+  ...
+# Subtest: easy: off the lip on the leaf, the spray lifts him onto the high ledge; with no spray (planted) he comes down in the basin
+ok 3 - easy: off the lip on the leaf, the spray lifts him onto the high ledge; with no spray (planted) he comes down in the basin
+  ---
+  duration_ms: 13.166397
+  type: 'test'
+  ...
+# Subtest: easy: the level check reaches the ledge by the spray only; the real-engine search strands him nowhere
+ok 4 - easy: the level check reaches the ledge by the spray only; the real-engine search strands him nowhere
+  ---
+  duration_ms: 54.243986
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1366.570679
+EXIT 0

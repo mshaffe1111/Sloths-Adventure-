@@ -1,0 +1,15 @@
+# 5-1-kid-easy-sideways on e04a702a7 (vite dev, pagebot51.mjs, fresh save)
+{"stage":"5-1","bot":"kid","setting":"easy","orient":"sideways","wall":342,"end":"shrine","g":147.7,"x":32452,"exitX":32488,"lost":[],"hits":0,"rescues":0,"taps":35,"cardTaps":10,"pageErrors":0,"consoleErrors":0,"err":"","plats":[148,148],"endText":"STAGE CLEARED! Stage 5-1 · Don't Sit Easy NEW MEDALS Not a scratch! TIME 2:27 SCORE 30,650 BEST New! PETALS 80/121 FOES 0 HITS 0 Meeca's trail: A Carving Cut in"}
+EXIT 0
+ok          360 -> x597    lag   237 @   2.9s  Dot    Bark is safe. Soft isn't. That's the rul  again x2304
+ok         3210 -> x3396   lag   186 @  15.9s  Pokey  Don't sit. All right, Meeca.
+ok         4490 -> x4694   lag   204 @  20.9s  Dot    They close when we get near. Rude.  again x6627
+ok        21290 -> x21344  lag    54 @  95.0s  Dot    Another one. They've been talking.
+ok        24594 -> x24643  lag    49 @ 112.2s  Pokey  Is something following us?
+ok        26138 -> x26180  lag    42 @ 119.6s  Dot    Just the evening. Keep walking.
+ok        31158 -> x31245  lag    87 @ 141.5s  Pokey  It's set for two.
+ok        32158 -> x32296  lag   138 @ 146.3s  Dot    We're not staying.
+ok    by   9500 -> x9186   lag  -314 @  40.9s  lesson A sparkle on bare bark. Stand by it a mo
+ok    by  16410 -> x15911  lag  -499 @  73.3s  lesson A bouncy bloom! Land on it to cross.
+ok    by  19046 -> x18763  lag  -283 @  84.5s  lesson How polite. Flick up and hop over it.
+BAR PASS

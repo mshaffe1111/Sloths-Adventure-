@@ -1,0 +1,40 @@
+import '../../src/game/headlessDom.ts';
+import { RealPlay, withFixtureConfig } from '../../src/game/realPlay.ts';
+import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
+import { threadFixtureLevel } from '../../src/game/threadFixtureStage.ts';
+import { setDifficulty } from '../../src/game/difficulty.ts';
+import { SPIRE_MOVES_TOY as ID, spireMovesLayout } from '../../src/game/direct/spireMovesHarness.ts';
+import { TouchGestures } from '../../src/game/touchGestures.ts';
+setDifficulty('normal');
+DIRECT_LEVELS[ID] = { id: ID, layouts: [{ normal: spireMovesLayout('normal'), easy: spireMovesLayout('easy') }] };
+/** mode: 'same' = the thumb that ran him left pushes up; 'fresh' = he stands under the climb, a new thumb; 'two' = the left thumb keeps running him left, the right thumb flicks up and holds
+ *  'late' = straight up, then at the top the thumb drags left by `a` degrees off vertical */
+function run(mode: string, a: number, quick: number, side = -1) {
+  return withFixtureConfig(threadFixtureLevel(ID), () => {
+    const r: any = new RealPlay(ID, 1); const inp: any = r.useRealInput();
+    const g = new TouchGestures({ move: (d: any) => inp.triggerTouchMove(d), duck: (o: any) => inp.triggerTouchDuck(o), jumpPress: (l: any, s: any) => inp.triggerTouchUp(l ?? 0, undefined, s ?? 0), jumpRelease: () => inp.releaseTouchUp(), punch: (h: any) => inp.triggerTouchPunch(h), punchCancel: () => inp.triggerTouchPunchCancel?.(), kick: (d: any) => inp.triggerTouchKick(d ?? 0), mega: () => inp.triggerTouchMega(), climb: (d: any) => inp.triggerTouchClimb(d), feedback: () => {} } as any, () => 844,
+      { air: () => inp.airJumpReady, megaReady: () => inp.megaReady, refined: () => true, assist: () => false, steerHand: () => 'left', kickNear: () => inp.kickNear, onVine: () => inp.onVine, onSwing: () => inp.onSwing, onRope: () => inp.onRope, onNet: () => inp.onNet, inCover: () => inp.inCover } as any);
+    r.stand(mode === 'fresh' || mode === 'late' ? 4146 : 4330, 690); for (let i = 0; i < 12; i++) r.frame({});
+    let now = 5000; const p = r.p; let x = 200, y = 260, up = 0, id = 1, phase = 'walk', px = 0, py = 0, x0 = 0, y0 = 0, left0 = '', climbed = false, topped = false; const log: string[] = [];
+    const rad = (a * Math.PI) / 180;
+    if (mode === 'fresh' || mode === 'late') { g.down(1, x, y, now); phase = 'push'; x0 = x; y0 = y; }
+    else g.down(1, x, y, now);
+    for (let f = 0; f < 150; f++) {
+      if (phase === 'walk') { x = Math.max(150, x - 12); g.move(1, x, y, now + 16); if (p.x < 4175) { phase = 'push'; if (mode === 'two') { id = 2; x0 = 600; y0 = 260; g.down(2, x0, y0, now + 20); } else { x0 = x; y0 = y; } } }
+      else if (phase === 'push') { // the push: 70 px long, over `quick` frames
+        up = Math.min(1, up + 1 / quick); const th = mode === 'late' ? 0 : rad;
+        px = x0 + side * 70 * up * Math.sin(th); py = y0 - 70 * up * Math.cos(th); g.move(id, px, py, now + 16);
+        if (mode === 'late' && climbed && p.y < 520) { phase = 'drag'; x0 = px; y0 = py; up = 0; }
+      } else if (phase === 'drag') { up = Math.min(1, up + 1 / quick); g.move(id, x0 + side * a * up, y0, now + 16); }
+      g.tick(now + 30); now += 33;
+      const wasC = p.climbing; r.frameReal ? 0 : 0; r.safe = r.safe; (r.e as any).update(1 / 30);
+      if (p.climbing) climbed = true;
+      if (wasC && !p.climbing && !topped) { topped = true; left0 = `off at y ${Math.round(p.y)} vx ${Math.round(p.vx)}`; if (p.y < 460) { const s = inp.state; left0 += ` held ${s.left ? 'L' : s.right ? 'R' : '-'}`; } }
+      if (topped && p.grounded && Math.abs(p.vy) < 1 && f > 5) { return `${left0} -> lands y ${Math.round(p.y)}`; }
+    }
+    return `${left0 || (climbed ? 'still climbing' : 'never climbed')} (end ${Math.round(p.x)},${Math.round(p.y)})`;
+  });
+}
+for (const q of [2, 6]) console.log('straight up, then near the top the thumb slides LEFT by N px,', q === 2 ? 'quick (2 frames)' : 'slow (6 frames)', [0, 8, 12, 15, 16, 17, 20, 30, 39, 40, 41, 50, 70].map((a) => `\n   ${a} px: ${run('late', a, q)}`).join(''));
+for (const q of [2, 6]) console.log('the same slide RIGHT', q, [16, 17, 41, 70].map((a) => `\n   ${a} px: ${run('late', a, q, 1)}`).join(''));
+console.log('two thumbs, the left one still held left, the right one flicks straight up and stays:', run('two', 0, 2));

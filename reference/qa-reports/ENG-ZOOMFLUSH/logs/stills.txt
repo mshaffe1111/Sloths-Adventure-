@@ -1,0 +1,22 @@
+stills 4:52 PM ET, base 590cd46b7 vs head 147af56ec
+still ../stills/look-915x412-5.0-base.png: game +5.0 s held at 5.433 zoom 0.7346 he at 35200,780
+still ../stills/look-915x412-5.0-head.png: game +5.0 s held at 5.067 zoom 0.7346 he at 35200,780
+/home/user/Sloths-Adventure-/reference/qa-reports/ENG-ZOOMFLUSH/tools/pair.py:5: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  d=ImageChops.difference(a,b); box=d.getbbox(); n=sum(1 for p in d.getdata() if p!=(0,0,0))
+../stills/pair-look-915x412-5.0.png: 1075634 of 1507920 pixels differ, box (0, 0, 1830, 824)
+still ../stills/look-915x412-10.4-base.png: game +10.4 s held at 10.467 zoom 0.7630 he at 35200,780
+still ../stills/look-915x412-10.4-head.png: game +10.4 s held at 10.500 zoom 0.7630 he at 35200,780
+/home/user/Sloths-Adventure-/reference/qa-reports/ENG-ZOOMFLUSH/tools/pair.py:5: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  d=ImageChops.difference(a,b); box=d.getbbox(); n=sum(1 for p in d.getdata() if p!=(0,0,0))
+../stills/pair-look-915x412-10.4.png: 1051078 of 1507920 pixels differ, box (0, 0, 1830, 824)
+still ../stills/look-412x915-5.0-base.png: game +5.0 s held at 5.467 zoom 0.9015 he at 35200,780
+still ../stills/look-412x915-5.0-head.png: game +5.0 s held at 5.067 zoom 0.9015 he at 35200,780
+/home/user/Sloths-Adventure-/reference/qa-reports/ENG-ZOOMFLUSH/tools/pair.py:5: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  d=ImageChops.difference(a,b); box=d.getbbox(); n=sum(1 for p in d.getdata() if p!=(0,0,0))
+../stills/pair-look-412x915-5.0.png: 613104 of 1507920 pixels differ, box (0, 0, 824, 1830)
+still ../stills/look-412x915-10.4-base.png: game +10.4 s held at 11.233 zoom 0.9364 he at 35200,780
+still ../stills/look-412x915-10.4-head.png: game +10.4 s held at 10.533 zoom 0.9364 he at 35200,780
+/home/user/Sloths-Adventure-/reference/qa-reports/ENG-ZOOMFLUSH/tools/pair.py:5: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  d=ImageChops.difference(a,b); box=d.getbbox(); n=sum(1 for p in d.getdata() if p!=(0,0,0))
+../stills/pair-look-412x915-10.4.png: 1157224 of 1507920 pixels differ, box (0, 0, 824, 1830)
+EXIT 0

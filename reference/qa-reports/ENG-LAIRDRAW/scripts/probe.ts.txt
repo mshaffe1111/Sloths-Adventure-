@@ -1,0 +1,18 @@
+// where a tier bot stands in a boss fight and what it does to the boss (reads only)
+const R = '/home/user/perfwt/base/';
+const { runTier, BOTS } = await import(R + 'tools/inspect/tierBots.ts');
+const [stage, seeds] = [process.argv[2], Number(process.argv[3] ?? 2)];
+for (const [tier, setting] of [['child','easy'],['child','normal'],['middle','easy'],['middle','normal'],['expert','normal']] as const) {
+  if (!BOTS[tier][setting]) continue;
+  for (let s = 1; s <= seeds; s++) {
+    let n = 0, hp0 = 0, hpMin = 1e9, maxHp = 0, atFence = 0, x0 = 0, xMax = -1e9, t = 0, strikes = 0, openF = 0, hpP = 0, hits = 0, phase = 1, lastHp = -1, arena: any = null, defeated = false, wasAtk = false, left = 0;
+    const r = runTier(tier, setting, s, stage, { onFrame: (sim: any) => {
+      const e = sim.e ?? sim.engine ?? sim; const b = e.boss, p = e.player; if (!b || !p) return;
+      arena = e.currentStage.arena; n++; t = e.gameTime; maxHp = b.maxHp; hpMin = Math.min(hpMin, b.hp); phase = Math.max(phase, b.phase);
+      if (lastHp >= 0 && p.hp < lastHp) hits += lastHp - p.hp; lastHp = p.hp; if (b.defeated) defeated = true;
+      xMax = Math.max(xMax, p.x); if (p.x > arena.right - 60) atFence++;
+      const atk = !!(p.isAttacking || p.punchTimer > 0 || p.attackTimer > 0); if (atk && !wasAtk) strikes++; wasAtk = atk;
+    } });
+    console.log(JSON.stringify({ stage, tier, setting, seed: s, end: r.end, t: Math.round(t), lives: r.lives, rescues: r.rescues, bossHp: `${hpMin}/${maxHp}`, bossDown: defeated, phase, hitsTaken: hits, strikes, fencePct: Math.round(100 * atFence / Math.max(1, n)), xMax: Math.round(xMax), arenaRight: arena?.right, stuck: r.stuck.slice(0, 2).map((q: any) => `${q.x}@${q.t}:${q.what}`) }));
+  }
+}

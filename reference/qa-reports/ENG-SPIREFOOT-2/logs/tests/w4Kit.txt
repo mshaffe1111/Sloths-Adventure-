@@ -1,0 +1,35 @@
+TAP version 13
+# Subtest: the chimes hang still between gusts, ring toward the coming gust while it warns, and lean with it while it blows
+ok 1 - the chimes hang still between gusts, ring toward the coming gust while it warns, and lean with it while it blows
+  ---
+  duration_ms: 1.337289
+  type: 'test'
+  ...
+# Subtest: standing still under a knot sends Dot up; she flies, picks it, and it comes free
+ok 2 - standing still under a knot sends Dot up; she flies, picks it, and it comes free
+  ---
+  duration_ms: 0.415381
+  type: 'test'
+  ...
+# Subtest: passing under a knot without stopping does not send her
+ok 3 - passing under a knot without stopping does not send her
+  ---
+  duration_ms: 0.178721
+  type: 'test'
+  ...
+# Subtest: under the knot means inside its spot, on its ground
+ok 4 - under the knot means inside its spot, on its ground
+  ---
+  duration_ms: 0.135022
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 560.931663
+EXIT 0

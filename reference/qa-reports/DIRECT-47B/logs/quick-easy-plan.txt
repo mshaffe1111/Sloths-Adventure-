@@ -1,0 +1,2 @@
+easy: SHRINE at 164.5 s; lives 0 -> undefined; hits 0
+  spawn@0.0  mossSay@5.5  lipA@18.3  lipB@21.6  lipC@27.0  roadsSay@33.9  fork@37.2  panel@45.9  fork2@49.8  rockSay@54.0  warmSay@58.9  half@66.0  sprayLip@72.0  lipD@82.2  chainLip@96.7  fork3@123.5  longLip@125.3  pipeLip@127.2  lipE@138.8  lipF@155.1

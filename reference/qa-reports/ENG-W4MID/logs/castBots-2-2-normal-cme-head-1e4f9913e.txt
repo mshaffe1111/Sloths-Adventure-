@@ -1,0 +1,5 @@
+castBots 2-2, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+child  normal PASS 40/40; under the floor 0; time median 365.6 s (min 328.9); hits 0 lives 102 (water 102); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 40/40; under the floor 0; time median 208.5 s (min 193); hits 0 lives 70 (water 70); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 40/40; under the floor 0; time median 180.2 s (min 172.5); hits 0 lives 41 (water 41); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+EXIT 0

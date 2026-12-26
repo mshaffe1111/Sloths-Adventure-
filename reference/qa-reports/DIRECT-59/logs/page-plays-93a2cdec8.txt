@@ -1,0 +1,7 @@
+5-9 normal layout 0 (seed 1) up: DOOR REACHED frame 4314/4314, 143.8 game s, hearts lost 0, lives lost 0, max drift 0 px
+5-9 normal layout 0 (seed 1) side: DOOR REACHED frame 6201/6201, 206.7 game s, hearts lost 0, lives lost 0, max drift 0 px
+5-9 easy layout 0 (seed 1) up: DOOR REACHED frame 5128/5128, 170.9 game s, hearts lost 0, lives lost 0, max drift 0 px
+5-9 normal layout 0 (seed 1) side: DOOR REACHED frame 4314/4314, 143.8 game s, hearts lost 0, lives lost 0, max drift 0 px
+played 2 of 2 asked (scenario x orientation)
+
+PASS (121 s; raw results in /tmp/drawcheck-JMRPna)

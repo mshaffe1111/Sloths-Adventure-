@@ -1,0 +1,16 @@
+diff --git a/src/game/realPlay.test.ts b/src/game/realPlay.test.ts
+index b5b6daa9d..faa2870f1 100644
+--- a/src/game/realPlay.test.ts
++++ b/src/game/realPlay.test.ts
+@@ -170,8 +170,9 @@ test('the engine stops him at the shrine, so nothing in a hand-built stage lies
+     if (DIRECT_LEVELS[id] && directSeen.has(id)) continue;
+     if (DIRECT_LEVELS[id]) directSeen.add(id);
+     for (const [s, st] of builds(id, plan)) {
+-      if (st.config.objectiveType === 'ascent' || !(st.exitTotemX > 0)) continue;
+-      const past = st.collectibles.filter((c) => c.type !== 'exit_totem' && c.x > st.exitTotemX + PAST_SHRINE);
++      if (st.config.objectiveType === 'ascent' || st.config.travel === 'up' || !(st.exitTotemX > 0)) continue;
++      // (beyond is the way he travels at the end, as the level check and the engine's wall have it: a level that comes home ends at its left)
++      const ahead = st.config.travel === 'left' ? -1 : 1, past = st.collectibles.filter((c) => c.type !== 'exit_totem' && (c.x - st.exitTotemX) * ahead > PAST_SHRINE);
+       assert.equal(past.length, 0, `${id} ${s}: ${past.map((c) => `${c.type} at ${Math.round(c.x)}`).join(', ')} past the shrine at ${Math.round(st.exitTotemX)}`);
+     }
+   }

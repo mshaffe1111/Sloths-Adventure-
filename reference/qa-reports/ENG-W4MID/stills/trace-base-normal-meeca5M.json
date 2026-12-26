@@ -1,0 +1,34 @@
+[
+ {
+  "shot": "meeca5M",
+  "label": "base",
+  "setting": "normal",
+  "shape": "upright",
+  "file": "meeca5M-base-normal-upright.png",
+  "x": 370,
+  "y": 580,
+  "place": null,
+  "counts": null,
+  "cam": [
+   65.19994217132198,
+   34.14558588204602
+  ],
+  "zoom": 0.9363636363636364
+ },
+ {
+  "shot": "meeca5M",
+  "label": "base",
+  "setting": "normal",
+  "shape": "sideways",
+  "file": "meeca5M-base-normal-sideways.png",
+  "x": 370,
+  "y": 580,
+  "place": null,
+  "counts": null,
+  "cam": [
+   0,
+   175.5999999999999
+  ],
+  "zoom": 0.762962962962963
+ }
+]

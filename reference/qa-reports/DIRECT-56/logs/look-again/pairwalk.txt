@@ -1,0 +1,9 @@
+(game code 0e9ee0738)
+a 5-6 upright {"frames":2758,"W":27468,"H":1330,"tall":false,"canvas":[780,1688]}
+b 4-3 upright {"frames":2106,"W":21000,"H":2000,"tall":false,"canvas":[780,1688]}
+upright a 5-6 x1: middle 11.8 p95 16.6 worst 87.1 ms (2758 frames, every one drawn at 780x1688@q0) | over 33.4: 7 | over 50: 5 | over 85: 1 at x6254,y1150 87.1 | to a: 1.000x middle, 1.000x p95
+upright b 4-3 x1: middle 16.2 p95 28.8 worst 119 ms (2106 frames, every one drawn at 780x1688@q0) | over 33.4: 14 | over 50: 5 | over 85: 1 at x780,y1500 119 | to a: 1.373x middle, 1.735x p95
+a 5-6 sideways {"frames":2758,"W":27468,"H":1330,"tall":false,"canvas":[1688,780]}
+b 4-3 sideways {"frames":2106,"W":21000,"H":2000,"tall":false,"canvas":[1688,780]}
+sideways a 5-6 x1: middle 15.6 p95 21.6 worst 93.4 ms (2758 frames, every one drawn at 1688x780@q0) | over 33.4: 7 | over 50: 4 | over 85: 1 at x5370,y945 93.4 | to a: 1.000x middle, 1.000x p95
+sideways b 4-3 x1: middle 21.5 p95 29.2 worst 101.5 ms (2106 frames, every one drawn at 1688x780@q0) | over 33.4: 32 | over 50: 2 | over 85: 1 at x1720,y1500 101.5 | to a: 1.378x middle, 1.352x p95

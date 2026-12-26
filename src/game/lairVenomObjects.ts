@@ -9,8 +9,14 @@
  * Nothing here changes a box: every shape sits on the platform's own rectangle (top edge = p.y), so what you see is what you land on.
  */
 import { glowPic } from './glow.ts';
+import { fillAlong, fillAt, keptGradient } from './artKit.ts';
+import { breath, unitLine } from './lairKit.ts';
 import type { Platform, TreeStructure, Vine } from './types.ts';
 import { drawLairRope, drawLairRopeLine } from './ropeArt.ts';
+
+/** the hollow's kept gradients: the soil, the cradles, the bounce cap and the trunks' feet, laid wherever they stand; the pod's by its glow */
+const WOOD = {};
+const POD = {};
 
 interface Cam {
   x: number;
@@ -78,13 +84,9 @@ function drawRootBed(ctx: CanvasRenderingContext2D, p: Platform, cam: Cam, time:
   const bottom = cam.y + cam.viewportHeight + 60;
 
   // the soil: warm peat under the lip, going to black
-  const g = ctx.createLinearGradient(0, top, 0, Math.max(bottom, top + 200));
-  g.addColorStop(0, '#3b2c14');
-  g.addColorStop(0.18, '#241a0c');
-  g.addColorStop(0.6, '#0f0b06');
-  g.addColorStop(1, '#040502');
-  ctx.fillStyle = g;
-  ctx.fillRect(x0, top + 6, x1 - x0, bottom - top);
+  ctx.beginPath();
+  ctx.rect(x0, top + 6, x1 - x0, bottom - top);
+  fillAlong(ctx, keptGradient(WOOD, 0, () => unitLine(ctx, [[0, '#3b2c14'], [0.18, '#241a0c'], [0.6, '#0f0b06'], [1, '#040502']])), 0, top, 0, Math.max(bottom, top + 200));
 
   // a tangle of roots through the soil, a pattern fixed to the world so it does not slide when the camera moves
   const cell = 120;
@@ -137,11 +139,13 @@ function drawRootBed(ctx: CanvasRenderingContext2D, p: Platform, cam: Cam, time:
 
   // the lip: thick moss, scalloped underneath, bright at its edge
   const lipH = 17;
-  const lg = ctx.createLinearGradient(0, top - 2, 0, top + lipH + 8);
-  lg.addColorStop(0, '#6f9c20');
-  lg.addColorStop(0.4, '#40631a');
-  lg.addColorStop(1, '#22360e');
-  ctx.fillStyle = lg;
+  ctx.fillStyle = keptGradient(p, 0, () => {
+    const lg = ctx.createLinearGradient(0, top - 2, 0, top + lipH + 8);
+    lg.addColorStop(0, '#6f9c20');
+    lg.addColorStop(0.4, '#40631a');
+    lg.addColorStop(1, '#22360e');
+    return lg;
+  });
   ctx.beginPath();
   ctx.moveTo(x0, top - 2);
   ctx.lineTo(x1, top - 2);
@@ -201,12 +205,7 @@ function drawCradle(ctx: CanvasRenderingContext2D, p: Platform, cam: Cam, time: 
   }
   ctx.quadraticCurveTo(p.x - 8, p.y + 14, p.x, p.y + 2);
   ctx.closePath();
-  const g = ctx.createLinearGradient(0, p.y, 0, p.y + p.height + 20);
-  g.addColorStop(0, '#5a8a1a');
-  g.addColorStop(0.28, '#4b3818');
-  g.addColorStop(1, '#17100a');
-  ctx.fillStyle = g;
-  ctx.fill();
+  fillAlong(ctx, keptGradient(WOOD, 1, () => unitLine(ctx, [[0, '#5a8a1a'], [0.28, '#4b3818'], [1, '#17100a']])), 0, p.y, 0, p.y + p.height + 20);
   ctx.strokeStyle = '#080a04';
   ctx.lineWidth = 3;
   ctx.stroke();
@@ -276,18 +275,14 @@ function drawBounceCap(ctx: CanvasRenderingContext2D, p: Platform, cam: Cam, tim
   const sw = 12;
 
   // the stalk, pale and ridged, widening to the ground
-  const sg = ctx.createLinearGradient(cx - sw * 2, 0, cx + sw * 2, 0);
-  sg.addColorStop(0, '#6f8a45');
-  sg.addColorStop(0.45, '#eaf5c8');
-  sg.addColorStop(1, '#8aa35a');
+  const sg = keptGradient(WOOD, 2, () => unitLine(ctx, [[0, '#6f8a45'], [0.45, '#eaf5c8'], [1, '#8aa35a']]));
   ctx.beginPath();
   ctx.moveTo(cx - sw * 0.8, p.y + 16);
   ctx.quadraticCurveTo(cx - sw * 0.6, (p.y + botY) / 2, cx - sw * 2.1, botY);
   ctx.lineTo(cx + sw * 2.1, botY);
   ctx.quadraticCurveTo(cx + sw * 0.6, (p.y + botY) / 2, cx + sw * 0.8, p.y + 16);
   ctx.closePath();
-  ctx.fillStyle = sg;
-  ctx.fill();
+  fillAlong(ctx, sg, cx - sw * 2, 0, cx + sw * 2, 0);
   ctx.strokeStyle = '#0c1606';
   ctx.lineWidth = 3;
   ctx.stroke();
@@ -326,11 +321,14 @@ function drawBounceCap(ctx: CanvasRenderingContext2D, p: Platform, cam: Cam, tim
     ctx.stroke();
   }
   // the dome
-  const cg = ctx.createRadialGradient(-rad * 0.3, -20, 3, 0, -6, rad * 1.1);
-  cg.addColorStop(0, '#99f6e4');
-  cg.addColorStop(0.35, '#14b8a6');
-  cg.addColorStop(0.8, '#0f766e');
-  cg.addColorStop(1, '#0b4a46');
+  const cg = keptGradient(p, 1, () => {
+    const g = ctx.createRadialGradient(-rad * 0.3, -20, 3, 0, -6, rad * 1.1);
+    g.addColorStop(0, '#99f6e4');
+    g.addColorStop(0.35, '#14b8a6');
+    g.addColorStop(0.8, '#0f766e');
+    g.addColorStop(1, '#0b4a46');
+    return g;
+  });
   ctx.beginPath();
   ctx.moveTo(-rad, 2);
   ctx.quadraticCurveTo(0, -46, rad, 2);
@@ -371,11 +369,13 @@ function drawBraidedTrunk(ctx: CanvasRenderingContext2D, t: TreeStructure, cam: 
   const half = 50;
   ctx.save();
   // the dark core
-  const core = ctx.createLinearGradient(t.x - half, 0, t.x + half, 0);
-  core.addColorStop(0, '#080a04');
-  core.addColorStop(0.55, '#16140a');
-  core.addColorStop(1, '#080a04');
-  ctx.fillStyle = core;
+  ctx.fillStyle = keptGradient(t, 0, () => {
+    const core = ctx.createLinearGradient(t.x - half, 0, t.x + half, 0);
+    core.addColorStop(0, '#080a04');
+    core.addColorStop(0.55, '#16140a');
+    core.addColorStop(1, '#080a04');
+    return core;
+  });
   ctx.fillRect(t.x - half * 0.9, top, half * 1.8, bottom - top);
 
   // four strands plaited round each other
@@ -441,10 +441,12 @@ function drawTrunkFoot(ctx: CanvasRenderingContext2D, t: TreeStructure) {
   ctx.save();
   const y = t.groundY;
   for (const side of [-1, 1] as const) {
-    const g = ctx.createLinearGradient(t.x, y - 90, t.x + side * 130, y + 8);
-    g.addColorStop(0, '#3a2e16');
-    g.addColorStop(1, '#120d06');
-    ctx.fillStyle = g;
+    ctx.fillStyle = keptGradient(t, side < 0 ? 1 : 2, () => {
+      const g = ctx.createLinearGradient(t.x, y - 90, t.x + side * 130, y + 8);
+      g.addColorStop(0, '#3a2e16');
+      g.addColorStop(1, '#120d06');
+      return g;
+    });
     ctx.beginPath();
     ctx.moveTo(t.x + side * 20, y - 120);
     ctx.bezierCurveTo(t.x + side * 44, y - 50, t.x + side * 70, y - 20, t.x + side * 140, y + 4);
@@ -583,11 +585,14 @@ function drawSwingLiana(ctx: CanvasRenderingContext2D, v: Vine, cam: Cam, time: 
     ctx.fill();
   }
   halo(ctx, 0, 10, 20 + 16 * glow, 0.5 * glow + 0.12);
-  const pg = ctx.createRadialGradient(-3, 6, 2, 0, 10, 15);
-  pg.addColorStop(0, '#f7fee7');
-  pg.addColorStop(0.5, `rgba(190, 242, 100, ${0.65 + glow * 0.3})`);
-  pg.addColorStop(1, '#3f6212');
-  ctx.fillStyle = pg;
+  const lit = breath(0.65 + glow * 0.3);
+  ctx.fillStyle = keptGradient(POD, lit, () => {
+    const pg = ctx.createRadialGradient(-3, 6, 2, 0, 10, 15);
+    pg.addColorStop(0, '#f7fee7');
+    pg.addColorStop(0.5, `rgba(190, 242, 100, ${lit / 128})`);
+    pg.addColorStop(1, '#3f6212');
+    return pg;
+  });
   ctx.beginPath();
   ctx.moveTo(0, -6);
   ctx.bezierCurveTo(13, 4, 11, 22, 0, 26);

@@ -1,0 +1,15 @@
+import '../../src/game/headlessDom.ts';
+import { RealPlay } from '../../src/game/realPlay.ts';
+import { setDifficulty } from '../../src/game/difficulty.ts';
+import { validateAsJudged } from '../../src/game/levelCheck.ts';
+setDifficulty('easy');
+for (const [v, a, b, dir, ay] of [[32, 21493, 21770, 1, 1029], [11, 17939, 17660, -1, 730], [37, 22714, 23001, 1, 1108]] as const) {
+  const r: any = new RealPlay('1-1', v); let q: any = null;
+  const end = (p: any) => (dir > 0 ? p.x + p.width : p.x), start = (p: any) => (dir > 0 ? p.x : p.x + p.width);
+  (globalThis as any).__probe = (h: any) => { if (!h.lands && end(h.a) === a && h.a.y === ay && start(h.b) === b) q = h; };
+  validateAsJudged(r.stage, {}); (globalThis as any).__probe = null; if (!q) { console.log(v, 'not asked'); continue; }
+  for (let i = 0; i < 45; i++) r.frame({}); const A = r.platforms.find((o: any) => end(o) === a && o.y === ay), B = r.platforms.find((o: any) => start(o) === b && Math.abs(o.y - ay) < 90); const p = r.p; let near: any = null, n = 0;
+  for (let press = -40; press <= 21; press += 1) for (let d2 = 10; d2 <= 22; d2++) for (const h of [11, 14]) { r.stand(a - dir * Math.min(260, A.width - 24), ay); Object.assign(p, { vx: 0, vy: 0, jumpsLeft: 2, invincibleTimer: 1e6 }); let t = -1, x0 = 0, g0 = true; const T: any[] = [];
+    for (let f = 0; f < 140; f++) { if (t < 0 && (p.x - a) * dir >= press - 9 && p.grounded) { t = 0; x0 = p.x; g0 = p.grounded; } const P = t === 0 || t === d2; r.frame({ right: dir > 0, left: dir < 0, ...(P ? { press: true, jump: true } : t > 0 && ((t < h && t < d2) || (t > d2 && t < d2 + h)) ? { jump: true } : {}) }); if (t >= 0) { t++; T.push([p.x, p.y]); } if (t > 2 && p.grounded) { if (r.standingOn === B.id) { n++; const far = (p.x - a) * dir; if (!near || far < near.far) { let over = -1e9; for (const [x, y] of T) over = Math.max(over, (x - a) * dir - q.reach(ay - Math.round(y))); near = { off: Math.round((x0 - a) * dir), far: Math.round(far), over: Math.round(over), T }; } } break; } if (p.y > ay + 220) break; } }
+  console.log(`easy ${v}: the rule's take-off ends at ${dir > 0 ? q.from.x1 : q.from.x0} (the ledge's own end ${a}); its reach at the landing's height ${q.reach(ay - B.y).toFixed(0)} px, at 0 ${q.reach(0).toFixed(0)}`);
+  console.log(`   shortest real flight that lands: takes off ${near.off} px past the end, comes down ${near.far} px past it; furthest over the rule's bound on the way ${near.over} px; ${n} landings`); }

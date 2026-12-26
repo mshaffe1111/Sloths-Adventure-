@@ -1,0 +1,53 @@
+TAP version 13
+# Subtest: the toy lays its rocks on the moss surface; the level check passes
+ok 1 - the toy lays its rocks on the moss surface; the level check passes
+  ---
+  duration_ms: 107.92896
+  type: 'test'
+  ...
+# Subtest: normal: nothing pressed: each rock has warned and fallen and lies there when he arrives; each costs one heart, the slide slowed, no knock
+ok 2 - normal: nothing pressed: each rock has warned and fallen and lies there when he arrives; each costs one heart, the slide slowed, no knock
+  ---
+  duration_ms: 56.913415
+  type: 'test'
+  ...
+# Subtest: normal: a jump as each rock comes (a tap held a moment) clears it: no heart lost
+ok 3 - normal: a jump as each rock comes (a tap held a moment) clears it: no heart lost
+  ---
+  duration_ms: 18.249708
+  type: 'test'
+  ...
+# Subtest: easy: nothing pressed: each rock has warned and fallen and lies there when he arrives; each costs one heart, the slide slowed, no knock
+ok 4 - easy: nothing pressed: each rock has warned and fallen and lies there when he arrives; each costs one heart, the slide slowed, no knock
+  ---
+  duration_ms: 23.858085
+  type: 'test'
+  ...
+# Subtest: easy: a jump as each rock comes (a tap held a moment) clears it: no heart lost
+ok 5 - easy: a jump as each rock comes (a tap held a moment) clears it: no heart lost
+  ---
+  duration_ms: 10.311121
+  type: 'test'
+  ...
+# Subtest: upright, with the real camera: each rock's shadow is in view a second and more before he reaches it (both settings)
+ok 6 - upright, with the real camera: each rock's shadow is in view a second and more before he reaches it (both settings)
+  ---
+  duration_ms: 46.153103
+  type: 'test'
+  ...
+# Subtest: the builder's check (planted): a rock over no moss, and one too near the run's top, do not lay
+ok 7 - the builder's check (planted): a rock over no moss, and one too near the run's top, do not lay
+  ---
+  duration_ms: 2.779916
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1271.517701
+EXIT 0

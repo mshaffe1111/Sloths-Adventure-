@@ -1,0 +1,4 @@
+1-5 normal sideways: climbdown asked 60.2s x13446 y451 (its thing x13351); shrine 138.0s
+3-1 normal sideways: climbdown asked 3.0s x949 y580 (its thing x1071); shrine 179.1s
+1-5 easy sideways: climbdown asked 88.6s x20536 y601 (its thing x19972); shrine 139.0s
+3-1 easy sideways: climbdown asked 3.0s x949 y580 (its thing x1071); shrine 271.7s

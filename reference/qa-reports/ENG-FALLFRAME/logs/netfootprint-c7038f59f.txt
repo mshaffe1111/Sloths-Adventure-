@@ -1,0 +1,51 @@
+[port 01:10:55] vite up on 5195
+[port 01:11:33] probe: 4-5 port spot 0: {"k":1.8181818181818181,"netsInView":2,"changedInsideNets":504307,"changedOutside":0,"outMax":0,"control":0}
+[port 01:11:36] probe: 4-5 port spot 1: {"k":1.8181818181818181,"netsInView":1,"changedInsideNets":270608,"changedOutside":0,"outMax":0,"control":0}
+[port 01:11:40] probe: 4-5 port spot 2: {"k":1.8181818181818181,"netsInView":2,"changedInsideNets":341255,"changedOutside":0,"outMax":0,"control":0}
+[port 01:11:43] probe: 4-5 port spot 3: {"k":1.8181818181818181,"netsInView":1,"changedInsideNets":0,"changedOutside":0,"outMax":0,"control":0}
+[port 01:11:47] probe: 4-5 port spot 4: {"k":1.8181818181818181,"netsInView":1,"changedInsideNets":473948,"changedOutside":0,"outMax":0,"control":0}
+[port 01:11:51] probe: 4-5 port spot 5: {"k":1.8181818181818181,"netsInView":1,"changedInsideNets":473437,"changedOutside":0,"outMax":0,"control":0}
+[port 01:11:54] probe: 4-5 port spot 6: {"k":1.8181818181818181,"netsInView":1,"changedInsideNets":473859,"changedOutside":0,"outMax":0,"control":0}
+[port 01:11:58] probe: 4-5 port spot 7: {"k":1.8181818181818181,"netsInView":1,"changedInsideNets":471157,"changedOutside":0,"outMax":0,"control":0}
+[port 01:12:01] probe: 4-5 port spot 8: {"k":1.8181818181818181,"netsInView":2,"changedInsideNets":80298,"changedOutside":0,"outMax":0,"control":0}
+[port 01:12:04] probe: 4-5 port spot 9: {"k":1.8181818181818181,"netsInView":2,"changedInsideNets":184253,"changedOutside":0,"outMax":0,"control":0}
+[port 01:12:08] probe: 4-5 port spot 10: {"k":1.8181818181818181,"netsInView":1,"changedInsideNets":43048,"changedOutside":0,"outMax":0,"control":0}
+[port 01:12:11] probe: 4-5 port spot 11: {"k":1.8181818181818181,"netsInView":2,"changedInsideNets":276919,"changedOutside":0,"outMax":0,"control":0}
+[port 01:12:15] probe: 4-5 port spot 12: {"k":1.8181818181818181,"netsInView":1,"changedInsideNets":0,"changedOutside":0,"outMax":0,"control":0}
+[port 01:12:18] probe: 4-5 port spot 13: {"k":1.8181818181818181,"netsInView":2,"changedInsideNets":160686,"changedOutside":0,"outMax":0,"control":0}
+[port 01:12:20] probe: 4-5 port spot 14: {"k":1.8181818181818181,"netsInView":1,"changedInsideNets":0,"changedOutside":0,"outMax":0,"control":0}
+[port 01:12:23] probe: 4-5 port spot 15: {"k":1.8181818181818181,"netsInView":2,"changedInsideNets":148087,"changedOutside":0,"outMax":0,"control":0}
+[port 01:12:27] probe: 4-5 port spot 16: {"k":1.8181818181818181,"netsInView":1,"changedInsideNets":0,"changedOutside":0,"outMax":0,"control":0}
+[port 01:12:30] probe: 4-5 port spot 17: {"k":1.8181818181818181,"netsInView":1,"changedInsideNets":166476,"changedOutside":0,"outMax":0,"control":0}
+[port 01:12:33] probe: 4-5 port spot 18: {"k":1.8181818181818181,"netsInView":1,"changedInsideNets":0,"changedOutside":0,"outMax":0,"control":0}
+[port 01:12:36] probe: 4-5 port spot 19: {"k":1.8181818181818181,"netsInView":1,"changedInsideNets":166335,"changedOutside":0,"outMax":0,"control":0}
+[port 01:12:40] probe: 4-5 port spot 20: {"k":1.8181818181818181,"netsInView":1,"changedInsideNets":0,"changedOutside":0,"outMax":0,"control":0}
+[port 01:12:44] probe: 4-5 port spot 21: {"k":1.8181818181818181,"netsInView":0,"changedInsideNets":0,"changedOutside":0,"outMax":0,"control":0}
+[port 01:12:44] 4-5 port 95s 22 spots, 179 counted frames, 131 sites 
+[port 01:12:44] wrote /tmp/claude-0/s/486637740926/scratchpad/out-foot/port.json
+[land 01:12:45] vite up on 5195
+[land 01:13:22] probe: 4-5 land spot 0: {"k":1.4814814814814814,"netsInView":2,"changedInsideNets":406798,"changedOutside":0,"outMax":0,"control":0}
+[land 01:13:25] probe: 4-5 land spot 1: {"k":1.4814814814814814,"netsInView":1,"changedInsideNets":132263,"changedOutside":0,"outMax":0,"control":0}
+[land 01:13:28] probe: 4-5 land spot 2: {"k":1.4814814814814814,"netsInView":1,"changedInsideNets":119521,"changedOutside":0,"outMax":0,"control":0}
+[land 01:13:32] probe: 4-5 land spot 3: {"k":1.4814814814814814,"netsInView":2,"changedInsideNets":154019,"changedOutside":0,"outMax":0,"control":0}
+[land 01:13:36] probe: 4-5 land spot 4: {"k":1.4814814814814814,"netsInView":2,"changedInsideNets":518526,"changedOutside":0,"outMax":0,"control":0}
+[land 01:13:40] probe: 4-5 land spot 5: {"k":1.4814814814814814,"netsInView":1,"changedInsideNets":407645,"changedOutside":0,"outMax":0,"control":0}
+[land 01:13:43] probe: 4-5 land spot 6: {"k":1.4814814814814814,"netsInView":1,"changedInsideNets":365486,"changedOutside":0,"outMax":0,"control":0}
+[land 01:13:46] probe: 4-5 land spot 7: {"k":1.4814814814814814,"netsInView":1,"changedInsideNets":297432,"changedOutside":0,"outMax":0,"control":0}
+[land 01:13:50] probe: 4-5 land spot 8: {"k":1.4814814814814814,"netsInView":2,"changedInsideNets":184023,"changedOutside":0,"outMax":0,"control":0}
+[land 01:13:53] probe: 4-5 land spot 9: {"k":1.4814814814814814,"netsInView":2,"changedInsideNets":125521,"changedOutside":0,"outMax":0,"control":0}
+[land 01:13:57] probe: 4-5 land spot 10: {"k":1.4814814814814814,"netsInView":3,"changedInsideNets":122905,"changedOutside":0,"outMax":0,"control":0}
+[land 01:14:00] probe: 4-5 land spot 11: {"k":1.4814814814814814,"netsInView":2,"changedInsideNets":148654,"changedOutside":0,"outMax":0,"control":0}
+[land 01:14:03] probe: 4-5 land spot 12: {"k":1.4814814814814814,"netsInView":2,"changedInsideNets":131851,"changedOutside":0,"outMax":0,"control":0}
+[land 01:14:06] probe: 4-5 land spot 13: {"k":1.4814814814814814,"netsInView":2,"changedInsideNets":135246,"changedOutside":0,"outMax":0,"control":0}
+[land 01:14:10] probe: 4-5 land spot 14: {"k":1.4814814814814814,"netsInView":2,"changedInsideNets":93005,"changedOutside":0,"outMax":0,"control":0}
+[land 01:14:13] probe: 4-5 land spot 15: {"k":1.4814814814814814,"netsInView":2,"changedInsideNets":93886,"changedOutside":0,"outMax":0,"control":0}
+[land 01:14:16] probe: 4-5 land spot 16: {"k":1.4814814814814814,"netsInView":2,"changedInsideNets":130812,"changedOutside":0,"outMax":0,"control":0}
+[land 01:14:19] probe: 4-5 land spot 17: {"k":1.4814814814814814,"netsInView":3,"changedInsideNets":197388,"changedOutside":0,"outMax":0,"control":0}
+[land 01:14:22] probe: 4-5 land spot 18: {"k":1.4814814814814814,"netsInView":2,"changedInsideNets":82000,"changedOutside":0,"outMax":0,"control":0}
+[land 01:14:25] probe: 4-5 land spot 19: {"k":1.4814814814814814,"netsInView":3,"changedInsideNets":196673,"changedOutside":0,"outMax":0,"control":0}
+[land 01:14:28] probe: 4-5 land spot 20: {"k":1.4814814814814814,"netsInView":2,"changedInsideNets":68073,"changedOutside":0,"outMax":0,"control":0}
+[land 01:14:32] probe: 4-5 land spot 21: {"k":1.4814814814814814,"netsInView":2,"changedInsideNets":42946,"changedOutside":0,"outMax":0,"control":0}
+[land 01:14:32] 4-5 land 92s 22 spots, 179 counted frames, 135 sites 
+[land 01:14:32] wrote /tmp/claude-0/s/486637740926/scratchpad/out-foot/land.json
+EXIT 0

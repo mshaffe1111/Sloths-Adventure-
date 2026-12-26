@@ -19,6 +19,7 @@ import { spawn } from 'node:child_process';
 import { firstTimer, FT_ADULT, FT_CHILD, FT_CHILD_EASY, FT_EXPERT, FT_KID, FT_MIDDLE, FT_MIDDLE_EASY, W1_CAP, type FirstTimer, type FTRun } from './firsttimer.ts';
 import { RULES, isClimb } from './eraRoll.ts';
 import { RealPlay, levelConfig } from '../../src/game/realPlay.ts';
+import { picturesOf } from './pictureSkill.ts'; // (ENG-W6LIGHTS)
 import { PAD_HOP_MS } from '../../src/game/padControl.ts';
 
 type Setting = 'easy' | 'normal';
@@ -67,6 +68,8 @@ export function rescuePlaces(rows: readonly CastRun[]): string {
 export interface CastRun {
   bot: string; setting: Setting; stage: string; seed: number; end: FTRun['end']; pass: boolean; time: number; goal: FTRun['goal'];
   rescues: number; turnBacks: number; hits: number; lives: number; hitBy: Record<string, number>; cast: FTRun['cast'] | null; stuck: CastStuck[];
+  /** put back with no life lost: a priced drop's ledge or rest, a soft fall (FTRun.softFallXs: his x at each; absent: none) */
+  putBacks?: number[];
   /** where each rescue put him from (his x as he was put on: FTRun.rescueXs; absent: no rescue) */
   rescueXs?: number[];
   /** why each fired, in rescueXs' order: its stuck note's words, or the loop that ended in it (FTRun.rescueWhat) */
@@ -83,6 +86,10 @@ export interface CastRun {
   friends?: FTRun['friends'];
   /** a tangle kind's catches (FTRun.catches; absent: none) */
   catches?: number;
+  /** ENG-W6LIGHTS: his seconds inside carvings (pictureSkill.ts), NOT in `time`: the stage's clock stands while he is in one (absent: he was in none) */
+  carvings?: number;
+  /** where the game dropped a direction he was holding (FTRun.heldLost; `--input touch` or `pad` only; absent: nowhere). Such a run is no pass */
+  heldLost?: FTRun['heldLost'];
   /** his seconds held still waiting out a sleeping roof-rail head (FTRun.railHeld; absent: none) */
   railHeld?: FTRun['railHeld'];
   /** the dark: rims gone over, and the ones not lit 1 s ahead (FTRun.dark; absent on a stage with no lit dark) */
@@ -105,9 +112,12 @@ export function castRun(bot: string, setting: Setting, stage: string, seed: numb
   for (const h of r.harms) hitBy[h.cause] = (hitBy[h.cause] ?? 0) + 1;
   const goalFull = !r.goal || r.goal.got >= r.goal.need;
   return {
-    bot, setting, stage, seed, end: r.end, pass: r.end === 'shrine' && goalFull && r.rescues === 0, time: r.time, goal: r.goal, rescues: r.rescues, turnBacks: r.turnBacks ?? 0,
+    bot, setting, stage, seed, end: r.end, pass: r.end === 'shrine' && goalFull && r.rescues === 0 && !r.heldLost?.length, time: r.time, goal: r.goal, rescues: r.rescues, turnBacks: r.turnBacks ?? 0,
     hits: r.harms.filter((h) => h.kind === 'hit').length, lives: r.harms.filter((h) => h.kind === 'life').length, hitBy, cast: r.cast ?? null,
+    ...(r.softFallXs.length ? { putBacks: r.softFallXs } : {}),
     ...(r.catches ? { catches: r.catches } : {}),
+    ...(picturesOf().length ? { carvings: +picturesOf().reduce((t, q) => t + q.seconds, 0).toFixed(1) } : {}), // (ENG-W6LIGHTS)
+    ...(r.heldLost?.length ? { heldLost: r.heldLost } : {}),
     ...(r.railHeld ? { railHeld: r.railHeld } : {}),
     stuck: castStuck(r.stuck),
     ...(r.rescues ? { rescueXs: r.rescueXs, rescueWhat: r.rescueWhat } : {}),
@@ -189,9 +199,14 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
       for (const r of R) for (const [w, n] of Object.entries(r.hitBy)) hitBy.set(w, (hitBy.get(w) ?? 0) + n);
       const times = P.map((r) => r.time).sort((a, b) => a - b);
       console.log(`${bot.padEnd(6)} ${setting.padEnd(6)} PASS ${P.length}/${R.length}; under the floor ${P.filter((r) => !runHolds(r, floor)).length}; time median ${times.length ? times[times.length >> 1] : '-'} s (min ${times[0] ?? '-'}); hits ${sum((r) => r.hits)} lives ${sum((r) => r.lives)} (${[...hitBy].map(([k, v]) => `${k} ${v}`).join(', ') || 'none'}); cleared ${[...ways].map(([k, v]) => `${k} ${v}`).join(', ') || 'none'}; told of traps ${R.filter((r) => r.cast?.told).length}/${R.length}; first trap sprung ${R.filter((r) => r.cast?.firstSprung).length}/${R.length}; traps sprung ${sum((r) => r.cast?.sprung ?? 0)}/${sum((r) => r.cast?.traps ?? 0)}; turned back ${sum((r) => r.turnBacks)}; left ${sum((r) => r.cast?.left ?? 0)}`);
+      // (ENG-W6LIGHTS, the lead 12-23)
+      const inside = P.map((r) => r.carvings ?? 0).sort((a, b) => a - b);
+      if (inside.some((q) => q)) { const whole = P.map((r) => r.time + (r.carvings ?? 0)).sort((a, b) => a - b); console.log(`        carvings not counted: ${inside[inside.length >> 1].toFixed(0)} s a run (${inside[0].toFixed(0)} to ${inside[inside.length - 1].toFixed(0)}); with them the median run is ${whole[whole.length >> 1].toFixed(0)} s, the shortest ${whole[0].toFixed(0)} s`); }
       for (const [k, v] of [...ends].sort((a, b) => b[1] - a[1])) console.log(`        fail ${v}: ${k}  (seeds ${R.filter((r) => !r.pass && (r.error ? `error ${r.error.slice(0, 80)}` : `${r.end}${r.goal && r.goal.got < r.goal.need ? ` goal ${r.goal.got}/${r.goal.need}` : ''}${r.rescues ? ` rescued x${r.rescues}` : ''}`) === k).map((r) => r.seed).join(',')})`);
       const places = rescuePlaces(R);
       if (places) console.log(`        rescued at: ${places}`);
+      const held = R.flatMap((r) => (r.heldLost ?? []).map((h) => `seed ${r.seed} x ${h.x} at ${h.t} s, ${h.frames} frames`));
+      if (held.length) console.log(`        A HELD THUMB DROPPED BY THE GAME ${held.length} times: ${held.slice(0, 6).join('; ')}${held.length > 6 ? ' ...' : ''}`);
     }
   }
 }

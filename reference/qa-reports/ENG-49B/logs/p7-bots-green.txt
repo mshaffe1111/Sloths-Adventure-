@@ -1,0 +1,74 @@
+TAP version 13
+# \# kid normal: the exit at 48.6 s; every move made (5 climbs)
+# \# kid easy: the exit at 45.6 s; every move made (5 climbs)
+# \# adult normal: the exit at 44.6 s; every move made (4 climbs)
+# \# adult easy: the exit at 40.3 s; every move made (4 climbs)
+# \# child normal: the exit at 47.8 s; every move made (3 climbs)
+# \# child easy: the exit at 43.2 s; every move made (3 climbs)
+# \# middle normal: the exit at 34 s; every move made (3 climbs)
+# \# middle easy: the exit at 30.6 s; every move made (3 climbs)
+# \# expert normal: the exit at 31.4 s; every move made (3 climbs)
+# Subtest: the bots: kid normal climbs the moves toy ring by ring, making each move, with no rescue
+ok 1 - the bots: kid normal climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 1122.673248
+  type: 'test'
+  ...
+# Subtest: the bots: kid easy climbs the moves toy ring by ring, making each move, with no rescue
+ok 2 - the bots: kid easy climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 674.021879
+  type: 'test'
+  ...
+# Subtest: the bots: adult normal climbs the moves toy ring by ring, making each move, with no rescue
+ok 3 - the bots: adult normal climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 238.902617
+  type: 'test'
+  ...
+# Subtest: the bots: adult easy climbs the moves toy ring by ring, making each move, with no rescue
+ok 4 - the bots: adult easy climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 126.554683
+  type: 'test'
+  ...
+# Subtest: the bots: child normal climbs the moves toy ring by ring, making each move, with no rescue
+ok 5 - the bots: child normal climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 147.275282
+  type: 'test'
+  ...
+# Subtest: the bots: child easy climbs the moves toy ring by ring, making each move, with no rescue
+ok 6 - the bots: child easy climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 109.33803
+  type: 'test'
+  ...
+# Subtest: the bots: middle normal climbs the moves toy ring by ring, making each move, with no rescue
+ok 7 - the bots: middle normal climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 130.354606
+  type: 'test'
+  ...
+# Subtest: the bots: middle easy climbs the moves toy ring by ring, making each move, with no rescue
+ok 8 - the bots: middle easy climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 80.007079
+  type: 'test'
+  ...
+# Subtest: the bots: expert normal climbs the moves toy ring by ring, making each move, with no rescue
+ok 9 - the bots: expert normal climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 89.62622
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3930.602384
+EXIT 0

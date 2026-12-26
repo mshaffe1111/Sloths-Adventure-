@@ -1,0 +1,6 @@
+zones.test.ts alone at base c1bf8c4de
+not ok 1 - every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none
+  error: '4-7: its layout declares no zone'
+# pass 0
+# fail 1
+EXIT

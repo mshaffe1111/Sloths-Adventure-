@@ -1,0 +1,2 @@
+not ok 5 - no way round a move: a pillar where each ring starts and between each two uses of its move; each zone below has one back-up vine, its own use's, never one past a gap he has not crossed
+  error: 'normal: ring 1: 3 vines up from the zone 1810..6440'

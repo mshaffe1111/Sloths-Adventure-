@@ -1,0 +1,61 @@
+TAP version 13
+# Subtest: a flower tucked under a low branch moves up onto the branch
+ok 1 - a flower tucked under a low branch moves up onto the branch
+  ---
+  duration_ms: 1.005074
+  type: 'test'
+  ...
+# Subtest: a flower under a branch over the water, with nothing to land on, is out of reach
+ok 2 - a flower under a branch over the water, with nothing to land on, is out of reach
+  ---
+  duration_ms: 6.121506
+  type: 'test'
+  ...
+# Subtest: a jump arc over a gap and a let-go arc off a swing count as reachable
+ok 3 - a jump arc over a gap and a let-go arc off a swing count as reachable
+  ---
+  duration_ms: 0.239064
+  type: 'test'
+  ...
+# Subtest: a petal over a moss run he comes onto is his; one out of his reach above it is not; with a route, only a run the route leads onto
+not ok 4 - a petal over a moss run he comes onto is his; one out of his reach above it is not; with a route, only a run the route leads onto
+  ---
+  duration_ms: 0.788721
+  type: 'test'
+  location: '/tmp/claude-0/s/475497287281/scratchpad/wt/base/src/game/flowerReach.test.ts:48:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    a petal on the run counts
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/475497287281/scratchpad/wt/base/src/game/flowerReach.test.ts:57:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: every flower, fruit and leaf in every stage is somewhere he can get it
+ok 5 - every flower, fruit and leaf in every stage is somewhere he can get it
+  ---
+  duration_ms: 42570.201761
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 4
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 43356.120313
+EXIT 1

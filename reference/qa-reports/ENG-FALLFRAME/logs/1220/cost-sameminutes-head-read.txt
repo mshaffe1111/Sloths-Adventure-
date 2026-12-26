@@ -1,0 +1,95 @@
+4-5-falls port spot 0 (x 4800, y 4200, camera 4668,3432): 172 draws, control 0 (the frame drawn twice: must be 0)
+  1.250 screens drawn  0.537 changed  (43%)  3 draws  src/game/scenery.ts:2091  [1955x1585 1595x982 1725x1031]
+  1.090 screens drawn  0.747 changed  (69%)  111 draws  src/game/w4FallsArt.ts:263  [198x598 245x598 163x598 118x598]
+  1.000 screens drawn  1.000 changed  (100%)  1 draws  src/game/scenery.ts:2468  [55x121]
+  0.889 screens drawn  0.366 changed  (41%)  12 draws  src/game/netArt.ts:223  [283x512 283x62 512x512 512x116]
+  0.579 screens drawn  0.204 changed  (35%)  6 draws  src/game/protoArt.ts:2501  [473x473]
+  0.499 screens drawn  0.163 changed  (33%)  3 draws  src/game/scenery.ts:1498  [128x128]
+  0.294 screens drawn  0.132 changed  (45%)  11 draws  src/game/w4FallsArt.ts:43  [2048x1384]
+  0.263 screens drawn  0.003 changed  (1%)  3 draws  src/game/scenery.ts:2098  [48x48]
+  0.260 screens drawn  0.101 changed  (39%)  1 draws  src/game/scenery.ts:1515  [160x160]
+  0.180 screens drawn  0.019 changed  (11%)  2 draws  src/game/scenery.ts:1499  [128x128]
+  0.174 screens drawn  0.074 changed  (43%)  8 draws  src/game/w4FallsArt.ts:49  [2048x1384]
+  0.017 screens drawn  0.007 changed  (40%)  1 draws  src/game/sheetBake.ts:125  [1536x1918]
+  0.011 screens drawn  0.003 changed  (26%)  4 draws  src/game/paintedScenery.ts:104  [125x102]
+  0.000 screens drawn  0.000 changed  (0%)  5 draws  src/game/paintedScenery.ts:102  [125x102]
+  0.000 screens drawn  0.000 changed  (0%)  1 draws  src/game/life.ts:808  [360x360]
+  total 6.506 screens drawn, 3.355 changed by leaving one out
+  the frame's time (ms, median, flushed): 22.70 (again at the end 23.70); each site's draws left out saves:
+       4.60 ms  1.090 screens  src/game/w4FallsArt.ts:263
+       3.60 ms  1.000 screens  src/game/scenery.ts:2468
+       2.80 ms  0.579 screens  src/game/protoArt.ts:2501
+       1.90 ms  1.250 screens  src/game/scenery.ts:2091
+       1.70 ms  0.499 screens  src/game/scenery.ts:1498
+       1.20 ms  0.263 screens  src/game/scenery.ts:2098
+       0.80 ms  0.294 screens  src/game/w4FallsArt.ts:43
+       0.70 ms  0.889 screens  src/game/netArt.ts:223
+       0.50 ms  0.260 screens  src/game/scenery.ts:1515
+       0.30 ms  0.174 screens  src/game/w4FallsArt.ts:49
+       0.10 ms  0.180 screens  src/game/scenery.ts:1499
+      -0.40 ms  0.017 screens  src/game/sheetBake.ts:125
+      -1.00 ms  0.000 screens  src/game/life.ts:808
+      -4.80 ms  0.000 screens  src/game/paintedScenery.ts:102
+      -5.00 ms  0.011 screens  src/game/paintedScenery.ts:104
+  each site left out whole (its draws together):
+    1.250 drawn  0.537 changed  (43%)  box 0,0,800,1356 of 800x1760  src/game/scenery.ts:2091
+    1.090 drawn  0.594 changed  (54%)  box 0,0,800,1392 of 800x1760  src/game/w4FallsArt.ts:263
+    1.000 drawn  1.000 changed  (100%)  box 0,0,800,1760 of 800x1760  src/game/scenery.ts:2468
+    0.889 drawn  0.358 changed  (40%)  box 0,0,800,1411 of 800x1760  src/game/netArt.ts:223
+    0.579 drawn  0.204 changed  (35%)  box 0,1359,800,1760 of 800x1760  src/game/protoArt.ts:2501
+    0.499 drawn  0.130 changed  (26%)  box 0,745,800,1390 of 800x1760  src/game/scenery.ts:1498
+    0.294 drawn  0.107 changed  (36%)  box 0,760,800,1392 of 800x1760  src/game/w4FallsArt.ts:43
+    0.263 drawn  0.006 changed  (2%)  box 0,1293,800,1390 of 800x1760  src/game/scenery.ts:2098
+    0.260 drawn  0.101 changed  (39%)  box 0,852,576,1389 of 800x1760  src/game/scenery.ts:1515
+    0.180 drawn  0.017 changed  (10%)  box 0,1120,566,1390 of 800x1760  src/game/scenery.ts:1499
+    0.174 drawn  0.069 changed  (40%)  box 0,1118,800,1391 of 800x1760  src/game/w4FallsArt.ts:49
+    0.017 drawn  0.007 changed  (40%)  box 170,1162,328,1311 of 800x1760  src/game/sheetBake.ts:125
+    0.011 drawn  0.003 changed  (26%)  box 190,1341,556,1392 of 800x1760  src/game/paintedScenery.ts:104
+    0.000 drawn  0.000 changed  (0%)  box - of 800x1760  src/game/paintedScenery.ts:102
+    0.000 drawn  0.000 changed  (0%)  box - of 800x1760  src/game/life.ts:808
+4-5-falls land spot 0 (x 4800, y 4200, camera 4355,3860): 183 draws, control 0 (the frame drawn twice: must be 0)
+  1.235 screens drawn  0.443 changed  (36%)  8 draws  src/game/scenery.ts:2091  [1593x961 1300x801 1406x841]
+  1.000 screens drawn  0.367 changed  (37%)  15 draws  src/game/protoArt.ts:2501  [386x386]
+  1.000 screens drawn  0.567 changed  (57%)  1 draws  src/game/scenery.ts:2468  [149x68]
+  0.850 screens drawn  0.591 changed  (69%)  111 draws  src/game/w4FallsArt.ts:263  [198x598 245x598 163x598 118x598]
+  0.689 screens drawn  0.291 changed  (42%)  10 draws  src/game/netArt.ts:223  [512x512 459x512 512x183 459x183]
+  0.392 screens drawn  0.129 changed  (33%)  1 draws  src/game/scenery.ts:1515  [160x160]
+  0.391 screens drawn  0.181 changed  (46%)  11 draws  src/game/w4FallsArt.ts:43  [2048x1384]
+  0.328 screens drawn  0.141 changed  (43%)  8 draws  src/game/w4FallsArt.ts:49  [2048x1384]
+  0.292 screens drawn  0.025 changed  (9%)  4 draws  src/game/scenery.ts:1499  [128x128]
+  0.161 screens drawn  0.037 changed  (23%)  1 draws  src/game/scenery.ts:1498  [128x128]
+  0.038 screens drawn  0.020 changed  (53%)  3 draws  src/game/life.ts:808  [360x360]
+  0.011 screens drawn  0.005 changed  (42%)  1 draws  src/game/sheetBake.ts:124  [1152x1439]
+  0.008 screens drawn  0.002 changed  (26%)  5 draws  src/game/paintedScenery.ts:102  [125x102]
+  0.008 screens drawn  0.002 changed  (27%)  4 draws  src/game/paintedScenery.ts:104  [125x102]
+  total 6.405 screens drawn, 2.801 changed by leaving one out
+  the frame's time (ms, median, flushed): 31.30 (again at the end 28.90); each site's draws left out saves:
+       7.90 ms  1.000 screens  src/game/protoArt.ts:2501
+       6.90 ms  1.000 screens  src/game/scenery.ts:2468
+       6.30 ms  0.328 screens  src/game/w4FallsArt.ts:49
+       5.90 ms  0.391 screens  src/game/w4FallsArt.ts:43
+       5.70 ms  0.850 screens  src/game/w4FallsArt.ts:263
+       4.90 ms  0.008 screens  src/game/paintedScenery.ts:102
+       3.80 ms  0.008 screens  src/game/paintedScenery.ts:104
+       3.30 ms  0.038 screens  src/game/life.ts:808
+       2.50 ms  1.235 screens  src/game/scenery.ts:2091
+       1.70 ms  0.392 screens  src/game/scenery.ts:1515
+       1.40 ms  0.011 screens  src/game/sheetBake.ts:124
+       0.70 ms  0.292 screens  src/game/scenery.ts:1499
+       0.50 ms  0.689 screens  src/game/netArt.ts:223
+      -0.00 ms  0.161 screens  src/game/scenery.ts:1498
+  each site left out whole (its draws together):
+    1.235 drawn  0.439 changed  (36%)  box 0,0,1760,499 of 1760x800  src/game/scenery.ts:2091
+    1.000 drawn  0.367 changed  (37%)  box 0,473,1760,800 of 1760x800  src/game/protoArt.ts:2501
+    1.000 drawn  0.567 changed  (57%)  box 0,0,1760,800 of 1760x800  src/game/scenery.ts:2468
+    0.850 drawn  0.472 changed  (55%)  box 0,0,1760,500 of 1760x800  src/game/w4FallsArt.ts:263
+    0.689 drawn  0.289 changed  (42%)  box 0,0,1760,515 of 1760x800  src/game/netArt.ts:223
+    0.392 drawn  0.129 changed  (33%)  box 125,58,1191,498 of 1760x800  src/game/scenery.ts:1515
+    0.391 drawn  0.161 changed  (41%)  box 0,0,1760,500 of 1760x800  src/game/w4FallsArt.ts:43
+    0.328 drawn  0.131 changed  (40%)  box 0,276,1760,500 of 1760x800  src/game/w4FallsArt.ts:49
+    0.292 drawn  0.024 changed  (8%)  box 299,394,1759,499 of 1760x800  src/game/scenery.ts:1499
+    0.161 drawn  0.037 changed  (23%)  box 0,341,1075,498 of 1760x800  src/game/scenery.ts:1498
+    0.038 drawn  0.020 changed  (53%)  box 731,0,957,203 of 1760x800  src/game/life.ts:808
+    0.011 drawn  0.005 changed  (42%)  box 601,312,731,434 of 1760x800  src/game/sheetBake.ts:124
+    0.008 drawn  0.002 changed  (26%)  box 152,455,1530,500 of 1760x800  src/game/paintedScenery.ts:102
+    0.008 drawn  0.002 changed  (27%)  box 618,457,1377,500 of 1760x800  src/game/paintedScenery.ts:104

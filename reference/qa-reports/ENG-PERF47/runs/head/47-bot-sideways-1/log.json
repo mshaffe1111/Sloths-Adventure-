@@ -1,0 +1,241 @@
+{
+ "log": [
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "x": 200,
+   "y": 1000,
+   "g": 0.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": false,
+   "frames": 0,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "bub": "",
+   "exitX": 49390,
+   "panel": null
+  },
+  {
+   "x": 200,
+   "y": 1000,
+   "g": 1.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": false,
+   "frames": 0,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "bub": "",
+   "exitX": 49390,
+   "panel": null
+  },
+  {
+   "x": 217,
+   "y": 1000,
+   "g": 1.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    29,
+    29
+   ],
+   "bub": "",
+   "exitX": 49390,
+   "panel": null
+  },
+  {
+   "x": 356,
+   "y": 1000,
+   "g": 2.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 18,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    29,
+    29
+   ],
+   "bub": "",
+   "exitX": 49390,
+   "panel": null
+  },
+  {
+   "x": 494,
+   "y": 1000,
+   "g": 2.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 33,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    29,
+    29
+   ],
+   "bub": "DotFlick up to hop up or over.Skip tips",
+   "exitX": 49390,
+   "panel": null
+  },
+  {
+   "x": 632,
+   "y": 1000,
+   "g": 3.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 48,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    29,
+    29
+   ],
+   "bub": "DotFlick up to hop up or over.Skip tips",
+   "exitX": 49390,
+   "panel": null
+  },
+  {
+   "x": 780,
+   "y": 964,
+   "g": 3.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 64,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    29,
+    29
+   ],
+   "bub": "DotFlick up to hop up or over.Skip tips",
+   "exitX": 49390,
+   "panel": null
+  },
+  {
+   "x": 919,
+   "y": 974,
+   "g": 4.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 79,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    29,
+    29
+   ],
+   "bub": "DotFlick up to hop up or over.Skip tips",
+   "exitX": 49390,
+   "panel": null
+  },
+  {
+   "x": 1109,
+   "y": 1039,
+   "g": 4.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 94,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    29,
+    29
+   ],
+   "bub": "DotFlick up to hop up or over.Skip tips",
+   "exitX": 49390,
+   "panel": null
+  },
+  {
+   "x": 1332,
+   "y": 1067,
+   "g": 5.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 109,
+   "done": "PB_STOP",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    29,
+    29
+   ],
+   "bub": "DotFlick up to hop up or over.Skip tips",
+   "exitX": 49390,
+   "panel": null
+  }
+ ],
+ "said": [
+  "2.6s x494: DotFlick up to hop up or over.Skip tips"
+ ],
+ "errs": [],
+ "cerrs": [],
+ "det": {
+  "lives": [],
+  "hits": [],
+  "respawns": 0,
+  "beads": {
+   "fetch": 0,
+   "refetch": 0,
+   "set": 0,
+   "toss": 0,
+   "throw": 0,
+   "cradle": 0
+  },
+  "t0": 1.5333333333333348,
+  "text": "×3\n850\n+550\nDot\n\nFlick up to hop up or over.\n\nSkip tips"
+ }
+}

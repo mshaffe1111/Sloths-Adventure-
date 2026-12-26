@@ -1,0 +1,104 @@
+1-1	WHOLE	asked 159s x35549 650px from the door	reach 161.2s x36166	gap 2.2 s
+1-2	WHOLE	asked 127.4s x30313 670px from the door	reach 129.67s x30948	gap 2.3 s
+1-3	WHOLE	asked 168.8s x34707 681px from the door	reach 171.1s x35351	gap 2.3 s
+1-4	WHOLE	asked 121.4s x368 395px from the door	reach 126.7s x559	gap 5.3 s
+1-5	WHOLE	asked 136.8s x31555 650px from the door	reach 139s x32171	gap 2.2 s
+1-6	WHOLE	asked 210.2s x48534 674px from the door	reach 212.47s x49170	gap 2.3 s
+1-7	WHOLE	asked 180.4s x31768 684px from the door	reach 182.7s x32413	gap 2.3 s
+1-8	WHOLE	asked 146s x36520 672px from the door	reach 148.27s x37156	gap 2.3 s
+1-9	WHOLE	asked 145.4s x27993 672px from the door	reach 147.67s x28629	gap 2.3 s
+1-10	NONE	asked -	reach 34.7s x1798	gap - s
+2-1	WHOLE	asked 170s x32856 661px from the door	reach 172.23s x33482	gap 2.2 s
+2-2	WHOLE	asked 156.2s x31707 655px from the door	reach 158.4s x32324	gap 2.2 s
+2-3	WHOLE	asked 194.2s x27313 670px from the door	reach 200.33s x27949	gap 6.1 s
+2-4	WHOLE	asked 180.8s x30049 681px from the door	reach 183.1s x30694	gap 2.3 s
+2-5	WHOLE	asked 238.8s x28026 658px from the door	reach 241.03s x28652	gap 2.2 s
+2-6	NONE	asked -	reach 139.9s x719	gap - s
+2-7	NONE	asked -	reach 186.17s x298	gap - s
+2-8	ASKED (no reach)	asked 112s x18723 695px from the door	reach NOT REACHED	gap - s
+2-9	WHOLE	asked 245.2s x29345 693px from the door	reach 247.53s x30000	gap 2.3 s
+2-10	NONE	asked -	reach NOT REACHED	gap - s
+3-1	WHOLE	asked 269.2s x819 525px from the door	reach 271.67s x1192	gap 2.5 s
+3-2	WHOLE	asked 138.4s x16096 718px from the door	reach 143.33s x16772	gap 4.9 s
+3-3	WHOLE	asked 176s x14031 1069px from the door	reach 181.33s x15064	gap 5.3 s
+3-4	WHOLE	asked 150s x23873 677px from the door	reach 152.3s x24518	gap 2.3 s
+3-5	WHOLE	asked 349.6s x28141 659px from the door	reach 351.83s x28767	gap 2.2 s
+3-6	WHOLE	asked 152.8s x33831 720px from the door	reach 156.1s x34516	gap 3.3 s
+3-7	WHOLE	asked 146.8s x14009 671px from the door	reach 149.07s x14644	gap 2.3 s
+3-8	WHOLE	asked 161.4s x16488 452px from the door	reach 162.87s x16902	gap 1.5 s
+3-9	WHOLE	asked 171.8s x22784 666px from the door	reach 174.03s x23411	gap 2.2 s
+3-10	NONE	asked -	reach NOT REACHED	gap - s
+4-1	WHOLE	asked 115.4s x21340 676px from the door	reach 117.7s x21985	gap 2.3 s
+4-2	WHOLE	asked 146s x14731 669px from the door	reach 148.13s x15367	gap 2.1 s
+4-3	WHOLE	asked 120.2s x20039 661px from the door	reach 125.47s x20668	gap 5.3 s
+4-4	WHOLE	asked 164s x20237 715px from the door	reach 166.5s x20910	gap 2.5 s
+4-5	WHOLE	asked 142.4s x16424 883px from the door	reach 149.67s x17236	gap 7.3 s
+4-D	NONE	asked -	reach NOT REACHED	gap - s
+4-6	WHOLE	asked 127.8s x19447 653px from the door	reach 130.2s x20060	gap 2.4 s
+4-7	WHOLE	asked 159s x48726 707px from the door	reach 162.3s x49354	gap 3.3 s
+4-8	WHOLE	asked 123.6s x17643 733px from the door	reach 131.77s x18285	gap 8.2 s
+4-9	NONE	asked -	reach NOT REACHED	gap - s
+4-10	NONE	asked -	reach NOT REACHED	gap - s
+5-M	NONE	asked -	reach NOT REACHED	gap - s
+5-1	WHOLE	asked 172.2s x37456 664px from the door	reach 174.43s x38082	gap 2.2 s
+5-2	WHOLE	asked 217s x45867 672px from the door	reach 221.2s x46500	gap 4.2 s
+5-3	ASKED (no reach)	asked 181s x37987 667px from the door	reach NOT REACHED	gap - s
+5-4	WHOLE	asked 218.8s x40509 664px from the door	reach 221.03s x41135	gap 2.2 s
+5-5	ASKED (no reach)	asked 173.6s x38951 677px from the door	reach NOT REACHED	gap - s
+5-6	WHOLE	asked 120.4s x21803 741px from the door	reach 124.2s x22497	gap 3.8 s
+5-7	WHOLE	asked 158.8s x31209 643px from the door	reach 161.27s x31813	gap 2.5 s
+5-8	NONE	asked -	reach NOT REACHED	gap - s
+5-9	WHOLE	asked 115s x24930 683px from the door	reach 117.3s x25575	gap 2.3 s
+5-10	NONE	asked -	reach 10.47s x2341	gap - s
+6-1	WHOLE	asked 187s x34441 651px from the door	reach 190.07s x35054	gap 3.1 s
+6-2	WHOLE	asked 211s x35657 656px from the door	reach 214.17s x36275	gap 3.2 s
+6-3	WHOLE	asked 228.4s x35264 687px from the door	reach 231.47s x35917	gap 3.1 s
+6-4	WHOLE	asked 157.8s x27221 695px from the door	reach 161s x27878	gap 3.2 s
+6-5	ASKED (no reach)	asked 100.6s x18571 681px from the door	reach NOT REACHED	gap - s
+6-6	WHOLE	asked 198.2s x33829 683px from the door	reach 201.57s x34476	gap 3.4 s
+6-7	WHOLE	asked 185.8s x35195 691px from the door	reach 188.9s x35851	gap 3.1 s
+6-8	WHOLE	asked 401.4s x737 885px from the door	reach 405.47s x1507	gap 4.1 s
+6-9	WHOLE	asked 114s x20461 682px from the door	reach 117.13s x21110	gap 3.1 s
+6-10	NONE	asked -	reach 10.6s x2346	gap - s
+7-1	WHOLE	asked 142.8s x33678 701px from the door	reach 146.37s x34346	gap 3.6 s
+7-2	NONE	asked -	reach 210.97s x2430	gap - s
+7-3	WHOLE	asked 161.8s x33146 661px from the door	reach 165.03s x33769	gap 3.2 s
+7-4	NONE	asked -	reach NOT REACHED	gap - s
+7-5	ASKED (no reach)	asked 123.6s x25049 657px from the door	reach NOT REACHED	gap - s
+7-6	WHOLE	asked 129s x30806 661px from the door	reach 132.07s x31428	gap 3.1 s
+7-7	WHOLE	asked 146.6s x30351 678px from the door	reach 149.93s x30990	gap 3.3 s
+7-8	NONE	asked -	reach NOT REACHED	gap - s
+7-9	ASKED (no reach)	asked 133.4s x23444 670px from the door	reach NOT REACHED	gap - s
+7-10	NONE	asked -	reach 10.6s x2348	gap - s
+8-1	WHOLE	asked 171.6s x36722 665px from the door	reach 174.6s x37351	gap 3 s
+8-2	WHOLE	asked 194s x29068 676px from the door	reach 197.07s x29708	gap 3.1 s
+8-3	WHOLE	asked 197s x35694 681px from the door	reach 200.23s x36339	gap 3.2 s
+8-4	WHOLE	asked 182.8s x34997 706px from the door	reach 185.2s x35669	gap 2.4 s
+8-5	WHOLE	asked 154.2s x30628 701px from the door	reach 156.43s x31254	gap 2.2 s
+8-6	WHOLE	asked 160.4s x34057 671px from the door	reach 163.33s x34693	gap 2.9 s
+8-7	WHOLE	asked 306.8s x943 290px from the door	reach 319.37s x1064	gap 12.6 s
+8-8	ASKED (no reach)	asked 123.4s x26471 693px from the door	reach NOT REACHED	gap - s
+8-9	ASKED (no reach)	asked 193.4s x29529 684px from the door	reach NOT REACHED	gap - s
+8-10	NONE	asked -	reach 10.6s x2346	gap - s
+9-1	WHOLE	asked 198.2s x26700 656px from the door	reach 202.4s x27314	gap 4.2 s
+9-2	NONE	asked -	reach 298.53s x533	gap - s
+9-3	WHOLE	asked 155.2s x25827 661px from the door	reach 159.13s x26436	gap 3.9 s
+9-4	WHOLE	asked 198.2s x28639 671px from the door	reach 201.87s x29250	gap 3.7 s
+9-5	WHOLE	asked 104.4s x24335 657px from the door	reach 107.63s x24946	gap 3.2 s
+9-6	ASKED (no reach)	asked 100.6s x23560 662px from the door	reach NOT REACHED	gap - s
+9-7	WHOLE	asked 297.4s x1356 693px from the door	reach 300.8s x2002	gap 3.4 s
+9-8	WHOLE	asked 186.8s x24963 718px from the door	reach 190.8s x25625	gap 4 s
+9-9	ASKED (no reach)	asked 107s x25907 664px from the door	reach NOT REACHED	gap - s
+9-10	NONE	asked -	reach NOT REACHED	gap - s
+10-1	WHOLE	asked 179.8s x30649 724px from the door	reach 183.37s x31306	gap 3.6 s
+10-2	NONE	asked -	reach 290.2s x1381	gap - s
+10-3	WHOLE	asked 196.6s x29668 695px from the door	reach 201.03s x30316	gap 4.4 s
+10-4	WHOLE	asked 295.6s x959 123px from the door	reach 299.27s x918	gap 3.7 s
+10-5	NONE	asked -	reach 393.4s x1409	gap - s
+10-6	WHOLE	asked 132s x25826 703px from the door	reach 136.37s x26471	gap 4.4 s
+10-7	ASKED (no reach)	asked 117.6s x24400 667px from the door	reach NOT REACHED	gap - s
+10-8	WHOLE	asked 389.2s x1829 713px from the door	reach 392.17s x2491	gap 3 s
+10-9	ASKED (no reach)	asked 131.2s x26734 679px from the door	reach NOT REACHED	gap - s
+10-10	NONE	asked -	reach 10.7s x2344	gap - s
+COUNTS easy sideways: WHOLE 68, BLINK 0, NONE 22, not reached 22, of 102
+EXIT 0

@@ -1,0 +1,15 @@
+draw check: 4-9 at q0, upright and sideways, 4 spots each
+[land 01:15:18] uncut spots: 4-9 land spot 0 (x 1100): cut vs uncut 33 channel values differ (largest 1), 10 draws put back; control 0
+[port 01:15:20] uncut spots: 4-9 port spot 0 (x 1100): cut vs uncut 30 channel values differ (largest 1), 13 draws put back; control 0
+[land 01:15:25] uncut spots: 4-9 land spot 1 (x 7500): cut vs uncut 5 channel values differ (largest 1), 10 draws put back; control 0
+[land 01:15:29] 4-9 land 35s 2 spots, 16 counted frames, 40 sites 
+[port 01:15:33] uncut spots: 4-9 port spot 1 (x 7500): cut vs uncut 100 channel values differ (largest 1), 16 draws put back; control 0
+[port 01:15:41] 4-9 port 47s 2 spots, 16 counted frames, 40 sites 
+
+✓ 4-9 port
+✓ 4-9 land
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (65 s; raw results in /tmp/drawcheck-hrPTA4)
+EXIT 0

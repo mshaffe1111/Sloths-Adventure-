@@ -1,0 +1,204 @@
+PLANTED: a cx filter on findTarget's trunk (dotGuidePerch.ts), at 8e7becce2
+diff --git a/src/game/dotGuidePerch.ts b/src/game/dotGuidePerch.ts
+index 26a4b25e3..15d7009b4 100644
+--- a/src/game/dotGuidePerch.ts
++++ b/src/game/dotGuidePerch.ts
+@@ -119,7 +119,7 @@ export function findTarget(topic: TopicId | undefined, v: GuideView): Target | n
+       for (const vi of v.vines) if (vi.vineType !== 'tree_climb') consider(vi.x, Math.min(vi.bottomY - 10, v.camY + v.cssH / v.zoom - 30), 30);
+       break;
+     case 'trunk':
+-      for (const vi of v.vines) if (vi.vineType === 'tree_climb') consider(vi.x, Math.max(vi.topY + 40, Math.min(vi.bottomY - 40, v.py - 70)), 34);
++      for (const vi of v.vines) if (vi.vineType === 'tree_climb' && (vi.x - cx) * f > 0) consider(vi.x, Math.max(vi.topY + 40, Math.min(vi.bottomY - 40, v.py - 70)), 34);
+       break;
+     case 'rope':
+       for (const r of v.ropes) {
+TAP version 13
+# Subtest: the HUD's pickup flight starts at his middle (his x), not 22 px ahead of it
+ok 1 - the HUD's pickup flight starts at his middle (his x), not 22 px ahead of it
+  ---
+  duration_ms: 336.197244
+  type: 'test'
+  ...
+# Subtest: 2-2's breathing rows are aimed from the live game's point (x + width / 2: heroPoint.ts breathFrom), not his middle
+ok 2 - 2-2's breathing rows are aimed from the live game's point (x + width / 2: heroPoint.ts breathFrom), not his middle
+  ---
+  duration_ms: 119.952384
+  type: 'test'
+  ...
+# Subtest: 2-2's breathing row notes his arrival when x + width / 2 reaches its mark (his middle still 22 px short of it)
+ok 3 - 2-2's breathing row notes his arrival when x + width / 2 reaches its mark (his middle still 22 px short of it)
+  ---
+  duration_ms: 107.847734
+  type: 'test'
+  ...
+# Subtest: the breath watch is the one engine reader on breathFrom, and both of its readers use it (listed by name)
+ok 4 - the breath watch is the one engine reader on breathFrom, and both of its readers use it (listed by name)
+  ---
+  duration_ms: 7.654253
+  type: 'test'
+  ...
+# Subtest: no engine.ts reader adds half his width to his x or his height to his feet (but the next job's three, by name)
+ok 5 - no engine.ts reader adds half his width to his x or his height to his feet (but the next job's three, by name)
+  ---
+  duration_ms: 9.711183
+  type: 'test'
+  ...
+# Subtest: findTarget's found-or-not, which the tip queue and the struggle help decide on, is the same from his middle and from px + pw / 2
+not ok 6 - findTarget's found-or-not, which the tip queue and the struggle help decide on, is the same from his middle and from px + pw / 2
+  ---
+  duration_ms: 5850.896669
+  type: 'test'
+  location: '/tmp/claude-0/s/535105488691/scratchpad/wt-plant/src/game/heroMidRead.test.ts:119:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    a decision topic found from one read and not the other
+    + actual - expected
+    
+    + [
+    +   '1-7 x 19161 facing 1 trunk: from his middle true, from px + pw / 2 false',
+    +   '1-7 x 19161 facing -1 trunk: from his middle false, from px + pw / 2 true',
+    +   '3-4 x 9663 facing 1 trunk: from his middle true, from px + pw / 2 false',
+    +   '3-4 x 9663 facing -1 trunk: from his middle false, from px + pw / 2 true',
+    +   '3-4 x 18363 facing 1 trunk: from his middle true, from px + pw / 2 false',
+    +   '3-4 x 18363 facing -1 trunk: from his middle false, from px + pw / 2 true',
+    +   '8-5 x 828 facing 1 trunk: from his middle true, from px + pw / 2 false',
+    +   '8-5 x 828 facing -1 trunk: from his middle false, from px + pw / 2 true',
+    +   '8-5 x 1770 facing 1 trunk: from his middle true, from px + pw / 2 false',
+    +   '8-5 x 1770 facing -1 trunk: from his middle false, from px + pw / 2 true',
+    +   '8-5 x 4282 facing 1 trunk: from his middle true, from px + pw / 2 false',
+    +   '8-5 x 4282 facing -1 trunk: from his middle false, from px + pw / 2 true',
+    +   '8-5 x 9620 facing 1 trunk: from his middle true, from px + pw / 2 false',
+    +   '8-5 x 9620 facing -1 trunk: from his middle false, from px + pw / 2 true',
+    +   '8-5 x 20924 facing 1 trunk: from his middle true, from px + pw / 2 false',
+    +   '8-5 x 20924 facing -1 trunk: from his middle false, from px + pw / 2 true',
+    +   '8-5 x 823 facing 1 trunk: from his middle true, from px + pw / 2 false',
+    +   '8-5 x 823 facing -1 trunk: from his middle false, from px + pw / 2 true',
+    +   '8-5 x 1774 facing 1 trunk: from his middle true, from px + pw / 2 false',
+    +   '8-5 x 1774 facing -1 trunk: from his middle false, from px + pw / 2 true',
+    +   '8-5 x 2960 facing 1 trunk: from his middle true, from px + pw / 2 false',
+    +   '8-5 x 2960 facing -1 trunk: from his middle false, from px + pw / 2 true',
+    +   '8-5 x 4277 facing 1 trunk: from his middle true, from px + pw / 2 false',
+    +   '8-5 x 4277 facing -1 trunk: from his middle false, from px + pw / 2 true',
+    +   '8-5 x 5491 facing 1 trunk: from his middle true, from px + pw / 2 false',
+    +   '8-5 x 5491 facing -1 trunk: from his middle false, from px + pw / 2 true',
+    +   '8-5 x 8603 facing 1 trunk: from his middle true, from px + pw / 2 false',
+    +   '8-5 x 8603 facing -1 trunk: from his middle false, from px + pw / 2 true',
+    +   '8-5 x 9620 facing 1 trunk: from his middle true, from px + pw / 2 false',
+    +   '8-5 x 9620 facing -1 trunk: from his middle false, from px + pw / 2 true',
+    +   '8-5 x 11564 facing 1 trunk: from his middle true, from px + pw / 2 false',
+    +   '8-5 x 11564 facing -1 trunk: from his middle false, from px + pw / 2 true',
+    +   '8-5 x 12246 facing 1 trunk: from his middle true, from px + pw / 2 false',
+    +   '8-5 x 12246 facing -1 trunk: from his middle false, from px + pw / 2 true',
+    +   '8-5 x 12940 facing 1 trunk: from his middle true, from px + pw / 2 false',
+    +   '8-5 x 12940 facing -1 trunk: from his middle false, from px + pw / 2 true',
+    +   '8-5 x 14518 facing 1 trunk: from his middle true, from px + pw / 2 false',
+    +   '8-5 x 14518 facing -1 trunk: from his middle false, from px + pw / 2 true',
+    +   '8-5 x 16093 facing 1 trunk: from his middle true, from px + pw / 2 false',
+    +   '8-5 x 16093 facing -1 trunk: from his middle false, from px + pw / 2 true',
+    +   '8-5 x 17108 facing 1 trunk: from his middle true, from px + pw / 2 false',
+    +   '8-5 x 17108 facing -1 trunk: from his middle false, from px + pw / 2 true',
+    +   '8-5 x 18783 facing 1 trunk: from his middle true, from px + pw / 2 false',
+    +   '8-5 x 18783 facing -1 trunk: from his middle false, from px + pw / 2 true',
+    +   '8-5 x 19306 facing 1 trunk: from his middle true, from px + pw / 2 false',
+    +   '8-5 x 19306 facing -1 trunk: from his middle false, from px + pw / 2 true',
+    +   '8-5 x 20915 facing 1 trunk: from his middle true, from px + pw / 2 false',
+    +   '8-5 x 20915 facing -1 trunk: from his middle false, from px + pw / 2 true',
+    +   '8-5 x 22080 facing 1 trunk: from his middle true, from px + pw / 2 false',
+    +   '8-5 x 22080 facing -1 trunk: from his middle false, from px + pw / 2 true',
+    +   '8-5 x 22789 facing 1 trunk: from his middle true, from px + pw / 2 false',
+    +   '8-5 x 22789 facing -1 trunk: from his middle false, from px + pw / 2 true',
+    +   '8-5 x 23767 facing 1 trunk: from his middle true, from px + pw / 2 false',
+    +   '8-5 x 23767 facing -1 trunk: from his middle false, from px + pw / 2 true',
+    +   '8-5 x 24483 facing 1 trunk: from his middle true, from px + pw / 2 false',
+    +   '8-5 x 24483 facing -1 trunk: from his middle false, from px + pw / 2 true',
+    +   '8-5 x 26374 facing 1 trunk: from his middle true, from px + pw / 2 false',
+    +   '8-5 x 26374 facing -1 trunk: from his middle false, from px + pw / 2 true',
+    +   '8-5 x 28964 facing 1 trunk: from his middle true, from px + pw / 2 false',
+    +   '8-5 x 28964 facing -1 trunk: from his middle false, from px + pw / 2 true',
+    +   '8-5 x 29854 facing 1 trunk: from his middle true, from px + pw / 2 false',
+    +   '8-5 x 29854 facing -1 trunk: from his middle false, from px + pw / 2 true'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '1-7 x 19161 facing 1 trunk: from his middle true, from px + pw / 2 false'
+    1: '1-7 x 19161 facing -1 trunk: from his middle false, from px + pw / 2 true'
+    2: '3-4 x 9663 facing 1 trunk: from his middle true, from px + pw / 2 false'
+    3: '3-4 x 9663 facing -1 trunk: from his middle false, from px + pw / 2 true'
+    4: '3-4 x 18363 facing 1 trunk: from his middle true, from px + pw / 2 false'
+    5: '3-4 x 18363 facing -1 trunk: from his middle false, from px + pw / 2 true'
+    6: '8-5 x 828 facing 1 trunk: from his middle true, from px + pw / 2 false'
+    7: '8-5 x 828 facing -1 trunk: from his middle false, from px + pw / 2 true'
+    8: '8-5 x 1770 facing 1 trunk: from his middle true, from px + pw / 2 false'
+    9: '8-5 x 1770 facing -1 trunk: from his middle false, from px + pw / 2 true'
+    10: '8-5 x 4282 facing 1 trunk: from his middle true, from px + pw / 2 false'
+    11: '8-5 x 4282 facing -1 trunk: from his middle false, from px + pw / 2 true'
+    12: '8-5 x 9620 facing 1 trunk: from his middle true, from px + pw / 2 false'
+    13: '8-5 x 9620 facing -1 trunk: from his middle false, from px + pw / 2 true'
+    14: '8-5 x 20924 facing 1 trunk: from his middle true, from px + pw / 2 false'
+    15: '8-5 x 20924 facing -1 trunk: from his middle false, from px + pw / 2 true'
+    16: '8-5 x 823 facing 1 trunk: from his middle true, from px + pw / 2 false'
+    17: '8-5 x 823 facing -1 trunk: from his middle false, from px + pw / 2 true'
+    18: '8-5 x 1774 facing 1 trunk: from his middle true, from px + pw / 2 false'
+    19: '8-5 x 1774 facing -1 trunk: from his middle false, from px + pw / 2 true'
+    20: '8-5 x 2960 facing 1 trunk: from his middle true, from px + pw / 2 false'
+    21: '8-5 x 2960 facing -1 trunk: from his middle false, from px + pw / 2 true'
+    22: '8-5 x 4277 facing 1 trunk: from his middle true, from px + pw / 2 false'
+    23: '8-5 x 4277 facing -1 trunk: from his middle false, from px + pw / 2 true'
+    24: '8-5 x 5491 facing 1 trunk: from his middle true, from px + pw / 2 false'
+    25: '8-5 x 5491 facing -1 trunk: from his middle false, from px + pw / 2 true'
+    26: '8-5 x 8603 facing 1 trunk: from his middle true, from px + pw / 2 false'
+    27: '8-5 x 8603 facing -1 trunk: from his middle false, from px + pw / 2 true'
+    28: '8-5 x 9620 facing 1 trunk: from his middle true, from px + pw / 2 false'
+    29: '8-5 x 9620 facing -1 trunk: from his middle false, from px + pw / 2 true'
+    30: '8-5 x 11564 facing 1 trunk: from his middle true, from px + pw / 2 false'
+    31: '8-5 x 11564 facing -1 trunk: from his middle false, from px + pw / 2 true'
+    32: '8-5 x 12246 facing 1 trunk: from his middle true, from px + pw / 2 false'
+    33: '8-5 x 12246 facing -1 trunk: from his middle false, from px + pw / 2 true'
+    34: '8-5 x 12940 facing 1 trunk: from his middle true, from px + pw / 2 false'
+    35: '8-5 x 12940 facing -1 trunk: from his middle false, from px + pw / 2 true'
+    36: '8-5 x 14518 facing 1 trunk: from his middle true, from px + pw / 2 false'
+    37: '8-5 x 14518 facing -1 trunk: from his middle false, from px + pw / 2 true'
+    38: '8-5 x 16093 facing 1 trunk: from his middle true, from px + pw / 2 false'
+    39: '8-5 x 16093 facing -1 trunk: from his middle false, from px + pw / 2 true'
+    40: '8-5 x 17108 facing 1 trunk: from his middle true, from px + pw / 2 false'
+    41: '8-5 x 17108 facing -1 trunk: from his middle false, from px + pw / 2 true'
+    42: '8-5 x 18783 facing 1 trunk: from his middle true, from px + pw / 2 false'
+    43: '8-5 x 18783 facing -1 trunk: from his middle false, from px + pw / 2 true'
+    44: '8-5 x 19306 facing 1 trunk: from his middle true, from px + pw / 2 false'
+    45: '8-5 x 19306 facing -1 trunk: from his middle false, from px + pw / 2 true'
+    46: '8-5 x 20915 facing 1 trunk: from his middle true, from px + pw / 2 false'
+    47: '8-5 x 20915 facing -1 trunk: from his middle false, from px + pw / 2 true'
+    48: '8-5 x 22080 facing 1 trunk: from his middle true, from px + pw / 2 false'
+    49: '8-5 x 22080 facing -1 trunk: from his middle false, from px + pw / 2 true'
+    50: '8-5 x 22789 facing 1 trunk: from his middle true, from px + pw / 2 false'
+    51: '8-5 x 22789 facing -1 trunk: from his middle false, from px + pw / 2 true'
+    52: '8-5 x 23767 facing 1 trunk: from his middle true, from px + pw / 2 false'
+    53: '8-5 x 23767 facing -1 trunk: from his middle false, from px + pw / 2 true'
+    54: '8-5 x 24483 facing 1 trunk: from his middle true, from px + pw / 2 false'
+    55: '8-5 x 24483 facing -1 trunk: from his middle false, from px + pw / 2 true'
+    56: '8-5 x 26374 facing 1 trunk: from his middle true, from px + pw / 2 false'
+    57: '8-5 x 26374 facing -1 trunk: from his middle false, from px + pw / 2 true'
+    58: '8-5 x 28964 facing 1 trunk: from his middle true, from px + pw / 2 false'
+    59: '8-5 x 28964 facing -1 trunk: from his middle false, from px + pw / 2 true'
+    60: '8-5 x 29854 facing 1 trunk: from his middle true, from px + pw / 2 false'
+    61: '8-5 x 29854 facing -1 trunk: from his middle false, from px + pw / 2 true'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/535105488691/scratchpad/wt-plant/src/game/heroMidRead.test.ts:158:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 5
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9846.843145
+EXIT 1

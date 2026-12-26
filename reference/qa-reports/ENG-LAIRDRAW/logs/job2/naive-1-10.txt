@@ -1,0 +1,9 @@
+1-10 mash     Easy   won 6/6  median 19 s  boss health left median 0%  hearts lost median 4  lives left median 3  openings used 18/18  first hit in an opening at 6 s  hurt by sweep 18
+1-10 mash     Normal won 6/6  median 19 s  boss health left median 0%  hearts lost median 4  lives left median 3  openings used 18/18  first hit in an opening at 6 s  hurt by sweep 12
+1-10 glow     Easy   won 6/6  median 21 s  boss health left median 0%  hearts lost median 3  lives left median 3  openings used 18/18  first hit in an opening at 6 s  hurt by sweep 18
+   said: -1s "When he rears back, get off the ground: the tree, the stump or the vine. Then punch his head!" | 8s "Little snakes! Punch them, and keep an eye on Venom Fang."
+1-10 glow     Normal won 6/6  median 21 s  boss health left median 0%  hearts lost median 4  lives left median 3  openings used 19/19  first hit in an opening at 6 s  hurt by sweep 19
+   said: -1s "When he rears back, get off the ground: the tree, the stump or the vine. Then punch his head!" | 8s "Little snakes! Punch them, and keep an eye on Venom Fang."
+1-10 glowaway Easy   won 6/6  median 21 s  boss health left median 0%  hearts lost median 2  lives left median 3  openings used 18/18  first hit in an opening at 6 s  hurt by sweep 3
+1-10 glowaway Normal won 6/6  median 22 s  boss health left median 0%  hearts lost median 5  lives left median 2  openings used 18/20  first hit in an opening at 6 s  hurt by sweep 18
+EXIT 0

@@ -1,0 +1,50 @@
+TAP version 13
+# Subtest: 5-1 on Easy in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 1 - 5-1 on Easy in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 13478.831832
+  type: 'test'
+  ...
+# Subtest: 5-2 on Easy in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 2 - 5-2 on Easy in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 22118.918245
+  type: 'test'
+  ...
+# Subtest: 5-3 on Easy in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 3 - 5-3 on Easy in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 24436.164641
+  type: 'test'
+  ...
+# Subtest: 5-4 on Easy in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 4 - 5-4 on Easy in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 13676.788059
+  type: 'test'
+  ...
+# Subtest: 5-5 on Easy in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 5 - 5-5 on Easy in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 4719.65352
+  type: 'test'
+  ...
+# Subtest: 5-2 on Easy: a petal planted out of his reach is caught
+ok 6 - 5-2 on Easy: a petal planted out of his reach is caught
+  ---
+  duration_ms: 21187.853803
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 100658.808955
+
+real	1m40.940s
+user	1m48.012s
+sys	0m1.203s

@@ -1,0 +1,546 @@
+TAP version 13
+# \# planted: "on the turning spire: a moving platform at x 905 (the spire draws solid and crumbling ledges)" / "on the turning spire: a snake at x 1500 (no creature has a round draw yet)"
+# Subtest: the projecting context: each call drawn at its own point round the spire; behind the rock skipped; a path point held at the edge; one turn on, the same
+ok 1 - the projecting context: each call drawn at its own point round the spire; behind the rock skipped; a path point held at the edge; one turn on, the same
+  ---
+  duration_ms: 1.778885
+  type: 'test'
+  ...
+# Subtest: normal: the moves toy passes the level check, every thing on it is a kind the spire draws round
+ok 2 - normal: the moves toy passes the level check, every thing on it is a kind the spire draws round
+  ---
+  duration_ms: 95.264462
+  type: 'test'
+  ...
+# Subtest: easy: the moves toy passes the level check, every thing on it is a kind the spire draws round
+ok 3 - easy: the moves toy passes the level check, every thing on it is a kind the spire draws round
+  ---
+  duration_ms: 8.464572
+  type: 'test'
+  ...
+# Subtest: PLANT: a moving platform and a creature laid on the spire: the kind table names both, and the level check refuses the stage
+ok 4 - PLANT: a moving platform and a creature laid on the spire: the kind table names both, and the level check refuses the stage
+  ---
+  duration_ms: 4.841
+  type: 'test'
+  ...
+# Subtest: the bots: kid normal climbs the moves toy ring by ring, making each move, with no rescue
+not ok 5 - the bots: kid normal climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 1347.183127
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/spireMoves.test.ts:96:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    kid normal: ended stranded at 80.3 s ({"crumble":false,"rope":true,"climb":3,"gust":true,"frond":false,"glide":true}; stuck [{"x":931,"y":1500,"t":1.1,"dur":20,"what":"the way on is 90 px up","step":null,"dip":null,"puzzle":false,"rescued":true},{"x":4141,"y":690,"t":55,"dur":0,"what":"fell back down from here 3 times","step":null,"dip":null,"puzzle":false,"rescued":true},{"x":5261,"y":420,"t":80.3,"dur":0,"what":"fell back down from here 3 times","step":null,"dip":null,"puzzle":false,"rescued":true}])
+    + actual - expected
+    
+    + 'stranded'
+    - 'shrine'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'shrine'
+  actual: 'stranded'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/spireMoves.test.ts:116:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the bots: kid easy climbs the moves toy ring by ring, making each move, with no rescue
+not ok 6 - the bots: kid easy climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 902.44894
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/spireMoves.test.ts:96:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    kid easy: rescued
+    + actual - expected
+    
+    + [
+    +   {
+    +     dip: null,
+    +     dur: 20,
+    +     puzzle: false,
+    +     rescued: true,
+    +     step: null,
+    +     t: 1.1,
+    +     what: 'the way on is 90 px up',
+    +     x: 931,
+    +     y: 1500
+    +   },
+    +   {
+    +     dip: null,
+    +     dur: 0,
+    +     puzzle: false,
+    +     rescued: true,
+    +     step: null,
+    +     t: 56.4,
+    +     what: 'fell back down from here 3 times',
+    +     x: 4141,
+    +     y: 690
+    +   }
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0:
+      x: 931
+      y: 1500
+      t: 1.1
+      dur: 20
+      what: 'the way on is 90 px up'
+      step: ~
+      dip: ~
+      puzzle: false
+      rescued: true
+    1:
+      x: 4141
+      y: 690
+      t: 56.4
+      dur: 0
+      what: 'fell back down from here 3 times'
+      step: ~
+      dip: ~
+      puzzle: false
+      rescued: true
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/spireMoves.test.ts:117:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the bots: adult normal climbs the moves toy ring by ring, making each move, with no rescue
+not ok 7 - the bots: adult normal climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 427.024161
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/spireMoves.test.ts:96:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    adult normal: rescued
+    + actual - expected
+    
+    + [
+    +   {
+    +     dip: null,
+    +     dur: 20,
+    +     puzzle: false,
+    +     rescued: true,
+    +     step: null,
+    +     t: 1.1,
+    +     what: 'the way on is 90 px up',
+    +     x: 925,
+    +     y: 1500
+    +   },
+    +   {
+    +     dip: null,
+    +     dur: 20,
+    +     puzzle: false,
+    +     rescued: true,
+    +     step: null,
+    +     t: 25.8,
+    +     what: 'nothing in the way the bot can see',
+    +     x: 1290,
+    +     y: 1230
+    +   },
+    +   {
+    +     dip: null,
+    +     dur: 0,
+    +     puzzle: false,
+    +     rescued: true,
+    +     step: null,
+    +     t: 69.8,
+    +     what: 'fell back down from here 3 times',
+    +     x: 4141,
+    +     y: 690
+    +   }
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0:
+      x: 925
+      y: 1500
+      t: 1.1
+      dur: 20
+      what: 'the way on is 90 px up'
+      step: ~
+      dip: ~
+      puzzle: false
+      rescued: true
+    1:
+      x: 1290
+      y: 1230
+      t: 25.8
+      dur: 20
+      what: 'nothing in the way the bot can see'
+      step: ~
+      dip: ~
+      puzzle: false
+      rescued: true
+    2:
+      x: 4141
+      y: 690
+      t: 69.8
+      dur: 0
+      what: 'fell back down from here 3 times'
+      step: ~
+      dip: ~
+      puzzle: false
+      rescued: true
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/spireMoves.test.ts:117:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the bots: adult easy climbs the moves toy ring by ring, making each move, with no rescue
+not ok 8 - the bots: adult easy climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 145.984397
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/spireMoves.test.ts:96:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    adult easy: rescued
+    + actual - expected
+    
+    + [
+    +   {
+    +     dip: null,
+    +     dur: 20,
+    +     puzzle: false,
+    +     rescued: true,
+    +     step: null,
+    +     t: 1.1,
+    +     what: 'the way on is 90 px up',
+    +     x: 925,
+    +     y: 1500
+    +   },
+    +   {
+    +     dip: null,
+    +     dur: 0,
+    +     puzzle: false,
+    +     rescued: true,
+    +     step: null,
+    +     t: 44.1,
+    +     what: 'fell back down from here 3 times',
+    +     x: 4141,
+    +     y: 690
+    +   }
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0:
+      x: 925
+      y: 1500
+      t: 1.1
+      dur: 20
+      what: 'the way on is 90 px up'
+      step: ~
+      dip: ~
+      puzzle: false
+      rescued: true
+    1:
+      x: 4141
+      y: 690
+      t: 44.1
+      dur: 0
+      what: 'fell back down from here 3 times'
+      step: ~
+      dip: ~
+      puzzle: false
+      rescued: true
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/spireMoves.test.ts:117:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the bots: child normal climbs the moves toy ring by ring, making each move, with no rescue
+not ok 9 - the bots: child normal climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 200.851655
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/spireMoves.test.ts:96:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    child normal: ended stranded at 53.8 s ({"crumble":true,"rope":false,"climb":1,"gust":false,"frond":false,"glide":true}; stuck [{"x":3806,"y":1500,"t":4.4,"dur":18.2,"what":"in a dip 270 px deep, the way on is 540 px up","step":null,"dip":270,"puzzle":false,"rescued":false},{"x":4036,"y":960,"t":22.7,"dur":0,"what":"fell back down from here 8 times","step":null,"dip":null,"puzzle":false,"rescued":true},{"x":5214,"y":690,"t":33.8,"dur":20,"what":"in a dip 270 px deep, the way on is 270 px up","step":null,"dip":270,"puzzle")
+    + actual - expected
+    
+    + 'stranded'
+    - 'shrine'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'shrine'
+  actual: 'stranded'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/spireMoves.test.ts:116:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the bots: child easy climbs the moves toy ring by ring, making each move, with no rescue
+not ok 10 - the bots: child easy climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 325.813543
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/spireMoves.test.ts:96:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    child easy: ended stranded at 63.7 s ({"crumble":true,"rope":true,"climb":1,"gust":true,"frond":false,"glide":false}; stuck [{"x":3374,"y":960,"t":32.6,"dur":12.5,"what":"in a dip 270 px deep","step":null,"dip":270,"puzzle":false,"rescued":false},{"x":4943,"y":960,"t":45.5,"dur":11.4,"what":"in a dip 270 px deep, the way on is 540 px up","step":null,"dip":270,"puzzle":false,"rescued":false},{"x":5241,"y":420,"t":63.7,"dur":0,"what":"fell back down from here 8 times","step":null,"dip":null,"puzzle":false,"rescued":true})
+    + actual - expected
+    
+    + 'stranded'
+    - 'shrine'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'shrine'
+  actual: 'stranded'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/spireMoves.test.ts:116:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the bots: middle normal climbs the moves toy ring by ring, making each move, with no rescue
+not ok 11 - the bots: middle normal climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 337.41284
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/spireMoves.test.ts:96:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    middle normal: rescued
+    + actual - expected
+    
+    + [
+    +   {
+    +     dip: null,
+    +     dur: 20,
+    +     puzzle: false,
+    +     rescued: true,
+    +     step: null,
+    +     t: 5.5,
+    +     what: 'the way on is 113 px up',
+    +     x: 965,
+    +     y: 1500
+    +   },
+    +   {
+    +     dip: null,
+    +     dur: 0,
+    +     puzzle: false,
+    +     rescued: true,
+    +     step: null,
+    +     t: 81.1,
+    +     what: 'fell back down from here 8 times',
+    +     x: 4141,
+    +     y: 690
+    +   }
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0:
+      x: 965
+      y: 1500
+      t: 5.5
+      dur: 20
+      what: 'the way on is 113 px up'
+      step: ~
+      dip: ~
+      puzzle: false
+      rescued: true
+    1:
+      x: 4141
+      y: 690
+      t: 81.1
+      dur: 0
+      what: 'fell back down from here 8 times'
+      step: ~
+      dip: ~
+      puzzle: false
+      rescued: true
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/spireMoves.test.ts:117:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the bots: middle easy climbs the moves toy ring by ring, making each move, with no rescue
+not ok 12 - the bots: middle easy climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 218.529271
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/spireMoves.test.ts:96:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    middle easy: rescued
+    + actual - expected
+    
+    + [
+    +   {
+    +     dip: null,
+    +     dur: 0,
+    +     puzzle: false,
+    +     rescued: true,
+    +     step: null,
+    +     t: 45,
+    +     what: 'fell back down from here 8 times',
+    +     x: 4141,
+    +     y: 690
+    +   }
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0:
+      x: 4141
+      y: 690
+      t: 45
+      dur: 0
+      what: 'fell back down from here 8 times'
+      step: ~
+      dip: ~
+      puzzle: false
+      rescued: true
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/spireMoves.test.ts:117:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the bots: expert normal climbs the moves toy ring by ring, making each move, with no rescue
+not ok 13 - the bots: expert normal climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 119.768133
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/spireMoves.test.ts:96:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    expert normal: rescued
+    + actual - expected
+    
+    + [
+    +   {
+    +     dip: 270,
+    +     dur: 20,
+    +     puzzle: false,
+    +     rescued: true,
+    +     step: null,
+    +     t: 4,
+    +     what: 'in a dip 270 px deep, the way on is 540 px up',
+    +     x: 3987,
+    +     y: 1500
+    +   },
+    +   {
+    +     dip: null,
+    +     dur: 0,
+    +     puzzle: false,
+    +     rescued: true,
+    +     step: null,
+    +     t: 53.8,
+    +     what: 'fell back down from here 8 times',
+    +     x: 4141,
+    +     y: 690
+    +   }
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0:
+      x: 3987
+      y: 1500
+      t: 4
+      dur: 20
+      what: 'in a dip 270 px deep, the way on is 540 px up'
+      step: ~
+      dip: 270
+      puzzle: false
+      rescued: true
+    1:
+      x: 4141
+      y: 690
+      t: 53.8
+      dur: 0
+      what: 'fell back down from here 8 times'
+      step: ~
+      dip: ~
+      puzzle: false
+      rescued: true
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/spireMoves.test.ts:117:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 4
+# fail 9
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6082.03194
+EXIT 1

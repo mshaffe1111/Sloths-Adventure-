@@ -72,25 +72,27 @@ export const FIRST_OF: Readonly<Record<string, string>> = {
   'hint.4-8.knot': 'knot',
   'hint.4-8.tear': 'netting',
   // World 5 (its things, w5Lines.ts W5_THING_TIPS: a reminder of one is the same thing)
-  'w5.still': 'stillness',
-  'w5.chair': 'chair',
-  'hint.5-2.rules': 'chair',
-  'w5.cake': 'cake',
-  'w5.ate': 'cake',
-  'w5.butler': 'butler',
-  'w5.pot': 'pot',
-  'w5.thread': 'thread',
-  'hint.5-2.doze': 'dozing',
-  'w5.sheet': 'sheet',
-  'w5.orchid': 'orchid',
-  'w5.sway': 'orchid',
-  'w5.cocoon': 'cocoon',
-  'w5.silk': 'silk',
+  'w5.soft': 'soft',
+  // (held in a seat: its own thing, so the wiggle is said on Tips the first time he sits, after the soft line was heard)
+  'w5.sat': 'softSeat',
+  'w5.stump': 'stump',
+  'w5.trolley': 'trolley',
+  'w5.bloom': 'bloom',
+  'w5.follow': 'followChair', 'w5.back': 'chairBack', // ENG-W5C
+  // (ENG-W5E)
+  'w5.pads': 'leafPad',
+  'w5.silkline': 'silkLine',
+  'w5.jelly': 'jelly', 'w5.cookie': 'cookie', 'w5.shell': 'shell', // (ENG-W5D)
+  // [ENG-W5F]
+  'w5.post': 'orchidPost',
+  'w5.warmSteam': 'warmSteam',
+  'w5.plant': 'orchidPlant',
+  'w5.cloth': 'cloth', 'w5.tug': 'tug', 'w5.pour': 'pour', 'w5.cup': 'cup', 'w5.rail': 'rail', 'w5.duck': 'duckTea', // ENG-W5G
+  // ── ENG-W5H ──
+  'w5.moon': 'moonflower',
+  'w5.room': 'room',
+  // ── /ENG-W5H ──
   'hint.5-4.chain': 'silk',
-  'w5.spider': 'spider',
-  'w5.seamstress': 'seamstress',
-  'w5.hummed': 'hum',
-  'w5.steam': 'pot',
   // World 6 (gen2: its lines have no rows, so they are keyed by their words)
   'Poison frog. Stomp it, never touch it.': 'poisonFrog',
   "The water's watching. Duck into the roots!": 'waterWatch',
@@ -302,9 +304,10 @@ export function laidAhead(thing: string, hints: readonly { x?: number; text: str
  * ENG-DOTQ (the lead's ruling 12-19 12:52 PM): a line the level lays at a place (its teach or its story line), not shown yet, is due
  * within `dist` px ahead of him (`dir` as laidAhead). A repeat of a general line does not start then: it would yield to that line at once.
  */
-export function laidSoon(hints: readonly { x?: number; text: string; teach?: true; story?: string; shown?: boolean; beforeX?: number }[], x: number, dir: 1 | -1 | 0, dist: number): boolean {
+export function laidSoon(hints: readonly { x?: number; text: string; teach?: true; story?: string; shown?: boolean; beforeX?: number; after?: number }[], x: number, dir: 1 | -1 | 0, dist: number): boolean {
   return hints.some((h) => {
-    if (h.x === undefined || h.shown || !(h.teach || h.story) || (h.beforeX !== undefined && x > h.beforeX)) return false;
+    // (a line that waits to be needed is not due as he comes to its place: waitLine.ts)
+    if (h.x === undefined || h.shown || h.after !== undefined || !(h.teach || h.story) || (h.beforeX !== undefined && x > h.beforeX)) return false;
     const ahead = dir === 0 ? Math.abs(h.x - x) : (h.x - x) * dir;
     return ahead >= 0 && ahead <= dist;
   });

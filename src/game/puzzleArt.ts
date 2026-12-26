@@ -153,3 +153,6 @@ export function drawKitDecor(
     ctx.restore();
   }
 }
+
+// ENG-W5D: the sheet itself, for the feast's one lookup (w5FeastArt.ts: the sleeping beetle's two painted frames); null until it has loaded
+export const kitSheet = (): HTMLImageElement | null => (kitArtReady() ? img : null);

@@ -9,6 +9,7 @@
  * Memory (atlasLoader.ts): preloading a stage in another world counts as entering that world, so the last world's sheets are let go
  * first and two worlds' sheets are never held at once; only the one stage's sheets are asked for.
  */
+import { W6_DECK_URL, w6DeckReady } from './w6Deck.ts';
 import { w3CapsReady } from './w3CapsArt.ts';
 import { W3CAPS_URL } from './w3CapsData.ts';
 import { W17_URLS, w17Ready } from './w17Art.ts';
@@ -17,6 +18,7 @@ import { BUD_URLS, budArtLoad } from './budArt.ts';
 import { KEEP_URLS, keepArtLoad } from './keepArt.ts';
 import { VIEW_URLS, viewArtLoad } from './pieces/viewPiece.ts';
 import { CRUMBLE_ART_URL, crumbleArtReady } from './crumbleArt.ts';
+import { DRY_BOUGH_URL, dryBoughReady } from './dryBough.ts';
 import { W7_FACE_URLS, w7FaceReady } from './w7FaceArt.ts';
 import { w810FaceReady } from './w810FaceArt.ts';
 import { FACE810_URL } from './w810FaceData.ts';
@@ -28,8 +30,8 @@ import { W7_PUZZLE_URLS, w7PuzzleReady } from './w7PuzzleArt.ts';
 import { SENTRY_URLS, sentryReady } from './sentrySprite.ts';
 import { W7_CHAIRS_URL, w7ChairsReady } from './w7ChairsArt.ts';
 import { W7_TEMPLE_URLS, w7TempleReady } from './w7TempleArt.ts';
-import { enterWorld, releaseSheets, warmSheets, whenSheetsReady } from './atlasLoader.ts';
-import { creatureAnimUrl, warmCreatureAnims } from './creatureAnim.ts';
+import { enterWorld, pendingSheets, releaseSheets, warmSheets, whenSheetsReady } from './atlasLoader.ts';
+import { creatureAnimUrl, askedAnims, idleAnimUrls, warmCreatureAnims } from './creatureAnim.ts';
 import { BACK_URL, DOT_BRIDGES_URL, DOT_PROPS_URL, dotPropsReady, warmDotSheets } from './dotFlightArt.ts';
 import { DOT_ATLAS_URL } from './dotSprite.ts';
 import { kitUrl, paintedKitEnabled, PROTO2_URL, PROTO3_URL, rockSheetReady, warmKit, warmProto2, warmProto3 } from './protoArt.ts';
@@ -43,12 +45,14 @@ import { W39_URLS, warm39All } from './w39Art.ts';
 import { friendsArtUrls, warmFriendsArt } from './friendsArt.ts';
 import { GIANT_URLS } from './giantArtData.ts';
 import { railArtReady, thornUrls } from './railArt.ts';
-import { W4_PROPS_URL, w4ArtReady } from './w4Art.ts';
+import { W2_MEND_URL, w2MendReady } from './w2Mend.ts';
+import { W4_BELLIES_URL, W4_PROPS_URL, w4ArtReady, w4BelliesReady } from './w4Art.ts';
 import { W4_GRIT_URL, w4GritReady } from './w4Grit.ts';
 import { PETAL_SET_IDS, PETAL_SETS, petalsReady } from './petalSprites.ts';
-import { W5_PROPS_URL, w5ArtReady } from './w5Art.ts';
+import { W5_PROPS_URL, W5B_PROPS_URL, w5ArtReady, w5bArtReady } from './w5Art.ts';
 import { KIT_ART_URL, kitArtReady } from './puzzleArt.ts';
 import { NIGHT_ART_URL, nightArtReady } from './meecaNightArt.ts';
+import { dropMoonflower, MOONFLOWER_URL, moonflowerReady } from './w5MoonArt.ts';
 import { jennifurSpriteReady, MEECA_STANDARD_URL } from './jennifurSprite.ts';
 import { MEECA_CARVE_URL } from './meecaCarveData.ts';
 import { MEECA_BLANKET_URL } from './meecaBlanketData.ts';
@@ -57,7 +61,7 @@ import { BACKDROP_WAIT_MS, backdropReady, stageUsesCanopy } from './paintedBackd
 import { stageSheets } from './stageSheets.ts';
 import { ALWAYS } from './stageManifest.ts';
 import { loadPlain, plainUrls, warmPlain } from './plainSheets.ts';
-import { SPRITES, warmSprites } from './spriteSheets.ts';
+import { SPRITES, warmSprites, idleSpriteUrls } from './spriteSheets.ts';
 import { DOT_PERCH_URL, HUD_ATLAS_URL, hudArtReady, perchArtReady } from '../components/hud/painted.tsx';
 import { warmBounce } from './bounceArt.ts';
 import { BOUNCE_URL } from './bounceAtlasData.ts';
@@ -76,11 +80,12 @@ import { LEAVES_URL, warmLeaves } from './leafSprites.ts';
 import { HERO_VINE_URL, warmHeroVine } from './heroVine.ts';
 import { HERO_ROPE_URL, warmHeroRope } from './heroRope.ts';
 import { ROPE_KIT_URL, warmRopeKit } from './ropeArt.ts';
-import { BOSS_FX_URL, warmBossFx } from './bossFx.ts';
+import { BOSS_FX_URL, TOUCH_FX_URL, warmBossFx, warmTouchFx } from './bossFx.ts';
 import { BOSS_ATK_URL, bossAtkReady } from './bossAtk.ts';
 import { perfNote } from './perfLog.ts';
 import { groundUrl, hasGround, warmGround } from './groundPaint.ts';
 import { DRESS_URL, dressNewReady, dressNewUrl, dressReady } from './dressArt.ts';
+import { DRESS_UNDER_URL, dressUnderReady } from './dressUnder.ts';
 import { gateArtReady, gateUrl, pitWaterReady, pitWaterUrl, STAGE_ART_URL, stageArtReady } from './stageArt.ts';
 import { W1_PIT_URLS, w1PitsReady } from './w1Pits.ts';
 import { W1_CLUE_URL, W1_NEW_URL, w1ClueReady, w1NewReady } from './w1NewArt.ts';
@@ -111,9 +116,12 @@ export function start(keys: readonly string[]): string[] {
       const w = Number(k.slice(4));
       warmKit(w);
       urls.push(kitUrl(w));
+      if (w === 6) { w6DeckReady(); urls.push(W6_DECK_URL); } // (its thin floors, w6Deck.ts)
     } else if (k === 'w2-props') {
       riverArtReady();
       urls.push(W2_PROPS_URL);
+      w2MendReady(); // [ENG-W6MUD]
+      urls.push(W2_MEND_URL);
       // (and the safe river's shallow strip: asked for only at its first draw, that frame drew the DEEP sheet, a dark-teal slab, the look
       // of a river that costs a life, at the first safe river of every stage; BUILD-24d, safeRiverPreload.test.ts)
       safeRiverArtReady();
@@ -124,9 +132,14 @@ export function start(keys: readonly string[]): string[] {
     } else if (k === 'w4-props') {
       w4ArtReady();
       urls.push(W4_PROPS_URL);
+      w4BelliesReady(); // [ENG-W6MUD]
+      urls.push(W4_BELLIES_URL);
     } else if (k === 'w5-props') {
       w5ArtReady();
       urls.push(W5_PROPS_URL);
+      // (and World 5's second sheet: the trolley, the soft beds, the hop props, the bare stumps; ART-W5PROPS, ENG-W5B)
+      w5bArtReady();
+      urls.push(W5B_PROPS_URL);
     } else if (k === 'kit-pieces') {
       kitArtReady();
       urls.push(KIT_ART_URL);
@@ -139,6 +152,7 @@ export function start(keys: readonly string[]): string[] {
       if (url) {
         dressNewReady(w);
         urls.push(url);
+        if (w === 1) { dressUnderReady(); urls.push(DRESS_UNDER_URL); } // [ENG-W6MUD]
       }
     } else if (k === 'faces810') {
       w810FaceReady();
@@ -202,6 +216,9 @@ export function start(keys: readonly string[]): string[] {
       calmWaterReady();
       swimAtlasReady();
       urls.push(CALM_WATER_URL, SWIM_ATLAS_URL);
+    } else if (k === 'moonflower') {
+      moonflowerReady();
+      urls.push(MOONFLOWER_URL);
     } else if (k === 'meeca-night') {
       nightArtReady();
       urls.push(NIGHT_ART_URL);
@@ -298,6 +315,15 @@ export function start(keys: readonly string[]): string[] {
     } else if (k === 'hud') {
       hudArtReady();
       urls.push(HUD_ATLAS_URL);
+    } else if (k === 'boss-fx') {
+      warmBossFx();
+      urls.push(BOSS_FX_URL);
+    } else if (k === 'boss-atk') {
+      bossAtkReady();
+      urls.push(BOSS_ATK_URL);
+    } else if (k === 'dry-bough') {
+      dryBoughReady();
+      urls.push(DRY_BOUGH_URL);
     } else if (k === 'crumble-tile') {
       crumbleArtReady();
       urls.push(CRUMBLE_ART_URL);
@@ -368,12 +394,10 @@ export function preloadStage(cfg: Cfg, canvas: HTMLCanvasElement | null, live: (
     w4GritReady();
     urls.push(W4_GRIT_URL);
   }
-  // (the painted effects: every stage's dust puffs and hit sparks, a boss fight's warnings and hazards, and the wind of Dot's gusts)
-  warmBossFx();
-  urls.push(BOSS_FX_URL);
-  // (and the bosses' painted attacks: small, and a boss can close any world)
-  bossAtkReady();
-  urls.push(BOSS_ATK_URL);
+  // (the painted touches: every stage's dust puffs, hit sparks, splashes and feathers, and the wind. The bosses' own two sheets, 750 KB, are asked for
+  //  once the stage is built and holds what draws them: stageManifest.ts 'boss-fx', 'boss-atk')
+  warmTouchFx();
+  urls.push(TOUCH_FX_URL);
   // (the painted petals, every set: Worlds 2 and 5's weather and petals, and the petals blown about in Dot's flight too; a world's look
   //  may name its own set, scenery.ts Look.petals, and the sets are small)
   for (const set of PETAL_SET_IDS) {
@@ -395,6 +419,29 @@ export function preloadStage(cfg: Cfg, canvas: HTMLCanvasElement | null, live: (
     if (pending === mine) pending = null;
   });
   return done;
+}
+
+/** the stage whose animals are held, and the last one's (its own, by name) */
+let animalsOf = '';
+let animalsHere: ReadonlySet<string> = new Set();
+/**
+ * A stage is up (stageReady.ts, its first frame drawn under the card): the sheets of animals neither it nor the stage before it uses go. They used to stay until the
+ * world changed: by the ninth stage of World 5 about 190 MB of animals that stage never shows. Kept: those its plan or its built contents
+ * name (`keys`), and any asked for since it was made. The last stage's stay one stage longer: going back and forth between two neighbours
+ * loads nothing (World 5's took twice as long to open without it). The same stage started again lets nothing go, so a retry loads nothing.
+ */
+export function letAnimalsGo(cfg: Cfg, keys: readonly string[]): number {
+  if (cfg.id === animalsOf) return 0;
+  animalsOf = cfg.id;
+  // (and the moonflower's sheet, once a stage has none: 4.6 MB)
+  if (!keys.includes('moonflower')) dropMoonflower();
+  const plan = stageSheets(cfg, { hand: protoStageEnabled(), paint: paintedKitEnabled() });
+  const keep = new Set([...plan, ...keys].filter((k) => k.startsWith('foe:')).map((k) => k.slice(4)));
+  const here = new Set([...keep, ...askedAnims()]), both = new Set([...here, ...animalsHere, ...askedAnims(1)]);
+  animalsHere = here;
+  // (and one that only the last stage, or the story after it, asked for and that never came: nothing here waits for it. 7-5's story asks for Flicker, 1.6 MB, and 7-6's title card stood for him: DIRECT-63, 12-24)
+  const coming = new Set(pendingSheets());
+  return releaseSheets([...idleAnimUrls(both), ...idleSpriteUrls(both), ...idleAnimUrls(here).filter((u) => coming.has(u))]);
 }
 
 /**

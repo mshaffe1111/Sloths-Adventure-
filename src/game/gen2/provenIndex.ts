@@ -9,7 +9,7 @@ export const PROVEN_INDEX: Record<string, { n: number; version: string; load: ()
   '1-4': { n: 100, version: '698829e6', load: () => import('./proven/seeds-1-4.ts') },
   '1-5': { n: 150, version: '957ac56d', load: () => import('./proven/seeds-1-5.ts') },
   '1-6': { n: 100, version: 'e98480ba', load: () => import('./proven/seeds-1-6.ts') },
-  '1-7': { n: 100, version: '89b45774', load: () => import('./proven/seeds-1-7.ts') },
+  '1-7': { n: 100, version: '54e8888f', load: () => import('./proven/seeds-1-7.ts') },
   '1-8': { n: 100, version: 'd9089477', load: () => import('./proven/seeds-1-8.ts') },
   '1-9': { n: 100, version: 'a0046243', load: () => import('./proven/seeds-1-9.ts') },
   '2-1': { n: 100, version: '0c8ad7fe', load: () => import('./proven/seeds-2-1.ts') },

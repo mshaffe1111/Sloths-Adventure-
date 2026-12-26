@@ -1,0 +1,22 @@
+// children who do not know the trick (reads only). mash: walks up to him and punches all the time. glow: waits a little way off, goes for
+// the glow when it lights, never dodges. glow+move: the same, and walks away from him while he winds up
+const R = '/home/user/perfwt/base/src/game/';
+const { BossPlay } = await import(R + 'bossPlay.ts'); const { BossBot, seeded } = await import(R + 'bossBot.ts');
+const HANDS = { react: 0.7, reactOpen: 0.9, jitter: 0.5, tapGap: 0.33, tapLag: 0.14, jumpLag: 0.12 };
+const inn = (a: any, x: number) => Math.max(a.left + 25, Math.min(a.right - 25, x));
+const POL: any = {
+  mash: (bot: any) => { const b = bot.sim.boss, s = bot.sim.spot ?? { x: b.x - 40, y: bot.floor - 90, w: 80, h: 80 }; return { kind: 'hit', spot: s }; },
+  glow: (bot: any) => { const b = bot.sim.boss, st = bot.belief.state; if ((st === 'rec' || st === 'stun') && bot.sim.open) return { kind: 'hit', spot: bot.sim.spot }; const d = bot.p.x < b.x ? -1 : 1; return { kind: 'stand', x: inn(bot.sim.arena, b.x + d * 260), ledge: null }; },
+  glowaway: (bot: any) => { const b = bot.sim.boss, st = bot.belief.state; if ((st === 'rec' || st === 'stun') && bot.sim.open) return { kind: 'hit', spot: bot.sim.spot }; const d = bot.p.x < b.x ? -1 : 1; return { kind: 'stand', x: inn(bot.sim.arena, b.x + d * (st === 'tell' || st === 'act' ? 600 : 300)), ledge: null }; },
+};
+const id = process.argv[2], N = Number(process.argv[3] ?? 6); const med = (a: number[]) => a.slice().sort((x, y) => x - y)[a.length >> 1];
+for (const pol of Object.keys(POL)) for (const easy of [true, false]) {
+  let won = 0; const secs: number[] = [], hurts: number[] = [], left: number[] = [], lives: number[] = []; const by: Record<string, number> = {}; let open = 0, used = 0; const first: number[] = []; let said: any[] = [];
+  for (let s = 1; s <= N; s++) { const real = Math.random; Math.random = seeded(s * 7919);
+    try { const sim: any = new BossPlay(id, easy, s % 2 ? { w: 844, h: 390 } : { w: 390, h: 844 }); sim.skipEntrance(); const t0 = sim.t; const max = sim.boss.maxHp;
+      const r = new BossBot(sim, POL[pol], { ...HANDS, rnd: seeded(s) }).play(240); if (r.won) won++; secs.push(r.seconds); hurts.push(r.hurt); lives.push(r.lives); left.push(Math.round(100 * Math.max(0, sim.boss.hp) / max));
+      open += sim.openings.length; used += sim.openings.filter((o: any) => o.taken > 0).length; const f = sim.openings.find((o: any) => o.taken > 0); if (f) first.push(f.t0 - t0); for (const h of sim.e.bossHurtLog) by[h.move ?? h.by] = (by[h.move ?? h.by] ?? 0) + 1; if (s === 1) said = sim.guides.map((g: any) => `${(g.t - t0).toFixed(0)}s "${g.text}"`);
+    } finally { Math.random = real; } }
+  console.log(`${id} ${pol.padEnd(8)} ${easy ? 'Easy  ' : 'Normal'} won ${won}/${N}  median ${med(secs).toFixed(0)} s  boss health left median ${med(left)}%  hearts lost median ${med(hurts)}  lives left median ${med(lives)}  openings used ${used}/${open}  first hit in an opening at ${first.length ? med(first).toFixed(0) + ' s' : 'never'}  hurt by ${Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, v]) => `${k} ${v}`).join(', ')}`);
+  if (pol === 'glow') console.log('   said: ' + said.slice(0, 9).join(' | '));
+}

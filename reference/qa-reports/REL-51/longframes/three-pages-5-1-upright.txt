@@ -1,0 +1,11 @@
+upright m2 5-1 x1: middle 23.6 p95 30.7 worst 178.8 | over 60: x1745 111.4; x2144 85; x19928 83.2; x22331 68.9; x24526 178.8
+upright 5-1: pictures unpacked on the main thread inside a frame: 9, 428 ms in all; off it or between frames: 4
+   f147 x 1745 frame 111.4 ms: 78.7 ms 2048x1710 | no picture came back in it
+   f189 x 2144 frame 85 ms: 60.1 ms 2048x1782 | props-atlas.webp 2048x1782, never drawn before in the walk
+   f568 x 5744 frame 46.5 ms: 23.6 ms 2048x498 | no picture came back in it
+   f1658 x 16099 frame 48.8 ms: 16.1 ms 3520x256 | bounce.webp 3520x256, never drawn before in the walk
+   f1705 x 16546 frame 47.9 ms: 19.6 ms 1024x1003 | no picture came back in it
+   f2061 x 19928 frame 83.2 ms: 60.8 ms 2048x1782 | no picture came back in it
+   f2314 x 22331 frame 68.9 ms: 21.8 ms 1796x840 | no picture came back in it
+   f2545 x 24526 frame 178.8 ms: 132.4 ms 2048x2544 | flicker-anim.webp 2048x2544, never drawn before in the walk
+   f3000 x 28848 frame 39.2 ms: 15.1 ms 3520x256 | no picture came back in it

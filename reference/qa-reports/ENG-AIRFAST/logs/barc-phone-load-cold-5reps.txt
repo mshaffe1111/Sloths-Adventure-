@@ -1,0 +1,168 @@
+== rep 1   22:43:17 up  1:54,  0 user,  load average: 0.94, 1.20, 1.43
+base 6de38171b LOAD 4-9 normal ms=7 plats=88
+base 6de38171b LOAD 4-9 easy ms=8 plats=88
+base 6de38171b LOAD 4-5 normal ms=10 plats=20
+base 6de38171b LOAD 4-5 easy ms=11 plats=20
+base 6de38171b LOAD 1-1 normal ms=192 plats=154
+base 6de38171b LOAD 1-1 easy ms=176 plats=154
+base 6de38171b LOAD 3-1 normal ms=1134 plats=178
+base 6de38171b LOAD 3-1 easy ms=1552 plats=189
+base 6de38171b LOAD 9-3 normal ms=134 plats=75
+base 6de38171b LOAD 9-3 easy ms=163 plats=89
+spire 1234a6a7a LOAD 4-9 normal ms=8 plats=88
+spire 1234a6a7a LOAD 4-9 easy ms=8 plats=88
+spire 1234a6a7a LOAD 4-5 normal ms=7 plats=20
+spire 1234a6a7a LOAD 4-5 easy ms=7 plats=20
+spire 1234a6a7a LOAD 1-1 normal ms=307 plats=154
+spire 1234a6a7a LOAD 1-1 easy ms=388 plats=154
+spire 1234a6a7a LOAD 3-1 normal ms=3139 plats=178
+spire 1234a6a7a LOAD 3-1 easy ms=4138 plats=189
+spire 1234a6a7a LOAD 9-3 normal ms=205 plats=75
+spire 1234a6a7a LOAD 9-3 easy ms=214 plats=89
+head 92710970b LOAD 4-9 normal ms=8 plats=88
+head 92710970b LOAD 4-9 easy ms=8 plats=88
+head 92710970b LOAD 4-5 normal ms=7 plats=20
+head 92710970b LOAD 4-5 easy ms=9 plats=20
+head 92710970b LOAD 1-1 normal ms=217 plats=154
+head 92710970b LOAD 1-1 easy ms=223 plats=154
+head 92710970b LOAD 3-1 normal ms=817 plats=178
+head 92710970b LOAD 3-1 easy ms=1011 plats=189
+head 92710970b LOAD 9-3 normal ms=154 plats=75
+head 92710970b LOAD 9-3 easy ms=169 plats=89
+== rep 2   22:43:59 up  1:55,  0 user,  load average: 1.14, 1.22, 1.42
+base 6de38171b LOAD 4-9 normal ms=7 plats=88
+base 6de38171b LOAD 4-9 easy ms=8 plats=88
+base 6de38171b LOAD 4-5 normal ms=7 plats=20
+base 6de38171b LOAD 4-5 easy ms=7 plats=20
+base 6de38171b LOAD 1-1 normal ms=193 plats=154
+base 6de38171b LOAD 1-1 easy ms=197 plats=154
+base 6de38171b LOAD 3-1 normal ms=890 plats=178
+base 6de38171b LOAD 3-1 easy ms=1037 plats=189
+base 6de38171b LOAD 9-3 normal ms=123 plats=75
+base 6de38171b LOAD 9-3 easy ms=173 plats=89
+spire 1234a6a7a LOAD 4-9 normal ms=12 plats=88
+spire 1234a6a7a LOAD 4-9 easy ms=9 plats=88
+spire 1234a6a7a LOAD 4-5 normal ms=7 plats=20
+spire 1234a6a7a LOAD 4-5 easy ms=7 plats=20
+spire 1234a6a7a LOAD 1-1 normal ms=315 plats=154
+spire 1234a6a7a LOAD 1-1 easy ms=396 plats=154
+spire 1234a6a7a LOAD 3-1 normal ms=3383 plats=178
+spire 1234a6a7a LOAD 3-1 easy ms=5572 plats=189
+spire 1234a6a7a LOAD 9-3 normal ms=202 plats=75
+spire 1234a6a7a LOAD 9-3 easy ms=214 plats=89
+head 92710970b LOAD 4-9 normal ms=8 plats=88
+head 92710970b LOAD 4-9 easy ms=8 plats=88
+head 92710970b LOAD 4-5 normal ms=7 plats=20
+head 92710970b LOAD 4-5 easy ms=7 plats=20
+head 92710970b LOAD 1-1 normal ms=203 plats=154
+head 92710970b LOAD 1-1 easy ms=248 plats=154
+head 92710970b LOAD 3-1 normal ms=894 plats=178
+head 92710970b LOAD 3-1 easy ms=1126 plats=189
+head 92710970b LOAD 9-3 normal ms=194 plats=75
+head 92710970b LOAD 9-3 easy ms=203 plats=89
+== rep 3   22:44:42 up  1:56,  0 user,  load average: 1.33, 1.25, 1.42
+base 6de38171b LOAD 4-9 normal ms=8 plats=88
+base 6de38171b LOAD 4-9 easy ms=11 plats=88
+base 6de38171b LOAD 4-5 normal ms=9 plats=20
+base 6de38171b LOAD 4-5 easy ms=8 plats=20
+base 6de38171b LOAD 1-1 normal ms=226 plats=154
+base 6de38171b LOAD 1-1 easy ms=212 plats=154
+base 6de38171b LOAD 3-1 normal ms=888 plats=178
+base 6de38171b LOAD 3-1 easy ms=1371 plats=189
+base 6de38171b LOAD 9-3 normal ms=138 plats=75
+base 6de38171b LOAD 9-3 easy ms=157 plats=89
+spire 1234a6a7a LOAD 4-9 normal ms=12 plats=88
+spire 1234a6a7a LOAD 4-9 easy ms=8 plats=88
+spire 1234a6a7a LOAD 4-5 normal ms=7 plats=20
+spire 1234a6a7a LOAD 4-5 easy ms=7 plats=20
+spire 1234a6a7a LOAD 1-1 normal ms=414 plats=154
+spire 1234a6a7a LOAD 1-1 easy ms=399 plats=154
+spire 1234a6a7a LOAD 3-1 normal ms=4287 plats=178
+spire 1234a6a7a LOAD 3-1 easy ms=6016 plats=189
+spire 1234a6a7a LOAD 9-3 normal ms=219 plats=75
+spire 1234a6a7a LOAD 9-3 easy ms=228 plats=89
+head 92710970b LOAD 4-9 normal ms=7 plats=88
+head 92710970b LOAD 4-9 easy ms=8 plats=88
+head 92710970b LOAD 4-5 normal ms=6 plats=20
+head 92710970b LOAD 4-5 easy ms=12 plats=20
+head 92710970b LOAD 1-1 normal ms=236 plats=154
+head 92710970b LOAD 1-1 easy ms=289 plats=154
+head 92710970b LOAD 3-1 normal ms=913 plats=178
+head 92710970b LOAD 3-1 easy ms=1076 plats=189
+head 92710970b LOAD 9-3 normal ms=184 plats=75
+head 92710970b LOAD 9-3 easy ms=222 plats=89
+== rep 4   22:45:29 up  1:57,  0 user,  load average: 1.61, 1.35, 1.45
+base 6de38171b LOAD 4-9 normal ms=11 plats=88
+base 6de38171b LOAD 4-9 easy ms=8 plats=88
+base 6de38171b LOAD 4-5 normal ms=7 plats=20
+base 6de38171b LOAD 4-5 easy ms=8 plats=20
+base 6de38171b LOAD 1-1 normal ms=165 plats=154
+base 6de38171b LOAD 1-1 easy ms=178 plats=154
+base 6de38171b LOAD 3-1 normal ms=876 plats=178
+base 6de38171b LOAD 3-1 easy ms=1049 plats=189
+base 6de38171b LOAD 9-3 normal ms=127 plats=75
+base 6de38171b LOAD 9-3 easy ms=159 plats=89
+spire 1234a6a7a LOAD 4-9 normal ms=8 plats=88
+spire 1234a6a7a LOAD 4-9 easy ms=8 plats=88
+spire 1234a6a7a LOAD 4-5 normal ms=7 plats=20
+spire 1234a6a7a LOAD 4-5 easy ms=9 plats=20
+spire 1234a6a7a LOAD 1-1 normal ms=318 plats=154
+spire 1234a6a7a LOAD 1-1 easy ms=356 plats=154
+spire 1234a6a7a LOAD 3-1 normal ms=3133 plats=178
+spire 1234a6a7a LOAD 3-1 easy ms=4710 plats=189
+spire 1234a6a7a LOAD 9-3 normal ms=239 plats=75
+spire 1234a6a7a LOAD 9-3 easy ms=193 plats=89
+head 92710970b LOAD 4-9 normal ms=7 plats=88
+head 92710970b LOAD 4-9 easy ms=10 plats=88
+head 92710970b LOAD 4-5 normal ms=7 plats=20
+head 92710970b LOAD 4-5 easy ms=7 plats=20
+head 92710970b LOAD 1-1 normal ms=253 plats=154
+head 92710970b LOAD 1-1 easy ms=228 plats=154
+head 92710970b LOAD 3-1 normal ms=820 plats=178
+head 92710970b LOAD 3-1 easy ms=1348 plats=189
+head 92710970b LOAD 9-3 normal ms=152 plats=75
+head 92710970b LOAD 9-3 easy ms=191 plats=89
+== rep 5   22:46:11 up  1:57,  0 user,  load average: 1.64, 1.40, 1.46
+base 6de38171b LOAD 4-9 normal ms=10 plats=88
+base 6de38171b LOAD 4-9 easy ms=10 plats=88
+base 6de38171b LOAD 4-5 normal ms=9 plats=20
+base 6de38171b LOAD 4-5 easy ms=10 plats=20
+base 6de38171b LOAD 1-1 normal ms=177 plats=154
+base 6de38171b LOAD 1-1 easy ms=223 plats=154
+base 6de38171b LOAD 3-1 normal ms=1320 plats=178
+base 6de38171b LOAD 3-1 easy ms=1280 plats=189
+base 6de38171b LOAD 9-3 normal ms=157 plats=75
+base 6de38171b LOAD 9-3 easy ms=196 plats=89
+spire 1234a6a7a LOAD 4-9 normal ms=7 plats=88
+spire 1234a6a7a LOAD 4-9 easy ms=7 plats=88
+spire 1234a6a7a LOAD 4-5 normal ms=6 plats=20
+spire 1234a6a7a LOAD 4-5 easy ms=10 plats=20
+spire 1234a6a7a LOAD 1-1 normal ms=345 plats=154
+spire 1234a6a7a LOAD 1-1 easy ms=438 plats=154
+spire 1234a6a7a LOAD 3-1 normal ms=3378 plats=178
+spire 1234a6a7a LOAD 3-1 easy ms=4921 plats=189
+spire 1234a6a7a LOAD 9-3 normal ms=192 plats=75
+spire 1234a6a7a LOAD 9-3 easy ms=230 plats=89
+head 92710970b LOAD 4-9 normal ms=7 plats=88
+head 92710970b LOAD 4-9 easy ms=8 plats=88
+head 92710970b LOAD 4-5 normal ms=7 plats=20
+head 92710970b LOAD 4-5 easy ms=10 plats=20
+head 92710970b LOAD 1-1 normal ms=217 plats=154
+head 92710970b LOAD 1-1 easy ms=318 plats=154
+head 92710970b LOAD 3-1 normal ms=894 plats=178
+head 92710970b LOAD 3-1 easy ms=1133 plats=189
+head 92710970b LOAD 9-3 normal ms=163 plats=75
+head 92710970b LOAD 9-3 easy ms=195 plats=89
+EXIT 0
+
+# medians (python over the LOAD lines above)
+4-9 normal: base 8 ms, 1234a6a7a 8 ms (1.00x), head 7 ms (0.88x)
+4-9 easy: base 8 ms, 1234a6a7a 8 ms (1.00x), head 8 ms (1.00x)
+4-5 normal: base 9 ms, 1234a6a7a 7 ms (0.78x), head 7 ms (0.78x)
+4-5 easy: base 8 ms, 1234a6a7a 7 ms (0.88x), head 9 ms (1.12x)
+1-1 normal: base 192 ms, 1234a6a7a 318 ms (1.66x), head 217 ms (1.13x)
+1-1 easy: base 197 ms, 1234a6a7a 396 ms (2.01x), head 248 ms (1.26x)
+3-1 normal: base 890 ms, 1234a6a7a 3378 ms (3.80x), head 894 ms (1.00x)
+3-1 easy: base 1280 ms, 1234a6a7a 4921 ms (3.84x), head 1126 ms (0.88x)
+9-3 normal: base 134 ms, 1234a6a7a 205 ms (1.53x), head 163 ms (1.22x)
+9-3 easy: base 163 ms, 1234a6a7a 214 ms (1.31x), head 195 ms (1.20x)

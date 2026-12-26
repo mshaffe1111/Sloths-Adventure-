@@ -1,0 +1,79 @@
+draw check: 6-77, 6-78, 6-84 at q0, upright and sideways, 4 spots each
+[port 17:31:43] 6-77 port 42s 4 spots, 32 counted frames, 79 sites 
+[land 17:31:44] 6-77 land 43s 4 spots, 32 counted frames, 83 sites 
+[land 17:32:30] 6-78 land 46s 4 spots, 32 counted frames, 87 sites 
+[port 17:32:30] 6-78 port 47s 4 spots, 32 counted frames, 87 sites 
+[land 17:33:15] 6-84 land 45s 4 spots, 32 counted frames, 87 sites 
+[port 17:33:18] 6-84 port 48s 4 spots, 32 counted frames, 80 sites 
+
+✓ 6-77 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.42 (limit 7.5)
+    drawImageCalls 55.25 (limit 400)
+    fillStrokeCalls 238.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 1.00 (limit 32)
+  note shrunkOver2_5x 1.00 at spot 3 (x 5056) (reported; fails over 32)
+      src/game/basketArt.ts:199 (put) 0.25/frame  | ctx.drawImage(c, x - (f.w * sx) / 2, y - f.h * sy, f.w * sx, f.h * sy);
+      src/game/basketArt.ts:199 (put) 0.19/frame  | ctx.drawImage(c, x - (f.w * sx) / 2, y - f.h * sy, f.w * sx, f.h * sy);
+✓ 6-78 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.57 (limit 7.5)
+    drawImageCalls 84.88 (limit 400)
+    fillStrokeCalls 221.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 6-84 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.48 (limit 7.5)
+    drawImageCalls 74.88 (limit 400)
+    fillStrokeCalls 241.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 6-77 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.97 (limit 7.5)
+    drawImageCalls 114.50 (limit 400)
+    fillStrokeCalls 364.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 4.00 (limit 32)
+  note shrunkOver2_5x 4.00 at spot 2 (x 3790) (reported; fails over 32)
+      src/game/basketArt.ts:199 (put) 1.00/frame  | ctx.drawImage(c, x - (f.w * sx) / 2, y - f.h * sy, f.w * sx, f.h * sy);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/basketArt.ts:199 (put) 0.25/frame  | ctx.drawImage(c, x - (f.w * sx) / 2, y - f.h * sy, f.w * sx, f.h * sy);
+✓ 6-78 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.40 (limit 7.5)
+    drawImageCalls 117.38 (limit 400)
+    fillStrokeCalls 232.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 1.00 (limit 32)
+  note shrunkOver2_5x 1.00 at spot 1 (x 1262) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 6-84 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.05 (limit 7.5)
+    drawImageCalls 127.00 (limit 400)
+    fillStrokeCalls 338.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 2.00 (limit 32)
+  note shrunkOver2_5x 2.00 at spot 3 (x 5005) (reported; fails over 32)
+      src/game/basketArt.ts:218 (putPost) 0.50/frame  | ctx.drawImage(s, f.x, f.y, f.w, h * 2, x - f.foot / 2, y - f.top / 2, f.w / 2, h);
+
+played 6 of 6 asked (scenario x orientation)
+
+PASS (165 s; raw results in /tmp/drawcheck-KRMjO6)
+EXIT 0

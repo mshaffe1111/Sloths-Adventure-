@@ -1,0 +1,53 @@
+TAP version 13
+# Subtest: job 1 toy: a one-way climb up a wall (its floor behind it, the top floor ahead) is no way down on a run; a real one is
+ok 1 - job 1 toy: a one-way climb up a wall (its floor behind it, the top floor ahead) is no way down on a run; a real one is
+  ---
+  duration_ms: 1.432169
+  type: 'test'
+  ...
+# Subtest: job 1 in the engine: standing on 4-7 at the top of its last trunk (a one-way climb up), the climb down is never asked
+ok 2 - job 1 in the engine: standing on 4-7 at the top of its last trunk (a one-way climb up), the climb down is never asked
+  ---
+  duration_ms: 187.381205
+  type: 'test'
+  ...
+# Subtest: job 2 toy: the goal lesson is done once the shrine is touched (never picked, one waiting or up is stale)
+ok 3 - job 2 toy: the goal lesson is done once the shrine is touched (never picked, one waiting or up is stale)
+  ---
+  duration_ms: 0.350524
+  type: 'test'
+  ...
+# Subtest: job 2 in the engine: at 4-7's shrine no lesson is asked (the goal's included), and the goal's is stale from the reach
+ok 4 - job 2 in the engine: at 4-7's shrine no lesson is asked (the goal's included), and the goal's is stale from the reach
+  ---
+  duration_ms: 50.581775
+  type: 'test'
+  ...
+# Subtest: job 3: the clear card's time is the game time at the shrine reach, the exit's hold after it not counted; the card counts up to it
+ok 5 - job 3: the clear card's time is the game time at the shrine reach, the exit's hold after it not counted; the card counts up to it
+  ---
+  duration_ms: 34.371998
+  type: 'test'
+  ...
+# Subtest: job 2 toy: the goal lesson is asked at the same distance upright and sideways, and never inside the floor
+ok 6 - job 2 toy: the goal lesson is asked at the same distance upright and sideways, and never inside the floor
+  ---
+  duration_ms: 0.900866
+  type: 'test'
+  ...
+# Subtest: job 2 toy: the goal line waiting behind a card while he walks inside the floor never starts (TickEnv.late)
+ok 7 - job 2 toy: the goal line waiting behind a card while he walks inside the floor never starts (TickEnv.late)
+  ---
+  duration_ms: 12.626131
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1977.685829
+EXIT 0

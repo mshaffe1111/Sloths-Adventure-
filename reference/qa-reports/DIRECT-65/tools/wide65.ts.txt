@@ -1,0 +1,15 @@
+import '../../src/game/headlessDom.ts';
+import { cross, type Who } from '../difficulty/hand.ts';
+import { RealPlay, withFixtureConfig } from '../../src/game/realPlay.ts';
+import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
+import { threadFixtureLevel } from '../../src/game/threadFixtureStage.ts';
+// one row a gap: a run-up bank, then three roots over gray, gap g, rise r, width w; put-backs a leap, counted from outside the hand
+const id = '6-77', N = Number(process.argv[2] ?? 60), W = 900;
+for (const [g, r, w] of [[126, 0, 120], [140, 0, 120], [150, 0, 120], [160, 0, 120], [140, 40, 120], [150, 40, 120], [160, 0, 90], [130, 70, 110]] as const) {
+  const roots = [0, 1, 2].map((i) => ({ x0: 700 + g + i * (w + g), x1: 700 + (i + 1) * (w + g), u: 60 + (i + 1) * r })), end = roots[2].x1 + g;
+  const F = (x0: number, x1: number, u: number) => ({ x0, x1, y: W - u });
+  const water = [...roots.map((q, i) => ({ kind: 'gray' as const, x0: i ? roots[i - 1].x1 : 700, x1: q.x0, y: W, bed: W + 260 })), { kind: 'gray' as const, x0: roots[2].x1, x1: end, y: W, bed: W + 260 }];
+  const lay = { width: end + 900, height: 1500, spawn: { x: 170, floor: W - 60 }, exit: { x: end + 600, floor: W - 60 - 2 * r }, beats: [{ name: 'a', x0: 0, x1: end + 900, flags: [{ x: 300, floor: W - 60 }], floors: [F(0, 700, 60), ...roots.map((q) => F(q.x0, q.x1, q.u)), F(end, end + 900, 60 + 2 * r)], water }] };
+  DIRECT_LEVELS[id] = { id, layouts: [{ normal: lay, easy: lay }] };
+  withFixtureConfig(threadFixtureLevel(id), () => { const o: string[] = []; for (const who of ['sure', 'ordinary', 'child'] as Who[]) { const s = new RealPlay(id, 1); let back = 0; const fr = s.frame.bind(s); s.frame = (pad?: never) => { const x = s.p.x, y = s.p.y; fr(pad); if (Math.abs(s.p.x - x) > 40 || Math.abs(s.p.y - y) > 60) back++; }; const res = cross(s, [{ x: 640, y: W - 60 }, ...roots.map((q) => ({ x: (q.x0 + q.x1) / 2, y: W - q.u })), { x: end + 60, y: W - 60 - 2 * r }], who, 'normal', N); o.push(`${who} ${((100 * back) / N / 4).toFixed(0)}`); } console.log(`gap ${g} rise ${r} wide ${w}: put-backs in 100 leaps: ${o.join(', ')}`); });
+}

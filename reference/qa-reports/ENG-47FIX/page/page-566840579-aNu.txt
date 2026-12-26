@@ -1,0 +1,80 @@
+  SHOT 1-top {"x":200,"y":1000,"g":0.3,"bub":""}
+  SHOT 2-rest-moss-line {"x":2274,"y":1120,"g":7.9,"bub":"DotOn wet moss you slide. You can still jump!Tap here when y"}
+  SHOT 4-lipB-leaf-over-catch {"x":8645,"y":2307,"g":21.6,"bub":""}
+  SHOT 4b-leaf-gap {"x":10814,"y":2662,"g":26.2,"bub":""}
+  SHOT 5-fork-roads-line {"x":14180,"y":3533,"g":34.7,"bub":"DotJump at the edge for the high road!"}
+  SHOT 6-rest-pool-panel {"x":17090,"y":4000,"g":43.8,"bub":""}
+  SHOT 6b-leaf-fork {"x":18429,"y":4288,"g":47.4,"bub":""}
+  SHOT 7-rock-shadow {"x":21016,"y":5167,"g":54.4,"bub":"DotA shadow means a rock. Jump it!"}
+  SHOT 7-rocks-rest {"x":22066,"y":5490,"g":56.6,"bub":"DotA shadow means a rock. Jump it!"}
+  SHOT 7-spray-lift {"x":26949,"y":6088,"g":69.5,"bub":"Dot+1Warm air off the falls! Open your leaf and ride it up."}
+  SHOT 7b-climb {"x":31576,"y":6888,"g":79.7,"bub":"DotSlide your thumb up to climb."}
+  SHOT 7c-leaf-chain {"x":33663,"y":6044,"g":89.9,"bub":""}
+  SHOT 8-long-one-fall {"x":38076,"y":4108,"g":111.9,"bub":""}
+  SHOT 8-pipe {"x":40107,"y":5033,"g":116.6,"bub":""}
+  SHOT 8b-three-rocks {"x":44255,"y":5887,"g":126.5,"bub":""}
+  SHOT 9-lipF-catch {"x":48485,"y":5306,"g":141.1,"bub":""}
+  SHOT 9-lipF-climb {"x":48726,"y":5283,"g":141.8,"bub":""}
+  SHOT 9-shrine-edge {"x":49207,"y":4680,"g":146.3,"bub":"DotReach the shrine to finish the stage."}
+  TAIL {"g":147.27,"bub":"","reachG":146.8}
+  TAIL {"g":147.4,"bub":"","reachG":146.8}
+  TAIL {"g":147.53,"bub":"","reachG":146.8}
+  TAIL {"g":147.63,"bub":"","reachG":146.8}
+  TAIL {"g":147.73,"bub":"","reachG":146.8}
+  TAIL {"g":147.83,"bub":"","reachG":146.8}
+  TAIL {"g":147.97,"bub":"","reachG":146.8}
+  TAIL {"g":148.07,"bub":"","reachG":146.8}
+  TAIL {"g":148.17,"bub":"","reachG":146.8}
+  TAIL {"g":148.27,"bub":"","reachG":146.8}
+  TAIL {"g":148.4,"bub":"","reachG":146.8}
+  TAIL {"g":148.53,"bub":"","reachG":146.8}
+  TAIL {"g":148.63,"bub":"","reachG":146.8}
+  TAIL {"g":148.73,"bub":"","reachG":146.8}
+  TAIL {"g":148.87,"bub":"","reachG":146.8}
+  TAIL {"g":148.97,"bub":"","reachG":146.8}
+  TAIL {"g":149.1,"bub":"","reachG":146.8}
+  TAIL {"g":149.2,"bub":"","reachG":146.8}
+  TAIL {"g":149.33,"bub":"","reachG":146.8}
+  TAIL {"g":149.43,"bub":"","reachG":146.8}
+  TAIL {"g":149.53,"bub":"","reachG":146.8}
+  TAIL {"g":149.63,"bub":"","reachG":146.8}
+  TAIL {"g":149.73,"bub":"","reachG":146.8}
+  TAIL {"g":149.87,"bub":"","reachG":146.8}
+  TAIL {"g":150,"bub":"","reachG":146.8}
+  TAIL {"g":150.1,"bub":"","reachG":146.8}
+  TAIL {"g":150.2,"bub":"","reachG":146.8}
+  TAIL {"g":150.3,"bub":"","reachG":146.8}
+  TAIL {"g":150.43,"bub":"","reachG":146.8}
+  TAIL {"g":150.57,"bub":"","reachG":146.8}
+  TAIL {"g":150.67,"bub":"","reachG":146.8}
+  TAIL {"g":150.77,"bub":"","reachG":146.8}
+  TAIL {"g":150.9,"bub":"","reachG":146.8}
+  TAIL {"g":151,"bub":"","reachG":146.8}
+  TAIL {"g":151.1,"bub":"","reachG":146.8}
+  TAIL {"g":151.2,"bub":"","reachG":146.8}
+  TAIL {"g":151.33,"bub":"","reachG":146.8}
+  TAIL {"g":151.47,"bub":"","reachG":146.8}
+  TAIL {"g":151.57,"bub":"","reachG":146.8}
+  TAIL {"g":151.83,"bub":"","reachG":146.8}
+  SHOT shrine after the shrine
+  SHOT sail after the shrine
+  SHOT into-white after the shrine
+  SHOT clear after the shrine
+VICTORY {"timeSec":147,"stars":3,"score":12700,"g":151.37,"cheerAt":146.79999999999424,"exitHeld":2.63,"reachG":146.8,"cardText":"STAGE CLEARED! Stage 4-7 · Off the Edge Normal NEW MEDALS Flawless! Every flower gathered, not a scratch. TIME 2:27 SCORE 12,700 BEST New! PETALS 57/57 HITS TAKEN 0 FOES 0 Meeca's trail: Soft Landing "}
+{"stage":"4-7","bot":"adult","setting":"normal","orient":"upright","wall":185,"end":"shrine","g":147.2,"x":49402,"exitX":49390,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[29,29],"endText":"STAGE CLEARED! Stage 4-7 · Off the Edge Normal NEW MEDALS Flawless! Every flower gathered, not a scratch. TIME 2:27 SCORE 12,700 BEST New! PETALS 57/57 HITS TAK","missedShots":["8-fork3"]}
+  SAID 4.1s x809: DotFlick up to hop up or over.Skip tips
+  SAID 7.9s x2274: DotOn wet moss you slide. You can still jump!Tap here when you've read it. I'll wait!
+  SAID 32s x13135: DotJump at the edge for the high road!
+  SAID 32.7s x13311: Dot+1Jump at the edge for the high road!
+  SAID 34s x13791: DotJump at the edge for the high road!
+  SAID 52.6s x20201: DotA shadow means a rock. Jump it!
+  SAID 57.7s x22388: Dot+1A shadow means a rock. Jump it!
+  SAID 58.9s x22701: DotA flag! Fall, and you start again here.
+  SAID 63.8s x24805: Dot+1A flag! Fall, and you start again here.
+  SAID 66.7s x25588: DotWarm air off the falls! Open your leaf and ride it up.
+  SAID 67.2s x25745: Dot+1Warm air off the falls! Open your leaf and ride it up.
+  SAID 79.7s x31576: DotSlide your thumb up to climb.
+  SAID 80.6s x31576: Dot+1Slide your thumb up to climb.
+  SAID 94.6s x34526: Dot turns her bare patch away so it won't show. It shows.
+  SAID 143.6s x48726: DotReach the shrine to finish the stage.
+EXIT 0

@@ -1,0 +1,30 @@
+head bb6206ab3 start 6:50 PM
+== npx tsc --noEmit -p .
+EXIT 0
+== node tools/perf/artcheck.mjs
+  src/assets/w6to10/bosses/thornbark-anim-1.webp 2048x6899
+  src/assets/w6to10/bosses/thornbark-anim-2.webp 2048x6942
+PASS
+EXIT 0
+== node tools/perf/knowncheck.mjs
+✓ src/game/walkUnderSlot.known.json: 0 entries
+✓ src/game/artUse.allow.json: 207 entries, 1 fewer than the base
+PASS
+EXIT 0
+== npx tsx tools/engine/generalitycheck.ts
+generality check: 103 engine files (310 exempt under the engine folders), 26 literals, 26 known
+PASS
+EXIT 0
+== node tools/roadmapcheck.mjs
+  by tier (helper hours, measured, R-12): Day 1 953, Important 365, Parking lot 147.5, Matt's call 4.1
+  all: 1469.6 helper hours (Matt's own items and the decisions left out: 23)
+PASS
+EXIT 0
+== node tools/timecheck.mjs
+time-stamp check over c5c433d56f36ddcdee1966c2099bbcf21e76e4c4..HEAD: 29 commits, 15 files, 1756 lines they wrote, 118 stamps
+PASS
+EXIT 0
+== npx tsx tools/difficulty/coveragecheck.ts
+meter coverage: 19 built stages (1-1 1-2 1-3 1-4 1-5 1-6 1-7 1-8 1-9 1-10 2-1 2-2 2-3 2-4 2-5 2-6 2-7 2-9 3-1), 34 pieces used, 5 known gaps
+coveragecheck: PASS
+EXIT 0

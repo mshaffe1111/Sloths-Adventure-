@@ -1,0 +1,31 @@
+run 4-42 normal upright: shrine NOT reached, hearts lost 0, lives lost 0, moments missed none; frame gaps n 2565 median 17 p95 33 max 67 ms, over 50 ms 15 (NO stills)
+  gap over 50 ms {"ms":50,"at":5.05,"x":2046,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":5.55,"x":2288,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":5.73,"x":2373,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":67,"at":6.85,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":67,"at":6.92,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":8.67,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":67,"at":10.05,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":22.18,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":25.57,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":41.9,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":42.65,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":53.15,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":54.46,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":55.4,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":57.96,"x":2581,"moss":false,"rocks":""}
+run 4-42 normal sideways: shrine NOT reached, hearts lost 0, lives lost 0, moments missed none; frame gaps n 2560 median 17 p95 33 max 50 ms, over 50 ms 12 (NO stills)
+  gap over 50 ms {"ms":50,"at":7.65,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":9.45,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":29.3,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":31.48,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":31.73,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":32.08,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":34,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":35.15,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":36.53,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":38.73,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":57.36,"x":2581,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":59.81,"x":2581,"moss":false,"rocks":""}
+EXIT 1
+EXIT 1

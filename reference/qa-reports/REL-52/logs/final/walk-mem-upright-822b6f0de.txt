@@ -1,0 +1,2 @@
+new 5-4 upright q0, 30 readings: peak canvases 216.6 MB at x14410, decoded pictures 404.1 MB at x17260, both 620.8 MB at x14410
+live 5-4 upright q0, 30 readings: peak canvases 188.8 MB at x14410, decoded pictures 430.5 MB at x9280, both 619.3 MB at x14410

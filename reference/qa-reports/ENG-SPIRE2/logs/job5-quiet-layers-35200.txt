@@ -1,0 +1,45 @@
+frames 243; over 50 ms: 5183:53.4 7222:150 10182:161.4 10454:50.1 10560:50.1 10927:51.2 11191:50.5 11247:52.2
+frame at 10182 ms: 161.4 ms, zoom 0.8111
+   render 161.4 | renderSpire 161.3 | onScreen 0.1 | drawCollectibles 0.1 | renderDpr 0.0 | zonePools 0.0 | drawWaterAndFlags 0.0 | drawParticles 0.0 | drawIris 0.0
+frame at 7222 ms: 150 ms, zoom 0.6306
+   render 150.0 | renderSpire 149.9 | drawCollectibles 0.1 | renderDpr 0.0 | zonePools 0.0 | drawWaterAndFlags 0.0 | onScreen 0.0 | drawParticles 0.0 | drawIris 0.0
+frame at 5183 ms: 53.4 ms, zoom 0.9336
+   render 53.4 | renderSpire 53.2 | drawCollectibles 9.1 | drawWaterAndFlags 0.1 | renderDpr 0.0 | zonePools 0.0 | onScreen 0.0 | drawParticles 0.0 | drawIris 0.0
+a usual frame (at 6680): 33.7 ms, zoom 0.8576
+   renderSpire 33.6 | render 33.6 | renderDpr 0.0 | zonePools 0.0 | drawWaterAndFlags 0.0 | onScreen 0.0 | drawCollectibles 0.0 | drawParticles 0.0 | drawIris 0.0
+layers:
+  3932: avg of 90 (worst 240ms) x35200: bg 13.6 ground 26.6 decor 0.4 enemies 0.0 hero 1.2 front 0.0 overlay 0.3
+  5236: slow 53ms x35200: bg 8.8 ground 34.4 decor 9.6 enemies 0.0 hero 0.5 front 0.0 overlay 0.1
+  5376: slow 47ms x35200: bg 9.1 ground 36.5 decor 0.5 enemies 0.0 hero 0.8 front 0.0 overlay 0.1
+  7372: slow 150ms x35200: bg 9.9 ground 139.5 decor 0.3 enemies 0.0 hero 0.3 front 0.0 overlay 0.0
+  8378: avg of 90 (worst 150ms) x35200: bg 8.2 ground 28.6 decor 0.4 enemies 0.0 hero 0.3 front 0.0 overlay 0.0
+  9735: slow 46ms x35200: bg 11.7 ground 33.7 decor 0.4 enemies 0.0 hero 0.3 front 0.0 overlay 0.1
+  9786: slow 47ms x35200: bg 11.4 ground 34.7 decor 0.4 enemies 0.0 hero 0.4 front 0.0 overlay 0.0
+  9835: slow 46ms x35200: bg 11.1 ground 33.8 decor 0.2 enemies 0.0 hero 0.4 front 0.0 overlay 0.0
+  9884: slow 47ms x35200: bg 11.1 ground 35.2 decor 0.3 enemies 0.0 hero 0.2 front 0.0 overlay 0.1
+  10028: slow 46ms x35200: bg 11.2 ground 34.2 decor 0.3 enemies 0.0 hero 0.3 front 0.0 overlay 0.0
+  10079: slow 48ms x35200: bg 11.1 ground 35.9 decor 0.4 enemies 0.0 hero 0.3 front 0.0 overlay 0.0
+  10128: slow 46ms x35200: bg 11.0 ground 33.8 decor 0.3 enemies 0.0 hero 0.3 front 0.0 overlay 0.1
+  10179: slow 48ms x35200: bg 11.1 ground 36.6 decor 0.2 enemies 0.0 hero 0.5 front 0.0 overlay 0.0
+  10344: slow 161ms x35200: bg 10.7 ground 36.0 decor 0.4 enemies 0.0 hero 114.1 front 0.0 overlay 0.1
+  10396: slow 48ms x35200: bg 10.6 ground 36.8 decor 0.4 enemies 0.0 hero 0.4 front 0.0 overlay 0.0
+  10449: slow 50ms x35200: bg 10.2 ground 38.4 decor 0.4 enemies 0.0 hero 0.5 front 0.0 overlay 0.1
+  10504: slow 50ms x35200: bg 10.4 ground 38.7 decor 0.3 enemies 0.0 hero 0.5 front 0.0 overlay 0.1
+  10556: slow 49ms x35200: bg 10.5 ground 37.2 decor 0.3 enemies 0.0 hero 0.5 front 0.0 overlay 0.0
+  10610: slow 50ms x35200: bg 9.8 ground 39.4 decor 0.3 enemies 0.0 hero 0.5 front 0.0 overlay 0.1
+  10662: slow 49ms x35200: bg 9.9 ground 38.0 decor 0.2 enemies 0.0 hero 0.7 front 0.0 overlay 0.0
+  10713: slow 48ms x35200: bg 9.4 ground 37.3 decor 0.3 enemies 0.0 hero 0.6 front 0.0 overlay 0.0
+  10766: slow 49ms x35200: bg 9.7 ground 38.1 decor 0.3 enemies 0.0 hero 0.6 front 0.0 overlay 0.0
+  10818: slow 50ms x35200: bg 9.6 ground 39.4 decor 0.4 enemies 0.0 hero 0.5 front 0.0 overlay 0.0
+  10871: slow 49ms x35200: bg 9.3 ground 39.3 decor 0.2 enemies 0.0 hero 0.5 front 0.0 overlay 0.1
+  10923: slow 49ms x35200: bg 9.7 ground 38.9 decor 0.2 enemies 0.0 hero 0.5 front 0.0 overlay 0.0
+  10978: slow 51ms x35200: bg 9.9 ground 40.3 decor 0.4 enemies 0.0 hero 0.6 front 0.0 overlay 0.0
+  11032: slow 50ms x35200: bg 10.0 ground 39.1 decor 0.3 enemies 0.0 hero 0.3 front 0.0 overlay 0.1
+  11084: slow 49ms x35200: bg 9.5 ground 39.0 decor 0.3 enemies 0.0 hero 0.6 front 0.0 overlay 0.0
+  11136: slow 48ms x35200: bg 9.7 ground 37.8 decor 0.3 enemies 0.0 hero 0.6 front 0.0 overlay 0.0
+  11188: slow 49ms x35200: bg 9.7 ground 38.1 decor 0.2 enemies 0.0 hero 0.6 front 0.0 overlay 0.0
+  11242: slow 50ms x35200: bg 9.6 ground 40.0 decor 0.2 enemies 0.0 hero 0.6 front 0.0 overlay 0.0
+  11299: slow 52ms x35200: bg 12.5 ground 38.6 decor 0.4 enemies 0.0 hero 0.5 front 0.0 overlay 0.0
+  11355: slow 48ms x35200: bg 9.4 ground 37.4 decor 0.3 enemies 0.0 hero 0.3 front 0.0 overlay 0.1
+  11659: slow 46ms x35200: bg 6.7 ground 37.9 decor 0.3 enemies 0.0 hero 0.7 front 0.0 overlay 0.0
+zoom over time: 2:0.9336 417:0.9336 803:0.9336 1138:0.9336 1461:0.9336 1745:0.9336 2042:0.9336 2347:0.9336 2657:0.9336 2971:0.9336 3297:0.9336 3625:0.9336 3954:0.9336 4273:0.9336 4604:0.9336 4936:0.9336 5329:0.9336 5690:0.9336 6045:0.9336 6385:0.9363 6641:0.9364 6873:0.7381 7098:0.6565 7491:0.6059 7707:0.5912 7941:0.5812 8157:0.5754 8381:0.5721 8598:0.5704 8803:0.5693 9021:0.5686 9230:0.5789 9454:0.6493 9739:0.7194 10031:0.7828 10454:0.8391 10768:0.8707 11088:0.8945 11405:0.9087 11662:0.9173 11906:0.9227

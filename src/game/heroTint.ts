@@ -2,6 +2,8 @@
  * Pokey's reward coats. The painted hero is one picture sheet, so a coat is made by recolouring the warm fur
  * pixels once (browns and tans) and leaving everything else (backpack, eyes, claws, outlines) as painted.
  */
+import { sheetSize, type HeldSheet } from './heldSheet.ts';
+
 export type Coat = 'none' | 'berry' | 'golden' | 'moonlight';
 
 function rgbToHsl(r: number, g: number, b: number): [number, number, number] {
@@ -67,12 +69,13 @@ export function tintImageData(data: Uint8ClampedArray, coat: Coat) {
 }
 
 /** a recoloured copy of a picture, as a canvas (null when no canvas is available) */
-export function makeTintedCanvas(img: HTMLImageElement, coat: Coat): HTMLCanvasElement | null {
+export function makeTintedCanvas(img: HeldSheet, coat: Coat): HTMLCanvasElement | null {
   if (coat === 'none' || typeof document === 'undefined') return null;
   try {
     const c = document.createElement('canvas');
-    c.width = img.naturalWidth;
-    c.height = img.naturalHeight;
+    const z = sheetSize(img);
+    c.width = z.w;
+    c.height = z.h;
     const x = c.getContext('2d', { willReadFrequently: true });
     if (!x) return null;
     x.drawImage(img, 0, 0);

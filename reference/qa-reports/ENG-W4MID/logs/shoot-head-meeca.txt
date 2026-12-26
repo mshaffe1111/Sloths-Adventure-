@@ -1,0 +1,4 @@
+{"shot":"meeca5M","label":"head","setting":"normal","shape":"upright","file":"meeca5M-head-normal-upright.png","x":370,"y":580,"place":null,"counts":null,"cam":[65.19999999999996,34.14563106796115],"zoom":0.9363636363636364}
+{"shot":"meeca5M","label":"head","setting":"normal","shape":"sideways","file":"meeca5M-head-normal-sideways.png","x":370,"y":580,"place":null,"counts":null,"cam":[0,175.5999999999999],"zoom":0.762962962962963}
+all played
+EXIT 0

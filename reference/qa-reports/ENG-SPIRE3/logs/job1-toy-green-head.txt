@@ -1,0 +1,25 @@
+TAP version 13
+# \# walled: reached 1 2 3
+# \# open: reached 1 2 4
+# Subtest: a pocket a full-height wall closes beside a climbing vine is not reached by a leap through the wall or a drop through its ledge
+ok 1 - a pocket a full-height wall closes beside a climbing vine is not reached by a leap through the wall or a drop through its ledge
+  ---
+  duration_ms: 37.590535
+  type: 'test'
+  ...
+# Subtest: the plant: with the wall gone the leap off the vine into the pocket is linked
+ok 2 - the plant: with the wall gone the leap off the vine into the pocket is linked
+  ---
+  duration_ms: 6.988131
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1069.195325
+EXIT 0

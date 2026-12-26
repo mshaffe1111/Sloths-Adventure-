@@ -1,0 +1,4 @@
+# not timed; lcdump's 32 builds of 4-5, fresh process each, heapUsed after two GCs
+base 6de38171b MEM 4-5 32 builds: peak move sets 0, reach arrays 0 bytes, kept floods 0; heapUsed 61 MB
+prior 92710970b MEM 4-5 32 builds: peak move sets 0, reach arrays 0 bytes, kept floods 0; heapUsed 61 MB
+head d9cf32de4 MEM 4-5 32 builds: peak move sets 1, reach arrays 1048576 bytes, kept floods 17 (1325 rows); now {"keys":1,"bytes":1048576,"floods":17,"floodRows":1325}; heapUsed 61 MB

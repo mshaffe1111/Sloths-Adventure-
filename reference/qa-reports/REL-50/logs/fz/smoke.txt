@@ -1,0 +1,5 @@
+title: load 808 ms, 34 requests, 52.5 MB by load, 56.9 MB in all, 11 <img> decoded, 0 problems
+1-1: load 722 ms, 82 requests, 52.5 MB by load, 87.7 MB in all, 7 <img> decoded, 0 problems
+2-5: load 937 ms, 63 requests, 62.9 MB by load, 80.1 MB in all, 14 <img> decoded, 0 problems
+smoke: OK (stills in /tmp/claude-0/s/948420356233/scratchpad/logs/fz/smoke)
+EXIT 0

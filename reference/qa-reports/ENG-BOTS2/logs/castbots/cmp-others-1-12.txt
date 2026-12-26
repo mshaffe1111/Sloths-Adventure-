@@ -1,0 +1,28 @@
+4-1: 108 rows | pass 108 -> 108 | rescues 0 -> 0 | not at the shrine 0 -> 0 | lives lost 1 -> 1 | moved 0, worse 0
+4-2: 108 rows | pass 108 -> 108 | rescues 0 -> 0 | not at the shrine 0 -> 0 | lives lost 0 -> 0 | moved 19, worse 0
+    child easy 2 282.6 -> 272.9 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    child easy 6 279.4 -> 287.5 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    child easy 7 277.9 -> 294.7 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    child normal 5 417.2 -> 421.4 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    child normal 6 416.2 -> 405.1 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    child normal 7 396.7 -> 386.5 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    child normal 8 393.3 -> 395.2 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    child normal 12 426.6 -> 422.8 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    expert normal 10 181.1 -> 179.1 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid easy 1 148.1 -> 154.2 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid easy 2 154.1 -> 153.6 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid easy 11 153.1 -> 153.5 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 3 147.9 -> 154.3 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 4 152.9 -> 153.2 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 6 155.3 -> 162.1 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 7 146.5 -> 152.7 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    kid normal 9 152.7 -> 152.5 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    middle easy 3 190.8 -> 191.8 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    middle normal 11 205.3 -> 200.7 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+4-3: 108 rows | pass 108 -> 108 | rescues 0 -> 0 | not at the shrine 0 -> 0 | lives lost 0 -> 0 | moved 0, worse 0
+4-4: 108 rows | pass 108 -> 108 | rescues 0 -> 0 | not at the shrine 0 -> 0 | lives lost 8 -> 8 | moved 0, worse 0
+4-5: 108 rows | pass 108 -> 108 | rescues 0 -> 0 | not at the shrine 0 -> 0 | lives lost 0 -> 0 | moved 0, worse 0
+4-6: 108 rows | pass 108 -> 108 | rescues 0 -> 0 | not at the shrine 0 -> 0 | lives lost 0 -> 0 | moved 0, worse 0
+4-7: 108 rows | pass 108 -> 108 | rescues 0 -> 0 | not at the shrine 0 -> 0 | lives lost 0 -> 0 | moved 0, worse 0
+4-8: 108 rows | pass 108 -> 108 | rescues 0 -> 0 | not at the shrine 0 -> 0 | lives lost 0 -> 0 | moved 0, worse 0
+3-9: 108 rows | pass 108 -> 108 | rescues 0 -> 0 | not at the shrine 0 -> 0 | lives lost 3 -> 3 | moved 0, worse 0

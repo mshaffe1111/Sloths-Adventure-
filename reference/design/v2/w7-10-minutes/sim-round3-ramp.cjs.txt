@@ -1,0 +1,12 @@
+const {game,run,go,to,ST}=require('./check.cjs');
+// one hand: knows the lit places, any order, any side, stands anywhere. n sentences and seconds until each step breaks
+const perm=(a,r)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const vm=require('vm');
+function part(need,seed,smart){const X=game(seed*7919);for(let i=0;i<20;i++)X.rnd();X.need(need);let n=0,T=0;const st=X.step;const tick=()=>{T+=1/60};let hits=0;
+ while(!X.won&&n<60){const o=smart?smart.o:perm(need,X.rnd);let last=null;for(const q of o){to(X,q,smart?smart.s(q,last):X.rnd()<.5?-1:1);X.punch();run(X,.32);last=q}
+  const k=smart?smart.st:Object.keys(ST)[Math.floor(X.rnd()*4)];ST[k](X);run(X,8,()=>X.won||X.mode==='back');n++;if(!X.won)run(X,1)}
+ return{n,t:X.time,hit:X.stat.hit}}
+const mid=a=>[...a].sort((x,y)=>x-y)[a.length>>1];
+for(const [name,need] of [['one place, low left',[0]],['two places, low right and up',[2,1]],['two places, low left and low right',[0,2]],['all three',[0,1,2]]]){const r=[...Array(100)].map((_,i)=>part(need,700+i));console.log(name.padEnd(36),'| sentences: middle',mid(r.map(q=>q.n)),' slowest',Math.max(...r.map(q=>q.n)),'| seconds, middle',mid(r.map(q=>q.t)).toFixed(0),'| hearts lost, mean',(r.reduce((a,q)=>a+q.hit,0)/100).toFixed(1),'| first try',r.filter(q=>q.n===1).length,'%')}
+const s=(o,st)=>part(o,1,{o,s:(q,last)=>last===2?1:last===0?-1:1,st});
+for(const o of [[0],[2,1],[0,1,2]])console.log('a hand that knows it:',o.join(','),JSON.stringify(s(o,'middle stone')));

@@ -1,0 +1,5 @@
+# raw line diff of every build line (errors, reached ids, stats, edges), lcdump --layouts 16, head d9cf32de4
+builds in head: 3264; in 1234a6a7a: 3264; in 92710970b: 3264
+vs 1234a6a7a (ENG-SPIRE3/logs/job1-lcdump-head-1234a6a7a.txt): 0 lines differ
+vs 92710970b (ENG-AIRFAST/logs/lcdump-head-92710970b.txt): 0 lines differ
+COUNTS builds=3264 stages=102 buildsWithErrors=112 seconds=993

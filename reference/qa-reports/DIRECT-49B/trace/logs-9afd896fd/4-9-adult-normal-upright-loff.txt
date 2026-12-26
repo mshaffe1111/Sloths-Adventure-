@@ -1,0 +1,24 @@
+{"stage":"4-9","bot":"adult","setting":"normal","orient":"upright","wall":210,"end":"shrine","g":201.8,"x":36005,"exitX":36040,"lost":[],"hits":0,"rescues":0,"taps":5,"cardTaps":5,"pageErrors":0,"consoleErrors":0,"err":"","plats":[88,88],"endText":"STAGE CLEARED! Stage 4-9 · Nothing Climbs My Cliffs Normal NEW MEDALS Flawless! Every flower gathered, not a scratch. TIME 3:21 SCORE 7,350 BEST New! PETALS 49/"}
+  SAID 1.5s x674: BEAT 00-foot
+  SAID 2.1s x831: BEAT 01-turn-line
+  SAID 2.7s x987: DotWalk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 7.5s x2022: Dot+1Walk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 9s x2435: BEAT 02-ring1-frond
+  SAID 9.6s x2435: DotA fern! Stand still beside it, and it grows.Skip tips
+  SAID 43.5s x7146: BEAT 03-ring2-crumble
+  SAID 67.3s x12359: DotA door! Slide your thumb up to go through.
+  SAID 67.3s x12359: BEAT 04-door-line
+  SAID 69.9s x12884: BEAT 05-door-mouth
+  SAID 71.7s x13506: BEAT 06-far-face
+  SAID 76.1s x14423: BEAT 07-ring3-band
+  SAID 111.9s x19860: DotChimes! Wind's coming.
+  SAID 112.5s x20040: Dot+1Chimes! Wind's coming.
+  SAID 114.6s x20314: BEAT 08-ring4-gust
+  SAID 117.3s x21088: DotGusts blow on a beat. Watch the leaves.
+  SAID 138.8s x26501: BEAT 09-ring5-glide
+  SAID 187s x32494: BEAT 10-ring6-dead-end
+  SAID 193.2s x33995: BEAT 11-ring6-door
+  SAID 197.4s x35232: BEAT 12-look-down
+  SAID 200.1s x35683: BEAT 13-her-ledge
+  SAID 201.2s x35986: BEAT 14-her-door
+EXIT 0

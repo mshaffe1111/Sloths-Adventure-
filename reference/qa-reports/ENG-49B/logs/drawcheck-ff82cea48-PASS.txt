@@ -1,0 +1,111 @@
+draw check: 4-96, 4-97, 4-75, 4-98, 4-76 at q0, upright and sideways, 4 spots each
+[land 18:32:05] 4-96 land 35s 4 spots, 32 counted frames, 35 sites 
+[port 18:32:09] 4-96 port 41s 4 spots, 32 counted frames, 37 sites 
+[land 18:32:39] 4-97 land 34s 4 spots, 32 counted frames, 31 sites 
+[port 18:32:49] 4-97 port 39s 4 spots, 32 counted frames, 31 sites 
+[land 18:33:17] 4-75 land 38s 4 spots, 32 counted frames, 39 sites 
+[port 18:33:29] 4-75 port 40s 4 spots, 32 counted frames, 39 sites 
+[land 18:33:52] 4-98 land 35s 4 spots, 33 counted frames, 43 sites 
+[port 18:34:10] 4-98 port 41s 4 spots, 32 counted frames, 43 sites 
+[land 18:34:27] 4-76 land 35s 4 spots, 31 counted frames, 38 sites 
+[port 18:34:49] 4-76 port 39s 4 spots, 32 counted frames, 38 sites 
+
+✓ 4-96 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.48 (limit 7.5)
+    drawImageCalls 146.00 (limit 400)
+    fillStrokeCalls 20.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 4-97 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.52 (limit 7.5)
+    drawImageCalls 101.00 (limit 400)
+    fillStrokeCalls 4.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 4-75 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.95 (limit 7.5)
+    drawImageCalls 162.00 (limit 400)
+    fillStrokeCalls 13.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 1.75 (limit 32)
+  note shrunkOver2_5x 1.75 at spot 0 (x 2761) (reported; fails over 32)
+      src/game/spire/spireCtx.ts:133 (drawImage) 0.44/frame  | (this.ctx.drawImage as (i: CanvasImageSource, ...r: number[]) => void)(img, ...a);
+✓ 4-98 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.16 (limit 7.5)
+    drawImageCalls 142.00 (limit 400)
+    fillStrokeCalls 11.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 4-76 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.00 (limit 7.5)
+    drawImageCalls 187.00 (limit 400)
+    fillStrokeCalls 11.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 4-96 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 3.92 (limit 7.5)
+    drawImageCalls 108.00 (limit 400)
+    fillStrokeCalls 17.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 4-97 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 3.92 (limit 7.5)
+    drawImageCalls 66.00 (limit 400)
+    fillStrokeCalls 2.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 4-75 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.17 (limit 7.5)
+    drawImageCalls 140.00 (limit 400)
+    fillStrokeCalls 11.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 4-98 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.76 (limit 7.5)
+    drawImageCalls 134.00 (limit 400)
+    fillStrokeCalls 11.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 4-76 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.19 (limit 7.5)
+    drawImageCalls 138.00 (limit 400)
+    fillStrokeCalls 9.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.14 (limit 32)
+  note shrunkOver2_5x 0.14 at spot 3 (x 2581) (reported; fails over 32)
+      src/game/spire/spireCtx.ts:133 (drawImage) 0.03/frame  | (this.ctx.drawImage as (i: CanvasImageSource, ...r: number[]) => void)(img, ...a);
+
+played 10 of 10 asked (scenario x orientation)
+
+PASS (221 s; raw results in /tmp/drawcheck-PAx72J)
+EXIT 0

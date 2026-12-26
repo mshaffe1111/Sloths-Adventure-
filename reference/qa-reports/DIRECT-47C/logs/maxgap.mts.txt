@@ -1,0 +1,9 @@
+const root = process.argv[2];
+(globalThis as any).location ??= { search: '' };
+const { generateAllLevels } = await import(root + '/src/game/worldsData.ts');
+const { generateStage } = await import(root + '/src/game/stageGenerator.ts');
+const { withGoals } = await import(root + '/src/game/goals.ts');
+const { easyStage } = await import(root + '/src/game/easyMode.ts');
+const { isPetal, petalGaps } = await import(root + '/src/game/petals.ts');
+const l = generateAllLevels().find((q: any) => q.id === '4-7');
+for (const d of ['normal', 'easy'] as const) { let st: any = withGoals(generateStage({ ...l, unlocked: true }, d)); if (d === 'easy') st = easyStage(st); const g = petalGaps(st, st.collectibles.filter((c: any) => isPetal(c, st)), 0).slice(0, 3); console.log(d, 'three longest:', g.map(([a, b]: number[]) => `${Math.round(b - a)} from ${Math.round(a)}`).join('; ')); }

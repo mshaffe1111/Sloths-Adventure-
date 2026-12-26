@@ -55,6 +55,9 @@ export type ZoneKind = 'spore' | 'wind' | 'geyser' | 'bolt' | 'web' | 'tide' | '
 
 export interface Zone {
   kind: ZoneKind;
+  /** a wind lane drawn without its direction arrow (the glide-in's lane, engine.ts startArrive: World 4's teaching mark for a gust lane
+   *  would read as an instruction on an arrival, the lead 12-21) */
+  arrow?: false;
   /** the box, in world px */
   x0: number;
   x1: number;
@@ -87,6 +90,9 @@ export interface Zone {
    * the lay wakes the cave mouth's and run-offs' glowworms (dark.ts), and a glowworm dark with none asleep is still a glowworm dark.
    */
   glow?: true;
+  /** [ENG-W6LIGHTS] darkness: a night a piece deepens and lights as he plays (fireflies.ts), never the full dark (NIGHT.top): what is lit in it is that
+   *  piece's own check's business, not the full dark's rule of a light on every gap (levelCheck.ts) */
+  night?: true;
   /**
    * a glowworm dark's SKY (glowSky.ts; 3-1.md beat 9): one light set with its own wide reach, woken ALL at once by a stop on its named lip,
    * with a camera pull-out. Set where the dark is laid (gen2/dark.ts skyLip), never read from its lights

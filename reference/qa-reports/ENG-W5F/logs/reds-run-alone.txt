@@ -1,0 +1,28 @@
+== wtb-padRide.test.ts.txt (wtb = base 8b4c8a2d0, wtmain = main db5991b36, wtm = 93992048d)
+not ok 1 - the breath toy: put back again and again, the breathing row has just risen as he comes to it, at his own pace (FIX-284)
+  error: |-
+# pass 0
+# fail 1
+== wtb-zones.test.ts.txt (wtb = base 8b4c8a2d0, wtmain = main db5991b36, wtm = 93992048d)
+not ok 1 - every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none
+  error: '4-7: its layout declares no zone'
+# pass 0
+# fail 1
+== wtm-padRide.test.ts.txt (wtb = base 8b4c8a2d0, wtmain = main db5991b36, wtm = 93992048d)
+not ok 1 - the breath toy: put back again and again, the breathing row has just risen as he comes to it, at his own pace (FIX-284)
+  error: |-
+# pass 0
+# fail 1
+== wtm-zones.test.ts.txt (wtb = base 8b4c8a2d0, wtmain = main db5991b36, wtm = 93992048d)
+not ok 1 - every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none
+  error: '4-7: its layout declares no zone'
+# pass 0
+# fail 1
+== wtmain-padRide.test.ts.txt (wtb = base 8b4c8a2d0, wtmain = main db5991b36, wtm = 93992048d)
+ok 1 - the breath toy: put back again and again, the breathing row has just risen as he comes to it, at his own pace (FIX-284)
+# pass 1
+# fail 0
+== wtmain-zones.test.ts.txt (wtb = base 8b4c8a2d0, wtmain = main db5991b36, wtm = 93992048d)
+ok 1 - every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none
+# pass 1
+# fail 0

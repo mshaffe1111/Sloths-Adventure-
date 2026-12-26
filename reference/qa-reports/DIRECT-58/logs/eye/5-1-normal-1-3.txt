@@ -1,0 +1,15 @@
+WHAT 5-1 COSTS: 6 plays, seeds 1-3, castBots' bots in the real engine
+
+== NORMAL ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 1, 134.2 s): 7, 112 s in all, 84% of the level  <- the rule: none but two named rests
+   x 46 -> 12256: 12503 px, 50.7 s; from the start to jump over a drop; in 3 of 3 plays
+   x 12319 -> 14363 (y 490 -> 741): 2035 px, 7.9 s; from jump over a drop to jump over a drop; in 3 of 3 plays
+   x 14492 -> 16383: 1882 px, 7.3 s; from jump over a drop to jump over a drop; in 3 of 3 plays
+   x 16770 -> 18262: 1483 px, 5.4 s; from jump over a drop to jump over a drop; in 3 of 3 plays
+   x 18612 -> 20260: 1639 px, 7.1 s; from jump over a drop to trolley; in 3 of 3 plays
+   x 21098 -> 22161: 1053 px, 4.3 s; from trolley to trolley; in 3 of 3 plays
+   x 24099 -> 31357: 7258 px, 29.6 s; from trolley to the end; in 3 of 3 plays
+2. TRIES LOST a play (hearts + falls + put-backs), the median
+   kid       0 (0-0)  target 1 to 2: TOO EASY; got there with no put-past 3/3
+   adult     0 (0-0)  target 0 to 1: OK; got there with no put-past 3/3
+3. THE CRUX: none. Nobody loses a try anywhere.

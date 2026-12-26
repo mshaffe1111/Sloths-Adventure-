@@ -1,0 +1,124 @@
+w5bshoot trolley at db9332a54
+upright normal 5-83
+shot 1-trolley-rolling-upright.png {"x":1140,"y":900,"g":true} {"x":1395,"phase":"roll","seat":0,"him":"free"}
+shot 2-trolley-stopped-seat-out-upright.png {"x":1140,"y":900,"g":true} {"x":1278,"phase":"wait","seat":-1,"him":"free"}
+shot 2b-walked-into-the-seat-stops-on-bark-upright.png {"x":1239,"y":900,"g":true} {"x":1278,"phase":"wait","seat":-1,"him":"free"}
+shot 2c-him-standing-on-its-seat-upright.png {"x":1281,"y":872,"g":true} {"x":1278,"phase":"wait","seat":-1,"him":"free"}
+shot 3-him-sat-in-its-seat-upright.png {"x":1281,"y":872,"g":true} {"x":1278,"phase":"wait","seat":-1,"him":"held"}
+shot 4-him-on-its-top-upright.png {"x":1357,"y":843,"g":true} {"x":1311,"phase":"roll","seat":0,"him":"free"}
+shot 5-trolley-home-behind-the-ferns-upright.png {"x":1484,"y":900,"g":true} {"x":1709,"phase":"home","seat":0,"him":"free"}
+sideways normal 5-83
+shot 1-trolley-rolling-sideways.png {"x":1140,"y":900,"g":true} {"x":1392,"phase":"roll","seat":0,"him":"free"}
+shot 2-trolley-stopped-seat-out-sideways.png {"x":1140,"y":900,"g":true} {"x":1278,"phase":"wait","seat":-1,"him":"free"}
+shot 2b-walked-into-the-seat-stops-on-bark-sideways.png {"x":1239,"y":900,"g":true} {"x":1278,"phase":"wait","seat":-1,"him":"free"}
+shot 2c-him-standing-on-its-seat-sideways.png {"x":1281,"y":872,"g":true} {"x":1278,"phase":"wait","seat":-1,"him":"free"}
+shot 3-him-sat-in-its-seat-sideways.png {"x":1281,"y":872,"g":true} {"x":1278,"phase":"wait","seat":-1,"him":"held"}
+shot 4-him-on-its-top-sideways.png {"x":1361,"y":843,"g":true} {"x":1315,"phase":"roll","seat":0,"him":"free"}
+shot 5-trolley-home-behind-the-ferns-sideways.png {"x":1484,"y":900,"g":true} {"x":1709,"phase":"home","seat":0,"him":"free"}
+shots 14
+no page errors
+EXIT 0
+w5bshoot props at db9332a54
+upright normal 5-85
+shot 1-prop-pot-upright.png {"x":400,"y":900,"g":true} {"soft":"free"}
+shot 2-prop-cup-upright.png {"x":750,"y":900,"g":true} {"soft":"free"}
+shot 3-prop-rug-upright.png {"x":1100,"y":900,"g":true} {"soft":"free"}
+shot 4-him-on-the-pot-upright.png {"x":512,"y":867,"g":true} {"soft":"free"}
+shot 5-him-sat-on-the-rug-upright.png {"x":1220,"y":869,"g":true} {"soft":"held"}
+shot 6-props-up-the-step-upright.png {"x":2020,"y":850,"g":true} {"soft":"free"}
+shot 7-moss-bed-upright.png {"x":2450,"y":850,"g":true} {"soft":"free"}
+shot 8-him-on-the-bolster-upright.png {"x":2960,"y":814,"g":true} {"soft":"free"}
+sideways normal 5-85
+shot 1-prop-pot-sideways.png {"x":400,"y":900,"g":true} {"soft":"free"}
+shot 2-prop-cup-sideways.png {"x":750,"y":900,"g":true} {"soft":"free"}
+shot 3-prop-rug-sideways.png {"x":1100,"y":900,"g":true} {"soft":"free"}
+shot 4-him-on-the-pot-sideways.png {"x":512,"y":867,"g":true} {"soft":"free"}
+shot 5-him-sat-on-the-rug-sideways.png {"x":1220,"y":869,"g":true} {"soft":"held"}
+shot 6-props-up-the-step-sideways.png {"x":2020,"y":850,"g":true} {"soft":"free"}
+shot 7-moss-bed-sideways.png {"x":2450,"y":850,"g":true} {"soft":"free"}
+shot 8-him-on-the-bolster-sideways.png {"x":2960,"y":814,"g":true} {"soft":"free"}
+shots 16
+no page errors
+EXIT 0
+w5bshoot overlap at db9332a54
+upright normal 5-85
+shot o1-pot-walked-up-from-its-soil-side-upright.png {"x":547,"y":900,"g":true} {"x":547,"vx":0,"g":true,"x0":489,"x1":528,"piece":"pot","y":900}
+shot o2-pot-walked-up-from-its-round-side-upright.png {"x":470,"y":900,"g":true} {"x":470,"vx":0,"g":true,"x0":489,"x1":528,"piece":"pot","y":900}
+shot o3-cup-walked-up-from-its-saucer-side-upright.png {"x":833,"y":900,"g":true} {"x":833,"vx":0,"g":true,"x0":852.4,"x1":880.6,"piece":"cup","y":900}
+shot o4-rugB-walked-up-from-its-right-upright.png {"x":1298,"y":900,"g":true} {"x":1298,"vx":0,"g":true,"x0":1205.8,"x1":1278.8,"piece":"rugB","y":900}
+shot o5-rugA-walked-up-from-its-left-upright.png {"x":1107,"y":900,"g":true} {"x":1107,"vx":0,"g":true,"x0":1126,"x1":1209,"piece":"rugA","y":900}
+sideways normal 5-85
+shot o1-pot-walked-up-from-its-soil-side-sideways.png {"x":547,"y":900,"g":true} {"x":547,"vx":0,"g":true,"x0":489,"x1":528,"piece":"pot","y":900}
+shot o2-pot-walked-up-from-its-round-side-sideways.png {"x":470,"y":900,"g":true} {"x":470,"vx":0,"g":true,"x0":489,"x1":528,"piece":"pot","y":900}
+shot o3-cup-walked-up-from-its-saucer-side-sideways.png {"x":833,"y":900,"g":true} {"x":833,"vx":0,"g":true,"x0":852.4,"x1":880.6,"piece":"cup","y":900}
+shot o4-rugB-walked-up-from-its-right-sideways.png {"x":1298,"y":900,"g":true} {"x":1298,"vx":0,"g":true,"x0":1205.8,"x1":1278.8,"piece":"rugB","y":900}
+shot o5-rugA-walked-up-from-its-left-sideways.png {"x":1107,"y":900,"g":true} {"x":1107,"vx":0,"g":true,"x0":1126,"x1":1209,"piece":"rugA","y":900}
+shots 10
+no page errors
+EXIT 0
+w5bshoot glide at db9332a54
+upright normal 5-84
+shot 1-glide-in-first-upright.png {"x":72,"y":613,"g":false} {"arriving":true,"t":0.27,"cam":[0,87]}
+shot 2-glide-in-middle-upright.png {"x":192,"y":738,"g":false} {"arriving":true,"t":1.27,"cam":[0,-44]}
+shot 3-glide-in-landed-upright.png {"x":348,"y":900,"g":true} {"arriving":false,"t":2.8,"cam":[197,166]}
+sideways normal 5-84
+shot 1-glide-in-first-sideways.png {"x":76,"y":617,"g":false} {"arriving":true,"t":0.3,"cam":[0,296]}
+shot 2-glide-in-middle-sideways.png {"x":196,"y":742,"g":false} {"arriving":true,"t":1.3,"cam":[0,366]}
+shot 3-glide-in-landed-sideways.png {"x":348,"y":900,"g":true} {"arriving":false,"t":2.8,"cam":[0,558]}
+shots 6
+no page errors
+EXIT 0
+w5bshoot orchids at db9332a54
+upright normal 5-86
+shot 1-orchid-open-upright.png {"x":190,"y":900,"g":true} [1,1,1,1,1,1]
+shot 2-orchid-closing-upright.png {"x":456,"y":900,"g":true} [0.47,1,1,1,1,1]
+shot 3-orchid-closed-upright.png {"x":575,"y":900,"g":true} [0,1,1,1,1,1]
+shot 4-orchids-open-again-behind-him-upright.png {"x":1260,"y":900,"g":true} [1,1,1,0,1,1]
+sideways normal 5-86
+shot 1-orchid-open-sideways.png {"x":190,"y":900,"g":true} [1,1,1,1,1,1]
+shot 2-orchid-closing-sideways.png {"x":456,"y":900,"g":true} [0.47,1,1,1,1,1]
+shot 3-orchid-closed-sideways.png {"x":564,"y":900,"g":true} [0,1,1,1,1,1]
+shot 4-orchids-open-again-behind-him-sideways.png {"x":1260,"y":900,"g":true} [1,1,1,0,1,1]
+shots 8
+no page errors
+EXIT 0
+w5bshoot rows at db9332a54
+upright normal 5-87
+shot 1-firefly-left-edge-upright.png {"x":308,"y":900,"g":true} {"firefly":8.07,"t":9.77}
+shot 2-carving-upright.png {"x":440,"y":900,"g":true} {"firefly":8.07,"t":10.97}
+shot 3-table-card-upright.png {"x":970,"y":900,"g":true} {"firefly":8.07,"t":12.47}
+sideways normal 5-87
+shot 1-firefly-left-edge-sideways.png {"x":308,"y":900,"g":true} {"firefly":7.5,"t":9.2}
+shot 2-carving-sideways.png {"x":440,"y":900,"g":true} {"firefly":7.5,"t":10.4}
+shot 3-table-card-sideways.png {"x":970,"y":900,"g":true} {"firefly":7.5,"t":11.9}
+shots 6
+no page errors
+EXIT 0
+w5bshoot pond at db9332a54
+upright normal 5-88
+shot 1-bloom-over-the-pond-upright.png {"x":840,"y":900,"g":true} {"x":840,"y":900}
+sideways normal 5-88
+shot 1-bloom-over-the-pond-sideways.png {"x":840,"y":900,"g":true} {"x":840,"y":900}
+shots 2
+no page errors
+EXIT 0
+w5bshoot pool at db9332a54
+upright normal 5-89
+shot 1-teaching-pool-dot-line-upright.png {"x":700,"y":900,"g":true} {"x":700,"y":900}
+sideways normal 5-89
+shot 1-teaching-pool-dot-line-sideways.png {"x":700,"y":900,"g":true} {"x":700,"y":900}
+shots 2
+no page errors
+EXIT 0
+w5bshoot stumps at db9332a54
+upright normal 5-82
+shot 1-bare-stump-sparkle-upright.png {"x":520,"y":900,"g":true} 520
+shot 2-stump-petal-out-upright.png {"x":680,"y":900,"g":true} 680
+shot 3-bare-stump-B-upright.png {"x":1570,"y":840,"g":true} 1570
+sideways normal 5-82
+shot 1-bare-stump-sparkle-sideways.png {"x":520,"y":900,"g":true} 520
+shot 2-stump-petal-out-sideways.png {"x":680,"y":900,"g":true} 680
+shot 3-bare-stump-B-sideways.png {"x":1570,"y":840,"g":true} 1570
+shots 6
+no page errors
+EXIT 0

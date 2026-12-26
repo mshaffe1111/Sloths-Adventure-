@@ -8,7 +8,10 @@
  * jump from. An unreachable pickup is not deleted (a stage may need a number of them): it moves onto the nearest place he can stand.
  */
 import type { Collectible, Platform, Rope, Vine } from './types.ts';
-import { reachBounce, reachBounceGlide, reachGlide, reachJump } from './physics.ts';
+import type { ClawRoot } from './clawRoot.ts';
+import { HANG_DROP, HANG_PICK } from './rope.ts';
+import { PHYS, reachBounce, reachBounceGlide, reachGlide, reachJump, reachMin } from './physics.ts';
+import { mossPath, mossPickup, mossY, type MossPath, type MossRun } from './mossSlide.ts';
 
 /** the pickup is taken when it is within 34 px of a point 20 px above his feet (engine.ts) */
 const PICK = 34;
@@ -22,13 +25,43 @@ export interface ReachWorld {
   platforms: Platform[];
   vines: Vine[];
   ropes?: Rope[];
+  /** the marked roots he hangs and creeps under (clawRoot.ts): one he can roll under or catch is a rope from end to end; one that is only a floor is none */
+  claws?: ReadonlyArray<Pick<ClawRoot, 'x0' | 'x1' | 'y' | 'thick' | 'roll' | 'catch'>>;
   /** anything at or below this is under the water or the pit (not somewhere to stand) */
   waterY?: number;
   /** he has the leaf glide in this stage (skills.ts) */
   glide?: boolean;
   /** the platforms the stage checker found he can get onto (levelCheck.ts); when given, only these count as somewhere to jump from */
   onRoute?: Set<number>;
+  /** the stage's moss runs (mossSlide.ts, GeneratedStage.moss): he slides along each one he comes onto, so a pickup over one, in his reach
+   *  of its surface (MOSS_PICK, the level check's own rule), is his; with `onRoute`, only a run a floor on the route leads onto counts */
+  moss?: readonly MossRun[];
 }
+
+/** the moss runs laid out, once per run list (a stage's pickups are judged one by one) */
+const mossMemo = new WeakMap<readonly MossRun[], MossPath[]>();
+function mossOf(w: ReachWorld): MossPath[] {
+  if (!w.moss?.length) return [];
+  let m = mossMemo.get(w.moss);
+  if (!m) mossMemo.set(w.moss, (m = w.moss.map(mossPath)));
+  return m;
+}
+
+/** he comes onto this run from the route: a floor on it meets the run's span (within 1 px) at or over the moss there (he walks on at a
+ *  ground end, or walks or jumps off a ledge onto it). Without `onRoute`, as for the platforms, every run counts */
+function runOnRoute(w: ReachWorld, m: MossPath): boolean {
+  if (!w.onRoute) return true;
+  return w.platforms.some((p) => {
+    if (p.broken || !w.onRoute!.has(p.id)) return false;
+    const [a, b] = spanOf(p);
+    if (b < m.x0 - 1 || a > m.x1 + 1) return false;
+    const x = Math.min(m.x1, Math.max(m.x0, a));
+    return p.y <= mossY(m, x) + 1;
+  });
+}
+
+/** hanging under a marked root his feet are HANG_DROP under its underside, and he picks HANG_PICK over them (engine.ts): what he passes there is his */
+const underClaw = (w: ReachWorld, x: number, y: number): boolean => !!w.claws?.some((r) => (r.roll || r.catch) && x >= r.x0 - 30 && x <= r.x1 + 30 && Math.abs(y - (r.y + r.thick + HANG_DROP - HANG_PICK)) <= PICK);
 
 const dry = (w: ReachWorld, p: Platform) => w.waterY === undefined || p.y < w.waterY;
 
@@ -42,6 +75,9 @@ const outside = (x: number, a: number, b: number) => (x < a ? a - x : x > b ? x 
 /** how far sideways a jump off this surface carries him by the time his feet come down through `dy` px above it (-1: never that high) */
 function flight(w: ReachWorld, p: Platform, dy: number): number {
   let r = Math.max(reachJump(dy, true), p.type === 'bouncy' ? reachBounce(dy, true) : -1);
+  // (ENG-W5D: a jelly's own throw, or its swell: Platform.throwV, swellV)
+  const v = Math.max(p.throwV ?? 0, p.swellV ?? 0);
+  if (v) r = Math.max(r, reachMin(dy, v, PHYS.maxRun, true));
   if (w.glide) r = Math.max(r, reachGlide(dy, true), p.type === 'bouncy' ? reachBounceGlide(dy, true) : -1);
   return r;
 }
@@ -68,6 +104,9 @@ export function reachable(w: ReachWorld, x: number, y: number): boolean {
   for (const r of w.ropes ?? []) {
     if (x >= Math.min(r.x0, r.x1) - 30 && x <= Math.max(r.x0, r.x1) + 30 && y >= r.y - 20 && y <= r.y + 90) return true;
   }
+  if (underClaw(w, x, y)) return true;
+  // over a moss run he comes onto: the slide carries him under it, and the moss is under him after (ENG-MOSSEND, the lead's ask 12-19)
+  for (const m of mossOf(w)) if (mossPickup(m, x, y) && runOnRoute(w, m)) return true;
   // the height his feet must pass for the pickup: anywhere from 34 px below this to 34 px above it does
   const feet = y + BODY;
   let get = false;
@@ -105,6 +144,8 @@ const SIT = 34;
 function tuckedUnder(w: ReachWorld, x: number, y: number): Platform | undefined {
   // on a trunk he climbs past it: a branch above is no trouble
   if (w.vines.some((v) => v.vineType === 'tree_climb' && Math.abs(x - v.x) <= 40 && y >= v.topY - 20 && y <= v.bottomY + 20)) return undefined;
+  // (nor is a marked root he hangs under)
+  if (underClaw(w, x, y)) return undefined;
   let best: Platform | undefined;
   for (const p of w.platforms) {
     if (p.broken || p.type === 'drift' || p.type === 'moving' || !dry(w, p)) continue;

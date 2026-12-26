@@ -1,0 +1,5 @@
+390x844 walk: n 34 p50 36.3 p95 41.2 worst 41.4
+390x844 panel: n 163 p50 21.2 p95 25.4 worst 49.5
+390x844 pan: n 90 p50 18 p95 25.2 worst 28.1
+390x844 after: n 27 p50 24.7 p95 33 worst 33
+ERRORS 0 []

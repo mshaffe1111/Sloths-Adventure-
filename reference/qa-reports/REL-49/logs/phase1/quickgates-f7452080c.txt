@@ -1,0 +1,33 @@
+head f7452080c start 2:42 PM
+== node tools/perf/knowncheck.mjs
+✓ src/game/heroBody.known.json: 2 entries
+✓ src/game/walkUnderSlot.known.json: 0 entries
+✓ src/game/artUse.allow.json: 207 entries, 1 fewer than the base
+PASS
+EXIT 0
+== npx tsx tools/engine/generalitycheck.ts
+generality check: 103 engine files (310 exempt under the engine folders), 26 literals, 26 known
+PASS
+EXIT 0
+== node tools/roadmapcheck.mjs
+  R-162 Later (PLAN-TO-80's "Later" list: good ideas, not for launch): S187 M77 L18 = 706.1 helper hours
+  by tier (helper hours, measured, R-12): Day 1 953, Important 365, Parking lot 147.5, Matt's call 4.1
+  all: 1469.6 helper hours (Matt's own items and the decisions left out: 23)
+PASS
+EXIT 0
+== node tools/timecheck.mjs
+✗ reference/qa-reports/ENG-MOSSEND/REPORT.md:166  "3:14 PM" is 52:16 after its commit 0df436bb (2:21:44 PM ET 12-21); a stamp may not be later than its commit (+2 min)
+✗ reference/qa-reports/ENG-PERF47/REPORT.md:71  "2:51 PM" is 29:16 after its commit 0df436bb (2:21:44 PM ET 12-21); a stamp may not be later than its commit (+2 min)
+✗ reference/qa-reports/ENG-PERF47/REPORT.md:71  "2:50 PM" is 28:16 after its commit 0df436bb (2:21:44 PM ET 12-21); a stamp may not be later than its commit (+2 min)
+FAIL (16)
+EXIT 1
+== node tools/perf/artcheck.mjs
+  src/assets/w6to10/bosses/thornbark-anim-0.webp 2048x6757
+  src/assets/w6to10/bosses/thornbark-anim-1.webp 2048x6899
+  src/assets/w6to10/bosses/thornbark-anim-2.webp 2048x6942
+PASS
+EXIT 0
+== npx tsx tools/difficulty/coveragecheck.ts
+meter coverage: 19 built stages (1-1 1-2 1-3 1-4 1-5 1-6 1-7 1-8 1-9 1-10 2-1 2-2 2-3 2-4 2-5 2-6 2-7 2-9 3-1), 34 pieces used, 5 known gaps
+coveragecheck: PASS
+EXIT 0

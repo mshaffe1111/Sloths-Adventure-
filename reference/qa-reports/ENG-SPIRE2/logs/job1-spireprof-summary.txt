@@ -1,0 +1,16 @@
+4-1 412x915: work p95/max/frames-over-50 per rep
+  base 37.8/60.9/3  37.2/58.7/4  40.5/61.0/3  43.7/63.5/7  46.2/73.0/13
+  head 36.7/66.2/2  37.7/66.6/4  43.2/61.7/4  39.9/61.0/2  39.3/87.3/8
+  median p95 base 40.5 head 39.3 = 0.970x; worst frame base 73.0 head 87.3; frames over 50 ms base 30 head 20
+4-1 915x412: work p95/max/frames-over-50 per rep
+  base 39.4/53.2/3  41.2/58.4/6  44.2/61.4/7  55.2/75.8/26  50.9/73.5/23
+  head 40.5/60.8/2  49.2/69.5/17  58.5/87.3/38  46.3/63.7/8  66.7/71.2/48
+  median p95 base 44.2 head 49.2 = 1.113x; worst frame base 75.8 head 87.3; frames over 50 ms base 65 head 113
+spire 412x915: work p95/max/frames-over-50 per rep
+  base 35.9/44.8/0  38.2/58.2/2  29.1/36.3/0  35.5/45.3/0  37.5/56.7/2
+  head 35.8/57.5/1  37.1/56.4/1  35.0/44.2/0  37.0/45.8/0  28.5/47.5/0
+  median p95 base 35.9 head 35.8 = 0.997x; worst frame base 58.2 head 57.5; frames over 50 ms base 4 head 2
+spire 915x412: work p95/max/frames-over-50 per rep
+  base 24.7/30.8/0  22.8/30.0/0  26.8/61.6/1  25.0/37.2/0  25.7/38.7/0
+  head 27.7/37.4/0  23.0/30.9/0  31.1/41.9/0  25.3/31.7/0  27.0/40.2/0
+  median p95 base 25.0 head 27.0 = 1.080x; worst frame base 61.6 head 41.9; frames over 50 ms base 1 head 0

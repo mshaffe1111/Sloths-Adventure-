@@ -1,0 +1,3 @@
+=== main db5991b36
+-- roll 0 alone, with the list rules: seed 15991 rerolls 1 plats 130 errors []
+-- roll 0 alone, pipeline only: seed 8 rerolls 0 plats 130 errors []

@@ -1,0 +1,94 @@
+# 5-7's road up on the real page, upright (tools-road.mjs): BEFORE (59396897e2, scratch join), then AFTER
+before any stage: held sheets 63.8 MB (9), baked 47.5 MB (16)
+5-7: 156 pictures asked for before he moves (with the title's); of World 5's props: w5-props.webp w5-props2.webp; creatures: goldsnake-anim.webp goldsnake-head.webp goldsnake-sleep.webp goldsnake-wake.webp eagle-anim.webp eagle-atlas.webp tayra-atlas.webp boa-anim.webp boa-atlas.webp ocelot-anim.webp ocelot-atlas.webp soldier-anim.webp
+  0 s at 483,5900: held 599 MB {"s":0,"pair":0,"two":false}
+  15 s at 507,5764: held 613 MB {"s":0,"pair":0,"two":true}
+  30 s at 2342,5125: held 627 MB {"s":0.25,"pair":0,"two":true}
+  45 s at 2052,5387: held 626 MB {"s":0.14,"pair":0,"two":true}
+  60 s at 1526,5377: held 626 MB {"s":0.04,"pair":0,"two":true}
+  75 s at 1060,5116: held 626 MB {"s":0.41,"pair":0,"two":true}
+  90 s at 1883,5055: held 626 MB {"s":0.37,"pair":0,"two":true}
+  105 s at 2295,5055: held 627 MB {"s":0.27,"pair":0,"two":true}
+  120 s at 1965,5370: held 626 MB {"s":0.14,"pair":0,"two":true}
+  135 s at 766,4808: held 627 MB {"s":0.55,"pair":0,"two":true}
+  150 s at 2590,4564: held 628 MB {"s":0.72,"pair":0,"two":true}
+  165 s at 820,3943: held 630 MB {"s":1,"pair":0,"two":true}
+  180 s at 1944,3320: held 601 MB {"s":1,"pair":1,"two":false}
+  195 s at 2136,2942: held 602 MB {"s":1,"pair":1,"two":false}
+  asked in play at 205.7 s, he is at 2940,2389: w5night-far.webp w5night-mid.webp w5night-near.webp w5night-sky.webp {"s":1,"pair":1,"two":true}
+  210 s at 2410,2170: held 686 MB {"s":1,"pair":1,"two":true}
+  asked in play at 216.7 s, he is at 1568,2700: close.webp {"s":1,"pair":1,"two":true}
+  225 s at 1017,1964: held 687 MB {"s":1,"pair":1,"two":true}
+  240 s at 1439,1776: held 687 MB {"s":1,"pair":1,"two":true}
+  255 s at 1504,1520: held 687 MB {"s":1,"pair":1,"two":true}
+  270 s at 2010,610: held 687 MB {"s":1,"pair":1,"two":true}
+5-7 THE ROAD UP upright: 275 s of play, most held 687 MB at 225 s; errors 0; took 390 s
+ALL TOYS TOGETHER upright: sheets 0 MB (0), baked 0 MB
+largest: 
+COUNTS toys 1 bad 0 errors 0
+
+before any stage: held sheets 64.7 MB (10), baked 47.5 MB (16)
+5-7: 145 pictures asked for before he moves (with the title's); of World 5's props: w5-props.webp w5-props2.webp; creatures: soldier-anim.webp
+  0 s at 483,5900: held 442 MB {"s":0,"pair":0,"two":false}
+  15 s at 507,5764: held 455 MB {"s":0,"pair":0,"two":true}
+  30 s at 2342,5125: held 469 MB {"s":0.25,"pair":0,"two":true}
+  45 s at 2052,5387: held 469 MB {"s":0.14,"pair":0,"two":true}
+  60 s at 1526,5377: held 469 MB {"s":0.04,"pair":0,"two":true}
+  75 s at 1060,5116: held 469 MB {"s":0.41,"pair":0,"two":true}
+  90 s at 1883,5055: held 469 MB {"s":0.37,"pair":0,"two":true}
+  105 s at 2295,5055: held 470 MB {"s":0.27,"pair":0,"two":true}
+  120 s at 1965,5370: held 469 MB {"s":0.14,"pair":0,"two":true}
+  135 s at 766,4808: held 470 MB {"s":0.55,"pair":0,"two":true}
+  150 s at 2590,4564: held 471 MB {"s":0.72,"pair":0,"two":true}
+  165 s at 820,3943: held 445 MB {"s":1,"pair":1,"two":false}
+  180 s at 1944,3320: held 443 MB {"s":1,"pair":1,"two":false}
+  195 s at 2136,2942: held 444 MB {"s":1,"pair":1,"two":false}
+  asked in play at 205.7 s, he is at 2940,2389: w5night-far.webp w5night-mid.webp w5night-near.webp w5night-sky.webp {"s":1,"pair":1,"two":true}
+  210 s at 2410,2170: held 529 MB {"s":1,"pair":1,"two":true}
+  asked in play at 216.7 s, he is at 1568,2700: close.webp {"s":1,"pair":1,"two":true}
+  225 s at 1017,1964: held 529 MB {"s":1,"pair":1,"two":true}
+  240 s at 1439,1776: held 529 MB {"s":1,"pair":1,"two":true}
+  255 s at 1504,1520: held 529 MB {"s":1,"pair":1,"two":true}
+  270 s at 2010,610: held 529 MB {"s":1,"pair":1,"two":true}
+5-7 THE ROAD UP upright: 275 s of play, most held 529 MB at 225 s; errors 0; took 389 s
+ALL TOYS TOGETHER upright: sheets 0 MB (0), baked 0 MB
+largest: 
+COUNTS toys 1 bad 0 errors 0
+
+# AFTER, the last 78 s again, the note closed
+before any stage: held sheets 21.5 MB (2), baked 5.9 MB (3)
+5-7: 141 pictures asked for before he moves (with the title's); of World 5's props: w5-props.webp w5-props2.webp; creatures: soldier-anim.webp
+  198 s at 2725,2820: held 397 MB {"s":0.78,"pair":1,"two":false}
+  201 s at 2977,2703: held 397 MB {"s":1,"pair":1,"two":false}
+  204 s at 3018,2482: held 397 MB {"s":1,"pair":1,"two":false}
+  asked in play at 205.7 s, he is at 2940,2397: w5night-far.webp w5night-mid.webp w5night-near.webp w5night-sky.webp {"s":1,"pair":1,"two":true}
+  207 s at 2842,2170: held 481 MB {"s":1,"pair":1,"two":true}
+  210 s at 2410,2170: held 482 MB {"s":1,"pair":1,"two":true}
+  213 s at 1894,2175: held 482 MB {"s":1,"pair":1,"two":true}
+  216 s at 1742,2700: held 483 MB {"s":1,"pair":1,"two":true}
+  asked in play at 217.5 s, he is at 1365,2676: close.webp {"s":1,"pair":1,"two":false}
+  a note closed at 218.1 s
+  219 s at 1101,2546: held 398 MB {"s":1,"pair":1,"two":false}
+  asked in play at 221.4 s, he is at 887,2369: w5night-far.webp w5night-mid.webp w5night-near.webp w5night-sky.webp {"s":1,"pair":1,"two":true}
+  222 s at 971,2288: held 474 MB {"s":1,"pair":1,"two":true}
+  225 s at 1013,1967: held 482 MB {"s":1.04,"pair":1,"two":true}
+  228 s at 1001,1910: held 482 MB {"s":1.16,"pair":1,"two":true}
+  231 s at 1001,1910: held 482 MB {"s":1.16,"pair":1,"two":true}
+  234 s at 1001,1910: held 482 MB {"s":1.16,"pair":1,"two":true}
+  237 s at 1015,1859: held 482 MB {"s":1.16,"pair":1,"two":true}
+  240 s at 1447,1776: held 482 MB {"s":1.23,"pair":1,"two":true}
+  243 s at 1967,1760: held 482 MB {"s":1.28,"pair":1,"two":true}
+  246 s at 2421,1687: held 482 MB {"s":1.23,"pair":1,"two":true}
+  249 s at 2124,1414: held 482 MB {"s":1.47,"pair":1,"two":true}
+  252 s at 1638,1520: held 482 MB {"s":1.48,"pair":1,"two":true}
+  255 s at 1485,1520: held 482 MB {"s":1.48,"pair":1,"two":true}
+  258 s at 1011,1093: held 483 MB {"s":1.66,"pair":1,"two":true}
+  261 s at 1059,1175: held 483 MB {"s":1.77,"pair":1,"two":true}
+  264 s at 1345,1090: held 483 MB {"s":1.82,"pair":1,"two":true}
+  267 s at 1833,849: held 483 MB {"s":1.9,"pair":2,"two":false}
+  270 s at 2010,610: held 405 MB {"s":2,"pair":2,"two":false}
+  273 s at 2517,452: held 405 MB {"s":2,"pair":2,"two":false}
+5-7 THE ROAD UP upright: 275 s of play, most held 483 MB at 267 s; errors 0; took 126 s
+ALL TOYS TOGETHER upright: sheets 0 MB (0), baked 0 MB
+largest: 
+COUNTS toys 1 bad 0 errors 0

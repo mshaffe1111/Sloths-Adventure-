@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: the registry: 4-3 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it
+ok 1 - the registry: 4-3 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it
+  ---
+  duration_ms: 16.814807
+  type: 'test'
+  ...
+# Subtest: the words, verbatim: Meeca's note the find's own page, the great bud's line, the one panel; Dot's fern and mist lines and the kit's chime line the three laid teach lines
+ok 2 - the words, verbatim: Meeca's note the find's own page, the great bud's line, the one panel; Dot's fern and mist lines and the kit's chime line the three laid teach lines
+  ---
+  duration_ms: 0.643208
+  type: 'test'
+  ...
+# Subtest: every frond's gap is too wide for any crossing and every storey too tall for any jump, so each spot is needed
+ok 3 - every frond's gap is too wide for any crossing and every storey too tall for any jump, so each spot is needed
+  ---
+  duration_ms: 17.116524
+  type: 'test'
+  ...
+# Subtest: the order: frond A shades bud B; B before A, and A first loses only the shelf (the way on is over A either way)
+ok 4 - the order: frond A shades bud B; B before A, and A first loses only the shelf (the way on is over A either way)
+  ---
+  duration_ms: 0.252438
+  type: 'test'
+  ...
+# Subtest: Easy is never harder: no fill longer, no spot more, no flag or heart fewer; the crumble room keeps the second spot
+ok 5 - Easy is never harder: no fill longer, no spot more, no flag or heart fewer; the crumble room keeps the second spot
+  ---
+  duration_ms: 0.203437
+  type: 'test'
+  ...
+# Subtest: the game's own checks: the level check (the soft-lock search included) passes on both settings; the great bud before the shrine
+ok 6 - the game's own checks: the level check (the soft-lock search included) passes on both settings; the great bud before the shrine
+  ---
+  duration_ms: 87.541977
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1165.19316

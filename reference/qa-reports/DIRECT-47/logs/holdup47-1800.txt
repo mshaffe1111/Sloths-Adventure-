@@ -1,0 +1,8 @@
+normal lip D vine 1800 px Up only on the top floor at 8.3 s stops none
+normal lip D vine 1800 px Up+Right on the top floor at 8.3 s stops none
+normal lip E vine 1800 px Up only on the top floor at 8.3 s stops none
+normal lip E vine 1800 px Up+Right on the top floor at 8.3 s stops none
+easy lip D vine 1800 px Up only on the top floor at 8.3 s stops none
+easy lip D vine 1800 px Up+Right on the top floor at 8.3 s stops none
+easy lip E vine 1800 px Up only on the top floor at 8.3 s stops none
+easy lip E vine 1800 px Up+Right on the top floor at 8.3 s stops none

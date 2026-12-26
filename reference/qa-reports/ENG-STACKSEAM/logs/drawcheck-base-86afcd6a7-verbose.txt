@@ -1,0 +1,51 @@
+draw check: 4-7, 2-97 at q0, upright and sideways, 4 spots each
+
+✓ 4-7 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.99 (limit 7.5)
+    drawImageCalls 57.00 (limit 400)
+    fillStrokeCalls 120.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 2-97 port
+    gradients 1.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.12 (limit 7.5)
+    drawImageCalls 79.63 (limit 400)
+    fillStrokeCalls 88.00 (limit 1800)
+    clips 5.00 (limit 19)
+    shrunkOver2_5x 2.00 (limit 32)
+  note shrunkOver2_5x 2.00 at spot 0 (x 280) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 4-7 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.66 (limit 7.5)
+    drawImageCalls 91.00 (limit 400)
+    fillStrokeCalls 120.00 (limit 1800)
+    clips 3.00 (limit 19)
+    shrunkOver2_5x 1.00 (limit 32)
+  note shrunkOver2_5x 1.00 at spot 0 (x 400) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.24/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 2-97 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.94 (limit 7.5)
+    drawImageCalls 177.00 (limit 400)
+    fillStrokeCalls 109.00 (limit 1800)
+    clips 14.00 (limit 19)
+    shrunkOver2_5x 8.63 (limit 32)
+  note shrunkOver2_5x 8.63 at spot 0 (x 280) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 3.47/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+
+played 4 of 4 asked (scenario x orientation)
+
+PASS (0 s; raw results in /tmp/drawcheck-E1oE88)
+EXIT 0

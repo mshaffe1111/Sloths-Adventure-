@@ -1,0 +1,112 @@
+4-42 port spot 0 (x 450, y 500, camera 318,0): 31 draws, control 0 (the frame drawn twice: must be 0)
+  1.000 screens drawn  1.000 changed  (100%)  1 draws  src/game/scenery.ts:2468  [55x121]
+  0.928 screens drawn  0.537 changed  (58%)  3 draws  src/game/scenery.ts:2091  [2390x1585 1843x982 1935x1031]
+  0.736 screens drawn  0.491 changed  (67%)  8 draws  src/game/protoArt.ts:2501  [473x473]
+  0.260 screens drawn  0.171 changed  (66%)  1 draws  src/game/scenery.ts:1515  [160x160]
+  0.151 screens drawn  0.038 changed  (25%)  2 draws  src/game/scenery.ts:1499  [128x128]
+  0.048 screens drawn  0.014 changed  (30%)  1 draws  src/game/life.ts:808  [360x360]
+  0.017 screens drawn  0.007 changed  (40%)  1 draws  src/game/sheetBake.ts:125  [1536x1918]
+  0.007 screens drawn  0.003 changed  (38%)  6 draws  src/game/paintedScenery.ts:102  [125x102]
+  0.000 screens drawn  0.000 changed  (0%)  2 draws  src/game/paintedScenery.ts:104  [125x102]
+  0.000 screens drawn  0.000 changed  (0%)  6 draws  src/game/pieces/mossPiece.ts:357  [661x1321]
+  total 3.146 screens drawn, 2.260 changed by leaving one out
+  each site left out whole (its draws together):
+    1.000 drawn  1.000 changed  (100%)  box 0,0,800,1760 of 800x1760  src/game/scenery.ts:2468
+    0.928 drawn  0.505 changed  (54%)  box 0,0,800,917 of 800x1760  src/game/scenery.ts:2091
+    0.736 drawn  0.491 changed  (67%)  box 0,872,800,1760 of 800x1760  src/game/protoArt.ts:2501
+    0.260 drawn  0.171 changed  (66%)  box 0,360,576,916 of 800x1760  src/game/scenery.ts:1515
+    0.151 drawn  0.036 changed  (24%)  box 0,745,616,917 of 800x1760  src/game/scenery.ts:1499
+    0.048 drawn  0.014 changed  (30%)  box 678,1,800,370 of 800x1760  src/game/life.ts:808
+    0.017 drawn  0.007 changed  (40%)  box 170,675,328,824 of 800x1760  src/game/sheetBake.ts:125
+    0.007 drawn  0.003 changed  (38%)  box 199,859,800,912 of 800x1760  src/game/paintedScenery.ts:102
+    0.000 drawn  0.000 changed  (0%)  box - of 800x1760  src/game/paintedScenery.ts:104
+    0.000 drawn  0.000 changed  (0%)  box - of 800x1760  src/game/pieces/mossPiece.ts:357
+4-42 port spot 1 (x 2350, y 1400, camera 2218,629): 72 draws, control 0 (the frame drawn twice: must be 0)
+  1.579 screens drawn  0.622 changed  (39%)  4 draws  src/game/scenery.ts:2091  [2390x1585 1843x982 1935x1031]
+  1.212 screens drawn  0.797 changed  (66%)  17 draws  src/game/w4FallsArt.ts:225  [233x598 355x598 168x598]
+  1.000 screens drawn  1.000 changed  (100%)  1 draws  src/game/scenery.ts:2468  [55x121]
+  1.000 screens drawn  0.310 changed  (31%)  15 draws  src/game/protoArt.ts:2501  [473x473]
+  0.704 screens drawn  0.587 changed  (83%)  10 draws  src/game/w4Grit.ts:353  [64x256]
+  0.525 screens drawn  0.303 changed  (58%)  6 draws  src/game/w4FallsArt.ts:42  [2048x1384]
+  0.495 screens drawn  0.178 changed  (36%)  3 draws  src/game/scenery.ts:1498  [128x128]
+  0.270 screens drawn  0.159 changed  (59%)  3 draws  src/game/w4FallsArt.ts:48  [2048x1384]
+  0.260 screens drawn  0.138 changed  (53%)  1 draws  src/game/scenery.ts:1515  [160x160]
+  0.252 screens drawn  0.006 changed  (2%)  4 draws  src/game/scenery.ts:2098  [48x48]
+  0.190 screens drawn  0.033 changed  (17%)  2 draws  src/game/scenery.ts:1499  [128x128]
+  0.017 screens drawn  0.007 changed  (40%)  1 draws  src/game/sheetBake.ts:125  [1536x1918]
+  0.012 screens drawn  0.005 changed  (38%)  4 draws  src/game/paintedScenery.ts:104  [125x102]
+  0.000 screens drawn  0.000 changed  (0%)  1 draws  src/game/life.ts:808  [360x360]
+  total 7.515 screens drawn, 4.144 changed by leaving one out
+  each site left out whole (its draws together):
+    1.579 drawn  0.603 changed  (38%)  box 0,0,800,1377 of 800x1760  src/game/scenery.ts:2091
+    1.212 drawn  0.660 changed  (55%)  box 0,0,718,1402 of 800x1760  src/game/w4FallsArt.ts:225
+    1.000 drawn  1.000 changed  (100%)  box 0,0,800,1760 of 800x1760  src/game/scenery.ts:2468
+    1.000 drawn  0.310 changed  (31%)  box 0,213,800,1760 of 800x1760  src/game/protoArt.ts:2501
+    0.704 drawn  0.564 changed  (80%)  box 0,46,677,1477 of 800x1760  src/game/w4Grit.ts:353
+    0.525 drawn  0.219 changed  (42%)  box 0,530,685,1421 of 800x1760  src/game/w4FallsArt.ts:42
+    0.495 drawn  0.146 changed  (30%)  box 0,745,685,1398 of 800x1760  src/game/scenery.ts:1498
+    0.270 drawn  0.132 changed  (49%)  box 0,726,531,1421 of 800x1760  src/game/w4FallsArt.ts:48
+    0.260 drawn  0.138 changed  (53%)  box 0,853,569,1408 of 800x1760  src/game/scenery.ts:1515
+    0.252 drawn  0.007 changed  (3%)  box 0,1305,684,1408 of 800x1760  src/game/scenery.ts:2098
+    0.190 drawn  0.031 changed  (16%)  box 0,1116,562,1408 of 800x1760  src/game/scenery.ts:1499
+    0.017 drawn  0.007 changed  (40%)  box 169,1168,327,1317 of 800x1760  src/game/sheetBake.ts:125
+    0.012 drawn  0.005 changed  (38%)  box 160,1344,618,1405 of 800x1760  src/game/paintedScenery.ts:104
+    0.000 drawn  0.000 changed  (0%)  box - of 800x1760  src/game/life.ts:808
+4-42 port spot 2 (x 2350, y 1400, camera 2218,629): 73 draws, control 0 (the frame drawn twice: must be 0)
+  1.579 screens drawn  0.622 changed  (39%)  4 draws  src/game/scenery.ts:2091  [2390x1585 1843x982 1935x1031]
+  1.212 screens drawn  0.796 changed  (66%)  18 draws  src/game/w4FallsArt.ts:225  [233x598 355x598 168x598]
+  1.000 screens drawn  1.000 changed  (100%)  1 draws  src/game/scenery.ts:2468  [55x121]
+  1.000 screens drawn  0.310 changed  (31%)  15 draws  src/game/protoArt.ts:2501  [473x473]
+  0.701 screens drawn  0.580 changed  (83%)  10 draws  src/game/w4Grit.ts:353  [64x256]
+  0.520 screens drawn  0.299 changed  (57%)  6 draws  src/game/w4FallsArt.ts:42  [2048x1384]
+  0.491 screens drawn  0.177 changed  (36%)  3 draws  src/game/scenery.ts:1498  [128x128]
+  0.269 screens drawn  0.158 changed  (59%)  3 draws  src/game/w4FallsArt.ts:48  [2048x1384]
+  0.260 screens drawn  0.135 changed  (52%)  1 draws  src/game/scenery.ts:1515  [160x160]
+  0.252 screens drawn  0.005 changed  (2%)  4 draws  src/game/scenery.ts:2098  [48x48]
+  0.196 screens drawn  0.032 changed  (16%)  2 draws  src/game/scenery.ts:1499  [128x128]
+  0.017 screens drawn  0.007 changed  (40%)  1 draws  src/game/sheetBake.ts:125  [1536x1918]
+  0.012 screens drawn  0.005 changed  (38%)  4 draws  src/game/paintedScenery.ts:104  [125x102]
+  0.000 screens drawn  0.000 changed  (0%)  1 draws  src/game/life.ts:808  [360x360]
+  total 7.507 screens drawn, 4.125 changed by leaving one out
+  each site left out whole (its draws together):
+    1.579 drawn  0.601 changed  (38%)  box 0,0,800,1377 of 800x1760  src/game/scenery.ts:2091
+    1.212 drawn  0.659 changed  (54%)  box 0,0,717,1402 of 800x1760  src/game/w4FallsArt.ts:225
+    1.000 drawn  1.000 changed  (100%)  box 0,0,800,1760 of 800x1760  src/game/scenery.ts:2468
+    1.000 drawn  0.310 changed  (31%)  box 0,213,800,1760 of 800x1760  src/game/protoArt.ts:2501
+    0.701 drawn  0.562 changed  (80%)  box 0,0,677,1380 of 800x1760  src/game/w4Grit.ts:353
+    0.520 drawn  0.219 changed  (42%)  box 0,530,685,1421 of 800x1760  src/game/w4FallsArt.ts:42
+    0.491 drawn  0.144 changed  (29%)  box 0,745,685,1399 of 800x1760  src/game/scenery.ts:1498
+    0.269 drawn  0.130 changed  (48%)  box 0,726,521,1421 of 800x1760  src/game/w4FallsArt.ts:48
+    0.260 drawn  0.135 changed  (52%)  box 0,853,576,1407 of 800x1760  src/game/scenery.ts:1515
+    0.252 drawn  0.007 changed  (3%)  box 0,1305,684,1408 of 800x1760  src/game/scenery.ts:2098
+    0.196 drawn  0.030 changed  (15%)  box 0,1115,572,1408 of 800x1760  src/game/scenery.ts:1499
+    0.017 drawn  0.007 changed  (40%)  box 169,1168,327,1317 of 800x1760  src/game/sheetBake.ts:125
+    0.012 drawn  0.005 changed  (38%)  box 160,1344,618,1405 of 800x1760  src/game/paintedScenery.ts:104
+    0.000 drawn  0.000 changed  (0%)  box - of 800x1760  src/game/life.ts:808
+4-42 port spot 3 (x 3350, y 760, camera 3218,434): 29 draws, control 0 (the frame drawn twice: must be 0)
+  1.000 screens drawn  1.000 changed  (100%)  1 draws  src/game/scenery.ts:2468  [55x121]
+  0.919 screens drawn  0.669 changed  (73%)  12 draws  src/game/protoArt.ts:2501  [473x473]
+  0.512 screens drawn  0.331 changed  (65%)  3 draws  src/game/scenery.ts:2091  [2390x1585 1843x982]
+  0.260 screens drawn  0.167 changed  (64%)  1 draws  src/game/scenery.ts:1515  [160x160]
+  0.017 screens drawn  0.007 changed  (40%)  1 draws  src/game/sheetBake.ts:125  [1536x1918]
+  0.004 screens drawn  0.002 changed  (50%)  3 draws  src/game/paintedScenery.ts:102  [125x102]
+  0.003 screens drawn  0.001 changed  (33%)  3 draws  src/game/paintedScenery.ts:104  [125x102]
+  0.000 screens drawn  0.000 changed  (0%)  1 draws  src/game/readable.ts:90  [96x96]
+  0.000 screens drawn  0.000 changed  (0%)  1 draws  src/game/readable.ts:93  [96x96]
+  0.000 screens drawn  0.000 changed  (0%)  1 draws  src/game/stageArt.ts:120  [128x128]
+  0.000 screens drawn  0.000 changed  (0%)  1 draws  src/game/stageArt.ts:96  [989x640]
+  0.000 screens drawn  0.000 changed  (0%)  1 draws  src/game/life.ts:808  [360x360]
+  total 2.716 screens drawn, 2.177 changed by leaving one out
+  each site left out whole (its draws together):
+    1.000 drawn  1.000 changed  (100%)  box 0,0,800,1760 of 800x1760  src/game/scenery.ts:2468
+    0.919 drawn  0.669 changed  (73%)  box 0,560,800,1760 of 800x1760  src/game/protoArt.ts:2501
+    0.512 drawn  0.324 changed  (63%)  box 0,0,800,597 of 800x1760  src/game/scenery.ts:2091
+    0.260 drawn  0.167 changed  (64%)  box 0,44,576,594 of 800x1760  src/game/scenery.ts:1515
+    0.017 drawn  0.007 changed  (40%)  box 169,359,328,507 of 800x1760  src/game/sheetBake.ts:125
+    0.004 drawn  0.002 changed  (50%)  box 0,540,800,593 of 800x1760  src/game/paintedScenery.ts:102
+    0.003 drawn  0.001 changed  (33%)  box 453,548,509,587 of 800x1760  src/game/paintedScenery.ts:104
+    0.000 drawn  0.000 changed  (0%)  box - of 800x1760  src/game/readable.ts:90
+    0.000 drawn  0.000 changed  (0%)  box - of 800x1760  src/game/readable.ts:93
+    0.000 drawn  0.000 changed  (0%)  box - of 800x1760  src/game/stageArt.ts:120
+    0.000 drawn  0.000 changed  (0%)  box - of 800x1760  src/game/stageArt.ts:96
+    0.000 drawn  0.000 changed  (0%)  box - of 800x1760  src/game/life.ts:808

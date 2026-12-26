@@ -1,0 +1,6 @@
+base 6de38171b + head's reachFill.test.ts:
+not ok 7 - ENG-AIRFAST: asking 3,900 heights past the table flies one table's flights once, not a flight set per height
+  error: 'asking 3,900 heights past the table flew 58054091 air frames (ceiling 21600)'
+# pass 6
+# fail 1
+EXIT 1

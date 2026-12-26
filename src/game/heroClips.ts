@@ -15,6 +15,8 @@ import { HERO_CLIPS, type HeroClip } from './heroClipsData.ts';
 import CLIMB2 from '../assets/hero/hero-climb2.json';
 import type { PlayerState } from './types.ts';
 import { STD_STAND_H, type StdFrame } from './heroStandardData.ts';
+import { holdSheet, type HeldSheet } from './heldSheet.ts';
+import { lineFree, lineHeld } from '../audio/line.ts';
 
 let forced: boolean | null = null;
 export function heroClipsEnabled(): boolean {
@@ -39,20 +41,90 @@ export const IDLE_REST = 5;
 /** how long the cheer at the exit holds the stage open before it clears */
 export const CHEER_SECONDS = 1.9;
 
-const imgs = new Map<string, HTMLImageElement>();
+// (each sheet held decoded for good, an ImageBitmap: heldSheet.ts, PERFORMANCE-RULES §2.12. As plain pictures they were decoded into the
+// browser's cache at the stage's start and thrown out of it again on a stage with many sheets, so a clip's first draw decoded its sheet on
+// the frame: the yawn, 15.8 MB, one frame of 96-134 ms on 4-9, ENG-ZOOMFLUSH 12-20)
+const imgs = new Map<string, HeldSheet>();
 const ready = new Set<string>();
-function load(name: string) {
-  if (imgs.has(name) || typeof Image === 'undefined' || !HERO_CLIPS[name]) return;
-  const im = new Image();
-  imgs.set(name, im);
-  im.onload = () => ready.add(name);
-  im.src = new URL(`../assets/hero/clips/${name}.webp`, import.meta.url).href;
+const waits = new Map<string, Promise<void>>();
+/** a clip sheet's address (plainSheets.ts lists the same, for the stage's wait and warm-up) */
+export const heroClipUrl = (name: string): string => new URL(`../assets/hero/clips/${name}.webp`, import.meta.url).href;
+function load(name: string): Promise<void> {
+  const w = waits.get(name);
+  if (w) return w;
+  if (typeof Image === 'undefined' || !HERO_CLIPS[name]) return Promise.resolve();
+  let fin = () => {};
+  const p = new Promise<void>((r) => (fin = r));
+  waits.set(name, p);
+  holdSheet(
+    heroClipUrl(name),
+    (s) => {
+      imgs.set(name, s);
+      ready.add(name);
+      fin();
+    },
+    // (a failed fetch: the next stage asks again, and the standard frames draw meanwhile, as before)
+    () => {
+      waits.delete(name);
+      fin();
+    },
+  );
+  return p;
 }
-/** start loading every clip (called when a stage starts with the clips switched on) */
+/** what he only does after standing still for seconds, or at the exit: 3.1 of his 5 MB. Asked for when the stage has opened, so that a first visit's line carries the level's own pictures first;
+ *  one that is not in yet is not played (hasClip) */
+export const LATE_CLIPS: readonly string[] = [...IDLE_CLIPS, 'cheer'];
+/** and what no level begins with, one after the other in this order (the lead, 12-24): the mega blow (without its arms a blow looks like nothing), the lean into a log, the rub of his head after a hit. 1 MB of his 2: asked for when the pictures the level opens with are in (audio/line.ts), so the title card does not
+ *  wait for them on a slow line; till then his standard frames draw it, as for any clip that is not in */
+export const SOON_CLIPS: readonly string[] = ['move-mega', 'push', 'hurt'];
+let soonIn: Promise<void> | null = null;
+/** start loading the clips he may need from the first step (called when a stage starts with the clips switched on) */
 export function warmHeroClips() {
   if (!heroClipsEnabled()) return;
-  for (const n of Object.keys(HERO_CLIPS)) load(n);
+  for (const n of Object.keys(HERO_CLIPS)) if (!LATE_CLIPS.includes(n) && !SOON_CLIPS.includes(n)) load(n);
   loadClimb2();
+  // (nobody holds the line: all three at once; else one by one, once it is free)
+  soonIn = lineHeld() ? lineFree().then(async () => { for (const n of SOON_CLIPS) await load(n); soonIn = null; }) : null;
+  if (!soonIn) for (const n of SOON_CLIPS) void load(n);
+}
+/** and the rest, once the stage is open (App.tsx) and those three are in: 3 MB he shows only standing still must not stand before the blow */
+export function warmLateClips(): void {
+  if (!heroClipsEnabled()) return;
+  const go = () => { for (const n of LATE_CLIPS) void load(n); };
+  if (soonIn) void soonIn.then(go); else go();
+}
+/** a sheet's first drawing hands it to the graphics (up to 25 ms more on a phone four times slower): each late one gets it in a QUIET FRAME, a second into his standing still and before any of them
+ *  plays, one every half second (engine.ts render, before anything is drawn) */
+const QUIET = { from: 1, apart: 0.5 } as const;
+const drawnOnce = new Set<HeldSheet>();
+let quietAt = -Infinity;
+export function drawLateOnce(ctx: CanvasRenderingContext2D, time: number): boolean {
+  if (time < quietAt) quietAt = -Infinity; // (a new stage's clock)
+  if (stillSince < 0 || time - stillSince < QUIET.from || time - quietAt < QUIET.apart) return false;
+  const name = LATE_CLIPS.find((n) => ready.has(n) && !drawnOnce.has(imgs.get(n)!)), im = name && imgs.get(name);
+  if (!im) return false;
+  drawnOnce.add(im); quietAt = time;
+  try { ctx.drawImage(im, 0, 0, 4, 4, 0, 0, 4, 4); } catch { /* not drawable: its clip draws it, as before */ }
+  return true;
+}
+/** and a clip he moves by, or is hurt by, that came in after the stage opened (a slow line): it can play at any moment, so it gets its first drawing at the start of the very next frame, before he is drawn; how many (engine.ts render) */
+export function drawArrived(ctx: CanvasRenderingContext2D): number {
+  let n = 0;
+  for (const [name, im] of imgs) {
+    if (drawnOnce.has(im) || !ready.has(name) || LATE_CLIPS.includes(name)) continue;
+    drawnOnce.add(im); n++;
+    try { ctx.drawImage(im, 0, 0, 4, 4, 0, 0, 4, 4); } catch { /* not drawable: its clip draws it, as before */ }
+  }
+  return n;
+}
+/**
+ * The clip sheet at this address, held (plainSheets.ts: the stage's wait waits for this very copy, and its warm-up draws it, so no second
+ * picture of the same sheet is decoded beside it); null for any other address.
+ */
+export function heroClipAt(url: string): { done: Promise<void>; sheet: () => HeldSheet | null } | null {
+  const name = Object.keys(HERO_CLIPS).find((n) => heroClipUrl(n) === url);
+  if (!name) return null;
+  return { done: load(name), sheet: () => (ready.has(name) ? imgs.get(name) ?? null : null) };
 }
 export function hasClip(name: string): boolean {
   return !!HERO_CLIPS[name] && ready.has(name);
@@ -60,7 +132,7 @@ export function hasClip(name: string): boolean {
 
 /** one frame of a clip, in the standard hero's terms (its sheet and a frame rect with the feet anchor) */
 export interface ClipFrame {
-  img: HTMLImageElement;
+  img: HeldSheet;
   f: StdFrame;
   name: string;
   /** a sheet drawn at its own size (atlas px to world units), not the standard hero's; and a width stretch (the two-hand climb) */
@@ -230,13 +302,20 @@ export function climb2Frame(name: string): StdFrame | null {
   if (!f) return null;
   return { x: f.x, y: f.y, w: f.w, h: f.h, ax: f.ax, ay: CLIMB2_TOP / CLIMB2_K, hx: f.ax };
 }
-let climb2Img: HTMLImageElement | null = null;
+let climb2Img: HeldSheet | null = null;
 let climb2Ready = false;
+let climb2Asked = false;
 function loadClimb2() {
-  if (climb2Img || typeof Image === 'undefined') return;
-  climb2Img = new Image();
-  climb2Img.onload = () => (climb2Ready = true);
-  climb2Img.src = new URL('../assets/hero/hero-climb2.webp', import.meta.url).href;
+  if (climb2Asked || typeof Image === 'undefined') return;
+  climb2Asked = true;
+  holdSheet(
+    new URL('../assets/hero/hero-climb2.webp', import.meta.url).href,
+    (s) => {
+      climb2Img = s;
+      climb2Ready = true;
+    },
+    () => (climb2Asked = false),
+  );
 }
 /** where his feet were last frame on a two-hand climb, and since when they have not moved (game seconds) */
 let c2LastY = NaN;
@@ -252,6 +331,21 @@ export function climb2Pick(p: PlayerState, time: number): ClipFrame | null {
   const f = climb2Frame(c.name);
   return f ? { img: climb2Img, f, name: `climb2#${c.name}`, k: CLIMB2_K, sx: c.sx } : null;
 }
+
+/**
+ * HE HOLDS A WALL AND LOOKS DOWN over his shoulder (dugHall.ts DugHold.look; ART-W6, 12-23, out of Matt's own two clips): the sheet's two cells are his climb's own frame LOOK.body, hands and feet to the
+ * pixel, with his head half turned and turned; so that frame comes before and after them. Asked for by the halls that need it (pieces/dugHallPiece.ts)
+ */
+export const LOOK = { body: 10, w: 157, h: 271, ax: 76, ay: 265.3 } as const;
+let lookImg: HeldSheet | null = null;
+let lookAsked = false;
+export function warmLookDown() {
+  if (lookAsked || typeof Image === 'undefined') return;
+  lookAsked = true;
+  holdSheet(new URL('../assets/hero/hero-wall-look.webp', import.meta.url).href, (s) => (lookImg = s), () => (lookAsked = false));
+}
+/** pure: what is drawn, his head turned so far: his climb's frame (-1), half way (0), turned (1); null: he climbs as ever */
+export const lookCell = (look: number): -1 | 0 | 1 | null => (look <= 0 ? null : look < 0.3 ? -1 : look < 0.75 ? 0 : 1);
 
 /** the redrawn frame for a move or the run/walk, or null when he is doing something else or the sheet is not there */
 export function movePick(p: PlayerState, time = 0): ClipFrame | null {
@@ -269,6 +363,8 @@ export function movePick(p: PlayerState, time = 0): ClipFrame | null {
     // (climbing down plays the cycle backward: the clip made for a climb down, pa-climbdown-s3, hardly moved)
     const sheet = MOVE_SHEETS.climb;
     if (!hasClip(sheet)) return null;
+    const cell = lookCell(p.dugHold?.on === 'wall' ? p.dugHold.look ?? 0 : 0);
+    if (cell !== null && lookImg) return cell < 0 ? frameOf(sheet, LOOK.body) : { img: lookImg, name: `wall-look#${cell}`, f: { x: cell * LOOK.w, y: 0, w: LOOK.w, h: LOOK.h, ax: LOOK.ax, ay: LOOK.ay, hx: LOOK.ax } };
     const u = climbU(p);
     return frameOf(sheet, moveIndex(HERO_CLIPS[sheet].n, u));
   }
@@ -294,6 +390,14 @@ export function movePick(p: PlayerState, time = 0): ClipFrame | null {
   return frameOf(sheet, moveIndex(HERO_CLIPS[sheet].n, u));
 }
 
+/** something great is going on before him, and he only stands there because he is held: he does not yawn at it (dugHallPiece.ts, as the hall falls) */
+export function stayAwake(time: number): void { stillSince = time; }
+/** (ENG-W6HERD) he yawns now, if he stands still: the neighbours yawn after him (pieces/neighboursPiece.ts). Anything he does stops it, as any clip */
+export function askYawn(time: number): void { askIdle('idle-yawn', time); }
+/** the same for any of the things he does as he stands (ENG-W7DIG: he scratches his belly, and the Golem after him, pieces/copyHandPiece.ts) */
+export function askIdle(name: 'idle-yawn' | 'belly-scratch', time: number): void { if (hasClip(name)) { playing = { name, at: time }; stillSince = time; asked = true; } }
+let asked = false;
+
 /** the clip frame to draw for this moment, or null for the ordinary hero */
 export function clipPick(p: PlayerState, time: number, ev: ClipCalm): ClipFrame | null {
   if (!live || !heroClipsEnabled()) return null;
@@ -303,6 +407,12 @@ export function clipPick(p: PlayerState, time: number, ev: ClipCalm): ClipFrame 
   if (p.cheerAt !== undefined && hasClip('cheer')) {
     const c = HERO_CLIPS.cheer;
     return frameOf('cheer', Math.floor((time - p.cheerAt) * c.fps));
+  }
+  // (World 5's soft ground, standing heavy-eyed or sat in a seat: the standard hero's sleepy stand-in draws, heroStandard.ts stdPick)
+  if (p.sleepy && p.sleepy.seat !== 'pop' && (p.sleepy.seat || (p.sleepy.droop >= 2 && Math.abs(p.vx) < 10))) {
+    playing = null;
+    stillSince = time;
+    return null;
   }
   // the redrawn run, walk and fight moves (only while hurt is not showing: the flinch keeps its own frames)
   if (!ev.isHurt(time)) {
@@ -315,7 +425,8 @@ export function clipPick(p: PlayerState, time: number, ev: ClipCalm): ClipFrame 
   }
   // at a ledge's end facing the drop: the step back, then the teeter (facing away, the ordinary frame keeps its lean, heroSprite.ts)
   const edge = p.edgeSide ?? 0;
-  if (edge !== 0 && p.facing === edge && isCalm(p, time, ev)) {
+  if (!playing) asked = false;
+  if (edge !== 0 && p.facing === edge && !asked && isCalm(p, time, ev)) {
     if (edgeAt < 0) {
       edgeAt = time;
       edgeStep = !p.teeter;

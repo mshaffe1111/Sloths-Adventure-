@@ -1,0 +1,122 @@
+[
+ {
+  "shot": "knot45off",
+  "label": "head",
+  "setting": "normal",
+  "shape": "upright",
+  "file": "knot45off-head-normal-upright.png",
+  "x": 2634,
+  "y": 3430,
+  "place": {
+   "x0": 2640,
+   "x1": 2720,
+   "y": 3430
+  },
+  "counts": false,
+  "cam": [
+   2437.0000000002456,
+   2811.4077669906396
+  ],
+  "zoom": 0.9363636363636364
+ },
+ {
+  "shot": "knot45on",
+  "label": "head",
+  "setting": "normal",
+  "shape": "upright",
+  "file": "knot45on-head-normal-upright.png",
+  "x": 2680,
+  "y": 3430,
+  "place": {
+   "x0": 2640,
+   "x1": 2720,
+   "y": 3430
+  },
+  "counts": true,
+  "cam": [
+   2610.222248976814,
+   2787.4702853286108
+  ],
+  "zoom": 0.9363636363636364
+ },
+ {
+  "shot": "slit45on",
+  "label": "head",
+  "setting": "normal",
+  "shape": "upright",
+  "file": "slit45on-head-normal-upright.png",
+  "x": 8348,
+  "y": 2682,
+  "place": {
+   "x0": 8328,
+   "x1": 8368,
+   "y": 2682
+  },
+  "counts": true,
+  "cam": [
+   8215.999999991638,
+   2144.548543705254
+  ],
+  "zoom": 0.9363636363636364
+ },
+ {
+  "shot": "knot45off",
+  "label": "head",
+  "setting": "normal",
+  "shape": "sideways",
+  "file": "knot45off-head-normal-sideways.png",
+  "x": 2634,
+  "y": 3430,
+  "place": {
+   "x0": 2640,
+   "x1": 2720,
+   "y": 3430
+  },
+  "counts": false,
+  "cam": [
+   2057.364077669904,
+   3030.000000000001
+  ],
+  "zoom": 0.762962962962963
+ },
+ {
+  "shot": "knot45on",
+  "label": "head",
+  "setting": "normal",
+  "shape": "sideways",
+  "file": "knot45on-head-normal-sideways.png",
+  "x": 2680,
+  "y": 3430,
+  "place": {
+   "x0": 2640,
+   "x1": 2720,
+   "y": 3430
+  },
+  "counts": true,
+  "cam": [
+   2426.812293040444,
+   3015.777777800303
+  ],
+  "zoom": 0.762962962962963
+ },
+ {
+  "shot": "slit45on",
+  "label": "head",
+  "setting": "normal",
+  "shape": "sideways",
+  "file": "slit45on-head-normal-sideways.png",
+  "x": 8348,
+  "y": 2682,
+  "place": {
+   "x0": 8328,
+   "x1": 8368,
+   "y": 2682
+  },
+  "counts": true,
+  "cam": [
+   7898.327669880563,
+   2385.0000000155896
+  ],
+  "zoom": 0.762962962962963
+ }
+]

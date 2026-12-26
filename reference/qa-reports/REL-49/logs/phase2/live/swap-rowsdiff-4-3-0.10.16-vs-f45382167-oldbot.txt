@@ -1,0 +1,4 @@
+child  easy   s2   time 211.2 -> 215.7
+child  easy   s9   time 233.8 -> 241
+child  easy   s10  time 229.7 -> 237.5
+runs compared 108; identical 105; differ 3; only in one side 0

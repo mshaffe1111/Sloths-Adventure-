@@ -1,0 +1,8 @@
+3-7: 108 rows | pass 104 -> 106 | rescues 4 -> 2 | not at the shrine 0 -> 0 | lives lost 0 -> 0 | moved 7, worse 0
+    child easy 1 366.1 -> 355.7 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    child easy 8 222.3 -> 221.3 s, rescues 1 -> 1, lives 0 -> 0, hits 0 -> 0 [10377] ['fell back down from here 8 times'] -> [10377] ['fell back down from here 8 times']
+    child normal 3 283.9 -> 280.3 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    child normal 7 295 -> 292.5 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     
+    expert normal 5 165.5 -> 160.3 s, rescues 1 -> 0, lives 0 -> 0, hits 0 -> 0 [10300] ['fell back down from here 8 times']   
+    kid easy 2 146.3 -> 147.2 s, rescues 1 -> 0, lives 0 -> 0, hits 0 -> 0 [10300] ['fell back down from here 3 times']   
+    middle easy 9 162.5 -> 162 s, rescues 0 -> 0, lives 0 -> 0, hits 0 -> 0     

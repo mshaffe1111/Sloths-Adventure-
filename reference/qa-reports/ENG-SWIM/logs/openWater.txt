@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: the feel: a run's speed in under a second, a glide of two Pokeys, his speed kept through a leap, the same on both settings
+ok 1 - the feel: a run's speed in under a second, a glide of two Pokeys, his speed kept through a leap, the same on both settings
+  ---
+  duration_ms: 234.106152
+  type: 'test'
+  ...
+# Subtest: leaping again and again on the spot: each a little higher, up to three
+ok 2 - leaping again and again on the spot: each a little higher, up to three
+  ---
+  duration_ms: 13.01467
+  type: 'test'
+  ...
+# Subtest: the way out: pushed at a bank from the bed, thumb slipped down, he comes up it and out; under a root with no thumb he slides out
+ok 3 - the way out: pushed at a bank from the bed, thumb slipped down, he comes up it and out; under a root with no thumb he slides out
+  ---
+  duration_ms: 24.453015
+  type: 'test'
+  ...
+# Subtest: gray costs a life as deadly water does, clear never; the mud costs only in full gray, and is clear again when he is back
+ok 4 - gray costs a life as deadly water does, clear never; the mud costs only in full gray, and is clear again when he is back
+  ---
+  duration_ms: 36.341054
+  type: 'test'
+  ...
+# Subtest: the mud: always slower than he swims once near him, quick only while far off, slower on Easy
+ok 5 - the mud: always slower than he swims once near him, quick only while far off, slower on Easy
+  ---
+  duration_ms: 0.420993
+  type: 'test'
+  ...
+# Subtest: the fish school up behind him, and leap where he leapt; when the mud comes they go
+ok 6 - the fish school up behind him, and leap where he leapt; when the mud comes they go
+  ---
+  duration_ms: 25.535647
+  type: 'test'
+  ...
+# Subtest: the leaf: a thumb left up on the glass never opens it over a leap; a second flick may; in the water it is folded
+ok 7 - the leaf: a thumb left up on the glass never opens it over a leap; a second flick may; in the water it is folded
+  ---
+  duration_ms: 15.181787
+  type: 'test'
+  ...
+# Subtest: the rows: every bad placement throws, in words
+ok 8 - the rows: every bad placement throws, in words
+  ---
+  duration_ms: 11.894203
+  type: 'test'
+  ...
+# Subtest: the level check: each toy is right on both settings; a way across that is only gray is not
+ok 9 - the level check: each toy is right on both settings; a way across that is only gray is not
+  ---
+  duration_ms: 63.3097
+  type: 'test'
+  ...
+# Subtest: the bots pass by swimming: a child, a kid and an expert do; with the skill off none crosses the gift
+ok 10 - the bots pass by swimming: a child, a kid and an expert do; with the skill off none crosses the gift
+  ---
+  duration_ms: 1207.656296
+  type: 'test'
+  ...
+# Subtest: every picture of the water paints: no number in it is not a number (one that throws keeps the stage from starting)
+ok 11 - every picture of the water paints: no number in it is not a number (one that throws keeps the stage from starting)
+  ---
+  duration_ms: 54.954899
+  type: 'test'
+  ...
+# Subtest: the live game has none of it: no toy opens there, and a pool with no `feel` swims as it always has
+ok 12 - the live game has none of it: no toy opens there, and a pool with no `feel` swims as it always has
+  ---
+  duration_ms: 1.09253
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3536.033746

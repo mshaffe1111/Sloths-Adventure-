@@ -1,0 +1,11 @@
+normal pickupCheck []
+normal realReach exit true missed 0 [] traps none dieOnly 0 [] level-check platforms the engine never reaches [] trials 53 1 s
+  note explore: 31 moves, 9855 frames
+  note deep: 31 moves, 9855 frames
+  note collect: 36 moves, 10140 frames
+easy pickupCheck []
+easy realReach exit true missed 0 [] traps none dieOnly 0 [] level-check platforms the engine never reaches [] trials 45 1 s
+  note explore: 32 moves, 10792 frames
+  note deep: 32 moves, 10792 frames
+  note collect: 35 moves, 10951 frames
+EXIT 0

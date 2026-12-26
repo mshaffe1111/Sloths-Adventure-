@@ -1,0 +1,84 @@
+== 3djZPy
+✓ 4-96 port
+    drawImageScreens 4.48 (limit 7.5)
+    drawImageCalls 146.00 (limit 400)
+    fillStrokeCalls 20.00 (limit 1800)
+✓ 4-97 port
+    drawImageScreens 4.52 (limit 7.5)
+    drawImageCalls 101.00 (limit 400)
+    fillStrokeCalls 4.00 (limit 1800)
+✓ 4-75 port
+    drawImageScreens 4.95 (limit 7.5)
+    drawImageCalls 162.00 (limit 400)
+    fillStrokeCalls 13.00 (limit 1800)
+✓ 4-98 port
+    drawImageScreens 6.17 (limit 7.5)
+    drawImageCalls 142.00 (limit 400)
+    fillStrokeCalls 11.00 (limit 1800)
+✓ 4-76 port
+    drawImageScreens 5.00 (limit 7.5)
+    drawImageCalls 187.00 (limit 400)
+    fillStrokeCalls 11.00 (limit 1800)
+✓ 4-96 land
+    drawImageScreens 3.92 (limit 7.5)
+    drawImageCalls 108.00 (limit 400)
+    fillStrokeCalls 17.00 (limit 1800)
+✓ 4-97 land
+    drawImageScreens 3.92 (limit 7.5)
+    drawImageCalls 66.00 (limit 400)
+    fillStrokeCalls 2.00 (limit 1800)
+✓ 4-75 land
+    drawImageScreens 4.17 (limit 7.5)
+    drawImageCalls 140.00 (limit 400)
+    fillStrokeCalls 11.00 (limit 1800)
+✓ 4-98 land
+    drawImageScreens 4.76 (limit 7.5)
+    drawImageCalls 134.00 (limit 400)
+    fillStrokeCalls 11.00 (limit 1800)
+✓ 4-76 land
+    drawImageScreens 4.19 (limit 7.5)
+    drawImageCalls 138.00 (limit 400)
+    fillStrokeCalls 9.00 (limit 1800)
+PASS (0 s; raw results in /tmp/drawcheck-3djZPy)
+== obVamR
+✓ 4-96 port
+    drawImageScreens 4.48 (limit 7.5)
+    drawImageCalls 166.00 (limit 400)
+    fillStrokeCalls 7.00 (limit 1800)
+✓ 4-97 port
+    drawImageScreens 4.52 (limit 7.5)
+    drawImageCalls 109.00 (limit 400)
+    fillStrokeCalls 0.00 (limit 1800)
+✓ 4-75 port
+    drawImageScreens 4.95 (limit 7.5)
+    drawImageCalls 174.00 (limit 400)
+    fillStrokeCalls 7.00 (limit 1800)
+✓ 4-98 port
+    drawImageScreens 6.16 (limit 7.5)
+    drawImageCalls 148.00 (limit 400)
+    fillStrokeCalls 7.00 (limit 1800)
+✓ 4-76 port
+    drawImageScreens 5.03 (limit 7.5)
+    drawImageCalls 236.00 (limit 400)
+    fillStrokeCalls 7.00 (limit 1800)
+✓ 4-96 land
+    drawImageScreens 3.92 (limit 7.5)
+    drawImageCalls 125.00 (limit 400)
+    fillStrokeCalls 7.00 (limit 1800)
+✓ 4-97 land
+    drawImageScreens 3.92 (limit 7.5)
+    drawImageCalls 70.00 (limit 400)
+    fillStrokeCalls 0.00 (limit 1800)
+✓ 4-75 land
+    drawImageScreens 4.17 (limit 7.5)
+    drawImageCalls 149.00 (limit 400)
+    fillStrokeCalls 7.00 (limit 1800)
+✓ 4-98 land
+    drawImageScreens 4.76 (limit 7.5)
+    drawImageCalls 140.00 (limit 400)
+    fillStrokeCalls 7.00 (limit 1800)
+✓ 4-76 land
+    drawImageScreens 4.21 (limit 7.5)
+    drawImageCalls 188.00 (limit 400)
+    fillStrokeCalls 7.00 (limit 1800)
+PASS (0 s; raw results in /tmp/drawcheck-obVamR)

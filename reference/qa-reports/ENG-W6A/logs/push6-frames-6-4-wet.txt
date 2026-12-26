@@ -1,0 +1,8 @@
+base 4-3 upright {"frames":2106,"W":21000,"H":2000,"tall":false,"canvas":[780,1688]}
+wet 6-4 upright {"frames":1490,"W":15726,"H":1700,"tall":false,"canvas":[780,1688]}
+upright base 4-3 x1: middle 17.3 p95 30.3 worst 102.5 ms (2112 frames, every one drawn at 780x1688@q0) | over 33.4: 57 | over 50: 4 | over 85: 1 at x13766,y820 102.5 | to base: 1.000x middle, 1.000x p95
+upright wet 6-4 x1: middle 19.2 p95 33.6 worst 84.6 ms (2112 frames, every one drawn at 780x1688@q0) | over 33.4: 108 | over 50: 24 | over 85: 0 | to base: 1.110x middle, 1.109x p95
+base 4-3 sideways {"frames":2106,"W":21000,"H":2000,"tall":false,"canvas":[1688,780]}
+wet 6-4 sideways {"frames":1490,"W":15726,"H":1700,"tall":false,"canvas":[1688,780]}
+sideways base 4-3 x1: middle 23.6 p95 43.1 worst 65.7 ms (2112 frames, every one drawn at 1688x780@q0) | over 33.4: 337 | over 50: 30 | over 85: 0 | to base: 1.000x middle, 1.000x p95
+sideways wet 6-4 x1: middle 25.5 p95 47.7 worst 90.7 ms (2112 frames, every one drawn at 1688x780@q0) | over 33.4: 486 | over 50: 79 | over 85: 2 at x6245,y1058 89.2; x1943,y1043 90.7 | to base: 1.081x middle, 1.107x p95

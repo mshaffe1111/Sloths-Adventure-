@@ -1,0 +1,113 @@
+TAP version 13
+# Subtest: the story is long: hundreds of pictures, ten worlds, a halfway scene in every one
+ok 1 - the story is long: hundreds of pictures, ten worlds, a halfway scene in every one
+  ---
+  duration_ms: 8.659618
+  type: 'test'
+  ...
+# Subtest: every panel is well formed
+ok 2 - every panel is well formed
+  ---
+  duration_ms: 18.383144
+  type: 'test'
+  ...
+# Subtest: a scene opens with a title card, and a card is only shown when the chapter changes
+ok 3 - a scene opens with a title card, and a card is only shown when the chapter changes
+  ---
+  duration_ms: 1.726606
+  type: 'test'
+  ...
+# Subtest: the three acts open with their own title cards, in order
+ok 4 - the three acts open with their own title cards, in order
+  ---
+  duration_ms: 5.679752
+  type: 'test'
+  ...
+# Subtest: photographs in the story are real keepsake photos
+ok 5 - photographs in the story are real keepsake photos
+  ---
+  duration_ms: 1.726549
+  type: 'test'
+  ...
+# Subtest: the scenes that follow a guardian are ordered and complete
+ok 6 - the scenes that follow a guardian are ordered and complete
+  ---
+  duration_ms: 1.330099
+  type: 'test'
+  ...
+# Subtest: the three Tower scenes keep Pokey out of the room
+ok 7 - the three Tower scenes keep Pokey out of the room
+  ---
+  duration_ms: 0.350528
+  type: 'test'
+  ...
+# Subtest: the saved list of seen scenes survives bad data
+ok 8 - the saved list of seen scenes survives bad data
+  ---
+  duration_ms: 0.306986
+  type: 'test'
+  ...
+# Subtest: the ending shows three keepsakes, plants the seeds, and keeps every other keepsake for the satchel
+ok 9 - the ending shows three keepsakes, plants the seeds, and keeps every other keepsake for the satchel
+  ---
+  duration_ms: 45.133432
+  type: 'test'
+  ...
+# Subtest: the story keeps its promises: the lullaby, the letter, the bell, the seam
+ok 10 - the story keeps its promises: the lullaby, the letter, the bell, the seam
+  ---
+  duration_ms: 8.746738
+  type: 'test'
+  ...
+# Subtest: the 2026-10-29 story report: slowness costs once, the motive in three layers, the reunion, the answer, Flicker
+ok 11 - the 2026-10-29 story report: slowness costs once, the motive in three layers, the reunion, the answer, Flicker
+  ---
+  duration_ms: 4.243147
+  type: 'test'
+  ...
+# Subtest: boss lines are short enough to read, and Pokey never speaks for a guardian
+ok 12 - boss lines are short enough to read, and Pokey never speaks for a guardian
+  ---
+  duration_ms: 0.414764
+  type: 'test'
+  ...
+# Subtest: no line of the story is said twice word for word
+ok 13 - no line of the story is said twice word for word
+  ---
+  duration_ms: 2.047558
+  type: 'test'
+  ...
+# Subtest: the story files carry no stray placeholder text
+ok 14 - the story files carry no stray placeholder text
+  ---
+  duration_ms: 1.248563
+  type: 'test'
+  ...
+# Subtest: the plates listed are the plates painted, and each has a floor to stand on
+ok 15 - the plates listed are the plates painted, and each has a floor to stand on
+  ---
+  duration_ms: 12.86553
+  type: 'test'
+  ...
+# Subtest: the ending cards listed are the cards painted, and the finale shows each once, in order (S-7)
+ok 16 - the ending cards listed are the cards painted, and the finale shows each once, in order (S-7)
+  ---
+  duration_ms: 2.216023
+  type: 'test'
+  ...
+# Subtest: every stage has a real name and line of its own (no generic mission names to fall back on, polish report ST-8)
+ok 17 - every stage has a real name and line of its own (no generic mission names to fall back on, polish report ST-8)
+  ---
+  duration_ms: 194.820078
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 828.014076
+EXIT 0

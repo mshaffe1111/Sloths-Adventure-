@@ -1,0 +1,122 @@
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+TAP version 13
+# Subtest: normal: a leaf gap off a lip the engine crosses (Jump pressed on the lip frame, held), realReach crosses too
+not ok 1 - normal: a leaf gap off a lip the engine crosses (Jump pressed on the lip frame, held), realReach crosses too
+  ---
+  duration_ms: 158.264168
+  type: 'test'
+  location: '/tmp/claude-0/s/475497287281/scratchpad/wt/p2/src/game/realReachMoss.test.ts:98:3'
+  failureType: 'testCodeFailure'
+  error: 'realReach never reaches the landing: ["explore: 7 moves, 1174 frames","deep: 7 moves, 1174 frames","collect: 7 moves, 1174 frames"]'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/475497287281/scratchpad/wt/p2/src/game/realReachMoss.test.ts:102:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: normal: realReach's own lip move (Jump pressed on the lip frame, held) crosses that gap, as the ride bot's press does
+ok 2 - normal: realReach's own lip move (Jump pressed on the lip frame, held) crosses that gap, as the ride bot's press does
+  ---
+  duration_ms: 35.675529
+  type: 'test'
+  ...
+# Subtest: normal: a leaf gap past every way off the lip: the engine falls short, and realReach does not cross it
+ok 3 - normal: a leaf gap past every way off the lip: the engine falls short, and realReach does not cross it
+  ---
+  duration_ms: 20.371067
+  type: 'test'
+  ...
+# Subtest: easy: a leaf gap off a lip the engine crosses (Jump pressed on the lip frame, held), realReach crosses too
+ok 4 - easy: a leaf gap off a lip the engine crosses (Jump pressed on the lip frame, held), realReach crosses too
+  ---
+  duration_ms: 45.483523
+  type: 'test'
+  ...
+# Subtest: easy: realReach's own lip move (Jump pressed on the lip frame, held) crosses that gap, as the ride bot's press does
+ok 5 - easy: realReach's own lip move (Jump pressed on the lip frame, held) crosses that gap, as the ride bot's press does
+  ---
+  duration_ms: 33.948181
+  type: 'test'
+  ...
+# Subtest: easy: a leaf gap past every way off the lip: the engine falls short, and realReach does not cross it
+ok 6 - easy: a leaf gap past every way off the lip: the engine falls short, and realReach does not cross it
+  ---
+  duration_ms: 12.447116
+  type: 'test'
+  ...
+# Subtest: normal: a shelf over a run: the floor the run hands him to is the floor's own stretch, and a move from the shelf reaches it
+ok 7 - normal: a shelf over a run: the floor the run hands him to is the floor's own stretch, and a move from the shelf reaches it
+  ---
+  duration_ms: 739.163602
+  type: 'test'
+  ...
+# Subtest: easy: a shelf over a run: the floor the run hands him to is the floor's own stretch, and a move from the shelf reaches it
+ok 8 - easy: a shelf over a run: the floor the run hands him to is the floor's own stretch, and a move from the shelf reaches it
+  ---
+  duration_ms: 514.408747
+  type: 'test'
+  ...
+# Subtest: normal: after the shrine's played ending (the sail off a sheer edge), a move from a place before it starts there
+not ok 9 - normal: after the shrine's played ending (the sail off a sheer edge), a move from a place before it starts there
+  ---
+  duration_ms: 14.518783
+  type: 'test'
+  location: '/tmp/claude-0/s/475497287281/scratchpad/wt/p2/src/game/realReachMoss.test.ts:176:3'
+  failureType: 'testCodeFailure'
+  error: 'put at the top (160, 500), he is at (2640, 1031)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/475497287281/scratchpad/wt/p2/src/game/realReachMoss.test.ts:190:16)
+    withFixtureConfig (/tmp/claude-0/s/475497287281/scratchpad/wt/p2/src/game/realPlay.ts:132:16)
+    TestContext.<anonymous> (/tmp/claude-0/s/475497287281/scratchpad/wt/p2/src/game/realReachMoss.test.ts:180:7)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: easy: after the shrine's played ending (the sail off a sheer edge), a move from a place before it starts there
+not ok 10 - easy: after the shrine's played ending (the sail off a sheer edge), a move from a place before it starts there
+  ---
+  duration_ms: 25.51409
+  type: 'test'
+  location: '/tmp/claude-0/s/475497287281/scratchpad/wt/p2/src/game/realReachMoss.test.ts:176:3'
+  failureType: 'testCodeFailure'
+  error: 'put at the top (160, 500), he is at (2640, 1031)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/475497287281/scratchpad/wt/p2/src/game/realReachMoss.test.ts:190:16)
+    withFixtureConfig (/tmp/claude-0/s/475497287281/scratchpad/wt/p2/src/game/realPlay.ts:132:16)
+    TestContext.<anonymous> (/tmp/claude-0/s/475497287281/scratchpad/wt/p2/src/game/realReachMoss.test.ts:180:7)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 7
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2707.881728
+EXIT 1

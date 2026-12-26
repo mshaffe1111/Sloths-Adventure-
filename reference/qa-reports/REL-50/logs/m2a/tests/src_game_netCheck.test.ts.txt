@@ -1,0 +1,60 @@
+HEAD 176c13690d0c73cc6e584039cef48cb5b920e9d6 src/game/netCheck.test.ts
+TAP version 13
+# Subtest: a net joins the ledge under it to the ledge at its top, both ways only where he can take it; side by side nets are one way
+ok 1 - a net joins the ledge under it to the ledge at its top, both ways only where he can take it; side by side nets are one way
+  ---
+  duration_ms: 1.422364
+  type: 'test'
+  ...
+# Subtest: 4-50: the level check passes with its nets, both settings; without them it does not
+ok 2 - 4-50: the level check passes with its nets, both settings; without them it does not
+  ---
+  duration_ms: 63.179367
+  type: 'test'
+  ...
+# Subtest: 4-51: the level check passes with its nets, both settings; without them it does not
+ok 3 - 4-51: the level check passes with its nets, both settings; without them it does not
+  ---
+  duration_ms: 13.945584
+  type: 'test'
+  ...
+# Subtest: 4-52: the level check passes with its nets, both settings; without them it does not
+ok 4 - 4-52: the level check passes with its nets, both settings; without them it does not
+  ---
+  duration_ms: 8.429724
+  type: 'test'
+  ...
+# Subtest: 4-53: the level check passes with its nets, both settings; without them it does not
+ok 5 - 4-53: the level check passes with its nets, both settings; without them it does not
+  ---
+  duration_ms: 6.891902
+  type: 'test'
+  ...
+# Subtest: 4-54: the level check passes with its nets, both settings; without them it does not
+ok 6 - 4-54: the level check passes with its nets, both settings; without them it does not
+  ---
+  duration_ms: 4.026191
+  type: 'test'
+  ...
+# Subtest: 4-55: the level check passes with its nets, both settings; without them it does not
+ok 7 - 4-55: the level check passes with its nets, both settings; without them it does not
+  ---
+  duration_ms: 3.017348
+  type: 'test'
+  ...
+# Subtest: a pickup held on a net he gets onto is in reach, with no ledge beside it (he climbs past it); one past the net is not (ENG-NETREACH)
+ok 8 - a pickup held on a net he gets onto is in reach, with no ledge beside it (he climbs past it); one past the net is not (ENG-NETREACH)
+  ---
+  duration_ms: 31.266328
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1706.532247
+EXIT 0

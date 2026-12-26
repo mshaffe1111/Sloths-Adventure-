@@ -1,0 +1,4 @@
+5-5 sideways: 4140 screen frames, gap middle 16.7 p95 33.4 p99 50.1 worst 100.1 ms, quality ended at 1
+  gaps of 80 ms or more: 83.3@588,2650 100.1@616,2650 83.3@5148,2250 83.3@14325,1740
+  91 ms at x 616 y 2650: paintTile protoArt.ts 40 | drawGroundChunks protoArt.ts 40 | drawGround protoArt.ts 37 | drawBankArt protoArt.ts 36 | restore 36 | drawEnd groundPaint.ts 32 | end protoArt.ts 32 | drawImage 28 | drawBack w5Play.ts 27
+  86 ms at x 14325 y 1740: renderScenery scenery.ts 52 | drawImage 51 | drawHigh highBackdrop.ts 36 | restore 26 | renderSwayLeaves life.ts 24 | renderLifeFront life.ts 24 | renderOverlay scenery.ts 24 | drawFitted scenery.ts 15 | drawStrip scenery.ts 15

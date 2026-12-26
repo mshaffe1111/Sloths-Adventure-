@@ -1,0 +1,26 @@
+ENG-SPIRE3 job 2 (b), the zoom-back spike, traced 2:45-3:01 PM ET on head (work tree, 1234a6a7a's code), software renderer.
+- spireprof AT=35200:780 upright, 3 reps base and head: no frame over 50 ms on the zoom back (logs/job2-spireprof-35200-3reps.txt).
+- upright with ?gpuprof=1 (per-layer readback): one frame 121-131 ms at zoom 0.811, 'hero' 83.5 (logs/job2-trace-base-gpuprof-layers.txt, base).
+- SIDEWAYS 915x412 without gpuprof: one frame 96-119 ms at zoom 0.661 on base AND head (logs/job2-rock-bakes.txt: base 10079 ms 112.2,
+  head 10107 ms 111.8).
+- renderSpire timed by segment (temporary patch): ` bg 0.1 ground 7.6 decor 0.3 hero 93.9 end 0.0 zoom 0.661`, again
+  ` bg 0.2 ground 10.3 decor 0.5 hero 108.1 end 0.0 zoom 0.661`.
+- No canvas call over 3 ms in that frame on any context (drawImage, getImageData, putImageData, createPattern, fill, stroke, fillRect,
+  on- and off-screen), no off-screen drawImage at all, no createImageBitmap.
+- CPU profile 1.5 s round it (heroprof.mjs): SELF 267ms restore | 208ms setTransform | 177ms (idle) | 78ms (program);
+  INCL drawStandard heroSprite.ts:430 268ms -> restore 267ms; shearStamp spireArt.ts:229 213ms -> setTransform 208ms.
+READING: the time is the canvas's queued drawing flushed at drawStandard's ctx.restore() (and at shearStamp's setTransform), not
+Pokey's clip: the hero is where the flush lands. Why one flush at zoom 0.661 (sideways) / 0.811 (upright) is heavy is NOT found.
+
+BISECT (the lead's 3:08 PM, 30 min from 3:17 PM ET), sideways 915x412, head's code, renderSpire segments of the frame over 50 ms:
+  skip none:   bg 0.1 ground 7.0 decor 0.3 hero 94.5 zoom 0.661
+  skip rock (all of drawSpire): NO frame over 50 ms
+  skip bg (scenery): bg 0.0 ground 0.5 decor 0.5 hero 116.9 zoom 0.661
+  skip decor:  hero 104.6 zoom 0.661 | skip front (pieces, particles, zone FX): hero 107.2 | skip hero: NO frame over 50 ms (no flush point)
+  inside drawSpire: skip stone: hero 125.6 | skip shade: hero 111.2 | skip lips: hero 89.9 | skip crown: hero 130.1 | skip her ledge: hero 111.2, 122.9
+SIZE TEST (ROCK_BAND.tiles, the band's height): 5 (3632 px): 94-110 ms; 2 (1472 px): 105.9 at 0.617, 134.5 at 0.648; 1 (752 px): 122.0 at 0.661.
+READING: the cost does not follow the rock canvas's size and no single part of the rock layer carries it; only taking the whole rock layer
+away (or the hero's restore that flushes it) removes it. It is one frame at one zoom on the way back, base and head alike. Unproven guess: the
+software rasterizer re-scaling every image drawn that frame at a new scale step (Chrome's image decode cache), which a phone's GPU may not do.
+NOT FIXED: its own lane with 4-9's release (next: a Chrome trace with raster categories on that frame; the same run with the rock drawn at
+quality 1; the same zoom ease on a stage with no spire).

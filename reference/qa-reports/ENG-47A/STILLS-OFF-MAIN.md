@@ -1,0 +1,20 @@
+# Left off main (report pictures and files over 1 MiB)
+
+## REL-49 (0.10.17), M1: the 4-7 line, from t-eng-soilseam tip ef891f607
+Each file below stays on that line's history (git show ef891f607:reference/qa-reports/ENG-47A/<path>); it is not on main.
+- stills/4-95-easy-mid-slide-sideways.jpg (132411 B)
+- stills/4-95-easy-mid-slide-upright.jpg (84402 B)
+- stills/4-95-easy-off-lip-sideways.jpg (161957 B)
+- stills/4-95-easy-off-lip-upright.jpg (107599 B)
+- stills/4-95-easy-rest-sideways.jpg (139236 B)
+- stills/4-95-easy-rest-upright.jpg (92364 B)
+- stills/4-95-easy-rise-sideways.jpg (118719 B)
+- stills/4-95-easy-rise-upright.jpg (84494 B)
+- stills/4-95-normal-mid-slide-sideways.jpg (128397 B)
+- stills/4-95-normal-mid-slide-upright.jpg (85080 B)
+- stills/4-95-normal-off-lip-sideways.jpg (159792 B)
+- stills/4-95-normal-off-lip-upright.jpg (105399 B)
+- stills/4-95-normal-rest-sideways.jpg (146684 B)
+- stills/4-95-normal-rest-upright.jpg (97811 B)
+- stills/4-95-normal-rise-sideways.jpg (117992 B)
+- stills/4-95-normal-rise-upright.jpg (85046 B)

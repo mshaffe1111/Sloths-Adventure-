@@ -1,0 +1,15 @@
+# 5-1-adult-normal-sideways on e04a702a7 (vite dev, pagebot51.mjs, fresh save)
+{"stage":"5-1","bot":"adult","setting":"normal","orient":"sideways","wall":348,"end":"shrine","g":168.5,"x":32452,"exitX":32488,"lost":[],"hits":0,"rescues":2,"rescueWhy":[{"t":15.4,"x":2340,"y":960,"stuck":"{\"x\":2748,\"y\":913,\"t\":15.4,\"dur\":0,\"what\":\"set down here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":23.9,"x":3044,"y":920,"stuck":"{\"x\":3044,\"y\":920,\"t\":15.4,\"dur\":8.5,\"what\":\"nothing in the way the bot can see\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0}],"taps":34,"cardTaps":9,"pageErrors":0,"consoleErrors":0,"err":"","plats":[149,149],"endText":"A TIP FOR SMOOTH PLAY This browser is struggling to keep up. For smooth play, try the game in Chrome. OK STAGE CLEARED! Stage 5-1 · Don't Sit Normal NEW MEDALS "}
+EXIT 0
+ok          360 -> x697    lag   337 @   3.6s  Dot    Bark is safe. Soft isn't. That's the rul
+ok         3210 -> x3234   lag    24 @  24.6s  Pokey  Don't sit. All right, Meeca.
+ok         4490 -> x4594   lag   104 @  37.4s  Dot    They close when we get near. Rude.
+ok        21290 -> x21513  lag   223 @ 117.1s  Dot    Another one. They've been talking.
+ok        24594 -> x24643  lag    49 @ 133.5s  Pokey  Is something following us?
+ok        26138 -> x26157  lag    19 @ 141.4s  Dot    Just the evening. Keep walking.
+ok        31158 -> x31295  lag   137 @ 162.9s  Pokey  It's set for two.
+ok        32158 -> x32277  lag   119 @ 167.5s  Dot    We're not staying.
+ok    by   9500 -> x9067   lag  -433 @  58.8s  lesson A sparkle on bare bark. Stand by it a mo
+ok    by  16410 -> x15940  lag  -470 @  92.9s  lesson A bouncy bloom! Land on it to cross.
+ok    by  19040 -> x18680  lag  -360 @ 103.8s  lesson How polite. Flick up and hop over it.
+BAR PASS

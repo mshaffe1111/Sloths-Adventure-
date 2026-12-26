@@ -1,0 +1,60 @@
+TAP version 13
+# \# planted: 3 of 35 jumps cross
+# Subtest: normal: across the glide ledge's gap no jump lands, from any take-off spot; a short glide does
+not ok 1 - normal: across the glide ledge's gap no jump lands, from any take-off spot; a short glide does
+  ---
+  duration_ms: 261.78632
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/spireGlide.test.ts:81:3'
+  failureType: 'testCodeFailure'
+  error: 'normal: a single jump kept on (the leaf) crossed from 0 of 5 spots'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/spireGlide.test.ts:89:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: easy: across the glide ledge's gap no jump lands, from any take-off spot; a short glide does
+not ok 2 - easy: across the glide ledge's gap no jump lands, from any take-off spot; a short glide does
+  ---
+  duration_ms: 185.200247
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/spireGlide.test.ts:81:3'
+  failureType: 'testCodeFailure'
+  error: 'easy: a single jump kept on (the leaf) crossed from 0 of 5 spots'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/spireGlide.test.ts:89:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: PLANT: the far ledge 120 px nearer: a double jump crosses, and "no jump lands" goes red
+ok 3 - PLANT: the far ledge 120 px nearer: a double jump crosses, and "no jump lands" goes red
+  ---
+  duration_ms: 105.565968
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 1
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2130.145413
+EXIT 1

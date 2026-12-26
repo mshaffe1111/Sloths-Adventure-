@@ -1,0 +1,13 @@
+{"stage":"4-9","bot":"kid","setting":"normal","orient":"upright","wall":49,"end":"","g":42.63,"x":6676,"exitX":36040,"lost":[],"hits":0,"rescues":0,"taps":4,"cardTaps":4,"pageErrors":0,"consoleErrors":0,"err":"","plats":[88,88],"endText":"×3 Dot Flick up into the trunk to grab it."}
+  SAID 2.87s x867: DotWalk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 5.5s x1595: Dot+1Walk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 8.47s x2123: Dot+2Walk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 9.1s x2299: DotA fern! Stand still beside it, and it grows.Skip tips
+  SAID 12.23s x2443: Dot+1A fern! Stand still beside it, and it grows.Skip tips
+  SAID 16.73s x2443: DotFlick up to hop up or over.
+  SAID 18.03s x2443: Dot+1Flick up to hop up or over.
+  SAID 20.67s x2875: DotFlick up to hop up or over.
+  SAID 24.07s x3815: DotSlide your thumb down to climb down.
+  SAID 40.23s x6309: DotFlick up into the trunk to grab it.
+  SAID 42.63s x6676: STOP_X
+EXIT 0

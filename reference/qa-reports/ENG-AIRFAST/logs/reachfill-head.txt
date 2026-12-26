@@ -1,0 +1,53 @@
+TAP version 13
+# Subtest: R-165.207: filling 1-1's eight reach tables flies a bounded number of air frames (the height-at-a-time memo flew millions)
+ok 1 - R-165.207: filling 1-1's eight reach tables flies a bounded number of air frames (the height-at-a-time memo flew millions)
+  ---
+  duration_ms: 30.256706
+  type: 'test'
+  ...
+# Subtest: R-165.207: every reach table entry equals the old height-at-a-time simulation (1-1's tables densely, every 2 px stages use)
+ok 2 - R-165.207: every reach table entry equals the old height-at-a-time simulation (1-1's tables densely, every 2 px stages use)
+  ---
+  duration_ms: 527.358677
+  type: 'test'
+  ...
+# Subtest: R-165.207: every other table the game asks equals the old simulation (every 6 px over the heights stages use)
+ok 3 - R-165.207: every other table the game asks equals the old simulation (every 6 px over the heights stages use)
+  ---
+  duration_ms: 423.944799
+  type: 'test'
+  ...
+# Subtest: R-165.207: the whole table range and past it (the per-height path) equal the old simulation, sampled
+ok 4 - R-165.207: the whole table range and past it (the per-height path) equal the old simulation, sampled
+  ---
+  duration_ms: 197.545545
+  type: 'test'
+  ...
+# Subtest: R-165.207: maxDropReach, read from the tables, equals the old one that simulated every drop (every key to past the table range)
+ok 5 - R-165.207: maxDropReach, read from the tables, equals the old one that simulated every drop (every key to past the table range)
+  ---
+  duration_ms: 90.775832
+  type: 'test'
+  ...
+# Subtest: ENG-AIRFAST: heights past the table's range equal the old simulation (every table, both ticks; one table densely)
+ok 6 - ENG-AIRFAST: heights past the table's range equal the old simulation (every table, both ticks; one table densely)
+  ---
+  duration_ms: 364.515762
+  type: 'test'
+  ...
+# Subtest: ENG-AIRFAST: asking 3,900 heights past the table flies one table's flights once, not a flight set per height
+ok 7 - ENG-AIRFAST: asking 3,900 heights past the table flies one table's flights once, not a flight set per height
+  ---
+  duration_ms: 9.87884
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1740.193442
+EXIT 0

@@ -1,0 +1,26 @@
+shot /tmp/claude-0/s/416289399975/stills-head/4-40-normal-at-lip-upright.jpg {"x":1144,"y":854,"vx":597,"rocks":[]}
+shot /tmp/claude-0/s/416289399975/stills-head/4-40-normal-past-lip-upright.jpg {"x":1475,"y":975,"vx":514,"rocks":[]}
+run 4-40 normal upright: shrine reached, hearts lost 0, lives lost 0, moments missed none; frame gaps n 453 median 17 p95 50 max 133 ms, over 50 ms 10 (stills' captures included)
+  gap over 50 ms {"ms":133,"at":1.2,"x":481,"moss":true,"rocks":""}
+  gap over 50 ms {"ms":50,"at":1.47,"x":603,"moss":true,"rocks":""}
+  gap over 50 ms {"ms":50,"at":1.68,"x":710,"moss":true,"rocks":""}
+  gap over 50 ms {"ms":50,"at":2.35,"x":1068,"moss":true,"rocks":""}
+  gap over 50 ms {"ms":50,"at":3.97,"x":1925,"moss":true,"rocks":""}
+  gap over 50 ms {"ms":50,"at":7.27,"x":3188,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":67,"at":7.5,"x":3252,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":7.6,"x":3280,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":7.77,"x":3326,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":8.35,"x":3465,"moss":false,"rocks":""}
+shot /tmp/claude-0/s/416289399975/stills-head/4-40-normal-at-lip-sideways.jpg {"x":1144,"y":854,"vx":597,"rocks":[]}
+shot /tmp/claude-0/s/416289399975/stills-head/4-40-normal-past-lip-sideways.jpg {"x":1475,"y":975,"vx":514,"rocks":[]}
+run 4-40 normal sideways: shrine reached, hearts lost 0, lives lost 0, moments missed none; frame gaps n 345 median 33 p95 50 max 67 ms, over 50 ms 7 (stills' captures included)
+  gap over 50 ms {"ms":50,"at":3.22,"x":1544,"moss":true,"rocks":""}
+  gap over 50 ms {"ms":50,"at":4.65,"x":2336,"moss":true,"rocks":""}
+  gap over 50 ms {"ms":50,"at":6.27,"x":2914,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":7.5,"x":3255,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":67,"at":7.57,"x":3274,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":8.33,"x":3467,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":50,"at":9.45,"x":3467,"moss":false,"rocks":""}
+  gap over 50 ms {"ms":67,"at":10.3,"x":3467,"moss":false,"rocks":""}
+EXIT 0
+EXIT 0

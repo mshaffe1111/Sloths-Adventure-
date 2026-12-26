@@ -58,4 +58,10 @@ export const NOOK_PIECE: PieceKind = {
     const nooks = findNooks((stage as { panels?: Array<{ x: number; y: number }> }).panels, stage.platforms);
     return nooks.length ? new NookPiece(nooks) : null;
   },
+  /** each roof: the painted nook draws its overhang's rock and its floor under it (the lead, 12-19: an opaque shelf body there read as a
+   *  slab pasted over the nook, ENG-47B's 4-6 still) */
+  paintsUnder(stage: GeneratedStage): readonly Platform[] {
+    const nooks = findNooks((stage as { panels?: Array<{ x: number; y: number }> }).panels, stage.platforms);
+    return stage.platforms.filter((p) => nooks.some((n) => n.x0 === p.x && n.top === p.y));
+  },
 };

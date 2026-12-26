@@ -1,0 +1,2 @@
+pickupCheck 4-9 normal: [] (51 collectibles)
+pickupCheck 4-9 easy: [] (57 collectibles)

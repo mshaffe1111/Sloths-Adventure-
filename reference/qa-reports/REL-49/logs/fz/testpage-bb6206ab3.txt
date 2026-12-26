@@ -1,0 +1,16 @@
+head bb6206ab33ee8a5e910514957c9c6c1d6b2a98d8 (the pushed freeze) start 7:37:59 PM
+== python3 tools/testlink/build.py "0.10.17 candidate: 4-7"
+See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
+
+test link: 433 files (limit 480, 47 free; largest file 7.9 MB, limit 13)
+test link: no dist-published (a fresh machine): the map lists every file and removes none; add every live path not in dist as null first (Artifact list, scope "files"), and run build.py --published once it is published
+432 new/changed, 0 removed against the last publish -> tools/testlink/filesmap.json
+work-index.html refreshed from dist/index.html
+EXIT 0
+== node tools/testlink/smoke.mjs
+title: load 807 ms, 34 requests, 54.2 MB by load, 56.5 MB in all, 11 <img> decoded, 0 problems
+1-1: load 1555 ms, 80 requests, 52.1 MB by load, 86.9 MB in all, 7 <img> decoded, 0 problems
+2-5: load 1499 ms, 61 requests, 62.5 MB by load, 79.3 MB in all, 14 <img> decoded, 0 problems
+smoke: OK (stills in /tmp/claude-0/s/286217189609/scratchpad/wt/fz/tools/testlink/smoke-out)
+EXIT 0
+end 7:38:53 PM

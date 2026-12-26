@@ -1,0 +1,4 @@
+SPIREPROF 4-9-412x915-x1-q0 frames=908 fps=29.63 work p50=19.9 p95=32 max=36.1 draw p95=31.7 gaps>50=4 worstGap=54.4 quality=0 hero={"x":1721,"y":2348,"zoom":0.9363636363636364}
+SPIREPROF 4-9-915x412-x1-q0 frames=906 fps=30 work p50=19.7 p95=23.7 max=28.8 draw p95=23.4 gaps>50=1 worstGap=55.7 quality=0 hero={"x":3361,"y":2400,"zoom":0.762962962962963}
+SPIREPROF 4-3-412x915-x1-q0 frames=913 fps=29.66 work p50=22.3 p95=25.1 max=45.1 draw p95=24.8 gaps>50=4 worstGap=67.9 quality=0 hero={"x":1781,"y":1800,"zoom":0.9363636363636364}
+SPIREPROF 4-3-915x412-x1-q0 frames=909 fps=29.49 work p50=22.3 p95=27 max=37.8 draw p95=26.5 gaps>50=4 worstGap=51.7 quality=0 hero={"x":1781,"y":1800,"zoom":0.762962962962963}

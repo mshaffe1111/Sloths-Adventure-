@@ -1,0 +1,251 @@
+{
+ "log": [
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "x": 200,
+   "y": 6400,
+   "g": 0.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": false,
+   "frames": 0,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "bub": "",
+   "exitX": 20100,
+   "panel": null
+  },
+  {
+   "x": 200,
+   "y": 6400,
+   "g": 1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": false,
+   "frames": 0,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "bub": "",
+   "exitX": 20100,
+   "panel": null
+  },
+  {
+   "x": 282,
+   "y": 6400,
+   "g": 1.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 10,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    30,
+    30
+   ],
+   "bub": "",
+   "exitX": 20100,
+   "panel": null
+  },
+  {
+   "x": 420,
+   "y": 6400,
+   "g": 2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 25,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    30,
+    30
+   ],
+   "bub": "",
+   "exitX": 20100,
+   "panel": null
+  },
+  {
+   "x": 567,
+   "y": 6400,
+   "g": 2.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 41,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    30,
+    30
+   ],
+   "bub": "",
+   "exitX": 20100,
+   "panel": null
+  },
+  {
+   "x": 706,
+   "y": 6400,
+   "g": 3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 56,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    30,
+    30
+   ],
+   "bub": "",
+   "exitX": 20100,
+   "panel": null
+  },
+  {
+   "x": 844,
+   "y": 6400,
+   "g": 3.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 71,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    30,
+    30
+   ],
+   "bub": "",
+   "exitX": 20100,
+   "panel": null
+  },
+  {
+   "x": 982,
+   "y": 6400,
+   "g": 4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 86,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    30,
+    30
+   ],
+   "bub": "DotA flag! Fall, and you start again here.Tap here when you've read it. I'll wait!",
+   "exitX": 20100,
+   "panel": null
+  },
+  {
+   "x": 1120,
+   "y": 6400,
+   "g": 4.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 101,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    30,
+    30
+   ],
+   "bub": "DotA flag! Fall, and you start again here.Tap here when you've read it. I'll wait!",
+   "exitX": 20100,
+   "panel": null
+  },
+  {
+   "x": 1267,
+   "y": 6400,
+   "g": 5.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 117,
+   "done": "PB_STOP",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    30,
+    30
+   ],
+   "bub": "DotA flag! Fall, and you start again here.Tap here when you've read it. I'll wait!",
+   "exitX": 20100,
+   "panel": null
+  }
+ ],
+ "said": [
+  "4s x982: DotA flag! Fall, and you start again here.Tap here when you've read it. I'll wait!"
+ ],
+ "errs": [],
+ "cerrs": [],
+ "det": {
+  "lives": [],
+  "hits": [],
+  "respawns": 0,
+  "beads": {
+   "fetch": 0,
+   "refetch": 0,
+   "set": 0,
+   "toss": 0,
+   "throw": 0,
+   "cradle": 0
+  },
+  "t0": 1.166666666666667,
+  "text": "×3\n300\nDot\n\nA flag! Fall, and you start again here.\n\nTap here when you've read it. I'll wait!"
+ }
+}

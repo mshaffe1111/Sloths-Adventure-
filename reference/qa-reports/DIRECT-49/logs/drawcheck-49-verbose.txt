@@ -1,0 +1,8 @@
+✓ 4-9 port
+    drawImageScreens 6.20 (limit 7.5)
+    drawImageCalls 185.00 (limit 400)
+    clips 2.00 (limit 19)
+✓ 4-9 land
+    drawImageScreens 4.44 (limit 7.5)
+    drawImageCalls 143.00 (limit 400)
+    clips 3.00 (limit 19)

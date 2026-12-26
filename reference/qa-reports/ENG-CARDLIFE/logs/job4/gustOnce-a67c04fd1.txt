@@ -1,0 +1,60 @@
+# gustOnce.test.ts on a67c04fd1
+TAP version 13
+# Subtest: ONE card per gust (normal): gusts taught on this save, the chime tip said first, the lane's gust line is not said after it
+ok 1 - ONE card per gust (normal): gusts taught on this save, the chime tip said first, the lane's gust line is not said after it
+  ---
+  duration_ms: 53.582851
+  type: 'test'
+  ...
+# Subtest: ruling (B) (normal): gusts NOT yet taught (a fresh save), the chime tip first: the gust line is still said after it (a first-time teach is never dropped)
+ok 2 - ruling (B) (normal): gusts NOT yet taught (a fresh save), the chime tip first: the gust line is still said after it (a first-time teach is never dropped)
+  ---
+  duration_ms: 22.432193
+  type: 'test'
+  ...
+# Subtest: pin (normal): walking straight in, the lane's first card is still the gust line, byte for byte (4-2's first gust; the chime tip after it is gustRow's and chimeOnce's pin)
+ok 3 - pin (normal): walking straight in, the lane's first card is still the gust line, byte for byte (4-2's first gust; the chime tip after it is gustRow's and chimeOnce's pin)
+  ---
+  duration_ms: 13.159631
+  type: 'test'
+  ...
+# Subtest: ONE card per gust (easy): gusts taught on this save, the chime tip said first, the lane's gust line is not said after it
+ok 4 - ONE card per gust (easy): gusts taught on this save, the chime tip said first, the lane's gust line is not said after it
+  ---
+  duration_ms: 19.289861
+  type: 'test'
+  ...
+# Subtest: ruling (B) (easy): gusts NOT yet taught (a fresh save), the chime tip first: the gust line is still said after it (a first-time teach is never dropped)
+ok 5 - ruling (B) (easy): gusts NOT yet taught (a fresh save), the chime tip first: the gust line is still said after it (a first-time teach is never dropped)
+  ---
+  duration_ms: 17.570597
+  type: 'test'
+  ...
+# Subtest: pin (easy): walking straight in, the lane's first card is still the gust line, byte for byte (4-2's first gust; the chime tip after it is gustRow's and chimeOnce's pin)
+ok 6 - pin (easy): walking straight in, the lane's first card is still the gust line, byte for byte (4-2's first gust; the chime tip after it is gustRow's and chimeOnce's pin)
+  ---
+  duration_ms: 10.159502
+  type: 'test'
+  ...
+# Subtest: ONE card per gust, the 4-6 order (gusts taught): the gust line sent first waits, the chime tip goes up first, the gust line is not said after it
+ok 7 - ONE card per gust, the 4-6 order (gusts taught): the gust line sent first waits, the chime tip goes up first, the gust line is not said after it
+  ---
+  duration_ms: 6.697438
+  type: 'test'
+  ...
+# Subtest: ruling (B), the 4-6 order with gusts NOT yet taught: the chime tip up first, then the gust line (a first-time teach is never dropped)
+ok 8 - ruling (B), the 4-6 order with gusts NOT yet taught: the chime tip up first, then the gust line (a first-time teach is never dropped)
+  ---
+  duration_ms: 3.533784
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 844.484516
+EXIT 0

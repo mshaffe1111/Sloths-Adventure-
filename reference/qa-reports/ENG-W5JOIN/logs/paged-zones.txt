@@ -1,0 +1,169 @@
+TAP version 13
+# Subtest: a zone cycles idle, warn, active, then starts over
+ok 1 - a zone cycles idle, warn, active, then starts over
+  ---
+  duration_ms: 0.825172
+  type: 'test'
+  ...
+# Subtest: the effect ramps in and out so it never snaps on
+ok 2 - the effect ramps in and out so it never snaps on
+  ---
+  duration_ms: 0.179054
+  type: 'test'
+  ...
+# Subtest: the offset staggers neighbours
+ok 3 - the offset staggers neighbours
+  ---
+  duration_ms: 0.131665
+  type: 'test'
+  ...
+# Subtest: wind pushes by direction and force, less on the ground, and only inside the lane
+ok 4 - wind pushes by direction and force, less on the ground, and only inside the lane
+  ---
+  duration_ms: 0.224481
+  type: 'test'
+  ...
+# Subtest: stages teach in order: first a harmless zone on open ground, then gaps, then more of them
+ok 5 - stages teach in order: first a harmless zone on open ground, then gaps, then more of them
+  ---
+  duration_ms: 0.832333
+  type: 'test'
+  ...
+# Subtest: the direct levels' zone rows are every zone lay.ts lays, by row
+ok 6 - the direct levels' zone rows are every zone lay.ts lays, by row
+  ---
+  duration_ms: 1.310011
+  type: 'test'
+  ...
+# Subtest: every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none
+not ok 7 - every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none
+  ---
+  duration_ms: 13838.034967
+  type: 'test'
+  location: '/tmp/claude-0/s/501908524124/scratchpad/a52/src/game/zones.test.ts:1:5181'
+  failureType: 'testCodeFailure'
+  error: '4-D is missing its zones'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/501908524124/scratchpad/a52/src/game/zones.test.ts:205:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: every zone stage passes the validator (waitable, jumpable, nothing hostile inside)
+not ok 8 - every zone stage passes the validator (waitable, jumpable, nothing hostile inside)
+  ---
+  duration_ms: 4797.737981
+  type: 'test'
+  location: '/tmp/claude-0/s/501908524124/scratchpad/a52/src/game/zones.test.ts:1:8571'
+  failureType: 'testCodeFailure'
+  error: '4-D: no platform under the spawn point'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/501908524124/scratchpad/a52/src/game/zones.test.ts:220:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the validator rejects a zone that cannot be waited out
+ok 9 - the validator rejects a zone that cannot be waited out
+  ---
+  duration_ms: 1.678078
+  type: 'test'
+  ...
+# Subtest: a firing column burns what stands in it, and only while it is firing
+ok 10 - a firing column burns what stands in it, and only while it is firing
+  ---
+  duration_ms: 0.363981
+  type: 'test'
+  ...
+# Subtest: a bolt is quick but always has a long warning, and every column has a pocket beside it
+ok 11 - a bolt is quick but always has a long warning, and every column has a pocket beside it
+  ---
+  duration_ms: 872.019562
+  type: 'test'
+  ...
+# Subtest: webs slow you and the mud slows you more once the tide is up
+ok 12 - webs slow you and the mud slows you more once the tide is up
+  ---
+  duration_ms: 0.270134
+  type: 'test'
+  ...
+# Subtest: the tide stays low long enough to cross, and every mudflat has dry banks
+ok 13 - the tide stays low long enough to cross, and every mudflat has dry banks
+  ---
+  duration_ms: 0.328338
+  type: 'test'
+  ...
+# Subtest: crumbling ruins: short runs with a slab to rest on, and a hold longer than a step takes
+ok 14 - crumbling ruins: short runs with a slab to rest on, and a hold longer than a step takes
+  ---
+  duration_ms: 982.897537
+  type: 'test'
+  ...
+# Subtest: every dark stretch has a firefly swarm on each of its gaps, and the dark never costs a hit
+ok 15 - every dark stretch has a firefly swarm on each of its gaps, and the dark never costs a hit
+  ---
+  duration_ms: 3460.183721
+  type: 'test'
+  ...
+# Subtest: Worlds 5 to 8 teach gently: the first stage is the mildest
+ok 16 - Worlds 5 to 8 teach gently: the first stage is the mildest
+  ---
+  duration_ms: 0.273628
+  type: 'test'
+  ...
+# Subtest: every spore cloud of every World 3 stage leaves a clear, awake spell long enough to cross
+ok 17 - every spore cloud of every World 3 stage leaves a clear, awake spell long enough to cross
+  ---
+  duration_ms: 0.185759
+  type: 'test'
+  ...
+# Subtest: the spell ends with the cloud: no lingering sleep, and a thin edge of a puff does nothing
+ok 18 - the spell ends with the cloud: no lingering sleep, and a thin edge of a puff does nothing
+  ---
+  duration_ms: 0.123624
+  type: 'test'
+  ...
+# Subtest: drowsiness grows with the cloud and never more than the full spell
+ok 19 - drowsiness grows with the cloud and never more than the full spell
+  ---
+  duration_ms: 0.074662
+  type: 'test'
+  ...
+# Subtest: a jump made in the thick of a cloud still reaches every platform the generator calls safe
+ok 20 - a jump made in the thick of a cloud still reaches every platform the generator calls safe
+  ---
+  duration_ms: 0.048179
+  type: 'test'
+  ...
+# Subtest: a sleeping glowworm is a faint small glint in the dark; waking opens its whole light
+ok 21 - a sleeping glowworm is a faint small glint in the dark; waking opens its whole light
+  ---
+  duration_ms: 0.308112
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 19
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 24777.283035
+EXIT 1 (25 s)

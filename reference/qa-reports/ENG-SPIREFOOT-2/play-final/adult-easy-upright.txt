@@ -1,0 +1,26 @@
+{"stage":"4-9","bot":"adult","setting":"easy","orient":"upright","wall":218,"end":"shrine","g":199.3,"x":36005,"exitX":36040,"lost":[],"hits":0,"rescues":0,"taps":6,"cardTaps":6,"pageErrors":0,"consoleErrors":0,"err":"","plats":[88,88],"endText":"STAGE CLEARED! Stage 4-9 · Nothing Climbs My Cliffs Easy NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 3:19 SCORE 10,000 BEST New! PET"}
+  SAID 3.4s x1043: DotWalk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 5.6s x1669: Dot+1Walk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 8.3s x2105: Dot+2Walk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 8.8s x2253: Dot+1Walk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 10.1s x2436: DotA fern! Stand still beside it, and it grows.Skip tips
+  SAID 11.9s x2436: Dot+1A fern! Stand still beside it, and it grows.Skip tips
+  SAID 17.1s x2436: DotFlick up to hop up or over.
+  SAID 17.9s x2436: Dot+1Flick up to hop up or over.
+  SAID 19.8s x2969: DotFlick up to hop up or over.
+  SAID 24.2s x3933: DotSlide your thumb down to climb down.
+  SAID 37s x6362: DotFlick up by the ladder to grab on.
+  SAID 40.5s x7026: DotSlide your thumb up to climb.
+  SAID 45.2s x7952: DotCracked ledges fall. Keep moving!
+  SAID 65s x12457: DotA door! Slide your thumb up to go through.
+  SAID 69.6s x13635: Dot+1A door! Slide your thumb up to go through.
+  SAID 72.3s x14110: DotA door! Slide your thumb up to go through.
+  SAID 73.2s x14358: DotFlick up by the post to grab on.
+  SAID 84.2s x15773: DotSlide your thumb to creep along.
+  SAID 104.4s x18512: DotA flag! Fall, and you start again here.
+  SAID 110s x19980: Dot+1A flag! Fall, and you start again here.
+  SAID 112.2s x20296: DotChimes! Wind's coming.
+  SAID 113.1s x20555: Dot+1Chimes! Wind's coming.
+  SAID 116.2s x21429: DotChimes! Wind's coming.
+  SAID 133.9s x26070: DotJump, jump, then hold the leaf.
+  SAID 196.4s x35500: DotReach the shrine to finish the stage.

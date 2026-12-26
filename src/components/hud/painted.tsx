@@ -10,6 +10,7 @@ import React from 'react';
 import { BUBBLE_INSET, HUD_ART_SCALE, HUD_ATLAS_SIZE, HUD_PIECES, type HudPieceName } from '../../game/hudAtlasData.ts';
 import { DOT_PERCH_ATLAS_SIZE, DOT_PERCH_FRAMES, type PerchPose } from '../../game/dotPerchAtlasData.ts';
 import { trackAtlas } from '../../game/atlasLoader.ts';
+import { holdSheet, type HeldSheet } from '../../game/heldSheet.ts';
 
 export const HUD_ATLAS_URL = new URL('../../assets/hud/hud-atlas.webp', import.meta.url).href;
 export const DOT_PERCH_URL = new URL('../../assets/characters/dot-perch-atlas.webp', import.meta.url).href;
@@ -52,13 +53,30 @@ function load(s: Sheet) {
   );
 }
 
-/** the HUD sheet has loaded and decoded (starts the load on the first ask) */
+// (the canvases that draw the sheet (Dot's bubble, her flight's panels) draw it from a held bitmap: heldSheet.ts, PERFORMANCE-RULES §2.12.
+// The plain picture's decoded copy is the browser's to throw away, and on a stage with many sheets it was, so a bubble decoded the sheet
+// again on the frame it opened: 24-32 ms twice on 4-9, ENG-ZOOMFLUSH 12-20. The picture itself stays for the HUD's CSS backgrounds. The
+// bitmap is asked for as soon as the picture is in, which every stage's preload asks after: stagePreload.ts)
+let hudHeld: HeldSheet | null = null;
+let hudHolding = false;
+/** the HUD sheet has loaded and decoded (starts the load on the first ask, and its held bitmap once it is in) */
 export function hudArtReady(): boolean {
   load(hud);
+  if (hud.ready && !hudHolding) {
+    hudHolding = true;
+    holdSheet(
+      HUD_ATLAS_URL,
+      (s) => (hudHeld = s),
+      () => (hudHolding = false),
+    );
+  }
   return hud.ready;
 }
-export function hudArtImage(): HTMLImageElement | null {
-  return hudArtReady() ? hud.img : null;
+// (the moment the picture is in, whoever asked for it)
+hud.subs.add(() => void hudArtReady());
+/** the HUD sheet for drawing into a canvas: its held bitmap once in, the plain picture until then; null while it loads */
+export function hudArtImage(): HeldSheet | null {
+  return hudArtReady() ? hudHeld ?? hud.img : null;
 }
 /** Dot's perched poses have loaded and decoded (starts the load on the first ask) */
 export function perchArtReady(): boolean {

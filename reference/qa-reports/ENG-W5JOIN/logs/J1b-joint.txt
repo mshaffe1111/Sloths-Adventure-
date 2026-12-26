@@ -1,0 +1,20 @@
+{"bot":"kid","setting":"normal","seed":1,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":115.9,"sits":0,"held":0,"crossed":4,"dusk":true,"fly":true,"ok":true}
+{"bot":"kid","setting":"normal","seed":2,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":118.9,"sits":0,"held":0,"crossed":4,"dusk":true,"fly":true,"ok":true}
+{"bot":"kid","setting":"easy","seed":1,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":116.8,"sits":0,"held":0,"crossed":4,"dusk":true,"fly":true,"ok":true}
+{"bot":"kid","setting":"easy","seed":2,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":97.4,"sits":0,"held":0,"crossed":4,"dusk":true,"fly":true,"ok":true}
+{"bot":"adult","setting":"normal","seed":1,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":113.3,"sits":0,"held":0,"crossed":4,"dusk":true,"fly":true,"ok":true}
+{"bot":"adult","setting":"normal","seed":2,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":115.7,"sits":0,"held":0,"crossed":4,"dusk":true,"fly":true,"ok":true}
+{"bot":"adult","setting":"easy","seed":1,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":114,"sits":0,"held":0,"crossed":4,"dusk":true,"fly":true,"ok":true}
+{"bot":"adult","setting":"easy","seed":2,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":93.4,"sits":0,"held":0,"crossed":4,"dusk":true,"fly":true,"ok":true}
+{"bot":"child","setting":"normal","seed":1,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":235.5,"sits":0,"held":0,"crossed":4,"dusk":true,"fly":true,"ok":true}
+{"bot":"child","setting":"normal","seed":2,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":272.6,"sits":1,"held":2,"crossed":4,"dusk":true,"fly":true,"ok":true}
+{"bot":"child","setting":"easy","seed":1,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":198.4,"sits":0,"held":0,"crossed":4,"dusk":true,"fly":true,"ok":true}
+{"bot":"child","setting":"easy","seed":2,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":187,"sits":0,"held":0,"crossed":4,"dusk":true,"fly":true,"ok":true}
+{"bot":"middle","setting":"normal","seed":1,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":130.8,"sits":0,"held":0,"crossed":4,"dusk":true,"fly":true,"ok":true}
+{"bot":"middle","setting":"normal","seed":2,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":156,"sits":0,"held":0,"crossed":4,"dusk":true,"fly":true,"ok":true}
+{"bot":"middle","setting":"easy","seed":1,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":124.9,"sits":0,"held":0,"crossed":4,"dusk":true,"fly":true,"ok":true}
+{"bot":"middle","setting":"easy","seed":2,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":119.4,"sits":0,"held":0,"crossed":4,"dusk":true,"fly":true,"ok":true}
+{"bot":"expert","setting":"normal","seed":1,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":123.8,"sits":0,"held":0,"crossed":4,"dusk":true,"fly":true,"ok":true}
+{"bot":"expert","setting":"normal","seed":2,"end":"shrine","pass":true,"rescues":0,"lives":0,"hits":0,"time":140,"sits":0,"held":0,"crossed":4,"dusk":true,"fly":true,"ok":true}
+COUNTS runs 18 bad 0
+EXIT 0 (28 s)

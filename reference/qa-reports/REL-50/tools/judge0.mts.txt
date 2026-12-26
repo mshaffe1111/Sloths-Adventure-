@@ -1,0 +1,5 @@
+const [W] = process.argv.slice(2); const I = (p: string) => import(W + p);
+await I('/src/game/headlessDom.ts');
+const { generateAllLevels } = await I('/src/game/worldsData.ts'); const { buildGen2Stage } = await I('/src/game/gen2/pipeline.ts'); const { listedStage, playFinish } = await I('/src/game/gen2/listed.ts'); const { listJudge } = await I('/tools/engine/listRules.ts');
+const id = '1-7', row = listedStage(id)!, config = { ...generateAllLevels().find((l: any) => l.id === id)!, unlocked: true }; const also = listJudge(config, (st: any, d: any) => playFinish(row, st, d), undefined, row.kit);
+for (const d of ['normal', 'easy'] as const) { const st: any = buildGen2Stage({ config, kit: row.kit(), seed: 8, difficulty: d }); const u = also(st, d); console.log(d, 'refusals', u.length); for (const q of u) console.log('   ', JSON.stringify(q).slice(0, 900)); }

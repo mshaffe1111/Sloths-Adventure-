@@ -1,0 +1,20 @@
+again: breath upright (page.evaluate: TypeError: window.__engine is not a function
+)
+shot pics-breath/1-resting-sideways.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/2-lid-rattling-sideways.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/2b-lid-rattling-harder-sideways.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/2c-about-to-pour-sideways.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/3-pouring-high-sideways.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/4-pouring-low-sideways.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/5-thinning-sideways.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/6-riding-the-high-steam-sideways.png {"x":1140,"y":597,"g":false} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/1-resting-upright.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/2-lid-rattling-upright.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/2b-lid-rattling-harder-upright.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/2c-about-to-pour-upright.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/3-pouring-high-upright.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/4-pouring-low-upright.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/5-thinning-upright.png {"x":840,"y":900,"g":true} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shot pics-breath/6-riding-the-high-steam-upright.png {"x":1140,"y":602,"g":false} {"posts":[],"picked":0,"carries":0,"of":0,"cp":160}
+shots 16
+no page errors

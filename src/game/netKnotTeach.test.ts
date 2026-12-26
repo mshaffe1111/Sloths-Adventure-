@@ -11,6 +11,7 @@ import './headlessDom.ts';
 import { RealPlay, levelConfig, withFixtureConfig } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
+import { KNOT_TOY, knotToyLayout, knotToyW4 } from './direct/knotToyHarness.ts';
 import { NET_KNOT_ROW as T, NET_KNOT_TOY, netKnotToyLayout } from './direct/netKnotHarness.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { forgetSent, keep, tipHeard } from './tipMemory.ts';
@@ -92,27 +93,37 @@ test("4-51's net knot on a fresh phone: the net teach, not the vine words", () =
   }
 });
 
-/** the first shipped stage (every world, layout 1) laying a knot on the ground that frees a vine, and that knot's index (found by the
- *  property over every shipped stage, never by id: the old 4-8 laid it until 4-8 went direct without knots, DIRECT-48; REL-48); none: a
- *  clear failure (a toy row for the vine knot is ENG-47DRAW's job 4) */
-function groundVineKnot(): { id: string; ki: number } {
+/** `body` on the first shipped stage (every world, layout 1) laying a knot on the ground that frees a vine, given that stage's builder and
+ *  the knot's index (found by the property over every shipped stage, never by id: the old 4-8 laid it until 4-8 went direct without knots,
+ *  DIRECT-48; REL-48); when none lays one (the old 4-9 was the last: ENG-49REDS built all 102, layouts 1-6, both settings), on the knot toy
+ *  (4-39, direct/knotToyHarness.ts), found on it by the same property; it throws only if neither has one */
+function onGroundVineKnot(body: (play: () => RealPlay, ki: number) => void): void {
   const ground = (q: DotKnot) => q.releases.kind === 'vine' && !q.mesh;
+  const find = (r: RealPlay) => ((r.e as unknown as { w4?: { w4: { knots?: DotKnot[] } } }).w4?.w4.knots ?? []).findIndex(ground);
   for (const c of generateAllLevels().filter((q) => !q.secret)) {
     const lays = (generateStage(levelConfig(c.id), 'normal') as { proto?: { w4?: { knots?: DotKnot[] } } }).proto?.w4?.knots ?? [];
     if (!lays.some(ground)) continue;
-    const w4 = (new RealPlay(c.id, 1).e as unknown as { w4?: { w4: { knots?: DotKnot[] } } }).w4;
-    const ki = (w4?.w4.knots ?? []).findIndex(ground);
-    if (ki >= 0) return { id: c.id, ki };
+    const ki = find(new RealPlay(c.id, 1));
+    if (ki >= 0) return body(() => new RealPlay(c.id, 1), ki);
   }
-  throw new Error('no shipped stage lays a knot on the ground that frees a vine: these tests need one (a toy row for it: ENG-47DRAW job 4)');
+  let ki = -1;
+  DIRECT_LEVELS[KNOT_TOY] = { id: KNOT_TOY, layouts: [{ normal: knotToyLayout('normal'), easy: knotToyLayout('easy') }], w4: knotToyW4 };
+  try {
+    withFixtureConfig(threadFixtureLevel(KNOT_TOY), () => {
+      ki = find(new RealPlay(KNOT_TOY, 1));
+      if (ki >= 0) body(() => new RealPlay(KNOT_TOY, 1), ki);
+    });
+  } finally {
+    delete DIRECT_LEVELS[KNOT_TOY];
+  }
+  if (ki < 0) throw new Error('no shipped stage and not the knot toy lays a knot on the ground that frees a vine');
 }
 
-test("a World 4 stage's first vine knot is unchanged: KNOT_TEACH under 'w4:knot', and not said again once 'w4:knot' is heard", () => {
+test("a World 4 stage's first vine knot is unchanged: KNOT_TEACH under 'w4:knot', and not said again once 'w4:knot' is heard", () => onGroundVineKnot((play, ki) => {
   fresh();
   try {
-    const { id: sid, ki } = groundVineKnot();
     const run = (heard: boolean) => {
-      const r = new RealPlay(sid, 1);
+      const r = play();
       const id = stageOf(r);
       const k = knotsOf(r).w4.knots[ki];
       assert.equal(k.releases.kind, 'vine', 'a vine knot');
@@ -135,7 +146,7 @@ test("a World 4 stage's first vine knot is unchanged: KNOT_TEACH under 'w4:knot'
   } finally {
     fresh();
   }
-});
+}));
 
 /** would Tips (Normal's default help, dotGuideHelp.ts) let this line through, as the page's guide builds it from the engine's call? */
 const onTips = (text: string, stageId: string, o?: { teach?: true }) => {
@@ -160,11 +171,10 @@ test("4-51's net teach goes out as the stage's own teach, so Tips (Normal's defa
   }
 });
 
-test("a World 4 stage's vine teach is said as before: not as a teach (its stage hint teaches it on Normal; no second card)", () => {
+test("a World 4 stage's vine teach is said as before: not as a teach (its stage hint teaches it on Normal; no second card)", () => onGroundVineKnot((play, ki) => {
   fresh();
   try {
-    const { id: sid, ki } = groundVineKnot();
-    const r = new RealPlay(sid, 1);
+    const r = play();
     const k = knotsOf(r).w4.knots[ki];
     r.stand((k.x0 + k.x1) / 2, k.ground);
     for (let i = 0; i < 30 * 6 && knotsOf(r).knots[ki].phase !== 'free'; i++) r.frame({});
@@ -175,4 +185,4 @@ test("a World 4 stage's vine teach is said as before: not as a teach (its stage 
   } finally {
     fresh();
   }
-});
+}));

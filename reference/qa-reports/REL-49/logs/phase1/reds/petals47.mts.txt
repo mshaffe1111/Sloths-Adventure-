@@ -1,0 +1,12 @@
+const root = process.argv[2];
+const { generateAllLevels } = await import(root + '/src/game/worldsData.ts');
+const { generateStage, setLayoutVariant } = await import(root + '/src/game/stageGenerator.ts');
+const { withGoals } = await import(root + '/src/game/goals.ts');
+const { isPetal, petalGaps } = await import(root + '/src/game/petals.ts');
+const l = generateAllLevels().find((q: any) => q.id === '4-7');
+setLayoutVariant(1);
+const st: any = withGoals(generateStage({ ...l, unlocked: true }, 'normal'));
+setLayoutVariant(null);
+const ps = st.collectibles.filter((c: any) => isPetal(c, st)).map((c: any) => Math.round(c.x)).sort((a: number, b: number) => a - b);
+console.log('petals x >= 42000:', ps.filter((x: number) => x >= 42000).join(' '));
+console.log('exit totem x', st.exitTotemX, 'gaps (first = longest?):', JSON.stringify(petalGaps(st, st.collectibles.filter((c: any) => isPetal(c, st))).slice(0, 3)));

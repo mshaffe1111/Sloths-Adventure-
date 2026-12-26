@@ -1,0 +1,28 @@
+{"stage":"4-7","bot":"kid","setting":"easy","orient":"sideways","wall":181,"end":"shrine","g":166.8,"x":49406,"exitX":49390,"lost":[],"hits":0,"rescues":1,"rescueWhy":[{"t":155.8,"x":47651,"y":5343,"stuck":"{\"x\":46874,\"y\":5353,\"t\":155.8,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0}],"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[29,29],"endText":"×3","gaps":{"n":10198,"median":17,"p95":17,"max":517,"over50":16}}
+  GAP>50 {"ms":517,"x":203,"g":0.8,"moss":false}
+  GAP>50 {"ms":67,"x":1542,"g":4.9,"moss":true}
+  GAP>50 {"ms":117,"x":17090,"g":48.3,"moss":false}
+  GAP>50 {"ms":83,"x":17090,"g":48.3,"moss":false}
+  GAP>50 {"ms":67,"x":17090,"g":48.3,"moss":false}
+  GAP>50 {"ms":83,"x":17090,"g":48.3,"moss":false}
+  GAP>50 {"ms":100,"x":20970,"g":59.7,"moss":true}
+  GAP>50 {"ms":83,"x":21468,"g":60.8,"moss":false}
+  GAP>50 {"ms":100,"x":21685,"g":61.3,"moss":false}
+  GAP>50 {"ms":67,"x":25432,"g":72.5,"moss":false}
+  GAP>50 {"ms":67,"x":26170,"g":74.6,"moss":true}
+  GAP>50 {"ms":83,"x":31576,"g":93.5,"moss":false}
+  GAP>50 {"ms":83,"x":32888,"g":97.3,"moss":true}
+  GAP>50 {"ms":83,"x":41817,"g":133.4,"moss":true}
+  GAP>50 {"ms":83,"x":45526,"g":150.2,"moss":false}
+  GAP>50 {"ms":83,"x":48050,"g":155.8,"moss":false}
+  SAID 3s x798: DotFlick up to hop up or over.Skip tips
+  SAID 6.5s x2138: DotOn wet moss you slide. You can still jump!Tap here when you've read it. I'll wait!
+  SAID 25s x9286: DotFlick up into the trunk to grab it.
+  SAID 33.1s x12131: DotA flag! Fall, and you start again here.
+  SAID 35.7s x13071: DotJump at the edge for the high road!
+  SAID 57.3s x20091: DotA shadow means a rock. Jump it!
+  SAID 70.2s x24814: Dot turns her bare patch away so it won't show. It shows.
+  SAID 72.8s x25514: DotWarm air off the falls! Open your leaf and ride it up.
+  SAID 73.8s x25813: Dot+1Warm air off the falls! Open your leaf and ride it up.
+  SAID 89.2s x31576: Dot turns her bare patch away so it won't show. It shows.
+  SAID 163.2s x48726: DotReach the shrine to finish the stage.

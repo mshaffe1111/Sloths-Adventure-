@@ -1,0 +1,16 @@
+{"stage":"4-7","bot":"adult","setting":"normal","orient":"upright","wall":174,"end":"shrine","g":160.4,"x":49358,"exitX":49390,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[27,27],"endText":"×3","gaps":{"n":9898,"median":17,"p95":17,"max":367,"over50":7},"heapMB":{"start":26.2,"shrine":31.6}}
+  GAP>50 {"ms":367,"x":203,"g":0.8,"moss":false}
+  GAP>50 {"ms":83,"x":17090,"g":42.7,"moss":false}
+  GAP>50 {"ms":67,"x":17090,"g":42.7,"moss":false}
+  GAP>50 {"ms":67,"x":17090,"g":42.7,"moss":false}
+  GAP>50 {"ms":83,"x":17090,"g":42.7,"moss":false}
+  GAP>50 {"ms":67,"x":21281,"g":54.1,"moss":true}
+  GAP>50 {"ms":83,"x":21885,"g":55.3,"moss":false}
+  SAID 6.6s x2227: DotOn wet moss you slide. You can still jump!Tap here when you've read it. I'll wait!
+  SAID 30.6s x13062: DotJump at the edge for the high road!Skip tips
+  SAID 51.6s x20235: DotA shadow means a rock. Jump it!
+  SAID 56.1s x22257: Dot+1A shadow means a rock. Jump it!
+  SAID 57.6s x22722: DotWarm air off the falls! Open your leaf and ride it up.
+  SAID 62.7s x24794: Dot+1Warm air off the falls! Open your leaf and ride it up.
+  SAID 64.7s x25355: DotWarm air off the falls! Open your leaf and ride it up.
+EXIT 0

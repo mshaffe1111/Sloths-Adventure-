@@ -1,0 +1,3 @@
+shot /tmp/claude-0/s/161010691541/scratchpad/stills-base/4-7-normal-lipE-catch-upright.jpg {"x":42815,"y":10165,"grounded":false}
+shot /tmp/claude-0/s/161010691541/scratchpad/stills-base/4-7-normal-lipE-catch-sideways.jpg {"x":42815,"y":10165,"grounded":false}
+EXIT 0

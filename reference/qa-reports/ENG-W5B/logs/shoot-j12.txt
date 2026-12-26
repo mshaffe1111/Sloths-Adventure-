@@ -1,0 +1,28 @@
+w5bshoot trolley at 9a3584f8a
+upright normal 5-83
+shot 1-trolley-rolling-upright.png {"x":1140,"y":900,"g":true} {"x":1391,"phase":"roll","seat":0,"him":"free"}
+shot 2-trolley-stopped-seat-out-upright.png {"x":1140,"y":900,"g":true} {"x":1279,"phase":"wait","seat":-1,"him":"free"}
+shot 3-him-sat-in-its-seat-upright.png {"x":1246,"y":900,"g":true} {"x":1279,"phase":"wait","seat":-1,"him":"held"}
+shot 4-him-on-its-top-upright.png {"x":1351,"y":828,"g":true} {"x":1303,"phase":"roll","seat":0,"him":"free"}
+shot 5-trolley-home-behind-the-ferns-upright.png {"x":1484,"y":900,"g":true} {"x":1704,"phase":"home","seat":0,"him":"free"}
+sideways normal 5-83
+shot 1-trolley-rolling-sideways.png {"x":1140,"y":900,"g":true} {"x":1396,"phase":"roll","seat":0,"him":"free"}
+shot 2-trolley-stopped-seat-out-sideways.png {"x":1140,"y":900,"g":true} {"x":1279,"phase":"wait","seat":-1,"him":"free"}
+shot 3-him-sat-in-its-seat-sideways.png {"x":1246,"y":900,"g":true} {"x":1279,"phase":"wait","seat":-1,"him":"held"}
+shot 4-him-on-its-top-sideways.png {"x":1351,"y":828,"g":true} {"x":1303,"phase":"roll","seat":0,"him":"free"}
+shot 5-trolley-home-behind-the-ferns-sideways.png {"x":1484,"y":900,"g":true} {"x":1704,"phase":"home","seat":0,"him":"free"}
+shots 10
+no page errors
+EXIT 0
+w5bshoot glide at 9a3584f8a
+upright normal 5-84
+shot 1-glide-in-first-upright.png {"x":72,"y":613,"g":false} {"arriving":true,"t":0.27,"cam":[0,87]}
+shot 2-glide-in-middle-upright.png {"x":192,"y":738,"g":false} {"arriving":true,"t":1.27,"cam":[0,-44]}
+shot 3-glide-in-landed-upright.png {"x":348,"y":900,"g":true} {"arriving":false,"t":2.8,"cam":[197,166]}
+sideways normal 5-84
+shot 1-glide-in-first-sideways.png {"x":76,"y":617,"g":false} {"arriving":true,"t":0.3,"cam":[0,296]}
+shot 2-glide-in-middle-sideways.png {"x":192,"y":738,"g":false} {"arriving":true,"t":1.27,"cam":[0,363]}
+shot 3-glide-in-landed-sideways.png {"x":348,"y":900,"g":true} {"arriving":false,"t":2.8,"cam":[0,558]}
+shots 6
+no page errors
+EXIT 0

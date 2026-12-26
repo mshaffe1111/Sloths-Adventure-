@@ -1,0 +1,23 @@
+# 4-3-kid-easy-sideways-fresh-head on 946b28278 clean 7:37 PM
+{"stage":"4-3","bot":"kid","setting":"easy","orient":"sideways","wall":140,"end":"shrine","g":126.7,"x":20667,"exitX":20700,"lost":[],"hits":0,"rescues":0,"taps":8,"cardTaps":8,"pageErrors":0,"consoleErrors":0,"err":"","plats":[37,37],"endText":"STAGE CLEARED! Stage 4-3 · Not in a Hurry Easy NEW MEDALS Not a scratch! TIME 2:06 SCORE 5,250 BEST New! PETALS 30/33 FOES 0 HITS 0 Meeca's trail: Stopped at Ev"}
+  SAID 3s x696: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 3.5s x835: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 4.5s x1063: Dot+2A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 8.1s x1265: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 9.6s x1689: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 10.6s x1965: DotA flag! Fall, and you start again here.Skip tips
+  SAID 11.1s x2112: DotWhen the chimes ring, a gust is coming. Hold tight!
+  SAID 11.6s x2251: Dot+2When the chimes ring, a gust is coming. Hold tight!
+  SAID 12.6s x2529: Dot+1When the chimes ring, a gust is coming. Hold tight!
+  SAID 18.7s x3847: DotFlick up to hop up or over.
+  SAID 24.8s x4756: DotSlide your thumb down to climb down.
+  SAID 48.6s x7515: DotThick mist! Maybe it settles for sloths who wait.
+  SAID 65.9s x10928: DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.
+
+Grandma said it only opens for people who aren't in a 
+  SAID 88.7s x14519: DotShaky branches drop. Don't stop on them!
+  SAID 99.8s x15712: DotDon't look at my tail. Molting season. A real season.
+  SAID 121.6s x20154: DotReach the shrine to finish the stage.
+  SAID 123.7s x20640: DotA Heartbloom! And it's sitting right on the shrine door.
+  SAID 124.2s x20640: Dot+1A Heartbloom! And it's sitting right on the shrine door.
+EXIT 0

@@ -1,0 +1,15 @@
+WHAT 5-7 COSTS: 120 plays, seeds 1-40, castBots' bots in the real engine, on the phone's touch layer
+
+== NORMAL ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 35, 143.6 s): 1, 3 s in all, 2% of the level
+   x 2195 -> 2526 (y 1850 -> 1523): 752 px, 3.4 s; from jump over a drop to jump over a drop; in 33 of 40 plays
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       0 (0-4)  target 5: TOO EASY, of 25 in all 20 a storey climbed again; got there 40/40, put past a spot in 3; where: x 2224-2554 60% (a storey lost, climbed again (jumped) 15); x 1498-1554 32% (a storey lost, climbed again (jumped) 5, PUT PAST: the bot could not do it 3); x 20-20 8% (soft fall, set back 2)
+   child     0 (0-3), of 13 in all 2 a storey climbed again; got there 40/40, put past a spot in 0; where: x 3414-3464 69% (soft fall, set back 9); x 20-20 15% (soft fall, set back 2); x 2234-2234 8% (a storey lost, climbed again (jumped) 1)
+   adult     0 (0-1)  target 2: TOO EASY, of 11 in all 10 a storey climbed again; got there 40/40, put past a spot in 1; where: x 2222-2252 91% (a storey lost, climbed again (jumped) 10); x 1573-1573 9% (PUT PAST: the bot could not do it 1)
+3. THE CRUX (kid and adult): x 2222-2554, 25 tries in 80 plays (a storey lost, climbed again (jumped) 25); 81% through the level; 2.1 s after the flag or the put-back
+5. LONGEST AT ONE PLACE without getting on (seconds, and goes at it)
+   kid    median worst 11.2 s; the worst 17.2 s at x 2335, y 1520, 2 goes (seed 17, from 153.1 s); named, not counted: he waits for the first web's tune, 9.7 s at x 856
+   child  median worst 10.1 s; the worst 29.3 s at x 2173, y 3920, 4 goes (seed 33, from 82.1 s); named, not counted: he waits for the first web's tune, 11.8 s at x 855
+   adult  median worst 6.3 s; the worst 15.9 s at x 2097, y 3128, 4 goes (seed 33, from 74.4 s); over the bar in 1 of 40 plays; named, not counted: he waits for the first web's tune, 9.7 s at x 854
+4. THE LEAD'S BARS: PASS the slow child at most 8 tries, put past a spot in at most 1 play of 12; PASS the crux at 60% or later; PASS the kid never over 25 s at one place; RED the grown-up never over 15 s at one place

@@ -1,0 +1,5 @@
+{"stage":"4-6","bot":"adult","setting":"normal","orient":"upright","wall":7,"end":"PB_STOP","g":5.1,"x":1286,"exitX":20100,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[30,30],"endText":"×3 Dot A flag! Fall, and you start again here. Tap here when you've read it. I'll wait!","gaps":{"n":239,"median":17,"p95":17,"max":67,"over50":1}}
+BOTSTART {"importMs":28,"ctorMs":0,"at":8188,"preMs":184,"preAt":3672} LARGEST [10259,67,3.13,752,1] FIRST5S_OVER50 [[10259,67,3.13,752,1]]
+  GAP>50 {"ms":67,"x":752,"g":3.1,"moss":false}
+  SAID 4s x1001: DotA flag! Fall, and you start again here.Tap here when you've read it. I'll wait!
+EXIT 0

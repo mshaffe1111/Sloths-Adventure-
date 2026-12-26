@@ -1,0 +1,84 @@
+NUMBERS: 48 scenarios, 351 numbers equal, 33 differ
+  1-1 land shrunkOver2_5x: base 9.13 head 9.75
+  1-2 land shrunkOver2_5x: base 11.75 head 13.0
+  1-4 land drawImageCalls: base 306.22 head 305.63
+  1-4 port drawImageCalls: base 152.88 head 151.11
+  1-5 land shrunkOver2_5x: base 10.63 head 11.56
+  1-6 port drawImageCalls: base 47.86 head 47.78
+  1-8 land shrunkOver2_5x: base 2.88 head 2.0
+  1-9 land shrunkOver2_5x: base 7.38 head 7.0
+  2-1 land shrunkOver2_5x: base 9.88 head 9.5
+  2-1 port drawImageCalls: base 64.0 head 63.75
+  2-1 port fillStrokeCalls: base 66.44 head 66.0
+  2-2 land shrunkOver2_5x: base 11.13 head 11.75
+  2-3 land shrunkOver2_5x: base 9.5 head 9.75
+  2-4 land drawImageCalls: base 127.5 head 127.56
+  2-4 land drawImageScreens: base 5.32 head 5.33
+  2-4 land fillStrokeCalls: base 121.13 head 121.11
+  2-4 land gradients: base 0.13 head 0.11
+  2-4 land shrunkOver2_5x: base 9.0 head 9.78
+  2-4 port fillStrokeCalls: base 63.25 head 63.0
+  2-5 land shrunkOver2_5x: base 9.75 head 9.5
+  2-7 land shrunkOver2_5x: base 11.56 head 11.67
+  2-7 port drawImageCalls: base 81.13 head 84.25
+  2-9 land shrunkOver2_5x: base 11.0 head 13.5
+  3-1 land drawImageCalls: base 160.75 head 160.11
+  3-1 port drawImageCalls: base 137.75 head 137.5
+  3-1-sky land drawImageCalls: base 230.38 head 229.88
+  3-1-sky port drawImageCalls: base 210.63 head 208.38
+  3-1-sky port drawImageScreens: base 6.9 head 6.91
+  3-3 port drawImageCalls: base 106.38 head 104.75
+  3-3 port drawImageScreens: base 5.77 head 5.76
+  3-3 port fillStrokeCalls: base 580.25 head 580.33
+  8-4 land shrunkOver2_5x: base 6.89 head 7.0
+  8-4 port drawImageCalls: base 190.75 head 191.63
+STILLS (pixels differing of all, the box they fall in):
+  land-1-1-land.png: 19092 of 352000 differ, max 198, box (64, 0, 880, 400)
+  land-1-2-land.png: 11713 of 352000 differ, max 218, box (0, 0, 831, 297)
+  land-1-3-land.png: 158720 of 352000 differ, max 156, box (0, 0, 880, 400)
+  land-1-4-land.png: 67261 of 352000 differ, max 182, box (0, 0, 880, 400)
+  land-1-5-land.png: 132701 of 352000 differ, max 193, box (0, 0, 880, 400)
+  land-1-6-land.png: 135701 of 352000 differ, max 174, box (0, 0, 880, 400)
+  land-1-7-land.png: 2257 of 352000 differ, max 221, box (392, 0, 820, 202)
+  land-1-8-land.png: 188296 of 352000 differ, max 212, box (0, 0, 880, 400)
+  land-1-9-land.png: 90165 of 352000 differ, max 190, box (0, 0, 880, 400)
+  land-2-1-land.png: 13301 of 352000 differ, max 224, box (88, 0, 842, 391)
+  land-2-2-land.png: 39801 of 352000 differ, max 229, box (0, 0, 880, 400)
+  land-2-3-land.png: 135814 of 352000 differ, max 223, box (0, 0, 880, 400)
+  land-2-4-land.png: 45288 of 352000 differ, max 237, box (0, 0, 880, 400)
+  land-2-5-land.png: 123281 of 352000 differ, max 222, box (0, 0, 880, 400)
+  land-2-6-land.png: 37306 of 352000 differ, max 180, box (0, 0, 880, 400)
+  land-2-7-land.png: 39674 of 352000 differ, max 163, box (0, 0, 880, 400)
+  land-2-9-land.png: 133290 of 352000 differ, max 212, box (0, 0, 880, 400)
+  land-3-1-land.png: 70890 of 352000 differ, max 214, box (88, 0, 880, 400)
+  land-3-1-sky-land.png: 215263 of 352000 differ, max 138, box (0, 0, 880, 400)
+  land-3-3-land.png: 20008 of 352000 differ, max 203, box (0, 0, 880, 400)
+  land-4-1-land.png: 21358 of 352000 differ, max 229, box (44, 0, 851, 261)
+  land-7-3-land.png: 234595 of 352000 differ, max 227, box (0, 0, 880, 400)
+  land-8-4-land.png: 6386 of 352000 differ, max 150, box (41, 0, 851, 345)
+  land-ctest-mix14-land.png: identical
+  port-1-1-port.png: 218961 of 352000 differ, max 50, box (0, 0, 400, 880)
+  port-1-2-port.png: 306503 of 352000 differ, max 130, box (0, 0, 400, 880)
+  port-1-3-port.png: 8103 of 352000 differ, max 149, box (8, 144, 375, 586)
+  port-1-4-port.png: 311323 of 352000 differ, max 125, box (0, 0, 400, 880)
+  port-1-5-port.png: 280728 of 352000 differ, max 101, box (0, 0, 400, 880)
+  port-1-6-port.png: 233244 of 352000 differ, max 156, box (0, 0, 400, 880)
+  port-1-7-port.png: 316731 of 352000 differ, max 159, box (0, 0, 400, 880)
+  port-1-8-port.png: 304240 of 352000 differ, max 171, box (0, 0, 400, 880)
+  port-1-9-port.png: 270510 of 352000 differ, max 131, box (0, 0, 400, 880)
+  port-2-1-port.png: 29162 of 352000 differ, max 166, box (0, 0, 400, 826)
+  port-2-2-port.png: 6724 of 352000 differ, max 184, box (0, 2, 400, 825)
+  port-2-3-port.png: 295952 of 352000 differ, max 10, box (0, 0, 400, 880)
+  port-2-4-port.png: 303643 of 352000 differ, max 180, box (0, 0, 400, 880)
+  port-2-5-port.png: 284835 of 352000 differ, max 177, box (0, 0, 400, 880)
+  port-2-6-port.png: 317477 of 352000 differ, max 197, box (0, 0, 400, 880)
+  port-2-7-port.png: 4449 of 352000 differ, max 184, box (59, 200, 400, 846)
+  port-2-9-port.png: 11767 of 352000 differ, max 174, box (16, 44, 400, 846)
+  port-3-1-port.png: 112623 of 352000 differ, max 143, box (0, 0, 400, 880)
+  port-3-1-sky-port.png: 74656 of 352000 differ, max 87, box (0, 0, 400, 880)
+  port-3-3-port.png: 316879 of 352000 differ, max 123, box (0, 0, 400, 880)
+  port-4-1-port.png: 311884 of 352000 differ, max 106, box (0, 0, 400, 880)
+  port-7-3-port.png: 40441 of 352000 differ, max 243, box (0, 0, 400, 834)
+  port-8-4-port.png: 88440 of 352000 differ, max 158, box (0, 0, 400, 871)
+  port-ctest-mix14-port.png: 221 of 352000 differ, max 135, box (167, 497, 280, 508)
+STILLS identical: 1 of 48

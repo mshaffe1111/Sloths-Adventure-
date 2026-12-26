@@ -1,0 +1,215 @@
+TAP version 13
+# \# normal: engine said it at [2.1] s after he hung still; on the card at [2.1] s
+# \# easy: engine said it at [2.1] s after he hung still; on the card at [2.1] s
+# Subtest: normal: hanging still where Matt stood, Dot says where after 2 s (on the card within 3 s, the page's queue), and only once
+ok 1 - normal: hanging still where Matt stood, Dot says where after 2 s (on the card within 3 s, the page's queue), and only once
+  ---
+  duration_ms: 91.119099
+  type: 'test'
+  ...
+# Subtest: normal: in the slit's place it is never said; the tear opens and the far knot is picked
+ok 2 - normal: in the slit's place it is never said; the tear opens and the far knot is picked
+  ---
+  duration_ms: 24.324984
+  type: 'test'
+  ...
+# Subtest: normal: while he is on the slit's net and it is shut, Dot is out at the tear (on the floor she is not); hanging still, the view frames the tear
+ok 3 - normal: while he is on the slit's net and it is shut, Dot is out at the tear (on the floor she is not); hanging still, the view frames the tear
+  ---
+  duration_ms: 9.305921
+  type: 'test'
+  ...
+# Subtest: normal: climbing about on the net (never still 2 s) says nothing
+ok 4 - normal: climbing about on the net (never still 2 s) says nothing
+  ---
+  duration_ms: 16.996165
+  type: 'test'
+  ...
+# Subtest: easy: hanging still where Matt stood, Dot says where after 2 s (on the card within 3 s, the page's queue), and only once
+ok 5 - easy: hanging still where Matt stood, Dot says where after 2 s (on the card within 3 s, the page's queue), and only once
+  ---
+  duration_ms: 50.12832
+  type: 'test'
+  ...
+# Subtest: easy: in the slit's place it is never said; the tear opens and the far knot is picked
+ok 6 - easy: in the slit's place it is never said; the tear opens and the far knot is picked
+  ---
+  duration_ms: 26.244215
+  type: 'test'
+  ...
+# Subtest: easy: while he is on the slit's net and it is shut, Dot is out at the tear (on the floor she is not); hanging still, the view frames the tear
+ok 7 - easy: while he is on the slit's net and it is shut, Dot is out at the tear (on the floor she is not); hanging still, the view frames the tear
+  ---
+  duration_ms: 9.810782
+  type: 'test'
+  ...
+# Subtest: easy: climbing about on the net (never still 2 s) says nothing
+ok 8 - easy: climbing about on the net (never still 2 s) says nothing
+  ---
+  duration_ms: 11.957969
+  type: 'test'
+  ...
+# Subtest: the line as the page builds it: Dot's, on Tips and on Help (and with the story switch on, Quiet)
+ok 9 - the line as the page builds it: Dot's, on Tips and on Help (and with the story switch on, Quiet)
+  ---
+  duration_ms: 1.20714
+  type: 'test'
+  ...
+# Subtest: normal: the "Not there!" card comes down the moment the far knot is free (W4Host.unsay; the lead's ruling 12-20)
+ok 10 - normal: the "Not there!" card comes down the moment the far knot is free (W4Host.unsay; the lead's ruling 12-20)
+  ---
+  duration_ms: 25.266011
+  type: 'test'
+  ...
+# Subtest: easy: the "Not there!" card comes down the moment the far knot is free (W4Host.unsay; the lead's ruling 12-20)
+ok 11 - easy: the "Not there!" card comes down the moment the far knot is free (W4Host.unsay; the lead's ruling 12-20)
+  ---
+  duration_ms: 14.03182
+  type: 'test'
+  ...
+# Subtest: the words are the lead's, in one row of dotLinesData.ts
+ok 12 - the words are the lead's, in one row of dotLinesData.ts
+  ---
+  duration_ms: 1.167216
+  type: 'test'
+  ...
+# Subtest: a shut slit's hold place shows the knot spot's glowing mark; once she is through it fades as a freed knot's does
+ok 13 - a shut slit's hold place shows the knot spot's glowing mark; once she is through it fades as a freed knot's does
+  ---
+  duration_ms: 0.948646
+  type: 'test'
+  ...
+# Subtest: a knot's spot is drawn as before (the mark now one function both use)
+ok 14 - a knot's spot is drawn as before (the mark now one function both use)
+  ---
+  duration_ms: 0.672091
+  type: 'test'
+  ...
+# Subtest: Dot waits at the tear's near edge, at its middle's height, facing him, while he is on its net; glides to its middle as he holds it
+ok 15 - Dot waits at the tear's near edge, at its middle's height, facing him, while he is on its net; glides to its middle as he holds it
+  ---
+  duration_ms: 0.48153
+  type: 'test'
+  ...
+# Subtest: the cue: said after 2 s still in the wrong place, not before, and only once (never again, however long, however often he stops)
+ok 16 - the cue: said after 2 s still in the wrong place, not before, and only once (never again, however long, however often he stops)
+  ---
+  duration_ms: 1.037352
+  type: 'test'
+  ...
+# \# row 1, a knot on a net (4-51), normal: engine said it at [2.1] s; on the card at [2.1] s; Dot out at 2.1 s
+# \# row 1, a knot on a net (4-51), easy: engine said it at [2.1] s; on the card at [2.1] s; Dot out at 2.1 s
+# \# row 1, a timed knot on a net (4-53), normal: engine said it at [2.1] s; on the card at [2.1] s; Dot out at 2.1 s
+# \# row 1, a timed knot on a net (4-53), easy: engine said it at [2.1] s; on the card at [2.1] s; Dot out at 2.1 s
+# Subtest: row 1, a knot on a net (4-51), normal: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+ok 17 - row 1, a knot on a net (4-51), normal: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+  ---
+  duration_ms: 75.6227
+  type: 'test'
+  ...
+# Subtest: row 1, a knot on a net (4-51), normal: in the place it is never said, and the piece works
+ok 18 - row 1, a knot on a net (4-51), normal: in the place it is never said, and the piece works
+  ---
+  duration_ms: 13.675037
+  type: 'test'
+  ...
+# Subtest: row 1, a knot on a net (4-51), normal: the card comes down the moment the piece is done
+ok 19 - row 1, a knot on a net (4-51), normal: the card comes down the moment the piece is done
+  ---
+  duration_ms: 33.522796
+  type: 'test'
+  ...
+# Subtest: row 1, a knot on a net (4-51), easy: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+ok 20 - row 1, a knot on a net (4-51), easy: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+  ---
+  duration_ms: 26.91146
+  type: 'test'
+  ...
+# Subtest: row 1, a knot on a net (4-51), easy: in the place it is never said, and the piece works
+ok 21 - row 1, a knot on a net (4-51), easy: in the place it is never said, and the piece works
+  ---
+  duration_ms: 7.148675
+  type: 'test'
+  ...
+# Subtest: row 1, a knot on a net (4-51), easy: the card comes down the moment the piece is done
+ok 22 - row 1, a knot on a net (4-51), easy: the card comes down the moment the piece is done
+  ---
+  duration_ms: 16.282068
+  type: 'test'
+  ...
+# Subtest: row 1, a timed knot on a net (4-53), normal: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+ok 23 - row 1, a timed knot on a net (4-53), normal: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+  ---
+  duration_ms: 38.688209
+  type: 'test'
+  ...
+# Subtest: row 1, a timed knot on a net (4-53), normal: in the place it is never said, and the piece works
+ok 24 - row 1, a timed knot on a net (4-53), normal: in the place it is never said, and the piece works
+  ---
+  duration_ms: 13.249939
+  type: 'test'
+  ...
+# Subtest: row 1, a timed knot on a net (4-53), normal: the card comes down the moment the piece is done
+ok 25 - row 1, a timed knot on a net (4-53), normal: the card comes down the moment the piece is done
+  ---
+  duration_ms: 29.339616
+  type: 'test'
+  ...
+# Subtest: row 1, a timed knot on a net (4-53), easy: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+ok 26 - row 1, a timed knot on a net (4-53), easy: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+  ---
+  duration_ms: 38.295373
+  type: 'test'
+  ...
+# Subtest: row 1, a timed knot on a net (4-53), easy: in the place it is never said, and the piece works
+ok 27 - row 1, a timed knot on a net (4-53), easy: in the place it is never said, and the piece works
+  ---
+  duration_ms: 7.590258
+  type: 'test'
+  ...
+# Subtest: row 1, a timed knot on a net (4-53), easy: the card comes down the moment the piece is done
+ok 28 - row 1, a timed knot on a net (4-53), easy: the card comes down the moment the piece is done
+  ---
+  duration_ms: 21.234966
+  type: 'test'
+  ...
+# Subtest: the lines as the page builds them: Dot's, on Tips and on Help
+ok 29 - the lines as the page builds them: Dot's, on Tips and on Help
+  ---
+  duration_ms: 0.777358
+  type: 'test'
+  ...
+# Subtest: the words are the lead's, one row each in dotLinesData.ts
+ok 30 - the words are the lead's, one row each in dotLinesData.ts
+  ---
+  duration_ms: 0.954806
+  type: 'test'
+  ...
+# Subtest: which wait a knot is in: a net knot while tied; never a far knot (the tear has its own cue)
+ok 31 - which wait a knot is in: a net knot while tied; never a far knot (the tear has its own cue)
+  ---
+  duration_ms: 0.195959
+  type: 'test'
+  ...
+# Subtest: row 1: a net knot's spot shows its glowing mark (as before), and Dot waits at it for him, where she hovers as he asks
+ok 32 - row 1: a net knot's spot shows its glowing mark (as before), and Dot waits at it for him, where she hovers as he asks
+  ---
+  duration_ms: 1.808033
+  type: 'test'
+  ...
+# Subtest: the cue: out and said after 2 s still off the place, not before; said once a stage; out only while he is near
+ok 33 - the cue: out and said after 2 s still off the place, not before; said once a stage; out only while he is near
+  ---
+  duration_ms: 0.715324
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 33
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5466.868637
+EXIT 0

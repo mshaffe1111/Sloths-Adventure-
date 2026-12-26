@@ -1,0 +1,20 @@
+{"stage":"4-9","bot":"adult","setting":"normal","orient":"upright","wall":128,"end":"","g":123.7,"x":22624,"exitX":36040,"lost":[],"hits":0,"rescues":0,"taps":6,"cardTaps":6,"pageErrors":0,"consoleErrors":0,"err":"","plats":[88,88],"endText":"×3"}
+  SAID 2.97s x987: DotWalk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 5.47s x1678: Dot+1Walk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 8.27s x2160: Dot+2Walk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 8.77s x2299: Dot+1Walk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 9.4s x2435: DotA fern! Stand still beside it, and it grows.Skip tips
+  SAID 11.43s x2435: Dot+1A fern! Stand still beside it, and it grows.Skip tips
+  SAID 16.93s x2435: DotFlick up to hop up or over.
+  SAID 17.8s x2435: Dot+1Flick up to hop up or over.
+  SAID 20.6s x2950: DotFlick up to hop up or over.
+  SAID 23.4s x3724: DotSlide your thumb down to climb down.
+  SAID 39.87s x6353: DotFlick up into the trunk to grab it.
+  SAID 43.17s x6971: DotSlide your thumb up to climb.
+  SAID 48.5s x8060: DotCracked ledges fall. Keep moving!
+  SAID 67.37s x12304: DotA door! Slide your thumb up to go through.
+  SAID 72.7s x13690: Dot+1A door! Slide your thumb up to go through.
+  SAID 75.87s x14275: DotFlick up by the post to grab on.
+  SAID 99.03s x17502: DotSlide your thumb to creep along.
+  SAID 123.7s x22624: STOP_X
+EXIT 0

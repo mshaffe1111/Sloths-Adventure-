@@ -1,0 +1,32 @@
+castBots 4-9, seeds 1-3; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 0/3; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/3; first trap sprung 0/3; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x3  (seeds 1,2)
+        fail 1: shrine rescued x4  (seeds 3)
+        rescued at: x 26991 (a 270 px wall ahead, in a dip 270 px deep, an open drop ahea) 3; x 28491 (a 270 px wall ahead, in a dip 270 px deep, an open drop ahea) 2; x 10740 (in a dip 270 px deep, the way on is 270 px up) 1; x 10430 (the way on is 270 px up) 1; x 30059 (the way on is 270 px up) 1; x 9551 (in a dip 270 px deep, the way on is 270 px up) 1; x 10661 (the way on is 270 px up) 1
+kid    easy   PASS 0/3; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/3; first trap sprung 0/3; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x2  (seeds 2,3)
+        fail 1: shrine rescued x3  (seeds 1)
+        rescued at: x 28491 (a 270 px wall ahead, in a dip 270 px deep, an open drop ahea) 3; x 10772 (in a dip 270 px deep, the way on is 270 px up) 1; x 26991 (a 270 px wall ahead, in a dip 270 px deep, an open drop ahea) 1; x 29737 (the way on is 270 px up) 1; x 29126 (the way on is 270 px up) 1
+adult  normal PASS 0/3; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/3; first trap sprung 0/3; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x3  (seeds 1,2)
+        fail 1: shrine rescued x1  (seeds 3)
+        rescued at: x 26991 (a 270 px wall ahead, in a dip 270 px deep, an open drop ahea) 2; x 28491 (a 270 px wall ahead, in a dip 270 px deep, an open drop ahea) 2; x 29090 (the way on is 270 px up) 2; x 28491 (the way on is 270 px up) 1
+adult  easy   PASS 0/3; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/3; first trap sprung 0/3; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x2  (seeds 1)
+        fail 1: shrine rescued x3  (seeds 2)
+        fail 1: shrine rescued x6  (seeds 3)
+        rescued at: x 28491 (a 270 px wall ahead, in a dip 270 px deep, an open drop ahea) 3; x 26991 (a 270 px wall ahead, in a dip 270 px deep, an open drop ahea) 2; x 29050 (the way on is 270 px up) 1; x 9726 (fell back down from here 3 times) 1; x 10258 (fell back down from here 3 times) 1; x 10284 (fell back down from here 3 times) 1; x 10263 (fell back down from here 3 times) 1; x 26991 (the way on is 270 px up) 1
+child  normal PASS 1/3; under the floor 0; time median 418.9 s (min 418.9); hits 0 lives 0 (none); cleared none; told of traps 0/3; first trap sprung 0/3; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x3  (seeds 2,3)
+        rescued at: x 6091 (the way on is 270 px up) 1; x 18313 (the way on is 270 px up) 1; x 30107 (the way on is 270 px up) 1; x 9551 (in a dip 270 px deep, the way on is 270 px up) 1; x 28491 (a 270 px wall ahead, in a dip 270 px deep, an open drop ahea) 1; x 29872 (in a dip 270 px deep, the way on is 270 px up) 1
+child  easy   PASS 2/3; under the floor 0; time median 285.5 s (min 280.6); hits 0 lives 0 (none); cleared none; told of traps 0/3; first trap sprung 0/3; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 1)
+        rescued at: x 6421 (the way on is 270 px up) 1
+middle normal PASS 2/3; under the floor 0; time median 288.7 s (min 218.3); hits 0 lives 0 (none); cleared none; told of traps 0/3; first trap sprung 0/3; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x2  (seeds 3)
+        rescued at: x 6010 (the way on is 270 px up) 1; x 30368 (the way on is 270 px up) 1
+middle easy   PASS 3/3; under the floor 0; time median 257.3 s (min 245.1); hits 0 lives 0 (none); cleared none; told of traps 0/3; first trap sprung 0/3; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 1/3; under the floor 0; time median 214.9 s (min 214.9); hits 0 lives 0 (none); cleared none; told of traps 0/3; first trap sprung 0/3; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 2)
+        fail 1: shrine rescued x3  (seeds 3)
+        rescued at: x 30105 (in a dip 270 px deep, the way on is 270 px up) 1; x 6421 (the way on is 270 px up) 1; x 29270 (fell back down from here 8 times) 1; x 30440 (fell back down from here 8 times) 1

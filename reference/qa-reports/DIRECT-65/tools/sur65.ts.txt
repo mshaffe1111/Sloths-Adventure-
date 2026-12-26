@@ -1,0 +1,8 @@
+import '../../src/game/headlessDom.ts';
+import { castRun } from './castBots.ts';
+import { LEVEL_65 } from '../../src/game/direct/level65.ts';
+import { RealPlay } from '../../src/game/realPlay.ts';
+(LEVEL_65.layouts[0].normal as any).spawn = { x: 11830, floor: 1510 };
+const fr = RealPlay.prototype.frame; let n = 0; class H extends Error {}
+RealPlay.prototype.frame = function (pad: any) { fr.call(this, pad); n++; const p = this.p; if (p.x > 12370 && n % 3 === 0) console.log(n, Math.round(p.x), Math.round(1600 - p.y), Math.round(p.vx), Math.round(p.vy), p.grounded ? 'g' : 'a', JSON.stringify(pad)); if (p.x > 12560 || n > 900) throw new H(); };
+try { castRun('adult', 'normal', '6-5', 1, 'touch'); } catch (e) { if (!(e instanceof H)) throw e; }

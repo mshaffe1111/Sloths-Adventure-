@@ -1,0 +1,65 @@
+ENG-W5B drawcheck on the toys 5-83..5-89 (DRAWCHECK_SCENARIOS), at db9332a54 (final head), clean worktree
+draw check: 5-83, 5-84, 5-85, 5-86, 5-87, 5-88, 5-89 at q0, upright and sideways, 4 spots each
+[port 01:50:17] 5-83 port 81s 4 spots, 31 counted frames, 74 sites 
+[land 01:50:19] 5-83 land 81s 4 spots, 32 counted frames, 83 sites 
+[land 01:51:42] 5-84 land 83s 4 spots, 32 counted frames, 90 sites 
+[port 01:51:50] 5-84 port 94s 4 spots, 32 counted frames, 64 sites 
+[land 01:53:15] 5-85 land 93s 4 spots, 33 counted frames, 81 sites 
+[port 01:53:31] 5-85 port 101s 4 spots, 32 counted frames, 71 sites 
+[land 01:54:50] 5-86 land 95s 4 spots, 32 counted frames, 72 sites 
+[port 01:55:11] 5-86 port 101s 4 spots, 32 counted frames, 70 sites 
+[land 01:56:30] 5-87 land 100s 4 spots, 32 counted frames, 94 sites 
+[port 01:56:53] 5-87 port 102s 4 spots, 32 counted frames, 83 sites 
+[land 01:58:13] 5-88 land 103s 4 spots, 33 counted frames, 93 sites 
+[port 01:58:34] 5-88 port 101s 4 spots, 33 counted frames, 81 sites 
+[land 01:59:56] 5-89 land 103s 4 spots, 32 counted frames, 93 sites 
+[port 02:00:08] 5-89 port 94s 4 spots, 34 counted frames, 72 sites 
+
+✓ 5-83 port
+✓ 5-84 port
+✓ 5-85 port
+✓ 5-86 port
+✓ 5-87 port
+✓ 5-88 port
+✓ 5-89 port
+✓ 5-83 land
+  note shrunkOver2_5x 4.00 at spot 1 (x 1720) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.75/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 5-84 land
+  note shrunkOver2_5x 4.00 at spot 2 (x 2324) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.75/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 5-85 land
+  note shrunkOver2_5x 4.00 at spot 1 (x 2300) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.55/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.48/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 5-86 land
+  note shrunkOver2_5x 5.00 at spot 2 (x 2450) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 2.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 5-87 land
+  note shrunkOver2_5x 9.00 at spot 0 (x 750) (reported; fails over 32)
+      src/game/bossFx.ts:64 (drawFx) 3.00/frame  | if (src) ctx.drawImage(src, 0, 0, f.w, f.h, -w * ax, -h * ay, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/w5Art.ts:62 (drawW5) 0.50/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, -w / 2, -h, w, h);
+✓ 5-88 land
+  note shrunkOver2_5x 4.00 at spot 0 (x 450) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.52/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.52/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/bounceArt.ts:118 (drawBounce) 0.48/frame  | if (top + fh >= v.y0 && top <= v.y1) ctx.drawImage(b.fade, 0, 0, sf.w, fh / ks, sx, top, s
+      src/game/bounceArt.ts:131 (drawBounce) 0.48/frame  | ctx.drawImage(img!, cf.x, cf.y, cf.w, cf.h, x0, topY, cw, ch);
+      src/game/bounceArt.ts:131 (drawBounce) 0.48/frame  | ctx.drawImage(img!, cf.x, cf.y, cf.w, cf.h, x0, topY, cw, ch);
+✓ 5-89 land
+  note shrunkOver2_5x 4.00 at spot 0 (x 450) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/bounceArt.ts:118 (drawBounce) 0.50/frame  | if (top + fh >= v.y0 && top <= v.y1) ctx.drawImage(b.fade, 0, 0, sf.w, fh / ks, sx, top, s
+      src/game/bounceArt.ts:131 (drawBounce) 0.50/frame  | ctx.drawImage(img!, cf.x, cf.y, cf.w, cf.h, x0, topY, cw, ch);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/bounceArt.ts:131 (drawBounce) 0.50/frame  | ctx.drawImage(img!, cf.x, cf.y, cf.w, cf.h, x0, topY, cw, ch);
+
+played 14 of 14 asked (scenario x orientation)
+
+PASS (712 s; raw results in /tmp/drawcheck-b0blXf)
+EXIT 0

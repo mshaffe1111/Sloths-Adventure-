@@ -1,0 +1,9 @@
+import '../../src/game/headlessDom.ts';
+import { RealPlay } from '../../src/game/realPlay.ts';
+import { setDifficulty } from '../../src/game/difficulty.ts';
+setDifficulty('easy');
+for (const off of [false, true]) for (const run of [0, 1, 2, 3]) { const r: any = new RealPlay('3-7', 1); const v = r.vines.find((q: any) => Math.abs(q.x - 10024) < 2 && q.vineType === 'tree_climb'); v.off = off;
+  r.stand(9900, 850); for (let i = 0; i < 12; i++) r.frame({});
+  const o: string[] = []; let past = -1, k = 0;
+  for (let i = 0; i < 90; i++) { if (past < 0 && !r.p.grounded) past = 0; else if (past >= 0) past++; const press = past === run; r.frame({ right: true, ...(press ? { press: true, jump: true } : past > run && past < run + 6 ? { jump: true } : {}) }); if (past >= 0 && k++ % 8 === 0) o.push(`${Math.round(r.p.x)},${Math.round(r.p.y)}${r.p.hanging ? 'H' : ''}${r.p.climbing ? 'C' : ''}`); }
+  console.log(`climb ${off ? 'not there' : 'let down'}, pressed ${run} frames past the edge: ${o.slice(0, 9).join(' ')}`); }

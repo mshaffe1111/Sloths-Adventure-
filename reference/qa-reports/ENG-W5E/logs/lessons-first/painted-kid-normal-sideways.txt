@@ -1,0 +1,29 @@
+1.2s  x385  text  DotBark is safe. Soft isn't. That's the rule.Tap here when you've read it. I'll wait!
+2.0s  x597  PAINTED  DotBark is safe. Soft isn't. That's the rule.Tap here when you've read it. I'll wait!
+11.5s  x2938  text  DotBark is safe. Soft isn't. That's the rule.Tap here when you've read it. I'll wait!
+11.6s  x2938  text  -
+12.9s  x3233  text  PokeyDon't sit. All right, Meeca.
+13.0s  x3270  PAINTED  PokeyDon't sit. All right, Meeca.
+17.1s  x4286  text  PokeyDon't sit. All right, Meeca.
+17.2s  x4315  text  -
+17.9s  x4518  text  DotThey close when we get near. Rude.
+18.6s  x4712  PAINTED  DotThey close when we get near. Rude.
+23.8s  x5771  text  DotThey close when we get near. Rude.
+23.8s  x5790  text  -
+36.0s  x8132  text  DotSoft makes you sleepy, Pokey. Don't stop on it.Skip tips
+36.8s  x8334  PAINTED  DotSoft makes you sleepy, Pokey. Don't stop on it.Skip tips
+41.1s  x8960  text  DotSoft makes you sleepy, Pokey. Don't stop on it.Skip tips
+41.1s  x8970  text  DotA sparkle on bare bark. Stand by it a moment.
+41.8s  x9163  PAINTED  DotA sparkle on bare bark. Stand by it a moment.
+48.0s  x10202  text  DotA sparkle on bare bark. Stand by it a moment.
+48.1s  x10230  text  -
+74.7s  x15908  text  DotA bouncy bloom! Land on it to cross.
+75.4s  x15913  PAINTED  DotA bouncy bloom! Land on it to cross.
+81.1s  x17389  text  DotA bouncy bloom! Land on it to cross.
+81.2s  x17389  text  -
+87.0s  x18653  text  DotHow polite. Flick up and hop over it.
+88.3s  x18937  PAINTED  DotHow polite. Flick up and hop over it.
+93.9s  x20248  text  DotHow polite. Flick up and hop over it.
+94.0s  x20276  text  -
+97.9s  x21352  text  DotAnother one. They've been talking.
+98.6s  x21545  PAINTED  DotAnother one. They've been talking.

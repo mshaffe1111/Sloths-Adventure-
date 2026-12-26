@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: the joint pieces lie where each 4-7 toy run says: dips on rest pools and in valleys, tops on crests, lips on lip ends
+ok 1 - the joint pieces lie where each 4-7 toy run says: dips on rest pools and in valleys, tops on crests, lips on lip ends
+  ---
+  duration_ms: 3.727942
+  type: 'test'
+  ...
+# Subtest: the slide frame: surprised first, lean on a rise, the wobble at speed, flung in the air, on his feet on level moss
+ok 2 - the slide frame: surprised first, lean on a rise, the wobble at speed, flung in the air, on his feet on level moss
+  ---
+  duration_ms: 0.225034
+  type: 'test'
+  ...
+# Subtest: normal: thrown off 4-42's lip he is flung until he lands; jumping from the moss he is never flung
+ok 3 - normal: thrown off 4-42's lip he is flung until he lands; jumping from the moss he is never flung
+  ---
+  duration_ms: 43.048523
+  type: 'test'
+  ...
+# Subtest: easy: thrown off 4-42's lip he is flung until he lands; jumping from the moss he is never flung
+ok 4 - easy: thrown off 4-42's lip he is flung until he lands; jumping from the moss he is never flung
+  ---
+  duration_ms: 7.599162
+  type: 'test'
+  ...
+# Subtest: the pictures are the cut's sizes at 2x world, and each file is in the inventory
+ok 5 - the pictures are the cut's sizes at 2x world, and each file is in the inventory
+  ---
+  duration_ms: 6.512426
+  type: 'test'
+  ...
+# Subtest: the floor joins: every toy floor that meets a ground end at its height, and none elsewhere
+ok 6 - the floor joins: every toy floor that meets a ground end at its height, and none elsewhere
+  ---
+  duration_ms: 0.655915
+  type: 'test'
+  ...
+# Subtest: the rock takes alternate across a run (never the second beside itself), and the second take is the face's size, in the inventory
+ok 7 - the rock takes alternate across a run (never the second beside itself), and the second take is the face's size, in the inventory
+  ---
+  duration_ms: 4.015065
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 876.029157

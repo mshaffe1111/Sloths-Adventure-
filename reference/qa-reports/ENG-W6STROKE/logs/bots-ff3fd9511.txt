@@ -1,0 +1,16 @@
+6-83 adult normal: 12/12 PASS, times 78,78,77,78,77,78,78,78,77,78,78,78 s
+6-83 adult easy: 12/12 PASS, times 78,78,78,80,79,78,78,78,78,79,79,80 s
+6-83 child normal: 4/4 PASS, times 213,394,267,225 s
+6-83 child easy: 4/4 PASS, times 207,210,125,244 s
+6-83 child normal: 4/4 PASS, times 290,344,235,202 s
+6-83 child easy: 4/4 PASS, times 225,133,137,159 s
+6-83 child normal: 4/4 PASS, times 421,276,231,247 s
+6-83 child easy: 4/4 PASS, times 156,184,231,158 s
+6-83 kid normal: 12/12 PASS, times 83,81,85,80,84,81,82,97,84,83,86,81 s
+6-83 kid easy: 12/12 PASS, times 86,86,82,83,83,79,86,79,83,83,82,88 s
+6-83 middle normal: 6/6 PASS, times 105,108,107,127,153,112 s
+6-83 middle easy: 6/6 PASS, times 105,114,100,142,101,103 s
+6-83 middle normal: 6/6 PASS, times 118,115,121,178,119,100 s
+6-83 middle easy: 6/6 PASS, times 108,98,106,102,112,106 s
+6-83 expert normal: 6/6 PASS, times 92,92,159,96,111,125 s
+6-83 expert normal: 6/6 PASS, times 101,112,115,147,148,96 s

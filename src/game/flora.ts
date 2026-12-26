@@ -7,7 +7,7 @@
  * monstera with real splits and holes, banana leaves torn along their veins, heart-shaped philodendron, arching ferns.
  * Colours come from the world's palette, so every biome blooms in its own colours.
  */
-import { tone, mix, lighten, darken, rgba, type RNG, type Tone } from './artKit.ts';
+import { tone, mix, lighten, darken, rgba, opaqueMerge, type RNG, type Tone } from './artKit.ts';
 
 export type Bloom = 'hibiscus' | 'orchid' | 'heliconia' | 'paradise' | 'passion' | 'plumeria' | 'lotus' | 'bells' | 'daisy';
 export const BLOOMS: Bloom[] = ['hibiscus', 'orchid', 'heliconia', 'paradise', 'passion', 'plumeria', 'lotus', 'bells', 'daisy'];
@@ -666,6 +666,20 @@ export function heartLeaf(ctx: CanvasRenderingContext2D, x: number, y: number, s
   ctx.restore();
 }
 
+const SIDES = [-1, 1] as const;
+/** the leaflet lengths of the frond being drawn (kept: no array a frond) */
+const LEAF_MAX = 256;
+const LEAF_LL = new Float64Array(LEAF_MAX);
+/** one tapered leaflet from the rachis at (px, py) (heading a, at u along it), length ll, to one side: added to the current path */
+function leaflet(ctx: CanvasRenderingContext2D, px: number, py: number, a: number, u: number, ll: number, side: -1 | 1) {
+  const la = a + side * (1.25 - u * 0.5);
+  const ex = px + Math.cos(la) * ll;
+  const ey = py + Math.sin(la) * ll + ll * 0.2;
+  ctx.moveTo(px, py);
+  ctx.quadraticCurveTo((px + ex) / 2 + Math.cos(la - side * 1.6) * ll * 0.14, (py + ey) / 2 + Math.sin(la - side * 1.6) * ll * 0.14, ex, ey);
+  ctx.quadraticCurveTo((px + ex) / 2 + Math.cos(la + side * 1.6) * ll * 0.1, (py + ey) / 2 + Math.sin(la + side * 1.6) * ll * 0.1, px, py);
+}
+
 /** an arching fern frond with a curled fiddlehead-style tip and tapered leaflets */
 export function fernFrond(ctx: CanvasRenderingContext2D, x: number, y: number, len: number, ang: number, t: Tone, r: RNG, droop = 0.5) {
   const tipX = x + Math.cos(ang) * len;
@@ -680,20 +694,32 @@ export function fernFrond(ctx: CanvasRenderingContext2D, x: number, y: number, l
     return [mx, my, Math.atan2(dy, dx)];
   };
   const n = Math.max(10, Math.round(len / 7));
-  for (let i = 1; i < n; i++) {
-    const u = i / n;
-    const [px, py, a] = at(u);
-    const ll = len * 0.3 * Math.sin(Math.PI * Math.pow(u, 0.7)) * (0.9 + r() * 0.2);
-    for (const side of [-1, 1]) {
-      const la = a + side * (1.25 - u * 0.5);
-      const ex = px + Math.cos(la) * ll;
-      const ey = py + Math.sin(la) * ll + ll * 0.2;
+  // One fill per colour: every leaflet of a side in one path (they are opaque, so the union paints what one fill each did), 2 fills a
+  // frond in place of 2 per leaflet pair: fernFrond was 839 of 9-1's 1,820 fills and strokes a frame (ENG-DRAW59). The dice are rolled
+  // in the same order (one a leaflet pair, first to last), so every frond is the shape it was. A see-through colour or a faded or
+  // blended draw keeps one fill a leaflet (artKit.ts opaqueMerge).
+  if (n <= LEAF_MAX && opaqueMerge(ctx, t.light, t.mid)) {
+    for (let i = 1; i < n; i++) LEAF_LL[i] = len * 0.3 * Math.sin(Math.PI * Math.pow(i / n, 0.7)) * (0.9 + r() * 0.2);
+    for (const side of SIDES) {
       ctx.fillStyle = side < 0 ? t.light : t.mid;
       ctx.beginPath();
-      ctx.moveTo(px, py);
-      ctx.quadraticCurveTo((px + ex) / 2 + Math.cos(la - side * 1.6) * ll * 0.14, (py + ey) / 2 + Math.sin(la - side * 1.6) * ll * 0.14, ex, ey);
-      ctx.quadraticCurveTo((px + ex) / 2 + Math.cos(la + side * 1.6) * ll * 0.1, (py + ey) / 2 + Math.sin(la + side * 1.6) * ll * 0.1, px, py);
+      for (let i = 1; i < n; i++) {
+        const [px, py, a] = at(i / n);
+        leaflet(ctx, px, py, a, i / n, LEAF_LL[i], side);
+      }
       ctx.fill();
+    }
+  } else {
+    for (let i = 1; i < n; i++) {
+      const u = i / n;
+      const [px, py, a] = at(u);
+      const ll = len * 0.3 * Math.sin(Math.PI * Math.pow(u, 0.7)) * (0.9 + r() * 0.2);
+      for (const side of SIDES) {
+        ctx.fillStyle = side < 0 ? t.light : t.mid;
+        ctx.beginPath();
+        leaflet(ctx, px, py, a, u, ll, side);
+        ctx.fill();
+      }
     }
   }
   ctx.strokeStyle = t.deep;

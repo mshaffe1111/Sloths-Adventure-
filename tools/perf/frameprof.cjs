@@ -1,4 +1,4 @@
-// node tools/perf/frameprof.cjs <dev server url> <stage> [WxH]: CPU profile (0.5 ms samples) of the first 5.6 s after the stage goes live, with a 4 ms busy marker at the live moment, written for frameprof.py; prints the frame gaps over 60 ms (warmup-5m, 2026-11-01).
+// node tools/perf/frameprof.cjs <dev server url> <stage | toy fixture word> [WxH]: CPU profile (0.5 ms samples) of the first 5.6 s after the stage goes live, with a 4 ms busy marker at the live moment, written for frameprof.py; prints the frame gaps over 60 ms (warmup-5m, 2026-11-01).
 const { chromium } = require('playwright');
 const fs = require('fs');
 const [base, stage, size='448x998'] = process.argv.slice(2);
@@ -13,7 +13,8 @@ const [W,H] = size.split('x').map(Number);
   await pg.evaluate(() => { for (let w = 1; w <= 11; w++) for (const k of ['w', 'm', 'g', 'n']) localStorage.setItem(`sloth_story_${k}${w}`, '1'); });
   const cdp = await ctx.newCDPSession(pg);
   await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 500 });
-  await pg.goto(base + `?autostart=1&level=${stage}&layout=1`, { timeout: 180000 });
+  // (a stage of the game by its id, or a toy by its fixture word: `spire` opens ?fixture=spire, DEV only)
+  await pg.goto(base + (/^\d+-\d+$/.test(stage) ? `?autostart=1&level=${stage}&layout=1` : `?fixture=${stage}`), { timeout: 180000 });
   await cdp.send('Profiler.start');
   await pg.waitForFunction(() => window.__live > 0 && performance.now() - window.__live > 5600, null, { timeout: 120000, polling: 200 });
   const { profile } = await cdp.send('Profiler.stop');

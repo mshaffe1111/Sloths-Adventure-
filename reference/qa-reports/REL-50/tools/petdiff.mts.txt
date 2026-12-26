@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+const W = process.argv[2];
+await import(W + '/src/game/headlessDom.ts');
+const { generateAllLevels } = await import(W + '/src/game/worldsData.ts');
+const { generateStage, setLayoutVariant } = await import(W + '/src/game/stageGenerator.ts');
+const { easyStage } = await import(W + '/src/game/easyMode.ts');
+const { withGoals } = await import(W + '/src/game/goals.ts');
+const out: any = {};
+for (const [id, se, v] of [['9-3','normal',1],['9-3','normal',12],['9-3','easy',12],['9-5','normal',7],['9-5','easy',7],['10-3','normal',5],['10-3','normal',9],['10-3','easy',5],['10-3','easy',9]] as const) {
+  const c = generateAllLevels().find((q: any) => q.id === id)!; setLayoutVariant(v);
+  const st: any = se === 'easy' ? easyStage(withGoals(generateStage({ ...c, unlocked: true }, 'easy'))) : withGoals(generateStage({ ...c, unlocked: true }, 'normal')); setLayoutVariant(null);
+  out[`${id} ${se} ${v}`] = { petals: st.collectibles.map((p: any) => `${p.type ?? p.kind ?? ''}@${Math.round(p.x)},${Math.round(p.y)}`), dress: (st.dress ?? st.proto?.dress ?? []).length };
+}
+fs.writeFileSync(process.argv[3], JSON.stringify(out));

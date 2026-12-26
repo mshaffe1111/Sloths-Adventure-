@@ -1,0 +1,118 @@
+HEAD 176c13690d0c73cc6e584039cef48cb5b920e9d6 src/game/spireMoves.test.ts
+TAP version 13
+# \# planted: "on the turning spire: a moving platform at x 875 (the spire draws solid and crumbling ledges)" / "on the turning spire: a snake at x 1500 (no creature has a round draw yet)"
+# \# kid normal: the exit at 37.8 s; every move made (4 climbs)
+# \# kid easy: the exit at 36.8 s; every move made (4 climbs)
+# \# adult normal: the exit at 36.8 s; every move made (4 climbs)
+# \# adult easy: the exit at 36 s; every move made (4 climbs)
+# \# child normal: the exit at 47.5 s; every move made (3 climbs)
+# \# child easy: the exit at 42.3 s; every move made (3 climbs)
+# \# middle normal: the exit at 34 s; every move made (3 climbs)
+# \# middle easy: the exit at 32 s; every move made (3 climbs)
+# \# expert normal: the exit at 31.5 s; every move made (3 climbs)
+# Subtest: the projecting context: each call drawn at its own point round the spire; behind the rock skipped; a path point held at the edge; one turn on, the same
+ok 1 - the projecting context: each call drawn at its own point round the spire; behind the rock skipped; a path point held at the edge; one turn on, the same
+  ---
+  duration_ms: 2.299054
+  type: 'test'
+  ...
+# Subtest: what stands on a ledge has its foot on the ledge's drawn top at its own point of the round: at the front, half way and at the rim (the exit's gate, 120 px wide)
+ok 2 - what stands on a ledge has its foot on the ledge's drawn top at its own point of the round: at the front, half way and at the rim (the exit's gate, 120 px wide)
+  ---
+  duration_ms: 0.682285
+  type: 'test'
+  ...
+# Subtest: words stay level round the spire: "Touch the door!" is placed at its turned point but drawn with no slope, where a picture beside it slopes
+ok 3 - words stay level round the spire: "Touch the door!" is placed at its turned point but drawn with no slope, where a picture beside it slopes
+  ---
+  duration_ms: 2.187385
+  type: 'test'
+  ...
+# Subtest: normal: the moves toy passes the level check, every thing on it is a kind the spire draws round
+ok 4 - normal: the moves toy passes the level check, every thing on it is a kind the spire draws round
+  ---
+  duration_ms: 130.949423
+  type: 'test'
+  ...
+# Subtest: easy: the moves toy passes the level check, every thing on it is a kind the spire draws round
+ok 5 - easy: the moves toy passes the level check, every thing on it is a kind the spire draws round
+  ---
+  duration_ms: 7.784227
+  type: 'test'
+  ...
+# Subtest: PLANT: a moving platform and a creature laid on the spire: the kind table names both, and the level check refuses the stage
+ok 6 - PLANT: a moving platform and a creature laid on the spire: the kind table names both, and the level check refuses the stage
+  ---
+  duration_ms: 8.713377
+  type: 'test'
+  ...
+# Subtest: the bots: kid normal climbs the moves toy ring by ring, making each move, with no rescue
+ok 7 - the bots: kid normal climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 720.666488
+  type: 'test'
+  ...
+# Subtest: the bots: kid easy climbs the moves toy ring by ring, making each move, with no rescue
+ok 8 - the bots: kid easy climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 295.99495
+  type: 'test'
+  ...
+# Subtest: the bots: adult normal climbs the moves toy ring by ring, making each move, with no rescue
+ok 9 - the bots: adult normal climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 180.273617
+  type: 'test'
+  ...
+# Subtest: the bots: adult easy climbs the moves toy ring by ring, making each move, with no rescue
+ok 10 - the bots: adult easy climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 182.177919
+  type: 'test'
+  ...
+# Subtest: the bots: child normal climbs the moves toy ring by ring, making each move, with no rescue
+ok 11 - the bots: child normal climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 162.18587
+  type: 'test'
+  ...
+# Subtest: the bots: child easy climbs the moves toy ring by ring, making each move, with no rescue
+ok 12 - the bots: child easy climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 130.497985
+  type: 'test'
+  ...
+# Subtest: the bots: middle normal climbs the moves toy ring by ring, making each move, with no rescue
+ok 13 - the bots: middle normal climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 238.327576
+  type: 'test'
+  ...
+# Subtest: the bots: middle easy climbs the moves toy ring by ring, making each move, with no rescue
+ok 14 - the bots: middle easy climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 168.135402
+  type: 'test'
+  ...
+# Subtest: the bots: expert normal climbs the moves toy ring by ring, making each move, with no rescue
+ok 15 - the bots: expert normal climbs the moves toy ring by ring, making each move, with no rescue
+  ---
+  duration_ms: 74.781732
+  type: 'test'
+  ...
+# Subtest: the crumble tip follows the look: on the spire's stone, "Cracked ledges fall. Keep moving!"; on a branch stage, the lesson's own
+ok 16 - the crumble tip follows the look: on the spire's stone, "Cracked ledges fall. Keep moving!"; on a branch stage, the lesson's own
+  ---
+  duration_ms: 377.354676
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5013.592321
+EXIT 0

@@ -36,7 +36,7 @@ Matt, 2026-11-06, after 0.9.5: "Make sure that you note going forward how to do 
    - funcheck;
    - lockall --check against main's recorded lock (only the intended stages change);
    - kbdcheck, buildcheck and `npx tsx tools/engine/seedlist.ts 1-1 --check` (CI runs all three: .github/workflows/gates.yml).
-   **The deploy itself runs the full suite in 6 shards and publishes only if every shard is green**, so a red test anywhere means the live
+   **The deploy itself runs the full suite in 12 shards and publishes only if every shard is green**, so a red test anywhere means the live
    site doesn't update.
 5. **NO PR UNTIL EVERY GATE IS GREEN (D29, 0.9.5).** The lead opened PR #63 while the suite was still running. Matt merged at once, and
    one stale test (pitPocket.test pinned to an old Roll B seed) failed the deploy. It took a second PR (#64) to get the site live.
@@ -61,7 +61,7 @@ Matt, 2026-11-06, after 0.9.5: "Make sure that you note going forward how to do 
 
 ## After the merge (check every one; the deploy takes about 7-15 minutes)
 1. Use the GitHub MCP actions_list tool, method list_workflow_runs, on the merge commit. Three runs must pass (the gates are jobs inside the publish run, not a run of their own):
-   - **"Publish game to the gh-pages branch"** (deploy.yml: tests in 6 shards, plus gates.yml, then publish);
+   - **"Publish game to the gh-pages branch"** (deploy.yml: tests in 12 shards, plus gates.yml, then publish);
    - **"pages build and deployment"** (starts after the publish);
    - **"Build Sloths Adventure Android APK"**.
 2. **The APK workflow does NOT wait for the tests.** On 0.9.5 the APK v0.9.5-32 was published while the site's deploy FAILED. So "the APK is

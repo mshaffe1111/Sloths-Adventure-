@@ -1,0 +1,2 @@
+{"setting":"normal","frames":4615,"framesTime":153.83,"reachFrame":4477,"reachFrameTime":149.23,"reachGameTime":149.23,"victory":{"stars":3,"timeSec":149,"score":10100,"gameTime":153.83,"exitHeld":4.6},"cardShows":"2:29"}
+EXIT 0

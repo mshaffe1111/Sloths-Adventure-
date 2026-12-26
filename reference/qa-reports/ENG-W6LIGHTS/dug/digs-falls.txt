@@ -1,0 +1,5 @@
+300 random digs that fall, Normal and Easy, on b9d521d39
+dugDigs 1-75 falling: 150 halls, 0 RED; 54 thin bays gone under him, 154 plans, 0 refused (no road to that door), 11 hearts, longest to the door 30 s
+dugDigs 151-225 falling: 150 halls, 0 RED; 164 thin bays gone under him, 150 plans, 0 refused (no road to that door), 15 hearts, longest to the door 65 s
+dugDigs 226-300 falling: 150 halls, 0 RED; 42 thin bays gone under him, 152 plans, 0 refused (no road to that door), 7 hearts, longest to the door 57 s
+dugDigs 76-150 falling: 150 halls, 0 RED; 90 thin bays gone under him, 154 plans, 0 refused (no road to that door), 14 hearts, longest to the door 33 s

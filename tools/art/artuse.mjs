@@ -15,13 +15,14 @@
  * a string joined with + ('glowWave' + k), or an import.meta.glob pattern. That's a text check, not a run of the game, so a name that
  * appears in code but is never reached counts as used (false negatives are possible; false "unused" are rare). Pieces by world: from
  * the data file's name (proto* = W1, w2* = W2, ..., kitAtlasData by its world key); creatures, bosses, story and UI are their own
- * groups. Reference sheets that were never packed (reference/prop-sheets/) are listed by hand in KNOWN_UNPACKED below.
+ * groups. One pick by number is run and not read: the title's falling leaves (leafuse.mjs). Reference sheets that were never packed (reference/prop-sheets/) are listed by hand in KNOWN_UNPACKED below.
  *
  * The gate is src/game/artUse.test.ts with its allow-list src/game/artUse.allow.json (it may only shrink).
  */
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, basename, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { LEAF_DATA, leavesDrawn } from './leafuse.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SRC = join(ROOT, 'src');
@@ -123,6 +124,8 @@ for (const f of new Set(pieces.map(p => p.file))) {
   ownRefs.set(f, s);
 }
 const fileUsed = f => { const b = basename(f).replace(/\.(ts|json)$/, ''); return corpus.includes(b); };
+// (the title's and the map's falling leaves are picked by number: the names that pick really gives, leafuse.mjs; no other atlas is run)
+const leaves = await leavesDrawn(ROOT);
 const seen = new Set();
 const unusedPieces = [];
 for (const pc of pieces) {
@@ -130,6 +133,7 @@ for (const pc of pieces) {
   if (seen.has(id)) continue;
   seen.add(id);
   if (usedName(pc.key)) continue;
+  if (pc.file === LEAF_DATA && leaves.has(pc.key)) continue;
   if (ownRefs.get(pc.file)?.has(pc.key) && fileUsed(pc.file)) continue;
   unusedPieces.push({ id, ...pc });
 }
@@ -163,6 +167,19 @@ const KNOWN_UNDRAWN = [
     why: 'the dome cageB stands in for it (riverArt.ts ~410); no draw call names cageA' },
   { id: 'asset:assets/w6to10/gemini/river-king-peek.webp', file: 'src/assets/w6to10/gemini/river-king-peek.webp', key: '', world: 'W2',
     why: 'loaded with the gemini glob, never drawn (ART-TO-GET.md:13 wants it at the end of 2-2)' },
+  // (12-23, World 7's base: seven whose names now stand in the code for something else)
+  { id: 'src/game/w4PropsData.ts#ledgeB', file: 'src/game/w4PropsData.ts', key: 'ledgeB', world: 'W4',
+    why: "the climbing stones' own code-drawn names (`ledge${i}`, climbStonesArt.ts) read like it; no draw call takes it from this sheet" },
+  { id: 'src/game/w4PropsData.ts#ledgeTrickle', file: 'src/game/w4PropsData.ts', key: 'ledgeTrickle', world: 'W4',
+    why: "the climbing stones' own code-drawn names (`ledge${i}`, climbStonesArt.ts) read like it; no draw call takes it from this sheet" },
+  { id: 'src/assets/w1to4art/w4-new.json#ledge-whole', file: 'src/assets/w1to4art/w4-new.json', key: 'ledge-whole', world: 'W4',
+    why: "the climbing stones' own code-drawn names (`ledge${i}`, climbStonesArt.ts) read like it; no draw call takes it from this sheet" },
+  { id: 'src/assets/w1to4art/w4-new.json#ledge-cracking', file: 'src/assets/w1to4art/w4-new.json', key: 'ledge-cracking', world: 'W4',
+    why: "the climbing stones' own code-drawn names (`ledge${i}`, climbStonesArt.ts) read like it; no draw call takes it from this sheet" },
+  { id: 'src/assets/w1to4art/w4-new.json#ledge-gone', file: 'src/assets/w1to4art/w4-new.json', key: 'ledge-gone', world: 'W4',
+    why: "the climbing stones' own code-drawn names (`ledge${i}`, climbStonesArt.ts) read like it; no draw call takes it from this sheet" },
+  { id: 'src/assets/w6to10/props-made/w10b.json#crate', file: 'src/assets/w6to10/props-made/w10b.json', key: 'crate', world: 'W10',
+    why: "6-5's crate is a floor's name (level65.ts); this picture is drawn nowhere" },
 ];
 
 const WHY = {

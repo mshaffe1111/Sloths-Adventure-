@@ -1,0 +1,19 @@
+  2.77 single from 779,1000 hold 0.19 up 0.07 -> 955,1033 ok
+  8.20 single from 2677,1200 hold 0.22 up 0.12 -> 2870,1257 ok
+  20.47 single from 7681,2320 hold 0.21 up 0.13 -> 7875,2390 FELL BACK
+  25.83 single from 9587,2560 hold 0.21 up 0.00 -> 9790,2650 FELL BACK
+  31.90 single from 11813,2910 hold 0.17 up 0.00 -> 12007,2992 FELL BACK
+  36.37 single from 13319,3250 hold 0.22 up 0.00 -> 13522,3336 FELL BACK
+  50.03 single from 17485,4080 hold 0.25 up 0.00 -> 17656,4080 ok
+  53.53 single from 18420,4080 hold 0.22 up 0.11 -> 18621,4166 FELL BACK
+  80.33 single from 21228,4910 hold 0.07 up 0.10 -> 21375,4965 ok
+  91.30 single from 25210,5820 hold 0.18 up 0.00 -> 25394,5884 FELL BACK
+  114.73 no jump, ground 30441,6931 -> PUT BACK
+  131.67 no jump, ground 30446,6931 -> PUT BACK
+  148.60 no jump, ground 30446,6931 -> PUT BACK
+  158.30 single from 31712,6330 hold 0.07 up 0.00 -> 31860,6382 ok
+  165.03 single from 34157,6570 hold 0.16 up 0.00 -> 34332,6621 ok
+  193.93 no jump, ground 43086,8982 -> PUT BACK
+  208.17 no jump, ground 43096,8981 -> PUT BACK
+  222.40 no jump, ground 43096,8981 -> PUT BACK
+  231.17 single from 44179,8480 hold 0.25 up 0.00 -> 44373,8545 FELL BACK

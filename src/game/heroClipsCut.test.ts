@@ -19,7 +19,7 @@ class FakeImage {
   }
 }
 (globalThis as unknown as { Image: unknown }).Image = FakeImage;
-const { clipPick, heroClipsLive, resetHeroClips, warmHeroClips, IDLE_CLIPS } = await import('./heroClips.ts');
+const { clipPick, heroClipsLive, resetHeroClips, warmHeroClips, warmLateClips, IDLE_CLIPS } = await import('./heroClips.ts');
 
 const calm = { isHurt: () => false, isLanding: () => false, hurtUntil: 0 };
 const still = { grounded: true, vx: 0, facing: 1, climbing: false, hanging: false, isVineSwinging: false, punching: false, kicking: false, ducking: false } as PlayerState;
@@ -43,7 +43,7 @@ function assertCut(what: string, frames: ReturnType<typeof sample>) {
 
 test('every clip switch is a cut: the cheer, the idles, the ouch, the step-back and the teeter each draw alone', () => {
   heroClipsLive(true);
-  warmHeroClips();
+  warmHeroClips(); warmLateClips();
   // the cheer at the exit, arriving at a run and standing
   assertCut('cheer (arriving at a run)', sample({ ...still, vx: 120, cheerAt: 100 }, 100, 2));
   assertCut('cheer (standing)', sample({ ...still, cheerAt: 100 }, 100, 2));

@@ -1,0 +1,17 @@
+realReachDoor.test:  pass 2  fail 0 EXIT 0
+ringCatchStrip.test:  pass 3  fail 0 EXIT 0
+ringCatchWall.test:  pass 4  fail 0 EXIT 0
+spire.test:  pass 4  fail 0 EXIT 0
+spireCatch.test:  pass 6  fail 0 EXIT 0
+spireCrumble.test:  pass 4  fail 0 EXIT 0
+spireDoors.test:  pass 17  fail 0 EXIT 0
+spireGlide.test:  pass 3  fail 0 EXIT 0
+spireMoves.test:  pass 16  fail 0 EXIT 0
+spireTop.test:  pass 17  fail 0 EXIT 0
+stage11.test:  pass 5  fail 0 EXIT 0
+tower.test:  pass 60  fail 0 EXIT 0
+vineTop.test:  pass 5  fail 0 EXIT 0
+vineTopStill.test:  pass 2  fail 0 EXIT 0
+w4KeepReach.test:  pass 12  fail 0 EXIT 0
+w4RealReach.test:  pass 8  fail 0 EXIT 0
+w5RealReach.test:  pass 5  fail 0 EXIT 0

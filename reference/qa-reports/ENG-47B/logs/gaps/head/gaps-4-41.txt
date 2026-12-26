@@ -1,0 +1,5 @@
+run 4-41 normal upright: shrine reached, hearts lost 0, lives lost 0, moments missed none; frame gaps n 706 median 17 p95 17 max 50 ms, over 50 ms 0 (NO stills)
+run 4-41 normal sideways: shrine reached, hearts lost 0, lives lost 0, moments missed none; frame gaps n 714 median 17 p95 17 max 50 ms, over 50 ms 1 (NO stills)
+  gap over 50 ms {"ms":50,"at":7.95,"x":3256,"moss":false,"rocks":"gone/gone"}
+EXIT 0
+EXIT 0

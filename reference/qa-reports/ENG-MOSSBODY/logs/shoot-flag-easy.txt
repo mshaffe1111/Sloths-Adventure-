@@ -1,0 +1,7 @@
+shot /tmp/claude-0/s/161010691541/scratchpad/stills-flag/4-7-easy-flag-0-upright.jpg {"flag":{"x":35600,"y":6933},"x":35600,"y":6933,"grounded":true,"riding":true,"v":490}
+shot /tmp/claude-0/s/161010691541/scratchpad/stills-flag/4-7-easy-flag-a-upright.jpg {"flag":{"x":35600,"y":6933},"x":35680,"y":6962,"grounded":true,"riding":true,"v":510}
+shot /tmp/claude-0/s/161010691541/scratchpad/stills-flag/4-7-easy-flag-b-upright.jpg {"flag":{"x":35600,"y":6933},"x":36095,"y":7115,"grounded":true,"riding":true,"v":510}
+shot /tmp/claude-0/s/161010691541/scratchpad/stills-flag/4-7-easy-flag-0-sideways.jpg {"flag":{"x":35600,"y":6933},"x":35600,"y":6933,"grounded":true,"riding":true,"v":490}
+shot /tmp/claude-0/s/161010691541/scratchpad/stills-flag/4-7-easy-flag-a-sideways.jpg {"flag":{"x":35600,"y":6933},"x":35680,"y":6962,"grounded":true,"riding":true,"v":510}
+shot /tmp/claude-0/s/161010691541/scratchpad/stills-flag/4-7-easy-flag-b-sideways.jpg {"flag":{"x":35600,"y":6933},"x":36095,"y":7115,"grounded":true,"riding":true,"v":510}
+EXIT 0

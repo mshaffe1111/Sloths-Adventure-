@@ -163,17 +163,14 @@ export function rowExtras(petals: readonly Collectible[]): Set<Collectible> {
 /** petals closer than this read as one clump: one of them goes */
 export const CLUMP_GAP = 50;
 
-/** petals a stage lays close on purpose and keeps whole: 5-3's orchid cups (petalPass.ts fills it) */
-export const KEEP = new WeakSet<Collectible>();
-
-/** of petals closer than CLUMP_GAP, all but one (the first along the route stays; a KEEP one never goes) */
+/** of petals closer than CLUMP_GAP, all but one (the first along the route stays) */
 export function clumpExtras(petals: readonly Collectible[]): Set<Collectible> {
   const out = new Set<Collectible>();
   const ps = [...petals].sort((a, b) => a.x - b.x || a.y - b.y);
   for (let i = 0; i < ps.length; i++) {
     if (out.has(ps[i])) continue;
     for (let k = i + 1; k < ps.length && ps[k].x - ps[i].x < CLUMP_GAP; k++) {
-      if (!out.has(ps[k]) && !KEEP.has(ps[k]) && Math.hypot(ps[k].x - ps[i].x, ps[k].y - ps[i].y) < CLUMP_GAP) out.add(ps[k]);
+      if (!out.has(ps[k]) && Math.hypot(ps[k].x - ps[i].x, ps[k].y - ps[i].y) < CLUMP_GAP) out.add(ps[k]);
     }
   }
   return out;
@@ -311,6 +308,35 @@ export function petalGaps(stage: GeneratedStage, petals: readonly Pt[], min = FI
   return out.sort((a, b) => b[1] - b[0] - (a[1] - a[0]));
 }
 
+/** what a stage with its exit by its start asks for: the way he really walks, from corner to corner; from `turns` on he has been there already, and only what is new there counts (`late`). `flat`: how high a petal hangs is nothing to it */
+export interface Road { way: Pt[]; turns: number; flat?: true }
+/** the road of a stage that goes out and back and up (a sleepwalk with both its halves): along the bough and down, out to the furthest of them, home, and up to their bed.
+ *  Of any other stage whose exit stands by its start: out to its far end at least */
+export function roadOf(stage: GeneratedStage): Road {
+  const row = stage.sleepwalk, land = row?.ground, up = land?.up;
+  if (!row || !land || !up) { const l = Math.min(...stage.platforms.map((p) => p.x)), r = Math.max(...stage.platforms.map((p) => p.x + p.width)); return { way: [{ x: stage.spawnX, y: 0 }, { x: r - stage.spawnX > stage.spawnX - l ? r : l, y: 0 }], turns: 1, flat: true }; }
+  const down = stage.vines.find((v) => v.vineType === 'tree_climb')?.x ?? stage.spawnX, far = Math.max(...land.strays.map((s) => s.x)), y = land.home.y;
+  return { way: [{ x: stage.spawnX, y: stage.spawnY }, { x: down, y: stage.spawnY }, { x: down, y }, { x: far, y }, { x: land.home.x, y }, { x: up.nest.x, y }, { x: up.nest.x, y: up.nest.y }], turns: 3 };
+}
+/** does its exit stand by its start, within a screen along x, though the stage is longer than two? Then start to exit says nothing of his way (8-7 had not one petal, and no check saw it: REL-52, 12-26) */
+export const thereAndBack = (stage: GeneratedStage): boolean => { const ex = stage.collectibles.find((c) => c.type === 'exit_totem')?.x ?? stage.exitTotemX, wide = Math.max(...stage.platforms.map((p) => p.x + p.width)) - Math.min(...stage.platforms.map((p) => p.x)); return Math.abs(ex - stage.spawnX) < SCREEN.w && wide > SPREAD_MAX; };
+/** the stretches of that road longer than `min` with no petal, longest first (px along it). A petal lies on the first stretch that passes within `NEAR_ROAD` of it, for he may take it there: on the way back it is gone. One that only comes later (`late`) lies where he passes it again */
+const NEAR_ROAD = 140;
+export function roadGaps(road: Road, petals: ReadonlyArray<Pt & { late?: boolean }>, min = SPREAD_MAX): Array<[number, number]> {
+  const at: number[] = [], legs = road.way.slice(1).map((b, i) => ({ a: road.way[i], b, long: Math.hypot(b.x - road.way[i].x, b.y - road.way[i].y) })), whole = legs.reduce((s, l) => s + l.long, 0);
+  for (const p of petals) {
+    let from = 0;
+    for (const [i, l] of legs.entries()) {
+      const u = l.long ? ((p.x - l.a.x) * (l.b.x - l.a.x) + (p.y - l.a.y) * (l.b.y - l.a.y)) / l.long : 0, off = l.long ? Math.abs((p.x - l.a.x) * (l.b.y - l.a.y) - (p.y - l.a.y) * (l.b.x - l.a.x)) / l.long : 1e9;
+      if (!(p.late && i < road.turns) && u >= 0 && u <= l.long && (road.flat || off <= NEAR_ROAD)) { at.push(from + u); break; }
+      from += l.long;
+    }
+  }
+  const ts = [0, ...at.sort((a, b) => a - b), whole], out: Array<[number, number]> = [];
+  for (let i = 1; i < ts.length; i++) if (ts[i] - ts[i - 1] > min) out.push([ts[i - 1], ts[i]]);
+  return out.sort((a, b) => b[1] - b[0] - (a[1] - a[0]));
+}
+
 /** a number from the layout (the same stage, the same roll: the same number; another roll: another) */
 function layoutHash(stage: GeneratedStage): number {
   let h = 2166136261;
@@ -397,7 +423,6 @@ export function markWalked(stage: GeneratedStage): number {
   return off;
 }
 function walkedPetal(stage: GeneratedStage, ws: SpanStage, spans: readonly FallSpan[], c: Collectible): boolean {
-  if (KEEP.has(c)) return true;
   const p = stage.platforms.filter((q) => !q.broken && q.type !== 'bouncy' && c.x >= q.x && c.x <= q.x + q.width && q.y - c.y > 0 && q.y - c.y <= 60).sort((a, b) => a.y - b.y)[0];
   if (!p) return !inFall(spans, c);
   if (p.type !== 'solid' && p.type !== 'fragile') return true;

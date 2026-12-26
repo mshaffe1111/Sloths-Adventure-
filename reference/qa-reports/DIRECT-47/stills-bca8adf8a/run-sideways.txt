@@ -1,0 +1,20 @@
+  SHOT 1-top {"x":200,"y":1000,"g":0,"bub":""}
+  SHOT 2-rest-moss-line {"x":2242,"y":1200,"g":7,"bub":"DotOn wet moss you slide. You can still jump!Tap here when y"}
+  SHOT 4-lipB-leaf-over-catch {"x":8612,"y":2386,"g":20.8,"bub":""}
+  SHOT 4b-leaf-gap {"x":10777,"y":2736,"g":25.5,"bub":""}
+  SHOT 5-fork-roads-line {"x":14110,"y":3606,"g":33.9,"bub":"DotJump at the edge for the high road!Skip tips"}
+  SHOT 6-rest-pool-panel {"x":17486,"y":4080,"g":45,"bub":"DotJump at the edge for the high road!Skip tips"}
+  SHOT 6b-leaf-fork {"x":19440,"y":4365,"g":50.6,"bub":""}
+  SHOT 7-rock-shadow {"x":21951,"y":5219,"g":76.8,"bub":"DotA shadow means a rock. Jump it!"}
+  SHOT 7-spray-lift {"x":26454,"y":6049,"g":87.8,"bub":"Dot turns her bare patch away so it won't show. It shows."}
+  SHOT 7b-climb {"x":31226,"y":6865,"g":98.1,"bub":"Dot turns her bare patch away so it won't show. It shows."}
+  SHOT 7c-leaf-chain {"x":33251,"y":6589,"g":115.9,"bub":""}
+  SHOT 8-long-one-fall {"x":36723,"y":7175,"g":123.4,"bub":""}
+  SHOT 8-pipe {"x":39530,"y":7659,"g":128.8,"bub":""}
+  SHOT 8b-three-rocks {"x":42147,"y":8740,"g":134.7,"bub":""}
+  SHOT shrine after the shrine
+  SHOT sail after the shrine
+  SHOT into-white after the shrine
+  SHOT clear after the shrine
+{"stage":"4-7","bot":"adult","setting":"normal","orient":"sideways","wall":204,"end":"shrine","g":186.1,"x":48204,"exitX":48240,"lost":[{"t":143.5,"x":42722,"y":10411,"reason":"pit"},{"t":156.9,"x":42763,"y":10418,"reason":"pit"}],"hits":0,"rescues":1,"rescueWhy":[{"t":73.3,"x":19922,"y":4440,"stuck":"{\"x\":19927,\"y\":4440,\"t\":53.3,\"dur\":20,\"what\":\"the way on is 169 px down\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0}],"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[23,23],"endText":"STAGE CLEARED! Stage 4-7 · Off the Edge Normal NEW MEDAL Combo king! TIME 3:06 SCORE 10,899 BEST – PETALS 48/52 FOES 0 HITS 0 LIVES 2 Meeca's trail: Soft Landin","missedShots":[]}
+EXIT 0

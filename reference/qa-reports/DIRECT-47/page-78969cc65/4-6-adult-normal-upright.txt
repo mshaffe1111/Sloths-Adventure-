@@ -1,0 +1,21 @@
+{"stage":"4-6","bot":"adult","setting":"normal","orient":"upright","wall":149,"end":"shrine","g":134.8,"x":20062,"exitX":20100,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[30,30],"endText":"STAGE CLEARED! Stage 4-6 · Mid-Dive Normal NEW MEDALS Flawless! Every flower gathered, not a scratch. TIME 2:14 SCORE 4,200 BEST New! PETALS 27/27 HITS TAKEN 0 ","gaps":{"n":8332,"median":17,"p95":17,"max":100,"over50":8},"heapMB":{"start":26.5,"shrine":30.6}}
+  GAP>50 {"ms":100,"x":203,"g":1.4,"moss":false}
+  GAP>50 {"ms":83,"x":11196,"g":71.1,"moss":false}
+  GAP>50 {"ms":67,"x":11196,"g":71.1,"moss":false}
+  GAP>50 {"ms":67,"x":11196,"g":71.1,"moss":false}
+  GAP>50 {"ms":83,"x":11196,"g":71.1,"moss":false}
+  GAP>50 {"ms":67,"x":11687,"g":74.2,"moss":false}
+  GAP>50 {"ms":67,"x":11780,"g":76,"moss":false}
+  GAP>50 {"ms":67,"x":16620,"g":109.3,"moss":false}
+  SAID 7.2s x1793: DotWhen she dives, jump into her wind and hold on!Tap here when you've read it. I'll wait!
+  SAID 20.6s x3238: DotSee the line in the mist? Get out of it!Skip tips
+  SAID 67.6s x10235: PokeyDot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID 71.5s x11311: Pokey+1Dot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID 74.6s x11687: DotChimes! Wind's coming.
+  SAID 75.1s x11687: Dot+2Chimes! Wind's coming.
+  SAID 79.6s x12488: DotGusts blow on a beat. Watch the leaves.
+  SAID 80.6s x12765: Dot+1Gusts blow on a beat. Watch the leaves.
+  SAID 93.9s x14302: PokeyDot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID 103.6s x16328: DotLet go early to drop out of her next dive.
+  SAID 130.2s x18902: DotShe's gone. Okay. I can breathe again.
+EXIT 0

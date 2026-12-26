@@ -1,0 +1,4 @@
+{"stage":"4-7","bot":"adult","setting":"normal","orient":"sideways","wall":7,"end":"PB_STOP","g":5.4,"x":1830,"exitX":49390,"lost":[],"hits":0,"rescues":0,"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","endText":"×3 1,200 +900 Dot Flick up to hop up or over. Skip tips","gaps":{"n":287,"median":17,"p95":17,"max":50,"over50":0}}
+BOTSTART {} LARGEST [6123,50,0.07,200,0] FIRST5S_OVER50 []
+  SAID 2.8s x761: DotFlick up to hop up or over.Skip tips
+EXIT 0

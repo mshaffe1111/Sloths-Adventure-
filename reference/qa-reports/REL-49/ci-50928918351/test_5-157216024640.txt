@@ -1,0 +1,1010 @@
+ok 1 - drum: a minute of hits on both settings, each exactly on its beat, ONE a BOOM and 2-4 a tok
+ok 2 - drum: windows a frame apart schedule every hit once (none twice, none lost), and the twist doubles it
+ok 3 - drum on the audio clock: a minute on both settings, every hit within a frame of its beat, each heard once
+ok 4 - a lost life's down: game time stands 0.75 s mid-bar; nothing new sounds, and the next hit falls on the clocks' next beat (no burst, no drift)
+ok 5 - drum (planted RED): a drum that keeps WALL time through the down is named, off the clocks by the down
+ok 6 - drum (planted RED): without the engine's hold the stand is seen a step late, and a hit due in that step sounds inside the down
+ok 7 - drum on late frames: the schedule lands every hit on its beat on both settings; RED on the frame, and RED anchored on the step alone
+ok 8 - 5-M: choosing Meeca's music costs no more than any other stage's (no composing at run time)
+ok 9 - 5-M: the fixed roll is still her song (the search it replaces: the first World 5 sneak roll with the lament on the clarinet, else the first with the lament)
+ok 10 - the stingers are in the music's key: every note and chord tone is a note of its scale
+ok 11 - the checkpoint stinger is about a second, and bright (it climbs to the octave and above)
+ok 12 - twelve puzzle sounds, and every puzzle event the stages fire has one of them
+ok 13 - every puzzle sound has its recorded takes (sfxRec.ts recForPuzzle)
+ok 14 - an orchestra file names its loop exactly (SN-8): start in ms and, for a held note, length in samples
+ok 15 - shiftChord moves the root and bass up and wraps around the octave
+ok 16 - the arrangement cycles through four passes and stages start on different ones
+ok 17 - every stage gets its own seed and a gentle tempo
+ok 18 - hits know what they landed on
+ok 19 - every enemy type has a number and every world a boss voice
+ok 20 - combo sparkle steps up at 3, 5 and 8 hits
+ok 21 - an effect never plays the same version twice in a row, and every version gets used
+ok 22 - the guardian card answers Back
+ok 23 - every screen of the game has a Back owner that handles Back
+ok 24 - the count starts at nothing, eases out and lands exactly on the final number
+ok 25 - ticks every 50 ms, sixteen at most, and none for a count of nothing
+ok 26 - the stars land after the counts, one by one, and the medals after the last star
+ok 27 - goalShown: progress to the goal, never past it; anything with no count goal as it is
+ok 28 - the HUD shows its count through goalShown, and a clear past the goal flies no icon (VineHud.tsx: it imports CSS, so it is read here, not rendered)
+ok 29 - every objective type has a glyph that exists and a one-word label
+ok 30 - the nine stage types each read as their own glyph; the boss lair is the crest glyph
+ok 31 - an unknown stage type still gets a glyph
+ok 32 - the icon set has the full list the menus, badges and stage types ask for
+ok 33 - every world has a painted crest of its own guardian, framed inside its sheet
+ok 34 - the secret guardian has a crest too, and nothing unknown does
+ok 35 - story speakers that are guardians map to their crest
+ok 36 - every badge draws as an icon of the set, and the Thorn Heart badge is the thorn heart
+ok 37 - who stands beside a name in a story: Pokey a face, guardians a crest, the rest an icon
+ok 38 - control hints are cut into words and arrows
+ok 39 - Matt's freeze: Menu → Satchel → watch a memory → Back → Back keeps the paused stage (the Library moved into the satchel)
+ok 40 - a memory from the title or the map, or after a guardian falls, still frees the stage
+ok 41 - Resume with the stage let go of starts it again instead of freezing
+ok 42 - the typed count belongs to its own picture and page: a new picture starts at 0 on its first render
+ok 43 - StoryPlayer derives the count (no effect resets it, so the voice never sees the last line's count)
+ok 44 - --merge carries the lead's picks: every perch row's meets and a picked pokey_scale survive a re-merge byte for byte
+ok 45 - every packed piece and art file is drawn, or on the reasoned allow-list (which only shrinks)
+ok 46 - the Game Over card does not release the defeat sting's duck (the sting is 12 s long; the card comes 0.75 s in)
+ok 47 - a stage paused under the satchel (opened from the pause menu) stays paused for the sound: no low-health heartbeat
+ok 48 - back from the satchel, the pause menu still plays the stage's own tune (SN-6), not the satchel's loop
+ok 49 - a story whose first picture asks for silence keeps it: the screen change that mounted the story does not undo it
+ok 50 - and once the story is over, the next screen puts the music back to full
+ok 51 - the flying bat's eye glow costs no gradient a frame: 200 draws build at most one, and every draw still stamps it lighter
+ok 52 - every bird species has all four wing frames in the atlas
+ok 53 - every flock only names species that exist
+ok 54 - the flap loop visits all four poses and wraps
+ok 55 - over a few stages every species in a pool takes its turn, and all twelve species fly somewhere
+ok 56 - worlds 5 and 6 have a painted flock, and no flock flies in the hero lane
+ok 57 - a New Game forgets that the General's intro was seen: the first meeting plays the whole argument
+ok 58 - the intro-seen flag is part of the saved game (it travels in a save file)
+ok 59 - a stair's stacked steps each draw only their own top, as a stub rounded at both ends; the floor draws only past the stair
+ok 60 - a plain bank keeps the full bough and its ends; a stretch two thicknesses wide or more is never a stub
+ok 61 - the level check walks back off a risen pad: pads that never settle are a dead end on both bud toys, named; the settle clears it
+ok 62 - the level check settles every pad he leaves: a two-storey bud up to the exit, grown, then a bud back before it, is no soft lock (DIRECT-43's finale)
+ok 63 - normal: in the real engine he rides it up, walks back off its near end; it settles back, open; a second wait lifts him; on to the shrine
+ok 64 - easy: in the real engine he rides it up, walks back off its near end; it settles back, open; a second wait lifts him; on to the shrine
+ok 65 - 1-1 first run sideways, the bounce by the seed-perch log: no frame moves the view more than 11 px, and the view follows him up
+ok 66 - 1-1 first run sideways, the same bounce at 15 fps (67 ms frames, the real loop): 11 px per 1/30 s step, his head no deeper under the HUD
+ok 67 - a copy lost and given back empty between two checks is reported lost, once
+ok 68 - a copy lost right now is reported lost
+ok 69 - CT-20: a stage after Meeca's reads no carving spot on its first frame
+ok 70 - CT-20: Dot's flight clears the swing, bush and carving flags
+ok 71 - a cast animal stands on the ground under it, and only the kinds the stage names are the kit's
+ok 72 - the snake is shy: he walks at it, it backs away; crowded, it rears for half a second or more, THEN strikes, on both settings
+ok 73 - the art reads the kit: asleep, rearing with its warning counting down, striking, dazed
+ok 74 - punch: shoved along its branch and dazed; at the branch end it is knocked off, glides away and is cleared once
+ok 75 - stomp: he vaults it, and it glides off for good like every other ending (Matt, 11-12): cleared once, he is not hurt
+ok 76 - the glide: a chased-off snake lifts, then goes out and down, fading (glide 0..1), and never back
+ok 77 - a drop trap: a blow on its handle, a creak of 0.3 s, the load falls to the branch and lies there; it works once
+ok 78 - the trap on a snake: he shakes the vine from the ledge, out of its reach; the hive comes down; the snake glides off; he is never hurt
+ok 79 - chased off reads as fleeing: whichever side of the hive the snake stood, it glides AWAY from him, never past him
+ok 80 - a trap only clears what is under it: a snake further along the branch stays
+ok 81 - the lesson is safe: the first snake sleeps under the first hive; the trap clears it before it can do a thing
+ok 82 - his stillness reaches the cast: a boa rears at a moving sloth and strikes; he goes still inside its rear and it settles back
+ok 83 - a trap is in plain view and worth using, or the stage is refused: its handle, its animal, its reach, and no pickup in front of it
+ok 84 - landing noise, where the ladder has taught it (World 2 on): a hard landing near a sleeper wakes it; a soft one, or a hard one far off, does not
+ok 85 - back at a flag: whatever was after him stands down with a full beat before it may tell again; what is gone stays gone
+ok 86 - A-07 1-8: a life lost to an animal during a laid chase is one respawn, at full hearts, with the collapse behind the flag
+ok 87 - A-07b 1-8: a respawn at a flag BEFORE the chase starts leaves the chase as it was at the stage start: it sets off the usual distance behind him
+ok 88 - CI's commands run the four tools tests the t-int-engine merge added
+ok 89 - CI runs the meter's coverage gate and its tests (METER-2a, R-165.272)
+ok 90 - every test file is run by CI, or is on NOT_IN_CI with its reason (which only shrinks)
+ok 91 - the glob reader matches bash without globstar
+ok 92 - asPlayed turns the played stages on for its call only: off after it returns, off after it throws, and a browser is unchanged
+ok 93 - the played list is the game's: the extra stages (4-D, 5-M) and the hand-built ones, built by their own builders
+ok 94 - a laid climb is timed along its route, not as a second: every played climb of Worlds 3 and 4 takes over 100 s
+ok 95 - the route model agrees with the old chain model on the old builder's own climbs: within 10% each, and reads short on average
+ok 96 - a climb the route does not reach reads NaN, never a short number (planted: the exit piece cut off)
+ok 97 - a climb whose foot stands on the dressed floor inside the box is a foot; a liana, a climb outside or hanging high is not
+ok 98 - its foot: solid to rise over the floor, then strips fading out (each fainter) that end over the floor: nothing in the pool
+ok 99 - the foot's bake is kept, and baked again when the phone took the copy back (LESSONS D6)
+ok 100 - CT-5: on a trunk, the second thumb's straight flick up climbs, the steering thumb resting; leaning 30 degrees still leaps off
+ok 101 - CT-19: the Pad puts movement on the left unless a side was chosen; a chosen side is kept
+ok 102 - CT-13: the Pad's Jump tapped is a short hop, held it goes full height, as the lesson says; a touch flick is unchanged
+ok 103 - CT-27: a standing flick leaning 35 degrees or more carries him that way at 0.75 of a run; one under 35 goes straight up; Jump help on or off
+ok 104 - LV-3 in the real engine, on 1-1 (the living double teach): one jump drops safe, the second lands on the far bank, long and short holds
+ok 105 - the registry: 3-4 is its hand-made file on both settings, the same stage on every build; its exit is just the shrine
+ok 106 - Matt's words, verbatim (his answer "A", 3:33 PM 12-09): the stage's name and goal, the lines, the find, the journal; each line laid once where the file puts it, as its kind; the old sinkhole texts gone
+ok 107 - played: each of 3-4's lines is said once, where the file put it, on both settings
+ok 108 - the ten beats in order, end to end with no hole, both settings the same stretches
+ok 109 - the phrases: six listening ledges, each a checkpoint, in the order the tune is played; every note on its beat at full pace (phraseCheck, both settings); every first appearance after its teach line
+ok 110 - one liana chain over water in the stage, the other over a moss floor; every water stretch on the grotto floor (the lead's ruling B: no pool on a higher floor, where the one water line reads as a black pit); height follows the tune: three climbs up, one fall home
+ok 111 - Easy is never harder in any number: the bar no quicker, the creep roots no higher, no drip costs a heart, no more drips, as many caps and lianas, a heart by every flag
+ok 112 - played: every bot reaches the shrine on its own feet, both settings, never under 2:10, no hit
+ok 113 - the lip-drip proof (the lead, 3:38 PM 12-09): a player keeping the phrase's beat (KEEP THE BEAT, with his drip read) is never under a drip when it lands, every bot, seeds 1-8, both settings; the PLANT: with the drip read off, drips find him
+ok 114 - the registry: 4-1 is its hand-made file on both settings, the same stage on every build; the name is the new 4-1, its line kept
+ok 115 - the lead's words, verbatim: the teach line ONE row in dotLinesData.ts, laid once by Dot before the first rock; the five panels by id
+ok 116 - the seven beats in order, end to end with no hole, both settings the same stretches
+ok 117 - the first loose rock, taught safe: the line read in full before its warning can reach him at a run; her tug toward the overhang; the overhang out of reach
+ok 118 - a flag at the start of every pitch, none FLAG_SPAN or more apart; Easy a flag by every panel
+ok 119 - a miss costs a little, never a life: a catch ledge under every gap, the creep catch with a stair back to the near lip
+ok 120 - Easy is never harder in any number: shallower catches, a lower root, half the rocks with longer warnings, every Normal flag and heart, a heart by every flag
+ok 121 - the horn once, far above, half way up the master; the top panels on firm ground past the last climb
+ok 122 - the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+ok 123 - played: 4-1's teach line is said once, where the file put it, on both settings
+ok 124 - played: every bot reaches the shrine on its own feet, both settings, no rescue
+ok 125 - the registry: 4-7 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it (no way down)
+ok 126 - the words, verbatim: Dot's three teach lines (one row each), the panel, the journal, the wayside; nothing else is laid
+ok 127 - the design's order: the top over the gorge, the first slide onto a flat, the lips, the roads, the rest pool, the rocks, the spray, the long one and the pipe, the last lip
+ok 128 - every moss run: no stretch over the steepest; every ground end met on a level stretch (12-19: a ground end met on a slope strands him)
+ok 129 - no slot under a lip: every ledge, catch and basin under a lip starts at the lip itself (12-19: the bot fell into 50 px slots four times)
+ok 130 - the climbs (the lead's plan, 12-19): lips D and E each throw him onto a catch 600 under, a vine 1,800 up to the next top (a player holding Up climbs it to the floor in 8.3 s, both settings: the bots' stall there is the bot's, the engine line's); back up the mountain is two vines of 1,300 with a ledge between
+ok 131 - flags every 2,300 px at most (levels.test), the last within 2,000 of the shrine; a flag on the moss never in the 1,300 px a rock needs ahead of him, nor within 250 of a lip or joint (the lead, 12-19: ruling A)
+ok 132 - the wayside's halfway (the bar's half, from the spawn to the shrine) falls on the calm flat after the first rocks, far from the panel
+ok 133 - Easy is never harder: the landings nearer, the high shelf nearer, a heart by every flag; nothing removed
+ok 134 - the game's own checks pass on both settings: the level check reaches every floor, petal and heart
+ok 135 - played: the moss line is said on the level moss after the first slide, the roads line on its flat, the rock line on the pool; once each
+ok 136 - played: the second and third forks need the leaf: a tap at the lip never lands on the high shelf; Jump held from just before it does (both settings)
+ok 137 - 4-3 frond: off its spot she waits over its mark; on it (its ends and middle) she is beside him at his shoulders, never over him
+ok 138 - she hangs still at the start until the player does something
+ok 139 - a flap lifts her, three in a row and then her wings need a rest: she climbs, she does not rocket
+ok 140 - a tap holds her nearly still for a moment, and quick taps keep her there
+ok 141 - keeping the thumb down after the flick hovers, like the leaf
+ok 142 - out of nectar she cannot flap or hover: she sinks slowly and can still steer
+ok 143 - a flower fills her fast while she hangs at it, droops when drained, and fills again
+ok 144 - a thorn costs a scratch and throws her off; the netting just bonks
+ok 145 - every roll of the stage can be flown to the folded-letter gap (16 seeds, her real rules)
+ok 146 - nothing can hurt her before the flap and the hover are taught: the catch net is under the lesson (16 seeds, five ways to play it)
+ok 147 - every hole with thorns along its edges: one flap from its middle, or two taps of hover, goes through without a scratch (16 seeds, her real flight)
+ok 148 - she drinks anywhere in a flower's bloom and just under it, hovering, but not far down its stalk
+ok 149 - the scratch tally is the whole flight: coming back at a flower keeps it
+ok 150 - the light query: each hole profile is its baked picture's stops; no light leaves the veil at its strength; no veil is all light
+ok 151 - the lamp's shape: upright 220/120/320/280 and sideways 360/160/200/220 from her, Easy 25% bigger; full light inside, the faint glow outside
+ok 152 - the floor in front of his feet is in full light at least 160 px, both ways up, both settings, facing either way
+ok 153 - never fully black: with nothing else lit, the darkest point in the lamp's stretch is the grotto's faint glow (15%)
+ok 154 - Dot keeps close: never more than her leash from his middle (walking, turning, a drop, up and down a vine, along a root, a respawn); a vine's next grip lit
+ok 155 - no blind jump: the toy lays clean on both settings; its pits and crumbling shelves glow on their own
+ok 156 - no blind jump: a planted dark hazard (an animal under a drop, out of her reach 200 px before it) is NAMED, and the level is refused
+ok 157 - on the engine (both settings): the lamp starts at its x, Dot rests at it, keeps close up the vine, cuts one oval and caps the veil at 85%
+ok 158 - a dark Dot's light runs through never says the fallback "stand still" line (the lamp is the light); other darks still do
+ok 159 - the exit: with no guide hooked (the tools, the bots) the clear card is called the step he reaches the door, as before
+ok 160 - the exit: the clear card waits while the level's line is still to be read, then comes at once; the wait is not in the stage's time
+ok 161 - the exit: the wait is bounded (EXIT_LINES_MAX_S), and a new tap ends it sooner
+ok 162 - the hidden find's fern tip carries the fern's place (GuideOpts.pastX = the find's x)
+ok 163 - every painted Dot frame lies inside the atlas and the frames do not overlap
+ok 164 - the atlas file exists and the data has every pose, face and flap frame
+ok 165 - every portrait fits the shared box, so a talking face does not jump about
+ok 166 - the flap goes through all four hover paintings and talking uses more than one mouth
+ok 167 - Dot holds the look his line calls for
+ok 168 - a cast string can pose Dot, and a pose that does not exist is an error
+ok 169 - C-06: a stage tip sent but never shown is sent again on the next run of the stage (a new engine forgets the last run's sends)
+ok 170 - doubleSpans: the mark's placed sections as spans, touching ones merged; a mark that lays nothing is named; no mark, no spans
+ok 171 - the real engine doubles the drum inside the twist's span, on both settings: every hit there within a frame of a half-beat, every half-beat struck; outside, whole beats only
+ok 172 - a game played on Normal from the start has no easing (nor a new game, a save or a test that sets the mode)
+ok 173 - Easy to Normal: the help fades over five stages, retries count once, the first card says so
+ok 174 - a switch back to Easy ends the easing
+ok 175 - a jump tap during the entrance is not played seconds later, when the fight starts
+ok 176 - a punch tap during the entrance is not thrown seconds later, when the fight starts
+ok 177 - a punch tap during the life-lost beat is not thrown when he respawns
+ok 178 - the control: with no tap he stands still when the fight starts
+ok 179 - a fall's bodies are drawn with smoothing 'low', and the context's own quality is given back
+ok 180 - the bots find the path fern by its glint, search it and go through its door: kid and middle, both settings
+ok 181 - the careful player searches the glinting fern and walks through its door, never stuck, both settings
+ok 182 - planted: the fern skill off, the kid is held at the shut fern door
+ok 183 - find hints: every find has its own hint, no two alike
+ok 184 - find hints: short (under 12 words, so two or three lines on a card), and no filler
+ok 185 - 1 a frond unrolled across a 700 px gap is drawn wherever any of its bridge is on screen, and not when none is
+ok 186 - 1b a frond's drawn span runs from its root to the far end of its bridge, either way it unrolls (frondSpan)
+ok 187 - 2 4-3, played: the mist settles while he stands, and stays settled while he walks on to the second hidden ledge and waits there
+ok 188 - 1c rightward: wherever he stands on the bridge, the painting is under his feet (within 8 px), not arched over him
+ok 189 - 1d rightward: an unrolled fern bridge is ONE drawn image (no joins to show at a phone's density), baked once as the stage starts, not every frame
+ok 190 - 1c leftward: wherever he stands on the bridge, the painting is under his feet (within 8 px), not arched over him
+ok 191 - 1d leftward: an unrolled fern bridge is ONE drawn image (no joins to show at a phone's density), baked once as the stage starts, not every frame
+ok 192 - immobile: the boa (no speed of its own) is; the eagle (a sweeper) and the jaguar (it walks) are not
+ok 193 - Normal: a boa beaten by his stillness slides AWAY from him, off its bough's end and out of sight, then comes back home; never hurts
+ok 194 - Normal: from the other side it slides the other way (away from him, whichever side he is on)
+ok 195 - Easy: a boa beaten by his stillness slides AWAY from him, off its bough's end and out of sight, then comes back home; never hurts
+ok 196 - Easy: from the other side it slides the other way (away from him, whichever side he is on)
+ok 197 - a walking animal's flee is today's: it walks home (the ocelot beaten by stillness at home stays there), never the slide
+ok 198 - a chased-off boa never leaves through him: with him close on the side away from what scared it, it leaves the other way
+ok 199 - in the real engine an animal gone on its own plays no knock-out: no landing burst where it went (the roost boa's brown burst)
+ok 200 - toy 1, the line on a bare floor: he runs 600 px and lets go; widest 357 +-10 px, bunched 1.0 +-0.2 s after he stands (2-3.md flight)
+ok 201 - toy 1 planted: with no pace cap the line never stretches (widest is the bunched 170 px), so the toy goes RED
+ok 202 - toy 2, the hop replay: the first little one hops where he hopped, each apex at his apex x +-4 px
+ok 203 - toy 2 planted: a trail recorded only on the ground has no hops in it, so the toy goes RED
+ok 204 - toy 3, the climb: while he climbs no little one passes the foot or leaves the ground; down 60 px on, they rejoin
+ok 205 - toy 3 planted: with the WAIT ignored (his climb recorded as a walk) the line climbs the post after him, so the toy goes RED
+ok 206 - toy 3, the engine's mode: climbing, swinging, hanging and riding are holds; his own hop and a walk off an edge are walks (followPlay.ts)
+ok 207 - toy 7, a step down (the lead's ruling 3:01 PM): he walks off a 60 px step and the line follows him down HIS way, none left in the air
+ok 208 - toy 7 planted: the contract as first written (a walk off an edge is a hold, opened only on the same ground) leaves the line at the lip
+ok 209 - toy 8, a drop deeper than a step (200 px > 90): the line waits at the lip and never goes over it
+ok 210 - toy 8 planted: with no step limit the line goes over the 200 px drop after him
+ok 211 - toy 4, the heron reads the line: one still in the open is spooked back to the stretch start, one still in the reeds is not; never him
+ok 212 - toy 4 planted: a watcher that reads him sees him (he stands still in the open beside the post), so the toy goes RED
+ok 213 - toy 4, the look sweeps the stretch in WORLD x, past the view: a little one 600 px behind him upright is read
+ok 214 - toy 5, the regroup at a flag: a lost heart re-forms the whole line, a spooked one too, bunched behind him
+ok 215 - toy 5 planted: a regroup that leaves a spooked one where it hid strands it at its reed, so the toy goes RED
+ok 216 - toy 6, the goal "bring N home": Normal 5, Easy 3 (goals.ts); freed ones do not open the door, home ones do
+ok 217 - toy 6 planted: a goal that counts the freed (no follow row) opens the door before anyone is home, so the toy goes RED
+ok 218 - the engine: a lost heart re-forms the line bunched behind him at the flag (respawnAtCheckpoint), spooked ones too
+ok 219 - the engine: the line paddles over splash-back water on his path and nobody is hurt (no life, no heart)
+ok 220 - toy 4, the engine: on a stage whose little ones follow him, the watcher never reads HIM (no dive, no heart) standing in the open
+ok 221 - toy 4 planted, the engine: without the follow row the same stretch is the eagle, which reads him in the open, so the toy goes RED
+ok 222 - A-12 an update error on every other frame ends the stage cleanly (onFatal), not 10 s of a half-applied stage
+ok 223 - A-12 an update error on every third frame ends the stage too
+ok 224 - A-12 control: an error once in four frames, or once in ten, for a whole minute never ends the stage
+ok 225 - the walk and the stop, counted: 3 footfalls 24 frames apart, a 60-frame stop, 2 footfalls, a 36-frame stop, and round again
+ok 226 - Easy is the same script slower: 27 frames a step, never fewer than Normal
+ok 227 - the listen window, counted: shut for the grace, open, and shut again before the stop ends
+ok 228 - a miss: the head turns for 15 frames (0.5 s), then the stamp; the stop holds for both and is never ended by a walk first
+ok 229 - a stop that held for a stamp always listens again: a thumb held down is stamped again and again, on both settings, and it never walks on
+ok 230 - every tell is at least 0.5 s on both settings, whenever in the window the miss comes (swept over every frame of a stop)
+ok 231 - a move that began before the listen window opened is never punished: a walk that comes to rest inside the grace, on every frame of it
+ok 232 - a jump or fall in the air when the window opens is forgiven until he lands, and then he has the grace again
+ok 233 - a stop that is ending never punishes: a move in its last 0.2 s (0.3 s Easy), jumping the walk, is not heard
+ok 234 - it is deaf while it walks, and to him off its stretch or out of its band
+ok 235 - the first miss of a stretch is spared: no tell, no stamp, and he has the grace again before the next is heard
+ok 236 - the stamp knocks him back to the last firm print he passed while it walked; a print passed inside a stop is not won
+ok 237 - the half-step breaks the rhythm: a foot lifts and comes back down on its own print, half as hard, no ground gained, and a stop where a walk was due; the same foot lifts again for the real step
+ok 238 - past `far` it marks time: its feet still fall and it still listens, in place
+ok 239 - past its stretch the script is over: it rests and hears nothing
+ok 240 - the head lifts before a stop: 0 through the walk, rising over the announce, 1 as the last foot lands
+ok 241 - the closing, counted: it walks in and stands; he holds still 6 s (4 s Easy); it sniffs, walks off, and its last footfall breaks the wall
+ok 242 - the closing takes nothing: a move while it stands only starts his hold again
+ok 243 - a respawn: before its stretch it starts over (a spare already used stays used); on it, nothing is heard before he has had the grace again
+ok 244 - walking() and along(): the beat's reads
+ok 245 - checkGait: the toy defs are clean, and each fairness fault planted once is named
+ok 246 - gaitsFaults: giants of one name are one creature, a stretch each; two of one name at once are refused, whichever way each is travelled
+ok 247 - usedPrints: the one line of prints its feet land on, the odd strides' places, from its stance to its path's end and a closing's walk off
+ok 248 - THE REST: a stretch that `sleeps` walks on to its path's end once he is past it (a footfall every step, no stop), lies down over 1.6 s and sleeps: nothing is heard or counted again
+ok 249 - lying: 0 standing, eased down over the settle to 1 asleep, eased back up over the rise
+ok 250 - ONE BODY: the next stretch waits for its body; asleep, it gets up over 1.4 s as he comes to that stretch (he may move), then walks on from where it lay, the foot that was next to lift first
+ok 251 - ONE BODY: he is at the next stretch before it has lain down: it gets up from as far down as it has got, and one that had only just reached its path's end walks straight on
+ok 252 - ONE BODY: a stretch that does not sleep stands at its path's end, and the next walks on from there with no getting up
+ok 253 - a lost life: a body in its bed stays there; the stretch after it goes back to waiting for him, its first foot kept
+ok 254 - gaitsFaults refuses an impossible chain in words, each planted once; checkGait refuses a sleeper with a closing
+ok 255 - ONE WHO OBEYS IS NEVER TROD: walking toward him, a foot in the air due down within its reach of him (GaitLink.lands) HOLDS, up, while he walks on through having stood still through its last stop, and comes down the step he is clear; one who STANDS there is waited for a step's time at most (ENG-33U); one who moved in its last stop and was stamped is trod as before; a giant walking his way never holds
+ok 256 - ONE WHO OBEYS IS NEVER TROD, the walk's last foot: he froze within its reach as its head came up for the stop: it stops then, with that foot raised (GaitState.up), never down on him, and the foot finishes its step when it walks again, down on its line a stride on
+ok 257 - IT KEEPS TO HIM: ahead of him on its script with none of it in his view it begins no step: it stands, all four feet down, not listening, no sign, until KEEP_IN of it is back in his view; then it walks on
+ok 258 - IT KEEPS TO HIM, and only then: not when he is ahead of it, not when it walks toward him; a foot already in the air comes down first
+ok 259 - IT HEARS ONLY WHAT IT CAN SEE: a tell whose giant goes out of his view as its head turns lands no stamp; it stands on in its stop
+ok 260 - THE SIGN NEAR HIM, read from its script: none while it walks; growing as its head lifts to announce a stop; whole through the stop, the tell and the stamp; none out of his view
+ok 261 - THE SIGN is drawn over his head, a disc and its flake, the size HUSH says; nothing when it is 0
+ok 262 - IT HEARS ONLY WHAT IT CAN SEE, on the piece: every giant is told what the engine's view shows of it (not only one out of the dark); a move in its window with none of it in the view is no miss; with some of it in the view, a miss
+ok 263 - THE RULE SAID AGAIN: a giant with a line says it after his 2nd put-back on its stretch, then every 3rd more (2, 5, 8), and never otherwise; one with no line says nothing
+ok 264 - THE TOY ROW, PLAYED upright (390x844), the real engine and its camera: he stands back at its stretch's start; no step of it begins while the whole of it is out of his view; it stands for him; he walks up and it walks on; it never hears him with none of it in his view
+ok 265 - THE RULE SAID AGAIN on the toy row, PLAYED in the real engine (the walker given a line): a thumb held down on its stretch is put back again and again, and the guide is handed the line after his 2nd put-back, then the 5th and the 8th, a must on every help setting
+ok 266 - A FOOT THAT GAINS NO GROUND NEVER COMES DOWN ON HIM, AND NEVER WAITS FOR HIM (ENG-33R; ENG-33U): one that walks toward him marks time at its path's end; he stands still on the print of each of its four feet in turn: the foot by him does not lift (a still step: it would come down on its own print, and he is in its reach), the others go on marking time, its clock never stands still and a foot of it comes down within 3 steps; none lands on him; a child's slow walk through under it, moving only while no sign shows, is never put back
+ok 267 - A STILL STEP AT THE HALF-STEP (ENG-33U): he stands at the heel of the foot its half-step is due on: that foot does not lift (no foot in the air, no shadow), the step passes on its own clock with its head coming up for the stop, the stop comes on time, and the walk on after it lifts that same foot and lands it a stride on, clear of him. Far from him the half-step lifts as it always did. Nothing lands on him
+ok 268 - SET DOWN UNDER A FOOT THAT GAINS NO GROUND (ENG-33U): its half-step's foot is in the air when he is set down on its print (a put-back's or a respawn's place): it never comes down on him and never waits: it takes a whole step, a stride on, its shadow showing its full lead on that print first
+ok 269 - a '_' asked of the node after a late descent on 1-1 (V19's mustRise) is refused at graph time by V19's name, on every seed
+ok 270 - a '_' V19 does not overrule is never refused at graph time: the lay lays it or names the miss
+ok 271 - no `pick`: the pool is cut by `feel` as before, section for section
+ok 272 - `pick`: the whole library less what is parked and what the deal holds no type for; `feel` names no stage there
+ok 273 - `pick.refuse`: a section whose `feel` names a refused thing is out; `feel` only excludes
+ok 274 - `pick.refuse`: a socket whose `allow` starts with a refused name stays empty, and nothing else moves
+ok 275 - a stage that TEACHES the hurt floor's lesson lays no hollow by brief before the lesson's showing piece ends
+ok 276 - pits 'lesson': hollows only under the sections that teach or use the hurt floor's lesson (a brick says what it asks; the rest keep their soft pits)
+ok 277 - Easy's chase gap: a gap up to CHASE_LAY.easyGap between a stretch's sections is laid; one past it is refused by name
+ok 278 - layChase applies it on an Easy stage only: a stretch with a 100 px gap is refused by name on Easy, never on Normal (PLANTED: the same lay on Normal)
+ok 279 - a designed count: no top-up (planted: the same toy without it tops up to the goal + 2)
+ok 280 - the level list carries a designed count as the goal, and only where a stage names one
+ok 281 - the dark's toy row: its pool is the frozen one in its order, it says no kit tips, and the real row is back after a throw
+ok 282 - the dark's toy freezes graphs too: none, so a toy roll builds in seconds on a kit with a graph; PLANT: a graph kept is refused by name
+ok 283 - the toy's pool is frozen DATA: a change to a shared brick's sockets in the live pool leaves the toy's rolls identical; PLANT: the pool read live (the old harness) rolls a different stage
+ok 284 - dyPx lays a drop inside its pixel band on every stream, whatever the roll tempo (planted: a fast-rise roll, 3-1 puff shelf 230-250)
+ok 285 - the same drop by dy moves with the roll tempo (the defect: why a dy band cannot hold the depth)
+ok 286 - dyPx draws once, as a dy band does: the stream after it, so the gap and every later roll, is the same as dy at tempo 1
+ok 287 - a dyPx band the lay cannot hold fails the section by name, and dy with dyPx is refused
+ok 288 - a brick's findSpot socket: the first one laid holds the stage's find spot, and the stage is otherwise the same roll
+ok 289 - addFinds: the stage's find stands at its marked spot; with none, the hashed ledge as before (planted, World 1's 2nd stage, the note)
+ok 290 - 1-2 is judged on its own flown rows: Normal reads normal-1-2, Easy easy-any
+ok 291 - 1-2's Normal rows are the flight's figures (sims/out normal-1-2-rise, -dist, -ddist, -bdist), every move
+ok 292 - 1-2's builder envelope is the bands, not the closed form's unflown 230 px double (EN-W: what threw 49% of 1-2's rolls)
+ok 293 - 1-2 is judged by the verdicts now (planted): a 300 px single gap is refused band.out on both settings; 120 px passes
+ok 294 - today's engine passes with its known debt, and the debt is all counted
+ok 295 - a planted literal fails the gate: stage id
+ok 296 - a planted literal fails the gate: a world's prefix
+ok 297 - a planted literal fails the gate: a stage id inside a name
+ok 298 - a planted literal fails the gate: a stage-keyed map
+ok 299 - a planted literal fails the gate: a world number
+ok 300 - a planted literal fails the gate: a world number, reversed
+ok 301 - a planted literal fails the gate: a world list
+ok 302 - a planted literal fails the gate: a world switch
+ok 303 - a planted literal fails the gate: a seed compared
+ok 304 - a planted literal fails the gate: a seed given
+ok 305 - a planted literal fails the gate: a seed list
+ok 306 - a planted literal fails the gate: a layout roll picked
+ok 307 - a planted literal fails the gate: an x place compared
+ok 308 - a planted literal fails the gate: an x place given
+ok 309 - a planted literal fails the gate: an x place set
+ok 310 - what is not code, or not one place, does not trip it
+ok 311 - a known literal that is fixed must leave the list (shrink-only)
+ok 312 - a new file in an engine folder is checked from its first commit; world data, seed lists and tests are not
+ok 313 - the tokenizer reads templates, regexes and comments the way the language does
+ok 314 - knowncheck counts this list's entries, so an added literal or a raised count fails it
+ok 315 - a stage id planted in src/game/clock.ts fails the gate
+ok 316 - a stage id planted in src/game/stageModes.ts fails the gate
+ok 317 - a stage id planted in src/game/ride.ts fails the gate
+ok 318 - a stage id planted in src/game/stillness.ts fails the gate
+ok 319 - a stage id planted in src/game/noise.ts fails the gate
+ok 320 - a stage id planted in src/game/heroNoise.ts fails the gate
+ok 321 - a stage id planted in src/game/saveFile.ts fails the gate
+ok 322 - a stage id planted in src/game/predators/core.ts fails the gate
+ok 323 - a stage id planted in src/game/predators/types.ts fails the gate
+ok 324 - a stage id planted in src/game/predators/world1.ts fails the gate
+ok 325 - a stage id planted in src/game/predators/world2.ts fails the gate
+ok 326 - a stage id planted in src/game/predators/world8.ts fails the gate
+ok 327 - a stage id planted in src/game/predators/registry.ts fails the gate
+ok 328 - a stage id planted in src/game/predators/fixtures.ts fails the gate
+ok 329 - the predator roster is world data (each world's cast), exempt by name with its reason, not silently skipped
+ok 330 - the data-only exemptions hold data only: the roster has no logic, a planted one fails, and its rule is engine code under the gate
+ok 331 - every listed engine file and folder is in the tree (a renamed one would leave the gate blind)
+ok 332 - a new file in src/game/predators/ is checked from its first commit
+ok 333 - laid (normal): each hollow's floor is ONE marked piece at the manifest's depth under the lip, no climb-out, and a zone lip to lip with the floor's top as its hurt line
+ok 334 - laid (easy): each hollow's floor is ONE marked piece at the manifest's depth under the lip, no climb-out, and a zone lip to lip with the floor's top as its hurt line
+ok 335 - without the mark the same kit lays its pits as today (a floor and steps out, no hurt line); with the mark and NO row the roll fails by name
+ok 336 - typed: a hollow is a heart drop with its own look; a world whose painter draws no hurt floor fails drop.look-lies by name
+ok 337 - drop.look-lies covers all three ways: a soft look, a lethal look and the hurt look never stand in for one another (planted)
+ok 338 - hazard.untaught (planted): no hurt drop starts before the END of the lesson's showing piece, none within the row's clearStart of the spawn; the lesson's own chain after `show` passes
+ok 339 - hazard.untaught on a TOWER measures along the way, never by x: a hurt drop storeys down is far from the spawn whatever its x; one within clearStart px of way, or before the showing piece's end on the way, is refused
+ok 340 - hazard.untaught reads the world's own lesson name off the built stage: the stub roll carries its row, and its showing piece's end once a section teaches the lesson
+ok 341 - the level check never stands him on a hurt floor: a hollow too wide to jump is not crossed by way of its floor (planted)
+ok 342 - hurt, Normal, the real engine with the real heartFall and loseLife: 3 falls are 3 hearts, the last one a life; each sets him back on the ledge he left
+ok 343 - hurt, Easy, the real engine: 3 falls are 0 hearts and 0 lives, each a set-back that blinks
+ok 344 - the floor itself is never where he is put back, and standing on it is the fall (no walking the hollow)
+ok 345 - the put-back: a pillar (a mushroom on it, hurt floor on both sides) is never the put-back spot; the last ledge that is not one is
+ok 346 - the put-back: an island (hurt floor on both sides, NO mushroom on it) is a put-back spot: a fall past it sets him back on the island
+ok 347 - the put-back: on a ledge with a mushroom he is put back short of the mushroom, never inside the cap
+ok 348 - the pit painter is the world's data (INT-E): World 1's kit carries it, so dropsOf draws its thorn bed and pits; a world with none paints nothing
+ok 349 - general by data: no engine line says what the floor IS (the grep, counted against the base)
+ok 350 - normal: the same pieces are flown once; a piece moved, broken or taken out after a judge is judged afresh
+ok 351 - easy: the same pieces are flown once; a piece moved, broken or taken out after a judge is judged afresh
+ok 352 - 1-1's built stages (3 proven seeds, both settings): every piece's clean way is the full flights' answer
+ok 353 - the drop judge reads the design's real-engine flight (2-4.md, swingLog.ts): share to 2 points, wait to 0.1 s
+ok 354 - the drop judge agrees with the engine itself (RealPlay at 30 fps) press by press on `long`, every 4th frame of both clocks
+ok 355 - the toy: a liana over `long` laid by place `river` after the liana builds clean on both settings, the river under the liana
+ok 356 - PLANTED: the toy with its logs taken out is refused (riverFaults and levelCheck)
+ok 357 - PLANTED: logs too far apart for the drop are refused by the judge by name, on every roll
+ok 358 - the hop rule gives way only under a liana: gap280 (Normal's row; Easy pairs it with `deep`) passes under one, fails both checks without
+ok 359 - a liana no bank reaches is caught from the log (beat 4); on Easy its river runs at most 80 px/s
+ok 360 - PLANTED (ENG-24f, the lead's ruling 11-19): a liana over a river's TAIL is judged by World 1's FAR rule, never the log-drop share
+ok 361 - the toys' pool is TOY_POOL exactly, by id: none of the bricks that joined W3_LEVEL after 0060fbd26 (the shelves, the shared bounce and shaped-climb bricks)
+ok 362 - PLANT: a brick added to World 3's live pool -> the live pool rolls it, the toy's pool and roll are unmoved (seeds 1-4, Normal)
+ok 363 - PLANT (the lead's ruling 11-30, data not ids): a SOCKET change to a shared brick in the live pool (w3-ledge's sockets emptied) -> the toy's pool is the frozen data and its roll unmoved (seeds 1-4, Normal)
+ok 364 - p is a NOW letter laid by a piece on a clock: a node with none fails by name, one with one passes
+ok 365 - 2-6's draft row: its four wheel nodes (T, X, W, S p) hold their wheels, both settings
+ok 366 - the bar: Easy is never tighter than Normal; both at least 6 frames (0.20 s)
+ok 367 - one margin, GREEN: at the toy's lock every court liana's press on ONE keeps the bar early and late, gen2 clean, seeds 1-4, both settings
+ok 368 - one margin, REFUSED: at lock 0.06 ONE still lands (the old check is blind) but its late side is under the bar, named in gen2's errors, both settings
+ok 369 - the court's catch is never looser than the engine: the traced log-end press lands only if it lands released too
+ok 370 - the court judge is never looser than the engine: 2-9's draft at lock 0.92 Normal is refused, as the engine refuses it
+ok 371 - a section's teapot room keeps its basket and its trough through placeRoom, and passes puzzleCheck
+ok 372 - every seed builds a stage that passes levelCheck (and its puzzle room passes puzzleCheck)
+ok 373 - the same seed gives the same stage; different seeds give different stages
+ok 374 - it is as long as the time model asks (at least 2 minutes for the quick player), by construction and checked after
+ok 375 - Easy and Normal share the layout seed: the same sections in the same order, Easy with narrower jumps and wider landings
+ok 376 - teaching and the opening seconds: nothing hurts early, and the spider tip comes before the first spider
+ok 377 - a harvest lays enough flowers for its goal; a hand-built stage is refused
+ok 378 - the difficulty bands climb world by world and every stage stays inside its own band
+ok 379 - linked pairs are both or neither (A7), props go through the world emitter, the room is placed on the stitched platforms
+ok 380 - local repair before a re-roll: a section that cannot be crossed is swapped at its slot
+ok 381 - a world with no sub-blocks lays exactly what it laid before sub-blocks came in (the curated seeds' geometry holds)
+ok 382 - Easy rolls every socket the way Normal does (the same chance per socket, the same props), only its rules differ
+ok 383 - sub-blocks: one version rolled per use, every version taking its turn before one comes back, Easy laying Normal's
+ok 384 - water on Easy (Matt, 2026-10-28): land falls are soft on Easy, water still costs a life there, and it is warned first
+ok 385 - a purge or gauntlet lays its goal's animals: the top-up, Poisson-spaced, never early nor at a flag; Easy held to easyMode's goal
+ok 386 - the length loop converges: every roll lands in its window (or ships long, said so), and Easy's quick player makes the floor
+ok 387 - a soft pit's way out is one plain jump at a time onto a tread a kid's thumb lands on, at any pitDepth (the kid bot at 85%+)
+ok 388 - a prop's threat is paid from its section's threat budget like a creature's (sockets in order); no threat, nothing changes
+ok 389 - each roll's theme favours a third to a half of a big world's sections: rolls differ more, every section still comes, no rule broken
+ok 390 - Easy's animals are a subset of Normal's: the spacing is decided once, on Normal's plan, and Easy drops from that list
+ok 391 - a liana swings by itself and its perch is sized from the release window (Easy 300 ms, Normal 167 ms); a vine climbs
+ok 392 - World 6's water: a section's water gap is water on any world and setting (a life, warned), and a tide rises over a mudflat
+ok 393 - a soft pit under a liana climbs back to the swing's ledge, never forward to its perch (the swing stays the way over)
+ok 394 - a liana costs what a self-swinging swing takes (wait for the window, ride it), so a liana-heavy stage holds the inspector's 2:00
+ok 395 - a perch past a liana too narrow or too high for the release window is widened, then levelled, rather than refused
+ok 396 - gen2's liana model is the engine's: the same swing numbers and the same release window, or this fails
+ok 397 - a stage's required sections come up on every roll (placed by the plan, never swapped or trimmed away), on Easy too
+ok 398 - a glide gap (World 8): past the double jump on Normal, never past what levelCheck links, laid within it on both settings
+ok 399 - a soft gap (World 8's dark): in a world whose falls cost a life, a gap rule with `soft` keeps a soft pit; the others stay deadly
+ok 400 - a seed whose build fails is never played: the game's road plays a clean seed, the same stage on both settings
+ok 401 - a clean seed is played as asked
+ok 402 - the game's road never builds a gen2 roll without the guard
+ok 403 - Easy is Normal's stage or fails by name: never a plan of its own (the red team's seeds)
+ok 404 - every V-rule breach is a roll error (planted: never left to whether the data happens to carry one)
+ok 405 - a seed whose build throws is walked past, never thrown to the player
+ok 406 - World 2 ground, normal: place 'river' lays the far bank the row's width past 'after', level; the water is a river gap; the crossing is a ride
+ok 407 - World 2 ground, easy: place 'river' lays the far bank the row's width past 'after', level; the water is a river gap; the crossing is a ride
+ok 408 - World 6 ground, normal: place 'river' lays the far bank the row's width past 'after', level; the water is a river gap; the crossing is a ride
+ok 409 - World 6 ground, easy: place 'river' lays the far bank the row's width past 'after', level; the water is a river gap; the crossing is a ride
+ok 410 - place 'river' fails by name: a row the world lacks, a world with no river table, a mirrored section
+ok 411 - World 2 ground, normal: a rolled stage lays each river's water and its logs, fair by riverFaults, and the check passes them
+ok 412 - World 2 ground, easy: a rolled stage lays each river's water and its logs, fair by riverFaults, and the check passes them
+ok 413 - World 6 ground, normal: a rolled stage lays each river's water and its logs, fair by riverFaults, and the check passes them
+ok 414 - World 6 ground, easy: a rolled stage lays each river's water and its logs, fair by riverFaults, and the check passes them
+ok 415 - dropsOf: a fall in a deep river is a life in its water, in a safe one a splash back to the bank he left; a log is never a floor
+ok 416 - checkStage holds every log river to riverFaults (planted: logs pulled out of step, a near bank cut under the board)
+ok 417 - World 6's own kit (6-2, its sections, its finish-free roll) lays a river section from World 2's rows, fair and clean on both settings
+ok 418 - drop.unwarned: painted water wants Dot's line at the FIRST water only, no sign; a dark void still wants both, every time (planted)
+ok 419 - floor.unmarked: a gap laid AS water, or inside a river, is marked by its water; the same gap with no water is unmarked (planted)
+ok 420 - a river row's petals ride its logs on the built stage, and the check holds them reached (World 2's rows, both settings)
+ok 421 - gen2 1-1: one golden seed, in the seed perch's own find socket (16 proven seeds and Roll A, both settings)
+ok 422 - the bar: four counts, the bite the fourth, out of a creak at the end of the third; Easy stretches it; the count reads 1-4
+ok 423 - the lay: a snap row is stones 80 px wide, solid, painted by the pad piece, biting on the row's bar; a wave each a count later
+ok 424 - the window against 2-5.md's flight (out/snapClock-*.txt): within 0.05 s, never over it
+ok 425 - snapFaults: the toy rows are fair on a built stage; padFaults leaves snap stones to it (one model per rule)
+ok 426 - snapFaults: each rule, planted on a built pond, is caught and names itself
+ok 427 - snapFaults by setting (BUILD-25): a Normal build skips Easy's comparison (its Easy twin is what Easy plays); an Easy build, and a call with no setting, still judge it
+ok 428 - PadRow.clock (BUILD-25, 2-5.md "one count for the whole river"): two rows naming one clock keep ONE bar; two bars under one name throw; unnamed, each row its own
+ok 429 - level with the banks (ENG-25c): every floor of a snap pond stands with its top level with the banks, as 2-5.md's flight flew it
+ok 430 - in play: a snap stone is a floor always; it bites only on four, out of its creak; the bite HOLDS him (no knock off the stone)
+ok 431 - the straddle (ENG-25c, the lead's ruling 11-19): a stone bites him only when his MIDDLE is over it, not one his toes barely touch
+ok 432 - SNAP_FAIR cites 2-5.md's flown tap (13 frames) and its rulings
+ok 433 - the jaw's frames read as the bar: counts 1-3 open a notch each; four claps (SNAP) and holds shut (SHUT); five on the sheet
+ok 434 - a teaching row (R-165.337): the bite jolts and holds him as any bite does, and costs no heart; planted: the same row without freeBite costs one
+ok 435 - the wide stone's model (snapBeat) against the flights: BUILD-29-b's Normal 130+60 and ENG-STONE29's Easy 130+90, count for count
+ok 436 - the wide stone laid: 130 px wide, its own band, 80 px rows unchanged
+ok 437 - the wide stone at its measured band passes on a built stage and keeps the counts; the 80 px stone is judged as before
+ok 438 - the wide stone refused, each by name: 30 px of water (off the beat), Normal water on Easy, too wide, a count unflown, 4 in step, a mixed run, a knife-edge count
+ok 439 - the kit: a sweeper with one pass (Post.passes 1) calls it, then never another, however long he stays in its stretch
+ok 440 - the kit: a sweeper whose one pass is spent never turns its head again (no re-check, no glance); one with no budget keeps glancing
+ok 441 - the lay: on fork 0 the moss carpet lies on the fork just past where the collapse stops, one perched eagle past it, its one pass toward him
+ok 442 - the lay refuses by name, laying nothing: a short fork, ground that breaks, a rock in the cover, the last stretch, a stretch already watched (a flag where its post must stand is MOVED: the next test)
+ok 443 - real engine, Normal: he arrives at a full run and the screech comes at once; the warn shows 2 s before the eye starts across
+ok 444 - real engine, Normal: running on through the still fork, the eagle dives on him (a heart); stopping in the moss and holding still, never
+ok 445 - real engine, PLANTED: with its eye crossing his way (the kind's passAt far taken away, facing 1) a runner who never stops gets through untouched; toward him he does not
+ok 446 - real engine, Easy: the still fork's one pass is harmless even to a runner (Easy's first pass is free, core.ts sparedPass)
+ok 447 - a flag where the post must stand: the lay moves it past the post, on the fork before the next crack; with no room it refuses by name
+ok 448 - a tip id is said in its Dot row's words, and a move row arms the move watch
+ok 449 - a tip id with no Dot line fails the roll by name and is never shown
+ok 450 - no catch bough is laid under a river's water on a tower storey: the water is what lies under its banks' ends
+ok 451 - PLANTED: read as the pond-only rule did (a ride river is not a wheel pond), a bough is laid in the water under the bank (RED)
+ok 452 - going down, an end no catch fits under, 146 px from the right side, runs on into that wall (R-165.668, the kit's 3-1 Easy 2)
+ok 453 - going down, an end no catch fits under, 146 px from the left (mirrored) side, runs on into that wall (R-165.668, the kit's 3-1 Easy 2)
+ok 454 - an end further than a catch's width from the side is never run on into the wall by rule 4d (the reach is TOWER.catchW; the kit's 3-1 Easy 2)
+ok 455 - no catch is laid closer than his body under a tall piece's underside (the kit's 3-1 Easy 2, as dumped)
+ok 456 - no catch is laid closer than his body under a tall piece's underside (the kit's 3-1 Easy 2, mirrored)
+ok 457 - going down, an end no catch fits under, 147 px from the right side, runs on into that wall (R-165.668, 3-1's list entry 79, Easy)
+ok 458 - going down, an end no catch fits under, 147 px from the left (mirrored) side, runs on into that wall (R-165.668, 3-1's list entry 79, Easy)
+ok 459 - an end further than a catch's width from the side is never run on into the wall by rule 4d (the reach is TOWER.catchW; 3-1's list entry 79, Easy)
+ok 460 - no catch is laid closer than his body under a tall piece's underside (3-1's list entry 79, Easy, as dumped)
+ok 461 - no catch is laid closer than his body under a tall piece's underside (3-1's list entry 79, Easy, mirrored)
+ok 462 - versionCombos: every drawable combination, an Easy-only twin left out
+ok 463 - 1-1 with a goal version that climbs out of the corridor: re-laid with its level version, never a throw (24 seeds, both settings)
+ok 464 - swim.ts: he floats a set depth under the top, a dive stops at the floor, shallow water is waded, the lines are short
+ok 465 - 6-7's shipped rolls: the well holds calm water, down a wade and up to its lip, never over the floors; 6-7 loads the swim sheets
+ok 466 - the root well in the real engine (sideways): a wade, then the water up, the first swim, swimming, diving, out by either bank and by a flick
+ok 467 - the root well in the real engine (upright): a wade, then the water up, the first swim, swimming, diving, out by either bank and by a flick
+ok 468 - the deadly water still costs a life, beside calm water that never does
+ok 469 - carrying the root-stone he never swims: it is heavy, he walks the bottom
+ok 470 - 7-5: the quick route swings on every liana and climbs every brown vine of these sections, every roll, Normal and Easy
+ok 471 - 7-9: the quick route swings on every liana and climbs every brown vine of these sections, every roll, Normal and Easy
+ok 472 - a toy: a perch between two lianas is walked from where the let-go sets him down to where the hop catches the next one
+ok 473 - 1-2 (normal): a thumb-held run is carried through every chain on a steady beat (layouts 1, 2, 3)
+ok 474 - 1-2 (normal): one stray jump press is carried on the teaching chains as often as the finale's worst, and never drops him in the lesson
+ok 475 - 1-2 (easy): a thumb-held run is carried through every chain on a steady beat (layouts 1, 2, 3)
+ok 476 - 1-2 (easy): one stray jump press is carried on the teaching chains as often as the finale's worst, and never drops him in the lesson
+ok 477 - 1-9's lines are the story keeper's, word for word (reference/story/lines-1-9.md, KEEPER-19), and the stage says them
+ok 478 - 1-9 the arc beat for beat, on every roll and both settings
+ok 479 - 1-9's boas: the designed eleven on both settings (no top-up: its goal is petals), each beside its tool; two eagles
+ok 480 - beat 2: the freeze boa a root step below the bough he stands on, inside its engage from the step's edge, so a rear can't reach him there
+ok 481 - beat 7: he is on the creaky limb (Normal) when the roost's boa rears, and the bough under the limb is the soft moss, never a pit
+ok 482 - every teach line 800 px or more before the boa it teaches, with no boa between (rule 6)
+ok 483 - Easy is never harder than Normal: no more boas, no fewer flags
+ok 484 - 1-9's golden seed: one a roll, both settings, in the first rest (after the stair), never inside a boa read or a teach, a hop over its root
+not ok 485 - R-165.312: raw seed 1 keeps the roost boa on its roost (flag placer) # TODO R-165.312: the flag placer, an engine job after release 1
+ok 486 - the boulder stair's second boulder leaves its bough flush or at least Pokey's width each side, both settings (VAR-19d)
+ok 487 - 2-1's lines are the story keeper's, word for word (reference/story/lines-2-1.md, KEEPER-21, t-story@50da9e58), and the stage says them
+ok 488 - the row: 2-1 rolls from its own kit (World 2 with 2-1 rows), CLEAN on both settings, the arc beat for beat, only its own bricks
+ok 489 - the rivers: every 2-1 row lays fault-free; Normal deep where the design is deep; every Easy row the splash-back kind, its logs as long or longer
+ok 490 - the village at the gate (2-1.md beat 11; the keeper's canon: doors dug into the bank, PLEASE BE PATIENT): laid on the gate's bank, before the exit
+ok 491 - the drops tell the truth: every splash-back river is drawn as the shallow backwater, every deep one as deep water
+ok 492 - Dot teaches before the thing, with time to read (level.md rule 6): each teach line 800+ px before its river, nothing deep between; the first deep river warned in the keeper's words
+ok 493 - 2-7's lines are the story keeper's, word for word (reference/story/lines-2-7.md, KEEPER-27 t-keeper-27@0614ae0a), and the game says them
+ok 494 - 2-7 is gen2's: its own row and kit, the hand build deleted (new replaces old)
+ok 495 - 2-7: every roll lays the arc beat for beat, out right, down the weir, home left, on both settings
+ok 496 - 2-7: out, every river flows AT him; home, every river flows WITH him (left); Easy lays no deep river home
+ok 497 - 2-7: the mail boat waits on the home leg and docks before the jetty; the post lays its doors on the way out; the weir dresses the column
+ok 498 - 2-7: Dot's `handover` starts 3 s at a full run after any other line (Normal's WATER_WARN at the spawn), `race` after it
+ok 499 - 2-7: way.2-7's moment, the 4th letter, is posted 3 s at a full run past the jetty's last line (`race`) on every roll (BUILD-27d: the 1st letter fell on the handover)
+ok 500 - 2-7: Dot's `turn` is said on the weir, 800+ px of his path before the first river home, nothing that hurts between (rule 6)
+ok 501 - 2-7's race ends at the home jetty with the keeper's lines (`win` Dot's, `lose` Pokey's), and the hand-over and race challenge are story lines (Dot's), on every roll
+ok 502 - 3-1's beat 2 lays the two roots (the introduce), beat 5 more roots and a longer drop, and nothing bouncy lays before beat 7 (the list's first 8 entries, both settings, built stage)
+ok 503 - the toy's ocelot is picked on the stone's floor (R-165.628), its round short of the patch's reach (THE CALL's rule, 12-02); PLANT the old any-floor pick takes a long floor's ocelot off the stone's floor
+ok 504 - the toy: World 3's own stone and patch rows laid by gen2; the ocelot fears the spore and answers the lure in World 3
+ok 505 - THE CALL's verdict on the toy's real roll (lureLay.ts callFaults, THE CALL's rule, 12-02): fair as laid; the stone moved 700 px off -> named; the luck toy (its round over the patch) -> named a luck clear (planted reds)
+ok 506 - in play: rung, cleared: called onto the patch with no cloud, it looks, and on the cloud (out 0.3 s) it yawns home
+ok 507 - planted: the clock gate off -> it is taken the moment it reaches the patch, with no cloud
+ok 508 - planted: the stone silent -> it never comes, and is never taken
+ok 509 - one ring per call: rung again while its call is out the stone hums and makes no sound; back on its round, it rings again
+ok 510 - w3-31-shaft-drops declares its level jump as a hurt place and its two walk-off drops plain
+ok 511 - on the real row the combine's gap builds as one hurt hollow: thorns (a heart) on Normal, moss (soft) on Easy
+ok 512 - every 3-1 signature brick names exactly one sky lip, on one of its own pieces, kept on Easy
+ok 513 - 3-1's kit lists the lip prop; World 3's shared kit does not (no other kit's roll moves)
+ok 514 - on every roll of 3-1's real row, both settings, the signature lays a named lip and a glow dark carries the sky over it
+ok 515 - 3-1's trimmed code asks one climb and one bounce beat, and the tower holds two shapes of each (more pieces, never fewer), and one floating
+ok 516 - 3-1's falling floating beat (Sf1_<) holds World 3's floating brick, w3-shelf-hops, on every roll (4 seeds x both)
+ok 517 - PLANTED: w3-shelf-hops out of the pool -> no roll lays a falling floating brick in the beat
+ok 518 - every c and b beat of 3-1 is laid by the tower bricks of its kind, and every brick is laid and counted (4 seeds x both)
+ok 519 - PLANTED: a brick taken out of the pool is counted by no roll, and the beat is laid by its other shape
+ok 520 - w3-cap-down's lip lies past a double from the entry shelf at every lay (the bounce is the beat's way)
+ok 521 - PLANTED: w3-cap-down's ledge back at 240-260 lets the double reach the lip (the check goes red)
+ok 522 - every down tower brick declares its widest roll at least 10% under a storey (1026 of 1140 px, Easy's pad counted)
+ok 523 - PLANTED: w3-cap-steps back at its box-4 widths (960 px of widths, 1152 declared) is refused by name
+ok 524 - w3-still-dark: with the brief teaching the stillness, n1 is laid a teach by it on every seed x both
+ok 525 - w3-still-dark: a short safe dark, one sleeping glowworm, a walk-off drop 8-20 px across, every shelf at least 120 px
+ok 526 - PLANTED: the stillness key out of the brief -> n1 is laid back as a practise (the check goes red)
+ok 527 - PLANTED: w3-still-dark's teaches removed -> no section teaches the stillness, n1 is no teach of it (the check goes red)
+ok 528 - unfilled: every slot filled at once, each section at most its cap (the matching the deal and the lay ask)
+ok 529 - the deal: a node is not dealt a type no section of its job has (was 38 fresh graphs in 200: a combine dealt bounce or climb)
+ok 530 - the deal stays the deal: a re-typed graph keeps the caps, the neighbours and the windows (its node code is clean when laid clean)
+ok 531 - the yield floor: of 30 fresh 1-1 seeds at least 12 lay cleanly on BOTH settings (was 0 or 1; the probe measures 200)
+ok 532 - a roll the search returns clean carries no after-rule; one it returns refused says so on that setting (rollUnmet is rollErrors, placed)
+ok 533 - a clean roll that came through a repair or a re-roll replays from its packed plan to the same stage, on both settings
+ok 534 - pacing the climb changes only what the plan keeps: a paced lay laid again from its plan, unpaced, is the same stage
+ok 535 - lift: a slot asked to climb takes a section that climbs at least that much (V19b's repair)
+ok 536 - a node's record keeps its fields in the order the stage lock fingerprinted: the count after the type
+ok 537 - the copies halve from the largest down to 4 px, are made once a colour, and glowPic is still the largest
+ok 538 - pickGlow: the smallest copy still at least as big as the glow on the screen: never drawn larger than painted, never shrunk to less than half; size unknown, the largest
+ok 539 - glowScale: the scale the engine gave for ITS canvas while it draws the world; any other canvas, or after it is done, unknown (0)
+ok 540 - glowScaleNow: the engine's word where it gave one; else the canvas's own transform (a scale, turned or not); no transform to read, unknown
+ok 541 - the golden snake is the game's snake (on unless ?snake=classic)
+ok 542 - the strike lunges forward and the rear-up lifts the head
+ok 543 - a defeated snake lies flat and still
+ok 544 - 2c: the rock is solid from its face in to the rim, down to its last rows; it is only ever raised
+ok 545 - 2c: every world's face line (the soil's and the river's cut) has 25 points (World 1: its old 9), starting at the corner or in
+ok 546 - 2c: the solid bank end and its step copies are baked again when the phone takes their canvas back (LESSONS D6)
+ok 547 - the guide's rect is clear of the phone's insets, sideways and upright, and never wider than the fallback's
+ok 548 - planted: a bubble placed hard against the right edge sideways stays out of the 48 px notch band with the rect; it did not without
+ok 549 - the harpy crouches, slides, leaps, stomps, then stands dizzy before it walks again
+ok 550 - it warns for over half a second before it slides, and the warning is a crouch with a "!"
+ok 551 - the slide only hurts during the slide, the shockwave only during the quake, and a jump clears the shockwave
+ok 552 - the stomp lands with an impact once, back on the ground, and the harpy stays on its own ground
+ok 553 - it is dizzy long enough to hit, and rests before attacking again
+ok 554 - a far-away harpy just patrols
+ok 555 - every state and hit reaction has a drawn pose, and the journal, badges and fight table know the harpy
+ok 556 - night harpies show up from World 6, never earlier, and only where there is room to slide and stomp
+ok 557 - Dot's guide on Help (Easy): the ladder's move line and step line each come up once, after the double was taught
+ok 558 - Dot's guide on Tips (Normal): the ladder's move line and step line each come up once, after the double was taught
+ok 559 - Quiet: no ladder line in her bubble (the step still grows and the offer still shows: the engine does those, helpLadder11.test.ts)
+ok 560 - planted: the old path (her tip rules) holds the help back on Tips: not up in 5 s
+ok 561 - a line that is not the ladder's goes the old way
+ok 562 - the engine's "passed" takes a ladder line down (DotGuide passedLine clears by the engine line's key)
+ok 563 - liana toy easy, screen: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+ok 564 - liana toy easy, pad: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+ok 565 - liana toy easy, keys: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+ok 566 - liana toy normal, screen: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+ok 567 - liana toy normal, pad: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+ok 568 - liana toy normal, keys: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+ok 569 - 3-2 easy, touch: three drops off the root into the water, the creep line once, at the 3rd
+ok 570 - 3-2 normal, touch: three drops off the root into the water, the creep line once, at the 3rd
+ok 571 - 3-2 easy, pad: the root's creep has no taught words for a pad: three drops say nothing, logged untaught
+ok 572 - 3-2 easy, keys: the root's creep has no taught words for a keys: three drops say nothing, logged untaught
+ok 573 - 1-2 easy, screen: three falls short at a gap, the jump line once, at the 3rd
+ok 574 - 1-2 easy, pad: three falls short at a gap, the jump line once, at the 3rd
+ok 575 - 1-2 easy, keys: three falls short at a gap, the jump line once, at the 3rd
+ok 576 - 1-2 normal, screen: three falls short at a gap, the jump line once, at the 3rd
+ok 577 - 1-2 normal, pad: three falls short at a gap, the jump line once, at the 3rd
+ok 578 - 1-2 normal, keys: three falls short at a gap, the jump line once, at the 3rd
+ok 579 - 1-2 easy: standing past the piece resets its count; time and a pause between put-backs do not
+ok 580 - 1-2 easy: Dot never says two help lines at once: the stuck helper's line waits while the rung's is up, and comes after
+ok 581 - 1-2 easy: a rung line still waiting for her card is dropped the moment he stands past its piece, and is not said
+ok 582 - 1-2 easy: a rung line dropped unseen (45 s and never on her card) is not said: the next put-back there says it again; once seen, never again
+ok 583 - 1-2 easy on Quiet: the line she will never show keeps its mark when it is dropped: not sent again at later put-backs
+ok 584 - 1-1 keeps its own ladder: no rung there
+ok 585 - the measured seams are of the sheets that ship (re-run tools/art/hfnext/clipde.py --write after any clip sheet change)
+ok 586 - no colour pop at any bridge seam (each seam step <= max(2 x the bridge median, 0.5) dE and < 1.0 dE)
+ok 587 - a creep starts on the first picture of the cycle and runs through every one, one cycle a stride
+ok 588 - hanging still is the one-paw picture, with a gentle sway
+ok 589 - every picture hangs from its grip on the rope line
+ok 590 - each creep counts its travel from where it began, and hanging still is no travel
+ok 591 - the rope gives under him: nothing at the posts, most when he is in the middle, his hands at the bottom of the V
+ok 592 - the horn is a sound of its own: the synthesized far horn, no recorded effect in its place
+ok 593 - normal: the horn sounds once as he passes it; never before, never again (a re-cross, a respawn); no words, no hurt
+ok 594 - easy: the horn sounds once as he passes it; never before, never again (a re-cross, a respawn); no words, no hurt
+ok 595 - a. the level is a pure function of distance: silent past its reach, loudest near, monotone, Easy louder and never over 1
+ok 596 - a2. the row's reach (the level's own number): a longer reach is heard further, still monotone, Easy still louder, never over 1
+ok 597 - b. the voice: one looping hum on the effects bus, started by a level over 0, eased to each level, let go when its level goes stale
+ok 598 - c. the conductor makes no hum while muted or while the sound is not running (the app away); it does on the effects bus otherwise
+ok 599 - d. on the toy the level rises as he walks to the point; and a run is frame for frame the same with the hum row and without it
+ok 600 - dry leaves: a sound every step walked, a creep quieter, standing none, off the leaves none
+ok 601 - the border: the hush is 0 before its x, 1 past it, and goes back over it
+ok 602 - the last lantern and the edge glow
+ok 603 - each row is checked in lay.ts (a planted fault each)
+ok 604 - the toy as laid: lanterns are checkpoints and lantern posts, the curtain a cover, the ocelot a tangle kind
+ok 605 - the tangle on normal: back at the last lantern, a heart, a put-back, the hunter reset
+ok 606 - the tangle on easy: back at the last lantern, no heart, a put-back, the hunter reset
+ok 607 - the tangle on the last heart (Normal): a life lost, and still ONE put-back for the help ladder
+ok 608 - on the engine: the hush past the border only, the hum unsounded there; leaves make sounds and rings; the curtain covers; Dot at the lantern
+ok 609 - every press of one swing: the judge leaves the liana and flies exactly as the engine does, to the pixel, back-swing hops included (R-165.285, R-165.294)
+ok 610 - a let-go over drifting logs: the judge's own landing (letGoFall + fallOnLog, what lianaDrops counts) is the engine's, at the river's clock as he presses (R-165.294)
+ok 611 - a no-steer air frame: airStep coasts as the engine does and brakes at airStop only with Down held (R-165.297)
+ok 612 - the take-off frame and the run-up: takeOffStep and groundStep fly as the engine does, every speed and steer (R-165.297)
+ok 613 - an in-world label is moved inside the screen margin, never cut at either edge; one already inside is left where it is
+ok 614 - a stage left from the pause menu files what the run did, once
+ok 615 - a run that already ended is not filed again when the stage is left
+ok 616 - a Game Over then Continue, then the map: the left part is filed on top of the Game Over, once
+ok 617 - 7-7's Thorn Gate: the run that steps into it is filed once, as a stage left (things-3b)
+ok 618 - a trunk too tall to jump is climbed, never jumped or glided through; one a jump clears is no wall
+ok 619 - a limb trap has no handle: a blow never lets it go; its limb giving way does, at once (the creak was the tell), and it lands
+ok 620 - a limb trap is laid only where it comes down BESIDE an animal, never on one, and never with no limb
+ok 621 - on the real 1-5, he rides the den's limb down: it falls as the load and the snake it lands beside glides off; he is not hurt
+ok 622 - her marks are a gen2 goal: every mark a section holds is laid, the goal is four in five of them on Normal and 65% of that on Easy
+ok 623 - the HUD counts her marks, and Dot explains the locked exit in the keeper's words
+ok 624 - the engine says the keeper's line at 1-5's sealed door, not the counting line (engine.ts: stagePlan sealedLine before goalLine)
+ok 625 - litRing: inside a lit light's ring (measured to his middle) only; a sleeping light until it wakes, a clocked one in its window
+ok 626 - upOf: lit, the ocelot sees him at any height; dark, its own sight.up (40)
+ok 627 - TOY: a sloth creeping a 190 px root over an ocelot at the root's speed: dark, never noticed; lit, noticed and told, both settings
+ok 628 - a. the pure watch: rung 1 then rung 2 on ground already seen, each once a place; new ground restarts the clock; Easy sooner
+ok 629 - b. on the toy: a wanderer hears rung 1 then rung 2 (the place's words, a point toward it); a quick walker never does
+ok 630 - c. one voice: Tips and Help say it, Quiet does not; the stuck watch keeps quiet where it runs; a stage with no places has none
+ok 631 - d. only Dot's LOST help points when its perch has no room, and is held there; every other pointing line hovers beside him as before
+ok 632 - 5-M seed 1, sideways: a full playthrough: the mark and five warnings cut, every trail walked, the ending and the clear
+ok 633 - 5-M seed 38, sideways: a full playthrough: the mark and five warnings cut, every trail walked, the ending and the clear
+ok 634 - 5-M seed 75, sideways: a full playthrough: the mark and five warnings cut, every trail walked, the ending and the clear
+ok 635 - 5-M seed 1, upright: a full playthrough: the mark and five warnings cut, every trail walked, the ending and the clear
+ok 636 - 5-M seed 112, upright: a full playthrough: the mark and five warnings cut, every trail walked, the ending and the clear
+ok 637 - 5-M the hard way (upright): the chair, the silk line and a polite cup of tea each hold her a moment, cost nothing, and lead nowhere
+ok 638 - room 1, DON'T SIT: the soft chair holds her (no jump gets her off it), she wiggles free and is popped back the way she came; the sapling bends her onto the ledge
+ok 639 - room 2, DON'T EAT: the beetle by the door eats its cake and falls asleep as she comes in; two plates, one Meeca: a cake on the far plate brings the other beetle
+ok 640 - room 3, HANDS OFF THE SILK: the silk line holds her and drops her, never higher than she caught it; a pinecone thrown up snaps the knot and the ladder unrolls
+ok 641 - room 4, NO TEA. BE RUDE.: manners get a cup and a sleepy moment, the arch cannot be walked through, tea tipped from the floor sends the lift up alone (the post sets the table again), from the lift it lifts her over
+ok 642 - room 5, DON'T STOP TO LOOK: the steps show only in Flicker's light; the pit under them is soft, with a way out
+ok 643 - the carving: the circle carves only at a trunk, she cannot walk on past one she has not marked, and through the camp she tiptoes
+ok 644 - Easy's sparkle comes for going back and forth with nothing changing, not for standing about; Flicker's hints only when asked, a step at a time
+ok 645 - the trails' floor, in the engine: walking along it never gets her through a section, and hopping without climbing never gets her past a trunk
+ok 646 - she has no leaf: a jump held all the way over a gully never glides; she drops into it, and its stairs lead back
+ok 647 - 5-M on Easy, upright: a full playthrough (the stage as Easy makes it), no heart and no life lost
+ok 648 - the puff field is drawn in pieces that end, run end to end, and cover the whole bank, at any time and x
+ok 649 - every engine-built stage stands up: 16 layouts, Normal and Easy
+ok 650 - a stone step seated on a deep bank stands; the same stone moved over air still FAILS (planted)
+ok 651 - walking off a catch ledge that starts at a lip's x, toward the run: he stops at the rock's face and stands there (both settings)
+ok 652 - the same mirrored: a run's LEFT end a lip, its catch ledge left of it (both settings)
+ok 653 - thrown slowly off a lip and steering back under it (expert Normal s6 at 4-7's lip E): he slides down the corner onto the catch ledge, never into the rock
+ok 654 - jumping up under the lip's undercut from the catch ledge, steering into the rock: never into it from below or the side
+ok 655 - the face is the drawn face: the drawing reads the same numbers; the top is the crust's half; the points are breakFace's
+ok 656 - 4-7: every floor that meets a run's body (the lips' catch ledges, the basins, the pipe step): walked toward the rock, he stands against its face (both settings)
+ok 657 - normal: the toy lays with its lip, and the level check reaches the high ledge's petals and the shrine
+ok 658 - normal: nothing pressed takes the low road (down on the slope, on to the floor); Jump at the lip takes the high road (the ledge)
+ok 659 - easy: the toy lays with its lip, and the level check reaches the high ledge's petals and the shrine
+ok 660 - easy: nothing pressed takes the low road (down on the slope, on to the floor); Jump at the lip takes the high road (the ledge)
+ok 661 - the builder's check (planted): a low road into a pit, and a lip with no high road, do not lay
+ok 662 - normal: the real-engine search takes both roads: the shrine and every petal on the high ledge, no place strands him
+ok 663 - easy: the real-engine search takes both roads: the shrine and every petal on the high ledge, no place strands him
+ok 664 - every painting is an inventory row, its file in the build, drawn at its world size against Pokey
+ok 665 - a hole is a patch on the cell lines, a slit a 128 x 160 box on them; the lay refuses either off them
+ok 666 - Dot tangled loops 1-2-3-2, a frame every 0.18 s
+ok 667 - normal: hanging still on the net under the knot sends Dot; she picks it, the net unrolls, he climbs across and onto the ledge
+ok 668 - normal: climbing through the knot's patch without stopping does not send her; the tied net cannot be climbed
+ok 669 - easy: hanging still on the net under the knot sends Dot; she picks it, the net unrolls, he climbs across and onto the ledge
+ok 670 - easy: climbing through the knot's patch without stopping does not send her; the tied net cannot be climbed
+ok 671 - Easy: she picks faster than on Normal (DOT_HELP_EASY)
+ok 672 - the "New look coming soon" tag is on Worlds 9 and 10 only, from the list each rebuild trims (World 8 rebuilt, 2026-10-31)
+ok 673 - UI-20: the store build never shows the tag
+ok 674 - a thumb at rest does nothing, and a small wobble is ignored
+ok 675 - sideways runs, either way
+ok 676 - down ducks and up jumps
+ok 677 - running with a little downward drift never ducks or jumps
+ok 678 - the anchor follows a thumb that runs past the radius, so reversing is instant
+ok 679 - the knob stays inside the ring
+ok 680 - normal: in the real engine, a patience spot that finishes records its moment, patience:<id>:done, once (B's as its pad lands him, A's as it unrolls)
+ok 681 - easy: in the real engine, a patience spot that finishes records its moment, patience:<id>:done, once (B's as its pad lands him, A's as it unrolls)
+ok 682 - Dot's perch keeps off his box, centred on his middle (pokeyRect)
+ok 683 - the zone ahead of him on a vine reaches as far each side of his middle (aheadZone)
+ok 684 - the ledge under his feet is the one his box stands on: a ledge ending 10 px left of his middle is under him (landingRects)
+ok 685 - the HUD goes see-through over him only where his box is (needsUnder)
+ok 686 - every stage the game builds keeps the petal rules (Worlds 1-10, Normal and Easy, rolls 1-2)
+ok 687 - the rules themselves: a crowded screen, a row and a petal below a jump are caught
+ok 688 - spread out (Matt, 2026-10-30): the long petal-free stretches are few; every world but its special stages runs at most 2 screens without a petal
+ok 689 - gen2 1-1 Roll B's dip pockets are found, each narrow and closed in by higher banks
+ok 690 - no stage outside gen2 World 1 (Worlds 2 to 4, whichever generator builds it, and any World 1 stage the old one builds) has a pocket: their ground draws exactly as before
+ok 691 - recorder: three double jumps and two bounces in one stage log one move + two use (double), one move + one use (bounce)
+ok 692 - recorder: off (the store build, no tester) logs no move and no use
+ok 693 - UI-8: the engine runs each power-up for the time the HUD pod empties over, from one table
+ok 694 - checkPredator: a want-only kind is fair; a kind with one ordinary way still is not (planted)
+ok 695 - its want met calms it for good: phase 'calm', no tell, no act, no hurt; no other way beats it after
+ok 696 - the test room passes the level check: every room can be solved, and nothing in one can be lost for good
+ok 697 - a room that cannot be solved fails: no acorn for the plate, no beetle or no cake for the far plate, no acorn for the basket
+ok 698 - standing on a plate is not holding it down: a gate wired to one plate he must stand on never lets him through
+ok 699 - a thing that can be lost with nothing to bring it back fails the check
+ok 700 - carrying is walking only: a plate up a ledge he must jump to cannot be reached with the acorn in his hands
+ok 701 - the rest of the stage is walked as it stands once the rooms are solved: gates open, lifts at both their stops
+ok 702 - 1. the crumble tip is on the card BEFORE he reaches a wide crumbling shelf, though the level's long card is up (the shelf's near end, a hazard comes in)
+ok 703 - 2. a laid aside starts within 8 s and 600 px of its moment, or never: here a long teach card is up, so it is dropped, not said in another beat
+ok 704 - 2b. a laid aside with nothing in its way starts at its moment
+ok 705 - 3. a card read in full gives way to the line waiting behind it (Tips' 30 s gap or not): it is not held ~3x its reading time
+ok 706 - (c) the gap lesson brought forward does not spend a busy slot: the headwind teach after it is said (Tips, the phone)
+ok 707 - the kind is fair (checkPredator) and its world lists it; a planted fault is caught
+ok 708 - Easy is never harder in any number (tell, chase, search, tip shadow, hearing, edge pulse)
+ok 709 - ASLEEP it sees nothing: a sloth walking in its light does not wake it; it drifts its loop and never leaves its rail
+ok 710 - a noise in reach wakes it WARY: it goes to the spot along its rail and looks; seeing nobody it sleeps again
+ok 711 - WARY, a still sloth in the open in its light is safe; moving in its light turns it HUNTING only after its full tell
+ok 712 - losing him: still in cover for the calm-in, or in a lantern's light; then it searches the spot, goes wary, then sleeps
+ok 713 - the feeling tip: while HUNTING it finds a sloth still in the open, only after its shadow; asleep or wary it never touches
+ok 714 - the rail never leaves: a long hunt back and forth keeps the head on its rail and between its ends
+ok 715 - the lay row: a rail is checked (left to right, in the world, its loop on it, its head on its loop) and laid as one cast animal
+ok 716 - the toy on CastPlay: one rail hunter, asleep; a thrown noise wakes it; the catch is raised as a tangle
+ok 717 - the toy's pieces: two moss curtains under its rail, the lantern past them, the rail low enough for the tip
+ok 718 - after a catch (the tangle), the hunter is reset: asleep on its loop, its tip up, no search, its rail kept
+ok 719 - asleep outside its loop it drifts back at its rest speed, every frame, both settings; a planted copy of the old clamp is caught
+ok 720 - realPlay bare: on 1-4 he runs on past where the stage's own walls stood (a sim's world is the sim's)
+ok 721 - realPlay bare: on 1-5 he runs on past where the stage's own walls stood (a sim's world is the sim's)
+ok 722 - realPlay bare: on 1-1 he runs on past where the stage's own walls stood (a sim's world is the sim's)
+ok 723 - the limited bot: without the double (no second jump made) or the bounce, it stops short on 1-2, where the full bot finishes
+ok 724 - the ring's animals he beats are in the stage's count of predators beaten (a fixture built from the ring plan)
+ok 725 - a guardian's summoned animals are still not predators beaten (the rule the ring was caught by)
+ok 726 - the broken top is never flat: teeth at uneven depths, no level step, inside the cap
+ok 727 - rolling: a nut is set off by his x, drops in for its tell (0.5 s+), lands and rolls at him slower than his run; from the drop to him at a full run is 1 s and more
+ok 728 - rolling: rollMeetX is where the real engine meets him at a full run (a nut touches him there; a fruit passes over him there or nearer its drop), both settings
+ok 729 - rolling: a hop as it closes clears a nut (no touch, he runs on past it), both settings
+ok 730 - rolling: running, walking or standing under a fruit is never a touch (its arc is phased to him: mid-arc over his drawn head by 15 px+), both settings
+ok 731 - rolling: jumping into a fruit as it comes over is a touch
+ok 732 - rolling: a teach (before the first crack) only bumps him back, no heart, and is spent; after the crack the same nut costs a heart
+ok 733 - rolling: on a respawn every hazard ahead of his flag waits to drop again; one behind it is gone
+ok 734 - rolling: a lay that cannot run fair is refused by name (the lay and the piece call the same check)
+ok 735 - rolling: the fruit phases each arc to meet him mid-arc, inside its band
+ok 736 - rolling: the shortest tap (one frame), pressed in time, clears a nut at a full run; a held hop has a wide window
+ok 737 - rolling: a hazard whose run-in holds a rock he must hop, or a gap, is refused by name
+ok 738 - rolling: on Easy a touch never costs a heart, before or after the crack, a spec saying teach: false included; Normal is unchanged
+ok 739 - Worlds 8-10: nothing that hurts in the first 1,300 px of a running stage, on every layout and both difficulties
+ok 740 - a save made after Meeca's stage (all five warnings cut) loads again
+ok 741 - a save with every find collected loads again
+ok 742 - a game that has cleared Meeca's stage (5-M) can load its own save file
+ok 743 - a game with every note, book and keepsake found can load its own save file, at every count (34 included)
+ok 744 - the biggest finished game round-trips, as a file and as a save code, with room to grow
+ok 745 - every kind of save entry has a filler in saveFill.ts (a new save key without one fails here)
+ok 746 - a save written by 0.9.5 loads: save-0.9.5-mid.json (0.9.5 itself loaded it)
+ok 747 - a save written by 0.9.5 loads: save-0.9.5-after-5M.json (0.9.5 itself refused it)
+ok 748 - no trauma, no shake; the setting off, no shake
+ok 749 - the shake stays inside its size and grows with trauma squared
+ok 750 - smooth at 30 fps: from one frame to the next it moves a little, never a jump across its whole size (AN-10: no jitter)
+ok 751 - gentle is about a third of full
+ok 752 - a snake asks for the golden snake's clips, a royal turtle the guard's, the rest their own
+ok 753 - every creature of every built World 1 stage is asked for as it starts, the eagle and the ring drops too
+ok 754 - a sheet that arrives during play is drawn once the next frame, one a frame, and then never again
+ok 755 - releaseSheets lets go of just the sheets named: each one forgets its picture, the rest stay
+ok 756 - slow tip: names the app and the browser to open instead
+ok 757 - slow tip: due once, only after 15 s under 10 fps at the lightest picture; a fast spell or a sharper picture starts the count again
+ok 758 - A-03 control: after a LOST LIFE the crumbled platform is whole again (respawnAtCheckpoint)
+ok 759 - A-03 after a SOFT FALL the crumbled platform is whole again too (the same rule: "whole again when he respawns")
+ok 760 - 1-1: every roll keeps the plan (the spec's nodes in order), one exit, a secret seed above a mushroom, two minutes for a quick player
+ok 761 - 1-1: every gap is within a jump, the whole stage by the level check; before the double is taught, a plain jump
+ok 762 - 1-1: the stepping stones are laid out for one plain jump: each stone at most 90 up from the one before, in the rolled order where it fits
+ok 763 - the double-gap finder: sees a gap with a safe floor ruled into it, and finds none where a plain jump crosses every gap
+ok 764 - in the air against a wall too tall to catch, his drawing stands off the face (it is not a grab); his body does not move
+ok 765 - right: the answers the engine gave before the mode (exit wall, flags, the bar from x 140, a piece passed at its far end)
+ok 766 - left: the mirror of right, and the exit on the left does not pin him at the start
+ok 767 - up and down: height decides, the walls are the level (down keeps the shrine wall on the far side from the start)
+ok 768 - the data: a stage laid down reads down, every climb reads up, the rest name nothing (right); and the data agrees with what the builders lay
+ok 769 - right in the engine (1-1): the wall just past the shrine, a later flag replaces an earlier one and never the other way, the bar
+ok 770 - down in the engine (the first shipped stage laid down): a lower flag is further on wherever it stands, the bar counts the lowest ledge stood on
+ok 771 - up in the engine (1-4): a higher flag is further on, the bar is the old climb bar, no wall at the door
+ok 772 - left in the engine (a fixture only this test builds: 1-1 read leftward, its shrine moved to the left of the start)
+ok 773 - the help ladder's past: a counted piece resets once he stands beyond it along the travel (right as before; left at its near end)
+ok 774 - 4-91 (one ride on her cycle): the time model reads his mean wait for a usable blow on top of the ride's rise, the typical and the quick player alike
+ok 775 - the wait: one per column, either dive over a twist will do, never for a great dive or a wake that is no ride
+ok 776 - the level check passes the still toy, both settings
+ok 777 - kid normal: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 778 - kid easy: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 779 - adult normal: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 780 - adult easy: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 781 - child normal: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 782 - child easy: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 783 - middle normal: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 784 - middle easy: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 785 - expert normal: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 786 - kid normal, by touch: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 787 - kid easy, by touch: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 788 - middle normal, by touch: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 789 - middle easy, by touch: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 790 - planted: the patience skill off, the kid is held at the frond's gap
+ok 791 - the story is long: hundreds of pictures, ten worlds, a halfway scene in every one
+ok 792 - every panel is well formed
+ok 793 - a scene opens with a title card, and a card is only shown when the chapter changes
+ok 794 - the three acts open with their own title cards, in order
+ok 795 - photographs in the story are real keepsake photos
+ok 796 - the scenes that follow a guardian are ordered and complete
+ok 797 - the three Tower scenes keep Pokey out of the room
+ok 798 - the saved list of seen scenes survives bad data
+ok 799 - the ending shows three keepsakes, plants the seeds, and keeps every other keepsake for the satchel
+ok 800 - the story keeps its promises: the lullaby, the letter, the bell, the seam
+ok 801 - the 2026-10-29 story report: slowness costs once, the motive in three layers, the reunion, the answer, Flicker
+ok 802 - boss lines are short enough to read, and Pokey never speaks for a guardian
+ok 803 - no line of the story is said twice word for word
+ok 804 - the story files carry no stray placeholder text
+ok 805 - the plates listed are the plates painted, and each has a floor to stand on
+ok 806 - the ending cards listed are the cards painted, and the finale shows each once, in order (S-7)
+ok 807 - every stage has a real name and line of its own (no generic mission names to fall back on, polish report ST-8)
+ok 808 - C-01: the gate scene and the guardian card do not share a storage key
+ok 809 - C-04: every story flag App.tsx writes belongs to the save (a New Game clears it, a save file carries it)
+ok 810 - C-04: a New Game plays the final guardian's whole intro again
+ok 811 - every sloth_story_ key is built in storyFlags.ts (a builder kept anywhere else can drift off the save list)
+ok 812 - C-01: an old save file that saw the gate scene does not see it again, and still gets the General's card
+ok 813 - C-01: a save file written now keeps the card it showed (only version-1 files are moved)
+ok 814 - C-01: a phone's own old game is moved once at launch, and the card it shows afterwards stays shown
+ok 815 - story tip 1: a world's story tip is laid with its speaker (2-5's 'quiet', marked in its kit since R-165.412); others are not
+ok 816 - story tip 2: the engine says a story hint with its speaker, and it is heard on Tips and Help defaults; a plain hint is dropped on Tips
+ok 817 - swing clearance: the false liana 78 px in front of a 420 px liana swinging 0.45 is RED (its rope crosses his body as he swings)
+ok 818 - swing clearance: the same false liana laid clear (137 px in front) is GREEN, height by height; foot to foot read it 96 px RED
+ok 819 - swing clearance: a swinging pair of one top and one length reads exactly as before; no pair reads stricter than before
+ok 820 - swing clearance: two vines that share no depth (one hung wholly under the other's reach) never meet
+ok 821 - swing clearance lay (normal): every roll of 1-6's false liana and gorge lays its vines clear of every swing (pipeline.ts clearSwings)
+ok 822 - swing clearance lay (easy): every roll of 1-6's false liana and gorge lays its vines clear of every swing (pipeline.ts clearSwings)
+ok 823 - the tester code is 6 easy letters, made once and the same on every later visit (a reload reads it back)
+ok 824 - blocked storage: a code for this visit only, marked with '~', the same all visit long
+ok 825 - every row the recorder sends carries the code: in the Player cell ("Name · CODE") and in the data
+ok 826 - steering on the left half runs and never attacks
+ok 827 - steering with the RIGHT thumb is steering, not kicks (the old bug)
+ok 828 - a quick, confident drag to start running on the right half does not kick if it keeps going
+ok 829 - a real flick sideways on the right half is a kick
+ok 830 - a thumb flick that is quick out and quick off is a kick even at phone-realistic speed
+ok 831 - a short slow nudge is neither a kick nor a punch
+ok 832 - a flick up is a jump and releases on lift; a flick down ducks while held
+ok 833 - a clean tap punches once
+ok 834 - a long press is a mega, once, and lifting afterwards does not also punch
+ok 835 - re-planting the steering thumb right after lifting it does not punch
+ok 836 - two thumbs: steer with one, punch, kick and jump with the other
+ok 837 - a second finger planted on top of the steering thumb is ignored
+ok 838 - steering hard sideways with a slightly drifting thumb does not duck
+ok 839 - an undecided right-side finger that holds still then drags becomes steering
+ok 840 - steering stays steady: no flapping at the dead-zone edge
+ok 841 - cancelling releases everything
+ok 842 - a running thumb that rolls down the glass keeps running instead of ducking to a halt
+ok 843 - a thumb that slides straight down from standstill ducks, and easing back up lets go
+ok 844 - mashing taps on the left half punches every time (a tap is never a "re-plant" of the tap before it)
+ok 845 - the thumb bouncing straight back onto the glass after really steering is not a punch
+ok 846 - a thumb that rests on the right half (mega) can still steer afterwards
+ok 847 - a resting thumb throws one mega, not one every tick
+ok 848 - a quick flick on the LEFT half is a kick, not a stutter
+ok 849 - a nudge on the left half (a short, brisk slide, not a flick) still just steers
+ok 850 - slow steering on the left half never kicks
+ok 851 - while mega is cooling down a held thumb waits, then goes off the moment it is ready
+ok 852 - run up, let go, and tap a moment later: that tap punches (the re-plant rule used to eat it)
+ok 853 - a quick tap that slides a little sideways still punches
+ok 854 - a steering thumb's swipe down and across as it turns does not duck; a slide straight down still does (Cheddarbob, one finger)
+ok 855 - out of a duck, a thumb wobbling about the line does not flicker him up and down
+ok 856 - a different published stamp means a newer build; a missing one means "cannot tell"
+ok 857 - outside a stamped build, checking says "unknown" and nothing is flagged
+ok 858 - Matt's rule: one hand, a push toward a vine in reach takes it in the other hand; again lets go of the old
+ok 859 - a push with no vine in reach, or none at his height, or a single climb, takes nothing (a plain push: held, it hops off)
+ok 860 - speeds: one hand up 220 px/s and a 2x slide down; two hands up 1.6x and down slow; a single climb 220 both ways
+ok 861 - a short vine runs out under a long one: its hand lets go, the other keeps him
+ok 862 - pushing a cluster: slow (0.6x, two hands 1.0x, no slide), carried on his hands, torn free at the top, then it falls away
+ok 863 - a snagged cluster below him is a floor: he cannot climb down through it; one wholly below is not pushed up
+ok 864 - gatesOpened: the stage as it is once every fig gate is open (bough, the boughs held with it, its ways up), a copy
+ok 865 - pairPetals (planted, ENG-26q): a petal moves to the middle of a pair only where no other pickup lies within the check's apart; the next mate's middle when that one is taken, else it stays
+ok 866 - the vault finder sees the bough a cleared vine stands CLIMB_CLEAR px off, so straight up at 1-4's turn goes onto the storey above whichever way he faces (planted: the old finder sent him the way he faced)
+ok 867 - wherever wood begins within 10 px of the vine (a trunk under a shelf, 4-3), the finder reads exactly what the old one read
+ok 868 - wood that begins past VAULT_GAP is not a place the vault lands, and a far ledge never outweighs the near one
+ok 869 - the real engine: at 1-4's turn, straight up lands him on the storey above facing either way (planted: facing right, as he walks in, he vaulted off and caught the vine again)
+ok 870 - the real engine: VAULT_GAP promises no more than the vault gives, with margin (a bough beginning 12 px past it is still landed)
+ok 871 - the sheet's cells are the cutter's own (src/assets/w1to4art/w1-new.json), and the squirrels and hollow logs are among them
+ok 872 - 1-1's dressing names pieces the sheet has (bar the clue with no art), and 1-1 preloads the sheet
+ok 873 - a hollow log is painted by the kit (its own picture), never as a bank of earth or the drawn ground
+ok 874 - a lily pad over a stage's drawn water sits on its surface, wherever its own top is
+ok 875 - 1-1 keeps one sky all stage: its sunrise set, and no climb turns the backdrop (R-164.2, Matt 11-04: 'I'd rather just have one sky')
+ok 876 - a hollow log is two roads: its top over the floor by 120 or more and its inside clear for Pokey (48 tall), from 310 wide (the designer's split rule)
+ok 877 - every lily pad a built stage lays is on water: a zone the stage draws, or a river (Matt, 11-05: 'lily pads only on water')
+ok 878 - falling into a drawn water zone splashes once, then the fall goes on
+ok 879 - a drawn water zone is a body of water: its fill goes from its surface to below the stage's lowest ground, never a strip over a void
+ok 880 - nothing sits sunk under a stage's drawn water (Matt, 11-05: 'Why are logs underwater?'): every built stage, and the checker itself
+ok 881 - bank dressing never stands where a hollow log lies (it drew in the log's mouths)
+ok 882 - a drawn water zone's kind picks its art (the designer, 11-05): deadly and teaching are the world's murky pit water, calm the swim water; deadly by default
+ok 883 - World 3: the stages with puzzle rooms are the ones listed (their pieces load with the stage), and each room is fit to learn in
+ok 884 - 3-2: the mushroom rooms: a ledge there only in the glow, the way up out of the patch's light, and the high one out of any light on the floor
+ok 885 - 3-5: an awake vine never sleeps, and sees whatever moves in its reach unless it is listening to a noise
+ok 886 - 3-7: which fern? one stone by the ferns is the twin of the one by the door, and that fern holds the thing; only the light shows them
+ok 887 - 3-2 in play: the little ledge by the patch is there in its glow; the mushroom carried to the bank and set down there lights the way up
+ok 888 - 3-2 in play: the high room's last ledge stays dark from the floor, and lights once the mushroom is thrown up onto the stone
+ok 889 - 3-5 in play: the awake vine swats him back out of its reach and costs no heart; a rung bell or a thrown pebble lets him by
+ok 890 - 3-5 in play: one pebble between the two awake vines is heard by both, and he walks past the pair
+ok 891 - 3-7 in play is the hidden door: the stage the loader gives is the direct level, with no puzzle room and no relic to find
+ok 892 - World 3 stone plates: a root gate a plate holds open, a pebble heap by the door; fails without the pebbles, and on some rolls of 3-2, 3-5 and 3-7
+ok 893 - World 3 stone plate in play: a pebble set on the plate holds the roots open, and he walks through; stepping off without one shuts them
+ok 894 - the chimes hang still between gusts, ring toward the coming gust while it warns, and lean with it while it blows
+ok 895 - standing still under a knot sends Dot up; she flies, picks it, and it comes free
+ok 896 - passing under a knot without stopping does not send her
+ok 897 - under the knot means inside its spot, on its ground
+ok 898 - 4-1 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 899 - 4-2 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 900 - 4-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 901 - 4-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 902 - 4-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 903 - 4-6 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 904 - 4-7 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 905 - 4-8 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 906 - 4-9 is hand-built
+ok 907 - 4-9: every roll can be finished, has one exit and one golden seed, and runs its full five minutes
+ok 908 - 4-9: a flag at least every 40 seconds, so a miss never costs more
+ok 909 - 4-9: the goal is guards blown off their ledges, and more of them than it asks stand on the way to the shrine
+ok 910 - 4-9: every idea is reminded where it first comes, the guard on the ledge taught in full
+ok 911 - 4-9: a guard's ledge is the only way on, and nothing near is high enough to jump or glide over the guard
+ok 912 - 4-9: each puzzle is needed: take it away and the way is shut
+ok 913 - 4-9 runtime: a gust knocks a guard clean off its ledge, it is back up BLOW_OFF later, and only then does it block him
+ok 914 - 4-9 runtime: on its feet the guard will not let him walk by, nor jump over it
+ok 915 - don't sit: standing still, the silk starts after a while and wraps him after a while more; gently slower in 5-1
+ok 916 - don't sit: moving shakes the silk off, a wiggle sheds a chunk at once, and the wrap clears it with a moment's grace
+ok 917 - a soft chair tugs him toward it on the ground beside it, harder close up, and sitting in it brings the silk on faster
+ok 918 - don't admire the silk: dawdling on the ground in front of a sheet is admiring it, and it counts faster than standing
+ok 919 - don't eat: a cake touches his body as he walks into it, not as he jumps over, and its sleep wears off
+ok 920 - the cake record: none eaten in a new game, any cake is remembered, a damaged record is none, and the Queen's line follows it
+ok 921 - the Butler: the tray comes out over a warning, only a held-out tray is eaten from, a punch knocks it away, and a cake comes back
+ok 922 - don't drink: the pot rattles before it puffs, the steam only holds him during the puff, and every pot's rhythm is fair
+ok 923 - don't touch the silk: a low thread is touched walking into it, not jumping over it, and its hum reaches the spiders near it
+ok 924 - the spiders: a crouch of at least 0.6 s before any rush; a sleeping one wakes at a hum or a bump, never at a hop over it
+ok 925 - the spiders crouch only in full view on the screen; a crouch that leaves it is called off, and a rush off it is given up
+ok 926 - onScreen: the whole body inside the view, and `inset` px inside every edge
+ok 927 - closing orchids: open, then a shiver it can still be stood on through, then shut; they close earlier further into the world, always fairly
+ok 928 - cocoons: a punch by it is a hit, three set the creature free, and a freed one takes no more
+ok 929 - silk lines are lianas (the vine system swings them), drawn as silk; Meeca's letters shake the same way every time
+ok 930 - every World 5 line has its new-look words: a move tip of 8 words or fewer that names the thumb move, and the old look keeps the old
+ok 931 - 5-1 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 932 - 5-2 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 933 - 5-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 934 - 5-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 935 - 5-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 936 - 5-3: every row of swaying orchids is crossed by waiting for the next to swing near, with Jump help Off, On and On + forward, upright and sideways
+ok 937 - row 1, a knot on a net (4-51), normal: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+ok 938 - row 1, a knot on a net (4-51), normal: in the place it is never said, and the piece works
+ok 939 - row 1, a knot on a net (4-51), normal: the card comes down the moment the piece is done
+ok 940 - row 1, a knot on a net (4-51), easy: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+ok 941 - row 1, a knot on a net (4-51), easy: in the place it is never said, and the piece works
+ok 942 - row 1, a knot on a net (4-51), easy: the card comes down the moment the piece is done
+ok 943 - row 1, a timed knot on a net (4-53), normal: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+ok 944 - row 1, a timed knot on a net (4-53), normal: in the place it is never said, and the piece works
+ok 945 - row 1, a timed knot on a net (4-53), normal: the card comes down the moment the piece is done
+ok 946 - row 1, a timed knot on a net (4-53), easy: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+ok 947 - row 1, a timed knot on a net (4-53), easy: in the place it is never said, and the piece works
+ok 948 - row 1, a timed knot on a net (4-53), easy: the card comes down the moment the piece is done
+ok 949 - row 2, the tangle (4-54), normal: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+ok 950 - row 2, the tangle (4-54), normal: in the place it is never said, and the piece works
+ok 951 - row 2, the tangle (4-54), normal: the card comes down the moment the piece is done
+ok 952 - row 2, the tangle (4-54), easy: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+ok 953 - row 2, the tangle (4-54), easy: in the place it is never said, and the piece works
+ok 954 - row 2, the tangle (4-54), easy: the card comes down the moment the piece is done
+ok 955 - row 3, a knot over the ground (4-39), normal: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+ok 956 - row 3, a knot over the ground (4-39), normal: in the place it is never said, and the piece works
+ok 957 - row 3, a knot over the ground (4-39), normal: the card comes down the moment the piece is done
+ok 958 - row 3, a knot over the ground (4-39), easy: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+ok 959 - row 3, a knot over the ground (4-39), easy: in the place it is never said, and the piece works
+ok 960 - row 3, a knot over the ground (4-39), easy: the card comes down the moment the piece is done
+ok 961 - row 4, a frond (4-34), normal: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+ok 962 - row 4, a frond (4-34), normal: in the place it is never said, and the piece works
+ok 963 - row 4, a frond (4-34), normal: the card comes down the moment the piece is done
+ok 964 - row 4, a frond (4-34), easy: still off the place, Dot goes to it after 2 s and says where (on the card within 3 s), once; the view eases over
+ok 965 - row 4, a frond (4-34), easy: in the place it is never said, and the piece works
+ok 966 - row 4, a frond (4-34), easy: the card comes down the moment the piece is done
+ok 967 - normal: in a net knot's place, held sideways, the knot's view keeps him and his ring at least SLIT_CUE.edge in from the left edge (the lead, 12-20)
+ok 968 - easy: in a net knot's place, held sideways, the knot's view keeps him and his ring at least SLIT_CUE.edge in from the left edge (the lead, 12-20)
+ok 969 - the lines as the page builds them: Dot's, on Tips and on Help
+ok 970 - every want kind is fair (checkWant), and a planted bad kind is caught
+ok 971 - the tell loop: it shows its want every `every` s for `seconds` s, again and again
+ok 972 - hangNear: hung still on its hook for 2 s calms it; letting go starts the count again; hanging off the hook does nothing
+ok 973 - the not-that: a wrong try held for a while is ONE try; Dot points after 2 on Normal, after 1 on Easy, once
+ok 974 - endured: a sit with no drop since is no round; a drop then a still sit beside it 1 s is; 4 rounds on Normal, 3 on Easy; the ring by quarters
+ok 975 - delivered and ledHome: calmed the step the thing it wants has happened; calm is for good
+ok 976 - delivered's hold: carrying its item inside its lane holds its body (tells, never acts); off the lane, or empty-handed, it is not held
+ok 977 - the eagle keeps a steady rhythm: calm, a warning, a sweep, then calm again, the sweep changing side each time
+ok 978 - outside a watched stretch the eagle stays away
+ok 979 - the shadow crosses the whole view during a sweep
+ok 980 - crouching inside a bush or hanging inside a hanging bush hides him; standing in a bush or out in the open does not
+ok 981 - the shadow sees him only during the sweep, only near it, and only once a sweep
+ok 982 - What's New: the top entry is this version (add one entry at the top for every release)
+ok 983 - What's New: newest first, each version listed once, every entry has 3-8 lines
+ok 984 - What's New: player words only, short lines
+ok 985 - What's New: dates read in words
+ok 986 - required move: a limited run that got past the node only by rescues fails the gate (planted: Roll A, 4 rescues)
+ok 987 - required move: a soft fall inside the node counts as carried; one outside it does not
+ok 988 - required move: the full bot rescued in a TEACH is its own breach; in a TEST it is not
+ok 989 - required move: the full bot stopping inside the node fails
+ok 990 - reachable splits: a deck he cannot reach is not a split (planted: a high deck over the floor)
+ok 991 - against old: old's own rolls judged as new fail (planted: old against itself)
+ok 992 - against old: a roll built of other pieces passes
+ok 993 - length: a short roll fails the floors (planted: 100 s typical against a 120 s floor); a long one has no cap
+ok 994 - rhythm groups: a new burst starts after 0.8 s of quiet; a move keeps the burst going while it lasts
+ok 995 - beat risk: a jump counts more the more often the bot misses it; other beats keep their weight
+ok 996 - tension: risk a second in 9 parts, capped at 1
+ok 997 - correlation: the sawtooth matches itself, a flat line matches nothing
+ok 998 - a chase on Normal is held to the chase column; Easy keeps its own
+ok 999 - pacing: a stage built to the table has no density, rest or idle flags
+ok 1000 - pacing: sparse beats and long walks are flagged with the rule they break, in plain words
+ok 1001 - pacing: one long burst with no rest is flagged; Easy is held to its own table
+ok 1002 - pacing: a front-loaded tension curve with no climax is flagged
+ok 1003 - pacing: each setting splits bursts at its own rest pad (1.0 s Normal, 2.0 s Easy); slack rests are flagged
+# tests 1003
+# suites 0
+# pass 1002
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 1

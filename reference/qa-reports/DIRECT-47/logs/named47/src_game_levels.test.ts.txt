@@ -1,0 +1,139 @@
+TAP version 13
+# Subtest: every shipped level passes the reachability validator
+ok 1 - every shipped level passes the reachability validator
+  ---
+  duration_ms: 36410.247119
+  type: 'test'
+  ...
+# Subtest: the seed table is complete and not stale
+ok 2 - the seed table is complete and not stale
+  ---
+  duration_ms: 0.27928
+  type: 'test'
+  ...
+# Subtest: generation is deterministic
+ok 3 - generation is deterministic
+  ---
+  duration_ms: 223.730341
+  type: 'test'
+  ...
+# Subtest: stages are long and grow by world (about two and a quarter minutes in World 1 to about four in World 10)
+ok 4 - stages are long and grow by world (about two and a quarter minutes in World 1 to about four in World 10)
+  ---
+  duration_ms: 0.66998
+  type: 'test'
+  ...
+# Subtest: ascent stages get taller by world
+ok 5 - ascent stages get taller by world
+  ---
+  duration_ms: 0.166188
+  type: 'test'
+  ...
+# Subtest: flagGaps: a loop is walked in its met order from the spawn (a 2400 gap in that order is RED); a stage without order by x as before
+ok 6 - flagGaps: a loop is walked in its met order from the spawn (a 2400 gap in that order is RED); a stage without order by x as before
+  ---
+  duration_ms: 0.868464
+  type: 'test'
+  ...
+# Subtest: every level has a flag every ~1500px (never more than 2300 apart) and a lives-safe spawn
+not ok 7 - every level has a flag every ~1500px (never more than 2300 apart) and a lives-safe spawn
+  ---
+  duration_ms: 13050.638328
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/levels.test.ts:91:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    4-7: flag gap 2500; flag gap 5050; flag gap 2700; flag gap 5200; flag gap 3200; flag gap 3600; flag gap 3100; flag gap 2400; flag gap 6200; flag gap 3400; flag gap 3700
+    + actual - expected
+    
+    + [
+    +   'flag gap 2500',
+    +   'flag gap 5050',
+    +   'flag gap 2700',
+    +   'flag gap 5200',
+    +   'flag gap 3200',
+    +   'flag gap 3600',
+    +   'flag gap 3100',
+    +   'flag gap 2400',
+    +   'flag gap 6200',
+    +   'flag gap 3400',
+    +   'flag gap 3700'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'flag gap 2500'
+    1: 'flag gap 5050'
+    2: 'flag gap 2700'
+    3: 'flag gap 5200'
+    4: 'flag gap 3200'
+    5: 'flag gap 3600'
+    6: 'flag gap 3100'
+    7: 'flag gap 2400'
+    8: 'flag gap 6200'
+    9: 'flag gap 3400'
+    10: 'flag gap 3700'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/levels.test.ts:100:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: validator rejects a pit that is too wide to jump
+ok 8 - validator rejects a pit that is too wide to jump
+  ---
+  duration_ms: 26.779434
+  type: 'test'
+  ...
+# Subtest: validator rejects a cliff whose climbing vine is removed
+ok 9 - validator rejects a cliff whose climbing vine is removed
+  ---
+  duration_ms: 30.392867
+  type: 'test'
+  ...
+# Subtest: validator rejects a wide swing gap with no liana
+ok 10 - validator rejects a wide swing gap with no liana
+  ---
+  duration_ms: 353.914265
+  type: 'test'
+  ...
+# Subtest: validator rejects an exit hanging in mid air
+ok 11 - validator rejects an exit hanging in mid air
+  ---
+  duration_ms: 10.629778
+  type: 'test'
+  ...
+# Subtest: random layout variants are always beatable, and the same variant gives the same layout
+ok 12 - random layout variants are always beatable, and the same variant gives the same layout
+  ---
+  duration_ms: 71897.185266
+  type: 'test'
+  ...
+# Subtest: different variants give different layouts, but boss lairs stay as designed
+ok 13 - different variants give different layouts, but boss lairs stay as designed
+  ---
+  duration_ms: 136.667363
+  type: 'test'
+  ...
+# Subtest: random layouts are not stuck in "safe mode": vine-swing stages really have swing vines
+ok 14 - random layouts are not stuck in "safe mode": vine-swing stages really have swing vines
+  ---
+  duration_ms: 6223.668451
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 13
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 129492.475095

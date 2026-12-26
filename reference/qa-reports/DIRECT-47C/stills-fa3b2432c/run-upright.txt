@@ -1,0 +1,28 @@
+  SHOT A-6760-long-slopes {"x":6451,"y":1935,"g":16.6,"bub":""}
+  SHOT B-13600-before-fork {"x":13329,"y":3170,"g":32.6,"bub":"DotJump at the edge for the high road!"}
+  SHOT C-17700-6b-slope {"x":17373,"y":4000,"g":44.8,"bub":""}
+  SHOT D-25100-calm-flat {"x":24750,"y":5880,"g":63.5,"bub":"Dot+1A flag! Fall, and you start again here."}
+  SHOT E-27700-high-ledge {"x":27443,"y":6071,"g":70.3,"bub":"Dot+1Warm air off the falls! Open your leaf and ride it up."}
+  SHOT H-34100-chain-ledge {"x":33993,"y":6000,"g":90.4,"bub":""}
+  SHOT I-40750-pipe-flat {"x":40344,"y":4872,"g":116.9,"bub":""}
+  SHOT F-45250-catchE {"x":44935,"y":5978,"g":126.8,"bub":""}
+  SHOT G-48450-catchF {"x":48086,"y":5358,"g":139.4,"bub":""}
+  SHOT shrine after the shrine
+  SHOT sail after the shrine
+  SHOT into-white after the shrine
+  SHOT clear after the shrine
+{"stage":"4-7","bot":"adult","setting":"normal","orient":"upright","wall":167,"end":"shrine","g":145.9,"x":49354,"exitX":49390,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[29,29],"endText":"STAGE CLEARED! Stage 4-7 · Off the Edge Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:26 SCORE 14,050 BEST New! PETALS 63/66 ","missedShots":[]}
+  SAID 3.1s x577: DotFlick up to hop up or over.Skip tips
+  SAID 7.2s x2124: DotOn wet moss you slide. You can still jump!Tap here when you've read it. I'll wait!
+  SAID 31.6s x13062: DotJump at the edge for the high road!
+  SAID 51.8s x20026: DotA shadow means a rock. Jump it!
+  SAID 56.6s x22112: Dot+1A shadow means a rock. Jump it!
+  SAID 58.2s x22564: DotA flag! Fall, and you start again here.
+  SAID 63.4s x24722: Dot+1A flag! Fall, and you start again here.
+  SAID 66.3s x25524: Dot turns her bare patch away so it won't show. It shows.
+  SAID 66.4s x25570: DotWarm air off the falls! Open your leaf and ride it up.
+  SAID 67s x25726: Dot+1Warm air off the falls! Open your leaf and ride it up.
+  SAID 79.3s x31576: DotSlide your thumb up to climb.
+  SAID 79.9s x31576: Dot+1Slide your thumb up to climb.
+  SAID 92.5s x34526: Dot turns her bare patch away so it won't show. It shows.
+  SAID 142.5s x48726: DotReach the shrine to finish the stage.

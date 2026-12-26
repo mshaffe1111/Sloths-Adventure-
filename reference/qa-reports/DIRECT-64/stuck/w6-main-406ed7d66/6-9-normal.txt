@@ -1,0 +1,4 @@
+6-9 normal: 521 places, 7911 tries, 244 s, NOT every place tried (more --secs); 111 to look at
+   110 single spots where one plain move is too short; at least half the wild runs get out, in both worlds: 3776, 1076 | 3886, 1076 | 5889, 1034 | 5928, 1034 | 5288, 1076 | 5378, 1076 | 4498, 1076 | 4608, 1076
+   TRAP? x 16557 to 16694, y 928 to 928 (5 places): 0 plain moves out; wild runs out: 8 of 8 by 3 ways, in a fresh game 8 of 8 by 3; in from 16510, 1034
+rc 0

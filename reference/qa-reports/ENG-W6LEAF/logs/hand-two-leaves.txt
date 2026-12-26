@@ -1,0 +1,24 @@
+TWO HEAVY LEAVES, normal, 100 leaps a hand: in 100, who has the next vine (sure / ordinary / child); '-': the rows refuse it
+apart   0 lower         20 lower        40 lower        60 lower        80 lower        100 lower       
+240 px  99 / 93 / 81    99 / 96 / 84    99 / 97 / 86    99 / 97 / 90    99 / 97 / 90    99 / 97 / 93    
+280 px  -               99 / 96 / 84    99 / 97 / 86    99 / 97 / 90    99 / 97 / 90    99 / 97 / 93    
+320 px  -               99 / 96 / 84    99 / 97 / 86    99 / 97 / 90    99 / 97 / 90    99 / 97 / 93    
+360 px  -               -               99 / 97 / 86    99 / 97 / 90    99 / 97 / 90    99 / 97 / 93    
+TWO HEAVY LEAVES, normal, 100 leaps a hand: in 100, who has the next vine (sure / ordinary / child); '-': the rows refuse it
+apart   0 lower         20 lower        40 lower        60 lower        80 lower        100 lower       
+400 px  -               -               2 / 17 / 17     99 / 97 / 90    99 / 97 / 90    99 / 97 / 93    
+440 px  -               -               2 / 16 / 14     99 / 97 / 86    99 / 97 / 90    99 / 97 / 93    
+480 px  -               -               1 / 9 / 15      1 / 11 / 11     99 / 97 / 86    99 / 97 / 89    
+520 px  -               -               1 / 8 / 12      1 / 9 / 10      1 / 11 / 11     99 / 97 / 84    
+TWO HEAVY LEAVES, easy, 100 leaps a hand: in 100, who has the next vine (sure / ordinary / child); '-': the rows refuse it
+apart   0 lower         20 lower        40 lower        60 lower        80 lower        100 lower       
+240 px  99 / 93 / 81    99 / 96 / 84    99 / 97 / 86    99 / 97 / 96    100 / 100 / 100 100 / 100 / 100 
+280 px  99 / 93 / 84    99 / 96 / 84    99 / 97 / 86    99 / 97 / 90    99 / 97 / 90    99 / 97 / 93    
+320 px  -               99 / 96 / 84    99 / 97 / 86    99 / 97 / 90    99 / 97 / 90    99 / 97 / 93    
+360 px  -               -               99 / 97 / 86    99 / 97 / 90    99 / 97 / 90    99 / 97 / 93    
+TWO HEAVY LEAVES, easy, 100 leaps a hand: in 100, who has the next vine (sure / ordinary / child); '-': the rows refuse it
+apart   0 lower         20 lower        40 lower        60 lower        80 lower        100 lower       
+400 px  -               -               99 / 97 / 85    99 / 97 / 89    99 / 97 / 89    99 / 97 / 93    
+440 px  -               -               3 / 17 / 17     99 / 97 / 89    99 / 97 / 89    99 / 97 / 93    
+480 px  -               -               1 / 13 / 20     1 / 13 / 17     99 / 97 / 90    99 / 97 / 93    
+520 px  -               -               1 / 11 / 17     1 / 13 / 14     1 / 13 / 17     99 / 97 / 89    

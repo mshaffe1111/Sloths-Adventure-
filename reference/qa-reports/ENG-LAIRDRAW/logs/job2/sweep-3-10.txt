@@ -1,0 +1,13 @@
+3-10 adult  Easy   side won 10/10  median 29 s (19-33)  hearts lost median 0 max 2  lives left median 3 of 3  openings used 49/49  hurt by strike/shadowStep 3, strike/clawCombo 1
+3-10 adult  Easy   up   won 10/10  median 29 s (18-34)  hearts lost median 1 max 1  lives left median 3 of 3  openings used 47/47  hurt by strike/clawCombo 7
+3-10 adult  Normal side won 10/10  median 29 s (24-34)  hearts lost median 1 max 3  lives left median 3 of 3  openings used 52/52  hurt by strike/shadowStep 5, strike/clawCombo 3, strike/streak 1
+3-10 adult  Normal up   won 10/10  median 30 s (25-33)  hearts lost median 2 max 3  lives left median 3 of 3  openings used 56/56  hurt by strike/clawCombo 11, strike/shadowStep 8, strike/streak 1
+3-10 child8 Easy   side won 10/10  median 33 s (31-39)  hearts lost median 1 max 2  lives left median 3 of 3  openings used 52/52  hurt by strike/shadowStep 4, strike/clawCombo 1, strike/streak 1
+3-10 child8 Easy   up   won 10/10  median 34 s (22-39)  hearts lost median 1 max 2  lives left median 3 of 3  openings used 52/52  hurt by strike/clawCombo 5, strike/shadowStep 3, strike/streak 1
+3-10 child8 Normal side won 10/10  median 48 s (34-51)  hearts lost median 2 max 4  lives left median 3 of 3  openings used 76/81  hurt by strike/shadowStep 9, strike/clawCombo 5, strike/pounce 4, strike/streak 1
+3-10 child8 Normal up   won 10/10  median 46 s (39-53)  hearts lost median 2 max 4  lives left median 3 of 3  openings used 77/80  hurt by strike/shadowStep 10, strike/clawCombo 6, strike/streak 3, strike/pounce 1
+3-10 slow6  Easy   side won 10/10  median 54 s (43-66)  hearts lost median 1 max 2  lives left median 3 of 3  openings used 67/78  hurt by strike/shadowStep 6, strike/streak 3, strike/pounce 2
+3-10 slow6  Easy   up   won 10/10  median 47 s (41-59)  hearts lost median 1 max 2  lives left median 3 of 3  openings used 67/71  hurt by strike/shadowStep 6, strike/streak 3, strike/clawCombo 2, strike/pounce 1
+3-10 slow6  Normal side won 10/10  median 77 s (64-93)  hearts lost median 6 max 9  lives left median 2 of 3  openings used 103/135  hurt by strike/pounce 23, strike/shadowStep 20, strike/clawCombo 9, strike/streak 7
+3-10 slow6  Normal up   won 10/10  median 83 s (70-98)  hearts lost median 7 max 9  lives left median 2 of 3  openings used 114/144  hurt by strike/shadowStep 24, strike/pounce 15, strike/streak 15, strike/clawCombo 12
+EXIT 0

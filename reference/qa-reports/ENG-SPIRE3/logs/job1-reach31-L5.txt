@@ -1,0 +1,2 @@
+3-1 easy L5: RealReach stood on 20 platforms; trials 28390; shrine false; p80 never reached; p97 never reached
+EXIT 0

@@ -1,0 +1,2 @@
+lock diff: base code head 06fc22e0a vs head db9332a54 (final), 16 layouts x both settings (tools/engine/lockdiff.mjs)
+COUNTS builds 3264 (head 3264) stages 102 unchanged 102/102 moved 0 stages moved [] parts []

@@ -1,0 +1,73 @@
+TAP version 13
+# seed 1: flower \#990001 at (32900, 1126) is never picked up
+# seed 1: the level check reaches platform 149 (x 32600..33220, y 1160), the engine never does
+# Subtest: 5-1 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 1 - 5-1 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 19663.897205
+  type: 'test'
+  ...
+# Subtest: 5-2 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 2 - 5-2 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 42078.581713
+  type: 'test'
+  ...
+# Subtest: 5-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 3 - 5-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 37113.062114
+  type: 'test'
+  ...
+# Subtest: 5-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 4 - 5-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 17012.484016
+  type: 'test'
+  ...
+# Subtest: 5-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 5 - 5-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 23398.890717
+  type: 'test'
+  ...
+# Subtest: 5-6 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 6 - 5-6 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 28526.653043
+  type: 'test'
+  ...
+# Subtest: 5-7 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 7 - 5-7 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 47054.239244
+  type: 'test'
+  ...
+# Subtest: 5-8 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 8 - 5-8 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 25269.207441
+  type: 'test'
+  ...
+# Subtest: 5-9 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 9 - 5-9 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 22964.329173
+  type: 'test'
+  ...
+# Subtest: 5-1: a petal planted on the ground past the shrine is caught
+ok 10 - 5-1: a petal planted on the ground past the shrine is caught
+  ---
+  duration_ms: 21166.276101
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 285952.716159
+EXIT 0

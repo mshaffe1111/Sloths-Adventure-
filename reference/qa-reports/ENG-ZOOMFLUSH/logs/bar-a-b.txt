@@ -1,0 +1,63 @@
+ENG-ZOOMFLUSH bar runs, base 590cd46b7 (5181, clean worktree) and head 2ad01c83d (5182), started 4:29 PM ET
+== base rep 1 sideways plain
+  first draws: 3 HTMLCanvasElement, 4 ImageBitmap 576x92, 4 ImageBitmap 2011x3632, 13 ImageBitmap 256x1, 14 step-back.webp, 880 gorge.webp, 9102 hud-atlas.webp, 9254 ImageBitmap 2011x427, 10089 idle-yawn.webp
+  over 50: t 10078 ms render 116.8 ms zoom 0.661 q0
+RESULT 4-9 915x412: frames 356, after 1 s worst 116.8 ms at t 10078 zoom 0.661, over 50 ms 1, zoom min 0.463
+== base rep 2 sideways plain
+  first draws: 4 HTMLCanvasElement, 4 ImageBitmap 576x92, 4 ImageBitmap 2011x3632, 13 ImageBitmap 256x1, 15 step-back.webp, 858 gorge.webp, 9127 hud-atlas.webp, 9245 ImageBitmap 2011x427, 10079 idle-yawn.webp
+  over 50: t 10069 ms render 108 ms zoom 0.661 q0
+RESULT 4-9 915x412: frames 357, after 1 s worst 108 ms at t 10069 zoom 0.661, over 50 ms 1, zoom min 0.463
+== base rep 3 sideways plain
+  first draws: 2 HTMLCanvasElement, 2 ImageBitmap 576x92, 2 ImageBitmap 2011x3632, 11 ImageBitmap 256x1, 13 step-back.webp, 277 hero-standard.webp, 1023 gorge.webp, 8759 hud-atlas.webp, 9276 ImageBitmap 2011x427, 10110 idle-yawn.webp
+  over 50: t 10101 ms render 107.6 ms zoom 0.661 q0
+RESULT 4-9 915x412: frames 357, after 1 s worst 107.6 ms at t 10101 zoom 0.661, over 50 ms 1, zoom min 0.463
+== base rep 1 upright gpuprof
+  first draws: 4 HTMLCanvasElement, 9 ImageBitmap 576x92, 9 ImageBitmap 2011x3632, 9 ImageBitmap 256x1, 32 step-back.webp, 177 gorge.webp, 6150 hero-standard.webp, 6202 ImageBitmap 2011x427, 10129 idle-yawn.webp
+  over 50: t 10101 ms render 120.5 ms zoom 0.811 q0
+RESULT 4-9 412x915 gpuprof: frames 334, after 1 s worst 120.5 ms at t 10101 zoom 0.811, over 50 ms 1, zoom min 0.568
+== base rep 2 upright gpuprof
+  first draws: 2 HTMLCanvasElement, 7 ImageBitmap 576x92, 7 ImageBitmap 2011x3632, 7 ImageBitmap 256x1, 29 step-back.webp, 178 gorge.webp, 6156 hero-standard.webp, 6186 ImageBitmap 2011x427, 10133 idle-yawn.webp
+  over 50: t 10113 ms render 121.2 ms zoom 0.811 q1
+RESULT 4-9 412x915 gpuprof: frames 337, after 1 s worst 121.2 ms at t 10113 zoom 0.811, over 50 ms 1, zoom min 0.568
+== base rep 3 upright gpuprof
+  first draws: 3 HTMLCanvasElement, 10 ImageBitmap 576x92, 11 ImageBitmap 2011x3632, 11 ImageBitmap 256x1, 39 step-back.webp, 296 gorge.webp, 6275 hero-standard.webp, 6308 ImageBitmap 2011x427, 10216 idle-yawn.webp
+  over 50: t 10196 ms render 111.9 ms zoom 0.811 q1
+RESULT 4-9 412x915 gpuprof: frames 310, after 1 s worst 111.9 ms at t 10196 zoom 0.811, over 50 ms 1, zoom min 0.568
+== head rep 1 sideways plain
+  first draws: 4 HTMLCanvasElement, 4 ImageBitmap 576x92, 4 ImageBitmap 2011x3632, 13 ImageBitmap 256x1, 15 ImageBitmap 1640x410, 1305 gorge.webp, 9134 hud-atlas.webp, 9250 ImageBitmap 2011x427, 10084 ImageBitmap 1712x2310 (idle-yawn)
+RESULT 4-9 915x412: frames 359, after 1 s worst 26.6 ms at t 10744 zoom 0.72, over 50 ms 0, zoom min 0.463
+== head rep 2 sideways plain
+  first draws: 4 HTMLCanvasElement, 4 ImageBitmap 576x92, 4 ImageBitmap 2011x3632, 13 ImageBitmap 256x1, 15 ImageBitmap 1640x410, 1517 gorge.webp, 9123 hud-atlas.webp, 9245 ImageBitmap 2011x427, 10080 ImageBitmap 1712x2310 (idle-yawn)
+RESULT 4-9 915x412: frames 361, after 1 s worst 30.6 ms at t 10066 zoom 0.661, over 50 ms 0, zoom min 0.463
+== head rep 3 sideways plain
+  first draws: 4 HTMLCanvasElement, 4 ImageBitmap 576x92, 4 ImageBitmap 2011x3632, 14 ImageBitmap 256x1, 15 ImageBitmap 1640x410, 1306 gorge.webp, 9130 hud-atlas.webp, 9250 ImageBitmap 2011x427, 10083 ImageBitmap 1712x2310 (idle-yawn)
+RESULT 4-9 915x412: frames 358, after 1 s worst 26.6 ms at t 2515 zoom 0.506, over 50 ms 0, zoom min 0.463
+== head rep 1 upright gpuprof
+  first draws: 2 HTMLCanvasElement, 7 ImageBitmap 576x92, 7 ImageBitmap 2011x3632, 7 ImageBitmap 256x1, 29 ImageBitmap 1640x410, 221 gorge.webp, 6176 hero-standard.webp, 6220 ImageBitmap 2011x427, 10174 ImageBitmap 1712x2310 (idle-yawn)
+RESULT 4-9 412x915 gpuprof: frames 328, after 1 s worst 42.9 ms at t 2010 zoom 0.926, over 50 ms 0, zoom min 0.568
+== head rep 2 upright gpuprof
+  first draws: 3 HTMLCanvasElement, 10 ImageBitmap 576x92, 10 ImageBitmap 2011x3632, 11 ImageBitmap 256x1, 44 hero-standard.webp, 113 ImageBitmap 2011x427, 995 gorge.webp, 9438 ImageBitmap 1712x2310 (idle-yawn)
+RESULT 4-9 412x915 gpuprof: frames 330, after 1 s worst 38 ms at t 1292 zoom 0.708, over 50 ms 0, zoom min 0.568
+== head rep 3 upright gpuprof
+  first draws: 2 HTMLCanvasElement, 7 ImageBitmap 576x92, 7 ImageBitmap 2011x3632, 7 ImageBitmap 256x1, 29 hero-standard.webp, 76 ImageBitmap 2011x427, 294 gorge.webp, 9509 ImageBitmap 1712x2310 (idle-yawn)
+RESULT 4-9 412x915 gpuprof: frames 328, after 1 s worst 36.2 ms at t 1969 zoom 0.93, over 50 ms 0, zoom min 0.568
+== head rep 1 1-1 zoom ease 1-0.6-1 915x412
+  first draws: 4 HTMLCanvasElement, 6 w1.webp, 34 w1-new.webp, 637 hero-standard.webp, 1785 flowers-atlas.webp, 1786 plants-atlas.webp, 2457 hud-atlas.webp, 2570 dressnew-w1.webp, 3921 ImageBitmap 1712x2310 (idle-yawn)
+RESULT 1-1 915x412 ease0.6: frames 355, after 1 s worst 38.3 ms at t 1415 zoom 0.729, over 50 ms 0, zoom min 0.458
+== head rep 2 1-1 zoom ease 1-0.6-1 915x412
+  first draws: 4 HTMLCanvasElement, 6 w1.webp, 33 w1-cut.webp, 46 w1-new.webp, 656 hero-standard.webp, 1965 flowers-atlas.webp, 2487 hud-atlas.webp, 3946 ImageBitmap 1712x2310 (idle-yawn)
+  over 50: t 7158 ms render 50.2 ms zoom 0.763 q0
+RESULT 1-1 915x412 ease0.6: frames 336, after 1 s worst 50.2 ms at t 7158 zoom 0.763, over 50 ms 1, zoom min 0.458
+== head rep 3 1-1 zoom ease 1-0.6-1 915x412
+  first draws: 5 HTMLCanvasElement, 6 w1.webp, 27 w1-new.webp, 657 hero-standard.webp, 2115 w1-cut.webp, 2410 hud-atlas.webp, 3927 ImageBitmap 1712x2310 (idle-yawn)
+RESULT 1-1 915x412 ease0.6: frames 350, after 1 s worst 40 ms at t 7119 zoom 0.763, over 50 ms 0, zoom min 0.458
+== head rep 1 1-1 zoom ease 1-0.6-1 412x915
+  first draws: 4 HTMLCanvasElement, 4 leaves-atlas.webp, 19 w1.webp, 23 w1-new.webp, 24 hero-standard.webp, 2423 hud-atlas.webp, 2608 petal.webp, 3942 ImageBitmap 1712x2310 (idle-yawn)
+RESULT 1-1 412x915 ease0.6: frames 359, after 1 s worst 36.8 ms at t 7082 zoom 0.936, over 50 ms 0, zoom min 0.562
+== head rep 2 1-1 zoom ease 1-0.6-1 412x915
+  first draws: 3 HTMLCanvasElement, 3 leaves-atlas.webp, 13 w1.webp, 19 w1-new.webp, 20 hero-standard.webp, 2242 petal.webp, 2433 hud-atlas.webp, 2610 flowers-atlas.webp, 3942 ImageBitmap 1712x2310 (idle-yawn)
+RESULT 1-1 412x915 ease0.6: frames 356, after 1 s worst 44.8 ms at t 1872 zoom 0.785, over 50 ms 0, zoom min 0.562
+== head rep 3 1-1 zoom ease 1-0.6-1 412x915
+  first draws: 2 HTMLCanvasElement, 2 leaves-atlas.webp, 16 w1-new.webp, 16 hero-standard.webp, 884 w1.webp, 2243 hud-atlas.webp, 2595 w1-cut.webp, 3701 ImageBitmap 1712x2310 (idle-yawn)
+RESULT 1-1 412x915 ease0.6: frames 355, after 1 s worst 38.6 ms at t 2890 zoom 0.565, over 50 ms 0, zoom min 0.562
+EXIT 0

@@ -1,0 +1,8 @@
+up 8/8  read whole 8/8  (9 to 9 s)  x 0 on dug:first | You dig. I'll sit on this door.
+up 8/8  read whole 8/8  (4 to 4 s)  x 0 on dot:wakes | Let's stay till it's dark.
+up 8/8  read whole 8/8  (4 to 4 s)  x 0 on dot:wakes | She's waiting.
+up 8/8  read whole 0/8  (1.5 to 1.5 s)  x 980 | That's mud, not a wall. Dig!
+up 8/8  read whole 8/8  (4 to 4 s)  x 1600 on tide:sea:0:rest | It's awake. Swim!
+up 8/8  read whole 8/8  (4 to 4.3 s)  x 2480 | Sorry! Was this your wall?
+up 8/8  read whole 8/8  (5 to 5 s)  x 8926 on tide:sea:0 | I think I let the sea in.
+EXIT 0

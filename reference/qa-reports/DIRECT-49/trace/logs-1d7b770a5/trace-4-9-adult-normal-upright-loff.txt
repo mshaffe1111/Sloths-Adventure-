@@ -1,0 +1,7 @@
+# 4-9-adult-normal-upright-loff on 1d7b770a5 (vite dev, pagebot49.mjs, loff)
+{"stage":"4-9","bot":"adult","setting":"normal","orient":"upright","wall":222,"end":"shrine","g":211.5,"x":36005,"exitX":36040,"lost":[],"hits":0,"rescues":2,"rescueWhy":[{"t":164,"x":26991,"y":1320,"stuck":"{\"x\":26991,\"y\":1320,\"t\":155.4,\"dur\":8.5,\"what\":\"the way on is 270 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":178.1,"x":28491,"y":1316,"stuck":"{\"x\":28491,\"y\":1320,\"t\":169.1,\"dur\":9,\"what\":\"a 270 px wall ahead, in a dip 270 px deep, an open drop ahead, the way on is 270 px up\",\"step\":270,\"dip\":270,\"puzzle\":false,\"rescued\":false}","lives":0}],"taps":5,"cardTaps":5,"pageErrors":0,"consoleErrors":0,"err":"","plats":[88,88],"endText":"STAGE CLEARED! Stage 4-9 · Nothing Climbs My Cliffs Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 3:31 SCORE 7,250 BEST New! PE"}
+EXIT 0
+ok          700 -> x1006   lag   306 @   2.9s  teach  Walk on. Her spire turns as you go!
+ok         2000 -> x2435   lag   435 @   9.9s  teach  A fern! Stand still beside it, and it gr
+ok        12284 -> x12347  lag    63 @  80.9s  teach  A door! Slide your thumb up to go throug
+BAR PASS

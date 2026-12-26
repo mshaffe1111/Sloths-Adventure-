@@ -1,0 +1,9 @@
+ENG-ZOOMFLUSH checkpoint runs on base 590cd46b7 (vite in a clean worktree), sideways 915x412 unless named, 4:20 PM ET
+  first draws: 4 HTMLCanvasElement, 4 ImageBitmap, 11 step-back.webp, 890 gorge.webp, 9130 hud-atlas.webp, 10081 idle-yawn.webp
+  over 50: t 10075 ms render 107.2 ms zoom 0.661 q1
+RESULT 4-9 915x412 q1: frames 357, after 1 s worst 107.2 ms at t 10075 zoom 0.661, over 50 ms 1, zoom min 0.463
+  first draws: 4 HTMLCanvasElement, 5 w1.webp, 26 w1-cut.webp, 26 w1-new.webp, 656 hero-standard.webp, 2265 stage-art.webp, 2425 hud-atlas.webp, 3944 idle-yawn.webp
+RESULT 1-1 915x412 ease0.6: frames 360, after 1 s worst 32.2 ms at t 2670 zoom 0.48, over 50 ms 0, zoom min 0.458
+  rewarm: idle-yawn.webp 95.0 ms, look-around.webp 70.8 ms, belly-scratch.webp 33.4 ms, wave.webp 76.2 ms
+  first draws: 8 HTMLCanvasElement, 8 ImageBitmap, 18 step-back.webp, 312 hero-standard.webp, 1332 gorge.webp, 7024 idle-yawn.webp, 7119 look-around.webp, 7190 belly-scratch.webp, 7223 wave.webp, 8991 hud-atlas.webp
+RESULT 4-9 915x412 rewarm@7000: frames 360, after 1 s worst 21.8 ms at t 11202 zoom 0.732, over 50 ms 0, zoom min 0.463

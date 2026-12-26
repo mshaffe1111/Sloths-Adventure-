@@ -1,0 +1,4 @@
+breathprobe on head 6f02fb938
+stages with breathing rows (mean over 8 builds: rows = distinct clocks, pads): 1
+2-2	rows 4.00	pads 10.00
+EXIT 0

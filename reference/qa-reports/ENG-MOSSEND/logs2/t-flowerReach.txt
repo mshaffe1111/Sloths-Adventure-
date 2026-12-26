@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: a flower tucked under a low branch moves up onto the branch
+ok 1 - a flower tucked under a low branch moves up onto the branch
+  ---
+  duration_ms: 1.031503
+  type: 'test'
+  ...
+# Subtest: a flower under a branch over the water, with nothing to land on, is out of reach
+ok 2 - a flower under a branch over the water, with nothing to land on, is out of reach
+  ---
+  duration_ms: 0.211167
+  type: 'test'
+  ...
+# Subtest: a jump arc over a gap and a let-go arc off a swing count as reachable
+ok 3 - a jump arc over a gap and a let-go arc off a swing count as reachable
+  ---
+  duration_ms: 0.203329
+  type: 'test'
+  ...
+# Subtest: a petal over a moss run he comes onto is his; one out of his reach above it is not; with a route, only a run the route leads onto
+ok 4 - a petal over a moss run he comes onto is his; one out of his reach above it is not; with a route, only a run the route leads onto
+  ---
+  duration_ms: 1.708616
+  type: 'test'
+  ...
+# Subtest: every flower, fruit and leaf in every stage is somewhere he can get it
+ok 5 - every flower, fruit and leaf in every stage is somewhere he can get it
+  ---
+  duration_ms: 43073.454355
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 43892.065663
+EXIT 0

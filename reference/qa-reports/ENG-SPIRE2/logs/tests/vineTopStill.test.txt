@@ -1,0 +1,24 @@
+TAP version 13
+# \# red: the climbing vine at x 6000 (top y 1590) vaults left onto a crumbling platform (x 5890..6000, y 1590)
+# Subtest: a climbing vine whose top vaults onto a crumbling ledge is a fault (RED); onto still ground, none (GREEN)
+ok 1 - a climbing vine whose top vaults onto a crumbling ledge is a fault (RED); onto still ground, none (GREEN)
+  ---
+  duration_ms: 7.83241
+  type: 'test'
+  ...
+# Subtest: only the wood the vault can reach counts: a crumble further than VAULT_GAP out, a swinging liana, a broken ledge: none
+ok 2 - only the wood the vault can reach counts: a crumble further than VAULT_GAP out, a swinging liana, a broken ledge: none
+  ---
+  duration_ms: 0.336652
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 450.763505
+EXIT 0

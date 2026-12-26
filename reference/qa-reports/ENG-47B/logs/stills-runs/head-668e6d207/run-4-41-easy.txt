@@ -1,0 +1,12 @@
+shot /tmp/claude-0/s/416289399975/stills-final/4-41-easy-shadow-upright.jpg {"x":1109,"y":812,"vx":467,"rocks":["warn","idle"]}
+shot /tmp/claude-0/s/416289399975/stills-final/4-41-easy-rock-lies-upright.jpg {"x":1529,"y":997,"vx":467,"rocks":["lie","warn"]}
+shot /tmp/claude-0/s/416289399975/stills-final/4-41-easy-over-rock-upright.jpg {"x":1732,"y":1007,"vx":467,"rocks":["lie","warn"]}
+run 4-41 easy upright: shrine reached, hearts lost 0, lives lost 0, moments missed none; frame gaps n 910 median 17 p95 17 max 150 ms, over 50 ms 1 (stills' captures included)
+  gap over 50 ms {"ms":150,"at":2.7,"x":1171,"moss":true,"rocks":"fall/idle"}
+shot /tmp/claude-0/s/416289399975/stills-final/4-41-easy-shadow-sideways.jpg {"x":860,"y":702,"vx":467,"rocks":["warn","idle"]}
+shot /tmp/claude-0/s/416289399975/stills-final/4-41-easy-rock-lies-sideways.jpg {"x":1529,"y":997,"vx":467,"rocks":["lie","warn"]}
+shot /tmp/claude-0/s/416289399975/stills-final/4-41-easy-over-rock-sideways.jpg {"x":1732,"y":1007,"vx":467,"rocks":["lie","warn"]}
+run 4-41 easy sideways: shrine reached, hearts lost 0, lives lost 0, moments missed none; frame gaps n 907 median 17 p95 17 max 117 ms, over 50 ms 1 (stills' captures included)
+  gap over 50 ms {"ms":117,"at":2.13,"x":922,"moss":true,"rocks":"warn/idle"}
+EXIT 0
+EXIT 0

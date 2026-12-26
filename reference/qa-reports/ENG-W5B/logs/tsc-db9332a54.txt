@@ -1,0 +1,2 @@
+tsc at db9332a54: npx tsc --noEmit -p .
+EXIT 0

@@ -1,0 +1,39 @@
+straight up, then near the top the thumb slides LEFT by N px, quick (2 frames) 
+   0 px: off at y 408 vx 160 held - -> lands y 420
+   8 px: off at y 408 vx 160 held - -> lands y 420
+   12 px: off at y 408 vx 160 held - -> lands y 420
+   15 px: off at y 408 vx 160 held - -> lands y 420
+   16 px: off at y 408 vx 160 held - -> lands y 420
+   17 px: off at y 408 vx 160 held - -> lands y 960
+   20 px: off at y 408 vx 160 held - -> lands y 960
+   30 px: off at y 408 vx 160 held - -> lands y 960
+   39 px: off at y 408 vx 160 held - -> lands y 960
+   40 px: off at y 408 vx -160 held L -> lands y 960
+   41 px: off at y 408 vx -160 held L -> lands y 960
+   50 px: off at y 408 vx -160 held L -> lands y 960
+   70 px: off at y 408 vx -160 held L -> lands y 960
+straight up, then near the top the thumb slides LEFT by N px, slow (6 frames) 
+   0 px: off at y 408 vx 160 held - -> lands y 420
+   8 px: off at y 408 vx 160 held - -> lands y 420
+   12 px: off at y 408 vx 160 held - -> lands y 420
+   15 px: off at y 408 vx 160 held - -> lands y 420
+   16 px: off at y 408 vx 160 held - -> lands y 420
+   17 px: off at y 408 vx 160 held - -> lands y 960
+   20 px: off at y 408 vx 160 held - -> lands y 960
+   30 px: off at y 408 vx 160 held - -> lands y 960
+   39 px: off at y 408 vx 160 held - -> lands y 960
+   40 px: off at y 408 vx 160 held - -> lands y 960
+   41 px: off at y 408 vx 160 held - -> lands y 960
+   50 px: off at y 408 vx 160 held - -> lands y 960
+   70 px: off at y 408 vx -160 held L -> lands y 960
+the same slide RIGHT 2 
+   16 px: off at y 408 vx 160 held - -> lands y 420
+   17 px: off at y 408 vx 160 held - -> lands y 420
+   41 px: off at y 408 vx 160 held R -> lands y 420
+   70 px: off at y 408 vx 160 held R -> lands y 420
+the same slide RIGHT 6 
+   16 px: off at y 408 vx 160 held - -> lands y 420
+   17 px: off at y 408 vx 160 held - -> lands y 420
+   41 px: off at y 408 vx 160 held - -> lands y 420
+   70 px: off at y 408 vx 160 held R -> lands y 420
+two thumbs, the left one still held left, the right one flicks straight up and stays: off at y 408 vx -160 held L -> lands y 960

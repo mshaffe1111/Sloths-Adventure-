@@ -1,0 +1,4 @@
+  153.00 single from 27963,1053 hold 0.07 up 0.18 -> 28491,1320 FELL BACK
+  160.83 single from 27928,1050 hold 0.16 up 0.00 -> 28491,1320 FELL BACK
+  168.60 single from 27936,1050 hold 0.23 up 0.00 -> 28491,1320 FELL BACK
+shrine 209.3 1 [28491] [{"x":28491,"what":"backed out by the climb at x 27750 3 times","dur":0,"rescued":true}]

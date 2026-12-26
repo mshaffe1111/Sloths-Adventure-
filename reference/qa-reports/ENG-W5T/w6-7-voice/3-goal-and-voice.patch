@@ -1,0 +1,223 @@
+From a6120593dcfe208ec17b27cd40af3ca2be26ee19 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 22:01:51 +0000
+Subject: [PATCH] A stage's goal card may say what he is there to do
+ (StageSpec.end: 6-7's mill); help that calls Pokey by name is Flicker's while
+ Dot is away, never Pokey's own; new ground to the left or below is progress
+ too, no "stuck" there [skip ci]
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01FhBbYNPXPHK3rPFZSTBsJV
+---
+ src/components/dot/DotGuide.tsx |  5 +--
+ src/components/hud/goalInfo.ts  |  4 +--
+ src/game/dotGuideWatch.ts       | 14 ++++++---
+ src/game/helpVoice.test.ts      | 55 +++++++++++++++++++++++++++++++++
+ src/game/speaker.ts             | 13 ++++++++
+ src/game/stagePlan.ts           |  4 ++-
+ 6 files changed, 86 insertions(+), 9 deletions(-)
+ create mode 100644 src/game/helpVoice.test.ts
+
+diff --git a/src/components/dot/DotGuide.tsx b/src/components/dot/DotGuide.tsx
+index 3102790ee3..4e6e942a49 100644
+--- a/src/components/dot/DotGuide.tsx
++++ b/src/components/dot/DotGuide.tsx
+@@ -17,7 +17,7 @@ import { recorder } from '../../game/playRecorder.ts';
+ import { cardTrail } from '../../game/dotCardHit.ts';
+ import { helpGuideLine, helpLadderOn, helpLineOnScreen, isHelpLine, pushHelpLine } from '../../game/helpLadder.ts';
+ import { dotAwayFromGuide, emptyGuideView, offScreen, toScreenX, toScreenY, viewNow, type GuidePlatform, type GuideView, type GuideW5 } from '../../game/dotGuideView.ts';
+-import { SPEAKER_KIND, SPEAKER_TAB, speakerOn, type SayWho } from '../../game/speaker.ts';
++import { helpVoice, SPEAKER_KIND, SPEAKER_TAB, speakerOn, type SayWho } from '../../game/speaker.ts';
+ import { viewMid } from '../../game/heroPoint.ts';
+ import { hiddenFindX, thingBehind } from '../../game/dotBehind.ts';
+ import {
+@@ -434,7 +434,8 @@ export class GuideRun {
+   }
+ 
+   sayHelp(h: StruggleHelp, topic: TopicId | undefined): void {
+-    this.say({ key: h.key, text: h.text, kind: 'struggle', who: this.dot ? 'Dot' : 'Pokey', topic: topic ?? (h.kind === 'kicks' ? 'controls' : undefined), source: 'struggle' });
++    const v = helpVoice(h.text, this.dot, !!speakerOn('Flicker', this.view.w5, this.view.px, viewNow(this.view)));
++    this.say({ key: h.key, text: v.text, kind: 'struggle', who: v.who, topic: topic ?? (h.kind === 'kicks' ? 'controls' : undefined), source: 'struggle' });
+   }
+ 
+   /**
+diff --git a/src/components/hud/goalInfo.ts b/src/components/hud/goalInfo.ts
+index 0957836ba9..716c189dcc 100644
+--- a/src/components/hud/goalInfo.ts
++++ b/src/components/hud/goalInfo.ts
+@@ -2,7 +2,7 @@
+  * What a stage's goal is, in the new HUD's words and pictures: the counter's icon, and the stage-start goal card's line
+  * ("This stage: collect 33 petals"). Pure, so it is tested without a screen.
+  */
+-import { purgeNoun, relicArt, stageLooks } from '../../game/stagePlan.ts';
++import { purgeNoun, relicArt, stageLooks, stageSpec } from '../../game/stagePlan.ts';
+ import { stageFlowers } from '../../game/flowerSprites.ts';
+ import { MEECA_STAGE_ID } from '../../game/extraStages.ts';
+ import { countedGoal } from '../../game/goals.ts';
+@@ -123,7 +123,7 @@ export function goalInfo(cfg: Cfg, dotStage = false, creature?: string, fern?: F
+   }
+   if (type in DIST) {
+     const icon: GoalIcon = { kind: 'drawn', name: 'door' };
+-    return { kind: 'distance', line: `This stage: ${DIST[type]}`, sub: '', icon, slotIcon: () => icon, noun: '' };
++    return { kind: 'distance', line: `This stage: ${stageSpec(w, cfg.miniIndex)?.end ?? DIST[type]}`, sub: '', icon, slotIcon: () => icon, noun: '' };
+   }
+   const g = words(w, type);
+   if (!g || cfg.targetCount <= 0) {
+diff --git a/src/game/dotGuideWatch.ts b/src/game/dotGuideWatch.ts
+index a7a1e21d1a..81e0c18f13 100644
+--- a/src/game/dotGuideWatch.ts
++++ b/src/game/dotGuideWatch.ts
+@@ -123,7 +123,7 @@ export const STRUGGLE = {
+   turns: 6,
+   /** a turn counts once he has gone this far the one way (px): a twitch of the thumb is not a turn */
+   turnPx: 40,
+-  /** progress: this far further right, or this far higher, than his best so far */
++  /** progress: this far past the ground he has covered so far, to either side, or up or down */
+   progressDx: 60,
+   progressDy: 80,
+   /** the stuck help comes at most this often */
+@@ -160,6 +160,9 @@ export class StruggleWatch {
+   private helpedSpots: { x: number; y: number }[] = [];
+   private bestX = -Infinity;
+   private bestY = Infinity;
++  /** and the furthest left and the lowest he has been: new ground is progress whichever way it lies */
++  private leftX = Infinity;
++  private lowY = -Infinity;
+   private lastStuckAt = -Infinity;
+   private clock = 0;
+   private airKicks = 0;
+@@ -172,8 +175,8 @@ export class StruggleWatch {
+ 
+   /** a new run of the stage, or a respawn: progress counts from here */
+   restart(x: number, y: number): void {
+-    this.bestX = x;
+-    this.bestY = y;
++    this.bestX = this.leftX = x;
++    this.bestY = this.lowY = y;
+     this.airKicks = 0;
+     this.turns = 0;
+     this.dir = 0;
+@@ -226,9 +229,12 @@ export class StruggleWatch {
+         this.airKicks = kicks;
+       }
+     }
+-    if (x > this.bestX + STRUGGLE.progressDx || y < this.bestY - STRUGGLE.progressDy) {
++    // (a level may set off left, 6-7, or lead down: he was called stuck there on the right way, the lead, 12-23)
++    if (x > this.bestX + STRUGGLE.progressDx || y < this.bestY - STRUGGLE.progressDy || x < this.leftX - STRUGGLE.progressDx || y > this.lowY + STRUGGLE.progressDy) {
+       this.bestX = Math.max(this.bestX, x);
+       this.bestY = Math.min(this.bestY, y);
++      this.leftX = Math.min(this.leftX, x);
++      this.lowY = Math.max(this.lowY, y);
+       this.turns = 0;
+       return null;
+     }
+diff --git a/src/game/helpVoice.test.ts b/src/game/helpVoice.test.ts
+new file mode 100644
+index 0000000000..49b1a4f64c
+--- /dev/null
++++ b/src/game/helpVoice.test.ts
+@@ -0,0 +1,55 @@
++/**
++ * WHOSE VOICE THE HELP IS WHEN DOT IS AWAY (ENG-W5T; the lead, 12-23): "This way, Pokey! Try over here." stood under Pokey's own name from 6-6 on. By the
++ * story Flicker is with him from there, so a line that calls him by name is Flicker's while he is in the picture; with nobody there to call him he thinks the
++ * rest of it. And a stage's goal card says the stage's own words where nothing is counted (StageSpec.end; 6-7: the mill), not its kind's.
++ */
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { helpVoice, type SayWho } from './speaker.ts';
++import { STRUGGLE, STRUGGLE_LINES, StruggleWatch } from './dotGuideWatch.ts';
++import { STAGE_PLAN } from './stagePlan.ts';
++import { goalInfo } from '../components/hud/goalInfo.ts';
++
++const CALL = STRUGGLE_LINES.stuck;
++
++test('a line that calls him: Dot, else Flicker where he is, else his own thought without his name', () => {
++  assert.equal(CALL, 'This way, Pokey! Try over here.');
++  const at = (dot: boolean, flicker: boolean): [SayWho, string] => { const v = helpVoice(CALL, dot, flicker); return [v.who, v.text]; };
++  assert.deepEqual([at(true, false), at(true, true), at(false, true), at(false, false)], [['Dot', CALL], ['Dot', CALL], ['Flicker', CALL], ['Pokey', 'Try over here.']]);
++});
++
++test('no help line is ever said by Pokey to Pokey, none is lost, and one that calls nobody keeps its voice and its words', () => {
++  for (const text of Object.values(STRUGGLE_LINES)) for (const dot of [true, false]) for (const flicker of [true, false]) {
++    const v = helpVoice(text, dot, flicker);
++    assert.ok(v.text.length > 5, text);
++    if (v.who === 'Pokey') assert.doesNotMatch(v.text, /\bPokey\b/, text);
++    if (!/\bPokey\b/.test(text)) assert.deepEqual(v, { who: dot ? 'Dot' : 'Pokey', text });
++  }
++});
++
++test("a stage's own end is its goal card's words, where nothing is counted; every other stage's card is as it was", () => {
++  const card = (w: number, m: number) => goalInfo({ id: `${w}-${m}`, worldIndex: w, miniIndex: m, objectiveType: STAGE_PLAN[w][m - 1].type, targetCount: 0 }).line;
++  assert.equal(card(6, 7), 'This stage: wake the old mill');
++  assert.equal(card(6, 3), 'This stage: swing to the end');
++  assert.equal(card(6, 8), 'This stage: climb to the top');
++  assert.deepEqual(Object.entries(STAGE_PLAN).flatMap(([w, row]) => row.flatMap((s, i) => (s.end ? [`${w}-${i + 1}`] : []))), ['6-7']);
++});
++
++/** he goes from stop to stop (px, his run 250 px/s); how many times he is called stuck */
++function calls(stops: ReadonlyArray<readonly [number, number]>): number {
++  const w = new StruggleWatch();
++  let [x, y] = stops[0], n = 0;
++  w.step(33, x, y);
++  for (const [tx, ty] of stops.slice(1)) {
++    for (const steps = Math.max(1, Math.ceil(Math.hypot(tx - x, ty - y) / 8.3)), dx = (tx - x) / steps, dy = (ty - y) / steps, k = { i: 0 }; k.i < steps; k.i++) { x += dx; y += dy; if (w.step(33, x, y)) n++; }
++  }
++  return n;
++}
++test('new ground is progress whichever way it lies: a level that sets off left (6-7), or down, is no going back and forth', () => {
++  const zigzag = (n: number, dx: number, dy: number): Array<[number, number]> => [[3000, 900], ...Array.from({ length: n * 2 }, (_, i): [number, number] => [3000 + dx * i + (i % 2 ? -80 : 80), 900 + dy * i])];
++  assert.equal(calls(zigzag(14, -90, 0)), 0, 'left, with a step back at every hop');
++  assert.equal(calls(zigzag(14, 0, 90)), 0, 'down');
++  assert.equal(calls(zigzag(14, 90, 0)), 0, 'right');
++  assert.equal(calls(zigzag(14, 0, 0)), 1, 'to and fro on the same ground: called, once in STRUGGLE.stuckEveryMs');
++  assert.ok(STRUGGLE.turns === 6 && STRUGGLE.stuckEveryMs === 45000);
++});
+diff --git a/src/game/speaker.ts b/src/game/speaker.ts
+index 446b66f306..e527023672 100644
+--- a/src/game/speaker.ts
++++ b/src/game/speaker.ts
+@@ -16,6 +16,19 @@ export type SayWho = 'Dot' | 'Pokey' | 'Butler' | 'Flicker' | 'Otter';
+ /** the speakers who stand in the stage, and the guide thing (GuideView.w5) that is each one's face */
+ export const SPEAKER_KIND: Readonly<Partial<Record<string, GuideW5['kind']>>> = { Butler: 'butler', Flicker: 'flicker', Otter: 'otter' };
+ 
++/**
++ * Who says a line of help (dotGuideWatch.ts STRUGGLE_LINES) and in what words: Dot while she is there. Away, it is Pokey's own thought, as every tip then is;
++ * but one that CALLS him ("This way, Pokey! ...") is Flicker's while he is in the picture (by the story he is with him whenever she is not), and with
++ * nobody there to call him he thinks the rest of it.
++ */
++export function helpVoice(text: string, dot: boolean, flicker: boolean): { who: SayWho; text: string } {
++  if (dot) return { who: 'Dot', text };
++  const calls = (s: string): boolean => /\bPokey\b/.test(s);
++  if (!calls(text)) return { who: 'Pokey', text };
++  if (flicker) return { who: 'Flicker', text };
++  return { who: 'Pokey', text: text.split(/(?<=[.!?])\s+/).filter((s) => !calls(s)).join(' ') || text };
++}
++
+ /** his line waits for him to come onto the screen this far past its x (px, a sideways screen), then it is never said */
+ export const SPEAKER_WAIT = 600;
+ /** a speaker's body, over and under his face (px): his card keeps off it */
+diff --git a/src/game/stagePlan.ts b/src/game/stagePlan.ts
+index af70772c5e..f5d318ff8a 100644
+--- a/src/game/stagePlan.ts
++++ b/src/game/stagePlan.ts
+@@ -36,6 +36,8 @@ export interface StageSpec {
+    *  petals"): 'petals' counts Meeca's petals as a harvest does (goals.ts goalCountsPetals: the share, the sealed exit, the counter).
+    *  Unset, the mission's own goal. Data: no engine line names a stage */
+   gathers?: 'petals';
++  /** what he is here to do where nothing is counted, for the goal card ("This stage: wake the old mill"). Unset, the words of its kind (goalInfo.ts DIST) */
++  end?: string;
+ }
+ 
+ const S = (type: StageSpec['type'], name: string, desc?: string, goal?: number): StageSpec => ({ type, name, desc, goal });
+@@ -157,7 +159,7 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
+     S('sprint', 'Low Tide', 'Cross the mudflats while the tide is out.'),
+     S('purge', 'The Spear', 'Chase the hunters out of the mangrove.'),
+     S('sprint', 'Lights in the Roots', 'The roots go dark. Let the firefly light the way.'),
+-    S('vine_runner', 'Through the Roots', 'Raise the water, lower the water, and find what Dot left you.'),
++    { ...S('vine_runner', 'Through the Roots', 'Raise the water, lower the water, and find what Dot left you.'), end: 'wake the old mill' },
+     S('ascent', 'Stilt Climb', 'Climb the stilt roots up out of the swamp.'),
+     S('gauntlet', 'Blackwater', 'Fight through the blackwater and reach the shrine.'),
+   ],
+-- 
+2.43.0
+

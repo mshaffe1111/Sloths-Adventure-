@@ -1,0 +1,54 @@
+  TAIL {"g":146.33,"bub":"DotReach the shrine to finish the stage.","reachG":146.27}
+  TAIL {"g":146.43,"bub":"DotReach the shrine to finish the stage. [opacity 0.795307]","reachG":146.27}
+  TAIL {"g":146.57,"bub":"DotReach the shrine to finish the stage. [opacity 0.339866]","reachG":146.27}
+  TAIL {"g":146.67,"bub":"","reachG":146.27}
+  TAIL {"g":146.77,"bub":"","reachG":146.27}
+  TAIL {"g":146.87,"bub":"","reachG":146.27}
+  TAIL {"g":146.97,"bub":"","reachG":146.27}
+  TAIL {"g":147.07,"bub":"","reachG":146.27}
+  TAIL {"g":147.17,"bub":"","reachG":146.27}
+  TAIL {"g":147.3,"bub":"","reachG":146.27}
+  TAIL {"g":147.4,"bub":"","reachG":146.27}
+  TAIL {"g":147.5,"bub":"","reachG":146.27}
+  TAIL {"g":147.6,"bub":"","reachG":146.27}
+  TAIL {"g":147.7,"bub":"","reachG":146.27}
+  TAIL {"g":147.8,"bub":"","reachG":146.27}
+  TAIL {"g":147.9,"bub":"","reachG":146.27}
+  TAIL {"g":148.03,"bub":"","reachG":146.27}
+  TAIL {"g":148.13,"bub":"","reachG":146.27}
+  TAIL {"g":148.23,"bub":"","reachG":146.27}
+  TAIL {"g":148.33,"bub":"","reachG":146.27}
+  TAIL {"g":148.43,"bub":"","reachG":146.27}
+  TAIL {"g":148.53,"bub":"","reachG":146.27}
+  TAIL {"g":148.63,"bub":"","reachG":146.27}
+  TAIL {"g":148.73,"bub":"","reachG":146.27}
+  TAIL {"g":148.87,"bub":"","reachG":146.27}
+  TAIL {"g":148.97,"bub":"","reachG":146.27}
+  TAIL {"g":149.07,"bub":"","reachG":146.27}
+  TAIL {"g":149.17,"bub":"","reachG":146.27}
+  TAIL {"g":149.27,"bub":"","reachG":146.27}
+  TAIL {"g":149.37,"bub":"","reachG":146.27}
+  TAIL {"g":149.47,"bub":"","reachG":146.27}
+  TAIL {"g":149.6,"bub":"","reachG":146.27}
+  TAIL {"g":149.7,"bub":"","reachG":146.27}
+  TAIL {"g":149.8,"bub":"","reachG":146.27}
+  TAIL {"g":149.9,"bub":"","reachG":146.27}
+  TAIL {"g":150,"bub":"","reachG":146.27}
+  TAIL {"g":150.1,"bub":"","reachG":146.27}
+  TAIL {"g":150.23,"bub":"","reachG":146.27}
+  TAIL {"g":150.33,"bub":"","reachG":146.27}
+  TAIL {"g":150.43,"bub":"","reachG":146.27}
+VICTORY {"timeSec":146,"stars":3,"score":12700,"g":150.83,"cheerAt":146.26666666666094,"exitHeld":2.63,"reachG":146.27,"cardText":"STAGE CLEARED! Stage 4-7 · Off the Edge Normal NEW MEDALS Flawless! Every flower gathered, not a scratch. TIME 2:26 SCORE 12,700 BEST New! PETALS 57/57 HITS TAKEN 0 FOES 0 Meeca's trail: Soft Landing "}
+{"stage":"4-7","bot":"adult","setting":"normal","orient":"upright","wall":171,"end":"shrine","g":146.3,"x":49354,"exitX":49390,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[29,29],"endText":"STAGE CLEARED! Stage 4-7 · Off the Edge Normal NEW MEDALS Flawless! Every flower gathered, not a scratch. TIME 2:26 SCORE 12,700 BEST New! PETALS 57/57 HITS TAK"}
+  SAID 3.1s x669: DotFlick up to hop up or over.Skip tips
+  SAID 6.8s x2105: DotOn wet moss you slide. You can still jump!Tap here when you've read it. I'll wait!
+  SAID 31.5s x13126: DotJump at the edge for the high road!
+  SAID 51.7s x20100: DotA shadow means a rock. Jump it!
+  SAID 56.4s x22167: Dot+1A shadow means a rock. Jump it!
+  SAID 58s x22609: DotA flag! Fall, and you start again here.
+  SAID 63.3s x24814: Dot+1A flag! Fall, and you start again here.
+  SAID 64.9s x25247: Dot turns her bare patch away so it won't show. It shows.
+  SAID 65.9s x25533: DotWarm air off the falls! Open your leaf and ride it up.
+  SAID 79.2s x31576: DotSlide your thumb up to climb.
+  SAID 145.8s x49216: DotReach the shrine to finish the stage.
+EXIT 0

@@ -1,0 +1,15 @@
+13686:not ok 2240 - every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none
+13687-  ---
+13688-  duration_ms: 17124.830809
+13689-  type: 'test'
+13690-  location: '/tmp/claude-0/s/286217189609/scratchpad/wt/st/src/game/zones.test.ts:113:1'
+13691-  failureType: 'testCodeFailure'
+13692-  error: '4-7 is missing its zones (0 zones and 2 pieces laid, 3 asked)'
+13693-  code: 'ERR_ASSERTION'
+13694-  name: 'AssertionError'
+13695-  expected: true
+13696-  actual: false
+13697-  operator: '=='
+13698-  stack: |-
+13699-    TestContext.<anonymous> (/tmp/claude-0/s/286217189609/scratchpad/wt/st/src/game/zones.test.ts:153:14)
+13700-    Test.runInAsyncScope (node:async_hooks:214:14)

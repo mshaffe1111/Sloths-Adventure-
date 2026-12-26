@@ -1,0 +1,17 @@
+RED   mud is nothing to him: 5 - mud: he stands at the empty end nearest, and over the mud nothing reaches Pokey
+RED   all bark is wet: 3 - dry bark: he may stand there for ever, the spear stopping under it
+RED   still is no help: 6 - an inch short: hanging still it never has him, both settings, end to end; creep | 7 - no card on his face, nor on the rings or the spear: one put down keeps off them
+RED   creeping is as good as still: 6 - an inch short: hanging still it never has him, both settings, end to end; creep
+RED   rings half as long: 4 - a wet root: rings first, for as long as the world says; where he stood; a step  | 9 - cross: two in a row with 1.2 s between them, then a rest; never on Easy
+RED   he does not care for fruit: 8 - feed him: he goes and eats as long as the row says, burps, and only then pokes;
+RED   no rest after the burp: 8 - feed him: he goes and eats as long as the row says, burps, and only then pokes;
+RED   cross on Easy too: 9 - cross: two in a row with 1.2 s between them, then a rest; never on Easy
+RED   he walks into the light: 10 - light: he never comes into it, wherever Pokey swims in it; he paces its edge
+RED   he never gives up prodding: 11 - he prods somebody else, twice, and gives up and goes; a piece may move them
+RED   he hits and leaves him there: 4 - a wet root: rings first, for as long as the world says; where he stood; a step  | 6 - an inch short: hanging still it never has him, both settings, end to end; creep
+RED   as fast as a run: 1 - he strolls: seen first, a beat behind, slower than a run, stopping where Pokey 
+RED   the fruit is gone for good: 8 - feed him: he goes and eats as long as the row says, burps, and only then pokes;
+RED   two of him: 2 - there is one of him: walking from one stretch to the next he is never seen in b
+RED   it follows him on a root: 4 - a wet root: rings first, for as long as the world says; where he stood; a step 
+RED   his face under a card: 7 - no card on his face, nor on the rings or the spear: one put down keeps off them
+RED   he never runs in: 1 - he strolls: seen first, a beat behind, slower than a run, stopping where Pokey 

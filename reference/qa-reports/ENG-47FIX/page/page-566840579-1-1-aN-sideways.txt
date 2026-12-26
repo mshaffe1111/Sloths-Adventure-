@@ -1,0 +1,53 @@
+  SHOT ask-0 {"x":31214,"y":801,"g":42.8,"bub":""}
+  SHOT ask-1 {"x":31408,"y":801,"g":43.5,"bub":"DotReach the shrine to finish the stage.Tap here when you've"}
+  SHOT ask-2 {"x":31583,"y":801,"g":44.2,"bub":"DotReach the shrine to finish the stage.Tap here when you've"}
+  TAIL {"g":45.6,"bub":"DotReach the shrine to finish the stage.Tap here when you've read it. I'll wait! [opacity 0.95549]","reachG":45.47}
+  TAIL {"g":45.73,"bub":"DotReach the shrine to finish the stage.Tap here when you've read it. I'll wait! [opacity 0.622828]","reachG":45.47}
+  TAIL {"g":45.83,"bub":"","reachG":45.47}
+  TAIL {"g":45.97,"bub":"","reachG":45.47}
+  TAIL {"g":46.1,"bub":"","reachG":45.47}
+  TAIL {"g":46.27,"bub":"","reachG":45.47}
+  TAIL {"g":46.4,"bub":"","reachG":45.47}
+  TAIL {"g":46.5,"bub":"","reachG":45.47}
+  TAIL {"g":46.63,"bub":"","reachG":45.47}
+  TAIL {"g":46.77,"bub":"","reachG":45.47}
+  TAIL {"g":46.9,"bub":"","reachG":45.47}
+  TAIL {"g":47.03,"bub":"","reachG":45.47}
+  TAIL {"g":47.17,"bub":"","reachG":45.47}
+  TAIL {"g":47.27,"bub":"","reachG":45.47}
+  TAIL {"g":47.4,"bub":"","reachG":45.47}
+  TAIL {"g":47.43,"bub":"","reachG":45.47}
+  TAIL {"g":47.43,"bub":"","reachG":45.47}
+  TAIL {"g":47.43,"bub":"","reachG":45.47}
+  TAIL {"g":47.43,"bub":"","reachG":45.47}
+  TAIL {"g":47.43,"bub":"","reachG":45.47}
+  TAIL {"g":47.43,"bub":"","reachG":45.47}
+  TAIL {"g":47.43,"bub":"","reachG":45.47}
+  TAIL {"g":47.43,"bub":"","reachG":45.47}
+  TAIL {"g":47.43,"bub":"","reachG":45.47}
+  TAIL {"g":47.43,"bub":"","reachG":45.47}
+  TAIL {"g":47.43,"bub":"","reachG":45.47}
+  TAIL {"g":47.43,"bub":"","reachG":45.47}
+  TAIL {"g":47.43,"bub":"","reachG":45.47}
+  TAIL {"g":47.43,"bub":"","reachG":45.47}
+  TAIL {"g":47.43,"bub":"","reachG":45.47}
+  TAIL {"g":47.43,"bub":"","reachG":45.47}
+  TAIL {"g":47.43,"bub":"","reachG":45.47}
+  TAIL {"g":47.43,"bub":"","reachG":45.47}
+  TAIL {"g":47.43,"bub":"","reachG":45.47}
+  TAIL {"g":47.43,"bub":"","reachG":45.47}
+  TAIL {"g":47.43,"bub":"","reachG":45.47}
+  TAIL {"g":47.43,"bub":"","reachG":45.47}
+  TAIL {"g":47.43,"bub":"","reachG":45.47}
+  TAIL {"g":47.43,"bub":"","reachG":45.47}
+  TAIL {"g":47.43,"bub":"","reachG":45.47}
+  SHOT shrine after the shrine
+  SHOT sail after the shrine
+  SHOT into-white after the shrine
+  SHOT clear after the shrine
+VICTORY {"timeSec":45,"stars":3,"score":2900,"g":47.4,"cheerAt":45.46666666666665,"exitHeld":0,"reachG":45.47,"cardText":""}
+{"stage":"1-1","bot":"adult","setting":"normal","orient":"sideways","wall":97,"end":"shrine","g":45.5,"x":31942,"exitX":31973,"lost":[],"hits":0,"rescues":1,"rescueWhy":[{"t":16.8,"x":84,"y":1608,"stuck":"{\"x\":283,\"y\":1310,\"t\":16.8,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0}],"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[140,140],"endText":"WORLD 1 · EMERALD CANOPY SKIP The squirrels who lived under the old vine had put up a sign years ago, the day Pokey sat on that vine for two days without moving","missedShots":[]}
+  SAID ?s: PROLOGUE skipped
+  SAID 19.6s x26022: DotFlick up onto the mushroom to bounce.
+  SAID 43.5s x31408: DotReach the shrine to finish the stage.Tap here when you've read it. I'll wait!
+EXIT 0

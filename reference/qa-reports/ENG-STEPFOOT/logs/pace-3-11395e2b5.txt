@@ -1,0 +1,25 @@
+# strict flushed timer on 11395e2b5, 3 passes, nothing else on the machine, 7:00 to 7:11 PM ET. The machine itself slowed as it ran: 4-3 sideways 31.7 ms in pass 1, 43.3 in pass 2
+BUILD after r1 load 1.98 SPIREPROF 4-3-412x915-x1-q0 card=false frames=767 fps=29.32 work p50=29 p95=38.7 max=71.4 draw p95=37.9 gaps>50=6 worstGap=84.9 quality=0 hero={"x":1781,"y":1800,"zoom":0.9363636363636364}
+BUILD after r1 load 2.32 SPIREPROF 5-1-412x915-x1-q0 card=false frames=776 fps=29.77 work p50=22.4 p95=29.9 max=47 draw p95=29.5 gaps>50=6 worstGap=92.7 quality=0 hero={"x":6995,"y":770,"zoom":0.9363636363636364}
+BUILD after r1 load 1.92 SPIREPROF 5-2-412x915-x1-q0 card=false frames=713 fps=28.33 work p50=30.1 p95=38.4 max=54.8 draw p95=37.7 gaps>50=16 worstGap=63.3 quality=0 hero={"x":6469,"y":580,"zoom":1.0166666666666666}
+BUILD after r1 load 2.08 SPIREPROF 4-3-915x412-x1-q0 card=false frames=719 fps=28.52 work p50=31.7 p95=37.6 max=48.5 draw p95=36.8 gaps>50=5 worstGap=55.7 quality=0 hero={"x":1781,"y":1800,"zoom":0.762962962962963}
+BUILD after r1 load 1.87 SPIREPROF 5-1-915x412-x1-q0 card=false frames=673 fps=26.67 work p50=30.9 p95=46.6 max=56.1 draw p95=45.6 gaps>50=49 worstGap=97.4 quality=0 hero={"x":6684,"y":770,"zoom":0.762962962962963}
+BUILD after r1 load 1.83 SPIREPROF 5-2-915x412-x1-q0 card=false frames=605 fps=23.9 work p50=36.6 p95=46.4 max=60.3 draw p95=45.3 gaps>50=56 worstGap=102.2 quality=0 hero={"x":6594,"y":580,"zoom":0.762962962962963}
+BUILD after r2 load 1.91 SPIREPROF 5-1-412x915-x1-q0 card=false frames=757 fps=28.93 work p50=24.7 p95=37.9 max=52 draw p95=37 gaps>50=13 worstGap=96.8 quality=0 hero={"x":7013,"y":770,"zoom":0.9363636363636364}
+BUILD after r2 load 1.96 SPIREPROF 5-2-412x915-x1-q0 card=false frames=657 fps=25.95 work p50=32.5 p95=44.4 max=66.7 draw p95=43 gaps>50=47 worstGap=108.1 quality=0 hero={"x":6855,"y":580,"zoom":1.0166666666666666}
+BUILD after r2 load 1.96 SPIREPROF 4-3-412x915-x1-q0 card=false frames=693 fps=27.46 work p50=31.4 p95=44.5 max=54.3 draw p95=43.7 gaps>50=22 worstGap=56.5 quality=0 hero={"x":1781,"y":1800,"zoom":0.9363636363636364}
+BUILD after r2 load 1.68 SPIREPROF 5-1-915x412-x1-q0 card=false frames=655 fps=25.92 work p50=32.4 p95=44.9 max=59.8 draw p95=43.9 gaps>50=44 worstGap=67.1 quality=0 hero={"x":7001,"y":770,"zoom":0.762962962962963}
+BUILD after r2 load 1.92 SPIREPROF 5-2-915x412-x1-q0 card=false frames=520 fps=20.41 work p50=43 p95=55.3 max=76.2 draw p95=53.9 gaps>50=194 worstGap=98 quality=0 hero={"x":6540,"y":580,"zoom":0.762962962962963}
+BUILD after r2 load 1.71 SPIREPROF 4-3-915x412-x1-q0 card=false frames=529 fps=20.76 work p50=43.3 p95=56.4 max=73.1 draw p95=55.4 gaps>50=204 worstGap=79.9 quality=0 hero={"x":1781,"y":1800,"zoom":0.762962962962963}
+BUILD after r3 load 1.78 SPIREPROF 5-2-412x915-x1-q0 card=false frames=577 fps=22.87 work p50=37.1 p95=50.4 max=67.9 draw p95=49.4 gaps>50=102 worstGap=106.4 quality=0 hero={"x":6484,"y":655,"zoom":1.0166666666666666}
+BUILD after r3 load 2.18 SPIREPROF 4-3-412x915-x1-q0 card=false frames=621 fps=24.49 work p50=35.7 p95=50.3 max=71.7 draw p95=49.8 gaps>50=85 worstGap=96.8 quality=0 hero={"x":1781,"y":1800,"zoom":0.9363636363636364}
+BUILD after r3 load 2.26 SPIREPROF 5-1-412x915-x1-q0 card=false frames=696 fps=27.46 work p50=29.3 p95=39.1 max=63.3 draw p95=38.1 gaps>50=27 worstGap=102.9 quality=0 hero={"x":7021,"y":770,"zoom":0.9363636363636364}
+BUILD after r3 load 2.09 SPIREPROF 5-2-915x412-x1-q0 card=false frames=535 fps=20.97 work p50=40.9 p95=60.7 max=72.7 draw p95=59.3 gaps>50=166 worstGap=93.5 quality=0 hero={"x":6487,"y":580,"zoom":0.762962962962963}
+BUILD after r3 load 1.82 SPIREPROF 4-3-915x412-x1-q0 card=false frames=562 fps=21.95 work p50=39.8 p95=56.9 max=84.2 draw p95=56 gaps>50=155 worstGap=92.4 quality=0 hero={"x":1781,"y":1800,"zoom":0.762962962962963}
+BUILD after r3 load 1.88 SPIREPROF 5-1-915x412-x1-q0 card=false frames=612 fps=24.13 work p50=35.2 p95=46.8 max=63.3 draw p95=45.9 gaps>50=90 worstGap=69.9 quality=0 hero={"x":6990,"y":770,"zoom":0.762962962962963}
+412x915  after   4-3: p50   31.4 1.00x | p95   44.5 1.00x  p50s [29.0, 31.4, 35.7] p95s [38.7, 44.5, 50.3]
+412x915  after   5-1: p50   24.7 0.79x | p95   37.9 0.85x  p50s [22.4, 24.7, 29.3] p95s [29.9, 37.9, 39.1]
+412x915  after   5-2: p50   32.5 1.04x | p95   44.4 1.00x  p50s [30.1, 32.5, 37.1] p95s [38.4, 44.4, 50.4]
+915x412  after   4-3: p50   39.8 1.00x | p95   56.4 1.00x  p50s [31.7, 43.3, 39.8] p95s [37.6, 56.4, 56.9]
+915x412  after   5-1: p50   32.4 0.81x | p95   46.6 0.83x  p50s [30.9, 32.4, 35.2] p95s [46.6, 44.9, 46.8]
+915x412  after   5-2: p50   40.9 1.03x | p95   55.3 0.98x  p50s [36.6, 43.0, 40.9] p95s [46.4, 55.3, 60.7]

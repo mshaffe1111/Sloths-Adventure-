@@ -80,6 +80,7 @@ export function capBox(p: Platform, world: number): CapBox {
  * it stands instead. Null while that picture is not in: a rim with nothing in it reads as an empty pickup ring (F12, the 1-2 stills).
  */
 export function bounceAuraBox(p: Platform, world: number): CapBox | null {
+  if (p.art === 'kit') return null; // ENG-W5C: a cushion paints itself (w5ChairsLook.ts)
   if (world === 8 && p.id % 2 === 1) {
     const leaf = w8LeafBox(p);
     if (leaf) return leaf;
@@ -93,6 +94,7 @@ export function bounceAuraBox(p: Platform, world: number): CapBox | null {
  * ground (a plant at a bank's end was hidden under the bank's lip: terrain.ts drawBounceCaps)
  */
 export function drawBounce(ctx: CanvasRenderingContext2D, p: Platform, world: number, variant: number, time: number, bottomY: number, part: 'plant' | 'cap' = 'plant') {
+  if (p.art === 'kit') return; // ENG-W5C
   const cxp = Math.round(p.x + p.width / 2);
   const topY = Math.round(p.y);
   const sp = BOUNCE_FRAMES[`cap-w${world}`] ? `w${world}` : 'w1';

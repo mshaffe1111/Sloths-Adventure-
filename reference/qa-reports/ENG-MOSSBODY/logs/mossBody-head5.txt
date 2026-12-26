@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: walking off a catch ledge that starts at a lip's x, toward the run: he stops at the rock's face and stands there (both settings)
+ok 1 - walking off a catch ledge that starts at a lip's x, toward the run: he stops at the rock's face and stands there (both settings)
+  ---
+  duration_ms: 36.742079
+  type: 'test'
+  ...
+# Subtest: the same mirrored: a run's LEFT end a lip, its catch ledge left of it (both settings)
+ok 2 - the same mirrored: a run's LEFT end a lip, its catch ledge left of it (both settings)
+  ---
+  duration_ms: 12.780376
+  type: 'test'
+  ...
+# Subtest: thrown slowly off a lip and steering back under it (expert Normal s6 at 4-7's lip E): he slides down the corner onto the catch ledge, never into the rock
+ok 3 - thrown slowly off a lip and steering back under it (expert Normal s6 at 4-7's lip E): he slides down the corner onto the catch ledge, never into the rock
+  ---
+  duration_ms: 9.89522
+  type: 'test'
+  ...
+# Subtest: jumping up under the lip's undercut from the catch ledge, steering into the rock: never into it from below or the side
+ok 4 - jumping up under the lip's undercut from the catch ledge, steering into the rock: never into it from below or the side
+  ---
+  duration_ms: 10.002988
+  type: 'test'
+  ...
+# Subtest: the face is the drawn face: the drawing reads the same numbers; the top is the crust's half; the points are breakFace's
+ok 5 - the face is the drawn face: the drawing reads the same numbers; the top is the crust's half; the points are breakFace's
+  ---
+  duration_ms: 0.318162
+  type: 'test'
+  ...
+# Subtest: 4-7: every floor that meets a run's body (the lips' catch ledges, the basins, the pipe step): walked toward the rock, he stands against its face (both settings)
+ok 6 - 4-7: every floor that meets a run's body (the lips' catch ledges, the basins, the pipe step): walked toward the rock, he stands against its face (both settings)
+  ---
+  duration_ms: 187.976456
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1158.871025
