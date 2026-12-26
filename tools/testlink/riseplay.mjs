@@ -1,7 +1,7 @@
 /**
  * EVERY HOLE LETS THE HEAT IN PLAYED ON THE BUILT PAGE WITH ONE FINGER (9-2; ENG-W5G; direct/riseHarness.ts), upright and sideways side by side, to the way out. Real touches, real time; a flick's thumb lifts
  * after 0.1 to 0.25 s. It reads where he is and where the holes are, so it proves a thumb can do it, not that a child will: `never` reads nothing but its clock (to and fro, a flick now and then).
- *   python3 tools/testlink/build.py --toy w92 && node tools/testlink/riseplay.mjs [out dir] [--upright | --sideways] [--two] (pictures at 2 px a point) [--easy] [--eager] (flicks into every stop) [--way one | two | ask | quick | down | friend | copy | rest | chick] (none: the whole level) [--hand sure | late | child | never]
+ *   python3 tools/testlink/build.py --toy w92 && node tools/testlink/riseplay.mjs [out dir] [--upright | --sideways] [--two] (pictures at 2 px a point) [--easy] [--split] (question by question) [--log] (all that happened) [--eager] (flicks into every stop) [--way one | two | ask | quick | down | friend | copy | rest | chick] (none: the whole level) [--hand sure | late | child | never]
  */
 import fs from 'node:fs';
 import http from 'node:http';
@@ -48,12 +48,14 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
     const t0 = q.t, hp = q.hp; await shot('start');
     const top = q.ys.length - 1, W = q.cells[0].length * 140, n = q.cells[0].length, shots = new Set(), slow = hand === 'late' ? 700 : hand === 'child' ? 260 : 0, cap = argv.includes('--cap') ? Number(argv[argv.indexOf('--cap') + 1]) : 240;
     const ends = (f) => q.ups[f - 1] >= 300 || /^p+$/.test(q.cells[f - 1]), section = (f) => { let roof = f + 1, base = f; while (roof < top && !ends(roof)) roof++; while (base > 0 && !ends(base)) base--; return { base, roof }; };
-    let own = 0; const eager = new Map(), told = new Map();
+    // (each question by itself: when he first stood on its floor, and how much of what happened till then)
+    const marks = [{ t: t0, n: q.log.length, f: 0 }]; let own = 0; const eager = new Map(), told = new Map();
     let looks = 0, outside = 0, worst = 0, dir = 1, still = 0, lastX = q.x, lastY = q.y, lastT = q.t, longest = 0, was = q.log.length, first = NaN, secs = [];
     for (const end = Date.now() + cap * 1000; ; await wait(16)) {
       q = await S();
       if (q.g && Math.abs(q.y - q.ys[top]) < 4) break;
       if (Date.now() > end) throw new Error(`${name}: ${cap} s and still at ${JSON.stringify({ ...q, log: q.log.slice(-12) })}`);
+      if (q.g && q.at > marks.at(-1).f && (q.at === top || ends(q.at))) marks.push({ t: q.t, n: q.log.length, f: q.at });
       // (how long nothing about him changed)
       if (Math.abs(q.x - lastX) > 6 || Math.abs(q.y - lastY) > 6) { lastX = q.x; lastY = q.y; lastT = q.t; } else longest = Math.max(longest, q.t - lastT);
       for (; was < q.log.length; was++) { const w = q.log[was]; if (w === 'thrown') secs.push(+(q.t - t0).toFixed(0)); if (['cork', 'pop', 'crack', 'ring', 'sits'].includes(w)) await once(w); }
@@ -140,6 +142,9 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
     if (!way) { await wait(400); await shot('waves'); }
     q = await S();
 console.log(`${name}, hand ${hand}${q.easy ? ', Easy' : ''}: up in ${(q.t - t0).toFixed(1)} s; holes ${q.log.filter((w) => w === 'hole').length}, floated ${q.log.filter((w) => w === 'floats').length}, thrown at ${secs.join(', ')} s, fell ${q.log.filter((w) => w === 'fell').length}, sat in the heat ${q.log.filter((w) => w === 'sits').length}, petals ${q.petals}, helped ${q.kind}, out of the picture ${outside} of ${looks} looks (${Math.round(worst)} px), ${eager.size ? `flicks into a stop, off the ground after: ${[...eager].map((e) => e.join(' ')).join(', ')}; ` : ''}hearts lost ${hp - q.hp}; longest still ${longest.toFixed(1)} s; the view ${Math.round(q.view.w)} x ${Math.round(q.view.h)}`);
+    marks.push({ t: q.t, n: q.log.length, f: top }); const ev = (a, b, w) => q.log.slice(a.n, b.n).filter((k) => k === w).length;
+    if (argv.includes('--log')) console.log(`  ${name}: ` + (await page.evaluate(() => window.__toy.engine().pieces.find((q) => q.kind === 'rise').log.filter((q) => q.what !== 'petal').map((q) => `${q.t.toFixed(1)}${q.what}${q.f}.${q.c}`).join(' '))));
+    if (argv.includes('--split')) for (let i = 1; i < marks.length; i++) { const a = marks[i - 1], b = marks[i]; if (b.f > a.f) console.log(`  ${name} floors ${a.f}-${b.f} ${q.cells[b.f - 1]}: ${(b.t - a.t).toFixed(0)} s, holes ${ev(a, b, 'hole')}, thrown ${ev(a, b, 'thrown')}, bumps ${ev(a, b, 'bump')}, fell ${ev(a, b, 'fell')}, grew shut ${ev(a, b, 'heals')}, helped ${ev(a, b, 'kind')}`); }
   } catch (e) { bad++; console.log(`FAIL ${e.message}`); await shot('fail'); }
   if (errs.length) { bad++; console.log(`${name}: page errors: ${errs.slice(0, 3).join(' | ')}`); }
   await ctx.close();

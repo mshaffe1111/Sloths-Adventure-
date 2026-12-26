@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { DT, type RealPlay } from './realPlay.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { RISE_TOY, RISE_WAYS, riseLayout } from './direct/riseHarness.ts';
-import { ASK, HEAL, hiddenIn, WALL_W, breakAt, breaks, linesOf, lineFor, newRise, noThree, openAt, overIt, RISE, riseFaults, riseYs, sectionOf, stepRise, type RiseRow } from './riseHeat.ts';
+import { ASK, SLIP, HEAL, hiddenIn, WALL_W, breakAt, breaks, linesOf, lineFor, newRise, noThree, openAt, overIt, RISE, riseFaults, riseYs, sectionOf, stepRise, type RiseRow } from './riseHeat.ts';
 import type { RisePiece } from './pieces/risePiece.ts';
 
 type Set = 'normal' | 'easy';
@@ -286,6 +286,20 @@ test('THE WHOLE LEVEL: each stretch ends in its own roof, each new thing once an
   const row = riseLayout('level').beats[0].rises![0], roofs: string[] = []; for (let f = 0; f < row.floors.length; f = sectionOf(row, f).roof) roofs.push(row.floors[sectionOf(row, f).roof - 1].cells);
   assert.deepEqual(roofs, ['ttt', 'ppt', 'ttt', 'ppt', 'hpp', 'mmm', 'ppp', 'tpp', 'ppt', 'npp', 'ppf', 'qpp']); assert.equal(row.heals, row.rest! + 2);
   assert.equal(riseLayout('level').exit.floor, riseYs(row).at(-1));
+});
+test('JUST BESIDE HIS OWN HOLE a hop costs him nothing: he slides into it and is up; a hop further off breaks the next crust, as he means to; thrown, never', () => {
+  for (const set of ['normal', 'easy'] as const) for (const [own, d] of [[0, 1], [1, 1], [1, -1], [2, -1]] as const) for (const off of [78, 95, 110, 120, 140, 170]) {
+    const { r, R, X, mid } = play('one', set), x = mid(own) + off * d; if (x < X + 20 || x > X + 400) continue;
+    breakAt(R.run, 1, own); r.stand(x, R.ys[0]); wait(r, 0.2); r.frame({ press: true, jump: true });
+    let up = 0; for (let i = 0; i < 30; i++) { r.frame({ jump: i < 8 }); up = Math.max(up, R.ys[0] - r.p.y); }
+    if (off < 70 + SLIP.near) { assert.equal(R.run.holes[1], own, `${own}, ${off * d}: his hole is his still`); assert.ok(up > 135, `${own}, ${off * d}: and he is up through it: ${Math.round(up)}`); } else assert.equal(R.run.holes[1], own + d, `${own}, ${off * d}: the next one`);
+  }
+});
+test('EVERY WAY SHUT on the floor he is on: the weak place shivers and gives by itself, so whoever only waits gets down too', () => {
+  for (const set of ['normal', 'easy'] as const) for (const f of [1, 2]) {
+    const { r, R, mid } = play('quick', set); breakAt(R.run, 1, 2); breakAt(R.run, 2, 2); r.stand(mid(0), R.ys[f]); wait(r, (set === 'easy' ? HEAL.openEasy : HEAL.open) + 0.6); assert.equal(R.run.holes[f], -1); assert.ok(r.p.grounded);
+    assert.ok(!until(r, 1.5, () => R.run.holes[f] >= 0)); assert.ok(until(r, HEAL.alone, () => R.run.holes[f] === 2), `${set}, floor ${f}`);
+  }
 });
 
 /** a hand that sees nothing: to and fro, a flick now and then, one hop or two, its thumb off the glass again at once */

@@ -8,7 +8,7 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Platform } from '../types.ts';
 import { PHYS } from '../physics.ts';
 import { CEIL, holdUnder, newPaws, pawsOn, slabsOf, type CeilingStone, type Paws } from '../ceilingStone.ts';
-import { ASK, breakAt, breaks, CHICK, COPY, FIRST, HEAL, hiddenIn, stepHeal, warmAgain, WALL_W, warmed, fullOf, GIFT, heatAt, linesOf, newRise, openAt, RISE, riseV, lineFor, sectionOf, noThree, overIt, riseYs, stepRise, type RiseRow, type RiseRun } from '../riseHeat.ts';
+import { ASK, breakAt, breaks, CHICK, COPY, SLIP, FIRST, HEAL, hiddenIn, stepHeal, warmAgain, WALL_W, warmed, fullOf, GIFT, heatAt, linesOf, newRise, openAt, RISE, riseV, lineFor, sectionOf, noThree, overIt, riseYs, stepRise, type RiseRow, type RiseRun } from '../riseHeat.ts';
 import { HEAT, newHeatRun, paceOf, stepHeat, type HeatRun } from '../heatGround.ts';
 import { askHeat, drawHotHim, drawSteam, drawStoryPose, hotFoot, warmHeat } from '../heatArt.ts';
 import { heroStill } from '../heroSprite.ts';
@@ -188,8 +188,18 @@ export class RisePiece implements StagePiece {
     this.dt = dt; this.was = { x: p.x, y: p.y };
     this.place();
   }
+  /** he slides into his own hole, beside which he has knocked */
+  private slip: { f: number; c: number; x: number } | null = null;
+  private slides(host: PieceHost) {
+    const q = this.slip, p = host.player;
+    if (!q) return false;
+    if (this.run.holes[q.f] !== q.c || this.corked(q.f, q.c) || p.grounded) { this.slip = null; return false; }
+    const d = q.x - p.x, go = SLIP.goes * this.dt; p.x += Math.abs(d) <= go ? d : Math.sign(d) * go; p.y = this.ys[q.f] + RISE.thick + CEIL.tall; p.vy = 0; p.vx = 0;
+    if (Math.abs(d) <= go) { this.slip = null; host.toss?.(Math.sqrt(2 * PHYS.gravUp * (RISE.thick + CEIL.tall + SLIP.over)) + (PHYS.gravUp * this.dt) / 2); }
+    return true;
+  }
   /** crust grows back over his holes; and what has grown back gives way under him */
-  private tread = 0;
+  private tread = 0; private alone = 0;
   private grows(dt: number, host: PieceHost, inIt: (f: number, c: number) => boolean) {
     if (this.row.heals === undefined) return;
     const p = host.player, busy = this.thrown || !!this.end || ['comes', 'stuck', 'flies'].includes(this.cat.phase), line = linesOf(this.run).filter((q) => q.n > 1);
@@ -197,8 +207,10 @@ export class RisePiece implements StagePiece {
     for (const f of stepHeal(this.row, this.run, dt, host.easy, (f, c) => busy || inIt(f, c) || (((this.cat.phase === 'lid' && this.cat.c === c) || (this.chick?.phase === 'in' && this.row.chick!.c === c)) && line.some((q) => q.c === c && f <= q.top && f > q.top - q.n)))) { this.say(host, 'heals', f, this.run.weak[f]); sound.playLand(0.3); this.short += 0.5; }
     const f = this.at, c = this.run.weak[f] ?? -1;
     this.tread = p.grounded && c >= 0 && this.run.holes[f] < 0 && Math.abs(p.y - this.ys[f]) < 4 && Math.abs(p.x - this.midX(c)) < RISE.hole / 2 - 8 ? this.tread + dt + (this.rest < dt * 1.5 ? HEAL.bears : 0) : 0;
-    if (this.tread < HEAL.bears) return;
-    this.tread = 0; this.run.shuts = this.run.shuts.filter((q) => q.f !== f || q.c !== c); this.say(host, 'gives', f, c); this.open(host, f, c);
+    // (every way shut up here: it gives by itself. A thumb that waited for something to happen stood there for eight minutes)
+    this.alone = p.grounded && c >= 0 && f > 0 && !this.run.holes.some((q, g) => q >= 0 && g >= f && g <= sectionOf(this.row, f).roof) ? this.alone + dt : 0;
+    if (this.tread < HEAL.bears && this.alone < HEAL.alone) return;
+    this.tread = this.alone = 0; this.run.shuts = this.run.shuts.filter((q) => q.f !== f || q.c !== c); this.say(host, 'gives', f, c); this.open(host, f, c);
   }
   /** three lifts that fell short of one roof: two holes open in one line by themselves, as he stands clear of them */
   private kindly(host: PieceHost) {
@@ -429,6 +441,7 @@ export class RisePiece implements StagePiece {
     }
   }
   private edges(host: PieceHost) {
+    if (this.slides(host)) return;
     const p = host.player, far = !this.was || Math.hypot(p.x - this.was.x, p.y - this.was.y) > 80, was = far ? { x: p.x, y: p.y } : this.was!, n = this.mids[0].length;
     if (p.climbing || p.hanging || p.x < this.row.x - 40 || p.x > this.row.x + n * RISE.w + 40) return;
     for (let f = 1; f < this.ys.length; f++) {
@@ -443,7 +456,10 @@ export class RisePiece implements StagePiece {
       const q = holdUnder(Y, RISE.thick, slabs, p, was);
       if (!q) continue;
       const c = q.knocked;
-      if (c >= 0 && this.can(f, c, this.thrown)) {
+      const own = this.run.holes[f];
+      if (c >= 0 && !this.thrown && own >= 0 && Math.abs(own - c) === 1 && !this.corked(f, own) && Math.abs(p.x - this.midX(own)) < RISE.w / 2 + SLIP.near) {
+        this.slip = { f, c: own, x: this.midX(own) + Math.sign(p.x - this.midX(own)) * SLIP.in };
+      } else if (c >= 0 && this.can(f, c, this.thrown)) {
         this.open(host, f, c);
         // (thrown: through it, and out over the new floor)
 if (this.thrown) {
@@ -470,7 +486,7 @@ if (this.thrown) {
       return;
     }
   }
-  respawn() { this.ask = null; this.was = null; this.heat = newHeatRun(); this.stood = -Infinity; this.thrown = false; this.paws = this.ys.map(newPaws); this.place(); }
+  respawn() { this.slip = null; this.ask = null; this.was = null; this.heat = newHeatRun(); this.stood = -Infinity; this.thrown = false; this.paws = this.ys.map(newPaws); this.place(); }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, p = host.player, q = this.cat;
@@ -479,7 +495,7 @@ if (this.thrown) {
       drawBack(ctx, this.row, this.ys); { const { base, roof } = sectionOf(this.row, Math.min(this.at, this.row.floors.length - 1)); drawDay(ctx, this.row, this.ys, this.run, base, roof, host.t); } drawSmoke(ctx, this.smokes, host.t);
       drawHeat(ctx, this.row, this.ys, this.run, host.easy, host.t, q.phase === 'stuck' || q.phase === 'comes' ? q.phase : q.phase === 'lid' ? 'stuck' : null);
       if (this.gifts) for (const [k, g] of this.gifts.at.entries()) if (!g.had) drawCollectible(ctx, Object.assign(this.petal, { id: 900 + k, type: 'flower', botanicalVariant: 'hibiscus', x: this.midX(this.gifts.c) + 16 * Math.sin(host.t * 2.4 + k * 1.1), y: g.y + 5 * Math.sin(host.t * 5 + k), collected: false }), host.t, this.place9.worldIndex, this.place9.miniIndex);
-      drawWalls(ctx, this.row, this.ys, WALL_W, host.t); drawCrusts(ctx, this.row, this.ys, this.run, this.bump, v.y, v.y + v.h); if (this.row.heals !== undefined) drawGrown(ctx, this.row, this.ys, this.run, host.easy, this.tread / HEAL.bears, this.at, host.t); drawPuffs(ctx, this.puffs); drawGlow(ctx, this.row, this.ys, this.run, this.reach, host.t);
+      drawWalls(ctx, this.row, this.ys, WALL_W, host.t); drawCrusts(ctx, this.row, this.ys, this.run, this.bump, v.y, v.y + v.h); if (this.row.heals !== undefined) drawGrown(ctx, this.row, this.ys, this.run, host.easy, Math.max(this.tread / HEAL.bears, this.alone > HEAL.alone - 1.2 ? 0.5 + 0.5 * Math.abs(Math.sin(host.t * 22)) : 0), this.at, host.t); drawPuffs(ctx, this.puffs); drawGlow(ctx, this.row, this.ys, this.run, this.reach, host.t);
       drawThick(ctx, this.row, this.ys, this.end, p, host.t);
       if (this.chick) drawChick(ctx, this.chick, this.midX(this.nestC), this.ys[this.row.chick!.f + 1] + RISE.thick, this.run.free, p, host.t);
       if (this.end?.phase === 'gone') drawPlume(ctx, this.midX(this.end.c), this.ys[this.ys.length - 1], q.phase === 'waves' ? q.t : -1, Math.sign(p.x - this.midX(this.end.c)) || 1, host.t);

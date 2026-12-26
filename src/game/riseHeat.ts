@@ -51,7 +51,10 @@ export const FIRST = { off: 102, gone: 0.95, comes: 1.25, lands: 2.05, free: 2.5
 export const ASK = { comes: 1.0, lands: 1.9, fades: 2 } as const;
 /** QUICK! where crust grows back (RiseRow.heals): so long a hole stays open, Normal and Easy (s); a new one in line with it gives both their time again. What has grown back bears him this long (s), no more, and no hop onto it at all: he
  *  always gets down again to where he can begin, and nobody is shut in */
-export const HEAL = { open: 5, openEasy: 7, bears: 0.35, /** the line that is opened for him stays so much longer (s) */ helped: 12 } as const;
+export const HEAL = { open: 5, openEasy: 7, bears: 0.35, /** the line that is opened for him stays so much longer (s) */ helped: 12, /** with every hole shut on the floor he is on, the weak place gives by itself after this long (s), and shivers before */ alone: 3 } as const;
+/** JUST BESIDE HIS OWN HOLE: his head comes up at the next crust no further than this from the hole's cell (px): he slides along under it and into his hole (px/s), feet so far over the floor (px). It cost him the
+ *  hole: a child's thumb ran past it, broke the next crust, and began again, thirty times over */
+export const SLIP = { near: 46, goes: 520, in: 34, over: 10 } as const;
 /** HE COPIES ME, THE WRONG WAY ROUND (cells m, a whole roof of them): solid from below; so long after each hole of his (s) somebody up there makes one in it, at the mirrored column, and it stays till the next.
  *  Only in the middle do they meet */
 export const COPY = { after: 0.7 } as const;

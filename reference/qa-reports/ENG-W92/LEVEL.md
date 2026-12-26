@@ -24,8 +24,27 @@ Page: `python3 tools/testlink/build.py --toy w92` opens on it; the switch has ea
 - **B, who needs it first:** a nest hangs in the one thin place, its chick sits two floors down on the other side. A line under the chick, and it flies home; the nest is drawn up, day falls in, the next line is his.
 - **6, the rest:** solid rock over him, the wall open on the left; a balcony, a flag, two stairs, and in again one floor up. On the far treetops lie the practiced rings.
 
-**Seconds, one finger on the built page, upright and sideways:** sure 107 and 97 (three plays each: 95 to 107, 90 to 97); child 340 and 218; never stops 363 and 267; child on Easy 256 and 220. No heart lost, never out of the picture.
-**Hands that see nothing:** 100 of 100 Normal, 60 of 60 Easy, about 5 minutes (the middle one), slowest 463 s, no fall over two floors. No stretch is a wall; B takes longest (46 s, the middle one).
-**Checks:** 67 of 67 in riseHeat, pieceSounds, heatGround, ceilingStone, lookAlong; each new rule seen red with a planted fault; tsc 0, generality PASS, smoke OK. Not run: the full suite, the lock, the draw check.
+**Seconds, one finger on the built page:** sure 98 upright, 96 sideways; child upright 156, 176 and 193, sideways 192. Before the two cures below: child upright 262, 297 and 340, and one that was still inside after 500. No heart lost, never out of the picture. (Never stops, 363 and 267, and the child on Easy, 256 and 220, are from before the cures.)
+
+**Where a child's time went, upright, question by question** (seconds; before: two plays; now: three)
+| | before | now |
+|---|---|---|
+| 1 a line | 8, 8 | 8, 8, 8 |
+| 2 there | 14, 8 | 10, 7, 7 |
+| 3 the ocelot, a cork | 5, 9 | 11, 15, 9 |
+| 4 which two | 24, 34 | 31, 14, 12 |
+| 5 ask up there | 12, 18 | 10, 7, 24 |
+| A he copies me | **40, 74** | **28, 41, 21** |
+| 6 the rest | 3, 3 | 3, 3, 3 |
+| 7 quick | **84, 22** | 14, 19, 11 |
+| 8 down to go up | 33, 25 | 12, 9, 11 |
+| B who first | 22, 15 | 19, 14, 14 |
+| 9 who can | 24, 20 | 13, 42, 13 |
+| 10 all of it | 27, 26 | 16, 14, 23 |
+
+**It was no wrong answer that cost the time.** The thumb ran a little past its own hole, hopped, and broke the crust beside it: one hole a floor, so the good one was gone, up to thirty times over. **Now a hop that comes up just beside his own hole (46 px from its cell at the most) slides him into it.** Further off he makes the next one, as he means to.
+**And one child stood still for good** on an upper floor: every hole had grown shut, and nothing said that the dark patch was the way down. **Now it shivers and gives by itself after 3 s.**
+**Hands that see nothing:** 60 of 60 Normal, 60 of 60 Easy, about 5 minutes (the middle one), slowest 424 s, no fall over two floors. No stretch is a wall; B takes longest (46 s, the middle one).
+**Checks:** 69 of 69 in riseHeat, pieceSounds, heatGround, ceilingStone, lookAlong; each new rule seen red with a planted fault; tsc 0, generality PASS, smoke OK. Not run: the full suite, the lock, the draw check.
 **What I do not trust:** the length (a thumb that knows every answer is under 2:00); A, whether a child sees that it is mirrored or only tries till it fits; the chick, whether anybody helps it on purpose; no ear, no child, no phone yet.
 The branch holds main's release 0.10.26 (b1670be5f).
