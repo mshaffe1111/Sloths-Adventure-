@@ -155,7 +155,7 @@ test('the boulder as it runs is the boulder of the tool: 150 plays by chance on 
       const mine: number[] = w.cells.map((q: { r: number; c: number; ch: string }) => S.findIndex((a, i) => Math.abs(a.x - (q.c - c0.c) * FLIP.dx) < 1 && Math.round((a.y - (f.row.far?.includes(i) ? 78 : 0)) / FLIP.dy) === q.r - c0.r));
       f.tries = help === 1 ? BOULDER.tries : 0; f.knows = help === 3;
       let s: Beat = { ...begin(w), black: w.black }, hard = 0;
-      if (help === 4) { f.tries = 4; f.again(); w.cells.forEach((_: unknown, i: number) => { if (f.steps[mine[i]].hard) hard |= 1 << i; }); assert.equal(f.steps.filter((q) => q.hard).length, 2); f.again(); assert.equal(f.steps.filter((q) => q.hard).length, 2, 'two, and not two more each time'); }
+      if (help === 4) { f.tries = 3; /* (once eased, not yet twice: wall95 'lead' eases after 2 and 4) */ f.again(); w.cells.forEach((_: unknown, i: number) => { if (f.steps[mine[i]].hard) hard |= 1 << i; }); assert.equal(f.steps.filter((q) => q.hard).length, 2); f.again(); assert.equal(f.steps.filter((q) => q.hard).length, 2, 'two, and not two more each time'); }
       // (that one is there before he begins, and the lizard has been on it; or he knows, and its landing has turned its step)
       if (k === 'hunt') { run(f, 4); assert.equal(f.it!.phase, 'sits'); s.it = w.enter; if (f.knows) s.black &= ~(1 << w.enter); }
       for (let n = 0; n < 40; n++) {
@@ -282,4 +282,13 @@ for (const s of ['normal', 'easy'] as const) test(`${s}: the toy on the real eng
       wait(() => f.ends()); assert.ok(f.lava > f.walls[0].row.bed, 'the lava is gone from the whole road');
     });
   } finally { delete DIRECT_LEVELS[LAVA_TOY]; setDifficulty('normal'); }
+});
+
+test('help at the last wall: after three misses the boulder comes down on the step under the way out, and stays there till he is on its back; before that it hunts as ever', () => {
+  const w = new FlipWall(lastWall95()), until = (f: () => boolean, s = 9) => { for (let t = 0; t < s && !f(); t += DT) w.step(DT); assert.ok(f()); }, mid = w.row.short!;
+  hop(w, UR); hop(w, UR); until(() => w.it!.phase === 'sits'); assert.equal(w.it!.at, w.row.boulder);
+  w.tries = BOULDER.tries; w.again(); hop(w, UR); hop(w, UR); until(() => w.it!.phase === 'sits'); assert.equal(w.it!.at, mid);
+  for (let t = 0; t < 12; t += DT) w.step(DT);
+  assert.deepEqual([w.it!.at, w.it!.phase, w.at], [mid, 'sits', 2], 'it waits for him');
+  hop(w, DL); assert.ok(w.onIt); hop(w, UL, 0.5); assert.equal(w.at, OUT);
 });

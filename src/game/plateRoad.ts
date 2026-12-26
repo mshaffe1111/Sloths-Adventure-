@@ -116,6 +116,8 @@ export class PlateRoad {
     else { const u = Math.min(1, it.t / BOULDER.leap), a = P[it.at], b = P[it.to]; it.x = a.x + (b.x - a.x) * u; it.y = a.y + (b.y - a.y) * u - 2 * BOULDER.over * 4 * u * (1 - u); if (u >= 1) { this.place = c.by.indexOf(it.to); lands(it.to); } }
     // (on its back: up he goes; into it, or under it: it has him; cold it lets him through)
     const dx = Math.abs(p.x - it.x), top = it.y - 2 * BOULDER.r;
+    // (nobody shares a plate with it, not on its very edge either)
+    if (it.phase === 'sits' && p.grounded && this.off === 0 && this.on === it.at) return true;
     if (dx > BOULDER.r + 16 || p.y < top - 6 || p.y - 66 > it.y) return false;
     if (!p.grounded && p.vy > 0 && p.y < it.y - BOULDER.r * 0.7) { if (it.phase !== 'leap') { it.phase = 'cold'; it.t = 0; const s = this.steps[it.at]; if (s.red) s.land(); } this.thrown = true; this.says.push('cold'); return false; }
     return it.phase !== 'cold' && it.phase !== 'drop' && !(p.vy < 0 && p.y < it.y - 10);

@@ -1,0 +1,68 @@
+/** 9-5's ROADS OF PLATES (plateRoad.ts, direct/level95.ts; ENG-W5H): their rule, that every hop on them is within his reach, and the whole level played home on the real engine */
+import './headlessDom.ts';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { BOULDER, FLIP } from './flipStep.ts';
+import { PLATE, PlateRoad, roadFaults, type RoadRow } from './plateRoad.ts';
+import { tower95 } from './direct/level95.ts';
+import type { Platform } from './types.ts';
+import { play95 } from '../../tools/engine/hand95.ts';
+
+const DT = 1 / 30, Y = 500, SET = ['normal', 'easy'] as const;
+/** a road of `n` plates, 250 px apart, between two rocks; and him, set where the test wants him */
+const lay = (n: number, o: Partial<RoadRow> = {}, easy = false) => {
+  const row: RoadRow = { lava: Y + 200, x0: 0, x1: 3000, plates: [...Array(n)].map((_, i) => ({ x: 500 + 250 * i, y: Y })), ...o };
+  const tile = (id: number, x: number, width: number) => ({ id, x, y: Y, width, height: 20 }) as unknown as Platform;
+  const tiles = row.plates.map((q, i) => tile(10 + i, q.x - FLIP.w / 2, FLIP.w)), floors = [tile(1, 0, 300), ...tiles], r = new PlateRoad(row, easy), p = { x: 100, y: Y, vy: 0, grounded: true }; let on = 1;
+  return { r, p, tiles, stand: (i: number, dx = 0) => { on = i < 0 ? 1 : 10 + i; Object.assign(p, { x: (i < 0 ? 100 : row.plates[i].x) + dx, y: Y, vy: 0, grounded: true }); }, air: (x: number, y: number, vy = 0) => Object.assign(p, { x, y, vy, grounded: false }),
+    run: (s: number, until = () => false) => { for (let t = 0; t < s; t += DT) { if (r.step(DT, p, on, tiles, floors)) return 'lost'; if (until()) return 'done'; } return 'time'; } };
+};
+
+test('a plate flips at every landing: black holds him, red sinks under him after its time, and comes back', () => {
+  for (const easy of [false, true]) {
+    const a = lay(2, {}, easy); a.stand(-1); a.run(0.2); assert.equal(a.r.steps[0].red, true);
+    a.stand(0); a.run(5); assert.equal(a.r.steps[0].red, false); assert.ok(!a.tiles[0].broken, 'black holds him as long as he likes');
+    // (a step's worth of air is no hop: it does not flip under his feet)
+    a.air(500, Y - 1); a.run(DT); a.stand(0); a.run(0.1); assert.equal(a.r.steps[0].red, false);
+    a.air(500, Y - 60); a.run(0.3); a.stand(0); a.run(0.1); assert.equal(a.r.steps[0].red, true);
+    const hold = easy ? FLIP.hold.easy : FLIP.hold.normal; a.run(hold - 0.2); assert.ok(!a.tiles[0].broken); a.run(0.4); assert.ok(a.tiles[0].broken, 'red sinks');
+    a.air(500, Y + 60); assert.equal(a.run(9, () => !a.tiles[0].broken), 'done');
+  }
+});
+
+test('who falls is back on the plate that held him last, it is black and there, and the others stay as he left them', () => {
+  const a = lay(3); a.stand(0); a.run(0.2); a.stand(1); a.run(0.2); a.air(1100, Y); a.run(0.2); a.stand(1); a.run(0.1); assert.equal(a.r.steps[1].red, true);
+  a.air(1125, Y + 200 + PLATE.under + 1); assert.equal(a.run(1), 'lost'); assert.deepEqual([a.r.back(a.tiles).x, a.r.steps.map((s) => s.red)], [750, [false, false, true]]);
+  // (from rock: back on the rock, in from its end)
+  const b = lay(1); b.stand(-1, 195); b.run(0.1); b.air(400, Y + 300); assert.equal(b.run(1), 'lost'); assert.equal(b.r.back(b.tiles).x, 300 - PLATE.inside);
+});
+
+test('the boulder: it comes only when he is on its road, hops to him every two beats, goes home when he is off it; its back throws him up and makes it cold; under it, or beside it on its plate, it has him', () => {
+  for (const easy of [false, true]) {
+    const chase = { by: [2, 1, 0], home: { x: 100, y: Y } }, B = easy ? BOULDER.beat.easy : BOULDER.beat.normal, a = lay(3, { chase }, easy), it = () => a.r.it!;
+    a.stand(-1); a.run(6); assert.equal(it().phase, 'away');
+    a.stand(0); assert.equal(a.run(3, () => it().phase === 'sits'), 'done'); assert.equal(it().at, 2);
+    let t = 0; assert.equal(a.run(4, () => { t += DT; return it().at === 1; }), 'done'); assert.ok(Math.abs(t - BOULDER.every * B) < 0.1, `a hop in ${t} s`);
+    a.stand(-1); assert.equal(a.run(6, () => it().at === 2), 'done', 'he is off its road: home it goes');
+    a.stand(0); assert.equal(a.run(9, () => it().at === 1), 'done'); assert.equal(a.run(9), 'lost', 'he stood there'); assert.deepEqual(a.r.back(a.tiles), chase.home); assert.equal(it().phase, 'away');
+    // (on its back)
+    const b = lay(3, { chase }, easy); b.stand(0); b.run(9, () => b.r.it!.at === 1 && b.r.it!.phase === 'sits'); b.air(750, Y - 50, 300); assert.equal(b.run(DT * 2, () => b.r.thrown), 'done'); assert.equal(b.r.it!.phase, 'cold');
+    b.air(750, Y - 200); b.run(BOULDER.cold * B - 0.3); assert.equal(b.r.it!.phase, 'cold'); b.run(0.6); assert.notEqual(b.r.it!.phase, 'cold');
+    // (on the last few px of its own plate: one play in 300 stood there for good)
+    const c = lay(3, { chase }, easy); c.stand(0); c.run(9, () => c.r.it!.at === 1 && c.r.it!.phase === 'sits'); c.stand(1, FLIP.w / 2 + 6); assert.equal(c.run(1), 'lost');
+  }
+});
+
+test('every road is sound, and every hop on it, out and home, is one he can make: no gap over 250 px, no rise over a double jump, and one jump from a run is enough for any that is not marked by its height', () => {
+  for (const s of SET) {
+    const T = tower95(s), roads = T.rows.map((r) => r.road).filter((r) => r !== undefined); assert.equal(T.rows.length, 7); assert.equal(roads.length, 4);
+    for (const r of roads) assert.deepEqual(roadFaults(r, T.floors.map((f) => ({ x0: f.x0, x1: f.x1, y: f.y }))), []);
+    T.paths.forEach((path, k) => path.slice(1).forEach((b, i) => { const a = path[i], gap = Math.max(0, b.x0 - a.x1, a.x0 - b.x1), up = a.y - b.y; assert.ok(gap <= 252 && up <= 125 && gap + Math.max(0, up) <= 270, `${s} road ${k}, hop ${i}: ${gap} px over, ${up} up`); }));
+    // (the lead, 12-26: on Normal a heart at each road's head, where his flag stands; on Easy the walls give theirs)
+    assert.deepEqual(T.hearts.length, s === 'normal' ? 3 : 0); for (const h of T.hearts) assert.ok(T.flags.some((f) => f.floor === h.floor && Math.abs(f.x - h.x) < 120));
+  }
+});
+
+test('the whole level is played home on both settings, by a sure hand and by a child\'s: in two minutes or more, and under six', { timeout: 240_000 }, () => {
+  for (const s of SET) for (const sure of [true, false]) for (const seed of [11, 7930, 15849]) { const p = play95(s, sure, seed); assert.ok(p.home && p.s >= 120 && p.s < 360, `${s}, ${sure ? 'sure' : 'child'}, ${seed}: ${p.home ? 'home' : 'not home'} in ${p.s.toFixed(0)} s, lost ${p.where.join(' ')}`); assert.equal(p.parts.length, 11); }
+});

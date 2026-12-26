@@ -163,7 +163,7 @@ export class FlipWall {
   }
   private sits() { const q = this.row.show; this.due = false; this.lizard = q ? { phase: 'home', t: 9, x: q.x, y: q.y, x0: q.x, y0: q.y } : null; }
   private fresh() { return this.row.steps.map((_, i) => new FlipStep(!this.row.black?.includes(i) && i !== this.row.start, !!this.row.holds?.includes(i))); }
-  private comes() { this.it = this.waits(this.row.boulder); this.mate = this.waits(this.row.boulder2); this.tick = 0; }
+  private comes() { this.it = this.waits(this.helped ? this.row.short ?? this.row.boulder : this.row.boulder); this.mate = this.waits(this.row.boulder2); this.tick = 0; }
   /** the boulder that lies or sits on this step */
   private on(i: number): BoulderRun | null { for (const it of [this.it, this.mate]) if (it && i >= 0 && it.at === i && (it.phase === 'sits' || it.phase === 'cold')) return it; return null; }
   private waits(i: number | undefined): BoulderRun | null { return i === undefined ? null : { at: i, phase: 'away', t: 0, to: i, x: this.row.steps[i].x, y: this.row.steps[i].y - 900 }; }
@@ -308,6 +308,8 @@ export class FlipWall {
     } else if (it.phase === 'sits') {
       // (it was there before he began: it waits for his first hop)
       if (this.row.waits && !this.began) { if (!this.due) it.t = 0; return; }
+      // (HELP at the last wall: it comes down on the step under the way out, and stays there)
+      if (this.helped && it.at === this.row.short) { it.t = Math.min(it.t, B / 2); return; }
       const every = this.every(it.at) * B - BOULDER.leap;
       if (it.t >= every) { it.to = this.aimOf(it); it.phase = 'leap'; it.t -= every; this.says.push('leap'); }
     } else if (it.phase === 'cold') {

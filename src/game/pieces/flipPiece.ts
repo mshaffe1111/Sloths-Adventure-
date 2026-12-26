@@ -116,6 +116,11 @@ export class FlipPiece implements StagePiece {
     if (r.step(dt, p, host.standingOnId, tiles, host.platforms)) { this.fell = true; if (!this.easy) this.hurt = true; host.shake(0.25); }
     // (thrown up off its back he has his second jump again, as off any back he lands on)
     if (r.thrown) { host.toss?.(PLATE.throws); p.jumpsLeft = Math.max(1, p.jumpsLeft); }
+    // (the boulder on his road is in the picture with him: an upright phone shows little more than one plate ahead)
+    if (r.it && r.it.phase !== 'away' && Math.abs(r.it.x - p.x) < 620) {
+      const b = this.box, wide = host.view.w > host.view.h; b.close = b.band = undefined; b.wide = undefined;
+      b.x0 = Math.min(p.x, r.it.x) - 62; b.x1 = Math.max(p.x, r.it.x) + 62; b.y0 = Math.min(p.y, r.row.plates[r.it.at].y) - (wide ? 150 : 260); b.y1 = Math.max(p.y, r.row.plates[r.it.at].y) + 60; host.frame(b); host.focus(b);
+    }
     for (const s of r.says.splice(0)) if (s !== 'fell' && s !== 'caught') this.say(s === 'hops' ? 'hop' : s, host);
     const l = this.walk ? r.row.lift : undefined;
     if (!l || !p.grounded || Math.abs(p.x - l.x) > FLIP.w / 2 - 14 || Math.abs(p.y - l.floor) > 6) return false;
