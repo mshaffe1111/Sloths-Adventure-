@@ -94,6 +94,18 @@ test('A KIND KNOT: three catches, and the next time it comes half as fast, once;
   assert.ok(Math.abs(caught() - s[0]) < 0.1);
 });
 
+test('IT LOOKS INTO THE LAMP: once it has had him on this storey, it stays by the lamp that opens his gate, so the way is his for longer; never on his first try, nor by a lamp that opens nothing', () => {
+  // (from the lamp to the gate is a short way: he stands before it, and what lit it is soon there)
+  const near: BehindRow = { knots: [{ x: 500, floor: F }, { x: 1900, floor: F }], lanterns: [{ x: 300, y: F - 40 }, { x: 420, y: F - 40 }], gates: [{ x: 160, top: F - 200, floor: F, by: [0] }] };
+  const p = play(near), once = (): number => { const n = p.all.length; p.stand(500, 0.3); p.walk(500, 190); for (let k = 0; k < 200 && !p.all.slice(n).some((q) => q.what === 'zing'); k++) p.go(him(190)); const e = p.all.slice(n), open = e.find((q) => q.what === 'lights' && q.lantern === 0)!, has = e.find((q) => q.what === 'zing')!; p.b.back(); return has.t - open.t; };
+  const first = once(), second = once(), third = once(), fourth = once();
+  assert.ok(first < 0.6, `at first ${first.toFixed(2)} s`);
+  assert.ok(Math.abs(second - first - BEHIND.looks) < 0.07 && Math.abs(third - first - 2 * BEHIND.looks) < 0.07, `then ${second.toFixed(2)} s, then ${third.toFixed(2)} s`);
+  assert.ok(Math.abs(fourth - third) < 0.07, 'and no longer than that');
+  // (the next storey begins anew)
+  p.stand(1900, 0.2); assert.equal(p.b.misses, 0);
+});
+
 test('A GLINT runs from a cold lantern as he first comes near it, once', () => {
   const p = play();
   p.stand(100, 1);

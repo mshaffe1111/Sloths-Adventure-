@@ -40,6 +40,16 @@ test('three hands, both settings, three ways each: all of them hold the last rin
   }
 });
 
+test('NOBODY IS KEPT: the smallest hand, half a second behind all it sees, goes up too, both settings, and no floor has it more than a few times (12-26: one gate kept it for good)', () => {
+  for (const set of ['normal', 'easy'] as const) for (let seed = 1; seed <= 4; seed++) {
+    const { r, q, end } = open('whole', set), h = hand98(r.e, behindRoute('whole'), 'small', seed), at: Record<number, number> = {};
+    let was = 0, k = 0;
+    for (; k < 30 * 190 && !end.won; k++) { r.frame(h.pad()); if (q.it.count.zings > was) { was = q.it.count.zings; at[q.it.knot] = (at[q.it.knot] ?? 0) + 1; } }
+    assert.ok(end.won, `${set} ${seed}: at step ${h.n} after ${(k / 30).toFixed(0)} s, caught by knot ${JSON.stringify(at)}`);
+    assert.ok(Object.values(at).every((n) => n <= 5), `${set} ${seed}: ${JSON.stringify(at)}`);
+  }
+});
+
 test('he stands still on every storey: a breath, and he is at the last knot again, whole, with nothing burning', () => {
   for (const [way, at] of [['turn', S98.turn], ['hop', S98.hop], ['cords', S98.cords], ['row', S98.row], ['throw', S98.throw], ['shaft', S98.shaft], ['slide', S98.slide], ['round', S98.round], ['under', S98.under], ['stair', S98.stair], ['run', S98.run], ['all', S98.all]] as const) {
     const { r, q } = open(way, 'normal'), K = { ...q.it.home }, hearts = heartsOf(r);
