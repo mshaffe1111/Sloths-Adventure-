@@ -106,6 +106,18 @@ test('IT LOOKS INTO THE LAMP: once it has had him on this storey, it stays by th
   p.stand(1900, 0.2); assert.equal(p.b.misses, 0);
 });
 
+test('A LAMP THAT RIDES rides home and stays there once it has had him three times on its storey: no jump in its ride, and a hop under it lights it', () => {
+  const ride: BehindRow = { knots: [{ x: 700, floor: F }, { x: 1900, floor: F }], lanterns: [{ x: 300, y: F - 40, rides: { x1: 480 } }, { x: 300, y: F - 900, rides: { x1: 480 } }], gates: [{ x: 160, top: F - 200, floor: F, by: [0] }] };
+  const p = play(ride), at: Array<{ t: number; x: number }> = [], far = (k: number) => Math.max(...[0, 0.4, 0.8, 1.2, 1.6, 2, 2.4, 2.8].map((s) => p.b.where(k, s)));
+  const caught = () => { const n = saw(p.all, 'zing'); p.stand(700, 0.2); p.walk(700, 560); for (let k = 0; k < 300 && saw(p.all, 'zing') === n; k++) { p.go(him(560)); at.push({ t: p.b.t, x: p.b.where(0) }); } p.b.back(); };
+  caught(); caught(); assert.ok(far(0) > 470, 'twice: it rides');
+  caught(); for (let k = 0; k < 120; k++) { p.go(him(700)); at.push({ t: p.b.t, x: p.b.where(0) }); }
+  assert.ok(far(0) === 300 && p.b.where(0) === 300, 'home, for good');
+  assert.ok(far(1) > 470, 'the one on another storey rides on');
+  p.walk(700, 200); p.stand(200, 1.45); assert.ok(p.b.open(0), 'and the plain way under it lights it');
+  let jump = 0; for (let k = 1; k < at.length; k++) if (at[k].t - at[k - 1].t < DT * 1.5) jump = Math.max(jump, Math.abs(at[k].x - at[k - 1].x)); assert.ok(jump < 16, `${jump}`);
+});
+
 test('A GLINT runs from a cold lantern as he first comes near it, once', () => {
   const p = play();
   p.stand(100, 1);

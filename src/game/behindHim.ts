@@ -59,6 +59,8 @@ export const BEHIND = {
   kind: 0.5,
   /** (at any other knot:) once it has had him on this storey it stays so long by the lamp that opens his gate, twice so long from the second time on (s): the way is open, and he has time to see it */
   looks: 0.8,
+  /** after so many catches from one knot a lamp that rides on its storey rides home, and stays there */
+  tires: 3,
   /** he comes this near a cold lantern on its storey (px across, up or down): a glint runs from it to its gate, once, this long (s) */
   sees: 210, seesUp: 130, glint: 0.8,
   /** one wick after the other: the next one takes no sooner than this (s); each burns so much longer than a lantern does, for the rounds take time */
@@ -142,6 +144,8 @@ export class Behind {
   /** catches from this knot, in a row; it comes slower this time */
   private caught = 0;
   slow = false;
+  /** each riding lamp: when it came home for good, on the clock of `t` (s) */
+  private readonly homes: number[];
   /** each lantern's glint has run */
   private readonly seen: boolean[];
   /** where it is now, or null: not yet on its way */
@@ -173,6 +177,7 @@ export class Behind {
 
   constructor(readonly row: BehindRow, readonly late: number, private readonly burns: number, private readonly half: number = BEHIND.half) {
     this.path = new HisPath(this.keeps);
+    this.homes = row.lanterns.map(() => Infinity);
     this.seen = row.lanterns.map(() => false);
     this.lit = row.lanterns.map(() => 0);
     this.by = row.lanterns.map(() => false);
@@ -194,7 +199,7 @@ export class Behind {
   where(k: number, later = 0): number {
     const l = this.row.lanterns[k], d = l.rides;
     if (!d) return l.x;
-    const u = ((this.t + later) / this.late) % 2, go = (v: number) => { const q = Math.max(0, Math.min(1, (v - BEHIND.rests) / (1 - BEHIND.rests))); return q * q * (3 - 2 * q); }, at = u < 1 ? go(u) : 1 - go(u - 1);
+    const u = (Math.min(this.t + later, this.homes[k]) / this.late) % 2, go = (v: number) => { const q = Math.max(0, Math.min(1, (v - BEHIND.rests) / (1 - BEHIND.rests))); return q * q * (3 - 2 * q); }, at = u < 1 ? go(u) : 1 - go(u - 1);
     return l.x + (d.x1 - l.x) * at;
   }
   /** how much of its burning is left (0..1) */
@@ -300,6 +305,8 @@ export class Behind {
     const y = it.y - B.up;
     if (Math.abs(it.x - him.x) < this.half + B.r && y + B.r > him.y - B.head && y - B.r < him.y - B.foot) {
       this.count.zings++; this.misses++;
+      // (it rode away from him so often: its next time home it stays, and a hop under it is a hop under it)
+      if (this.misses === B.tires) R.lanterns.forEach((l, k) => { if (l.rides && this.homes[k] === Infinity && l.y < K.floor && l.y > K.floor - 300) this.homes[k] = Math.ceil(this.t / (2 * this.late)) * 2 * this.late; });
       if (R.shows?.some((q) => q.knot === this.knot && q.after === this.misses)) this.guided = -B.guides - 0.5;
       out.push({ what: 'zing', x: it.x, y });
       // (a kind knot: so many catches, and the next time it comes slower; that once)
