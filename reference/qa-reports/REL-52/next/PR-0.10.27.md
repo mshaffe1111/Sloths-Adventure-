@@ -15,7 +15,7 @@
 - **Worlds 3 and 4 open sooner on a slow line:** fifteen of their levels fetched a sheet of puzzle pieces, 547 KB, that they never draw. The menu's painted backdrop stops coming once he has tapped Play.
 - **The world map opens with less to load:** it no longer paints ten small pictures nobody saw, one of which fetched a guardian's sheet, 495 KB.
 - The line about the net tied shut with a bow stands on the old 8-9 for now (it was 8-8's), till the new 8-5 has it; the Night Harpy's card says World 9, where she is met first now.
-- **What's New** (the lead's yes): "Two new stages in World 8! Nobody to fight there. They all need to go to bed." / "8-7: seven little ones walk in their sleep. I'm the wall, and I'm the bridge!" / "8-8: the whole tree is up! I bump them from below, then roll them into bed." / "I can't lose a heart in either one. So I take my time. I like that!"
+- **What's New** (the lead's yes): "Two new stages in World 8! Nobody to fight, and I can't lose a heart there." / "8-7: seven little ones walk in their sleep. I'm the wall, and I'm the bridge!" / "8-8: the whole tree is up! I bump them from below, then roll them into bed." / "If I fall twice in one spot, Dot tells me what to do. Thank you, Dot!"
 
 ## What changed
 | Commits | From | In one line |
@@ -30,7 +30,6 @@
 | `85320789c`, `668e626ab` | ENG-W6MUD | The bow's line on the old 8-9; the map without its hidden pictures |
 | `78514af87` | ENG-W6MUD | 8-7 and 8-8 fetch no old dressing sheet, 587 KB |
 | `b92343b8d`, `21b80a0e4` | ENG-W6HERD | 8-7: its start proved by the engine; the row at the door gets up; petals, and a petal rule that measures a road out and back |
-| ___ | ENG-W6HERD | 8-7: a second flick |
 | ___ | ENG-W6LIGHTS | 8-8: the fern's tip over the three doors |
 | `271755fb2`, `85cf151b3` | DIRECT-63 | The puzzle sheet only where a World 3 or 4 level draws from it |
 | `2413a90c7` | DIRECT-63 | The menu's backdrop stops at his tap on Play |
@@ -71,7 +70,7 @@
 ## Not checked, and known
 - **No phone:** all of it in a browser of a phone's size.
 - **On a slow line** 8-7 opens under World 8's pink evening sky, and the night fades in after some seconds, as the live 8-7 does today; 8-8 fetches four pictures of a sunrise (417 KB) that it never shows.
-- **5-M, Meeca's stage, has no petals.** It never had; the rule had not seen it, because the stage has no exit. It stands by name among the stages without petals now (___).
+- **5-M, Meeca's stage, has no petals.** It never had; the rule had not seen it, because the stage has no exit. It stands by name among the stages without petals now (the lead's word, 12-26: a finished world is not gone back over).
 - **World 8 is half old, half new till the next releases:** 8-1 to 8-6 and 8-9 are the old ones.
 - **Still open from before:** 7-4's slide costs an ordinary thumb hearts, two of them about a second apart; 7-4's thin dark line sideways; "four minutes" against 7-9's card; 5-3's small flag upright; the end-of-world card over some stars.
 
