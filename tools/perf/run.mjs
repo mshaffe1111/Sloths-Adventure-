@@ -21,6 +21,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { flightSpots, setAloft } from './flight.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
@@ -83,6 +84,7 @@ async function playOne(browser, scen, orient) {
   const ctx = await browser.newContext({ viewport: orient.viewport, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
   await ctx.route(/script\.google\.com/, (r) => r.abort());
   await ctx.addInitScript({ path: path.join(here, 'instrument.js') });
+  await ctx.addInitScript(`Object.assign(window.__perf, { flightSpots: ${flightSpots}, setAloft: ${setAloft} });`);
   // PERF_BOOT=/tools/engine/<boot>.ts [PERF_BOOT_GLOBALS='{"__X_SLOT":"3-3"}']: a toy row's page boot, imported before the game's entry
   // (the stills' route: tools/engine/rootshoot.mjs), so a piece's toy row is draw-checked under a lent slot before its level exists
   if (process.env.PERF_BOOT) {
@@ -102,7 +104,7 @@ async function playOne(browser, scen, orient) {
   const T0 = Date.UTC(2026, 9, 30, 12);
   await page.clock.install({ time: T0 });
   await page.clock.pauseAt(T0 + 1000);
-  const url = `http://127.0.0.1:${port}/?layout=1&lessons=off${scen.q ? '&' + scen.q : ''}`;
+  const url = `http://127.0.0.1:${port}/?layout=1&lessons=off${scen.q ? '&' + scen.q : ''}${process.env.PERF_QUERY ? '&' + process.env.PERF_QUERY : ''}`; // (PERF_QUERY=paint: a builder's switch in the address, ENG-W6HERD)
   await page.goto(url, { timeout: 180000 });
   // (the first load of a worktree compiles ~800 modules: allow it minutes of real time)
   for (let t0 = Date.now(); Date.now() - t0 < 300000; ) {
@@ -184,6 +186,9 @@ async function playOne(browser, scen, orient) {
       window.__seaIn = () => tide.tides.every((q) => q.done === q.row.moves.length && !q.move && q.clear >= q.clearTo) && ((e.pieceHost.had = had), true);
       return { stageName: st.config && st.config.name, objective: st.config && st.config.objectiveType, nPlatforms: (st.platforms || []).length, wet: true, spots: [] };
     }
+    // (A LEVEL HE FLIES, pieces/swoopPiece.ts: no floor from its first crown to its last. In the air over crowns all along the way, twice as many as spots on a floor: its woods and its sky change)
+    const flight = (e.pieces || []).find((q) => q.kind === 'swoop');
+    if (flight) return { stageName: st.config && st.config.name, objective: st.config && st.config.objectiveType, nPlatforms: (st.platforms || []).length, spots: S.flightSpots(flight.crests, 2 * n) };
     const plats = (st.platforms || []).filter((p) => p.type === 'solid' && p.width >= 60 && !p.broken);
     const xs = plats.map((p) => p.x), ys = plats.map((p) => p.y);
     const spanX = Math.max(...xs) - Math.min(...xs), spanY = Math.max(...ys) - Math.min(...ys);
@@ -232,10 +237,17 @@ async function playOne(browser, scen, orient) {
     const spot = info.spots[si];
     await page.evaluate(({ spot, si, q }) => {
       const S = window.__perf, e = window.__perf.engine();
-      S.pin = spot; S.spot = si; S.mode = 'plain';
+      S.pin = spot.flight === undefined ? spot : null; S.spot = si; S.mode = 'plain';
       if (e.quality !== q) { e.quality = q; e.resizeCanvas(); }
     }, { spot, si, q: QUALITY });
     for (let k = 0; k < 3; k++) { await page.clock.runFor(SETTLE_MS / 3); await sleep(200); }
+    // (a flight: up in the air over that crown with his leaf open, and on he flies; the picture has a moment to come after him)
+    if (spot.flight !== undefined) {
+      await page.evaluate((i) => { const S = window.__perf; S.setAloft(S.engine().pieces.find((q) => q.kind === 'swoop'), i); }, spot.flight);
+      await page.clock.runFor(400);
+      const flies = await page.evaluate((i) => { const q = window.__perf.engine().pieces.find((z) => z.kind === 'swoop'); return q.part === 'flies' && !q.back && q.crest >= Math.min(i, q.crests.length - 2); }, spot.flight);
+      if (!flies) { await ctx.close(); return { scenario: scen.id, orient: orient.id, error: `he does not fly over crown ${spot.flight + 1}`, errors }; }
+    }
     // (a picture: his paw on it, then played a while with a thumb that goes round and round, so there is something dug or crossed in it)
     if (spot.picture !== undefined) {
       const opened = await page.evaluate((i) => {

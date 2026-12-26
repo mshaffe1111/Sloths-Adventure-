@@ -34,6 +34,8 @@ export const PAINTED_NAMES = [
   'medal', 'journal', 'scenes', 'sparkle', 'flower', 'shield', 'pouch', 'about', 'expand', 'shrink', 'checkmark',
   // the stage types
   'sprint', 'petal', 'bramble', 'ascent', 'fern', 'liana', 'idol', 'cage',
+  // for a word of its own on the map (tools/art/icons/moon.py)
+  'moon',
   // HUD goals, the screen-shake setting, the two skills
   'carving', 'shake', 'shimmy', 'glide',
 ] as const;

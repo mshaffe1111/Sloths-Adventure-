@@ -15,6 +15,7 @@ import { withGoals } from '../goals.ts';
 import { generateAllLevels } from '../worldsData.ts';
 import type { LevelConfig } from '../types.ts';
 import { GEN2_STAGES } from './game.ts';
+import { DIRECT_LEVELS } from '../direct/registry.ts';
 import { GEN2_SEEDS } from './seeds.ts';
 import { W8_GAME_STAGES } from './worlds/w8Game.ts';
 import { checkW8Roll, type Played } from './w8Harness.ts';
@@ -47,7 +48,8 @@ const each = (f: (st: Played, at: string, id: string, easy: boolean) => void) =>
 };
 
 test('World 8 ships 16 rolls of each gen2 stage (8-7 and 8-10 are hand-built), curated on the kit the game builds with', () => {
-  assert.deepEqual(STAGES.sort(), [...W8_GAME_STAGES]);
+  // (less every stage laid by hand since, as Worlds 6 and 7 had it: game.test.ts)
+  assert.deepEqual(STAGES.sort(), W8_GAME_STAGES.filter((id) => !DIRECT_LEVELS[id]));
   for (const id of STAGES) {
     assert.equal(GEN2_SEEDS[id]?.seeds.length, 16, id);
     assert.equal(GEN2_SEEDS[id].kit, GEN2_STAGES[id].kitName, id);

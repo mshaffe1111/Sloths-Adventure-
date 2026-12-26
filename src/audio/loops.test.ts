@@ -110,3 +110,10 @@ test('the manifest is whole: every stem file it names exists, and every loop is 
   }
   for (const list of Object.values(m.stages)) for (const n of list) assert.ok(m.pieces[n], n);
 });
+
+test('how full the music is: a piece recorded in its parts gets thinner, the drums first, the tune last; one recorded in one mix stays as it is (the lullaby a stage ends in is heard whole)', () => {
+  const at = (stem: StemName, full: number) => stemLevel(stem, S({ full }));
+  for (const stem of ['bed', 'beat', 'top'] as StemName[]) { assert.equal(at(stem, 1), 1); for (let k = 9; k >= 0; k--) assert.ok(at(stem, k / 10) <= at(stem, (k + 1) / 10) + 1e-9, `${stem} ${k}`); }
+  assert.equal(at('beat', 0.5), 0); assert.ok(at('top', 0.5) > 0.6 && at('bed', 0.5) > 0.6); assert.ok(at('top', 0) > 0.5 && at('bed', 0) < 0.25, `${at('top', 0)}, ${at('bed', 0)}`);
+  for (const f of [0, 0.4, 1]) assert.equal(at('mix', f), 1);
+});

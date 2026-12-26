@@ -272,3 +272,9 @@ test('no picture is on both lists: what a toy shows (TOY_PAINTED) is never calle
   const painted = new Function(`${line.replace(': Record<string, RegExp>', '')} return TOY_PAINTED;`)() as Record<string, RegExp>; assert.ok(painted.w89.test('/x/src/assets/w8/cubs.webp'));
   for (const [t, why] of Object.entries(list.toys)) for (const [reason, names] of Object.entries(why)) { assert.ok(reason.length > 20, `${t}: say why`); for (const n of names) { assert.ok(fs.existsSync(new URL(`../../src/assets/${n}`, import.meta.url)), `${t}: no picture ${n}`); assert.ok(!painted[t]?.test(`/src/assets/${n}`) && !keeps.test(`/src/assets/${n}`), `${t}: ${n} is on both lists`); } }
 });
+test("a toy's build names the pictures its own files ask for: Dot of 8-8, by way of the piece its page names as a type; not the whole game's (12-24: she was a clear pixel on the built page, and nothing said so)", async () => {
+  const { toyAsks } = await import('./vite.testlink.config.ts');
+  const root = path.join(HERE, '..', '..'), asks = toyAsks(path.join(root, 'src/toy/NightTreeToyApp.tsx'));
+  assert.equal(asks.get(path.join(root, 'src/assets/characters/dot-atlas.webp')), 'dotSprite.ts');
+  assert.ok(asks.size < 30, `${asks.size}: the whole game's pictures would say nothing`);
+});

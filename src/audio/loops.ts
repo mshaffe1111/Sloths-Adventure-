@@ -37,6 +37,8 @@ const WEIGHT: Partial<Record<Role, number>> = { lead: 3, bed: 3, perc: 3, low: 2
 
 /** how loud (0..1) a stem plays in a state: its roles' own levels (adaptive.ts layerMix), weighted by how much of the stem each is */
 export function stemLevel(stem: StemName, s: MusicState): number {
+  // (a piece recorded in one mix can't be made thinner, only softer: it stays whole. So the lullaby a stage thins out to is heard as it is)
+  if (stem === 'mix' && typeof s.full === 'number') s = { ...s, full: null };
   let sum = 0;
   let w = 0;
   for (const r of STEM_ROLES[stem]) {
@@ -349,7 +351,7 @@ export class LoopPlayer {
     // (the live state moved 70% of the way each bar when it rose and 40% when it fell (adaptive.ts stepState): time constants of 0.83
     // and 1.96 bars. A stem follows the slower whenever any of the state it answers is falling: the tune coming back after a puzzle room
     // is the puzzle fading, and it came back slowly)
-    const falls = (['danger', 'dark', 'exit', 'puzzle'] as const).some((k) => this.state[k] < before[k]) || this.state.boss < before.boss;
+    const falls = (['danger', 'dark', 'exit', 'puzzle'] as const).some((k) => this.state[k] < before[k]) || this.state.boss < before.boss || (this.state.full ?? 1) < (before.full ?? 1);
     const v = this.voice;
     if (!v) return;
     const t = this.ctx.currentTime;
