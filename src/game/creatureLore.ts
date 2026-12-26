@@ -33,7 +33,7 @@ export const CREATURE_LORE: Record<string, string> = {
   guardian_6: 'The Marsh Reaver hunts the gray of the mangrove with a spear and a very strict lunch hour. The General pays him well. It is never enough, he says.',
   guardian_7: 'The Stone Idol Golem woke when the ruins were built and has sat by its ten stone chairs ever since, waiting for the eleventh guest. It is very patient, for a rock.',
   guardian_8: 'The Night-Wing Monarch stays up every night to write down what everybody dreams. Nobody ever asked what she dreams. She has not slept in years, so she could not say.',
-  guardian_9: 'The Magma Drake lives at the top of the volcano and is very bad at visitors. She has not had one in a hundred years and has forgotten how. She tries.',
+  guardian_9: 'The Magma Drake lives at the top of the volcano and is very bad at visitors. He has not had one in a hundred years and has forgotten how. He tries.',
   guardian_10: 'General Iron-Claw holds the Highland Fortress and every collar in the jungle. He was Meeca\'s grandfather once, before he was the General. He still keeps a chair.',
 };
 
