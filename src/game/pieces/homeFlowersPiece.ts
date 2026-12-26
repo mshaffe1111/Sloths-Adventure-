@@ -7,7 +7,7 @@ import { sound } from '../audio.ts';
 import { DOT_FRAMES, drawDotFrame, warmDot } from '../dotSprite.ts';
 import { FLICKER_CLIPS } from '../flickerClips.ts';
 import { drawFx } from '../bossFx.ts';
-import { coldNear, comes, HOME_SAYS, type HomeTeach, Lost } from '../homeWords.ts';
+import { coldNear, comes, HOME_SAYS, HOME_TEACHES, type HomeTeach, Lost } from '../homeWords.ts';
 import { FreshThumb } from '../freshThumb.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
 import { drawBranchArt } from '../protoArt.ts';
@@ -321,6 +321,7 @@ export class HomeFlowersPiece implements StagePiece {
   private readonly lost = new Lost();
   private deeds = 0;
   /** a line said once, by the house's own Dot */
+  teaches(): readonly string[] { return HOME_TEACHES.map((k) => HOME_SAYS[k]); }
   private tells(host: PieceHost, say: HomeTeach) { host.tip?.(`home:${say}`, HOME_SAYS[say], STANDS); }
   private talks(dt: number, host: PieceHost) {
     const p = host.player, s = this.run, c = comes(this, p);
