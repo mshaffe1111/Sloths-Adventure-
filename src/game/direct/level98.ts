@@ -110,7 +110,7 @@ export function level98(_s: Setting, way: Way98 = 'whole'): DirectLayout {
           { x: 406, top: THROW + 14, floor: ROW, by: by('one', 'other') }, { x: 424, top: SLIDE + 14, floor: OVER, by: by('climb1', 'climb2', 'climb3') }, { x: 94, top: SLIDE2 + 14, floor: SLIDE, by: by('rides') }, { x: 406, top: ROUND + 14, floor: SLIDE2, by: by('rides1', 'rides2') }, { x: 94, top: UNDER + 14, floor: ROUND, by: by('wicks') }, { x: 392, top: DEEP + T, floor: UNDER, by: by('dead') },
           { x: 380, top: LAST + T, floor: ALL, by: by('run1', 'run2', 'run3', 'run4') }, { x: 264, top: LAST - 170, floor: LAST, by: by('first', 'flown') }, { x: 450, top: LAST - 170, floor: LAST, by: [], out: true as const },
         ].map(at),
-        rings: [{ x: 377, floor: ROW, side: 1 as const }, { x: 421, floor: LAST, side: 1 as const, last: true as const }].map(at),
+        rings: [{ x: 377, floor: ROW, side: 1 as const }, { x: 421, floor: LAST, side: 1 as const, last: true as const }, /* (here he needs it: without it, it is on him as the gate goes up) */ { x: 234, floor: LAST, side: 1 as const }].map(at),
         boards: [{ x: 150, floor: THROW, half: 92, throws: TOSS + 60 }, { x: 145, floor: ALL, half: 88, throws: TOSS + 70 }].map(at),
         lies: { x0: 300, x1: X0 + 50, floor: F },
         cloth: { x: DOOR, floor: LAST },

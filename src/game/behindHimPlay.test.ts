@@ -225,3 +225,20 @@ test('A FLAG IS A KNOT: opened again at one of them, he has it, and the way goes
     assert.deepEqual([q.it.home.x, q.it.home.floor, q.it.count.zings, Math.round(r.p.y)], [f.x, f.y, 0, f.y]);
   }
 });
+
+test('HOLDING HELPS, once before the end: at the gate over the last seesaw it is on him as the gate goes up; with the ring in his paws he has the time of a slow child', () => {
+  const secs = (holds: boolean) => {
+    const { r, q } = open('all', 'normal'), h = hand98(r.e, behindRoute('all'), 'late', 1), g = q.row.gates.findIndex((x) => !x.out && x.floor === S98.last);
+    let opened = -1;
+    for (let k = 0; k < 900; k++) {
+      const there = Math.abs(r.p.x - q.row.gates[g].x) < 34 && r.p.y === S98.last;
+      r.frame(there ? (holds && q.up[g] < 1 ? { right: true } : {}) : h.pad());
+      if (opened < 0 && q.up[g] >= 1) opened = k;
+      if (opened >= 0 && (q.it.count.zings || k > opened + 90)) return (k - opened) / 30;
+    }
+    return -1;
+  };
+  const free = secs(false), held = secs(true);
+  assert.ok(free >= 0 && free < 0.8, `without: ${free.toFixed(2)} s`);
+  assert.ok(held > free + 0.3, `with it: ${held.toFixed(2)} s`);
+});
