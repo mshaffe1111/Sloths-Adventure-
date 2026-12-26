@@ -113,6 +113,19 @@ export function ring(c: G, x: number, y: number, rx: number, ry: number, left: n
 export function hisEye(c: G, x: number, y: number, w: number, shut: boolean) { const p = wood.MOUNTAIN.part(shut ? 'lid' : 'eye'); if (!p) return; const h = (p.c.height * w) / p.c.width; c.save(); c.translate(x, y); c.rotate(Math.PI); c.drawImage(p.c, -w / 2, -h / 2, w, h); c.restore(); }
 /** a point of light in his sleep, `r` px; `cold`: a place she could hang */
 export const point = (c: G, x: number, y: number, r: number, a: number, cold: boolean) => mini(c, cold ? 'cold' : 'dot', 14, (g, m) => D.put(g, cold ? 'halo' : 'warm', m, m, false, 0.073), x, y, (r * 6.53) / 14, a * 1.35, 1.4);
+/** A BOUGH IN HIS SLEEP, `n` points of light from x on, `step` px apart: eight at a time, every other one, so that neighbours still glow by turns. One by one it was 250 draws a frame, and with the wood behind his
+ *  half open lids 480 (drawcheck, 12-26) */
+const STRIP = 8, PX = 1.4;
+export function points(c: G, x: number, y: number, n: number, step: number, r: number, t: number, a: number, w: number) {
+  const S = Math.max(2, Math.round(step)), big = r * 6.53, key = `points ${S} ${r}`; let q = minis.get(key);
+  if (!q) { if (!D.part('warm')) return; q = document.createElement('canvas'); q.width = Math.ceil(2 * STRIP * S * PX); q.height = Math.ceil(big * PX); const g = q.getContext('2d'); if (g) { g.scale(PX, PX); g.imageSmoothingQuality = 'high'; for (let j = 0; j < STRIP; j++) D.put(g, 'warm', (2 * j + 1) * S, big / 2, false, (0.073 * big) / 14); } minis.set(key, q); }
+  const was = c.globalAlpha;
+  for (let odd = 0; odd < 2; odd++) for (let i = odd; i < n; i += 2 * STRIP) {
+    const many = Math.min(STRIP, Math.ceil((n - i) / 2)), left = x + (i - 1) * step, wide = 2 * many * step; if (left > w || left + wide < 0) continue;
+    c.globalAlpha = was * Math.min(1, a * 1.35 * (0.55 + 0.25 * Math.sin(t * 1.5 + i * 1.7 + y))); c.drawImage(q, 0, 0, 2 * many * S * PX, q.height, left, y - big / 2, wide, big);
+  }
+  c.globalAlpha = was;
+}
 /** he himself in his sleep: a soft light that comes and goes with his breath; no ring */
 export const asleepHere = (c: G, x: number, y: number, big: number, t: number, a: number) => { D.put(c, 'halo', x, y, false, big * (1.25 + 0.14 * Math.sin(t * 1.9)), a * 0.75); };
 /** where she comes next: her outline, faint, and it stays till she is there */
