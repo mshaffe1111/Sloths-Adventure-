@@ -27,15 +27,15 @@ export class ChildThumb {
   private second = Infinity; private lie = { a: Infinity, b: 0, pad: {} as Pad }; private off = { a: Infinity, b: 0 }; private more = { n: 0, at: 0, pad: {} as Pad }; private flick: Pad = {}; private down = 0; /** a try lost by those flicks themselves starts no new round of them (3 or 4 it is) */ private calm = 0;
   /** what it did, and when (s): `at` the name of what had him */
   readonly did: Array<{ habit: Habit; t: number; at: string | null }> = [];
-  constructor(private readonly habits: ReadonlySet<Habit>, seed = 1, private readonly setting: 'normal' | 'easy' = 'normal', /** how many of the catches he does it at (0 to 1): the same dice for every habit */ private readonly often = 1) { this.seed = seed * 6271 + 101; }
+  constructor(private readonly habits: ReadonlySet<Habit>, seed = 1, private readonly setting: 'normal' | 'easy' = 'normal', /** how many of the catches he does it at (0 to 1): the same dice for every habit */ private readonly often = 1, /** the level is one question, any finger on the glass or none (`jump`: it is down): then the thumb that lies is a finger left down, and a flick is a tap */ private readonly glass = false) { this.seed = seed * 6271 + 101; }
   private rnd(): number { this.seed = (this.seed * 48271) % 2147483647; return this.seed / 2147483647; }
   private from([a, b]: readonly number[]): number { return a + (b - a) * this.rnd(); }
   pad(plan: Pad, see: Sight): Pad {
     this.t += DT; const H = this.habits, t = this.t, caught = see.held !== null && see.held !== this.had, note = (habit: Habit) => this.did.push({ habit, t, at: see.held });
-    const ways = (p: Pad): Pad => ({ ...(p.left ? { left: true } : {}), ...(p.right ? { right: true } : {}) });
+    const ways = (p: Pad): Pad => (this.glass ? {} : { ...(p.left ? { left: true } : {}), ...(p.right ? { right: true } : {}) });
     if (caught && this.rnd() < this.often) {
       // (the thumb that brought him here: which way it pushed in the step before)
-      if (H.has('lies') && (this.was.left || this.was.right)) { this.lie = { a: t, b: t + this.from(CHILD.lies), pad: ways(this.was) }; note('lies'); }
+      if (H.has('lies') && (this.was.left || this.was.right || (this.glass && this.was.jump))) { this.lie = { a: t, b: t + this.from(CHILD.lies), pad: this.glass ? { jump: true } : ways(this.was) }; note('lies'); }
       if (H.has('looks')) { const a = t + this.from(CHILD.sees); this.off = { a, b: a + this.from(CHILD.looks) }; note('looks'); }
       // (the flick that brought him is not long ago: the second one of it falls into his being held)
       if (H.has('double')) this.second = Math.min(this.second, t + this.from([0.03, CHILD.double[this.setting][1] - 0.3]));
@@ -80,17 +80,17 @@ export function childRun(L: Level, thumb: ChildThumb, cap = 420): ChildRun {
 /** one line for each place: how often he was caught there and lost it, without the habit and with it */
 export function childTable(runs: ReadonlyArray<{ habit: Habit | null; run: ChildRun }>): Map<string, Record<string, [number, number]>> {
   const out = new Map<string, Record<string, [number, number]>>();
-  for (const { habit, run } of runs) for (const c of run.caught) { if (habit && !c.habits.includes(habit)) continue; const row = out.get(c.place) ?? {}, q = (row[habit ?? 'plain'] ??= [0, 0]); q[1]++; if (c.lost) q[0]++; out.set(c.place, row); }
+  for (const { habit, run } of runs) for (const c of run.caught) { if (habit && habit !== 'taught' && !c.habits.includes(habit)) continue; /* (what he was taught he does all the way) */ const row = out.get(c.place) ?? {}, q = (row[habit ?? 'plain'] ??= [0, 0]); q[1]++; if (c.lost) q[0]++; out.set(c.place, row); }
   return out;
 }
 /** `n` plays of each habit, and as many without any, printed. `make`: the level anew */
-export function childPlays(name: string, make: (setting: 'normal' | 'easy', seed: number) => Level): void {
+export function childPlays(name: string, make: (setting: 'normal' | 'easy', seed: number) => Level, glass = false): void {
   const arg = (k: string, d: string) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
   const n = Number(arg('runs', '6')), often = Number(arg('often', '0.2')), settings = arg('setting', 'normal,easy').split(',') as Array<'normal' | 'easy'>, only = arg('habit', 'plain,' + HABITS.join(',')).split(','), first = Number(arg('first', '1'));
   for (const s of settings) {
     const runs: Array<{ habit: Habit | null; run: ChildRun }> = [];
     for (const h of only) {
-      const habit = h === 'plain' ? null : (h as Habit), q = Array.from({ length: n }, (_, k) => childRun(make(s, k + first), new ChildThumb(new Set(habit ? [habit] : []), k + first, s, often)));
+      const habit = h === 'plain' ? null : (h as Habit), q = Array.from({ length: n }, (_, k) => childRun(make(s, k + first), new ChildThumb(new Set(habit ? [habit] : []), k + first, s, often, glass)));
       for (const run of q) runs.push({ habit, run });
       const mid = (f: (r: ChildRun) => number) => [...q].map(f).sort((a, b) => a - b)[q.length >> 1];
       console.log(`${name} ${s} ${h.padEnd(6)}: through ${q.filter((r) => r.through).length}/${n}, tries lost ${(q.reduce((a, r) => a + r.lost, 0) / n).toFixed(1)} (most ${Math.max(...q.map((r) => r.lost))}), ${mid((r) => r.t).toFixed(0)} s${q.some((r) => !r.through) ? `; stopped at ${q.filter((r) => !r.through).map((r) => r.at).join(' | ')}` : ''}`);

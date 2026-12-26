@@ -13,4 +13,5 @@
 - **The margin is thin:** 2.8 s over the two minutes on Normal. A thumb of 0.07 s, quicker than any person's, needs 117 to 120 s (4 plays, in the toy).
 
 CHECKED: tsc clean; sunLeaves and wayMovers 51 of 51; handMadePace, the whole file, 53 of 55. The two red are 8-6, whose own hand is on t-eng-swim and not on this branch; they go when the two meet (both add a line to `WAY_HANDS`: keep both). That whole-file run was before the hollow cure; 8-1's own eight plays and both sides were read again after it, the same to the tenth of a second.
-NOT DONE: `stageQuality` whole is still running.
+CHECKED, `stageQuality` whole: 24 of 27, nothing of 8-1's. The three red: 8-6 twice (the same missing hand) and "a row of flowers is one species" (known, in ENG-W5T's turnover).
+The lead, 1:35 PM: yes to the reading of the end.
