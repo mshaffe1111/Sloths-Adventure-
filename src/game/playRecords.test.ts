@@ -102,3 +102,8 @@ test("a world's totals are not shown when some cleared stages have no record (a 
     "3/3 stages beside one stage's walking time, falls and petals reads as the world's",
   );
 });
+
+test('a fall that cost nothing is kept too, and only when there was one; a record from before it reads as it did', () => {
+  const at = { finds: [], medals: [], now: 1e12 }, r = withRun(null, run({ livesLost: 0, heartsLost: 1, falls: 4 }), at); assert.equal(r.first!.ff, 3);
+  assert.equal(parsePlayRecord(JSON.stringify(r))!.first!.ff, 3); assert.equal('ff' in withRun(null, run({ livesLost: 0, heartsLost: 1, falls: 1 }), at).first!, false); assert.equal('ff' in withRun(null, run({ falls: undefined }), at).first!, false);
+});

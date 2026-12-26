@@ -96,6 +96,7 @@ import { SLOT, STEP_WALK, THIN_STEP, walkUnder } from './walkBand.ts';
 import { asIfThere } from './comesAndGoes.ts'; // (ENG-W5H)
 import { hallView } from './hallView.ts';
 import { climbView, throwReach } from './climbView.ts'; // (ENG-W6LEAF)
+import { WOOD } from './woodVoice.ts';
 import { sleeperView, sleeperWalls } from './sleeperView.ts'; // (ENG-W6HERD)
 import { wallOpeners, type Opener } from './wallOpeners.ts'; // (ENG-W6HERD)
 
@@ -1543,6 +1544,8 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     if (stage.sun) { const { row, ids } = stage.sun; for (const q of sunThrows(row)) { const to = plats.find((p) => Math.abs(p.y - q.y) < 2 && p.x <= q.x && p.x + p.width >= q.x); if (to) link(`p${ids[q.from]}`, pid(to)); } }
     // (in the feet of the offended moth, 8-5: mothReach.ts; ENG-W5F)
     if (stage.moths) for (const r of mothRides(stage.moths, stage.greatMoth)) { const a = floorOf(ground, r.from), b = floorOf(ground, r.to); if (a && b) link(pid(a), pid(b)); }
+    // (the moth who carries him home, 8-9: woodVoice.ts `lift`. She comes to his call, sits down beside him and flies him to where she sleeps: from every floor she hears him on and has room on; ENG-W6BASKET)
+    for (const m of stage.woodVoice?.moths ?? []) if (m.lift) { const to = plats.find((p) => Math.abs(p.y - m.floor) < 2 && p.x <= m.x && p.x + p.width >= m.x); if (to) for (const p of plats) if (p !== to && p.y > m.floor && p.width >= 2 * WOOD.moth.beside && Math.hypot(Math.max(p.x + WOOD.moth.beside, Math.min(p.x + p.width - WOOD.moth.beside, m.x)) - m.x, p.y - m.floor) < WOOD.hears.him - 40) link(pid(p), pid(to)); }
     // (ENG-W6CLAW: the marked roots' undersides, clawReach.ts: rolled to, caught, let go of)
     if (stage.clawRoots?.length) for (const [a, b] of clawLinks(stage.clawRoots, ground, allowGlide, allowDouble)) link(a, b);
 

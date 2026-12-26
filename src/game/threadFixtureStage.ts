@@ -11,7 +11,7 @@
  *                  an eye pair far back at the top that opens as he comes and slides away when he is near.
  */
 import { MOTH_PAINT_TOY, mothPaintLayout } from './direct/mothHarness.ts'; // (ART-W6)
-import { MONARCH_THREE, MONARCH_TOY, MONARCH_TWO, monarchLayout, monarchThreeLayout, monarchTwoLayout } from './direct/monarchHarness.ts'; // (DIRECT-65)
+import { MONARCH_THREE, MONARCH_TOY, MONARCH_TWO, monarchLayout, monarchPainted, monarchThreeLayout, monarchTwoLayout } from './direct/monarchHarness.ts'; // (DIRECT-65)
 import { DREAM_TOY, dreamLayout } from './direct/dreamHarness.ts';
 import { WANT_BAT_TOY, WANT_CUB_TOY, batToyLayout, cubToyLayout } from './direct/wantHarness.ts';
 import { FRIENDS_TOY, friendsToyLayout } from './direct/friendsHarness.ts';
@@ -106,6 +106,7 @@ import { HEAD_TOY, HEADS_HARD, HEADS_TOY, headsHardLayout, headsToyLayout, headT
 import { SLAB_TOY, slabToyLayout } from './direct/slabHarness.ts'; // ENG-W7SENTRY
 import { ALONG_TOY, alongToyLayout } from './direct/alongHarness.ts'; // ENG-W7SENTRY
 import { HALL75_TOY, hall75Layout } from './direct/hall75Harness.ts'; // DIRECT-63
+import { WOOD_ALL_TOY, WOOD_FULL_TOY, WOOD_LAST_TOY, WOOD_LONG_TOY, WOOD_SLEEP_TOY, woodAllLayout, woodFullLayout, woodLastLayout, woodLongLayout, WOOD_PAINT_TOY, woodPaintLayout, woodSleepLayout } from './direct/woodVoiceHarness.ts'; // ENG-W6BASKET
 import { VOICE_TOY, voiceToyLayout } from './direct/voiceHarness.ts'; // ENG-W5T
 import * as CH from './direct/chairsHarness.ts'; // ENG-W5C
 import { RUDE_TOYS } from './direct/rudeHarness.ts'; // ENG-W5G
@@ -603,11 +604,17 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   whoawake: { id: HALL75_TOY, layout: hall75Layout, from: '7-1', cfg: { travel: 'right', asides: false } }, // (DIRECT-63: 7-5 in gray, without its heart)
   slab: { id: SLAB_TOY, layout: slabToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
   along: { id: ALONG_TOY, layout: alongToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
+  woodall: { id: WOOD_ALL_TOY, layout: woodAllLayout, from: '7-1', cfg: { travel: 'right', asides: false } }, // (ENG-W6BASKET: 8-9, whoever speaks, everybody comes)
+  woodsleep: { id: WOOD_SLEEP_TOY, layout: woodSleepLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
+  woodfull: { id: WOOD_FULL_TOY, layout: woodFullLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
+  woodlong: { id: WOOD_LONG_TOY, layout: woodLongLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
+  woodpaint: { id: WOOD_PAINT_TOY, layout: woodPaintLayout, from: '8-9', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'right', asides: false } },
+  woodlast: { id: WOOD_LAST_TOY, layout: woodLastLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
   faces: { id: FACE_TOY, layout: faceToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
   dream: { id: DREAM_TOY, layout: (s) => dreamLayout(s), from: '8-2', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } }, // (DIRECT-59: 8-2 in gray)
-  monarch: { id: MONARCH_TOY, layout: monarchLayout, from: '8-10', cfg: { asides: false } }, // (DIRECT-65: 8-10 in gray)
-  monarch3: { id: MONARCH_THREE, layout: monarchThreeLayout, from: '8-10', cfg: { asides: false } },
-  monarch2: { id: MONARCH_TWO, layout: monarchTwoLayout, from: '8-10', cfg: { asides: false } },
+  monarch: { id: MONARCH_TOY, layout: (s) => monarchPainted(monarchLayout(s)), from: '8-10', cfg: { asides: false } }, // (8-10, painted: DIRECT-62; the gray one is the toy page w810)
+  monarch3: { id: MONARCH_THREE, layout: (s) => monarchPainted(monarchThreeLayout(s)), from: '8-10', cfg: { asides: false } },
+  monarch2: { id: MONARCH_TWO, layout: (s) => monarchPainted(monarchTwoLayout(s)), from: '8-10', cfg: { asides: false } },
   hall3: { id: HALL3_TOY, layout: hall3ToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
   hall6: { id: HALL6_TOY, layout: hall6ToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
   brow: { id: BROW_TOY, layout: browToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },

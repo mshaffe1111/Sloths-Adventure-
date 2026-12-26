@@ -32,6 +32,7 @@ import { drawFallsPillar } from './w4FallsArt.ts';
 import { GORGE_ART, gorgePic, warmGorgeArt } from './gorgeArt.ts';
 import type { Collectible, Platform } from './types.ts';
 import { sheetEpoch, trackAtlas } from './atlasLoader.ts';
+import { sheetAddress, skinOn } from './sheetSkin.ts';
 import { PROTO_FRAMES, type ProtoFrame } from './protoAtlasData.ts';
 import { KIT_FRAMES } from './kitAtlasData.ts';
 import { frameFoot } from './art/inventory.ts';
@@ -199,7 +200,7 @@ const imgs = new Map<number, HTMLImageElement>();
 const ready = new Set<number>();
 /** the address of a world's kit sheet (World 1's is the full props atlas) */
 export function kitUrl(w: number): string {
-  return w === 1 ? new URL('../assets/proto/props-atlas.webp', import.meta.url).href : new URL(`../assets/kits/w${w}.webp`, import.meta.url).href;
+  return sheetAddress(w, 'kit'); // (sheetSkin.ts)
 }
 function load(w: number) {
   if (imgs.has(w) || typeof Image === 'undefined') return;
@@ -2061,7 +2062,7 @@ function pitShade(ctx: CanvasRenderingContext2D, o: { x0: number; x1: number; to
   ctx.globalAlpha = 1;
   // the walls' shadow, fading out toward the surface in three bands
   const fl = Math.min(...segs.map((q) => q[2]));
-  const soft = GAPS_MENDED.has(kitWorld) ? shadeSteps(o.top, fl) : null;
+  const soft = GAPS_MENDED.has(kitWorld) || skinOn() /* (a level in its own colours, 8-9: a level line stood under the banks' tops where the shade began; the lead, 12-26) */ ? shadeSteps(o.top, fl) : null;
   const bands: Array<[number, number, number]> = [[o.top + 20, fl - 60, 1], [fl - 60, fl - 30, 0.6], [fl - 30, fl, 0.3]];
   for (const [a, b] of [[x0, o.x0 + 70], [x1, o.x1 - 70]] as const) {
     const h = ctx.createLinearGradient(a, 0, b, 0);

@@ -1,0 +1,6 @@
+import re,sys,json
+R=sys.argv[1]
+p=R+'/src/game/direct/lay.ts'; s=open(p).read(); a="...(L.gray ? { gray: L.gray } : {}),"; assert s.count(a)==1; open(p,'w').write(s.replace(a,"/* SCRATCH: the gray off */"))
+p=R+'/src/game/stageBackdrops.ts'; s=open(p).read(); a="7: { 1: 'w7dawn', 2: 'w7court', 3: 'w7dawn', 5: 'w7court', 7: 'w7dusk', 8: 'w7court', 9: 'w7dusk' }"; assert s.count(a)==1
+open(p,'w').write(s.replace(a,"7: { 1: 'w7dawn', 2: 'w7court', 3: 'w7dawn', 4: 'w7court', 5: 'w7court', 6: 'w7dusk', 7: 'w7dusk', 8: 'w7dusk', 9: 'w7dusk', 51: 'w7dawn', 52: 'w7court', 53: 'w7dawn', 54: 'w7court', 55: 'w7court', 56: 'w7dusk', 57: 'w7dusk', 59: 'w7dusk' }"))
+p=R+'/tools/perf/limits.json'; j=json.load(open(p)); j['spots']=10; json.dump(j,open(p,'w'))

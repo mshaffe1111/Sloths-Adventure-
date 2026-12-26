@@ -55,6 +55,7 @@ export class SunPiece implements StagePiece {
   private up_ = 0;
   /** he has looked back at the shadow; for so long now (s) */
   /** he ran through the last sun and fell; and now it has him */ private ranBy = false; private caught = false;
+  /** Dot has said how the throw goes, on Easy */ private told = false;
   private sawIt = false; private back_ = 0;
   /** the find is his; and when each small light of the way out woke (host.t; -1: it sleeps) */
   private found = false; /** the guest gives way to who runs through its light (0: hangs in it, 1: up out of his reach) */ private shy = 0; private woke: number[] = [];
@@ -122,6 +123,8 @@ export class SunPiece implements StagePiece {
     S.leaves.forEach((l, i) => { if (!l.row.petal || this.has.has(i) || l.is === 'shut') return; if (Math.hypot(p.x - l.row.x, p.y - p.height / 2 - (l.row.y - 46)) < SUN.near) { this.has.add(i); this.say('petal', host, i); host.petal?.(l.row.x, l.row.y - 46); } });
     S.row.air?.forEach((q, i) => { const k = 1000 + i, up = q.y - (p.y - p.height / 2); if (!this.has.has(k) && !p.climbing && Math.abs(p.x - q.x) < SUN.beside.side && up > -SUN.beside.under && up < SUN.beside.over) { this.has.add(k); this.say('petal', host, k); host.petal?.(q.x, q.y); } });
     if (this.fades && (this.fades.t += dt) > 0.6) this.fades = null;
+    // (on Easy she says how at the first leaf of the golden tree that has to throw him, before he has missed it)
+    if (host.easy && !this.told && on >= 0 && S.climbs(on) && S.needs(on)) { this.told = true; host.help?.(THROW_LINE.text, { key: 'struggle:lost:sun.throw.first', at: { x: S.leaves[on].row.x, y: S.leaves[on].row.y - 150 } }); }
     this.stood = on;
     this.floors();
     const X = S.row.find; if (X && !this.found && p.y < X.y + 5 && p.y > X.y - SUN.find.over && Math.abs(p.x - X.x) < SUN.find.side) { this.found = true; this.starAt = host.t; this.say('finds', host); sound.playRelicFound(); }
@@ -206,11 +209,11 @@ export class SunPiece implements StagePiece {
         const { x, y } = l.row, w = l.row.w ?? SUN.wide;
         if (x + w < v.x || x - w > v.x + v.w) return;
         // (shut: rolled up, hanging; open: flat; folding: it shivers and droops)
-        const k = l.is === 'shut' ? Math.max(0, 1 - l.t / 0.16) : 1, shake = l.is === 'folds' ? Math.sin(l.t * 60) * 3 : S.soon(i, SUN.early.stirs) ? Math.sin(host.t * 48) * 1.6 : 0, dip = l.is === 'folds' ? 10 * (l.t / S.trembles(l.row)) : 0;
+        const k = l.is === 'shut' ? Math.max(0, 1 - l.t / 0.16) : 1, /* (up the golden tree twice as wide, and it rocks: in the stills nobody saw it. READ-2, 12-26) */ tall = S.climbs(i), stirs = S.soon(i, SUN.early.stirs), shake = (l.is === 'folds' ? Math.sin(l.t * 60) * 3 : stirs ? Math.sin(host.t * 48) * 1.6 : 0) * (tall ? 2 : 1), rock = !tall ? 0 : l.is === 'folds' ? Math.sin(l.t * 34) * 0.075 : stirs ? Math.sin(host.t * 30) * 0.03 : 0, dip = l.is === 'folds' ? 10 * (l.t / S.trembles(l.row)) : 0;
         // (THE THROW, to be seen: he presses its middle down and its ends come up, more and more; when it throws him it snaps up after him, and swings)
         const s = i === this.sprung.leaf ? host.t - this.sprung.t : 9, swing = s < 0.9 ? Math.cos(s * 21) * Math.exp(-s * 4.2) : 0, bend = swing ? -0.42 * swing : this.stood !== i ? 0 : l.is === 'folds' ? 0.16 + 0.24 * Math.min(1, l.t / 0.4) : S.soon(i, SUN.early.stirs) ? 0.16 * (1 - S.left(i) / SUN.early.stirs) : 0, lift = -30 * Math.max(0, swing) - 9 * Math.min(0, swing);
         ctx.save();
-        ctx.translate(x + shake, y + lift);
+        ctx.translate(x + shake, y + lift); if (rock) ctx.rotate(rock);
         const art = this.paint && greatLeafReady();
         if (!art) { ctx.strokeStyle = '#4a4a55'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(0, 6); ctx.quadraticCurveTo(-10, 40, 0, 74); ctx.stroke(); }
         const half = 12 + (w / 2 - 12) * k, sag = (1 - k) * 34 + dip;

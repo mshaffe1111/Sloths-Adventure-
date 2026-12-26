@@ -20,6 +20,8 @@ import { Wayside } from './components/Wayside.tsx';
 import type { GuideFeed, LessonFeed } from './components/dot/DotGuide.tsx';
 import { MeecaWords } from './components/MeecaWords.tsx';
 import { PieceWords } from './components/PieceWords.tsx';
+import { PageWindows } from './components/PageWindows.tsx';
+import type { PageCount } from './game/stagePiece.types.ts';
 import { controlStyle, subscribeControls, type ControlStyle } from './game/controlPrefs.ts';
 import type { CoachStep } from './game/touchCoach.ts';
 import { ControlSwitch } from './components/ControlSwitch.tsx';
@@ -379,6 +381,7 @@ export default function App() {
   /** a story panel holding play (stagePanel.ts): its card shows until the engine says the hold is over */
   const [stagePanel, setStagePanel] = useState<StagePanelView | null>(null);
   const [pieceWords, setPieceWords] = useState<string | null>(null);
+  const [pageCount, setPageCount] = useState<PageCount | null>(null);
   /** 1-1's help offer holds the stage (engine.ts onHelpOffer): the phone may sleep behind it */
   const [helpOffer, setHelpOffer] = useState(false);
   /** the find on screen was the last of the 30 */
@@ -916,10 +919,12 @@ export default function App() {
         try {
         setStagePanel(null);
         setPieceWords(null);
+        setPageCount(null);
         engine = new GameEngine(canvasRef.current, lvl, inputEngineRef.current, {
           onFatal: () => setScreen('world_map'),
           onStagePanel: (v) => setStagePanel(v),
           onPieceWords: (v) => setPieceWords(v),
+          onWindows: (v) => setPageCount(v && { ...v }),
           onSlowDevice: () => {
             if (!slowTipShown()) setSlowTip(slowTipText(navigator.userAgent));
           },
@@ -1391,8 +1396,7 @@ export default function App() {
               ? thornbarkPanels('intro')
               : bossPanels(activeLevel.worldIndex, 'intro', (WORLDS_DATA[activeLevel.worldIndex - 1] || WORLDS_DATA[0]).bossName, hasSeenBossIntro(activeLevel.worldIndex))
           }
-          finishLabel="FIGHT!" finishIcon="swords"
-          skipLabel="Skip to fight"
+          {...(activeLevel.goalWords /* (nobody is fought there: 8-10) */ ? { finishLabel: "Let's go", skipLabel: 'Skip scene' } : { finishLabel: 'FIGHT!', finishIcon: 'swords' as const, skipLabel: 'Skip to fight' })}
           onFinish={() => {
             if (!activeLevel.secret) markBossIntroSeen(activeLevel.worldIndex);
             if (hasSeenGuardianCard(activeLevel)) launchEngine(activeLevel);
@@ -1555,6 +1559,7 @@ export default function App() {
         />
       )}
 
+      {pageCount && screen === 'playing' && !reading && <PageWindows count={pageCount} />}
       {pieceWords && screen === 'playing' && !reading && <PieceWords key={pieceWords} text={pieceWords} />}
 
       {/* (a story panel holding play: under the HUD, so its Menu button still pauses; StagePanel.tsx) */}

@@ -93,6 +93,23 @@ export function sunStays(leaf: number, setting: 'normal' | 'easy' = 'normal') {
   put(L.x, L.y); let t = 0; for (; t < 900 && S.leaves[leaf].is !== 'folds'; t++) { r.frame({}); if (!r.p.grounded || Math.abs(r.p.y - L.y) > 6) put(L.x, L.y); } if (t === 900) return { s: Infinity, over: 0, after: 0 };
   const N = S.row.trees[L.of! + 1], off = () => S.edge(N.y) - N.edge; put(N.x, N.y); r.frame({}); const over = off(); for (let k = 0; k < 40; k++) r.frame({}); return { s: t / 30, over, after: off() };
 }
+/** THE GOLDEN TREE by a slow thumb that does as Dot says: from tree `k`'s bough up the first ladder, on every leaf it waits till it sees it shake, `late` s after that it jumps, once more in the air, and steers for the next leaf over it
+ *  (READ-2's and ENG-BOTS2's hands). So often it falls before it is on the next bough */
+export function sunSlow(k: number, late: number, setting: 'normal' | 'easy' = 'normal', lean = 0) {
+  const r = chairToy(SUN_TOY, (s) => sunLayout('level', s), setting), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'sun') as unknown as SunPiece, S = P.sun, T = S.row.trees[k], next = S.row.trees[k + 1], L = S.row.leaves, falls = () => P.log.filter((q) => q.what === 'falls').length;
+  S.lean = T.lean ?? SUN.lean; S.foot = T.edge + S.lean * (S.row.floor - T.y); S.reach(k); Object.assign(r.p, { x: T.x, y: T.y, vx: 0, vy: 0 }); let t = 0, shook = 0, air = 0, to: { x: number; y: number } = T, sat = 0, lost = 0;
+  const over = (y: number, x: number, way?: string) => [...L.filter((l) => l.of === k && (!l.way || !way || l.way === way)), next].filter((q) => y - q.y > 40 && y - q.y <= 240 && Math.abs(q.x - x) <= 240).sort((a, b) => b.y - a.y)[0];
+  for (; t < 120 * 30 && S.tree === k; t++) {
+    if (falls() > lost) { lost = falls(); sat = shook = 0; r.frame({}); continue; }
+    if (!r.p.grounded) { air++; const press = r.p.vy > -60 && r.p.jumpsLeft > 0 && r.p.y > to.y - 14 && air > 6; r.frame({ press, jump: press || air < 12 || r.p.vy < 0, right: r.p.x < to.x + lean - 10, left: r.p.x > to.x + lean + 10 }); continue; }
+    air = 0; const on = P.sun.on, way = on >= 0 ? L[on].way : L.some((l) => l.of === k && l.way === 'up') ? 'up' : 'on';
+    if (on >= 0) { if (S.leaves[on].is === 'folds') shook++; else shook = 0; if (shook < late * 30) { r.frame({}); continue; } }
+    else if (++sat < 20) { r.frame({}); continue; }
+    to = over(on >= 0 ? L[on].y : T.y, r.p.x, way) ?? next; sat = shook = 0; if (on < 0 && Math.abs(r.p.x - to.x) > 60 && Math.abs(r.p.x - T.x) < 50) { sat = 20; r.frame({ right: to.x > r.p.x, left: to.x < r.p.x }); continue; }
+    r.frame({ press: true, jump: true, right: to.x > r.p.x + 20, left: to.x < r.p.x - 20 });
+  }
+  return { up: S.tree > k, falls: falls(), t: t / 30 };
+}
 /** at night, somebody who knows nothing: his thumb lies on the right side and never leaves it, and when something stops him he hops, and once more in the air (`every`: so many steps between two hops). How long, how far he ever went back,
  *  and at the first trunk how long till its leaf opened, with it in his picture */
 export function sunRuns(every = 24, setting: 'normal' | 'easy' = 'normal') {

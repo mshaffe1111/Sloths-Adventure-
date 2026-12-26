@@ -102,6 +102,10 @@ export function drawSanctuaryDoor(ctx: CanvasRenderingContext2D, time: number, l
   // (the words come with the door: labelSafe.ts halfOnScreen)
   const half = gateWidth(world) / 2;
   if (!halfOnScreen(ctx, -half, BASE_Y - GATE_H, half, BASE_Y)) return;
+  drawDoorCall(ctx, time, under);
+}
+/** the open door's own words, its origin the exit's (a piece whose picture lies over the door says them itself, over it: exitWaits) */
+export function drawDoorCall(ctx: CanvasRenderingContext2D, time: number, under = Infinity) {
   const bounce = Math.sin(time * 5) * 4;
   ctx.save();
   ctx.font = `bold 15px ${FONT_UI}`;

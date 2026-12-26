@@ -218,7 +218,8 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     { ...S('stealth', 'The Tallest Tree', 'Get the little sleepwalkers home to bed.'), travel: 'stay', end: 'get them to\u00a0bed', untimed: true, noTrail: true, asides: false },
     // (8-8 is a direct level, direct/level88.ts: three trees put to bed, and it ends by itself when he sleeps; its third star is for the petals that hop out of the beds)
     { ...S('stealth', 'Light Sleepers', 'The whole tree is up. Put them all to bed.'), untimed: true, travel: 'stay', end: 'put the whole tree to\u00a0bed' },
-    S('gauntlet', "Monarch's Wood", "Fight through the Monarch's wood and reach the shrine."),
+    // (8-9 is a direct level, direct/level89.ts: the shrine opens when all three are home; its third star is for Dot's sleep, WoodVoicePiece.star)
+    { ...S('stealth', "Monarch's Wood", "Through the Monarch's wood. Don't wake Dot."), end: "don't wake\u00a0Dot", untimed: true, travel: 'right', asides: false },
   ] as StageSpec[]).map((q, i): StageSpec => ({ ...q, ...(q.end ? { map: W8_MAP[i] } : {}) })),
   9: [
     S('sprint', 'Pepper Air', 'Run through the hot, peppery air of the volcanic jungle.'),

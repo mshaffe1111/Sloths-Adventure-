@@ -30,6 +30,7 @@ import { dreamWalk } from '../../src/game/dreamPlays.ts';
 import { playCatch } from '../difficulty/catchHand.ts';
 import { playSleep } from '../difficulty/sleepWalkHand.ts';
 import { playTree } from '../difficulty/nightTreeHand.ts';
+import { playWood } from '../difficulty/woodHand.ts';
 import { sunPlay } from './sunGames.ts';
 
 import { playGlide } from '../difficulty/glideHand.ts';
@@ -67,6 +68,7 @@ export const WAY_HANDS: Readonly<Record<string, (setting: Setting, w: Pace2, see
   '8-3': playCatch, // (ENG-W5E's hand)
   '8-7': playSleep, // (ENG-W6HERD's hand)
   '8-8': playTree, // (ENG-W6LIGHTS's hand)
+  '8-9': playWood, // (ENG-W6BASKET's hand)
 };
 /** the hand's run: at the door or not, the hearts it cost, and the level in play */
 export interface HandRun extends Played { hearts: number; seconds: number }

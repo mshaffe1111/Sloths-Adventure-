@@ -1,6 +1,6 @@
 # 8-5 "Next Branch": turnover note (ENG-W5F, Sat 12-26, 5:45 PM ET)
 
-**Where it stands.** 8-5 is a level: laid, painted, in its place in World 8, played from its goal card to its end card by touch in the real game, both ways up. It is for 0.10.29. It stands on 0.10.28's last hash (`525a7924911f75a5f1d14c4bed1cfbb7207d3fae`, ENG-W6MUD's joined tree).
+**Where it stands.** 8-5 is a level: laid, painted, in its place in World 8, played from its goal card to its end card by touch in the real game, both ways up. It is for 0.10.29 and stands on World 8's common tree for it (`c579aecb63`, ENG-W6MUD: 8-9, 8-1 and 8-10 joined). My two toys have new numbers, 8-85 and 8-86: 8-9's toys took the old ones.
 
 ## What it is
 - Up out of the dark wood on to its roof; the offended moth on her flower; "Grab on, push off!"; one gap from light to light; the walk home with her and the firefly (three rounds, a petal over them); the cliff in her feet, then up into the open sky, and she leans with his thumb; the quiet place (the hunters' net, a stump, the find on the bough); four gaps of lamps, one of them lamp, flower, lamp; the last gap over five flowers; three jars he throws himself; the light that flies away, twice; he says he is sorry; the great one who was the moon; the door.

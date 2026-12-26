@@ -65,11 +65,11 @@ export function monarchPlay(h: MonarchHand, setting: 'normal' | 'easy' = 'normal
 }
 
 /** ROUND TWO: up to the flower over him, lets go at a feather, over the dream's boughs to the flower she hangs by, and lets go again */
-export function monarchTwo(h: { at: number; late: number; seed?: number; /** he goes on so long the wrong way first (s) */ lost?: number; /** he goes for the flower behind her back, by the long road */ far?: boolean; /** he stands about so long by her before he goes to the flower (s) */ dawdles?: number; /** he hops too soon, by up to so many px, by his own dice */ slop?: number }, setting: 'normal' | 'easy' = 'normal', most = 150, watch?: (t: number, m: MonarchPiece['m'], p: { x: number; y: number; grounded: boolean }, D: DreamPiece, pad: Pad) => void, /** after she has read her last page, till the round is over */ after?: (q: MonarchPiece, p: { x: number; y: number }) => void) {
+export function monarchTwo(h: { at: number; late: number; seed?: number; /** he goes on so long the wrong way first (s) */ lost?: number; /** he goes for the flower behind her back, by the long road */ far?: boolean; /** he goes for the one before her nose every time, and never learns (without it: only while her ear is gentle, monarch.ts sharp) */ front?: boolean; /** he stands about so long by her before he goes to the flower (s) */ dawdles?: number; /** he hops too soon, by up to so many px, by his own dice */ slop?: number }, setting: 'normal' | 'easy' = 'normal', most = 150, watch?: (t: number, m: MonarchPiece['m'], p: { x: number; y: number; grounded: boolean }, D: DreamPiece, pad: Pad) => void, /** after she has read her last page, till the round is over */ after?: (q: MonarchPiece, p: { x: number; y: number }) => void) {
   const sim = chairToy(MONARCH_TWO, monarchTwoLayout, setting), P = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces, q = P.find((k) => k.kind === 'monarch') as unknown as MonarchPiece, D = P.find((k) => k.kind === 'dream') as unknown as DreamPiece, m = q.m, p = sim.p;
   let climb: number | null = null, due = -1, hop = 0, hold = 0, asleep = 0, gone = 0, idle = 0, seed = h.seed ?? 1, soon = 0, low = 0, was = 0; let pickAt = 0; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; const B = D.row.blooms, dreams: number[] = [];
   for (let i = 0; i < most * 30 && m.mode !== 'won'; i++) {
-    const t = i / 30; let pad: Pad = {}, thumb = true;
+    const t = i / 30, far = !!h.far || (!h.front && m.sharp); let pad: Pad = {}, thumb = true;
     const go = (x: number, near = 14): Pad => (Math.abs(x - p.x) < near ? {} : x > p.x ? { right: true } : { left: true }), under = sim.platforms.find((f) => f.id === (sim.e as unknown as { standingOnId: number }).standingOnId);
     if (hold > 0) hold--;
     if (D.world === 'awake') {
@@ -79,15 +79,15 @@ export function monarchTwo(h: { at: number; late: number; seed?: number; /** he 
       else { const f = B.reduce((a, b) => (Math.abs(b.x - p.x) < Math.abs(a.x - p.x) ? b : a)); pad = go(f.x); if (p.grounded && Math.abs(f.x - p.x) < 50 && !hop && !m.has) { hop = 5; hold = 6; } }
     } else {
       asleep ||= t; gone += 1 / 30; due = -1; if (m.mode !== 'hangs') pickAt = 0;
-      const at = m.row.perches.indexOf(m.perch!), side = m.stir > 0 || m.t < 0.1 || !pickAt ? m.ear : pickAt, f = B[at * 2 + ((side < 0) !== !!h.far ? 0 : 1)] ?? B[0]; pickAt = side; const dir = (Math.sign(f.x - p.x) || 1) * (gone < (h.lost ?? 0) ? -1 : 1), near = Math.abs(f.x - p.x) < 95;
+      const at = m.row.perches.indexOf(m.perch!), side = m.stir > 0 || m.t < 0.1 || !pickAt ? m.ear : pickAt, f = B[at * 2 + ((side < 0) !== far ? 0 : 1)] ?? B[0]; pickAt = side; const dir = (Math.sign(f.x - p.x) || 1) * (gone < (h.lost ?? 0) ? -1 : 1), near = Math.abs(f.x - p.x) < 95;
       if (D.hangs) { if (B[D.hangs.i] === f) thumb = false; else { hop = hop || 5; pad = go(f.x); } }
       else { pad = near ? go(f.x) : dir > 0 ? { right: true } : { left: true };
         // (down on the long road: from step to step, the nearest that is a hop up, on his way if it is the same to him)
-        const deep = p.y - m.row.floor > 60, low = p.y - m.row.floor > 330, on = (b: DreamPiece['row']['dream'][number]) => !h.far || Math.abs(b[0] + b[2] / 2 - f.x) < 130, ups = deep ? D.row.dream.filter((b) => (under ? under.y : p.y) - b[1] > 40 && (under ? under.y : p.y) - b[1] < 100 && on(b)) : [], up = ups.length ? ups.reduce((a, b) => (Math.abs(b[0] + b[2] / 2 - p.x) - dir * 0.3 * (b[0] - p.x) < Math.abs(a[0] + a[2] / 2 - p.x) - dir * 0.3 * (a[0] - p.x) ? b : a)) : null;
+        const deep = p.y - m.row.floor > 60, low = p.y - m.row.floor > 330, on = (b: DreamPiece['row']['dream'][number]) => !far || Math.abs(b[0] + b[2] / 2 - f.x) < 130, ups = deep ? D.row.dream.filter((b) => (under ? under.y : p.y) - b[1] > 40 && (under ? under.y : p.y) - b[1] < 100 && on(b)) : [], up = ups.length ? ups.reduce((a, b) => (Math.abs(b[0] + b[2] / 2 - p.x) - dir * 0.3 * (b[0] - p.x) < Math.abs(a[0] + a[2] / 2 - p.x) - dir * 0.3 * (a[0] - p.x) ? b : a)) : null;
         if (up) { const c = up[0] + up[2] / 2; if (climb === null || p.grounded) climb = c; pad = go(climb, 20); if (p.grounded && !hop && Math.abs(c - p.x) < up[2] / 2 + 60) { hop = 5; hold = 9; } }
         else if (climb !== null && !p.grounded) pad = go(climb, 20);
-        else if (h.far && low) climb = null;
-        else if (h.far && !near && Math.abs(f.x - p.x) > 200) climb = null; // (off the end, and down)
+        else if (far && low) climb = null;
+        else if (far && !near && Math.abs(f.x - p.x) > 200) climb = null; // (off the end, and down)
         else if (near && m.stir > 0 && idle < (h.dawdles ?? 0)) { idle += 1 / 30; pad = {}; }
         else if (p.grounded && !hop && under) {
         climb = null; const end = dir > 0 ? under.x + under.width - p.x : p.x - under.x; if (near ? Math.abs(f.x - p.x) < 45 : end < 26 + soon) { soon = (h.slop ?? 0) * rnd(); hop = 5; hold = near ? 5 : 11; } } }
@@ -153,13 +153,11 @@ export interface RoundHand {
   late: number;
   /** he looks at nothing, and hangs himself up at this stop every time */
   stays?: number;
-  /** ROUND.skips as if it were this */
-  skips?: number;
   seed?: number;
 }
 export function monarchThree(h: RoundHand, setting: 'normal' | 'easy' = 'normal', most = 150, watch?: (t: number, R: MonarchRound, p: { x: number; y: number; grounded: boolean }, pad: Pad, to: number | null) => void) {
   const sim = chairToy(MONARCH_THREE, monarchThreeLayout, setting), q = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((k) => k.kind === 'monarch') as unknown as MonarchPiece, m = q.m as MonarchRound, p = sim.p, F = q.row.floor, A = q.row.boughs[0].y;
-  if (h.skips !== undefined) m.skips = h.skips;
+  const open = () => m.stops.filter((_, i) => !m.passes(i)).length;
   let to: number | null = null, looks = 0, hop = 0, hold = 0, due = -1, left = false, waits = 0, longest = 0;
   for (let i = 0; i < most * 30 && m.mode !== 'won'; i++) {
     const t = i / 30; let pad: Pad = {}, thumb = true;
@@ -167,7 +165,7 @@ export function monarchThree(h: RoundHand, setting: 'normal' | 'easy' = 'normal'
     if (m.has || m.mode === 'stands') { to = null; looks = 0; due = -1; left = false; }
     else if (to === null) {
       if (h.stays !== undefined) to = h.stays;
-      else { thumb = false; looks++; if (m.off >= 2.4) { to = m.known; for (let j = 0; j < h.on; j++) to = m.after(to); looks = 0; } }
+      else { thumb = false; looks++; if (m.off >= 2.4) { to = m.known; /* (of two trees left the other one is the next but one; of one left, that one) */ for (let j = 0; j < Math.min(h.on, open() - 1); j++) to = m.after(to); looks = 0; } }
     } else if (m.hold === to) {
       waits += 1 / 30; longest = Math.max(longest, waits);
       if (h.at === 9) thumb = true;
@@ -176,7 +174,7 @@ export function monarchThree(h: RoundHand, setting: 'normal' | 'easy' = 'normal'
       left = false; due = -1; waits = 0;
       const Q = m.stop(to), up = Q.row === 1, rise = F - p.y, high = rise > 100 && p.x < 1000;
       // (she has been there: he looks again)
-      if (m.mode === 'hangs' && m.k === to && h.stays === undefined) to = null;
+      if (m.mode === 'hangs' && m.k === to && h.stays === undefined && open() > 1) to = null;
       let x = Q.x;
       if (up && rise < 170) { x = rise < 20 ? (p.x < 1150 ? 1330 : p.x < 1290 ? 420 : 1260) : 420; if (p.grounded && !hop && p.x < 1290 && (rise < 20 ? p.x > 1160 : rise < 90 ? p.x < 1070 : p.x < 880)) { hop = 5; hold = 6; } }
       else if (!up && high && Q.x < 960) x = 140;

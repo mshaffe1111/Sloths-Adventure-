@@ -10,6 +10,7 @@
  * Drawn inside the ground's own pass (protoArt.ts, beside World 7's drawW7Face), which the ground's squares bake: nothing here is drawn
  * live per frame. drawW810Face does nothing until the sheet has loaded (its arrival re-bakes the squares, atlasLoader's sheet epoch).
  */
+import { skinOn } from './sheetSkin.ts';
 import { trackAtlas } from './atlasLoader.ts';
 import { FACE810_FRAMES, FACE810_STONES, FACE810_URL } from './w810FaceData.ts';
 import type { Platform } from './types.ts';
@@ -40,6 +41,7 @@ const hash01 = (x: number, salt: number): number => {
 
 /** the pieces set into one bank's face (world `w`, 8-10) between view.x0 and view.x1; `_bottom` unused (the soil runs on down) */
 export function drawW810Face(ctx: CanvasRenderingContext2D, w: number, p: Platform, _bottom: number, view?: { x0: number; x1: number }) {
+  if (skinOn()) return; // (they glow: none in a level that wears its own colours, sheetSkin.ts)
   const frames = FACE810_FRAMES[w];
   if (!frames?.length || p.width < FACE_W + 2 * EDGE || !w810FaceReady()) return;
   // (placed from the bank's top alone: the soil runs on down out of sight, and `bottom` is only where the square being painted ends, so

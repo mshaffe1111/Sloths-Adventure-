@@ -11,9 +11,9 @@
 import type { MothRow } from '../moth.ts';
 import type { Beat, DirectLayout, Floor, Setting } from './lay.ts';
 
-export const MOTH_TOY = '8-95';
+export const MOTH_TOY = '8-85';
 /** the same in its paint (mothPaintLayout): a number of its own, so the gray one stays gray */
-export const MOTH_PAINT_TOY = '8-96';
+export const MOTH_PAINT_TOY = '8-86';
 /** the first bank's end; her line over a bank, and where she waits past its edge; how deep her buds stand under her line */
 export const MOTH_ROW = { edge: 900, line: 128, waits: 150, deep: 250, bank: 430, /** before the last gap: room for the look at it */ look: 640 } as const;
 export const FIRST_GAP = { gap: 700, /** so high that nobody gets over without her flower, the leaf held or not (DIRECT-55) */ up: 230, line: 214, waits: 140, bud: 170, near: 50, /** the last push has its light too: a bud so far before the ledge */ home: 100, homeNear: 46, /** ... and it throws her back a little, never into the rock */ homeOn: -60, /** so long she can hold him here (s) */ holds: 1.8 } as const;
