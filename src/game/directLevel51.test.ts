@@ -248,9 +248,13 @@ function oneJump(s: Setting): { sim: RealPlay; reached: boolean; doubles: number
   const sim = new RealPlay('5-1', 1);
   sim.safe = false;
   const M = MARKS_51[s];
-  let hold = 0, doubles = 0;
+  let hold = 0, doubles = 0, was = sim.p.x, walks = 0;
   for (let i = 0; i < 30 * 400 && sim.p.x < M.exit.x - 30; i++) {
     const p = sim.p;
+    // (put back, his held push is an old one and does nothing (freshThumb.ts): he lifts, pushes again, and walks on a third of a second before he jumps, or he jumps off the little step beside the pool for ever)
+    if (was - p.x > 100) { walks = 11; hold = 0; }
+    was = p.x;
+    if (walks > 0) { sim.frame(walks-- === 11 ? {} : { right: true }); continue; }
     if (p.climbing) { sim.frame({ up: true }); continue; }
     const vine = sim.vines.find((v) => Math.abs(v.x - p.x) < 16 && Math.abs(v.bottomY - p.y) < 4 && sim.platforms.some((q) => q.height > 60 && Math.abs(q.x - v.x - 24) < 2 && q.y < p.y - 120));
     if (vine && p.grounded) { sim.frame({ up: true, press: true, jump: true }); continue; }
@@ -285,6 +289,29 @@ test('played: one plain jump at a time takes him from the glide to the shrine on
     assert.ok(at(WORDS.light) >= M.dusk && at(WORDS.endDot) < M.end[0]);
     // (the bonus things he strolled past cost nothing: nobody sat him)
     assert.equal(sim.e.w5.held, false);
+  });
+});
+
+test('THE HELD THUMB ITSELF at the teaching pool, never lifted: he falls in once, stands on the bank for a minute, no heart gone; a new push and he goes. And a restless child, who pushes anew and flicks every 0.4 to 0.7 s from the first moment, is over within 3 falls, 18 of 20 at the least', () => {
+  for (const s of SETTINGS) played(s, () => {
+    const at = () => { const sim = new RealPlay('5-1', 1), pool = sim.stage.safeWater!.find((w) => w.x0 < M.x && w.x1 > M.x)!; sim.safe = false; sim.stand(pool.backX, pool.backY); return { sim, pool }; };
+    const M = { x: 15_470 }, { sim, pool } = at();
+    let falls = 0, was = sim.p.x;
+    for (let i = 0; i < 30 * 60; i++) { sim.frame({ right: true }); if (was - sim.p.x > 60) falls++; was = sim.p.x; }
+    assert.deepEqual([falls, Math.abs(sim.p.x - pool.backX) < 8, sim.p.hp], [1, true, sim.p.maxHp], s);
+    const x = sim.p.x; sim.frame({}); for (let i = 0; i < 6; i++) sim.frame({ right: true }); assert.ok(sim.p.x > x + 8, `${s}: a new push`);
+    let over = 0;
+    for (let seed = 1; seed <= 20; seed++) {
+      let q = seed * 7919 + 13; const rnd = () => (q = (Math.imul(q, 1664525) + 1013904223) >>> 0) / 4294967296;
+      const { sim: c } = at(); let n = 0, w = c.p.x, lift = Math.round((0.1 + rnd() * 0.35) * 30), next = 0, hold = 0;
+      for (let f = 0; f < 30 * 40 && n <= 3; f++) {
+        const flick = f >= next; if (flick) { hold = 3 + Math.floor(rnd() * 6); next = f + Math.round((0.4 + rnd() * 0.3) * 30); }
+        const down = hold-- > 0; c.frame({ right: !(lift > 0 && lift < 4), press: flick, jump: down }); if (lift > 0) lift--;
+        if (w - c.p.x > 100) { n++; lift = Math.round((0.1 + rnd() * 0.35) * 30); } w = c.p.x;
+        if (c.p.x > pool.x1 + 40 && c.p.grounded) { over++; break; }
+      }
+    }
+    assert.ok(over >= 18, `${s}: ${over} of 20 within 3 falls`);
   });
 });
 

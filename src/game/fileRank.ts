@@ -6,7 +6,7 @@
  */
 const RULES: Array<[number, RegExp]> = [
   [5, /^hero\/clips\//],
-  [4, /^(backdrops|flora)\/|^bosses\/boss-fx\.|^props\/w4-grit\.|^ui\/trails\.|\/grotto-shaft\./],
+  [4, /^(backdrops|flora)\/|^bosses\/(boss|touch)-fx\.|^props\/w4-grit\.|^ui\/trails\.|\/grotto-shaft\./],
   // (8-6's own folder, ENG-SWIM: the treetops he lands on and the leaf he flies by are his floor; its sky, its far wood and the tree's foot at the very end are scenery; who sleeps, and Dot, are who lives there)
   [0, /^w8\/(crowns|canopy)\./],
   [2, /^w8\/(flight-sleepers|dozer|dothead)\./],

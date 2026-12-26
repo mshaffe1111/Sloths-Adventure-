@@ -10,6 +10,7 @@
  */
 import type { StageStats } from './badges.ts';
 import type { StageClock } from './clock.ts';
+import type { SetDown } from './freshThumb.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 import type { Platform, PlayerState, Rope } from './types.ts';
 
@@ -95,7 +96,7 @@ export interface PieceHost {
    * set him down at (x, feet y) with nothing lost, as a soft fall does (a short safe time, the view cut to him, every crumbled platform
    * whole): a giant's stamp knocks him back to its last firm print (gait.ts). Never a heart
    */
-  setBack(x: number, y: number, /** a heart went for this one already: one fall, not two (engine.ts fellFree) */ paid?: boolean): void;
+  setBack(x: number, y: number, /** a loss, or the way on: may the thumb that is down walk him on? (freshThumb.ts SetDown) */ as: SetDown, /** a heart went for this one already: one fall, not two (engine.ts fellFree) */ paid?: boolean): void;
   /** a piece that puts him back by its own hand, not by `setBack`, says so: one more fall for the General's count (engine.ts fellFree) */
   fell?(): void;
   /** from now a lost heart or life puts him back here, when it is further on than the place he would have come back to (a firm print) */
@@ -191,7 +192,7 @@ export interface PieceHost {
   forgetGround?(): void;
   /** his thumbs as they are, held by a piece or not (freshThumb.ts, dream.ts): `on`, one is on the glass, or a key or button down; the way it pushes; and how many new inputs there have been
    *  (InputEngine.moves: a new touch, a new way, a flick). Unset: no input */
-  glass?(): { on: boolean; pushes: -1 | 0 | 1; moves: number };
+  glass?(): { on: boolean; pushes: -1 | 0 | 1; moves: number; /** the finger that steers and where it is, across (css px); null: none does, or it is a key */ finger?: { id: number; x: number; lean?: -1 | 0 | 1 } | null };
   /** the way his thumb is held now (pieces/turnPiece.ts: pushing on against a wheel), 0 for neither */
   readonly steer?: -1 | 0 | 1;
   /** any thumb is on the glass, still or pushing (or a key or a button is held) */
