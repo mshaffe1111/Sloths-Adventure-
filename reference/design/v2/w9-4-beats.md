@@ -1,4 +1,4 @@
-# 9-4 THE DRAKE'S DOORSTEP, the whole level: the beats (ENG-W9FIRE, Sat 12-26, 1:35 PM ET; for the lead's GO)
+# 9-4 THE DRAKE'S DOORSTEP, the whole level: the beats (ENG-W9FIRE, Sat 12-26, 1:20 PM ET; for the lead's GO)
 **In one sentence:** somebody in the dark does what I do, and what comes at me lights my way.
 **Whom he grows fond of, and the answer:** whoever sits in the dark. The little coal hops out of the last lamp and comes along.
 The old 66 to 76 s stay as they were judged. New are 6, 7 and 8, each with a question of its own; nothing is asked a second time the same way.
