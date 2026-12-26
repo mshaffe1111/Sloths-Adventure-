@@ -1,0 +1,6 @@
+floorsee.mjs 6-1 on t-direct-61 637b4acd958e9ed2ebf652ae12a10e9dcc3e19b2, tool bebad37923, 12-23
+6-1 upright easy 129 stretches of 113 solids, 0 shut and not judged, 42 of deep water's bottom and no trunk ends not asked, 249 s
+6-1 upright normal 132 stretches of 112 solids, 0 shut and not judged, 43 of deep water's bottom and no trunk ends not asked, 251 s
+6-1 sideways normal 132 stretches of 112 solids, 0 shut and not judged, 43 of deep water's bottom and no trunk ends not asked, 280 s
+6-1 sideways easy 129 stretches of 113 solids, 0 shut and not judged, 42 of deep water's bottom and no trunk ends not asked, 284 s
+PASS

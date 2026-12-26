@@ -1,0 +1,86 @@
+4-9 normal: 9 of 9 plays home, 58 steps
+  edge  upright   floor 4 at 5280, 2130 to floor 5 at 5529, 2130 (9 plays) 
+  edge  sideways  floor 4 at 5280, 2130 to floor 5 at 5529, 2130 (9 plays) 
+  edge  upright   floor 13 at 7052, 1860 to floor 24 at 7282, 1860 (9 plays) 
+  edge  sideways  floor 13 at 7052, 1860 to floor 24 at 7282, 1860 (9 plays) 
+  edge  upright   floor 15 at 9888, 1860 to floor 32 at 10134, 1860 (9 plays) 
+  edge  sideways  floor 15 at 9888, 1860 to floor 32 at 10134, 1860 (9 plays) 
+  BLIND upright   floor 32 at 10139, 1860 to floor 34 at 10602, 1860 (1 plays) 
+  BLIND sideways  floor 32 at 10139, 1860 to floor 34 at 10602, 1860 (1 plays) 
+  edge  upright   floor 34 at 10682, 1860 to floor 35 at 10947, 1860 (9 plays) 
+  edge  sideways  floor 34 at 10682, 1860 to floor 35 at 10947, 1860 (9 plays) 
+  led   sideways  floor 38 at 14410, 1590 to rope 0 at 14464, 1490 (9 plays) flower at 14410, 1556
+  hud   sideways  floor 39 at 15901, 1590 to rope 1 at 15906, 1490 (9 plays) 
+  edge  upright   floor 40 at 17269, 1590 to floor 41 at 17494, 1590 (9 plays) 
+  edge  sideways  floor 40 at 17269, 1590 to floor 41 at 17494, 1590 (9 plays) 
+  hud   sideways  floor 41 at 17554, 1590 to rope 2 at 17616, 1491 (9 plays) 
+  edge  upright   floor 52 at 21480, 1320 to floor 53 at 21748, 1320 (9 plays) 
+  edge  sideways  floor 52 at 21480, 1320 to floor 53 at 21748, 1320 (9 plays) 
+  edge  upright   floor 53 at 23106, 1320 to floor 54 at 23374, 1320 (9 plays) 
+  edge  sideways  floor 53 at 23106, 1320 to floor 54 at 23374, 1320 (9 plays) 
+  led   upright   floor 65 at 26418, 1050 to floor 66 at 26861, 1050 (9 plays) flower at 26420, 1016
+  led   sideways  floor 65 at 26418, 1050 to floor 66 at 26861, 1050 (9 plays) flower at 26420, 1016
+  BLIND upright   floor 66 at 27908, 1050 to floor 67 at 28336, 1050 (9 plays) 
+  BLIND sideways  floor 66 at 27908, 1050 to floor 67 at 28336, 1050 (9 plays) 
+  edge  upright   floor 67 at 29309, 1050 to floor 68 at 29577, 1050 (9 plays) 
+  edge  sideways  floor 67 at 29309, 1050 to floor 68 at 29577, 1050 (9 plays) 
+  BLIND upright   floor 68 at 29629, 1050 to floor 69 at 30090, 1050 (9 plays) 
+  BLIND sideways  floor 68 at 29629, 1050 to floor 69 at 30090, 1050 (9 plays) 
+  other upright   floor 25 at 7504, 1860 to floor 14 at 7849, 1860 (2 plays) floor 26 at 7699, 1860
+  other sideways  floor 25 at 7504, 1860 to floor 14 at 7849, 1860 (2 plays) floor 26 at 7699, 1860
+  other upright   floor 27 at 8474, 1860 to floor 29 at 8842, 1860 (2 plays) floor 28 at 8661, 1860
+  other sideways  floor 27 at 8474, 1860 to floor 29 at 8842, 1860 (2 plays) floor 28 at 8661, 1860
+  edge  upright   floor 32 at 10154, 1860 to floor 33 at 10367, 1860 (8 plays) 
+  edge  sideways  floor 32 at 10154, 1860 to floor 33 at 10367, 1860 (8 plays) 
+  edge  upright   floor 33 at 10383, 1860 to floor 34 at 10655, 1860 (8 plays) 
+  edge  sideways  floor 33 at 10383, 1860 to floor 34 at 10655, 1860 (8 plays) 
+  other upright   floor 28 at 8683, 1860 to floor 30 at 9044, 1860 (3 plays) floor 29 at 8869, 1860
+  other sideways  floor 28 at 8683, 1860 to floor 30 at 9044, 1860 (3 plays) floor 29 at 8869, 1860
+  other upright   floor 24 at 7282, 1860 to floor 26 at 7647, 1860 (2 plays) floor 25 at 7489, 1860
+  other sideways  floor 24 at 7282, 1860 to floor 26 at 7647, 1860 (2 plays) floor 25 at 7489, 1860
+  other upright   floor 29 at 8863, 1860 to floor 31 at 9257, 1860 (2 plays) floor 30 at 9059, 1860
+  other sideways  floor 29 at 8863, 1860 to floor 31 at 9257, 1860 (2 plays) floor 30 at 9059, 1860
+  other upright   floor 14 at 8263, 1860 to floor 28 at 8659, 1860 (2 plays) floor 27 at 8465, 1860
+  other sideways  floor 14 at 8263, 1860 to floor 28 at 8659, 1860 (2 plays) floor 27 at 8465, 1860
+  other upright   floor 30 at 9048, 1860 to floor 15 at 9451, 1860 (1 plays) floor 31 at 9257, 1860
+  other sideways  floor 30 at 9048, 1860 to floor 15 at 9451, 1860 (1 plays) floor 31 at 9257, 1860
+4-9 easy: 6 of 6 plays home, 57 steps
+  other upright   floor 13 at 7084, 1860 to floor 25 at 7457, 1860 (1 plays) floor 24 at 7267, 1860
+  other sideways  floor 13 at 7084, 1860 to floor 25 at 7457, 1860 (1 plays) floor 24 at 7267, 1860
+  edge  upright   floor 26 at 7620, 1860 to floor 14 at 7864, 1860 (6 plays) 
+  edge  sideways  floor 26 at 7620, 1860 to floor 14 at 7864, 1860 (6 plays) 
+  edge  upright   floor 15 at 9869, 1860 to floor 32 at 10111, 1860 (5 plays) 
+  edge  sideways  floor 15 at 9869, 1860 to floor 32 at 10111, 1860 (5 plays) 
+  other upright   floor 32 at 10127, 1860 to floor 34 at 10587, 1860 (2 plays) floor 33 at 10370, 1860
+  other sideways  floor 32 at 10127, 1860 to floor 34 at 10587, 1860 (2 plays) floor 33 at 10370, 1860
+  edge  upright   floor 34 at 10595, 1860 to floor 35 at 10820, 1860 (5 plays) 
+  edge  sideways  floor 34 at 10595, 1860 to floor 35 at 10820, 1860 (5 plays) 
+  edge  upright   floor 35 at 10855, 1860 to floor 16 at 11083, 1860 (6 plays) 
+  edge  sideways  floor 35 at 10855, 1860 to floor 16 at 11083, 1860 (6 plays) 
+  led   sideways  floor 38 at 14450, 1590 to rope 0 at 14571, 1514 (6 plays) flower at 14410, 1556
+  hud   sideways  floor 39 at 15804, 1590 to rope 1 at 15853, 1506 (6 plays) 
+  hud   sideways  floor 41 at 17504, 1590 to rope 2 at 17553, 1507 (6 plays) 
+  edge  upright   floor 52 at 21522, 1320 to floor 53 at 21741, 1320 (6 plays) 
+  edge  sideways  floor 52 at 21522, 1320 to floor 53 at 21741, 1320 (6 plays) 
+  edge  upright   floor 53 at 23086, 1320 to floor 54 at 23344, 1320 (6 plays) 
+  edge  sideways  floor 53 at 23086, 1320 to floor 54 at 23344, 1320 (6 plays) 
+  edge  upright   floor 54 at 23785, 1320 to floor 55 at 24007, 1320 (6 plays) 
+  edge  sideways  floor 54 at 23785, 1320 to floor 55 at 24007, 1320 (6 plays) 
+  led   upright   floor 65 at 26401, 1050 to floor 66 at 26922, 1050 (6 plays) flower at 26420, 1016
+  led   sideways  floor 65 at 26401, 1050 to floor 66 at 26922, 1050 (6 plays) flower at 26420, 1016
+  BLIND upright   floor 66 at 27919, 1050 to floor 67 at 28394, 1050 (6 plays) 
+  BLIND sideways  floor 66 at 27919, 1050 to floor 67 at 28394, 1050 (6 plays) 
+  edge  upright   floor 67 at 29263, 1050 to floor 68 at 29556, 1050 (6 plays) 
+  edge  sideways  floor 67 at 29263, 1050 to floor 68 at 29556, 1050 (6 plays) 
+  BLIND upright   floor 68 at 29634, 1050 to floor 69 at 30209, 1050 (6 plays) 
+  BLIND sideways  floor 68 at 29634, 1050 to floor 69 at 30209, 1050 (6 plays) 
+  other upright   floor 30 at 9053, 1860 to floor 15 at 9463, 1860 (2 plays) floor 31 at 9264, 1860
+  other sideways  floor 30 at 9053, 1860 to floor 15 at 9463, 1860 (2 plays) floor 31 at 9264, 1860
+  other upright   floor 33 at 10391, 1860 to floor 35 at 10833, 1860 (1 plays) floor 34 at 10577, 1860
+  other sideways  floor 33 at 10391, 1860 to floor 35 at 10833, 1860 (1 plays) floor 34 at 10577, 1860
+  other upright   floor 24 at 7275, 1860 to floor 26 at 7677, 1860 (1 plays) floor 25 at 7484, 1860
+  other sideways  floor 24 at 7275, 1860 to floor 26 at 7677, 1860 (1 plays) floor 25 at 7484, 1860
+  led   upright   floor 15 at 9863, 1860 to floor 33 at 10331, 1860 (1 plays) heart at 9870, 1814
+  led   sideways  floor 15 at 9863, 1860 to floor 33 at 10331, 1860 (1 plays) heart at 9870, 1814
+  other upright   floor 14 at 8258, 1860 to floor 28 at 8674, 1860 (1 plays) floor 27 at 8473, 1860
+  other sideways  floor 14 at 8258, 1860 to floor 28 at 8674, 1860 (1 plays) floor 27 at 8473, 1860

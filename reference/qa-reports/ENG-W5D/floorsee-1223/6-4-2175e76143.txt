@@ -1,0 +1,6 @@
+floorsee.mjs 6-4 on t-direct-64 2175e76143a87053a252f988334e703652f7f21b, tool bebad37923 (no floor here rests on a far painting: looked for in its rows), 12-23
+6-4 upright normal 121 stretches of 94 solids, 1 shut and not judged, 12 of deep water's bottom not asked, 279 s
+6-4 upright easy 122 stretches of 94 solids, 1 shut and not judged, 12 of deep water's bottom not asked, 281 s
+6-4 sideways normal 121 stretches of 94 solids, 1 shut and not judged, 12 of deep water's bottom not asked, 291 s
+6-4 sideways easy 122 stretches of 94 solids, 1 shut and not judged, 12 of deep water's bottom not asked, 292 s
+PASS

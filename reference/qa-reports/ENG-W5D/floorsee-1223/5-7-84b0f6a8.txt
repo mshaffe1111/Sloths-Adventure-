@@ -1,0 +1,17 @@
+5-7 upright easy 243 stretches of 174 solids, 1 shut and not judged, 409 s
+LOOK 5-7 upright normal x 2275 to 2339, y 4410, moss_stone fragile #74 with 0.57, under its top: protoArt.ts drawBranchArt 67%
+LOOK 5-7 upright normal x 1730 to 1818, y 3860, moss_stone fragile #85 with 0.59, under its top: protoArt.ts drawBranchArt 71%
+LOOK 5-7 upright normal x 2970 to 3058, y 2885, moss_stone fragile #119 with 0.39, under its top: protoArt.ts drawBranchArt 50%
+LOOK 5-7 upright normal x 2860 to 2940, y 2800, moss_stone fragile #120 with 0.58, under its top: protoArt.ts drawBranchArt 68%
+LOOK 5-7 upright normal x 2970 to 3058, y 2715, moss_stone fragile #121 with 0.54, under its top: protoArt.ts drawBranchArt 70%
+LOOK 5-7 upright normal x 955 to 1035, y 2130, moss_stone fragile #163 with 0.60, under its top: protoArt.ts drawBranchArt 67%
+LOOK 5-7 upright normal x 1720 to 1800, y 1750, moss_stone fragile #170 with 0.53, under its top: protoArt.ts drawBranchArt 71%
+LOOK 5-7 upright normal x 2628 to 2668, y 1688, moss_stone fragile #206 with 0.53, under its top: protoArt.ts drawBranchArt 56%
+5-7 upright normal 235 stretches of 174 solids, 1 shut and not judged, 409 s
+5-7 sideways easy 243 stretches of 174 solids, 1 shut and not judged, 405 s
+LOOK 5-7 sideways normal x 955 to 1035, y 4260, moss_stone fragile #80 with 0.59, under its top: protoArt.ts drawBranchArt 54%
+LOOK 5-7 sideways normal x 2970 to 3058, y 2885, moss_stone fragile #119 with 0.48, under its top: protoArt.ts drawBranchArt 38%
+LOOK 5-7 sideways normal x 2970 to 3058, y 2715, moss_stone fragile #121 with 0.48, under its top: w5NightWood.ts drawBoughMoss 54%
+LOOK 5-7 sideways normal x 2628 to 2668, y 1688, moss_stone fragile #206 with 0.48, under its top: w5NightWood.ts drawBoughMoss 45%
+5-7 sideways normal 235 stretches of 174 solids, 1 shut and not judged, 407 s
+PASS

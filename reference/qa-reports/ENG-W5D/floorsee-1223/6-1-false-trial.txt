@@ -1,0 +1,112 @@
+floorsee.mjs 6-1 --false on 01b6418bd8, 12-23: a trial. Lines at y 1590 to 1603 are the water's own top, which the tool does not know yet
+RED 6-1 sideways easy gap 2220 to 2280, floors at 1450 and 1436: false ground at 1414 on 0.96 of it, 119 px unbroken, force 69 (a floor here 194), seen from its far end
+RED 6-1 sideways normal gap 2220 to 2310, floors at 1450 and 1436: false ground at 1421 on 0.83 of it, 157 px unbroken, force 76 (a floor here 127), seen from its near end
+LOOK 6-1 sideways easy gap 2560 to 2670, floors at 1436 and 1463: false ground at 1500 on 0.78 of it, 97 px unbroken, force 64 (a floor here 177), seen gliding on past the foothold it begins at
+RED 6-1 sideways normal gap 2560 to 2710, floors at 1436 and 1463: false ground at 1489 on 0.78 of it, 151 px unbroken, force 61 (a floor here 205), seen in the air, 0.3 of the way
+RED 6-1 upright normal gap 5064 to 5162, floors at 1560 and 1475: false ground at 1601 on 1.00 of it, 167 px unbroken, force 182 (a floor here 77), seen in the air, 0.65 of the way
+LOOK 6-1 upright normal gap 5352 to 5450, floors at 1475 and 1387: false ground at 1551 on 0.67 of it, 106 px unbroken, force 76 (a floor here 73), seen in the air, 0.65 of the way
+RED 6-1 sideways normal gap 5064 to 5162, floors at 1560 and 1475: false ground at 1602 on 1.00 of it, 167 px unbroken, force 309 (a floor here 79), seen from its near end
+LOOK 6-1 upright easy gap 5070 to 5138, floors at 1560 and 1475: false ground at 1601 on 1.00 of it, 110 px unbroken, force 176 (a floor here 120), seen in the air, 0.3 of the way
+LOOK 6-1 sideways easy gap 4748 to 4820, floors at 1578 and 1560: false ground at 1599 on 1.00 of it, 103 px unbroken, force 174 (a floor here 80), seen from its near end
+RED 6-1 sideways normal gap 5352 to 5450, floors at 1475 and 1387: false ground at 1483 on 0.80 of it, 194 px unbroken, force 65 (a floor here 78), seen in the air, 0.65 of the way
+LOOK 6-1 upright easy gap 5328 to 5396, floors at 1475 and 1387: false ground at 1450 on 0.91 of it, 92 px unbroken, force 87 (a floor here 75), seen in the air, 0.65 of the way
+RED 6-1 upright normal gap 12174 to 12320, floors at 1578 and 1578: false ground at 1601 on 1.00 of it, 154 px unbroken, force 192 (a floor here 111), seen in the air, 0.65 of the way
+LOOK 6-1 sideways easy gap 5070 to 5138, floors at 1560 and 1475: false ground at 1600 on 0.95 of it, 113 px unbroken, force 168 (a floor here 80), seen in the air, 0.65 of the way
+LOOK 6-1 sideways normal gap 5640 to 5738, floors at 1387 and 1299: a ledge painted over his feet at 1168 on 0.83 of it, 135 px unbroken, force 178 (a floor here 88), seen from its near end
+RED 6-1 upright normal gap 12480 to 12626, floors at 1578 and 1578: false ground at 1601 on 1.00 of it, 194 px unbroken, force 208 (a floor here 109), seen in the air, 0.65 of the way
+RED 6-1 upright normal gap 12786 to 12932, floors at 1578 and 1578: false ground at 1601 on 1.00 of it, 158 px unbroken, force 181 (a floor here 129), seen in the air, 0.65 of the way
+RED 6-1 sideways easy gap 5328 to 5396, floors at 1475 and 1387: false ground at 1488 on 0.79 of it, 124 px unbroken, force 72 (a floor here 78), seen in the air, 0.65 of the way
+RED 6-1 sideways normal gap 12174 to 12320, floors at 1578 and 1578: false ground at 1597 on 1.00 of it, 221 px unbroken, force 175 (a floor here 75), seen from its near end
+LOOK 6-1 upright easy gap 12046 to 12118, floors at 1578 and 1578: false ground at 1601 on 1.00 of it, 106 px unbroken, force 219 (a floor here 114), seen in the air, 0.65 of the way
+RED 6-1 upright normal gap 13092 to 13238, floors at 1578 and 1450: false ground at 1600 on 1.00 of it, 123 px unbroken, force 122 (a floor here 123), seen from its near end
+LOOK 6-1 upright easy gap 12308 to 12380, floors at 1578 and 1578: false ground at 1601 on 1.00 of it, 106 px unbroken, force 161 (a floor here 114), seen in the air, 0.3 of the way
+LOOK 6-1 upright normal gap 13398 to 13544, floors at 1578 and 1560: false ground at 1602 on 1.00 of it, 114 px unbroken, force 121 (a floor here 84), seen from its near end
+LOOK 6-1 upright easy gap 12570 to 12642, floors at 1578 and 1578: false ground at 1601 on 1.00 of it, 106 px unbroken, force 195 (a floor here 128), seen in the air, 0.65 of the way
+RED 6-1 sideways normal gap 12480 to 12626, floors at 1578 and 1578: false ground at 1599 on 1.00 of it, 243 px unbroken, force 155 (a floor here 81), seen from its near end
+RED 6-1 upright normal gap 14364 to 14514, floors at 1540 and 1576: false ground at 1598 on 1.00 of it, 264 px unbroken, force 145 (a floor here 72), seen in the air, 0.65 of the way
+LOOK 6-1 upright easy gap 12832 to 12904, floors at 1578 and 1578: false ground at 1601 on 1.00 of it, 110 px unbroken, force 159 (a floor here 163), seen in the air, 0.3 of the way
+LOOK 6-1 sideways easy gap 12046 to 12118, floors at 1578 and 1578: false ground at 1600 on 1.00 of it, 103 px unbroken, force 259 (a floor here 85), seen from its near end
+RED 6-1 upright normal gap 14624 to 14774, floors at 1576 and 1576: false ground at 1597 on 1.00 of it, 273 px unbroken, force 145 (a floor here 98), seen in the air, 0.65 of the way
+RED 6-1 sideways normal gap 12786 to 12932, floors at 1578 and 1578: false ground at 1600 on 1.00 of it, 313 px unbroken, force 179 (a floor here 68), seen from its near end
+RED 6-1 upright normal gap 14884 to 15034, floors at 1576 and 1576: false ground at 1597 on 1.00 of it, 273 px unbroken, force 138 (a floor here 90), seen in the air, 0.65 of the way
+RED 6-1 sideways easy gap 12308 to 12380, floors at 1578 and 1578: false ground at 1599 on 1.00 of it, 146 px unbroken, force 198 (a floor here 85), seen from its near end
+RED 6-1 sideways normal gap 13092 to 13238, floors at 1578 and 1450: false ground at 1600 on 1.00 of it, 184 px unbroken, force 139 (a floor here 111), seen from its near end
+RED 6-1 upright normal gap 15144 to 15294, floors at 1576 and 1576: false ground at 1598 on 0.98 of it, 268 px unbroken, force 135 (a floor here 68), seen in the air, 0.65 of the way
+LOOK 6-1 upright easy gap 13986 to 14062, floors at 1540 and 1576: false ground at 1596 on 1.00 of it, 114 px unbroken, force 154 (a floor here 110), seen from its near end
+RED 6-1 sideways easy gap 12570 to 12642, floors at 1578 and 1578: false ground at 1598 on 1.00 of it, 173 px unbroken, force 240 (a floor here 118), seen gliding on past the foothold it begins at
+RED 6-1 upright normal gap 15404 to 15554, floors at 1576 and 1576: false ground at 1597 on 0.98 of it, 268 px unbroken, force 144 (a floor here 80), seen in the air, 0.65 of the way
+LOOK 6-1 sideways normal gap 13398 to 13544, floors at 1578 and 1560: false ground at 1603 on 1.00 of it, 113 px unbroken, force 148 (a floor here 95), seen from its near end
+RED 6-1 upright easy gap 14202 to 14278, floors at 1576 and 1576: false ground at 1596 on 1.00 of it, 132 px unbroken, force 147 (a floor here 243), seen in the air, 0.3 of the way
+RED 6-1 sideways easy gap 12832 to 12904, floors at 1578 and 1578: false ground at 1598 on 1.00 of it, 151 px unbroken, force 166 (a floor here 97), seen from its far end
+RED 6-1 upright easy gap 14418 to 14494, floors at 1576 and 1576: false ground at 1591 on 1.00 of it, 132 px unbroken, force 152 (a floor here 61), seen from its far end
+RED 6-1 upright normal gap 15664 to 15814, floors at 1576 and 1540: false ground at 1596 on 1.00 of it, 141 px unbroken, force 131 (a floor here 82), seen from its far end
+RED 6-1 sideways normal gap 14364 to 14514, floors at 1540 and 1576: false ground at 1597 on 1.00 of it, 297 px unbroken, force 143 (a floor here 101), seen from its near end
+RED 6-1 upright easy gap 14634 to 14710, floors at 1576 and 1576: false ground at 1598 on 1.00 of it, 132 px unbroken, force 145 (a floor here 91), seen in the air, 0.3 of the way
+RED 6-1 upright normal gap 16346 to 16498, floors at 1580 and 1580: false ground at 1600 on 1.00 of it, 145 px unbroken, force 164 (a floor here 0), seen in the air, 0.65 of the way
+LOOK 6-1 sideways easy gap 13094 to 13166, floors at 1578 and 1560: false ground at 1599 on 1.00 of it, 113 px unbroken, force 224 (a floor here 130), seen in the air, 0.3 of the way
+RED 6-1 upright easy gap 14850 to 14926, floors at 1576 and 1576: false ground at 1596 on 1.00 of it, 132 px unbroken, force 151 (a floor here 92), seen in the air, 0.3 of the way
+RED 6-1 sideways normal gap 14624 to 14774, floors at 1576 and 1576: false ground at 1597 on 1.00 of it, 432 px unbroken, force 140 (a floor here 65), seen from its near end
+RED 6-1 upright normal gap 16598 to 16750, floors at 1580 and 1580: false ground at 1598 on 1.00 of it, 194 px unbroken, force 193 (a floor here 0), seen in the air, 0.3 of the way
+RED 6-1 sideways easy gap 13986 to 14062, floors at 1540 and 1576: false ground at 1596 on 1.00 of it, 162 px unbroken, force 143 (a floor here 78), seen in the air, 0.3 of the way
+RED 6-1 upright easy gap 15066 to 15142, floors at 1576 and 1576: false ground at 1597 on 1.00 of it, 132 px unbroken, force 145 (a floor here 77), seen in the air, 0.3 of the way
+RED 6-1 sideways normal gap 14884 to 15034, floors at 1576 and 1576: false ground at 1598 on 1.00 of it, 470 px unbroken, force 141 (a floor here 60), seen from its near end
+RED 6-1 sideways easy gap 14202 to 14278, floors at 1576 and 1576: false ground at 1597 on 1.00 of it, 227 px unbroken, force 146 (a floor here 88), seen in the air, 0.3 of the way
+RED 6-1 sideways normal gap 15144 to 15294, floors at 1576 and 1576: false ground at 1597 on 0.98 of it, 454 px unbroken, force 141 (a floor here 81), seen from its far end
+RED 6-1 sideways easy gap 14418 to 14494, floors at 1576 and 1576: false ground at 1597 on 1.00 of it, 275 px unbroken, force 130 (a floor here 58), seen from its far end
+RED 6-1 sideways normal gap 15404 to 15554, floors at 1576 and 1576: false ground at 1597 on 0.98 of it, 432 px unbroken, force 138 (a floor here 87), seen from its near end
+RED 6-1 upright easy gap 15994 to 16072, floors at 1580 and 1580: false ground at 1601 on 1.00 of it, 136 px unbroken, force 163 (a floor here 0), seen from its far end
+RED 6-1 sideways easy gap 14634 to 14710, floors at 1576 and 1576: false ground at 1597 on 1.00 of it, 275 px unbroken, force 141 (a floor here 65), seen from its near end
+RED 6-1 sideways normal gap 15664 to 15814, floors at 1576 and 1540: false ground at 1597 on 0.98 of it, 297 px unbroken, force 129 (a floor here 84), seen from its near end
+RED 6-1 upright easy gap 16172 to 16250, floors at 1580 and 1580: false ground at 1601 on 1.00 of it, 136 px unbroken, force 156 (a floor here 0), seen in the air, 0.3 of the way
+RED 6-1 sideways easy gap 14850 to 14926, floors at 1576 and 1576: false ground at 1597 on 1.00 of it, 275 px unbroken, force 139 (a floor here 58), seen from its far end
+RED 6-1 sideways normal gap 16346 to 16498, floors at 1580 and 1580: false ground at 1599 on 1.00 of it, 194 px unbroken, force 196 (a floor here 0), seen from its near end
+RED 6-1 upright easy gap 16350 to 16428, floors at 1580 and 1580: false ground at 1601 on 1.00 of it, 132 px unbroken, force 126 (a floor here 0), seen from its far end
+RED 6-1 sideways easy gap 15066 to 15142, floors at 1576 and 1576: false ground at 1597 on 0.93 of it, 221 px unbroken, force 133 (a floor here 57), seen from its far end
+RED 6-1 sideways normal gap 16598 to 16750, floors at 1580 and 1580: false ground at 1600 on 1.00 of it, 200 px unbroken, force 165 (a floor here 0), seen from its near end
+RED 6-1 sideways easy gap 15282 to 15358, floors at 1576 and 1540: false ground at 1597 on 1.00 of it, 173 px unbroken, force 143 (a floor here 78), seen from its near end
+RED 6-1 sideways normal gap 16850 to 17002, floors at 1580 and 1580: false ground at 1599 on 1.00 of it, 194 px unbroken, force 146 (a floor here 0), seen from its near end
+RED 6-1 sideways easy gap 15816 to 15894, floors at 1580 and 1580: false ground at 1601 on 1.00 of it, 130 px unbroken, force 202 (a floor here 0), seen from its near end
+LOOK 6-1 sideways normal gap 17102 to 17254, floors at 1580 and 1580: false ground at 1600 on 1.00 of it, 103 px unbroken, force 168 (a floor here 0), seen from its near end
+RED 6-1 sideways easy gap 15994 to 16072, floors at 1580 and 1580: false ground at 1599 on 1.00 of it, 194 px unbroken, force 176 (a floor here 0), seen from its near end
+RED 6-1 sideways easy gap 16172 to 16250, floors at 1580 and 1580: false ground at 1600 on 1.00 of it, 130 px unbroken, force 182 (a floor here 0), seen from its near end
+RED 6-1 upright normal gap 23520 to 23616, floors at 1540 and 1578: false ground at 1602 on 1.00 of it, 172 px unbroken, force 142 (a floor here 76), seen in the air, 0.3 of the way
+RED 6-1 upright normal gap 23716 to 23824, floors at 1578 and 1560: false ground at 1598 on 1.00 of it, 229 px unbroken, force 163 (a floor here 228), seen in the air, 0.65 of the way
+RED 6-1 sideways easy gap 16350 to 16428, floors at 1580 and 1580: false ground at 1600 on 1.00 of it, 130 px unbroken, force 139 (a floor here 0), seen from its near end
+RED 6-1 upright normal gap 23964 to 24106, floors at 1560 and 1578: false ground at 1602 on 1.00 of it, 207 px unbroken, force 143 (a floor here 65), seen gliding on past the foothold it begins at
+RED 6-1 upright normal gap 24224 to 24308, floors at 1578 and 1530: false ground at 1597 on 1.00 of it, 180 px unbroken, force 134 (a floor here 247), seen from its far end
+RED 6-1 sideways easy gap 16528 to 16606, floors at 1580 and 1580: false ground at 1601 on 1.00 of it, 140 px unbroken, force 159 (a floor here 0), seen in the air, 0.65 of the way
+RED 6-1 upright normal gap 24404 to 24482, floors at 1530 and 1576: false ground at 1598 on 1.00 of it, 172 px unbroken, force 199 (a floor here 96), seen from its near end
+RED 6-1 upright normal gap 24632 to 24740, floors at 1576 and 1570: false ground at 1601 on 1.00 of it, 176 px unbroken, force 205 (a floor here 146), seen in the air, 0.65 of the way
+LOOK 6-1 upright normal gap 24930 to 25030, floors at 1570 and 1540: false ground at 1600 on 1.00 of it, 101 px unbroken, force 204 (a floor here 114), seen in the air, 0.65 of the way
+LOOK 6-1 upright easy gap 22326 to 22392, floors at 1540 and 1578: false ground at 1599 on 1.00 of it, 101 px unbroken, force 155 (a floor here 92), seen from its near end
+RED 6-1 upright normal gap 25290 to 25370, floors at 1540 and 1460: false ground at 1601 on 1.00 of it, 128 px unbroken, force 181 (a floor here 73), seen in the air, 0.65 of the way
+RED 6-1 upright easy gap 22524 to 22596, floors at 1578 and 1578: false ground at 1601 on 1.00 of it, 141 px unbroken, force 162 (a floor here 70), seen from its far end
+RED 6-1 upright easy gap 22736 to 22808, floors at 1578 and 1560: false ground at 1601 on 1.00 of it, 123 px unbroken, force 185 (a floor here 116), seen in the air, 0.3 of the way
+RED 6-1 upright easy gap 22958 to 23030, floors at 1560 and 1578: false ground at 1601 on 1.00 of it, 123 px unbroken, force 151 (a floor here 125), seen from its far end
+RED 6-1 upright easy gap 23170 to 23242, floors at 1578 and 1576: false ground at 1602 on 1.00 of it, 123 px unbroken, force 154 (a floor here 131), seen from its far end
+RED 6-1 sideways normal gap 23520 to 23616, floors at 1540 and 1578: false ground at 1599 on 1.00 of it, 221 px unbroken, force 199 (a floor here 83), seen from its near end
+LOOK 6-1 upright easy gap 23392 to 23458, floors at 1576 and 1560: false ground at 1603 on 1.00 of it, 101 px unbroken, force 95 (a floor here 262), seen in the air, 0.3 of the way
+RED 6-1 sideways normal gap 23716 to 23824, floors at 1578 and 1560: false ground at 1600 on 1.00 of it, 302 px unbroken, force 164 (a floor here 55), seen from its near end
+RED 6-1 sideways easy gap 21378 to 21450, floors at 1578 and 1578: false ground at 1601 on 1.00 of it, 124 px unbroken, force 168 (a floor here 72), seen from its near end
+RED 6-1 sideways normal gap 23964 to 24106, floors at 1560 and 1578: false ground at 1599 on 1.00 of it, 416 px unbroken, force 229 (a floor here 75), seen from its near end
+LOOK 6-1 upright easy gap 23968 to 24034, floors at 1540 and 1460: false ground at 1602 on 1.00 of it, 97 px unbroken, force 110 (a floor here 88), seen in the air, 0.3 of the way
+RED 6-1 sideways normal gap 24224 to 24308, floors at 1578 and 1530: false ground at 1600 on 1.00 of it, 340 px unbroken, force 176 (a floor here 66), seen from its near end
+RED 6-1 sideways normal gap 24404 to 24482, floors at 1530 and 1576: false ground at 1601 on 1.00 of it, 335 px unbroken, force 224 (a floor here 89), seen from its near end
+RED 6-1 sideways normal gap 24632 to 24740, floors at 1576 and 1570: false ground at 1600 on 1.00 of it, 329 px unbroken, force 203 (a floor here 106), seen from its near end
+RED 6-1 sideways normal gap 24930 to 25030, floors at 1570 and 1540: false ground at 1600 on 1.00 of it, 254 px unbroken, force 232 (a floor here 158), seen in the air, 0.65 of the way
+RED 6-1 sideways easy gap 22326 to 22392, floors at 1540 and 1578: false ground at 1599 on 1.00 of it, 157 px unbroken, force 225 (a floor here 82), seen from its near end
+RED 6-1 sideways normal gap 25290 to 25370, floors at 1540 and 1460: false ground at 1600 on 1.00 of it, 216 px unbroken, force 231 (a floor here 76), seen from its near end
+RED 6-1 sideways easy gap 22524 to 22596, floors at 1578 and 1578: false ground at 1600 on 1.00 of it, 200 px unbroken, force 170 (a floor here 56), seen from its far end
+RED 6-1 sideways easy gap 22736 to 22808, floors at 1578 and 1560: false ground at 1600 on 1.00 of it, 259 px unbroken, force 191 (a floor here 64), seen from its near end
+LOOK 6-1 sideways normal gap 25570 to 25650, floors at 1460 and 1375: false ground at 1446 on 0.74 of it, 92 px unbroken, force 68 (a floor here 83), seen in the air, 0.65 of the way
+RED 6-1 sideways easy gap 22958 to 23030, floors at 1560 and 1578: false ground at 1600 on 1.00 of it, 254 px unbroken, force 254 (a floor here 87), seen from its near end
+RED 6-1 sideways easy gap 23170 to 23242, floors at 1578 and 1576: false ground at 1600 on 1.00 of it, 211 px unbroken, force 192 (a floor here 95), seen from its near end
+RED 6-1 sideways easy gap 23392 to 23458, floors at 1576 and 1560: false ground at 1601 on 1.00 of it, 200 px unbroken, force 165 (a floor here 85), seen from its near end
+RED 6-1 sideways easy gap 23648 to 23708, floors at 1560 and 1540: false ground at 1599 on 1.00 of it, 157 px unbroken, force 160 (a floor here 99), seen from its near end
+RED 6-1 sideways easy gap 23968 to 24034, floors at 1540 and 1460: false ground at 1600 on 1.00 of it, 146 px unbroken, force 211 (a floor here 80), seen from its near end
+LOOK 6-1 sideways easy gap 24234 to 24300, floors at 1460 and 1375: false ground at 1522 on 0.94 of it, 92 px unbroken, force 77 (a floor here 80), seen from its near end
+6-1 upright normal 28 gaps that kill, 20 RED
+6-1 upright easy 30 gaps that kill, 12 RED
+6-1 sideways normal 31 gaps that kill, 25 RED
+6-1 sideways easy 37 gaps that kill, 26 RED
+RED: 83

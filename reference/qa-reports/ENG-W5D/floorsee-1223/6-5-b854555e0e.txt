@@ -1,0 +1,6 @@
+floorsee.mjs 6-5 on t-direct-65 (x 11300 to 12420 only) b854555e0e1757333c9a46cacb68065353b2a9f7, tool 73cb4caed6, 12-23; heldcheck PASS
+6-5 upright normal 4 stretches of 4 solids, 0 shut and not judged, 52 s
+6-5 upright easy 4 stretches of 4 solids, 0 shut and not judged, 53 s
+6-5 sideways normal 4 stretches of 4 solids, 0 shut and not judged, 53 s
+6-5 sideways easy 4 stretches of 4 solids, 0 shut and not judged, 55 s
+PASS

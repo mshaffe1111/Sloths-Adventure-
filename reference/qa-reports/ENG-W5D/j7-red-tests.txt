@@ -1,0 +1,12 @@
+5-5 upright at 320 x 782: no spider bites him from behind unless it crouched facing that way, on screen, first
+5-95 in the real engine: every lip in the stage (its soft pits' steps and banks, its stumps) is climbed by a flick leaning either way
+5-95: every spider hit, upright and sideways, comes after a crouch on screen for 0.6 s or more
+World 5 cakes: the touch box is inside the painted cake, and in the real engine a hop or a double jump over each one, taken in time, never eats it
+World 5's jumping spiders: a clean stomp beats one, and a jump over one, crouched or rushing, costs nothing
+a punch or kick thrown at a rushing spider before it bites wins, never a trade
+holding right, a kick flicked left at a spider rushing from just behind knocks it out
+sideways: a tap or kick at a crouching spider lands while it crouches, as far off as the fist reaches its legs
+the Seamstress reads as a figure: a head over Pokey, knitting standing up (not on her web disc), her "!" over her raised needles
+the garden toy: every spider hit, upright and sideways, comes after a crouch on screen for 0.6 s or more
+the silk he swings on (5-5's, since 5-4 is a direct level) is taught in silk words, and the let-go follows the grab at once, while he swings
+walking into a cake makes him sleepy and slow for a few seconds
