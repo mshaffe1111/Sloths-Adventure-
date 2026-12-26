@@ -34,18 +34,20 @@ export function ToyPage({ toy }: { toy: Toy }) {
   const [later, setLater] = React.useState<string | null>(null); const [told, setTold] = React.useState(true);
   const [rests, setRests] = React.useState(false);
   const [here, setHere] = React.useState(!toy.here);
+  /** Dot's help, said when he is lost: here a line, for there is no Dot */
+  const [says, setSays] = React.useState('');
   const [muted, setMuted] = React.useState(sound.isMuted);
 
   const start = React.useCallback(() => {
     if (!canvas.current) return;
     engine.current?.stop();
-    setOpen(false); setDone(false); setRests(false); setTold(true);
+    setOpen(false); setDone(false); setRests(false); setTold(true); setSays('');
     setDifficulty(easy.current ? 'easy' : 'normal');
     const n = seed.current++, none = () => {};
     DIRECT_LEVELS[toy.id] = { id: toy.id, layouts: [{ normal: toy.lay(kind.current, 'normal', n), easy: toy.lay(kind.current, 'easy', n) }] };
     input.clearAll();
     engine.current = new GameEngine(canvas.current, { ...threadFixtureLevel(toy.id), unlocked: true }, input, {
-      onProgressUpdate: none, onDefeat: () => start(), onGuide: none, onFatal: none, onVictory: () => setDone(true),
+      onProgressUpdate: none, onDefeat: () => start(), onGuide: (text: string, seconds: number, _passed?: boolean, o?: { lost?: unknown }) => { if (o?.lost && text) { setSays(text); window.setTimeout(() => setSays((q) => (q === text ? '' : q)), seconds * 1000); } }, onFatal: none, onVictory: () => setDone(true),
     } as unknown as ConstructorParameters<typeof GameEngine>[3]);
     // (every picture first, as the game's title card waits for them: without it a painted toy began on its gray stand-ins, on a phone for as long as the pictures took. A gray toy has none to wait for)
     const made = engine.current, stem = stageBackdropStem(toy.id), late = new Promise<void>((ok) => setTimeout(ok, WAITS));
@@ -71,6 +73,7 @@ export function ToyPage({ toy }: { toy: Toy }) {
       {!done && !rests && <ControlSwitch inputEngine={input} world={7} />}
       <button type="button" className="ft-chip" aria-label="Switch" aria-expanded={open} onClick={() => setOpen(!open)}>•••</button>
       {((told && here) || later) && !done && !rests && !open && <p className={toy.aside ? 'ft-line ft-aside' : 'ft-line'}>{later ?? toy.line}</p>}
+      {says && !done && !open && <p className="ft-line">{says}</p>}
       {open && (
         <div className="ft-pick" role="dialog" aria-label="The toy">
           <div className="ft-row">
@@ -105,7 +108,8 @@ const CSS = `
 .ft-pick { position: absolute; z-index: 80; left: calc(env(safe-area-inset-left, 0px) + 10px); top: calc(env(safe-area-inset-top, 0px) + 62px); display: grid; gap: 8px; min-width: 236px; max-width: calc(100vw - 20px); box-sizing: border-box; max-height: calc(100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 72px); max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 72px); overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch; background: #fff; border-radius: 14px; padding: 12px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25); }
 .ft-row { display: flex; gap: 8px; }
 .ft-row > button { flex: 1; }
-.ft-over { position: absolute; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; background: rgba(217, 217, 222, 0.6); }
+.ft-over { position: absolute; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; background: rgba(217, 217, 222, 0.6); animation: ft-over 0.4s 2s both; }
+/* (the level's last words are read first) */ @keyframes ft-over { from { opacity: 0; } }
 .ft .ft-low { background: none; align-items: flex-end; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 5%); pointer-events: none; animation: ft-in 0.8s ease-out; }
 .ft .ft-low .ft-again { pointer-events: auto; }
 @keyframes ft-in { from { opacity: 0; } to { opacity: 1; } }

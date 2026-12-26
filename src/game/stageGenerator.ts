@@ -336,6 +336,8 @@ export interface GeneratedStage {
   nightTree?: import('./pieces/nightTreePiece.ts').NightTreeLaid;
   /** roads out and home by the flowers he left (homeFlowers.ts; direct/lay.ts Beat.homeFlowers; pieces/homeFlowersPiece.ts) (DIRECT-68) */
   homeFlowers?: import('./homeFlowers.ts').HomeRow[];
+  /** the hill's shadow and the great leaves (sunLeaves.ts; direct/lay.ts Beat.sun; pieces/sunPiece.ts) (ENG-W5T) */
+  sun?: import('./pieces/sunPiece.ts').SunLaid;
   /** grandmother's footsteps (tiptoe.ts; direct/lay.ts Beat.tiptoe; pieces/tiptoePiece.ts) (ENG-W6LIGHTS) */
   tiptoe?: import('./tiptoe.ts').TipRow;
   loneChairs?: import('./pieces/chairWallPiece.ts').ChairLaid[];
@@ -364,6 +366,8 @@ export interface GeneratedStage {
   pictures?: import('./pieces/picturePiece.ts').PictureLaid[];
   /** the great face after the last of them (brow.ts): it ends the level by itself */
   golemBrow?: import('./brow.ts').BrowLaid;
+  /** (ENG-W5T) how far the country behind travels with him (scenery.ts Travel); unset: as everywhere */
+  travel?: import('./scenery.ts').Travel;
   /** a gray toy: drawn flat, with no paint (pieces/grayPiece.ts) */
   gray?: true | 'night';
   /** nothing of its world's own hangs, drifts or shades before the picture (direct/lay.ts DirectLayout.bareAir) (DIRECT-68) */

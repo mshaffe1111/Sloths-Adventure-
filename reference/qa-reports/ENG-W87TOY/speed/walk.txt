@@ -21,3 +21,18 @@ upright again 4-3: the picture jumped 1 times at 1 places a round (2 rounds) (x1
 upright base 4-3 x1: middle 15.2 p95 24.6 worst 49.6 ms (3264 frames, every one drawn at 780x1688@q0) | over 33.4: 5 | over 50: 0 | over 85: 0 | to base: 1.000x middle, 1.000x p95
 upright lv 8-70 x1: middle 16.8 p95 19.8 worst 37.1 ms (3264 frames, every one drawn at 780x1688@q0) | over 33.4: 2 | over 50: 0 | over 85: 0 | to base: 1.105x middle, 0.805x p95
 upright again 4-3 x1: middle 14.8 p95 24.8 worst 49.4 ms (3264 frames, every one drawn at 780x1688@q0) | over 33.4: 6 | over 50: 0 | over 85: 0 | to base: 0.974x middle, 1.008x p95
+== the whole level with its new floor (40e696362), alone, a new road
+upright lv 8-70: set off 4 of 4: sleep:found:7 sleep:tree sleep:home:7 sleep:dot
+upright base 4-3: the picture jumped 1 times at 1 places a round (2 rounds) (x13738 by 1486); not in the picture 0.0% of 3636 steps; would have cost a heart: 0 steps
+upright lv 8-70: the picture jumped 0 times at 0 places a round (2 rounds); not in the picture 0.0% of 3636 steps; would have cost a heart: 0 steps; set back on the road 56 times
+upright again 4-3: the picture jumped 1 times at 1 places a round (2 rounds) (x13738 by 1486); not in the picture 0.0% of 3636 steps; would have cost a heart: 0 steps
+upright base 4-3 x1: middle 15.4 p95 24.8 worst 48.1 ms (3636 frames, every one drawn at 780x1688@q0) | over 33.4: 7 | over 50: 0 | over 85: 0 | to base: 1.000x middle, 1.000x p95
+upright lv 8-70 x1: middle 17.1 p95 20.4 worst 38.3 ms (3636 frames, every one drawn at 780x1688@q0) | over 33.4: 3 | over 50: 0 | over 85: 0 | to base: 1.110x middle, 0.823x p95
+upright again 4-3 x1: middle 15.6 p95 24.7 worst 51.9 ms (3636 frames, every one drawn at 780x1688@q0) | over 33.4: 9 | over 50: 1 | over 85: 0 | to base: 1.013x middle, 0.996x p95
+sideways lv 8-70: set off 4 of 4: sleep:found:7 sleep:tree sleep:home:7 sleep:dot
+sideways base 4-3: the picture jumped 3 times at 2 places a round (2 rounds) (x7259 by 350, x13738 by 1237); not in the picture 0.0% of 3636 steps; would have cost a heart: 0 steps
+sideways lv 8-70: the picture jumped 0 times at 0 places a round (2 rounds); not in the picture 0.0% of 3636 steps; would have cost a heart: 0 steps; set back on the road 56 times
+sideways again 4-3: the picture jumped 3 times at 2 places a round (2 rounds) (x7259 by 350, x13738 by 1237); not in the picture 0.0% of 3636 steps; would have cost a heart: 0 steps
+sideways base 4-3 x1: middle 19 p95 26.1 worst 49.4 ms (3636 frames, every one drawn at 1688x780@q0) | over 33.4: 22 | over 50: 0 | over 85: 0 | to base: 1.000x middle, 1.000x p95
+sideways lv 8-70 x1: middle 13.1 p95 16.5 worst 58 ms (3636 frames, every one drawn at 1688x780@q0) | over 33.4: 1 | over 50: 1 | over 85: 0 | to base: 0.689x middle, 0.632x p95
+sideways again 4-3 x1: middle 19.1 p95 26.2 worst 49.7 ms (3636 frames, every one drawn at 1688x780@q0) | over 33.4: 10 | over 50: 0 | over 85: 0 | to base: 1.005x middle, 1.004x p95

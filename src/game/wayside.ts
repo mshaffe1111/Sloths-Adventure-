@@ -277,6 +277,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
   // 2 Night Blooms · 3 Long Swings · 4 Lights Out · 5 Next Branch · 6 Glide by Moonlight · 7 The Tallest Tree · 8 Light Sleepers · 9 Monarch's Wood
   8: {
     stages: {
+      1: pokey('half', 'I\'m not running. This is walking, with a reason.'),
       2: dot('start', 'I had a joke saved for you in the mangrove. Three days of flying and it\'s gone. It had a bird in it.'),
       // (at the shut gate the second time: at the start he has no jar yet; the lead, 12-25)
       4: pokeyOn('home:gate', 'Turns out I\'m brave exactly as far as the jar reaches.'),
@@ -287,6 +288,8 @@ export const WAYSIDE: Record<number, WorldWay> = {
       6: dot('start', 'Shh. They\'re all asleep. I won\'t say another word till the ground.'),
       // (7: none. 8-7 is hand-made, direct/level87.ts: there he goes down as it begins, Dot is awake beside him, and she says there what helps)
       // (8: none. 8-8 is hand-made, direct/level88.ts, and says its own lines itself, where they belong)
+      // (the story's plant; it stood on 8-8 till that level was laid by hand, and goes on to 8-5 with its new level: the lead, 12-26)
+      9: dot('near', 'Those hunters left a net behind, tied shut with a bow. A bow, Pokey. With loops.'),
     },
     hurt: [
       hDot('Ow. Oh, that was you. I\'m so used to it being me.', 1, 5),

@@ -12,3 +12,12 @@
 - To walk it again: the four walk files of 127bd15be with `on-127bd15be.diff`, `8-70.json` in `tools/perf/roads/`, a dev server, then `PERF_QUERY="paint&way=level" node tools/perf/roadwalk.mjs out.json upright 1 9999 base=<port>:4-3 lv=<port>:8-70 again=<port>:4-3`.
 
 **drawcheck** (`PERF_QUERY="paint&way=level" DRAWCHECK_SCENARIOS=8-70 node tools/perf/drawcheck.mjs`, and `way=tree`): passes, both ways up. The worst (e5bfaeb74, before the trunk's layer went): 193 of 400 pictures a frame, 4.23 of 7.5 screens, no gradient, no shadow. It looks at four places, not at a whole round.
+
+**With the new floor before the bed (40e696362, Fri 12-25, 4:12 PM; alone on the machine, the main release merged in, a new road of 121 s):**
+
+| | 8-7 to 4-3, middle frame | slowest 5 % |
+|---|---|---|
+| Upright | 1.11 | 0.82 |
+| Sideways | 0.69 | 0.63 |
+
+No frame over 50 ms upright, one sideways (58 ms). The picture never jumped. drawcheck passes (level and tree); clipcheck passes on all three saves, both ways up. Still true: a software renderer, no phone has measured it. The changes after 40e696362 (who is told what, where a board stands) add no drawing.
