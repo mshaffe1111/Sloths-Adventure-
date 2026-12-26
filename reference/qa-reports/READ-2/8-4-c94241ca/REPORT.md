@@ -31,7 +31,7 @@ Cause as I read it: "Tips" says only lines marked as the first of their kind (do
 
 ## Worst first, after the one thing
 
-2. **The card, sideways** (`5-...jpg`): "You gave one away." shows, but its second line, "It lit your way home.", does not. Upright both are there. With new medals on the card; without medals I did not see it. The first line alone is a riddle.
+2. **The card, sideways** (`5-...jpg`): "You gave one away." shows, but its second line, "It lit your way home.", does not. Upright both are there. Every level's second line is hidden on purpose on a low screen (index.css:524), to save room. Here it is the line that explains the first; alone, "You gave one away." is a riddle.
 3. **The card shows an apple beside "A Dark Jar"** (`4-...jpg`). A jar would be right.
 4. Sideways, on the ride home, the next flower sometimes stands behind the lives sign or the progress board (4:15, 4:31). Its glow shows.
 5. The dark itself (`2-...jpg`) is kind: no heart, no life, one bough back.
