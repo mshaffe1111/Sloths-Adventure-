@@ -94,6 +94,7 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["help.twice.gap", "", "guide", "help", null, "Flick up a little before the edge.", null, "flick-up", "gap edge"],
   ["help.twice.gapWide", "", "guide", "help", null, "Flick up again midair for the far side.", null, "double-jump", "far side of the gap"],
   ["help.twice.generic", "", "guide", "help", null, "That spot again. Slow down and look first.", null, null, "what got him"],
+  ["help.twice.swing", "", "guide", "help", null, "Let it swing. Then flick up.", null, "flick-up", "vine"],
   ["help.twice.vine", "", "guide", "help", null, "Slide straight up. It always climbs.", null, "climb-up", "vine or trunk"],
   ["help.twice.water", "", "guide", "help", null, "Wait for the log, then flick up.", null, "flick-up", "nearest log"],
   ["coach.jump", "1-1", "coach", "move", "Slide up and across to jump. Keep running and slide your thumb up and forward in one quick move.", "Flick up and forward to jump.", null, "flick-up", "first gap"],
