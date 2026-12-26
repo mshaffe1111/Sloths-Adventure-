@@ -132,7 +132,8 @@ test('plants and payoffs are where the story needs them', () => {
   assert.equal(stageLine(6, 5), undefined);
   assert.match(stageLine(8, 2)!.text, /joke/);
   // someone on the iron road is helping, badly: a net tied with a bow, a thread dropped where he will find it, a hole sewn shut
-  assert.match(stageLine(8, 8)!.text, /bow/);
+  // (the net on 8-9 since 8-8 was laid by hand, 12-26; it goes to 8-5 with the new 8-5: the lead)
+  assert.match(stageLine(8, 9)!.text, /bow/);
   assert.match(stageLine(9, 8)!.text, /thread/);
   assert.match(stageLine(10, 8)!.text, /sewn/);
 });
