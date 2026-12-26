@@ -1,0 +1,12 @@
+8-8 normal plain : through 16/16, tries lost 0.5 (most 3), 141 s
+8-8 normal double: through 16/16, tries lost 2.4 (most 6), 163 s
+8-8 normal lies  : through 16/16, tries lost 2.8 (most 11), 159 s
+8-8 normal again : through 16/16, tries lost 0.8 (most 6), 141 s
+8-8 normal looks : through 16/16, tries lost 4.1 (most 8), 175 s
+   normal thrown up: lost 8 of 951 without; lies 11 of 92, again 8 of 8
+8-8 easy plain : through 16/16, tries lost 0.3 (most 2), 147 s
+8-8 easy double: through 16/16, tries lost 1.0 (most 4), 138 s
+8-8 easy lies  : through 16/16, tries lost 1.3 (most 3), 156 s
+8-8 easy again : through 16/16, tries lost 0.3 (most 2), 147 s
+8-8 easy looks : through 16/16, tries lost 3.3 (most 8), 170 s
+   easy thrown up: lost 5 of 1383 without; again 5 of 5
