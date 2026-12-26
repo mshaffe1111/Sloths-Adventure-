@@ -240,7 +240,7 @@ export class TroopPiece implements StagePiece {
       // (who really has him then: the pale one who laughs too hard catches nobody, he flies by her)
       const who = goesNow && nowTo >= 0 && this.tired(nowTo) ? landsOn(rows.map((q, k) => (this.tired(k) ? { ...q, asleep: true as const } : q)), this.by, now.fly, host.t) : nowTo;
       // (a wide one, and it would go into nothing, or down to those of the climb he has come from (SCOUT-W7, 12-26: the reckoning called them somebody, and he fell): the first time she holds on to him and swings on, a little wider for his trouble; the second time he has his way; who has fallen here already, the third)
-      const nobody = goesNow && !(on.includes(who) || rows[who]?.back);
+      const nobody = goesNow && !(on.includes(who) || (who > this.by && rows[who]?.back)); // (a pale one of the climb below is nobody: SCOUT-W7, from the 36th)
       // (the second half of the flick that brought him: nothing. Nor does she let go at a moment she has waited for with him and that did not come: his flick was only too early)
       if (nobody && (this.kept > 0 || this.flicked - this.brought < (host.easy ? TROOP.secondEasy : TROOP.second))) this.kept = 0;
       else if (nobody && wide && this.spared < (this.falls > 0 ? 2 : 1)) { this.spared++; this.kept = 0; this.brought = this.flicked; sound.playWhoosh(); this.say('spared', this.by); }
