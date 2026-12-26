@@ -8,6 +8,7 @@ import { CROWN, crownReady, drawBranches, drawCrown, drawTrunk, drawUnderwood, S
 import { drawHollow, drawLedge, hollowReady } from '../hollowArt.ts';
 import { budReady, drawBud, drawGreatLeaf, drawGreatStalk, drawSmallBird, greatLeafReady, growLeaves, smallBirdReady, layStalk, leafCell, type Grown } from '../greatLeafArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+import { PHYS } from '../physics.ts';
 import { Carried, Sun, SUN, type LastSun, type SunRow } from '../sunLeaves.ts';
 import type { Collectible, Platform } from '../types.ts';
 import { drawRimLight } from '../rimLight.ts';
@@ -85,18 +86,24 @@ export class SunPiece implements StagePiece {
     this.find(host);
     this.at_ = host.player.x;
     const p = host.player, S = this.sun, on = p.grounded ? this.laid.ids.indexOf(host.standingOnId) : -1, trees = S.row.trees;
-    // he leaps off a leaf that folds, and is flung up
-    if (this.stood >= 0 && !p.grounded && p.vy < -200 && (S.leaves[this.stood].is === 'folds' || /* (a blink too early, where only the throw gets him on) */ (S.needs(this.stood) && S.soon(this.stood, SUN.early.leap)))) {
-      const thrown = this.stood; this.tryFrom = -1; this.thrownFrom = thrown;
-      const way = host.steer || (Math.abs(p.vx) > 60 ? Math.sign(p.vx) : 0);
-      host.toss?.(SUN.leap.up, way ? way * SUN.leap.on : p.vx);
-      sound.playBounce(); this.say('leaps', host, this.stood); this.sprung = { leaf: this.stood, t: host.t, x: p.x, y: S.leaves[this.stood].row.y };
+    // he leaps off a leaf that folds, and is flung up; or off one that has shut under him this moment
+    if (p.grounded) this.shutAt.leaf = -1;
+    const shutNow = this.shutAt.leaf >= 0 && host.t - this.shutAt.t <= SUN.after + 1e-6 && !p.climbing && !p.grounded, from_ = this.stood >= 0 && S.leaves[this.stood].is !== 'shut' ? this.stood : shutNow ? this.shutAt.leaf : -1;
+    if (from_ >= 0 && !p.grounded && p.vy < -200 && (S.leaves[from_].is !== 'open' || /* (a blink too early, where only the throw gets him on) */ (S.needs(from_) && S.soon(from_, SUN.early.leap)))) {
+      this.tryFrom = -1; this.thrownFrom = this.stood; this.shutAt.leaf = -1;
+      const way = host.steer || (Math.abs(p.vx) > 60 ? Math.sign(p.vx) : 0), y = S.leaves[from_].row.y;
+      // (so far as he has dropped since, he is thrown so much harder: he comes as high as from the leaf)
+      host.toss?.(Math.sqrt(SUN.leap.up ** 2 + 2 * PHYS.gravUp * Math.max(0, this.was_ - y)), way ? way * SUN.leap.on : p.vx);
+      sound.playBounce(); this.say('leaps', host, from_); this.sprung = { leaf: from_, t: host.t, x: p.x, y };
     }
+    this.was_ = p.y;
     const over = p.grounded || p.vy < -620 ? -1 : S.leaves.findIndex((l) => l.is === 'folds' && Math.abs(p.x - l.row.x) < (l.row.w ?? SUN.wide) / 2 + 6 && p.y <= l.row.y + 4 && p.y > l.row.y - 210);
     const own = trees[S.tree], /* (the last way's ground ends under this bough) */ foot = Math.max(own.y, trees[S.tree - 1]?.ground ?? 0), bough = this.bough(host, S.tree), /* (he stepped back along it: he is on it all the same) */ onIt = /* (all of the ground he starts on, its low bank too) */ (!S.tree && on < 0 && p.grounded && p.x < own.x + 85) || on < 0 && p.grounded && !!bough && p.x > bough.x0 - 10 && p.x < bough.x1 + 10 && Math.abs(p.y - own.y) < 8, home = onIt || on < 0 && own.throws && p.x > own.x - 135 && p.x < trees[S.tree + 1].x + 40 && p.y < own.ground! + 8 && p.y > own.y - 260 ? true : on < 0 && p.x > own.x - (own.w ?? 150) / 2 - 60 && p.x < own.x + (foot > own.y ? SUN.past + 20 : (own.w ?? 150) / 2 + 60) && p.y < foot + 8 && p.y > own.y - 260;
     S.on = on;
+    this.waitsFor(dt, host);
     // (a thumb still down from before he fell moves neither him nor the shadow)
-    S.step(dt, !this.fresh.holds() && (!!host.steer || p.vy < -100), over, home || (on < 0 && own.vine && Math.abs(p.x - own.vine.x) < 70 && p.y > own.vine.top - 120 && p.y < own.vine.bottom ? 'vine' : false));
+    const shut = S.step(dt, !this.fresh.holds() && (!!host.steer || p.vy < -100), over, home || (on < 0 && own.vine && Math.abs(p.x - own.vine.x) < 70 && p.y > own.vine.top - 120 && p.y < own.vine.bottom ? 'vine' : false));
+    if (on >= 0 && shut.includes(on)) this.shutAt = { leaf: on, t: host.t };
     const last = trees.length - 1;
     // the end: he stands in the last patch of sun, it goes out, a star; then somebody small holds the leaves open for him, one after another
     const E = S.last, sun = S.row.last;
@@ -172,7 +179,18 @@ export class SunPiece implements StagePiece {
   private missed(host: PieceHost): void { const S = this.sun, t = S.row.trees[S.tree]; if (this.tryFrom < 0 || t.throws) return; this.tryFrom = -1; this.say('missed', host); if (++S.missed === THROW_LINE.after) host.help?.(THROW_LINE.text, { key: `struggle:lost:sun.throw.${S.tree}`, at: { x: t.x, y: this.floor - 150 } }); }
   /** the leaf that threw him, and when (host.t): it springs up after him */
   private sprung = { leaf: -1, t: -9, x: 0, y: 0 };
-  private back(): void { this.sun.again(); this.stood = -1; this.floors(); }
+  /** the leaf that shut under him, and when (host.t) */
+  private shutAt = { leaf: -1, t: -9 }; /** his height a step ago */ private was_ = 0;
+  /** Dot's card he is reading: how long she has been bringing it, how long it has lain there */
+  private card = { n: -1, comes: 0, lies: 0 };
+  /** THE CARD WAITS, SO THE SUN DOES: while the throw's card stands, or one that says so, the shadow and his leaf hold still */
+  private waitsFor(dt: number, host: PieceHost): void {
+    const c = host.card, w = c && (c.waits || c.text === THROW_LINE.text) ? c : null, C = this.card;
+    if (!w) { C.n = -1; this.sun.waits = false; return; }
+    if (w.n !== C.n) this.card = { n: w.n, comes: 0, lies: 0 };
+    this.sun.waits = w.lies ? (this.card.lies += dt) <= SUN.card.lies : (this.card.comes += dt) <= SUN.card.comes;
+  }
+  private back(): void { this.sun.again(); this.shutAt.leaf = -1; this.stood = -1; this.floors(); }
   respawn(): void { this.back(); }
   /** at a flag: whether he has stood by the tied leaf, and the petals he has */
   forFlag(): number[] { return [this.found ? 1 : 0, ...this.has]; }

@@ -231,6 +231,8 @@ export interface PieceHost {
   readonly swings?: number;
   /** he is thrown up at `up` px/s, and across at `vx` (unset: as he goes): a launch, never cut short as a tapped jump is */
   toss?(up: number, vx?: number): void;
+  /** (ENG-W5T) Dot's card that stands now, or is on its way (guideShown.ts): what says "I'll wait!" is waited for */
+  readonly card?: import('./guideShown.ts').GuideCard | null;
   /** A FIGHT NOBODY IS STRUCK IN IS WON (7-10, the Golem; DIRECT-65): a boss's level with no boss to go down ends here, and his scenes begin. Any other level's door is still its door. `points`: what it is worth on the card, once (nothing was struck for it) */
   wins?(points?: number): void;
   // [/ENG-W6HERD]
