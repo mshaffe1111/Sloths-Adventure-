@@ -226,3 +226,11 @@ How I played, for all of today: as yesterday, the built page in a browser, the c
 - **Everything else is understood without a word:** the line disappears after the first step, the first lamp stays lit after a catch, the ring sits on the gate.
 - **Does the level answer?** Yes, and now to the end: it settles beside him, he looks at it, the gate opens, it walks with him step for step and goes through the door one step after him. (`98-3-step-for-step.jpg`) Please don't touch that any more.
 - I've known the level since yesterday, so "understood" here means: what the screen says to somebody who doesn't know it, as far as I can still judge that.
+
+## 9-1 at 44968b4df, sideways, Easy, to the door (1:30 to 1:33 PM, 68 s). **YES.**
+- The tree, the jaguar in its shade, the volcano behind; at the end pool, jaguar, tree and door all in one picture. (`91-3-sideways.jpg`) The jaguar's face is whole here; it's cut off only upright.
+- **Two things, both only sideways:**
+  1. **From the top, the bellies downhill lie at the very bottom edge,** the next one half cut off, while the upper half of the picture is sky. That's the best stretch of the level, and I'm steering toward somebody I hardly see. Move the picture down there.
+  2. **At the second wall, half the picture is black rock,** and I don't see how high it is or that a jaguar lies on top.
+- Small: "Touch the door!" hangs beside the door, not over it.
+- Not put back once; no page errors.
