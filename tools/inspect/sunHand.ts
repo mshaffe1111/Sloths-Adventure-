@@ -13,7 +13,7 @@ export type Style = 'on' | 'up' | 'read' | 'new' | 'stay';
 interface Spot { x: number; y: number; half: number; leaf: number; tree: number; vine?: true }
 export class SunHand {
   private past: LeafIs[][] = [];
-  private held = 0; private seed: number; private off = 0; private wait = 0; private to: Spot | null = null; private way: 'on' | 'up' = 'on'; private asked = -1; private flung = false; private late = 0; private wasOn = false; private fell = false; private last: 'on' | 'up' = 'on'; private falls = 0; private upto = 0; private hang = 0; private slip = 0; private dark = 0; private on = -1; private still0 = 0;
+  private held = 0; private seed: number; private off = 0; private wait = 0; private to: Spot | null = null; private way: 'on' | 'up' = 'on'; private asked = -1; private flung = false; private late = 0; private wasOn = false; private fell = false; private last: 'on' | 'up' = 'on'; private falls = 0; private upto = 0; private hang = 0; private slip = 0; private dark = 0; private on = -1; private still0 = 0; private atTree = -1;
   /** steps it did nothing, the longest of them; what it chose at each tree */
   /** on the way out: so often it does not wait for the lights (0 to 1) */ hasty = 0;
   still = 0; most = 0; readonly chose: string[] = [];
@@ -56,7 +56,7 @@ export class SunHand {
     const S = this.P.sun, L = S.row.leaves;
     this.past.push(S.leaves.map((l) => l.is)); while (this.past.length > this.react + 1) this.past.shift();
     const seen = this.past[0], falls = this.P.log.filter((q) => q.what === 'falls').length;
-    if (falls > this.falls) { this.falls = falls; this.fell = true; this.wasOn = false; this.flung = false; }
+    if (falls > this.falls) { this.falls = falls; this.to = null; /* (a slip of the thumb is drawn anew at every try) */ this.fell = true; this.wasOn = false; this.flung = false; }
     if (p.grounded && !p.climbing) {
       this.held = 0;
       const i = L.findIndex((l, n) => Math.abs(l.x - p.x) < this.leaf(n).half + 20 && Math.abs(l.y - p.y) < 6), t = S.row.trees.findIndex((q, n) => p.x > (n ? q.x - 100 : -1e9) && p.x < q.x + (q.w ?? 150) / 2 + 20 && Math.abs(q.y - p.y) < 6);
@@ -79,6 +79,7 @@ export class SunHand {
         this.to = n; this.off = 0; this.held = 1; return { press: true, jump: true };
       }
       if (i >= 0) { this.way = L[i].way ?? this.way; this.flung = false; }
+      if (here.tree >= 0 && here.tree !== this.atTree) { this.atTree = here.tree; this.wasOn = false; } // (another tree, however he came to it: he looks anew)
       if (here.tree >= 0 && !this.wasOn) { // which way? he looks, and that takes him a moment
         this.wasOn = true;
         const f = L.map((l, n) => ({ l, n })).filter(({ l }) => l.way === 'on' && l.of === here.tree), quick = f.every(({ n }, z) => S.left(n) + (S.stands === Infinity ? 0.4 : S.stands) > 0.75 * (z + 1) + this.react / 30 - 0.35);
