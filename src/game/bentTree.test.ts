@@ -229,20 +229,51 @@ test('the third miss on a tree brings two long breaths in a row, from the start 
   let top = 0; const outs: number[] = []; for (let t = 0; t <= ROUGH_ROUND + 0.01; t += 0.01) { const b = kindAt(t); if (b > 0) top = Math.max(top, b); else if (top) { outs.push(Math.round(top * 100) / 100); top = 0; } }
   assert.deepEqual(outs, [1, 1]); assert.ok(kindAt(ROUGH_ROUND - 0.05) === 0 && kindAt(0) === 0 && kindAt(ROUGH_ROUND - 0.8) < 0);
 });
-test('the whole level, eighteen trees: every ledge can be had with the bend its tree asks for, at its moment, on both settings; no heart is lost', () => {
+/** on foot to the right till a tree has him: a hop where he is stopped, two where one does not do. How long (s), and the longest he got nowhere */
+const onFoot = (t: Toy, to: BentTreeRow, most = 25) => {
+  let n = 0, stuck = 0, x = t.e.player.x, hop = -99; const from = time(t);
+  while (t.P.at !== to || t.P.state === 'off') {
+    assert.ok(n++ < most * 30, `on foot: ${Math.round(t.e.player.x)},${Math.round(t.e.player.y)}, to ${to.x}, ${t.P.state}`);
+    stuck = Math.abs(t.e.player.x - x) < 1 ? stuck + 1 : 0; x = t.e.player.x;
+    if (stuck > 2 && t.e.player.grounded && n - hop > 20) hop = n;
+    const u = n - hop; t.sim.frame({ right: true, press: u === 0 || u === 9, jump: u < 9 || (u > 9 && u < 20) });
+  }
+  return time(t) - from;
+};
+test('the whole level, twenty-four trees and three walks: every ledge can be had with the bend its tree asks for, at its moment, on both settings; the walks on foot; no heart is lost', () => {
   for (const setting of ['normal', 'easy'] as const) {
-    const t = toy('whole', setting), hp = t.e.player.hp, rows = t.P.rows; t.walk(1);
+    const t = toy('whole', setting), hp = t.e.player.hp, rows = t.P.rows; assert.equal(rows.length, 24);
     for (let i = 0; i < rows.length; i++) {
-      t.until(() => t.P.state === 'on' && t.P.at === rows[i], 330, `on tree ${i + 1}`);
-      const r = rows[i], want = t.P.asks!, was = t.P.shots.length, wind = () => (t.P as unknown as { wind: number }).wind, px = r.mouth ? 120 : r.old || (r.breath && !r.still && want.k > 1) ? BENT.pull : BENT.dead + Math.min(1, want.k) * (BENT.pull - BENT.dead);
+      if (t.P.state === 'off') onFoot(t, rows[i]);
+      t.until(() => t.P.at === rows[i] && (t.P.state === 'on' || t.P.state === 'pinned'), 330, `on tree ${i + 1}`);
+      const r = rows[i], was = t.P.shots.length;
+      if (r.pinned) { t.until(() => t.P.shots.length > was, 220, 'up it goes'); assert.ok(!t.P.shots[was].fell && t.P.shots[was].y < -200, 'the pinned tree'); continue; }
+      const want = t.P.asks!, wind = () => (t.P as unknown as { wind: number }).wind, px = r.mouth ? 50 : r.old || (r.breath && !r.still && want.k > 1) ? BENT.pull : BENT.dead + Math.min(1, want.k) * (BENT.pull - BENT.dead);
       if (r.old) t.until(() => wind() <= 0, 200, 'before the wind');
       t.P.thumb.down(1, 300, 300, 0); t.P.thumb.move(1, 300 + want.side * px, 300); t.sim.frame();
-      t.until(() => (r.mouth ? wind() < -0.4 : !r.breath || !!r.still || (want.k > 1 ? t.P.bend.k >= want.k - 0.05 : Math.abs(t.P.bend.k - want.k) < 0.08)), 300, `the moment on tree ${i + 1}`);
+      t.until(() => (r.mouth ? wind() < -0.4 : !r.breath || !!r.still || (want.k > 1 ? t.P.bend.k >= want.k - 0.05 && t.P.bend.side === want.side : Math.abs(t.P.bend.k - want.k) < 0.08)), 300, `the moment on tree ${i + 1}`);
       t.P.thumb.up(1, 900); t.until(() => t.P.shots.length > was, 220, 'down');
       const s = t.P.shots[was]; assert.ok(!s.fell && (s.caught || s.y < -200), `${setting}, tree ${i + 1}: bend ${s.k.toFixed(2)}, asked ${want.k.toFixed(2)}: ${s.x},${s.y}`);
+      for (let k = 0; k < 3; k++) t.sim.frame();
     }
-    t.until(() => t.P.ends(), 120, 'done'); assert.equal(t.e.player.hp, hp);
+    t.until(() => t.P.ends(), 160, 'done'); assert.equal(t.e.player.hp, hp);
   }
+});
+test('the high ledge at the foot: from the ground no jump gets him up; from the sleeper\'s back he does', () => {
+  const t = toy('whole', 'easy'), p = t.e.player as unknown as { x: number; y: number; vx: number; vy: number; grounded: boolean }, floor = t.P.rows[0].floor, x = t.P.rows[0].x;
+  for (const [y, up] of [[floor, false], [floor - 118, true]] as const) { let got = false;
+    for (const second of [7, 9, 12]) { Object.assign(p, { x: x - 500, y, vx: 0, vy: 0, grounded: true }); t.sim.frame(); for (let i = 0; i < 50; i++) { t.sim.frame({ right: true, press: i === 0 || i === second, jump: i !== second - 1 }); if (p.grounded && Math.abs(p.y - floor + 290) < 6) got = true; } }
+    assert.equal(got, up, up ? 'off its back' : 'from the ground'); }
+});
+test('off the edge of a walk he loses nothing: back on the tree under it, or, over nothing at all, set down where he stood', () => {
+  const t = toy('whole'), p = t.e.player as unknown as { x: number; y: number; vx: number; vy: number; grounded: boolean; hp: number }, R = t.P.rows, W = R[10].land!, hp = p.hp;
+  Object.assign(p, { x: W.x, y: W.floor, vx: 0, vy: 0, grounded: true }); for (let i = 0; i < 5; i++) t.sim.frame();
+  for (let i = 0; i < 160 && t.P.state === 'off'; i++) t.sim.frame({ left: true });
+  assert.ok(t.P.at === R[10] && p.hp === hp, 'on the tree under it');
+  const u = toy('whole'), q = u.e.player as unknown as typeof p, X = R[11].ledge!.x1 - 12, Y = R[11].floor;
+  Object.assign(q, { x: X, y: Y, vx: 0, vy: 0, grounded: true }); for (let i = 0; i < 5; i++) u.sim.frame();
+  let low = q.y; for (let i = 0; i < 130; i++) { u.sim.frame({ right: i < 40 }); low = Math.max(low, q.y); }
+  assert.ok(low > Y + 150 && Math.abs(q.y - Y) < 4 && q.hp === hp, `${low - Y} under it, now at ${q.x - X},${q.y - Y}`);
 });
 test('the pull fits a thumb: the whole bend is 75 px, and a thumb that came down near the edge has it in what there is, whichever way it pulls', () => {
   const T = new PullThumb(); T.glass = { w: 390, h: 844 };

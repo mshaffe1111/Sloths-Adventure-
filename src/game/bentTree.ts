@@ -26,6 +26,12 @@ export interface BentTreeRow {
   ledge?: { x0: number; x1: number };
   /** AN OLD TREE, thick and stiff: it gives to a thumb less, and the breath alone does not move it. Only who HOLDS it bent as the breath begins has the breath with him: it takes hold then */
   old?: true;
+  /** a throw from here goes to a piece of ground he WALKS on, not to a tree: its place (where to land); `guide`: the one of smoke goes ahead of him from there to the next tree, and sits down at its table */
+  land?: { x: number; floor: number; guide?: true };
+  /** A SLEEPER HOLDS IT DOWN: it lies bent over to the left as far as it goes. He comes to it, climbs on; the sleeper turns over and rolls off; and up it goes, with him */
+  pinned?: true;
+  /** hunters asleep on the way to it: the floors they are are the stage's own (x0..x1, `h` high on `floor`); looks only */
+  sleepers?: ReadonlyArray<{ x0: number; x1: number; floor: number; h: number }>;
   /** he has arrived: he sits here a moment, hops down onto his feet, and the level is done */
   rest?: true;
   /** he sees the whole day from here, far below (bentDayLook.ts): the picture opens on it once, as he comes, till he pulls */
@@ -33,7 +39,7 @@ export interface BentTreeRow {
   /** thrown onto here (world x), the level is done (a stage that ends by itself) */
   goal?: { x0: number; x1: number; floor: number };
   /** the mouth the breath goes through, close by (its middle): let go of this tree as it draws IN and it takes him, and the level is done; while it blows, or holds still, it spits him back */
-  mouth?: { x: number; y: number; /** ... and it is not the end: it coughs him up through a smaller hole here, and out, onto the next tree of the row */ cough?: { x: number; y: number } };
+  mouth?: { x: number; y: number; /** ... and it is not the end: it coughs him up through a smaller hole here, and out, onto the next tree of the row */ cough?: { x: number; y: number }; /** ... or it is the end, and there is a light in there */ light?: true };
 }
 export const BENT = {
   /** its height, tip to foot */ tall: 170,
@@ -85,6 +91,8 @@ export function rowAt(t: number): number {
   u -= ROW.less + ROW.hold;
   return u > 0 && u < ROW.in ? -hump(u / ROW.in) : 0;
 }
+/** THE PINNED TREE: how far it is bent under the sleeper; he is on it, it stirs, it rolls off (s) */
+export const PINNED = { k: 1.33, near: 74, stirs: 0.45, rolls: 0.9 } as const;
 /** THE COUGH (s): dark in there; the tickle, a lump that jumps up inside the rock, `hcks` times; the great breath in; and out, over the whole day */
 export const COUGH = { dark: 1.5, tickle: 1.5, hcks: 3, draw: 0.8, flies: 2.8, high: 330 } as const;
 

@@ -8,7 +8,7 @@ const ease = (u: number) => { const k = Math.max(0, Math.min(1, u)); return k * 
 /** when (s from his coming): it is there; it looks round; it gets up; the cup */
 export const TEA = { comes: 0.5, looks: 0.9, rises: 1.5, stands: 2.3, cup: 2.6, done: 3.3, blown: 1.3 } as const;
 /** `x`, `y`: the floor under the table's middle; `t`: since he came; `gone`: since the breath came back (minus: not yet) */
-export function drawSmokeTable(c: C, x: number, y: number, t: number, gone: number): void {
+export function drawSmokeTable(c: C, x: number, y: number, t: number, gone: number, /** the one of smoke is on its way here still: its chair is empty */ empty = false): void {
   const g = gone < 0 ? 0 : gone / TEA.blown;
   if (g >= 1) return;
   c.save(); c.translate(x, y); c.lineCap = 'round'; c.lineJoin = 'round';
@@ -23,7 +23,7 @@ export function drawSmokeTable(c: C, x: number, y: number, t: number, gone: numb
   // (his cup, pushed over to the small chair's side)
   part(5, () => cup(-12 - 28 * ease((t - TEA.cup) / 0.5), 74, 0.95, 2));
   // the one of smoke: on the chair, looking at the table; it turns its head to him (up and to the left), gets up, stands behind the table and holds an arm out to the chair
-  part(3, () => {
+  if (!empty) part(3, () => {
     const look = ease((t - TEA.looks) / 0.3), up = ease((t - TEA.rises) / (TEA.stands - TEA.rises)), at = -104 + 116 * up, foot = -40 - 2 * up - 30 * Math.sin(Math.PI * up), point = ease((t - TEA.cup) / 0.4);
     c.beginPath(); c.ellipse(at, foot - 34, 19, 27, 0, 0, 7); c.fill();
     // (legs: hanging off the chair, then under it)
@@ -34,5 +34,15 @@ export function drawSmokeTable(c: C, x: number, y: number, t: number, gone: numb
     // (two eyes, the only time it has any: shut a moment as it sees who is there)
     c.globalAlpha *= look; c.fillStyle = '#8a8a95'; const shut = t > TEA.looks + 0.45 && t < TEA.looks + 0.6 ? 0.15 : 1; for (const d of [-1, 1]) { c.beginPath(); c.ellipse(at - 6 + d * 6, foot - 75, 2.6, 3.4 * shut, 0, 0, 7); c.fill(); }
   });
+  c.restore();
+}
+/** the one of smoke on foot, a little ahead of him: `x`, `y` its feet, `run` 0..1, `up` in the air. It looks the way it goes: it has not seen him */
+export function drawSmokeWalker(c: C, x: number, y: number, t: number, run: number, up: boolean, a: number): void {
+  c.save(); c.translate(x, y - (up ? 0 : Math.abs(Math.sin(t * 11)) * 6 * run)); c.globalAlpha = 0.8 * a; c.fillStyle = c.strokeStyle = '#ffffff'; c.lineCap = 'round';
+  const s = Math.sin(t * 11) * run;
+  c.beginPath(); c.ellipse(0, -44, 18, 26, 0.12 * run, 0, 7); c.fill(); c.beginPath(); c.arc(7, -80, 18, 0, 7); c.fill();
+  c.lineWidth = 9; for (const d of [-1, 1]) { c.beginPath(); c.moveTo(d * 7, -22); c.lineTo(d * 7 + s * d * 13 + (up ? d * 8 : 0), up ? -8 : -2); c.stroke(); }
+  // (arms too long: they trail behind it)
+  for (const d of [-1, 1]) { c.beginPath(); c.moveTo(-4, -58); c.quadraticCurveTo(-28 - 16 * run, -46 + d * 9, -34 - 40 * run, -16 + d * 12 + s * 8 * d - (up ? 34 : 0)); c.stroke(); }
   c.restore();
 }
