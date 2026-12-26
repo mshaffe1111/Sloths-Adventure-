@@ -5,20 +5,21 @@ The lead's branch: `claude/practical-hopper-ddpvwh` (the only one this session m
 Everything before, with every hash and ruling: `reference/archive/status/2026-12-25-0517pm.md`, and the pages it names.
 
 ## TODAY (Sat 12-26). Matt, 1:04 PM: "So let's start for today, and let's get some major progress and some releases. I'm in the mood to merge."
-State at 2:50 PM. All of today's earlier rulings, word for word: `reference/archive/status/2026-12-26-0250pm.md`.
-**0.10.27 (8-7, 8-8, small cures, Dot's help after falls): FULL RUN ON.** Head 4f48819113c5dd87c27eb3c493d8579a6a3bce54 on `t-eng-w6a`, run 51998918387 since 2:43 PM, 35 to 50 minutes. The lead played its tree ba4613f1a: 8-7 home and 8-8 all in bed, both ways up (CHECKED). REL-52 yes (help seen 8 of 8), SCOUT-W6 yes. PR text: a2b1df25c9a8c87d84fa6c6468eb1455132fc841:reference/qa-reports/REL-52/next/PR-0.10.27.md. Green plus REL-52's last hash: the lead opens the PR from `t-eng-w6a`, he merges; then website, APK in chat, test link, 8-7 (toy w87p, 21b80a0e4bd22bf3c3ae6c63732b832c022a7a5e) and 8-8 pages.
-**0.10.28, tonight** (joiner ENG-W6MUD, REL-52 second; the slow gen2 files run only in GitHub's full run on the joined head):
+State at 3:15 PM. Older pages with every ruling: `reference/archive/status/2026-12-26-0250pm.md`, `-0315pm.md`.
+**0.10.27 (8-7, 8-8, small cures, Dot's help): RUN 51998918387 at 30 of 37 green, 7 running, no red (3:13 PM).** Head 4f48819113c5dd87c27eb3c493d8579a6a3bce54 on `t-eng-w6a`. Yes from REL-52, SCOUT-W6, ENG-W6LIGHTS; the lead played ba4613f1a whole (CHECKED). PR text: ee9157ea366dfccc002d05b98713ef09c80af9ae on `release-0.10.20`, reference/qa-reports/REL-52/next/PR-0.10.27.md, only the run's result missing. Pictures ace7dc148cc4a8d622c67c9ef9af3df97edcf3e9. Green: open the PR (not a draft), Matt merges, then website, APK in chat (sloths-adventure-0.10.27.apk), test link, pages 8-7 and 8-8 new.
+**0.10.28, tonight: 8-1, 8-2, 8-3, 8-4, 8-6 and what is on the tree; NOTHING ELSE. Door shuts 5:00 PM.** Joiner ENG-W6MUD, tree d5693066dd290e2b103bcaf39cd15083d32f97b1, whole list first result 3:40 PM. Then ENG-W6A: version, What's New, full run.
 | Level | Hash | State |
 |---|---|---|
-| 8-4 | 053b221b36dddffaec5c46c810220cf8396c2f9c | READ-2 yes, Normal and Easy; clipcheck and drawcheck pass; suite 3:10 to 3:30 PM; speed walk running (DIRECT-64) |
-| 8-6 | hash about 5 PM (ENG-SWIM) | READ-2 yes once the held thumb's cure is in |
-| 8-3 | 1f97fe0a8e8ffe495eacf065bf140f2bcd03f96f | two cures for the wide throws in; tests running, word 4:45 PM; SCOUT-W7, ENG-BOTS2 play it |
-| 8-2 | 56ea09fc7d3798fb9374894c22084dbd8e75a538, a newer one with the map word | both thumb cures hold (ENG-BOTS2); READ-2 playing; 672 files by 4:30 PM |
-| 8-1 | 98f443055569d7b2da6c3dd3788a596c2ac4bcf3 | Dot's advice now costs less than leaving it (1.9 against 2.2 tries); SCOUT-W6's play, gates running |
-Also in it: 9-8's lift.ts cure, shared second flick 9c3c3ad335f54e79a439d21fe5f5de4222d950a6, 8-7's night sky, 8-8 "Hop under them!", gold shrine line, test link room 5f24003b0803ec2ac91fb855c563987d1ba2ea40, end card at 740x360 (Dot on the first star).
-**8-10** 9b9836c4725321ec8941da5eac8b983066c8ea7d (main merged in): the lead plays it now; READ-1 and DIRECT-54 read. **8-5** 6ff3e04eb7a25949331d61b55a97fb39aa405b38, 1:43 to 1:51; next lamp, flower, lamp. **8-9**: a straight line over the pits remains.
-**WORLD 9:** 9-1 9ba2df9be0d85aad7ae28f7ebe92edb36ca4afc4 painted, READ-1 yes, first the stick that is lost in a flick; 9-2 977a1e1759eacba3d24ed61fdec15653932f9faf whole in gray, DIRECT-59 reads, child 5:40 upright is too long; 9-3 second half; 9-4 word 4 PM; 9-6 word 4 PM; 9-8 painted bcf92a10e982150b1de52489e188fb345d695a2e, yes; 9-5, 9-7, 9-9 in work.
-**NEW 2:50 PM:** W8-PITCH-2 pitches 1-10 and 2-10 anew (`bosses-1-2.md`, 4:15 PM); W8-PITCH-1 lists three old games for each of World 10's nine levels for him to pick (`w10-games.md`, 3:50 PM).
+| 8-4 | f14d13ef72b89a9626de21ee07968e46a5e0f52b, ON THE TREE | READ-2 yes; speed 0.61 and 0.55 of 4-3; drawcheck, clipcheck pass; suite 3:45 to 4:00 |
+| 8-6 | 16765bd12137728cfdcd2d7500b201f10b6444b0 | READ-2 yes; ENG-SWIM merges the tree into it (six files clash), hash 3:35 |
+| 8-3 | 1f97fe0a8e8ffe495eacf065bf140f2bcd03f96f | ENG-BOTS2 yes (no fall on the page); SCOUT-W7 yes on 834ed35a0, checks this one; one early flick in twenty at monkey 36; word 4:45 |
+| 8-2 | 5fd08ed06ba072921b88b8154278866a9261a0c9, last one 3:35 | READ-2 yes with two mends; the lead played it home, 136 and 142 s, no fall (CHECKED); its checks 5:15 |
+| 8-1 | 98f443055 on the tree, last one about 4:15 (ENG-W5T: the last patch of sun, tree 20's leaf) | SCOUT-W6, ENG-BOTS2 look at the places |
+Also in: landing cure (5-1, 5-2, 5-3, 7-1, 7-2, 7-5: he no longer sinks into thin floors), help lines pass on Normal by a mark and may come twice (4-1, 4-5, 4-8, 5-7 speak now), second flick, end card, INLINE_KB 124. Still to come: 8-8 "Hop under them!" (4 PM), test link room 5f24003b0803ec2ac91fb855c563987d1ba2ea40.
+**0.10.29 finishes World 8: 8-5, 8-9, 8-10** and the four Thornbark and Drake lines. 8-5: LEVEL_85 whole, one slow wave more, to 2:00 to 2:05 (d85fcba2a). 8-9: straight line over the pits. 8-10 (9b9836c47 on his page): READ-1 yes, DIRECT-54 cold good; first the shut eyes that point to the wrong side, round three only by moving, why the near flower fails, one box one page, nine pages as a book at the end; lids done by DIRECT-62.
+**WORLD 9:** 9-1 cures, then page (ART-W6's breathing sleepers cbbc6e3f4 yes; a late thumb sideways?). 9-2 977a1e175, DIRECT-59 cold 3:45. 9-3 second half: it shares its hat; it follows because he went first: YES. 9-4 959360f3a painted, ON HIS PAGE (CHECKED, 122 s both ways). 9-5 295b1e5b0 whole, READ-2 cold. 9-6 40047fa8f whole, SCOUT-W7 cold. 9-7 88b738d75 whole, 28 trees, DIRECT-54 cold. 9-8 21555be6f painted whole, ON HIS PAGE (CHECKED, 142 and 148 s), READ-1 cold. 9-9 two pieces more, then whole.
+**THE GUARDIANS (W8-PITCH-2's papers on `t-w8-pitch-2`, 34efaa8ebf98951da335b273ae4da8c4e8a32c15; the lead's yes to all first picks):** 1-10 The Knot (Qix), ENG-W6LIGHTS in gray 4:45; 2-10 The Ferry (Circus Atari), DIRECT-64 in gray 4:45; 3-10 He's a cat (Rayman), ends at the third mushroom; 4-10 Who's higher? (Balloon Fight); 5-10 Don't let it fall (Tapper); 6-10 the lunch with a new hand (Fishing Derby), last, Matt's yes or no to the lunch is still open; 9-10 Your turn (Pong); S-1 One bite at a time (Yars' Revenge), W8-PITCH-2 builds round one, 5:15. The Drake is "he"; Thornbark is a great old sloth grown over with roots. Shared base: ENG-W6HERD, 4:30, Easy takes no heart.
+**WORLD 10:** W8-PITCH-1 lists 27 old games, 3:50; Matt picks by buttons when he likes.
 
 ## MATT'S WORDS THAT STEER
 - 12-25, 5:21 PM: "Going to have an early day. Lets stop at 615p". Every lane pushed its work, wrote a turnover note and stopped. No lane look is set. Start again on his word.
@@ -45,10 +46,11 @@ Not seen by anyone yet: the APK or the live site on a real phone. Test link: slu
 | 8-7 | painted f9948cb0241ae7bb1f45c1c195106d8434073b1d (folder w87z), 1:36 PM; played home by touch both ways up (CHECKED) | 510441b0-99a7-431a-accd-4f0ee854a6c5, 1798310165-059f |
 | 8-8 | painted ec73ff8bc | b1e0f31e-fa57-49fb-829c-d196d6f64542, 1798231829-3c31 |
 | 8-9 | painted 54abd2465 | 6fe66560-6729-4a62-afcb-30f5a54488fe, 1798237534-5525 |
-| 8-10 | painted 780c71617 | c3eba8a1-0425-4b57-8134-eba33e359a82, 1798236532-ae48 |
+| 8-10 | painted 9b9836c4725321ec8941da5eac8b983066c8ea7d (folder w810w2), 2:50 PM; three rounds played both ways up (CHECKED) | c3eba8a1-0425-4b57-8134-eba33e359a82, 1798314588-e83b |
+| 9-4 | painted 959360f3a5d7a76422a3948b3af3a71d81a7f207 (toy w94p, folder w94a), NEW 3:09 PM | eeceab58-161f-416d-98fd-941b20629eff, 1798315733-3e7b |
 | 9-5 | painted trial 7bcfe09aad5692e6b848ada58938e1edc31965d4 (folder w95e), NEW 5:56 PM | 46ea710d-29e6-4246-8126-14e31c41f5c4, 1798239361-9da8 |
 | 9-7 | gray, shorter pull, the cough as its end 4a2e080724e9512629c4a42041aa7683df252058 (folder w97e), 6:03 PM. He has not been told about the breath, on purpose | 6b98e723-7403-4f7a-92a7-9ffb95b83a75, 1798239810-0d43 |
-| 9-8 | short gray sketch a1dca0b6df3af46d9e88dc0d440940a15be2c265 (folder w98a), 1:32 PM | ae9134ed-a7b5-4c15-891c-a17b1519cb41, 1798309929-8315 |
+| 9-8 | painted whole 21555be6f9f5df78d746825f2c3d9779e0f851e3 (toy w98p, folder w98b), 3:13 PM | ae9134ed-a7b5-4c15-891c-a17b1519cb41, 1798316002-8983 |
 
 ## THE BOSSES (Matt, 12-25, 6:18 PM: "What about the bosses? We didn't do level 1, 2.")
 Only 7-10 is made new. STILL OLD punch fights from October, live and winnable: 1-10 Venom Fang, 2-10 Crocus Rex, 3-10 Shadow Prowler, 4-10 Sky Sovereign, 5-10 Tarantula Queen, 6-10 Marsh Reaver (lunch idea in `reference/design/v2/w6-boss-page`), 9-10 Magma Drake, 10-10 General Iron-Claw; the secret one, S-1 Thornbark, is old too. 8-10 the Monarch is painted on his page. His older word: the bosses "later, all together". Left in all: 27 levels of Worlds 8 to 10 and nine bosses, 36, or 37 with Thornbark. Asked him 6:20 PM: bosses after World 8, or after World 10.
