@@ -74,13 +74,13 @@ const LESSON: Fork = { is: 'low can be shut: over ground, where it costs nothing
 // (a leaf beside its bough's end is no more than 14 px over it: he walks on to it. Higher, he walked in under it and fell: the level check's slot, 12-25)
 export const FORKS: readonly Fork[] = [
   LESSON, SHUTS, BOTH,
-  { is: 'low is quick and has the light; the high way has a leap as wide as he can go, over nothing', light: 0.8, skip: 1, high: 1, on: [[185, 0], [345, 10], [505, 0]], up: [[110, 150], [415, 230]], easy: [[262, 200]], next: [690, 0] },
-  { is: 'the next tree is high, and the low way nearly gone', light: -0.1, comes: true, skip: 2, high: 1, on: [[185, 0], [345, 20], [490, 50]], up: [[110, 92, 150, 0.5], [320, 232]], next: [640, 210] },
-  { is: 'a great trunk before the sun: hold on to the vine till the light comes', light: 2.9, high: 1, run: 560, air: [462, 290], trunk: { ahead: 420, wide: 260 }, vine: [370, 520, -30], on: [[185, 0], [565, 0, 160]], up: [[110, 150], [575, 290, 160]], next: [730, 0] },
+  { is: 'low is quick and has the light; the high way has a leap as wide as he can go, over nothing', light: 0.8, slow: 0.6, skip: 1, high: 1, on: [[185, 0], [345, 10], [505, 0]], up: [[110, 150], [415, 230]], easy: [[262, 200]], next: [690, 0] },
+  { is: 'the next tree is high, and the low way nearly gone', light: -0.1, slow: 0.6, comes: true, skip: 2, high: 1, on: [[185, 0], [345, 20], [490, 50]], up: [[110, 92, 150, 0.5], [320, 232]], next: [640, 210] },
+  { is: 'a great trunk before the sun: hold on to the vine till the light comes', light: 2.9, slow: 0.6, high: 1, run: 560, air: [462, 290], trunk: { ahead: 420, wide: 260 }, vine: [370, 520, -30], on: [[185, 0], [565, 0, 160]], up: [[110, 150], [575, 290, 160]], next: [730, 0] },
   { is: 'down: low is a drop, and quick', light: 0.6, slow: 0.9, skip: 1, high: 1, on: [[200, -110], [380, -140]], up: [[130, 130], [430, 200]], easy: [[280, 170]], next: [600, 0] },
-  { is: 'the trunk once more, the hill close behind it', light: 2.1, high: 1, run: 420, trunk: { ahead: 240, wide: 220 }, vine: [370, 520, -30], on: [[185, 0], [565, 0, 160]], up: [[110, 150], [580, 300, 160]], next: [750, 130] },
+  { is: 'the trunk once more, the hill close behind it', light: 2.1, slow: 0.6, high: 1, run: 420, trunk: { ahead: 240, wide: 220 }, vine: [370, 520, -30], on: [[185, 0], [565, 0, 160]], up: [[110, 150], [580, 300, 160]], next: [750, 130] },
   { is: 'a crown over the way: the treetops lie dark already, low is gold: on', light: 0.9, slow: 0.6, skip: 1, trunk: { ahead: 430, wide: 800, stays: true }, on: [[185, 0], [345, 10]], up: [[120, 180], [330, 290]], next: [530, 0] },
-  { is: 'the low way is a trap: up', light: -0.35, skip: 2, high: 1, breath: 0.6, comes: true, on: [[185, 0], [345, 0], [490, 10]], up: [[120, 90, 150, 0.8], [325, 225, 150]], next: [640, 120] },
+  { is: 'the low way is a trap: up', light: -0.35, slow: 0.6, skip: 2, high: 1, breath: 0.6, comes: true, on: [[185, 0], [345, 0], [490, 10]], up: [[120, 90, 150, 0.8], [325, 225, 150]], next: [640, 120] },
   // (every step a child must make: the next leaf's near edge is within 50 px or so of straight up, for a thumb that leans late: READ-1 measured 28 to 56 px after 0.3 s. Only the leap he may choose is wide)
   // the sun is nearly gone: its last light lies flat and rises. No petals, no way but up; and where he can't leap so high, the shadow lifts him
   { is: 'the climb', light: 1.1, lean: 6, v: 850, on: [], up: [[60, 92, 150], [150, 225, 150], [50, 362, 150], [150, 505, 150]], next: [80, 645] },
