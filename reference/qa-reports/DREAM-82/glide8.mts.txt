@@ -1,0 +1,8 @@
+const R='/tmp/claude-0/s/017655336675/scratchpad/wt-w8/src/game/';
+await import(R+'headlessDom.ts'); const { chairToy } = await import(R+'direct/chairsToy.ts'); const { DREAM_TOY, dreamLayout } = await import(R+'direct/dreamHarness.ts');
+/** how far does the leaf carry him, awake: from the ledge's end, two hops and hold (or one, and hold), and where he is at each depth */
+for (const set of ['normal','easy'] as const) { const sim = chairToy(DREAM_TOY, (s:any)=>dreamLayout(s,'road'), set), h = (sim.e as any).pieces.find((q:any)=>q.kind==='dream'), host = (sim.e as any).pieceHost; const far: Record<string, number> = {};
+ for (const q of sim.platforms) if (q.x > 3950) q.broken = true;
+ for (let run = 0; run < 14; run += 2) for (let second = 4; second < 40; second += 2) for (const lift of [0, 3, 8]) { h.hangs = null; h.free = 99; h.doors = 3; h.stale = 0; h.set(host, 'awake'); for (const q of sim.platforms) if (q.x > 3950) q.broken = true; h.row.mist = 1e5; sim.stand(3780, 1560); for (let i = 0; i < 12 - run/2 && sim.p.x < 3905; i++) { h.free = 99; sim.frame({ right: true }); }
+  const x0 = sim.p.x; for (let f = 0; f < 200; f++) { h.free = 99; sim.frame({ right: true, press: f === 0 || f === second || (lift > 0 && f === second + 14 + lift), jump: f < second - 1 || (f >= second && !(lift > 0 && f >= second + 14 && f < second + 14 + lift)) }); for (const d of [-260, -60, -30, 0, 30, 120, 210, 240, 300]) if (sim.p.y <= 1560 + d && sim.p.vy > 0) far[d] = Math.max(far[d] ?? 0, sim.p.x - 3920); if (sim.p.y > 2100) break; } void x0; }
+ console.log(set, JSON.stringify(far)); } process.exit(0);

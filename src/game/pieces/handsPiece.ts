@@ -3,6 +3,7 @@
  * the piece asks for both, reads them as hands, and gives them back as he stands on top, walks off, or is put back. It moves him, draws him with the arms he
  * has, shows each thumb's place on the glass, and keeps him in the picture over his thumbs either way he holds the phone. All of it from the stage's row.
  */
+import { FONT_UI } from '../fonts.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { sound } from '../audio.ts';
@@ -122,29 +123,23 @@ export class HandsPiece implements StagePiece {
     const count = w.count, k = tall ? 1 : 0.92;
     ([0, 1] as const).forEach((s) => {
       const q = this.thumbs.at[s], h = w.hands[s], down = q.id !== null, home = { x: g.w * (s ? 1 - at.x : at.x), y: g.h * at.y };
-      if (this.row.way === 'touch') { if (down) put(ctx, 'pad', s * 2 + 1, q.x, q.y, 0.8, 0.8); this.ghost(ctx, s, { x: (h.x - g.x) * g.zoom, y: (h.y - g.y) * g.zoom }, t); return; }
+      if (this.row.way === 'touch') { if (down) put(ctx, 'pad', s * 2 + 1, q.x, q.y, 0.8, 0.8); return; }
       const x = down ? q.x : Number.isNaN(q.x) ? home.x : q.x, y = down ? q.y : Number.isNaN(q.y) ? home.y : q.y;
       put(ctx, 'pad', s * 2 + (down ? 1 : 0), x, y, k * (down ? 1 + 0.14 * Math.max(0, 1 - h.took / 0.2) : 1 + 0.03 * Math.sin(t * 5)), down ? 0.95 : 0.9);
       // (the count: a ring shuts on it)
       if (!Number.isNaN(count)) put(ctx, 'close', 0, x, y, (1.5 - 0.86 * count) * k, down ? 0.9 : 0.6 + 0.4 * Math.sin(t * 24));
       else if (w.rolls) put(ctx, 'close', 0, x + Math.sin(t * 80 + s) * 4, y, 0.64 * k, 0.95);
-      this.ghost(ctx, s, { x, y }, t);
     });
+    this.tells(ctx);
   }
-  /** how, without a word: a pale thumb comes down on the left one's place, then the right one's; then lifts, goes up, comes down */
-  private ghost(ctx: CanvasRenderingContext2D, s: Side, at: { x: number; y: number }, t: number) {
-    const w = this.wall, h = w.hands[s], o = w.hands[1 - s];
+  /** how, in a toy's few words (a drawn thumb showed it once: nothing of that kind is ever drawn, Matt 10-26) */
+  private tells(ctx: CanvasRenderingContext2D) {
+    const w = this.wall, [l, r] = w.hands, first = this.moved[0] + this.moved[1] === 0;
     if (w.state === 'falls' || w.state === 'climbs' || !Number.isNaN(w.flash)) return;
-    const u = (t * 0.62) % 1, up = tallStep(u), les = w.lesson;
-    // (a hold just too far: the thumb that holds slides down, and he comes up)
-    if (les?.far && !this.pulls && s !== les.hand && w.since > 0.9) { put(ctx, 'thumb', 0, at.x, at.y + 58 + Math.min(1, Math.max(0, (u - 0.2) / 0.45)) * 62, 1, 0.9 * Math.min(1, u * 8, (1 - u) * 6)); return; }
-    // (nothing holds yet: one thumb down, then the other)
-    if (!h.down && (s === 0 || o.down || o.hold) && this.moved[0] + this.moved[1] === 0) { put(ctx, 'thumb', 0, at.x, at.y + 58 + (1 - Math.min(1, u * 3)) * 60, 1, u < 0.85 ? 0.9 : 0); return; }
-    // (both hold: the one whose turn it is lifts and goes up; once each)
-    if (h.hold && o.hold && this.moved[s] === 0 && (s === 1 ? this.moved[1 - s] === 0 : this.moved[1 - s] > 0) && w.since > 0.9) put(ctx, 'thumb', 0, at.x + (up.lift ? 6 * (s ? 1 : -1) : 0), at.y + 58 - up.y * 62, up.lift ? 1.14 : 1, 0.9 * up.a);
+    const text = w.lesson?.far && !this.pulls ? (w.since > 0.9 ? 'Too far! Slide the thumb that holds down.' : '') : first && !(l.down && r.down) && !(l.hold && r.hold) ? 'Put a thumb on each paw.' : l.hold && r.hold && w.since > 0.9 && (this.moved[0] === 0 || this.moved[1] === 0) ? `Lift your ${this.moved[0] === 0 ? 'left' : 'right'} thumb, and reach higher.` : '';
+    if (!text) return;
+    const g = this.glass; ctx.save(); ctx.font = `700 19px ${FONT_UI}`; ctx.textAlign = 'center'; ctx.fillStyle = '#fffbe8'; ctx.fillText(text, g.w / 2, g.h * (g.h > g.w ? 0.2 : 0.24)); ctx.restore();
   }
 }
-/** the pale thumb's way: down, lifted, up, down again, gone */
-const tallStep = (u: number) => ({ y: u < 0.25 ? 0 : u < 0.6 ? (u - 0.25) / 0.35 : 1, lift: u > 0.2 && u < 0.62, a: Math.min(1, u * 8, (1 - u) * 6) });
 
 export const HANDS_PIECE: PieceKind = { id: 'hands', start: (stage: GeneratedStage, host) => (stage.hands ? new HandsPiece(stage.hands, host) : null) };

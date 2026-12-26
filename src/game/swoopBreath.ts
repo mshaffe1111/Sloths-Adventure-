@@ -7,17 +7,23 @@
  */
 import { breathReady, paintBreath } from './swoopBreathArt.ts';
 import { mastReady, paintMast } from './swoopMast.ts';
-import { paintHead, sleepersReady } from './swoopSleepers.ts';
+import { paintHead, peekAt, sleepersReady } from './swoopSleepers.ts';
 import { hemReady, layRim } from './swoopTops.ts';
 import { SKETCH } from './swoopArt.ts';
 import { BREATH, type Crest, type Wood } from './swoop.ts';
 
 export { BREATH };
+/** woken, their eyes are open so long (s): as long as everybody's (pieces/swoopPiece.ts AWAKE) */
+const EYES = 2.2;
 
 /** the breath of one crown */
 export class Lungs {
   /** where in its breath it is: out first, then in (s) */
   t: number;
+  /** a hard fall on them: every eye is open, since when; a bump: the one nearest to `near` opens one, since when (game time, s; x) */
+  woke = NaN;
+  peeks = NaN;
+  near = 0;
   /** how far the leaves in it have risen, all told (breaths) */
   air = 0;
   private inside = false;
@@ -71,8 +77,8 @@ export function drawBreath(ctx: CanvasRenderingContext2D, q: Lungs, t: number, f
   ctx.fillStyle = flat ? '#26262b' : '#0b1119'; ctx.beginPath(); ctx.ellipse(mid, c.y + 5, w / 2 - (paint ? 34 : 12), paint ? 13 : 15, 0, 0, 7); ctx.fill();
   if (!flat && sleepersReady() && hemReady()) {
     // in paint: World 1's squirrels, a mother and her small ones by turns, and the rim in leaves
-    const m = Math.max(3, Math.floor((w - 60) / 36));
-    for (let i = 0; i < m; i++) { const x = mid + (i - (m - 1) / 2) * 35, kid = i % 2 === 1; ctx.save(); ctx.beginPath(); ctx.rect(x - 40, c.y - 70, 80, 86); ctx.clip(); paintHead(ctx, x, c.y + (kid ? 12 : 10) - 5 * br, kid, i < m / 2 ? 1 : -1, br); ctx.restore(); }
+    const m = Math.max(3, Math.floor((w - 60) / 36)), up = t - q.woke, awake = up >= 0 && up < EYES, one = Math.max(0, Math.min(m - 1, Math.round((q.near - mid) / 35 + (m - 1) / 2)));
+    for (let i = 0; i < m; i++) { const x = mid + (i - (m - 1) / 2) * 35, kid = i % 2 === 1, looks = awake ? 'awake' : i === one ? peekAt(t - q.peeks) : 0; ctx.save(); ctx.beginPath(); ctx.rect(x - 40, c.y - 70, 80, 86); ctx.clip(); paintHead(ctx, x, c.y + (kid ? 12 : 10) - 5 * br - (awake ? 7 * Math.min(1, up / 0.12) : 0), kid, i < m / 2 ? 1 : -1, br, looks); ctx.restore(); }
     // (and its leaves stand up a little, trembling, as the breath is about to come)
     layRim(ctx, mid - w / 2 + 6, mid + w / 2 - 6, (x) => c.y + 4 + 11 * (1 - ((x - mid) / (w / 2)) ** 2) - st * (9 + 2.5 * Math.sin(t * 21 + x * 0.2)), of); ctx.restore(); return;
   }
