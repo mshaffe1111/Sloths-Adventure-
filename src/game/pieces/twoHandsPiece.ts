@@ -33,6 +33,8 @@ export class TwoHandsPiece implements StagePiece {
   readonly layers: readonly PieceLayer[] = ['world', 'front'];
   readonly it: TwoHands;
   readonly tools: HoardTools;
+  /** he is in this hoard (HoardsPiece) */
+  on = true;
   private limp0 = false;
   /** since a sock hop, a bounce, a clang (s) */
   private hopT = 9; private clangT = 9;
@@ -70,7 +72,8 @@ export class TwoHandsPiece implements StagePiece {
     if (e.what === 'rope') { this.ropes[e.rope].off = false; this.fell[e.rope] = 0; sound.playPuzzle('drop'); return; }
     if (e.what === 'takes' || e.what === 'out') sound.playPuzzle('pick');
     else if (e.what === 'puts' || e.what === 'throws') { this.open = 0.35; sound.playPuzzle('throw'); }
-    else if (e.what === 'lands') sound.playPuzzle('drop');
+    else if (e.what === 'lands' || e.what === 'hangs') sound.playPuzzle('drop');
+    else if (e.what === 'goes') sound.playPuzzle('pop');
     else if (e.what === 'fits') { this.glow[this.it.things[e.thing].shape] = 1; sound.playPuzzle('snap'); }
     else if (e.what === 'lost') sound.playPuzzle('lost');
     else if (e.what === 'home' || e.what === 'calls') sound.playPuzzle('pop');
@@ -94,7 +97,7 @@ export class TwoHandsPiece implements StagePiece {
     this.work(dt, host);
     const p = host.player, B = this.row.sees;
     // (sideways the usual view is lower than two rooms are high; upright it holds them as it is)
-    if (B && host.view.w > host.view.h) host.frame({ ...B, still: 'both', wide: 1.16 });
+    if (B && this.on && host.view.w > host.view.h) host.frame({ ...B, still: 'both', wide: 1.16 });
     this.row.doors.forEach((d, k) => {
       const q = this.plats[k], open = this.it.open(k), under = Math.abs(p.x - d.x) < HANDS2.under && p.y > d.top && p.y < d.floor + 8;
       this.up[k] = open ? Math.min(1, this.up[k] + dt / HANDS2.moves) : under ? this.up[k] : Math.max(0, this.up[k] - dt / HANDS2.shuts);
@@ -124,6 +127,8 @@ export class TwoHandsPiece implements StagePiece {
     }
   }
   noLeaf() { return this.tools.noLeaf; }
+  /** (on his stick, his thumb left up, he goes by a rope and does not take it: with a thing in each hand one would fall. From the ground, up at a rope is up the rope, as ever) */
+  carries() { return this.tools.bounce > 0 || this.tools.aims; }
   stops() { return this.limp0; }
   /** (sat down on the hot floor, or trotting back: his thumb does nothing, no hop either) */
   holdsHim() { return this.tools.sits > 0 || this.tools.trots; }
@@ -193,7 +198,9 @@ export class TwoHandsPiece implements StagePiece {
     // the hole a coal comes out of glows till its lid is on; the coals
     for (const c of R.coals ?? []) if (it.filled(c.from) < 0) { const s = R.shapes[c.from]; this.shine(ctx, s.x, s.floor - 26, 42, 0.5 + 0.12 * Math.sin(it.t * 5)); }
     for (const c of this.tools.coals) { this.shine(ctx, c.x, c.y - HANDS2.coal, 34, 0.7); ctx.save(); ctx.translate(c.x, c.y - HANDS2.coal); ctx.rotate(c.turn); ctx.fillStyle = '#3a2a28'; ctx.beginPath(); ctx.arc(0, 0, HANDS2.coal, 0, 7); ctx.fill(); ctx.strokeStyle = '#ff8a3c'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-10, -4); ctx.lineTo(0, 3); ctx.lineTo(9, -5); ctx.moveTo(0, 3); ctx.lineTo(-2, 11); ctx.stroke(); ctx.restore(); }
-    for (const q of it.things) if (q.is === 'lies' || q.is === 'falls') this.at(ctx, q.kind, q.x, q.y, { turn: q.is === 'falls' ? q.vy * 0.004 : 0 });
+    // THE HOOKS by the way out: a board on the wall, two hooks; what he hangs up swings a little
+    if (R.hooks) { const [a, b] = R.hooks.at, y = R.hooks.floor - 92; ctx.fillStyle = C.iron; ctx.fillRect(a - 34, y - 9, b - a + 68, 18); ctx.fillStyle = C.stick; ctx.fillRect(a - 31, y - 6, b - a + 62, 12); for (const x of [a, b]) for (const [c, w] of [[C.iron, 8], [C.bar, 4]] as const) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x, y + 2); ctx.lineTo(x, y + 16); ctx.arc(x + 6, y + 16, 6, Math.PI, 0, true); ctx.stroke(); } }
+    for (const q of it.things) if (q.is === 'lies' || q.is === 'falls') this.at(ctx, q.kind, q.x, q.y - (q.hung ? 40 : 0), { turn: q.is === 'falls' ? q.vy * 0.004 : q.hung ? 0.07 * Math.sin(it.t * 2.2 + q.x) : 0 });
   }
   private shine(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, a: number) { ctx.globalAlpha = a; ctx.drawImage(pickGlow(glowCopies('#ff8a3c', 'orb', 128), r * 2 * glowScaleNow(ctx)), x - r, y - r, r * 2, r * 2); ctx.globalAlpha = 1; }
   /** one in each hand: before him the last he took, behind him the other; on a vine the one hangs from his free hand */
@@ -209,4 +216,27 @@ export class TwoHandsPiece implements StagePiece {
     });
   }
 }
-export const TWO_HANDS_PIECE: PieceKind = { id: 'twoHands', start: (stage, host) => (stage.hoard ? new TwoHandsPiece(stage.hoard.row, stage.hoard.doors, host.platforms, (stage.hoard.ropes ?? []).map((id) => stage.vines.find((v) => v.id === id)!)) : null) };
+/** SEVERAL HOARDS IN ONE LEVEL, one after the other (HoardRow.from): each its own things and its own hands. He is in the last one he has come to, and only that one hears his tap and holds the view */
+export class HoardsPiece implements StagePiece {
+  readonly kind = 'twoHands';
+  readonly layers: readonly PieceLayer[] = ['world', 'front'];
+  private n = 0;
+  constructor(readonly rooms: readonly TwoHandsPiece[]) {}
+  get now() { return this.rooms[this.n]; }
+  get it() { return this.now.it; } get tools() { return this.now.tools; } get row() { return this.now.row; } get up() { return this.now.up; }
+  get told() { return this.rooms.flatMap((q) => q.told); }
+  private find(host: PieceHost) { const n = this.rooms.findLastIndex((q) => (q.row.from ?? -Infinity) <= host.player.x); this.n = Math.max(0, n); }
+  step(dt: number, host: PieceHost) { this.find(host); this.rooms.forEach((q, k) => { q.on = k === this.n; q.step(dt, host); }); }
+  tap(host: PieceHost) { this.find(host); return this.now.tap(host); }
+  noLeaf() { return this.rooms.some((q) => q.noLeaf()); }
+  carries() { return this.now.carries(); }
+  stops() { return this.rooms.some((q) => q.stops()); }
+  holdsHim() { return this.rooms.some((q) => q.holdsHim()); }
+  respawn() { this.rooms.forEach((q) => q.respawn()); }
+  drawHero(ctx: CanvasRenderingContext2D, host: PieceHost) { return this.now.drawHero(ctx, host); }
+  draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) { for (const q of this.rooms) q.draw(ctx, layer, host); }
+}
+export const TWO_HANDS_PIECE: PieceKind = { id: 'twoHands', start: (stage, host) => {
+  const rooms = (stage.hoards ?? []).map((h) => new TwoHandsPiece(h.row, h.doors, host.platforms, (h.ropes ?? []).map((id) => stage.vines.find((v) => v.id === id)!)));
+  return rooms.length > 1 ? new HoardsPiece(rooms) : rooms[0] ?? null;
+} };

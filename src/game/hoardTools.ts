@@ -20,6 +20,8 @@ export class HoardTools {
   /** bounces on end (0: none), and whether he was in the air */
   bounce = 0;
   private flew = false;
+  /** in the air with the stick, his thumb left up: he means to come down on it */
+  aims = false;
   readonly coals: Coal[] = [];
   private readonly next: number[];
   /** a coal has him: so long still (s), and which way */
@@ -35,7 +37,7 @@ export class HoardTools {
   has(kind: 'lid' | 'stick' | 'sock') { return this.hands.held.some((i) => this.hands.things[i].kind === kind); }
   /** no leaf opens over him */
   get noLeaf() { return this.worn || this.has('stick') || this.side !== 0; /* (in the hot air it droops: or it would carry him over) */ }
-  reset() { this.side = 0; this.sits = 0; this.trots = false; this.worn = false; this.bounce = 0; this.back = 0; this.coals.length = 0; }
+  reset() { this.side = 0; this.sits = 0; this.trots = false; this.worn = false; this.bounce = 0; this.aims = false; this.back = 0; this.coals.length = 0; }
 
   step(dt: number, him: ToolHim, hot: boolean, out: ToolEvent[]): ToolStep {
     const H = HANDS2, does: ToolStep = {};
@@ -49,6 +51,7 @@ export class HoardTools {
     }
     this.floorIsHot(dt, him, does, out);
     // THE STICK
+    this.aims = !him.grounded && !him.climbing && him.flick && this.has('stick');
     if (him.grounded || him.climbing) {
       if (this.flew && him.grounded && him.flick && !this.worn && this.sits <= 0 && !this.trots && this.has('stick') && this.back <= 0) { does.vy = -H.bounces[Math.min(this.bounce, H.bounces.length - 1)]; this.bounce++; this.count.bounces++; out.push('bounces'); } else this.bounce = 0;
       this.flew = false;

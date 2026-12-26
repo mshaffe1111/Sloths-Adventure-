@@ -7,11 +7,11 @@ import type { ThingKind } from './twoHands.ts';
 
 export interface Place { name: string; x0: number; x1: number; top: number; floor: number; /** what he puts down here does not stay: it is rolled out to that place */ sheds?: number }
 /** from place to place (by their place in the list); `needs`: this in a hand; `open`: this door open; `vine`; `off`: over an edge, so a thing falls there too when he puts it down at it. `at`: x where he sets out, for the hands */
-export interface Way { from: number; to: number; needs?: ThingKind; open?: number; /** by a rope that hangs there once it was let down */ rope?: number; /** who comes this way lets that rope down, for good */ makes?: number; vine?: true; off?: true; at: number }
+export interface Way { from: number; to: number; needs?: ThingKind; /** and this in the other hand, */ also?: ThingKind; /** or this shape filled */ unless?: number; open?: number; /** by a rope that hangs there once it was let down */ rope?: number; /** who comes this way lets that rope down, for good */ makes?: number; vine?: true; off?: true; /** a coal rolls out of this shape: while it is open, what lies loose where he comes from is rolled after him */ sweeps?: number; at: number }
 export interface HoardMap { places: readonly Place[]; ways: readonly Way[]; /** the place the level ends in */ end: number }
 
-/** where a thing is: in his hand (HAND), in shape k (IN + k), or in a place */
-export const HAND = -1, IN = 100;
+/** where a thing is: in his hand (HAND), in shape k (IN + k), in a place, or gone its own way (GONE) */
+export const HAND = -1, IN = 100, GONE = 99;
 export interface State { him: number; at: number[]; /** what he holds, the older first */ held: number[]; /** the ropes that hang, a bit each */ made?: number }
 export type Move = { do: 'take' | 'put' | 'fit' | 'out'; thing: number; shape?: number } | { do: 'go'; way: Way };
 interface Laid { things: ReadonlyArray<{ kind: ThingKind }>; shapes: ReadonlyArray<{ kind: ThingKind; x: number; floor: number }>; doors: ReadonlyArray<{ by: readonly number[] }> }
@@ -23,8 +23,8 @@ export function* movesFrom(r: Laid, m: HoardMap, s: State): Generator<[Move, Sta
   const open = (d: number) => r.doors[d].by.every((k) => s.at.includes(IN + k)), set = (i: number, to: number, held: number[], him = s.him, made = s.made ?? 0): State => ({ him, made, at: s.at.map((q, n) => (n === i ? to : q)), held });
   for (const way of m.ways) {
     const made = (s.made ?? 0) | (way.makes === undefined ? 0 : 1 << way.makes);
-    if (way.from !== s.him || (way.rope !== undefined && !((s.made ?? 0) & (1 << way.rope))) || (way.open !== undefined && !open(way.open)) || (way.needs && !s.held.some((i) => r.things[i].kind === way.needs))) continue;
-    if (way.vine && s.held.length > 1) { const [old, ...rest] = s.held, low = m.places[way.to].floor > m.places[way.from].floor ? way.to : way.from; yield [{ do: 'go', way }, set(old, low, rest, way.to, made)]; } else yield [{ do: 'go', way }, { ...s, him: way.to, made }];
+    if (way.from !== s.him || (way.rope !== undefined && !((s.made ?? 0) & (1 << way.rope))) || (way.open !== undefined && !open(way.open)) || (way.needs && !s.held.some((i) => r.things[i].kind === way.needs)) || (way.also && !s.held.some((i) => r.things[i].kind === way.also) && !(way.unless !== undefined && s.at.includes(IN + way.unless)))) continue;
+    if (way.vine && s.held.length > 1) { const [old, ...rest] = s.held, low = m.places[way.to].floor > m.places[way.from].floor ? way.to : way.from; yield [{ do: 'go', way }, set(old, low, rest, way.to, made)]; } else yield [{ do: 'go', way }, { ...s, him: way.to, made, at: way.sweeps !== undefined && !s.at.includes(IN + way.sweeps) ? s.at.map((q) => (q === way.from ? way.to : q)) : s.at }];
   }
   for (let i = 0; i < r.things.length; i++) {
     if (s.at[i] === s.him && s.held.length < 2) yield [{ do: 'take', thing: i }, set(i, HAND, [...s.held, i])];

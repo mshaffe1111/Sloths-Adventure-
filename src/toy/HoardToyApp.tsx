@@ -2,11 +2,12 @@
 import React from 'react';
 import { ToyPage, type Toy } from './ToyPage.tsx';
 import { HOARD_MAP, HOARD_TOY, hoardLayout } from '../game/direct/hoardHarness.ts';
+import type { Way99 } from '../game/direct/level99.ts';
 import type { TwoHandsPiece } from '../game/pieces/twoHandsPiece.ts';
 
 let full = Infinity;
 const TOY: Toy = {
-  id: HOARD_TOY, ways: [['two', 'Which two?']], lay: (_way, setting) => hoardLayout(setting),
+  id: HOARD_TOY, ways: [['whole', 'The whole'], ['one', 'One thing at a time'], ['two', 'Which two?'], ['shaft', 'Down the shaft'], ['three', 'All three'], ['door', 'The door']], lay: (way, setting) => hoardLayout(setting, way as Way99),
   line: "I've only got two hands! Tap: put it down.",
   // (said as he comes by a third thing with both hands full, once, for five seconds: before that nobody asks)
   gone: (pieces) => {

@@ -4,12 +4,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chairToy } from './direct/chairsToy.ts';
 import { H99, HOARD_MAP, HOARD_TOY, hoardLayout } from './direct/hoardHarness.ts';
-import type { TwoHandsPiece } from './pieces/twoHandsPiece.ts';
+import { level99, S99, type Way99 } from './direct/level99.ts';
+import { deadEnds, placeOf } from './hoardWays.ts';
+import type { HoardsPiece, TwoHandsPiece } from './pieces/twoHandsPiece.ts';
+import type { VisitPiece } from './pieces/visitPiece.ts';
 // @ts-ignore (a plain .mjs tool: it goes into the built page as text)
 import { hand99 } from '../../tools/testlink/w99hand.mjs';
 
 const open = () => {
-  const r = chairToy(HOARD_TOY, hoardLayout, 'normal'), e = r.e as unknown as { pieces: Array<{ kind: string }>; callbacks: { onVictory?: () => void }; swingId: number }, end = { won: false };
+  const r = chairToy(HOARD_TOY, (s) => hoardLayout(s), 'normal'), e = r.e as unknown as { pieces: Array<{ kind: string }>; callbacks: { onVictory?: () => void }; swingId: number }, end = { won: false };
   e.callbacks.onVictory = () => { end.won = true; };
   for (let k = 0; k < 20; k++) r.frame({});
   return { r, e, end, q: e.pieces.find((k) => k.kind === 'twoHands') as unknown as TwoHandsPiece };
@@ -137,4 +140,49 @@ test('THE ROPE: rolled up there is no way up but the stick; who has stood on the
   assert.equal(q.it.made, 1);
   foot();
   assert.ok(up() <= H99.ledge + 1, `${r.p.y}`);
+});
+
+/** THE WHOLE LEVEL (direct/level99.ts) */
+const whole = (way: Way99 = 'whole') => {
+  const r = chairToy(HOARD_TOY, (s) => hoardLayout(s, way), 'normal'), e = r.e as unknown as { pieces: Array<{ kind: string }>; callbacks: { onVictory?: () => void } }, end = { won: false };
+  e.callbacks.onVictory = () => { end.won = true; }; for (let k = 0; k < 20; k++) r.frame({});
+  return { r, e, end, q: e.pieces.find((k) => k.kind === 'twoHands') as unknown as HoardsPiece, v: e.pieces.find((k) => k.kind === 'visit') as unknown as VisitPiece };
+};
+test('THE WHOLE OF IT: three hands, from the porch to the knock; at every board with hooks he hangs up what he has; the one in the sock goes in with him; no heart', () => {
+  for (const who of ['sure', 'late', 'child']) for (let seed = 1; seed <= 4; seed++) {
+    const { r, end, q, v } = whole(), h = hand99(r.e, null, who, seed), hp = r.p.hp; let k = 0, most = 0;
+    for (; k < 30 * 240 && !end.won; k++) { const p = h.pad(); r.frame({ left: p.left, right: p.right, up: p.up, down: p.down, punch: p.tap, press: p.press, jump: p.jump }); most = Math.max(most, q.rooms.reduce((n, x) => n + x.it.held.length, 0)); }
+    assert.ok(end.won, `${who} ${seed}: at '${h.last}', ${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)}`);
+    assert.ok(k / 30 > 95 && k / 30 < 190, `${who} ${seed}: ${(k / 30).toFixed(0)} s`);
+    assert.equal(most, 2, 'two hands, never three');
+    assert.equal(r.p.hp, hp); assert.equal(v.it.guest.is, 'hand'); assert.equal(v.it.count.knocks, 1);
+  }
+});
+test('every room of it has a way to its end from wherever he can bring it, on paper', () => {
+  for (const b of level99('normal').beats) if (b.hoard?.map) { const m = b.hoard.map, d = deadEnds(b.hoard, m, { him: m.places.findIndex((p) => b.name === 'one thing at a time' ? p.name === 'the porch' : p.x0 === b.x0), at: b.hoard.things.map((t) => placeOf(m, t.x, t.floor)), held: [] }); assert.ok(d.all > 100 && d.dead.length === 0, `${b.name}: ${d.dead.length} of ${d.all}`); }
+});
+test('he goes back to a room he has left: its door is shut behind him, and he never has three things', () => {
+  const { r, q } = whole('two'), S = S99.at.two;
+  assert.equal(q.row.from, S);
+  const back = q.rooms[0].row.doors.find((d) => d.behind)!;
+  for (let k = 0; k < 30 * 6; k++) r.frame({ left: true });
+  assert.ok(r.p.x > back.x, `${r.p.x.toFixed(0)}`);
+});
+test('who runs, hops, climbs and taps at random for 45 s in any of the new rooms: never more than two things, none in a wall; and from wherever he is then a hand gets to the end', () => {
+  for (const way of ['one', 'shaft', 'three', 'door'] as const) for (let seed = 1; seed <= 6; seed++) {
+    const { r, end, q } = whole(way); let s = seed * 7919 + 13, dir = 1, left = 0, up = false; const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+    for (let k = 0; k < 30 * 45 && !end.won; k++) { if (--left <= 0) { left = 8 + rnd() * 40; const d = rnd(); dir = d < 0.42 ? 1 : d < 0.8 ? -1 : 0; up = rnd() < 0.3; } const a = rnd(); r.frame({ right: dir > 0, left: dir < 0, up, down: !up && a < 0.02, press: a > 0.96, jump: a > 0.6, punch: a > 0.02 && a < 0.04 }); assert.ok(q.rooms.reduce((n, x) => n + x.it.held.length, 0) <= 2); }
+    if (end.won) continue;
+    const h = hand99(r.e, null, 'late', seed), at = `${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)}`; let k = 0;
+    for (; k < 30 * 200 && !end.won; k++) { const p = h.pad(); r.frame({ left: p.left, right: p.right, up: p.up, down: p.down, punch: p.tap, press: p.press, jump: p.jump }); }
+    assert.ok(end.won, `${way} ${seed}: from ${at} he is at '${h.last}', ${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)}, ${JSON.stringify(q.it.things.map((t) => [t.kind, t.is, Math.round(t.x), Math.round(t.y)]))}`);
+  }
+});
+test('ON HIS STICK HE TAKES NO ROPE: it hangs there, he bounces up beside it with a thing in each hand, and has both on the ledge', () => {
+  const { r, q } = open(), T = q.it;
+  Object.assign(T.things[0], { is: 'in', shape: 0, x: H99.shape, y: H99.floor }); r.stand(H99.step + 60, H99.ledge); for (let k = 0; k < 20; k++) r.frame({});
+  assert.equal(T.made, 1, 'the rope is down');
+  r.stand(H99.step - 100, H99.floor); for (const i of [1, 2]) { T.things[i].is = 'held'; T.held.push(i); }
+  r.frame({ press: true, jump: true }); for (let k = 0; k < 30 * 6 && !(r.p.grounded && r.p.y <= H99.ledge); k++) r.frame({ jump: true, right: true });
+  assert.ok(r.p.y <= H99.ledge && T.held.length === 2 && T.count.thrown === 0, `${r.p.y.toFixed(0)}, ${T.held.length} in his hands`);
 });

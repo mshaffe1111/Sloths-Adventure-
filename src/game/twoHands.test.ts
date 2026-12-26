@@ -114,3 +114,20 @@ test('... in play: he stands behind a door that lets nobody back, the lid is bef
   assert.equal(h.things[0].x, 700);
   assert.equal(h.things[1].is, 'in', 'the stick stays where it does its work');
 });
+
+test('HOOKS: who goes past them hangs up all he still has, one on each, and goes on with empty hands; back again, he may take it down', () => {
+  const h = new TwoHands({ ...ROW, hooks: { x: 450, at: [360, 420], floor: F } }, floor), all: string[] = [], go = (a: number, z: number) => { for (let x = a; x !== z; x += Math.sign(z - a) * Math.min(10, Math.abs(z - x))) for (const e of h.step(DT, him(x))) all.push(e.what); };
+  go(50, 440); assert.equal(h.held.length, 2);
+  go(440, 520); assert.equal(h.held.length, 0); assert.equal(all.filter((q) => q === 'hangs').length, 2);
+  assert.deepEqual(h.things.filter((q) => q.hung).map((q) => q.x).sort(), [360, 420]);
+  go(520, 340); assert.equal(h.held.length, 2); assert.ok(h.things.every((q) => !q.hung));
+});
+test('A DOOR THAT KEEPS stays open whatever he takes out again; one that falls shut BEHIND him does it once, for good; and what is FREED gets down by itself', () => {
+  const h = new TwoHands({ ...ROW, doors: [{ ...ROW.doors[0], keeps: true }, { x: 900, top: F - 150, floor: F, by: [], behind: true }], frees: { thing: 1, past: 1200 } }, floor);
+  Object.assign(h.things[1], { is: 'in', shape: 0, x: 500, y: F });
+  h.step(DT, him(620)); assert.ok(h.open(0) && h.open(1));
+  Object.assign(h.things[1], { is: 'held', shape: -1 }); h.held.push(1); h.step(DT, him(620)); assert.ok(h.open(0), 'kept');
+  h.held.length = 0; Object.assign(h.things[1], { is: 'in', shape: 0 });
+  h.step(DT, him(940)); assert.ok(h.open(1), 'he is hardly through'); h.step(DT, him(980)); assert.ok(!h.open(1)); h.step(DT, him(600)); assert.ok(!h.open(1), 'for good');
+  h.step(DT, him(1210)); assert.equal(h.things[1].is, 'gone'); assert.ok(h.open(0));
+});
