@@ -62,10 +62,10 @@ test('4., 5. ON THE STAGE: all in bed in the middle tree, she comes out, costs n
   assert.ok(NIGHT_TREE_SLY.split(/\s+/).length <= 8);
   for (const set of SETS) {
     const r = chairToy(NIGHT_TREE_TOY, () => nightTreeLayout('w88'), set), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'nightTree') as unknown as NightTreePiece, q = P as unknown as { plant(l: unknown): void; laid: { next?: unknown } }; q.plant(q.laid.next); const T = P.tree, i = T.r.sly!; assert.equal(T.r.beasts[i].kind, 'ocelot');
-    [0, 0, 1, 2, 2].forEach((k, b) => { const h = T.hollows[k]; Object.assign(T.beasts[b], { mode: 'bed', hollow: k, x: h.x, y: h.y, up: -1 }); h.full ??= b; }); Object.assign(r.p, { x: T.r.x + T.r.w - 70, y: T.r.floor, vx: 0, vy: 0, facing: 1, grounded: true }); const hp = (r.p as unknown as { health?: number }).health;
+    [0, 0, 1, 2, 2].forEach((k, b) => { const h = T.hollows[k]; Object.assign(T.beasts[b], { mode: 'bed', hollow: k, x: h.x, y: h.y, up: -1 }); h.full ??= b; }); Object.assign(r.p, { x: T.r.x + T.r.w - 70, y: T.r.floor, vx: 0, vy: 0, facing: 1, grounded: true }); r.safe = false; r.p.invincibleTimer = 0; const hp = r.p.hp; // (he can be hurt here: as RealPlay comes he can not, and a heart counted proves nothing)
     let asks = 0; const run = (sec: number, pad: () => object, till = () => false) => { for (let f = 0; f < sec * 30 && !till(); f++) { const k = P.log.length; r.frame(pad()); for (const e of P.log.slice(k)) if (e.what === 'asks') asks++; if (T.sly?.out) assert.ok(T.beasts.every((b, n) => n === i || b.mode === 'bed') && T.calm < 0); } };
     run(40, () => ({ right: true })); assert.ok(asks === 2 && T.sly!.out && !P.log.some((e) => e.what === 'his'), `${asks}, ${T.sly!.phase}`);
     const s = T.sly!, b = T.beasts[i]; Object.assign(r.p, { x: s.x - s.end * 40, y: boughY(T.r, b.up), vx: 0, vy: 0, grounded: true }); run(4, () => (s.end > 0 ? { right: true } : { left: true }), () => T.sly!.phase === 'in'); assert.equal(T.sly!.phase, 'in');
-    assert.ok(!P.log.some((e) => e.what === 'woken')); assert.equal((r.p as unknown as { health?: number }).health, hp); assert.ok(T.deaf(T.hollows[T.beasts[i].hollow]), 'the leaf is over her ears'); assert.equal(boughY(T.r, 0), T.r.floor);
+    assert.ok(!P.log.some((e) => e.what === 'woken')); assert.equal(r.p.hp, hp); assert.ok(T.deaf(T.hollows[T.beasts[i].hollow]), 'the leaf is over her ears'); assert.equal(boughY(T.r, 0), T.r.floor);
   }
 });
