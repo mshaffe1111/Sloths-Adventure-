@@ -43,7 +43,7 @@ export const PEPPER = {
   peak: [12780, 13130, 1905], stand6: 12950,
   /** and down: each belly lies lower than the last, each fall is longer, each bounce too, and each lies a little short of where he comes down who only holds on; the last one is into the basin */
   steps: [[13130, 13490, 1555, 13320], [13490, 13830, 1435, 13590], [13830, 14210, 1315, 13925], [14210, 14600, 1195, 14300], [14600, 15010, 1075, 14695], [15010, 15450, 955, 15110]], /** beside the third its cub, if he gave it shade: half the size, a small bounce, no difference in the way */ cub: 14120,
-  /** the top of each of those flights, his feet: petals hang there */ tops: [[13479, 1968], [13758, 1890], [14102, 1806], [14484, 1715]], low: [15450, 16400, 835], basin: 15640, /** a few steps from the pool: whoever walks straight on still sees who comes in after him */ exit: 16140,
+  /** the top of each of those flights, his feet: petals hang there */ tops: [[13479, 1968], [13758, 1890], [14102, 1806], [14484, 1715], [14884, 1622], [15311, 1521]], low: [15450, 16400, 835], basin: 15640, /** a few steps from the pool: whoever walks straight on still sees who comes in after him */ exit: 16140,
 } as const;
 export function pepperLayout(s: Setting): DirectLayout {
   const T = PEPPER, strip = (q: readonly number[], up = 0) => ({ x0: q[0], x1: q[1], y: G - up }), g = (x0: number, x1: number, up = 0): Floor => ({ x0, x1, y: G - up, style: 'moss_stone' });
