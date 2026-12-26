@@ -177,3 +177,23 @@
 5. **9-1** again, when shade and pool are in (does the jaguar come under the tree; thumb put down while he fans himself). Sideways, too: the newer version I have only seen upright.
 6. **9-8 and 9-5** sideways and on Easy: the second versions I've played upright on Normal only, and only the places named.
 7. **9-7** again, if something has changed there: leaves that catch him, a second idea after tree 4.
+
+# SATURDAY 12-26
+How I played, for all of today: as yesterday, the built page in a browser, the clock stopped between moves, real touches, no sound. So nothing about whether a moment is easy to hit.
+
+## 9-2 at c07bd928a (cold; 1:10 to 1:15 PM; upright Normal to the door, 62 s; sideways Easy only the first two groups). **YES.**
+- **Is the turn found?** Yes, alone, in two steps. By accident on the second floor: two holes above each other, and suddenly there's a draft full of petals. On purpose at the first ceiling with two solid plates: chimney in the middle, bang, he drops; one further right, and he's through. Being wrong costs three seconds and says why.
+- **Is it fun?** Very. The shot through the ceiling is the best feeling in World 9.
+- **Somebody I grow fond of, and does the level answer?** The spotted cat. It gets sucked up, sticks in my hole like a cork and is furious. I hop from below, pop, it flies up with me, sits down beside me and smiles. At the top it comes after me, sits in the last hole like a lid and waves. That's an answer. I laughed out loud at the cork. (`92-the-cat.jpg`)
+- **For the full level, two things:**
+  1. **Sideways, the ceiling that decides isn't in the picture** when I choose where to build. I flew up and only then saw the solid plates. (`92-sideways-no-ceiling.jpg`) Upright you see it from the floor.
+  2. **After the third chimney the answer is always the same:** two hops in one spot under the cracked plate. For a full level it needs a second question: e.g. the cat sits on the plate I want, or somebody else needs my draft.
+- Small: the first white thing that falls down beside me (from the smoke ring?) I didn't understand. Heat: standing beside my own hole he gets red and fans himself, understood at once.
+
+## 9-6 at d22bd0ff1 (second read; 1:15 to 1:25 PM; upright Normal to the door, 72 s; sideways Easy up to the tired little one). **YES. It's a different level, and a good one.**
+- **Is the turn found?** Yes. The first coat I did NOT give on purpose: I ran on to the wall, stopped, and he gave it. In place 2 I went back for mud and brought it on purpose, and he takes it off and holds it out. From there on it's mine.
+- **Is it fun?** Yes, and now there's something to choose: place 3, the coat for the one under the flowers or the one under the way on. I took the flowers first, because I wanted to.
+- **Does the level answer?** Yes, all of yesterday's points: without mud the big one droops its ears and is sad with me, no blow in the whole level. The tired little one takes the coat from my hand (checked). The giving-on is in the picture, upright too. (`96-2-giving.jpg`)
+- **Two things that would make it better:**
+  1. **Only standing still gives.** I pressed right against the wall for 7 s, muddy, with the big one beside me, and hopped: nothing. A child who pushes on and hops does exactly that. Let pushing against the wall beside it count as standing.
+  2. **When I give the coat to the little one, the big one droops and is sad.** That feels like blame for the kindest thing in the level. Let it look over at the little one and smile first; then it may look at me.
