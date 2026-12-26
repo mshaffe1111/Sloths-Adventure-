@@ -9,3 +9,8 @@
 @keyframes page-glow { from { transform: scale(1); } to { transform: scale(1.18); } }
 @media (orientation: landscape) { .page-windows { top: calc(env(safe-area-inset-top, 0px) + 14px); left: 50%; --p: 30px; } }
 @media (prefers-reduced-motion: reduce) { .page-windows i.glow { animation: none; } }
+/* (ENG-W6HERD) plain lights, for any guardian */
+.page-windows.plain i { aspect-ratio: 1; box-sizing: border-box; border-radius: 50%; border: 2px solid #fffbe8; background: #23232f; filter: drop-shadow(0 0 1px #23232f); opacity: 1; width: calc(var(--p) * .42); }
+.page-windows.plain span.now i { width: calc(var(--p) * .72); }
+.page-windows.plain i.read { background: #ffd98a; }
+.page-windows.plain i.glow { background: #6b5a35; }

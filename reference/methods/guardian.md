@@ -1,0 +1,16 @@
+# A guardian who is met, not fought: how to build one
+
+The frame is `src/game/guardian.ts`; its header says what it does and why. The gray watchman, `src/game/direct/guardianHarness.ts`, is the worked example: copy it.
+
+**You write two things.**
+
+1. **A row** (`GuardianRow`, plain data, in your level's beat: `guardian: MY_ROW`): his name, three rounds (where each begins and how he gets there: `set`, `stays`, `walks`), how many to get, the words, the end scene's moments. `guardianFaults(row, BOSS_STORIES[n])` in your test names what is wrong with it, the card's word included.
+2. **A cast** (`GuardianCast`, registered in `GUARDIANS` under the name your row gives): for each round its rule, a `GuardRound`, and one `draw`. A round only says `tell.got()` and `tell.missed(x)`. Do not count hearts, flags, mercy, words or lost lives yourself: the frame does.
+
+**What you get without asking.** The first miss of a round is free. The third in a row is free. Easy takes no heart (`easyHearts` if yours must). On Easy a round ends in the child's favour after 6 misses, or a minute without getting on (`gives`). A lost life goes back to the start of its round. A thumb held over the turn does nothing until it is lifted. A play cut off goes on in its round. Nothing begins under the start card. Words are said once each, never two at a time, never in the dark, and never over his face if `mouth` gives his `head`. No hearts at all: `hearts: false`.
+
+**Play it by hand code.** Give the cast `knows` (what somebody does who knows the round, right now) and call `guardianPlay(id, layout, setting, GUARD_HANDS.child, { from: 1, one: true })`. It reports time, misses, hearts, lives and what was given, round by round. The three hands are assumed people, not measured ones.
+
+**The toy page:** `python3 tools/testlink/build.py --toy guardian`.
+
+7-10 and 8-10 keep their own frames and are not on this one.

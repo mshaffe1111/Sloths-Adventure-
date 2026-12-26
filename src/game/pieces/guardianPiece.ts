@@ -1,0 +1,108 @@
+/**
+ * pieces/guardianPiece — A GUARDIAN IS MET (guardian.ts; ENG-W6HERD): the frame in the engine. It asks the rounds, and does for all of them what 7-10 and 8-10 each did by hand: his flag and the kept place at a
+ * round's start, the one step a last heart waits while something holds him, the thumb that was down when the rule turned, the heart row, the windows beside it, the words, the dark, the points at the end.
+ */
+import { FreshThumb } from '../freshThumb.ts';
+import { GUARD, Guardian, GUARDIANS, type GuardEvent, type GuardHim, type GuardianCast, type GuardianRow } from '../guardian.ts';
+import { heartRow } from '../heartRow.ts';
+import { introCardUp } from '../introCard.ts';
+import type { GeneratedStage } from '../stageGenerator.ts';
+import type { PageCount, PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+
+type Ctx = CanvasRenderingContext2D;
+
+export class GuardianPiece implements StagePiece {
+  readonly kind = 'guardian';
+  readonly layers: readonly PieceLayer[] = ['back', 'world', 'front', 'glow'];
+  readonly g: Guardian;
+  readonly neverOnEasy?: true;
+  /** what happened, when (s): for the tests, the hand and the toy page */
+  readonly log: Array<{ t: number; e: GuardEvent }> = [];
+  private readonly cast: GuardianCast;
+  private readonly fresh: FreshThumb;
+  private hurt: PieceHurt | null = null; private soon = false; private held = false; private done = false;
+  constructor(readonly row: GuardianRow, host: PieceHost, private readonly room: (r: NonNullable<GeneratedStage['room']>) => void) {
+    const cast = GUARDIANS[row.cast]; if (!cast) throw new Error(`no guardian's cast '${row.cast}' (guardian.ts GUARDIANS: ${Object.keys(GUARDIANS).join(', ')})`);
+    this.cast = cast; this.g = new Guardian(row, host.easy, cast.rounds(row, host.easy)); this.fresh = new FreshThumb(host); if (!row.easyHearts) this.neverOnEasy = true;
+    if (row.rounds[0].room) room(row.rounds[0].room);
+  }
+  private him(host: PieceHost): GuardHim { const p = host.player, G = host.glass?.(), old = this.fresh.holds(); return { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, facing: p.facing, thumb: !!G?.on, pushes: old ? 0 : G?.pushes ?? 0 }; }
+  step(dt: number, host: PieceHost) {
+    const g = this.g;
+    host.clear?.(); heartRow.keepAway(!g.hearts);
+    this.does(g.step(dt, this.him(host), introCardUp()), host);
+    // (nobody else's aside over a meeting; what he or she says of its own is said)
+    if (!g.word || (g.word.word.who ?? 'guardian') === 'guardian') host.show();
+    const box = this.cast.look?.(g, host.player, host.view); if (box) host.frame(box);
+  }
+  private does(events: readonly GuardEvent[], host: PieceHost) {
+    const g = this.g, p = host.player;
+    for (const e of events) {
+      this.log.push({ t: host.t, e });
+      if (e.what === 'round') {
+        const R = g.at; if (e.how === 'walks') continue; if (R.room) this.room(R.room);
+        if (e.how === 'set') host.setDown?.(R.start, R.floor, R.faces ?? 1);
+        host.flagAt?.(R.start, R.floor); if (g.i > 0 && e.how !== 'back') host.keep?.(R.start, R.floor, [g.i]);
+        // (the thumb that was down as the rule turned is the old rule's: he stands till a new one comes. On the way to it he walks on: it is his own way)
+        if (g.i > 0 && e.how !== 'back' && R.comes !== 'walks') this.fresh.setBack();
+      } else if (e.what === 'miss' && e.cost === 'heart') { this.hurt = { amount: 1, fromX: e.x, hold: true }; this.soon = this.held; }
+      else if (e.what === 'word' && (e.word.who ?? 'guardian') !== 'guardian') host.says?.(e.word.text, e.word.who as 'Dot' | 'Pokey');
+      else if (e.what === 'wins' && !this.done) { this.done = true; host.wins?.(GUARD.worth.won + GUARD.worth.heart * (g.row.hearts === false ? GUARD.worth.all : p.hp)); }
+      this.cast.hears?.(e, host, g);
+    }
+  }
+  respawn(host: PieceHost) { this.hurt = null; this.does(this.g.life(), host); }
+  resume(host: PieceHost, held: readonly number[]): boolean { const e = this.g.resume(held[0]); if (!e) return false; this.does(e, host); return true; }
+  /** (the engine takes no life while a piece holds him: a heart taken in its hands comes a step later, and it has let go of him by then. 8-10, 12-26: his last one was gone, and he played on with none) */
+  hurts(): PieceHurt | null { if (this.soon) { this.soon = false; return null; } const h = this.hurt; this.hurt = null; return h; }
+  places(host: PieceHost): boolean {
+    const p = host.player, was = this.hurt || p.hp <= 0; this.held = !was && !!this.g.round.places?.(p);
+    return this.held;
+  }
+  holdsHim() { return this.g.part === 'end' || !!this.g.round.holds || this.fresh.holds(); }
+  /** nobody is struck here */
+  takesTap() {}
+  private readonly count: PageCount = { rounds: 0, round: 0, need: 0, read: 0, glows: 0, plain: true };
+  windows() { const g = this.g; return this.row.windows === false || g.part === 'over' ? null : Object.assign(this.count, { rounds: g.rounds.length, round: g.i, need: g.need, read: g.have, glows: g.part === 'plays' ? g.round.glows ?? 0 : 0 }); }
+  far() { return this.g.far; }
+  /** (a stage that ends by itself, and no boss's: a toy) */
+  ends() { return this.done; }
+  drawHero(c: Ctx, host: PieceHost) { return this.cast.hero?.(c, host, this.g) ?? false; }
+  draw(c: Ctx, layer: PieceLayer, host: PieceHost) {
+    // (the engine's 'glow' begins at the view's corner; for a cast every layer is the world's)
+    const g = this.g, v = host.view, glow = layer === 'glow'; c.save(); if (glow) c.translate(-v.x, -v.y);
+    c.save(); this.cast.draw(c, layer, host, g); c.restore();
+    const W = glow ? g.word : null; if (W && (W.word.who ?? 'guardian') === 'guardian') { bubble(c, W.word.text, this.cast.mouth(g), v, Math.min(1, W.t * 7, W.left * 7), host.player.x); }
+    if (glow && g.dims > 0) { c.fillStyle = `rgba(20, 20, 36, ${g.dims.toFixed(3)})`; c.fillRect(v.x - 40, v.y - 40, v.w + 80, v.h + 80); }
+    c.restore();
+  }
+}
+type Lines = { key: string; lines: string[]; w: number };
+let laid: Lines = { key: '', lines: [], w: 0 };
+/** the words in as few lines as they need, and those about as long as each other: no word alone in the last */
+function lay(c: Ctx, text: string, most: number): Lines {
+  const key = `${text}/${most.toFixed(0)}`; if (laid.key === key) return laid;
+  const wrap = (m: number) => { const out = ['']; for (const w of text.split(' ')) { const l = `${out.at(-1)} ${w}`.trim(); if (out.at(-1) && c.measureText(l).width > m) out.push(w); else out[out.length - 1] = l; } return out; };
+  let lines = wrap(most); for (let m = most * 0.95; m > most * 0.3; m *= 0.95) { const l = wrap(m); if (l.length > lines.length) break; lines = l; }
+  return (laid = { key, lines, w: Math.max(...lines.map((l) => c.measureText(l).width)) });
+}
+/** his words over his head, or beside it where there is no room; never under 17 px on the glass, all of them in the picture, clear of the hearts and the windows; opening and shutting as one. `him`: they stand on the other side */
+export function bubble(c: Ctx, text: string, m: ReturnType<GuardianCast['mouth']>, v: PieceHost['view'], open: number, him: number): { x0: number; x1: number; y0: number; y1: number } | null {
+  if (open <= 0) return null;
+  const px = v.w / (c.canvas?.clientWidth || v.w), s = 17 * px, L = s * 1.26, tail = 12 * px, high = v.y + (v.h > v.w ? 96 : 56) * px, H = m.head;
+  c.save(); c.font = `700 ${s.toFixed(1)}px 'Outfit', sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+  let q = lay(c, text, Math.min(v.w - 40 * px, 16 * s)), h = q.lines.length * L + 14 * px, top = Math.max(high, m.y - tail - h), x = m.x, y = m.y, side = 0;
+  if (H && m.y - tail - h < high) {
+    side = him < m.x ? 1 : -1; const room = (d: number) => (d > 0 ? v.x + v.w - H.x1 : H.x0 - v.x) - tail - 40 * px; if (room(side) < 7 * s && room(-side) > room(side)) side = -side;
+    q = lay(c, text, Math.max(6 * s, Math.min(room(side), 12 * s))); h = q.lines.length * L + 14 * px; x = side > 0 ? H.x1 : H.x0; y = H.y; top = Math.max(high, y - h / 2);
+  }
+  const w = q.w / 2 + 14 * px, X = Math.max(v.x + w + 8 * px, Math.min(v.x + v.w - w - 8 * px, side ? x + side * (tail + w) : x));
+  c.translate(x, y); c.scale(open, open); c.translate(-x, -y); c.fillStyle = '#fffbe8'; c.strokeStyle = '#26262b'; c.lineWidth = 2.5 * px; c.lineJoin = 'round';
+  c.beginPath(); c.roundRect(X - w, top, 2 * w, h, 12 * px); c.fill(); c.stroke();
+  // (its tail: down to him, or across)
+  const a = 8 * px, e = 1.5 * px, tx = Math.max(X - w + 18 * px, Math.min(X + w - 18 * px, x)), ty = Math.max(top + 14 * px, Math.min(top + h - 14 * px, y)), P: Array<[number, number]> = side ? [[X - side * (w - e), ty - a], [x, y], [X - side * (w - e), ty + a]] : [[tx - a, top + h - e], [x, y], [tx + a, top + h - e]];
+  if (side || y > top + h + 4 * px) { c.beginPath(); P.forEach(([u, k], i) => (i ? c.lineTo(u, k) : c.moveTo(u, k))); c.fill(); c.beginPath(); P.forEach(([u, k], i) => (i ? c.lineTo(u, k) : c.moveTo(u, k))); c.stroke(); }
+  c.fillStyle = '#26262b'; q.lines.forEach((l, i) => c.fillText(l, X, top + 7 * px + L * (i + 0.5))); c.restore();
+  return { x0: X - w, x1: X + w, y0: top, y1: top + h };
+}
+export const GUARDIAN_PIECE: PieceKind = { id: 'guardian', start: (stage, host) => (stage.guardian ? new GuardianPiece(stage.guardian, host, (r) => { stage.room = r; }) : null) };
