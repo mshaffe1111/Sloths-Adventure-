@@ -65,3 +65,9 @@ They work with `handplay.mjs` (one page per port) and expect to lie in `/tmp/han
 - **Hands (stepped clock, script):** careful 12.5 s, no heart; 0.7 s late 15.3 s, no heart; never runs 9.3 s, two hearts; struck once and then runs 11.9 s, no heart; Easy, never runs 12.8 s, no heart. Live, both ways up: about 13 s, no heart.
 - **Open:** a bite comes 0.2 to 0.27 s after the finger goes down (the game waits to see that it is no flick); nobody has heard the crunch; the round is short; no child and no real thumb yet.
 - **S-1's list, for when the new S-1 is built:** (1) lines 5 to 7 (journal, the two tips) go in with it, never before; (2) after the fight, while he says "Tell her an old sloth is listening", the picture is still the snarling one with red eyes and the club up: ART-W6 calms his face from our own paint, $0 (the lead, 12-26 3:27 PM).
+
+## 2-10, the Ferry, round one in gray (t-direct-64 at bc3a8f93c): THE IDEA YES, THE BITE NOT YET (played Sat 12-26)
+By touch, stepped clock, Normal, both ways up; picture `pics/ferry-played.jpg`. Not played: Easy, real time, sound, a real thumb.
+- **YES:** the back answers at the first step; the open mouth by itself says "away from there"; about 3 s from the tell to the teeth for who only stands; upright the teeth stay in the picture through the tip; the head going up and snapping at air is funny.
+- **WORST: the bite does not look like one.** The mouth opens out over the water, away from him. He slides on to the TOP of the head, stands on the shut snout, and loses a heart (upper right). The head has to turn back over the shoulder with the tell, the mouth open towards him, so he slides IN and is spat out.
+- **After a bite** he is thrown to the tail, and 2.7 s after the bite the tail throws him off again, with no thumb down: "the tail is safe" is taken back at once. Let the bite throw him to the middle.
