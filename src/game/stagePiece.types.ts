@@ -256,6 +256,7 @@ export interface PieceHurt {
   hold?: boolean;
 }
 
+export interface PageCount { rounds: number; round: number; need: number; read: number; glows: number; /** (ENG-W6HERD) plain round windows, no page in them (guardian.ts) */ plain?: true }
 /** one piece running on this stage */
 export interface StagePiece {
   /** (ENG-W6LEAF) the stage's dark is this piece's: its own words teach it, never the zone's fallback ("So dark. Follow the fireflies.") */
