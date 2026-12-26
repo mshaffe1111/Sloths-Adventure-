@@ -208,9 +208,9 @@ export class SwoopPiece implements StagePiece {
   private rough = false;
   private eyes = false;
   private get stirredOne(): boolean { return this.eyes || this.bumps + this.woken > 0; }
-  stats(): { praise: { title: string; sub: string }; less?: true } | undefined {
+  stats(): { deed: { title: string; sub: string }; less?: true } | undefined {
     if (!this.rough && !this.sentBack && !this.stirredOne) return undefined;
-    return { praise: { title: 'Slow and steady!', sub: 'The sloth way, and it works.' }, ...(this.stirredOne ? { less: true as const } : {}) };
+    return { deed: { title: 'Slow and steady!', sub: 'The sloth way, and it works.' }, ...(this.stirredOne ? { less: true as const } : {}) };
   }
   /** what a phone that cuts him off keeps: the crown, how many woke, was there a bump (1) or an eye open (2), the valleys that help */
   private keeps(i = this.crest): number[] { return [i, this.woken, +(this.rough || this.sentBack > 0) + 2 * +this.stirredOne, ...this.helped]; }

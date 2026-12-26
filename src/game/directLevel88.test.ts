@@ -11,6 +11,8 @@ import { DOT_HINTS } from './finds.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { STAGE_PLAN } from './stagePlan.ts';
 import { calculateLevelStars } from './rules.ts';
+import { emptyGuideView, type GuideView } from './dotGuideView.ts';
+import { playTree } from '../../tools/difficulty/nightTreeHand.ts';
 
 const cfg = generateAllLevels().find((l) => l.id === '8-8')!, words = (s: string) => s.replace(/\u00a0/g, ' ').split(/\s+/).length;
 test('8-8 is this level, both settings: no door, the album in it, its own name on the map and in the hint', () => {
@@ -39,4 +41,14 @@ test('WHO PUTS THE PHONE AWAY COMES BACK TO HIS TREE: a flag at the foot of the 
     assert.equal(b.e.collectibles.filter((c) => c.type === 'flower' && c.arc && c.collected).length, 1); assert.deepEqual(b.P.tree.worn, trees === 2 ? { leaf: true, cap: true, feather: true } : null);
     for (let f = 0; f < 90; f++) b.r.frame({}); assert.ok(b.P.tree.beasts.some((q) => q.mode !== 'wait'), 'and they come out');
   }
+});
+test('PETALS ON THE WHOLE OF HIS WAY (petals.test.ts counts on it): played, each tree gives one for everybody in it, and the second and the third at both ends, whoever goes to bed where', () => {
+  for (const set of ['normal', 'easy'] as const) for (const seed of [1, 2, 3, 4]) {
+    const by = new Map<object, Array<-1 | 1>>(), run = playTree(set, seed % 2 ? 'quick' : 'typical', seed, (P) => { const beds = P.tree.beasts.filter((b) => b.mode === 'bed'); if (beds.length === P.tree.beasts.length && !P.doors) by.set(P.tree.r, beds.map((b) => P.tree.hollows[b.hollow].end)); });
+    assert.ok(run.out); assert.deepEqual([...by.values()].map((v) => v.length), [2, 5, 3], `${set} ${seed}`); for (const v of [...by.values()].slice(1)) assert.equal(new Set(v).size, 2, `${set} ${seed}: both ends`);
+  }
+});
+test('to and fro is how it is played: the guide\'s watch over who gets nowhere ("This way, Pokey! Try over here.") keeps quiet in it, by the trees and by the doors', () => {
+  const r = chairToy(NIGHT_TREE_TOY, level88Layout, 'easy'), e = r.e as unknown as { guideView(v: GuideView): GuideView; pieces: Array<{ kind: string; helps?: boolean }> }; r.frame({}); assert.equal(e.guideView(emptyGuideView()).lostWatch, true);
+  const others = e.pieces.filter((q) => q.kind !== 'nightTree'); assert.ok(!others.some((q) => q.helps), 'and it is the tree that says so');
 });

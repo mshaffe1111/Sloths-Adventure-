@@ -96,6 +96,8 @@ export interface GuideLine {
    * the HUD said 51/116 as Dot said "Still 68" (QA, 5-3, v198)
    */
   counted?: boolean;
+  /** HELP for one who struggles, and whoever sends it said so (PieceHost.help, GuideOpts.lost): Tips says it as it says help after struggle, whatever its key is called (dotGuideHelp.ts helpAllows; ENG-W6MUD, 12-26) */
+  help?: true;
   /** the thing it introduces for the first time (dotTips.ts FIRST_OF): "Tips" says it once per save */
   mech?: string;
   /** its data NAMES that thing (StageHint.thing, a kit's tip: engine.ts GuideOpts.thing): it is the thing's teach, and Tips says it only
@@ -897,6 +899,19 @@ export class GuideQueue {
     for (const w of this.waiting) if (w.line.room === room && !this.saidAt.has(w.line.key)) this.dropped.push(w.line);
     if (c?.line.room === room && (now - c.startedAt < GUIDE.minShowMs || (this.seesScreen && !c.onScreen))) this.dropped.push(c.line);
     this.clear((l) => l.room === room, now, true);
+  }
+
+  /** what is up and what waits, now */
+  lines(): GuideLine[] { return [...(this.cur ? [this.cur.line] : []), ...this.waiting.map((w) => w.line)]; }
+  /**
+   * These lines are over, for he is somewhere else (dotBehind.ts SetDown): as in leaveRoom, up it goes at once, read or not, and waiting it is never said. The level's own lines and an urgent one stay. One he never had
+   * the time to see is handed back (takeDropped, and here): its thing teaches it when he is by it again
+   */
+  over(those: readonly GuideLine[], now: number): GuideLine[] {
+    const gone = new Set(those.filter(general)), c = this.cur, unseen: GuideLine[] = []; if (!gone.size) return unseen;
+    for (const w of this.waiting) if (gone.has(w.line) && !this.saidAt.has(w.line.key)) unseen.push(w.line);
+    if (c && gone.has(c.line) && (now - c.startedAt < GUIDE.minShowMs || (this.seesScreen && !c.onScreen))) unseen.push(c.line);
+    this.dropped.push(...unseen); this.clear((l) => gone.has(l), now, true); return unseen;
   }
 
   /** the lines the queue's own rules dropped before they were ever said (tick), since the last takeDropped */

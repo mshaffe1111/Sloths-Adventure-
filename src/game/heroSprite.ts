@@ -283,8 +283,8 @@ function drawSkidPuffs(ctx: CanvasRenderingContext2D, time: number) {
 
 /** returns true if it drew the hero */
 /**
- * 8-4 Lantern Run: Pokey with the jar of fireflies (w8LanternRun.ts sets it while the stage runs): for each standard pose he can carry
- * it in, the jar frame drawn in its place (w8LanternAtlas.ts POKEY_JAR_FRAMES); undefined: the standard frame. null: the plain hero.
+ * Pokey with the jar of light in his paws (jarHero.ts; a level that lends it to him sets it): for each standard pose he can carry
+ * it in, the jar frame drawn in its place (jarHero.ts POKEY_JAR_FRAMES); undefined: the standard frame. null: the plain hero.
  */
 let jarHero: { img: HTMLImageElement; frame: (name: string) => StdFrame | undefined } | null = null;
 export function setJarHero(h: { img: HTMLImageElement; frame: (name: string) => StdFrame | undefined } | null): void {

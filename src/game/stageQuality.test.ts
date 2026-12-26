@@ -549,6 +549,8 @@ test('a row or an arc of flowers is one species', () => {
   // (six a world since 12-23: all nine of World 5's are laid by hand now, so it gives no rows, and four a world left 125 neighbours, under the guard. Six give
   //  163. The guard and the share stay as they are: the same question of more rows. The lead's yes, 12:06 AM)
   // (seven a world since World 6's nine are laid by hand as well: six gave exactly 150, and the guard wants more. Seven give 167. The same bar, more rows; the lead's yes, 7:47 PM 12-23)
+  // (and since 12-26 a second layout of every one of them, a roll of the computer's, the first of this file's own spread: World 8's levels are being laid by hand, so nine a world gave fewer than the guard wants and there
+  //  are no more worlds to ask. The same bar, more rows; the lead's ruling, 12:10 AM 12-26. 150 and 3% as they were)
   const taken = new Map<number, number>();
   const sample = horizontal
     .filter((x) => !DIRECT_LEVELS[x.id])
@@ -558,8 +560,8 @@ test('a row or an arc of flowers is one species', () => {
       taken.set(x.worldIndex, n + 1);
       return n < 7;
     });
-  for (const l of sample) {
-    const s = stage(l, null);
+  for (const l of sample) for (const v of VARIANTS.slice(0, 2)) {
+    const s = stage(l, v);
     const fl = s.collectibles.filter((c) => c.type === 'flower' || c.type === 'leaf').sort((a, b) => a.x - b.x);
     for (let i = 1; i < fl.length; i++) {
       if (fl[i].x - fl[i - 1].x < 80 && Math.abs(fl[i].y - fl[i - 1].y) < 6) {
