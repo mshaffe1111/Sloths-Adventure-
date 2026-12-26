@@ -11,10 +11,12 @@ import { setDifficulty } from './difficulty.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import type { StageHint } from './protoStage.ts';
 import { RealPlay } from './realPlay.ts';
+import { forgetSent } from './tipMemory.ts';
+import { GAVE_AWAY_LINE, ROCK_HIT_LINE } from './w4Play.ts';
 import { RUDE_LINES } from './w5Rude.ts';
 import type { PieceHost, StagePiece } from './stagePiece.types.ts';
 
-type Inside = { pieces: StagePiece[]; pieceHost: PieceHost; proto?: { hints: StageHint[]; w4?: { rocks?: unknown[]; monkeys?: unknown[] } } };
+type Inside = { pieces: StagePiece[]; pieceHost: PieceHost; proto?: { hints: StageHint[]; w4?: { rocks?: Array<{ x: number; land: number }>; monkeys?: Array<{ job: string; x: number; y: number; x0: number; x1: number }> }; w5?: { rude?: { tugs?: Array<{ x: number; y: number; refuse?: boolean }> } } } };
 const LEVELS = Object.keys(DIRECT_LEVELS), start = (id: string) => { setDifficulty('normal'); const sim = new RealPlay(id, 1); return { sim, e: sim.e as unknown as Inside }; };
 
 test('help a piece sends, under any name, is said on Normal and on Easy, and never on Quiet: every hand-made level', () => {
@@ -36,14 +38,19 @@ test('every line a hand-made level lays at a place, and every line its pieces te
   assert.ok(n > 200, `${n} lines`); assert.deepEqual(mute, []);
 });
 
-/** QUIET ON NORMAL AS THEY WERE ON 12-26: lines of the kits themselves, said after something went wrong, in levels that are live. Whether Normal gets to hear them is the lead's to say; the list only gets shorter */
-const STILL_QUIET: ReadonlyArray<readonly [string, string]> = [
-  ['4-1', 'Ouch! Stop before the shadow, and go once the rock has fallen'], ['4-5', 'Ouch! Stop before the shadow, and go once the rock has fallen'], ['4-8', 'Ouch! Stop before the shadow, and go once the rock has fallen'],
-  ['4-8', 'It gave you away! Knock some fruit down, and it will be too busy to look'], ['5-7', RUDE_LINES.refuse],
-];
-test('the kits\' own lines Normal does not hear are these five, and no more', () => {
-  for (const [id, text] of STILL_QUIET) assert.equal(start(id).sim.shows({ text }, 'reminders'), false, `${id}: "${text}" is heard now: take it off the list`);
-  assert.deepEqual(LEVELS.filter((id) => start(id).e.proto?.w4?.rocks?.length), STILL_QUIET.filter(([, t]) => t.startsWith('Ouch')).map(([id]) => id), 'levels with falling rocks');
+/** his own miss, in the real engine on Normal, he standing where it goes wrong: what Dot then says that Normal hears */
+function heardAfter(id: string, at: (e: Inside) => { x: number; y: number }, words: string, seconds = 20): number {
+  const { sim, e } = start(id), q = at(e); sim.stand(q.x, q.y); sim.safe = false; sim.p.invincibleTimer = 0; let n = 0;
+  for (let i = 0; i < seconds * 30; i++) { if (i % 60 === 0 && Math.hypot(sim.p.x - q.x, sim.p.y - q.y) > 30) sim.stand(q.x, q.y); sim.frame({}); }
+  for (const l of sim.said) if (l.text === words && sim.shows(l, 'reminders') && !sim.shows(l, 'quiet')) n++;
+  return n;
+}
+test("the kits' own lines after it went wrong are heard on Normal, once each: a rock that hit him, a lookout that saw him, the drawer she will not open", () => {
+  forgetSent();
+  const rocks = LEVELS.filter((id) => start(id).e.proto?.w4?.rocks?.length); assert.deepEqual(rocks, ['4-1', '4-5', '4-8']);
+  for (const id of rocks) assert.equal(heardAfter(id, (e) => { const r = e.proto!.w4!.rocks![0]; return { x: r.x, y: r.land }; }, ROCK_HIT_LINE), 1, `${id}: hit by its first rock, again and again`);
+  assert.equal(heardAfter('4-8', (e) => { const m = e.proto!.w4!.monkeys!.find((q) => q.job === 'lookout')!; return { x: (m.x0 + m.x1) / 2, y: m.y }; }, GAVE_AWAY_LINE), 1, '4-8: seen by a lookout');
+  assert.equal(heardAfter('5-7', (e) => { const g = e.proto!.w5!.rude!.tugs!.find((q) => q.refuse)!; return { x: g.x, y: g.y }; }, RUDE_LINES.refuse), 1, '5-7: at the drawer');
 });
 
 test('and this sees a mute one (planted): the same words sent as plain talk are never heard on Normal', () => {
