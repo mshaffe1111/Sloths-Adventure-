@@ -14,7 +14,7 @@ test('he only walks: over the first gap on air, up the step, off it, and still h
   const { sim, p, big, piece } = toy();
   sim.stand(A.she - 200, big[0].y);
   let air = 0;
-  for (let t = 0; t < 14 && p.x < big[1].x + big[1].width - 30; t += DT) { sim.frame({ right: true }); if (piece.has === 'hangs') air += DT; }
+  for (let t = 0; t < 24 /* (the firefly has her for three rounds on the way) */ && p.x < big[1].x + big[1].width - 30; t += DT) { sim.frame({ right: true }); if (piece.has === 'hangs') air += DT; }
   assert.equal(piece.has, 'walks');
   assert.ok(air > 0.8 && air < 2, `on air ${air.toFixed(1)} s`);
   assert.ok(!piece.log.some((l) => l.what === 'fell' || l.what === 'push'));

@@ -1,3 +1,5 @@
+import type { MothRow } from './moth.ts';
+import { mothRides } from './mothReach.ts';
 import { boughY } from './nightTree.ts';
 import type { NightTreeLaid } from './pieces/nightTreePiece.ts';
 import type { HomeRow } from './homeFlowers.ts';
@@ -142,6 +144,8 @@ const NIGHT_ROWS: Readonly<Record<string, { kind: string; at(row: never): Place[
   nightTree: { kind: 'night tree', at: (r: NightTreeLaid) => { const out: Place[] = []; for (let t: NightTreeLaid | undefined = r; t; t = t.next) if (t.row.beasts.length) for (const b of t.row.boughs) { const y = boughY(t.row, b.up); out.push({ x0: t.row.x + b.x0, x1: t.row.x + b.x1, top: y, bottom: y }); } return out; } }, // (8-8: the boughs its animals stroll on, tree after tree)
   // (8-6: over all the air between its first crown and its last bed, a storey over the one to under the other. He crosses it in the air, so it counts where he comes to the ground on both sides of it, and the level check comes to the far side only by flying it: swoopView.ts; ENG-SWIM)
   swoop: { kind: 'flight', at: (r: SwoopRow) => { const c = crestsOf(r), a = c[0], b = c[c.length - 1]; return a && b ? [{ x0: a.x + a.flat[1], x1: b.x - b.flat[0], top: Math.min(a.y, b.y) - 260, bottom: Math.max(a.y, b.y) + 260 }] : []; } },
+  // (8-5: from where he takes her feet to where she lets him down, ride after ride, as the level check goes: mothReach.ts; ENG-W5F)
+  moths: { kind: 'moth rides', at: (r: readonly MothRow[]) => mothRides(r).map((q) => ({ x0: Math.min(q.from.x, q.to.x), x1: Math.max(q.from.x, q.to.x), top: Math.min(q.from.y, q.to.y), bottom: Math.max(q.from.y, q.to.y) })) },
 };
 const nightLaid = (s: object): Array<Place & { kind: string }> => Object.entries(NIGHT_ROWS).flatMap(([row, q]) => { const v = (s as Record<string, unknown>)[row]; return v ? q.at(v as never).map((k) => ({ ...k, kind: q.kind })) : []; });
 /** the pieces of `kind` (DIRECT_PIECE_ROWS) in the BUILT stage, by its list of the row's name */
@@ -465,7 +469,7 @@ test('a hand-made World 6 level holds the tide or the open gray water, built and
 });
 
 test("World 8's night counts where he can come to it, and nothing else does: each level laid by hand by its own kind, which nothing but the thing itself in the BUILT stage gives; that taken out, empty, or lifted out of his reach, it has none", () => {
-  const OWN: Readonly<Record<string, string>> = { '8-1': 'sun leaves', '8-4': 'home flowers', '8-6': 'flight', '8-7': 'sleepwalkers', '8-8': 'night tree' }, up = 30000;
+  const OWN: Readonly<Record<string, string>> = { '8-1': 'sun leaves', '8-4': 'home flowers', '8-5': 'moth rides', '8-6': 'flight', '8-7': 'sleepwalkers', '8-8': 'night tree' }, up = 30000;
   const mine = levels.filter((q) => q.worldIndex === 8 && DIRECT_LEVELS[q.id] && !['ascent', 'boss_lair'].includes(q.objectiveType) && !q.secret); assert.deepEqual(mine.map((l) => l.id), Object.keys(OWN), 'every such level is asked by name');
   for (const l of mine) for (const d of ['normal', 'easy'] as const) {
     const s = generateStage(l, d), reach = validateStage(s).reachableIds, kinds = (more: object) => [...new Set(handLaid({ ...s, ...more } as typeof s, reach).map((q) => q.kind))].filter((k) => HAND_KINDS[8].includes(k));
@@ -473,6 +477,7 @@ test("World 8's night counts where he can come to it, and nothing else does: eac
     assert.deepEqual(kinds(Object.fromEntries(Object.keys(NIGHT_ROWS).map((r) => [r, undefined]))), [], `${l.id} (${d}): none laid`);
     if (l.id === '8-1') { const w = s.sun!, but = (leaves: typeof w.row.leaves) => kinds({ sun: { ...w, row: { ...w.row, leaves } } }); assert.deepEqual(but([]), [], 'a shadow and no leaf'); assert.deepEqual(but(w.row.leaves.map((q) => ({ ...q, y: q.y - up }))), [], 'out of his reach'); }
     if (l.id === '8-4') { const but = (flowers: (q: HomeRow) => HomeRow['flowers']) => kinds({ homeFlowers: s.homeFlowers!.map((q) => ({ ...q, flowers: flowers(q) })) }); assert.deepEqual(but(() => []), [], 'a road and no flower'); assert.deepEqual(but((q) => q.flowers.map((f) => ({ ...f, floor: f.floor - up }))), [], 'out of his reach'); }
+    if (l.id === '8-5') { const w = s.moths!; assert.deepEqual(kinds({ moths: w.filter((q) => !mothRides([q]).length) }), [], 'she is there and carries him nowhere'); assert.deepEqual(kinds({ moths: w.map((q) => ({ ...q, y: q.y - up, meets: q.meets && { ...q.meets, roof: q.meets.roof - up, top: q.meets.top - up }, lift: undefined, quiet: undefined, lamps: undefined, fly: undefined })) }), [], 'out of his reach'); }
     if (l.id === '8-7') { const w = s.sleepwalk!; assert.deepEqual(kinds({ sleepwalk: { ...w, gaps: [] } }), [], 'walkers and no gap to bridge'); assert.deepEqual(kinds({ sleepwalk: { ...w, gaps: w.gaps.map((g) => ({ ...g, y: g.y - up })) } }), [], 'out of his reach'); }
     if (l.id === '8-8') { const change = (t: NightTreeLaid, row: (q: NightTreeLaid['row']) => NightTreeLaid['row']): NightTreeLaid => ({ ...t, row: row(t.row), ...(t.next ? { next: change(t.next, row) } : {}) }), w = s.nightTree!; assert.deepEqual(kinds({ nightTree: change(w, (q) => ({ ...q, beasts: [] })) }), [], 'a tree with nobody in it'); assert.deepEqual(kinds({ nightTree: change(w, (q) => ({ ...q, floor: q.floor - up })) }), [], 'out of his reach'); }
   }

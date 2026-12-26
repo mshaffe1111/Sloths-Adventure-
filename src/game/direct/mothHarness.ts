@@ -68,7 +68,7 @@ function lightRun(edge: number, F: number, H: number, end: number, L: Lamps = LI
     if (q.petal) petals.push({ x: e + q.petal[0], y: F - q.petal[1] });
     b = e + q.gap; F -= q.high; e = b + (k === L.gaps.length - 1 ? end : L.bank);
     if (beats.length) beats[beats.length - 1].x1 = b;
-    beats.push({ name: `past the lamps, ${k + 1}`, x0: b, x1: e, floors: [down(b, e, F, H)], flags: [{ x: k === L.gaps.length - 1 ? e - 160 : b + 140, floor: F }] });
+    beats.push({ name: `past the lamps, ${k + 1}`, x0: b, x1: e, floors: [down(b, e, F, H)], flags: [{ x: k === L.gaps.length - 1 ? e - 160 : b + 160, floor: F }] });
   });
   return { beats, x: e, F, row: { x: lamps[0].waits.x, y: lamps[0].waits.y, x1: b - 40, buds: [], lamps, petals, /** (in the dark, from lamp to flower) */ holds: 2.6 } };
 }
@@ -145,7 +145,7 @@ export function mothLayout(part: MothPart, _s: Setting): DirectLayout {
   if (part === 'whole') {
     // (and there is a door again: the way out)
     const B = HOME_BANK, great = { x: x + GREAT_MOON.off, y: F - GREAT_MOON.up, r: GREAT_MOON.r }, lands = { x: great.x + B.on, y: F - B.up }, x0 = lands.x - B.before, x1 = lands.x + B.past;
-    beats[beats.length - 1].x1 = x0; beats.push({ name: 'the way out', x0, x1, floors: [down(x0, x1, lands.y, H)], flags: [{ x: lands.x + 330, floor: lands.y }] });
+    beats[beats.length - 1].x1 = x0; beats.push({ name: 'the way out', x0, x1, floors: [down(x0, x1, lands.y, H)], flags: [{ x: lands.x + 80, floor: lands.y }] });
     return { width: x1, height: H, spawn: { x: 200, floor: F0 + W0 }, exit: { x: lands.x + B.door, floor: lands.y }, gray: 'night', shrineQuiet: true, fall: 'heart', beats, moths, greatMoth: { ...great, lands } };
   }
   return { width, height: H, spawn: { x: 200, floor: way ? F0 + W0 : F0 }, exit: { x: moon ? width - 120 : x - 60, floor: F }, // (the level's wall stands at it: past the moon)

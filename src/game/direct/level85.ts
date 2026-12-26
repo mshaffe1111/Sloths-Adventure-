@@ -19,7 +19,7 @@ export function level85Layout(s: Setting): DirectLayout {
   // one petal on each bank, the first on the wood's floor; never two on a screen, none where a flag or the fern stands
   let last = L.spawn.x + 150 - PETALS.apart; const beats = L.beats.map((b): Beat => {
     const petals: NonNullable<Beat['petals']> = [];
-    for (const f of (b.floors ?? []).filter((q) => q.x1 - q.x0 > 2 * PETALS.edge && q.style === 'moss_stone' && !(q as { kit?: true }).kit).sort((p, q) => p.x0 - q.x0)) for (let x = f.x0 + PETALS.edge; x <= f.x1 - PETALS.edge; x += 60) {
+    for (const f of (b.floors ?? []).filter((q) => q.x1 - q.x0 > 2 * PETALS.edge && q.style === 'moss_stone' && !(q as { kit?: true }).kit).sort((p, q) => p.x0 - q.x0)) for (let x = f.x0 + PETALS.edge; x <= f.x1 - PETALS.edge; x += 20) {
       if (x - last < PETALS.apart || (b.flags ?? []).some((q) => Math.abs(q.x - x) < 90) || (b.finds ?? []).some((q) => Math.abs(q.x - x) < 160) || x > L.exit.x - 200) continue; petals.push({ x, floor: f.y, n: 1 }); last = x;
     }
     return petals.length ? { ...b, petals } : b;

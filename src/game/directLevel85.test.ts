@@ -10,6 +10,8 @@ import { mothPaintLayout } from './direct/mothHarness.ts';
 import type { OneMothPiece } from './pieces/oneMothPiece.ts';
 import { levelConfig, RealPlay } from './realPlay.ts';
 import { calculateLevelStars } from './rules.ts';
+import { validateStage } from './levelCheck.ts';
+import { mothRides } from './mothReach.ts';
 import { generateStage } from './stageGenerator.ts';
 
 const her = (r: RealPlay) => (r.e as unknown as { pieces: OneMothPiece[] }).pieces.find((q) => q.kind === 'moth')!;
@@ -29,4 +31,11 @@ test('the third star is for the four petals that hang where only she brings him,
 for (const s of ['normal', 'easy'] as const) test(`${s}: a hand plays it from its start to its door, sure or late; and every fall on the way ends on a bank of its own`, () => {
   for (const [who, seed] of [['quick', 1], ['typical', 1], ['typical', 2]] as const) { let air = 0, most = 0; const q = playMothLevel(s, who, seed, level85Layout, (sim, P) => { air = sim.p.grounded || P.carries() || P.on || P.stand || (P.moon?.t ?? -1) >= 0 ? 0 : air + 1 / 30; most = Math.max(most, air); });
     assert.ok(q.out, `${who} ${seed}: ${q.at}`); assert.ok(q.t < 200, `${q.t}`); assert.ok(most < 2.6, `in the air by himself for ${most.toFixed(1)} s`); }
+});
+
+test('the level check comes to the shrine in her feet, ride after ride, on both settings; planted: any one of her flown away, and it does not', () => {
+  for (const d of ['normal', 'easy'] as const) {
+    const s = generateStage(levelConfig('8-5'), d); assert.deepEqual(validateStage(s).errors, [], d);
+    s.moths!.forEach((m, k) => { if (!mothRides([m], s.greatMoth).length) return; assert.notEqual(validateStage({ ...s, moths: s.moths!.filter((_, i) => i !== k) }).errors.length, 0, `${d}: she is not there in row ${k}, and the check goes past`); });
+  }
 });

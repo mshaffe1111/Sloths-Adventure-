@@ -10,6 +10,7 @@
 import { mudDug } from './softMud.ts'; // (ENG-W6MUD)
 import { dugView, dugWalls } from './dugView.ts';
 import { faceView } from './faceView.ts';
+import { floorOf, mothRides } from './mothReach.ts'; // (ENG-W5F)
 import { swoopView } from './swoopView.ts'; // (ENG-SWIM)
 import { tideCheck } from './tideCheck.ts';
 import { waysCheck } from './waysCheck.ts'; // (ENG-W6MUD)
@@ -1535,6 +1536,8 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
 
     // (the throw off a leaf that folds, 8-1: sunLeaves.ts; ENG-W5T)
     if (stage.sun) { const { row, ids } = stage.sun; for (const q of sunThrows(row)) { const to = plats.find((p) => Math.abs(p.y - q.y) < 2 && p.x <= q.x && p.x + p.width >= q.x); if (to) link(`p${ids[q.from]}`, pid(to)); } }
+    // (in the feet of the offended moth, 8-5: mothReach.ts; ENG-W5F)
+    if (stage.moths) for (const r of mothRides(stage.moths, stage.greatMoth)) { const a = floorOf(ground, r.from), b = floorOf(ground, r.to); if (a && b) link(pid(a), pid(b)); }
     // (ENG-W6CLAW: the marked roots' undersides, clawReach.ts: rolled to, caught, let go of)
     if (stage.clawRoots?.length) for (const [a, b] of clawLinks(stage.clawRoots, ground, allowGlide, allowDouble)) link(a, b);
 
