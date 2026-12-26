@@ -51,7 +51,7 @@ export const BENT = {
   /** a finger down and up this soon that went nowhere is a tap (ms): nobody is thrown by it */ tap: 280,
 } as const;
 /** the breath (s): out, a still moment, in, a still moment; `adds`: at its height it bends every tree by this much of his thumb's full bend, all by itself */
-export const BREATH = { out: 1.6, hold: 0.5, in: 1.6, adds: 0.45 } as const;
+export const BREATH = { out: 1.6, hold: 0.35, in: 1.6, adds: 0.45 } as const;
 export const BREATH_ROUND = BREATH.out + BREATH.in + 2 * BREATH.hold;
 /** the breath at t: 1 blowing out (to the left) at its height, -1 drawing in, 0 still */
 export function breathAt(t: number): number {
@@ -62,7 +62,7 @@ export function breathAt(t: number): number {
 }
 
 /** THE SPOILT SLEEP (s): two short breaths that give little, then the long one, and in again. `low`: how high a short one is, of the long one */
-export const ROUGH = { short: 0.55, gap: 0.3, low: 0.25, long: 1.6, hold: 0.45, in: 1.2, rest: 0.4 } as const;
+export const ROUGH = { short: 0.5, gap: 0.25, low: 0.25, long: 1.6, hold: 0.3, in: 1.05, rest: 0.25 } as const;
 export const ROUGH_ROUND = 2 * (ROUGH.short + ROUGH.gap) + ROUGH.long + ROUGH.hold + ROUGH.in + ROUGH.rest;
 export function roughAt(t: number): number {
   let u = ((t % ROUGH_ROUND) + ROUGH_ROUND) % ROUGH_ROUND;
@@ -92,7 +92,7 @@ export function rowAt(t: number): number {
   return u > 0 && u < ROW.in ? -hump(u / ROW.in) : 0;
 }
 /** THE PINNED TREE: how far it is bent under the sleeper; he is on it, it stirs, it rolls off (s) */
-export const PINNED = { k: 1.33, near: 74, stirs: 0.45, rolls: 0.9 } as const;
+export const PINNED = { k: 1.33, near: 136, stirs: 0.45, rolls: 0.9 } as const;
 /** THE COUGH (s): dark in there; the tickle, a lump that jumps up inside the rock, `hcks` times; the great breath in; and out, over the whole day */
 export const COUGH = { dark: 1.5, tickle: 1.5, hcks: 3, draw: 0.8, flies: 2.8, high: 330 } as const;
 

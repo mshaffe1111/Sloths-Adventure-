@@ -240,9 +240,9 @@ const onFoot = (t: Toy, to: BentTreeRow, most = 25) => {
   }
   return time(t) - from;
 };
-test('the whole level, twenty-four trees and three walks: every ledge can be had with the bend its tree asks for, at its moment, on both settings; the walks on foot; no heart is lost', () => {
+test('the whole level, twenty-eight trees and three walks: every ledge can be had with the bend its tree asks for, at its moment, on both settings; the walks on foot; no heart is lost', () => {
   for (const setting of ['normal', 'easy'] as const) {
-    const t = toy('whole', setting), hp = t.e.player.hp, rows = t.P.rows; assert.equal(rows.length, 24);
+    const t = toy('whole', setting), hp = t.e.player.hp, rows = t.P.rows; assert.equal(rows.length, 28);
     for (let i = 0; i < rows.length; i++) {
       if (t.P.state === 'off') onFoot(t, rows[i]);
       t.until(() => t.P.at === rows[i] && (t.P.state === 'on' || t.P.state === 'pinned'), 330, `on tree ${i + 1}`);
@@ -266,11 +266,11 @@ test('the high ledge at the foot: from the ground no jump gets him up; from the 
     assert.equal(got, up, up ? 'off its back' : 'from the ground'); }
 });
 test('off the edge of a walk he loses nothing: back on the tree under it, or, over nothing at all, set down where he stood', () => {
-  const t = toy('whole'), p = t.e.player as unknown as { x: number; y: number; vx: number; vy: number; grounded: boolean; hp: number }, R = t.P.rows, W = R[10].land!, hp = p.hp;
+  const t = toy('whole'), p = t.e.player as unknown as { x: number; y: number; vx: number; vy: number; grounded: boolean; hp: number }, R = t.P.rows, L = R.findIndex((q) => q.land), W = R[L].land!, hp = p.hp;
   Object.assign(p, { x: W.x, y: W.floor, vx: 0, vy: 0, grounded: true }); for (let i = 0; i < 5; i++) t.sim.frame();
   for (let i = 0; i < 160 && t.P.state === 'off'; i++) t.sim.frame({ left: true });
-  assert.ok(t.P.at === R[10] && p.hp === hp, 'on the tree under it');
-  const u = toy('whole'), q = u.e.player as unknown as typeof p, X = R[11].ledge!.x1 - 12, Y = R[11].floor;
+  assert.ok(t.P.at === R[L] && p.hp === hp, 'on the tree under it');
+  const u = toy('whole'), q = u.e.player as unknown as typeof p, X = R[L + 1].ledge!.x1 - 12, Y = R[L + 1].floor;
   Object.assign(q, { x: X, y: Y, vx: 0, vy: 0, grounded: true }); for (let i = 0; i < 5; i++) u.sim.frame();
   let low = q.y; for (let i = 0; i < 130; i++) { u.sim.frame({ right: i < 40 }); low = Math.max(low, q.y); }
   assert.ok(low > Y + 150 && Math.abs(q.y - Y) < 4 && q.hp === hp, `${low - Y} under it, now at ${q.x - X},${q.y - Y}`);
