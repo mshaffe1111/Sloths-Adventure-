@@ -214,6 +214,9 @@ export function stageSheets(cfg: Pick<LevelConfig, 'id' | 'worldIndex' | 'object
   //  with their copies, and its own world's props late; ENG-LIGHT, 12-22)
   const made = !!HAND_STAGES[cfg.id] || !!W2_STAGES[cfg.id] || !!DIRECT_LEVELS[cfg.id];
   const built = !cfg.secret && ((sw.hand && made) || isGen2Stage(cfg) || listed);
+  // [ENG-W6MUD] (no dressing is laid on a direct level: the game returns it as its file made it (stageGenerator.ts generateStageOn), before addDress. Its two dressing sheets,
+  //  0.3 to 1.1 MB, were fetched for nothing before it opened; dressLoad.test.ts holds that a level that lays a piece loads its sheet, and one that lays none does not)
+  const direct = !cfg.secret && !!DIRECT_LEVELS[cfg.id];
   const hasKit = w === 1 || !!KIT_FRAMES[w];
   const out: string[] = [];
   // (as engine.ts decides paintKit: a hand-built stage always, any other with a kit of its own when painting is on, never a boss lair)
@@ -225,7 +228,7 @@ export function stageSheets(cfg: Pick<LevelConfig, 'id' | 'worldIndex' | 'object
   }
   if (built && w >= 2 && w <= 5) out.push(`w${w}-props`);
   // (Worlds 1, 2 and 5 on their built stages, and Worlds 8-10 on every stage: the dressing sets' sheet, artDress.ts dressSets)
-  if (((built && (w === 1 || w === 2 || w === 5)) || w >= 8) && cfg.objectiveType !== 'boss_lair') out.push('dress');
+  if (((built && !direct && (w === 1 || w === 2 || w === 5)) || w >= 8) && cfg.objectiveType !== 'boss_lair') out.push('dress');
   // (Worlds 8-10: the pieces set into their banks' faces, w810FaceArt.ts)
   if (w >= 8 && cfg.objectiveType !== 'boss_lair') out.push('faces810');
   // (World 8's fungus steps and knot perches: 8-2's and 8-5's steps, 8-3's perches)
@@ -284,7 +287,7 @@ export function stageSheets(cfg: Pick<LevelConfig, 'id' | 'worldIndex' | 'object
   // stage of World 1, 2 or 5 the first dressing sheet too, artDress.ts dressSets)
   if (w <= 7 && DRESS_NEW_URLS[w] !== undefined && cfg.objectiveType !== 'boss_lair' && !cfg.secret) {
     if (!built && (w === 1 || w === 2 || w === 5)) out.push('dress');
-    out.push(`dress:${w}`);
+    if (!direct) out.push(`dress:${w}`);
   }
   // Dot's perched poses: she perches in every stage (not her own flight, nor Meeca's stage, which has no Dot)
   out.push('perch');

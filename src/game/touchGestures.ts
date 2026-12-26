@@ -1180,6 +1180,14 @@ export class TouchGestures {
     if (!m) return null;
     return { x: m.ax, y: m.ay, dir: this.heldDir === 'left' ? -1 : this.heldDir === 'right' ? 1 : 0 };
   }
+  /** the finger that steers, and where it is now, across (css px); null: none does. It may send him no way; `lean`: the way it is over all the same (0: none). A thumb that lay still while a piece had
+   *  the thumbs leans, and is not heard till it moves a px: its push is as old as any (freshThumb.ts) */
+  steerFinger(): { id: number; x: number; lean: -1 | 0 | 1 } | null {
+    const m = this.mover();
+    if (!m) return null;
+    const d = m.x - m.ax;
+    return { id: m.id, x: m.x, lean: this.vine() || Math.abs(d) <= TUNING.moveDead ? 0 : d > 0 ? 1 : -1 };
+  }
 
   // ───────────────────────────── steering ─────────────────────────────
 
