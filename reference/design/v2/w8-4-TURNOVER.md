@@ -3,7 +3,7 @@
 
 ## Not done, worst first
 1. **`stageQuality.test.ts` whole on 954240ea9**: stopped here, ENG-W6MUD runs it on the joined tree. The numbers it asks of 8-4: quick 124.4 s (95 or more), ordinary 126.3 s (125 or more). The second is close.
-2. **The 222 gen2 test files**: 38 were through and none failed; one more, chaseLay.test.ts, was cut off at 4 minutes; the others were not run. The release's full run covers them.
+2. **The 222 gen2 test files**, on 6cb07219f: 92 passed, 11 were cut off at 4 minutes without a result (chaseLay.test.ts, dark.test.ts, darkBots.test.ts, darkBotsCatch.test.ts, darkBotsLip.test.ts, flagClear.test.ts, game.test.ts, graph.test.ts, hazardAsks.test.ts, judgedDrop.test.ts, lureBots.test.ts), 119 were not run. The release's full run covers them.
 3. **drawcheck, clipcheck and the speed walk** passed on 6cb07219f (DIRECT-64: 0.61 of 4-3 upright, 0.55 sideways); not run again with the four slim trees and the slower arch.
 4. **The recorded roads** (`qa-reports/DIRECT-84/road/8-4.json`, and DIRECT-64's) fit the level as it was before 954240ea9: the times at the tree and over the arch have changed. Record them again before the next speed walk (DIRECT-64's road84.mts.txt).
 5. After the release: Easy sets the slow hand back as often as Normal (about 3 a play). No child has met the cold one in the dark.
