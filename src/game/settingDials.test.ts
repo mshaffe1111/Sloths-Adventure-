@@ -17,7 +17,7 @@ import { buildGen2Stage } from './gen2/pipeline.ts';
 import { listedStage } from './gen2/listed.ts';
 import type { Difficulty } from './difficulty.ts';
 import type { LevelConfig } from './types.ts';
-import { rolledOf, rolledSample } from './rolledSample.ts';
+import { rolledOf, rolledSample, rollAgain } from './rolledSample.ts';
 
 const cfgOf = (id: string) => ({ ...generateAllLevels().find((l) => l.id === id)!, unlocked: true });
 /** a config that writes down the dials each time the build reads it (the build reads its config from start to end) */
@@ -162,6 +162,7 @@ test("R-165.258: 8-5 lays its tayra on Easy as on Normal, built as a phone build
   assert.deepEqual(plan(e), plan(n), "and lays Normal's plan");
 });
 // (every stage of World 8 the generator still makes, by looking: 8-5 and 8-9 in 0.10.28; one laid by hand leaves by itself)
+rollAgain(); // (World 8 is laid by hand since 12-26: its old rolls are asked)
 for (const id of rolledOf(Array.from({ length: 9 }, (_, i) => `8-${i + 1}`))) {
   test(`R-165.258: ${id} Easy lays Normal's plan and only Normal's kinds of animal, whatever the caller's dials (layouts 1-2)`, () => {
     const c = cfgOf(id);

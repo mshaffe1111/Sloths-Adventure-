@@ -19,6 +19,8 @@ import { W8_SECTIONS, W8_THEME } from './w8Sections.ts';
 import { W8_BRANCH_SECTIONS } from './w8Branch.ts';
 import { W8_SWING_SECTIONS } from './w8Swing.ts';
 import { W8R_NEW_LINES } from './w8Rooms.ts';
+import { rollAgain } from '../../rolledSample.ts';
+rollAgain(); // (World 8 is laid by hand since 12-26: its old rolls are asked)
 
 const LEVELS = generateAllLevels();
 const cfgOf = (id: string) => ({ ...LEVELS.find((c) => c.id === id)!, unlocked: true });

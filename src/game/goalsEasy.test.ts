@@ -8,6 +8,9 @@ import { generateStage, setLayoutVariant } from './stageGenerator.ts';
 import { generateAllLevels, stageDescription } from './worldsData.ts';
 import { stageSpec } from './stagePlan.ts';
 import { GEN2_STAGES } from './gen2/game.ts';
+import { W8_GAME_STAGES } from './gen2/worlds/w8Game.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { rollAgain } from './rolledSample.ts';
 
 test("LV-24: a gen2 stage's Easy goal is 65% of what it holds, capped at the kid bot's median", () => {
   assert.equal(gen2EasyGoal(19), 12, '65% of 19');
@@ -23,19 +26,23 @@ test("LV-24: a gen2 stage's Easy goal is 65% of what it holds, capped at the kid
 });
 
 test('LV-24: every gen2 stage on Easy asks min(65% of what it holds, the kid bot\'s median)', () => {
-  // (every stage gen2 still rolls: World 8's, since Worlds 5 to 7 are laid by hand)
+  // (every stage of World 8 the roller has a kit for: the last of them was laid by hand on 12-26, so their old rolls are rolled again for this test, and put away after it: rolledSample.ts)
+  const laid = { ...DIRECT_LEVELS }, rolled = Object.keys(GEN2_STAGES); rollAgain();
+  try {
   const levels = generateAllLevels().filter((l) => GEN2_STAGES[l.id] && l.objectiveType !== 'boss_lair');
-  let seen = 0;
+  let seen = 0, counted = 0;
   for (const l of levels) {
     const st = easyStage(withGoals(generateStage({ ...l }, 'easy')));
     if (!st.gen2) continue;
     seen++;
     const have = goalHave(st as never);
     if (!have) continue;
+    counted++;
     const kid = GEN2_STAGES[l.id].easyGoal;
     assert.equal(st.config.targetCount, Math.min(Math.round(have * 0.65), kid ?? Infinity), `${l.id}: Easy asks ${st.config.targetCount} of ${have}`);
   }
-  assert.ok(seen >= 2 && seen === levels.length, `gen2 stages checked: ${seen}`);
+  assert.ok(seen >= 3 && seen === levels.length, `gen2 stages checked: ${seen}`);
+  } finally { Object.assign(DIRECT_LEVELS, laid); for (const id of W8_GAME_STAGES) if (!rolled.includes(id)) delete (GEN2_STAGES as Record<string, unknown>)[id]; }
 });
 
 test("R-165.336: a stage whose design sets its goal (countSet) asks THAT goal in Play, Normal as designed, Easy round(x 0.6), never a share of what it laid", async () => {

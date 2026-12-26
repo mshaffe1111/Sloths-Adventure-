@@ -9,8 +9,9 @@ import assert from 'node:assert/strict';
 import '../headlessDom.ts';
 import { generateAllLevels } from '../worldsData.ts';
 import { generateStage, setLayoutVariant } from '../stageGenerator.ts';
-import { rolledOf, rolledSample } from '../rolledSample.ts';
+import { rolledOf, rolledSample, rollAgain } from '../rolledSample.ts';
 import { RealPlay } from '../realPlay.ts';
+rollAgain(); // (World 8 is laid by hand since 12-26: its old rolls are asked)
 
 const build = (id: string, layout: number, diff: 'normal' | 'easy') => {
   const cfg = generateAllLevels().find((l) => l.id === id)!;

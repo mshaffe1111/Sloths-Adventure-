@@ -14,3 +14,6 @@ export function rolledSample(...ids: readonly string[]): string {
   if (!id) throw new Error(`none of ${ids.join(', ')} is rolled any more: name a stage that is, with what this test needs of it`);
   return id;
 }
+/** The generator's own tests, each in its own process: with every level of World 8 laid by hand (12-26) they would go through an empty list and be green for nothing. So the old rolls its kits can still build are rolled
+ *  again (8-2, 8-6, 8-8 and 8-9 went from the plan with their goals), and what is asked of a roll is asked of these, as long as there is a roller. Put this over the first line that reads the rolled list */
+export const rollAgain = (...ids: readonly string[]): string[] => (ids.length ? ids : ['8-1', '8-3', '8-5']).map((id) => rolledSample(id));
