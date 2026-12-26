@@ -4153,7 +4153,7 @@ export class GameEngine {
         }
       }
       // [ENG-W5F] (its word waits for a line of a piece's, and is dropped if he is far on by then)
-      if (this.flagWord && !this.pieces.some((q) => q.hasTheWord?.())) { if (Math.abs(p.x - this.flagWord.x) < 420) this.addFloatingText('CHECKPOINT!', this.flagWord.x, this.flagWord.y, '#fde047'); this.flagWord = null; }
+      if (this.flagWord && !this.pieces.some((q) => q.hasTheWord?.(this.flagWord!.x))) { if (Math.abs(p.x - this.flagWord.x) < 420) this.addFloatingText('CHECKPOINT!', this.flagWord.x, this.flagWord.y, '#fde047'); this.flagWord = null; }
 
     // --- Fragile Platform Decay ---
     for (const plat of this.platforms) {

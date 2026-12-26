@@ -32,7 +32,7 @@ const lastMoth = (a: number, b: number, F: number): MothRow => { const y = F - M
 
 /** BRING HER ALONG (idea 1, a trial of its own; pieces/alongPiece.ts): she hovers over the first bank; a gap to walk over; a low log; a gap that nobody gets over without her: `gap` wide, `up` higher */
 export const ALONG_WAY = { edge: 860, she: 520, first: 200, bank: 1130, log: [560, 660, 44], /** the firefly comes as he is so far on the bank with her; the middle of its rounds: over the log (flyChase.ts) */ chase: { from: 250, mid: 610 }, gap: 440, up: 150, end: 620, /** two petals (from the edge before them; over that floor), higher than his own two hops: over the firefly's rounds (from the bank's beginning), a push off her near the top of either has it; over the last gap the push that brings him over, a little early */ petals: { first: [610, 452], last: [365, 315] } } as const;
-export type MothPart = 'whole' | 'first' | 'stairs' | 'last' | 'along' | 'light' | 'throw' | 'way' | 'quiet';
+export type MothPart = 'whole' | 'first' | 'stairs' | 'last' | 'along' | 'light' | 'throw' | 'way' | 'quiet' | 'fly';
 /** MOTHS GO TO LIGHT (pieces/mothLightPiece.ts): each gap has its lamps: how far on from the edge, how high over the floor, how far round; the ledge past it: how far from the edge, how much higher. The second has a
  *  petal: a little early he has it; over the third hang two, and she goes round the last one the other way */
 export const LIGHT_WAY = { edge: 760, waits: [-40, 128], bank: 560, gaps: [
@@ -44,6 +44,9 @@ export const LIGHT_WAY = { edge: 760, waits: [-40, 128], bank: 560, gaps: [
 export const THROW_WAY = { edge: 900, bank: 700, gaps: [{ lamps: [{ on: 235, up: 265, r: 118, jar: [150, 60, 106], waits: [-310, 175] }], gap: 412, high: 138 }, { lamps: [{ on: 240, up: 270, r: 118, jar: [150, 60, 94], waits: [-275, 184] }], gap: 418, high: 138 },
   // (the third is a cliff, too high for his two hops: the hook hangs over HIS bank, she sulks up on the cliff, and comes down toward him, to the foot of the light)
   { lamps: [{ on: -186, up: 328, r: 122, foot: true, jar: [360, 60, 96], waits: [120, 330] }], gap: 0, high: 205 }] } as const;
+/** THE LIGHT FLIES AWAY (pieces/mothFlyPiece.ts): she waits so far before the edge and so high; the far ledge is so far off and so much higher; the bank he comes from is so wide, in the whole toy (its jar is the last he threw) */
+export const FLY_WAY = { waits: [-30, 128], gap: 440, high: 90, bank: 620, jar: [-300, 190], edge: 900 } as const;
+const flyRow = (edge: number, F: number, jar: { x: number; y: number }): MothRow => { const W = FLY_WAY, x = edge + W.waits[0], y = F - W.waits[1]; return { x, y, x1: edge + W.gap - 100, buds: [], fly: { jar, x, y, ledge: edge + W.gap, top: F - W.high } }; };
 /** its two gaps and the log, from where its first bank ends (`edge`) on floor F; its last bank reaches to `end` */
 function alongRun(edge: number, F: number, H: number, end: number): { beats: Beat[]; row: MothRow; b2: number; F2: number } {
   const A = ALONG_WAY, o = edge - A.edge, b1 = edge + A.first, e1 = b1 + A.bank, b2 = e1 + A.gap, F2 = F - A.up, log: Floor = { x0: b1 + A.log[0], x1: b1 + A.log[1], y: F - A.log[2], style: 'moss_stone', thin: A.log[2] };
@@ -102,6 +105,10 @@ export function mothLayout(part: MothPart, _s: Setting): DirectLayout {
   if (part === 'along') return alongLayout();
   if (part === 'light') return lightLayout();
   if (part === 'throw') return lightLayout(THROW_WAY);
+  if (part === 'fly') {
+    const W = FLY_WAY, F = 1300, H = F + 620, b = W.edge + W.gap, end = 620; return { width: b + end, height: H, spawn: { x: 200, floor: F }, exit: { x: b + end - 90, floor: F - W.high }, gray: 'night', shrineQuiet: true, fall: 'heart', moths: [flyRow(W.edge, F, { x: W.edge + W.jar[0], y: F - W.jar[1] })],
+      beats: [{ name: 'the bank', x0: 0, x1: b, floors: [down(0, W.edge, F, H)], flags: [{ x: 330, floor: F }] }, { name: 'over', x0: b, x1: b + end, floors: [down(b, b + end, F - W.high, H)], flags: [{ x: b + 200, floor: F - W.high }] }] };
+  }
   // (the whole begins in the wood, so much lower)
   const W0 = WAY_IN.roof + WAY_IN.bank, F0 = part === 'whole' ? 3300 : part === 'last' ? 2000 : 1700, H = F0 + (part === 'whole' ? W0 : 0) + 560, beats: Beat[] = [], moths: MothRow[] = [], way = part === 'whole' ? wayRun(F0 + W0, H) : null, from = way ? way.x : 0;
   if (way) { beats.push(...way.beats); moths.push(way.row); }
@@ -122,7 +129,9 @@ export function mothLayout(part: MothPart, _s: Setting): DirectLayout {
   // (and then he tricks her with a light he throws himself; and only then he says he is sorry, on a bank that is a part of its own)
   if (part === 'whole') {
     moths[moths.length - 1] = { ...moths[moths.length - 1], parts: undefined };
-    const R = lightRun(x, F, H, MOTH_ROW.bank, THROW_WAY); beats[beats.length - 1].x1 = R.beats[0].x0; beats.push(...R.beats); moths.push(R.row); F = R.F; x = R.x;
+    const R = lightRun(x, F, H, FLY_WAY.bank, THROW_WAY); beats[beats.length - 1].x1 = R.beats[0].x0; beats.push(...R.beats); F = R.F; x = R.x;
+    // (and that light was a firefly: its jar springs open)
+    { const L = R.row.lamps!, last = L[L.length - 1]; moths.push({ ...R.row, lamps: [...L.slice(0, -1), { ...last, opens: true as const }] }); moths.push(flyRow(x, F, { x: last.x, y: last.y })); const b = x + FLY_WAY.gap; F -= FLY_WAY.high; beats[beats.length - 1].x1 = b; beats[beats.length - 1].flags = [{ x: R.x - FLY_WAY.bank + 150, floor: R.F }]; x = b + MOTH_ROW.bank; beat('the light has flown', b, x, F, b + 130); }
     moths.push({ x: x - 200, y: F - 220, x1: x, buds: [], parts: true, ends: true });
   }
   const moon = part === 'whole' || part === 'last', width = x + (moon ? GREAT_MOON.sky : 60);

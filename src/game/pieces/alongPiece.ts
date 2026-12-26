@@ -17,7 +17,7 @@ import { drawMoth, drawPetal, overHer, sayWords } from './mothPiece.ts';
 
 /** she hovers so high over a floor (px); his hands reach her from so near across (px); she sulks where she sat so long (s); she heaves him up a step this high at most (px), so fast (s); a fall is over so far
  *  under the bank he left (px), and he is back so far from its edge (px) */
-export const ALONG = { hover: 128, near: 46, /** in the air her wing will do: so near across, up or down (px; READ-1) */ wing: [80, 96], sulks: 1.1, step: 92, heave: 0.3, deep: 330, back: 170, /** he has gone on without her: this far ahead of her (px) she comes after him, never nearer than that by herself, so he always sees her (DIRECT-64) */ trails: 250, /** pushed off over a gap she waits so near the edge of the bank he left (px): one ordinary hop back, and his hands reach her */ edge: 60, /** he jumps to her: coming down so near her (px) he sees her bend toward him, so fast (px/s) */ bends: { from: 210, by: 280 }, /** off an edge she carries him on nearly level so long (s), so fast (px/s), sinking so slowly (px/s); then she can no more (px/s): she has to be worth the two hops he gives up for her */ holds: 1.7, on: 215, sink: 12, tired: 210, /** pushed off she throws him so high: clearly higher than his own two hops (px/s) */ up: 960, /** a petal is his from this near his body or his paws (px) */ petal: 44, /** the picture comes close to him from so far before an edge he walks to with her (px) till so long after (s) */ close: { from: 150, s: 0.55 } } as const;
+export const ALONG = { hover: 128, near: 46, /** in the air her wing will do: so near across, up or down (px; READ-1) */ wing: [80, 96], sulks: 1.1, step: 92, heave: 0.3, deep: 330, back: 170, /** he has gone on without her: this far ahead of her (px) she comes after him, never nearer than that by herself, so he always sees her (DIRECT-64) */ trails: 250, /** pushed off over a gap she waits so near the edge of the bank he left (px): one ordinary hop back, and his hands reach her */ edge: 60, /** he jumps to her: coming down so near her (px) he sees her bend toward him, so fast (px/s) */ bends: { from: 210, by: 280 }, /** off an edge she carries him on nearly level so long (s), so fast (px/s), sinking so slowly (px/s); then she can no more (px/s): she has to be worth the two hops he gives up for her */ holds: 1.7, on: 215, sink: 12, tired: 210, /** pushed off she throws him so high: clearly higher than his own two hops (px/s) */ up: 960, /** a petal is his from this near his body or his paws (px) */ petal: 44, /** sideways the picture goes no wider than this (times): 44 px of him and more (the lead, 12-26); and upright */ side: 1.17, tall: 1.5, /** the picture comes close to him from so far before an edge he walks to with her (px) till so long after (s) */ close: { from: 150, s: 0.55 } } as const;
 const SAYS = ['Sorry!', '...Sorry!', 'SORRY!', 'So sorry!'] as const;
 const BOX = { x0: 0, y0: 0, x1: 0, y1: 0 };
 
@@ -120,8 +120,9 @@ export class AlongPiece implements StagePiece {
       const low = m.y > this.home.y + 12 && Math.abs(dx) > 30, k = low ? Math.min(1, by / Math.abs(dy)) : 0;
       if (low) { m.y += dy * k; m.vx = 0; } else if (d < 3) { m.mode = 'wait'; m.t = 0; m.vx = m.vy = 0; } else { m.x += (dx / d) * by; m.y += (dy / d) * by; m.vx = dx; }
     } else m.t += dt;
+    const tall = host.view.h > host.view.w;
     // (the chase: all of it, the ground under it and the petal over it)
-    const C = m.row.chase; if (C && (this.has === 'tows' || (this.fly.is === 'away' && this.fly.t < 1.2)) && Math.abs(p.x - C.mid) < 420) { const q = m.row.petals?.[C.petal]; BOX.x0 = Math.min(p.x - 60, C.mid - 190); BOX.x1 = Math.max(p.x + 60, C.mid + 190); BOX.y0 = q ? q.y - 44 : C.floor - 420; BOX.y1 = C.floor + 24; host.frame({ ...BOX, wide: host.view.h > host.view.w ? 2.05 : CHASE.wide, rate: 4 }); host.focus(BOX); return; }
+    const C = m.row.chase; if (C && (this.has === 'tows' || (this.fly.is === 'away' && this.fly.t < 1.2)) && Math.abs(p.x - C.mid) < 420) { const q = m.row.petals?.[C.petal]; BOX.x0 = Math.min(p.x - 60, C.mid - 190); BOX.x1 = Math.max(p.x + 60, C.mid + 190); BOX.y0 = q ? q.y - 44 : C.floor - 420; BOX.y1 = C.floor + 24; host.frame({ ...BOX, wide: tall ? 2.05 : ALONG.side, rate: 4 }); host.focus(BOX); return; }
     // (him, her, and the edge he comes to)
     const next = this.stood.x1;
     // (he walks out over the edge and has not noticed: the picture comes close for it)
@@ -129,14 +130,14 @@ export class AlongPiece implements StagePiece {
       // (unless petals hang over this gap: then he has to choose just now, and they and the far edge stay in the picture, both ways up)
       const over = (m.row.petals ?? []).filter((q, k) => !this.got[k] && q.x > p.x - 60 && q.x < next + 520), far = host.platforms.find((q) => !q.broken && q.height > 120 && q.x > next - 4 && q.x < next + 700);
       if (over.length) { for (const q of over) { BOX.y0 = Math.min(BOX.y0, q.y - 40); BOX.x1 = Math.max(BOX.x1, q.x + 40); } if (far) { BOX.x1 = Math.max(BOX.x1, far.x + 60); BOX.y1 = Math.max(BOX.y1, far.y + 30); } }
-      host.frame({ ...BOX, wide: over.length ? 2.05 : 1.02, rate: over.length ? 5 : 7 }); return;
+      host.frame({ ...BOX, wide: over.length ? (tall ? 2.05 : ALONG.side) : 1.02, rate: over.length ? 5 : 7 }); return;
     }
     BOX.x0 = p.x - 60; BOX.x1 = p.x + 300; BOX.y0 = Math.min(p.y - 190, this.has === 'no' ? p.y - 190 : m.y - 50); BOX.y1 = p.y + 60;
     if (next - p.x < 420 && next > p.x - 500) BOX.x1 = Math.max(BOX.x1, Math.min(p.x + 640, next + 420));
     if (this.has === 'no' && Math.abs(m.x - p.x) < 560) { BOX.x0 = Math.min(BOX.x0, m.x - 80); BOX.x1 = Math.max(BOX.x1, m.x + 80); }
     // (petals ahead: he sees them before he has to choose)
     (m.row.petals ?? []).forEach((q, k) => { if (!this.got[k] && q.x > p.x - 120 && q.x < p.x + 460) { BOX.y0 = Math.min(BOX.y0, q.y - 34); BOX.x1 = Math.max(BOX.x1, q.x + 40); } });
-    host.frame({ ...BOX, wide: 1.9, rate: 3 });
+    host.frame({ ...BOX, wide: tall ? ALONG.tall : ALONG.side, rate: 3 });
   }
   /** the firefly by itself, and is it time for it */
   private flies(dt: number, host: PieceHost) {

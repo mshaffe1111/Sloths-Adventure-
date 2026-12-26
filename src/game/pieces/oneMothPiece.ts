@@ -9,6 +9,7 @@ import type { GreatMoth, Moth, MothRow } from '../moth.ts';
 import { AlongPiece, near } from './alongPiece.ts';
 import { MothPiece } from './mothPiece.ts';
 import { MothLightPiece } from './mothLightPiece.ts';
+import { MothFlyPiece } from './mothFlyPiece.ts';
 import { MothMeetPiece } from './mothMeetPiece.ts';
 import { MothQuietPiece } from './mothQuietPiece.ts';
 
@@ -17,7 +18,7 @@ const MOOD = [0, 0.2, 0.35, 0.4, 0.45, 0.6, 0.7] as const;
 /** her back to him on the cliff's top so long (s), before she flies on */
 const AWAY = 0.8;
 
-type Leg = MothPiece | AlongPiece | MothLightPiece | MothMeetPiece | MothQuietPiece;
+type Leg = MothPiece | AlongPiece | MothLightPiece | MothMeetPiece | MothQuietPiece | MothFlyPiece;
 export class OneMothPiece implements StagePiece {
   readonly kind = 'moth';
   readonly layers: readonly PieceLayer[] = ['wall', 'world', 'front'];
@@ -26,15 +27,16 @@ export class OneMothPiece implements StagePiece {
   /** for the hands and the tests: how often she has changed the part */
   readonly went: Array<{ t: number; to: number }> = [];
   constructor(host: PieceHost, private readonly rows: readonly MothRow[], great?: GreatMoth) {
-    this.legs = rows.map((r, i) => (r.along ? new AlongPiece(host, r) : r.lamps ? new MothLightPiece(host, r) : r.meets ? new MothMeetPiece(host, r) : r.quiet ? new MothQuietPiece(host, r) : new MothPiece(host, [r], i === rows.length - 1 ? great : undefined)));
+    this.legs = rows.map((r, i) => (r.along ? new AlongPiece(host, r) : r.lamps ? new MothLightPiece(host, r) : r.meets ? new MothMeetPiece(host, r) : r.quiet ? new MothQuietPiece(host, r) : r.fly ? new MothFlyPiece(host, r) : new MothPiece(host, [r], i === rows.length - 1 ? great : undefined)));
     // (as he first meets her, and where she is quiet, her face is that part's own)
-    let k = 0; this.legs.forEach((q, i) => { q.quiet = i !== 0; if (q instanceof MothMeetPiece || q instanceof MothQuietPiece) return; const mood = MOOD[Math.min(k++, MOOD.length - 1)]; if (q instanceof MothLightPiece) q.mood = mood; this.her(i).mood = mood; });
+    let k = 0; this.legs.forEach((q, i) => { q.quiet = i !== 0; if (q instanceof MothMeetPiece || q instanceof MothQuietPiece || q instanceof MothFlyPiece) return; const mood = MOOD[Math.min(k++, MOOD.length - 1)]; if (q instanceof MothLightPiece) q.mood = mood; this.her(i).mood = mood; });
   }
   get leg(): Leg { return this.legs[this.at]; }
   her(i = this.at): Moth { const q = this.legs[i]; return q instanceof MothPiece ? q.moths[0] : q.m; }
   // (what the hands read)
   get along(): AlongPiece | null { return this.leg instanceof AlongPiece ? this.leg : null; }
   get light(): MothLightPiece | null { return this.leg instanceof MothLightPiece ? this.leg : null; }
+  get flight(): MothFlyPiece | null { return this.leg instanceof MothFlyPiece ? this.leg : null; }
   get moths(): Moth[] { return this.legs.map((_, i) => this.her(i)); }
   get on(): Moth | null { return this.leg instanceof MothPiece ? this.leg.on : null; }
   get stand() { return this.leg instanceof MothPiece ? this.leg.stand : null; }
@@ -42,7 +44,7 @@ export class OneMothPiece implements StagePiece {
   get got(): readonly number[][] { return this.legs.map((q) => (q instanceof MothPiece ? q.got[0] : q.got)); }
   get log() { return this.legs.flatMap((q) => q.log as ReadonlyArray<{ t: number; what: string; x: number; y: number }>).sort((a, b) => a.t - b.t); }
 
-  hasTheWord(): boolean { return !!this.leg.hasTheWord(); }
+  hasTheWord(x?: number): boolean { return !!this.leg.hasTheWord() || (x !== undefined && Math.abs(this.her().x - x) < 190); }
   carries(): boolean { return this.leg.carries(); }
   holdsHim(): boolean { return this.leg.holdsHim(); }
   stops(): boolean { return this.leg instanceof MothPiece && this.leg.stops(); }

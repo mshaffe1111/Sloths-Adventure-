@@ -90,7 +90,7 @@ export class MothLightPiece implements StagePiece {
   busy(): boolean { return this.has || this.chases; }
   /** the jar swings home: a miss, or he has gone on */
   private jarBack() { if (this.jar !== 'lies' && this.jar !== 'back') { this.jar = 'back'; this.jarT = 0; } }
-  leaves() { this.jar = 'lies'; this.has = this.chases = false; this.said = null; this.lits.fill(0); }
+  leaves() { if (!(this.lamps[this.lamps.length - 1]?.opens && this.at >= this.lamps.length - 1)) this.jar = 'lies'; this.has = this.chases = false; this.said = null; this.lits.fill(0); }
   comes(x: number, y: number) { this.a = NaN; this.m.x = x; this.m.y = y; this.m.vx = this.m.vy = 0; this.m.mode = 'home'; }
   idle(dt: number) { for (let k = 0; k < this.got.length; k++) if (this.got[k] > 0) this.got[k] += dt; }
   private get lit(): number { return this.lits[this.at]; }

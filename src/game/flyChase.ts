@@ -9,7 +9,7 @@ export const CHASE = {
   /** her height over the floor at a round's foot (his feet clear a stump), and as he walks under her (px) */
   low: 206, walks: 120, /** slower at the top, faster at the foot (0..1) */ sways: 0.36, /** it flies so long before her (s) and so much higher (px) */ leads: 0.4, over: 34,
   /** how far his body lags behind her (s of her way), at most (px) */ lags: 0.13, most: 46,
-  /** pushed off her he goes up so fast (px/s): lower than elsewhere, so that all of it is in the picture; the petal is his from this near (px) */ up: 800, petal: 60, /** sideways the picture goes no wider than this (times): he stays large enough */ wide: 1.42,
+  /** pushed off her he goes up so fast (px/s): lower than elsewhere, so that all of it is in the picture; the petal is his from this near (px) */ up: 800, petal: 60,
 } as const;
 /** from the moment she goes till she sets him down (s) */
 export const chaseLasts = CHASE.into + CHASE.rounds.reduce((s, r) => s + r.s, 0) + CHASE.on;
