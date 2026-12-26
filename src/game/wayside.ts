@@ -284,7 +284,8 @@ export const WAYSIDE: Record<number, WorldWay> = {
       5: pokey('start', 'I tell myself, "Next branch, then the one after." That\'s all a long way is.'),
       6: petal('half', 'Flicker\'s family blinks on along the branch ahead, one by one.'),
       // (7: none. 8-7 is hand-made, direct/level87.ts: there he goes down as it begins, Dot is awake beside him, and she says there what helps)
-      // (8: none. 8-8 is hand-made, direct/level88.ts, and says its own lines itself, where they belong)
+      // (8-8 is hand-made, direct/level88.ts, and says its own lines itself. This one is the story's, and stays here till 8-5's quiet place has the net to show: the lead, 12-26)
+      8: dot('near', 'Those hunters left a net behind, tied shut with a bow. A bow, Pokey. With loops.'),
     },
     hurt: [
       hDot('Ow. Oh, that was you. I\'m so used to it being me.', 1, 5),
