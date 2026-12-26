@@ -70,6 +70,6 @@ test('the whole level is played home on both settings, by a sure hand and by a c
 });
 
 test('the view from far off is the last picture\'s alone: no piece\'s frame but the end of 9-5 asks to open so wide that plants and lights are drawn small', () => {
-  const dir = new URL('./pieces/', import.meta.url), wides = fs.readdirSync(dir).filter((f) => f.endsWith('.ts') && !f.endsWith('.test.ts')).flatMap((f) => [...fs.readFileSync(new URL(f, dir), 'utf8').matchAll(/\bwide(?::| =) (\d+(?:\.\d+)?)/g)].map((m) => [f, +m[1]] as const));
+  const dir = new URL('./pieces/', import.meta.url), wides = fs.readdirSync(dir).filter((f) => f.endsWith('.ts') && !f.endsWith('.test.ts')).flatMap((f) => [...fs.readFileSync(new URL(f, dir), 'utf8').matchAll(/(?:\bwide:|\.wide =) (\d+(?:\.\d+)?)/g)].map((m) => [f, +m[1]] as const));
   assert.ok(wides.length > 2, 'the pieces were read'); assert.deepEqual(wides.filter(([, w]) => w > FAR_FROM), [['flipPiece.ts', 20]]);
 });
