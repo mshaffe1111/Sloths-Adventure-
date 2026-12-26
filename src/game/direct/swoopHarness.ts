@@ -77,8 +77,10 @@ export const SAFE_WALK = 1310, WALK_PETALS = [[1000, 0], [620, 72]] as const;
  *  (0.82 tries a flight against 0.33; hands.txt). Nor behind the quiet place: the second shadow's way was laid for those, and who followed her there fell. Everything else is the same flight */
 const EASY = 0.85, NARROW = { by: 0.92, least: 370, long: 525 } as const;
 const narrow = (waves: readonly Wave[]): readonly Wave[] => waves.map((w, i) => { if (waves.slice(0, i).some((q) => q.crown?.quiet)) return w; const a = waves[i - 1]?.crown, least = a?.breath || (a?.spring ?? 0) > 400 ? NARROW.long : NARROW.least; return w.air <= least || w.crown?.land ? w : { ...w, air: Math.max(least, Math.round(w.air * NARROW.by)) }; });
+/** (on Easy the air bears him higher through every valley: so much higher hang its petals, the deep ones most, or he has fewer there than on Normal) */
+const higher = (waves: readonly Wave[]): readonly Wave[] => waves.map((w) => (w.petals ? { ...w, petals: w.petals.map(([x, up]) => [x + 20, up + (up < 200 ? EASIER.deep : EASIER.up)] as const) } : w)), EASIER = { up: 70, deep: 135 } as const;
 export function swoopRow(what: SwoopWay = 'six', s: Setting = 'normal'): SwoopRow {
-  const row: SwoopRow = { x: X, y: Y, waves: s === 'easy' ? narrow(ROWS[what]) : ROWS[what], ...(s === 'easy' ? { warm: EASY } : {}) };
+  const row: SwoopRow = { x: X, y: Y, waves: s === 'easy' ? higher(narrow(ROWS[what])) : ROWS[what], ...(s === 'easy' ? { warm: EASY } : {}) };
   if (what === 'whole') return { ...row, ...NIGHT };
   if (what !== 'level' && what !== 'painted') return row;
   // (one wave more, before the others; and the foot of the wood, far under the last bed and well past the hill behind it)
