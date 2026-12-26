@@ -42,13 +42,15 @@ export function tower95(s: Setting): Tower95 {
   const paths: Stand95[][] = [], on = (q: readonly PlateSpot[]): Stand95[] => q.map((p) => ({ x0: p.x - FLIP.w / 2, x1: p.x + FLIP.w / 2, y: p.y }));
   const over = (q: ReadonlyArray<{ x: number; y: number }>, up = 52) => { for (const p of q) petals.push({ x: p.x, floor: p.y - up, n: 1 }); };
 
+  // (the bed of it all, under the lava: a rock over a lower one ends in its own underside, else it is painted on down to the bottom of the world)
+  rock(0, T.right, F + 330, 90);
   // road 0: in from the left, at the foot
-  rock(0, 640, F);
+  rock(0, 640, F, 260);
   const a0 = row(640, F, 1, [[g(110), 0], [g(125), 24], [g(140), 20]]), i0 = a0.x + g(120);
   rock(i0, i0 + 190, F - 40, 260);
   const b0 = row(i0 + 190, F - 40, 1, [[g(135), 26], [g(150), 26], [g(150), -36], [g(140), -30]]);
-  const end0 = Math.max(b0.x + g(130), X - 330);
-  rock(end0, X + 210, F);
+  const end0 = b0.x + g(130);
+  rock(end0, X + 210, F, 260);
   paths.push([{ x0: 0, x1: 640, y: F }, ...on(a0.plates), { x0: i0, x1: i0 + 190, y: F - 40 }, ...on(b0.plates), { x0: end0, x1: X + 210, y: F }]);
   const road0: RoadRow = { lava: F + 150, x0: 0, x1: end0 + 20, plates: [{ x: 420, y: F - FLIP.thin }, ...a0.plates, ...b0.plates] };
   over(a0.plates); over(b0.plates.slice(1, 3)); petals.push({ x: i0 + 95, floor: F - 40, n: 3 });
