@@ -39,7 +39,7 @@
 | Paint check, three parts, 102 stages; engine tools' tests, tierBots, the 1-1 seed check | ___ | REL-52 | ___ |
 | The layout lock | ___ | ENG-W6MUD | ___ |
 | 8-7 played whole in the game, upright and sideways | `149ccb56c` | the lead | home in 2:11 and 2:15, nobody lost (REPORTED) |
-| 8-8 played whole | ___ | the lead | ___ |
+| 8-8 played whole in the game by touch, upright and sideways | `149ccb56c` | the lead | home in 2:40 and 2:54, no heart lost, no page error; one fault found, the fern's tip over the three doors, cured in ___ (REPORTED) |
 | The whole suite and every gate | ___ | GitHub | ___ |
 
 ## Play Store §6
