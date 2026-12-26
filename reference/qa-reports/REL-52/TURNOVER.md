@@ -1,14 +1,16 @@
-# REL-52, the release lane: turnover note (12-26, 1:15 PM ET)
+# REL-52, the release lane: turnover note (12-26, 3:32 PM ET)
 
 ## Where things stand
 - **Live: 0.10.26, "Three stars at the top"**, PR #103, main `b1670be5fa1bc4610ffd698127ad79426233b890` (its tree is the tested `d19f04f2c`), merged 6:09 PM, APK `sloths-adventure-0.10.26-71.apk` 6:13 PM, website 6:57 PM. All green.
 - **0.10.25** the same day: PR #102, website 3:27 PM, APK `sloths-adventure-0.10.25-70.apk`.
 - The text of 0.10.26 is one file, ENG-W6A's: `reference/qa-reports/ENG-W6A/PR-0.10.26.md` on `t-eng-w6a`.
-- **Now: 0.10.27, "Everybody to bed" = main + 8-7 + 8-8** (the lead, 12-26, 1:08 PM). Joiner ENG-W6MUD, branch `t-eng-w6mud-27` (not on GitHub yet at 1:15 PM). This lane is the second reader; a second release tonight with whichever of 8-1, 8-2, 8-4, 8-6 are green.
-  - Version and words: `next/version-0.10.27-with-small-cures.patch`, the lead's yes 2:04 PM; it goes up on ENG-W6A's own branch `t-eng-w6a`; the LAST commit, without [skip ci], pushed only on the lead's word after they have played the head: that push starts the full run.
-  - Ruled today: the net with the bow stands in the old 8-9 till the new 8-5 is in; climbTime and platformPlan read a second layout, no number lowered; 8-7's start gets a rule of its own from ENG-W6HERD (read it hard); map words of rows 7 and 8 only.
-  - To read on the head: old levels unmoved by the lock; no stand-in art; no other World 8 level laid; the shrine's last line (cream, larger, in every world) came with 8-1 and is out unless the lead says yes; `tools/release/hearts27.mts.txt` again for What's New line 4 (0 hearts in 24 wild hands on 4eae0f652).
-  - Scripts: `tools/release/head27.sh`, `run27.sh <run>`, `watch27.sh`, `apk27.sh <run>`.
+- **Now: 0.10.27, "Everybody to bed (8-7 and 8-8)"**, frozen at `59f8dc8d1f114e4e371064fdb4ef4937b34b54cf` on `t-eng-w6a`, run 52004268203 since 3:28 PM (12-26). Green: last hash of the text and a yes to the lead, who opens the pull request; Matt merges. Then `watch27.sh`'s pattern (head.ref is `t-eng-w6a`), `apk27.sh <run>`, `pub.sh <merge commit>`.
+  - The ONE text: `next/PR-0.10.27.md` here. Run 51998918387 on `4f4881911` had one red (a test's list with 8-8).
+  - A second release tonight with whichever of 8-1, 8-2, 8-4, 8-6 are green. For later: 8-7's pink sky on a slow line (0.10.28); 8-8 fetches four sunrise pictures it never shows (417 KB); the shrine's last line in every world comes with 8-1.
+- **Learned on 0.10.27:**
+  - Two right changes to what Dot says cancelled each other at the join; no test of either lane could see it. A join of two such changes is tried on the page with REAL falls (`tools/release/help.mjs`, `easy.mjs`): put him over the water and let the game's own step take the life; a life taken from outside the step proves nothing.
+  - A new rule that measures a way (petals, starts) is asked on the level it was written for AND on what it does not see: 8-7 had no petal, green everywhere, because start and exit stand together.
+  - When a stage becomes hand-made, search its number in every test's list before the run (`grep -rn "'8-8'" src --include=*.test.ts`), also in `gen2/`.
 
 ## What the release lane does after the merge, in this order
 1. `git fetch origin main`; main's tree must be the frozen commit's tree (`git rev-parse <hash>^{tree}` of both).
