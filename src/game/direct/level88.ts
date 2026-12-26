@@ -5,9 +5,10 @@
  *   THE MIDDLE ONE    two pairs of friends, a cat between them, everybody a light sleeper; one of them only pretends. The photo album is in the fern at its foot
  *   THE THREE DOORS   a little one on his back, on tiptoe
  *   THE CROWN         three and the nest. When they are all in bed there is one bed over
+ * A flag at the foot of the second tree and of the third, where he wakes: who puts the phone away comes back to that tree, and those before it are asleep (nightTreePiece.ts respawn).
  * It has no door: he sleeps, a while of nothing but that, and it is over (endsSelf). Easy is the same trees; what is kinder there is the rules' own.
  */
-import type { NightTreeRow } from '../nightTree.ts';
+import { TREE, type NightTreeRow } from '../nightTree.ts';
 import type { TipRow } from '../tiptoe.ts';
 import type { DirectLayout, DirectLevel, Setting } from './lay.ts';
 
@@ -19,10 +20,11 @@ export const TWINS_88 = 'Same cap, same bed.';
 export const WHO_88 = 'And who puts you to bed, Pokey?';
 /** the find of this level: the photo album, crouched for beside a fern */
 export const FIND_88 = 'w8_book';
-export const F = 1200, X = 700, W = 560;
+/** (nobody walks from tree to tree: they stand so near that a flag is never 2,300 px from the last, and so far that none is seen from the next, sideways on a 21:9 phone) */
+export const F = 1200, X = 500, W = 560;
 export const boughs = [{ up: 1, x0: 0, x1: 290 }, { up: 1, x0: 410, x1: W }, { up: 2, x0: 0, x1: 150 }, { up: 2, x0: 270, x1: W }, { up: 3, x0: 0, x1: 225 }, { up: 3, x0: 335, x1: W }], log = { x: 180, w: 84, over: 96 };
 export const ends = (...h: Array<[number, -1 | 1]>) => h.map(([up, end]) => ({ up, end }));
-export const SMALL = 500, BIG = X + SMALL + 1500;
+export const SMALL = 500, BIG = X + SMALL + 800;
 /** LIGHT SLEEPERS: eight to put to bed. Two friends first, by themselves, before anybody sleeps; later two again, and one of them the harpy with wings, whom only her friend's yawn puts down (nightTree.ts, TWO FRIENDS); a hollow each, one for two friends, and one over; each one in bed takes an end of a bough, and which are left he has chosen himself by the beds he filled. The last is the quickest */
 export const QUIET: NightTreeRow = { x: X, w: W, floor: F, light: true, boughs, log: { ...log, bumps: 2 }, hollows: ends([3, -1], [3, 1], [2, -1], [2, 1], [1, -1], [1, 1], [0, 1]), every: 12, about: 2,
   beasts: [{ kind: 'tayra', hollow: 0 }, { kind: 'tayra', hollow: 0, twin: true }, { kind: 'ocelot', hollow: 1 }, { kind: 'tayra', hollow: 0 }, { kind: 'harpy', hollow: 0, wings: true, twin: true }, { kind: 'ocelot', hollow: 0 }, { kind: 'harpy', hollow: 1 }, { kind: 'tayra', hollow: 0, quick: 1.5 }] };
@@ -39,15 +41,15 @@ export const doors = (x0: number): TipRow => ({ x0, x1: x0 + 470, y: F, babe: 92
 /** THE LEVEL (12-24, READ-1 and DIRECT-64 cold; the lead): a small tree with two, where they knock on his head first; the middle one with two pairs of friends and a cat between them (three singles at its end were once too often); the three doors, with one
  *  more to carry; and the crown, whose nest answers only his push */
 /** (its beds are where a bough has no way up: the lowest right one and the left one over it are covered whole. With those two gone he had hopped there for nothing) */
-const FIVE: NightTreeRow = { ...QUIET, sly: 2, beasts: QUIET.beasts.slice(0, 5), hollows: ends([3, -1], [2, -1], [1, 1], [0, 1]) }, VIA = BIG + W + 1200, LAST = VIA + 470 + 1500;
+const FIVE: NightTreeRow = { ...QUIET, sly: 2, beasts: QUIET.beasts.slice(0, 5), hollows: ends([3, -1], [2, -1], [1, 1], [0, 1]) }, VIA = BIG + W + 600, LAST = VIA + 470 + 600;
 export const LEVEL: NightTreeRow = { ...SMALL_88, w: 520, boughs: [{ up: 1, x0: 0, x1: 210 }, { up: 1, x0: 310, x1: 520 }, { up: 2, x0: 0, x1: 150 }, { up: 2, x0: 370, x1: 520 }], gives: 2, knocks: true, next: { ...FIVE, x: BIG, via: doors(VIA), next: { ...CROWN, x: LAST } } };
 /** the fern is at the foot of the middle tree, left of the log: so far in from its edge (px) */
 const FERN = 70;
 export function level88Layout(_s: Setting): DirectLayout {
   const width = LAST + CROWN.w + X;
   return {
-    width, height: F + 900, spawn: { x: X + LEVEL.w * 0.75, floor: F }, exit: { x: width - 60, floor: F }, endsSelf: true, ownLight: true,
-    beats: [{ name: 'one tree', x0: 0, x1: width, floors: [{ x0: 0, x1: width, y: F, style: 'moss_stone' }], nightTree: LEVEL, finds: [{ id: FIND_88, x: BIG + FERN, floor: F }], says: ([['tree:twins', TWINS_88, BIG, W], ['tree:sly', SLY_88, BIG, W], ['tree:sly:again', SLY_88, BIG, W], ['tree:last', WHO_88, LAST, CROWN.w]] as const).map(([on, text, x, w]) => ({ x: x - 40, text, story: 'Dot' as const, on, passX: x + w + 400 })) }],
+    width, height: F + 900, spawn: { x: X + LEVEL.w * 0.75, floor: F }, exit: { x: width - 60, floor: F }, endsSelf: true, ownLight: true, flagsMet: true, /* (where nobody travels no flag is further than another: they count in the order he meets them) */
+    beats: [{ name: 'one tree', x0: 0, x1: width, floors: [{ x0: 0, x1: width, y: F, style: 'moss_stone' }], nightTree: LEVEL, flags: [BIG + W, LAST + CROWN.w].map((x) => ({ x: x - TREE.half - 60, floor: F, own: true as const })), finds: [{ id: FIND_88, x: BIG + FERN, floor: F }], says: ([['tree:twins', TWINS_88, BIG, W], ['tree:sly', SLY_88, BIG, W], ['tree:sly:again', SLY_88, BIG, W], ['tree:last', WHO_88, LAST, CROWN.w]] as const).map(([on, text, x, w]) => ({ x: x - 40, text, story: 'Dot' as const, on, passX: x + w + 400 })) }],
   };
 }
 export const LEVEL_88: DirectLevel = { id: '8-8', layouts: [{ normal: level88Layout('normal'), easy: level88Layout('easy') }] };

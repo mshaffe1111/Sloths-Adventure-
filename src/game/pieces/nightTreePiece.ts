@@ -26,7 +26,7 @@ export interface NightTreeLaid { row: NightTreeRow; ids: number[]; /** one petal
 type Put = (p: { x: number; y: number; width: number; height: number }) => number;
 export const layNightTree = (r: NightTreeRow, put: Put, petal: (x: number, y: number) => number): NightTreeLaid => ({ row: r, ids: r.boughs.map((b) => put({ x: r.x + b.x0, y: boughY(r, b.up), width: b.x1 - b.x0, height: TREE.thick })), petals: r.beasts.map((_, i) => petal(r.x + 130 + i * 56, r.floor - 40)) /* (till one is in bed, not there: Collectible.hidden; a place each, for the level check) */, ...(r.via ? { via: layTiptoe(r.via, put) } : {}), ...(r.next ? { next: layNightTree(r.next, put, petal) } : {}) });
 /** a petal hops out of the hollow as somebody is in bed: so far along the bough, so high (px), in so long (s), and lies so high over it */
-const PETAL = { far: 96, high: 56, t: 0.7, lies: 30 } as const;
+export const PETAL = { far: 96, high: 56, t: 0.7, lies: 30 } as const;
 /** he has come to a tree: this long after it (s) */
 const COMES = 1.2;
 /** he has slept so long: that is the end (s) */
@@ -226,7 +226,13 @@ export class NightTreePiece implements StagePiece {
     const s = t - this.dot, u = Math.min(1, s / DOT.flies), e = 1 - (1 - u) ** 3, d = to.x > this.tree.r.x + this.tree.r.w / 2 ? -1 : 1, x = to.x + d * 190 * (1 - e), y = to.y - DOT.sits - 210 * (1 - e) + Math.sin(Math.PI * u) * 18;
     if (u < 1) drawDotFrame(ctx, flyFrame(t), x, y, DOT.k, -d as -1 | 1); else drawDotFrame(ctx, 'perch', to.x, to.y - DOT.sits + Math.sin(t * 1.7) * 0.6, DOT.k, d as -1 | 1);
   }
-  respawn() { this.was = null; this.haul = null; this.stood = -Infinity; }
+  /** HE COMES BACK TO HIS FLAG: the tree it stands in is the one that is up, those before it are in bed (a run the phone cut off, flagResume.ts: he had begun with the first of them again) */
+  respawn(host?: PieceHost) {
+    const f = host?.flag?.(); let n = this.behind, L: NightTreeLaid | undefined = this.laid;
+    while (L && f && !(f.x >= L.row.x && f.x <= L.row.x + L.row.w)) { n += L.row.beasts.length; L = L.next; }
+    if (L && L !== this.laid) { const via = !!this.before(L)?.row.via; this.doors = null; this.plant(L); this.behind = n; this.hold = { held: false, hidden: false, to: null, toss: 0 }; if (via) this.tree.worn = { leaf: true, cap: true, feather: true }; }
+    this.was = null; this.haul = null; this.stood = -Infinity; }
+  private before(L: NightTreeLaid): NightTreeLaid | undefined { let q: NightTreeLaid | undefined = this.laid; while (q && q.next !== L) q = q.next; return q; }
   /** in a hollow he is not to be seen; asleep in his own, nightTreeArt.ts draws him there */
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost) { return this.doors ? this.doors.drawHero(ctx, host) : this.hold.hidden; }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {

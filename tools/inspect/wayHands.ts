@@ -27,6 +27,8 @@ import { playHeavy } from '../difficulty/heavyHand.ts';
 import { playRoad } from '../difficulty/road71Hand.ts';
 import { playSleep } from '../difficulty/sleepWalkHand.ts';
 
+import { playTree } from '../difficulty/nightTreeHand.ts';
+
 export type Pace2 = 'quick' | 'typical';
 /** he is at the door, or where he was when he stopped */
 type Played = { out: boolean; at: string };
@@ -50,6 +52,7 @@ export const WAY_HANDS: Readonly<Record<string, (setting: Setting, w: Pace2, see
   '7-9': (s, w, n) => { const q = play79(s, who(w), n); return { out: q.done, at: q.at }; },
   '7-10': (s, w, n) => { const q = fightPlay(w === 'quick' ? 'knows it' : 'ordinary', s, n); return { out: q.home, at: q.at }; },
   '8-7': playSleep, // (ENG-W6HERD's hand)
+  '8-8': playTree, // (ENG-W6LIGHTS's hand)
 };
 /** the hand's run: at the door or not, the hearts it cost, and the level in play */
 export interface HandRun extends Played { hearts: number; seconds: number }
