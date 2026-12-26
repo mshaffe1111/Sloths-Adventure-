@@ -1,5 +1,6 @@
 import { boughY } from './nightTree.ts';
 import type { NightTreeLaid } from './pieces/nightTreePiece.ts';
+import { DREAM, type DreamRow } from './dream.ts';
 import type { HomeRow } from './homeFlowers.ts';
 import type { SunLaid } from './pieces/sunPiece.ts';
 import { SUN } from './sunLeaves.ts';
@@ -138,6 +139,7 @@ const stoneLaid = (s: StoneStage): Array<{ kind: string; x0: number; x1: number;
 type Place = { x0: number; x1: number; top: number; bottom: number };
 const NIGHT_ROWS: Readonly<Record<string, { kind: string; at(row: never): Place[] }>> = {
   sun: { kind: 'sun leaves', at: (r: SunLaid) => r.row.leaves.map((l) => { const w = l.w ?? SUN.wide; return { x0: l.x - w / 2, x1: l.x + w / 2, top: l.y, bottom: l.y }; }) }, // (8-1: the great leaves that are a floor only while the sun is on them)
+  dream: { kind: 'dream flowers', at: (r: DreamRow) => r.blooms.map((q) => ({ x0: q.x - DREAM.near, x1: q.x + DREAM.near, top: q.y, bottom: q.y + DREAM.arm + DREAM.above })) }, // (8-2: the flowers he falls asleep on and wakes at: over a bough he hops up from)
   homeFlowers: { kind: 'home flowers', at: (r: readonly HomeRow[]) => r.flatMap((q) => q.flowers.map((f) => ({ x0: f.x - 40, x1: f.x + 40, top: f.floor, bottom: f.floor }))) }, // (8-4: the flowers whose light brings him home)
   sleepwalk: { kind: 'sleepwalkers', at: (r: { gaps: ReadonlyArray<{ x0: number; x1: number; y: number }> }) => r.gaps.map((g) => ({ x0: g.x0, x1: g.x1, top: g.y, bottom: g.y })) }, // (8-7: the gaps he bridges)
   nightTree: { kind: 'night tree', at: (r: NightTreeLaid) => { const out: Place[] = []; for (let t: NightTreeLaid | undefined = r; t; t = t.next) if (t.row.beasts.length) for (const b of t.row.boughs) { const y = boughY(t.row, b.up); out.push({ x0: t.row.x + b.x0, x1: t.row.x + b.x1, top: y, bottom: y }); } return out; } }, // (8-8: the boughs its animals stroll on, tree after tree)
@@ -475,13 +477,14 @@ test('a hand-made World 6 level holds the tide or the open gray water, built and
 });
 
 test("World 8's night counts where he can come to it, and nothing else does: each level laid by hand by its own kind, which nothing but the thing itself in the BUILT stage gives; that taken out, empty, or lifted out of his reach, it has none", () => {
-  const OWN: Readonly<Record<string, string>> = { '8-1': 'sun leaves', '8-3': 'catch', '8-4': 'home flowers', '8-6': 'flight', '8-7': 'sleepwalkers', '8-8': 'night tree' }, up = 30000;
+  const OWN: Readonly<Record<string, string>> = { '8-1': 'sun leaves', '8-2': 'dream flowers', '8-3': 'catch', '8-4': 'home flowers', '8-6': 'flight', '8-7': 'sleepwalkers', '8-8': 'night tree' }, up = 30000;
   const mine = levels.filter((q) => q.worldIndex === 8 && DIRECT_LEVELS[q.id] && !['ascent', 'boss_lair'].includes(q.objectiveType) && !q.secret); assert.deepEqual(mine.map((l) => l.id), Object.keys(OWN), 'every such level is asked by name');
   for (const l of mine) for (const d of ['normal', 'easy'] as const) {
     const s = generateStage(l, d), reach = validateStage(s).reachableIds, kinds = (more: object) => [...new Set(handLaid({ ...s, ...more } as typeof s, reach).map((q) => q.kind))].filter((k) => HAND_KINDS[8].includes(k));
     assert.deepEqual(kinds({}), [OWN[l.id]], `${l.id} (${d})`);
     assert.deepEqual(kinds(Object.fromEntries(Object.keys(NIGHT_ROWS).map((r) => [r, undefined]))), [], `${l.id} (${d}): none laid`);
     if (l.id === '8-1') { const w = s.sun!, but = (leaves: typeof w.row.leaves) => kinds({ sun: { ...w, row: { ...w.row, leaves } } }); assert.deepEqual(but([]), [], 'a shadow and no leaf'); assert.deepEqual(but(w.row.leaves.map((q) => ({ ...q, y: q.y - up }))), [], 'out of his reach'); }
+    if (l.id === '8-2') { const w = s.dream!; assert.deepEqual(kinds({ dream: { ...w, blooms: [] } }), [], 'two worlds and no flower between them'); assert.deepEqual(kinds({ dream: { ...w, blooms: w.blooms.map((q) => ({ ...q, y: q.y - up })) } }), [], 'out of his reach'); }
     if (l.id === '8-4') { const but = (flowers: (q: HomeRow) => HomeRow['flowers']) => kinds({ homeFlowers: s.homeFlowers!.map((q) => ({ ...q, flowers: flowers(q) })) }); assert.deepEqual(but(() => []), [], 'a road and no flower'); assert.deepEqual(but((q) => q.flowers.map((f) => ({ ...f, floor: f.floor - up }))), [], 'out of his reach'); }
     if (l.id === '8-3') { const w = s.troop!; assert.deepEqual(kinds({ troop: { ...w, monkeys: [] } }), [], 'a night with no monkey in it'); assert.deepEqual(kinds({ troop: { ...w, monkeys: w.monkeys.map((q) => ({ ...q, y: q.y - up })) } }), [], 'out of his reach'); }
     if (l.id === '8-7') { const w = s.sleepwalk!; assert.deepEqual(kinds({ sleepwalk: { ...w, gaps: [] } }), [], 'walkers and no gap to bridge'); assert.deepEqual(kinds({ sleepwalk: { ...w, gaps: w.gaps.map((g) => ({ ...g, y: g.y - up })) } }), [], 'out of his reach'); }
