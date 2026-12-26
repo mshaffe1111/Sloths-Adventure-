@@ -198,7 +198,7 @@ How I played, for all of today: as yesterday, the built page in a browser, the c
   1. **Only standing still gives.** I pressed right against the wall for 7 s, muddy, with the big one beside me, and hopped: nothing. A child who pushes on and hops does exactly that. Let pushing against the wall beside it count as standing.
   2. **When I give the coat to the little one, the big one droops and is sad.** That feels like blame for the kindest thing in the level. Let it look over at the little one and smile first; then it may look at me.
 
-## 9-1 at 44968b4df, painted (third read; 1:18 to 1:23 PM; upright Normal to the door; not sideways). **YES.**
+## 9-1 at 44968b4df, painted (third read; 1:16 to 1:19 PM; upright Normal to the door; not sideways). **YES.**
 - **Does the level answer? Yes, and how.** My stick becomes a tree, the jaguar two steps away sits up, lets itself fall over and lies in my shade, right beside me. At the end I sit in the pool, the last one looks over the edge, leaps, and floats beside me. (`91-2-the-level-answers.jpg`) These are the two pictures of World 9.
 - **Is the turn found?** Yes (planting: yesterday, by myself). And the tree gives me a new stick, so I got across the wide field without being put back once.
 - **Gone from yesterday's list:** the thumb put down while he fans himself counts (0.4 s after he's up, he bounces); "Pull down. Higher!" stays until he's over the wall; the words on the door are clear of the tree; the stick is longer and I can see it.
@@ -207,3 +207,22 @@ How I played, for all of today: as yesterday, the built page in a browser, the c
   2. **He still walks through the jaguars as if they were painted on the wall,** and red and fanning he sits in the middle of one. Now that they answer him, it shows more than before.
 - The small jaguar next to the big one on the way down: I flew over it and don't know what it's for.
 - The way was known to me and a small helper steered, so: nothing about how hard it is.
+
+## 9-4 at 10cc67c1e, painted page w94p (second read; 1:22 to 1:25 PM; upright Normal to the door, 110 s; not sideways). **YES.**
+- **Did I see that they copy me?** Yes, at the second lamp pair, on the version just before in gray: nothing flies until I do something. I ducked, and the glow in the dark ducked with me; then the coal came high. Without ducking on purpose I'd have seen it later. The row of five is a conversation now: my hops to dodge became the next coals.
+- **Is the turn found?** Yes. Two cords, one long with a flower on top, one short: from the ground I light the flower, from the block the way on. That is the question I missed yesterday.
+- **Does the level answer?** Yes. The slow coal went into the bowl on my FIRST good hit. Then a little one climbs down the post, hops after me and sits down on "WELCOME / GO AWAY". (`94-2-two-cords-and-the-coal.jpg`)
+- **Painted:** the lamps light the whole world, hill by hill. You always see where the dark still is.
+- **Two things that would make it better:**
+  1. **In the row of five my own dodging makes new coals while the old ones are still flying.** I was hit once there and once lost count of what was mine. Let it copy only what I do while nothing is in the air.
+  2. **At the end he goes through the door and the little one stays on the mat.** In 9-8 it now goes through with him, and it's the best moment there. If it is meant to stay (it lives here), let him turn round once.
+- Small: upright the lamp I've lit still slides out of the picture at the row of five.
+
+## 9-8 at ab1318c49, the short gray one (third read; 1:25 to 1:28 PM; upright Normal to the end, 68 s; not sideways). **YES. What is NOT understood in it:**
+1. **Floor 2: that the lamp has to be fetched first.** I ran to the gate, as anybody would, stood there and was caught. That's fine, it's how you learn it. But the lamp hangs behind me, dark, small. When he reaches the closed gate, let the little light run along the wire back to the lamp once more: "from there".
+2. **The two-lamp floor: that holding helps.** The gate opens without holding as well. He sees what it does, he doesn't learn that he needs it. (As I wrote yesterday; the last floor makes up for it.)
+3. **"Under it": that I may wait until it has flown over me.** I knew it. Cold, yesterday, it took me three catches. Good as it is, it's the best "aha" of the level.
+4. **The lamps burn for a time, and that isn't said.** The flame gets smaller, I only noticed on the enlarged picture.
+- **Everything else is understood without a word:** the line disappears after the first step, the first lamp stays lit after a catch, the ring sits on the gate.
+- **Does the level answer?** Yes, and now to the end: it settles beside him, he looks at it, the gate opens, it walks with him step for step and goes through the door one step after him. (`98-3-step-for-step.jpg`) Please don't touch that any more.
+- I've known the level since yesterday, so "understood" here means: what the screen says to somebody who doesn't know it, as far as I can still judge that.
