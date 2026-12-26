@@ -251,7 +251,7 @@ export class FlipPiece implements StagePiece {
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view;
     if (layer === 'front') { this.drawLava(ctx, v, host.t); return; }
-    this.drawRoads(ctx, v, host.t, host.player.x);
+    this.drawRoads(ctx, v, host.t, host);
     this.walls.forEach((w, k) => {
       const lifts = this.lift && k === this.k ? this.lift : null;
       w.row.steps.forEach((q, i) => {
@@ -270,18 +270,27 @@ export class FlipPiece implements StagePiece {
     });
   }
   /** the plates of the roads, the lift at their end, the lizard ahead of him; and the post under each step that has carried him up from or to one */
-  private drawRoads(ctx: CanvasRenderingContext2D, v: PieceHost['view'], t: number, hisX: number) {
+  private drawRoads(ctx: CanvasRenderingContext2D, v: PieceHost['view'], t: number, host: PieceHost) {
     this.roads.forEach((r, k) => {
       if (!r || k > this.k + 1) return;
       const q = r.row, sees = (x: number, y: number) => x + 80 > v.x && x - 80 < v.x + v.w && y + 90 > v.y && y - 60 < v.y + v.h, up = this.walls[k];
       q.plates.forEach((p, i) => { if (sees(p.x, p.y)) drawFlip(ctx, p.x, p.y, r.steps[i], r.hold, t + i * 0.7, false, 1); });
       const lifting = this.lift?.from && k === this.k + 1;
       if (q.lift && !lifting && sees(q.lift.x, q.lift.floor)) drawFlip(ctx, q.lift.x, q.lift.floor, this.stone, r.hold, t, true, 1);
-      if (up && q.lift && !lifting) { const s = up.row.steps[up.row.start!]; post(ctx, s.x, s.y + 10, q.lift.floor + 10); }
-      if (q.from && k <= this.k + (this.walk || !this.lift ? 1 : 0) && (k <= this.k || this.walk)) { const w = this.walls[k - 1], y0 = w ? Math.min(...w.row.steps.map((s) => s.y)) : NaN; if (w) post(ctx, q.from.x, q.from.floor + 10, y0 + 10); if (sees(q.from.x, q.from.floor)) drawFlip(ctx, q.from.x, q.from.floor, this.stone, r.hold, t, true, 1); }
+      if (up && q.lift && !lifting) { const s = up.row.steps[up.row.start!]; post(ctx, s.x, Math.max(s.y + 10, v.y - 60), Math.min(this.under(s.x, s.y, host), v.y + v.h + 60)); }
+      if (q.from && k <= this.k + (this.walk || !this.lift ? 1 : 0) && (k <= this.k || this.walk)) { if (k) post(ctx, q.from.x, Math.max(q.from.floor + 10, v.y - 60), Math.min(this.under(q.from.x, q.from.floor, host), v.y + v.h + 60)); if (sees(q.from.x, q.from.floor)) drawFlip(ctx, q.from.x, q.from.floor, this.stone, r.hold, t, true, 1); }
       if (r.it && r.it.phase !== 'away') drawBoulder(ctx, r, q.plates, r.it, t);
-      if (r.lizard && sees(r.lizard.x, r.lizard.y)) drawLizard(ctx, r.lizard, hisX, t, r.way);
+      if (r.lizard && sees(r.lizard.x, r.lizard.y)) drawLizard(ctx, r.lizard, host.player.x, t, r.way);
     });
+  }
+  /** what a post at x stands on: the first floor or step under y (once found it is kept: nothing here moves), else deep under the ground the tower stands on */
+  private feet = new Map<string, number>();
+  private under(x: number, y: number, host: PieceHost): number {
+    const key = `${x},${y}`, had = this.feet.get(key); if (had !== undefined) return had;
+    const on: number[] = [this.rows[0].foot.y + 420];
+    for (const q of host.platforms) if (q.y > y + 20 && x > q.x && x < q.x + q.width) on.push(q.y + 6);
+    for (const w of this.walls.slice(0, this.k + 1)) for (const q of w.row.steps) if (q.y > y + 20 && Math.abs(q.x - x) < 40) on.push(q.y + 10);
+    const y1 = Math.min(...on); this.feet.set(key, y1); return y1;
   }
   private drawLava(ctx: CanvasRenderingContext2D, v: PieceHost['view'], t: number) {
     const y = this.lava, x0 = v.x - 20, x1 = v.x + v.w + 20, y1 = v.y + v.h + 20;

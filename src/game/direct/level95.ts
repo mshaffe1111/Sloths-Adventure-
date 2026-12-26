@@ -115,7 +115,7 @@ export function tower95(s: Setting): Tower95 {
   const u3 = row(t3.x + 5, t3.y - 195, -1, [[g(120), 24], [g(130), 20]]);
   up = u3.y - 20;
   rock(u3.x - g(120), side + 200, up, 90); shelf(up);
-  petals.push({ x: side + 420, floor: r, n: 4 }, { x: side + 640, floor: r, n: 4 }, { x: t3.x + 100, floor: t3.y, n: 3 }, { x: side + 400, floor: up, n: 4 }); over(o3.plates); over(u3.plates);
+  petals.push({ x: side + 500, floor: r, n: 7 }, { x: t3.x + 100, floor: t3.y, n: 3 }, { x: side + 300, floor: up, n: 4 }); over(o3.plates); over(u3.plates);
   paths.push([{ x0: side - 47, x1: side + 760, y: r }, ...on(o3.plates), { x0: t3.x, x1: t3.x + 260, y: t3.y }, { x0: t3.x + 150, x1: t3.x + 255, y: t3.y - 100 }, { x0: t3.x + 5, x1: t3.x + 110, y: t3.y - 195 }, ...on(u3.plates), { x0: side - 47, x1: u3.x - g(120), y: up }]);
   const road3: RoadRow = { from: { x: side, floor: r }, lift: { x: side, floor: up }, lava: r + T.lava, x0: side - 60, x1: t3.x + 400, plates: [...o3.plates, ...u3.plates] };
   const w7 = at(lastWall95(), X, up - T.over);
