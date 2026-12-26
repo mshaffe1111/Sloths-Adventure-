@@ -94,15 +94,16 @@ function wayLayout(): DirectLayout {
   return { width, height: H, spawn: { x: 200, floor: F }, exit: { x: width - 90, floor: R.F }, gray: 'night', shrineQuiet: true, fall: 'heart', moths: [R.row], beats: [...R.beats, { name: 'on the bank', x0: R.x, x1: width, floors: [down(R.x, width, R.F, H)], flags: [{ x: R.x + 200, floor: R.F }] }] };
 }
 /** THE QUIET PLACE (pieces/mothQuietPiece.ts): so wide; the old trunk, she, and the great bough with ferns on it, where no hop reaches (from its near end; how high); World 8's keepsake lies in them (finds.ts: "Crouch beside a fern") */
-export const QUIET_PLACE = { /** the hunters' net, tied shut with a bow: the first thing he comes to, and well apart from the keepsake */ net: 130, wide: 1330, trunk: 480, she: 1190, bough: [440, 710, 420], ferns: 600 } as const;
+export const QUIET_PLACE = { /** the hunters' net, tied shut with a bow: the first thing he comes to, and well apart from the keepsake */ net: 130, wide: 1330, trunk: 480, she: 1190, bough: [440, 710, 420], ferns: 600, /** a stump to hop over, on the way on to her (from, to, how high) */ stump: [640, 718, 72] } as const;
 /** in the whole toy: so far on from the cliff's edge, where she has set him down */
 const QUIET_AT = 200;
 const quietRow = (x: number, F: number): MothRow => { const P = QUIET_PLACE; return { x: x + P.she, y: F - 36, x1: x + P.wide - 60, buds: [], quiet: { x0: x + 60, x1: x + P.wide, floor: F, net: x + P.net, trunk: x + P.trunk, bough: { x0: x + P.bough[0], x1: x + P.bough[1], y: F - P.bough[2] }, ferns: x + P.ferns, top: F - P.bough[2] - 120 - 80 } }; };
 const quietBough = (x: number, F: number): Floor => { const P = QUIET_PLACE; return { x0: x + P.bough[0], x1: x + P.bough[1], y: F - P.bough[2], style: 'branch', thin: 30 }; };
+const quietStump = (x: number, F: number): Floor => { const S = QUIET_PLACE.stump; return { x0: x + S[0], x1: x + S[1], y: F - S[2], style: 'moss_stone', thin: S[2] }; };
 const quietFind = (x: number, F: number) => ({ id: 'w8_keepsake', wordUp: 46, x: x + QUIET_PLACE.ferns, floor: F - QUIET_PLACE.bough[2] });
 function quietLayout(): DirectLayout {
   const F = 1300, H = F + 500, at = 160, width = at + QUIET_PLACE.wide + 420;
-  return { width, height: H, spawn: { x: 200, floor: F }, exit: { x: width - 90, floor: F }, gray: 'night', shrineQuiet: true, fall: 'heart', moths: [quietRow(at, F)], beats: [{ name: 'the quiet place', x0: 0, x1: width, floors: [down(0, width, F, H), quietBough(at, F)], finds: [quietFind(at, F)], flags: [{ x: 110, floor: F }] }] };
+  return { width, height: H, spawn: { x: 200, floor: F }, exit: { x: width - 90, floor: F }, gray: 'night', shrineQuiet: true, fall: 'heart', moths: [quietRow(at, F)], beats: [{ name: 'the quiet place', x0: 0, x1: width, floors: [down(0, width, F, H), quietBough(at, F), quietStump(at, F)], finds: [quietFind(at, F)], flags: [{ x: 110, floor: F }] }] };
 }
 export function mothLayout(part: MothPart, _s: Setting): DirectLayout {
   if (part === 'way') return wayLayout();
@@ -127,7 +128,7 @@ export function mothLayout(part: MothPart, _s: Setting): DirectLayout {
   if (part === 'whole') { const R = alongRun(x, F, H, MOTH_ROW.bank); beats[beats.length - 1].x1 = R.beats[0].x0; beats.push(...R.beats); moths.push(R.row); F = R.F2; x = R.b2 + MOTH_ROW.bank; }
   if (part === 'whole' || part === 'stairs') gap('up the stairs', STAIRS.gap, STAIRS.up, stairsMoth, part === 'whole' ? QUIET_AT + QUIET_PLACE.wide + 260 : MOTH_ROW.bank);
   // (up there it is quiet)
-  if (part === 'whole') { const at = x - QUIET_PLACE.wide - 260, b = beats[beats.length - 1]; moths.push(quietRow(at, F)); b.floors!.push(quietBough(at, F)); b.finds = [quietFind(at, F)]; }
+  if (part === 'whole') { const at = x - QUIET_PLACE.wide - 260, b = beats[beats.length - 1]; moths.push(quietRow(at, F)); b.floors!.push(quietBough(at, F), quietStump(at, F)); b.finds = [quietFind(at, F)]; }
   // (she forgets him over a light: pieces/mothLightPiece.ts)
   if (part === 'whole') { const R = lightRun(x, F, H, MOTH_ROW.look); beats[beats.length - 1].x1 = R.beats[0].x0; beats.push(...R.beats); moths.push(R.row); F = R.F; x = R.x; }
   if (part === 'whole' || part === 'last') gap('no moth is left', LAST_GAP.gap, -LAST_GAP.down, lastMoth, part === 'whole' ? THROW_WAY.bank : MOTH_ROW.bank);
