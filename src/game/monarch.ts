@@ -36,11 +36,11 @@ export const MONARCH = {
   /** he is beside her: so near across, his feet so far under her bough (px) */
   beside: { across: 84, under: [36, 200] }, /** where he hangs, from her (px) */ apart: 66,
   /** her times (s): to her perch, off it, gone before she comes again; the first time, behind him; a page; he is carried */
-  settles: 0.4, /** and where she has to go over his head for it (round two's last page), he sees her do it (s) */ crosses: 1.7, leaves: 0.8, gone: 0.35, stands: 1.8, reads: 3, carries: 1.5,
+  settles: 0.4, /** and where she has to go over his head for it (round two's last page), he sees her do it (s) */ crosses: 1.3, leaves: 0.8, gone: 0.35, stands: 1.8, reads: 3, carries: 1.5,
   /** round two: she reads so long by one flower, then she moves on to the next (s); never by a flower nearer to him than this (px); eyes open somewhere else, and she is off so soon (s) */
   readsOn: { normal: 18, easy: 24 }, /** so near her tree he is coming to her: she stays (px) */ nears: 450, other: 250, off: 0.7,
   /** she hears him so far from her head, on the side of her ears: half a round, and it is drawn just so (px); so long, and she looks up; quiet again, it is gone in `calms`; she looks round so long before she goes on (s); woken then, he has her so near (px) */
-  hears: 300, head: 122, stirs: { normal: 2.8, easy: 4.4 }, calms: 1.6, looks: 2, woken: 790,
+  hears: 300, head: 122, stirs: { normal: 2.8, easy: 4.4 }, /** from the second page on, not on Easy: the brave way through the flower in front of her is for the first page only, and behind her is the way (the lead, 12-26) */ sharp: 1.5, calms: 1.6, looks: 2, woken: 790,
   /** the third page: she stays away so much longer while he is not up there yet (s) */
   climbs: 2.4,
   /** she hums far off at the start till he has had time to look round (s) */
@@ -189,16 +189,16 @@ export class Monarch {
       }
       case 'stands': if (this.t >= MONARCH.stands) this.away(out); break;
       case 'settles': {
-        if (this.over && dream?.hangs && !dream.on) this.t = 0; // (she sets out over him only once his dream is open: he is to see it from the start)
+        if (this.over && this.half && dream?.hangs && !dream.on) this.t = 0; // (she sets out over him only once his dream is open: he is to see it from the start. His eyes open again before that: no dream, and she does not wait for one)
         const u = Math.min(1, this.t / (this.over ? MONARCH.crosses : MONARCH.settles)), e = u * u * (3 - 2 * u), q = this.perch!;
         this.x = this.from.x + (q.x - this.from.x) * e; this.y = this.over ? this.from.y + (q.y - this.from.y) * (1 - (1 - e) ** 5) - 25 * Math.sin(Math.PI * e) /* (up over his flower at once, and then along under the page windows) */ : this.from.y + (q.y - this.from.y) * e;
         if (u >= 1) { this.go('hangs'); out.push('hangs'); }
         break;
       }
       case 'hangs':
-        // (ASLEEP IN ONE OF HER TWO FLOWERS he is where she wants him: she looks up no more and goes nowhere, she takes her page out again and waits till he wakes. She had moved on while he was waking, and he
+        // (ASLEEP IN A FLOWER OF HERS he is where she wants him (the one before her: only while her ear is gentle): she looks up no more and goes nowhere, she takes her page out again and waits till he wakes. She had moved on while he was waking, and he
         //  dropped out of the flower with nobody there: DIRECT-54, 12-26)
-        if (this.row.flowers && dream?.on && typeof dream.at === 'number' && Math.floor(dream.at / this.row.flowers) === this.row.perches.indexOf(this.perch!)) { this.looks = false; this.stir = 0; this.t = Math.min(this.t, MONARCH.readsOn.normal - 2); break; }
+        if (this.row.flowers && dream?.on && typeof dream.at === 'number' && Math.floor(dream.at / this.row.flowers) === this.row.perches.indexOf(this.perch!) && !(this.sharp && (dream.at % this.row.flowers ? 1 : -1) === this.front)) { this.looks = false; this.stir = 0; this.t = Math.min(this.t, MONARCH.readsOn.normal - 2); break; }
         if (this.row.flowers && this.hears(dt, him, dream, out)) break;
         // (he is at her tree, on his way up to her: she reads on, however long he takes. She went eight times running just as he had climbed the low stair: 4 minutes, 12-26)
         if (this.row.flowers && dream?.on && !this.looks && Math.abs(him.x - this.perch!.x) < MONARCH.nears) this.t = Math.min(this.t, MONARCH.readsOn.normal - 6);
@@ -210,7 +210,7 @@ export class Monarch {
         } else if (this.row.flowers && (this.looks ? this.t >= MONARCH.looks : this.t >= MONARCH.readsOn[this.easy ? 'easy' : 'normal'] + (this.misses >= MONARCH.help.after ? 6 : 0))) {
           // (she turns the page and moves on, to the next flower along)
           const P = this.row.perches, i = P.indexOf(this.perch!), to = P[i + 1] && Math.abs(P[i + 1].x - him.x) >= MONARCH.other && (!P[i - 1] || P[i + 1].x > him.x) ? P[i + 1] : P[i - 1] ?? P[i + 1];
-          this.misses++; this.gives = 1; this.from = { x: this.x, y: this.y }; this.perch = this.kept = to; this.over = false; this.listens(him); this.go('settles'); out.push('moves');
+          this.misses++; this.gives = 1; this.from = { x: this.x, y: this.y }; this.perch = this.kept = to; this.over = true; /* (he sees where to: she was gone in half a second. DIRECT-54, 12-26) */ this.listens(him); this.go('settles'); out.push('moves');
         }
         break;
       case 'breath':
@@ -228,7 +228,11 @@ export class Monarch {
     return out;
   }
   /** her ears: to the side he is on, till she stirs */
-  private listens(him: Him) { this.stir = this.calm = 0; this.looks = false; this.ear = him.x < this.perch!.x ? -1 : 1; }
+  private listens(him: Him) { this.stir = this.calm = 0; this.looks = false; this.ear = this.front = him.x < this.perch!.x ? -1 : 1; }
+  /** the side she looks to as she hangs herself up: his */
+  private front: 1 | -1 = 1;
+  /** round two, from the second page on, not on Easy */
+  get sharp() { return !!this.row.flowers && !this.easy && this.pages > 0; }
   /** ROUND TWO: he comes near in his dream, and she stirs, and looks up; true: he woke as she did, and she comes at him */
   private hears(dt: number, him: Him, dream: Dreams | undefined, out: MonarchEvent[]): boolean {
     if (this.looks) {
@@ -239,14 +243,14 @@ export class Monarch {
     if (this.calm > 0) { this.calm -= dt; this.stir = 0; return false; }
     if (!dream?.on) return false;
     const dx = him.x - this.perch!.x, near = Math.hypot(dx, him.y - 45 - this.perch!.y - MONARCH.head) <= MONARCH.hears && (this.stir > 0 || (dx < 0 ? -1 : 1) === this.ear), was = this.stir;
-    this.stir = Math.max(0, Math.min(1, this.stir + (near ? dt / (MONARCH.stirs[this.easy ? 'easy' : 'normal'] + (this.misses >= MONARCH.help.after ? 1 : 0)) : -dt / MONARCH.calms)));
+    this.stir = Math.max(0, Math.min(1, this.stir + (near ? dt / (this.sharp && him.y < this.row.floor + 60 ? MONARCH.sharp : /* (on the low road and its stairs her ear stays gentle) */ MONARCH.stirs[this.easy ? 'easy' : 'normal'] + (this.misses >= MONARCH.help.after ? 1 : 0)) : -dt / MONARCH.calms)));
     if (this.stir > 0) { this.ear = dx < 0 ? -1 : 1; if (!was) out.push('stirs'); }
     if (this.stir >= 1) { this.looks = true; this.t = 0; this.gives = 1; out.push('looks'); }
     return false;
   }
   /** WHAT HE HAS SEEN WITH HIS EYES SHUT IS TRUE: where she hung then she hangs again, and comes from there, till her page is read (she had come back to the other side of him, on round two's last page: READ-1, 12-26) */
   kept: Perch | null = null;
-  /** she takes her place across his head from where she was: slowly, where he sees it */
+  /** she flies to her place from where she was, slowly, where he sees it: across his head, or on to the next tree */
   over = false;
   /** she hangs herself up, where she is */
   private hangsUp(him: Him, dream?: Dreams) {
