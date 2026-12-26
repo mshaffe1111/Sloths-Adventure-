@@ -35,7 +35,7 @@ export const WOOD = {
   /** she has stirred on his back: so long he stands till she sleeps again (s) */
   stirs: 1.4,
   /** THE MOTH'S BACK: standing he is so high over her feet, and in the air (px); she gives under his first paw, so deep, so long (px, s), and only then flies home with him, so fast and no quicker (px/s, s); from so near he lands on her (px to each side; over her feet); up there he steps off so far beyond her (px) */
-  back: { sits: 68, flies: 88, dip: 11, gives: 0.45, speed: 270, least: 1.2, near: [50, 34, 104], off: 72 },
+  back: { sits: 68, flies: 88, dip: 11, gives: 0.45, speed: 270, least: 1.2, near: [50, 34, 104], off: 72, /** she sits by him so much longer than the others look (times) */ stays: 1.6 },
   /** the next word no sooner than this (s), and how long it stands in the air */
   word: { again: 0.3, /** he stands where she will say it by herself: so long she waits (s), so he can call first */ dozes: 1.7, stands: 1.25, /** called so near over a hollow, they gather in it (px); and called from so near over a moth's bed, in the nearest hollow no further off than this: "call from up on a branch" is always true (DIRECT-58, 12-25) */ hollow: 130, bed: [185, 420], /** side by side in it, so far apart (px) */ side: 40, /** seen, but too far off to hear him: it comes so near by itself (px), and never so near a moth's bed, nor to a hole's edge, a pillow */ nearer: 440, shy: [150, 50], /** the hollow itself, from its middle to each side (px): who sits there is not found */ dip: [78, 50], /** who is further off (up to so many times the hearing) has heard something, and asks */ hm: 9, /** and who is on its feet already hears him this much further: nobody is lost for being the slowest */ running: 1.6, /** whom he has not seen for so long (s) does not come to him yet */ meets: 0.4, /** he goes on, and somebody sits so far behind (px): she says so once, till they are so near again */ left: 640, near: 400 },
 } as const;
@@ -51,7 +51,7 @@ export const AWAY = '...who comes when you call?...';
 /** the littlest, asleep on his back, when the paw that would call strokes her */
 export const SIGH = '...mmh...';
 /** when he has come down hard with her on his back; and Dot, once, as he takes her up (a draft) */
-export const STIRS = '...mmh?...', SOFTLY = '...softly, Pokey. She sleeps...';
+export const STIRS = '...mmh?...', /** she who could carry him has flown home without him, twice */ BACK = '...hop on her back, Pokey...', /** the littlest on her last bed, called twice */ CARRY = '...go to her, Pokey. Carry her...', SOFTLY = '...softly, Pokey. She sleeps...';
 /** the first thing she says, in her sleep, till he has called once (a draft; nothing is drawn that shows the gesture: Matt, 10-26 and 10-29) */
 export const FIRST = '...tap... and they come...';
 /** THE WATCH HANDED OVER (level page, part 1; no word): Dot on the hollow's rim holds one eye open with a wing till `holds` (s), sees that he is awake till `sees`, walks up his arm till `walks`, turns round once on his head till `turns`,
@@ -248,7 +248,7 @@ hang: { t: number; /** the push he came with */ way: -1 | 0 | 1; /** since anybo
     // (one of the moths right there; the next beside it on the same bough, like birds on a wire)
     const top = this.hang ? this.hang.at.y - 6 : y, taken: number[] = [];
     for (const [j, m] of [...this.moths.entries()].sort((a, b) => Math.abs(a[1].x - x) - Math.abs(b[1].x - x))) {
-      if (m.at === 'carries' || m === this.ride?.m || m.visit /* (it is busy with the whisper) */ || !hears(m) || (m.row.lift && !hears({ x: m.row.x, y: m.row.floor })) /* (she who carries him comes only as far from her bed as he is heard there: she of the trunk sat between the two of the next hole; 12-26) */) continue; const side = (m.row.lift ? m.row.x : m.x) < x ? -1 : 1, n = WOOD.moth.beside, all = (m.row.lift ? [side, 2 * side, 3 * side] /* (she who carries him sits down beside him, never on him, and always on the side her bed is on: there she flies; 12-26) */ : [0, side, -side, 2 * side, -2 * side, 3 * side, -3 * side]).filter((q) => !taken.includes(q)), sits = (q: number) => !q || this.floors.some((f) => !f.broken && Math.abs(f.y - y) < 8 && x + q * n > f.x - 6 && x + q * n < f.x + f.width + 6), free = (q: number) => !this.floors.some((f) => !f.broken && f.y < y - 8 && f.y + f.height > y - 60 && x + q * n > f.x - 40 && x + q * n < f.x + f.width + 40);
+      if (m.at === 'carries' || m === this.ride?.m || m.visit /* (it is busy with the whisper) */ || !hears(m) || !hears({ x: m.row.x, y: m.row.floor }) /* (up and about she comes no further from her bed than she would hear him from it: those of the last place followed him to the trunk, looked just like her who carries him, and he fell through them; DIRECT-58, 12-26) */ || (m.row.lift && Math.hypot(m.row.x - x, m.row.floor - y) > WOOD.hears.him) /* (and she who carries him not for Dot's word either: she is there for this one place) */) continue; const side = (m.row.lift ? m.row.x : m.x) < x ? -1 : 1, n = WOOD.moth.beside, all = (m.row.lift ? [side, 2 * side, 3 * side] /* (she who carries him sits down beside him, never on him, and always on the side her bed is on: there she flies; 12-26) */ : [0, side, -side, 2 * side, -2 * side, 3 * side, -3 * side]).filter((q) => !taken.includes(q)), sits = (q: number) => !q || this.floors.some((f) => !f.broken && Math.abs(f.y - y) < 8 && x + q * n > f.x - 6 && x + q * n < f.x + f.width + 6), free = (q: number) => !this.floors.some((f) => !f.broken && f.y < y - 8 && f.y + f.height > y - 60 && Math.max(x, x + q * n) > f.x - 40 && Math.min(x, x + q * n) < f.x + f.width + 40); /* (nor behind a wall: ENG-BOTS2, 12-26) */
       const seat = this.hang ? all[0] : all.find(sits), hover = seat === undefined && m.row.lift ? all.find(free) : undefined /* (no room on her side, as at a bough's end: she stays on the wing there, and does not go and sit behind the other; 12-26) */, at = seat ?? hover ?? (m.row.lift ? [-side, -2 * side].find((q) => !taken.includes(q) && sits(q)) : undefined) ?? all[0]; m.air = hover !== undefined; taken.push(at);
       m.to = [x + at * n, top - (this.hang ? Math.abs(at) * 42 : 0)]; m.kept = 0; if (m.at === 'flies' || m.at === 'back') this.send(m, m.to[0], m.to[1], 'flies'); else { m.at = 'feelers'; m.t = 0; } out.push({ what: 'feelers', who: j, x: m.x, y: m.y });
     }
@@ -265,10 +265,14 @@ hang: { t: number; /** the push he came with */ way: -1 | 0 | 1; /** since anybo
   stirred = 0;
   /** he stands on a moth's back, so long (s) */
   ride: { m: Moth; t: number } | null = null;
+  /** so often in a row she has sat by him and he did not get on */
+  private missed = 0;
   /** curled up on him, as he hangs */
   onHim(k: Kid): boolean { const B = this.hang?.at; return !!B?.pillow && k.asleep && Math.abs(k.x - B.x) < 30; }
+  /** so often he has called her on her last bed */
+  private vain = 0;
   /** called in her sleep: she only turns over, and says so */
-  private ask(k: Kid) { k.turns = 1; if (this.row.nap !== undefined && Math.abs(k.x - this.row.nap) < 4) return; k.asked++; if (k.since < 0) k.since = 0; }
+  private ask(k: Kid) { k.turns = 1; if (this.row.nap !== undefined && Math.abs(k.x - this.row.nap) < 4) { if (++this.vain % 2 === 0) this.words.push({ x: k.x, y: k.y, t: 0, dot: true, far: 0, text: CARRY, along: true, stays: 3.6 }); return; } /* (nobody is left to run over her, and no call wakes her: both cold readers called on; the lead, 12-26) */ k.asked++; if (k.since < 0) k.since = 0; }
   private send(m: Moth, x: number, y: number, at: Moth['at'], speed: number = WOOD.moth.fly) { m.from = [m.x, m.y]; m.to = [x, y]; m.long = Math.max(WOOD.moth.least, Math.hypot(x - m.x, y - m.y) / speed) * (m.row.slow ? WOOD.moth.slow.long : 1); m.t = 0; m.at = at; m.face = x < m.x ? -1 : 1; }
   step(dt: number, him: Him, platforms: readonly Platform[]): WoodEvent[] {
     this.t += dt; this.floors = platforms; this.stirred = Math.max(0, this.stirred - dt); const out: WoodEvent[] = [];
@@ -285,7 +289,7 @@ hang: { t: number; /** the push he came with */ way: -1 | 0 | 1; /** since anybo
   }
   /** he comes down on her back: she gives a little under him, and then flies home, as they all do; up there he steps off. Nobody is lost if he misses her, she flies without him */
   private rides(dt: number, him: Him, out: WoodEvent[]) {
-    const B = WOOD.back, R = this.ride; if (!R) { const m = this.lap || him.grounded || him.vy < 0 ? undefined : this.moths.filter((q) => q.row.lift && q.at === 'looks' && Math.abs(him.x - q.x) < B.near[0] && him.y > q.y - B.near[2] && him.y < q.y - B.near[1]).sort((a, b) => Math.abs(him.x - a.x) - Math.abs(him.x - b.x))[0]; if (m) { this.ride = { m, t: 0 }; m.t = 0; this.twice = false; this.fell = 0; out.push({ what: 'mounts', who: this.moths.indexOf(m), x: m.x, y: m.y }); } return; }
+    const B = WOOD.back, R = this.ride; if (!R) { const m = this.lap || him.grounded || him.vy < 0 ? undefined : this.moths.filter((q) => q.row.lift && q.at === 'looks' && Math.abs(him.x - q.x) < B.near[0] && him.y > q.y - B.near[2] && him.y < q.y - B.near[1]).sort((a, b) => Math.abs(him.x - a.x) - Math.abs(him.x - b.x))[0]; if (m) { this.ride = { m, t: 0 }; m.t = 0; this.missed = 0; this.twice = false; this.fell = 0; out.push({ what: 'mounts', who: this.moths.indexOf(m), x: m.x, y: m.y }); } return; }
     R.t += dt; this.twice = false; this.fell = 0; if (R.m.at === 'looks') { R.m.t = 0; if (R.t >= B.gives) { this.send(R.m, R.m.row.x, R.m.row.floor, 'back'); R.m.long = Math.max(B.least, Math.hypot(R.m.row.x - R.m.x, R.m.row.floor - R.m.y) / B.speed); } }
     else if (R.m.at === 'home') { this.ride = null; this.pushed = true; const D = Math.sign(this.row.door.x - R.m.x) || 1; out.push({ what: 'set off', who: this.moths.indexOf(R.m), x: R.m.x + D * B.off, y: R.m.row.floor }); }
   }
@@ -325,7 +329,7 @@ hang: { t: number; /** the push he came with */ way: -1 | 0 | 1; /** since anybo
     if (Math.abs(k.x - D.x) < (D.near ?? 200) && Math.abs(k.y - D.floor) < 60) { k.mode = 'comes'; k.to = D.x; }
     const here = this.under(platforms, k.x, k.y); if (here && !here.wall && here.y > k.y + 1) { k.y = Math.min(here.y, k.y + K.slide * dt); return; } if (here && here.y < k.y - 1) { k.y = Math.max(here.y, k.y - K.climb * dt); return; }
     if (k.mode !== 'comes') return;
-    const dx = k.to - k.x; if (Math.abs(dx) < 2) { k.mode = 'sits'; k.t = 0; return; }
+    const dx = k.to - k.x; if (Math.abs(dx) < 2) { if (this.kids.some((q) => q !== k && q.mode === 'sits' && !q.asleep && Math.abs(q.x - k.x) < 16 && Math.abs(q.y - k.y) < 40)) { this.stops(k); return; } /* (two from two sides: nobody sits down on somebody; DIRECT-58, 12-26) */ k.mode = 'sits'; k.t = 0; return; }
     const d = Math.sign(dx) as 1 | -1, n = k.x + d * Math.min(K.run * k.legs * dt, Math.abs(dx)), next = this.under(platforms, n + d * 8, k.y); k.face = d;
     if (next && next.y > k.y + 40 && this.row.blooms?.some((b) => b !== this.hang?.at && n + d * 8 > b.hole[0] && n + d * 8 < b.hole[1])) { this.stops(k); return; } // (never down into the hole)
     if (!next || next.wall) { this.stops(k); return; } // (as near as it can come)
@@ -350,7 +354,7 @@ hang: { t: number; /** the push he came with */ way: -1 | 0 | 1; /** since anybo
         if (m.at === 'carries' && k) { k.x = k.to = m.to[0]; k.y = m.to[1]; k.mode = 'sits'; this.stops(k); m.kid = -1; out.push({ what: 'set down', who: i, x: k.x, y: k.y }); if (this.shown) { this.shown = false; this.words.push({ x: him.x, y: him.y, t: 0, dot: true, far: 0, text: HIGH, along: true, stays: 3.4 }); } this.send(m, m.row.x, m.row.floor, 'back'); return; }
         m.at = m.at === 'flies' ? 'looks' : 'home'; m.t = 0; if (m.at === 'home') m.visit = false; if (m.at === 'looks') out.push({ what: 'lands', who: i, x: m.x, y: m.y });
       }
-    } else if (m.at === 'looks' && m.t >= (this.quick(i) ? M.quick.looks : this.looks * (this.kind(i) ? M.kind.looks : 1))) this.send(m, m.row.x, m.row.floor, 'back');
+    } else if (m.at === 'looks' && m.t >= (this.quick(i) ? M.quick.looks : this.looks * (m.row.lift ? WOOD.back.stays : this.kind(i) ? M.kind.looks : 1))) { if (m.row.lift && !this.ride && this.up(him.y) && Math.abs(m.x - him.x) < 200 && ++this.missed % 2 === 0) this.words.push({ x: him.x, y: him.y, t: 0, dot: true, far: 0, text: BACK, along: true, stays: 3.4 }); this.send(m, m.row.x, m.row.floor, 'back'); }
     // (in the air, and with its feelers up for the next word, it takes nobody; where it sits, nobody gets by it)
     if (m.at !== 'home') m.over = false; else if (m.over) { if (Math.abs(him.x - m.x) < M.turns.gone || this.kids.some((k) => k.mode !== 'carried' && Math.abs(k.x - m.x) < M.reach && Math.abs(k.y - m.y) < M.tall)) return; m.over = false; }
     if (m.at !== 'looks' && m.at !== 'home') { if (m.at === 'feelers') shove(); return; }
