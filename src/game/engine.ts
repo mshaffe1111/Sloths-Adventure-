@@ -328,7 +328,7 @@ import { POWER_UP_SECS } from './powerUps.ts';
 import { climbReach, climbSpeedOf, floorTopTrunk, rustleGap } from './vinePair.ts';
 import { FeelRoom } from './feelPair.ts';
 import { drawTrunkTop, throughFloor, trunkTopBox } from './w3CapsArt.ts';
-import { clusterAbove, floorUnder, handsSpan, handsSpeed, handsX, keepHands, pushClusters, stepHands, type Hands, type VineCluster } from './vineField.ts';
+import { clusterAbove, feelOf, floorUnder, handsSpan, handsSpeed, handsX, keepHands, pushClusters, stepHands, type Hands, type VineCluster } from './vineField.ts';
 import { drawClusters } from './vineFieldArt.ts';
 import { FieldPlay, type FieldHost } from './fieldPlay.ts';
 import { beatClock } from './beat.ts';
@@ -1193,6 +1193,8 @@ export class GameEngine {
   private hands: Hands | null = null;
   /** the side a push has just stepped his hands toward (held on, it neither steps again nor hops him off), 0 once let up */
   private sideLatch = 0;
+  /** ...and how long it has been held since the last step (s) */
+  private sideHold = 0;
   /** the stage's fruit clusters snagged on field vines (vineField.ts), and how many he has pushed free */
   private clusters: VineCluster[] = [];
   clustersFreed = 0;
@@ -3232,7 +3234,12 @@ export class GameEngine {
       if (this.hands) {
         const dir = this.input.state.left ? -1 : this.input.state.right ? 1 : 0;
         if (!sideHeld) this.sideLatch = 0;
-        else if (this.sideLatch === dir) this.climbSideTimer = 0;
+        else if (this.sideLatch === dir) {
+          this.climbSideTimer = 0;
+          // (where the field says so, held on it goes on: ENG-W5D)
+          const again = feelOf(nearTreeVine).again;
+          if (again && (this.sideHold += dt) >= again) this.sideLatch = 0;
+        }
         // (the grab's little carry and its grace are not his thumb: a push just after taking hold steps; it waited them out and was lost)
         // (a push held through the grab itself, steering a leap onto the vine, is latched there: it never steps on the catch)
         // (and it steps WHILE he climbs: Matt 11-14, the two-vine climb was "wonky" because a side push only took the other hand once he
@@ -3243,6 +3250,7 @@ export class GameEngine {
             this.hands = next;
             this.climbAssist = 0;
             this.sideLatch = dir;
+            this.sideHold = 0;
             this.climbSideTimer = 0;
             p.facing = dir;
             sound.playVineGrab();

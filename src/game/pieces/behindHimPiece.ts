@@ -10,6 +10,7 @@ import { drawHeroSprite, heroStill } from '../heroSprite.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
 import { ThreadCloth } from './threadCloth.ts';
+import { drawWindow } from './threadSights.ts';
 
 const C = { stone: '#8b8b98', dark: '#2a2a31', edge: '#c3c3cf', thread: '#e9e4d6', iron: '#17171c', cold: '#4b4b56', warm: '#ffcf7a', hot: '#fff6dc' };
 /**
@@ -221,6 +222,7 @@ export class BehindHimPiece implements StagePiece {
   private hung(k: number): BehindRow['lanterns'][number] { const l = this.row.lanterns[k]; return l.rides ? { ...l, x: this.it.where(k) } : l; }
   private things(ctx: CanvasRenderingContext2D, host: PieceHost) {
     const it = this.it, R = this.row;
+    for (const w of R.sights ?? []) drawWindow(ctx, w.x, w.floor, host.t);
     // (a rail for each that rides, a stop at either end)
     for (const l of R.lanterns) if (l.rides) { const y = l.y - 74; for (const [c, w] of [[C.iron, 10], [C.stone, 5]] as const) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(l.x - 22, y + 9); ctx.lineTo(l.x - 22, y); ctx.lineTo(l.rides.x1 + 22, y); ctx.lineTo(l.rides.x1 + 22, y + 9); ctx.stroke(); } }
     // what a lantern works: a cord from it along the stone to its gate, and the light runs along it
@@ -382,6 +384,7 @@ export class BehindHimPiece implements StagePiece {
       this.glow(ctx, x, y, 30, 1);
       return;
     }
+    if (it.guide) { const G = it.guide; this.glow(ctx, G.x, G.y, 26 + 4 * Math.sin(host.t * 9), 0.8); ctx.fillStyle = C.hot; ctx.beginPath(); ctx.arc(G.x, G.y, 4, 0, 7); ctx.fill(); }
     if (it.stays) { const F = this.cloth?.needle(this.friend) ?? this.friend, a = this.seen.it; if (a <= 0) return; this.glow(ctx, F.x, F.y, 40 + 3 * Math.sin(host.t * 3.1), 0.95 * a); ctx.globalAlpha = a; ctx.fillStyle = C.hot; ctx.beginPath(); ctx.arc(F.x, F.y, BEHIND.r + 1, 0, 7); ctx.fill(); ctx.globalAlpha = 1; return; }
     if (!q) return;
     const y = q.y - BEHIND.up;

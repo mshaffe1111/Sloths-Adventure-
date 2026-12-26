@@ -17,6 +17,13 @@ const BIRD: ReadonlyArray<ReadonlyArray<readonly [number, number]>> = [
   [[54, 75], [55, 90], [48, 93], [55, 90], [61, 92]],
   [[34, 29], [37, 32], [34, 35], [31, 32], [34, 29]],
 ];
+/** ...AND LAST OF ALL, beside her, small: a sloth. Round his back and his belly, an arm up to her, his face with its two dark patches */
+const SLOTH: ReadonlyArray<ReadonlyArray<readonly [number, number]>> = [
+  [[17, 82], [22, 86], [22, 93], [15, 96], [7, 95], [4, 89], [7, 83], [5, 77], [8, 71], [14, 69], [20, 72], [21, 78], [17, 82], [12, 84], [7, 83]],
+  [[19, 86], [25, 83], [29, 78]],
+  [[10, 76], [12, 79], [10, 77]],
+  [[16, 76], [15, 79], [16, 77]],
+];
 /** how much of his own way is left in the line: a wiggle is so many of the box's hundredths for a hundred px of it, and never more than this */
 export const WIGGLE = { per100: 3.3, most: 4.8, /** what counts as a wiggle: whatever is off the middle of so much of his way (px, either side) */ over: 260, stitches: 900 } as const;
 
@@ -32,7 +39,9 @@ function smooth(q: ReadonlyArray<readonly [number, number]>, each = 8): Dot2[] {
   out.push({ x: q[q.length - 1][0], y: q[q.length - 1][1] });
   return out;
 }
-const LINES = BIRD.map((b) => smooth(b));
+const LINES = [...BIRD, ...SLOTH].map((b) => smooth(b));
+/** so many of its threads are the bird's; the rest are his */
+export const BIRDS = BIRD.length;
 
 /** his way, sewn. A way too short to be one gives the bird alone */
 export function sew(way: readonly Dot2[]): Stitch[] {
@@ -62,7 +71,7 @@ export function sew(way: readonly Dot2[]): Stitch[] {
       const d = Math.hypot(l[i + 1].x - l[i].x, l[i + 1].y - l[i].y) || 1, f = Math.min(1, (u - s) / d), here = ((gone + u) / all) * total;
       while (j + 1 < at.length && at[j + 1] <= here) j++;
       // (a line begins and ends where it should; an eye is small, and keeps its shape)
-      const w = off.length && n < LINES.length - 1 ? Math.min(1, u / 6, (long[n] - u) / 6) * (n ? 0.6 : 1) : 0, o = off[j] ?? { x: 0, y: 0 };
+      const w = off.length && n < BIRDS - 1 ? Math.min(1, u / 6, (long[n] - u) / 6) * (n ? 0.6 : 1) : 0, o = off[j] ?? { x: 0, y: 0 };
       out.push({ x: l[i].x + (l[i + 1].x - l[i].x) * f + o.x * w, y: l[i].y + (l[i + 1].y - l[i].y) * f + o.y * w, under: k === 0 });
     }
     gone += long[n];

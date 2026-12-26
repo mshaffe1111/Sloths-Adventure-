@@ -4,7 +4,7 @@
  *   plain  a lamp hangs on his way            turn   it hangs behind him: he goes back      hop    it hangs high over bare floor: he hops for nothing
  *   cords  one he hops into, two he hops over row    two lamps, and a ring to hold          throw  a seesaw: it comes down where he did   (rest: a window, and nothing to do)
  *   shaft  three vines, a lamp left, right, left: it climbs after him
- *   slide  a lamp that rides to and fro, then two: he hops where it is not
+ *   slide  a lamp that rides to and fro: he hops where it is not   (look: a window, and far up in it a corner of the cloth)
  *   round  one lamp, three wicks: laps        under  a dead end: he runs out under his hop  stair  two buds: what he hopped he climbs
  *   run    four storeys, a lamp on each       all    a lamp over the seesaw, a lamp where it throws him                last   the ring, and the way out
  */
@@ -22,14 +22,14 @@ const X0 = 960, X1 = X0 + 500, F = 6800, H = 176, UP = 88, T = 24, HIGH = 290, T
 const LAND = 430;
 /** past the last gate the tower ends, and he walks out under the sky: so far to the door, about a second and a half of it, with what followed him at his side */
 const WIDE = X1 + 640, DOOR = X1 + 376;
-const BACK = F - H, FIRST = BACK - H, TURN = FIRST - H, HOP = TURN - H, CORDS = HOP - HIGH, ROW = CORDS - HIGH, THROW = ROW - HIGH, REST = THROW - TOSS, SHAFT = REST - HIGH, OVER = SHAFT - 470, SLIDE = OVER - HIGH, SLIDE2 = SLIDE - HIGH, ROUND = SLIDE2 - HIGH, UNDER = ROUND - HIGH, DEEP = UNDER - H, STAIR = DEEP - HIGH;
+const BACK = F - H, FIRST = BACK - H, TURN = FIRST - H, HOP = TURN - H, CORDS = HOP - HIGH, ROW = CORDS - HIGH, THROW = ROW - HIGH, REST = THROW - TOSS, SHAFT = REST - HIGH, OVER = SHAFT - 470, SLIDE = OVER - HIGH, LOOK = SLIDE - HIGH, ROUND = LOOK - HIGH, UNDER = ROUND - HIGH, DEEP = UNDER - H, STAIR = DEEP - HIGH;
 const RUN = STAIR - TOSS, RUN2 = RUN - H, RUN3 = RUN2 - H, RUN4 = RUN3 - H, ALL = RUN4 - H, LAST = ALL - TOSS;
-export const S98 = { x0: X0, plain: F, back: BACK, first: FIRST, turn: TURN, hop: HOP, cords: CORDS, row: ROW, throw: THROW, rest: REST, shaft: SHAFT, over: OVER, slide: SLIDE, slide2: SLIDE2, round: ROUND, under: UNDER, deep: DEEP, stair: STAIR, run: RUN, all: ALL, last: LAST } as const;
+export const S98 = { x0: X0, plain: F, back: BACK, first: FIRST, turn: TURN, hop: HOP, cords: CORDS, row: ROW, throw: THROW, rest: REST, shaft: SHAFT, over: OVER, slide: SLIDE, look: LOOK, round: ROUND, under: UNDER, deep: DEEP, stair: STAIR, run: RUN, all: ALL, last: LAST } as const;
 /** everything inside is told by how far it is from the tower's left wall */
 const at = <Q extends { x: number }>(q: Q): Q => ({ ...q, x: q.x + X0 });
 const KNOTS = [
-  { x: 50, floor: F }, { x: 210, floor: TURN }, { x: 120, floor: HOP }, { x: 296, floor: CORDS }, { x: 105, floor: ROW }, { x: 365, floor: THROW }, { x: 210, floor: REST }, { x: 384, floor: SHAFT }, { x: 315, floor: SLIDE }, { x: 185, floor: SLIDE2 }, { x: 380, floor: ROUND },
-  { x: 290, floor: UNDER, eases: 3 }, { x: 180, floor: STAIR, eases: 3 }, { x: 300, floor: RUN, eases: 3 }, { x: 326, floor: ALL, eases: 3 }, { x: 304, floor: LAST },
+  { x: 50, floor: F }, { x: 210, floor: TURN }, { x: 120, floor: HOP }, { x: 296, floor: CORDS }, { x: 105, floor: ROW }, { x: 365, floor: THROW }, { x: 210, floor: REST }, { x: 384, floor: SHAFT }, { x: 315, floor: SLIDE }, { x: 185, floor: LOOK }, { x: 380, floor: ROUND },
+  { x: 150, floor: UNDER, eases: 3 }, { x: 180, floor: STAIR, eases: 3 }, { x: 300, floor: RUN, eases: 3 }, { x: 326, floor: ALL, eases: 3 }, { x: 304, floor: LAST },
 ].map(at);
 /** (which knot a storey begins at) */
 const FROM: Record<Way98, number> = { whole: 0, turn: 1, hop: 2, cords: 3, row: 4, throw: 5, shaft: 7, slide: 8, round: 10, under: 11, stair: 12, run: 13, all: 14, last: 15 };
@@ -39,7 +39,7 @@ const LAMPS = {
   pull: { x: 392, y: CORDS - 128, near: 54, cord: 46 }, low1: { x: 232, y: CORDS - 18, near: 14, cord: 20 }, low2: { x: 156, y: CORDS - 18, near: 14, cord: 20 },
   one: { x: 170, y: ROW - 172, near: 52 }, other: { x: 336, y: ROW - 172, near: 52 },
   climb1: { x: 104, y: SHAFT - 150, near: 72, burns: 8 }, climb2: { x: 396, y: SHAFT - 270, near: 72, burns: 8 }, climb3: { x: 104, y: SHAFT - 390, near: 72, burns: 8 },
-  rides: { x: 230, y: SLIDE - 134, near: 54, rides: { x1: 400 }, burns: 5 }, rides1: { x: 84, y: SLIDE2 - 140, near: 46, rides: { x1: 160 }, burns: 6 }, rides2: { x: 196, y: SLIDE2 - 140, near: 46, rides: { x1: 272 }, burns: 6 },
+  rides: { x: 262, y: SLIDE - 134, near: 54, rides: { x1: 412 }, burns: 5 },
   wicks: { x: 260, y: ROUND - 160, near: 34, wicks: 3, burns: 5 }, dead: { x: 308, y: DEEP - 172, near: 52, burns: 5 },
   low: { x: 340, y: STAIR - 96, near: 46, bud: 88, burns: 5 }, up: { x: 438, y: STAIR - 220, near: 50, bud: 88, burns: 6 },
   run1: { x: 140, y: RUN - 40, burns: 9 }, run2: { x: 300, y: RUN2 - 120, near: 40, burns: 9 }, run3: { x: 190, y: RUN3 - 120, near: 40, burns: 9 }, run4: { x: 330, y: RUN4 - 40, burns: 9 },
@@ -60,7 +60,7 @@ export function level98(_s: Setting, way: Way98 = 'whole'): DirectLayout {
     room: { x0: X0, x1: X1, land: LAND, in: { to: X0 + 30, floor: F, x0: 0, over: 420 }, out: { from: X0 + 464, floor: LAST, x1: DOOR + 134 } },
     beats: [{
       name: 'the thread', x0: 0, x1: WIDE,
-      climbs: [vine(34, HOP, TURN), vine(466, CORDS, HOP), vine(34, ROW, CORDS), vine(462, THROW, ROW), vine(466, SHAFT, REST), ...[[162, SHAFT - 430], [250, OVER], [338, SHAFT - 430]].map(([x, y]) => ({ ...vine(x, y, SHAFT), field: true as const })), vine(466, SLIDE, OVER), vine(34, SLIDE2, SLIDE), vine(466, ROUND, SLIDE2), vine(38, UNDER, ROUND), vine(462, STAIR, UNDER)],
+      climbs: [vine(34, HOP, TURN), vine(466, CORDS, HOP), vine(34, ROW, CORDS), vine(462, THROW, ROW), vine(466, SHAFT, REST), ...[[162, SHAFT - 430], [250, OVER], [338, SHAFT - 430]].map(([x, y]) => ({ ...vine(x, y, SHAFT), field: { again: 0.24 } })), vine(466, SLIDE, OVER), vine(34, LOOK, SLIDE), vine(466, ROUND, LOOK), vine(38, UNDER, ROUND), vine(462, STAIR, UNDER)],
       floors: [
         // (a way in at its foot; at its right the mountain)
         { x0: 0, x1: WIDE, y: F, style }, solid(-60, 0, top, F - 170 - top), { x0: X1, x1: WIDE, y: LAST, style, thin: F - LAST },
@@ -78,12 +78,12 @@ export function level98(_s: Setting, way: Way98 = 'whole'): DirectLayout {
         storey(120, 430, REST), solid(430, 500, REST, 14),
         // (a shaft, three vines side by side, a lamp by the left one, the right one, the left one: it climbs after him)
         ...vineR(SHAFT), storey(0, 210, OVER), solid(210, 290, OVER, 14), storey(290, 430, OVER), solid(430, 500, OVER, 14),
-        // (a lamp that rides to and fro; then two on one rail)
-        ...vineR(SLIDE), ...vineL(SLIDE2),
+        // (a lamp that rides to and fro; then a window, and nothing to do)
+        ...vineR(SLIDE), ...vineL(LOOK),
         // (a stone he runs round: under it, up the step, over it, down)
         ...vineR(ROUND), solid(180, 340, ROUND - 120, 22), solid(110, 162, ROUND - 44, 44),
         // (a lantern in a dead end: what follows him comes in as he lands. He hops through and turns: it is in the air as he was, and he runs out under it)
-        solid(0, 110, UNDER, 14), storey(110, 500, UNDER), solid(0, 56, UNDER - UP, 14), storey(110, 410, DEEP), solid(398, 410, STAIR + T, DEEP - STAIR - T),
+        solid(0, 110, UNDER, 14), storey(110, 500, UNDER), { ...solid(0, 56, UNDER - UP, 14), roof: true }, storey(110, 410, DEEP), solid(398, 410, STAIR + T, DEEP - STAIR - T),
         // (two buds, and no other way up)
         ...vineR(STAIR),
         // (four storeys at a run: every lamp he passes burns behind him, and the gate over them wants them all)
@@ -95,8 +95,8 @@ export function level98(_s: Setting, way: Way98 = 'whole'): DirectLayout {
       // (on his way, behind the gates he has opened, up the vines; never by a lamp that hangs high: his hop there has no other reason, and that is the question)
       petals: [
         { x: 380, floor: F, n: 3, apart: 180 },
-        ...([[320, BACK], [170, BACK], [230, FIRST], [300, TURN], [190, REST], [360, REST], [330, OVER], [390, OVER], [420, UNDER], [230, RUN], [200, RUN2], [420, RUN2], [330, RUN3], [80, RUN3], [190, RUN4], [440, RUN4], [560, LAST], [640, LAST]] as const).map(([x, floor]) => ({ x: X0 + x, floor, n: 1 })),
-        ...([[34, HOP + 60], [466, CORDS + 130], [34, ROW + 130], [462, THROW + 130], [466, SHAFT + 130], [466, SLIDE + 130], [34, SLIDE2 + 130], [466, ROUND + 130], [38, UNDER + 130], [462, STAIR + 130]] as const).map(([x, floor]) => ({ x: X0 + x, floor, n: 1 })),
+        ...([[320, BACK], [170, BACK], [230, FIRST], [300, TURN], [190, REST], [360, REST], [120, LOOK], [330, LOOK], [330, OVER], [390, OVER], [420, UNDER], [230, RUN], [200, RUN2], [420, RUN2], [330, RUN3], [80, RUN3], [190, RUN4], [440, RUN4], [560, LAST], [640, LAST]] as const).map(([x, floor]) => ({ x: X0 + x, floor, n: 1 })),
+        ...([[34, HOP + 60], [466, CORDS + 130], [34, ROW + 130], [462, THROW + 130], [466, SHAFT + 130], [466, SLIDE + 130], [34, LOOK + 130], [466, ROUND + 130], [38, UNDER + 130], [462, STAIR + 130]] as const).map(([x, floor]) => ({ x: X0 + x, floor, n: 1 })),
         { x: X0 + 40, floor: REST + 170, n: 1 }, { x: X0 + 57, floor: LAST + 250, n: 1 },
       ],
       // (three of his knots are flags too: closed and opened again, the game begins there)
@@ -107,19 +107,22 @@ export function level98(_s: Setting, way: Way98 = 'whole'): DirectLayout {
         gates: [
           { x: 368, top: FIRST - H + T, floor: FIRST, by: by('way') }, { x: 76, top: TURN - H + 14, floor: TURN, by: by('behind') }, { x: 424, top: CORDS + 14, floor: HOP, by: by('high') },
           { x: 100, top: ROW + 14, floor: CORDS, by: by('pull') }, { x: 76, top: ROW + 14, floor: CORDS, by: [], falls: by('low1', 'low2') },
-          { x: 406, top: THROW + 14, floor: ROW, by: by('one', 'other') }, { x: 424, top: SLIDE + 14, floor: OVER, by: by('climb1', 'climb2', 'climb3') }, { x: 94, top: SLIDE2 + 14, floor: SLIDE, by: by('rides') }, { x: 406, top: ROUND + 14, floor: SLIDE2, by: by('rides1', 'rides2') }, { x: 94, top: UNDER + 14, floor: ROUND, by: by('wicks') }, { x: 392, top: DEEP + T, floor: UNDER, by: by('dead') },
+          { x: 406, top: THROW + 14, floor: ROW, by: by('one', 'other') }, { x: 424, top: SLIDE + 14, floor: OVER, by: by('climb1', 'climb2', 'climb3') }, { x: 94, top: LOOK + 14, floor: SLIDE, by: by('rides') }, { x: 94, top: UNDER + 14, floor: ROUND, by: by('wicks') }, { x: 392, top: DEEP + T, floor: UNDER, by: by('dead') },
           { x: 380, top: LAST + T, floor: ALL, by: by('run1', 'run2', 'run3', 'run4') }, { x: 264, top: LAST - 170, floor: LAST, by: by('first', 'flown') }, { x: 450, top: LAST - 170, floor: LAST, by: [], out: true as const },
         ].map(at),
         rings: [{ x: 377, floor: ROW, side: 1 as const }, { x: 421, floor: LAST, side: 1 as const, last: true as const }, /* (here he needs it: without it, it is on him as the gate goes up) */ { x: 234, floor: LAST, side: 1 as const }].map(at),
         boards: [{ x: 150, floor: THROW, half: 92, throws: TOSS + 60 }, { x: 145, floor: ALL, half: 88, throws: TOSS + 70 }].map(at),
         lies: { x0: 300, x1: X0 + 50, floor: F },
         cloth: { x: DOOR, floor: LAST },
+        sights: [at({ x: 290, floor: LOOK })],
+        // (round the stone, as he should: up the step, over it, down, and back underneath)
+        shows: [{ knot: 10, after: 2, v: 230, way: ([[380, -26], [150, -26], [136, -84], [190, -146], [330, -146], [372, -110], [384, -26], [150, -26]] as const).map(([x, y]) => [X0 + x, ROUND + y] as const) }],
       },
     }],
   };
 }
 /** the shortest way through it that asks everything (from its left wall, as above) */
-const G = { cords: 3, shaft: 6, slide: 7, slide2: 8, wicks: 9, dead: 10, run: 11, last: 12 } as const;
+const G = { cords: 3, shaft: 6, slide: 7, wicks: 8, dead: 9, run: 10, last: 11 } as const;
 const ROUTE: readonly Step98[] = ([
   { x: 50, y: F, knot: 0 }, { x: 380, y: F }, { x: 450, y: F - UP }, { x: 350, y: BACK }, { x: 120, y: BACK }, { x: 50, y: BACK - UP }, { x: 145, y: FIRST },
   { x: 334, y: FIRST, gate: 0, near: 24 }, { x: 392, y: FIRST }, { x: 450, y: FIRST - UP }, { x: 360, y: TURN },
@@ -129,10 +132,10 @@ const ROUTE: readonly Step98[] = ([
   { x: 105, y: ROW, knot: 4 }, { x: 170, y: ROW, high: true }, { x: 336, y: ROW, high: true }, { x: 376, y: ROW, gate: 5, near: 14 }, { x: 462, y: ROW }, { x: 462, y: THROW, climb: true },
   { x: 365, y: THROW, knot: 5 }, { x: 58, y: REST, board: 0 }, { x: 210, y: REST, knot: 6 }, { x: 466, y: REST }, { x: 466, y: SHAFT, climb: true },
   { x: 384, y: SHAFT, knot: 7 }, { x: 162, y: SHAFT - 160, on: true }, { x: 338, y: SHAFT - 280, on: true }, { x: 162, y: SHAFT - 400, on: true }, { x: 250, y: OVER, on: true }, { x: 390, y: OVER, gate: G.shaft, near: 24 }, { x: 466, y: OVER }, { x: 466, y: SLIDE, climb: true },
-  { x: 315, y: SLIDE, knot: 8, till: { lamp: 'rides', x: 400 } }, { x: 238, y: SLIDE, high: 'low' }, { x: 128, y: SLIDE, gate: G.slide, near: 24 }, { x: 34, y: SLIDE }, { x: 34, y: SLIDE2, climb: true },
-  { x: 185, y: SLIDE2, knot: 9, till: { lamp: 'rides1', x: 160 } }, { x: 86, y: SLIDE2, high: 'low' }, { x: 270, y: SLIDE2, high: 'low' }, { x: 372, y: SLIDE2, gate: G.slide2, near: 24 }, { x: 466, y: SLIDE2 }, { x: 466, y: ROUND, climb: true },
+  { x: 315, y: SLIDE, knot: 8, till: { lamp: 'rides', x: 412 } }, { x: 266, y: SLIDE, high: 'low' }, { x: 128, y: SLIDE, gate: G.slide, near: 24 }, { x: 34, y: SLIDE }, { x: 34, y: LOOK, climb: true },
+  { x: 185, y: LOOK, knot: 9 }, { x: 466, y: LOOK }, { x: 466, y: ROUND, climb: true },
   { x: 380, y: ROUND, knot: 10 }, { x: 136, y: ROUND - 44 }, { x: 260, y: ROUND - 120, from: 150 }, { x: 380, y: ROUND, again: { gate: G.wicks, back: 2 } }, { x: 136, y: ROUND - 44 }, { x: 38, y: ROUND }, { x: 38, y: UNDER, climb: true },
-  { x: 290, y: UNDER, knot: 11 }, { x: 130, y: UNDER }, { x: 30, y: UNDER - UP, from: 105 }, { x: 145, y: DEEP, from: 105 }, { x: 194, y: DEEP, leap: 1 },
+  { x: 150, y: UNDER, knot: 11 }, { x: 130, y: UNDER }, { x: 30, y: UNDER - UP, from: 105 }, { x: 145, y: DEEP, from: 105 }, { x: 194, y: DEEP, leap: 1 },
   { x: 80, y: UNDER, off: DEEP }, { x: 358, y: UNDER, gate: G.dead, near: 24 }, { x: 462, y: UNDER }, { x: 462, y: STAIR, climb: true },
   { x: 180, y: STAIR, knot: 12 }, { x: 340, y: STAIR, high: 'low' }, { x: 438, y: STAIR, high: true }, { x: 340, y: STAIR - 96, from: 120, lit: NAMES.indexOf('up') }, { x: 438, y: STAIR - 220, twice: true }, { x: 340, y: RUN, twice: true },
   { x: 300, y: RUN, knot: 13 }, { x: 110, y: RUN }, { x: 40, y: RUN - UP, from: 105 }, { x: 145, y: RUN2, from: 105 }, { x: 300, y: RUN2 - 56 }, { x: 390, y: RUN2 }, { x: 456, y: RUN2 - UP, from: 105 }, { x: 360, y: RUN3, from: 105 },

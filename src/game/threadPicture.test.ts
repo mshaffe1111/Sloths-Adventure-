@@ -1,16 +1,18 @@
 /** HIS WHOLE WAY, SEWN (threadPicture.ts; World 9's 9-8; ENG-W5D): a bird, whatever way he came, and his own way in it. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { sew, WIGGLE, type Dot2 } from './threadPicture.ts';
+import { BIRDS, sew, WIGGLE, type Dot2 } from './threadPicture.ts';
 
 const way = (f: (u: number) => Dot2, n = 900): Dot2[] => Array.from({ length: n }, (_, k) => f(k));
 const plain = sew([]), off = (q: ReturnType<typeof sew>) => q.map((s, k) => Math.hypot(s.x - plain[k].x, s.y - plain[k].y));
 
-test('the bird: inside her box, whole, in five threads; her beak on the back of her head, three feathers in her tail', () => {
-  assert.equal(plain.filter((s) => s.under).length, 5);
+test('the bird: inside her box, whole, in five threads, and a small sloth beside her last of all; her beak on the back of her head, three feathers in her tail', () => {
+  const starts = plain.map((s, k) => (s.under ? k : -1)).filter((k) => k >= 0), his = plain.slice(starts[BIRDS]);
+  assert.equal(BIRDS, 5);
+  assert.ok(starts.length > 6 && Math.max(...his.map((s) => s.x)) < 31 && Math.min(...his.map((s) => s.y)) > 66, 'small, in her corner');
   assert.ok(plain.every((s) => s.x > 0 && s.x < 100 && s.y > 0 && s.y < 100));
   // (she looks to the left: her eye there, and the longest thing at her head to the right)
-  const eye = plain.at(-1)!, beak = plain.filter((s) => s.y < 30).reduce((a, s) => (s.x > a.x ? s : a));
+  const eye = plain[starts[BIRDS] - 1], beak = plain.filter((s) => s.y < 30).reduce((a, s) => (s.x > a.x ? s : a));
   assert.ok(eye.x < 45 && beak.x > 90);
   const tail = plain.slice(0, Math.floor(plain.length * 0.4)).filter((s, k, q) => k > 0 && k + 1 < q.length && s.x + s.y > q[k - 1].x + q[k - 1].y && s.x + s.y >= q[k + 1].x + q[k + 1].y && s.x + s.y > 160);
   assert.equal(tail.length, 3, 'three feathers');

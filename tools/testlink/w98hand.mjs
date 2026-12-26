@@ -30,7 +30,7 @@ export function hand98(e, route, who, seed) {
     if (!w) return out;
     // (at a knot he may look as long as he likes: till that lamp has come to its far end)
     if (w.till && now.knot >= w.knot && Math.abs(now.x - w.x) < 30 && now.g) { const far = q.it.where(w.till.lamp, -lag); if (Math.abs(far - w.till.x) > 14 || Math.abs(q.it.where(w.till.lamp, -lag - 0.1) - w.till.x) < 14) return out; }
-    if (w.knot !== undefined && now.knot >= w.knot && Math.abs(now.x - w.x) < 30 && now.g) { starts = ++n; wait = w.till ? 0 : who === 'never' ? 0.1 : 0.4 + rnd() * 0.6; return out; }
+    if (w.knot !== undefined && now.knot >= w.knot && Math.abs(now.x - w.x) < (q.it.afar ? 24 : 30) && now.g) { starts = ++n; wait = w.till ? 0 : who === 'never' ? 0.1 : 0.4 + rnd() * 0.6; return out; }
     // (a seesaw: onto its near end, over to the far one, and there he stands; thrown, he steers in over the edge)
     if (w.board !== undefined) {
       const b = q.it.boards[w.board], side = w.x > b.row.x ? 1 : -1, far = b.seat(side), near = b.seat(-side);

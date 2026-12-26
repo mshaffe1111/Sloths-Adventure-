@@ -35,7 +35,8 @@ test('three hands, both settings, three ways each: all of them hold the last rin
     assert.ok(q.it.stays && q.it.stood >= BEHIND.opens, 'it stands beside him, and he has looked at it');
     assert.ok(Math.abs(q.beside!.x - r.p.x) < 120 && Math.abs(q.beside!.y - (r.p.y - 30)) < 30, `it goes out with him: at ${q.beside!.x.toFixed(0)}, he at ${r.p.x.toFixed(0)}`);
     assert.equal(heartsOf(r), hearts, 'it takes no heart');
-    assert.ok(k / 30 >= 119 && k / 30 < 190, `${set} ${who} ${seed}: ${(k / 30).toFixed(0)} s`);
+    // (no hand that ever stops is under two minutes; the one that never does takes 1:54 to 1:56: the lead, 12-26, no filler for it)
+    assert.ok(k / 30 >= (who === 'never' ? 112 : 120) && k / 30 < 190, `${set} ${who} ${seed}: ${(k / 30).toFixed(0)} s`);
   }
 });
 
@@ -85,27 +86,24 @@ test('A RING, long before the end: he holds it, and it goes at less than half it
   assert.ok(slow > 10 && slow < fast * 0.6, `${slow.toFixed(0)} px and ${fast.toFixed(0)} in half a second`);
 });
 
-test('TWO LAMPS NEVER FALL TO ONE JUMP: from everywhere on their floor, both ways, one hop or two; of the two that ride a bold run at the right moment may get both', () => {
-  for (const [way, pair, rides] of [['row', by('one', 'other'), false], ['slide', by('rides1', 'rides2'), true]] as const) {
-    const { r, q } = open(way, 'normal'), L = q.row.lanterns, floor = rides ? S98.slide2 : r.p.y;
-    let one = 0, both = 0, all = 0;
-    for (let x = 40; x < 430; x += rides ? 25 : 10) for (const to of ['left', 'right'] as const) for (const second of rides ? [0, 5, 10, 15, 20, 25, 30, 35, 40] : [0, 8, 11, 14]) {
-      r.p.x = S98.x0 + x; r.p.y = floor; r.p.vx = to === 'left' ? -285 : 285; r.p.vy = 0;
-      q.respawn();
-      r.frame({ [to]: true });
-      const hit = new Set<number>(), t0 = rides ? second / 15 : 0;
-      r.frame({ [to]: true, press: true, jump: true });
-      for (let k = 1; k < 60; k++) {
-        r.frame({ [to]: true, jump: k < 26, press: !rides && k === second });
-        for (const n of pair) if (Math.abs(r.p.x - q.it.where(n, t0)) < L[n].near! && Math.abs(r.p.y - BEHIND.up - L[n].y) < BEHIND.tall) hit.add(n);
-        if (k > 6 && r.p.grounded) break;
-      }
-      all++; one += hit.size === 1 ? 1 : 0; both += hit.size > 1 ? 1 : 0;
-      if (!rides) assert.ok(hit.size < 2, `from ${x} to the ${to}, the second hop after ${second} steps: both`);
+test('TWO LAMPS NEVER FALL TO ONE JUMP: from everywhere on their floor, both ways, one hop or two', () => {
+  const { r, q } = open('row', 'normal'), L = q.row.lanterns, floor = r.p.y;
+  let one = 0;
+  for (let x = 40; x < 430; x += 10) for (const to of ['left', 'right'] as const) for (const second of [0, 8, 11, 14]) {
+    r.p.x = S98.x0 + x; r.p.y = floor; r.p.vx = to === 'left' ? -285 : 285; r.p.vy = 0;
+    q.respawn();
+    r.frame({ [to]: true });
+    const hit = new Set<number>();
+    r.frame({ [to]: true, press: true, jump: true });
+    for (let k = 1; k < 60; k++) {
+      r.frame({ [to]: true, jump: k < 26, press: k === second });
+      for (const n of by('one', 'other')) if (Math.abs(r.p.x - L[n].x) < L[n].near! && Math.abs(r.p.y - BEHIND.up - L[n].y) < BEHIND.tall) hit.add(n);
+      if (k > 6 && r.p.grounded) break;
     }
-    assert.ok(one > 20, `${way}: ${one} jumps reach one of them`);
-    assert.ok(both <= all * (rides ? 0.2 : 0), `${way}: ${both} of ${all} jumps reach both`);
+    one += hit.size === 1 ? 1 : 0;
+    assert.ok(hit.size < 2, `from ${x} to the ${to}, the second hop after ${second} steps: both`);
   }
+  assert.ok(one > 20, `${one} jumps reach one of them`);
 });
 
 test('the first lamp stays lit once it has burned: a catch does not shut its gate again', () => {
@@ -241,4 +239,73 @@ test('HOLDING HELPS, once before the end: at the gate over the last seesaw it is
   const free = secs(false), held = secs(true);
   assert.ok(free >= 0 && free < 0.8, `without: ${free.toFixed(2)} s`);
   assert.ok(held > free + 0.3, `with it: ${held.toFixed(2)} s`);
+});
+
+test('HE CATCHES HIS BREATH: up every vine, thrown or carried up, he stands where he comes out as long as he likes; nothing comes before he has come by the knot', () => {
+  const { r, q } = open('whole', 'normal'), h = hand98(r.e, behindRoute('whole'), 'never', 1), K = q.row.knots;
+  let stops = 0;
+  for (let k = 0; k < 30 * 170 && !q.it.stays; k++) {
+    const was = q.it.knot;
+    r.frame(h.pad());
+    if (q.it.knot === was || !q.it.afar) continue;
+    // (six seconds, right there)
+    const x = r.p.x, zings = q.it.count.zings;
+    for (let n = 0; n < 8; n++) r.frame({});
+    for (let n = 0; n < 180; n++) r.frame({});
+    assert.ok(Math.abs(r.p.x - x) < 60 && q.it.count.zings === zings && !q.it.it, `on the storey of knot ${was + 1}, at ${(r.p.x - S98.x0).toFixed(0)}, ${Math.abs(r.p.x - K[was + 1].x).toFixed(0)} px from it`);
+    stops++;
+  }
+  assert.ok(q.it.stays, `he is not at the end: knot ${q.it.knot}`);
+  assert.ok(stops >= 10, `${stops} storeys`);
+});
+
+test('a knot behind a gate is not his before he is through: its lamps would go out, and the gate shut before him', () => {
+  for (const [way, floor, x] of [['run', S98.all, 406], ['all', S98.last, 180]] as const) {
+    const { r, q } = open(way, 'normal'), was = q.it.knot;
+    r.stand(S98.x0 + x, floor);
+    for (let k = 0; k < 10; k++) r.frame({});
+    assert.equal(q.it.knot, was);
+  }
+});
+
+test('THREE VINES: a thumb held to one side takes him from the first to the last, and does not leave him hanging there', () => {
+  const { r, q } = open('shaft', 'normal'), V = [162, 250, 338].map((x) => S98.x0 + x);
+  r.stand(V[0], S98.shaft);
+  for (let k = 0; k < 24; k++) r.frame({ up: true });
+  assert.ok(r.p.climbing && Math.abs(r.p.x - V[0]) < 4);
+  const seen = new Set<number>([0]);
+  let off = 0;
+  for (let k = 1; k <= 75; k++) { r.frame({ right: true }); if (r.p.climbing) V.forEach((x, n) => { if (Math.abs(r.p.x - x) < 3) seen.add(n); }); else off ||= k; }
+  assert.deepEqual([...seen], [0, 1, 2]);
+  assert.ok(off > 0 && off / 30 < 2.2, `off the last one after ${(off / 30).toFixed(1)} s`);
+  assert.ok(q.it.count.zings <= 1);
+});
+
+test('ROUND AND ROUND: after the second catch in a row a small light goes the way round once before him, and lights nothing; not after the first', () => {
+  const { r, q } = open('round', 'normal'), caught = () => { for (let k = 0; k < 12; k++) r.frame({ right: true }); const z = q.it.count.zings; for (let k = 0; k < 120 && q.it.count.zings === z; k++) r.frame({}); for (let k = 0; k < 20; k++) r.frame({}); }, W = q.row.lanterns[by('wicks')[0]];
+  const looks = (secs: number) => { const at: Array<{ x: number; y: number }> = []; for (let k = 0; k < secs * 30; k++) { r.frame({}); if (q.it.guide) at.push(q.it.guide); } return at; };
+  caught();
+  assert.equal(looks(4).length, 0);
+  caught();
+  const at = looks(8);
+  assert.ok(at.length > 60 && at.length < 210, `${(at.length / 30).toFixed(1)} s`);
+  assert.ok(at.some((p) => Math.abs(p.x - W.x) < 20 && p.y < S98.round - 120) && at.some((p) => Math.abs(p.x - W.x) < 20 && p.y > S98.round - 40), 'over the stone, and back under it');
+  assert.equal(q.it.flames[by('wicks')[0]].length, 0);
+  assert.equal(looks(4).length, 0, 'once');
+});
+
+test('THE KNOT CALLS: he goes about on a new storey and has not come by its knot, so nothing follows him: a small light goes from him to it, again and again; who only stands there is left alone', () => {
+  const { r, q } = open('under', 'normal'), K = q.row.knots.findIndex((k) => k.floor === S98.stair), lights = (pad: (k: number) => object, secs: number) => { let n = 0, was = false, end = 0; for (let k = 0; k < secs * 30; k++) { r.frame(pad(k)); const g = q.it.guide; if (g && !was) n++; if (g) end = g.x; was = !!g; } return { n, end }; };
+  r.stand(S98.x0 + 462, S98.stair);
+  assert.equal(lights(() => ({}), 6).n, 0);
+  assert.equal(q.it.knot, K);
+  assert.equal(q.it.afar, true);
+  const l = lights((k) => (k < 14 ? { left: true } : {}), 12);
+  assert.ok(l.n >= 2 && Math.abs(l.end - q.row.knots[K].x) < 40, `${l.n} lights, the last to ${(l.end - S98.x0).toFixed(0)}`);
+  assert.equal(q.it.count.zings, 0);
+  for (let k = 0; k < 60 && r.p.x > q.row.knots[K].x; k++) r.frame({ left: true });
+  assert.equal(q.it.afar, false);
+  for (let k = 0; k < 30; k++) r.frame({ right: true });
+  for (let k = 0; k < 40 && !q.it.it; k++) r.frame({});
+  assert.ok(q.it.it, 'and now it comes');
 });
