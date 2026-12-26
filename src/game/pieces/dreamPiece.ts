@@ -171,15 +171,11 @@ export class DreamPiece implements StagePiece {
   private earOn = false;
   /** the third star: three in four of its petals, and nothing else, so a child can say what it is for (the lead, 12-25). A row with no petals gives none */
   get star(): boolean | undefined { const P = this.things.petals; return P.length ? P.filter((q) => q.it.collected).length >= 0.75 * P.length : undefined; }
-  /** how many stars are out, how many there will be, and has he slept since they were counted */
-  private stars = 0; private nightTo = 0; private asleepBefore = false;
   /** how far along the level he is, 0 to 1 (the bar at the top): the door it is measured to elsewhere is away while he dreams */
   far(): number { return this.along; }
   private at0: number | null = null; private along = 0;
   step(dt: number, host: PieceHost) {
     this.easy = host.easy;
-    // (the night goes on only while he sleeps: he wakes, and more stars are out, one after the other, how many by how far he is. In an unpainted toy nobody sees it)
-    if (this.world === 'awake') { const due = this.woke ? art.STAR_COUNT : Math.max(this.stars, this.doors > 0 ? 3 + this.along * (art.STAR_COUNT - 3) : 0); if (this.asleepBefore) { this.nightTo = due; this.asleepBefore = false; } if (this.free <= 0) this.stars = Math.min(this.nightTo, this.stars + dt * 5); } else this.asleepBefore = true;
     // (the door is away till he may have it, and with it the wall every level has just past its own: over the tapir's back he came past it)
     if (this.world === 'awake' && host.player.x > this.out[0] + SHRINE_STOP) { host.player.x = this.out[0] + SHRINE_STOP; host.player.vx = Math.min(0, host.player.vx); }
     this.at0 ??= host.player.x; this.along = Math.max(0, Math.min(1, (host.player.x - this.at0) / Math.max(1, this.out[0] - this.at0)));
@@ -455,7 +451,7 @@ export class DreamPiece implements StagePiece {
   private roof(all: readonly Bough[], x: number, y: number, top: number): number { return all.reduce((m, o) => (o[3] !== undefined && x > o[0] && x < o[0] + o[2] && o[1] + o[3] < y ? Math.max(m, o[1] + o[3] - 6) : m), top - 30); }
   private inPaint(c: Ctx, host: PieceHost, w: 'awake' | 'dream') {
     const v = host.view, r = this.row, seen = (q: Bough) => q[0] < v.x + v.w + 80 && q[0] + q[2] > v.x - 80 && q[1] < v.y + v.h + 80 && q[1] + (q[3] ?? 90) > v.y - 60, O = w === 'awake' ? 'dream' : 'awake', all = [...r.both, ...r[w]];
-    art.sky(c, v, host.t, w, r.mist, this.stars);
+    art.sky(c, v, host.t, w, r.mist);
     for (const q of r.trunks ?? []) art.tree(c, v, q, w);
     if (w === 'dream') art.cloudBefore(c, v, host.t);
     for (const q of all) if (q[3] !== undefined && seen(q)) art.thick(c, v, q, all, w);

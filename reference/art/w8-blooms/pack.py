@@ -50,12 +50,6 @@ f = op('pickups/fruit-mango.webp'); put('mango', f, -32, -40, 1.2); f2 = f.copy(
 g = op('props/gates/w8.webp'); g = g.crop((487, 0, 974, 562)); g = g.crop(g.getbbox()); d = g.height / 216; put('gate', g, -g.width / d / 2, -213, d)
 h = op('w6to10/props-made/w8c.webp').crop((176, 600, 316, 812)); mk = Image.new('L', h.size); ImageDraw.Draw(mk).ellipse([4, 4, h.width - 5, h.height - 5], fill=255); h.putalpha(ImageChops.multiply(h.getchannel('A'), mk.filter(ImageFilter.GaussianBlur(5)))); put('knot', lum(h, (.8, .9, 1.05)), -35, -53, 2)
 f = op('w6to10/props-made/w8c.webp').crop((0, 0, 250, 235)); f = f.crop(f.getbbox()); f = f.resize((int(f.width * 44 / f.height), 44), Image.LANCZOS); put('pale', lum(f, (.78, .86, 1.0)), -f.width / 4, -11, 2)
-# THE STARS THAT COME OUT WHILE HE SLEEPS (the lead, 12-26: 8-2's own sky): cut from the painted night with its stars, against the same painting before them (w8first, ENG-W5T: the same picture, 1717 px further round)
-na = np.roll(np.asarray(op('backdrops/w8night-far.webp').convert('RGB')).astype(float), 1717, 1); fi = np.asarray(op('backdrops/w8first-far.webp').convert('RGB')).astype(float)
-def lit(x, y, r):
-    s, z = na[y - r:y + r, x - r:x + r], fi[y - r:y + r, x - r:x + r]; e = np.clip((s - z).max(-1), 0, 255); v, u = np.mgrid[-r:r, -r:r]; al = np.clip(e / np.percentile(e, 97), 0, 1) * np.clip((r - np.hypot(u, v)) / (r * .3), 0, 1); c = np.where(al[..., None] > .05, (s - z * (1 - al[..., None])) / np.maximum(al, .05)[..., None], s)
-    return Image.fromarray(np.dstack([np.clip(c, 0, 255), al * 255]).astype('uint8'), 'RGBA')
-put('ystar', lit(582, 191, 36), -36, -36, 1); put('dot', lit(667, 385, 9), -9, -9, 1)
 # on the sheet, the tallest first
 W = 2048; x = y = row = 0; at = {}; S2 = Image.new('RGBA', (W, 4096))
 for n, (im, px, py, d) in sorted(P.items(), key=lambda q: -q[1][0].height):
