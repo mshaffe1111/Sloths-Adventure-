@@ -1,0 +1,20 @@
+11.7 x11968 y2030 hp5 DOT Hop into a flower. Tap here when you've read it. I'll wait!
+14.7 x12057 y2030 hp5 DOT -
+30.9 x14126 y2200 hp5 DOT Home again! The flowers will carry you. Skip tips
+36.2 x13060 y2200 hp5 DOT -
+44.2 x10930 y2200 hp5 DOT Not yet! On past the gate.
+48.9 x10244 y2270 hp5 DOT -
+53.2 x9529 y2275 hp5 DOT One light left! Find a flower.
+54.7 x9242 y2200 hp5 DOT -
+73.2 x8540 y2350 hp5 DOT Take the lights home to bed.
+86.9 x8540 y2350 hp5 DOT -
+93.2 x8540 y2350 hp5 DOT Take the lights home to bed.
+107.2 x8540 y2350 hp5 DOT -
+150.9 x4756 y2275 hp5 DOT This one's cold. Give it a light.
+159.4 x4153 y2108 hp5 DOT -
+183.2 x431 y2200 hp5 DOT Up the tree!
+195.4 x292 y1393 hp5 DOT -
+220 x463 y1000 hp5 DOT Stand in a flower. Then tap.
+229.4 x1100 y1256 hp5 DOT -
+239.9 x2443 y2200 hp5 DOT Stand in a flower. Then tap.
+247.5 x3270 y2066 hp5 DOT -

@@ -1,0 +1,92 @@
+0.0 lost 0 woken 0 at x 2970 y 900 crest 0
+0.0 crest 0 of 26
+0.3 DOT - hp 5
+1.2 DOT Shh. They're all asleep. I won't say another word till the ground. Tap here when you've read it. I'll wait! hp 5
+10.2 leaf in hand? player 2988,900 flight 2988,900 perch
+10.8 DOT - hp 5
+14.1 crest 1 of 26
+14.7 mode rise
+17.0 mode rise
+18.2 crest 2 of 26
+18.7 mode rise
+20.7 mode rise
+21.8 crest 3 of 26
+22.3 mode rise
+24.4 mode rise
+25.6 crest 4 of 26
+26.5 mode rise
+29.4 mode rise
+30.9 mode rise
+31.6 crest 5 of 26
+34.0 mode rise
+35.3 crest 6 of 26
+36.2 mode rise
+38.1 mode rise
+39.0 crest 7 of 26
+39.7 mode rise
+41.3 mode rise
+43.5 crest 8 of 26
+43.7 mode rise
+45.8 mode rise
+47.0 mode settle
+47.0 crest 9 of 26
+50.2 mode rise
+51.7 mode rise
+52.3 crest 10 of 26
+53.7 mode rise
+55.3 mode rise
+57.0 crest 11 of 26
+59.2 mode rise
+61.0 mode climb
+61.2 crest 12 of 26
+64.2 mode rise
+65.7 mode rise
+66.5 crest 13 of 26
+69.3 mode rise
+70.3 crest 14 of 26
+71.2 mode rise
+74.6 mode rise
+75.7 mode settle
+75.7 crest 15 of 26
+76.6 mode rise
+78.8 mode rise
+80.4 mode rise
+81.1 crest 16 of 26
+84.6 mode rise
+85.9 crest 17 of 26
+86.8 mode rise
+88.9 mode rise
+90.4 mode rise
+91.4 crest 18 of 26
+92.2 mode rise
+94.2 mode rise
+95.8 mode settle
+96.2 crest 19 of 26
+96.7 mode rise
+98.9 mode rise
+101.0 crest 20 of 26
+101.1 mode rise
+103.1 mode rise
+103.9 crest 21 of 26
+104.7 mode rise
+106.5 mode rise
+108.0 mode climb
+108.3 crest 22 of 26
+108.8 mode rise
+111.0 mode rise
+112.8 crest 23 of 26
+113.0 mode rise
+115.2 mode rise
+117.3 crest 24 of 26
+119.5 mode rise
+121.2 mode rise
+123.0 mode rise
+123.7 mode settle
+123.9 crest 25 of 26
+124.4 mode rise
+126.7 mode settle
+127.9 crest 26 of 26
+134.2 DOT Now I may talk again. hp 5
+135.0 DONE lost 0 woken 0 bumps 0
+138.5 DOT - hp 5
+155.3 end: lost 0 crest 26
