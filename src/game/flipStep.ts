@@ -50,6 +50,8 @@ export interface FlipPlace { x: number; y: number }
 export interface FlipRow { steps: FlipPlace[]; foot: FlipPlace; bed: number; lava?: true; black?: number[]; out?: FlipPlace;
   /** he begins ON this step, black under him, and there is no ground: `foot` is its place */
   start?: number;
+  /** THE ROAD TO IT (plateRoad.ts): he comes to this wall on his own feet; the wall before sets him down on it. This wall stands where it is laid, not over the last */
+  road?: import('./plateRoad.ts').RoadRow;
   /** the boulder comes down on this step */
   boulder?: number;
   /** ... and a second one on this */

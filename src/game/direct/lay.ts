@@ -166,7 +166,8 @@ import { greatBirdFaults, type GreatBirdRow } from '../greatBird.ts'; // (ENG-W6
 import { birdFaults, petalAt, newBirdRun, type BirdLaid, type BirdRow } from '../stoneBird.ts'; // (ENG-W6LEAF)
 import { missFaults, type MissFloorRow } from '../missFall.ts'; // (ENG-W6LEAF)
 import { NOSE, noseFaults, type NoseLaid, type NoseRow } from '../sneeze.ts'; // (ENG-W6LEAF)
-import { flipFaults, type FlipRow } from '../flipStep.ts'; // (ENG-W5H)
+import { FLIP, flipFaults, type FlipRow } from '../flipStep.ts'; // (ENG-W5H)
+import { roadFaults } from '../plateRoad.ts'; // (ENG-W5H)
 import { STONE, climbFaults, ledgeAt, stoneMoments, type ClimbLaid, type ClimbRow } from '../climbStones.ts'; // (ENG-W6LEAF)
 import { fistFaults, type FistVineLaid, type FistVineRow } from '../fistVine.ts'; // (ENG-W6LEAF)
 import { lastOf, lightOf, roofFaults, roofMomentNames, vineOf, type InDark, type RoofLeaf, type RoofLeafRow } from '../roofLeaf.ts'; // (ENG-W6LEAF)
@@ -1492,7 +1493,11 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     sentries.push(...(b.sentries ?? [])); // (ENG-W7SENTRY)
     slabs.push(...(b.slabs ?? [])); // (ENG-W7SENTRY)
     // [ENG-W5H]
-    for (const c of b.flips ?? []) { const bad = flipFaults(c); if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`); flips.push(c); }
+    for (const c of b.flips ?? []) { const bad = flipFaults(c); if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
+      if (!c.road) { flips.push(c); continue; }
+      const no = roadFaults(c.road, L.beats.flatMap((q) => q.floors ?? [])); if (no.length) throw new Error(`direct level ${config.id}: ${no.join('; ')}`);
+      flips.push({ ...c, road: { ...c.road, ids: c.road.plates.map((q) => { platforms.push({ id: pid++, x: q.x - FLIP.w / 2, y: q.y, width: FLIP.w, height: FLIP.thin, type: 'solid', art: 'kit' } as Platform); return pid - 1; }) } });
+    }
     // [/ENG-W5H]
     for (const h of b.helps ?? []) { // (ENG-W7SENTRY)
       const all = L.beats.flatMap((q) => q.floors ?? []), bad = helpFaults(h, all); if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`);

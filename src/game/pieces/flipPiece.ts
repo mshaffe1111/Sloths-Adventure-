@@ -1,17 +1,19 @@
 /**
  * pieces/flipPiece — THE CRUST running on a stage (flipStep.ts has the rule; direct/lay.ts Beat.flips lays its walls, from the bottom up; ENG-W5H). At the first wall's foot his thumb is the
  * wall's (thumbs.ts) and stays so to the end: one flick, one step. A wall all black: the step he stands on lifts him, the next wall comes up round it, and the lava with it. The last one is a step
- * short. It moves him, keeps the wall in view, and draws the steps, the boulder and the lava: flat shapes, a NAMED STAND-IN for paint. Red is told by shape and movement too: it bulges, sags,
+ * short. Between walls there may be a ROAD of plates (plateRoad.ts): the whole wall sets him down on it and he has his thumb again, till he steps on the black step that lifts him to the next. It moves him, keeps the wall in view, and draws the steps, the boulder and the lava: flat shapes, a NAMED STAND-IN for paint. Red is told by shape and movement too: it bulges, sags,
  * drips and ticks; black is flat, square and still. The boulder looks and leans the way it would leap; cold, its
  * eyes are shut. The lava lizard is painted (w6to10/creatures/lavalizard-anim: awake, and going to sleep).
  */
 import type { FocusBox, PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
+import type { Platform } from '../types.ts';
+import { PlateRoad } from '../plateRoad.ts';
 import { sound } from '../audio.ts';
 import { vibrate } from '../haptics.ts';
 import { trackAtlas } from '../atlasLoader.ts';
 import { inCrust, paintBoulder, paintDrop, paintLava95, paintLedge, paintNub, paintPost, paintStep95, wearCrust } from '../crustPaint.ts';
-import { BOULDER, FLIP, FlickThumb, FlipWall, FOOT, LIZARD, OUT, type FlipRow, type FlipSay, type LizardRun } from '../flipStep.ts';
+import { BOULDER, FLIP, FlickThumb, FlipStep, FlipWall, FOOT, LIZARD, OUT, type BoulderRun, type FlipRow, type FlipSay, type LizardRun } from '../flipStep.ts';
 
 export const RISE = {
   /** the lift to the next wall (s), and a step of it comes up in so long, so long after the one before, from so deep (px) */
@@ -41,7 +43,14 @@ export class FlipPiece implements StagePiece {
   /** since each wall began to come up (s) */
   private readonly up: number[] = [];
   /** he is on his way up to the next wall: from where, how far, since when, on which step of the last */
-  private lift: { x: number; y0: number; y1: number; t: number; i: number } | null = null;
+  private lift: { x0: number; x1: number; y0: number; y1: number; t: number; i: number; /** the lava's top: from, to */ l0: number; l1: number; /** he is set down on the road to the next wall */ road?: true; /** he comes from it */ from?: true } | null = null;
+  /** the road to each wall that has one; its plates among the stage's platforms */
+  readonly roads: Array<PlateRoad | null>;
+  private tiles: Array<Array<Platform | undefined>> = [];
+  /** the black step that waits at a road's end, for the picture */
+  private readonly stone = new FlipStep(false);
+  /** the lava has had him: he goes back at the next step */
+  private fell = false;
   /** the lava's top */
   lava: number;
   private hurt = false;
@@ -55,10 +64,15 @@ export class FlipPiece implements StagePiece {
 
   constructor(readonly rows: readonly FlipRow[], private readonly easy: boolean) {
     this.walls.push(new FlipWall(rows[0], easy)); this.up.push(9);
-    this.lava = rows[0].bed + 260;
+    this.lava = rows[0].road?.lava ?? rows[0].bed + 260;
+    this.roads = rows.map((r) => (r.road ? new PlateRoad(r.road, easy) : null));
     this.thumb = new FlickThumb((x, y) => { if (!this.lift && Number.isNaN(this.over)) this.wall.flick(x, y); });
   }
   get wall(): FlipWall { return this.walls[this.k]; }
+  /** the road he is on: that to the first wall till he is at it, then one that has set him down */
+  private get road(): PlateRoad | null { return this.on ? null : this.roads[this.walk ? this.k + 1 : this.k]; }
+  /** the wall he is at is done, and he is on the road to the next */
+  walk = false;
   private take(host: PieceHost) { this.on = true; host.thumbs?.(this.thumb); const w = this.wall; w.toFoot(); if (w.at === FOOT) w.x = host.player.x; /* (he walks the last of it himself) */ w.facing = host.player.facing < 0 ? -1 : 1; }
   private give(host: PieceHost) { this.on = false; this.away = true; host.thumbs?.(null); }
 
@@ -68,8 +82,10 @@ export class FlipPiece implements StagePiece {
     // (a wall he has left behind has come to rest: its picture's clocks run on)
     this.walls.forEach((w, i) => { if (i < this.k || !Number.isNaN(this.over)) for (const q of w.steps) q.since += dt; });
     // (the lizard of a wall he has left goes home by itself)
-    this.walls.forEach((w, i) => { if (i !== this.k || this.lift || !Number.isNaN(this.over)) w.stepLizard(dt); });
+    this.walls.forEach((w, i) => { if (i !== this.k || this.walk || this.lift || !Number.isNaN(this.over)) w.stepLizard(dt); });
     if (!this.on) {
+      if (this.goes(dt, host)) return;
+      if (this.walk) return;
       const f = this.wall.place(this.wall.row.start ?? FOOT), by = Math.abs(p.x - f.x);
       if (by > FLIP.off) this.away = false;
       if (!this.away && p.grounded && by < FLIP.near && Math.abs(p.y - f.y) < 6) this.take(host); else return;
@@ -89,6 +105,26 @@ export class FlipPiece implements StagePiece {
     if (w.whole && w.still) this.next(host);
     this.frame(host, w.row);
   }
+  /** on a road, on his own feet. True: he has just stepped on the lift at its end */
+  private goes(dt: number, host: PieceHost): boolean {
+    const r = this.road, p = host.player, k = this.walk ? this.k + 1 : this.k;
+    if (!r) return false;
+    if (!this.tiles[k]?.every((q) => q && host.platforms.includes(q))) this.tiles[k] = (r.row.ids ?? []).map((id) => host.platforms.find((q) => q.id === id));
+    const tiles = this.tiles[k];
+    if (this.fell) { this.fell = false; const b = r.back(tiles); host.setBack(b.x, b.y, 'loss', !this.easy); return false; }
+    this.stone.since += dt;
+    if (r.step(dt, p, host.standingOnId, tiles, host.platforms)) { this.fell = true; if (!this.easy) this.hurt = true; host.shake(0.25); }
+    for (const s of r.says.splice(0)) if (s !== 'fell') this.say(s === 'hops' ? 'hop' : s, host);
+    const l = this.walk ? r.row.lift : undefined;
+    if (!l || !p.grounded || Math.abs(p.x - l.x) > FLIP.w / 2 - 14 || Math.abs(p.y - l.floor) > 6) return false;
+    // (the step at its end lifts him to the wall it stands under)
+    const n = this.rows[k], S = n.steps[n.start!];
+    this.on = true; host.thumbs?.(this.thumb); this.walls.push(new FlipWall(n, this.easy)); this.up.push(-RISE.lift * 0.45);
+    this.lift = { x0: l.x, x1: S.x, y0: l.floor, y1: S.y, t: 0, i: -1, l0: this.lava, l1: n.bed, from: true };
+    this.wall.facing = p.facing < 0 ? -1 : 1;
+    host.show(); sound.playCrumble();
+    return true;
+  }
   /** a hop he cannot make: out he goes, a little, and back; then he shakes his head */
   private tries(n: NonNullable<FlipWall['nope']>): { x: number; y: number } {
     const u = n.t / FLIP.nope.tries, w = this.wall;
@@ -105,21 +141,32 @@ export class FlipPiece implements StagePiece {
   private next(host: PieceHost) {
     const r = this.rows[this.k + 1], w = this.wall;
     if (!r) return;
+    if (this.easy) this.heart(host);
+    // (a road comes first: his step sets him down on it)
+    if (r.road?.from) { const a = r.road.from; this.lift = { x0: w.x, x1: a.x, y0: w.y, y1: a.floor, t: 0, i: w.at, l0: this.lava, l1: r.road.lava, road: true }; host.show(); sound.playCrumble(); return; }
     const S = r.steps[r.start!], y1 = Math.min(...w.row.steps.map((q) => q.y)) - RISE.clear - (Math.max(...r.steps.map((q) => q.y)) - S.y);
     // (a wall that would come too near the stage's side leans in: its steps are all still there, he is only carried a little across)
-    this.lift = { x: w.x, y0: w.y, y1, t: 0, i: w.at };
-    this.walls.push(new FlipWall(moved(r, w.x - S.x, y1 - S.y), this.easy)); this.up.push(-RISE.lift * 0.45);
+    const m = moved(r, w.x - S.x, y1 - S.y);
+    this.lift = { x0: w.x, x1: w.x, y0: w.y, y1, t: 0, i: w.at, l0: this.lava, l1: m.bed };
+    this.walls.push(new FlipWall(m, this.easy)); this.up.push(-RISE.lift * 0.45);
     host.show(); sound.playCrumble();
   }
+  /** Easy: a whole wall gives a heart back */
+  private heart(host: PieceHost) { const p = host.player; if (p.hp < p.maxHp) { p.hp++; sound.playHeartPickup(); } }
   private rise(dt: number, host: PieceHost) {
-    const l = this.lift!, u = Math.min(1, (l.t += dt) / RISE.lift), y = l.y0 + (l.y1 - l.y0) * ease(u), bed = this.walls[this.k + 1].row.bed, was = this.wall.row.bed + (this.k ? 0 : 260);
-    this.lava = was + (bed - was) * ease(u);
+    // (a long way up takes longer)
+    const l = this.lift!, u = Math.min(1, (l.t += dt / Math.max(1, (l.y0 - l.y1) / 420)) / RISE.lift), y = l.y0 + (l.y1 - l.y0) * ease(u);
+    this.lava = l.l0 + (l.l1 - l.l0) * ease(u);
     host.shake(0.03);
-    this.put(host, l.x, y, true);
-    this.frame(host, this.walls[this.k + 1].row, y);
+    this.put(host, l.x0 + (l.x1 - l.x0) * ease(u), y, true);
+    if (!l.road) this.frame(host, this.walls[this.k + 1].row, y);
     if (u < 1) return;
+    sound.playLand(1);
+    if (l.road) { this.lift = null; this.walk = true; this.lava = l.l1; this.give(host); host.player.vx = 0; host.respawnAt(l.x1, l.y1); return; }
+    if (l.from) this.walk = false;
+    const bed = l.l1;
     const f = this.wall.facing; this.k++; this.wall.facing = f; this.lift = null; this.lava = bed;
-    sound.playLand(1); vibrate(20);
+    vibrate(20);
   }
   /** he is up: the lava goes down, and the picture backs off to the whole way he came */
   private end(dt: number, host: PieceHost) {
@@ -180,7 +227,9 @@ export class FlipPiece implements StagePiece {
   hurts(host: PieceHost): PieceHurt | null { if (!this.hurt) return null; this.hurt = false; return { amount: 1, fromX: host.player.x, hold: true }; }
   /** a life lost: this wall again from its start, never the ones he has done */
   respawn(host: PieceHost) {
-    if (this.lift) { this.lift = null; this.walls.length = this.up.length = this.k + 1; }
+    const r = this.road, from = this.lift?.from; this.fell = false; this.hurt = false;
+    if (r) { r.again(this.tiles[this.walk ? this.k + 1 : this.k] ?? []); if (this.walk) return; }
+    if (this.lift) { this.lift = null; this.walls.length = this.up.length = this.k + 1; if (from) { this.give(host); return; } }
     this.wall.again(); this.away = false;
     if (this.k) { const w = this.wall; this.on = true; host.thumbs?.(this.thumb); this.put(host, w.x, w.y, true); } else if (this.on) this.give(host);
   }
@@ -188,21 +237,35 @@ export class FlipPiece implements StagePiece {
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view;
     if (layer === 'front') { this.drawLava(ctx, v, host.t); return; }
+    this.drawRoads(ctx, v, host.t, host.player.x);
     this.walls.forEach((w, k) => {
       const lifts = this.lift && k === this.k ? this.lift : null;
       w.row.steps.forEach((q, i) => {
-        if (lifts?.i === i || (k > 0 && i === w.row.start && this.lift && k === this.k + 1)) return;
+        if (lifts?.i === i || (k > 0 && i === w.row.start && this.lift && !this.lift.road && k === this.k + 1)) return;
         if (q.x + 80 < v.x || q.x - 80 > v.x + v.w || q.y + 90 < v.y || q.y - 60 > v.y + v.h) return;
         const u = Math.max(0, Math.min(1, (this.up[k] - i * RISE.apart) / RISE.each));
         if (u > 0) drawFlip(ctx, q.x, q.y + (1 - u) * (1 - u) * RISE.deep, w.steps[i], w.hold, host.t + i * 0.7, w.whole || (!Number.isNaN(this.over) && inCrust()), u);
       });
       // (the step he stands on carries him up; a black post grows under it)
-      if (lifts) { const u = ease(Math.min(1, lifts.t / RISE.lift)), y = lifts.y0 + (lifts.y1 - lifts.y0) * u; post(ctx, lifts.x, y + 10, lifts.y0 + 10); drawFlip(ctx, lifts.x, y, w.steps[lifts.i], w.hold, host.t, true, 1); }
+      if (lifts) { const u = ease(Math.min(1, lifts.t / RISE.lift)), y = lifts.y0 + (lifts.y1 - lifts.y0) * u, x = lifts.x0 + (lifts.x1 - lifts.x0) * u; post(ctx, x, y + 10, lifts.y0 + 10); drawFlip(ctx, x, y, lifts.i < 0 ? this.stone : w.steps[lifts.i], w.hold, host.t, true, 1); }
       // (and stays: the road down)
-      else if (k < this.k || (k === this.k && k > 0)) { const n = k < this.k ? this.walls[k + 1] : null; if (n) { const a = n.place(n.row.start!), y0 = Math.min(...w.row.steps.filter((q) => Math.abs(q.x - a.x) < 1).map((q) => q.y), Infinity); if (y0 < Infinity) { post(ctx, a.x, a.y + 10, y0 + 10); } } }
+      else if (k < this.k || (k === this.k && k > 0)) { const n = k < this.k ? this.walls[k + 1] : null; if (n && !n.row.road) { const a = n.place(n.row.start!), y0 = Math.min(...w.row.steps.filter((q) => Math.abs(q.x - a.x) < 1).map((q) => q.y), Infinity); if (y0 < Infinity) { post(ctx, a.x, a.y + 10, y0 + 10); } } }
       if (w.row.out && this.up[k] > 0.3) drawLedge(ctx, w.row.out.x, w.row.out.y);
-      if (w.it && w.it.phase !== 'away') drawBoulder(ctx, w, host.t);
+      for (const it of [w.it, w.mate]) if (it && it.phase !== 'away') drawBoulder(ctx, w, it, host.t);
       if (w.lizard && this.up[k] > 0.3) { drawNub(ctx, w.row.show!.x, w.row.show!.y); drawLizard(ctx, w.lizard, w.x, host.t); }
+    });
+  }
+  /** the plates of the roads, the lift at their end, the lizard ahead of him; and the post under each step that has carried him up from or to one */
+  private drawRoads(ctx: CanvasRenderingContext2D, v: PieceHost['view'], t: number, hisX: number) {
+    this.roads.forEach((r, k) => {
+      if (!r || k > this.k + 1) return;
+      const q = r.row, sees = (x: number, y: number) => x + 80 > v.x && x - 80 < v.x + v.w && y + 90 > v.y && y - 60 < v.y + v.h, up = this.walls[k];
+      q.plates.forEach((p, i) => { if (sees(p.x, p.y)) drawFlip(ctx, p.x, p.y, r.steps[i], r.hold, t + i * 0.7, false, 1); });
+      const lifting = this.lift?.from && k === this.k + 1;
+      if (q.lift && !lifting && sees(q.lift.x, q.lift.floor)) drawFlip(ctx, q.lift.x, q.lift.floor, this.stone, r.hold, t, true, 1);
+      if (up && q.lift && !lifting) { const s = up.row.steps[up.row.start!]; post(ctx, s.x, s.y + 10, q.lift.floor + 10); }
+      if (q.from && k <= this.k + (this.walk || !this.lift ? 1 : 0) && (k <= this.k || this.walk)) { const w = this.walls[k - 1], y0 = w ? Math.min(...w.row.steps.map((s) => s.y)) : NaN; if (w) post(ctx, q.from.x, q.from.floor + 10, y0 + 10); if (sees(q.from.x, q.from.floor)) drawFlip(ctx, q.from.x, q.from.floor, this.stone, r.hold, t, true, 1); }
+      if (r.lizard && sees(r.lizard.x, r.lizard.y)) drawLizard(ctx, r.lizard, hisX, t, r.way);
     });
   }
   private drawLava(ctx: CanvasRenderingContext2D, v: PieceHost['view'], t: number) {
@@ -269,21 +332,23 @@ function drawLedge(ctx: CanvasRenderingContext2D, x: number, y: number) {
   ctx.fillStyle = LOOK.edge; ctx.fillRect(x - 72, y + 8, 144, 3);
 }
 /** the boulder on its step, on its way, or cold: its middle over (it.x, it.y) */
-function drawBoulder(ctx: CanvasRenderingContext2D, w: FlipWall, t: number) {
-  const it = w.it!, R = BOULDER.r, S = w.row.steps, cold = it.phase === 'cold', stirs = it.nap ? 0.22 : 0.65, wakes = cold ? Math.max(0, it.t - (w.coldTill - stirs)) / stirs : 0;
+function drawBoulder(ctx: CanvasRenderingContext2D, w: FlipWall, it: BoulderRun, t: number) {
+  const R = BOULDER.r, S = w.row.steps, cold = it.phase === 'cold', stirs = it.nap ? 0.22 : 0.65, wakes = cold ? Math.max(0, it.t - (w.till(it) - stirs)) / stirs : 0;
   // (where it will come down: a shadow that grows)
   if (it.phase === 'drop') { const u = it.hangs ? 0.9 : Math.min(1, it.t / BOULDER.drop), q = S[it.at]; if (inCrust()) paintDrop(ctx, q.x, q.y + 1, u); else { ctx.globalAlpha = 0.25 + 0.4 * u; ctx.fillStyle = LOOK.line; ctx.beginPath(); ctx.ellipse(q.x, q.y + 3, 16 + 24 * u, 6, 0, 0, 7); ctx.fill(); ctx.globalAlpha = 1; } }
   let x = it.x, y = it.y, lean = 0, squash = 0;
   if (it.phase === 'sits') {
     // (it leans the way it would leap now, more and more)
-    const every = w.every(it.at), left = every * w.beatS - BOULDER.leap - it.t, u = Math.max(0, Math.min(1, 1 - left / (BOULDER.lean + (every - BOULDER.every) * w.beatS * 0.8))), to = S[w.aims];
+    const every = w.every(it.at), left = every * w.beatS - BOULDER.leap - it.t, u = Math.max(0, Math.min(1, 1 - left / (BOULDER.lean + (every - BOULDER.every) * w.beatS * 0.8))), to = S[w.aimOf(it)];
     lean = Math.sign(to.x - x) * u; squash = u * 0.12 + Math.max(0, 0.14 - it.t) * 1.4; x += lean * 11;
   } else if (it.phase === 'leap') lean = Math.sign(S[it.to].x - S[it.at].x);
   // (he stands where it comes down: it cannot, and trembles)
   if (it.hangs) { x += Math.sin(t * 52) * 3; lean = 0; }
+  // (the two that have met lie back to back)
+  if (it.met) x += it.met * 17;
   if (cold && wakes > 0) x += Math.sin(t * 50) * 2 * Math.min(1, wakes);
   if (inCrust()) {
-    const e = it.look ?? S[w.eyes], drops = it.phase === 'drop', dx = drops ? 0 : e.x - it.x, dy = drops ? 1 : e.y - it.y, d = Math.hypot(dx, dy) || 1;
+    const e = it.look ?? S[w.eyesOf(it)], drops = it.phase === 'drop', dx = drops ? 0 : e.x - it.x, dy = drops ? 1 : e.y - it.y, d = Math.hypot(dx, dy) || 1;
     ctx.save(); ctx.translate(x, y - R + 2 + R * squash); ctx.scale(1 + squash * 0.7, 1 - squash); paintBoulder(ctx, cold, wakes, (it.x / R) * 0.9 + lean * 0.35, (dx / d) * 5, (dy / d) * 5); ctx.restore(); return;
   }
   ctx.save();
@@ -299,7 +364,7 @@ function drawBoulder(ctx: CanvasRenderingContext2D, w: FlipWall, t: number) {
   ctx.beginPath(); ctx.moveTo(-R * 0.7, -4); ctx.lineTo(-8, 3); ctx.lineTo(2, -9); ctx.lineTo(R * 0.6, -3); ctx.moveTo(-3, 0); ctx.lineTo(4, R * 0.65); ctx.moveTo(-14, 14); ctx.lineTo(-8, 3); ctx.stroke();
   ctx.restore();
   // (its eyes: hot, they are on the step it means to hop to; cold, they are shut: it sleeps, and one lid lifts as it wakes; on its way down, or hanging over him, down)
-  const e = it.look ?? S[w.eyes], drops = it.phase === 'drop', dx = drops ? 0 : e.x - it.x, dy = drops ? 1 : e.y - it.y, d = Math.hypot(dx, dy) || 1, ex = (dx / d) * 5, ey = (dy / d) * 5;
+  const e = it.look ?? S[w.eyesOf(it)], drops = it.phase === 'drop', dx = drops ? 0 : e.x - it.x, dy = drops ? 1 : e.y - it.y, d = Math.hypot(dx, dy) || 1, ex = (dx / d) * 5, ey = (dy / d) * 5;
   ctx.save(); ctx.translate(x, y - R + 2 + R * squash); ctx.lineCap = 'round';
   for (const s of [-1, 1]) {
     if (cold && wakes <= 0) { ctx.strokeStyle = LOOK.light; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(s * 10, -1, 6, 0.25, Math.PI - 0.25); ctx.stroke(); continue; }
@@ -324,9 +389,9 @@ function lizardSheet(): HTMLImageElement | null {
   return ready ? sheet : null;
 }
 /** the lizard; the sheet looks to the right: at home he looks at him, on his way where he goes; on the boulder's back he lies down and goes black with it */
-function drawLizard(ctx: CanvasRenderingContext2D, l: LizardRun, hisX: number, t: number) {
+function drawLizard(ctx: CanvasRenderingContext2D, l: LizardRun, hisX: number, t: number, way = 0) {
   const img = lizardSheet(); if (!img) return;
-  const air = l.phase === 'over' || l.phase === 'back', face = l.phase === 'home' ? Math.sign(hisX - l.x) || -1 : l.phase === 'back' ? 1 : -1;
+  const air = l.phase === 'over' || l.phase === 'back', face = l.phase === 'home' ? Math.sign(hisX - l.x) || -1 : way || (l.phase === 'back' ? 1 : -1);
   const f = l.phase === 'on' ? LZ.down[Math.min(5, Math.floor((l.t / LIZARD.on) * 9))] : LZ.up[Math.floor(t * 8) % 5];
   const land = l.phase === 'home' || l.phase === 'on' ? Math.max(0, 0.14 - l.t) * 1.6 : 0;
   ctx.save(); ctx.translate(l.x, l.y + 2);
