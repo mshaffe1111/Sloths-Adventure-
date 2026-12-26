@@ -129,6 +129,9 @@ export class TroopPiece implements StagePiece {
   private nothing: Record<number, number> = {};
   /** the jump that brought him into her hands is no flick (SCOUT-W7, 12-25: it used up her one patience before he had done anything) */
   private jumped = 0;
+  /** when he flicked last, and the flick that brought him to who has him (TROOP.second) */
+  private flicked = -9;
+  private brought = -9;
   /** THE PALE ONE HAS HAD HIM SO OFTEN THAT SHE CAN NOT ANY MORE: from then on she laughs, both hands over her mouth, and he goes by (the chain's pale ones do it too, chain.ts tires). Nobody says so */
   private readonly had: number[] = [];
   private rowsNow: MonkeyRow[] | null = null;
@@ -179,7 +182,7 @@ export class TroopPiece implements StagePiece {
     this.t = host.t; this.easy = host.easy;
     this.high = this.seenAt; this.seenAt = host.player.y;
     const p = host.player, rows = this.rows, thumb = host.held ?? { steer: 0, jump: false }, flick = thumb.jump && !this.pressed && this.jumped <= 0; this.jumped = Math.max(0, this.jumped - dt);
-    this.pressed = thumb.jump; this.thumb = thumb.steer;
+    this.pressed = thumb.jump; this.thumb = thumb.steer; if (flick) this.flicked = host.t;
     for (const [i, c] of this.chains) if (i !== this.by && c.on) c.phase += c.w * dt;
     if (this.by >= 0) {
       const m = rows[this.by], w = (Math.PI * 2) / this.beat;
@@ -255,13 +258,17 @@ export class TroopPiece implements StagePiece {
       // (who really has him then: the pale one who laughs too hard catches nobody, he flies by her)
       const who = goesNow && nowTo >= 0 && this.tired(nowTo) ? landsOn(rows.map((q, k) => (this.tired(k) ? { ...q, asleep: true as const } : q)), this.by, now.fly, host.t) : nowTo;
       // (a wide one, and it would go into nothing, or down to those of the climb he has come from (SCOUT-W7, 12-26: the reckoning called them somebody, and he fell): the first time she holds on to him and swings on, a little wider for his trouble; the second time he has his way; who has fallen here already, the third)
-      if (goesNow && wide && !(on.includes(who) || rows[who]?.back) && this.spared < (this.falls > 0 ? 2 : 1)) { this.spared++; this.kept = 0; sound.playWhoosh(); this.say('spared', this.by); }
+      const nobody = goesNow && !(on.includes(who) || rows[who]?.back);
+      // (the second half of the flick that brought him: nothing. Nor does she let go at a moment she has waited for with him and that did not come: his flick was only too early)
+      if (nobody && (this.kept > 0 || this.flicked - this.brought < (host.easy ? TROOP.secondEasy : TROOP.second))) this.kept = 0;
+      else if (nobody && wide && this.spared < (this.falls > 0 ? 2 : 1)) { this.spared++; this.kept = 0; this.brought = this.flicked; sound.playWhoosh(); this.say('spared', this.by); }
       else if (goesNow) {
         this.kept = 0;
         this.fly = now.fly;
-        this.fly.x += this.off.x; this.fly.y += this.off.y;
+        // (from where he hangs, still a little off her hands if she has only just taken him; but never if just that would cost him the catch)
+        const from = { ...now.fly, x: now.fly.x + this.off.x, y: now.fly.y + this.off.y }; if (nobody || landsOn(rows, this.by, from, host.t) === nowTo) this.fly = from;
         if (this.rocks >= 0 && lands && (side || this.lingers > 0)) this.knows = true;
-        this.away = 1e9; this.from = this.by; this.freeAt[this.by] = host.t + TROOP.after; this.by = -1; this.next = -1; this.turn = 0;
+        this.brought = this.flicked; this.away = 1e9; this.from = this.by; this.freeAt[this.by] = host.t + TROOP.after; this.by = -1; this.next = -1; this.turn = 0;
         this.plain = this.rocks >= 0 && !side; // (only a lean gets him on from her, and there was none)
         this.steep = Math.abs(hangAt(this.phase, this.lean)); this.say('throw', this.from); sound.playWhoosh();
       }
@@ -278,7 +285,8 @@ export class TroopPiece implements StagePiece {
       if (by >= 0 && rows[by].back) this.robbed = true;
       const y1 = q.y + HANG_DROP, floor = q.vy > 0 ? host.platforms.find((f) => !f.broken && q.x > f.x && q.x < f.x + f.width && f.y >= y0 - 1 && f.y <= y1) : undefined;
       if (by >= 0) this.take(by, q.x, q.y, q.vx);
-      else if (floor || q.vy > 900) {
+      // (never while somebody or a bough further on still has him: leaned, he comes down faster than that, and was given up a tenth of a second too soon; ENG-BOTS2, 12-26)
+      else if (floor || (q.vy > 900 && landsOn(rows, this.from, q, host.t) < 0)) {
         // (down: on something, or past every hand: he falls as ever from here)
         Object.assign(p, { x: q.x, y: floor ? floor.y - 1 : y1, vx: floor ? 0 : q.vx, vy: floor ? 40 : q.vy, hanging: false });
         if (floor && rows.some((m) => m.sits && Math.abs(q.x - m.x) <= m.sits + 40 && Math.abs(floor.y - m.y) < 4)) this.falls = 0; else this.falls++;
