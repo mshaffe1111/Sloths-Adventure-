@@ -1,39 +1,36 @@
-# 2-10 THE FERRY, round one in gray (DIRECT-64)
+# 2-10 THE FERRY, three rounds in gray (DIRECT-64)
 
-Written 3:18 PM ET, 12-26. `python3 tools/testlink/build.py --toy w210`. The rule: `src/game/ferry.ts`; carried and drawn by `src/game/pieces/ferryPiece.ts`; its test `src/game/ferry.test.ts` (6). Stands on 8-4's tree 6cb07219fed84f71f11bcb1151d0fd95dd357d01. Only the rule: no rounds, no hearts on the screen, no end; ENG-W6HERD's frame goes round it.
+Written 3:40 PM ET, 12-26. `python3 tools/testlink/build.py --toy w210`; the three rounds are in the menu, top left. The rule: `src/game/ferry.ts`; carried and drawn by `src/game/pieces/ferryPiece.ts`; its test `src/game/ferry.test.ts` (11). It stands on 8-4's tree 6cb07219fed84f71f11bcb1151d0fd95dd357d01. Only the rules: how the rounds follow each other, the hearts on the screen and the end come from ENG-W6HERD's frame.
 
-## The lead's questions
-1. **Does he feel within ten seconds that running tips him?** The back answers at once: he steps on at about 2 s, and a second later his end is 9 to 10 degrees down and the teeth are up in the air. Nothing is asked of him before about 5 s. That a CHILD reads it so is my judgment; no child and no stranger has played it.
-2. **Is it funny when the teeth snap on air?** To me, yes: the whole head goes up, the jaws clack three times, the eye goes wide and small in the pupil, the crown slips. It needs its sound; I heard nothing.
-3. **Upright, how far must the picture pull back?** To 682 px of world (the usual is 440). Pokey is 42 to 47 px tall there, 45 in the middle. The teeth are in the picture through every tip. For that I made the back 430 px, not 600, and while he tips, his tail stands up behind Pokey like the back of a chair, so nobody runs out of the picture. On the bank, upright, the teeth are not in it: the picture goes over to them once and comes back, and any press ends that.
+**In one line: uphill is safe, in every round.** In round one against him, in round two for the great throw, in round three to hold him level.
 
-## How it plays
-| Hand | Normal | Easy |
+| Round | What he does | By a hand 0.3 s late |
 |---|---|---|
-| runs up at each tip, 0.3 s late | 25 s, no heart | 26 s |
-| the same, 0.7 s late | 27 s, no heart | 27 s |
-| first runs the wrong way | 29 s, 1 heart | 30 s, none |
-| only stands | bitten every 5 s | bitten, no heart |
-| holds towards the teeth | nodded and bitten, again and again | the same, no heart |
-| **holds towards the tail and never lets go** | **21 s, no heart** | 23 s |
+| 1, at the bank | tips him to the teeth three times, each steeper; up at the tail the teeth snap at nothing | 25 s |
+| 2, on the river | tips either way. Between the tips he bites: jaws up, a breath, his chin slams down, and the tail end throws Pokey. Seen close to the teeth he bites with all he has, and that throw reaches the liana. Two of those | 25 s; 33 s by touch |
+| 3, the ferry | three from the village step on, one after another, and walk to where Pokey stands, to see what he is looking at. He swims only while he is level and nobody is in the water. Over there all three get off: "Upside down!" | 45 s; 54 s by touch |
 
-Those are the model hands in the game without a picture. By touch on the page, in real time: upright Normal and sideways Easy, both to the end of the round.
+## The lead's rulings
+- **A held thumb never wins a round:** a test holds it to either end for 70 s, all three rounds, both settings.
+  - Round one: who pushes on against the tail while it pushes him back is tipped the other way.
+  - Round three: who stands at one end for 5 s has them all come over to him.
+- **Standing still on Easy:** after two misses the water rocks him up. He comes through round one in about a minute, round three in about a minute, round two in about 83 s. Only if no thumb pushes; else it would win for a held one. On Normal nobody helps.
+- **Pokey never under 44 px:** least 44 to 46, middle 46 to 48, in all three rounds both ways up. The one exception is his somersault in the air, when he is curled up. The back is 410 px long now.
+- **Round two throws him from the tail, and tips both ways.**
 
 ## Worst first
-1. **Holding the thumb to the tail wins round one.** The tail pushes him back to the middle each time, and he runs up again by himself. In round one that is the lesson. Round two must tip both ways, as the paper says, or nothing is asked of him.
-2. **Who does nothing on Easy is bitten for ever** and loses nothing. "Run up! Away from the teeth!" comes after the second bite. If that is not enough, he could tip less each time.
-3. **Is it a step harder than 1-10?** Not known. 1-10's new fight is not there to play.
+1. **Round three asks for a steady hand.** Mine, which only runs against the slope, needs 45 s and two of them fall in; one that thinks ahead needs 25 s and nobody does. Whether a child finds it fun or fidgety only a child can say.
+2. **Does a child see that going close makes the bite bigger?** His eye and his jaws grow as Pokey comes near, and after two small throws the line says "Go close! He bites harder!" No stranger has played it.
+3. **Sideways, while he hangs on the liana, the teeth are out of the picture.** Nothing can happen to him there, and he comes back to them as he falls.
+4. **A dunk at the tail end costs no heart.** The paper says the water does. I left it free: from round two on there are two sides to miss on. The lead's to say.
+5. The far bank only shows for the last few seconds: until then only the reeds say how fast he swims.
 
-## His painted pictures at half as big again (3-his-painted-pictures.jpg, $0)
-**He holds, a little soft; the trouble is his shape.** The sheet is drawn at 1.89 times its px on an upright phone, against about 1.5 today.
-- His back is a hump with tall plates, about 290 px of 600. This toy needs 430, nearly flat. For that he would be 900 px long and drawn at 2.8 times: too soft, and too big for the picture.
-- His tail curls up; there is no ramp to run up on.
-- His belly has holes where the old picture was cut out. The water can hide those.
-- His jaws, crown and eye are good and would carry the joke.
-
-My proposal: **one new long picture of him lying in the water** (back, tail as a ramp), with today's head on it as its own part, for it moves by itself. Not asked for and not made.
+## His painted pictures (3-his-painted-pictures.jpg)
+At half as big again a little soft, but they hold; his shape does not: a humped back of about 290 px, a curled tail, holes under the belly. ART-W6 is asked whether the back can be made from our own paint.
 
 ## Checked, not run
-- CHECKED: tsc, generality check, its own 6 tests, and 58 neighbouring test files. Two lists went red because my piece was new to them (`setDowns`, `pieceSounds`); it is on them now and they are green.
-- **RED ON 8-4's TREE WITHOUT ME** (run again on a clean 6cb07219f): `levels.test.ts` "a flag every 1500 px" (8-6: last flag too far from goal), and `safeStart.test.ts`, two tests, (8-1: "the ground ends at 495").
-- NOT RUN: the whole suite, drawcheck, a phone, sound.
+- CHECKED: tsc, generality check, its own 11 tests, `setDowns`, `pieceSounds`. By touch on the page, a scripted hand, to each round's end: Normal upright, Easy sideways. The 58 neighbouring test files ran on round one only.
+- RED ON THIS TREE WITHOUT ME: `levels.test.ts` (8-6), `safeStart.test.ts` (8-1), `heldUp.test.ts` (8-4's climbs; DIRECT-68 has cured that one on f14d13ef7).
+- NOT RUN: the whole suite, drawcheck, sound, a phone, Normal sideways, Easy upright.
+
+Pictures: 1 and 2 are round one (taken before the back became a little shorter), 4 and 6 round two, 5 and 7 round three.
