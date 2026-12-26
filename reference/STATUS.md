@@ -46,7 +46,7 @@ Only 7-10 is made new. STILL OLD punch fights from October, live and winnable: 1
 
 ## THE LEAD'S RULINGS, to send when the lanes start
 - ENG-W6MUD: climbTime's 7 becomes 6, YES (8-7 is laid by hand). 10-9's list: the recorder names what any layout can have. Third full level for SCOUT-W6: 8-1.
-- ENG-W5T: the line that 8-1's falls end, proven by their own test: YES. ENG-W5E: 8-3 keeps `w8night`; 8-2 gets a sky of its own (DIRECT-65 looks at `w8first` first).
+- ENG-W5T: the line that 8-1's falls end, proven by their own test: YES. ENG-W5E: the snail's hint is ENG-W5E's own, "Long Swings. Pale one, twice! Let go late. She throws high." (truer than the older approved one; tell ENG-W6MUD). 8-3 keeps `w8night`; 8-2 gets a sky of its own (DIRECT-65 looks at `w8first` first).
 - ENG-SWIM: the last flag gets a branch of its own as 8-4 has, only for a level where no life can be lost: YES.
 - DIRECT-65: w8Fair: the row about steps without a trunk goes to 8-5, the two about the old rolled 8-2 go with it: YES.
 - ENG-W5F: the firefly she goes after with him in tow: YES. ENG-W89: the pit's edge is the level line where the wood behind turns lighter; the one pillow where he carries her stays the exception.
@@ -62,7 +62,7 @@ Red on it, all known: 8-8's bow (until 8-5 has the line), 8-6's last flag too fa
 |---|---|---|---|
 | 8-1 | ENG-W5T | in the tree, 9f693773bee09138e011c1c4267af12c073e464c; flags and star not played by hand | reference/qa-reports/ENG-W5T/TURNOVER-8-1.md |
 | 8-2 | DIRECT-65 | eb7574aaa85f1b3aad8a50e4bee90b0c0da747ac, ready but for w8Fair and the full list | reference/qa-reports/DIRECT-82/TURNOVER.md |
-| 8-3 | ENG-W5E | 443aed332d96d9937e1b84e0d6827525308c5bda, 2:06 to 2:08, full list running, not ready; three stars on its card not seen yet | t-eng-w5e |
+| 8-3 | ENG-W5E | 443aed332 is DEAD (its builder, 6:59 PM: on Easy a fall took a heart; a low flag could lift him to a higher bough). Both cured, a new hash comes; three stars on its card not seen yet | t-eng-w5e |
 | 8-4 | DIRECT-68 | c94241ca83ccb827e1d6583bc6868eea0f58c38f, 2:15, full list owed, end card to look at | reference/design/v2/w8-4-TURNOVER.md |
 | 8-5 | ENG-W5F | a521e7766999d97fc3e455e02a65ba2e3b10ac7c, 1:35 to 1:45, seconds missing | reference/qa-reports/ENG-W5F/w85/TURNOVER.md |
 | 8-6 | ENG-SWIM | fb78d547ba31136c1ae9156c5c731d6c47c47c6c, three valleys in, 2:04 (REPORTED); first: why one finger play lost 13 tries; the older one is in the tree | reference/qa-reports/ENG-SWIM/8-6/REPORT.md |
