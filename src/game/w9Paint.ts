@@ -52,7 +52,7 @@ export function drawShadeW9(g: G, x: number, y: number, w: number, alive = 1): b
 /** lava from x0 to x1, `deep` px of it, its top at y: it runs, slowly, and so does what is under its skin, a little slower */
 export function drawLavaW9(g: G, x0: number, x1: number, y: number, deep: number, t: number, v0 = x0, v1 = x1): boolean {
   if (!loadW9('ground')) return false; const L = 240, off = (t * 14) % L, d = Math.min(130, deep + 6), a0 = Math.max(x0, v0), b0 = Math.min(x1, v1);
-  for (let q = Math.floor((a0 - off) / L) * L + off; q < b0; q += L) { const a = Math.max(a0, q), b = Math.min(b0, q + L); if (b > a) stampW9(g, 'lava', a, y - 6, undefined, undefined, a - q, b - a, d); }
+  for (let q = Math.floor((a0 - off) / L) * L + off; q < b0; q += L) { const a = Math.max(a0, q), b = Math.min(b0, q + L); if (b > a) stampW9(g, 'lava', a, y - 6, b - a + 0.7, undefined, a - q, b - a, d); } // (a little over the next one: edge to edge, a thin upright line stood where the strip meets itself)
   for (let k = Math.ceil(a0 / 74); k * 74 < b0; k++) { const u = (t * 0.32 + k * 0.618) % 1, r = 12 * Math.min(1, u * 3) * (u > 0.94 ? 1.25 : 1), at = y + 12 + ((k * 37) % 26) - 10 * u; if (at + r < y + deep) { const a = g.globalAlpha; g.globalAlpha = a * (u > 0.94 ? (1 - u) / 0.06 : 1); stampW9(g, 'bubble', k * 74 - r / 2 + 6 * u, at - r / 2, r, r); g.globalAlpha = a; } }
   return true;
 }
