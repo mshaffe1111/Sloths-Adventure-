@@ -95,7 +95,7 @@ export class StickPiece implements StagePiece {
     this.run = newStick(this.hots, !row.stands?.length);
     this.big = (row.bellies ?? []).map((q) => ({ x: q.x, from: q.x, to: q.x, t: -1, snug: false, eye: 0, seek: 0 }));
     this.air = (row.bellies ?? []).map((q) => (q.breath ? airOf(q.breath, 0) : 1));
-    this.heads = (row.bellies ?? []).map((q, i) => { const h = hot.find((o) => q.x > o.x0 && q.x < o.x1 && Math.abs(o.y - q.y) < 12); return h && h.x1 - q.x < 125 ? -1 : h && q.x - h.x0 < 125 ? 1 : i % 2 ? -1 : 1; });
+    this.heads = (row.bellies ?? []).map((q, i) => { if (q.seeks !== undefined) return q.seeks < q.x ? -1 : 1; const h = hot.find((o) => q.x > o.x0 && q.x < o.x1 && Math.abs(o.y - q.y) < 12); return h && h.x1 - q.x < 125 ? -1 : h && q.x - h.x0 < 125 ? 1 : i % 2 ? -1 : 1; });
   }
   settle() { warmStick(); }
   inHands() { return this.run.has; }
