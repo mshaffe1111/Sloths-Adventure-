@@ -14,6 +14,7 @@ import { CHAIN, beatOf } from '../chain.ts';
 import { TUG, TugRun } from '../tug.ts';
 import { ChainRun, drawLink, holdsAt } from './chainRun.ts';
 import { HOLDS, paintBank, paintHis, paintLog, paintNight, nightStands, paintShade, paintTroop, paintSitter, paintTrunk, paintWood, painted } from '../troopPaint.ts';
+import { LongHold } from './longHold.ts';
 import { LINGERS, TEACH, TROOP, catchNote, caughtBy, eyesOpen, flown, hurl, landsOn, onward, flyStep, leanIn, openFor, handsAt, hangAt, throwAt, wayAt, whirlAt, type Fly, type MonkeyRow, type TroopRow } from '../troop.ts';
 
 /** what happened, for the toy's page and the tests */
@@ -132,6 +133,7 @@ export class TroopPiece implements StagePiece {
   /** when he flicked last, and the flick that brought him to who has him (TROOP.second) */
   private flicked = -9;
   private brought = -9;
+  private readonly longHold = new LongHold();
   /** THE PALE ONE HAS HAD HIM SO OFTEN THAT SHE CAN NOT ANY MORE: from then on she laughs, both hands over her mouth, and he goes by (the chain's pale ones do it too, chain.ts tires). Nobody says so */
   private readonly had: number[] = [];
   private rowsNow: MonkeyRow[] | null = null;
@@ -183,6 +185,8 @@ export class TroopPiece implements StagePiece {
     this.high = this.seenAt; this.seenAt = host.player.y;
     const p = host.player, rows = this.rows, thumb = host.held ?? { steer: 0, jump: false }, flick = thumb.jump && !this.pressed && this.jumped <= 0; this.jumped = Math.max(0, this.jumped - dt);
     this.pressed = thumb.jump; this.thumb = thumb.steer; if (flick) this.flicked = host.t;
+    // (who only hangs there is told; not where two pull at him: there every flick counts)
+    if (this.row.level) this.longHold.step(dt, host, this.by >= 0 && !this.tug ? `m${this.by}` : null, this.chain?.on ?? 0, flick);
     for (const [i, c] of this.chains) if (i !== this.by && c.on) c.phase += c.w * dt;
     if (this.by >= 0) {
       const m = rows[this.by], w = (Math.PI * 2) / this.beat;

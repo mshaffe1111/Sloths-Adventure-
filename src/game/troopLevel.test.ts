@@ -10,7 +10,9 @@ import { CHAIN, waitsAt } from './chain.ts';
 import { ChainRun } from './pieces/chainRun.ts';
 import { TROOP_TOY, troopLevelLayout, troopPartLayout } from './direct/troopHarness.ts';
 import { chairToy } from './direct/chairsToy.ts';
+import { troopPainted } from './direct/level83.ts';
 import type { TroopPiece } from './pieces/troopPiece.ts';
+import { playCatch } from '../../tools/difficulty/catchHand.ts';
 
 const L = troopLevelLayout('normal').beats[0], rows = L.troop!.monkeys, awake: MonkeyRow[] = rows.map((m) => ({ ...m, dozes: undefined }));
 const start = (part: number) => { const r = chairToy(TROOP_TOY, (s) => troopPartLayout(s, part, true), 'normal'); return { r, t: r.e.pieces.find((q: { kind: string }) => q.kind === 'troop') as unknown as TroopPiece }; };
@@ -275,5 +277,24 @@ test("the second half of a child's double flick throws him to nobody no more (EN
       }
     });
     assert.deepEqual([easy, lost], [easy, []]); assert.ok(twos > 30, `${twos} double flicks`);
+  }
+});
+test('who hangs on the chain and gets nowhere is told (READ-2, 12-26: 80 s, a dozen flicks, and not a word), by the clock or after two flicks that went nowhere; three times at most, 20 s apart; with somebody new on, or off it, all begins again. And who flies on never hears it', () => {
+  type Priv = { take(i: number, x: number, y: number, d: number): void; fly: unknown; next: number }; const c = rows.findIndex((m) => m.chain?.all); assert.ok(c > 0);
+  const hang = (easy: boolean, i: number, secs: number, press: (t: number, cue: boolean) => boolean) => {
+    const r = chairToy(TROOP_TOY, troopPainted, easy ? 'easy' : 'normal'), t = r.e.pieces.find((q: { kind: string }) => q.kind === 'troop') as unknown as TroopPiece, q = t as unknown as Priv, m = t.row.monkeys[i], out: Array<{ at: number; text: string }> = [];
+    const host = (r.e as unknown as { pieceHost: { help?(text: string, o: { now?: true }): void; helped?(a: string): void } }).pieceHost; let gone = 0; host.help = (text, o) => { assert.ok(o.now); out.push({ at: r.t - t0, text }); }; host.helped = () => { gone++; };
+    q.fly = null; q.take(i, m.x, m.y + 150, 1); const t0 = r.t; while (r.t - t0 < secs && t.by === i) r.frame({ press: press(r.t - t0, t.cue) }); return { at: out.map((o) => Math.round(o.at)), text: [...new Set(out.map((o) => o.text))], gone, by: t.by };
+  };
+  for (const easy of [false, true]) {
+    // (his thumb never moves: three times, and no more)
+    assert.deepEqual(hang(easy, c, 95, () => false), { at: [10, 30, 50], text: ['Flick when her hands open!'], gone: 0, by: c });
+    // (two flicks while nobody holds out her hands: a second after the second)
+    let n = 0; const two = hang(easy, c, 9, (s, cue) => !cue && s > 1 + n * 0.9 && n < 2 && !!++n); assert.equal(two.at.length, 1, `${two.at}`); assert.ok(two.at[0] <= 5, `${two.at}`);
+    // (and one who hangs by a single pair of hands as long)
+    const lone = rows.findIndex((m, k) => k > 1 && !m.sits && !m.back && !m.asleep && !m.chain && !m.tug && !m.tugs && !m.does); assert.deepEqual(hang(easy, lone, 14, () => false).at, [10]);
+    // (told, and then he does it: it goes as she lets go)
+    const does = hang(easy, lone, 30, (s, cue) => s > 12 && cue); assert.deepEqual(does.at, [10]);
+    for (const [who, seed] of [['quick', 1], ['typical', 3], ['slow', 2]] as const) assert.deepEqual(playCatch(easy ? 'easy' : 'normal', who, seed, troopPainted).helped, [], `${who}: he gets on by himself`);
   }
 });
