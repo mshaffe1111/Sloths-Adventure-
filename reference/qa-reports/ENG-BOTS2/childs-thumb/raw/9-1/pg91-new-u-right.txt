@@ -1,0 +1,16 @@
+  upright wall 0 s, game 1 s, x 130, up 0, last undefined, bare
+  upright wall 10 s, game 11 s, x 2530, up 310, last belly, on
+  upright wall 20 s, game 21 s, x 4123, up 214, last belly, on
+  upright wall 30 s, game 31 s, x 4978, up 293, last throws, on
+  upright wall 40 s, game 41 s, x 7294, up 0, last takes, has
+  upright wall 50 s, game 51 s, x 8285, up 350, last lands, on
+  upright wall 60 s, game 61 s, x 10162, up 350, last takes, has
+  upright wall 70 s, game 71 s, x 10812, up 530, last lands, on
+  upright wall 80 s, game 81 s, x 11448, up 950, last throws, on
+  upright wall 90 s, game 91 s, x 12247, up 1245, last lands, on
+  upright wall 100 s, game 101 s, x 12668, up 1763, last paws, on
+  upright wall 110 s, game 111 s, x 12750, up 1640, last paws, on
+  upright wall 120 s, game 121 s, x 12751, up 1962, last belly, on
+  upright wall 130 s, game 131 s, x 12817, up 1963, last belly, on
+  upright wall 140 s, game 141 s, x 14597, up 1195, last belly, on
+upright late: OUT in 149 s, x 15994; 7 times on it, 84 landings, 29 times the thumb pulled, 28 heard, 6 planted, 0 burnt out, 0 red

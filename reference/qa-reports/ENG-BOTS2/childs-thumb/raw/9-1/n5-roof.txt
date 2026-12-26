@@ -1,0 +1,12 @@
+9-1 normal, child, plain   : through 24/24, 112 s; left in the earth 7.0 (in the wide field 0.5), burnt up 0.4, 4.7 s without a stick, burnt double 15.4, red 1.3, put back 0.1
+9-1 normal, child, flick0.5: through 24/24, 80 s; left in the earth 10.3 (in the wide field 2.1), burnt up 0.5, 5.6 s without a stick, burnt double 17.0, red 1.0, put back 0.0
+9-1 normal, child, taught  : through 24/24, 83 s; left in the earth 10.3 (in the wide field 2.1), burnt up 0.4, 5.6 s without a stick, burnt double 18.1, red 1.0, put back 0.0
+9-1 easy, child, plain   : through 24/24, 107 s; left in the earth 6.5 (in the wide field 0.4), burnt up 0.0, 3.5 s without a stick, burnt double 12.3, red 1.0, put back 0.0
+9-1 easy, child, flick0.5: through 24/24, 81 s; left in the earth 11.1 (in the wide field 2.8), burnt up 0.0, 5.7 s without a stick, burnt double 15.1, red 1.0, put back 0.0
+9-1 easy, child, taught  : through 24/24, 83 s; left in the earth 11.1 (in the wide field 2.7), burnt up 0.0, 5.7 s without a stick, burnt double 16.0, red 1.0, put back 0.0
+9-1 normal, knows, plain   : through 8/8, 88 s; left in the earth 8.0 (in the wide field 1.0), burnt up 0.0, 5.5 s without a stick, burnt double 6.0, red 1.0, put back 0.0
+9-1 normal, knows, flick0.5: through 8/8, 85 s; left in the earth 9.0 (in the wide field 2.0), burnt up 0.0, 6.6 s without a stick, burnt double 14.3, red 1.0, put back 0.0
+9-1 normal, knows, taught  : through 8/8, 86 s; left in the earth 9.0 (in the wide field 2.0), burnt up 0.0, 6.6 s without a stick, burnt double 14.0, red 1.0, put back 0.0
+9-1 easy, knows, plain   : through 8/8, 87 s; left in the earth 7.0 (in the wide field 1.0), burnt up 0.0, 5.1 s without a stick, burnt double 4.0, red 1.0, put back 0.0
+9-1 easy, knows, flick0.5: through 8/8, 86 s; left in the earth 9.0 (in the wide field 3.0), burnt up 0.0, 6.6 s without a stick, burnt double 14.0, red 1.0, put back 0.0
+9-1 easy, knows, taught  : through 8/8, 86 s; left in the earth 9.0 (in the wide field 3.0), burnt up 0.0, 6.6 s without a stick, burnt double 16.0, red 1.0, put back 0.0

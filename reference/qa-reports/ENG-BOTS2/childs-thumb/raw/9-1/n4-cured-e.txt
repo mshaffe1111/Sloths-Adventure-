@@ -1,0 +1,4 @@
+9-1 easy, child, plain   : through 24/24, 107 s; left in the earth 6.3 (in the wide field 0.4), burnt up 0.0, 3.5 s without a stick, burnt double 13.4, red 1.0, put back 0.0
+9-1 easy, child, flick0.5: through 24/24, 81 s; left in the earth 11.3 (in the wide field 2.8), burnt up 1.0, 6.3 s without a stick, burnt double 19.2, red 1.0, put back 0.0
+9-1 easy, child, taught  : through 24/24, 83 s; left in the earth 11.0 (in the wide field 2.7), burnt up 1.0, 6.0 s without a stick, burnt double 20.4, red 1.0, put back 0.0
+9-1 easy, child, late0.4 : through 24/24, 106 s; left in the earth 6.6 (in the wide field 0.3), burnt up 0.2, 4.3 s without a stick, burnt double 12.9, red 1.1, put back 0.1

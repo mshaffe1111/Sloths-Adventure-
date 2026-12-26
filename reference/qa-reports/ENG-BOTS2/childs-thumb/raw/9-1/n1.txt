@@ -1,0 +1,9 @@
+9-1 normal, child, plain   : through 24/24, 117 s; left in the earth 6.5 (in the wide field 0.3), burnt up 0.4, 4.3 s without a stick, burnt double 15.5, red 1.2, put back 0.2
+9-1 normal, child, flick0.35: through 24/24, 80 s; left in the earth 10.1 (in the wide field 2.0), burnt up 2.0, 9.0 s without a stick, burnt double 24.8, red 1.7, put back 0.2
+9-1 normal, child, flick0.5: through 24/24, 81 s; left in the earth 10.1 (in the wide field 2.0), burnt up 1.8, 8.5 s without a stick, burnt double 24.0, red 1.6, put back 0.1
+9-1 normal, child, flick0.7: through 24/24, 86 s; left in the earth 9.7 (in the wide field 1.9), burnt up 1.5, 7.3 s without a stick, burnt double 22.9, red 1.4, put back 0.3
+9-1 normal, child, flick1  : through 24/24, 96 s; left in the earth 8.9 (in the wide field 1.2), burnt up 1.5, 6.9 s without a stick, burnt double 21.6, red 1.4, put back 0.1
+9-1 normal, child, taught  : through 24/24, 91 s; left in the earth 10.0 (in the wide field 2.1), burnt up 2.6, 10.8 s without a stick, burnt double 28.9, red 2.3, put back 0.9
+9-1 normal, child, double  : through 24/24, 122 s; left in the earth 6.8 (in the wide field 0.5), burnt up 0.9, 6.1 s without a stick, burnt double 16.8, red 1.5, put back 0.1
+9-1 normal, child, lies    : through 24/24, 128 s; left in the earth 6.7 (in the wide field 0.8), burnt up 0.5, 5.4 s without a stick, burnt double 12.5, red 1.9, put back 0.8
+9-1 normal, child, looks   : through 24/24, 125 s; left in the earth 6.5 (in the wide field 0.4), burnt up 0.3, 4.2 s without a stick, burnt double 13.3, red 1.2, put back 0.2

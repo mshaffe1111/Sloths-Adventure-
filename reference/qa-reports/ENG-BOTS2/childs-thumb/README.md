@@ -14,6 +14,7 @@ The lead's order: "A test hand lifts, and does what it was taught." One thumb (`
 | **8-7** | hanging on costs time, drops nobody | Easy, gap 3 only: 0.1 a play | fine | small |
 | **8-8** | (says nothing in words) | costs time on an animal | costs time | no |
 | **8-9** | (only its flower was read) | counted from the wrong moment, costs little | he hangs on | small |
+| **9-1** | pulls at every landing: under the low roof he burns his stick and is put back before the wall (Normal) | leaves 2 sticks in the wide field, and is still quicker | a pull just after the bounce is not heard: the late thumb does not get out sideways | **yes, both** (ENG-W6LEAF; two patches) |
 
 8-4 and 8-10 were not asked for. Nobody is stuck for good anywhere.
 

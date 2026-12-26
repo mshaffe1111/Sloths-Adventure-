@@ -1,0 +1,14 @@
+  sideways wall 0 s, game 1 s, x 130, up 0, last undefined, bare
+  sideways wall 10 s, game 11 s, x 2521, up 297, last belly, on
+  sideways wall 20 s, game 21 s, x 3819, up 122, last throws, on
+  sideways wall 30 s, game 31 s, x 4446, up 91, last paws, on
+  sideways wall 40 s, game 41 s, x 6304, up 343, last belly, on
+  sideways wall 50 s, game 51 s, x 7791, up 482, last throws, on
+  sideways wall 60 s, game 61 s, x 9829, up 350, last lands, on
+  sideways wall 70 s, game 71 s, x 10506, up 757, last throws, on
+  sideways wall 80 s, game 81 s, x 10711, up 869, last deep, on
+  sideways wall 90 s, game 91 s, x 11679, up 880, last lands, on
+  sideways wall 100 s, game 101 s, x 12403, up 1365, last takes, on
+  sideways wall 110 s, game 111 s, x 13691, up 1720, last belly, on
+  sideways wall 120 s, game 121 s, x 16001, up 835, last friend, bare
+sideways late: OUT in 121 s, x 15991; 7 times on it, 82 landings, 25 times the thumb pulled, 24 heard, 6 planted, 0 burnt out, 0 red

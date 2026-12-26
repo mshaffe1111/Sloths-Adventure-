@@ -1,0 +1,96 @@
+/**
+ * PEPPER AIR'S PAGE, PLAYED ON THE BUILT PAGE by one thumb of real touch events in real time (ENG-W6LEAF; direct/stickHarness.ts), both ways up:
+ *   npx tsx tools/testlink/pepperplay.mjs <out dir> [--only upright] [--who late,child,steady,holds] [--shots 1] [--page w91p, the painted one]
+ * late: knows the way, sees everything 0.3 s late. child: holds on, lifts its flicks, pulls now and then where it gets no further. holds: once on it, it only holds on to the right, and never pulls. steady: never stops: right all the way, up and down again and again.
+ * ENG-BOTS2: --ms how late the thumb sees; --right 1: over the crown of a tree it keeps holding to the right, coming down too (without it the late thumb steers back to the tree by a picture 0.4 s old, and never gets across).
+ * Red if one of them does not get out, or the page throws.
+ */
+import fs from 'node:fs'; import http from 'node:http'; import path from 'node:path'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url';
+import { PEPPER as T } from '../../src/game/direct/level91.ts';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const here = path.dirname(fileURLToPath(import.meta.url)), out = process.argv[2], arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; }, dist = path.join(here, `dist-toy-${arg('page', 'w91')}`);
+fs.mkdirSync(out, { recursive: true });
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.webm': 'audio/webm' };
+const srv = http.createServer((q, r) => { const f = path.join(dist, decodeURIComponent(q.url.split('?')[0]).replace(/^\/$/, '/index.html')); if (!f.startsWith(dist) || !fs.existsSync(f)) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] ?? 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
+await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] }); let bad = 0;
+const G = T.y, HIGH = [...T.steps.map((q) => q[3]), T.basin], g = T.two.gorge;
+/** a place that wants a tree: its soft earth, the ground there, the ground he must get up to, and from where on he is over (level91.ts) */
+const CLIMBS = [[T.beds[2], 0, T.wall, T.top[0]], [T.one.bed, T.one.up, T.two.up, T.two.rest[0]], [T.two.low, T.two.up - T.two.deep, T.three.up, g[1]], [T.two.bed, T.two.up, T.three.up, g[0]], [T.three.bed, T.three.up, T.four.up, T.four.rest[0]], [T.four.bed, T.four.up, T.four.wall, T.four.shelf[0]]];
+for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 390]].filter((q) => !arg('only', '') || q[0] === arg('only', ''))) for (const who of arg('who', 'late,child,steady,holds').split(',')) {
+  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: +arg('dpr', '2'), isMobile: true, hasTouch: true }), page = await ctx.newPage(), errs = [];
+  page.on('pageerror', (e) => errs.push(e.message.slice(0, 160)));
+  await page.goto(`http://127.0.0.1:${srv.address().port}/`); await page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 90000 });
+  const cdp = await ctx.newCDPSession(page), wait = (ms) => page.waitForTimeout(ms); let at = null, dir = 0, sent = 0;
+  const send = (type) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ id: 1, x: at[0], y: at[1] }] });
+  const X0 = width * (name === 'upright' ? 0.6 : 0.8), Y0 = height * 0.8;
+  const up = async () => { if (at) { at = null; dir = 0; await send('touchEnd'); } }, down = async () => { if (!at) { at = [X0, Y0]; dir = 0; await send('touchStart'); } };
+  const go = async (dx, dy, ms) => { if (!at) return; const n = Math.max(2, Math.round(ms / 16)), [x, y] = at; for (let i = 1; i <= n; i++) { at = [x + (dx * i) / n, y + (dy * i) / n]; await send('touchMove'); await wait(12); } };
+  const steer = async (d) => { await down(); if (d !== dir) { await go((d - dir) * 42, 0, 50); dir = d; } }, pull = async () => { sent++; await go(0, 44, 55); await go(0, -44, 100); }, flick = async () => { await down(); await go(4, -76, 80); };
+  const look = () => page.evaluate(() => { const e = window.__toy.engine(), k = e.pieces.find((q) => q.kind === 'stick'), p = e.player, r = k.run, log = k.log; return { t: e.gameTime, x: p.x, y: p.y, vy: p.vy, g: p.grounded, on: r.on, has: r.has, air: r.air, trees: k.trees.map((q) => ({ x: q.x, y: q.y, h: q.h, w: q.w })), full: k.air, belly: log.filter((q) => q.what === 'belly').at(-1)?.x ?? 0, sticks: [...(k.row.stands ?? []), ...k.trees].filter((q) => Math.abs(q.y - p.y) < 70).map((q) => q.x), end: k.splash >= 0, won: !!e.exitTotemReached, n: k.log.length, last: k.log.at(-1)?.what }; });
+  const shots = arg('shots', '') ? new Set() : null, snap = async (n) => { if (shots && !shots.has(n)) { shots.add(n); await page.screenshot({ path: path.join(out, `${who}-${n}-${name}.jpg`), type: 'jpeg', quality: 86 }); } };
+  await wait(700); const t0 = Date.now(), seen = []; let s = await look(), far = 0, farAt = Date.now(), beat = Date.now(), seed = 7, still = 0, stillAt = Date.now(); const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+  while (!s.won && Date.now() - t0 < +arg('cap', '200') * 1000) {
+    seen.push([Date.now(), await look()]);
+    while (seen.length > 1 && Date.now() - seen[1][0] >= (who === 'late' || arg('ms', '') ? +arg('ms', '300') : 40)) seen.shift();
+    s = seen[0][1]; const now = seen.at(-1)[1];
+    if (now.last && now.last !== 'lands' && now.last !== 'throws') await snap(`${now.last}-${Math.round(now.x / 500)}`);
+    if (Date.now() - (globalThis.__at ?? 0) > 10000) { globalThis.__at = Date.now(); console.log(`  ${name} wall ${((Date.now() - t0) / 1000).toFixed(0)} s, game ${now.t.toFixed(0)} s, x ${Math.round(now.x)}, up ${Math.round(G - now.y)}, last ${now.last}, ${now.on ? 'on' : now.has ? 'has' : 'bare'}`); }
+    if (s.won || now.won) break;
+    if (now.x > far + 30) { far = now.x; farAt = Date.now(); }
+    const falls = s.vy > 60 && !s.g, stuck = Date.now() - farAt > 2500;
+    if (s.end) { await steer(1); await wait(30); continue; }
+    if (who === 'holds') { if (s.g && !s.on && !now.on && s.has) { await up(); await wait(40); await steer(1); await flick(); await wait(250); } else await steer(1); await wait(16); continue; }
+    if (who === 'steady') {
+      // (put back, he is told "lift your thumb, then push again", liftAgain.ts)
+      if (now.last === 'red' || (stuck && Math.abs(now.x - still) < 1 && Date.now() - stillAt > 3000)) { stillAt = Date.now(); await up(); await wait(250); }
+      if (Math.abs(now.x - still) > 1) { still = now.x; stillAt = Date.now(); }
+      await steer(1);
+      if (Date.now() - beat > 1100) { beat = Date.now(); if (now.on) await pull(); else { await up(); await flick(); await steer(1); } }
+      await wait(16); continue;
+    }
+    if (!s.has) {
+      const to = s.sticks.sort((a, b) => Math.abs(a - s.x) - Math.abs(b - s.x))[0] ?? s.x + 99, d = to - s.x;
+      if (Math.abs(d) < 26) await up(); else await steer(Math.sign(d));
+      await wait(16); continue;
+    }
+    if (!s.on) { if (s.g && !now.on) { await up(); await wait(40); await steer(1); await flick(); if (who === 'child') { await wait(100 + 150 * rnd()); await up(); await wait(120 + 150 * rnd()); await steer(1); } else await wait(200); } await wait(16); continue; }
+    if (who === 'child') {
+      const near = s.trees.filter((q) => Math.abs(q.x - s.x) < 260 && s.y > q.y - q.h && s.y < q.y + 40).at(-1);
+      if (stuck && near && Math.abs(near.x - s.x) > 30) await steer(Math.sign(near.x - s.x)); else await steer(1);
+      if (falls && rnd() < (stuck ? 0.12 : 0.012)) await pull();
+      if (rnd() < 0.004) { await up(); await wait(200); }
+      await wait(16); continue;
+    }
+    // (belly to belly: he steers to the next one, the thumb back to the middle over it)
+    if (s.x > T.peak[1]) { const to = HIGH.find((q) => q > Math.max(s.belly + 80, T.peak[1])) ?? T.basin, d = to - s.x; await steer(d > 45 ? 1 : d < -45 ? -1 : 0); await wait(16); continue; }
+    const over = G - s.y, down = async () => { if (falls && s.air > 0.2) { await pull(); await wait(250); } };
+    if (s.x > T.step[0] - 200 && s.x < T.step[0] && over < T.step[2]) { await steer(s.x < T.step[0] - 60 ? 1 : 0); await down(); await wait(16); continue; }
+    // the last belly before the rock; the sleepers: on to the next only from a full one
+    if (s.x > T.bellies[2] - 40 && s.x < T.rest[0] && over < T.rest[2]) { const d = T.bellies[2] - s.x; await steer(over > 150 ? 1 : Math.abs(d) > 24 ? Math.sign(d) : 0); await wait(16); continue; }
+    if (s.x > T.sleepers[0][0] - 60 && s.x < T.hotS[1]) {
+      const i = T.sleepers.findLastIndex((q) => q[0] < s.x + 110), to = s.last === 'belly' || (s.last === 'throws' && s.belly > T.sleepers[i][0] - 120) ? T.sleepers[i + 1]?.[0] ?? T.hotS[1] + 60 : T.sleepers[i][0], d = to - s.x;
+      await steer(Math.abs(d) > 30 ? Math.sign(d) : 0); await wait(16); continue;
+    }
+    // under the rock: on from an empty one; on the shelf: up from a full one
+    if (s.x > T.hotU[0] - 40 && s.x < T.roofU[1] && over > T.wall - 20) { const i = T.sleepersU.findLastIndex((q) => q[0] < s.x + 130), d = i < 0 || s.last === 'paws' ? 99 : T.sleepersU[i][0] - s.x; await steer(Math.abs(d) > 30 ? Math.sign(d) : 0); await wait(16); continue; }
+    if (s.x > T.four.shelf[0] && s.x < T.peak[0] && over > T.four.wall - 4 && over < T.peak[2]) { const d = T.four.sleeper[0] - s.x; await steer(s.last === 'belly' && over > T.peak[2] - 60 ? 1 : Math.abs(d) > 24 ? Math.sign(d) : 0); await wait(16); continue; }
+    const c = CLIMBS.find((q) => s.x > q[0][0] - 10 && s.x < q[3] && over > q[1] - 20 && over < q[2] + 260);
+    if (c) {
+      const foot = G - c[1], tree = s.trees.find((q) => Math.abs(q.y - foot) < 30 && q.x > c[0][0] - 40 && q.x < c[0][1] + 40 && q.h + 232 > c[2] - c[1] - 40), mid = (c[0][0] + c[0][1]) / 2;
+      if (!tree && c[0] === T.two.low && over > T.two.up) { await steer(1); await wait(16); continue; }
+      if (!tree) { const d = mid - s.x; await steer(Math.abs(d) > 70 ? Math.sign(d) : 0); if (s.x > c[0][0] + 16 && s.x < c[0][1] - 16) await down(); await wait(16); continue; }
+      const out = over > c[2] - 4, above = s.y < foot - tree.h + 6, d = Math.min(tree.x + (s.y < foot - tree.h - 6 ? tree.w / 2 - 24 : 16), c[3] - 24) - s.x;
+      await steer(out || (above && (!falls || arg('right', ''))) ? 1 : Math.abs(d) > 24 ? Math.sign(d) : 0); if (!out) await down(); await wait(16); continue;
+    }
+    await steer(1); if (falls && T.beds.some(([a, b], i) => i < 2 && s.x > a - 60 && s.x < b - 30 && !s.trees.some((q) => q.x > a - 40 && q.x < b + 40))) { await pull(); await wait(200); }
+    await wait(16);
+  }
+  await up(); await snap('end');
+  const log = await page.evaluate(() => window.__toy.engine().pieces.find((q) => q.kind === 'stick').log.map((l) => l.what)), n = (w) => log.filter((q) => q === w).length;
+  console.log(`${name} ${who}: ${s.won || (await look()).won ? 'OUT' : 'NOT OUT'} in ${((Date.now() - t0) / 1000).toFixed(0)} s, x ${Math.round(s.x)}; ${n('on')} times on it, ${n('lands')} landings, ${sent} times the thumb pulled, ${n('pull')} heard, ${n('plants')} planted, ${n('gone')} burnt out, ${n('red')} red${errs.length ? `, PAGE ERRORS ${errs}` : ''}`);
+  if (arg('log', '')) console.log(await page.evaluate(() => JSON.stringify([window.__toy.engine().pieces.find((q) => q.kind === 'stick').log.slice(-40).map((l) => [+l.t.toFixed(1), l.what, Math.round(l.x), Math.round(l.y), l.n]), window.__toy.engine().player.y, window.__toy.engine().input.state])));
+  if (errs.length || !(s.won || (await look()).won)) bad++;
+  await ctx.close();
+}
+await browser.close(); srv.close(); process.exit(bad ? 1 : 0);

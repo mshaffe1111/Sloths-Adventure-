@@ -1,0 +1,5 @@
+9-1 normal, knows, plain   : through 6/6, 88 s; left in the earth 8.0 (in the wide field 1.0), burnt up 0.0, 5.5 s without a stick, burnt double 6.0, red 1.0, put back 0.0
+9-1 normal, knows, late0.2 : through 6/6, 100 s; left in the earth 8.0 (in the wide field 2.0), burnt up 0.0, 5.9 s without a stick, burnt double 8.0, red 1.0, put back 0.0
+9-1 normal, knows, late0.3 : through 0/6, 300 s; left in the earth 7.0 (in the wide field 0.0), burnt up 0.0, 5.1 s without a stick, burnt double 8.0, red 0.0, put back 0.0; not through at x 13700 (6)
+9-1 normal, knows, late0.4 : through 0/6, 300 s; left in the earth 0.0 (in the wide field 0.0), burnt up 0.0, 0.0 s without a stick, burnt double 0.0, red 0.0, put back 0.0; not through at x 3200 (6)
+9-1 normal, knows, late0.5 : through 0/6, 300 s; left in the earth 0.0 (in the wide field 0.0), burnt up 0.0, 0.0 s without a stick, burnt double 0.0, red 0.0, put back 0.0; not through at x 1900 (6)

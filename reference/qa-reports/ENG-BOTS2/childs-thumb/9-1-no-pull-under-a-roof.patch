@@ -1,0 +1,13 @@
+diff --git a/src/game/pieces/stickPiece.ts b/src/game/pieces/stickPiece.ts
+index 4c29b54a33..155d78d69f 100644
+--- a/src/game/pieces/stickPiece.ts
++++ b/src/game/pieces/stickPiece.ts
+@@ -117,6 +117,8 @@ export class StickPiece implements StagePiece {
+     if (held && r.on) r.on = false;
+     const hands = host.hands?.(r.on || (rises && r.has)) ?? { held: false, pull: false };
+     this.was = p.grounded; this.held = hands.held;
++    // (under a low roof there is no higher: a pull there only knocks his head, and burns two)
++    if (hands.pull && !this.softAt(p.x, p.y) && (this.row.roofs ?? []).some((q) => p.x + 19 > q.x0 && p.x - 19 < q.x1 && p.y > q.y)) hands.pull = false;
+     // (stuck: he shows himself, coming down)
+     if (r.on && this.spots >= STICK.stuck && Math.abs(p.x - this.spotX) < 40 && r.touch <= 0 && p.vy > 0 && !r.pull) { hands.pull = true; this.spots = 0; }
+     for (const ev of stepStick(r, dt, hands, { grounded: p.grounded, rises, hot: this.hotAt(host, p.x, p.y), soft: this.softAt(p.x, p.y) }, p.vx, this.hots)) {

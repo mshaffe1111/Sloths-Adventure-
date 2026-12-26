@@ -1,0 +1,32 @@
+  sideways wall 0 s, game 1 s, x 130, up 0, last undefined, bare
+  sideways wall 10 s, game 11 s, x 2511, up 263, last belly, on
+  sideways wall 20 s, game 21 s, x 4707, up 152, last paws, on
+  sideways wall 30 s, game 31 s, x 7075, up 58, last throws, on
+  sideways wall 40 s, game 41 s, x 7256, up 0, last takes, has
+  sideways wall 50 s, game 51 s, x 8538, up 422, last takes, on
+  sideways wall 60 s, game 61 s, x 9808, up 477, last throws, on
+  sideways wall 70 s, game 71 s, x 10489, up 764, last throws, on
+  sideways wall 80 s, game 81 s, x 11831, up 910, last throws, on
+  sideways wall 90 s, game 91 s, x 11777, up 964, last throws, on
+  sideways wall 100 s, game 101 s, x 11652, up 898, last throws, on
+  sideways wall 110 s, game 111 s, x 11851, up 880, last throws, on
+  sideways wall 121 s, game 121 s, x 11644, up 880, last throws, on
+  sideways wall 131 s, game 131 s, x 11618, up 880, last takes, has
+  sideways wall 141 s, game 142 s, x 11694, up 900, last pull, on
+  sideways wall 151 s, game 152 s, x 11703, up 1052, last lands, on
+  sideways wall 161 s, game 162 s, x 11787, up 1278, last deep, on
+  sideways wall 172 s, game 173 s, x 11703, up 1052, last lands, on
+  sideways wall 182 s, game 183 s, x 11807, up 1271, last deep, on
+  sideways wall 192 s, game 193 s, x 11703, up 1052, last lands, on
+  sideways wall 202 s, game 203 s, x 11807, up 1271, last deep, on
+  sideways wall 213 s, game 214 s, x 11703, up 1052, last lands, on
+  sideways wall 223 s, game 224 s, x 11796, up 1271, last deep, on
+  sideways wall 234 s, game 234 s, x 11703, up 1052, last lands, on
+  sideways wall 244 s, game 244 s, x 11803, up 1271, last deep, on
+  sideways wall 254 s, game 255 s, x 11703, up 1052, last lands, on
+  sideways wall 264 s, game 265 s, x 11807, up 1271, last deep, on
+  sideways wall 275 s, game 275 s, x 11703, up 1052, last lands, on
+  sideways wall 285 s, game 285 s, x 11796, up 1271, last deep, on
+  sideways wall 295 s, game 296 s, x 11703, up 1052, last lands, on
+sideways late: NOT OUT in 300 s, x 11826; 7 times on it, 312 landings, 103 pulls, 6 planted, 0 burnt out, 0 red
+[[[286.2,"pull",11840,1327,8],[286.6,"lands",11712,1448,8],[286.7,"deep",11684,1448,8],[287.7,"lands",11851,1448,8],[287.8,"throws",11851,1448,8],[288,"pull",11840,1327,8],[288.5,"lands",11712,1448,8],[288.6,"deep",11688,1448,8],[289.6,"lands",11851,1448,8],[289.6,"throws",11851,1448,8],[289.9,"pull",11840,1327,8],[290.4,"lands",11712,1448,8],[290.5,"deep",11684,1448,8],[291.4,"lands",11851,1448,8],[291.5,"throws",11851,1448,8],[291.8,"pull",11840,1327,8],[292.2,"lands",11712,1448,8],[292.3,"deep",11688,1448,8],[293.3,"lands",11851,1448,8],[293.4,"throws",11851,1448,8],[293.6,"pull",11840,1327,8],[294.1,"lands",11712,1448,8],[294.2,"deep",11684,1448,8],[295.2,"lands",11851,1448,8],[295.2,"throws",11851,1448,8],[295.5,"pull",11840,1327,8],[296,"lands",11712,1448,8],[296.1,"deep",11688,1448,8],[297,"lands",11851,1448,8],[297.1,"throws",11851,1448,8],[297.4,"pull",11840,1327,8],[297.8,"lands",11712,1448,8],[297.9,"deep",11688,1448,8],[298.9,"lands",11851,1448,8],[299,"throws",11851,1448,8],[299.2,"pull",11840,1327,8],[299.7,"lands",11712,1448,8],[299.8,"deep",11688,1448,8],[300.8,"lands",11851,1448,8],[300.8,"throws",11851,1448,8]],1386.605516591361,{"left":false,"right":false,"up":false,"down":false,"jumpPressed":false,"jumpHeld":false,"punchPressed":false,"kickPressed":false,"kickDir":0,"megaPunchPressed":false,"layerSwitchPressed":false,"touchJoystickAngle":null,"touchJoystickMagnitude":0,"touchHold":false,"jumpLean":0,"jumpSlant":0,"punchCancel":false,"punchHold":0,"hold":false}]

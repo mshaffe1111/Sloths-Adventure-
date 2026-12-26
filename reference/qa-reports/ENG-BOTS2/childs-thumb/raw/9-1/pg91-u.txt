@@ -1,0 +1,27 @@
+  upright wall 0 s, game 1 s, x 130, up 0, last undefined, bare
+  upright wall 10 s, game 11 s, x 2548, up 330, last belly, on
+  upright wall 20 s, game 21 s, x 3171, up 115, last belly, on
+  upright wall 30 s, game 31 s, x 3150, up 278, last belly, on
+  upright wall 40 s, game 41 s, x 3122, up 333, last belly, on
+  upright wall 50 s, game 51 s, x 3157, up 343, last belly, on
+  upright wall 60 s, game 61 s, x 3176, up 321, last belly, on
+  upright wall 70 s, game 71 s, x 3171, up 222, last belly, on
+  upright wall 80 s, game 81 s, x 4342, up 101, last throws, on
+  upright wall 90 s, game 91 s, x 5754, up 81, last throws, on
+  upright wall 100 s, game 101 s, x 7363, up 220, last deep, on
+  upright wall 110 s, game 111 s, x 9155, up 540, last bonk, on
+  upright wall 120 s, game 121 s, x 10246, up 368, last throws, on
+  upright wall 130 s, game 131 s, x 9980, up 350, last takes, on
+  upright wall 141 s, game 141 s, x 10201, up 522, last pull, on
+  upright wall 151 s, game 151 s, x 10668, up 693, last throws, on
+  upright wall 161 s, game 161 s, x 10910, up 620, last on, on
+  upright wall 171 s, game 171 s, x 11643, up 987, last throws, on
+  upright wall 181 s, game 182 s, x 12403, up 1245, last lands, on
+  upright wall 191 s, game 192 s, x 12511, up 1245, last lands, on
+  upright wall 201 s, game 202 s, x 12304, up 1245, last throws, on
+  upright wall 212 s, game 212 s, x 12511, up 1245, last throws, on
+  upright wall 222 s, game 223 s, x 12304, up 1245, last plants, bare
+  upright wall 232 s, game 233 s, x 12386, up 1495, last throws, on
+  upright wall 242 s, game 243 s, x 14045, up 1729, last belly, on
+upright late: OUT in 251 s, x 15994; 10 times on it, 167 landings, 34 pulls, 9 planted, 0 burnt out, 0 red
+[[[226.8,"lands",12200,1115,8],[226.9,"throws",12219,1115,8],[227.8,"lands",12468,1255,8],[227.9,"pull",12485,1255,8],[227.9,"deep",12491,1255,8],[228.5,"pull",12492,1036,8],[228.9,"plants",12399,1255,8],[229.1,"takes",12354,1255,8],[229.9,"on",12458,1236,8],[230.5,"lands",12511,1255,7],[230.5,"takes",12511,1255,8],[230.6,"throws",12511,1255,8],[230.8,"pull",12492,1141,8],[231.3,"lands",12354,1255,8],[231.4,"deep",12325,1255,8],[232.2,"lands",12220,1115,8],[232.3,"throws",12239,1115,8],[233,"lands",12432,1083,8],[233.1,"throws",12450,1083,8],[233.3,"pull",12507,969,8],[233.8,"lands",12511,1083,8],[233.9,"deep",12511,1083,8],[234.6,"lands",12623,890,7],[234.7,"throws",12640,890,7],[235.4,"paws",12761,861,130],[236.1,"paws",12594,854,130],[236.8,"belly",12692,837,300],[237.7,"lands",12775,595,7],[237.7,"throws",12785,595,7],[238.2,"takes",12896,475,8],[238.5,"lands",12979,595,8],[238.5,"throws",12997,595,8],[239.6,"belly",13292,899,366],[241,"belly",13635,1019,409],[242.4,"belly",13944,1139,445],[244,"belly",14309,1259,475],[245.5,"belly",14683,1379,500],[247.2,"belly",15085,1499,522],[248.9,"hiss",15526,1665,null],[250.3,"friend",15586,1665,null]],1665,{"left":false,"right":false,"up":false,"down":false,"jumpPressed":false,"jumpHeld":false,"punchPressed":false,"kickPressed":false,"kickDir":0,"megaPunchPressed":false,"layerSwitchPressed":false,"touchJoystickAngle":null,"touchJoystickMagnitude":0,"touchHold":false,"jumpLean":0,"jumpSlant":0,"punchCancel":false,"punchHold":0,"hold":false}]
