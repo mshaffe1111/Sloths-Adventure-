@@ -64,6 +64,8 @@ export class WoodVoicePiece implements StagePiece {
       if (e.what === 'shoved') { let side = p.x < e.x ? -1 : 1; if (this.walled(host, e.x + side * 72) && !this.walled(host, e.x - side * 72)) side = -side; /* (never into something solid: he came out on its other side) */ { const d = e.x + side * 72 - p.x; p.x += Math.sign(d) * Math.min(Math.abs(d), NUDGE.step); } if (p.vx * side < 0) p.vx = 0; if (this.shoved > 0) continue; this.shoved = 0.8; this.wood.push(e.who, p.x); host.toss?.(NUDGE.up, side * NUDGE.along); sound.playWhoosh(); this.log.push({ ...e, t: host.t }); continue; }
       this.log.push({ ...e, t: host.t });
       if (e.what === 'call') { if (H) { this.lids = Math.max(0, this.lids - 0.32); this.nod *= 0.4; } /* (his own call keeps him awake) */ sound.playPuzzle('press'); this.lean = this.wood.kids.some((k) => k.hm > 0 && (k.mode === 'sits' || k.mode === 'comes') && k.seen >= WOOD.word.meets) ? LEAN.stays : 0; } // (called, and somebody is too far off: the picture leans back to them, or their "...hm?" stands at the edge they are at: no arrow (the lead, 12-25))
+      else if (e.what === 'mounts') sound.playPuzzle('press');
+      else if (e.what === 'set off') { this.swing = { from: [p.x, p.y], to: [e.x, e.y], t: 0 }; p.facing = e.x < p.x ? -1 : 1; sound.playWhoosh(); }
       else if (e.what === 'hangs') { this.sway.x = this.sway.v = 0; sound.playPuzzle('press'); p.facing = 1; }
       else if (e.what === 'slips') sound.playWhoosh();
       else if (e.what === 'swings') { this.swing = { from: [p.x, p.y], to: [e.x, e.y], t: 0 }; p.facing = e.who < 0 ? -1 : 1; sound.playWhoosh(); }
@@ -75,7 +77,7 @@ export class WoodVoicePiece implements StagePiece {
       else if (e.what === 'word') { sound.playStoneSigh(); host.shake(0.1); }
       else if (e.what === 'lands' || e.what === 'feelers') sound.playWhoosh();
       else if (e.what === 'caught' || e.what === 'lifts') sound.playCrumble();
-      else if (e.what === 'nods off' || e.what === 'turns back' || e.what === 'picks up' || e.what === 'strokes') sound.playStoneSigh();
+      else if (e.what === 'nods off' || e.what === 'turns back' || e.what === 'picks up' || e.what === 'strokes' || e.what === 'stirs') sound.playStoneSigh();
       else if (e.what === 'trodden') sound.playCrumble();
       else if (e.what === 'wakes') sound.playPuzzle('press');
       else if (e.what === 'home') sound.playFlowerPickup(3);
@@ -89,7 +91,9 @@ export class WoodVoicePiece implements StagePiece {
     this.lean = Math.max(0, this.lean - dt); this.still = p.grounded && Math.abs(p.vx) < 20 ? this.still + dt : 0;
     // (he has called and somebody is too far off; or he stands up on something and they sit back there: the picture leans back to them, so he sees how far it is)
     const back = H || look ? undefined : this.wood.kids.filter((k) => (k.mode === 'sits' || (k.mode === 'comes' && k.hm > 0) /* (it comes a bit nearer) */) && !k.asleep && k.seen >= WOOD.word.meets && Math.abs(k.x - p.x) < LEAN.far && (this.lean > 0 ? k.hm > 0 || Math.abs(k.x - p.x) > WOOD.hears.him : this.still > 0.35 && this.wood.up(p.y) && k.x < p.x)).sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x))[0];
-    const wide = host.view.h > host.view.w ? WIDE.port : WIDE.land; if (H) host.frame({ wide, x0: Math.min(H.at.x - 120, run?.x0 ?? p.x, ...this.wood.kids.filter((k) => k.hm > 0 && Math.abs(k.x - p.x) < 480).map((k) => k.x - 40)), x1: Math.max(H.at.x + 120, run?.x1 ?? p.x), y0: H.at.y - 140, y1: H.at.floor + 70 }); else if (look) host.frame({ ...look, wide }); else if (back) host.frame({ x0: Math.min(p.x - 60, back.x - 60, run?.x0 ?? p.x), x1: Math.max(p.x + 80, back.x + 60, run?.x1 ?? p.x), y0: p.y - 150, y1: Math.max(p.y + 60, back.y + 40), wide }); else if (run) host.frame({ ...run, wide });
+    // (somebody sleeps up there, higher than he gets: before the trunk, and on her back, he sees her)
+    const high = this.wood.ride?.m ?? this.wood.moths.find((m) => m.row.lift && p.x < m.row.x + 40 && m.row.x - p.x < 400 && p.y > m.row.floor + 60);
+    const wide = host.view.h > host.view.w ? WIDE.port : WIDE.land; if (H) host.frame({ wide, x0: Math.min(H.at.x - 120, run?.x0 ?? p.x, ...this.wood.kids.filter((k) => k.hm > 0 && Math.abs(k.x - p.x) < 480).map((k) => k.x - 40)), x1: Math.max(H.at.x + 120, run?.x1 ?? p.x), y0: H.at.y - 140, y1: H.at.floor + 70 }); else if (look) host.frame({ ...look, wide }); else if (high) host.frame({ x0: Math.min(p.x - 60, high.x - 60), x1: Math.max(p.x + 60, high.row.x + 60), y0: high.row.floor - 96, y1: p.y + 40, wide: Math.max(wide, 1.3) }); else if (back) host.frame({ x0: Math.min(p.x - 60, back.x - 60, run?.x0 ?? p.x), x1: Math.max(p.x + 80, back.x + 60, run?.x1 ?? p.x), y0: p.y - 150, y1: Math.max(p.y + 60, back.y + 40), wide }); else if (run) host.frame({ ...run, wide });
   }
   private glance = 0; private lean = 0; private still = 0; readonly hushFlags = true; /** what is said before him, not behind: drawn on the next layer */ private later: Array<() => void> = [];
   /** he is in the door: the last words, and the picture stands till they are read and her wings are down */
@@ -156,6 +160,7 @@ export class WoodVoicePiece implements StagePiece {
   }
   /** he hangs from the bloom */
   places(host: PieceHost) {
+    { const q = this.wood.seat, p = host.player; if (q) { const u = Math.min(1, this.wood.ride!.t / 0.12); p.x += (q.x - p.x) * u; p.y += (q.y - p.y) * u; p.vx = p.vy = 0; p.grounded = true; return true; } }
     const S = this.swing, L = WOOD.bloom.swing; if (S) {
       const p = host.player, u = Math.min(1, (S.t += 1 / 30) / L.long); p.x = S.from[0] + (S.to[0] - S.from[0]) * u; p.y = S.from[1] + (S.to[1] - 3 - S.from[1]) * u - Math.sin(Math.PI * u) * L.high; p.vx = (S.to[0] - S.from[0]) / L.long * (u < 1 ? 1 : 0.2); p.vy = u < 1 ? 0 : 120; p.grounded = false; if (u >= 1) this.swing = null; return true;
     }
@@ -163,6 +168,10 @@ export class WoodVoicePiece implements StagePiece {
     // (a push gets no one off the flower, but it is answered: he swings that way, and back when it is over)
     const W = WOOD.bloom.sway, D = this.sway, way = host.steer ?? 0; D.v += ((way * W.far - D.x) * W.pull - D.v * W.calm) / 30; D.x = Math.max(-W.most, Math.min(W.most, D.x + D.v / 30));
     p.x += (B.x + D.x - p.x) * (this.wood.hang!.t < 0.4 ? 0.3 : 0.8); p.y += (f - Math.abs(D.x) * 0.16 - p.y) * 0.3; p.vx = p.vy = 0; p.grounded = false; return true; }
+  /** in paint the wood has its own air: no light of the world lies over it, and no dark pool goes along behind him (it stood in the sky as he stood high up) */
+  get ownAir() { return skinOn(); }
+  /** he stands till she sleeps again on his back */
+  holdsHim() { return this.wood.stirred > 0; }
   /** in paint he is the bridge himself: both paws on the flower, a foot on each bank */
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean { const B = this.wood.hang?.at, p = host.player; return !!B && skinOn() && drawBridge(ctx, p.x, p.y, B.hole, B.floor, this.nod); }
   /** a tap is his voice */
@@ -174,7 +183,7 @@ export class WoodVoicePiece implements StagePiece {
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const W = this.wood, p = host.player, v = host.view; ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round'; this.pen = { x: 0, y: 0, s: 1 }; if (layer === 'world') { this.at = host.t; this.nextTurn(host.t); this.bubbles = [[p.x - v.x - 22, p.x - v.x + 22, p.y - v.y - 98, p.y - v.y - 46]] /* (his face stays free) */; this.later = []; } this.box = layer === 'screen' ? { x0: 0, y0: 0, x1: v.w, y1: v.h } : { x0: v.x, y0: v.y, x1: v.x + v.w, y1: v.y + v.h };
     if (layer === 'world') {
-      const paint = skinOn(); /* (in paint nothing flat stands in for a piece that has no picture yet: the lead, 12-25) */ if (paint) { const y = this.row.door.floor; loadSlate(); loadElder(); if (this.row.wakes) drawSlateTrunk(ctx, this.row.wakes.x - 66, this.row.wakes.floor, v.y); for (const b of this.row.burrows ?? []) drawSlate(ctx, 'burrow', b.x0, b.floor); if (this.row.rest) drawSlate(ctx, 'quiet', this.row.rest.x0, y); for (const h of this.row.hollows ?? []) drawSlate(ctx, 'dip', h - 78, y); drawSlate(ctx, 'door', this.row.door.x - 28, y); drawElderRoom(ctx, this.row.door.x, y); ctx.globalAlpha = 0.8 + 0.2 * Math.sin(host.t * 1.1); drawSlate(ctx, 'door-glow', this.row.door.x - 28, y); ctx.globalAlpha = 1; } else { if (this.row.wakes) this.bed(ctx, this.row.wakes.x, this.row.wakes.floor); for (const b of this.row.burrows ?? []) this.burrow(ctx, b); const R = this.row.rest; if (R) this.tree(ctx, R.x0, R.x1, this.row.door.floor);
+      const paint = skinOn(); /* (in paint nothing flat stands in for a piece that has no picture yet: the lead, 12-25) */ if (paint) { const y = this.row.door.floor; loadSlate(); loadElder(); if (this.row.wakes) drawSlateTrunk(ctx, this.row.wakes.x - 66, this.row.wakes.floor, v.y); for (const b of this.row.burrows ?? []) drawSlate(ctx, b.look ?? 'burrow', b.x0, b.floor); if (this.row.rest) drawSlate(ctx, 'quiet', this.row.rest.x0, y); for (const h of this.row.hollows ?? []) drawSlate(ctx, 'dip', h - 78, y); drawSlate(ctx, 'door', this.row.door.x - 28, y); drawElderRoom(ctx, this.row.door.x, y); ctx.globalAlpha = 0.8 + 0.2 * Math.sin(host.t * 1.1); drawSlate(ctx, 'door-glow', this.row.door.x - 28, y); ctx.globalAlpha = 1; } else { if (this.row.wakes) this.bed(ctx, this.row.wakes.x, this.row.wakes.floor); for (const b of this.row.burrows ?? []) this.burrow(ctx, b); const R = this.row.rest; if (R) this.tree(ctx, R.x0, R.x1, this.row.door.floor);
       for (const h of this.row.hollows ?? []) { const y = this.row.door.floor; ctx.fillStyle = '#4c4c55'; ctx.beginPath(); ctx.ellipse(h - 14, y + 4, 62, 13, 0, 0, Math.PI); ctx.fill(); ctx.strokeStyle = '#6f9a5e'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(h - 78, y); ctx.quadraticCurveTo(h - 70, y - 13, h - 62, y); ctx.moveTo(h + 34, y); ctx.quadraticCurveTo(h + 42, y - 13, h + 50, y); ctx.stroke(); }
       for (const q of this.row.pillows ?? []) this.pillow(ctx, q); this.row.kids.forEach((k) => { if (k.asleep) this.pillow(ctx, k.x); });
       for (const l of this.row.leaves) { ctx.fillStyle = C.leaf; ctx.beginPath(); ctx.ellipse(l.x, l.floor + 2, 46, 11, 0, 0, 7); ctx.fill(); }
@@ -375,7 +384,7 @@ export class WoodVoicePiece implements StagePiece {
    *  asleep, no moon and no lamp */
   private moth(ctx: CanvasRenderingContext2D, m: Moth, t: number) {
     const air = m.at === 'flies' || m.at === 'back' || m.at === 'carries', home = m.at === 'home', awake = !home, lie = home && m.over ? this.lies.get(m) ?? 0 : 0, R = 28, breath = home ? 0.03 * Math.sin(t * 1.6) : 0, lift = m.at === 'feelers' ? Math.min(1, m.t / 0.15) : awake ? 1 : 0, seek = m.at === 'looks' ? Math.sign(Math.sin(m.t * 5)) * 4 : 0;
-    const high = this.perch.get(m) ?? 0; ctx.save(); ctx.translate(m.x, m.y - (air ? 34 : 0) - high); ctx.lineJoin = ctx.lineCap = 'round'; ctx.strokeStyle = C.ink; ctx.lineWidth = 3;
+    const high = this.perch.get(m) ?? 0; ctx.save(); ctx.translate(m.x, m.y - (air ? 34 : 0) - high + (this.wood.ride?.m === m && !air ? WOOD.back.dip * Math.sin(Math.PI * Math.min(1, this.wood.ride.t / WOOD.back.gives)) : 0)); /* (she gives under him) */ ctx.lineJoin = ctx.lineCap = 'round'; ctx.strokeStyle = C.ink; ctx.lineWidth = 3;
     // (turned over in its sleep it has rolled on to its side, and he walks by before it)
     if (lie > 0) { ctx.translate(m.lay * 10 * lie, -R - 13 * lie); ctx.rotate(m.lay * 1.15 * lie); ctx.translate(0, R); }
     const cy = -R - (m.at === 'looks' ? 5 : 1), up = air ? Math.sin(t * 17) : 0;

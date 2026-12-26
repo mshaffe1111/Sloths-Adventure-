@@ -247,6 +247,8 @@ export interface GeneratedStage {
   greatBird?: import('./greatBird.ts').GreatBirdRow;
   /** its door says nothing as he goes in (engine.ts SHRINE_LINE): where the door is somebody who opens her eyes (the great bird; the lead, 12-23) */
   quietDoor?: true;
+  /** its open door does not call "Touch the door!" either (sanctuaryDoor.ts): 8-6, where nobody says a word at the end (the lead, 12-25) */
+  noDoorCall?: true;
   inDark?: import('./roofLeaf.ts').InDark[];
   /** HIS CLIMB PAINTS THE PICTURE (stroke.ts; pieces/strokePiece.ts runs and draws it; direct/lay.ts DirectLayout.stroke, ENG-W6STROKE) */
   stroke?: import('./stroke.ts').StrokeRow;
@@ -311,6 +313,8 @@ export interface GeneratedStage {
   cracks?: import('./crackTile.ts').CrackLaid[];
   /** the laid great doors (greatDoor.ts; direct/lay.ts Beat.greatDoor, run by pieces/greatDoorPiece.ts) */
   greatDoors?: import('./greatDoor.ts').GreatDoorLaid[];
+  /** sleepwalkers (sleepwalk.ts; ENG-W6HERD) */
+  sleepwalk?: import('./sleepwalk.ts').SleepRow;
   /** two bodies waiting for their heads (twoBodies.ts; direct/lay.ts Beat.twoBodies, run by pieces/twoBodiesPiece.ts), and a toy's stand-in heads */
   twoBodies?: import('./twoBodies.ts').TwoBodiesLaid;
   standInHeads?: import('./pieces/standInHeadsPiece.ts').StandInHead[];
@@ -326,8 +330,14 @@ export interface GeneratedStage {
   beams?: import('./pieces/beamPiece.ts').BeamLaid[];
   /** (ENG-W6MUD) oldHouse.ts */
   houses?: import('./oldHouse.ts').HouseRow[];
+  /** a flight over the treetops (swoop.ts; direct/lay.ts Beat.swoop; pieces/swoopPiece.ts) (ENG-SWIM) */
+  swoop?: import('./swoop.ts').SwoopRow;
   /** the tree of night animals (nightTree.ts; direct/lay.ts Beat.nightTree; pieces/nightTreePiece.ts) (ENG-W6LIGHTS) */
   nightTree?: import('./pieces/nightTreePiece.ts').NightTreeLaid;
+  /** the hill's shadow and the great leaves (sunLeaves.ts; direct/lay.ts Beat.sun; pieces/sunPiece.ts) (ENG-W5T) */
+  sun?: import('./pieces/sunPiece.ts').SunLaid;
+  /** grandmother's footsteps (tiptoe.ts; direct/lay.ts Beat.tiptoe; pieces/tiptoePiece.ts) (ENG-W6LIGHTS) */
+  tiptoe?: import('./tiptoe.ts').TipRow;
   loneChairs?: import('./pieces/chairWallPiece.ts').ChairLaid[];
   fallenChairs?: import('./pieces/chairWallPiece.ts').FallenChairLaid[];
   /** the stone sentries (sentryMan.ts; direct/lay.ts Beat.sentries, run by pieces/sentryPiece.ts; ENG-W7SENTRY) */
@@ -356,6 +366,8 @@ export interface GeneratedStage {
   pictures?: import('./pieces/picturePiece.ts').PictureLaid[];
   /** the great face after the last of them (brow.ts): it ends the level by itself */
   golemBrow?: import('./brow.ts').BrowLaid;
+  /** (ENG-W5T) how far the country behind travels with him (scenery.ts Travel); unset: as everywhere */
+  travel?: import('./scenery.ts').Travel;
   /** a gray toy: drawn flat, with no paint (pieces/grayPiece.ts) */
   gray?: true | 'night';
   /** what stands over him as he steps into its door, instead of its world's line (engine.ts SHRINE_LINE): at most eight words, in cream */

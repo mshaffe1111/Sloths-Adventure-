@@ -36,10 +36,10 @@ test('in the water: a find in plain sight is taken at a touch, both settings; th
 });
 test('one without a picture of its own is refused in words; every one that has a row has a find and a picture', () => {
   const cfg = threadFixtureLevel(GLOW_TOY);
-  assert.throws(() => layDirect(cfg, withFind('w8_pocket', 170, true)('normal'), 'normal'), /'w8_pocket' lies in plain sight and has no picture/);
+  assert.throws(() => layDirect(cfg, withFind('w9_pocket', 170, true)('normal'), 'normal'), /'w9_pocket' lies in plain sight and has no picture/);
   for (const [id, r] of Object.entries(PLAIN_FINDS)) assert.ok(FIND_BY_ID[id] && PLAIN_FRAMES[r.frame], id);
-  // (one that is painted: its cut-out is there, and it is the thing on the find's own card)
-  for (const [id, r] of Object.entries(PLAIN_FINDS)) { const f = PLAIN_FRAMES[r.frame]; if ('painted' in f) { assert.ok(fs.existsSync(`src/assets/pickups/${f.painted.name}.webp`), id); assert.equal((FIND_BY_ID[id] as { icon?: string }).icon, f.painted.name); } }
+  // (one that is painted: its cut-out is there, and it is the thing on the find's own card. A thing of Dot's has none on its card, she sits there herself beside the words: 6-6's feather, 7-6's ribbon, 8-6's map)
+  for (const [id, r] of Object.entries(PLAIN_FINDS)) { const f = PLAIN_FRAMES[r.frame]; if ('painted' in f) { assert.ok(fs.existsSync(`src/assets/pickups/${f.painted.name}.webp`), id); if (FIND_BY_ID[id].kind !== 'pocket') assert.equal((FIND_BY_ID[id] as { icon?: string }).icon, f.painted.name); } }
 });
 test('on dry ground he takes it walking over it, no crouch, both settings', () => {
   for (const s of ['normal', 'easy'] as const) {

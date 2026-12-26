@@ -61,8 +61,8 @@ const now = (): number => (typeof performance !== 'undefined' ? performance.now(
 type Part = keyof PaintedSet;
 const PARTS: Part[] = ['far', 'mid', 'near', 'sky', 'midup'];
 
-/** (ENG-LIGHT) sets with a far country and a sky of their own, and the trees and near strip of these: a climb's (w5LightRow.ts RISE), and 5-6's tea hour */
-export const TREES_OF: Partial<Record<string, string>> = { w5high1: 'w5twi1', w5high2: 'w5night', w5tea: 'w5dusk2' };
+/** (ENG-LIGHT) sets with a far country and a sky of their own, and the trees and near strip of these: a climb's (w5LightRow.ts RISE), 5-6's tea hour, and 8-1's night with no star yet */
+export const TREES_OF: Partial<Record<string, string>> = { w5high1: 'w5twi1', w5high2: 'w5night', w5tea: 'w5dusk2', w8first: 'w8night' };
 
 /** one place, later (hourRow.ts): the trees and near bank of `trees`, under the far strip and sky of `sky` */
 export const lateStem = (trees: string, sky: string): string => `${trees}>${sky}`;

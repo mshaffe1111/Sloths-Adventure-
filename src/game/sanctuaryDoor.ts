@@ -90,8 +90,8 @@ export const onDoorFloor = (f: ReturnType<typeof doorFloor>, x: number, y: numbe
  * Draw the gate with its ground-centre BASE_Y below the call's origin. `locked` = shut (the stage's goal is not done yet). `world` picks
  * the world's gate.
  */
-export function drawSanctuaryDoor(ctx: CanvasRenderingContext2D, time: number, locked: boolean, _missing?: number, world = 1, touched = false, here = false, under = Infinity) {
-  if (!drawGateArt(ctx, world, BASE_Y, locked, time)) return;
+export function drawSanctuaryDoor(ctx: CanvasRenderingContext2D, time: number, locked: boolean, _missing?: number, world = 1, touched = false, here = false, under = Infinity, lit = 1) {
+  if (!drawGateArt(ctx, world, BASE_Y, locked, time, lit)) return;
   if (!doorCallShown({ isLocked: locked, touched, here })) {
     // (shut: its plate, how many are still missing, is drawn over Pokey with the other words in play: drawDoorPlate, engine.ts drawPopups;
     // touched: he is in the way through, and the call is done)

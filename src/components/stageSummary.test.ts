@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { floraChip, praiseFor, totalKills, tuckeredLine } from './stageSummary.ts';
+import fs from 'node:fs';
+import { floraChip, praiseFor, showsScore, totalKills, tuckeredLine } from './stageSummary.ts';
 import type { StageStats } from '../game/badges.ts';
 
 const base: StageStats = {
@@ -40,4 +41,9 @@ test('the flowers chip: a gather stage counts against the goal, as the HUD bar d
   assert.deepEqual(floraChip({ ...base, win: true, floraTotal: 122, floraCollected: 110, floraGoal: { cur: 107, target: 107 } }), { label: 'Petal goal', cur: 107, of: 107, full: true });
   assert.deepEqual(floraChip({ ...base, floraTotal: 10, floraCollected: 4 }), { label: 'Petals', cur: 4, of: 10, full: false });
   assert.equal(floraChip({ ...base, floraTotal: 0, floraCollected: 0 }), null);
+});
+
+test('a score is on the card where there is one, and nowhere is there a 0: not on the card of a cleared stage, not on the out-of-lives one', () => {
+  assert.deepEqual([0, 10, 300].map(showsScore), [false, true, true]);
+  for (const f of ['StageCleared', 'GameOverCard']) assert.match(fs.readFileSync(new URL(`./${f}.tsx`, import.meta.url), 'utf8'), /showsScore\(score\) \?/, f);
 });

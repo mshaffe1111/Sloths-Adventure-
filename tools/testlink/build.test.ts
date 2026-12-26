@@ -272,3 +272,24 @@ test('no picture is on both lists: what a toy shows (TOY_PAINTED) is never calle
   const painted = new Function(`${line.replace(': Record<string, RegExp>', '')} return TOY_PAINTED;`)() as Record<string, RegExp>; assert.ok(painted.w89.test('/x/src/assets/w8/cubs.webp'));
   for (const [t, why] of Object.entries(list.toys)) for (const [reason, names] of Object.entries(why)) { assert.ok(reason.length > 20, `${t}: say why`); for (const n of names) { assert.ok(fs.existsSync(new URL(`../../src/assets/${n}`, import.meta.url)), `${t}: no picture ${n}`); assert.ok(!painted[t]?.test(`/src/assets/${n}`) && !keeps.test(`/src/assets/${n}`), `${t}: ${n} is on both lists`); } }
 });
+test("a toy's build names the pictures its own files ask for: Dot of 8-8, by way of the piece its page names as a type; not the whole game's (12-24: she was a clear pixel on the built page, and nothing said so)", async () => {
+  const { toyAsks } = await import('./vite.testlink.config.ts');
+  const root = path.join(HERE, '..', '..'), asks = toyAsks(path.join(root, 'src/toy/NightTreeToyApp.tsx'));
+  assert.equal(asks.get(path.join(root, 'src/assets/characters/dot-atlas.webp')), 'dotSprite.ts');
+  assert.ok(asks.size < 30, `${asks.size}: the whole game's pictures would say nothing`);
+});
+
+test('the levels\' lists come with this build too, by the live build\'s own plugin, and name only files that are there: a sound in a pack or a picture inlined is never asked for (12-25: smoke had 6 times 404)', () => {
+  for (const f of ['vite.config.ts', 'tools/testlink/vite.testlink.config.ts']) assert.match(fs.readFileSync(path.join(path.join(HERE, '../..'), f), 'utf8'), /stageFiles\(\)/, f);
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'tl-lists-'));
+  fs.mkdirSync(path.join(d, 'assets'));
+  for (const f of ['a-1.webp', 'song-1.webm']) fs.writeFileSync(path.join(d, 'assets', f), f);
+  fs.writeFileSync(path.join(d, 'index.html'), '<html><head></head></html>');
+  fs.writeFileSync(path.join(d, 'stage-files.json'), JSON.stringify({ files: ['a-1.webp', '', 'song-1.webm', 'gone-1.webp'], kb: [1, 0, 1, 1], levels: { '1-1': [[0, 1, 2, 3], [0], []] } }));
+  const r = spawnSync('python3', ['-c', `import sys; from pathlib import Path; sys.path.insert(0, ${JSON.stringify(path.join(path.join(HERE, '../..'), 'tools/testlink'))}); import build; d = Path(${JSON.stringify(d)}); build.pack_audio(d); print(build.own_files_only(d))`], { encoding: 'utf8' });
+  assert.equal(r.stdout.trim(), '1', r.stderr);
+  const L = JSON.parse(fs.readFileSync(path.join(d, 'stage-files.json'), 'utf8'));
+  assert.deepEqual(L.files, ['a-1.webp', '', '', ''], 'the places stay: the levels point at them by number');
+  assert.deepEqual(L.levels['1-1'][0], [0, 1, 2, 3]);
+  fs.rmSync(d, { recursive: true, force: true });
+});

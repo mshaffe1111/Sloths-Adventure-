@@ -10,10 +10,12 @@
 import { mudDug } from './softMud.ts'; // (ENG-W6MUD)
 import { dugView, dugWalls } from './dugView.ts';
 import { faceView } from './faceView.ts';
+import { swoopView } from './swoopView.ts'; // (ENG-SWIM)
 import { tideCheck } from './tideCheck.ts';
 import { waysCheck } from './waysCheck.ts'; // (ENG-W6MUD)
 import { asLaid, isDeck, swimView } from './openWater.ts'; // (ENG-SWIM)
 import { clawLinks, lianaRoots } from './clawReach.ts'; // (ENG-W6CLAW)
+import { sunThrows } from './sunLeaves.ts'; // (ENG-W5T)
 import { neighbourView } from './neighbours.ts'; // (ENG-W6HERD)
 import { airOf, heldFaults, noWayBack, type Held } from './wayBack.ts'; // (ENG-W6HERD)
 import { driftView } from './basketRow.ts'; // (ENG-W6BASKET)
@@ -91,6 +93,7 @@ import { SLOT, STEP_WALK, THIN_STEP, walkUnder } from './walkBand.ts';
 import { asIfThere } from './comesAndGoes.ts'; // (ENG-W5H)
 import { hallView } from './hallView.ts';
 import { climbView, throwReach } from './climbView.ts'; // (ENG-W6LEAF)
+import { WOOD } from './woodVoice.ts';
 import { sleeperView, sleeperWalls } from './sleeperView.ts'; // (ENG-W6HERD)
 import { wallOpeners, type Opener } from './wallOpeners.ts'; // (ENG-W6HERD)
 
@@ -830,6 +833,7 @@ export function validateStage(stage: GeneratedStage, opts: CheckOptions = {}): C
   stage = sleeperView(stage); // (ENG-W6HERD: the rooms of the stones that sleep, played through as they are laid: sleeperView.ts)
   if (stage.rollers?.length) { const whole = sleeperWalls(stage); if (whole.length) opts = { ...opts, whole: [...(opts.whole ?? []), ...whole] }; }
   stage = swimView(neighbourView(driftView(stage))); // (ENG-SWIM: clear water is a floor to him, openWater.ts; ENG-W6HERD: and the backs that carry him, neighbours.ts; ENG-W6BASKET: and the raft that drifts)
+  stage = swoopView(stage); // (ENG-SWIM: a flight, flown: swoopView.ts)
   stage = chairView(stage as never) as never; // (ENG-W6LIGHTS: the chairs of a wall, out, chairWall.ts)
   stage = mudDug(stage); // (ENG-W6MUD: soft mud is a way through, softMud.ts)
   stage = hallView(stage); // (the golem's halls: his hands wherever they can lie, and the doors that open only to all four, hallView.ts)
@@ -1524,6 +1528,10 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
       }
     }
 
+    // (the throw off a leaf that folds, 8-1: sunLeaves.ts; ENG-W5T)
+    if (stage.sun) { const { row, ids } = stage.sun; for (const q of sunThrows(row)) { const to = plats.find((p) => Math.abs(p.y - q.y) < 2 && p.x <= q.x && p.x + p.width >= q.x); if (to) link(`p${ids[q.from]}`, pid(to)); } }
+    // (the moth who carries him home, 8-9: woodVoice.ts `lift`. She comes to his call, sits down beside him and flies him to where she sleeps: from every floor she hears him on and has room on; ENG-W6BASKET)
+    for (const m of stage.woodVoice?.moths ?? []) if (m.lift) { const to = plats.find((p) => Math.abs(p.y - m.floor) < 2 && p.x <= m.x && p.x + p.width >= m.x); if (to) for (const p of plats) if (p !== to && p.y > m.floor && p.width >= 2 * WOOD.moth.beside && Math.hypot(Math.max(p.x + WOOD.moth.beside, Math.min(p.x + p.width - WOOD.moth.beside, m.x)) - m.x, p.y - m.floor) < WOOD.hears.him - 40) link(pid(p), pid(to)); }
     // (ENG-W6CLAW: the marked roots' undersides, clawReach.ts: rolled to, caught, let go of)
     if (stage.clawRoots?.length) for (const [a, b] of clawLinks(stage.clawRoots, ground, allowGlide, allowDouble)) link(a, b);
 

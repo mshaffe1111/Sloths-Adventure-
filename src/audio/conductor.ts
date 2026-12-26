@@ -32,7 +32,7 @@ import { DrumSchedule, type DrumBeat, type DrumKind } from './drum.ts';
 import { taiko, woodblock } from './instruments.ts';
 import { CueClock, HUM_LEVEL, SOFT_TONE, humVoice, type HumBuses } from './humVoice.ts';
 import { HumPointVoice } from './humPointVoice.ts';
-import { lineFree } from './line.ts';
+import { lineFree, musicTurn } from './line.ts';
 import { STINGS } from './stingers.ts';
 import { busLevels, DEFAULT_MUSIC, DEFAULT_SFX } from './volumeCurve.ts';
 
@@ -197,7 +197,7 @@ export class Conductor {
           // (through the quiet places' own gain, quietBus.ts: the music can sink away and nothing else with it)
           this.quietBus = new QuietBus(core, this.wantQuiet);
           this.loops = new LoopPlayer(ctx, this.quietBus.input, m.manifest, m.musicUrl);
-          this.loops.line = lineFree;
+          this.loops.line = musicTurn;
           if (this.wantTheme) this.startTheme(this.wantTheme, this.wantOpts, true);
         })
         .catch(() => {});
@@ -384,9 +384,9 @@ export class Conductor {
 
   // ---- a quiet place (quietBus.ts, game/quietPlace.ts; ENG-W5E)
   private quietBus: QuietBus | null = null;
-  private wantQuiet = false;
+  private wantQuiet: boolean | number = false;
   /** the music sinks away (over about two seconds), or comes back. Asked every step: only a change does anything */
-  quiet(on: boolean) {
+  quiet(on: boolean | number) {
     this.wantQuiet = on;
     this.quietBus?.set(on);
   }
