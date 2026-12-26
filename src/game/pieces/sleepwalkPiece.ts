@@ -13,6 +13,8 @@ import { stayAwake } from '../heroClips.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 
+/** he ran into a gap and his thumb still pushes on: so long he lies there all the same (s) */
+const HELD = 0.8;
 const FUR = '#a8794f', DARK = '#7b5537', PALE = '#e3c9a3', INK = '#2b2b30', TINT = ['#7fa0d8', '#e08a72', '#7dbb68', '#e0b94c', '#a986d0', '#5cb8bd', '#dd7fae'], /** a lullaby everybody knows: three little ones over him are its first line, the four its second; and with all of them in bed it plays to its end */ SONG = [4, 4, 7, 4, 7, 12, 11], END = [4, 4, 7, 4, 4, 7, 4, 7, 12, 11, 9, 9, 7], /** they walk into him, and into one another: up a chord */ BUMP = [-8, -5, 0, 4], BEAT = [0, 0.3, 0.6, 1.3, 1.6, 1.9, 2.6, 2.9, 3.2, 3.8, 4.4, 4.7, 5];
 type G = CanvasRenderingContext2D;
 /** nobody stirs for so long, and he is shown where (s) */
@@ -70,6 +72,8 @@ export class SleepwalkPiece implements StagePiece {
     if (r.hangs) {
       const g = r.row.gaps[r.hangs.gap], mid = (g.x0 + g.x1) / 2, under = () => this.row.boxes.concat(r.row.gaps.map((q) => ({ ...q, bottom: q.y }))).some((q) => q.y - g.y > 40 && q.y - g.y < 320 && mid > q.x0 && mid < q.x1), dir = host.steer ?? 0;
       if (!dir || dir !== this.came) this.came = 0;
+      // (on the way out over the ground, and nobody anywhere near whom he could carry: a thumb that only stays where it is takes him on after a moment)
+      else if (dir > 0 && this.run === this.land_ && r.hangs.t > HELD && !r.walkers.some((w) => w.how !== 'lost' && Math.abs(w.x - mid) < 400)) this.came = 0;
       // (a flick up springs him out of his own stretched arms, a whole floor: into the gap over him, or over the other one where it leans)
       if (!p.grounded && p.vy < -60 && r.hangs.t > 0.1) { this.asleep?.tip(dir); const door = !dir && !!r.row.doors?.includes(g.y) && r.turns(g.y).length > 0; r.leave(); this.done.up = true; if (door) { if (r.slipped) { r.slipped = false; host.slowMo(SLIP); sound.playSleepNote(16); } sound.playSleepNote(12, true); host.toss?.(PHYS.jumpV * LET, (mid - p.x) / 0.6); return false; } /* (a door: he lets go, and drops back into the same gap) */ sound.playSleepNote(12, true); if (!dir || this.row.tree) this.fling(host, r.row.gaps.indexOf(g), dir, PHYS.jumpV * SPRING, true); return false; }
       // (a push to one side, begun since he hangs there: a hop to the other gap on this floor)
