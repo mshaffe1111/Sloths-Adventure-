@@ -22,12 +22,13 @@ test('a little one shivers first, then he is out for a moment; he grabs a coat a
   const bare = run(ONE); assert.deepEqual(bare.go(500, 1), ['shivers', 'pops', 'bump']);
   const over = run(ONE); assert.deepEqual(over.go(500, 2, -HUNTER.small.tall - 5), ['shivers', 'pops']);
 });
-test('a big one never takes and never hurts: he has it when Pokey stays beside him: standing, or a little later pushing on or hopping there; never in passing, never from too far', () => {
+test('a big one never takes and never hurts: he has it when Pokey stays beside him: standing, pushing on there, or with a hop as he lands; never in passing, never from too far', () => {
   const q = run(BIG); q.go(500, 20); assert.equal(q.log.length, 0); assert.ok(q.r.hunters[0].sad > 1, 'no mud: he is sad'); q.go(0, 0.1); assert.equal(q.r.hunters[0].sad, 0);
   q.go(500 - COAT.give.big - 5, 5, 0, true); assert.equal(q.r.hold, 0, 'too far'); for (let x = 200; x < 800; x += 285 * DT) q.go(x, DT); assert.ok(q.r.on, 'going by gives nothing'); assert.deepEqual(q.log.map((e) => e.what), ['mud']);
   q.go(560, COAT.give.wait - 0.1, 0, true); assert.ok(q.r.on && q.r.hold > COAT.give.shows); q.go(560, 0.15, 0, true); assert.equal(q.r.hunters[0].phase, 'puts'); assert.ok(!q.r.on && q.r.bare); q.go(560, 2); assert.equal(q.r.hunters[0].phase, 'sleeps');
   const p = run(BIG); p.go(0, 0.1); p.go(560, COAT.give.busy - 0.1); assert.ok(p.r.on); p.go(560, 0.2); assert.ok(!p.r.on, 'pushing at the wall beside him');
-  const h = run(BIG); h.go(0, 0.1); for (let t = 0, k = 0; t < 1.6; t += DT, k++) stepCoat(BIG, h.r, DT, { x: 560, y: k % 20 < 2 ? 0 : -150, grounded: k % 20 < 2 }, false, h.log); assert.ok(!h.r.on, 'hopping beside him');
+  const h = run(BIG); h.go(0, 0.1); h.go(560, 0.1); for (let k = 0; k < 15; k++) stepCoat(BIG, h.r, DT, { x: 560, y: -150, grounded: false }, false, h.log); assert.ok(h.r.on, 'not in the air'); h.go(560, DT); assert.ok(!h.r.on, 'the hop beside him: as he lands');
+  const over = run(BIG); over.go(0, 0.1); for (let k = 0; k < 20; k++) stepCoat(BIG, over.r, DT, { x: 440 + k * 9, y: -100, grounded: false }, false, over.log); over.go(620, DT); assert.ok(over.r.on, 'a leap that only comes down beside him gives nothing');
 });
 const FOL: CoatRow = { puddles: [{ x: 0, w: 120, y: 0 }], hunters: [{ x: 600, y: 0, who: 'big', follows: [400, 1200] }] };
 test('one who follows: after the coat at some distance, near once Pokey has stood; he lies where he gets it; by the end of his way he shuffles up to the wall; in the wrong place fresh mud wakes him, in the right one never', () => {

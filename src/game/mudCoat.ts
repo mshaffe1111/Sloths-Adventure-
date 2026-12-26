@@ -2,8 +2,8 @@
  * mudCoat — A COAT OF WET MUD, AND WHO WANTS IT (ENG-W9HEAT for 9-6, 12-25; direct/lay.ts Beat.coat lays it, pieces/coatPiece.ts plays it, coatArt.ts draws it).
  *
  *   A PUDDLE   he runs into it and has a coat: nothing warms him in it. He has it till somebody takes it.
- *   HE GIVES   beside anybody who is hot and has no coat he stands still for half a breath (COAT.give.wait), holds it out, and they take it. No other touch. Pushing on at a wall or against them, or
- *              hopping there, gives as well, a little later: that is what a child does (SCOUT-W7, the lead, 12-26). Only who goes by does not give.
+ *   HE GIVES   beside anybody who is hot and has no coat he stands still for half a breath (COAT.give.wait), holds it out, and they take it. No other touch. Pushing on, on the spot, gives as well, after a
+ *              second; and a hop beside them, as he lands: that is what a child does (SCOUT-W7, the lead, 12-26). Only who goes by does not give.
  *   BIG ONES ASK  they sit there without a coat, scratch an ear, look sideways, and never take and never hurt. He comes without mud: they look, see that there is none, and are sad.
  *   ONE FOLLOWS  a big one with `follows` gets up when Pokey comes by in a coat, and trots after him; he lies down where he gets it, and near the end of his way he shuffles up to the wall. So Pokey leads
  *              him to where a step is wanted. In the wrong place? Fresh mud goes by, and he gets up and follows again.
@@ -24,7 +24,7 @@ export const COAT = {
   /** after a bump he stays under this much longer (s): time to see what he wants, and to go */
   sorry: 2.6,
   /** he gives: this near beside a big one, a small one (px from their middles); still for so long (s); he holds it out from `shows` on */
-  give: { big: 128, small: 92, wait: 0.8, shows: 0.22, /** pushing or hopping on the spot, so long; the spot is so wide to each side (px) */ busy: 1.3, spot: 46 },
+  give: { big: 128, small: 92, wait: 0.8, shows: 0.22, /** pushing on the spot, so long; the spot is so wide to each side (px) */ busy: 1, spot: 46 },
   /** who follows: he sees a coat from this far; keeps this far off (a short stop gives him nothing), and comes this near once Pokey has stood so long (s); so fast (px/s); from this near to the end of his way he shuffles up to it */
   sees: 440, wakes: 120, heels: 146, close: 96, stood: 0.7, trots: 165, shuffles: 150,
   /** Pokey has walked off when he is this far (px); a big one whose small one Pokey was kind to looks over to him so long (s), and then at Pokey */
@@ -55,8 +55,8 @@ export interface CoatLaid extends CoatRow { ids: number[]; tired: number[] }
 export type HunterPhase = 'ash' | 'shivers' | 'up' | 'sinks' | 'puts' | 'looks' | 'brings' | 'comes' | 'shy' | 'follows' | 'sleeps';
 export interface HunterRun { phase: HunterPhase; t: number; /** his middle now */ x: number; bumps: number; /** he has just bumped him */ sorry: boolean; /** the tired one behind him sleeps */ given: boolean; /** (a big one) Pokey is beside him without a coat: so long now (s) */ sad: number; /** his small one has just had a coat: he is not sad now, till Pokey has walked off; `glad`: Pokey gave it himself, so long ago (s); -1: not so */ calm: boolean; glad: number; way: 1 | -1 }
 /** `on`: he has a coat; `bare`: he had one, and it is gone; `safe`: nothing hurts him so long */
-export interface CoatRun { on: boolean; bare: boolean; safe: number; hunters: HunterRun[]; paw: number; /** he holds it out: for so long now (s), to whom (which way: 1 or -1) */ hold: number; to: 1 | -1; /** where he has been staying */ at: number; /** how long he has stood, or pushed or hopped on one spot */ stays: number; spot: number }
-export const newCoatRun = (l: CoatRow): CoatRun => ({ on: false, bare: false, safe: 0, hold: 0, to: 1, at: -1e9, stays: 0, spot: -1e9, hunters: l.hunters.map((h) => ({ phase: h.who === 'big' ? 'shy' : 'ash', t: 0, x: h.x, bumps: 0, sorry: false, given: false, sad: 0, calm: false, glad: -1, way: 1 })), paw: -1 });
+export interface CoatRun { on: boolean; bare: boolean; safe: number; hunters: HunterRun[]; paw: number; /** he holds it out: for so long now (s), to whom (which way: 1 or -1) */ hold: number; to: 1 | -1; /** where he has been staying */ at: number; /** how long he has stood, or pushed or hopped on one spot */ stays: number; spot: number; /** in the air: where he hopped off; NaN: on the ground */ off: number }
+export const newCoatRun = (l: CoatRow): CoatRun => ({ on: false, bare: false, safe: 0, hold: 0, to: 1, at: -1e9, stays: 0, spot: -1e9, off: NaN, hunters: l.hunters.map((h) => ({ phase: h.who === 'big' ? 'shy' : 'ash', t: 0, x: h.x, bumps: 0, sorry: false, given: false, sad: 0, calm: false, glad: -1, way: 1 })), paw: -1 });
 export type CoatEvent = { what: 'mud' | 'shivers' | 'pops' | 'takes' | 'given' | 'wakes' | 'follows' | 'bump' | 'gives' | 'sleeps' | 'paw' | 'plop'; who: number };
 
 export const inPuddle = (q: PuddleRow, x: number, y: number): boolean => Math.abs(x - q.x) < q.w / 2 - 6 && Math.abs(y - q.y) < 8;
@@ -71,13 +71,16 @@ export function stepCoat(l: CoatRow, r: CoatRun, dt: number, him: { x: number; y
   }
   if (Math.abs(him.x - r.spot) > COAT.give.spot) { r.spot = him.x; r.stays = 0; }
   r.stays += dt;
-  // he stays beside somebody who has none: he holds it out, and they take it (standing sooner; pushing on or hopping there a little later; going by, never)
+  // (a hop on the spot, just landed)
+  const hopped = him.grounded && Math.abs(him.x - r.off) < COAT.give.spot;
+  r.off = him.grounded ? NaN : r.off === r.off ? r.off : him.x;
+  // he stays beside somebody who has none: he holds it out, and they take it (standing, pushing on there, or a hop on the spot; going by, never)
   const near = r.on ? whoAsks(l, r, him.x, him.y, !him.grounded) : null;
   if (!near) { r.hold = 0; r.at = -1e9; }
   else {
     if (Math.abs(him.x - r.at) > COAT.give.spot) { r.at = him.x; r.hold = 0; }
     r.hold += dt * (him.still && him.grounded ? COAT.give.busy / COAT.give.wait : 1); r.to = near.x >= him.x ? 1 : -1;
-    if (r.hold >= COAT.give.busy && him.grounded) {
+    if ((r.hold >= COAT.give.busy || hopped) && him.grounded) {
       const h = r.hunters[near.i];
       r.hold = 0; r.at = -1e9;
       r.on = false; r.bare = true; r.safe = COAT.safe;
