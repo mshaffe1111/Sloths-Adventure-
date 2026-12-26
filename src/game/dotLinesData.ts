@@ -669,6 +669,7 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["way.8.hurt0", "", "wayside", "story", "Ow. Oh, that was you. I'm so used to it being me.", "Ow, oh, that was you, I'm so used to it being me.", null, null, null],
   ["way.8.hurt1", "", "wayside", "story", "I'm not counting your scratches. I've got enough of my own.", "I'm not counting your scratches. I've got enough of my own.", null, null, null],
   ["way.8.hurt2", "", "wayside", "story", "One branch, then the next. You told me that. I'm telling you.", "One branch, then the next. You told me that. I'm telling you.", null, null, null],
+  ["way.8-1", "8-1", "wayside", "story", "I'm not running. This is walking, with a reason.", "I'm not running. This is walking, with a reason.", null, null, null],
   ["way.8-2", "8-2", "wayside", "story", "I had a joke saved for you in the mangrove. Three days of flying and it's gone. It had a bird in it.", "My saved joke's gone. It had a bird in it.", null, null, null],
   ["way.8-3", "8-3", "wayside", "story", "Flicker, go see if that branch is safe.", "Flicker, go see if that branch is safe.", null, null, null],
   ["way.8-3.b", "8-3", "wayside", "story", "You're faster.", "You're faster.", null, null, null],

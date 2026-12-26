@@ -35,3 +35,11 @@
 ## Held from before 8-1
 - The sound commit `1927843810f088d1db9f8babbdfdce8bf1410fb2`.
 - "A card stays where it was put until it could be read there once": `lines-stand-still/` (a cure that was tried, `tried-cure.patch`); then the line queue.
+
+## Added at 7:15 PM, Fri 12-25
+
+- `dotLines.test.ts` was red (ENG-W6MUD's word, from ENG-W5E's full list; red on mine too): Pokey's halfway line had no row in `dotLinesData.ts`. It has one now, word for word as the lead ruled it at 3:45 PM. Green.
+- **Red, and mine:** `wayside.test.ts`, "every world has lines": it lets a line stand only on stages 2 to 9 of a world, and 8-1's stands on a first stage. The game itself bars only 1-1 (`waysideApplies`), and the line was heard in play in both shapes. The test is not touched; the lead decides.
+- Red, not mine: `wayside.test.ts`, "plants and payoffs" (8-8's bow has a new home, the lead's); `climbTime.test.ts` ("old climbs: 6").
+- The gates on 9f693773b all pass: build, chunkcheck, artcheck, knowncheck, generality, drawcheck, clipcheck. The whole list of test files still runs on that hash.
+- Measured after the row went in: tsc clean; the 98 test files that read the line table, 1,151 of 1,153 tests pass, the two reds in `wayside.test.ts` above.
