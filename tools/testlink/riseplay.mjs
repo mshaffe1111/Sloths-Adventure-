@@ -1,7 +1,7 @@
 /**
  * EVERY HOLE LETS THE HEAT IN PLAYED ON THE BUILT PAGE WITH ONE FINGER (9-2; ENG-W5G; direct/riseHarness.ts), upright and sideways side by side, to the way out. Real touches, real time; a flick's thumb lifts
  * after 0.1 to 0.25 s. It reads where he is and where the holes are, so it proves a thumb can do it, not that a child will: `never` reads nothing but its clock (to and fro, a flick now and then).
- *   python3 tools/testlink/build.py --toy w92 && node tools/testlink/riseplay.mjs [out dir] [--upright | --sideways] [--two] (pictures at 2 px a point) [--easy] [--eager] (flicks into every stop) [--way one | two | ask | quick | down | friend] [--hand sure | late | child | never]
+ *   python3 tools/testlink/build.py --toy w92 && node tools/testlink/riseplay.mjs [out dir] [--upright | --sideways] [--two] (pictures at 2 px a point) [--easy] [--eager] (flicks into every stop) [--way one | two | ask | quick | down | friend | copy | rest | chick] (none: the whole level) [--hand sure | late | child | never]
  */
 import fs from 'node:fs';
 import http from 'node:http';
@@ -29,7 +29,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
   const S = () => page.evaluate(() => {
     const e = window.__toy?.engine?.(), h = e?.pieces?.find((q) => q.kind === 'rise'); if (!h) return null;
     const p = e.player, v = e.pieceHost.view;
-    return { age: Math.max(...h.run.age.filter((_, i) => h.run.holes[i] >= 0 && h.laid.row.heals), 0), ask: h.ask && { ...h.ask }, walls: h.laid.row.walls ?? [], cheers: h.cheers, easy: e.pieceHost.easy, t: e.gameTime, x: p.x - h.laid.row.x, y: p.y, g: p.grounded, vy: p.vy, hp: p.hp, ys: h.ys, at: h.at, holes: h.run.holes, since: h.run.since, thrown: h.thrown, cat: h.cat.phase, catX: h.cat.x - h.laid.row.x, end: h.end && { ...h.end }, sits: h.heat.sits > 0, watches: h.stops() && !(h.heat.sits > 0), first: h.first ? h.first.t : -1, petals: h.log.filter((k) => k.what === 'petal').length, travels: !!e.travelLook, pink: h.heat.heat, smoke: h.smokes.map((k) => k.kind), kind: h.log.filter((k) => k.what === 'kind').length, cells: h.laid.row.floors.map((f) => f.cells), ups: h.laid.row.floors.map((f) => f.up), log: h.log.map((q) => q.what), view: { x: v.x, y: v.y, w: v.w, h: v.h, zoom: v.zoom } };
+    return { rest: h.laid.row.rest ?? -1, chick: h.chick?.phase, chickRow: h.laid.row.chick, age: Math.max(...h.run.age.filter((_, i) => h.run.holes[i] >= 0 && h.laid.row.heals), 0), ask: h.ask && { ...h.ask }, walls: h.laid.row.walls ?? [], cheers: h.cheers, easy: e.pieceHost.easy, t: e.gameTime, x: p.x - h.laid.row.x, y: p.y, g: p.grounded, vy: p.vy, hp: p.hp, ys: h.ys, at: h.at, holes: h.run.holes, since: h.run.since, thrown: h.thrown, cat: h.cat.phase, catX: h.cat.x - h.laid.row.x, end: h.end && { ...h.end }, sits: h.heat.sits > 0, watches: h.stops() && !(h.heat.sits > 0), first: h.first ? h.first.t : -1, petals: h.log.filter((k) => k.what === 'petal').length, travels: !!e.travelLook, pink: h.heat.heat, smoke: h.smokes.map((k) => k.kind), kind: h.log.filter((k) => k.what === 'kind').length, cells: h.laid.row.floors.map((f) => f.cells), ups: h.laid.row.floors.map((f) => f.up), log: h.log.map((q) => q.what), view: { x: v.x, y: v.y, w: v.w, h: v.h, zoom: v.zoom } };
   });
   const cdp = await ctx.newCDPSession(page), tx = width * 0.4, ty = height * 0.8;
   let on = 0, n = 0;
@@ -42,12 +42,12 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
   const wait = (ms) => page.waitForTimeout(ms), mid = (c) => (c + 0.5) * 140;
   try {
     await page.goto(`http://127.0.0.1:${srv.address().port}/`);
-    if (way) { await page.getByRole('button', { name: 'Switch' }).click(); await page.getByRole('button', { name: { one: 'One chimney', two: 'Which two?', ask: 'Where? Ask up there', quick: 'Quick!', down: 'Down to go up', friend: 'Who can?' }[way] }).click(); await page.waitForTimeout(200); }
+    if (way) { await page.getByRole('button', { name: 'Switch' }).click(); await page.getByRole('button', { name: { one: 'One chimney', two: 'Which two?', ask: 'Where? Ask up there', quick: 'Quick!', down: 'Down to go up', friend: 'Who can?', copy: 'He copies me', rest: 'The rest', chick: 'Who first?' }[way] }).click(); await page.waitForTimeout(200); }
     if (argv.includes('--easy')) { await page.getByRole('button', { name: 'Switch' }).click(); await page.getByRole('button', { name: 'Normal', exact: true }).click(); await page.waitForTimeout(200); if (await page.getByText('Normal', { exact: true }).count()) await page.getByRole('button', { name: 'Switch' }).click(); }
     let q; for (const end = Date.now() + 60000; !(q = await S()) || !q.g || q.t < 0.4; await wait(20)) if (Date.now() > end) throw new Error('it never starts');
     const t0 = q.t, hp = q.hp; await shot('start');
     const top = q.ys.length - 1, W = q.cells[0].length * 140, n = q.cells[0].length, shots = new Set(), slow = hand === 'late' ? 700 : hand === 'child' ? 260 : 0, cap = argv.includes('--cap') ? Number(argv[argv.indexOf('--cap') + 1]) : 240;
-    const section = (f) => { let roof = f + 1, base = f; while (roof < top && q.ups[roof - 1] < 300) roof++; while (base > 0 && q.ups[base - 1] < 300) base--; return { base, roof }; };
+    const ends = (f) => q.ups[f - 1] >= 300 || /^p+$/.test(q.cells[f - 1]), section = (f) => { let roof = f + 1, base = f; while (roof < top && !ends(roof)) roof++; while (base > 0 && !ends(base)) base--; return { base, roof }; };
     let own = 0; const eager = new Map(), told = new Map();
     let looks = 0, outside = 0, worst = 0, dir = 1, still = 0, lastX = q.x, lastY = q.y, lastT = q.t, longest = 0, was = q.log.length, first = NaN, secs = [];
     for (const end = Date.now() + cap * 1000; ; await wait(16)) {
@@ -66,20 +66,28 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
       if (q.g && q.cheers < 0.9 && !got.has('cheer')) { await lift(); await wait(70); await once('cheer'); }
       if (q.travels) await once(`looks-${q.at}`);
       if (q.ask?.f >= 0 && q.ask.t > 1.25 && q.ask.t < 1.85) await once('ask-falls'); if (q.ask?.t > 2.2) { await once('ask-lies'); told.set(q.ask.roof, q.ask.c); } if (q.ask?.t > 7) await once('ask-late');
-      if (q.log.at(-1) === 'heals') await once('grown'); if (q.log.at(-1) === 'gives') await once('gives'); if (q.cat === 'lid') await once('lid'); if (q.cat === 'friend' && q.holes[2] === 2) await once('aside'); if (q.age > 2.6) await once('grows');
-      if (q.walls.length && q.at === 1 && q.x < 170) await once('over-the-wall'); if (q.walls.length && q.at === 0 && q.x > 170 && q.g) await once('down');
+      if (q.log.at(-1) === 'copy') await once(`copy-${q.log.filter((k) => k === 'copy').length}`); if (q.chick && q.at >= q.chickRow.f - 2 && q.at <= q.chickRow.f) await once(`chick-${q.chick}`); if (q.at < q.rest) 0; else if (q.at >= (q.chickRow?.f ?? 99) && q.log.includes('nest')) await once('nest-gone');
+      if (q.log.at(-1) === 'heals') await once('grown'); if (q.log.at(-1) === 'gives') await once('gives'); if (q.cat === 'lid') await once('lid'); if (q.cat === 'friend' && q.age > 0.5) await once('aside'); if (q.age > 2.6) await once('grows');
+      { const w = q.walls[0]; if (w && q.at === w.f && q.x < 170) await once('over-the-wall'); if (w && q.at === w.f - 1 && q.x > 170 && q.g) await once('down'); }
       if (q.first > 0.35 && q.first < 0.9) await once('his-puff'); if (q.first > 1.6 && q.first < 2.05) await once('answer-comes'); if (q.first > 2.15 && q.first < 50) await once('answer-lies');
       // (is all of him in the picture?)
       if (!q.travels) { looks++; if (q.y - 80 < q.view.y || q.y > q.view.y + q.view.h) { outside++; worst = Math.max(worst, q.view.y - q.y + 80, q.y - q.view.y - q.view.h); } }
       if (hand === 'never') {
         // (never still, reads nothing)
-        if (Math.random() < 0.5) dir = -dir; if (q.x < 20) dir = 1; if (q.x > W + 30) dir = -1;
+        if (Math.random() < 0.5) dir = -dir; if (q.x < (q.at === q.rest ? -290 : 20)) dir = 1; if (q.x > W + 30) dir = -1;
         if (Math.random() < 0.6) { await flick(dir); if (Math.random() < 0.6) { await wait(120); await flick(dir); } }
         await slide(dir); await wait(250 + Math.random() * 600); continue;
       }
+      // (the rest: out where the wall is open, and up over the sill)
+      if (q.at === q.rest) {
+        await once('rest'); if (q.x < -60) await once('balcony');
+        if (!q.g) { await slide(q.x < 40 ? 1 : 0); continue; }
+        if (q.x > -112) { await slide(-1); continue; }
+        await lift(); if (slow) await wait(slow); await flick(1); await wait(110); await flick(1); await slide(1); await wait(350); continue;
+      }
       if (q.x < 24 || q.at >= top) { await slide(1); continue; }
       // (more than two low floors under the roof: the line's own first floor is two under it; till then he only goes up)
-      const sec = section(q.at), roof = sec.roof, base = Math.max(sec.base, roof - 3), climbs = q.at < base, c = Math.floor(q.x / 140), f = q.at, hid = q.cells[roof - 1].includes('h'), fits = [...q.cells[roof - 1]].flatMap((k, i) => ((hid ? (told.has(roof) ? told.get(roof) === i : true) : k !== 'p') && q.cells[roof - 2][i] === 't' && q.cells[roof - 3][i] === 't' ? [i] : []));
+      const sec = section(q.at), roof = sec.roof, base = Math.max(sec.base, roof - 3), climbs = q.at < base, c = Math.floor(q.x / 140), f = q.at, hid = /[hq]/.test(q.cells[roof - 1]), little = q.chickRow && q.chickRow.f === roof - 1 && q.chick !== 'home', fits = [...q.cells[roof - 1]].flatMap((k, i) => ((little ? i === q.chickRow.c : k === 'm' ? i === (q.cells[0].length - 1) / 2 : hid ? (told.has(roof) ? told.get(roof) === i : true) : k !== 'p') && q.cells[roof - 2][i] === 't' && q.cells[roof - 3][i] === 't' ? [i] : []));
       const by = q.holes[base + 1] >= 0 ? q.holes[base + 1] : c, L = fits.sort((a, b) => Math.abs(a - by) - Math.abs(b - by))[0], h1 = q.holes[base + 1], h2 = q.holes[base + 2];
       // (--eager: he flicks into every stop there is, once: is it done, and how soon?)
       if (argv.includes('--eager') && (q.watches || q.travels) && !eager.has(`${q.travels ? 'look' : 'answer'} ${q.at}`)) {
@@ -117,6 +125,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
       if (q.since < 1.15) { if (c === L) await slide(side); else await lift(); continue; }
       // (the floor under him has shut, and the roof is open already, the ocelot's hole: his next one belongs right under it)
       const open = q.holes[roof];
+      if (little && h1 === L && h2 === L) { await slide(c === L ? side : 0); continue; }
       if (h1 < 0 && f === base + 1) { const to = open >= 0 ? open : h2 >= 0 ? h2 : L; if (!(await go(mid(to), 18))) continue; await lift(); await flick(); await wait(200); continue; }
       // (his line stands under plain rock: into it all the same; it bumps his head, and lets him down to where he can begin again)
       // (or the floor he is on has shut and the line stands over it: into the rush)

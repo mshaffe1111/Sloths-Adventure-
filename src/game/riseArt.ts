@@ -202,10 +202,10 @@ export function drawChick(ctx: G, q: { phase: string; t: number; x: number; y: n
   if (q.phase === 'flies') { ctx.fillStyle = '#e9e4d2'; ctx.strokeStyle = '#26262b'; ctx.lineWidth = 3; for (const d of [-1, 1]) { ctx.beginPath(); ctx.ellipse(q.x + d * 20, q.y - 4 + 6 * Math.sin(t * 30), 13, 6, d * (0.5 + 0.6 * Math.sin(t * 30)), 0, Math.PI * 2); ctx.fill(); ctx.stroke(); } }
   body(q.x, q.y, 17, near ? Math.sign(him.x - q.x) || 1 : Math.sign(nx - q.x) || 1, call); ctx.restore();
 }
-/** THE REST: the treetops out there, and on them what somebody has practiced: a sausage, a square, an egg, and one that is nearly round */
+/** THE REST: the treetops far off, over his head, never before him, and on them what somebody has practiced: a sausage, a square, an egg, and one that is nearly round */
 export function drawPractice(ctx: G, x: number, Y: number, t: number): void {
-  ctx.save(); ctx.globalAlpha *= 0.9; ctx.fillStyle = '#b4b4bd'; for (const [dx, dy, r] of [[-20, 0, 58], [60, -26, 70], [150, 6, 60], [240, -14, 66]]) { ctx.beginPath(); ctx.arc(x + dx, Y + dy, r, 0, Math.PI * 2); ctx.fill(); }
-  for (const [k, dx, dy, a] of [['sausage', -14, -62, 0.2], ['square', 62, -108, -0.25], ['egg', 146, -66, 0.1], ['ring', 236, -92, 0.12]] as const) { ctx.save(); ctx.translate(x + dx, Y + dy + 2 * Math.sin(t * 1.5 + dx)); ctx.rotate(a); ctx.scale(0.72, 0.72); smoke(ctx, k, 1); ctx.restore(); }
+  ctx.save(); ctx.globalAlpha *= 0.9; ctx.fillStyle = '#b4b4bd'; for (const [dx, dy, r] of [[0, 4, 34], [58, -10, 42], [124, 4, 36], [186, -6, 40]]) { ctx.beginPath(); ctx.arc(x + dx, Y + dy, r, 0, Math.PI * 2); ctx.fill(); }
+  for (const [k, dx, dy, a] of [['sausage', 0, -36, 0.2], ['square', 60, -64, -0.25], ['egg', 124, -40, 0.1], ['ring', 186, -52, 0.12]] as const) { ctx.save(); ctx.translate(x + dx, Y + dy + 2 * Math.sin(t * 1.5 + dx)); ctx.rotate(a); ctx.scale(0.44, 0.44); smoke(ctx, k, 1); ctx.restore(); }
   ctx.restore();
 }
 /** he has come out over a high roof: a burst of light about him */

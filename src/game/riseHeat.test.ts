@@ -257,24 +257,56 @@ test('I CAN\'T, WHO CAN? thrown at that roof he only bumps; a hole under the fri
     r.stand(mid(F.c), R.ys[1] - 2); R.run.since = 9; assert.ok(until(r, 3, () => r.p.grounded && Math.abs(r.p.y - R.ys[3]) < 2)); assert.ok(R.log.filter((q) => q.what === 'petal').length >= 3);
   }
 });
+test('HE COPIES ME, THE WRONG WAY ROUND: each hole of his is answered in the roof under a second later, at the mirrored column; with one line at a side the roof is open on the other and he bumps his head; in the middle they meet and he is through', () => {
+  for (const set of ['normal', 'easy'] as const) {
+    const { r, R, mid } = play('copy', set); r.stand(mid(0), R.ys[0]); wait(r, 0.3); r.frame({ press: true, jump: true }); assert.ok(until(r, 1, () => R.run.holes[1] === 0)); assert.ok(until(r, 0.9, () => R.run.holes[3] === 2), 'his very first hole is answered');
+    r.stand(mid(1), R.ys[1]); wait(r, 0.2); r.frame({ press: true, jump: true }); assert.ok(until(r, 1, () => R.run.holes[2] === 1)); assert.ok(until(r, 0.9, () => R.run.holes[3] === 1), 'and his second');
+    { const b = play('copy', set); b.r.stand(b.mid(1), b.R.ys[0]); b.R.run.since = 9; for (const f of [1, 2]) (b.R as unknown as { open(h: unknown, f: number, c: number): void }).open((b.r.e as unknown as { pieceHost: unknown }).pieceHost, f, 0); b.r.stand(b.mid(0), b.R.ys[1] - 2); assert.ok(until(b.r, 4, () => b.R.log.some((q) => q.what === 'bump' && q.f === 3))); assert.equal(b.R.run.holes[3], 2); assert.ok(b.r.p.y > b.R.ys[3]); }
+    r.stand(mid(1), R.ys[1] - 2); assert.ok(until(r, 5, () => r.p.y < R.ys[3] - 4)); assert.ok(until(r, 2, () => r.p.grounded) && Math.abs(r.p.y - R.ys[3]) < 2, 'he lands on it');
+  }
+  const { r, R, mid } = play('copy'); R.run.holes[3] = 2; R.run.above = 3; assert.deepEqual(linesOf(R.run), []); R.run.holes[2] = 2; assert.deepEqual(linesOf(R.run), [{ c: 2, top: 3, n: 2 }]); R.run.holes[2] = -1; R.run.since = 9; r.stand(mid(2), R.ys[2]); wait(r, 3); assert.ok(r.p.grounded && Math.abs(r.p.y - R.ys[2]) < 2, 'a hole of theirs alone has no heat');
+});
+test('WHO NEEDS IT FIRST? with the nest in the thin place nobody gets through, and he bumps; a line under the little one, and it flies up to its mother; then the nest is gone, day falls in, and the next line there is his', () => {
+  for (const set of ['normal', 'easy'] as const) {
+    const { r, R, mid } = play('chick', set), q = R.laid.row.chick!, nest = R.laid.row.floors[2].cells.indexOf('n');
+    breakAt(R.run, 1, nest); breakAt(R.run, 2, nest); R.run.since = 9; r.stand(mid(nest), R.ys[1] - 2); assert.ok(until(r, 3, () => R.log.some((k) => k.what === 'bump' && k.f === 3))); assert.equal(R.run.holes[3], -1); assert.equal(R.run.cold, nest, 'and that line is spent'); assert.equal(R.chick!.phase, 'sits');
+    r.stand(mid(1), R.ys[1]); breakAt(R.run, 2, q.c); wait(r, 2); assert.equal(R.chick!.phase, 'sits', 'one hole is not enough'); assert.ok(Math.abs(R.chick!.x - mid(q.c)) > 60, 'aside');
+    breakAt(R.run, 1, q.c); breakAt(R.run, 2, q.c); assert.ok(until(r, 6, () => R.chick!.phase === 'home')); assert.ok(until(r, 2, () => R.run.free));
+    breakAt(R.run, 1, nest); breakAt(R.run, 2, nest); R.run.since = 9; r.stand(mid(nest), R.ys[1] - 2); assert.ok(until(r, 3, () => r.p.grounded && Math.abs(r.p.y - R.ys[3]) < 2)); assert.ok(R.log.filter((k) => k.what === 'petal').length >= 3);
+  }
+});
+test('THE REST: solid rock over the landing; out by the left, up a step or in two hops, and in again over it; nobody gets past the tree, falls off, or walks through the wall anywhere else', () => {
+  const { r, R, X, mid } = play('rest'), f = R.laid.row.rest!, Y = R.ys;
+  r.stand(mid(1), Y[f]); wait(r, 0.3); for (let i = 0; i < 40; i++) r.frame({ press: i % 12 === 0, jump: true }); assert.equal(R.run.holes[f + 1], -1, 'solid');
+  r.stand(mid(0), Y[f]); let least = 0; for (let i = 0; i < 6 / DT; i++) { r.frame({ left: true, press: i % 9 === 0, jump: true }); least = Math.min(least, r.p.x - X); assert.ok(r.p.y < Y[f] + 30); } assert.ok(least < -250 && least > -345, `to the tree: ${Math.round(least)}`);
+  r.stand(X - 120, Y[f]); wait(r, 0.2); for (let i = 0; i < 70 && !(r.p.grounded && r.p.x > X + 20); i++) r.frame({ right: true, press: i === 0 || i === 9, jump: i < 24 }); assert.ok(until(r, 1, () => r.p.grounded)); assert.ok(Math.abs(r.p.y - Y[f + 1]) < 2 && r.p.x > X, `in again: ${Math.round(Y[f] - r.p.y)} up`);
+  for (const g of [1, f - 1, f + 2]) { r.stand(mid(0), Y[g]); for (let i = 0; i < 2 / DT; i++) { r.frame({ left: true }); assert.ok(r.p.x > X, `floor ${g}: the wall holds`); } }
+});
+test('THE WHOLE LEVEL: each stretch ends in its own roof, each new thing once and in its order; the door is at the top', () => {
+  const row = riseLayout('level').beats[0].rises![0], roofs: string[] = []; for (let f = 0; f < row.floors.length; f = sectionOf(row, f).roof) roofs.push(row.floors[sectionOf(row, f).roof - 1].cells);
+  assert.deepEqual(roofs, ['ttt', 'ppt', 'ttt', 'ppt', 'hpp', 'mmm', 'ppp', 'tpp', 'ppt', 'npp', 'ppf', 'qpp']); assert.equal(row.heals, row.rest! + 2);
+  assert.equal(riseLayout('level').exit.floor, riseYs(row).at(-1));
+});
 
 /** a hand that sees nothing: to and fro, a flick now and then, one hop or two, its thumb off the glass again at once */
 function blind(way: string, set: Set, seed: number, cap: number) {
   const { r, R, X } = play(way, set, false), W = R.laid.row.floors[0].cells.length * RISE.w, top = R.ys.length - 1, hp = r.p.hp;
   let a = seed * 7919, t = 0, dir = 1, till = 0, jumps: number[] = [], most = 0;
   const q = () => { a = (a + 0x6d2b79f5) | 0; let k = Math.imul(a ^ (a >>> 15), 1 | a); k = (k + Math.imul(k ^ (k >>> 7), 61 | k)) ^ k; return ((k ^ (k >>> 14)) >>> 0) / 4294967296; };
+  // (stairs and a sill are made for a thumb's own flick; elsewhere the smallest tap must do)
+  if (R.laid.row.rest !== undefined) r.useRealInput();
   r.stand(X + 60, R.ys[0]);
   for (; t < cap && !(r.p.grounded && Math.abs(r.p.y - R.ys[top]) < 4); t += DT) {
     if (t >= till) { const u = q(); dir = u < 0.38 ? 1 : u < 0.76 ? -1 : 0; till = t + 0.3 + q() * 0.7; if (q() < 0.62) { jumps = [t + q() * 0.2]; if (q() < 0.6) jumps.push(jumps[0] + 0.18 + q() * 0.25); } }
     const press = jumps.length > 0 && t >= jumps[0]; if (press) jumps.shift();
-    if (r.p.x < X + 24) dir = 1; if (r.p.x > X + W + 40) dir = -1;
+    if (r.p.x < X + (R.at === R.laid.row.rest ? -290 : 24)) dir = 1; if (r.p.x > X + W + 40) dir = -1;
     r.frame({ right: dir > 0, left: dir < 0, press, jump: press });
   }
   for (const e of R.log) if (e.what === 'fell') most = Math.max(most, e.c);
   return { t, up: r.p.grounded && Math.abs(r.p.y - R.ys[top]) < 4, most, hurt: hp - r.p.hp };
 }
 test('NOBODY IS STUCK: hands that see nothing all come out at the top, one chimney and the whole shaft, both settings; none falls more than two floors, none is hurt', () => {
-  for (const [way, set, n, cap] of [['one', 'normal', 20, 240], ['all', 'normal', 12, 300], ['all', 'easy', 6, 300], ['ask', 'normal', 12, 200], ['ask', 'easy', 6, 200], ['down', 'normal', 12, 200], ['down', 'easy', 6, 200], ['two', 'normal', 8, 200], ['quick', 'normal', 20, 200], ['quick', 'easy', 10, 200], ['friend', 'normal', 30, 200], ['friend', 'easy', 10, 200]] as const) for (let seed = 1; seed <= n; seed++) {
+  for (const [way, set, n, cap] of [['one', 'normal', 20, 240], ['all', 'normal', 12, 300], ['all', 'easy', 6, 300], ['ask', 'normal', 12, 200], ['ask', 'easy', 6, 200], ['down', 'normal', 12, 200], ['down', 'easy', 6, 200], ['two', 'normal', 8, 200], ['quick', 'normal', 20, 200], ['quick', 'easy', 10, 200], ['friend', 'normal', 30, 200], ['friend', 'easy', 10, 200], ['copy', 'normal', 12, 200], ['chick', 'normal', 12, 300], ['chick', 'easy', 6, 300], ['rest', 'normal', 12, 300], ['level', 'normal', 5, 900], ['level', 'easy', 3, 900]] as const) for (let seed = 1; seed <= n; seed++) {
     const b = blind(way, set, seed, cap);
     assert.ok(b.up && b.most <= 2 && b.hurt === 0, `${way}, ${set}, hand ${seed}: ${JSON.stringify(b)}`);
   }
