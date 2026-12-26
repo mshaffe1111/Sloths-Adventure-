@@ -20,6 +20,17 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.28',
+    date: '2026-12-26',
+    title: 'Up past bedtime',
+    items: [
+      'Five more new stages in World 8! 8-1, 8-2, 8-3, 8-4 and 8-6 are all new.',
+      '8-1: stay in the sun! 8-2: I fall asleep, and wake up somewhere else.',
+      '8-3: the monkeys play catch, and I\'m the ball! 8-4: seven lights want their bed.',
+      '8-6: I let go to fall, and hold on to fly. Shh, everybody is asleep!',
+    ],
+  },
+  {
     version: '0.10.27',
     date: '2026-12-26',
     title: 'Everybody to bed',
