@@ -18,7 +18,7 @@ export const DREAM_SHEET = new CarvedSheet<Part>(new URL('../../assets/w8/blooms
 export const HIM_SHEET = new CarvedSheet<keyof typeof HIM_AT>(new URL('../../assets/w8/giant.webp', import.meta.url).href, HIM_AT as unknown as Record<keyof typeof HIM_AT, readonly number[]>, 1);
 /** HE HIMSELF, ASLEEP, AS BIG AS A HILL, painted strand by strand at his full size, the places to stand folds of his own fur (ART-W6: reference/art/w8-mountain/mountain.py); the px in it are from his top left */
 export const MOUNTAIN = new CarvedSheet<keyof typeof MT_AT>(new URL('../../assets/w8/mountain.webp', import.meta.url).href, MT_AT as unknown as Record<keyof typeof MT_AT, readonly number[]>, 1);
-const FAR = new URL('../../assets/backdrops/w8night-far.webp', import.meta.url).href, MID = new URL('../../assets/backdrops/w8night-mid.webp', import.meta.url).href;
+const FAR = new URL('../../assets/backdrops/w8first-far.webp', import.meta.url).href, MID = new URL('../../assets/backdrops/w8night-mid.webp', import.meta.url).href;
 const pics = new Map<string, { im: HTMLImageElement; ok: boolean }>();
 const pic = (url: string): HTMLImageElement | null => {
   if (typeof Image === 'undefined') return null;
@@ -67,7 +67,18 @@ function bank(c: G, v: View, n: Part, x0: number, y: number, near: string) {
   ramp(c, `rgba(${near}, 0)`, `rgb(${near})`, v.x - 40, at, v.w + 80, p.h * 0.28); const foot = v.y + v.h + 40 - y - p.h; if (foot > 0) { c.fillStyle = `rgb(${near})`; c.fillRect(v.x - 40, y + p.h - 0.5, v.w + 80, foot + 0.5); }
 }
 /** behind everything. `ground`: where the forest's floor is, so that the wood sinks away as he climbs */
-export function sky(c: G, v: View, t: number, side: Side, ground: number) {
+/** THE STARS THAT COME OUT WHILE HE SLEEPS (the lead, 12-26: a sky of its own). 8-1 ends under this very sky with the first star; here he falls asleep under it, and each time he wakes the night has gone on and more of them are
+ *  there; 8-3 has them all, and the moon where the first one stood. Where they are in the painting (its own px) and how big, in the order they come: the painted night's own, at their own places */
+const FIRST = [862, 262] as const, STARS: ReadonlyArray<readonly [x: number, y: number, size: number, dot?: 1]> = (() => {
+  const big = [[582, 191, 44], [1305, 270, 44], [465, 508, 39], [1511, 254, 37], [312, 363, 47], [1236, 466, 28], [676, 51, 29], [2399, 324, 26], [16, 318, 36], [690, 662, 31], [1622, 323, 31], [183, 224, 34], [90, 424, 29], [232, 474, 19], [269, 236, 11]] as const;
+  const dots = [724, 5, 10, 1033, 26, 13, 792, 57, 11, 1242, 71, 13, 724, 74, 10, 814, 80, 13, 625, 95, 11, 524, 98, 9, 1137, 109, 16, 753, 113, 18, 477, 172, 15, 1264, 189, 26, 1392, 183, 11, 1607, 199, 9, 1205, 201, 10, 718, 209, 10, 450, 237, 15, 1375, 234, 9, 390, 237, 10, 211, 290, 14, 1406, 292, 13, 435, 317, 9, 1714, 349, 8, 1368, 376, 13, 463, 385, 10, 667, 385, 10, 686, 411, 13, 613, 456, 10, 1319, 499, 12, 141, 503, 13, 1155, 503, 10, 1132, 539, 10, 1075, 551, 11, 116, 558, 20, 589, 555, 9, 90, 580, 10, 523, 591, 25, 610, 598, 11, 459, 605, 9, 1016, 402, 12, 936, 486, 10, 1044, 232, 11, 868, 420, 9];
+  const small = Array.from({ length: dots.length / 3 }, (_, k) => [dots[3 * k], dots[3 * k + 1], dots[3 * k + 2], 1] as const), out: Array<readonly [number, number, number, 1?]> = [];
+  // (one big one to every three small, and never two in a row from the same corner)
+  for (let k = 0; k < small.length; k++) { if (k % 3 === 0 && big[k / 3]) out.push(big[k / 3]); out.push(small[(k * 17) % small.length]); }
+  return out;
+})();
+export const STAR_COUNT = STARS.length;
+export function sky(c: G, v: View, t: number, side: Side, ground: number, /** how many of them are out (the last one coming: a part of 1) */ out = STAR_COUNT) {
   if (side === 'dream') {
     ramp(c, '#5c4aa0', '#b08ed6', v.x - 40, v.y - 40, v.w + 80, v.h + 80);
     for (let k = 0; k < 8; k++) S.put(c, 'star', v.x + mod(k * 0.37 * v.w + 90 - v.x * 0.1 + t * 3, v.w + 120) - 60, v.y + mod(50 + k * 137 + k * k * 29 - v.y * 0.08, v.h * 0.62), false, 0.42 + 0.2 * (k % 3) + 0.05 * Math.sin(t * 0.9 + k * 1.7), 0.66 + 0.24 * Math.sin(t * 0.7 + k * 2.1));
@@ -76,7 +87,13 @@ export function sky(c: G, v: View, t: number, side: Side, ground: number) {
     return;
   }
   const f = pic(FAR), m = pic(MID); if (!f || !m) return;
-  const k = Math.max((v.h * 1.06) / f.height, 0.55), w = f.width * k; for (let x = v.x - 40 - mod(v.x * 0.08 + w * 0.2, w); x < v.x + v.w + 40; x += w) c.drawImage(f, x, v.y - 20, w + 1, f.height * k);
+  // (so slowly, and from there, that the open sky with its stars is behind him from the first step to the crown)
+  const k = Math.max((v.h * 1.06) / f.height, 0.55), w = f.width * k; for (let x = v.x - 40 - mod(v.x * 0.04 + w * 0.18, w); x < v.x + v.w + 40; x += w) {
+    c.drawImage(f, x, v.y - 20, w + 1, f.height * k); const was = c.globalAlpha, seen = (px: number) => x + px * k > v.x - 40 && x + px * k < v.x + v.w + 40;
+    if (seen(FIRST[0])) { const px = x + FIRST[0] * k, py = v.y - 20 + FIRST[1] * k; S.put(c, 'halo', px, py, false, 0.5 + 0.03 * Math.sin(t * 1.3), 0.9); S.put(c, 'star', px, py, false, 0.62 + 0.04 * Math.sin(t * 2.1)); }
+    for (let n = 0; n < Math.min(STARS.length, out); n++) { const [px, py, size, dot] = STARS[n]; if (seen(px)) S.put(c, dot ? 'dot' : 'ystar', x + px * k, v.y - 20 + py * k, false, (size * k) / (dot ? 11 : 44), Math.min(1, out - n) * (0.86 + 0.14 * Math.sin(t * (1.1 + 0.13 * (n % 7)) + n * 2.3))); }
+    c.globalAlpha = was;
+  }
   // (the wood in between sinks away as he climbs)
   const j = Math.min(0.62, (v.h * 0.85) / m.height), mw = m.width * j, mh = m.height * j, y = v.y + v.h - mh + 30 + Math.max(0, ground - v.y - v.h) * 0.16;
   if (y < v.y + v.h) for (let x = v.x - 40 - mod(v.x * 0.2, mw); x < v.x + v.w + 40; x += mw) c.drawImage(m, 0, 4, m.width, m.height - 4, x, y, mw + 1, mh);

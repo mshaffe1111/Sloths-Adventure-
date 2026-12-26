@@ -10,6 +10,7 @@
  */
 import type { Platform, Vine } from '../../src/game/types.ts';
 import { inLimb, type Limb } from '../../src/game/limbLine.ts';
+import { doorOf } from '../../src/game/dream.ts';
 
 export type Kind = 'skinny' | 'grounded' | 'platform';
 export interface Held { kind: Kind; what: string; x: number; y: number; by: string | null }
@@ -80,7 +81,8 @@ export function heldUp(st: HeldStage): { all: Held[]; unknown: string[] } {
   for (const s of st.stiltRoots ?? []) all.push({ kind: 'skinny', what: 'a stilt', x: Math.round(s.x), y: Math.round(s.top), by: s.bare ? null : 'its top, out of the picture or in a floor' });
   const stands = (what: string, x: number, y: number) => { const p = P.find((q) => x >= q.x - TOUCH && x <= q.x + q.width + TOUCH && Math.abs(q.y - y) <= FOOT); all.push({ kind: 'grounded', what, x: Math.round(x), y: Math.round(y), by: p ? 'the floor under it' : null }); };
   for (const c of st.checkpoints ?? []) if (!c.post) stands('a flag', c.x, c.y);
-  if (st.exitTotemX !== undefined && st.exitTotemY !== undefined) stands('the shrine', st.exitTotemX, st.exitTotemY);
+  const door = doorOf(st); // (a dream level's is away while he sleeps: judged where it stands)
+  if (door !== undefined && st.exitTotemY !== undefined) stands('the shrine', door, st.exitTotemY);
   for (const q of st.dare?.posts ?? []) stands('a golden post', q.x, q.y);
   for (const q of st.dare?.steams ?? []) stands('a steaming pot', q.x, q.floor);
   const w5 = ((st.proto as { w5?: Row } | null | undefined)?.w5 ?? {}) as Row;
