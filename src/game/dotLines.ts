@@ -211,7 +211,7 @@ export function engineGuideLine(text: string, stageId: string, o: { boss?: boole
   // (Dot's help when he is lost (lostWatch.ts, ENG-37B): the level's own words for the next place, struggle help in its own key, so Tips
   // says it as it says help after struggle (dotGuideHelp.ts helpAllows) and Quiet does not; at rung 2 she flies to `at`, a little way
   // toward the place (DotGuide.tsx: a struggle line with a point is flown to). Dot's words are never put in Pokey's mouth)
-  if (o.lost) return o.dot === false ? null : { key: o.lost.key, text, kind: 'struggle', who: 'Dot', source: 'struggle', waitMs: LOST_WAIT_MS, ...(o.ms ? { ms: o.ms } : {}), ...(o.lost.at ? { at: { ...o.lost.at } } : {}), ...(o.lost.now ? { soon: true } : {}) };
+  if (o.lost) return o.dot === false ? null : { key: o.lost.key, text, kind: 'struggle', who: 'Dot', source: 'struggle', help: true, failed: true, waitMs: LOST_WAIT_MS, ...(o.ms ? { ms: o.ms } : {}), ...(o.lost.at ? { at: { ...o.lost.at } } : {}), ...(o.lost.now ? { soon: true } : {}) };
   const sw = swapLine(text, stageId);
   if (sw && sw.text === null) return null;
   // (a puzzle's later step, the move itself, is never said as he walks up: only after struggle there, dotTips.ts)

@@ -17,7 +17,7 @@ import { buildGen2Stage } from './gen2/pipeline.ts';
 import { listedStage } from './gen2/listed.ts';
 import type { Difficulty } from './difficulty.ts';
 import type { LevelConfig } from './types.ts';
-import { rolledSample } from './rolledSample.ts';
+import { rolledOf, rolledSample } from './rolledSample.ts';
 
 const cfgOf = (id: string) => ({ ...generateAllLevels().find((l) => l.id === id)!, unlocked: true });
 /** a config that writes down the dials each time the build reads it (the build reads its config from start to end) */
@@ -161,7 +161,7 @@ test("R-165.258: 8-5 lays its tayra on Easy as on Normal, built as a phone build
   assert.deepEqual(kinds(e), kinds(n), '8-5 Easy keeps every kind Normal lays');
   assert.deepEqual(plan(e), plan(n), "and lays Normal's plan");
 });
-for (const id of ['8-5', rolledSample('8-1', '8-6'), rolledSample('8-9', '8-8'), '8-3']) {
+for (const id of ['8-5', rolledSample('8-1', '8-6', '8-2'), rolledSample('8-9', '8-8'), ...rolledOf(['8-3'])]) {
   test(`R-165.258: ${id} Easy lays Normal's plan and only Normal's kinds of animal, whatever the caller's dials (layouts 1-2)`, () => {
     const c = cfgOf(id);
     for (const v of [1, 2]) for (const dials of ['easy', 'normal'] as const) {

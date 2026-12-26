@@ -149,6 +149,8 @@ export interface PlayerState {
   pushing?: boolean;
   /** game time he reached the exit, while the cheer plays before the stage clears (heroClips.ts) */
   cheerAt?: number;
+  /** ... and he waves instead, without a sound (StagePiece.softly) */
+  cheerSoft?: true;
   /** World 5's soft ground on him (w5Play.ts, w5Kit.ts SOFT): his droop step (0 eyes open .. 3 heaviest) and a seat's hold (sinking in,
    *  held, popping off), for his sleepy frames (heroStandard.ts stdPick). Unset: nothing soft on him */
   sleepy?: { droop: 0 | 1 | 2 | 3; seat: 'sink' | 'held' | 'pop' | null };
@@ -687,6 +689,8 @@ export interface Rope {
 
 export interface Collectible {
   id: number;
+  /** (8-3) it hangs on the way of a throw from hands to hands (troop.ts TroopRow.petals): the reach check of who walks and jumps is not its judge, troopView.ts onAThrow is */
+  thrown?: true;
   /** a petal laid on a required hop's arc (petals.ts arcPetals, by the stage's brief): shown and picked like any petal, never counted
    *  by a share goal (goals.ts goalCounts), as a crumbling limb's petal is not: a bonus over the hop, never what the door asks for */
   arc?: true;
@@ -708,6 +712,8 @@ export interface Collectible {
   under?: number;
   /** he stands on the door's own floor, or took off from it (sanctuaryDoor.ts onDoorFloor): only then does the open door call */
   here?: boolean;
+  /** exit_totem: how far it has its light, 0 to 1 (StagePiece.doorLit); unset: all of it */
+  lit?: number;
   /** the sanctuary door, sealed, with the new HUD (beta): how many of the goal are still missing (the door shows it) */
   missing?: number;
   /** a relic drawn as one of Meeca's trail marks (the mixer's 1-5 marks goal): her M cut in a slab of bark, glowing; or a petal drawn

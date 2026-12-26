@@ -1,0 +1,9 @@
+b43 4-3 upright {"frames":2106,"W":21000,"H":2000,"tall":false,"canvas":[780,1688]}
+sun 8-81 upright {"frames":1005,"W":10542,"H":5600,"tall":false,"canvas":[780,1688]}
+upright b43 4-3 x1: middle 24.8 p95 44.2 worst 78.1 ms (2112 frames, every one drawn at 780x1688@q0) | over 33.4: 445 | over 50: 36 | over 85: 0 | to b43: 1.000x middle, 1.000x p95
+upright sun 8-81 x1: middle 19.4 p95 25.4 worst 58.5 ms (2112 frames, every one drawn at 780x1688@q0) | over 33.4: 5 | over 50: 1 | over 85: 0 | to b43: 0.782x middle, 0.575x p95
+b43 4-3 sideways {"frames":2106,"W":21000,"H":2000,"tall":false,"canvas":[1688,780]}
+sun 8-81 sideways {"frames":1005,"W":10542,"H":5600,"tall":false,"canvas":[1688,780]}
+sideways b43 4-3 x1: middle 31 p95 47.7 worst 100.9 ms (2112 frames, every one drawn at 1688x780@q0) | over 33.4: 879 | over 50: 46 | over 85: 1 at x13738,y820 100.9 | to b43: 1.000x middle, 1.000x p95
+sideways sun 8-81 x1: middle 19.3 p95 24.1 worst 56 ms (2112 frames, every one drawn at 1688x780@q0) | over 33.4: 2 | over 50: 1 | over 85: 0 | to b43: 0.623x middle, 0.505x p95
+done
