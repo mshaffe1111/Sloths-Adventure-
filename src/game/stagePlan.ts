@@ -41,6 +41,13 @@ export interface StageSpec {
   gathers?: 'petals';
   /** what he is here to do where nothing is counted, for the goal card ("This stage: find what Dot left you"). Unset, the words of its kind (goalInfo.ts DIST) */
   end?: string;
+  /** no clock behind it: the third star is not for a run (rules.ts calculateLevelStars) but for what the level itself can give, which its piece says (StagePiece.star); no piece says so: for hearts and
+   *  lives alone. For a level that is quiet or slow on purpose (the lead, 12-25) */
+  untimed?: true;
+  /** no trail in the HUD (types.ts LevelConfig.noTrail) */
+  noTrail?: true;
+  /** its own word and small picture on the map (types.ts LevelConfig.map). Unset, those of its kind */
+  map?: import('./types.ts').MapWord;
 }
 
 const S = (type: StageSpec['type'], name: string, desc?: string, goal?: number): StageSpec => ({ type, name, desc, goal });
@@ -196,8 +203,10 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     S('sprint', 'Lantern Run', 'Carry the firefly jar through the dark treetops.'),
     S('vine_runner', 'Next Branch', 'Next branch, then the one after.'),
     S('sprint', 'Glide by Moonlight', 'Glide from tree to tree by moonlight.'),
-    S('ascent', 'The Tallest Tree', 'Climb the tallest tree to see the way ahead.'),
-    S('purge', 'Night Hunters', 'Drive off the night hunters.'),
+    // (direct/level87.ts: it ends by itself, when Dot is in bed with the seven)
+    { ...S('stealth', 'The Tallest Tree', 'Get the little sleepwalkers home to bed.'), travel: 'stay', end: 'get them to\u00a0bed', untimed: true, noTrail: true, asides: false, map: { word: 'Bedtime', icon: 'home' } },
+    // (8-8 is a direct level, direct/level88.ts: three trees put to bed, and it ends by itself when he sleeps; its third star is for the petals that hop out of the beds)
+    { ...S('stealth', 'Light Sleepers', 'The whole tree is up. Put them all to bed.'), untimed: true, travel: 'stay', end: 'put the whole tree to\u00a0bed', map: { word: 'Lullaby', icon: 'moon' } },
     S('gauntlet', "Monarch's Wood", "Fight through the Monarch's wood and reach the shrine."),
   ],
   9: [

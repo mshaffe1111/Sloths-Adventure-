@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { STAGE_DRAWS, W1_ROOMS, W3_CAP_STAGES, W4_FALL_STAGES, everyStage, genFoes, stageSheets } from './stageSheets.ts';
 import { levelConfig } from './realPlay.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
 import { buildProtoStage, HAND_STAGES, type ProtoExtras } from './protoStage.ts';
 import { buildW2Stage, W2_STAGES } from './w2Stages.ts';
 import { generateAllLevels } from './worldsData.ts';
@@ -18,9 +19,10 @@ const on = { hand: true, paint: true, ctest: false };
 const levels = generateAllLevels();
 const lvl = (id: string) => levels.find((l) => l.id === id)!;
 
-test('4-2 gets World 4 ready: both kit sheets, the World 4 props and the puzzle sheets it is dressed with, nothing else', () => {
+test('4-2 gets World 4 ready: both kit sheets, the World 4 props, nothing else', () => {
   // (ENG-W6MUD 12-25, the lead's word: 'dress:4' out of this list, for the direct levels lay no dressing and no longer load it; dressLoad.test.ts holds the rule, stricter)
-  assert.deepEqual(stageSheets(lvl('4-2'), on), ['kit:1', 'kit:4', 'w4-props', 'kit-pieces', 'perch', 'stage-art', 'gate:4', 'pit-water:4']);
+  // (DIRECT-63 12-25, the lead's word: 'kit-pieces' out of this list and of 3-3's: no World 4 level draws a puzzle piece, and only three of World 3's do; kitUse.test.ts holds the rule)
+  assert.deepEqual(stageSheets(lvl('4-2'), on), ['kit:1', 'kit:4', 'w4-props', 'perch', 'stage-art', 'gate:4', 'pit-water:4']);
   // (a World 4 stage with falls, found by the property, never by its id: the old 4-3 was pinned here, DIRECT-43)
   const falls = [...W4_FALL_STAGES].sort()[0];
   assert.ok(falls, 'a World 4 stage has falls');
@@ -33,7 +35,7 @@ test('every hand-built World 3 stage gets the World 3 props and kit; 3-3 (the di
     assert.deepEqual(s.slice(0, 3), ['kit:1', 'kit:3', 'w3-props'], `3-${m}`);
   }
   // (ENG-W6MUD 12-25, the lead's word: 'dress:3' out of this list, for the direct levels lay no dressing and no longer load it; dressLoad.test.ts holds the rule, stricter)
-  assert.deepEqual(stageSheets(lvl('3-3'), on).slice(3), ['giant', 'hum-thread', 'kit-pieces', 'water-signs', 'perch', ...everyStage(3)]);
+  assert.deepEqual(stageSheets(lvl('3-3'), on).slice(3), ['giant', 'hum-thread', 'water-signs', 'perch', ...everyStage(3)]);
 });
 
 test('every stage but Dot\'s flight gets the painted checkpoint, pickups and finds sheet, its world\'s gate, and Worlds 1, 3, 4 and 5 their pit water (hf-art-stage)', () => {
@@ -59,7 +61,7 @@ test('a boss lair and a generated stage get only what they draw', () => {
   // a generated stage: the kit when painting is on, and every creature its world's generator can place (rolled with the stage)
   // (found by property, not by id: the first stage of a later world the old generator still rolls whole, with its world's own water; none left
   //  THROWS. It was World 5's until 5-6 and 5-8 became direct levels, 12-22: Worlds 8 to 10 now, their painted animals and bad water with it)
-  const roll = levels.find((l) => l.worldIndex >= 5 && !l.secret && l.objectiveType !== 'boss_lair' && !HAND_STAGES[l.id] && !isGen2Stage(l) && stageSheets(l, on).includes('bad-water'));
+  const roll = levels.find((l) => l.worldIndex >= 5 && !l.secret && l.objectiveType !== 'boss_lair' && !HAND_STAGES[l.id] && !DIRECT_LEVELS[l.id] && !isGen2Stage(l) && stageSheets(l, on).includes('bad-water')); // (nor is a level laid by hand rolled: 8-7 is one since 12-25)
   assert.ok(roll, 'no stage is rolled whole by the old generator any more: this part of the test holds nothing');
   const w = roll.worldIndex, foes = genFoes(w).map((f) => `foe:${f}`);
   const rest = ['dress', 'faces810', ...foes, 'bad-water', 'perch', ...everyStage(w)];
