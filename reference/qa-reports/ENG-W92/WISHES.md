@@ -1,16 +1,16 @@
 # 9-2 Rising Heat: wishes for ART-W6 (ENG-W5G, Sat 12-26)
 **See it move:** `python3 tools/testlink/build.py --toy w92`. Every moment as a still: `level/all-upright.webp`, `level/all-sideways.webp`. All of it is code-drawn gray in `src/game/riseArt.ts`; each line below names its function.
 **Sizes** are the game's px. **Pokey standing is 89 high.** Upright a px is 0.75 of the screen's, sideways 0.91: judge at that size. Painted at 2x.
-**Nothing is ruled yet:** the level is still being read cold, so sizes may move. 1 to 3 are safe to begin, whatever the reader says.
+**Nothing is ruled yet:** the level is still being read cold, so sizes may move. The lead: **1, 2 and 3 may start now;** the lamp in 10 waits for DIRECT-59.
 
 ## First: without these three nobody understands the level
 | | What | Size (wide x high) | It must say | Pictures |
 |---|---|---|---|---|
 | **1** | **The ocelot** (`drawCat`). Round as a pillow, seen from the front, light as a balloon. The painted ocelot we have is long, and from the side: it does not fit a hole | 112 x 90 with ears (as high as Pokey, wider than he); in a hole of 120 he fits like a cork | he was never wicked, he was stuck | 6: cross in the hole (code swells him by 14%); startled, flying, round mouth; glad, sitting; at the edge of a hole, looking in; glad IN the hole; waving, one paw up |
-| **2** | **The crust** (`drawCrusts`, `drawGrown`), tiles laid side by side | each 140 x 30, and 12 more of ragged underside | from below, at one glance: "that breaks" or "that holds" | thin: pale, cracked. Solid: dark, whole, no line in it. The hole in thin crust: 120 wide, a rim of 10 at each side. Too thick: solid, lighter, one great dent (only the ocelot, or the ring, gets through). Grown back: see the note. Teeth that close in from both rims, 46 long at the most |
+| **2** | **The crust** (`drawCrusts`, `drawGrown`), tiles laid side by side | each 140 x 30, and 12 more of ragged underside | from below, at one glance: "that breaks" or "that holds" | thin: pale, cracked. Solid: dark, whole, no line in it. The hole in thin crust: 120 wide, a rim of 10 at each side. Too thick: solid, lighter, one great dent (only the ocelot, or the ring, gets through). Grown back: see under the table. Teeth that close in from both rims, 46 long at the most |
 | **3** | **The smoke shapes** (`smoke`, `drawAsk`, `drawAnswer`): somebody up there practices | ring 116 x 44; sausage 92 x 48; square 64 x 48; egg 80 x 60 | badly made with great care, and each a little better | the 4 shapes, flying; the egg lying flat (92 x 27) as a mark on the floor, and as a pale mark in the roof |
 
-**A note on 2, please look at it first:** World 9's law is "black and flat holds, cracked and ticking: soon". Crust that has grown back is black in my gray, and it does NOT hold. So it should look cracked, thin, warm from inside, never flat black. Thin and solid must also differ in shape, not only in color.
+**Ruled by the lead (Sat 12-26, 3:25 PM):** black and flat holds, everywhere in World 9. So **crust that has grown back is cracked, thin (about half as thick), warm from inside, never flat black:** it does not hold. Thin and solid must also differ in shape, not only in color.
 
 ## Then: what moves him
 | | What | Size | It must say | Pictures |

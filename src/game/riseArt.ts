@@ -5,7 +5,7 @@
 import { CEIL } from './ceilingStone.ts';
 import { ASK, CHICK, FIRST, HEAL, healsAt, RISE, fullOf, heatFoot, linesOf, openAt, warmed, type RiseRow, type RiseRun } from './riseHeat.ts';
 type G = CanvasRenderingContext2D;
-const C = { rock: '#55555f', rockTop: '#77777f', under: '#3a3a43', thin: '#a9a9b2', thinTop: '#c9c9d0', thinUnder: '#7d7d87', crack: '#6a6a74', joint: '#2c2c33', new: '#26262b', last: '#8b8b95', back: '#43434c', back2: '#4b4b55', heat: '#fff6dc' } as const;
+const C = { rock: '#55555f', rockTop: '#77777f', under: '#3a3a43', thin: '#a9a9b2', thinTop: '#c9c9d0', thinUnder: '#7d7d87', crack: '#6a6a74', joint: '#2c2c33', new: '#26262b', grown: '#8d7468', warm: '#ffc58f', last: '#8b8b95', back: '#43434c', back2: '#4b4b55', heat: '#fff6dc' } as const;
 const DEEP = 12;
 /** the treetops the ring sits down on: how far beside the shaft's middle, how far over its last floor (px) */
 export const TREES = { x: 120, up: 226 } as const;
@@ -27,7 +27,7 @@ export function drawCrusts(ctx: G, row: RiseRow, ys: readonly number[], run: Ris
       if (hole) {
         slab(x, rim); slab(x + RISE.w - rim, rim);
         // (crusting over: it grows in from both sides, dark and new)
-        if (shut) { const u = Math.min(1, shut.t / RISE.close), w = (RISE.hole / 2) * u; ctx.fillStyle = C.new; ctx.fillRect(x + rim, y + 3, w, RISE.thick - 8); ctx.fillRect(x + RISE.w - rim - w, y + 3, w, RISE.thick - 8); }
+        if (shut) { const u = Math.min(1, shut.t / RISE.close), w = (RISE.hole / 2) * u, weak = run.weak[f] === c, tall = weak ? 15 : RISE.thick - 8, top = weak ? y : y + 3; ctx.fillStyle = weak ? C.grown : C.new; ctx.fillRect(x + rim, top, w, tall); ctx.fillRect(x + RISE.w - rim - w, top, w, tall); }
         return;
       }
       slab(x, RISE.w);
@@ -40,7 +40,8 @@ export function drawCrusts(ctx: G, row: RiseRow, ys: readonly number[], run: Ris
     });
   }
 }
-/** QUICK! crust that grows back: dark new teeth come in from both rims of a hole, further and further, and shiver in its last second; and what has grown shut is dark, and cracks under him */
+/** QUICK! crust that grows back: thin warm teeth come in from both rims of a hole, further and further, and shiver in its last second; what has grown shut is thin, cracked and warm from inside, and gives
+ *  under him. Never flat black: black and flat holds, everywhere in World 9 (the lead, 12-26) */
 export function drawGrown(ctx: G, row: RiseRow, ys: readonly number[], run: RiseRun, easy: boolean, tread: number, at: number, t: number): void {
   const life = easy ? HEAL.openEasy : HEAL.open;
   for (let f = 1; f < ys.length; f++) {
@@ -48,12 +49,12 @@ export function drawGrown(ctx: G, row: RiseRow, ys: readonly number[], run: Rise
     const c = run.holes[f], w = run.weak[f], Y = ys[f];
     if (c >= 0) {
       const u = Math.min(1, run.age[f] / life), m = row.x + (c + 0.5) * RISE.w, late = run.age[f] > life - 1 ? 2 * Math.sin(t * 40) : 0, len = 6 + 40 * u;
-      ctx.fillStyle = C.new; ctx.strokeStyle = C.thinUnder; ctx.lineWidth = 2;
+      ctx.fillStyle = C.grown; ctx.strokeStyle = C.warm; ctx.lineWidth = 2;
       for (const d of [-1, 1]) { const a = m + (d * RISE.hole) / 2; ctx.beginPath(); ctx.moveTo(a, Y + 2); ctx.lineTo(a - d * len, Y + 7 + late); ctx.lineTo(a - d * len * 0.55, Y + 13); ctx.lineTo(a - d * len * 0.86, Y + 19 - late); ctx.lineTo(a - d * len * 0.4, Y + 24); ctx.lineTo(a, Y + 28); ctx.closePath(); ctx.fill(); ctx.stroke(); }
     } else if (w >= 0) {
       const x = row.x + (w + 0.5) * RISE.w, sag = f === at ? tread * 7 : 0;
-      ctx.fillStyle = C.new; ctx.fillRect(x - RISE.hole / 2, Y + 1 + sag, RISE.hole, RISE.thick - 4); ctx.strokeStyle = C.thin; ctx.lineWidth = 2 + 2 * (f === at ? tread : 0); ctx.beginPath();
-      for (const k of [-1, 1]) { ctx.moveTo(x + k * 52, Y + 6 + sag); ctx.lineTo(x + k * 30, Y + 17 + sag); ctx.lineTo(x + k * 14, Y + 8 + sag); ctx.lineTo(x, Y + 18 + sag); } ctx.stroke();
+      ctx.fillStyle = C.back; ctx.fillRect(x - RISE.hole / 2, Y, RISE.hole, RISE.thick + DEEP); ctx.fillStyle = C.grown; ctx.fillRect(x - RISE.hole / 2, Y + sag, RISE.hole, 15); ctx.strokeStyle = C.warm; ctx.lineWidth = 2.5 + 2 * (f === at ? tread : 0); ctx.beginPath();
+      for (const k of [-1, 1]) { ctx.moveTo(x + k * 54, Y + 3 + sag); ctx.lineTo(x + k * 40, Y + 11 + sag); ctx.lineTo(x + k * 24, Y + 4 + sag); ctx.lineTo(x + k * 10, Y + 12 + sag); ctx.lineTo(x, Y + 5 + sag); ctx.moveTo(x + k * 40, Y + 11 + sag); ctx.lineTo(x + k * 44, Y + 15 + sag); ctx.moveTo(x + k * 10, Y + 12 + sag); ctx.lineTo(x + k * 7, Y + 15 + sag); } ctx.stroke();
     }
   }
 }
