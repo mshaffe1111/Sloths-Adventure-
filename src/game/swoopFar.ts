@@ -27,11 +27,6 @@ export function paintNearWindow(ctx: CanvasRenderingContext2D, x: number, y: num
   treeWithWindow(ctx, x, y, 2.3, 1, t, f.there ? { at: (2 * f.at - 1) * 1.25 * (1 - 0.7 * f.turned), turned: f.turned, step: f.steps ? t : 0, bob: 0.9, way } : null);
 }
 interface She { at: number; turned: number; step: number; bob: number; way: 1 | -1 }
-/** HER OUTLINE, standing, from the front, wings folded round her: about 155 high, her middle at (0, 0) (she.py). The same one in the window, behind him at the end, and folded in flight (swoopArt.ts wings) */
-export function sheStands(ctx: CanvasRenderingContext2D): void {
-  const q = AT.she as unknown as ReadonlyArray<readonly [number, number]>, n = q.length, mid = (i: number) => [(q[i % n][0] + q[(i + 1) % n][0]) / 2, (q[i % n][1] + q[(i + 1) % n][1]) / 2] as const;
-  ctx.beginPath(); ctx.moveTo(...mid(n - 1)); for (let i = 0; i < n; i++) ctx.quadraticCurveTo(q[i][0], q[i][1], ...mid(i)); ctx.closePath();
-}
 /** SHE, by hand (she.py): from the side as she walks, and from the front, broad, looking out; between the two she turns */
 function she_(ctx: CanvasRenderingContext2D, s: She): void {
   const look = s.turned > 0.5, [x, y, w, h] = PARTS[look ? 'look' : 'walk'], W = 72, H = 172, turn = look ? 0.55 + 0.45 * (2 * s.turned - 1) : 1 - 0.8 * s.turned;

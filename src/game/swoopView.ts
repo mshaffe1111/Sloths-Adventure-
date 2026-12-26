@@ -2,13 +2,15 @@
  * THE LEVEL CHECK ON A LEVEL HE FLIES (swoop.ts; levelCheck.ts validateStage hands it over; ENG-SWIM, as basketRow.ts driftView and neighbours.ts neighbourView): between the first crown and the last bed there is no floor,
  * so the flight is FLOWN here by its own rules (swoopShadow.ts flownFaults), and only what was flown is laid as a floor he can count on: from the first crown over all of them to the foot of the wood, and
  * up to a dead top. What nobody can fly has no floor, and the check says so as it does of any gap.
+ * And every petal in the air of a valley is flown to (petalsFlown).
  * What it does not judge: how hard it is. That is the played hands' (tools/inspect/swoopHands.ts, swoop.test.ts).
  */
-import { crestsOf, type SwoopRow } from './swoop.ts';
-import { flownFaults } from './swoopShadow.ts';
-import type { Platform } from './types.ts';
+import { crestsOf, petalsOf, type SwoopRow } from './swoop.ts';
+import { flownFaults, petalsFlown } from './swoopShadow.ts';
+import { PETAL_AIR } from './swoopPetals.ts';
+import type { Collectible, Platform } from './types.ts';
 
-export function swoopView<S extends { swoop?: SwoopRow; platforms: Platform[]; exitTotemX: number; exitTotemY: number }>(stage: S): S {
+export function swoopView<S extends { swoop?: SwoopRow; platforms: Platform[]; collectibles: Collectible[]; exitTotemX: number; exitTotemY: number }>(stage: S): S {
   const row = stage.swoop; if (!row) return stage;
   const c = crestsOf(row), bad = flownFaults(row), last = c[c.length - 1];
   let id = Math.max(...stage.platforms.map((p) => p.id)) + 1;
@@ -21,5 +23,7 @@ export function swoopView<S extends { swoop?: SwoopRow; platforms: Platform[]; e
     for (let i = 1; i < by.length; i++) stair(by[i - 1], by[i]);
     if (row.foot) stair({ x: last.x + last.flat[1] + 60, y: last.y }, { x: row.foot.x, y: row.foot.y });
   }
-  return { ...stage, platforms: [...stage.platforms, ...steps] };
+  // (a petal in the air of a valley: come to by a flight over it, it is no matter of floors; one no flight comes to is put where nobody can, so the check names it and no stair of mine lies under it by chance)
+  const at = petalsOf(row), got = at.length ? petalsFlown(row, PETAL_AIR.reach, PETAL_AIR.over) : [], air = (q: Collectible) => (q.held && q.own ? at.findIndex((p) => Math.abs(p.x - q.x) < 1 && Math.abs(p.y - q.y) < 1) : -1);
+  return { ...stage, platforms: [...stage.platforms, ...steps], ...(at.length ? { collectibles: stage.collectibles.flatMap((q) => { const k = air(q); return k < 0 ? [q] : got[k] ? [] : [{ ...q, y: q.y - 6000 }]; }) } : {}) };
 }

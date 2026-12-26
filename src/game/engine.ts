@@ -149,6 +149,7 @@ import { WADE, WATER_SHAKE } from './openWater.ts'; // (ENG-SWIM)
 import { DUG, dugCatch, dugGrab, dugStep, dugTurnTo, holdsOn, roofLeadsUp, type DugHall, type DugHold } from './dugHall.ts'; // (ENG-W6LIGHTS)
 import { oneScreenView } from './oneScreen.ts'; // (ENG-W6LIGHTS)
 import { CLAW, clawCatch, clawStep, clawUnder, isTop, type ClawRoot, type ClawState } from './clawRoot.ts'; // (ENG-W6CLAW)
+import type { DreamPiece } from './pieces/dreamPiece.ts'; // (DIRECT-65)
 import type { OpenWaterPiece } from './pieces/openWaterPiece.ts'; // (ENG-SWIM)
 import { sayLook, startTravel, stepTravel, travelEye, type Travel, type TravelRow } from './lookAlong.ts'; // [ENG-W6TIDE]
 import { carry as carrySettle } from './vineFeel.ts'; // (ENG-SWIM)
@@ -206,7 +207,7 @@ import type { PictureRun } from './pictures/pictureRun.ts';
 import { FourWay } from './thumbs.ts';
 import { FreshThumb, type SetDown } from './freshThumb.ts';
 import { LIFT_LINE, LiftAgain } from './liftAgain.ts';
-import { carryPieces, seenAfter, placePieces, piecesDrawHero, drawPieces, exitPieces, piecesGuideDangers, piecesGuideWants, piecesHoldHim, piecesHold, piecesHurt, piecesLift, piecesLight, piecesStats, piecesVeil, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
+import { carryPieces, seenAfter, placePieces, piecesDrawHero, drawPieces, exitPieces, piecesGuideDangers, piecesGuideWants, piecesHoldHim, piecesHold, piecesHurt, piecesPick, piecesLift, piecesLight, piecesStats, piecesVeil, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
 import { heroLight, lightAt as veilLightAt, type VeilLight, type VeilShade } from './lightField.ts';
 import { isFalseLiana } from './vineSnake.ts';
 import type { PieceHost, StagePiece } from './stagePiece.types.ts';
@@ -628,7 +629,7 @@ const WARN_LINE = { warn: true } as const;
  *  sayRaceEnd; dotLines.ts engineGuideLine makes it a story line, on the story switch like the wayside's beats) */
 export interface GuideOpts { /** on a level of rooms it belongs to none: a door does not take it away (ENG-W5H: a rule for every room after it) */ stays?: true; teach?: true; lock?: true; who?: SayWho; /** a stage's warning (StageHint.warn): a must on every setting */ warn?: true; /** `who`'s line is one the stage's data lays at a place (StageHint.story): GuideLine.laid */ laid?: true; /** where the thing the tip is about stands (world x): behind him, it is old news (GuideLine.pastX, ENG-DQ) */ pastX?: number; /** Dot's help when he is lost (lostWatch.ts, ENG-37B): its rung's key and, at rung 2, where she flies to (world px) */ lost?: LostLine; /** the wants (ids) the line is about: done when one is calmed (GuideLine.about) */ about?: readonly string[]; /** this want (id) is calmed: every line about it is done at once, and this line (when it has words) is said at once (GuideQueue.closeAbout) */ closes?: string; /** the thing the line teaches (StageHint.thing, a kit's tip: a dotTips.ts FIRST_OF thing): Tips says a thing once per save, whichever line comes first (dotLines.ts engineGuideLine) */ thing?: string; /** ENG-CARDLIFE job 4: the gust lane (zone index) the line is about: a lane's chime tip going up drops its gust line waiting (GuideLine.gustLane) */ gustLane?: number; /** the moment of play the line waited on, and where that was (GuideLine.moment) */ moment?: LineMoment; /** a lesson's thing (GuideLine.place) */ place?: LessonPlace; /** the room the line is said for (GuideLine.room; set by `guide` where the level has rooms) */ room?: number; /** he is through this room's door: its lines are over (GuideQueue.leaveRoom) */ leaves?: number }
 /** a lost rung as the guide gets it (lostWatch.ts LostRung): the queue's key, and where she flies to at rung 2 */
-export interface LostLine { key: string; at?: { x: number; y: number } }
+export interface LostLine { key: string; at?: { x: number; y: number }; /** before any aside (StagePiece host.help `now`) */ now?: true }
 
 /** Dot carrying the light (dotLamp.ts) over his front shoulder, where a find's words rise (ENG-36Z: 36L's lamp over 36F's words): the box
  *  (half width and half height, screen px) of her sprite and her glowworm's glow that no floating word is drawn on (drawPopups lifts it
@@ -1098,6 +1099,7 @@ export class GameEngine {
     // (a piece's line, a must on every help setting: engine.ts GuideOpts `warn`)
     say: (text) => e.guide(text, TIP_SAY_S, WARN_LINE),
     petal: (x, y, row) => e.pickedSmall('flower', x, y, row),
+    picks: (c) => { if (c.collected) return; c.collected = true; delete c.held; e.player.fruitsCollected++; e.runScore += 100; recorder.event('pickup', `${c.type} ${Math.round(c.x)}`); },
     // [ENG-W5F: the golden orchid posts' three words, pieces/darePiece.ts]
     tip: (key, text, seconds) => {
       const id = e.currentStage.config.id;
@@ -1115,7 +1117,8 @@ export class GameEngine {
     savePlace: (x, y, how) => e.savePlace(x, y, how),
     // [/ENG-W5F]
     // (Dot's help when he is lost, lostWatch.ts: struggle help in its own key; at rung 2 she flies toward the place)
-    help: (text, o) => e.guide(text, TIP_SAY_S, { lost: { key: o.key, ...(o.at ? { at: { ...o.at } } : {}) } }),
+    help: (text, o) => e.guide(text, TIP_SAY_S, { lost: { key: o.key, ...(o.at ? { at: { ...o.at } } : {}), ...(o.now ? { now: true as const } : {}) }, ...(o.about ? { about: [o.about] } : {}) }),
+    helped: (about) => e.callbacks.onGuide?.('', 0, undefined, { closes: about }),
     shake: (n) => {
       e.camera.trauma = Math.min(1, e.camera.trauma + n);
     },
@@ -1133,6 +1136,7 @@ export class GameEngine {
     dangers: (out) => { e.w5?.guideDangers(out, e.player); piecesGuideDangers(e.pieces, out); }, // (ENG-W6MUD)
     // [ENG-W6TIDE]
     had: (name) => e.moments.includes(name),
+    dreamer: () => (e.pieces.find((q) => q.kind === 'dream') as DreamPiece | undefined) ?? null, // (DIRECT-65)
     openWater: () => e.openW,
     headGiver: () => (e.pieces.find((q) => 'takeHead' in q) as unknown as import('./twoBodies.ts').HeadGiver | undefined) ?? null,
     flag: () => e.checkpoint ?? { x: e.currentStage.spawnX, y: e.currentStage.spawnY },
@@ -1140,6 +1144,8 @@ export class GameEngine {
     forgetGround: () => e.ledges?.forget(),
     glass: () => e.glass(),
     get steer(): -1 | 0 | 1 { return e.inputGrace > 0 ? 0 : e.input.state.left ? -1 : e.input.state.right ? 1 : 0; },
+    get flicked() { return e.gameTime - e.flickedAt; }, // [ENG-W5F]
+    get held() { return e.pieceThumb; }, // (ENG-W5E)
     travel: (row) => e.startTravel(row),
     sinceSaid: (text) => { const at = e.proto?.hints.find((h) => h.text === text)?.saidAt; return at === undefined ? Infinity : e.gameTime - at; }, // (ENG-W7DIG)
     // [/ENG-W6TIDE]
@@ -2231,7 +2237,7 @@ export class GameEngine {
   /** his thumbs as they are (PieceHost.glass). What a piece that holds him has taken for this frame is on the glass all the same (giveBackThumb) */
   private glass() {
     const i = this.input, s = i.state, has = (k: (typeof HELD)[number]) => s[k] || !!(this.thumbTaken & (1 << HELD.indexOf(k)));
-    return { on: i.touchesDown > 0 || has('left') || has('right') || has('up') || has('down') || has('jumpHeld') || s.punchPressed || s.kickPressed, pushes: has('left') ? -1 as const : has('right') ? 1 as const : 0 as const, moves: i.moves, finger: i.steerFinger?.() ?? null };
+    return { on: (i.thumbsDown?.() ?? i.touchesDown) > 0 || has('left') || has('right') || has('up') || has('down') || has('jumpHeld') || s.punchPressed || s.kickPressed, pushes: has('left') ? -1 as const : has('right') ? 1 as const : 0 as const, moves: i.moves, finger: i.steerFinger?.() ?? null };
   }
 
   public stop() {
@@ -2740,9 +2746,10 @@ export class GameEngine {
     if (!this.arriving) this.lessonTick();
     // the puzzle kit reads the intents again (puzzlePlay.ts control): a tap by a piece uses it, and carrying, the jump and kick throw
     const asleep = this.pieces.length > 0 && piecesHoldHim(this.pieces);
+    this.pieceThumb = null;
     if (this.kit || this.w5 || asleep) {
       const held = this.heldMask();
-      if (asleep) this.stillThumbs();
+      if (asleep) { const q = this.input.state; this.pieceThumb = { steer: q.left === q.right ? 0 : q.left ? -1 : 1, jump: q.jumpPressed }; this.stillThumbs(); } // (ENG-W5E)
       if (this.kit) this.kitControls();
       if (this.w5) this.w5Controls();
       this.takeThumb(held); // (given back as the frame ends: giveBackThumb)
@@ -3943,7 +3950,7 @@ export class GameEngine {
       }
       // two at the same height (a basket flush on the path at its bottom stop): the one under his middle, a moving one first (lift.ts),
       // so a lift never rises without him
-      const plat = pickFloor(floors, p.x);
+      const plat = pickFloor(floors, p.x, playerPrevFeet);
       if (plat && (plat.type !== 'drift' || this.easy)) {
         // (caught by the ledge-landing forgiveness: on with a foot, as far as the usual tolerance needs)
         const side = plat.type === 'drift' ? DRIFT_CATCH.side + DRIFT_CATCH.easySide : STAND_SIDE + ASSIST.landSide * assist;
@@ -4494,7 +4501,7 @@ export class GameEngine {
     // --- Collectibles Pickup & Objectives ---
     for (const c of this.collectibles) {
       if (c.collected) continue;
-      if (this.heroCarried) break; // (ENG-W6LEAF: a played ending that flies him past what he has missed hands him none of it)
+      if (this.heroCarried && (this.exitOn || !piecesPick(this.pieces))) break; // (ENG-W6LEAF: a played ending that flies him past what he has missed hands him none of it)
       // a petal in a shut orchid (World 5) waits for it to open
       if (this.w5?.shut(c)) continue;
       // (a piece has hold of it: types.ts Collectible.held)
@@ -4549,7 +4556,7 @@ export class GameEngine {
         const climbs = this.mode.travel === 'up' || this.mode.travel === 'down', below = p.y - (c.y + 26), under = climbs && !cloth && !close && !p.ducking && p.grounded && below >= 26 && below < FERN_UNDER.up && Math.abs(p.x - c.x) < FERN_UNDER.side;
         if (!by && c.fernBy) c.fernPasses = (c.fernPasses ?? 0) + 1;
         c.fernBy = by;
-        if (by || under) {
+        if ((by || under) && !this.pieces.some((q) => q.lettingOut?.())) {
           const stageId = this.currentStage.config.id;
           const taught = seenSkills().has('mech:hushFern');
           if (!taught && !tipHeard(stageId, 'fern:near')) {
@@ -5602,13 +5609,15 @@ export class GameEngine {
   /** while winding up or striking he cannot turn around; the follow-through can */
   private facingLocked(): boolean {
     const a = this.atk;
-    return !!a && phaseAt(a.move, a.t) !== 'recovery' && phaseAt(a.move, a.t) !== 'done';
+    return !!a && phaseAt(a.move, a.t) !== 'recovery' && phaseAt(a.move, a.t) !== 'done' && !this.tapTaker();
   }
 
+  /** the piece his tap belongs to on this stage, or none (StagePiece.takesTap) */
+  private tapTaker(): StagePiece | undefined { for (const q of this.pieces) if (q.takesTap) return q; return undefined; }
   /** the share of his running speed he keeps while a move plays on the ground (1 in the air) */
   private attackMoveMul(): number {
     const a = this.atk;
-    if (!a || !this.player.grounded) return 1;
+    if (!a || !this.player.grounded || this.tapTaker()) return 1;
     const m = a.move;
     const t = a.t;
     if (t < m.startup + m.active) return m.moveMul;
@@ -5661,6 +5670,8 @@ export class GameEngine {
       a0.t += dt;
       // (a touch jab that may yet be taken back waits in its wind-up: CT-17)
       if (a0.want === 'punch' && this.gameTime < this.jabHold) a0.t = Math.min(a0.t, Math.max(t0, a0.move.startup - 1e-3));
+      const taker = this.tapTaker();
+      if (taker) { if (a0.t >= a0.move.startup) { this.atk = null; if (a0.want) taker.takesTap!(a0.want); } this.syncAttackPose(); return; }
       if (!a0.sounded && a0.t >= a0.move.startup) {
         a0.sounded = true;
         this.onStrikeBegin(a0.move);
@@ -5787,7 +5798,7 @@ export class GameEngine {
   /** copy the move's progress into the player state the drawing reads */
   private syncAttackPose() {
     const p = this.player;
-    const a = this.atk;
+    const a = this.atk && this.tapTaker() ? null : this.atk;
     if (!a) {
       p.punching = false;
       p.kicking = false;
@@ -10445,7 +10456,10 @@ export class GameEngine {
     this.spawnJumpDust(p.x, p.y);
   }
 
+  /** [ENG-W5F] when a flick of his last made a jump (game time; PieceHost.flicked) */
+  private flickedAt = -9;
   private takeOff(second: boolean) {
+    this.flickedAt = this.gameTime; // [ENG-W5F]
     // (a touch or Pad jump's minimum hold counts from now, in game time: CT-12)
     (this.input as { noteTakeOff?: () => void }).noteTakeOff?.();
     const help = this.touchHelp();
@@ -13029,7 +13043,7 @@ export class GameEngine {
           ...(o?.teach ? { teach: true as const } : {}),
           ...(o?.must ? { warn: true as const } : {}),
         };
-        this.guide(text, seconds, Object.keys(g).length ? g : undefined);
+        this.guide(text, seconds, o?.help ? { lost: { key } } : Object.keys(g).length ? g : undefined);
       },
       // (a note Dot reads aloud, the level's own words laid at its place: her story line, on every help setting (dotLines.ts `who`). As a
       // plain line Tips never showed it: the engine said it, the screen did not; ENG-43A's stills)
@@ -13281,6 +13295,8 @@ export class GameEngine {
    * World 5's soft seats (w5Play.ts, w5Kit.ts SOFT): the wiggle is read from his thumb first; while a seat holds him (sinking in, held,
    * popping off) his steering, jumping and attacks are not his, as in the puzzle kit's trap chair (kitControls)
    */
+  /** what they said, for the piece that holds him (PieceHost.held) */
+  private pieceThumb: { steer: -1 | 0 | 1; jump: boolean } | null = null;
   /** a piece holds him (StagePiece.holdsHim): nothing his thumbs do reaches him this step */
   private stillThumbs() {
     const inp = this.input.state;
@@ -13355,12 +13371,13 @@ export class GameEngine {
       enemies: this.enemies,
       punch: p.punching && (p.attackU ?? 1) < 0.6 ? { x: p.x + p.facing * 40, y: p.y - 40 } : null,
       swing: this.swingId,
-      tip: (key, text, seconds, who, at, stays) => {
+      tip: (key, text, seconds, who, at, stays, help) => {
         // (none while he glides in: it waits for his landing, ENG-W5B)
         if (this.w5!.rooms?.lineRoom(at) === null) return; // (its thing is in another room)
         if (this.arriving || tipHeard(id, key) || this.w5!.known.has(text)) return; // (`known`: the level takes the lesson as known, ENG-W5D)
         markTipHeard(id, key);
-        if (stays) this.guide(text, seconds, { who: who ?? 'Dot', laid: true, stays });
+        if (help) this.guide(text, seconds, { lost: { key } }); // (said once after it went wrong: help, heard on Normal too, GuideLine.help)
+        else if (stays) this.guide(text, seconds, { who: who ?? 'Dot', laid: true, stays });
         else if (who) this.sayLaid(text, seconds, who); // (a piece's own line from its row, by its speaker: shown on Tips too, ENG-W5C)
         // (a lesson with its thing's place: never said once the thing has gone by, GuideLine.place, where the stage is laid so)
         else this.guide(text, seconds, at && this.currentStage.lessonsInTime ? { place: { ...at, key } } : undefined);

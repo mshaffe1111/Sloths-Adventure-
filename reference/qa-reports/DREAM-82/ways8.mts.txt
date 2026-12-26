@@ -1,0 +1,35 @@
+const R='/tmp/claude-0/s/017655336675/scratchpad/wt-w8/src/game/';
+await import(R+'headlessDom.ts'); const { chairToy } = await import(R+'direct/chairsToy.ts'); const { DREAM_TOY, dreamLayout } = await import(R+'direct/dreamHarness.ts');
+/** FROM EVERY PLACE HE CAN STAND, IN BOTH WORLDS, IS THERE A WAY TO THE LAST FLOWER? Real leaps on the engine from every bough (no tapir), and from the tapir's back wherever it can lie; the flowers link the worlds.
+ *  A leap counts only if it is found LEAPS times. What it prints as LOCKED IN is a place he can come to and not get on from. */
+const N = Number(process.argv[2] ?? 90), NEED = 2;
+for (const set of (process.argv[3] ? [process.argv[3]] : ['normal','easy']) as any[]) {
+  const sim = chairToy(DREAM_TOY, (s:any)=>dreamLayout(s,'road'), set), h = (sim.e as any).pieces.find((q:any)=>q.kind==='dream'), host = (sim.e as any).pieceHost, row = h.row, MIST = (h.row.mist = 1e6), B = row.blooms, last = B.length - 1, by = new Map(sim.platforms.map((q:any)=>[q.id,q]));
+  const boths = sim.platforms.filter((q:any) => row.both.some((o:any)=>o[0]===q.x&&o[1]===q.y)).map((q:any)=>q.id);
+  const edges = new Map<string, Set<string>>(), add = (a: string, b: string) => { if (!edges.has(a)) edges.set(a, new Set()); edges.get(a)!.add(b); };
+  const park = (tx: number|null, ty = 0) => { h.met = false; h.eats = false; if (tx === null) { h.tapir.x = -5000; h.tapir.y = 900; } else { h.tapir.x = tx; h.tapir.y = ty; } };
+  /** leaps from (platform, or the tapir's back) */
+  const leaps = (node: string, w: string, x0: number, x1: number, y: number, tap: [number, number] | null) => { const got = new Map<string, number>();
+    for (let n = 0; n < N * Math.max(1, Math.min(4, (x1-x0)/250)); n++) { let z = 31 + n*7919 + Math.round(x0); const roll = () => { z = (z * 1664525 + 1013904223) % 4294967296; return z / 4294967296; };
+      park(tap ? tap[0] : null, tap ? tap[1] : 0); h.hangs=null; h.off=0; h.free=0; h.spent=-1; h.stale=0; h.doors=4; h.lid=-1; h.set(host, w); h.stood=null; const d = n % 2 ? 1 : -1, x9 = Math.min(x1-6, Math.max(x0+6, roll()<0.6 ? (d>0 ? x1 - 10 - roll()*70 : x0 + 10 + roll()*70) : x0 + roll()*(x1-x0))), wall: any = sim.platforms.find((q:any)=>!q.broken && q.height > 60 && q.y < y - 30 && q.y + q.height > y - 60 && x9 > q.x - 22 && x9 < q.x + q.width + 22), x = wall ? (x9 < wall.x + wall.width/2 ? wall.x - 22 : wall.x + wall.width + 22) : x9; if (x < x0 || x > x1) continue; sim.stand(x, y); const id0 = sim.standingOn, run = Math.floor(roll()*8), second = 5 + Math.floor(roll()*22), hold = roll()<0.4 ? 300 : 4+roll()*30, stop = roll()<0.3 ? 8+roll()*30 : 400, two = roll()<0.85;
+      for (let f = 0; f < 130; f++) { const k = f - run; sim.frame({ right: d>0 && f<stop, left: d<0 && f<stop, press: k===0 || (two && k===second), jump: (k>=0 && k<second-1) || (two && k>=second && k<second+hold) });
+        if (sim.p.y > 2150) break;
+        if (h.hangs) { const b = `flower ${h.hangs.i} ${w}`; got.set(b, (got.get(b) ?? 0) + 1); break; }
+        if (sim.p.grounded && f > run + 3 && sim.standingOn >= 0) { const q: any = by.get(sim.standingOn), b = sim.standingOn === row.tapirId ? null : `${w} ${q.x},${q.y-900}`; if (b && b !== node.split(' + ')[0]) { got.set(b, (got.get(b) ?? 0) + 1); break; } if (f > run + 40) break; } } void id0; void MIST; }
+    for (const [b, c] of got) if (c >= NEED) add(node, b); };
+  for (const w of ['awake','dream']) for (const id of [...row.ids[w], ...boths]) { const q: any = by.get(id); if (q.height > 1000 && q.y < 300) continue; leaps(`${w} ${q.x},${q.y-900}`, w, q.x, q.x+q.width, q.y, null); }
+  // the flowers: asleep he drops on what is under it; awake on the tapir, where it follows him
+  const under = (w: string, x: number, y: number) => { let best: any = null; for (const id of [...row.ids[w], ...boths]) { const q: any = by.get(id); if (x >= q.x && x <= q.x+q.width && q.y > y && (!best || q.y < best.y)) best = q; } return best; };
+  B.forEach((q: any, i: number) => { if (i === last) return; const a = under('awake', q.x, q.y+100), d = under('dream', q.x, q.y+100);
+    if (d) add(`flower ${i} awake`, `dream ${d.x},${d.y-900}`); else console.log(set, 'flower', i, 'nothing under it asleep');
+    if (a) { add(`flower ${i} dream`, `awake ${a.x},${a.y-900}`); const t = `awake ${a.x},${a.y-900} + tapir at ${q.x}`; if (i > 1) { add(`flower ${i} dream`, t); leaps(t, 'awake', q.x-88, q.x+88, a.y-108, [q.x, a.y]); } } else console.log(set, 'flower', i, 'nothing under it awake'); });
+  // the fruit: reached asleep, the tapir may be left there: every waking flower then has the step at the ledge
+  const f = row.fruit, fa = under('awake', f.x, f.y); leaps(`left at the fruit`, 'awake', f.x-88, f.x+88, fa.y-108, [f.x, fa.y]);
+  const goal = `flower ${last} awake`, rev = new Map<string, string[]>(); for (const [a, bs] of edges) for (const b of bs) rev.set(b, [...(rev.get(b) ?? []), a]);
+  // (the step at the fruit is there for whoever has been on a dream bough by it: from that floor awake, count it)
+  const fnode = `awake ${fa.x},${fa.y-900}`; add(fnode, 'left at the fruit'); rev.set('left at the fruit', [fnode]);
+  const ok = new Set([goal]), todo = [goal]; while (todo.length) for (const a of rev.get(todo.pop()!) ?? []) if (!ok.has(a)) { ok.add(a); todo.push(a); }
+  const from = new Set(['flower 0 awake']), go = ['flower 0 awake']; while (go.length) for (const b of edges.get(go.pop()!) ?? []) if (!from.has(b)) { from.add(b); go.push(b); }
+  const bad = [...from].filter((q) => !ok.has(q)); console.log(set, 'places he can come to:', from.size, '; the last flower reached:', from.has(goal), '; LOCKED IN:', bad.length ? bad.map((b) => `${b} -> ${[...(edges.get(b) ?? [])].join(', ') || 'nowhere'}`).join(' | ') : 'none');
+  if (process.argv[4]) for (const [a, b] of edges) console.log('  ', a, '->', [...b].join(' | '));
+} process.exit(0);

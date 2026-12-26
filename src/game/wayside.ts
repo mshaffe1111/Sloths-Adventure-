@@ -277,7 +277,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
   // 2 Night Blooms · 3 Long Swings · 4 Lights Out · 5 Next Branch · 6 Glide by Moonlight · 7 The Tallest Tree · 8 Light Sleepers · 9 Monarch's Wood
   8: {
     stages: {
-      1: pokey('half', 'I\'m not running. This is walking, with a reason.'),
+      // (1: none. 8-1 is hand-made, direct/level81.ts, and Pokey says his one line there, on the long bough before the first great trunk)
       2: dot('start', 'I had a joke saved for you in the mangrove. Three days of flying and it\'s gone. It had a bird in it.'),
       // (at the shut gate the second time: at the start he has no jar yet; the lead, 12-25)
       4: pokeyOn('home:gate', 'Turns out I\'m brave exactly as far as the jar reaches.'),

@@ -11,8 +11,10 @@ import { mudDug } from './softMud.ts'; // (ENG-W6MUD)
 import { dugView, dugWalls } from './dugView.ts';
 import { faceView } from './faceView.ts';
 import { swoopView } from './swoopView.ts'; // (ENG-SWIM)
+import { troopView } from './troopView.ts'; // (ENG-W5E)
 import { tideCheck } from './tideCheck.ts';
 import { waysCheck } from './waysCheck.ts'; // (ENG-W6MUD)
+import { dreamCheck } from './dreamCheck.ts'; // (DIRECT-65)
 import { asLaid, isDeck, swimView } from './openWater.ts'; // (ENG-SWIM)
 import { clawLinks, lianaRoots } from './clawReach.ts'; // (ENG-W6CLAW)
 import { sunThrows } from './sunLeaves.ts'; // (ENG-W5T)
@@ -826,6 +828,8 @@ export function validateStage(stage: GeneratedStage, opts: CheckOptions = {}): C
   if (stage.tides?.length || stage.tanks?.length || (stage.buckets?.length && !opts.from /* (one of its own walks: it keeps its buckets, for the shelves he walks in under) */)) return tideCheck(stage, opts, validateStage);
   // (a tower where his friend goes the other way: each stone only while it is there, waysCheck.ts, ENG-BOTS2)
   if (stage.ways?.length) return waysCheck(stage, opts, validateStage, (st) => walkUnderSlotsAll(st).filter((q) => !SLOT_KNOWN.has(q.id)));
+  // (two worlds on one tree: each walked as it stands, the flowers the way between, dreamCheck.ts, DIRECT-65)
+  if (stage.dream) return dreamCheck(stage, opts, validateStage, (a, b) => jumpOK(a, b).ok, (st) => walkUnderSlotsAll(st).filter((q) => !SLOT_KNOWN.has(q.id)));
   // (steps and pads that come and go are a way on, and only those: comesAndGoes.ts, ENG-W5H)
   stage = asIfThere(stage);
   stage = climbView(stage); // (ENG-W6LEAF: the stones that climb with him, and the noses that sneeze: climbView.ts)
@@ -833,6 +837,7 @@ export function validateStage(stage: GeneratedStage, opts: CheckOptions = {}): C
   if (stage.rollers?.length) { const whole = sleeperWalls(stage); if (whole.length) opts = { ...opts, whole: [...(opts.whole ?? []), ...whole] }; }
   stage = swimView(neighbourView(driftView(stage))); // (ENG-SWIM: clear water is a floor to him, openWater.ts; ENG-W6HERD: and the backs that carry him, neighbours.ts; ENG-W6BASKET: and the raft that drifts)
   stage = swoopView(stage); // (ENG-SWIM: a flight, flown: swoopView.ts)
+  stage = troopView(stage); // (ENG-W5E: thrown from hands to hands: troopView.ts)
   stage = chairView(stage as never) as never; // (ENG-W6LIGHTS: the chairs of a wall, out, chairWall.ts)
   stage = mudDug(stage); // (ENG-W6MUD: soft mud is a way through, softMud.ts)
   stage = hallView(stage); // (the golem's halls: his hands wherever they can lie, and the doors that open only to all four, hallView.ts)
@@ -1773,8 +1778,8 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     //  at the end: a stage whose last leg runs LEFT (config.travel 'left', gen2 legs) has its shrine at its left end, ENG-27)
     const ahead = cfg.travel === 'left' ? -1 : 1;
     // (ENG-W6MUD: a stage that goes UP has no wall at its shrine, stageModes.ts `up`: he goes on both sides of it, whatever its goal)
-    // (nor has one that ends by itself and goes nowhere, `endsSelf` with `stay`: the engine lays no shrine there and stops him at none. 8-4's road goes out on both sides of its gate, and its test walks both)
-    const noWall = cfg.travel === 'up' || (!!stage.endsSelf && cfg.travel === 'stay');
+    //  Nor has one that goes nowhere (`stay`: 7-9, 8-7, 8-8), the same bounds in stageModes.ts: 8-7's petals lie all along its foot. realPlay.test.ts holds this to the engine's own walls
+    const noWall = cfg.travel === 'up' || cfg.travel === 'stay';
     if (cfg.objectiveType !== 'ascent' && !noWall && stage.exitTotemX > 0 && (c.x - stage.exitTotemX) * ahead > PAST_SHRINE) errors.push(`${c.type} #${c.id} lies past the shrine, where he cannot go`);
     // (ENG-W6MUD: in the open where it is laid, not at the top of the water it is fetched from)
     const at = asLaid(c);
