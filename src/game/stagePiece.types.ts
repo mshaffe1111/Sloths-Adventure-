@@ -279,7 +279,7 @@ export interface StagePiece {
   /** (ENG-W5T) what stands under his feet here throws up no dust: a leaf (engine.ts spawnJumpDust) */
   dustless?(x: number, y: number): boolean;
   /** (ENG-W5T) the hour turns when this piece says, not at a place: to the painting `set`, `k` of the way (0..1), once `near` is true so far that its strips are to be fetched. Null: not this piece's */
-  hourBy?(): { set: string; k: number; near: boolean } | null;
+  hourBy?(): { set: string; k: number; near: boolean; /** a light laid into the first one's paint as it is made ready, 'r, g, b, a' (scenery.ts LIT) */ lit?: string } | null;
   /** one fixed step (dt s) */
   step(dt: number, host: PieceHost): void;
   /** it has him on his back: his thumb does nothing for this step, and what he holds is his again after (pieces/copyHandPiece.ts) */

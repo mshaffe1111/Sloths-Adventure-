@@ -2224,9 +2224,13 @@ function fitKey(img: Layer, sky: Layer | null, pitch: number, dh: number, k: num
 
 /** a set's grade may name a later hour come over its trees: 'hour:w6honey|<the look's own grade>' (hourRow.ts); its far strip and sky are that hour's own and stand undyed */
 const LATE = 'hour:';
-const plainGrade = (g: string): string => (g.startsWith(LATE) ? g.slice(g.indexOf('|') + 1) : g);
+/** ... or a light laid INTO the paint (ENG-W5T, 8-1's evening gold): 'lit:255, 150, 24, 0.7|<the look's own grade>', by the blend that leaves its darks dark ('overlay'), which a phone can't do every frame: here it is
+ *  done once, as the strip is fitted to the screen. All the strips take it, the far one and its sky too */
+const LIT = 'lit:';
+const plainGrade = (g: string): string => (g.startsWith(LATE) || g.startsWith(LIT) ? g.slice(g.indexOf('|') + 1) : g);
+const litOf = (g: string): string | undefined => (g.startsWith(LIT) ? `rgba(${g.slice(LIT.length, g.indexOf('|'))})` : undefined);
 const dyeOf = (g: string): string | undefined => (g.startsWith(LATE) ? SKY_HOURS[g.slice(LATE.length, g.indexOf('|'))]?.dye : undefined);
-const partGrade = (part: 'far' | 'mid' | 'near', g: string): string => (part === 'far' ? plainGrade(g) : g);
+const partGrade = (part: 'far' | 'mid' | 'near', g: string): string => (part === 'far' && !g.startsWith(LIT) ? plainGrade(g) : g);
 
 /** a fit for a strip not in view yet is made FIT_SLICES columns, one a turn, so no frame of play carries a whole one: here is the one going */
 const FIT_SLICES = 6;
@@ -2286,6 +2290,16 @@ function makeFit(img: HTMLImageElement, sky: Layer | null, pitch: number, dh: nu
     c.fillRect(0, 0, cv.width, cv.height);
     c.globalCompositeOperation = 'destination-in';
     drawAside(c, img, layerWpx(img), layerH(img), 0, oy, bw, d);
+  }
+  // (the light, and what was clear cut clear again by the strip's own shape: a copy of just these columns)
+  const lit = litOf(fitGrade);
+  if (lit) {
+    const x0 = sliced ? Math.round((bw * part!.n) / FIT_SLICES) : 0, w = (sliced ? Math.round((bw * (part!.n + 1)) / FIT_SLICES) : cv.width) - x0, own = document.createElement('canvas');
+    own.width = Math.max(1, w); own.height = cv.height; own.getContext('2d')!.drawImage(cv, x0, 0, w, cv.height, 0, 0, w, cv.height);
+    c.globalCompositeOperation = 'overlay'; c.fillStyle = lit; c.fillRect(x0, 0, w, cv.height);
+    // (only these columns: 'destination-in' clears all it does not cover)
+    c.save(); c.beginPath(); c.rect(x0, 0, w, cv.height); c.clip(); c.globalCompositeOperation = 'destination-in'; c.drawImage(own, x0, 0); c.restore();
+    own.width = own.height = 0;
   }
   c.globalCompositeOperation = 'source-atop';
   c.fillStyle = plainGrade(fitGrade);
@@ -2786,9 +2800,9 @@ export function setHourBackdrop(world: number, trees: string, at: string, xAt: n
 /** one whole painting passes over into another where he stands (hourRow.ts HourOut): `next` null, only `at` is held; `turned`, it is the second one, there for good */
 /** the sets a level passes to later without a row of its own (a piece's: StagePiece.hourBy): their files are fetched while nothing waits for them */
 export function laterSets(stems: readonly string[]): void { if (rowSets.length !== stems.length || rowSets.some((q, i) => q !== stems[i])) rowSets = [...stems]; }
-export function setWholeBackdrop(world: number, at: string, next: string | null, k: number, turned = false): void {
+export function setWholeBackdrop(world: number, at: string, next: string | null, k: number, turned = false, /** a light laid into the first one's paint, 'r, g, b, a' (LIT) */ lit?: string): void {
   const g = lookFor(world).grade, base = rgba(g[0], g[1]);
-  setLightBackdrop(world, { a: at, b: next ?? at, k: next ? k : 0, gradeA: base, gradeB: base, xA: turned ? 0 : null, xB: next ? 0 : null, rise: true, even: true });
+  setLightBackdrop(world, { a: at, b: next ?? at, k: next ? k : 0, gradeA: lit && !turned ? `${LIT}${lit}|${base}` : base, gradeB: next ? base : lit && !turned ? `${LIT}${lit}|${base}` : base, xA: turned ? 0 : null, xB: next ? 0 : null, rise: true, even: true });
 }
 /** the light's passage as it is drawn now, for the tests and the stills */
 export const lightBackdropNow = (): { a: string; b: string; k: number } | null => (light ? { a: light.pair.a, b: light.pair.b, k: light.k } : null);
