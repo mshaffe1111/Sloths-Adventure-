@@ -275,7 +275,7 @@ export interface PieceHurt {
 }
 
 /** `need` in each of `rounds`; he is in `round` (0 first) and has `read` of its; so many more would be his this very moment: `glows` */
-export interface PageCount { rounds: number; round: number; need: number; read: number; glows: number }
+export interface PageCount { rounds: number; round: number; need: number; read: number; glows: number; /** (ENG-W6HERD) plain round windows, no page in them (guardian.ts) */ plain?: true }
 
 /** one piece running on this stage */
 export interface StagePiece {
