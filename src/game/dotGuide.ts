@@ -96,6 +96,8 @@ export interface GuideLine {
    * the HUD said 51/116 as Dot said "Still 68" (QA, 5-3, v198)
    */
   counted?: boolean;
+  /** HELP for one who struggles, and whoever sends it said so (PieceHost.help, GuideOpts.lost): Tips says it as it says help after struggle, whatever its key is called (dotGuideHelp.ts helpAllows; ENG-W6MUD, 12-26) */
+  help?: true;
   /** the thing it introduces for the first time (dotTips.ts FIRST_OF): "Tips" says it once per save */
   mech?: string;
   /** its data NAMES that thing (StageHint.thing, a kit's tip: engine.ts GuideOpts.thing): it is the thing's teach, and Tips says it only
