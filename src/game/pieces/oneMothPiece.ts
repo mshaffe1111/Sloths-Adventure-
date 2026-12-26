@@ -29,6 +29,7 @@ export class OneMothPiece implements StagePiece {
   constructor(host: PieceHost, private readonly rows: readonly MothRow[], great?: GreatMoth) {
     this.legs = rows.map((r, i) => (r.along ? new AlongPiece(host, r) : r.lamps ? new MothLightPiece(host, r) : r.meets ? new MothMeetPiece(host, r) : r.quiet ? new MothQuietPiece(host, r) : r.fly ? new MothFlyPiece(host, r) : new MothPiece(host, [r], i === rows.length - 1 ? great : undefined)));
     // (as he first meets her, and where she is quiet, her face is that part's own)
+    { const q = this.legs[0]; if (q instanceof MothFlyPiece) q.comes(rows[0].x, rows[0].y); } // (a trial that begins there)
     let k = 0; this.legs.forEach((q, i) => { q.quiet = i !== 0; if (q instanceof MothMeetPiece || q instanceof MothQuietPiece || q instanceof MothFlyPiece) return; const mood = MOOD[Math.min(k++, MOOD.length - 1)]; if (q instanceof MothLightPiece) q.mood = mood; this.her(i).mood = mood; });
   }
   get leg(): Leg { return this.legs[this.at]; }
@@ -63,8 +64,10 @@ export class OneMothPiece implements StagePiece {
     if (to === this.at || (this.leg instanceof MothPiece && m.mode === 'away' && m.t < AWAY)) return;
     // (she flies there from where she is)
     const from = { x: m.x, y: m.y };
-    this.leg.quiet = true; this.leg.leaves(); this.at = to; this.leg.quiet = false;
+    const before = this.leg; before.quiet = true; before.leaves(); this.at = to; this.leg.quiet = false;
     { const r = this.rows[to], q = near(from.x, from.y, r.x, r.y); this.leg.comes(q.x, q.y); }
+    // (from flight to flight it is the same firefly)
+    if (before instanceof MothFlyPiece) { before.passed = this.leg instanceof MothFlyPiece && to > this.legs.indexOf(before); if (before.passed) (this.leg as MothFlyPiece).takesUp(before.fly); } if (this.leg instanceof MothFlyPiece) this.leg.passed = false;
     this.went.push({ t: host.t, to });
   }
   places(host: PieceHost): boolean { return this.leg.places(host); }
@@ -77,4 +80,4 @@ export class OneMothPiece implements StagePiece {
   }
 }
 
-export const ONE_MOTH_PIECE: PieceKind = { id: 'moth', start: (stage, host) => ((mothPaint.on = !stage.gray), stage.moths && stage.moths.length > 1 && stage.moths.some((r) => r.along) ? new OneMothPiece(host, stage.moths, stage.greatMoth) : null) };
+export const ONE_MOTH_PIECE: PieceKind = { id: 'moth', start: (stage, host) => ((mothPaint.on = !stage.gray), stage.moths && stage.moths.length > 1 && stage.moths.some((r) => r.along || r.fly) ? new OneMothPiece(host, stage.moths, stage.greatMoth) : null) };

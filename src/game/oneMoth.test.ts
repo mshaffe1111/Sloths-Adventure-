@@ -34,7 +34,7 @@ test('on every bank the one moth is in the part he is in, there within a second,
 
 test('she is crosser from part to part, and what he said in one part is not heard in the next', () => {
   const { piece } = toy(), moods = piece.legs.flatMap((q, i) => (['mothMeet', 'mothQuiet', 'mothFly'].includes(q.kind) ? [] : [piece.her(i).mood ?? 0])); // (as he first meets her she smiles, where it is quiet she is quiet, and after the firefly she has forgotten that she is cross)
-  assert.equal(moods.length, piece.legs.length - 3);
+  assert.equal(moods.length, piece.legs.length - 4);
   assert.ok(moods.every((q, i) => !i || q > moods[i - 1]), moods.join(' '));
   for (const q of piece.legs) { (q as unknown as { said: unknown }).said = { text: 'Sorry!', t: 0 }; q.leaves(); assert.equal((q as unknown as { said: unknown }).said, null); }
 });
@@ -59,7 +59,7 @@ test('who grabs her and never flicks stands again, in every entry of the menu an
       tried++;
     }
   }
-  assert.equal(tried, 3 * (9 + 1 + 1 + 1 + 1 + 4)); // (the light that flies away is one more in the whole; lamp, flower, lamp one more in it and at the lamps)
+  assert.equal(tried, 3 * (10 + 1 + 1 + 1 + 1 + 4)); // (the light that flies away is two more in the whole; lamp, flower, lamp one more in it and at the lamps)
 });
 
 test('with every petal she is not cross at the end: she waits by the edge, flies him round the great moon and sets him on it, and they fly on together; one petal short she wears the three he has, and she goes', () => {
