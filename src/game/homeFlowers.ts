@@ -43,8 +43,8 @@ export const HOME = {
   stays: 90,
   /** (each: from the tree, and from the jar in his hand as he turns round at a dead end, where the way is short) the first light comes down to him and round before his face, so long, and is at the nearest low flower so long after it set out, or before he comes this near (s; s; px); and the third head of a road, if it has more than three, throws him straight up first, so long and so high (s; px) */
   greets: [1.1, 0.4], first1: [2, 1], sooner: [260, 110], up2: 0.5, high2: 120,
-  /** THE COLD ONE IN THE DARK: so long beside it, and it is warm (s); this near (px); slower than this he sits, a thumb that only rests on the glass too (px/s); and over its arch he floats, slower still */
-  warms: 3, beside: 90, still: 25, arch: 2.2,
+  /** THE COLD ONE IN THE DARK: so long beside it, and it is warm (s); this near (px); slower than this he sits, a thumb that only rests on the glass too (px/s); and over its arch he floats, slower still (2.6, and a look of 3 s from its top: the ordinary player's 125 s, stageQuality.test.ts) */
+  warms: 3, beside: 90, still: 25, arch: 2.6,
   /** in the dark half he floats: every throw takes so many times as long */
   floats: 1.25,
   /** and every head there has so much more patience: in the dark he looks first and flicks then (s) */
