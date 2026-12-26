@@ -205,7 +205,8 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
   8: ([
     // (8-1 is a direct level (direct/level81.ts): the hill's shadow comes after him, and the great leaves fold in it; the shrine alone opens its exit)
     { ...S('sprint', 'As the Light Goes', 'The sun is going down. Stay in what is left of it.'), end: 'stay in the sun', untimed: true },
-    S('harvest', 'Night Blooms', 'Gather the pale night blooms by firefly light.'),
+    // (8-2 is a direct level (direct/level82.ts): two worlds on one tree; nothing is counted. The words: the lead's pick, 12-25)
+    { ...S('sprint', 'Night Blooms', 'Hold on to a flower. Then let go.'), end: 'wake up by the\u00a0door', untimed: true },
     S('vine_runner', 'Long Swings', 'Swing through the dark treetops.'),
     // (8-4 is a direct level (direct/level84.ts), out and home again; its words and its star the lead's, 12-25)
     { ...S('sprint', 'Lights Out', "A jar of lights, and it's past their bedtime."), travel: 'stay', end: 'take the lights home\u00a0to\u00a0bed', untimed: true },

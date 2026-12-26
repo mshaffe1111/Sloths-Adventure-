@@ -104,9 +104,9 @@ function roadFaults(st: GeneratedStage): string[] {
 }
 
 test('spread out (Matt, 2026-10-30): the long petal-free stretches are few; every world but its special stages runs at most 2 screens without a petal', () => {
-  // (4-D and 8-2 hold no petals by design: Dot's stage and 8-2's night blooms; 1-7's long liana run is left to the swing checks)
+  // (4-D holds no petals by design: Dot's stage; 1-7's long liana run is left to the swing checks)
   // (5-M, Meeca's stage, holds none either; till 12-26 it passed unseen: it has no exit, and start to nowhere was 0 px)
-  const open = new Set(['4-D', '5-M', '8-2', '1-7']);
+  const open = new Set(['4-D', '5-M', '1-7']);
   const long: string[] = [];
   for (const l of levels) {
     if (open.has(l.id)) continue;

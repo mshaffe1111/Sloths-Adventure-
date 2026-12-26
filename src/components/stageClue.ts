@@ -102,7 +102,7 @@ export const STAGE_CLUES: Record<string, StageClue> = {
   '7-10': C('An Unfinished Sentence', 'The Golem is still working on his sentence. He waves you on, slowly.'),
   // ── World 8 · Twilight Treetops (Dot is back)
   '8-1': { ...C('Fireflies', 'The fireflies come out one by one. Flicker nods to each of them.'), less: { title: 'Held Open', text: "Somebody tied a leaf open, up high. I'd love to know who." } },
-  '8-2': C('Night Blooms', 'The night blooms only open after dark. They understand slow.'),
+  '8-2': C('Night Blooms', 'Two big orange eyes looked at you. They have shut again.'),
   '8-3': C('Moon Shadow', 'Something passes in front of the moon, and the whole branch goes dark.'),
   '8-4': { ...C('A Dark Jar', 'The jar is dark now. It is a little heavier than an empty jar.'), pic: DARK_JAR },
   '8-5': C('Hover-Sitting', 'Dot rests on your head. She says it is hover-sitting. It is sitting.'),

@@ -1,0 +1,3 @@
+import { hand as good } from './hand8.mjs';
+export async function hand(o) { const w = [], iv = setInterval(async () => { const q = await o.page.evaluate(() => { const e = window.__toy.engine(), h = e.pieces.find(q=>q.kind==='dream'); return [h.world, e.pieceHost.view.w]; }).catch(() => null); if (q) w.push(q); }, 250); await good(o); clearInterval(iv);
+ for (const k of ['road','hill']) { const v = w.filter(q => (q[0]==='hill') === (k==='hill')).map(q=>q[1]).sort((a,b)=>a-b); console.log(k, 'view width px: least', v[0]?.toFixed(0), 'median', v[v.length>>1]?.toFixed(0), 'most', v[v.length-1]?.toFixed(0)); } }
