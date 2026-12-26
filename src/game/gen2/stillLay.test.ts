@@ -18,7 +18,7 @@ import type { FilledSocket, PropDef, SectionTemplate, StageSink, WorldKit } from
 import { STILL, STILL_RULE, STILL_TAG, calmFor, clipWatches, hideSocket, stillEmitters, stillFaults, stillProps, watchSocket, watchedRun, type CalmBand, type StillRow } from './stillLay.ts';
 import { W6_CALM, W6_STILL } from './worlds/w6.ts';
 import { W8_STILL } from './worlds/w8.ts';
-import { rolledOf } from '../rolledSample.ts';
+import { rollAgain, rolledOf } from '../rolledSample.ts';
 
 const G = 580;
 const plat = (id: number, x: number, width: number, y = G, type: Platform['type'] = 'solid'): Platform => ({ id, x, y, width, height: 90, type });
@@ -166,6 +166,7 @@ function proveStill(name: string, st: Built): { zones: number; hides: number } {
   return { zones: watch.length, hides: bushes.length };
 }
 
+rollAgain('8-1'); // (World 8 is laid by hand since 12-26: its old roll is asked. 6-2's and 8-2's kits build no stage any more)
 for (const [id, what] of [['6-2', "World 6's watched water"], ['8-2', "World 8's roosts"], ['8-1', "World 8's sleeping-bat run"]] as const) if (rolledOf([id]).length) {
   test(`${what} (${id}, as the game builds it, 6 rolls, both settings): every stretch is fair and the watcher's rule holds on it`, () => {
     let zones = 0;
