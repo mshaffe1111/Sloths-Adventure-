@@ -159,7 +159,7 @@ export class HomeFlowersPiece implements StagePiece {
     this.waits = this.fresh.holds() ? this.waits + dt : 0;
     stepHome(r, s, this.holdsHim() ? 0 : dt, p, this.easy, (e, i) => {
       this.note(e, i, p.x);
-      if (e === 'wakes') { this.flash = 1; sound.playFlowerPickup(3); } else if (e === 'nods') { sound.playPot(s.awake); if (s.awake === 1 && s.phase === 'out' && !r.turns && !this.warned) { this.warned = true; host.say?.(HOME_SAYS.oneLeft); } } else if (e === 'last') sound.playWhoosh();
+      if (e === 'wakes') { /* (he has done it: what was said about it goes, READ-2, 12-26) */ host.passTip?.(HOME_SAYS.hop); host.passTip?.(HOME_SAYS.oneLeft); this.flash = 1; sound.playFlowerPickup(3); } else if (e === 'nods') { sound.playPot(s.awake); if (s.awake === 1 && s.phase === 'out' && !r.turns && !this.warned) { this.warned = true; host.say?.(HOME_SAYS.oneLeft); } } else if (e === 'last') sound.playWhoosh();
       else if (e === 'turns') sound.playPot(3); else if (e === 'bed') chord(0, 7, 12); else if (e === 'lit' && i >= 0 && s.phase === 'home') sound.playPot(5); else if (e === 'dark') sound.playWhoosh(); else if (e === 'home') sound.playExitChime();
       else if (e === 'lifts') { sound.playBounce(); chord(7, 12); }
       else if (e === 'flies') { sound.playPot(6); this.comes(i, r.turns ? { x: p.x, y: p.y - 24 } : { x: r.bed.x + dirOf(r) * 20, y: r.bed.floor - (r.foot ? 200 : 300) }); } else if (e === 'first') { chord(12, 16, 19); this.flash = 1; this.ring0 = { x: r.flowers[i].x, y: headOf(r.flowers[i]).floor, t: 0 }; } else if (e === 'again') sound.playBounce();
