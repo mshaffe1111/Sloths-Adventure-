@@ -37,7 +37,7 @@ const play = ([s, sure, seed]) => {
     const k0 = f.walk ? f.k + 1 : f.k, r0 = f.roads[k0], f0 = r0?.fell ?? 0; was(dt); t += dt;
     if (m.done) return;
     if (now() !== part && !f.lift) { m.parts.push(+(t - t0).toFixed(1)); t0 = t; part = now(); }
-    if (r0 && r0.fell > f0) { m.lost++; m.where.push(`road ${Math.ceil(k0 / 2)}`); hand.lost(t); }
+    if (r0 && r0.fell > f0) { m.lost++; m.where.push(`road ${Math.ceil(k0 / 2)} at ${Math.round(e.player.x)}, for stand ${hand.aim}${r0.last && r0.last === r0.row.chase?.home ? ' (the boulder)' : ''}`); hand.lost(t); }
     for (const q of f.log.splice(0)) if (q.what === 'caught' || q.what === 'burn') { m.lost++; m.where.push(`wall ${f.k + 1}`); hand.lost(t); }
     if (!Number.isNaN(f.over)) { m.parts.push(+(t - t0).toFixed(1)); m.done = t; pad({}); return; }
     const q = f.lift ? {} : hand.next(t); if (q.flick) flick(q.flick); else if (f.on || f.lift) pad({}); else pad(q.pad ?? {});

@@ -1,3 +1,5 @@
+**PAUSED 12-26. What is done, half done and open: `reference/handoffs/ENG-W5H.md`. The tables below are from before READ-2's read.**
+
 # 9-5 LAVA STEPS, THE WHOLE LEVEL (ENG-W5H, Sat 12-26)
 
 **State:** the full level stands, both settings, in gray and in ART-W6's paint: seven walls, and four roads between them. `python3 tools/testlink/build.py --toy w95l`; in the game `window.__play('9-57')` (paint) or `'9-56'` (gray). Base main b1670be5f.

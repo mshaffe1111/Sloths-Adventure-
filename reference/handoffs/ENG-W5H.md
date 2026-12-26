@@ -1,7 +1,22 @@
-# ENG-W5H: turnover (Sat 12-26)
+# ENG-W5H: turnover (Sat 12-26, PAUSED by the lead)
 
-**State:** 9-5 stands whole on t-eng-w5h: seven walls, four roads, both settings, gray (`9-56`) and paint (`9-57`); page `--toy w95l`. All about it: `reference/qa-reports/ENG-W5H/9-5/REPORT.md`, its first part.
-**Next step:** SCOUT-W7's cold read; then the join to World 9's list (`direct/world9.ts`, on t-eng-w9fire) as 9-5.
+**State:** 9-5 stands whole and plays: seven walls, four roads, both settings, gray (`9-56`) and paint (`9-57`); page `--toy w95l`. Last hash of the game's own files: 721638025d7d08d6110c8c9539cf4f8a0bb95017 (what comes after it is notes and one tool's print).
+**No new work until the lead writes "go on".** The order then (lead, 12-26, after READ-2's read, t-read-2 8c13052d16):
+1. Lava puts him back everywhere: DONE. 2. No petal, no lizard's look, no road leads to a dead end: DONE. 3. A lean and a flick together are one hop, a flat flick is never lost: DONE.
+4. The second road to a third; 5. wall five's rule shown on two plates first; 6. why the last wall costs hearts sideways: NOT in the game. Half done in `reference/qa-reports/ENG-W5H/9-5/next-step.patch`.
+
+**Next step:** `git apply reference/qa-reports/ENG-W5H/9-5/next-step.patch`. In it, untested as a whole: the road cut from 14 plates to 5; a small wall `shown` before `lead`; the road's boulder is tired after it has had him 3 times and sleeps; help at the last wall after the first miss; a late thumb for the model hands (`play95.ts 300 child --late 2`). TWO THINGS DO NOT WORK YET:
+- The level does not lay: flipFaults refuses `shown`, because he has no way of flicks to the boulder's own step (B at the right). It is meant so: only the boulder goes there. Allow it in flipFaults for a step only the boulder reaches, or lay B where he can come.
+- The search says he can get stuck in `shown` (109 states): find out from which, before it goes in.
+Then DIRECT-54 reads it fresh; READ-2 leaps off at the right again.
+
+**Open, and what I don't trust**
+- The boulder on the road (third road's way home) never gets easier; one play by touch fell 13 times there. The cure is in the patch.
+- Model hands press without delay. With 1 to 3 steps of delay many did not get home at all. "All home" (600 of 600 and more) is true of quick hands only.
+- The last wall sideways cost ART-W6's play three hearts: not looked at.
+- The full test list was stopped before its end, in World 3's rolled stages: 4481 passed; artUse red was mine, cured and green; R-165.312 is a TODO on main. It began before most of this afternoon's changes. After them I ran flipStep and plateRoad only.
+- Not run on the last hash: drawcheck (it passed at 3 PM, before the cliffs and ART-W6's last paint), a phone. "Harder than World 8" is the lead's question.
+- REPORT.md's tables are from before the cliffs, the shorter gaps and the cut road.
 - Level `src/game/direct/level95.ts`; roads `src/game/plateRoad.ts`; piece `src/game/pieces/flipPiece.ts`; tests `src/game/plateRoad.test.ts`, `flipStep.test.ts`.
 - Played whole: with no screen `npx tsx tools/engine/play95.ts 300 child [easy]` (a second a play); by touches `node tools/testlink/w95whole.mjs <out> [--child] [--easy]`. One hand for both: `tools/engine/hand95.ts`.
 - One play in 300 found the real faults (he beside the boulder on one plate). Run hundreds, and trace each that does not come home.
