@@ -1,8 +1,16 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Fri 12-25, 6:04 PM ET. STOPPED 6:15 PM on Matt's word.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. RUNNING since Sat 12-26, 1:04 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it; REPORTED = a helper said so. Every time comes from `date`.
 The lead's branch: `claude/practical-hopper-ddpvwh` (the only one this session may push). Helpers read RULES.md, cards and methods from `ccr-30301e37-pzupmq`.
 Everything before, with every hash and ruling: `reference/archive/status/2026-12-25-0517pm.md`, and the pages it names.
+
+## TODAY (Sat 12-26). Matt, 1:04 PM: "So let's start for today, and let's get some major progress and some releases. I'm in the mood to merge."
+24 lanes started 1:10 PM; every ruling below was sent then.
+1. **0.10.27, first:** main b1670be5f + 8-7 + 8-8 only. Joiner ENG-W6MUD (t-eng-w6mud-27), second reader REL-52, cold read SCOUT-W6; ENG-W6A's small cures if green by 3:00 PM. The lead plays the head, then opens the PR.
+2. **0.10.28, tonight:** whichever of 8-1 (ENG-W5T), 8-2 (DIRECT-65), 8-4 (DIRECT-68), 8-6 (ENG-SWIM) are green; READ-2 reads.
+3. **World 8 closed:** 8-3 (ENG-W5E), 8-5 (ENG-W5F + ART-W6), 8-9 (ENG-W6BASKET), 8-10 (DIRECT-62).
+4. **World 9 into full levels:** 9-1 ENG-W6LEAF, 9-2 ENG-W5G, 9-4 and 9-3 ENG-W9FIRE, 9-5 ENG-W5H, 9-7 ENG-STEPFOOT, 9-8 ENG-W5D; SCOUT-W7 reads. Word from each at 4:00 PM. 9-6 (ENG-W7DIG) not started.
+5. The lead's pages for him: 8-7, 8-4, 8-3, gray 9-8.
 
 ## MATT'S WORDS THAT STEER
 - 12-25, 5:21 PM: "Going to have an early day. Lets stop at 615p". Every lane pushed its work, wrote a turnover note and stopped. No lane look is set. Start again on his word.
