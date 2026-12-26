@@ -1,8 +1,12 @@
 <!-- the first line is the pull request's title; the text starts under it. ___ : still to come -->
-# 0.10.27: "Everybody to bed": 8-7 and 8-8 made by hand, the first two of World 8's new nights
+# 0.10.27: Everybody to bed (8-7 and 8-8)
 
 **0.10.27, "Everybody to bed".** Head: `t-eng-w6a`, frozen at `4f48819113c5dd87c27eb3c493d8579a6a3bce54` (tree `ebb640afff173fdfe46eeb405dc1895c7834c7c3`). Its full run on GitHub: 51998918387: ___. Built on 0.10.26 (PR #103, main `b1670be5fa1bc4610ffd698127ad79426233b890`, which is in it).
 **Merging:** please use **"Create a merge commit"** (the other two buttons would stop the live site from publishing).
+
+![8-7, The Tallest Tree](https://github.com/mshaffe1111/Sloths-Adventure-/blob/ace7dc148cc4a8d622c67c9ef9af3df97edcf3e9/reference/pictures/0.10.27/8-7.jpg?raw=true)
+
+![8-8, Light Sleepers](https://github.com/mshaffe1111/Sloths-Adventure-/blob/ace7dc148cc4a8d622c67c9ef9af3df97edcf3e9/reference/pictures/0.10.27/8-8.jpg?raw=true)
 
 ## What a player gets
 - **8-7, "The Tallest Tree", is a new stage.** Seven little ones have walked off in their sleep. Where Pokey stands, they turn round; where he hangs across a gap, they walk home over his tummy. He goes out for them, brings them back, and takes them up through the tree to bed. Then one more comes, eyes shut. The third star: all seven brought home by him.
