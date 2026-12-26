@@ -9,19 +9,19 @@ import { FIRE } from './fireLine.ts';
 import type { EmberBranchPiece } from './pieces/emberBranchPiece.ts';
 import type { StickInsectPiece } from './pieces/stickInsectPiece.ts';
 import { REACH_FIRE, RealReach } from './realReach.ts';
-import { sideOf, STICK, stickFaults } from './stickInsect.ts';
+import { dry, newStick, rainOver, sideOf, STICK, stepStick, stickFaults, type StickRow } from './stickInsect.ts';
 import { handFor, WHO, won } from '../../tools/difficulty/fireHands.ts';
 import { fireRun } from '../../tools/inspect/fireBots.ts';
 import { FIRE_SKILL } from '../../tools/inspect/fireSkill.ts';
 
 const SETS = ['normal', 'easy'] as const;
 const on = (set: (typeof SETS)[number] = 'normal') => { const r = chairToy(LEVEL_93, level93Layout, set), P = (k: string) => (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === k); r.safe = false; return { r, K: P('stick') as unknown as StickInsectPiece, B: P('emberBranch') as unknown as EmberBranchPiece }; };
-/** he rides insect `i`, on the right side each time (or, `wrong`, never moving), and what the step he goes with it is: where he is on it stays the same */
-const ride = (o: ReturnType<typeof on>, i: number, wrong = false, most = 1200) => {
+/** he rides insect `i` to its `home`, on the right side each time and under its leaf when it rains (or, `wrong`, never moving); and what the step he goes with it is: where he is on it stays the same */
+const ride = (o: ReturnType<typeof on>, i: number, wrong = false, most = 2600) => {
   const root = o.K.roots[i], s = o.K.runs[i]; let n = 0, wait = 0, slip = 0; const hung: boolean[] = [];
   while (s.phase !== 'home' && n++ < most) {
-    const p = o.r.p, under = !!p.hanging, at = p.x - root.x0, q = o.K.fires.list.find((f) => f.phase === 'fly' && !f.past && f.x > p.x - 10 && f.x - p.x < 190), flip = !wrong && !!q && (q.spec.side < 0) === under && wait <= 0; wait = flip ? 14 : wait - 1;
-    o.r.frame({ punch: flip }); if (!flip && (p.grounded || p.hanging) && Math.abs(p.vx) < 1) slip = Math.max(slip, Math.abs(o.r.p.x - root.x0 - at)); if (s.phase === 'steps') hung.push(!!p.hanging);
+    const p = o.r.p, under = !!p.hanging, at = p.x - root.x0, q = o.K.fires.list.find((f) => f.phase === 'fly' && !f.past && f.x > p.x - 10 && f.x - p.x < 190), best = o.K.best(i), go = wrong || under || best === null ? 0 : best - p.x, up = best !== null && under && !(q && q.spec.side > 0), flip = !wrong && wait <= 0 && ((!!q && (q.spec.side < 0) === under) || up); wait = flip ? 14 : wait - 1;
+    o.r.frame({ punch: flip, right: go > 20, left: go < -20 }); if (!flip && Math.abs(go) < 20 && (p.grounded || p.hanging) && Math.abs(p.vx) < 1) slip = Math.max(slip, Math.abs(o.r.p.x - root.x0 - at)); if (s.phase === 'steps') hung.push(!!p.hanging);
   }
   return { steps: s.k, slip, hung, n };
 };
@@ -33,13 +33,13 @@ test('an ember that runs past him to its tail tickles it, and it takes a step wi
   }
 });
 test('one that has him goes out on him: no giggle, no step, no heart; and who never gets out of the way is taken across all the same', () => {
-  for (const set of SETS) { const o = on(set); o.r.stand(o.K.roots[0].x0 + 150, T.y); const hp = o.r.p.hp; let n = 0; while (!o.K.fires.log.some((q) => q.what === 'touch') && n++ < 200) o.r.frame({}); for (let i = 0; i < 8; i++) o.r.frame({}); assert.equal(o.K.runs[0].k, 0); assert.equal(o.K.runs[0].dx, 0); assert.equal(o.r.p.hp, hp); const q = ride(o, 0, true, 1500); assert.equal(q.steps, 3, `${set}: ${q.n} steps of the clock`); assert.equal(o.r.p.hp, hp); }
+  for (const set of SETS) { const o = on(set); o.r.stand(o.K.roots[0].x0 + 150, T.y); const hp = o.r.p.hp; let n = 0; while (!o.K.fires.log.some((q) => q.what === 'touch') && n++ < 200) o.r.frame({}); for (let i = 0; i < 8; i++) o.r.frame({}); assert.equal(o.K.runs[0].k, 0); assert.equal(o.K.runs[0].dx, 0); assert.equal(o.r.p.hp, hp); const q = ride(o, 0, true, 1500); assert.equal(q.steps, o.K.rows[0].steps.length, `${set}: ${q.n} steps of the clock`); assert.equal(o.r.p.hp, hp); }
 });
 test('each ember is in sight a second or more before it can have him, wherever on it he stands; the one that follows on the same side comes at once, and he is out of its way already', () => {
   for (const set of SETS) for (const place of [40, 300]) {
     const o = on(set); o.r.stand(o.K.roots[0].x0 + place, T.y); let n = 0; while (!o.K.fires.log.some((q) => q.what === 'touch') && n++ < 300) o.r.frame({}); const log = o.K.fires.log, hit = log.find((q) => q.what === 'touch')!; assert.ok(hit.t - log.find((q) => q.what === 'glow')!.t >= FIRE.seen, `${set} at ${place}: ${(hit.t - log[0].t).toFixed(2)} s`);
   }
-  const o = on('normal'); o.r.stand(o.K.roots[0].x0 + 150, T.y); ride(o, 0); assert.deepEqual([0, 1, 2].map((k) => sideOf(o.K.rows[0], k)), [1, -1, -1]); const g = o.K.fires.log.filter((q) => q.what === 'glow').map((q) => q.t), out = o.K.fires.log.filter((q) => q.what === 'out').length; assert.equal(g.length, 3); assert.equal(out, 2, 'the third had no glow of its own'); assert.ok(g[2] - g[1] < g[1] - g[0]);
+  const o = on('normal'); o.r.stand(o.K.roots[0].x0 + 150, T.y); ride(o, 0); assert.deepEqual([0, 1, 2].map((k) => sideOf(o.K.rows[0].steps, k)), [1, -1, -1]); const g = o.K.fires.log.filter((q) => q.what === 'glow').map((q) => q.t), out = o.K.fires.log.filter((q) => q.what === 'out').length; assert.equal(g.length, 5); assert.equal(out, 4, 'the third had no glow of its own'); assert.ok(g[2] - g[1] < g[1] - g[0]);
 });
 test('who gets off it too soon is fetched: it walks back for him, step by step; put back to his flag, it is at its own side again; played again, it begins there', () => {
   const o = on(), r = o.K.roots[0], x0 = r.x0; o.r.stand(x0 + 150, T.y); let n = 0; while (o.K.runs[0].k < 1 && n++ < 600) { const p = o.r.p, q = o.K.fires.list.find((f) => f.phase === 'fly' && !f.past && f.x - p.x < 190); o.r.frame({ punch: !!q && (q.spec.side < 0) === !!p.hanging && n % 3 === 0 }); } assert.equal(o.K.runs[0].k, 1); assert.ok(r.x0 > x0 + 100);
@@ -47,20 +47,49 @@ test('who gets off it too soon is fetched: it walks back for him, step by step; 
   const q = on(), s = q.K.roots[1], y0 = s.x0; q.r.stand(y0 + 150, T.y); ride(q, 1, false, 260); assert.ok(s.x0 > y0 + 50); q.r.stand(T.r2[0] + 60, T.y); q.K.respawn({ player: q.r.p } as never); assert.equal(s.x0, y0);
   q.r.stand(y0 + 150, T.y); ride(q, 1, false, 260); const again = on(); assert.equal(again.K.roots[1].x0, y0); assert.equal(again.K.runs[1].k, 0);
 });
+test('SPARKS RAIN: each is seen a second or more before it can have him; under its leaf he is dry, and hanging from it; elsewhere on it he is hit, it costs the step and no heart; twice, and it goes on by itself', () => {
+  for (const set of SETS) for (const where of ['leaf', 'tail', 'under'] as const) {
+    const o = on(set), i = 1, s = o.K.runs[i], root = o.K.roots[i], k = o.K.rows[i].steps.indexOf('hat'); Object.assign(s, { k, won: k, dx: k * STICK.stride }); o.r.stand(o.K.roots[i].x0 + k * STICK.stride + 150, T.y); o.r.frame({}); o.r.stand(root.x0 + (where === 'leaf' ? root.x1 - root.x0 - 70 : 90), T.y); const hp = o.r.p.hp;
+    let n = 0, seen = -1, wet = -1; const was = o.K.log.length; if (where === 'under') { o.r.frame({}); o.r.frame({ punch: true }); }
+    while (s.k === k && wet < 0 && n++ < 400) { o.r.frame({}); const log = o.K.log.slice(was); seen = log.find((q) => q.what === 'rain')?.t ?? seen; wet = log.find((q) => q.what === 'wet')?.t ?? wet; }
+    assert.ok(seen > 0, `${set} ${where}: it rains`); assert.equal(o.r.p.hp, hp);
+    if (where === 'tail') { assert.ok(wet - seen >= 1, `${set}: seen ${(wet - seen).toFixed(2)} s`); assert.equal(s.k, k); n = 0; while (s.k === k && n++ < 500) o.r.frame({}); assert.equal(s.k, k + 1); assert.equal(o.K.log.filter((q) => q.what === 'wet').length, STICK.lets); } else { assert.equal(wet, -1, `${set} ${where}: wet`); assert.equal(s.k, k + 1); }
+  }
+});
+test('quiet help: who has missed often goes on after one miss, and now and then gets a step for nothing; who does his steps at the first go is never helped', () => {
+  const run = (fate: (k: number, n: number) => 'past' | 'touch') => { const r: StickRow = { branch: 0, steps: Array.from({ length: 14 }, () => 'over' as const) }, s = newStick(r); let t = 0, sent = 1, n = 0; stepStick(s, r, 1, true, false, null, false); while (s.phase !== 'home' && t < 400) { t += 1 / 30; const e = s.phase === 'ember' && s.t > 1 ? fate(s.k, n++) : null, ev = stepStick(s, r, 1 / 30, true, false, e, false); if (ev === 'send') sent++; } return { t, sent, n, missed: s.missed }; };
+  const never = run(() => 'touch'), good = run(() => 'past'); assert.equal(good.n, 14); assert.equal(good.missed, 0); assert.ok(never.n < 14, `${never.n} misses on 14 steps`); assert.ok(never.n >= 6); assert.ok(never.t < good.t * 1.35, `${never.t.toFixed(0)} s against ${good.t.toFixed(0)}`);
+});
+test('its leaf covers what is dry, and no more: he stands wholly under what is drawn', () => { for (let x = 0; x < 400; x += 5) if (dry(x, 380)) assert.ok(x > 380 - STICK.hat.back && x < 380 + STICK.hat.front, `${x}`); const rain = rainOver(0, 380); for (let x = 0; x < 380; x++) assert.ok(rain.some((q) => Math.abs(q.x - x) < 25), `nothing falls on ${x}`); });
+test('IT DARES: it stays with its eyes shut till he is past the first ember by himself, and nobody can stand on it; then it is never before him and never far behind; where he stands on ground again it goes over his head, higher than he is, and lies down as his way on', () => {
+  for (const set of SETS) {
+    const o = on(set), i = 1, s = o.K.runs[i], root = o.K.roots[i], n1 = o.K.rows[i].next!; o.r.safe = true; o.r.stand(root.x0 + 150, T.y); ride(o, i); assert.equal(s.phase, 'home'); if (o.r.p.hanging) { o.r.frame({ punch: true }); for (let k = 0; k < 14; k++) o.r.frame({}); } let n = 0; while (o.r.p.x < T.r3[0] + 120 && n++ < 200) o.r.frame({ right: true }); assert.equal(s.phase, 'afraid');
+    const at = root.x1; for (let k = 0; k < 90; k++) o.r.frame({}); assert.equal(s.phase, 'afraid', 'it does not go first'); assert.equal(root.x1, at);
+    const hand = handFor('child'); let far = 0, over = Infinity, crept = false; n = 0; while (!s.part && n++ < 1500) { const p = o.r.p; o.r.frame(hand(o.r.e as never)); if (s.phase === 'creeps') { crept = true; assert.ok(root.x1 < p.x - 40, `before him: ${root.x1 - p.x}`); if (s.t > 1.5) far = Math.max(far, p.x - root.x1); assert.ok(o.r.platforms.filter((q) => root.tops!.some((t) => t.id === q.id)).every((q) => q.broken)); } if (s.phase === 'over' && p.x > root.x0 && p.x < root.x1) over = Math.min(over, p.y - (root.y + root.thick)); }
+    assert.ok(crept && s.part === 1, `${set}: ${s.phase}`); assert.ok(far < 330, `${set}: ${Math.round(far)} px behind`); assert.ok(over >= 84, `${set}: ${Math.round(over)} px over the ground: his head is 84`); assert.equal(root.x0, n1.x); assert.equal(root.y, T.y); assert.deepEqual(o.K.log.filter((q) => ['afraid', 'dares', 'over', 'down'].includes(q.what)).map((q) => q.what), ['afraid', 'dares', 'over', 'down']);
+    o.r.stand(root.x0 + 150, T.y); const q = ride(o, i); assert.equal(q.steps, n1.steps.length); assert.ok(T.r5[0] - root.x1 >= 0 && T.r5[0] - root.x1 <= STICK.gap);
+  }
+});
+test('set back, he has lost nothing he had with it: fallen from the branch it is afraid again where it was; fallen from its back, it takes the steps he has had by itself, no ember and no rain, in under a third of a second each', () => {
+  const o = on(), i = 1, s = o.K.runs[i], root = o.K.roots[i]; o.r.stand(root.x0 + 150, T.y); ride(o, i, false, 700); const had = s.won; assert.ok(had >= 3, `${had}`); o.r.stand(T.r2[0] + 90, T.y); o.K.respawn({ player: o.r.p } as never); assert.equal(s.k, 0); assert.equal(root.x0, T.sB[0]);
+  o.r.stand(root.x0 + 150, T.y); const sent = o.K.fires.log.length; let n = 0; while (s.k < had && n++ < 200) o.r.frame({}); assert.equal(s.k, had); assert.ok(n < had * 10 + 10, `${n} frames`); assert.ok(o.K.fires.log.length - sent <= 1, 'only the next one');
+  const q = on(), b = q.K.runs[1], w = q.K.rows[1]; Object.assign(b, { phase: 'creeps', k: w.steps.length, won: w.steps.length, dx: 2200 }); q.r.stand(T.r3[0] + 100, T.y); q.K.respawn({ player: q.r.p } as never); assert.equal(b.phase, 'afraid'); assert.equal(q.K.roots[1].x1, T.sB[1] + w.steps.length * STICK.stride);
+  q.r.stand(T.r4[0] + 90, T.y); q.K.respawn({ player: q.r.p } as never); assert.equal(b.phase, 'waits'); assert.equal(q.K.roots[1].x0, w.next!.x);
+});
 test('THE ANSWER: before the hiss there is no way to the door, and it is not there; the one with the leaf that took him over climbs into its leaves behind him, and after the hiss it lets itself down over the last fire: there are never two of it; nothing to do, nothing to lose', () => {
-  const o = on(), [, was, r] = o.K.roots, [, B, C] = o.K.runs; assert.ok(o.K.rows[2].leaf && o.K.rows[1].leaf && !o.K.rows[0].leaf); o.r.stand(was.x0 + 150, T.y); ride(o, 1); assert.equal(B.phase, 'home');
-  const seen = () => [B, C].filter((q) => q.lift < STICK.leaves + 60).length; let n = 0, two = 0; while (o.r.p.x < T.r3[0] + 60 && n++ < 200) o.r.frame({ right: true }); assert.equal(B.phase, 'home', 'it is still there as he steps off'); assert.equal(C.phase, 'up');
-  o.r.stand(T.r3[0] + 180, T.y); for (let i = 0; i < 60; i++) { o.r.frame({}); two = Math.max(two, seen()); } assert.equal(B.phase, 'up'); for (const q of [was, r]) assert.ok(o.r.platforms.filter((k) => q.tops!.some((t) => t.id === k.id)).every((k) => k.broken)); assert.equal(seen(), 0);
+  const o = on(), [, was, r] = o.K.roots, [, B, C] = o.K.runs, w = o.K.rows[1]; assert.ok(o.K.rows[2].leaf && w.leaf && !o.K.rows[0].leaf); o.r.stand(T.r4[0] + 90, T.y); Object.assign(B, { phase: 'home', part: 0, k: w.steps.length }); o.K.respawn({ player: o.r.p } as never); o.r.stand(was.x0 + 150, T.y); ride(o, 1); assert.equal(B.phase, 'home');
+  const seen = () => [B, C].filter((q) => q.lift < q.up - 40).length; let n = 0, two = 0; while (o.r.p.x < T.r5[0] + 60 && n++ < 200) o.r.frame({ right: true }); assert.equal(B.phase, 'home', 'it is still there as he steps off'); assert.equal(C.phase, 'up');
+  o.r.stand(T.r5[0] + 180, T.y); for (let i = 0; i < 60; i++) { o.r.frame({}); two = Math.max(two, seen()); } assert.equal(B.phase, 'up'); for (const q of [was, r]) assert.ok(o.r.platforms.filter((k) => q.tops!.some((t) => t.id === k.id)).every((k) => k.broken)); assert.equal(seen(), 0);
   o.r.stand(T.flame, T.y); n = 0; while (!o.B.drip.done && n++ < 200) { o.r.frame({}); two = Math.max(two, seen()); } for (let i = 0; i < 45; i++) { o.r.frame({}); two = Math.max(two, seen()); } assert.equal(two, 1); assert.equal(r.y, T.y); assert.equal(C.phase, 'home');
   const sent = o.K.fires.log.length; n = 0; while (!won(o.r.e as never) && n++ < 400) o.r.frame({ right: true }); assert.ok(won(o.r.e as never), `at ${Math.round(o.r.p.x)}`); assert.equal(o.K.fires.log.length, sent);
 });
 test('it is heard: each giggle, each step, the end, counted at the speaker', () => {
   const said: string[] = [], s = sound as unknown as Record<string, (...a: unknown[]) => unknown>, names = ['playRoadStep', 'playPuzzle'], was = names.map((k) => s[k]); names.forEach((k, i) => { s[k] = (...a: unknown[]) => { const v = was[i].apply(sound, a); said.push(v === false ? 'no such sound' : k); return v; }; });
   const o = on(); try { o.r.stand(o.K.roots[0].x0 + 150, T.y); ride(o, 0); } finally { names.forEach((k, i) => { s[k] = was[i]; }); }
-  assert.equal(said.filter((q) => q === 'playRoadStep').length, 3 + 1); assert.equal(said.filter((q) => q === 'playPuzzle').length, 3); assert.ok(!said.includes('no such sound'));
+  assert.equal(said.filter((q) => q === 'playRoadStep').length, 5 + 1); assert.equal(said.filter((q) => q === 'playPuzzle').length, 5); assert.ok(!said.includes('no such sound'));
 });
 test('three thumbs to the door, both settings, none loses more than three hearts; the search player and the bots ride it; planted: one that never gets out of the way of an ember, or cannot flip, does not', () => {
-  for (const set of SETS) for (const who of WHO) { const o = on(set), hand = handFor(who); let n = 0, lost = 0, hp = o.r.p.hp; while (!won(o.r.e as never) && n++ < 30 * 120) { o.r.frame(hand(o.r.e as never)); lost += Math.max(0, hp - o.r.p.hp); hp = o.r.p.hp; } assert.ok(won(o.r.e as never) && !o.r.died, `${set} ${who}: at ${Math.round(o.r.p.x)}`); assert.ok(lost <= 3, `${set} ${who}: ${lost}`); }
+  for (const set of SETS) for (const who of WHO) { const o = on(set), hand = handFor(who); let n = 0, lost = 0, hp = o.r.p.hp; while (!won(o.r.e as never) && n++ < 30 * 190) { o.r.frame(hand(o.r.e as never)); lost += Math.max(0, hp - o.r.p.hp); hp = o.r.p.hp; } assert.ok(won(o.r.e as never) && !o.r.died, `${set} ${who}: at ${Math.round(o.r.p.x)}`); assert.ok(lost <= 3, `${set} ${who}: ${lost}`); }
   const search = () => onChairToy(LEVEL_93, level93Layout, 'normal', () => new RealReach(LEVEL_93, 1).search()), r = search(); assert.ok(r.exitReached); assert.deepEqual(r.traps.map((a) => a.key), []);
   for (const [bot, set] of [['child', 'easy'], ['middle', 'normal']] as const) { const q = fireRun(bot, set, 1, LEVEL_93, level93Layout); assert.ok(q.pass, `${bot} ${set}: ${JSON.stringify(q.rescueWhat)}`); }
   // (without its kindness: three hits, and it goes by itself)

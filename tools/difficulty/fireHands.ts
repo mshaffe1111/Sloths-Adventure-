@@ -102,12 +102,16 @@ export function branchPad(e: Game, who: Who, s: Mind): FirePad {
   if (root && stump && !under && p.x < stump.x0) { if (B.fires.list.some((q) => q.phase === 'fly' && q.spec.side < 0 && q.x > p.x - 50 && q.x - p.x < 330)) return {}; return t - s.tapped > 0.42 ? tap() : {}; }
   if (stump && under) return { right: true };
   // (there is no way on yet, and somebody is letting himself down there: he waits)
-  if (K?.runs.some((q, i) => (q.phase === 'up' || q.phase === 'down') && K.roots[i].x0 > p.x && K.roots[i].x0 - p.x < 110)) return {};
+  if (K && p.grounded && !root && K.comesTo(p.x)) return who === 'never' && t - s.hopped > 0.9 ? ((s.hopped = t), { press: true, jump: true }) : {};
   const alive = root && K ? K.roots.indexOf(root) : -1;
   if (root && alive >= 0 && K!.runs[alive].phase !== 'home') {
     if (t - s.tapped > 0.42 && (mine || (who === 'never' && t - s.tapped > 0.9))) return { ...tap(), right: false };
     if (who === 'never') return { right: p.x < root.x1 - 60 };
-    const to = (root.x0 + root.x1) / 2 - 40, d = to - p.x; return Math.abs(d) > 30 && p.grounded ? { right: d > 0, left: d < 0 } : {};
+    // (sparks rain: under its leaf; late sees it late. He walks there, and is on top for it)
+    const wet = K!.best(alive), to = wet ?? (root.x0 + root.x1) / 2 - 40, d = to - p.x;
+    if (wet !== null && Math.abs(d) > 30) { if (p.grounded) return { right: d > 0, left: d < 0 }; if (t - s.tapped > 0.6 && !mine) return { ...tap(), right: false }; }
+    if (wet === null && p.x < root.x1 - 40 && p.x > root.x0 + 100) return {};
+    return Math.abs(d) > 30 && p.grounded ? { right: d > 0, left: d < 0 } : {};
   }
   if (root && t - s.tapped > 0.42) {
     if (mine) return tap();

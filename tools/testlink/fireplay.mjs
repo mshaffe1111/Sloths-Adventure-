@@ -1,5 +1,5 @@
 /**
- * WORLD 9'S FIRE ON THE BUILT PAGE, BY ONE FINGER (ENG-W9FIRE): node tools/testlink/fireplay.mjs <toy> <out dir> [who=late,child,never] [ways=upright,sideways] [easy] [way=<its switch's name>] [stills=<every s>] [secs=<most s>] [sharp: stills twice as fine] [times=<n>: each play so often]
+ * WORLD 9'S FIRE ON THE BUILT PAGE, BY ONE FINGER (ENG-W9FIRE): node tools/testlink/fireplay.mjs <toy> <out dir> [who=late,child,never] [ways=upright,sideways] [easy] [way=<its switch's name>] [stills=<every s>] [secs=<most s>] [sharp: stills twice as fine] [times=<n>: each play so often] [log: when each piece did what]
  * The page is build.py --toy <toy>. Real touches go through the browser; the thumb (tools/difficulty/fireHands.ts) looks at the running game and says what it wants; nothing in the game is set. It prints how each play ended, its
  * seconds, hearts, the longest the finger lay still or off (s) and any page error, and exits 1 if one did not get there.
  */
@@ -56,7 +56,10 @@ const play = ([who]) => {
     // (the slow coal out of the picture, in seconds)
     const C = e.pieces.find((q) => q.kind === 'tapCoal'), v = e.camera;
     for (const c of C?.runs ?? []) if (!['wait', 'lit', 'lamp'].includes(c.phase) && (c.x < v.x || c.x > v.x + v.viewportWidth || c.y < v.y || c.y > v.y + v.viewportHeight)) { R.out = (R.out ?? 0) + dt; (R.outs ??= new Set()).add(`${c.phase} after ${c.taps} taps`); }
-    if (e.player.hp < (R.hp ?? R.hearts)) R.log.push(`${(e.gameTime - R.t0).toFixed(0)} s at x ${Math.round(e.player.x)}`); R.hp = e.player.hp;
+    if (e.player.hp < (R.hp ?? R.hearts)) { // (and how long what had him was in the picture: since it glowed, since it came out; and what he was doing)
+      const p = e.player, log = e.pieces.flatMap((q) => q.fires?.log ?? []).sort((a, b) => a.t - b.t), i = log.findLastIndex((q) => q.what === 'touch'), k = i < 0 ? null : log[i], b = k && ['glow', 'out'].map((w) => log.slice(0, i).findLast((q) => q.what === w && q.kind === k.kind)?.t);
+      R.log.push(`${(e.gameTime - R.t0).toFixed(0)} s at x ${Math.round(p.x)}${k ? ` (a ${k.kind} one, ${b.map((t) => (t === undefined ? '?' : (k.t - t).toFixed(1))).join(' s after its glow, ')} s after it came out; he was ${p.grounded ? p.ducking ? 'ducking' : 'standing' : 'in the air'}; before it: ${log.slice(Math.max(0, i - 7), i).map((q) => `${q.what} ${q.kind} -${(k.t - q.t).toFixed(1)}`).join(', ')})` : ''}`);
+    } R.hp = e.player.hp;
     if (R.still > R.most) { R.most = R.still; R.at = e.player.x; }
   };
 };
@@ -84,6 +87,7 @@ await Promise.all(jobs.map(async ([who, name]) => {
   await page.screenshot({ path: path.join(out, `${who}-${name}-end.jpg`), type: 'jpeg', quality: 85 });
   if (!end.won) { const why = await page.evaluate(() => { const e = window.__toy.engine(), of = (k) => e.pieces.find((q) => q.kind === k), R = of('lampRoad'), H = of('heat'), p = e.player; return JSON.stringify({ p: { x: p.x, y: p.y, vx: p.vx, vy: p.vy, g: p.grounded, duck: p.ducking }, held: { ...e.input.state }, road: R && { t: R.t, stood: R.stood, now: R.now?.i, run: R.now?.r, air: R.fires.list.map((q) => ({ ...q })), last: R.fires.log.slice(-4) }, heat: H?.run, finger: window.__f }); }); fs.writeFileSync(path.join(out, `${who}-${name}-why.json`), why); console.log(why.slice(0, 1500)); }
   if (!end.won || errors.length) bad++;
+  if (process.argv.includes('log')) console.log(await page.evaluate(() => { const e = window.__toy.engine(); return e.pieces.filter((q) => Array.isArray(q.log)).map((q) => `${q.kind}: ${q.log.map((k) => `${(k.t - window.__run.t0).toFixed(0)}${k.what}${k.row ?? k.stand ?? ''}${k.k === undefined ? '' : `.${k.k}`}`).join(' ')}`).join('\n'); }));
   console.log(`${who} ${name}${easy ? ' easy' : ''}: ${end.won ? 'WON' : 'NOT WON'} in ${end.t.toFixed(1)} s, x ${end.x}, hearts ${end.h0} -> ${end.hp}, thumb still at most ${end.most.toFixed(1)} s (at x ${end.at}), the slow coal out of the picture ${end.out.toFixed(1)} s${end.outs ? ` (${end.outs})` : ''}${end.lost ? `; a heart at ${end.lost}` : ''}${end.again ? `; ${end.again} lost moves sent again` : ''}${errors.length ? ` ERRORS ${errors.slice(0, 3).join(' | ')}` : ''}`);
   await ctx.close();
 }));

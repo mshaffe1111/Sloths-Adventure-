@@ -200,3 +200,35 @@ The draw check sets him down where every lamp before him is cold and counts a bl
 
 ## Learned
 A picture may be drawn before the first step: no number a piece draws with may start as none. And look at what a check measured before believing its PASS: 0.02 screens a frame was the whole story.
+
+# 9-3 whole, in gray (Sat 12-26, 4:10 PM ET)
+Page: `--toy w93`. Pictures 93-9 to 93-12. The two things only it can do (the lead's yes, 3:07 PM):
+
+| Beat | What happens |
+|---|---|
+| 6 it has knees | five steps on the first one, no leaf |
+| 7 it shares its leaf | sparks rain out of high leaves; it opens its leaf over the end of its back, and there he is dry (or hanging under it). First the rain alone, then with an ember from below: over, and under the leaf. A spark that has him costs the step, no heart |
+| 8 he goes first | the next branch burns: hat pulled down, eyes shut, it shivers and stays. He goes alone. Past the first ember, it creeps after him and stays close; when he goes under, it pulls itself up |
+| 9 it dares | on the ground beyond it climbs over his head to the front, lies down, and carries him on |
+| 10 who comes | the pot, the hiss, and it comes down face first over the last fire |
+
+The answer: it comes for him as he went first for it. No word anywhere.
+
+Set back, he keeps every step he has had with it: it takes them again by itself, 0.22 s each. Its legs have knees, and feet with two toes that hold the leaves.
+**Quiet help:** two misses, and it goes by itself; who has missed often, after one, and now and then a step for nothing. The never-dodging thumb was 203 s on Normal, now 177 to 190.
+
+| By me | Result |
+|---|---|
+| Child's thumb, Normal | 121.3 s upright, 120.5 s sideways, no heart lost |
+| ... the build before (only the picture at the fright differs) | late 117 s both ways; Easy child 127.9, late 125.7; never-dodging 177.2 and 179.8 on Normal (3 hearts of 5 lost), Easy sideways 182.3 (none) |
+| Easy, never dodges, upright, this build | 190.3 s, no heart lost: ten seconds over three minutes |
+| Longest still thumb | 3.7 s |
+| Bots, all five, both settings | 16 of 16; the child bot 204 s on Normal |
+| stickInsect, emberBranch, fireDraw, clawRoot, pieceSounds, ciTests, lampRoadReach, fireLine, tapCoal | all pass; the search player gets through with no trap |
+| tsc; generalitycheck; smoke | 0; PASS; OK |
+
+**What a child may not see:** why it is afraid (nothing says it but the burning branch before it). Embers fly past it while it creeps, and it only lifts itself when he hangs.
+**Not checked:** a cold reader; drawcheck (it is gray); a real phone; sounds by ear; the full suite, the lock. x 4310 in 9-4: a child sees that coal glow 2.1 s and fly 1.6 s; left as it is.
+
+## Learned
+Helping only after a fail does not shorten a level for who fails half the time by luck: count misses, not failed steps. And a creature that follows him has to be followed by the picture upright: 120 px behind him it was simply not there.

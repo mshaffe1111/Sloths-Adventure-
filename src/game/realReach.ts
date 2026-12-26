@@ -1708,14 +1708,24 @@ export class RealReach {
     // (a branch that is somebody: from where he has got on it he rides it across, out of the way of each ember by a tap; where it is then he can get off. One that lets itself down is there from then on)
     const sticks = all.find((q) => q.kind === 'stick') as unknown as StickInsectPiece | undefined;
     sticks?.runs.forEach((s, i) => {
-      const r = sticks.roots[i], id = r.tops![0].id, pl = sim.platforms.find((q) => q.id === id)!, a = [...this.reached.values()].find((q) => q.kind === 'p' && q.id === id);
+      const r = sticks.roots[i], id = r.tops![0].id, pl = sim.platforms.find((q) => q.id === id)!, a = [...this.reached.values()].findLast((q) => q.kind === 'p' && q.id === id && q.a! < r.x1 && q.b! > r.x0), next = sticks.rows[i].next;
+      // (it was afraid, and he has gone first: on the ground over there he waits, and it comes and lies down as his way on)
+      if (next && !s.part && ['home', 'afraid', 'creeps', 'over'].includes(s.phase)) {
+        const g = this.standingNear(next.lands[0] + 60, next.lands[1] - 40, r.y, 40);
+        if (!g || !REACH_FIRE.rides) return;
+        sim.stand((next.lands[0] + next.lands[1]) / 2, r.y);
+        for (let f = 0; f < 30 * 25 && !s.part; f++, this.frames++) sim.frame({});
+        this.notes.push(`stick insect ${i + 1}: ${s.part ? 'it dared' : 'it did not come'}`);
+        if (s.part) { this.stretches.delete(id); this.openArea.clear(); this.add(this.standAnchor(pl, r.x0 + 40), g.key); changed = true; }
+        return;
+      }
       if (s.phase === 'home') { if (sticks.rows[i].comes && !this.stumps.has(`stick:${i}`)) { this.stumps.add(`stick:${i}`); this.requeue(); changed = true; } return; }
-      if (!a || !REACH_FIRE.rides || !sticks.rows[i].steps.length) return;
+      if (!a || !REACH_FIRE.rides || !sticks.rows[i].steps.length || s.phase === 'climbs' || s.phase === 'up') return;
       sim.stand(r.x0 + 150, r.y);
       let wait = 0;
       for (let f = 0; f < 30 * 40 && (s.phase as string) !== 'home'; f++, this.frames++) {
-        const p = sim.p, q = sticks.fires.list.find((k) => k.phase === 'fly' && !k.past && k.x > p.x - 10 && k.x - p.x < 190), flip: boolean = !!q && (q.spec.side < 0) === !!p.hanging && wait <= 0;
-        wait = flip ? 14 : wait - 1; sim.frame({ punch: flip });
+        const p = sim.p, q = sticks.fires.list.find((k) => k.phase === 'fly' && !k.past && k.x > p.x - 10 && k.x - p.x < 190), flip: boolean = !!q && (q.spec.side < 0) === !!p.hanging && wait <= 0, best = sticks.best(i), go = best === null || p.hanging ? 0 : best - p.x, up: boolean = best !== null && !!p.hanging && wait <= 0 && !(q && q.spec.side > 0);
+        wait = flip || up ? 14 : wait - 1; sim.frame({ punch: flip || up, right: go > 20, left: go < -20 });
       }
       this.notes.push(`stick insect ${i + 1}: ${(s.phase as string) === 'home' ? 'across' : 'not across'}`);
       if ((s.phase as string) !== 'home') return;
