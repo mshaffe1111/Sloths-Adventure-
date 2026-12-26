@@ -2,6 +2,43 @@
 
 8-10 on the map is the Night-Wing Monarch's own level: three rounds in one stage, nobody is beaten. The old fight is out.
 
+## Second round, after two cold players (d7093f25b)
+READ-1 played it at 9b9836c47 to the end three times, DIRECT-54 played its first minutes. What they found, worst first, and what it is now:
+
+| found | now |
+|---|---|
+| Round two's last page: shut eyes showed her on one side, then she hung on the other | Where he has seen her, there she hangs again, and she comes from that side, till her page is read. Where she must go to his other side she waits till his dream is open, then flies over his head, slowly (`over-his-head-side.jpg`) |
+| Round three won from one stop, only waiting | Three pages, three trees, never one twice. With one tree left she flies out from it and home again |
+| The flower that dropped him with nobody there | She had looked up and moved on while he was waking. Asleep in one of her two flowers, he is always carried to her |
+| Nobody said why the near flower fails | Dot, once: "She heard you. Go round behind her." (`heard-and-book.jpg`) |
+| Two windows lit, one page came | One window, one page. The page she put away again is gone |
+| Asleep in round one nothing happened for 11 s | Every 4 s she looks over, leans to him and pats the bough beside her; out of reach she unwraps herself. No word |
+| White feathers cost a heart unseen | The first time they cost nothing, whatever she has read by then |
+| Third page: 44 s before a gap | Over a gap her page never comes out |
+| Two word boxes touching | One at a time |
+| His lids: flat brown with a seam (the lead) | Plum fur without a seam, corners first, last light on the edge, lashes (`lids-stages.jpg`) |
+
+**Found by me on the way:** in round two she moved on every 18 s, also while he was climbing to her: eight times running in one play. She stays while he is at her tree.
+
+**New at the end:** her book, three leaves, all nine lines (Easy his six), 7.5 s, it turns by itself; a tap turns on.
+
+**Time per round** (built page, script on touch, two browsers at once; every play won, no heart lost; d7093f25b differs from what was played only in the path of her flight over his head):
+
+| | round one | round two | round three |
+|---|---|---|---|
+| Normal, upright | 42 s | 51 s | 39 s |
+| Normal, sideways | 42 s | 53 s | 39 s |
+| Easy, upright | 29 s | 33 s | 31 s |
+| Easy, sideways | 29 s | 37 s | 31 s |
+
+Round two, without a screen, from seeing her to waking beside her: a sure hand 4 to 6 s a page, the low road 7 to 9 s, a slow or lost hand 7 to 14 s.
+
+**Tests I changed, because the rule changed on the lead's order, not to get green:** the one that let him win round three from one stop (now: one page there, no more), the one of the longer wait there (now: three trees), the one of the second page put away (now: one window, one page). A slow hand in round two stands 4 s, not 2. The helper that waits for the level's end waits 20 s, not 12, for the book.
+
+**Gates on d7093f25b:** tsc, 271 tests near it, drawcheck (8-10, 8-71, 8-72, 8-2), chunkcheck, artcheck, knowncheck, generality, recorded files, the page builder: all pass. **Not run on it:** the whole suite (the joined tree runs it), clipcheck (passed on 23e1cba7d; no menu has changed since), kbdcheck, paintcheck, a real phone, the sounds by ear.
+
+**The whole suite on 9b9836c47** was red in three: bossFxUse (mine, cured), climbTime (the lead: cured on the joined tree), dressLoad, 8-2 loads the dressing sheet for nothing (not mine). I stopped its last part, the tools' tests, on the lead's word.
+
 ## What a player sees now
 - **The map and the start card:** "Let her read to you." Her talk (first line changed: he did take the long way), the card with Dot's "Shut your eyes when I say, Pokey.", then the level. No "FIGHT!", no clubs.
 - **At the top:** her pages as small windows, her own painted page: three groups, the round he is in drawn big; a page not read yet is its dark shape; they glow for what she would read him now. Easy has six.
