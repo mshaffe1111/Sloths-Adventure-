@@ -158,7 +158,7 @@ test('nobody is held for ever: he only stands there, and every coal has him; aft
 });
 test('at the end of the light: a foot into the dark, back, and a look over his shoulder; the next time only the look; it is only how he is drawn, and a thumb that wants something else has him at once', () => {
   const o = road('normal'), edge = o.R as unknown as { edge: { t: number } }; at(o, 0, 700); o.R.runs[0].next = 1e9; o.R.runs[0].since = 0; const hold = () => { o.R.runs[0].next = 1e9; };
-  let first = 0; for (let i = 0; i < 90; i++) { hold(); o.r.frame({ right: true }); if (edge.edge.t >= 0) first++; } assert.ok(first > 40 && first < 52, `${first} steps`); assert.equal(o.r.p.x, STANDS_94[0].edge - ROAD.hold);
+  let first = 0; for (let i = 0; i < 90; i++) { hold(); o.r.frame({ right: true }); if (edge.edge.t >= 0) first++; } assert.ok(first > 62 && first < 72, `${first} steps`); assert.equal(o.r.p.x, STANDS_94[0].edge - ROAD.hold);
   for (let i = 0; i < 12; i++) { hold(); o.r.frame({ left: true }); } let again = 0; for (let i = 0; i < 90; i++) { hold(); o.r.frame({ right: true }); if (edge.edge.t >= 0) again++; } assert.ok(again > 12 && again < 22, `${again} steps`);
   for (let i = 0; i < 12; i++) { hold(); o.r.frame({ left: true }); } for (let i = 0; i < 40 && edge.edge.t < 0; i++) { hold(); o.r.frame({ right: true }); } assert.ok(edge.edge.t >= 0); hold(); o.r.frame({ press: true, jump: true }); hold(); o.r.frame({ jump: true }); assert.ok(edge.edge.t < 0 && !o.r.p.grounded);
 });

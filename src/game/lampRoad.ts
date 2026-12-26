@@ -43,7 +43,7 @@ export const ROAD = {
   /** the wick burns up into the bowl (s); the light runs on over the road (s) */
   burns: 0.4, opens: 0.7,
   /** he is held this far before the dark (px), and slowed over so many */
-  hold: 14,
+  hold: 22,
   /** hits at one stand till they are kinder; and so much longer between */
   kind: 2, wait: 1.5,
   /** so many hits at one stand, and the next one leaps over him: nobody is held for ever */

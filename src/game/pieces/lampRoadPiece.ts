@@ -20,6 +20,17 @@ const DIP: ReadonlyArray<readonly [number, number, number]> = [[0.1, 0, 0], [0.2
 const EDGE = { out: DIP[DIP.length - 1][0], shudders: 0.3, look: 0.65, pictures: 10 } as const;
 const DARK = '13, 11, 17', IRON = '#8b8a94', WICK = '#c8b28a';
 
+/** the dark over the hills: black up to so high over the road (px), thinner over so many more, and at last this dark (1: black) */
+const HILLS = { low: 150, fades: 90, thin: 0.79 } as const;
+/** where the light goes over into the dark, across; and up to the hills: made once */
+function softEdge(): HTMLCanvasElement | null {
+  if (typeof document === 'undefined') return null;
+  const c = document.createElement('canvas'), W = (c.width = 56), H = (c.height = 24), g = c.getContext('2d'); if (!g) return null;
+  const at = [[0, 0], [0.3, 0.16], [0.6, 0.62], [0.85, 0.93], [1, 1]] as const;
+  for (let x = 0; x < W; x++) { const u = x / (W - 1), k = at.findIndex((q) => q[0] >= u) || 1, [a, b] = [at[k - 1], at[k]], dark = a[1] + ((b[1] - a[1]) * (u - a[0])) / (b[0] - a[0]); for (let y = 0; y < H; y++) { g.fillStyle = `rgba(${DARK}, ${(dark * (HILLS.thin + ((1 - HILLS.thin) * y) / (H - 1))).toFixed(3)})`; g.fillRect(x, y, 1, 1); } }
+  return c;
+}
+
 export class LampRoadPiece implements StagePiece {
   readonly kind = 'lampRoad';
   readonly neverOnEasy = true as const;
@@ -139,6 +150,7 @@ export class LampRoadPiece implements StagePiece {
     // (the light has gone on: the picture stays a moment on the lamp that burns now)
     if (this.keeps && this.t < this.keeps.until) host.frame(this.keeps.box);
     for (let i = this.petals.length - 1; i >= 0; i--) { const q = this.petals[i], tx = p.x, ty = p.y - 46; if ((q.t += dt) < 0) continue; const k = Math.min(1, dt * (2 + q.t * 9)); q.x += (tx - q.x) * k; q.y += (ty - q.y) * k - (q.t < 0.25 ? 260 * dt : 0); if (q.t > 0.4 && Math.hypot(tx - q.x, ty - q.y) < 26) { host.petal?.(q.x, q.y); this.petals.splice(i, 1); } }
+    { const y = (n ?? { s: this.row.stands[this.row.stands.length - 1] }).s.floor; this.darkY = Number.isFinite(this.darkY) ? this.darkY + (y - this.darkY) * Math.min(1, dt * 3) : y; }
     this.fires.step(dt, host);
     this.atEdge(dt, host);
     this.wicks(host);
@@ -153,12 +165,15 @@ export class LampRoadPiece implements StagePiece {
    *  at once, and so has a coal that is near */
   private atEdge(dt: number, host: PieceHost) {
     const p = host.player, ask = fireAsks(this.fires.list, this.fires.body(host), 0.9), free = p.grounded && !p.ducking && !p.punching && !p.kicking && !ask;
+    this.shy += ((this.edge.t >= 0.1 && this.edge.t < EDGE.out ? 1 : 0) - this.shy) * Math.min(1, dt * 7);
     if (!free || !this.now) { this.edge.t = -1; return; }
     const pushes = host.steer === 1 && Math.abs(p.x - (this.end - ROAD.hold)) < 1.5;
     if (pushes) this.edge.pushed += dt; else if (host.steer) { this.edge.pushed = 0; this.edge.t = -1; this.edge.done = false; }
     if (this.edge.t < 0 && pushes && this.edge.pushed > 0.1 && !this.edge.done) { this.edge.t = this.edge.seen ? EDGE.out + EDGE.shudders : 0; this.edge.done = this.edge.seen = true; this.log.push({ t: host.t, what: 'edge', stand: this.now.i }); }
     if (this.edge.t >= 0 && (this.edge.t += dt) > EDGE.out + EDGE.shudders + EDGE.look) this.edge.t = -1;
   }
+  /** 0 to 1: how far the light in the dark has drawn back from his foot */
+  private shy = 0;
   private readonly edge = { t: -1, pushed: 0, seen: false, done: false };
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
     const u = this.edge.t, p = host.player;
@@ -185,7 +200,7 @@ export class LampRoadPiece implements StagePiece {
         if (next < v.x || a > x1) return;
         const on = s.on && inEmber() ? last : s.lamps.reduce((m, _, k) => m + this.burn(i, k), 0) / Math.max(1, s.lamps.length);
         if (on > 0) if (inEmber()) this.pool(ctx, i, s, next, on, host); else this.cone(ctx, i, s, next, on, host);
-        s.lamps.forEach((l, k) => { this.lamp(ctx, l, s, i, k, host.t); if (l.petal && this.burn(i, k) < 1) drawLoosePetal(ctx, l.x, s.floor - l.up - 9, host.t); });
+        s.lamps.forEach((l, k) => { if (l.x > this.shownEnd + 70) return; this.lamp(ctx, l, s, i, k, host.t); if (l.petal && this.burn(i, k) < 1) drawLoosePetal(ctx, l.x, s.floor - l.up - 9, host.t); });
       });
       if (this.row.mat) this.mat(ctx, this.row.mat);
       this.fires.drawUnder(ctx, host);
@@ -193,16 +208,18 @@ export class LampRoadPiece implements StagePiece {
     }
     const e = this.shownEnd;
     if (e < x1 && (this.now || e < this.row.end)) {
-      if (inEmber()) { const g = ctx.createLinearGradient(e - 30, 0, e + 82, 0); for (const [q, a] of [[0, 0], [0.3, 0.16], [0.6, 0.62], [0.85, 0.93], [1, 1]] as const) g.addColorStop(q, `rgba(${DARK}, ${a})`); ctx.fillStyle = g; ctx.fillRect(e - 30, v.y - 20, 112, v.h + 40); } else
-      for (let k = 0; k < 5; k++) { ctx.fillStyle = `rgba(${DARK}, ${0.17 + k * 0.17})`; ctx.fillRect(e + k * 16, v.y - 20, 16, v.h + 40); }
-      ctx.fillStyle = `rgb(${DARK})`; ctx.fillRect(e + 80, v.y - 20, Math.max(0, x1 - e), y1 - v.y + 40);
+      if (inEmber()) this.night(ctx, e, v, this.darkY);
+      else {
+        for (let k = 0; k < 5; k++) { ctx.fillStyle = `rgba(${DARK}, ${0.17 + k * 0.17})`; ctx.fillRect(e + k * 16, v.y - 20, 16, v.h + 40); }
+        ctx.fillStyle = `rgb(${DARK})`; ctx.fillRect(e + 80, v.y - 20, Math.max(0, x1 - e), y1 - v.y + 40);
+      }
     }
     // (they do what he did: a light rests in the dark and does it with him; and what he did hangs there, low or high, till it comes)
     const n = this.now;
     if (n?.s.copies && host.player.x >= n.s.x0 && litAt(n.s, n.r) < 0) {
       const coming = n.r.queue.length > 0, q = coming ? n.r.queue : n.r.acts, last = n.r.acts.at(-1), u = last && !coming ? (this.t - last.t - ROAD.echo) / ROAD.hop : 9, on = u >= 0 && u < 1 ? Math.sin(u * Math.PI) : 0, hop = last?.kind === 'low', x = this.end + 40, step = Math.min(30, 92 / Math.max(1, n.s.lamps.length - 1));
       q.forEach((a, k) => { if (coming || this.t - a.t > ROAD.echo + ROAD.hop) { const y = a.kind === 'low' ? n.s.floor - FIRE.r : n.s.floor - FIRE.high; drawGlow(ctx, x + 40 + k * step, y, 15, 0.8); drawEmber(ctx, x + 40 + k * step, y, 6, 0, 0, host.t + k, 1); } });
-      if (!coming && !this.fires.list.length) { ctx.save(); ctx.translate(x - 6, n.s.floor - 30 - (hop ? on * 70 : on * -14)); ctx.scale(1 + (hop ? 0 : 0.5 * on), 1 - (hop ? 0 : 0.5 * on)); drawGlow(ctx, 0, 0, 34 + 10 * on, 0.6 + 0.4 * on); ctx.restore(); }
+      if (!coming && !this.fires.list.length) { ctx.save(); ctx.translate(x - 6 + 62 * this.shy, n.s.floor - 30 - (hop ? on * 70 : on * -14)); ctx.scale(1 + (hop ? 0 : 0.5 * on), 1 - (hop ? 0 : 0.5 * on)); drawGlow(ctx, 0, 0, 34 + 10 * on - 10 * this.shy, 0.6 + 0.4 * on); ctx.restore(); }
     }
     for (const q of this.petals) if (q.t >= 0) drawLoosePetal(ctx, q.x, q.y, host.t);
     this.fires.drawOver(ctx, host);
@@ -214,6 +231,24 @@ export class LampRoadPiece implements StagePiece {
   /** the light of a stand's lamps, forward over him and on to where the road goes: one soft beam that lies on the ground as the ground lies (shaped once), weaker the further it goes */
   private readonly beams = new Map<number, { path: Path2D; x0: number; x1: number }>();
   /** in paint the light has no edge anywhere: soft pools one beside the other along the road, as high as the road lies there, weaker the further from the lamp. Where they lie is found once */
+  /**
+   * THE DARK HAS HILLS (the lead, 12-26): in paint it is not quite black high up: what stands far off in the picture there, World 9's own night, shows through, faint, never as light as the road he stands on. Low, where the
+   * coals come from and what waits for him stands, it is black. `floor`: the road he is on
+   */
+  private night(ctx: CanvasRenderingContext2D, e: number, v: PieceHost['view'], floor: number) {
+    const y0 = v.y - 20, y1 = v.y + v.h + 20, low = floor - HILLS.low, high = low - HILLS.fades, m = ctx.getTransform(), x = (Math.round(m.a * (e + 82) + m.e) - m.e) / m.a /* on a dot of the screen: no hairline where the two meet */, across = x - e + 30, w = v.x + v.w + 20 - x;
+    this.soft ??= softEdge();
+    if (this.soft) {
+      const [W, H] = [this.soft.width, this.soft.height];
+      ctx.drawImage(this.soft, 0, 0, W, 1, e - 30, y0, across, Math.max(0, high - y0)); ctx.drawImage(this.soft, 0, 0, W, H, e - 30, high, across, low - high); ctx.drawImage(this.soft, 0, H - 1, W, 1, e - 30, low, across, Math.max(0, y1 - low));
+    }
+    if (w <= 0) return;
+    const g = ctx.createLinearGradient(0, high, 0, low); g.addColorStop(0, `rgba(${DARK}, ${HILLS.thin})`); g.addColorStop(1, `rgba(${DARK}, 1)`);
+    ctx.fillStyle = g; ctx.fillRect(x, y0, w, y1 - y0);
+  }
+  private soft: HTMLCanvasElement | null = null;
+  /** the road the dark lies on now, as drawn (it glides from one height to the next) */
+  private darkY = NaN;
   private readonly pools = new Map<number, Array<{ x: number; y: number; r: number; k: number }>>();
   private pool(ctx: CanvasRenderingContext2D, i: number, s: LampStand, next: number, on: number, host: PieceHost) {
     let q = this.pools.get(i);
