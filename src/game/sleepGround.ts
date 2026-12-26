@@ -7,6 +7,8 @@ import { belly, BRIDGE, Sleepwalk, WALK, type Him, type SleepEvent, type SleepRo
 
 /** which of them is the smallest, in the cap too long for it */
 export const SMALL = 2;
+/** the liana he comes down is taken from this much further beside it (px): the bough holds him before its end, and a thumb pulled down a step too soon takes it as well */
+export const LIANA_WIDE = 20;
 export const GROUND = {
   /** homeward they trot: times their pace */ trot: 1.45, /** on their way into the water they do not (times) */ stray: 0.8,
   /** he is as near as this: it is touched (px), running, and standing */ touch: 24, beside: 42,
@@ -29,6 +31,10 @@ export class GroundWalk extends Sleepwalk {
   /** so many are with him: found, and not in the water, on a leaf or round the stump again */
   get with(): number { return this.walkers.filter((w, i) => this.of[i].found && w.how !== 'falls' && w.how !== 'floats' && w.how !== 'joins' && (w.how !== 'lost' || this.of[i].turn > 0)).length; }
   get found(): number { return this.of.filter((q) => q.found).length; }
+  /** everybody he has found is over this gap, homeward */
+  override allOver(k: number, nearly = false): boolean {
+    const g = this.row.gaps[k], to = nearly ? (g.x0 + g.x1) / 2 : g.x0; return (this.crossed[k] > 0 || nearly) && this.found > 0 && this.walkers.some((w, i) => this.of[i].found && (this.crossed[k] > 0 || (w.how === 'walks' && w.dir < 0 && w.x > g.x0 && w.x < to))) && this.walkers.every((w, i) => !this.of[i].found || w.how === 'home' || (w.x < to && w.how !== 'hops'));
+  }
   /** enough are found, all of those sit at their door, and he is there */
   get ready(): boolean { return this.came && this.found >= this.row.enough && this.walkers.every((w, i) => !this.of[i].found || w.how === 'home'); }
   /** nobody is left out: over the ground alone it ends with all of them; with a tree it does not end here */

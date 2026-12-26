@@ -109,25 +109,29 @@ test('a world with a material of its own shows it on a good share of its platfor
 
 test('on the generated stages of every world the plan meets the variety targets', () => {
   const levels = generateAllLevels();
-  let checked = 0;
-  for (const l of levels) {
+  let checked = 0; const drawn = new Set<string>();
+  // (each stage in its first layout and in a second one, a roll of the computer's: World 8's levels are being laid by hand, 12-26, and one a stage gave fewer than this wants. The same bar, more stages; the
+  //  lead's ruling, 12-26)
+  for (const l of levels) for (const v of [null, 101]) {
     // (every stage but the guardians': the first six of a world were too few once 5-3 became a hand-made level, 12-22)
     if (l.miniIndex > 9) continue;
     // (the old generator's look plan: a stage gen2 builds draws its kinds by the designer's standing-kinds line, the lead 11-06)
     if (builtOnGen2(l)) continue;
     // (nor a direct level's, direct/registry.ts: its platforms stand where its file put them; no plan picked their looks)
     if (DIRECT_LEVELS[l.id]) continue;
-    setLayoutVariant(null);
+    setLayoutVariant(v);
     const stage = generateStage(l);
+    setLayoutVariant(null);
     const plan = planStage(stage.platforms as Platform[], l.worldIndex, 12345);
     const n = plan.order.length;
     if (n < 8) continue;
-    checked++;
+    checked++; drawn.add(JSON.stringify(stage.platforms));
     const s = mixedShares(plan.order, l.worldIndex);
     assert.ok(s.maxShare <= 0.4 + 1e-9, `${l.id}: ${s.maxLook} is ${Math.round(s.maxShare * 100)}% of ${n} platforms`);
     assert.ok(s.distinct >= (SIGNATURE[l.worldIndex] ? 3 : 4), `${l.id}: only ${s.distinct} looks among ${n} platforms`);
     assert.ok(s.run <= 2, `${l.id}: three identical looks in a row`);
   }
+  assert.equal(drawn.size, checked, 'no stage is counted twice: every one is another');
   assert.ok(checked >= 20, `only ${checked} stages were large enough to check`);
 });
 
