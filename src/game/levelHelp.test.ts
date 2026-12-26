@@ -57,11 +57,11 @@ test("the kits' own lines after it went wrong are heard on Normal, once each: a 
 });
 
 /** what goes up on the card on this setting, and when (s), of lines sent at these times: the page's own queue */
-function shown(sent: ReadonlyArray<{ t: number; text: string; key?: string; at?: { x: number; y: number } }>, help: 'reminders' | 'teach', taps = true, seconds = 90): Array<[string, number]> {
+function shown(sent: ReadonlyArray<{ t: number; text: string; key?: string; at?: { x: number; y: number } }>, help: 'reminders' | 'teach', taps = true, seconds = 90, px = (_t: number) => 1000): Array<[string, number]> {
   const q = Object.assign(new GuideQueue(true), { fadeK: FADE_K, readDone: true, seesScreen: true }), dot = new DotSay(q, help, new Set(), new Set()), up: Array<[string, number]> = [], left = [...sent];
   for (let clock = 0; clock < seconds * 1000; clock += 33) {
     while (left.length && left[0].t * 1000 <= clock) { const s = left.shift()!; dot.say(engineGuideLine(s.text, '8-1', { dot: true, ms: 3000, ...(s.key ? { lost: { key: s.key, ...(s.at ? { at: s.at } : {}) } } : { teach: true }) })!, clock); }
-    q.tick(clock, { danger: false, moveCount: () => 0 } as never); q.onScreen(clock); dot.keep(clock);
+    q.tick(clock, { danger: false, moveCount: () => 0, px: px(clock / 1000) } as never); q.onScreen(clock); dot.keep(clock);
     for (const ev of q.drain()) if (ev.type === 'start') up.push([ev.show.line.text, Math.round(clock / 1000)]); 
     if (taps && q.cur && clock - q.cur.startedAt > 6000) q.tap(clock);
   }
@@ -73,6 +73,11 @@ test('the same help a second time is SEEN a second time, on Normal and on Easy, 
     // (Dot's second rung comes 8 to 12 s after the first, with the same words, and there she flies to the place)
     for (const taps of [true, false]) { const near = shown([{ t: 5, text: 'Up the tree!', key: 'lost:1' }, { t: 17, text: 'Up the tree!', key: 'lost:2', at: { x: 9, y: 9 } }], help, taps); assert.equal(near.length, 2, `${help}, her second rung: ${JSON.stringify(near)}`); assert.ok(near[1][1] - near[0][1] >= 20, JSON.stringify(near)); }
   }
+  // (taught, and 20 s later sent as help: the lead)
+  assert.equal(shown([{ t: 5, text: 'Stay on the leaf.' }, { t: 25, text: 'Stay on the leaf.', key: 'sun.throw' }], 'reminders').length, 2);
+  // (three times at one place and no more; at another place it is new help)
+  const often = [5, 50, 95, 140, 185].map((t) => ({ t, text: 'Stay on the leaf.', key: `sun.throw.${t}` }));
+  assert.equal(shown(often, 'reminders', true, 230).length, 3); assert.equal(shown(often, 'reminders', true, 230, (t) => (t < 130 ? 1000 : 9000)).length, 5);
   // (a line that is no help stays once a stage: Matt, 10-29)
   assert.equal(shown([{ t: 5, text: 'Stay on the leaf.' }, { t: 50, text: 'Stay on the leaf.' }], 'reminders').length, 1);
 });

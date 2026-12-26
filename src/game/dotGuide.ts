@@ -224,6 +224,8 @@ export function storyWaits(up: boolean, endT: number, t: number): boolean {
 export const CALM = { startMs: 2500, gapMs: 10000, repeatMax: 2, moveCapMs: 12000, goneMs: 2500, nearMs: 30000 } as const;
 /** the same words of HELP (GuideLine.help) come again no sooner than this after they last went up (SCOUT-W6, 12-26: 8-1's throw line, heard in the lesson, was never seen in the tower, eleven misses long) */
 export const HELP_AGAIN_MS = 20000;
+/** ... and at most so often at the same place (its words, within LATE.px of where they went up before, along and up): the lead, 12-26 */
+export const HELP_MAX = 3;
 /** "Tips" (dotTips.ts): at least this long from one line's start to the next's, for everything but the urgent lines (a warning, the
  *  locked exit, a first-time hazard about to hit, a lesson's next step) */
 export const TIPS_GAP_MS = 30000;
@@ -512,7 +514,7 @@ export class GuideQueue {
   private startedAt = -1e9;
   /** when the lines of the last 30 s started (Tips' TIPS_BUSY) */
   private starts: number[] = [];
-  private heard = new Map<string, { n: number; base: number; /** when it last went up (ms) */ at: number }>();
+  private heard = new Map<string, { n: number; base: number; /** when it last went up (ms) */ at: number; /** help: where he was, each time (px) */ px: Array<[number, number]> }>();
   /** (calm) when each line was last started, by key (for SAME_TIP) */
   private saidAt = new Map<string, number>();
   /** ENG-CARDLIFE (3): his x where each card first went up this stage (begin; the last tick's env.px) */
@@ -1011,7 +1013,7 @@ export class GuideQueue {
     this.starts = [...this.starts.filter((t) => now - t < BUSY_WINDOW_MS), now];
     this.goneSince = -1;
     const k = norm(line.text);
-    this.heard.set(k, { n: (this.heard.get(k)?.n ?? 0) + 1, base, at: now });
+    this.heard.set(k, { n: (this.heard.get(k)?.n ?? 0) + 1, base, at: now, px: [...(this.heard.get(k)?.px ?? []), ...(line.help ? [[this.lastEnv?.px ?? 0, this.lastEnv?.py ?? 0] as [number, number]] : [])] });
     this.saidAt.set(line.key, now);
     if (!this.firstAt.has(line.key) && this.lastEnv?.px !== undefined) this.firstAt.set(line.key, this.lastEnv.px);
     this.history = [line, ...this.history.filter((h) => h.key !== line.key)].slice(0, GUIDE.historyN);
@@ -1098,6 +1100,7 @@ export class GuideQueue {
       if (general(w.line) && env.behind?.(w.line)) return false;
       if (this.calm && !isUrgent(w.line)) {
         const h = this.heard.get(norm(w.line.text));
+        if (h && w.line.help && !w.back && h.px.filter(([x, y]) => Math.abs(x - (env.px ?? 0)) <= LATE.px && Math.abs(y - (env.py ?? 0)) <= LATE.px).length >= HELP_MAX) return false;
         // (HELP is no reminder: who misses the same thing again further on is told again, and she flies there with the same words the second time. Whoever sends it counts his misses; HELP_AGAIN_MS apart, `best`)
         // (a card cut short mid-read is the same saying, being finished: not a repeat; nor a first-time lesson a level's line came in over,
         //  said once more, unless its move has been done since)
