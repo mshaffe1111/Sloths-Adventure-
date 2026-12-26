@@ -12,12 +12,16 @@ import { stageBackdropStem } from './stageBackdrops.ts';
 import { generateStage } from './stageGenerator.ts';
 import type { StagePiece } from './stagePiece.types.ts';
 import { BABIES } from './babies.ts';
+import { troopLevelLayout } from './direct/troopHarness.ts';
+import { busiestScreen, PER_SCREEN } from './petals.ts';
+import { onAThrow } from './troopView.ts';
+import { playCatch } from '../../tools/difficulty/catchHand.ts';
 import type { BabiesPiece } from './pieces/babiesPiece.ts';
 
 const ID = '8-3';
 for (const s of ['normal', 'easy'] as const) test(`${s}: the level is the painted one, whole, with no gray left and nobody of the old swings in it`, () => {
   const st = generateStage(levelConfig(ID), s); assert.equal(st.gray, undefined); assert.ok(st.troop?.level && st.babies?.level); assert.equal(st.enemies.length, 0); assert.equal(st.vines.length, 0);
-  assert.deepEqual([...new Set(st.collectibles.map((q) => q.type))].sort(), ['exit_totem', 'find']);
+  assert.deepEqual([...new Set(st.collectibles.map((q) => q.type))].sort(), ['exit_totem', 'find', 'flower']);
   assert.deepEqual(JSON.parse(JSON.stringify(LEVEL_83.layouts[0][s])), JSON.parse(JSON.stringify({ ...troopPainted(s), lean: true }))); // (`lean`: all of World 8, world8.ts)
 });
 test('the door is open and nothing is counted; no clock; its card says what he is here for, and the night is its sky', () => {
@@ -57,4 +61,18 @@ test('no fall leaves the world: dropped into every gap between the boughs, at an
 test('the level check counts a climb only as far as they can throw him: one of them moved out of reach, and the door is not to be come to', () => {
   const st = generateStage(levelConfig(ID), 'normal'); assert.deepEqual(validateStage(st).errors, []);
   for (const i of [3, 8, 18, 24, 42]) { const m = st.troop!.monkeys.map((q, k) => (k === i ? { ...q, y: q.y - 420 } : q)); assert.ok(validateStage({ ...st, troop: { ...st.troop!, monkeys: m } }).errors.some((e) => /exit platform/.test(e)), `monkey ${i + 1} out of reach`); }
+});
+test('its petals: every one laid is there; in the air each hangs on the way of a throw a friend catches (one moved off it, and the level check calls it out of reach); six at most on a screen', () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const st = generateStage(levelConfig(ID), s), b = LEVEL_83.layouts[0][s].beats[0], all = st.collectibles.filter((c) => c.type === 'flower'), air = all.filter((c) => c.thrown); assert.equal(air.length, b.troop!.petals!.length); assert.equal(all.length - air.length, b.petals!.length);
+    assert.deepEqual(air.filter((c) => !onAThrow(st.troop!, c)).map((c) => `${c.x}, ${c.y}`), []); assert.ok(busiestScreen(all).n <= PER_SCREEN); assert.deepEqual(validateStage(st).errors, []);
+    const c = air[10], off = { ...c, y: c.y - 420 }; assert.equal(onAThrow(st.troop!, off), false); assert.ok(validateStage({ ...st, collectibles: st.collectibles.map((q) => (q === c ? off : q)) }).errors.some((e) => e.includes(`#${c.id}`)), 'one that hangs on no throw is red');
+  }
+});
+test('no throw knows of a petal (Matt, 12-25: the wide ones must not fling him): the same hand on the level with them and without is, at every frame, in the same place; and it takes nearly all of them', () => {
+  const bare = (s: 'normal' | 'easy') => { const l = troopLevelLayout(s); return { ...l, beats: l.beats.map((b) => ({ ...b, petals: undefined, troop: { ...b.troop!, petals: undefined } })) }; };
+  for (const s of ['normal', 'easy'] as const) for (const [w, seed] of [['quick', 1], ['typical', 2]] as const) {
+    const a = playCatch(s, w, seed), b = playCatch(s, w, seed, bare); assert.ok(a.out && b.out, `${a.at}; ${b.at}`); assert.deepEqual(b.took, []); assert.deepEqual(a.log, b.log); assert.deepEqual(a.way, b.way);
+    const all = troopLevelLayout(s).beats[0], n = all.troop!.petals!.length + all.petals!.length; assert.ok(a.took.length >= n - 4, `${s} ${w}: ${a.took.length} of ${n}`);
+  }
 });

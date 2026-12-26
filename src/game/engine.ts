@@ -204,7 +204,7 @@ import { HUSH, edgeGlow, lastLantern, leafStep, newLeaves, pastBorder, stepHush 
 import { drawBorder, drawCurtain, drawEdgeGlow, drawHush, drawLantern, drawLeaves, drawNoiseRing, drawTangle, warmHushArt } from './hushArt.ts';
 import type { PictureRun } from './pictures/pictureRun.ts';
 import { FourWay } from './thumbs.ts';
-import { carryPieces, seenAfter, placePieces, piecesDrawHero, drawPieces, exitPieces, piecesGuideDangers, piecesGuideWants, piecesHoldHim, piecesHold, piecesHurt, piecesLift, piecesLight, piecesStats, piecesVeil, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
+import { carryPieces, seenAfter, placePieces, piecesDrawHero, drawPieces, exitPieces, piecesGuideDangers, piecesGuideWants, piecesHoldHim, piecesHold, piecesHurt, piecesPick, piecesLift, piecesLight, piecesStats, piecesVeil, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
 import { heroLight, lightAt as veilLightAt, type VeilLight, type VeilShade } from './lightField.ts';
 import { isFalseLiana } from './vineSnake.ts';
 import type { PieceHost, StagePiece } from './stagePiece.types.ts';
@@ -4478,7 +4478,7 @@ export class GameEngine {
     // --- Collectibles Pickup & Objectives ---
     for (const c of this.collectibles) {
       if (c.collected) continue;
-      if (this.heroCarried) break; // (ENG-W6LEAF: a played ending that flies him past what he has missed hands him none of it)
+      if (this.heroCarried && (this.exitOn || !piecesPick(this.pieces))) break; // (ENG-W6LEAF: a played ending that flies him past what he has missed hands him none of it)
       // a petal in a shut orchid (World 5) waits for it to open
       if (this.w5?.shut(c)) continue;
       // (a piece has hold of it: types.ts Collectible.held)

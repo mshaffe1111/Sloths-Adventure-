@@ -4,17 +4,22 @@
  */
 import { chairToy } from '../../src/game/direct/chairsToy.ts';
 import { TROOP_TOY, troopLevelLayout } from '../../src/game/direct/troopHarness.ts';
-import type { Setting } from '../../src/game/direct/lay.ts';
+import type { DirectLayout, Setting } from '../../src/game/direct/lay.ts';
 import type { BabiesPiece } from '../../src/game/pieces/babiesPiece.ts';
 import type { TroopPiece } from '../../src/game/pieces/troopPiece.ts';
 
-const HAND = { quick: { react: 0.2, wob: 0.03, leans: 1.2 }, typical: { react: 0.3, wob: 0.06, leans: 2.2 } } as const;
-export function playCatch(s: Setting, w: 'quick' | 'typical', seed: number): { out: boolean; at: string } {
-  const r = chairToy(TROOP_TOY, troopLevelLayout, s), e = r.e as unknown as { exitOn: boolean; pieces: Array<{ kind: string }> }, of = (k: string) => e.pieces.find((q) => q.kind === k), h = HAND[w], p = r.p;
+const HAND = { quick: { react: 0.2, wob: 0.03, leans: 1.2 }, typical: { react: 0.3, wob: 0.06, leans: 2.2 }, slow: { react: 0.5, wob: 0.12, leans: 3.2 } } as const;
+export function playCatch(s: Setting, w: 'quick' | 'typical' | 'slow', seed: number, lay: (s: Setting) => DirectLayout = troopLevelLayout, /** he falls into the dark once he is past `falls`, and the play ends when he stands at `to` */ again?: { falls: number; to: number }): { /** (`again`) from the fall till he stood there (s) */ took2: number; out: boolean; at: string; /** where he was at every frame */ way: Array<[number, number]>; /** what the monkeys did with him, and when */ log: string[]; /** the petals he took, by where they hung */ took: string[] } {
+  const r = chairToy(TROOP_TOY, lay, s), e = r.e as unknown as { exitOn: boolean; pieces: Array<{ kind: string }>; collectibles: Array<{ type: string; x: number; y: number; collected: boolean }> }, of = (k: string) => e.pieces.find((q) => q.kind === k), h = HAND[w], p = r.p;
   const t = of('troop') as unknown as TroopPiece, b = of('babies') as unknown as BabiesPiece, rows = t.row.monkeys;
   let z = seed * 7919; const rnd = () => (z = (z * 16807) % 2147483647) / 2147483647;
+  const way: Array<[number, number]> = [];
   let key = '', since = 0, due = 0, was = false, press = 0;
-  for (let f = 0; f < 420 * 30 && !e.exitOn; f++) {
+  let fell = -1, took2 = Infinity;
+  for (let f = 0; f < 420 * 30 && !e.exitOn && took2 === Infinity; f++) {
+    // (a real fall, in the air and far under his last bough: the piece itself sets him back, for its heart, and swings him slower from then on)
+    if (again && fell < 0 && p.x > again.falls && t.fly) { t.fly = null; fell = r.t; p.y += 900; r.p.vy = 600; }
+    if (again && fell >= 0 && p.grounded && p.x >= again.to) took2 = r.t - fell;
     const now = r.t, his = b.part === 'throws' || b.part === 'climb' || b.part === 'slows', id = his ? `b${b.log.length}` : t.by >= 0 ? `m${t.log.filter((q) => q.what === 'catch' || q.what === 'joins' || q.what === 'pale' || q.what === 'heave').length}` : '';
     let right = false, left = false;
     if (id !== key) { key = id; since = now; due = 0; was = false; }
@@ -29,7 +34,7 @@ export function playCatch(s: Setting, w: 'quick' | 'typical', seed: number): { o
       right = p.x < to - 10; left = p.x > to + 10;
     }
     const jump = press === 2; if (press) press--;
-    r.frame({ right, left, press: jump });
+    r.frame({ right, left, press: jump }); way.push([p.x, p.y]);
   }
-  return { out: e.exitOn, at: `x ${Math.round(p.x)}, y ${Math.round(p.y)}, held by ${t.by + 1}, the little ones: ${b.part}` };
+  return { out: e.exitOn, at: `x ${Math.round(p.x)}, y ${Math.round(p.y)}, held by ${t.by + 1}, the little ones: ${b.part}`, took2, way, log: [...t.log, ...b.log].map((q) => JSON.stringify(q)), took: e.collectibles.filter((c) => c.type === 'flower' && c.collected).map((c) => `${c.x}, ${c.y}`) };
 }

@@ -246,6 +246,9 @@ export function piecesHoldHim(pieces: readonly StagePiece[]): boolean {
   return false;
 }
 
+/** the piece that places him lets him take what he comes by (StagePiece.picks) */
+export const piecesPick = (pieces: readonly StagePiece[]): boolean => pieces.some((q) => !!q.picks?.());
+
 /** some piece's exit moment is still playing (StagePiece.exitHolds): the clear card waits */
 export function piecesHold(pieces: readonly StagePiece[]): boolean {
   for (const piece of pieces) if (piece.exitHolds?.()) return true;

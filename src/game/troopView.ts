@@ -6,8 +6,8 @@
  */
 import { CHAIN, chainAt, chainThrow, waitsAt } from './chain.ts';
 import { HANG_DROP } from './rope.ts';
-import { flown, handsAt, moments, onward, TROOP, type MonkeyRow, type TroopRow } from './troop.ts';
-import type { Platform, Vine } from './types.ts';
+import { flown, flyStep, handsAt, hurl, moments, onward, TROOP, type MonkeyRow, type TroopRow } from './troop.ts';
+import type { Collectible, Platform, Vine } from './types.ts';
 
 /** so long must a leap stay open to count (s): a thumb of 0.3 s has it, called as he is */
 const THUMB = 0.14;
@@ -30,6 +30,31 @@ export function climbsTo(row: TroopRow, first: number): { down: number[]; lifted
 /** he stands under her on this floor, and she has him as he comes (no jump needed) */
 const under = (m: MonkeyRow, p: Platform): boolean => m.x > p.x + 20 && m.x < p.x + p.width - 20 && p.y > m.y && Math.abs(p.y - HANG_DROP - handsAt(m, 0).y) < TROOP.scoop;
 
+/** how near his middle comes to a petal that he takes it (px; engine.ts picks up at 38) */
+const TAKES = 36;
+/**
+ * A PETAL IN THE AIR HANGS ON THE WAY OF A GOOD THROW (the lead, 12-26: "none that only a bad throw reaches"): somebody can let him go so that he comes by it AND lands with a friend further on. The same flights the game flies
+ * (troop.ts hurl, chain.ts chainThrow), from every moment of a swing, plain and leaned. Eyes shut count as open: they open again
+ */
+export function onAThrow(row: Pick<TroopRow, 'monkeys'>, c: { x: number; y: number }): boolean {
+  return goodWays(row.monkeys).some(([x, y]) => Math.abs(x - c.x) < TAKES && Math.hypot(x - c.x, y - c.y) < TAKES);
+}
+/** where his middle goes on every good throw of this troop (each flown once) */
+const WAYS = new WeakMap<readonly MonkeyRow[], Array<[number, number]>>();
+function goodWays(monkeys: readonly MonkeyRow[]): Array<[number, number]> {
+  const had = WAYS.get(monkeys); if (had) return had;
+  const rows = monkeys.map((m) => ({ ...m, dozes: undefined })), out: Array<[number, number]> = [], n = 72, dt = 1 / 60;
+  rows.forEach((m, i) => {
+    if (m.sits || m.asleep || m.back) return; const on = onward(rows, i).filter((k) => !rows[k].back);
+    for (const lean of m.chain ? [0] : [0, 0.5, 1]) for (let k = 0; k < n; k++) {
+      const f = (k / n) * Math.PI * 2, fly = m.chain ? chainThrow(m, m.chain, f, m.chain.joins.length + 1) : hurl(rows, i, f, lean, 0).fly;
+      const to = flown(rows, i, fly, 0, m.chain ? 4.5 : 1.6); if (!on.includes(to.by)) continue;
+      const q = { ...fly }; for (let s = 0; s < to.at; s += dt * 2) { out.push([q.x, q.y + HANG_DROP - 20]); flyStep(q, dt); flyStep(q, dt); }
+    }
+  });
+  WAYS.set(monkeys, out); return out;
+}
+
 export function troopView<S extends { troop?: TroopRow; platforms: Platform[]; vines?: Vine[] }>(stage: S): S {
   const row = stage.troop; if (!row?.level) return stage;
   let id = Math.max(...stage.platforms.map((p) => p.id)) + 1; const steps: Platform[] = [], ropes: Vine[] = [], stands = (q: { x: number; y: number }) => stage.platforms.find((p) => Math.abs(p.y - q.y) < 2 && q.x > p.x && q.x < p.x + p.width);
@@ -43,5 +68,7 @@ ropes.push({ id: Math.max(0, ...(stage.vines ?? []).map((v) => v.id), ...ropes.m
     const { down, lifted } = climbsTo(row, i);
     for (const q of [...down.map((k) => row.monkeys[k]), ...lifted]) { const to = stands(q); if (to) way(m, from, to); }
   });
-  return { ...stage, platforms: [...stage.platforms, ...steps], vines: [...(stage.vines ?? []), ...ropes] };
+  // (a petal on the way of a good throw is his; one that hangs on none is left for the check to call out of reach)
+  const items = (stage as { collectibles?: Collectible[] }).collectibles?.filter((c) => !c.thrown || !onAThrow(row, c));
+  return { ...stage, ...(items ? { collectibles: items } : {}), platforms: [...stage.platforms, ...steps], vines: [...(stage.vines ?? []), ...ropes] };
 }

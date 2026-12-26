@@ -17,6 +17,8 @@ const lay = LAY(set), flags = lay.beats[0].flags as Array<{ x: number; floor: nu
 const hands: Array<{ name: string; react: number; wob: number; blind?: true; leans?: false; /** the same thumb holds and flicks */ one?: true; /** it flicks at whoever reaches, the pale one too */ any?: true; /** so often (0..1) it takes the pale one for a friend */ fooled?: number; /** it never lets go of the side once it has leaned */ keeps?: true; /** it has learnt "wider!" and holds to the side at every gap over 300 px (Matt, 12-25) */ wider?: true; /** it flicks by its own feeling, at the top on his friend's side, give or take 0.25 s, whoever holds up her hands or not */ feels?: true; /** one thumb: it holds to the side, and flicks slantwise from there, still held */ slant?: true }> = [{ name: 'quick 0.2', react: 0.2, wob: 0.04 }, { name: 'ordinary 0.3', react: 0.3, wob: 0.08 }, { name: 'slow 0.5', react: 0.5, wob: 0.12 }, { name: 'ordinary, late cue missed', react: 0.4, wob: 0.2 }, { name: 'ONE THUMB 0.3', react: 0.3, wob: 0.08, one: true }, { name: 'GRABS ANYONE 0.3', react: 0.3, wob: 0.08, any: true }, { name: 'FOOLED 1 in 2', react: 0.3, wob: 0.08, fooled: 0.5 }, { name: 'KEEPS LEANING 0.3', react: 0.3, wob: 0.08, keeps: true }, { name: 'NEVER LEANS 0.3', react: 0.3, wob: 0.08, leans: false }, { name: 'WIDER at every far gap 0.3', react: 0.3, wob: 0.08, wider: true }, { name: 'BY FEELING, top give or take 0.25', react: 0, wob: 0, feels: true }, { name: 'SLANTWISE, one thumb 0.3', react: 0.3, wob: 0.08, wider: true, slant: true }, { name: 'BLIND', react: 0, wob: 0, blind: true }];
 const SECS = Number(process.env.SECS ?? 180);
 const only = process.env.HAND;
+/** FLIGHTS=<file>: every flight of every play written there, for troopPetals.ts: who threw him, who caught him (-1 nobody), and where his middle was at each frame */
+const REC = process.env.FLIGHTS, FLIGHTS: Array<{ hand: string; n: number; from: number; to: number; pts: Array<[number, number]> }> = [];
 const med = (l: number[]) => [...l].sort((a, b) => a - b)[l.length >> 1];
 for (const h of hands) {
   if (only && !h.name.startsWith(only)) continue;
@@ -27,6 +29,7 @@ for (const h of hands) {
     const r = chairToy(TROOP_TOY, LAY, set), t = r.e.pieces.find((q: { kind: string }) => q.kind === 'troop') as unknown as TroopPiece, b = r.e.pieces.find((q: { kind: string }) => q.kind === 'babies') as unknown as BabiesPiece;
     let fool = false, teased = false, heldOn = false, part = 0, due = 0, was = false, key = '', since = 0, lean = 0, at0 = r.t, loss = PARTS.map(() => 0), last = 0, seen = 0, press = 0, lifts = 0;
     const rows = t.row.monkeys, end = lay.width - 330;
+    let way: (typeof FLIGHTS)[number] | undefined;
     for (let f = 0; f < 30 * SECS && b.part !== 'home'; f++) {
       if (t.tease !== teased) { teased = t.tease; if (teased) fool = rnd() < (h.fooled ?? 0); }
       const now = r.t, p = r.p, his = b.part === 'throws' || b.part === 'climb' || b.part === 'slows', asks = his ? b.asks : t.cue || (t.tease && (!!h.any || fool)), k = his ? `b${b.log.length}` : t.by >= 0 ? `m${t.by}:${t.log.length}` : '';
@@ -66,6 +69,7 @@ for (const h of hands) {
       if (press) { jump = press === 2; press--; }
       const hp = p.y;
       r.frame({ right, left, press: jump });
+      if (REC) { if (t.fly) { (way ??= { hand: h.name, n, from: (t as unknown as { from: number }).from, to: -1, pts: [] }).pts.push([Math.round(r.p.x), Math.round(r.p.y - 20)]); } else if (way) { way.to = t.by >= 0 ? t.by : r.p.grounded ? rows.findIndex((m) => m.sits && Math.abs(r.p.x - m.x) < m.sits + 30 && Math.abs(r.p.y - m.y) < 30) : -1; FLIGHTS.push(way); way = undefined; } }
       if (r.p.y > lay.height - 40 || r.died) { r.died = false; loss[part]++; Object.assign(r.p, { x: flags[part].x, y: flags[part].floor - 2, vx: 0, vy: 0 }); (r.e as unknown as { pieces: Array<{ respawn?(h: unknown): void }> }).pieces.forEach((q) => q.respawn?.(null)); }
       void hp;
       while (seen < t.log.length) { const l = t.log[seen++]; if (l.what === 'set') loss[part]++; else if (l.what === 'down' && ![1, 2].some((k) => rows[l.who + k]?.sits && Math.abs(r.p.y - rows[l.who + k].y) < 30)) { if (rows[l.who]?.first) home[part]++; else loss[part]++; } /* (down anywhere but by the one he was thrown to: a fall; back on the very log he hung over is none, he has lost nothing) */ if (l.what === 'throw' || ((l.what === 'joins' || l.what === 'pale') && l.t > last)) { waits.push(l.t - last); if (process.env.LONG && l.t - last > 3.2) console.log(`  ${h.name} play ${n}: ${(l.t - last).toFixed(1)} s till ${l.what} ${l.who + 1}, part ${PARTS[part]}, at ${last.toFixed(1)}: ${t.log.filter((q) => q.t >= last - 0.01 && q.t <= l.t + 0.01).map((q) => `${(q.t - last).toFixed(1)} ${q.what} ${q.who + 1}`).join(', ')}`); } if (l.what === 'catch' || l.what === 'joins' || l.what === 'pale') last = l.t; }
@@ -80,3 +84,4 @@ for (const h of hands) {
   const avg = (l: number[]) => (l.length ? (l.reduce((a, q) => a + q, 0) / l.length).toFixed(1) : '-');
   console.log(`${set} ${h.name}: ${PARTS.map((q, i) => `${q}: ${through[i]}/${plays}, ${avg(lost[i])} lost, ${avg(secs[i])} s`).join(' | ')} | back on his own log ${(home.reduce((a, q) => a + q, 0) / plays).toFixed(1)}, thrown back ${avg(backs)}, shaken off ${avg(shaken)}, on shut eyes ${avg(bonks)}, babies dropped ${avg(drops)}; held middle ${waits.length ? med(waits).toFixed(1) : '-'} s, longest ${Math.max(0, ...waits).toFixed(1)} s`);
 }
+if (REC) (await import('node:fs')).writeFileSync(REC, JSON.stringify(FLIGHTS));

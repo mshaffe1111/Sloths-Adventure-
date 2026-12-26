@@ -101,6 +101,8 @@ export class TroopPiece implements StagePiece {
   private get has(): boolean { return this.by >= 0 || !!this.fly; }
   /** set back with the thumb still down he stands till a fresh one moves him (freshThumb.ts) */
   private stands: FreshThumb | null = null;
+  /** the petals on the way of a throw are his (TroopRow.petals) */
+  picks(): boolean { return this.has; }
   holdsHim(): boolean { return this.has || !!this.stands?.holds(); }
   carries(): boolean { return this.has; }
   respawn() { this.by = -1; this.tug = null; this.fly = null; this.next = -1; this.home = undefined; }
