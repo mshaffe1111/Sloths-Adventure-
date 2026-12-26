@@ -3,7 +3,7 @@
 Page: `tools/testlink/build.py --toy w89p` at 346dea2b025a6c0703b1291de4c3016ee4fe445c. Normal (CHECKED in the "..." menu upright at the start
 and both ways up at the end). Played by touch events in a phone-sized browser, 390 x 844 and 844 x 390, both to the end card. I had read nothing about World 8.
 
-**May Matt play it: yes. I would fix number 1 and number 2 below first; both are small.**
+**May Matt play it: yes. I would fix two things first: a line from Dot at the last sleeper (in 1), and the den missing from the upright ending (in 3).**
 
 1. **Did I know at every moment what to do? Nearly.** Calling, hiding in the grass, waking the first sleeper and "call from up on a branch" are
    all told or shown. Three places were not:
