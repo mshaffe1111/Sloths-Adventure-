@@ -112,7 +112,7 @@ export class MothLightPiece implements StagePiece {
       if (k < this.lamps.length) { if (k !== this.at) this.jar = 'lies'; this.at = k; if ((this.lit || m.mode !== 'wait') && !(this.lamps[k].jar && (this.jar === 'flies' || this.jar === 'hooked'))) { this.lits.fill(0); this.a = NaN; m.mode = 'home'; } }
     } else if (p.y > this.stood.y + MOTH_LIGHT.deep) {
       this.has = this.chases = false; this.log.push({ t: host.t, what: 'fell', x: p.x, y: p.y });
-      host.setBack(Math.max(this.stood.x0 + 90, this.stood.x1 - MOTH_LIGHT.back), this.stood.y); this.fresh.setBack();
+      host.setBack(Math.max(this.stood.x0 + 90, this.stood.x1 - MOTH_LIGHT.back), this.stood.y, 'loss'); this.fresh.setBack();
       this.lits.fill(0); this.a = NaN; m.mode = 'home'; while (this.lamps[this.at].after) this.at--; this.miss(); this.jarBack(); this.flew = false;
       return;
     } else if (!this.has && this.flew && this.lamps[this.at + 1]?.after && p.x > this.lamps[this.at].x + MOTH_LIGHT.past && p.y < this.stood.y - MOTH_LIGHT.over) {

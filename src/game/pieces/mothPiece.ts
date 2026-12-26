@@ -180,7 +180,7 @@ export class MothPiece implements StagePiece {
       if (m && !this.on && !this.edge) {
         // (that was the miss, now, and she flies home now: who hops off again the moment he is back was never seen standing, and jumped into an empty gap for ever; found with the mashing hand on Easy, 12-25)
         if (this.flew) { this.flew = false; this.misses++; this.log.push({ t: host.t, what: 'miss', x: p.x, y: p.y }); } sendHome(m);
-        host.setBack(this.stood.x - FREE.back, this.stood.y); this.fresh.setBack(); return;
+        host.setBack(this.stood.x - FREE.back, this.stood.y, 'loss'); this.fresh.setBack(); return;
       }
     }
     // (he misses the moon: it sinks to him. And on firm ground again it is where it was)
@@ -189,7 +189,7 @@ export class MothPiece implements StagePiece {
       if (d > 1) { O.x += ((gx - O.x) / d) * by; O.y += ((gy - O.y) / d) * by; }
     }
     // (before the great moon a fall costs nothing either: the end is no place to lose a heart)
-    if (O && !(O.t >= 0) && !p.grounded && !this.on && !this.edge && !this.round?.has && p.x > this.stood.x && O.x - this.stood.x < 1000 && p.x > this.moths[this.moths.length - 1].row.x1 && p.y > this.stood.y + FREE.moon) { host.setBack(this.stood.x - FREE.back, this.stood.y); this.fresh.setBack(); return; }
+    if (O && !(O.t >= 0) && !p.grounded && !this.on && !this.edge && !this.round?.has && p.x > this.stood.x && O.x - this.stood.x < 1000 && p.x > this.moths[this.moths.length - 1].row.x1 && p.y > this.stood.y + FREE.moon) { host.setBack(this.stood.x - FREE.back, this.stood.y, 'loss'); this.fresh.setBack(); return; }
     if (this.finale && !this.quiet && !this.met && p.grounded) { this.met = true; this.looksFor = 0; this.last = 0; this.parting = this.moths[0]; }
     else if (this.finale && this.met && !this.quiet && O && !this.parting && !this.round && p.grounded) { const q = host.platforms.find((z) => p.x > z.x - 20 && p.x < z.x + z.width + 20 && Math.abs(z.y - p.y) < 12); if (q) this.along(this.moths[0], q); } // (he has been back, and comes again)
     const P = this.parting;

@@ -87,7 +87,7 @@ export class AlongPiece implements StagePiece {
       // (nothing lost: back on the bank he left, and she is where she was when he left it. A fall is no way to fetch her: DIRECT-64, the lead 12-24)
       const had = this.has !== 'no', x = Math.max(this.stood.x0 + 110, Math.min(this.stood.x1 - ALONG.back, this.stood.x));
       this.has = 'no'; this.note(host, 'fell');
-      host.setBack(x, this.stood.y); this.fresh.setBack();
+      host.setBack(x, this.stood.y, 'loss'); this.fresh.setBack();
       if (had || m.mode === 'drop') { /* (down from above, on to his own ground: never from over the gap, or he hops to her and falls again) */ m.x = x + 40; m.y = this.stood.y - 330; this.goes(x + 40, this.stood.y - ALONG.hover, 760); }
       return;
     }
