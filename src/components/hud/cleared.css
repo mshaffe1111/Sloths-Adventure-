@@ -14,6 +14,9 @@
   .clr-scrim > .clr-card.clr-won .clr-main > :first-child { grid-column: 1; }
   .clr-scrim > .clr-card.clr-won .clr-main > .clr-praise { grid-column: 2; align-items: flex-start; text-align: left; margin: 0; }
   .clr-scrim > .clr-card.clr-won .clr-praise b { font-size: 19px; }
+  /* (a line of two halves, 8-4: one under the other at the row's end, clear of the medals beside the stars) */
+  .clr-scrim > .clr-card.clr-won .clr-main > .clr-praise.both { flex-direction: column; align-items: flex-end; text-align: right; gap: 1px; }
+  .clr-scrim > .clr-card.clr-won .clr-praise.both b, .clr-scrim > .clr-card.clr-won .clr-praise.both span { font-size: 16px; line-height: 1.12; }
   .clr-scrim > .clr-card.clr-won .clr-stars svg { width: 28px; height: 28px; }
   .clr-scrim > .clr-card.clr-won .clr-stars svg:nth-child(2) { width: 36px; height: 36px; }
   .clr-scrim > .clr-card.clr-won .clr-chips { margin: 0; }

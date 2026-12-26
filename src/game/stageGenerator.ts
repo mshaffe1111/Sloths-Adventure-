@@ -334,6 +334,8 @@ export interface GeneratedStage {
   swoop?: import('./swoop.ts').SwoopRow;
   /** the tree of night animals (nightTree.ts; direct/lay.ts Beat.nightTree; pieces/nightTreePiece.ts) (ENG-W6LIGHTS) */
   nightTree?: import('./pieces/nightTreePiece.ts').NightTreeLaid;
+  /** roads out and home by the flowers he left (homeFlowers.ts; direct/lay.ts Beat.homeFlowers; pieces/homeFlowersPiece.ts) (DIRECT-68) */
+  homeFlowers?: import('./homeFlowers.ts').HomeRow[];
   /** the hill's shadow and the great leaves (sunLeaves.ts; direct/lay.ts Beat.sun; pieces/sunPiece.ts) (ENG-W5T) */
   sun?: import('./pieces/sunPiece.ts').SunLaid;
   /** grandmother's footsteps (tiptoe.ts; direct/lay.ts Beat.tiptoe; pieces/tiptoePiece.ts) (ENG-W6LIGHTS) */
@@ -368,6 +370,8 @@ export interface GeneratedStage {
   travel?: import('./scenery.ts').Travel;
   /** a gray toy: drawn flat, with no paint (pieces/grayPiece.ts) */
   gray?: true | 'night';
+  /** nothing of its world's own hangs, drifts or shades before the picture (direct/lay.ts DirectLayout.bareAir) (DIRECT-68) */
+  bareAir?: true;
   /** what may grow along its floors (grows.ts): [] nothing; not said: all its world has */
   grows?: readonly string[];
   /** A ROOM WITH ITS OWN LIGHT, its whole view painted by its piece: the world's sky is not drawn under it, and none of its haze, hanging leaves or edge shade is laid over it (7-10: upright they lay brown over the giant and over his one line; DIRECT-65) */
