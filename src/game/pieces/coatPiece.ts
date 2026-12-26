@@ -7,7 +7,7 @@ import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '..
 import { sound } from '../audio.ts';
 import { drawCool, drawStoryHim } from '../heatArt.ts';
 import { drawCoated, drawHoldsOut, drawHunter, drawPaw, drawPuddle, drawShorts, drawSplat, drawTired, warmCoat } from '../coatArt.ts';
-import { COAT, COAT_MOMENTS, HELP, HUNTER, PILE, bedOf, newCoatRun, stepCoat, type CoatEvent, type CoatLaid, type CoatRun } from '../mudCoat.ts';
+import { COAT, COAT_MOMENTS, HELP, HUNTER, PILE, bedOf, mudFrom, newCoatRun, stepCoat, type CoatEvent, type CoatLaid, type CoatRun } from '../mudCoat.ts';
 
 /** the shade beside who sleeps: so far past each end of him (px) */
 const BESIDE = 34;
@@ -121,7 +121,7 @@ export class CoatPiece implements StagePiece {
     if (layer === 'world') {
       for (const q of L.puddles) if (sees(q.x, q.y)) drawPuddle(ctx, q);
       L.hunters.forEach((h, i) => { if (h.gives !== undefined && sees(h.gives, h.y)) drawTired(ctx, h.gives, h.y, r.hunters[i].given, t); });
-      L.hunters.forEach((h, i) => { if (sees(r.hunters[i].x, h.y)) drawHunter(ctx, h, r.hunters[i], t, this.walls[i], host.player.x); });
+      L.hunters.forEach((h, i) => { if (sees(r.hunters[i].x, h.y)) drawHunter(ctx, h, r.hunters[i], t, this.walls[i], host.player.x, r.hunters[i].sad > COAT.points ? mudFrom(L, i, r.hunters[i].x) : null); });
       if (L.paw) { drawPaw(ctx, L.paw.x, L.paw.y, r.paw); if (r.paw >= COAT.plop) drawCool(ctx, CLOUD, t, v.x, v.x + v.w); }
       return;
     }

@@ -62,6 +62,8 @@ const popped = () => pic('popped', 124, 110, 62, 104, (g) => {
 });
 /** half out of the ash, all eyes, looking to the right: may he have it? His paws on the edge */
 const begs = () => pic('begs', 80, 104, 40, 98, (g) => { g.beginPath(); g.moveTo(-26, 4); g.bezierCurveTo(-30, -34, -20, -46, 0, -46); g.bezierCurveTo(20, -46, 30, -34, 26, 4); g.closePath(); g.fillStyle = FUR; g.fill(); g.stroke(); oval(g, 2, -18, 14, 18, '#d8cfc8', false); g.save(); g.translate(2, -56); head(g, 'wants', 'own'); g.restore(); oval(g, -15, -22, 8, 6, FUR); });
+/** he sits, and looks over to the right: there (the arm that points is drawn over him) */
+const shows = () => pic('shows', 104, 116, 52, 110, (g) => { g.beginPath(); g.moveTo(-32, 3); g.bezierCurveTo(-36, -34, -20, -52, 0, -52); g.bezierCurveTo(20, -52, 36, -34, 32, 3); g.closePath(); g.fillStyle = FUR; g.fill(); g.stroke(); oval(g, 0, -18, 15, 18, '#d8cfc8', false); g.save(); g.translate(3, -60); head(g, 'wants', 'own'); g.restore(); });
 const putsOn = () => pic('puts', 100, 104, 50, 98, (g) => { g.beginPath(); g.moveTo(-34, 4); g.bezierCurveTo(-38, -40, -22, -52, 0, -52); g.bezierCurveTo(22, -52, 38, -40, 34, 4); g.closePath(); g.fillStyle = MUD; g.fill(); g.stroke(); oval(g, -14, -18, 9, 7, MUDDARK, false, 0.4); oval(g, 17, -30, 7, 5, MUDLIGHT, false); g.translate(0, -58); head(g, 'glad', 'coat'); });
 /** him on his feet, on all fours, looking right: with the coat over his back, or without */
 const walks = (coat: boolean) => pic(coat ? 'walks' : 'back', 134, 102, 62, 96, (g) => { for (const x of [-34, -16, 14, 30]) { g.fillStyle = FUR; g.beginPath(); g.roundRect(x - 7, -26, 14, 27, 6); g.fill(); g.stroke(); } oval(g, -4, -36, 44, 22, FUR); g.lineWidth = 9; g.strokeStyle = LINE; g.beginPath(); g.moveTo(-44, -40); g.quadraticCurveTo(-60, -56, -48, -72); g.stroke(); g.lineWidth = 5; g.strokeStyle = FUR; g.stroke(); g.lineWidth = 3; g.strokeStyle = LINE; if (coat) { g.beginPath(); g.moveTo(-44, -30); g.bezierCurveTo(-46, -66, 24, -66, 26, -34); g.bezierCurveTo(10, -24, -8, -34, -22, -24); g.bezierCurveTo(-30, -20, -36, -26, -44, -30); g.fillStyle = MUD; g.fill(); g.stroke(); } g.translate(36, -54); head(g, coat ? 'shy' : 'shy', 'own'); });
@@ -92,11 +94,11 @@ const paw = () => pic('paw', 110, 170, 55, 20, (g) => { g.beginPath(); g.moveTo(
 const blob = () => pic('blob', 60, 44, 30, 22, (g) => { g.beginPath(); g.moveTo(-26, 8); g.bezierCurveTo(-30, -20, 30, -20, 26, 8); g.bezierCurveTo(20, 18, 8, 10, 2, 18); g.bezierCurveTo(-6, 10, -18, 18, -26, 8); g.fillStyle = MUD; g.fill(); g.strokeStyle = MUDDARK; g.stroke(); });
 
 /** (under the title card) every picture is made now */
-export function warmCoat(): void { ash(); peek(); popped(); begs(); putsOn(); walks(true); walks(false); sits(); sadly(); smiles(); cups(); lifting(); coat(); asleep(); flat(); puddle(); paw(); blob(); catShadow(); }
+export function warmCoat(): void { ash(); peek(); popped(); begs(); shows(); putsOn(); walks(true); walks(false); sits(); sadly(); smiles(); cups(); lifting(); coat(); asleep(); flat(); puddle(); paw(); blob(); catShadow(); }
 
 export const drawPuddle = (ctx: G, q: PuddleRow): void => put(ctx, puddle(), q.x, q.y, q.w / 152, 1);
 /** a hunter where he is, and what he does; `t` the game's time */
-export function drawHunter(ctx: G, row: HunterRow, h: HunterRun, t: number, /** a wall stands at the end of him as he sleeps: no shade on it */ wall = false, /** where Pokey is */ px = -1e9): void {
+export function drawHunter(ctx: G, row: HunterRow, h: HunterRun, t: number, /** a wall stands at the end of him as he sleeps: no shade on it */ wall = false, /** where Pokey is */ px = -1e9, /** where he points when there is no mud */ mud: { way: 1 | -1; below: boolean } | null = null): void {
   const z = size(row.who), far = Math.abs(h.x - row.x) > 1;
   const up = h.phase === 'up' ? 1 - (1 - Math.min(1, h.t / 0.12)) ** 2 : h.phase === 'sinks' ? 1 - Math.min(1, h.t / 0.25) : 0;
   if (h.phase === 'ash' || h.phase === 'shivers' || h.phase === 'sinks' || h.phase === 'up') {
@@ -111,7 +113,7 @@ export function drawHunter(ctx: G, row: HunterRow, h: HunterRun, t: number, /** 
     ctx.save(); ctx.beginPath(); ctx.rect(row.x - 130, row.y - 170, 260, 164); ctx.clip();
     put(ctx, begs(), row.x + d * lean, row.y - 6 + (1 - u) * 90, d, 1);
     // (the nearer one: a paw out as far as it goes, and it opens and shuts)
-    if (h.first) { const w = 0.5 + 0.5 * Math.sin(t * 5), x0 = row.x + d * (lean + 18), y0 = row.y - 36 + (1 - u) * 90, x1 = row.x + d * (30 + 46 * u + 7 * w), y1 = row.y - 50 + (1 - u) * 90 - 3 * w; ctx.lineCap = 'round'; ctx.strokeStyle = LINE; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo((x0 + x1) / 2, y0 + 4, x1, y1); ctx.stroke(); ctx.strokeStyle = FUR; ctx.lineWidth = 10; ctx.stroke(); ctx.strokeStyle = LINE; ctx.lineWidth = 3; for (const k of [-1, 0, 1]) oval(ctx, x1 + d * (7 + 3 * w), y1 + k * (4 + 3 * w), 5, 4, FUR); oval(ctx, x1, y1, 9, 8, FUR); }
+    if (h.first) { const w = 0.5 + 0.5 * Math.sin(t * 5), x1 = row.x + d * (30 + 46 * u + 7 * w), y1 = row.y - 50 + (1 - u) * 90 - 3 * w; arm(ctx, row.x + d * (lean + 18), row.y - 36 + (1 - u) * 90, x1, y1, 16); for (const k of [-1, 0, 1]) oval(ctx, x1 + d * (7 + 3 * w), y1 + k * (4 + 3 * w), 5, 4, FUR); oval(ctx, x1, y1, 9, 8, FUR); }
     ctx.restore(); put(ctx, ash(), row.x, row.y, z, z); return;
   }
   if (!far) put(ctx, ash(), row.x, row.y, z * 1.15, z * 0.5);
@@ -125,11 +127,12 @@ export function drawHunter(ctx: G, row: HunterRow, h: HunterRun, t: number, /** 
   if (h.phase === 'lifts') { const u = Math.max(0, Math.min(1, (h.t - HELP.on) / (HELP.up - HELP.on))), k = u * u * (3 - 2 * u); if (k < 0.12) put(ctx, cups(), h.x, row.y, z, z); else put(ctx, lifting(), h.x, row.y, z * (1.06 - 0.06 * k), z * (0.62 + 0.38 * k)); return; }
   if (h.phase === 'trots') { put(ctx, walks(true), h.x, row.y - Math.abs(Math.sin(t * 13)) * 5, h.way * 0.7, 0.7); return; }
   if (h.phase === 'shy') {
-    if (row.tail) reaches(ctx, h.x, row.y, row.tail, t, h.sad > 0.25 ? 58 : 74 + 5 * Math.sin(t * 2.3));
+    if (row.tail && !mud) reaches(ctx, h.x, row.y, row.tail, t, h.sad > 0.25 ? 58 : 74 + 5 * Math.sin(t * 2.3));
     // (he scratches; he looks over to where Pokey is, and away again when Pokey is close)
     const side = px < h.x ? 1 : -1;
     // (his small one has a coat, from Pokey's own hand: over to him, then to Pokey)
     if (h.glad >= 0) { const to = h.glad < COAT.over ? row.gives! : px; put(ctx, smiles(), h.x, row.y, (to < h.x ? 1 : -1) * z, z * (1 + 0.012 * Math.sin(t * 3))); }
+    else if (h.sad > COAT.points && mud) points(ctx, h.x, row.y, z, row.tail ? { way: mud.way, below: true } : mud, !row.tail, h.sad - COAT.points, t);
     else if (h.sad > 0.25) put(ctx, sadly(), h.x, row.y, z, z * (1 - 0.03 * Math.min(1, (h.sad - 0.25) * 4)));
     else put(ctx, sits(), h.x, row.y, side * z, z * (1 + 0.012 * Math.sin(t * 13) * (Math.sin(t * 1.3 + row.x) > 0.2 ? 1 : 0)));
     return;
@@ -155,6 +158,14 @@ function drawTail(ctx: G, l: { x: number; bottom: number }, y: number, from: num
   ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = LINE; ctx.lineWidth = 17; line(); ctx.stroke(); ctx.strokeStyle = FUR; ctx.lineWidth = 11; ctx.stroke();
   ctx.strokeStyle = DARK; ctx.lineWidth = 4; for (let q = y + 14; q < end - 8; q += 26) { ctx.beginPath(); ctx.moveTo(l.x - 5, q); ctx.lineTo(l.x + 5, q + 2); ctx.stroke(); }
   ctx.restore();
+}
+/** an arm, `w` wide */
+function arm(ctx: G, x0: number, y0: number, x1: number, y1: number, w: number, bend = y0 + 4): void { ctx.lineCap = 'round'; ctx.strokeStyle = LINE; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo((x0 + x1) / 2, bend, x1, y1); ctx.stroke(); ctx.strokeStyle = FUR; ctx.lineWidth = w - 6; ctx.stroke(); ctx.strokeStyle = LINE; ctx.lineWidth = 3; }
+/** he has no mud, and stands there: over there is some. He looks that way and points, a finger out, twice, and rests a moment; down if it lies below; `over`: Pokey stands beside him, so it goes over Pokey's head */
+function points(ctx: G, x: number, y: number, z: number, mud: { way: 1 | -1; below: boolean }, over: boolean, s: number, t: number): void {
+  const d = mud.way, u = 1 - (1 - Math.min(1, s / 0.3)) ** 2, c = t % 1.6, jab = c < 1 ? Math.abs(Math.sin(c * TAU)) : 0, len = (44 + 12 * jab) * u, a = mud.below ? (over ? 0.95 : 0.5) : 0.05, ux = Math.cos(a) * d, uy = Math.sin(a), x0 = x + d * 20 * z, y0 = y - 36 * z, x1 = over ? x0 + d * (len + 4) * z : x0 + ux * len * z, y1 = over ? y0 - (28 - (mud.below ? 6 * jab : 0)) * u * z : y0 + uy * len * z;
+  put(ctx, shows(), x, y, d * z, z * (1 + 0.01 * Math.sin(t * 3))); arm(ctx, x0, y0, x1, y1, 14 * z, over ? y1 - 5 * z : undefined);
+  ctx.lineWidth = 9 * z; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 + ux * 15 * z, y1 + uy * 15 * z); ctx.stroke(); ctx.strokeStyle = FUR; ctx.lineWidth = 5 * z; ctx.stroke(); ctx.strokeStyle = LINE; ctx.lineWidth = 3; oval(ctx, x1, y1, 9 * z, 8 * z, FUR);
 }
 /** he sits up there and lets one paw hang down over the edge */
 function reaches(ctx: G, x: number, y: number, l: { x: number; bottom: number }, t: number, down: number, has = false): void {

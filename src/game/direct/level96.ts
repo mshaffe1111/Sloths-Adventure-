@@ -11,7 +11,7 @@
  *   7  UP TO HIM     he sits up on the ledge: Pokey holds it up to him, he falls asleep up there, and his tail comes down. Then mud up the tail: a greedy one, and one who waits
  *                    under the next ledge
  *   8  FOR SOMEBODY ELSE  the tired little one has it first; and the big one, who has none himself, lifts Pokey up
- *   9  ALL OF IT     one puddle; a greedy one; one who follows and has a tired one to think of first; and the ledge
+ *   9  ALL OF IT     mud before a greedy one, and behind him (SCOUT-W7: one way back less); one who follows and has a tired one to think of first; and the ledge
  *  10  up there: a paw, mud on his head, a cloud
  */
 import { HUNTER, type CoatRow, type HunterRow } from '../mudCoat.ts';
@@ -38,7 +38,7 @@ export const PLACES: readonly Place[] = [
   { name: 'up to him', w: 760, mud: [230], hot: [[320, 520]], who: [] },
   { name: 'upstairs', w: 900, flag: 205, mud: [], hot: [[290, 640]], who: [{ x: BIG + 2, who: 'big', tail: true }, { x: 390, who: 'small', left: true }, { x: wall(900), who: 'big', left: true }], petals: [[390, 150], [620, 60]] },
   { name: 'for somebody else', w: 860, mud: [230], hot: [[320, 490]], who: [{ x: wall(860), who: 'big', gives: 582, lifts: true, left: true }], petals: [[400, 60]] },
-  { name: 'all of it', w: 1500, mud: [230], hot: [[320, 700], [1130, 1300]], who: [{ x: 560, who: 'small', left: true }, { x: 1050, who: 'big', gives: 830, follows: [975, wall(1500)], left: true }], petals: [[560, 150], [925, 150], [1220, 60], [1380, 60]] },
+  { name: 'all of it', w: 1600, mud: [230, 870], hot: [[320, 740], [1300, 1410]], who: [{ x: 540, who: 'small', left: true }, { x: 1230, who: 'big', gives: 1010, follows: [1155, wall(1600)], left: true }], petals: [[540, 150], [1010, 150], [1355, 60], [1480, 60]] },
 ];
 const END = { w: 760, paw: 240, exit: 560 };
 const BASE = 600 + PLACES.reduce((n, p) => n + (p.rise ?? UP), 0);

@@ -4,7 +4,8 @@
  *   A PUDDLE   he runs into it and has a coat: nothing warms him in it. He has it till somebody takes it.
  *   HE GIVES   beside anybody who is hot and has no coat he stands still for half a breath (COAT.give.wait), holds it out, and they take it. No other touch. Pushing on, on the spot, gives as well, after a
  *              second; and a hop beside them, as he lands: that is what a child does (SCOUT-W7, the lead, 12-26). Only who goes by does not give.
- *   BIG ONES ASK  they sit there without a coat, scratch an ear, look sideways, and never take and never hurt. He comes without mud: they look, see that there is none, and are sad.
+ *   BIG ONES ASK  they sit there without a coat, scratch an ear, look sideways, and never take and never hurt. He comes without mud: they look, see that there is none, and are sad. He stays, and does not know
+ *              where to go: they point to the nearest mud.
  *   ONE FOLLOWS  a big one with `follows` gets up when Pokey comes by in a coat, and trots after him; he lies down where he gets it, and near the end of his way he shuffles up to the wall. So Pokey leads
  *              him to where a step is wanted. In the wrong place? Fresh mud goes by, and he gets up and follows again; and from then on a short stop on the way does not lay him down.
  *   THREE OTHER WAYS UP  each is somebody he has helped, who helps him in his own way (the lead, 12-26):
@@ -34,6 +35,8 @@ export const COAT = {
   sees: 440, wakes: 120, heels: 146, close: 96, stood: 0.7, trots: 165, shuffles: 150,
   /** Pokey has walked off when he is this far (px); a big one whose small one Pokey was kind to looks over to him so long (s), and then at Pokey */
   walked: 330, over: 1.7,
+  /** he has stood by a sad one so long (s): he points to the nearest mud, up to so far below him (px) */
+  points: 1.6, below: 300,
   /** (Easy) who pops out and gets nothing stays up till Pokey is this far (px) */
   waits: 230,
   /** so many bumps from one, and he shivers this many times as long */
@@ -172,7 +175,7 @@ export function stepCoat(l: CoatRow, r: CoatRun, dt: number, him: { x: number; y
         const ask = askAt(row, h), by = Math.abs(him.x - ask.x) < (h.calm ? COAT.walked : COAT.give.big + 20) && Math.abs(him.y - ask.y) < 240;
         if (h.glad >= 0) h.glad += dt;
         if (!by) { h.calm = false; h.glad = -1; }
-        h.sad = by && !h.calm && !r.on && Math.abs(him.y - ask.y) < 8 ? h.sad + dt : 0;
+        h.sad = by && !h.calm && !r.on && him.y <= ask.y + 8 && him.y > ask.y - (him.grounded ? 8 : 230) ? h.sad + dt : 0;
         break;
       }
       // (one who follows, asleep where no step is wanted: fresh mud goes by, and he is up again)
@@ -183,6 +186,12 @@ export function stepCoat(l: CoatRow, r: CoatRun, dt: number, him: { x: number; y
   if (l.paw && r.paw >= 0) { const was = r.paw; r.paw += dt; if (was < COAT.plop && r.paw >= COAT.plop) { r.on = true; r.bare = false; out.push({ what: 'plop', who: -1 }); } }
 }
 
+/** the nearest mud to one of them: on the floor under Pokey as he asks him, or else on the one below it; in what direction, and is it below. null: there is none */
+export function mudFrom(l: CoatRow, i: number, /** where he is now */ x = l.hunters[i].x): { way: 1 | -1; below: boolean; x: number; y: number } | null {
+  const ask = askAt(l.hunters[i], { x }), foot = ask.y;
+  const near = (y0: number, y1: number) => l.puddles.filter((q) => q.y > y0 && q.y <= y1).sort((a, b) => Math.abs(a.x - ask.x) - Math.abs(b.x - ask.x))[0];
+  const here = near(foot - 10, foot + 10), q = here ?? near(foot + 10, foot + COAT.below); return q ? { way: q.x >= ask.x ? 1 : -1, below: !here, x: q.x, y: q.y } : null;
+}
 /** who beside him has no coat and wants one: the nearest; a tired small one too */
 export function whoAsks(l: CoatRow, r: CoatRun, x: number, y: number, /** in a hop, beside him: beside him */ hops = false): { i: number; x: number; tired: boolean } | null {
   let best: { i: number; x: number; tired: boolean } | null = null, least = Infinity;

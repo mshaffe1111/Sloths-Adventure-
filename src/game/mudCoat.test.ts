@@ -7,7 +7,7 @@ import { chairToy } from './direct/chairsToy.ts';
 import { COAT_TOY, COAT_TOY_ROW as T, coatToyLayout } from './direct/coatHarness.ts';
 import { PILED, UP } from './direct/level96.ts';
 import type { Setting } from './direct/lay.ts';
-import { COAT, HELP, HUNTER, PILE, coatFaults, newCoatRun, stepCoat, type CoatEvent, type CoatRow, type HunterPhase } from './mudCoat.ts';
+import { mudFrom, COAT, HELP, HUNTER, PILE, coatFaults, newCoatRun, stepCoat, type CoatEvent, type CoatRow, type HunterPhase } from './mudCoat.ts';
 import type { CoatPiece } from './pieces/coatPiece.ts';
 import type { HeatPiece } from './pieces/heatPiece.ts';
 
@@ -88,6 +88,12 @@ test('who lifts: only once his small one has a coat, from Pokey or from himself;
   const q = run(LIF), h = q.r.hunters[0]; q.go(1080, 5, 0, true); assert.equal(h.phase, 'shy', 'not before'); q.go(0, 0.1); q.go(800, 1, 0, true); assert.ok(h.given); assert.equal(h.phase as HunterPhase, 'offers'); q.go(800, 2, 0, true); assert.equal(h.phase, 'offers', 'from afar he does not');
   for (let x = 900; x < 1190; x += 285 * DT) q.go(x, DT); assert.equal(h.phase, 'offers'); q.go(900, 0.1); q.go(1080, COAT.give.wait - 0.1, 0, true); assert.equal(h.phase, 'offers'); q.go(1080, 0.2, 0, true); assert.equal(h.phase, 'lifts'); q.go(1240, HELP.down, -UP); assert.equal(h.phase, 'offers', 'and he would again');
   const p = run(LIF), b = p.r.hunters[0]; p.go(0, 0.1); p.go(1080, 1, 0, true); assert.equal(b.phase, 'puts'); p.go(600, 8); assert.ok(b.given); assert.equal(b.phase as HunterPhase, 'offers'); p.go(0, 0.1); p.go(1080, 3, 0, true); assert.equal(b.phase, 'sleeps', 'a coat of his own');
+});
+test('a sad one points to the nearest mud: here, or else on the floor below', () => {
+  H.forEach((h, i) => { const m = mudFrom(T.coat, i)!; assert.ok(m, `the one at ${h.x}`); const at = h.tail?.x ?? h.x, here = P.filter((q) => q.y === (h.tail ? h.tail.bottom + 18 : h.y)); assert.equal(m.below, here.length === 0); assert.equal(m.way, m.x > at ? 1 : -1); for (const q of here) assert.ok(Math.abs(q.x - at) >= Math.abs(m.x - at)); });
+  const up = H.findIndex((h, i) => i > TAILED && h.y === H[TAILED].y && h.who === 'big'), m = mudFrom(T.coat, up)!; assert.ok(m.below && m.way === -1); assert.equal(mudFrom({ puddles: [], hunters: ONE.hunters }, 0), null);
+  // (hopping there is being there: a child does nothing else)
+  const q = run(BIG), h = q.r.hunters[0]; for (let t = 0; t < COAT.points + 1; t += DT) { const air = t % 0.7 > 0.1; stepCoat(BIG, q.r, DT, { x: 520, y: air ? -100 : 0, grounded: !air }, false, q.log); } assert.ok(h.sad > COAT.points);
 });
 test('a level is told in words what is wrong with it', () => {
   assert.deepEqual(coatFaults(ONE, FL), []); assert.deepEqual(coatFaults(TWO, FL), []);
