@@ -8,14 +8,14 @@
 - **What I believed after 20 seconds:** "A spark burns along my own thread and goes exactly where I went. Keep ahead of it." True, and I had it at 13 s. The other half, that it lights what I touched, came at 43 s: the lantern lit, the wire turned gold, the bars were gone.
 - **Where I stood still and did not know:**
   - The first gate (34 to 38 s). A good wait: I saw the lantern and understood.
-  - The lamp with three wicks (154 to 206 s, 9 tries). I tried hops, high bounces and going round before I saw that it wants three whole rounds. The little light that flies the way after a miss told me. About half of it was my hand.
+  - The lamp with three wicks (154 to 206 s, nine misses). I tried hops, high bounces and going round before I saw that it wants three whole rounds. The little light that flies the way after a miss told me. About half of it was my hand.
   - The room with the buds (229 to 235 s): nothing came after me and I did not know why (number 3).
 - **Best place:** the three wicks once I had it: round, round, round, with my own spark at my heels and one wick more each time (200 to 206 s, `6-`). Close behind: three lanterns in one line on the vines (118 to 125 s), the shaft where lantern after lantern comes on below me (275 to 281 s), and the seesaw, where the spark lands where I landed and flings me up. I cheered (98 s, `7-`).
 - **One too many:** the third room (58 to 67 s). It is the second one the other way round: lantern, gate, vine. It is short; I would not miss it.
 - **Did I grow fond of anybody, and did the level answer:** of the spark, but only in the last 20 seconds. At the last ring I waited to be bitten; he turned round and looked at it, and it followed him out like a dog (296 to 299 s). A lovely turn.
 
 ## Where was I caught without seeing it come
-Always the same way: **turning back on my own path, I ran head-on into it** (`2-`). 175 s (three wicks), 213 s (up and back down), 239 s and 245 s (buds), and the cord room sideways, three times. I was looking at the gate, not behind me. It is fair, because the thread shows where it will be, but nothing before it teaches "jump over it". Once I did (223 s) it was a joy. Let the first turning back happen where a jump over it is easy and there is time to look.
+Always the same way: **turning back on my own path, I ran head-on into it** (`2-`). 175 s (three wicks), 213 s (up and back down), 245 s (buds), and the cord room sideways, three times. I was looking at the gate, not behind me. It is fair, because the thread shows where it will be, but nothing before it teaches "jump over it". Once I did (223 s) it was a joy. Let the first turning back happen where a jump over it is easy and there is time to look.
 Caught from behind while I stood or pushed: many times, and always my own fault.
 
 ## Did I notice what the needle is making before the end
