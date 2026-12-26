@@ -16,8 +16,9 @@ type Has = (s: GeneratedStage) => boolean;
 const sleepers: Has = (s) => !!(s.swoop || s.sleepwalk || s.nightTree || s.woodVoice);
 const THINGS: Readonly<Record<string, Has>> = {
   sun: (s) => !!s.sun, light: (s) => !!s.sun, flower: (s) => !!s.dream?.blooms.length, dreaming: (s) => !!s.dream, door: (s) => s.exitTotemX > 0 && !s.endsSelf,
-  monkeys: (s) => !!s.troop, throw: (s) => !!s.troop, catch: (s) => !!s.troop, lights: (s) => !!s.homeFlowers?.length, jar: (s) => !!s.homeFlowers?.length, glide: (s) => !!s.swoop, moth: (s) => !!s.moths?.length, ride: (s) => !!s.moths?.length,
+  monkeys: (s) => !!s.troop, throw: (s) => !!s.troop, catch: (s) => !!s.troop, lights: (s) => !!s.homeFlowers?.length, jar: (s) => !!s.homeFlowers?.length, glide: (s) => !!s.swoop,
   wake: (s) => sleepers(s) || !!s.dream, sleepwalkers: (s) => !!s.sleepwalk, bed: (s) => !!(s.homeFlowers || s.sleepwalk || s.nightTree), bedtime: (s) => !!(s.homeFlowers || s.sleepwalk), tree: (s) => !!s.nightTree, lullaby: (s) => !!s.nightTree,
+  moth: (s) => !!s.moths?.length, ride: (s) => !!s.moths?.some((m) => m.along || m.lift), branch: (s) => !!s.moths?.some((m) => m.quiet), // (8-5: she carries him; the bough of the great trunk she brings him to; ENG-W5F)
   dot: (s) => !!s.woodVoice, wood: (s) => !!s.woodVoice, 'monarch\'s': (s) => !!(s.woodVoice || s.monarch), her: (s) => !!s.monarch, read: (s) => !!s.monarch,
 };
 const PLAIN = new Set(('a the is of in on to up by it and for that them their you me who then all '
