@@ -123,7 +123,7 @@ const LEVEL: readonly Fork[] = [...WAY_IN, { is: 'a long bough: he looks back, a
 export const WAY_IN_TREES = WAY_IN.length;
 export const sunFirst = () => grove([BOTH, { ...SHUTS, light: -0.4 }]);
 export const sunAll = (s: Setting = 'normal') => grove(FORKS, END, s);
-const END = { bough: 440, sun: 350, kept: [[565, 10], [730, 45], [895, 20], [1060, 60], [1225, 25]] as Steps, land: 1340 };
+const END = { bough: 440, sun: 350, /* (one running hop apart, from edge to leaf: whoever never lifts the thumb comes down on each; SCOUT-W6, 12-26) */ kept: [[610, 10], [835, 40], [1060, 20], [1285, 50], [1510, 25]] as Steps, land: 1620 };
 export const sunLevel = (s: Setting = 'normal') => grove(LEVEL, { ...END, out: true }, s, FLOOR + 1290, START);
 export const sunLayout = (what: SunToy = 'all', s: Setting = 'normal'): DirectLayout => (what === 'first' ? sunFirst() : what === 'level' ? sunLevel(s) : sunAll(s)).layout;
 export const sunToyLayout = (s: Setting): DirectLayout => sunLayout('all', s);

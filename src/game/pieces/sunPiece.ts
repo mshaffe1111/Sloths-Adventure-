@@ -52,6 +52,7 @@ export class SunPiece implements StagePiece {
   /** he is at the last tree so long (s) */
   private up_ = 0;
   /** he has looked back at the shadow; for so long now (s) */
+  /** he ran through the last sun and fell; and now it has him */ private ranBy = false; private caught = false;
   private sawIt = false; private back_ = 0;
   /** the find is his; and when each small light of the way out woke (host.t; -1: it sleeps) */
   private found = false; /** the guest gives way to who runs through its light (0: hangs in it, 1: up out of his reach) */ private shy = 0; private woke: number[] = [];
@@ -100,7 +101,9 @@ export class SunPiece implements StagePiece {
       this.up_ += dt;
       /* (the night comes while he stands in the last sun, and stays once it is out; for who runs past it is evening yet) */ this.night = E.stood > 0.12 || E.out >= 0 ? Math.min(1, this.night + dt / NIGHT.over) : Math.max(0, this.night - dt / 0.6);
       if (E.at < 0) { const to = p.x > sun.x + 24 ? -1 : p.x < sun.x - 24 ? 1 : Math.sign(this.aside) || 1; this.aside += Math.max(-dt * 5, Math.min(dt * 5, to - this.aside)); }
-      const said = E.step(dt, on < 0 && p.grounded && !host.steer && Math.abs(p.x - sun.x) < SUN.end.lit, on >= 0 && S.leaves[on].row.kept ? S.kept.indexOf(S.leaves[on]) : p.grounded && p.x > sun.land ? E.n : -1);
+      // (who has run through it and fallen beyond is caught in it as he comes by, his thumb down or not, till somebody holds the first leaf: it is what the light is for, and he had no way to guess; SCOUT-W6's runner, 17 falls, 12-26)
+      this.caught = E.at < 0 && this.ranBy && (this.caught || (on < 0 && p.grounded && Math.abs(p.x - sun.x) < SUN.end.lit - 30)); if (this.caught && p.grounded) p.vx = 0;
+      const said = E.step(dt, on < 0 && p.grounded && (this.caught || !host.steer) && Math.abs(p.x - sun.x) < SUN.end.lit, on >= 0 && S.leaves[on].row.kept ? S.kept.indexOf(S.leaves[on]) : p.grounded && p.x > sun.land ? E.n : -1);
       if (said) this.say(said, host);
       if (said === 'holds') sound.playLeafPickup();
     }
@@ -128,7 +131,7 @@ export class SunPiece implements StagePiece {
     this.dim += ((S.lights(p.x, p.y - 30) && !(E && this.up_ > 0.35) ? 0 : 1) - this.dim) * Math.min(1, dt * 7);
     // under the lowest thing between his last tree and the next: gone
     const from = trees[S.tree], to = trees[S.tree + 1] ?? from;
-    if (p.y > Math.max(from.y, to.y) + (S.row.deep ?? 330)) { this.say('falls', host); this.back(); this.missed(host); host.setBack(from.x, from.y); this.fresh.setBack(); }
+    if (p.y > Math.max(from.y, to.y) + (S.row.deep ?? 330)) { if (S.tree === last && E && E.at < 0) this.ranBy = true; this.say('falls', host); this.back(); this.missed(host); host.setBack(from.x, from.y); this.fresh.setBack(); }
     // the view: him, more of what comes than of what is gone, and both ways, the low and the high. It stands still over one tree's question; up the last trunk it goes a leaf at a time
     if (p.grounded) this.floor = p.y;
     if (S.carried) { host.frame({ x0: p.x - 190, x1: p.x + 510, y0: this.floor - 330, y1: this.floor + (this.low(host) ? 60 : 200), foot: host.view.h > host.view.w ? 0.72 : 0.95, still: 'both' }); return; }
@@ -176,7 +179,7 @@ export class SunPiece implements StagePiece {
   doorLit(): number { return this.sun.row.last?.out ? this.door : 1; }
   /** the look back holds him for a breath, once */
   stops(): boolean { return !this.sawIt && this.back_ > 0 && this.back_ < BACK.stops; }
-  holdsHim(): boolean { return this.fresh.holds(); }
+  holdsHim(): boolean { return this.caught || this.fresh.holds(); }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost): void {
     const S = this.sun, v = host.view;
