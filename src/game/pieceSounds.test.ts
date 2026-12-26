@@ -34,6 +34,7 @@ const SAYS: ReadonlyArray<readonly [piece: string, word: Word, n: number, why: s
   ['tidePiece', 'Knock', 1, 'the mast stands up, or lies down (was a rock that lands: it is wood)'],
   ['turnPiece', 'Knock', 1, 'the wheel comes round (was a rock that lands)'],
   // World 9
+  ['flipPiece', 'HeartPickup', 1, 'on Easy a whole wall gives a heart back'],
   ['flipPiece', 'Knock', 1, 'a black step turns red again under him: a soft wrong note beside the landing of a good one'],
   ['flipPiece', 'Checkpoint', 2, 'the whole wall is black; he is up'],
   // World 7

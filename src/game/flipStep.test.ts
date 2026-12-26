@@ -285,9 +285,9 @@ for (const s of ['normal', 'easy'] as const) test(`${s}: the toy on the real eng
 });
 
 test('help at the last wall: after three misses the boulder comes down on the step under the way out, and stays there till he is on its back; before that it hunts as ever', () => {
-  const w = new FlipWall(lastWall95()), until = (f: () => boolean, s = 9) => { for (let t = 0; t < s && !f(); t += DT) w.step(DT); assert.ok(f()); }, mid = w.row.short!;
+  let w = new FlipWall(lastWall95()); const until = (f: () => boolean, s = 9) => { for (let t = 0; t < s && !f(); t += DT) w.step(DT); assert.ok(f()); }, mid = w.row.short!;
   hop(w, UR); hop(w, UR); until(() => w.it!.phase === 'sits'); assert.equal(w.it!.at, w.row.boulder);
-  w.tries = BOULDER.tries; w.again(); hop(w, UR); hop(w, UR); until(() => w.it!.phase === 'sits'); assert.equal(w.it!.at, mid);
+  w = new FlipWall(lastWall95()); w.tries = BOULDER.tries; w.again(); hop(w, UR); hop(w, UR); until(() => w.it!.phase === 'sits'); assert.equal(w.it!.at, mid);
   for (let t = 0; t < 12; t += DT) w.step(DT);
   assert.deepEqual([w.it!.at, w.it!.phase, w.at], [mid, 'sits', 2], 'it waits for him');
   hop(w, DL); assert.ok(w.onIt); hop(w, UL, 0.5); assert.equal(w.at, OUT);
