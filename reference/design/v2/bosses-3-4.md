@@ -7,6 +7,8 @@ On paper only, the same form as `bosses-1-2.md`. **Nothing here is played or bui
 
 ---
 # 3-10 SHADOW PROWLER
+> **RULED by the lead, Sat 12-26, 3:10 PM: it ends when the third mushroom is lit** (6-10 has "now I'm the bait"). The glow on Pokey may be the harmless joke at the end. So round 3 below is out, and round 2 gets its time: three mushrooms, the last one behind him.
+
 **Who he is** *(read)*: the bravest jaguar in the grotto, till the collar went red. "I am the dark between the threads. I try to be." After him the General uses him like a hand: he breaks the ledge under Pokey, and says "Forgive me." At the end of the game "he still sits on the ledge. Now somebody sits with him." **So this fight is the last happy hour the two of them have.**
 **What a child can do by now** *(read)*: hang under roots, creep, throw a pebble so that something else wakes up (3-5), and **throw the glow-bead up into the dark, and it rolls home (3-8).**
 
