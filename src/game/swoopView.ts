@@ -10,6 +10,13 @@ import { flownFaults, petalsFlown } from './swoopShadow.ts';
 import { PETAL_AIR } from './swoopPetals.ts';
 import type { Collectible, Platform } from './types.ts';
 
+type Petal = Pick<Collectible, 'x' | 'y' | 'held' | 'own'>;
+/** which of the flight's own petals it is; -1: none of them, it hangs somewhere else */
+const inTheAir = (row: SwoopRow, q: Petal): number => (q.held && q.own ? petalsOf(row).findIndex((p) => Math.abs(p.x - q.x) < 1 && Math.abs(p.y - q.y) < 1) : -1);
+/** A PETAL IN THE AIR IS HIS IF A FLIGHT BRINGS HIM BY IT, and only then: from a stand on the crown before it, by the flight's own rules, within his reach, and on over the valley (swoopShadow.ts petalsFlown). The reach
+ *  check of who walks and jumps asks this too (flowerReach.test.ts) */
+export function onAFlight(row: SwoopRow, q: Petal): boolean { const k = inTheAir(row, q); return k >= 0 && petalsFlown(row, PETAL_AIR.reach, PETAL_AIR.over)[k]; }
+
 export function swoopView<S extends { swoop?: SwoopRow; platforms: Platform[]; collectibles: Collectible[]; exitTotemX: number; exitTotemY: number }>(stage: S): S {
   const row = stage.swoop; if (!row) return stage;
   const c = crestsOf(row), bad = flownFaults(row), last = c[c.length - 1];
@@ -24,6 +31,5 @@ export function swoopView<S extends { swoop?: SwoopRow; platforms: Platform[]; c
     if (row.foot) stair({ x: last.x + last.flat[1] + 60, y: last.y }, { x: row.foot.x, y: row.foot.y });
   }
   // (a petal in the air of a valley: come to by a flight over it, it is no matter of floors; one no flight comes to is put where nobody can, so the check names it and no stair of mine lies under it by chance)
-  const at = petalsOf(row), got = at.length ? petalsFlown(row, PETAL_AIR.reach, PETAL_AIR.over) : [], air = (q: Collectible) => (q.held && q.own ? at.findIndex((p) => Math.abs(p.x - q.x) < 1 && Math.abs(p.y - q.y) < 1) : -1);
-  return { ...stage, platforms: [...stage.platforms, ...steps], ...(at.length ? { collectibles: stage.collectibles.flatMap((q) => { const k = air(q); return k < 0 ? [q] : got[k] ? [] : [{ ...q, y: q.y - 6000 }]; }) } : {}) };
+  return { ...stage, platforms: [...stage.platforms, ...steps], ...(petalsOf(row).length ? { collectibles: stage.collectibles.flatMap((q) => (inTheAir(row, q) < 0 ? [q] : onAFlight(row, q) ? [] : [{ ...q, y: q.y - 6000 }])) } : {}) };
 }

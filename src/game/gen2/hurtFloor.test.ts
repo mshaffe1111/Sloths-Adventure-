@@ -21,8 +21,8 @@ import { rolledSample } from '../rolledSample.ts';
 import type { Gen2Stage, WorldKit } from './types.ts';
 import type { Drop } from './verdicts.types.ts';
 
-// (any rolled stage with soft pits will do; 8-9 until it was laid by hand, 12-26; 8-5's roll has none that takes a heart)
-const STAGE = rolledSample('8-3', '8-2');
+// (any rolled stage with soft pits will do; 8-9 until it was laid by hand, 12-26)
+const STAGE = rolledSample('8-5');
 const ROW = { lesson: 'spikes', art: 'stub-spike', depth: [120, 130] as [number, number], clearStart: 900 };
 const cfg = generateAllLevels().find((c) => c.id === STAGE)!;
 /** the stage's own kit, as the game builds it */
@@ -183,14 +183,16 @@ test('the level check never stands him on a hurt floor: a hollow too wide to jum
 });
 
 /** the real engine on the stub kit's stage: the game's own builder with the stage's kit swapped for the stub (a test seam, restored) */
-function play(setting: 'normal' | 'easy'): RealPlay {
+let LAYOUT = 0;
+function play(setting: 'normal' | 'easy', layout = LAYOUT): RealPlay {
+  // (the first shipped roll that holds a hollow on the stub kit: 8-9's was 1, till it was laid by hand)
+  if (!layout) { for (layout = 1; layout <= 16 && !hollows(play('normal', layout).stage as unknown as Gen2Stage).length; layout++); assert.ok(layout <= 16, 'a roll of it holds a hollow'); LAYOUT = layout; }
   const entry = GEN2_STAGES[STAGE] as { kit: () => WorldKit };
   const was = entry.kit;
   setDifficulty(setting);
   entry.kit = () => stubKit();
   try {
-    // (the stage's shipped roll 1: on the stub kit it holds hollows; roll 0 lays no pit place)
-    const r = new RealPlay(STAGE, 1, cfg);
+    const r = new RealPlay(STAGE, layout, cfg);
     // (RealPlay stubs loseLife: the engine's own is put back, so a last heart is a real life lost)
     r.e.loseLife = Object.getPrototypeOf(r.e).loseLife;
     return r;

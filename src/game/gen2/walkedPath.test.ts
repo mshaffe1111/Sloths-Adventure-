@@ -96,8 +96,8 @@ const played = (id: string, d: 'normal' | 'easy', v: number) => {
 const crumbling = (st: Built) => st.collectibles.filter((c) => (c.type === 'flower' || c.type === 'leaf') && c.walked !== false && !c.arc && onCrumbling(c, st.platforms)).length;
 const standing = (st: Built, c: { x: number; y: number }) => st.platforms.filter((p) => !p.broken && p.type !== 'bouncy' && c.x >= p.x && c.x <= p.x + p.width && p.y - c.y > 0 && p.y - c.y <= 60).sort((p, q) => p.y - q.y)[0];
 
-const D_STAGES: Array<[string, number]> = [['1-6', 3], ['1-1', 2], ['1-7', 1], [rolledSample('6-1', '6-3', '8-3'), 1], [rolledSample('8-5', '8-6'), 1], [rolledSample('8-9', '8-8', '8-1'), 1]];
-test('D: gen2 stages of four worlds (1-6 layouts 1-3), both settings, as the game plays them: the door counts a standing petal exactly when it is inside the walked span of its piece, never on a miss piece', () => {
+const D_STAGES: Array<[string, number]> = [['1-6', 3], ['1-1', 2], ['1-7', 1], [rolledSample('8-5'), 3]]; // (the one stage after World 1 the generator still makes in 0.10.29; on a second and a third layout in the places of 8-3 and 8-9)
+test('D: gen2 stages of Worlds 1 and 8 (1-6 layouts 1-3), both settings, as the game plays them: the door counts a standing petal exactly when it is inside the walked span of its piece, never on a miss piece', () => {
   for (const [id, n] of D_STAGES) for (const d of ['normal', 'easy'] as const) {
     for (let v = 1; v <= n; v++) {
       const st = played(id, d, v);

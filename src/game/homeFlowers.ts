@@ -43,8 +43,8 @@ export const HOME = {
   stays: 90,
   /** (each: from the tree, and from the jar in his hand as he turns round at a dead end, where the way is short) the first light comes down to him and round before his face, so long, and is at the nearest low flower so long after it set out, or before he comes this near (s; s; px); and the third head of a road, if it has more than three, throws him straight up first, so long and so high (s; px) */
   greets: [1.1, 0.4], first1: [2, 1], sooner: [260, 110], up2: 0.5, high2: 120,
-  /** THE COLD ONE IN THE DARK: so long beside it, and it is warm (s); this near (px); slower than this he sits, a thumb that only rests on the glass too (px/s); and over its arch he floats, slower still */
-  warms: 3, beside: 90, still: 25, arch: 2.2,
+  /** THE COLD ONE IN THE DARK: so long beside it, and it is warm (s); this near (px); slower than this he sits, a thumb that only rests on the glass too (px/s); and over its arch he floats, slower still (2.6, and a look of 3 s from its top: the ordinary player's 125 s, stageQuality.test.ts) */
+  warms: 3, beside: 90, still: 25, arch: 2.6,
   /** in the dark half he floats: every throw takes so many times as long */
   floats: 1.25,
   /** and every head there has so much more patience: in the dark he looks first and flicks then (s) */
@@ -141,9 +141,9 @@ export const jarOf = (r: HomeRow, s: Pick<HomeRun, 'given'>): number => (r.awake
 /** how long they take to bed (s): up in the crown, one by one */
 /**
  * LIGHTS OUT, at the great tree (s): his lights are up in the crown by `up`; from `stirs` on the whole tree answers them, light after light, outward from his, till `all`; then from `out` on they go out, one by
- * one, from the top down as windows do at bedtime, his own the last, dark by `dark`; and at `ends` the first comes down to him and it is homeward (the lead, 12-26: a few seconds more by a thing to look at)
+ * one, from the top down as windows do at bedtime, his own the last, dark by `dark`; and at `ends` the first comes down to him and it is homeward (the lead, 12-26: a few seconds more by a thing to look at; no longer than this: he watches, and has nothing else to do, handMadePace.test.ts)
  */
-export const BED = { up: 3.6, stirs: 2.3, all: 4.4, out: 4.9, dark: 7.7, ends: 8.4 } as const;
+export const BED = { up: 3.6, stirs: 2.3, all: 4.2, out: 4.6, dark: 7.3, ends: 7.6 } as const;
 export const bedOf = (r: HomeRow): number => (r.foot ? BED.ends : HOME.bed);
 /** his breath, whole, in the dark (s) */
 export const breathOf = (easy: boolean): number => (easy ? HOME.breathEasy : HOME.breath);
