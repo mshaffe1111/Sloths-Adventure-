@@ -34,8 +34,9 @@ function gitCommit(): string {
 // such literal becomes an import of 'x.webp?url' (the same url, or the same data: url once inlined), so the picture is a module of its
 // own and goes in the art packs below with every other one. (Template-literal names already go through import.meta.glob ?url.)
 /** pictures under this many KB are inlined (test link only; 100, not 96, since 12-23: ENG-LIGHT's six backdrops left 39 files free where 40 must be, so the
- *  fourteen or so between the two go into the packs; 112 with World 6's nine skies in, which left one file of room at 100) */
-export const INLINE_KB = 112;
+ *  fourteen or so between the two go into the packs; 112 with World 6's nine skies in, which left one file of room at 100;
+ *  124 with World 8's pictures, 446 files at 112: DIRECT-62, 12-26) */
+export const INLINE_KB = 124;
 /** an art pack's most bytes: the artifact takes 16 MB a file, and LINK-ROOM's goal keeps every file under 13 MB (build.py MAX_FILE_MB) */
 export const ART_PACK = 11_000_000;
 export const NEW_URL_ART = /new URL\(\s*(['"])([^'"`$\n]+?\.(?:webp|png))\1\s*,\s*import\.meta\.url\s*\)/g;
@@ -60,10 +61,17 @@ const PICTURE = /\.(webp|png)(\?|$)/, TABLE = /[\\/]src[\\/].*(\.json|Data\.ts)(
 /** a table that needs nothing but pictures and other such tables: it sits under all of the code (a *Data.ts that calls the game's code goes with the code) */
 export const plainTable = (id: string, info: Info, open: ReadonlySet<string> = new Set()): boolean =>
   TABLE.test(id) && (info(id)?.importedIds ?? []).every((d) => PICTURE.test(d) || open.has(d) || plainTable(d, info, new Set([...open, id])));
+/** a level's list of proven rolls: a small file of its own in the live game, fetched with its level. Here a world's lists are one file, eighteen in three (ENG-W6A 12-26: World 8's levels ate the room; no picture, and nothing the page opens with) */
+const SEED_LIST = /[\\/]proven[\\/]seeds-(\d+)-[^\\/]+\.ts(\?|$)/;
+/** what speaks to the Android app's shell: seven files of a few KB, one here */
+const SHELL = /[\\/]node_modules[\\/]@capacitor[\\/]/;
 /** the file a module goes in; null: where the bundler puts it (the main script, or a late file of its own) */
 export function packOf(id: string, info: Info): string | null {
   if (PICTURE.test(id)) return 'artpack';
   if (plainTable(id, info)) return 'datapack';
+  const list = SEED_LIST.exec(id);
+  if (list) return `seedpack-${list[1]}`;
+  if (SHELL.test(id)) return 'shellpack';
   const layer = chunkOf(id, info) as string | undefined;
   if (!layer) return null;
   const at = (name: string) => LAYERS.findIndex(([n]: [string]) => n === name);
@@ -87,13 +95,29 @@ const TOY = process.env.TOY ?? '';
 const TOY_FIRST = process.env.TOY_FIRST ?? '';
 /** a toy page's own name, where it goes to Matt under one */
 const TOY_TITLE: Record<string, string> = { climb: '7-2, the whole climb' };
-const TOY_APP: Record<string, string> = { ways: 'src/toy/WaysToyApp.tsx', faces: 'src/toy/FaceToyApp.tsx', hall3: 'src/toy/HallToyApp.tsx', dig: 'src/toy/DigToyApp.tsx', wall: 'src/toy/WallToyApp.tsx', crowns: 'src/toy/CrownsToyApp.tsx', golem: 'src/toy/GolemToyApp.tsx', golemfight: 'src/toy/GolemFightApp.tsx', cracks: 'src/toy/CrackToyApp.tsx', ceiling: 'src/toy/CeilingToyApp.tsx', climb: 'src/toy/ClimbToyApp.tsx', 'night-tree': 'src/toy/NightTreeToyApp.tsx', sentry: 'src/toy/SentryToyApp.tsx', along: 'src/toy/AlongToyApp.tsx', whoawake: 'src/toy/WhoAwakeToyApp.tsx', head: 'src/toy/HeadToyApp.tsx', heads: 'src/toy/HeadsToyApp.tsx', lean: 'src/toy/LeanToyApp.tsx', road: 'src/toy/RoadToyApp.tsx', palm: 'src/toy/PalmToyApp.tsx', way: 'src/toy/WayToyApp.tsx', bodies: 'src/toy/BodiesToyApp.tsx', heavy: 'src/toy/HeavyToyApp.tsx', w9heat: 'src/toy/HeatToyApp.tsx', w92: 'src/toy/RiseToyApp.tsx' };
+const TOY_APP: Record<string, string> = { w83: 'src/toy/TroopToyApp.tsx', w83p: 'src/toy/TroopPaintToyApp.tsx', w82: 'src/toy/DreamToyApp.tsx', w810: 'src/toy/MonarchToyApp.tsx', w81: 'src/toy/SunToyApp.tsx', w81p: 'src/toy/SunPaintToyApp.tsx', ways: 'src/toy/WaysToyApp.tsx', faces: 'src/toy/FaceToyApp.tsx', hall3: 'src/toy/HallToyApp.tsx', dig: 'src/toy/DigToyApp.tsx', wall: 'src/toy/WallToyApp.tsx', crowns: 'src/toy/CrownsToyApp.tsx', golem: 'src/toy/GolemToyApp.tsx', golemfight: 'src/toy/GolemFightApp.tsx', cracks: 'src/toy/CrackToyApp.tsx', ceiling: 'src/toy/CeilingToyApp.tsx', w87: 'src/toy/SleepwalkToyApp.tsx', w87p: 'src/toy/SleepPaintToyApp.tsx', climb: 'src/toy/ClimbToyApp.tsx', 'night-tree': 'src/toy/NightTreeToyApp.tsx', w86: 'src/toy/SwoopToyApp.tsx', sentry: 'src/toy/SentryToyApp.tsx', along: 'src/toy/AlongToyApp.tsx', whoawake: 'src/toy/WhoAwakeToyApp.tsx', head: 'src/toy/HeadToyApp.tsx', heads: 'src/toy/HeadsToyApp.tsx', lean: 'src/toy/LeanToyApp.tsx', road: 'src/toy/RoadToyApp.tsx', palm: 'src/toy/PalmToyApp.tsx', way: 'src/toy/WayToyApp.tsx', bodies: 'src/toy/BodiesToyApp.tsx', heavy: 'src/toy/HeavyToyApp.tsx', w84: 'src/toy/HomeFlowersToyApp.tsx', w84dark: 'src/toy/HomeDarkToyApp.tsx', w84level: 'src/toy/HomeLevelToyApp.tsx', w9heat: 'src/toy/HeatToyApp.tsx', w92: 'src/toy/RiseToyApp.tsx' };
 if (TOY && !TOY_APP[TOY]) throw new Error(`no toy '${TOY}' (${Object.keys(TOY_APP).join(', ')})`);
 if (TOY_FIRST && !(TOY && readFileSync(TOY_APP[TOY], 'utf8').includes(`['${TOY_FIRST}', '`))) throw new Error(`toy '${TOY}' has no picture '${TOY_FIRST}' to open on`);
 const TOY_KEEPS = /\/src\/assets\/(hero|sfx|sfxrec|fonts)\/|\/title\/slab\.webp$|\/creatures\/sentry-anim-|\/w7\/(head(s|round)|ways)\.webp$|\/w7\/hand-(buried|awake)\.webp$/;
 /** a toy that is NOT gray: the pictures its own world is painted with, besides those (7-2: the green water shows only on the painted old wall; the list is what the page loads) */
-const TOY_PAINTED: Record<string, RegExp> = { w9heat: /\/src\/assets\/pickups\/petal\.webp$/, w92: /\/src\/assets\/pickups\/petal\.webp$/, /* gray, and its petals are petals (ENG-W9HEAT) */ way: /\/src\/assets\/(w7slide\/|w7\/crumble|w7\/head(s|round)\.|w6to10\/props-made\/w7c\.)/, /* 7-7, whole in paint */ heavy: /\/src\/assets\/(w7\/|ground\/w7|kits\/w7|props\/gates\/w7|props\/(dressnew-w7|stage-art|w4-grit)\.|proto\/props-atlas|w6to10\/props-made\/w7|w6to10\/gemini\/w7a|backdrops\/w7(dusk)?-|pickups\/|flora\/petals|w4\/falls\.)/, crowns: /\/src\/assets\/w7\/(chairs|court|channel|carve|cross)\.webp$/, golemfight: /\/w7\/(hall-side-[ab]|golem|golem-room)\.webp$/, climb: /\/src\/assets\/(w7\/|ground\/w7|kits\/w7|props\/gates\/w7|props\/(dressnew-w7|stage-art|w4-grit)\.|proto\/props-atlas|w6to10\/props-made\/w7|w6to10\/gemini\/w7a|backdrops\/w7court-|pickups\/|flora\/petals|w4\/falls\.)/ };
+/** 8-4 in its own paint (homeFlowersArt.ts), on World 8's boughs under its own sky; and Dot and Flicker, who speak and fly there (DIRECT-68) */
+const HOME84 = /\/src\/assets\/(w8\/home\.|pickups\/petal\.|bosses\/touch-fx\.|backdrops\/(w8deep|w6night)-|kits\/w8\.|ground\/w8\.|characters\/(dot-atlas|flicker-anim)\.)/;
+const TOY_PAINTED: Record<string, RegExp> = { w84: HOME84, w84dark: HOME84, w84level: HOME84, /* 8-3, the level in paint */ w83p: /\/src\/assets\/(w8\/(troop(-far|-land|-moon)?|pokey-jar)|props\/stage-art|props\/gates\/w8|story\/finds\/snail|bosses\/boss-fx)\.webp$/, /* 8-2: Dot by the first flower */ w82: /\/src\/assets\/(pickups\/petal|props\/stage-art|characters\/dot-perch-atlas|w8\/(blooms|giant|mountain)|backdrops\/w8rise-(far|mid))\.webp$/, /* 8-1, whole in paint */ w81p: /\/src\/assets\/(backdrops\/w8(first|sunset)-|backdrops\/w8night-(mid|near)\.|flora\/(flowers|leaves|plants)-atlas\.|ground\/w8\.|kits\/w8\.|pickups\/petal\.|props\/(gates\/w8|w1-traps)\.|proto\/props-atlas\.|w8\/(bud|crown|greatleaf|hollow|smallbird)\.)/, /* 8-7, whole in paint */ w87p: /\/src\/assets\/(w8\/sleepers\.|backdrops\/w8night-|ground\/w8\.|kits\/w8\.|props\/(dress|w1-traps|faces810|stage-art|w8-water|rope-kit|w4-grit)\.|props\/gates\/w8\.|proto\/props-atlas|characters\/dot-(atlas|perch-atlas)\.|hud\/hud-atlas\.|flora\/|pickups\/petal\.)/, /* 8-8: Dot, on the rim at its end, and he, asleep */ 'night-tree': /\/(characters\/dot-atlas|story\/hd\/pokey-3|w8\/tree-(folk|rooms)|backdrops\/w8night-far|props\/gates\/w8)\.webp$/, /* 8-6: the moon behind him, his leaf, all of its own paint, the ground at the foot of the wood and the door */ w86: /\/src\/assets\/(w8\/|backdrops\/w8(night|glide)?-|flora\/leaves-atlas\.|props\/gates\/w8\.|ground\/w8\.|kits\/w8\.|props\/faces810\.|bosses\/boss-fx\.)/, way: /\/src\/assets\/(w7slide\/|w7\/crumble|w7\/head(s|round)\.|w6to10\/props-made\/w7c\.)/, /* 7-7, whole in paint */ heavy: /\/src\/assets\/(w7\/|ground\/w7|kits\/w7|props\/gates\/w7|props\/(dressnew-w7|stage-art|w4-grit)\.|proto\/props-atlas|w6to10\/props-made\/w7|w6to10\/gemini\/w7a|backdrops\/w7(dusk)?-|pickups\/|flora\/petals|w4\/falls\.)/, crowns: /\/src\/assets\/w7\/(chairs|court|channel|carve|cross)\.webp$/, golemfight: /\/w7\/(hall-side-[ab]|golem|golem-room)\.webp$/, climb: /\/src\/assets\/(w7\/|ground\/w7|kits\/w7|props\/gates\/w7|props\/(dressnew-w7|stage-art|w4-grit)\.|proto\/props-atlas|w6to10\/props-made\/w7|w6to10\/gemini\/w7a|backdrops\/w7court-|pickups\/|flora\/petals|w4\/falls\.)/, w9heat: /\/src\/assets\/pickups\/petal\.webp$/, w92: /\/src\/assets\/pickups\/petal\.webp$/ };
 const CLEAR_PIXEL = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==';
+/** THE PICTURES A TOY'S OWN FILES ASK FOR: its page's app, the pieces that app names (a type counts: that is how it names them), and what those draw with; not the page they all share, nor the engine under it.
+ *  Picture (its path from src/assets) to the file that asks. (8-8's Dot was a clear pixel on the built page and there on the dev one, and nothing said so: W8-PITCH-1, 12-24) */
+export function toyAsks(app: string, deep = 2): Map<string, string> {
+  const asks = new Map<string, string>(), seen = new Set<string>();
+  const read = (f: string, left: number) => {
+    if (seen.has(f) || !existsSync(f) || /[\\/](ToyPage\.tsx|engine\.ts|lay\.ts|registry\.ts|audio\.ts)$/.test(f)) return;
+    seen.add(f); const code = readFileSync(f, 'utf8'), dir = path.dirname(f);
+    for (const m of code.matchAll(/['"]([^'"`$\n]+\.(?:webp|png))(?:\?url)?['"]/g)) { const pic = path.resolve(dir, m[1]); if (existsSync(pic) && !asks.has(pic)) asks.set(pic, path.basename(f)); }
+    if (left) for (const m of code.matchAll(/^\s*(?:import|export)\b[^;]*?from\s*['"](\.[^'"]+\.tsx?)['"]/gm)) read(path.resolve(dir, m[1]), left - 1);
+  };
+  read(path.resolve(app), deep);
+  return asks;
+}
+const swapped = new Set<string>();
 const toyApp: Plugin = {
   name: 'testlink-toy',
   enforce: 'pre',
@@ -105,8 +129,15 @@ const toyApp: Plugin = {
   load(id) {
     const f = id.split('?')[0];
     if (!TOY || !f.includes('/src/assets/') || TOY_KEEPS.test(f) || TOY_PAINTED[TOY]?.test(f)) return null;
-    if (/\.(webp|png)$/.test(f)) return `export default ${JSON.stringify(CLEAR_PIXEL)};`;
+    if (/\.(webp|png)$/.test(f)) { swapped.add(path.resolve(f)); return `export default ${JSON.stringify(CLEAR_PIXEL)};`; }
+    // (each empty pixel carries the name of the picture it stands for: tools/testlink/blanks.mjs finds the ones a toy draws all the same)
+    if (/\.(webp|png)$/.test(f)) return `export default ${JSON.stringify(`${CLEAR_PIXEL}#${f.split('/src/assets/')[1]}`)};`;
     return /\.(mp3|webm)$/.test(f) ? 'export default "data:audio/mpeg;base64,";' : null;
+  },
+  closeBundle() {
+    if (!TOY) return;
+    const gone = [...toyAsks(TOY_APP[TOY])].filter(([pic]) => swapped.has(pic)).map(([pic, by]) => `${path.basename(pic)} (${by})`);
+    console.log(gone.length ? `toy ${TOY}: NOT ON THIS PAGE, a clear pixel in its place, though the toy's own files ask for it: ${gone.join(', ')}. Meant to be seen? TOY_PAINTED in vite.testlink.config.ts` : `toy ${TOY}: every picture its own files ask for is on the page`);
   },
   transformIndexHtml: { order: 'pre', handler: (html) => (TOY ? html.replace(/\s*<link rel="preload" as="image"[^>]*>/g, '').replace(/\s*<img id="boot-bg"[^>]*>/, '')
     // (and it is nobody's game yet: no game's name in its tab, its shared card or its splash)

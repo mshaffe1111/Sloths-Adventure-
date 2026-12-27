@@ -18,8 +18,9 @@ test('the leaf carries a falling jump much further than a double jump', () => {
   assert.ok(reachGlide(0, true) > reachJump(0, true) * 1.5);
 });
 
-test('4-7 The Long Drop and 8-6 Glide by Moonlight cannot be finished without the leaf, and are fine with it', () => {
-  for (const id of ['4-7', '8-6']) {
+// (8-6 stood here till it was laid as a flight of its own, 12-25: no floor there but at its two ends, and the leaf he takes at the first is the level's: directLevel86.test.ts flies it)
+test('4-7 The Long Drop cannot be finished without the leaf, and is fine with it', () => {
+  for (const id of ['4-7']) {
     const s = generateStage(levels.find((l) => l.id === id)!);
     assert.equal(validateStage(s).ok, true, `${id} with the glide`);
     assert.equal(withoutGlide(s).ok, false, `${id} needs the glide`);

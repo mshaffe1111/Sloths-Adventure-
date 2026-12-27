@@ -212,12 +212,21 @@ function loadWorld(n: number): World {
   const w: World = { far: null, mid: null, near: null, ready: false, pal: DEFAULT_PAL, ground: 0.78, beam: null, mist: null, farSoft: null, canopy: null };
   const parts = (['far', 'mid', 'near'] as const).filter((p) => stripUrl(n, p));
   let left = parts.length;
+  const coming: HTMLImageElement[] = [];
+  // (a level opens while they are still coming, 0.5 to 0.7 MB for a screen he has left: they stop, and the world is asked for anew when a menu shows it again. They were asked for as the map opened, and went out
+  //  seconds after his tap, a browser lets six through at a time: 2.4 s of 4-3's title card on a slow line, DIRECT-63 12-25)
+  const isIn = dropWhenHeld(() => {
+    for (const im of coming) { im.onload = im.onerror = null; if (!im.complete) im.src = ''; }
+    if (WORLD_CACHE.get(n) === w) WORLD_CACHE.delete(n);
+  });
   for (const p of parts) {
     const im = new Image();
+    coming.push(im);
     im.decoding = 'async';
     im.onload = im.onerror = () => {
       if (im.naturalWidth) w[p] = im;
-      if (--left === 0 && w.far) {
+      if (--left === 0) isIn();
+      if (left === 0 && w.far) {
         const finish = () => {
           w.pal = readPalette(w);
           if (w.near) w.ground = readGround(w.near);
@@ -305,8 +314,13 @@ export function fetchTitle(ms = 1500): Promise<void> {
 function bringBack(n: number, w: World): void {
   w.away = false;
   const parts = (['mid', 'near'] as const).filter((p) => stripUrl(n, p));
-  void Promise.all(parts.map((p) => new Promise<HTMLImageElement | null>((res) => { loadImage(stripUrl(n, p)!, res); }))).then((ims) => {
+  const coming: HTMLImageElement[] = [];
+  let cut = false;
+  const isIn = dropWhenHeld(() => { cut = w.away = true; for (const im of coming) if (!im.complete) im.src = ''; });
+  void Promise.all(parts.map((p) => new Promise<HTMLImageElement | null>((res) => { coming.push(loadImage(stripUrl(n, p)!, res)); }))).then((ims) => {
+    isIn();
     // (another stage began meanwhile: they stay away)
+    if (cut) return;
     if (!shown && !wanted) { w.away = true; return; }
     parts.forEach((p, i) => (w[p] = ims[i]));
     w.backAt = performance.now();

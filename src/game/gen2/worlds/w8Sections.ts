@@ -25,7 +25,7 @@ import { W8_LESSON } from './w8.ts';
 export const W8_THEME = {
   /** 8-2: blooms on the high boughs (climbs) */
   highBlooms: 'w8:high-blooms',
-  /** 8-2: blooms by the bat roosts (hide while they look: the roosts went from 8-4, now the hand-built Lantern Run, to 8-2; 8-2's
+  /** 8-2: blooms by the bat roosts (hide while they look: the roosts went from 8-4, now laid by hand, to 8-2; 8-2's
    *  blooms in the dark read alike 8-1's night on the look-alike measure) */
   roostBlooms: 'w8:roost-blooms',
   /** 8-2: blooms over the wide gaps (jumps, arcs) */

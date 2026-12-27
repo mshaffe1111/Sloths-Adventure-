@@ -6,6 +6,7 @@ import { closing, KNOWN, STIRS, stirs, type Stir } from '../../tools/inspect/way
 import { PACE, Watch } from '../../tools/inspect/wayPace.ts';
 import { WAY_HANDS } from '../../tools/inspect/wayHands.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
+import { BED } from './homeFlowers.ts';
 
 const HIM = { x: 1000, y: 600, vx: 0, grounded: true }, GATE = 77;
 const now = (q: object, dir = 0, on = -1): Stir => stirs([q as { kind: string }], HIM, dir, on, (id) => (id === GATE ? 1400 : undefined));
@@ -32,6 +33,23 @@ test('his friends coming after him, the head or the hand that carries him, a cha
   assert.deepEqual([now({ kind: 'picture', run: {} }), now({ kind: 'picture', run: null }), now({ kind: 'dugHall' })], ['watch', null, null]);
   assert.deepEqual([[], [{ what: 'click' }], [{ what: 'click' }, { what: 'stands' }]].map((log) => now({ kind: 'twoBodies', log })), [null, 'watch', null]);
 });
+test('the last sun (8-1): while he stands in it for it, that is the deed; the star and the first leaf on their way, he waits; walking up to it, the leaves after it, and a level that has none: nothing', () => {
+  const P = { x: 1000, y: 600, vx: 0, grounded: true }, on = (last?: { stood: number; out: number; at: number }) => stirs([{ kind: 'sun', sun: { last } }] as never, P, 0, -1, () => undefined);
+  assert.deepEqual([on({ stood: 0.3, out: -1, at: -1 }), on({ stood: 0.9, out: 1.2, at: -1 }), on({ stood: 0, out: -1, at: -1 }), on({ stood: 0.9, out: 4, at: 0 }), on()], ['deed', 'watch', null, null, null] as Stir[]);
+});
+test('the flowers (8-4): holding still with the cold one till it is warm is the deed; his lights on their way to bed and the tree going out after them, he watches; dark, beside it but not still, warm, or on the road: nothing; home at the gate, it is over', () => {
+  const home = (phase: string, more: { sat?: number; warm?: number; bedT?: number; foot?: boolean } = {}) => ({ kind: 'homeFlowers', at: 0, sat: more.sat ?? 0, rows: [{ foot: more.foot === false ? undefined : {} }], runs: [{ phase, bedT: more.bedT ?? 0, warm: more.warm ?? 0 }] });
+  assert.deepEqual([now(home('home', { sat: 0.5, warm: 0.2 })), now(home('home', { sat: 0, warm: 0.2 })), now(home('home', { sat: 4, warm: 1 })), now(home('out', { sat: 1 }))], ['deed', null, null, null]);
+  assert.deepEqual([now(home('bed', { bedT: 1 })), now(home('bed', { bedT: BED.dark - 0.1 })), now(home('bed', { bedT: BED.dark + 0.1 })), now(home('bed', { bedT: 3, foot: false }))], ['watch', 'watch', null, null]);
+  assert.deepEqual([closing([home('done')]), closing([home('home')]), closing([home('bed')])], [true, false, false]);
+});
+test('the sleepwalkers: while one really walks over him he holds still for it; near him on its way, he waits for it; he hangs there with nobody on him, or one asleep on him, or far off: nothing; Dot in bed, it is over', () => {
+  const W = (how: string, x = 1100, y = 600) => ({ how, x, y }), sleep = (hangs: boolean, over: object[], walkers: object[] = []) => ({ kind: 'sleepwalk', run: { hangs: hangs ? { gap: 0 } : null, over: () => over, walkers, done: false } });
+  assert.deepEqual([now(sleep(true, [{}])), now(sleep(true, [])), now(sleep(true, [{ nap: true }])), now(sleep(false, []))], ['deed', null, null, null]);
+  assert.deepEqual([now(sleep(true, [], [W('walks')])), now(sleep(true, [], [W('sits')])), now(sleep(true, [], [W('home')])), now(sleep(true, [], [W('walks', 1900)])), now(sleep(true, [], [W('climbs', 1100, 1200)]))], ['watch', null, null, null, null]);
+  const nose = (noses: number, shuts: boolean) => { const q = sleep(true, [{}]); return { ...q, run: { ...q.run, noses, shuts } }; }; assert.deepEqual([now(nose(0, false)), now(nose(1, false)), now(nose(3, true))], ['deed', 'watch', 'deed'], 'nose to nose he has to let go: hanging on is no deed');
+  assert.deepEqual([closing([sleep(true, [])]), closing([{ ...sleep(true, []), run: { ...sleep(true, []).run, done: true } }] as never)], [false, true]);
+});
 test('the Golem: a wave that runs at him and the sentence he holds still for are deeds; what comes back to him, and what he has laid, he waits for; asleep, or the wave gone by, nothing', () => {
   const golem = (part: string, o: { todo?: number; wave?: [number, number]; said?: [string, number] } = {}) => ({ kind: 'copyHand', it: { todo: Array(o.todo ?? 0).fill(0) }, fight: { part, waves: o.wave ? [{ x: o.wave[0], d: o.wave[1] }] : [] }, said: o.said ? { mode: o.said[0], knocks: Array(o.said[1]).fill(0) } : null });
   assert.deepEqual([now(golem('game')), now(golem('game', { todo: 1 })), now(golem('one', { wave: [800, 1] })), now(golem('one', { wave: [1200, 1] })), now(golem('one', { wave: [300, 1] }))], [null, 'watch', 'deed', null, null]);
@@ -52,4 +70,16 @@ test('the last picture of a level that ends by itself is no play; every hand on 
   assert.deepEqual([closing([{ kind: 'hall', brow: { run: { done: 5 } } } as never]), closing([{ kind: 'hall', brow: { run: { done: 0 } } } as never]), closing([{ kind: 'hall' }])], [true, false, false]);
   for (const id of Object.keys(WAY_HANDS)) assert.ok(DIRECT_LEVELS[id], id);
   assert.ok(KNOWN.length >= 10);
+});
+
+test('the night tree (8-8): by the three doors an ear going up while he moves, an open eye, a look are the deed, and the leaf on its way is worth watching; nobody has heard him, he stands, the ear is another door\'s, or he has not got the little one: nothing. In a tree only when all are in bed and the last one is his', () => {
+  const doors = (ear: number, eye = -1, more: object = {}) => ({ kind: 'nightTree', tree: { calm: 2 }, doors: { run: { at: 1, babe: 'back', stare: null, gifts: [9, -1, -1], sleepers: [{ door: 1, ear, eye }, { door: 0, ear: 1, eye: 1 }], ...more } } }), walks = (q: object): Stir => stirs([q as { kind: string }], { ...HIM, vx: 200 }, 1, -1, () => undefined);
+  assert.deepEqual([walks(doors(0.4)), now(doors(0.4)), walks(doors(0)), now(doors(1, 0.3)), now(doors(0, -1, { stare: { t: 1 } })), walks(doors(0.4, -1, { babe: 'lies' })), walks(doors(0.4, -1, { babe: 'nest' }))], ['deed', null, null, 'deed', 'deed', null, null]);
+  assert.deepEqual([now(doors(0, -1, { gifts: [9, 1, -1] })), now(doors(0, -1, { gifts: [9, 5, -1] }))], ['watch', null]);
+  const tree = (calm: number) => ({ kind: 'nightTree', doors: null, tree: { calm } }); assert.deepEqual([walks(tree(-1)), now(tree(-1)), now(tree(0.5))], [null, null, 'watch']);
+});
+
+test('the flight (8-6): from the last bed on he only looks, the leaf given away; in the air, standing on a crown, and on his feet before and after it, nothing of that counts', () => {
+  const at = (part: string, home = NaN) => closing([{ kind: 'swoop', part, home } as never]);
+  assert.deepEqual([at('walks'), at('takes'), at('flies'), at('flies', 90), at('lays', 90), at('foot', 90)], [false, false, false, true, true, false]);
 });
