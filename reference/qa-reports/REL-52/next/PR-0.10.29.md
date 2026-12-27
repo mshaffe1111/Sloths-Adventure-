@@ -1,7 +1,7 @@
 0.10.29: Almost morning (World 8 is finished: 8-5, 8-9 and the Night-Wing Monarch)
 <!-- the first line is the pull request's title; the text starts under it. ___ : still to come -->
 
-**0.10.29, "Almost morning".** Head: `___` (tree `___`). Its full run on GitHub: ___. Built on 0.10.28 (PR #105, main `e99c7d5618a473f6ce145f4c31ded30f8db1e089`, which is in it).
+**0.10.29, "Almost morning".** Head: `t-eng-w6a`, frozen at `7fb87697add639a0c981b6924ff722ae1c5c93da` (tree `2599ece1b0e03fd9585d4a4c97a5aa721e9e7ea2`). Its full run on GitHub: 52177662744: ___. Built on 0.10.28 (PR #105, main `e99c7d5618a473f6ce145f4c31ded30f8db1e089`, which is in it).
 **Merging:** please use **"Create a merge commit"** (the other two buttons would stop the live site from publishing).
 
 ## What a player gets
@@ -25,7 +25,7 @@
 | ENG-W5T (`a219bd8222`, `4fc64eaa8d`) | 8-1's cures |
 | ENG-W6MUD (`3c2865141c`) | World 8 joined; no medal card over an ending; the Monarch's clock off. The level check walks 8-10's three rounds and asks what a fall costs off every floor's end (the lead's ruling) |
 | ENG-LIGHT (`92d928d021`; joined in `2ac39e2134`) | 8-10 and 8-5 lighter to draw |
-| ENG-W6A | The picture list names seven pictures only World 8's old generator drew: why they wait, and that they go in the next release |
+| ENG-W6A | The picture list names seven pictures only World 8's old generator drew: why they wait, and that they go in the next release. In What's New a level's name no longer breaks over two lines |
 | REL-52 | The clip check asks every level's end card and every guardian's ending, read out of the game, so a new world comes in by itself; every download of the repository in the two publishing files has a limit and one more try; the waiting colours of World 8's skies; version and What's New |
 
 **Why the download has a limit now:** 0.10.28 was not published at the first attempt on 12-26. One job's download of the repository hung for 30 minutes on GitHub's machine; no test had failed. The first try is cut at 5 minutes (8 where the whole history is fetched), and a second begins from nothing. If that fails too, the job is red, as before. A test holds every download in both files to it.
@@ -48,16 +48,17 @@
 | 8-10 in the real game, from the map to World 9 | `1c524200ee` | ENG-W6MUD | upright on Normal 139 s, sideways on Easy 92 s, no heart lost, 9-1 open (REPORTED) |
 | No medal card over an ending, none lost, none twice | `3c2865141c` | ENG-W6MUD | 7-10, 8-10 and 10-10 by Skip; the old code is red (REPORTED) |
 | Played by touch, both ways up | `2ac39e2134`, the built pages | the lead | 8-10, all three rounds: 36, 58 and 56, 43 s, no heart lost, the level ends 14.0 s after the last page; 8-5 whole: 128.4 s upright, 122.5 s sideways, no miss (REPORTED) |
-| The full run of the frozen commit | ___ | GitHub | ___ |
+| All 102 levels' picture lists; 103 test files this release touches | `a7396dba4b` with the last cures | ENG-W6A | pass (REPORTED) |
+| The full run of the frozen commit, 52177662744 | `7fb87697ad` | GitHub | ___ |
 
 ## Play Store §6
 | # | Item | Proof |
 |---|---|---|
-| 1, 2 | Insets; Back on a new screen | clipcheck in run ___: ___; no new screen |
+| 1, 2 | Insets; Back on a new screen | clipcheck in run 52177662744: ___; no new screen |
 | 3, 4 | Nothing sent, nothing loaded from the web | the store build: "Store build check passed", no tracking, ads, collector, service worker or outside addresses (CHECKED) |
 | 5 | Sound stops in the background | 8-5, 8-9 and 8-10 (CHECKED) |
 | 6 | Leaving, coming back and rotating keep the place | the same three, turned both ways, sent away, brought back (CHECKED) |
-| 7 | No dead ends | wild thumbs, above: nobody lost a life or left the level (hearts were given back as they went); 8-5 and 8-10 played home by the lead (REPORTED), 8-9 by its builder: ___ |
+| 7 | No dead ends | wild thumbs, above: nobody lost a life or left the level (hearts were given back as they went); 8-5 and 8-10 played home by the lead (REPORTED), 8-9 by its builder, 2:20 to 2:24 (REPORTED); Matt has played all three |
 | 8 | Saves survive | the 0.10.28 save, above (CHECKED) |
 
 ## Not checked, and known
@@ -66,4 +67,4 @@
 - 10-10's medals after its ending by taps: only by Skip (ENG-W6MUD).
 - Speed (ENG-LIGHT's numbers, REPORTED): the Monarch's book draws at about 1.4 of the bar's measure for 5 s, the closing lids and 8-5's first seconds at 1.22 to 1.24; he stands still in all three.
 - `candidate.yml` and `build-apk.yml` still download without a limit.
-- Small ones in 8-1 and 8-2 that the test players named and that are not cured by ENG-W6MUD: ___ (`reference/qa-reports/ENG-W6MUD/w8-join/TURNOVER.md`, "Open").
+- Small ones the test players named, open unless ENG-W5T's last cures of 8-1 hold them (`reference/qa-reports/ENG-W6MUD/w8-join/TURNOVER.md`): in 8-2 a wall on the low road where Dot's help points the wrong way, and a sleeping friend's head he walks into; in 8-1 Dot silent after four falls at one place, "Kicking the air?" after a proper climb, dark crowns that look like floors, and no petals on the end card.
