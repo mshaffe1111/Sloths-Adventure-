@@ -1,5 +1,5 @@
 /**
- * World 8 as the game plays it (DESIGN.md B12 step 6, gen2/game.ts, worlds/w8Game.ts): every shipped roll of its rolled stages (W8_GAME_STAGES less the hand-made ones, direct/registry.ts),
+ * World 8 as the game plays it (DESIGN.md B12 step 6, gen2/game.ts, worlds/w8Game.ts): every shipped roll of 8-1 to 8-3, 8-5, 8-6, 8-8 and 8-9,
  * Normal and Easy, built through the game's own entry (generateStage, withGoals, easyStage). Each roll holds its stage's room (8-1, 8-2,
  * 8-5) and its dark stretch; the dark is lit over every gap and holds no animal and no flag (levelCheck); the inspector's quick route
  * swings every liana; nothing can hurt in the opening seconds; the dark, the glides, the shut shrine and the night harpy are
@@ -14,13 +14,10 @@ import { easyStage } from '../easyMode.ts';
 import { withGoals } from '../goals.ts';
 import { generateAllLevels } from '../worldsData.ts';
 import type { LevelConfig } from '../types.ts';
-import { DIRECT_LEVELS } from '../direct/registry.ts';
 import { GEN2_STAGES } from './game.ts';
 import { GEN2_SEEDS } from './seeds.ts';
 import { W8_GAME_STAGES } from './worlds/w8Game.ts';
 import { checkW8Roll, type Played } from './w8Harness.ts';
-import { rollAgain } from '../rolledSample.ts';
-rollAgain(); // (World 8 is laid by hand since 12-26: its old rolls are asked)
 
 const levels = generateAllLevels();
 const lv = (id: string): LevelConfig => ({ ...levels.find((l) => l.id === id)!, unlocked: true });
@@ -49,8 +46,8 @@ const each = (f: (st: Played, at: string, id: string, easy: boolean) => void) =>
   }
 };
 
-test('World 8 ships 16 rolls of each gen2 stage (the hand-made ones are none), curated on the kit the game builds with', () => {
-  assert.deepEqual([...STAGES].sort(), W8_GAME_STAGES.filter((id) => !DIRECT_LEVELS[id])); assert.ok(STAGES.length > 0); // (as World 6's, w6Game.test.ts: a level made by hand leaves the list by itself; 8-8, 12-26)
+test('World 8 ships 16 rolls of each gen2 stage (8-7 and 8-10 are hand-built), curated on the kit the game builds with', () => {
+  assert.deepEqual(STAGES.sort(), [...W8_GAME_STAGES]);
   for (const id of STAGES) {
     assert.equal(GEN2_SEEDS[id]?.seeds.length, 16, id);
     assert.equal(GEN2_SEEDS[id].kit, GEN2_STAGES[id].kitName, id);

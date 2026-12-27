@@ -2,12 +2,11 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import path from 'path';
-import { defineConfig } from 'vite';
+import {defineConfig} from 'vite';
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 // @ts-ignore (a plain .mjs tool, shared with tools/perf/chunkcheck.mjs and its test)
 import { chunkOf } from './tools/perf/chunkplan.mjs';
-import { stageFiles, swLine } from './tools/perf/stagefilesplugin.ts';
 
 // the time of the latest commit, shown on the start screen so you can tell which version a device has. The deploy checks out the commit,
 // so git has it; GAME_BUILD_TIME overrides it (the preview build has no git folder); the build time is the last resort.
@@ -52,16 +51,13 @@ export default defineConfig(() => {
           this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ build: buildTime }) });
         },
       },
-      !store && stageFiles(), !store && swLine(), // (the Android app has every file with it: nothing to fetch ahead)
       tailwindcss(),
       !store && VitePWA({
         registerType: 'autoUpdate',
         // the painted sprite sheets are cached with the app, so they load instantly and work offline
         // the animated boss sheets and the game's own script are each a little over Workbox's 2 MiB default, and a file over the limit
         // fails the whole build, so the limit is raised to 4 MiB
-        workbox: { globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,webmanifest,mp3,webm,woff2}'], maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
-          // (it steps aside while a level's own files are on their way: src/sw-line.js)
-          importScripts: ['sw-line.js'] },
+        workbox: { globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,webmanifest,mp3,webm,woff2}'], maximumFileSizeToCacheInBytes: 4 * 1024 * 1024 },
         includeAssets: ['favicon-48.png', 'apple-touch-icon.png'],
         manifest: {
           id: base,

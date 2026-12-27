@@ -9,9 +9,7 @@ import assert from 'node:assert/strict';
 import '../headlessDom.ts';
 import { generateAllLevels } from '../worldsData.ts';
 import { generateStage, setLayoutVariant } from '../stageGenerator.ts';
-import { rolledOf, rolledSample, rollAgain } from '../rolledSample.ts';
 import { RealPlay } from '../realPlay.ts';
-rollAgain(); // (World 8 is laid by hand since 12-26: its old rolls are asked)
 
 const build = (id: string, layout: number, diff: 'normal' | 'easy') => {
   const cfg = generateAllLevels().find((l) => l.id === id)!;
@@ -24,8 +22,7 @@ const build = (id: string, layout: number, diff: 'normal' | 'easy') => {
 };
 
 test("World 8 Normal: every swing's and glide's gap outside the dark is a heart fall with no pit under it; Easy has none", () => {
-  // (8-6 stood here till it was laid by hand, 12-25)
-  for (const id of rolledOf(['8-3', '8-5'])) {
+  for (const id of ['8-3', '8-6']) {
     for (const layout of [0, 1, 2]) {
       const st = build(id, layout, 'normal');
       const hearts = st.heartFalls ?? [];
@@ -47,7 +44,7 @@ test("World 8 Normal: every swing's and glide's gap outside the dark is a heart 
 });
 
 test('World 8 Normal in the real engine: a fall at a glide costs a heart and sets him back on his ledge; his last heart is a life', () => {
-  const r = new RealPlay(rolledSample('8-3', '8-5'), 1); // (a roll with glides over heart falls; 8-6's and 8-2's stood here till they were laid by hand)
+  const r = new RealPlay('8-6', 0);
   const st = r.stage;
   const h = st.heartFalls![0];
   for (let i = 0; i < 30; i++) r.frame();

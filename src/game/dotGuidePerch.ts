@@ -252,7 +252,7 @@ function inRects(x: number, y: number, rs: readonly Rect[], m = 0): boolean {
  * beside him after the settle (`lostPointHolds`). Every other pointing line (struggle help, a puzzle's nudge) keeps the old way: the
  * general version is on the engine list, to be judged on live stages' pictures (the lead, 12-11)
  */
-export const lostPointHolds = (l: { key?: string; help?: true }): boolean => !!l.help;
+export const lostPointHolds = (l: { key?: string }): boolean => !!l.key?.startsWith('struggle:lost');
 export const noRoomPoints = lostPointHolds;
 
 export function choosePerch(v: GuideView, t: Target, safe: SafeArea): Perch | null {

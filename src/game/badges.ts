@@ -20,10 +20,10 @@ export const TIER_POINTS: Record<Tier, number> = { bronze: 20, silver: 40, gold:
 export const TOTAL_POINTS = 5000;
 export const TIER_NAME: Record<Tier, string> = { bronze: 'Bronze', silver: 'Silver', gold: 'Gold', platinum: 'Platinum' };
 
-/** the predators a player can meet, in journal order (the poison frog's card retired with the last stage that laid one, World 7's old rolled ones: the lead, 12-24; journalMet.test.ts) */
-export const PREDATORS = ['snake', 'tayra', 'ocelot', 'jaguar', 'boa', 'eagle', 'spider', 'caiman', 'turtle', 'harpy'] as const;
+/** the predators a player can meet, in journal order */
+export const PREDATORS = ['snake', 'tayra', 'ocelot', 'jaguar', 'boa', 'eagle', 'spider', 'caiman', 'turtle', 'frog', 'harpy'] as const;
 export type PredatorId = (typeof PREDATORS)[number];
-/** the journal's creature cards the Naturalist medal counts: the ten predators and the seven met on the road (journalMet.ts) */
+/** the journal's creature cards the Naturalist medal counts: the eleven predators and the seven met on the road (journalMet.ts) */
 export const JOURNAL_CARDS: readonly string[] = [...PREDATORS, ...ROAD_IDS];
 
 /** the ten worlds' names, as worldsData.ts has them (kept here so this file stays light; badges.test.ts checks they match) */
@@ -56,8 +56,6 @@ export interface StageStats {
   /** a stage that counts in its own words (fernPiece.ts countWords: "Grandma's things"): how many it holds and how many were found (the
    *  end card's count chip) */
   found?: { words: string; got: number; of: number; /** each thing: its painted icon's id (fernPiece.ts THINGS), its name, found */ things?: Array<{ id?: string; name: string; found: boolean }> };
-  /** what he found is told in its other words, whatever his stars (stageClue.ts `less`): the first would not be true (8-6: somebody opened an eye) */
-  less?: true;
   timeSec: number;
   timeLimit: number;
   /** longest stomp chain and combo this stage */
@@ -68,8 +66,6 @@ export interface StageStats {
   kills: Record<string, number>;
   /** creature types that came on screen */
   seen: string[];
-  /** the one thing he did here that the end card names before all else (StagePiece.stats; 8-4: "You gave one away."; 8-6, where nobody can lose a heart and he may have been thrown back all the same: "Slow and steady!") */
-  deed?: { title: string; sub: string };
   /** which stage this was, like "3-10" (a world's tenth stage is its guardian) */
   id?: string;
   /** seconds spent gliding on the leaf and creeping along ropes this stage */

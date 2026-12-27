@@ -1,2 +1,0 @@
-7-9 easy: 42 places, 840 tries, 8 s, every place tried; nothing he does not get out of
-rc 0

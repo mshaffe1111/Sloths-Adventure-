@@ -8,10 +8,9 @@
  * Constraints the lineups keep (the generator and the skills rely on them):
  *   - 1-3 is a stage of World 1 that teaches the rope on clearing it (skills.ts), and 1-4 may need the rope;
  *   - no Vine Swing before mission 4 (the swing piece unlocks there, stageGenerator UNLOCK);
- *   - 7-7 holds the secret gate (secret.ts), laid by its own file.
+ *   - 7-7 is a search (the secret gate stands in it, secret.ts).
  */
 import type { ObjectiveType } from './types.ts';
-import { W7_NAMES } from './w7Names.ts';
 
 export interface StageSpec {
   type: Exclude<ObjectiveType, 'boss_lair'>;
@@ -41,23 +40,9 @@ export interface StageSpec {
   gathers?: 'petals';
   /** what he is here to do where nothing is counted, for the goal card ("This stage: find what Dot left you"). Unset, the words of its kind (goalInfo.ts DIST) */
   end?: string;
-  /** no clock behind it: the third star is not for a run (rules.ts calculateLevelStars) but for what the level itself can give, which its piece says (StagePiece.star); no piece says so: for hearts and
-   *  lives alone. For a level that is quiet or slow on purpose (the lead, 12-25) */
-  untimed?: true;
-  /** no trail in the HUD (types.ts LevelConfig.noTrail) */
-  noTrail?: true;
-  /** its own word and small picture on the map (types.ts LevelConfig.map). Unset, those of its kind */
-  map?: import('./types.ts').MapWord;
 }
 
 const S = (type: StageSpec['type'], name: string, desc?: string, goal?: number): StageSpec => ({ type, name, desc, goal });
-
-/** WORLD 8 ON THE MAP, 8-1 to 8-9 (the lead, 12-25): nothing in it is a sprint. A word is true of the level laid by hand (it has an `end` of its own), so the old 8-5 and 8-9 keep the word of their kind till theirs come (REL-52, 12-26) */
-const W8_MAP: ReadonlyArray<import('./types.ts').MapWord> = [
-  { word: 'Last light', icon: 'leaf' }, { word: 'Dreaming', icon: 'flower' }, { word: 'Catch me', icon: 'paw' },
-  { word: 'Small lights', icon: 'sparkle' }, { word: 'Moth ride', icon: 'glide' }, { word: 'Long glide', icon: 'glide' },
-  { word: 'Bedtime', icon: 'home' }, { word: 'Lullaby', icon: 'moon' }, { word: 'Quiet walk', icon: 'fern' },
-];
 
 /** stages 1-9 of each world (the tenth is the guardian's lair) */
 export const STAGE_PLAN: Record<number, StageSpec[]> = {
@@ -187,40 +172,29 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     S('sprint', 'Everybody Was There', 'Hang on. Let the light in.'),
   ],
   7: [
-    // (World 7 is direct levels: direct/world7.ts. Nothing is counted in it; what they were played with as toys, 12-24)
-    // (7-1's door is back over the climb)
-    { ...S('sprint', 'The Open Door', 'The temple door stands open. Go in.'), travel: 'up', end: 'the temple door stands open. Go\u00a0in.' },
-    S('ascent', W7_NAMES.two, "Climb the old wall. Don't get comfortable."),
-    { ...S('sprint', 'The Hollow Crowns', 'Give everybody back their chair.'), end: 'give everybody back\u00a0their\u00a0chair' },
-    // (it goes down first: the card does not tell the joke before the floor does)
-    { ...S('sprint', 'The Way Up', 'Climb up through the temple. Nobody here will tell you the way.'), travel: 'down', end: 'find the way\u00a0up' },
-    { ...S('sprint', 'Stone Sentries', 'Find out who is awake.'), end: 'find out who is\u00a0awake' },
-    { ...S('sprint', 'Falling Floors', 'Dig your way down. The floors are old.'), end: 'dig your own way\u00a0down' },
-    // (the Thorn Gate stands in it: secret.ts, Beat.thornGate)
-    { ...S('sprint', W7_NAMES.seven, 'Somebody small is a long way from home.'), end: 'somebody small is a\u00a0long way from\u00a0home' },
-    S('ascent', W7_NAMES.eight, 'Climb the tower. He takes the other side.'),
-    { ...S('sprint', "The Golem's Hall", 'Get all four of you through the hall.'), travel: 'stay', end: 'all four through the\u00a0hall' },
+    S('sprint', 'The Open Door', 'The temple door stands open. Go in.'),
+    S('ascent', 'Brown Vines', 'Climb the old walls where the vines have gone brown.'),
+    S('relic_hunt', 'Ten Chairs', 'Search the courtyard of the ten stone chairs. Find {n} relics.', 4),
+    S('ascent', 'The Way Up', 'Climb up through the temple. Nobody here will tell you the way.'),
+    S('purge', 'Stone Sentries', 'Clear the guards out of the halls.'),
+    S('sprint', 'Falling Floors', 'Run before the old floors crumble.'),
+    S('relic_hunt', 'The Photograph', 'Search the ruins. Something here was left for Meeca\'s family. Find {n} relics.', 4),
+    S('ascent', 'The Upper Temple', 'Climb to the top of the temple.'),
+    S('gauntlet', "The Golem's Hall", "Fight through the Golem's hall and reach the shrine."),
   ],
   // ACT III · THE IRON ROAD
-  8: ([
-    // (8-1 is a direct level (direct/level81.ts): the hill's shadow comes after him, and the great leaves fold in it; the shrine alone opens its exit)
-    { ...S('sprint', 'As the Light Goes', 'The sun is going down. Stay in what is left of it.'), end: 'stay in the sun', untimed: true },
-    // (8-2 is a direct level (direct/level82.ts): two worlds on one tree; nothing is counted. The words: the lead's pick, 12-25)
-    { ...S('sprint', 'Night Blooms', 'Hold on to a flower. Then let go.'), end: 'wake up by the\u00a0door', untimed: true },
-    // (direct/level83.ts: the night monkeys play catch with him; its third star: he let no little one fall, BabiesPiece.star)
-    { ...S('vine_runner', 'Long Swings', 'Let the night monkeys throw you across.'), end: 'let the monkeys throw\u00a0you', untimed: true },
-    // (8-4 is a direct level (direct/level84.ts), out and home again; its words and its star the lead's, 12-25)
-    { ...S('sprint', 'Lights Out', "A jar of lights, and it's past their bedtime."), travel: 'stay', end: 'take the lights home\u00a0to\u00a0bed', untimed: true },
-    // (direct/level85.ts: one offended moth all through; its third star is the four petals only she brings him to, OneMothPiece.star)
-    { ...S('vine_runner', 'Next Branch', "Grab on to the moth. She won't like it."), end: 'cross by moth', untimed: true },
-    { ...S('stealth', 'Glide by Moonlight', "Don't wake anybody."), end: "don't wake anybody", untimed: true }, // (its third star: nobody woken, SwoopPiece.star)
-    // (direct/level87.ts: it ends by itself, when Dot is in bed with the seven)
-    { ...S('stealth', 'The Tallest Tree', 'Get the little sleepwalkers home to bed.'), travel: 'stay', end: 'get them to\u00a0bed', untimed: true, noTrail: true, asides: false },
-    // (8-8 is a direct level, direct/level88.ts: three trees put to bed, and it ends by itself when he sleeps; its third star is for the petals that hop out of the beds)
-    { ...S('stealth', 'Light Sleepers', 'The whole tree is up. Put them all to bed.'), untimed: true, travel: 'stay', end: 'put the whole tree to\u00a0bed' },
-    // (8-9 is a direct level, direct/level89.ts: the shrine opens when all three are home; its third star is for Dot's sleep, WoodVoicePiece.star)
-    { ...S('stealth', "Monarch's Wood", "Through the Monarch's wood. Don't wake Dot."), end: "don't wake\u00a0Dot", untimed: true, travel: 'right', asides: false },
-  ] as StageSpec[]).map((q, i): StageSpec => ({ ...q, ...(q.end ? { map: W8_MAP[i] } : {}) })),
+  8: [
+    S('sprint', 'As the Light Goes', 'Keep going as the light goes. The fireflies will show the way.'),
+    S('harvest', 'Night Blooms', 'Gather the pale night blooms by firefly light.'),
+    S('vine_runner', 'Long Swings', 'Swing through the dark treetops.'),
+    // 8-4 is the special stage, the Firefly Lantern Run (w8Lantern.ts; Matt's pick and the lead's approved name and goal, 2026-10-29)
+    S('sprint', 'Lantern Run', 'Carry the firefly jar through the dark treetops.'),
+    S('vine_runner', 'Next Branch', 'Next branch, then the one after.'),
+    S('sprint', 'Glide by Moonlight', 'Glide from tree to tree by moonlight.'),
+    S('ascent', 'The Tallest Tree', 'Climb the tallest tree to see the way ahead.'),
+    S('purge', 'Night Hunters', 'Drive off the night hunters.'),
+    S('gauntlet', "Monarch's Wood", "Fight through the Monarch's wood and reach the shrine."),
+  ],
   9: [
     S('sprint', 'Pepper Air', 'Run through the hot, peppery air of the volcanic jungle.'),
     S('ascent', 'Rising Heat', 'Climb the warm ledges up the volcano.'),

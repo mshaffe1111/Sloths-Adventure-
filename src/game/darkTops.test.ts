@@ -25,7 +25,7 @@ test('full in the dark, gone in the light, and softly between', () => {
 });
 
 test('a top he can stand on, and nothing else: no water\'s bed, no board that breaks, no animal\'s back, no floor a tide is over, no top under a higher bank', () => {
-  for (const q of [{ bed: true as const }, { broken: true }, { tide: 'under' as const }, { mud: {} }, { type: 'fragile' }, { type: 'moving' }, { type: 'bouncy' }, { art: 'kit' }, { bars: true as const }]) assert.deepEqual(openTop(top(q), []), []);
+  for (const q of [{ bed: true as const }, { broken: true }, { tide: 'under' as const }, { mud: {} }, { type: 'fragile' }, { type: 'moving' }, { type: 'bouncy' }, { art: 'kit' }]) assert.deepEqual(openTop(top(q), []), []);
   const low = top({}), high = top({ x: 150, y: 420, width: 100, height: 300 });
   assert.deepEqual(openTop(low, [low, high]), [[0, 150], [250, 400]]);
   assert.deepEqual(openTop(low, [low, top({ y: 300, height: 40 })]), [[0, 400]], 'a board high over it hides nothing');

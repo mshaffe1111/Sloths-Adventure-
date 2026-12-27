@@ -25,26 +25,21 @@ interface BossHudProps {
   vine?: boolean;
   /** short landscape (new HUD): "N hits left" becomes N with a little fist */
   compact?: boolean;
-  /** the name's row starts this far in (px): the lives' plate stands there (hudLayout.ts bossNameIn) */
-  nameIn?: number;
 }
 
-/** the boss name shrinks (down to 12 px) until it fits on its line, before the ellipsis has to cut it */
-function useFitName(name: string, on: boolean, room = 0) {
+/** the boss name shrinks (down to 14 px) until it fits on its line, before the ellipsis has to cut it */
+function useFitName(name: string, on: boolean) {
   const ref = React.useRef<HTMLSpanElement>(null);
   React.useLayoutEffect(() => {
     const el = ref.current;
     if (!on || !el) return;
     el.style.fontSize = '';
     let size = parseFloat(getComputedStyle(el).fontSize) || 18;
-    el.style.letterSpacing = '';
-    while (size > 12 && el.scrollWidth > el.clientWidth + 1) {
+    while (size > 14 && el.scrollWidth > el.clientWidth + 1) {
       size -= 1;
       el.style.fontSize = `${size}px`;
-      // (its letters stand closer as well before they get too small to read: "Night-Wing Monarch" on a 320 px phone)
-      if (size <= 14) el.style.letterSpacing = '.02em';
     }
-  }, [name, on, room]);
+  }, [name, on]);
   return ref;
 }
 
@@ -52,7 +47,7 @@ function useFitName(name: string, on: boolean, room = 0) {
  * The boss's plate: name, a bar cut into one segment per hit with a gold notch at each phase change, and Pokey's hearts
  * under it. The segments that were just lost flash white and drain away a moment later, so a hit is felt on the bar.
  */
-export const BossHud: React.FC<BossHudProps> = ({ name, hp, maxHp, phase, hits, heroHp, heroMaxHp, accent = '#fb923c', vine = false, compact = false, nameIn = 0 }) => {
+export const BossHud: React.FC<BossHudProps> = ({ name, hp, maxHp, phase, hits, heroHp, heroMaxHp, accent = '#fb923c', vine = false, compact = false }) => {
   const segs = bossSegmentCount(maxHp, hits);
   const per = maxHp / segs;
   const left = Math.max(0, Math.ceil(hp / per - 1e-6));
@@ -88,12 +83,12 @@ export const BossHud: React.FC<BossHudProps> = ({ name, hp, maxHp, phase, hits, 
   }, [heroHp]);
 
   const lowHero = heroHp <= 1 && heroHp > 0;
-  const nameRef = useFitName(name, vine, nameIn);
+  const nameRef = useFitName(name, vine);
   const notchAt = (r: number) => `${Math.round(r * 1000) / 10}%`;
 
   return (
     <div className={`boss-hud${vine ? ' vine' : ''}`} style={{ ['--boss-accent' as string]: accent }} role="group" aria-label={vine ? `${name}: ${left} of ${segs} hits left.` : `${name}: ${left} of ${segs} hits left. You have ${heroHp} of ${heroMaxHp} hearts.`}>
-      <div className="boss-hud-name" style={nameIn ? { paddingLeft: nameIn } : undefined}>
+      <div className="boss-hud-name">
         <span className="boss-hud-title" ref={nameRef}>{name}</span>
         {vine && compact ? (
           <span className="boss-hud-count fist" aria-hidden="true">

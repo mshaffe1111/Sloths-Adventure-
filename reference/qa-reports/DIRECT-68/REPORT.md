@@ -2,30 +2,6 @@
 
 STATE, 6:05 PM: on World 6's last base 112f92b07. The road is done and the lead has played it whole, both ways up, and accepted it as a road and as a picture (4:29 PM ET, 12-23). Level: `src/game/direct/level68.ts`; its test: `src/game/directLevel68.test.ts` (12).
 
-## Newest: READ-1 played it again, and two small cures, 10:13 PM ET, 12-23
-READ-1 ran the same 33 plays before and after (their report: t-read-1 a40d3fa71): 48 hearts before, 11 after, all home; the three finds are cured. Eight of the eleven lay at one place:
-- **The lianas, turning back to the right:** he flew under his leaf over the ledge at x 1670 to 1856, up 1900, into the gray behind it. The ledge now goes on past the climb (x 2024 to 2200).
-- **The last cracked branch:** the quick runner landed on its last 8 px and slid off (7 of 36 plays). It is 22 px longer.
-- My 72 plays (child and kid; default, pad, touch; seeds 1 to 12, Normal): all home, 25 hearts before these two, **8 now**, no more than 3 at one place. The clock: Normal 131 to 135 s.
-- **Not counted again: how hard it is now.** The lead's aim for an ordinary hand is 1.5 to 2 tries a run; ENG-BOTS2's counted hand gave 2.3 on an older lay. With so many traps gone it may be under the aim. It needs that hand once more.
-
-## After READ-1's finds, 9:47 PM ET, 12-23 (newest; it wins over what stands below)
-On ENG-W6A's b0ad9adb0. Hearts: 72 plays (child and kid by default, pad and touch, seeds 1 to 12, Normal), all home, 25 hearts in all.
-
-| Find | Was | Is |
-|---|---|---|
-| The gray over the way on | he fell from the crux onto a ledge 10 px over the gray; the way on hung 34 px under it: four hearts and a life | the gray goes down with him (`tidePiece.ts` `goesDown`): when he stands or hangs lower and it is nearer than half its gap, it sinks to its whole gap under him, 260 px/s; at once when he is put back. A fall into it costs what it did |
-| The cracked log, x 745, up 2366 | gone half a minute when he came round again | sound, and 50 px longer: with both jumps he flew over it. No floor under it: from that floor he lost more hearts than by the hops |
-| The leap to the crux's liana | 17 hearts in 36 plays; 117 of 320 leaps at any moment caught it | two lianas hold each other still: 311 of 320, and no heart lost at that leap in 72 plays (3 were lost beside it, by who leapt from the top of the broken tree) |
-| The same leap at beat 6's second hold (nobody had asked) | 155 of 240 | two lianas: 227 of 240 |
-
-- The other three cracked branches: with all of them gone he gets onto the pale root over them, and from it past the bird, by buttons, both settings. A test asks that every cracked branch has such a root over it.
-- Proven for every flag with the gray at every height, and for every floor he can fall to (`THE GRAY GOES DOWN WITH HIM`). The four new tests go red on the old piece and the old level.
-- Checks: level check both settings; own test 18; tide's test 25; 178 tests in 14 files; every fall (6); drawing passes at all 4 spots, dry and with the sea in; the clock: Normal 133 to 138 s, Easy 108 to 185 s.
-- **Most hearts now:** the last cracked branch before the paper bird (x 1710, up 2308): 9 of the 25. That is the brave way's own price, and the root over it is free.
-- **Not mine, came with the join:** "That bit of paper just flew off." is read whole in 6 of 8 plays (8 of 8 on f5cb99c77): the lesson about cracked steps cuts it off after 1.7 s, child, Normal, new save. The same without my changes.
-- Not looked at again: the ending on the page (nothing there was touched).
-
 ## The road, foot to door
 | Beat | What he does | What is new in it |
 |---|---|---|

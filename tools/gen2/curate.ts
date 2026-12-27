@@ -681,10 +681,8 @@ async function main() {
     const others: Array<{ key: string; wins: LookWin[][]; near?: boolean }> = [];
     if (!opt.toy) {
       const near = await playNeighbours(key);
-      const { GEN2_STAGES: rolled } = await import('../../src/game/gen2/game.ts');
       for (const [k, e] of Object.entries(existing)) {
         if (k === key || k.split('-')[0] !== key.split('-')[0]) continue;
-        if (!rolled[k]) continue; // (laid by hand since: nobody meets its old rolls, and its kit builds them no more)
         const done = results.find((r) => r.stage.key === k);
         if (done) { others.push({ key: k, wins: done.picks.map((p) => p.wins), near: near.includes(k) }); continue; }
         const st = await resolveStage(k, e.kit);

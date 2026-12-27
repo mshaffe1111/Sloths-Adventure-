@@ -13,11 +13,8 @@ import { drawHangingLine, drawStorm, warmLineArt } from '../lineArt.ts';
 class LinePiece implements StagePiece {
   readonly kind = 'lines';
   readonly layers: readonly PieceLayer[];
-  /** (its storm is the whole sky: the flags stand before it) */
-  readonly paintsOver?: 'under';
   constructor(private readonly hanging: readonly Vine[], private readonly storm: boolean) {
     this.layers = storm ? ['under', 'world'] : ['world'];
-    if (storm) this.paintsOver = 'under';
     warmLineArt();
   }
   step(): void {}

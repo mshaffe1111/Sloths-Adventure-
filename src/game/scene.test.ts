@@ -4,8 +4,7 @@ import { getSceneSeed, setSceneSeed, onSceneSeedChange, rollSceneSeed } from './
 import { lookFor, LOOKS } from './scenery.ts';
 import { RECIPES } from './biomes.ts';
 import { GROUND_STYLE, CAP_STYLE } from './soil.ts';
-import { LIFE, renderLifeFront } from './life.ts';
-import { nothingHangs } from './envKit.ts';
+import { LIFE } from './life.ts';
 import { isRich } from './rainforest.ts';
 
 const WORLDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
@@ -76,10 +75,4 @@ test('wildlife kits never ask for more than a few dozen things', () => {
     const total = k.nFauna + k.bats + k.fireflies + k.embers + k.ash + k.gusts + k.motes;
     assert.ok(total <= 110, `world ${w} wildlife budget (${total})`);
   }
-});
-
-test("nothing hangs in front of World 6's camera: no line comes down off the top of its picture, out of an open sky; every other world keeps its own", () => {
-  assert.deepEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter(nothingHangs), [6]);
-  const ctx = new Proxy({}, { get: (_o, k) => { throw new Error(`drew: ${String(k)}`); }, set: (_o, k) => { throw new Error(`drew: ${String(k)}`); } }) as unknown as CanvasRenderingContext2D;
-  for (const [vw, vh] of [[440, 952], [1169, 540]] as const) for (let x = 0; x < 6000; x += 250) renderLifeFront(ctx, lookFor(6), 6, x, vw, vh, x / 100);
 });

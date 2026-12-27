@@ -19,7 +19,7 @@ export function allScenes(): SceneEntry[] {
     if (BOSS_STORIES[w]) {
       // (as App.tsx plays them: the guardian's own name, and its victory scene where it has one)
       const name = WORLDS_DATA[w - 1].bossName;
-      if (BOSS_STORIES[w].intro.length) out.push({ key: `w${w}-boss-intro`, title: `World ${w} guardian intro`, open: { screen: 'boss_intro', id: `${w}-10` }, panels: bossPanels(w, 'intro', name) });
+      out.push({ key: `w${w}-boss-intro`, title: `World ${w} guardian intro`, open: { screen: 'boss_intro', id: `${w}-10` }, panels: bossPanels(w, 'intro', name) });
       out.push({ key: `w${w}-boss-defeat`, title: `World ${w} guardian defeat`, open: { screen: 'boss_defeat', id: `${w}-10` }, panels: victoryPanels(w, name) ?? bossPanels(w, 'defeat', name) });
     }
   }

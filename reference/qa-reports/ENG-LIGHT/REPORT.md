@@ -1,5 +1,14 @@
 # ENG-LIGHT: the light of World 5 by his x (gold, dusk, lamps, evening, moon; hall and candles on stand-in backdrops)
 
+**TURNOVER, 12-26, 7:45 PM ET. Nothing of mine is running, nothing is unpushed.**
+- **For 0.10.26: c2550c4d368ce4d7e07cedd80ba7c34f4d8138ac** (on 9cb9895cc), with ENG-W6A, the lead's yes: 7-7's creeper sheet asked for with the level, 7-4's cracking floor, the late forest cut a size at a time.
+  CHECKED: tsc 0, build, chunk check, generality, 143 touched test files (1,179 tests), 38 by-hand files (w3Row31 and darkChannel need two files of `reference/` that my sparse tree lacks; green with them). NOT RUN: lock, seeds 1-12, draw check (this session was refused them; only Matt can allow them, typed in this session).
+- **World 8 `lean`: c90b1930ab70fc1e082905f4df0d535d5c4cb43b**, two commits, with ENG-W6MUD; never 00d83722c alone (it turned 8-7's test red).
+- **World 8's price: `w8/PRICE.md`.** All ten measured whole; every middle frame is under the bar with `lean`. They were measured on nine different hashes.
+- **8-10 and 8-5's start: a cure is ready, 92d928d021c2a356c532b9a62f698b18c6b5635f** on bdfd7e364, not joined. FIRST STEP NEXT TIME: put it on ENG-W6MUD's 3c2865141c, the full checks there, then its lids once more upright (1.24 with it).
+- **THE FIRST THING FOR THE RELEASE AFTER THIS ONE (the lead, 12-26): the first skid of every level**, one frame of about 70 ms: the whole effects sheet is unpacked for one puff of dust. The cure is one word, `cut: true` in `heroSprite.ts` drawSkidPuffs (the other dust has its cuts, `bossFx.ts` warmFxCuts). NOT DONE: the two pictures of the dust before and after that the lead wants to decide by; measure first whether it is still 70 ms (bossFx.ts has changed since). See whether 1-1's one long frame is this.
+- **To measure again**: `w8/walk7.mjs.txt` with the road scripts beside it; what each level needs (its input, its thumb) stands in the walk by its id.
+
 **THE DROPS OF 5-5 TO 5-9, 12-23, 11:39 AM ET: code head 9f67f7f8e63d5e92b274ef754ff0bed9650a3be5, the last hash for release B, with ENG-W5JOIN.**
 Why: over a drop the painted bank, then the far meadow, read as ground to step on; then my own haze over it read as a flat floor.
 - **Now** (only on levels with `boughMist: true` in their data): two uneven banks of cloud that go down into the hour's violet, one behind the

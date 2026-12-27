@@ -72,14 +72,3 @@ test('a row of World 5 this check does not know is named, never passed in silenc
   st.proto.w5.newThing = [{ x: 1, y: 2 }];
   assert.deepEqual(heldUp(st).unknown, ['w5.newThing']);
 });
-
-test("8-4's boughs: held by the trunks he climbs, as broad as they are painted, and by slim trees of their own (homeFlowers.ts woodOf); the same bough 300 px from its trunk is RED, and so are the four landings without their trees", () => {
-  for (const setting of ['normal', 'easy'] as const) {
-    setDifficulty(setting); const st = stage('8-4'), row = st.homeFlowers!.find((r) => r.foot)!; assert.deepEqual(say(st), [], setting);
-    const bough = st.platforms.find((p) => p.style === 'branch' && p.x === 320 && p.y === 1800)!; bough.x += 300; assert.deepEqual(say(st), ['a bough at 620, 1800'], `${setting}: moved off its trunk`); bough.x -= 300;
-    assert.equal(row.posts!.length, 4); const posts = row.posts; row.posts = []; assert.deepEqual(say(st).sort(), ['a bough at 1005, 1540', 'a bough at 1365, 1790', 'a bough at 1725, 2030', 'a bough at 3610, 1870'], setting); row.posts = posts;
-    // (a tree that ends short of its bough holds nothing)
-    row.posts = posts!.map((q) => ({ ...q, top: q.top + 60 })); assert.equal(say(st).length, 4, setting); row.posts = posts;
-  }
-  setDifficulty('normal');
-});

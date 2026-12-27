@@ -1,0 +1,20 @@
+// 8-10 whole, its three rounds one after the other in the real level, by its own hands (src/game/monarchPlays.ts, put on the level instead of the three toys): npx tsx tools/perf/road810.mts
+import fs from 'node:fs'; import '../../src/game/headlessDom.ts';
+let src = fs.readFileSync('src/game/monarchPlays.ts', 'utf8'); const r1 = (a: string | RegExp, b: string) => { if (typeof a === 'string' ? src.split(a).length !== 2 : !a.test(src)) throw new Error('not once: ' + a); src = src.replace(a as any, () => b); };
+src = src.replace(/from '\.\//g, "from '../../src/game/");
+r1("const { sim, q } = monarchToy(setting), m = q.m", "const { sim, q } = (globalThis as any).__810, m = q.m");
+r1(/(export function monarchTwo[\s\S]*?\{\n)  const sim = chairToy[^\n]*\n/, src.match(/(export function monarchTwo[\s\S]*?\{\n)  const sim = chairToy[^\n]*\n/)![1] + "  const { sim, q, D } = (globalThis as any).__810 as { sim: any; q: any; D: DreamPiece }, m = q.m, p = sim.p;\n");
+r1(/(export function monarchThree\([\s\S]*?\{\n)  const sim = chairToy[^\n]*\n/, src.match(/(export function monarchThree\([\s\S]*?\{\n)  const sim = chairToy[^\n]*\n/)![1] + "  const { sim, q } = (globalThis as any).__810 as { sim: any; q: any }, m = q.m as MonarchRound, P0 = sim.p, X3 = q.row.x0 - 60, p = { get x() { return P0.x - X3; }, get y() { return P0.y; }, get grounded() { return P0.grounded; } }, F = q.row.floor, A = q.row.boughs[0].y;\n");
+r1("const Q = m.stop(to), up", "const Q0 = m.stop(to), Q = { x: Q0.x - X3, row: Q0.row }, up");
+fs.writeFileSync('tools/perf/m810.ts', src); const H: any = await import('./m810.ts');
+const { RealPlay } = await import('../../src/game/realPlay.ts'), { setDifficulty } = await import('../../src/game/difficulty.ts'), { ROUND_ROW } = await import('../../src/game/direct/monarchHarness.ts'); console.log('round three begins at', ROUND_ROW.x0); setDifficulty('normal');
+const P: any = RealPlay.prototype, was = P.frame; let L: any[] | null = null; P.frame = function (pad: any = {}, ...a: any[]) { const q = JSON.parse(JSON.stringify(pad)); q.td = this.e.input.touchesDown ? 1 : 0; const r = was.call(this, pad, ...a); L?.push([this.p.x, this.p.y, this.p.grounded ? 1 : 0, q]); return r; };
+const mk = () => { const s: any = new RealPlay('8-10', 1); s.safe = false; return s; }, of = (s: any, k: string) => s.e.pieces.find((q: any) => q.kind === k);
+const s = mk(), N = of(s, 'monarch'), D = of(s, 'dream'), R: any[] = (L = []), marks: any = {};
+const put = () => { (globalThis as any).__810 = { sim: s, q: N.now, D }; }, on = (n: number) => { for (let i = 0; i < 30 * 25 && N.round === n && !s.e.fightWon; i++) s.frame({}); };
+put(); const a = H.monarchPlay({ at: 3, late: 0.3, shut: 2.2, climbs: true, runs: true }, 'normal', 120); marks.one = R.length; on(0); marks.seam1 = R.length; console.log('one', a.won, a.t, 'taken', a.taken, 'round now', N.round);
+put(); const b = H.monarchTwo({ at: 3, late: 0.3 }, 'normal', 150); marks.two = R.length; on(1); marks.seam2 = R.length; console.log('two', b.won, b.t, 'taken', b.taken, 'falls', b.falls, 'round now', N.round);
+put(); const c = H.monarchThree({ on: 1, at: 3, late: 0.3 }, 'normal', 150); marks.three = R.length; on(2); marks.end = R.length; console.log('three', c.won, c.t, 'taken', c.taken, 'won', s.e.fightWon); L = null;
+const t = mk(); let off = 0, first = -1; R.forEach((z, i) => { const { td, ...pad } = z[3]; t.e.input.touchesDown = td; was.call(t, pad); if (Math.abs(t.p.x - z[0]) > 4 || Math.abs(t.p.y - z[1]) > 4) { off++; if (first < 0) first = i; } });
+console.log('frames', R.length, JSON.stringify(marks), 'hp', s.p.hp, 'played back: off', off, 'first', first, 'won', t.e.fightWon);
+fs.writeFileSync('tools/perf/roads/8-10.json', JSON.stringify(R)); fs.writeFileSync('tools/perf/roads/8-10.marks', JSON.stringify(marks));

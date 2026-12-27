@@ -1,0 +1,5 @@
+import fs from 'node:fs'; import '../../src/game/headlessDom.ts';
+const { RealPlay } = await import('../../src/game/realPlay.ts'); const f = fs.existsSync('tools/perf/roads/8-70.plays.json') ? 'tools/perf/roads/8-70.plays.json' : 'tools/perf/roads/8-7.plays.json'; const L = JSON.parse(fs.readFileSync(f, 'utf8')); let best: any = null;
+for (const [k, m] of L.entries()) { const s: any = new RealPlay('8-7', 1); s.input.source = m.source ?? 'keys'; s.safe = true; let off = 0, first = -1; const R: any[] = []; for (const [i, z] of m.road.entries()) { const { td, ...pad } = z[3]; s.frame(pad); R.push([s.p.x, s.p.y, s.p.grounded ? 1 : 0, pad]); if (Math.abs(s.p.x - z[0]) > 4 || Math.abs(s.p.y - z[1]) > 4) { off++; if (first < 0) first = i; } }
+  const run = s.e.pieces.find((q: any) => q.kind === 'sleepwalk')?.run; console.log(k, 'easy', m.easy, m.id, 'frames', R.length, 'off', off, 'first', first, 'done', run?.done); if (run?.done && (!best || off < best.off)) best = { off, R, k }; }
+if (best) { console.log('kept', best.k, best.R.length); fs.writeFileSync('tools/perf/roads/8-7.json', JSON.stringify(best.R)); }

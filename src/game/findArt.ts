@@ -94,18 +94,13 @@ let snailImg: HTMLImageElement | null = null;
 export function snailUrl(): string | null {
   return SNAIL_URL;
 }
-/** a stage that has him asks for his picture as it is made (stageReady.ts), not when he first comes into view: on a slow line he was walked past unseen (DIRECT-63, 12-25). The other finds are on the stage's own sheet */
-export function warmSnail(stage: { collectibles?: ReadonlyArray<{ findId?: string }> }): boolean {
-  if (!SNAIL_URL || typeof Image === 'undefined' || !stage.collectibles?.some((c) => c.findId?.endsWith('_snail'))) return false;
+export function drawSnail(ctx: CanvasRenderingContext2D, item: Collectible, time: number) {
+  if (!SNAIL_URL || typeof Image === 'undefined') return;
   if (!snailImg) {
     snailImg = new Image();
     snailImg.src = SNAIL_URL;
   }
-  return true;
-}
-export function drawSnail(ctx: CanvasRenderingContext2D, item: Collectible, time: number) {
-  if (!snailImg) warmSnail({ collectibles: [item] });
-  if (!snailImg || !snailImg.complete || !snailImg.naturalWidth) return;
+  if (!snailImg.complete || !snailImg.naturalWidth) return;
   // (a stretch, then a bunch, each held a while: a snail's pace)
   const f = Math.floor(time / 0.9 + item.id) % 2;
   const fw = snailImg.naturalWidth / 2;

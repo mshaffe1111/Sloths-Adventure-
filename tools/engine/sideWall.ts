@@ -13,13 +13,9 @@
 import { footingOf, type FootingInput } from '../../src/game/terrain.ts';
 import type { Platform } from '../../src/game/types.ts';
 import { narrowLook } from '../../src/game/narrowBank.ts';
-import { towerPaints } from '../../src/game/waysArt.ts';
 
 /** his body's collider (physics.ts / tower.ts BODY_H and engine.ts's 44 px width) */
 export const BODY_H = 48, BODY_W = 44;
-
-/** who else draws a narrow wall of this stage: its look (narrowBank.ts), the old court stone it is laid in (courtWall.ts), or a tower's own painter in every view the wall is seen in (waysArt.ts towerPaints: 7-8). A wall neither takes is still soil */
-export const drawnIn = (ways: ReadonlyArray<{ x0: number; x1: number }> = []) => (p: Platform, all: readonly Platform[]): unknown => narrowLook(p, all) ?? (p.stone === 'court' || towerPaints(ways, p));
 
 export interface SideWall { id: number; x: number; y: number; w: number; h: number; style: string; side: 'left' | 'right'; open: number; why: string }
 

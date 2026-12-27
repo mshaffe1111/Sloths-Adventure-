@@ -99,7 +99,7 @@ export class JackfruitPiece implements StagePiece {
       } else {
         // (its place is settled as it comes into the picture: clear of him where he is then, and of where his feet take him while it falls)
         if (s < this.whistle - JACK.fall) j.x = landsAt(r, p.x + p.vx * JACK.fall, host.platforms);
-        if (s >= this.whistle) { j.landed = j.done = true; sound.playKnock(); sound.playLand(1); host.shake(0.28); host.moment?.(JACK_DOWN); }
+        if (s >= this.whistle) { j.landed = j.done = true; sound.playRock(); sound.playLand(1); host.shake(0.28); host.moment?.(JACK_DOWN); }
       }
     }
   }

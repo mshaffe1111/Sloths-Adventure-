@@ -1,7 +1,0 @@
-base 4-3 upright {"frames":2106,"played":false,"W":21000,"H":2000,"tall":false,"canvas":[780,1688]}
-lv 6-9 upright {"frames":5732,"played":true,"W":29480,"H":1500,"tall":false,"canvas":[780,1688]}
-upright lv 6-9: set off 18 of 18: roof:open:light1 roof:open:nobody roof:open:light3 roof:open:high roof:open:far roof:open:heavy roof:open:backs roof:open:bright roof:open:tree roof:open:swim roof:open:run roof:open:still roof:open:part roof:open:fly roof:open:last roof:noon jackfruit:down bell
-upright base 4-3: the picture jumped 1 times at 1 places a round (3 rounds) (x13738 by 1486); not in the picture 0.0% of 5724 steps; would have cost a heart: 0 steps
-upright lv 6-9: the picture jumped 0 times at 0 places; not in the picture 0.0% of 5724 steps; would have cost a heart: 0 steps; set back on the road 0 times
-upright base 4-3 x1: middle 21.9 p95 40.1 worst 69.1 ms (5724 frames, every one drawn at 780x1688@q0) | over 33.4: 581 | over 50: 62 | over 85: 0 | to base: 1.000x middle, 1.000x p95
-upright lv 6-9 x1: middle 23.9 p95 39.2 worst 83.9 ms (5724 frames, every one drawn at 780x1688@q0) | over 33.4: 656 | over 50: 68 | over 85: 0 | to base: 1.091x middle, 0.978x p95

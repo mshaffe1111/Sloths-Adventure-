@@ -1,4 +1,3 @@
-import { dropWhenHeld, lineAhead } from '../../audio/line.ts';
 import React, { useEffect, useRef } from 'react';
 import { LEAVES_URL, warmLeaves } from '../../game/leafSprites.ts';
 import { LEAF_FRAMES } from '../../game/leafAtlasData.ts';
@@ -7,7 +6,6 @@ import { drawPaintedButterfly } from '../../game/butterflySprites.ts';
 import { drawPlantAt, plantsPainted } from '../../game/plantSprites.ts';
 import { frameAt, sharedMoments, timeline, type Cast, type ClipFrame, type Segment } from './clipPlayer.ts';
 import { MEECA_CAST, PAIR_LAUGH, POKEY_CAST } from './titleCast.ts';
-import { drawMeecaUnder, letMeecaUnderGo, wantMeecaUnder } from './meecaUnder.ts';
 
 /**
  * The living title scene (Matt, 2026-10-28: "a highly polished start screen"): one canvas, drawn at the game's own 30 frames a second.
@@ -212,21 +210,12 @@ function loadWorld(n: number): World {
   const w: World = { far: null, mid: null, near: null, ready: false, pal: DEFAULT_PAL, ground: 0.78, beam: null, mist: null, farSoft: null, canopy: null };
   const parts = (['far', 'mid', 'near'] as const).filter((p) => stripUrl(n, p));
   let left = parts.length;
-  const coming: HTMLImageElement[] = [];
-  // (a level opens while they are still coming, 0.5 to 0.7 MB for a screen he has left: they stop, and the world is asked for anew when a menu shows it again. They were asked for as the map opened, and went out
-  //  seconds after his tap, a browser lets six through at a time: 2.4 s of 4-3's title card on a slow line, DIRECT-63 12-25)
-  const isIn = dropWhenHeld(() => {
-    for (const im of coming) { im.onload = im.onerror = null; if (!im.complete) im.src = ''; }
-    if (WORLD_CACHE.get(n) === w) WORLD_CACHE.delete(n);
-  });
   for (const p of parts) {
     const im = new Image();
-    coming.push(im);
     im.decoding = 'async';
     im.onload = im.onerror = () => {
       if (im.naturalWidth) w[p] = im;
-      if (--left === 0) isIn();
-      if (left === 0 && w.far) {
+      if (--left === 0 && w.far) {
         const finish = () => {
           w.pal = readPalette(w);
           if (w.near) w.ground = readGround(w.near);
@@ -288,7 +277,6 @@ export function letTitleGo(): void {
   }
   if (pairPic && 'close' in pairPic) pairPic.close();
   pairPic = undefined;
-  letMeecaUnderGo(); // [ENG-W6MUD]
 }
 /** the worlds the title shows, in turn: it always opens on the first */
 export const TITLE_WORLDS = [1, 2, 4, 6, 3, 8, 5, 7, 9, 10];
@@ -314,13 +302,8 @@ export function fetchTitle(ms = 1500): Promise<void> {
 function bringBack(n: number, w: World): void {
   w.away = false;
   const parts = (['mid', 'near'] as const).filter((p) => stripUrl(n, p));
-  const coming: HTMLImageElement[] = [];
-  let cut = false;
-  const isIn = dropWhenHeld(() => { cut = w.away = true; for (const im of coming) if (!im.complete) im.src = ''; });
-  void Promise.all(parts.map((p) => new Promise<HTMLImageElement | null>((res) => { coming.push(loadImage(stripUrl(n, p)!, res)); }))).then((ims) => {
-    isIn();
+  void Promise.all(parts.map((p) => new Promise<HTMLImageElement | null>((res) => { loadImage(stripUrl(n, p)!, res); }))).then((ims) => {
     // (another stage began meanwhile: they stay away)
-    if (cut) return;
     if (!shown && !wanted) { w.away = true; return; }
     parts.forEach((p, i) => (w[p] = ims[i]));
     w.backAt = performance.now();
@@ -357,14 +340,10 @@ interface LiveCast {
 /** a sheet held decoded: a big animation sheet drawn straight from an <img> is decoded again and again once memory is tight */
 type Pic = HTMLImageElement | ImageBitmap;
 function loadSheet(url: string, done: (pic: Pic | null) => void) {
-  // (a level opens while it is still coming: the line is the level's, audio/line.ts)
-  let isIn = () => {};
-  const pic = loadImage(url, (im) => {
-    isIn();
+  loadImage(url, (im) => {
     if (!im || typeof createImageBitmap !== 'function') return done(im);
     createImageBitmap(im).then(done, () => done(im));
   });
-  isIn = dropWhenHeld(() => { if (!pic.complete) pic.src = ''; });
 }
 let pokey: LiveCast | null = null;
 let meeca: LiveCast | null = null;
@@ -377,7 +356,7 @@ function ensure(live: LiveCast, sheet: string): boolean {
   if (have) return true;
   if (have === null) return false;
   const src = live.cast.sheets[sheet];
-  if (typeof src !== 'string' || (sheet !== live.cast.idle && lineAhead())) return false; // (the next level's files first, on a slow line: they stand idle meanwhile)
+  if (typeof src !== 'string') return false;
   live.pics[sheet] = null;
   loadSheet(src, (im) => {
     if (live.pics[sheet] === null) live.pics[sheet] = im ?? undefined;
@@ -402,7 +381,7 @@ function pairFrame(t: number): { pic: Pic; f: ClipFrame } | null {
     pairPic = undefined;
     return null;
   }
-  if (pairPic === undefined && !lineAhead()) {
+  if (pairPic === undefined) {
     pairPic = null;
     loadSheet(PAIR_LAUGH.url, (im) => {
       if (pairPic === null) pairPic = im ?? undefined;
@@ -420,7 +399,6 @@ function loadCasts() {
   if (!meeca) meeca = liveCast(MEECA_CAST, 5);
   ensure(pokey, POKEY_CAST.idle);
   ensure(meeca, MEECA_CAST.idle);
-  wantMeecaUnder(); // [ENG-W6MUD]
 }
 /** the frame to draw at time t (the idle's, while a moment's sheet is still on its way); fetches what comes next, lets go of the rest */
 function castFrame(live: LiveCast, t: number): { pic: Pic; f: ClipFrame } | null {
@@ -635,11 +613,10 @@ export const TitleScene = React.forwardRef<
       // which world is showing, how far into its turn, and the one before it while it fades out
       const idx = list.length > 1 ? Math.floor(arr / hold) % list.length : 0;
       const into = list.length > 1 ? arr - Math.floor(arr / hold) * hold : arr;
-      // (while the next level's files are on their way this world stays, audio/line.ts: the next one's strips are 0.8 MB)
-      const cur = cache.has(list[idx]) || !lineAhead() ? get(list[idx]) : first;
+      const cur = get(list[idx]);
       const nextN = list[(idx + 1) % list.length];
       if (list.length > 1) {
-        if (!lineAhead()) get(nextN);
+        get(nextN);
         for (const k of [...cache.keys()]) if (k !== list[0] && k !== list[idx] && k !== nextN && k !== list[(idx - 1 + list.length) % list.length]) cache.delete(k);
       }
       const prevW = list.length > 1 && arr > hold && into < FADE ? cache.get(list[(idx - 1 + list.length) % list.length]) : undefined;
@@ -851,7 +828,6 @@ export const TitleScene = React.forwardRef<
           const lc = lightCv.getContext('2d')!;
           lc.globalCompositeOperation = 'source-over';
           lc.clearRect(0, 0, lightCv.width, lightCv.height);
-          drawMeecaUnder(lc, f); // [ENG-W6MUD]
           lc.drawImage(pic, f.x, f.y, f.w, f.h, 0, 0, f.w, f.h);
           lc.globalCompositeOperation = 'source-atop';
           const gr = lc.createLinearGradient(0, fy - POKEY_CAST.height, 0, fy);

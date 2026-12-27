@@ -4,7 +4,6 @@
  * Backdrops (scenery.ts) are soft and unoutlined; everything the player can touch gets a
  * dark outline, a bright top edge and real texture so it always reads against the scene.
  */
-import { isCourt } from './courtKind.ts'; // [ENG-W6MUD]
 import type { Platform, Vine, TreeStructure } from './types.ts';
 import {
   rng, tone, mix, lighten, darken, rgba, drawCrown, drawFrond, drawGrass, drawFlower, drawMushroom, keptGradient, opaqueMerge,
@@ -14,8 +13,6 @@ import { lookFor, type Look } from './scenery.ts';
 import { getSoil, capTransform } from './soil.ts';
 import { isRich } from './rainforest.ts';
 import { paintDecorAt } from './envKit.ts';
-import { isClearNight } from './clearNight.ts'; // [ENG-W5F]
-import { growsNow } from './grows.ts';
 import { drawGroundFlora, groundFlora } from './paintedScenery.ts';
 import { polishEnabled, polishTier, rigFor, type Rig } from './polish.ts';
 import { getSceneSeed } from './sceneSeed.ts';
@@ -370,7 +367,6 @@ interface DecorPlan {
 const decorPlans = new WeakMap<Platform, DecorPlan>();
 
 function topDecor(ctx: CanvasRenderingContext2D, p: Platform, look: Look, r: RNG, time = 0) {
-  if (growsNow()?.length === 0) return; // (nothing grows in this level: grows.ts)
   const capT = tone(look.ground.cap);
   const isGround = p.height >= 50;
   const step = isGround ? 54 : 46;
@@ -414,8 +410,7 @@ function topDecor(ctx: CanvasRenderingContext2D, p: Platform, look: Look, r: RNG
 
 function topItem(ctx: CanvasRenderingContext2D, p: Platform, look: Look, r: RNG, px: number, capT: Tone) {
   {
-    if (isClearNight()) return; // [ENG-W5F]
-    if (paintDecorAt(ctx, curWorld, look, px, p.y, r, p) || growsNow()) return; // (a level that names what grows grows nothing else)
+    if (paintDecorAt(ctx, curWorld, look, px, p.y, r)) return;
     const roll = r();
     if (roll < 0.5) drawGrass(ctx, px, p.y - 2, 13 + r() * 11, capT, r, 5);
     else if (roll < 0.72) {
@@ -1508,12 +1503,11 @@ export function footingOf(p: Platform, f: FootingInput): Footing {
   const base = p.y + p.height;
   if (p.chase || p.crown) return { drawn: 'set piece', bodyBottom: base };
   if (p.art) return { drawn: `own art (${p.art})`, bodyBottom: base };
-  if (isCourt(p)) return { drawn: 'own art (court stone)', bodyBottom: base }; // [ENG-W6MUD]
   if (f.painted.has(p.id)) {
     if (p.push) return { drawn: 'painted push', bodyBottom: base };
     if (p.hollow) return { drawn: 'painted hollow log', bodyBottom: base };
     // (a painted rock is its boulder, drawn to 3 px under its collider: protoArt.ts drawProtoScene)
-    if ((p.height === 50 && p.style === 'moss_stone' && p.art !== 'kit') || p.art === 'rock') return { drawn: 'painted rock', bodyBottom: base + 3 };
+    if ((p.height === 50 && p.style === 'moss_stone') || p.art === 'rock') return { drawn: 'painted rock', bodyBottom: base + 3 };
     return { drawn: 'painted thin piece', bodyBottom: base };
   }
   if (f.rivers && (p.lily || p.type === 'drift')) return { drawn: 'river art', bodyBottom: base };

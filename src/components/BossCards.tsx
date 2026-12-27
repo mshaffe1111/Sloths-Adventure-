@@ -29,7 +29,8 @@ export const BOSS_DOT_LINE: Record<number, string> = {
   4: 'Stay close to the rocks, Pokey.',
   5: 'Jump the venom, then hit what glows.',
   6: 'Low sweep, jump. High swipe, duck.',
-  8: 'Shut your eyes when I say, Pokey.', // (the lead, 12-26)
+  7: 'Jump the hammer, then hit what glows.',
+  8: 'Low rings, jump. High rings, stay down.',
   9: 'Fire comes at chest height. Duck or jump!',
   10: 'The last giant. Hit whatever glows!',
   11: 'He copies you. Wait for the red glow.',
@@ -41,6 +42,7 @@ export const BOSS_DOT_LINE: Record<number, string> = {
  */
 export const BOSS_POKEY_LINE: Record<number, string> = {
   6: 'Low sweep, I jump. High swipe, I duck.',
+  7: 'Jump the hammer. Then hit what glows.',
   10: 'My last giant. Hit whatever glows!',
   11: 'He copies me. Wait for the red glow.',
 };
@@ -86,7 +88,7 @@ export const BossIntroCard: React.FC<{ levelConfig: LevelConfig; onGo: () => voi
   return (
     <div className="clr-scrim boss select-none">
       <GhostOnExit />
-      <div className="clr-card boss-card" role="dialog" aria-label={`${crestName(key)}: the guardian`}>
+      <div className="clr-card boss-card" role="dialog" aria-label={`${crestName(key)}: guardian fight`}>
         <ClrRibbon title={levelConfig.secret ? 'Secret guardian' : 'Guardian ahead'} />
         <div className="boss-card-pic">
           <Crest world={key} size={short ? 150 : 190} label={crestName(key)} className="boss-card-crest" />
@@ -109,9 +111,9 @@ export const BossIntroCard: React.FC<{ levelConfig: LevelConfig; onGo: () => voi
           </div>
           <button type="button" className="pm-go" data-start="true" onClick={go}>
             Let's go!
-            {/* (no clubs where nobody is fought: 8-10) */ !levelConfig.goalWords && <PaintedIcon name="clubs" size={26} />}
+            <PaintedIcon name="clubs" size={26} />
           </button>
-          {!COARSE && <p className="clr-note">Space or Enter to start</p>}
+          {!COARSE && <p className="clr-note">Space or Enter to start the fight</p>}
         </div>
       </div>
     </div>

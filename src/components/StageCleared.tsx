@@ -10,7 +10,7 @@ import { clueHeading, getStageClue } from './stageClue.ts';
 import type { StageStats } from '../game/badges.ts';
 import { ClrChips, ClrRibbon, useShortScreen, type ChipSpec } from './ClrParts.tsx';
 import { thingUrl } from '../game/thingArt.ts';
-import { floraChip, praiseFor, showsScore, totalKills } from './stageSummary.ts';
+import { floraChip, praiseFor, totalKills } from './stageSummary.ts';
 import { ModeChip } from './ModeChip.tsx';
 import { confettiPieces, type ConfettiPiece } from './fx/confetti.ts';
 import { COUNT_MS, COUNT_START_MS, countProgress, countValue, medalsAtMs, starTimes } from './fx/countUp.ts';
@@ -129,7 +129,7 @@ function useCardClock(stars: number, hasMedals: boolean, score: number): { ms: n
         cancelRaf: (id) => cancelAnimationFrame(id),
         setMs,
       },
-      sounds: { tick: () => sound.playUiTap(), counted: () => sound.playUiConfirm(), star: (n) => sound.playStar(n - 1), medals: () => sound.playShrineUnlocked() },
+      sounds: { tick: () => sound.playUiTap(), counted: () => sound.playUiConfirm(), star: (n) => sound.playStar(n), medals: () => sound.playShrineUnlocked() },
     });
     clock.current = c;
     return c.dispose;
@@ -168,7 +168,7 @@ export const StageCleared: React.FC<StageClearedProps> = ({ levelConfig, starsEa
   const counted = ms >= COUNT_START_MS + COUNT_MS;
   const medalsIn = ms >= medalsAtMs(secret ? 0 : starsEarned);
 
-  const clue = getStageClue(levelConfig.id, starsEarned, stats?.less);
+  const clue = getStageClue(levelConfig.id);
   // Pokey's pose follows the result: arms up for three stars, a fist pump for two, a content smile for one
   const pose = starsEarned >= 3 ? 'cheer_b' : starsEarned === 2 ? 'cheer_a' : 'idle';
   const poseLabel = starsEarned >= 3 ? 'Pokey cheers with both arms up' : starsEarned === 2 ? 'Pokey pumps a fist' : 'Pokey smiles, pleased with himself';
@@ -241,7 +241,7 @@ export const StageCleared: React.FC<StageClearedProps> = ({ levelConfig, starsEa
           </div>
 
           {!secret && (
-            <div className={`clr-praise${stats?.deed ? ' both' : ''}${landed >= starsEarned && counted ? ' in' : ''}`}>
+            <div className={`clr-praise${landed >= starsEarned && counted ? ' in' : ''}`}>
               <b>{praise.title}</b>
               <span>{praise.sub}</span>
             </div>
@@ -250,11 +250,9 @@ export const StageCleared: React.FC<StageClearedProps> = ({ levelConfig, starsEa
           {(() => {
             const main: ChipSpec[] = [
               { label: 'Time', value: fmtTime(timeSec * p) },
+              { label: 'Score', value: countValue(score, p).toLocaleString(), colour: '#fde68a' },
               // ("New!" waits for the score to finish counting, then pops)
-              ...(showsScore(score) ? [
-                { label: 'Score', value: countValue(score, p).toLocaleString(), colour: '#fde68a' },
-                { label: newBest ? 'Best' : 'Your best', value: newBest ? (counted ? 'New!' : '\u2013') : bestScore.toLocaleString(), colour: '#6ee7b7', pop: newBest && counted },
-              ] : []),
+              { label: newBest ? 'Best' : 'Your best', value: newBest ? (counted ? 'New!' : '\u2013') : bestScore.toLocaleString(), colour: '#6ee7b7', pop: newBest && counted },
             ];
             // on a phone held sideways everything goes in one row to save height; upright, two rows of three (UI-1)
             if (upright) return <ClrChips chips={uprightChips([...main, ...extra])} cols={3} />;
@@ -279,11 +277,7 @@ export const StageCleared: React.FC<StageClearedProps> = ({ levelConfig, starsEa
             </div>
           ) : (
             <div className="clr-clue">
-              {clue.pic ? (
-                <svg className="clr-cluepic shrink-0" style={{ width: (40 * clue.pic.part[2]) / clue.pic.part[3] }} viewBox={clue.pic.part.join(' ')} aria-hidden="true">
-                  <image href={clue.pic.url} width={clue.pic.size[0]} height={clue.pic.size[1]} />
-                </svg>
-              ) : <PaintedIcon name={clue.icon ?? 'heart'} size={30} className="shrink-0 mt-0.5" />}
+              <PaintedIcon name="heart" size={30} className="shrink-0 mt-0.5" />
               <div>
                 <h3>{clueHeading(levelConfig.worldIndex, clue)}</h3>
                 <p>{clue.text}</p>

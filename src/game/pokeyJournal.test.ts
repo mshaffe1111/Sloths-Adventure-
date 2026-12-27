@@ -112,10 +112,6 @@ function stage(id: string) {
   return stages.find((l) => l.id === id)!;
 }
 
-test('"Not one fall" is never said to who fell, also where a fall takes neither heart nor life (8-1; READ-2 and the lead, 12-26); nor on the world\'s page', () => {
-  const said = (o: Partial<FirstClear>) => worldEntries(1, cleared, { '1-3': full({ ll: 0, hl: 0, md: ['flawless'], ...o }) }, names).find((x) => x.id === '1-3')!.lines.some((l) => (LINES.clean as readonly string[]).includes(l));
-  assert.deepEqual([said({}), said({ ff: 1 }), said({ hl: 1 })], [true, false, false]);
-});
 test('a record gives the most notable lines: a clean run, a find, a medal come before the time and the creatures', () => {
   const page = worldEntries(1, cleared, { '1-3': full({ ll: 0, hl: 0, fd: ['w1_note'], md: ['flawless'], t: 60 }) }, names);
   const e = page.find((x) => x.id === '1-3')!;

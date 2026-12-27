@@ -5,7 +5,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import './headlessDom.ts';
-import { STAGE_PLAN } from './stagePlan.ts';
 import { drawCollectible } from './vectorArt.ts';
 import { pickupReady } from './pickupSprites.ts';
 import type { Collectible } from './types.ts';
@@ -36,8 +35,8 @@ test('a petal whose picture is not in draws nothing: no rim, no other flower in 
   }
 });
 
-test("8-2 is laid by hand and its flowers are petals like any other (12-26); World 8 has no harvest left, and one that came back would draw its night blooms, as their stand-in until painted", () => {
-  const harvest = (m: number) => STAGE_PLAN[8][m - 1].type === 'harvest';
-  assert.equal(harvest(2), false);
-  for (let m = 1; m <= STAGE_PLAN[8].length; m++) { const c = counting(); drawCollectible(c.ctx, flower(2), 0, 8, m); assert.equal(c.draws() > 0, harvest(m), `8-${m}`); }
+test("World 8's harvest is not a petal stage: its night blooms still draw (as their stand-in until painted)", () => {
+  const c = counting();
+  drawCollectible(c.ctx, flower(2), 0, 8, 2);
+  assert.ok(c.draws() > 0);
 });

@@ -103,7 +103,7 @@ export function knownMoveTip(l: Pick<GuideLine, 'kind' | 'move' | 'thing' | 'sou
 }
 
 /** the skill that says a Tips line has been taught (seen once, it is not said again on Tips) */
-type TipsLine = Pick<GuideLine, 'kind'> & Partial<Pick<GuideLine, 'skill' | 'mech' | 'step' | 'key' | 'help' | 'move' | 'thing' | 'source' | 'stageTeach' | 'named'>>;
+type TipsLine = Pick<GuideLine, 'kind'> & Partial<Pick<GuideLine, 'skill' | 'mech' | 'step' | 'key' | 'move' | 'thing' | 'source' | 'stageTeach' | 'named'>>;
 export function tipsSkill(l: TipsLine): string | undefined {
   if (l.mech) return `mech:${l.mech}`;
   return l.skill;
@@ -130,9 +130,8 @@ export function helpAllows(l: TipsLine, help: DotHelp, seen: ReadonlySet<string>
   if (help === 'teach') return true;
   // Tips (dotTips.ts): a nudge after real struggle; help after two deaths in one spot (not the clock's stuck help, not the kicks)
   if (l.step === 'nudge') return true;
-  // (and a level's own help, lostWatch.ts or any piece's: a child lost on Normal's default is helped too; never on Quiet. It goes by what the
-  //  line IS (GuideLine.help), never by how its key begins: 8-4's and 8-1's help was sent under names of its own, and Normal never heard it)
-  if (l.kind === 'struggle') return l.source === 'struggle' && (!!l.key?.startsWith('struggle:death') || !!l.help);
+  // (and Dot's help when he is lost, lostWatch.ts: a child lost on Normal's default is helped too; never on Quiet)
+  if (l.kind === 'struggle') return l.source === 'struggle' && (!!l.key?.startsWith('struggle:death') || !!l.key?.startsWith('struggle:lost'));
   // a puzzle's first line only when its thing is brand new; its other moments are chatter
   if (l.step) return !!l.mech && !seen.has(`mech:${l.mech}`);
   // the first time: a lesson, the first stage's coach, a move never done, a new thing, a warning

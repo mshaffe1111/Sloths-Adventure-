@@ -272,7 +272,7 @@ test('a sheet arriving in play never throws the painted ground away: the squares
 // ENG-DRAW31 (the draw check on 3-1's listed layout 6, the sky, sideways: 10 gradients a frame > 2 and 8.34 screens > 7.5): a row of
 // squares is wider than the 3 a frame may paint, so a row that scrolled into view unpainted put the WHOLE ground on the screen live for
 // that frame, every time the view crossed a row. The squares just outside the view are painted ahead of it now.
-test('THE RING: the squares just outside the view are painted ahead of it, so a row that scrolls in is drawn from its squares, never live; and a jump of the view past the ring paints all it needs at once', async () => {
+test('THE RING: the squares just outside the view are painted ahead of it, so a row that scrolls in is drawn from its squares, never live; only a jump of the view past the ring finds squares missing', async () => {
   const { recs, sheets, ctx2d, restore } = stubArt();
   try {
     const { drawProtoScene, protoArtReady, setKitWorld } = await import('./protoArt.ts');
@@ -313,11 +313,9 @@ test('THE RING: the squares just outside the view are painted ahead of it, so a 
       rows++;
     }
     assert.equal(rows, 6);
-    // (a JUMP of the view past its ring, into the next hall or a put-back: all its squares are painted in that frame, once; three a frame, and the whole ground live round them, were
-    //  20 to 37 screens of picture a frame for five frames, 7-9: ENG-W6BASKET 12-24)
+    // (the limit, named: a JUMP of the view past its ring finds squares nobody painted, and that frame is drawn live as it always was)
     const jump = frame(1280 + 256 * 12);
-    assert.ok(jump.live === 0 && jump.squares === 8 && jump.painted > 0, `a jump of six rows: ${jump.live} soil tiles live, ${jump.squares} squares drawn`);
-    assert.equal(frame(1280 + 256 * 12).live, 0);
+    assert.ok(jump.live > 0 && jump.squares < 8, `a jump of six rows: ${jump.live} soil tiles live, ${jump.squares} squares drawn`);
   } finally {
     restore();
   }
@@ -695,117 +693,4 @@ test('a view that stands off and comes back paints no square of the ground twice
     assert.deepEqual(twice('w6noon'), { most: 1, scales: 1 });
     assert.ok(twice(null).most > 1, 'a live world paints them for the view it has');
   } finally { setRestView(1, 1); setSkyHour(null); (await import('./protoArt.ts')).setDepthView(900); restore(); }
-});
-
-test('drawn lean (lean.ts, ENG-LIGHT) a view that creeps to its new size has its squares painted once, when it is there, one a frame; a level that does not ask paints them as ever', async () => {
-  const { ctx2d, restore } = stubArt(), { setLean } = await import('./lean.ts');
-  try {
-    const { drawProtoScene, groundSquaresInk, protoArtReady, releaseGroundChunks, setDepthView, setKitWorld } = await import('./protoArt.ts');
-    const { warmGround } = await import('./groundPaint.ts');
-    setKitWorld(7);
-    for (let i = 0; i < 20 && !(protoArtReady() && warmGround(7)); i++) await new Promise((r) => setTimeout(r, 5));
-    const plats = [P(0, 30000, 1400, { height: 30000 })], main = ctx2d('main', { width: 780, height: 1688 }) as unknown as CanvasRenderingContext2D, st = { brokeAt: new Map(), movedAt: new Map() };
-    const play = (lean: boolean) => {
-      setLean(lean);
-      releaseGroundChunks();
-      const rest = 780 / 440, seen = new Set<unknown>(), made = new Map<string, number>();
-      let most = 0, last = 0;
-      for (let i = 0; i < 400; i++) {
-        // (40 frames at rest, then out to 1.4 times as wide, a twentieth of what is left each frame, and there at last by a snap)
-        const u = i < 40 ? 0 : i < 200 ? 1 - 0.95 ** (i - 40) : 1, k = rest / (1 + 0.4 * u), w = 780 / k, h = 1688 / k, x = 8000 - w / 2, y = 3000 - h / 2;
-        setDepthView(h);
-        main.setTransform(k, 0, 0, k, -x * k, -y * k);
-        drawProtoScene(main, plats, [], [], 0, { x0: x, x1: x + w, y0: y, y1: y + h }, st);
-        let n = 0;
-        for (const q of groundSquaresInk()) if (!seen.has(q.cv)) { seen.add(q.cv); made.set(q.k, (made.get(q.k) ?? 0) + 1); n++; }
-        if (i > 205) most = Math.max(most, n);
-        last = k;
-      }
-      const late = groundSquaresInk().filter((q) => { const [cx, cy] = q.k.split(',').map(Number), w = 780 / last, h = 1688 / last; return cx * 256 < 8000 + w / 2 && (cx + 1) * 256 > 8000 - w / 2 && cy * 256 < 3000 + h / 2 && (cy + 1) * 256 > 3000 - h / 2 && Math.abs(q.s - last) > 1e-6; }).length;
-      return { times: Math.max(...made.values()), most, late };
-    };
-    const lean = play(true), plain = play(false);
-    assert.deepEqual(lean, { times: 2, most: 1, late: 0 }, 'once for the view it had, once for the one it comes to; at the end all of them are for that one');
-    assert.ok(plain.times > 2 && plain.late === 0, `as ever: ${JSON.stringify(plain)}`);
-  } finally { setLean(false); (await import('./protoArt.ts')).setDepthView(900); restore(); }
-});
-
-test('A FLOOR COMES, GOES OR MOVES: the squares it stands in are painted at once, those near it a few a frame with the old ones drawn meanwhile, all others stay the very same; nothing is drawn live (ENG-W6BASKET, 12-24)', async () => {
-  const { recs, sheets, ctx2d, restore } = stubArt();
-  try {
-    const { drawProtoScene, groundSquaresInk, groundTouched, protoArtReady, releaseGroundChunks, setKitWorld } = await import('./protoArt.ts'), { warmGround } = await import('./groundPaint.ts');
-    setKitWorld(1); for (let i = 0; i < 20 && !(protoArtReady() && warmGround(1)); i++) await new Promise((r) => setTimeout(r, 5));
-    // (eight banks side by side with gaps of 100; the one at 2560 goes, comes back, and moves)
-    const all = Array.from({ length: 8 }, (_, i) => P(i * 1280, i * 1280 + 1180, 1400, { height: 3000 })), gone = all.filter((_, i) => i !== 2), moved = all.map((q, i) => (i === 2 ? { ...q, y: 1500 } : q)), main = ctx2d('main', { width: 1100, height: 540 }) as unknown as CanvasRenderingContext2D, st = { brokeAt: new Map(), movedAt: new Map() }, fill = GROUND_FRAMES[1].fills;
-    const live = () => recs.filter((r) => r.into === 'main' && r.a.length === 8 && (sheets.includes(r.src as object) || isCleanCopy(r.src)) && fill.some((f) => r.a[0] >= f.x && r.a[0] < f.x + f.w && r.a[1] >= f.y && r.a[1] < f.y + f.h)).length;
-    const frame = (plats: Platform[], x0 = 2048) => { main.setTransform(2, 0, 0, 2, -x0 * 2, -1280 * 2); recs.length = 0; drawProtoScene(main, plats, [], [], 0, { x0, x1: x0 + 1023, y0: 1280, y1: 1791 }, st); assert.equal(live(), 0, 'nothing live'); return new Map(groundSquaresInk().map((q) => [q.k, q.cv])); };
-    releaseGroundChunks(); for (let i = 0; i < 20; i++) frame(all, 7000); let was = new Map<string, unknown>(); for (let i = 0; i < 20; i++) was = frame(all); const far = [...was.keys()].filter((k) => Number(k.split(',')[0]) * 256 > 6800); assert.ok(far.length > 3, 'some far off are kept too');
-    let before = was;
-    for (const next of [gone, all, moved]) {
-      const one = frame(next), col = (k: string) => Number(k.split(',')[0]) * 256, view = [...before.keys()].filter((k) => col(k) >= 2048 && col(k) < 3072);
-      for (const k of view) if (one.has(k) && col(k) >= 2560) assert.notEqual(one.get(k), before.get(k), `${k}: where it stood, at once`);
-      let end = one; for (let i = 0; i < 24; i++) end = frame(next);
-      for (const k of far) assert.equal(end.get(k), was.get(k), `${k}: far off it is the very same`); before = end;
-    }
-    // (a new list of the same floors, as a broken ledge leaves behind: nothing is painted)
-    const same = frame(moved.slice()); for (const [k, cv] of same) assert.equal(cv, before.get(k));
-    // (the rule alone)
-    const R = (x: number, w: number, y = 0) => ({ x, y, w, h: 100, is: `${x},${y},${w}` }); assert.equal(groundTouched([R(0, 100)], [R(0, 100)]), null);
-    assert.deepEqual(groundTouched([R(0, 1000), R(1100, 200), R(1400, 900), R(5000, 100)], [R(0, 1000), R(1400, 900), R(5000, 100)]), { at: [[1040, 1360]], near: [[-Infinity, 5300]] }, 'the two beside it whole, and on to the next one over the gap');
-    assert.deepEqual(groundTouched([R(0, 100), R(2000, 100), R(4000, 100)], [R(0, 100), R(2000, 100, 40), R(4000, 100)])!.near, [[-200, 4300], [-200, 4300]]);
-    // (1-6: a floor, five raised steps, the floor again: its lip runs under them all; the last of them sinks, and the lip under the first is gone, 900 px off)
-    const { stepFootLips } = await import('./protoArt.ts'), row = (last: number) => [P(0, 1000, 800), ...[0, 1, 2, 3, 4].map((i) => P(1000 + 240 * i, 1240 + 240 * i, i === 4 ? last : 750)), P(2200, 3200, 800)], rects = (q: Platform[]) => q.map((o) => R(o.x, o.width, o.y));
-    const lips = { was: stepFootLips(row(750)), now: stepFootLips(row(840)) }; assert.equal(lips.was.length, 1); const hit = groundTouched(rects(row(750)), rects(row(840)), lips)!; assert.ok(hit.near.some(([l, r]) => l <= 1000 && r >= 2200), JSON.stringify(hit.near));
-  } finally { restore(); }
-});
-
-test('A FLOOR THAT IS ABOUT TO GO (groundGoes; 7-4\'s, that cracks for a second): on a lean level its squares are painted without it one a frame meanwhile, and the frame it goes paints none of them; if it is not what was said, or the level is not lean, all as ever (ENG-LIGHT, 12-25)', async () => {
-  const { recs, sheets, ctx2d, restore } = stubArt(), { setLean } = await import('./lean.ts');
-  try {
-    const { drawProtoScene, groundGoes, groundReady, groundSquaresInk, protoArtReady, releaseGroundChunks, setKitWorld } = await import('./protoArt.ts'), { warmGround } = await import('./groundPaint.ts');
-    setKitWorld(1); for (let i = 0; i < 20 && !(protoArtReady() && warmGround(1)); i++) await new Promise((r) => setTimeout(r, 5));
-    const all = Array.from({ length: 8 }, (_, i) => ({ ...P(i * 1280, i * 1280 + 1180, 1400, { height: 3000 }), id: 500 + i })), gone = all.filter((_, i) => i !== 2), two = gone.filter((q) => q.id !== 503), main = ctx2d('main', { width: 1100, height: 540 }) as unknown as CanvasRenderingContext2D, st = { brokeAt: new Map(), movedAt: new Map() }, fill = GROUND_FRAMES[1].fills;
-    // (how many squares a frame painted soil into)
-    const soil = () => new Set(recs.filter((r) => r.into !== 'main' && r.a.length === 8 && (sheets.includes(r.src as object) || isCleanCopy(r.src)) && fill.some((f) => r.a[0] >= f.x && r.a[0] < f.x + f.w && r.a[1] >= f.y && r.a[1] < f.y + f.h)).map((r) => r.into)).size;
-    const frame = (plats: Platform[]) => { main.setTransform(2, 0, 0, 2, -2048 * 2, -1280 * 2); recs.length = 0; drawProtoScene(main, plats, [], [], 0, { x0: 2048, x1: 3071, y0: 1280, y1: 2815 }, st); return soil(); };
-    const squares = () => new Map(groundSquaresInk().map((q) => [q.k, q.cv]));
-    /** the floor goes after `n` frames of it being said; what the frame it goes paints, and whether every square it stood in is another */
-    const run = (lean: boolean, said: boolean, next: Platform[]) => {
-      setLean(lean); releaseGroundChunks(); for (let i = 0; i < 40; i++) frame(all);
-      assert.equal(frame(all), 0, 'the view stands, and is whole'); const was = squares();
-      if (said) groundGoes([502]);
-      for (let i = 0; i < 20; i++) frame(all);
-      for (const [k, cv] of squares()) if (was.has(k)) assert.equal(cv, was.get(k), `${k}: till it goes the ground is drawn as it is`);
-      const ready = groundReady(), paints = frame(next), col = (k: string) => Number(k.split(',')[0]) * 256;
-      for (const [k, cv] of squares()) if (was.has(k) && col(k) >= 2560 && col(k) < 3072) assert.notEqual(cv, was.get(k), `${k}: another one the frame it goes`);
-      assert.equal(groundReady(), 0, 'nothing is kept past it');
-      return { ready, paints };
-    };
-    const old = run(true, false, gone); assert.ok(old.ready === 0 && old.paints >= 5, `not said: ${JSON.stringify(old)}`);
-    const now = run(true, true, gone); assert.ok(now.ready >= 10 && now.paints <= 1, `said (one beside it is painted in its turn, as ever): ${JSON.stringify(now)}`);
-    const other = run(true, true, two); assert.ok(other.paints >= old.paints, `another floor went with it, so what was painted ahead is wrong and is not used: ${JSON.stringify(other)}`);
-    const plain = run(false, true, gone); assert.ok(plain.ready === 0 && plain.paints > 0, `a level that is not lean: ${JSON.stringify(plain)}`);
-  } finally { setLean(false); (await import('./protoArt.ts')).groundGoes(null); restore(); }
-});
-
-test('UNDER THE BLACK a jump of the view is painted a few squares a frame, the nearest to the opening iris first: what the circle touches is there at once, the rest before four frames are over, the same squares as ever, and nothing live (ENG-W6BASKET, the lead, 12-24)', async () => {
-  const { recs, sheets, ctx2d, restore } = stubArt();
-  try {
-    const { drawProtoScene, groundSquaresInk, protoArtReady, releaseGroundChunks, setGroundSeen, setKitWorld } = await import('./protoArt.ts'), { warmGround } = await import('./groundPaint.ts');
-    setKitWorld(1); for (let i = 0; i < 20 && !(protoArtReady() && warmGround(1)); i++) await new Promise((r) => setTimeout(r, 5));
-    // (5 x 4 squares, all of them ground)
-    const plats = [P(0, 90000, 1000, { height: 9000 })], main = ctx2d('main', { width: 1300, height: 1100 }) as unknown as CanvasRenderingContext2D, st = { brokeAt: new Map(), movedAt: new Map() }, fill = GROUND_FRAMES[1].fills;
-    const live = () => recs.filter((r) => r.into === 'main' && r.a.length === 8 && (sheets.includes(r.src as object) || isCleanCopy(r.src)) && fill.some((f) => r.a[0] >= f.x && r.a[0] < f.x + f.w && r.a[1] >= f.y && r.a[1] < f.y + f.h)).length;
-    const inView = (x0: number) => { const have = new Set(groundSquaresInk().map((q) => q.k)), out: string[] = []; for (let cy = 8; cy < 12; cy++) for (let cx = x0 / 256; cx < x0 / 256 + 5; cx++) if (have.has(`${cx},${cy}`)) out.push(`${cx},${cy}`); return out; };
-    const frame = (x0: number, seen: { x: number; y: number; r: number } | null) => { main.setTransform(1, 0, 0, 1, -x0, -2048); recs.length = 0; setGroundSeen(seen); drawProtoScene(main, plats, [], [], 0, { x0, x1: x0 + 1279, y0: 2048, y1: 3071 }, st); assert.equal(live(), 0, 'nothing live'); return inView(x0); };
-    releaseGroundChunks(); assert.equal(frame(2560, null).length, 20, 'all is seen: all at once');
-    // (a piece has it all dark: five a frame, and it is whole on the fourth)
-    const dark = [0, 1, 2, 3].map(() => frame(12800, { x: 0, y: 0, r: 0 }).length); assert.deepEqual(dark, [5, 10, 15, 20]);
-    // (the iris opens round him: in each frame every square it touches is there, whatever the count; all of them once it is gone)
-    const far = (k: string, x: number, y: number) => { const [cx, cy] = k.split(',').map((q) => Number(q) * 256); return Math.hypot(Math.max(cx - x, 0, x - cx - 256), Math.max(cy - y, 0, y - cy - 256)); };
-    let was = 0; for (const r of [30, 60, 120, 700]) { const at = { x: 25600 + 500, y: 2048 + 600, r }, have = frame(25600, at); for (let cy = 8; cy < 12; cy++) for (let cx = 100; cx < 105; cx++) if (far(`${cx},${cy}`, at.x, at.y) <= r) assert.ok(have.includes(`${cx},${cy}`), `iris ${r}: ${cx},${cy} is seen and not there`); if (r < 200) assert.ok(have.length - was <= 5 && have.length > was, `iris ${r}: ${have.length} after ${was}`); was = have.length; }
-    // (it is wide open in the very frame of a jump: far more than five, and all of them there)
-    const wide = { x: 51200 + 500, y: 2048 + 600, r: 450 }, have = frame(51200, wide); let seen = 0; for (let cy = 8; cy < 12; cy++) for (let cx = 200; cx < 205; cx++) if (far(`${cx},${cy}`, wide.x, wide.y) <= wide.r) { seen++; assert.ok(have.includes(`${cx},${cy}`), `wide open: ${cx},${cy} is seen and not there`); } assert.ok(seen > 8 && seen < 20, `${seen}`);
-    assert.equal(frame(25600, null).length, 20); assert.equal(frame(38400, { x: 0, y: 0, r: 0 }).length, 5); assert.equal(frame(38400, null).length, 20, 'the light comes sooner: all of them are there');
-  } finally { (await import('./protoArt.ts')).setGroundSeen(null); restore(); }
 });

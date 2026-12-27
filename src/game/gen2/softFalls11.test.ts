@@ -4,7 +4,6 @@
 // own ground, zones and floorless-gap verdicts with and without the word, and 1-2's and 8-3 Normal's lay against origin/main's.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { rolledSample } from '../rolledSample.ts';
 import { createHash } from 'node:crypto';
 import '../headlessDom.ts';
 import { buildGen2Stage, earthHoles, keptFoes, softFallStage } from './pipeline.ts';
@@ -116,14 +115,8 @@ test('floorlessGaps does not read the word: an unmarked floorless gap is still a
 // 160 tall) with 72-86 px holes between them lie as one floor each, L2 247 -> 218 pieces and L3 247 -> 220, every other piece as main; with
 // joinPitFloors off both are main's pins above byte for byte (7ffc517f0fbb583c, 3b968285f17a5ddf; L1 unchanged): qa-reports/INT-10b/
 // diff-83-join.txt and p83.mts (NOJOIN); on the game at x 4650 and 7050, upright + sideways: qa-reports/INT-10b/sheet-83-L2.png.
-// 8-3 is laid by hand since 12-25 (Long Swings), so 8-5, the next World 8 level still rolled, stands here in its place. Its three pins were
-// read on origin/main f4ea3b3b5 (0.10.25), where 8-3 still gave d7097751a77b9452, fd2ec62404285599 and 2a6b15df9d457aeb, the pins above.
-// (8-5 is laid by hand too since 12-26: its old roll is still rolled for this, the same three pins)
-rolledSample('8-5');
-// 8-5's sixteen rolls were picked anew on 12-26 (tools/gen2/curate.ts); these three were read the same way, by origin/main b0cafde91's own code (0.10.27) with only the new
-// table put in; with its old table it still gave e28dec3a6e8c5551, 1112711d6045933b and f658f873745db2b9 (qa-reports/ENG-W6MUD/curate-8-5).
 const MAIN: Record<string, string[]> = {
-  '8-5': ['7363f9f24b5061e7', '7acd20401ba491b8', '193274fe9cd02a0e'],
+  '8-3': ['d7097751a77b9452', 'fd2ec62404285599', '2a6b15df9d457aeb'],
 };
 // (1-2's pin was the hand-built 1-2's, deleted 11-12 (P12S: the game rolls 1-2 on gen2, its change named by the lock); what the pin
 // guarded still holds: 1-2 is not a soft-fall stage)
@@ -143,7 +136,7 @@ for (const [id, pins] of Object.entries(MAIN)) {
       const st = generateStage(cfg(id), 'normal') as ReturnType<typeof generateStage> & { gen2?: { falls?: unknown } };
       setLayoutVariant(null);
       assert.equal(softFallStage(st), false);
-      if (id === '8-5') assert.ok((st.heartFalls ?? []).some((z) => !z.soft), 'World 8 Normal keeps its heart falls');
+      if (id === '8-3') assert.ok((st.heartFalls ?? []).some((z) => !z.soft), 'World 8 Normal keeps its heart falls');
       assert.equal(createHash('sha256').update(JSON.stringify({ platforms: st.platforms, heartFalls: st.heartFalls ?? null, falls: st.gen2?.falls ?? null })).digest('hex').slice(0, 16), pin, `${id} layout ${i + 1}`);
     });
   });

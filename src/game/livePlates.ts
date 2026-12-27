@@ -9,7 +9,6 @@
  * closes lets them all go (memory audit, 2026-10-25: all thirteen came to 278 MB, kept for good).
  */
 import { LIVE_PLATES } from './livePlateData.ts';
-import { stopLoad } from './atlasLoader.ts';
 import { heroClipsEnabled } from './heroClips.ts';
 import { learned } from './frameGovernor.ts';
 
@@ -36,7 +35,6 @@ function sheet(key: string): HTMLImageElement | null {
 
 /** let go of every sheet (a story has closed) */
 export function releaseLivePlates() {
-  for (const im of imgs.values()) stopLoad(im);
   imgs.clear();
 }
 

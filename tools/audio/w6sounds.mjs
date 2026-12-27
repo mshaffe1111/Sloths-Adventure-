@@ -13,7 +13,7 @@ await page.goto(`http://127.0.0.1:${port}/`);
 const all = await page.evaluate(async () => {
   const { AudioCore } = await import('/src/audio/core.ts'), { FarBell } = await import('/src/audio/farBell.ts'), { runFx } = await import('/src/audio/sfx.ts');
   const res = {};
-  for (const [name, secs, go] of [['lunch-bell', 3.6, (c) => new FarBell(c).ring(1)], ['bell-cut', 1.5, (c) => { new FarBell(c).ring(0); }], ['jackfruit-up', 1.6, (c) => runFx('fruitWhistle', c, null, 0)], ['jackfruit-down', 2.4, (c) => runFx('fruitWhistle', c, null, 20)], ['stone-sigh', 2.4, (c) => runFx('stoneSigh', c, null, 0)]]) {
+  for (const [name, secs, go] of [['lunch-bell', 3.6, (c) => new FarBell(c).ring(1)], ['bell-cut', 1.5, (c) => { new FarBell(c).ring(0); }], ['jackfruit-up', 1.6, (c) => runFx('fruitWhistle', c, null, 0)], ['jackfruit-down', 2.4, (c) => runFx('fruitWhistle', c, null, 20)]]) {
     const ctx = new OfflineAudioContext(2, Math.round(secs * 44100), 44100), core = new AudioCore(ctx, { lightRoom: true, recorded: true });
     go(core);
     const buf = await ctx.startRendering(), l = buf.getChannelData(0), r = buf.getChannelData(1);

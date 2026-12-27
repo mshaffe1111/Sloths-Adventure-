@@ -49,7 +49,7 @@ const modeNow = (): InputMode => {
 /** The "NEW SKILL!" card, shown right after the stage that teaches a skill is cleared (before the stage-cleared card). */
 export const SkillLearned: React.FC<{ skill: SkillDef; onContinue: () => void }> = ({ skill, onContinue }) => {
   React.useEffect(() => {
-    const id = window.setTimeout(() => sound.playStar(2), 250);
+    const id = window.setTimeout(() => sound.playStar(3), 250);
     return () => window.clearTimeout(id);
   }, []);
   const mode = modeNow();

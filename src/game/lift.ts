@@ -56,13 +56,10 @@ export interface FloorLike {
  * near enough (a basket at its bottom stop sits flush on the path under it, and on its last frames down it is a frame's fall above it),
  * the one under his middle wins, and a moving one (or one that rises, a bud's pad) over a still one: he is in the basket, not on the ground beneath it. Without this the
  * stage order decided, and a basket built after the path under it (every lift going up in 2-7) rose empty, leaving him on the path.
- * `was`: where his feet were a frame ago. A floor he was over then is never fallen through on to a lower one that comes first in the stage's order: a thin floor with a wall's top close under it
- * (closer than a fast fall goes in a frame) let him sink on to the wall for that frame (ENG-W5D, 9-8).
  */
-export function pickFloor<T extends FloorLike>(floors: readonly T[], px: number, was = Infinity): T | undefined {
-  if (floors.length < 2) return floors[0];
-  const over = floors.filter((f) => was <= f.y), high = Math.min(...over.map((f) => f.y));
-  const first = floors[0].y > high + FLOOR_TIE ? over.find((f) => f.y === high)! : floors[0];
+export function pickFloor<T extends FloorLike>(floors: readonly T[], px: number): T | undefined {
+  const first = floors[0];
+  if (!first || floors.length === 1) return first;
   const top = Math.min(...floors.map((f) => f.y));
   // (a floor that rises (a bud's pad) grows out of the ground under it and lifts him: it rises from flush with that ground, as a basket
   //  from its path)

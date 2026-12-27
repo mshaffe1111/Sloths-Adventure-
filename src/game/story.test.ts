@@ -29,10 +29,8 @@ function everything(): { where: string; panels: StoryPanel[] }[] {
   for (const [w, p] of Object.entries(WORLD_GATE)) all.push({ where: `world ${w} gate`, panels: p });
   for (const m of Object.values(MEMORIES)) all.push({ where: `scene ${m.id}`, panels: m.panels });
   for (let w = 1; w <= 10; w++) {
-    const who = BOSS_STORIES[w].defeat.find((l) => l.speaker !== 'Pokey' && l.speaker !== 'Dot')!.speaker;
-    // (the seventh says nothing before: his level opens on him, level710.test.ts)
-    if (BOSS_STORIES[w].intro.length) all.push({ where: `boss ${w} intro`, panels: bossPanels(w, 'intro', who) });
-    all.push({ where: `boss ${w} defeat`, panels: bossPanels(w, 'defeat', who) });
+    all.push({ where: `boss ${w} intro`, panels: bossPanels(w, 'intro', BOSS_STORIES[w].intro[0].speaker) });
+    all.push({ where: `boss ${w} defeat`, panels: bossPanels(w, 'defeat', BOSS_STORIES[w].intro[0].speaker) });
   }
   all.push({ where: 'thornbark intro', panels: thornbarkPanels('intro') }, { where: 'thornbark defeat', panels: thornbarkPanels('defeat') });
   return all;
@@ -54,9 +52,8 @@ test('the story is long: hundreds of pictures, ten worlds, a halfway scene in ev
     assert.ok(BOSS_STORIES[w], `world ${w} has a guardian`);
     // (the intro replays on every attempt, so it stays short: five lines, six where Dot gets a word in, and the General's nine, the one
     // argument of the game, 2026-10-29 story report)
-    // (and none for the seventh: his level opens on him, level710.test.ts; the lead, 12-24)
-    assert.ok(w === 7 ? BOSS_STORIES[w].intro.length === 0 : BOSS_STORIES[w].intro.length >= 3 && BOSS_STORIES[w].intro.length <= (w === 10 ? 9 : w === 4 ? 6 : 5), `world ${w}: a guardian speaks before the fight`);
-    assert.ok(BOSS_STORIES[w].defeat.length >= 2 && BOSS_STORIES[w].defeat.length <= (w === 7 ? 8 : 7), `world ${w}: and after it`);
+    assert.ok(BOSS_STORIES[w].intro.length >= 3 && BOSS_STORIES[w].intro.length <= (w === 10 ? 9 : w === 4 ? 6 : 5), `world ${w}: a guardian speaks before the fight`);
+    assert.ok(BOSS_STORIES[w].defeat.length >= 2 && BOSS_STORIES[w].defeat.length <= 7, `world ${w}: and after it`);
   }
 });
 
@@ -257,7 +254,6 @@ test('boss lines are short enough to read, and Pokey never speaks for a guardian
   for (let w = 1; w <= 10; w++) {
     for (const kind of ['intro', 'defeat'] as const) {
       const lines = BOSS_STORIES[w][kind];
-      if (w === 7 && kind === 'intro') { assert.equal(lines.length, 0, 'the Golem says nothing before his itch is gone'); continue; }
       assert.ok(lines.some((l) => l.speaker !== 'Pokey' && l.speaker !== 'Dot'), `world ${w} ${kind}: the guardian speaks`);
       for (const l of lines) assert.ok(l.text.length <= 300, `world ${w} ${kind}: "${l.text.slice(0, 30)}" is too long`);
     }
@@ -307,54 +303,4 @@ test('every stage has a real name and line of its own (no generic mission names 
     assert.ok(l.name && !/Sprint|Gauntlet|Idol Hunt|Thicket|Boss Lair|Purge/.test(l.name), `${l.id}: "${l.name}"`);
     assert.ok(l.description && !/Exit Shrine|sanctuary|reach the exit/i.test(l.description), `${l.id}: "${l.description}"`);
   }
-});
-
-test('World 7, the quiet: Pokey asks a statue that is there: the same one, in the same place, as long as he speaks to it, he looks up at it, and it is gone when he goes further in', () => {
-  const p = WORLD_MID[7], stone = p.map((q) => q.scene.actors.find((a) => a.kind === 'statue')), n = p.findIndex((q) => q.text === 'The statue said nothing.');
-  assert.equal(n, 1); assert.ok(stone[0]); for (const k of [1, 2]) assert.deepEqual(stone[k], stone[0]); assert.ok(stone.slice(3).every((a) => !a));
-  for (const k of [0, 1]) { const him = p[k].scene.actors.find((a) => a.kind === 'milo')!; assert.deepEqual(him.seq, [{ at: 0, frame: 'look_up' }]); assert.ok(him.x < stone[0]!.x && him.facing !== -1); }
-});
-
-test('World 7, an upright story picture: the painting is fitted so that its nearest trees end at the top of the screen, on a short phone and the tallest, never lower (past them it is stripes), and it is far less blown up than the whole screen', async () => {
-  const { tallStrips } = await import('./storyTall.ts'); const { stripTop } = await import('./scenery.ts'); const { sceneSpace } = await import('./storyFaces.ts');
-  for (const [cw, ch] of [[390, 844], [360, 640], [412, 915], [360, 800], [320, 568]]) {
-    const { h, top } = sceneSpace(cw, ch), floor = top + 0.8 * h, { strips, view } = tallStrips(7, floor)!, near = stripTop('near', view, (strips / 720) * 1.75);
-    assert.ok(near.top <= 0 && near.top > -60, `${cw} x ${ch}: ${Math.round(near.top)}`); assert.ok(strips < 0.72 * (h + top)); assert.ok(near.top + near.dh > floor, 'and its land goes down behind the ground');
-  }
-});
-
-test('the ending: the Golem has his company: he is there, and all ten sit at his feet, each once', async () => {
-  const p = finalePanels([]).find((q) => /all ten chairs were full/.test(q.text))!; assert.deepEqual(p.scene.actors.map((a) => a.kind), ['giant', 'ten']);
-  const { TEN } = await import('./storyTen.ts'); assert.deepEqual([...TEN].sort((a, b) => a - b), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
-});
-
-test('what stands behind a story picture belongs to its own world: World 1\'s sun shafts are World 1\'s alone, and no last case takes in whoever has none (World 7 had them for an afternoon, 12-24)', () => {
-  const s = readFileSync(new URL('./storyArt.ts', import.meta.url), 'utf8'), a = s.indexOf('function drawSetPiece('), body = s.slice(a, s.indexOf('\n}\n', a)); assert.ok(a > 0 && body.length > 2000);
-  assert.ok(!/\bdefault\s*:/.test(body), 'a last case'); assert.equal(body.split('sun shafts (').length - 1, 1); assert.match(body, /case 1: \{\s*\/\/ Emerald Canopy: warm sun shafts/);
-  const cases = [...body.matchAll(/^ {4}case (\d+):/gm)].map((m) => Number(m[1])); assert.equal(new Set(cases).size, cases.length); for (const w of [2, 4, 5, 6, 7, 9]) assert.ok(!cases.includes(w), `World ${w}: its painting alone`);
-});
-
-test('HOME IS HOME: from "Home was exactly the way they\'d left it" on, the ending stands in World 1, not before the General\'s castle in the rain (the hill before it is World 10\'s, and a place goes on till the next one is named)', () => {
-  const P = finalePanels([]), at = P.findIndex((p) => p.text.startsWith('Home was exactly the way')); assert.ok(at > 0);
-  for (const p of P.slice(at)) assert.equal(p.scene.world, 1, p.text);
-});
-
-test('THE COLLARS FALL WHERE THE GUARDIANS STAND: after Thornbark\'s one picture in World 7 the ending is back in World 10 by day, to the sunrise and past it', () => {
-  const P = finalePanels([]), of = (t: string) => P.findIndex((p) => p.text.startsWith(t)), a = of('The iron collars cracked'), b = of('The sun was just coming up'); assert.ok(a > 0 && b > a);
-  assert.equal(P[a - 1].scene.world, 7); for (const p of P.slice(a, b + 1)) assert.deepEqual([p.scene.world, p.scene.mood], [10, 'day'], p.text);
-});
-
-test('THE SMALL ONES ARE THERE when the words name them: the squirrel in every line he says and the sign in the first, the hammer under the vine, the snail to the last picture; Dot is white with flour the whole chapter she falls into it', () => {
-  const small = (p: StoryPanel) => p.scene.actors.flatMap((a) => a.small ?? []), open = WORLD_STORIES[1].panels;
-  assert.ok(small(open[0]).includes('sign')); const says = open.filter((p) => p.speaker === 'Squirrel'); assert.ok(says.length >= 2); for (const p of says) assert.ok(small(p).some((n) => n === 'shocked' || n === 'laughing'), p.text);
-  assert.ok(MEMORIES.waiting.panels.some((p) => /nailing up a sign/.test(p.text) && small(p).includes('hammering'))); assert.ok(MEMORIES.sealed.panels.some((p) => /snail overtook/.test(p.text) && small(p).includes('snail')));
-  const F = finalePanels(FINDS.map((f) => f.id)), home = F.findIndex((p) => p.text.startsWith('Home was exactly')); for (const p of F.slice(home)) assert.ok(small(p).includes('snail'), p.text);
-  const seam = F.filter((p) => p.chapter === 'THE SEAM').flatMap((p) => p.scene.actors.filter((a) => a.kind === 'dot')); assert.ok(seam.length > 10 && seam.every((a) => a.floury)); assert.ok(F.filter((p) => p.chapter !== 'THE SEAM').every((p) => p.scene.actors.every((a) => !a.floury)));
-});
-
-test('TEA AT FOUR: the General beside the chair and then in it, at the Queen\'s own table, she without her collar; Meeca holds the scarf the words are about; the tree in World 5 has the words on it', () => {
-  const F = finalePanels([]), at = (t: string) => F.find((p) => p.text.startsWith(t))!, cast = (p: StoryPanel) => p.scene.actors.map((a) => a.small ?? a.cel ?? a.kind);
-  for (const t of ['On the first fine afternoon', 'He sat down in it', 'It\'s a trap with cookies']) { const p = at(t); assert.equal(p.scene.plate, 'tea-four'); assert.ok(cast(p).some((n) => n.startsWith('queen')) && cast(p).includes('GV'), t); assert.ok(p.scene.actors.every((a) => a.pinned), 'the chair is where the painting has it, on every phone'); }
-  for (const p of MEMORIES.tea.panels) assert.equal(p.scene.plate, 'tea-four', 'the same table, the same chair, the cup before it: World 5 and the ending');
-  assert.ok(at('Meeca had finished the scarf').scene.actors.some((a) => a.cel === 'MS')); assert.ok(cast(WORLD_STORIES[5].panels.find((p) => p.text.includes('someone had carved'))!).includes('carving'));
 });

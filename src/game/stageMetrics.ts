@@ -4,7 +4,6 @@
  * The tests check these against the owner's targets and scripts/measure-stages.ts prints them, so what is promised and what is checked are the
  * same code. Everything here reads a finished GeneratedStage (nothing is built or changed).
  */
-import { isLedge } from './hall.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 import { isTop } from './clawRoot.ts';
 import { clawRoom } from './clawReach.ts';
@@ -250,7 +249,7 @@ export function measureStage(stage: GeneratedStage): StageMetrics {
   let narrowLandings = 0;
   const ground = stage.enemies.filter((e) => e.type !== 'eagle');
   for (const j of jumpEdges(stage)) {
-    if (j.to.width < 64 && j.gap >= 24 && !stage.golemHalls?.some((h) => isLedge(h, j.to))) narrowLandings++;
+    if (j.to.width < 64 && j.gap >= 24) narrowLandings++;
     for (const e of ground) {
       const sf = surfaceOf(e);
       const onFrom = e.patrolMaxX >= j.from.x - 1 && e.patrolMinX <= j.from.x + j.from.width + 1 && Math.abs(sf - j.from.y) <= 8;

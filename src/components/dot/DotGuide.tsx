@@ -11,18 +11,15 @@ import { DotSay } from '../../game/dotSay.ts';
 import { PUZZLE_STEPS, laidAhead, laidSoon } from '../../game/dotTips.ts';
 import { dotLine, dotText, engineGuideLine, passedKeys, swapLine } from '../../game/dotLines.ts';
 import { countedText, FADE_K, GUIDE, GuideQueue, hushAll, isUrgent, repeatHoldPx, wholeHoldPx, noteSaid, roomMaySay, readMs, storyWaits, wordCount, type GuideLine, type LessonPlace, type LineMoment, type MoveId, type Showing, type TickEnv, type TopicId } from '../../game/dotGuide.ts';
-import { breathFellAt } from '../../game/breathAim.ts';
-import { MoveWatch, StruggleWatch, deathCause, ropeLine, waterWarned, inDanger, needsEyes, type StruggleHelp } from '../../game/dotGuideWatch.ts';
+import { MoveWatch, StruggleWatch, inDanger, needsEyes, type DeathCause, type StruggleHelp } from '../../game/dotGuideWatch.ts';
 import { SKIP_ARM_MS, SKIP_DONE, SKIP_DONE_MS, dotHelp, helpAllows, markMoveDone, markSkillSeen, markSkipOffered, markTapLearned, movesDone, offersSkip, seenSkills, skipTapCounts, skipTips, tapLearned, type DotHelp } from '../../game/dotGuideHelp.ts';
 import { recorder } from '../../game/playRecorder.ts';
-import { cardTrail, touchTime } from '../../game/dotCardHit.ts';
-import { guideCard } from '../../game/guideShown.ts';
+import { cardTrail } from '../../game/dotCardHit.ts';
 import { helpGuideLine, helpLadderOn, helpLineOnScreen, isHelpLine, pushHelpLine } from '../../game/helpLadder.ts';
 import { dotAwayFromGuide, emptyGuideView, offScreen, toScreenX, toScreenY, viewNow, type GuidePlatform, type GuideView, type GuideW5 } from '../../game/dotGuideView.ts';
 import { helpVoice, SPEAKER_KIND, SPEAKER_TAB, speakerOn, type SayWho } from '../../game/speaker.ts';
 import { viewMid } from '../../game/heroPoint.ts';
-import { hiddenFindX, SetDown, thingBehind, thingOff } from '../../game/dotBehind.ts';
-import { unsendLine } from '../../game/tipMemory.ts';
+import { hiddenFindX, thingBehind } from '../../game/dotBehind.ts';
 import {
   aheadRect,
   bubbleMaxW,
@@ -69,7 +66,6 @@ import {
   type SafeArea,
   type Target,
 } from '../../game/dotGuidePerch.ts';
-import { LIFT, LIFT_LINE, liftGuideLine } from '../../game/liftAgain.ts';
 import { HURT_WINDOW_MS, dotPresent, dueLine, isHurtFlag, markShown, wasShown, wayBox, WayPlace, wayCard, waysideApplies, waysideEnabled, type HurtThing, type WayFlag } from '../../game/wayside.ts';
 import { loadFinds } from '../../game/finds.ts';
 import { DOT_ATLAS_SIZE, DOT_ATLAS_URL, DOT_FRAMES, flyFrame, warmDot } from '../../game/dotSprite.ts';
@@ -316,7 +312,7 @@ export class GuideRun {
   placeAt = 0;
   // deaths and progress
   prevLives = -1;
-  alive: { x: number; y: number; foe: boolean; falling: boolean; held: 'swing' | 'rope' | null } = { x: 0, y: 0, foe: false, falling: false, held: null };
+  alive = { x: 0, y: 0, foe: false, falling: false };
   restartPending = true;
   prevJumpRun = 0;
   // lines from the engine
@@ -377,9 +373,6 @@ export class GuideRun {
   linesHold = (): boolean => this.queue.ownPending(this.clock);
   /** the thing a line is about (GuideLine.pastX) is behind him, the way the stage travels (dotBehind.ts; ENG-DQ) */
   behind = (l: GuideLine): boolean => l.pastX !== undefined && thingBehind(l.pastX, this.view);
-  readonly setDown = new SetDown();
-  linesNow = (): GuideLine[] => this.queue.lines();
-  thingOff = (l: GuideLine): boolean => thingOff(l, this.view);
   /** the line's speaker stands in the stage and none of them is on the screen, or it is Dot's and she is away here (dotAway.ts): not said (TickEnv.voiceless; speaker.ts) */
   voiceless = (l: GuideLine): boolean => (l.who === 'Dot' && !!this.view.dotAway) || (!!SPEAKER_KIND[l.who] && !speakerOn(l.who, this.view.w5, this.view.px, viewNow(this.view)));
   /** a place (world px) is off the screen (GuideLine.moment) */
@@ -460,11 +453,9 @@ export class GuideRun {
     this.dotSay.say(l, this.clock);
   }
 
-  /** `at`: he has just failed there (world x) */
-  sayHelp(h: StruggleHelp, topic: TopicId | undefined, at?: number): void {
+  sayHelp(h: StruggleHelp, topic: TopicId | undefined): void {
     const v = helpVoice(h.text, this.dot, !!speakerOn('Flicker', this.view.w5, this.view.px, viewNow(this.view)));
-    if (at !== undefined && this.view.lostTo === 'water' && this.help !== 'quiet') waterWarned(this.queue, this.clock);
-    this.say({ key: h.key, text: v.text, kind: 'struggle', who: v.who, topic: topic ?? (h.kind === 'kicks' ? 'controls' : undefined), source: 'struggle', ...(at !== undefined ? { failed: true as const, pastX: at } : {}) });
+    this.say({ key: h.key, text: v.text, kind: 'struggle', who: v.who, topic: topic ?? (h.kind === 'kicks' ? 'controls' : undefined), source: 'struggle' });
   }
 
   /**
@@ -472,8 +463,6 @@ export class GuideRun {
    * closes it), and what is said is Matt's approved line for it (dotLines.ts). A cut line is not said.
    */
   engineLine(text: string, ms: number, teach?: boolean, lock?: boolean, who?: SayWho, warn?: boolean, laid?: boolean, pastX?: number, lost?: LostLine, about?: readonly string[], closes?: string, thing?: string, gustLane?: number, moment?: LineMoment, place?: LessonPlace, room?: number): void {
-    // (put back, and he holds his old push for nothing: liftAgain.ts. On every setting)
-    if (text === LIFT_LINE) { this.queue.push(liftGuideLine(helpVoice(text, this.dot, false).who), this.clock); return; }
     // (1-1's help ladder, helpLadder.ts: its lines go straight in as struggle help, on Help and Tips, never on Quiet. Her tip rules
     // dropped them as a move already taught, R-165.62)
     const help = helpGuideLine(text, this.help, ms);
@@ -517,7 +506,7 @@ export class GuideRun {
   passedLine(text: string): void {
     // (1-1's help ladder: its line is keyed by its own words, and goes at once: her clock stands still while he blinks, so a "passed"
     // that waited for its minimum time held it up, and the step line behind it, for good: INT-1-1 in the browser)
-    if (isHelpLine(text) || text === LIFT_LINE) {
+    if (isHelpLine(text)) {
       this.queue.clear((q) => q.key === `engine:${text}`, this.clock, true);
       return;
     }
@@ -551,6 +540,23 @@ const pointing = (l: GuideLine) => l.kind === 'struggle' || l.step === 'nudge' |
 /** a struggle within this far of a puzzle's first line is struggle at the puzzle (px) */
 const PUZZLE_NEAR = 900;
 
+const nearPushLog = (v: GuideView, x: number) => v.platforms.some((p) => p.push && Math.abs(p.x + p.width / 2 - x) < 500);
+
+/** what got him, for the help after a second death in one spot (DOT-10) */
+function deathCause(v: GuideView, at: { x: number; y: number; foe: boolean }, fell: boolean): DeathCause {
+  // (what the engine says got him, when it says: Polish A2's GuideView.lostTo, set in loseLife)
+  const lost = (v as unknown as { lostTo?: string }).lostTo;
+  if (lost === 'water' && !nearPushLog(v, at.x)) return 'water';
+  if (lost === 'hurt') return at.foe ? 'foe' : 'other';
+  if (at.foe && !fell) return 'foe';
+  if (!fell) return 'other';
+  // (by a log he was to push: the log first, where Easy players lost the most lives)
+  if (nearPushLog(v, at.x)) return 'pushLog';
+  for (const p of v.platforms) if (p.type === 'fragile' && Math.abs(p.x + p.width / 2 - at.x) < 200) return 'crumble';
+  // (World 2's rivers: a missed log)
+  if (v.stageId.startsWith('2-')) return 'water';
+  return 'fall';
+}
 /** a move tip about one of these is over once none of them is in view (dotGuide.ts CALM.goneMs) */
 /** how long (ms) the want a line is about must be out of the camera's view before the line is over (job 10: within about 1 s) */
 const WANT_AWAY_MS = 1000;
@@ -625,15 +631,9 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
     markTapLearned();
     recorder.event('dotTap', `${(upMs / 1000).toFixed(1)}s ${c.line.key}`);
   };
-  // a finger that landed on the card, or where it just was (it slid from under it: the touch layer gave it to the card, dotCardHit.ts R-165.201)
+  // a finger that landed where the card just was (it slid from under it: the touch layer gave it to the card, dotCardHit.ts R-165.201)
   useEffect(() => {
-    // (no tap any more, the finger is the game's: a click the browser may still send for it is none either)
-    cardTrail.setGiven(() => {
-      cardDown.current = skipDown.current = false;
-    });
     cardTrail.setTap((n) => {
-      // (the click that follows this lift has nothing left to do)
-      cardDown.current = false;
       const c = run.queue.cur;
       // (a card that has gone, or been replaced since the finger went down on it: the finger was its, and it does nothing)
       if (!c || c.n !== n) return;
@@ -644,34 +644,9 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
     });
     return () => {
       cardTrail.setTap(null);
-      cardTrail.setGiven(null);
       cardTrail.clear();
     };
   }, [run]);
-  /**
-   * A finger goes down on her card (or on its Skip tips button: `still`, which may be pressed as long as he likes; only a slide off it is the game's). Whether it is a tap or his
-   * steering thumb the trail decides (dotCardHit.ts). The glass tells the rest of it to the very element it went down on, also once that is gone from the page (a line's time is up
-   * under his resting thumb): so the listeners sit on that element.
-   */
-  const cardTouch = (n: number, still = false) => (e: React.TouchEvent) => {
-    e.stopPropagation();
-    const el = e.target, at = (ev: { timeStamp: number }) => touchTime(ev.timeStamp, performance.now()), mine = new Set<number>();
-    for (const t of Array.from(e.changedTouches)) {
-      mine.add(t.identifier);
-      cardTrail.take(t.identifier, n, t.clientX, t.clientY, at(e), still);
-    }
-    const on = (ev: Event) => {
-      for (const t of Array.from((ev as TouchEvent).changedTouches)) {
-        if (!mine.has(t.identifier)) continue;
-        if (ev.type === 'touchmove') { cardTrail.move(t.identifier, t.clientX, t.clientY, at(ev)); continue; }
-        mine.delete(t.identifier);
-        if (ev.type === 'touchend') cardTrail.up(t.identifier, t.clientX, t.clientY, at(ev));
-        else cardTrail.cancel(t.identifier, at(ev));
-      }
-      if (!mine.size) for (const k of ['touchmove', 'touchend', 'touchcancel']) el.removeEventListener(k, on);
-    };
-    for (const k of ['touchmove', 'touchend', 'touchcancel']) el.addEventListener(k, on, { passive: true });
-  };
   const skipAt = useRef(0);
   const skipDown = useRef(false);
   const [skipArmed, setSkipArmed] = useState(false);
@@ -1201,8 +1176,6 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         run.storyOn = waysideEnabled();
       }
       off = false;
-      // (a thumb resting on a card longer than a tap lasts is his steering thumb: dotCardHit.ts)
-      cardTrail.tick(now);
       if (now - fadesAt > 400) {
         fadesAt = now;
         measurePieces(document, fades);
@@ -1271,7 +1244,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       }
       run.wasReveal = v.reveal;
       run.engineNow = latest.current.engine;
-      run.lastEnv = { played: v.t * 1000, danger, hold: cardUp, roomDoor: run.view.roomDoor, room: run.view.room, moveCount: run.countMove, swinging: run.view.swinging, offFeet: !v.onFeet, gone: run.gone, stale: run.stale, late: run.late, nearGoal: run.nearGoal, behind: run.behind, away: run.away, voiceless: run.voiceless, offView: run.offView, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined, px: run.view.px, py: run.view.py, eyes: needsEyes(run.view),
+      run.lastEnv = { danger, hold: cardUp, roomDoor: run.view.roomDoor, room: run.view.room, moveCount: run.countMove, swinging: run.view.swinging, offFeet: !v.onFeet, gone: run.gone, stale: run.stale, late: run.late, nearGoal: run.nearGoal, behind: run.behind, away: run.away, voiceless: run.voiceless, offView: run.offView, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined, px: run.view.px, py: run.view.py, eyes: needsEyes(run.view),
         // (ENG-DOTQ: a kit line about a thing a line the level lays names just ahead waits behind it, dotTips laidAhead)
         laidAhead: (l) => !!l.mech && laidAhead(l.mech, v.hints, v.px, v.travel === 'right' ? 1 : v.travel === 'left' ? -1 : 0),
         // (and a repeat does not start with the level's own line due within her flight and the blink floor's walk ahead, the lead 12:52 and
@@ -1279,8 +1252,6 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         laidSoon: () => laidSoon(v.hints, v.px, v.travel === 'right' ? 1 : v.travel === 'left' ? -1 : 0, repeatHoldPx(v.vx)),
         // (ENG-47FIX item 3: a wayside card waits for the level's own line laid within a whole card's reach, dotGuide wholeHoldPx)
         laidWhole: () => laidSoon(v.hints, v.px, v.travel === 'right' ? 1 : v.travel === 'left' ? -1 : 0, wholeHoldPx(v.vx)) };
-      // (set down in another place: a tip whose thing is not to be seen there is over, dotBehind.ts SetDown)
-      for (const l of run.queue.over(run.setDown.step(v, run.clock, run.linesNow, run.thingOff), run.clock)) if (l.said) unsendLine(l.said);
       run.queue.tick(run.clock, run.lastEnv);
       // (a line up its minimum time is heard: its tip, its lesson and its thing are kept, DOT-1)
       run.dotSay.keep(run.clock);
@@ -1332,8 +1303,6 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       // (a story card read and left: off the screen, its place in the queue kept, Showing.away)
       if (run.show?.away) takeDown(run.show);
       const cur = run.show;
-      // (a piece whose world runs on under her card holds still for it: guideShown.ts; ENG-W5T)
-      guideCard(cur ? { n: cur.n, text: cur.line.said ?? cur.line.text, waits: !!cur.hint, lies: !!cur.onScreen } : null);
       // a story line counts as heard (and is not said again on a replay) once it has been up 1.5 s
       if (cur && cur.line.source === 'story' && !run.storyMarked && run.clock - cur.startedAt >= 1500) {
         run.storyMarked = true;
@@ -1378,8 +1347,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       dotCut = toggle(dotRef.current, 'cut', away, dotCut);
       dotOn = toggle(dotRef.current, 'on', vis && !perched && !v.light?.held, dotOn);
       if (run.state === 'flying' && p) {
-        // (to one who holds his old push for nothing she is quick: her words are up 1.2 s after his put-back, liftAgain.ts)
-        const u = Math.min(1, (now - run.flyT0) / (cur?.line.text === LIFT_LINE ? LIFT.flyMs : FLY_MS));
+        const u = Math.min(1, (now - run.flyT0) / FLY_MS);
         const k = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
         spotNow(p, spot);
         // (a perch is her feet; in flight she is drawn from her middle)
@@ -1832,17 +1800,13 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           // made no sense; World 4's builder, 2026-10-28: 4-7 has nothing to punch)
           run.alive.foe = foe;
           run.alive.falling = !v.grounded && v.vy > 400;
-          // (what he held last, till he stands again: who fell off a vine or a rope is told about that, not about an edge)
-          run.alive.held = v.grounded || v.climbing ? null : v.swinging ? 'swing' : v.hanging ? 'rope' : run.alive.held;
         }
         if (v.lives < run.prevLives) {
           const fell = run.alive.y > v.levelH - 140 || (run.alive.falling && !run.alive.foe);
-          const pond = v.lostTo === 'water' ? breathFellAt(v.platforms, run.alive.x) ?? undefined : undefined;
-          const own = run.alive.held === 'rope' ? ropeLine(v) : undefined;
-          const h = run.struggle.death(run.alive.x, run.alive.y, deathCause(v, run.alive, fell), run.help === 'teach', pond, own && engineGuideLine(own.text, run.stageId, { dot: true, teach: own.teach })?.text);
+          const h = run.struggle.death(run.alive.x, run.alive.y, deathCause(v, run.alive, fell), run.help === 'teach');
           // (two deaths at a puzzle are its two failed tries: the puzzle's own next step, not the death help)
           const atPuzzle = !!run.puzzle && Math.abs(run.alive.x - run.puzzle.x) < PUZZLE_NEAR;
-          if (h && !(atPuzzle && run.puzzleHelp())) run.sayHelp(h, h.cause === 'fall' || h.cause === 'gapWide' ? 'gap' : h.cause === 'foe' ? 'foe' : h.cause === 'pushLog' || h.cause === 'water' ? 'log' : h.cause === 'crumble' ? 'crumble' : undefined, run.alive.x);
+          if (h && !(atPuzzle && run.puzzleHelp())) run.sayHelp(h, h.cause === 'fall' || h.cause === 'gapWide' ? 'gap' : h.cause === 'foe' ? 'foe' : h.cause === 'pushLog' || h.cause === 'water' ? 'log' : h.cause === 'crumble' ? 'crumble' : undefined);
           run.restartPending = true;
         }
         const k = run.moves.kicked;
@@ -1998,7 +1962,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           onClick={onCard}
           onPointerDown={onCardDown}
           onPointerUp={swallow}
-          onTouchStart={cardTouch(show!.n)}
+          onTouchStart={swallow}
           onTouchEnd={swallow}
           onMouseDown={swallow}
         >
@@ -2016,7 +1980,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
                 onClick={onSkip}
                 onPointerDown={onSkipDown}
                 onPointerUp={swallow}
-                onTouchStart={cardTouch(-1, true)}
+                onTouchStart={swallow}
                 onTouchEnd={swallow}
                 onMouseDown={swallow}
                 aria-label="Skip tips: Dot only speaks when she must"

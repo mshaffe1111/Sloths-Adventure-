@@ -98,8 +98,8 @@ export function frameWide(usualVw: number, usualVh: number, band: number, footSh
   return Math.max(1, Math.min(box.wide ?? GIANT_FRAME.max, Math.max(across, tall)));
 }
 
-/** ease the widening toward its target (the swing camera's ease, cameraFollow.ts swingWideEase, at this frame's rates, or the box's own) */
-export function frameWideEase(k: number, target: number, dt: number, rate?: number): number {
-  const n = k + (target - k) * Math.min(1, dt * (rate ?? (target > k ? GIANT_FRAME.rateOut : GIANT_FRAME.rateIn)));
+/** ease the widening toward its target (the swing camera's ease, cameraFollow.ts swingWideEase, at this frame's rates) */
+export function frameWideEase(k: number, target: number, dt: number): number {
+  const n = k + (target - k) * Math.min(1, dt * (target > k ? GIANT_FRAME.rateOut : GIANT_FRAME.rateIn));
   return Math.abs(target - n) < 0.002 ? target : n;
 }

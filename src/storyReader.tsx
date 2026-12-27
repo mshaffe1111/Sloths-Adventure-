@@ -29,7 +29,7 @@ function build(): Piece[] {
       out.push({ id: 'tb-d', group: g, title: 'Thornbark, after the fight', panels: thornbarkPanels('defeat') });
     }
     if (WORLD_GATE[w]) out.push({ id: `g${w}`, group: g, title: 'At the gate', panels: WORLD_GATE[w] });
-    if (bossPanels(w, 'intro', info.bossName).length) out.push({ id: `b${w}`, group: g, title: `${info.bossName}, before the fight`, panels: bossPanels(w, 'intro', info.bossName) });
+    out.push({ id: `b${w}`, group: g, title: `${info.bossName}, before the fight`, panels: bossPanels(w, 'intro', info.bossName) });
     out.push({ id: `d${w}`, group: g, title: `${info.bossName}, after the fight`, panels: victoryPanels(w, info.bossName) ?? bossPanels(w, 'defeat', info.bossName) });
     for (const id of AFTER_BOSS[w] ?? []) out.push({ id: `mem-${id}`, group: g, title: MEMORIES[id].title + (MEMORIES[id].kind === 'memory' ? ' (a memory)' : ''), panels: MEMORIES[id].panels });
   }

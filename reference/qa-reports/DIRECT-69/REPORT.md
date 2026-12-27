@@ -42,7 +42,7 @@ Four leaps of 160 across and 76 up (Easy: the low ones) stand on the road, ruled
 | bots, seeds 1-40, both settings, touch | 359 of 360 home by themselves (the expert plays Normal only), quickest 158.9 s. The one: the Easy kid, seed 11, misses the leap at x 5,023 three times the same way and is lifted over (logs/bots-40-seeds-touch.txt). Fake input: 349 of 360 (logs/bots-40-seeds-fake.txt): ten stood on the low toe by the heron of beat 4 until they were lifted; from there he hops back to her and she carries him up (tried on the page); one missed the leap at x 5,023 |
 | lock against 112f92b07 (on 018ea0485) | 3,264 builds of 102 stages: only 6-9 moved |
 | the unit tests that touch this level (on 018ea0485) | 47 files, 1 red: artUse (open item 3) |
-| frame time against 4-3 | upright 1.09 (p95 0.98) on 9bb75aac4; sideways 0.99 (p95 0.96) on 1a47ae2c1; whole road played, 18 of 18 leaves pulled |
+| frame time against 4-3 | upright 1.09 (p95 1.03), sideways 0.99 (p95 0.96), whole road played, 18 of 18 leaves pulled, on 1a47ae2c1 |
 
 The whole unit suite was NOT run here to its end: the lead stopped it at 5:36 PM (86 files through, none red); it runs once, on ENG-W6A's joined head.
 
@@ -64,7 +64,7 @@ Table: `reference/qa-reports/ENG-BOTS2/whole-levels/6-9-018ea0485.txt` on t-eng-
 
 ## Open, with others
 1. The friends are painted (ART-W6, 12-23): `stills/friends-upright.jpg`, `stills/friends-sideways.jpg`. A better flipper and tail for the manatee come under the same names. The jackfruit is still drawn. OWED: inventory rows for both sheets.
-2. Frame time: settled, under 1.2 both ways up (9:25 PM). CHECKED with ENG-W6MUD's roadwalk.mjs on 1a47ae2c1 (`logs/roadwalk-1a47ae2c1.txt`): upright 1.248 before, 1.092 now; sideways 0.993. ENG-LIGHT's part: the view at rest, soft light plain, noon's beams where they have paint. Mine: the dark is smoothed on a quarter of the px and laid doubled (zoneArt.ts halfStretch); largest difference 5 of 255, 3 or more on 0.1% of the px. NOTHING WAS TAKEN OUT of the picture. Dearest still: the noon after the haul 1.41 (was 1.47 in the same walk, 1.84 in ENG-W6MUD's), the second light 1.40, the crux's first two leaves 1.40 and 1.34. Then, on 2047560dc: leaves hang over the roof's steps (the straight cut beside the bright shaft, x 15,892; `stills/roof-steps-2047560dc.jpg`), the plain dark over the roof is laid unsmoothed (2 ms), and upright is 1.09 again, p95 0.98 (`logs/roadwalk-9bb75aac4-upright.txt`). A sloping roof was tried and thrown out: 1.12.
+2. Frame time: settled, under 1.2 both ways up (9:25 PM). CHECKED with ENG-W6MUD's roadwalk.mjs on 1a47ae2c1 (`logs/roadwalk-1a47ae2c1.txt`): upright 1.248 before, 1.092 now; sideways 0.993. ENG-LIGHT's part: the view at rest, soft light plain, noon's beams where they have paint. Mine: the dark is smoothed on a quarter of the px and laid doubled (zoneArt.ts halfStretch); largest difference 5 of 255, 3 or more on 0.1% of the px. NOTHING WAS TAKEN OUT of the picture. Dearest still: the noon after the haul 1.41 (was 1.47 in the same walk, 1.84 in ENG-W6MUD's), the second light 1.40, the crux's first two leaves 1.40 and 1.34.
 3. `artUse.test.ts`: World 5's pictures (ENG-W6A's note): red on eight pictures of World 5, none of this level's.
 4. The pale gray plume on both great trunks (READ-2) is the moss cushion the claw root piece grows on a trunk's edge (`pieces/clawRootPiece.ts` GROWS 'moss', b4545f840): its builder's.
 5. The straight end of the haze across a bank (READ-2): cured by ENG-LIGHT in 47f5f5fdc, on its way into the join.

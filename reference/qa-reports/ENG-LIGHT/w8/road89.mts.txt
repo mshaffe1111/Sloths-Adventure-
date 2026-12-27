@@ -1,0 +1,20 @@
+// 8-9 in paint (8-93), by its page hand's own script (tools/testlink/woodplay.mjs, 8-94's way), on frames instead of the browser's clock: npx tsx tools/perf/road89.mts
+import fs from 'node:fs'; import '../../src/game/headlessDom.ts';
+const { RealPlay, withFixtureConfig } = await import('../../src/game/realPlay.ts'), { DIRECT_LEVELS } = await import('../../src/game/direct/registry.ts'), { threadFixtureLevel } = await import('../../src/game/threadFixtureStage.ts'), { woodPaintLayout } = await import('../../src/game/direct/woodVoiceHarness.ts' as any), { setDifficulty } = await import('../../src/game/difficulty.ts');
+const id = '8-93'; setDifficulty('normal'); DIRECT_LEVELS[id] = { id, layouts: [{ normal: woodPaintLayout('normal'), easy: woodPaintLayout('easy') }] } as any;
+const mk = () => { const r: any = withFixtureConfig(threadFixtureLevel(id), () => new RealPlay(id, 1)); r.safe = false; r.useRealInput(undefined, true); return r; };
+const src = fs.readFileSync('tools/testlink/woodplay.mjs', 'utf8').split('\n'), a = src.findIndex((l) => l.startsWith('let z = seed0')), b = src.findIndex((l) => l.startsWith('if (process.env.LOG) console.log(await p'));
+const body = src.slice(a, b).join('\n').replace(/await p\.evaluate\([\s\S]*?\);\nelse \{/, (m) => m);
+const AF = Object.getPrototypeOf(async () => {}).constructor;
+let best: any = null;
+for (const seed0 of [0, 1, 2, 3, 4, 5]) {
+  const r = mk(), e = r.e, R: any[] = [], k = e.pieces.find((q: any) => q.kind === 'woodVoice'); let dir = 0, acc = 0, more: any[] = [];
+  const step = () => { const pad: any = { ...(dir > 0 ? { right: true } : dir < 0 ? { left: true } : {}), ...(more.shift() ?? {}) }; r.frame(pad); R.push([r.p.x, r.p.y, r.p.grounded ? 1 : 0, pad]); if (R.length > 9000) throw new Error('too long'); };
+  const run = (ms: number) => { acc += ms; while (acc >= 1000 / 30) { acc -= 1000 / 30; step(); } };
+  const env = { id: '8-94', way: 'up', seed0, slow: 300, out: undefined, process: { env: {} }, console, p: null, sleep: async (n: number) => run(n), steer: async (d: number) => { if (d !== dir) { dir = d; step(); } },
+    tap: async () => { more.push({ punch: true }); step(); step(); }, flick: async () => { more.push({ press: true, jump: true }, { jump: true }); step(); step(); },
+    see: async () => { const w = k.wood, q = r.p; return { t: e.gameTime, x: q.x, y: q.y, vx: q.vx, g: q.grounded, hang: !!w.hang, caught: w.caught, said: w.said, calls: w.calls, kids: w.kids.map((z: any) => ({ x: z.x, mode: z.mode, asleep: z.asleep })), moths: w.moths.map((z: any) => z.at), elder: w.elder?.mode }; } };
+  let say = ''; try { await new AF(...Object.keys(env), body + '\nreturn lost;')(...Object.values(env)).then((l: any) => { say = l.join(' | '); }); } catch (x: any) { say = String(x.message).slice(0, 200); }
+  const home = k.wood.kids.filter((z: any) => z.mode === 'home').length; console.log(seed0, 'home', home, 'of', k.wood.kids.length, 'frames', R.length, 'x', Math.round(r.p.x), 'reached', e.exitTotemReached, say.slice(0, 260));
+  if (home === k.wood.kids.length && (!best || R.length > best.length)) best = R; }
+if (best) { const s = mk(); let off = 0; best.forEach((z: any) => { s.frame(z[3]); if (Math.abs(s.p.x - z[0]) > 4 || Math.abs(s.p.y - z[1]) > 4) off++; }); console.log('played back: off in', off, 'of', best.length); fs.writeFileSync('tools/perf/roads/8-93.json', JSON.stringify(best)); }

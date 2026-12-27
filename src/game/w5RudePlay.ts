@@ -259,7 +259,7 @@ export class RudePlay {
       const r = stepTug(g, this.tugs[i], { x, feet, stood, still, easy, under: g.kind === 'cloth' && g.cloth === this.under }, dt);
       this.tugs[i] = r.s;
       if (r.ease) p.x += r.ease;
-      if (r.refused) { const no = g.say ?? RUDE_LINES.refuse; h.tip(`tip:${no}`, no, 3, undefined, undefined, undefined, true); }
+      if (r.refused) say(g.say ?? RUDE_LINES.refuse, 3);
       if ((r.pulled || r.refused) && g.id) h.moment?.(rudeMoment(g.id));
       if (r.pulled) {
         h.sfx('tray');

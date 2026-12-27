@@ -17,12 +17,11 @@ import { w1World } from './worlds/w1.ts';
 import { validateStage } from '../levelCheck.ts';
 import { RealPlay } from '../realPlay.ts';
 import { setDifficulty } from '../difficulty.ts';
-import { rolledSample } from '../rolledSample.ts';
 import type { Gen2Stage, WorldKit } from './types.ts';
 import type { Drop } from './verdicts.types.ts';
 
-// (any rolled stage with soft pits will do; 8-9 until it was laid by hand, 12-26)
-const STAGE = rolledSample('8-5');
+// (5-7, 5-9, then a toy of World 5's old kit, until that kit went, 12-23: any rolled stage with soft pits will do)
+const STAGE = '7-9';
 const ROW = { lesson: 'spikes', art: 'stub-spike', depth: [120, 130] as [number, number], clearStart: 900 };
 const cfg = generateAllLevels().find((c) => c.id === STAGE)!;
 /** the stage's own kit, as the game builds it */
@@ -183,16 +182,14 @@ test('the level check never stands him on a hurt floor: a hollow too wide to jum
 });
 
 /** the real engine on the stub kit's stage: the game's own builder with the stage's kit swapped for the stub (a test seam, restored) */
-let LAYOUT = 0;
-function play(setting: 'normal' | 'easy', layout = LAYOUT): RealPlay {
-  // (the first shipped roll that holds a hollow on the stub kit: 8-9's was 1, till it was laid by hand)
-  if (!layout) { for (layout = 1; layout <= 16 && !hollows(play('normal', layout).stage as unknown as Gen2Stage).length; layout++); assert.ok(layout <= 16, 'a roll of it holds a hollow'); LAYOUT = layout; }
+function play(setting: 'normal' | 'easy'): RealPlay {
   const entry = GEN2_STAGES[STAGE] as { kit: () => WorldKit };
   const was = entry.kit;
   setDifficulty(setting);
   entry.kit = () => stubKit();
   try {
-    const r = new RealPlay(STAGE, layout, cfg);
+    // (the stage's shipped roll 1: on the stub kit it holds hollows; roll 0 lays no pit place)
+    const r = new RealPlay(STAGE, 1, cfg);
     // (RealPlay stubs loseLife: the engine's own is put back, so a last heart is a real life lost)
     r.e.loseLife = Object.getPrototypeOf(r.e).loseLife;
     return r;
@@ -287,16 +284,10 @@ function plantPillar(r: RealPlay, z: Zone, lipY: number, cap = true): { x: numbe
   return pillar;
 }
 
-/** a hollow of its own, wide enough for a pillar and a fall on each side of it, high over the played stage: two ledges, the marked floor between them, its zone (8-9's own was; those of the stages still rolled are 60 px wide, and a pillar is 90) */
-function plantHollow(r: RealPlay): Zone {
-  const id = Math.max(...r.platforms.map((p) => p.id)) + 1, like = r.stage.platforms.find((p) => p.type === 'solid' && p.width >= 60)!, x = 3000, y = -900, z: Zone = { x0: x, x1: x + 320, y: y + 128 };
-  const put = (n: number, x0: number, y0: number, width: number, more = {}) => r.platforms.push({ ...like, id: id + n, x: x0, y: y0, width, height: 268, ...more } as never);
-  put(0, x - 300, y, 300); put(1, x + 320, y, 300); put(2, x, y + 128, 320, { height: 24, pit: 'hurt' }); (r.stage.heartFalls as Zone[]).push(z); return z;
-}
 test('the put-back: a pillar (a mushroom on it, hurt floor on both sides) is never the put-back spot; the last ledge that is not one is', () => {
   const r = play('normal');
   r.safe = false;
-  const z = plantHollow(r);
+  const z = hollows(r.stage as unknown as Gen2Stage)[0];
   const at = standBefore(r, z);
   const pillar = plantPillar(r, z, at.y);
   const ledge = { ...r.e.softAt };
@@ -310,7 +301,7 @@ test('the put-back: a pillar (a mushroom on it, hurt floor on both sides) is nev
   assert.deepEqual({ x: r.e.softAt.x, y: r.e.softAt.y }, { x: ledge.x, y: ledge.y }, 'the put-back spot is still the entry ledge');
   // (a fall into the second half of the hollow, past the pillar: back to the entry ledge, not onto the pillar)
   r.p.hp = 3;
-  const second = hollows(r.stage as unknown as Gen2Stage).find((q) => q.x0 > z.x0 && q.x1 === z.x1)!;
+  const [, second] = hollows(r.stage as unknown as Gen2Stage);
   fallIn(r, second);
   assert.equal(r.p.hp, 2);
   assert.ok(r.p.x <= z.x0, `put back on the entry ledge (x ${Math.round(r.p.x)}), not on the pillar at ${pillar.x}`);
@@ -320,7 +311,7 @@ test('the put-back: a pillar (a mushroom on it, hurt floor on both sides) is nev
 test('the put-back: an island (hurt floor on both sides, NO mushroom on it) is a put-back spot: a fall past it sets him back on the island', () => {
   const r = play('normal');
   r.safe = false;
-  const z = plantHollow(r);
+  const z = hollows(r.stage as unknown as Gen2Stage)[0];
   const at = standBefore(r, z);
   const island = plantPillar(r, z, at.y, false);
   r.p.x = island.x + 45;
@@ -330,7 +321,7 @@ test('the put-back: an island (hurt floor on both sides, NO mushroom on it) is a
   for (let i = 0; i < 10; i++) r.frame();
   assert.ok(r.p.grounded && r.e.softAt.x >= island.x && r.e.softAt.x <= island.x + island.width, `standing on the island, and it is the put-back spot (${Math.round(r.e.softAt.x)})`);
   r.p.hp = 3;
-  const second = hollows(r.stage as unknown as Gen2Stage).find((q) => q.x0 > z.x0 && q.x1 === z.x1)!;
+  const [, second] = hollows(r.stage as unknown as Gen2Stage);
   fallIn(r, second);
   assert.equal(r.p.hp, 2);
   assert.ok(r.p.x >= island.x && r.p.x <= island.x + island.width, `put back on the island (x ${Math.round(r.p.x)}; the island ${island.x}..${island.x + island.width})`);

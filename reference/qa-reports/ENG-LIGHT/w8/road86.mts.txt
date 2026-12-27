@@ -1,0 +1,10 @@
+// 8-6 by its builder's own ordinary hand (tools/inspect/swoopPeople.ts): npx tsx tools/perf/road86.mts ; pad.th: the thumb on the glass
+import fs from 'node:fs'; import '../../src/game/headlessDom.ts';
+const { RealPlay } = await import('../../src/game/realPlay.ts'), { person, PEOPLE } = await import('../inspect/swoopPeople.ts');
+const mk = () => { const s: any = new RealPlay('8-6', 1); s.safe = false; return s; }, fl = (s: any) => s.e.pieces.find((q: any) => q.kind === 'swoop');
+let best: any = null;
+for (const seed of [3, 5, 8, 13]) {
+  const s = mk(), q = fl(s), hand = person((PEOPLE as any)['an ordinary hand, 0.3 s'], seed), R: any[] = []; let still = 0, hop = 0, held = false, parts = new Map<string, number>(), end = 0;
+  for (let i = 0; i < 240 * 30 && !end; i++) { const h = q.part === 'flies' && hand(q, s.e.gameTime); if (h !== held) { held = h; if (h) q.thumb.down(1); else q.thumb.up(1); } const pad: any = q.part === 'walks' || q.part === 'foot' ? { right: true } : {}; if (pad.right) { still = Math.abs(s.p.vx) < 8 && s.p.grounded ? still + 1 : 0; if (still > 6 && !hop) hop = 12; if (hop) { if (hop === 12) Object.assign(pad, { press: true, up: true }); pad.jump = true; hop--; if (!hop) still = 0; } } s.frame(pad); R.push([s.p.x, s.p.y, s.p.grounded ? 1 : 0, { ...pad, th: held ? 1 : 0 }]); parts.set(q.part, (parts.get(q.part) ?? 0) + 1); if (q.done && !end) end = i; }
+  console.log(seed, 'ended', end, 'frames', R.length, 'x', R.at(-1)[0] | 0, 'crown', q.crest, JSON.stringify([...parts])); if (end && (!best || R.length < best.length)) best = R; }
+if (best) { const s = mk(), q = fl(s); let held = 0, off = 0; best.forEach((z: any) => { const { th, ...pad } = z[3]; if (th !== held) { held = th; if (th) q.thumb.down(1); else q.thumb.up(1); } s.frame(pad); if (Math.abs(s.p.x - z[0]) > 4 || Math.abs(s.p.y - z[1]) > 4) off++; }); console.log('played back: off in', off, 'of', best.length); fs.mkdirSync('tools/perf/roads', { recursive: true }); fs.writeFileSync('tools/perf/roads/8-6.json', JSON.stringify(best)); }

@@ -1,3 +1,0 @@
-5-5 easy: 547 places, 10940 tries, 139 s, every place tried; nothing he does not get out of
-   PIT x 14583 to 14963, y 1780: plain moves off its floor: 2 from the left end, 1 from the right, 18 from between
-rc 0

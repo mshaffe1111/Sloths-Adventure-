@@ -96,8 +96,8 @@ const played = (id: string, d: 'normal' | 'easy', v: number) => {
 const crumbling = (st: Built) => st.collectibles.filter((c) => (c.type === 'flower' || c.type === 'leaf') && c.walked !== false && !c.arc && onCrumbling(c, st.platforms)).length;
 const standing = (st: Built, c: { x: number; y: number }) => st.platforms.filter((p) => !p.broken && p.type !== 'bouncy' && c.x >= p.x && c.x <= p.x + p.width && p.y - c.y > 0 && p.y - c.y <= 60).sort((p, q) => p.y - q.y)[0];
 
-const D_STAGES: Array<[string, number]> = [['1-6', 3], ['1-1', 2], ['1-7', 1], [rolledSample('8-5'), 3]]; // (the one stage after World 1 the generator still makes in 0.10.29; on a second and a third layout in the places of 8-3 and 8-9)
-test('D: gen2 stages of Worlds 1 and 8 (1-6 layouts 1-3), both settings, as the game plays them: the door counts a standing petal exactly when it is inside the walked span of its piece, never on a miss piece', () => {
+const D_STAGES: Array<[string, number]> = [['1-6', 3], ['1-1', 2], ['1-7', 1], [rolledSample('6-1', '6-3', '8-3'), 1], [rolledSample('7-3', '7-5', '7-6'), 1], ['8-2', 1]];
+test('D: gen2 stages of four worlds (1-6 layouts 1-3), both settings, as the game plays them: the door counts a standing petal exactly when it is inside the walked span of its piece, never on a miss piece', () => {
   for (const [id, n] of D_STAGES) for (const d of ['normal', 'easy'] as const) {
     for (let v = 1; v <= n; v++) {
       const st = played(id, d, v);
@@ -139,10 +139,9 @@ test('F: 1-6 layouts 1-3 (Normal) hold petals off the walked path; the door asks
 });
 
 // (G: placement is main's again: layout 1 Normal of a rolled stage holds the petals main holds. 6-2's 73 are main 73e7bed0's (the walked-span lay had left 5,
-//  INT-10c 83); 6-4's 65 and 8-6's 149 were read on live main db5991b36 and on World 6's base alike, 12-23, for the day 6-2 and 6-4 are laid by hand; it came, and 8-6's on 12-25: 8-5's 91 and 8-9's 78 were read on live main f4ea3b3b5;
-//  8-5's rolls were picked anew on 12-26: its 87 were read on main b0cafde91 with only the new table put in, which with the old one still gives 91)
-const MAINS: Readonly<Record<string, number>> = { '6-2': 73, '6-4': 65, '8-6': 149, '8-5': 87, '8-9': 78 };
-test('G: placement is main\'s lay: layout 1 Normal of a rolled stage holds main\'s petals (8-5 87, 8-9 78)', () => {
+//  INT-10c 83); 6-4's 65 and 8-6's 149 were read on live main db5991b36 and on World 6's base alike, 12-23, for the day 6-2 and 6-4 are laid by hand)
+const MAINS: Readonly<Record<string, number>> = { '6-2': 73, '6-4': 65, '8-6': 149 };
+test('G: placement is main\'s lay: layout 1 Normal of a rolled stage holds main\'s petals (6-2 73, 6-4 65, 8-6 149)', () => {
   rolledSample(...Object.keys(MAINS));
   for (const id of rolledOf(Object.keys(MAINS))) {
     const st = played(id, 'normal', 1);

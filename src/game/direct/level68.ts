@@ -49,7 +49,7 @@ const LIFT = 130;
 const HIGH = 220;
 
 /** the crux's last holds: the bough its second liana hangs from; the branch that holds one breath, and the last root: from, to, how high */
-export const CRUX = { bough: 3850, branch: [225, 545, 3625], last: [110, 420, 3832], /** the pale root he drops to */ second: 3380 };
+export const CRUX = { bough: 3850, branch: [225, 505, 3625], last: [110, 420, 3832], /** the pale root he drops to */ second: 3380 };
 
 /** the door's middle, before the sun */
 export const DOOR = 290;
@@ -139,8 +139,6 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
   root(1645, 2030, 1568, 'arch'); flag(1690, 1568);
   climb(1940, 1568, 1900);
   root(1670, 1940 - ASIDE, 1900); root(1400, 1600, 1900); flag(1570, 1900);
-  // (and on past the climb: who fell to the lianas and turned back for the right flew over this ledge under his leaf, into the gray behind it: 8 of the last 11 hearts, READ-1, 12-23)
-  root(1940 + ASIDE, 2200, 1900, 'plank');
   // (one long curve to the left: three, one to the next, nothing beneath)
   for (const [i, x] of [1265, 965, 650, 345].entries()) { liana(x, 2322, 1917 + i * 40); petal(x - 150, 1980 + i * 35, 40); if (easy) under(x - 115, x + 115, 1858 + i * 42); }
   root(20, 200, 2064, 'arch'); flag(80, 2064);
@@ -149,14 +147,14 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
   if (to >= 5) {
     beat('5 behind the roots');
     root(130 + ASIDE, 440, 2350); root(510, 660, 2350); arc(660, 725, 2360);
-    // (a sound log: cracked, it was gone for half a minute when he came round again, since a fall here lands on wood and mends nothing; READ-1, 12-23)
-    root(725, 905, 2366, 'plank');
-    arc(905, 955, 2360); // (long enough that both his jumps from the root before it end on it: at 130 px he flew past it. No floor under these two hops: from it he had to leap up round the next root's end, and that cost more hearts than the hops, 7 in 72 plays)
+    // (the creaking branch: it holds one breath. This first time a root is under it)
+    creak(725, 855, 2366);
+    under(690, 885, 2270); arc(855, 955, 2360);
     // (it runs on past the liana that hangs from it: who misses the next hop falls clear of that one, never into its arms)
     root(955, 1345, 2350, 'arch');
     // TWO WAYS, and the ink shows which: he RUNS ON, down three CRACKED branches, short, a breath each, the gray under them, and one hop at the last; or he
     // JUMPS, and has the WHOLE pale root over them, with a curl at its end, longer, where he may hang as long as he likes
-    for (const [x0, x1, up] of [[1348, 1468, 2336], [1470, 1590, 2322], [1592, 1734, 2308]] as const) creak(x0, x1, up); // (the last is longer: who runs off the pale root landed on its last 8 px and slid off, 7 plays of 36)
+    for (const [x0, x1, up] of [[1348, 1468, 2336], [1470, 1590, 2322], [1592, 1712, 2308]] as const) creak(x0, x1, up);
     claw({ x0: 1450, x1: 1600, up: 2466, roll: true, catch: true, round: 'right', grows: 'left' }); stilt(1438, STILT);
     petal(1525, 2466); petal(1652, 2308, 40);
     bird(1765, 2352); arc(1885, 1960, 2360); // (one more, over the gray, now that he knows)
@@ -174,7 +172,7 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     // (a hold under the letting go: who misses stands there, and jumps for the second root from below)
     under(850, 1060, 2436);
     petal(1770, 2596, 0); petal(1560, 2596, 0); petal(810, 2566);
-    liana(530, 2994, 2570); liana(390, 2994, 2590); if (easy) under(320, 550, 2510); // (two, as at the crux and for its reason: 155 leaps of 240 at any moment caught the one at x 440, 227 catch these)
+    liana(440, 2994, 2583); if (easy) under(320, 550, 2510);
     root(40, 265, 2610, 'arch'); flag(225, 2610);
     lift = HIGH; climb(130, 2610 - HIGH + LIFT, 3020);
   }
@@ -214,10 +212,7 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     claw({ x0: BRAVE.x0, x1: BRAVE.x1, up: BRAVE.up, roll: true, catch: true, round: 'left', grows: 'right', stumps: [{ x0: BRAVE.x1 - 80, x1: BRAVE.x1 - 6, up: 150 }] }); stilt(BRAVE.x1 + 12, STILT);
     root(1095, 1240, BRAVE.ledge, 'shelf'); (b.finds ??= []).push({ x: 1155, floor: Y(BRAVE.ledge), id: 'w6_book' });
     petal(1733, 3490, 60); petal(BRAVE.x0 + 60, BRAVE.up);
-    const C = CRUX; root(590, 850, C.bough, 'plank'); petal(695, 3650, 0); liana(730, C.bough - 50, 3480); liana(600, C.bough - 50, 3580);
-    // (TWO, and side by side they swing little: one alone, at x 695, was away as often as not, and whoever leapt on the buttons then passed under it and paid a heart (READ-1, 12-23: 17 hearts in 36 plays;
-    //  of 320 leaps at any moment 117 caught it, and 311 now). The first hangs a hand over his head beside the hold's end, no lower: from the tree's stump he would leap past it. The second is
-    //  short, so he cannot slide too low on it for the leap to the branch, which reaches 40 px further to him)
+    const C = CRUX; root(590, 850, C.bough, 'plank'); petal(695, 3650, 0); liana(695, C.bough - 50, 3500);
     root(C.branch[0], C.branch[1], C.branch[2], 'plank'); // (a sound one: a fall from here lands on roots and costs nothing, so nothing would mend a creaking one)
     claw({ x0: C.last[0], x1: C.last[1], up: C.last[2], roll: true, catch: true, round: 'right', grows: 'left' }); stilt(C.last[0] - 12, STILT);
     if (easy) { under(1510, 1710, 3280); under(610, 835, 3482); }

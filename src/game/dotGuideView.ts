@@ -25,8 +25,6 @@ export interface GuidePlatform {
   broken?: boolean;
   push?: { min: number; max: number };
   chase?: boolean;
-  /** a pad and the clock it keeps (breathAim.ts reads which pond he fell in) */
-  pad?: import('./types.ts').Platform['pad'];
   /** a painted piece's name ('poolLog': 4-3's floating log, a thing Dot can point at) */
   art?: string;
 }
@@ -136,8 +134,7 @@ export interface GuideView {
   dotAway?: boolean;
   /** 7-4's slide (w7SlideRun.ts): the view is behind Pokey's back, and no story aside covers the flume ahead */
   slide?: boolean;
-  /** the stage names its places and the lost watch helps (lostWatch.ts, ENG-37B): the back-and-forth stuck watch keeps quiet (one voice); so it does where a piece
-   *  helps him itself (StagePiece.helps) */
+  /** the stage names its places and the lost watch helps (lostWatch.ts, ENG-37B): the back-and-forth stuck watch keeps quiet (one voice) */
   lostWatch?: boolean;
   levelH: number;
   enemies: readonly GuideEnemy[];
@@ -164,8 +161,6 @@ export interface GuideView {
   /** the want kit (world px boxes): every wanting animal's drawn box, a bodyless one too, and the answer Dot points at while her ring
    *  shows (wantArt.ts wantKeepOuts): her card is about them, so it never covers them (dotGuidePerch.ts dangerRects). Empty elsewhere */
   wants: readonly { x0: number; x1: number; y0: number; y1: number }[];
-  /** whom he must see now (world px boxes; StagePiece.mustSee): the goal's sign over one goes all but away (hud/seeThrough.ts). Unset or empty elsewhere */
-  mustSee?: readonly { x0: number; x1: number; y0: number; y1: number }[];
   /** what is LIVE and may cost him, where it is now (world px boxes; w5Play.ts guideDangers): no card lies on one, one that comes under a card moves it,
    *  and a card is put with DANGER_ROOM to walk in beside it (dotGuidePerch.ts wantRects). Empty elsewhere */
   dangers: readonly { x0: number; x1: number; y0: number; y1: number }[];

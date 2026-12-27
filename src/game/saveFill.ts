@@ -23,7 +23,6 @@ import { DIFFICULTY_KEY, EASE_KEY, EASE_STAGES } from './difficulty.ts';
 import { recordCake } from './w5Kit.ts';
 import { MEECA_WARNINGS } from './meecaLines.ts';
 import { markCarvingsDone, recordCarving } from './meecaCarved.ts';
-import { keepThanks } from './friendThanked.ts';
 import { markSeedFound } from './protoStage.ts';
 import type { Store } from './saveFile.ts';
 import { FIRST_NOTE_KEY, STORY_LETTERS, storyKey, type StoryFlag } from './storyFlags.ts';
@@ -133,5 +132,4 @@ export function fillFinishedGame(mem: Store & Storage) {
     mem.setItem(EASE_KEY, JSON.stringify(ids.slice(-EASE_STAGES)));
   });
   fillCarvings(mem);
-  keepThanks(mem);
 }

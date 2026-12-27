@@ -7,15 +7,8 @@ Source: `tools/playtesters/profiles/` copied unchanged from t-w11-analyst@437a3a
 piecewise linear through the five points, tails carried on at the last span's slope). Times are the profile's ms / 1000.
 Run: `npx tsx tools/inspect/tierBots.ts --stage 1-1 --tiers child,middle,expert --seeds 1-40 --setting both --calibrate`.
 
-**12-25, DIRECT-59 (the held thumb, code a48a1df02 on t-eng-w6a-26's e004d8098; the lead's ruling, 12-24):** recommitted, taken once and kept as it fell. The rule that moved it: put back with the thumb still down, he stands till it is a NEW push; the hands lift and push again (`src/game/pushAgain.ts`: 0.3 s till they see it, the child 0.4 s, a tenth of a second off).
-- **29 of the 200 runs moved** (finish 27, second presses 29, put-backs 16, rescues 2, a stuck note 1), the other 171 identical. One cause, measured on the first look at the same 1-1 (12-24): every path that parted did so 0.37 s after a put-back, never anywhere else (`reference/qa-reports/DREAM-82/held-thumb/200-runs.txt`).
-- Put-backs over layouts 1 to 40: child Easy 6 -> 6, child Normal 119 -> 119, middle Easy 7 -> 7, middle Normal 23 -> 21, expert Normal 18 -> 25. No life in any run, all finish, rescues child Normal 2 -> 2, all five verdicts as they were.
-- **The expert on Normal is recorded on layouts 1 to 160** (`recordLayouts`), ruled before one of them was seen: his put-backs are few and stand near the bound, and by forties the OLD game read 0.45, 0.53, 0.38 and 0.53 a run. He has **80 in 160 runs: 0.50, exactly on the bound of 0.50, which is unchanged.** It passes with nothing to spare: the next change that costs him one put-back more fails here.
-- `top three pieces` stays judged on layouts 1 to 40, as it was made (`judgeRecord`): it compares only pieces with 5 runs on both sides, so more layouts bring in more pieces and it asks something else (on 160 the old game fails it too).
-Run: `npx tsx tools/inspect/tierBots.ts --stage 1-1 --tiers child,middle,expert --setting both --calibrate` (no `--seeds`: the record's own layouts).
-
 **The pin (enforced).** `tierBots.test.ts` runs in CLAUDE.md's checks and in CI (`.github/workflows/gates.yml`, job `rolled`). Any change to
-1-1, the engine or the bots that moves a run fails it: re-run the calibration (the command above, all tiers, both settings, the record's own layouts),
+1-1, the engine or the bots that moves a run fails it: re-run the calibration (the command above, all tiers, both settings, variants 1-40),
 check the table, and recommit `calibration-main.jsonl` in the same change.
 **11-11, INT-1-1 (C1's re-lay, A1, the help):** recommitted on the re-laid 1-1; the runs the bots were calibrated on (0.9.5's 1-1) are kept as
 `calibration-0.9.5.jsonl`. On the new layout the table no longer matches the testers' profiles, by design (no life lost in 1-1; put-backs a
@@ -215,16 +208,3 @@ The 9.4 s stand at middle v3 (x 24316, w1-log-stair-test) was not the pit rule. 
 rescued): 164e4cf8 50 stops in 30 of 40 runs (46 at an open drop); now 2 stops in 2 runs (v2 w1-root-stair-fork, v16
 w1-twin-mushroom-fork). Stills of the v16 stop: `middle-v16-stuck-sideways.jpg`, `-upright.jpg` (x 20873, 9.6 s, a mossy block in a
 144 px dip under a ledge with a mushroom, the floor mushroom ahead). The attempt-1 stills of the v3 stand are kept: `middle-v3-stuck-*.jpg`.
-
-## What a bot's count cannot see (the lead, 12-25)
-
-**A count is not done until the same thing has been looked at on the built page, by touch, upright and sideways.** A bot plays the engine; what the child sees
-is put on the screen by the page, with a clock and a queue of its own. Paid for on 12-25, with Dot's help for who keeps falling
-(reference/qa-reports/ENG-BOTS2/unseen-help/README.md): the count said 219 of 235 help lines were seen, and three levels on the page showed two faults it had
-not: "The water's rising!" stood in front of the help through three lost lives (2-8), and a card counted as unread for 21 s because Dot's clock stands
-still while he blinks (4-4). So:
-
-1. Count first, to find where. Take the worst three places of the count, not the nicest.
-2. Play those on the built page, both ways up, and write down what stood on the screen, when, and at which fall.
-3. What the page shows and the count does not is a hole in the count: put it into the count or its test, and count again.
-4. Report the two apart: "counted" and "seen on the page".

@@ -5,8 +5,8 @@
  * (dotFlightRun.ts), and at the chute's end hands him back to the engine, side-on, in the chamber. Hearts, lives and the result stay the
  * engine's, through `SlideHost`.
  */
-import { SlideSim, type SlideStage } from './w7Slide.ts';
-import { drawCrumble, drawFall, drawHallLight, drawSlide, dropRush, prewarmSlide, warmSlide } from './w7SlideArt.ts';
+import { CRUMBLE_X0, CRUMBLE_X1, HALL_G, SlideSim, type SlideStage } from './w7Slide.ts';
+import { drawCrumble, drawFall, drawHallLight, drawSlide, prewarmSlide, warmSlide } from './w7SlideArt.ts';
 import type { InputState } from './types.ts';
 import { sound } from './audio.ts';
 import { FONT_UI } from './fonts.ts';
@@ -18,8 +18,6 @@ export interface SlideHost {
   shake(n: number): void;
   /** the crumble: these platforms are gone */
   dropFloor(ids: number[]): void;
-  /** ... and that it will, a second ahead: the ground without it is painted meanwhile (protoArt.ts groundGoes) */
-  floorGoes?(ids: number[]): void;
   /** out of the chute: put him side-on at this spot, moving right */
   comeOut(x: number, y: number): void;
 }
@@ -27,8 +25,8 @@ export interface SlideHost {
 /** the beat's timings (s): the floor cracks for this long (he stops; no control), then he falls for this long before the slide */
 export const CRACK_S = 1.1;
 export const FALL_S = 0.75;
-/** he says he is alone so far before the break (px) */
-const ALONE = 2600;
+/** where the crumbling floor is (world px: its left, right and top) */
+const CRUMBLE_AT = { x0: CRUMBLE_X0, x1: CRUMBLE_X1, top: HALL_G };
 
 export type SlidePhase = 'hall' | 'crack' | 'fall' | 'slide' | 'out';
 
@@ -61,13 +59,6 @@ export class SlideRun {
     return this.phase === 'slide';
   }
 
-  /** (ENG-LIGHT) the next of the flume's eight warm drawings, under the title card (stageReady.ts, with a breath between two, so the card never stands still for all of them): they were made in his
-   *  first second on the floor. False: there is none left, or its pictures are not in yet and overlay() makes the rest as ever */
-  settleNext(W: number, H: number, dpr: number): boolean {
-    if (this.warmed >= 8 || !prewarmSlide(this.sim, W, H, dpr, this.warmed)) return false;
-    return ++this.warmed < 8;
-  }
-
   /** a line of his, in the bubble (World 7: his own voice) */
   line(text: string, seconds: number) {
     this.say = { text, t: seconds };
@@ -83,16 +74,13 @@ export class SlideRun {
     this.clock += dt;
     if (this.phase === 'out') return false;
     if (this.phase === 'hall') {
-      const at = this.st.breaks;
-      if (p.x > at.x0 - ALONE && p.x < at.x1 && !this.hallSaid.has('alone')) {
+      if (p.x > 700 && !this.hallSaid.has('alone')) {
         this.hallSaid.add('alone');
         this.line('No Dot. Just me, then.', 3);
       }
-      // (in the hall, that is: a level goes on elsewhere, and its flags and tests set him down there)
-      if (p.x + 40 >= this.st.crumbleX && p.x < at.x1 && Math.abs(p.y - at.y) < 500) {
+      if (p.x + 40 >= this.st.crumbleX) {
         this.phase = 'crack';
         this.t = 0;
-        this.host.floorGoes?.(this.st.crumbleIds);
         this.line('Uh oh. This floor...', 1.6);
         this.host.shake(0.5);
         // the rumble and the crack (SOUNDS in the README: classic effects, for the sound helper to tune)
@@ -166,7 +154,6 @@ export class SlideRun {
         this.phase = 'out';
         this.host.comeOut(this.st.outAt.x, this.st.outAt.y);
         sound.playLevelStart();
-        dropRush();
         this.cameOut();
       }
     }
@@ -178,8 +165,8 @@ export class SlideRun {
   }
 
   /** the slide's picture (css px; the engine has set the scale) */
-  draw(ctx: CanvasRenderingContext2D, W: number, H: number, dpr: number, stands = false) {
-    drawSlide(ctx, this.sim, W, H, dpr, this.say, stands);
+  draw(ctx: CanvasRenderingContext2D, W: number, H: number, dpr: number) {
+    drawSlide(ctx, this.sim, W, H, dpr, this.say);
   }
 
   /**
@@ -188,8 +175,7 @@ export class SlideRun {
    */
   drawHero(ctx: CanvasRenderingContext2D, p: { x: number; y: number; width: number }): boolean {
     if (this.phase === 'crack' || this.phase === 'fall') {
-      const at = this.st.breaks;
-      drawCrumble(ctx, { x0: at.x0, x1: at.x1, top: at.y }, this.phase, this.t, CRACK_S, FALL_S);
+      drawCrumble(ctx, CRUMBLE_AT, this.phase, this.t, CRACK_S, FALL_S);
     }
     if (this.phase !== 'fall') return false;
     drawFall(ctx, p.x + p.width / 2, p.y, this.t);
@@ -207,7 +193,7 @@ export class SlideRun {
       if (prewarmSlide(this.sim, W, H, dpr, this.warmed)) this.warmed++;
     }
     // the temple hall: shafts of gold daylight through the cracked roof (the colour script's first beat)
-    if (this.phase === 'hall' || this.phase === 'crack') drawHallLight(ctx, W, H, at, this.clock, this.st.breaks.x0);
+    if (this.phase === 'hall' || this.phase === 'crack') drawHallLight(ctx, W, H, at, this.clock);
     if (this.phase === 'fall') {
       ctx.fillStyle = `rgba(10, 12, 14, ${Math.min(1, this.t / FALL_S)})`;
       ctx.fillRect(0, 0, W, H);

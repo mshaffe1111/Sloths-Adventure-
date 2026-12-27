@@ -1,4 +1,0 @@
-7-2 easy: 1275 places, 25462 tries, 183 s, every place tried; nothing he does not get out of
-   NOT TRIED, a rock stands there when the pieces are back: 5251, 6632 | 5251, 6632
-   SLIP into the wall 5055-5267 y5822-6672, 1x, first from 5037, 6806: SKIPS, no other way found from 5037, 6806 to 5117, 6632
-rc 0

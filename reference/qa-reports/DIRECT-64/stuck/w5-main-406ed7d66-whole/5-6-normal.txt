@@ -1,3 +1,0 @@
-5-6 normal: 804 places, 15656 tries, 215 s, every place tried; nothing he does not get out of
-   NOT TRIED, a rock stands there when the pieces are back: 23298, 1080 | 23242, 1080 | 23390, 1080 | 23178, 1080 | 23122, 1080 | 22516, 1080 | 22460, 1080 | 22608, 1080 | 22396, 1080 | 22340, 1080 and 14 more
-rc 0

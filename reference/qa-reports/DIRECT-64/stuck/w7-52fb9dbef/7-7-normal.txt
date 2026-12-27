@@ -1,4 +1,0 @@
-7-7 normal: 336 places, 6426 tries, 215 s, every place tried; nothing he does not get out of
-   NOT TRIED, a rock stands there when the pieces are back: 8130, 1000 | 8130, 1000 | 7181, 840 | 7141, 840 | 6400, 760 | 6366, 760 | 6239, 760 | 6200, 760 | 6200, 760 | 6261, 760 and 7 more
-   PIT x 6518 to 6640, y 1000: plain moves off its floor: 2 from the left end, 2 from the right, 16 from between
-rc 0

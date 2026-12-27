@@ -20,7 +20,7 @@ import assert from 'node:assert/strict';
 import './headlessDom.ts';
 import { InputEngine } from './inputEngine.ts';
 import { TouchGestures } from './touchGestures.ts';
-import { PadFingers, PadInput } from './padControl.ts';
+import { PadInput } from './padControl.ts';
 
 /** the recogniser wired to the input as TouchController.tsx wires it (the sink, and the two hooks at lines 109-112) */
 function wireScreen() {
@@ -86,16 +86,4 @@ test('the controllers wire a stage-start clear to restate, as the harnesses abov
   const pad = fs.readFileSync(new URL('../components/PadController.tsx', import.meta.url), 'utf8');
   assert.match(touch, /inputEngine\.onCleared = \(\) => G\.restate\(\);/);
   assert.match(pad, /inputEngine\.onCleared = \(\) => P\.restate\(\);/);
-});
-
-test('both styles: a thumb held quite still through the stage start runs him, though it makes no next move; no jump, no duck and no climb is said again, and one at rest stays at rest', () => {
-  for (const dx of [40, -40, 0, 9]) for (const dy of [0, -60]) {
-    const want = dx > 14 ? 'right' : dx < -14 ? 'left' : null;
-    const { inp, G } = wireScreen(); G.down(1, 200, 300, 1000); for (let i = 1; i <= 4; i++) G.move(1, 200 + (dx * i) / 4, 300 + (dy * i) / 4, 1000 + 60 * i); inp.clearAll();
-    assert.deepEqual([inp.state.left, inp.state.right, inp.state.down, inp.state.jumpPressed], [want === 'left', want === 'right', false, false], `screen ${dx}, ${dy}`);
-    G.up(1, 200 + dx, 300 + dy, 1600); assert.ok(!inp.state.left && !inp.state.right);
-    const pad = new InputEngine(), P = new PadInput(pad), F = new PadFingers(P, { shown: () => {}, place: () => {}, press: () => {}, letGo: () => {} }); pad.onCleared = () => P.restate();
-    F.padDown(1, 200, 300); for (let i = 1; i <= 4; i++) F.padMove(1, 200 + (dx * i) / 4, 300 + (dy * i) / 4); pad.clearAll();
-    assert.deepEqual([pad.state.left, pad.state.right, pad.state.down, pad.state.jumpPressed], [want === 'left', want === 'right', false, false], `pad ${dx}, ${dy}`); F.up(1); assert.ok(!pad.state.left && !pad.state.right);
-  }
 });

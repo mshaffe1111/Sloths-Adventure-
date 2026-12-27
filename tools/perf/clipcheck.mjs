@@ -830,24 +830,6 @@ async function walk(browser, base, save, size, devBase) {
       await page.evaluate(() => document.getElementById('cc-plant-tall')?.remove());
       if (!caught) missed.push('cards: the planted too-tall stage-cleared card was NOT caught: the nothing-scrolled inset rule is broken');
     }
-    // (`dotOff`: on the two lowest phones held sideways Dot sat on the first star, and the praise lay on the medals, on every level's card: the lead, 12-26. The stars, Dot, the medals and the praise lie on nothing
-    //  of each other's, with three medals and the longest praise there is; and Dot put back where she was is caught)
-    if (size.id.startsWith('side')) {
-      const lies = () => page.evaluate(() => {
-        const box = (e) => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; }, over = (a, b) => Math.min(a[2], b[2]) - Math.max(a[0], b[0]) > 1 && Math.min(a[3], b[3]) - Math.max(a[1], b[1]) > 1, all = (q) => [...document.querySelectorAll(`.clr-won ${q}`)].map(box);
-        const word = document.querySelector('.clr-won .clr-praise b'); word.textContent = 'Back on your feet!'; const g = document.createRange(); g.selectNodeContents(word);
-        const stars = all('.clr-stars svg'), medals = all('.clr-medals > *:not(:first-child)'), dot = all('.clr-dot'), o = []; if (stars.length < 3 || !medals.length || !dot.length) o.push(`there are ${stars.length} stars, ${medals.length} medals, ${dot.length} Dot`);
-        if (dot.some((d) => stars.some((q) => over(d, q)))) o.push('Dot lies on a star'); if (medals.some((m) => over(m, box(g)))) o.push('the praise lies on a medal'); return o;
-      });
-      for (const [w, h] of [[740, 360], [640, 320]]) {
-        await page.setViewportSize({ width: w, height: h }); await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 0, bottom: 0, left: 0, right: 0 } }); await settle();
-        for (const o of await lies()) missed.push(`cards: stage cleared at ${w}x${h}: ${o}`);
-        await page.evaluate(() => { const q = document.createElement('style'); q.id = 'cc-plant-dot'; q.textContent = '.clr-scrim > .clr-card.clr-won .clr-dot { left: auto !important; right: -6px !important; } .clr-scrim > .clr-card.clr-won .clr-main > :first-child { align-items: center !important; } .clr-scrim > .clr-card.clr-won .clr-starrow { justify-content: center !important; }'; document.head.appendChild(q); });
-        const caught = (await lies()).includes('Dot lies on a star'); await page.evaluate(() => document.getElementById('cc-plant-dot')?.remove());
-        if (!caught) missed.push(`cards: Dot and the row put back as they were at ${w}x${h} was NOT caught`);
-      }
-      const back = extra ?? size; await page.setViewportSize(back.viewport); await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: back.insets }); await settle();
-    }
     if (extra) {
       extra = null;
       await page.setViewportSize(size.viewport);

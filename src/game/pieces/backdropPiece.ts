@@ -39,7 +39,6 @@ export function woodLight(w: LightRows | undefined, b: Backdrop): WoodLight | nu
 class BackdropPiece implements StagePiece {
   readonly kind = 'backdrop';
   readonly layers: readonly PieceLayer[] = ['under'];
-  readonly paintsOver = 'under' as const;
   /** a great tree and its limbs, all of it still: kept in squares of the screen's own pixels (stillTiles.ts, REL-51) */
   private readonly tiles: StillTiles | null;
   constructor(private readonly rows: readonly Backdrop[], readonly limbs: LimbSet | null) {

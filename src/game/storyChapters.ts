@@ -33,7 +33,7 @@ export const MEMORIES: Record<MemoryId, MemoryDef> = {
   sealed: { id: 'sealed', title: 'The Sealed Note', hint: 'Beat the guardian of World 6.', kind: 'scene', panels: SEALED },
   storm: { id: 'storm', title: 'The Singing Storm', hint: 'Beat the guardian of World 6.', kind: 'memory', panels: STORM },
   tally: { id: 'tally', title: 'The Tally', hint: 'Beat the guardian of World 6.', kind: 'scene', panels: TALLY },
-  photograph: { id: 'photograph', title: 'The Photograph', hint: 'Meet the guardian of World 7.', kind: 'scene', panels: PHOTOGRAPH },
+  photograph: { id: 'photograph', title: 'The Photograph', hint: 'Beat the guardian of World 7.', kind: 'scene', panels: PHOTOGRAPH },
   promise: { id: 'promise', title: 'The Promise', hint: 'Rest a while in World 8.', kind: 'memory', panels: PROMISE_PANELS },
   seam: { id: 'seam', title: 'The Lieutenant', hint: 'Beat the guardian of World 8.', kind: 'scene', panels: SEAM },
   blessing: { id: 'blessing', title: 'The Blessing', hint: 'Beat the guardian of World 9.', kind: 'memory', panels: BLESSING },

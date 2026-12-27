@@ -98,7 +98,7 @@ export const GoalCard: React.FC<Props> = ({ stageId, label, info, target, lane, 
     };
   }, [stageId, quick, reduced, counter]);
 
-  if (phase === 'done' || info.kind === 'none' || (info.kind === 'boss' && !info.line)) return null;
+  if (phase === 'done' || info.kind === 'none' || info.kind === 'boss') return null;
 
   const port = mode === 'port';
   const short = mode === 'short';
@@ -133,7 +133,7 @@ export const GoalCard: React.FC<Props> = ({ stageId, label, info, target, lane, 
       <span className="vh-card-thread r" aria-hidden="true" style={thread} />
       {quick ? (
         <div className="vh-card-row">
-          {info.kind !== 'boss' && <GoalPic icon={info.icon} size={icon - 6} />}
+          <GoalPic icon={info.icon} size={icon - 6} />
           <span className="vh-card-big">{count ? `0/${target}` : words}</span>
         </div>
       ) : (
@@ -142,9 +142,8 @@ export const GoalCard: React.FC<Props> = ({ stageId, label, info, target, lane, 
             {label} <ModeChip />
           </div>
           <div className="vh-card-row">
-            {/* (a guardian's level that asks for something else than a fight shows no clubs: 7-10) */}
-            {info.kind !== 'boss' && <GoalPic icon={info.icon} size={icon} />}
-            <div className="vh-card-text" style={info.kind === 'boss' ? { flex: '0 1 auto' } : undefined}>
+            <GoalPic icon={info.icon} size={icon} />
+            <div className="vh-card-text">
               <span className="vh-card-pre">This stage:</span>
               <span className="vh-card-big">{words}</span>
               {ease ? <span className="vh-card-sub ease">{ease}</span> : info.sub && !short && <span className="vh-card-sub">{info.sub}</span>}

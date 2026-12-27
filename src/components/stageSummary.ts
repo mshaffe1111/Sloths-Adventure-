@@ -26,10 +26,6 @@ export function floraChip(s: StageStats | null | undefined): FloraChip | null {
   return s.floraTotal > 0 ? { label: 'Petals', cur: s.floraCollected, of: s.floraTotal, full: s.floraCollected >= s.floraTotal } : null;
 }
 
-/** A 0 looks like a fault of the card, so it says nothing of a score where there was none (a level with nothing to score in it, 8-6 but for its find; the lead, 12-25), and nothing of a best one beside it.
- *  As the out-of-lives card always did */
-export const showsScore = (score: number): boolean => score > 0;
-
 export interface Praise {
   /** a few words, shown big */
   title: string;
@@ -43,7 +39,6 @@ export interface Praise {
  */
 export function praiseFor(s: StageStats | null | undefined, stars: number): Praise {
   if (!s) return stars >= 3 ? { title: 'Splendid!', sub: 'Three stars. Pokey is very pleased.' } : { title: 'Made it!', sub: 'One stage closer to Meeca.' };
-  if (s.deed) return s.deed;
   const allFlora = s.floraTotal > 0 && s.floraCollected >= s.floraTotal;
   if (s.livesLost === 0 && s.heartsLost === 0 && allFlora) return { title: 'Flawless!', sub: 'Every flower gathered, not a scratch.' };
   if (allFlora) return { title: 'Green thumb!', sub: 'Every last flower, gathered.' };

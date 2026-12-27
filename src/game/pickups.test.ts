@@ -6,13 +6,11 @@ import { generateStage, setLayoutVariant } from './stageGenerator.ts';
 import { PICKUP_APART, SAFE_APPROACH, validateStage } from './levelCheck.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 import { isKitSweeper } from './gen2/stillLay.ts';
-import { dugView } from './dugView.ts';
 
 const levels = generateAllLevels().filter((l) => l.objectiveType !== 'boss_lair');
 
 /** pickups inside a platform, and pairs of pickups that overlap (the same tests the audit uses) */
-function pickupFaults(laid: GeneratedStage) {
-  const s = dugView(laid); // (a hall that falls where he dug, dug as he can: what lay in its rock lies where it comes out; what he cannot dig to stays in it, and is named)
+function pickupFaults(s: GeneratedStage) {
   const inSolid: string[] = [];
   const overlaps: string[] = [];
   const live = s.collectibles.filter((c) => c.type !== 'exit_totem');

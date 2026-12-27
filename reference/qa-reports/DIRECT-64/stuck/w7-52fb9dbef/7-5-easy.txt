@@ -1,3 +1,0 @@
-7-5 easy: 659 places, 13142 tries, 127 s, every place tried; nothing he does not get out of
-   NOT TRIED, a rock stands there when the pieces are back: 4190, 1000 | 4190, 1000
-rc 0

@@ -1,3 +1,0 @@
-6-1 normal: 745 places, 14900 tries, 173 s, every place tried; nothing he does not get out of
-   SLIP into the wall 20292-20432 y1578-1630, 22x, first from 20928, 1578: SKIPS, no other way found from 20928, 1578 to 20409, 1640
-rc 0

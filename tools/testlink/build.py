@@ -2,8 +2,6 @@
 
     python3 tools/testlink/build.py "what this build adds"     build, check the file count, write the map
     python3 tools/testlink/build.py --published                after the publish succeeded: keep this build as what is live
-    python3 tools/testlink/build.py --toy faces                one toy as a page of its own, in tools/testlink/dist-toy-faces (never Matt's link: no map)
-    python3 tools/testlink/build.py --toy dig --first cross    the same, opening on that one of its pictures, in dist-toy-dig-cross
 
 0. REFUSES (exit 1, nothing built) a tree that lacks main's last release, and prints HEAD, main's tip and their merge-base either way
    (D174, CI #121: the World 3 line ran three releases behind main and a preview nearly went over Matt's link without 2-6..2-9).
@@ -27,7 +25,7 @@ and once it is published, run `build.py --published` (it copies dist to dist-pub
 On a fresh machine there is no dist-published, so the map lists every file and removes none; before that publish, list the artifact's
 files (Artifact list, scope "files") and add every published path that is not in tools/testlink/dist to the map as null.
 """
-import hashlib, json, os, shutil, subprocess, sys
+import hashlib, json, shutil, subprocess, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -105,18 +103,6 @@ def pack_audio(dist: Path) -> None:
         (dist / 'index.html').write_text(html.replace('<head>', '<head>\n    ' + shim, 1))
 
 
-def own_files_only(dist: Path) -> int:
-    """the levels' lists (stage-files.json) name only what is a file of its own in this build: a sound now in a pack, a picture inlined, loses
-    its name and is never fetched ahead (the whole 15 MB pack would come for it). How many names are left"""
-    f = dist / 'stage-files.json'
-    if not f.exists():
-        return 0
-    lists = json.loads(f.read_text())
-    lists['files'] = [n if n and (dist / 'assets' / n).is_file() else '' for n in lists['files']]
-    f.write_text(json.dumps(lists, separators=(',', ':')))
-    return sum(bool(n) for n in lists['files'])
-
-
 def room_problems(dist: Path, max_files: int = MAX_FILES, min_room: int = MIN_ROOM, max_file_mb: float = MAX_FILE_MB) -> list:
     """what keeps this build from publishing with room to spare: over the cap, under MIN_ROOM free, or a file over MAX_FILE_MB"""
     out = []
@@ -177,28 +163,6 @@ def vite_build() -> None:
     subprocess.run(['npx', 'vite', 'build', '-c', 'tools/testlink/vite.testlink.config.ts'], cwd=REPO, check=True)
 
 
-def build_toy(toy: str, here: Path = HERE, first: str = '') -> int:
-    """one toy as a page of its own: never the test link, so no map is written and nothing of the link's is touched"""
-    dist = here / f'dist-toy-{toy}{first and "-" + first}'
-    if dist.exists():
-        shutil.rmtree(dist)
-    subprocess.run(['npx', 'vite', 'build', '-c', 'tools/testlink/vite.testlink.config.ts'], cwd=REPO, check=True, env={**os.environ, 'TOY': toy, 'TOY_FIRST': first})
-    pack_audio(dist)
-    bad = room_problems(dist)
-    for b in bad:
-        print(f'toy {toy}: FAIL: {b}')
-    # (the built page itself, opened and walked through both ways up: no picture it asks for may be missing without a word, toyblank.mjs)
-    if subprocess.run(['node', 'tools/testlink/toyblank.mjs', str(dist), toy], cwd=REPO).returncode:
-        bad = [*bad, 'pictures']
-    size = sum(p.stat().st_size for p in dist.rglob('*') if p.is_file()) / 1e6
-    # (a picture the toy draws and the list leaves out is one empty pixel, and nothing says so: 8-6's leaf, 12-24. The page is opened and looked at)
-    if subprocess.run(['node', 'tools/testlink/blanks.mjs', str(dist)], cwd=REPO).returncode:
-        print(f'toy {toy}: FAIL: it draws pictures that are not in it (above)')
-        return 1
-    print(f'toy {toy}: {count_files(dist)} files, {size:.0f} MB, largest {largest_mb(dist):.1f} MB -> {dist}/index.html (built only: not put anywhere)')
-    return 1 if bad else 0
-
-
 def main_guard(repo: Path = REPO, main_ref: str = 'origin/main', head: str = 'HEAD', fetch: bool = True) -> list:
     """D174 (CI #121, R-165.660): a test link is built only from a tree that holds main's last release. main takes nothing but release
     merges, so its tip IS the last release. The World 3 line was cut from release 0.10.2 and ran three releases behind; a 3-1 preview
@@ -230,11 +194,6 @@ def main(argv: list, here: Path = HERE, build=vite_build, guard=main_guard) -> i
     and a git repo of its own)"""
     if '--published' in argv:
         return mark_published(here)
-    if '--toy' in argv:
-        stale = guard()
-        for s in stale:
-            print(f'toy: FAIL: {s}')
-        return 1 if stale else build_toy(argv[argv.index('--toy') + 1], here, argv[argv.index('--first') + 1] if '--first' in argv else '')
     args = [a for a in argv[1:] if not a.startswith('--')]
     note = args[0] if args else 'test build'
     # (no map from an earlier build is left to publish if this one fails)
@@ -251,7 +210,6 @@ def main(argv: list, here: Path = HERE, build=vite_build, guard=main_guard) -> i
         return 1
     build()
     pack_audio(dist)
-    print(f'test link: {own_files_only(dist)} files of the levels can be fetched ahead')
     return finish(here, note)
 
 

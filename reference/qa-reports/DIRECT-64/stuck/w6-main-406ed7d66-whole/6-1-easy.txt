@@ -1,3 +1,0 @@
-6-1 easy: 785 places, 15700 tries, 187 s, every place tried; nothing he does not get out of
-   SLIP into the wall 19474-19614 y1578-1630, 37x, first from 19889, 1578: SKIPS, no other way found from 19889, 1578 to 19595, 1640
-rc 0

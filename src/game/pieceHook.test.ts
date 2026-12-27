@@ -114,16 +114,13 @@ test("piece hook: render() draws every layer once, in the frame's order: 'back' 
   //  transform and every other layer)
   const strips = at('renderScenery(ctx, world.id'), abyss = at('drawAbyss(ctx, '), bg = at("profMark(ctx, 'bg')");
   assert.ok(strips < layer.far && layer.far < abyss && layer.far < bg && layer.far < under && layer.far < layer.under, "'far' is after the scenery strips, before the mist and the world");
-  // ('wall' (ENG-W6LEAF): a building that is the whole view: the first thing in the world, behind the water and the flags; what hides it is nothing)
-  const flags = at('this.drawWaterAndFlags(ctx, world, ');
-  assert.ok(bg < layer.wall && layer.wall < flags && flags < layer.under, "'wall' is the first thing in the world, behind the flags");
   assert.ok(under < layer.back && layer.back < platforms, "'back' is over the water's body, BEHIND the platforms (a wheel turning behind its jetty and street)");
   // ('under' (ENG-27d, the lead's ruling 11-21): over the water's body, BEHIND the ground's earth and every platform, either ground: drawn
   //  once, before the drawn platforms, the water's sheet and the painted ground; pacerBehindBanks.test.ts proves the boat behind the banks)
-  assert.ok(under < layer.under && layer.under < at('if (!paintedGround) drawBack();') && layer.under < body.indexOf('this.drawRivers(ctx, world, true)') && layer.under < body.indexOf('drawProtoScene(ctx, ownFloors ? [] : this.platforms'), "'under' is over the water's body, before 'back' is drawn, the water's sheet and the painted ground");
+  assert.ok(under < layer.under && layer.under < at('if (!paintedGround) drawBack();') && layer.under < body.indexOf('this.drawRivers(ctx, world, true)') && layer.under < body.indexOf('drawProtoScene(ctx, this.platforms'), "'under' is over the water's body, before 'back' is drawn, the water's sheet and the painted ground");
   // (painted ground: the same one 'back' draw goes to protoArt.ts drawProtoScene, which draws it over its soil (a bank above runs its soil
   //  down through a wheel's sweep: ENG-26b's fixture stills) and before its trunks and ledges; drawn ground: before the platforms, once)
-  assert.ok(body.includes("const drawBack = () => { if (this.pieces.length) drawPieces(this.pieces, ctx, 'back', this.pieceHost); if (seenAt === 'back') this.drawFlags(ctx, world); };"), 'the one back draw');
+  assert.ok(body.includes("const drawBack = () => { if (this.pieces.length) drawPieces(this.pieces, ctx, 'back', this.pieceHost); };"), 'the one back draw');
   assert.ok(body.includes('if (!paintedGround) drawBack();') && body.includes('this.protoScene, drawBack)'), 'drawn once: before the drawn platforms, or over the painted soil');
   const proto = readFileSync(new URL('./protoArt.ts', import.meta.url), 'utf8');
   const scene = proto.slice(proto.indexOf('export function drawProtoScene('));

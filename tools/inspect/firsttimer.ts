@@ -33,7 +33,6 @@ import { breathOf, MOON5_STEP, stepThere, type Moon, type MoonStep, type W5Moon 
 import type { W5Rooms } from '../../src/game/w5Rooms.ts'; // ENG-W5H
 // ── /ENG-W5H ──
 import { DT, RealPlay, jumpHold, levelConfig, type Pad } from '../../src/game/realPlay.ts';
-import { PushAgain } from '../../src/game/pushAgain.ts';
 import { phonePointer } from '../../src/game/phonePointer.ts';
 import { glanceView, glancing, hurt, reachBox, sparedPass, tellOf, touches } from '../../src/game/predators/core.ts';
 import type { PredatorDef, PredatorState } from '../../src/game/predators/types.ts';
@@ -86,12 +85,9 @@ import { basketBotStep } from './basketSkill.ts'; // (ENG-W6BASKET)
 import { clawBotStep } from './clawSkill.ts'; // (ENG-W6CLAW)
 import { mudBotStep } from './mudSkill.ts'; // (ENG-W6MUD)
 import { tideBotStep, TIDE_SKILL } from './tideSkill.ts'; // [ENG-W6TIDE]
-import { waysBotStep } from './waysSkill.ts'; // (ENG-BOTS2)
 import { tideDeck, tideStops, tideWay } from './tideWay.ts'; // [ENG-W6TIDE]
 import { firefliesBotStep, notIn } from './firefliesSkill.ts'; // (ENG-W6LIGHTS)
 import { herdBotStep } from './herdSkill.ts'; // (ENG-W6HERD)
-import { pictureBotStep } from './pictureSkill.ts'; // (ENG-W6LIGHTS)
-import { chairBotStep } from './chairSkill.ts'; // (ENG-W6LIGHTS)
 import type { OpenWaterPiece } from '../../src/game/pieces/openWaterPiece.ts'; // (ENG-SWIM)
 import type { FruitTree } from '../../src/game/w4Play.ts';
 import { airStep, ASSIST, blockBeside, canGrabSwing, lipHasRoom, WALL_H, DOUBLE_RISE, FORGIVE, secondJumpV, JUMP_RISE, PHYS, SWING, reachJump, reachJumpHeld, TIMED, pressLaunches, groundStep, takeOffStep, vineAmp, vinePeriod, LAND_HALF } from '../../src/game/physics.ts';
@@ -2828,13 +2824,11 @@ export class FirstTimerRun {
     // (every put-back that costs no life: Easy's soft fall, a priced drop's ledge (engine.ts pricedFall, through softFall) and its 'rest'
     //  (restBack: back at his last rest, ENG-W5T))
     for (const put of ['softFall', 'restBack'] as const) if (typeof proto[put] === 'function') {
-      e[put] = (...as: unknown[]) => {
-        // (a door sets him down the same way, and is no put-back: freshThumb.ts SetDown)
-        if (as[0] === 'way') return proto[put].call(e, ...as);
+      e[put] = () => {
         const p = this.sim.p;
         const at = { t: this.sim.t, x: p.x, y: p.y };
         const best = this.prog.best;
-        if (proto[put].call(e, ...as) === false) return false;
+        if (proto[put].call(e) === false) return false;
         this.softFalls.push(at);
         const j = this.jump;
         if (j) this.tries.push({ x: j.x, y: j.y, dir: j.dir, t0: j.t0, t1: this.t, kind: j.kind, ok: false, hurt: true, running: j.running, hold: j.hold });
@@ -9301,9 +9295,7 @@ export class FirstTimerRun {
     const lunch = basketBotStep(this); if (lunch) { if (lunch.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(lunch.pad); } // two in one basket (basketSkill.ts, ENG-W6BASKET)
     const mud = mudBotStep(this); if (mud) return this.thumbOn(mud); // soft mud (mudSkill.ts, ENG-W6MUD)
     const tide = tideBotStep(this); if (tide) { if (tide.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(tide.pad); } // water that moves, and the wheels that move it (tideSkill.ts, ENG-W6TIDE)
-    const ways = waysBotStep(this); if (ways) { this.rudeUntil = this.t + 1; if (ways.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(ways.pad); } // the tower with two ways up (waysSkill.ts, ENG-BOTS2)
     const herd = herdBotStep(this); if (herd) { if (herd.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(herd.pad); } // the neighbours' backs and the herd (herdSkill.ts, ENG-W6HERD)
-    const pic = pictureBotStep(this) ?? chairBotStep(this); if (pic) { this.rudeUntil = this.t + 1; if (pic.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(pic.pad); } // a carving he goes into, and the chairs that come of it (pictureSkill.ts, chairSkill.ts, ENG-W6LIGHTS)
     const moon = this.moonPad(); // ENG-W5H
     if (moon) return this.thumbOn(moon); // ENG-W5H
     const step = this.roomPad(); // ENG-W5H
@@ -10675,11 +10667,11 @@ export class FirstTimerRun {
     // (three times the stage's own length where it has one (STAGE_SECONDS), as 360 s is for a two-minute stage: World 4's longer stages ran out of time at 360 s while
     // the bot was still making its way up, round 5 2026-10-29)
     const cap = this.opts.cap ?? Math.max(360, 3 * (STAGE_SECONDS[this.id] ?? 0));
-    const e = this.e, again = new PushAgain(this.e, this.who.stopReact);
+    const e = this.e;
     while (this.t < cap) {
       this.pressWant = undefined;
       this.prog.overLine = !!this.lineOverhead();
-      const pad = again.pad(this.pad());
+      const pad = this.pad();
       this.sim.frame(pad);
       this.thumbKept(pad);
       this.watchRims();

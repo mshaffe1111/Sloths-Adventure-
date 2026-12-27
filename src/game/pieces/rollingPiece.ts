@@ -19,7 +19,7 @@ import { sound } from '../audio.ts';
 import { trackAtlas } from '../atlasLoader.ts';
 import { canvasLost } from '../canvasLost.ts';
 import { HUD_BAND } from '../cameraFollow.ts';
-import { phasedPace, rollAhead, rollForgive, rollProblems, rollRadius, rollRow, rollTeaches, rollTell, ROLL, type RollSpec } from '../rolling.ts';
+import { phasedPace, rollAhead, rollProblems, rollRadius, rollRow, rollTeaches, rollTell, ROLL, type RollSpec } from '../rolling.ts';
 import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
 
@@ -258,10 +258,10 @@ export class RollingPiece implements StagePiece {
     return h.x > v.x - 100 && h.x < v.x + v.w / (v.zoom || 1) + 100;
   }
 
-  /** a touch: his box (shrunk by rollForgive) against its round */
+  /** a touch: his box (shrunk by ROLL.forgive) against its round */
   private touching(h: Rolling, p: PieceHost['player']): boolean {
     const r = rollRadius(h.spec.kind) * (h.spec.kind === 'low' ? ROLL.lowHit : 1);
-    const f = rollForgive(h.spec.kind, this.easy);
+    const f = ROLL.forgive;
     // (against the fruit, his DRAWN height (89.1, D41): a fruit through his hair reads as a hit, so it is one, and one that clears it is not)
     const feet = p.y;
     const x0 = p.x - p.width / 2 + f, x1 = p.x + p.width / 2 - f, y0 = feet - (h.spec.kind === 'high' ? ROLL.head : p.height) + f, y1 = feet - f;

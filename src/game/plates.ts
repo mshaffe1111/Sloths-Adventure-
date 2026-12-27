@@ -1,5 +1,4 @@
 /** The plate pictures, loaded as the photographs are: one webp per key in src/assets/story/plates (the list of keys is plateData.ts). */
-import { stopLoad } from './atlasLoader.ts';
 const files = import.meta.glob('../assets/story/plates/*.webp', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
 
 const byKey: Record<string, string> = {};
@@ -39,7 +38,6 @@ export function plateImage(key: string): HTMLImageElement | null {
 
 /** let go of every plate (a story has closed) */
 export function releasePlates() {
-  for (const im of imgs.values()) stopLoad(im);
   imgs.clear();
 }
 

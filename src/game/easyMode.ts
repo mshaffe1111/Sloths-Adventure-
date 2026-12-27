@@ -268,19 +268,6 @@ export function heartBy(stage: Stage, cp: { x: number; y: number }, next: () => 
   }
 }
 
-/**
- * A LEVEL LAID BY HAND, ON EASY: a heart at every flag its file laid none at, where something on it takes a heart on Easy: an animal, deadly water, the slide's stones. Where nothing does (a
- * fall costs Easy nothing, fallPrice.ts; a piece that never costs there says so, StagePiece.neverOnEasy) no heart lies about: Matt, 11-05, "a heart only after real risk"; the lead, 12-24.
- * easyMode.test.ts asks the engine's own pieces, so a level with a new thing that hurts on Easy goes red until it is named here
- */
-export const handTakesHearts = (stage: Pick<Stage, 'enemies' | 'waterY'> & { proto?: { slide?: unknown } }): boolean => stage.enemies.length > 0 || stage.waterY !== undefined || !!stage.proto?.slide;
-export function handFlagHearts(stage: Stage): Stage {
-  if (!handTakesHearts(stage)) return stage;
-  let id = Math.max(0, ...stage.collectibles.map((c) => c.id));
-  for (const cp of stage.checkpoints ?? []) heartBy(stage, cp, () => ++id);
-  return stage;
-}
-
 /** a flag's ledge: a wide still solid ledge he can reach, with no animal close and out of the spore and wind zones (Easy's and LV-9's) */
 function flagLedge(stage: Stage, p: Platform, reach: ReadonlySet<number>, x = p.x + p.width / 2): boolean {
   if (!still(p) || p.type !== 'solid' || p.width < 180 || !reach.has(p.id)) return false;

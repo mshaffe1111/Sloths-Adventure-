@@ -10,10 +10,6 @@
 import { chapter, D, GEN, GM, M, N, P, pan } from './storyDsl.ts';
 import type { StoryPanel } from './story.ts';
 
-/** his soldiers, in two lines behind him (till 12-24 the words said so and nobody stood there): coming, and halted */
-const lines = (clip: string) => [[0.7, 0.44], [0.77, 0.52]].flatMap(([y, k], r) => [0.46, 0.54, 0.62, 0.7, 0.78].map((x, i) => `SO:${clip}_${(i + r) % 2 ? 'a' : 'b'}@${(x + r * 0.03).toFixed(2)}*${k}^${y}<`)).join(' ');
-const COMING = lines('march'), LINES = lines('idle');
-
 /** a wider camera for the pictures with Dot on Pokey's head: the automatic close-up on whoever speaks crops him off the top */
 const WIDE = { zoom: 1.2, focusX: 0.45, focusY: 0.5 };
 
@@ -57,19 +53,19 @@ const MORNING = chapter({ name: 'PROLOGUE · THE SLOWEST MORNING', w: 1, m: 'day
     'PN:hold_branch@.3 M:scared@.62< D:yelp@.46^.3', { m: 'storm', i: 0.5, p: { ...WIDE, particles: 'rain' } }),
   N('The Heartbloom closed up, petal over petal, and its light went out.', 'P:worried@.3 M:scared@.6< H:bud@.5',
     { i: 0.55, p: { particles: 'rain', fx: [{ at: 1.2, kind: 'flash', dur: 0.35 }, { at: 1.2, kind: 'shake', amount: 7, dur: 0.45 }] } }),
-  N('Soldiers came, in two straight lines. The one in front was bigger than the rest.', `${COMING} P:worried@.12 M:scared@.35< G~@.86<`,
+  N('Soldiers came, in two straight lines. The one in front was bigger than the rest.', 'P:worried@.2 M:scared@.44< G~@.86<',
     { cue: 'war', i: 0.5, sting: 'blow', p: { fx: [{ at: 0.2, kind: 'flash', dur: 0.3 }, { at: 0.2, kind: 'shake', amount: 7, dur: 0.4 }] } }),
-  GEN('The General does not knock.', `${LINES} P:worried@.12 M:scared@.35< G~@.86<`),
-  M('It\'s a garden. There\'s no door.', `${LINES} P:worried@.12 M:talk@.35< G~@.86<`),
-  GEN('That one. She\'s the keeper. Bring her to me.', `${LINES} P:worried@.12 M:scared@.35< G~@.86<`),
-  M('Excuse me? You\'re blocking my flower.', `${LINES} P:worried@.12 M:talk@.35< G~@.86<`),
-  GEN('Come, little bloom. You\'re coming with me.', `${LINES} P:worried@.12 M:surprised@.35< G~@.8<`, { i: 0.4 }),
-  M('Who told you that?', `${LINES} P:worried@.12 M:surprised@.35< G~@.8<`, { cue: 'dread', i: 0.4 }),
-  GEN('Grab her. We\'re leaving.', `${LINES} P:worried@.12 M:scared@.35< G!@.8<`, { cue: 'war', i: 0.6, sting: 'blow' }),
-  P('Excuse me, sir? I think there\'s been some kind of misunderstanding here.', `${LINES} P:talk@.13 M:scared@.35< G!@.8<`),
-  P('Are you feeling okay? You seem a little grumpy.', `${LINES} P:talk@.13 M:scared@.35< G!@.8<`),
-  GEN('The General has flattened forts for less.', `${LINES} P:worried@.12 M:scared@.35< G!@.8<`, { i: 0.55 }),
-  GEN('One.', `${LINES} P:worried@.12 M:scared@.35< G!@.8<`, { i: 0.6 }),
+  GEN('The General does not knock.', 'P:worried@.2 M:scared@.44< G~@.86<'),
+  M('It\'s a garden. There\'s no door.', 'P:worried@.2 M:talk@.46< G~@.86<'),
+  GEN('That one. She\'s the keeper. Bring her to me.', 'P:worried@.2 M:scared@.44< G~@.86<'),
+  M('Excuse me? You\'re blocking my flower.', 'P:worried@.2 M:talk@.46< G~@.86<'),
+  GEN('Come, little bloom. You\'re coming with me.', 'P:worried@.2 M:surprised@.46< G~@.8<', { i: 0.4 }),
+  M('Who told you that?', 'P:worried@.2 M:surprised@.46< G~@.8<', { cue: 'dread', i: 0.4 }),
+  GEN('Grab her. We\'re leaving.', 'P:worried@.2 M:scared@.46< G!@.8<', { cue: 'war', i: 0.6, sting: 'blow' }),
+  P('Excuse me, sir? I think there\'s been some kind of misunderstanding here.', 'P:talk@.24 M:scared@.46< G!@.8<'),
+  P('Are you feeling okay? You seem a little grumpy.', 'P:talk@.24 M:scared@.46< G!@.8<'),
+  GEN('The General has flattened forts for less.', 'P:worried@.24 M:scared@.46< G!@.8<', { i: 0.55 }),
+  GEN('One.', 'P:worried@.24 M:scared@.46< G!@.8<', { i: 0.6 }),
   N('Pokey looked over at Meeca, and he moved faster than he had ever moved in his life.', 'P:urgent@.3 M:scared@.5<',
     { cue: 'chase', i: 0.6, sting: 'blow', p: { zoom: 1.3, fx: [{ at: 0.4, kind: 'shake', amount: 8, dur: 0.5 }] } }),
   GEN('Two.', 'P:urgent@.3 G!@.8<'),

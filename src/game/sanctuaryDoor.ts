@@ -90,8 +90,8 @@ export const onDoorFloor = (f: ReturnType<typeof doorFloor>, x: number, y: numbe
  * Draw the gate with its ground-centre BASE_Y below the call's origin. `locked` = shut (the stage's goal is not done yet). `world` picks
  * the world's gate.
  */
-export function drawSanctuaryDoor(ctx: CanvasRenderingContext2D, time: number, locked: boolean, _missing?: number, world = 1, touched = false, here = false, under = Infinity, lit = 1) {
-  if (!drawGateArt(ctx, world, BASE_Y, locked, time, lit)) return;
+export function drawSanctuaryDoor(ctx: CanvasRenderingContext2D, time: number, locked: boolean, _missing?: number, world = 1, touched = false, here = false) {
+  if (!drawGateArt(ctx, world, BASE_Y, locked, time)) return;
   if (!doorCallShown({ isLocked: locked, touched, here })) {
     // (shut: its plate, how many are still missing, is drawn over Pokey with the other words in play: drawDoorPlate, engine.ts drawPopups;
     // touched: he is in the way through, and the call is done)
@@ -102,10 +102,6 @@ export function drawSanctuaryDoor(ctx: CanvasRenderingContext2D, time: number, l
   // (the words come with the door: labelSafe.ts halfOnScreen)
   const half = gateWidth(world) / 2;
   if (!halfOnScreen(ctx, -half, BASE_Y - GATE_H, half, BASE_Y)) return;
-  drawDoorCall(ctx, time, under);
-}
-/** the open door's own words, its origin the exit's (a piece whose picture lies over the door says them itself, over it: exitWaits) */
-export function drawDoorCall(ctx: CanvasRenderingContext2D, time: number, under = Infinity) {
   const bounce = Math.sin(time * 5) * 4;
   ctx.save();
   ctx.font = `bold 15px ${FONT_UI}`;
@@ -117,8 +113,7 @@ export function drawDoorCall(ctx: CanvasRenderingContext2D, time: number, under 
   const text = 'Touch the door!';
   // (inside the way through, a little over his head, not above the gate: on a phone held sideways the top of the gate is up under the
   // HUD when he stands at it, and the prompt was crowded in with it)
-  // (and under the slab with a word on its lintel, which hid it: 7-1's)
-  const y = BASE_Y - Math.min(GATE_H * 0.62, under - 16) + bounce;
+  const y = BASE_Y - GATE_H * 0.62 + bounce;
   // (kept inside the screen near its edge, and clear of the score's plate, the caret still over the door: labelSafe.ts)
   const tx = safeLabelX(ctx, text, 0, y - bounce);
   ctx.strokeText(text, tx, y);

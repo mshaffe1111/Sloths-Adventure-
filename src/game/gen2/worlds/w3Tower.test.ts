@@ -12,14 +12,68 @@
 import '../../headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { layLocal, rngFor } from '../pipeline.ts';
+import { buildGen2Stage, layLocal, rngFor } from '../pipeline.ts';
+import { LISTED } from '../listed.ts';
 import { parseCode } from '../nodeCode.ts';
+import { TYPE_OF_LETTER } from '../nodeAsks.ts';
 import { FLOWN_ARCS } from '../reach.ts';
-import type { SectionTemplate } from '../types.ts';
-import { W3_DOWN_TOWER, W3_TOWER_WIDEST, w3CapDown, w3CapSteps, w3StillDark } from './w3.ts';
+import { generateAllLevels } from '../../worldsData.ts';
+import type { ContentType, GraphBrief, NodeJob, SectionTemplate, StageBudget, WorldKit } from '../types.ts';
+import { W3_DOWN_TOWER, W3_LESSON, W3_TOWER_WIDEST, w3CapDown, w3CapSteps, w3Drops, w3Ledge, w3StillDark, w3Walk } from './w3.ts';
 import { TOWER } from '../tower.ts';
 import { EASY_LANDING } from '../types.ts';
-import { CODE, SEEDS, BOTH, pool, rolls, roll, nodesAsking, counts } from './w3TowerHarness.ts';
+
+const DRAFT = '3-1';
+/** 3-1's trimmed code (AUDIT-W3 codes-trim-rolled.txt): its c and b beats are the tower's climb and bounce */
+const CODE = 'A Tg1 D_ Pf1< Xg1> R Dc1_ Wf1> R Pb1< Cg1> R Sf1_< E';
+const SEEDS = [1, 2, 3, 4];
+const BOTH = ['normal', 'easy'] as const;
+const CAP = 20;
+const ALL_JOBS: NodeJob[] = ['teach', 'practise', 'test', 'combine', 'twist', 'signature', 'descent', 'climb', 'flow'];
+
+/** the way down's bricks, typed as the audit types them, then the tower's (as w3.ts holds them, or a planted pool) */
+function pool(tower: readonly SectionTemplate[]): SectionTemplate[] {
+  return [
+    { ...w3Ledge, id: 'w3t-arrive', jobs: ['arrive'], content: 'structural', phases: ['start'] },
+    { ...w3Ledge, id: 'w3t-rest', jobs: ['rest'], content: 'structural', phases: ['rest'], maxPerStage: CAP },
+    { ...w3Ledge, id: 'w3t-exit', jobs: ['exit'], content: 'structural', phases: ['goal'] },
+    { ...w3Drops, id: 'w3t-drops', jobs: ALL_JOBS, content: 'ground', maxPerStage: CAP },
+    { ...w3Walk, id: 'w3t-walk', jobs: ALL_JOBS, content: 'floating', maxPerStage: CAP },
+    ...tower,
+  ];
+}
+
+/** the readied draft's kit with 3-1's trimmed code as its one graph (the brief dealt exactly from the code's content letters) */
+function kitWith(tower: readonly SectionTemplate[], teaches: string[] = []): WorldKit {
+  const k = LISTED[DRAFT].kit();
+  const deal: Partial<Record<ContentType, number>> = {};
+  for (const t of parseCode(CODE)) {
+    const ty = t.content ? TYPE_OF_LETTER[t.content] : undefined;
+    if (ty) deal[ty] = (deal[ty] ?? 0) + 1;
+  }
+  const brief = { ends: 'quiet', trend: 'level', branching: 'none', teaches, deal, dealExact: true } as GraphBrief;
+  const archetype = ((config() as unknown as { objective?: { type?: string } }).objective?.type ?? 'sprint') as never;
+  return { ...k, manifest: { ...k.manifest, sections: pool(tower), required: {}, graphs: { list: [{ id: `w3t-${DRAFT}`, archetype, code: CODE }], briefs: { [DRAFT]: brief }, maxPerStage: CAP } } } as WorldKit;
+}
+const config = () => generateAllLevels().find((c) => c.id === DRAFT && !c.secret)!;
+
+type Built = { gen2: { sections: Array<{ template: string; node: string }>; budget: StageBudget; codeString?: string } };
+const rolls = new Map<string, Built>();
+function roll(seed: number, d: (typeof BOTH)[number], tower: readonly SectionTemplate[] = W3_DOWN_TOWER, tag = 'kit', teaches: string[] = []): Built {
+  const k = `${tag}:${teaches.join('+')}:${seed}:${d}`;
+  if (!rolls.has(k)) rolls.set(k, buildGen2Stage({ config: config(), kit: kitWith(tower, teaches), seed, difficulty: d }) as unknown as Built);
+  return rolls.get(k)!;
+}
+
+/** the code's node ids by content letter (a token per node, n1 first) */
+const nodesAsking = (letter: string) => parseCode(CODE).flatMap((t, i) => (t.content === letter ? [`n${i + 1}`] : []));
+/** each tower brick's count over the rolls */
+function counts(tower: readonly SectionTemplate[], tag: string, seeds = SEEDS): Map<string, number> {
+  const ids = new Set(W3_DOWN_TOWER.map((t) => t.id));
+  const n = new Map<string, number>([...ids].map((id) => [id, 0]));
+  for (const d of BOTH) for (const seed of seeds) for (const s of roll(seed, d, tower, tag).gen2.sections) if (ids.has(s.template)) n.set(s.template, n.get(s.template)! + 1);
+  return n;
+}
 
 test("3-1's trimmed code asks one climb and one bounce beat, and the tower holds two shapes of each (more pieces, never fewer), and one floating", () => {
   assert.deepEqual(nodesAsking('c'), ['n7']);
@@ -144,4 +198,47 @@ test('PLANTED: w3-cap-steps back at its box-4 widths (960 px of widths, 1152 dec
   const back: Record<string, [number, number]> = { a: [140, 160], s: [140, 160], b: [220, 240], w: [140, 160], c: [220, 240] };
   const planted: SectionTemplate = { ...w3CapSteps, pieces: w3CapSteps.pieces.map((p) => (back[p.key] ? { ...p, w: back[p.key] } : p)) };
   assert.deepEqual(overBar([...W3_DOWN_TOWER.filter((t) => t.id !== planted.id), planted]), ['w3-cap-steps declares 1152 px']);
+});
+
+// ───────────────────────────── w3-still-dark: 3-1's n1 teaches the glowworms' stillness ─────────────────────────────
+
+/** the code's first teach token (`Tg1`, after the arrival: node n2; the REPORT's "n1" is the first beat), as LAID (the realised code,
+ *  gen2.codeString: what was built, level.md rule 27), and the brick that laid it, or the throw */
+const TEACH_AT = parseCode(CODE).findIndex((t, i) => i > 0 && /^T/.test(CODE.split(/\s+/)[i]));
+function n1Of(seed: number, d: (typeof BOTH)[number], tower: readonly SectionTemplate[], tag: string, teaches: string[]): string {
+  try {
+    const b = roll(seed, d, tower, tag, teaches);
+    return `${(b.gen2.codeString ?? '').split(/\s+/)[TEACH_AT] ?? '?'} ${b.gen2.sections.find((s) => s.node === `n${TEACH_AT + 1}`)?.template ?? 'none'}`;
+  } catch (e) { return `throw ${(e as Error).message.slice(0, 120)}`; }
+}
+/** the check: n1 is laid a TEACH (its token T) by the stillness brick, on every seed x both; else each miss is named */
+const stillTeachMisses = (tower: readonly SectionTemplate[], tag: string, teaches: string[]) =>
+  SEEDS.flatMap((s) => BOTH.map((d) => `${d} ${s}: ${n1Of(s, d, tower, tag, teaches)}`)).filter((l) => !/: T\S* w3-still-dark$/.test(l));
+
+test('w3-still-dark: with the brief teaching the stillness, n1 is laid a teach by it on every seed x both', () => {
+  assert.equal(w3StillDark.teaches, W3_LESSON.still);
+  assert.deepEqual(stillTeachMisses(W3_DOWN_TOWER, 'still', [W3_LESSON.still]), []);
+});
+
+test('w3-still-dark: a short safe dark, one sleeping glowworm, a walk-off drop 8-20 px across, every shelf at least 120 px', () => {
+  const [a, b] = w3StillDark.pieces;
+  assert.equal(w3StillDark.pieces.length, 2);
+  for (const p of w3StillDark.pieces) assert.ok((typeof p.w === 'number' ? p.w : p.w[0]) >= 120, `${p.key} at least 120 px`);
+  const pl = b.place as { kind: string; dy: [number, number]; gapPx: [number, number] };
+  assert.equal(pl.kind, 'jump');
+  assert.ok(pl.gapPx[1] <= 20 && pl.dy[1] <= 110, 'a step off the rim lands on the next shelf, a short drop: nothing under it to fall into');
+  const lights = w3StillDark.sockets.filter((k) => k.role === 'prop').flatMap((k) => k.allow ?? []);
+  assert.deepEqual(lights, ['darkFrom', 'darkToGlow'], 'the glowworms\' dark, from the first shelf to the landing');
+  assert.equal(a.key, w3StillDark.entry.piece);
+});
+
+test('PLANTED: the stillness key out of the brief -> n1 is laid back as a practise (the check goes red)', () => {
+  const misses = stillTeachMisses(W3_DOWN_TOWER, 'nokey', []);
+  assert.ok(misses.length === SEEDS.length * BOTH.length && misses.every((l) => /: P\S* /.test(l)), `n1 laid as practise on every roll: ${misses.join('; ')}`);
+});
+
+test("PLANTED: w3-still-dark's teaches removed -> no section teaches the stillness, n1 is no teach of it (the check goes red)", () => {
+  const planted = W3_DOWN_TOWER.map((t) => (t === w3StillDark ? { ...t, teaches: undefined } : t));
+  const misses = stillTeachMisses(planted, 'noteach', [W3_LESSON.still]);
+  assert.equal(misses.length, SEEDS.length * BOTH.length, `every roll misses: ${misses.join('; ')}`);
 });

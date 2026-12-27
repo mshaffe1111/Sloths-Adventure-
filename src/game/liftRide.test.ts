@@ -93,24 +93,3 @@ test('pickFloor: in the basket when it sits flush on the path, on the path or th
   assert.equal(pickFloor([ledge, basket], 450), ledge);
   assert.equal(pickFloor([], 0), undefined);
 });
-
-test('a thin floor he fell on is never fallen through to the wall right under it, whichever comes first in the stage (ENG-W5D, 9-8)', () => {
-  const floor = { x: 0, y: 100, width: 400, type: 'solid' }, wall = { x: 190, y: 124, width: 12, type: 'solid' };
-  assert.equal(pickFloor([wall, floor], 196, 94), floor);
-  assert.equal(pickFloor([floor, wall], 196, 94), floor);
-  // (from under the floor's top, a step's height: as it was, the stage's order)
-  assert.equal(pickFloor([wall, floor], 196, 110), wall);
-});
-
-test('...and in the game: from any height he lands on the floor and never sinks into it, not for one frame', async () => {
-  const { RealPlay } = await import('./realPlay.ts');
-  for (let up = 120; up < 420; up += 7) {
-    const r = new RealPlay('1-1', 1);
-    r.bare([{ id: 1, x: 490, y: 824, width: 12, height: 200, type: 'solid' } as Platform, { id: 2, x: 0, y: 800, width: 900, height: 24, type: 'solid' } as Platform]);
-    r.stand(496, 800 - up);
-    r.p.grounded = false;
-    let low = 0;
-    for (let k = 0; k < 40; k++) { r.frame({}); if (r.p.grounded) low = Math.max(low, r.p.y); }
-    assert.equal(low, 800, `from ${up} px up`);
-  }
-});

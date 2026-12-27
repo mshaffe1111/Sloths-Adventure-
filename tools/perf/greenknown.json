@@ -1,7 +1,7 @@
 {
  "note": "greencheck.mjs: pictures whose flat bright green is real paint (each looked at by eye, ART-W5C 2026-12-22), with the most 4x4 blocks allowed; `owed`: a leftover known and not cleared, with why",
  "pictures": {
-  "src/assets/backdrops/w6roof-far.webp": {"blocks": 5303, "paint": "the light through the leaves; counted again after its crowns were repainted (79a4602a66): 331 blocks came and 298 went, singly, all over the painted light. Looked at by the lead and ENG-W6A 2026-12-23"},
+  "src/assets/backdrops/w6roof-far.webp": {"blocks": 5270, "paint": "the light through the leaves (looked at by eye, ENG-W6A 2026-12-23)"},
   "src/assets/backdrops/w6noon-mid.webp": {"blocks": 1641, "paint": "crowns in the sun and green water (ENG-W6A 2026-12-23)"},
   "src/assets/backdrops/w6noon-far.webp": {"blocks": 1412, "paint": "the far bushes in the sun (ENG-W6A 2026-12-23)"},
   "src/assets/backdrops/w6roof-sky.webp": {"blocks": 26, "paint": "the light through the leaves (ENG-W6A 2026-12-23)"},
@@ -46,8 +46,6 @@
   "src/assets/w3-36/hollow-small.webp": {"blocks": 3, "paint": "the hollow's grass"},
   "src/assets/props/dress.webp": {"blocks": 3, "paint": "moss on the stump"},
   "src/assets/enemies/spider-anim.webp": {"blocks": 3, "paint": "the teal spider"},
-  "src/assets/w8/canopy.webp": {"blocks": 204, "paint": "the great leaf he flies by in 8-6, all its shapes: the light along its folds and its rim (looked at by ENG-SWIM 2026-12-25)"},
-  "src/assets/w8/flight-sleepers.webp": {"blocks": 27, "paint": "the one bright leaf that lies over the smallest sleeper at the end of 8-6 (looked at by ENG-SWIM 2026-12-25)"},
   "src/assets/backdrops/w5-near.webp": {"blocks": 0, "owed": "small green slivers between the fern's leaflets (about 230-390, 780-960): too small for the count, they read as leaf in shade; not cleared"},
   "src/assets/backdrops/w5twi2-near.webp": {"blocks": 0, "owed": "a dark green gap between a white flower and its stem (about 3419-3452, 1258-1306): tinted too dark for the count, it reads as a leaf; not cleared"}
  }

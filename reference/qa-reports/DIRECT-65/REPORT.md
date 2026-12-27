@@ -93,11 +93,6 @@ STILL OPEN: the picture that holds them both when she stays (ENG-W6STROKE, waits
 - **DIRECT-57, fresh eyes on 86d0e9ec4:** leaned forward at the first basket and the end, bored at the first line of rafts (changed since).
 - **A recorded play runs out of step upright at the crux's look along** (DIRECT-57); the page itself is right.
 
-## Two gaps a light tap could not clear (12-23, evening)
-Both were found only when the bots ran on short taps; by touch nobody ever fell there.
-- Beat 4's first gap: 0 of 16 plays home on Normal. 84 px now; 160 of 160 home (three inputs, both bots).
-- The lid's first gap on Easy, 96 px: 20 of 20 fell there eight times and were lifted over. 61 px now; 60 of 60 home, 20 on each input, nobody lifted. On short taps every one of the 20 still runs off the lid's second lip once and is set back, free: the bot does not hop there.
-
 ## Not mine, told
 - `hand.ts` starts its run-up inside a watched stretch: he is caught, put back with a basket on, and then "gets nowhere". Its readings at x 9480 are that, not the level.
 - Headless crash on World 6's hours: cured by ENG-W6A. The broken lid that came back: cured by ENG-W6BASKET.

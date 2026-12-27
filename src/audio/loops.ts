@@ -15,7 +15,6 @@
  * Each file holds one period of its stem with a short guard either side (the end of the loop before it, its start after it), so wherever a
  * decoder puts the first sample, the stretch the player loops is exactly one period: no seam.
  */
-import { dropWhenHeld } from './line.ts';
 import { CALM, layerMix, toneCutoff, type MusicState, type Role } from './adaptive.ts';
 
 export type StemName = 'mix' | 'bed' | 'beat' | 'top' | 'drive' | 'shine' | 'dark' | 'boss';
@@ -37,8 +36,6 @@ const WEIGHT: Partial<Record<Role, number>> = { lead: 3, bed: 3, perc: 3, low: 2
 
 /** how loud (0..1) a stem plays in a state: its roles' own levels (adaptive.ts layerMix), weighted by how much of the stem each is */
 export function stemLevel(stem: StemName, s: MusicState): number {
-  // (a piece recorded in one mix can't be made thinner, only softer: it stays whole. So the lullaby a stage thins out to is heard as it is)
-  if (stem === 'mix' && typeof s.full === 'number') s = { ...s, full: null };
   let sum = 0;
   let w = 0;
   for (const r of STEM_ROLES[stem]) {
@@ -148,8 +145,6 @@ export class LoopPlayer {
   /** decoded pieces: the one playing and at most one ahead (the phones' memory) */
   private readonly decoded = new Map<string, Promise<Loaded | null>>();
   private ahead: string | null = null;
-  /** the pictures of a level that opens go first: no stem is fetched before this lets it (conductor.ts; line.ts) */
-  line: (() => Promise<void>) | null = null;
   private readonly decoders = new Map<number, BaseAudioContext | null>();
   /** the piece asked for last (a slow load must not start a piece that was asked away in the meantime) */
   private want: string | null = null;
@@ -206,32 +201,24 @@ export class LoopPlayer {
     if (job) return job;
     const piece = this.manifest.pieces[id];
     if (!piece) return Promise.resolve(null);
-    const stop = new AbortController();
-    this.coming.set(id, stop);
     job = (async () => {
       const bufs: Loaded['bufs'] = {};
-      await this.line?.();
-      // (he has left the screen it was for while it waited its turn: the title's 1.3 MB came down in the level's first seconds, DIRECT-63)
-      if (stop.signal.aborted) throw new Error('left');
-      // (a level opens while it is still coming: its pictures take the line, and this piece is asked for again when it is wanted)
-      const isIn = this.line ? dropWhenHeld(() => stop.abort()) : null;
       await Promise.all(
         (Object.entries(piece.stems) as Array<[StemName, string]>).map(async ([stem, file]) => {
           const url = this.source(file);
           if (!url) throw new Error('missing stem ' + file);
-          const res = await fetch(url, { signal: stop.signal });
+          const res = await fetch(url);
           if (!res.ok) throw new Error(`${file}: ${res.status}`);
           const buf = await this.decode(await res.arrayBuffer(), DECODE_RATE[stem]);
           for (let c = 0; c < buf.numberOfChannels; c++) smoothSeam(buf.getChannelData(c), buf.sampleRate, piece.guard, piece.length);
           bufs[stem] = buf;
         }),
-      ).finally(() => isIn?.());
+      );
       return { id, piece, bufs };
     })().catch(() => {
-      if (this.decoded.get(id) === mine) this.decoded.delete(id);
+      this.decoded.delete(id);
       return null;
-    }).finally(() => { if (this.coming.get(id) === stop) this.coming.delete(id); });
-    const mine = job;
+    });
     this.decoded.set(id, job);
     return job;
   }
@@ -243,15 +230,9 @@ export class LoopPlayer {
     if (this.ahead) void this.load(this.ahead);
   }
 
-  /** what is still on its way, or waits for the line, and how to stop it */
-  private coming = new Map<string, AbortController>();
-  /** let go of every decoded piece but the one playing (or wanted) and the one ahead; one still on its way that nobody waits for any more stops */
+  /** let go of every decoded piece but the one playing (or wanted) and the one ahead */
   private release() {
-    for (const id of [...this.decoded.keys()]) if (id !== this.want && id !== this.voice?.id && id !== this.ahead) {
-      this.decoded.delete(id);
-      this.coming.get(id)?.abort();
-      this.coming.delete(id);
-    }
+    for (const id of [...this.decoded.keys()]) if (id !== this.want && id !== this.voice?.id && id !== this.ahead) this.decoded.delete(id);
   }
 
   /** play a piece (crossfading from the one playing over `fade` seconds); null fades to silence */
@@ -263,11 +244,10 @@ export class LoopPlayer {
       this.release();
       return;
     }
-    this.release();
-    const from = this.ctx.currentTime, loaded = await this.load(id);
+    const loaded = await this.load(id);
     if (this.want !== id || !loaded) return;
     if (this.voice?.id === id && !restart) return;
-    const had = !!this.voice || this.ctx.currentTime - from > 1.5; // (a piece that comes late, on a slow line, fades in: he has stood there in silence)
+    const had = !!this.voice;
     this.stopVoice(fade);
     this.voice = this.startVoice(loaded, this.ctx.currentTime + 0.05, had);
     if (this.ahead === id) this.ahead = null;
@@ -363,7 +343,7 @@ export class LoopPlayer {
     // (the live state moved 70% of the way each bar when it rose and 40% when it fell (adaptive.ts stepState): time constants of 0.83
     // and 1.96 bars. A stem follows the slower whenever any of the state it answers is falling: the tune coming back after a puzzle room
     // is the puzzle fading, and it came back slowly)
-    const falls = (['danger', 'dark', 'exit', 'puzzle'] as const).some((k) => this.state[k] < before[k]) || this.state.boss < before.boss || (this.state.full ?? 1) < (before.full ?? 1);
+    const falls = (['danger', 'dark', 'exit', 'puzzle'] as const).some((k) => this.state[k] < before[k]) || this.state.boss < before.boss;
     const v = this.voice;
     if (!v) return;
     const t = this.ctx.currentTime;
