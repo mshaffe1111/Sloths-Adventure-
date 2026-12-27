@@ -137,6 +137,9 @@ test('THE FIRST PLACE WHERE THEY DO WHAT HE DID: his first hop or duck is answer
     n = 0; o.r.safe = true; while (!own.lit.some((a) => a >= 0) && n++ < 200) answers(o); assert.ok(own.lit.some((a) => a >= 0)); assert.ok(!alone(s, own)); assert.ok(!o.R.heard.includes('told'), 'who has it needs no word');
   }
 });
+test('the first fire he orders himself only bumps him; once a lamp burns there, one costs a heart, as everywhere on Normal', () => {
+  for (const burns of [false, true]) { const o = road('normal'), own = o.R.runs[SAYS]; at(o, SAYS); if (burns) own.lit[0] = 0; for (let i = 0; i < 4; i++) o.r.frame({}); const hp = o.r.p.hp; does(o, 'low'); let n = 0; while (!o.R.fires.log.some((q) => q.what === 'touch') && n++ < 300) o.r.frame({}); for (let i = 0; i < 3; i++) o.r.frame({}); assert.ok(o.R.fires.log.some((q) => q.what === 'touch')); assert.equal(hp - o.r.p.hp, burns ? 1 : 0); }
+});
 test('DOT SAYS IT ONCE, if he stands there, or two came to nothing; and never at a place that does not ask for it', () => {
   for (const set of SETS) {
     const o = road(set), said = dotSays(o); at(o, SAYS); let n = 0; while (!said.length && n++ < 200) o.r.frame({}); assert.deepEqual(said, [WORDS_94.copies]); assert.ok(n / 30 > 2.5 && n / 30 < 4.6, `${set}: after ${(n / 30).toFixed(1)} s`); for (let i = 0; i < 300; i++) o.r.frame({}); assert.equal(said.length, 1);
