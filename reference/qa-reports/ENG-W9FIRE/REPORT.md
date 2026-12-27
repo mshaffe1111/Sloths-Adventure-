@@ -232,3 +232,42 @@ Set back, he keeps every step he has had with it: it takes them again by itself,
 
 ## Learned
 Helping only after a fail does not shorten a level for who fails half the time by luck: count misses, not failed steps. And a creature that follows him has to be followed by the picture upright: 120 px behind him it was simply not there.
+
+# 9-4, second pass and READ-2's finds (Sun 12-27, 5:50 PM ET): 718291048, `--toy w94p`
+Main's last release (World 8, e99c7d561) is merged in. Newer than Matt's page (959360f3a). The beats: `reference/design/v2/w9-4-beats.md`. Pictures 94-16 to 94-20.
+
+| Asked | What a player meets |
+|---|---|
+| Harder than World 8, by what it teaches (the lead) | the dark comes up behind him and they come from both sides (the turn); a longer run; the stair under fire; his own five from both sides |
+| The copying lamps are seen to answer him (the lead, READ-2) | his first hop or duck is answered alone, big and at once; that light hangs there, grows, and is what flies. If he stands, or two came to nothing, Dot: "It does what you do! Hop. Now duck." |
+| The turn never plays itself (READ-2; the lead's strict rule) | one leaps over him for two hits, then they count anew. On Normal its bowl flares and goes out, and he is asked again; on Easy it counts, never two in a row. More than three hearts lost there: each glows half a second longer |
+| Nothing flies through him (READ-2) | help goes up early, over his highest hop, and stays over his head wherever he is, at every lamp |
+| The coal says what it wants | the first lies down at his foot, he bends and looks at it; five seconds without a tap, and Dot: "Tap to hit it back!" (a tap is the punch, a flick the kick) |
+| The last arena is quicker | 3 to 4 s from lamp to lamp |
+
+Built page, by touch, once, on this hash; 12 of 12 through the door:
+| Thumb | Normal, upright / sideways | Easy, upright / sideways |
+|---|---|---|
+| child | 138.2 / 140.5 s, 0 / 1 heart | 142.5 / 142.4 s, none |
+| late | 150.6 / 154.8 s, 0 / 1 heart | 151.6 / 151.9 s, none |
+| never stops | 174.0 / 174.5 s, none | 191.3 / 190.9 s, none |
+
+Still thumb over 4 s: 4.4 s at the door (doors wait for a touch since World 8's release), and the never-stopping one, 9.9 to 11.0 s, holding right against the dark at x 4408.
+
+**A slow hand that tries, in the turn** (acts at the earliest 0.5 s after the fire is out of the dark, one in three wrong; 60 tries each, headless): Normal 1.9 hearts sideways, 1.1 upright; more than three in 7 and 4 of 60, at most 10 and 6; Easy none. Always through, in about 30 s. Half a second late alone costs nothing. This hand cannot show whether the longer glow helps: it guesses wrong as often with more time.
+
+| Also | Result |
+|---|---|
+| Bots, all five, both settings, two seeds | 18 of 18, 146 to 229 s |
+| fireLine, tapCoal, fireDraw, lampRoadReach, stickInsect, emberBranch, clawRoot, pieceSounds, ciTests | 92 pass |
+| drawcheck at 11 places, both ways up (`lampsboot.ts`) | PASS: 6.66 screens (7.5), 241 pictures (400) |
+| tsc; generalitycheck; artcheck; smoke | 0; PASS; PASS; OK |
+| Planted faults: help lights everything as before; help flies as low as before | both caught |
+
+**Looked at:** stills of the child's thumb, Normal, the whole level both ways up; by script the help over his hop (on 4822d0fbf, same rule), his look at the coal, Dot's two lines.
+**Not checked:** a person's hand; a real phone; sounds by ear; Easy and the late thumb by eye; clipcheck, chunkcheck; not in `direct/world9.ts`.
+**Still wants paint (ART-W6):** the Drake's eyes and claw, the lanterns by the way, the black claws in the sky at the start, the cut smoke.
+**What a child may not see:** that a fire flying high over him is help.
+
+## Learned
+Help that is never counted back to none is an autoplay: every "nobody is held for ever" rule wants a test with a thumb that does nothing. And help that leaps over him has to know where he is, not where he stood.
