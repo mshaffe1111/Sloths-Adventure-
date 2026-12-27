@@ -4,7 +4,7 @@ Rules: `reference/RULES.md`. CHECKED = the lead saw it; REPORTED = a helper said
 The lead's branch: `claude/practical-hopper-ddpvwh` (the only one this session may push). Helpers read RULES.md, cards and methods from `ccr-30301e37-pzupmq`.
 Everything before, with every hash and ruling: `reference/archive/status/2026-12-26-0422pm.md`, and the pages it names.
 
-## NOW (Sun 12-27, 1:26 AM). CLOSED FOR THE NIGHT on Matt's word (7:14 PM: "Lets start packing it up 2nite")
+## NOW (Sun 12-27, 3:20 PM). RUNNING AGAIN on Matt's word (3:18 PM: "let's go ahead and start for today"). 0.10.29: steps 1 to 3 ordered 3:19 PM.
 **TWO RELEASES TODAY.** 0.10.27: out whole (PR 104, APK, website 6:17 PM). 0.10.28 "Up past bedtime": PR 105 merged 7:13 PM, main e99c7d5618a473f6ce145f4c31ded30f8db1e089; APK v0.10.28-73 checked and in the chat; the test link renewed 7:22 PM (0.10.28); website served 10:43 PM (run 52029964590, second attempt on Matt's yes; the first hung in GitHub's own checkout). For 0.10.29: a limit and one retry on the checkout step (REL-52).
 **FIRST THING NEXT TIME: 0.10.29 "Almost morning" finishes World 8 (8-5, 8-9, 8-10, 8-1's trees).** In this order:
 1. ENG-W6MUD (session_01FhBbYNLw7U2rn873QKHNw8): takes ENG-LIGHT's speed cure 92d928d021c2a356c532b9a62f698b18c6b5635f (8-10's lids, dream circle, book; 8-5's first seconds) onto its final tree 3c2865141c (World 8 whole, medals after a guardian's ending, no clock for the Monarch); draw, paint, clip check, lock. Its note: reference/qa-reports/ENG-W6MUD/w8-join/TURNOVER.md.
