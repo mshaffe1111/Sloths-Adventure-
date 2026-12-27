@@ -1,0 +1,78 @@
+diff --git a/src/game/dotTips.test.ts b/src/game/dotTips.test.ts
+index cce0ff53ae..906bf5fd04 100644
+--- a/src/game/dotTips.test.ts
++++ b/src/game/dotTips.test.ts
+@@ -291,7 +291,7 @@ test("World 8 does not share darkStill: no World 8 dark zone has a sleeping ligh
+   const ids = generateAllLevels().filter((c) => c.id.startsWith('8-') && !c.secret).map((c) => c.id);
+   assert.ok(ids.length >= 8, `World 8's stages: ${ids.join(', ')}`);
+   let darks = 0;
+-  for (const id of ids) for (const seed of [1, 2]) for (const d of ['normal', 'easy'] as const) {
++  const ask = (id: string) => { for (const seed of [1, 2]) for (const d of ['normal', 'easy'] as const) {
+     setLayoutVariant(seed);
+     let st;
+     try { st = generateStage({ ...generateAllLevels().find((c) => c.id === id && !c.secret)!, unlocked: true }, d); } finally { setLayoutVariant(null); }
+@@ -300,8 +300,12 @@ test("World 8 does not share darkStill: no World 8 dark zone has a sleeping ligh
+       assert.ok(!z.lights?.some((l) => l.sleep), `${id} seed ${seed} ${d}: a dark zone with a sleeping light`);
+       assert.equal(zoneLine(z, [], () => false)?.text, ZONE_LINE.dark, `${id} seed ${seed} ${d}`);
+     }
+-  }
+-  assert.ok(darks > 0, 'World 8 lays dark zones');
++  } };
++  for (const id of ids) ask(id);
++  // (laid by hand to the last one since 0.10.29, and no hand laid a dark zone in World 8: the levels are asked as they are, and then the generator's old 8-1, which lays them, for as long as there is a generator, or
++  //  this would go through nothing and be green: rolledSample.ts. Last, for from there on 8-1 is the old one in this file)
++  const { rolledSample } = await import('./rolledSample.ts'); darks = 0; ask(rolledSample('8-1'));
++  assert.ok(darks > 0, "World 8's old roll lays dark zones");
+ });
+ 
+ // ENG-W3LOOK-a item 1 (3-1's first look, TAIL-31-a teachcard-01-start): the zone-line proximity read x only, so a spore zone ~3,000 px
+diff --git a/src/game/fallsCount.test.ts b/src/game/fallsCount.test.ts
+index e18d6dbf51..02d5553d50 100644
+--- a/src/game/fallsCount.test.ts
++++ b/src/game/fallsCount.test.ts
+@@ -90,7 +90,7 @@ test('one run is counted once through a Game Over and a Continue, and a run held
+ });
+ 
+ const RUN: StageStats = { win: true, stars: 3, livesLost: 0, heartsLost: 0, floraTotal: 10, floraCollected: 10, timeSec: 90, timeLimit: 0, maxStompChain: 2, maxCombo: 4, stomps: 3, kills: { snake: 2 }, seen: ['snake'], id: '6-3', difficulty: 'normal', quiet: true, punches: 4 };
+-test('NOTHING ELSE MOVES: put back sixty times, every other number, every medal, the stage\'s record and its praise are what they were', () => {
++test('NOTHING ELSE MOVES: put back sixty times, every other number, every medal, the stage\'s record but for its own line of them, and its praise are what they were', () => {
+   for (const base of [RUN, { ...RUN, livesLost: 2, heartsLost: 5 }, { ...RUN, win: false }, { ...RUN, id: '10-10' }]) {
+     const low = { ...base, falls: base.livesLost + base.heartsLost }, high = { ...base, falls: 60 + base.livesLost + base.heartsLost };
+     const a = recordStage(emptyStore(), low), b = recordStage(emptyStore(), high);
+@@ -100,7 +100,9 @@ test('NOTHING ELSE MOVES: put back sixty times, every other number, every medal,
+     assert.deepEqual(evaluate({ ...ctx, store: b, stage: high }), evaluate({ ...ctx, store: a, stage: low }));
+     assert.deepEqual(award(b, { ...ctx, stage: high }, 1).fresh.map((q) => q.id), award(a, { ...ctx, stage: low }, 1).fresh.map((q) => q.id));
+     const kept = { finds: [], medals: [], now: 0 };
+-    assert.deepEqual(withRun(null, high, kept), withRun(null, low, kept)); assert.deepEqual(praiseFor(high, 3), praiseFor(low, 3));
++    // (but for one line of the record, since 0.10.29: the falls that cost neither a heart nor a life, `ff`, for "Not one fall" in the journal; a run without one has no such line, whatever its other falls cost)
++    const h = withRun(null, high, kept), l = withRun(null, low, kept); assert.equal(l.first?.ff, undefined, 'every fall cost something: no line'); assert.equal(h.first?.ff, l.first ? 60 : undefined, 'the sixty, and only they');
++    if (h.first) delete h.first.ff; assert.deepEqual(h, l); assert.deepEqual(praiseFor(high, 3), praiseFor(low, 3));
+   }
+ });
+ 
+diff --git a/src/game/labelSafe.test.ts b/src/game/labelSafe.test.ts
+index 4b143d4de9..a0dfa05216 100644
+--- a/src/game/labelSafe.test.ts
++++ b/src/game/labelSafe.test.ts
+@@ -69,6 +69,8 @@ test('the open door calls only while he is on its own floor, in every stage of e
+   for (const l of generateAllLevels()) {
+     const st = generateStage({ ...l, unlocked: true }, 'normal'), c = st.collectibles.find((q) => q.type === 'exit_totem');
+     if (!c) continue;
++    // (a level of rounds, 8-10: the last round ends it, and its shrine hangs unseen behind the last wood's far trunk, where nobody can stand to read anything: that is what is asked of it)
++    if (st.monarch) { assert.ok(c.x > Math.max(...st.monarch.map((r) => r.x1)), `${l.id}: its shrine is past the last wood`); continue; }
+     doors++;
+     const own = doorFloor(st.platforms, c.x, c.y);
+     assert.ok(own && Math.max(c.x - own.x0, own.x1 - c.x) >= 90, `${l.id}: the door's floor is found, with a walk on it to read the words by`);
+diff --git a/src/game/playRecords.ts b/src/game/playRecords.ts
+index 56b81fbcdb..84deb20fdd 100644
+--- a/src/game/playRecords.ts
++++ b/src/game/playRecords.ts
+@@ -105,7 +105,7 @@ export function withRun(prev: PlayRecord | null, s: StageStats, extra: { finds:
+     };
+     if (kt) r.first.kt = kt;
+     if (s.difficulty === 'easy') r.first.e = 1;
+-    const free = num((s.falls ?? 0) - s.heartsLost, 999); if (free) r.first.ff = free;
++    const free = num((s.falls ?? 0) - s.heartsLost - s.livesLost, 999); if (free) r.first.ff = free;
+   }
+   return r;
+ }
