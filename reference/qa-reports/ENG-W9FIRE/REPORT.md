@@ -299,5 +299,25 @@ The pattern is World 8's (c8b2223fa, 8-3 in its place). The words are proposals;
 
 # 9-3, measured before anything is built (Sun 12-27)
 Headless, on da4b355d7 (9-3 is as at fa474f8d0). Bots on Normal, one run each: kid 121 s and expert 130 s, no hit; middle 138 s, one hit.
-Tapping blindly, whatever comes, on Normal: over the first insect in 14 to 18 s (a child's thumb that reads: 11 s), over the one with the leaf in 32 to 37 s (22 s), never a heart. A thumb that does nothing is bumped back to the rock and is not carried.
+Tapping blindly, whatever comes, on Normal: over the first insect in 14 to 18 s (a child's thumb that reads: 11 s), over the one with the leaf in 32 to 37 s (22 s), never a heart. A thumb that does nothing: near its tail it is bumped back to the rock; further up its back it WAS carried across for nothing (this line first said it never was; stickInsect.test.ts had known better).
 The embers of beats 5 and 8 come 220 to 280 px apart from first to last: about one a second, never two close together. `level93Layout` does not read its setting: Normal is laid as Easy is.
+
+# 9-3 on Normal: the lead's 5, 1 and 2, in gray (Sun 12-27, 6:25 PM ET): 6b8067ff1, `--toy w93`
+| | Normal | Easy |
+|---|---|---|
+| The stick insects | the first miss at a step only bumps him; the second in a row costs a heart, and it takes that ONE step, eyes shut, not laughing; the next step asks him again | as before: nothing costs a heart, who misses often is helped sooner |
+| A tap that does him no good (into the way of the next one, or with nothing coming) | answered at once: it pulls itself up, squints, a low note | the same |
+| Embers in twos (beats 5 and 8) | one of each side alone first, then over and at once under, the other way round, and in beat 8 last of all three | one at a time, laid as before |
+
+Pictures 93-13, 93-14. Each has its test; planted (help costs nothing; no tap is ever wrong): both caught.
+
+Built page, by touch, Normal: child 123.1 s upright, 120.8 sideways; late 120.9 and 121.0; no heart lost. Easy: child 128.4 and 129.2 s; never-stopping, sideways, 177.5 s; no heart lost. Longest still thumb 3.7 s.
+**Blind tapping no longer crosses Normal:** upright it lost a life on the first insect and was put back to the flag; there my test thumb stood till the end, for it never lifts, and after a fall the engine waits for a new touch.
+**The slow, careless hand** (turns at the earliest a quarter of a second after a sure one would, one in three wrong; 14 tries, headless, hearts given back each time): Normal 10.0 hearts over the whole level: 2.5 in beats 1 to 4, 1.5 in beat 5, 0.7 on the first insect, 1.6 on the one with the leaf, 2.2 where he goes first, 1.4 on its second ride. Easy none. 14 of 14 to the door on both.
+**The search player** had never got to the door on Easy (nobody had asked it): where an insect went across, or dared, while it was still trying its ways, it did not know he could get off there. Mended in realReach.ts; both settings are tested now, no trap.
+
+**Not reached yet:** the level is 2:01 for a sure hand, the lead wants 2:10 to 2:40: points 3, 4 or 6 have to bring it. The mercy on the branches (with two hearts left no ember comes) is as it was, on Normal too.
+**Not checked:** a cold reader; a real phone; sounds by ear; drawcheck (it is gray); the whole test list on this hash.
+
+## Learned
+A number I give must say where it was measured from: "is not carried" was true 90 px up its back and false at 150.
