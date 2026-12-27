@@ -1,17 +1,11 @@
-# ENG-W6A's turnover, Sat 12-26, 7:15 PM ET
-**0.10.27** (PR #104) and **0.10.28** (PR #105) are merged. Main is `e99c7d5618a473f6ce145f4c31ded30f8db1e089`, tree 9115956041cfadd4f9fe31158ce462164322e886: the very tree that ran (run 52021024355, 37 of 37 green). When this was written its website run was queued and its APK run was going: look that both ended well.
+# ENG-W6A's turnover, Sun 12-27, 4:55 PM ET
+**0.10.27** (PR #104) and **0.10.28** (PR #105) are merged. Main is `e99c7d5618a473f6ce145f4c31ded30f8db1e089`, tree 9115956041cfadd4f9fe31158ce462164322e886: the very tree that ran (run 52021024355, 37 of 37 green). Its website and APK runs both ended well.
 
-**0.10.29: not begun, on the lead's word (no run, no join tonight).** The order, when the lead says go:
-1. ENG-W6MUD gives the final hash. The newest seen is `3c2865141ca28e278b9f5bd8dfcf5e7d738b7d30`; it already has 0.10.28's tested commit `7f130bdda` under it. Take the hash they give, never the branch's tip.
-2. Main `e99c7d561` goes under it. Tried here on 3c2865141: it merges with no conflict and changes no file.
-3. REL-52 reads it; their clip check line and version patch go on top.
-4. The checks on that very tree, BEFORE any push (`reference/methods/join.md`): types; build; chunkcheck; `node tools/perf/filelist.mjs <dist> --walk`; the list tests (anyLayout, nextFiles, fxLoad, dressLoad, dressUse); generality; What's New looked at both ways.
-   - `src/game/engine.ts` moved (39 lines in, 11 out), so tierBots too, about 9 minutes; lift.ts, physics.ts and dotGuide.ts did not.
-   - 8-5, 8-9 and 8-10 get hand-made files here. Find the tests that name them and check each still means what it says: `git grep -lE "'8-(5|9|10)'" -- '*.test.ts'` (42 files on 3c2865141).
-5. Push the tree to `t-eng-w6a` with [skip ci]; REL-52 runs the quick gates in their full clone (timecheck and roadmapcheck cannot run in a shallow one).
-6. On their word, the one push that starts the full run. The head is then frozen; the lead opens the PR.
-
-Done so far on 3c2865141 with main under it: types pass. The build, the walk and the tests were stopped before they answered, so nothing else is known about that tree.
+**0.10.29 "Almost morning" (World 8 whole): on `t-eng-w6a`, frozen at the commit that carries this line.** Its full run is the one GitHub started on that commit; nothing is pushed there until it is merged. The lead opens the PR.
+- In it: ENG-W6MUD's `2ac39e2134c6891248b57eeebc954b9f0122fe2b` on main `e99c7d561`; REL-52's two patches (version, clip check of every end card and every guardian's ending, a limit and one more try for each download; the waiting skies of World 8); mine: `filelist.nolevel.json` has a "going" part, and What's New keeps a level's name on one line.
+- Checked before the push: types, the shipping build and its sizes, the lists of all 102 levels on the running game, tierBots (all 320 runs), 80 test files the release touches and 23 round scenery.ts, What's New both ways up.
+- The gate found seven old World 8 pictures, 427 KB, that no level draws since 8-5 and 8-9 are hand-made. They stand in "going" and go out in the release after 0.10.29, with World 8's old generator.
+- Also for the release after: 8-2, 8-3 and 8-5 fetch `props/puzzle-kit.webp` (547 KB) for nothing (`stageSheets.ts`, GEN2_ROOMS; ENG-W6MUD's note).
 
 ---
 # Older: Fri 12-25, 5:22 PM ET
