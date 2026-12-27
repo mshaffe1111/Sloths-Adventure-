@@ -76,7 +76,7 @@
 ## Not checked, and known
 - **No phone:** all of it in a browser of a phone's size.
 - The download's second try has run once on GitHub, after a slow download, not after a hung one.
-- 8-10, round three: ___ (the music; next release, with the unseen shrine and its floor).
+- In 8-10's third round the tune lifts as it does near an open exit whenever Pokey comes within 900 px of a leftover door high above the room (nobody can see or reach it, REPORTED by ENG-W6MUD over two whole plays); it goes with the door in the next release.
 - 10-10's medals after its ending by taps: only by Skip (ENG-W6MUD).
 - Speed (ENG-LIGHT's numbers, REPORTED): the Monarch's book draws at about 1.4 of the bar's measure for 5 s, the closing lids and 8-5's first seconds at 1.22 to 1.24; he stands still in all three.
 - `candidate.yml` and `build-apk.yml` still download without a limit.
