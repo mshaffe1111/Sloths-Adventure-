@@ -34,12 +34,14 @@ export interface LampStand {
   rounds?: Array<Array<{ kind: FireKind; after?: number }>>;
   /** under fire: one every so often (s), whatever he does and wherever the last one is */
   stream?: number;
+  /** `copies`: his tune comes back quicker: after a high one the next is never nearer than this (s), instead of ROAD.apart; after a low one he has to land first */
+  apart?: number;
   /** no lamp of its own: the light goes on once this moment has come (PieceHost.moment) */
   on?: string;
 }
 /** ON THE RUN: a coal that comes to meet him where nothing holds him. It sets off as he is at `at`; let by, it lights the lantern there, and the petal in its bowl flies after him */
 export interface Meet { at: number; kind: FireKind; floor: number; lamp: Lamp }
-export interface LampRoadRow { stands: LampStand[]; meets?: Meet[]; /** the light goes on to here at last */ end: number; /** past here, all of them lit, he looks back once */ back?: number; /** the doormat */ mat?: { x: number; floor: number } }
+export interface LampRoadRow { stands: LampStand[]; meets?: Meet[]; /** the light goes on to here at last */ end: number; /** past here, all of them lit, he looks back once */ back?: number; /** small lanterns by the way: they burn as soon as the light has come to them, and go out one by one as the dark comes up behind him */ wayside?: Array<{ x: number; floor: number }>; /** the doormat */ mat?: { x: number; floor: number } }
 
 export const ROAD = {
   /** a coal's pace (px/s), and how far past the light's end it comes out (px) */
@@ -63,7 +65,7 @@ export const ROAD = {
   /** rounds: the next begins so long after the last thing is gone (s) */
   rounds: 0.15,
   /** the dark comes up behind him this fast, and is gone again so fast (px/s) */
-  dusk: 900, dawn: 1700,
+  dusk: 560, dawn: 1700,
   /** where they do what he did: so many in a row that lit nothing, and what comes is what a cold lamp there still needs */
   helps: 2,
   /** one that meets him on the run: out of the dark so far ahead (px), so fast (px/s) */
@@ -107,9 +109,9 @@ export const standNow = (runs: readonly StandRun[]): number => runs.findIndex((r
 export const lightEnd = (row: LampRoadRow, runs: readonly StandRun[]): number => { const i = standNow(runs); if (i < 0) return row.end; const s = row.stands[i], r = runs[i], e = s.edges; return e ? e[Math.min(e.length - 1, r.lit.filter((a) => a >= 0).length + (r.under ? 1 : 0))] : s.edge; };
 
 /** WHAT COMES WHERE THEY DO WHAT HE DID: the last `n` of his things here, in his order, as far apart as he did them. `t`: the first comes now */
-export function copyOf(acts: readonly Did[], n: number, t: number): Did[] {
+export function copyOf(acts: readonly Did[], n: number, t: number, apart: number = ROAD.apart): Did[] {
   const own = acts.slice(-n), out: Did[] = [];
-  own.forEach((q, i) => out.push({ kind: q.kind, t: i ? out[i - 1].t + Math.max(ROAD.apart, Math.min(ROAD.most, q.t - own[i - 1].t)) : t }));
+  own.forEach((q, i) => out.push({ kind: q.kind, t: i ? out[i - 1].t + Math.max(own[i - 1].kind === 'low' ? ROAD.apart : apart, Math.min(ROAD.most, (q.t - own[i - 1].t) * Math.min(1, apart / ROAD.apart))) : t }));
   return out;
 }
 
@@ -140,7 +142,7 @@ export function stepStand(s: LampStand, r: StandRun, t: number, flying: number, 
     if (!n) { if (t - Math.max(r.since, r.next, r.askedAt) >= ROAD.asks) { r.askedAt = t; r.asked++; } return null; }
     if (t - r.acts[n - 1].t < (n >= left.length ? ROAD.sets : ROAD.stops)) return null;
     // (where the lamps are choosy, and he does the same thing over and over: what the first cold one needs)
-    const own: Did[] = need && r.wasted >= ROAD.helps ? [{ kind: need, t }] : copyOf(r.acts, left.length, t);
+    const own: Did[] = need && r.wasted >= ROAD.helps ? [{ kind: need, t }] : copyOf(r.acts, left.length, t, s.apart);
     r.queue = own.map((q, i) => ({ ...q, ...(s.lamps.some((l) => l.by) ? { k: left[i] } : {}) })); r.acts.length = 0;
     return null;
   }
@@ -207,9 +209,11 @@ export function roadFaults(w: LampRoadRow, floors: ReadonlyArray<{ x0: number; x
     if (s.lamps.length && s.lamps.every((l) => l.petal)) say('one of its lamps opens the way');
     if (s.shows && (s.shows.length !== s.lamps.length || s.shows.some((q) => !q.length || q.length > 3) || s.copies || s.throws.length)) say('where the light goes first: a round for each lamp, one to three things in it, and nothing else thrown');
     if (s.rounds && (s.rounds.flat().length !== s.lamps.length || s.copies || s.shows || s.throws.length || s.rounds.some((q) => !q.length || q.length > 2))) say('in rounds: one thing for each lamp, one or two in a round, and nothing else thrown');
-    if (s.rounds?.some((q) => q.length > 1 && q.some((a) => a.kind !== q[0].kind) && Math.abs((q[1].after ?? 0) - (q[0].after ?? 0)) < ROAD.apart)) say('a low one and a high one are never at him together');
+    if (s.rounds?.some((q) => q.length > 1 && q.some((a) => a.kind !== q[0].kind) && Math.abs((q[1].after ?? 0) - (q[0].after ?? 0)) < 0.9)) say('a low one and a high one are never at him together: 0.9 s, or he is still in the air');
     if (s.lamps.some((l) => l.by) && s.behind === undefined) say('one from behind him comes out of the dark there: `behind`');
+    if (s.behind !== undefined && s.behind + ROAD.hold < s.x0) say('held at the dark behind him he is out of the stand, and nothing comes: `behind` nearer to where it begins');
     if (s.behind !== undefined && (s.behind > s.x0 || s.edge - s.behind < 260 || s.edge - s.behind > 320 || s.lamps.some((l) => (l.by ? l.x < s.edge + 20 : l.x > s.behind! - 20)))) say('with the dark on both sides he has 260 to 320 px of light, and its lamps stand outside of it');
+    if (s.apart !== undefined && (s.apart < 0.5 || !s.copies)) say('his own tune, never quicker than 0.5 s from one to the next');
     if (s.stream !== undefined && (s.stream < 1.1 || s.copies || !s.throws.length)) say('under fire: one every 1.1 s at the most');
     if (!s.on && !s.copies && !s.shows && !s.rounds && !s.throws.length) say('nothing is thrown there');
     // (every wick can be caught by something thrown there: from the floor, or from something that stands on it)
@@ -227,6 +231,7 @@ export function roadFaults(w: LampRoadRow, floors: ReadonlyArray<{ x0: number; x
     if (w.stands.some((s) => m.at + ROAD.ahead / 2 > s.x0 - 60 && m.at < s.edge)) say('it meets him where a stand holds him');
     if (w.meets![i + 1] && w.meets![i + 1].at - m.at < 220) say('the next one is 220 px or more after it');
   }
+  for (const q of w.wayside ?? []) if (!floors.some((f) => f.y === q.floor && f.x0 <= q.x - 20 && f.x1 >= q.x + 20)) out.push(`the lamp road: a lantern by the way at x ${Math.round(q.x)}: no floor under it`);
   if (w.stands.length && w.end < w.stands[w.stands.length - 1].edge) out.push('the lamp road: its light ends before its last stand');
   return out;
 }

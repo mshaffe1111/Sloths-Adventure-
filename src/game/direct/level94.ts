@@ -30,11 +30,11 @@ export const stands94 = (s: Setting): LampStand[] => { const easy = s === 'easy'
   stand(2600, F, { throws: ['high'], lamps: [{ x: 2566, up: 262, wick: S94.wick }, { x: 2506, up: 196, wick: 0, petal: true }] }, 2890),
   stand(3480, D, { throws: [], copies: true, lamps: [{ x: 3442, up: 46, wick: 0 }, { x: 3402, up: 236, wick: 78 }, { x: 3362, up: 46, wick: 0 }] }),
   // (low from behind; high from before; low from both; and at last a low one and, as he comes down, a high one from the other side)
-  stand(4180, D, { throws: [], behind: 4150, lamps: ring(4150, 4430, easy ? 4 : 6, 0), rounds: [[{ kind: 'low' }], [{ kind: 'high' }], [{ kind: 'low' }, { kind: 'low' }], ...(easy ? [] : [[{ kind: 'low' as const }, { kind: 'high' as const, after: 0.75 }]])] }, 4430),
-  stand(7420, D, { throws: easy ? ['high'] : ['high', 'high', 'low'], ...(easy ? {} : { stream: 1.3 }), lamps: [{ x: 7394, up: 108, wick: 0 }, { x: 7366, up: 180, wick: 130 }, { x: 7336, up: 262, wick: 192 }] }, 7730),
+  stand(4180, D, { throws: [], behind: 4160, lamps: ring(4160, 4430, easy ? 4 : 6, 0), rounds: [[{ kind: 'low' }], [{ kind: 'high' }], [{ kind: 'low' }, { kind: 'low' }], ...(easy ? [] : [[{ kind: 'low' as const }, { kind: 'high' as const, after: 0.95 }]])] }, 4430),
+  stand(7420, D, { throws: easy ? ['high'] : ['high', 'high', 'low'], ...(easy ? {} : { stream: 1.2 }), lamps: [{ x: 7394, up: 108, wick: 0 }, { x: 7366, up: 180, wick: 130 }, { x: 7336, up: 262, wick: 192 }] }, 7730),
   stand(8060, F, { throws: [], shows: easy ? [['low'], ['high', 'low'], ['low', 'high']] : [['low', 'high'], ['high', 'low', 'low'], ['low', 'high', 'high']], lamps: [0, 1, 2].map((k) => ({ x: 8026 - k * 26, up: 170 + k * 25, wick: 0 })) }),
   easy ? stand(8780, U, { throws: [], copies: true, edges: [0, 1, 2, 3, 4].map((k) => 9030 + 16 * k), lamps: [0, 1, 2, 3, 4].map((k) => ({ x: 8750 - k * 24, up: 150 + k * 25, wick: 0 })) }, 9094)
-    : stand(8780, U, { throws: [], copies: true, behind: 8750, lamps: ring(8750, 9040, 5, 1) }, 9040),
+    : stand(8780, U, { throws: [], copies: true, behind: 8760, apart: 0.54, lamps: ring(8760, 9040, 5, 1) }, 9040),
   { x0: 9420, edge: 9800, floor: F, lamps: [], throws: [], every: 1, on: TAP_MOMENTS.lit },
 ]; };
 export const STANDS_94: LampStand[] = stands94('normal');
@@ -42,6 +42,8 @@ export const STANDS_94: LampStand[] = stands94('normal');
 export const RUN_94 = { x0: 5360, x1: 6480, up: 60 } as const;
 /** ... where he is as each sets off, low or high, on the road or on the step, and where its lantern stands: a little before the place where they meet. Two of them have the next one close behind */
 export const MEETS_94: Meet[] = ([[4600, 'low', 0, 4870], [5160, 'high', RUN_94.up, 5435], [5580, 'low', RUN_94.up, 5850], [5810, 'high', RUN_94.up, 6080], [6225, 'low', 0, 6560], [6680, 'high', 0, 6950], [6910, 'low', 0, 7180]] as const).map(([at, kind, up, x]) => ({ at, kind, floor: D - up, lamp: { x, up: kind === 'low' ? 46 : 108, wick: 0 } }));
+/** small lanterns by the way, where the dark is to come up behind him */
+const WAYSIDE_94 = [[3780, D], [3890, D], [4000, D], [8380, F], [8490, F], [8614, U]].map(([x, floor]) => ({ x, floor }));
 export function level94Layout(s: Setting): DirectLayout {
   const rock = (x0: number, x1: number, y: number, thin?: number): Floor => ({ x0, x1, y, style: 'moss_stone', ...(thin ? { thin } : {}) });
   const beat = (name: string, x0: number, x1: number, b: Omit<Beat, 'name' | 'x0' | 'x1'>): Beat => ({ name, x0, x1, ...b }) as Beat;
@@ -50,7 +52,7 @@ export function level94Layout(s: Setting): DirectLayout {
     width: S94.width, height: F + 400, spawn: { x: S94.spawn, floor: F }, exit: { x: S94.door, floor: F }, gray: 'night', fall: 'heart',
     beats: [
       beat('1 low', 0, 920, {
-        floors: [rock(0, 960, F)], lampRoad: { stands: stands94(s), meets: MEETS_94, end: S94.width, back: 10262, mat: { x: 10200, floor: F } }, petals: [{ x: 1015, floor: F - 60, n: 1 }],
+        floors: [rock(0, 960, F)], lampRoad: { stands: stands94(s), meets: MEETS_94, wayside: WAYSIDE_94, end: S94.width, back: 10262, mat: { x: 10200, floor: F } }, petals: [{ x: 1015, floor: F - 60, n: 1 }],
       }),
       beat('2 high', 920, 1660, { floors: [rock(1070, 1660, F)], flags: [flag(1130, F)] }),
       beat('3 where I stand', 1660, 2320, { floors: [rock(1660, 2320, U), rock(2000, 2110, U - S94.stone, S94.stone)] }),

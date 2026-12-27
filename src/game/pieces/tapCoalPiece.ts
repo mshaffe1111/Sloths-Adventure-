@@ -143,7 +143,7 @@ export class TapCoalPiece implements StagePiece {
       if (soon > 0) drawGlow(ctx, Math.min(r.from.x, v.x + w - 26), r.floor - r.from.up, 84, soon);
       if (c.phase === 'wait' || c.phase === 'lit') { this.sparks.draw(ctx); return; }
       // (where it would go by the lamp if he hit it now: a small light at the pole, up and down with the coal; over the bowl it is big and the bowl shines: that one falls in)
-      if (r.lamp && this.aimed > 0.05) { const ay = r.floor - Math.max(24, Math.min(r.lamp.up + 90, this.aimUp)), sure = this.aimIn; drawGlow(ctx, r.lamp.x, ay, sure ? 46 : 20, this.aimed * (sure ? 1 : 0.7)); if (sure) drawEmber(ctx, r.lamp.x, ay, 6, 0, 0, host.t, 1); }
+      if (r.lamp && this.aimed > 0.05) { const ay = r.floor - Math.max(24, Math.min(r.lamp.up + 90, this.aimUp)), sure = this.aimIn; drawGlow(ctx, r.lamp.x, ay, sure ? 50 : 26, this.aimed * (sure ? 1 : 0.85)); drawEmber(ctx, r.lamp.x, ay, sure ? 7 : 4.5, 0, 0, host.t, sure ? 1 : 0.7); }
       // (it never leaves the picture: far off in the dark it is small, and waits there)
       drawEmber(ctx, c.x, c.y, TAP.r * (1 - 0.6 * c.far), this.was.vx, this.was.vy, host.t, Math.min(1, 0.45 + 0.12 * c.run + (c.phase === 'lamp' ? 0.4 : 0)), this.squash);
       this.sparks.draw(ctx);

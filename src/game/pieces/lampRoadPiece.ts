@@ -204,7 +204,7 @@ export class LampRoadPiece implements StagePiece {
   private steered = false;
   /** THE DARK COMES UP BEHIND HIM where a stand says so: the lamps he has lit go out as it comes by them; and it is gone again when all of its own burn. Is it there, or is none wanted: then the stand may begin */
   private darkBehind(dt: number, n: { s: LampStand; r: StandRun; i: number } | null, host: PieceHost): boolean {
-    const v = host.view, b = n?.s.behind, wants = b !== undefined && host.player.x > Math.max(n!.s.x0 + 30, b + ROAD.hold + 20) && litAt(n!.s, n!.r) < 0, left = Math.max(host.player.x - 760, Math.min(v.x, host.player.x - 420)) - 40;
+    const v = host.view, b = n?.s.behind, wants = b !== undefined && (this.dusk !== null || host.player.x > Math.max(n!.s.x0 + 30, b + ROAD.hold + 20)) && litAt(n!.s, n!.r) < 0, left = Math.max(host.player.x - 560, Math.min(v.x, host.player.x - 300)) - 40;
     this.over.t += dt; this.duskT += dt;
     if (wants && this.dusk === null) { this.dusk = left; this.duskT = 0; this.over = { back: true, t: 0 }; this.say('dusk', () => sound.playWhoosh()); this.log.push({ t: host.t, what: 'dusk', stand: n!.i }); }
     if (this.dusk === null) return b === undefined;
@@ -218,10 +218,10 @@ export class LampRoadPiece implements StagePiece {
   /** the dark is where it belongs: the stand he is at has begun */
   ready = true;
   private puffs = 0;
-  private lampsLit(each: (l: Lamp, floor: number) => void) { this.row.stands.forEach((s, i) => s.lamps.forEach((l, k) => { if (this.runs[i].lit[k] >= 0) each(l, s.floor); })); this.row.meets?.forEach((m, i) => { if (this.meetLit[i] >= 0) each(m.lamp, m.floor); }); }
+  private lampsLit(each: (l: Lamp, floor: number) => void) { this.row.stands.forEach((s, i) => s.lamps.forEach((l, k) => { if (this.runs[i].lit[k] >= 0) each(l, s.floor); })); this.row.meets?.forEach((m, i) => { if (this.meetLit[i] >= 0) each(m.lamp, m.floor); }); this.row.wayside?.forEach((q) => { if (q.x < this.shownEnd - 30) each({ x: q.x, up: 58, wick: 0 }, q.floor); }); }
   /** THE LIGHT GOES FIRST, and he does it after it (stepPlay). He has it: it is glad, and throws him one, over his head, straight into the lamp */
   private together(n: { s: LampStand; r: StandRun; i: number }, act: 'low' | 'high' | null, host: PieceHost) {
-    const q = n.r.play, seq = n.s.shows![Math.min(q.round, n.s.shows!.length - 1)], ev = stepPlay(n.s, q, this.t, act, n.r.lit.filter((a) => a >= 0 && this.t - a > ROAD.burns).length > q.round), note = (kind: 'low' | 'high') => sound.playRoadStep(kind === 'low' ? 12 : 3);
+    const q = n.r.play, seq = n.s.shows![Math.min(q.round, n.s.shows!.length - 1)], ev = stepPlay(n.s, q, this.t, act, n.r.lit.filter((a) => a >= 0 && this.t - a > 0.1).length > q.round), note = (kind: 'low' | 'high') => sound.playRoadStep(kind === 'low' ? 12 : 3);
     if (ev === 'shows') { const k = showing(q, seq, this.t)?.k ?? 0; this.say('shows', () => note(seq[k])); }
     else if (ev === 'right') this.say('right', () => note(act!));
     else if (ev === 'glad') { this.say('glad', () => sound.playRoadStep(19)); this.fires.sparks.burst(this.end + this.out, n.s.floor - 60, 14, 190); this.log.push({ t: host.t, what: 'glad', stand: n.i }); }
@@ -265,6 +265,8 @@ export class LampRoadPiece implements StagePiece {
   private readonly edge = { t: -1, pushed: 0, seen: false, done: false };
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
     const u = this.edge.t, p = host.player;
+    // (it leaps over him, and he looks after it)
+    if (this.over.t < 1 && this.over.back && this.dusk !== null && !host.steer && p.grounded && !p.ducking && !p.punching && !p.kicking) return drawHeroSprite(ctx, { ...p, vx: 0, facing: -1 }, host.t);
     if (u < 0) return false;
     if (u >= EDGE.out + EDGE.shudders) return drawHeroSprite(ctx, { ...p, facing: -1 }, host.t);
     if (u >= EDGE.out) return drawHeroSprite(ctx, { ...p, vx: 0, facing: 1, x: p.x - 4 + 2.4 * Math.sin(u * 85) * (1 - (u - EDGE.out) / EDGE.shudders) }, host.t);
@@ -294,6 +296,7 @@ export class LampRoadPiece implements StagePiece {
         s.lamps.forEach((l, k) => { if (l.x > this.shownEnd + (l.by ? 130 : 70)) return; this.lamp(ctx, l, s, i, k, host.t); if (l.petal && this.burn(i, k) < 1) drawLoosePetal(ctx, l.x, s.floor - l.up - 9, host.t); });
       });
       this.row.meets?.forEach((m, i) => { if (m.lamp.x < v.x - 160 || m.lamp.x > Math.min(x1 + 60, this.shownEnd + 70)) return; const a = this.meetLit[i], u = a < 0 ? 0 : Math.min(1, (this.t - a) / ROAD.burns); this.lampAt(ctx, m.lamp, m.floor, u, 0, i, 0, 1, host.t); if (u < 0.5) drawLoosePetal(ctx, m.lamp.x, m.floor - m.lamp.up - 9, host.t); });
+      this.row.wayside?.forEach((q, i) => { if (q.x > v.x - 160 && q.x < Math.min(x1 + 60, this.shownEnd + 70)) this.lampAt(ctx, { x: q.x, up: 58, wick: 0 }, q.floor, q.x < this.shownEnd - 30 ? 1 : 0, 0, i, 0, 2, host.t); });
       if (this.row.mat) this.mat(ctx, this.row.mat, last);
       this.fires.drawUnder(ctx, host);
       return;
