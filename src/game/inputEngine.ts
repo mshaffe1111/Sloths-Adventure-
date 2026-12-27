@@ -1,10 +1,11 @@
 import { GlassWatch } from './stick.ts'; // (ENG-W6LEAF)
-import type { FourWay, FourWayDir, ThumbReader } from './thumbs.ts';
+import { KEY_THUMB, type FourWay, type FourWayDir, type ThumbReader } from './thumbs.ts';
 import { vibrate } from './haptics.ts';
 import type { InputState } from './types.ts';
 import { isEasy } from './difficulty.ts';
 import { FORGIVE } from './physics.ts';
 import { parseTouchVector } from './rules.ts';
+import { RestingFingers } from './restingFinger.ts';
 
 /**
  * a touch jump is held at least this long: a jump stops rising the moment the press is let go, and the level builder assumes a full jump
@@ -21,7 +22,7 @@ export const MIN_TOUCH_JUMP_HOLD_MS = 220;
  */
 export const pressKeep = (easy: boolean): number => (easy ? FORGIVE.easy.buffer : FORGIVE.normal.buffer) + 1 / 30;
 
-const TOUCH_EVENTS = ['touchstart', 'touchend', 'touchcancel'] as const;
+const TOUCH_EVENTS = ['touchstart', 'touchmove', 'touchend', 'touchcancel'] as const;
 
 const FOUR_WAYS: readonly FourWayDir[] = ['left', 'right', 'up', 'down'];
 
@@ -76,10 +77,20 @@ export class InputEngine {
   public takeThumbs(reader: ThumbReader | null) {
     if (this.thumbs === reader) return;
     this.clearAll();
+    this.keyDown = false;
     reader?.reset();
     this.thumbs = reader;
     this.onThumbs?.(reader);
   }
+  /** a reader of the whole glass (ThumbReader.touched), every step: Jump on the keys, or one held for him after a pause in mid-air (carry), is a finger down; the first real finger ends the carry. Is it held at all?
+   *  (ENG-SWIM) */
+  public askKeys(t: number): boolean {
+    const r = this.thumbs, on = !!r?.touched && this.state.jumpHeld;
+    if (on && this.carried && r.touched!()) { this.dropCarry(); return true; }
+    if (on !== this.keyDown) { this.keyDown = on; if (on) r!.down(KEY_THUMB, 0, 0, t); else r?.up(KEY_THUMB, t); }
+    return on || !!r?.touched?.();
+  }
+  private keyDown = false;
   /** the drawn pad registers here: somebody owns the thumbs from now on, or (null) nobody does (PadController.tsx) */
   public onThumbs: ((reader: ThumbReader | null) => void) | null = null;
   /** a carved picture's way now (pictures/pictureRun.ts): its thumb's (FourWay), else the keys' or the pad's, the newest one held */
@@ -177,7 +188,11 @@ export class InputEngine {
   public touchesDown = 0;
   private countTouches = (e: TouchEvent) => {
     this.touchesDown = e.touches?.length ?? 0;
+    this.resting.see(Array.from(e.touches ?? []), performance.now(), window.innerWidth);
   };
+  private readonly resting = new RestingFingers();
+  /** how many of them count: not the one that only holds the phone, or was forgotten there (restingFinger.ts; DIRECT-65) */
+  public thumbsDown(): number { return this.resting.live(performance.now()); }
 
   private handleKeyDown = (e: KeyboardEvent) => {
     // (a key typed into a text box, the testers' notes, is the text's: Space and the letters were eaten, Matt 11-06)
@@ -324,6 +339,7 @@ export class InputEngine {
     // (the engine's flags too: the input lives for the whole app, and a carving spot, a swing or a bush must not outlive their stage, CT-20)
     this.carveSpot = false;
     this.thumbs?.reset();
+    this.keyDown = false;
     this.keyWay = null;
     this.keyWas = 0;
     this.state.touchHold = false;

@@ -1,0 +1,9 @@
+0.2s fell 50@363 bottom 67 net -25 across 115 in 0.8s
+0.3s fell 95@493 bottom 122 net -43 across 177 in 1.1s
+0.4s fell 153@618 bottom 190 net -35 across 249 in 1.3s
+0.5s fell 223@733 bottom 270 net -20 across 329 in 1.6s
+0.6s fell 303@837 bottom 360 net 9 across 406 in 1.8s
+0.7s fell 393@926 bottom 459 net 50 across 487 in 2.1s
+0.8s fell 490@1001 bottom 564 net 90 across 559 in 2.3s
+0.9s fell 595@1062 bottom 675 net 118 across 620 in 2.5s
+1.0s fell 704@1110 bottom 789 net 130 across 669 in 2.7s

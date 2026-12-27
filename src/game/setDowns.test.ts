@@ -20,7 +20,6 @@ const SAYS: ReadonlyArray<readonly [file: string, call: string, n: number, who: 
   ['engine.ts', "respawnAtCheckpoint('pit', true, true, 'way')", 1, 'a run the phone cut off starts at its flag: a start, nothing was lost'],
   ['engine.ts', "respawnAtCheckpoint('pit', true, false, 'loss')", 3, 'a fall with a price, back at his last rest; caught by a chase: a heart; the hunter\'s tangle: a heart'],
   ['engine.ts', "lanternSetBack(this.checkpoint.x, this.checkpoint.y, 'loss')", 1, 'stuck in a valley of the moss'],
-  ['engine.ts', "lanternSetBack(at.x, at.y, 'loss')", 2, '8-4: his jar is empty; he fell'],
   ['engine.ts', "lanternSetBack(this.softAt.x, this.softAt.y, 'loss')", 1, 'a fall that costs a heart'],
   ['engine.ts', "lanternSetBack(x, y, 'loss')", 1, 'a fall with a price, back on the ledge he left'],
   ['engine.ts', 'lanternSetBack(x, y, as)', 1, 'PieceHost.setBack hands it on'],
@@ -33,8 +32,12 @@ const SAYS: ReadonlyArray<readonly [file: string, call: string, n: number, who: 
   ['pieces/gaitPiece.ts', "setBack(r.knock.to.x, r.knock.to.y, 'loss')", 1, 'a great foot came down on him'],
   ['pieces/hallPiece.ts', "setBack(x, y, 'way')", 1, 'HE WALKED THROUGH A DOOR, into the next hall or the last room'],
   ['pieces/hallPiece.ts', "setBack(r.x + by.x, r.y + s.g * HALL.floor, 'loss')", 1, 'he fell into the dark under the lowest floor'],
+  ['pieces/homeFlowersPiece.ts', "setBack(b.x, b.floor, 'loss')", 1, '8-4: he fell in the water, or the dark shut on him'],
+  ['pieces/homeFlowersPiece.ts', "setBack(q.x, q.floor, 'way')", 1, '8-4: the app was closed on the way home, and opens at his flower: a start, nothing was lost'],
   ['pieces/stickPiece.ts', "setBack(c.x, c.y, 'loss')", 1, 'bare feet on hot ground too long: back where he last took a stick'],
   ['pieces/strokePiece.ts', "setBack(fell.x, fell.y, 'loss')", 1, 'he fell off the paper birds'],
+  ['pieces/troopPiece.ts', "setBack(h.at, h.y, 'loss', pays)", 1, 'the night monkeys lost him over the dark: back on his last bough'],
+  ['pieces/sunPiece.ts', "setBack(from.x, from.y, 'loss')", 1, 'he fell between two trees of 8-1: back at the last one'],
 ];
 /** the call that opens at `i`, to its own closing bracket */
 const call = (src: string, i: number): string => { let d = 0; for (let k = i; k < src.length; k++) { if (src[k] === '(') d++; else if (src[k] === ')' && --d === 0) return src.slice(i, k + 1); } return src.slice(i); };
@@ -98,8 +101,10 @@ test('a teaching river (2-1\'s own water, its vine taken away) is a loss: held o
   assert.ok(Math.abs(r.p.x - back.backX) < 6, `${r.p.x} on the bank at ${back.backX}`);
   goes(r);
 });
-test('8-1\'s sleeping bats are a loss: scared back with the thumb held on, he stands at the bough\'s start', () => {
-  const r = new RealPlay('8-1', 1, levelConfig('8-1')), e = r.e as unknown as Real, z = e.proto.watch.find((q) => q.setback !== undefined)!;
+test('sleeping bats (8-1\'s, till it was laid by hand) are a loss: scared back with the thumb held on, he stands at the bough\'s start', () => {
+  // (their stretch laid here by hand, on 1-2's first bank: no stage rolls one any more, 8-1 is laid by hand since 12-25; fallsCount.test.ts does the same)
+  const r = new RealPlay('1-2', 1, levelConfig('1-2')), e = r.e as unknown as Real, bank = r.platforms.find((q) => r.p.x >= q.x && r.p.x <= q.x + q.width && q.width > 600)!, z = { x0: r.p.x + 40, x1: r.p.x + 400, setback: r.p.x, calm: [3, 5] } as unknown as Real['proto']['watch'][number]; assert.ok(bank);
+  e.proto.watch = [z];
   const floor = r.platforms.find((q) => z.setback! >= q.x && z.setback! <= q.x + q.width && q.x + q.width >= z.x0 + 200)!;
   e.enemies.length = 0;
   r.stand(z.x0 + 150, floor.y);

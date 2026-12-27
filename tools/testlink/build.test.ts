@@ -256,6 +256,13 @@ print(d is build.main_guard, g['main_ref'].default, g['fetch'].default)
   assert.equal(r.stdout.trim(), 'True origin/main True', r.stderr);
 });
 
+test("a toy's build names the pictures its own files ask for: Dot of 8-8, by way of the piece its page names as a type; not the whole game's (12-24: she was a clear pixel on the built page, and nothing said so)", async () => {
+  const { toyAsks } = await import('./vite.testlink.config.ts');
+  const root = path.join(HERE, '..', '..'), asks = toyAsks(path.join(root, 'src/toy/NightTreeToyApp.tsx'));
+  assert.equal(asks.get(path.join(root, 'src/assets/characters/dot-atlas.webp')), 'dotSprite.ts');
+  assert.ok(asks.size < 30, `${asks.size}: the whole game's pictures would say nothing`);
+});
+
 test('the levels\' lists come with this build too, by the live build\'s own plugin, and name only files that are there: a sound in a pack or a picture inlined is never asked for (12-25: smoke had 6 times 404)', () => {
   for (const f of ['vite.config.ts', 'tools/testlink/vite.testlink.config.ts']) assert.match(fs.readFileSync(path.join(path.join(HERE, '../..'), f), 'utf8'), /stageFiles\(\)/, f);
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'tl-lists-'));

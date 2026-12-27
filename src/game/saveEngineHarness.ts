@@ -26,7 +26,7 @@ const fakeInput = () => ({
     kickDir: 0, megaPunchPressed: false, layerSwitchPressed: false, touchJoystickAngle: null, touchJoystickMagnitude: 0,
   },
   source: 'keys', airJumpReady: false, kickNear: true, onVine: false, megaReady: true, onFocusLost: null, moves: 0,
-  update() {}, triggerHaptic() {}, clearAll() {}, carry() {},
+  update() {}, triggerHaptic() {}, clearAll() {}, carry() {}, takeThumbs() {},
 });
 
 export interface Run {

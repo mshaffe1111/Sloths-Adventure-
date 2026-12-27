@@ -96,7 +96,11 @@ import { COURT_WALL_PIECE } from './courtWallPiece.ts'; // (SCOUT-W6)
 import { WHOLE_PIECE } from './wholePiece.ts';
 import { CEILING_PIECE } from './ceilingPiece.ts'; // (ENG-W6LIGHTS)
 import { BEAM_PIECE } from './beamPiece.ts'; // (ENG-W6LIGHTS)
+import { SUN_PIECE } from './sunPiece.ts'; // (ENG-W5T)
 import { NIGHT_TREE_PIECE } from './nightTreePiece.ts'; // (ENG-W6LIGHTS)
+import { HOME_FLOWERS_PIECE } from './homeFlowersPiece.ts'; // (DIRECT-68)
+import { TIPTOE_PIECE } from './tiptoePiece.ts'; // (ENG-W6LIGHTS)
+import { SWOOP_PIECE } from './swoopPiece.ts'; // (ENG-SWIM)
 import { GREAT_DOOR_PIECE } from './greatDoorPiece.ts';
 import { TWO_BODIES_PIECE } from './twoBodiesPiece.ts';
 import { STAND_IN_HEADS_PIECE } from './standInHeadsPiece.ts';
@@ -108,11 +112,17 @@ import { SLAB_PIECE } from './slabPiece.ts'; // (ENG-W7SENTRY)
 import { HELP_SLAB_PIECE } from './helpSlabPiece.ts'; // (ENG-W7SENTRY)
 import { HEAD_PIECE } from './headPiece.ts'; // (ENG-W7HEAD)
 import { ROLLER_PIECE } from './rollerPiece.ts'; // (ENG-W6HERD)
+import { SLEEPWALK_PIECE } from './sleepwalkPiece.ts'; // (ENG-W6HERD)
 import { LIT_WORD_PIECE } from './litWordPiece.ts'; // (ENG-W6HERD)
 import { GRAY_PIECE } from './grayPiece.ts';
 import { HALL_PIECE } from './hallPiece.ts';
+import { DREAM_PIECE } from './dreamPiece.ts';
+import { MONARCH_PIECE } from './monarchPiece.ts'; // (DIRECT-65)
 import { AFAR_PIECE } from './afarPiece.ts'; // (DIRECT-64)
 import { PICTURE_PIECE } from './picturePiece.ts';
+import { TROOP_PIECE } from './troopPiece.ts'; // (ENG-W5E)
+import { BABIES_PIECE } from './babiesPiece.ts'; // (ENG-W5E)
+import { SMALLEST_PIECE } from './smallestPiece.ts'; // (ENG-W5E)
 
 /** every kind of runtime piece, in the order they step and draw. (The walking giant stands before everything that moves on its beat:
  *  the thread and the frog line read this step's footfall, and a beat script on another name steps beside it. The ledges' glow comes after
@@ -124,13 +134,17 @@ PIECE_KINDS.push(HULL_PIECE, BOARDS_PIECE, TROUGH_PIECE, LOOK_ALONG_PIECE, TURN_
 PIECE_KINDS.push(FOOTPRINTS_PIECE, MUD_PIECE, DOT_PLACE_PIECE, JACKFRUIT_PIECE, BELL_PIECE); // (ENG-W6MUD: Dot after what he digs and what is a danger this step)
 PIECE_KINDS.unshift(GRAY_PIECE, AFAR_PIECE); // (a gray toy's backdrop lies under every other piece: ENG-W7FACE)
 PIECE_KINDS.push(HALL_PIECE); // (DIRECT-59: 7-9's halls, over the gray)
-PIECE_KINDS.push(COURT_WALL_PIECE, FACE_PIECE, CRACK_PIECE, WHOLE_PIECE, GREAT_DOOR_PIECE, STAND_IN_HEADS_PIECE, TWO_BODIES_PIECE, PICTURE_PIECE, CHAIR_WALL_PIECE, GOLEM_HAND_PIECE, CEILING_PIECE, BEAM_PIECE, NIGHT_TREE_PIECE, SLAB_PIECE, STONE_PRINTS_PIECE, HELP_SLAB_PIECE, SENTRY_PIECE, HEAD_PIECE); // (World 7: ENG-W7FACE, ENG-W7SENTRY, ENG-W7HEAD)
+PIECE_KINDS.push(SUN_PIECE, DREAM_PIECE, MONARCH_PIECE); // (8-1; 8-2; 8-10's toy)
+PIECE_KINDS.push(COURT_WALL_PIECE, FACE_PIECE, CRACK_PIECE, WHOLE_PIECE, GREAT_DOOR_PIECE, STAND_IN_HEADS_PIECE, TWO_BODIES_PIECE, PICTURE_PIECE, CHAIR_WALL_PIECE, GOLEM_HAND_PIECE, CEILING_PIECE, BEAM_PIECE, NIGHT_TREE_PIECE, HOME_FLOWERS_PIECE, SLAB_PIECE, STONE_PRINTS_PIECE, HELP_SLAB_PIECE, SENTRY_PIECE, HEAD_PIECE); // (World 7: ENG-W7FACE, ENG-W7SENTRY, ENG-W7HEAD)
 PIECE_KINDS.push(FIST_VINE_PIECE, SNEEZE_PIECE, CLIMB_STONES_PIECE, MISS_FALL_PIECE, STONE_BIRD_PIECE, GREAT_BIRD_PIECE); // (ENG-W6LEAF: World 7's)
 PIECE_KINDS.unshift(WALL_WATER_PIECE); // (ENG-W6LEAF: an old wall lies under every other piece)
-PIECE_KINDS.push(ROLLER_PIECE); // (ENG-W6HERD)
+PIECE_KINDS.push(TIPTOE_PIECE); // (ENG-W6LIGHTS)
+PIECE_KINDS.push(ROLLER_PIECE, SLEEPWALK_PIECE); // (ENG-W6HERD)
+PIECE_KINDS.push(SWOOP_PIECE); // (ENG-SWIM: 8-6's flying)
 PIECE_KINDS.push(HEAT_PIECE); // (ENG-W9HEAT: World 9's)
 PIECE_KINDS.push(STICK_PIECE); // (ENG-W6LEAF: 9-1's stick; its soft earth and its trees lie on the hot ground)
 PIECE_KINDS.push(WAYS_PIECE); // (ENG-W6MUD: 7-8's tower)
+PIECE_KINDS.push(TROOP_PIECE, BABIES_PIECE, SMALLEST_PIECE); // (ENG-W5E: 8-3's monkeys)
 PIECE_KINDS.splice(PIECE_KINDS.indexOf(GRAY_PIECE) + 1, 0, LIT_WORD_PIECE); // (ENG-W6HERD: behind what stands there, and never behind a gray toy's own backdrop)
 
 /** the stage's pieces: each kind its data lays, in the registry's order */
@@ -238,6 +252,9 @@ export function piecesHoldHim(pieces: readonly StagePiece[]): boolean {
   for (const piece of pieces) if (piece.holdsHim?.()) return true;
   return false;
 }
+
+/** the piece that places him lets him take what he comes by (StagePiece.picks) */
+export const piecesPick = (pieces: readonly StagePiece[]): boolean => pieces.some((q) => !!q.picks?.());
 
 /** some piece's exit moment is still playing (StagePiece.exitHolds): the clear card waits */
 export function piecesHold(pieces: readonly StagePiece[]): boolean {

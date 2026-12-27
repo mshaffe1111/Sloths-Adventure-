@@ -25,6 +25,9 @@ const SAYS: ReadonlyArray<readonly [piece: string, word: Word, n: number, why: s
   ['jackfruitPiece', 'Bounce', 1, 'the bent branch springs him up, and the whistle with it'],
   ['jackfruitPiece', 'Knock', 1, 'the fruit comes down, under the great thud of a landing (was stone on stone: it is a fruit)'],
   ['mudPiece', 'RelicFound', 1, 'what was in the mud is found'],
+  ['sunPiece', 'Bounce', 1, 'a folding leaf flings him up as he leaps off it'],
+  ['sunPiece', 'LeafPickup', 1, 'one of the last leaves falls shut'],
+  ['sunPiece', 'RelicFound', 1, 'the leaf somebody tied back is found: one clear warm sound, once a level'],
   ['neighboursPiece', 'Bounce', 1, 'the mouth tosses him out: soft and fleshy, as the recording is'],
   ['neighboursPiece', 'Knock', 2, 'the herd far off, and as it sets off (was a rock that lands)'],
   ['openWaterPiece', 'Knock', 1, 'the gray mud sets off (was a rock that lands: it is mud)'],
@@ -63,16 +66,33 @@ const SAYS: ReadonlyArray<readonly [piece: string, word: Word, n: number, why: s
   ['handsPiece', 'Knock', 1, 'each grip on the stone, hand over hand (was a creaking vine)'],
   ['headPiece', 'Knock', 3, 'the head lands from each hop; he is tossed off, and hops back on (were a landing rock, the mushroom\'s boing)'],
   ['helpSlabPiece', 'Knock', 1, 'the slab that comes to help is out (was a landing rock)'],
-  ['nightTreePiece', 'TreeClimb', 1, 'one of them climbs the bark'],
-  ['nightTreePiece', 'Knock', 5, 'one rolls over; a hollow is full; the tree\'s log, over the log\'s own; through a hollow; he bounces (were a landing rock, the boing, leaves)'],
+  ['nightTreePiece', 'TreeClimb', 2, 'one of them climbs the bark; he climbs the rungs inside, up to the next tree'],
+  ['nightTreePiece', 'VineGrab', 1, 'he shoves the babies\' nest: it hangs on a liana, and that creaks (was claws on bark)'],
+  ['nightTreePiece', 'Knock', 8, 'the one who only pretends opens an eye, and stands still as he looks; one rolls over; a hollow is full, or taken as she is pushed toward it; the tree\'s log, over the log\'s own; through a hollow; he bounces; one is woken (were a landing rock, the boing, leaves, a creaking vine)'],
   ['picturePiece', 'RockWarn', 1, 'the stone over the way shivers: the grit that comes before it'],
   ['picturePiece', 'RockFalls', 1, 'and it is down: one stone to a picture', 5],
   ['rollerPiece', 'Knock', 3, 'its laugh, three times a second; it sets off, it is in, it goes over the edge; the arm that points taps (were the boing, a landing rock)'],
   ['sentryPiece', 'FlowerPickup', 2, 'petals, and he has them'],
   ['sentryPiece', 'Knock', 1, 'a tile breaks (was a landing rock)'],
+  ['tiptoePiece', 'TreeClimb', 1, 'he climbs the rungs inside, with her on his back'],
+  ['tiptoePiece', 'Knock', 1, 'she sits bolt upright and looks at him'],
   ['twoBodiesPiece', 'VineGrab', 1, 'the vine is down'],
   ['twoBodiesPiece', 'Knock', 1, 'it sits (was a landing rock)'],
   ['waysPiece', 'Knock', 3, 'a stone is out, it is shut, the door (were a landing rock)'],
+  // World 8 (8-4's gray level, DIRECT-68: chosen by what this list says of each recording, NOT by ear yet)
+  ['homeFlowersPiece', 'FlowerPickup', 1, 'he hops into a flower and has its light: petals, as sentryPiece'],
+  ['homeFlowersPiece', 'Bounce', 4, 'a flower springs him up: bent down under him, on a head, twice on a double one, off the great flower; soft, as the branch of jackfruitPiece'],
+  // World 8 (8-3's catches and each baby caught are notes: troop.ts catchNote)
+  ['babiesPiece', 'Bounce', 1, 'a baby bounces off a sleeping mother, and likes it: soft and fleshy, as the recording is'],
+  ['babiesPiece', 'Knock', 2, 'his feet hook on to the wooden bough; the last one holds on and laughs (were a creaking vine, the mushroom\'s boing)'],
+  ['troopPiece', 'Knock', 3, 'the pale one has him, and her small laugh; she steals one out of the chain; in the tug a flick of his own, when nobody called: a small yank (were a creaking vine, and the mushroom\'s boing with it)'],
+  // World 8 (8-6 in gray, ENG-SWIM: chosen by what this list and sfxRec.ts say of each recording, NOT by ear yet)
+  ['swoopPiece', 'Jump', 2, 'he leaps off a crown: his own jump, as everywhere; and she who turns over throws him up'],
+  ['swoopPiece', 'LeafPickup', 2, 'his feet brush into the treetops; the great leaf comes down on the smallest one: leaves, both'],
+  ['swoopPiece', 'VineGrab', 1, 'he takes the great leaf by its stalk: a tug, as roofLeafPiece'],
+  // World 8
+  ['dreamPiece', 'VineGrab', 1, 'he takes hold of a flower that hangs on its stalk'],
+  ['dreamPiece', 'Knock', 2, 'his foot on the giant\'s ear; the thumb is off and his eyes begin to close (was the wind chime: a wooden clatter, and in World 4 it says a gust is coming)'],
 ];
 
 /** what stands in the code: piece -> word -> how often */
@@ -93,7 +113,7 @@ test('a rock that lands is heavy: no piece says it faster than twice a second', 
 });
 
 /** A GREAT STONE THAT MOVES IS STONE ON STONE (the lead, 12-24): `lift` is a rope and leaves, and 15 stones went by it. It stays for what is light: a little one tucked up in its leaves, a petal */
-const LIFTS: Readonly<Record<string, number>> = { nightTreePiece: 1, sentryPiece: 1 };
+const LIFTS: Readonly<Record<string, number>> = { nightTreePiece: 1, sentryPiece: 1, tiptoePiece: 1 };
 /** ... and how big each stone is that moves (0..1), as written */
 const MOVES: Readonly<Record<string, readonly string[]>> = {
   browRoom: ['0.5', '0.4'], helpSlabPiece: ['0.5'], ceilingPiece: ['0.55'], chairWallPiece: ['0.4'], climbStonesPiece: ['0.25'], golemPiece: ['0.35'], hallPiece: ['0.8', '0.8'], headPiece: ['0.5 + 0.4 * loud', '0.35'],
