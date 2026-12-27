@@ -134,6 +134,20 @@ test('A SHY KNOT lets nothing out in his face: he comes running back at it just 
   q.walk(700, 860); q.stand(860, 1); assert.equal(saw(q.all, 'waits'), 1); assert.equal(saw(q.all, 'zing'), 0);
 });
 
+test('WHILE IT STANDS IN THE LANTERN IT HAS LIT it does nothing to him: he may run through there; as it goes on, it is what it was', () => {
+  const row: BehindRow = { knots: [{ x: 100, floor: F }, { x: 1900, floor: F }], lanterns: [{ x: 500, y: F - 40, looks: 1.2 }], gates: [] }, p = play(row);
+  p.stand(100, 0.2); p.walk(100, 760);
+  for (let k = 0; k < 90 && !saw(p.all, 'lights'); k++) p.go(him(760)); assert.equal(saw(p.all, 'lights'), 1);
+  p.go(him(p.b.it!.x)); p.go(him(p.b.it!.x)); assert.equal(saw(p.all, 'zing'), 0, 'it looks at its lantern');
+  p.stand(760, 1.3); p.go(him(p.b.it!.x)); assert.equal(saw(p.all, 'zing'), 1, 'and on it goes');
+});
+
+test('CLOSER from a knot that says so: it comes so much sooner, every time from there, and from the next one as ever', () => {
+  const comes = (nearer?: number) => { const p = play({ ...ROW, knots: [{ x: 100, floor: F, nearer }, { x: 1900, floor: F }], gates: [] }), out: number[] = []; for (let n = 0; n < 2; n++) { p.stand(100, 0.2); const t = p.b.t, had = saw(p.all, 'comes'); p.walk(100, 900); p.stand(900, 0.5); assert.equal(saw(p.all, 'comes'), had + 1); out.push(p.all.filter((e) => e.what === 'comes').at(-1)!.t - t); p.b.back(); } return out; };
+  const [a, b] = comes(), [c, d] = comes(0.3);
+  assert.ok(Math.abs(a - c - 0.3) < 0.05 && Math.abs(b - d - 0.3) < 0.05, `${a.toFixed(2)} ${c.toFixed(2)}, ${b.toFixed(2)} ${d.toFixed(2)}`);
+});
+
 test('TOO SOON IS SAID: a lantern he touches before he has the thread clinks and does nothing, and the light goes at once to the knot; two passes under the wicks in one breath are one, a loop each, and the second clinks', () => {
   const b = new Behind({ knots: [{ x: 100, floor: F }, { x: 900, floor: F - 400 }], lanterns: [{ x: 600, y: F - 440 }], gates: [] }, BEHIND.late, BEHIND.burns), all: BehindEvent[] = [], go = (x: number, y: number) => all.push(...b.step(DT, { ...him(x, y), grounded: true }));
   go(100, F); for (let x = 500; x <= 600; x += 9) go(x, F - 400);
