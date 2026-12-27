@@ -21,7 +21,7 @@ index f968edaab4..f4bf8dc438 100644
  export const WHATS_NEW: Release[] = [
 +  {
 +    version: '0.10.29',
-+    date: '2026-12-26',
++    date: '2026-12-27',
 +    title: 'Almost morning',
 +    items: [
 +      'All of World 8 is new now! And 8-1\'s climbs are kinder on Easy.',
