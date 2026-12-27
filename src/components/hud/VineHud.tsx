@@ -282,7 +282,7 @@ export const VineHud: React.FC<VineHudProps> = (props) => {
   const boss = isBoss ? bossRect(vp.w, vp.h, ins) : null;
   const underBoss = isBoss && info.kind === 'count';
   const cg = underBoss ? centreGeo('short', 320) : centreGeo(mode, vp.h);
-  const ckind = (isBoss && !underBoss) || counting ? 'none' : info.kind === 'count' ? (slots ? 'slots' : 'count') : info.kind === 'distance' ? 'distance' : 'none';
+  const ckind = (isBoss && !underBoss) || counting ? 'none' : info.kind === 'count' ? (slots ? 'slots' : 'count') : info.kind === 'distance' && !levelConfig.noTrail ? 'distance' : 'none'; // (noTrail: ENG-W6HERD)
   const cw = counterW(cg, ckind, target, ckind === 'count' ? info.word : '');
   const place = cw > 0 ? centrePlace(vp.w, vp.h, cw, { hearts: nHearts, insets: ins, underBoss: underBoss && boss ? boss : undefined }) : null;
   const safe = hudSafeRect(vp.w, vp.h, { boss: isBoss, hearts: nHearts, counter: cw, insets: ins, chip: chipWide });
