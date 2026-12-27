@@ -1,0 +1,28 @@
+diff --git a/src/game/dotTips.test.ts b/src/game/dotTips.test.ts
+index cce0ff53ae..906bf5fd04 100644
+--- a/src/game/dotTips.test.ts
++++ b/src/game/dotTips.test.ts
+@@ -291,7 +291,7 @@ test("World 8 does not share darkStill: no World 8 dark zone has a sleeping ligh
+   const ids = generateAllLevels().filter((c) => c.id.startsWith('8-') && !c.secret).map((c) => c.id);
+   assert.ok(ids.length >= 8, `World 8's stages: ${ids.join(', ')}`);
+   let darks = 0;
+-  for (const id of ids) for (const seed of [1, 2]) for (const d of ['normal', 'easy'] as const) {
++  const ask = (id: string) => { for (const seed of [1, 2]) for (const d of ['normal', 'easy'] as const) {
+     setLayoutVariant(seed);
+     let st;
+     try { st = generateStage({ ...generateAllLevels().find((c) => c.id === id && !c.secret)!, unlocked: true }, d); } finally { setLayoutVariant(null); }
+@@ -300,8 +300,12 @@ test("World 8 does not share darkStill: no World 8 dark zone has a sleeping ligh
+       assert.ok(!z.lights?.some((l) => l.sleep), `${id} seed ${seed} ${d}: a dark zone with a sleeping light`);
+       assert.equal(zoneLine(z, [], () => false)?.text, ZONE_LINE.dark, `${id} seed ${seed} ${d}`);
+     }
+-  }
+-  assert.ok(darks > 0, 'World 8 lays dark zones');
++  } };
++  for (const id of ids) ask(id);
++  // (laid by hand to the last one since 0.10.29, and no hand laid a dark zone in World 8: the levels are asked as they are, and then the generator's old 8-1, which lays them, for as long as there is a generator, or
++  //  this would go through nothing and be green: rolledSample.ts. Last, for from there on 8-1 is the old one in this file)
++  const { rolledSample } = await import('./rolledSample.ts'); darks = 0; ask(rolledSample('8-1'));
++  assert.ok(darks > 0, "World 8's old roll lays dark zones");
+ });
+ 
+ // ENG-W3LOOK-a item 1 (3-1's first look, TAIL-31-a teachcard-01-start): the zone-line proximity read x only, so a spore zone ~3,000 px
