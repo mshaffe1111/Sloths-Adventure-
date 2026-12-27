@@ -395,3 +395,38 @@ Code: 2ab6cafc56fc17bbfa4b1c2cc9649ac5a9d1444e, in 9-8's hash above.
 - **Petals:** in paint the tower was drawn over them, and a toy page left their picture out. Both cured in 2ee3051ab; the flags are the knots and were always seen. Tested.
 - **9-8 in its place:** e8bf7b904. Played whole in the real game by the sure hand, both ways up: 2:12, no bump.
 - **9-9 whole in gray:** b8e19ca86, work in progress. Pictures and plays: w99-1226/. What is open and what was not checked: TURNOVER.md.
+
+## 12-27: 9-8 after READ-1's cold read (written 5:30 PM ET)
+Main at e99c7d561 (World 8) is merged in. Pictures and plays: w98-1227/.
+
+**The eight:**
+1. **The shaft's last gate** holds. The step stood too close under the floor's end, so a jump took him through. 0 of 2,860 jumps from that step pass it now. Tested.
+2. **Turning back is taught** where he first turns back, in room two, and once more in room three. What comes out of those two knots sits down on the floor before him and waits till he has hopped over it. It never comes out in his face, and it does not sit if he is past it already, so a quick player loses no time.
+3. **A lantern touched too early** clinks dully with a wisp, and a small light goes back to the knot at once.
+4. **The three wicks: bounces on the spot still do not count.** If they did, he could solve the room standing still, and it is the level's best room. But now each pass of his that counts winds a loop of thread on a wick at once, and one too soon clinks. So he sees what counted.
+5. **The third gate** stands open 2.2 to 2.4 s before the one behind him is there (it was about 1 s).
+6. **Sideways** he sees two floors now, and no lantern lights outside the picture (measured on the page in every play).
+7. **Green stitches** are on the cloth in the window, and there is a second window further up with more of the bird sewn.
+8. **Room three** is no longer room two mirrored: its lantern hangs high, he has walked past it, and he goes back and hops for nothing he can see yet.
+
+**Small ones:** the burnt cord leaves no crumb in the air. At the end, upright, the ground stands low and the mountain has the picture (it was half rock). The flat gray drawing under the paint is gone.
+
+**On the built painted page, by one finger, both ways up:**
+| hand | upright | sideways | catches |
+|---|---|---|---|
+| late, normal | 2:25 | 2:21 | 0, 0 |
+| child, normal | 2:31 | 2:44 | 0, 2 |
+| small, normal | 2:44 | 2:35 | 1, 1 |
+| child, easy | 2:34 | 2:28 | 0, 0 |
+| small, easy | 2:41 | 2:31 | 1, 0 |
+
+The five catches: two in the dead end under the hop (small), two at the end of the four floors (a child, a small one), one on the first floors (a child, 8.6 s in). None in room two or three. A catch costs the way back from the last knot, never a heart.
+
+**Headless, 10 seeds each:** nobody is lost. Late 126 s, child 134 to 135 s, small 135 to 138 s in the middle; the one that never stops 118 s. Catches: none in the middle, three at worst (small, normal).
+
+**Is everything seen?** thingsee on the real page, both ways up, both settings: 35 petals and Meeca's album seen, 0 hidden. It is RED on one thing, the way out: the cloth hangs before it on purpose till it is sewn. The three flags are knots its own piece draws; the tool does not judge those, I saw them. The lead's rule (nothing opaque painted over a petal, flag or find, for every level that paints its own wall) is src/game/seenOrder.test.ts.
+
+**In the real game** (vite's own page, not the toy): played to the cloth by the late hand, both ways up, no catch, on this code.
+
+**Not done:** no real thumb on a real phone; the sounds were not listened to; the whole test list is running and is reported after.
+
