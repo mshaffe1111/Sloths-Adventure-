@@ -25,10 +25,12 @@ import { ride74 } from '../difficulty/level74Hand.ts';
 import { play76 } from '../difficulty/level76Hand.ts';
 import { playHeavy } from '../difficulty/heavyHand.ts';
 import { playRoad } from '../difficulty/road71Hand.ts';
+import { playMothLevel } from '../difficulty/mothLevelHand.ts'; // (8-5)
 import { dreamWalk } from '../../src/game/dreamPlays.ts';
 import { playCatch } from '../difficulty/catchHand.ts';
 import { playSleep } from '../difficulty/sleepWalkHand.ts';
 import { playTree } from '../difficulty/nightTreeHand.ts';
+import { playWood } from '../difficulty/woodHand.ts';
 import { sunPlay } from './sunGames.ts';
 
 import { playGlide } from '../difficulty/glideHand.ts';
@@ -58,6 +60,7 @@ export const WAY_HANDS: Readonly<Record<string, (setting: Setting, w: Pace2, see
   '7-10': (s, w, n) => { const q = fightPlay(w === 'quick' ? 'knows it' : 'ordinary', s, n); return { out: q.home, at: q.at }; },
   // (ENG-W5T's, sunHand.ts: he reads how near the shadow is at every tree. The sure one sees it 0.2 s late and never stops on a leaf; the ordinary one 0.4 s, and looks 0.3 s on every leaf before he hops on)
   '8-1': (s, w, n) => { const q = w === 'quick' ? sunPlay('level', 6, 'read', n, 420, false, s) : sunPlay('level', 12, 'read', n, 420, false, s, 9); return { out: q.home, at: `tree ${q.P.sun.tree}, x ${Math.round(q.p.x)}, y ${Math.round(q.p.y)}, ${q.falls} falls` }; },
+  '8-5': (s, w, n) => playMothLevel(s, w, n), // (ENG-W5F's hand)
   // (two worlds in one tree, asleep and awake by turns: no bot knows a flower. Quick goes straight on past the find; the ordinary one flicks as people do)
   '8-2': (s, w, n) => { const q = dreamWalk(w === 'quick' ? { late: 0.15, off: 10, seed: n } : { late: 0.35, off: 25, loose: true, fork: 'waits', past: 'high', seed: n }, s, 400, 'level'); return { out: q.won, at: `${q.log.at(-1) ? JSON.stringify(q.log.at(-1)) : 'the start'}, ${q.t.toFixed(0)} s in` }; },
   '8-4': playHome, // (DIRECT-68's hand)
@@ -65,6 +68,7 @@ export const WAY_HANDS: Readonly<Record<string, (setting: Setting, w: Pace2, see
   '8-3': playCatch, // (ENG-W5E's hand)
   '8-7': playSleep, // (ENG-W6HERD's hand)
   '8-8': playTree, // (ENG-W6LIGHTS's hand)
+  '8-9': playWood, // (ENG-W6BASKET's hand)
 };
 /** the hand's run: at the door or not, the hearts it cost, and the level in play */
 export interface HandRun extends Played { hearts: number; seconds: number }
