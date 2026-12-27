@@ -271,3 +271,33 @@ Still thumb over 4 s: 4.4 s at the door (doors wait for a touch since World 8's 
 
 ## Learned
 Help that is never counted back to none is an autoplay: every "nobody is held for ever" rule wants a test with a thumb that does nothing. And help that leaps over him has to know where he is, not where he stood.
+
+# 9-4: the first one only bumps (Sun 12-27, 5:52 PM ET): da4b355d7
+Till a lamp burns at the three copying lamps, a fire there bumps him and takes no heart; after that it does, as everywhere on Normal (tested both ways). Child's thumb, built page, sideways, Normal: 139.2 s, no heart. The twelve plays above are of 718291048; nothing else differs.
+
+# 9-4 READY FOR WORLD 9'S LIST: for the lead's yes, NOT JOINED (Sun 12-27)
+The pattern is World 8's (c8b2223fa, 8-3 in its place). The words are proposals; the old ones tell another level (hide from a Drake who says "Visitor" and "Intruder").
+
+| Where | Now | Proposed |
+|---|---|---|
+| Name (`stagePlan.ts`) | The Drake's Doorstep | stays |
+| Start card | stealth: 'First he says, "Visitor." Then he says, "Intruder." Stay out of sight.' | sprint: "Low one, hop! High one, duck!" |
+| "This stage: ..." (`end`) | none | "light your own way to the door" |
+| Map word (a `W9_MAP`, as World 8's) | none | "Lamplight", icon `sparkle` |
+| Clock | the kind's own | none (`untimed`): he waits for whoever throws |
+| Third star (`LampRoadPiece.star`, to build) | none | all seven lanterns lit on the run: each he lets by lights one. Skill, seen as it happens, no counter wanted |
+| Medals | none of its own on any level of this kind | none |
+| Pokey's journal (`pokeyJournal.ts`) | "He said visitor, then he said intruder. I stayed out of sight and tried to be the first one." | "Somebody threw hot coals at me until every lamp was lit. The mat says WELCOME. It also says GO AWAY." |
+| Page after the level (`stageClue.ts`) | "A Doormat": "A doormat at the edge of the lava. WELCOME, it says, and then, smaller, GO AWAY." | stays: it is this level's end already |
+| Dot's line at the start (`wayside.ts` 9, stage 4; `dotLinesData.ts` way.9-4) | "When he says "Visitor," don't answer. ..." | out, as in 8-8: the level says its own |
+| Dot's two in the level (`WORDS_94`; to add to `dotLinesData.ts`) | | "It does what you do! Hop. Now duck." and "Tap to hit it back!", each only when he is lost |
+| Sky (`stageBackdrops.ts`) | none for 9-4 | `w9night`, as its toy 9-55 has now |
+| Finds | World 9's five lie in 9-2, 9-3, 9-5, 9-6 and 9-8 | none here |
+
+**What the join is:** `LEVEL_94_REAL` (id '9-4', `level94PaintLayout`) in level94.ts; its two lines in `direct/world9.ts`; the rows above; `levelSeeds.ts` stays 0; a directLevel94.test.ts in 8-3's manner (it is the painted one and nothing else, its sky and card, its star, no clock); then levels, zones and petals tests, which read every joined level and may ask for a line of their own.
+**Must be there first:** ART-W6's paint (the Drake's eyes and claw, the lanterns by the way); clipcheck and chunkcheck with its pictures in the game. The world's order: 9-1 to 9-3 are not joined either, so the old 9-3 would lead into it.
+
+# 9-3, measured before anything is built (Sun 12-27)
+Headless, on da4b355d7 (9-3 is as at fa474f8d0). Bots on Normal, one run each: kid 121 s and expert 130 s, no hit; middle 138 s, one hit.
+Tapping blindly, whatever comes, on Normal: over the first insect in 14 to 18 s (a child's thumb that reads: 11 s), over the one with the leaf in 32 to 37 s (22 s), never a heart. A thumb that does nothing is bumped back to the rock and is not carried.
+The embers of beats 5 and 8 come 220 to 280 px apart from first to last: about one a second, never two close together. `level93Layout` does not read its setting: Normal is laid as Easy is.
