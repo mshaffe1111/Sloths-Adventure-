@@ -1,4 +1,4 @@
-/** The word and the small picture beside a stage's number on the map: a level may have its own (stagePlan.ts `map`), every other one says the word of its kind */
+/** The word and the small picture beside a stage's number on the map: World 8 has its own (stagePlan.ts), every other world the word of its kind, as before */
 import '../game/headlessDom.ts';
 import { strict as assert } from 'node:assert';
 import { readFileSync } from 'node:fs';
@@ -8,6 +8,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { PAINTED_NAMES } from './icons/PaintedIcon.tsx';
 import { STAGE_TYPES } from './icons/stageTypes.ts';
+import { DIRECT_LEVELS } from '../game/direct/registry.ts';
 import { generateAllLevels } from '../game/worldsData.ts';
 
 // (the map brings its style sheet along, which plain Node cannot read: an empty one)
@@ -15,12 +16,14 @@ registerHooks({ load: (url, ctx, next) => (url.endsWith('.css') ? { format: 'mod
 const { WorldMap } = await import('./WorldMap.tsx');
 
 const levels = generateAllLevels().filter((l) => l.miniIndex < 10);
-test('the levels with a word of their own on the map: today 8-7 and 8-8, the ones of World 8 laid by hand; none twice, none of a run or a race, 14 letters at the most, each with a painted icon', () => {
-  const w = levels.filter((l) => l.map); assert.deepEqual(w.map((l) => l.id), ['8-7', '8-8']);
-  for (const l of w) { const { word, icon } = l.map!; assert.ok(word.length <= 14 && !/sprint|race|\brun/i.test(word), `${l.id}: ${word}`); assert.ok((PAINTED_NAMES as readonly string[]).includes(icon) && icon !== 'sprint', `${l.id}: ${icon}`); }
-  assert.equal(new Set(w.map((l) => l.map!.word)).size, w.length);
+test('World 8: a word of its own for every level laid by hand, and for no other: the old 8-5 is no moth ride; none twice, none of a run or a race, 14 letters at the most, each with a painted icon', () => {
+  const w = levels.filter((l) => l.worldIndex === 8), mine = w.filter((l) => DIRECT_LEVELS[l.id]); assert.equal(w.length, 9); assert.ok(mine.length >= 7);
+  assert.deepEqual(w.filter((l) => l.map).map((l) => l.id), mine.map((l) => l.id));
+  for (const l of mine) { const { word, icon } = l.map!; assert.ok(word.length <= 14 && !/sprint|race|\brun/i.test(word), `${l.id}: ${word}`); assert.ok((PAINTED_NAMES as readonly string[]).includes(icon) && icon !== 'sprint', `${l.id}: ${icon}`); }
+  assert.equal(new Set(mine.map((l) => l.map!.word)).size, mine.length);
 });
-test('every other level says the word of its kind, and the map asks the stage first, in all three places', () => {
+test('every other world says the word of its kind, and the map asks the stage first, in all three places', () => {
+  for (const l of levels) if (l.worldIndex !== 8) assert.equal(l.map, undefined, l.id);
   assert.equal(STAGE_TYPES.sprint.label, 'Sprint');
   const src = readFileSync(new URL('./WorldMap.tsx', import.meta.url), 'utf8'); assert.equal(src.match(/map\?\.word \?\?/g)?.length, 2); assert.equal(src.match(/map\?\.icon as PaintedName \| undefined\) \?\?/g)?.length, 1); assert.equal(src.match(/stageTypeInfo\([^)]*\)\.label/g)?.length, 1);
 });

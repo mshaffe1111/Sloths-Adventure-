@@ -1,0 +1,8 @@
+const R='/tmp/claude-0/s/017655336675/scratchpad/wt-w8/src/game/';
+await import(R+'headlessDom.ts'); const { chairToy } = await import(R+'direct/chairsToy.ts'); const { DREAM_TOY, dreamLayout } = await import(R+'direct/dreamHarness.ts');
+/** the real thing: he wakes at the flower, drops on the tapir, and hops for the ledge: after 0 to 0.5 s, the second flick 0.17 to 0.8 s after the first, short and long */
+for (const set of ['normal','easy'] as const) { const sim = chairToy(DREAM_TOY, (s:any)=>dreamLayout(s,'road'), set), h = (sim.e as any).pieces.find((q:any)=>q.kind==='dream'), host = (sim.e as any).pieceHost;
+ for (const [name, fx, px, py] of [['the high ledge', 3372, 3500, 1560], ['the gap', 4890, 5060, 1540]] as const) { const i = h.row.blooms.findIndex((q:any)=>q.x===fx), q = h.row.blooms[i]; let n = 0, ok = 0; const bad: string[] = [];
+  for (const late of [0,2,5,9,15]) for (const second of [5,7,9,11,13,16,20,24]) for (const hold of [3,8,20]) { h.hangs=null; h.free=0; h.spent=-1; h.stale=0; h.doors=4; h.met=true; h.eats=false; h.set(host,'dream'); h.tapir.x=q.x; h.tapir.y=q.y+200; sim.stand(q.x, q.y+102); h.hang(host, i); let g=0; while (h.world==='dream' && g++<90) sim.frame({}); g=0; while (!sim.p.grounded && g++<60) sim.frame({}); for (let f=0;f<late;f++) sim.frame({}); n++; const fl=h.falls; let got=false;
+   for (let f=0;f<80;f++) { sim.frame({ right: true, press: f===0||f===second, jump: f<second-1||(f>=second&&f<second+hold) }); if (h.falls>fl) break; if (sim.p.grounded && sim.p.x>=px-20 && Math.abs(sim.p.y-py)<4) { got=true; break; } } if (got) ok++; else bad.push(`${late}/${second}/${hold}@${sim.p.x.toFixed(0)},${sim.p.y.toFixed(0)}`); }
+  console.log(set, name, `${ok} of ${n}`, bad.slice(0,14).join(' ')); } } process.exit(0);

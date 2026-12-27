@@ -5,12 +5,12 @@
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { filesOf, lacks, readLists, rolled, sheetsOf } from '../../tools/perf/anyLayout.ts';
+import { every, filesOf, lacks, readLists, rolled, sheetsOf } from '../../tools/perf/anyLayout.ts';
 
 const L = readLists(), FEW = 3;
-test('no rolled level\'s list lacks a picture that one of its first layouts asks for', () => {
-  const ids = rolled(); assert.ok(ids.length > 0);
-  assert.deepEqual(ids.flatMap((id) => lacks(L, id, filesOf(id, sheetsOf(id, FEW))).map((f) => `${id} ${f}`)), []);
+test('no level\'s list lacks a picture that it asks for, a rolled one in any of its first layouts', () => {
+  const ids = every(), many = new Set(rolled()); assert.ok(many.size > 0 && many.size < ids.length);
+  assert.deepEqual(ids.flatMap((id) => lacks(L, id, filesOf(id, sheetsOf(id, many.has(id) ? FEW : 1))).map((f) => `${id} ${f}`)), []);
 });
 test('and it is seen when one is missing (planted): the mushroom taken off the list of a level that lays one', () => {
   const at = L.files.findIndex((f) => f.endsWith('/bounce.webp')), id = rolled().find((q) => sheetsOf(q, 1).has('bounce')); assert.ok(at >= 0 && id);

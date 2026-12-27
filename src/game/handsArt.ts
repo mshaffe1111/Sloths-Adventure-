@@ -20,7 +20,6 @@ export const HANDS_FRAMES = {
   arm: { w: 26, h: 74, n: 2, what: 'an arm in two pieces, each hung from its top: from the shoulder to the elbow; from the elbow to the wrist, bandaged' },
   paw: { w: 40, h: 40, n: 4, what: 'his hand: shut on a hold, wrist tied amber; open and feeling, amber; the same two, green' },
   pad: { w: 132, h: 132, n: 4, what: 'the thumb\'s place on the glass: up, a thin ring and a paw in it, amber; down, filled; the same two, green' },
-  thumb: { w: 74, h: 132, n: 1, what: 'a thumb, pale, to show how: comes up from below' },
   close: { w: 200, h: 200, n: 1, what: 'the ring that shuts on both his hands while the thunder comes' },
   dust: { w: 20, h: 14, n: 1, what: 'a puff of grit as he takes hold' },
 } as const;
@@ -125,12 +124,6 @@ const PAINT: Record<HandsFrame, (g: G, w: number, h: number, i: number) => void 
     g.globalAlpha = down ? 1 : 0.85;
     shape(g, col, () => { g.ellipse(m, m + 8, 16, 13, 0, 0, 7); }, 2.4, 'rgba(24, 26, 24, 0.7)');
     for (const [dx, a] of [[-13, -0.4], [0, 0], [13, 0.4]] as const) { g.save(); g.translate(m + dx, m - 4); g.rotate(a); shape(g, '#fff6df', () => { const L = down ? 11 : 20; g.moveTo(-4.4, 2); g.quadraticCurveTo(-4, -L, 1, -L); g.quadraticCurveTo(5, -L * 0.5, 4.4, 2); }, 2, 'rgba(24, 26, 24, 0.7)'); g.restore(); }
-  },
-  thumb(g, w, h) {
-    const m = w / 2, s = g.createLinearGradient(0, 0, 0, h); s.addColorStop(0, 'rgba(255, 250, 240, 0.92)'); s.addColorStop(0.6, 'rgba(255, 250, 240, 0.7)'); s.addColorStop(1, 'rgba(255, 250, 240, 0)');
-    g.beginPath(); g.moveTo(m - 24, h); g.lineTo(m - 24, 32); g.quadraticCurveTo(m - 24, 4, m, 4); g.quadraticCurveTo(m + 24, 4, m + 24, 32); g.lineTo(m + 24, h); g.closePath(); g.fillStyle = s; g.fill();
-    g.strokeStyle = 'rgba(40, 36, 30, 0.4)'; g.lineWidth = 2; g.beginPath(); g.moveTo(m - 24, h * 0.7); g.lineTo(m - 24, 32); g.quadraticCurveTo(m - 24, 4, m, 4); g.quadraticCurveTo(m + 24, 4, m + 24, 32); g.lineTo(m + 24, h * 0.7); g.stroke();
-    g.beginPath(); g.moveTo(m - 14, 30); g.quadraticCurveTo(m - 13, 11, m, 11); g.quadraticCurveTo(m + 13, 11, m + 14, 30); g.stroke();
   },
   close(g, w) { const m = w / 2; g.strokeStyle = 'rgba(20, 26, 40, 0.5)'; g.lineWidth = 12; g.beginPath(); g.arc(m, m, 88, 0, 7); g.stroke(); g.strokeStyle = '#f4f8ff'; g.lineWidth = 7; g.stroke(); },
   dust(g, w, h) { g.fillStyle = 'rgba(214, 220, 222, 0.8)'; for (const [x, y, q] of [[6, 8, 4.5], [12, 6, 5], [15, 9, 3.6]] as const) { g.beginPath(); g.arc(x, y, q, 0, 7); g.fill(); } void w; void h; },

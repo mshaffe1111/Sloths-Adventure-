@@ -18,6 +18,8 @@ export const SLY_88 = "She's pretending. Look at her, and walk!";
 export const TWINS_88 = 'Same cap, same bed.';
 /** as he comes to the last tree; the end answers it: she sits over his bed (the lead's yes, 12-25) */
 export const WHO_88 = 'And who puts you to bed, Pokey?';
+/** who only stands and watches: once, after so long in the small tree (s) with nobody in bed yet; the first one asleep, and it is never said, or goes (waitLine.ts; SCOUT-W6, the lead, 12-26: he heard nothing for 75 s) */
+export const HOP_88 = 'Hop under them!', HOP_AFTER: Readonly<Record<Setting, number>> = { normal: 40, easy: 25 };
 /** the find of this level: the photo album, crouched for beside a fern */
 export const FIND_88 = 'w8_book';
 /** (nobody walks from tree to tree: they stand so near that a flag is never 2,300 px from the last, and so far that none is seen from the next, sideways on a 21:9 phone) */
@@ -45,11 +47,11 @@ const FIVE: NightTreeRow = { ...QUIET, sly: 2, beasts: QUIET.beasts.slice(0, 5),
 export const LEVEL: NightTreeRow = { ...SMALL_88, w: 520, boughs: [{ up: 1, x0: 0, x1: 210 }, { up: 1, x0: 310, x1: 520 }, { up: 2, x0: 0, x1: 150 }, { up: 2, x0: 370, x1: 520 }], gives: 2, knocks: true, next: { ...FIVE, x: BIG, via: doors(VIA), next: { ...CROWN, x: LAST } } };
 /** the fern is at the foot of the middle tree, left of the log: so far in from its edge (px) */
 const FERN = 70;
-export function level88Layout(_s: Setting): DirectLayout {
+export function level88Layout(s: Setting): DirectLayout {
   const width = LAST + CROWN.w + X;
   return {
     width, height: F + 900, spawn: { x: X + LEVEL.w * 0.75, floor: F }, exit: { x: width - 60, floor: F }, endsSelf: true, ownLight: true, flagsMet: true, /* (where nobody travels no flag is further than another: they count in the order he meets them) */
-    beats: [{ name: 'one tree', x0: 0, x1: width, floors: [{ x0: 0, x1: width, y: F, style: 'moss_stone' }], nightTree: LEVEL, flags: [BIG + W, LAST + CROWN.w].map((x) => ({ x: x - TREE.half - 60, floor: F, own: true as const })), finds: [{ id: FIND_88, x: BIG + FERN, floor: F }], says: ([['tree:twins', TWINS_88, BIG, W], ['tree:sly', SLY_88, BIG, W], ['tree:sly:again', SLY_88, BIG, W], ['tree:last', WHO_88, LAST, CROWN.w]] as const).map(([on, text, x, w]) => ({ x: x - 40, text, story: 'Dot' as const, on, passX: x + w + 400 })) }],
+    beats: [{ name: 'one tree', x0: 0, x1: width, floors: [{ x0: 0, x1: width, y: F, style: 'moss_stone' }], nightTree: LEVEL, flags: [BIG + W, LAST + CROWN.w].map((x) => ({ x: x - TREE.half - 60, floor: F, own: true as const })), finds: [{ id: FIND_88, x: BIG + FERN, floor: F }], says: [{ x: X - 40, beforeX: X + LEVEL.w + 40, text: HOP_88, story: 'Dot' as const, after: HOP_AFTER[s], unless: 'tree:tucked', passX: X + LEVEL.w + 400 }, ...([['tree:twins', TWINS_88, BIG, W], ['tree:sly', SLY_88, BIG, W], ['tree:sly:again', SLY_88, BIG, W], ['tree:last', WHO_88, LAST, CROWN.w]] as const).map(([on, text, x, w]) => ({ x: x - 40, text, story: 'Dot' as const, on, passX: x + w + 400 }))] }],
   };
 }
 export const LEVEL_88: DirectLevel = { id: '8-8', layouts: [{ normal: level88Layout('normal'), easy: level88Layout('easy') }] };
