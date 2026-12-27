@@ -88,6 +88,6 @@ test('every download of the repository in gates.yml and deploy.yml has a limit a
   for (const f of ['gates.yml', 'deploy.yml']) { assert.ok(/actions\/checkout@/.test(read(f)), f); assert.deepEqual(checkoutFaults(read(f)), [], f); }
   const good = read('gates.yml'), bad = (from: string | RegExp, to: string) => { const y = good.replace(from, to); assert.notEqual(y, good); return checkoutFaults(y).length; };
   assert.equal(checkoutFaults('    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n').length, 2, 'planted: as it was that night');
-  assert.ok(bad(/ {8}timeout-minutes: 8\n/, ''), 'planted: a first try without a limit'); assert.ok(bad(/ {8}timeout-minutes: 15\n/, ''), 'planted: a second without one');
+  assert.ok(bad(/ {8}timeout-minutes: 12\n/, ''), 'planted: a first try without a limit'); assert.ok(bad(/ {8}timeout-minutes: 15\n/, ''), 'planted: a second without one');
   assert.ok(bad(/( {8}timeout-minutes: 15\n)/, '$1        continue-on-error: true\n'), 'planted: a second try that may fail unseen'); assert.ok(bad(/( {8}timeout-minutes: 15\n) {8}with:\n.*\n/, '$1'), 'planted: a second that fetches less');
 });

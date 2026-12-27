@@ -32,6 +32,7 @@ import { playSleep } from '../difficulty/sleepWalkHand.ts';
 import { playTree } from '../difficulty/nightTreeHand.ts';
 import { playWood } from '../difficulty/woodHand.ts';
 import { sunPlay } from './sunGames.ts';
+import { monarchLevel } from '../../src/game/monarchPlays.ts';
 
 import { playGlide } from '../difficulty/glideHand.ts';
 import { playHome } from '../difficulty/homeHand.ts';
@@ -69,6 +70,8 @@ export const WAY_HANDS: Readonly<Record<string, (setting: Setting, w: Pace2, see
   '8-7': playSleep, // (ENG-W6HERD's hand)
   '8-8': playTree, // (ENG-W6LIGHTS's hand)
   '8-9': playWood, // (ENG-W6BASKET's hand)
+  // (her three rounds, by the hands of the Monarch's own tests: monarchPlays.ts. A bot walks, and nobody walks to her: she carries him from wood to wood)
+  '8-10': (s, w, n) => { const q = monarchLevel(s, w, n); return { out: q.won, at: q.at }; },
 };
 /** the hand's run: at the door or not, the hearts it cost, and the level in play */
 export interface HandRun extends Played { hearts: number; seconds: number }

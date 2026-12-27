@@ -4,7 +4,8 @@ import type { MonarchRound } from './monarchRound.ts';
 import { MONARCH_THREE, MONARCH_TOY, MONARCH_TWO, monarchLayout, monarchThreeLayout, monarchTwoLayout } from './direct/monarchHarness.ts';
 import type { DreamPiece } from './pieces/dreamPiece.ts';
 import type { MonarchPiece } from './pieces/monarchPiece.ts';
-import type { Pad } from './realPlay.ts';
+import type { Pad, RealPlay } from './realPlay.ts';
+import type { MonarchNights } from './pieces/monarchNights.ts';
 
 export interface MonarchHand {
   /** he lets go at this feather (1 to 3); 0: never */
@@ -18,13 +19,15 @@ export interface MonarchHand {
   /** he goes up on to the bough before the third page */
   climbs?: boolean;
 }
+/** a round to play in: its toy, or the round of the whole level he is in (monarchLevel) */
+export interface MonarchOn { sim: RealPlay; q: MonarchPiece }
 export function monarchToy(setting: 'normal' | 'easy' = 'normal') {
   const sim = chairToy(MONARCH_TOY, monarchLayout, setting), q = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((k) => k.kind === 'monarch') as unknown as MonarchPiece;
   return { sim, q, run: (secs: number, pad: Pad = {}) => { for (let i = 0; i < secs * 30 - 1e-6; i++) sim.frame(pad); } };
 }
 /** plays till the round is won or `most` s are gone */
-export function monarchPlay(h: MonarchHand, setting: 'normal' | 'easy' = 'normal', most = 180, watch?: (t: number, m: MonarchPiece['m'], p: { x: number; y: number; grounded: boolean }, pad: Pad) => void) {
-  const { sim, q } = monarchToy(setting), m = q.m, p = sim.p, R = q.row, A = R.boughs[0].y;
+export function monarchPlay(h: MonarchHand, setting: 'normal' | 'easy' = 'normal', most = 180, watch?: (t: number, m: MonarchPiece['m'], p: { x: number; y: number; grounded: boolean }, pad: Pad) => void, on: MonarchOn = monarchToy(setting)) {
+  const { sim, q } = on, m = q.m, p = sim.p, R = q.row, A = R.boughs[0].y;
   let due = -1, want = false, off = 0, press = 0, hold = 0, touchedAsleep = 0;
   let since = 0, seed = h.seed ?? 1; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, late = () => Math.max(0.08, h.late + (h.wobble ?? 0) * (rnd() + rnd() + rnd() - 1.5) * 1.6);
   // (no two of them begin on the same spot)
@@ -48,7 +51,7 @@ export function monarchPlay(h: MonarchHand, setting: 'normal' | 'easy' = 'normal
         if ((knows ? Math.abs(m.perch.x - p.x) < 70 : since > h.late) && p.grounded && !press) { press = 6; hold = 8; }
       } else if (h.climbs && m.pages >= 2 && p.y > A + 2 && !m.has) {
         // outward from the middle, a hop at each step
-        const left = p.x < 1480, at = left ? 1480 - p.x : p.x - 1480, rise = R.floor - p.y, inside = rise < 20 && at > 580;
+        const left = p.x < R.start, at = left ? R.start - p.x : p.x - R.start, rise = R.floor - p.y, inside = rise < 20 && at > 580;
         pad = left !== inside ? { left: true } : { right: true };
         if (!inside && p.grounded && at > [355, 530, 730, 920][Math.round(rise / 59)] && !press) { press = 6; hold = 5; }
       } else if (m.mode === 'comes' && h.runs) pad = m.x > p.x ? { right: true } : { left: true };
@@ -65,8 +68,8 @@ export function monarchPlay(h: MonarchHand, setting: 'normal' | 'easy' = 'normal
 }
 
 /** ROUND TWO: up to the flower over him, lets go at a feather, over the dream's boughs to the flower she hangs by, and lets go again */
-export function monarchTwo(h: { at: number; late: number; seed?: number; /** he goes on so long the wrong way first (s) */ lost?: number; /** he goes for the flower behind her back, by the long road */ far?: boolean; /** he goes for the one before her nose every time, and never learns (without it: only while her ear is gentle, monarch.ts sharp) */ front?: boolean; /** he stands about so long by her before he goes to the flower (s) */ dawdles?: number; /** he hops too soon, by up to so many px, by his own dice */ slop?: number }, setting: 'normal' | 'easy' = 'normal', most = 150, watch?: (t: number, m: MonarchPiece['m'], p: { x: number; y: number; grounded: boolean }, D: DreamPiece, pad: Pad) => void, /** after she has read her last page, till the round is over */ after?: (q: MonarchPiece, p: { x: number; y: number }) => void) {
-  const sim = chairToy(MONARCH_TWO, monarchTwoLayout, setting), P = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces, q = P.find((k) => k.kind === 'monarch') as unknown as MonarchPiece, D = P.find((k) => k.kind === 'dream') as unknown as DreamPiece, m = q.m, p = sim.p;
+export function monarchTwo(h: { at: number; late: number; seed?: number; /** he goes on so long the wrong way first (s) */ lost?: number; /** he goes for the flower behind her back, by the long road */ far?: boolean; /** he goes for the one before her nose every time, and never learns (without it: only while her ear is gentle, monarch.ts sharp) */ front?: boolean; /** he stands about so long by her before he goes to the flower (s) */ dawdles?: number; /** he hops too soon, by up to so many px, by his own dice */ slop?: number }, setting: 'normal' | 'easy' = 'normal', most = 150, watch?: (t: number, m: MonarchPiece['m'], p: { x: number; y: number; grounded: boolean }, D: DreamPiece, pad: Pad) => void, /** after she has read her last page, till the round is over */ after?: (q: MonarchPiece, p: { x: number; y: number }) => void, on?: MonarchOn) {
+  const sim = on?.sim ?? chairToy(MONARCH_TWO, monarchTwoLayout, setting), P = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces, q = on?.q ?? (P.find((k) => k.kind === 'monarch') as unknown as MonarchPiece), D = P.find((k) => k.kind === 'dream') as unknown as DreamPiece, m = q.m, p = sim.p;
   let climb: number | null = null, due = -1, hop = 0, hold = 0, asleep = 0, gone = 0, idle = 0, seed = h.seed ?? 1, soon = 0, low = 0, was = 0; let pickAt = 0; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; const B = D.row.blooms, dreams: number[] = [];
   for (let i = 0; i < most * 30 && m.mode !== 'won'; i++) {
     const t = i / 30, far = !!h.far || (!h.front && m.sharp); let pad: Pad = {}, thumb = true;
@@ -155,8 +158,8 @@ export interface RoundHand {
   stays?: number;
   seed?: number;
 }
-export function monarchThree(h: RoundHand, setting: 'normal' | 'easy' = 'normal', most = 150, watch?: (t: number, R: MonarchRound, p: { x: number; y: number; grounded: boolean }, pad: Pad, to: number | null) => void) {
-  const sim = chairToy(MONARCH_THREE, monarchThreeLayout, setting), q = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((k) => k.kind === 'monarch') as unknown as MonarchPiece, m = q.m as MonarchRound, p = sim.p, F = q.row.floor, A = q.row.boughs[0].y;
+export function monarchThree(h: RoundHand, setting: 'normal' | 'easy' = 'normal', most = 150, watch?: (t: number, R: MonarchRound, p: { x: number; y: number; grounded: boolean }, pad: Pad, to: number | null) => void, on?: MonarchOn) {
+  const sim = on?.sim ?? chairToy(MONARCH_THREE, monarchThreeLayout, setting), q = on?.q ?? ((sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((k) => k.kind === 'monarch') as unknown as MonarchPiece), m = q.m as MonarchRound, p = sim.p, F = q.row.floor, /** (where its wood begins: in the level it is the third) */ O = q.row.x0 - 60;
   const open = () => m.stops.filter((_, i) => !m.passes(i)).length;
   let to: number | null = null, looks = 0, hop = 0, hold = 0, due = -1, left = false, waits = 0, longest = 0;
   for (let i = 0; i < most * 30 && m.mode !== 'won'; i++) {
@@ -172,14 +175,14 @@ export function monarchThree(h: RoundHand, setting: 'normal' | 'easy' = 'normal'
       else { const now = h.at === 0 || (h.at === 4 ? m.dares() : m.tohim && m.up >= h.at); if (now && due < 0) due = t + h.late; if (left || (due >= 0 && t >= due)) { left = true; thumb = false; } }
     } else {
       left = false; due = -1; waits = 0;
-      const Q = m.stop(to), up = Q.row === 1, rise = F - p.y, high = rise > 100 && p.x < 1000;
+      const Q = m.stop(to), up = Q.row === 1, rise = F - p.y, px = p.x - O, qx = Q.x - O, high = rise > 100 && px < 1000;
       // (she has been there: he looks again)
       if (m.mode === 'hangs' && m.k === to && h.stays === undefined && open() > 1) to = null;
-      let x = Q.x;
-      if (up && rise < 170) { x = rise < 20 ? (p.x < 1150 ? 1330 : p.x < 1290 ? 420 : 1260) : 420; if (p.grounded && !hop && p.x < 1290 && (rise < 20 ? p.x > 1160 : rise < 90 ? p.x < 1070 : p.x < 880)) { hop = 5; hold = 6; } }
-      else if (!up && high && Q.x < 960) x = 140;
-      pad = Math.abs(x - p.x) < 12 ? {} : x > p.x ? { right: true } : { left: true };
-      if (x === Q.x && Math.abs(Q.x - p.x) < 70 && p.grounded && !hop) { hop = 5; hold = 7; }
+      let x = qx;
+      if (up && rise < 170) { x = rise < 20 ? (px < 1150 ? 1330 : px < 1290 ? 420 : 1260) : 420; if (p.grounded && !hop && px < 1290 && (rise < 20 ? px > 1160 : rise < 90 ? px < 1070 : px < 880)) { hop = 5; hold = 6; } }
+      else if (!up && high && qx < 960) x = 140;
+      pad = Math.abs(x - px) < 12 ? {} : x > px ? { right: true } : { left: true };
+      if (x === qx && Math.abs(qx - px) < 70 && p.grounded && !hop) { hop = 5; hold = 7; }
     }
     if (hop > 0 && --hop === 4) pad = { ...pad, press: true, jump: true, up: true };
     if (hold > 0) pad = { ...pad, jump: true };
@@ -188,4 +191,20 @@ export function monarchThree(h: RoundHand, setting: 'normal' | 'easy' = 'normal'
     watch?.(t, m, p, pad, to);
   }
   return { won: m.mode === 'won', t: q.log.at(-1)?.t ?? 0, pages: m.pages, taken: m.count.taken, dared: m.count.dared, longest: +longest.toFixed(1), hurts: q.log.filter((e) => e.what === 'hurt').length, log: q.log };
+}
+
+/** THE WHOLE LEVEL, her three rounds one after the other in their own place, from its start till it is won (tools/inspect/wayHands.ts asks how long it takes and whether he ever stands about): the hands above, each in the round he is
+ *  in. The quick one knows the fight; the ordinary one is 0.3 s late, gives or takes, and begins its hops up to 25 px off. */
+export function monarchLevel(setting: 'normal' | 'easy', w: 'quick' | 'typical', seed = 1) {
+  const sim = monarchToy(setting).sim, N = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((k) => k.kind === 'monarch') as unknown as MonarchNights, E = sim.e as unknown as { exitOn: boolean; fightWon?: boolean; input: { touchesDown: number; thumbsDown?: () => number } }, round = (): number => N.round;
+  // (played by the real touch, a thumb that only lies there is told by its count: which fingers are at rest is read off the phone's own clock, restingFinger.ts, and none is under this one)
+  if (E.input.thumbsDown) E.input.thumbsDown = () => E.input.touchesDown;
+  if (round() !== 0) throw new Error('the whole level, not a round of it');
+  const quick = w === 'quick', late = quick ? 0.15 : 0.3, over = () => E.exitOn || !!E.fightWon, on = (): MonarchOn => ({ sim, q: N.now }), won: boolean[] = [];
+  // (she carries him off, or goes: nothing is asked of him till he is in the next wood)
+  const till = (i: number) => { for (let k = 0; k < 30 * 40 && round() === i && !over(); k++) sim.frame({}); };
+  won.push(monarchPlay({ at: 2, late, shut: 2.2, climbs: true, ...(quick ? {} : { wobble: 0.05, seed }) }, setting, 200, undefined, on()).won); till(0);
+  if (round() === 1) { won.push(monarchTwo({ at: 2, late, seed, ...(quick ? {} : { slop: 25 }) }, setting, 200, undefined, undefined, on()).won); till(1); }
+  if (round() === 2) { won.push(monarchThree({ at: 2, late, on: 1 }, setting, 200, undefined, on()).won); till(2); }
+  return { won: won.length === 3 && won.every(Boolean) && over(), at: `round ${N.round + 1}, ${N.m.mode}, ${N.m.pages} pages, x ${Math.round(sim.p.x)}, y ${Math.round(sim.p.y)}, hp ${sim.p.hp}` };
 }
