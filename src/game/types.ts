@@ -76,7 +76,7 @@ export interface WorldInfo {
   bossTitle: string;
   bossQuote: string;
   /** its guardian's level, where nobody is to be fought: what it asks, on its card and on the map */
-  lair?: { goalWords: string; description: string };
+  lair?: { goalWords: string; description: string; /** no clock behind it either (LevelConfig.untimed) */ untimed?: true };
   ambientType: 'gentle_breeze' | 'river_flow' | 'deep_cave' | 'waterfall' | 'tropical_birds' | 'swamp_croaks' | 'ancient_echo' | 'twilight_crickets' | 'volcanic_hum' | 'thunderstorm';
 }
 

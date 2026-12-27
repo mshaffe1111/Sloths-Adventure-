@@ -25,8 +25,8 @@ import { DOT_SAYS, type MonarchRow } from './monarch.ts';
 import type { DreamPiece } from './pieces/dreamPiece.ts';
 import type { MonarchNights } from './pieces/monarchNights.ts';
 
-const open = (s: 'normal' | 'easy' = 'normal') => {
-  const sim = chairToy('8-79', layout810, s), e = sim.e as unknown as { pieces: Array<{ kind: string }>; currentStage: { room: { x0: number; x1: number } }; checkpoint: { x: number; y: number }; fightWon: boolean; runScore: number; loseLife: (r: string) => void };
+const open = (s: 'normal' | 'easy' = 'normal', sim = chairToy('8-79', layout810, s)) => {
+  const e = sim.e as unknown as { pieces: Array<{ kind: string }>; currentStage: { room: { x0: number; x1: number } }; checkpoint: { x: number; y: number }; fightWon: boolean; runScore: number; loseLife: (r: string) => void };
   return { sim, e, p: sim.p, q: e.pieces.find((k) => k.kind === 'monarch') as unknown as MonarchNights, D: e.pieces.find((k) => k.kind === 'dream') as unknown as DreamPiece };
 };
 /** the round he is in is won, and its last pictures have run */
@@ -159,4 +159,8 @@ test('her night is World 8\'s own (w8night), not the moonrise 8-2 plays before: 
   const { files, levels } = JSON.parse(readFileSync(new URL('./stageFiles.json', import.meta.url), 'utf8')) as { files: string[]; levels: Record<string, number[][]> }, skies = (id: string) => [...new Set(levels[id].flat().map((i) => files[i]).filter((f) => /w8(rise|night)-far/.test(f)))];
   assert.deepEqual(skies('8-10'), ['backdrops/w8night-far.webp']); assert.deepEqual(skies('8-2'), ['backdrops/w8rise-far.webp']);
   const art = readFileSync(new URL('./pictures/monarchArt.ts', import.meta.url), 'utf8'); assert.match(art, /wood\.sky\([^\n]*, true\);/); assert.match(art, /wood\.painted\(true\)/);
+});
+test('no clock behind her, as on 8-1 to 8-9: none for the level, none on the map; and three stars all the same, however long he sleeps', () => {
+  assert.equal(LVL().untimed, true); assert.equal(LVL().timeLimit, 0); assert.ok(generateAllLevels().filter((l) => l.worldIndex === 8).every((l) => l.untimed && l.timeLimit === 0), 'all of World 8');
+  for (const [hp, want] of [[5, 3], [3, 2]] as const) { const o = open('normal', new RealPlay('8-10', 1)); let stars = 0; (o.sim.e as unknown as { callbacks: { onVictory: (n: number) => void } }).callbacks.onVictory = (n) => { stars = n; }; for (let i = 0; i < 30 * 200; i++) o.sim.frame({}); wins(o); wins(o); o.p.hp = Math.round((hp / 5) * o.p.maxHp); wins(o); for (let i = 0; i < 30 * 40 && !stars; i++) o.sim.frame({}); assert.equal(stars, want, `${hp} of 5 hearts`); }
 });
