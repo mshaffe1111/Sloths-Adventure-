@@ -55,5 +55,10 @@ test('EVERY LEVEL THAT PAINTS ITS OWN PICTURE over the world (lay.ts ownLight) s
   const { DIRECT_LEVELS } = await import('./direct/registry.ts'), { RealPlay } = await import('./realPlay.ts');
   const own = Object.values(DIRECT_LEVELS).filter((l) => l.layouts[0].normal.ownLight).map((l) => l.id);
   assert.ok(own.length >= 2, own.join());
-  for (const id of own) { const e = new RealPlay(id, 1).e as unknown as { pieces: Parameters<typeof seenAfter>[0] }; assert.notEqual(seenAfter(e.pieces), 'wall', `${id}: its pieces lay a picture over everything and none says so (StagePiece.paintsOver)`); }
+  for (const id of own) {
+    const e = new RealPlay(id, 1).e as unknown as { pieces: Parameters<typeof seenAfter>[0]; collectibles: Array<{ type: string; own?: boolean }>; currentStage: { checkpoints?: Array<{ own?: boolean }>; endsSelf?: unknown } };
+    // (what a piece draws by itself, 8-2's petals, it puts where it likes)
+    const drawn = e.collectibles.filter((c) => !c.own && c.type !== 'exit_totem').length + (e.currentStage.checkpoints ?? []).filter((c) => !c.own).length;
+    assert.ok(!drawn || seenAfter(e.pieces) !== 'wall', `${id}: its pieces lay a picture over everything, ${drawn} things of the engine's lie in it, and none says so (StagePiece.paintsOver)`);
+  }
 });

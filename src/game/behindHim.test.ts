@@ -106,12 +106,12 @@ test('IT LOOKS INTO THE LAMP: once it has had him on this storey, it stays by th
   p.stand(1900, 0.2); assert.equal(p.b.misses, 0);
 });
 
-test('A SHY KNOT: the first time it is near him and he does not run from it, it stops, low; he goes over it, and it goes on; caught there, it is shy again; gone over once, never again from that knot', () => {
+test('A SHY KNOT: what comes out of it sits down there, however long he takes; he goes over it, and it goes on; caught there, it is shy again; gone over once, never again from that knot', () => {
   const shy: BehindRow = { ...ROW, knots: [{ x: 600, floor: F, shy: true }, { x: 1900, floor: F }], gates: [] };
   const p = play(shy), left = () => { for (let x = 600; x > 330; x -= 9.3) p.go(him(x, F, { facing: -1 })); }, over = (from: number, to: number) => { const n = Math.round(0.7 / DT); for (let k = 1; k <= n; k++) p.go(him(from + ((to - from) * k) / n, F - Math.sin((Math.PI * k) / n) * 110, { grounded: k === n, facing: 1 })); };
   const go = () => { p.stand(600, 0.2); left(); p.stand(330, 0.3); for (let k = 0; k < 60 && p.b.shyT < 0; k++) p.go(him(330)); };
   go(); assert.equal(saw(p.all, 'waits'), 1); const at = p.b.it!.x;
-  p.stand(330, 1); assert.equal(p.b.it!.x, at, 'it sits there');
+  p.stand(330, 9); assert.ok(p.b.it!.x === at && Math.abs(at - 600) < 45, 'it sits there, beside its knot');
   // (he runs into it: caught, and next time it sits there again)
   p.walk(330, at + 2); assert.ok(saw(p.all, 'zing') > 0); p.b.back();
   go(); assert.equal(saw(p.all, 'waits'), 2); const z = saw(p.all, 'zing');

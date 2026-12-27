@@ -87,7 +87,7 @@ export class BehindHimPiece implements StagePiece {
     for (const w of this.wisps) { w.t -= dt; w.y -= 26 * dt; } while (this.wisps.length && this.wisps[0].t <= 0) this.wisps.shift();
     { const s = this.row.sewn, to = s ? Math.max(0, Math.min(1, (it.knot - s.from) * s.each)) : 0; this.sewnTo = this.sewnTo < 0 ? to : this.sewnTo + Math.max(-1, Math.min(dt * 0.07, to - this.sewnTo)); }
     this.gates(dt, p);
-    if (this.out >= 0) { this.outside(dt, p); return; }
+    if (this.out >= 0) { this.outside(dt, p); this.outlook(host); return; }
     // IT HAS HIM: a moment, seen: what it lit still burns, and the thread burns back past him to the knot
     if (this.burn > 0) {
       this.burn -= dt;
@@ -211,9 +211,16 @@ export class BehindHimPiece implements StagePiece {
     const k = Math.min(1, dt * 7);
     F.x += (to + p.vx * 0.12 - F.x) * k; F.y += (p.y - 30 + Math.sin(host.t * 3.1) * 2.5 - F.y) * (p.grounded ? Math.min(1, dt * 9) : Math.min(1, dt * 5));
   }
+  /** upright, out of the door and to the end: the land before him, not the rock under him */
+  private outlook(host: PieceHost): boolean {
+    const p = host.player, v = host.view, way = v.h > v.w && this.row.gates.find((g) => g.out && p.x > g.x + 30 && p.y > g.top - 60 && p.y < g.floor + 40);
+    if (way) host.frame({ x0: p.x - 60, x1: p.x + 60, y0: way.floor - 260, y1: way.floor + 20, foot: 0.8, rate: 1.2 });
+    return !!way;
+  }
   /** sideways a lamp may hang over the picture while he waits at its gate: then the view holds both */
   private look(host: PieceHost) {
     const p = host.player, v = host.view;
+    if (this.outlook(host)) return;
     if (v.w <= v.h || !p.grounded) return;
     this.row.gates.forEach((g, k) => {
       if (g.out || this.up[k] > 0.9 || Math.abs(p.x - g.x) > 110 || Math.abs(p.y - g.floor) > 12) return;
@@ -389,7 +396,7 @@ export class BehindHimPiece implements StagePiece {
   private tower(ctx: CanvasRenderingContext2D, host: PieceHost) {
     const T = this.row.painted!, v = host.view, V = { x: v.x - 6, y: v.y - 6, w: v.w + 12, h: v.h + 12 }, floors = host.platforms, no = (q: (typeof floors)[number]) => !!q.broken || this.plats.includes(q);
     paintTower(ctx, V, T, floors, no);
-    this.mended ??= mends(T, floors.filter((q) => !no(q)), [...this.row.lanterns, ...this.row.knots.map((k) => ({ x: k.x, y: k.floor - 20 })), ...this.row.gates.flatMap((q) => Array.from({ length: Math.ceil((q.floor - q.top) / 90) }, (_, i) => ({ x: q.x, y: q.top + i * 90 }))), ...this.vines.flatMap((q) => Array.from({ length: Math.ceil((q.bottomY - q.topY) / 90) }, (_, i) => ({ x: q.x, y: q.topY + i * 90 }))), ...(this.row.sights ?? []).flatMap(({ x, floor }) => [{ x, y: floor - SIGHT.sill - 80 }, { x: x - 50, y: floor - SIGHT.sill - 20 }, { x: x + 50, y: floor - SIGHT.sill - 20 }])]);
+    this.mended ??= mends(T, floors.filter((q) => !no(q)), [...this.row.lanterns, ...this.row.knots.map((k) => ({ x: k.x, y: k.floor - 20 })), ...this.row.gates.flatMap((q) => Array.from({ length: Math.ceil((q.floor - q.top) / 90) }, (_, i) => ({ x: q.x, y: q.top + i * 90 }))), ...this.vines.flatMap((q) => Array.from({ length: Math.ceil((q.bottomY - q.topY) / 90) }, (_, i) => ({ x: q.x, y: q.topY + i * 90 }))), ...(this.row.sights ?? []).flatMap(({ x, floor }) => [{ x, y: floor - SIGHT.sill - 80 }, { x: x - 50, y: floor - SIGHT.sill - 20 }, { x: x + 50, y: floor - SIGHT.sill - 20 }, { x: x - 60, y: floor - SIGHT.sill - 165 }, { x: x + 60, y: floor - SIGHT.sill - 165 }])]);
     for (const m of this.mended) if (m.y > V.y - 60 && m.y < V.y + V.h + 80) thing(ctx, m.n, m.x, m.y, m.flip, 1, 0.8);
     for (const w of this.row.sights ?? []) drawSight(ctx, w, host.t, Math.max(0, this.sewnTo), true);
     if (this.row.cloth) paintWayOut(ctx, V, this.door, this.row.cloth.floor, this.door + 264);

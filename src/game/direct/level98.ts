@@ -126,8 +126,8 @@ export function level98(_s: Setting, way: Way98 = 'whole'): DirectLayout {
     }],
   };
 }
-/** the same level in its paint (ART-W6; threadPaint.ts): its piece paints the whole view, so nothing of a world's own lies under it or over it (as 8-2: ownLight; the flat drawing stands till the pictures are in) */
-export const paint98 = (s: Setting, way: Way98 = 'whole'): DirectLayout => { const L = level98(s, way), R = L.room!; return { ...L, lean: true, ownLight: true, /* (nobody says a word in it, and the one beside him is another) */ dotAway: true, beats: L.beats.map((b) => (b.behind ? { ...b, behind: { ...b.behind, painted: { x0: R.x0, x1: R.x1, top: LAST - 240, foot: F } } } : b)) }; };
+/** the same level in its paint (ART-W6; threadPaint.ts): its piece paints the whole view, so nothing of a world's own lies under it or over it (as 8-2: ownLight), and the flat drawing is gone */
+export const paint98 = (s: Setting, way: Way98 = 'whole'): DirectLayout => { const L = level98(s, way), R = L.room!; return { ...L, gray: undefined, lean: true, ownLight: true, /* (nobody says a word in it, and the one beside him is another) */ dotAway: true, beats: L.beats.map((b) => (b.behind ? { ...b, behind: { ...b.behind, painted: { x0: R.x0, x1: R.x1, top: LAST - 240, foot: F } } } : b)) }; };
 export const LEVEL_98: DirectLevel = { id: '9-8', layouts: [{ normal: paint98('normal'), easy: paint98('easy') }] };
 /** the shortest way through it that asks everything (from its left wall, as above) */
 const G = { cords: 3, shaft: 6, slide: 7, wicks: 8, dead: 9, run: 10, last: 11 } as const;

@@ -7,6 +7,7 @@ import { chairToy } from './direct/chairsToy.ts';
 import { behindLayout, behindPaintLayout, behindRoute, S98, THREAD98_TOY, type Way98 } from './direct/behindHarness.ts';
 import { by, level98 } from './direct/level98.ts';
 import { BEHIND, behindFaults } from './behindHim.ts';
+import { GameEngine } from './engine.ts';
 import type { RealPlay } from './realPlay.ts';
 import type { BehindHimPiece } from './pieces/behindHimPiece.ts';
 // @ts-ignore (a plain .mjs tool: it goes into the built page as text)
@@ -346,4 +347,13 @@ test('THE KNOT CALLS: he goes about on a new storey and has not come by its knot
   for (let k = 0; k < 30; k++) r.frame({ right: true });
   for (let k = 0; k < 40 && !q.it.it; k++) r.frame({});
   assert.ok(q.it.it, 'and now it comes');
+});
+
+test('THE LAND BEFORE HIM: upright, from the cloth to the door shut behind him, the ground stands low in the picture and the mountain has the rest (READ-1: the lower half was rock)', () => {
+  const { r, q, end } = open('last', 'normal'), h = hand98(r.e, behindRoute('last'), 'never', 1), e = r.e as unknown as { camera: { y: number }; zoom: number; viewCssW: number; viewCssH: number; introT: number; applyZoom(): void; updateCamera(): void };
+  e.updateCamera = (GameEngine.prototype as unknown as { updateCamera(): void }).updateCamera.bind(e); e.viewCssW = 390; e.viewCssH = 844; e.introT = 99; e.applyZoom();
+  let low = 1, n = 0;
+  for (let k = 0; k < 30 * 60 && !end.won; k++) { r.frame(h.pad()); if (q.cloth!.t > 1.5) { n++; low = Math.min(low, ((S98.last - e.camera.y) * e.zoom) / e.viewCssH); } }
+  assert.ok(end.won && n > 60 && e.viewCssH > e.viewCssW);
+  assert.ok(low > 0.7, `the ground at ${(low * 100).toFixed(0)}% of the picture`);
 });
