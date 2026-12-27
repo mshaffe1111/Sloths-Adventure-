@@ -439,11 +439,12 @@ export class DreamPiece implements StagePiece {
     }
     if (layer === 'front') { this.flowers(c, host, true); this.word(c); return; }
     if (this.lid > HILL.stirs + HILL.opens + HILL.looks + HILL.dark * 0.7) { c.fillStyle = '#17120f'; c.fillRect(v.x - 40, v.y - 40, v.w + 80, v.h + 80); return; }
-    this.picture(c, host, this.world);
     // the ring: in it the other world stands whole already
     // (it reaches the furthest corner just as his hands open: there is never a while with nothing happening)
-    const u = this.through(), q = this.hangs && this.row.blooms[this.hangs.i];
-    if (q && u > 0) this.ring(c, host, q.x, q.y, 34 + (Math.hypot(Math.max(q.x - v.x, v.x + v.w - q.x), Math.max(q.y - v.y, v.y + v.h - q.y)) - 34) * u ** 1.4, this.to(this.hangs!.i));
+    const u = this.through(), q = this.hangs && this.row.blooms[this.hangs.i], r = q && u > 0 ? 34 + (Math.hypot(Math.max(q.x - v.x, v.x + v.w - q.x), Math.max(q.y - v.y, v.y + v.h - q.y)) - 34) * u ** 1.4 : 0;
+    // (what the ring covers of this world is not painted under it: ENG-LIGHT)
+    if (r > 0) { c.save(); c.beginPath(); c.rect(v.x - 50, v.y - 50, v.w + 100, v.h + 100); c.arc(q!.x, q!.y, r - 3, 0, Math.PI * 2); c.clip('evenodd'); this.picture(c, host, this.world); c.restore(); } else this.picture(c, host, this.world);
+    if (r > 0) this.ring(c, host, q!.x, q!.y, r, this.to(this.hangs!.i));
     this.dot(c, host); if (this.world === 'awake') this.eyes(c);
     this.flowers(c, host, false);
     this.beetle(c, host);
