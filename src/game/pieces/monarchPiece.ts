@@ -284,7 +284,7 @@ export class MonarchPiece implements StagePiece {
   private wood(c: Ctx, host: PieceHost) {
     const m = this.m, p = host.player, P = this.paint;
     if (P && this.shut) return; // (his eyes are shut for good, and the wood behind them is not seen)
-    if (P && !this.row.flowers) { art.hall(c, host.view, host.t, this.row); if (this.r3) for (const q of this.row.perches) art.bed(c, q.x, q.y - 24); } // (round two is the flowers' own picture: pieces/dreamPiece.ts)
+    if (P && !this.row.flowers) { art.hall(c, host.view, host.t, this.row, this.lids * (1 - this.dream)); if (this.r3) for (const q of this.row.perches) art.bed(c, q.x, q.y - 24); } // (round two is the flowers' own picture: pieces/dreamPiece.ts)
     if (this.off) { const S = this.shown, to = S ? Math.sign(S.x - m.x) : 0, k = S && this.touch.t < 2.2 ? Math.min(1, this.touch.t * 6, (2.2 - this.touch.t) * 3) : 0; if (m.over && m.mode === 'settles') { this.her(c, m.x, m.y, { open: 1, flap: host.t * 9, f: m.perch!.x < m.x ? -1 : 1 }); return; } if (m.perch && !m.has) { c.save(); c.translate(m.x, m.y); c.rotate(-0.17 * to * k); c.translate(-m.x, -m.y); this.upside(c, m.x, m.y, { tight: k, looks: to * k, open: m.mode === 'settles' ? 0.9 : m.looks ? 0.75 : 0.3 * m.stir, flap: host.t * (m.looks ? 5 : 9), reads: m.mode === 'hangs' && !m.looks ? m.gives : 0, turns: m.stir > 0 ? 0 : this.turning(host.t), ears: m.ear, f: m.ear }); c.restore(); } return; }
     c.strokeStyle = '#46464e'; c.lineWidth = 6;
     for (const q of this.row.perches) { if (P) { if (Math.abs(q.x - host.view.x - host.view.w / 2) < host.view.w / 2 + 40) art.perch(c, q.x, q.y); continue; } c.beginPath(); c.moveTo(q.x - 16, q.y); c.lineTo(q.x - 9, q.y + 9); c.lineTo(q.x + 9, q.y + 9); c.lineTo(q.x + 16, q.y); c.stroke(); }

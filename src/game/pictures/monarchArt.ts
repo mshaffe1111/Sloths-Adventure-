@@ -18,7 +18,11 @@ export const painted = (): boolean => { const a = S.load(), b = wood.painted(tru
 
 type Col = readonly [number, number, number, number];
 /** HER HALL, awake: the night wood of 8-2, great trunks behind, her boughs before them, the forest's floor under it */
-export function hall(c: G, v: View, t: number, R: Row) {
+export function hall(c: G, v: View, t: number, R: Row, /** his lids come down in this very picture (0 to 1): the wood is painted only where his eye is open yet, and a dark hem at the glass's sides, where a hair of them stays free (ENG-LIGHT) */ shut = 0) {
+  if (shut > 0 && S.part('lidfur') && S.part('lashes')) {
+    const o = eyeOpen(v.h, shut) + 10; c.fillStyle = '#1a1230'; c.fillRect(v.x - 40, v.y - 40, 43, v.h + 80); c.fillRect(v.x + v.w - 3, v.y - 40, 43, v.h + 80);
+    c.save(); c.beginPath(); c.rect(v.x - 40, v.y + v.h / 2 - o, v.w + 80, 2 * o); c.clip(); hall(c, v, t, R); c.restore(); return;
+  }
   wood.sky(c, v, t, 'awake', R.floor, 0, 9, true);
   const { trees, posts } = grove(R);
   for (const q of trees) wood.tree(c, v, q, 'awake');
@@ -180,12 +184,14 @@ function lid(w: number, tall: number, upper: boolean): Lid | null {
 }
 /** (both are made as the level opens, under its title: never in the blink itself) */
 export const warmLids = (w: number, h: number): boolean => !!lid(w, h * 0.62, true) && !!lid(w, h * 0.62, false);
+/** half of what is open yet, in the middle of it (px of the world) */
+const eyeOpen = (h: number, shut: number): number => (h / 2) * (1 - Math.min(1, shut));
 /** HIS LIDS, from inside, `shut` 0 to 1: they come together as an eye does, at its corners first, and the last of the night he sees is in the middle, where he stands (the lead, 12-26: before it was brown and flat) */
 export function eyelids(c: G, w: number, h: number, shut: number) {
   if (shut <= 0) return; const s = Math.min(1, shut), up = lid(w, h * 0.62, true), low = lid(w, h * 0.62, false);
   if (!up || !low) { drawEyelids(c, w, h, shut); return; }
   // (half of what is open yet, in the middle; and how much less of it there is out at the corners)
-  const open = (h / 2) * (1 - s), k = Math.min(1, s / 0.45), round = 0.74 * k * k * (3 - 2 * k), edge = (u: number) => h / 2 - open * (1 - round * (2 * u - 1) ** 2) + 5 * s, N = 14, was = c.globalAlpha;
+  const open = eyeOpen(h, s), k = Math.min(1, s / 0.45), round = 0.74 * k * k * (3 - 2 * k), edge = (u: number) => h / 2 - open * (1 - round * (2 * u - 1) ** 2) + 5 * s, N = 14, was = c.globalAlpha;
   for (const q of [low, up]) {
     c.save(); if (q === low) { c.translate(w, h); c.rotate(Math.PI); }
     for (let i = 0; i < N; i++) {
