@@ -4,6 +4,7 @@
  */
 import { emberDots, inEmber, paintPosts, paintLamp, paintStep, paintWick, wearEmber } from '../emberPaint.ts';
 import { sound } from '../audio.ts';
+import { FONT_UI } from '../fonts.ts';
 import { drawEmber, drawGlow } from '../emberArt.ts';
 import { alone, askedOf, catches, helpLights, lostAt, lightEnd, SHOW, showing, stepPlay, litAt, newStand, ROAD, roundsOf, standNow, staysLit, stepStand, type Lamp, type LampRoadRow, type LampStand, type StandRun, type Throw } from '../lampRoad.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
@@ -445,7 +446,7 @@ export class LampRoadPiece implements StagePiece {
     if (inEmber()) { ctx.globalAlpha = 0.12 + 0.88 * Math.min(1, last * 2); paintStep(ctx, m.x, m.floor); ctx.globalAlpha = 1; return; }
     ctx.fillStyle = '#9c7f58'; ctx.fillRect(m.x - 66, m.floor - 5, 132, 9);
     ctx.fillStyle = '#b49a72'; ctx.fillRect(m.x - 62, m.floor + 18, 124, 48);
-    ctx.fillStyle = '#2b2320'; ctx.textAlign = 'center'; ctx.font = '800 21px Outfit, sans-serif'; ctx.fillText('WELCOME', m.x, m.floor + 40); ctx.font = '700 11px Outfit, sans-serif'; ctx.fillText('GO AWAY', m.x, m.floor + 57); ctx.textAlign = 'start';
+    ctx.fillStyle = '#2b2320'; ctx.textAlign = 'center'; ctx.font = `800 21px ${FONT_UI}`; ctx.fillText('WELCOME', m.x, m.floor + 40); ctx.font = `700 11px ${FONT_UI}`; ctx.fillText('GO AWAY', m.x, m.floor + 57); ctx.textAlign = 'start';
   }
 }
 export const LAMP_ROAD_PIECE: PieceKind = { id: 'lampRoad', start: (stage) => (stage.lampRoad ? wearEmber(!stage.gray) : 0, stage.lampRoad ? new LampRoadPiece(stage.lampRoad) : null) };
