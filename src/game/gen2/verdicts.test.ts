@@ -244,7 +244,8 @@ test('the verdict path holds no closed-form figure: reach.ts and verdicts.ts nam
 const MAIN: Record<string, [string, string]> = {
   // (the case asks that a ROLLED stage builds as on live main. 5-7, 6-7 and 7-1 stood here until each was laid by hand (12-22 to 12-24); 8-5's and 8-9's hashes
   //  were taken on main e5ffee51b itself, 12-24. When they are laid by hand too this needs the next stage still rolled, its hashes taken on main the same way)
-  '8-5 normal': ['bd499e5fe3208840', '47119aaddc08b711'], '8-5 easy': ['174aa6aca3d2253f', '624958550a454fe8'],
+  // (8-5's rolls were picked anew on 12-26, tools/gen2/curate.ts: its hashes taken on main b0cafde91 itself with only the new table put in; with the old one it gave the four before, qa-reports/ENG-W6MUD/curate-8-5)
+  '8-5 normal': ['a8395cbcbbca94b4', '44b3b0f7ebaed406'], '8-5 easy': ['667932ee5ecd5d47', '621339cd202d9a76'],
   '8-9 normal': ['46ecdf4e18c219a0', 'a97275007139cd89'], '8-9 easy': ['45240bc37d4e2934', '306344b0463c2c18'],
 };
 const h = (x: unknown) => createHash('sha256').update(JSON.stringify(x)).digest('hex').slice(0, 16);

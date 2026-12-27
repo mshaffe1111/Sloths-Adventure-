@@ -343,24 +343,24 @@ function gateBody(img: HTMLImageElement, f: ArtFrame, foot: (typeof GATE_FOOT)[n
  * A world's exit gate with its foot's middle at (0, ground): shut while the stage's goal is not done, open after, warm light breathing
  * out of the way through.
  */
-export function drawGateArt(ctx: CanvasRenderingContext2D, world: number, ground: number, locked: boolean, t: number): boolean {
+export function drawGateArt(ctx: CanvasRenderingContext2D, world: number, ground: number, locked: boolean, t: number, /** how far it has its light (Collectible.lit) */ lit = 1): boolean {
   const g = GATE_FRAMES[gateWorld(world)];
   const img = g ? sheetFor(gateUrl(world), true) : null;
   if (!img) return false;
   const f = locked ? g.shut : g.open, foot = GATE_FOOT[gateWorld(world)];
-  if (!locked) glow(ctx, '255,222,140', 0, ground - GATE_H * 0.42, GATE_H * 0.42, 0.55 + 0.15 * Math.sin(t * 2.2));
+  if (!locked) glow(ctx, '255,222,140', 0, ground - GATE_H * 0.42, GATE_H * 0.42, (0.55 + 0.15 * Math.sin(t * 2.2)) * lit);
   if (foot) {
     const c = gateBody(img, f, foot, locked), k = GATE_H / f.h;
     // (its posts' feet a little down in the turf)
     if (c) ctx.drawImage(c, -f.ax * k, ground + (foot.sinks ?? 4) - foot.y * k, f.w * k, foot.y * k);
   } else blitAt(ctx, img, f, 0, ground, GATE_H);
-  if (!locked) {
+  if (!locked && lit > 0) {
     // (motes drifting up out of the way through)
     ctx.save();
     ctx.fillStyle = '#fef08a';
     for (let i = 0; i < 6; i++) {
       const ph = (t * 0.4 + i * 0.17) % 1;
-      ctx.globalAlpha = Math.sin(ph * Math.PI) * 0.8;
+      ctx.globalAlpha = Math.sin(ph * Math.PI) * 0.8 * lit;
       ctx.beginPath();
       ctx.arc(Math.sin(i * 2.1 + t * 0.8) * 30, ground - 40 - ph * GATE_H * 0.6, 2.2, 0, Math.PI * 2);
       ctx.fill();

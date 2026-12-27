@@ -171,10 +171,10 @@ test('the engine stops him at the shrine, so nothing in a hand-built stage lies 
     if (DIRECT_LEVELS[id]) directSeen.add(id);
     for (const [s, st] of builds(id, plan)) {
       if (st.config.objectiveType === 'ascent' || !(st.exitTotemX > 0)) continue;
-      // (beyond is the way he travels at the end, as the level check and the engine's wall have it. A stage that goes UP has no wall at its shrine: there all of it has to lie
+      // (beyond is the way he travels at the end, as the level check and the engine's wall have it. A stage that goes UP, or nowhere (`stay`), has no wall at its shrine: there all of it has to lie
       //  inside the walls it does have; 6-4 goes out and comes home, and its door is at its left: DIRECT-64)
       const travel = st.config.travel ?? 'right', ahead = travel === 'left' ? -1 : 1, walls = MODES[travel].bounds({ levelWidth: st.config.levelWidth, exit: { x: st.exitTotemX, y: st.exitTotemY }, spawn: { x: st.spawnX, y: st.spawnY } });
-      const past = st.collectibles.filter((c) => c.type !== 'exit_totem' && (travel === 'up' ? c.x < walls.minX || c.x > walls.maxX : (c.x - st.exitTotemX) * ahead > PAST_SHRINE));
+      const past = st.collectibles.filter((c) => c.type !== 'exit_totem' && (travel === 'up' || travel === 'stay' ? c.x < walls.minX || c.x > walls.maxX : (c.x - st.exitTotemX) * ahead > PAST_SHRINE));
       assert.equal(past.length, 0, `${id} ${s}: ${past.map((c) => `${c.type} at ${Math.round(c.x)}`).join(', ')} past the shrine at ${Math.round(st.exitTotemX)}`);
     }
   }
@@ -202,6 +202,13 @@ test("the level check's 'past the shrine' is the engine's own wall, whichever wa
     assert.ok(past(9998), `${travel}: a flower beyond the shrine (x ${beyond}, shrine ${st.exitTotemX}) is refused`);
     assert.equal(at(before), true, `${travel}: he can reach x ${before}`);
     assert.equal(past(9997), false, `${travel}: a flower before the shrine (x ${before}) is not called past it`);
+  }
+  // (and where the engine has no wall at the shrine, the check knows of none: a stage that goes up, one that goes nowhere)
+  for (const travel of ['up', 'stay'] as const) {
+    const st = { ...base, config: { ...base.config, travel }, collectibles: [...base.collectibles] }, beyond = st.exitTotemX + PAST_SHRINE + 120;
+    const wall = MODES[travel].bounds({ levelWidth: st.config.levelWidth, exit: { x: st.exitTotemX, y: st.exitTotemY }, spawn: { x: st.spawnX, y: st.spawnY } }); assert.ok(wall.maxX > beyond, `${travel}: no wall keeps him from x ${beyond}`);
+    st.collectibles.push({ id: 9998, type: 'flower', x: beyond, y: st.exitTotemY - 34, collected: false, bobPhase: 0 });
+    assert.ok(!validateStage(st as never).errors.some((e) => e.includes('#9998 ') && /past the shrine/.test(e)), `${travel}: a flower beyond the shrine is not refused`);
   }
 });
 

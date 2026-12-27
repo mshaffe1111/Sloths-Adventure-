@@ -53,6 +53,6 @@ Take by take: a recording that did not stand out was not touched, or less. A gua
 | at | what | effects against the music's loudest, before the mixer |
 |---|---|---|
 | 0:00 | 1-8, the chase sets off, BEFORE | 5.4 over |
-| 0:09 | the same, AFTER | 0.3 under |
-| 0:18 | 3-2, he fights the ocelot, BEFORE | 5.6 over |
-| 0:28 | the same, AFTER | 2.3 under |
+| 0:08 | the same, AFTER | 0.3 under |
+| 0:16 | 3-2, he fights the ocelot, BEFORE | 5.6 over |
+| 0:25 | the same, AFTER | 2.3 under |
