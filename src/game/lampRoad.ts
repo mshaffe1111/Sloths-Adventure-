@@ -67,7 +67,7 @@ export const ROAD = {
   /** helped so at so many stands, one after the other: from then on after one less */
   tired: 2,
   /** rounds: the next begins so long after the last thing is gone (s) */
-  rounds: 0.15,
+  rounds: 0.15, /** ... it has cost him more hearts there than this: from then on each glows so much longer before it comes (s) */ sore: 3, slower: 0.5,
   /** the dark comes up behind him this fast, and is gone again so fast (px/s) */
   dusk: 560, dawn: 1700,
   /** where they do what he did: so many in a row that lit nothing, and what comes is what a cold lamp there still needs */
@@ -88,14 +88,14 @@ export interface Did { kind: FireKind; t: number; /** the lamp it is thrown for 
 export interface StandRun {
   /** when each lamp was lit (s in the piece's own time), or -1 */ lit: number[]; done: boolean; /** when he first stood at it */ since: number; next: number; turn: number; hits: number;
   /** so many in a row have gone by him and lit nothing */ wasted: number;
-  /** `rounds`: the last lamp here was lit by help */ byHelp: boolean;
+  /** `rounds`: the last lamp here was lit by help */ byHelp: boolean; /** ... so many have had him there that cost a heart */ sore: number;
   /** a coal has gone by under a wick of this stand */ under: boolean;
   /** `copies`: what he did here, since they last came; and what is to come, and when */ acts: Did[]; queue: Did[]; /** ... how often he has been asked, and when last */ asked: number; askedAt: number;
   /** `shows`: how far they are */ play: Play;
 }
 /** the light goes first: this round, his next thing in it, and since when (s) it shows, waits for him, or is glad; how often it has shown it */
 export interface Play { round: number; i: number; phase: 'shows' | 'waits' | 'glad'; t: number; tries: number; thrown: boolean }
-export const newStand = (s: LampStand): StandRun => ({ lit: s.lamps.map(() => -1), done: false, since: -1, next: 0, turn: 0, hits: 0, wasted: 0, byHelp: false, under: false, acts: [], queue: [], asked: 0, askedAt: -9, play: { round: 0, i: 0, phase: 'shows', t: -1, tries: 0, thrown: false } });
+export const newStand = (s: LampStand): StandRun => ({ lit: s.lamps.map(() => -1), done: false, since: -1, next: 0, turn: 0, hits: 0, wasted: 0, byHelp: false, sore: 0, under: false, acts: [], queue: [], asked: 0, askedAt: -9, play: { round: 0, i: 0, phase: 'shows', t: -1, tries: 0, thrown: false } });
 /** WHERE THEY FIRST DO WHAT HE DID (`tells`): no lamp burns yet, so one thing at a time, and it is answered alone */
 export const alone = (s: LampStand, r: StandRun): boolean => !!s.tells && r.lit.every((a) => a < 0);
 /** WHERE IT IS BEHIND HIM NOTHING PLAYS ITSELF (the lead, 12-27): one leaps over him after so many hits, then they count again from none; and does the lamp it gets to stay lit? On Normal never: it flares, goes out, and he is asked again. On Easy it does, but never two in a row: the next is his own */

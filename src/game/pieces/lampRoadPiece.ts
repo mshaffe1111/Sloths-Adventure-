@@ -93,7 +93,7 @@ export class LampRoadPiece implements StagePiece {
     if (what === 'touch') this.bumped = this.t;
     if (!n || this.met.has(q)) return;
     if (what === 'end') n.r.wasted++;
-    if (what === 'touch') { n.r.hits++; this.bumped = this.t; return; }
+    if (what === 'touch') { n.r.hits++; if (!q.spec.teach) n.r.sore++; this.bumped = this.t; return; }
     if (what === 'past' && !n.s.stream) n.r.turn++;
   }
   /** has it come to a wick */
@@ -198,7 +198,7 @@ export class LampRoadPiece implements StagePiece {
     const pace = fireSpeed({ speed: ROAD.speed }, host.easy), wait = s.brisk ? 0 : (ROAD.far - far) / pace, one = !!s.brisk && !r.queue.length && !this.fires.list.length, teach = s.teach || (s.rounds && roundsOf(s)[0].some((q) => q.k === throws[0].k));
     const all = throws.map((q) => { const back = q.k !== undefined && !!s.lamps[q.k].by, from = back ? s.behind! - far : this.end + far, cold = s.lamps.filter((l, k) => r.lit[k] < 0 && !!l.by === back).map((l) => l.x); return { q, back, from, to: back ? Math.max(p.x, ...cold) + 200 : Math.min(p.x, ...cold) - 200, off: Math.abs(from - p.x) }; }), most = Math.max(s.behind === undefined || one ? 0 : far + this.end - s.behind, ...all.map((a) => a.off));
     for (const { q, back, from, to, off } of all) {
-      const longer = wait + (most - off) / pace + (q.after ?? 0);
+      const longer = wait + (most - off) / pace + (q.after ?? 0) + (s.rounds && r.sore > ROAD.sore ? ROAD.slower : 0);
       this.fires.send({ kind: q.kind, y, side: 1, from, to, speed: ROAD.speed, ...(longer > 0 ? { wait: longer } : {}), ...(teach ? { teach: true as const } : {}), ...(leaps ? { leaps: true as const } : {}) }, host);
       if (s.behind !== undefined && back !== this.over.back) this.over = { back, t: 0 };
     }
