@@ -106,6 +106,36 @@ test('IT LOOKS INTO THE LAMP: once it has had him on this storey, it stays by th
   p.stand(1900, 0.2); assert.equal(p.b.misses, 0);
 });
 
+test('A SHY KNOT: the first time it is near him and he does not run from it, it stops, low; he goes over it, and it goes on; caught there, it is shy again; gone over once, never again from that knot', () => {
+  const shy: BehindRow = { ...ROW, knots: [{ x: 600, floor: F, shy: true }, { x: 1900, floor: F }], gates: [] };
+  const p = play(shy), left = () => { for (let x = 600; x > 330; x -= 9.3) p.go(him(x, F, { facing: -1 })); }, over = (from: number, to: number) => { const n = Math.round(0.7 / DT); for (let k = 1; k <= n; k++) p.go(him(from + ((to - from) * k) / n, F - Math.sin((Math.PI * k) / n) * 110, { grounded: k === n, facing: 1 })); };
+  const go = () => { p.stand(600, 0.2); left(); p.stand(330, 0.3); for (let k = 0; k < 60 && p.b.shyT < 0; k++) p.go(him(330)); };
+  go(); assert.equal(saw(p.all, 'waits'), 1); const at = p.b.it!.x;
+  p.stand(330, 1); assert.equal(p.b.it!.x, at, 'it sits there');
+  // (he runs into it: caught, and next time it sits there again)
+  p.walk(330, at + 2); assert.ok(saw(p.all, 'zing') > 0); p.b.back();
+  go(); assert.equal(saw(p.all, 'waits'), 2); const z = saw(p.all, 'zing');
+  over(at - 90, at + 90); assert.equal(saw(p.all, 'zing'), z, 'over it'); assert.ok(p.b.shyT < 0, 'and it goes on');
+  p.b.back(); p.stand(600, 0.2); left(); p.stand(330, 0.4); assert.equal(saw(p.all, 'waits'), 2, 'never again');
+});
+
+test('TOO SOON IS SAID: a lantern he touches before he has the thread clinks and does nothing, and the light goes at once to the knot; two passes under the wicks in one breath are one, a loop each, and the second clinks', () => {
+  const b = new Behind({ knots: [{ x: 100, floor: F }, { x: 900, floor: F - 400 }], lanterns: [{ x: 600, y: F - 440 }], gates: [] }, BEHIND.late, BEHIND.burns), all: BehindEvent[] = [], go = (x: number, y: number) => all.push(...b.step(DT, { ...him(x, y), grounded: true }));
+  go(100, F); for (let x = 500; x <= 600; x += 9) go(x, F - 400);
+  assert.ok(b.afar && all.some((e) => e.what === 'dull') && !all.some((e) => e.what === 'passes'));
+  go(605, F - 400); assert.ok(b.guide, 'the light sets off');
+  const p = play({ knots: [{ x: 100, floor: F }, { x: 1900, floor: F }], lanterns: [{ x: 500, y: F - 40, wicks: 3 }], gates: [] });
+  p.stand(100, 0.2); p.walk(100, 560); assert.equal(p.b.loops[0].length, 1);
+  p.walk(560, 430); assert.equal(p.b.loops[0].length, 1); assert.equal(saw(p.all, 'dull'), 1);
+  p.walk(430, 200); p.walk(200, 560, 500); assert.equal(p.b.loops[0].length, 2);
+  p.b.back(); assert.equal(p.b.loops[0].length, 0);
+});
+
+test('A LAMP IT LOOKS INTO: it stays by it, on his first try too, and the way to the gate is his for so much longer', () => {
+  const time = (looks?: number) => { const p = play({ knots: [{ x: 500, floor: F }, { x: 1900, floor: F }], lanterns: [{ x: 300, y: F - 40, looks }], gates: [{ x: 160, top: F - 200, floor: F, by: [0] }] }); p.stand(500, 0.3); p.walk(500, 190); for (let k = 0; k < 200 && !saw(p.all, 'zing'); k++) p.go(him(190)); return p.all.find((e) => e.what === 'zing')!.t - p.all.find((e) => e.what === 'lights')!.t; };
+  assert.ok(Math.abs(time(0.9) - time() - 0.9) < 0.07);
+});
+
 test('A LAMP THAT RIDES rides home and stays there once it has had him three times on its storey: no jump in its ride, and a hop under it lights it', () => {
   const ride: BehindRow = { knots: [{ x: 700, floor: F }, { x: 1900, floor: F }], lanterns: [{ x: 300, y: F - 40, rides: { x1: 480 } }, { x: 300, y: F - 900, rides: { x1: 480 } }], gates: [{ x: 160, top: F - 200, floor: F, by: [0] }] };
   const p = play(ride), at: Array<{ t: number; x: number }> = [], far = (k: number) => Math.max(...[0, 0.4, 0.8, 1.2, 1.6, 2, 2.4, 2.8].map((s) => p.b.where(k, s)));

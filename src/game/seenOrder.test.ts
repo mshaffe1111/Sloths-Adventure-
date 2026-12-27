@@ -49,3 +49,11 @@ test("NO PIECE OF WORLD 7'S LEVELS FILLS THE VIEW AFTER THE FLAGS WITHOUT SAYING
     assert.deepEqual(unsaid([...e.pieces, wall], e.pieceHost, flags.slice(0, 1)), ["a planted wall on 'world'"], id); assert.deepEqual(unsaid([{ ...wall, paintsOver: 'world' } as StagePiece], e.pieceHost, flags.slice(0, 1)), []);
   }
 });
+
+test('EVERY LEVEL THAT PAINTS ITS OWN PICTURE over the world (lay.ts ownLight) says in which layer, so flags, petals and finds are drawn after it (9-8, 12-26: thirty-five petals lay behind its tower). Whether each is really seen: tools/perf/thingsee.mjs', async () => {
+  await import('./headlessDom.ts');
+  const { DIRECT_LEVELS } = await import('./direct/registry.ts'), { RealPlay } = await import('./realPlay.ts');
+  const own = Object.values(DIRECT_LEVELS).filter((l) => l.layouts[0].normal.ownLight).map((l) => l.id);
+  assert.ok(own.length >= 2, own.join());
+  for (const id of own) { const e = new RealPlay(id, 1).e as unknown as { pieces: Parameters<typeof seenAfter>[0] }; assert.notEqual(seenAfter(e.pieces), 'wall', `${id}: its pieces lay a picture over everything and none says so (StagePiece.paintsOver)`); }
+});

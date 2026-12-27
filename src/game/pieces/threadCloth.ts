@@ -54,7 +54,7 @@ export class ThreadCloth {
     const was = this.t;
     this.t += dt * this.rate;
     p.vx = 0; p.facing = 1;
-    host.frame({ x0: this.x - CLOTH.stops - 70, x1: this.x + CLOTH.w / 2 + 30, y0: this.floor - CLOTH.h - 40, y1: this.floor + 26 });
+    host.frame({ x0: this.x - CLOTH.stops - 70, x1: this.x + CLOTH.w / 2 + 30, y0: this.floor - CLOTH.h - 40, y1: this.floor + 26, /* (upright he stands low in the picture: under him is only rock) */ foot: 0.74 });
     // (its own small sound, all the while it sews: a stitch, and a stitch)
     if (this.t > T1 && this.t < T2 && Math.floor(this.far * 34) !== this.ticks) { this.ticks = Math.floor(this.far * 34); sound.playStep(); }
     if (was < T2 && this.t >= T2) { this.rate = 1; sound.playPuzzle('chime'); }
