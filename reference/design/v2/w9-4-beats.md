@@ -8,12 +8,12 @@ Harder by what it teaches, asked in new ways and together; Easy keeps the stair,
 | 3 | the block | where I stand is how high it flies | |
 | 4 | two cords | which one: the petal's, or the way | |
 | 5 | they do what I do | nothing flies till HE hops or ducks; two small lanterns want a low one, the tall lamp a high one | it asks him, and never does it for him. His first hop or duck is answered alone, big and at once, and the answer itself is what flies (READ-2, 12-27); Dot, if he stands or two came to nothing: "It does what you do! Hop. Now duck." |
-| 6 | **IT IS BEHIND ME (the turn)** | the lanterns by the way go out one by one up to his back; a light leaps over his head; he stands in the last of the light, dark on both sides. One from behind lights a lamp BEFORE him; then one from in front; then two at once, one from each side; at last a low one, and as he lands a high one from the other side | all of it (Easy: without the last pair) |
+| 6 | **IT IS BEHIND ME (the turn)** | the lanterns by the way go out one by one up to his back; a light leaps over his head; he stands in the last of the light, dark on both sides. One from behind lights a lamp BEFORE him; then one from in front; then two at once, one from each side; at last a low one, and as he lands a high one from the other side | all of it (Easy: without the last pair). It never plays itself (the lead, 12-27): after two hits one leaps high over him, its bowl flares and goes out, and he is asked again; on Easy such a lamp counts, never two in a row |
 | 7 | on the run | seven, was five; two of them have the next one close behind | a third longer |
 | 8 | the stair | each step lights its own lamp | under fire: every 1.2 s one, high, high, low, while he climbs too |
 | 9 | the light goes first | its tune stands in the dark, small till he has done it | two, three, three things (Easy: one, two, two) |
-| 10 | five, and they are mine | his own tune | it is dark behind him again: they come in turns from both sides, and quicker after a duck |
-| 11 | the slow coal | a small light at the pole shows where a tap would send it now; in the bowl, the light is big. The very first one lies down at his foot, he bends and looks at it, and Dot says: "Tap to hit it back!" | |
+| 10 | five, and they are mine | his own tune | it is dark behind him again: they come in turns from both sides, and quicker after a duck; 3 to 4 s from lamp to lamp |
+| 11 | the slow coal | a small light at the pole shows where a tap would send it now; in the bowl, the light is big. The very first one lies down at his foot, he bends and looks at it; five seconds without a tap, and Dot says: "Tap to hit it back!" | |
 | 12 | who it was | two big eyes in the dark and a forgotten claw; they see him, blink, and are gone. Then WELCOME, GO AWAY as before | |
 
 ---

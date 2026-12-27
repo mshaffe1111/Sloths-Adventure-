@@ -41,8 +41,9 @@ export const FIRE = {
   lowHit: 0.62, tuck: 13,
   /** he has ducked for one: he stays down till it is over him, though his thumb has lifted, if it is there within this (s) */
   stays: 1.1,
-  /** one that leaps: from so near on (px), so high over its line at the top (px) */
-  leapNear: 130, leapUp: { low: 118, high: 52 },
+  /** ONE THAT LEAPS OVER HIM (help) IS SEEN TO BE HELP (the lead, 12-27): from so near on (px) it goes up, this high over the ground he stood on (px), well over the top of his highest hop (his feet 98 up, his head 78 over them),
+   *  and never nearer over his head, wherever he is, than this (px); so fast up and down (px/s). Till it is that high it does not come in over him: nothing ever flies through him */
+  leapNear: 250, leapTop: 236, leapOver: 24, leapUp: 1000,
   /** a bump: back from it and up (px/s) */
   bumpX: 170, bumpY: 280,
 } as const;
@@ -67,14 +68,24 @@ export function fireTouches(x: number, y: number, h: FireHim, s: Pick<FireThrow,
   return (x - cx) ** 2 + (y - cy) ** 2 < r * r;
 }
 
+/** over him it is this high at the least (world y): clear of his head wherever that is now */
+const clearOf = (h: FireHim) => h.y - FIRE.stand - FIRE.r - FIRE.leapOver;
+/** one step of one that leaps over him: up first, then over, then down again to its line */
+function leaps(q: Fire, dt: number, him: FireHim) {
+  const line = fireY(q.spec), way = Math.sign(q.vx), wide = FIRE.r + FIRE.half + 14, to = q.x + q.vx * dt, d = Math.abs(to - him.x) / FIRE.leapNear, up = Math.min(q.spec.y - FIRE.leapTop, clearOf(him)), want = d < 1 ? line + (up - line) * Math.cos((d * Math.PI) / 2) ** 0.6 : line, near = Math.abs(to - him.x) < wide;
+  // (he comes up under it, off a stone: it gives way at once)
+  const goes = near || (him.x - to) * way > 0 && Math.abs(to - him.x) < wide + 70 ? Math.min(want, up) : want;
+  q.y += Math.max(-FIRE.leapUp * dt, Math.min(FIRE.leapUp * dt, goes - q.y));
+  if (near && q.y > clearOf(him)) { if (Math.abs(q.x - him.x) < wide) q.y = clearOf(him); else return; }
+  q.x = to;
+}
 /** one step; what happened */
 export function stepFire(q: Fire, dt: number, him: FireHim, easy: boolean): 'out' | 'touch' | 'past' | 'end' | null {
   if (q.phase === 'gone') return null;
   q.t += dt;
   if (q.phase === 'glow') { if (q.t < fireGlow(easy, q.spec)) return null; q.phase = 'fly'; q.t = 0; return 'out'; }
   const was = q.x;
-  q.x += q.vx * dt;
-  if (q.spec.leaps) { const d = Math.abs(q.x - him.x) / FIRE.leapNear; q.y = fireY(q.spec) - (d < 1 ? FIRE.leapUp[q.spec.kind] * Math.cos((d * Math.PI) / 2) ** 0.7 : 0); }
+  if (q.spec.leaps) leaps(q, dt, him); else q.x += q.vx * dt;
   // (between two steps it never jumps through him)
   if (!q.hit && !q.spec.leaps) for (let i = 1; i <= 3; i++) if (fireTouches(was + ((q.x - was) * i) / 3, q.y, him, q.spec)) { q.hit = true; q.phase = 'gone'; return 'touch'; }
   if (!q.past && (q.x - him.x) * Math.sign(q.vx) > FIRE.r + FIRE.half) { q.past = true; return 'past'; }

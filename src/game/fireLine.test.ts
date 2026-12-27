@@ -7,7 +7,7 @@ import { chairToy } from './direct/chairsToy.ts';
 import type { DirectLayout } from './direct/lay.ts';
 import { LEVEL_94, level94Layout, MEETS_94, RUN_94, S94, STANDS_94, stands94, WORDS_94 } from './direct/level94.ts';
 import { FIRE, fireAsks, fireFaults, fireGlow, fireRoom, fireTouches, newFire, stepFire, type FireKind, type FireRow } from './fireLine.ts';
-import { alone, askedOf, catches, copyOf, litAt, needs, ROAD, roadFaults, wantOf, type LampStand } from './lampRoad.ts';
+import { alone, askedOf, catches, copyOf, litAt, needs, ROAD, roadFaults, SHOW, wantOf, type LampStand } from './lampRoad.ts';
 import type { FirePiece } from './pieces/firePiece.ts';
 import type { LampRoadPiece } from './pieces/lampRoadPiece.ts';
 import { PHYS } from './physics.ts';
@@ -252,11 +252,32 @@ test('the high wick: from the floor one goes under it and it stays cold, and onl
 });
 test('nobody is held for ever: he only stands there, or only begins, and every coal has him; after two (three where a touch costs nothing) the next one leaps over him, and his lamp is lit; helped so at two stands running, after one; and who does the next by himself is as well trusted as ever', () => {
   const lasts = (o: ReturnType<typeof road>, k: number, s: LampStand) => { let n = 0; while (!o.R.runs[k].done && n++ < 30 * 70) { if (n % 40 === 0) begins(o, k); else o.r.frame({ left: o.r.p.x > s.x0 + 140, right: o.r.p.x < s.x0 + 50 }); } return o.R.fires.log.filter((q) => q.what === 'touch').length; };
-  for (const set of SETS) for (const [k, s] of ROADS[set].entries()) if (!s.on && !s.shows) {
+  for (const set of SETS) for (const [k, s] of ROADS[set].entries()) if (!s.on && !s.shows && !s.rounds) { // (where it is behind him nothing plays itself: the test below)
     const o = road(set); o.r.safe = true; at(o, k); const n = lasts(o, k, s); assert.ok(o.R.runs[k].done, `${set}, stand ${k + 1}`); assert.ok(s.copies || s.lamps.length > 2 ? n >= ROAD.lets && n <= 9 : n === ROAD.lets + (s.teach ? 1 : 0), `${set}, stand ${k + 1}: ${n}`);
   }
   const o = road('normal'), h = o.R as unknown as { helped: number }; o.r.safe = true; h.helped = ROAD.tired; at(o, 1); assert.equal(lasts(o, 1, ROADS.normal[1]), ROAD.lets - 1 + 1); assert.equal(h.helped, ROAD.tired + 1);
   const q = road('normal'), g = q.R as unknown as { helped: number }; at(q, 1); g.helped = 1; let n = 0; while (!q.R.runs[1].done && n++ < 900) answers(q); assert.ok(q.R.runs[1].done); assert.equal(g.helped, 0);
+});
+test('THE TURN NEVER PLAYS ITSELF: a hand that never hops, or only ever ducks, does not get through it, on Normal not to one lamp; one leaps over him for two hits, its bowl flares and goes out, and he is asked again; on Easy a lamp of help counts, never two in a row', () => {
+  for (const set of SETS) for (const how of ['stands', 'ducks'] as const) {
+    const o = road(set), own = o.R.runs[RING]; o.r.safe = true; at(o, RING); for (let i = 0; i < 30 * 90; i++) o.r.frame({ down: how === 'ducks' && i % 40 < 25 });
+    const lit = own.lit.filter((a) => a >= 0).length, n = (w: string) => o.R.log.filter((q) => q.what === w && q.stand === RING).length, hits = o.R.fires.log.filter((q) => q.what === 'touch').length;
+    assert.ok(!own.done, `${set}, ${how}: it played itself`); assert.ok(set === 'normal' ? lit === 0 : lit <= (how === 'ducks' ? 3 : 1), `${set}, ${how}: ${lit} lamps`);
+    if (how === 'stands') { assert.ok(n('flares') >= 4, `${n('flares')}`); assert.ok(hits >= 2 * (n('flares') + lit) - 1 && hits <= 2 * (n('flares') + lit) + 2, `${set}: ${hits} hits, ${n('flares')} times helped`); assert.equal(o.R.heard.filter((q) => q === 'flares').length, n('flares')); }
+  }
+  // (hit twice and helped, then he does it: every lamp is his own)
+  const o = road('normal'), own = o.R.runs[RING]; o.r.safe = true; at(o, RING); let n = 0; while (!o.R.log.some((q) => q.what === 'flares') && n++ < 900) o.r.frame({}); assert.equal(own.lit.filter((a) => a >= 0).length, 0); while (!own.done && n++ < 2400) answers(o); assert.ok(own.done);
+});
+test('HELP IS SEEN TO BE HELP: one that leaps over him never comes near him in the picture, whatever his thumb does and from whichever side; it is up early, well over his highest hop', () => {
+  const pads: Record<string, (i: number) => object> = { stands: () => ({}), ducks: () => ({ down: true }) }; for (const at of [0, 4, 8, 12, 16, 20, 24, 28, 32, 36, 40]) for (const held of [3, 14, 40]) pads[`hop at ${at}, ${held}`] = (i) => ({ press: i === at, jump: i >= at && i < at + held }); for (const at of [0, 12, 24]) { pads[`runs at it, ${at}`] = (i) => ({ right: i > at, press: i === at + 8, jump: i >= at + 8 && i < at + 20 }); pads[`runs away, ${at}`] = (i) => ({ left: i > at }); }
+  for (const set of SETS) for (const kind of ['low', 'high'] as const) for (const side of [1, -1] as const) for (const [name, pad] of Object.entries(pads)) for (const speed of [ROAD.speed, SHOW.pace]) {
+    const o = road(set); o.r.stand(760, S94.floor); o.R.runs[0].next = 1e9; o.R.runs[0].since = 0; o.r.frame({}); const q = o.R.fires.send({ kind, y: S94.floor, side: 1, from: 760 + side * 190, to: 760 - side * 400, speed, leaps: true }, o as never as Parameters<typeof o.R.fires.send>[1]); let over = Infinity, i = 0, high = 0;
+    while (q.phase !== 'gone' && i < 200) { o.R.runs[0].next = 1e9; o.r.frame(q.phase === 'fly' ? pad(i) : {}); if (q.phase !== 'fly') continue; i++; const p = o.r.p; if (Math.abs(q.x - p.x) < FIRE.half + FIRE.r) { over = Math.min(over, p.y - FIRE.air - q.y); high = Math.max(high, S94.floor - q.y); } assert.ok(!fireTouches(q.x, q.y, { x: p.x, y: p.y, vx: p.vx, grounded: p.grounded, ducking: p.ducking }, q.spec), `${set} ${kind} ${side} ${name}: it is in him`); }
+    assert.ok(i < 200, `${name}: it gets by`); if (over < Infinity) assert.ok(over >= FIRE.r + 18, `${set} ${kind} ${side} ${name}: ${Math.round(over)} px over his head`); if (name === 'stands') assert.ok(high >= 195, `${set} ${kind}: ${Math.round(high)} up`);
+  }
+});
+test('THE PACE OF A FINALE: at the last arena, one thing at a time, 3 to 4 s from lamp to lamp', () => {
+  for (const set of SETS) { const o = road(set); at(o, FIVE); let n = 0; const own = o.R.runs[FIVE]; while (!own.done && n++ < 1500) { if (!o.R.fires.list.some((q) => !q.past) && !own.acts.length) begins(o, FIVE); answers(o); } const lit = [...own.lit].sort((a, b) => a - b), gaps = lit.slice(1).map((a, i) => a - lit[i]); assert.ok(own.done); assert.ok(gaps.every((g) => g > 2 && g < 4.2), `${set}: ${gaps.map((g) => g.toFixed(1)).join(' ')}`); }
 });
 test('at the end of the light: a foot into the dark, back, and a look over his shoulder; the next time only the look; it is only how he is drawn, and a thumb that wants something else has him at once', () => {
   const o = road('normal'), edge = o.R as unknown as { edge: { t: number } }; at(o, 0, 700); o.R.runs[0].next = 1e9; o.R.runs[0].since = 0; const hold = () => { o.R.runs[0].next = 1e9; };

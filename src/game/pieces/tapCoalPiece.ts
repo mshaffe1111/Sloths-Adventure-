@@ -50,6 +50,7 @@ export class TapCoalPiece implements StagePiece {
 
   /** Dot has said her line; and how long he has been looking down at the first one, at his foot (s; -1: not) */
   private told = false;
+  private idle = 0;
   private looks = -1;
 
   constructor(readonly rows: readonly TapCoalRow[]) { this.runs = rows.map(newCoal); }
@@ -81,6 +82,8 @@ export class TapCoalPiece implements StagePiece {
     this.rows.forEach((r, i) => {
       const c = this.runs[i], x0 = c.x, y0 = c.y, court = () => host.frame({ x0: r.x - 185, x1: Math.max(r.x + 235, r.from.x + 14), y0: r.floor - Math.max(270, (r.lamp?.up ?? 0) + 60), y1: r.floor + 70, still: 'both', wide: 1.4 });
       { const aim = aimOf(c, r, this.him, host.easy); this.aimed += ((aim ? 1 : 0) - this.aimed) * 0.35; this.aimIn = !!aim?.in; if (aim) this.aimUp += (aim.up - this.aimUp) * (this.aimed < 0.4 ? 1 : 0.6); }
+      // (he does not see what it wants of him: Dot says it, once)
+      if (r.tells && !c.taps && !this.told && (c.phase === 'hops' || c.phase === 'spot') && (this.idle += dt) >= TAP.told) { this.told = true; this.say('told', () => host.help?.(r.tells!, { key: `coal:tells:${i}`, now: true })); }
       if (c.phase === 'lit') return;
       // (the first waits till the dark it comes out of is in the picture: the view opens as he comes up. A second at most)
       if (c.phase === 'wait' && Math.abs(p.x - r.x) < TAP.near) { court(); this.opens += dt; if (host.view.x + host.view.w < r.from.x + 6 && this.opens < 1) return; }
@@ -98,7 +101,7 @@ export class TapCoalPiece implements StagePiece {
     this.log.push({ t: host.t, row, what: ev, loft: c.loft });
     const p = host.player;
     if (ev === 'comes') { this.say('comes', () => sound.playWhoosh()); host.moment?.(TAP_MOMENTS.comes); }
-    else if (ev === 'lands') { if (r.tells && !c.taps && !this.told) { this.told = true; this.say('told', () => host.help?.(r.tells!, { key: `coal:tells:${row}`, now: true })); } this.squash = 0.72; this.sparks.burst(c.x, r.floor - 2, 7, 90, true); this.say('lands', () => sound.playPuzzle('land')); }
+    else if (ev === 'lands') { this.squash = 0.72; this.sparks.burst(c.x, r.floor - 2, 7, 90, true); this.say('lands', () => sound.playPuzzle('land')); }
     else if (ev === 'hop' || ev === 'settles') this.squash = 0.84;
     else if (ev === 'tap' || ev === 'belt') {
       this.hit = null;

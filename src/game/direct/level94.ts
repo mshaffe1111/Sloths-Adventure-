@@ -16,7 +16,7 @@ import { coalRow } from './coalHarness.ts';
 export const LEVEL_94 = '9-54';
 /** the same in its paint (ART-W6): a number of its own, so the gray one stays gray */
 export const LEVEL_94_PAINT = '9-55';
-export const WORDS_94 = { name: "The Drake's Doorstep", description: 'Low one, hop! High one, duck!', /** Dot's two lines: the first if he stands there, or two came to nothing; the second at once (a tap is a punch, a flick the kick: so she says neither) */ copies: 'It does what you do! Hop. Now duck.', tap: 'Tap to hit it back!' } as const;
+export const WORDS_94 = { name: "The Drake's Doorstep", description: 'Low one, hop! High one, duck!', /** Dot's two lines: the first if he stands there, or two came to nothing; the second if he has not hit it for a while (a tap is a punch, a flick the kick: so she says neither) */ copies: 'It does what you do! Hop. Now duck.', tap: 'Tap to hit it back!' } as const;
 export const S94 = { floor: 1000, step: 936, stone: 60, wick: 118, spawn: 150, low: 1060, door: 10330, width: 10620 } as const;
 const F = S94.floor, U = S94.step, D = S94.low;
 /** each stand: from, to where the light ends. Its lamps stand just behind him */
@@ -33,8 +33,8 @@ export const stands94 = (s: Setting): LampStand[] => { const easy = s === 'easy'
   stand(4180, D, { throws: [], behind: 4160, lamps: ring(4160, 4430, easy ? 4 : 6, 0), rounds: [[{ kind: 'low' }], [{ kind: 'high' }], [{ kind: 'low' }, { kind: 'low' }], ...(easy ? [] : [[{ kind: 'low' as const }, { kind: 'high' as const, after: 0.95 }]])] }, 4430),
   stand(7420, D, { throws: easy ? ['high'] : ['high', 'high', 'low'], ...(easy ? {} : { stream: 1.2 }), lamps: [{ x: 7394, up: 108, wick: 0 }, { x: 7366, up: 180, wick: 130 }, { x: 7336, up: 262, wick: 192 }] }, 7730),
   stand(8060, F, { throws: [], shows: easy ? [['low'], ['high', 'low'], ['low', 'high']] : [['low', 'high'], ['high', 'low', 'low'], ['low', 'high', 'high']], lamps: [0, 1, 2].map((k) => ({ x: 8026 - k * 26, up: 170 + k * 25, wick: 0 })) }),
-  easy ? stand(8780, U, { throws: [], copies: true, edges: [0, 1, 2, 3, 4].map((k) => 9030 + 16 * k), lamps: [0, 1, 2, 3, 4].map((k) => ({ x: 8750 - k * 24, up: 150 + k * 25, wick: 0 })) }, 9094)
-    : stand(8780, U, { throws: [], copies: true, behind: 8760, apart: 0.54, lamps: ring(8760, 9040, 5, 1) }, 9040),
+  easy ? stand(8780, U, { throws: [], copies: true, brisk: true, edges: [0, 1, 2, 3, 4].map((k) => 9030 + 16 * k), lamps: [0, 1, 2, 3, 4].map((k) => ({ x: 8750 - k * 24, up: 150 + k * 25, wick: 0 })) }, 9094)
+    : stand(8780, U, { throws: [], copies: true, brisk: true, behind: 8760, apart: 0.54, lamps: ring(8760, 9040, 5, 1) }, 9040),
   { x0: 9420, edge: 9800, floor: F, lamps: [], throws: [], every: 1, on: TAP_MOMENTS.lit },
 ]; };
 export const STANDS_94: LampStand[] = stands94('normal');

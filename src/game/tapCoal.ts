@@ -17,7 +17,7 @@ export interface TapCoalRow {
   lamp?: { x: number; up: number };
   /** a small spark hops out of the lamp when it burns and comes with him, to the mat here (littleSpark.ts) */
   mat?: number;
-  /** the first coal he ever taps: it rolls right up to his foot and lies there, he looks down at it, and Dot says this at once (eight words at most) */
+  /** the first coal he ever taps: it rolls right up to his foot and lies there, he looks down at it; and Dot says this if he has not hit it for so long: TAP.told (eight words at most) */
   tells?: string;
 }
 
@@ -30,7 +30,7 @@ export const TAP = {
   /** it waits this far from his middle (px), and follows him no faster than this (px/s) */
   stand: 50, follow: 190,
   /** the very first (`tells`) comes this near, to his foot, and only stirs there: this high (px) */
-  foot: 46, stirs: 3,
+  foot: 46, stirs: 3, /** ... Dot waits so long, from when it came down (s) */ told: 5,
   /** a swing counts this long after his thumb asked for it (s), and it is in reach this far before him, behind him, and from under his feet (further under them in the air, he strikes down) to over his head (px) */
   swing: 0.26, reach: 92, back: 58, low: -14, lowAir: -72, high: 128,
   /** its flight in: this long (s), this high over the straight line (px, and so much more by how high he sent it) */

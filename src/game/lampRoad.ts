@@ -6,7 +6,7 @@
  * come, in his order and as far apart as he did it. It answers HIM: who does nothing is asked, again and again (it hops, it ducks), and nothing comes. Asked so often, any touch of his thumb will do.
  * IT IS BEHIND HIM (`behind`, `rounds`): the lamps he has lit go out, one after the other, up to his back, and he stands in the last of the light, dark on both sides. Now they come from either side, or from both at once;
  * one from behind him lights a lamp before him. All of them lit, and everything burns again. UNDER FIRE (`stream`): they do not wait for him, not while he climbs either.
- * Nobody is held for ever: hit twice at a stand, or two that lit nothing: the next one leaps over him, and his lamp is lit; who has been helped so at two stands is helped after one.
+ * Nobody is held for ever: hit twice at a stand, or two that lit nothing: the next one leaps over him, and his lamp is lit; who has been helped so at two stands is helped after one. But where it is behind him nothing plays itself (helpLights).
  * Pure rules (no canvas, no engine, no stage): run by pieces/lampRoadPiece.ts, laid by direct/lay.ts Beat.lampRoad.
  */
 import { FIRE, fireY, type FireKind, type FireThrow } from './fireLine.ts';
@@ -38,6 +38,8 @@ export interface LampStand {
   apart?: number;
   /** `copies`, the first place where they do what he did: till a lamp burns his first hop or duck is answered ALONE, big and at once, then a clear beat, and it comes from where the answer still hangs. Dot says this (eight words at most) if he stands there, or two came to nothing */
   tells?: string;
+  /** THE PACE OF A FINALE: they come from near by, and one alone at once: 3 to 4 s from lamp to lamp, one thing at a time */
+  brisk?: true;
   /** no lamp of its own: the light goes on once this moment has come (PieceHost.moment) */
   on?: string;
 }
@@ -86,15 +88,18 @@ export interface Did { kind: FireKind; t: number; /** the lamp it is thrown for 
 export interface StandRun {
   /** when each lamp was lit (s in the piece's own time), or -1 */ lit: number[]; done: boolean; /** when he first stood at it */ since: number; next: number; turn: number; hits: number;
   /** so many in a row have gone by him and lit nothing */ wasted: number;
+  /** `rounds`: the last lamp here was lit by help */ byHelp: boolean;
   /** a coal has gone by under a wick of this stand */ under: boolean;
   /** `copies`: what he did here, since they last came; and what is to come, and when */ acts: Did[]; queue: Did[]; /** ... how often he has been asked, and when last */ asked: number; askedAt: number;
   /** `shows`: how far they are */ play: Play;
 }
 /** the light goes first: this round, his next thing in it, and since when (s) it shows, waits for him, or is glad; how often it has shown it */
 export interface Play { round: number; i: number; phase: 'shows' | 'waits' | 'glad'; t: number; tries: number; thrown: boolean }
-export const newStand = (s: LampStand): StandRun => ({ lit: s.lamps.map(() => -1), done: false, since: -1, next: 0, turn: 0, hits: 0, wasted: 0, under: false, acts: [], queue: [], asked: 0, askedAt: -9, play: { round: 0, i: 0, phase: 'shows', t: -1, tries: 0, thrown: false } });
+export const newStand = (s: LampStand): StandRun => ({ lit: s.lamps.map(() => -1), done: false, since: -1, next: 0, turn: 0, hits: 0, wasted: 0, byHelp: false, under: false, acts: [], queue: [], asked: 0, askedAt: -9, play: { round: 0, i: 0, phase: 'shows', t: -1, tries: 0, thrown: false } });
 /** WHERE THEY FIRST DO WHAT HE DID (`tells`): no lamp burns yet, so one thing at a time, and it is answered alone */
 export const alone = (s: LampStand, r: StandRun): boolean => !!s.tells && r.lit.every((a) => a < 0);
+/** WHERE IT IS BEHIND HIM NOTHING PLAYS ITSELF (the lead, 12-27): one leaps over him after so many hits, then they count again from none; and does the lamp it gets to stay lit? On Normal never: it flares, goes out, and he is asked again. On Easy it does, but never two in a row: the next is his own */
+export const helpLights = (s: LampStand, r: StandRun, easy: boolean): boolean => !s.rounds || (easy && !r.byHelp);
 /** he does not see what it wants: he stands there, or so many came to nothing: Dot says it (once: the piece) */
 export const lostAt = (s: LampStand, r: StandRun): boolean => !!s.tells && !r.done && (r.asked >= ROAD.told || r.wasted + r.hits >= ROAD.told);
 /** the lamps that open the way, all lit: when the last of them was (s), or -1 */
