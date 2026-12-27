@@ -1,8 +1,167 @@
+diff --git a/.github/workflows/deploy.yml b/.github/workflows/deploy.yml
+index 1b818709a7..bb0988f273 100644
+--- a/.github/workflows/deploy.yml
++++ b/.github/workflows/deploy.yml
+@@ -28,7 +28,14 @@ jobs:
+       matrix:
+         shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+     steps:
++      # (a limit and one more try for the download: gates.yml says why)
+       - uses: actions/checkout@v4
++        id: got
++        timeout-minutes: 5
++        continue-on-error: true
++      - uses: actions/checkout@v4
++        if: steps.got.outcome != 'success'
++        timeout-minutes: 10
+       - uses: actions/setup-node@v4
+         with:
+           node-version: 22
+@@ -50,6 +57,12 @@ jobs:
+     runs-on: ubuntu-latest
+     steps:
+       - uses: actions/checkout@v4
++        id: got
++        timeout-minutes: 5
++        continue-on-error: true
++      - uses: actions/checkout@v4
++        if: steps.got.outcome != 'success'
++        timeout-minutes: 10
+       - uses: actions/setup-node@v4
+         with:
+           node-version: 22
+diff --git a/.github/workflows/gates.yml b/.github/workflows/gates.yml
+index f9399cbebd..1a253a2989 100644
+--- a/.github/workflows/gates.yml
++++ b/.github/workflows/gates.yml
+@@ -26,7 +26,18 @@ jobs:
+     # 45, not 30 (REL-44, 12-17): run 50175520613 was cut at 30.2 min: actions/checkout (fetch-depth 0) took 13.2 min against 2.2, clipcheck 847 s against 611; its checks unchanged.
+     timeout-minutes: 45
+     steps:
++      # A LIMIT AND ONE MORE TRY for the download (12-26, run 52029964590: one job's checkout hung 30 minutes without a word and took 0.10.28's publish with it). Of 823 checkouts in 24 runs the slowest took 5.9 min,
++      # the middle one 1.3: over 5 the first is cut, and the second begins from nothing with 10. The second has no way round it: if it fails, the job fails as before. ciTests.test.ts holds every checkout here and in deploy.yml to it
++      # (the whole history, 2.7 min in the middle, 4.9 at most, and 13.2 once, above: 8 and 15)
+       - uses: actions/checkout@v4
++        id: got
++        timeout-minutes: 8
++        continue-on-error: true
++        with:
++          fetch-depth: 0 # knowncheck compares the known lists with main before this change
++      - uses: actions/checkout@v4
++        if: steps.got.outcome != 'success'
++        timeout-minutes: 15
+         with:
+           fetch-depth: 0 # knowncheck compares the known lists with main before this change
+       - uses: actions/setup-node@v4
+@@ -107,6 +118,12 @@ jobs:
+     timeout-minutes: 45
+     steps:
+       - uses: actions/checkout@v4
++        id: got
++        timeout-minutes: 5
++        continue-on-error: true
++      - uses: actions/checkout@v4
++        if: steps.got.outcome != 'success'
++        timeout-minutes: 10
+       - uses: actions/setup-node@v4
+         with:
+           node-version: 22
+@@ -123,6 +140,12 @@ jobs:
+       shards: ${{ steps.plan.outputs.shards }}
+     steps:
+       - uses: actions/checkout@v4
++        id: got
++        timeout-minutes: 5
++        continue-on-error: true
++      - uses: actions/checkout@v4
++        if: steps.got.outcome != 'success'
++        timeout-minutes: 10
+       - uses: actions/setup-node@v4
+         with:
+           node-version: 22
+@@ -153,6 +176,12 @@ jobs:
+         shard: ${{ fromJSON(needs.seedplan.outputs.shards) }}
+     steps:
+       - uses: actions/checkout@v4
++        id: got
++        timeout-minutes: 5
++        continue-on-error: true
++      - uses: actions/checkout@v4
++        if: steps.got.outcome != 'success'
++        timeout-minutes: 10
+       - uses: actions/setup-node@v4
+         with:
+           node-version: 22
+@@ -176,6 +205,12 @@ jobs:
+         part: [0, 1, 2]
+     steps:
+       - uses: actions/checkout@v4
++        id: got
++        timeout-minutes: 5
++        continue-on-error: true
++      - uses: actions/checkout@v4
++        if: steps.got.outcome != 'success'
++        timeout-minutes: 10
+       - uses: actions/setup-node@v4
+         with:
+           node-version: 22
+@@ -188,6 +223,12 @@ jobs:
+     timeout-minutes: 25
+     steps:
+       - uses: actions/checkout@v4
++        id: got
++        timeout-minutes: 5
++        continue-on-error: true
++      - uses: actions/checkout@v4
++        if: steps.got.outcome != 'success'
++        timeout-minutes: 10
+       - uses: actions/setup-node@v4
+         with:
+           node-version: 22
+@@ -217,6 +258,12 @@ jobs:
+       shards: ${{ steps.plan.outputs.shards }}
+     steps:
+       - uses: actions/checkout@v4
++        id: got
++        timeout-minutes: 5
++        continue-on-error: true
++      - uses: actions/checkout@v4
++        if: steps.got.outcome != 'success'
++        timeout-minutes: 10
+       - uses: actions/setup-node@v4
+         with:
+           node-version: 22
+@@ -237,6 +284,12 @@ jobs:
+         shard: ${{ fromJSON(needs.rolledplan.outputs.shards) }}
+     steps:
+       - uses: actions/checkout@v4
++        id: got
++        timeout-minutes: 5
++        continue-on-error: true
++      - uses: actions/checkout@v4
++        if: steps.got.outcome != 'success'
++        timeout-minutes: 10
+       - uses: actions/setup-node@v4
+         with:
+           node-version: 22
+diff --git a/package.json b/package.json
+index cced17480c..7b020e8e5b 100644
+--- a/package.json
++++ b/package.json
+@@ -1,7 +1,7 @@
+ {
+   "name": "sloths-rainforest-adventures",
+   "private": true,
+-  "version": "0.10.28",
++  "version": "0.10.29",
+   "type": "module",
+   "scripts": {
+     "dev": "vite --port=3000 --host=0.0.0.0",
 diff --git a/src/App.tsx b/src/App.tsx
-index 5a996cb9bb..4c15972727 100644
+index 5e839fcd76..b775e756da 100644
 --- a/src/App.tsx
 +++ b/src/App.tsx
-@@ -773,9 +773,9 @@ export default function App() {
+@@ -781,9 +781,9 @@ export default function App() {
  
    // dev only: the stage-cleared card for a stage with this many stars, as if it had just been won (for screenshots; with a stage's own
    // count chip, the widest words a stage says today, "Grandma's things", so the screen check judges it: fernPiece.ts; `found` puts other
@@ -14,7 +173,7 @@ index 5a996cb9bb..4c15972727 100644
        const lvl = allLevels.find((l) => l.id === id);
        if (!lvl) return;
        setActiveLevel(lvl);
-@@ -783,7 +783,7 @@ export default function App() {
+@@ -791,7 +791,7 @@ export default function App() {
        setClearTime(154);
        setScore(4210);
        setNewBest(true);
@@ -23,11 +182,74 @@ index 5a996cb9bb..4c15972727 100644
        setFreshBadges(medals ? BADGES.filter((b) => medals.includes(b.id)) : []);
        setScreen('victory');
      };
+diff --git a/src/game/ciTests.test.ts b/src/game/ciTests.test.ts
+index 0a4cfc3564..bc3caeb89b 100644
+--- a/src/game/ciTests.test.ts
++++ b/src/game/ciTests.test.ts
+@@ -67,3 +67,27 @@ test('the glob reader matches bash without globstar', () => {
+   assert.ok(!globRe('src/game/*.test.ts').test('src/game/gen2/x.test.ts'));
+   assert.ok(globRe('tools/engine/yield.test.ts').test('tools/engine/yield.test.ts'));
+ });
++
++/** what is wrong with a workflow's downloads of the repository: each is two steps, the first cut at a limit and let go, the second only when the first did not bring it, with a limit of its own and no way round it, both for the same thing */
++export function checkoutFaults(yml: string): string[] {
++  const steps = yml.split(/^ {6}- /m).slice(1), out: string[] = [], what = (s: string) => /^ {8}with:\n(?: {10}.*\n)+/m.exec(s)?.[0] ?? '';
++  for (let i = 0; i < steps.length; i++) {
++    if (!/^uses: actions\/checkout@/.test(steps[i])) continue;
++    const [a, b] = [steps[i], steps[i + 1] ?? ''], n = `checkout at step ${i + 1}`; i++;
++    if (!/^ {8}timeout-minutes: \d+$/m.test(a) || !/^ {8}continue-on-error: true$/m.test(a) || !/^ {8}id: got$/m.test(a)) out.push(`${n}: the first try has no limit, or stops the job`);
++    if (!/^uses: actions\/checkout@/.test(b) || !/^ {8}if: steps\.got\.outcome != 'success'$/m.test(b)) { out.push(`${n}: no second try`); i--; continue; }
++    if (!/^ {8}timeout-minutes: \d+$/m.test(b)) out.push(`${n}: the second try has no limit`);
++    if (/continue-on-error/.test(b)) out.push(`${n}: the second try may fail unseen`);
++    if (what(a) !== what(b)) out.push(`${n}: the two do not fetch the same`);
++  }
++  return out;
++}
++
++test('every download of the repository in gates.yml and deploy.yml has a limit and one more try (run 52029964590, 12-26: one hung 30 minutes and 0.10.28 was not published; planted)', () => {
++  const read = (f: string) => readFileSync(path.join(ROOT, '.github/workflows', f), 'utf8');
++  for (const f of ['gates.yml', 'deploy.yml']) { assert.ok(/actions\/checkout@/.test(read(f)), f); assert.deepEqual(checkoutFaults(read(f)), [], f); }
++  const good = read('gates.yml'), bad = (from: string | RegExp, to: string) => { const y = good.replace(from, to); assert.notEqual(y, good); return checkoutFaults(y).length; };
++  assert.equal(checkoutFaults('    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n').length, 2, 'planted: as it was that night');
++  assert.ok(bad(/ {8}timeout-minutes: 8\n/, ''), 'planted: a first try without a limit'); assert.ok(bad(/ {8}timeout-minutes: 15\n/, ''), 'planted: a second without one');
++  assert.ok(bad(/( {8}timeout-minutes: 15\n)/, '$1        continue-on-error: true\n'), 'planted: a second try that may fail unseen'); assert.ok(bad(/( {8}timeout-minutes: 15\n) {8}with:\n.*\n/, '$1'), 'planted: a second that fetches less');
++});
+diff --git a/src/game/whatsNew.ts b/src/game/whatsNew.ts
+index f968edaab4..1ea6b02bbd 100644
+--- a/src/game/whatsNew.ts
++++ b/src/game/whatsNew.ts
+@@ -19,6 +19,17 @@ export interface Release {
+ }
+ 
+ export const WHATS_NEW: Release[] = [
++  {
++    version: '0.10.29',
++    date: '2026-12-27',
++    title: 'Almost morning',
++    items: [
++      'All of World 8 is new now! And 8-1\'s climbs are kinder on Easy.',
++      '8-5: grab on, push off! A moth carries me from light to light. Sorry! ...SORRY!',
++      '8-9: I call three little cubs home. The moths hear me too! Shh, Dot\'s asleep.',
++      '8-10: the Night-Wing Monarch! It\'s not a fight. She only wants to stay awake.',
++    ],
++  },
+   {
+     version: '0.10.28',
+     date: '2026-12-26',
 diff --git a/tools/perf/clipcheck.mjs b/tools/perf/clipcheck.mjs
-index 4872a7f1c8..de378a9a01 100644
+index 4872a7f1c8..aeb2d06d1e 100644
 --- a/tools/perf/clipcheck.mjs
 +++ b/tools/perf/clipcheck.mjs
-@@ -940,6 +940,78 @@ async function walk(browser, base, save, size, devBase) {
+@@ -21,6 +21,8 @@
+  * a creature's story; every Journal page; Pause over a live stage (with a planted 26 px button that must be caught); on the fresh save
+  * Dot's first tip with its Skip button over 1-3, and the testers' link (?ctest=1): its front page, the "I'm
+  * done" badge, the end questions and the sent screen, with a planted 26 px button that must be caught every run. Every scroll box on a screen is also judged scrolled to the bottom.
++ * On the old save every level's end card (and at a second phone size each way up), on the finished one every guardian's ending, page by page: the levels, and what each can put on its card, are read out of the game
++ * (clipseed.ts), so a new level or a new world is asked with no word added here; a planted long clue and a planted screenful of words must be caught every run (12-27, REL-52).
+  * Phone insets are set through Chrome's own safe-area override (upright: 48 px top, 24 px bottom; sideways: 48 px each side, 21 px
+  * bottom), so env(safe-area-inset-*) in the CSS gets real numbers.
+  *
+@@ -940,6 +942,78 @@ async function walk(browser, base, save, size, devBase) {
      fit = '';
    });
  
