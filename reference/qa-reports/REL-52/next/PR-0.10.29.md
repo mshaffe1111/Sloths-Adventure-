@@ -1,7 +1,7 @@
 0.10.29: Almost morning (World 8 is finished: 8-5, 8-9 and the Night-Wing Monarch)
-<!-- the first line is the pull request's title; the text starts under it. ___ : still to come -->
+<!-- the first line is the pull request's title; the text starts under it -->
 
-**0.10.29, "Almost morning".** Head: `t-eng-w6a`, frozen at `3c11ff9bd7c4bb7db116fc8646c9a66f16caf63a` (tree `a542c92a9831545232da9115882ae0ce485567a0`). Its full run on GitHub: 52184801592: ___. The run before it, 52177662744 on `7fb87697add639a0c981b6924ff722ae1c5c93da`, had six red jobs; all are cured since and named below. Built on 0.10.28 (PR #105, main `e99c7d5618a473f6ce145f4c31ded30f8db1e089`, which is in it).
+**0.10.29, "Almost morning".** Head: `t-eng-w6a`, frozen at `3c11ff9bd7c4bb7db116fc8646c9a66f16caf63a` (tree `a542c92a9831545232da9115882ae0ce485567a0`). Its full run on GitHub: 52184801592: green, 37 jobs. The run before it, 52177662744 on `7fb87697add639a0c981b6924ff722ae1c5c93da`, had six red jobs; all are cured since and named below. Built on 0.10.28 (PR #105, main `e99c7d5618a473f6ce145f4c31ded30f8db1e089`, which is in it).
 **Merging:** please use **"Create a merge commit"** (the other two buttons would stop the live site from publishing).
 
 ## What a player gets
@@ -62,12 +62,12 @@
 | All 102 levels' picture lists; 103 test files this release touches | `a7396dba4b` with the last cures | ENG-W6A | pass (REPORTED) |
 | The first full run, 52177662744 | `7fb87697ad` | GitHub | 31 jobs green, six red, above (CHECKED) |
 | Types, known lists, generality, times, roadmap, picture sizes, coverage, build and chunk sizes, picture list, green check, 175 tests round the cures | the frozen tree but for ENG-W6A's note | REL-52 | pass (CHECKED) |
-| The full run of the frozen commit, 52184801592 | `3c11ff9bd7` | GitHub | ___ |
+| The full run of the frozen commit, 52184801592 | `3c11ff9bd7` | GitHub | green, 37 jobs (CHECKED) |
 
 ## Play Store §6
 | # | Item | Proof |
 |---|---|---|
-| 1, 2 | Insets; Back on a new screen | clipcheck in run 52184801592: ___; no new screen |
+| 1, 2 | Insets; Back on a new screen | clipcheck in run 52184801592: pass, every level's end card and every guardian's ending in it; no new screen |
 | 3, 4 | Nothing sent, nothing loaded from the web | the store build: "Store build check passed", no tracking, ads, collector, service worker or outside addresses (CHECKED) |
 | 5 | Sound stops in the background | 8-5, 8-9 and 8-10 (CHECKED) |
 | 6 | Leaving, coming back and rotating keep the place | the same three, turned both ways, sent away, brought back (CHECKED) |
