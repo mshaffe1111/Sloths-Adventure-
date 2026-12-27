@@ -175,7 +175,7 @@ export class StickInsectPiece implements StagePiece {
     this.rows.forEach((w, i) => {
       const s = this.runs[i], r = this.roots[i];
       if (s.phase === 'up' || r.x1 < v.x - 160 || r.x0 > v.x + v.w + 160) return;
-      const no = this.flinch[i] < STICK.flinch ? Math.sin((Math.PI * this.flinch[i]) / STICK.flinch) : 0, g = (s.phase === 'giggles' && !s.helped ? Math.sin(s.t * 70) * 2.5 : 0) + 7 * no, y = r.y + g, mid = y + r.thick / 2, L = r.x1 - r.x0, home = this.home[i].y, off = s.phase === 'climbs' || s.phase === 'down', shake = s.phase === 'afraid' ? Math.sin(t * 47) * 1.6 : 0;
+      const no = this.flinch[i] < STICK.flinch ? Math.sin((Math.PI * this.flinch[i]) / STICK.flinch) : 0, g = (s.phase === 'giggles' && !s.helped ? Math.sin(s.t * 70) * 2.5 : 0) - 6 * no, y = r.y + g, mid = y + r.thick / 2, L = r.x1 - r.x0, home = this.home[i].y, off = s.phase === 'climbs' || s.phase === 'down', shake = s.phase === 'afraid' ? Math.sin(t * 47) * 1.6 : 0;
       // its legs, up into the leaves: a knee in each, bent the more the longer it has not moved; in a step they swing one after the other
       ctx.save(); ctx.beginPath(); if (off) { ctx.rect(r.x0 - 200, home - s.up + STICK.hides, L + 400, 900); ctx.clip(); } ctx.translate(shake, 0); // (what is up in the leaves is not seen; and it shivers)
       ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -189,8 +189,8 @@ export class StickInsectPiece implements StagePiece {
         ctx.fillStyle = LIT; ctx.beginPath(); ctx.arc(knee[0], knee[1], 6, 0, 7); ctx.fill();
       }
       // its body: a branch, in five joints
-      ctx.fillStyle = DARK; ctx.beginPath(); ctx.roundRect(r.x0 - 4, y - 2, L + 8, r.thick + 4, 14); ctx.fill();
-      ctx.fillStyle = BODY; ctx.beginPath(); ctx.roundRect(r.x0, y, L, r.thick, 12); ctx.fill();
+      ctx.fillStyle = DARK; ctx.beginPath(); ctx.roundRect(r.x0 - 4, y - 2, L + 8, r.thick + 4 + 6 * no, 14); ctx.fill();
+      ctx.fillStyle = BODY; ctx.beginPath(); ctx.roundRect(r.x0, y, L, r.thick + 6 * no, 12); ctx.fill();
       ctx.fillStyle = LIT; ctx.fillRect(r.x0 + 10, y + 2, L - 20, 7);
       ctx.fillStyle = DARK; for (let k = 1; k < 5; k++) ctx.fillRect(r.x0 + (L * k) / 5 - 2, y + 2, 4, r.thick - 4);
       branchLeaves(ctx, { x0: r.x0, x1: r.x1, y }, r.x0, r.x1, t, this.fires.list.some((q) => this.mine.get(q) === i));
