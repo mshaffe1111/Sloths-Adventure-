@@ -1,0 +1,8 @@
+const R='/tmp/claude-0/s/017655336675/scratchpad/wt-w8/src/game/';
+await import(R+'headlessDom.ts'); const { chairToy } = await import(R+'direct/chairsToy.ts'); const { DREAM_TOY, dreamLayout } = await import(R+'direct/dreamHarness.ts');
+/** he fell beside the tapir, between its head and the wall: a thumb that hops twice and hops again off whatever catches him. How long till he stands on the ledge, awake all the time? */
+const sim = chairToy(DREAM_TOY, (s:any)=>dreamLayout(s,'road'), 'normal'), h = (sim.e as any).pieces.find((q:any)=>q.kind==='dream'), host = (sim.e as any).pieceHost; const ts: number[] = []; let no = 0;
+for (let n = 0; n < 40; n++) { let z = 77 + n*7919; const roll = () => { z = (z * 1664525 + 1013904223) % 4294967296; return z / 4294967296; }; h.hangs=null; h.off=0; h.free=0; h.spent=-1; h.doors=4; h.stale=0; h.tapir.x=3372; h.tapir.y=1800; h.set(host,'awake'); sim.stand(3481,1800); let d = -1, k = 0, press = -1, two = -1, f = 0, done = false;
+ for (; f < 900; f++) { const p = sim.p; if (k-- <= 0) { d = p.y > 1700 ? (p.x > 3372 ? -1 : 1) : 1; if (p.y > 1790 && roll()<0.25) d = -d; k = 5 + roll()*18; } if (press < f && (p.grounded || h.hangs)) { press = f + 2 + Math.floor(roll()*14); two = press + 7 + Math.floor(roll()*9); }
+  sim.frame({ right: d > 0, left: d < 0, press: f === press || f === two, jump: (f >= press && f < two - 1) || (f >= two && f < two + 14) }); if (h.world !== 'awake') break; if (p.grounded && !h.hangs && p.x > 3500 && Math.abs(p.y - 1560) < 4) { done = true; break; } }
+ if (done) ts.push(f/30); else no++; } ts.sort((a,b)=>a-b); console.log('up on the ledge', ts.length, 'of 40; median', ts[ts.length>>1]?.toFixed(1), 's, longest', ts[ts.length-1]?.toFixed(1), 's; not in 30 s:', no); process.exit(0);

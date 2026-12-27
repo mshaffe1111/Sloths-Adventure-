@@ -5,8 +5,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chairToy } from './direct/chairsToy.ts';
 import { behindLayout, behindPaintLayout, behindRoute, S98, THREAD98_TOY, type Way98 } from './direct/behindHarness.ts';
-import { by } from './direct/level98.ts';
+import { by, level98 } from './direct/level98.ts';
 import { BEHIND, behindFaults } from './behindHim.ts';
+import { GameEngine } from './engine.ts';
 import type { RealPlay } from './realPlay.ts';
 import type { BehindHimPiece } from './pieces/behindHimPiece.ts';
 // @ts-ignore (a plain .mjs tool: it goes into the built page as text)
@@ -57,6 +58,8 @@ test('he stands still on every storey: a breath, and he is at the last knot agai
     for (let k = 0; k < 9; k++) r.frame({ [way === 'all' ? 'left' : 'right']: true });
     let n = 0;
     for (; n < 90 && !q.it.count.zings; n++) r.frame({});
+    // (beside a knot that teaches him, nothing comes at him at all)
+    if (q.row.knots[q.it.knot].shy) { assert.equal(q.it.count.zings, 0, way); assert.equal(q.it.it, null, way); continue; }
     assert.ok(n / 30 > 1 && n / 30 < 1.6, `${way}: it had him after ${(n / 30).toFixed(2)} s`);
     for (let k = 0; k < 40; k++) r.frame({});
     assert.ok(Math.abs(r.p.x - K.x) < 3 && Math.abs(r.p.y - K.floor) < 3, `${way}: at (${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)}), the knot at (${K.x}, ${K.floor})`);
@@ -75,9 +78,14 @@ test('HE GOES BACK to a knot he has left and stands there: it waits, for as long
 });
 
 test('he walks through under a lantern that hangs high, and nothing lights: only the hop does it', () => {
-  const { r, q } = open('hop', 'normal');
-  for (let k = 0; k < 90 && r.p.x < S98.x0 + 386; k++) r.frame({ right: true });
-  for (let k = 0; k < 90 && !q.it.count.zings; k++) r.frame({});
+  const { r, q } = open('hop', 'normal'), it = () => q.it.it;
+  for (let k = 0; k < 90 && r.p.x > S98.x0 + 74; k++) r.frame({ left: true });
+  for (let k = 0; k < 60; k++) r.frame({});
+  assert.ok(it() && q.it.shyT >= 0, 'it sits before its knot');
+  // (over it, and on: now it goes where he went, under the lantern and back to him)
+  for (let k = 0; k < 60 && r.p.x < S98.x0 + 400; k++) { const near = !!it() && r.p.x < it()!.x && it()!.x - r.p.x < 100; r.frame({ right: true, press: near && r.p.grounded, jump: r.p.x < S98.x0 + 330 }); }
+  assert.equal(q.it.count.zings, 0);
+  for (let k = 0; k < 150 && !q.it.count.zings; k++) r.frame({});
   assert.equal(q.it.count.zings, 1);
   assert.equal(q.it.count.lit, 0);
 });
@@ -256,6 +264,29 @@ test('PAINTED OVER NOTHING: in paint the tower is laid over the picture, so peta
   assert.equal(over(behindPaintLayout), 'world'); assert.equal(over(behindLayout), undefined);
 });
 
+test('STONE IS STONE: he stands nowhere on a step with his head in the end of the floor over it, or he jumps through it (12-26: so the last gate of the shaft was passed shut)', () => {
+  const S = level98('normal').beats[0].floors!, HEAD = 89, EDGE = 10, HALF = 19, bad = (floors: typeof S) => floors.flatMap((s) => floors.filter((r) => r.roof && r !== s && r.y < s.y && r.y + r.thin! > s.y - HEAD && /* (a stone that hangs from it is no step) */ r.y + r.thin! < s.y - 2 && s.x0 - EDGE - HALF < r.x1 && s.x1 + EDGE + HALF > r.x0).map((r) => `a floor at ${s.x0 - S98.x0}..${s.x1 - S98.x0}, ${s.y}, under the one at ${r.x0 - S98.x0}..${r.x1 - S98.x0}, ${r.y}`));
+  assert.deepEqual(bad(S), []);
+  const old = S.map((q) => (q.y === S98.all && q.roof ? { ...q, x1: S98.x0 + 426 } : q.x0 === S98.x0 + 456 ? { ...q, x0: S98.x0 + 410 } : q));
+  assert.equal(bad(old).length, 1, 'planted: as it was');
+});
+test('THE SHAFT\'S LAST GATE holds him: shut, no jump from the step under it gets him by', () => {
+  const { r, q } = open('whole', 'normal'), X = S98.x0, foot = S98.all + 88; let n = 0;
+  for (let x = 462; x <= 494; x += 8) for (let lean = 0; lean <= 20; lean += 4) for (const two of [-1, 10, 18, 26]) for (const held of [false, true]) {
+    q.it.back(); q.it.knot = 13; r.stand(X + x, foot); for (let k = 0; k < 3; k++) r.frame({}); let up = false;
+    for (let k = 0; k < 60; k++) { r.frame({ press: k === 0 || k === two, jump: k < 12 || (two > 0 && k >= two && k < two + 14), left: k >= lean && (held || k < lean + 14) }); if (r.p.grounded && Math.abs(r.p.y - S98.all) < 2) up = true; assert.ok(!(r.p.y <= S98.all + 1 && r.p.x < X + 356), `from ${x}, lean ${lean}, second ${two}: at ${(r.p.x - X).toFixed(0)}`); }
+    if (up) n++;
+  }
+  assert.ok(n > 20, `and ${n} of them stand before it`);
+});
+test('HE GOES BACK FOR A LAMP, and what comes at him sits down before him: no hand is caught there, not the smallest', () => {
+  for (const set of ['normal', 'easy'] as const) for (const who of ['late', 'child', 'small']) for (let seed = 1; seed <= 4; seed++) {
+    const { r, q } = open('hop', set), h = hand98(r.e, behindRoute('hop'), who, seed); let sat = 0;
+    for (let k = 0; k < 30 * 25 && q.it.knot < 3; k++) { r.frame(h.pad()); if (q.it.shyT >= 0) sat++; }
+    assert.ok(q.it.knot === 3 && sat > 10 && q.it.count.zings === 0, `${set} ${who} ${seed}: knot ${q.it.knot}, sat ${sat}, caught ${q.it.count.zings}`);
+  }
+});
+
 test('HE CATCHES HIS BREATH: up every vine, thrown or carried up, he stands where he comes out as long as he likes; nothing comes before he has come by the knot', () => {
   const { r, q } = open('whole', 'normal'), h = hand98(r.e, behindRoute('whole'), 'never', 1), K = q.row.knots;
   let stops = 0;
@@ -323,4 +354,13 @@ test('THE KNOT CALLS: he goes about on a new storey and has not come by its knot
   for (let k = 0; k < 30; k++) r.frame({ right: true });
   for (let k = 0; k < 40 && !q.it.it; k++) r.frame({});
   assert.ok(q.it.it, 'and now it comes');
+});
+
+test('THE LAND BEFORE HIM: upright, from the cloth to the door shut behind him, the ground stands low in the picture and the mountain has the rest (READ-1: the lower half was rock)', () => {
+  const { r, q, end } = open('last', 'normal'), h = hand98(r.e, behindRoute('last'), 'never', 1), e = r.e as unknown as { camera: { y: number }; zoom: number; viewCssW: number; viewCssH: number; introT: number; applyZoom(): void; updateCamera(): void };
+  e.updateCamera = (GameEngine.prototype as unknown as { updateCamera(): void }).updateCamera.bind(e); e.viewCssW = 390; e.viewCssH = 844; e.introT = 99; e.applyZoom();
+  let low = 1, n = 0;
+  for (let k = 0; k < 30 * 60 && !end.won; k++) { r.frame(h.pad()); if (q.cloth!.t > 1.5) { n++; low = Math.min(low, ((S98.last - e.camera.y) * e.zoom) / e.viewCssH); } }
+  assert.ok(end.won && n > 60 && e.viewCssH > e.viewCssW);
+  assert.ok(low > 0.7, `the ground at ${(low * 100).toFixed(0)}% of the picture`);
 });

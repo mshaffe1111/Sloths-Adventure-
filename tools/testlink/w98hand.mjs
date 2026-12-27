@@ -9,7 +9,7 @@ export function hand98(e, route, who, seed) {
   let n = 0, s = seed * 9301 + 7, wait = 0, idle = 1.5, last = null, tries = 0, back = 1, pressT = 0, hop = false, held = 0, lastX = 0, steps = 0, high = 0, high1 = 0, ph = 0, two = false;
   const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
   const piece = () => e.pieces.find((q) => q.kind === 'behindHim'), lag = { late: 0.25, child: 0.3, never: 0.1, small: 0.5 }[who], kid = who === 'child' || who === 'small', queue = [];
-  const see = () => { const p = e.player, q = piece(); return { t: e.gameTime, x: p.x, y: p.y, g: p.grounded, c: !!p.climbing, vy: p.vy, it: q.it.it && { ...q.it.it }, knot: q.it.knot, up: [...q.up], lit: [...q.it.lit], burn: q.burn }; };
+  const see = () => { const p = e.player, q = piece(); return { t: e.gameTime, x: p.x, y: p.y, g: p.grounded, c: !!p.climbing, vy: p.vy, it: q.it.it && { ...q.it.it }, knot: q.it.knot, up: [...q.up], lit: [...q.it.lit], shy: q.it.shyT >= 0, burn: q.burn }; };
   /** @type {any} */
   const at = { get n() { return n; }, get tries() { return tries; } };
   let starts = 0;
@@ -101,8 +101,10 @@ export function hand98(e, route, who, seed) {
     const z = old.it;
     // (the thread says how it comes: where they meet it is up in the air, and he runs under it)
     let high0 = false;
-    if (z && now.g && side) { const way = side === 'right' ? 1 : -1, T = q.it.thread; let best = 1e9; for (const m of T) { const off = Math.abs(m.x - (now.x + way * 285 * (m.t - T[0].t))); if (off < best && m.t - T[0].t < 0.8) { best = off; high0 = off < 30 && now.y - m.y > 58; } } }
-    if (z && now.g && !high0 && Math.abs(z.y - now.y) < 60) { const d = z.x - now.x, close = (z.f > 0 ? 285 : -285) * lag, sees = d + close; if (Math.abs(sees) < 150 && (side ? Math.sign(d) === (side === 'right' ? 1 : -1) : true) && Math.sign(d) !== z.f) jump = true; }
+    // (it sits still before him, low: over it, from so near)
+    if (z && old.shy) { const d = z.x - now.x; if (now.g && side && Math.sign(d) === (side === 'right' ? 1 : -1) && Math.abs(d) < 74) jump = true; }
+    else if (z && now.g && side) { const way = side === 'right' ? 1 : -1, T = q.it.thread; let best = 1e9; for (const m of T) { const off = Math.abs(m.x - (now.x + way * 285 * (m.t - T[0].t))); if (off < best && m.t - T[0].t < 0.8) { best = off; high0 = off < 30 && now.y - m.y > 58; } } }
+    if (z && now.g && !old.shy && !high0 && Math.abs(z.y - now.y) < 60) { const d = z.x - now.x, close = (z.f > 0 ? 285 : -285) * lag, sees = d + close; if (Math.abs(sees) < 150 && (side ? Math.sign(d) === (side === 'right' ? 1 : -1) : true) && Math.sign(d) !== z.f) jump = true; }
     if (jump && !hop) { out.press = true; pressT = w.twice ? 0.8 : 0.32; two = !!w.twice; }
     hop = jump;
     if (two && !now.g && now.vy > -220) { two = false; out.press = true; }

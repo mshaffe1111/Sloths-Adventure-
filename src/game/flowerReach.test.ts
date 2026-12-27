@@ -1,6 +1,8 @@
 import './headlessDom.ts'; // (first: without a page the level list hands out stages nobody plays)
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { onAThrow } from './troopView.ts';
+import { onAFlight } from './swoopView.ts';
 import type { Collectible, Platform } from './types.ts';
 import { badPickups, fixPickups, reachable } from './flowerReach.ts';
 import { generateAllLevels } from './worldsData.ts';
@@ -102,6 +104,8 @@ function outOfReach(st: GeneratedStage, glide: boolean): Collectible[] {
   if (bad.length && met.climbStones?.length) { const P = climbView(met).platforms; bad = bad.filter((c) => !P.some((p) => p.leaves && c.x > p.x && c.x < p.x + p.width && Math.abs(p.y - 20 - c.y) <= 30 && !P.some((o) => o !== p && o.type === 'solid' && c.x > o.x && c.x < o.x + o.width && o.y < p.y && o.y + o.height > p.y - 54))); }
   // (a tower where his friend goes the other way has each stone only while it is there: the level check walks it step by step, waysCheck.ts, and names what he cannot get)
   if (bad.length && met.ways?.length) { const named = validateAsJudged(st).errors; bad = bad.filter((c) => named.some((e) => e.startsWith(`${c.type} #${c.id} `))); }
+  // (two worlds on one tree: a petal hangs in one of them, and the level check walks each as it stands, dreamCheck.ts, and names what he cannot get)
+  if (bad.length && met.dream) { const named = validateAsJudged(st).errors; bad = bad.filter((c) => named.some((e) => e.startsWith(`${c.type} #${c.id} `))); }
   if (!bad.length || !met.openWater?.some((w) => w.kind === 'clear' || w.lights?.length || met.tides?.length)) return bad;
   const inn = stageAt(met, () => true), swum = swimsTo(inn);
   bad = bad.filter((c) => !swum(c.x, c.y));
@@ -182,7 +186,9 @@ test('every flower, fruit and leaf in every stage is somewhere he can get it', (
       setLayoutVariant(v);
       const st = generateStage(l);
       // (the stage's moss runs too: a petal over a run he slides is his, as the level check counts it)
-      for (const c of outOfReach(st, skillHeldAt('glide', (l.worldIndex - 1) * 10 + l.miniIndex))) bad.push(`${l.id}/${v} ${c.type} (${Math.round(c.x)}, ${Math.round(c.y)})`);
+      // (a petal in the air of 8-3 is his if a throw that a friend catches brings him by it, and only then: troopView.ts onAThrow, red with one moved off in directLevel83.test.ts;
+      //  one in the air of 8-6 if a flight from the crown before it brings him by it and on: swoopView.ts onAFlight, red with one moved off in directLevel86.test.ts)
+      for (const c of outOfReach(st, skillHeldAt('glide', (l.worldIndex - 1) * 10 + l.miniIndex))) if (!(c.thrown && st.troop && onAThrow(st.troop, c)) && !(st.swoop && onAFlight(st.swoop, c))) bad.push(`${l.id}/${v} ${c.type} (${Math.round(c.x)}, ${Math.round(c.y)})`);
       if (v === 1) {
         // (as the game judges it: 1-1 on its flown arcs, levelCheck.ts validateAsJudged; changed, INT-1-1)
         const errs = validateAsJudged(st).errors.filter((e) => /out of reach|inside platform|overlap/.test(e));

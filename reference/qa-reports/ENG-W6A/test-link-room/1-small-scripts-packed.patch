@@ -1,0 +1,22 @@
+diff --git a/tools/testlink/vite.testlink.config.ts b/tools/testlink/vite.testlink.config.ts
+index c564283d89..eea3fa1938 100644
+--- a/tools/testlink/vite.testlink.config.ts
++++ b/tools/testlink/vite.testlink.config.ts
+@@ -60,10 +60,17 @@ const PICTURE = /\.(webp|png)(\?|$)/, TABLE = /[\\/]src[\\/].*(\.json|Data\.ts)(
+ /** a table that needs nothing but pictures and other such tables: it sits under all of the code (a *Data.ts that calls the game's code goes with the code) */
+ export const plainTable = (id: string, info: Info, open: ReadonlySet<string> = new Set()): boolean =>
+   TABLE.test(id) && (info(id)?.importedIds ?? []).every((d) => PICTURE.test(d) || open.has(d) || plainTable(d, info, new Set([...open, id])));
++/** a level's list of proven rolls: a small file of its own in the live game, fetched with its level. Here a world's lists are one file, eighteen in three (ENG-W6A 12-26: World 8's levels ate the room; no picture, and nothing the page opens with) */
++const SEED_LIST = /[\\/]proven[\\/]seeds-(\d+)-[^\\/]+\.ts(\?|$)/;
++/** what speaks to the Android app's shell: seven files of a few KB, one here */
++const SHELL = /[\\/]node_modules[\\/]@capacitor[\\/]/;
+ /** the file a module goes in; null: where the bundler puts it (the main script, or a late file of its own) */
+ export function packOf(id: string, info: Info): string | null {
+   if (PICTURE.test(id)) return 'artpack';
+   if (plainTable(id, info)) return 'datapack';
++  const list = SEED_LIST.exec(id);
++  if (list) return `seedpack-${list[1]}`;
++  if (SHELL.test(id)) return 'shellpack';
+   const layer = chunkOf(id, info) as string | undefined;
+   if (!layer) return null;
+   const at = (name: string) => LAYERS.findIndex(([n]: [string]) => n === name);
