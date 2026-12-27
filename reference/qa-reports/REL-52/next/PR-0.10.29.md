@@ -1,7 +1,7 @@
 0.10.29: Almost morning (World 8 is finished: 8-5, 8-9 and the Night-Wing Monarch)
-<!-- the first line is the pull request's title; the text starts under it. ___ : still to come. Begun beside 0.10.28's run; nothing here is checked on a joined tree yet -->
+<!-- the first line is the pull request's title; the text starts under it. ___ : still to come. UNFINISHED, 12-26, 7:17 PM: nothing here is checked on a joined tree yet -->
 
-**0.10.29, "Almost morning".** Head: `___` (tree `___`). Its full run on GitHub: ___. Built on 0.10.28 (PR ___, main `___`, which is in it).
+**0.10.29, "Almost morning".** Head: `___` (tree `___`). Its full run on GitHub: ___. Built on 0.10.28 (PR #105, main `e99c7d5618a473f6ce145f4c31ded30f8db1e089`, which is in it).
 
 ## What changes for a player
 - **8-5 is new.** He grabs a moth's feet and pushes off her, over the dark, from light to light. The same moth all the way, and he says he is sorry. The old 8-5 is gone.
@@ -19,6 +19,7 @@
 | Wild thumbs, Normal and Easy | ___ | REL-52 | ___ |
 | A finished 0.10.28 save on the store build | ___ | REL-52 | ___ |
 | Played whole by touch, both ways up | ___ | the lead | ___ |
+| The clip check asks every level's end card and every guardian's ending (`next/clipcheck-worlds.patch`, if it goes in) | ___ | REL-52 | ___ |
 | The full run of the frozen commit | ___ | GitHub | ___ |
 
 ## Play Store §6
