@@ -23,6 +23,7 @@ Draw check of the ten levels, both ways up: PASS. Paint check of the ten: PASS. 
 The whole list on this tree; the shipping build and its size checks (a recording build ran through on 57b5fb750f); a real phone; sounds by ear; a real old save (the save in the runs was a made-up one, 8-1 to 8-9 done); 8-5 and 8-9 by my own hand in the real game (8-5: ENG-W5F and the lead).
 
 ## Open
+- **8-10's leftover door goes, after 0.10.29.** Proved on 7fb87697a over two whole plays, every frame: never seen (970 px and more outside the picture), never calls, nothing points to it. But the music swells within 900 px of an open exit (`engine.ts` musicState, by x alone), so it lifts in round three. Cure: `lay.ts` learns the Monarch as a level that ends by itself (`endsSelf`), then slab, door and swell go together; then the clip check, the lock and an ear.
 - **8-2, 8-3 and 8-5 fetch `props/puzzle-kit.webp` (547 KB) for nothing** (found 12-27, for the release after 0.10.29): `stageSheets.ts` still counts them among the generator's room stages (`GEN2_ROOMS`), and laid by hand they have no puzzle room. Cure: leave a level laid by hand out of that line, then record the three lists again.
 - Seven pictures of World 8's old generator ship and no level draws them (w8a-puzzle, w8b, w8c, w8c-b, w8fungus, w8glowcaps, w8var): ENG-W6A has them in `filelist.nolevel.json`; they go with the generator's kit.
 - 8-10's end card shows the time, as those of 8-1 to 8-9 do; the map names no best time.
