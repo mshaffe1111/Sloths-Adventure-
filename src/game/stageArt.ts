@@ -12,6 +12,7 @@
  */
 import { layHour, skyHour, skyHourKey } from './skyHours.ts'; // (ENG-W6A)
 import { trackAtlas } from './atlasLoader.ts';
+import { skinGate } from './sheetSkin.ts';
 import { bakeStep, viewRect, type ViewRect } from './artKit.ts';
 import { cachedLinearGradient } from './gradCache.ts';
 import { GATE_FRAMES, PIT_WATER, STAGE_ART_FRAMES, type ArtFrame, type StageArtName } from './stageArtData.ts';
@@ -37,7 +38,7 @@ const WATER_URLS: Record<number, string> = {
 };
 /** the world whose gate is drawn (the secret Hollow and anything past World 10 use World 10's) */
 export const gateWorld = (world: number): number => Math.max(1, Math.min(10, world));
-export const gateUrl = (world: number): string => GATE_URLS[gateWorld(world)];
+export const gateUrl = (world: number): string => skinGate(gateWorld(world)) ?? GATE_URLS[gateWorld(world)];
 /** the painted pit water's sheet for a world, if it has one (Worlds 1, 3, 4, 5) */
 export const pitWaterUrl = (world: number): string | undefined => WATER_URLS[world];
 
@@ -317,7 +318,7 @@ export function gateWidth(world: number): number {
  * flat block with sheer sides, is not drawn (the lead, 12-23: "looks pasted on"): the posts stand in the ground, and on a stage in an hour of its own the wood
  * takes the hour (skyHours.ts), the light in the way through stays as painted
  */
-const GATE_FOOT: Record<number, { y: number; way: readonly [number, number, number, number] }> = { 6: { y: 541, way: [162, 121, 170, 420] } };
+const GATE_FOOT: Record<number, { y: number; way: readonly [number, number, number, number]; /** what of the slab rises beside the posts, left off: from this height on only what lies between these two; and how deep its feet go into the floor (px) */ posts?: readonly [from: number, x0: number, x1: number]; sinks?: number }> = { 6: { y: 541, way: [162, 121, 170, 420] }, 7: { y: 545, way: [170, 120, 152, 425], posts: [510, 57, 440], sinks: 12 } };
 const gateBodies = new Map<string, HTMLCanvasElement>();
 let gateHour = '';
 function gateBody(img: HTMLImageElement, f: ArtFrame, foot: (typeof GATE_FOOT)[number], shut: boolean): HTMLCanvasElement | null {
@@ -329,6 +330,7 @@ function gateBody(img: HTMLImageElement, f: ArtFrame, foot: (typeof GATE_FOOT)[n
   c.width = f.w; c.height = foot.y;
   const g = c.getContext('2d'), hour = skyHour();
   if (!g) return null;
+  if (foot.posts) { const [from, x0, x1] = foot.posts; g.beginPath(); g.rect(0, 0, f.w, from); g.rect(x0, from, x1 - x0, foot.y - from); g.clip(); }
   g.drawImage(img, f.x, f.y, f.w, foot.y, 0, 0, f.w, foot.y);
   if (hour) {
     layHour(g, hour.wood, 0, 0, f.w, foot.y);
@@ -342,24 +344,24 @@ function gateBody(img: HTMLImageElement, f: ArtFrame, foot: (typeof GATE_FOOT)[n
  * A world's exit gate with its foot's middle at (0, ground): shut while the stage's goal is not done, open after, warm light breathing
  * out of the way through.
  */
-export function drawGateArt(ctx: CanvasRenderingContext2D, world: number, ground: number, locked: boolean, t: number): boolean {
+export function drawGateArt(ctx: CanvasRenderingContext2D, world: number, ground: number, locked: boolean, t: number, /** how far it has its light (Collectible.lit) */ lit = 1): boolean {
   const g = GATE_FRAMES[gateWorld(world)];
   const img = g ? sheetFor(gateUrl(world), true) : null;
   if (!img) return false;
   const f = locked ? g.shut : g.open, foot = GATE_FOOT[gateWorld(world)];
-  if (!locked) glow(ctx, '255,222,140', 0, ground - GATE_H * 0.42, GATE_H * 0.42, 0.55 + 0.15 * Math.sin(t * 2.2));
+  if (!locked) glow(ctx, '255,222,140', 0, ground - GATE_H * 0.42, GATE_H * 0.42, (0.55 + 0.15 * Math.sin(t * 2.2)) * lit);
   if (foot) {
     const c = gateBody(img, f, foot, locked), k = GATE_H / f.h;
     // (its posts' feet a little down in the turf)
-    if (c) ctx.drawImage(c, -f.ax * k, ground + 4 - foot.y * k, f.w * k, foot.y * k);
+    if (c) ctx.drawImage(c, -f.ax * k, ground + (foot.sinks ?? 4) - foot.y * k, f.w * k, foot.y * k);
   } else blitAt(ctx, img, f, 0, ground, GATE_H);
-  if (!locked) {
+  if (!locked && lit > 0) {
     // (motes drifting up out of the way through)
     ctx.save();
     ctx.fillStyle = '#fef08a';
     for (let i = 0; i < 6; i++) {
       const ph = (t * 0.4 + i * 0.17) % 1;
-      ctx.globalAlpha = Math.sin(ph * Math.PI) * 0.8;
+      ctx.globalAlpha = Math.sin(ph * Math.PI) * 0.8 * lit;
       ctx.beginPath();
       ctx.arc(Math.sin(i * 2.1 + t * 0.8) * 30, ground - 40 - ph * GATE_H * 0.6, 2.2, 0, Math.PI * 2);
       ctx.fill();

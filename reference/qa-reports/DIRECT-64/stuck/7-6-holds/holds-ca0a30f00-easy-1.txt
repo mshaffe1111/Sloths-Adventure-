@@ -1,0 +1,32 @@
+out  7-6 easy seed 3: 1084 s, 0 hearts, thumb taken 20 times
+     791 s: the hand climbs at 6074,2066 and does nothing; any thumb: NOT ON IN 600 s, at 4762,2400, never past x 7075
+out  7-6 easy seed 6: 300 s, 0 hearts, thumb taken 18 times
+out  7-6 easy seed 9: 271 s, 0 hearts, thumb taken 17 times
+out  7-6 easy seed 12: 259 s, 0 hearts, thumb taken 16 times
+out  7-6 easy seed 15: 236 s, 0 hearts, thumb taken 15 times
+out  7-6 easy seed 18: 258 s, 0 hearts, thumb taken 16 times
+out  7-6 easy seed 21: 545 s, 0 hearts, thumb taken 19 times
+     332 s: the hand climbs at 3854,1366 and does nothing; any thumb: on after 134 s, at 3908,1506
+out  7-6 easy seed 24: 314 s, 0 hearts, thumb taken 19 times
+out  7-6 easy seed 27: 344 s, 0 hearts, thumb taken 22 times
+out  7-6 easy seed 30: 276 s, 0 hearts, thumb taken 17 times
+out  7-6 easy seed 33: 436 s, 0 hearts, thumb taken 25 times
+     69 s: the hand stands at 1065,1000 and does nothing; any thumb: on after 6 s, at 1101,1000
+     139 s: the hand stands at 1070,1000 and does nothing; any thumb: on after 3 s, at 1137,1000
+out  7-6 easy seed 36: 303 s, 0 hearts, thumb taken 20 times
+out  7-6 easy seed 39: 303 s, 0 hearts, thumb taken 20 times
+out  7-6 easy seed 42: 297 s, 0 hearts, thumb taken 19 times
+out  7-6 easy seed 45: 287 s, 0 hearts, thumb taken 16 times
+out  7-6 easy seed 48: 259 s, 0 hearts, thumb taken 17 times
+out  7-6 easy seed 51: 319 s, 0 hearts, thumb taken 20 times
+out  7-6 easy seed 54: 433 s, 0 hearts, thumb taken 18 times
+     183 s: the hand stands at 1065,1000 and does nothing; any thumb: on after 119 s, at 1271,1000
+out  7-6 easy seed 57: 1012 s, 0 hearts, thumb taken 29 times
+     708 s: the hand stands at 1271,1000 and does nothing; any thumb: NOT ON IN 600 s, at 206,914, never past x 1271
+out  7-6 easy seed 60: 293 s, 0 hearts, thumb taken 18 times
+out  7-6 easy seed 63: 322 s, 0 hearts, thumb taken 22 times
+out  7-6 easy seed 66: 301 s, 0 hearts, thumb taken 20 times
+out  7-6 easy seed 69: 265 s, 0 hearts, thumb taken 15 times
+out  7-6 easy seed 72: 270 s, 0 hearts, thumb taken 19 times
+7-6 easy: 24 runs, 0 did not come to the door, 2 times no thumb found the way on; thumb taken 457 times, 65 s
+   422 holds on a wall asked: r 206, u 193, DEAD 23; DEAD at 3854,1370 (seed 3 21 72) | 6074,2070 (seed 3 24 39 45) | 12408,3190 (seed 18 48 60)

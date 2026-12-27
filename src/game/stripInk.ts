@@ -15,7 +15,12 @@ import { STRIP_INK } from './stripInkData.ts';
 
 /** rows read back at a time while looking for the first painted one (the search stops at it: about half a strip is read) */
 const BAND = 64;
-const inks = new WeakMap<object, number>();
+const inks = new WeakMap<object, number>(), foots = new WeakMap<object, number>();
+/** (ENG-W6LEAF) the near strips whose paint ends before the picture does: the row down to which it is whole all across, as a share of the height (measured 12-23 on every near strip;
+ *  the others are whole to the last row). Ragged and clear under it: with no ground over it, what lies behind showed there as a dark pool */
+export const STRIP_FOOT: Readonly<Record<string, number>> = { 'w2-near': 1532 / 1736, 'w7-near': 1599 / 1736, 'w7dawn-near': 1616 / 1736, 'w7dusk-near': 1585 / 1736 };
+/** how far down `img` is whole (a share of its height); 1 when unknown */
+export const inkFoot = (img: object | null | undefined): number => (img && foots.get(img)) || 1;
 
 /** the first row of `img` (a fraction of its height, 0..1) holding any pixel that is not fully clear; 0 when unknown */
 export function inkTop(img: object): number {
@@ -48,6 +53,7 @@ let one: CanvasRenderingContext2D | null = null;
 export function readyStrip(img: HTMLImageElement, name: string, aside = false): void {
   if (typeof document === 'undefined') return;
   const row = STRIP_INK[name];
+  if (STRIP_FOOT[name]) foots.set(img, STRIP_FOOT[name]);
   if (row === undefined || !img.naturalHeight) { measureInk(img); return; }
   inks.set(img, row / img.naturalHeight);
   // (its picture is unpacked aside already, stripAside.ts: nothing is drawn from the <img>)

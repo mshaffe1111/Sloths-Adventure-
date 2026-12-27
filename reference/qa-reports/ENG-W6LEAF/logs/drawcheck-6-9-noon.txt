@@ -1,0 +1,100 @@
+6-9 (t-w6-scout 525c84d17 merged with c0eee56be9849caf63430f7630c34e7a0a6f93da), every leaf open, as at noon
+draw check: 6-9 at q0, upright and sideways, 4 spots each
+[land 20:16:11] 6-9 land 55s 4 spots, 32 counted frames, 158 sites 
+[port 20:16:12] 6-9 port 56s 4 spots, 32 counted frames, 143 sites 
+
+✓ 6-9 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.94 (limit 7.5)
+    drawImageCalls 219.13 (limit 400)
+    fillStrokeCalls 319.88 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 6-9 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.10 (limit 7.5)
+    drawImageCalls 344.00 (limit 400)
+    fillStrokeCalls 520.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 6.00 (limit 32)
+  note shrunkOver2_5x 6.00 at spot 3 (x 25378) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.09/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.22/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/stageArt.ts:354 (drawGateArt) 0.22/frame  | if (c) ctx.drawImage(c, -f.ax * k, ground + 4 - foot.y * k, f.w * k, foot.y * k);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (86 s; raw results in /tmp/drawcheck-DubzFS)
+DONE
+
+the same before: 513 pictures a frame sideways, over the limit of 400
+draw check: 6-82, 6-9 at q0, upright and sideways, 4 spots each
+[land 20:12:26] 6-82 land 58s 4 spots, 32 counted frames, 138 sites 
+[port 20:12:26] 6-82 port 57s 4 spots, 32 counted frames, 133 sites 
+[land 20:13:25] 6-9 land 59s 4 spots, 32 counted frames, 158 sites 
+[port 20:13:29] 6-9 port 63s 4 spots, 32 counted frames, 143 sites 
+
+✓ 6-82 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.69 (limit 7.5)
+    drawImageCalls 201.63 (limit 400)
+    fillStrokeCalls 206.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 7.00 (limit 32)
+  note shrunkOver2_5x 7.00 at spot 2 (x 3735) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 6-9 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.94 (limit 7.5)
+    drawImageCalls 399.13 (limit 400)
+    fillStrokeCalls 319.88 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 6-82 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 7.02 (limit 7.5)
+    drawImageCalls 303.00 (limit 400)
+    fillStrokeCalls 321.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 24.00 (limit 32)
+  note shrunkOver2_5x 24.00 at spot 2 (x 3735) (reported; fails over 32)
+      src/game/zoneArt.ts:839 (drawDarkness) 4.50/frame  | ctx.drawImage(fly, fx - 9, fy - 9, 18, 18);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/w6StiltArt.ts:220 (blit) 0.50/frame  | ctx.drawImage(own ?? img, f.x - ox, f.y - oy, f.w * cut, f.h, -w / 2, 0, w, h);
+      src/game/stageArt.ts:354 (drawGateArt) 0.25/frame  | if (c) ctx.drawImage(c, -f.ax * k, ground + 4 - foot.y * k, f.w * k, foot.y * k);
+      src/game/roofLeafArt.ts:267 (stampWho) 0.25/frame  | if (c) for (const [dx, up, n] of [[21, 70, 0.62], [12.5, 68, 1]] as const) ctx.drawImage(c
+✗ 6-9 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.10 (limit 7.5)
+    drawImageCalls 513.00 (limit 400)
+  ✗ drawImageCalls 513.00 at spot 2 (x 16123) > limit 400
+      src/game/zoneArt.ts:839 (drawDarkness) 288.00/frame  | ctx.drawImage(fly, fx - 9, fy - 9, 18, 18);
+      src/game/stageArt.ts:180 (drawCheckpointArt) 18.00/frame  | ctx.drawImage(src, ox + sx * b, oy, sw * b, sh, left + sx * k, top + dy, sw * k, f.h * k);
+      src/game/roofLeafArt.ts:372 (drawEarth) 15.75/frame  | for (const [sx, x, w] of [[left ? 0 : 32, x0, e], [32, x0 + e, x1 - x0 - 2 * e], [right ? 
+      src/game/protoArt.ts:2906 (drawGroundChunks) 11.25/frame  | ctx.drawImage(cv, CHUNK_PAD * s, CHUNK_PAD * s, CHUNK * s, CHUNK * s, cx * CHUNK, cy * CHU
+      src/game/scenery.ts:3192 (renderWeather) 10.09/frame  | ctx.drawImage(pic, x - R * 2.2, y - R * 2.2, R * 4.4, R * 4.4);
+    fillStrokeCalls 520.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 6.00 (limit 32)
+  note shrunkOver2_5x 6.00 at spot 3 (x 25378) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/stageArt.ts:354 (drawGateArt) 0.25/frame  | if (c) ctx.drawImage(c, -f.ax * k, ground + 4 - foot.y * k, f.w * k, foot.y * k);
+
+played 4 of 4 asked (scenario x orientation)
+
+FAIL: 1 breach(es) (152 s; raw results in /tmp/drawcheck-9C2n8i)
+DONE

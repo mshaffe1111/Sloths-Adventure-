@@ -92,7 +92,7 @@ export interface WantStep {
   /** each want's events this step (only the ones with any) */
   events: Array<{ run: WantRun; ev: WantEvents }>;
   /** the not-that's push on him: where to put him (x, clear of the block) and the shove (vx), or null */
-  push: { x: number; vx: number } | null;
+  push: { x: number; vx: number; /** the same out of its other side, for where a wall leaves no room on this one (engine.ts) */ back: { x: number; vx: number } } | null;
 }
 
 /** the box a bodyless want blocks (WantDef.blocks), or null */
@@ -179,7 +179,8 @@ export class WantPlay {
       if (b && s.phase !== 'calm' && overlaps({ x: h.x - HALF_W, y: h.y - TALL, w: HALF_W * 2, h: TALL }, b)) {
         wrong = wrong ?? (!h.grounded && h.vy > 0 && h.y - b.y < 24 ? 'stomp' : 'touch');
         const dir = h.x < row.x ? -1 : 1;
-        o.push = { x: dir < 0 ? b.x - HALF_W - 1 : b.x + b.w + HALF_W + 1, vx: dir * def.notThat.push * 4 };
+        const out = (d: number) => ({ x: d < 0 ? b.x - HALF_W - 1 : b.x + b.w + HALF_W + 1, vx: d * def.notThat.push * 4 });
+        o.push = { ...out(dir), back: out(-dir) };
       }
       // its body's acts, in the cast (the taught one not counted), and its taught first act
       const m = r.body && cast ? cast.member(r.body) : undefined;

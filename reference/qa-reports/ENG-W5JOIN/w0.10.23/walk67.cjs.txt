@@ -1,0 +1,15 @@
+// node walk67.cjs <port> <out>: 6-7 on the page, Normal and Easy, both ways up: from the board he walks off RIGHT; from the plank he walks LEFT, no jump; then a hop back up. He may never rest under the plank (y 1,320)
+const { chromium } = require('playwright'); const [port, out] = process.argv.slice(2), sleep = (ms) => new Promise((r) => setTimeout(r, ms)); let red = 0;
+(async () => { const b = await chromium.launch(); for (const set of ['normal', 'easy']) for (const [how, vp] of [['upright', { width: 390, height: 844 }], ['sideways', { width: 844, height: 390 }]]) {
+  const c = await b.newContext({ viewport: vp, deviceScaleFactor: 1, isMobile: true, hasTouch: true }); await c.route(/script\.google\.com/, (r) => r.abort()); const p = await c.newPage(); p.on('pageerror', (e) => console.log('ERR', e.message));
+  await p.addInitScript((s) => { localStorage.setItem('sloth_difficulty', s); }, set);
+  await p.goto(`http://127.0.0.1:${port}/?lessons=off&layout=0`, { timeout: 200000 }); await p.waitForFunction(() => typeof window.__play === 'function', null, { timeout: 200000 });
+  for (let k = 0; k < 6; k++) { await p.evaluate(() => window.__play('6-7', 1)).catch(() => {}); if (await p.waitForFunction(() => window.__engine?.()?.currentStage?.config?.id === '6-7' && window.__engine().player?.grounded, null, { timeout: 40000 }).then(() => 1, () => 0)) break; } await sleep(2500);
+  const at = () => p.evaluate(() => { const e = window.__engine(), q = e.player; return { x: Math.round(q.x), y: Math.round(q.y), g: q.grounded }; });
+  const put = async (x, y) => { await p.evaluate(([x, y]) => { const e = window.__engine(); e.isPaused = false; e.lives = 9; Object.assign(e.player, { x, y, vx: 0, vy: 0, grounded: true, invincibleTimer: 1e9 }); }, [x, y]); await sleep(500); };
+  const hold = async (key, ms) => { await p.keyboard.down(key); await sleep(ms); await p.keyboard.up(key); await sleep(900); };
+  const row = {}; await put(5470, 1230); await hold('ArrowRight', 260); row.offRight = await at();
+  row.left = []; for (const from of [5555, 5533, 5505]) { await put(from, 1320); await hold('ArrowLeft', 1100); row.left.push(await at()); }
+  await p.screenshot({ path: `${out}/67-${set}-${how}.png` });
+  await put(5533, 1320); await p.keyboard.down('ArrowLeft'); await p.keyboard.down('ArrowUp'); await sleep(450); await p.keyboard.up('ArrowUp'); await sleep(250); await p.keyboard.up('ArrowLeft'); await sleep(900); row.hop = await at();
+  const low = [row.offRight, ...row.left].filter((q) => q.y > 1322); if (low.length) red++; console.log(low.length ? 'RED' : 'ok ', set, how, JSON.stringify(row)); await c.close(); } await b.close(); process.exit(red ? 1 : 0); })();

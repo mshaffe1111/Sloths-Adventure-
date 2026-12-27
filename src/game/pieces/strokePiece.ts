@@ -99,7 +99,7 @@ export class StrokePiece implements StagePiece {
     for (const r of this.water) { const to = r.kind === 'clear' ? 0 : 1, was = this.inkOn.get(r) ?? to; this.inkOn.set(r, was + Math.max(-dt * 2, Math.min(dt * 2, to - was))); }
     // (a fall from the paper birds is a put-back: strokeBirds.ts)
     const fell = this.flock.step(p, host.platforms, host.moment);
-    if (fell) host.setBack(fell.x, fell.y);
+    if (fell) host.setBack(fell.x, fell.y, 'loss');
     const x = p.x, y = p.y - STROKE.up;
     if (!Number.isNaN(this.px) && Math.hypot(x - this.px, y - this.py) > STROKE.put) { this.line.add(this.px, this.py); this.line.blot(this.px, this.py + STROKE.up * 0.6); this.line.up(); this.high = NaN; }
     if (p.grounded || p.climbing || p.hanging || p.isVineSwinging || p.swim) {

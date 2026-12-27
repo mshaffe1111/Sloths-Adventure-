@@ -15,7 +15,7 @@ import { drawSheet } from './sheetBake.ts';
 export const SENTRY_URLS = [new URL('../assets/w6to10/creatures/sentry-anim-0.webp', import.meta.url).href, new URL('../assets/w6to10/creatures/sentry-anim-1.webp', import.meta.url).href] as const;
 const FRAMES: Record<string, SentryFrame> = SENTRY_FRAMES;
 const SEQ = SENTRY_SEQ;
-/** the drawn height of a standing sentry (world px): a head taller than Pokey, its collider (w7.ts) a little inside it */
+/** the drawn height of a standing sentry to the tip of his spear (world px); to the top of his head he is 75, shorter than Pokey (ruled 12-23: he stays small) */
 export const SENTRY_H = 96;
 const K = SENTRY_H / 381;
 /** how far a stride carries it (px), one walk cycle */
@@ -33,6 +33,7 @@ function load(i: number) {
   trackAtlas(im, SENTRY_URLS[i], () => (ready[i] = true), () => (imgs[i] = null), () => ((imgs[i] = null), (ready[i] = false)));
 }
 /** whether both sheets have loaded (starts the loads) */
+export const sentrySheet = (i: number): HTMLImageElement | null => (ready[i] ? imgs[i] : null);
 export function sentryReady(): boolean {
   load(0);
   load(1);
@@ -75,6 +76,7 @@ export function drawSentrySprite(ctx: CanvasRenderingContext2D, enemy: Enemy, ti
   if (!img) return false;
   const feet = enemy.y + enemy.height / 2;
   ctx.save();
+  ctx.imageSmoothingQuality = 'high'; // (ENG-LIGHT: as Pokey, on a lean level too: sentryArt.ts)
   ctx.translate(enemy.x, feet);
   ctx.scale(b.fs < 0 ? -Math.max(0.6, -b.fs) : Math.max(0.6, b.fs), 1);
   ctx.fillStyle = 'rgba(0,0,0,0.25)';

@@ -11,7 +11,6 @@ import assert from 'node:assert/strict';
 import { generateStage } from './stageGenerator.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { DIRECT_LEVELS, directStage } from './direct/registry.ts';
-import { HAND_STAGES } from './protoStage.ts';
 import { FERN_W, layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
 import { EASY_32, LEVEL_32, LINES_32, NORMAL_32 } from './direct/level32.ts';
 import { W3_TIPS } from './gen2/worlds/w3.ts';
@@ -46,12 +45,12 @@ test('the registry: 3-2 is its hand-made file on both settings, the same stage o
 });
 
 test('a stage that is not in the registry gets exactly the stage it got before (three samples, compared whole, both settings)', () => {
-  // (the old climb builder, found BY PROPERTY: the first hand-made climb (HAND_STAGES) the registry does not list. It sampled World 4's
-  //  until none was left there: 4-1 became a direct level (DIRECT-41), then 4-5 and 4-6 (DIRECT-45, DIRECT-46) and 4-3 a sprint
-  //  (DIRECT-43); REL-45. None found is a failure, never a skip)
-  const handClimb = generateAllLevels().find((l) => !l.secret && l.objectiveType === 'ascent' && HAND_STAGES[l.id] && !DIRECT_LEVELS[l.id])?.id;
-  if (!handClimb) throw new Error('no hand-made climb is left on the old builder to sample');
-  const SAMPLES = ['1-2', handClimb, rolledSample('6-3', '8-3', '8-5')];
+  // (the old climb builder, found BY PROPERTY: the first climb the registry does not list that the old chain builder made (meta.ascentChain). It sampled a hand-made one
+  //  (HAND_STAGES) until World 7's were laid by hand and none of those was left unlisted, 12-24; the hand builder itself is asked below, with the registry emptied. None found
+  //  is a failure, never a skip)
+  const oldClimb = generateAllLevels().find((l) => !l.secret && l.objectiveType === 'ascent' && !DIRECT_LEVELS[l.id] && generateStage(l, 'normal').meta?.ascentChain?.length)?.id;
+  if (!oldClimb) throw new Error('no climb is left on the old builder to sample');
+  const SAMPLES = ['1-2', oldClimb, rolledSample('6-3', '8-3', '8-5')];
   for (const id of SAMPLES) assert.equal(DIRECT_LEVELS[id], undefined, `${id} is a direct level: pick another sample`);
   const withIt = SAMPLES.map((id) => SETTINGS.map((s) => whole(id, s)));
   // (the registry emptied: the loader as it was before any direct level)

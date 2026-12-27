@@ -417,8 +417,11 @@ export interface Box {
   y1: number;
   /** upright, the box's foot stands this far down the view (0..1): over a drop, the way he goes has the screen and not the drop */
   foot?: number;
+  still?: true | 'both';
   /** the view may open this wide for it (stagePiece.types.ts FocusBox.wide) */
   wide?: number;
+  /** how fast it opens and closes for it (FocusBox.rate) */
+  rate?: number;
 }
 
 /** what to show of a landing at (x, y): the first of the ledge past it, and the space over it he comes down through. (Upright the
@@ -771,6 +774,13 @@ export function camXRange(levelW: number, vw: number, walls: { minX: number; max
   if (!walls) return [0, Math.max(0, hi)];
   const lo = Math.min(0, walls.minX - WALL_SEE);
   return [lo, Math.max(lo, hi, walls.maxX + WALL_SEE - vw)];
+}
+/** a stage that is one room (GeneratedStage.room): this much of the wall at each side is seen with it (px), so that he, his back to it, is whole */
+export const ROOM_SEE = 30;
+/** ...and the camera's range there: never past that, and in its middle where the view is as wide */
+export function roomXRange(room: { x0: number; x1: number }, vw: number): [number, number] {
+  const mid = (room.x0 + room.x1 - vw) / 2, lo = room.x0 - ROOM_SEE, hi = room.x1 + ROOM_SEE - vw;
+  return hi <= lo ? [mid, mid] : [lo, hi];
 }
 /** the camera's left edge, moved just enough to keep his middle (at px) HERO_KEEP px inside a view `vw` wide (or centred, if narrower) */
 export function keepHeroX(camX: number, px: number, vw: number): number {

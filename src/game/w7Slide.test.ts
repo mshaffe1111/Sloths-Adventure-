@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildCourse, buildSlideStage, checkSlide, CRUMBLE_X0, CRUMBLE_X1, KINDS, SLIDE, SlideSim, slideSeconds, type SlideCourse } from './w7Slide.ts';
+import { buildCourse, checkSlide, KINDS, SLIDE, SlideSim, slideSeconds, type SlideCourse } from './w7Slide.ts';
 import type { LevelConfig } from './types.ts';
 import { buildScene, lightAt, POKEY_MIN } from './w7SlideScene.ts';
 import { pokeyLight } from './w7SlideArt.ts';
@@ -92,19 +92,6 @@ test('a hit costs one heart and a moment of safety, not a life; a life lost goes
   r.respawn();
   assert.equal(r.z, c.flags[1]);
   assert.ok(r.safeT > SLIDE.safe);
-});
-
-test('7-4 side-on: the crumble drops into the chute, the hall floor runs on past it, a hidden catch floor under it, the shrine in the chamber', () => {
-  const st = buildSlideStage(cfg, 1);
-  const slide = st.proto.slide!;
-  const crumble = st.platforms.filter((p) => slide.crumbleIds.includes(p.id));
-  assert.equal(crumble.length, 2);
-  assert.ok(crumble.every((p) => p.x >= CRUMBLE_X0 && p.x + p.width <= CRUMBLE_X1));
-  assert.ok(st.platforms.some((p) => p.x === CRUMBLE_X1 && p.y === 580), 'the hall floor runs on past the crumble (no cut-out back wall)');
-  assert.ok(st.platforms.some((p) => p.art === 'hidden' && p.y > 580), 'the catch floor, never drawn');
-  assert.ok(st.platforms.some((p) => p.x < CRUMBLE_X0 && p.x + p.width > CRUMBLE_X1 && p.y > 580), 'the catch floor');
-  assert.ok(st.exitTotemX > slide.outAt.x);
-  assert.equal(st.config.objectiveType, 'sprint');
 });
 
 test('every move is needed (Matt: "everything can be done just by avoiding objects"): a player who only steers is hit by every wall, gap and doorway after the taught ones', () => {

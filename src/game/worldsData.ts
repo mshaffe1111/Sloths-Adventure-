@@ -160,6 +160,7 @@ export const WORLDS_DATA: WorldInfo[] = [
     bossName: 'Stone Idol Golem',
     bossTitle: 'Monolith Protector',
     bossQuote: 'None... may... pass. Take... your time.',
+    lair: { goalWords: 'Find out what the big one wants', description: 'Find out what the big one wants.' },
     ambientType: 'ancient_echo',
     palette: {
       skyTop: '#475569',
@@ -182,6 +183,7 @@ export const WORLDS_DATA: WorldInfo[] = [
     subtitle: 'A mystical purple dusk where glowing fireflies illuminate branches',
     theme: 'twilight_treetops',
     bossName: 'Night-Wing Monarch',
+    lair: { goalWords: 'let her read to\u00a0you', description: 'Let her read to you.' }, // (the lead, 12-26)
     bossTitle: 'Giant Spectral Bat',
     bossQuote: 'I am told to stop you. I will try to do it softly.',
     ambientType: 'twilight_crickets',
@@ -355,6 +357,8 @@ export function generateAllLevels(): LevelConfig[] {
 
       // (a count the stage's design sets, StageSpec.count: the goal is that, and gen2 lays its own animals, no top-up; LevelConfig.countSet)
       if (spec?.count !== undefined) targetCount = spec.count;
+      // (no clock behind it: StageSpec.untimed)
+      if (spec?.untimed) timeLimit = 0;
 
       // Check persisted progress
       let unlocked = world.id === 1 && miniIndex === 1;
@@ -387,7 +391,7 @@ export function generateAllLevels(): LevelConfig[] {
         levelHeight,
         description: spec?.desc
           ? spec.desc.replace('{n}', String(spec.goal ?? targetCount))
-          : `Face ${world.bossName}. Watch for the warning before each attack, then hit back.`,
+          : world.lair?.description ?? `Face ${world.bossName}. Wait for the warning, then hit back.`,
         unlocked,
         completed,
         stars,
@@ -395,6 +399,9 @@ export function generateAllLevels(): LevelConfig[] {
         bestTime,
         ...(travel ? { travel } : {}),
         ...(spec?.asides === false ? { asides: false as const } : {}),
+        ...(spec?.noTrail ? { noTrail: true as const } : {}),
+        ...(spec?.map ? { map: spec.map } : {}), ...(spec?.untimed ? { untimed: true as const } : {}),
+        ...(objType === 'boss_lair' && world.lair ? { goalWords: world.lair.goalWords } : {}),
       });
     });
   });

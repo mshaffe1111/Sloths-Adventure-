@@ -16,7 +16,6 @@ export const CREATURE_LORE: Record<string, string> = {
   tayra: 'A tayra will steal anything left out: fruit, eggs, a note, a hat. It stands up to sniff before it runs. Hop over it and keep your satchel shut.',
   caiman: 'Spectacled caimans float in the gray of the mangrove with only their eyes showing. Stomping does nothing: their backs are armour. They are very proud of this.',
   harpy: 'The night harpy is the eagle\'s cousin, who works the late shift. It slides in low and stomps. Dot will not talk about it, which means it scared her once.',
-  frog: 'Poison dart frogs are small, bright and completely sure of themselves. Everything in the jungle knows not to touch them. Pokey touched one once, very nearly. He doesn\'t talk about it either.',
   // ── met on the road ──
   royal_guard: 'The River King\'s guard has stood at the same gate for twenty years and has never once been told what he is guarding. He blocks anyone in front of him, out of habit.',
   glowworms: "Glowworms are the babies of a tiny fly, the fungus gnat. Each one hangs sticky threads and glows to bring insects to them. Glowing gnat babies live in Brazil's rainforests too. Real ones dim slowly when bothered. These ones wait for a sloth to stand still.",
@@ -33,8 +32,8 @@ export const CREATURE_LORE: Record<string, string> = {
   guardian_5: 'The Tarantula Queen keeps the oldest tea table in the jungle, with one chair always empty. She knows what the Pact really is. She tells Pokey, over tea.',
   guardian_6: 'The Marsh Reaver hunts the gray of the mangrove with a spear and a very strict lunch hour. The General pays him well. It is never enough, he says.',
   guardian_7: 'The Stone Idol Golem woke when the ruins were built and has sat by its ten stone chairs ever since, waiting for the eleventh guest. It is very patient, for a rock.',
-  guardian_8: 'The Night-Wing Monarch rules the treetops by moonlight and hates the dawn. The fireflies are her subjects. Most of them would rather be Flicker.',
-  guardian_9: 'The Magma Drake lives at the top of the volcano and is very bad at visitors. She has not had one in a hundred years and has forgotten how. She tries.',
+  guardian_8: 'The Night-Wing Monarch stays up every night to write down what everybody dreams. Nobody ever asked what she dreams. She has not slept in years, so she could not say.',
+  guardian_9: 'The Magma Drake lives at the top of the volcano and is very bad at visitors. He has not had one in a hundred years and has forgotten how. He tries.',
   guardian_10: 'General Iron-Claw holds the Highland Fortress and every collar in the jungle. He was Meeca\'s grandfather once, before he was the General. He still keeps a chair.',
 };
 

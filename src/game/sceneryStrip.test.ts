@@ -65,3 +65,9 @@ test('upright, a far strip without a painted sky is drawn just large enough to r
   // sideways nothing changes: the far strip already reaches the top
   assert.equal(farScale(null, 390, 390 / 720, 0), 390 / 720);
 });
+
+test("while a painted world's strips are still coming, the plain sky in their place has the hour the level shows: World 8's night is blue from top to foot, never its look's rose (ENG-W6HERD, the lead 12-26)", async () => {
+  const { standInSky } = await import('./scenery.ts'), look = { sky: ['#0b1238', '#1d3470', '#74559a', '#f0a088'] } as Parameters<typeof standInSky>[0], rgb = (c: string) => [1, 3, 5].map((k) => parseInt(c.slice(k, k + 2), 16));
+  for (const c of standInSky(look, 'w8night')) { const [r, g, b] = rgb(c); assert.ok(b > g && g > r, c); }
+  for (const other of ['w8sunset', 'w1', 'w5']) assert.deepEqual(standInSky(look, other), ['#0b1238', '#f0a088'], `${other}: as it was`);
+});

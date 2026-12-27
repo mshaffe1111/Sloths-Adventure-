@@ -12,6 +12,7 @@ import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay, withFixtureConfig, type Pad } from './realPlay.ts';
+import { PushAgain } from './pushAgain.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
@@ -192,18 +193,34 @@ test('wait for me: he who swims on ahead of the boat and is put back three times
     const T = REST_ROW.wide, r = start(REST_TOY, T.stand[1] - 60), w = bugs(r);
     run(r, 3);
     assert.equal(mode(w), 'sit');
-    // (the thumb held to the right, every time)
-    let tries = 0, was = w.rushed;
-    for (let i = 0; i < 6000 && w.rushed < RUSH.times; i++) { assert.equal(w.dim, 0, `${s}: nothing before the third`); r.frame({ right: true }); if (w.rushed !== was) { tries++; was = w.rushed; } // (Easy lets him swim the last stretch in the dark: back to the start with him)
+    // (the thumb held to the right, every time; put back, that push is an old one and does nothing (freshThumb.ts), so this hand lifts and pushes again)
+    let tries = 0, was = w.rushed; const again = new PushAgain(r.e, 0.1);
+    for (let i = 0; i < 6000 && w.rushed < RUSH.times; i++) { assert.equal(w.dim, 0, `${s}: nothing before the third`); r.frame(again.pad({ right: true })); if (w.rushed !== was) { tries++; was = w.rushed; } // (Easy lets him swim the last stretch in the dark: back to the start with him)
       if (r.p.x > T.x1) { put(r, T.stand[1] - 60); run(r, 4); } }
     assert.equal(tries, RUSH.times, `${s}: three times ahead of it, three times back`);
-    let low = 0; for (let i = 0; i < 60; i++) { r.frame({ right: true }); low = Math.max(low, w.dim); }
+    let low = 0; for (let i = 0; i < 60; i++) { r.frame(again.pad({ right: true })); low = Math.max(low, w.dim); }
     assert.ok(low > 0.95, `${s}: he hurries, Flicker dims (${low})`);
     run(r, 4);
     assert.equal(w.dim, 0, `${s}: he waits, Flicker shines`);
     // (now he goes with it: only on when he has fallen behind its middle)
     for (let i = 0; i < 1500 && w.rushed; i++) { const l = w.lanterns[0]; r.frame(r.p.grounded || r.p.x < l.x - 20 ? { right: true } : {}); }
     assert.equal(w.rushed, 0, `${s}: he kept in the circle, and it is over`);
+  });
+});
+test('THE HELD THUMB ITSELF, ahead of the boat: put back once, and then 60 s of it do nothing: no second try is counted, no heart goes, Flicker never dims; a new push and he goes; both settings', () => {
+  each(REST_TOY, (s) => {
+    const T = REST_ROW.wide, r = start(REST_TOY, T.stand[1] - 60), w = bugs(r);
+    run(r, 3);
+    let was = r.p.x, back = 0;
+    for (let i = 0; i < 30 * 20 && !back; i++) { was = r.p.x; r.frame({ right: true }); if (was - r.p.x > 60) back = 1; }
+    assert.ok(back, `${s}: put back`);
+    run(r, 1, { right: true });
+    const x = r.p.x, hp = r.p.hp, n = w.rushed;
+    run(r, 60, { right: true }, () => assert.ok(Math.abs(r.p.x - x) < 6 && w.dim === 0, `${s}: he moved, ${x} to ${r.p.x}`));
+    assert.deepEqual([r.p.hp, w.rushed, r.died], [hp, n, false]);
+    r.frame({});
+    run(r, 0.2, { right: true });
+    assert.ok(r.p.x > x + 8, `${s}: a new push`);
   });
 });
 test('Dot is away: none of the engine\'s own lines, only the level\'s by their speakers; a line of hers is refused', () => {
@@ -214,7 +231,9 @@ test('Dot is away: none of the engine\'s own lines, only the level\'s by their s
     c.onGuide = (t, _n, gone) => { if (!gone && t) said.push(t); };
     // (he passes the level's line; then falls, over and over: with her there, she comes with the move)
     put(r, 430); run(r, 1, { right: true });
-    for (let i = 0; i < 4; i++) { put(r, GLOW_ROW.one.x0 - 260); run(r, 0.4); for (let k = 0; k < 60; k++) r.frame({ right: true, ...(r.p.x > GLOW_ROW.one.x0 - 24 && r.p.grounded ? { press: true, jump: true } : {}) }); run(r, 0.6); r.p.hp = 5; }
+    // (put back he lifts and pushes again: who holds on is told to, by Pokey where she is away, liftAgain.ts)
+    const again = new PushAgain(r.e, 0.1);
+    for (let i = 0; i < 4; i++) { put(r, GLOW_ROW.one.x0 - 260); run(r, 0.4); for (let k = 0; k < 60; k++) r.frame(again.pad({ right: true, ...(r.p.x > GLOW_ROW.one.x0 - 24 && r.p.grounded ? { press: true, jump: true } : {}) })); run(r, 0.6); r.p.hp = 5; }
     // (and a piece of the engine's asks for a word of hers)
     inner(r).pieceHost.say?.('asked');
     // (and her help after put-backs, helpRung.ts: is it kept at all)

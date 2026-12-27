@@ -1,0 +1,17 @@
+out  7-5 normal seed 2: 247 s, 7 hearts, thumb taken 16 times
+out  7-5 normal seed 5: 306 s, 10 hearts, thumb taken 20 times
+out  7-5 normal seed 8: 269 s, 7 hearts, thumb taken 18 times
+out  7-5 normal seed 11: 272 s, 10 hearts, thumb taken 18 times
+out  7-5 normal seed 14: 292 s, 6 hearts, thumb taken 19 times
+out  7-5 normal seed 17: 276 s, 5 hearts, thumb taken 18 times
+out  7-5 normal seed 20: 236 s, 2 hearts, thumb taken 16 times
+out  7-5 normal seed 23: 310 s, 6 hearts, thumb taken 19 times
+out  7-5 normal seed 26: 274 s, 11 hearts, thumb taken 19 times
+out  7-5 normal seed 29: 265 s, 4 hearts, thumb taken 17 times
+out  7-5 normal seed 32: 245 s, 6 hearts, thumb taken 17 times
+out  7-5 normal seed 35: 245 s, 11 hearts, thumb taken 16 times
+out  7-5 normal seed 38: 260 s, 3 hearts, thumb taken 16 times
+out  7-5 normal seed 41: 256 s, 5 hearts, thumb taken 16 times
+out  7-5 normal seed 44: 256 s, 5 hearts, thumb taken 17 times
+out  7-5 normal seed 47: 237 s, 8 hearts, thumb taken 16 times
+7-5 normal: 16 runs, 0 did not come to the door, 0 times no thumb found the way on; thumb taken 278 times, 52 s

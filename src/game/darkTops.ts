@@ -6,7 +6,7 @@
  */
 import { canvasLost } from './canvasLost.ts';
 
-export interface DarkTop { x: number; y: number; width: number; height: number; type: string; art?: string; bed?: true; broken?: boolean; tide?: 'out' | 'under'; mud?: object }
+export interface DarkTop { x: number; y: number; width: number; height: number; type: string; art?: string; bed?: true; broken?: boolean; tide?: 'out' | 'under'; mud?: object; bars?: true }
 /** `from`..`full`: how lit a place is (0..1) where the rim is at its full, and where it is gone; `step`: how far apart that is asked (px); `end`: it thins out over this much
  *  at each end; `breath`: in a night whose light he brings himself (6-6's pods are the light, and find the way) it is only a breath, and
  *  on the banks alone (`earth`: ground this deep), never on a root or a board over the gray: to be shown the next one is that night's game (DIRECT-58) */
@@ -24,9 +24,9 @@ const without = (open: Array<[number, number]>, a: number, b: number): Array<[nu
 /** a water as it lies now: its two ends and its top */
 export interface DarkWater { x0: number; x1: number; y: number }
 /** the parts of a top the glow may promise him: none under a higher ground over it, none of a water's bed or a floor the tide is over; nor of what breaks, throws or moves
- *  under him (only 'solid'), nor of what a piece of the stage's own is (`kit`: an animal's back sinks, a mud wall is dug away) */
+ *  under him (only 'solid'), nor of what a piece of the stage's own is (`kit`: an animal's back sinks, a mud wall is dug away), nor the top of root bars: it is over his reach by rule */
 export function openTop(p: DarkTop, all: readonly DarkTop[], waters: readonly DarkWater[] = []): Array<[number, number]> {
-  if (p.type !== 'solid' || p.art === 'kit' || p.bed || p.broken || p.mud || p.tide === 'under') return [];
+  if (p.type !== 'solid' || p.art === 'kit' || p.bars || p.bed || p.broken || p.mud || p.tide === 'under') return [];
   let open: Array<[number, number]> = [[p.x, p.x + p.width]];
   for (const q of all) {
     if (q === p || q.broken || q.y >= p.y || q.y + q.height <= p.y - 2 || q.x >= p.x + p.width || q.x + q.width <= p.x) continue;

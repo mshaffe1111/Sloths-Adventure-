@@ -3,14 +3,16 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { bossSpeaker, BOSS_DOT_LINE, BOSS_POKEY_LINE } from './BossCards.tsx';
 import { dotPresent } from '../game/wayside.ts';
+import { bossSpeaksFirst } from '../game/storyBosses.ts';
 import { generateAllLevels } from '../game/worldsData.ts';
 import { THORNBARK_LEVEL as THORNBARK } from '../game/secret.ts';
 
 const words = (s: string) => s.trim().split(/\s+/).length;
 
 test('UI-16: every guardian card checks dotPresent: Dot speaks where she is with Pokey, Pokey himself where she is away', () => {
-  const lairs = generateAllLevels().filter((l) => l.objectiveType === 'boss_lair');
-  assert.equal(lairs.length, 10);
+  // (a guardian who says nothing first has no card: his level opens on him, 7-10)
+  const lairs = generateAllLevels().filter((l) => l.objectiveType === 'boss_lair' && bossSpeaksFirst(l));
+  assert.equal(lairs.length, 9);
   for (const l of [...lairs, THORNBARK]) {
     const s = bossSpeaker(l);
     const here = dotPresent(l.worldIndex, l.miniIndex);
@@ -27,7 +29,8 @@ test('UI-16: every guardian card checks dotPresent: Dot speaks where she is with
   assert.doesNotMatch(card.slice(0, card.indexOf('export function expeditionScore')), /BOSS_DOT_LINE\[/);
 });
 
-test("UI-16: World 7's guardian card is Pokey's", () => {
+test('World 7 has no card and no line for one: nobody is told to jump a hammer', () => {
   const w7 = generateAllLevels().find((l) => l.worldIndex === 7 && l.objectiveType === 'boss_lair')!;
-  assert.deepEqual(bossSpeaker(w7), { who: 'pokey', line: 'Jump the hammer. Then hit what glows.' });
+  assert.equal(bossSpeaksFirst(w7), false);
+  assert.equal(BOSS_POKEY_LINE[7] ?? BOSS_DOT_LINE[7], undefined);
 });

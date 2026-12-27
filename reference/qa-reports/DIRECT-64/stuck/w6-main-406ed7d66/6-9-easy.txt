@@ -1,0 +1,4 @@
+6-9 easy: 539 places, 8132 tries, 210 s, NOT every place tried (more --secs); 98 to look at
+   98 single spots where one plain move is too short; at least half the wild runs get out, in both worlds: 5881, 1034 | 5572, 1022 | 5740, 1034 | 5880, 1034 | 5636, 1022 | 5695, 1034 | 5920, 950 | 6030, 950
+   SLIP into the wall 20460-20810 y-600-966, 1x, first from 19974, 1034
+rc 0

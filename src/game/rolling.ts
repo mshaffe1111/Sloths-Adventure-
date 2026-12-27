@@ -81,18 +81,25 @@ export const ROLL = {
 /** Easy (1-8.md: "nuts 2.5 s+ apart, the fruit's arc higher and slower"): its pace this share, the drop this much longer, the arc this
  *  much higher, seen this long before it reaches him at a full run. B5's numbers: the Designer may tune them (as CHASE_ROWS.easy). An
  *  upright 390 px phone's chase view shows about 1.1 s at a full run (chaseCamera.test.ts): Easy's extra is in the slower pace and the
- *  lay's spacing, not a longer sight line. The spacing is the lay's (the builder's) */
-export const ROLL_EASY = { speed: 0.8, tell: 1.15, bounce: 1.15, seen: 1.1 } as const;
+ *  lay's spacing, not a longer sight line. The spacing is the lay's (the builder's).
+ *  THE NUT KEEPS NORMAL'S PACE (the lead, 12-25): at 0.8 of it it was under him longer than on Normal while his hop lasts as long as ever, so
+ *  there were fewer moments to be right in (hopping on the spot 2.3 steps of 1/30 s, on Normal 5.1; ENG-BOTS2 rolling-nuts). What Easy gives
+ *  him there is a smaller body for it to touch: `forgive` px a side (ROLL.forgive on Normal), and a touch is only ever a bump (rollTeaches).
+ *  `speed` is the fruit's alone: he runs under it, nobody hops it */
+export const ROLL_EASY = { speed: 0.8, tell: 1.15, bounce: 1.15, seen: 1.1, forgive: 8 } as const;
 
 export const rollRadius = (kind: RollKind): number => (kind === 'low' ? ROLL.lowR : ROLL.highR);
 
 /** this setting's tell (s) */
 export const rollTell = (easy: boolean): number => ROLL.tell * (easy ? ROLL_EASY.tell : 1);
 
+/** his box shrunk this much each side for a touch by this kind (px): on Easy a nut has less of him to touch */
+export const rollForgive = (kind: RollKind, easy: boolean): number => (easy && kind === 'low' ? ROLL_EASY.forgive : ROLL.forgive);
+
 /** this setting's pace (px/s) and arc (px) for a spec */
 export function rollRow(spec: RollSpec, easy: boolean): { speed: number; bounce: number } {
   if (!easy) return { speed: spec.speed, bounce: spec.bounce };
-  return { speed: spec.speed * ROLL_EASY.speed, bounce: spec.kind === 'high' ? spec.bounce * ROLL_EASY.bounce : spec.bounce };
+  return { speed: spec.kind === 'high' ? spec.speed * ROLL_EASY.speed : spec.speed, bounce: spec.kind === 'high' ? spec.bounce * ROLL_EASY.bounce : spec.bounce };
 }
 
 /**
@@ -117,7 +124,9 @@ export const rollSeen = (easy: boolean): number => Math.max(easy ? ROLL_EASY.see
  * from here to its drop (tools/inspect/beats.ts findBeats, ENG-CL (7)); rolling.test.ts holds it to the real engine at 30 fps
  */
 export function rollMeetX(spec: RollSpec, easy = false): number {
-  return spec.dropX - rollAhead(spec, easy) + PHYS.maxRun * rollSeen(easy);
+  // (a body smaller to the touch meets it so much later: rollForgive)
+  const later = (rollForgive(spec.kind, easy) - ROLL.forgive) / (PHYS.maxRun + rollRow(spec, easy).speed);
+  return spec.dropX - rollAhead(spec, easy) + PHYS.maxRun * (rollSeen(easy) + later);
 }
 
 /** the farthest any of these is set off ahead of him (the chase camera's lead must show this much), Normal and Easy */

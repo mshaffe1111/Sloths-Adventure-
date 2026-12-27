@@ -1,0 +1,10 @@
+7-4 easy: 252 places, 5112 tries, 54 s, every place tried; 2 to look at
+   TRAP? x 5836 to 6996, y 7985 to 7985 (22 places): 0 plain moves out; wild runs out: 0 of 12 by 0 ways, in a fresh game 0 of 12 by 0; in from 7073, 6945 | 6834, 6945 | 6595, 6945
+   TRAP? x 5507 to 5513, y 572 to 572 (3 places): 0 plain moves out; wild runs out: 11 of 24 by 1 ways, in a fresh game 11 of 24 by 1; in from 5278, 510
+   PIT x 5836 to 6996, y 7985: plain moves off its floor: 0 from the left end, 0 from the right, 0 from between
+   PIT x 5507 to 5513, y 572: plain moves off its floor: 0 from the left end, 0 from the right, 0 from between
+   SLIP into the wall 3300-3500 y580-670, 8x, first from 3912, 580
+   SLIP into the wall 3500-3700 y580-670, 10x, first from 2884, 580
+   SLIP into the wall 6132-6180 y-19-1416, 4x, first from 5507, 572
+   SLIP into the wall 6480-6528 y1416-1761, 2x, first from 5513, 572
+rc 0

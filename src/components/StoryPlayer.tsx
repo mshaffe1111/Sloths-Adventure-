@@ -6,6 +6,13 @@ import { noticed } from '../game/storyNotice.ts';
 import { loadFinds } from '../game/finds.ts';
 import { loadBadgeStore } from '../game/badgeStore.ts';
 import { withWorldPlate } from '../game/plateData.ts';
+import { warmGiant } from '../game/storyGiant.ts';
+import { warmStatue } from '../game/storyStatue.ts';
+import { warmSmall } from '../game/storySmall.ts';
+import { loadFlour } from '../game/storyFlour.ts';
+import { warmTen } from '../game/storyTen.ts';
+import { loadThreads } from '../game/storyThreads.ts';
+import { loadGolemSmall } from '../game/golemSmall.ts';
 import { drawStoryScene, preloadSceneCards, preloadScenePhotos, preloadScenePlates, releaseStoryArt, SCENE_H, warmStoryCast } from '../game/storyArt.ts';
 import { sound } from '../game/audio.ts';
 import { buzz } from '../game/haptics.ts';
@@ -65,7 +72,9 @@ function splitChapter(chapter: string): { kicker: string; title: string } {
   if (i > 0) return { kicker: chapter.slice(0, i), title: chapter.slice(i + 3) };
   return { kicker: 'CHAPTER', title: chapter };
 }
-const titleCase = (s: string) => s.toLowerCase().replace(/(^|[\s'’-])([a-z])/g, (_, a: string, b: string) => a + b.toUpperCase());
+/** the letters of a title's longest word: it sets how big the title may be, for a word is never broken ("The Photograph" was cut at both edges on a 390 px screen; READ-1, 12-23) */
+const longWord = (s: string) => Math.max(1, ...s.split(/[\s-]+/).map((q) => q.length));
+const titleCase = (s: string) => s.toLowerCase().replace(/(^|[\s'’-])([a-z])/g, (_, a: string, b: string) => a + b.toUpperCase()).replace(/(['’])S\b/g, '$1s');
 
 const CARD_MS = 2600;
 const FPS = 30;
@@ -106,6 +115,14 @@ export const StoryPlayer: React.FC<StoryPlayerProps> = ({ panels: script, onFini
     const side = typeof window !== 'undefined' && window.innerWidth / Math.max(1, window.innerHeight) >= 1.3;
     preloadScenePlates(ahead.slice(1).map((p) => withWorldPlate(p.scene, side).plate));
     preloadSceneCards(ahead.slice(1).map((p) => p.scene.card));
+    // (the Golem as he sits in 7-10: with his level gone, a scene watched again from the satchel has to ask for him)
+    if (panels.some((p) => p.scene.actors.some((a) => a.kind === 'giant'))) warmGiant();
+    if (panels.some((p) => p.scene.actors.some((a) => a.kind === 'statue'))) warmStatue();
+    if (panels.some((p) => p.scene.actors.some((a) => a.floury))) loadFlour();
+    warmSmall(new Set(panels.flatMap((p) => p.scene.actors.flatMap((a) => a.small ?? []))));
+    if (panels.some((p) => p.scene.actors.some((a) => a.kind === 'ten'))) warmTen();
+    if (panels.some((p) => p.scene.world === 3 && !withWorldPlate(p.scene, side).plate)) loadThreads();
+    if (ahead.some((p) => p.scene.lineup || p.scene.actors.some((a) => a.kind === 'boss' && a.world === 7))) loadGolemSmall();
   }, [panels, idx]);
   // the cast's paintings load as the story opens, and a closed story lets its pictures go
   useEffect(() => {
@@ -519,7 +536,7 @@ export const StoryPlayer: React.FC<StoryPlayerProps> = ({ panels: script, onFini
       {cardUp && (
         <div className="sp-card" onClick={next} key={`card-${idx}`}>
           <div className="sp-card-k">{card.kicker}</div>
-          <div className="sp-card-t">{titleCase(card.title)}</div>
+          <div className="sp-card-t" style={{ '--long': longWord(card.title) } as React.CSSProperties}>{titleCase(card.title)}</div>
           <div className="sp-card-rule" />
           <div className="sp-card-hint">tap to continue</div>
         </div>

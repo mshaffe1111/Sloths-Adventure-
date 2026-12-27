@@ -11,6 +11,8 @@
  *   vine, rope    Pokey on a liana, on a shimmy rope (and the painted rope)
  *   boss:<w>      the world's guardian, or World 4's watcher (asked for by drawing a still of it off screen: stageReady.ts), and
  *                 for a guardian World 4's sheet (its rocks and stone debris)
+ *   boss-fx       the bosses' effects sheet, for a stage that draws any of it (drawsBossPieces); boss-atk, their attacks: a guardian's alone
+ *   kit-pieces    the puzzle kit's sheet, for a stage that draws any of it (drawsPuzzleKit)
  *   meeca-standard Meeca waiting to be rescued (the boss lairs and the rescue stages)
  *   meeca-night   her night poses, in a World 5 stage with puzzle rooms
  *   moonflower    a stage with a moonflower (World 5's light and shade steps)
@@ -51,6 +53,8 @@ export interface BuiltStage extends StageDraws {
   config: { worldIndex: number; id: string; secret?: string };
   platforms: ReadonlyArray<{ type?: string; crumbleAfter?: number; drift?: { look?: string } }>;
   boss?: unknown;
+  /** a room its piece paints whole: no sky, no strips and no kit of the world's is seen in it */
+  ownLight?: true;
   proto?: (NonNullable<StageDraws['proto']> & { reveal?: { strips: RevealStrips }; w4?: { patience?: ReadonlyArray<{ kind: string }>; monkeys?: ReadonlyArray<{ collar?: true }> } }) | null;
   /** 4-8's winch-gates (pieces/gatePiece.ts) */
   winchGates?: readonly unknown[];
@@ -73,6 +77,29 @@ export interface BuiltStage extends StageDraws {
 
 /** the strips this stage reveals at its top, if any (got in by stageReady.ts with the stage's own backdrop) */
 export const revealOf = (st: BuiltStage): RevealStrips | null => st.proto?.reveal?.strips ?? null;
+
+/** the zones whose painting borrows a boss's piece: the vents and the rods with their bolt (zoneArt.ts; the wind's streak and arrow are everyday touches) */
+const BIG_ZONES = new Set(['geyser', 'bolt']);
+/** the puzzle pieces that do: the bell's wave, the silk round whoever sits in the chair, the teapot's tea (puzzlePlay.ts) */
+const BIG_KIT = new Set(['bell', 'chair', 'teapot']);
+/**
+ * whether a built stage draws anything off the bosses' sheet (bossFx.ts): a guardian, World 10's storm (scenery.ts), a wall for his two hands (its thunder,
+ * pieces/handsPiece.ts), and the zones and puzzle pieces above. (bossFxUse.test.ts reads the source for a drawing none of these covers)
+ */
+export function drawsBossPieces(st: { config: { worldIndex: number }; boss?: unknown; hands?: unknown; zones?: ReadonlyArray<{ kind: string }>; kit?: unknown }): boolean {
+  const rooms = (st.kit as { rooms?: ReadonlyArray<{ pieces: ReadonlyArray<{ kind: string }> }> } | null | undefined)?.rooms;
+  return !!st.boss || st.config.worldIndex === 10 || !!st.hands || !!st.zones?.some((z) => BIG_ZONES.has(z.kind)) || !!rooms?.some((r) => r.pieces.some((p) => BIG_KIT.has(p.kind)));
+}
+
+/**
+ * whether a built stage draws anything off the puzzle kit's sheet (puzzleArt.ts, 547 KB): its puzzle rooms (and the vine that hears their noise; a fern door alone draws none: the fern before it is its picture, puzzlePlay.ts drawFernPassage), pieces of it set in as dressing, World 3's fern of it,
+ * an animal that wants something (its fruit), the runners of a parade and the friends (the beetle). (kitUse.test.ts reads the source for a drawing none of these covers)
+ */
+export function drawsPuzzleKit(st: { kit?: unknown; parades?: readonly unknown[]; friends?: readonly unknown[]; proto?: unknown }): boolean {
+  const p = st.proto as { kitDecor?: readonly unknown[]; wants?: readonly unknown[]; w3decor?: ReadonlyArray<{ kit?: string }> } | null | undefined, some = (a?: readonly unknown[]) => !!a?.length;
+  const rooms = (st.kit as { rooms?: ReadonlyArray<{ pieces: ReadonlyArray<{ kind: string; look?: string }> }> } | null | undefined)?.rooms;
+  return !!rooms?.some((r) => r.pieces.some((q) => q.kind !== 'fern' && !(q.kind === 'gate' && q.look === 'fern'))) || some(p?.kitDecor) || some(p?.wants) || some(st.parades) || some(st.friends) || !!p?.w3decor?.some((d) => d.kit);
+}
 
 export function builtStageKeys(st: BuiltStage): string[] {
   const out = new Set<string>(ALWAYS);
@@ -101,14 +128,18 @@ export function builtStageKeys(st: BuiltStage): string[] {
   // (World 1's eagle roosts, the lure posts a boa fears: w19Art.ts, 1-9)
   if (((st.proto as { gen2?: { roosts?: unknown[] } } | undefined)?.gen2?.roosts?.length ?? 0) > 0) out.add('w19');
   const w = st.config.worldIndex;
+  if (drawsBossPieces(st)) out.add('boss-fx');
+  if (drawsPuzzleKit(st)) out.add('kit-pieces');
   if (st.boss) {
+    out.add('boss-atk');
     out.add(`boss:${w}`);
     // (a boss's thrown rocks and the stone bursting off a pillar are World 4's painted pieces: bossArt.ts, 7-10 at 6 s)
     out.add('w4-props');
   }
   // (World 7's crumbling tiles, bank faces, temple walls and puzzle pieces: every stage but the guardian's lair, 7-4's slide too, whose
   // hall's temple walls came in 6 s into it)
-  if (!st.boss && w === 7 && !st.config.secret) out.add('crumble');
+  // (nor a room its piece paints whole, 7-10: none of them shows there)
+  if (!st.boss && w === 7 && !st.config.secret && !st.ownLight) out.add('crumble');
   // (World 4's watcher over a watched stretch is the Sky Sovereign herself, in her painted boss frames: engine.ts, 4-5 at 6 s)
   if (w === 4 && st.proto?.watch?.length) out.add('boss:4');
   if (st.daisyX !== undefined) out.add('meeca-standard');

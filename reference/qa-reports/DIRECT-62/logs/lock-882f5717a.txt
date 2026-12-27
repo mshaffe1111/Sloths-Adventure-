@@ -1,0 +1,2 @@
+lockall.ts --layouts 16, both settings, every stage: 882f5717a against a605098607
+3200 builds of 100 stages; changed: ['6-2']

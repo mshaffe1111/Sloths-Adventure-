@@ -4,7 +4,7 @@
  */
 
 /** what a hit landed on; each one has its own sound */
-export const MATERIALS = ['generic', 'fur', 'scale', 'chitin', 'feather', 'armor'] as const;
+export const MATERIALS = ['generic', 'fur', 'scale', 'chitin', 'feather', 'guardian', 'armor'] as const;
 export type Material = (typeof MATERIALS)[number];
 
 /** the order enemy types are numbered in when they are passed to sound effects */
@@ -36,9 +36,9 @@ export function materialFor(type: string): Material {
   }
 }
 
-/** bosses in the stone and iron worlds ring like metal and rock when hit */
+/** bosses in the stone and iron worlds ring like metal and rock when hit; the others as a plain body does, but under a guardian's own louder music (sfxRec.ts HIT_TRIM) */
 export function bossMaterial(world: number): Material {
-  return world === 7 || world === 10 ? 'armor' : 'generic';
+  return world === 7 || world === 10 ? 'armor' : 'guardian';
 }
 
 /** pack "heavy?" and the material into the one number a sound effect receives */

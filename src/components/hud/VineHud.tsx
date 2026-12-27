@@ -18,7 +18,8 @@ import { HeroFaceIcon } from '../HeroFaceIcon.tsx';
 import { DotFace } from '../DotFace.tsx';
 import { BossHud } from '../BossHud.tsx';
 import { bloomUpdate, bloomView, cardKeepsOff, newBloom, nextBloomEdge, showsSlots, type HudValues } from './bloom.ts';
-import { bossRect, centreGeo, centrePlace, chipTop, chipW, counterW, dotRoom, heartsShown, hudGeo, hudMode, hudSafeRect, type Insets } from './hudLayout.ts';
+import { heartRow } from '../../game/heartRow.ts';
+import { bossNameIn, bossRect, LIVES, centreGeo, centrePlace, chipTop, chipW, counterW, dotRoom, heartsShown, hudGeo, hudMode, hudSafeRect, type Insets } from './hudLayout.ts';
 import { goalInfo, goalShown } from './goalInfo.ts';
 import { thingUrl } from '../../game/thingArt.ts';
 import { guideSafeVersion, setGuideSafeArea } from '../../game/dotGuidePerch.ts';
@@ -274,12 +275,14 @@ export const VineHud: React.FC<VineHudProps> = (props) => {
 
   // --- Dot's room, for the Dot helper (CSS variables on <html>) ---
   const nHearts = meeca ? 0 : heartsShown(mode, maxHp);
+  // (while nothing can be lost they are away, in their place, and come up when something can: heartRow.ts)
+  const noHearts = React.useSyncExternalStore(heartRow.listen, () => heartRow.away);
   // the goal counter hangs at the top centre and is the biggest thing up there (Matt, 2026-10-26). In a boss fight the bar takes
   // the top centre: the counter goes away, or (a fight that also counts something) hangs smaller under the bar.
   const boss = isBoss ? bossRect(vp.w, vp.h, ins) : null;
   const underBoss = isBoss && info.kind === 'count';
   const cg = underBoss ? centreGeo('short', 320) : centreGeo(mode, vp.h);
-  const ckind = (isBoss && !underBoss) || counting ? 'none' : info.kind === 'count' ? (slots ? 'slots' : 'count') : info.kind === 'distance' ? 'distance' : 'none';
+  const ckind = (isBoss && !underBoss) || counting ? 'none' : info.kind === 'count' ? (slots ? 'slots' : 'count') : info.kind === 'distance' && !levelConfig.noTrail ? 'distance' : 'none'; // (noTrail: ENG-W6HERD)
   const cw = counterW(cg, ckind, target, ckind === 'count' ? info.word : '');
   const place = cw > 0 ? centrePlace(vp.w, vp.h, cw, { hearts: nHearts, insets: ins, underBoss: underBoss && boss ? boss : undefined }) : null;
   const safe = hudSafeRect(vp.w, vp.h, { boss: isBoss, hearts: nHearts, counter: cw, insets: ins, chip: chipWide });
@@ -495,25 +498,28 @@ export const VineHud: React.FC<VineHudProps> = (props) => {
   // lives (on change only), hung between the second and third hearts (lower down while a power-up pod hangs too)
   // (when the counter takes a row of its own under the hearts, upright on a narrow phone, the medallion keeps to the left edge, clear of it)
   const lowRow = !!place && place.row === 2 && !underBoss;
-  const livesX = lowRow ? hx0 + 2 : hx0 + 1.5 * g.step;
+  const livesX = lowRow ? hx0 + 2 : hx0 + LIVES.at * g.step;
   const livesY = vineY(livesX, base) + 3;
   const ls = tiny ? 32 : lowRow ? 34 : 40;
   // (painted: the small number plate it sits on)
-  const lpw = tiny ? 60 : 70;
-  const lph = tiny ? 30 : 34;
+  const lpw = tiny ? 60 : LIVES.w;
+  const lph = tiny ? 30 : LIVES.h;
   // the power-up pod (while it lasts), under the first heart
   const power = activePowerUp ? POWER[activePowerUp] : null;
-  const podX = hx0 + 0.5 * g.step;
+  // (upright in a boss fight the boss's name and bar run there: the pod hangs in the top row, right of the hearts, and the lives stay where they are)
+  const podUp = isBoss && mode === 'port';
+  const podX = podUp ? hx0 + nHearts * g.step + 6 : hx0 + 0.5 * g.step;
   const podY = vineY(podX, base) + 3;
-  const podLen = tiny ? 20 : 30;
+  const podLen = podUp ? 6 : tiny ? 20 : 30;
   const left = power ? Math.max(0, Math.min(1, (powerUpTimer ?? 0) / power.secs)) : 0;
   const pod = tiny ? 26 : 30;
   // the lives medallion hangs below the pod while both are up
-  const livesLen = (tiny ? 26 : 34) + (power ? pod + 8 : 0);
+  const livesLen = (tiny ? 26 : LIVES.len) + (power && !podUp ? pod + 8 : 0);
 
   // the stage name tag (on change only; the goal card carries it at the start)
   const stageLabel = `${levelConfig.secret ? 'Secret' : levelConfig.id} · ${levelConfig.name}`;
-  const showCard = !isBoss && !meeca && (info.kind === 'count' || info.kind === 'distance');
+  // (a boss's level has no card, unless it brings words of its own: 7-10)
+  const showCard = (!isBoss && !meeca && (info.kind === 'count' || info.kind === 'distance')) || (info.kind === 'boss' && !!info.line);
 
   // the right cluster: the Menu leaf, with the score hanging under it when it changes
   const mw = g.menu;
@@ -548,7 +554,7 @@ export const VineHud: React.FC<VineHudProps> = (props) => {
           </>
         )}
         {!meeca && <div className={`vh-hearts ${view.hearts}${hp <= 1 && hp > 0 ? ' low' : ''}`} role="img" aria-label={`Health: ${hp} of ${maxHp} hearts`}>
-          {hearts}
+          <span style={{ opacity: noHearts ? 0 : 1, transition: 'opacity .7s' }} aria-hidden={noHearts}>{hearts}</span>
           {folded && (
             <span className="vh-num" style={{ left: hx0 + hs / 2 + 3, top: vineY(hx0, base) + threads[0] + 1, fontSize: g.num - 2 }}>
               &times;{hp}
@@ -556,14 +562,14 @@ export const VineHud: React.FC<VineHudProps> = (props) => {
           )}
         </div>}
         {power && (
-          <div className={`vh-power ${view.power}${view.lives === 'bloom' || lowRow ? ' quiet' : ''}`} role="img" aria-label={`${power.label}: ${Math.ceil(powerUpTimer ?? 0)} seconds left`}>
+          <div className={`vh-power ${view.power}${(view.lives === 'bloom' && !podUp) || lowRow ? ' quiet' : ''}`} role="img" aria-label={`${power.label}: ${Math.ceil(powerUpTimer ?? 0)} seconds left`}>
             {art ? <Tendril x={podX} y={podY} len={podLen + 2} k={k} /> : <span className="vh-thread" style={{ left: podX - 1, top: podY, height: podLen }} />}
             <span className="vh-hang vh-pod" style={{ left: podX - pod / 2, top: podY + podLen - 2, width: pod, height: pod, background: `conic-gradient(${power.color} 0 ${left * 100}%, rgba(30,20,8,.6) ${left * 100}% 100%)` }}>
               <span className="vh-pod-in">
                 <Bolt size={tiny ? 12 : 14} color={power.color} />
               </span>
             </span>
-            <span className="vh-num vh-pod-label" style={{ left: podX + pod / 2 + 4, top: podY + podLen + pod / 2 - 9 }}>
+            <span className="vh-num vh-pod-label" style={{ left: podX + pod / 2 + 4, top: podY + podLen + pod / 2 - 9, ...(podUp && podX + pod / 2 + 4 + power.label.length * 8 > vp.w - ins.left - ins.right - g.gutter - lw ? { display: 'none' } : {}) }}>
               {power.label}
             </span>
           </div>
@@ -677,6 +683,7 @@ export const VineHud: React.FC<VineHudProps> = (props) => {
             accent={props.bossAccent}
             vine
             compact={boss.w < 340}
+            nameIn={bossNameIn(vp.w, vp.h, ins)}
           />
         </div>
       )}

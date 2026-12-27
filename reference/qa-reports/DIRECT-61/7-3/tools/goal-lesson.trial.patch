@@ -1,0 +1,78 @@
+diff --git a/src/game/direct/lay.ts b/src/game/direct/lay.ts
+index e59770001e..68b756c090 100644
+--- a/src/game/direct/lay.ts
++++ b/src/game/direct/lay.ts
+@@ -1011,6 +1011,7 @@ export interface DirectLayout {
+   hourOut?: HourOut;
+   /** the shrine says nothing as he steps in (engine.ts SHRINE_LINE): the level's own last line is the last word (6-8, the lead, 12-23) */
+   shrineQuiet?: true;
++  goalQuiet?: true;
+   /** DOT IS FAR OFF, from here to here (world x; dotAway.ts): there she is as good as away: none of her general lines (a fall, a hurt, help), no line of the level's by her, and a find
+    *  opens without her words. Outside it she is by him as ever. For a level where she is seen, but somewhere else (6-4: on a door 5,000 px away) */
+   dotFar?: ReadonlyArray<import('../dotAway.ts').DotFar>;
+@@ -2435,6 +2436,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
+     ...(L.hourOut ? { hourOut: L.hourOut } : {}), // (SCOUT-W6)
+     ...(L.dotAway ? { dotAway: true as const } : {}), // (ENG-W6LIGHTS)
+     ...(L.lean ? { lean: true as const } : {}), // (ENG-LIGHT)
++    ...(L.goalQuiet ? { goalQuiet: true as const } : {}),
+     ...(L.shrineQuiet ? { shrineQuiet: true as const } : {}), // (ENG-W6A)
+     ...(L.dotFar?.length ? { dotFar: L.dotFar } : {}),
+     ...(lunch.length ? { lunch } : {}), ...(sitters.length ? { sitters } : {}), ...(naps.length ? { naps } : {}), // (ENG-W6BASKET)
+diff --git a/src/game/direct/level73.ts b/src/game/direct/level73.ts
+index 7241312a2b..8a4f8afa41 100644
+--- a/src/game/direct/level73.ts
++++ b/src/game/direct/level73.ts
+@@ -48,7 +48,7 @@ function lay73(s: Setting, seed = 1) {
+   const low = F - rowsUp(CHAIR.cols - 1) * CHAIR.row - 60, frog = { x: edge + C.hops[0], y: low, animal: FROG }, elephant = { x: frog.x + C.hops[1], y: low - 20, animal: ELEPHANT }, monkey = { x: elephant.x + C.hops[2], y: low, animal: MONKEY };
+   const down = monkey.x + C.wall, bank = down + W + 17, second = down + W + 297, ten = second + 160, end = ten + SHAFT.end, room = F - SHAFT.floor, eleventh = { x: ten + SHAFT.at, y: F - SHAFT.seat };
+   const layout: DirectLayout = {
+-    width: end, height: F + 400, spawn: { x: 200, floor: F }, exit: { x: ten + 860, floor: room }, lean: true, dotAway: true, fall: 'heart',
++    width: end, height: F + 400, spawn: { x: 200, floor: F }, exit: { x: ten + 860, floor: room }, lean: true, dotAway: true, goalQuiet: true, fall: 'heart',
+     beats: [
+       {
+         name: '1 the chair on its back', x0: 0, x1: up,
+diff --git a/src/game/engine.ts b/src/game/engine.ts
+index 30e01d0eba..f93aafb50f 100644
+--- a/src/game/engine.ts
++++ b/src/game/engine.ts
+@@ -9415,6 +9415,7 @@ export class GameEngine {
+         rooms: this.kit?.roomSpans,
+         ownTeach: this.cast?.traps.length ? this.underTrap : undefined,
+         travel: this.mode.travel,
++        goalQuiet: st.goalQuiet,
+       },
+       seen,
+     );
+diff --git a/src/game/lessons.ts b/src/game/lessons.ts
+index 05788a949f..b23cbee028 100644
+--- a/src/game/lessons.ts
++++ b/src/game/lessons.ts
+@@ -317,6 +317,7 @@ export function lessonInputMode(): InputMode {
+ // ───────────────────────────── noticing the first of each ─────────────────────────────
+ 
+ export interface LessonScene {
++  goalQuiet?: true;
+   /** the hero */
+   px: number;
+   py: number;
+@@ -550,7 +551,7 @@ export function pickLesson(s: LessonScene, seen: ReadonlySet<LessonId>): LessonI
+   // (and "not behind him" the way the stage travels: on a climb or a way down x is not the way on, so the door may be either side; the
+   //  old test, c.x >= px - 40, read a run right only, and on 2-6 (a climb) it kept the door out of the ask's band: no goal line at all)
+   const notBehind = (x: number) => (s.travel === 'left' ? x <= s.px + 80 : s.travel === 'up' || s.travel === 'down' ? true : x >= s.px - 40);
+-  { const sh = want('shrine') ? s.collectibles.find((c) => !c.collected && c.type === 'exit_totem' && notBehind(c.x) && goalAskable(Math.hypot(c.x - s.px, c.y - s.py))) : undefined;
++  { const sh = want('shrine') && !s.goalQuiet ? s.collectibles.find((c) => !c.collected && c.type === 'exit_totem' && notBehind(c.x) && goalAskable(Math.hypot(c.x - s.px, c.y - s.py))) : undefined;
+     if (sh) return pin('shrine', sh.x); }
+   return null;
+ }
+diff --git a/src/game/stageGenerator.ts b/src/game/stageGenerator.ts
+index ecd655e3fb..554783c4a2 100644
+--- a/src/game/stageGenerator.ts
++++ b/src/game/stageGenerator.ts
+@@ -194,6 +194,7 @@ export interface GeneratedStage {
+   hourOut?: import('./hourRow.ts').HourOut;
+   /** the shrine says nothing as he steps in (lay.ts) */
+   shrineQuiet?: true;
++  goalQuiet?: true;
+   /** or far off from here to here (dotAway.ts) */
+   dotFar?: ReadonlyArray<import('./dotAway.ts').DotFar>;
+   /** TWO IN ONE BASKET, the otters who look, and the one who sits on a stump (basketRow.ts; pieces/basketPiece.ts; ENG-W6BASKET; direct/lay.ts Beat.lunch, Beat.sits) */

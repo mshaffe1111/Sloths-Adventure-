@@ -37,9 +37,9 @@ function toyLoop(o: Opts = {}): DirectLayout {
       floors: [
         ...low.map((f) => ({ ...f, style: 'moss_stone' as const })),
         // the high path, east to west: the vine top's shelf, lane A's gap, the long shelf, lane B's door (far side a step under)
-        { x0: X.heA, x1: 3600, y: HIGH, style: 'moss_stone' },
-        { x0: X.hm0, x1: X.hmA, y: HIGH, style: 'moss_stone' },
-        { x0: 0, x1: X.hw1, y: HIGH + STEP, style: 'moss_stone' },
+        { x0: X.heA, x1: 3600, y: HIGH, style: 'moss_stone', thin: 40 }, // (thin: as earth they went down through the low road, and it ran in solid rock; ENG-W6HERD)
+        { x0: X.hm0, x1: X.hmA, y: HIGH, style: 'moss_stone', thin: 40 },
+        { x0: 0, x1: X.hw1, y: HIGH + STEP, style: 'moss_stone', thin: 40 },
         // the high catch inside lane B's box: 510 over its floor, nobody's footing
         { x0: 200, x1: 650, y: CATCH, style: 'moss_stone', thin: 30 },
       ],

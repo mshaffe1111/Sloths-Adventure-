@@ -107,7 +107,10 @@ for (const [tier, setting] of RUNS) {
 //  the bar on the first one-river roll with the ride skill off, so the plant moved to the fixture's roll 4, measured on the fixed bot
 //  (a64f02ce5, toyfind deep ride 4): on, every tier 0 lives at the river; off, middle Normal 2, middle Easy 3, child Normal 3, child
 //  Easy 1: two tiers over RIDE_LIVES. The bar is unchanged (law 22): at least one tier over it off, every tier within it on)
-const PLANT_SEED = 4;
+// (DIRECT-59, the lead's ruling 12-25: re-planted at the SAME bar because the ENGINE moved it. Put back with his thumb still down he now stands till it is a new push (freshThumb.ts), and the bots lift and
+//  push again (pushAgain.ts), so after a put-back every run goes another way; on roll 4 no tier is over the bar without the skill, on roll 3 the child on Normal loses 6 lives (all four 0 with it). The skill itself saves what it saved: seeds 1 to 40, with and without, old game
+//  and new, in reference/qa-reports/DREAM-82/held-thumb/four-skills.txt. A picked run rests on luck, so beside it stands a row that picks nothing, below)
+const PLANT_SEED = 3;
 test('the ride plant\'s roll: one deep log river, rolled clean', () => {
   const st = buildGen2Stage({ config: cfg, kit, seed: PLANT_SEED, difficulty: 'normal' });
   const rivers = st.rivers!.filter((r) => r.speed > 0);
@@ -160,7 +163,10 @@ for (const [tier, setting] of RUNS) {
 // (ENG-PLANT-c 11-24, the lead's ruling (ENG-PLANT session 1): since the judged hops off a log the middle on Normal crosses the long
 //  log's first roll within the bar without the skill, so the plant moved to the child on Normal on the long kit's roll 12, measured on
 //  the fixed bot (a64f02ce5, toyfind long handed 12): on 0 lives at the river and handed 1, off 4 lives. The bar is unchanged (law 22))
-const HANDED_SEED = 12;
+// (DIRECT-59, the lead's ruling 12-25: re-planted at the SAME bar because the ENGINE moved it. Put back with his thumb still down he now stands till it is a new push (freshThumb.ts), and the bots lift and
+//  push again (pushAgain.ts), so after a put-back every run goes another way; on roll 12 the child loses none without the skill, on roll 21 it loses 4 (0 with it, handed once). The skill itself saves what it saved: seeds 1 to 40, with and without, old game
+//  and new, in reference/qa-reports/DREAM-82/held-thumb/four-skills.txt. A picked run rests on luck, so beside it stands a row that picks nothing, below)
+const HANDED_SEED = 21;
 test('planted: with the handed-to-the-bank skill off, the child on Normal hops at the water off the long log and drowns over the bar', () => {
   const on = ride('child', 'normal', HANDED_SEED, LONG);
   assert.ok(on.end === 'shrine' && livesAt(on) <= SKILL_LIVES && on.handed >= 1, `handed on, roll ${HANDED_SEED}: handed ${on.handed}, ${told(on)}`);
@@ -224,8 +230,11 @@ const said = (r: ReturnType<typeof castRun>) => `${r.bot} ${r.setting} seed ${r.
 //  Normal, seeds 1-40, skill on and off, castRun as here: reference/qa-reports/ENG-LIP/logs/plant-upstream-head*.txt): RESCUED off while
 //  clean on: child N 5, 7, 8, 17, 19, 24, 26, 35; 5+ MORE LIVES: 19 seeds, 15 (0 -> 11), 39 (0 -> 10) and 6 (1 -> 13) kept. Seed 16 is
 //  replaced by seed 17 (0 lives on; off rescued with 12, no other test's row))
-const UPSTREAM_CASES: Array<[string, 'normal' | 'easy', number]> = [['child', 'normal', 17]];
-const UPSTREAM_LIVES: Array<[string, 'normal' | 'easy', number]> = [['child', 'normal', 15], ['child', 'normal', 39], ['child', 'normal', 6]];
+// (DIRECT-59, the lead's ruling 12-25: re-planted at the SAME bar because the ENGINE moved it. Put back with his thumb still down he now stands till it is a new push (freshThumb.ts), and the bots lift and
+//  push again (pushAgain.ts), so after a put-back every run goes another way; child N 17 is rescued no more without the skill. RESCUED off while clean on: 5, 11, 16, 24, 25, 26 (0 -> 11 lives), 33, 34; 5+ MORE LIVES: 20 of the 40 seeds, 28 (0 -> 13), 18 (0 -> 10) and 20 (1 -> 11) among the widest. The skill itself saves what it saved: seeds 1 to 40, with and without, old game
+//  and new, in reference/qa-reports/DREAM-82/held-thumb/four-skills.txt. A picked run rests on luck, so beside it stands a row that picks nothing, below)
+const UPSTREAM_CASES: Array<[string, 'normal' | 'easy', number]> = [['child', 'normal', 26]];
+const UPSTREAM_LIVES: Array<[string, 'normal' | 'easy', number]> = [['child', 'normal', 28], ['child', 'normal', 18], ['child', 'normal', 20]];
 /** with the against-the-flow skill off, at least this many more lives than with it (measured +8 on each of UPSTREAM_LIVES on 11-24; +7, +14, +6 on the re-planted rows 11-25; +17, +11, +6 on the session 12 re-plant, CI-15; +14, +13, +11 on the C12 re-plant, R-165.465; +11, +11, +12 on the C14 re-plant; +11, +10, +12 on the R-165.574 re-plant, release 6) */
 const UPSTREAM_MORE = 5;
 // (ENG-285c, the lead's ruling 2 (A): on the final judge model the child on Easy, seeds 20 and 23, crosses clean without the skill, and
@@ -251,7 +260,7 @@ const UPSTREAM_MORE = 5;
 //  clean crossing with both skills on)
 const KEPT_CLEAN: Array<[string, 'normal' | 'easy', number]> = [['child', 'normal', 40], ['adult', 'normal', 16], ['child', 'normal', 11]];
 
-test('2-1, against the flow and up the far bank on: the child on Normal (16, 15, 39, 6, 40, 11) and the adult on Normal (16) cross clean', () => {
+test('2-1, against the flow and up the far bank on: the child on Normal (26, 28, 18, 20, 40, 11) and the adult on Normal (16) cross clean', () => {
   for (const [bot, setting, seed] of [...UPSTREAM_CASES, ...UPSTREAM_LIVES, ...KEPT_CLEAN]) {
     const r = castRun(bot, setting, '2-1', seed);
     assert.ok(crossedClean(r), said(r));
@@ -288,7 +297,7 @@ test('2-1, he never runs off the front of the log he just landed on: the child o
   const r = castRun('child', 'normal', '2-1', 11);
   assert.ok(crossedClean(r), said(r));
 });
-test('planted: with the against-the-flow skill off, the child on Normal is rescued on 2-1 (17) and loses 5+ more lives (15, 39, 6)', () => {
+test('planted: with the against-the-flow skill off, the child on Normal is rescued on 2-1 (26) and loses 5+ more lives (28, 18, 20)', () => {
   const withIt = UPSTREAM_LIVES.map(([bot, setting, seed]) => castRun(bot, setting, '2-1', seed));
   SKILLS.upstream = false;
   try {
@@ -304,6 +313,20 @@ test('planted: with the against-the-flow skill off, the child on Normal is rescu
     SKILLS.upstream = true;
   }
 });
+/**
+ * THE SAME THREE SKILLS OVER SEEDS NOBODY PICKED (DIRECT-59, the lead's ruling 12-25): every seed from 1 on, with the skill and without. All the lives lost without it must be more than with it by two thirds
+ * of what the table shows for the same seeds (four-skills.txt: ride 1-8, 2 with and 31 without; handed 1-24, 2 and 20, for on 1-8 only three seeds feel it; upstream 1-8, 5 and 37)
+ */
+const over = (key: 'ride' | 'handed' | 'upstream', upTo: number, lives: (seed: number) => number): { on: number; off: number } => {
+  const sum = () => { let n = 0; for (let seed = 1; seed <= upTo; seed++) n += lives(seed); return n; };
+  const on = sum();
+  SKILLS[key] = false;
+  try { return { on, off: sum() }; } finally { SKILLS[key] = true; }
+};
+const saves = (what: string, q: { on: number; off: number }, least: number) => { console.log(`# ${what}: ${q.on} lives with it, ${q.off} without`); assert.ok(q.off - q.on >= least, `${what}: ${q.on} lives with it, ${q.off} without: ${q.off - q.on} saved, at least ${least}`); };
+test('ride, rolls 1 to 8, all four bots: it saves 20 lives and more at the river', () => saves('ride', over('ride', 8, (seed) => RUNS.reduce((n, [t, s]) => n + (atRiver(ride(t, s, seed))?.lives ?? 0), 0)), 20));
+test('handed, rolls 1 to 24, the child on Normal: it saves 12 lives and more at the long log', () => saves('handed', over('handed', 24, (seed) => atRiver(ride('child', 'normal', seed, LONG))?.lives ?? 0), 12));
+test('upstream, 2-1, seeds 1 to 8, the child on Normal: it saves 22 lives and more', () => saves('upstream', over('upstream', 8, (seed) => castRun('child', 'normal', '2-1', seed).lives), 22));
 /** (ENG-BOT27, ENG-BOT27b) a bare river of 150 px logs 80 px apart flowing AT him, 6 phases; the first hop drawn while he stands on a
  *  log is planted as a 0.033 s tap the upstream gate refuses (every later draw is his own). Per phase: how his first log ended, 'hop'
  *  (off it, upward) or 'back' (ridden back to the bank), and the frame. SKILLS.reAim set to `on` for the flight */

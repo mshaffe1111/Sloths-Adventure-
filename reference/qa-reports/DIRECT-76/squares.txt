@@ -1,0 +1,30 @@
+dig short sure 1 squares 32 gone bays B thin 6 floors between his own tunnels: B3 C3 D3 B5 C5
+dig short sure 2 squares 36 gone bays B thin 6 floors between his own tunnels: B3 C3 D3 B5 C5 E5 F5
+dig short sure 3 squares 37 gone bays B thin 6 floors between his own tunnels: B3 C3 D3 B5 C5 F5
+dig short child 1 squares 60 gone bays BCH thin 5 floors between his own tunnels: E5
+dig short child 2 squares 53 gone bays BH thin 5 floors between his own tunnels: none
+dig short child 3 squares 69 gone bays BCDEFHI thin 1 floors between his own tunnels: I6
+dig-second short sure 1 squares 26 gone bays B thin 0 floors between his own tunnels: B3 B5 E6 F6 G6
+dig-second short sure 2 squares 26 gone bays B thin 0 floors between his own tunnels: B3 B5 E6 F6 G6
+dig-second short sure 3 squares 26 gone bays B thin 0 floors between his own tunnels: B3 B5 E6 F6 G6
+dig-second short child 1 squares 34 gone bays BI thin 0 floors between his own tunnels: none
+dig-second short child 2 squares 34 gone bays BCE thin 0 floors between his own tunnels: G4 E6 F6 G6
+dig-second short child 3 squares 31 gone bays BC thin 0 floors between his own tunnels: B3 B5 E6 F6 G6
+dig-deep short sure 1 squares 20 gone bays E thin 1 floors between his own tunnels: none
+dig-deep short sure 2 squares 21 gone bays E thin 1 floors between his own tunnels: I6
+dig-deep short sure 3 squares 20 gone bays E thin 1 floors between his own tunnels: none
+dig-deep short child 1 squares 24 gone bays E thin 1 floors between his own tunnels: none
+dig-deep short child 2 squares 23 gone bays F thin 1 floors between his own tunnels: none
+dig-deep short child 3 squares 38 gone bays BF thin 1 floors between his own tunnels: I6
+dig-deep neat sure 1 squares 37 gone bays B thin 2 floors between his own tunnels: B5
+dig-deep neat sure 2 squares 33 gone bays B thin 2 floors between his own tunnels: none
+dig-deep neat sure 3 squares 37 gone bays B thin 2 floors between his own tunnels: B5
+dig-deep neat child 1 squares 38 gone bays BCF thin 1 floors between his own tunnels: E5
+dig-deep neat child 2 squares 51 gone bays BCDEFG thin 1 floors between his own tunnels: D2 E2 D4 C6 D6
+dig-deep neat child 3 squares 26 gone bays B thin 2 floors between his own tunnels: none
+dig-deep greedy sure 1 squares 39 gone bays BCDEFG thin 1 floors between his own tunnels: B3 E6
+dig-deep greedy sure 2 squares 39 gone bays BCDEFG thin 1 floors between his own tunnels: B3 E6
+dig-deep greedy sure 3 squares 39 gone bays BCDEFG thin 1 floors between his own tunnels: B3 E6
+dig-deep greedy child 1 squares 41 gone bays BCDEFG thin 1 floors between his own tunnels: none
+dig-deep greedy child 2 squares 44 gone bays BCDEFG thin 1 floors between his own tunnels: B5
+dig-deep greedy child 3 squares 39 gone bays BCDEFG thin 1 floors between his own tunnels: I6

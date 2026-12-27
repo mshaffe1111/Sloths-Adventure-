@@ -79,15 +79,16 @@ test('the data: a stage laid down reads down, every climb reads up, the rest nam
   // (and a LISTED stage-table stage whose plan lays it DOWN reads down: read from the table and the plan, never an id (the lead's ruling
   //  12-03, READY-31-a: 3-1 is laid down on purpose, stageTable.ts '3-1', stagePlan.ts travel 'down'))
   const downRows = Object.keys(STAGE_TABLE).filter((id) => { const [w, m] = id.split('-').map(Number); return stageSpec(w, m)?.travel === 'down'; });
-  // (and a DIRECT level whose plan says it goes UP reads up, whatever its goal: no wall at its door, he goes on both sides of it; read from the plan, never an id)
-  const upRows = Object.keys(DIRECT_LEVELS).filter((id) => { const [w, m] = id.split('-').map(Number); return stageSpec(w, m)?.travel === 'up'; });
+  // (and a DIRECT level goes the way its plan says, up, down or not at all, whatever its goal: read from the plan, never an id. 7-1 up, 7-4 down, 7-9 stays, 12-24)
+  const planned = new Map(Object.keys(DIRECT_LEVELS).flatMap((id) => { const [w, m] = id.split('-').map(Number), go = stageSpec(w, m)?.travel; return go ? [[id, go] as const] : []; }));
   for (const c of generateAllLevels()) {
-    const want = downRows.includes(c.id) ? 'down' : c.objectiveType === 'ascent' || upRows.includes(c.id) ? 'up' : undefined;
+    const want = downRows.includes(c.id) ? 'down' : planned.get(c.id) ?? (c.objectiveType === 'ascent' ? 'up' : undefined);
     assert.equal(c.travel, want, c.id);
   }
   if (!downRows.length) throw new Error('no stage is laid down: the down mode has nothing to read');
   for (const id of downRows) assert.equal(new RealPlay(id, 1).e.mode, MODES.down, `${id}: its builder lays it in the down mode`);
-  for (const id of upRows) assert.equal(new RealPlay(id, 1).e.mode, MODES.up, `${id}: the game plays it in the up mode`);
+  for (const [id, go] of planned) assert.equal(new RealPlay(id, 1).e.mode, MODES[go], `${id}: the game plays it in the ${go} mode`);
+  for (const go of ['up', 'down', 'stay'] as const) assert.ok([...planned.values()].includes(go), `a direct level that goes ${go} is asked`);
   assert.equal(new RealPlay('1-1', 1).e.mode, MODES.right);
 });
 

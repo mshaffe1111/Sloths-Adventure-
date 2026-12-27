@@ -116,26 +116,26 @@ export const STAGE_LINES: Record<string, string> = {
   '6-10': "Met the Reaver at noon, which the note said not to do. He thought I'd be taller. I get that a lot.",
   // World 7 · Ancient Ruins
   '7-1': 'The temple door was standing open, so I went in. I knocked anyway. Habit.',
-  '7-2': "The vines on these walls have gone brown and stiff. I climbed them gently. They've had a long century.",
-  '7-3': "Searched the courtyard for relics. Didn't sit in a single chair. The orchids broke me of sitting.",
+  '7-2': 'Climbed a wall with three stones. They kept coming back for me.',
+  '7-3': 'Put ten chairs back in order. Only sat in the eleventh.',
   '7-4': "The floor gave way and I slid down a stone chute, dodging statues. Fastest I've ever gone. I didn't care for it.",
-  '7-5': "The stone sentries don't talk either. I'm starting to miss being interrupted.",
-  '7-6': "The old floors fell in a step behind me. I've never been a step ahead of anything before.",
-  '7-7': "Old things in the ruins, wrapped with care for somebody's family. Big hands did the wrapping. I didn't ask whose.",
-  '7-8': 'Climbed to the top of the temple. Turned to tell Dot the view was good. Told the view instead.',
-  '7-9': "Fought through the Golem's hall. Everything I've met since home was in there, and they'd all heard of me.",
+  '7-5': 'Knocked on a lot of sentries. Three got up and came along. Nobody said a word.',
+  '7-6': "Dug a hole upstairs. It fell out downstairs. I've started knocking first.",
+  '7-7': 'Pushed a stone home. It laughed at me the whole way.',
+  '7-8': 'Climbed to the top of the temple. Turned to tell Dot the view was good. A stone listened. Politely.',
+  '7-9': 'I walked up and down on him all evening. He says it helped.',
   '7-10': 'The Golem called me fast. It took him a while to say it. I made him say it twice.',
   'S-1': "Thornbark fought exactly like me, only meaner. I'd always wondered what I look like angry. Not great.",
   // World 8 · Twilight Treetops
-  '8-1': "Tiptoed past a boa asleep on the branch. I didn't wake him. I know exactly how that feels.",
-  '8-2': 'Picked night blooms by firefly light. They only open after dark. I respect a flower that keeps my hours.',
-  '8-3': "Long swings through the dark. I couldn't see the next vine until I had it. That's faith, or bad planning.",
-  '8-4': 'Carried a jar of fireflies through the dark. It kept going dim. The flowers helped. So did not dawdling, for once.',
-  '8-5': "A flower threw me up into the next tree. I hadn't asked it to. It seemed very pleased with itself.",
-  '8-6': 'Glided tree to tree by moonlight. The night wind had other plans. I had a leaf.',
-  '8-7': 'Climbed the tallest tree to see the way ahead. I could see the fortress. It could probably see me.',
-  '8-8': "Night hunters, a harpy and all. They're quick in the dark. I'm slow in any light, which confused them.",
-  '8-9': "The Monarch's wood is darker than the grotto. Dot didn't say a word about it. She was being brave for me.",
+  '8-1': "The sun went to bed and the leaves went with it. Somebody held the last ones open for me. I didn't see who.",
+  '8-2': 'Fell asleep a lot today. Climbed up somebody enormous and stood on his eyelid. He woke up. It was me.',
+  '8-3': "Some monkeys threw me across the night. I've never been so fast. Nobody asked me.",
+  '8-4': 'Put the fireflies to bed. The flowers carried me home, one to the next. I could get used to that.',
+  '8-5': "Borrowed a moth. Several times. The same one. I've said sorry, and it's thinking about it.",
+  '8-6': "Crossed a whole wood without touching the ground. Everyone was asleep. I landed as softly as I could. I know how I'd feel.",
+  '8-7': 'Seven little ones walked over my stomach in their sleep. Eight, if you count Dot. She was counting.',
+  '8-8': "Put a whole tree to bed. One of them was only pretending. I wasn't.",
+  '8-9': "Dot slept on my head all morning. She had a lot to say. I've never walked so carefully.",
   '8-10': "The Monarch says the night is hers. I've been up through most of it lately. We came to an arrangement.",
   // World 9 · Volcanic Jungle
   '9-1': 'The air tastes like pepper out here. I sneezed twice and kept going. Sneezing is the fastest thing I do.',
@@ -408,7 +408,7 @@ function candidates(stage: EntryStage, rec: PlayRecord, f: FirstClear, names: En
   const fd = f.fd.map((id) => names.find(id)).filter((x): x is string => !!x);
   for (const kind of RECORD_ORDER) {
     const add = (v: Record<string, string | number> = {}) => out.push({ kind, v, salt: '' });
-    if (kind === 'clean' && f.ll === 0 && f.hl === 0) add();
+    if (kind === 'clean' && f.ll === 0 && f.hl === 0 && !f.ff) add(); // (`ff`: 8-1 takes nothing for a fall, and he had fallen: "Not one fall" was not true)
     else if (kind === 'manyFalls' && f.ll >= 3) add({ n: num(f.ll) });
     else if (kind === 'fewFalls' && f.ll >= 1 && f.ll <= 2) add({ n: times(f.ll) });
     else if (kind === 'find' && fd.length) add({ x: `“${fd[0]}”` });
@@ -537,7 +537,7 @@ export function worldReview(
     stats.flowerTotal += f.ft;
     if (f.t > 0 && (!fastest || f.t < fastest.t)) fastest = { name: l.name, t: f.t };
     if (f.ft > 0 && (!flowers || f.fl / f.ft > flowers.f / flowers.ft)) flowers = { name: l.name, f: f.fl, ft: f.ft };
-    if (f.ll === 0 && f.hl === 0) clean.push(l.name);
+    if (f.ll === 0 && f.hl === 0 && !f.ff) clean.push(l.name);
   }
   // the time, falls and petal totals stand beside "cleared/total stages": shown only when every cleared stage has its record (a save
   // from before the records began has some stages without one), or they would be the totals of a few stages read as the world's

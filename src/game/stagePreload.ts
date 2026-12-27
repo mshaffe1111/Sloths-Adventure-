@@ -30,7 +30,8 @@ import { W7_PUZZLE_URLS, w7PuzzleReady } from './w7PuzzleArt.ts';
 import { SENTRY_URLS, sentryReady } from './sentrySprite.ts';
 import { W7_CHAIRS_URL, w7ChairsReady } from './w7ChairsArt.ts';
 import { W7_TEMPLE_URLS, w7TempleReady } from './w7TempleArt.ts';
-import { enterWorld, releaseSheets, warmSheets, whenSheetsReady } from './atlasLoader.ts';
+import { enterWorld, pendingSheets, releaseSheets, warmSheets, whenSheetsReady } from './atlasLoader.ts';
+import { wearSkin } from './sheetSkin.ts';
 import { creatureAnimUrl, askedAnims, idleAnimUrls, warmCreatureAnims } from './creatureAnim.ts';
 import { BACK_URL, DOT_BRIDGES_URL, DOT_PROPS_URL, dotPropsReady, warmDotSheets } from './dotFlightArt.ts';
 import { DOT_ATLAS_URL } from './dotSprite.ts';
@@ -45,7 +46,8 @@ import { W39_URLS, warm39All } from './w39Art.ts';
 import { friendsArtUrls, warmFriendsArt } from './friendsArt.ts';
 import { GIANT_URLS } from './giantArtData.ts';
 import { railArtReady, thornUrls } from './railArt.ts';
-import { W4_PROPS_URL, w4ArtReady } from './w4Art.ts';
+import { W2_MEND_URL, w2MendReady } from './w2Mend.ts';
+import { W4_BELLIES_URL, W4_PROPS_URL, w4ArtReady, w4BelliesReady } from './w4Art.ts';
 import { W4_GRIT_URL, w4GritReady } from './w4Grit.ts';
 import { PETAL_SET_IDS, PETAL_SETS, petalsReady } from './petalSprites.ts';
 import { W5_PROPS_URL, W5B_PROPS_URL, w5ArtReady, w5bArtReady } from './w5Art.ts';
@@ -79,11 +81,12 @@ import { LEAVES_URL, warmLeaves } from './leafSprites.ts';
 import { HERO_VINE_URL, warmHeroVine } from './heroVine.ts';
 import { HERO_ROPE_URL, warmHeroRope } from './heroRope.ts';
 import { ROPE_KIT_URL, warmRopeKit } from './ropeArt.ts';
-import { BOSS_FX_URL, warmBossFx } from './bossFx.ts';
+import { BOSS_FX_URL, TOUCH_FX_URL, warmBossFx, warmTouchFx } from './bossFx.ts';
 import { BOSS_ATK_URL, bossAtkReady } from './bossAtk.ts';
 import { perfNote } from './perfLog.ts';
 import { groundUrl, hasGround, warmGround } from './groundPaint.ts';
 import { DRESS_URL, dressNewReady, dressNewUrl, dressReady } from './dressArt.ts';
+import { DRESS_UNDER_URL, dressUnderReady } from './dressUnder.ts';
 import { gateArtReady, gateUrl, pitWaterReady, pitWaterUrl, STAGE_ART_URL, stageArtReady } from './stageArt.ts';
 import { W1_PIT_URLS, w1PitsReady } from './w1Pits.ts';
 import { W1_CLUE_URL, W1_NEW_URL, w1ClueReady, w1NewReady } from './w1NewArt.ts';
@@ -118,6 +121,8 @@ export function start(keys: readonly string[]): string[] {
     } else if (k === 'w2-props') {
       riverArtReady();
       urls.push(W2_PROPS_URL);
+      w2MendReady(); // [ENG-W6MUD]
+      urls.push(W2_MEND_URL);
       // (and the safe river's shallow strip: asked for only at its first draw, that frame drew the DEEP sheet, a dark-teal slab, the look
       // of a river that costs a life, at the first safe river of every stage; BUILD-24d, safeRiverPreload.test.ts)
       safeRiverArtReady();
@@ -128,6 +133,8 @@ export function start(keys: readonly string[]): string[] {
     } else if (k === 'w4-props') {
       w4ArtReady();
       urls.push(W4_PROPS_URL);
+      w4BelliesReady(); // [ENG-W6MUD]
+      urls.push(W4_BELLIES_URL);
     } else if (k === 'w5-props') {
       w5ArtReady();
       urls.push(W5_PROPS_URL);
@@ -146,6 +153,7 @@ export function start(keys: readonly string[]): string[] {
       if (url) {
         dressNewReady(w);
         urls.push(url);
+        if (w === 1) { dressUnderReady(); urls.push(DRESS_UNDER_URL); } // [ENG-W6MUD]
       }
     } else if (k === 'faces810') {
       w810FaceReady();
@@ -308,6 +316,12 @@ export function start(keys: readonly string[]): string[] {
     } else if (k === 'hud') {
       hudArtReady();
       urls.push(HUD_ATLAS_URL);
+    } else if (k === 'boss-fx') {
+      warmBossFx();
+      urls.push(BOSS_FX_URL);
+    } else if (k === 'boss-atk') {
+      bossAtkReady();
+      urls.push(BOSS_ATK_URL);
     } else if (k === 'dry-bough') {
       dryBoughReady();
       urls.push(DRY_BOUGH_URL);
@@ -359,6 +373,7 @@ export function preloadStage(cfg: Cfg, canvas: HTMLCanvasElement | null, live: (
   if (pending?.id === id) return pending.done;
   // (a stage in another world: the last world's sheets go first, as starting the stage would do)
   enterWorld(cfg.worldIndex);
+  if (!live()) wearSkin(cfg.id); // (sheetSkin.ts; under live play the ground he stands on keeps its own)
   // (the dirty water's sheet is the world's own from World 8 on: badWaterArt.ts)
   if (cfg.worldIndex >= 6) setBadWaterWorld(cfg.worldIndex);
   // (and what every stage shows: stageManifest.ts; the rest of a stage's built contents are got in once it is built, stageReady.ts)
@@ -381,12 +396,10 @@ export function preloadStage(cfg: Cfg, canvas: HTMLCanvasElement | null, live: (
     w4GritReady();
     urls.push(W4_GRIT_URL);
   }
-  // (the painted effects: every stage's dust puffs and hit sparks, a boss fight's warnings and hazards, and the wind of Dot's gusts)
-  warmBossFx();
-  urls.push(BOSS_FX_URL);
-  // (and the bosses' painted attacks: small, and a boss can close any world)
-  bossAtkReady();
-  urls.push(BOSS_ATK_URL);
+  // (the painted touches: every stage's dust puffs, hit sparks, splashes and feathers, and the wind. The bosses' own two sheets, 750 KB, are asked for
+  //  once the stage is built and holds what draws them: stageManifest.ts 'boss-fx', 'boss-atk')
+  warmTouchFx();
+  urls.push(TOUCH_FX_URL);
   // (the painted petals, every set: Worlds 2 and 5's weather and petals, and the petals blown about in Dot's flight too; a world's look
   //  may name its own set, scenery.ts Look.petals, and the sets are small)
   for (const set of PETAL_SET_IDS) {
@@ -428,7 +441,9 @@ export function letAnimalsGo(cfg: Cfg, keys: readonly string[]): number {
   const keep = new Set([...plan, ...keys].filter((k) => k.startsWith('foe:')).map((k) => k.slice(4)));
   const here = new Set([...keep, ...askedAnims()]), both = new Set([...here, ...animalsHere, ...askedAnims(1)]);
   animalsHere = here;
-  return releaseSheets([...idleAnimUrls(both), ...idleSpriteUrls(both)]);
+  // (and one that only the last stage, or the story after it, asked for and that never came: nothing here waits for it. 7-5's story asks for Flicker, 1.6 MB, and 7-6's title card stood for him: DIRECT-63, 12-24)
+  const coming = new Set(pendingSheets());
+  return releaseSheets([...idleAnimUrls(both), ...idleSpriteUrls(both), ...idleAnimUrls(here).filter((u) => coming.has(u))]);
 }
 
 /**

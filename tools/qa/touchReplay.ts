@@ -8,8 +8,8 @@
  * Fetch the sheet with the Sheets connector and decode it with tools/qa/touchReplayDecode.py; the decoded file stays out of git.
  *
  * Only the recogniser is replayed: what the game told it (in the air, on a vine, a swing, a rope) comes from Pokey's recorded state at
- * that moment ('p' lines), so a gesture is judged in the situation the tester was really in. Jump help and the refined rules are on (the
- * defaults); nothing is near enough to kick (the recordings do not say, and most flicks have nothing near).
+ * that moment ('p' lines), so a gesture is judged in the situation the tester was really in. The refined rules are on, jump
+ * help is off (the defaults; HELP=on); nothing is near enough to kick (the recordings do not say, and most flicks have nothing near).
  *
  * What it counts (each finger, from down to up, is one touch; its best flick is its quickest rise from a low point within 150 ms):
  *   - ground flicks: Pokey on the ground, a touch whose flick rose 18 px or more at 0.4 px/ms or faster, at least 1.2x as far up as
@@ -28,6 +28,7 @@
  *     that the same finger then made did not jump.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
+import { DEFAULT_JUMP_HELP } from '../../src/game/jumpHelp.ts';
 import { TouchGestures, TUNING, type GestureSink, applyTouchSensitivity } from '../../src/game/touchGestures.ts';
 
 type Line = (string | number)[];
@@ -62,6 +63,8 @@ interface Touch {
   jt: number[];
   /** how long after it landed it first steered (ms) */
   mt?: number;
+  /** every way it sent him, with the time (PUSH=1) */
+  ways?: { t: number; d: string; holds: boolean }[];
   /** it landed on the steering hand's half */
   near?: boolean;
   /** when each of its punches fired (a jab cancelled as the finger moved off is taken back: CT-17) */
@@ -111,6 +114,7 @@ for (const parts of sessions.values()) {
   const sink: GestureSink = {
     move: (d) => {
       current?.did.push(`move:${d}`);
+      if (current) (current.ways ??= []).push({ t: clockT, d, holds: onVineNow() || state === 'h' });
       // (when a lone first finger first steered, from when it landed: CT-8)
       if (current && d !== 'none' && current.mt === undefined) current.mt = clockT - current.pts[0].t;
     },
@@ -146,11 +150,13 @@ for (const parts of sessions.values()) {
   let vineHold = '';
   let clockT = 0;
   const onVineNow = () => state === 'c' || state === 's' || vineHold !== '';
+  /** jump help as the game has it by default (jumpHelp.ts: off since 2026-10-31); HELP=on replays with it on, as the numbers in the older reports were made */
+  const assist = process.env.HELP ? process.env.HELP !== 'off' : DEFAULT_JUMP_HELP !== 'off';
   /** HAND=right replays with Steer with: Right (CT-28) */
   const hand = process.env.HAND === 'right' ? 'right' : 'left';
   const g = new TouchGestures(sink, () => dev.w, {
     steerHand: () => hand,
-    assist: () => true,
+    assist: () => assist,
     air: () => state === 'a' && jumpsSinceGround < 2,
     megaReady: () => true,
     refined: () => true,
@@ -161,6 +167,11 @@ for (const parts of sessions.values()) {
     inCover: () => false,
   });
   let nextTick = 0;
+  // (a finger whose lift was never reported: the game lets it go as the next one lands, TouchController.tsx keepOnly, CT-16. Each finger's last word:)
+  const lastOf = new Map<number, Line>(), ghosts = new Set<Line>();
+  for (const { l } of lines) if (l[0] === 'd' || l[0] === 'm' || l[0] === 'u' || l[0] === 'c') { const id = l[2] as number, was = lastOf.get(id); if (l[0] === 'd' && was && was[0] !== 'u' && was[0] !== 'c') ghosts.add(was); lastOf.set(id, l); }
+  for (const l of lastOf.values()) if (l[0] !== 'u' && l[0] !== 'c') ghosts.add(l);
+  const gone = new Set<number>();
   for (const { l, dev: d } of lines) {
     const t = l[1] as number;
     clockT = t;
@@ -181,7 +192,11 @@ for (const parts of sessions.values()) {
     }
     if (l[0] !== 'd' && l[0] !== 'm' && l[0] !== 'u' && l[0] !== 'c') continue;
     const id = l[2] as number;
+    if (ghosts.has(l)) gone.add(id); else gone.delete(id);
     if (l[0] === 'd') {
+      for (const q of gone) if (q !== id || !ghosts.has(l)) { g.cancelFinger(q, t); const tq = live.get(q); if (tq) tq.cancelled = true; live.delete(q); }
+      gone.clear();
+      if (ghosts.has(l)) gone.add(id);
       dev = devOf(d);
       // (the device line is noted once a part: a phone turned during it shows touches past its width, and it is sideways now)
       if ((l[3] as number) > dev.w) dev = { w: dev.h, h: dev.w, held: dev.held === 'portrait' ? 'landscape' : 'portrait' };
@@ -219,6 +234,83 @@ for (const parts of sessions.values()) {
 if (process.env.LIST) {
   const out = touches.map((tc, i) => `${i} ${tc.who} ${tc.second ? 2 : 1} ${tc.did.join(',')} | ${tc.pts.slice(0, 14).map((p) => `${Math.round(p.t - tc.pts[0].t)}:${Math.round(p.x - tc.pts[0].x)},${Math.round(p.y - tc.pts[0].y)}`).join(' ')}`);
   writeFileSync(process.env.LIST, out.join('\n'));
+}
+
+// CURL=1: after a flick's jump on the ground, how thumbs really end. Totals only, no player's name. A: a lone finger on the other half that goes over (past 16 px from where it landed): how long it stays after that, and
+// how far over it ends. B: a thumb that was running him as it jumped, 120 ms later: how far back from where it jumped, and whether it stays
+if (process.env.CURL) {
+  const held = [40, 80, 120, 180, 260, 400, 1e9], far = [16, 26, 36, 50, 80, 1e9], back = [-1e9, 5, 10, 16, 20, 26, 32, 40, 60, 1e9];
+  const lab = (b: number[], i: number) => (b[i] >= 1e9 ? `>${b[i - 1]}` : `<=${b[i]}`), idx = (b: number[], v: number) => b.findIndex((q) => v <= q);
+  const at = (tc: Touch, t: number) => { let q = tc.pts[0]; for (const r of tc.pts) if (r.t <= t) q = r; return q; };
+  const A = held.map(() => far.map(() => 0)), rises = held.map(() => 0), B = back.map(() => [0, 0, 0]); let lone = 0, over = 0;
+  for (const tc of touches) {
+    const j = tc.jt[0]; if (tc.cancelled || tc.up === undefined || j === undefined || tc.st0 !== 'g' || !tc.did.includes('jump')) continue;
+    const before = tc.did.slice(0, tc.did.indexOf('jump')).filter((d) => d.startsWith('move:')).pop();
+    const end = tc.pts[tc.pts.length - 1], x0 = tc.pts[0].x;
+    if (!tc.second && !tc.near && (!before || before === 'move:none')) {
+      lone++; const c = tc.pts.find((q) => q.t >= j && Math.abs(q.x - x0) > 16); if (!c) continue; over++;
+      const h = idx(held, tc.up - c.t); A[h][idx(far, Math.abs(end.x - x0))]++;
+      const last = at(tc, tc.up - 1), prev = at(tc, tc.up - 50); if (Math.hypot(last.x - prev.x, last.y - prev.y) < 6) rises[h]++;
+    } else if (before && before !== 'move:none' && tc.up > j + 120) {
+      const s = before === 'move:right' ? 1 : -1, b = idx(back, (at(tc, j).x - at(tc, j + 120).x) * s), stays = tc.up - j - 120; B[b][stays < 60 ? 0 : stays < 200 ? 1 : 2]++;
+    }
+  }
+  console.log(`A: ${lone} lone flicks from the other half, ${over} go over 16 px. Rows: ms it stays after that; columns: px over at the end`);
+  console.log(['', ...far.map((_, i) => lab(far, i)), 'at rest as it lifts'].join('\t')); held.forEach((_, h) => console.log([lab(held, h), ...A[h], rises[h]].join('\t')));
+  console.log('B: a running thumb, 120 ms after its jump. Rows: px back from where it jumped; columns: lifts within 60 ms, within 200, stays'); back.forEach((_, i) => { if (i) console.log([lab(back, i), ...B[i]].join('\t')); });
+  process.exit(0);
+}
+
+// PUSH=1: the other half's lone flicks from the ground, told apart by their path alone, and what the rules did with each kind. Totals only, no player's name. The line (12-24): a push goes on 150 ms after the flick's
+// end, 30 px and mostly sideways, or lies still for 300 ms, 30 px over; a curl lifts within 150 ms of that end; the rest is between
+if (process.env.PUSH) {
+  const kinds: Record<string, { n: number; steers: number; short: number; wait: number[] }> = {}, deaf: Record<string, number> = {}, slid: Record<string, number[]> = {}, bent: Record<string, number[]> = {}, late = { n: 0 }, spun = { n: 0, held: [0, 0, 0, 0, 0], back: [0, 0, 0, 0] };
+  const at = (tc: Touch, t: number) => { let q = tc.pts[0]; for (const r of tc.pts) if (r.t <= t) q = r; return q; };
+  for (const tc of touches) {
+    const j = tc.jt[0]; if (tc.cancelled || tc.up === undefined || j === undefined || tc.st0 !== 'g' || !tc.did.includes('jump')) continue;
+    const k0 = tc.did.indexOf('jump'), before = tc.did.slice(0, k0).filter((d) => d.startsWith('move:')).pop() ?? 'move:none', after = tc.did.slice(k0).filter((d) => d.startsWith('move:'));
+    // (a running thumb that slid home after its flick's rise and stays: is he stopped or turned while it is still down (its lift does not count), within half a second of the rise's end? By how far it slid in 0.3 s, nothing taken hold of)
+    if (before !== 'move:none') {
+      const s = before === 'move:right' ? 1 : -1, f = bestFlick(tc.pts.filter((q) => q.t <= j + 200)), e = Math.max(f.tEnd, j), on = (at(tc, e).x - at(tc, e + 300).x) * s, w = (tc.ways ?? []).find((q) => q.t > j && q.t <= e + 500 && q.t < tc.up! && `move:${q.d}` !== before);
+      if (tc.up > e + 500 && on >= 20 && !w?.holds) { const key = on < 30 ? '20 to 30 px' : on < 45 ? '30 to 45' : on < 70 ? '45 to 70' : 'over 70', q = (slid[key] ??= [0, 0, 0]); q[0]++; if (w) q[w.d === 'none' ? 1 : 2]++; else if (process.env.SLID && on >= 45) console.log(`${touches.indexOf(tc)} slid ${Math.round(on)}, runs on | ${tc.pts.filter((z) => z.t >= e - 150 && z.t <= e + 500).map((z) => `${Math.round(z.t - e)}:${Math.round((z.x - at(tc, e).x) * s)},${Math.round(z.y - at(tc, e).y)}`).join(' ')}`); }
+    }
+    // (a running thumb whose jump is followed within 0.4 s by the other way: how long that lasts, and how far it had slid back by then)
+    // (a running thumb whose flick had bent home more than 36 px as its rise ended, and that stays down 0.3 s after: by whether it had gone further across than up, and how far it slid on home in those 0.3 s:
+    // is he stopped or turned, and when? BENT=1 lists their paths from the low point, no names)
+    if (before !== 'move:none') {
+      const s = before === 'move:right' ? 1 : -1, f = bestFlick(tc.pts.filter((q) => q.t <= j + 200)), e = f.tEnd, low = tc.pts[f.lowI], home = (low.x - at(tc, e).x) * s;
+      if (e >= j - 1 && home > 36 && tc.up > e + 300) {
+        const on = (at(tc, e).x - at(tc, e + 300).x) * s, key = `${home <= f.rise ? 'no further across than up' : 'further across than up'}, ${on < 0 ? 'comes back out' : on < 30 ? 'slides under 30 px more' : on < 60 ? '30 to 60 px more' : 'over 60 px more'}`, b = (bent[key] ??= [0, 0, 0, 0, 0, 0]); b[0]++;
+        const w = (tc.ways ?? []).find((q) => q.t > low.t && q.t <= e + 300 && `move:${q.d}` !== before); if (w) b[w.holds ? 5 : w.t < j ? 1 : w.t <= e ? 2 : w.d === 'none' ? 3 : 4]++;
+        if (process.env.BENT) console.log(`${touches.indexOf(tc)} | ${key} | ${w ? `${w.d} ${Math.round(w.t - e)}${w.holds ? ' HOLDS' : ''}` : 'runs on'} | jump ${Math.round(j - e)} | ${tc.pts.filter((q) => q.t >= low.t && q.t <= e + 300).map((q) => `${Math.round(q.t - e)}:${Math.round((q.x - low.x) * s)},${Math.round(q.y - low.y)}`).join(' ')}`);
+      }
+    }
+    if (before !== 'move:none') {
+      const w = (tc.ways ?? []).find((q) => q.t > j && q.t <= j + 400 && q.d !== 'none' && `move:${q.d}` !== before);
+      if (!w && (tc.ways ?? []).some((q) => q.t > j + 400 && q.t <= j + 1500 && q.d !== 'none' && `move:${q.d}` !== before)) late.n++;
+      if (w) { const next = (tc.ways ?? []).find((q) => q.t > w.t), ms = (next?.t ?? tc.up) - w.t, px = Math.abs(at(tc, j).x - at(tc, w.t).x); spun.n++; spun.held[ms < 50 ? 0 : ms < 100 ? 1 : ms < 200 ? 2 : ms < 400 ? 3 : 4]++; spun.back[px < 30 ? 0 : px < 45 ? 1 : px < 70 ? 2 : 3]++; }
+    }
+    if (tc.second || tc.near || before !== 'move:none') continue;
+    const e = bestFlick(tc.pts).tEnd, pe = at(tc, e), x0 = tc.pts[0].x; let kind = tc.up - e <= 150 ? 'curl, lifts within 150 ms' : 'between';
+    if (kind === 'between') for (const q of [...tc.pts, { t: tc.up, x: at(tc, tc.up).x, y: at(tc, tc.up).y }]) {
+      if (q.t >= e + 150 && Math.abs(q.x - pe.x) >= 30 && Math.abs(q.x - pe.x) >= 1.2 * Math.abs(q.y - pe.y)) { kind = 'push, goes on'; break; }
+      const r = at(tc, q.t - 300); if (q.t - 300 >= e && Math.abs(q.x - x0) >= 30 && tc.pts.every((z) => z.t < q.t - 300 || z.t > q.t || Math.hypot(z.x - r.x, z.y - r.y) < 6)) { kind = 'push, lies there'; break; }
+    }
+    if (kind === 'between' && Math.max(...tc.pts.map((q) => Math.abs(q.x - x0))) < 30) kind = 'never 30 px over';
+    const c = (kinds[kind] ??= { n: 0, steers: 0, short: 0, wait: [] }); c.n++;
+    if (!after.some((d) => d !== 'move:none') && kind.startsWith('push')) { const over = Math.max(...tc.pts.filter((q) => q.t >= e + 150).map((q) => Math.abs(q.x - x0)), 0), l = tc.up - e, w = `${over < 30 ? 'under 30 px from where it landed' : tc.did.some((d) => d.startsWith('climb')) ? 'on a vine' : l < 200 ? 'lifts within 200 ms' : l < 260 ? 'within 260' : l < 400 ? 'within 400' : 'stays longer'}`; deaf[w] = (deaf[w] ?? 0) + 1; }
+    if (after.some((d) => d !== 'move:none')) { c.steers++; const w = tc.pts[0].t + (tc.mt ?? 0) - e; c.wait.push(w); if (tc.up - e - w < 100) c.short++; }
+  }
+  const jumps = touches.reduce((a, tc) => a + tc.jt.length, 0), punches = touches.reduce((a, tc) => a + tc.pt.length, 0);
+  console.log(`${process.env.TUNE ?? 'as it is'}: ${jumps} jumps, ${punches} punches`);
+  console.log(`  a running thumb slid home after its flick's rise and stays down half a second: ${Object.entries(slid).sort().map(([k, q]) => `${k}: ${q[0]}, stopped ${q[1]}, turned ${q[2]}, runs on ${q[0] - q[1] - q[2]}`).join('; ')}`);
+  console.log(`  a running thumb turned him within 0.4 s of its jump: ${spun.n}; for under 50 ms, 100, 200, 400, longer: ${spun.held.join(', ')}; it had slid back under 30 px, 45, 70, more: ${spun.back.join(', ')}`);
+  console.log('  a running thumb whose flick bent home more than 36 px and that stays 0.3 s: how many; stopped or turned before its jump, while it still rose, stopped after the rise, turned after it; stopped or turned as he took hold of a vine, a tree or a rope (as he should be)');
+  for (const [k, b] of Object.entries(bent).sort()) console.log(`    ${k}: ${b[0]}; ${b.slice(1).join(', ')}`);
+  console.log(`  a running thumb turned him 0.4 to 1.5 s after its jump, not before: ${late.n}`);
+  for (const [k, c] of Object.entries(kinds).sort()) { c.wait.sort((a, b) => a - b); console.log(`  ${k}: ${c.n}, he steers in ${c.steers} (for under 100 ms in ${c.short}), ms after the flick's end, middle and 90%: ${Math.round(c.wait[c.wait.length >> 1] ?? NaN)}, ${Math.round(c.wait[Math.floor(c.wait.length * 0.9)] ?? NaN)}`); }
+  if (Object.keys(deaf).length) console.log(`  pushes he did not hear: ${Object.entries(deaf).map(([k, n]) => `${k} ${n}`).join(', ')}`);
+  process.exit(0);
 }
 
 // ───────────────────────────── counting ─────────────────────────────

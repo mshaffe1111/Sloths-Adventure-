@@ -1,0 +1,12 @@
+vine right, as built normal sure out 8 of 8, 21.1 s, laughs 0 , in a stone 0 | 12 at random as the rules say 4 of 4
+vine right, as built normal ordinary out 8 of 8, 21.7 s, laughs 0 , in a stone 0 | 12 at random as the rules say 4 of 4
+vine right, as built normal child out 8 of 8, 22.7 s, laughs 0 , in a stone 0 | 12 at random as the rules say 4 of 4
+vine right, as built easy sure out 8 of 8, 22.0 s, laughs 0 , in a stone 0 | 12 at random as the rules say 4 of 4
+vine right, as built easy ordinary out 8 of 8, 22.6 s, laughs 0 , in a stone 0 | 12 at random as the rules say 4 of 4
+vine right, as built easy child out 8 of 8, 23.6 s, laughs 0 , in a stone 0 | 12 at random as the rules say 4 of 4
+vine left normal sure out 8 of 8, 18.0 s, laughs 0 , in a stone 0 | 12 at random as the rules say 4 of 4
+vine left normal ordinary out 8 of 8, 18.6 s, laughs 0 , in a stone 0 | 12 at random as the rules say 4 of 4
+vine left normal child out 8 of 8, 19.5 s, laughs 0 , in a stone 0 | 12 at random as the rules say 4 of 4
+vine left easy sure out 8 of 8, 18.9 s, laughs 0 , in a stone 0 | 12 at random as the rules say 4 of 4
+vine left easy ordinary out 8 of 8, 19.6 s, laughs 0 , in a stone 0 | 12 at random as the rules say 4 of 4
+vine left easy child out 8 of 8, 20.3 s, laughs 0 , in a stone 0 | 12 at random as the rules say 4 of 4

@@ -13,7 +13,7 @@ import { GRAY_ANKLE, GRAY_HOLD, GRAY_UNDER, graySwum, MUD, mudStart, mudStep, OP
 import { MOVED } from '../ringsUp.ts';
 import { drawFx } from '../bossFx.ts';
 import { skyHour } from '../skyHours.ts';
-import { dropTails, murkTop, MURK_ROWS, warmMurkEnds, type Face, type MurkFaces, FACE_ROWS, FACE_STEP, SAND_UP, bodyPast, bodyUnder, drawBankToes, drawClearBed, drawClearBody, drawClearEnds, drawSand, sandPast, drawClearFront, drawClearBehind, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawMudBehind, drawMudLaps, warmMudLap, drawPatchTop, snapWater, letMirrorGo, warmRow, warmTails, stamp, warmOpenWater, WATER_FRAMES, type Bed, type LampOn, type Stand, UNDER_BED, drawUnderDeep, drawClearSteps, drawBedEnds, drawPatchEnds, underBank } from '../openWaterArt.ts';
+import { dropTails, openUnder, murkTop, MURK_ROWS, warmMurkEnds, type Face, type MurkFaces, FACE_ROWS, FACE_STEP, SAND_UP, bodyPast, bodyUnder, drawBankToes, drawClearBed, drawClearBody, drawClearEnds, drawSand, sandPast, drawClearFront, drawClearBehind, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawMudBehind, drawMudLaps, warmMudLap, drawPatchTop, snapWater, letMirrorGo, warmRow, warmTails, stamp, warmOpenWater, WATER_FRAMES, type Bed, type LampOn, type Stand, UNDER_BED, drawUnderDeep, drawClearSteps, drawBedEnds, drawPatchEnds, underBank } from '../openWaterArt.ts';
 import type { WaterCover } from '../protoArt.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { bankOpen, bankSoil, groundBanks, groundCeilings, protoArtReady } from '../protoArt.ts';
@@ -27,6 +27,7 @@ import { drawLashed, drawStiltDecor, drawStiltLedges, SET_FRAMES, stiltArtReady,
 import { DECK } from '../w6Deck.ts';
 import { FOOT, type Stilt } from '../w6Stilt.ts';
 import { GrayShallows } from '../grayShallows.ts'; // [ENG-W6MUD]
+import { drawChannelBack, drawChannelFront, loadChannel } from '../channelWater.ts'; // [ENG-W6MUD]
 
 /** the school: how near they notice him, how he has to be swimming, how far behind him the first comes and each after it (frames) */
 export const SCHOOL = { see: 420, from: 110, after: 0.45, first: 8, each: 5, top: 620, circle: 74, home: 90 } as const;
@@ -106,6 +107,8 @@ export class OpenWaterPiece implements StagePiece {
     dropTails();
     this.rows = stage.openWater!;
     this.swims = this.rows.map((r) => swimsGray(r, this.rows));
+    // (from the highest its tide ever brings it)
+    this.rows.forEach((r, i) => { r.past = r.trough ? undefined : openUnder(r, Math.min(r.y, ...(stage.tides ?? []).filter((t) => t.water === i).flatMap((t) => t.moves.map((m) => (typeof m.to === 'number' ? m.to : Infinity)))), stage.platforms); });
     this.lit = this.rows.map((r) => (r.lights ?? []).map((l) => lightNow(l, 0, this.easy)));
     if (this.swims.some(Boolean)) warmRings([]);
     this.pools = this.rows.map((r, i) => (r.kind === 'clear' || this.swims[i] ? poolOf(r) : null));
@@ -134,6 +137,7 @@ export class OpenWaterPiece implements StagePiece {
     }).sort((a, b) => a.post.top - b.post.top);
     this.mudAt = this.rows.map(() => NaN);
     this.shallows = new GrayShallows(stage, this.rows); // [ENG-W6MUD]
+    if (this.rows.some((r) => r.look)) loadChannel(); // [ENG-W6MUD]
     this.gaps = this.rows.flatMap((r) => {
       if (r.kind !== 'gray') return [];
       const tops = [...(r.roots ?? [])].sort((a, b) => a.x0 - b.x0), xs = [r.x0, ...tops.flatMap((q) => [q.x0, q.x1]), r.x1];
@@ -414,7 +418,7 @@ export class OpenWaterPiece implements StagePiece {
       if (p.y < r.y - 200) return;
       this.mudAt[i] = mudStart(r);
       host.shake(0.12);
-      sound.playRock();
+      sound.playKnock();
     });
     // each stroke: a ring where his arm went in, a small sound
     const s = open?.stroke ?? -1;
@@ -581,7 +585,7 @@ export class OpenWaterPiece implements StagePiece {
       if (r.x1 < v.x0 || r.x0 > v.x1 || r.y > v.y1 || r.bed + 60 < v.y0) return; // (one whose bed is over the view is not drawn: drawRows)
       // (a gray that lights open is solid too, gray, lit water and murk together, from end to end of it; in under its banks the plain gray goes on, but never where clear water meets it)
       if (this.swims[i]) out.push({ x0: r.x0 - (this.joins(r, r.x0) ? 0 : bodyPast(r)), x1: r.x1 + (this.joins(r, r.x1) ? 0 : bodyPast(r)), top: r.y + 2, foot: r.bed + UNDER_BED });
-      else out.push({ x0: r.x0 - bodyPast(r), x1: r.x1 + bodyPast(r), top: r.y + 2, foot: r.kind === 'gray' ? Infinity : r.y + Math.min(r.bed + bodyUnder(r) - r.y, WATER_FRAMES.clearBody.h) });
+      else out.push({ x0: r.x0 - bodyPast(r, 'l'), x1: r.x1 + bodyPast(r, 'r'), top: r.y + 2, foot: r.kind === 'gray' ? Infinity : r.y + Math.min(r.bed + bodyUnder(r) - r.y, WATER_FRAMES.clearBody.h) });
     });
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
@@ -597,9 +601,10 @@ export class OpenWaterPiece implements StagePiece {
     this.fit();
     for (let i = 0; i < this.rows.length; i++) {
       const r = this.rows[i];
-      if (r.x1 + 80 < v.x0 || r.x0 - 80 > v.x1 || r.y - 40 > v.y1 || r.bed + 80 < v.y0) {
+      if (r.x1 + 80 < v.x0 || r.x0 - 80 > v.x1 || r.y - (r.look ? 540 : 40) /* [ENG-W6MUD] its far wall */ > v.y1 || r.bed + 80 < v.y0) {
         continue;
       }
+      if (r.look && (layer === 'under' ? drawChannelBack(ctx, r, v, t, underBank()) : layer === 'front' && drawChannelFront(ctx, r, v, t))) continue; // [ENG-W6MUD] a painted channel
       const front = this.front(i), left = r.mud?.from === 'left';
       if (layer === 'under') {
         if (r.kind === 'clear') { drawClearBody(ctx, r, v); if (!this.late.has(i)) { if (!r.trough) drawClearEnds(ctx, r, this.beds[i], t, v, { l: !this.meets(r, r.x0), r: !this.meets(r, r.x1) }); drawClearBehind(ctx, r, this.stands[i], t, v); if (!r.trough) drawClearSteps(ctx, r, this.beds[i], v); } if (front !== undefined && !this.late.has(i)) drawMudBehind(ctx, r, front, left ? 1 : -1, t, v, this.beds[i], this.stands[i]); }

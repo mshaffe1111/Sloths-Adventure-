@@ -5,7 +5,6 @@ import { generateAllLevels } from './worldsData.ts';
 import { generateStage, setLayoutVariant, buildStage } from './stageGenerator.ts';
 import { validateStage } from './levelCheck.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
-import { HAND_STAGES } from './protoStage.ts';
 
 // The engine keeps the hero inside [20, W - 20]. An ascent used to grow sideways without looking at the world's edge: in a few layouts
 // of the 7th world onwards a platform or the climbing tree stood beyond it and the only way up was cut off.
@@ -54,22 +53,21 @@ test('the ascent a player is given (a random layout, checked) can be climbed', (
 
 test('the layouts that used to have no way up are fixed (same seeds as the audit: 7-4/787875, 8-4/633784, 9-4/206527, 10-4/652245, 10-4/737943)', () => {
   const known: Array<[string, number]> = [['7-4', 787875], ['8-4', 633784], ['9-4', 206527], ['10-4', 652245], ['10-4', 737943]];
-  // (since the stages follow the story, 8-4 and 9-4 are no longer climbs: the seeds are checked on the ones that still are)
+  // (since the stages follow the story, 7-4, 8-4 and 9-4 are no longer climbs: the seeds are checked on the one that still is)
   const still = known.filter(([id]) => ascents.some((a) => a.id === id));
-  assert.ok(still.length >= 3);
+  assert.deepEqual(still.map(([id]) => id), ['10-4', '10-4']);
   for (const [id, v] of still) {
     const l = ascents.find((a) => a.id === id)!;
     setLayoutVariant(v);
     const s = generateStage(l);
     setLayoutVariant(null);
     assert.equal(validateStage(s).ok, true, `${id} variant ${v}`);
-    // (7-4 is laid by hand now, no climb: its floor runs on past the level's edge on purpose, so there is no strip to keep to; it still has its way through)
-    if (!HAND_STAGES[id]) assert.deepEqual(insideStrip(s), [], `${id} variant ${v}`);
+    assert.deepEqual(insideStrip(s), [], `${id} variant ${v}`);
   }
 });
 
 test('the validator knows the clamp: a platform beyond the world edge does not count, and a vine out there cannot be grabbed', () => {
-  const l = ascents.find((a) => a.id === '7-4')!;
+  const l = ascents.find((a) => a.id === '9-7')!;
   const s = buildStage(l, 0);
   assert.equal(validateStage(s).ok, true);
   // push the climb's whole top half past the right edge: nothing is left to stand on

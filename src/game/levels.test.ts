@@ -3,6 +3,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generateAllLevels } from './worldsData.ts';
 import { DOT_STAGE_ID, MEECA_STAGE_ID } from './extraStages.ts';
+import { backTo, newHome } from './homeFlowers.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
 import { KNOWN_FINDS, lessKnown } from './knownFindsHarness.ts';
 import { buildStage, generateStage, setLayoutVariant } from './stageGenerator.ts';
 import { validateAsJudged, validateStage } from './levelCheck.ts';
@@ -10,8 +12,14 @@ import { LEVEL_ATTEMPTS } from './levelSeeds.ts';
 import { missionOf, SKILL_BY_ID } from './skills.ts';
 import { isGen2Stage } from './gen2/game.ts';
 import { builtOnGen2 } from './stageGenerator.ts';
+import { hallRests } from './hallView.ts';
+import { crestsOf, treetopsOf } from './swoop.ts';
+import type { SlideCourse } from './w7Slide.ts';
+import { PHYS } from './physics.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 import type { RealPlay } from './realPlay.ts';
+import { dugCols, leftOf, type DugHall } from './dugHall.ts';
+import { playCatch } from '../../tools/difficulty/catchHand.ts';
 
 const levels = generateAllLevels();
 /** the two that are not Pokey's to walk: Dot's flight has no floor and Meeca's walk ends at a tree, so each is held to its own bar, on every roll, in its own test
@@ -77,25 +85,88 @@ const SAFE_STRETCH: ReadonlyArray<{ id: string; x0: number; x1: number }> = [{ i
  * DirectLayout.flagsMet: the engine takes them in that order, gen2/tower.ts flagFurther, and levelCheck reads it), in that order
  * starting from the SPAWN's x, each |dx|. Each under 2300 px, the last within 2000 of the exit. Every other stage exactly as before
  */
+/** the most a lost life may cost him round the slide (s) */
+const SLIDE_LOST = 30;
 function flagGaps(s: GeneratedStage, safe: ReadonlyArray<{ x0: number; x1: number }> = []): string[] {
   const cps = s.checkpoints ?? [];
   // (a flag's met order, where the stage lays one: read loosely, so this reads a stage built before or after the field landed)
   const ord = (c: unknown): number | undefined => (c as { order?: number }).order;
   const out: string[] = [];
+  // (Matt's slide, w7Slide.ts: seen from behind, a minute long, with flags of its own down the chute. Its stretch is no walk: what a lost life costs there is counted in seconds, from the
+  //  last flag to the first of its own, between them, and from the last of them to the flag he comes out at. "About 30 s of what he has done": the lead, 12-24)
+  const slide = (s as { proto?: { slide?: { breaks: { x0: number }; chamberFlag: { x: number }; normal: SlideCourse; easy: SlideCourse } } }).proto?.slide;
+  if (slide) {
+    const before = Math.max(0, ...cps.filter((c) => c.x < slide.breaks.x0).map((c) => c.x), s.spawnX);
+    for (const c of [slide.normal, slide.easy]) {
+      const at = [-(slide.breaks.x0 - before) / PHYS.maxRun, ...c.flags.map((z) => z / c.speed), c.length / c.speed];
+      at.slice(1).forEach((t, i) => { if (t - at[i] > SLIDE_LOST) out.push(`the slide: ${(t - at[i]).toFixed(1)} s from one flag to the next, up to ${t.toFixed(1)} s down it`); });
+    }
+  }
   if (cps.some((c) => ord(c) !== undefined)) {
     let prev = s.spawnX;
     for (const c of [...cps].sort((a, b) => (ord(a) ?? 0) - (ord(b) ?? 0))) {
+      if (slide && c.x === slide.chamberFlag.x) { prev = c.x; continue; }
       if (Math.abs(c.x - prev) >= 2300) out.push(`met-order flag gap ${Math.round(prev)}->${Math.round(c.x)} ${Math.round(Math.abs(c.x - prev))}`);
       prev = c.x;
     }
     if (Math.abs(s.exitTotemX - prev) >= 2000) out.push(`last flag ${Math.round(prev)} too far from the exit ${Math.round(s.exitTotemX)} (${Math.round(Math.abs(s.exitTotemX - prev))})`);
     return out;
   }
+  // (A HALL HE DIGS, 7-6; the lead's ruling, 12-24: the rule's sense is what a lost life costs him, not px. Such a hall is 2,880 px wide and stands whole till he has dug it, so no flag can stand in it. Its own
+  //  width is left out while (a) nothing in it can take a heart or drop him out of it: this file's last test plays that, in the same run, for every hall of every stage; (b) a flag stands within 300 px past its
+  //  way out; (c) it is the only one between the two flags. All the ground on both sides of it counts)
+  const dug = (a: number, b: number) => { const own = hallsIn(s).filter((h) => h.x0 >= a && h.x1 <= b); return own.length === 1 && cps.some((c) => c.x > own[0].x1 && c.x <= own[0].x1 + 300) ? own[0].x1 - own[0].x0 : 0; };
   let prev = 0;
-  for (const c of cps) { if (c.x - prev >= 2300 && !safe.some((q) => q.x0 === prev && q.x1 === c.x)) out.push(`flag gap ${c.x - prev}`); prev = c.x; }
+  if (slide) prev = slide.chamberFlag.x;
+  for (const c of cps) { if (slide && c.x <= slide.chamberFlag.x) continue; if (c.x - prev - dug(prev, c.x) >= 2300 && !safe.some((q) => q.x0 === prev && q.x1 === c.x)) out.push(`flag gap ${c.x - prev}`); prev = c.x; }
   if (s.exitTotemX - prev >= 2000) out.push('last flag too far from goal');
   return out;
 }
+
+/**
+ * A LEVEL WHERE EVERY TREE IS A PLACE HE IS PUT BACK AT (8-1's boughs, sunLeaves.ts; ENG-W5T; the lead's ruling, 12-25). THIS RULE HOLDS ONLY FOR A LEVEL WHERE A FALL COSTS NEITHER A HEART NOR A LIFE: a
+ * lost life would take him back to his flag, and then the flags' own 2300 is the rule. Here a fall sets him down on his last tree, whole (directLevel81.test.ts drops him at every one, unprotected, on both settings). So the walk a fall can cost is from tree to tree, not from flag to flag: each has a floor, and none is 2300 px or more from the next, along and up. Beyond the last tree, on the way out, nothing puts him
+ * back at all: there a floor lies under every place from the ground beyond the last leaf to the door, never deeper than 700 px under it
+ */
+function sunBack(s: GeneratedStage): string[] {
+  const row = s.sun!.row, T = row.trees, out: string[] = [], leaves = new Set(s.sun!.ids), F = s.platforms.filter((p) => !leaves.has(p.id)), last = row.last;
+  T.forEach((t, i) => {
+    if (!F.some((p) => t.x >= p.x && t.x <= p.x + p.width && Math.abs(p.y - t.y) <= 2)) out.push(`he comes back at tree ${i}, ${Math.round(t.x)}, ${Math.round(t.y)}, and no floor is there`);
+    const n = T[i + 1], far = n ? Math.hypot(n.x - t.x, n.y - t.y) : last ? last.land - t.x : 0; if (far >= 2300) out.push(`${Math.round(far)} px from tree ${i} to the next place to come back to`);
+  });
+  if (last) for (let x = last.land + 10; x < s.exitTotemX; x += 20) { const y = T[T.length - 1].y; if (!F.some((p) => x >= p.x && x <= p.x + p.width && p.y > y - 700 && p.y <= y + 10)) { out.push(`on the way out nothing is under ${Math.round(x)}`); break; } }
+  return out;
+}
+/** the most a fall may cost him where hands carry him from flag to flag (s) */
+const THROWN_LOST = 30;
+/**
+ * A LEVEL WHERE HE IS THROWN FROM HANDS TO HANDS (8-3, troop.ts; ENG-W5E; the lead's ruling, 12-26). Over a stretch where only hands carry him no flag can stand, and he flies it far faster than he walks: so a stretch of
+ * 2300 px or more is judged by what a fall there costs him, in seconds, THROWN_LOST at most. Played in the real engine by the slowest hand that gets through (0.5 s), who falls when he is over the middle of it (six tenths of the
+ * way), on both settings: from the fall till he stands at the next flag, with the slower swing she has for who has fallen. Every shorter stretch, and the last, by the 2300 and 2000 px of every level
+ */
+function thrownBack(s: GeneratedStage): string[] {
+  const xs = [0, ...(s.checkpoints ?? []).map((c) => c.x).sort((a, b) => a - b)], out: string[] = s.exitTotemX - xs[xs.length - 1] >= 2000 ? ['last flag too far from goal'] : [];
+  xs.slice(1).forEach((x, i) => {
+    if (x - xs[i] < 2300) return; if (!s.troop!.monkeys.some((m) => m.x > xs[i] && m.x < x && !m.sits)) { out.push(`flag gap ${x - xs[i]}, and nobody there to throw him`); return; }
+    for (const set of ['normal', 'easy'] as const) { const q = playCatch(set, 'slow', 1, undefined, { falls: xs[i] + (x - xs[i]) * 0.6, to: x }).took2; if (!(q <= THROWN_LOST)) out.push(`${set}: ${q.toFixed(1)} s from a fall past ${xs[i]} till he stands at ${x}`); }
+  });
+  return out;
+}
+test('thrownBack can go red: 8-3 with the flag after its moon taken out costs more than 30 s, and a stretch with nobody to throw him is a gap as anywhere', () => {
+  const s = generateStage(walked.find((l) => l.id === '8-3')!), xs = s.checkpoints!.map((c) => c.x), far = xs.findIndex((x, i) => i > 0 && x - xs[i - 1] >= 2300); assert.deepEqual(thrownBack(s), []); assert.ok(far > 0);
+  const gone = thrownBack({ ...s, checkpoints: s.checkpoints!.filter((_, i) => i !== far) }); assert.equal(gone.length, 2, gone.join('; ')); assert.ok(gone.every((q) => / s from a fall /.test(q)), gone.join('; '));
+  assert.match(thrownBack({ ...s, troop: { ...s.troop!, monkeys: [] } }).join(), /nobody there to throw him/);
+});
+/** the halls a stage lets fall where he dug, each from side to side */
+function hallsIn(s: GeneratedStage): Array<{ x0: number; x1: number }> { return ((s as unknown as { dug?: DugHall[] }).dug ?? []).filter((h) => h.falls).map((h) => ({ x0: h.x0, x1: leftOf(h, dugCols(h)) })); }
+
+test('sunBack can go red: a tree 2300 px on from the one before, one with no floor, and a hole on the way out are each named', () => {
+  const s = generateStage(walked.find((l) => l.id === '8-1')!), row = s.sun!.row, bough = (i: number) => s.platforms.find((p) => !s.sun!.ids.includes(p.id) && Math.abs(p.y - row.trees[i].y) <= 2 && row.trees[i].x >= p.x && row.trees[i].x <= p.x + p.width)!;
+  assert.deepEqual(sunBack(s), []);
+  const far = structuredClone({ ...s, sun: s.sun }) as GeneratedStage; (far.sun!.row.trees as unknown[]).splice(6, 5); assert.ok(sunBack(far).some((q) => / px from tree 5 /.test(q)), sunBack(far).join());
+  const gone = bough(8).id; assert.ok(sunBack({ ...s, platforms: s.platforms.filter((p) => p.id !== gone) }).some((q) => /tree 8/.test(q)));
+  const low = row.last!.land + 900; assert.ok(sunBack({ ...s, platforms: s.platforms.filter((p) => !(low >= p.x && low <= p.x + p.width) || s.sun!.ids.includes(p.id)) }).some((q) => /way out/.test(q)));
+});
 
 test('flagGaps: a loop is walked in its met order from the spawn (a 2400 gap in that order is RED); a stage without order by x as before', () => {
   const st = (cps: Array<{ x: number; order?: number }>, spawnX: number, exit: number) => ({ spawnX, exitTotemX: exit, checkpoints: cps.map((c) => ({ y: 0, reached: false, ...c })) }) as unknown as GeneratedStage;
@@ -106,13 +177,51 @@ test('flagGaps: a loop is walked in its met order from the spawn (a 2400 gap in 
   // (no order: by x from 0, exactly as before)
   assert.deepEqual(flagGaps(st([{ x: 2000 }, { x: 4000 }], 100, 5500)), []);
   assert.deepEqual(flagGaps(st([{ x: 2400 }], 100, 3000)), ['flag gap 2400']);
+  // (the slide: its own flags count, in seconds; planted: without them the way from the start to the end of the chute is red)
+  const course = (flags: number[]) => ({ speed: 8.5, length: 518, flags }), slid = (flags: number[]) => ({ ...st([{ x: 2200 }, { x: 5278 }], 220, 6000), proto: { slide: { breaks: { x0: 3300 }, chamberFlag: { x: 5278 }, normal: course(flags), easy: course(flags) } } }) as unknown as GeneratedStage;
+  assert.deepEqual(flagGaps(slid([172, 225, 275, 307])), []);
+  assert.equal(flagGaps(slid([])).length, 2);
+  // (a hall he digs, 1000 to 3880, between two flags: spared with a flag right past it. RED: too much road beside it, no flag within 300 px of its way out, two of them in one gap)
+  const hall = (x0: number) => ({ x0, y: 0, rows: ['.........', '#########'], falls: { door: { c: 7, r: 1 } } }), dugBy = (cps: number[], ...halls: number[]) => flagGaps({ ...st(cps.map((x) => ({ x })), 0, cps.at(-1)! + 100), dug: halls.map(hall) } as unknown as GeneratedStage);
+  assert.deepEqual([dugBy([900, 4000], 1000), dugBy([900, 4181], 1000), dugBy([4000], -1400), dugBy([900, 6900], 1000, 3890)], [[], ['flag gap 3281'], ['flag gap 4000'], ['flag gap 6000']]);
 });
 
+/** a flight's places to come back to: each crown, on the leaves he stands on, and the foot of the wood, on a floor; what is wrong with them */
+function flightRests(s: Pick<GeneratedStage, 'swoop' | 'platforms' | 'spawnX' | 'exitTotemX'>): string[] {
+  const row = s.swoop!, T = treetopsOf(row), at = crestsOf(row).map((c) => ({ x: c.x, y: c.y })), foot = row.foot, out: string[] = [];
+  for (const c of at) if (Math.abs(T.at(c.x) - c.y) > 2 || !T.crown(c.x)) out.push(`he comes back at ${Math.round(c.x)}, ${Math.round(c.y)}, and no crown is there`);
+  if (foot && !s.platforms.some((p) => !p.broken && foot.x >= p.x && foot.x <= p.x + p.width && Math.abs(p.y - foot.y) <= 2)) out.push(`he comes back at ${foot.x}, ${foot.y}, and no floor is there`);
+  const xs = [s.spawnX, ...at.map((c) => c.x), ...(foot ? [foot.x] : []), s.exitTotemX]; for (let i = 1; i < xs.length; i++) if (xs[i] - xs[i - 1] >= 2300) out.push(`${Math.round(xs[i] - xs[i - 1])} px between two places to come back to, from ${Math.round(xs[i - 1])}`);
+  return out;
+}
+test("planted: a flight's places to come back to: two of them 2,300 px apart, a foot of the wood with no floor", () => {
+  const s = generateStage({ ...levels.find((l) => l.id === '8-6')!, unlocked: true }), row = s.swoop!; assert.deepEqual(flightRests(s), []);
+  assert.match(flightRests({ ...s, swoop: { ...row, waves: row.waves.map((w, i) => (i === 5 ? { ...w, air: 2400 } : w)) } }).join(), /px between two places to come back to/);
+  assert.match(flightRests({ ...s, swoop: { ...row, foot: { ...row.foot!, y: row.foot!.y + 300 } } }).join(), /no floor is there/);
+});
 test('every level has a flag every ~1500px (never more than 2300 apart) and a lives-safe spawn', () => {
   for (const l of walked) {
     if (l.objectiveType === 'boss_lair' || l.objectiveType === 'ascent') continue;
     const s = generateStage(l);
     const cps = s.checkpoints ?? [];
+    // (a level of the Golem's halls lays no flag: a life lost in a hall brings him back to that hall, as it was when he came in: hallView.ts hallRests, proven in the real engine for every hall,
+    //  with the end of every fall there: hall.test.ts. So: one such place to each hall and one before the face, each on a floor. The lead's ruling, 12-24)
+    const rests = hallRests(s);
+    if (rests) {
+      assert.equal(rests.length, (s.golemHalls ?? []).length + 1, `${l.id}: a place to come back to for each hall, and one before the face`);
+      for (const q of rests) assert.ok(s.platforms.some((p) => !p.broken && q.x >= p.x && q.x <= p.x + p.width && Math.abs(p.y - q.y) <= 2), `${l.id}: he comes back at ${Math.round(q.x)}, ${Math.round(q.y)}, and no floor is there`);
+      continue;
+    }
+    // (THE ROAD HOME BY THE FLOWERS has no flag, and no life to lose: directLevel84.test.ts drops him into every gap of it, and his hearts and lives stay whole. What the rule is for holds all the same: every
+    //  place he is put back at, by a fall or by the dark, has a floor, and none is further from the next than two flags may be)
+    if (s.homeFlowers) {
+      for (const r of s.homeFlowers) {
+        const at = [r.door, ...r.flowers.map((_, i) => backTo(r, { ...newHome(r), phase: 'out', last: i })), ...r.flowers, ...(r.quiet ? [r.quiet] : []), r.bed];
+        for (const q of at) assert.ok(s.platforms.some((p) => !p.broken && q.x >= p.x && q.x <= p.x + p.width && Math.abs(p.y - q.floor) <= 2), `${l.id}: he comes back at ${Math.round(q.x)}, ${Math.round(q.floor)}, and no floor is there`);
+        const xs = at.map((q) => q.x).sort((a, b) => a - b); for (let i = 1; i < xs.length; i++) assert.ok(xs[i] - xs[i - 1] < 2300, `${l.id}: ${xs[i] - xs[i - 1]} px between two places to come back to`);
+      }
+      continue;
+    }
     // (the old generator's spacing; a gen2 stage lays its flags by the clock, at its rests and every 35 s, as far apart as the
     // hand-built stages have them: gen2/game.test.ts)
     const known = KNOWN_FINDS.find((q) => q.id === l.id);
@@ -123,7 +232,11 @@ test('every level has a flag every ~1500px (never more than 2300 apart) and a li
       assert.ok(longest >= 2300, `${l.id}: no stretch is over the rule now: take it off knownFindsHarness.ts`);
       assert.ok(s.exitTotemX - xs[xs.length - 1] < 2000, `${l.id}: last flag too far from goal`);
     } else if (!builtOnGen2(l)) {
-      const faults = flagGaps(s, SAFE_STRETCH.filter((q) => q.id === l.id));
+      // (each tree of the leaves that fold is a place to come back to, on a level where a fall costs neither a heart nor a life, and only there: sunBack)
+      // (A FLIGHT HAS NO FLAG WHERE NO LIFE CAN BE LOST ON IT, and only there: nothing on the level hurts, and directLevel86.test.ts plays that nothing takes a heart or a life. What the rule is for holds all the same:
+      //  every place he is put back at, each crown and the foot of the wood, has ground under him, and none is further from the next than two flags may be. The lead's yes, 12-26)
+      if (s.swoop) assert.deepEqual([s.enemies.length, (s.zones ?? []).length, s.waterY, s.fallPrice ?? null], [0, 0, undefined, null], `${l.id}: a life can be lost here: it needs its flags`);
+      const faults = s.swoop ? flightRests(s) : s.sun ? sunBack(s) : s.troop ? thrownBack(s) : flagGaps(s, SAFE_STRETCH.filter((q) => q.id === l.id));
       assert.deepEqual(faults, [], `${l.id}: ${faults.join('; ')}`);
     }
     // (a gen2 stage of a world whose pits are soft has no water but its sections' own creeks (World 6's water gaps): a fall lands in a
@@ -142,8 +255,24 @@ test('every level has a flag every ~1500px (never more than 2300 apart) and a li
     //  is harder than the water was: fallEnds.test.ts drops him into every hole of every such level in the real engine, both settings, and
     //  sees him back on a flag. The lead's ruling 12-22 1:16 PM, DIRECT-55. Not here: RealPlay brings the hidden stages into this file's list)
     else if (s.fallPrice && s.waterY === undefined) continue;
-    // (nor does the lantern run: every fall sets him back at his last flower, lantern.test.ts drops him into every gap in the real engine)
-    else if ((s as { proto?: { lantern?: unknown } }).proto?.lantern && s.waterY === undefined) continue;
+    // (nor does the road home by the flowers: its own still water ends every fall, directLevel84.test.ts drops him into every gap in the real engine, both settings)
+    else if (s.homeFlowers && s.waterY === undefined) continue;
+    // (nor do the leaves that fold: every fall sets him back on his last tree, whole, or ends on a floor under the way; directLevel81.test.ts drops him at three places between every two trees and along the way out, in
+    //  the real engine, unprotected, on both settings. ENG-W5T)
+    else if (s.sun && s.waterY === undefined) continue;
+    // (nor do the sleepwalkers: every fall ends in his own hands, he is their bridge. directLevel87.test.ts drops him into every gap of the built ground in the real engine, edge to edge, both settings, four speeds,
+    //  pulling down and out again: red without his catch, and red for a gap that has none. The lead's ruling, 12-25)
+    else if (s.sleepwalk && s.waterY === undefined) continue;
+    // (nor does a flight: the leaves stop every fall and throw him back on his last crown. directLevel86.test.ts plays it in the real engine with four thumbs that do not know how, one never held: thrown back every
+    //  time, on a crown, his hearts and lives whole. ENG-SWIM)
+    else if (s.swoop && s.waterY === undefined) continue;
+    // (nor does the monkeys' catch: whoever is lost is set down on the last bough he stood on. directLevel83.test.ts drops him into every gap in the real engine, both settings)
+    else if (s.troop?.level && s.troop.rests?.length && s.waterY === undefined) continue;
+    // (nor do two worlds on one tree: the mist sets him back on the last floor he stood on, awake or asleep. directLevel82.test.ts lets him go off both ends of every floor and in every gap of either world, in the real
+    //  engine, unprotected, both settings, his hearts and lives whole: red where the mist does not catch him. DIRECT-65)
+    else if (s.dream && s.waterY === undefined) continue;
+    // (and a level laid by hand whose ground goes from edge to edge with no gap, every floor over a floor below it: the spire's own proof, asked of the built stage. 8-8's three trees)
+    else if (DIRECT_LEVELS[l.id] && s.waterY === undefined && !spireFallFaults(s).length) continue;
     else assert.ok(s.waterY !== undefined && s.waterY > s.spawnY, `${l.id} has water below the spawn`);
   }
 });
@@ -170,6 +299,13 @@ function spireFallFaults(s: GeneratedStage): string[] {
   }
   return out;
 }
+
+test('8-8 needs no water because its ground has no gap, and for no other reason: one gap cut into it, and the proof is red (the lead, 12-25)', () => {
+  const l = levels.find((x) => x.id === '8-8')!, s = generateStage(l); assert.equal(s.waterY, undefined); assert.deepEqual(spireFallFaults(s), []);
+  const H = s.config.levelHeight, i = s.platforms.findIndex((p) => p.y + p.height >= H && p.width > 400), g = s.platforms[i], at = g.x + 150, wide = 120;
+  const cut = [...s.platforms.slice(0, i), { ...g, width: at - g.x }, { ...g, x: at + wide, width: g.x + g.width - at - wide }, ...s.platforms.slice(i + 1)];
+  assert.ok(spireFallFaults({ ...s, platforms: cut }).some((f) => f.startsWith('no ground to the bed')), `a gap of ${wide} px at ${Math.round(at)}`);
+});
 
 // --- the validator must actually catch broken levels ---------------------------------------
 
@@ -261,8 +397,11 @@ test('random layouts are not stuck in "safe mode": vine-swing stages really have
     setLayoutVariant(777);
     const stage = generateStage(l);
     // (the old generator's swing chunks, or a gen2 stage's lianas: World 6's swing stages; or a DIRECT level's lianas, its hanging lines:
-    //  4-4 'Both Hands', DIRECT-44, found by the property, never by its id)
-    if ((stage.meta?.chunks ?? []).some((c) => c.startsWith('swing')) || ((isGen2Stage(l) || stage.direct) && stage.vines.some((v) => v.vineType === 'swing_liana'))) withSwing++;
+    //  4-4 'Both Hands', DIRECT-44, found by the property, never by its id;
+    //  or a moth's feet, which he hangs from and swings and lets go of: 8-5; ENG-W5F)
+    if (stage.moths?.length || (stage.meta?.chunks ?? []).some((c) => c.startsWith('swing')) || ((isGen2Stage(l) || stage.direct) && stage.vines.some((v) => v.vineType === 'swing_liana'))
+      // (or a direct level whose night monkeys swing him from hand to hand and throw him on, troop.ts: their arms are its lianas; the lead's ruling, 12-26)
+      || (stage.direct && (stage.troop?.monkeys ?? []).some((m) => !m.sits && !m.asleep && !m.back))) withSwing++;
   }
   setLayoutVariant(null);
   assert.equal(withSwing, Math.min(12, vineLevels.length), 'a Vine Swing stage came out without a single swing');
@@ -288,4 +427,13 @@ test('a stretch longer than 2300 px is spared only while nothing on it can put h
   const st = (a: number, b: number) => ({ spawnX: 0, exitTotemX: b + 100, checkpoints: [2000, a, b].map((x) => ({ x, y: 0, reached: false })) }) as unknown as GeneratedStage;
   assert.deepEqual(flagGaps(st(4000, 7000), [{ x0: 4000, x1: 7000 }]), []);
   assert.deepEqual(flagGaps(st(4000, 7001), [{ x0: 4000, x1: 7000 }]), ['flag gap 3001']);
+});
+
+test('a hall he digs is left out of the flag gaps only while nothing in it can cost him anything: every such hall of every stage, dug by two hands on both settings, and then wild thumbs from every floor in it (direct/hallCosts.ts; planted red in directLevel76.test.ts)', async () => {
+  const own = levels.filter((l) => l.objectiveType !== 'boss_lair').map((l) => ({ id: l.id, n: hallsIn(generateStage(l)).length })).filter((q) => q.n);
+  const { HALL_PLAYS, hallCosts } = await import('./direct/hallCosts.ts'), { RealPlay: Play } = await import('./realPlay.ts'), { setDifficulty } = await import('./difficulty.ts');
+  try {
+    for (const setting of ['normal', 'easy'] as const) for (const { id, n } of own) for (let k = 0; k < n; k++) for (const q of HALL_PLAYS) { setDifficulty(setting); assert.deepEqual(hallCosts(new Play(id, 1), k, q), [], `${id} ${setting}`); }
+  } finally { setDifficulty('normal'); }
+  console.log(`# halls he digs: ${own.map((q) => `${q.id} ${q.n}`).join(', ') || 'none in the list'}`);
 });

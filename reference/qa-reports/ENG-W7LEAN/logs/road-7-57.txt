@@ -1,0 +1,39 @@
+upright  room hand: out in 10 s, 1 pushes, 0 laughed at; by the game's own clock 10 s
+sideways room hand: out in 12 s, 1 pushes, 0 laughed at; by the game's own clock 12 s
+upright  room 1: out in 39 s, 7 pushes, 1 laughed at; by the game's own clock 39 s
+sideways room 1: out in 39 s, 7 pushes, 1 laughed at; by the game's own clock 39 s
+upright  room 2: out in 36 s, 7 pushes, 0 laughed at; by the game's own clock 36 s
+sideways room 2: out in 46 s, 7 pushes, 0 laughed at; by the game's own clock 46 s
+upright  room 3: out in 59 s, 11 pushes, 1 laughed at; by the game's own clock 59 s
+sideways room 3: out in 74 s, 11 pushes, 1 laughed at; by the game's own clock 74 s
+upright  room 4: out in 29 s, 5 pushes, 0 laughed at; by the game's own clock 29 s
+sideways room 4: out in 36 s, 5 pushes, 0 laughed at; by the game's own clock 36 s
+upright  room 5: out in 63 s, 13 pushes, 1 laughed at; by the game's own clock 63 s
+sideways room 5: out in 77 s, 13 pushes, 1 laughed at; by the game's own clock 77 s
+upright  room 6: out in 60 s, 9 pushes, 0 laughed at; by the game's own clock 60 s
+upright  the slope in 8 s; the arms: he was there before it, the word 3.6 s after the bump; out in 29 s; by the game's own clock 29 s
+upright  THE WHOLE ROAD, first door to the way out: 337 s
+sideways room 6: out in 64 s, 9 pushes, 0 laughed at; by the game's own clock 64 s
+sideways the slope in 8 s; the arms: he was there before it, the word 3.6 s after the bump; out in 29 s; by the game's own clock 29 s
+sideways THE WHOLE ROAD, first door to the way out: 389 s
+leanplay: all done, no page errors
+-- Easy, on 1297e7627 (before the walls were raised)
+upright  room hand: out in 11 s, 1 pushes, 0 laughed at
+sideways room hand: out in 11 s, 1 pushes, 0 laughed at
+upright  room 1: out in 42 s, 7 pushes, 1 laughed at
+sideways room 1: out in 46 s, 7 pushes, 1 laughed at
+upright  room 2: out in 39 s, 7 pushes, 0 laughed at
+sideways room 2: out in 48 s, 7 pushes, 0 laughed at
+upright  room 3: out in 75 s, 11 pushes, 1 laughed at
+sideways room 3: out in 76 s, 11 pushes, 1 laughed at
+upright  room 4: out in 35 s, 5 pushes, 0 laughed at
+sideways room 4: out in 36 s, 5 pushes, 0 laughed at
+upright  room 5: out in 76 s, 13 pushes, 1 laughed at
+sideways room 5: out in 84 s, 13 pushes, 1 laughed at
+upright  room 6: out in 62 s, 9 pushes, 0 laughed at
+sideways room 6: out in 68 s, 9 pushes, 0 laughed at
+upright  the slope in 9 s; the arms: he was there before it, the word 3.6 s after the bump; out in 32 s
+upright  THE WHOLE ROAD, first door to the way out: 385 s
+sideways the slope in 9 s; the arms: he was there before it, the word 3.6 s after the bump; out in 32 s
+sideways THE WHOLE ROAD, first door to the way out: 413 s
+leanplay: all done, no page errors

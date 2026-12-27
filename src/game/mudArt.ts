@@ -119,7 +119,7 @@ const PAINT: Record<'bubble' | 'cloud' | 'print' | 'spoon' | 'lunch', (g: G, w: 
       g.beginPath(); g.ellipse(8, h / 2 + dy, 6.6, 3.9, 0, 0, 7); g.fill();
       for (const [y, x, lw] of [[-4, 21, 2.3], [0, 24.4, 2.6], [4, 21, 2.3]] as const) { g.lineWidth = lw; g.beginPath(); g.moveTo(16, h / 2 + dy + y * 0.72); g.lineTo(x, h / 2 + dy + y); g.stroke(); }
     };
-    foot(1.5, 'rgba(255, 240, 214, 0.42)'); foot(0, 'rgba(64, 40, 26, 0.86)');
+    foot(1.7, 'rgba(255, 240, 214, 0.36)'); foot(0, 'rgba(58, 34, 22, 0.44)'); g.save(); g.translate(1.2, 0.5); g.scale(0.86, 0.9); foot(0, 'rgba(58, 34, 22, 0.42)'); g.restore();
   },
   spoon(g, w, h) {
     const m = w / 2;

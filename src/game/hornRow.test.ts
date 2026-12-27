@@ -42,6 +42,8 @@ for (const setting of ['normal', 'easy'] as const) {
       for (let i = 0; i < 400 && e.player.x > T.horn - 200; i++) r.frame({ left: true });
       for (let i = 0; i < 400 && e.player.x < T.flag + 80; i++) r.frame({ right: true });
       e.respawnAtCheckpoint('pit');
+      // (he lifts and pushes again: who holds on is told to, liftAgain.ts, and here nobody is to say a word)
+      r.frame({});
       for (let i = 0; i < 60; i++) r.frame({ right: true });
       assert.equal(at.length, 1, 'never again: a re-cross, a respawn');
       assert.equal(e.player.hp, hp, 'no hurt');

@@ -1,0 +1,16 @@
+wall 1 Normal sure      up 40/40  23 s  own falls 0.0  pushed down 0.0  his hole closed 0.0  stands longest 3.8 s (worst 3.8, floor 6)  petals 3.2  s a floor: 4.1 3.6 1.5 3.6 3.3 7.1  
+wall 1 Normal ordinary  up 40/40  27 s  own falls 0.0  pushed down 0.1  his hole closed 0.0  stands longest 3.9 s (worst 4.1, floor 6)  petals 3.0  s a floor: 5.2 4.6 1.7 4.4 3.6 7.2  
+wall 1 Normal child     up 40/40  31 s  own falls 0.0  pushed down 0.1  his hole closed 0.0  stands longest 4.1 s (worst 4.4, floor 6)  petals 2.8  s a floor: 6.3 5.6 2.0 5.4 4.0 7.4  
+wall 1 Normal first     up 40/40  39 s  own falls 0.0  pushed down 0.6  his hole closed 0.1  stands longest 4.2 s (worst 6.9, floor 6)  petals 1.9  s a floor: 8.1 7.2 2.3 7.1 6.7 8.4  
+wall 1 Easy   sure      up 40/40  25 s  own falls 0.0  pushed down 0.0  his hole closed 0.0  stands longest 3.7 s (worst 3.8, floor 6)  petals 3.1  s a floor: 4.1 4.1 1.5 4.1 3.9 7.7  
+wall 1 Easy   ordinary  up 40/40  28 s  own falls 0.0  pushed down 0.1  his hole closed 0.0  stands longest 3.9 s (worst 4.0, floor 6)  petals 3.0  s a floor: 5.2 4.3 1.7 4.4 4.1 7.8  
+wall 1 Easy   child     up 40/40  32 s  own falls 0.1  pushed down 0.1  his hole closed 0.1  stands longest 4.0 s (worst 4.3, floor 6)  petals 3.0  s a floor: 6.3 5.7 2.0 5.3 5.5 7.0  
+wall 1 Easy   first     up 40/40  48 s  own falls 0.1  pushed down 0.8  his hole closed 0.6  stands longest 3.5 s (worst 4.8, floor 6)  petals 2.5  s a floor: 8.4 8.3 2.3 11.6 9.9 7.2  
+wall 2 Normal sure      up 40/40  25 s  own falls 0.0  pushed down 0.0  his hole closed 0.0  stands longest 2.5 s (worst 2.6, floor 9)  petals 5.0  s a floor: 4.1 5.0 5.8 3.1 3.2 3.3  
+wall 2 Normal ordinary  up 40/40  26 s  own falls 0.0  pushed down 0.0  his hole closed 0.4  stands longest 2.7 s (worst 2.9, floor 9)  petals 4.5  s a floor: 4.3 5.2 5.9 3.4 3.5 3.6  
+wall 2 Normal child     up 40/40  28 s  own falls 0.0  pushed down 0.0  his hole closed 1.4  stands longest 3.0 s (worst 3.2, floor 9)  petals 4.6  s a floor: 5.2 4.9 6.2 4.4 4.0 4.3  
+wall 2 Normal first     up 40/40  47 s  own falls 0.3  pushed down 0.4  his hole closed 2.6  stands longest 3.4 s (worst 3.7, floor 9)  petals 4.1  s a floor: 9.0 5.6 8.8 7.0 8.6 8.6  
+wall 2 Easy   sure      up 40/40  28 s  own falls 0.0  pushed down 0.0  his hole closed 0.0  stands longest 2.5 s (worst 2.6, floor 9)  petals 5.0  s a floor: 4.6 5.7 6.4 3.6 3.7 3.8  
+wall 2 Easy   ordinary  up 40/40  29 s  own falls 0.0  pushed down 0.0  his hole closed 0.3  stands longest 2.7 s (worst 2.9, floor 9)  petals 4.5  s a floor: 4.8 5.8 6.5 3.8 4.1 4.0  
+wall 2 Easy   child     up 40/40  31 s  own falls 0.0  pushed down 0.0  his hole closed 0.8  stands longest 3.0 s (worst 3.2, floor 9)  petals 4.4  s a floor: 5.3 5.9 6.7 4.5 4.7 4.4  
+wall 2 Easy   first     up 40/40  52 s  own falls 0.3  pushed down 0.3  his hole closed 3.0  stands longest 3.5 s (worst 3.7, floor 12)  petals 4.6  s a floor: 9.4 6.1 9.2 7.7 9.0 10.7  

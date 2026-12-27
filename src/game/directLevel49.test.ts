@@ -321,3 +321,33 @@ test("the petals on the walk to the first door (ENG-49REDS): two arcs, each a ri
     setDifficulty('normal');
   }
 });
+
+test('nobody gets on to a door\'s two walls, for between them is a shaft with no way out: leaps back left off the next ring, his leaf open, both settings (DIRECT-64, 12-24: live on Easy, 58 of 144 leaps at each of four doors)', () => {
+  try {
+    for (const s of SETTINGS) {
+      setDifficulty(s);
+      const walls = all(s, 'floors').filter((f) => !f.thin && f.x1 - f.x0 === MOVES.buttress.w && START.every((_, k) => f.y !== ringY(k))).sort((a, b) => a.x0 - b.x0);
+      assert.equal(walls.length, 10, `${s}: five doors, two walls each`);
+      let asked = 0;
+      for (let i = 1; i < walls.length; i += 2) {
+        const w = walls[i], next = START.findIndex((x) => x > w.x1), y = ringY(next), edge = Math.min(...ringFloors(s, next).map((f) => f.x0));
+        // (no leap goes 900 px: the last door's next floor is her ledge's, 1,000 away)
+        if (edge - w.x1 > 900) continue;
+        for (const off of [0, -8, -14]) for (const second of [16, 20, 22, 24]) {
+          const r = new RealPlay('4-9', 1);
+          r.stand(edge + 60, y); asked++;
+          let at = -1;
+          for (let n = 0; n < 160 && !(at >= 0 && r.p.grounded && n > at + 40); n++) {
+            if (at < 0 && r.p.x < edge + off) at = n;
+            const k = at < 0 ? -1 : n - at;
+            r.frame({ left: true, jump: k >= 0 && k !== second - 1, press: k === 0 || k === second });
+            assert.ok(!(r.p.grounded && r.p.x < w.x1 + 19 && r.p.y < y + 60), `${s}: a leap off ring ${next} (from ${off}, the second after ${second} frames) comes down on the wall at x ${w.x0}, y ${Math.round(r.p.y)}`);
+          }
+        }
+      }
+      assert.equal(asked, 48, `${s}: four doors asked`);
+    }
+  } finally {
+    setDifficulty('normal');
+  }
+});

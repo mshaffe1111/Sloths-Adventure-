@@ -1,0 +1,4 @@
+5-3 easy: 1081 places, 21297 tries, 395 s, every place tried; nothing he does not get out of
+   NOT TRIED, a rock stands there when the pieces are back: 23135, 795 | 23135, 795 | 23351, 795 | 23351, 795 | 24191, 741 | 24191, 741 | 24419, 741 | 24419, 741 | 10243, 918 | 10243, 918 and 7 more
+   PIT x 10512 to 10512, y 894: plain moves off its floor: 0 from the left end, 0 from the right, 0 from between
+rc 0

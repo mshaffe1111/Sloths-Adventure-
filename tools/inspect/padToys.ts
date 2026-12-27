@@ -13,7 +13,8 @@ import { cfg as toyCfg, kit as toyKit, meadow } from '../../src/game/gen2/toyWor
 import { w2Finish } from '../../src/game/gen2/worlds/w2.ts';
 import type { Gen2Stage, SectionTemplate, WorldKit } from '../../src/game/gen2/types.ts';
 import type { LevelConfig } from '../../src/game/types.ts';
-import { runTier, type Setting, type Tier, type TierRun } from './tierBots.ts';
+import { padShows } from '../../src/game/pieces/padPiece.ts';
+import { runTier, type Setting, type Tier, type TierOpts, type TierRun } from './tierBots.ts';
 
 /** the toys' pad rows (data, the toys' own: the 2-2 builder tunes World 2's W2_PADS, never these) */
 export const TOY_PADS = {
@@ -63,7 +64,7 @@ export function fixtureSeed(row: ToyPad): number {
 }
 
 /** a tier's run over a pond fixture, rolled the game's way (the listed row, the planted list, World 2's finish) */
-export function padRun(row: ToyPad, tier: Tier, setting: Setting, seed: number, variant = 1): TierRun {
+export function padRun(row: ToyPad, tier: Tier, setting: Setting, seed: number, variant = 1, opts: TierOpts = {}): TierRun {
   const kit = kitFor(row);
   const st = buildGen2Stage({ config: cfg, kit, seed, difficulty: 'normal' });
   const dict: string[] = [];
@@ -71,11 +72,30 @@ export function padRun(row: ToyPad, tier: Tier, setting: Setting, seed: number, 
   return withTestStage({ [ID]: { kit: () => kit, world: (s, _sq, d) => w2Finish(s as never, d) as typeof s, seeds: [] } }, () => {
     const undo = plantSeedList(ID, { dict, seeds: [seed], plans: [packed] });
     try {
-      return withFixtureConfig(cfg, () => runTier(tier, setting, variant, ID));
+      return withFixtureConfig(cfg, () => runTier(tier, setting, variant, ID, opts));
     } finally {
       undo();
     }
   });
+}
+
+/** a run's take-offs from a floor that stays at a pad that is under (down) or still shivering, and at one that is up */
+export function leaves(row: ToyPad, tier: Tier, setting: Setting, seed: number, variant: number): { up: number; shiver: number; down: number } {
+  const c = { up: 0, shiver: 0, down: 0 };
+  let last: RealPlay['platforms'][number] | null = null;
+  padRun(row, tier, setting, seed, variant, { onFrame: (sim) => {
+    const p = sim.p, from = last;
+    if (from && !from.pad && !p.grounded && p.x > from.x + from.width - 120) {
+      const edge = from.x + from.width;
+      const next = sim.platforms.filter((q) => q !== from && Math.abs(q.y - from.y) < 70 && q.x > edge + 1 && q.x < edge + 190).sort((a, b) => a.x - b.x)[0];
+      if (next?.pad) {
+        const s = padShows(next) ?? { solid: !next.broken, tell: 0 };
+        c[!s.solid ? 'down' : s.tell > 0 ? 'shiver' : 'up']++;
+      }
+    }
+    last = p.grounded ? sim.platforms.find((q) => q.id === sim.standingOn) ?? null : null;
+  } });
+  return c;
 }
 
 /** the real engine on a pond fixture, rolled the game's way as padRun rolls it (FIX-284: the breath-aim toy drives it by hand) */

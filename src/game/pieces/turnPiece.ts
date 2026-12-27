@@ -70,7 +70,7 @@ export class TurnPiece implements StagePiece {
     w.done = true;
     w.v *= 2.4;
     host.shake(0.2);
-    sound.playRock();
+    sound.playKnock();
     host.moment?.(wheelTurned(w.row.id));
     const look = wheelLook(w.row);
     if (look) host.travel?.(look);

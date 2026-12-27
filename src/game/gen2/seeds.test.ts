@@ -10,9 +10,10 @@ import '../headlessDom.ts';
 import { buildGen2Stage, checkStage } from './pipeline.ts';
 import { GEN2_SEEDS, type Gen2StageSeeds } from './seeds.ts';
 import { GEN2_STAGES } from './game.ts';
-import { rolledOf } from '../rolledSample.ts';
+import { rolledOf, rollAgain } from '../rolledSample.ts';
 import { resolveStage } from '../../../tools/gen2/curate.ts';
 import { TOY_SEEDS } from '../../../tools/gen2/toySeeds.ts';
+rollAgain(); // (World 8 is laid by hand since 12-26: its old rolls are asked)
 
 async function guard(table: Record<string, Gen2StageSeeds>, what: string) {
   const keys = Object.keys(table);

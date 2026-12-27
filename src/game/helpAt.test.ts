@@ -6,6 +6,7 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { WORLD_FALL } from './fallPrice.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import type { DirectLayout } from './direct/lay.ts';
 import { RealPlay, withFixtureConfig } from './realPlay.ts';
@@ -65,7 +66,7 @@ test('only the hand-made levels where a fall or the gray water takes a heart car
   for (const s of ['normal', 'easy'] as const) {
     setDifficulty(s);
     const got = generateAllLevels().filter((c) => generateStage(c, s).helpAt !== undefined).map((c) => [c.id, generateStage(c, s).helpAt]);
-    assert.deepEqual(got, generateAllLevels().filter((c) => DIRECT_LEVELS[c.id] && (/^5-\d+$/.test(c.id) || grays(c.id, s))).map((c) => [c.id, 2]), s);
+    assert.deepEqual(got, generateAllLevels().filter((c) => DIRECT_LEVELS[c.id] && (WORLD_FALL[c.worldIndex] === 'heart' || grays(c.id, s))).map((c) => [c.id, 2]), s);
   }
   setDifficulty('normal');
 });
