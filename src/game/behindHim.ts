@@ -68,7 +68,7 @@ export const BEHIND = {
   /** a lamp that rides rests at each end for this share of a breath */
   rests: 0.4,
   /** A SHY KNOT: what comes out of it sits down right there, low, in his way back, and goes on only when he is over it and on its other side; or after so long (s) */
-  waits: 45,
+  waits: 45, /** and it lets nothing out while he is so near before it, or half as near behind it (px) */ room: 150,
   /** a seesaw's ends: so wide each; from the floor to an end that is down (a step he walks up), and up (px); how fast it tips under him, and under what comes behind him (whole ways a second) */
   seat: 78, low: 5, high: 80, tips: 5, slams: 16,
 } as const;
@@ -167,6 +167,8 @@ export class Behind {
   shyT = -1;
   private shySide = 0;
   private wasShy = false;
+  /** how long it has kept it in (s) */
+  private kept = 0;
   private readonly near: boolean[];
   readonly boards: readonly Seesaw[];
   /** all of his way up to now, what was burnt back left out */
@@ -200,7 +202,7 @@ export class Behind {
     this.boards = (row.boards ?? []).map((b) => new Seesaw(b));
   }
   /** how far back his path is kept (s): a breath, and what it falls behind while it comes slower */
-  private get keeps() { return this.late + (this.slow ? 40 : (this.row.rings ? 12 : 2 * BEHIND.looks + 0.5) + (this.row.knots.some((k) => k.shy) ? BEHIND.waits : 0)); }
+  private get keeps() { return this.late + (this.slow ? 40 : (this.row.rings ? 12 : 2 * BEHIND.looks + 0.5) + (this.row.knots.some((k) => k.shy) ? 2 * BEHIND.waits : 0)); }
   /** the thread that is out, from it to him, in the order he went; empty while he stands at a knot */
   get thread(): readonly Was[] { return this.since === null ? [] : this.path.log.filter((w) => !this.it || w.t >= this.it.t); }
   /** it is not out yet: how far through its breath the knot is (0..1); 0 while he stands there, or once it has gone */
@@ -219,7 +221,7 @@ export class Behind {
   left(lantern: number) { return this.row.lanterns[lantern].cord ? 1 : this.lit[lantern] / this.burnsFor(lantern); }
   private burnsFor(k: number) { return this.row.lanterns[k].cord ? Infinity : (this.row.lanterns[k].burns ?? this.burns) / (this.slow ? BEHIND.kind : 1); }
   /** the thread is burnt back: nothing is out, nothing burns, and he is at the knot */
-  back() { this.afar = false; this.since = null; this.it = null; this.rests = false; this.row.lanterns.forEach((l, k) => { if (!l.keeps || !this.lit[k]) this.lit[k] = 0; }); this.by.fill(false); this.near.fill(false); this.flames.forEach((f, k) => { if (!this.row.lanterns[k].keeps) f.length = 0; }); this.bit = []; this.held = false; this.ring = -1; this.shyT = -1; this.loops.forEach((q) => { q.length = 0; }); this.looped.fill(-9); this.more = this.look = 0; this.path = new HisPath(this.keeps); }
+  back() { this.afar = false; this.since = null; this.it = null; this.rests = false; this.row.lanterns.forEach((l, k) => { if (!l.keeps || !this.lit[k]) this.lit[k] = 0; }); this.by.fill(false); this.near.fill(false); this.flames.forEach((f, k) => { if (!this.row.lanterns[k].keeps) f.length = 0; }); this.bit = []; this.held = false; this.ring = -1; this.shyT = -1; this.kept = 0; this.loops.forEach((q) => { q.length = 0; }); this.looped.fill(-9); this.more = this.look = 0; this.path = new HisPath(this.keeps); }
 
   /** he touches a lantern before he has the thread: it answers, dully, and the light goes at once from it to the knot */
   private early(him: BehindHim, out: BehindEvent[]) {
@@ -314,10 +316,13 @@ export class Behind {
     const at = this.way - this.late - this.more;
     if (at < this.since - 1e-6) { this.boards.forEach((b) => b.step(dt, him.grounded ? b.on(him.x, him.y) : 0, 0)); return out; }
     const was = this.it, it = this.path.at(at + 1e-6);
+    // (a shy knot: he stands before it, the way it is about to go? One he has passed again already has nothing to teach him. And it lets nothing out in his face, or at his heels)
+    const first = !was && !!K.shy && !this.wasShy, off = him.x - it.x, shy = first && off * (this.path.at(at + 0.3).x - it.x) > 0;
+    if (first && Math.abs(off) < (shy ? B.room : B.room / 2) && this.kept < B.waits) { this.kept += dt; this.more += dt * (held ? B.slows : 1); this.boards.forEach((b) => b.step(dt, him.grounded ? b.on(him.x, him.y) : 0, 0)); return out; }
     this.it = it;
     this.boards.forEach((b, k) => { const e = b.step(dt, him.grounded ? b.on(him.x, him.y) : 0, its(b)); if (e) { if (e === 'throws') this.count.throws++; out.push({ what: e, board: k }); } });
     if (!was) out.push({ what: 'comes' });
-    if (!was && K.shy && !this.wasShy) { this.shyT = 0; this.shySide = Math.sign(him.x - it.x); out.push({ what: 'waits' }); }
+    if (shy) { this.shyT = 0; this.shySide = Math.sign(him.x - it.x); out.push({ what: 'waits' }); }
     if (it.air && !was?.air) { this.count.hops++; out.push({ what: 'hops' }); }
     R.lanterns.forEach((l, k) => {
       const by = Math.abs(it.x - this.where(k)) < (l.near ?? B.near) && Math.abs(it.y - B.up - l.y) < (l.cord ?? B.tall), comes = by && !this.near[k];

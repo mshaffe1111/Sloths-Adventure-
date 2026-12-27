@@ -119,6 +119,21 @@ test('A SHY KNOT: what comes out of it sits down there, however long he takes; h
   p.b.back(); p.stand(600, 0.2); left(); p.stand(330, 0.4); assert.equal(saw(p.all, 'waits'), 2, 'never again');
 });
 
+test('A SHY KNOT he has passed again before anything comes out of it: he is not in its way, so it does not sit, it goes', () => {
+  const p = play({ ...ROW, knots: [{ x: 600, floor: F, shy: true }, { x: 1900, floor: F }], gates: [] });
+  p.stand(600, 0.2); p.walk(600, 700); p.walk(700, 420); p.stand(420, 4);
+  assert.equal(saw(p.all, 'comes'), 1); assert.equal(saw(p.all, 'waits'), 0);
+});
+
+test('A SHY KNOT lets nothing out in his face: he comes running back at it just then, and it waits inside till he is by, or has room', () => {
+  const row: BehindRow = { ...ROW, knots: [{ x: 600, floor: F, shy: true }, { x: 1900, floor: F }], gates: [] }, p = play(row);
+  p.stand(600, 0.2); p.walk(600, 760); p.stand(760, 0.7); p.walk(760, 420); p.stand(420, 0.6);
+  assert.equal(saw(p.all, 'zing'), 0); assert.equal(saw(p.all, 'comes'), 1);
+  // (he stands near it: nothing; he steps back: it is out, and sits)
+  const q = play(row); q.stand(600, 0.2); q.walk(600, 700); q.stand(700, 6); assert.equal(saw(q.all, 'comes'), 0);
+  q.walk(700, 860); q.stand(860, 1); assert.equal(saw(q.all, 'waits'), 1); assert.equal(saw(q.all, 'zing'), 0);
+});
+
 test('TOO SOON IS SAID: a lantern he touches before he has the thread clinks and does nothing, and the light goes at once to the knot; two passes under the wicks in one breath are one, a loop each, and the second clinks', () => {
   const b = new Behind({ knots: [{ x: 100, floor: F }, { x: 900, floor: F - 400 }], lanterns: [{ x: 600, y: F - 440 }], gates: [] }, BEHIND.late, BEHIND.burns), all: BehindEvent[] = [], go = (x: number, y: number) => all.push(...b.step(DT, { ...him(x, y), grounded: true }));
   go(100, F); for (let x = 500; x <= 600; x += 9) go(x, F - 400);

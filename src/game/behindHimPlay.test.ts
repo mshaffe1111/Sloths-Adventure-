@@ -58,6 +58,8 @@ test('he stands still on every storey: a breath, and he is at the last knot agai
     for (let k = 0; k < 9; k++) r.frame({ [way === 'all' ? 'left' : 'right']: true });
     let n = 0;
     for (; n < 90 && !q.it.count.zings; n++) r.frame({});
+    // (beside a knot that teaches him, nothing comes at him at all)
+    if (q.row.knots[q.it.knot].shy) { assert.equal(q.it.count.zings, 0, way); assert.equal(q.it.it, null, way); continue; }
     assert.ok(n / 30 > 1 && n / 30 < 1.6, `${way}: it had him after ${(n / 30).toFixed(2)} s`);
     for (let k = 0; k < 40; k++) r.frame({});
     assert.ok(Math.abs(r.p.x - K.x) < 3 && Math.abs(r.p.y - K.floor) < 3, `${way}: at (${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)}), the knot at (${K.x}, ${K.floor})`);
@@ -76,9 +78,14 @@ test('HE GOES BACK to a knot he has left and stands there: it waits, for as long
 });
 
 test('he walks through under a lantern that hangs high, and nothing lights: only the hop does it', () => {
-  const { r, q } = open('hop', 'normal');
-  for (let k = 0; k < 90 && r.p.x < S98.x0 + 386; k++) r.frame({ right: true });
-  for (let k = 0; k < 90 && !q.it.count.zings; k++) r.frame({});
+  const { r, q } = open('hop', 'normal'), it = () => q.it.it;
+  for (let k = 0; k < 90 && r.p.x > S98.x0 + 74; k++) r.frame({ left: true });
+  for (let k = 0; k < 60; k++) r.frame({});
+  assert.ok(it() && q.it.shyT >= 0, 'it sits before its knot');
+  // (over it, and on: now it goes where he went, under the lantern and back to him)
+  for (let k = 0; k < 60 && r.p.x < S98.x0 + 400; k++) { const near = !!it() && r.p.x < it()!.x && it()!.x - r.p.x < 100; r.frame({ right: true, press: near && r.p.grounded, jump: r.p.x < S98.x0 + 330 }); }
+  assert.equal(q.it.count.zings, 0);
+  for (let k = 0; k < 150 && !q.it.count.zings; k++) r.frame({});
   assert.equal(q.it.count.zings, 1);
   assert.equal(q.it.count.lit, 0);
 });
