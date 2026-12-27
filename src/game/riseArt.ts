@@ -3,7 +3,7 @@
  * is light that climbs: it fills a hole from below, then stands in it; out of a chimney it is a white rush.
  */
 import { CEIL } from './ceilingStone.ts';
-import { ASK, CHICK, FIRST, HEAL, healsAt, RISE, fullOf, heatFoot, linesOf, openAt, warmed, type RiseRow, type RiseRun } from './riseHeat.ts';
+import { ASK, CHICK, FIRST, FLARE, HEAL, healsAt, RISE, fullOf, heatFoot, linesOf, openAt, warmed, type RiseRow, type RiseRun } from './riseHeat.ts';
 type G = CanvasRenderingContext2D;
 const C = { rock: '#55555f', rockTop: '#77777f', under: '#3a3a43', thin: '#a9a9b2', thinTop: '#c9c9d0', thinUnder: '#7d7d87', crack: '#6a6a74', joint: '#2c2c33', new: '#26262b', grown: '#8d7468', warm: '#ffc58f', last: '#8b8b95', back: '#43434c', back2: '#4b4b55', heat: '#fff6dc' } as const;
 const DEEP = 12;
@@ -17,6 +17,7 @@ export function drawCrusts(ctx: G, row: RiseRow, ys: readonly number[], run: Ris
     if (Y > y1 + 40 || Y < y0 - 40) continue;
     [...row.floors[f - 1].cells].forEach((k, c) => {
       if (k === 'o') { broken(ctx, row.x + c * RISE.w, Y); return; }
+      if (k === 'b') return;
       const x = row.x + c * RISE.w, hole = openAt(run, f, c), b = bump.get(`${f}:${c}`) ?? 0, y = Y - Math.sin(Math.min(1, b) * Math.PI) * 5, thin = k === 't' || (k === 'n' && run.free);
       const slab = (a: number, w: number) => {
         ctx.fillStyle = thin ? C.thinUnder : C.under; ctx.beginPath(); ctx.moveTo(a, y + RISE.thick); ctx.lineTo(a + w, y + RISE.thick); ctx.lineTo(a + w - 4, y + RISE.thick + DEEP); ctx.lineTo(a + 4, y + RISE.thick + DEEP); ctx.fill();
@@ -39,6 +40,27 @@ export function drawCrusts(ctx: G, row: RiseRow, ys: readonly number[], run: Ris
       ctx.fillStyle = C.joint; ctx.fillRect(x - 1, y + 6, 2, RISE.thick - 6);
     });
   }
+}
+/** crust that breathes: thin and warm, in two halves; it shivers, then both draw back into the rock and it is gone; and they come again */
+export function drawBreath(ctx: G, x: number, Y: number, open: boolean, b: { left: number; warns: number }, t: number): void {
+  const out = open ? Math.max(0.16, 1 - Math.min(1, b.left / 0.35)) : 1, shake = b.warns > 0 ? 2.5 * Math.sin(t * 46) * b.warns : 0, w = (RISE.w / 2) * out;
+  ctx.save(); ctx.translate(0, shake); ctx.strokeStyle = C.warm; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
+  for (const d of [-1, 1]) {
+    const a = d < 0 ? x : x + RISE.w, e = a - d * w;
+    ctx.fillStyle = C.grown; ctx.beginPath(); ctx.moveTo(a, Y); ctx.lineTo(e, Y); ctx.lineTo(e + d * 5, Y + 7); ctx.lineTo(e + d * 1, Y + 15); ctx.lineTo(a, Y + 19); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(e, Y); ctx.lineTo(e + d * 5, Y + 7); ctx.lineTo(e + d * 1, Y + 15); if (w > 40) { ctx.moveTo(a - d * 12, Y + 4); ctx.lineTo(a - d * 28, Y + 12); ctx.lineTo(a - d * 44, Y + 5); } ctx.stroke();
+  }
+  ctx.restore();
+}
+/** THE LAST CHIMNEY catches fire: first tongues at its foot and a red glow that climbs; then flames all the way up, pointed and quick. Steam is pale and has streaks: this has tongues */
+export function drawFlare(ctx: G, q: { t: number; burns: boolean }, x: number, foot: number, head: number, t: number): void {
+  const u = q.burns ? 1 : Math.min(1, q.t / FLARE.warns), fade = q.burns ? Math.min(1, (FLARE.burns - q.t) * 5) : 0.35 + 0.35 * u, tall = foot - head, top = q.burns ? head : foot - tall * (0.15 + 0.5 * u), W = RISE.half;
+  ctx.save(); ctx.globalAlpha *= Math.max(0, fade);
+  const g = ctx.createLinearGradient(0, foot, 0, top); g.addColorStop(0, q.burns ? '#ff7a2e' : 'rgba(255,122,46,.8)'); g.addColorStop(1, q.burns ? '#ffb24a' : 'rgba(255,122,46,0)'); ctx.fillStyle = g; ctx.fillRect(x - W, top, W * 2, foot - top);
+  ctx.globalAlpha = Math.max(0, q.burns ? fade : u);
+  const row = (n: number, y0: number, h: number, color: string, v: number) => { ctx.fillStyle = color; for (let i = 0; i < n; i++) { const a = x - W + (W * 2 * (i + 0.5)) / n, w = (W * 1.5) / n, k = h * (0.7 + 0.3 * Math.sin(t * v + i * 2.1)); ctx.beginPath(); ctx.moveTo(a - w, y0); ctx.quadraticCurveTo(a - w * 0.6, y0 - k * 0.5, a + 4 * Math.sin(t * v * 1.3 + i), y0 - k); ctx.quadraticCurveTo(a + w * 0.7, y0 - k * 0.45, a + w, y0); ctx.fill(); } };
+  if (q.burns) for (let y = foot, i = 0; y > head + 60; y -= 74, i++) row(3, y, 118, i % 2 ? '#ffd35c' : '#ff5a1f', 17 + i); else row(4, foot, 26 + 60 * u, '#ff5a1f', 15);
+  ctx.restore();
 }
 /** QUICK! crust that grows back: thin warm teeth come in from both rims of a hole, further and further, and shiver in its last second; what has grown shut is thin, cracked and warm from inside, and gives
  *  under him. Never flat black: black and flat holds, everywhere in World 9 (the lead, 12-26) */
@@ -63,13 +85,12 @@ function broken(ctx: G, x: number, Y: number): void {
   ctx.fillStyle = C.rock;
   for (const [a, d] of [[x, 1], [x + RISE.w, -1]]) { ctx.beginPath(); ctx.moveTo(a, Y); ctx.lineTo(a + 13 * d, Y); ctx.lineTo(a + 5 * d, Y + 12); ctx.lineTo(a + 10 * d, Y + 20); ctx.lineTo(a, Y + RISE.thick + DEEP); ctx.fill(); }
 }
-/** a wall across one storey; and through the gap beside it, from a lamp on the floor there, light comes up: still and cool, no heat */
-export function drawWalls(ctx: G, row: RiseRow, ys: readonly number[], w: number, t: number): void {
+/** a wall across one storey; and up through the gap beside it a little pale light, still, no heat (a lamp stood there: three readers waited for it to do something) */
+export function drawWalls(ctx: G, row: RiseRow, ys: readonly number[], w: number): void {
   for (const q of row.walls ?? []) {
     const x = row.x + q.c * RISE.w, Y = ys[q.f], F = ys[q.f - 1], gap = row.floors[q.f - 1].cells.indexOf('o', q.c), m = row.x + (gap + 0.5) * RISE.w;
-    const g = ctx.createLinearGradient(0, F, 0, Y - 90); g.addColorStop(0, 'rgba(196,222,255,.62)'); g.addColorStop(0.55, 'rgba(196,222,255,.34)'); g.addColorStop(1, 'rgba(196,222,255,0)');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(m - 16, F - 14); ctx.lineTo(m + 16, F - 14); ctx.lineTo(m + 92, Y - 90); ctx.lineTo(m - 92, Y - 90); ctx.closePath(); ctx.fill();
-    ctx.save(); ctx.translate(m, F); ctx.globalAlpha *= 0.9 + 0.1 * Math.sin(t * 2.1); ctx.fillStyle = '#d6e8ff'; ctx.beginPath(); ctx.ellipse(0, -15, 12, 14, 0, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = C.new; ctx.lineWidth = 3; ctx.stroke(); ctx.fillStyle = C.new; ctx.fillRect(-11, -4, 22, 4); ctx.restore();
+    const g = ctx.createLinearGradient(0, F, 0, Y - 90); g.addColorStop(0, 'rgba(238,240,250,.3)'); g.addColorStop(0.55, 'rgba(238,240,250,.16)'); g.addColorStop(1, 'rgba(238,240,250,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(m - 52, F); ctx.lineTo(m + 52, F); ctx.lineTo(m + 74, Y - 90); ctx.lineTo(m - 74, Y - 90); ctx.closePath(); ctx.fill();
     // (the shaft's own walls' gray, whole and smooth: with joints across it, it was a ladder)
     ctx.fillStyle = '#75757d'; ctx.fillRect(x, Y, w, F - Y); ctx.fillStyle = '#8b8b94'; ctx.fillRect(x, Y, w, 6);
   }

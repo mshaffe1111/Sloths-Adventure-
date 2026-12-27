@@ -12,27 +12,34 @@ const X = 700, WALL = 44, RIM = 236, FOOT = 400, LAND = 430;
 const L = (cells = 'ttt') => ({ up: RISE.low, cells }), H = (cells = 'ttt') => ({ up: RISE.high, cells });
 export const RISE_CATS: Readonly<Record<string, readonly number[]>> = { all: [8, 11], level: [8] };
 /** the walls; and the ways in which his first answer is behind him */
-const WALLS: Readonly<Record<string, RiseRow['walls']>> = { down: [{ f: 1, c: 1 }], level: [{ f: 24, c: 1 }] }, LATER = ['ask', 'down', 'two', 'quick', 'friend', 'copy', 'chick', 'rest'], MORE: Readonly<Record<string, Partial<RiseRow>>> = { quick: { heals: 1 }, friend: { friend: { f: 2, c: 2 } }, chick: { chick: { f: 2, c: 2 } }, rest: { rest: 3 }, level: { heals: 21, rest: 19, chick: { f: 28, c: 2 }, friend: { f: 31, c: 2 } } };
+const WALLS: Readonly<Record<string, RiseRow['walls']>> = { down: [{ f: 1, c: 1 }], level: [{ f: 29, c: 1 }] }, LATER = ['ask', 'down', 'two', 'quick', 'friend', 'copy', 'chick', 'rest', 'last', 'grows', 'mirror'], MORE: Readonly<Record<string, Partial<RiseRow>>> = { quick: { heals: 1 }, grows: { heals: 1 }, friend: { friend: { f: 2, c: 2 } }, last: { heals: 1, fire: true as const }, chick: { chick: { f: 2, c: 2 } }, rest: { rest: 3 }, level: { heals: 25, rest: 23, chick: { f: 33, c: 2 }, friend: { f: 36, c: 2 }, fire: true as const } };
 export const RISE_WAYS: Readonly<Record<string, RiseRow['floors']>> = {
   // the whole of it, four chimneys, and each asks one new thing (the lead, 12-25): make a line; make it THERE (the roof is thin in one place); somebody sits in it; and the last, both at once, under a floor too thick
   all: [L(), L(), H(), L(), L(), H('ppt'), L(), L(), H(), L(), L(), H('kpp')],
   // THE WHOLE LEVEL (LEVEL.md), each stretch one new question
   level: [
     L(), L(), H(), /* 1 a line */ L(), L(), H('ppt'), /* 2 there */ L(), L(), H(), /* 3 the ocelot, a cork */
-    L('tpp'), L(), L(), H('ppt'), /* 4 which two */ L(), L(), H('hpp'), /* 5 where? ask */ L(), L(), H('mmm'), /* A he copies me, the wrong way round */
-    L('ppp'), /* 6 the rest: out, and in again over it; from here crust grows back */ L(), L(), H('tpp'), /* 7 quick */ L('tot'), L(), H('ppt'), /* 8 down to go up */
-    L(), L(), H('npp'), /* B who needs it first */ L(), L(), H('ppf'), /* 9 who can */ L(), L(), H('qpp'), /* 10 all of it, and out */
+    L('tpp'), L('ptt'), L(), H('ppt'), /* 4 which two */ L(), L(), H('hpp'), /* 5 where? ask */ L(), L(), H('mmm'), /* A he copies me, the wrong way round */
+    L(), L('tpp'), L('tpp'), H('mmm'), /* A2 and no middle: his line at one side, and the floor left over makes the one up there open it */
+    L('ppp'), /* 6 the rest: out, and in again over it; from here crust grows back */ L('pbt'), L('ttp'), L(), H('tpp'), /* 7 quick: crust grows back, and one place in the middle breathes */ L('tot'), L(), H('ppt'), /* 8 down to go up */
+    L(), L(), H('npp'), /* B who needs it first */ L(), L(), H('ppf'), /* 9 who can */ L('pbt'), L('ttp'), L(), H('qpp'), /* 10 all of it, and out */
   ],
+  // stretch 10, by itself: all of it, and at stake
+  last: [L('pbt'), L('ttp'), L(), H('qpp')],
   // A, by itself: he copies me, the wrong way round
   copy: [L(), L(), H('mmm')],
+  // A2, by itself: the mirror with no middle
+  mirror: [L(), L('tpp'), L('tpp'), H('mmm')],
   // B, by itself: who needs it first
   chick: [L(), L(), H('npp')],
   // stretch 6, by itself, with a chimney before and after
   rest: [L(), L(), H(), L('ppp'), L(), L(), H()],
   // stretch 4, by itself: three low floors, the lowest thin only on the wrong side: the line starts one floor up
-  two: [L('tpp'), L(), L(), H('ppt')],
+  two: [L('tpp'), L('ptt'), L(), H('ppt')],
   // stretch 7, by itself: crust grows back
-  quick: [L(), L(), H('ptp')],
+  quick: [L('pbt'), L('ttp'), L(), H('tpp')],
+  // (crust that grows back and nothing else: the tests')
+  grows: [L(), L(), H('ptp')],
   // stretch 9, by itself: the roof is too thick for him; the ocelot sits right under the place
   friend: [L(), L(), H('ppf')],
   // stretch 5, by itself: no place in the roof looks thin; the answer to his puff comes down through the one that is
@@ -47,7 +54,7 @@ export function riseLayout(way = 'all', _s: Setting = 'normal'): DirectLayout {
   const rest = row.rest;
   const slab = (x0: number, x1: number, y: number, thin?: number): Floor => ({ x0, x1, y, style: 'moss_stone', ...(thin ? { thin } : {}) });
   return {
-    width, height: G + FOOT, spawn: { x: X + 60, floor: G }, exit: { x: right - 58, floor: top }, gray: true, room: { x0: X, x1: right, land: LAND, ...(rest === undefined ? {} : { far: w / 2 + 40 }) },
+    width, height: G + FOOT, spawn: { x: X + 60, floor: G }, exit: { x: right - 58, floor: top }, gray: true, room: { x0: X, x1: right, land: LAND, ...(rest === undefined ? {} : { far: w / 2 + 190 }) },
     beats: [{
       name: 'the shaft', x0: 0, x1: width,
       floors: [slab(0, width, G), slab(right, right + WALL, top - RIM, G - top + RIM), ...(rest === undefined ? [slab(X - WALL, X, top - RIM, G - top + RIM)]
