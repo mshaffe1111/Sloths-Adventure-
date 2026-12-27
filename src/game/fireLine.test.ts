@@ -5,9 +5,9 @@ import assert from 'node:assert/strict';
 import { sound } from './audio.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import type { DirectLayout } from './direct/lay.ts';
-import { LEVEL_94, level94Layout, MEETS_94, RUN_94, S94, STANDS_94, stands94 } from './direct/level94.ts';
+import { LEVEL_94, level94Layout, MEETS_94, RUN_94, S94, STANDS_94, stands94, WORDS_94 } from './direct/level94.ts';
 import { FIRE, fireAsks, fireFaults, fireGlow, fireRoom, fireTouches, newFire, stepFire, type FireKind, type FireRow } from './fireLine.ts';
-import { askedOf, catches, copyOf, litAt, needs, ROAD, roadFaults, wantOf, type LampStand } from './lampRoad.ts';
+import { alone, askedOf, catches, copyOf, litAt, needs, ROAD, roadFaults, wantOf, type LampStand } from './lampRoad.ts';
 import type { FirePiece } from './pieces/firePiece.ts';
 import type { LampRoadPiece } from './pieces/lampRoadPiece.ts';
 import { PHYS } from './physics.ts';
@@ -94,7 +94,7 @@ test('a wick that ends high: from the floor nothing reaches it and it sways; fro
 });
 /** a hand that hops and ducks at random where they do what he did, and answers what comes: what it did there, and what came */
 const mimic = (set: Set, k: number, seed: number, most = 5) => {
-  const o = road(set); o.r.safe = true; at(o, k); o.r.frame({}); for (let i = 0; i < 60 && !o.R.ready; i++) o.r.frame({}); let x = seed * 7919, next = 12; const rnd = () => (x = (x * 48271) % 2147483647) / 2147483647, mine: Array<{ kind: FireKind; t: number }> = [], own = o.R.runs[k]; let act: FireKind | null = null, since = 99, hopped = -9;
+  const o = road(set); o.r.safe = true; at(o, k); if (STANDS_94[k].tells) o.R.runs[k].lit[0] = 0; /* (where they first do it, a tune of his begins once a lamp burns) */ o.r.frame({}); for (let i = 0; i < 60 && !o.R.ready; i++) o.r.frame({}); let x = seed * 7919, next = 12; const rnd = () => (x = (x * 48271) % 2147483647) / 2147483647, mine: Array<{ kind: FireKind; t: number }> = [], own = o.R.runs[k]; let act: FireKind | null = null, since = 99, hopped = -9;
   for (let i = 0; i < 700 && !own.queue.length && !o.R.fires.log.length; i++) {
     since++; if (mine.length < most && i >= next && o.r.p.grounded && since > 14) { act = rnd() < 0.5 ? 'low' : 'high'; since = 0; next = i + 26 + Math.floor(rnd() * 10); mine.push({ kind: act, t: o.r.t }); }
     o.r.frame({ press: act === 'low' && since === 0, jump: act === 'low' && since < 5, down: act === 'high' && since < 8 });
@@ -103,14 +103,14 @@ const mimic = (set: Set, k: number, seed: number, most = 5) => {
   return { mine, came: o.R.fires.log.filter((q) => q.what === 'glow').slice(0, n0) };
 };
 test('THEY DO WHAT HE DID: a hand that hops and ducks at random gets its own hops and ducks back, in its order, as far apart as it did them; never the same tune twice', () => {
-  for (const set of SETS) for (const [k, most] of [[SAYS, 3], [FIVE, 5]] as const) {
+  for (const set of SETS) for (const [k, most] of [[SAYS, 2], [FIVE, 5]] as const) {
     const apart = ROADS[set][k].apart ?? ROAD.apart;
     const tunes = new Set<string>();
     for (let seed = 1; seed <= 8; seed++) {
       const { mine, came } = mimic(set, k, seed, most), word = (q: Array<{ kind: FireKind }>) => q.map((e) => e.kind).join(' '); assert.equal(mine.length, most); assert.equal(word(came), word(mine), `${set}, stand ${k + 1}, hand ${seed}`); tunes.add(word(mine));
       came.forEach((q, i) => { if (i) assert.ok(Math.abs(q.t - came[i - 1].t - Math.max(mine[i - 1].kind === 'low' ? ROAD.apart : apart, Math.min(ROAD.most, (mine[i].t - mine[i - 1].t) * (mine[i - 1].kind === 'low' ? 1 : apart / ROAD.apart)))) < 0.12, `${set}, stand ${k + 1}, hand ${seed}: ${(q.t - came[i - 1].t).toFixed(2)} for ${(mine[i].t - mine[i - 1].t).toFixed(2)}`); });
     }
-    assert.ok(tunes.size >= (most === 3 ? 4 : 5), [...tunes].join('; '));
+    assert.ok(tunes.size >= (most === 2 ? 3 : 5), [...tunes].join('; '));
   }
 });
 test('nothing flies while he tries it out, and the light answers at once; one thing alone brings one; WHO DOES NOTHING IS ASKED, a hop, a duck, bigger each time, and nothing comes; asked three times, and any touch of his thumb will do', () => {
@@ -126,6 +126,24 @@ test('nothing flies while he tries it out, and the light answers at once; one th
   // (what he does to get out of the way of one is no tune of his)
   { const d = road('normal'); d.r.safe = true; at(d, SAYS); does(d, 'low'); let n = 0; while (!d.R.fires.list.length && n++ < 90) d.r.frame({}); while (d.R.fires.list.length && n++ < 400) answers(d); assert.equal(d.R.runs[SAYS].acts.length, 0); }
   assert.deepEqual(copyOf([{ kind: 'high', t: 1 }, { kind: 'low', t: 1.1 }, { kind: 'high', t: 9 }], 5, 5).map((e) => +e.t.toFixed(2)), [5, 5.66, 6.96]);
+});
+/** what Dot has said */
+const dotSays = (o: ReturnType<typeof road>) => { const out: string[] = [], c = (o.r.e as unknown as { callbacks: { onGuide?: (t: string) => void } }).callbacks, was = c.onGuide; c.onGuide = (t: string, ...a: unknown[]) => { if (t) out.push(t); (was as ((...q: unknown[]) => void) | undefined)?.(t, ...a); }; return out; };
+test('THE FIRST PLACE WHERE THEY DO WHAT HE DID: his first hop or duck is answered alone, whatever he does in the beat after it; then one comes, from where the answer hangs, and it lights a lamp; only then has he a tune', () => {
+  for (const set of SETS) for (const kind of ['low', 'high'] as const) {
+    const o = road(set), s = STANDS_94[SAYS], own = o.R.runs[SAYS]; at(o, SAYS); for (let i = 0; i < 4; i++) o.r.frame({}); const t0 = o.r.t; assert.ok(alone(s, own)); does(o, kind); for (let i = 0; i < 6; i++) o.r.frame({}); does(o, 'low');
+    assert.equal(own.acts.length, 1, 'the second is not his answer'); assert.equal(wantOf(s, own), null, 'nobody is asked for more in the beat'); let n = 0; while (!o.R.fires.list.length && n++ < 60) o.r.frame({});
+    const q = o.R.fires.list[0], late = o.r.t - t0; assert.equal(o.R.fires.list.length, 1); assert.equal(q.spec.kind, kind); assert.equal(q.spec.from, o.R.end + ROAD.near, 'from where the answer hangs, upright and sideways'); assert.ok(late > ROAD.answer + ROAD.hop + 0.35 && late < 1.2, `the answer, a clear beat, and it comes: ${late.toFixed(2)}`);
+    n = 0; o.r.safe = true; while (!own.lit.some((a) => a >= 0) && n++ < 200) answers(o); assert.ok(own.lit.some((a) => a >= 0)); assert.ok(!alone(s, own)); assert.ok(!o.R.heard.includes('told'), 'who has it needs no word');
+  }
+});
+test('DOT SAYS IT ONCE, if he stands there, or two came to nothing; and never at a place that does not ask for it', () => {
+  for (const set of SETS) {
+    const o = road(set), said = dotSays(o); at(o, SAYS); let n = 0; while (!said.length && n++ < 200) o.r.frame({}); assert.deepEqual(said, [WORDS_94.copies]); assert.ok(n / 30 > 2.5 && n / 30 < 4.6, `${set}: after ${(n / 30).toFixed(1)} s`); for (let i = 0; i < 300; i++) o.r.frame({}); assert.equal(said.length, 1);
+    const q = road(set), heard = dotSays(q); at(q, SAYS); q.r.safe = true; for (let i = 0; i < 4; i++) q.r.frame({}); q.R.runs[SAYS].wasted = 1; for (let i = 0; i < 6; i++) q.r.frame({}); assert.equal(heard.length, 0); q.R.runs[SAYS].hits = 1; q.r.frame({}); assert.deepEqual(heard, [WORDS_94.copies]);
+    if (set === 'easy') { const f = road(set), none = dotSays(f); at(f, FIVE); for (let i = 0; i < 240; i++) f.r.frame({}); assert.equal(none.length, 0); }
+  }
+  const bad = (more: Partial<LampStand>) => roadFaults({ stands: [{ ...STANDS_94[SAYS], floor: 1000, ...more }], end: 9000 }, [{ x0: 0, x1: 9000, y: 1000 }]).join(); assert.ok(!/what Dot says/.test(bad({}))); assert.match(bad({ tells: 'one two three four five six seven eight nine' }), /what Dot says/); assert.match(bad({ copies: undefined, throws: ['low'] }), /what Dot says/);
 });
 /** he answers what comes and stands still else */
 const answers = (o: ReturnType<typeof road>) => { const p = o.r.p, a = fireAsks(o.R.fires.list, { x: p.x, y: p.y, vx: 0, grounded: p.grounded, ducking: p.ducking }, 0.3); o.r.frame({ press: a?.act === 'hop' && p.grounded, jump: a?.act === 'hop' || !p.grounded, down: a?.act === 'duck' }); };

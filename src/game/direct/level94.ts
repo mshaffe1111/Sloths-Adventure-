@@ -16,7 +16,7 @@ import { coalRow } from './coalHarness.ts';
 export const LEVEL_94 = '9-54';
 /** the same in its paint (ART-W6): a number of its own, so the gray one stays gray */
 export const LEVEL_94_PAINT = '9-55';
-export const WORDS_94 = { name: "The Drake's Doorstep", description: 'Low one, hop! High one, duck!' } as const;
+export const WORDS_94 = { name: "The Drake's Doorstep", description: 'Low one, hop! High one, duck!', /** Dot's two lines: the first if he stands there, or two came to nothing; the second at once (a tap is a punch, a flick the kick: so she says neither) */ copies: 'It does what you do! Hop. Now duck.', tap: 'Tap to hit it back!' } as const;
 export const S94 = { floor: 1000, step: 936, stone: 60, wick: 118, spawn: 150, low: 1060, door: 10330, width: 10620 } as const;
 const F = S94.floor, U = S94.step, D = S94.low;
 /** each stand: from, to where the light ends. Its lamps stand just behind him */
@@ -28,7 +28,7 @@ export const stands94 = (s: Setting): LampStand[] => { const easy = s === 'easy'
   stand(1260, F, { throws: ['high'], teach: true }),
   stand(1800, U, { throws: ['high'], lamps: [{ x: 1760, up: 260, wick: S94.wick }], edges: [1970, 2160] }, 2160),
   stand(2600, F, { throws: ['high'], lamps: [{ x: 2566, up: 262, wick: S94.wick }, { x: 2506, up: 196, wick: 0, petal: true }] }, 2890),
-  stand(3480, D, { throws: [], copies: true, lamps: [{ x: 3442, up: 46, wick: 0 }, { x: 3402, up: 236, wick: 78 }, { x: 3362, up: 46, wick: 0 }] }),
+  stand(3480, D, { throws: [], copies: true, tells: WORDS_94.copies, lamps: [{ x: 3442, up: 46, wick: 0 }, { x: 3402, up: 236, wick: 78 }, { x: 3362, up: 46, wick: 0 }] }),
   // (low from behind; high from before; low from both; and at last a low one and, as he comes down, a high one from the other side)
   stand(4180, D, { throws: [], behind: 4160, lamps: ring(4160, 4430, easy ? 4 : 6, 0), rounds: [[{ kind: 'low' }], [{ kind: 'high' }], [{ kind: 'low' }, { kind: 'low' }], ...(easy ? [] : [[{ kind: 'low' as const }, { kind: 'high' as const, after: 0.95 }]])] }, 4430),
   stand(7420, D, { throws: easy ? ['high'] : ['high', 'high', 'low'], ...(easy ? {} : { stream: 1.2 }), lamps: [{ x: 7394, up: 108, wick: 0 }, { x: 7366, up: 180, wick: 130 }, { x: 7336, up: 262, wick: 192 }] }, 7730),
@@ -63,7 +63,7 @@ export function level94Layout(s: Setting): DirectLayout {
       beat('8 the stair', 7260, 7900, { floors: [rock(7480, 7580, D - 60, 14), rock(7585, 7695, D - 120, 14)], flags: [flag(7280, D)], petals: [{ x: 7840, floor: D, n: 1 }] }),
       beat('9 it goes first', 7900, 8520, { floors: [rock(7900, 8590, F)], flags: [flag(7930, F)] }),
       beat('10 five, and they are mine', 8520, 9260, { floors: [rock(8590, 9260, U)], flags: [flag(8550, F)] }),
-      beat('11 the slow coal', 9260, S94.width, { floors: [rock(9260, S94.width, F)], flags: [flag(9320, F)], tapCoals: [coalRow(9580, F, { mat: 10200 })], petals: [{ x: 9290, floor: F - 40, n: 1 }] }),
+      beat('11 the slow coal', 9260, S94.width, { floors: [rock(9260, S94.width, F)], flags: [flag(9320, F)], tapCoals: [coalRow(9580, F, { mat: 10200, tells: WORDS_94.tap })], petals: [{ x: 9290, floor: F - 40, n: 1 }] }),
     ],
   };
 }

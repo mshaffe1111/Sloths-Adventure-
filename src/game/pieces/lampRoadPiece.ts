@@ -5,7 +5,7 @@
 import { emberDots, inEmber, paintPosts, paintLamp, paintStep, paintWick, wearEmber } from '../emberPaint.ts';
 import { sound } from '../audio.ts';
 import { drawEmber, drawGlow } from '../emberArt.ts';
-import { askedOf, catches, lightEnd, SHOW, showing, stepPlay, litAt, newStand, ROAD, roundsOf, standNow, staysLit, stepStand, type Lamp, type LampRoadRow, type LampStand, type StandRun, type Throw } from '../lampRoad.ts';
+import { alone, askedOf, catches, lostAt, lightEnd, SHOW, showing, stepPlay, litAt, newStand, ROAD, roundsOf, standNow, staysLit, stepStand, type Lamp, type LampRoadRow, type LampStand, type StandRun, type Throw } from '../lampRoad.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { Fires, type FireEvent } from './firePiece.ts';
 import { drawLoosePetal } from '../chairArt.ts';
@@ -43,7 +43,7 @@ export class LampRoadPiece implements StagePiece {
   readonly layers: readonly PieceLayer[] = ['world', 'front'];
   readonly runs: StandRun[];
   readonly fires: Fires;
-  readonly log: Array<{ t: number; what: 'lamp' | 'under' | 'copies' | 'petal' | 'met' | 'glad' | 'open' | 'back' | 'edge' | 'asks' | 'dusk' | 'dawn'; stand: number }> = [];
+  readonly log: Array<{ t: number; what: 'lamp' | 'under' | 'copies' | 'petal' | 'met' | 'glad' | 'open' | 'back' | 'edge' | 'asks' | 'told' | 'dusk' | 'dawn'; stand: number }> = [];
   readonly heard: string[] = [];
   private t = 0;
   /** the floor he stood on last, and whether he stood the step before */
@@ -67,6 +67,8 @@ export class LampRoadPiece implements StagePiece {
   private shownEnd: number;
   /** a wick a coal went under sways (s left), by stand and lamp */
   private readonly sway = new Map<string, number>();
+  /** the stands Dot has said her line at */
+  private readonly told = new Set<number>();
   private looks = 0;
   private keeps: { until: number; box: Parameters<PieceHost['frame']>[0] } | null = null;
   private looked = false;
@@ -152,6 +154,7 @@ export class LampRoadPiece implements StagePiece {
       const s = n.s, cold = s.lamps.filter((l, k) => !l.petal && n.r.lit[k] < 0), sure = this.fires.list.filter((q) => q.past && cold.some((l) => q.x > l.x && catches(l, s.floor, q.spec))).length;
       // (a wick that hangs high: the next one waits till this one has shown him that it goes by under it. Else it is on its way at his legs while he gets up on the stone)
       const high = !!s.rounds || cold.some((l) => l.wick > 0), flying = this.fires.list.filter((q) => high || !q.past).length + (sure >= cold.length ? 1 : 0), had = n.r.acts.length, queued = n.r.queue.length, asked = n.r.asked, throws = stepStand(n.s, n.r, this.t, flying, act, host.easy);
+      if (!this.told.has(n.i) && lostAt(n.s, n.r)) { this.told.add(n.i); this.say('told', () => host.help?.(n.s.tells!, { key: `road:tells:${n.i}`, now: true })); this.log.push({ t: host.t, what: 'told', stand: n.i }); }
       if (n.r.asked > asked) { this.say('asks', () => sound.playRoadStep(n.r.asked % 2 ? 12 : 3)); this.log.push({ t: host.t, what: 'asks', stand: n.i }); }
       // (the light has seen him: a note, high for a hop, low for a duck)
       if (n.r.acts.length > had) { const hop = n.r.acts.at(-1)!.kind === 'low'; this.say('copies', () => sound.playRoadStep(hop ? 12 : 3)); }
@@ -183,7 +186,7 @@ export class LampRoadPiece implements StagePiece {
    * light he stands as they set off: the nearer one glows so much longer; and so has a tune its own beat, though it comes from both sides
    */
   private throwAll(n: { s: LampStand; r: StandRun; i: number }, throws: Throw[], host: PieceHost) {
-    const s = n.s, r = n.r, p = host.player, far = host.view.h > host.view.w ? ROAD.near : ROAD.far, y = Number.isFinite(this.stood) && Math.abs(this.stood - s.floor) < 260 ? Math.min(this.stood, s.floor) : s.floor;
+    const s = n.s, r = n.r, p = host.player, far = s.tells || host.view.h > host.view.w ? ROAD.near : ROAD.far, y = Number.isFinite(this.stood) && Math.abs(this.stood - s.floor) < 260 ? Math.min(this.stood, s.floor) : s.floor;
     const less = this.helped >= ROAD.tired ? 1 : 0, leaps = r.hits >= ROAD.lets - less + (s.teach ? 1 : 0) || r.wasted >= (s.stream ? ROAD.streams : ROAD.idle - less); this.easing ||= leaps;
     const pace = fireSpeed({ speed: ROAD.speed }, host.easy), wait = (ROAD.far - far) / pace, teach = s.teach || (s.rounds && roundsOf(s)[0].some((q) => q.k === throws[0].k));
     const all = throws.map((q) => { const back = q.k !== undefined && !!s.lamps[q.k].by, from = back ? s.behind! - far : this.end + far, cold = s.lamps.filter((l, k) => r.lit[k] < 0 && !!l.by === back).map((l) => l.x); return { q, back, from, to: back ? Math.max(p.x, ...cold) + 200 : Math.min(p.x, ...cold) - 200, off: Math.abs(from - p.x) }; }), most = Math.max(s.behind === undefined ? 0 : far + this.end - s.behind, ...all.map((a) => a.off));
@@ -318,10 +321,12 @@ export class LampRoadPiece implements StagePiece {
     // (they do what he did: a light rests in the dark and does it with him; and what he did hangs there, low or high, till it comes)
     const n = this.now;
     if (n?.s.copies && host.player.x >= n.s.x0 && litAt(n.s, n.r) < 0) {
-      const coming = n.r.queue.length > 0, q = coming ? n.r.queue : n.r.acts, last = n.r.acts.at(-1), asks = askedOf(n.r, this.t), u = asks ? asks.u : last && !coming ? (this.t - last.t - ROAD.echo) / ROAD.hop : 9, on = (u >= 0 && u < 1 ? Math.sin(u * Math.PI) : 0) * (asks?.big ?? 1), hop = asks ? asks.kind === 'low' : last?.kind === 'low', x = this.end + 40, cold = n.s.lamps.flatMap((l, k) => (!l.petal && n.r.lit[k] < 0 ? [k] : [])), step = Math.min(30, 92 / Math.max(1, n.s.lamps.length - 1));
+      const coming = n.r.queue.length > 0, q = coming ? n.r.queue : n.r.acts, last = n.r.acts.at(-1), asks = askedOf(n.r, this.t), one = alone(n.s, n.r), echo = one ? ROAD.answer : ROAD.echo, u = asks ? asks.u : last && !coming ? (this.t - last.t - echo) / ROAD.hop : 9, on = (u >= 0 && u < 1 ? Math.sin(u * Math.PI) : 0) * (asks?.big ?? (one ? ROAD.big : 1)), hop = asks ? asks.kind === 'low' : last?.kind === 'low', x = this.end + 40, cold = n.s.lamps.flatMap((l, k) => (!l.petal && n.r.lit[k] < 0 ? [k] : [])), step = Math.min(30, 92 / Math.max(1, n.s.lamps.length - 1));
       // (each on the side it will come from)
-      q.forEach((a, k) => { if (coming || this.t - a.t > ROAD.echo + ROAD.hop) { const back = !!n.s.lamps[a.k ?? cold[k]]?.by, ax = back ? n.s.behind! - 80 - k * step : x + 40 + k * step, y = a.kind === 'low' ? n.s.floor - FIRE.r : n.s.floor - FIRE.high; drawGlow(ctx, ax, y, 15, 0.8); drawEmber(ctx, ax, y, 6, 0, 0, host.t + k, 1); } });
-      if (!coming && !this.fires.list.length) { ctx.save(); ctx.translate(x - 6 + 62 * this.shy, n.s.floor - 30 - (hop ? on * 70 : on * -14)); ctx.scale(1 + (hop ? 0 : 0.5 * on), 1 - (hop ? 0 : 0.5 * on)); drawGlow(ctx, 0, 0, 34 + 10 * on - 10 * this.shy, 0.6 + 0.4 * on); ctx.restore(); }
+      q.forEach((a, k) => { if (coming || this.t - a.t > echo + ROAD.hop) { const back = !!n.s.lamps[a.k ?? cold[k]]?.by, ax = back ? n.s.behind! - 80 - k * step  : this.end + (n.s.tells ? ROAD.near : 80) + k * step, y = a.kind === 'low' ? n.s.floor - FIRE.r : n.s.floor - FIRE.high; drawGlow(ctx, ax, y, n.s.tells ? 26 : 15, 0.8); drawEmber(ctx, ax, y, n.s.tells ? 9 : 6, 0, 0, host.t + k, 1); } });
+      // (where he learns it the answer never goes out: it hangs there, grows, and IS what flies)
+      if (n.s.tells) for (const f of this.fires.list) if (f.phase === 'glow') drawEmber(ctx, f.x, f.y, 9 + (FIRE.r - 9) * Math.min(1, f.t), 0, 0, host.t, 1);
+      if (!coming && !this.fires.list.length) { ctx.save(); ctx.translate(x - 6 + 62 * this.shy, n.s.floor - 30 - (hop ? on * 70 : on * -14)); ctx.scale(1 + (hop ? 0 : Math.min(0.5, 0.5 * on)), Math.max(0.5, 1 - (hop ? 0 : 0.5 * on))); drawGlow(ctx, 0, 0, 34 + 10 * on - 10 * this.shy, Math.min(1, 0.6 + 0.4 * on)); if (n.s.tells) drawEmber(ctx, 0, 0, 10 + 5 * on, 0, 0, host.t, 0.8); ctx.restore(); }
     }
     // (it has leapt over him, to the other dark, and sits there)
     if (n?.s.behind !== undefined && this.dusk !== null && (n.s.rounds || this.over.t < 0.8)) {

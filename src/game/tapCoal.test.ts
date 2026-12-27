@@ -8,7 +8,7 @@ import { COAL_AT, COAL_TOY, coalLayout, coalRow } from './direct/coalHarness.ts'
 import type { TapCoalPiece } from './pieces/tapCoalPiece.ts';
 import { newSpark, SPARK, stepSpark } from './littleSpark.ts';
 import { TAP, tapCoalFaults } from './tapCoal.ts';
-import { LEVEL_94, level94Layout, S94, STANDS_94 } from './direct/level94.ts';
+import { LEVEL_94, level94Layout, S94, STANDS_94, WORDS_94 } from './direct/level94.ts';
 import { PHYS } from './physics.ts';
 import type { LampRoadPiece } from './pieces/lampRoadPiece.ts';
 import { handFor, WHO, won } from '../../tools/difficulty/fireHands.ts';
@@ -114,4 +114,15 @@ test('a row that cannot run fair is refused, by name', () => {
   const floors = [{ x0: 0, x1: 2000, y: 1000 }];
   assert.deepEqual(tapCoalFaults(coalRow(640, 1000), floors), []);
   assert.match(tapCoalFaults(coalRow(640, 900), floors).join(), /level floor/); assert.match(tapCoalFaults(coalRow(640, 1000, { from: { x: 700, up: 100 } }), floors).join(), /out of the dark/); assert.match(tapCoalFaults(coalRow(640, 1000, { from: { x: 1100, up: 150 } }), floors).join(), /out of the picture/); assert.match(tapCoalFaults(coalRow(640, 1000, { beside: 6 }), floors).join(), /fewer than all/);
+});
+test('THE VERY FIRST ONE comes to his foot and lies there, he bends and looks down at it, and Dot says at once what to do; from the second on it waits at his arm\'s length, and she is still', () => {
+  for (const set of SETS) {
+    const r = chairToy(LEVEL_94, level94Layout, set), P = (k: string) => (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === k), R = P('lampRoad') as unknown as LampRoadPiece, C = P('tapCoal') as unknown as TapCoalPiece, row = C.rows[0], c = () => C.runs[0], looks = () => (C as unknown as { looks: number }).looks;
+    r.safe = false; R.runs.slice(0, -1).forEach((q) => { q.done = true; q.lit.fill(0); }); const said: Array<[string, string]> = [], cb = (r.e as unknown as { callbacks: { onGuide?: (t: string) => void } }).callbacks; cb.onGuide = (t: string) => { if (t) said.push([t, c().phase]); };
+    r.stand(row.x - 20, row.floor); let n = 0; while (looks() < 0.5 && n++ < 200) r.frame({}); const hp = r.p.hp;
+    assert.ok(looks() >= 0.5, `${set}: he looks at it, ${c().phase}`); assert.ok(n / 30 < 4.2, `${(n / 30).toFixed(1)} s`); assert.ok(Math.abs(c().x - r.p.x) < TAP.foot + 4 && Math.abs(c().x - r.p.x) > TAP.touch, `at his foot: ${Math.abs(c().x - r.p.x).toFixed(0)}`); assert.equal(said.length, 1); assert.equal(said[0][0], WORDS_94.tap); assert.ok(said[0][1] !== 'spot', 'as it lands, before it lies there');
+    for (let i = 0; i < 90; i++) r.frame({}); assert.ok(!C.log.some((q) => q.what === 'hot'), 'it never burns him there'); assert.equal(r.p.hp, hp);
+    r.frame({ punch: true }); n = 0; while (!c().taps && n++ < 12) r.frame({}); assert.equal(c().taps, 1, 'one tap has it'); r.frame({}); assert.ok(looks() < 0); n = 0; while (c().phase !== 'spot' && n++ < 200) r.frame({}); for (let i = 0; i < 60; i++) r.frame({}); assert.ok(Math.abs(c().x - r.p.x) > TAP.stand - 6, `${Math.abs(c().x - r.p.x)}`); assert.ok(looks() < 0); assert.equal(said.length, 1);
+  }
+  assert.match(tapCoalFaults(coalRow(640, 1000, { tells: 'a b c d e f g h i' }), [{ x0: 0, x1: 1500, y: 1000 }]).join(), /what Dot says/);
 });

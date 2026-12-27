@@ -17,6 +17,8 @@ export interface TapCoalRow {
   lamp?: { x: number; up: number };
   /** a small spark hops out of the lamp when it burns and comes with him, to the mat here (littleSpark.ts) */
   mat?: number;
+  /** the first coal he ever taps: it rolls right up to his foot and lies there, he looks down at it, and Dot says this at once (eight words at most) */
+  tells?: string;
 }
 
 export const TAP = {
@@ -27,6 +29,8 @@ export const TAP = {
   seen: 300,
   /** it waits this far from his middle (px), and follows him no faster than this (px/s) */
   stand: 50, follow: 190,
+  /** the very first (`tells`) comes this near, to his foot, and only stirs there: this high (px) */
+  foot: 46, stirs: 3,
   /** a swing counts this long after his thumb asked for it (s), and it is in reach this far before him, behind him, and from under his feet (further under them in the air, he strikes down) to over his head (px) */
   swing: 0.26, reach: 92, back: 58, low: -14, lowAir: -72, high: 128,
   /** its flight in: this long (s), this high over the straight line (px, and so much more by how high he sent it) */
@@ -165,9 +169,9 @@ export function stepCoal(c: Coal, r: TapCoalRow, dt: number, him: { x: number; y
 
 /** the next hop: toward his arm's length on its own side of him, or on the spot. One that lies beside him stays there, a while */
 function hopOn(c: Coal, r: TapCoalRow, x: number, easy: boolean) {
-  const [h, T0] = c.hop < TAP.hops.length ? TAP.hops[c.hop] : TAP.spot, stay = c.lies && c.hop < TAP.hops.length + 8, T = T0 * (c.hop < TAP.hops.length ? paceOf(c.run, easy) : 1);
+  const first = !!r.tells && !c.taps, [h, T0] = c.hop < TAP.hops.length ? TAP.hops[c.hop] : first ? [TAP.stirs, TAP.spot[1]] as const : TAP.spot, stay = c.lies && c.hop < TAP.hops.length + 8, T = T0 * (c.hop < TAP.hops.length ? paceOf(c.run, easy) : 1);
   if (!stay) c.side = c.x < x ? -1 : 1;
-  const want = stay ? c.x : x + c.side * TAP.stand, left = Math.max(1, TAP.hops.length - 1 - c.hop), most = TAP.follow * T, go = (want - c.x) / (c.hop < TAP.hops.length ? left : 1);
+  const want = stay ? c.x : x + c.side * (first ? TAP.foot : TAP.stand), left = Math.max(1, TAP.hops.length - 1 - c.hop), most = TAP.follow * T, go = (want - c.x) / (c.hop < TAP.hops.length ? left : 1);
   c.phase = c.hop < TAP.hops.length ? 'hops' : 'spot';
   c.y = r.floor - TAP.r;
   fly(c, c.x + Math.max(-most, Math.min(most, go)), r.floor - TAP.r, h, T);
@@ -180,6 +184,7 @@ export function tapCoalFaults(r: TapCoalRow, floors: ReadonlyArray<{ x0: number;
   if (!(r.n >= 1) || r.beside < 0 || r.beside >= r.n) say(`${r.beside} of ${r.n} come down beside him: fewer than all`);
   if (r.from.x < r.x + 230 || r.from.x > r.x + TAP.seen) say(`it comes out of the dark 230 to ${TAP.seen} px off: further, and upright it is out of the picture`);
   if (r.mat !== undefined && (!r.lamp || r.mat < r.lamp.x + 200 || !on || on.x1 < r.mat + 60)) say('its spark goes from a lamp to a mat 200 px or more further on, on the same floor');
+  if (r.tells !== undefined && r.tells.trim().split(/\s+/).length > 8) say('what Dot says of it: eight words at most');
   if (r.lamp && (r.lamp.up < 100 || Math.abs(r.lamp.x - r.x) > 330)) say('its lamp stands over his head, and in the picture');
   return out;
 }

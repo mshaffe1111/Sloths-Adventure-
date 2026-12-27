@@ -36,6 +36,8 @@ export interface LampStand {
   stream?: number;
   /** `copies`: his tune comes back quicker: after a high one the next is never nearer than this (s), instead of ROAD.apart; after a low one it is just as he made it: he has to land first */
   apart?: number;
+  /** `copies`, the first place where they do what he did: till a lamp burns his first hop or duck is answered ALONE, big and at once, then a clear beat, and it comes from where the answer still hangs. Dot says this (eight words at most) if he stands there, or two came to nothing */
+  tells?: string;
   /** no lamp of its own: the light goes on once this moment has come (PieceHost.moment) */
   on?: string;
 }
@@ -73,7 +75,7 @@ export const ROAD = {
   /** `copies`: two of them are never nearer to each other, nor further apart (s) */
   apart: 0.66, most: 1.3,
   /** ... the light answers him so soon, and what it does takes so long; they set off so long after the last thing there is room for, or so long after he has stopped; who does nothing is asked, so long after, and again (s); asked so often, and any touch of his thumb is a hop to it */
-  echo: 0.12, hop: 0.42, sets: 0.6, stops: 1.25, asks: 1.5, any: 3,
+  echo: 0.12, hop: 0.42, /** the first of all (`tells`): so soon, so much bigger; and it sets off so long after he did it: the answer, then a clear beat (s) */ answer: 0.04, big: 1.75, answers: 1.0, /** Dot says it after so many times asked, or so many that came to nothing */ told: 2, sets: 0.6, stops: 1.25, asks: 1.5, any: 3,
 } as const;
 
 /** does a coal on this line catch this lamp's wick */
@@ -91,6 +93,10 @@ export interface StandRun {
 /** the light goes first: this round, his next thing in it, and since when (s) it shows, waits for him, or is glad; how often it has shown it */
 export interface Play { round: number; i: number; phase: 'shows' | 'waits' | 'glad'; t: number; tries: number; thrown: boolean }
 export const newStand = (s: LampStand): StandRun => ({ lit: s.lamps.map(() => -1), done: false, since: -1, next: 0, turn: 0, hits: 0, wasted: 0, under: false, acts: [], queue: [], asked: 0, askedAt: -9, play: { round: 0, i: 0, phase: 'shows', t: -1, tries: 0, thrown: false } });
+/** WHERE THEY FIRST DO WHAT HE DID (`tells`): no lamp burns yet, so one thing at a time, and it is answered alone */
+export const alone = (s: LampStand, r: StandRun): boolean => !!s.tells && r.lit.every((a) => a < 0);
+/** he does not see what it wants: he stands there, or so many came to nothing: Dot says it (once: the piece) */
+export const lostAt = (s: LampStand, r: StandRun): boolean => !!s.tells && !r.done && (r.asked >= ROAD.told || r.wasted + r.hits >= ROAD.told);
 /** the lamps that open the way, all lit: when the last of them was (s), or -1 */
 export const litAt = (s: LampStand, r: StandRun): number => (s.lamps.every((l, k) => l.petal || r.lit[k] >= 0) && s.lamps.length ? Math.max(...s.lamps.map((l, k) => (l.petal ? -1 : r.lit[k]))) : -1);
 /** what a lamp's wick needs, thrown from the stand's own floor: a low one, a high one, either (null), or neither from down there (undefined) */
@@ -136,11 +142,12 @@ export function stepStand(s: LampStand, r: StandRun, t: number, flying: number, 
     if (r.queue.length) { if (t < r.queue[0].t) return null; const q = r.queue.shift()!; return [{ kind: q.kind, k: q.k }]; }
     if (flying) { r.acts.length = 0; r.next = t; return null; }
     const left = s.lamps.flatMap((l, k) => (!l.petal && r.lit[k] < 0 ? [k] : [])), need = left.map((k) => needs(s.lamps[k], s.floor)).find((q) => q) ?? null;
-    if (act && r.acts.length < left.length) { r.acts.push({ kind: act, t }); r.asked = 0; }
+    const only = alone(s, r), most = only ? 1 : left.length;
+    if (act && r.acts.length < most) { r.acts.push({ kind: act, t }); r.asked = 0; }
     const n = r.acts.length;
     // (he does nothing: it asks him. What it does is seen, askedOf; nothing comes)
     if (!n) { if (t - Math.max(r.since, r.next, r.askedAt) >= ROAD.asks) { r.askedAt = t; r.asked++; } return null; }
-    if (t - r.acts[n - 1].t < (n >= left.length ? ROAD.sets : ROAD.stops)) return null;
+    if (t - r.acts[n - 1].t < (only ? ROAD.answers : n >= most ? ROAD.sets : ROAD.stops)) return null;
     // (where the lamps are choosy, and he does the same thing over and over: what the first cold one needs)
     const own: Did[] = need && r.wasted >= ROAD.helps ? [{ kind: need, t }] : copyOf(r.acts, left.length, t, s.apart);
     r.queue = own.map((q, i) => ({ ...q, ...(s.lamps.some((l) => l.by) ? { k: left[i] } : {}) })); r.acts.length = 0;
@@ -191,7 +198,7 @@ export function stepPlay(s: LampStand, p: Play, t: number, act: FireKind | null,
 /** WHAT IT WANTS HIM TO DO NOW, a hop or a duck, of himself and with nothing coming (a player's reading, and the bots'): his next thing where the light went first; where they do what he does, what the next cold lamp needs, or any */
 export function wantOf(s: LampStand, r: StandRun): FireKind | null {
   if (s.shows) return r.play.phase === 'waits' ? s.shows[Math.min(r.play.round, s.shows.length - 1)][r.play.i] ?? null : null;
-  if (!s.copies || r.queue.length) return null;
+  if (!s.copies || r.queue.length || (r.acts.length && alone(s, r))) return null;
   const cold = s.lamps.filter((l, k) => !l.petal && r.lit[k] < 0), l = cold[r.acts.length];
   return l ? needs(l, s.floor) ?? (r.acts.length % 3 === 1 ? 'high' : 'low') : null;
 }
@@ -213,6 +220,7 @@ export function roadFaults(w: LampRoadRow, floors: ReadonlyArray<{ x0: number; x
     if (s.lamps.some((l) => l.by) && s.behind === undefined) say('one from behind him comes out of the dark there: `behind`');
     if (s.behind !== undefined && s.behind + ROAD.hold < s.x0) say('held at the dark behind him he is out of the stand, and nothing comes: `behind` nearer to where it begins');
     if (s.behind !== undefined && (s.behind > s.x0 || s.edge - s.behind < 260 || s.edge - s.behind > 320 || s.lamps.some((l) => (l.by ? l.x < s.edge + 20 : l.x > s.behind! - 20)))) say('with the dark on both sides he has 260 to 320 px of light, and its lamps stand outside of it');
+    if (s.tells !== undefined && (!s.copies || s.behind !== undefined || s.tells.trim().split(/\s+/).length > 8)) say('what Dot says where they first do what he did: there, and in eight words at most');
     if (s.apart !== undefined && (s.apart < 0.5 || !s.copies)) say('his own tune, never quicker than 0.5 s from one to the next');
     if (s.stream !== undefined && (s.stream < 1.1 || s.copies || !s.throws.length)) say('under fire: one every 1.1 s at the most');
     if (!s.on && !s.copies && !s.shows && !s.rounds && !s.throws.length) say('nothing is thrown there');
