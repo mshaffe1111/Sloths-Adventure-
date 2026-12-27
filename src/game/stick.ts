@@ -141,6 +141,7 @@ export interface BellyRow {
   /** he sleeps and breathes: a breath in and out takes `s`; `at`: so far on as the level starts (s). Full he throws far, empty he only gives a little. `joins`: who has jumped about there long enough (ENOUGH) has him breathe in step with him */ breath?: { s: number; at: number; joins?: boolean };
   /** she looks for shade: as he comes near she rolls to here (x), the edge of the soft earth, looks at it, pants, and shifts about till a tree stands there */ seeks?: number;
   /** he lies in the way, on the cool earth: a tree near him, and he goes into its shade; or whoever jumps on him long enough has him roll off to here (x) */ yields?: number;
+  /** a step short of a rock he throws up onto: who waits long at the rock has him come there by himself (x) */ comes?: number;
   /** each time he is landed on he rolls a bit further (ROLLS) toward the second of these, hard by a wall: there he sleeps on in its shade. Who waits long at the wall has him come by himself */ rolls?: readonly [number, number];
   /** he is only here if the one of this place in the list was given shade (he finds the cub again that he helped) */ helped?: number;
 }
@@ -159,7 +160,7 @@ export const bellyRise = (fall: number, size = 1, gives: number = BELLY.gives): 
 /** so many times on the same one: he has had enough and rolls off (BellyRow.yields), or, one who breathes, he falls in step with him who jumps */
 export const ENOUGH = 8;
 /** ... or on this one and his neighbor together so often */
-export const ENOUGH2 = 14;
+export const ENOUGH2 = 10;
 /** so far with each landing (px); who has come down so often at the wall without him sees him come */
 export const ROLLS = { step: 135, comes: 6 } as const;
 /**
@@ -185,7 +186,7 @@ export const REACH = { normal: 660, easy: 850 } as const;
  * WHO IT IS FOR (the lead, 12-25, from the cold read): a tree grown beside one of the big ones who lies in the heat (no further than `near` px): he rolls over into its shade, and sleeps. No tree: he stays as he is.
  * He carries as before where he lies now, and no way on may need him where he lay (tested). `waits`: after the tree stands (s); `pace`: how fast he rolls (px/s); `off`: how far from the trunk his middle comes to lie
  */
-export const SHADE = { near: 440, waits: 0.45, pace: 250, off: 46 } as const;
+export const SHADE = { near: 490, waits: 0.45, pace: 250, off: 46 } as const;
 export function stickFaults(row: StickRow, hot: readonly Strip[], easy: boolean): string[] {
   const out: string[] = [], reach = REACH[easy ? 'easy' : 'normal'];
   for (const h of hot) {

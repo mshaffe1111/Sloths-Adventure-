@@ -186,6 +186,8 @@ export interface GeneratedStage {
   dug?: import('./dugHall.ts').DugHall[];
   /** drawn lean (direct/lay.ts DirectLayout.lean, lean.ts; ENG-LIGHT) */
   lean?: true;
+  /** (ENG-W6LEAF) upright his feet stand so far down the view (direct/lay.ts) */
+  uprightFeet?: number;
   /** Dot is away for the whole level (direct/lay.ts DirectLayout.dotAway; ENG-W6LIGHTS): the engine says none of its own lines */
   dotAway?: true;
   /** the hour turns as he goes (hourRow.ts, ENG-LIGHT) */

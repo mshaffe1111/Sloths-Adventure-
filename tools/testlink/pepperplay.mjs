@@ -1,6 +1,6 @@
 /**
  * PEPPER AIR'S PAGE, PLAYED ON THE BUILT PAGE by one thumb of real touch events in real time (ENG-W6LEAF; direct/stickHarness.ts), both ways up:
- *   npx tsx tools/testlink/pepperplay.mjs <out dir> [--only upright] [--who late,child,steady,holds] [--shots 1] [--easy 1] [--page w91p, the painted one]
+ *   npx tsx tools/testlink/pepperplay.mjs <out dir> [--only upright] [--who late,child,steady,holds] [--shots 1] [--easy 1] [--turn 20, the phone turned every so many seconds] [--page w91p, the painted one]
  * late: knows the way, sees everything 0.3 s late. child: holds on, lifts its flicks, pulls now and then where it gets no further. holds: once on it, it only holds on to the right, and never pulls. flicks: a flick every half second. steady: never stops: right all the way, up and down again and again.
  * Red if one of them does not get out, or the page throws.
  */
@@ -15,7 +15,7 @@ await new Promise((r) => srv.listen(0, '127.0.0.1', r));
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] }); let bad = 0;
 const G = T.y, HIGH = [...T.steps.map((q) => q[3]), T.basin], g = T.two.gorge;
 /** a place that wants a tree: its soft earth, the ground there, the ground he must get up to, and from where on he is over (level91.ts) */
-const CLIMBS = [[T.beds[3], 0, T.wall, T.top[0]], [T.two.low, T.two.up - T.two.deep, T.pillar.up, g[1]], [T.two.bed, T.two.up, T.pillar.up, g[0]], [T.pillar.low, T.pillar.up - T.pillar.deep, T.three.up, T.pillar.gorge[1]], [T.pillar.bed, T.pillar.up, T.three.up, T.pillar.gorge[0]], [T.four.bed, T.four.up, T.four.wall, T.four.shelf[0]]];
+const CLIMBS = [[T.gapLow, T.wall - T.gapDeep, T.wall, T.gap[1]], [T.beds[3], 0, T.wall, T.top[0]], [T.two.low, T.two.up - T.two.deep, T.pillar.up, g[1]], [T.two.bed, T.two.up, T.pillar.up, g[0]], [T.pillar.low, T.pillar.up - T.pillar.deep, T.three.up, T.pillar.gorge[1]], [T.pillar.bed, T.pillar.up, T.three.up, T.pillar.gorge[0]], [T.four.bed, T.four.up, T.four.wall, T.four.shelf[0]]];
 for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 390]].filter((q) => !arg('only', '') || q[0] === arg('only', ''))) for (const who of arg('who', 'late,child,steady,holds').split(',')) {
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), page = await ctx.newPage(), errs = [];
   page.on('pageerror', (e) => errs.push(e.message.slice(0, 160)));
@@ -24,14 +24,16 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
   if (arg('easy', '')) { await page.tap('button'); await page.getByText('Normal', { exact: true }).tap(); await page.waitForTimeout(900); const again = page.getByText('Easy', { exact: true }); if (await again.isVisible()) await page.tap('button'); await page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded); }
   const cdp = await ctx.newCDPSession(page), wait = (ms) => page.waitForTimeout(ms); let at = null, dir = 0;
   const send = (type) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ id: 1, x: at[0], y: at[1] }] });
-  const X0 = width * (name === 'upright' ? 0.6 : 0.8), Y0 = height * 0.8;
+  let X0 = width * (name === 'upright' ? 0.6 : 0.8), Y0 = height * 0.8, turned = false, turnedAt = Date.now();
   const up = async () => { if (at) { at = null; dir = 0; await send('touchEnd'); } }, down = async () => { if (!at) { at = [X0, Y0]; dir = 0; await send('touchStart'); } };
   const go = async (dx, dy, ms) => { if (!at) return; const n = Math.max(2, Math.round(ms / 16)), [x, y] = at; for (let i = 1; i <= n; i++) { at = [x + (dx * i) / n, y + (dy * i) / n]; await send('touchMove'); await wait(12); } };
   const steer = async (d) => { await down(); if (d !== dir) { await go((d - dir) * 42, 0, 50); dir = d; } }, pull = async () => { await go(0, 44, 55); await go(0, -44, 100); }, flick = async () => { await down(); await go(4, -76, 80); };
-  const look = () => page.evaluate(() => { const e = window.__toy.engine(), k = e.pieces.find((q) => q.kind === 'stick'), p = e.player, r = k.run, log = k.log; return { t: e.gameTime, x: p.x, y: p.y, vy: p.vy, g: p.grounded, on: r.on, has: r.has, air: r.air, trees: k.trees.map((q) => ({ x: q.x, y: q.y, h: q.h, w: q.w })), full: k.air, belly: log.filter((q) => q.what === 'belly').at(-1)?.x ?? 0, sticks: [...(k.row.stands ?? []), ...k.trees].filter((q) => Math.abs(q.y - p.y) < 70).map((q) => q.x), end: k.splash >= 0, won: !!e.exitTotemReached, n: k.log.length, last: k.log.at(-1)?.what, rise: k.log.at(-1)?.n ?? 0, way: k.big[k.row.bellies.findIndex((q) => q.yields !== undefined)], him: k.big[k.row.bellies.findIndex((q) => q.rolls)] }; });
+  const look = () => page.evaluate((third) => { const e = window.__toy.engine(), k = e.pieces.find((q) => q.kind === 'stick'), p = e.player, r = k.run, log = k.log; return { t: e.gameTime, x: p.x, y: p.y, vy: p.vy, g: p.grounded, on: r.on, has: r.has, air: r.air, trees: k.trees.map((q) => ({ x: q.x, y: q.y, h: q.h, w: q.w })), full: k.air, belly: log.filter((q) => q.what === 'belly').at(-1)?.x ?? 0, sticks: [...(k.row.stands ?? []), ...k.trees].filter((q) => Math.abs(q.y - p.y) < 70).map((q) => q.x), end: k.splash >= 0, won: !!e.exitTotemReached, n: k.log.length, last: k.log.at(-1)?.what, rise: k.log.at(-1)?.n ?? 0, way: k.big[k.row.bellies.findIndex((q) => q.yields !== undefined)], him: k.big[k.row.bellies.findIndex((q) => q.rolls)], third: k.big[k.row.bellies.findIndex((q) => q.comes === third)].x }; }, T.third);
   const shots = arg('shots', '') ? new Set() : null, snap = async (n) => { if (shots && !shots.has(n)) { shots.add(n); await page.screenshot({ path: path.join(out, `${who}-${n}-${name}.jpg`), type: 'jpeg', quality: 86 }); } };
   await wait(700); const t0 = Date.now(), seen = []; let s = await look(), far = 0, farAt = Date.now(), beat = Date.now(), seed = 7, was = -1, goal = 0, still = 0, stillAt = Date.now(); const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
   while (!s.won && Date.now() - t0 < +arg('cap', '200') * 1000) {
+    // (--turn 20: every so many seconds the phone is turned, the thumb lifted for it)
+    if (+arg('turn', 0) && Date.now() - turnedAt > +arg('turn', 0) * 1000) { turnedAt = Date.now(); turned = !turned; await up(); await page.setViewportSize(turned ? { width: height, height: width } : { width, height }); await wait(500); [X0, Y0] = turned ? [height * (name === 'upright' ? 0.8 : 0.6), width * 0.8] : [width * (name === 'upright' ? 0.6 : 0.8), height * 0.8]; if (shots) await page.screenshot({ path: path.join(out, `${who}-turn-${Math.round((Date.now() - t0) / 1000)}.jpg`), type: 'jpeg', quality: 86 }); }
     seen.push([Date.now(), await look()]);
     while (seen.length > 1 && Date.now() - seen[1][0] >= (who === 'late' ? 300 : 40)) seen.shift();
     s = seen[0][1]; const now = seen.at(-1)[1];
@@ -65,17 +67,24 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
       await wait(16); continue;
     }
     // (belly to belly: he steers to the next one, the thumb back to the middle over it)
-    if (s.x > T.peak[1]) { const to = HIGH.find((q) => q > Math.max(s.belly + 80, T.peak[1])) ?? T.basin, d = to - s.x; await steer(d > 45 ? 1 : d < -45 ? -1 : 0); await wait(16); continue; }
+    if (s.x > T.peak[1]) {
+      let d; if (s.x < T.rock[0] && s.x > T.steps[2][0] && G - s.y < T.rock[2]) d = s.vy < 0 && Math.abs(s.belly - s.third) < 72 ? 99 : s.third - s.x;
+      else { const to = s.x >= T.rock[0] - 20 && s.belly < T.rock[0] ? T.steps[3][3] : HIGH.find((q) => q > Math.max(s.belly + 80, T.peak[1])) ?? T.basin; d = to - s.x; }
+      await steer(d > 40 ? 1 : d < -40 ? -1 : 0); await wait(16); continue;
+    }
     const over = G - s.y, down = async () => { if (falls && s.air > 0.2) { await pull(); await wait(250); } };
     if (s.x > T.step[0] - 200 && s.x < T.step[0] && over < T.step[2]) { await steer(s.x < T.step[0] - 60 ? 1 : 0); await down(); await wait(16); continue; }
     // the last belly before the rock; the sleepers: on to the next only from a full one
     if (s.x > T.bellies[2] - 40 && s.x < T.rest[0] && over < T.rest[2]) { const d = T.bellies[2] - s.x; await steer(over > 150 ? 1 : Math.abs(d) > 24 ? Math.sign(d) : 0); await wait(16); continue; }
-    const br = [[T.sleepers, 0, 0, T.pair[0][0] - 130], [T.pair, 0, T.restS[2], T.hotS[1]], [T.three.pair, T.three.up, T.four.up, T.three.hot[1]]].find((q) => s.x > q[0][0][0] - 130 && s.x < q[3] && over > q[1] - 20);
+    const br = [[T.sleepers, 0, T.restB[2], T.hotS[1]], [T.pair, 0, T.restS[2], T.hotP[1]], [T.three.pair, T.three.up, T.four.up, T.three.hot[1]]].find((q) => s.x > q[0][0][0] - 130 && s.x < q[3] && over > q[1] - 20);
     if (br) {
       const xs = br[0].map((q) => q[0]);
-      if (s.n !== was) { was = s.n; const near = xs.reduce((a, q, m) => (Math.abs(q - s.x) < Math.abs(xs[a] - s.x) ? m : a), 0); if (s.last === 'belly') goal = br[2] ? (near === 1 && s.rise + 53 > br[2] - br[1] + 6 ? 9 : 1 - near) : near + 1; else if (s.last === 'paws') goal = near; else if (s.last === 'lands') goal = Math.max(0, xs.findIndex((q) => q > s.x - 40)); }
+      if (s.n !== was) { was = s.n; const near = xs.reduce((a, q, m) => (Math.abs(q - s.x) < Math.abs(xs[a] - s.x) ? m : a), 0); if (s.last === 'belly') goal = br[0] === T.sleepers ? (near ? 9 : 1) : br[2] ? (near === 1 && s.rise + 53 > br[2] - br[1] + 6 ? 9 : 1 - near) : near + 1; else if (s.last === 'paws') goal = near; else if (s.last === 'lands') goal = Math.max(0, xs.findIndex((q) => q > s.x - 40)); }
       const d = goal >= xs.length ? (!br[2] || over > br[2] - 60 ? 99 : 0) : xs[goal] - s.x; await steer(Math.abs(d) > 30 ? Math.sign(d) : 0); await wait(16); continue;
     }
+    if (s.x > T.block[0] - 200 && s.x < T.block[0] && over < T.block[2]) { await steer(s.x < T.block[0] - 60 || s.vy < -200 ? 1 : 0); await down(); await wait(16); continue; }
+    if (s.x > T.gap[0] - 90 && s.x < T.gap[0] && over < T.wall + 60) { await steer(1); await down(); await wait(16); continue; }
+    if (s.x > T.roofU[1] + 20 && s.x < T.restU[0] && over > T.wall - 20 && over < T.restU[2]) { const d = s.last === 'belly' && s.vy < 0 ? 99 : T.sleepersU[2][0] - s.x; await steer(Math.abs(d) > 24 ? Math.sign(d) : 0); await wait(16); continue; }
     // under the rock: on from an empty one; on the shelf: up from a full one
     if (s.x > T.hotU[0] - 40 && s.x < T.roofU[1] && over > T.wall - 20) { const i = T.sleepersU.findLastIndex((q) => q[0] < s.x + 130), d = i < 0 || s.last === 'paws' ? 99 : T.sleepersU[i][0] - s.x; await steer(Math.abs(d) > 30 ? Math.sign(d) : 0); await wait(16); continue; }
     if (s.x > T.four.shelf[0] && s.x < T.peak[0] && over > T.four.wall - 4 && over < T.peak[2]) { const d = T.four.sleeper[0] - s.x; await steer(s.last === 'belly' && over > T.peak[2] - 60 ? 1 : Math.abs(d) > 24 ? Math.sign(d) : 0); await wait(16); continue; }

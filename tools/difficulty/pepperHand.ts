@@ -64,12 +64,12 @@ export function playPepper(s: Setting, beds: readonly number[] = [0, 1, 2], cap 
     // the rock behind the bellies: only the last belly takes him up there
     if (x > T.bellies[2] - 40 && x < T.rest[0] && up < T.rest[2]) { frame(up > 150 ? { jump: true, right: true } : to(T.bellies[2], 12)); continue; }
     // those who breathe: from a full one on to the next; from an empty one up and down over him till he is full. Two against each other: to and fro, till one throws high enough for the rock behind them
-    const breath = [{ at: T.sleepers, up: 0, to: 0, x1: T.pair[0][0] - 130 }, { at: T.pair, up: 0, to: T.restS[2], x1: T.hotS[1] }, { at: T.three.pair, up: T.three.up, to: T.four.up, x1: T.three.hot[1] }].find((q) => x > q.at[0][0] - 130 && x < q.x1 && up > q.up - 20);
+    const breath = [{ at: T.sleepers, up: 0, to: T.restB[2], x1: T.hotS[1] }, { at: T.pair, up: 0, to: T.restS[2], x1: T.hotP[1] }, { at: T.three.pair, up: T.three.up, to: T.four.up, x1: T.three.hot[1] }].find((q) => x > q.at[0][0] - 130 && x < q.x1 && up > q.up - 20);
     if (breath) {
       const n = k.log.length, last = k.log.at(-1), xs = breath.at.map((q) => q[0]), near = xs.reduce((a, q, m) => (Math.abs(q - x) < Math.abs(xs[a] - x) ? m : a), 0);
       if (n !== seen && last && (last.what === 'belly' || last.what === 'paws' || last.what === 'lands')) {
         seen = n;
-        goal = last.what === 'belly' ? (breath.to ? (near === 1 && last.n! + 53 > breath.to - breath.up + 6 ? 9 : 1 - near) : near + 1) : last.what === 'paws' ? near : Math.max(0, xs.findIndex((q) => q > x - 40));
+        goal = last.what === 'belly' ? (breath.at === T.sleepers ? (near ? 9 : 1) : breath.to ? (near === 1 && last.n! + 53 > breath.to - breath.up + 6 ? 9 : 1 - near) : near + 1) : last.what === 'paws' ? near : Math.max(0, xs.findIndex((q) => q > x - 40));
       }
       if (goal >= xs.length) frame({ jump: true, right: !breath.to || up > breath.to - 20 }); else frame(to(xs[goal], 24));
       continue;
@@ -77,7 +77,9 @@ export function playPepper(s: Setting, beds: readonly number[] = [0, 1, 2], cap 
     // on the shelf: up and down over him who breathes there till he is full
     if (x > T.four.shelf[0] && x < T.peak[0] && up > T.four.wall - 4 && up < T.peak[2]) { frame(k.log.at(-1)?.what === 'belly' ? { jump: true, right: up > T.peak[2] - 20 } : to(T.four.sleeper[0], 12)); continue; }
     // under the rock: on from an empty one, up and down over him while he is full
-    if (x > T.hotU[0] - 40 && x < T.roofU[1] && up > T.wall - 20) {
+    if (x > T.hotU[0] - 40 && x < T.restU[0] && up > T.wall - 20 && up < T.restU[2]) {
+      const c = T.sleepersU[2][0], end = k.log.at(-1);
+      if (x > T.roofU[1] + 20) { frame(end?.what === 'belly' && end.x > c - 90 && p.vy < 0 ? { jump: true, right: true } : to(c, 14)); continue; }
       const i = T.sleepersU.findLastIndex((q) => q[0] < x + 130), last = k.log.at(-1);
       if (i < 0) frame({ jump: true, right: true }); else if (last?.what === 'paws') frame({ jump: true, right: true }); else frame(to(T.sleepersU[i][0], 20));
       continue;
@@ -90,10 +92,13 @@ export function playPepper(s: Setting, beds: readonly number[] = [0, 1, 2], cap 
     // somebody lies on the earth before the wall: with a tree near him he goes there; he waits for that on its crown
     const wait = k.trees.find((q) => q.x > T.beds[2][0] - 20 && q.x < T.beds[2][1] + 20), lies = k.big[k.row.bellies!.findIndex((q) => q.x === T.inWay)];
     if (wait && lies.x > T.beds[3][0] && !lies.snug && x > wait.x - 60 && x < T.beds[3][0] && up < 400) { frame(to(wait.x, 20)); continue; }
+    // the rock across the field, and the gap: deep, right before them
+    if (x > T.block[0] - 200 && x < T.block[0] && up < T.block[2]) { frame({ jump: true, down: falls, right: x < T.block[0] - 60 || up > T.block[2] - 6 || p.vy < -200 }); continue; }
+    if (x > T.gap[0] - 90 && x < T.gap[0] && up < T.wall + 60) { frame({ jump: true, right: true, down: falls }); continue; }
     const bed = T.beds.findIndex((b) => x > b[0] + 10 && x < b[1] - 24);
     if (bed >= 0 && bed < T.beds.length - 1 && beds.includes(bed) && !done.has(bed) && falls) { frame({ jump: true, down: true }); if (!k.run.on) done.add(bed); continue; }
     // down in the gorge: a tree there too, and from its crown up the far side
-    const pit = [{ g: T.two.gorge, up: T.two.up, deep: T.two.deep, to: T.pillar.up }, { g: T.pillar.gorge, up: T.pillar.up, deep: T.pillar.deep, to: T.three.up }].find((q) => x > q.g[0] && x < q.g[1]);
+    const pit = [{ g: T.gap, up: T.wall, deep: T.gapDeep, to: T.wall }, { g: T.two.gorge, up: T.two.up, deep: T.two.deep, to: T.pillar.up }, { g: T.pillar.gorge, up: T.pillar.up, deep: T.pillar.deep, to: T.three.up }].find((q) => x > q.g[0] && x < q.g[1]);
     const gt = pit && k.trees.find((q) => q.plat !== null && q.x > pit.g[0] && q.x < pit.g[1]);
     if (pit && up < pit.to && (gt || up < pit.up)) {
       if (!gt) frame({ ...to((pit.g[0] + pit.g[1]) / 2, 40), down: falls });
@@ -113,7 +118,13 @@ export function playPepper(s: Setting, beds: readonly number[] = [0, 1, 2], cap 
       frame({ jump: true, down: falls && !over && k.run.air > 0.2, right: over || (above && !falls && p.vy > (far ? -900 : -300)) || at - x > 12, left: !over && !(above && !falls) && at - x < -12 }); continue;
     }
     // belly to belly, and into the basin
-    if (x > T.peak[1]) { const was = k.log.filter((l) => l.what === 'belly').at(-1)?.x ?? 0; frame({ jump: true, right: ((k.row.bellies ?? []).find((q) => !q.size && q.x > Math.max(T.peak[1], was + 80))?.x ?? T.basin) - x > 28 }); continue; }
+    if (x > T.peak[1]) {
+      const all = (k.row.bellies ?? []).map((q, n) => ({ x: k.big[n].x, size: q.size })).filter((q) => !q.size && q.x > T.peak[1]).map((q) => q.x).sort((a, b) => a - b), last = k.log.filter((l) => l.what === 'belly').at(-1), was = last?.x ?? 0;
+      // (the third takes him up on the rock: on him again and again till he is over it)
+      if (x < T.rock[0] && x > T.steps[2][0] && up < T.rock[2]) { frame(p.vy < 0 && Math.abs(was - all[2]) < 72 ? { jump: true, right: true } : to(all[2], 14)); continue; }
+      const aim = x >= T.rock[0] - 20 && was < T.rock[0] ? all[3] : all.find((q) => q > Math.max(T.peak[1], was + 80)) ?? T.basin;
+      frame(to(aim, 28)); continue;
+    }
     frame({ right: true, jump: true });
   }
   return { sim, k, won: pepperWon(sim), t: sim.t - t0 };

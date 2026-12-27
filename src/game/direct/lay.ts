@@ -1091,6 +1091,8 @@ export interface DirectLayout {
   view?: { land: number; port: number };
   /** (ENG-W5T) how far the country behind travels with him: a level that is a journey (scenery.ts Travel: the shares of his way the far, the middle and the near strip go; 0.05, 0.2, 0.42 unset) */
   travel?: { far: number; mid: number; near: number };
+  /** (ENG-W6LEAF) upright his feet stand so far down the view (a share of it; the usual is cameraFollow.ts FRAME.feetAt, 0.55): less ground under him, more sky and way over him */
+  uprightFeet?: number;
   /** a GRAY TOY: drawn flat with none of the world's paint (pieces/grayPiece.ts). Never a level */
   gray?: true | 'night';
   /** none of its world's hanging vines, leaves, drifting lights or shade before the picture: its own piece says what shines there (8-4: nothing may glow but his flowers, his jar and Flicker; DIRECT-68) */
@@ -2544,6 +2546,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(L.dotAway ? { dotAway: true as const } : {}), // (ENG-W6LIGHTS)
     ...(L.lean ? { lean: true as const } : {}), // (ENG-LIGHT)
     ...(L.grows ? { grows: L.grows } : {}), // (ENG-W6BASKET)
+    ...(L.uprightFeet ? { uprightFeet: L.uprightFeet } : {}), // (ENG-W6LEAF)
     ...(L.beats.some((b) => b.lessonsWait) ? { lessonsWait: L.beats.filter((b) => b.lessonsWait).map((b) => ({ x0: b.x0, x1: b.x1 })) } : {}), // (ENG-W6A)
     ...(L.shrineQuiet ? { shrineQuiet: true as const } : {}), // (ENG-W6A)
     ...(L.quietDoor || great ? { quietDoor: true as const } : {}),

@@ -207,6 +207,8 @@ export class StickPiece implements StagePiece {
     // (on foot he takes a breath over it; bouncing by, or flying past with none, he has it in passing, and comes down on it)
     const flies = !p.grounded && !r.has && !p.climbing && !p.hanging && !p.isVineSwinging, by = r.on || flies ? 140 : 12, at = (x: number, y: number, reach: number = TREE.reach) => Math.abs(x - p.x) < reach && y - p.y < by && y - p.y > -12;
     const src = this.splash < 0 && (p.grounded || r.on || flies) ? (this.trees.find((q) => (q.t >= TREE.grows || !r.has) && (at(q.x, q.y, q.w * 0.52 + 14) || (p.grounded && host.standingOnId === q.plat))) ?? this.row.stands?.find((q) => at(q.x, q.y))) : undefined;
+    // (a stand or a tree he passes is the place he comes back to, whole stick or not: he was sent back over two rocks to the last one he had needed; ENG-BOTS2)
+    if (src && !('t' in src && (src as Tree).t < TREE.grows)) this.cool = { x: src.x, y: src.y };
     this.near = src && (!r.has || r.left < this.hots) ? this.near + dt : 0;
     // (who jumps or walks off as he plants one never goes without: he snaps it off the tree as it shoots up)
     if (!src || this.near < (r.on || flies ? dt : (src as Partial<Tree>).t! < TREE.grows ? TREE.snapsNew : TREE.snaps)) return;
@@ -339,11 +341,12 @@ export class StickPiece implements StagePiece {
   private go(o: StickPiece['big'][number], to: number) { o.seek = 1; o.from = o.x; o.to = to; o.t = 0; o.eye = 0.9; sound.playLog(); }
   /** he comes down on the ground there: is he waiting at the wall for somebody? */
   private waits(host: PieceHost) {
-    const p = host.player, i = this.row.bellies?.findIndex((q) => q.rolls && Math.abs(q.y - p.y) < 14 && p.x > q.rolls[1] - 200 && p.x < q.rolls[1] + 140) ?? -1, o = this.big[i];
-    if (!o || o.snug || o.t >= 0) return;
-    if (++this.atWall >= ROLLS.comes) { this.atWall = 0; this.go(o, this.row.bellies![i].rolls![1]); }
+    const p = host.player, to = (q: StickLaid['bellies'] extends ReadonlyArray<infer B> | undefined ? B : never) => q.rolls?.[1] ?? q.comes, i = this.row.bellies?.findIndex((q) => { const x = to(q); return x !== undefined && Math.abs(q.y - p.y) < 60 && p.x > x - 100 && p.x < x + 140; }) ?? -1, o = this.big[i], x = i < 0 ? 0 : to(this.row.bellies![i])!;
+    if (!o || o.snug || o.t >= 0 || Math.abs(o.x - x) < 2 || p.x < o.x + 72) return;
+    if (++this.atWall >= ROLLS.comes) { this.atWall = 0; this.go(o, x); }
   }
   private enough(i: number, full: boolean, host: PieceHost) {
+    this.waits(host);
     const way = this.row.bellies![i].rolls, him = this.big[i];
     if (way) { if (full && him.t < 0 && !him.snug) this.go(him, Math.min(way[1], him.x + ROLLS.step)); return; }
     this.same = this.same.i === i ? { i, n: this.same.n + 1 } : { i, n: 1 };

@@ -9074,6 +9074,8 @@ export class GameEngine {
     // (not up the last root: there the view is the reveal's)
     const revealing = !!this.proto?.reveal && p.y < this.proto.reveal.from;
     if (this.tide?.on && !revealing) this.camera.targetY = Math.max(this.camera.targetY, this.tide.y - vh * 0.86);
+    // (ENG-W6LEAF: a stage that says how far down the view his feet stand, upright: less ground, more sky)
+    if (this.currentStage.uprightFeet && this.viewCssH > this.viewCssW && Number.isFinite(this.camAnchorY)) this.camera.targetY = Math.min(this.camera.targetY, this.camAnchorY - vh * this.currentStage.uprightFeet);
 
     // over a leg laid under another (groundStack.ts), on the upper leg's earth: the view's foot stays in that earth, above its underside's
     // band (protoArt.ts stackViewFloor). Upright on 2-7's raised out leg it framed past the soil's end: the stand-in underside's column

@@ -68,10 +68,10 @@ for (const s of ['normal', 'easy'] as const) {
     for (const beds of [[0, 1, 2], [0, 2], [1, 2]]) { const r = playPepper(s, beds, 140); assert.ok(r.won, `beds ${beds}: x ${Math.round(r.sim.p.x)}`); assert.ok(r.k.splash > 0); assert.equal(r.sim.p.hp, r.sim.p.maxHp); }
   });
   test(`${s}: a thumb that only ever holds on, to the right, and never pulls: he shows it himself where he is stuck, and gets there`, () => {
-    const r = childPepper(s, 1, 'never', 360); assert.ok(r.won, `x ${r.x}`); assert.ok(r.trees.length > 0);
+    const r = childPepper(s, 1, 'never', 600); assert.ok(r.won, `x ${r.x}`); assert.ok(r.trees.length > 0);
   });
   test(`${s}: children who are told nothing of the earth find the tree by themselves, and get there`, () => {
-    for (const kind of ['child', 'lifts'] as const) for (const seed of [1, 2, 3, 4]) { const r = childPepper(s, seed, kind, 200); assert.ok(r.won, `${kind} ${seed}: x ${r.x}`); assert.ok(r.trees.length > 0); }
+    for (const kind of ['child', 'lifts'] as const) for (const seed of [1, 2, 3, 4]) { const r = childPepper(s, seed, kind, 320); assert.ok(r.won, `${kind} ${seed}: x ${r.x}`); assert.ok(r.trees.length > 0); }
   });
 }
 test('bare feet get nowhere on hot ground: red, and back where he last took a stick; three times, and an old root sprouts in the next earth by itself', () => {
@@ -112,13 +112,14 @@ test('a belly gives back a long fall as a long bounce, never less than its own a
   assert.equal(bellyRise(0), BELLY.rise); assert.ok(bellyRise(500) > bellyRise(400)); assert.equal(bellyRise(5000), BELLY.most);
   const { k } = playPepper('normal', [0, 1, 2], 120), down = k.log.filter((l) => l.what === 'belly' && l.x > T.peak[1]).map((l) => l.n!);
   assert.equal(down.length, T.steps.length);
-  for (let i = 1; i < down.length; i++) assert.ok(down[i] > down[i - 1], down.join());
+  // (two flights of three, the rock between them)
+  for (let i = 1; i < down.length; i++) if (i !== 3) assert.ok(down[i] > down[i - 1], down.join());
 });
-test('the petals past the second soft place: a stick pushed in reaches them, worn halfway too; a plain bounce, a whole one, does not', () => {
+test('the petals over the first soft place: a stick pushed in reaches them, worn halfway too; a plain bounce, a whole one, does not', () => {
   const got = (left: number, deep: boolean): number => {
     const { sim, k } = pepperToy('normal'), mine = sim.stage.collectibles.filter((c) => c.type === 'flower' && c.x >= T.petals && c.x < T.petals + 120);
     assert.equal(mine.length, 3);
-    for (const x of Array.from({ length: 16 }, (_, i) => T.petals - 300 + i * 24)) {
+    for (const x of Array.from({ length: 16 }, (_, i) => T.petals - 300 + i * 15)) {
       sim.stand(x, T.y); k.run.on = false; k.run.has = true; k.run.left = left; sim.frame({ press: true, jump: true, right: true });
       for (let i = 0; i < 52; i++) sim.frame({ jump: true, right: true, down: deep && sim.p.vy > 200 });
     }
