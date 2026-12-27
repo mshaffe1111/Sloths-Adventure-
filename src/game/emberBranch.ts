@@ -11,7 +11,7 @@ export interface EmberRow {
   /** the lava's top under it all (world y) */
   lava: number;
   /** each ember: which of the level's marked branches, which side, where it comes out and ends, how near he is when it does */
-  embers: Array<{ branch: number; side: 1 | -1; from: number; to: number; ahead: number }>;
+  embers: Array<{ branch: number; side: 1 | -1; from: number; to: number; ahead: number; /** it glows so much longer before it comes (s): the second of two out of one place */ wait?: number; /** he may step back from it, and it does not set off again as he comes on: once, till he is put back */ once?: true }>;
   /** this piece of a branch's top falls off by itself, with nobody on it, once it is black and he is so near (px): he has seen it before it can be his */
   falls?: { branch: number; piece: number; near: number };
   /** the flame that drips, high over this place on this floor; and how high */

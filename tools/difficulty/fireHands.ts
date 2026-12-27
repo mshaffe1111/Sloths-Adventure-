@@ -99,6 +99,12 @@ export function branchPad(e: Game, who: Who, s: Mind): FirePad {
   const tap = (): FirePad => { s.tapped = t; return { punch: true, right: true }; };
   // (a stump across the top: under it, but not into a spark that comes there; and under it he does not try to come up)
   const stump = root?.stumps?.find((q) => p.x > q.x0 - 60 && p.x < q.x1 + 24);
+  // (and while one is to come, or glows there, he waits on top where the bark is pale: black bark breaks under who waits. It is no further back than he can see)
+  const at = root ? B.roots.indexOf(root) : -1, black = (x: number) => at >= 0 && B.bark[at].some((b) => b.black && !b.gone && x > b.x0 - 6 && x < b.x1 + 6);
+  const waits = who !== 'never' && !!root?.stumps?.some((q) => p.x < q.x0 - 10 && q.x0 - p.x < 330 && B.fires.list.some((k) => k.phase !== 'gone' && !k.past && k.spec.side < 0 && k.x > p.x - 50 && k.x < q.x1 + 260)) && !B.fires.list.some((k) => k.phase !== 'gone' && !k.past && k.spec.side > 0 && Math.abs(k.spec.y - root!.y) < 8 && k.x > p.x - 40 && k.x - p.x < 480);
+  const pale = at >= 0 && B.bark[at].some((b) => !b.black && !b.gone && b.x0 < p.x && p.x - b.x1 < 330);
+  if (waits && pale && under) return t - s.tapped > 0.42 ? tap() : {};
+  if (waits && pale && p.grounded) return black(p.x) ? { left: true } : {};
   if (root && stump && !under && p.x < stump.x0) { if (B.fires.list.some((q) => q.phase === 'fly' && q.spec.side < 0 && q.x > p.x - 50 && q.x - p.x < 330)) return {}; return t - s.tapped > 0.42 ? tap() : {}; }
   if (stump && under) return { right: true };
   // (there is no way on yet, and somebody is letting himself down there: he waits)

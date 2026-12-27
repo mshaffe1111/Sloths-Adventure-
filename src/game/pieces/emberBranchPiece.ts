@@ -45,11 +45,11 @@ export class EmberBranchPiece implements StagePiece {
       const d = q.from - p.x, near = d > 0 && d <= q.ahead;
       if (near && !this.near[i]) {
         // (those on their way are counted as hits)
-        const few = p.hp - this.fires.list.filter((k) => k.phase !== 'gone' && !k.past).length <= BRANCH.spares, wait = (this.hits >= BRANCH.kind ? BRANCH.wait : 0) + (few ? BRANCH.few : 0);
+        const few = p.hp - this.fires.list.filter((k) => k.phase !== 'gone' && !k.past).length <= BRANCH.spares, wait = (this.hits >= BRANCH.kind ? BRANCH.wait : 0) + (few ? BRANCH.few : 0) + (q.wait ?? 0);
         if (host.easy && few) { /* (none for him) */ } else if (host.easy && this.hits >= BRANCH.lets) this.hits = 0;
         else { this.fires.send({ ...emberFire(q, this.roots[q.branch]), side: q.side, ...(wait ? { wait } : {}) }, host); host.moment?.(BRANCH_MOMENTS.ember); }
       }
-      this.near[i] = near;
+      this.near[i] = near || (!!q.once && this.near[i]);
     });
     // (the fire under him stays in the picture: upright there is room; sideways the view opens a little for it. On one that is somebody its own piece frames them both, stickInsectPiece.ts)
     if (p.x > (this.roots[0]?.x0 ?? 0) - 200 && p.y < this.row.lava && !this.roots.some((r) => r.alive && p.x > r.x0 - 60 && p.x < r.x1 + 40)) {

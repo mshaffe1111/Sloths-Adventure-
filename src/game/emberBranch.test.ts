@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { sound } from './audio.ts';
 import { chairToy, onChairToy } from './direct/chairsToy.ts';
 import { fireGlow } from './fireLine.ts';
-import { comes93, LEVEL_93, level93Layout, S93 as T, TWO } from './direct/level93.ts';
+import { BLACK93, comes93, LEVEL_93, level93Layout, S93 as T, TWO } from './direct/level93.ts';
 import { CLAW } from './clawRoot.ts';
 import { BRANCH, emberFaults } from './emberBranch.ts';
 import type { EmberBranchPiece } from './pieces/emberBranchPiece.ts';
@@ -75,6 +75,22 @@ test('IN TWOS, on Normal only: over, and at once under, or the other way round, 
   }
   assert.ok(TWO / 215 >= CLAW.roll + 0.3, `${(TWO / 215).toFixed(2)} s between them`);
   for (const who of ['late', 'child'] as const) { const o = on('normal'), hand = handFor(who); let n = 0; const hp = o.r.p.hp; while (!won(o.r.e as never) && n++ < 30 * 190) o.r.frame(hand(o.r.e as never)); assert.equal(o.B.fires.log.filter((q) => q.what === 'touch').length, 0, who); assert.equal(o.r.p.hp, hp); }
+});
+test('WHERE DO I WAIT: before the second stump the bark is black near it and pale further back; from below two come, one after the other, longer than black holds. By the stump the bark breaks under him, and he drops into their way; nor does it help to go from one black piece to the next: they are too few; on the pale bark both go by; stepping back does not call them again; on Easy it is one', () => {
+  const [S0, S1] = T.stump6, wait = (set: (typeof SETS)[number], how: 'by the stump' | 'pale' | 'black to black') => {
+    const o = on(set), { r, B } = o, hit = () => B.fires.log.filter((q) => q.what === 'touch').length; r.stand(T.b6[0] + 60, T.y); for (let i = 0; i < 100; i++) r.frame({}); const bark = B.bark[9]; assert.ok(bark.some((b) => b.black && b.x1 > S0 - 60) && bark.some((b) => !b.black && b.x1 > S0 - 330 && b.x1 < S0), `${set}: black by it, pale further back, both in sight`); assert.equal(hit(), 0, 'one that burns out half way never gets to him there');
+    const spot = how === 'by the stump' ? S0 - 40 : how === 'pale' ? T.b6[0] + 100 : S0 - 50; let n = 0; while (Math.abs(r.p.x - (S0 - 50)) > 8 && n++ < 120) r.frame({ right: true }); const below = () => B.fires.list.filter((q) => q.spec.side < 0 && q.phase !== 'gone' && !q.past).length; assert.equal(below(), set === 'easy' ? 1 : 2, `${set}`);
+    let steps = 0; n = 0; while ((below() || n < 20) && n++ < 260) { const p = r.p, b = bark.find((q) => p.x > q.x0 && p.x < q.x1); let to = spot; if (how === 'black to black' && b && b.stood > 0.4 && bark.some((q) => q.black && !q.gone && q.x1 <= b.x0 + 9)) steps = b.x0 - 34; if (how === 'black to black' && steps) to = steps; r.frame({ left: p.x > to + 6, right: p.x < to - 6 && !p.hanging }); }
+    return { hit: hit(), falls: B.log.filter((q) => q.what === 'falls').length, sent: B.fires.log.filter((q) => q.what === 'glow').length, o };
+  };
+  { const w = wait('normal', 'by the stump'); assert.equal(w.falls, 1); assert.ok(w.hit >= 1, 'and what comes below has him'); }
+  { const w = wait('normal', 'black to black'); assert.ok(w.falls >= 1 && w.hit >= 1, 'three black pieces hold less long than two take'); }
+  for (const set of SETS) {
+    const w = wait(set, 'pale'), { r, B } = w.o; assert.equal(w.hit, 0, `${set}: on the pale bark`); assert.equal(w.falls, 0); let n = 0; while (Math.abs(r.p.x - (S0 - 50)) > 8 && n++ < 120) r.frame({ right: true }); for (let i = 0; i < 10; i++) r.frame({}); assert.equal(B.fires.log.filter((q) => q.what === 'glow').length, w.sent, `${set}: they do not come again`);
+    r.frame({ punch: true }); n = 0; while (r.p.x < S1 + 20 && n++ < 90) r.frame({ right: true }); assert.ok(r.p.x >= S1 + 20, 'the way under it is free'); assert.equal(B.fires.log.filter((q) => q.what === 'touch').length, 0);
+    B.respawn(); r.stand(S0 - 230, T.y); for (let i = 0; i < 40; i++) r.frame({}); assert.ok(B.fires.log.filter((q) => q.what === 'glow').length > w.sent, `${set}: put back, they do`);
+  }
+  assert.ok(BLACK93 > BRANCH.holds.normal, 'longer than black bark holds');
 });
 test('three thumbs to the door, both settings; the search player too, with no trap; and the bots; planted: a bot that reads no ember loses far more', () => {
   for (const set of SETS) for (const who of WHO) { if (set === 'normal' && who === 'never') continue; /* (it taps blindly: stickInsect.test.ts) */ const o = on(set), hand = handFor(who); let n = 0; while (!won(o.r.e as never) && n++ < 30 * 190) o.r.frame(hand(o.r.e as never)); assert.ok(won(o.r.e as never), `${set} ${who}: at ${Math.round(o.r.p.x)}`); assert.ok(!o.r.died); }

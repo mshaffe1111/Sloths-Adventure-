@@ -321,3 +321,18 @@ Built page, by touch, Normal: child 123.1 s upright, 120.8 sideways; late 120.9 
 
 ## Learned
 A number I give must say where it was measured from: "is not carried" was true 90 px up its back and false at 150.
+
+# 9-3: the mercy, and point 3 (Sun 12-27, 7:10 PM ET)
+**afc9d9ea0, what READ-2 reads:** on Normal no ember stays away; with two hearts left each glows half a second longer. Easy as it was. Child's thumb, built page, Normal: 120.7 s upright, 121.0 sideways, no heart. The careless hand's hearts there (20 tries, 11.1 in all): first ember 0.3, below too 1.3, fork 0.6, stump 0.3, twos 1.9, first insect 0.8, the leaf 1.6, he goes first 2.6, its second ride 1.6.
+
+**Point 3, held back from the reader, on its own commit after it: WHERE DO I WAIT** (picture 93-15). After the insect's second ride, a branch with a stump half way. One ember comes out of the stump and burns out before it is at him: near the stump the bark is black, further back it is pale. Then from below two, out of one place, one second apart. He has to let both by before he can go under the stump: about 2.5 s; black bark holds 0.7, and its three pieces 2.1. So he waits on the pale bark. Beyond the stump, over and at once under. On Easy one comes from below, and the last two come apart.
+
+| | Result |
+|---|---|
+| Child's thumb, built page, Normal | 139.8 s upright, 140.0 s sideways, no heart lost: in the lead's 2:10 to 2:40 |
+| Headless, late and child, Normal / Easy | 133, 134 / 139, 140 s, no heart |
+| Careless hand there | 1.4 hearts (most 3); Easy none; 14 of 14 to the door on both |
+| emberBranch, stickInsect; the search player on both settings | 12, 14 pass; through, no trap |
+| Planted: an ember that comes again when he steps back | caught (that WAS so at first: stepping back called them again, for ever) |
+
+**Seen, not mended:** upright the stump is out of the picture while he waits on the pale bark; the glow stands at the picture's edge.
