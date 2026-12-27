@@ -39,6 +39,8 @@ export const TAP = {
   quick: { normal: 0.56, easy: 0.7 },
   /** it lands this far short of him and hops the rest: how high (px) and how long each (s) */
   short: 96, hops: [[46, 0.34], [30, 0.28], [18, 0.22]] as ReadonlyArray<readonly [number, number]>,
+  /** never behind the lamp's post, seen from where he plays: it comes down, and rests, this far before it (px) at the least */
+  post: 36,
   /** on the spot: this high, this long */
   spot: [11, 0.26] as const,
   /** home: this long, this high; out of his jump it is a lob */
@@ -88,10 +90,10 @@ export const coalUp = (c: Pick<Coal, 'y'>, floor: number): number => floor - c.y
 function comes(c: Coal, r: TapCoalRow, x: number, easy: boolean) {
   c.lies = isBeside(r, c.taps);
   const off = c.lies ? TAP.beside[(c.taps - (r.n - r.beside)) % TAP.beside.length] : TAP.short;
-  c.side = off < 0 ? -1 : 1;
   c.x = r.from.x; c.y = r.floor - r.from.up;
   // (the first finds him still running up to the place: it comes down ahead of the place, not behind him)
-  const to = (c.taps ? x : Math.max(x, r.x - 40)) + off;
+  const him = c.taps ? x : Math.max(x, r.x - 40), end = r.lamp ? r.lamp.x - TAP.post : Infinity, to = him + off > end ? Math.min(him - Math.abs(off), end) : him + off;
+  c.side = to < him ? -1 : 1;
   const T = c.sulks ? TAP.come * TAP.gentle : TAP.come * paceOf(c.run, easy) * (easy ? 1.08 : 1);
   fly(c, to, r.floor - TAP.r, c.sulks ? TAP.arch * 0.5 : TAP.arch + TAP.archMore * c.loft, T);
   c.phase = 'come'; c.hop = 0; c.sulks = false; c.sniffed = false;
@@ -170,8 +172,10 @@ export function stepCoal(c: Coal, r: TapCoalRow, dt: number, him: { x: number; y
 /** the next hop: toward his arm's length on its own side of him, or on the spot. One that lies beside him stays there, a while */
 function hopOn(c: Coal, r: TapCoalRow, x: number, easy: boolean) {
   const first = !!r.tells && !c.taps, [h, T0] = c.hop < TAP.hops.length ? TAP.hops[c.hop] : first ? [TAP.stirs, TAP.spot[1]] as const : TAP.spot, stay = c.lies && c.hop < TAP.hops.length + 8, T = T0 * (c.hop < TAP.hops.length ? paceOf(c.run, easy) : 1);
-  if (!stay) c.side = c.x < x ? -1 : 1;
-  const want = stay ? c.x : x + c.side * (first ? TAP.foot : TAP.stand), left = Math.max(1, TAP.hops.length - 1 - c.hop), most = TAP.follow * T, go = (want - c.x) / (c.hop < TAP.hops.length ? left : 1);
+  const off = first ? TAP.foot : TAP.stand, end = r.lamp ? r.lamp.x - TAP.post : Infinity;
+  // (he stands at the post: then on this side of him, and never beyond it)
+  if (!stay) c.side = c.x < x || x + off > end ? -1 : 1;
+  const want = stay ? c.x : Math.min(end, x + c.side * off), left = Math.max(1, TAP.hops.length - 1 - c.hop), most = TAP.follow * T, go = (want - c.x) / (c.hop < TAP.hops.length ? left : 1);
   c.phase = c.hop < TAP.hops.length ? 'hops' : 'spot';
   c.y = r.floor - TAP.r;
   fly(c, c.x + Math.max(-most, Math.min(most, go)), r.floor - TAP.r, h, T);

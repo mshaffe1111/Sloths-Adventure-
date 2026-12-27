@@ -60,6 +60,8 @@ export const ROAD = {
   stays: 0.4, row: 1.2,
   /** the wick burns up into the bowl (s); the light runs on over the road (s) */
   burns: 0.4, opens: 0.7,
+  /** a stand he has begun reaches so far back from where it begins (px): as far as every bump of it can push him, one after the other. He walks away: further than that, or up off its floor */
+  reach: 460,
   /** he is held this far before the dark (px), and slowed over so many */
   hold: 22,
   /** so many hits at one stand, or so many that went by and lit nothing, and the next one leaps over him: nobody is held for ever */
@@ -96,6 +98,8 @@ export interface StandRun {
 /** the light goes first: this round, his next thing in it, and since when (s) it shows, waits for him, or is glad; how often it has shown it */
 export interface Play { round: number; i: number; phase: 'shows' | 'waits' | 'glad'; t: number; tries: number; thrown: boolean }
 export const newStand = (s: LampStand): StandRun => ({ lit: s.lamps.map(() => -1), done: false, since: -1, next: 0, turn: 0, hits: 0, wasted: 0, byHelp: false, sore: 0, under: false, acts: [], queue: [], asked: 0, askedAt: -9, play: { round: 0, i: 0, phase: 'shows', t: -1, tries: 0, thrown: false } });
+/** IS HE AT IT: from where it begins on; and once he has begun, as far back as its bumps can push him: it never leaves him standing there with nobody to answer him (READ-2, 12-27) */
+export const isAt = (s: LampStand, r: StandRun, him: { x: number; y: number }): boolean => him.x >= s.x0 || (r.since >= 0 && him.x > s.x0 - ROAD.reach && him.y > s.floor - 150 && him.y < s.floor + 130);
 /** WHERE THEY FIRST DO WHAT HE DID (`tells`): no lamp burns yet, so one thing at a time, and it is answered alone */
 export const alone = (s: LampStand, r: StandRun): boolean => !!s.tells && r.lit.every((a) => a < 0);
 /** WHERE IT IS BEHIND HIM NOTHING PLAYS ITSELF (the lead, 12-27): one leaps over him after so many hits, then they count again from none; and does the lamp it gets to stay lit? On Normal never: it flares, goes out, and he is asked again. On Easy it does, but never two in a row: the next is his own */

@@ -7,7 +7,7 @@ import { chairToy } from './direct/chairsToy.ts';
 import { COAL_AT, COAL_TOY, coalLayout, coalRow } from './direct/coalHarness.ts';
 import type { TapCoalPiece } from './pieces/tapCoalPiece.ts';
 import { newSpark, SPARK, stepSpark } from './littleSpark.ts';
-import { TAP, tapCoalFaults } from './tapCoal.ts';
+import { aimOf, TAP, tapCoalFaults } from './tapCoal.ts';
 import { LEVEL_94, level94Layout, S94, STANDS_94, WORDS_94 } from './direct/level94.ts';
 import { PHYS } from './physics.ts';
 import type { LampRoadPiece } from './pieces/lampRoadPiece.ts';
@@ -114,6 +114,14 @@ test('a row that cannot run fair is refused, by name', () => {
   const floors = [{ x0: 0, x1: 2000, y: 1000 }];
   assert.deepEqual(tapCoalFaults(coalRow(640, 1000), floors), []);
   assert.match(tapCoalFaults(coalRow(640, 900), floors).join(), /level floor/); assert.match(tapCoalFaults(coalRow(640, 1000, { from: { x: 700, up: 100 } }), floors).join(), /out of the dark/); assert.match(tapCoalFaults(coalRow(640, 1000, { from: { x: 1100, up: 150 } }), floors).join(), /out of the picture/); assert.match(tapCoalFaults(coalRow(640, 1000, { beside: 6 }), floors).join(), /fewer than all/);
+});
+test('NEVER BEHIND THE POST: wherever he stands, at the post or beyond it, it comes to rest on the near side of it, where he can send it by the lamp', () => {
+  const L = coalRow(COAL_AT.x, COAL_AT.floor).lamp!;
+  for (const set of SETS) for (const taps of [0, 1, 4]) for (let x = L.x - 90; x <= L.x + 50; x += 10) {
+    const o = on(set); o.r.stand(x, COAL_AT.floor); o.c().taps = taps; let n = 0; while (o.c().phase !== 'spot' && n++ < 300) o.r.frame({}); for (let i = 0; i < 40; i++) o.r.frame({}); const c = o.c(), p = o.r.p;
+    assert.equal(c.phase, 'spot'); assert.ok(c.x <= L.x - TAP.post + 1, `${set}, he at ${Math.round(p.x - L.x)} from the post, it at ${Math.round(c.x - L.x)}`); assert.equal(o.C.log.filter((q) => q.what === 'hot').length, 0, `${set}, ${taps} taps, at ${x - L.x}: it came down on him`);
+    if (Math.abs(c.x - p.x) < TAP.reach - 4) assert.ok(aimOf(c, o.C.rows[0], { x: p.x, y: p.y, facing: c.x < p.x ? -1 : 1, grounded: true }, set === 'easy'), `${set}, at ${x - L.x}: his tap sends it by the lamp`); else assert.ok(taps === 4, 'only one of the last three is his to walk to');
+  }
 });
 test('THE VERY FIRST ONE comes to his foot and lies there, he bends and looks down at it; five seconds without a tap, and Dot says what to do, once; from the second on it waits at his arm\'s length', () => {
   for (const set of SETS) {
