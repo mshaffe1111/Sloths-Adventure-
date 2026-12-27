@@ -1,3 +1,28 @@
+diff --git a/.github/workflows/gates.yml b/.github/workflows/gates.yml
+index 1a253a2989..9a0bfaa2de 100644
+--- a/.github/workflows/gates.yml
++++ b/.github/workflows/gates.yml
+@@ -87,6 +87,9 @@ jobs:
+       # each world (under 3 minutes)
+       - run: node tools/perf/filelist.mjs dist --walk
+         if: ${{ !cancelled() }}
++      # a toy's page that lacks a picture ends red (tools/testlink/toyblank.mjs), on a page of its own; it needs the browser, so it runs here and not with the rolled job's tests
++      - run: npx tsx --test tools/testlink/toyblank.test.ts
++        if: ${{ !cancelled() }}
+       # no painted picture ships with green screen left in it (greencheck.mjs; real green paint is named in greenknown.json)
+       - run: node tools/perf/greencheck.mjs
+         if: ${{ !cancelled() }}
+diff --git a/src/game/direct/woodVoiceHarness.ts b/src/game/direct/woodVoiceHarness.ts
+index 5649e62256..2d2c8c3f11 100644
+--- a/src/game/direct/woodVoiceHarness.ts
++++ b/src/game/direct/woodVoiceHarness.ts
+@@ -110,5 +110,5 @@ export const WOOD_PAINT_TOY = '8-93';
+ /** (the thick roofs over the moths and the thin boughs that run on from them are one bough there: a short thick piece is painted as a post down to the road, right behind the moth) */
+ const oneBough = (floors: readonly Floor[]): Floor[] => { const up = floors.filter((f) => f.thin && f.y === F - UP).sort((a, b) => a.x0 - b.x0), out: Floor[] = []; for (const f of up) { const l = out.at(-1); if (l && f.x0 <= l.x1) l.x1 = Math.max(l.x1, f.x1); else out.push({ ...f, thin: 20 }); } return [...floors.filter((f) => !up.includes(f)), ...out]; };
+ /** petals where it is good to stand and call: up on the boughs, on the trunk, on the log, before the flowers; and so never two screens without one (petals.test.ts) */
+-const PETALS: ReadonlyArray<readonly [number, number, number]> = [[620, 0, 2], [1560, UP, 1], [2500, UP, 1], [3180, 0, 1], [4170, UP, 2], [5310, WOOD_LONG.trunk.up, 1], [5725, 330, 1], [WOOD_LONG.backs.call, STEP, 1], [6375, UP, 1], [WOOD_LONG.pair[0] + 200, UP, 1], [7740, 0, 1], [8210, 0, 1], [8790, 0, 2], [9290, STEP, 2], [9878, UP, 1], [10222, UP, 1]];
++const PETALS: ReadonlyArray<readonly [number, number, number]> = [[620, 0, 2], [1560, UP, 1], [2500, UP, 1], [3180, 0, 1], [4170, UP, 2], [5310, WOOD_LONG.trunk.up, 1], [5725, 330, 1], [WOOD_LONG.backs.call, STEP, 1], [6375, UP, 1], [WOOD_LONG.pair[0] + 200, UP, 1], [7740, 0, 1], [8210, 0, 1], [8700, 0, 2], [9290, STEP, 2], [9878, UP, 1], [10222, UP, 1]];
+ export const woodPaintLayout = (s: Setting): DirectLayout => { const L = woodLongLayout(s); return { ...L, gray: undefined, exit: { ...L.exit, x: L.exit.x + 80 } /* (clear of the stump the little ones live in) */, beats: L.beats.map((b) => ({ ...b, petals: PETALS.map(([x, up, n]) => ({ x, floor: F - up, n })), floors: oneBough(b.floors!).map((f) => (b.woodVoice?.burrows?.some((q) => q.look !== 'root' && q.x0 === f.x0 && q.x1 === f.x1) ? { ...f, kit: true as const } /* (the piece draws the block, its burrow with it) */ : f.y === F + WOOD.bloom.bed ? { ...f, x0: f.x0 - 30, x1: f.x1 + 30 } /* (a hole's bed goes on under its banks: where it ended just there its round end left a bright corner) */ : f)) })) }; };
 diff --git a/src/game/dotTips.test.ts b/src/game/dotTips.test.ts
 index cce0ff53ae..906bf5fd04 100644
 --- a/src/game/dotTips.test.ts
@@ -76,3 +101,46 @@ index 56b81fbcdb..84deb20fdd 100644
    }
    return r;
  }
+diff --git a/tools/testlink/build.test.ts b/tools/testlink/build.test.ts
+index 4888b6da49..d706dabc4f 100644
+--- a/tools/testlink/build.test.ts
++++ b/tools/testlink/build.test.ts
+@@ -257,15 +257,7 @@ print(d is build.main_guard, g['main_ref'].default, g['fetch'].default)
+   assert.equal(r.stdout.trim(), 'True origin/main True', r.stderr);
+ });
+ 
+-// 12-25 (ENG-W6BASKET): 8-9's three little ones went out invisible. The toy build swaps every picture not on the toy's list for a clear pixel, and nothing said so (DIRECT-58 found it on the page)
+-test('a toy page that asks for a swapped picture fails with its name, and one that is gray on purpose does not', async () => {
+-  const { askedFor, unlisted } = (await import(new URL('./toyblank.mjs', import.meta.url).href)) as { askedFor(d: string): Promise<{ asked: Array<{ f: string; drawn: boolean }>; faults: string[]; walked: number }>; unlisted(a: Array<{ f: string }>, l: unknown, t: string): Array<{ f: string }> };
+-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'toyblank-')), px = (f: string) => `data:image/png;f=${encodeURIComponent(f)};base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==`;
+-  fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html><canvas id=c width=50 height=50></canvas><img src="${px('ui/leaf.webp')}"><script>const c = document.getElementById('c').getContext('2d'), a = new Image(), b = new Image(); a.src = '${px('w8/cubs.webp')}'; b.src = '${px('kits/w7.webp')}';
+-    const p = { x: 0, y: 0 }; let late = null; setInterval(() => { c.drawImage(a, 0, 0); if (p.x > 700 && !late) { late = document.createElement('img'); late.setAttribute('src', '${px('w8/door.webp')}'); } }, 30); window.__toy = { engine: () => ({ player: p, currentStage: { width: 1000, platforms: [{ x: 0, y: 9, width: 1000 }] } }) };</script>`);
+-  const got = await askedFor(dir); assert.deepEqual(got.asked, [{ f: 'kits/w7.webp', drawn: false }, { f: 'ui/leaf.webp', drawn: false }, { f: 'w8/cubs.webp', drawn: true }, { f: 'w8/door.webp', drawn: false }]); assert.deepEqual(got.faults, []); assert.ok(got.walked >= 6, 'walked through it, both ways up');
+-  assert.deepEqual(unlisted(got.asked, { every: {}, toys: { t: { 'gray there': ['kits/w7.webp', 'ui/leaf.webp', 'w8/door.webp'] }, other: { x: ['w8/cubs.webp'] } } }, 't').map((q) => q.f), ['w8/cubs.webp']);
+-});
++// 12-25 (ENG-W6BASKET): 8-9's three little ones went out invisible. The toy build swaps every picture not on the toy's list for a clear pixel, and nothing said so (DIRECT-58 found it on the page); the test that opens a page in a browser is toyblank.test.ts
+ test('no picture is on both lists: what a toy shows (TOY_PAINTED) is never called gray on purpose; and every name there is a picture we have', () => {
+   const cfg = fs.readFileSync(new URL('./vite.testlink.config.ts', import.meta.url), 'utf8'), list = JSON.parse(fs.readFileSync(new URL('./toyblank.json', import.meta.url), 'utf8')) as { toys: Record<string, Record<string, string[]>> }, line = cfg.split('\n').find((l) => l.startsWith('const TOY_PAINTED'))!;
+   const keeps = new Function(`${cfg.split('\n').find((l) => l.startsWith('const TOY_KEEPS'))!} return TOY_KEEPS;`)() as RegExp; assert.ok(keeps.test('/x/src/assets/pickups/petal.webp'));
+diff --git a/tools/testlink/toyblank.test.ts b/tools/testlink/toyblank.test.ts
+new file mode 100644
+index 0000000000..f7ea268477
+--- /dev/null
++++ b/tools/testlink/toyblank.test.ts
+@@ -0,0 +1,16 @@
++/** toyblank.mjs on a page of its own, IN A BROWSER: so it stands apart from build.test.ts and runs in gates.yml's job that has one (12-27, run 52177662744: the rolled job has none, and it ended there with "Cannot find module 'playwright'"). */
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import os from 'node:os';
++import path from 'node:path';
++
++// 12-25 (ENG-W6BASKET): 8-9's three little ones went out invisible. The toy build swaps every picture not on the toy's list for a clear pixel, and nothing said so (DIRECT-58 found it on the page)
++test('a toy page that asks for a swapped picture fails with its name, and one that is gray on purpose does not', async () => {
++  const { askedFor, unlisted } = (await import(new URL('./toyblank.mjs', import.meta.url).href)) as { askedFor(d: string): Promise<{ asked: Array<{ f: string; drawn: boolean }>; faults: string[]; walked: number }>; unlisted(a: Array<{ f: string }>, l: unknown, t: string): Array<{ f: string }> };
++  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'toyblank-')), px = (f: string) => `data:image/png;f=${encodeURIComponent(f)};base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==`;
++  fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html><canvas id=c width=50 height=50></canvas><img src="${px('ui/leaf.webp')}"><script>const c = document.getElementById('c').getContext('2d'), a = new Image(), b = new Image(); a.src = '${px('w8/cubs.webp')}'; b.src = '${px('kits/w7.webp')}';
++    const p = { x: 0, y: 0 }; let late = null; setInterval(() => { c.drawImage(a, 0, 0); if (p.x > 700 && !late) { late = document.createElement('img'); late.setAttribute('src', '${px('w8/door.webp')}'); } }, 30); window.__toy = { engine: () => ({ player: p, currentStage: { width: 1000, platforms: [{ x: 0, y: 9, width: 1000 }] } }) };</script>`);
++  const got = await askedFor(dir); assert.deepEqual(got.asked, [{ f: 'kits/w7.webp', drawn: false }, { f: 'ui/leaf.webp', drawn: false }, { f: 'w8/cubs.webp', drawn: true }, { f: 'w8/door.webp', drawn: false }]); assert.deepEqual(got.faults, []); assert.ok(got.walked >= 6, 'walked through it, both ways up');
++  assert.deepEqual(unlisted(got.asked, { every: {}, toys: { t: { 'gray there': ['kits/w7.webp', 'ui/leaf.webp', 'w8/door.webp'] }, other: { x: ['w8/cubs.webp'] } } }, 't').map((q) => q.f), ['w8/cubs.webp']);
++});
