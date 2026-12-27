@@ -34,7 +34,7 @@ export interface LampStand {
   rounds?: Array<Array<{ kind: FireKind; after?: number }>>;
   /** under fire: one every so often (s), whatever he does and wherever the last one is */
   stream?: number;
-  /** `copies`: his tune comes back quicker: after a high one the next is never nearer than this (s), instead of ROAD.apart; after a low one he has to land first */
+  /** `copies`: his tune comes back quicker: after a high one the next is never nearer than this (s), instead of ROAD.apart; after a low one it is just as he made it: he has to land first */
   apart?: number;
   /** no lamp of its own: the light goes on once this moment has come (PieceHost.moment) */
   on?: string;
@@ -111,7 +111,7 @@ export const lightEnd = (row: LampRoadRow, runs: readonly StandRun[]): number =>
 /** WHAT COMES WHERE THEY DO WHAT HE DID: the last `n` of his things here, in his order, as far apart as he did them. `t`: the first comes now */
 export function copyOf(acts: readonly Did[], n: number, t: number, apart: number = ROAD.apart): Did[] {
   const own = acts.slice(-n), out: Did[] = [];
-  own.forEach((q, i) => out.push({ kind: q.kind, t: i ? out[i - 1].t + Math.max(own[i - 1].kind === 'low' ? ROAD.apart : apart, Math.min(ROAD.most, (q.t - own[i - 1].t) * Math.min(1, apart / ROAD.apart))) : t }));
+  own.forEach((q, i) => out.push({ kind: q.kind, t: i ? out[i - 1].t + Math.max(own[i - 1].kind === 'low' ? ROAD.apart : apart, Math.min(ROAD.most, (q.t - own[i - 1].t) * (own[i - 1].kind === 'low' ? 1 : Math.min(1, apart / ROAD.apart)))) : t }));
   return out;
 }
 

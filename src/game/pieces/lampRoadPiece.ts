@@ -186,7 +186,7 @@ export class LampRoadPiece implements StagePiece {
     const s = n.s, r = n.r, p = host.player, far = host.view.h > host.view.w ? ROAD.near : ROAD.far, y = Number.isFinite(this.stood) && Math.abs(this.stood - s.floor) < 260 ? Math.min(this.stood, s.floor) : s.floor;
     const less = this.helped >= ROAD.tired ? 1 : 0, leaps = r.hits >= ROAD.lets - less + (s.teach ? 1 : 0) || r.wasted >= (s.stream ? ROAD.streams : ROAD.idle - less); this.easing ||= leaps;
     const pace = fireSpeed({ speed: ROAD.speed }, host.easy), wait = (ROAD.far - far) / pace, teach = s.teach || (s.rounds && roundsOf(s)[0].some((q) => q.k === throws[0].k));
-    const all = throws.map((q) => { const back = q.k !== undefined && !!s.lamps[q.k].by, from = back ? s.behind! - far : this.end + far, cold = s.lamps.filter((l, k) => r.lit[k] < 0 && !!l.by === back).map((l) => l.x); return { q, back, from, to: back ? Math.max(p.x, ...cold) + 200 : Math.min(p.x, ...cold) - 200, off: Math.abs(from - p.x) }; }), most = Math.max(s.behind === undefined ? 0 : far + 170, ...all.map((a) => a.off));
+    const all = throws.map((q) => { const back = q.k !== undefined && !!s.lamps[q.k].by, from = back ? s.behind! - far : this.end + far, cold = s.lamps.filter((l, k) => r.lit[k] < 0 && !!l.by === back).map((l) => l.x); return { q, back, from, to: back ? Math.max(p.x, ...cold) + 200 : Math.min(p.x, ...cold) - 200, off: Math.abs(from - p.x) }; }), most = Math.max(s.behind === undefined ? 0 : far + this.end - s.behind, ...all.map((a) => a.off));
     for (const { q, back, from, to, off } of all) {
       const longer = wait + (most - off) / pace + (q.after ?? 0);
       this.fires.send({ kind: q.kind, y, side: 1, from, to, speed: ROAD.speed, ...(longer > 0 ? { wait: longer } : {}), ...(teach ? { teach: true as const } : {}), ...(leaps ? { leaps: true as const } : {}) }, host);
@@ -296,7 +296,7 @@ export class LampRoadPiece implements StagePiece {
         s.lamps.forEach((l, k) => { if (l.x > this.shownEnd + (l.by ? 130 : 70)) return; this.lamp(ctx, l, s, i, k, host.t); if (l.petal && this.burn(i, k) < 1) drawLoosePetal(ctx, l.x, s.floor - l.up - 9, host.t); });
       });
       this.row.meets?.forEach((m, i) => { if (m.lamp.x < v.x - 160 || m.lamp.x > Math.min(x1 + 60, this.shownEnd + 70)) return; const a = this.meetLit[i], u = a < 0 ? 0 : Math.min(1, (this.t - a) / ROAD.burns); this.lampAt(ctx, m.lamp, m.floor, u, 0, i, 0, 1, host.t); if (u < 0.5) drawLoosePetal(ctx, m.lamp.x, m.floor - m.lamp.up - 9, host.t); });
-      this.row.wayside?.forEach((q, i) => { if (q.x > v.x - 160 && q.x < Math.min(x1 + 60, this.shownEnd + 70)) this.lampAt(ctx, { x: q.x, up: 58, wick: 0 }, q.floor, q.x < this.shownEnd - 30 ? 1 : 0, 0, i, 0, 2, host.t); });
+      this.row.wayside?.forEach((q, i) => { if (q.x > v.x - 160 && q.x < Math.min(x1 + 60, this.shownEnd - 30)) this.lampAt(ctx, { x: q.x, up: 58, wick: 0 }, q.floor, 1, 0, i, 0, 2, host.t); }); // (never seen cold before the light has come: it is none of those he has to light)
       if (this.row.mat) this.mat(ctx, this.row.mat, last);
       this.fires.drawUnder(ctx, host);
       return;

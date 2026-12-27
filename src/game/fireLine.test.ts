@@ -108,7 +108,7 @@ test('THEY DO WHAT HE DID: a hand that hops and ducks at random gets its own hop
     const tunes = new Set<string>();
     for (let seed = 1; seed <= 8; seed++) {
       const { mine, came } = mimic(set, k, seed, most), word = (q: Array<{ kind: FireKind }>) => q.map((e) => e.kind).join(' '); assert.equal(mine.length, most); assert.equal(word(came), word(mine), `${set}, stand ${k + 1}, hand ${seed}`); tunes.add(word(mine));
-      came.forEach((q, i) => { if (i) assert.ok(Math.abs(q.t - came[i - 1].t - Math.max(mine[i - 1].kind === 'low' ? ROAD.apart : apart, Math.min(ROAD.most, (mine[i].t - mine[i - 1].t) * (apart / ROAD.apart)))) < 0.12, `${set}, stand ${k + 1}, hand ${seed}: ${(q.t - came[i - 1].t).toFixed(2)} for ${(mine[i].t - mine[i - 1].t).toFixed(2)}`); });
+      came.forEach((q, i) => { if (i) assert.ok(Math.abs(q.t - came[i - 1].t - Math.max(mine[i - 1].kind === 'low' ? ROAD.apart : apart, Math.min(ROAD.most, (mine[i].t - mine[i - 1].t) * (mine[i - 1].kind === 'low' ? 1 : apart / ROAD.apart)))) < 0.12, `${set}, stand ${k + 1}, hand ${seed}: ${(q.t - came[i - 1].t).toFixed(2)} for ${(mine[i].t - mine[i - 1].t).toFixed(2)}`); });
     }
     assert.ok(tunes.size >= (most === 3 ? 4 : 5), [...tunes].join('; '));
   }
@@ -164,6 +164,14 @@ test('IT IS BEHIND HIM: his lamps go out one by one, up to his back; he is held 
     const past = o.R.fires.log.filter((e) => e.what === 'past').map((e) => e.t); assert.equal(past.length, s.lamps.length); assert.ok(past[3] - past[2] < 0.2, `${set}: ${(past[3] - past[2]).toFixed(2)} s between the two`); if (set === 'normal') assert.ok(past[5] - past[4] > 0.6 && past[5] - past[4] < 1.3, `${(past[5] - past[4]).toFixed(2)}`);
     for (let i = 0; i < 40; i++) o.r.frame({}); assert.equal(q.dusk, null, 'it is light again behind him');
     const glow = o.R.fires.log.filter((e) => e.what === 'glow').map((e) => e.t); past.forEach((t, i) => assert.ok(t - glow[i] > FIRE.seen, `${set}: seen ${(t - glow[i]).toFixed(2)} s`));
+  }
+});
+test('his own tune, from both sides: it is at him in his own beat wherever he stands between the two darks', () => {
+  for (const off of [30, 140, 250]) {
+    const s = ROADS.normal[FIVE], o = road('normal'); o.r.safe = true; at(o, FIVE, s.x0 + 60); for (let i = 0; i < 60; i++) o.r.frame({ right: o.r.p.x < s.x0 + off - 4, left: o.r.p.x > s.x0 + off + 4 }); const x = o.r.p.x;
+    let n = 0; for (const k of ['low', 'high', 'high', 'low', 'high'] as const) { does(o, k); for (let i = 0; i < 16; i++) o.r.frame({}); } let hop = -99; while (o.R.fires.log.filter((e) => e.what === 'past' || e.what === 'touch').length < 5 && n++ < 900) { const p = o.r.p, a = fireAsks(o.R.fires.list, { x: p.x, y: s.floor, vx: 0, grounded: true, ducking: p.ducking }, 0.3); if (a?.act === 'hop' && p.grounded && n - hop > 8) hop = n; o.r.frame({ press: hop === n, jump: n - hop < 5, down: a?.act === 'duck' }); }
+    const t = o.R.fires.log.filter((e) => e.what === 'past' || e.what === 'touch').map((e) => e.t); assert.equal(t.length, 5); assert.ok(Math.abs(o.r.p.x - x) < 40); for (let i = 1; i < 5; i++) assert.ok(t[i] - t[i - 1] > s.apart! - 0.1, `at ${off}: ${(t[i] - t[i - 1]).toFixed(2)} s`);
+    assert.equal(o.R.fires.log.filter((e) => e.what === 'touch').length, 0, `at ${off}: who answers each is not hit`);
   }
 });
 test('two together: which had him comes again, alone, and the other lamp stays lit', () => {

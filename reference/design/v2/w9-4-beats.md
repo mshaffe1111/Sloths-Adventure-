@@ -1,3 +1,24 @@
+# 9-4 THE DRAKE'S DOORSTEP: the beats as they are since the second pass (ENG-W9FIRE, Sun 12-27)
+Harder by what it teaches, asked in new ways and together; Easy keeps the stair, the tunes and the five as they were.
+
+| # | Beat | What it asks | On Normal harder by |
+|---|---|---|---|
+| 1 | a low one | hop: it lights the lamp behind him | |
+| 2 | a high one | duck | (the second dark wall is gone) |
+| 3 | the block | where I stand is how high it flies | |
+| 4 | two cords | which one: the petal's, or the way | |
+| 5 | they do what I do | nothing flies till HE hops or ducks; two small lanterns want a low one, the tall lamp a high one | it asks him, and never does it for him |
+| 6 | **IT IS BEHIND ME (the turn)** | the lanterns by the way go out one by one up to his back; a light leaps over his head; he stands in the last of the light, dark on both sides. One from behind lights a lamp BEFORE him; then one from in front; then two at once, one from each side; at last a low one, and as he lands a high one from the other side | all of it (Easy: without the last pair) |
+| 7 | on the run | seven, was five; two of them have the next one close behind | a third longer |
+| 8 | the stair | each step lights its own lamp | under fire: every 1.2 s one, high, high, low, while he climbs too |
+| 9 | the light goes first | its tune stands in the dark, small till he has done it | two, three, three things (Easy: one, two, two) |
+| 10 | five, and they are mine | his own tune | it is dark behind him again: they come in turns from both sides, and quicker after a duck |
+| 11 | the slow coal | a small light at the pole shows where a tap would send it now; in the bowl, the light is big | |
+| 12 | who it was | two big eyes in the dark and a forgotten claw; they see him, blink, and are gone. Then WELCOME, GO AWAY as before | |
+
+---
+(The first plan, Sat 12-26:)
+
 # 9-4 THE DRAKE'S DOORSTEP, the whole level: the beats (ENG-W9FIRE, Sat 12-26, 1:20 PM ET; for the lead's GO)
 **In one sentence:** somebody in the dark does what I do, and what comes at me lights my way.
 **Whom he grows fond of, and the answer:** whoever sits in the dark. The little coal hops out of the last lamp and comes along.
