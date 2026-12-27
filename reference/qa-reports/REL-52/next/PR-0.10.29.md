@@ -12,6 +12,7 @@
 - **8-1 is kinder:** at the golden tree the leaves shake longer and wider, and the shadow waits while he reads Dot's card about the throw. On Easy the leaves give more time from the throw's lesson to the hollow, and Dot says how the throw goes before he has missed it.
 - **"Not one fall" in the journal is true now:** a fall that cost no heart (8-1) counts as a fall too.
 - **New medals no longer lie over a guardian's ending;** they stand on the end card, each once. In every world.
+- **On a slow line** 8-9 no longer opens under a pink sky before its gray wood comes; the night skies of 8-2, 8-4, 8-5 and 8-6 have their own waiting colours too.
 - **Four story lines:** Thornbark is an old sloth the roots grew over, and the Magma Drake is "he".
 - **What's New** (the lead's yes): "All of World 8 is new now! And 8-1's climbs are kinder on Easy." / "8-5: grab on, push off! A moth carries me from light to light. Sorry! ...SORRY!" / "8-9: I call three little cubs home. The moths hear me too! Shh, Dot's asleep." / "8-10: the Night-Wing Monarch! It's not a fight. She only wants to stay awake."
 
@@ -23,8 +24,9 @@
 | DIRECT-65, DIRECT-62 (`2a3fdb9478`) | 8-10; the old fight, her old sheets and its five tests are out |
 | ENG-W5T (`a219bd8222`, `4fc64eaa8d`) | 8-1's cures |
 | ENG-W6MUD (`3c2865141c`) | World 8 joined; no medal card over an ending; the Monarch's clock off. The level check walks 8-10's three rounds and asks what a fall costs off every floor's end (the lead's ruling) |
-| ENG-LIGHT (___) | 8-10 and 8-5 lighter to draw |
-| REL-52 | The clip check asks every level's end card and every guardian's ending, read out of the game, so a new world comes in by itself; every download of the repository in the two publishing files has a limit and one more try; version and What's New |
+| ENG-LIGHT (`92d928d021`; joined in `2ac39e2134`) | 8-10 and 8-5 lighter to draw |
+| ENG-W6A | The picture list names seven pictures only World 8's old generator drew: why they wait, and that they go in the next release |
+| REL-52 | The clip check asks every level's end card and every guardian's ending, read out of the game, so a new world comes in by itself; every download of the repository in the two publishing files has a limit and one more try; the waiting colours of World 8's skies; version and What's New |
 
 **Why the download has a limit now:** 0.10.28 was not published at the first attempt on 12-26. One job's download of the repository hung for 30 minutes on GitHub's machine; no test had failed. The first try is cut at 5 minutes (8 where the whole history is fetched), and a second begins from nothing. If that fails too, the job is red, as before. A test holds every download in both files to it.
 
@@ -33,31 +35,35 @@
 ## What was checked
 | What | On | Who | Result |
 |---|---|---|---|
-| The shared code read against 0.10.28 | `3c2865141c`, then the final tree: ___ | REL-52 | ___ |
-| Quick gates, times and the picture walk, before the starting push | ___ | REL-52 | ___ |
-| Own pictures late, turning, leaving, sound, Dot's help after real falls: 8-5, 8-9, 8-10 | ___ | REL-52 | ___ |
-| Wild thumbs, Normal and Easy | ___ | REL-52 | ___ |
-| A finished 0.10.28 save on the store build | ___ | REL-52 | ___ |
-| The clip check with its new part, and its time | ___ | REL-52 | ___ |
+| The shared code read against 0.10.28 | `3c2865141c`, `2ac39e2134`, `a7396dba4b` | REL-52 | nothing against it; no test skipped, no list of known faults grew (CHECKED) |
+| Types, generality, known lists, times, roadmap, picture sizes, coverage, build and chunk sizes, green check, 123 tests, the walk of 13 levels | `2ac39e2134` with REL-52's patch; the picture list, times, known lists and roadmap again on `a7396dba4b` | REL-52 | pass (CHECKED) |
+| The clip check with its new part | `3c2865141c` | REL-52 | 102 end cards at four phone sizes, ten endings (55 pages) both ways up: no breach, the planted faults caught; 670 s against 593 s without it, on one machine (CHECKED) |
+| Turning, leaving, coming back, sound: 8-5, 8-9, 8-10 | `2ac39e2134` | REL-52 | pass (CHECKED) |
+| Own pictures 20 to 22 s late | `2ac39e2134` | REL-52 | 8-5 and 8-10 wait for them; 8-9 opened under the wrong sky: cured, seen before and after (CHECKED) |
+| Wild thumbs, 30 runs of 4 minutes, Normal and Easy | `2ac39e2134` | REL-52 | no heart in 8-9; one in 8-5 on Normal; 8-10 costs hearts on Normal only, 88 in 20 minutes (5-10: 239, 7-10: 36), none on Easy (CHECKED) |
+| Two real falls in 8-5 | `2ac39e2134` | REL-52 | a heart each, back on his bank, Dot says what the light is for (CHECKED) |
+| A finished 0.10.28 save (100 stages, 48 finds, 99 trophies) on the store build | the final tree but for three tool files | REL-52 | 126 keys, none lost, none changed, no page error; the map shows all of World 8 with its stars and its new words (CHECKED) |
+| The test players' record on 1-1 | `2ac39e2134` | ENG-W6A | all 320 runs replay (REPORTED) |
 | Draw check and paint check of World 8's ten levels, both ways up | `1c524200ee` | ENG-W6MUD | PASS (REPORTED) |
 | 8-10 in the real game, from the map to World 9 | `1c524200ee` | ENG-W6MUD | upright on Normal 139 s, sideways on Easy 92 s, no heart lost, 9-1 open (REPORTED) |
 | No medal card over an ending, none lost, none twice | `3c2865141c` | ENG-W6MUD | 7-10, 8-10 and 10-10 by Skip; the old code is red (REPORTED) |
-| Played whole by touch, both ways up | ___ | the lead | ___ |
+| Played by touch, both ways up | `2ac39e2134`, the built pages | the lead | 8-10, all three rounds: 36, 58 and 56, 43 s, no heart lost, the level ends 14.0 s after the last page; 8-5 whole: 128.4 s upright, 122.5 s sideways, no miss (REPORTED) |
 | The full run of the frozen commit | ___ | GitHub | ___ |
 
 ## Play Store §6
 | # | Item | Proof |
 |---|---|---|
 | 1, 2 | Insets; Back on a new screen | clipcheck in run ___: ___; no new screen |
-| 3, 4 | Nothing sent, nothing loaded from the web | the store build of ___ |
-| 5 | Sound stops in the background | 8-5, 8-9, 8-10: ___ |
-| 6 | Leaving, coming back and rotating keep the place | the same three: ___ |
-| 7 | No dead ends | wild thumbs: ___; played home: ___ |
-| 8 | Saves survive | ___ |
+| 3, 4 | Nothing sent, nothing loaded from the web | the store build: "Store build check passed", no tracking, ads, collector, service worker or outside addresses (CHECKED) |
+| 5 | Sound stops in the background | 8-5, 8-9 and 8-10 (CHECKED) |
+| 6 | Leaving, coming back and rotating keep the place | the same three, turned both ways, sent away, brought back (CHECKED) |
+| 7 | No dead ends | wild thumbs, above: nobody lost a life or left the level (hearts were given back as they went); 8-5 and 8-10 played home by the lead (REPORTED), 8-9 by its builder: ___ |
+| 8 | Saves survive | the 0.10.28 save, above (CHECKED) |
 
 ## Not checked, and known
 - **No phone:** all of it in a browser of a phone's size.
 - The download's second try has not happened on GitHub yet; it cannot be tried without a hung machine.
 - 10-10's medals after its ending by taps: only by Skip (ENG-W6MUD).
+- Speed (ENG-LIGHT's numbers, REPORTED): the Monarch's book draws at about 1.4 of the bar's measure for 5 s, the closing lids and 8-5's first seconds at 1.22 to 1.24; he stands still in all three.
+- `candidate.yml` and `build-apk.yml` still download without a limit.
 - Small ones in 8-1 and 8-2 that the test players named and that are not cured by ENG-W6MUD: ___ (`reference/qa-reports/ENG-W6MUD/w8-join/TURNOVER.md`, "Open").
-- ___
