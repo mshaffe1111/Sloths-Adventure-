@@ -336,3 +336,14 @@ A number I give must say where it was measured from: "is not carried" was true 9
 | Planted: an ember that comes again when he steps back | caught (that WAS so at first: stepping back called them again, for ever) |
 
 **Seen, not mended:** upright the stump is out of the picture while he waits on the pale bark; the glow stands at the picture's edge.
+
+# 9-4 after READ-2's READY: two cures and the star (Sun 12-27, 7:15 PM ET): 88bd5f34a, `--toy w94p`
+| | What it is now | Test |
+|---|---|---|
+| No bump puts him out of a stand | once begun, a stand reaches 460 px back from where it begins, and 130 down off its step; the dark does not lift. A hop counts as his from 0.2 s after a bump (was 0.5: a child who hopped again at once was not answered) | bumped again and again from every place, 24 px apart, at each stand where he is free to stand anywhere (not the block, the cords, the stair; the turn holds him on both sides), both settings: never 3 s without an answer, and the lamps burn |
+| The slow coal is never behind the post | it comes down and rests 36 px before it at the least, on his near side | from 90 px before the post to 50 beyond it: a tap sends it by the lamp |
+| Third star | all seven lanterns on the run (`LampRoadPiece.star`); one that has him leaves its lantern dark, its petal in it | a hand that answers 0.15 to 0.4 s ahead lights all seven in one run, both settings; the child's thumb does on Easy, on Normal it misses the fifth |
+
+The star does nothing till 9-4 is joined. The card after the level when a star is missing (`WORDS_94.less`, for `stageClue.ts`): "Seven Lanterns": "Seven lanterns by the road, a flower in each. It flies to whoever lights it." It is shown also when only hearts cost him the star, so it says nothing that would not be true then.
+
+Child's thumb, built page, Normal: 142.1 s upright (one heart, at the stair), 139.8 s sideways (one, in the turn). fireLine 37, tapCoal + fireDraw + fonts 16 pass; tsc 0; generalitycheck PASS. Looked at both cured places, both ways up, set down by script.
