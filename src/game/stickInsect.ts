@@ -2,6 +2,8 @@
  * stickInsect — THE BRANCH HAS KNEES (ENG-W9FIRE; World 9, 9-3's second half). A marked branch (clawRoot.ts `tap`, `alive`) over the lava that is held up by nothing: it is a stick insect as long as a
  * tree, hanging by its long legs from the leaves above, stiff with fright. Embers come along it, over or under, as along every branch; he gets out of their way as he has learned to. ONE THAT RUNS PAST HIM TO ITS TAIL TICKLES
  * IT: it giggles, and takes a step, with him on it. One that has him goes out on him: no giggle, no step, and no heart: the step is what it costs. So he crosses by playing well. It is never burnt, and it opens its eyes a little wider with every step.
+ * ON NORMAL ITS HELP COSTS (the lead, 12-27): the first that has him at a step only bumps him, the second in a row costs a heart, and then it takes that one step by itself, frightened, not laughing; the next step asks him again. A tap that
+ * does not get him out of the way (`wrongTap`) it answers at once: it flinches. On Easy nothing costs a heart, and who has missed often is helped sooner.
  * Whoever gets off too soon is fetched: it walks back for him. One may `come` later, let itself down out of the leaves where there is no way on, and be the way: nothing to do, nothing to lose. It is one he has ridden: that one
  * climbs into its leaves behind him first, so there are never two of it.
  * SPARKS RAIN out of the high leaves (`hat`; `both`: and an ember from below as well): it holds its leaf open over its back, by its head, and there he is dry. Sparks on the leaf are fun: it takes its step.
@@ -36,7 +38,7 @@ export const STICK = {
   /** it giggles so long, then it steps so long (s); the next one sets off as it steps, and where it runs on the same side as the last, at once, with no glow: nobody waits, and he is out of its way already */
   giggles: 0.15, step: 0.5,
   /** hit once: the next one glows so much longer (s); twice: none comes, it goes by itself */
-  kind: 1, wait: 0.7, lets: 2, /** quiet help: he has missed so often of late, and it goes by itself after one miss, not two; so often, and it takes its next step of itself, nothing comes, and that counts so many back */ tired: 2, keeps: 4, gift: 2,
+  kind: 1, wait: 0.7, lets: 2, /** a tap that does him no good: it flinches so long (s) */ flinch: 0.3, /** quiet help, on Easy: he has missed so often of late, and it goes by itself after one miss, not two; so often, and it takes its next step of itself, nothing comes, and that counts so many back */ tired: 2, keeps: 4, gift: 2,
   /** he is off it so long, on the side it came from, before it goes back for him (s), a step in so long */
   fetch: 1.1, back: 0.28,
   /** a hop on it is not off it: off it is longer than this (s) */
@@ -55,14 +57,19 @@ export const STICK = {
   leaves: 112, hides: 98, past: 90, climb: 0.8, down: 1,
 } as const;
 export interface Stick { k: number; phase: 'waits' | 'ember' | 'giggles' | 'steps' | 'back' | 'home' | 'afraid' | 'creeps' | 'over' | 'climbs' | 'up' | 'down'; t: number; hits: number; /** px it has gone from where it was laid */ dx: number; from: number; /** px it hangs over its place */ lift: number; /** he has been off it so long (s) */ off: number;
+  /** on Easy who misses often is helped sooner, and nothing costs a heart; this step is help, not his */ easy: boolean; helped: boolean;
   /** which of its two ways it is on; the furthest step he has had there; where it began there (px from where it was laid); how high it must be to be out of sight */ part: 0 | 1; won: number; /** how often he has missed of late: each step he has at the first go counts one back */ missed: number; base: number; up: number }
-export const newStick = (r: StickRow, up: number = STICK.leaves + STICK.hides): Stick => ({ k: 0, phase: r.comes ? 'up' : r.steps.length ? 'waits' : 'home', t: 0, hits: 0, dx: 0, from: 0, lift: r.comes ? up : 0, off: 9, part: 0, won: 0, missed: 0, base: 0, up });
+export const newStick = (r: StickRow, up: number = STICK.leaves + STICK.hides, easy = true): Stick => ({ easy, helped: false, k: 0, phase: r.comes ? 'up' : r.steps.length ? 'waits' : 'home', t: 0, hits: 0, dx: 0, from: 0, lift: r.comes ? up : 0, off: 9, part: 0, won: 0, missed: 0, base: 0, up });
 /** the steps it is taking now */
 export const stepsOf = (r: StickRow, s: Pick<Stick, 'part'>): readonly Side[] => (s.part && r.next ? r.next.steps : r.steps);
 const smooth = (u: number) => { const v = Math.max(0, Math.min(1, u)); return v * v * (3 - 2 * v); };
 /** its next step costs him nothing: he has missed so often */
-export const free = (s: Pick<Stick, 'missed'>): boolean => s.missed >= STICK.keeps;
-export type StickEvent = 'send' | 'giggles' | 'step' | 'home' | 'afraid' | 'dares' | 'over' | 'climbs' | 'comes' | 'down' | 'back';
+export const free = (s: Pick<Stick, 'missed' | 'easy'>): boolean => s.easy && s.missed >= STICK.keeps;
+/** does what has him now cost a heart: not on Easy, and not the first at a step */
+export const costs = (s: Pick<Stick, 'hits' | 'easy'>): boolean => !s.easy && s.hits > 0;
+/** HE HAS TAPPED, and is on his way to side `to` (1: on top): does that leave him in the way of the one that is coming, or was nothing coming at all? `next`: the side of the next that has yet to go by him, `rain`: sparks come (his place under its leaf is what counts then) */
+export const wrongTap = (to: 1 | -1, next: 1 | -1 | null, rain: boolean): boolean => (next === null ? !rain : next === to);
+export type StickEvent = 'send' | 'giggles' | 'helps' | 'step' | 'home' | 'afraid' | 'dares' | 'over' | 'climbs' | 'comes' | 'down' | 'back';
 /** where he is, for one that is afraid or brave: his x, does he stand on ground, and its own two ends where it was laid */
 export interface StickHim { x: number; stands: boolean; /** he hangs under his branch: one is coming on top */ hangs: boolean; x0: number; x1: number }
 /** one step in time. `on`: he is on it, or hangs from it; `behind`: he is on the side it came from, off it; `ember`: what became of the one it sent: gone by him ('past'), gone out on him ('touch'); `come`: its moment is here; `go`: he is past it, and it is wanted elsewhere */
@@ -96,11 +103,11 @@ export function stepStick(s: Stick, r: StickRow, dt: number, on: boolean, behind
       if (!on) { if (behind && s.k > 0 && s.t > STICK.fetch) { s.k--; s.from = s.dx; go('back'); return 'back'; } if (!behind) s.t = Math.min(s.t, STICK.fetch); return null; }
       if (s.k < s.won && s.t >= 0.15) { s.hits = 0; s.from = s.dx; go('steps'); return 'step'; }
       if (s.t < (s.k || s.hits ? STICK.rest : STICK.first)) return null;
-      if (s.hits >= STICK.lets - (s.missed >= STICK.tired ? 1 : 0)) { s.hits = 0; go('giggles'); return 'giggles'; }
+      if (s.hits >= STICK.lets - (s.easy && s.missed >= STICK.tired ? 1 : 0)) { s.hits = 0; s.helped = true; go('giggles'); return 'helps'; }
       go('ember'); return 'send';
     case 'ember':
       if (ember === 'touch') { s.hits++; s.missed = Math.min(STICK.keeps, s.missed + 1); go('waits'); return null; }
-      if (ember === 'past' && s.off <= STICK.gone) { if (!s.hits) s.missed = Math.max(0, s.missed - 1); s.hits = 0; go('giggles'); return 'giggles'; }
+      if (ember === 'past' && s.off <= STICK.gone) { s.helped = false; if (!s.hits) s.missed = Math.max(0, s.missed - 1); s.hits = 0; go('giggles'); return 'giggles'; }
       // (he has got off: one that goes by him there tickles nobody, and nothing waits for it. A hop is not off)
       if (s.off > STICK.gone || s.t > 6) go('waits');
       return null;
@@ -112,7 +119,7 @@ export function stepStick(s: Stick, r: StickRow, dt: number, on: boolean, behind
       s.dx = s.from + way * stride;
       if (way > 0) { s.k++; if (s.k >= steps.length) { s.won = s.k; go('home'); return 'home'; } }
       if (way > 0 && s.k < s.won) { s.from = s.dx; go('steps'); return 'step'; }
-      if (way > 0) { s.won = s.k; if (free(s)) { s.missed -= STICK.gift; s.hits = 0; go('giggles'); return 'giggles'; } go('ember'); } else { go('waits'); s.t = STICK.fetch; } // (back step after step, till it is with him)
+      if (way > 0) { s.won = s.k; if (free(s)) { s.missed -= STICK.gift; s.hits = 0; s.helped = true; go('giggles'); return 'helps'; } go('ember'); } else { go('waits'); s.t = STICK.fetch; } // (back step after step, till it is with him)
       return null;
     }
   }

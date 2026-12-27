@@ -35,7 +35,14 @@ const branch = ([x0, x1]: readonly [number, number] | readonly number[], y: numb
 const alive = ([x0, x1]: readonly [number, number] | readonly number[]): ClawRootRow => ({ x0, x1, y: T.y, roll: true, catch: true, tap: true, speed: 215, alive: true });
 /** where each ember meets him, if he runs: it comes out `ahead` past where he is then */
 const ember = (branchNo: number, side: 1 | -1, at: number, to: number): EmberRow['embers'][number] => ({ branch: branchNo, side, from: at + T.ahead, to, ahead: T.ahead });
-export function level93Layout(_s: Setting): DirectLayout {
+/** one after the other, by where he is as each sets off: on top (1), or along the underside (-1) */
+type Come = readonly [side: 1 | -1, at: number];
+/** BEAT 5 AND BEAT 8, on Easy one at a time, about a second apart. On Normal, once he has had one of each alone, IN TWOS: over, and at once under, and the other way round; and last of all three (the lead, 12-27). `TWO`: he is so far on as the second sets off (px) */
+export const TWO = 152;
+export const comes93 = (s: Setting): { five: readonly Come[]; alone: readonly Come[] } => (s === 'easy'
+  ? { five: [[1, 4590], [-1, 4870], [1, 5140], [1, 5380], [-1, 5630]], alone: [[1, 10208], [-1, 10442], [1, 10662], [1, 10902], [-1, 11142], [-1, 11380], [-1, 11610]] }
+  : { five: [[1, 4590], [-1, 4850], [1, 5110], [-1, 5110 + TWO], [-1, 5520], [1, 5520 + TWO]], alone: [[1, 10208], [-1, 10442], [1, 10680], [-1, 10680 + TWO], [-1, 11050], [1, 11050 + TWO], [-1, 11390], [1, 11390 + TWO], [-1, 11390 + 2 * TWO]] });
+export function level93Layout(s: Setting): DirectLayout {
   const rock = (x0: number, x1: number, y: number = T.y): Floor => ({ x0, x1, y, style: 'moss_stone' }), leaves = (x0: number, x1: number, y: number, up: number = T.roof): Floor => ({ x0, x1, y: y - up - T.leaves, thin: T.leaves, style: 'moss_stone', roof: true });
   const flag = (x: number, floor: number) => ({ x, floor }), beat = (name: string, x0: number, x1: number, b: Omit<Beat, 'name' | 'x0' | 'x1'>): Beat => ({ name, x0, x1, ...b }) as Beat;
   // (what holds the branches: great trunks behind them, up out of the picture)
@@ -56,9 +63,9 @@ export function level93Layout(_s: Setting): DirectLayout {
             ember(2, 1, 2790, 2700), ember(3, -1, 2790, 2610),
             // (the stump: one out of it along the top; then one from below, there about as long after him as black bark holds)
             { branch: 4, side: 1, from: T.stump[0] - 20, to: 3530, ahead: 470 }, { branch: 4, side: -1, from: 4410, to: 3530, ahead: 610 },
-            ember(5, 1, 4590, 4516), ember(5, -1, 4870, 4516), ember(5, 1, 5140, 4516), ember(5, 1, 5380, 4516), ember(5, -1, 5630, 4516),
+            ...comes93(s).five.map(([side, at]) => ember(5, side, at, 4516)),
             // (alone: it looks after him)
-            ...([[1, 10208], [-1, 10442], [1, 10662], [1, 10902], [-1, 11142], [-1, 11380], [-1, 11610]] as const).map(([side, at]) => ember(8, side, at, 10052)),
+            ...comes93(s).alone.map(([side, at]) => ember(8, side, at, 10052)),
           ],
         },
       }),

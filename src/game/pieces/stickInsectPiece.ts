@@ -7,8 +7,8 @@ import type { ClawRoot } from '../clawRoot.ts';
 import { isTop } from '../clawRoot.ts';
 import { branchLeaves, drawGlow, EMBER, Sparks } from '../emberArt.ts';
 import { FIRE, type Fire } from '../fireLine.ts';
-import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
-import { atOnce, dry, free, newStick, rainOver, rains, sideOf, STICK, stepsOf, stepStick, type Stick, type StickHim, type StickRow } from '../stickInsect.ts';
+import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+import { atOnce, costs, dry, free, newStick, rainOver, rains, sideOf, STICK, stepsOf, stepStick, type Stick, type StickHim, type StickRow, wrongTap } from '../stickInsect.ts';
 import type { Platform } from '../types.ts';
 import { Fires, type FireEvent } from './firePiece.ts';
 
@@ -30,7 +30,7 @@ export class StickInsectPiece implements StagePiece {
   readonly runs: Stick[];
   readonly fires: Fires;
   readonly sparks = new Sparks();
-  readonly log: Array<{ t: number; what: 'giggles' | 'step' | 'home' | 'afraid' | 'dares' | 'over' | 'climbs' | 'down' | 'back' | 'rain' | 'wet'; row: number; k: number }> = [];
+  readonly log: Array<{ t: number; what: 'giggles' | 'helps' | 'no' | 'step' | 'home' | 'afraid' | 'dares' | 'over' | 'climbs' | 'down' | 'back' | 'rain' | 'wet'; row: number; k: number }> = [];
   readonly heard: string[] = [];
   private readonly mine = new Map<Fire, number>();
   /** what rains on each now; and how far each has its leaf open (0..1) */
@@ -46,10 +46,15 @@ export class StickInsectPiece implements StagePiece {
   private readonly was: Array<{ dx: number; lift: number }>;
   /** how wide its eyes are open now, as drawn */
   private readonly eyes: number[];
-  constructor(readonly rows: readonly StickRow[], readonly roots: readonly ClawRoot[], platforms: readonly Platform[]) {
+  /** a tap that did him no good: how long since, by insect (s); and where he was the step before: on top or under, how high, and is he on his way up */
+  private readonly flinch: number[];
+  private tapped: { side: 1 | -1 | 0; y: number; rises: boolean } = { side: 0, y: 0, rises: false };
+  /** a spark that costs a heart */
+  private ow: PieceHurt | null = null;
+  constructor(readonly rows: readonly StickRow[], readonly roots: readonly ClawRoot[], platforms: readonly Platform[], easy: boolean) {
     this.roofs = platforms.filter((q) => q.roof).map((q) => ({ x0: q.x, x1: q.x + q.width, y: q.y + q.height }));
     this.rain = rows.map(() => []); this.brolly = rows.map(() => 0); this.due = rows.map(() => ({ ember: false, rain: false, hit: false }));
-    this.runs = rows.map((r) => newStick(r)); this.fate = rows.map(() => null); this.eyes = rows.map(() => 0); this.was = rows.map(() => ({ dx: 0, lift: 0 }));
+    this.runs = rows.map((r) => newStick(r, undefined, easy)); this.flinch = rows.map(() => 9); this.fate = rows.map(() => null); this.eyes = rows.map(() => 0); this.was = rows.map(() => ({ dx: 0, lift: 0 }));
     this.home = roots.map((r) => { let h = homes.get(r); if (!h) homes.set(r, (h = { x0: r.x0, x1: r.x1, y: r.y, tops: (r.tops ?? []).map((t) => ({ x0: t.x0, x1: t.x1 })) })); return h; });
     this.plats = roots.map((r) => platforms.filter((q) => isTop(r, q.id)).map((q) => ({ q, x: this.home[roots.indexOf(r)].tops[(r.tops ?? []).findIndex((t) => t.id === q.id)]?.x0 ?? q.x })));
     this.fires = new Fires((q, what) => this.told(q, what));
@@ -81,13 +86,14 @@ export class StickInsectPiece implements StagePiece {
   }
   step(dt: number, host: PieceHost) {
     const p = host.player;
-    this.fires.step(dt, host); this.sparks.step(dt);
+    this.ow = null; this.fires.step(dt, host); this.sparks.step(dt); this.taps(dt, host);
     this.rows.forEach((w, i) => {
       const s = this.runs[i], r = this.roots[i], on = this.has(i, host), x0 = s.dx;
       const ev = stepStick(s, w, dt, !!on, !on && p.x < (r.x0 + r.x1) / 2, this.fate[i], !!w.comes && !!host.had?.(w.comes.on) && !['home', 'climbs'].includes(this.runs[w.comes.was].phase) && this.runs[w.comes.was].part === (this.rows[w.comes.was].next ? 1 : 0), !on && p.x > r.x1 + STICK.past && this.rows.some((q) => q.comes?.was === i) && (!w.next || s.part === 1), Object.assign(this.him, { x: p.x, stands: p.grounded, hangs: !!p.hanging, x0: this.home[i].x0, x1: this.home[i].x1 }));
       if (s.phase !== 'steps' && s.phase !== 'giggles') this.fate[i] = null;
       if (ev === 'send') this.send(i, s.k, host);
-      else if (ev === 'giggles') { this.log.push({ t: host.t, what: 'giggles', row: i, k: s.k }); this.say('giggles', () => sound.playRoadStep(14 + 2 * s.k)); host.moment?.(STICK_MOMENTS.giggles); }
+      else if (ev === 'helps' && !s.easy) { this.log.push({ t: host.t, what: 'helps', row: i, k: s.k }); this.say('helps', () => sound.playRoadStep(1)); }
+      else if (ev === 'giggles' || ev === 'helps') { this.log.push({ t: host.t, what: 'giggles', row: i, k: s.k }); this.say('giggles', () => sound.playRoadStep(14 + 2 * s.k)); host.moment?.(STICK_MOMENTS.giggles); }
       else if (ev === 'step' || ev === 'back' || ev === 'climbs' || ev === 'over') { this.log.push({ t: host.t, what: ev, row: i, k: s.k }); this.say('step', () => sound.playPuzzle('land')); if (ev === 'step') { this.fate[i] = null; if (s.k + 1 < stepsOf(w, s).length && s.k + 1 >= s.won && !free(s)) this.send(i, s.k + 1, host); } }
       else if (ev === 'home' || ev === 'down') { this.log.push({ t: host.t, what: ev, row: i, k: s.k }); this.say(ev, () => sound.playRoadStep(19)); host.moment?.(ev === 'home' ? STICK_MOMENTS.home : STICK_MOMENTS.down); }
       else if (ev === 'afraid' || ev === 'dares') { this.log.push({ t: host.t, what: ev, row: i, k: s.k }); this.say(ev, () => sound.playRoadStep(ev === 'afraid' ? 2 : 14)); host.moment?.(ev === 'afraid' ? STICK_MOMENTS.afraid : STICK_MOMENTS.dares); }
@@ -112,7 +118,7 @@ export class StickInsectPiece implements StagePiece {
     if (rains(what)) { this.rain[i] = rainOver(r.x0 + on, r.x1 + on).map((q) => ({ x: q.x, y: r.y - this.up(q.x, r.y), wait: q.wait + (s.hits >= STICK.kind ? STICK.wait : 0), phase: 'glow', t: 0 })); this.log.push({ t: host.t, what: 'rain', row: i, k }); this.say('rain', () => sound.playRoadStep(6)); }
     if (what === 'hat') return;
     // (with rain: it comes under him as the first sparks are down)
-    const q = this.fires.send({ kind: 'low', side, y: side > 0 ? r.y : r.y + r.thick, from: r.x1 + on + STICK.ahead, to: r.x0 - 30, speed: STICK.speed, teach: true, ...(s.hits >= STICK.kind || what === 'both' ? { wait: STICK.wait } : {}) }, host);
+    const q = this.fires.send({ kind: 'low', side, y: side > 0 ? r.y : r.y + r.thick, from: r.x1 + on + STICK.ahead, to: r.x0 - 30, speed: STICK.speed, ...(costs(s) ? {} : { teach: true as const }), ...(s.hits >= STICK.kind || what === 'both' ? { wait: STICK.wait } : {}) }, host);
     if (s.phase === 'steps' && atOnce(steps, k)) { q.phase = 'fly'; q.t = 0; }
     this.mine.set(q, i);
   }
@@ -132,10 +138,20 @@ export class StickInsectPiece implements StagePiece {
       else if (q.y >= r.y - 4) { this.sparks.burst(q.x, r.y - 4, 3, 70); q.t = 99; }
     }
     this.rain[i] = list.filter((q) => q.t < 99);
-    if (hit) { this.log.push({ t: host.t, what: 'wet', row: i, k: this.runs[i].k }); this.say('wet', () => sound.playHitImpact(false)); host.toss?.(FIRE.bumpY * 0.6, 0); this.due[i].hit = true; this.tally(i); }
+    if (hit) { this.log.push({ t: host.t, what: 'wet', row: i, k: this.runs[i].k }); this.say('wet', () => sound.playHitImpact(false)); if (costs(this.runs[i])) this.ow = { amount: 1, fromX: p.x, hold: true }; else host.toss?.(FIRE.bumpY * 0.6, 0); this.due[i].hit = true; this.tally(i); }
     else if (!this.rain[i].length && this.due[i].rain) { this.due[i].rain = false; this.tally(i); }
   }
-  hurts() { return this.fires.hurts(); }
+  hurts() { return this.fires.hurts() ?? this.ow; }
+  /** he taps, and turns over: at once it knows whether that does him any good. If not it flinches, with a low note: never only silence */
+  private taps(dt: number, host: PieceHost) {
+    const p = host.player, was = this.tapped; this.flinch.forEach((q, i) => { this.flinch[i] = q + dt; });
+    const i = this.rows.findIndex((_, k) => this.has(k, host) !== null), at = i < 0 ? null : this.has(i, host), side = at === 'on' ? 1 : at === 'under' ? -1 : 0, rises = side < 0 && p.y < was.y - 1, to: 1 | -1 | 0 = side < 0 && was.side > 0 ? -1 : rises && was.side < 0 && !was.rises ? 1 : 0;
+    this.tapped = { side, y: p.y, rises: rises || (was.rises && side < 0 && p.y <= was.y) };
+    if (!to || i < 0 || !['waits', 'ember', 'giggles', 'steps'].includes(this.runs[i].phase)) return;
+    const next = this.fires.list.filter((q) => this.mine.get(q) === i && q.phase !== 'gone' && !q.past && q.x > p.x - 20).sort((a, b) => a.x - b.x)[0];
+    if (!wrongTap(to, next ? next.spec.side : null, this.raining(i))) return;
+    this.flinch[i] = 0; this.log.push({ t: host.t, what: 'no', row: i, k: this.runs[i].k }); this.say('no', () => sound.playRoadStep(0));
+  }
   guideDangers(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) { this.fires.guideDangers(out); }
   /** put back: one he had not got across on is back at its own side */
   respawn(host: PieceHost) {
@@ -159,7 +175,7 @@ export class StickInsectPiece implements StagePiece {
     this.rows.forEach((w, i) => {
       const s = this.runs[i], r = this.roots[i];
       if (s.phase === 'up' || r.x1 < v.x - 160 || r.x0 > v.x + v.w + 160) return;
-      const g = s.phase === 'giggles' ? Math.sin(s.t * 70) * 2.5 : 0, y = r.y + g, mid = y + r.thick / 2, L = r.x1 - r.x0, home = this.home[i].y, off = s.phase === 'climbs' || s.phase === 'down', shake = s.phase === 'afraid' ? Math.sin(t * 47) * 1.6 : 0;
+      const no = this.flinch[i] < STICK.flinch ? Math.sin((Math.PI * this.flinch[i]) / STICK.flinch) : 0, g = (s.phase === 'giggles' && !s.helped ? Math.sin(s.t * 70) * 2.5 : 0) + 7 * no, y = r.y + g, mid = y + r.thick / 2, L = r.x1 - r.x0, home = this.home[i].y, off = s.phase === 'climbs' || s.phase === 'down', shake = s.phase === 'afraid' ? Math.sin(t * 47) * 1.6 : 0;
       // its legs, up into the leaves: a knee in each, bent the more the longer it has not moved; in a step they swing one after the other
       ctx.save(); ctx.beginPath(); if (off) { ctx.rect(r.x0 - 200, home - s.up + STICK.hides, L + 400, 900); ctx.clip(); } ctx.translate(shake, 0); // (what is up in the leaves is not seen; and it shivers)
       ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -180,7 +196,7 @@ export class StickInsectPiece implements StagePiece {
       branchLeaves(ctx, { x0: r.x0, x1: r.x1, y }, r.x0, r.x1, t, this.fires.list.some((q) => this.mine.get(q) === i));
       // its head, its feelers, its eyes: shut tight, and wider with every step
       // (one that comes for him comes face first: its head is at his side)
-      const turned = w.comes ? -1 : 1, hx = r.x1 + 16, hy = mid - 2, e = this.eyes[i], look = turned * Math.max(-1, Math.min(1, (host.player.x - (w.comes ? r.x0 - 16 : hx)) / 200));
+      const turned = w.comes ? -1 : 1, hx = r.x1 + 16, hy = mid - 2, e = this.eyes[i] * (1 - 0.95 * no) * (s.helped && !s.easy && (s.phase === 'giggles' || s.phase === 'steps') ? 0.1 : 1), look = turned * Math.max(-1, Math.min(1, (host.player.x - (w.comes ? r.x0 - 16 : hx)) / 200));
       if (turned < 0) { ctx.translate(r.x0 + r.x1, 0); ctx.scale(-1, 1); }
       ctx.strokeStyle = DARK; ctx.lineWidth = 3; for (const d of [-1, 1]) { ctx.beginPath(); ctx.moveTo(hx + 10, hy - 8); ctx.quadraticCurveTo(hx + 34, hy - 30 + 8 * d, hx + 58 + 5 * Math.sin(t * 3 + d), hy - 34 + 16 * d); ctx.stroke(); }
       ctx.fillStyle = DARK; ctx.beginPath(); ctx.ellipse(hx, hy, 27, 23, 0, 0, 7); ctx.fill(); ctx.fillStyle = BODY; ctx.beginPath(); ctx.ellipse(hx, hy, 24, 20, 0, 0, 7); ctx.fill();
@@ -188,7 +204,7 @@ export class StickInsectPiece implements StagePiece {
         if (e < 0.08) { ctx.strokeStyle = DARK; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(hx + d - 6, hy - 5); ctx.lineTo(hx + d + 1, hy - 2); ctx.lineTo(hx + d - 6, hy + 2); ctx.stroke(); continue; }
         ctx.fillStyle = '#f3ecd8'; ctx.beginPath(); ctx.ellipse(hx + d, hy - 3, 8, 8.5 * Math.min(1, e + 0.12), 0, 0, 7); ctx.fill(); ctx.fillStyle = '#17120e'; ctx.beginPath(); ctx.ellipse(hx + d + 3 * look, hy - 3, 3.6, Math.min(4.4, 8 * e), 0, 0, 7); ctx.fill();
       }
-      if (s.phase === 'home' || s.phase === 'giggles') { ctx.strokeStyle = DARK; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(hx + 1, hy + 5, 7, 0.2, Math.PI - 0.2); ctx.stroke(); }
+      if (s.phase === 'home' || (s.phase === 'giggles' && (s.easy || !s.helped))) { ctx.strokeStyle = DARK; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(hx + 1, hy + 5, 7, 0.2, Math.PI - 0.2); ctx.stroke(); }
       if (w.leaf) this.hat(ctx, hx, hy, y, this.brolly[i] * this.brolly[i] * (3 - 2 * this.brolly[i]), t, s.phase === 'afraid');
       ctx.restore();
     });
@@ -212,4 +228,4 @@ export class StickInsectPiece implements StagePiece {
     }
   }
 }
-export const STICK_INSECT_PIECE: PieceKind = { id: 'stick', start: (stage, host) => (stage.sticks?.length ? new StickInsectPiece(stage.sticks, stage.sticks.map((q) => stage.clawRoots![q.branch]), host.platforms) : null) };
+export const STICK_INSECT_PIECE: PieceKind = { id: 'stick', start: (stage, host) => (stage.sticks?.length ? new StickInsectPiece(stage.sticks, stage.sticks.map((q) => stage.clawRoots![q.branch]), host.platforms, host.easy) : null) };

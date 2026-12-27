@@ -4,7 +4,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { sound } from './audio.ts';
 import { chairToy, onChairToy } from './direct/chairsToy.ts';
-import { LEVEL_93, level93Layout, S93 as T } from './direct/level93.ts';
+import { comes93, LEVEL_93, level93Layout, S93 as T, TWO } from './direct/level93.ts';
+import { CLAW } from './clawRoot.ts';
 import { BRANCH, emberFaults } from './emberBranch.ts';
 import type { EmberBranchPiece } from './pieces/emberBranchPiece.ts';
 import { REACH_FIRE, RealReach } from './realReach.ts';
@@ -63,8 +64,19 @@ test('who never moves out of the way loses three hearts of five to the embers of
   assert.deepEqual(run(BRANCH.spares), { hp: BRANCH.spares, sent: 0 });
   assert.equal(run(5).hp, BRANCH.spares);
 });
+test('IN TWOS, on Normal only: over, and at once under, or the other way round, and last of all three; never before he has had one from each side alone; each finds him on its own branch, with time to turn over between them; a sure hand loses nothing', () => {
+  const easy = comes93('easy'), hard = comes93('normal'), gaps = (q: ReadonlyArray<readonly [number, number]>) => q.slice(1).map((a, i) => a[1] - q[i][1]);
+  for (const q of [easy.five, easy.alone]) assert.ok(gaps(q).every((g) => g >= 220), 'Easy: one at a time');
+  for (const [q, end] of [[hard.five, T.b4[1]], [hard.alone, T.b5[1]]] as const) {
+    const g = gaps(q), first = g.indexOf(TWO); assert.ok(g.filter((a) => a === TWO).length >= 2); assert.ok(new Set(q.slice(0, first).map((a) => a[0])).size === 2, 'one of each alone, first'); g.forEach((a, i) => { assert.ok(a === TWO || a >= 184); if (a === TWO) assert.notEqual(q[i][0], q[i + 1][0], 'two that come together come on both sides'); });
+    for (const [, at] of q) assert.ok(at + (T.ahead * 215) / (215 + BRANCH.speed) < end - 20, `the one at ${at} finds him past the branch`);
+  }
+  assert.ok(TWO / 215 >= CLAW.roll + 0.3, `${(TWO / 215).toFixed(2)} s between them`);
+  for (const who of ['late', 'child'] as const) { const o = on('normal'), hand = handFor(who); let n = 0; const hp = o.r.p.hp; while (!won(o.r.e as never) && n++ < 30 * 190) o.r.frame(hand(o.r.e as never)); assert.equal(o.B.fires.log.filter((q) => q.what === 'touch').length, 0, who); assert.equal(o.r.p.hp, hp); }
+});
 test('three thumbs to the door, both settings; the search player too, with no trap; and the bots; planted: a bot that reads no ember loses far more', () => {
-  for (const set of SETS) for (const who of WHO) { const o = on(set), hand = handFor(who); let n = 0; while (!won(o.r.e as never) && n++ < 30 * 190) o.r.frame(hand(o.r.e as never)); assert.ok(won(o.r.e as never), `${set} ${who}: at ${Math.round(o.r.p.x)}`); assert.ok(!o.r.died); }
+  for (const set of SETS) for (const who of WHO) { if (set === 'normal' && who === 'never') continue; /* (it taps blindly: stickInsect.test.ts) */ const o = on(set), hand = handFor(who); let n = 0; while (!won(o.r.e as never) && n++ < 30 * 190) o.r.frame(hand(o.r.e as never)); assert.ok(won(o.r.e as never), `${set} ${who}: at ${Math.round(o.r.p.x)}`); assert.ok(!o.r.died); }
+  { const e = onChairToy(LEVEL_93, level93Layout, 'easy', () => new RealReach(LEVEL_93, 1).search()); assert.ok(e.exitReached, 'Easy'); assert.deepEqual(e.traps.map((a) => a.key), []); }
   const r = onChairToy(LEVEL_93, level93Layout, 'normal', () => new RealReach(LEVEL_93, 1).search()); assert.ok(r.exitReached); assert.deepEqual(r.traps.map((a) => a.key), []); assert.deepEqual(r.missed.map((c) => `${c.type} ${Math.round(c.x)}`), []); assert.ok(![...r.reached.values()].some((a) => a.kind === 'p' && a.a! < 6100 && a.y! < T.y - 100), 'nobody walks along on top of the leaves, over it all'); assert.ok(r.notes.some((n) => /stump.*on: under it/.test(n)));
   REACH_FIRE.flips = false; try { assert.ok(!onChairToy(LEVEL_93, level93Layout, 'normal', () => new RealReach(LEVEL_93, 1).search()).exitReached, 'planted: a search that cannot flip stays before the stump'); } finally { REACH_FIRE.flips = true; }
   const sees = fireRun('middle', 'normal', 1, LEVEL_93, level93Layout); assert.ok(sees.pass, JSON.stringify(sees.rescueWhat)); const K = BRANCH as { spares: number }, was = K.spares; K.spares = 0; /* (its mercy would hide how much a blind one loses) */ FIRE_SKILL.reads = false; try { assert.ok(fireRun('middle', 'normal', 1, LEVEL_93, level93Layout).hits >= sees.hits + 3); } finally { FIRE_SKILL.reads = true; K.spares = was; }

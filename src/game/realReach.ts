@@ -1710,15 +1710,19 @@ export class RealReach {
     sticks?.runs.forEach((s, i) => {
       const r = sticks.roots[i], id = r.tops![0].id, pl = sim.platforms.find((q) => q.id === id)!, a = [...this.reached.values()].findLast((q) => q.kind === 'p' && q.id === id && q.a! < r.x1 && q.b! > r.x0), next = sticks.rows[i].next;
       // (it was afraid, and he has gone first: on the ground over there he waits, and it comes and lies down as his way on)
-      if (next && !s.part && ['home', 'afraid', 'creeps', 'over'].includes(s.phase)) {
-        const g = this.standingNear(next.lands[0] + 60, next.lands[1] - 40, r.y, 40);
+      // (or it has done so already, while he tried his ways over there)
+      if (next && !this.stumps.has(`stick:${i}:dared`) && (s.part || ['home', 'afraid', 'creeps', 'over'].includes(s.phase))) {
+        const g = [...this.reached.values()].find((q) => q.kind === 'p' && Math.abs(q.y! - r.y - s.lift) < 40 && q.b! > next.lands[0] + 4 && q.a! < next.lands[1]);
         if (!g || !REACH_FIRE.rides) return;
-        sim.stand((next.lands[0] + next.lands[1]) / 2, r.y);
+        this.stumps.add(`stick:${i}:dared`);
+        sim.stand((next.lands[0] + next.lands[1]) / 2, r.y + s.lift);
         for (let f = 0; f < 30 * 25 && !s.part; f++, this.frames++) sim.frame({});
         this.notes.push(`stick insect ${i + 1}: ${s.part ? 'it dared' : 'it did not come'}`);
         if (s.part) { this.stretches.delete(id); this.openArea.clear(); this.add(this.standAnchor(pl, r.x0 + 40), g.key); changed = true; }
         return;
       }
+      // (it has gone across with him while he tried his ways on it: he can get off there all the same)
+      if (s.phase === 'home' && !sticks.rows[i].comes && REACH_FIRE.rides && !this.stumps.has(`stick:${i}:${s.part}`)) { const b = [...this.reached.values()].findLast((q) => q.kind === 'p' && q.id === id); this.stumps.add(`stick:${i}:${s.part}`); if (b) { this.notes.push(`stick insect ${i + 1}: it was across already`); this.stretches.delete(id); this.openArea.clear(); this.add(this.standAnchor(pl, r.x0 + 150), b.key); changed = true; } return; }
       if (s.phase === 'home') { if (sticks.rows[i].comes && !this.stumps.has(`stick:${i}`)) { this.stumps.add(`stick:${i}`); this.requeue(); changed = true; } return; }
       if (!a || !REACH_FIRE.rides || !sticks.rows[i].steps.length || s.phase === 'climbs' || s.phase === 'up') return;
       sim.stand(r.x0 + 150, r.y);
@@ -1729,7 +1733,7 @@ export class RealReach {
       }
       this.notes.push(`stick insect ${i + 1}: ${(s.phase as string) === 'home' ? 'across' : 'not across'}`);
       if ((s.phase as string) !== 'home') return;
-      this.stretches.delete(id); this.openArea.clear(); this.add(this.standAnchor(pl, r.x0 + 150), a.key); changed = true;
+      this.stumps.add(`stick:${i}:${s.part}`); this.stretches.delete(id); this.openArea.clear(); this.add(this.standAnchor(pl, r.x0 + 150), a.key); changed = true;
     });
     const f0 = boughs?.row.flame;
     if (f0 && !boughs!.drip.done && this.standingNear(f0.x - 10, f0.x + 10, f0.floor, 40)) {

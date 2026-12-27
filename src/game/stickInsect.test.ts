@@ -9,7 +9,7 @@ import { FIRE } from './fireLine.ts';
 import type { EmberBranchPiece } from './pieces/emberBranchPiece.ts';
 import type { StickInsectPiece } from './pieces/stickInsectPiece.ts';
 import { REACH_FIRE, RealReach } from './realReach.ts';
-import { dry, newStick, rainOver, sideOf, STICK, stepStick, stickFaults, type StickRow } from './stickInsect.ts';
+import { dry, newStick, rainOver, sideOf, STICK, stepStick, stickFaults, type StickRow, wrongTap } from './stickInsect.ts';
 import { handFor, WHO, won } from '../../tools/difficulty/fireHands.ts';
 import { fireRun } from '../../tools/inspect/fireBots.ts';
 import { FIRE_SKILL } from '../../tools/inspect/fireSkill.ts';
@@ -32,8 +32,21 @@ test('an ember that runs past him to its tail tickles it, and it takes a step wi
     assert.ok(Math.abs(r.x0 - x0 - q.steps * STICK.stride) < 0.01); const far = i ? T.r3[0] : T.r2[0]; assert.ok(far - r.x1 >= 0 && far - r.x1 <= STICK.gap, `${far - r.x1} px to go`);
   }
 });
-test('one that has him goes out on him: no giggle, no step, no heart; and who never gets out of the way is taken across all the same', () => {
-  for (const set of SETS) { const o = on(set); o.r.stand(o.K.roots[0].x0 + 150, T.y); const hp = o.r.p.hp; let n = 0; while (!o.K.fires.log.some((q) => q.what === 'touch') && n++ < 200) o.r.frame({}); for (let i = 0; i < 8; i++) o.r.frame({}); assert.equal(o.K.runs[0].k, 0); assert.equal(o.K.runs[0].dx, 0); assert.equal(o.r.p.hp, hp); const q = ride(o, 0, true, 1500); assert.equal(q.steps, o.K.rows[0].steps.length, `${set}: ${q.n} steps of the clock`); assert.equal(o.r.p.hp, hp); }
+test('the first that has him at a step goes out on him: no giggle, no step, no heart; on Easy who never gets out of the way is taken across all the same, for nothing; on Normal THE HELP COSTS A TRY: the second in a row costs a heart, it takes that one step, frightened, not laughing, and the next step asks him again', () => {
+  for (const set of SETS) {
+    const o = on(set); o.r.stand(o.K.roots[0].x0 + 150, T.y); const full = o.r.p.hp, s = o.K.runs[0], steps = o.K.rows[0].steps.length, asks = o.K.rows[0].steps.filter((q) => q === 'under').length /* (he stands on top all the time: only what comes there is in his way) */; let n = 0; while (!o.K.fires.log.some((q) => q.what === 'touch') && n++ < 200) o.r.frame({}); for (let i = 0; i < 8; i++) o.r.frame({}); assert.equal(s.k, 0); assert.equal(s.dx, 0); assert.equal(o.r.p.hp, full);
+    let lost = 0; n = 0; while (s.phase !== 'home' && n++ < 1800) { const p = o.r.p; o.r.frame({ left: p.x > o.K.roots[0].x0 + 200, right: p.x < o.K.roots[0].x0 + 110 }); lost += full - o.r.p.hp; o.r.p.hp = full; }
+    const count = (w: string) => o.K.log.filter((q) => q.what === w).length, had = o.K.fires.log.filter((q) => q.what === 'touch').length; assert.equal(s.phase, 'home', `${set}: ${s.phase} ${s.k}`);
+    if (set === 'easy') { assert.equal(lost, 0); assert.equal(count('helps'), 0); assert.equal(count('giggles'), steps); } else { assert.equal(lost, asks, `${lost} hearts for ${asks} steps`); assert.equal(had, 2 * asks, 'each step asks him anew, and twice'); assert.equal(count('helps'), asks); assert.equal(count('giggles'), steps - asks, 'nobody laughs at a step that was help'); assert.equal(o.K.heard.filter((q) => q === 'helps').length, asks); }
+  }
+});
+test('A TAP THAT DOES HIM NO GOOD IS ANSWERED AT ONCE, never only silence: into the way of the one that comes, or with nothing coming, and it flinches, with a low note; out of the way, and it does not', () => {
+  for (const set of SETS) for (const to of ['under', 'over'] as const) for (const kind of ['good', 'bad', 'nothing'] as const) {
+    const o = on(set), s = o.K.runs[0], steps = o.K.rows[0].steps, k = steps.findIndex((q) => q === (kind === 'bad' ? (to === 'under' ? 'over' : 'under') : to)); Object.assign(s, { k, won: k, dx: k * STICK.stride }); o.r.stand(o.K.roots[0].x0 + 150 + k * STICK.stride, T.y); s.t = -9; o.r.frame({}); o.r.stand(o.K.roots[0].x0 + 150, T.y); for (let i = 0; i < 4; i++) o.r.frame({});
+    if (to === 'over') { s.t = -9; o.r.frame({ punch: true }); for (let i = 0; i < 14; i++) o.r.frame({}); assert.ok(o.r.p.hanging); } o.K.log.length = 0; o.K.heard.length = 0; s.t = kind === 'nothing' ? -9 : 9; o.r.frame({}); if (kind !== 'nothing') assert.equal(o.K.fires.list.length, 1, `${set} ${to} ${kind}`);
+    o.r.frame({ punch: true }); o.r.frame({}); o.r.frame({}); const no = o.K.log.filter((q) => q.what === 'no').length; assert.equal(no, kind === 'good' ? 0 : 1, `${set}, ${to}, ${kind}: within a tenth of a second`); assert.equal(o.K.heard.filter((q) => q === 'no').length, no); for (let i = 0; i < 12; i++) o.r.frame({}); assert.equal(o.K.log.filter((q) => q.what === 'no').length, no, 'once a tap');
+  }
+  assert.ok(!wrongTap(1, null, true), 'up on it for its leaf, while it rains');
 });
 test('each ember is in sight a second or more before it can have him, wherever on it he stands; the one that follows on the same side comes at once, and he is out of its way already', () => {
   for (const set of SETS) for (const place of [40, 300]) {
@@ -88,8 +101,9 @@ test('it is heard: each giggle, each step, the end, counted at the speaker', () 
   const o = on(); try { o.r.stand(o.K.roots[0].x0 + 150, T.y); ride(o, 0); } finally { names.forEach((k, i) => { s[k] = was[i]; }); }
   assert.equal(said.filter((q) => q === 'playRoadStep').length, 5 + 1); assert.equal(said.filter((q) => q === 'playPuzzle').length, 5); assert.ok(!said.includes('no such sound'));
 });
-test('three thumbs to the door, both settings, none loses more than three hearts; the search player and the bots ride it; planted: one that never gets out of the way of an ember, or cannot flip, does not', () => {
-  for (const set of SETS) for (const who of WHO) { const o = on(set), hand = handFor(who); let n = 0, lost = 0, hp = o.r.p.hp; while (!won(o.r.e as never) && n++ < 30 * 190) { o.r.frame(hand(o.r.e as never)); lost += Math.max(0, hp - o.r.p.hp); hp = o.r.p.hp; } assert.ok(won(o.r.e as never) && !o.r.died, `${set} ${who}: at ${Math.round(o.r.p.x)}`); assert.ok(lost <= 3, `${set} ${who}: ${lost}`); }
+test('three thumbs to the door, on Normal the two that read, none loses more than three hearts; who taps blindly there runs out of hearts on it; the search player and the bots ride it; planted: one that never gets out of the way of an ember, or cannot flip, does not', () => {
+  { const o = on('normal'), hand = handFor('never'); let n = 0; while (!o.r.died && n++ < 30 * 190) o.r.frame(hand(o.r.e as never)); assert.ok(o.r.died && o.r.p.x < T.r3[0], `blindly: at ${Math.round(o.r.p.x)}`); }
+  for (const set of SETS) for (const who of WHO) { if (set === 'normal' && who === 'never') continue; const o = on(set), hand = handFor(who); let n = 0, lost = 0, hp = o.r.p.hp; while (!won(o.r.e as never) && n++ < 30 * 190) { o.r.frame(hand(o.r.e as never)); lost += Math.max(0, hp - o.r.p.hp); hp = o.r.p.hp; } assert.ok(won(o.r.e as never) && !o.r.died, `${set} ${who}: at ${Math.round(o.r.p.x)}`); assert.ok(lost <= 3, `${set} ${who}: ${lost}`); }
   const search = () => onChairToy(LEVEL_93, level93Layout, 'normal', () => new RealReach(LEVEL_93, 1).search()), r = search(); assert.ok(r.exitReached); assert.deepEqual(r.traps.map((a) => a.key), []);
   for (const [bot, set] of [['child', 'easy'], ['middle', 'normal']] as const) { const q = fireRun(bot, set, 1, LEVEL_93, level93Layout); assert.ok(q.pass, `${bot} ${set}: ${JSON.stringify(q.rescueWhat)}`); }
   // (without its kindness: three hits, and it goes by itself)
