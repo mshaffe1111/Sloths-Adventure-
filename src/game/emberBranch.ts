@@ -32,6 +32,8 @@ export const BRANCH = {
   pot: 122,
 } as const;
 
+/** THE LAST PIECE, where the branch grows into what holds it, is thick wood: it never turns black. Else who comes to the end after it has fallen comes up on nothing, and hangs there for ever (found by a bot, 12-27) */
+export const thickEnd = (bark: readonly Bark[], b: Bark): boolean => b === bark[bark.length - 1];
 /** a piece of its top: `black` since an ember rolled there; `stood`: how long he has stood on it since; `gone` */
 export interface Bark { id: number; x0: number; x1: number; black: boolean; stood: number; gone: boolean }
 export const barkOf = (r: Pick<ClawRoot, 'tops'>): Bark[] => (r.tops ?? []).map((t) => ({ id: t.id, x0: t.x0, x1: t.x1, black: false, stood: 0, gone: false }));

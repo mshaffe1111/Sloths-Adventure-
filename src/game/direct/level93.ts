@@ -18,6 +18,7 @@ import { BRANCH_MOMENTS } from '../pieces/emberBranchPiece.ts';
 export const LEVEL_93 = '9-53';
 export const WORDS_93 = { name: 'Ember Canopy', description: 'Tap! Over it, or under it!' } as const;
 export const S93 = {
+  /** the first rock ends here */ r0: 610,
   /** the branches' tops; the higher one and the lower one of the fork; the lava */
   y: 760, high: 664, low: 916, lava: 1080,
   /** the roof's underside is this far over a branch's top (px): his drawn head is 89 */
@@ -26,11 +27,11 @@ export const S93 = {
   leaves: 420,
   /** he sees each ember come from this far (px) */
   ahead: 470,
-  b1: [640, 1500], b2: [1546, 2640], hi: [2690, 3330], lo: [2600, 3380], /** a stub of a branch, half way up from the lower one */ stub: [3404, 3476, 838], b3: [3520, 4460], stump: [4150, 4206], b4: [4506, 6176], end: 6196,
+  /** (where two meet in one trunk he walks on over it, and may stop on it, 14 px apart, as from rock to branch, never over 20: the wood is drawn whole there; READ-2 sank through it, 12-27) */ b1: [624, 1516], b2: [1530, 2640], hi: [2690, 3330], lo: [2600, 3380], /** a stub of a branch, half way up from the lower one */ stub: [3404, 3476, 838], b3: [3520, 4476], stump: [4150, 4206], b4: [4490, 6176], end: 6196,
   /** THE SECOND HALF: rock, a stick insect over the fire, rock, the one with the leaf, rock, the burning branch, rock, the one with the leaf again (`sB2`: its tail), rock with the flame, the fire, rock with the door */
-  r1: [6196, 6500], sA: [6518, 6868], r2: [7446, 7772], sB: [7790, 8170], r3: [9644, 10008], b5: [10038, 11968], r4: [11988, 12408], sB2: 12426, r5: [14168, 14480],
+  r1: [6196, 6500], sA: [6518, 6868], r2: [7446, 7772], sB: [7790, 8170], r3: [9644, 10008], b5: [10022, 11968], r4: [11988, 12408], sB2: 12426, r5: [14168, 14480],
   /** WHERE DO I WAIT: a stump half way, black bark before it, two from below one after the other */
-  b6: [14510, 15650], stump6: [14970, 15026], r7: [15680, 16244], sC: [16262, 16686], r6: [16704, 17250], flame: 16094, door: 16924, width: 17200,
+  b6: [14494, 15666], stump6: [14970, 15026], r7: [15680, 16244], sC: [16262, 16686], r6: [16704, 17250], flame: 16094, door: 16924, width: 17200,
 } as const;
 const T = S93;
 const branch = ([x0, x1]: readonly [number, number] | readonly number[], y: number): ClawRootRow => ({ x0, x1, y, roll: true, catch: true, tap: true, slice: BRANCH.slice, speed: 215, grows: 'both' });
@@ -51,12 +52,12 @@ export function level93Layout(s: Setting): DirectLayout {
   const rock = (x0: number, x1: number, y: number = T.y): Floor => ({ x0, x1, y, style: 'moss_stone' }), leaves = (x0: number, x1: number, y: number, up: number = T.roof): Floor => ({ x0, x1, y: y - up - T.leaves, thin: T.leaves, style: 'moss_stone', roof: true });
   const flag = (x: number, floor: number) => ({ x, floor }), beat = (name: string, x0: number, x1: number, b: Omit<Beat, 'name' | 'x0' | 'x1'>): Beat => ({ name, x0, x1, ...b }) as Beat;
   // (what holds the branches: great trunks behind them, up out of the picture)
-  const trunks = [T.b1[0] - 14, T.b1[1] + 22, T.lo[0] - 14, T.hi[0] - 24, T.hi[1] + 14, T.b3[0] - 26, T.b3[1] + 23, T.b4[1] + 20, T.b5[0] - 14, T.b5[1] + 10, T.b6[0] - 14, T.b6[1] + 14].map((x) => ({ x, w: 60 }));
+  const trunks = [T.b1[0] - 14, T.b1[1] + 7, T.lo[0] - 14, T.hi[0] - 24, T.hi[1] + 14, T.b3[0] - 26, T.b3[1] + 7, T.b4[1] + 20, T.b5[0] - 14, T.b5[1] + 10, T.b6[0] - 14, T.b6[1] + 14].map((x) => ({ x, w: 60 }));
   return {
     width: T.width, height: 1400, spawn: { x: 160, floor: T.y }, exit: { x: T.door, floor: T.y }, gray: 'night', fall: 'heart',
     beats: [
       beat('1 one ember', 0, 1520, {
-        floors: [rock(0, 610, T.y), leaves(900, 1440, T.y)], flags: [flag(420, T.y)], clawRoots: [branch(T.b1, T.y)], stiltRoots: trunks,
+        floors: [rock(0, T.r0, T.y), leaves(900, 1440, T.y)], flags: [flag(420, T.y)], clawRoots: [branch(T.b1, T.y)], stiltRoots: trunks,
         emberBranch: {
           // (one rolls down to the branch's very end as he comes, and there the first piece of bark turns black, ticks, and falls: he sees what black is before he stands on it)
           falls: { branch: 0, piece: 0, near: 300 },
@@ -73,7 +74,7 @@ export function level93Layout(s: Setting): DirectLayout {
             ...comes93(s).alone.map(([side, at]) => ember(8, side, at, 10052)),
             // (WHERE DO I WAIT: one out of the stump, and it burns out half way: behind it the bark is black, further back it is not. Then from below, out of one place, one and at once another: longer than black bark holds. And beyond, over and under)
             { branch: 9, side: 1, from: T.stump6[0] - 20, to: 14704, ahead: 430, once: true }, { branch: 9, side: -1, from: T.stump6[1] + 200, to: 14530, ahead: 450, once: true }, ...(s === 'easy' ? [] : [{ branch: 9, side: -1 as const, from: T.stump6[1] + 200, to: 14530, ahead: 450, wait: BLACK93, once: true as const }]),
-            ember(9, 1, 15110, 15050), ember(9, -1, 15110 + (s === 'easy' ? 240 : TWO), 15050),
+            ember(9, 1, 15060, 15050), ember(9, -1, 15060 + (s === 'easy' ? 240 : 190), 15050),
           ],
         },
       }),

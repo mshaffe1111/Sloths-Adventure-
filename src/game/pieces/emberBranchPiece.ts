@@ -4,7 +4,7 @@
  */
 import { sound } from '../audio.ts';
 import type { ClawRoot } from '../clawRoot.ts';
-import { barkOf, BRANCH, emberFire, newDrip, stepBark, stepDrip, type Bark, type EmberRow } from '../emberBranch.ts';
+import { barkOf, BRANCH, emberFire, newDrip, stepBark, stepDrip, thickEnd, type Bark, type EmberRow } from '../emberBranch.ts';
 import { branchLeaves, drawEmber, drawGlow, EMBER, Sparks } from '../emberArt.ts';
 import { drawHeroSprite } from '../heroSprite.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
@@ -59,7 +59,7 @@ export class EmberBranchPiece implements StagePiece {
     this.fires.step(dt, host);
     this.sparks.step(dt);
     // (what an ember rolls over is black)
-    for (const q of this.fires.list) if (q.phase === 'fly' && q.spec.side > 0) this.roots.forEach((r, k) => { if (Math.abs(r.y - q.spec.y) > 1) return; for (const b of this.bark[k]) if (!b.black && q.x > b.x0 && q.x < b.x1) { b.black = true; this.note('black', b.x0, host); } });
+    for (const q of this.fires.list) if (q.phase === 'fly' && q.spec.side > 0) this.roots.forEach((r, k) => { if (Math.abs(r.y - q.spec.y) > 1) return; for (const b of this.bark[k]) if (!b.black && q.x > b.x0 && q.x < b.x1 && !thickEnd(this.bark[k], b)) { b.black = true; this.note('black', b.x0, host); } });
     const show = this.row.falls, first = show && Math.abs(p.x - this.bark[show.branch][show.piece].x0) < show.near ? this.bark[show.branch][show.piece] : null;
     for (const list of this.bark) for (const b of list) {
       const ev = stepBark(b, dt, b === first || (p.grounded && host.standingOnId === b.id), host.easy);
