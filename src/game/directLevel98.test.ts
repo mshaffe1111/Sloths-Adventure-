@@ -9,7 +9,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { setDifficulty } from './difficulty.ts';
 import { RealPlay } from './realPlay.ts';
-import type { BehindHimPiece } from './pieces/behindHimPiece.ts';
+import { HOLD_SAYS, type BehindHimPiece } from './pieces/behindHimPiece.ts';
 import { hand98 } from '../../tools/testlink/w98hand.mjs';
 
 const open = (easy = false) => { setDifficulty(easy ? 'easy' : 'normal'); const r = new RealPlay('9-8', 1), q = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((k) => k.kind === 'behindHim') as unknown as BehindHimPiece; return { r, q }; };
@@ -42,7 +42,7 @@ test("World 9's album lies on the floor with the window, before its knot: he com
   assert.equal(q.it.count.zings, 0);
 });
 
-test('nobody says a word in it', () => { assert.deepEqual(DOT_LINES.filter((l) => l[1] === '9-8'), []); for (const s of ['normal', 'easy'] as const) assert.ok(LEVEL_98.layouts[0][s].dotAway); });
+test('nobody says a word in it but one line in its last room (the lead, 12-27)', () => { assert.deepEqual(DOT_LINES.filter((l) => l[1] === '9-8').map((l) => l[4]), [HOLD_SAYS]); for (const s of ['normal', 'easy'] as const) assert.ok(LEVEL_98.layouts[0][s].dotAway); });
 
 test('IN ITS PAINT it wears nothing of the gray look: the flat drawing under it is gone, in the game and on the toy page', () => {
   for (const s of ['normal', 'easy'] as const) { assert.equal(LEVEL_98.layouts[0][s].gray, undefined); assert.ok(level98(s).gray, 'the gray one is gray'); }

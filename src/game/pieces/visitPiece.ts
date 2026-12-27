@@ -2,6 +2,7 @@
  * pieces/visitPiece — SOMEBODY WHO KNOCKS (visit.ts; World 9's 9-9, its last room; ENG-W5D): the twig under its glass, the table for two (no cups), the page, the door with no lock, and the one in the sock who
  * has come along. NAMED STAND-INS, code-drawn, for a gray toy.
  */
+import { FONT_UI } from '../fonts.ts';
 import { sound } from '../audio.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
@@ -68,7 +69,7 @@ export class VisitPiece implements StagePiece {
     if (u > 0) { g.globalAlpha = Math.min(1, u * 1.4); g.fillStyle = C.light; g.fillRect(D.x - 10, D.top, 96, h); g.globalAlpha = 1; }
     g.save(); g.translate(D.x + j, 0); g.fillStyle = C.iron; g.fillRect(-13, D.top, 26 * (1 - 0.7 * u), h); g.fillStyle = C.wood; g.fillRect(-9, D.top + 4, 18 * (1 - 0.7 * u), h - 14); g.restore();
     { const x = D.x - 96, y = D.top + 26; g.fillStyle = C.iron; g.beginPath(); g.roundRect(x - 62, y - 24, 124, 66, 5); g.fill(); g.fillStyle = C.paper; g.beginPath(); g.roundRect(x - 59, y - 21, 118, 60, 4); g.fill();
-      g.fillStyle = C.iron; g.font = '700 21px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('WELCOME', x, y - 5); g.strokeStyle = C.ink; g.lineWidth = 3; for (const [a, b, r] of [[-46, 40, 13], [-46, 22, 25]] as const) { g.beginPath(); for (let q = a; q <= b; q += 7) g.lineTo(x + q, y + r + ((q / 7) & 1 ? 3 : -3)); g.stroke(); } }
+      g.fillStyle = C.iron; g.font = `700 21px ${FONT_UI}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('WELCOME', x, y - 5); g.strokeStyle = C.ink; g.lineWidth = 3; for (const [a, b, r] of [[-46, 40, 13], [-46, 22, 25]] as const) { g.beginPath(); for (let q = a; q <= b; q += 7) g.lineTo(x + q, y + r + ((q / 7) & 1 ? 3 : -3)); g.stroke(); } }
     // the page; and after his knock all the others, under the door
     if (it.page === 'out' || it.page === 'lies' || (it.page === 'in' && it.pageX < D.x + 4)) this.sheet(g, it.pageX, f - 3, 0);
     if (this.fallT >= 0) for (let i = 0; i < 7; i++) { const s = Math.min(1, Math.max(0, this.fallT * 2.2 - i * 0.12)); if (s > 0) this.sheet(g, D.x - 14 - s * (18 + ((i * 37) % 74)), f - 3 - (i % 3) * 2, ((i % 3) - 1) * 0.12); }

@@ -1,6 +1,6 @@
 /**
  * WORLD 9's GRAY TOYS BY ONE FINGER on the BUILT page (ENG-W5D): python3 tools/testlink/build.py --toy w98 (or w99), then
- *   node tools/testlink/w9play.mjs <w98|w98p|w99> <out dir> [way: whole|turn|hop|row|slide|under|last (w98p, w98: the same level in paint, and gray); w99: two] [normal|easy] [hand: w98 late|child|small|never, w99 sure|late|child|greedy] [seed] [every: a still each so many s] [shots]
+ *   node tools/testlink/w9play.mjs <w98|w98p|w99> <out dir> [way: whole|turn|hop|row|slide|under|last (w98p, w98: the same level in paint, and gray); w99: two] [normal|easy] [hand: w98 late|child|small|flees|never, w99 sure|late|child|greedy] [seed] [every: a still each so many s] [shots]
  * both ways up at once, real touch events from outside the page; it sets nothing in the game. SECS=100: no longer than that. Ends 1 if he is not at the end, or the page cried out.
  */
 import fs from 'node:fs';

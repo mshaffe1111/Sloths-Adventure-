@@ -6,7 +6,7 @@ import type { BehindHimPiece } from '../game/pieces/behindHimPiece.ts';
 
 export const TOY: Toy = {
   id: THREAD98_TOY, ways: [['whole', 'The whole'], ['turn', 'It hangs behind me'], ['hop', 'A hop for nothing'], ['cords', 'Three cords'], ['row', 'Two, and a ring'], ['throw', 'It throws me'], ['shaft', 'It climbs too'], ['slide', 'It rides away, and a window'], ['round', 'Round and round'], ['under', 'Under it'], ['stair', 'My stair'], ['run', 'At a run'], ['all', 'All of it'], ['last', 'The last ring']], lay: (way, setting) => { now = way as Way98; return behindLayout(setting, now); },
-  line: 'It does what I did.',
+  line: 'It does what I did.', hears: true,
   // (said when it first comes, and gone 4 s later: before that there is no 'it')
   gone: (pieces) => { const b = (pieces.find((q) => q.kind === 'behindHim') as unknown as BehindHimPiece | undefined)?.it; if (!b || b.t < 0.1) { came = Infinity; return false; } if (b.it) came = Math.min(came, b.t); return b.t > came + 4; },
   here: () => came < Infinity,

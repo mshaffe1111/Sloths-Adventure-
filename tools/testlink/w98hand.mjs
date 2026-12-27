@@ -2,13 +2,13 @@
  * A HAND FOR 9-8's GRAY TOY (ENG-W5D): looks at the running game after each of its steps and says what the thumb wants. `route`: where he goes, in order: { x, y (the floor he is to stand on), from?
  * (he takes off this near, px), wait?: 'gate' n (he stands there till gate n is open), hold?: s }. Whatever comes at him on his own way he hops, if there is room over him.
  * `board`: a seesaw; `again`: round once more till that gate is open; `lit`: he waits there for that lantern.
- * who: 'late' (0.25 s behind what he sees; before a gate he keeps his thumb pushed), 'child' (0.3 s behind, stops to look now and then, hops for nothing), 'small' (the same, and half a second behind), 'never' (never stands still, not even before a gate: he goes to and fro).
+ * who: 'late' (0.25 s behind what he sees; before a gate he keeps his thumb pushed), 'child' (0.3 s behind, stops to look now and then, hops for nothing), 'small' (the same, and half a second behind), 'flees' (as late, and in the last room he lets go twice and runs), 'never' (never stands still, not even before a gate: he goes to and fro).
  * One self-contained function: it is sent into the page as text.
  */
 export function hand98(e, route, who, seed) {
-  let n = 0, s = seed * 9301 + 7, wait = 0, idle = 1.5, last = null, tries = 0, back = 1, pressT = 0, hop = false, held = 0, lastX = 0, steps = 0, high = 0, high1 = 0, ph = 0, two = false, sent = -9, slow = 0, asks = false;
+  let n = 0, s = seed * 9301 + 7, wait = 0, idle = 1.5, last = null, tries = 0, back = 1, pressT = 0, hop = false, held = 0, lastX = 0, steps = 0, high = 0, high1 = 0, ph = 0, two = false, sent = -9, slow = 0, asks = false, flees = 0, fled = 0;
   const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
-  const piece = () => e.pieces.find((q) => q.kind === 'behindHim'), lag = { late: 0.25, child: 0.3, never: 0.1, small: 0.5 }[who], kid = who === 'child' || who === 'small', queue = [];
+  const piece = () => e.pieces.find((q) => q.kind === 'behindHim'), lag = { late: 0.25, child: 0.3, never: 0.1, small: 0.5, flees: 0.25 }[who], kid = who === 'child' || who === 'small', queue = [];
   const see = () => { const p = e.player, q = piece(); return { t: e.gameTime, x: p.x + p.vx * slow, y: p.y, g: p.grounded, c: !!p.climbing, vy: p.vy, it: q.it.it && { ...q.it.it }, knot: q.it.knot, up: [...q.up], lit: [...q.it.lit], shy: q.it.shyT >= 0, burn: q.burn }; };
   /** @type {any} */
   const at = { get n() { return n; }, get tries() { return tries; } };
@@ -57,6 +57,9 @@ export function hand98(e, route, who, seed) {
       pressT -= 1 / 30;
       return out;
     }
+    // ('flees': the level has taught him to; twice he lets go as it comes near, and runs; READ-2, 12-27)
+    if (w.hold && who === 'flees' && fled < 2 && !flees && q.it.held && old.it && Math.abs(old.it.x - now.x) < 92) { fled++; flees = 30; }
+    if (flees > 0) { flees--; out[w.hold > 0 ? 'left' : 'right'] = true; return out; }
     if (w.hold) { if (q.it.stays || (Math.abs(now.x - w.x) < 40 && now.g)) { out[w.hold > 0 ? 'right' : 'left'] = true; return out; } }
     // (vines side by side: a push for each hand till he is on that one, then up)
     if (w.on) {
