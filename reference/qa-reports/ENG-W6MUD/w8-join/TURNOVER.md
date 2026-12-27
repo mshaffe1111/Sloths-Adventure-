@@ -23,6 +23,8 @@ Draw check of the ten levels, both ways up: PASS. Paint check of the ten: PASS. 
 The whole list on this tree; the shipping build and its size checks (a recording build ran through on 57b5fb750f); a real phone; sounds by ear; a real old save (the save in the runs was a made-up one, 8-1 to 8-9 done); 8-5 and 8-9 by my own hand in the real game (8-5: ENG-W5F and the lead).
 
 ## Open
+- **8-2, 8-3 and 8-5 fetch `props/puzzle-kit.webp` (547 KB) for nothing** (found 12-27, for the release after 0.10.29): `stageSheets.ts` still counts them among the generator's room stages (`GEN2_ROOMS`), and laid by hand they have no puzzle room. Cure: leave a level laid by hand out of that line, then record the three lists again.
+- Seven pictures of World 8's old generator ship and no level draws them (w8a-puzzle, w8b, w8c, w8c-b, w8fungus, w8glowcaps, w8var): ENG-W6A has them in `filelist.nolevel.json`; they go with the generator's kit.
 - 8-10's end card shows the time, as those of 8-1 to 8-9 do; the map names no best time.
 - 7-10's goal begins with a capital ("This stage: Find out what..."), all the others small. Shipped so.
 - Testers' small ones, not cured by me: 8-2, the low road's wall at x 2741 (Dot's help points the wrong way); 8-2 at x 13761, he walks into the sleeping friend's head at the second mango; 8-1 at x 10810, Dot silent after four falls; 8-1 at x 3566, "Kicking the air?" after a proper climb; 8-1's dark crowns look like floors; 8-1's card shows no petals. ENG-W5T's last two hashes may hold some of 8-1's: ask, do not assume.
