@@ -159,8 +159,10 @@ export const BELLY = { w: 118, h: 46, /** all of him, head to hind paws, carries
 export const bellyRise = (fall: number, size = 1, gives: number = BELLY.gives): number => (size < 1 ? BELLY.rise * size : Math.max(BELLY.rise, Math.min(BELLY.most, fall * gives)));
 /** so many times on the same one: he has had enough and rolls off (BellyRow.yields), or, one who breathes, he falls in step with him who jumps */
 export const ENOUGH = 8;
+/** ... one who breathes needs less: so often on the same one, and he breathes with him, and all of him throws */
+export const JOINS = 5;
 /** ... or on this one and his neighbor together so often */
-export const ENOUGH2 = 10;
+export const ENOUGH2 = 6;
 /** so far with each landing (px); who has come down so often at the wall without him sees him come */
 export const ROLLS = { step: 135, comes: 6 } as const;
 /**

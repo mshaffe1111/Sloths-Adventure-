@@ -7,7 +7,7 @@ import { inW9, wearW9 } from '../w9Paint.ts';
 import { sound } from '../audio.ts';
 import { PHYS } from '../physics.ts';
 import { speedFor } from '../sneeze.ts';
-import { BELLY, ENOUGH, ENOUGH2, FRIEND, FULL, HEAD, SHADE, ROLLS, STICK, airOf, bellyRise, bodyOf, friendAt, newStick, shareOf, stepStick, type StickLaid, type StickRun } from '../stick.ts';
+import { BELLY, ENOUGH, ENOUGH2, JOINS, FRIEND, FULL, HEAD, SHADE, ROLLS, STICK, airOf, bellyRise, bodyOf, friendAt, newStick, shareOf, stepStick, type StickLaid, type StickRun } from '../stick.ts';
 import { drawBasin, drawBasinFront, drawBellyTurned, drawCarried, drawEarth, drawEye, drawOnStick, drawShade, drawSprout, drawStanding, drawTree, pegUp, stampChip, stampPuff, warmStick } from '../stickArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 
@@ -19,7 +19,9 @@ const SHOWS = 2.5;
 /** from his splash on, so long (s): he looks, rolls, falls in (1.4 s), the picture goes back to them, and they lie there */
 const BATH = 4.4;
 /** the painted hills' foot covers the ground down to here in the view (a share of its height); let down all the way it covers so much more */
-const HILLS = { from: 0.7, over: 0.2 };
+const HILLS = { from: 0.7, /** sideways */ wide: 0.8, over: 0.15, /** ... and how fast they follow */ pace: 3 };
+/** what is thicker than this (px) is ground: no roof, no ledge, no belly */
+const ROCK = 340;
 /** how fast he goes in the pool (px a second) */
 const WADES = 95;
 export const TREE = { /** a stick pushed in deep on its crown makes a small tree shoot up a bit (px), never over a tall one: who keeps at it gets there, who brings a fresh stick is there sooner */ shoots: 8, /** ... and at its foot he is thrown so far over its crown (px) */ roots: 34, grows: 0.55, low: 98, high: 172, narrow: 130, wide: 236, reach: 60, snaps: 0.22, snapsNew: 0.12, crown: 22 } as const;
@@ -105,17 +107,13 @@ export class StickPiece implements StagePiece {
   settle() { warmStick(); }
   /** upright the ground stands low in the view, and lower as he is thrown: the painted hills go down with it (0: where they always are), or their foot is a line over the ground. No further than that: their sky has an end, too */
   private hills = 0;
-  private floor = 0;
   backdropLow(): number { return this.hills; }
   private lower(dt: number, host: PieceHost) {
-    const v = host.view, p = host.player;
-    if (p.grounded || this.run.touch > 0) this.floor = p.y;
-    let low = this.floor || p.y;
-    for (const q of this.row.bellies ?? []) if (q.x > v.x - 60 && q.x < v.x + v.w + 60 && q.y > low && q.y < v.y + v.h) low = q.y;
-    const w = this.row.basin;
-    if (w && w.x > v.x - 60 && w.x < v.x + v.w + 60 && w.y > low && w.y < v.y + v.h) low = w.y;
-    const want = Math.max(0, Math.min(1, ((low - v.y) / v.h - HILLS.from) / HILLS.over));
-    this.hills += (want - this.hills) * Math.min(1, dt * 5);
+    const v = host.view, foot = v.y + v.h; let low = 0;
+    // (the lowest ground in sight; where it lies under the view, the hills go on to its foot)
+    for (const q of host.platforms) if (q.height > ROCK && !q.broken && q.x < v.x + v.w && q.x + q.width > v.x) low = Math.max(low, Math.min(q.y, foot));
+    const want = Math.max(0, Math.min(1, ((low - v.y) / v.h - (v.w > v.h ? HILLS.wide : HILLS.from)) / HILLS.over));
+    this.hills += (want - this.hills) * Math.min(1, dt * HILLS.pace);
   }
   inHands() { return this.run.has || this.thrown; }
   offGround() { return this.run.on; }
@@ -338,8 +336,8 @@ export class StickPiece implements StagePiece {
     if (p.grounded) { this.top = p.y; if (i < 0) this.thrown = false; }
     if (i < 0 || (this.friend && i === this.row.bellyIds.length - 1)) return;
     this.oof[i] = host.t; if (this.big[i].t < 0 && !this.big[i].snug) this.big[i].eye = 0.6;
-    const size = this.row.bellies?.[i]?.size ?? 1, mid = Math.abs(p.x - this.big[i].x) <= (BELLY.w / 2) * size + 12;
-    if (mid && this.row.bellies?.[i]?.breath?.joins && ((this.same.i === i && this.same.n >= ENOUGH) || (Math.abs(this.stay.x - this.big[i].x) < 340 && this.stay.n >= ENOUGH2))) { this.air[i] = 1; this.step2[i] = host.t; }
+    const size = this.row.bellies?.[i]?.size ?? 1, joins = !!this.row.bellies?.[i]?.breath?.joins && ((this.same.i === i && this.same.n >= JOINS) || (Math.abs(this.stay.x - this.big[i].x) < 340 && this.stay.n >= ENOUGH2)), mid = joins || Math.abs(p.x - this.big[i].x) <= (BELLY.w / 2) * size + 12;
+    if (joins) { this.air[i] = 1; this.step2[i] = host.t; }
     const full = mid && this.air[i] >= FULL.throws, own = this.row.bellies?.[i], rise = full ? bellyRise(fall, size, own?.breath ? BELLY.breathes : BELLY.gives) : BELLY.small * size;
     this.enough(i, full, host);
     host.toss?.(speedFor(rise, PHYS.gravUp, dt));
