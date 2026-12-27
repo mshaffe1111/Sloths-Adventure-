@@ -24,22 +24,26 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
   if (arg('easy', '')) { await page.tap('button'); await page.getByText('Normal', { exact: true }).tap(); await page.waitForTimeout(900); const again = page.getByText('Easy', { exact: true }); if (await again.isVisible()) await page.tap('button'); await page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded); }
   const cdp = await ctx.newCDPSession(page), wait = (ms) => page.waitForTimeout(ms); let at = null, dir = 0;
   const send = (type) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ id: 1, x: at[0], y: at[1] }] });
-  let X0 = width * (name === 'upright' ? 0.6 : 0.8), Y0 = height * 0.8, turned = false, turnedAt = Date.now();
+  let X0 = width * (name === 'upright' ? 0.6 : 0.8), Y0 = height * 0.8, turned = false, turnedAt = Date.now(), turns = 0;
   const up = async () => { if (at) { at = null; dir = 0; await send('touchEnd'); } }, down = async () => { if (!at) { at = [X0, Y0]; dir = 0; await send('touchStart'); } };
   const go = async (dx, dy, ms) => { if (!at) return; const n = Math.max(2, Math.round(ms / 16)), [x, y] = at; for (let i = 1; i <= n; i++) { at = [x + (dx * i) / n, y + (dy * i) / n]; await send('touchMove'); await wait(12); } };
   const steer = async (d) => { await down(); if (d !== dir) { await go((d - dir) * 42, 0, 50); dir = d; } }, pull = async () => { await go(0, 44, 55); await go(0, -44, 100); }, flick = async () => { await down(); await go(4, -76, 80); };
   const look = () => page.evaluate((third) => { const e = window.__toy.engine(), k = e.pieces.find((q) => q.kind === 'stick'), p = e.player, r = k.run, log = k.log; return { t: e.gameTime, x: p.x, y: p.y, vy: p.vy, g: p.grounded, on: r.on, has: r.has, air: r.air, trees: k.trees.map((q) => ({ x: q.x, y: q.y, h: q.h, w: q.w })), full: k.air, belly: log.filter((q) => q.what === 'belly').at(-1)?.x ?? 0, sticks: [...(k.row.stands ?? []), ...k.trees].filter((q) => Math.abs(q.y - p.y) < 70).map((q) => q.x), end: k.splash >= 0, won: !!e.exitTotemReached, n: k.log.length, last: k.log.at(-1)?.what, rise: k.log.at(-1)?.n ?? 0, way: k.big[k.row.bellies.findIndex((q) => q.yields !== undefined)], him: k.big[k.row.bellies.findIndex((q) => q.rolls)], third: k.big[k.row.bellies.findIndex((q) => q.comes === third)].x }; }, T.third);
-  const shots = arg('shots', '') ? new Set() : null, snap = async (n) => { if (shots && !shots.has(n)) { shots.add(n); await page.screenshot({ path: path.join(out, `${who}-${n}-${name}.jpg`), type: 'jpeg', quality: 86 }); } };
+  // (playwright's own picture sets a turned page back to its first size, unseen: the browser takes it)
+  const pic = async (f) => (!+arg('turn', 0) ? page.screenshot({ path: f, type: 'jpeg', quality: 86 }) : fs.writeFileSync(f, Buffer.from((await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 86 })).data, 'base64')));
+  const shots = arg('shots', '') ? new Set() : null, snap = async (n) => { if (shots && !shots.has(n)) { shots.add(n); await pic(path.join(out, `${who}-${n}-${name}.jpg`)); } };
   await wait(700); const t0 = Date.now(), seen = []; let s = await look(), far = 0, farAt = Date.now(), beat = Date.now(), seed = 7, was = -1, goal = 0, still = 0, stillAt = Date.now(); const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
   while (!s.won && Date.now() - t0 < +arg('cap', '200') * 1000) {
     // (--turn 20: every so many seconds the phone is turned, the thumb lifted for it)
-    if (+arg('turn', 0) && Date.now() - turnedAt > +arg('turn', 0) * 1000) { turnedAt = Date.now(); turned = !turned; await up(); await page.setViewportSize(turned ? { width: height, height: width } : { width, height }); await wait(500); [X0, Y0] = turned ? [height * (name === 'upright' ? 0.8 : 0.6), width * 0.8] : [width * (name === 'upright' ? 0.6 : 0.8), height * 0.8]; if (shots) await page.screenshot({ path: path.join(out, `${who}-turn-${Math.round((Date.now() - t0) / 1000)}.jpg`), type: 'jpeg', quality: 86 }); }
+    if (+arg('turn', 0) && Date.now() - turnedAt > +arg('turn', 0) * 1000) { turnedAt = Date.now(); turned = !turned; await up(); { const [w, h] = turned ? [height, width] : [width, height]; await cdp.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 2, mobile: true, screenOrientation: { type: w > h ? 'landscapePrimary' : 'portraitPrimary', angle: w > h ? 90 : 0 } }); } await wait(500); { const w = await page.evaluate(() => [innerWidth, innerHeight]); if ((w[0] > w[1]) !== (turned !== (name === 'sideways'))) throw new Error(`the page did not turn: ${w}`); turns++; } [X0, Y0] = turned ? [height * (name === 'upright' ? 0.8 : 0.6), width * 0.8] : [width * (name === 'upright' ? 0.6 : 0.8), height * 0.8]; if (shots) await pic(path.join(out, `${who}-turn-${Math.round((Date.now() - t0) / 1000)}.jpg`)); }
     seen.push([Date.now(), await look()]);
     while (seen.length > 1 && Date.now() - seen[1][0] >= (who === 'late' ? 300 : 40)) seen.shift();
     s = seen[0][1]; const now = seen.at(-1)[1];
     if (now.last && now.last !== 'lands' && now.last !== 'throws') await snap(`${now.last}-${Math.round(now.x / 500)}`);
     if (s.won || now.won) break;
     if (now.x > far + 30) { far = now.x; farAt = Date.now(); }
+    // (a touch that came before the page listened: whoever stands still so long lifts his thumb and puts it down again)
+    if (now.x === s.x && now.g && Date.now() - farAt > 4000 && far < 200) { await up(); await wait(200); farAt = Date.now(); }
     const falls = s.vy > 60 && !s.g, stuck = Date.now() - farAt > 2500;
     if (s.end) { await steer(1); await wait(30); continue; }
     if (who === 'holds') { if (s.g && !s.on && !now.on && s.has) { await up(); await wait(40); await steer(1); await flick(); await wait(250); } else await steer(1); await wait(16); continue; }
@@ -68,7 +72,7 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
     }
     // (belly to belly: he steers to the next one, the thumb back to the middle over it)
     if (s.x > T.peak[1]) {
-      let d; if (s.x < T.rock[0] && s.x > T.steps[2][0] && G - s.y < T.rock[2]) d = s.vy < 0 && Math.abs(s.belly - s.third) < 72 ? 99 : s.third - s.x;
+      let d; if (s.x < T.rock[0] && s.x > T.steps[2][0] && G - s.y < T.rock[2]) d = s.third >= T.third - 4 || (s.vy < 0 && Math.abs(s.belly - s.third) < 72) ? 99 : s.third - s.x;
       else { const to = s.x >= T.rock[0] - 20 && s.belly < T.rock[0] ? T.steps[3][3] : HIGH.find((q) => q > Math.max(s.belly + 80, T.peak[1])) ?? T.basin; d = to - s.x; }
       await steer(d > 40 ? 1 : d < -40 ? -1 : 0); await wait(16); continue;
     }
@@ -104,7 +108,7 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
   }
   await up(); await snap('end');
   const log = await page.evaluate(() => window.__toy.engine().pieces.find((q) => q.kind === 'stick').log.map((l) => l.what)), n = (w) => log.filter((q) => q === w).length;
-  console.log(`${name} ${who}${arg('easy', '') ? ` (Easy, ${await page.evaluate(() => window.__toy.engine().pieces.find((q) => q.kind === 'stick').hots)} landings a stick)` : ''}: ${s.won || (await look()).won ? 'OUT' : 'NOT OUT'} in ${((Date.now() - t0) / 1000).toFixed(0)} s, x ${Math.round(s.x)}; ${n('on')} times on it, ${n('lands')} landings, ${n('pull')} pulls, ${n('plants')} planted, ${n('gone')} burnt out, ${n('red')} red${errs.length ? `, PAGE ERRORS ${errs}` : ''}`);
+  console.log(`${name} ${who}${arg('easy', '') ? ` (Easy, ${await page.evaluate(() => window.__toy.engine().pieces.find((q) => q.kind === 'stick').hots)} landings a stick)` : ''}: ${s.won || (await look()).won ? 'OUT' : 'NOT OUT'} in ${((Date.now() - t0) / 1000).toFixed(0)} s, x ${Math.round(s.x)}; ${n('on')} times on it, ${n('lands')} landings, ${n('pull')} pulls, ${n('plants')} planted, ${n('gone')} burnt out, ${n('red')} red${errs.length ? `, PAGE ERRORS ${errs}` : ''}${turns ? `; turned ${turns} times` : ''}`);
   if (arg('log', '')) console.log(await page.evaluate(() => JSON.stringify([window.__toy.engine().pieces.find((q) => q.kind === 'stick').log.filter((l, i, a) => i > a.length - 41 || (l.what === "red" || l.what === "gone" || l.what === "plants")).map((l) => [+l.t.toFixed(1), l.what, Math.round(l.x), Math.round(l.y), l.n]), window.__toy.engine().player.y, window.__toy.engine().input.state])));
   if (errs.length || !(s.won || (await look()).won)) bad++;
   await ctx.close();

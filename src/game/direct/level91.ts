@@ -23,9 +23,9 @@ const G = 2610;
 export const PEPPER = {
   y: G, spawn: 130, /** BARE FEET FIRST: a small hot plate before he has any stick, so he knows what the stick is for */ hot0: [400, 560], stand: 760,
   /** wider than a double jump (313) */
-  hot1: [1230, 1570], stand2: 1860, /** only a deep bounce gets up here */ step: [1910, 2130, 196],
+  hot1: [1230, 1570], stand2: 1860, /** only a deep bounce gets up here */ step: [1910, 2180, 196],
   /** three on their backs over hot ground; the first two are not where a plain bounce comes down: he steers to them, or burns stick. Only a belly throws him as high as the rock behind them */
-  hot2: [2130, 3190], bellies: [2410, 2660, /** a step short of the rock: who only holds on is stopped by it and has to come back to him; who waits there has him come (`comes`) */ 3050], comes: 3120, rest: [3190, 3550, 250], stand3: 3370, /** and one at its foot: down there with none in his hands he could not get back up */ stand4: 3600,
+  hot2: [2180, 3190], bellies: [2410, 2660, /** a step short of the rock: who only holds on is stopped by it and has to come back to him; who waits there has him come (`comes`) */ 3050], comes: 3120, rest: [3190, 3550, 250], stand3: 3370, /** and one at its foot: down there with none in his hands he could not get back up */ stand4: 3600,
   /** three who breathe: x, and how far on in their breath. The next is only reached from a full one; the last lies hard by the rock */
   hotS: [3650, 4330], breath: 2.6, sleepers: [[3920, 0], /** a rock behind him that only a full one gets him up on */ [4190, 1.1]], sleeperTo: 4260, restB: [4330, 4680, 250], standB: 4510, hotP: [4680, 5410], /** and two who breathe AGAINST each other: one is full when the other is empty. In step, from one to the other, he goes higher each time; the rock behind them wants two full ones in a row */ beat: 2.4, pair: [[5050, 0.3], [5280, 1.5]], pairTo: 5340, restS: [5410, 5680, 400], standS: 5560, standT: 5730,
   /** NO SHADE IN SIGHT: hot all the way, soft earth in three places (Easy: four), a wall at its end. Over the first hang petals: no plain bounce gets that high, a stick pushed in does, a half worn one too */
@@ -46,8 +46,8 @@ export const PEPPER = {
   four: { rest: [13415, 13595], hot: [13595, 14075], bed: [13845, 14075], up: 1500, shelf: [14075, 14325], sleeper: [14245, 0.9], wall: 1865, stand: 13535 },
   peak: [14325, 14675, 2160], stand6: 14495,
   /** and down: each belly lies lower than the last, each fall is longer, each bounce too, and each lies a little short of where he comes down who only holds on; the last one is into the basin */
-  steps: [[14675, 15035, 1810, 14865], [15035, 15305, 1690, 15135], /** nearer: who only holds on flies over him, and the rock behind wants his full throw */ [15305, 15590, 1570, 15380], [15890, 16250, 1520, 16080], [16250, 16590, 1400, 16350], [16590, 16890, 1280, 16685]], /** where he comes to by himself for who waits at the rock */ third: 15505, rock: [15590, 15890, 1870], stand7: 15750, /** beside the third its cub, if he gave it shade: half the size, a small bounce, no difference in the way */ cub: 15532,
-  /** the top of each of those flights, his feet: petals hang there */ tops: [[15024, 2223], [15303, 2145], [15595, 2050], [16239, 1933], [16518, 1855], [16862, 1771]], low: [16890, 17740, 1160], basin: 17080, /** a few steps from the pool: whoever walks straight on still sees who comes in after him */ exit: 17470,
+  steps: [[14675, 15035, 1810, 14865], [15035, 15305, 1690, 15135], /** nearer: who only holds on flies over him, and the rock behind wants his full throw */ [15305, 15590, 1570, 15380], [15890, 16250, 1520, 16080], [16250, 16590, 1400, 16350], [16590, 16890, 1280, 16685]], /** where he comes to by himself for who waits at the rock */ third: 15505, rock: [15590, 15890, 1840], stand7: 15750, /** beside the third its cub, if he gave it shade: half the size, a small bounce, no difference in the way */ cub: 15532,
+  /** the top of each of those flights, his feet: petals hang there */ tops: [[15024, 2223], [15303, 2145], [15595, 2050], [16229, 1905], [16511, 1832], [16864, 1751]], low: [16890, 17740, 1160], basin: 17080, /** a few steps from the pool: whoever walks straight on still sees who comes in after him */ exit: 17470,
 } as const;
 export function pepperLayout(_s: Setting): DirectLayout {
   const T = PEPPER, strip = (q: readonly number[], up = 0) => ({ x0: q[0], x1: q[1], y: G - up }), g = (x0: number, x1: number, up = 0): Floor => ({ x0, x1, y: G - up, style: 'moss_stone' });
