@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { sound } from './audio.ts';
 import { chairToy, onChairToy } from './direct/chairsToy.ts';
+import { fireGlow } from './fireLine.ts';
 import { comes93, LEVEL_93, level93Layout, S93 as T, TWO } from './direct/level93.ts';
 import { CLAW } from './clawRoot.ts';
 import { BRANCH, emberFaults } from './emberBranch.ts';
@@ -59,10 +60,11 @@ test('it is heard: each piece of bark that falls, each tick, the hiss, counted a
   const n = (w: string) => o.B.log.filter((q) => q.what === w).length, heard = (k: string) => said.filter((q) => q === k).length;
   assert.equal(heard('playCrumble'), 1); assert.equal(heard('playPuzzle'), n('tick')); assert.ok(n('tick') >= 3); assert.equal(heard('playHiss'), n('hiss') + n('floor')); assert.equal(n('hiss'), 1); assert.ok(!said.includes('no such sound')); assert.ok(o.B.sparks.made >= 2);
 });
-test('who never moves out of the way loses three hearts of five to the embers of all the branches, never the fourth: with two left none comes', () => {
-  const run = (hp: number) => { const r = chairToy(LEVEL_93, level93Layout, 'normal'); r.safe = false; const B = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'emberBranch') as unknown as EmberBranchPiece; r.e.player.hp = hp; for (const q of B.row.embers) { const root = B.roots[q.branch]; r.stand(Math.max(root.x0 + 40, q.from - 420), root.y); for (let i = 0; i < 100; i++) r.frame({ right: r.p.x < q.from - 60 }); } return { hp: r.p.hp, sent: B.fires.log.filter((k) => k.what === 'glow').length }; };
-  assert.deepEqual(run(BRANCH.spares), { hp: BRANCH.spares, sent: 0 });
-  assert.equal(run(5).hp, BRANCH.spares);
+test('NONE STAYS AWAY ON NORMAL: with two hearts left every ember comes all the same, and glows half a second longer; on Easy, with two left, none comes; there they cost nothing', () => {
+  const run = (set: (typeof SETS)[number], hp: number) => { const o = on(set), { r, B } = o; r.e.player.hp = hp; let lost = 0; const glows: number[] = []; for (const q of B.row.embers) { const root = B.roots[q.branch], n = B.fires.log.length; B.fires.clear(); r.stand(Math.max(root.x0 + 40, q.from - 420), root.y); for (let i = 0; i < 100; i++) { r.frame({ right: r.p.x < q.from - 60 }); lost += Math.max(0, hp - r.p.hp); r.p.hp = hp; } const log = B.fires.log.slice(n), g = log.find((k) => k.what === 'glow'), out = log.find((k) => k.what === 'out'); if (g && out) glows.push(out.t - g.t); } return { lost, glows, sent: B.fires.log.filter((k) => k.what === 'glow').length }; };
+  const few = run('normal', BRANCH.spares), well = run('normal', 5), n = on().B.row.embers.length; assert.ok(few.sent >= n, `every one of them comes: ${few.sent} of ${n}`); assert.ok(few.lost >= 6, `${few.lost}`);
+  assert.ok(Math.min(...few.glows) >= fireGlow(false) + BRANCH.few - 0.04, `${Math.min(...few.glows)}`); assert.ok(Math.min(...well.glows) < fireGlow(false) + 0.05);
+  const easy = run('easy', BRANCH.spares); assert.equal(easy.sent, 0); assert.equal(run('easy', 5).lost, 0);
 });
 test('IN TWOS, on Normal only: over, and at once under, or the other way round, and last of all three; never before he has had one from each side alone; each finds him on its own branch, with time to turn over between them; a sure hand loses nothing', () => {
   const easy = comes93('easy'), hard = comes93('normal'), gaps = (q: ReadonlyArray<readonly [number, number]>) => q.slice(1).map((a, i) => a[1] - q[i][1]);

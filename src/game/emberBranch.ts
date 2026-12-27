@@ -25,8 +25,8 @@ export const BRANCH = {
   /** black bark holds him so long in all (s), and ticks so often */
   holds: { normal: 0.7, easy: 1 }, ticks: 0.18,
   /** the flame drips every so often (s), a drop falls so fast (px/s/s); he stands so near under it (px), still for so long, and the pot is up (s) */
-  /** two in a row have had him: the next one glows so much longer (s); three: the next one stays away. And with so few hearts left none comes at all: embers never take his last */
-  kind: 2, wait: 0.6, lets: 3, spares: 2,
+  /** two in a row have had him: the next one glows so much longer (s). With so few hearts left: on Normal each one glows so much longer (s), and none ever stays away (the lead, 12-27: nothing plays itself); on Easy none comes at all, and after three in a row the next one stays away */
+  kind: 2, wait: 0.6, lets: 3, spares: 2, few: 0.5,
   drip: 1.7, drop: 900, under: 34, still: 0.22,
   /** the pot is this high over his feet (px) */
   pot: 122,

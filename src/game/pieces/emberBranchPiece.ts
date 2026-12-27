@@ -43,9 +43,12 @@ export class EmberBranchPiece implements StagePiece {
     const p = host.player;
     this.row.embers.forEach((q, i) => {
       const d = q.from - p.x, near = d > 0 && d <= q.ahead;
-      if (near && !this.near[i] && p.hp - this.fires.list.filter((k) => k.phase !== 'gone' && !k.past).length <= BRANCH.spares) { /* (none for him: those on their way are counted as hits) */ }
-      else if (near && !this.near[i] && this.hits >= BRANCH.lets) this.hits = 0;
-      else if (near && !this.near[i]) { this.fires.send({ ...emberFire(q, this.roots[q.branch]), side: q.side, ...(this.hits >= BRANCH.kind ? { wait: BRANCH.wait } : {}) }, host); host.moment?.(BRANCH_MOMENTS.ember); }
+      if (near && !this.near[i]) {
+        // (those on their way are counted as hits)
+        const few = p.hp - this.fires.list.filter((k) => k.phase !== 'gone' && !k.past).length <= BRANCH.spares, wait = (this.hits >= BRANCH.kind ? BRANCH.wait : 0) + (few ? BRANCH.few : 0);
+        if (host.easy && few) { /* (none for him) */ } else if (host.easy && this.hits >= BRANCH.lets) this.hits = 0;
+        else { this.fires.send({ ...emberFire(q, this.roots[q.branch]), side: q.side, ...(wait ? { wait } : {}) }, host); host.moment?.(BRANCH_MOMENTS.ember); }
+      }
       this.near[i] = near;
     });
     // (the fire under him stays in the picture: upright there is room; sideways the view opens a little for it. On one that is somebody its own piece frames them both, stickInsectPiece.ts)
