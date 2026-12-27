@@ -4,7 +4,7 @@
  * stops: it runs, and taps all the time. Each has only what the picture shows him: where things are, how high.
  */
 import { fireAsks } from '../../src/game/fireLine.ts';
-import { footingFor, litAt } from '../../src/game/lampRoad.ts';
+import { footingFor, litAt, wantOf } from '../../src/game/lampRoad.ts';
 import type { EmberBranchPiece } from '../../src/game/pieces/emberBranchPiece.ts';
 import type { StickInsectPiece } from '../../src/game/pieces/stickInsectPiece.ts';
 import type { LampRoadPiece } from '../../src/game/pieces/lampRoadPiece.ts';
@@ -63,10 +63,10 @@ export function roadPad(e: Game, who: Who, s: Mind): FirePad {
       if (want === 'high') { s.down = t + 0.3; return { down: true }; }
       s.hopped = t; s.way = 0; return { press: true, jump: true };
     }
-    // (where they do what he did: a child hops, ducks, hops, to see it do it; late does nothing, and they come; never hops all the time)
-    if (n.s.copies && who !== 'late' && !R!.fires.list.length && !n.r.queue.length && p.grounded && t - s.hopped > 0.75 && t - n.r.since > 0.8 && n.r.acts.length < n.r.lit.filter((a) => a < 0).length) {
+    // (where they do what he did: a child does what the next lamp needs, late waits till it has asked him, never hops all the time)
+    if (n.s.copies && !R!.fires.list.length && p.grounded && !p.ducking && t - Math.max(s.hopped, s.down) > (who === 'late' ? 0.95 : 0.75) && (who === 'late' ? n.r.asked > 0 || n.r.acts.length > 0 || n.r.lit.some((a) => a >= 0) : R!.ready) && wantOf(n.s, n.r)) {
       s.hopped = t; s.way = 0;
-      if (who === 'child' && n.r.acts.length % 3 === 1) { s.down = t + 0.3; return { down: true }; }
+      if (who !== 'never' && wantOf(n.s, n.r) === 'high') { s.down = t + 0.3; return { down: true }; }
       return { press: true, jump: true };
     }
     if (who !== 'never' && p.x > n.s.x0 + 130) return {};

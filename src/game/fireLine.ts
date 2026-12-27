@@ -23,8 +23,6 @@ export interface FireThrow {
   leaps?: true;
   /** the dark glows so much longer before it comes out (s): one that sets off nearer, so that it is as long in sight */
   wait?: number;
-  /** after two hits: it only touches him with its heart (FIRE.soft of its round) */
-  soft?: true;
 }
 /** one as a level lays it: it sets off when he, on that line or off it, comes within `ahead` of where it comes out. Once each time he passes, or again every `again` s while he is near */
 export interface FireRow extends Omit<FireThrow, 'side'> { side?: 1 | -1; ahead: number; again?: number }
@@ -40,7 +38,7 @@ export const FIRE = {
   /** his body, as drawn: half its width, its top standing, ducked and in the air; and a graze through his fur is no touch (px) */
   half: 20, stand: 84, duck: 60, air: 78, forgive: 6,
   /** ... a low one touches inside this share of its round, and his feet are drawn up under him in the air so far (px): a flick that lifts after 0.1 s clears it (fireLine.test.ts) */
-  lowHit: 0.62, tuck: 13, soft: 0.45,
+  lowHit: 0.62, tuck: 13,
   /** he has ducked for one: he stays down till it is over him, though his thumb has lifted, if it is there within this (s) */
   stays: 1.1,
   /** one that leaps: from so near on (px), so high over its line at the top (px) */
@@ -64,8 +62,8 @@ export const fireRoom = (speed: number, easy: boolean): number => Math.ceil(PHYS
 
 const topOf = (h: FireHim) => (h.hanging ? FIRE.stand : h.grounded ? (h.ducking ? FIRE.duck : FIRE.stand) : FIRE.air);
 /** does it touch him, his body here and it at (x, y) */
-export function fireTouches(x: number, y: number, h: FireHim, s: Pick<FireThrow, 'kind' | 'soft'> = { kind: 'high' }): boolean {
-  const f = FIRE.forgive, r = FIRE.r * (s.kind === 'low' ? FIRE.lowHit : 1) * (s.soft ? FIRE.soft : 1), cx = Math.max(h.x - FIRE.half + f, Math.min(h.x + FIRE.half - f, x)), cy = Math.max(h.y - topOf(h) + f, Math.min(h.y - (h.grounded || h.hanging ? f : FIRE.tuck), y));
+export function fireTouches(x: number, y: number, h: FireHim, s: Pick<FireThrow, 'kind'> = { kind: 'high' }): boolean {
+  const f = FIRE.forgive, r = FIRE.r * (s.kind === 'low' ? FIRE.lowHit : 1), cx = Math.max(h.x - FIRE.half + f, Math.min(h.x + FIRE.half - f, x)), cy = Math.max(h.y - topOf(h) + f, Math.min(h.y - (h.grounded || h.hanging ? f : FIRE.tuck), y));
   return (x - cx) ** 2 + (y - cy) ** 2 < r * r;
 }
 

@@ -1,13 +1,15 @@
 /**
  * 9-4 "THE DRAKE'S DOORSTEP", the gray sketch (ENG-W9FIRE; w9-picks.md, CORRECTED; Matt's pick: Super Mario Bros.). A toy till it is judged: `window.__play('9-54')` or `?fixture=level94`, DEV only; its page: build.py --toy w94.
- *   1 a low coal: hop, and the lamp behind him goes on     2 THEY DO WHAT HE DID: nothing comes; a light in the dark hops when he hops, ducks when he ducks; then that comes     3 a high one: duck
- *   4 THE TURN: a wick that ends high up. Up on the stone they come high     5 two lamps side by side, a long cord and a short one: from the ground he lights the petal's, from the stone the one that opens the way
- *   6 HE SAYS WHAT COMES: two small lanterns only a low one gets into, a tall lamp only a high one reaches: he hops for the one and ducks for the other     7 on the run: three come to meet him, each he lets by lights a lantern, its petal flies after him
- *   8 the stair: three steps, three lamps, each step lights its own     9 the light goes first: it hops, it ducks, he does it after it, and it lights the lamp for him; each time it dares further out of the dark     10 five, and they are what he did: there, or last on the way
- *   11 the slow coal: a real throw into a real lamp     12 a small spark comes with him, and lies down on the doormat
+ *   1 a low coal: hop, and the lamp behind him goes on     2 a high one: duck     3 THE TURN: a wick that ends high up. Up on the stone they come high     4 two lamps side by side, a long cord and a short one: from the
+ *   ground he lights the petal's, from the stone the one that opens the way     5 THEY DO WHAT HE DID, and he says what comes: a light in the dark hops when he hops, ducks when he ducks, and then that comes: two small lanterns
+ *   only a low one gets into, a tall lamp only a high one reaches. It asks him, and never does it for him     6 IT IS BEHIND HIM: his lamps go out one by one up to his back, a light leaps over his head, and now they come from the
+ *   dark he has come out of; then from the other side; then both     7 on the run: seven come to meet him, the later ones close together, each he lets by lights a lantern, its petal flies after him     8 the stair: three steps, three
+ *   lamps, each step lights its own; on Normal under fire: they do not wait for him     9 the light goes first: its tune stands in the dark, he does it after it     10 five, and they are his own tune; on Normal in turns from both
+ *   sides     11 the slow coal: a real throw into a real lamp; and who it was     12 a small spark comes with him, and lies down on the doormat
+ * Easy: the stair, the light's tunes and the five as they were before the second pass (the lead, 12-26 and 12-27)
  */
 import type { Beat, DirectLayout, Floor, Setting } from './lay.ts';
-import type { LampStand, Meet } from '../lampRoad.ts';
+import type { Lamp, LampStand, Meet } from '../lampRoad.ts';
 import { TAP_MOMENTS } from '../pieces/tapCoalPiece.ts';
 import { coalRow } from './coalHarness.ts';
 
@@ -15,27 +17,32 @@ export const LEVEL_94 = '9-54';
 /** the same in its paint (ART-W6): a number of its own, so the gray one stays gray */
 export const LEVEL_94_PAINT = '9-55';
 export const WORDS_94 = { name: "The Drake's Doorstep", description: 'Low one, hop! High one, duck!' } as const;
-export const S94 = { floor: 1000, step: 936, stone: 60, wick: 118, spawn: 150, low: 1060, door: 9750, width: 10040 } as const;
+export const S94 = { floor: 1000, step: 936, stone: 60, wick: 118, spawn: 150, low: 1060, door: 10330, width: 10620 } as const;
 const F = S94.floor, U = S94.step, D = S94.low;
 /** each stand: from, to where the light ends. Its lamps stand just behind him */
 const stand = (x0: number, floor: number, more: Partial<LampStand> & Pick<LampStand, 'throws'>, edge = x0 + 270): LampStand => ({ x0, edge, floor, lamps: [{ x: x0 - 40, up: 190, wick: 0 }], every: 0.8, ...more });
-export const STANDS_94: LampStand[] = [
+/** THE DARK ON BOTH SIDES: the light between `a` and `b`, and its lamps in turn before him (lit from behind him) and behind him, further out and taller each time */
+const ring = (a: number, b: number, n: number, first: 0 | 1): Lamp[] => Array.from({ length: n }, (_, i) => { const k = i >> 1, up = 170 + 26 * k; return i % 2 === first ? { x: b + 36 + 28 * k, up, wick: 0, by: 'behind' as const } : { x: a - 36 - 28 * k, up, wick: 0 }; });
+export const stands94 = (s: Setting): LampStand[] => { const easy = s === 'easy'; return [
   stand(560, F, { throws: ['low'], teach: true }),
-  stand(1260, F, { throws: [], copies: true, teach: true, lamps: [{ x: 1222, up: 190, wick: 0 }, { x: 1180, up: 216, wick: 0 }] }),
-  stand(1900, F, { throws: ['high'], teach: true }),
-  stand(2440, U, { throws: ['high'], lamps: [{ x: 2400, up: 260, wick: S94.wick }], edges: [2610, 2800] }, 2800),
-  stand(3240, F, { throws: ['high'], lamps: [{ x: 3206, up: 262, wick: S94.wick }, { x: 3146, up: 196, wick: 0, petal: true }] }, 3530),
-  stand(4120, D, { throws: [], copies: true, lamps: [{ x: 4082, up: 46, wick: 0 }, { x: 4042, up: 236, wick: 78 }, { x: 4002, up: 46, wick: 0 }] }),
-  stand(6840, D, { throws: ['high'], lamps: [{ x: 6814, up: 108, wick: 0 }, { x: 6786, up: 180, wick: 130 }, { x: 6756, up: 262, wick: 192 }] }, 7150),
-  stand(7480, F, { throws: [], shows: [['low'], ['high', 'low'], ['low', 'high']], lamps: [0, 1, 2].map((k) => ({ x: 7446 - k * 26, up: 170 + k * 25, wick: 0 })) }),
-  stand(8200, U, { throws: [], copies: true, edges: [0, 1, 2, 3, 4].map((k) => 8450 + 16 * k), lamps: [0, 1, 2, 3, 4].map((k) => ({ x: 8170 - k * 24, up: 150 + k * 25, wick: 0 })) }, 8514),
-  { x0: 8840, edge: 9220, floor: F, lamps: [], throws: [], every: 1, on: TAP_MOMENTS.lit },
-];
+  stand(1260, F, { throws: ['high'], teach: true }),
+  stand(1800, U, { throws: ['high'], lamps: [{ x: 1760, up: 260, wick: S94.wick }], edges: [1970, 2160] }, 2160),
+  stand(2600, F, { throws: ['high'], lamps: [{ x: 2566, up: 262, wick: S94.wick }, { x: 2506, up: 196, wick: 0, petal: true }] }, 2890),
+  stand(3480, D, { throws: [], copies: true, lamps: [{ x: 3442, up: 46, wick: 0 }, { x: 3402, up: 236, wick: 78 }, { x: 3362, up: 46, wick: 0 }] }),
+  // (low from behind; high from before; low from both; and at last a low one and, as he comes down, a high one from the other side)
+  stand(4180, D, { throws: [], behind: 4150, lamps: ring(4150, 4430, easy ? 4 : 6, 0), rounds: [[{ kind: 'low' }], [{ kind: 'high' }], [{ kind: 'low' }, { kind: 'low' }], ...(easy ? [] : [[{ kind: 'low' as const }, { kind: 'high' as const, after: 0.75 }]])] }, 4430),
+  stand(7420, D, { throws: easy ? ['high'] : ['high', 'high', 'low'], ...(easy ? {} : { stream: 1.3 }), lamps: [{ x: 7394, up: 108, wick: 0 }, { x: 7366, up: 180, wick: 130 }, { x: 7336, up: 262, wick: 192 }] }, 7730),
+  stand(8060, F, { throws: [], shows: easy ? [['low'], ['high', 'low'], ['low', 'high']] : [['low', 'high'], ['high', 'low', 'low'], ['low', 'high', 'high']], lamps: [0, 1, 2].map((k) => ({ x: 8026 - k * 26, up: 170 + k * 25, wick: 0 })) }),
+  easy ? stand(8780, U, { throws: [], copies: true, edges: [0, 1, 2, 3, 4].map((k) => 9030 + 16 * k), lamps: [0, 1, 2, 3, 4].map((k) => ({ x: 8750 - k * 24, up: 150 + k * 25, wick: 0 })) }, 9094)
+    : stand(8780, U, { throws: [], copies: true, behind: 8750, lamps: ring(8750, 9040, 5, 1) }, 9040),
+  { x0: 9420, edge: 9800, floor: F, lamps: [], throws: [], every: 1, on: TAP_MOMENTS.lit },
+]; };
+export const STANDS_94: LampStand[] = stands94('normal');
 /** THE RUN: a long step up in the middle of it; what comes on it comes that much higher */
-export const RUN_94 = { x0: 5260, x1: 6140, up: 60 } as const;
-/** ... where he is as each sets off, low or high, on the road or on the step, and where its lantern stands: a little before the place where they meet */
-export const MEETS_94: Meet[] = ([[4500, 'low', 0, 4770], [5060, 'high', RUN_94.up, 5335], [5480, 'low', RUN_94.up, 5750], [5900, 'low', 0, 6235], [6340, 'high', 0, 6610]] as const).map(([at, kind, up, x]) => ({ at, kind, floor: D - up, lamp: { x, up: kind === 'low' ? 46 : 108, wick: 0 } }));
-export function level94Layout(_s: Setting): DirectLayout {
+export const RUN_94 = { x0: 5360, x1: 6480, up: 60 } as const;
+/** ... where he is as each sets off, low or high, on the road or on the step, and where its lantern stands: a little before the place where they meet. Two of them have the next one close behind */
+export const MEETS_94: Meet[] = ([[4600, 'low', 0, 4870], [5160, 'high', RUN_94.up, 5435], [5580, 'low', RUN_94.up, 5850], [5810, 'high', RUN_94.up, 6080], [6225, 'low', 0, 6560], [6680, 'high', 0, 6950], [6910, 'low', 0, 7180]] as const).map(([at, kind, up, x]) => ({ at, kind, floor: D - up, lamp: { x, up: kind === 'low' ? 46 : 108, wick: 0 } }));
+export function level94Layout(s: Setting): DirectLayout {
   const rock = (x0: number, x1: number, y: number, thin?: number): Floor => ({ x0, x1, y, style: 'moss_stone', ...(thin ? { thin } : {}) });
   const beat = (name: string, x0: number, x1: number, b: Omit<Beat, 'name' | 'x0' | 'x1'>): Beat => ({ name, x0, x1, ...b }) as Beat;
   const flag = (x: number, floor: number) => ({ x, floor });
@@ -43,18 +50,18 @@ export function level94Layout(_s: Setting): DirectLayout {
     width: S94.width, height: F + 400, spawn: { x: S94.spawn, floor: F }, exit: { x: S94.door, floor: F }, gray: 'night', fall: 'heart',
     beats: [
       beat('1 low', 0, 920, {
-        floors: [rock(0, 960, F)], lampRoad: { stands: STANDS_94, meets: MEETS_94, end: S94.width, back: 9682, mat: { x: 9620, floor: F } }, petals: [{ x: 1015, floor: F - 60, n: 1 }],
+        floors: [rock(0, 960, F)], lampRoad: { stands: stands94(s), meets: MEETS_94, end: S94.width, back: 10262, mat: { x: 10200, floor: F } }, petals: [{ x: 1015, floor: F - 60, n: 1 }],
       }),
-      beat('2 what I did', 920, 1560, { floors: [rock(1070, 1700, F)] }),
-      beat('3 high', 1560, 2300, { floors: [rock(1800, 2300, F)], flags: [flag(1620, F)] }),
-      beat('4 where I stand', 2300, 2960, { floors: [rock(2300, 2960, U), rock(2640, 2750, U - S94.stone, S94.stone)] }),
-      beat('5 which of the two', 2960, 3820, { floors: [rock(2960, 3820, F), rock(3370, 3480, F - S94.stone, S94.stone)], flags: [flag(3040, F)], petals: [{ x: 3700, floor: F, n: 1 }, { x: 3860, floor: F - 30, n: 1 }] }),
-      beat('6 he says what comes', 3820, 4440, { floors: [rock(3820, RUN_94.x0, D)], flags: [flag(3930, D)] }),
-      beat('7 on the run', 4440, 6680, { floors: [rock(RUN_94.x0, RUN_94.x1, D - RUN_94.up), rock(RUN_94.x1, 7320, D)], flags: [flag(4450, D)] }),
-      beat('8 the stair', 6680, 7320, { floors: [rock(6900, 7000, D - 60, 14), rock(7005, 7115, D - 120, 14)], flags: [flag(6700, D)], petals: [{ x: 7260, floor: D, n: 1 }] }),
-      beat('9 it goes first', 7320, 7940, { floors: [rock(7320, 8010, F)], flags: [flag(7350, F)] }),
-      beat('10 five, and they are mine', 7940, 8680, { floors: [rock(8010, 8680, U)], flags: [flag(7970, F)] }),
-      beat('11 the slow coal', 8680, S94.width, { floors: [rock(8680, S94.width, F)], flags: [flag(8740, F)], tapCoals: [coalRow(9000, F, { mat: 9620 })], petals: [{ x: 8710, floor: F - 40, n: 1 }] }),
+      beat('2 high', 920, 1660, { floors: [rock(1070, 1660, F)], flags: [flag(1130, F)] }),
+      beat('3 where I stand', 1660, 2320, { floors: [rock(1660, 2320, U), rock(2000, 2110, U - S94.stone, S94.stone)] }),
+      beat('4 which of the two', 2320, 3180, { floors: [rock(2320, 3180, F), rock(2730, 2840, F - S94.stone, S94.stone)], flags: [flag(2400, F)], petals: [{ x: 3060, floor: F, n: 1 }, { x: 3220, floor: F - 30, n: 1 }] }),
+      beat('5 what I did', 3180, 3900, { floors: [rock(3180, RUN_94.x0, D)], flags: [flag(3290, D)] }),
+      beat('6 it is behind me', 3900, 4500, { flags: [flag(3980, D)] }),
+      beat('7 on the run', 4500, 7260, { floors: [rock(RUN_94.x0, RUN_94.x1, D - RUN_94.up), rock(RUN_94.x1, 7900, D)], flags: [flag(4560, D)] }),
+      beat('8 the stair', 7260, 7900, { floors: [rock(7480, 7580, D - 60, 14), rock(7585, 7695, D - 120, 14)], flags: [flag(7280, D)], petals: [{ x: 7840, floor: D, n: 1 }] }),
+      beat('9 it goes first', 7900, 8520, { floors: [rock(7900, 8590, F)], flags: [flag(7930, F)] }),
+      beat('10 five, and they are mine', 8520, 9260, { floors: [rock(8590, 9260, U)], flags: [flag(8550, F)] }),
+      beat('11 the slow coal', 9260, S94.width, { floors: [rock(9260, S94.width, F)], flags: [flag(9320, F)], tapCoals: [coalRow(9580, F, { mat: 10200 })], petals: [{ x: 9290, floor: F - 40, n: 1 }] }),
     ],
   };
 }

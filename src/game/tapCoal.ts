@@ -108,6 +108,15 @@ export function overBowl(a: Arc, r: TapCoalRow): number | null {
   return u > 0.06 && u < 0.94 ? r.floor - r.lamp!.up - (a.y0 + (a.y1 - a.y0) * u - 4 * a.h * u * (1 - u)) : null;
 }
 
+/** WHERE IT WOULD GO BY THE LAMP if he tapped it now: how high over the ground there, and does it fall in; null: it is not his to hit now, or never comes by there. What he sees of it is one small light at the pole */
+export function aimOf(c: Coal, r: TapCoalRow, him: { x: number; y: number; facing: number; grounded: boolean }, easy: boolean): { up: number; in: boolean } | null {
+  if (!r.lamp || !inReach(c, him)) return null;
+  const q: Coal = { ...c, run: c.phase !== 'spot' ? c.run + 1 : 0, loft: loftOf(c, r, him) }, by = overBowl(homeOf(q, r, easy), r);
+  return by === null ? null : { up: r.lamp.up + by, in: by >= TAP.bowl[0] && by <= TAP.bowl[1] };
+}
+/** how high it was over the ground, or he: a tap from a jump is a lob */
+const loftOf = (c: Coal, r: TapCoalRow, him: { y: number; grounded: boolean }): number => Math.max(0, Math.min(1, Math.max((coalUp(c, r.floor) - 14) / 74, him.grounded ? 0 : TAP.loft[0] + (TAP.loft[1] * Math.min(TAP.loft[2], r.floor - him.y)) / TAP.loft[2])));
+
 /** one step. `him`: his middle, feet, and whether he stands; `hit`: a swing of his is live now, belted or not. Several things may happen in a step: `out` has them in order */
 export function stepCoal(c: Coal, r: TapCoalRow, dt: number, him: { x: number; y: number; facing: number; grounded: boolean }, hit: 'tap' | 'belt' | null, easy: boolean, out: CoalEvent[]): void {
   out.length = 0;
@@ -119,8 +128,7 @@ export function stepCoal(c: Coal, r: TapCoalRow, dt: number, him: { x: number; y
     const air = c.phase !== 'spot';
     c.taps++;
     c.run = air ? c.run + 1 : 0;
-    // (how high it was over the ground, or he: a tap from a jump is a lob)
-    c.loft = Math.max(0, Math.min(1, Math.max((coalUp(c, r.floor) - 14) / 74, him.grounded ? 0 : TAP.loft[0] + (TAP.loft[1] * Math.min(TAP.loft[2], r.floor - him.y)) / TAP.loft[2])));
+    c.loft = loftOf(c, r, him);
     const thrown = homeOf(c, r, easy), by = hit === 'tap' && r.lamp ? overBowl(thrown, r) : null;
     if (r.lamp && (c.taps >= r.n || (by !== null && by >= TAP.bowl[0] && by <= TAP.bowl[1]))) { fly(c, r.lamp.x, r.floor - r.lamp.up, by === null ? 90 : 60 + Math.max(0, by) / 2, TAP.intoLamp * (by === null ? 1 : 0.8)); c.phase = 'lamp'; out.push('tap', 'lamp'); return; }
     if (hit === 'belt') { fly(c, r.from.x, r.floor - r.from.up - 40, TAP.beltArch, TAP.belt); c.phase = 'away'; c.sulks = true; c.loft = 0; c.run = 0; out.push('belt'); return; }

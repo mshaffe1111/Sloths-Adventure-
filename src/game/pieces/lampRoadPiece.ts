@@ -5,13 +5,15 @@
 import { emberDots, inEmber, paintPosts, paintLamp, paintStep, paintWick, wearEmber } from '../emberPaint.ts';
 import { sound } from '../audio.ts';
 import { drawEmber, drawGlow } from '../emberArt.ts';
-import { catches, lightEnd, SHOW, showing, stepPlay, litAt, newStand, ROAD, standNow, staysLit, stepStand, type Did, type Lamp, type LampRoadRow, type LampStand, type StandRun } from '../lampRoad.ts';
+import { askedOf, catches, lightEnd, SHOW, showing, stepPlay, litAt, newStand, ROAD, roundsOf, standNow, staysLit, stepStand, type Lamp, type LampRoadRow, type LampStand, type StandRun, type Throw } from '../lampRoad.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { Fires, type FireEvent } from './firePiece.ts';
 import { drawLoosePetal } from '../chairArt.ts';
 import { FIRE, fireAsks, fireSpeed, type Fire } from '../fireLine.ts';
 import { drawHeroSprite } from '../heroSprite.ts';
 
+/** THE LAST LAMP BURNS, and for once he sees who it was: two big eyes high in the dark, and a claw on the ground; they see him, blink, and are gone; then the light goes on (s) */
+const GLIMPSE = { opens: 0.12, blink: 0.72, goes: 1.02, all: 1.3 } as const;
 export const ROAD_MOMENTS = { glow: 'road:glow', lamp: 'road:lamp', copies: 'road:copies', petal: 'road:petal', all: 'road:all' } as const;
 const NOTES = [0, 4, 7, 9, 12, 14, 16, 19] as const;
 /** AT THE END OF THE LIGHT, as one tries cold water: he lifts one foot, stretches it out low, and it is gone in the dark; he feels about with it; pulls it out, quick, and shudders; then the look over his shoulder. Till when (s), which of his
@@ -41,7 +43,7 @@ export class LampRoadPiece implements StagePiece {
   readonly layers: readonly PieceLayer[] = ['world', 'front'];
   readonly runs: StandRun[];
   readonly fires: Fires;
-  readonly log: Array<{ t: number; what: 'lamp' | 'under' | 'copies' | 'petal' | 'met' | 'glad' | 'open' | 'back' | 'edge'; stand: number }> = [];
+  readonly log: Array<{ t: number; what: 'lamp' | 'under' | 'copies' | 'petal' | 'met' | 'glad' | 'open' | 'back' | 'edge' | 'asks' | 'dusk' | 'dawn'; stand: number }> = [];
   readonly heard: string[] = [];
   private t = 0;
   /** the floor he stood on last, and whether he stood the step before */
@@ -53,8 +55,6 @@ export class LampRoadPiece implements StagePiece {
   /** the stands, one after the other, he was helped at; and is he at this one */
   private helped = 0;
   private easing = false;
-  /** everything he did on the way while nothing flew, a hop or a duck, the last one last (the last twelve) */
-  readonly did: Did[] = [];
   /** on the run: the coal that comes to meet him, by its row; and when each lantern was lit (-1: never) */
   private readonly met = new Map<Fire, number>();
   readonly meetLit: number[];
@@ -88,7 +88,7 @@ export class LampRoadPiece implements StagePiece {
     if (!n || this.met.has(q)) return;
     if (what === 'end') n.r.wasted++;
     if (what === 'touch') { n.r.hits++; this.bumped = this.t; return; }
-    if (what === 'past') n.r.turn++;
+    if (what === 'past' && !n.s.stream) n.r.turn++;
   }
   /** has it come to a wick */
   private wicks(host: PieceHost) {
@@ -96,9 +96,11 @@ export class LampRoadPiece implements StagePiece {
     if (!n || n.s.on) return;
     for (const q of this.fires.list) if (q.phase === 'fly') for (const [k, l] of n.s.lamps.entries()) {
       const key = `${n.i}:${k}`;
-      if (this.met.has(q) || n.r.lit[k] >= 0 || q.x > l.x || q.x < l.x - 40) continue;
-      if (!catches(l, n.s.floor, q.spec) && !q.spec.leaps) { if (!(this.sway.get(key)! > 0)) { this.sway.set(key, 1.1); n.r.under = true; n.r.next = Math.max(n.r.next, this.t + ROAD.climb); this.log.push({ t: host.t, what: 'under', stand: n.i }); } continue; }
-      n.r.lit[k] = this.t; n.r.wasted = 0; q.phase = 'gone';
+      // (one from behind him gets to the lamps before him, and no other does)
+      const way = Math.sign(q.vx), on = (q.x - l.x) * way;
+      if (this.met.has(q) || n.r.lit[k] >= 0 || (way > 0) !== !!l.by || on < 0 || on > 40) continue;
+      if (!catches(l, n.s.floor, q.spec) && !q.spec.leaps) { if (!(this.sway.get(key)! > 0)) { this.sway.set(key, 1.1); n.r.under = true; if (!n.s.stream) n.r.next = Math.max(n.r.next, this.t + ROAD.climb); this.log.push({ t: host.t, what: 'under', stand: n.i }); } continue; }
+      n.r.lit[k] = this.t; n.r.wasted = q.spec.leaps && !n.s.shows && !n.s.stream ? ROAD.idle - 1 : 0; q.phase = 'gone'; // (helped to one lamp of a stand: to its next after one less)
       const lit = this.runs.reduce((m, r) => m + r.lit.filter((a) => a >= 0).length, 0);
       this.fires.sparks.burst(l.x, q.y, 9, 150);
       this.say('lamp', () => sound.playRoadStep(NOTES[(lit - 1) % NOTES.length]));
@@ -130,41 +132,39 @@ export class LampRoadPiece implements StagePiece {
     this.up = p.grounded;
     const ducked = !!p.ducking && !this.low && p.grounded;
     this.low = !!p.ducking;
-    const act = hopped ? 'low' as const : ducked ? 'high' as const : null;
-    // (what he does while one is in the air is his answer to it, no tune of his: SCOUT-W7, 12-26)
-    if (act && p.x > this.row.stands[0].x0 && !this.fires.list.length) { this.did.push({ kind: act, t: this.t }); if (this.did.length > 12) this.did.shift(); }
+    // (asked so often: any touch of his thumb will do)
+    const swung = (host.swings ?? 0) !== this.swung, begins = !!host.steer && !this.steered; this.swung = host.swings ?? 0; this.steered = !!host.steer;
+    const any = !!n && (n.s.copies ? n.r.asked >= ROAD.any : !!n.s.shows && n.r.play.tries >= SHOW.most) && (swung || begins);
+    const act = hopped || any ? 'low' as const : ducked ? 'high' as const : null;
     // (up on something: a breath, before one comes at his head there)
-    if (p.grounded) { if (n && p.y < this.stood - 20) n.r.next = Math.max(n.r.next, this.t + ROAD.breath); this.stood = p.y; }
+    if (p.grounded) { if (n && !n.s.stream && p.y < this.stood - 20) n.r.next = Math.max(n.r.next, this.t + ROAD.breath); this.stood = p.y; }
+    const ready = (this.ready = this.darkBehind(dt, n, host));
     if (n?.s.shows && p.x >= n.s.x0 && litAt(n.s, n.r) < 0) this.together(n, act, host);
-    else if (n && p.x >= n.s.x0 && !n.s.on && litAt(n.s, n.r) < 0) {
+    else if (n && ready && p.x >= n.s.x0 && !n.s.on && litAt(n.s, n.r) < 0) {
       // (one that has gone by him is on its way to the lamp: the next may come)
       // (but never one too many: those on their way may light all that is left, and a late one would come after him down the road)
       // (he is on his way up to the wick that hangs high: the dark waits till he stands)
       if (this.fires.list.length) this.waited = 0;
-      else if (n.s.lamps.some((l, k) => l.wick > 0 && n.r.lit[k] < 0) && this.waited < 1.5 && n.r.next <= this.t + dt) {
+      else if (!n.s.stream && n.s.lamps.some((l, k) => l.wick > 0 && n.r.lit[k] < 0) && this.waited < 1.5 && n.r.next <= this.t + dt) {
         if (!p.grounded || Math.abs(p.vx) > 60) this.moves = this.t;
         if (this.t - this.moves < 0.3) { n.r.next = this.t + dt * 1.5; this.waited += dt; }
       }
       const s = n.s, cold = s.lamps.filter((l, k) => !l.petal && n.r.lit[k] < 0), sure = this.fires.list.filter((q) => q.past && cold.some((l) => q.x > l.x && catches(l, s.floor, q.spec))).length;
       // (a wick that hangs high: the next one waits till this one has shown him that it goes by under it. Else it is on its way at his legs while he gets up on the stone)
-      const high = cold.some((l) => l.wick > 0), flying = this.fires.list.filter((q) => high || !q.past).length + (sure >= cold.length ? 1 : 0), had = n.r.acts.length, asked = n.r.queue.length, kind = stepStand(n.s, n.r, this.t, flying, act, this.did, host.easy);
+      const high = !!s.rounds || cold.some((l) => l.wick > 0), flying = this.fires.list.filter((q) => high || !q.past).length + (sure >= cold.length ? 1 : 0), had = n.r.acts.length, queued = n.r.queue.length, asked = n.r.asked, throws = stepStand(n.s, n.r, this.t, flying, act, host.easy);
+      if (n.r.asked > asked) { this.say('asks', () => sound.playRoadStep(n.r.asked % 2 ? 12 : 3)); this.log.push({ t: host.t, what: 'asks', stand: n.i }); }
       // (the light has seen him: a note, high for a hop, low for a duck)
       if (n.r.acts.length > had) { const hop = n.r.acts.at(-1)!.kind === 'low'; this.say('copies', () => sound.playRoadStep(hop ? 12 : 3)); }
-      if (n.r.queue.length > asked) { this.log.push({ t: host.t, what: 'copies', stand: n.i }); host.moment?.(ROAD_MOMENTS.copies); }
-      if (kind) {
-        // (at the height of what he stands on: that is his to choose. Not from a floor the coal would run into)
-        const far = host.view.h > host.view.w ? ROAD.near : ROAD.far, y = Number.isFinite(this.stood) && Math.abs(this.stood - n.s.floor) < 260 ? Math.min(this.stood, n.s.floor) : n.s.floor;
-        const less = this.helped >= ROAD.tired ? 1 : 0, leaps = n.r.hits >= ROAD.lets - less + (n.s.teach ? 1 : 0) || n.r.wasted >= ROAD.idle - less; this.easing ||= leaps;
-        this.fires.send({ kind, y, side: 1, from: this.end + far, ...(far < ROAD.far ? { wait: (ROAD.far - far) / fireSpeed({ speed: ROAD.speed }, host.easy) } : {}), to: Math.min(p.x, ...n.s.lamps.filter((_, k) => n.r.lit[k] < 0).map((l) => l.x)) - 200, speed: ROAD.speed, ...(n.s.teach ? { teach: true as const } : {}), ...(leaps ? { leaps: true as const } : n.r.hits >= ROAD.kind ? { soft: true as const } : {}) }, host);
-      }
+      if (n.r.queue.length > queued) { this.log.push({ t: host.t, what: 'copies', stand: n.i }); host.moment?.(ROAD_MOMENTS.copies); }
+      if (throws) this.throwAll(n, throws, host);
     }
-    if (n?.s.on && host.had?.(n.s.on)) this.opens(n, host);
+    if (n?.s.on && host.had?.(n.s.on)) { if (this.seenAt < 0) { this.seenAt = this.t; this.say('eyes', () => sound.playRoadStep(2)); } if (this.t - this.seenAt >= GLIMPSE.all) this.opens(n, host); }
     this.onTheRun(host);
     if (n?.s.shows) { const lit = litAt(n.s, n.r) >= 0, to = lit ? SHOW.off : Math.max(p.x + SHOW.near - this.end, 34 - SHOW.dares * n.r.play.round); this.out += Math.max(-150 * dt, Math.min((lit ? 520 : 150) * dt, to - this.out)); } else this.out = 60;
     // (the picture stands still on the place: the lamps behind him, the dark before him, as far in as they come from; and at last on all of its lamps together, burning. `wide`: it never opens for a landing over there in the dark)
     if (n && !n.s.on && p.x > n.s.x0 - 30 && p.x < n.s.edge + 20) {
-      const s = n.s, left = Math.min(s.x0, ...s.lamps.map((l) => l.x)) - 24, all = s.lamps.length > 2 && litAt(s, n.r) >= 0, x1 = all ? Math.max(p.x + 60, left + 420) : this.end + (s.copies || s.shows ? ROAD.near + 52 : ROAD.near + 40);
-      this.keeps = { until: this.t + ROAD.stays, box: { x0: all ? left : Math.max(x1 - 590, left), x1, y0: s.floor - Math.max(...s.lamps.map((l) => l.up)) - 50, y1: s.floor + 70, still: 'both', wide: 1.35 } };
+      const s = n.s, left = Math.min(s.x0, ...s.lamps.map((l) => l.x)) - 24, all = s.lamps.length > 2 && litAt(s, n.r) >= 0, x1 = all ? Math.max(p.x + 60, left + 420) : this.end + (s.copies || s.shows || s.rounds ? ROAD.near + 52 : ROAD.near + 40), dark = s.behind !== undefined ? s.behind - ROAD.near - 40 : null;
+      this.keeps = { until: this.t + ROAD.stays, box: { x0: dark !== null ? dark : all ? left : Math.max(x1 - 590, left), x1: dark !== null ? this.end + ROAD.near + 40 : x1, y0: s.floor - Math.max(...s.lamps.map((l) => l.up)) - 50, y1: s.floor + 70, still: 'both', wide: 1.35 } };
     }
     // (the light has gone on: the picture stays a moment on the lamp that burns now)
     if (this.keeps && this.t < this.keeps.until) host.frame(this.keeps.box);
@@ -178,6 +178,47 @@ export class LampRoadPiece implements StagePiece {
     this.looks = Math.max(0, this.looks - dt);
     if (this.row.back !== undefined && !this.looked && standNow(this.runs) < 0 && p.x > this.row.back && p.grounded) { this.looked = true; this.looks = 1; p.vx = 0; p.facing = -1; this.log.push({ t: host.t, what: 'back', stand: -1 }); }
   }
+  /**
+   * what is thrown: each out of the dark on its side, at the height of what he stands on (that is his to choose; not from a floor it would run into). Several of one round are at him together, wherever between the two ends of the
+   * light he stands as they set off: the nearer one glows so much longer; and so has a tune its own beat, though it comes from both sides
+   */
+  private throwAll(n: { s: LampStand; r: StandRun; i: number }, throws: Throw[], host: PieceHost) {
+    const s = n.s, r = n.r, p = host.player, far = host.view.h > host.view.w ? ROAD.near : ROAD.far, y = Number.isFinite(this.stood) && Math.abs(this.stood - s.floor) < 260 ? Math.min(this.stood, s.floor) : s.floor;
+    const less = this.helped >= ROAD.tired ? 1 : 0, leaps = r.hits >= ROAD.lets - less + (s.teach ? 1 : 0) || r.wasted >= (s.stream ? ROAD.streams : ROAD.idle - less); this.easing ||= leaps;
+    const pace = fireSpeed({ speed: ROAD.speed }, host.easy), wait = (ROAD.far - far) / pace, teach = s.teach || (s.rounds && roundsOf(s)[0].some((q) => q.k === throws[0].k));
+    const all = throws.map((q) => { const back = q.k !== undefined && !!s.lamps[q.k].by, from = back ? s.behind! - far : this.end + far, cold = s.lamps.filter((l, k) => r.lit[k] < 0 && !!l.by === back).map((l) => l.x); return { q, back, from, to: back ? Math.max(p.x, ...cold) + 200 : Math.min(p.x, ...cold) - 200, off: Math.abs(from - p.x) }; }), most = Math.max(s.behind === undefined ? 0 : far + 170, ...all.map((a) => a.off));
+    for (const { q, back, from, to, off } of all) {
+      const longer = wait + (most - off) / pace + (q.after ?? 0);
+      this.fires.send({ kind: q.kind, y, side: 1, from, to, speed: ROAD.speed, ...(longer > 0 ? { wait: longer } : {}), ...(teach ? { teach: true as const } : {}), ...(leaps ? { leaps: true as const } : {}) }, host);
+      if (s.behind !== undefined && back !== this.over.back) this.over = { back, t: 0 };
+    }
+  }
+  /** when the last lamp burnt, and he saw who it is (-1: not yet) */
+  private seenAt = -1;
+  /** which side whoever throws is on, and how long since it leapt over him to there (s) */
+  private over = { back: false, t: 9 };
+  /** where the dark behind him ends now (world x); null: there is none */
+  private dusk: number | null = null;
+  private duskT = 9;
+  private swung = 0;
+  private steered = false;
+  /** THE DARK COMES UP BEHIND HIM where a stand says so: the lamps he has lit go out as it comes by them; and it is gone again when all of its own burn. Is it there, or is none wanted: then the stand may begin */
+  private darkBehind(dt: number, n: { s: LampStand; r: StandRun; i: number } | null, host: PieceHost): boolean {
+    const v = host.view, b = n?.s.behind, wants = b !== undefined && host.player.x > Math.max(n!.s.x0 + 30, b + ROAD.hold + 20) && litAt(n!.s, n!.r) < 0, left = Math.max(host.player.x - 760, Math.min(v.x, host.player.x - 420)) - 40;
+    this.over.t += dt; this.duskT += dt;
+    if (wants && this.dusk === null) { this.dusk = left; this.duskT = 0; this.over = { back: true, t: 0 }; this.say('dusk', () => sound.playWhoosh()); this.log.push({ t: host.t, what: 'dusk', stand: n!.i }); }
+    if (this.dusk === null) return b === undefined;
+    const was = this.dusk, to = wants || (b !== undefined && litAt(n!.s, n!.r) >= 0 && this.t - litAt(n!.s, n!.r) < ROAD.burns) ? b! : -Infinity;
+    this.dusk = this.dusk < to ? Math.min(to, this.dusk + ROAD.dusk * dt) : Math.max(to, this.dusk - ROAD.dawn * dt);
+    // (each lamp it comes by goes out with a puff, and a note lower than the last)
+    if (this.dusk > was) this.lampsLit((l, floor) => { if (l.x > was && l.x <= this.dusk!) { this.fires.sparks.burst(l.x, floor - l.up, 7, 80, true); this.say('puff', () => sound.playRoadStep(Math.max(0, 14 - 2 * this.puffs++))); } });
+    if (this.dusk < left) { this.dusk = null; this.puffs = 0; this.log.push({ t: host.t, what: 'dawn', stand: n?.i ?? -1 }); return b === undefined; }
+    return b === undefined || this.dusk === b;
+  }
+  /** the dark is where it belongs: the stand he is at has begun */
+  ready = true;
+  private puffs = 0;
+  private lampsLit(each: (l: Lamp, floor: number) => void) { this.row.stands.forEach((s, i) => s.lamps.forEach((l, k) => { if (this.runs[i].lit[k] >= 0) each(l, s.floor); })); this.row.meets?.forEach((m, i) => { if (this.meetLit[i] >= 0) each(m.lamp, m.floor); }); }
   /** THE LIGHT GOES FIRST, and he does it after it (stepPlay). He has it: it is glad, and throws him one, over his head, straight into the lamp */
   private together(n: { s: LampStand; r: StandRun; i: number }, act: 'low' | 'high' | null, host: PieceHost) {
     const q = n.r.play, seq = n.s.shows![Math.min(q.round, n.s.shows!.length - 1)], ev = stepPlay(n.s, q, this.t, act, n.r.lit.filter((a) => a >= 0 && this.t - a > ROAD.burns).length > q.round), note = (kind: 'low' | 'high') => sound.playRoadStep(kind === 'low' ? 12 : 3);
@@ -231,11 +272,14 @@ export class LampRoadPiece implements StagePiece {
     return drawHeroSprite(ctx, { ...p, vx: 0, facing: 1, x: p.x + lean, attackMove: 'kick', attackU: (picture + 0.5) / EDGE.pictures }, host.t);
   }
   /** where the light ends he stops: never a step into what he cannot see */
-  rock(host: PieceHost) { const p = host.player, e = this.end - ROAD.hold; if (this.now && p.x > e && p.x < e + 200) { p.x = e; if (p.vx > 0) p.vx = 0; } }
+  rock(host: PieceHost) {
+    const p = host.player, e = this.end - ROAD.hold, b = this.now?.s.behind; if (b !== undefined && this.dusk !== null && p.x < b + ROAD.hold && p.x > b - 200) { p.x = b + ROAD.hold; if (p.vx < 0) p.vx = 0; }
+    if (this.now && p.x > e && p.x < e + 200) { p.x = e; if (p.vx > 0) p.vx = 0; }
+  }
   ducksHim(): boolean { return this.fires.down; }
   hurts() { return this.fires.hurts(); }
   guideDangers(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) { this.fires.guideDangers(out); }
-  respawn() { this.fires.clear(); this.met.clear(); this.meetLit.forEach((a, i) => { this.sent[i] = a >= 0; }); this.up = true; this.stood = NaN; const n = this.now; if (n) { this.keeps = null; Object.assign(n.r.play, { i: 0, phase: 'shows', t: -1, thrown: false }); n.r.since = -1; n.r.acts.length = n.r.queue.length = 0; } }
+  respawn() { this.fires.clear(); this.met.clear(); this.meetLit.forEach((a, i) => { this.sent[i] = a >= 0; }); this.up = true; this.stood = NaN; this.dusk = null; this.puffs = 0; const n = this.now; if (n) { this.keeps = null; n.r.asked = 0; Object.assign(n.r.play, { i: 0, phase: 'shows', t: -1, thrown: false }); n.r.since = -1; n.r.acts.length = n.r.queue.length = 0; } }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, x1 = v.x + v.w, y1 = v.y + v.h; if (inEmber()) emberDots(ctx.getTransform().a);
@@ -247,7 +291,7 @@ export class LampRoadPiece implements StagePiece {
         if (next < v.x || a > x1) return;
         const on = s.on && inEmber() ? last : s.lamps.reduce((m, _, k) => m + this.burn(i, k), 0) / Math.max(1, s.lamps.length);
         if (on > 0) if (inEmber()) this.pool(ctx, i, s, next, on, host); else this.cone(ctx, i, s, next, on, host);
-        s.lamps.forEach((l, k) => { if (l.x > this.shownEnd + 70) return; this.lamp(ctx, l, s, i, k, host.t); if (l.petal && this.burn(i, k) < 1) drawLoosePetal(ctx, l.x, s.floor - l.up - 9, host.t); });
+        s.lamps.forEach((l, k) => { if (l.x > this.shownEnd + (l.by ? 130 : 70)) return; this.lamp(ctx, l, s, i, k, host.t); if (l.petal && this.burn(i, k) < 1) drawLoosePetal(ctx, l.x, s.floor - l.up - 9, host.t); });
       });
       this.row.meets?.forEach((m, i) => { if (m.lamp.x < v.x - 160 || m.lamp.x > Math.min(x1 + 60, this.shownEnd + 70)) return; const a = this.meetLit[i], u = a < 0 ? 0 : Math.min(1, (this.t - a) / ROAD.burns); this.lampAt(ctx, m.lamp, m.floor, u, 0, i, 0, 1, host.t); if (u < 0.5) drawLoosePetal(ctx, m.lamp.x, m.floor - m.lamp.up - 9, host.t); });
       if (this.row.mat) this.mat(ctx, this.row.mat, last);
@@ -262,20 +306,49 @@ export class LampRoadPiece implements StagePiece {
         ctx.fillStyle = `rgb(${DARK})`; ctx.fillRect(e + 80, v.y - 20, Math.max(0, x1 - e), y1 - v.y + 40);
       }
     }
+    // (the dark that has come up behind him: the same, the other way round)
+    if (this.dusk !== null && this.dusk > v.x - DEEPENS) {
+      const d = this.dusk;
+      if (inEmber()) { ctx.save(); ctx.translate(2 * d, 0); ctx.scale(-1, 1); this.night(ctx, d, { ...v, x: 2 * d - x1 }, this.darkY, false); ctx.restore(); }
+      else { for (let k = 0; k < 5; k++) { ctx.fillStyle = `rgba(${DARK}, ${0.17 + k * 0.17})`; ctx.fillRect(d - (k + 1) * 16, v.y - 20, 16, v.h + 40); } ctx.fillStyle = `rgb(${DARK})`; ctx.fillRect(v.x - 20, v.y - 20, Math.max(0, d - 80 - v.x + 20), v.h + 40); }
+    }
     // (they do what he did: a light rests in the dark and does it with him; and what he did hangs there, low or high, till it comes)
     const n = this.now;
     if (n?.s.copies && host.player.x >= n.s.x0 && litAt(n.s, n.r) < 0) {
-      const coming = n.r.queue.length > 0, q = coming ? n.r.queue : n.r.acts, last = n.r.acts.at(-1), u = last && !coming ? (this.t - last.t - ROAD.echo) / ROAD.hop : 9, on = u >= 0 && u < 1 ? Math.sin(u * Math.PI) : 0, hop = last?.kind === 'low', x = this.end + 40, step = Math.min(30, 92 / Math.max(1, n.s.lamps.length - 1));
-      q.forEach((a, k) => { if (coming || this.t - a.t > ROAD.echo + ROAD.hop) { const y = a.kind === 'low' ? n.s.floor - FIRE.r : n.s.floor - FIRE.high; drawGlow(ctx, x + 40 + k * step, y, 15, 0.8); drawEmber(ctx, x + 40 + k * step, y, 6, 0, 0, host.t + k, 1); } });
+      const coming = n.r.queue.length > 0, q = coming ? n.r.queue : n.r.acts, last = n.r.acts.at(-1), asks = askedOf(n.r, this.t), u = asks ? asks.u : last && !coming ? (this.t - last.t - ROAD.echo) / ROAD.hop : 9, on = (u >= 0 && u < 1 ? Math.sin(u * Math.PI) : 0) * (asks?.big ?? 1), hop = asks ? asks.kind === 'low' : last?.kind === 'low', x = this.end + 40, cold = n.s.lamps.flatMap((l, k) => (!l.petal && n.r.lit[k] < 0 ? [k] : [])), step = Math.min(30, 92 / Math.max(1, n.s.lamps.length - 1));
+      // (each on the side it will come from)
+      q.forEach((a, k) => { if (coming || this.t - a.t > ROAD.echo + ROAD.hop) { const back = !!n.s.lamps[a.k ?? cold[k]]?.by, ax = back ? n.s.behind! - 80 - k * step : x + 40 + k * step, y = a.kind === 'low' ? n.s.floor - FIRE.r : n.s.floor - FIRE.high; drawGlow(ctx, ax, y, 15, 0.8); drawEmber(ctx, ax, y, 6, 0, 0, host.t + k, 1); } });
       if (!coming && !this.fires.list.length) { ctx.save(); ctx.translate(x - 6 + 62 * this.shy, n.s.floor - 30 - (hop ? on * 70 : on * -14)); ctx.scale(1 + (hop ? 0 : 0.5 * on), 1 - (hop ? 0 : 0.5 * on)); drawGlow(ctx, 0, 0, 34 + 10 * on - 10 * this.shy, 0.6 + 0.4 * on); ctx.restore(); }
     }
+    // (it has leapt over him, to the other dark, and sits there)
+    if (n?.s.behind !== undefined && this.dusk !== null && (n.s.rounds || this.over.t < 0.8)) {
+      const b = this.over.back, R = this.end + 58, L = n.s.behind - 58, u = Math.min(1, this.over.t / 0.8), x = b ? R + (L - R) * u : L + (R - L) * u, y = n.s.floor - 30 - 4 * 210 * u * (1 - u); drawGlow(ctx, x, y, 36, 0.85); drawEmber(ctx, x, y, 11, b ? -300 * (1 - u) : 300 * (1 - u), 0, host.t, 0.8);
+    }
+    if (this.seenAt >= 0 && this.t - this.seenAt < GLIMPSE.all) this.who(ctx, this.end, this.row.stands.at(-1)!.floor, this.t - this.seenAt, host.player.x);
     // (it goes first: it hops, it ducks, and looks whether he does it too; glad, it hops and hops)
     if (n?.s.shows && host.player.x >= n.s.x0 - 60) {
-      const q = n.r.play, seq = n.s.shows[Math.min(q.round, n.s.shows.length - 1)], at = showing(q, seq, this.t), glad = q.phase === 'glad', g = this.t - q.t, on = at ? Math.sin(at.u * Math.PI) : 0, hop = at ? seq[at.k] === 'low' : true, up = glad && !q.thrown ? 26 + 34 * Math.abs(Math.sin(g * 13)) : hop ? on * 74 : on * -14, flat = hop ? 0 : 0.55 * on, x = this.end + this.out + 62 * this.shy + (glad && !q.thrown ? 12 * Math.sin(g * 21) : 0);
-      ctx.save(); ctx.translate(x, n.s.floor - 30 - up); ctx.scale(1 + flat, 1 - flat); drawGlow(ctx, 0, 0, 36 + 12 * on + (glad ? 10 : 0) - 10 * this.shy, q.phase === 'waits' ? 0.72 + 0.12 * Math.sin(this.t * 7) : 0.72 + 0.28 * Math.max(on, glad ? 1 : 0)); drawEmber(ctx, 0, 0, 11, 0, 0, host.t, 0.6 + 0.4 * on); ctx.restore();
+      const q = n.r.play, seq = n.s.shows[Math.min(q.round, n.s.shows.length - 1)], at = showing(q, seq, this.t), glad = q.phase === 'glad', g = this.t - q.t, on = at ? Math.sin(at.u * Math.PI) : 0, hop = at ? seq[at.k] === 'low' : true, big = 1 + 0.22 * Math.min(3, q.tries), up = glad && !q.thrown ? 26 + 34 * Math.abs(Math.sin(g * 13)) : hop ? on * 74 * big : on * -14, flat = hop ? 0 : 0.55 * on, x = this.end + this.out + 62 * this.shy + (glad && !q.thrown ? 12 * Math.sin(g * 21) : 0);
+      // (its tune, written in the dark over it, low or high: small till it is his turn, and each he has done burns up)
+      if (!glad && litAt(n.s, n.r) < 0) seq.forEach((kind, k) => { if (q.phase === 'shows' && q.t >= 0 && (this.t - q.t - SHOW.before) / SHOW.each < k + 0.55 && q.i <= k) return; const mine = k < q.i, mx = this.end + 92 + k * 30, my = n.s.floor - 168 - (kind === 'low' ? 0 : 34); drawGlow(ctx, mx, my, mine ? 24 : 13, mine ? 1 : 0.55); drawEmber(ctx, mx, my, mine ? 9 : 5, 0, 0, host.t + k, mine ? 1 : 0.5); });
+      ctx.save(); ctx.translate(x, n.s.floor - 30 - up); ctx.scale((1 + flat) * big, (1 - flat) * big); drawGlow(ctx, 0, 0, 36 + 12 * on + (glad ? 10 : 0) - 10 * this.shy, q.phase === 'waits' ? 0.72 + 0.12 * Math.sin(this.t * 7) : 0.72 + 0.28 * Math.max(on, glad ? 1 : 0)); drawEmber(ctx, 0, 0, 11, 0, 0, host.t, 0.6 + 0.4 * on); ctx.restore();
     }
     for (const q of this.petals) if (q.t >= 0) drawLoosePetal(ctx, q.x, q.y, host.t);
     this.fires.drawOver(ctx, host);
+  }
+  /** THE GLIMPSE (GLIMPSE): `t` s after the last lamp caught, in the dark past `e` */
+  private who(ctx: CanvasRenderingContext2D, e: number, floor: number, t: number, him: number) {
+    const G = GLIMPSE, open = Math.max(0, Math.min(1, (t - G.opens) / 0.16)) * (Math.abs(t - G.blink) < 0.07 ? 0.08 : 1) * Math.max(0, Math.min(1, (G.all - t) / 0.12)), back = Math.max(0, t - G.goes), x = e + 58 + back * 190, y = floor - 176 - back * 60, look = Math.max(-1, Math.min(1, (him - x) / 160));
+    if (open <= 0) return;
+    for (const d of [-1, 1]) {
+      const ex = x + d * 25; drawGlow(ctx, ex, y, 34, 0.5 * open);
+      ctx.fillStyle = '#ffb83a'; ctx.beginPath(); ctx.ellipse(ex, y, 17, 15 * open, d * 0.22, 0, 7); ctx.fill();
+      ctx.fillStyle = '#ffe08a'; ctx.beginPath(); ctx.ellipse(ex, y + 3 * open, 12, 9 * open, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = '#1a0a0c'; ctx.beginPath(); ctx.ellipse(ex + 6 * look, y + 3 * open, 4, 11 * open, 0, 0, 7); ctx.fill();
+    }
+    // (three claws on the edge of the light, that he had forgotten; they are pulled in quickly)
+    const p = Math.max(0, t - G.blink) * 260, cx = e + 26 + p; ctx.fillStyle = '#4a2226'; ctx.strokeStyle = '#7a3c3a'; ctx.lineWidth = 2;
+    for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.ellipse(cx + 26 + k * 3, floor - 11 - k * 9, 24, 8, 0.05 - k * 0.1, 0, 7); ctx.fill(); ctx.stroke(); }
+    ctx.fillStyle = '#e8d9bd'; for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.moveTo(cx + 6 + k * 3, floor - 16 - k * 9); ctx.lineTo(cx - 11 + k * 3, floor - 6 - k * 9); ctx.lineTo(cx + 7 + k * 3, floor - 7 - k * 9); ctx.closePath(); ctx.fill(); }
   }
   /** 0 to 1: how far the light of the last lamp has run down the road to the door */
   private lastLit(): number { const s = this.row.stands.at(-1); return s && this.runs[this.runs.length - 1].done ? Math.max(0, Math.min(1, (this.shownEnd - s.edge) / Math.max(1, this.row.end - s.edge))) : 0; }
@@ -288,7 +361,7 @@ export class LampRoadPiece implements StagePiece {
    * THE DARK HAS HILLS (the lead, 12-26): in paint it is not quite black high up: what stands far off in the picture there, World 9's own night, shows through, faint, never as light as the road he stands on. Low, where the
    * coals come from and what waits for him stands, it is black. `floor`: the road he is on
    */
-  private night(ctx: CanvasRenderingContext2D, e: number, v: PieceHost['view'], floor: number) {
+  private night(ctx: CanvasRenderingContext2D, e: number, v: PieceHost['view'], floor: number, posts = true) {
     const y0 = v.y - 20, y1 = v.y + v.h + 20, low = floor - HILLS.low, high = low - HILLS.fades, m = ctx.getTransform(), x = (Math.round(m.a * (e - 30 + DEEPENS) + m.e) - m.e) / m.a /* on a dot of the screen: no hairline where the two meet */, across = x - e + 30, w = v.x + v.w + 20 - x;
     this.soft ??= softEdge();
     if (this.soft) {
@@ -299,11 +372,11 @@ export class LampRoadPiece implements StagePiece {
       const g = ctx.createLinearGradient(0, high, 0, low); for (let k = 0; k <= 8; k++) g.addColorStop(k / 8, `rgba(${NIGHT}, ${nightAt(k / 8).toFixed(3)})`);
       ctx.fillStyle = g; ctx.fillRect(x, y0, w, y1 - y0);
     }
-    paintPosts(ctx, e, v.x + v.w + 20, this.ahead());
+    if (posts) paintPosts(ctx, e, v.x + v.w + 20, this.ahead());
   }
   private soft: HTMLCanvasElement | null = null;
   /** the lamps further on, as they stand: their outlines in the night say that there is more road */
-  private ahead(): Array<{ x: number; y: number; floor: number }> { return (this.posts ??= this.row.stands.flatMap((s) => [...s.lamps].reverse().map((l) => ({ x: l.x, y: s.floor - l.up, floor: s.floor })).sort((a, b) => a.x - b.x))); }
+  private ahead(): Array<{ x: number; y: number; floor: number }> { return (this.posts ??= this.row.stands.flatMap((s) => s.lamps.filter((l) => !l.by).reverse().map((l) => ({ x: l.x, y: s.floor - l.up, floor: s.floor })).sort((a, b) => a.x - b.x))); }
   private posts?: Array<{ x: number; y: number; floor: number }>;
   /** the road the dark lies on now, as drawn (it glides from one height to the next) */
   private darkY: number;
@@ -336,6 +409,8 @@ export class LampRoadPiece implements StagePiece {
   /** `u`: how far its wick has burnt; `sw`: it sways (s left); `many`: so many stand together */
   private lampAt(ctx: CanvasRenderingContext2D, l: Lamp, floor: number, u: number, sw: number, i: number, k: number, many: number, t: number) {
     const paint = inEmber(), y = floor - l.up, end = floor - l.wick - 4;
+    // (gone out in the dark behind him: a cold bowl, till the light is there again)
+    if (u >= 1 && this.dusk !== null && l.x < this.dusk && !(this.now?.s.behind !== undefined && l.x > this.now.s.behind - 130)) { if (paint) { paintLamp(ctx, l.x, y, floor, 50, 0, t); return; } u = 1; many = 0; }
     if (paint) { if (u >= 1) drawGlow(ctx, l.x, y - 14, 96 + 5 * Math.sin(t * 6 + i), 1.9 / (1 + many)); paintLamp(ctx, l.x, y, floor, 50, u >= 1 ? 1 : 0, t); } else {ctx.fillStyle = IRON; ctx.fillRect(l.x - 4, y + 10, 8, l.up - 10); ctx.fillRect(l.x - 17, floor - 7, 34, 7); }
     // the wick: a rope beside the pole, a knot at its end
     const x = l.x + 15, dx = sw > 0 ? Math.sin(sw * 13) * 13 * sw : 0;
@@ -344,7 +419,7 @@ export class LampRoadPiece implements StagePiece {
       if (paint) { paintWick(ctx, x + 6, y + 6, from, dx, u > 0); if (u > 0) drawEmber(ctx, x + 6, from, 9, 0, 0, t, 1); return; }
       ctx.strokeStyle = WICK; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x, y + 12); ctx.quadraticCurveTo(x, (y + from) / 2, x + dx, from); ctx.stroke();
       if (u > 0) drawEmber(ctx, x, from, 9, 0, 0, t, 1); else { ctx.fillStyle = WICK; ctx.beginPath(); ctx.arc(x + dx, from, 7, 0, 7); ctx.fill(); }
-    } else if (!paint) { drawGlow(ctx, l.x, y - 6, 74 + 4 * Math.sin(t * 6 + i), 0.9); drawEmber(ctx, l.x, y - 4, 12, 0, 0, t + k, 1); }
+    } else if (!paint && many) { drawGlow(ctx, l.x, y - 6, 74 + 4 * Math.sin(t * 6 + i), 0.9); drawEmber(ctx, l.x, y - 4, 12, 0, 0, t + k, 1); }
     if (paint) return;
     ctx.fillStyle = IRON; ctx.beginPath(); ctx.moveTo(l.x - 24, y); ctx.lineTo(l.x + 24, y); ctx.lineTo(l.x + 13, y + 17); ctx.lineTo(l.x - 13, y + 17); ctx.closePath(); ctx.fill();
   }

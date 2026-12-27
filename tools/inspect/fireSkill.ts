@@ -9,7 +9,7 @@
  */
 import type { Pad, RealPlay } from '../../src/game/realPlay.ts';
 import { fireAsks, type Fire } from '../../src/game/fireLine.ts';
-import { footingFor } from '../../src/game/lampRoad.ts';
+import { footingFor, wantOf } from '../../src/game/lampRoad.ts';
 import type { EmberBranchPiece } from '../../src/game/pieces/emberBranchPiece.ts';
 import type { StickInsectPiece } from '../../src/game/pieces/stickInsectPiece.ts';
 import type { FirePiece } from '../../src/game/pieces/firePiece.ts';
@@ -51,10 +51,10 @@ export function fireBotStep(bot: Bot): { pad: Pad; wait: boolean } | null {
       const under = up && p.grounded && Math.abs(d) <= by.width / 2 + 16;
       return reply({ right: under ? side < 0 : side > 0, left: under ? side > 0 : side < 0, jump: t - m.stone < 0.3 });
     }
-    // (the light goes first: he does it after it, with his own thumb)
-    if (n.s.shows && p.x > n.s.x0 + 60) {
-      const q = n.r.play, want = n.s.shows[Math.min(q.round, n.s.shows.length - 1)][q.i];
-      if (q.phase === 'waits' && p.grounded && !p.ducking && t - Math.max(m.hop, m.down) > 0.3 + bot.who.thumb[0]) { if (want === 'high') { m.down = t + 0.3; return reply({}, true); } m.hop = t; return reply({ press: true, jump: true }); }
+    // (the light goes first: he does it after it, with his own thumb; or it does what he does, and he begins)
+    if ((n.s.shows || n.s.copies) && p.x > n.s.x0 + 60) {
+      const want = list.length ? null : wantOf(n.s, n.r);
+      if (want && p.grounded && !p.ducking && t - Math.max(m.hop, m.down) > (n.s.copies ? 0.75 : 0.3) + bot.who.thumb[0]) { if (want === 'high') { m.down = t + 0.3; return reply({}, true); } m.hop = t; return reply({ press: true, jump: true }); }
       return reply({});
     }
     if (steps.length) return reply({});
