@@ -1,7 +1,7 @@
 0.10.29: Almost morning (World 8 is finished: 8-5, 8-9 and the Night-Wing Monarch)
 <!-- the first line is the pull request's title; the text starts under it. ___ : still to come -->
 
-**0.10.29, "Almost morning".** Head: `t-eng-w6a`, frozen at `7fb87697add639a0c981b6924ff722ae1c5c93da` (tree `2599ece1b0e03fd9585d4a4c97a5aa721e9e7ea2`). Its full run on GitHub: 52177662744: ___. Built on 0.10.28 (PR #105, main `e99c7d5618a473f6ce145f4c31ded30f8db1e089`, which is in it).
+**0.10.29, "Almost morning".** Head: `t-eng-w6a`, frozen at `___` (tree `___`). Its full run on GitHub: ___: ___. The run before it, 52177662744 on `7fb87697add639a0c981b6924ff722ae1c5c93da`, had six red jobs; all are cured since and named below. Built on 0.10.28 (PR #105, main `e99c7d5618a473f6ce145f4c31ded30f8db1e089`, which is in it).
 **Merging:** please use **"Create a merge commit"** (the other two buttons would stop the live site from publishing).
 
 ## What a player gets
@@ -28,16 +28,27 @@
 | ENG-W6A | The picture list names seven pictures only World 8's old generator drew: why they wait, and that they go in the next release. In What's New a level's name no longer breaks over two lines |
 | REL-52 | The clip check asks every level's end card and every guardian's ending, read out of the game, so a new world comes in by itself; every download of the repository in the two publishing files has a limit and one more try; the waiting colours of World 8's skies; version and What's New |
 
-**Why the download has a limit now:** 0.10.28 was not published at the first attempt on 12-26. One job's download of the repository hung for 30 minutes on GitHub's machine; no test had failed. The first try is cut at 5 minutes (8 where the whole history is fetched), and a second begins from nothing. If that fails too, the job is red, as before. A test holds every download in both files to it.
+**Why the download has a limit now:** 0.10.28 was not published at the first attempt on 12-26. One job's download of the repository hung for 30 minutes on GitHub's machine; no test had failed. The first try is cut at 5 minutes (12 where the whole history is fetched), and a second begins from nothing with 10 (15). The gates job has 65 minutes instead of 45 for it: the clock only, no check is softer. If that fails too, the job is red, as before. A test holds every download in both files to it.
 
 **Rules asked in another way:** all of World 8 is laid by hand, so the generator makes no stage after World 1 any more in the game. The tests of the generator roll three old World 8 stages in their own process, or they would go through an empty list and be green for nothing.
+
+## The first run's reds
+| Red | Cause | Cure |
+|---|---|---|
+| A petal in 8-9 lay under a low step | the level: Matt's rule of 10-23 (he could pick it up all the same) | it lies in the open now |
+| The new record "falls that cost nothing" | the game: it counted a fall that cost a life as free; and the old test did not know the new line | both; the test asks for exactly the free ones |
+| No dark zone in World 8 | the test: no hand-made level of World 8 lays one | it asks the ten levels as they are and the generator's old 8-1 |
+| 8-10's shrine has no room to read "Touch the door!" | the test: nobody ever stands there, she ends the level | it asks that the shrine is past the last wood |
+| 8-10 could not be played for its pace | the test's player walks, and nobody walks to her; her play had no row in the pace meter | a played hand for all three rounds: 143 s on Normal, 103 on Easy, never over 4 s with nothing to do; limits unchanged |
+| A toy page's test had no browser | it ran in a job without one | it runs in the job that has one |
+| The gates job was cut off after 45 minutes | the new limit of 8 minutes threw a slow, good download away; no check in it was red | 12 minutes, and 65 for the job |
 
 ## What was checked
 | What | On | Who | Result |
 |---|---|---|---|
 | The shared code read against 0.10.28 | `3c2865141c`, `2ac39e2134`, `a7396dba4b` | REL-52 | nothing against it; no test skipped, no list of known faults grew (CHECKED) |
 | Types, generality, known lists, times, roadmap, picture sizes, coverage, build and chunk sizes, green check, 123 tests, the walk of 13 levels | `2ac39e2134` with REL-52's patch; the picture list, times, known lists and roadmap again on `a7396dba4b` | REL-52 | pass (CHECKED) |
-| The clip check with its new part | `3c2865141c` | REL-52 | 102 end cards at four phone sizes, ten endings (55 pages) both ways up: no breach, the planted faults caught; 670 s against 593 s without it, on one machine (CHECKED) |
+| The clip check with its new part | `3c2865141c` | REL-52 | 102 end cards at four phone sizes, ten endings (55 pages) both ways up: no breach, the planted faults caught; about 2 minutes longer on GitHub: 1001 s against 874 s on a machine as slow (CHECKED) |
 | Turning, leaving, coming back, sound: 8-5, 8-9, 8-10 | `2ac39e2134` | REL-52 | pass (CHECKED) |
 | Own pictures 20 to 22 s late | `2ac39e2134` | REL-52 | 8-5 and 8-10 wait for them; 8-9 opened under the wrong sky: cured, seen before and after (CHECKED) |
 | Wild thumbs, 30 runs of 4 minutes, Normal and Easy | `2ac39e2134` | REL-52 | no heart in 8-9; one in 8-5 on Normal; 8-10 costs hearts on Normal only, 88 in 20 minutes (5-10: 239, 7-10: 36), none on Easy (CHECKED) |
@@ -49,21 +60,23 @@
 | No medal card over an ending, none lost, none twice | `3c2865141c` | ENG-W6MUD | 7-10, 8-10 and 10-10 by Skip; the old code is red (REPORTED) |
 | Played by touch, both ways up | `2ac39e2134`, the built pages | the lead | 8-10, all three rounds: 36, 58 and 56, 43 s, no heart lost, the level ends 14.0 s after the last page; 8-5 whole: 128.4 s upright, 122.5 s sideways, no miss (REPORTED) |
 | All 102 levels' picture lists; 103 test files this release touches | `a7396dba4b` with the last cures | ENG-W6A | pass (REPORTED) |
-| The full run of the frozen commit, 52177662744 | `7fb87697ad` | GitHub | ___ |
+| The first full run, 52177662744 | `7fb87697ad` | GitHub | 31 jobs green, six red, above (CHECKED) |
+| The full run of the frozen commit, ___ | `___` | GitHub | ___ |
 
 ## Play Store §6
 | # | Item | Proof |
 |---|---|---|
-| 1, 2 | Insets; Back on a new screen | clipcheck in run 52177662744: ___; no new screen |
+| 1, 2 | Insets; Back on a new screen | clipcheck in run ___: ___; no new screen |
 | 3, 4 | Nothing sent, nothing loaded from the web | the store build: "Store build check passed", no tracking, ads, collector, service worker or outside addresses (CHECKED) |
 | 5 | Sound stops in the background | 8-5, 8-9 and 8-10 (CHECKED) |
 | 6 | Leaving, coming back and rotating keep the place | the same three, turned both ways, sent away, brought back (CHECKED) |
-| 7 | No dead ends | wild thumbs, above: nobody lost a life or left the level (hearts were given back as they went); 8-5 and 8-10 played home by the lead (REPORTED), 8-9 by its builder, 2:20 to 2:24 (REPORTED); Matt has played all three |
+| 7 | No dead ends | wild thumbs, above: nobody lost a life or left the level (hearts were given back as they went); 8-5 and 8-10 played home by the lead (REPORTED), 8-9 by its builder, 2:20 to 2:24 (REPORTED); Matt's words on all three are above |
 | 8 | Saves survive | the 0.10.28 save, above (CHECKED) |
 
 ## Not checked, and known
 - **No phone:** all of it in a browser of a phone's size.
-- The download's second try has not happened on GitHub yet; it cannot be tried without a hung machine.
+- The download's second try has run once on GitHub, after a slow download, not after a hung one.
+- 8-10, round three: ___ (the music; next release, with the unseen shrine and its floor).
 - 10-10's medals after its ending by taps: only by Skip (ENG-W6MUD).
 - Speed (ENG-LIGHT's numbers, REPORTED): the Monarch's book draws at about 1.4 of the bar's measure for 5 s, the closing lids and 8-5's first seconds at 1.22 to 1.24; he stands still in all three.
 - `candidate.yml` and `build-apk.yml` still download without a limit.
