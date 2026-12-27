@@ -1,0 +1,28 @@
+import { createRequire } from 'node:module'; import fs from 'node:fs'; const { chromium } = createRequire('/root/w87/x.js')('playwright');
+const [port, out, id0, how, dpr = '2'] = process.argv.slice(2), id = id0.replace('m', ''); fs.mkdirSync(out, { recursive: true });
+const b = await chromium.launch(), vp = how === 'up' ? { width: 390, height: 844 } : { width: 844, height: 390 }, ctx = await b.newContext({ viewport: vp, isMobile: true, hasTouch: true, deviceScaleFactor: +dpr }), p = await ctx.newPage(); await ctx.route(/script\.google\.com/, (q) => q.abort()); p.on('pageerror', (e) => console.log('ERR', e.message.slice(0, 200)));
+const T0 = Date.UTC(2026, 0, 1, 12), sleep = (m) => new Promise((r) => setTimeout(r, m)); await p.clock.install({ time: T0 }); await p.clock.pauseAt(T0 + 1000);
+await p.addInitScript(() => { let r = 1; window.__seed = (n) => { r = n; }; Math.random = () => (r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296; localStorage.setItem('sloth_howto_seen', '1'); localStorage.setItem('sloth_coach_done', '1'); localStorage.setItem('sloth_difficulty', 'normal'); });
+await p.goto(`http://127.0.0.1:${port}/`, { timeout: 200000 }); const E = `(() => { const e = window.__engine; return typeof e === 'function' ? e() : e; })()`, ev = (s) => p.evaluate(s);
+for (let i = 0; i < 900 && !(await ev(`typeof window.__play === 'function'`)); i++) { await p.clock.runFor(100); await sleep(150); } for (let i = 0; i < 20; i++) { await p.clock.runFor(100); await sleep(60); }
+await ev(`window.__play('${id}', 1)`); for (let i = 0; i < 3000 && !(await ev(`(${E})?.gameTime > 0`)); i++) { await p.clock.runFor(16); await sleep(40); } await sleep(1500); await ev(`window.__seed(7)`);
+const t = () => ev(`(${E}).gameTime`), to = async (T) => { while ((await t()) < T - 1e-6) await p.clock.runFor(T - (await t()) > 0.3 ? 100 : 8); }; let k = 0; const log = [];
+const shot = async (n) => { const s = await ev(`(() => { const e = ${E}, q = e.pieces.find((z) => z.kind === 'monarch'), D = e.pieces.find((z) => z.kind === 'dream'); return [e.gameTime.toFixed(3), Math.round(e.player.x), Math.round(e.player.y), Math.round(e.camera.x), q ? (q.lids ?? 0).toFixed(3) : '', D ? D.world + (D.through?.() ?? 0).toFixed(3) : ''].join(' '); })()`); const f = `${String(k++).padStart(3, '0')}-${n}`; await p.screenshot({ path: `${out}/${f}.png` }); log.push(`${f} ${s}`); };
+await ev(`document.querySelectorAll('.none')`);
+if (id === '8-10') {
+  await to(14); await ev(`(() => { const q = (${E}).pieces.find((z) => z.kind === 'monarch'); q.waits = 0; })()`);
+  const put = async (n, js) => { await ev(`(() => { const e = ${E}, q = e.pieces.find((z) => z.kind === 'monarch'), D = e.pieces.find((z) => z.kind === 'dream'); e.gameTime = 20; e.camera.x = Math.round(e.camera.x); e.camera.y = Math.round(e.camera.y); ${js}; e.render(); })()`); const f = String(k++).padStart(3, '0') + '-' + n; await p.screenshot({ path: out + '/' + f + '.png' }); log.push(f + ' ' + (await ev(`(() => { const e = ${E}; return [Math.round(e.player.x), Math.round(e.player.y), Math.round(e.camera.x), Math.round(e.camera.y)].join(' '); })()`))); };
+  for (const l of [0.02, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.98, 1]) await put('lids' + l, `e.player.x = 1480; e.camera.x = 1480 - e.camera.viewportWidth / 2; q.now.lids = ${l}; q.now.dream = 0`);
+  await ev(`(() => { const m = (${E}).pieces.find((z) => z.kind === 'monarch').m; m.mode = 'won'; m.perch ??= m.row.perches[0]; })()`); for (let i = 0; i < 400 && (await ev(`(${E}).pieces.find((z) => z.kind === 'monarch').round`)) < 1; i++) await p.clock.runFor(33);
+  for (let i = 0; i < 400 && !(await ev(`(${E}).pieces.find((z) => z.kind === 'dream').hangs && (${E}).pieces.find((z) => z.kind === 'dream').through() > 0`)); i++) await p.clock.runFor(33);
+  for (const u of [0.01, 0.03, 0.06, 0.1, 0.2, 0.3, 0.45, 0.6, 0.75, 0.9, 0.97, 0.999]) await put('ring' + u, `e.player.x = 3990; e.player.y = 1342; e.camera.x = 3838; e.particles.length = 0; D.hangs.bend = 0; D.off = ${u} * D.need()`);
+} else if (id0.endsWith('m')) {
+  // the camera alone, over every other crown and the ones with something on them, and the tree at the end; the engine's own render, nothing else runs
+  await to(6); const go = async (n, js) => { await ev(`(() => { const e = ${E}, q = e.pieces.find((z) => z.crests), c = e.camera; ${js}; e.render(); })()`); const f = String(k++).padStart(3, '0') + '-' + n; await p.screenshot({ path: out + '/' + f + '.png' }); log.push(f + ' ' + (await ev(`(() => { const c = (${E}).camera; return Math.round(c.x) + ' ' + Math.round(c.y); })()`))); };
+  for (const i of [2, 4, 5, 6, 8, 10, 12, 14, 16, 18, 19, 20, 21, 23, 25, 26]) await go('crown' + i, `q.part = 'flies'; q.crest = ${i}; q.f.x = q.crests[${i}].x; q.f.y = q.crests[${i}].y - 150; c.x = q.crests[${i}].x - c.viewportWidth / 2; c.y = q.crests[${i}].y - c.viewportHeight * 0.5`);
+  await go('foot', `q.part = 'foot'; q.since = e.gameTime - 3; c.x = q.row.foot.x - c.viewportWidth / 2; c.y = q.row.foot.y - c.viewportHeight * 0.7`); await go('foot-side', `c.x = q.row.foot.x + 60`);
+} else {
+  const at = await ev(`(() => { const e = ${E}, s = e.currentStage; return [...(s.checkpoints ?? []).map((c) => [c.x, c.y]), ...s.platforms.filter((q) => q.width > 260 && !q.broken).filter((q, i, a) => i % Math.max(1, Math.floor(a.length / 7)) === 0).map((q) => [q.x + q.width / 2, q.y])].slice(0, 12); })()`);
+  await to(8); await shot('start'); for (const [x, y] of at) { await ev(`(() => { const p = (${E}).player; p.x = ${x}; p.y = ${y} - 2; p.vx = p.vy = 0; p.hp = p.maxHp; })()`); await to((await t()) + 2); await shot('at' + Math.round(x)); }
+}
+fs.writeFileSync(`${out}/log.txt`, log.join('\n')); await b.close();

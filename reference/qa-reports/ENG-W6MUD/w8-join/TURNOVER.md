@@ -1,10 +1,17 @@
-# World 8's joiner: where it stands (ENG-W6MUD, Sat 12-26, evening)
-**The tree: 3c2865141c, World 8 whole, all ten levels laid by hand, for 0.10.29.** On GitHub through t-eng-w6mud: take that hash, never the branch's own tip. Its twin is /root/w87, branch `w8next` (the container may be gone). It holds 0.10.28's release head 7f130bdda9. Its version still says 0.10.28.
+# World 8's joiner: where it stands (ENG-W6MUD, Sun 12-27, afternoon)
+**My part of 0.10.29: 2ac39e2134.** On GitHub through t-eng-w6mud: take that hash, never the branch's own tip. It is 3c2865141c (World 8 whole) with main e99c7d5618 (0.10.28; file for file the head 7f130bdda9 it already had) and ENG-LIGHT's speed cure 92d928d021 (four files, 15 lines). Its version still says 0.10.28: REL-52's patch.
+
+## CHECKED on 2ac39e2134
+- Types, generality; 600 tests in 36 files round the four files (levels, zones, dream, monarch, moths, flight): no red.
+- Draw check of 8-2, 8-5, 8-6, 8-9, 8-10 both ways up: PASS. Paint check of 8-5, 8-6, 8-9, 8-10: PASS. Clip check: PASS (46 known, none new).
+- The lock over ten worlds: only World 8 moved against the old base, and against 3c2865141c nothing.
+- **The same picture, old tree (3c2865141c) beside new, px by px, clock held** (`same-picture/`): 8-9, 13 places both ways up: identical. 8-6, 16 crowns and the tree at the end both ways up: identical but for Dot's wingbeat, which runs on the page's own clock. 8-5, 13 places both ways up, its canopy in the first: the same. 8-10's dream circle at 12 sizes: identical. Its lids at 14 stages: the same but for ONE column of px at one edge of the glass (right upright, left sideways), where the old picture let a hair of the wood shine through and the new one is dark. Upright at 3 px a css px too.
+
+## NOT run on it
+The whole list and the shipping build (GitHub, on the final head); a real phone; the speed itself (ENG-LIGHT's numbers: lids 1.24, 8-5's start 1.22 to 1.24, her book not in the cure).
 
 ## The first step next time
-1. **ENG-LIGHT's cure for the speed of 8-10 and 8-5**: `pictures/monarchArt.ts`, `pieces/monarchPiece.ts`, `pieces/dreamPiece.ts`, `swoopTops.ts`, 15 lines, on bdfd7e3640. Measured beside 4-3, over 1.2 for more than a second: 8-10's lids 1.7 to 1.9 for 2.4 to 3 s upright, the dream circle 1.5 to 1.6 for up to 1.9 s, her book 1.4 for 5 s; 8-5's first 3.4 s 1.57. Those four files are left alone since. **It has come: 92d928d021c2a356c532b9a62f698b18c6b5635f** (t-eng-light, one commit on bdfd7e3640; not joined, and not tried on 3c2865141c). Theirs, upright: lids 1.24, dream circle 1.11 to 1.13, 8-5's start 1.22 to 1.24, so lids and 8-5's start are still a little over 1.2; her book is not in the cure. 256 tests of theirs green; not run by them: build, draw check, lock, and 8-6 not looked at. Numbers: 4df7acd03f, `reference/qa-reports/ENG-LIGHT/w8/PRICE.md`. Join it, then the draw check of 8-5, 8-6, 8-2 and 8-10, and look at 8-10's lids and dream circle again.
-2. If main has 0.10.28 by then: merge it (it should be the same tree as 7f130bdda9).
-3. The hash to REL-52 for the read and the version patch, and to the lead, who plays it before it goes out. The whole list runs once, on GitHub, on the final head.
+On call for reds in the full run of 0.10.29. Then the open ones below, for the release after.
 
 ## CHECKED on 3c2865141c
 Clip check: PASS (46 known, none new). 366 tests on what the last cures touch (components, saves, medals, the two guardians' levels, levels, Easy): no red. `endmedals.mjs`: 7-10 and 8-10 both ways up, 10-10 by Skip: no medal card over an ending; the old code is red. Types clean.
