@@ -4,14 +4,14 @@ Rules: `reference/RULES.md`. CHECKED = the lead saw it; REPORTED = a helper said
 The lead's branch: `claude/practical-hopper-ddpvwh` (the only one this session may push). Helpers read RULES.md, cards and methods from `ccr-30301e37-pzupmq`.
 Everything before, with every hash and ruling: `reference/archive/status/2026-12-26-0422pm.md`, and the pages it names.
 
-## NOW (Sat 12-26, 10:44 PM). CLOSED FOR THE NIGHT on Matt's word (7:14 PM: "Lets start packing it up 2nite")
+## NOW (Sun 12-27, 1:26 AM). CLOSED FOR THE NIGHT on Matt's word (7:14 PM: "Lets start packing it up 2nite")
 **TWO RELEASES TODAY.** 0.10.27: out whole (PR 104, APK, website 6:17 PM). 0.10.28 "Up past bedtime": PR 105 merged 7:13 PM, main e99c7d5618a473f6ce145f4c31ded30f8db1e089; APK v0.10.28-73 checked and in the chat; the test link renewed 7:22 PM (0.10.28); website served 10:43 PM (run 52029964590, second attempt on Matt's yes; the first hung in GitHub's own checkout). For 0.10.29: a limit and one retry on the checkout step (REL-52).
 **FIRST THING NEXT TIME: 0.10.29 "Almost morning" finishes World 8 (8-5, 8-9, 8-10, 8-1's trees).** In this order:
 1. ENG-W6MUD (session_01FhBbYNLw7U2rn873QKHNw8): takes ENG-LIGHT's speed cure 92d928d021c2a356c532b9a62f698b18c6b5635f (8-10's lids, dream circle, book; 8-5's first seconds) onto its final tree 3c2865141c (World 8 whole, medals after a guardian's ending, no clock for the Monarch); draw, paint, clip check, lock. Its note: reference/qa-reports/ENG-W6MUD/w8-join/TURNOVER.md.
 2. REL-52 (session_01FhBbYNkzDVWVCfHCwa76yD): reads that hash; its clip check that opens every level and all ten endings; the version patch 07ab2cd8f8 (What's New has the lead's yes; the DATE follows the day).
 3. ENG-W6A (session_01FhBbYKgYEvETc1MMjMgmgv): main under it, the list walk and tierBots on that very tree, then ONE full run on t-eng-w6a. Its note: reference/qa-reports/ENG-W6A/TURNOVER.md.
 4. The lead looks at 8-10 (lids, circle) and 8-5 once more on that tree, both ways up; green, then the PR on Matt's word.
-- Matt: 8-9 and 8-10 "look good" (4:53 PM); 8-5 HIS LOOK IS OPEN (page renewed 6:24 PM). Open question from before, not to be nagged: World 6's boss at lunch.
+- Matt: 8-9 and 8-10 "look good" (4:53 PM); 8-5: "I'm good with 8.5" (Sun 12-27, 1:25 AM). ALL THREE ARE APPROVED; nothing of 0.10.29 waits on his look. Open question from before, not to be nagged: World 6's boss at lunch.
 - World 9, the old guardians and art stay paused until Matt has room in his week (62% at 3:51 PM; it resets Wed 12-30, 2:00 AM ET).
 - After 0.10.29: the skid's 70 ms (ENG-LIGHT); the generator tests that ask nothing any more go with the old kits (ENG-W6MUD's five points).
 - Later: Flicker's lines where he does not stand (two places in World 9, 10-6). 8-2's low road at x 2741.
