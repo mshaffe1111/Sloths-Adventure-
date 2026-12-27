@@ -87,6 +87,9 @@ jobs:
       # each world (under 3 minutes)
       - run: node tools/perf/filelist.mjs dist --walk
         if: ${{ !cancelled() }}
+      # a toy's page that lacks a picture ends red (tools/testlink/toyblank.mjs), on a page of its own; it needs the browser, so it runs here and not with the rolled job's tests
+      - run: npx tsx --test tools/testlink/toyblank.test.ts
+        if: ${{ !cancelled() }}
       # no painted picture ships with green screen left in it (greencheck.mjs; real green paint is named in greenknown.json)
       - run: node tools/perf/greencheck.mjs
         if: ${{ !cancelled() }}
