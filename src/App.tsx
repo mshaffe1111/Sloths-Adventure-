@@ -781,9 +781,9 @@ export default function App() {
 
   // dev only: the stage-cleared card for a stage with this many stars, as if it had just been won (for screenshots; with a stage's own
   // count chip, the widest words a stage says today, "Grandma's things", so the screen check judges it: fernPiece.ts; `found` puts other
-  // words and things on that chip, for a still of the widest case)
+  // words and things on that chip, for a still of the widest case; `more` what the level itself says: its deed, `less`)
   if (import.meta.env.DEV && typeof window !== 'undefined') {
-    (window as unknown as { __win?: (id: string, stars: number, medals?: string[], found?: StageStats['found']) => void }).__win = (id: string, stars: number, medals?: string[], found?: StageStats['found']) => {
+    (window as unknown as { __win?: (id: string, stars: number, medals?: string[], found?: StageStats['found'], more?: Partial<StageStats>) => void }).__win = (id: string, stars: number, medals?: string[], found?: StageStats['found'], more?: Partial<StageStats>) => {
       const lvl = allLevels.find((l) => l.id === id);
       if (!lvl) return;
       setActiveLevel(lvl);
@@ -791,7 +791,7 @@ export default function App() {
       setClearTime(154);
       setScore(4210);
       setNewBest(true);
-      setLastStats({ win: true, stars, livesLost: 0, heartsLost: 1, floraTotal: 36, floraCollected: 31, timeSec: 154, timeLimit: 300, maxStompChain: 2, maxCombo: 3, stomps: 4, kills: { snake: 3, frog: 2 }, seen: [], id, found: found ?? { words: "Grandma's things", got: 1, of: 2, things: [{ id: 'locket', name: 'locket', found: true }, { id: 'thimble', name: 'thimble', found: false }] } } as StageStats);
+      setLastStats({ win: true, stars, livesLost: 0, heartsLost: 1, floraTotal: 36, floraCollected: 31, timeSec: 154, timeLimit: 300, maxStompChain: 2, maxCombo: 3, stomps: 4, kills: { snake: 3, frog: 2 }, seen: [], id, found: found ?? { words: "Grandma's things", got: 1, of: 2, things: [{ id: 'locket', name: 'locket', found: true }, { id: 'thimble', name: 'thimble', found: false }] }, ...more } as StageStats);
       setFreshBadges(medals ? BADGES.filter((b) => medals.includes(b.id)) : []);
       setScreen('victory');
     };

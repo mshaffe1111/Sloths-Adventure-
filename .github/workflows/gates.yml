@@ -26,7 +26,18 @@ jobs:
     # 45, not 30 (REL-44, 12-17): run 50175520613 was cut at 30.2 min: actions/checkout (fetch-depth 0) took 13.2 min against 2.2, clipcheck 847 s against 611; its checks unchanged.
     timeout-minutes: 45
     steps:
+      # A LIMIT AND ONE MORE TRY for the download (12-26, run 52029964590: one job's checkout hung 30 minutes without a word and took 0.10.28's publish with it). Of 823 checkouts in 24 runs the slowest took 5.9 min,
+      # the middle one 1.3: over 5 the first is cut, and the second begins from nothing with 10. The second has no way round it: if it fails, the job fails as before. ciTests.test.ts holds every checkout here and in deploy.yml to it
+      # (the whole history, 2.7 min in the middle, 4.9 at most, and 13.2 once, above: 8 and 15)
       - uses: actions/checkout@v4
+        id: got
+        timeout-minutes: 8
+        continue-on-error: true
+        with:
+          fetch-depth: 0 # knowncheck compares the known lists with main before this change
+      - uses: actions/checkout@v4
+        if: steps.got.outcome != 'success'
+        timeout-minutes: 15
         with:
           fetch-depth: 0 # knowncheck compares the known lists with main before this change
       - uses: actions/setup-node@v4
@@ -107,6 +118,12 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        id: got
+        timeout-minutes: 5
+        continue-on-error: true
+      - uses: actions/checkout@v4
+        if: steps.got.outcome != 'success'
+        timeout-minutes: 10
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -123,6 +140,12 @@ jobs:
       shards: ${{ steps.plan.outputs.shards }}
     steps:
       - uses: actions/checkout@v4
+        id: got
+        timeout-minutes: 5
+        continue-on-error: true
+      - uses: actions/checkout@v4
+        if: steps.got.outcome != 'success'
+        timeout-minutes: 10
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -153,6 +176,12 @@ jobs:
         shard: ${{ fromJSON(needs.seedplan.outputs.shards) }}
     steps:
       - uses: actions/checkout@v4
+        id: got
+        timeout-minutes: 5
+        continue-on-error: true
+      - uses: actions/checkout@v4
+        if: steps.got.outcome != 'success'
+        timeout-minutes: 10
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -176,6 +205,12 @@ jobs:
         part: [0, 1, 2]
     steps:
       - uses: actions/checkout@v4
+        id: got
+        timeout-minutes: 5
+        continue-on-error: true
+      - uses: actions/checkout@v4
+        if: steps.got.outcome != 'success'
+        timeout-minutes: 10
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -188,6 +223,12 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        id: got
+        timeout-minutes: 5
+        continue-on-error: true
+      - uses: actions/checkout@v4
+        if: steps.got.outcome != 'success'
+        timeout-minutes: 10
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -217,6 +258,12 @@ jobs:
       shards: ${{ steps.plan.outputs.shards }}
     steps:
       - uses: actions/checkout@v4
+        id: got
+        timeout-minutes: 5
+        continue-on-error: true
+      - uses: actions/checkout@v4
+        if: steps.got.outcome != 'success'
+        timeout-minutes: 10
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -237,6 +284,12 @@ jobs:
         shard: ${{ fromJSON(needs.rolledplan.outputs.shards) }}
     steps:
       - uses: actions/checkout@v4
+        id: got
+        timeout-minutes: 5
+        continue-on-error: true
+      - uses: actions/checkout@v4
+        if: steps.got.outcome != 'success'
+        timeout-minutes: 10
       - uses: actions/setup-node@v4
         with:
           node-version: 22

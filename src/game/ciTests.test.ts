@@ -67,3 +67,27 @@ test('the glob reader matches bash without globstar', () => {
   assert.ok(!globRe('src/game/*.test.ts').test('src/game/gen2/x.test.ts'));
   assert.ok(globRe('tools/engine/yield.test.ts').test('tools/engine/yield.test.ts'));
 });
+
+/** what is wrong with a workflow's downloads of the repository: each is two steps, the first cut at a limit and let go, the second only when the first did not bring it, with a limit of its own and no way round it, both for the same thing */
+export function checkoutFaults(yml: string): string[] {
+  const steps = yml.split(/^ {6}- /m).slice(1), out: string[] = [], what = (s: string) => /^ {8}with:\n(?: {10}.*\n)+/m.exec(s)?.[0] ?? '';
+  for (let i = 0; i < steps.length; i++) {
+    if (!/^uses: actions\/checkout@/.test(steps[i])) continue;
+    const [a, b] = [steps[i], steps[i + 1] ?? ''], n = `checkout at step ${i + 1}`; i++;
+    if (!/^ {8}timeout-minutes: \d+$/m.test(a) || !/^ {8}continue-on-error: true$/m.test(a) || !/^ {8}id: got$/m.test(a)) out.push(`${n}: the first try has no limit, or stops the job`);
+    if (!/^uses: actions\/checkout@/.test(b) || !/^ {8}if: steps\.got\.outcome != 'success'$/m.test(b)) { out.push(`${n}: no second try`); i--; continue; }
+    if (!/^ {8}timeout-minutes: \d+$/m.test(b)) out.push(`${n}: the second try has no limit`);
+    if (/continue-on-error/.test(b)) out.push(`${n}: the second try may fail unseen`);
+    if (what(a) !== what(b)) out.push(`${n}: the two do not fetch the same`);
+  }
+  return out;
+}
+
+test('every download of the repository in gates.yml and deploy.yml has a limit and one more try (run 52029964590, 12-26: one hung 30 minutes and 0.10.28 was not published; planted)', () => {
+  const read = (f: string) => readFileSync(path.join(ROOT, '.github/workflows', f), 'utf8');
+  for (const f of ['gates.yml', 'deploy.yml']) { assert.ok(/actions\/checkout@/.test(read(f)), f); assert.deepEqual(checkoutFaults(read(f)), [], f); }
+  const good = read('gates.yml'), bad = (from: string | RegExp, to: string) => { const y = good.replace(from, to); assert.notEqual(y, good); return checkoutFaults(y).length; };
+  assert.equal(checkoutFaults('    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n').length, 2, 'planted: as it was that night');
+  assert.ok(bad(/ {8}timeout-minutes: 8\n/, ''), 'planted: a first try without a limit'); assert.ok(bad(/ {8}timeout-minutes: 15\n/, ''), 'planted: a second without one');
+  assert.ok(bad(/( {8}timeout-minutes: 15\n)/, '$1        continue-on-error: true\n'), 'planted: a second try that may fail unseen'); assert.ok(bad(/( {8}timeout-minutes: 15\n) {8}with:\n.*\n/, '$1'), 'planted: a second that fetches less');
+});
