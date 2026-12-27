@@ -7,7 +7,7 @@ import { chairToy } from './direct/chairsToy.ts';
 import type { DirectLayout } from './direct/lay.ts';
 import { LEVEL_94, level94Layout, MEETS_94, RUN_94, S94, STANDS_94, stands94, WORDS_94 } from './direct/level94.ts';
 import { FIRE, fireAsks, fireFaults, fireGlow, fireRoom, fireTouches, newFire, stepFire, type FireKind, type FireRow } from './fireLine.ts';
-import { alone, askedOf, catches, copyOf, litAt, needs, ROAD, roadFaults, SHOW, wantOf, type LampStand } from './lampRoad.ts';
+import { alone, askedOf, catches, copyOf, litAt, needs, ROAD, roadFaults, roundsOf, SHOW, wantOf, type LampStand } from './lampRoad.ts';
 import type { FirePiece } from './pieces/firePiece.ts';
 import type { LampRoadPiece } from './pieces/lampRoadPiece.ts';
 import { PHYS } from './physics.ts';
@@ -258,15 +258,18 @@ test('nobody is held for ever: he only stands there, or only begins, and every c
   const o = road('normal'), h = o.R as unknown as { helped: number }; o.r.safe = true; h.helped = ROAD.tired; at(o, 1); assert.equal(lasts(o, 1, ROADS.normal[1]), ROAD.lets - 1 + 1); assert.equal(h.helped, ROAD.tired + 1);
   const q = road('normal'), g = q.R as unknown as { helped: number }; at(q, 1); g.helped = 1; let n = 0; while (!q.R.runs[1].done && n++ < 900) answers(q); assert.ok(q.R.runs[1].done); assert.equal(g.helped, 0);
 });
-test('THE TURN NEVER PLAYS ITSELF: a hand that never hops, or only ever ducks, does not get through it, on Normal not to one lamp; one leaps over him for two hits, its bowl flares and goes out, and he is asked again; on Easy a lamp of help counts, never two in a row', () => {
-  for (const set of SETS) for (const how of ['stands', 'ducks'] as const) {
-    const o = road(set), own = o.R.runs[RING]; o.r.safe = true; at(o, RING); for (let i = 0; i < 30 * 90; i++) o.r.frame({ down: how === 'ducks' && i % 40 < 25 });
-    const lit = own.lit.filter((a) => a >= 0).length, n = (w: string) => o.R.log.filter((q) => q.what === w && q.stand === RING).length, hits = o.R.fires.log.filter((q) => q.what === 'touch').length;
-    assert.ok(!own.done, `${set}, ${how}: it played itself`); assert.ok(set === 'normal' ? lit === 0 : lit <= (how === 'ducks' ? 3 : 1), `${set}, ${how}: ${lit} lamps`);
-    if (how === 'stands') { assert.ok(n('flares') >= 4, `${n('flares')}`); assert.ok(hits >= 2 * (n('flares') + lit) - 1 && hits <= 2 * (n('flares') + lit) + 2, `${set}: ${hits} hits, ${n('flares')} times helped`); assert.equal(o.R.heard.filter((q) => q === 'flares').length, n('flares')); }
+test('THE TURN NEVER PLAYS ITSELF: hit twice in a round, and that round leaps over him; each round after it asks him again, and helps after one more hit, never before; a thumb that never moves comes through at the price of about three hearts on Normal, on Easy of none', () => {
+  for (const set of SETS) for (const tired of [0, ROAD.tired]) {
+    const o = road(set), own = o.R.runs[RING], s = ROADS[set][RING], F = o.R.fires, hp = o.r.p.hp; (o.R as unknown as { helped: number }).helped = tired; at(o, RING); let n = 0, round = 0, asked = 0, hits = 0, seen = 0; const seenFires = new Set<object>();
+    while (!own.done && n++ < 30 * 60) {
+      o.r.frame({}); for (const q of F.log.slice(seen)) if (q.what === 'touch') hits++; seen = F.log.length;
+      const now = roundsOf(s).findIndex((q) => q.some((a) => own.lit[a.k] < 0)); if (now !== round) { assert.ok(asked >= 1 && hits >= (round || tired ? 1 : 2), `${set}, round ${round + 1}: asked ${asked}, hit ${hits}`); round = now; asked = hits = 0; }
+      for (const q of F.list) if (!seenFires.has(q)) { seenFires.add(q); if (!q.spec.leaps) asked++; else assert.ok(hits >= 1, `${set}, round ${round + 1}: help before it has asked him`); }
+    }
+    assert.ok(own.done && !o.r.died, `${set}: at last it lets him by`); const price = hp - o.r.p.hp; assert.ok(set === 'easy' ? price === 0 : price >= 3 && price <= 4, `${set}: ${price} hearts`);
   }
-  // (hit twice and helped, then he does it: every lamp is his own)
-  const o = road('normal'), own = o.R.runs[RING]; o.r.safe = true; at(o, RING); let n = 0; while (!o.R.log.some((q) => q.what === 'flares') && n++ < 900) o.r.frame({}); assert.equal(own.lit.filter((a) => a >= 0).length, 0); while (!own.done && n++ < 2400) answers(o); assert.ok(own.done);
+  // (who does it himself after that has every lamp of his own)
+  const o = road('normal'), own = o.R.runs[RING]; o.r.safe = true; at(o, RING); let n = 0; while (!own.helped && n++ < 900) o.r.frame({}); const from = o.R.fires.log.filter((q) => q.what === 'touch').length; while (!own.done && n++ < 2400) answers(o); assert.ok(own.done); assert.equal(o.R.fires.log.filter((q) => q.what === 'touch').length, from);
 });
 test('HELP IS SEEN TO BE HELP: one that leaps over him never comes near him in the picture, whatever his thumb does and from whichever side; it is up early, well over his highest hop', () => {
   const pads: Record<string, (i: number) => object> = { stands: () => ({}), ducks: () => ({ down: true }) }; for (const at of [0, 4, 8, 12, 16, 20, 24, 28, 32, 36, 40]) for (const held of [3, 14, 40]) pads[`hop at ${at}, ${held}`] = (i) => ({ press: i === at, jump: i >= at && i < at + held }); for (const at of [0, 12, 24]) { pads[`runs at it, ${at}`] = (i) => ({ right: i > at, press: i === at + 8, jump: i >= at + 8 && i < at + 20 }); pads[`runs away, ${at}`] = (i) => ({ left: i > at }); }
