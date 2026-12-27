@@ -7,12 +7,9 @@
 - Before it: 0.10.26 PR #103 (`b1670be5fa1bc4610ffd698127ad79426233b890`), 0.10.25 PR #102, both 12-25.
 - For later, seen on 0.10.27 and 0.10.28: 8-8 fetches four sunrise pictures it never shows (417 KB); the clip check opens no World 8 stage by itself: 12-26 I put its judge on the end cards of 8-1, 8-2, 8-3, 8-4 and 8-6 on `7f130bdda`, no breach (`tools/release/cards.sh`; the same for 8-5, 8-9, 8-10 in 0.10.29); the lives sign's leaf stands slightly off the left edge upright at 390 px where a goal bar hangs (old).
 
-## NEXT STEP (for whoever takes 0.10.29; its run is not tonight, the lead 12-26)
-1. Take ENG-W6MUD's hash (never the tip of `t-eng-w6mud`): its last change puts a guardian's medals on the end card and takes 8-10's clock off. Read what changed since `7f130bdda`; then the checks open in `next/PR-0.10.29.md`.
-2. **The clip check's World 8 part, UNFINISHED: `next/clipcheck-worlds.patch`**, made on `57db129db` (`git apply --index`). Three files: `clipseed.ts` (levels, guardians, and what each level itself puts on its card, read out of the game), `clipcheck.mjs` (two steps: "every level's end card" on the old save's walks, "every guardian's ending" on the finished save's), `App.tsx` (the development hook `__win` takes a level's own words).
-   - Done, on `57db129db`: 102 levels' cards at four phone sizes and 10 endings (55 pages) both ways up, no breach; the planted faults are caught in both steps, both ways up. Alone: cards about 40 s, endings 55 to 70 s a walk. Six medals on every card fit (tried on an earlier form of the step).
-   - NOT done: tsc; the whole clip check from end to end with it (started, stopped for the night); its time beside the old one's 688 s on GitHub (more than about 3 minutes longer: tell the lead first); the head comment and `reference/methods/gates.md`; the same again on ENG-W6MUD's new medals. It opens the ending by the development hook, not by a won fight: what the level itself shows before it (8-10's third round) stays with ENG-W6MUD's `monarchshoot.mjs`.
-3. Version and What's New last: `next/version-0.10.29.patch`, with the date of the day.
+## NEXT STEP (12-27, 6:00 PM ET)
+1. **0.10.29 is frozen at `3c11ff9bd7c4bb7db116fc8646c9a66f16caf63a`** on `t-eng-w6a` (tree `a542c92a9831545232da9115882ae0ce485567a0`), second full run 52184801592 since about 5:59 PM. The first, 52177662744, had six red jobs, all cured (the text names them). Green: fill the three `___` in `next/PR-0.10.29.md`, my yes to the lead, who opens the PR; Matt merges with "Create a merge commit"; then the list below.
+2. After the release (the lead): which steps of the gates job need the whole history, and a short download for the rest; `candidate.yml` and `build-apk.yml` have no limit on theirs; World 8's old generator with its seven pictures and its tests; 8-10's leftover door, its floor and the tune with it.
 
 ## Before every push that starts a run (agreed with ENG-W6A, 12-26)
 They push the tree with [skip ci] and send the hash; I run the quick gates on it, about 5 minutes, and only on my word comes the push without [skip ci]: tsc, generality, known lists, **timecheck**, roadmap, artcheck, shardproof, inventory, coverage, the version and list tests, and `filelist.mjs <dist> --walk`.
@@ -22,6 +19,11 @@ They push the tree with [skip ci] and send the hash; I run the quick gates on it
   - A new rule that measures a way (petals, starts) is asked on the level it was written for AND on what it does not see: 8-7 had no petal, green everywhere, because start and exit stand together.
   - When a stage becomes hand-made, search its number in every test's list before the run (`grep -rn "'8-8'" src --include=*.test.ts`), also in `gen2/`.
 
+- **Learned on 0.10.29** (its first run: six red jobs, seven causes; none of them in my quick gates, which ask about files, lists and types, not about play):
+  - A new hand-made level owes three things nobody asks for before the full run: a played hand (`tools/inspect/wayHands.ts`), a row in the pace meter (`wayMovers.ts`), and `flowerReach`, `labelSafe`, `handMadePace`, `stageQuality`. Run those four on every new level before the join.
+  - When the last level of a kind goes (a rolled stage, a dark zone), search the tests that need one to exist, not only those that name it.
+  - A limit on a slow thing is set by its slowest good day, not its usual one: 8 minutes cut off a download that was only slow. And a time measured here is not GitHub's.
+  - A test that opens a browser goes into a job that has one.
 - **Learned on 0.10.28** (its first run had three red jobs, four causes; two of them the quick gates above would have shown in minutes):
   - A new file in `src/assets/pickups/` goes on EVERY level's picture list; only the walk sees that it is missing.
   - Any change to how the engine moves him, however small, remakes 1-1's record of the test players: 7 of 320 runs moved by the thin-floor cure alone. Make the record again and say which bound was, or was not, touched.
