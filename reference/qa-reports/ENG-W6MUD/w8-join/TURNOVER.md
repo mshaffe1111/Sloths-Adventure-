@@ -1,55 +1,25 @@
-# World 8's real tree: where it stands (ENG-W6MUD, Fri 12-25, 5:40 PM ET)
-**The tree: 4eae0f6527821e53774807b8489b35dcf5dc5017**, on main f4ea3b3b5 (0.10.25). On GitHub through t-eng-w6mud: take that hash, never the branch's own tip. Its twin is /root/w87, branch `w8real`. **0.10.26 is not in it yet; main stands at b1670be5fa1bc4610ffd698127ad79426233b890 now.**
+# World 8's joiner: where it stands (ENG-W6MUD, Sat 12-26, evening)
+**The tree: 3c2865141c, World 8 whole, all ten levels laid by hand, for 0.10.29.** On GitHub through t-eng-w6mud: take that hash, never the branch's own tip. Its twin is /root/w87, branch `w8next` (the container may be gone). It holds 0.10.28's release head 7f130bdda9. Its version still says 0.10.28.
 
-## What is in it, and what each still owes
-| | In the tree | Owes |
-|---|---|---|
-| 8-1 | ENG-W5T 9f693773bee09138e011c1c4267af12c073e464c | ENG-W5T on 9f693773b: draw check, clipcheck, build, chunkcheck pass; the whole list has run, 16 of 1,330 files red, all named below or cured; its rule "a fall must end" (levels.test.ts, by directLevel81.test.ts) waits for the lead's yes; not played by me yet |
-| 8-6 | ENG-SWIM ede38f0639c3f603c3b6b64caaa5b75aa7f88090 | their next hash (READ-1's finds, the Monarch's one outline in five places); a hand of its own for the two minutes; **red:** "last flag too far from goal" |
-| 8-7 | ENG-W6HERD 52ad021b09abda648a44cd16cd73347e59081f98 | one vine (`handMade.test.ts`, below). Their e0232933834fb0377d5a6198421d92ee9c00f904 changes only `weatherDrift.test.ts`, which is cured in the tree already: at the join take theirs. Their whole suite on 52ad021b0: 9,817 of 9,819, that one red and a known to-do. Played by touch to its card both ways up, three stars; 126 s Normal, 134 s Easy; draw check passed one hash earlier (40e696362) |
-| 8-8 | ENG-W6LIGHTS 2a8314d9fd5df668da8bca677306b2c3d8d9ddcf | 554c8307c (its petals in the general rule), then nothing. 137 s Normal, 130 s Easy; draw check PASS |
-| 8-2, 8-3, 8-4, 8-5, 8-9 | the old ones | see the order below |
+## The first step next time
+1. **ENG-LIGHT's cure for the speed of 8-10 and 8-5** (promised for about 7:50 PM, Sat): `pictures/monarchArt.ts`, `pieces/monarchPiece.ts`, `pieces/dreamPiece.ts`, `swoopTops.ts`, 15 lines, on bdfd7e3640. Measured beside 4-3, over 1.2 for more than a second: 8-10's lids 1.7 to 1.9 for 2.4 to 3 s upright, the dream circle 1.5 to 1.6 for up to 1.9 s, her book 1.4 for 5 s; 8-5's first 3.4 s 1.57. Those four files are left alone since. Join it if ENG-LIGHT says it holds, then the draw check of 8-5, 8-6, 8-2 and 8-10, and look at 8-10's lids and dream circle again.
+2. If main has 0.10.28 by then: merge it (it should be the same tree as 7f130bdda9).
+3. The hash to REL-52 for the read and the version patch, and to the lead, who plays it before it goes out. The whole list runs once, on GitHub, on the final head.
 
-Also in it: `direct/world8.ts`, the map's own words and pictures, no best time on a level without a clock, the Monarch's one outline (`herShade.ts`), the map without its ten hidden pictures (495 KB less for everybody who opens it).
+## CHECKED on 3c2865141c
+Clip check: PASS (46 known, none new). 366 tests on what the last cures touch (components, saves, medals, the two guardians' levels, levels, Easy): no red. `endmedals.mjs`: 7-10 and 8-10 both ways up, 10-10 by Skip: no medal card over an ending; the old code is red. Types clean.
 
-## Known red, and why
-1. `wayside.test.ts`, "plants and payoffs": the bow on the net goes from 8-8 to 8-5. Red on purpose until 8-5 is laid; the lead: cure it no other way.
-2. `levels.test.ts`, "every level has a flag": 8-6, "last flag too far from goal". ENG-SWIM knows.
-3. `climbTime.test.ts`: "old climbs: 6", it asks for 7. Proven: the seven were 8-7, 9-2, 9-7, 10-2, 10-4, 10-5, 10-8, and 8-7 is laid by hand now. The number wants the lead's word (it went down the same way with World 7).
-4. `dotLines.test.ts`: 8-1's aside had no approved line. **Cured by ENG-W5T in 2619cac49918a71791a267a2e42e0fdca59b5576, NOT yet in the tree: join it first thing** (two files since 9f693773b: one row in `dotLinesData.ts`, their note).
-5. `wayside.test.ts`, "every world has lines, in the right places": it allows a line on stages 2 to 9 only, and 8-1's stands on a first stage. ENG-W5T asks the lead.
+## CHECKED on 1c524200ee (since then: the medal rule, the Monarch's clock, tools and pictures)
+Draw check of the ten levels, both ways up: PASS. Paint check of the ten: PASS. The lock over all ten worlds: only World 8 moved. 8-10 in the real game from the map to World 9, upright on Normal and sideways on Easy.
 
-### The whole list, by ENG-W6LIGHTS (7:24 PM; parts of it on older hashes, the reds run again on 4eae0f652; not run by me)
-| Red | Whose |
-|---|---|
-| `handMadePace`, 8-1 and 8-6, both settings: the quick bot is lifted on 9 to 15 times, nothing can be read. A hand of its own in `WAY_HANDS` cures it | ENG-W5T, ENG-SWIM |
-| `stageQuality`, two tests: 8-1 and 8-6 "played: NaN s"; probably the same cause | the same |
-| `heldUp`: 8-1 on Normal, a climb hangs on air at 2495,5020, 8320,4282 and 10070,4282 | ENG-W5T |
-| `petals` "spread out": 8-1 16,582 px from 300, 8-6 20,353 px from 2100 without a petal. If a piece holds or hides them, `met()` in 554c8307c is the place to say so | ENG-W5T, ENG-SWIM |
-| `settingDials.test.ts`, the whole file: "none of 8-1, 8-6 is rolled any more: name a stage that is" | **mine** |
-| `platformPlan` "only 19 stages were large enough", asks 20; `stageQuality` "147 neighbouring flowers in rows", asks more than 150; `climbTime` 6 of 7. Three floors on how much is sampled: they sink with every level laid by hand | the lead's word, one for all three |
-| `safeStart.test.ts` (ENG-W5T, 9:06 PM): the first 1,300 px of a stage of Worlds 8 to 10 must be plain ground. 8-1's ends at 495, 8-7's at 1080, 8-6's at 3020 | the lead's word, one for all hand-made levels of World 8; ENG-W5T asks |
-| `handMade.test.ts`, 8-7's vine at 1060: it was seen, and is **cured: cherry-pick 6f151c86bbeebecd6d497e321ff54ab06609a04d alone** (ENG-W6HERD; applies clean on 4eae0f652, 151 tests, 125 s, played both ways up by them). `lay.ts` gets a field `Climb.wide` | join it |
+## NOT run
+The whole list on this tree; the shipping build and its size checks (a recording build ran through on 57b5fb750f); a real phone; sounds by ear; a real old save (the save in the runs was a made-up one, 8-1 to 8-9 done); 8-5 and 8-9 by my own hand in the real game (8-5: ENG-W5F and the lead).
 
-**To join:** ENG-W6LIGHTS 554c8307c7e56997f2bd800935abaa04d2f9aa6d for 8-8 (one commit on 2a8314d9f; no clash with 4eae0f652). It changes a general test: `petals.test.ts` counts the petals each tree is sure to give, at the worst case, with a planted red. No play changes. Look at that rule at the join, and tell the lead.
+## Open
+- 8-10's end card shows the time, as those of 8-1 to 8-9 do; the map names no best time.
+- 7-10's goal begins with a capital ("This stage: Find out what..."), all the others small. Shipped so.
+- Testers' small ones, not cured by me: 8-2, the low road's wall at x 2741 (Dot's help points the wrong way); 8-2 at x 13761, he walks into the sleeping friend's head at the second mango; 8-1 at x 10810, Dot silent after four falls; 8-1 at x 3566, "Kicking the air?" after a proper climb; 8-1's dark crowns look like floors; 8-1's card shows no petals. ENG-W5T's last two hashes may hold some of 8-1's: ask, do not assume.
+- One row for the haze and glow switches of World 8.
+- The generator tests: the list for the day the old kits go is in `0.10.29.md`.
 
-## CHECKED and NOT
-- CHECKED on the tree before 8-1 (cccee92f4): the lock, all 100 stages, only 8-6, 8-7 and 8-8 moved; the draw check on those three, both ways up; build, chunkcheck.
-- CHECKED on this hash: types, the build, chunkcheck; 98 tests on and round 8-1 (levels, zones, helpVoice, climbTime among them): 96 pass, the 2 reds above. 8-1's pictures both ways up are ENG-W5T's.
-- NOT run on this hash: the lock, the draw check, the full test list (the first full run found a red nobody had seen, `weatherDrift`, cured), clipcheck, paintcheck, a phone.
-
-## Tomorrow, in this order
-1. **Merge 0.10.26** once it is on main. Clashes to expect: `bossFx.ts`, `stageFiles.json` (theirs, then World 8's levels recorded again), `WorldMap.tsx`. Then take the exception for 1-1 (`MAPS_OWN`) out of `recordfiles.mjs`, and let `filelist.mjs --walk` see that the map asks for no boss sheet.
-2. **The full test list, once, on that tree,** before the next level goes in.
-3. **8-6**, ENG-SWIM's new hash, only when they send it. NOT fb78d547b: one flight by a real finger on Normal lost 13 tries, cause unknown. Its hand is in their work already (about 124 s by their own runs), the petal rule comes tomorrow, the last flag waits for the lead. **8-1**: play it by touch to its card, both ways up.
-4. **8-4**, DIRECT-68's next hash (one flag at the turning point, a last flower in the dark). Not 41e7d46ba.
-5. **8-2**, only on DIRECT-65's or the lead's word: eb7574aaa85f1b3aad8a50e4bee90b0c0da747ac, not yet (w8Fair.test.ts is red, the lead rules on it in the morning; the full list is not through). It changes gen2/w8Game.test and worlds/w8.test to leave out whatever is laid by hand: take theirs over mine there. More: reference/qa-reports/DIRECT-82/TURNOVER.md. Look at its `helped` switch with my own eyes; 8-9's older woodVoice files stay out.
-6. **8-3**, ENG-W5E df9a50efebe4337d87a1681b306b3995acd3fcd4, laid on 4eae0f652. **Only after the lead's word:** four tests are red till they rule: 3,480 px between two flags over the moon, a vine-swing stage without a vine (both levels.test), no petals (petals.test), the same sky as 8-2 (stageBackdrops.test); and its new hint. At the join:
-   - look at: `noThumb.test.ts` (lets by one line of 8-7's, `ghost`), `softFalls11.test.ts` (its pins went from 8-3 to 8-5), `walkedPath.test.ts` (asks 8-9 now: it moves again when 8-9 is laid);
-   - clashes: the list of levels in `zones.test.ts`, the row in `levelSeeds.ts`; record 8-3's files again.
-   - Theirs: the full list on a99c626f4, 23 red of 10,080 tests; played by touch to its card both ways up. Not run: clipcheck, paintcheck and drawcheck on all stages, a phone.
-7. **8-9**, only when ENG-W89 gives the real level (the painted page is c32e8a31ee0b34bebae9ebb1875ba31f40bb5c39). **8-5** (ENG-W5F), which also ends red 1. **8-10** (DIRECT-62 and DIRECT-65); with it her old picture goes from the map, the boss card and beside her words.
-8. The recorder (`recordfiles.mjs`) names only what the ONE layout it saw asks for: 10-9 and 10-7 can have a mushroom and do not name its sheet (found by the check of all 102 lists on 0.10.26: 101 hold, 10-9 does not; harmless, the level asks for it itself). Make it the sum over the layouts.
-9. After the last one: the test that no card of World 8 names a thing its level does not have; one row for the haze and glow switches; the old generated World 8 out (mind: `sideWall.test.ts` still builds an old 8-1 with it); all lists recorded; lock; draw check of all nine.
-
-What every level needs before it is laid: `PATTERN.md`, 21 points. Who shows the Monarch: `HER-SHADOW.md`. Which tests count hearts: `HEARTS.md`. The shrine's gold line in Worlds 1 to 7: `last-words-worlds-1-to-7.jpg`.
+What is in the tree, what the join broke and its cures: `0.10.29.md`. How a level is joined: the PATTERN page. Merging in a container with a partial clone: git asks for missing files one at a time and stops; run the same merge again till it goes through.
