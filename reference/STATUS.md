@@ -4,15 +4,16 @@ Rules: `reference/RULES.md`. CHECKED = the lead saw it; REPORTED = a helper said
 The lead's branch: `claude/practical-hopper-ddpvwh` (the only one this session may push). Helpers read RULES.md, cards and methods from `ccr-30301e37-pzupmq`.
 Everything before, with every hash and ruling: `reference/archive/status/2026-12-26-0422pm.md`, and the pages it names.
 
-## NOW (Sat 12-26, 7:10 PM). Only World 8's releases run; everything else is paused on Matt's word (3:51 PM)
-**0.10.27 IS OUT WHOLE** (PR 104, APK, website 6:17 PM).
-**0.10.28 "Up past bedtime": PR 105 OPEN since 6:42 PM, WAITING FOR MATT'S MERGE.** Head 7f130bdda9e45a2f321fa63326b6628523b7d2da on t-eng-w6a, run 52021024355 green 37 of 37, clean to merge. Nobody pushes that branch until it is merged. After it: REL-52 watches the website and the APK; the APK into the chat as sloths-adventure-0.10.28.apk; the test link renewed once.
-**0.10.29 "Almost morning" finishes World 8 (8-5, 8-9, 8-10, 8-1's trees).** ENG-W6MUD's tree (t-eng-w6mud, newest 3c2865141c, has 0.10.28 under it).
-- 8-5: the lead played it whole, both ways up (CHECKED). Matt's page renewed 6:24 PM, HIS LOOK IS OPEN.
-- 8-9, 8-10: Matt, "look good" (4:53 PM). 8-10 seen by the lead in the REAL game from the map to World 9 (pictures of ENG-W6MUD's touch plays, both ways up). In work: medals wait for the end card after a guardian's ending; 8-10 without a clock.
-- Draw and paint check, lock: pass on 1c524200ee (REPORTED). ENG-LIGHT: 8-1 to 8-9 all under 1.2 beside 4-3 (REPORTED); 8-10 is being measured.
-- Left: that hash; REL-52's read, World 8 in the clip check, version patch 07ab2cd8f8; ENG-W6A's lists; one full run on t-eng-w6a AFTER PR 105 is merged.
-- The generator tests that ask nothing any more: ENG-W6MUD's five-point list in its note; they go with the old kits, not now. The skid's 70 ms (ENG-LIGHT): first thing after 0.10.29.
+## NOW (Sat 12-26, 7:45 PM). CLOSED FOR THE NIGHT on Matt's word (7:14 PM: "Lets start packing it up 2nite")
+**TWO RELEASES TODAY.** 0.10.27: out whole (PR 104, APK, website 6:17 PM). 0.10.28 "Up past bedtime": PR 105 merged 7:13 PM, main e99c7d5618a473f6ce145f4c31ded30f8db1e089; APK v0.10.28-73 checked and in the chat; the test link renewed 7:22 PM (0.10.28); website run 52029964590 still running at 7:42 PM, REL-52 watches it.
+**FIRST THING NEXT TIME: 0.10.29 "Almost morning" finishes World 8 (8-5, 8-9, 8-10, 8-1's trees).** In this order:
+1. ENG-W6MUD (session_01FhBbYNLw7U2rn873QKHNw8): takes ENG-LIGHT's speed cure 92d928d021c2a356c532b9a62f698b18c6b5635f (8-10's lids, dream circle, book; 8-5's first seconds) onto its final tree 3c2865141c (World 8 whole, medals after a guardian's ending, no clock for the Monarch); draw, paint, clip check, lock. Its note: reference/qa-reports/ENG-W6MUD/w8-join/TURNOVER.md.
+2. REL-52 (session_01FhBbYNkzDVWVCfHCwa76yD): reads that hash; its clip check that opens every level and all ten endings; the version patch 07ab2cd8f8 (What's New has the lead's yes; the DATE follows the day).
+3. ENG-W6A (session_01FhBbYKgYEvETc1MMjMgmgv): main under it, the list walk and tierBots on that very tree, then ONE full run on t-eng-w6a. Its note: reference/qa-reports/ENG-W6A/TURNOVER.md.
+4. The lead looks at 8-10 (lids, circle) and 8-5 once more on that tree, both ways up; green, then the PR on Matt's word.
+- Matt: 8-9 and 8-10 "look good" (4:53 PM); 8-5 HIS LOOK IS OPEN (page renewed 6:24 PM). Open question from before, not to be nagged: World 6's boss at lunch.
+- World 9, the old guardians and art stay paused until Matt has room in his week (62% at 3:51 PM; it resets Wed 12-30, 2:00 AM ET).
+- After 0.10.29: the skid's 70 ms (ENG-LIGHT); the generator tests that ask nothing any more go with the old kits (ENG-W6MUD's five points).
 - Later: Flicker's lines where he does not stand (two places in World 9, 10-6). 8-2's low road at x 2741.
 - Also for 0.10.29 (SCOUT-W6's sitting, 4:30 PM, YES for all five on Normal; READ.md on t-w6-scout): 8-1's journal says "Not one fall" after free falls; the map opened from the title plays World 1's music whatever world it shows (live already); upright two tiny black scraps over every goal card; "Normal" touches 8-1's title. 8-5's evening sky goes with the new 8-5.
 - 8-5 ENG-W5F: whole hash about 6 PM. 8-9 ENG-W89 (session ENG-W6BASKET): DIRECT-53 yes for Matt, DIRECT-58 yes but for the trunk; the trunk, a line at the last sleeper, the den upright: 5:00 to 5:30. 8-10 DIRECT-62: d7093f25bbec29ec645ead8307d4aa3ead146c17, round two 80 s for a first-timer; two cures in hand (her last flight slow enough to see; no page from in front on pages two and three).
