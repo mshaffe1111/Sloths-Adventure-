@@ -98,20 +98,25 @@ export function drawWalls(ctx: G, row: RiseRow, ys: readonly number[], w: number
     ctx.fillStyle = '#75757d'; ctx.fillRect(x, Y, w, F - Y); ctx.fillStyle = '#8b8b94'; ctx.fillRect(x, Y, w, 6);
   }
 }
+/** where the wall behind him changes (y, the upper one first): at the rest, and lower where the first roof begins that does not show its thin place; a shaft that has neither: by thirds */
+function stretches(row: RiseRow, ys: readonly number[]): [number, number] {
+  const n = ys.length - 1, h = row.floors.findIndex((f) => f.cells.includes('h')); let low = Math.round(n * 0.31); if (h > 0) for (low = h; low > 0 && row.floors[low - 1].up < RISE.high; low--);
+  return [ys[Math.min(n, row.rest !== undefined && row.rest < n ? row.rest + 1 : Math.round(n * 0.57))], ys[low]];
+}
 /** the shaft's own back wall: dark, so that the heat, which is light, is what he sees */
 export function drawBack(ctx: G, row: RiseRow, ys: readonly number[]): void {
   const w = row.floors[0].cells.length * RISE.w, top = ys[ys.length - 1];
-  if (paintBack(ctx, row.x, w, top + 4, ys[0])) return;
+  if (paintBack(ctx, row.x, w, top + 4, ys[0], stretches(row, ys))) return;
   ctx.fillStyle = C.back; ctx.fillRect(row.x, top + 4, w, ys[0] - top - 4);
   ctx.fillStyle = C.back2; for (let c = 1; c < row.floors[0].cells.length; c++) ctx.fillRect(row.x + c * RISE.w - 1, top + RISE.thick, 2, ys[0] - top - RISE.thick);
 }
 /** A THIN PLACE LETS THE DAY IN: where a high roof is thin in one or two places only, a little light falls from there down through the cracks, and lies on every floor under it. So held sideways, with the roof out
  *  of the picture, he still sees where (SCOUT-W7 flew up and saw it too late). Dust sinks in it; heat climbs. A place that is hidden (h) lets none through */
-export function drawDay(ctx: G, row: RiseRow, ys: readonly number[], run: RiseRun, base: number, roof: number, t: number, /** the column somebody sits in: no light goes by him */ lid = -1): void {
+export function drawDay(ctx: G, row: RiseRow, ys: readonly number[], run: RiseRun, base: number, roof: number, t: number): void {
   const f = row.floors[roof - 1];
   if (!f || f.up !== RISE.high || !/[pm]/.test(f.cells)) return;
   [...f.cells].forEach((k, c) => {
-    if (k !== 't' && k !== 'k' && k !== 'f' && !(k === 'm' && c !== lid && openAt(run, roof, c)) && !(k === 'n' && run.free)) return;
+    if (k !== 't' && k !== 'k' && k !== 'f' && !(k === 'm' && openAt(run, roof, c)) && !(k === 'n' && run.free)) return;
     const m = row.x + (c + 0.5) * RISE.w, Y = ys[roof] + RISE.thick, F = ys[base], g = ctx.createLinearGradient(0, Y, 0, F);
     g.addColorStop(0, 'rgba(238,240,250,.34)'); g.addColorStop(1, 'rgba(238,240,250,.15)'); ctx.fillStyle = g;
     ctx.beginPath(); ctx.moveTo(m - 20, Y); ctx.lineTo(m + 20, Y); ctx.lineTo(m + 38, F); ctx.lineTo(m - 38, F); ctx.closePath(); ctx.fill();
