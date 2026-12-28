@@ -53,7 +53,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
     const marks = [{ t: t0, n: q.log.length, f: 0 }]; let hpWas = q.hp, own = 0; const eager = new Map(), told = new Map();
     // (where the seconds go, room by room; also of a play that never got out)
     split = () => { const ev = (a, b, w) => q.log.slice(a.n, b.n).filter((k) => k === w).length; marks.push({ t: q.t, n: q.log.length, f: q.at }); for (let i = 1; i < marks.length; i++) { const a = marks[i - 1], b = marks[i], roof = section(a.f).roof, r = section(a.f).base === a.f ? roof : b.f; if (b.t - a.t > 0.5) console.log(`  ${name} floors ${a.f}-${r}${b.f < r ? ` (still at ${b.f})` : ''} ${q.cells[r - 1]}: ${(b.t - a.t).toFixed(0)} s, holes ${ev(a, b, 'hole')}, thrown ${ev(a, b, 'thrown')}, bumps ${ev(a, b, 'bump')}, fell ${ev(a, b, 'fell')}, grew shut ${ev(a, b, 'heals')}, sat ${ev(a, b, 'sits')}, helped ${ev(a, b, 'kind')}`); } };
-    let looks = 0, outside = 0, worst = 0, dir = 1, still = 0, lastX = q.x, lastY = q.y, lastT = q.t, longest = 0, was = q.log.length, first = NaN, secs = [];
+    let looks = 0, outside = 0, worst = 0, dir = 1, still = 0, lastX = q.x, lastY = q.y, lastT = q.t, longest = 0, where = '', was = q.log.length, first = NaN, secs = [];
     for (const end = Date.now() + cap * 1000; ; await wait(16)) {
       q = await S();
       if (q.g && Math.abs(q.y - q.ys[top]) < 4) break;
@@ -61,7 +61,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
       if (q.hp < hpWas) { console.log(`  ${name}: a heart at ${(q.t - t0).toFixed(1)} s, floor ${q.at}, x ${Math.round(q.x)}, after ${q.log.slice(-4).join(' ')}`); await once(`heart-${q.at}`); } hpWas = q.hp;
       if (q.g && q.at > marks.at(-1).f && (q.at === top || ends(q.at))) marks.push({ t: q.t, n: q.log.length, f: q.at });
       // (how long nothing about him changed)
-      if (Math.abs(q.x - lastX) > 6 || Math.abs(q.y - lastY) > 6) { lastX = q.x; lastY = q.y; lastT = q.t; } else longest = Math.max(longest, q.t - lastT);
+      if (Math.abs(q.x - lastX) > 6 || Math.abs(q.y - lastY) > 6) { lastX = q.x; lastY = q.y; lastT = q.t; } else if (q.t - lastT > longest) { longest = q.t - lastT; where = `floor ${q.at}, x ${Math.round(q.x)}, ${q.cat === 'none' ? '' : `cat ${q.cat}, `}chick ${q.chick}, ${q.sits ? 'sits, ' : ''}after ${q.log.slice(-4).join(' ')}`; }
       for (; was < q.log.length; was++) { const w = q.log[was]; if (w === 'thrown') secs.push(+(q.t - t0).toFixed(0)); if (['cork', 'pop', 'crack', 'ring', 'sits'].includes(w)) await once(w); }
       if (q.thrown && q.vy < -700) await once(`thrown-${q.at}`);
       for (const k of q.smoke) await once(k);
@@ -167,7 +167,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
     if (!way) for (let i = 0; i < 100 && (q = await S()).cat !== 'waves'; i++) await wait(30);
     if (!way) { await wait(400); await shot('waves'); }
     q = await S();
-console.log(`${name}, hand ${hand}${q.easy ? ', Easy' : ''}: up in ${(q.t - t0).toFixed(1)} s; holes ${q.log.filter((w) => w === 'hole').length}, floated ${q.log.filter((w) => w === 'floats').length}, thrown at ${secs.join(', ')} s, fell ${q.log.filter((w) => w === 'fell').length}, sat in the heat ${q.log.filter((w) => w === 'sits').length}, petals ${q.petals}, helped ${q.kind}, out of the picture ${outside} of ${looks} looks (${Math.round(worst)} px), ${eager.size ? `flicks into a stop, off the ground after: ${[...eager].map((e) => e.join(' ')).join(', ')}; ` : ''}hearts lost ${hp - q.hp}; longest still ${longest.toFixed(1)} s; the view ${Math.round(q.view.w)} x ${Math.round(q.view.h)}`);
+console.log(`${name}, hand ${hand}${q.easy ? ', Easy' : ''}: up in ${(q.t - t0).toFixed(1)} s; holes ${q.log.filter((w) => w === 'hole').length}, floated ${q.log.filter((w) => w === 'floats').length}, thrown at ${secs.join(', ')} s, fell ${q.log.filter((w) => w === 'fell').length}, sat in the heat ${q.log.filter((w) => w === 'sits').length}, petals ${q.petals}, helped ${q.kind}, out of the picture ${outside} of ${looks} looks (${Math.round(worst)} px), ${eager.size ? `flicks into a stop, off the ground after: ${[...eager].map((e) => e.join(' ')).join(', ')}; ` : ''}hearts lost ${hp - q.hp}; longest still ${longest.toFixed(1)} s (${where}); the view ${Math.round(q.view.w)} x ${Math.round(q.view.h)}`);
     if (argv.includes('--log')) console.log(`  ${name}: ` + (await page.evaluate(() => window.__toy.engine().pieces.find((q) => q.kind === 'rise').log.filter((q) => q.what !== 'petal').map((q) => `${q.t.toFixed(1)}${q.what}${q.f}.${q.c}`).join(' '))));
     if (argv.includes('--split')) split();
   } catch (e) { bad++; console.log(`FAIL ${e.message}`); if (argv.includes('--split')) split(); await shot('fail'); }

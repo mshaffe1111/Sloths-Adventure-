@@ -68,7 +68,7 @@ export class RisePiece implements StagePiece {
   private knockedAt = -9;
   private short = 0; private under = -1;
   /** the cork: which of his floors, where he is, how long so */
-  private nth = 0; private squash = 0;
+  private nth = 0; private squash = 0; /** how long somebody has stood in his way (s) */ private wedged = 0;
   cat: { phase: 'none' | 'friend' | 'lid' | 'waits' | 'comes' | 'stuck' | 'flies' | 'sits' | 'home' | 'waves'; t: number; c: number; x: number; y: number; vy: number; over?: boolean; home?: number } = { phase: 'none', t: 0, c: 0, x: 0, y: 0, vy: 0 };
   /** the last floor: his crack, the ring on its way, lying there, lifting him; -1: not yet */
   end: { c: number; t: number; phase: 'crack' | 'lies' | 'lifts' | 'gone' } | null = null;
@@ -439,6 +439,9 @@ export class RisePiece implements StagePiece {
       // (never into him: it waits under him)
       const by = Math.abs(p.x - q.x) < RISE.hole / 2 + CEIL.half, inWay = by && p.y > Y + CEIL.lip && p.y - CEIL.tall < Y + RISE.thick + 60;
       if (inWay) q.t = Math.min(q.t, RISE.comes * 0.5);
+      // (and if he only stands there, on the rim of the hole he comes up by: it shoulders him aside. He waited for it, and it for him, for good)
+      this.wedged = inWay && p.grounded ? this.wedged + dt : 0;
+      if (this.wedged > RISE.nudge) { const d = p.x - q.x, to = RISE.hole / 2 + CEIL.half + 2; p.x += (d < 0 ? -1 : 1) * Math.min(to - Math.abs(d), 150 * dt); }
       if (q.t >= RISE.comes) {
         // (he hangs in that very hole: the back of the cork lifts him out of it)
         if (by && p.y > Y && p.y <= Y + CEIL.lip) { p.y = Y; p.vy = 0; }
