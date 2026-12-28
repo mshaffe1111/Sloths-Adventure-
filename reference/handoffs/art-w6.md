@@ -1,18 +1,26 @@
-# ART-W6: turnover, Sat 12-26, 4:06 PM ET
+# ART-W6: turnover, Sun 12-27, 9:51 PM ET
 
-**Sun 12-27, 7:56 PM: on again for ONE test picture (9-3's insect), then wait for the lead's word; 9-2 only when the lead says so (they still lack: the breathing crust, the fire in the last chimney, what the mirror room leaves behind; ENG-W5G writes the list).** Before that: PAUSED by the lead (3:53 PM): no new work until the lead writes "go on". One exception: a picture ENG-W5F (8-5), ENG-W89 (8-9) or DIRECT-62 (8-10) needs because their level is held up.**
+**STOPPED by the lead, Sun 12-27, 9:50 PM ET, for the night. Tomorrow: 9-2, whole, with the lead's four remarks.** Before a picture: ReadNotifications.
 Branch `t-art-w6` only. Everything $0. Each picture goes to its level's helper as ONE commit on their newest hash; my branch only carries it (take the hash, never the carrier).
 
-## 9-3's insect, the test picture (Sun 12-27)
-`reference/art/w9-stick/the-insect-test.webp` (phone size, both ways up, and a close look), `phone-upright.webp` (at a phone's own dots). A picture put together, not the game. `stick.py` paints the parts, `scene.py` puts them together (it needs `src/assets/w9/w9-ground.webp` of da01cf536 as `ground9.webp` in the parts' folder). About 80 s each; list and sizes: t-eng-w9fire, reference/design/v2/w9-3-paint.md.
-What the first try taught: legs that cross and claws that close to a ring make a plank on ropes of it. Now hips are knots on the body, a thick thigh goes out to a knee, a thin shin with thorns up, three toes over the bough. No two legs cross.
-Off the list's sizes: the head is about 62 x 55 (54 x 46 asked); hips stand at 84, 196, 322 of 380 in pairs (the engine has six at even steps).
+## 9-3: painted whole, handed over
+`c4bd720503adff80ca0bb65bc3dbd177c4cebfae` on ENG-W9FIRE's 6a97c5c77 (first round 19b9da60f, joined by them in 188c1d745). ENG-W9FIRE sends the one hash to the lead. **They must put `reference/art/w9-stick/firePiece-warn.patch` into their firePiece.ts, else the old pale warning shows; not confirmed yet.**
+- In it: insect, branch, holes, warning, roof, lava's layers, morning, pot. Page w93p, stage 9-58. Pictures: `reference/art/w9-stick/in-the-level-*.webp`, `holes-sideways.webp`, `warning-sideways.webp`.
+- Not checked on this last version: Easy, the whole suite, a real phone.
+- Not done: the rock under the first flag is its own mirror image (the ground's painter, w9Paint.ts, ENG-W6LEAF's); splash, embers out of the rock, the tan oval are ENG-W9FIRE's.
+- The black fibre along a hole's belly stays (the lead: right): the rule still holds his hands there.
+- Makers: stick.py, branch.py, roof.py, pot.py, then pack.py (its sheet is 1524 x 3487; it stops over 4096. I lost the insect's shins once to a canvas too small).
 
-## Where the ocelot stands (9-2)
-`50f46e6a5ee7262d12b114d59952dc3fd5650023` on ENG-W5G's 9be0c6b15 (t-eng-w5g). **ENG-W5G has not been told: they are paused too; tell them first when the lead says go on.** Page: `python3 tools/testlink/build.py --toy w92p`. Look first: `reference/art/w9-rise/in-the-level.webp`, `the-ocelot.webp`.
-- Painted and wired (risePaint.ts; the gray page w92 is as it was): their wishes 1 to 4 and most of 9: the ocelot (cross, startled, glad, looking in, in the hole, waving), the crust (thin, solid, too thick with its dent, grown back, teeth, torn rims, stumps), the smoke shapes, the heat (breath and rush), the shaft's back and side walls, the warm floor beside a hole.
-- Checked: tsc, 68 tests, generality, artcheck; `riseplay.mjs` (friend, quick) got out both ways up before one last small change (the rush fades out over an open roof); not played after it. Never looked at: the whole level in paint, the ring he flies off in, the crossed cat stuck in a hole, the mark on the floor, the balcony. Not checked: the draw check (the heat is put together on its own canvas each frame: measure it), Easy, a phone.
-- Still gray, in this order: the chick and the bag nest (7, 8), the last hole's plume (6), balcony, trunk and treetops (11), daylight (5, code may do), the low wall and its gap (10). The lamp waits for DIRECT-59.
+## 9-2: where it stands
+The lead said YES to `reference/art/w9-rise/the-room-test.webp` (room.py) with four remarks:
+1. His face: rounder cheeks, bigger eyes, one smiles before anything happens; then startled, cross, waving, flying, happy at the end. **Painted: `the-ocelot-faces.webp` (face.py), `the-ocelot-moods.webp` (stuck.py: three bodies, one arm). The lead has not judged them.** I still see: sitting, his forelegs reach about 10 px under the floor; the joint of the waving arm is ragged; the flying one's limbs show a frayed root. The heads and bodies are apart, so the game can tilt a head.
+2. Roots at the top: flat on the wall, short, broken, grown into the stone, none hanging free (a child would climb them). Not done.
+3. Windows upright: three or four holes broken in the shaft's side wall, where nothing happens. Asked ENG-W5G for the places (9:58 PM), no answer read yet.
+4. Pale cracked floor breaks, black floor holds: neither sunlight nor the fire in the joints may blur that. Not looked at yet.
+Next, in this order: the three faults of the ocelot; the wall's three stretches as sheets (the drawing is in room.py `wall`); heat with soft edges, amber low and pale high (room.py `heat`); a beam of noon through each open hole; noon.py's strips as a sky hour `w9noon` (as w9leaf was laid in on 9-3: skyHours, stageBackdrops, scenery, stripInkData). noon.py is not finished: `noon-far.webp` still has thin old cloud lines, the bare tree's tips and one crown at the right are cut off, the smoke ends in a square edge.
+Then more.py: chick (4), nest (3) and plume are painted and seen in the room picture (the plume not); breathing crust painted, never looked at; fire, ledge, prints, low wall, balcony, steps, pillar, treetops are written and have never been run (slow: give it one name at a time).
+To lay in: the base is t-eng-w5g 5f345daa0. risePaint.ts is mine; I asked ENG-W5G for riseArt.ts too, to put a painted way at the head of each draw function. **Until they answer it is theirs.** Three questions are with them: windows, whether he ever sticks right over Pokey or with a wall closer than 88 at his right, and whether a beam under his own holes tells something false.
+stuck.py needs enemies/ocelot-atlas.webp as its second argument and face.py's pictures in its output folder. room.py needs, in one folder: back.webp (the first w9-rise-back.webp), stuck.png, and crust.py's and more.py's pictures.
 
 ## 12-26, handed over
 | Level | Hash | Joined? | Not checked by me |
@@ -28,11 +36,11 @@ Off the list's sizes: the head is about 62 x 55 (54 x 46 asked); hips stand at 8
 | 8-5 the way in | 5949b551d + 2696be446 | yes (707929fe5) | |
 8-10's lids are DIRECT-62's own; my strip (reference/art/w8-lids) was never wired.
 
-## After "go on", in this order
-1. **9-2**, as above.
+## After 9-2, in this order
+1. (9-2 is above.)
 2. **9-1, the line with brown streaks:** FOUND by ENG-W6LEAF, mine to cure. Upright, on the LAST FLIGHT, the backdrop's painted ground ends in a straight edge about 40 px over the pool's rim, brown streaks under it (x 15,150 to 15,700 in 9ba2df9be, his feet 150 to 500 px over the pool). Still: t-read-1 8763090b8, reference/qa-reports/READ-1/cold-9-1-painted-9ba2df9be/4-teapot-streaks-and-shadow.jpg. In 8-9 the same fault was cured in the picture: the near strip melts into its own last row (reference/art/w8-pit/across.py, last line).
 3. **9-7's own hour:** the list comes from ENG-STEPFOOT once DIRECT-54's read is through.
-4. **9-3's stick insect:** knees, and feet that hold on to the leaves above, so nobody takes it for a plank on ropes (ENG-W9FIRE, pictures 93-5 to 93-8).
+4. (9-3 is done, above.)
 5. **2-10's crocodile (DIRECT-64):** not out of a slice of him, but painted new it can be done at $0 (reference/art/w2-ferry/ferry-trial.webp, a first try, too much like a wall). Only after 2-10 is said yes to in gray.
 6. 8-9's littlest on his back, if asked; 9-6 when the lead says so.
 
