@@ -2,6 +2,7 @@
  * pieces/lampRoadPiece — THE LAMPS HE LIGHTS BY LETTING THE FIRE PAST HIM on the piece hook (lampRoad.ts has the rules; its coals are fireLine.ts's, run by `Fires`; ENG-W9FIRE). What is lit stays lit, a lost
  * life and all. It holds him at the end of the light (never a step into the dark), and paints the dark. It names no stage.
  */
+import { drawStone, loadStones } from '../roadStones.ts';
 import { emberDots, inEmber, paintPosts, paintLamp, paintStep, paintWick, wearEmber } from '../emberPaint.ts';
 import { sound } from '../audio.ts';
 import { FONT_UI } from '../fonts.ts';
@@ -308,6 +309,8 @@ export class LampRoadPiece implements StagePiece {
         if (on > 0) if (inEmber()) this.pool(ctx, i, s, next, on, host); else this.cone(ctx, i, s, next, on, host);
         s.lamps.forEach((l, k) => { if (l.x > this.shownEnd + (l.by ? 130 : 70)) return; this.lamp(ctx, l, s, i, k, host.t); if (l.petal && this.burn(i, k) < 1) drawLoosePetal(ctx, l.x, s.floor - l.up - 9, host.t); });
       });
+      // (the stones: before the posts of the lamps, behind the small ones by the way)
+      if (inEmber()) for (const q of this.row.stones ?? []) if (q.x < Math.min(x1 + 20, this.shownEnd + 40) && q.x + q.w > v.x - 20) drawStone(ctx, q);
       this.row.meets?.forEach((m, i) => { if (m.lamp.x < v.x - 160 || m.lamp.x > Math.min(x1 + 60, this.shownEnd + 70)) return; const a = this.meetLit[i], u = a < 0 ? 0 : Math.min(1, (this.t - a) / ROAD.burns); this.lampAt(ctx, m.lamp, m.floor, u, 0, i, 0, 1, host.t); if (u < 0.5) drawLoosePetal(ctx, m.lamp.x, m.floor - m.lamp.up - 9, host.t); });
       this.row.wayside?.forEach((q, i) => { if (q.x > v.x - 160 && q.x < Math.min(x1 + 60, this.shownEnd - 30)) this.lampAt(ctx, { x: q.x, up: 58, wick: 0 }, q.floor, 1, 0, i, 0, 2, host.t); }); // (never seen cold before the light has come: it is none of those he has to light)
       if (this.row.mat) this.mat(ctx, this.row.mat, last);
@@ -451,4 +454,4 @@ export class LampRoadPiece implements StagePiece {
     ctx.fillStyle = '#2b2320'; ctx.textAlign = 'center'; ctx.font = `800 21px ${FONT_UI}`; ctx.fillText('WELCOME', m.x, m.floor + 40); ctx.font = `700 11px ${FONT_UI}`; ctx.fillText('GO AWAY', m.x, m.floor + 57); ctx.textAlign = 'start';
   }
 }
-export const LAMP_ROAD_PIECE: PieceKind = { id: 'lampRoad', start: (stage) => (stage.lampRoad ? wearEmber(!stage.gray) : 0, stage.lampRoad ? new LampRoadPiece(stage.lampRoad) : null) };
+export const LAMP_ROAD_PIECE: PieceKind = { id: 'lampRoad', start: (stage) => (stage.lampRoad ? (wearEmber(!stage.gray), !stage.gray && stage.lampRoad.stones && loadStones()) : 0, stage.lampRoad ? new LampRoadPiece(stage.lampRoad) : null) };

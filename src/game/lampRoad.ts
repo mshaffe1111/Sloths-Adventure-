@@ -10,6 +10,7 @@
  * Pure rules (no canvas, no engine, no stage): run by pieces/lampRoadPiece.ts, laid by direct/lay.ts Beat.lampRoad.
  */
 import { FIRE, fireY, type FireKind, type FireThrow } from './fireLine.ts';
+import { type RoadStone, stoneFaults } from './roadStones.ts';
 
 export interface Lamp { x: number; /** its bowl, over the floor (px) */ up: number; /** its wick hangs down to here over the floor (px): 0, to the ground */ wick: number; /** this one opens nothing: a petal lies in its bowl, and is his when it burns */ petal?: true; /** it stands before him, past the light's end: only one that comes from behind him gets to it */ by?: 'behind' }
 export interface LampStand {
@@ -45,7 +46,7 @@ export interface LampStand {
 }
 /** ON THE RUN: a coal that comes to meet him where nothing holds him. It sets off as he is at `at`; let by, it lights the lantern there, and the petal in its bowl flies after him */
 export interface Meet { at: number; kind: FireKind; floor: number; lamp: Lamp }
-export interface LampRoadRow { stands: LampStand[]; meets?: Meet[]; /** the light goes on to here at last */ end: number; /** past here, all of them lit, he looks back once */ back?: number; /** small lanterns by the way: they burn as soon as the light has come to them, and go out one by one as the dark comes up behind him */ wayside?: Array<{ x: number; floor: number }>; /** the doormat */ mat?: { x: number; floor: number } }
+export interface LampRoadRow { stands: LampStand[]; meets?: Meet[]; /** the light goes on to here at last */ end: number; /** past here, all of them lit, he looks back once */ back?: number; /** small lanterns by the way: they burn as soon as the light has come to them, and go out one by one as the dark comes up behind him */ wayside?: Array<{ x: number; floor: number }>; /** the doormat */ mat?: { x: number; floor: number }; /** the stones he hops on (roadStones.ts) */ stones?: RoadStone[] }
 
 export const ROAD = {
   /** a coal's pace (px/s), and how far past the light's end it comes out (px) */
@@ -249,6 +250,7 @@ export function roadFaults(w: LampRoadRow, floors: ReadonlyArray<{ x0: number; x
     if (w.meets![i + 1] && w.meets![i + 1].at - m.at < 220) say('the next one is 220 px or more after it');
   }
   for (const q of w.wayside ?? []) if (!floors.some((f) => f.y === q.floor && f.x0 <= q.x - 20 && f.x1 >= q.x + 20)) out.push(`the lamp road: a lantern by the way at x ${Math.round(q.x)}: no floor under it`);
+  out.push(...stoneFaults(w.stones ?? [], floors).map((q) => `the lamp road: ${q}`));
   if (w.stands.length && w.end < w.stands[w.stands.length - 1].edge) out.push('the lamp road: its light ends before its last stand');
   return out;
 }

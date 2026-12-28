@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { sound } from './audio.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import type { DirectLayout } from './direct/lay.ts';
-import { LEVEL_94, level94Layout, MEETS_94, RUN_94, S94, STANDS_94, stands94, WORDS_94 } from './direct/level94.ts';
+import { LEVEL_94, level94Layout, level94PaintLayout, MEETS_94, RUN_94, S94, STANDS_94, stands94, WORDS_94 } from './direct/level94.ts';
 import { FIRE, fireAsks, fireFaults, fireGlow, fireRoom, fireTouches, newFire, stepFire, type FireKind, type FireRow } from './fireLine.ts';
 import { alone, askedOf, catches, copyOf, litAt, needs, ROAD, roadFaults, SHOW, wantOf, type LampStand } from './lampRoad.ts';
 import type { FirePiece } from './pieces/firePiece.ts';
@@ -273,6 +273,12 @@ test('the high wick: from the floor one goes under it and it stays cold, and onl
   assert.ok(o.R.end < stone.x0, 'the stone lies in the dark'); let n = 0; while (!o.R.runs[BLOCK].under && n++ < 200) duck(); assert.ok(o.R.runs[BLOCK].under && o.R.runs[BLOCK].lit[0] < 0); assert.ok(o.R.end > stone.x1 + 30);
   const q = road('easy'); at(q, FIVE); const ends = [q.R.end]; n = 0; while (!q.R.runs[FIVE].done && n++ < 1500) { begins(q, FIVE); const a = fireAsks(q.R.fires.list, { x: q.r.p.x, y: q.r.p.y, vx: 0, grounded: q.r.p.grounded, ducking: q.r.p.ducking }, 0.3); q.r.frame({ press: a?.act === 'hop', jump: a?.act === 'hop' || !q.r.p.grounded, down: a?.act === 'duck' }); if (q.R.end !== ends.at(-1)) ends.push(q.R.end); }
   assert.ok(q.R.runs[FIVE].done); assert.deepEqual(ends.slice(0, 5), ROADS.easy[FIVE].edges);
+});
+test("THE STONES HE HOPS ON are seen: World 9's own rock lies just over every small block of the painted level, in its own width, never stretched; no two of the four on the ways are as wide; planted: one with no picture, and one with no block, are named", async () => {
+  const { STONES_AT, stoneFaults } = await import('./roadStones.ts'), { readFileSync } = await import('node:fs'), buf = readFileSync(new URL('../assets/w9/w9-stones.webp', import.meta.url)), x = buf.indexOf('VP8X'), size = [1 + buf.readUIntLE(x + 12, 3), 1 + buf.readUIntLE(x + 15, 3)]; for (const [w, a] of Object.entries(STONES_AT)) { assert.equal(a[2], 3 * (Number(w) + 12)); assert.equal(a[3], 3 * (S94.stone + 16)); assert.ok(a[0] + a[2] <= size[0] && a[3] <= size[1]); }
+  // (and it is on the list of the painted toy's page: what is not is an empty pixel there, and its own check looks only at the first seconds; found by eye, 12-27)
+  const list = /w94p: \/(.+?)\/, /.exec(readFileSync(new URL('../../tools/testlink/vite.testlink.config.ts', import.meta.url), 'utf8').split('TOY_PAINTED')[1])![1]; for (const n of ['ember', 'stones']) assert.ok(new RegExp(list).test(`/src/assets/w9/w9-${n}.webp`), n);
+  for (const set of SETS) { const L = level94PaintLayout(set), floors = L.beats.flatMap((b) => b.floors ?? []), stones = L.beats[0].lampRoad!.stones!, small = floors.filter((f) => f.thin === S94.stone); assert.equal(small.length, 6); assert.deepEqual(stoneFaults(stones, floors), []); for (const f of small) assert.ok(stones.some((q) => q.x === f.x0 && q.x + q.w === f.x1), `a pale block at ${f.x0}`); assert.equal(new Set(stones.slice(2).map((q) => q.w)).size, 4); assert.match(stoneFaults([{ ...stones[2], w: 100 }], floors).join(), /no picture.*no block/); }
 });
 test('nobody is held for ever: he only stands there, or only begins, and every coal has him; after two (three where a touch costs nothing) the next one leaps over him, and his lamp is lit; helped so at two stands running, after one; and who does the next by himself is as well trusted as ever', () => {
   const lasts = (o: ReturnType<typeof road>, k: number, s: LampStand) => { let n = 0; while (!o.R.runs[k].done && n++ < 30 * 70) { if (n % 40 === 0) begins(o, k); else o.r.frame({ left: o.r.p.x > s.x0 + 140, right: o.r.p.x < s.x0 + 50 }); } return o.R.fires.log.filter((q) => q.what === 'touch').length; };
