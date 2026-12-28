@@ -44,6 +44,8 @@ export const RISE = {
 } as const;
 /** WHAT RIDES IN A CHIMNEY THAT GOES THROUGH ITS ROOF, once for each: so many petals, the last so far under the roof, and he has one this near (px); over the roof he cheers so long (s) */
 export const GIFT = { n: 7, roof: 70, near: 46, cheer: 0.8 } as const;
+/** where they hang (y, the lowest first), in the line of holes from floor `foot` up under the roof `roof` */
+export const giftYs = (ys: readonly number[], foot: number, roof: number): number[] => { const a = ys[foot] - RISE.low, b = ys[roof] + RISE.thick + GIFT.roof; return Array.from({ length: GIFT.n }, (_, k) => a - ((a - b) * k) / (GIFT.n - 1)); };
 /** THE FIRST ANSWER (s from his first hole; he stands and looks up): his puff is gone over the picture; theirs comes; it lies before his feet; he is free; and it melts */
 export const FIRST = { off: 102, gone: 0.75, comes: 0.95, lands: 1.6, free: 1.95, melts: 6 } as const;
 /** WHERE? ASK UP THERE (s from the hole that asks): a roof whose thin place (h) looks like all the rest. His puff goes up; the answer comes down through that very place, falls under it to the floor he is on, and

@@ -10,7 +10,7 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Platform } from '../types.ts';
 import { PHYS } from '../physics.ts';
 import { CEIL, holdUnder, newPaws, pawsOn, slabsOf, type CeilingStone, type Paws } from '../ceilingStone.ts';
-import { ASK, BREATH, BRISK, breathAt, fillOf, FLARE, TRIES, breakAt, breaks, CHICK, COPY, SLIP, FIRST, HEAL, healsAt, hiddenIn, noMiddle, stepHeal, warmAgain, WALL_W, warmed, fullOf, GIFT, heatAt, linesOf, newRise, openAt, RISE, SEAT, riseV, lineFor, sectionOf, noThree, overIt, riseYs, stepRise, type RiseRow, type RiseRun } from '../riseHeat.ts';
+import { ASK, BREATH, BRISK, breathAt, fillOf, FLARE, TRIES, breakAt, breaks, CHICK, COPY, SLIP, FIRST, HEAL, healsAt, hiddenIn, noMiddle, stepHeal, warmAgain, WALL_W, warmed, fullOf, GIFT, giftYs, heatAt, linesOf, newRise, openAt, RISE, SEAT, riseV, lineFor, sectionOf, noThree, overIt, riseYs, stepRise, type RiseRow, type RiseRun } from '../riseHeat.ts';
 import { HEAT, newHeatRun, paceOf, stepHeat, type HeatRun } from '../heatGround.ts';
 import { askHeat, drawHotHim, drawSteam, drawStoryPose, hotFoot, warmHeat } from '../heatArt.ts';
 import { heroStill } from '../heroSprite.ts';
@@ -421,8 +421,7 @@ export class RisePiece implements StagePiece {
     const p = host.player, l = this.end || fullOf(this.run, host.easy) < 1 ? undefined : linesOf(this.run).find((q) => q.n > 1 && (q.top + 1 === mine || q.top === mine) && this.row.floors[mine - 1].up === RISE.high && !this.solid(mine, q.c));
     if (!l || this.gave.has(mine) || this.cat.phase === 'stuck' || this.cat.phase === 'comes') { if (this.gifts && !this.gifts.at.some((q) => q.had)) this.gifts = null; }
     else if (!this.gifts || this.gifts.c !== l.c || this.gifts.roof !== mine) {
-      const foot = this.ys[l.top - l.n] - RISE.low, head = this.ys[mine] + RISE.thick + GIFT.roof, n = GIFT.n;
-      this.gifts = { roof: mine, c: l.c, at: Array.from({ length: n }, (_, k) => ({ y: foot - ((foot - head) * k) / (n - 1), had: false })) };
+      this.gifts = { roof: mine, c: l.c, at: giftYs(this.ys, l.top - l.n, mine).map((y) => ({ y, had: false })) };
     }
     const g = this.gifts;
     if (!g) return;
