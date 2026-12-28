@@ -47,7 +47,7 @@ All at 66257dd7e.
 
 Set-backs 0 or 1 a play, no heart lost (heat costs time here, never a heart). In the engine 24 random children on both settings all out.
 **A still thumb to the right**, measured before the last pillar came: it stops after 1 to 5 s from most stands. Longer than 4: the field to its rock (4.6), the last three bellies (4.6), the low roof (6, he is knocking his head there); from the first stand 4.1.
-40 stick tests, tsc, generality, artcheck PASS. Draw check 9-91 and 9-92 PASS at 66257dd7e. Full suite at 66257dd7e: still running at 8:15 PM, 3619 passed, none failed so far. It has NOT finished.
+40 stick tests, tsc, generality, artcheck PASS. Draw check 9-91 and 9-92 PASS at 66257dd7e. Full suite at 66257dd7e: cut off by my own limit of 90 minutes: 4638 passed, none failed (one red is the known to-do R-165.312). It did NOT finish.
 
 ## The lead's five points of 5:32 PM
 1. **The late hand:** a place, not the hand. The two who breathe against each other held it 40 s. Now they fall in step with him after five or six landings, wherever on them he lands. That place went from about 45 s to 14 to 28. The level has a pillar more since then, so the whole late play is 157 to 187 s: over your 2:40 in three of four.
