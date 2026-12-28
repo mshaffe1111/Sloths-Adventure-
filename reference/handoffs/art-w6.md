@@ -1,4 +1,4 @@
-# ART-W6: turnover, Mon 12-28, 1:20 PM ET
+# ART-W6: turnover, Mon 12-28, 5:20 PM ET
 
 **On again since Mon 12-28, 12:36 PM: 9-2, whole.**
 Branch `t-art-w6` only. Everything $0. Each picture goes to its level's helper as ONE commit on their newest hash; my branch only carries it (take the hash, never the carrier).
@@ -10,6 +10,13 @@ Branch `t-art-w6` only. Everything $0. Each picture goes to its level's helper a
 - Not done: the rock under the first flag is its own mirror image (the ground's painter, w9Paint.ts, ENG-W6LEAF's); splash, embers out of the rock, the tan oval are ENG-W9FIRE's.
 - The black fibre along a hole's belly stays (the lead: right): the rule still holds his hands there.
 - Makers: stick.py, branch.py, roof.py, pot.py, then pack.py (its sheet is 1524 x 3487; it stops over 4096. I lost the insect's shins once to a canvas too small).
+
+## 9-1: newest `bf8e054ea34b11e850a73479d1072fcf3b78ecbd` on ENG-W6LEAF's `d5d459619` (Mon 12-28, 5:20 PM)
+- In it: the hanging rocks' sides in whole columns (columnside.py -> `ground/w9side.webp`, `columnSideData.ts`; drawn by openRock.ts hangSide, protoArt.ts, groundPaint.ts drawHangSide), the shade under a low rock (stickArt.ts drawLowShade), the volcano upright from the first step (skyHours.ts UPRIGHT, by the painting's name), the open dawn (tools/art/w9/wholesky.py), the laugh (oof.py: run ONCE on the sleepers' sheet). It has 11c3cde59 in it, which the lead saw on the built page: yes.
+- **stickPiece.ts must call drawLowShade (one line, told ENG-W6LEAF 4:52 PM); without it there is no shade.**
+- Pictures: `reference/art/w9-pepper/low-rock-after.jpg`, `rose-dawn-after.jpg`, `laugh-after.jpg`.
+- The ground's sheet `ground/w9.webp` stays as it is: packing it anew moves pixels of the live levels.
+- Red before me: dressUse.test.ts on 6baf387b6 (w9rose stood in no level); on d5d459619 it is right again.
 
 ## 9-2: painted whole
 **Newest of all: `2aa883ff1b738a8959cfe2fe11bb00132df9c823`** (the windows' edges no longer white) on `05af7065e0328c908c23b2632909abd9e99821d1` on ENG-W5G's `7a78ca466` (Mon 12-28, 3:58 PM): the big trees out of w9noon-far, into w9noon-mid (now 2866 wide, so both sides of the shaft differ); he climbs past them. Makers: bigtrees.py <repo> <out>, then noon.py <repo> <out> (needs w9rose-mid.webp: ENG-W6LEAF's branch has it). Picture: he-climbs-past-the-trees.webp. Then node tools/perf/stripink.mjs, and the two counts in greenknown.json.
