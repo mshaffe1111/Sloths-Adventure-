@@ -1,4 +1,4 @@
-# ENG-W9FIRE: turnover (Sun 12-27, 7:55 PM ET)
+# ENG-W9FIRE: turnover (Sun 12-27, 7:52 PM ET)
 Branch t-eng-w9fire. 9-4: 88bd5f34a (`--toy w94p`): READ-2's READY, two cures, the star. 9-3, gray (`--toy w93`): ec4c6b8c9. All of today is at the end of REPORT.md beside this.
 
 **9-4:** the lead builds 88bd5f34a for Matt. The end card has been seen (94-21). Start card, "Lamplight", journal line and card text are ready (REPORT.md, "9-4 READY FOR WORLD 9'S LIST" and after); not joined.
