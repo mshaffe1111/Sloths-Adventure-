@@ -1854,6 +1854,11 @@ export function stripsFoot(world: number, camY: number, vh: number, stripVh = vh
   const ps = Math.min(vh, stripVh) / H, { top, dh } = stripTop('near', vh, grown(world, 'near', ps), stripSlide(camY) * ps);
   return top + dh;
 }
+/** (ENG-W6LEAF) where the nearest strip's paint ends in the view, as it lies by itself: under it its last rows are only drawn on down */
+export function stripsInkFoot(world: number, camY: number, vh: number, stripVh = vh): number {
+  const ps = Math.min(vh, stripVh) / H, was = letDown; letDown = 0; const { top, dh } = stripTop('near', vh, grown(world, 'near', ps), stripSlide(camY) * ps); letDown = was;
+  return top + dh * inkFoot(ensure(world).near);
+}
 /** (ENG-W6LEAF) the painted strips let down (px of the view): in a flight over open air no ground covers the band under them. The far one no further than its sky has paint over the view */
 let letDown = 0, letFar = 0;
 /** let the backdrop down `k` (0 as ever .. 1) of the way to where the near strip's paint is whole to the bottom of the view: said for one drawing of it, and taken back (0) */

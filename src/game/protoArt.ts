@@ -5,7 +5,7 @@
  * The log, the rock, the golden seed, the leaf curtain, the branches (whole, creaking, snapped), the perch, the earth banks, the moss
  * floor and the root wall. Every draw returns false until the atlas has loaded, and the caller then draws the old shapes.
  */
-import { openRock } from './openRock.ts'; // (ENG-W6LEAF)
+import { brokenColumns, openRock } from './openRock.ts'; // (ENG-W6LEAF)
 import { climbLook, loadClimb, stoneColumn } from './climbStone.ts';
 import { drawShortSlab, loadShortSlabs, slabsIn } from './shortSlab.ts';
 import { w6Deck } from './w6Deck.ts';
@@ -1448,6 +1448,8 @@ export function warmEnds(platforms: readonly Platform[]) {
  */
 export function soilOutline(w: number, p: Platform, open: BankOpen, viewBottom: number): {
   pts: Array<[number, number]>; x0: number; x1: number; bottom: number;
+  /** (World 9) that line in broken columns: openRock.ts */
+  stone?: ReturnType<typeof brokenColumns>;
   /** with `open.underside`: where the underside runs, and its line */
   under?: { xl: number; xr: number; edge: (x: number) => number };
   /** a hung root (rootTip): where it begins to grow thin */
@@ -1536,6 +1538,14 @@ export function soilOutline(w: number, p: Platform, open: BankOpen, viewBottom: 
     for (let i = L.length - 1; i >= 0; i--) all.push(L[i]);
     return { pts: all, x0: Math.min(...all.map((q) => q[0])), x1: Math.max(...all.map((q) => q[0])), bottom: low, under: { xl, xr, edge: point }, thin: foot - tip };
   }
+  // (World 9's open rock ends in broken columns: openRock.ts)
+  if (openRock() && !slim) {
+    const stone = brokenColumns(xl, xr, edge), yL = stone.line[0][1], yR = stone.line[stone.line.length - 1][1];
+    // (each side down to its own last column's corner, no further: it left a thin spur there)
+    const all: Array<[number, number]> = [L[0], ...R.filter((q) => q[1] < yR), ...stone.line.slice().reverse()];
+    for (let i = L.length - 1; i >= 0; i--) if (L[i][1] < yL) all.push(L[i]);
+    return { pts: all, x0: Math.min(...L.map((q) => q[0])), x1: Math.max(...R.map((q) => q[0])), bottom, under: { xl, xr, edge }, stone };
+  }
   const under: Array<[number, number]> = [];
   for (let x = xr - (slim ? 1 : 4); x > xl + (slim ? 0.5 : 2); x -= slim ? 1.5 : 4) under.push([x, edge(x)]);
   const pts: Array<[number, number]> = [L[0], ...R, ...under];
@@ -1586,6 +1596,13 @@ export function soilHangs(p: Platform, open: BankOpen, banks: readonly Platform[
   return r;
 }
 
+/** the broken columns' ink, as the soil's own: along their feet, and up between them, thinning out */
+function inkColumns(ctx: CanvasRenderingContext2D, stone: ReturnType<typeof brokenColumns>): void {
+  ctx.save(); ctx.lineJoin = ctx.lineCap = 'round'; ctx.strokeStyle = '#121414'; ctx.lineWidth = 2.6; ctx.beginPath();
+  stone.line.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke();
+  for (const q of stone.seams) for (let k = 0; k < 4; k++) { ctx.globalAlpha = 0.85 - 0.2 * k; ctx.lineWidth = 2.2 - 0.35 * k; ctx.beginPath(); ctx.moveTo(q.x + 0.6 * k, q.y - (q.up * k) / 4); ctx.lineTo(q.x + 0.6 * (k + 1), q.y - (q.up * (k + 1)) / 4); ctx.stroke(); }
+  ctx.restore();
+}
 /** where a soil's outline (soilOutline: down its right side, up its left) stands at a height, left and right */
 function soilEnds(pts: ReadonlyArray<readonly [number, number]>): { left: (y: number) => number; right: (y: number) => number } {
   const k = pts.reduce((m, q, i) => (q[1] > pts[m][1] ? i : m), 0), R = pts.slice(1, k + 1), L = pts.slice(k + 1).reverse();
@@ -1624,7 +1641,7 @@ export function drawBankArt(
   // (its underside: the lip's own turf underside and roots along the soil's bottom edge, under the soil drawn next, whose edge covers where
   // it starts)
   const un = outline.under;
-  if (un && outline.thin === undefined) drawHungUnderside(ctx, w, [p.x, p.y, p.width, p.height, un.xl, un.xr].map(Math.round).join(','), un.xl, un.xr, un.edge, UNDER_HIDE);
+  if (un && outline.thin === undefined && !outline.stone) drawHungUnderside(ctx, w, [p.x, p.y, p.width, p.height, un.xl, un.xr].map(Math.round).join(','), un.xl, un.xr, un.edge, UNDER_HIDE);
   ctx.save();
   ctx.beginPath();
   ctx.moveTo(...outline.pts[0]);
@@ -1657,6 +1674,7 @@ export function drawBankArt(
     ctx.fillRect(x0, bottom - UNDER_SHADE, x1 - x0, UNDER_SHADE + 2);
   }
   ctx.restore();
+  if (outline.stone) inkColumns(ctx, outline.stone);
   // (a World 7 high ledge is faced with the old temple's carved wall to its own edge, w7TempleArt.ts; the painted end then wraps its
   // soil round the wall's corner, over the stone, where the soil's outline slopes back in: inside that outline the corner showed the
   // backdrop through, the lead's QA 2026-10-29)
@@ -1722,7 +1740,13 @@ export function drawBankArt(
       }
       ctx.clip();
     }
-    if (lift !== undefined && (cut === undefined || cut > lift)) drawEnd(ctx, w, x, p.y, right, lift, Math.min(46, (lift - p.y) / 2), depth, hold, room);
+    if (lift !== undefined && (cut === undefined || cut > lift)) {
+      // (open rock: what stands out past the soil's side breaks off over the underside; it faded out there in the open air)
+      const un = outline.stone && outline.under, d = right ? 1 : -1, xe = un ? (right ? un.xr : un.xl) : 0, up = lift - 50;
+      if (un) { ctx.save(); ctx.beginPath(); ctx.moveTo(xe - d * 400, p.y - 200); ctx.lineTo(xe + d * 200, p.y - 200); ctx.lineTo(xe + d * 200, up - 60); ctx.lineTo(xe + d * 30, up - 22); ctx.lineTo(xe - d * 1, up); ctx.lineTo(xe - d * 1, lift + 60); ctx.lineTo(xe - d * 400, lift + 60); ctx.closePath(); ctx.clip(); }
+      drawEnd(ctx, w, x, p.y, right, lift, Math.min(46, (lift - p.y) / 2), depth, hold, room);
+      if (un) ctx.restore();
+    }
     // (a pillar's rock goes out into its soil slowly: it stopped as a block)
     else drawEnd(ctx, w, x, p.y, right, cut ?? (hold === undefined ? undefined : p.y + 246), short ? 0 : cut === undefined && hold !== undefined ? 95 : undefined, depth, hold, room);
     if (own) ctx.restore();
