@@ -15,11 +15,16 @@ Branch `t-art-w6` only. Everything $0. Each picture goes to its level's helper a
 The lead said YES to `reference/art/w9-rise/the-room-test.webp` (room.py) with four remarks:
 1. His face: rounder cheeks, bigger eyes, one smiles before anything happens; then startled, cross, waving, flying, happy at the end. **Painted: `the-ocelot-faces.webp` (face.py), `the-ocelot-moods.webp` (stuck.py: three bodies, one arm). The lead has not judged them.** I still see: sitting, his forelegs reach about 10 px under the floor; the joint of the waving arm is ragged; the flying one's limbs show a frayed root. The heads and bodies are apart, so the game can tilt a head.
 2. Roots at the top: flat on the wall, short, broken, grown into the stone, none hanging free (a child would climb them). Not done.
-3. Windows upright: three or four holes broken in the shaft's side wall, where nothing happens. Asked ENG-W5G for the places (9:58 PM), no answer read yet.
+3. Windows upright: three or four holes broken in the shaft's side wall, where nothing happens. ENG-W5G has given the places, below.
 4. Pale cracked floor breaks, black floor holds: neither sunlight nor the fire in the joints may blur that. Not looked at yet.
 Next, in this order: the three faults of the ocelot; the wall's three stretches as sheets (the drawing is in room.py `wall`); heat with soft edges, amber low and pale high (room.py `heat`); a beam of noon through each open hole; noon.py's strips as a sky hour `w9noon` (as w9leaf was laid in on 9-3: skyHours, stageBackdrops, scenery, stripInkData). noon.py is not finished: `noon-far.webp` still has thin old cloud lines, the bare tree's tips and one crown at the right are cut off, the smoke ends in a square edge.
 Then more.py: chick (4), nest (3) and plume are painted and seen in the room picture (the plume not); breathing crust painted, never looked at; fire, ledge, prints, low wall, balcony, steps, pillar, treetops are written and have never been run (slow: give it one name at a time).
-To lay in: the base is t-eng-w5g 5f345daa0. risePaint.ts is mine; I asked ENG-W5G for riseArt.ts too, to put a painted way at the head of each draw function. **Until they answer it is theirs.** Three questions are with them: windows, whether he ever sticks right over Pokey or with a wall closer than 88 at his right, and whether a beam under his own holes tells something false.
+**ENG-W5G has answered (Sun 9:52 PM). Base: t-eng-w5g `495d2c2bc02d5b8b73ebefe57322f239bd5bef04`** (my scratch tree g92 is one commit older). riseArt.ts, risePaint.ts, risePaintData.ts and the w9-rise pictures are mine until my hash.
+- Draw only what is in sight: drawHeat and drawGlow now take y0, y1; my beams must do the same.
+- Windows, 120 high, all LEFT (from the data, not tried in a picture): y 7130-7250 (floors 5-6), 5815-5935 (12-13), 2460-2580 (30-31), 1280-1400 (36-37). None between floors 13 and 23, none near 23 and 24.
+- The ocelot: in the right column the wall is 70 from his middle, so turn him round there (stuck on floor 8, the friend on 36); at the end he sits in the left column of floor 41. Pokey never stands under him, he is no nearer than 81.
+- Beams under his own holes are good, but must look clearly different from drawDay ("there") on floors 13-16, 16-23, 37-41; in 13-16 and 37-41 no light from the roof before the answer has shown where. In a line that blows the heat stays the stronger one.
+- The wall changes at floor 13 (y 5760) and floor 24 (y 3720): their proposal, the lead has it.
 stuck.py needs enemies/ocelot-atlas.webp as its second argument and face.py's pictures in its output folder. room.py needs, in one folder: back.webp (the first w9-rise-back.webp), stuck.png, and crust.py's and more.py's pictures.
 
 ## 12-26, handed over
