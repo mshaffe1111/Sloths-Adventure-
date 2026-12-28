@@ -71,7 +71,7 @@ export function paintCat(g: G, q: { phase: string; t: number; x: number; y: numb
   const big = 1 + 0.14 * u * u, shake = u > 0.3 ? Math.sin(t * 60) * 3 * u : 0, glad = face === 'face-glad' && !held, hop = glad && q.phase === 'sits' ? Math.abs(Math.sin(t * 3)) * 3 : 0, breath = flies ? 0 : 0.012 * Math.sin(t * 2.1), left = q.x > shaft.x + shaft.w / 2 + 10 ? -1 : 1, [hx, hy, ha] = HEAD[b];
   g.save(); if (!flies) { g.beginPath(); g.rect(shaft.x, floor - 400, shaft.w, 800); g.clip(); }
   g.translate(q.x + shake, (flies ? q.y - 44 : floor) - hop); g.rotate(flies ? q.t * 7 : q.phase === 'comes' ? 0.05 * Math.sin(t * 5) : 0); g.scale(left * big * (flies ? 0.88 : 1 - breath), big * (flies ? 0.88 : 1 + breath));
-  if (b === 'plug') { g.save(); g.translate(52, -30); g.rotate(0.36 + 0.34 * Math.sin(t * 7)); stamp(g, 'cat-arm', 0, 0); g.restore(); }
+  if (b === 'plug') { g.save(); g.translate(59, -48); g.rotate(-0.06 + 0.2 * Math.sin(t * 7)); /* (high, over the head of whoever stands beside him: the lead, 12-28) */ stamp(g, 'cat-arm', 0, 0); g.restore(); }
   stamp(g, `cat-${b}`, 0, 0); const down = looks ? 1 : 0; g.translate(hx + down * (b === 'loaf' ? 14 : 22), hy + down * (b === 'loaf' ? 8 : 18) + (flies ? 0 : 0.8 * Math.sin(t * 2.1 + 0.6))); g.rotate(ha + down * 0.24 + (flies ? 0 : 0.025 * Math.sin(t * 1.3) + (glad ? 0.03 * Math.sin(t * 3) : 0))); stamp(g, face, 0, 0); g.restore();
 }
 /** one shape of smoke about (0, 0), `k` as large as it is painted */
@@ -158,8 +158,10 @@ export function paintNoon(g: G, row: RiseRow, ys: readonly number[], run: RiseRu
 }
 /** HIS SHADOW on a floor under the hole he sits in: his own outline, ears and tail, in a round of the light that comes by him (riseSeat.ts); `m` its middle, Y the floor */
 export function paintShade(g: G, m: number, Y: number, t: number): void { g.save(); g.globalCompositeOperation = 'lighter'; stamp(g, 'halo', m - 95, Y - 104); stamp(g, 'pool', m - 95, Y - 11); g.restore(); g.save(); g.translate(m, Y); g.scale(0.74, 0.7 + 0.02 * Math.sin(t * 2.1)); stamp(g, 'shade', -118, -108); g.restore(); }
-/** THERE: a thin place in a high roof lets the day in, narrow, cool and white, with a clear edge, from the roof's underside down to the lowest floor; `m` its middle */
-export const paintDay = (g: G, m: number, Y: number, F: number): void => stamp(g, 'day', m - 45, Y, 1, (F - Y) / 160);
+/** THERE: a thin place in a high roof lets the day in, narrow, cool and pale, soft at its sides, from the roof's underside down to the lowest floor, where it is gone; `m` its middle */
+export const paintDay = (g: G, m: number, Y: number, F: number): void => stamp(g, 'day', m - 55, Y, 1, (F - Y) / 160);
+/** ... and a breath of it on each floor under it, with no edge */
+export const paintDayOn = (g: G, m: number, Y: number): void => stamp(g, 'daypool', m - 75, Y - 12);
 /** the floor beside a hole that blows: it glows from x0 to x1, its top at y */
 export const paintWarm = (g: G, x0: number, x1: number, y: number): void => stamp(g, 'glow', x0 - 6, y - 7, (x1 - x0 + 12) / 90);
 /** the shaft's own wall, 44 wide from x on and down from y0 to y1: columns, whole and without a joint to climb; its outside is torn. `right`: the one at his right hand. `head`: its top is out in the open */
