@@ -1,0 +1,109 @@
+He runs right through the level's own embers, from piece to piece (set down by script at each branch). A press comes so long after an ember that FLIES first shows on the screen on his side. seenA/B pressC: ember A px off, edge of the screen B px off, ember C px off as he presses; T on top, U under. who2: the other thumb taps while the first runs him; who1: one thumb, lifts, taps, runs on.
+== NEW upright
+who2 react350 tap200 0->1392 5s presses 2 hits 0 ['seen312/315 press125T', 'seen312/316 press142T']
+who2 react350 tap200 1540->2614 5.1s presses 3 hits 0 ['seen304/315 press117T', 'seen309/314 press159U', 'seen288/313 press118T']
+who2 react350 tap200 3650->4131 2.4s presses 2 hits 0 ['seen289/312 press119T', 'seen294/313 press144U']
+who2 react350 tap200 4570->6158 7.6s presses 6 hits 0 ['seen299/312 press129T', 'seen299/307 press149U', 'seen305/316 press134T', 'seen309/314 press144U', 'seen295/308 press108T', 'seen301/306 press151U']
+who2 react350 tap200 6525->6847 1.2s presses 0 hits 0 []
+who2 react350 tap200 7800->8148 1.4s presses 0 hits 0 []
+who2 react350 tap200 10030->11380 6s presses 3 hits 0 ['seen326/324 press138T', 'seen299/315 press149U', 'seen305/316 press118T']
+TOTAL 16 presses 0 hits
+== NEW sideways
+who2 react350 tap200 0->1387 5.1s presses 2 hits 0 ['seen517/775 press346T', 'seen429/860 press258T']
+who2 react350 tap200 1540->2611 5.2s presses 3 hits 0 ['seen424/860 press236T', 'seen384/868 press234U', 'seen441/860 press254T']
+who2 react350 tap200 3650->4131 2.4s presses 2 hits 0 ['seen426/859 press238T', 'seen518/868 press368U']
+who2 react350 tap200 4570->6150 7.7s presses 6 hits 0 ['seen436/860 press248T', 'seen415/868 press250U', 'seen437/860 press249T', 'seen387/868 press222U', 'seen424/861 press254T', 'seen412/868 press247U']
+who2 react350 tap200 6525->6847 1.2s presses 0 hits 0 []
+who2 react350 tap200 7800->8148 1.4s presses 0 hits 0 []
+who2 react350 tap200 10030->11381 6.4s presses 5 hits 0 ['seen428/859 press258T', 'seen384/868 press234U', 'seen385/860 press214T', 'seen382/868 press217U', 'seen382/868 press217U']
+TOTAL 18 presses 0 hits
+== NEW upright
+who1 react350 tap200 0->1388 5.5s presses 1 hits 0 ['seen312/315 press125T']
+who1 react350 tap200 1540->2615 5.9s presses 3 hits 0 ['seen304/315 press134T', 'seen311/314 press161U', 'seen293/312 press106T']
+who1 react350 tap200 3650->4131 2.9s presses 2 hits 0 ['seen289/312 press102T', 'seen297/311 press147U']
+who1 react350 tap200 4570->6152 9.1s presses 6 hits 0 ['seen299/312 press112T', 'seen311/301 press197U', 'seen314/316 press143T', 'seen310/314 press145U', 'seen284/304 press114T', 'seen289/309 press139U']
+who1 react350 tap200 6525->6847 1.2s presses 0 hits 0 []
+who1 react350 tap200 7800->8148 1.4s presses 0 hits 0 []
+who1 react350 tap200 10030->11384 6.8s presses 3 hits 0 ['seen326/325 press155T', 'seen307/313 press157U', 'seen300/316 press130T']
+TOTAL 15 presses 0 hits
+== NEW upright, he holds the press 1 s
+who1 react350 tap1000 0->1386 6.3s presses 1 hits 0 ['seen312/315 press125T']
+who1 react350 tap1000 1540->2612 8s presses 3 hits 0 ['seen304/314 press134T', 'seen311/314 press146U', 'seen292/305 press121U']
+who1 react350 tap1000 3650->4131 4.3s presses 2 hits 0 ['seen289/312 press119T', 'seen293/304 press143U']
+who1 react350 tap1000 4570->6154 15.1s presses 7 hits 1 ['seen299/312 press129T', 'seen314/313 press235U', 'HIT x4796', 'seen309/315 press144U', 'seen304/311 press218T', 'seen312/315 press162U', 'seen306/311 press220T', 'seen309/314 press159U']
+who1 react350 tap1000 6525->6847 1.2s presses 0 hits 0 []
+who1 react350 tap1000 7800->8148 1.4s presses 0 hits 0 []
+who1 react350 tap1000 10030->11381 9.5s presses 4 hits 0 ['seen326/324 press138T', 'seen289/306 press139U', 'seen312/315 press162U', 'seen312/315 press162U']
+TOTAL 17 presses 1 hits
+== NEW upright
+who2 react450 tap200 0->1389 5s presses 2 hits 0 ['seen312/316 press74T', 'seen309/316 press70T']
+who2 react450 tap200 1540->2613 5.1s presses 3 hits 0 ['seen304/315 press83T', 'seen312/314 press117U', 'seen288/313 press66T']
+who2 react450 tap200 3650->4131 2.4s presses 2 hits 0 ['seen289/313 press51T', 'seen301/313 press91U']
+who2 react450 tap200 4570->6159 7.5s presses 6 hits 0 ['seen299/313 press61T', 'seen315/305 press126U', 'seen306/316 press85T', 'seen311/314 press116U', 'seen285/310 press46T', 'seen315/304 press134U']
+who2 react450 tap200 6525->6847 1.2s presses 0 hits 0 []
+who2 react450 tap200 7800->8148 1.4s presses 0 hits 0 []
+who2 react450 tap200 10030->11386 6s presses 3 hits 0 ['seen326/323 press87T', 'seen308/315 press98U', 'seen306/316 press67T']
+TOTAL 16 presses 0 hits
+== NEW upright
+who1 react450 tap200 0->11386 0s presses 0 hits 0 []
+who1 react450 tap200 1540->2612 5.8s presses 3 hits 0 ['seen304/315 press83T', 'seen306/314 press111U', 'seen296/311 press57T']
+who1 react450 tap200 3650->4131 3s presses 2 hits 0 ['seen289/313 press68T', 'seen300/311 press105U']
+who1 react450 tap200 4570->6159 9.1s presses 6 hits 0 ['seen299/313 press61T', 'seen261/302 press102U', 'seen304/316 press66T', 'seen308/314 press98U', 'seen302/303 press85T', 'seen307/306 press97U']
+who1 react450 tap200 6525->6846 0.8s presses 0 hits 0 []
+who1 react450 tap200 7800->8140 1.3s presses 0 hits 0 []
+who1 react450 tap200 10030->11381 6.1s presses 2 hits 0 ['seen326/326 press87T', 'seen299/313 press104U']
+TOTAL 13 presses 0 hits
+== NEW upright
+who1 react450 tap350 0->11385 0s presses 0 hits 0 []
+who1 react450 tap350 1540->2611 5.2s presses 2 hits 1 ['seen304/315 press65T', 'HIT x1888', 'seen311/316 press89T']
+who1 react450 tap350 3650->4131 2.3s presses 1 hits 1 ['seen289/313 press51T', 'HIT x3913']
+who1 react450 tap350 4570->6159 9.5s presses 6 hits 0 ['seen299/313 press78T', 'seen277/301 press124U', 'seen306/316 press68T', 'seen309/314 press114U', 'seen305/303 press76T', 'seen300/306 press90U']
+who1 react450 tap350 6525->6846 0.8s presses 0 hits 0 []
+who1 react450 tap350 7800->8140 1.3s presses 0 hits 0 []
+who1 react450 tap350 10030->11381 6.2s presses 2 hits 0 ['seen326/327 press87T', 'seen298/313 press88U']
+TOTAL 11 presses 2 hits
+== NEW upright
+who2 react550 tap200 0->1390 5.5s presses 1 hits 0 ['seen312/316 pressgoneT']
+who2 react550 tap200 1540->2614 4.7s presses 3 hits 1 ['seen304/316 press15T', 'seen311/314 press71U', 'HIT x2451', 'seen284/314 pressgoneT']
+who2 react550 tap200 3650->4131 2.4s presses 2 hits 0 ['seen289/314 press17T', 'seen297/313 press57U']
+who2 react550 tap200 4570->6159 7.5s presses 6 hits 2 ['seen299/314 press27T', 'seen296/305 press77U', 'HIT x5455', 'seen301/312 pressgoneT', 'seen296/314 press41U', 'HIT x5897', 'seen291/306 pressgoneT', 'seen287/304 press83U']
+who2 react550 tap200 6525->6847 1.2s presses 0 hits 0 []
+who2 react550 tap200 7800->8148 1.4s presses 0 hits 0 []
+who2 react550 tap200 10030->11385 6s presses 3 hits 0 ['seen326/323 press53T', 'seen304/314 press64U', 'seen306/316 press16T']
+TOTAL 15 presses 3 hits
+== BEFORE (ca736faa8b) upright
+who2 react350 tap200 0->1378 7.7s presses 1 hits 0 ['seen312/315 press125T', 'stuck x1378']
+who2 react350 tap200 1540->2616 5s presses 3 hits 0 ['seen304/315 press116T', 'seen306/314 press156U', 'seen306/314 press135T']
+who2 react350 tap200 3650->4131 2.4s presses 2 hits 0 ['seen297/314 press126T', 'seen297/311 press132U']
+who2 react350 tap200 4570->6159 7.6s presses 6 hits 0 ['seen297/314 press127T', 'seen297/307 press132U', 'seen296/316 press125T', 'seen296/314 press146U', 'seen297/307 press126T', 'seen292/309 press142U']
+who2 react350 tap200 6525->6847 1.2s presses 0 hits 0 []
+who2 react350 tap200 7800->8148 1.4s presses 0 hits 0 []
+who2 react350 tap200 10030->11385 5.9s presses 3 hits 0 ['seen299/321 press129T', 'seen301/313 press151U', 'seen259/316 press89T']
+TOTAL 15 presses 0 hits
+== BEFORE upright
+who1 react350 tap200 0->1378 8s presses 1 hits 0 ['seen312/315 press125T', 'stuck x1378']
+who1 react350 tap200 1540->2611 5.7s presses 3 hits 0 ['seen304/315 press116T', 'seen307/314 press157U', 'seen306/313 press118T']
+who1 react350 tap200 3650->4131 2.9s presses 2 hits 0 ['seen297/314 press126T', 'seen288/308 press138U']
+who1 react350 tap200 4570->6155 9.1s presses 6 hits 0 ['seen297/314 press127T', 'seen310/302 press167U', 'seen301/316 press113T', 'seen307/313 press157U', 'seen297/303 press127T', 'seen301/309 press151U']
+who1 react350 tap200 6525->6847 1.2s presses 0 hits 0 []
+who1 react350 tap200 7800->8148 1.4s presses 0 hits 0 []
+who1 react350 tap200 10030->11381 6.6s presses 3 hits 0 ['seen299/321 press129T', 'seen292/311 press127U', 'seen256/316 press85T']
+TOTAL 15 presses 0 hits
+== BEFORE upright
+who1 react450 tap200 0->11385 0s presses 0 hits 0 []
+who1 react450 tap200 1540->2617 5.8s presses 3 hits 2 ['seen304/316 press65T', 'HIT x1943', 'seen307/314 press97U', 'seen289/311 press68T', 'HIT x2416']
+who1 react450 tap200 3650->4131 2.9s presses 2 hits 1 ['seen297/314 press75T', 'HIT x3961', 'seen302/308 press92U']
+who1 react450 tap200 4570->6157 9.2s presses 6 hits 3 ['HIT x4993', 'seen132/305 pressgoneT', 'seen123/302 pressgoneU', 'HIT x5595', 'seen131/305 pressgoneT', 'seen235/302 press61U', 'seen260/302 press49T', 'HIT x5817', 'seen293/311 press83U']
+who1 react450 tap200 6525->6848 0.8s presses 0 hits 0 []
+who1 react450 tap200 7800->8140 1.3s presses 0 hits 0 []
+who1 react450 tap200 10030->11381 5.4s presses 1 hits 1 ['seen299/322 press60T', 'HIT x10514']
+TOTAL 12 presses 7 hits
+== BEFORE upright
+who2 react550 tap200 0->11381 0s presses 0 hits 0 []
+who2 react550 tap200 1540->2610 5s presses 3 hits 1 ['seen304/316 press31T', 'seen310/314 press55U', 'HIT x2474', 'seen294/309 pressgoneT']
+who2 react550 tap200 3650->4133 2.1s presses 1 hits 1 ['HIT x3990', 'seen297/312 pressgoneT']
+who2 react550 tap200 4570->6152 7.6s presses 6 hits 2 ['HIT x4993', 'seen132/303 pressgoneT', 'seen159/305 pressgoneU', 'HIT x5600', 'seen136/303 pressgoneT', 'seen284/305 press65U', 'seen308/307 press22T', 'seen295/477 press55U']
+who2 react550 tap200 6525->6848 0.8s presses 0 hits 0 []
+who2 react550 tap200 7800->8140 1.3s presses 0 hits 0 []
+who2 react550 tap200 10030->11381 5.5s presses 2 hits 1 ['HIT x10536', 'seen299/317 pressgoneT', 'seen302/313 press47U']
+TOTAL 12 presses 5 hits
