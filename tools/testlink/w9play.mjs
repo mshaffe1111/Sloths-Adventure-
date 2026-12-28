@@ -1,7 +1,7 @@
 /**
  * WORLD 9's GRAY TOYS BY ONE FINGER on the BUILT page (ENG-W5D): python3 tools/testlink/build.py --toy w98 (or w99), then
  *   node tools/testlink/w9play.mjs <w98|w98p|w99> <out dir> [way: whole|turn|hop|row|slide|under|last (w98p, w98: the same level in paint, and gray); w99: two] [normal|easy] [hand: w98 late|child|small|flees|never, w99 sure|late|child|greedy] [seed] [every: a still each so many s] [shots]
- * both ways up at once, real touch events from outside the page; it sets nothing in the game. SECS=100: no longer than that. Ends 1 if he is not at the end, or the page cried out.
+ * both ways up at once, real touch events from outside the page; it sets nothing in the game. It stops after 260 s (SECS=100: after that long): the slow hands need three minutes. Ends 1 if he is not at the end, or the page cried out.
  */
 import fs from 'node:fs';
 import http from 'node:http';
@@ -72,7 +72,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
   await page.evaluate(play, [who, Number(seed)]);
   const S = () => page.evaluate(() => { const e = window.__toy.engine(), q = e.pieces.find((k) => k.kind === 'behindHim' || k.kind === 'twoHands'); return { t: e.gameTime, x: Math.round(e.player.x), y: Math.round(e.player.y), n: window.__h.n, count: JSON.stringify(q.it.count), told: q.told, view: { ...window.__view, w: Math.round(e.camera.viewportWidth), h: Math.round(e.camera.viewportHeight) }, done: !!document.querySelector('.ft-over'), cry: window.__cry }; });
   const t0 = Date.now(); let q, next = 0;
-  for (;;) { q = await S(); if (q.done || q.cry || Date.now() - t0 > 1000 * Number(process.env.SECS ?? 150)) break; if (Number(every) && q.t >= next) { await shot(q.t.toFixed(1).padStart(4, '0')); next = q.t + Number(every); } await page.waitForTimeout(Number(every) ? 15 : 60); }
+  for (;;) { q = await S(); if (q.done || q.cry || Date.now() - t0 > 1000 * Number(process.env.SECS ?? 260)) break; if (Number(every) && q.t >= next) { await shot(q.t.toFixed(1).padStart(4, '0')); next = q.t + Number(every); } await page.waitForTimeout(Number(every) ? 15 : 60); }
   const pace = await page.evaluate(() => { const W = window.__pace, s = [...W.slows].sort((a, b) => a - b); return `${W.n} steps in ${((performance.now() - W.t0) / 1000).toFixed(0)} s, ${W.late} came over 60 ms after the last (worst ${W.worst.toFixed(0)}), his finger felt after ${s[s.length >> 1]} s more (worst ${s.at(-1)}); ${JSON.stringify(W.dt)}`; });
   console.log(`  ${name}: ${pace}`);
   if (q.cry || !q.done) bad++;
