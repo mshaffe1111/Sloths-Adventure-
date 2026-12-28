@@ -92,7 +92,7 @@ test('the cork goes fast in the very hole he hangs in, right at a wall: it waits
 });
 test('THE CORK AND HE NEVER WAIT FOR EACH OTHER: wherever he stands still on the two floors under it, the rim of its hole too, it comes, sticks and pops; it shoulders him aside, and never into a wall', () => {
   for (const set of ['normal', 'easy'] as const) for (const c of [0, 1, 2]) for (const f of [6, 7]) for (let d = -140; d <= 140; d += 14) {
-    const { r, R, mid, X } = play('level', set), x = mid(c) + d; if (x < X + 22 || x > X + 398) continue; R.first = { t: 99, x: 0, y: 0, at: 0, floor: 0, cut: true }; r.stand(x, R.ys[f]); r.frame({}); breakAt(R.run, 7, c); breakAt(R.run, 8, c);
+    const { r, R, mid, X } = play('level', set), x = mid(c) + d; if (x < X + 20 || x > X + 400) continue; R.first = { t: 99, x: 0, y: 0, at: 0, floor: 0, cut: true }; r.stand(x, R.ys[f]); r.frame({}); breakAt(R.run, 7, c); breakAt(R.run, 8, c);
     assert.ok(until(r, 7, () => R.cat.phase === 'sits'), `${set}: hole ${c}, floor ${f}, ${d} px off: ${R.cat.phase}`); assert.ok(r.p.x > X + 10 && r.p.x < X + 410);
   }
 });

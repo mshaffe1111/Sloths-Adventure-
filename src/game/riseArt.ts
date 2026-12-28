@@ -4,6 +4,7 @@
  */
 import { CEIL } from './ceilingStone.ts';
 import { ASK, CHICK, FIRST, FLARE, HEAL, healsAt, RISE, fullOf, heatFoot, linesOf, openAt, warmed, type RiseRow, type RiseRun } from './riseHeat.ts';
+import { inRise, paintBack, paintBit, paintCat, paintCrusts, paintGrown, paintHeat, paintSmoke, paintWarm } from './risePaint.ts';
 type G = CanvasRenderingContext2D;
 const C = { rock: '#55555f', rockTop: '#77777f', under: '#3a3a43', thin: '#a9a9b2', thinTop: '#c9c9d0', thinUnder: '#7d7d87', crack: '#6a6a74', joint: '#2c2c33', new: '#26262b', grown: '#8d7468', warm: '#ffc58f', last: '#8b8b95', back: '#43434c', back2: '#4b4b55', heat: '#fff6dc' } as const;
 const DEEP = 12;
@@ -12,6 +13,7 @@ export const TREES = { x: 120, up: 226 } as const;
 /** a bit that flies as a crust breaks */
 export interface Bit { x: number; y: number; vx: number; vy: number; s: number; t: number }
 export function drawCrusts(ctx: G, row: RiseRow, ys: readonly number[], run: RiseRun, bump: ReadonlyMap<string, number>, y0: number, y1: number): void {
+  if (inRise()) { paintCrusts(ctx, row, ys, run, bump, y0, y1); return; }
   for (let f = 1; f < ys.length; f++) {
     const Y = ys[f];
     if (Y > y1 + 40 || Y < y0 - 40) continue;
@@ -65,6 +67,7 @@ export function drawFlare(ctx: G, q: { t: number; burns: boolean }, x: number, f
 /** QUICK! crust that grows back: thin warm teeth come in from both rims of a hole, further and further, and shiver in its last second; what has grown shut is thin, cracked and warm from inside, and gives
  *  under him. Never flat black: black and flat holds, everywhere in World 9 (the lead, 12-26) */
 export function drawGrown(ctx: G, row: RiseRow, ys: readonly number[], run: RiseRun, easy: boolean, tread: number, at: number, t: number): void {
+  if (inRise()) { paintGrown(ctx, row, ys, run, easy, tread, at, t); return; }
   const life = (easy ? HEAL.openEasy : HEAL.open) + run.grace;
   for (let f = 1; f < ys.length; f++) {
     const c = run.holes[f], w = run.weak[f], Y = ys[f];
@@ -98,6 +101,7 @@ export function drawWalls(ctx: G, row: RiseRow, ys: readonly number[], w: number
 /** the shaft's own back wall: dark, so that the heat, which is light, is what he sees */
 export function drawBack(ctx: G, row: RiseRow, ys: readonly number[]): void {
   const w = row.floors[0].cells.length * RISE.w, top = ys[ys.length - 1];
+  if (paintBack(ctx, row.x, w, top + 4, ys[0])) return;
   ctx.fillStyle = C.back; ctx.fillRect(row.x, top + 4, w, ys[0] - top - 4);
   ctx.fillStyle = C.back2; for (let c = 1; c < row.floors[0].cells.length; c++) ctx.fillRect(row.x + c * RISE.w - 1, top + RISE.thick, 2, ys[0] - top - RISE.thick);
 }
@@ -124,6 +128,7 @@ export function drawHeat(ctx: G, row: RiseRow, ys: readonly number[], run: RiseR
     if (q.c === run.cold) continue;
     const x = row.x + (q.c + 0.5) * RISE.w, foot = heatFoot(ys, q), roof = ys[q.top + 1], high = roof === undefined || ys[q.top] - roof >= RISE.high;
     const head = cork && q.n > 1 ? ys[q.top] + 40 : q.n > 1 ? (roof === undefined ? ys[q.top] - 420 : roof + RISE.thick) : high ? ys[q.top] - RISE.hang - 70 : roof + RISE.thick;
+    if (inRise()) { if (full < 1) paintHeat(ctx, x, foot, foot - (foot - ys[q.top] + 6) * full, false, t, 1, 0); else paintHeat(ctx, x, foot, head, q.n > 1, t, q.n > 1 ? 1 : 0, roof === undefined ? 0 : q.n > 1 || !high ? 0.5 : 0); continue; }
     if (full < 1) {
       // (on its way: a glow that climbs into the hole)
       const h = (foot - ys[q.top] + 6) * full;
@@ -146,7 +151,7 @@ export function drawHeat(ctx: G, row: RiseRow, ys: readonly number[], run: RiseR
   }
 }
 export function drawBits(ctx: G, bits: readonly Bit[]): void {
-  for (const b of bits) { ctx.save(); ctx.globalAlpha *= Math.max(0, 1 - b.t / 0.7); ctx.translate(b.x, b.y); ctx.rotate(b.t * 9 + b.s); ctx.fillStyle = C.thin; ctx.fillRect(-b.s / 2, -b.s / 2, b.s, b.s * 0.7); ctx.restore(); }
+  for (const b of bits) { ctx.save(); ctx.globalAlpha *= Math.max(0, 1 - b.t / 0.7); ctx.translate(b.x, b.y); ctx.rotate(b.t * 9 + b.s); if (inRise()) { paintBit(ctx, b.s); ctx.restore(); continue; } ctx.fillStyle = C.thin; ctx.fillRect(-b.s / 2, -b.s / 2, b.s, b.s * 0.7); ctx.restore(); }
 }
 /** the floor round a hole that blows: it glows, further and further out */
 export function drawGlow(ctx: G, row: RiseRow, ys: readonly number[], run: RiseRun, reach: number, t: number): void {
@@ -157,7 +162,7 @@ export function drawGlow(ctx: G, row: RiseRow, ys: readonly number[], run: RiseR
     const m = row.x + (c + 0.5) * RISE.w, [a, b] = warmed(row, f, c, reach), Y = ys[f];
     for (const [x0, x1] of [[a, m - RISE.hole / 2], [m + RISE.hole / 2, b]]) {
       if (x1 <= x0) continue;
-      ctx.fillStyle = '#ffd9a8'; ctx.fillRect(x0, Y, x1 - x0, 7);
+      if (inRise()) paintWarm(ctx, x0, x1, Y); else { ctx.fillStyle = '#ffd9a8'; ctx.fillRect(x0, Y, x1 - x0, 7); }
       ctx.save(); ctx.globalAlpha *= 0.5; ctx.strokeStyle = C.heat; ctx.lineWidth = 3; ctx.lineCap = 'round';
       for (let x = Math.ceil(x0 / 34) * 34 + 8; x < x1 - 6; x += 34) { const u = (t * 0.9 + x * 0.013) % 1; ctx.globalAlpha = 0.55 * Math.sin(u * Math.PI); ctx.beginPath(); ctx.moveTo(x, Y - 6 - u * 16); ctx.quadraticCurveTo(x + 6, Y - 13 - u * 16, x, Y - 20 - u * 16); ctx.quadraticCurveTo(x - 6, Y - 27 - u * 16, x, Y - 34 - u * 16); ctx.stroke(); }
       ctx.restore();
@@ -165,8 +170,9 @@ export function drawGlow(ctx: G, row: RiseRow, ys: readonly number[], run: RiseR
   }
 }
 /** the ocelot, round as a pillow, in gray. Stuck he is cross, and swells and shakes; popped free he is startled, then glad; on the roof he waves */
-export function drawCat(ctx: G, q: { phase: string; t: number; x: number; y: number; vy: number }, sticks: number, t: number): void {
+export function drawCat(ctx: G, q: { phase: string; t: number; x: number; y: number; vy: number }, sticks: number, t: number, /** he is somebody's friend, and his floor is open beside him: he looks in */ edge = false): void {
   if (q.phase === 'none') return;
+  if (inRise()) { paintCat(ctx, q, sticks, t, edge); return; }
   const mood = q.phase === 'flies' || (q.phase === 'sits' && q.t < 0.9) ? 'wow' : q.phase === 'sits' || q.phase === 'home' || q.phase === 'waves' || q.phase === 'waits' || q.phase === 'friend' || q.phase === 'lid' ? 'glad' : 'cross';
   const u = q.phase === 'stuck' ? Math.min(1, q.t / sticks) : 0, big = 1 + 0.14 * u * u, shake = u > 0.3 ? Math.sin(t * 60) * 3 * u : 0, spin = q.phase === 'flies' ? q.t * 7 : q.phase === 'comes' ? 0.12 * Math.sin(t * 5) : 0;
   const hop = mood === 'glad' && q.phase === 'sits' ? Math.abs(Math.sin(t * 3)) * 3 : 0;
@@ -258,6 +264,7 @@ export const SMOKES = ['sausage', 'square', 'egg'] as const;
 export interface Smoke { kind: (typeof SMOKES)[number]; x: number; y: number; t: number }
 /** one shape of smoke about (0, 0) */
 function smoke(ctx: G, kind: Smoke['kind'] | 'ring', k: number): void {
+  if (inRise()) { paintSmoke(ctx, kind, k); return; }
   ctx.strokeStyle = '#f1f0ea'; ctx.lineWidth = 15 * k; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath();
   if (kind === 'sausage') { ctx.lineWidth = 24 * k; ctx.moveTo(-34 * k, 6 * k); ctx.quadraticCurveTo(0, -12 * k, 34 * k, 6 * k); } else if (kind === 'square') ctx.rect(-32 * k, -24 * k, 64 * k, 48 * k);
   else if (kind === 'egg') { ctx.moveTo(-36 * k, 6 * k); ctx.bezierCurveTo(-40 * k, -34 * k, 12 * k, -34 * k, 36 * k, -6 * k); ctx.bezierCurveTo(44 * k, 22 * k, -26 * k, 34 * k, -36 * k, 6 * k); } else ctx.ellipse(0, 0, 58 * k, 22 * k, 0, 0, Math.PI * 2);

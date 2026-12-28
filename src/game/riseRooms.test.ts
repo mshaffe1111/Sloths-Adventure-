@@ -56,3 +56,29 @@ test('and from a room\'s floor every thin place over him breaks, whatever holes 
   });
   assert.deepEqual(bad.slice(0, 8), [], `${bad.length}`);
 });
+/**
+ * NOBODY WAITS FOR HIM (the lead, 12-27, after he and the ocelot had waited for each other 227 s). In every room with somebody else in it (the ocelot, cross or glad; the little one; whoever copies him or answers him from
+ * above) his line is made, in every column it can stand in, by his own knocks; and he stands still, on every floor, every 14 px. Whoever has begun something goes on with it: nothing of theirs lasts longer than 4 s.
+ */
+const WAITS = 4;
+for (const set of ['normal', 'easy'] as const) test(`${set}: NOBODY WAITS FOR HIM: he stands still at every place of every room with somebody in it, and whoever has begun goes on within ${WAITS} s`, () => {
+  const { r, R } = open(set), row = R.laid.row, bad = new Map<string, string>(), met = new Map<string, number>(), host = (r.e as unknown as { pieceHost: unknown }).pieceHost, knock = R as unknown as { open(h: unknown, f: number, c: number): void }; let n = 0, most = 0;
+  for (const { base, roof } of rooms(R)) {
+    const cells = row.floors[roof - 1].cells, who = row.cats?.includes(roof - 1) || row.friend?.f === roof - 1 || row.chick?.f === roof - 1 || /[mhq]/.test(cells); if (!who) continue;
+    for (const c of [0, 1, 2].filter((k) => row.floors[roof - 2].cells[k] === 't' && row.floors[roof - 3].cells[k] === 't')) for (let f = base; f < roof; f++) for (let x = 22; x <= 398; x += 14) {
+      if (row.walls?.some((w) => w.f === f + 1 && x > w.c * RISE.w - 24)) continue;
+      lay(r, R, base, [], -1, f, 0); r.stand(row.x + x, R.ys[f]); R.at = f; r.frame({}); R.run.since = 9; knock.open(host, roof - 2, c); knock.open(host, roof - 1, c); n++;
+      const been = new Map<string, number>(), so = (what: string, on: boolean) => { const t = on ? (been.get(what) ?? 0) + DT : 0; been.set(what, t); if (on) met.set(what, Math.max(met.get(what) ?? 0, t)); most = Math.max(most, t); if (t > WAITS && !bad.has(what)) bad.set(what, `floors ${base}-${roof}, line at ${c}, he on ${f} at ${x} px`); };
+      for (let t = 0, busy = 0; t < 9 && t - busy < 1.2; t += DT) {
+        r.frame({}); const line = (g: number, k: number) => R.run.holes[g] === k && R.run.holes[g - 1] === k && R.run.cold !== k;
+        for (const p of ['comes', 'stuck', 'lid', 'flies'] as const) so(`the ocelot ${p}`, R.cat.phase === p);
+        so('the ocelot over his line', R.cat.phase === 'friend' && line(row.friend!.f, row.friend!.c)); so('the little one over its line', R.chick?.phase === 'sits' && line(row.chick!.f, row.chick!.c)); so('the little one in it', R.chick?.phase === 'in' || R.chick?.phase === 'flies');
+        so('he who copies', !!R.copies); so('the answer on its way', !!R.ask && !R.log.some((q) => q.what === 'shows')); so('the ring on its way', R.end?.phase === 'crack' || R.end?.phase === 'lies'); if ([...been.values()].some((q) => q > 0)) busy = t;
+      }
+    }
+  }
+  assert.ok(n > 1200, `${n} places`); assert.deepEqual([...bad].map((q) => q.join(': ')), []);
+  // (and it has seen them all at it)
+  for (const w of ['the ocelot comes', 'the ocelot stuck', 'the ocelot flies', 'the ocelot lid', 'the little one in it', 'he who copies', 'the answer on its way']) assert.ok(met.has(w), `never met: ${w}`);
+  console.log(`${set}: ${n} places, the longest ${most.toFixed(1)} s: ${[...met].map(([k, v]) => `${k} ${v.toFixed(1)}`).join(', ')}`);
+});

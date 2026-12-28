@@ -6,6 +6,8 @@ import { RISE, riseYs, type RiseRow } from '../riseHeat.ts';
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 
 export const RISE_TOY = '9-92';
+/** the same in its paint, as far as it is painted (ART-W6; toy/RisePaintToyApp.tsx) */
+export const risePaintLayout = (way: string, s: Setting): DirectLayout => { const L = riseLayout(way, s); return { ...L, gray: undefined, beats: L.beats.map((b) => ({ ...b, floors: b.floors!.map((q) => (q.x1 - q.x0 === WALL ? { ...q, kit: true as const } /* (the shaft's own walls: the piece draws them) */ : q)) })) }; };
 /** the shaft stands free, a chimney in the sky: how thick its two walls are, how far they go up over its last floor (px); sideways the view is so tall (ENG-W5D's room.land) */
 const X = 700, WALL = 44, SILL = 90, RIM = 236, FOOT = 400, LAND = 430;
 /** the shafts: each floor from the lowest up */
