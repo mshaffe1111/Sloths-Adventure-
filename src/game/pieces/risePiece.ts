@@ -22,7 +22,7 @@ export function layRise(row: RiseRow, put: (p: { x: number; y: number; width: nu
   return { row, ids: row.floors.map((f, i) => [...f.cells].map((_, c) => { const x = row.x + c * RISE.w, one = (a: number, width: number) => put({ x: a, y: ys[i + 1], width, height: RISE.thick }); return { mid: one(x + rim, RISE.hole), rims: [one(x, rim), one(x + RISE.w - rim, rim)] }; })), walls: (row.walls ?? []).map((w) => put({ x: row.x + w.c * RISE.w, y: ys[w.f], width: WALL_W, height: row.floors[w.f - 1].up })) };
 }
 export const RISE_MOMENTS = { hole: 'rise:hole', floats: 'rise:floats', line: 'rise:line', thrown: 'rise:thrown', short: 'rise:short', cork: 'rise:cork', pop: 'rise:pop', crack: 'rise:crack', ring: 'rise:ring', out: 'rise:out', answer: 'rise:answer', shows: 'rise:shows', kind: 'rise:kind' } as const;
-export type RiseWhat = 'hole' | 'bump' | 'floats' | 'thrown' | 'shut' | 'blows' | 'fell' | 'cork' | 'pop' | 'crack' | 'ring' | 'out' | 'sits' | 'kind' | 'answer' | 'heals' | 'gives' | 'sign' | 'flare' | 'burns' | 'copy' | 'chick' | 'nest' | 'shows' | 'petal' | 'cheer';
+export type RiseWhat = 'hole' | 'bump' | 'floats' | 'thrown' | 'shut' | 'blows' | 'fell' | 'cork' | 'pop' | 'crack' | 'ring' | 'out' | 'sits' | 'kind' | 'answer' | 'heals' | 'gives' | 'sign' | 'catch' | 'flare' | 'burns' | 'copy' | 'chick' | 'nest' | 'shows' | 'petal' | 'cheer';
 const GAP: CeilingStone = { kind: 'c', phase: 'open', t: 0, bump: -1, blink: 0 };
 const OPEN: CeilingStone = { kind: 'o', phase: 'open', t: 0, bump: -1, blink: 0 }, SHUT: CeilingStone = { kind: 'p', phase: 'shut', t: 0, bump: -1, blink: 0 };
 
@@ -41,7 +41,14 @@ export class RisePiece implements StagePiece {
   private readonly gone: Platform[];
   /** crust that breathes, and whether it is gone now; its clock */
   private readonly breath: Array<{ f: number; c: number; ps: Platform[]; open?: boolean }>; beat = 0;
-  private gap(f: number, c: number) { return this.row.floors[f - 1].cells[c] === 'o' || this.breath.some((q) => q.f === f && q.c === c && q.open); }
+  /** NEVER MORE THAN TWO FLOORS: he has fallen past one already, and the next one down bears him, hole or gap, till he has stood a moment (three holes in three columns, and he drifted from one to the next) */
+  private net: { f: number; t: number } | null = null;
+  private nets(dt: number, p: { x: number; y: number; vy: number; grounded: boolean }) {
+    const q = this.net;
+    if (q) { q.t = p.grounded || q.t > 0 ? q.t + dt : 0; if (q.t > 0.5 || p.y > this.ys[q.f] + 4 || (!p.grounded && p.vy < -60)) this.net = null; }
+    else if (!p.grounded && p.vy > 0 && this.at >= 3 && p.y > this.ys[this.at - 1] - 4 && p.y <= this.ys[this.at - 2] && this.at - 2 > sectionOf(this.row, Math.min(this.at, this.row.floors.length - 1)).base) this.net = { f: this.at - 2, t: 0 };
+  }
+  private gap(f: number, c: number) { return this.net?.f !== f && this.row.floors[f - 1].cells[c] === 'o' || this.breath.some((q) => q.f === f && q.c === c && q.open); }
   private was: { x: number; y: number } | null = null;
   private stood = -Infinity;
   /** his paws on each floor's edges, one by one (one for all, and the edge of floor 4 set him down on floor 2) */
@@ -61,7 +68,7 @@ export class RisePiece implements StagePiece {
   private knockedAt = -9;
   private short = 0; private under = -1;
   /** the cork: which of his floors, where he is, how long so */
-  private nth = 0;
+  private nth = 0; private squash = 0;
   cat: { phase: 'none' | 'friend' | 'lid' | 'waits' | 'comes' | 'stuck' | 'flies' | 'sits' | 'home' | 'waves'; t: number; c: number; x: number; y: number; vy: number; over?: boolean; home?: number } = { phase: 'none', t: 0, c: 0, x: 0, y: 0, vy: 0 };
   /** the last floor: his crack, the ring on its way, lying there, lifting him; -1: not yet */
   end: { c: number; t: number; phase: 'crack' | 'lies' | 'lifts' | 'gone' } | null = null;
@@ -83,7 +90,7 @@ export class RisePiece implements StagePiece {
   }
   private get row() { return this.laid.row; }
   private midX(c: number) { return this.row.x + (c + 0.5) * RISE.w; }
-  private stones(f: number): CeilingStone[] { return this.laid.ids[f - 1].map((_, c) => (this.gap(f, c) ? GAP : openAt(this.run, f, c) && !this.corked(f, c) ? OPEN : SHUT)); }
+  private stones(f: number): CeilingStone[] { return this.laid.ids[f - 1].map((_, c) => (this.gap(f, c) ? GAP : this.net?.f !== f && openAt(this.run, f, c) && !this.corked(f, c) ? OPEN : SHUT)); }
   /** THE FIRST ANSWER: since his first hole (s, from when he stands), where that was, and where theirs lies down; it is a sausage */
   first: { t: number; x: number; y: number; at: number; floor: number; /** a flick ended his watching (it is his jump) */ cut?: boolean } | null = null;
   /** the petals that ride in the chimney that goes through, and the roofs whose petals he has had */
@@ -143,7 +150,7 @@ export class RisePiece implements StagePiece {
     this.puffs.push({ x: this.midX(q.c), y: this.ys[q.roof] + 40, t: 0, seen: true, down: true }); this.crumbs(q.roof, q.c);
     this.say(host, 'copy', q.roof, q.c); sound.playCrumble(); this.place();
   }
-  private place() { this.mids.forEach((q, i) => q.forEach((p, c) => { p.broken = this.gap(i + 1, c) || (openAt(this.run, i + 1, c) && !this.corked(i + 1, c)); })); for (const p of this.gone) p.broken = true; for (const q of this.breath) for (const p of q.ps) p.broken = !!q.open; }
+  private place() { this.mids.forEach((q, i) => q.forEach((p, c) => { p.broken = this.gap(i + 1, c) || (this.net?.f !== i + 1 && openAt(this.run, i + 1, c) && !this.corked(i + 1, c)); })); for (const p of this.gone) p.broken = true; for (const q of this.breath) for (const p of q.ps) p.broken = !!q.open && this.net?.f !== q.f; }
 
   step(dt: number, host: PieceHost) {
     const p = host.player, was = fullOf(this.run, host.easy);
@@ -158,7 +165,7 @@ export class RisePiece implements StagePiece {
     noThree(this.run, this.ys, p.y);
     // (it never closes on him: it waits till he is out of it)
     this.beat += dt; { const now = breathAt(this.beat, host.easy); for (const q of this.breath) { const b = { open: now.open && !(this.run.holes[q.f + 1] === q.c && this.run.holes[q.f + 2] === q.c) }; /* (never under a line of his: he would fall three floors) */ if (b.open || !q.open || Math.abs(p.x - this.midX(q.c)) > RISE.w / 2 + CEIL.half || p.y <= this.ys[q.f] + 1 || p.y - CEIL.tall > this.ys[q.f] + RISE.thick) { if (q.open !== b.open && Math.abs(this.at - q.f) < 2 && this.at < this.ys.length) sound.playHiss(b.open ? 1 : 0); q.open = b.open; } } }
-    this.room(); this.flares(dt, host);
+    this.nets(dt, p); this.room(); this.flares(dt, host);
     this.grows(dt, host, inIt); this.copy(dt, host); this.little(dt, host);
     // (a high roof he has come out over: shut, now)
     if (p.x > this.row.x - 20 && p.x < this.row.x + this.mids[0].length * RISE.w + 20) for (let f = 1; f < this.ys.length; f++) if (p.y <= this.ys[f] && this.run.holes[f] >= 0 && !(this.end && this.end.phase === 'lifts') && overIt(this.row, this.run, f)) {
@@ -390,6 +397,9 @@ export class RisePiece implements StagePiece {
     if (this.row.friend && this.row.cats?.length && this.nth === this.row.cats.length - 1 && q.phase === 'sits' && this.at > this.row.cats[this.nth] + 3 && this.at < sectionOf(this.row, this.row.friend.f).base) { this.nth++; this.befriend(); }
     const f = this.catOn;
     q.t += dt;
+    // (he falls on him, who is round as a pillow: up again, as high as he can throw him, one floor)
+    this.squash = Math.max(0, this.squash - dt * 4);
+    if (q.phase === 'sits' && q.over && q.t > 0.9 && p.vy > 420 && Math.abs(p.x - q.x) < 58 && p.y > q.y - 62 && p.y < q.y + 4) { host.toss?.(RISE.catches); this.squash = 1; this.say(host, 'catch', this.at, q.c); sound.playBounce(); host.moment?.(RISE_MOMENTS.pop); }
     // (a hole over him, when he only sits there: he shuffles out from under it and looks up, out of whatever comes)
     if (q.phase === 'sits' && q.over && q.t > 0.9) { const k = this.ys.findIndex((y) => Math.abs(y - q.y) < 3), c0 = q.home ?? (q.home = q.x), under = k >= 0 && [k + 1, k + 2].some((g) => this.run.holes[g] >= 0 && Math.abs(this.midX(this.run.holes[g]) - c0) < 70), mid = this.row.x + (this.mids[0].length * RISE.w) / 2, to = under ? c0 + (c0 > mid + 10 ? -122 : c0 < mid - 10 ? 122 : p.x > c0 ? -122 : 122) : c0; q.x += (to - q.x) * Math.min(1, dt * 7); }
     else if (q.phase !== 'sits') q.home = undefined;
@@ -565,7 +575,7 @@ if (this.thrown) {
       return;
     }
   }
-  respawn() { this.flare = null; this.blew = 0; this.slip = null; this.ask = null; this.was = null; this.heat = newHeatRun(); this.stood = -Infinity; this.thrown = false; this.paws = this.ys.map(newPaws); this.place(); }
+  respawn() { this.net = null; this.flare = null; this.blew = 0; this.slip = null; this.ask = null; this.was = null; this.heat = newHeatRun(); this.stood = -Infinity; this.thrown = false; this.paws = this.ys.map(newPaws); this.place(); }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, p = host.player, q = this.cat;
@@ -574,11 +584,11 @@ if (this.thrown) {
       drawBack(ctx, this.row, this.ys); { const { base, roof } = sectionOf(this.row, Math.min(this.at, this.row.floors.length - 1)); drawDay(ctx, this.row, this.ys, this.run, base, roof, host.t); } drawSmoke(ctx, this.smokes, host.t);
       drawHeat(ctx, this.row, this.ys, this.run, host.easy, host.t, q.phase === 'stuck' || q.phase === 'comes' ? q.phase : q.phase === 'lid' ? 'stuck' : null);
       if (this.gifts) for (const [k, g] of this.gifts.at.entries()) if (!g.had) drawCollectible(ctx, Object.assign(this.petal, { id: 900 + k, type: 'flower', botanicalVariant: 'hibiscus', x: this.midX(this.gifts.c) + 16 * Math.sin(host.t * 2.4 + k * 1.1), y: g.y + 5 * Math.sin(host.t * 5 + k), collected: false }), host.t, this.place9.worldIndex, this.place9.miniIndex);
-      drawWalls(ctx, this.row, this.ys, WALL_W); if (this.flare) drawFlare(ctx, this.flare, this.midX(this.flare.c), this.ys[Math.max(0, this.flare.top - 2)], this.ys[this.flare.top + 1] + RISE.thick, host.t); drawCrusts(ctx, this.row, this.ys, this.run, this.bump, v.y, v.y + v.h); { const b = breathAt(this.beat, host.easy); for (const q of this.breath) drawBreath(ctx, this.row.x + q.c * RISE.w, this.ys[q.f], !!q.open, b, host.t); } if (this.row.heals !== undefined) drawGrown(ctx, this.row, this.ys, this.run, host.easy, Math.max(this.tread / HEAL.bears, this.alone > HEAL.alone - 1.2 ? 0.5 + 0.5 * Math.abs(Math.sin(host.t * 22)) : 0), this.at, host.t); drawPuffs(ctx, this.puffs); drawGlow(ctx, this.row, this.ys, this.run, this.reach, host.t);
+      drawWalls(ctx, this.row, this.ys, WALL_W); if (this.flare) drawFlare(ctx, this.flare, this.midX(this.flare.c), this.ys[Math.max(0, this.flare.top - 2)], this.ys[this.flare.top + 1] + RISE.thick, host.t); drawCrusts(ctx, this.row, this.ys, this.run, this.bump, v.y, v.y + v.h); { const b = breathAt(this.beat, host.easy); if (this.net) { const c = this.run.holes[this.net.f]; if (c >= 0) drawBreath(ctx, this.row.x + c * RISE.w, this.ys[this.net.f], false, { left: 1, warns: 0 }, host.t); } for (const q of this.breath) drawBreath(ctx, this.row.x + q.c * RISE.w, this.ys[q.f], !!q.open, b, host.t); } if (this.row.heals !== undefined) drawGrown(ctx, this.row, this.ys, this.run, host.easy, Math.max(this.tread / HEAL.bears, this.alone > HEAL.alone - 1.2 ? 0.5 + 0.5 * Math.abs(Math.sin(host.t * 22)) : 0), this.at, host.t); drawPuffs(ctx, this.puffs); drawGlow(ctx, this.row, this.ys, this.run, this.reach, host.t);
       drawThick(ctx, this.row, this.ys, this.end, p, host.t);
       if (this.chick) drawChick(ctx, this.chick, this.midX(this.nestC), this.ys[this.row.chick!.f + 1] + RISE.thick, this.run.free, p, host.t);
       if (this.end?.phase === 'gone') drawPlume(ctx, this.midX(this.end.c), this.ys[this.ys.length - 1], q.phase === 'waves' ? q.t : -1, Math.sign(p.x - this.midX(this.end.c)) || 1, host.t);
-      drawCat(ctx, q, RISE.sticks, host.t);
+      ctx.save(); if (this.squash > 0) { ctx.translate(q.x, q.y); ctx.scale(1 + 0.22 * this.squash, 1 - 0.34 * this.squash); ctx.translate(-q.x, -q.y); } drawCat(ctx, q, RISE.sticks, host.t); ctx.restore();
       return;
     }
     drawBits(ctx, this.bits); drawSteam(ctx, p, this.heat, this.hot, host.t);

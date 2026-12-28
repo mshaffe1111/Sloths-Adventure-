@@ -353,6 +353,18 @@ test('HELP COUNTS TRIES: who runs after the light in the mirror gets a sign afte
     { const { r, R } = play('one', set); const was = (R as unknown as { short: number }).short; R.heat.heat = 0.99; breakAt(R.run, 1, 0); R.run.since = 9; r.stand(R.laid.row.x + 160, R.ys[1]); assert.ok(until(r, 9, () => R.log.some((q) => q.what === 'sits'))); assert.ok((R as unknown as { short: number }).short >= was + 1); }
   }
 });
+test('NEVER MORE THAN TWO FLOORS in one fall, through three holes in three columns, or a hole over crust that breathes; and after a moment that hole is open again', () => {
+  for (const set of ['normal', 'easy'] as const) {
+    const { r, R, mid } = play('two', set); r.stand(mid(1), R.ys[3]); wait(r, 0.2); breakAt(R.run, 1, 0); breakAt(R.run, 2, 1); breakAt(R.run, 3, 1); R.run.cold = 1; r.stand(mid(1), R.ys[3] + 1); r.p.grounded = false;
+    until(r, 3, () => { if (r.p.y > R.ys[2] + 40 && r.p.y < R.ys[1] - 4) r.p.x = mid(0); return r.p.grounded; }); assert.ok(Math.abs(r.p.y - R.ys[1]) < 2, `caught on the first floor: ${Math.round(R.ys[0] - r.p.y)} up`);
+    assert.ok(until(r, 4, () => r.p.y > R.ys[1] + 30), 'and then on down by that hole, or he would be shut in');
+  }
+});
+test('THE FRIEND CATCHES HIM: whoever falls through the gap on to the ocelot is up on that floor again if it is still open; standing by him nothing happens', () => {
+  const { r, R, X, mid } = play('level'), b = R.ys.length - 5, up = R.ys[b + 1]; R.cat.phase = 'sits'; R.cat.t = 9; R.cat.over = true; R.cat.x = mid(1); R.cat.y = R.ys[b]; (R as unknown as { nth: number }).nth = 9; R.at = b;
+  assert.equal(R.laid.row.floors[b].cells[1], 'b'); R.beat = BREATH.shut + 0.05; r.fly(mid(1), up - 6, 0, 300); R.cat.t = 9; assert.ok(until(r, 2, () => R.log.some((q) => q.what === 'catch'))); let high = 0; for (let i = 0; i < 20; i++) { r.frame({}); high = Math.max(high, R.ys[b] - r.p.y); } assert.ok(high > 135 && high < 200, `${Math.round(high)} up`);
+  const n = () => R.log.filter((q) => q.what === 'catch').length; r.stand(X + 60, R.ys[b]); wait(r, 0.5); const was = n(); until(r, 3, () => r.p.x > X + 330, { right: true }); assert.equal(n(), was);
+});
 test('upright on the balcony the picture goes with him to the tree and back: he is whole in it all the way', () => {
   const { r, R, X, mid } = play('rest'), f = R.laid.row.rest!, e = r.e as unknown as { updateCamera?: unknown; viewCssW: number; viewCssH: number; applyZoom(): void; camera: { x: number; y: number; viewportWidth: number } };
   delete e.updateCamera; e.viewCssW = 390; e.viewCssH = 844; e.applyZoom(); r.stand(mid(0), R.ys[f]); wait(r, 2); let far = 0;

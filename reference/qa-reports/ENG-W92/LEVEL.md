@@ -18,33 +18,28 @@ Together about 2:05 for a sure thumb. If it plays shorter, another question goes
 **New to build:** a hole that is always there; thin rock that looks like the rest; crust that grows back; a wall in one storey; the gap in the wall with its flag; a roof only the ocelot breaks; the answer coming down at a given place. No new kind of piece: all of it in riseHeat.ts and risePiece.ts.
 **Least sure of:** 5 (does a child link the falling shape with the place?) and 8 (does anybody drop on purpose?). I build those two first, each as one chimney, before the rest.
 
-## Where it stands (Sat 12-26): the whole level stands in one piece, gray, to the door
-Page: `python3 tools/testlink/build.py --toy w92` opens on it; the switch has each new stretch by itself. Order: 1, 2, 3, 4, 5, A, 6, 7, 8, B, 9, 10. Pictures in level/.
-- **A, he copies me, the wrong way round:** the roof is solid; 0.7 s after each hole of his somebody makes one in it, mirrored. Daylight falls through at once, so held sideways it is seen on the floors. Only in the middle do they meet.
-- **B, who needs it first:** a nest hangs in the one thin place, its chick sits two floors down on the other side. A line under the chick, and it flies home; the nest is drawn up, day falls in, the next line is his.
-- **6, the rest:** solid rock over him, the wall open on the left; a balcony, a flag, two stairs, and in again one floor up. On the far treetops lie the practiced rings.
+## Where it stands (Sun 12-27, 7:05 PM): after READ-2's cold read and the lead's rulings
+Order: 1 a line, 2 there, 3 the cork, 4 which two, 5 ask up there, A he copies me, **A2 and no middle (new)**, 6 the rest, 7 quick **(with crust that breathes)**, 8 down to go up, B who first, 9 who can, 10 all of it **(and it can burn)**.
 
-**Seconds, one finger on the built page:** sure 98 upright, 96 sideways; child upright 156, 176 and 193, sideways 192. Before the two cures below: child upright 262, 297 and 340, and one that was still inside after 500. No heart lost, never out of the picture. (Never stops, 363 and 267, and the child on Easy, 256 and 220, are from before the cures.)
+**What changed**
+1. **Help counts tries, in every room:** a lift that falls short, a crust he broke and walked away from, a hole that grew shut, a hop that gets him nowhere, sitting down in the heat. It comes where he stands, too, and may open the floor under him. In A first a sign: after two changes of side the smoke comes down through the middle, as he knows it from 5. Then the line. Between two floors nobody waits longer than 3 s, hopping or not.
+2. **The waits:** the heat needs 0.8 s in the first room, 0.5 s in every later one (was 1.1). The second time he asks up there the answer comes sooner.
+3. **At stake, on Normal only:** *the last chimney:* a line under solid rock, or one left blowing for 4 s, growls and glows for 1.3 s, then burns for 0.9 s: a heart to whoever is still in it. Never before the answer has shown him where. *The timing place, in 7 and again in 10:* crust that bears him 1.9 s, shivers, and is gone for 1.2 s (Easy 3.2 and 0.9): one floor down, no heart.
+4. **A2, the mirror with no middle** (he copies me + which two): the middle is solid. His line stands at the left; the roof opens there only when his last hole goes in at the right, in the floor that is left over.
+5. **Upright on the balcony** the picture goes with him to the tree.
+6. Small: the lamp is gone, a little pale light instead; the teeth no longer grow over the wall (after help their clock ran below zero); the toy's menu fits sideways. New and small: he falls through the gap on to the glad ocelot, who catches him and throws him up again.
 
-**Where a child's time went, upright, question by question** (seconds; before: two plays; now: three)
-| | before | now |
-|---|---|---|
-| 1 a line | 8, 8 | 8, 8, 8 |
-| 2 there | 14, 8 | 10, 7, 7 |
-| 3 the ocelot, a cork | 5, 9 | 11, 15, 9 |
-| 4 which two | 24, 34 | 31, 14, 12 |
-| 5 ask up there | 12, 18 | 10, 7, 24 |
-| A he copies me | **40, 74** | **28, 41, 21** |
-| 6 the rest | 3, 3 | 3, 3, 3 |
-| 7 quick | **84, 22** | 14, 19, 11 |
-| 8 down to go up | 33, 25 | 12, 9, 11 |
-| B who first | 22, 15 | 19, 14, 14 |
-| 9 who can | 24, 20 | 13, 42, 13 |
-| 10 all of it | 27, 26 | 16, 14, 23 |
+**Seconds, one finger on the built page, upright and sideways**
+- sure, knows every answer: 101 to 120 s in four plays; 125 and 142 s on the last build, with other programs on the machine
+- child: 179 to 197 s upright, 173 to 192 s sideways (three each); on Easy 172 and 163
+- never stops: 305 and 266
+- A heart: the child lost one in two of six plays on Normal, both in the last chimney; sure and never none; on Easy none. Never out of the picture, the sides counted now.
 
-**It was no wrong answer that cost the time.** The thumb ran a little past its own hole, hopped, and broke the crust beside it: one hole a floor, so the good one was gone, up to thirty times over. **Now a hop that comes up just beside his own hole (46 px from its cell at the most) slides him into it.** Further off he makes the next one, as he means to.
-**And one child stood still for good** on an upper floor: every hole had grown shut, and nothing said that the dark patch was the way down. **Now it shivers and gives by itself after 3 s.**
-**Hands that see nothing:** 60 of 60 Normal, 60 of 60 Easy, about 5 minutes (the middle one), slowest 424 s, no fall over two floors. No stretch is a wall; B takes longest (46 s, the middle one).
-**Checks:** 69 of 69 in riseHeat, pieceSounds, heatGround, ceilingStone, lookAlong; each new rule seen red with a planted fault; tsc 0, generality PASS, smoke OK. Not run: the full suite, the lock, the draw check.
-**What I do not trust:** the length (a thumb that knows every answer is under 2:00); A, whether a child sees that it is mirrored or only tries till it fits; the chick, whether anybody helps it on purpose; no ear, no child, no phone yet.
-The branch holds main's release 0.10.26 (b1670be5f).
+**Hands that see nothing** (100 Normal, 100 Easy): all out, about 4 minutes (the middle one), slowest 367 s, no fall over two floors. Hearts on Normal: 81 lost none, 16 one, 3 two. Easy: none.
+**A correction:** what I wrote before about hearts of these hands said nothing: headless he was shielded. Now he is not. The finger on the page never was.
+
+**Found and cured on the way:** one roof a throw did not hold where somebody else had opened the roof (he shot on through two more floors); his own warm hole carried him across it, and he never got down; the ring in the last room pulled him against solid rock from the ground; three holes in three columns let him fall three floors (a net holds him now).
+
+**Checks:** 77 of 77 in riseHeat, pieceSounds, heatGround, ceilingStone, lookAlong; the new rules seen red with planted faults; tsc 0, generality PASS, smoke OK. The branch holds main's release e99c7d561. Not run: the full suite, the lock, the draw check (once, at the end, after the paint).
+
+**What I do not trust:** A2, whether a child thinks of the far side without the sign; the fire, whether 1.3 s is enough for a small hand; whether it is harder than World 8 (only a reader can say). No ear, no child, no phone yet.

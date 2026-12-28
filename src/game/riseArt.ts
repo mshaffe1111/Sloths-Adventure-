@@ -70,7 +70,7 @@ export function drawGrown(ctx: G, row: RiseRow, ys: readonly number[], run: Rise
     if (!healsAt(row, f)) continue;
     const c = run.holes[f], w = run.weak[f], Y = ys[f];
     if (c >= 0) {
-      const u = Math.min(1, run.age[f] / life), m = row.x + (c + 0.5) * RISE.w, late = run.age[f] > life - 1 ? 2 * Math.sin(t * 40) : 0, len = 6 + 40 * u;
+      const u = Math.max(0, Math.min(1, run.age[f] / life)), m = row.x + (c + 0.5) * RISE.w, late = run.age[f] > life - 1 ? 2 * Math.sin(t * 40) : 0, len = 6 + 40 * u;
       ctx.fillStyle = C.grown; ctx.strokeStyle = C.warm; ctx.lineWidth = 2;
       for (const d of [-1, 1]) { const a = m + (d * RISE.hole) / 2; ctx.beginPath(); ctx.moveTo(a, Y + 2); ctx.lineTo(a - d * len, Y + 7 + late); ctx.lineTo(a - d * len * 0.55, Y + 13); ctx.lineTo(a - d * len * 0.86, Y + 19 - late); ctx.lineTo(a - d * len * 0.4, Y + 24); ctx.lineTo(a, Y + 28); ctx.closePath(); ctx.fill(); ctx.stroke(); }
     } else if (w >= 0) {
