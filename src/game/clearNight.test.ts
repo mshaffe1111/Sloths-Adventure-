@@ -13,6 +13,6 @@ test('the painted 8-5 is a clear night, its gray one says nothing, and the stage
   chairToy(MOTH_TOY, (z) => mothLayout('whole', z), 'normal'); assert.equal(isClearNight(), false);
   chairToy(MOTH_PAINT_TOY, (z) => mothPaintLayout('whole', z), 'normal'); new RealPlay('1-1', 1); assert.equal(isClearNight(), false);
 });
-test('no level that is live asks for it but 8-5, the night it was made for', () => {
-  for (const [id, d] of Object.entries(DIRECT_LEVELS)) if (![MOTH_TOY, MOTH_PAINT_TOY, '8-5'].includes(id)) for (const l of d.layouts) assert.ok(!l.normal.clearNight && !l.easy.clearNight, id);
+test('no level that is live asks for it but 8-5, the night it was made for, and 9-4, whose only light is the fire they throw', () => {
+  for (const [id, d] of Object.entries(DIRECT_LEVELS)) if (![MOTH_TOY, MOTH_PAINT_TOY, '8-5', '9-4'].includes(id)) for (const l of d.layouts) assert.ok(!l.normal.clearNight && !l.easy.clearNight, id);
 });
