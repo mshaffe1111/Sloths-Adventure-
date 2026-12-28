@@ -15,7 +15,7 @@ import { FIRE, fireAsks, fireSpeed, type Fire } from '../fireLine.ts';
 import { drawHeroSprite } from '../heroSprite.ts';
 
 /** THE LAST LAMP BURNS, and for once he sees who it was: two big eyes high in the dark, and a claw on the ground; they see him, blink, and are gone; then the light goes on (s) */
-const GLIMPSE = { opens: 0.12, blink: 0.72, goes: 1.02, all: 1.3 } as const;
+const GLIMPSE = { opens: 0.1, blink: 0.6, goes: 0.85, all: 1.1 } as const;
 export const ROAD_MOMENTS = { glow: 'road:glow', lamp: 'road:lamp', copies: 'road:copies', petal: 'road:petal', all: 'road:all' } as const;
 const NOTES = [0, 4, 7, 9, 12, 14, 16, 19] as const;
 /** AT THE END OF THE LIGHT, as one tries cold water: he lifts one foot, stretches it out low, and it is gone in the dark; he feels about with it; pulls it out, quick, and shudders; then the look over his shoulder. Till when (s), which of his
@@ -190,7 +190,7 @@ export class LampRoadPiece implements StagePiece {
     const to = this.end;
     if (this.shownEnd < to) this.shownEnd = Math.min(to, this.shownEnd + Math.max(500, (to - this.shownEnd) / ROAD.opens) * dt);
     this.looks = Math.max(0, this.looks - dt);
-    if (this.row.back !== undefined && !this.looked && standNow(this.runs) < 0 && p.x > this.row.back && p.grounded) { this.looked = true; this.looks = 1; p.vx = 0; p.facing = -1; this.log.push({ t: host.t, what: 'back', stand: -1 }); }
+    if (this.row.back !== undefined && !this.looked && standNow(this.runs) < 0 && p.x > this.row.back && p.grounded) { this.looked = true; this.looks = 0.8; p.vx = 0; p.facing = -1; this.log.push({ t: host.t, what: 'back', stand: -1 }); }
   }
   /**
    * what is thrown: each out of the dark on its side, at the height of what he stands on (that is his to choose; not from a floor it would run into). Several of one round are at him together, wherever between the two ends of the

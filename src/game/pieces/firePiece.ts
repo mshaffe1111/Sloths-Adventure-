@@ -72,7 +72,7 @@ export class Fires {
   drawUnder(ctx: CanvasRenderingContext2D, host: PieceHost) {
     const v = host.view;
     for (const q of this.list) {
-      if (q.spec.side < 0) { if (q.phase === 'fly' && q.x > v.x - 80 && q.x < v.x + v.w + 80) { ctx.fillStyle = 'rgba(255, 190, 110, 0.45)'; ctx.beginPath(); ctx.ellipse(q.x + Math.sign(q.vx) * 66, q.spec.y + 2, 36, 5, 0, 0, Math.PI * 2); ctx.fill(); } continue; }
+      if (q.spec.side < 0) continue; // (one that runs along an underside lights nothing under it: its light on the wood was a stain in the open air; READ-2, 12-27)
       if (q.phase !== 'fly' || q.x < v.x - 80 || q.x > v.x + v.w + 80) continue;
       // (on the ground that is under it: it may fly at the height of a stone, over the floor beside it)
       const under = (x: number) => host.platforms.reduce((m, f) => (!f.broken && x > f.x && x < f.x + f.width && f.y > q.y ? Math.min(m, f.y) : m), Infinity), lit = q.x + Math.sign(q.vx) * 74, a = under(q.x), b = under(lit);

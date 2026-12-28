@@ -31,6 +31,8 @@ export const BRANCH = {
   /** ONE MISTAKE COSTS ONE HEART (the lead, 12-27): when one has had him, no other touches him for so long, and the black bark under him holds (s) */ calm: 1.5, /** he stops so far before one that sits (px): it sets off, and he has half a second and more to be out of its way */ stops: 150,
   kind: 2, wait: 0.6, lets: 3, spares: 2, few: 0.5,
   drip: 1.7, drop: 900, under: 34, still: 0.22, /** with a brink beyond it: the pot comes out from so far before the flame (px); he stops so far before the brink (px) */ reach: 150, brink: 22,
+  /** fallen into the lava he goes down so fast (px/s), and is gone after so long (s) */
+  sinks: { speed: 130, s: 0.6 },
   /** the pot is this high over his feet (px) */
   pot: 122,
 } as const;

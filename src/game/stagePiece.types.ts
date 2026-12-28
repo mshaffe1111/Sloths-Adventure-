@@ -294,6 +294,8 @@ export interface StagePiece {
   hourBy?(): { set: string; k: number; near: boolean; /** a light laid into the first one's paint as it is made ready, 'r, g, b, a' (scenery.ts LIT) */ lit?: string } | null;
   /** one fixed step (dt s) */
   step(dt: number, host: PieceHost): void;
+  /** (ENG-W9FIRE) he has gone down in it, and is not to be seen any more: it is a fall out of the world, here and now, with the price it has on this stage */
+  swallows?(): boolean;
   /** it has him on his back: his thumb does nothing for this step, and what he holds is his again after (pieces/copyHandPiece.ts) */
   readonly limp?: boolean;
   /** (ENG-W6LEAF) IT PAINTS WHAT STANDS BEHIND HIM OVER THE PICTURE: a wall, a hall, a house, a great tree, a storm sky; and in which of its layers. What he must see is then drawn after that layer,

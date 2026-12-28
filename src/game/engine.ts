@@ -4135,7 +4135,7 @@ export class GameEngine {
           this.addFloatingText('SPLASH!', p.x, waterY - 40, '#7dd3fc');
         }
         if (!this.pricedFall('water')) this.loseLife('water');
-      } else if (p.y > this.currentStage.config.levelHeight + 120 && !this.isGameOver) {
+      } else if ((p.y > this.currentStage.config.levelHeight + 120 || this.pieces.some((q) => q.swallows?.())) && !this.isGameOver) { // ([ENG-W9FIRE] or a piece has him, for good: the lava, emberBranchPiece.ts)
         if (!this.pricedFall('pit') && !this.heartFall() && !this.softFall('loss')) {
           sound.playPlayerHurt();
           this.loseLife('pit');

@@ -30,7 +30,7 @@ export const S93 = {
   b1: [624, 1400], b2: [1530, 2640], hi: [2690, 3330], lo: [2600, 3380], /** a stub of a branch, half way up from the lower one */ stub: [3404, 3510, 838], b3: [3640, 4420], stump: [4150, 4206], b4: [4560, 6176], end: 6196,
   /** THE SECOND HALF: rock, a stick insect over the fire, rock, the one with the leaf, rock, the burning branch, rock, the one with the leaf again (`sB2`: its tail), rock with the flame, the fire, rock with the door */
   r1: [6196, 6500], sA: [6518, 6868], r2: [7446, 7772], sB: [7790, 8170], r3: [9644, 10008], b5: [10022, 11968], r4: [11988, 12408], sB2: 12426, r5: [13944, 14508], sC: [14526, 14950], r6: [14968, 15514], flame: 14452, door: 15188, width: 15464,
-  /** WHERE DO I WAIT: a stump across the top of the burning branch, half way */ stump5: [11400, 11456],
+  /** WHERE DO I WAIT: a stump across the top of the burning branch, half way */ stump5: [11400, 11456], /** the hole in the rock at its end */ hole5: 12100,
 } as const;
 const T = S93;
 const branch = ([x0, x1]: readonly [number, number] | readonly number[], y: number): ClawRootRow => ({ x0, x1, y, roll: true, catch: true, tap: true, slice: BRANCH.slice, speed: 215, grows: 'both' });
@@ -43,8 +43,8 @@ type Come = readonly [side: 1 | -1, at: number];
 /** BEAT 5 AND BEAT 8, on Easy one at a time, about a second apart. On Normal beat 5 is IN TWOS (he has had each alone before): over, and at once under, and the other way round; and last of all three (the lead, 12-27). Beat 8 is the black branch: one of each, the stump, one of each. `TWO`: he is so far on as the second sets off (px) */
 export const TWO = 152;
 export const comes93 = (s: Setting): { five: readonly Come[]; alone: readonly Come[] } => (s === 'easy'
-  ? { five: [[1, 4590], [-1, 4870], [1, 5140], [1, 5380], [-1, 5630]], alone: [[1, 10208], [-1, 10442], [1, 11490], [-1, 11730]] }
-  : { five: [[1, 4590], [-1, 4590 + TWO], [-1, 5040], [1, 5040 + TWO], [-1, 5480], [1, 5480 + TWO], [-1, 5480 + 2 * TWO]], alone: [[1, 10208], [-1, 10442], [1, 11490], [-1, 11680]] });
+  ? { five: [[1, 4590], [-1, 4870], [1, 5140], [1, 5380], [-1, 5630]], alone: [[1, 10208], [-1, 10442], [1, 11466], [-1, 11686]] }
+  : { five: [[1, 4590], [-1, 4590 + TWO], [-1, 5040], [1, 5040 + TWO], [-1, 5480], [1, 5480 + TWO], [-1, 5480 + 2 * TWO]], alone: [[1, 10208], [-1, 10442], [1, 11490], [-1, 11686]] });
 /** at the black branch the second from below is so much later than the first (s): the two last longer than black bark holds */
 export const BLACK93 = 1;
 export function level93Layout(s: Setting): DirectLayout {
@@ -73,7 +73,8 @@ export function level93Layout(s: Setting): DirectLayout {
             ...comes93(s).five.map(([side, at], i) => (i ? ember(5, side, at, 4580) : asks(ember(5, side, at, 4580)))),
             // (alone: it looks after him)
             // (on Easy the first one asks till he has let it by: nobody crosses this branch with his thumb down)
-            ...comes93(s).alone.map(([side, at], i) => ({ ...ember(8, side, at, at < T.stump5[0] ? 10052 : T.stump5[1] + 24), ...(s === 'easy' && !i ? { again: true as const } : {}) })),
+            // (the last one comes out of a hole in the rock where the branch ends, not far behind its edge)
+            ...comes93(s).alone.map(([side, at], i) => ({ ...ember(8, side, at, at < T.stump5[0] ? 10052 : T.stump5[1] + 24), ...(i === 3 ? { from: T.hole5, ahead: T.hole5 - at } : {}), ...(s === 'easy' && !i ? { again: true as const } : {}) })),
             // (WHERE DO I WAIT: one out of the stump, and it burns out half way: near the stump the bark is black, further back it is pale. Then from below, out of one place, one and a second later another: longer than black bark holds)
             { branch: 8, side: 1, from: T.stump5[0] - 20, to: T.stump5[0] - 266, ahead: 430, once: true }, { branch: 8, side: -1, from: T.stump5[1] + 200, to: 10700, ahead: 450, once: true }, ...(s === 'easy' ? [] : [{ branch: 8, side: -1 as const, from: T.stump5[1] + 200, to: 10700, ahead: 450, wait: BLACK93, once: true as const }]),
           ],
@@ -91,7 +92,7 @@ export function level93Layout(s: Setting): DirectLayout {
       }),
       beat('8 he goes first', 10008, 11978, { floors: [leaves(10208, 11100, T.y), leaves(11100, 13984, T.y, T.rains)], clawRoots: [{ ...branch(T.b5, T.y), stumps: [{ x0: T.stump5[0], x1: T.stump5[1], up: 190 }] }] }),
       beat('9 it dares', 11978, 13934, { floors: [rock(...T.r4)], flags: [flag(12040, T.y)] }),
-      beat('10 the pot, and who comes', 13934, T.width, { floors: [rock(...T.r5), rock(...T.r6), leaves(T.r5[1] + 5, T.r6[0] + 65, T.y)], flags: [flag(T.r5[0] + 110, T.y), flag(T.r6[0] + 86, T.y)], clawRoots: [alive(T.sC)], sticks: [{ branch: 9, steps: [], leaf: true, comes: { on: BRANCH_MOMENTS.hiss, was: 1 } }] }),
+      beat('10 the pot, and who comes', 13934, T.width, { floors: [rock(...T.r5), rock(...T.r6), leaves(T.r5[1] + 5, T.r6[0] + 65, T.y)], flags: [flag(T.r5[0] + 110, T.y)] /* (none by the door: its word stood on the door's; the lead, 12-27) */, clawRoots: [alive(T.sC)], sticks: [{ branch: 9, steps: [], leaf: true, comes: { on: BRANCH_MOMENTS.hiss, was: 1 } }] }),
     ],
   };
 }
