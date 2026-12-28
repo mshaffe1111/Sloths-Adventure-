@@ -9,6 +9,7 @@
 
 ## NEXT STEP (12-27, 10:43 PM ET; the lead: stop for today)
 1. **First thing in the morning: World 9 on 0.10.29** (`w9base/README.md`): hand the one command to the lanes of 9-1, 9-2 and 9-8 (9-3 and 9-4 joined main themselves). Everything the lead asked to be proved is proved. Then, on the lead's word, the second step: one World 9 tree of all four, and ENG-BOTS2's rock-edge cure.
+   The rock's edge (ENG-BOTS2, 12-27 11:47 PM; not taken in yet): `git show 68f004b68f6cd289b28630294b0a38c0661e21b5:reference/qa-reports/ENG-BOTS2/rock-edge/rock-edge.patch`, one commit on 3c11ff9bd. REPORTED: 0 of 5,884 rock ends let him in, 320 plays the same, 1,323 test files without a red. Still to run: 18 slow gen2 files (`rock-edge/raw/tests-not-finished.txt` there), lockall, draw and clip check, the page, a phone. It touches engine.ts, as World 9's lanes do.
 2. After the release (the lead): which steps of the gates job need the whole history, and a short download for the rest; `candidate.yml` and `build-apk.yml` have no limit on theirs; World 8's old generator with its seven pictures and its tests; 8-10's leftover door, its floor and the tune with it.
 
 ## Before every push that starts a run (agreed with ENG-W6A, 12-26)
