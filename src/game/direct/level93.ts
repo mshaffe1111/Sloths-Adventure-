@@ -17,6 +17,7 @@ import { BRANCH_MOMENTS } from '../pieces/emberBranchPiece.ts';
 export const LEVEL_93 = '9-53';
 export const WORDS_93 = { name: 'Ember Canopy', description: 'Tap! Over it, or under it!' } as const;
 export const S93 = {
+  /** the first rock ends here */ r0: 610,
   /** the branches' tops; the higher one and the lower one of the fork; the lava */
   y: 760, high: 664, low: 916, lava: 1080,
   /** the roof's underside is this far over a branch's top (px): his drawn head is 89 */
@@ -25,9 +26,9 @@ export const S93 = {
   leaves: 420,
   /** he sees each ember come from this far (px) */
   ahead: 470,
-  b1: [640, 1500], b2: [1546, 2640], hi: [2690, 3330], lo: [2600, 3380], /** a stub of a branch, half way up from the lower one */ stub: [3404, 3476, 838], b3: [3520, 4460], stump: [4150, 4206], b4: [4506, 6176], end: 6196,
+  /** (where two meet in one trunk he walks on over it, and may stop on it, 14 px apart, as from rock to branch, never over 20: the wood is drawn whole there; READ-2 sank through it, 12-27) */ b1: [624, 1516], b2: [1530, 2640], hi: [2690, 3330], lo: [2600, 3380], /** a stub of a branch, half way up from the lower one */ stub: [3404, 3476, 838], b3: [3520, 4476], stump: [4150, 4206], b4: [4490, 6176], end: 6196,
   /** THE SECOND HALF: rock, a stick insect over the fire, rock, the one with the leaf, rock, the burning branch, rock, the one with the leaf again (`sB2`: its tail), rock with the flame, the fire, rock with the door */
-  r1: [6196, 6500], sA: [6518, 6868], r2: [7446, 7772], sB: [7790, 8170], r3: [9644, 10008], b5: [10038, 11968], r4: [11988, 12408], sB2: 12426, r5: [14168, 14732], sC: [14750, 15174], r6: [15192, 15738], flame: 14582, door: 15412, width: 15688,
+  r1: [6196, 6500], sA: [6518, 6868], r2: [7446, 7772], sB: [7790, 8170], r3: [9644, 10008], b5: [10022, 11968], r4: [11988, 12408], sB2: 12426, r5: [14168, 14732], sC: [14750, 15174], r6: [15192, 15738], flame: 14582, door: 15412, width: 15688,
 } as const;
 const T = S93;
 const branch = ([x0, x1]: readonly [number, number] | readonly number[], y: number): ClawRootRow => ({ x0, x1, y, roll: true, catch: true, tap: true, slice: BRANCH.slice, speed: 215, grows: 'both' });
@@ -46,12 +47,12 @@ export function level93Layout(s: Setting): DirectLayout {
   const rock = (x0: number, x1: number, y: number = T.y): Floor => ({ x0, x1, y, style: 'moss_stone' }), leaves = (x0: number, x1: number, y: number, up: number = T.roof): Floor => ({ x0, x1, y: y - up - T.leaves, thin: T.leaves, style: 'moss_stone', roof: true });
   const flag = (x: number, floor: number) => ({ x, floor }), beat = (name: string, x0: number, x1: number, b: Omit<Beat, 'name' | 'x0' | 'x1'>): Beat => ({ name, x0, x1, ...b }) as Beat;
   // (what holds the branches: great trunks behind them, up out of the picture)
-  const trunks = [T.b1[0] - 14, T.b1[1] + 22, T.lo[0] - 14, T.hi[0] - 24, T.hi[1] + 14, T.b3[0] - 26, T.b3[1] + 23, T.b4[1] + 20, T.b5[0] - 14, T.b5[1] + 10].map((x) => ({ x, w: 60 }));
+  const trunks = [T.b1[0] - 14, T.b1[1] + 7, T.lo[0] - 14, T.hi[0] - 24, T.hi[1] + 14, T.b3[0] - 26, T.b3[1] + 7, T.b4[1] + 20, T.b5[0] - 14, T.b5[1] + 10].map((x) => ({ x, w: 60 }));
   return {
     width: T.width, height: 1400, spawn: { x: 160, floor: T.y }, exit: { x: T.door, floor: T.y }, gray: 'night', fall: 'heart',
     beats: [
       beat('1 one ember', 0, 1520, {
-        floors: [rock(0, 610, T.y), leaves(900, 1440, T.y)], flags: [flag(420, T.y)], clawRoots: [branch(T.b1, T.y)], stiltRoots: trunks,
+        floors: [rock(0, T.r0, T.y), leaves(900, 1440, T.y)], flags: [flag(420, T.y)], clawRoots: [branch(T.b1, T.y)], stiltRoots: trunks,
         emberBranch: {
           // (one rolls down to the branch's very end as he comes, and there the first piece of bark turns black, ticks, and falls: he sees what black is before he stands on it)
           falls: { branch: 0, piece: 0, near: 300 },

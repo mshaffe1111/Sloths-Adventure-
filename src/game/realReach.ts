@@ -1664,6 +1664,8 @@ export class RealReach {
   /** stand still where Dot picks a knot, and on a frond's spot, wherever those spots have been reached */
   /** where the lamp road's light ended when he last looked */
   private lit = -Infinity;
+  /** how often he has tried each stump, each way */
+  private readonly stumpTries = new Map<string, number>();
   /** [ENG-W9FIRE] the lamp road's stand that holds him, and the slow coal: played where he has got to; true when the light went on (REACH_FIRE) */
   private workFire(): boolean {
     const sim = this.sim, all = sim.e.pieces as ReadonlyArray<{ kind: string }>, road = all.find((q) => q.kind === 'lampRoad') as unknown as LampRoadPiece | undefined, tap = all.find((q) => q.kind === 'tapCoal') as unknown as TapCoalPiece | undefined;
@@ -1699,9 +1701,10 @@ export class RealReach {
       const key = `${r.id}:${q.x0}:${way}`, near = way > 0 ? q.x0 - 30 : q.x1 + 30, a = r.tap && REACH_FIRE.flips && !this.stumps.has(key) ? this.standingNear(near - 12, near + 12, r.y, 40) : undefined;
       if (!a) continue;
       sim.stand(near, r.y);
-      for (let f = 0; f < 200 && !(f > 60 && sim.p.grounded); f++, this.frames++) { const p = sim.p, past = way > 0 ? p.x > q.x1 + 30 : p.x < q.x0 - 30; sim.frame({ punch: (f === 1 && p.grounded) || (past && p.hanging && f % 14 === 0), right: way > 0 && !past && p.hanging, left: way < 0 && !past && p.hanging }); }
+      const from = 1 + 22 * (this.stumpTries.get(key) ?? 0) /* (each time he goes at another moment) */; for (let f = 0; f < 200 + from && !(f > 60 + from && sim.p.grounded); f++, this.frames++) { const p = sim.p, past = way > 0 ? p.x > q.x1 + 30 : p.x < q.x0 - 30; if (f < from) { sim.frame({}); continue; } sim.frame({ punch: (f === from && p.grounded) || (past && p.hanging && f % 14 === 0), right: way > 0 && !past && p.hanging, left: way < 0 && !past && p.hanging }); }
       const on = sim.p.grounded && Math.abs(sim.p.y - r.y) < 2 && (sim.p.x - q.x0) * way > 0 ? sim.platforms.find((k) => k.id === sim.standingOn) : undefined;
-      this.stumps.add(key);
+      // (an ember may have had him there: he tries it again, five times)
+      { const n = (this.stumpTries.get(key) ?? 0) + 1; this.stumpTries.set(key, n); if (on || n >= 5) this.stumps.add(key); else changed = true; }
       this.notes.push(`the stump at ${Math.round(q.x0)}, ${way > 0 ? 'on' : 'back'}: ${on ? 'under it' : 'no way'}`);
       if (on) { this.add(this.standAnchor(on, sim.p.x), a.key); changed = true; }
     }

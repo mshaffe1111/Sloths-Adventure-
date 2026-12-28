@@ -66,6 +66,20 @@ test('NONE STAYS AWAY ON NORMAL: with two hearts left every ember comes all the 
   assert.ok(Math.min(...few.glows) >= fireGlow(false) + BRANCH.few - 0.04, `${Math.min(...few.glows)}`); assert.ok(Math.min(...well.glows) < fireGlow(false) + 0.05);
   const easy = run('easy', BRANCH.spares); assert.equal(easy.sent, 0); assert.equal(run('easy', 5).lost, 0);
 });
+test('WHERE THE WOOD IS DRAWN WHOLE IT CARRIES HIM: on every join, branch to branch in one trunk, and rock to branch, he walks over it, runs over it and may stop on it; only at the fork the branches part, and he sees that', () => {
+  const joins: Array<[number, number]> = [[T.r0, T.b1[0]], [T.b1[1], T.b2[0]], [T.b3[1], T.b4[0]], [T.b4[1], T.r1[0]], [T.r3[1], T.b5[0]], [T.b5[1], T.r4[0]]];
+  for (const set of SETS) for (const [a, b] of joins) {
+    assert.ok(b - a <= 20, `${a} to ${b}`); for (const way of [1, -1] as const) for (const how of ['runs', 'in steps'] as const) { const o = on(set); o.r.safe = true; o.r.stand(way > 0 ? a - 70 : b + 70, T.y); let n = 0; while ((way > 0 ? o.r.p.x < b + 60 : o.r.p.x > a - 60) && n++ < 260) { const go = how === 'runs' || n % 12 < 4; o.r.frame({ right: go && way > 0, left: go && way < 0 }); calm(o); for (const q of o.B.bark.flat()) q.black = false; assert.ok(!o.r.p.hanging && o.r.p.y < T.y + 8, `${set}, ${how}, at ${Math.round(o.r.p.x)}: he sinks to ${Math.round(o.r.p.y - T.y)}`); } assert.ok(n < 260, `${set}, ${how}: over ${a}`); }
+    const o = on(set); o.r.safe = true; o.r.stand((a + b) / 2, T.y); for (let i = 0; i < 30; i++) { o.r.frame({}); calm(o); for (const q of o.B.bark.flat()) q.black = false; } assert.ok(o.r.p.grounded && Math.abs(o.r.p.y - T.y) < 3, `${set}: he stands on the join at ${Math.round((a + b) / 2)}`);
+  }
+});
+test('NOBODY HANGS AT THE END FOR EVER: the last piece of every branch never turns black, whatever has rolled over it; with all the bark that can fall gone, one tap near the end, and he is up and off it', () => {
+  for (const set of SETS) { const o = on(set), B = o.B; for (const [k, bark] of B.bark.entries()) if (!B.roots[k].alive) { const r = B.roots[k]; B.fires.clear(); const q = B.fires.send({ kind: 'low', side: 1, y: r.y, from: r.x1 + 60, to: r.x0 - 20, speed: BRANCH.speed }, { t: 0, easy: false } as never); o.r.stand(160, T.y); for (let i = 0; i < 420 && q.phase !== 'gone'; i++) o.r.frame({}); assert.ok(bark.slice(0, -1).every((b) => b.black), `branch ${k + 1}: all of it has been rolled over`); assert.ok(!bark.at(-1)!.black, `branch ${k + 1}: its end`); } }
+  for (const [k, next] of [[0, T.b2[0]], [4, T.b4[0]], [5, T.r1[0]], [8, T.r4[0]]] as const) for (const back of [70, 50, 35, 0]) {
+    const o = on('normal'), root = o.B.roots[k]; o.r.safe = true; o.r.stand(root.x1 - 260, T.y); o.r.frame({}); o.r.frame({ punch: true }); for (let i = 0; i < 14; i++) { o.r.frame({}); calm(o); } for (const b of o.B.bark[k].slice(0, -1)) { b.black = b.gone = true; o.r.platforms.find((q) => q.id === b.id)!.broken = true; }
+    let n = 0; while (o.r.p.x < root.x1 - back - 2 && n++ < 90) { o.r.frame({ right: true }); calm(o); } n = 0; while (o.r.p.x < next + 30 && n++ < 90) { o.r.frame({ right: true, punch: n === 1 }); calm(o); } assert.ok(n < 90 && o.r.p.grounded, `branch ${k + 1}, one tap ${back} from its end: he is at ${Math.round(o.r.p.x - root.x1)}`);
+  }
+});
 test('IN TWOS, on Normal only: over, and at once under, or the other way round, and last of all three; never before he has had one from each side alone; each finds him on its own branch, with time to turn over between them; a sure hand loses nothing', () => {
   const easy = comes93('easy'), hard = comes93('normal'), gaps = (q: ReadonlyArray<readonly [number, number]>) => q.slice(1).map((a, i) => a[1] - q[i][1]);
   for (const q of [easy.five, easy.alone]) assert.ok(gaps(q).every((g) => g >= 220), 'Easy: one at a time');
