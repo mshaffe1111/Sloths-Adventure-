@@ -489,3 +489,35 @@ With the hand put in (2 to 5) the times are asked for the first time by these te
 **Draw check** of 9-8 on 349bf723c90c10de9f1987433f47fc94fb769009, with the new painting: PASS both ways up. Screens painted a frame 4.70 upright, 3.43 sideways (limit 7.5); pictures drawn 354 upright, 259 sideways (limit 400: upright is the nearest to its limit).
 
 **The engine's vine change** (3d10761480: between two vines the nearer one; within about 24 px of alike, the one he pushes to or faces; it was whichever was laid first) is NOT yet played in 1-4, 1-10, 3-7 and 10-2.
+
+
+## 12-28: 9-8, the list's reds cured, and it is longer (written 1:45 PM ET)
+Level d94d12a7be121016fcfc496f5604b18275d14023, main 0.10.29 in it. Pictures and plays: w98-1228/.
+
+**The vines (red 1).** 11 of 13 came up through a thin lid over the opening. The lids are gone: each ledge begins 26 px beside its vine, and he is swung in onto it. The vines hang where they hung.
+What that did, found by playing:
+- In the dead end he hopped short of the shelf and fell a storey. There is a low step before the opening now, and the shelf hangs straight over it. (First it hung beside the vine: a flick up took hold of the vine instead.)
+- A low step was 44 px high, and the engine takes only 48 and more for a wall: he walked into its stone, in the round room since the day it was laid. Both are 50 now.
+
+**The two minutes (reds 2 to 5).** 9-8 has its hand in tools/inspect/wayHands.ts. Measured for the first time, the quick player needed **117 s**: too short by the rule of 120. So the level has more in it, nothing to wait for:
+- the shaft has five lamps, not three;
+- the run has six storeys, not four, in two runs of three with a gate and a knot between. Six in one go was tried first: one catch near the top cost a child all of it.
+- Now: quick 124 s, typical 128 s (normal and easy; 125 asked of the typical one).
+
+**The words (6, 7, 8).** The goal card is asked for by name. The dropped thread: the test sees that it lies on his way from the start to the first knot. World 9's own kind is "what follows him": it counts where he can come to a knot of it, and it does not count with no lamp to light, no knot, or out of his reach (tested, both settings).
+
+**By touch on the built painted page, both ways up at once:**
+| hand | upright | sideways | catches |
+|---|---|---|---|
+| late 7, normal | 2:26 | 2:26 | 0, 0 |
+| child 3, normal | 2:33 | 2:38 | 0, 1 |
+| child 2, easy | 2:36 | 2:35 | 0, 0 |
+| small 2, normal | 2:56 | 2:57 | 2, 2 |
+| small 5, easy | 2:46 | 2:38 | 1, 0 |
+
+The six catches: three at the ring in the room with two lamps, two in the round room, one on the first floor.
+A play with pictures looked at whole, both ways up: dust, flowers, thorns are there.
+
+**Draw check** PASS both ways up: 4.87 and 3.47 screens a frame (limit 7.5), 360 and 275 pictures drawn (limit 400).
+
+**Not done:** no real thumb on a real phone; the sounds not listened to; the whole list not run on this one.
