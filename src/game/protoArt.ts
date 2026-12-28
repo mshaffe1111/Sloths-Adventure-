@@ -5,6 +5,7 @@
  * The log, the rock, the golden seed, the leaf curtain, the branches (whole, creaking, snapped), the perch, the earth banks, the moss
  * floor and the root wall. Every draw returns false until the atlas has loaded, and the caller then draws the old shapes.
  */
+import { openRock } from './openRock.ts'; // (ENG-W6LEAF)
 import { climbLook, loadClimb, stoneColumn } from './climbStone.ts';
 import { drawShortSlab, loadShortSlabs, slabsIn } from './shortSlab.ts';
 import { w6Deck } from './w6Deck.ts';
@@ -2331,6 +2332,7 @@ export function pitsOf(banks: readonly Platform[], cs: ReturnType<typeof groundC
   // are drawn and before the banks either side, so a gap reads as a gap and not as more of the same lit soil
   const tall = banks.filter((q) => q.height >= 90 && !q.soil);
   const pits = new Map<string, { x0: number; x1: number; top: number; pieces: Platform[] }>();
+  if (openRock()) return pits; // (in the sun: openRock.ts)
   for (const p of banks) {
     if (!vis(p)) continue;
     // (a hollow's hurt floor, gen2 pit 'hurt': its hole is painted whole by World 1's pit painter, w1Pits.ts. This shade's straight sides
@@ -2598,7 +2600,8 @@ export function bankOpen(p: Platform, banks: readonly Platform[], sig = bankSig(
   // (a hollow's hurt floor, gen2 pit 'hurt', 150-170 down, is the floor of a pit, not a yard: the bank beside it keeps its painted face,
   // as the bank across the pit does; as a wall it stood as one straight cut line down the pit's side, EN-W's stills 11-11)
   // ([ENG-W6TIDE] nor in a stage with an hour of its own, World 6: its banks' left sides are torn earth as their right ones are; a high bank there stood in one ruler line)
-  const wallish = !EARTH_FACED.has(kitWorld) && !skyHour() && banks.some((q) => q !== p && q.pit !== 'hurt' && !q.bed /* (a water's bed, ENG-SWIM: its bank has its own painted face) */ && Math.abs(q.x + q.width - p.x) < 2 && q.y - p.y > 150);
+  // (nor in World 9's open rock, openRock.ts: both its sides are torn)
+  const wallish = !openRock() && !EARTH_FACED.has(kitWorld) && !skyHour() && banks.some((q) => q !== p && q.pit !== 'hurt' && !q.bed /* (a water's bed, ENG-SWIM: its bank has its own painted face) */ && Math.abs(q.x + q.width - p.x) < 2 && q.y - p.y > 150);
   // (a side whose neighbour is lower is a step down to it, not a drop)
   // (a low step standing on a pit's floor steps down to the floor it stands on, its end faded out into the floor's soil)
   const floor = p.soil ? banks.find((q) => q !== p && Math.abs(q.y - (p.y + p.height)) < 3 && q.x <= p.x + 2 && q.x + q.width >= p.x + p.width - 2)?.y : undefined;
