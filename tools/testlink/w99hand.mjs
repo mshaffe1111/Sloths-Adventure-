@@ -9,7 +9,8 @@ export function hand99(e, _way, who, seed) {
   /** @type {any} */
   const at = { get n() { return done; }, get last() { return last; } };
   at.pad = () => {
-    const p = e.player, q = e.pieces.find((k) => k.kind === 'twoHands'), it = q.it, m = q.row.map, out = {}, him = { x: p.x, y: p.y, facing: p.facing, climbing: !!p.climbing };
+    // (he reckons with how late his thumb is felt, and sees himself where he will be; `__lag` s: a page's is about 0.04)
+    const lag = e.__lag ?? 0.04, P = e.player, p = { x: P.x + P.vx * lag, y: P.y, vx: P.vx, grounded: P.grounded, facing: P.facing, climbing: P.climbing }, q = e.pieces.find((k) => k.kind === 'twoHands'), it = q.it, m = q.row.map, out = {}, him = { x: p.x, y: p.y, facing: p.facing, climbing: !!p.climbing };
     if (wait > 0) { wait -= 1 / 30; return out; }
     // (the last room: to the door; what is in his hand under it; and a knock. visit.ts)
     const V = e.pieces.find((k) => k.kind === 'visit');
@@ -31,7 +32,7 @@ export function hand99(e, _way, who, seed) {
       const to = m.places[w.way.to], a = w.way.at;
       // (up, and off the lip the rope hangs from)
       if (w.way.vine && p.grounded && Math.abs(p.y - to.floor) < 6 && p.x < to.x0) { out.right = true; ask = 0; return out; }
-      if (w.way.vine) { if (p.climbing || go(a, 10)) { delete out.left; delete out.right; if (Math.abs(p.y - to.floor) < 6 && p.grounded) ask = 0; else out[to.floor > m.places[w.way.from].floor ? 'down' : 'up'] = true; } return out; }
+      if (w.way.vine) { if (p.climbing || go(a, 20)) { delete out.left; delete out.right; if (Math.abs(p.y - to.floor) < 6 && p.grounded) ask = 0; else out[to.floor > m.places[w.way.from].floor ? 'down' : 'up'] = true; } return out; }
       if (w.way.needs === 'stick') {
         // (up, his thumb left there; and he leans at the wall till he is over it)
         if (!up) { if (!go(a, 20)) return out; up = true; low = 0; out.press = out.jump = true; return out; }
@@ -48,7 +49,7 @@ export function hand99(e, _way, who, seed) {
     }
     const t = it.things[w.thing];
     // (he stands on a lip, and it lies under it: off the lip)
-    if (w.do === 'take' && p.grounded && t.y - p.y > 40) { out.left = true; return out; }
+    if (w.do === 'take' && p.grounded && t.y - p.y > 40) { out[t.x - p.x > 40 ? 'right' : 'left'] = true; return out; }
     if (w.do === 'take') { if (!t.free) { const c = m.places[it.state(him)?.him ?? 0]; out[c.x1 - t.x > 90 && (t.x - c.x0 < 90 || p.x > t.x) ? 'right' : 'left'] = true; return out; } go(t.x, 4); return out; }
     // (beside a filled shape a tap takes that thing out: a step away first)
     if (w.do === 'put') { const k = q.row.shapes.findIndex((h, i) => Math.abs(h.x - p.x) < 76 && Math.abs(h.floor - p.y) < 40 && (it.filled(i) >= 0 || h.kind === t.kind)); if (k >= 0) { out[m.places[it.state(him)?.him ?? 0].x0 < q.row.shapes[k].x - 130 ? 'left' : p.x < q.row.shapes[k].x ? 'left' : 'right'] = true; return out; } out.tap = true; wait = 0.3 + slow; plan = null; return out; }
