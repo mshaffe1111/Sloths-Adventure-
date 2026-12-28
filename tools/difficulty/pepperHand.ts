@@ -40,11 +40,11 @@ const CLIMBS = [
   { bed: T.two.bed, up: T.two.up, to: T.pillar.up, past: T.two.gorge[1] },
   { bed: T.four.bed, up: T.four.up, to: T.four.wall, past: T.four.shelf[0] },
 ] as const;
-/** plays from the start to the door, or `cap` s; `beds`: the beds of the wide field it means to plant in (0 to 2). `slow`: it stands so long (s) at every flag, as one who looks */
-export function playPepper(s: Setting, beds: readonly number[] = [0, 1, 2], cap = 300, onFrame?: (sim: RealPlay, k: StickPiece) => void): { sim: RealPlay; k: StickPiece; won: boolean; t: number } {
+/** plays from the start to the door, or `cap` s; `beds`: the beds of the wide field it means to plant in (0 to 2). `late`: his thumb does what he sees so many frames after it (a sure hand 5, 0.17 s; an ordinary one 9, 0.3 s) */
+export function playPepper(s: Setting, beds: readonly number[] = [0, 1, 2], cap = 300, onFrame?: (sim: RealPlay, k: StickPiece) => void, late = 0): { sim: RealPlay; k: StickPiece; won: boolean; t: number } {
   const { sim, k } = pepperToy(s), done = new Set<number>(), t0 = sim.t;
   let seen = -1, goal = 0;
-  const frame = (pad: Pad) => { sim.frame(pad); onFrame?.(sim, k); };
+  const todo: Pad[] = Array.from({ length: late }, () => ({})), frame = (pad: Pad) => { todo.push(pad); sim.frame(todo.shift()!); onFrame?.(sim, k); };
   while (!pepperWon(sim) && sim.t - t0 < cap) {
     const p = sim.p, x = p.x, on = k.run.on, up = T.y - p.y, falls = p.vy > 0;
     // no stick: to the nearest place there is one, and wait there
