@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { AHEAD, CAM, camAnchor, camLook, CLIMB_VIEW, FRAME, framing, HERO_HEAD, heroBox, HUD_BAND, landingAhead, landingBox, showBoth, snapCam, travelFeet, underHud, type Box } from './cameraFollow.ts';
+import { AHEAD, CAM, camAnchor, camLook, CLIMB_VIEW, FRAME, framing, HERO_HEAD, heroBox, roomXRange, HUD_BAND, landingAhead, landingBox, showBoth, snapCam, travelFeet, underHud, type Box } from './cameraFollow.ts';
 import { MODES } from './stageModes.ts';
 import { TOWER } from './gen2/tower.ts';
 
@@ -220,4 +220,14 @@ test('the climb camera: on a stage that leads down his feet sit high, so the lan
   assert.equal(travelFeet(0.9, -1), 0.9, 'a framing already lower than the climb\'s stays');
   assert.equal(travelFeet(FRAME.shortFeetAt, 1), CLIMB_VIEW.down);
   assert.equal(travelFeet(0.2, 1), 0.2);
+});
+
+test('a room that opens at its right (ENG-W5D): the view stays in it till he is past its way out, on that floor, and then goes on with him', () => {
+  const room = { x0: 400, x1: 900, out: { from: 824, floor: 1000, x1: 1326 } };
+  for (const vw of [560, 931]) {
+    const shut = roomXRange({ x0: 400, x1: 900 }, vw);
+    assert.deepEqual(roomXRange(room, vw, { x: 820, y: 1000 }), shut);
+    assert.deepEqual(roomXRange(room, vw, { x: 870, y: 1176 }), shut);
+    assert.deepEqual(roomXRange(room, vw, { x: 830, y: 1000 }), [shut[0], 1356 - vw]);
+  }
 });

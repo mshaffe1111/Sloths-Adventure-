@@ -332,10 +332,10 @@ import { drawLianaMoss, drawMossCover, drawPerchedEagle, drawSnag, mossHeight } 
 import { drawEagleRoost } from './w19Art.ts';
 import { shakeOffset } from './screenShake.ts';
 import { POWER_UP_SECS } from './powerUps.ts';
-import { climbReach, climbSpeedOf, floorTopTrunk, rustleGap } from './vinePair.ts';
+import { climbReach, climbSpeedOf, floorTopTrunk, rustleGap, vineRank } from './vinePair.ts';
 import { FeelRoom } from './feelPair.ts';
 import { drawTrunkTop, throughFloor, trunkTopBox } from './w3CapsArt.ts';
-import { clusterAbove, floorUnder, handsSpan, handsSpeed, handsX, keepHands, pushClusters, stepHands, type Hands, type VineCluster } from './vineField.ts';
+import { clusterAbove, feelOf, floorUnder, handsSpan, handsSpeed, handsX, keepHands, pushClusters, stepHands, type Hands, type VineCluster } from './vineField.ts';
 import { drawClusters } from './vineFieldArt.ts';
 import { FieldPlay, type FieldHost } from './fieldPlay.ts';
 import { beatClock } from './beat.ts';
@@ -1183,6 +1183,7 @@ export class GameEngine {
     neighbourAt: (id) => (e.pieces.find((q) => q.kind === 'neighbours') as NeighboursPiece | undefined)?.where(id) ?? null,
     herdGap: (k) => (e.pieces.find((q) => q.kind === 'neighbours') as NeighboursPiece | undefined)?.gapAt(k) ?? null,
     get swings() { return e.swingId; },
+    get upHeld() { return e.input.state.jumpHeld; }, // (ENG-W5D; `flick` on this branch: 0.10.29 has a flick of its own, with its way)
     setDown: (x, y, facing) => {
       Object.assign(e.player, { x, y, facing, vx: 0, vy: 0, grounded: true });
       e.setDownThumb('way');
@@ -1241,6 +1242,8 @@ export class GameEngine {
   private hands: Hands | null = null;
   /** the side a push has just stepped his hands toward (held on, it neither steps again nor hops him off), 0 once let up */
   private sideLatch = 0;
+  /** ...and how long it has been held since the last step (s) */
+  private sideHold = 0;
   /** the stage's fruit clusters snagged on field vines (vineField.ts), and how many he has pushed free */
   private clusters: VineCluster[] = [];
   clustersFreed = 0;
@@ -2100,7 +2103,7 @@ export class GameEngine {
     // (a stage may show more of the world than usual: 4-7, where the next ledge is far across and far below)
     // (one room is seen from wall to wall: ENG-W7DIG)
     const room = this.currentStage?.room;
-    const wide = room && !room.roams ? { port: room.x1 - room.x0 + 2 * ROOM_SEE } : this.proto?.view ?? this.proto?.w4?.view;
+    const wide = room && !room.roams ? { port: room.x1 - room.x0 + 2 * ROOM_SEE, land: room.land /* (ENG-W5D) */ } : this.proto?.view ?? this.proto?.w4?.view;
     const own = usualZoom(w, h, levelH, wide), base = this.cameIn > 0 ? own + (usualZoom(w, h, levelH) - own) * this.cameIn : own; // (ENG-SWIM: StagePiece.comesIn)
     const t = Math.min(1, this.introT / INTRO_ZOOM_SECS);
     const ease = 1 - Math.pow(1 - t, 3);
@@ -3190,6 +3193,8 @@ export class GameEngine {
     // the list), which threw him across to its swing
     const own = p.isVineSwinging ? this.vines.find((v) => v.id === p.swingVineId) : undefined;
     const carried = this.pieces.some((q) => q.carries?.()); // (ENG-W7HEAD)
+    let vineBest = Infinity;
+    const vineSide = this.input.state.left ? -1 : this.input.state.right ? 1 : Math.sign(this.input.state.jumpLean ?? 0) || p.facing;
     for (const v of own ? [own] : this.vines) {
       if (own) {
         nearSwingVine = v;
@@ -3212,10 +3217,12 @@ export class GameEngine {
       // after the vault onto the bough, he took the next vine's top and vaulted again, hopping along the bough vine to vine)
       const fromAbove = !!v.field && !p.climbing && !this.input.state.down && p.y < v.topY + 14;
       if (!fromAbove && Math.abs(p.x - v.x) < climbReach(v, p.climbing) && p.y >= v.topY - 12 && p.y <= v.bottomY + 25) {
-          nearTreeVine = v;
-          break;
+          // (two in reach: the nearer, or the one he faces, vinePair.ts vineRank; as near, the first laid, as ever)
+          const rank = vineRank(v.x - p.x, vineSide, p.climbing);
+          if (!nearTreeVine || rank < vineBest) { nearTreeVine = v; vineBest = rank; }
+          continue;
         }
-      } else {
+      } else if (!nearTreeVine) {
         // (the timed swing's catch, physics.ts TIMED.grabX: 60 px, Easy's 76; the stage checks assume it, and it used to be a fixed 48 here)
         // (a liana that is not there now is not caught: Vine.off. protoArt.ts already left an off liana undrawn while it stayed catchable;
         // a startled false liana is the first piece to set it: vineSnakePiece.ts)
@@ -3304,7 +3311,12 @@ export class GameEngine {
       if (this.hands) {
         const dir = this.input.state.left ? -1 : this.input.state.right ? 1 : 0;
         if (!sideHeld) this.sideLatch = 0;
-        else if (this.sideLatch === dir) this.climbSideTimer = 0;
+        else if (this.sideLatch === dir) {
+          this.climbSideTimer = 0;
+          // (where the field says so, held on it goes on: ENG-W5D)
+          const again = feelOf(nearTreeVine).again;
+          if (again && (this.sideHold += dt) >= again) this.sideLatch = 0;
+        }
         // (the grab's little carry and its grace are not his thumb: a push just after taking hold steps; it waited them out and was lost)
         // (a push held through the grab itself, steering a leap onto the vine, is latched there: it never steps on the catch)
         // (and it steps WHILE he climbs: Matt 11-14, the two-vine climb was "wonky" because a side push only took the other hand once he
@@ -3315,6 +3327,7 @@ export class GameEngine {
             this.hands = next;
             this.climbAssist = 0;
             this.sideLatch = dir;
+            this.sideHold = 0;
             this.climbSideTimer = 0;
             p.facing = dir;
             sound.playVineGrab();
@@ -3795,7 +3808,7 @@ export class GameEngine {
         // and a piece's rising air, 4-6's wake, pieces/divePiece.ts lifts)
         const lift = (this.currentStage.config.worldIndex === 9 && ventLift(this.currentStage.zones, p.x, p.y - 32, this.gameTime)) || !!this.w4?.inUpdraft(p.x, p.y - 32) || piecesLift(this.pieces, p.x, p.y - 32);
         // (pouring water folds the leaf: World 4's falls cannot be glided through, w4Play.ts inPour)
-        const glideCap = glideStep(this.glide, { has: this.skills.has('glide') && !this.handsFull /* (ENG-W6LEAF) */ && p.leapt === undefined /* (ENG-SWIM: a leap out of the water is a leap: a thumb left up on the glass opened the leaf over it; his second flick opens it) */ && !this.w4?.inPour(p.x, p.y) && !this.kit?.holding, airborne: !p.grounded && !p.climbing, held: this.input.state.jumpHeld, vy: p.vy, lift }, dt);
+        const glideCap = glideStep(this.glide, { has: !this.pieces.some((q) => q.noLeaf?.()) /* (ENG-W5D) */ && this.skills.has('glide') && !this.handsFull /* (ENG-W6LEAF) */ && p.leapt === undefined /* (ENG-SWIM: a leap out of the water is a leap: a thumb left up on the glass opened the leaf over it; his second flick opens it) */ && !this.w4?.inPour(p.x, p.y) && !this.kit?.holding, airborne: !p.grounded && !p.climbing, held: this.input.state.jumpHeld, vy: p.vy, lift }, dt);
         p.vy = glideBrake(p.vy, glideCap, dt);
         // (riding it: the camera keeps his own height from then until he is down or holds on, updateCamera's `riding`: the hop rule's
         //  return after a ride, the view sinking faster than his leaf, put his head over the clear view)
@@ -4201,7 +4214,8 @@ export class GameEngine {
             // the Android app keeps it, so a run cut off by the phone comes back here (flagResume.ts)
             if (nativeApp()) saveFlag(this.currentStage.config.id, cp.x, cp.y, this.heldRun());
           }
-          if (!this.pieces.some((q) => q.hushFlags)) this.flagWord = { x: cp.x, y: cp.y - (cp.post ? 164 : 90) }; // (said below, once no piece speaks) [ENG-W5F] (over a post's bloom: the flower landing is the moment)
+          // (where nobody says a word no letters stand in the air either: ENG-W5D)
+          if (!this.currentStage.quietDoor && !this.pieces.some((q) => q.hushFlags)) this.flagWord = { x: cp.x, y: cp.y - (cp.post ? 164 : 90) }; // (said below, once no piece speaks) [ENG-W5F] (over a post's bloom: the flower landing is the moment)
           this.spawnSparkBurst(cp.x, cp.y - 40, '#fde047');
           sound.playCheckpoint();
           buzz('checkpoint');
@@ -5737,6 +5751,8 @@ export class GameEngine {
       if (a0.want === 'punch' && this.gameTime < this.jabHold) a0.t = Math.min(a0.t, Math.max(t0, a0.move.startup - 1e-3));
       const taker = this.tapTaker();
       if (taker) { if (a0.t >= a0.move.startup) { this.atk = null; if (a0.want) taker.takesTap!(a0.want); } this.syncAttackPose(); return; }
+      // (ENG-W5D: a tap a piece takes is no punch)
+      if (!a0.sounded && a0.t >= a0.move.startup && a0.want === 'punch' && this.pieces.some((q) => q.tap?.(this.pieceHost))) { this.endAttack(); this.atkQueue = null; this.syncAttackPose(); return; }
       if (!a0.sounded && a0.t >= a0.move.startup) {
         a0.sounded = true;
         this.onStrikeBegin(a0.move);
@@ -9260,7 +9276,7 @@ export class GameEngine {
     // trunk at a wall stay whole in the view, R-165.669 cameraFollow.ts camXRange; any other stage keeps the level's own sides)
     const towerWalls = (this.currentStage as { gen2?: { tower?: unknown } }).gen2?.tower ? this.walls : null;
     const room = this.currentStage.room; // (one room, and nothing beside it: ENG-W7DIG)
-    const [camLo, camHi] = room ? roomXRange(room, vw) : camXRange(this.currentStage.config.levelWidth, vw, towerWalls);
+    const [camLo, camHi] = room ? roomXRange(room, vw, p) : camXRange(this.currentStage.config.levelWidth, vw, towerWalls);
     this.camera.x = Math.max(camLo, Math.min(camHi, this.camera.x));
     // (on a turning spire the view's middle is always him: walking turns the spire, spire.ts spireCamX)
     if (this.spire) this.camera.x = spireCamX(this.doorRun ? doorFrame(this.doorRun).centre : p.x, vw);

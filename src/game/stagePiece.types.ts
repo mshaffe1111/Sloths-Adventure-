@@ -231,6 +231,8 @@ export interface PieceHost {
   shownBefore?(what: string): boolean;
   /** how many times he has swung a fist or a foot on this stage run (pieces/copyHandPiece.ts) */
   readonly swings?: number;
+  /** (ENG-W5D) he flicked up, and his thumb is still there (a jump held) */
+  readonly upHeld?: boolean;
   /** he is thrown up at `up` px/s, and across at `vx` (unset: as he goes): a launch, never cut short as a tapped jump is */
   toss?(up: number, vx?: number): void;
   /** (ENG-W5T) Dot's card that stands now, or is on its way (guideShown.ts): what says "I'll wait!" is waited for */
@@ -315,6 +317,10 @@ export interface StagePiece {
   step(dt: number, host: PieceHost): void;
   /** (ENG-W9FIRE) he has gone down in it, and is not to be seen any more: it is a fall out of the world, here and now, with the price it has on this stage */
   swallows?(): boolean;
+  /** (ENG-W5D) no leaf opens over him while this is so: his hands are full of something else (hoardTools.ts: he bounces on a stick with his thumb left up) */
+  noLeaf?(): boolean;
+  /** (ENG-W5D) a tap of his, once it is sure to be one (no flick): true when the piece takes it, and he does not punch (pieces/twoHandsPiece.ts: he puts down what he holds) */
+  tap?(host: PieceHost): boolean;
   /** it has him on his back: his thumb does nothing for this step, and what he holds is his again after (pieces/copyHandPiece.ts) */
   readonly limp?: boolean;
   /** (ENG-W6LEAF) IT PAINTS WHAT STANDS BEHIND HIM OVER THE PICTURE: a wall, a hall, a house, a great tree, a storm sky; and in which of its layers. What he must see is then drawn after that layer,

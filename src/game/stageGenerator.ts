@@ -178,10 +178,16 @@ export interface GeneratedStage {
   fireflies?: import('./fireflies.ts').FirefliesLaid[];
   /** THE HAND THAT DOES WHAT HE DID (copyHand.ts; pieces/copyHandPiece.ts; direct/lay.ts Beat.copies; ENG-W7DIG) */
   copies?: import('./copyHand.ts').CopyRow;
+  /** THE ONE BEHIND HIM (behindHim.ts; pieces/behindHimPiece.ts; direct/lay.ts Beat.behind; ENG-W5D); `gates`: its gates' platforms */
+  behind?: { row: import('./behindHim.ts').BehindRow; gates: readonly number[] };
+  /** A THING IN EACH HAND (twoHands.ts; pieces/twoHandsPiece.ts; direct/lay.ts Beat.hoard; ENG-W5D); `doors`: its doors' platforms */
+  hoards?: ReadonlyArray<{ row: import('./twoHands.ts').HoardRow; doors: readonly number[]; /** its rolled ropes' vines */ ropes?: readonly number[] }>;
+  /** SOMEBODY WHO KNOCKS (visit.ts; pieces/visitPiece.ts; Beat.visit; ENG-W5D); `door`: its door's platform */
+  visit?: { row: import('./visit.ts').VisitRow; door: number };
   /** THE RUNE ONLY HE CAN BREAK (golemFight.ts; pieces/golemPiece.ts; direct/lay.ts Beat.fight; DIRECT-65), beside `copies` */
   fight?: import('./golemFight.ts').FightRow;
   /** the stage is one room: the view never leaves it sideways (cameraFollow.ts roomXRange; direct/lay.ts DirectLayout.room) */
-  room?: { x0: number; x1: number; roams?: true };
+  room?: { x0: number; x1: number; /** sideways the view is this tall (px; unset: the usual): a narrow tower fills more of it (ENG-W5D) */ land?: number; /** its way out at the right: past it the view goes on with him (cameraFollow.ts RoomOut; ENG-W5D) */ out?: import('./cameraFollow.ts').RoomOut; in?: import('./cameraFollow.ts').RoomIn; roams?: true };
   /** THE HALLS HE DUG (dugHall.ts; pieces/dugHallPiece.ts; direct/lay.ts Beat.dug; ENG-W6LIGHTS): he holds any side of any square of it */
   dug?: import('./dugHall.ts').DugHall[];
   /** drawn lean (direct/lay.ts DirectLayout.lean, lean.ts; ENG-LIGHT) */

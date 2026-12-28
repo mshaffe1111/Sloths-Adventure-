@@ -306,7 +306,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
       5: dot('start', 'Leaf up, I didn\'t raise you to wobble. I didn\'t raise you.'),
       6: dot('half', 'I\'m not touching the pouch. Look. Hands off. Wings off. I\'m a bird.'),
       7: pokey('half', 'It\'s boiling out, and I\'d still wear Meeca\'s scarf. All of it. Right now.'),
-      8: dot('half', 'More thread. Either the lieutenant is very careless, or he wants us to find him.'),
+      // (8, Pell's Thread: nobody says a word in it, direct/level98.ts)
       9: talk(
         dot('start', 'Plan for the Drake: you say something dry, I panic, he gets confused. It\'s worked eight times.'),
         ['Flicker', 'What do I do?'],

@@ -229,7 +229,7 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     S('sprint', 'Vent Riding', 'Open your leaf over the vents and ride the hot air.'),
     S('purge', 'Ash Fields', 'Clear the hunters off the ash fields.'),
     S('ascent', 'Lava Steps', 'Climb the cooled lava steps.'),
-    S('relic_hunt', "Pell's Thread", 'The lieutenant keeps dropping bits of his thread. Find {n} of them.', 4),
+    { ...S('sprint', "Pell's Thread", 'One loose thread goes into the old tower. Follow it up.'), travel: 'up', end: 'follow the thread\u00a0up' },
     S('gauntlet', "The Drake's Hoard", "Fight through the Drake's hoard and reach the shrine."),
   ],
   10: [
@@ -337,7 +337,7 @@ function GOAL_WORDS(world: number, type: string): { verb: string; one: string; m
     return { verb: 'Collect', one, many };
   }
   if (type === 'relic_hunt') {
-    const w = ({ 1: ['mark', 'marks'], 3: ['keepsake', 'keepsakes'], 5: ['message', 'messages'], 9: ['thread', 'threads'] } as Record<number, string[]>)[world] ?? ['relic', 'relics'];
+    const w = ({ 1: ['mark', 'marks'], 3: ['keepsake', 'keepsakes'], 5: ['message', 'messages'] } as Record<number, string[]>)[world] ?? ['relic', 'relics'];
     return { verb: 'Find', one: w[0], many: w[1] };
   }
   // (World 2's purge, 2-5: nobody is hurt in World 2, the snappers are only chased off (the story keeper's conflict 1, KEEPER-25))
@@ -352,7 +352,7 @@ function GOAL_WORDS(world: number, type: string): { verb: string; one: string; m
 /** the word the HUD counts in: what this world's harvest gathers and its searches find */
 export function countWord(world: number, type: string): string {
   if (type === 'harvest') return world === 1 ? 'petals' : world === 8 ? 'night blooms' : 'flowers';
-  if (type === 'relic_hunt') return ({ 1: 'marks', 3: 'keepsakes', 5: 'messages', 9: 'threads' } as Record<number, string>)[world] ?? 'relics';
+  if (type === 'relic_hunt') return ({ 1: 'marks', 3: 'keepsakes', 5: 'messages' } as Record<number, string>)[world] ?? 'relics';
   // (World 2's gauntlet, 2-9, counts its snappers: the story keeper's countWord, lines-2-9.md)
   if ((type === 'purge' || type === 'gauntlet') && PURGE_WORDS[world]) return PURGE_WORDS[world][1];
   if (type === 'purge' || type === 'gauntlet') return 'predators';
