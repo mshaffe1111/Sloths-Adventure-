@@ -4,12 +4,14 @@
  *              (stick.ts REACH: a half worn one has gone so far), none where it is gone
  *   a belly    from each who lies there, wherever he can lie (rolled on, come to who waits, rolled out of the way): a full one's throw. Who breathes against another has him go higher each time
  *              His throw is the longer the longer the fall was: off the top of a plain bounce from the ground before him, or of the last one's throw, one after the other
+ *              A push on one who lies there throws him BELLY.pulled higher
+ *   a low rock (StickRow.roofs low) lets nobody be thrown higher than LOW says: a push there is no way on, on either setting
  *   a crown    from the tree a whole stick makes in each soft earth, and up off its roots
  * How far across is climbView.ts throwReach's: the same throw off the ground, by the same pull.
  * What it does not judge: how hard it is, and whether he comes with what he needs (stick.ts stickFaults; the hands: tools/difficulty/pepperHand.ts, stick.test.ts).
  */
 import { throwReach } from './climbView.ts';
-import { BELLY, FULL, REACH, STICK, TREE, bellyRise, riseOf, type StickLaid } from './stick.ts';
+import { BELLY, FULL, LOW, REACH, STICK, TREE, bellyRise, riseOf, type StickLaid } from './stick.ts';
 import type { Platform } from './types.ts';
 
 export interface Throw { /** from anywhere between these, at this height */ x0: number; x1: number; y: number; /** so high */ rise: number }
@@ -22,6 +24,8 @@ function leftAt(stage: Stage, x: number, easy: boolean): number | null {
   const burnt = (stage.hotGround ?? []).reduce((n, h) => n + Math.max(0, Math.min(x, h.x1) - Math.max(from, h.x0)), 0), left = hots - Math.ceil((burnt / REACH[easy ? 'easy' : 'normal']) * (hots / 2));
   return left >= 1 ? (left - 1) / (hots - 1) : null;
 }
+/** a low rock over this ground */
+const lowOver = (s: StickLaid, x0: number, x1: number, y: number): boolean => !!s.roofs?.some((q) => q.low && x1 > q.x0 - 19 && x0 < q.x1 + 19 && y > q.y && y < q.y + 700);
 const MEMO = new WeakMap<object, Throw[]>();
 /** every throw this level has for him */
 export function stickThrows(stage: Stage, easy: boolean): Throw[] {
@@ -29,13 +33,13 @@ export function stickThrows(stage: Stage, easy: boolean): Throw[] {
   const had = MEMO.get(s); if (had) return had;
   const out: Throw[] = [], /** what he falls from onto the next who lies there: each throw as he only holds on (from the ground, a plain bounce) */ tops: Throw[] = [], own = new Set([...s.bellyIds, ...s.spares]);
   // (the ground, 60 px by 60 px: a stick wears as he goes)
-  for (const p of stage.platforms) if (!own.has(p.id) && !p.broken && p.width > 0) for (let x = p.x; x < p.x + p.width; x += 60) { const x1 = Math.min(p.x + p.width, x + 60), k = leftAt(stage, x1, easy); if (k !== null) { out.push({ x0: x, x1, y: p.y, rise: riseOf(k, true) }); tops.push({ x0: x, x1, y: p.y, rise: riseOf(k, false) }); } }
+  for (const p of stage.platforms) if (!own.has(p.id) && !p.broken && p.width > 0) for (let x = p.x; x < p.x + p.width; x += 60) { const x1 = Math.min(p.x + p.width, x + 60), k = leftAt(stage, x1, easy); if (k !== null && lowOver(s, x, x1, p.y)) { out.push({ x0: x, x1, y: p.y, rise: LOW.hop }); continue; } if (k !== null) { out.push({ x0: x, x1, y: p.y, rise: riseOf(k, true) }); tops.push({ x0: x, x1, y: p.y, rise: riseOf(k, false) }); } }
   for (const q of [...(s.bellies ?? [])].sort((a, b) => a.x - b.x)) {
     if (q.helped !== undefined) continue;
     const size = q.size ?? 1, half = (BELLY.w / 2) * size, y = q.y - BELLY.h * size * (q.breath ? FULL.high : 1);
     // (one who breathes beside another: from full one to full one, each fall given back and more)
     const two = q.breath && s.bellies!.some((o) => o !== q && o.breath && o.y === q.y && Math.abs(o.x - q.x) < 420 && o.breath.at !== q.breath!.at), rise = bellyRise(two ? BELLY.most : Math.max(0, ...tops.filter((t) => t.x1 < q.x && q.x - half - t.x1 <= throwReach(t.rise, t.y - y)).map((t) => y - t.y + t.rise)), size, q.breath?.gives ?? (q.breath ? BELLY.breathes : BELLY.gives));
-    for (const x of new Set([q.x, q.comes, q.rolls?.[1], q.yields])) if (x !== undefined) { const t = { x0: x - half, x1: x + half, y, rise: q.rolls && x === q.rolls[1] ? Math.max(rise, BELLY.tight) : rise }; out.push(t); tops.push(t); }
+    for (const x of new Set([q.x, q.comes, q.rolls?.[1], q.yields])) if (x !== undefined) { const t = { x0: x - half, x1: x + half, y, rise: lowOver(s, x, x, q.y) ? LOW.off : q.rolls && x === q.rolls[1] && size >= 1 ? Math.max(rise, BELLY.tight) : rise }; tops.push(t); out.push(lowOver(s, x, x, q.y) ? t : { ...t, rise: t.rise + BELLY.pulled }); }
   }
   for (const q of s.soft) out.push({ x0: q.x0 - 20, x1: q.x1 + 20, y: q.y - TREE.high, rise: riseOf(1, true) + TREE.springs });
   MEMO.set(s, out); return out;

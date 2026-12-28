@@ -140,7 +140,7 @@ export class GlassWatch {
  * takes one from (none: he has one from the start), the big ones who lie on their backs (`bellies`: the belly's middle and the ground under it; it throws him highest, stick or feet, and burns nothing),
  * the basin at the end (its middle, its water's top), and one look ahead (`look`): once, as he takes a stick on foot between x0 and x1, the picture goes to `to` and comes back
  */
-export interface StickRow { soft: readonly Strip[]; stands?: ReadonlyArray<{ x: number; y: number }>; bellies?: readonly BellyRow[]; basin?: { x: number; y: number }; look?: { x0: number; x1: number; to: readonly [number, number] }; roofs?: ReadonlyArray<Strip & { /** a push under it only sits him down: here he learns it */ mild?: true; /** so low that he makes himself small under it and hops low by himself (LOW) */ low?: true }> }
+export interface StickRow { /** the step where he learns the pull: its foot from x0 on, its edge at x1. Unset: nothing is said here */ teach?: { x0: number; x1: number }; soft: readonly Strip[]; stands?: ReadonlyArray<{ x: number; y: number }>; bellies?: readonly BellyRow[]; basin?: { x: number; y: number }; look?: { x0: number; x1: number; to: readonly [number, number] }; roofs?: ReadonlyArray<Strip & { /** a push under it only sits him down: here he learns it */ mild?: true; /** so low that he makes himself small under it and hops low by himself (LOW) */ low?: true }> }
 /** `size`: a cub, this share of a big one: a small bounce, whatever he fell */
 export interface BellyRow {
   x: number; y: number; size?: number;
@@ -217,6 +217,8 @@ export function bodyOf(q: BellyRow, hot: readonly Strip[]): { x: number; width: 
 }
 /** `spares`: ledges that are not there yet, for the crowns */
 export interface StickLaid extends StickRow { spares: readonly number[]; /** the bellies' own ledges, in their order */ bellyIds: readonly number[] }
+/** the words he is told, by Dot in the game and as a line on the toy page (StickPiece.line) */
+export const SAYS = { thumb: 'Flick up and leave your thumb there.', pull: 'Pull down. Higher!', low: 'Low rock. Stay low!' } as const;
 export const STICK_SPARES = 16;
 /** a tree: how long it grows (s); how tall and wide from a stump and from a whole stick (px); he takes a stick this near (off a tree: anywhere under its crown), this soon after it stands */
 export const TREE = { /** a stick pushed in deep on its crown makes a small tree shoot up a bit (px), never over a tall one: who keeps at it gets there, who brings a fresh stick is there sooner */ shoots: 8, /** pushed in deep on its crown it springs with him, so much more (px): from a full-grown one the wall's edge was 24 px under the top of his flight, and a late hand came down beside it again and again */ springs: 36, /** ... and at its foot he is thrown so far over its crown (px) */ roots: 34, grows: 0.55, low: 98, high: 172, narrow: 130, wide: 236, reach: 60, snaps: 0.22, snapsNew: 0.12, crown: 22 } as const;

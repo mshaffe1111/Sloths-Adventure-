@@ -7,7 +7,7 @@ import { inW9, wearW9 } from '../w9Paint.ts';
 import { sound } from '../audio.ts';
 import { PHYS } from '../physics.ts';
 import { speedFor } from '../sneeze.ts';
-import { BELLY, ENOUGH, ENOUGH2, TREE, JOINS, NESTLE, gaspOf, FRIEND, FULL, HEAD, SHADE, ROLLS, STICK, airOf, riseOf, bellyRise, bodyOf, friendAt, newStick, shareOf, stepStick, LOW, HOME, homeAt, homeLong, wayHome, type HomeHop, type StickLaid, type StickRun } from '../stick.ts';
+import { BELLY, ENOUGH, ENOUGH2, TREE, JOINS, NESTLE, gaspOf, FRIEND, FULL, HEAD, SHADE, ROLLS, STICK, airOf, riseOf, bellyRise, bodyOf, friendAt, newStick, shareOf, stepStick, LOW, SAYS, HOME, homeAt, homeLong, wayHome, type HomeHop, type StickLaid, type StickRun } from '../stick.ts';
 import { drawBasin, drawBasinFront, drawBellyTurned, drawCarried, drawEarth, drawOnStick, drawShade, drawSprout, drawStanding, drawTree, pegUp, stampChip, stampPuff, warmStick } from '../stickArt.ts';
 import { askLookback } from '../heatArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
@@ -92,6 +92,20 @@ export class StickPiece implements StagePiece {
   private gathers = -9;
   /** "Pull down. Higher!": when it was said and where (WORD): at the high step till he is over it, and to who knows how and only holds on */
   readonly said: Array<{ t: number; x: number }> = [];
+  /** what he is told just now (stick.ts SAYS): at the high step the pull, till he is over it; at the first low rock to stay low, and again to who has knocked his head at the same one twice; and who has a stick and does not bounce what a thumb does */
+  line: string | null = null;
+  private lowAt = -99;
+  private tells(host: PieceHost) {
+    const T = this.row.teach, x = host.player.x, was = this.line; this.line = null; if (!T) return;
+    if (x > T.x0 && x < T.x1 && !this.log.some((l) => l.x > T.x1)) this.asked(x, true);
+    const first = this.row.roofs?.find((q) => q.mild), sent = this.bumps.filter((b) => b.sends), last = sent[sent.length - 1];
+    if (this.lowAt < 0 && first && x > first.x0 - 190 && x < first.x1) this.lowAt = this.now;
+    if (last && last.t > this.lowAt + WORD.stays && sent.filter((b) => Math.abs(b.x - last.x) < 700).length === 2) this.lowAt = this.now;
+    // (once, for six seconds, on the first ground only: never on the walls behind it and never at the door; the lead, 12-25)
+    const took = this.log.find((l) => l.what === 'takes'), since = took ? this.now - took.t : 0;
+    this.line = this.now - this.lowAt < WORD.stays ? SAYS.low : this.asks ? SAYS.pull : took && x < T.x1 && since > 6 && since < 12 && !this.log.some((l) => l.what === 'throws' || l.what === 'deep') ? SAYS.thumb : null;
+    if (this.line && this.line !== was) host.say?.(this.line);
+  }
   /** he last went up out of a push of his own */
   private well = -99;
   get asks(): boolean { return !!this.said.length && this.now - this.said[this.said.length - 1].t < WORD.stays && this.well < this.said[this.said.length - 1].t; }
@@ -124,7 +138,7 @@ export class StickPiece implements StagePiece {
   private sat = 0;
   /** the ground each bed of soft earth lies on */
   private readonly beds: Array<readonly [number, number]> = [];
-  constructor(readonly row: StickLaid, private readonly easy: boolean, private readonly hot: ReadonlyArray<{ x0: number; x1: number; y: number }> = []) {
+  constructor(readonly row: StickLaid, readonly easy: boolean, private readonly hot: ReadonlyArray<{ x0: number; x1: number; y: number }> = []) {
     this.hots = easy ? STICK.easyHots : STICK.hots;
     this.run = newStick(this.hots, !row.stands?.length);
     this.big = (row.bellies ?? []).map((q) => ({ x: q.x, from: q.x, to: q.x, t: -1, snug: false, eye: 0, seek: 0 }));
@@ -164,6 +178,7 @@ export class StickPiece implements StagePiece {
     this.breathe(host);
     this.belly(dt, host);
     this.dazed(dt, host);
+    this.tells(host);
     this.feet(dt, host);
     this.comes(dt, host);
     this.intoShade(dt, host);
@@ -171,7 +186,7 @@ export class StickPiece implements StagePiece {
     const p = host.player, r = this.run, held = p.climbing || p.hanging || p.isVineSwinging, rises = this.was && !p.grounded && p.vy < -120 && !held;
     if (held && r.on) r.on = false;
     const hands = host.hands?.(r.on || (rises && r.has)) ?? { held: false, pull: false };
-    this.was = p.grounded; this.held = hands.held;
+    this.was = p.grounded; this.held = hands.held; if (p.grounded) this.floorY = p.y;
     // (under a low roof there is no higher: a pull there only knocks his head, and burns two; ENG-BOTS2)
     // (... in the heat. Where a pull knocks him off for good, on Normal, it is his own: he has seen it, and looks up before he pulls; the lead, 12-28)
     const rock = this.rockOver(p.x, p.y);
@@ -181,6 +196,8 @@ export class StickPiece implements StagePiece {
     if (r.on && this.spots >= STICK.stuck && Math.abs(p.x - this.spotX) < 40 && r.touch <= 0 && p.vy > 0 && !r.pull) { this.spots = 0; if (this.easy && !rock) hands.pull = shows = true; }
     for (const ev of stepStick(r, dt, hands, { grounded: p.grounded, rises, hot: this.hotAt(host, p.x, p.y), soft: this.softAt(p.x, p.y) }, p.vx, this.hots)) {
       this.log.push({ t: host.t, what: ev.what === 'throws' && ev.deep ? 'deep' : ev.what, x: p.x, y: p.y, n: r.left });
+      // (up on it under a low rock: a low hop, as every one there. His whole jump took him over the wall, and nobody needed the little one)
+      if (ev.what === 'on' && rock?.low) p.vy = Math.max(p.vy, -speedFor(Math.max(8, LOW.hop - (this.floorY - p.y)), PHYS.gravUp, dt));
       if (ev.what === 'pull') { sound.playWhoosh(); this.gathers = host.t; this.own = !shows; }
       else if (ev.what === 'lands') { this.count(host.steer ?? 0, !!ev.deep, p.x, p.y); if (this.spots >= 1 && this.pushHelps(host)) this.asked(p.x); this.waits(host); this.between(p.x, p.y); if (ev.deep) this.shoots(host); if (ev.hot && !ev.soft) { this.burst(p.x + p.facing * 13, p.y, ev.deep ? 5 : 3, true); this.chip(p.x + p.facing * 13, p.y - 8, p.facing * -70, -190); if (ev.deep) this.chip(p.x + p.facing * 13, p.y - 8, p.facing * 55, -150); if (r.left === 1) { sound.playLog(); this.burst(p.x + p.facing * 13, p.y - 20, 6, true); } } if (ev.soft) { this.bud = 0.55; sound.playLeafPickup(); } }
       else if (ev.what === 'throws') {
@@ -273,6 +290,9 @@ export class StickPiece implements StagePiece {
   /** a long way up, and down: the picture holds him and the belly he can come down on next (or the basin), so he can choose where */
   private frame(host: PieceHost) {
     const p = host.player;
+    // (before a low rock, while he still decides: the rock over her, and that it goes on, are in the picture. Upright only its edge was; the lead, 12-28)
+    const low = this.row.roofs?.find((q) => q.low && p.x > q.x0 - 340 && p.x < q.x0 + 60 && p.y > q.y && p.y < q.y + 500);
+    if (low && (p.grounded || this.run.on)) { BOX.x0 = p.x - 60; BOX.x1 = Math.max(p.x + 60, Math.min(low.x0 + 190, p.x + 390)); BOX.y0 = Math.min(p.y - 110, low.y - 30); BOX.y1 = Math.max(p.y, low.y + 240) + 24; host.frame(BOX); }
     // (and from a high edge: who lies down there is in the picture before he goes)
     const deep = !this.aloft && this.splash < 0 && this.row.bellies?.find((o) => !o.size && o.x > p.x && o.x < p.x + 460 && o.y > p.y + 230 && o.y < p.y + 700);
     if (deep) { BOX.x0 = p.x - 60; BOX.x1 = deep.x + 70; BOX.y0 = p.y - 90; BOX.y1 = deep.y + 20; host.frame(BOX); host.focus(BOX); }
@@ -349,6 +369,8 @@ export class StickPiece implements StagePiece {
   private bonkV = 0;
   /** the low rock over him here */
   private rockOver(x: number, y: number) { return this.row.roofs?.find((q) => x + 19 > q.x0 && x - 19 < q.x1 && y > q.y && y < q.y + 700); }
+  /** the ground he stood on last */
+  private floorY = 0;
   /** how small he makes himself under a low rock (0..1) */
   private small = 0;
   /** he pushed himself up, and has not been down since */
@@ -559,6 +581,10 @@ export class StickPiece implements StagePiece {
     if (all) host.fell?.();
   }
   holdsHim(): boolean { return !!this.home || !!this.daze; }
+  /** where he comes down counts here: hot ground under him or right before him, a low rock over him, one of them who lies near (the pace meter asks: wayMovers.ts) */
+  asksOf(x: number, y: number): boolean {
+    return this.hot.some((h) => x > h.x0 - 160 && x < h.x1 && h.y > y - 60 && h.y < y + 700) || !!this.rockOver(x, y) || !!this.row.bellies?.some((q, i) => Math.abs(this.big[i].x - x) < 260 && q.y > y - 20 && q.y < y + 700);
+  }
   /** he is on his way there: it places him, step by step */
   places(host: PieceHost): boolean {
     const h = this.home; if (!h) return false;

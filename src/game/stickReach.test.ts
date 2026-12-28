@@ -22,10 +22,10 @@ for (const s of ['normal', 'easy'] as const) test(`9-1 (${s}): the level check g
   assert.deepEqual(validateStage(st).errors, []);
   assert.match(validateStage({ ...st, stick: undefined }).errors.join('\n'), lost);
   assert.match(but(st, () => ({ stands: [{ x: 1e6, y: G }], soft: [], bellies: [], bellyIds: [] })).join('\n'), lost, 'no sticks');
-  // (the last of the three lies a step short of a rock only a belly throws him over; and the wall in the field wants a tree)
+  // (the last of the three lies a step short of a rock only a belly throws him over; and the wall in the field wants a tree, or a push on her who lies before it)
   const no = (gone: (q: BellyRow) => boolean) => (q: StickLaid): Partial<StickLaid> => ({ bellies: q.bellies!.filter((b) => !gone(b)), bellyIds: q.bellyIds.filter((_, i) => !gone(q.bellies![i])) });
   assert.match(but(st, no((b) => T.bellies.some((x) => x === b.x))).join('\n'), lost, 'the three before the rock');
-  assert.match(but(st, (q) => ({ soft: q.soft.filter((b) => b.x0 < T.beds[2][0] || b.x0 > T.top[0]) })).join('\n'), lost, 'no earth before the wall');
+  assert.match(but(st, (q) => ({ ...no((b) => b.x === T.inWay)(q), soft: q.soft.filter((b) => b.x0 < T.beds[2][0] || b.x0 > T.top[0]) })).join('\n'), lost, 'no earth before the wall, and nobody there');
 });
 test('a petal is his where a throw brings him by it, and nowhere else: over a flat as high as a whole stick pushed in; over the ride down as high as the fall before it gives', () => {
   const st = laid('normal'), over = (x: number, floor: number, up: number) => stickTakes(st, x, floor - up, false), top = Math.round(riseOf(1, true));
