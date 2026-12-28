@@ -7,9 +7,10 @@
  * In a cast string (storyDsl.ts) a figure is its CODE and a POSE:  `GR:water@.4`  `PH:hug_a@.5`  `GN:crack@.7<`. A pose is one frame (`code.pose` in CELS) or an ACT,
  * a short timed performance made of several frames (the General's war look melting into the plain sloth). Pure parts here are testable without a canvas.
  */
-import { trackAtlas } from './atlasLoader.ts';
+import { stopLoad, trackAtlas } from './atlasLoader.ts';
 import { CELS, CEL_ATLAS_SIZES, CEL_HD, type CelFrame } from './storyCelData.ts';
 import type { PoseKey } from './storyShots.ts';
+import { CRIER_PAGE, crierUnderReady, drawCrierUnder, letCrierUnderGo } from './crierUnder.ts';
 
 export { CELS, CEL_ATLAS_SIZES, CEL_HD };
 export type { CelFrame };
@@ -178,6 +179,7 @@ function load(i: number) {
   const img = new Image();
   atlas[i] = img;
   trackAtlas(img, CEL_ATLAS_URLS[i], () => { ready[i] = true; }, () => { atlas[i] = null; ready[i] = false; });
+  if (i === CRIER_PAGE) crierUnderReady(); // [ENG-W6MUD]
 }
 /** start fetching the pages (cheap to call again); with no argument, all of them */
 export function warmCels(which: number[] = CEL_ATLAS_SIZES.map((_, i) => i)) {
@@ -249,6 +251,7 @@ export function drawCel(ctx: CanvasRenderingContext2D, key: string, x: number, y
     if (src) ctx.drawImage(src, 0, 0, c.w, c.h, -dw / 2, oy, dw, dh);
     else ctx.drawImage(img, c.x, c.y, c.w, c.h, -dw / 2, oy, dw, dh);
   } else {
+    drawCrierUnder(ctx, key, -dw / 2, oy, kk); // [ENG-W6MUD]
     ctx.drawImage(img, c.x, c.y, c.w, c.h, -dw / 2, oy, dw, dh);
   }
   ctx.restore();
@@ -258,8 +261,10 @@ export function drawCel(ctx: CanvasRenderingContext2D, key: string, x: number, y
 /** a story has closed: let the cel pages go (they load again for the next one; a stage that draws cels warms its own) */
 export function releaseCels() {
   for (let i = 0; i < atlas.length; i++) {
+    stopLoad(atlas[i]);
     atlas[i] = null;
     ready[i] = false;
   }
   fade.clear();
+  letCrierUnderGo(); // [ENG-W6MUD]
 }

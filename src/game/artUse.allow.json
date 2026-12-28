@@ -624,30 +624,6 @@
   "why": "unused on 2026-10-31 (start of the gate)"
  },
  {
-  "id": "src/assets/w6to10/gemini/story18-squirrels.json#shocked",
-  "owner": "story owner / lead",
-  "world": "story/characters",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/assets/w6to10/gemini/story18-squirrels.json#hammering",
-  "owner": "story owner / lead",
-  "world": "story/characters",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/assets/w6to10/gemini/story21-dot-flour.json#sneeze",
-  "owner": "story owner / lead",
-  "world": "story/characters",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/assets/w6to10/gemini/story21-dot-flour.json#sulk",
-  "owner": "story owner / lead",
-  "world": "story/characters",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
   "id": "src/assets/w6to10/gemini/w10c-set-dressing.json#weapon-rack",
   "owner": "w10-pieces helper",
   "world": "W10",

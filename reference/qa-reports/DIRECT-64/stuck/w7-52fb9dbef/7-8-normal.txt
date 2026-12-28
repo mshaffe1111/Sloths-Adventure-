@@ -1,0 +1,6 @@
+7-8 normal: 315 places, 6291 tries, 49 s, every place tried; 2 to look at
+   TRAP? x 540 to 1060, y 1530 to 1835 (34 places): 0 plain moves out; wild runs out: 0 of 12 by 0 ways, in a fresh game 0 of 12 by 0; in from 906, 1280
+   TRAP? x 459 to 1060, y 2080 to 2240 (31 places): 0 plain moves out; wild runs out: 0 of 12 by 0 ways, in a fresh game 0 of 12 by 0; in from 771, 1835 | 570, 1835
+   NOT TRIED, a rock stands there when the pieces are back: 771, 1685 | 786, 1280 | 776, 4925
+   SLIP into the wall 740-780 y1835-2090, 2x, first from 920, 2240
+rc 0

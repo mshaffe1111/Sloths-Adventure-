@@ -27,11 +27,13 @@ import { playRec, recFor, recForPuzzle, type Surface } from './sfxRec.ts';
 import { playSyllable, voiceReady } from './voiceBank.ts';
 import { Speech, voiceOf, type Tone } from './voiceLine.ts';
 import { playSting, STORY_STING_NAMES, stingDuck, stingVoices } from './stingers.ts';
-import { CALM, type MusicState } from './adaptive.ts';
+import { CALM, soundsUnder, type MusicState } from './adaptive.ts';
 import { DrumSchedule, type DrumBeat, type DrumKind } from './drum.ts';
 import { taiko, woodblock } from './instruments.ts';
 import { CueClock, HUM_LEVEL, SOFT_TONE, humVoice, type HumBuses } from './humVoice.ts';
 import { HumPointVoice } from './humPointVoice.ts';
+import { MonarchHum, type HumAt } from './monarchHum.ts'; // (DIRECT-65)
+import { lineFree, musicTurn } from './line.ts';
 import { STINGS } from './stingers.ts';
 import { busLevels, DEFAULT_MUSIC, DEFAULT_SFX } from './volumeCurve.ts';
 
@@ -99,6 +101,8 @@ export interface SceneOptions {
 /** minimum seconds between two plays of the same effect, so a held button or a coin spray never machine-guns */
 const MIN_GAP: Record<string, number> = { step: 0.17, flower: 0.035, leaf: 0.04, fruit: 0.05, whoosh: 0.07, jump: 0.06, hit: 0.04, climb: 0.3, land: 0.08, landing: 0.08, uiTap: 0.04, glide: 0.03 };
 
+/** so much of the tune is gone when his eyes are shut */
+export const SUNK = 0.78;
 export class Conductor {
   private ctx: AudioContext | null = null;
   private core: AudioCore | null = null;
@@ -196,6 +200,7 @@ export class Conductor {
           // (through the quiet places' own gain, quietBus.ts: the music can sink away and nothing else with it)
           this.quietBus = new QuietBus(core, this.wantQuiet);
           this.loops = new LoopPlayer(ctx, this.quietBus.input, m.manifest, m.musicUrl);
+          this.loops.line = musicTurn;
           if (this.wantTheme) this.startTheme(this.wantTheme, this.wantOpts, true);
         })
         .catch(() => {});
@@ -242,7 +247,7 @@ export class Conductor {
       .then((m) => {
         const need = new Set<string>();
         for (const n of STORY_STING_NAMES) for (const v of stingVoices(n)) for (const g of m.VOICE_GROUPS[v] ?? []) if (!core.orch.has(g)) need.add(g);
-        return need.size ? m.loadOrch(core, need) : undefined;
+        return need.size ? m.loadOrch(core, need, true) : undefined;
       })
       .catch(() => {});
   }
@@ -312,7 +317,8 @@ export class Conductor {
     void loops.play(rec, fade, !!opts.restart).then(() => {
       if (!opts.form || loops.playing !== rec) return;
       this.aheadTimer = setTimeout(() => {
-        if (loops.playing === rec) loops.prefetch(AFTER_STAGE);
+        // (and only once the line is nobody's: 1 MB, and he has the whole level to play before it is heard)
+        if (loops.playing === rec) void lineFree().then(() => { if (loops.playing === rec) loops.prefetch(AFTER_STAGE); });
       }, (fade + 1) * 1000);
     });
   }
@@ -330,7 +336,7 @@ export class Conductor {
         for (const n of Object.keys(STINGS)) for (const v of stingVoices(n)) voices.add(v);
         const need = new Set<string>();
         for (const v of voices) for (const g of m.VOICE_GROUPS[v] ?? []) need.add(g);
-        return m.loadOrch(core, need);
+        return m.loadOrch(core, need, true);
       })
       .catch(() => {});
   }
@@ -349,8 +355,10 @@ export class Conductor {
    * beat's mood. Only the fields given change; the music answers on its next bar line, with fades.
    */
   setMusicState(s: Partial<MusicState>) {
+    const was = soundsUnder(this.mstate.full).all;
     this.mstate = { ...this.mstate, ...s };
     this.loops?.setState(s);
+    if (soundsUnder(this.mstate.full).all !== was) this.applyVolumes(false);
   }
 
   get musicState(): MusicState {
@@ -381,9 +389,9 @@ export class Conductor {
 
   // ---- a quiet place (quietBus.ts, game/quietPlace.ts; ENG-W5E)
   private quietBus: QuietBus | null = null;
-  private wantQuiet = false;
+  private wantQuiet: boolean | number = false;
   /** the music sinks away (over about two seconds), or comes back. Asked every step: only a change does anything */
-  quiet(on: boolean) {
+  quiet(on: boolean | number) {
     this.wantQuiet = on;
     this.quietBus?.set(on);
   }
@@ -409,6 +417,21 @@ export class Conductor {
     g.cancelScheduledValues(t);
     g.setTargetAtTime(level, t, 0.04);
     g.setTargetAtTime(1, t + hold, release / 3);
+  }
+
+  private sunkAt = -1;
+  /**
+   * THE TUNE SINKS AS HIS EYES SHUT, and the night comes nearer (World 8; w8-sounds.md, ruled 12-23; DIRECT-65). `k`: how far they are shut, 0 to 1, asked every step; 0: it is back at once. A bar of
+   * that tune is as long as a whole sleep, so this goes by the lids and not by the bar. Not renewed (a pause, the stage over) it comes back by itself
+   */
+  sinkMusic(k: number) {
+    const core = this.core;
+    if (!core) return;
+    const t = core.ctx.currentTime, g = core.musicDuck.gain;
+    if (k <= 0) { if (this.sunkAt < 0) return; this.sunkAt = -1; g.cancelScheduledValues(t); g.setTargetAtTime(1, t, 0.12); return; }
+    if (this.sunkAt >= 0 && t - this.sunkAt < 0.1) return;
+    this.sunkAt = t;
+    g.cancelScheduledValues(t); g.setTargetAtTime(1 - SUNK * Math.min(1, k), t, 0.09); g.setTargetAtTime(1, t + 0.4, 0.15);
   }
 
   // ------------------------------------------------------------------------------------------- ambience
@@ -482,7 +505,9 @@ export class Conductor {
     // the recorded set (sfxRec.ts) plays everything it covers, with its own takes, gaps and caps
     const rec = recFor(name, arg, this.surface);
     if (rec) {
-      playRec(core, rec);
+      // (a flag's chime goes further down than the rest as the music thins: adaptive.ts soundsUnder)
+      const under = soundsUnder(this.mstate.full);
+      playRec(core, rec, name === 'checkpoint' ? { db: under.chime - under.all } : undefined);
       return;
     }
     if (!SFX[name]) return;
@@ -734,6 +759,14 @@ export class Conductor {
     (this.humPointVoice ??= new HumPointVoice(core)).set(level);
   }
 
+  /** the Night-Wing Monarch hums (monarchHum.ts; DIRECT-65): asked every step she does, silent by itself when nobody asks. Muted, hidden or not started: none is made, and one playing is let go */
+  private herHum: MonarchHum | null = null;
+  monarchHums(at: HumAt) {
+    const core = this.core;
+    if (!core || this.muted || core.ctx.state !== 'running') { this.herHum?.stop(); return; }
+    (this.herHum ??= new MonarchHum(core)).set(at, this.key());
+  }
+
   setMuted(m: boolean) {
     this.muted = m;
     writeStr(KEY_MUTED, String(m));
@@ -771,15 +804,15 @@ export class Conductor {
     set(core.master.gain, this.muted ? 0 : this.ducked ? 0.25 : 1);
     // (the sliders on an even-decibel bar; the louder one is the overall level, set after the dynamics, the other the balance before
     // them: volumeCurve.ts, R-165.125)
-    const lv = busLevels(this.musicVol, this.sfxVol);
+    const lv = busLevels(this.musicVol, this.sfxVol), under = 10 ** (soundsUnder(this.mstate.full).all / 20);
     set(core.out.gain, lv.out);
     set(core.music.gain, MUSIC_LEVEL * lv.music);
-    set(core.sfx.gain, SFX_BUS * lv.sfx);
+    set(core.sfx.gain, SFX_BUS * lv.sfx * under);
     set(core.amb.gain, (this.paused ? 0.18 : 0.6) * lv.sfx);
     // the reverb and echo tails follow the same volumes as the dry sound
     set(core.sends.music.gain, lv.music);
     set(core.musicEchoSend.gain, lv.music);
-    set(core.sends.sfx.gain, lv.sfx);
+    set(core.sends.sfx.gain, lv.sfx * under);
     set(core.sends.amb.gain, (this.paused ? 0.3 : 1) * lv.sfx);
   }
 

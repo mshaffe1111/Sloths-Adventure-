@@ -7,6 +7,7 @@ test('every plant in every world pool is in the atlas, and a pool has no repeats
   for (const [w, pool] of Object.entries(WORLD_PLANTS)) {
     assert.equal(pool.length, 12, `world ${w}`);
     assert.equal(new Set(pool).size, 12, `world ${w} repeats a plant`);
+    assert.ok(!pool.includes(20), `world ${w}: plant 20 is half a leaf`);
     for (const n of pool) assert.ok(PLANT_FRAMES['p' + n], `world ${w}: p${n} missing`);
   }
 });

@@ -6,10 +6,12 @@ import { TAKE_DB, BED_DB } from './sfxRecLevels.ts';
 import { ENEMY_ORDER, hitArg, MATERIALS } from './combat.ts';
 import { AMB_SHOTS, AMB_WORLD, AMBIENT_TYPES } from './ambience.ts';
 
-// the takes are packed in takes.mp3 (tools/audio/sfxv1/pack.py); the beds are their own files
-const pack = fs.readFileSync(new URL('../assets/sfxrec/takes.mp3', import.meta.url));
-const headLen = pack.readUInt32LE(0);
-const packed = JSON.parse(pack.subarray(4, 4 + headLen).toString('utf8')) as Array<[string, number]>;
+// the takes are in two packs, takes-his.mp3 and takes-rest.mp3 (tools/audio/sfxv1/pack.py); the beds are their own files
+const packs = ['his', 'rest'].map((w) => {
+  const pack = fs.readFileSync(new URL(`../assets/sfxrec/takes-${w}.mp3`, import.meta.url)), headLen = pack.readUInt32LE(0);
+  return { pack, headLen, packed: JSON.parse(pack.subarray(4, 4 + headLen).toString('utf8')) as Array<[string, number]> };
+});
+const packed = packs.flatMap((p) => p.packed);
 const beds = fs.readdirSync(new URL('../assets/sfxrec/', import.meta.url)).filter((f) => /^bed\d+_\d+\.mp3$/.test(f));
 const files = [...packed.map(([n]) => n), ...beds];
 const takes = (fx: string) => files.filter((f) => new RegExp(`^${fx}_\\d+\\.mp3$`).test(f)).length;
@@ -46,7 +48,7 @@ test('every effect the game asks for has recorded takes, and every take its leve
 const OWN = ['jump', 'doubleJump', 'megaPunch', 'flower', 'leaf', 'fruit', 'heart', 'superHeart', 'relic', 'critter', 'hurt', 'eagle', 'climb', 'checkpoint', 'oneUp', 'uiTap', 'uiConfirm', 'uiBack',
   'pauseIn', 'pauseOut', 'respawn', 'vine', 'rock', 'rockWarn', 'windChime', 'bounce', 'log', 'crumble', 'thorns', 'gate', 'bossSlam', 'bossTell', 'glide', 'power', 'star', 'landing', 'splash'];
 /** ... and these borrow another's, on purpose: who, and whose. Nobody but `knock` sounds like the log */
-const BORROWED: Readonly<Record<string, string>> = { punch: 'swish', kick: 'swish', whoosh: 'swish', shrine: 'pz_solved', bossAppear: 'bossSlam', land: 'landing', knock: 'log', stoneMoves: 'crumble', stoneClick: 'pz_press', rockFalls: 'rock', stoneDoor: 'crumble', giantFist: 'hit_generic' };
+const BORROWED: Readonly<Record<string, string>> = { punch: 'swish', kick: 'swish', whoosh: 'swish', shrine: 'pz_solved', bossAppear: 'bossSlam', land: 'landing', knock: 'log', stoneMoves: 'crumble', stoneClick: 'pz_press', rockFalls: 'rock', stoneDoor: 'crumble', giantFist: 'hit_generic', sniff: 'ko_ocelot' };
 
 test('every effect plays its OWN recording (from 11-15 to 12-24 the jump, the petal, his hurt and 23 more all played the log knock: its case stood in the middle of their list)', () => {
   const arg = (n: string) => (n === 'bossTell' ? 1 : undefined);
@@ -107,10 +109,10 @@ test('every place has its recorded bed and level, and its one-shots exist', () =
   }
 });
 
-test('the recorded set stays small: under 3 MB in all, no take over 200 KB, and the pack adds up', () => {
-  let total = pack.length;
+test('the recorded set stays small: under 3 MB in all, no take over 200 KB, and each pack adds up', () => {
+  let total = packs.reduce((a, p) => a + p.pack.length, 0);
   for (const [n, len] of packed) assert.ok(len < 200_000, `${n}: ${len}`);
-  assert.equal(4 + headLen + packed.reduce((a, [, n]) => a + n, 0), pack.length);
+  for (const { pack, headLen, packed: own } of packs) assert.equal(4 + headLen + own.reduce((a, [, n]) => a + n, 0), pack.length);
   for (const f of beds) {
     total += fs.statSync(new URL(`../assets/sfxrec/${f}`, import.meta.url)).size;
   }

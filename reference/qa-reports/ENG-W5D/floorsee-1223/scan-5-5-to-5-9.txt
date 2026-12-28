@@ -1,0 +1,33 @@
+5-6 upright normal 160 stretches of 98 solids, 36 shut and not judged, 170 s
+LOOK 5-6 upright easy x 22998 to 23126, y 978, moss_stone solid #56 with 0.57, under its top: protoArt.ts drawGroundChunks 100%
+5-6 upright easy 156 stretches of 98 solids, 35 shut and not judged, 176 s
+5-6 sideways normal 160 stretches of 98 solids, 36 shut and not judged, 216 s
+5-6 sideways easy 156 stretches of 98 solids, 35 shut and not judged, 227 s
+5-7 upright easy 227 stretches of 166 solids, 11 shut and not judged, 169 s
+5-7 upright normal 217 stretches of 164 solids, 11 shut and not judged, 178 s
+5-7 sideways easy 227 stretches of 166 solids, 11 shut and not judged, 161 s
+5-7 sideways normal 217 stretches of 164 solids, 11 shut and not judged, 172 s
+LOOK 5-8 upright normal x 8308 to 8396, y 1515, branch fragile #37 with 0.35, under its top: w5MoonLook.ts put 54%
+RED 5-8 upright normal x 9863 to 9951, y 1522, branch fragile #44 with 0.03, under its top: w5MoonLook.ts put 100%
+LOOK 5-8 upright normal x 11293 to 11373, y 1725, branch fragile #51 with 0.21, under its top: w5MoonLook.ts put 67%
+RED 5-8 upright normal x 25181 to 25413, y 828, moss_stone solid #85 with 0.00, under its top: w5MoonLook.ts put 41%
+5-8 upright normal 200 stretches of 182 solids, 63 shut and not judged, 5 never stood still, 174 s
+LOOK 5-8 upright easy x 11880 to 12216, y 1460, branch solid #42 with 0.53, under its top: protoArt.ts drawBranchArt 76%
+RED 5-8 upright easy x 25181 to 25413, y 828, moss_stone solid #88 with 0.00, under its top: w5MoonLook.ts put 41%
+LOOK 5-8 upright easy x 12634 to 12730, y 1373.1775000000002, kit solid #146 seen 0.52, under its top: scenery.ts drawFitted 100%
+5-8 upright easy 211 stretches of 175 solids, 33 shut and not judged, 15 never stood still, 245 s
+LOOK 5-8 sideways normal x 8308 to 8396, y 1515, branch fragile #37 with 0.42, under its top: w5MoonLook.ts put 54%
+LOOK 5-8 sideways normal x 9863 to 9951, y 1522, branch fragile #44 with 0.42, under its top: w5MoonLook.ts put 100%
+LOOK 5-8 sideways normal x 11293 to 11373, y 1725, branch fragile #51 with 0.34, under its top: w5MoonLook.ts put 66%
+LOOK 5-8 sideways normal x 25181 to 25413, y 828, moss_stone solid #85 with 0.59, under its top: protoArt.ts drawGroundChunks 54%
+5-8 sideways normal 200 stretches of 182 solids, 63 shut and not judged, 12 never stood still, 220 s
+LOOK 5-9 upright normal x 660 to 724, y 4806, moss_stone solid #4 with 0.53, under its top: protoArt.ts drawGroundChunks 100%
+LOOK 5-9 upright normal x 970 to 1170, y 4671, moss_stone solid #6 with 0.54, under its top: protoArt.ts drawGroundChunks 100%
+LOOK 5-9 upright normal x 2120 to 2200, y 2910, moss_stone solid #35 with 0.57, under its top: protoArt.ts drawBranchArt 96%
+LOOK 5-9 upright normal x 2200 to 2296, y 2805, moss_stone solid #37 with 0.50, under its top: protoArt.ts drawBranchArt 100%
+LOOK 5-9 upright normal x 6240 to 6501, y 909, moss_stone solid #67 with 0.58, under its top: protoArt.ts drawBranchArt 66%
+5-9 upright normal 96 stretches of 79 solids, 20 shut and not judged, 102 s
+5-5 upright normal 93 stretches of 65 solids, 8 shut and not judged, 93 s
+5-5 upright easy 96 stretches of 65 solids, 8 shut and not judged, 95 s
+5-5 sideways normal 93 stretches of 65 solids, 8 shut and not judged, 115 s
+5-5 sideways easy 96 stretches of 65 solids, 8 shut and not judged, 122 s

@@ -1,0 +1,10 @@
+const R='/tmp/claude-0/s/017655336675/scratchpad/wt-ft/src/game/';
+await import(R+'headlessDom.ts'); const { RealPlay, levelConfig } = await import(R+'realPlay.ts'); const { setDifficulty } = await import(R+'difficulty.ts');
+/** put back at each flag by the engine's own lost life, the thumb held the way the level goes and nothing else: how soon is he down again? */
+const [w0, w1] = [Number(process.argv[2]), Number(process.argv[3])]; let n = 0, bad = 0; const list: string[] = [];
+for (let w = w0; w <= w1; w++) for (let i = 1; i <= 10; i++) for (const set of ['normal','easy'] as const) { const id = `${w}-${i}`; setDifficulty(set); let r: any; try { r = new RealPlay(id, 1, levelConfig(id)); } catch (e) { console.log(id, set, 'not built', String((e as Error).message).slice(0,80)); continue; }
+  const e = r.e as any, cps = r.stage.checkpoints ?? [], tr = e.mode?.travel ?? 'right'; if (!['right','left'].includes(tr)) { continue; }
+  for (const c of cps) { n++; r.stand(c.x, c.y); r.safe = false; e.isGameOver = false; r.died = false; e.checkpoint = { x: c.x, y: c.y }; const pad = tr === 'left' ? { left: true } : { right: true }; for (let f = 0; f < 3; f++) r.frame(pad); r.died = false; const hp0 = r.p.maxHp; r.p.hp = hp0;
+    try { e.respawnAtCheckpoint('pit'); } catch (q) { console.log(id, 'respawn', String(q).slice(0,80)); break; } let t = -1, how = ''; const y0 = r.p.y; for (let f = 0; f < 150; f++) { const x = r.p.x, y = r.p.y; r.frame(pad); if (r.died) { t = f/30; how = 'a life'; break; } if (Math.hypot(r.p.x - x, r.p.y - y) > 130) { t = f/30; how = 'set back'; break; } if (r.p.hp < hp0) { t = f/30; how = 'a heart'; break; } }
+    if (t >= 0 && t <= 3) { bad++; list.push(`${id} ${set} flag at ${Math.round(c.x)}, ${Math.round(c.y)}: ${how} after ${t.toFixed(1)} s at x ${Math.round(r.p.x)}`); } } }
+console.log(`worlds ${w0}-${w1}: ${n} flags (levels that go right or left), down again within 3 s at ${bad}`); console.log(list.join('\n')); process.exit(0);

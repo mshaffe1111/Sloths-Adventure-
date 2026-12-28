@@ -69,6 +69,8 @@ test('the open door calls only while he is on its own floor, in every stage of e
   for (const l of generateAllLevels()) {
     const st = generateStage({ ...l, unlocked: true }, 'normal'), c = st.collectibles.find((q) => q.type === 'exit_totem');
     if (!c) continue;
+    // (a level of rounds, 8-10: the last round ends it, and its shrine hangs unseen behind the last wood's far trunk, where nobody can stand to read anything: that is what is asked of it)
+    if (st.monarch) { assert.ok(c.x > Math.max(...st.monarch.map((r) => r.x1)), `${l.id}: its shrine is past the last wood`); continue; }
     doors++;
     const own = doorFloor(st.platforms, c.x, c.y);
     assert.ok(own && Math.max(c.x - own.x0, own.x1 - c.x) >= 90, `${l.id}: the door's floor is found, with a walk on it to read the words by`);

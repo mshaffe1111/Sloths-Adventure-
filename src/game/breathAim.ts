@@ -15,6 +15,12 @@
  * the respawn clip drowned on its second try). Nothing else on the clock moves (1-4's pods, 1-6's vine snakes are no floor that goes;
  * a snap stone's bar is a floor that stays and bites, read by its creak: INT-13b).
  *
+ * AND FOR WHO KEEPS DROWNING THERE (BREATH_HELP; the lead, 12-25). The breath as laid has room for a run over the pads, and for no more than
+ * about 0.35 s of standing on each: a child who looks for 0.3 s on every pad was just too late at the last one, and since every try meets the
+ * same whole breath, he was too late there every time (2-2's first breathing pond on Normal, on the page, upright and sideways: 10 falls of 10
+ * tries, in 12 plays of 12; reference/qa-reports/ENG-BOTS2/beat-pond/README.md). So the row counts his falls: after the 2nd its pads stay up
+ * longer, after the 4th longer still. Until then nothing is changed. Easy's breath is already that long: it gets nothing more.
+ *
  * Pure (no canvas, no engine, no stage ids): what is a breathing row and where it stands come from the platforms.
  */
 import type { StageClock } from './clock.ts';
@@ -29,6 +35,30 @@ export const BREATH_AIM = {
   lead: 0.1,
 } as const;
 
+export const BREATH_HELP = {
+  /** after this many put-backs at one row its pads stay up `more` times as long, until the stage starts again (the last that fits) */
+  steps: [{ after: 2, more: 1.5 }, { after: 4, more: 2 }],
+  /** a fall this far from one of its pads at the most is a fall at that row (px: the widest hop onto it, PAD_FAIR.reach) */
+  near: 160,
+} as const;
+
+/** a platform that is a pad of a breathing row (breathsAhead says which are not) */
+const breathes = <P extends Pick<Platform, 'pad'>>(q: P): q is P & { pad: NonNullable<Platform['pad']> } => q.pad?.by === 'beat' && q.pad.on !== 'bites' && !q.pad.bar;
+
+/** the clock of the breathing row he fell at, x the place he fell; null: at none */
+export function breathFellAt(platforms: ReadonlyArray<Pick<Platform, 'x' | 'width' | 'pad'>>, x: number): string | null {
+  let best: string | null = null, off: number = BREATH_HELP.near;
+  for (const q of platforms) {
+    if (!breathes(q)) continue;
+    const d = Math.max(q.x - x, x - (q.x + q.width), 0);
+    if (d <= off) { best = q.pad.clock; off = d; }
+  }
+  return best;
+}
+
+/** how many times as long the pads of a row stay up after `falls` put-backs there (1: as laid) */
+export const breathMore = (falls: number): number => BREATH_HELP.steps.reduce((m, s) => (falls >= s.after ? s.more : m), 1);
+
 /** a row aimed at a put-back, watched until he arrives: its clock, where its mark is, when he was put back and the soonest he could come */
 export interface BreathWatch { clock: string; mark: number; from: number; soonest: number }
 
@@ -39,7 +69,7 @@ export function breathsAhead(platforms: readonly Platform[], fromX: number, reac
     // (a snap stone, pad { by: 'beat', on: 'bites' } (rideLay.ts, ENG-25b), is a floor that stays and bites on four, never a row that
     // breathes: its bar is the stage's own, read by its creak, and is never moved: INT-13b, breathAim.test.ts 'a SNAP STONE row')
     // (nor a pad that keeps the stage bar, Pad.bar: a lit cap on a tempo stage is on the stage's ONE, never re-aligned at a put-back, ENG-34A)
-    if (q.pad?.by !== 'beat' || q.pad.on === 'bites' || q.pad.bar) continue;
+    if (!breathes(q)) continue;
     const dist = q.x - fromX;
     if (dist < 0 || dist > reach) continue;
     const had = near.get(q.pad.clock);

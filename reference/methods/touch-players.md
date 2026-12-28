@@ -1,0 +1,8 @@
+# Method: a script that plays a level by touch on the page (DIRECT-63, 12-24)
+The players: `tools/testlink/*play.mjs`, `tools/engine/d75fingers.mjs` and whatever else sends `Input.dispatchTouchEvent`.
+1. **On a slowed page the thumbs must live in the page.** A touch sent from outside goes page, node, browser, page: 0.10 s at full speed, 0.17 s at CPU x4 and at worst 1.2 s, while the game keeps its 30 steps a second. Three slow plays of 7-5 died of it, 15 falls each; with the thumbs inside 2 of 2 were out. No phone has that delay: such a play measures the script.
+2. **How `--inpage` does it** (`d75fingers.mjs`; always on with `--slow`): `page.evaluate` puts a small hand on `window`; it builds real `Touch` and `TouchEvent` objects, takes the element under the finger with `elementFromPoint` at the touchstart and keeps sending to that one, with every finger still down in `touches`. A flick is 3 moves in 60 ms by `setTimeout`. The player's own code calls the hand directly, never node.
+3. **Measure the hand before you believe a play:** the time from "flick" to "he leaves the ground", median and worst. Over 0.12 s: cure the hand first.
+4. **A player does not tidy up and does not flick while he lands.** One that turned him round hid a missing goodbye; one that flicked at touchdown lost 112 jumps and looked like a bad climb (`--hops` lists every flight, from which step to which).
+5. **When a play stops, the level is suspected first:** put a plain hand beside it (one flick every 1.2 s, held 200 ms), then the same spot by the engine, then say which of the two it was.
+6. **A shortcut into a level sets the friends and him on firm floor, and says so:** three set over a hole stood there for good, and it looked like a trap.

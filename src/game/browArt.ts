@@ -1,6 +1,7 @@
 /** THE BROW, DRAWN (brow.ts; pieces/browRoom.ts) in his own stone (holdStone.ts; ART-W6). Till that picture is in, gray: SCOUT-W7's drawing (design/v2/w7-brow-page/brow.js, af4694d67), x and y from the middle of the face's top at rest. Stand-ins */
 import { solidBand } from './backdropOpen.ts';
 import { canvasLost } from './canvasLost.ts';
+import { drawHeld } from './heldPicture.ts';
 import { holdBone, holdDim, holdDress, holdFade, holdFloor, holdLay, holdPut, holdSide, loadHold } from './holdStone.ts';
 import { angle, BEAD, beadAt, goldOf, BODY, breathOf, BROW, END, FACE, FLOOR, gripAt, LEDGE, levelOf, PARTS, topOf, WORDS, type BrowRun, type PartName } from './brow.ts';
 
@@ -127,8 +128,12 @@ export const browHides = (v: { x0: number; x1: number; y0: number; y1: number })
     // (under the floor's uneven foot there is a hairline)
     { x0: -E, x1: E, y0: FLOOR + 4, y1: FLOOR + 48 }]) : null;
 };
-/** the walls to each side, over what slides in from them */
+/** the walls to each side, over what slides in from them; in stone they never move: kept in squares (heldPicture.ts; ENG-LIGHT) */
 export function drawBrowWalls(c: Ctx, see: readonly number[] = [-9e3, 9e3, -960, 3e3]) {
+  if (loadHold()) drawHeld(c, WALLS_OF, { x0: see[0], x1: see[1], y0: see[2], y1: see[3] }, (g, q) => { browWalls(g, [q.x0, q.x1, q.y0, q.y1]); return true; }); else browWalls(c, see);
+}
+const WALLS_OF = {};
+function browWalls(c: Ctx, see: readonly number[]) {
   const H = FACE.hall / 2;
   if (loadHold()) {
     const [a, b, u, v] = [Math.max(see[0], -H - WALLS), Math.min(see[1], H + WALLS), Math.max(see[2], -960), Math.min(see[3], FLOOR + 900)];

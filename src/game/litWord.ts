@@ -24,6 +24,9 @@ export const LIT = {
   size: 56, padX: 26, padY: 17,
   /** near is near on its own floor, up or down a hop (px): a road that runs under it, or over it, is another place (DIRECT-64's 7-1) */
   hop: 110,
+  /** A DOOR'S LINTEL (READ-1 and the lead, 12-24: whole in the picture where he stands to go in, every last door of World 7): its middle so far over the door's floor, the slab in the place of the
+   *  gate's own top stone. Beside the door an upright phone cuts it; any higher, and sideways the progress bar lies over it, or the menu's leaf */
+  lintel: 158,
   /** it lights in (s) */
   rise: 0.45,
   /** at most this many letters */
@@ -50,6 +53,13 @@ export function stepWord(q: LitWordLaid, o: LitWordRun, dt: number, him: { x: nu
   if (over < 0) return false;
   o.u = Math.min(1, Math.max(0.001, over / LIT.rise));
   return was === 0;
+}
+/** the word on the lintel of the door at x, on this floor */
+export const overDoor = (word: string, x: number, floor: number): LitWordRow => ({ word, x, y: floor - LIT.lintel, near: 170 });
+/** how far over its floor the slab over a door begins (px): what the door itself says goes under it (sanctuaryDoor.ts); undefined: none hangs there */
+export function slabOver(rows: readonly Pick<LitWordRow, 'x' | 'y'>[], door: { x: number; floor: number }): number | undefined {
+  const under = rows.filter((q) => Math.abs(q.x - door.x) < 120 && q.y < door.floor).map((q) => door.floor - q.y - LIT.size / 2 - LIT.padY).filter((up) => up < 260);
+  return under.length ? Math.min(...under) : undefined;
 }
 /** what is wrong with a level's words */
 export function wordFaults(rows: readonly LitWordRow[], moments: ReadonlySet<string>, floors: Floors): string[] {

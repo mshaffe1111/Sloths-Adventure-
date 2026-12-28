@@ -13,11 +13,13 @@
  * Every draw returns false (draws nothing) until the world's sheet has loaded; stagePreload.ts asks for it with the world's kit.
  */
 import { trackAtlas } from './atlasLoader.ts';
+import { sheetAddress } from './sheetSkin.ts';
 import { GROUND_FRAMES, type GroundSheet } from './groundAtlasData.ts';
 import { FILL_TRIM } from './groundTrimData.ts';
 import { lookHash } from './artRoll.ts';
 import { canvasLost } from './canvasLost.ts';
 import { cropToBox } from './drawThrift.ts';
+import { isLean } from './lean.ts';
 
 type C = CanvasRenderingContext2D;
 
@@ -39,7 +41,7 @@ export function hasGround(w: number): boolean {
 }
 /** the address of a world's ground sheet */
 export function groundUrl(w: number): string {
-  return new URL(`../assets/ground/w${w}.webp`, import.meta.url).href;
+  return sheetAddress(w, 'ground'); // (its world's, or the level's own: sheetSkin.ts)
 }
 /** start a world's ground sheet loading; true once it is in */
 export function warmGround(w: number): boolean {
@@ -398,6 +400,10 @@ function depthBand(ctx: C, deep: GroundSheet['deep'], x0: number, x1: number, to
   }
 }
 
+/** where nothing grows: the level's hot ground (World 9, heatGround.ts; ART-W6, 12-25). The lip, with its moss and its flowers, is left out there: a piece paints that top itself. Said as a level begins, before its ground is baked */
+let barren: ReadonlyArray<{ x0: number; x1: number; y: number }> = [];
+export const setBarren = (rows: ReadonlyArray<{ x0: number; x1: number; y: number }>): void => { barren = rows; };
+export const isBarren = (x: number, y: number, by = 14): boolean => barren.some((q) => x > q.x0 - by && x < q.x1 + by && Math.abs(q.y - y) < 6);
 /** the top lip along x0..x1 with Pokey's walking line at y (repeats laid from the world's origin, so touching banks run on as one) */
 export function drawLip(ctx: C, w: number, x0: number, x1: number, y: number, view?: { x0: number; x1: number }): boolean {
   const s = sheet(w);
@@ -410,6 +416,8 @@ export function drawLip(ctx: C, w: number, x0: number, x1: number, y: number, vi
   const a = Math.max(x0, view ? view.x0 - LIP_W : -Infinity), b = Math.min(x1, view ? view.x1 + LIP_W : Infinity);
   const top = y - f.surf * h;
   if (offSquare(a, top, b, top + h)) return true;
+  const dry = barren.length ? barren.filter((q) => Math.abs(q.y - y) < 6 && q.x1 > a - LIP_W && q.x0 < b + LIP_W).sort((q, r) => q.x0 - r.x0) : barren;
+  if (dry.length) { ctx.save(); ctx.beginPath(); let from = a - LIP_W; for (const q of dry) { if (q.x0 + 6 > from) ctx.rect(from, top - 4, q.x0 + 6 - from, h + 8); from = Math.max(from, q.x1 - 6); } if (b + LIP_W > from) ctx.rect(from, top - 4, b + LIP_W - from, h + 8); ctx.clip(); }
   for (let x = Math.floor(a / LIP_W) * LIP_W; x < b; x += LIP_W) {
     if (offSquare(x, top, x + LIP_W + 0.6, top + h)) continue;
     const l = ls[((Math.round(x / LIP_W) % ls.length) + ls.length) % ls.length];
@@ -420,6 +428,7 @@ export function drawLip(ctx: C, w: number, x0: number, x1: number, y: number, vi
     const [src, bx, by] = lipTile(w, l, img);
     ctx.drawImage(src, sx - l.x + bx, sy - l.y + by, sw, sh, x, top + (sy - l.y) * k, LIP_W + 0.6, sh * k);
   }
+  if (dry.length) ctx.restore();
   return true;
 }
 
@@ -440,6 +449,15 @@ const UNDER_KEEP = 4;
 /** how fine an underside is baked (canvas px a world unit: the ground's squares are painted at about 2-3) */
 const UNDER_RES = 3;
 const underBakes = new Map<string, HTMLCanvasElement | null>();
+
+/** the part of a picture (`pw` x `ph` px, laid over `on`) that a square `box` of the ground sees: whole px of the picture and a few over, which the filter reads; null: none of it */
+export function partFor(box: { x0: number; y0: number; x1: number; y1: number }, on: { x: number; y: number; w: number; h: number }, pw: number, ph: number): { sx: number; sy: number; sw: number; sh: number; x: number; y: number; w: number; h: number } | null {
+  if (on.x > box.x1 || on.x + on.w < box.x0 || on.y > box.y1 || on.y + on.h < box.y0) return null;
+  const kx = pw / on.w, ky = ph / on.h, OVER = 8;
+  const sx = Math.max(0, Math.floor((box.x0 - on.x) * kx) - OVER), ex = Math.min(pw, Math.ceil((box.x1 - on.x) * kx) + OVER);
+  const sy = Math.max(0, Math.floor((box.y0 - on.y) * ky) - OVER), ey = Math.min(ph, Math.ceil((box.y1 - on.y) * ky) + OVER);
+  return { sx, sy, sw: ex - sx, sh: ey - sy, x: on.x + sx / kx, y: on.y + sy / ky, w: (ex - sx) / kx, h: (ey - sy) / ky };
+}
 
 /**
  * A bank's painted underside where open space lies under it (R-165.441, protoArt.ts drawBankArt): the lip's own turf underside (the moss
@@ -507,6 +525,12 @@ export function drawUnderside(ctx: C, w: number, key: string, x0: number, x1: nu
     }
   }
   if (!cv) return false;
+  // (ENG-LIGHT, lean: a square of the ground takes its own part of it; the whole of a wide one was read again for every square it crosses, 15 ms of a 20 ms square)
+  if (isLean() && paintBox) {
+    const q = partFor(paintBox, { x: x0, y: oy, w: W, h: H }, cv.width, cv.height);
+    if (q) ctx.drawImage(cv, q.sx, q.sy, q.sw, q.sh, q.x, q.y, q.w, q.h);
+    return true;
+  }
   ctx.drawImage(cv, x0, oy, W, H);
   return true;
 }

@@ -1,0 +1,11 @@
+/* PageWindows.tsx: with the HUD (z 35), and it takes no touch. Upright under the hearts, between the lives and the Menu leaf; sideways in the hearts' own row, in the middle */
+.page-windows { --p: min(28px, 6.6vw); position: fixed; z-index: 34; pointer-events: none; display: flex; align-items: center; gap: 9px; top: calc(env(safe-area-inset-top, 0px) + 56px); left: calc(50% + 22px); transform: translateX(-50%); }
+.page-windows span { display: flex; align-items: center; gap: 2px; }
+.page-windows span.now { gap: 3px; }
+.page-windows i { display: block; width: calc(var(--p) * .5); aspect-ratio: 84 / 71; background-repeat: no-repeat; filter: brightness(.42) saturate(.45) drop-shadow(0 0 1px #d9d2ff) drop-shadow(0 0 1px rgba(217, 210, 255, .7)); opacity: .92; }
+.page-windows span.now i { width: var(--p); }
+.page-windows i.read { filter: drop-shadow(0 1px 1px rgba(8, 8, 26, .7)); opacity: 1; }
+.page-windows i.glow { filter: brightness(.8) drop-shadow(0 0 3px #ffd98a) drop-shadow(0 0 7px #ffd98a); opacity: 1; animation: page-glow .5s ease-in-out infinite alternate; }
+@keyframes page-glow { from { transform: scale(1); } to { transform: scale(1.18); } }
+@media (orientation: landscape) { .page-windows { top: calc(env(safe-area-inset-top, 0px) + 14px); left: 50%; --p: 30px; } }
+@media (prefers-reduced-motion: reduce) { .page-windows i.glow { animation: none; } }

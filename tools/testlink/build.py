@@ -105,6 +105,18 @@ def pack_audio(dist: Path) -> None:
         (dist / 'index.html').write_text(html.replace('<head>', '<head>\n    ' + shim, 1))
 
 
+def own_files_only(dist: Path) -> int:
+    """the levels' lists (stage-files.json) name only what is a file of its own in this build: a sound now in a pack, a picture inlined, loses
+    its name and is never fetched ahead (the whole 15 MB pack would come for it). How many names are left"""
+    f = dist / 'stage-files.json'
+    if not f.exists():
+        return 0
+    lists = json.loads(f.read_text())
+    lists['files'] = [n if n and (dist / 'assets' / n).is_file() else '' for n in lists['files']]
+    f.write_text(json.dumps(lists, separators=(',', ':')))
+    return sum(bool(n) for n in lists['files'])
+
+
 def room_problems(dist: Path, max_files: int = MAX_FILES, min_room: int = MIN_ROOM, max_file_mb: float = MAX_FILE_MB) -> list:
     """what keeps this build from publishing with room to spare: over the cap, under MIN_ROOM free, or a file over MAX_FILE_MB"""
     out = []
@@ -175,7 +187,14 @@ def build_toy(toy: str, here: Path = HERE, first: str = '') -> int:
     bad = room_problems(dist)
     for b in bad:
         print(f'toy {toy}: FAIL: {b}')
+    # (the built page itself, opened and walked through both ways up: no picture it asks for may be missing without a word, toyblank.mjs)
+    if subprocess.run(['node', 'tools/testlink/toyblank.mjs', str(dist), toy], cwd=REPO).returncode:
+        bad = [*bad, 'pictures']
     size = sum(p.stat().st_size for p in dist.rglob('*') if p.is_file()) / 1e6
+    # (a picture the toy draws and the list leaves out is one empty pixel, and nothing says so: 8-6's leaf, 12-24. The page is opened and looked at)
+    if subprocess.run(['node', 'tools/testlink/blanks.mjs', str(dist)], cwd=REPO).returncode:
+        print(f'toy {toy}: FAIL: it draws pictures that are not in it (above)')
+        return 1
     print(f'toy {toy}: {count_files(dist)} files, {size:.0f} MB, largest {largest_mb(dist):.1f} MB -> {dist}/index.html (built only: not put anywhere)')
     return 1 if bad else 0
 
@@ -232,6 +251,7 @@ def main(argv: list, here: Path = HERE, build=vite_build, guard=main_guard) -> i
         return 1
     build()
     pack_audio(dist)
+    print(f'test link: {own_files_only(dist)} files of the levels can be fetched ahead')
     return finish(here, note)
 
 

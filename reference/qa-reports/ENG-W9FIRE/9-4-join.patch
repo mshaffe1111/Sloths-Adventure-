@@ -1,0 +1,313 @@
+diff --git a/src/components/mapWord.test.ts b/src/components/mapWord.test.ts
+index 431e63fc9..f5e727055 100644
+--- a/src/components/mapWord.test.ts
++++ b/src/components/mapWord.test.ts
+@@ -1,4 +1,4 @@
+-/** The word and the small picture beside a stage's number on the map: World 8 has its own (stagePlan.ts), every other world the word of its kind, as before */
++/** The word and the small picture beside a stage's number on the map: Worlds 8 and 9 have their own (stagePlan.ts), every other world the word of its kind, as before */
+ import '../game/headlessDom.ts';
+ import { strict as assert } from 'node:assert';
+ import { readFileSync } from 'node:fs';
+@@ -22,8 +22,13 @@ test('World 8: a word of its own for every level laid by hand, and for no other:
+   for (const l of mine) { const { word, icon } = l.map!; assert.ok(word.length <= 14 && !/sprint|race|\brun/i.test(word), `${l.id}: ${word}`); assert.ok((PAINTED_NAMES as readonly string[]).includes(icon) && icon !== 'sprint', `${l.id}: ${icon}`); }
+   assert.equal(new Set(mine.map((l) => l.map!.word)).size, mine.length);
+ });
++test('World 9 the same: every level laid by hand has its own word, no other has one, none twice, 14 letters at the most, each with a painted icon', () => {
++  const w = levels.filter((l) => l.worldIndex === 9), mine = w.filter((l) => DIRECT_LEVELS[l.id]); assert.ok(mine.some((l) => l.id === '9-4')); assert.deepEqual(w.filter((l) => l.map).map((l) => l.id), mine.map((l) => l.id));
++  for (const l of mine) { const { word, icon } = l.map!; assert.ok(word.length <= 14 && !/sprint|race|\brun/i.test(word), `${l.id}: ${word}`); assert.ok((PAINTED_NAMES as readonly string[]).includes(icon) && icon !== 'sprint', `${l.id}: ${icon}`); }
++  assert.equal(new Set(mine.map((l) => l.map!.word)).size, mine.length);
++});
+ test('every other world says the word of its kind, and the map asks the stage first, in all three places', () => {
+-  for (const l of levels) if (l.worldIndex !== 8) assert.equal(l.map, undefined, l.id);
++  for (const l of levels) if (l.worldIndex !== 8 && l.worldIndex !== 9) assert.equal(l.map, undefined, l.id);
+   assert.equal(STAGE_TYPES.sprint.label, 'Sprint');
+   const src = readFileSync(new URL('./WorldMap.tsx', import.meta.url), 'utf8'); assert.equal(src.match(/map\?\.word \?\?/g)?.length, 2); assert.equal(src.match(/map\?\.icon as PaintedName \| undefined\) \?\?/g)?.length, 1); assert.equal(src.match(/stageTypeInfo\([^)]*\)\.label/g)?.length, 1);
+ });
+diff --git a/src/components/stageClue.test.ts b/src/components/stageClue.test.ts
+index 325162d92..28133b9b3 100644
+--- a/src/components/stageClue.test.ts
++++ b/src/components/stageClue.test.ts
+@@ -1,6 +1,7 @@
+ /** The Stage Cleared card's find (stageClue.ts): its heading, and World 6's cards in the lead's words (12-23, reference/design/v2/w6-story.md). */
+ import { test } from 'node:test';
+ import assert from 'node:assert/strict';
++import { WORDS_94 } from '../game/direct/level94.ts';
+ import { stageSpec } from '../game/stagePlan.ts';
+ import { clueHeading, getStageClue, STAGE_CLUES } from './stageClue.ts';
+ 
+@@ -20,9 +21,10 @@ test("World 6's cards: what he finds is what its level left there, and no card h
+   const names = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((m) => stageSpec(6, m)?.name);
+   for (let m = 1; m <= 10; m++) assert.ok(!names.includes(STAGE_CLUES[`6-${m}`].title), `6-${m} ${STAGE_CLUES[`6-${m}`].title}`);
+ });
+-test("8-1's and 8-6's cards are true: nobody woke up is said to him who woke nobody, which is what its third star is for (SwoopPiece.star), and 8-1's tells who ran past the tied leaf of it (SunPiece.star); every other level says the same with any stars", () => {
++test("8-1's and 8-6's cards are true: nobody woke up is said to him who woke nobody, which is what its third star is for (SwoopPiece.star), and 8-1's tells who ran past the tied leaf of it (SunPiece.star), and 9-4's what its third star is for (LampRoadPiece.star); every other level says the same with any stars", () => {
+   assert.equal(getStageClue('8-6').title, 'Nobody Woke Up'); assert.deepEqual([getStageClue('8-6').icon, getStageClue('8-6', 2).icon, getStageClue('8-5').icon], ['moon', 'moon', undefined], 'no heart beside it: nobody can lose one there');
+-  for (const n of [1, 2]) { assert.ok(!/nobody woke/i.test(getStageClue('8-6', n).text)); for (const id of Object.keys(STAGE_CLUES)) if (id !== '8-6' && id !== '8-1') assert.equal(getStageClue(id, n), getStageClue(id), id); }
++  assert.deepEqual([getStageClue('9-4').title, getStageClue('9-4', 2).title], ['A Doormat', WORDS_94.less.title]); assert.equal(getStageClue('9-4', 2).text, WORDS_94.less.text);
++  for (const n of [1, 2]) { assert.ok(!/nobody woke/i.test(getStageClue('8-6', n).text)); for (const id of Object.keys(STAGE_CLUES)) if (id !== '8-6' && id !== '8-1' && id !== '9-4') assert.equal(getStageClue(id, n), getStageClue(id), id); }
+ });
+ 
+ test("a clue's own picture (8-4's jar) is the part of the sheet it says, and the sheet is as large as it says", async () => {
+diff --git a/src/components/stageClue.ts b/src/components/stageClue.ts
+index 08aa3f969..cf8b6a6a8 100644
+--- a/src/components/stageClue.ts
++++ b/src/components/stageClue.ts
+@@ -116,7 +116,7 @@ export const STAGE_CLUES: Record<string, StageClue> = {
+   '9-1': C('Pepper Air', 'The air tastes like pepper. Dot sneezes, and pretends she did not.'),
+   '9-2': C('Warm Rock', 'The rock is warm through your paws. Keep moving.'),
+   '9-3': C('Embers', 'Embers drift up through the canopy and go out in the leaves.'),
+-  '9-4': C('A Doormat', 'A doormat at the edge of the lava. WELCOME, it says, and then, smaller, GO AWAY.'),
++  '9-4': C('A Doormat', 'A doormat at the edge of the lava. WELCOME, it says, and then, smaller, GO AWAY.', { title: 'Seven Lanterns', text: 'Seven lanterns by the road, a flower in each. It flies to whoever lights it.' }),
+   '9-5': C('The Mountain Breathes', 'The vents breathe out, and in, and out. The mountain is asleep. Mostly.'),
+   '9-6': C('A Lantern Stake', 'An old lantern stake in the ash. The soldiers camped here weeks ago.'),
+   '9-7': C('Cooled Steps', 'The lava cooled into steps here, as if it wanted to help.'),
+diff --git a/src/game/direct/level94.ts b/src/game/direct/level94.ts
+index 8fbb987ce..830a1a51d 100644
+--- a/src/game/direct/level94.ts
++++ b/src/game/direct/level94.ts
+@@ -8,7 +8,7 @@
+  *   sides     11 the slow coal: a real throw into a real lamp; and who it was     12 a small spark comes with him, and lies down on the doormat
+  * Easy: the stair, the light's tunes and the five as they were before the second pass (the lead, 12-26 and 12-27)
+  */
+-import type { Beat, DirectLayout, Floor, Setting } from './lay.ts';
++import type { Beat, DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
+ import type { Lamp, LampStand, Meet } from '../lampRoad.ts';
+ import { TAP_MOMENTS } from '../pieces/tapCoalPiece.ts';
+ import { coalRow } from './coalHarness.ts';
+@@ -75,3 +75,5 @@ export function level94Layout(s: Setting): DirectLayout {
+ }
+ /** ... in World 9's paint, at night (emberPaint.ts): the lamps are the only light */
+ export const level94PaintLayout = (s: Setting): DirectLayout => { const { gray: _gray, ...l } = level94Layout(s); return { ...l, lean: true as const, clearNight: true as const }; };
++/** 9-4 in its place (world9.ts): the painted one */
++export const LEVEL_94_REAL: DirectLevel = { id: '9-4', layouts: [{ normal: level94PaintLayout('normal'), easy: level94PaintLayout('easy') }] };
+diff --git a/src/game/direct/world9.ts b/src/game/direct/world9.ts
+index d2414ab1f..4de70e41a 100644
+--- a/src/game/direct/world9.ts
++++ b/src/game/direct/world9.ts
+@@ -10,7 +10,7 @@ import type { DirectLevel } from './lay.ts';
+ 
+ // (9-3's import)
+ 
+-// (9-4's import)
++import { LEVEL_94_REAL } from './level94.ts'; // (ENG-W9FIRE)
+ 
+ // (9-5's import)
+ 
+@@ -31,7 +31,7 @@ export const WORLD_9: readonly DirectLevel[] = [
+ 
+   // (9-3: LEVEL_93, here)
+ 
+-  // (9-4: LEVEL_94, here)
++  LEVEL_94_REAL,
+ 
+   // (9-5: LEVEL_95, here)
+ 
+diff --git a/src/game/directLevel94.test.ts b/src/game/directLevel94.test.ts
+new file mode 100644
+index 000000000..c773abe42
+--- /dev/null
++++ b/src/game/directLevel94.test.ts
+@@ -0,0 +1,32 @@
++/** 9-4 in its place (direct/level94.ts): that it is the painted level and nothing else, its card and sky, what its third star asks, and that Dot's lines stand in her list. How it plays: fireLine.test.ts, tapCoal.test.ts, lampRoadReach.test.ts (ENG-W9FIRE) */
++import './headlessDom.ts';
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { goalInfo } from '../components/hud/goalInfo.ts';
++import { LEVEL_94_REAL, level94PaintLayout, MEETS_94, WORDS_94 } from './direct/level94.ts';
++import { DOT_LINES } from './dotLinesData.ts';
++import { validateStage } from './levelCheck.ts';
++import type { LampRoadPiece } from './pieces/lampRoadPiece.ts';
++import { levelConfig, RealPlay } from './realPlay.ts';
++import { calculateLevelStars } from './rules.ts';
++import { stageBackdropStem } from './stageBackdrops.ts';
++import { generateStage } from './stageGenerator.ts';
++import type { StagePiece } from './stagePiece.types.ts';
++
++const ID = '9-4', SETS = ['normal', 'easy'] as const;
++for (const s of SETS) test(`${s}: the level is the painted one, whole, with no gray left and nobody of the old level in it; the level check has nothing against it`, () => {
++  const st = generateStage(levelConfig(ID), s); assert.equal(st.gray, undefined); assert.ok(st.lampRoad && st.tapCoals?.length); assert.equal(st.enemies.length, 0); assert.equal(st.vines.length, 0); assert.deepEqual(validateStage(st).errors, []);
++  assert.deepEqual([...new Set(st.collectibles.map((q) => q.type))].sort(), ['exit_totem', 'flower']);
++  assert.deepEqual(JSON.parse(JSON.stringify(LEVEL_94_REAL.layouts[0][s])), JSON.parse(JSON.stringify(level94PaintLayout(s))));
++});
++test('the door is open and nothing is counted; no clock; its card says what he is here for, the map its word, and the night is its sky', () => {
++  const c = levelConfig(ID); assert.equal(c.timeLimit, 0); assert.equal(c.objectiveType, 'sprint'); assert.equal(c.description, WORDS_94.description); assert.equal(c.name, WORDS_94.name); assert.equal(goalInfo(c).line, 'This stage: light your own way to the\u00a0door'); assert.equal(stageBackdropStem(ID), 'w9night');
++});
++test('the third star: a flower out of each of the seven lanterns; one left dark, and it is two', () => {
++  const c = levelConfig(ID), R = (new RealPlay(ID, 1).e as unknown as { pieces: StagePiece[] }).pieces.find((q) => q.kind === 'lampRoad') as LampRoadPiece; assert.equal(MEETS_94.length, 7); assert.equal(R.star, false);
++  const lit = R.meetLit as number[]; assert.equal(lit.length, 7); lit.fill(1); assert.equal(R.star, true); lit[3] = -1; assert.equal(R.star, false);
++  assert.equal(calculateLevelStars(900, c.timeLimit, 1, 1, 0), 3); assert.equal(calculateLevelStars(900, c.timeLimit, 1, 0, 0), 2);
++});
++test("Dot's two lines stand in her list, to the letter, and the old one does not", () => {
++  const mine = DOT_LINES.filter((q) => q[1] === ID); assert.deepEqual(mine.map((q) => q[5]), [WORDS_94.copies, WORDS_94.tap]);
++});
+diff --git a/src/game/dotLinesData.ts b/src/game/dotLinesData.ts
+index ab95af70f..8cea3b4e9 100644
+--- a/src/game/dotLinesData.ts
++++ b/src/game/dotLinesData.ts
+@@ -686,7 +686,8 @@ export const DOT_LINES: readonly DotLineRow[] = [
+   ["way.9.hurt2", "", "wayside", "story", "Walk it off. Not on the lava. Around the lava.", "Walk it off. Not on the lava. Around the lava.", null, null, null],
+   ["way.9-2", "9-2", "wayside", "story", "It's hot. I'm a small bird in a large oven. Somebody should write that down.", "Hot, hot, so hot, I'm a small bird in a big oven.", null, null, null],
+   ["way.9-3", "9-3", "wayside", "story", "It's so hot Dot has stopped glowing and started sweating. I didn't know birds could do that.", "Dot's stopped glowing and started sweating. Didn't know birds could do that.", null, null, null],
+-  ["way.9-4", "9-4", "wayside", "story", "When he says \"Visitor,\" don't answer. When he says \"Intruder,\" really don't answer.", "When he says \"Visitor,\" don't answer. \"Intruder\"? Really don't answer.", null, null, null],
++  ["say.9-4.copies", "9-4", "stage hint", "help", "It does what you do! Hop. Now duck.", "It does what you do! Hop. Now duck.", null, null, null],
++  ["say.9-4.tap", "9-4", "stage hint", "help", "Tap to hit it back!", "Tap to hit it back!", null, null, null],
+   ["way.9-5", "9-5", "wayside", "story", "Leaf up, I didn't raise you to wobble. I didn't raise you.", "Leaf up, I didn't raise you to wobble. I didn't raise you.", null, null, null],
+   ["way.9-6", "9-6", "wayside", "story", "I'm not touching the pouch. Look. Hands off. Wings off. I'm a bird.", "Not touching the pouch. Look. Hands off. Wings off. I'm a bird.", null, null, null],
+   ["way.9-7", "9-7", "wayside", "story", "It's boiling out, and I'd still wear Meeca's scarf. All of it. Right now.", "It's boiling, and I'd still wear Meeca's scarf. All of it.", null, null, null],
+diff --git a/src/game/helpVoice.test.ts b/src/game/helpVoice.test.ts
+index 4eda3422e..8f009b90b 100644
+--- a/src/game/helpVoice.test.ts
++++ b/src/game/helpVoice.test.ts
+@@ -45,7 +45,7 @@ test("a stage's own end is its goal card's words, where nothing is counted; ever
+   const vines = Object.entries(STAGE_PLAN).flatMap(([w, row]) => row.flatMap((s, i) => (s.type === 'vine_runner' && !s.end ? [[+w, i + 1]] : [])));
+   assert.ok(vines.some(([w, m]) => card(w, m) === 'This stage: swing to the end'), 'the runs of vines that are left keep their words');
+   assert.equal(card(6, 8), 'This stage: climb to the top');
+-  assert.deepEqual(Object.entries(STAGE_PLAN).flatMap(([w, row]) => row.flatMap((s, i) => (s.end ? [`${w}-${i + 1}`] : []))), ['6-7', '7-1', '7-3', '7-4', '7-5', '7-6', '7-7', '7-9', '8-1', '8-2', '8-3', '8-4', '8-6', '8-7', '8-8']);
++  assert.deepEqual(Object.entries(STAGE_PLAN).flatMap(([w, row]) => row.flatMap((s, i) => (s.end ? [`${w}-${i + 1}`] : []))), ['6-7', '7-1', '7-3', '7-4', '7-5', '7-6', '7-7', '7-9', '8-1', '8-2', '8-3', '8-4', '8-6', '8-7', '8-8', '9-4']);
+ });
+ 
+ /** he goes from stop to stop (px, his run 250 px/s); how many times he is called stuck */
+diff --git a/src/game/pokeyJournal.ts b/src/game/pokeyJournal.ts
+index 85e95a966..8b2b7af9b 100644
+--- a/src/game/pokeyJournal.ts
++++ b/src/game/pokeyJournal.ts
+@@ -141,7 +141,7 @@ export const STAGE_LINES: Record<string, string> = {
+   '9-1': 'The air tastes like pepper out here. I sneezed twice and kept going. Sneezing is the fastest thing I do.',
+   '9-2': 'Climbed the warm ledges up the volcano. Warm is the polite word. The rocks were not being polite.',
+   '9-3': "Swung over rock that glowed from underneath. I've never been so keen to get to the next vine.",
+-  '9-4': 'He said visitor, then he said intruder. I stayed out of sight and tried to be the first one.',
++  '9-4': 'Somebody threw hot coals at me until every lamp was lit. The mat says WELCOME. It also says GO AWAY.',
+   '9-5': 'Opened my leaf over the vents and the hot air carried me up. Nice to be carried, for once.',
+   '9-6': 'Cleared the hunters off the ash fields. Everything here is gray, including them, and eventually me.',
+   '9-7': 'Climbed the lava steps. Cooled, they told me. I checked every one with a claw first. That took a while.',
+diff --git a/src/game/stageBackdrops.test.ts b/src/game/stageBackdrops.test.ts
+index 313b59de7..65f2e457f 100644
+--- a/src/game/stageBackdrops.test.ts
++++ b/src/game/stageBackdrops.test.ts
+@@ -20,7 +20,7 @@ test('backdrops: every world alternates three or four painted sets, its early li
+     // (and by their toys' numbers the same sky, while they are played there)
+     '7-51': 'w7dawn', '7-52': 'w7court', '7-53': 'w7long', '7-54': 'w7rain', '7-55': 'w7noon', '7-56': 'w7dust', '7-57': 'w7dusk', '7-59': 'w7blue', '7-76': null,
+     '8-1': 'w8sunset', '8-2': 'w8rise', '8-4': 'w8deep', '8-9': 'w8night', '8-10': null,
+-    '9-1': 'w9dawn', '9-2': 'w9ash', '9-4': null, '9-9': 'w9night', '9-10': null,
++    '9-1': 'w9dawn', '9-2': 'w9ash', '9-4': 'w9night', '9-9': 'w9night', '9-10': null,
+     '10-1': 'w10dusk', '10-2': 'w10gale', '10-5': null, '10-7': 'w10storm', '10-9': 'w10storm', '10-10': null,
+   };
+   for (const [id, stem] of Object.entries(want)) assert.equal(stageBackdropStem(id), stem, id);
+diff --git a/src/game/stageBackdrops.ts b/src/game/stageBackdrops.ts
+index 95ea64ef2..59047f3c1 100644
+--- a/src/game/stageBackdrops.ts
++++ b/src/game/stageBackdrops.ts
+@@ -36,7 +36,7 @@ export const FAR_BY_STAGE: Record<number, Record<number, string>> = {
+   // (8-6: its own night over the sea, that travels: swoopSky.ts)
+   // (8-2: its own night, the moon coming up over the old jungle; its piece draws it: pictures/dreamArt.ts. ART-W6)
+   8: { 1: 'w8sunset', 2: 'w8rise', 3: 'w8night', 4: 'w8deep', 5: 'w8sunset', 6: 'w8glide', 7: 'w8night', 8: 'w8dawn', 9: 'w8night' },
+-  9: { 1: 'w9dawn', 2: 'w9ash', 3: 'w9dawn', 5: 'w9ash', 7: 'w9night', 8: 'w9ash', 9: 'w9night' },
++  9: { 1: 'w9dawn', 2: 'w9ash', 3: 'w9dawn', 4: 'w9night', 5: 'w9ash', 7: 'w9night', 8: 'w9ash', 9: 'w9night' },
+   // (World 10's rain falls on every stage, so its new sets are storms too: a grey gale over the pass, then the night thunderstorm at the
+   // summit. w10after, the sky clearing after the storm, and w10night, the summit under clear stars (painted 2026-11-01), wait until the
+   // rain ends with the storm: rain under a clear sky read wrong, the lead 2026-10-31)
+diff --git a/src/game/stagePlan.ts b/src/game/stagePlan.ts
+index 2c4a14ba9..bd4ddfead 100644
+--- a/src/game/stagePlan.ts
++++ b/src/game/stagePlan.ts
+@@ -59,6 +59,9 @@ const W8_MAP: ReadonlyArray<import('./types.ts').MapWord> = [
+   { word: 'Bedtime', icon: 'home' }, { word: 'Lullaby', icon: 'moon' }, { word: 'Quiet walk', icon: 'fern' },
+ ];
+ 
++/** ... and World 9's, for the levels laid by hand so far, by stage */
++const W9_MAP: Readonly<Record<number, import('./types.ts').MapWord>> = { 4: { word: 'Lamplight', icon: 'sparkle' } };
++
+ /** stages 1-9 of each world (the tenth is the guardian's lair) */
+ export const STAGE_PLAN: Record<number, StageSpec[]> = {
+   // ACT I · THE TRAIL
+@@ -219,17 +222,18 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
+     { ...S('stealth', 'Light Sleepers', 'The whole tree is up. Put them all to bed.'), untimed: true, travel: 'stay', end: 'put the whole tree to\u00a0bed' },
+     S('gauntlet', "Monarch's Wood", "Fight through the Monarch's wood and reach the shrine."),
+   ] as StageSpec[]).map((q, i): StageSpec => ({ ...q, ...(q.end ? { map: W8_MAP[i] } : {}) })),
+-  9: [
++  9: ([
+     S('sprint', 'Pepper Air', 'Run through the hot, peppery air of the volcanic jungle.'),
+     S('ascent', 'Rising Heat', 'Climb the warm ledges up the volcano.'),
+     S('vine_runner', 'Ember Canopy', 'Swing over the glowing rock.'),
+-    S('stealth', "The Drake's Doorstep", 'First he says, "Visitor." Then he says, "Intruder." Stay out of sight.'),
++    // (9-4 is a direct level (direct/level94.ts): he makes them throw the fire that lights his way; its third star: a flower out of each of the seven lanterns, LampRoadPiece.star. Its words the lead's, 12-27)
++    { ...S('sprint', "The Drake's Doorstep", 'Low one, hop! High one, duck!'), end: 'light your own way to the\u00a0door', untimed: true },
+     S('sprint', 'Vent Riding', 'Open your leaf over the vents and ride the hot air.'),
+     S('purge', 'Ash Fields', 'Clear the hunters off the ash fields.'),
+     S('ascent', 'Lava Steps', 'Climb the cooled lava steps.'),
+     S('relic_hunt', "Pell's Thread", 'The lieutenant keeps dropping bits of his thread. Find {n} of them.', 4),
+     S('gauntlet', "The Drake's Hoard", "Fight through the Drake's hoard and reach the shrine."),
+-  ],
++  ] as StageSpec[]).map((q, i): StageSpec => ({ ...q, ...(W9_MAP[i + 1] ? { map: W9_MAP[i + 1] } : {}) })),
+   10: [
+     S('sprint', 'The Door Made for Him', 'Go through the door in the netting. It is exactly your width.'),
+     S('ascent', 'The Thousand Steps', 'Climb the thousand steps toward the fortress.'),
+diff --git a/src/game/wayside.ts b/src/game/wayside.ts
+index 9ec1525a1..35eccdca8 100644
+--- a/src/game/wayside.ts
++++ b/src/game/wayside.ts
+@@ -302,7 +302,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
+     stages: {
+       2: dot('start', 'It\'s hot. I\'m a small bird in a large oven. Somebody should write that down.'),
+       3: pokey('half', 'It\'s so hot Dot has stopped glowing and started sweating. I didn\'t know birds could do that.'),
+-      4: dot('start', 'When he says "Visitor," don\'t answer. When he says "Intruder," really don\'t answer.'),
++      // (4: none. 9-4 is hand-made, direct/level94.ts: nobody there says "Visitor" now, and Dot speaks only to who is lost, WORDS_94)
+       // (she mothers him, and catches herself: the confession at the foot of the mountain explains it)
+       5: dot('start', 'Leaf up, I didn\'t raise you to wobble. I didn\'t raise you.'),
+       6: dot('half', 'I\'m not touching the pouch. Look. Hands off. Wings off. I\'m a bird.'),
+diff --git a/src/game/zones.test.ts b/src/game/zones.test.ts
+index fdcf702c0..16d889064 100644
+--- a/src/game/zones.test.ts
++++ b/src/game/zones.test.ts
+@@ -147,7 +147,9 @@ const NIGHT_ROWS: Readonly<Record<string, { kind: string; /** the row's name in
+   // (8-6: over all the air between its first crown and its last bed, a storey over the one to under the other. He crosses it in the air, so it counts where he comes to the ground on both sides of it, and the level check comes to the far side only by flying it: swoopView.ts; ENG-SWIM)
+   swoop: { kind: 'flight', at: (r: SwoopRow) => { const c = crestsOf(r), a = c[0], b = c[c.length - 1]; return a && b ? [{ x0: a.x + a.flat[1], x1: b.x - b.flat[0], top: Math.min(a.y, b.y) - 260, bottom: Math.max(a.y, b.y) + 260 }] : []; } },
+ };
+-const nightLaid = (s: object): Array<Place & { kind: string }> => Object.entries(NIGHT_ROWS).flatMap(([row, q]) => { const v = (s as Record<string, unknown>)[row]; return v ? q.at(v as never).map((k) => ({ ...k, kind: q.kind })) : []; });
++/** World 9's own, by its row in the BUILT stage: the first hand-made level of it is 9-4, whose fire is thrown (ENG-W9FIRE). Each level laid by hand after it adds its own here */
++const FIRE_ROWS: typeof NIGHT_ROWS = { lampRoad: { kind: 'lamp road', at: (r: { stands: ReadonlyArray<{ x0: number; edge: number; floor: number }> }) => r.stands.map((q) => ({ x0: q.x0, x1: q.edge, top: q.floor, bottom: q.floor })) } };
++const nightLaid = (s: object, rows = NIGHT_ROWS): Array<Place & { kind: string }> => Object.entries(rows).flatMap(([row, q]) => { const v = (s as Record<string, unknown>)[row]; return v ? q.at(v as never).map((k) => ({ ...k, kind: q.kind })) : []; });
+ /** the pieces of `kind` (DIRECT_PIECE_ROWS) in the BUILT stage, by its list of the row's name */
+ const builtPieces = (s: object, kind?: string): number =>
+   Object.entries(DIRECT_PIECE_ROWS).reduce((n, [row, k]) => n + (kind === undefined || k === kind ? ((s as Record<string, unknown[] | undefined>)[row]?.length ?? 0) : 0), 0);
+@@ -167,7 +169,7 @@ function handLaid(s: ReturnType<typeof generateStage>, reachableIds = validateSt
+   const pieces = Object.entries(DIRECT_PIECE_ROWS).flatMap(([row, kind]) =>
+     ((s as unknown as Record<string, Span[] | undefined>)[row] ?? []).filter(on).map((q) => ({ kind, x0: q.x0, x1: q.x1 })));
+   const stones = s.config.worldIndex === 7 ? stoneLaid(s as unknown as StoneStage).filter(on).map(({ kind, x0, x1 }) => ({ kind, x0, x1 })) : [];
+-  const nights = s.config.worldIndex === 8 ? nightLaid(s).filter(on).map(({ kind, x0, x1 }) => ({ kind, x0, x1 })) : [];
++  const nights = s.config.worldIndex >= 8 && s.config.worldIndex <= 9 ? nightLaid(s, s.config.worldIndex === 9 ? FIRE_ROWS : NIGHT_ROWS).filter(on).map(({ kind, x0, x1 }) => ({ kind, x0, x1 })) : [];
+   return [...zones, ...pieces, ...stones, ...nights, ...waterLaid(s).filter(on).map((q) => ({ kind: q.kind, x0: q.x0, x1: q.x1 }))];
+ }
+ 
+@@ -195,7 +197,7 @@ const WORLD_KIND: Record<number, string> = { 3: 'spore', 4: 'wind', 5: 'web', 6:
+  *  "a spray is World 4's warm air"). A kind not in its world's set does not count (a World 4 level laying only the dark lays none of its
+  *  world's thing). World 5's own rows are asked one by one (w5OwnRowsHarness.ts). World 6's
+  *  are its waters (waterKinds), World 7's its stone (STONE_ROWS), World 8's its nights (NIGHT_ROWS) or the dark. Worlds 9 and 10 have no hand-made level asked here yet: their old generator's kind (WORLD_KIND) until one is ruled */
+-const HAND_KINDS: Readonly<Record<number, readonly string[]>> = { 3: ['dark', 'spore'], 4: ['wind'], 6: ['tide', 'gray'], 7: Object.values(STONE_ROWS), 8: ['dark', ...Object.values(NIGHT_ROWS).map((q) => q.kind)], 9: ['geyser'], 10: ['bolt'] };
++const HAND_KINDS: Readonly<Record<number, readonly string[]>> = { 3: ['dark', 'spore'], 4: ['wind'], 6: ['tide', 'gray'], 7: Object.values(STONE_ROWS), 8: ['dark', ...Object.values(NIGHT_ROWS).map((q) => q.kind)], 9: ['geyser', ...Object.values(FIRE_ROWS).map((q) => q.kind)], 10: ['bolt'] };
+ 
+ test('every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none', () => {
+   const ownKind: string[] = [];
+@@ -252,7 +254,7 @@ test('every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have
+       }
+       if (!row) for (const lay of DIRECT_LEVELS[l.id].layouts) for (const b of lay.normal.beats) for (const k of waterKinds(b)) declared.add(k);
+       if (!row && l.worldIndex === 7) for (const lay of DIRECT_LEVELS[l.id].layouts) for (const b of lay.normal.beats) for (const [r, k] of Object.entries(STONE_ROWS)) if ((b as unknown as Record<string, unknown[] | undefined>)[r]?.length) declared.add(k);
+-      if (!row && l.worldIndex === 8) for (const lay of DIRECT_LEVELS[l.id].layouts) for (const from of [lay.normal, ...lay.normal.beats]) for (const [r, q] of Object.entries(NIGHT_ROWS)) if ((from as unknown as Record<string, unknown>)[q.laid ?? r]) declared.add(q.kind);
++      if (!row && l.worldIndex >= 8) for (const lay of DIRECT_LEVELS[l.id].layouts) for (const from of [lay.normal, ...lay.normal.beats]) for (const [r, q] of Object.entries(l.worldIndex === 9 ? FIRE_ROWS : NIGHT_ROWS)) if ((from as unknown as Record<string, unknown>)[q.laid ?? r]) declared.add(q.kind);
+       assert.ok(declared.size > 0, `${l.id}: its ${row ? 'kit' : 'layout'} declares no zone`);
+       if (row) assert.ok((s.zones?.length ?? 0) >= zoneRecipes(l.worldIndex, l.miniIndex).length, `${l.id} is missing its zones`);
+       const other = (s.zones ?? []).filter((z) => !declared.has(z.kind)).map((z) => z.kind);
+@@ -476,6 +478,13 @@ test('a hand-made World 6 level holds the tide or the open gray water, built and
+   assert.deepEqual(waterLaid(layDirect(threadFixtureLevel(LOW_TOY), lowToyLayout('normal'), 'normal')).map((q) => q.kind), ['tide']);
+ });
+ 
++test("World 9's fire counts where he can come to it, and nothing else does: 9-4 by its lamp road, both settings; the road out, its stands gone, or lifted out of his reach, it has none", () => {
++  const OWN: Readonly<Record<string, string>> = { '9-4': 'lamp road' }, up = 30000, mine = levels.filter((q) => q.worldIndex === 9 && DIRECT_LEVELS[q.id] && !['ascent', 'boss_lair'].includes(q.objectiveType) && !q.secret); assert.deepEqual(mine.map((l) => l.id), Object.keys(OWN), 'every such level is asked by name');
++  for (const l of mine) for (const d of ['normal', 'easy'] as const) {
++    const s = generateStage(l, d), reach = validateStage(s).reachableIds, kinds = (more: object) => [...new Set(handLaid({ ...s, ...more } as typeof s, reach).map((q) => q.kind))].filter((k) => HAND_KINDS[9].includes(k)), w = s.lampRoad!;
++    assert.deepEqual(kinds({}), [OWN[l.id]], `${l.id} (${d})`); assert.deepEqual(kinds({ lampRoad: undefined }), []); assert.deepEqual(kinds({ lampRoad: { ...w, stands: [] } }), []); assert.deepEqual(kinds({ lampRoad: { ...w, stands: w.stands.map((q) => ({ ...q, floor: q.floor - up })) } }), []);
++  }
++});
+ test("World 8's night counts where he can come to it, and nothing else does: each level laid by hand by its own kind, which nothing but the thing itself in the BUILT stage gives; that taken out, empty, or lifted out of his reach, it has none", () => {
+   const OWN: Readonly<Record<string, string>> = { '8-1': 'sun leaves', '8-2': 'dream flowers', '8-3': 'catch', '8-4': 'home flowers', '8-6': 'flight', '8-7': 'sleepwalkers', '8-8': 'night tree' }, up = 30000;
+   const mine = levels.filter((q) => q.worldIndex === 8 && DIRECT_LEVELS[q.id] && !['ascent', 'boss_lair'].includes(q.objectiveType) && !q.secret); assert.deepEqual(mine.map((l) => l.id), Object.keys(OWN), 'every such level is asked by name');

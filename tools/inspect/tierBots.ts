@@ -2,7 +2,8 @@
  * The tier bots on a stage (R-165.59): the child, middle and expert players from the testers' saved numbers (firsttimer.ts FT_CHILD,
  * FT_MIDDLE, FT_EXPERT and their _EASY twins), one JSON line a run, and with --calibrate their results set against the tier's own
  * (tools/playtesters/profiles/tiers/<tier>.json) with the R-165.59 tolerances, one JSON line a tier and setting.
- *   npx tsx tools/inspect/tierBots.ts --stage 1-1 --tiers child,middle,expert --seeds 1-40 --setting easy|normal|both [--calibrate]
+ *   npx tsx tools/inspect/tierBots.ts --stage 1-1 --tiers child,middle,expert --setting easy|normal|both [--seeds 1-40] [--calibrate]
+ *   (no --seeds: the record's own layouts, recordLayouts)
  * A seed is a 1-1 VARIANT (RealPlay -> setLayoutVariant -> play11Seed -> provenSeedFor(n - 1)), not a gen2 seed.
  * Each tier plays only the settings its testers played (expert: Normal; middle: both; child: both, its one Easy run an outlier).
  * A rescue (the bot's put-on after 20 s stuck, which no player has) is counted per run: in a middle or expert run it is a calibration miss.
@@ -181,6 +182,23 @@ export function calibrate(tier: Tier, setting: Setting, runs: TierRun[], prof: T
   return { tier, setting, runs: runs.length, finished: fin.length, rescues, checked, pass: checked && checks.every((c) => c.pass), checks };
 }
 
+/**
+ * HOW MANY LAYOUTS THE RECORD HOLDS: 40 a tier and setting; the expert on Normal 160 (the lead, 12-24, ruled before any of them was seen). His put-backs are few and stand near their bound: by forties
+ * the old game read 0.45, 0.53, 0.38 and 0.53 a run against 0.50, so forty say more about luck than about him
+ */
+export const recordLayouts = (tier: Tier, setting: Setting): number => (tier === 'expert' && setting === 'normal' ? 160 : 40);
+/**
+ * The record's own verdict: every check on all its runs, but `top three pieces` on layouts 1 to 40, as it was made (the same ruling). That check compares only pieces with 5 runs on both sides, so more
+ * layouts bring in more pieces and it asks something else: on 160 the old game fails it too
+ */
+export function judgeRecord(tier: Tier, setting: Setting, runs: TierRun[], prof: TierProfile): Calibration {
+  const c = calibrate(tier, setting, runs, prof), first = runs.filter((r) => r.variant <= 40);
+  if (first.length === runs.length) return c;
+  const top = calibrate(tier, setting, first, prof).checks.find((q) => q.name === 'top three pieces')!;
+  const checks = c.checks.map((q) => (q.name === top.name ? { ...top, tol: `${top.tol}, layouts 1 to 40` } : q));
+  return { ...c, checks, pass: c.checked && checks.every((q) => q.pass) };
+}
+
 // ───────────────────────────── the command ─────────────────────────────
 
 const range = (s: string) => s.split(',').flatMap((p) => { const [a, b] = p.split('-').map(Number); return Array.from({ length: (b ?? a) - a + 1 }, (_, i) => a + i); });
@@ -188,7 +206,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
   const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
   const stage = arg('--stage') ?? '1-1';
   const tiers = (arg('--tiers') ?? 'child,middle,expert').split(',') as Tier[];
-  const seeds = range(arg('--seeds') ?? '1-40');
+  const asked = arg('--seeds');
   const want = arg('--setting') ?? 'both';
   const settings: Setting[] = want === 'both' ? ['easy', 'normal'] : [want as Setting];
   const cal = process.argv.includes('--calibrate');
@@ -196,7 +214,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
   for (const tier of tiers) for (const setting of settings) {
     if (!BOTS[tier][setting]) continue;
     const runs: TierRun[] = [];
-    for (const v of seeds) {
+    for (const v of range(asked ?? `1-${recordLayouts(tier, setting)}`)) {
       try {
         const r = runTier(tier, setting, v, stage);
         runs.push(r);
@@ -208,7 +226,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
     if (cal) {
       const prof = loadProfile(tier, setting);
       if (prof) {
-        out.push(calibrate(tier, setting, runs, prof));
+        out.push(judgeRecord(tier, setting, runs, prof));
         console.log(JSON.stringify({ pieceSeconds: { tier, setting, rows: pieceSeconds(runs, prof) } }));
       }
     }

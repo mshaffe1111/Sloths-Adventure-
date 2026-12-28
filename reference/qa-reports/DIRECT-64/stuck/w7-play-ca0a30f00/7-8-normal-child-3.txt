@@ -1,0 +1,6 @@
+out  7-8 normal child 2: shrine 228 s, thumb taken 15 times, helped on 0
+out  7-8 normal child 5: shrine 252 s, thumb taken 17 times, helped on 0
+out  7-8 normal child 8: shrine 294 s, thumb taken 22 times, helped on 0
+out  7-8 normal child 11: shrine 269 s, thumb taken 19 times, helped on 0
+7-8 normal child: 4 runs, 0 not through by itself, thumb taken 73 times, 87 s
+   where the thumb was taken (x, y in thousands): 0,0.5: 2 | 0,6: 1 | 0,6.5: 1 | 0,7: 2 | 1,0.5: 3 | 1,1: 2 | 1,1.5: 5 | 1,2: 9 | 1,2.5: 5 | 1,3: 5 | 1,3.5: 5 | 1,4: 3 | 1,4.5: 5 | 1,5: 4 | 1,5.5: 7 | 1,6: 4 | 1,6.5: 2 | 1,7: 5 | 1,7.5: 3

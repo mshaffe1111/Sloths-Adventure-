@@ -1,6 +1,6 @@
 """Pokey with the jar of fireflies for 8-4 Lantern Run (2026-10-29): key the Hugging Face picks (round 2: his carry poses repainted with
 the jar in his paws) off the magenta, scale them all by one factor so the standing hug is as tall as his standard idle frame (205 atlas
-px: heroStandardData.ts, so they draw at his usual size), and pack src/assets/w8/pokey-jar.webp with POKEY_JAR_FRAMES (StdFrame: feet
+px: heroStandardData.ts, so they draw at his usual size), and pack src/assets/w8/pokey-jar.webp with POKEY_JAR_FRAMES (since 12-25 they live in src/game/jarHero.ts; StdFrame: feet
 anchor ax, ay; torso middle hx) appended to src/game/w8LanternAtlas.ts. Then the review sheet: each frame on dark and mid-grey, at
 packed size and at about phone size, with the standard idle beside them for size and colour.
     python3 -I tools/art/hfbatch/lanternhero.py <takes dir> <review.jpg> hold=<take> walk_0=<take> ... air=<take>

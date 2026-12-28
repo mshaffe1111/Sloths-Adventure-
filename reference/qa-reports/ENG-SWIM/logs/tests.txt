@@ -437,4 +437,5 @@ exit, tests passed and failed, seconds, file; on 7e945a0ce, one process a file, 
 1  pass 39  fail 4 19s tools/validate/validate.test.ts
 0  pass 13  fail 0 149s tools/inspect/snapperTaught.test.ts
 0  pass 2  fail 0 88s tools/inspect/wheelRide.test.ts
+0  pass 9  fail 0 312s tools/inspect/tierBots.test.ts
 dark.test.ts again, no time limit (the 900 s was this script's own): exit 0, 25 pass, 0 fail, 902 s

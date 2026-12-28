@@ -27,6 +27,8 @@ import type { GeneratedStage } from './stageGenerator.ts';
 import type { Collectible, InputState, LevelConfig, Platform, PlayerState, Rope, Vine } from './types.ts';
 
 export const DT = 1 / 30;
+/** so long he may fall on after a lost life before the play is stopped (s; some tests watch a fall for 20): RealPlay.fell */
+export const FELL_ON = 30;
 
 /** what the thumbs are doing this frame */
 export interface Pad {
@@ -165,6 +167,11 @@ export class RealPlay {
   readonly stage: GeneratedStage;
   /** a fall into the water, the mist or a pit happened since the last stand/hang */
   died = false;
+  /**
+   * where and when he lost that life. In the game he is set back at once; here nothing sets him back, and he would fall on for ever in silence (ENG-BOTS2, 12-27: a child's play "fell for six minutes", and I took
+   * it for the game's doing). So a play in which he is still falling or sinking FELL_ON seconds later throws, and says FELL; whoever has put him somewhere else goes on. A test of what comes after a lost life takes the game's own: `delete sim.e.loseLife`
+   */
+  fell: { reason: string; x: number; y: number; t: number; /** and the last moment he was still falling (s) */ last: number } | null = null;
   /** every line Dot said (the stage hints and the World 4 tips), in order, with where he was */
   readonly said: Array<{ text: string; x: number; y: number; t: number; o?: GuideOpts; s?: number }> = [];
   /** every line the engine said had passed (taken down, up or waiting: StageHint.passX, a scene walked away from), in order */
@@ -202,7 +209,10 @@ export class RealPlay {
       // (and every line counts as shown at once: the stuck helper's told and World 5's hold hang off it, guideShown.ts)
       guideShown(text);
     };
-    e.loseLife = () => {
+    e.loseLife = (reason: string) => {
+      // (the engine calls it every frame till he is set back: a call after a gap is another fall)
+      if (!this.fell || e.gameTime - this.fell.last > 0.2 || e.gameTime < this.fell.t) this.fell = { reason, x: Math.round(e.player.x), y: Math.round(e.player.y), t: e.gameTime, last: e.gameTime };
+      this.fell.last = e.gameTime;
       this.died = true;
     };
     // (1-1's help offer, R-165.62: there is no screen to show it on here, and the stage holds still until it is answered; a run that
@@ -281,11 +291,14 @@ export class RealPlay {
       lastReleasedVineId: -1, launched: false, airDrive: newAirDrive(), glide: newGlide(), inputGrace: 0, ropeCooldown: 0, ropeGrace: 0,
       atk: null, atkQueue: null, standingOnId: -1, isGameOver: false,
     });
+    // (nor an old thumb: as inputGrace, freshThumb.ts)
+    (e as unknown as { oldThumb: { forget(): void } }).oldThumb.forget();
     if (e.w4) e.w4.groundY = NaN;
     // (World 5: no silk, sleep or stillness carried over from the last move)
     if (e.w5) e.w5.calm();
     this.input.clearAll();
     this.died = false;
+    this.fell = null;
     this.placed = true;
   }
   /** he was just put somewhere: on a stage whose camera runs, the view cuts to him on the next frame (as at a flag) */
@@ -402,6 +415,7 @@ export class RealPlay {
 
   /** one frame with these controls */
   frame(pad: Pad = {}) {
+    if (this.fell && this.fell.last - this.fell.t > FELL_ON) throw new Error(`FELL: he lost a life (${this.fell.reason}) at x ${this.fell.x}, y ${this.fell.y}, ${this.fell.t.toFixed(1)} s in, and was still falling ${FELL_ON} s later: ${this.id}, seed ${this.seed}. Look at \`died\` or \`fell\` and end it there`);
     if (this.real) {
       const { inp, holdMs, taps, last } = this.real;
       const dir = pad.left && !pad.right ? -1 : pad.right && !pad.left ? 1 : 0;

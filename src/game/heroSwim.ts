@@ -135,6 +135,21 @@ export function openFrame(p: Pick<PlayerState, 'swim' | 'leapt' | 'vx' | 'vy'>, 
   return { move: 'surf', i: strokeFrame(CRAWL, o.stroke, PULL_SHARE), rot: tilt * 0.6 };
 }
 
+/** HIM FLYING (pieces/swoopPiece.ts, 8-6): the long glide under water, turned the way he goes, about his middle at (x, y); a STAND-IN till his own is painted. False: not loaded yet */
+export function drawFlyingPose(ctx: CanvasRenderingContext2D, x: number, y: number, rot: number, sx = 1, sy = 1, i = 0): boolean {
+  if (!swimAtlasReady()) return false;
+  const m = SWIM_MOVES.under, [fx, fy] = m.at[i], k = unit();
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(rot);
+  ctx.scale(sx, sy);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  drawSheet(ctx, heroCoatSheet(img!), fx, fy, m.w, m.h, -m.ax * k, -m.ay * k, m.w * k, m.h * k);
+  ctx.restore();
+  return true;
+}
+
 /** draws him in open water, or leaping out of it; false when he is in neither or the sheet is still loading (the standard hero draws him) */
 export function drawOpenSwim(ctx: CanvasRenderingContext2D, p: PlayerState, time: number, tilt: number): boolean {
   if (!(p.swim?.open || p.leapt !== undefined) || !swimAtlasReady()) return false;

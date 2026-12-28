@@ -11,7 +11,7 @@ class Pic {
   bad() { this.complete = true; this.onerror?.(); }
 }
 (globalThis as Record<string, unknown>).Image = Pic;
-const { FAILS, PICTURES_MS, SILENT_MS, picturesIn, picturesLate, waitsForPictures, watchPictures } = await import('./pictureHold.ts');
+const { cardWaits, FAILS, PICTURES_MS, SILENT_MS, picturesIn, picturesLate, waitsForPictures, watchPictures } = await import('./pictureHold.ts');
 const { trackAtlas } = await import('./atlasLoader.ts');
 /** a clock that only the waiting moves; `at`: what happens when */
 function clock(at: Array<[number, () => void]>) { let t = 0; return { now: () => t, sleep: async (ms: number) => { t += ms; for (const q of at.splice(0).sort((a, b) => a[0] - b[0])) { if (q[0] <= t) q[1](); else at.push(q); } } }; }
@@ -73,4 +73,10 @@ test('it is wired: the stage waits under its card, and the card\'s own limit wai
   const css = read('../index.css'); assert.match(css, /\.sv-leaf \.ic \{ animation: sv-leaf [^;]*infinite; \}/); assert.match(css, /\.sv-leaf \.ic \{ animation: sv-breathe [^;]*infinite; \}/); assert.ok(!/\.sv-leaf \.ic[^{]*\{ animation: none/.test(css));
   // (and it is in the page itself, never a picture that may come late)
   assert.match(read('../components/ScreenVeil.tsx'), /<img className="ic" src=\{VEIL_LEAF\}/); assert.match(read('../components/veilLeaf.ts'), /'data:image\/webp;base64,[A-Za-z0-9+/=]{400,}'/);
+});
+
+test('what the files took before the level was built is off the card\'s limit, and the forest\'s wait with it; never less than a moment', async () => {
+  let off = watchPictures(); cardWaits()(22000); assert.ok(waitsForPictures(), 'the card stands for it'); sheet('never-a.webp'); let k = clock([]);
+  assert.equal(await picturesIn(() => {}, () => false, undefined, k.now, k.sleep), false); assert.ok(k.now() <= 1600, `${k.now()}`); off(); assert.ok(!waitsForPictures());
+  off = watchPictures(); cardWaits()(0); assert.ok(!waitsForPictures(), 'nothing was missing: the card has its own limit again'); off();
 });

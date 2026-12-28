@@ -41,7 +41,7 @@ g.createImageBitmap = async (b: { url: string }) => new FakeBitmap(b.url);
 // (plainSheets.ts lists the clips only with a document, as in the browser)
 g.document = { createElement: () => ({ getContext: () => null }) };
 
-const { clipPick, hasClip, heroClipsLive, resetHeroClips, warmHeroClips, warmLateClips, LATE_CLIPS, IDLE_CLIPS, heroClipUrl } = await import('./heroClips.ts');
+const { clipPick, hasClip, heroClipsLive, resetHeroClips, warmHeroClips, warmLateClips, SOON_CLIPS, LATE_CLIPS, IDLE_CLIPS, heroClipUrl } = await import('./heroClips.ts');
 const { HERO_CLIPS } = await import('./heroClipsData.ts');
 const { loadPlain, plainUrls, warmPlain } = await import('./plainSheets.ts');
 
@@ -74,7 +74,7 @@ test('every clip sheet is held as a bitmap, and the idle clips draw from it (no 
 test("the stage's wait and warm-up use the clips' held bitmaps: no second picture, each drawn once", async () => {
   const before = pictures;
   const urls = plainUrls(['hero-clips']);
-  assert.equal(urls.length, Object.keys(HERO_CLIPS).length - LATE_CLIPS.length, 'all but what he does only after standing still, or at the exit: those come once the stage is open');
+  assert.equal(urls.length, Object.keys(HERO_CLIPS).length - LATE_CLIPS.length - SOON_CLIPS.length, 'all but what he does only after standing still, or at the exit, and the three no level begins with (the lead, 12-24): those come once the stage is open');
   await loadPlain(urls);
   assert.equal(pictures - before, 0, 'the wait made a second, plain picture of a clip sheet');
   const drawn: unknown[] = [];

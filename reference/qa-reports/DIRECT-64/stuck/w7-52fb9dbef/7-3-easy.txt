@@ -1,0 +1,4 @@
+7-3 easy: 107 places, 2164 tries, 7 s, every place tried; 1 to look at
+   TRAP? x 3794 to 3840, y 1220 to 1220 (4 places): 0 plain moves out; wild runs out: 0 of 12 by 0 ways, in a fresh game 0 of 12 by 0; in from 4287, 1000 | 4076, 1000
+   PIT x 3794 to 3839, y 1220: plain moves off its floor: 0 from the left end, 0 from the right, 0 from between
+rc 0

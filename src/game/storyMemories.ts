@@ -34,8 +34,7 @@ const GRANDMA_PHOTO: [string, string, number, number] = ['s3_02', 'Grandma', 0.4
 
 export const WAITING = chapter({ name: 'MEMORY · THE WAITING', w: 1, m: 'day', cue: 'tender', i: 0.4, base: { memory: true, particles: 'sparkles' } }, [
   N('Pokey remembered the day they met. He\'d been crossing a single vine for two days.', kp('walk', 0.22), { cue: 'pokey', x: { 0: { move: { dx: 0.4, dur: 8, gait: 'walk' } } } }),
-  // ART HOOK: the squirrel below the vine nailing up the sign THE SLOTH (reference/ART-TO-GET.md)
-  N('Below him, a squirrel was nailing up a sign. It said THE SLOTH.', kp('walk', 0.3), { sting: 'laugh', x: { 0: { move: { dx: 0.3, dur: 8, gait: 'walk' } } } }),
+  N('Below him, a squirrel was nailing up a sign. It said THE SLOTH.', `${kp('walk', 0.12)} SQ:hammering@.7`, { sting: 'laugh', p: { zoom: 1, focusX: 0.5 }, x: { 0: { move: { dx: 0.3, dur: 8, gait: 'walk' } } } }),
   M('You\'ve been on this vine two days. Is it a good vine?', `${kp('idle')} ${km('happy')}`, { cue: 'meeca', i: 0.4 }),
   P('Very good. I\'m nearly halfway.', `${kp('happy')} ${km('happy')}`),
   M('Halfway to what?', `${kp('idle')} ${km('talk')}`),
@@ -91,28 +90,31 @@ export const GARDEN = chapter({ name: 'MEMORY · GRANDMA\'S GARDEN', w: 5, m: 'g
 
 // ═════════════════════════════════ World 5 · the middle of the story ═════════════════════════════════
 
-export const TEA = chapter({ name: 'WORLD 5 · TEA WITH THE QUEEN', w: 5, m: 'dusk', cue: 'tender', i: 0.3, base: { plate: 'tea', particles: 'petals' } }, [
-  N('The Tarantula Queen didn\'t bow. She laid out four cups, a plate of small cakes, and a napkin that was clearly not a napkin. The fourth cup went at the head of the table, in front of an empty chair.', 'P:idle@.26 D@.46^.4 B5#@.74<', { cue: 'comedy', i: 0.35 }),
-  QUEEN('Sit. I know you\'re in a hurry. Sit anyway. I haven\'t poured for anyone in nine years, and I\'d like to remember how it\'s done.', 'P:idle@.26 D@.46^.4 B5#@.74<'),
-  D('Pokey, it\'s a trap.', 'P:worried@.26 D@.46^.4 B5#@.74<'),
-  P('It\'s a tea.', 'P:talk@.26 D@.46^.4 B5#@.74<'),
+/** the head of the Queen's table, the chair she dusts and the cup she fills (the plate of "Tea at four", where he sits down in it); she is on her table by the cup, her collar still on */
+const HEAD_OF_TABLE = { plate: 'tea-four', plateX: 0.76, zoom: 1, focusX: 0.5 }, STILL = pan(1, 0.5, 0.58, 1.05, 0.48, 0.58, 8), HOSTESS = 'B5@.505^.675*.32%>';
+
+export const TEA = chapter({ name: 'WORLD 5 · TEA WITH THE QUEEN', w: 5, m: 'dusk', cue: 'tender', i: 0.3, base: { ...HEAD_OF_TABLE, particles: 'petals' } }, [
+  N('The Tarantula Queen didn\'t bow. She laid out four cups, a plate of small cakes, and a napkin that was clearly not a napkin. The fourth cup went at the head of the table, in front of an empty chair.', `P:idle@.415^.87*1%> D@.52^.42*.8% ${HOSTESS}`, { cue: 'comedy', i: 0.35, p: STILL }),
+  QUEEN('Sit. I know you\'re in a hurry. Sit anyway. I haven\'t poured for anyone in nine years, and I\'d like to remember how it\'s done.', `P:idle@.415^.87*1%> D@.52^.42*.8% ${HOSTESS}`),
+  D('Pokey, it\'s a trap.', `P:worried@.415^.87*1%> D@.52^.42*.8% ${HOSTESS}`),
+  P('It\'s a tea.', `P:talk@.415^.87*1%> D@.52^.42*.8% ${HOSTESS}`, { p: STILL }),
   D('It\'s a trap with cookies, which is the worst kind. I\'m not drinking anything. I\'m forty percent sugar already.', '=', { sting: 'laugh' }),
-  N('Pokey drank the whole cup, down to the leaves. The Queen watched every sip.', 'P:happy@.26 D@.46^.4 B5#@.74<', { cue: 'tender', i: 0.4 }),
-  D('Sip. Don\'t gulp. She\'s watching you gulp.', 'P:happy@.26 D:puzzled@.46^.4 B5#@.74<'),
-  QUEEN('You\'ll forgive an old queen for asking. It\'s a long road, and the Highlands are cold. Why do you keep going?', 'P:idle@.26 D@.46^.4 B5#@.74<'),
-  P('Because she waited for me once.', 'PF:happy@.4', { cue: 'meeca', i: 0.4 }),
-  QUEEN('Ah.', 'P:idle@.26 D@.46^.4 B5#@.74<', { cue: 'sorrow', i: 0.3 }),
-  QUEEN('Mind that chair. I dust it every morning. He always put his feet up on it, and he took too much honey and not enough company. We were a council in the old days, ten of us and him at the head. We argued about everything. It was glorious.', '='),
-  P('Who sat there?', 'P:surprised@.26 D@.46^.4 B5#@.74<'),
+  N('Pokey drank the whole cup, down to the leaves. The Queen watched every sip.', `P:happy@.415^.87*1%> D@.52^.42*.8% ${HOSTESS}`, { cue: 'tender', i: 0.4, p: STILL }),
+  D('Sip. Don\'t gulp. She\'s watching you gulp.', `P:happy@.415^.87*1%> D:puzzled@.52^.42*.8% ${HOSTESS}`),
+  QUEEN('You\'ll forgive an old queen for asking. It\'s a long road, and the Highlands are cold. Why do you keep going?', `P:idle@.415^.87*1%> D@.52^.42*.8% ${HOSTESS}`),
+  P('Because she waited for me once.', 'PF:happy@.4', { cue: 'meeca', i: 0.4, p: { ground: 0.8 } }),
+  QUEEN('Ah.', `P:idle@.415^.87*1%> D@.52^.42*.8% ${HOSTESS}`, { cue: 'sorrow', i: 0.3 }),
+  QUEEN('Mind that chair. I dust it every morning. He always put his feet up on it, and he took too much honey and not enough company. We were a council in the old days, ten of us and him at the head. We argued about everything. It was glorious.', '=', { p: STILL }),
+  P('Who sat there?', `P:surprised@.415^.87*1%> D@.52^.42*.8% ${HOSTESS}`, { p: STILL }),
   QUEEN('Iron-Claw. Before he was anyone\'s General. Then came the storm. His wife died in it, and the help came late. He sat in her chair for a year. Then he came to each of us at night, crying, with the same bargain. "No more waiting. No more late. Let me make this forest fast enough to save anyone."', '=', { cue: 'reveal', i: 0.4, sting: 'reveal' }),
   QUEEN('We said yes. All but one of us. That\'s all the Pact is. I poured him a cup first. He never touched it, and I said yes before it went cold.', '='),
   // the General's motive, layer one (the public reason): her flower undoes his Pact
   QUEEN('Her flower puts our thorns to sleep, darling. The morning it opened, his whole Pact started to yawn.', '=', { cue: 'reveal', i: 0.35 }),
-  P('In a storm.', 'PF:worried@.4', { cue: 'sorrow', i: 0.4 }),
-  N('Pokey held the cup until it went cold.', 'PF:worried+tired@.4', { cue: 'hush', i: 0.25 }),
-  QUEEN('Have another cake, darling.', 'P:idle@.26 D@.46^.4 B5#@.74<', { cue: 'sorrow', i: 0.35 }),
-  N('Dot had been quiet the whole time. Her wing rested on the little pouch at her side, and she didn\'t look up.', 'P:idle@.26 D@.46^.45 B5#@.74<', { cue: 'sorrow', i: 0.35, p: { zoom: 1.6, focusX: 0.46 } }),
-  N('When Pokey stood to leave, the cup at the head of the table was still full. She\'d been topping it up the whole time.', 'P:happy@.3 B5#@.74<', { cue: 'tender', i: 0.45, p: pan(1.25, 0.5, 0.55, 1.5, 0.74, 0.55, 8) }),
+  P('In a storm.', 'PF:worried@.4', { cue: 'sorrow', i: 0.4, p: { ground: 0.8 } }),
+  N('Pokey held the cup until it went cold.', 'PF:worried+tired@.4', { cue: 'hush', i: 0.25, p: { ground: 0.8 } }),
+  QUEEN('Have another cake, darling.', `P:idle@.415^.87*1%> D@.52^.42*.8% ${HOSTESS}`, { cue: 'sorrow', i: 0.35 }),
+  N('Dot had been quiet the whole time. Her wing rested on the little pouch at her side, and she didn\'t look up.', `P:idle@.415^.87*1%> D@.52^.45*.85% ${HOSTESS}`, { cue: 'sorrow', i: 0.35, p: { zoom: 1.1, focusX: 0.5 } }),
+  N('When Pokey stood to leave, the cup at the head of the table was still full. She\'d been topping it up the whole time.', `P:happy@.415^.87*1%< ${HOSTESS}`, { cue: 'tender', i: 0.45, p: pan(1, 0.6, 0.55, 1.35, 0.6, 0.6, 8) }),
 ]);
 
 // ═════════════════════════════════ World 6 · the lowest point ═════════════════════════════════
@@ -120,7 +122,7 @@ export const TEA = chapter({ name: 'WORLD 5 · TEA WITH THE QUEEN', w: 5, m: 'du
 export const SEALED = chapter({ name: 'WORLD 6 · THE SEALED NOTE', w: 6, m: 'dusk', cue: 'sorrow', i: 0.2, base: { particles: 'none' } }, [
   N('Past the Reaver\'s water, the ground went up in steps of root, and Pokey took them one at a time. At the fourth, he stopped.', 'P:tired@.5', { p: pan(1.1, 0.5, 0.45, 1.35, 0.5, 0.6, 9) }),
   N('He\'d been walking for months. Under the satchel strap, his fur had worn through to a pale stripe.', 'P:tired@.5'),
-  N('A snail overtook him on the left. Pokey tipped his head to it. It didn\'t tip back. It had a schedule.', 'P:tired@.5'),
+  N('A snail overtook him on the left. Pokey tipped his head to it. It didn\'t tip back. It had a schedule.', 'P:tired@.5 SN@.24*1.3', { p: { zoom: 1, focusX: 0.5 }, x: { 1: { move: { dx: 0.5, dur: 14 } } } }),
   P('I\'m tired.', 'PF:tired@.4', { i: 0.25 }),
   N('Flicker had gone ahead to light the next root. He said it again anyway.', 'PF:worried+tired@.4', { cue: 'hush', i: 0.2 }),
   N('The petal on his wrist kept pointing north. He turned his wrist over so he wouldn\'t have to watch it.', 'P:tired@.5', { cue: 'hush', i: 0.2 }),
@@ -160,6 +162,8 @@ export const PHOTOGRAPH = chapter({ name: 'THE REVEAL · THE PHOTOGRAPH', w: 7, 
   N('He turned it over. There was pencil on the back, in a hand he\'d seen on Meeca\'s birthday cards.', 'P:surprised@.2 FL@.285^.44*.8>', { ph: ['s4_04', 'Grandpa has not put her down since', 0.5, 0.02] }),
   P('Grandpa.', 'PF:surprised+worried@.4', { cue: 'sorrow', i: 0.4, sting: 'reveal' }),
   N('Before the cape and the club and the red eyes, General Iron-Claw had held her like something that might spill.', 'PF:worried@.4', { cue: 'reveal', i: 0.5, ph: ['s4_01', 'Meeca, three weeks old', 0.5, 0] }),
+  // (the eleventh chair stands at the painting's right end, off an upright screen: the picture is laid from that end)
+  P('The eleventh chair. That\'s Grandpa\'s dent.', 'P:idle@.74*.8%', { cue: 'sorrow', i: 0.35, p: { plateX: 1, zoom: 1.4, focusX: 0.8, focusY: 0.9 } }),
   N('Pokey sat down on the stone. He took hold of the satchel strap and didn\'t let go of it.', 'PX:kneel_sad@.4', { cue: 'sorrow', i: 0.3, p: { zoom: 1.35, focusX: 0.4 } }),
   P('She thinks he walked out on her.', 'PF:worried@.4', { i: 0.3 }),
   P('He came and took her himself.', 'PF:worried+tired@.4', { cue: 'hush', i: 0.2 }),

@@ -10,10 +10,15 @@
 import { mudDug } from './softMud.ts'; // (ENG-W6MUD)
 import { dugView, dugWalls } from './dugView.ts';
 import { faceView } from './faceView.ts';
+import { floorOf, mothRides } from './mothReach.ts'; // (ENG-W5F)
+import { swoopView } from './swoopView.ts'; // (ENG-SWIM)
+import { troopView } from './troopView.ts'; // (ENG-W5E)
 import { tideCheck } from './tideCheck.ts';
 import { waysCheck } from './waysCheck.ts'; // (ENG-W6MUD)
+import { dreamCheck } from './dreamCheck.ts'; // (DIRECT-65)
 import { asLaid, isDeck, swimView } from './openWater.ts'; // (ENG-SWIM)
 import { clawLinks, lianaRoots } from './clawReach.ts'; // (ENG-W6CLAW)
+import { sunThrows } from './sunLeaves.ts'; // (ENG-W5T)
 import { neighbourView } from './neighbours.ts'; // (ENG-W6HERD)
 import { airOf, heldFaults, noWayBack, type Held } from './wayBack.ts'; // (ENG-W6HERD)
 import { driftView } from './basketRow.ts'; // (ENG-W6BASKET)
@@ -90,7 +95,9 @@ import SLOT_KNOWN_JSON from './walkUnderSlot.known.json' with { type: 'json' };
 import { SLOT, STEP_WALK, THIN_STEP, walkUnder } from './walkBand.ts';
 import { asIfThere } from './comesAndGoes.ts'; // (ENG-W5H)
 import { hallView } from './hallView.ts';
+import { behindView } from './behindView.ts'; // (ENG-W5D)
 import { climbView, throwReach } from './climbView.ts'; // (ENG-W6LEAF)
+import { WOOD } from './woodVoice.ts';
 import { sleeperView, sleeperWalls } from './sleeperView.ts'; // (ENG-W6HERD)
 import { wallOpeners, type Opener } from './wallOpeners.ts'; // (ENG-W6HERD)
 
@@ -824,12 +831,17 @@ export function validateStage(stage: GeneratedStage, opts: CheckOptions = {}): C
   if (stage.tides?.length || stage.tanks?.length || (stage.buckets?.length && !opts.from /* (one of its own walks: it keeps its buckets, for the shelves he walks in under) */)) return tideCheck(stage, opts, validateStage);
   // (a tower where his friend goes the other way: each stone only while it is there, waysCheck.ts, ENG-BOTS2)
   if (stage.ways?.length) return waysCheck(stage, opts, validateStage, (st) => walkUnderSlotsAll(st).filter((q) => !SLOT_KNOWN.has(q.id)));
+  // (two worlds on one tree: each walked as it stands, the flowers the way between, dreamCheck.ts, DIRECT-65)
+  if (stage.dream) return dreamCheck(stage, opts, validateStage, (a, b) => jumpOK(a, b).ok, (st) => walkUnderSlotsAll(st).filter((q) => !SLOT_KNOWN.has(q.id)));
   // (steps and pads that come and go are a way on, and only those: comesAndGoes.ts, ENG-W5H)
   stage = asIfThere(stage);
   stage = climbView(stage); // (ENG-W6LEAF: the stones that climb with him, and the noses that sneeze: climbView.ts)
+  stage = behindView(stage); // (ENG-W5D: the seesaws that throw him and the buds that open, behindView.ts)
   stage = sleeperView(stage); // (ENG-W6HERD: the rooms of the stones that sleep, played through as they are laid: sleeperView.ts)
   if (stage.rollers?.length) { const whole = sleeperWalls(stage); if (whole.length) opts = { ...opts, whole: [...(opts.whole ?? []), ...whole] }; }
   stage = swimView(neighbourView(driftView(stage))); // (ENG-SWIM: clear water is a floor to him, openWater.ts; ENG-W6HERD: and the backs that carry him, neighbours.ts; ENG-W6BASKET: and the raft that drifts)
+  stage = swoopView(stage); // (ENG-SWIM: a flight, flown: swoopView.ts)
+  stage = troopView(stage); // (ENG-W5E: thrown from hands to hands: troopView.ts)
   stage = chairView(stage as never) as never; // (ENG-W6LIGHTS: the chairs of a wall, out, chairWall.ts)
   stage = mudDug(stage); // (ENG-W6MUD: soft mud is a way through, softMud.ts)
   stage = hallView(stage); // (the golem's halls: his hands wherever they can lie, and the doors that open only to all four, hallView.ts)
@@ -889,6 +901,8 @@ export interface WalkUnderSlot { id: string; text: string; /** the floor he walk
 /** every walk-under slot on a stage, known ones included (walkUnderSlot.known.json lists the live ones found the day the rule landed) */
 export function walkUnderSlotsAll(stage: GeneratedStage): WalkUnderSlot[] {
   // (a hand-made level: every step up onto a thin floor he cannot walk, this rule's among them; THIN_STEP.fromWorld: its scope)
+  // (a level of rounds has no road for a fall to cost: dreamCheck.ts asks what each fall costs, off every floor's end, roundFalls.ts. ENG-W6MUD, the lead 12-26)
+  if (stage.monarch) return [];
   if (stage.direct && stage.config.worldIndex >= THIN_STEP.fromWorld) return thinSteps(stage);
   const out: WalkUnderSlot[] = [];
   // (ground he walks on as it stands: a solid floor, or a fragile one before it goes; a moving, drifting or bouncing piece is no place to
@@ -1524,6 +1538,18 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
       }
     }
 
+    // (the flowers that throw him home, homeFlowers.ts: from the bough of the low one to where its road lets him down, and to the bough only its throw goes to)
+    for (const r of stage.homeFlowers ?? []) for (const f of r.flowers) if (f.road) {
+      const under = (q: { x: number; floor: number }) => ground.find((g) => Math.abs(g.y - q.floor) < 4 && q.x >= g.x && q.x <= g.x + g.width), a = under(f);
+      for (const to of [f.down, f.find?.to]) { const b = to && under(to); if (a && b) link(pid(a), pid(b)); }
+    }
+
+    // (the throw off a leaf that folds, 8-1: sunLeaves.ts; ENG-W5T)
+    if (stage.sun) { const { row, ids } = stage.sun; for (const q of sunThrows(row)) { const to = plats.find((p) => Math.abs(p.y - q.y) < 2 && p.x <= q.x && p.x + p.width >= q.x); if (to) link(`p${ids[q.from]}`, pid(to)); } }
+    // (in the feet of the offended moth, 8-5: mothReach.ts; ENG-W5F)
+    if (stage.moths) for (const r of mothRides(stage.moths, stage.greatMoth)) { const a = floorOf(ground, r.from), b = floorOf(ground, r.to); if (a && b) link(pid(a), pid(b)); }
+    // (the moth who carries him home, 8-9: woodVoice.ts `lift`. She comes to his call, sits down beside him and flies him to where she sleeps: from every floor she hears him on and has room on; ENG-W6BASKET)
+    for (const m of stage.woodVoice?.moths ?? []) if (m.lift) { const to = plats.find((p) => Math.abs(p.y - m.floor) < 2 && p.x <= m.x && p.x + p.width >= m.x); if (to) for (const p of plats) if (p !== to && p.y > m.floor && p.width >= 2 * WOOD.moth.beside && Math.hypot(Math.max(p.x + WOOD.moth.beside, Math.min(p.x + p.width - WOOD.moth.beside, m.x)) - m.x, p.y - m.floor) < WOOD.hears.him - 40) link(pid(p), pid(to)); }
     // (ENG-W6CLAW: the marked roots' undersides, clawReach.ts: rolled to, caught, let go of)
     if (stage.clawRoots?.length) for (const [a, b] of clawLinks(stage.clawRoots, ground, allowGlide, allowDouble)) link(a, b);
 
@@ -1762,7 +1788,8 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     //  at the end: a stage whose last leg runs LEFT (config.travel 'left', gen2 legs) has its shrine at its left end, ENG-27)
     const ahead = cfg.travel === 'left' ? -1 : 1;
     // (ENG-W6MUD: a stage that goes UP has no wall at its shrine, stageModes.ts `up`: he goes on both sides of it, whatever its goal)
-    const noWall = cfg.travel === 'up';
+    //  Nor has one that goes nowhere (`stay`: 7-9, 8-7, 8-8), the same bounds in stageModes.ts: 8-7's petals lie all along its foot. realPlay.test.ts holds this to the engine's own walls
+    const noWall = cfg.travel === 'up' || cfg.travel === 'stay';
     if (cfg.objectiveType !== 'ascent' && !noWall && stage.exitTotemX > 0 && (c.x - stage.exitTotemX) * ahead > PAST_SHRINE) errors.push(`${c.type} #${c.id} lies past the shrine, where he cannot go`);
     // (ENG-W6MUD: in the open where it is laid, not at the top of the water it is fetched from)
     const at = asLaid(c);
@@ -1862,7 +1889,6 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     return (hopsMemo = h);
   };
   const windRead: WindLaneRead[] = [];
-  const carriesLight = !!(stage as { proto?: { lantern?: unknown } }).proto?.lantern;
 
   // zones (Worlds 3 and 4): a rhythm that can always be waited out, a hop that is possible in either state, nothing hostile or
   // risky standing inside one
@@ -1893,8 +1919,6 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
         const y = (lip.y + solids[i].y) / 2;
         if (solids[i].x + solids[i].width > reach) { reach = solids[i].x + solids[i].width; lip = solids[i]; }
         if (gap <= 24) continue;
-        // (a stage with a carried light, the jar of the lantern run (protoStage.ts ProtoExtras.lantern): the light is where he is)
-        if (carriesLight) continue;
         if ((z.lights ?? []).some((l) => Math.abs(l.x - mid) <= 120 && l.r >= 150)) continue;
         if (beadRooms().some((b) => mid >= b.box.x0 && mid <= b.box.x1 && y >= b.box.y0 && y <= b.box.y1 && b.lights(mid, y))) continue;
         errors.push(`${at}: a ${Math.round(gap)}px gap at x=${Math.round(mid)} has no light on it`);
@@ -1928,8 +1952,8 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     for (const e of keepsClear(z) ? stage.enemies : []) {
       if (e.x > z.x0 - 30 && e.x < z.x1 + 30 && e.y > (isDamaging(z) ? z.baseY - 150 : z.top) && e.y < z.bottom + 60) errors.push(`enemy #${e.id} stands inside the ${at}`);
     }
-    // (a flag in the dark cannot be seen, but on a stage with a carried light: it is lit as he comes to it)
-    for (const c of keepsClear(z) && !(z.kind === 'dark' && carriesLight) ? stage.checkpoints ?? [] : []) {
+    // (a flag in the dark cannot be seen)
+    for (const c of keepsClear(z) ? stage.checkpoints ?? [] : []) {
       if (c.x > z.x0 && c.x < z.x1 && c.y > z.top && c.y < z.bottom) errors.push(`a checkpoint flag stands inside the ${at}`);
     }
     // every gap the zone covers: a plain jump must cross it, and a headwind must still leave the double jump a way over

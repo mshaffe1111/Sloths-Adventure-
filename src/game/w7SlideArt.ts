@@ -391,7 +391,8 @@ export function prewarmSlide(sim: SlideSim, W: number, H: number, dpr: number, i
   sim.z = (sim.c.length * i) / 8;
   sim.clock = 5;
   try {
-    drawSlide(warmCanvas.getContext('2d')!, sim, W, H, dpr, null);
+    // (every other one as it is painted while it rushes: the halving sizes of that are other ones)
+    drawSlide(warmCanvas.getContext('2d')!, sim, W, H, dpr, null, false, i % 2 ? RUSH.small : 1);
   } finally {
     sim.z = z;
     sim.clock = clock;
@@ -399,10 +400,36 @@ export function prewarmSlide(sim: SlideSim, W: number, H: number, dpr: number, i
   return true;
 }
 
-export function drawSlide(ctx: CanvasRenderingContext2D, sim: SlideSim, W: number, H: number, dpr: number, say: { text: string; t: number } | null) {
+/**
+ * (lean; ENG-LIGHT, the lead's yes 12-24) THE DARK SCENE, cave and flume and their light, is painted at `small` of the screen's px while it rushes at him, and enlarged once; what gives light, he, the
+ * flowers and his words stay at full size on top. It covers the screen six times over: 5 to 8 ms a frame lying down, 3 upright. Where it STANDS it is at full size: at once under a pause or a menu (the one
+ * frame the engine draws there), from its first frame, and at its end; down to `small` and back it goes by so many steps, that none is seen
+ */
+export const RUSH = { small: 0.75, steps: 8, down: 24, up: 10, /** so many frames he may hang still, a blow's stop, before it counts as standing */ hold: 12 } as const;
+export interface Pace { sim: object | null; z: number; soft: number; stood: number }
+export const newPace = (): Pace => ({ sim: null, z: 0, soft: 0, stood: 0 });
+/** the size of the dark scene this frame (1: the screen's own); `stands`: the game is paused */
+export function rushSize(p: Pace, sim: { z: number; outT: number }, stands: boolean): number {
+  if (p.sim !== sim) Object.assign(p, { sim, z: sim.z, soft: 0, stood: 0 });
+  p.stood = sim.z === p.z ? p.stood + 1 : 0;
+  p.z = sim.z;
+  p.soft = stands ? 0 : sim.outT >= 0 || p.stood > RUSH.hold ? Math.max(0, p.soft - 1 / RUSH.up) : Math.min(1, p.soft + 1 / RUSH.down);
+  return 1 - ((1 - RUSH.small) * Math.floor(p.soft * RUSH.steps + 1e-6)) / RUSH.steps;
+}
+const pace = newPace();
+let dark: HTMLCanvasElement | null = null;
+/** the slide is over: its scene's own canvas is let go */
+export function dropRush(): void { if (dark) dark.width = dark.height = 0; dark = null; }
+
+export function drawSlide(ctx: CanvasRenderingContext2D, sim: SlideSim, W: number, H: number, dpr: number, say: { text: string; t: number } | null, stands = false, size?: number) {
   const c = sim.c, lean = isLean();
   const sc = sceneOf(sim);
   const v = view(sim, W, H);
+  const front = ctx, whole = dpr, small = lean ? size ?? rushSize(pace, sim, stands) : 1;
+  if (small < 1) {
+    const w = Math.ceil(W * dpr * small), h = Math.ceil(H * dpr * small), g = (dark ??= canvas(w, h))?.getContext('2d');
+    if (dark && g) { if (dark.width !== w || dark.height !== h) { dark.width = w; dark.height = h; } ctx = g; dpr *= small; }
+  }
   ctx.save();
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   // (smooth, at the default quality: the halving sizes do the work 'high' would, at a fraction of the cost a strip)
@@ -611,6 +638,17 @@ export function drawSlide(ctx: CanvasRenderingContext2D, sim: SlideSim, W: numbe
       ctx.imageSmoothingEnabled = true;
     } else ctx.drawImage(lmap, 0, 0, W, H);
     ctx.globalCompositeOperation = 'source-over';
+  }
+  if (ctx !== front) {
+    ctx.restore();
+    ctx = front;
+    dpr = whole;
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'low';
+    ctx.drawImage(dark!, 0, 0, dark!.width / small, dark!.height / small);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
   // 3. what gives light, on top at its own brightness: the way out, then the torches, lanterns, fungus and glowworms, the eyes

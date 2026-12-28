@@ -17,7 +17,7 @@ const s = arg('--setting', 'normal') as 'normal' | 'easy', n = Number(arg('--n',
 DIRECT_LEVELS[HALL75_TOY] = { id: HALL75_TOY, layouts: [{ normal: hall75Layout('normal'), easy: hall75Layout('easy') }] };
 setDifficulty(s); void RealPlay;
 const M0: any = MARKS_75[s], Z = M0.sill, y = (u: number) => 1000 - u, FREE: Array<[string, Array<{ x: number; y: number }>]> = [...M0.pits.map((q: any, i: number) => [`sand pit ${i + 1}`, q.spots]), ...M0.walls.map((q: any) => ['the fallen wall, from its first slab', q.spots.slice(1)]),
-  ['the steps to his friends', [{ x: Z + 80, y: y(60) }, { x: Z + 300, y: y(130) }, { x: Z + 10, y: y(180) }, { x: Z - 195, y: y(215) }]], ['the steps on to the door', [{ x: Z - 195, y: y(215) }, { x: Z + 195, y: y(295) }, { x: Z + 480, y: y(365) }, { x: Z + 250, y: y(440) }, { x: Z + 20, y: y(505) }, { x: Z + 365, y: y(580) }]]];
+  ['the steps to his friends', [{ x: Z + 80, y: y(60) }, { x: Z + 300, y: y(130) }, { x: Z + 10, y: y(180) }, { x: Z - 195, y: y(215) }]], ['the steps on to the door', [{ x: Z - 195, y: y(215) }, { x: Z + 168, y: y(295) }, { x: Z + 480, y: y(365) }, { x: Z + 250, y: y(440) }, { x: Z + 20, y: y(505) }, { x: Z + 365, y: y(580) }]]];
 const free = arg('--where', '') === 'free';
 for (const h of free ? (arg('--hole', '') ? arg('--hole', '').split(',').map(Number) : FREE.keys()) : arg('--hole', '0,1,2,3,4,5,6').split(',').map(Number)) for (const who of arg('--who', 'sure,ordinary,child').split(',')) withFixtureConfig(threadFixtureLevel(HALL75_TOY), () => {
   const M: any = MARKS_75[s], spots = free ? FREE[h][1] : M.leaps[h], rig: any = new TouchRig(HALL75_TOY, 1, W), r = rig.r, short: Record<string, number[]> = {}; let last: [number, number] | null = null;

@@ -170,7 +170,7 @@ export class HallPiece implements StagePiece {
     this.pass(dt, host);
   }
   /** he is through a door: here he stands, and here a lost life brings him back from now on, whichever way the level runs (hallView.ts hallRests) */
-  private rest(host: PieceHost, x: number, y: number) { host.setBack(x, y); host.flagAt?.(x, y); }
+  private rest(host: PieceHost, x: number, y: number) { host.setBack(x, y, 'way'); host.flagAt?.(x, y); }
   private pass(dt: number, host: PieceHost) {
     const w = this.way!, T = w.kind === 'door' ? DOOR : UP, p = host.player, r = this.rows[this.now], s = this.runs[this.now], W = r ? wide(r) : 0;
     w.t += dt;
@@ -215,7 +215,7 @@ export class HallPiece implements StagePiece {
     const p = host.player, down = p.y - r.y - (r.floors - 1) * HALL.floor;
     if (down < FELL) return;
     const by = s.three.reduce((a, b) => (Math.abs(b.x - (p.x - r.x)) < Math.abs(a.x - (p.x - r.x)) ? b : a));
-    host.setBack(r.x + by.x, r.y + s.g * HALL.floor);
+    host.setBack(r.x + by.x, r.y + s.g * HALL.floor, 'loss');
     s.log = [[s.t, by.x]];
     this.stood = false;
     this.palms.list = []; this.palms.f = s.g;

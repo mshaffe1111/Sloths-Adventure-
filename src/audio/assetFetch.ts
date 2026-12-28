@@ -4,14 +4,14 @@
  */
 
 /** the bytes behind a url; a data: url (the single-file preview build) is decoded directly, since a page may not be allowed to fetch it */
-export async function bytesOf(url: string): Promise<ArrayBuffer> {
+export async function bytesOf(url: string, signal?: AbortSignal): Promise<ArrayBuffer> {
   if (url.startsWith('data:')) {
     const bin = atob(url.slice(url.indexOf(',') + 1));
     const out = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
     return out.buffer;
   }
-  const res = await fetch(url);
+  const res = await (signal ? fetch(url, { signal }) : fetch(url));
   // (an error page is not the sound: the decoder would refuse it with nothing to say why)
   if (!res.ok) throw new Error(`${url}: ${res.status}`);
   return res.arrayBuffer();

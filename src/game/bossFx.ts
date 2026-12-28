@@ -5,31 +5,42 @@
  * the Sky Sovereign's storm clouds, lightning, feather darts and gust; the Tarantula Queen's silk ball, web splat, cocoon, venom jet
  * and silk ripple) and the small touches every fight shares (the dust puff and the hit spark, AN-5).
  *
- * While the sheet loads nothing is drawn but the soft code glow under each cue, so a warning is never missing for long; the sheet is
- * asked for as a boss stage starts (warmBossFx).
+ * While the sheet loads nothing is drawn but the soft code glow under each cue, so a warning is never missing for long.
+ *
+ * TWO SHEETS (DIRECT-63, 12-25). The everyday touches (dust, spark, splash, feather, the wind's streak and arrow: touch-fx.webp, 138 KB) are every level's; the rest
+ * (boss-fx.webp, 507 KB) only a level's that has a guardian or one of the few things that borrow its pieces (stageManifest.ts drawsBossPieces).
  */
 import { skyHour } from './skyHours.ts'; // (ENG-W6A)
 import { devicePx, frameCopy } from './frameCopy.ts';
 import { trackAtlas } from './atlasLoader.ts';
-import { BOSS_FX } from './bossFxData.ts';
+import { BOSS_FX, type FxFrame } from './bossFxData.ts';
+import { TOUCH_FX } from './touchFxData.ts';
 import { drawSheet } from './sheetBake.ts';
 
 export const BOSS_FX_URL = new URL('../assets/bosses/boss-fx.webp', import.meta.url).href;
-let img: HTMLImageElement | null = null;
-let ready = false;
-function load() {
-  if (img || typeof Image === 'undefined') return;
+export const TOUCH_FX_URL = new URL('../assets/bosses/touch-fx.webp', import.meta.url).href;
+interface Sheet { url: string; img: HTMLImageElement | null; ready: boolean }
+const big: Sheet = { url: BOSS_FX_URL, img: null, ready: false }, touch: Sheet = { url: TOUCH_FX_URL, img: null, ready: false };
+function load(s: Sheet) {
+  if (s.img || typeof Image === 'undefined') return;
   const im = new Image();
-  img = im;
-  trackAtlas(im, BOSS_FX_URL, () => { ready = true; }, () => { img = null; }, () => { img = null; ready = false; });
+  s.img = im;
+  trackAtlas(im, s.url, () => { s.ready = true; }, () => { s.img = null; }, () => { s.img = null; s.ready = false; });
 }
-/** start loading the sheet (a boss stage, or any stage, asks as it starts: the dust and sparks are everywhere) */
+/** a piece's place, and the sheet it is on once that is in (asked for here if nobody has) */
+const frameOf = (name: FxName): FxFrame | undefined => TOUCH_FX[name] ?? BOSS_FX[name];
+function sheetOf(name: FxName): HTMLImageElement | null {
+  const s = TOUCH_FX[name] ? touch : big;
+  load(s);
+  return s.ready ? s.img : null;
+}
+/** start loading the everyday touches (every stage, as it starts: the dust and sparks are everywhere) */
+export function warmTouchFx() {
+  load(touch);
+}
+/** start loading the bosses' effects (a stage that draws them: stageManifest.ts drawsBossPieces) */
 export function warmBossFx() {
-  load();
-}
-export function bossFxReady(): boolean {
-  load();
-  return ready;
+  load(big);
 }
 
 export type FxName = keyof typeof BOSS_FX | string;
@@ -53,10 +64,10 @@ export interface FxOpts {
 
 /** one piece, `w` wide, with (x, y) at its anchor; false while the sheet loads or if the piece is missing */
 export function drawFx(ctx: CanvasRenderingContext2D, name: FxName, x: number, y: number, w: number, o: FxOpts = {}): boolean {
-  const f = BOSS_FX[name];
+  const f = frameOf(name);
   if (!f) return false;
-  load();
-  if (!ready || !img) return false;
+  const img = sheetOf(name);
+  if (!img) return false;
   const h = o.h ?? (w * f.h) / f.w;
   const ax = o.ax ?? 0.5;
   const ay = o.ay ?? 0.5;
@@ -77,7 +88,7 @@ export function drawFx(ctx: CanvasRenderingContext2D, name: FxName, x: number, y
 }
 
 /**
- * THE PARTICLES' PIECES, CUT (ENG-SPIRE2 job 1). A dust puff or a spark drawn from the whole 2048 x 2003 sheet makes the graphics take the
+ * THE PARTICLES' PIECES, CUT (ENG-SPIRE2 job 1). A dust puff or a spark drawn from a whole sheet (2048 x 2003 then) makes the graphics take the
  * whole sheet's texture for a piece 200 px square, every frame there is a particle: on the spire's toy 4-96 (headless, a software
  * renderer) the particles cost p95 +16% over a frame with none, and drawn each from its own cut the same frames were 8% faster. So each
  * piece the particles draw is cut once into a canvas its own size (fxCut), and drawn from there; the whole set is made and handed to the
@@ -92,8 +103,9 @@ const cuts = new Map<string, HTMLCanvasElement>();
 function fxCut(name: FxName): HTMLCanvasElement | null {
   const hit = cuts.get(name);
   if (hit) return hit;
-  const f = BOSS_FX[name];
-  if (!f || !ready || !img || typeof document === 'undefined') return null;
+  const f = frameOf(name);
+  const img = f && typeof document !== 'undefined' ? sheetOf(name) : null;
+  if (!f || !img) return null;
   const c = document.createElement('canvas');
   c.width = f.w;
   c.height = f.h;
@@ -111,8 +123,8 @@ function fxCut(name: FxName): HTMLCanvasElement | null {
  * cut and every recolour this module holds, the bosses' own included).
  */
 export function warmFxCuts(ctx: CanvasRenderingContext2D | null): { n: number; bytes: number } {
-  load();
-  if (!ready || !img) return { n: 0, bytes: fxCutBytes() };
+  load(touch);
+  if (!touch.ready || !touch.img) return { n: 0, bytes: fxCutBytes() };
   const made: HTMLCanvasElement[] = [];
   for (const name of PARTICLE_PIECES) {
     const c = fxCut(name);
@@ -148,10 +160,10 @@ export function fxCutBytes(): number {
  * every other copy mirrored so the joins match, the last copy cut to length. (x0, y) is the run's left end at the piece's `ay`.
  */
 export function drawFxRun(ctx: CanvasRenderingContext2D, name: FxName, x0: number, x1: number, y: number, h: number, o: { ay?: number; alpha?: number; offset?: number; recolor?: string } = {}): boolean {
-  const f = BOSS_FX[name];
+  const f = frameOf(name);
   if (!f) return false;
-  load();
-  if (!ready || !img) return false;
+  const img = sheetOf(name);
+  if (!img) return false;
   const len = x1 - x0;
   if (len <= 0.5) return true;
   const tw = (f.w * h) / f.h;
@@ -189,8 +201,9 @@ function tintedPiece(name: FxName, tint: string, mode: 'multiply' | 'color' = 'm
   const key = `${name}|${tint}|${mode}`;
   const hit = tinted.get(key);
   if (hit) return hit;
-  const f = BOSS_FX[name];
-  if (!f || !ready || !img || typeof document === 'undefined') return null;
+  const f = frameOf(name);
+  const img = f && typeof document !== 'undefined' ? sheetOf(name) : null;
+  if (!f || !img) return null;
   const c = document.createElement('canvas');
   c.width = f.w;
   c.height = f.h;
@@ -211,10 +224,10 @@ function tintedPiece(name: FxName, tint: string, mode: 'multiply' | 'color' = 'm
  * 1 at the right): a cloth streaming in the wind. `tint` multiplies its colour. False while the sheet loads.
  */
 export function drawFxWave(ctx: CanvasRenderingContext2D, name: FxName, x: number, y: number, w: number, h: number, wave: (u: number) => number, tint?: string): boolean {
-  const f = BOSS_FX[name];
+  const f = frameOf(name);
   if (!f) return false;
-  load();
-  if (!ready || !img) return false;
+  const img = sheetOf(name);
+  if (!img) return false;
   const src = tint ? tintedPiece(name, tint) : null;
   const N = 32;
   for (let i = 0; i < N; i++) {
@@ -234,10 +247,10 @@ export function drawFxWave(ctx: CanvasRenderingContext2D, name: FxName, x: numbe
  * slice turned to the path, `thick` across. False while the sheet loads.
  */
 export function drawFxAlong(ctx: CanvasRenderingContext2D, name: FxName, pts: Array<[number, number, number]>, thick: number): boolean {
-  const f = BOSS_FX[name];
+  const f = frameOf(name);
   if (!f) return false;
-  load();
-  if (!ready || !img) return false;
+  const img = sheetOf(name);
+  if (!img) return false;
   for (let i = 0; i + 1 < pts.length; i++) {
     const [x0, y0, u0] = pts[i];
     const [x1, y1, u1] = pts[i + 1];

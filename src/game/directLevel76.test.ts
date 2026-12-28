@@ -74,6 +74,15 @@ test('8: a child who runs straight on, never opens his leaf and has the latest t
   }
 });
 
+test('8: THE HELD THUMB ITSELF, never lifted over the last floor: it goes from under him once, he is put back, and then he stands: one heart on Normal, none on Easy, no more in a minute; a new push and he goes (play76\'s child lifts and pushes again, pushAgain.ts)', () => {
+  for (const s of BOTH) {
+    const r = chairToy(LEVEL_76, level76Layout, s), M = MARKS_76[s], hp = r.p.hp; r.stand(M.beats[7].x0 + 60, M.beats[7].y);
+    let backs = 0, was = r.p.x; for (let k = 0; k < 30 * 60; k++) { r.frame({ right: true }); if (was - r.p.x > 40) backs++; was = r.p.x; }
+    assert.deepEqual([backs, r.p.hp, r.died], [1, hp - (s === 'normal' ? 1 : 0), false], s);
+    const x = r.p.x; r.frame({}); for (let k = 0; k < 6; k++) r.frame({ right: true }); assert.ok(r.p.x > x + 8, `${s}: a new push`);
+  }
+});
+
 test('5: one plain hop takes him from tile to tile under the low roof, from anywhere in the last steps before the edge, held short or long', () => {
   const O = MARKS_76.normal.once, y = MARKS_76.normal.beats[3].y;
   let over = 0, all = 0;

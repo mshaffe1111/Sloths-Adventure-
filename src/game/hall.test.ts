@@ -280,7 +280,10 @@ test('nobody is left behind: in hall 4 he gets over the holes to the door by him
     for (let i = 0; i < 30 * 40 && !there; i++) {
       const x = t.x(), p = t.sim.p, ps = t.s().pieces, hole = p.grounded && wayAt(r, t.s(), x - 26) === null;
       if (t.s().g !== 1 || t.s().ride || ps.filter((q) => q.g === 1).length > 1) break;
+      const fell = t.h.log.filter((q) => q.what === 'missed').length;
       t.sim.frame({ left: true, press: hole || (!p.grounded && p.vy > 0 && p.vy < 90), jump: true });
+      // (fallen and back beside the three: the push he fell with is an old one and does nothing (freshThumb.ts), so this hand lifts and pushes again, as a person does)
+      if (t.h.log.filter((q) => q.what === 'missed').length > fell) t.sim.frame({});
       if (t.x() < 20 && t.sim.p.grounded) there = t.sim.t;
     }
     // (on Easy these jumps carry him differently: he is set there)
@@ -289,6 +292,22 @@ test('nobody is left behind: in hall 4 he gets over the holes to the door by him
     for (let i = 0; i < 90; i++) { t.sim.frame({ left: true }); assert.ok(t.x() > 0 && !isOut(t), `${setting}: he went out without them`); }
     assert.equal(eyesOf(r, t.s(), t.x(), 1), 1);
   }
+});
+
+test('THE HELD THUMB ITSELF, in hall 4 on Easy: he falls once into the dark, and then 60 s of it do nothing: no second fall, no heart, not out without them; the hall goes on as for one who stands, and a new push moves him', () => {
+  const t = toy('easy', 4), missed = () => t.h.log.filter((q) => q.what === 'missed').length, e = t.sim.e as unknown as { lives: number; statHeartsLost: number }, was = [t.sim.p.hp, e.lives];
+  while (!t.s().rides.some((q) => q.kind === 'down') && t.sim.t < 30) t.sim.frame(good(t));
+  for (let i = 0; i < 30 * 40 && !missed(); i++) t.sim.frame({ left: true });
+  assert.equal(missed(), 1, 'he walked into a hole');
+  t.sim.frame({ left: true });
+  let from = t.x();
+  for (let i = 0; i < 30 * 60; i++) { t.sim.frame({ left: true }); assert.ok(Math.abs(t.x() - from) < 3 || t.s().ride, `he walked: ${from} to ${t.x()}`); if (t.s().ride) from = t.x(); }
+  assert.deepEqual([missed(), isOut(t), t.sim.p.hp, e.lives, e.statHeartsLost], [1, false, was[0], was[1], 0]);
+  while (t.s().ride) t.sim.frame({ left: true });
+  const x = t.x(), d = x > wide(t.r) / 2 ? 'left' : 'right';
+  t.sim.frame({});
+  for (let i = 0; i < 4; i++) t.sim.frame({ [d]: true });
+  assert.ok(Math.abs(t.x() - x) > 4, `a new push: ${x} to ${t.x()}`);
 });
 
 test('he walks on while one goes round: they fall in behind him as ever', () => {
