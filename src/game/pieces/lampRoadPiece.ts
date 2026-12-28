@@ -2,7 +2,7 @@
  * pieces/lampRoadPiece — THE LAMPS HE LIGHTS BY LETTING THE FIRE PAST HIM on the piece hook (lampRoad.ts has the rules; its coals are fireLine.ts's, run by `Fires`; ENG-W9FIRE). What is lit stays lit, a lost
  * life and all. It holds him at the end of the light (never a step into the dark), and paints the dark. It names no stage.
  */
-import { drawStone, loadStones } from '../roadStones.ts';
+import { behindLegs, drawStone, loadStones } from '../roadStones.ts';
 import { emberDots, inEmber, paintPosts, paintLamp, paintStep, paintWick, wearEmber } from '../emberPaint.ts';
 import { sound } from '../audio.ts';
 import { FONT_UI } from '../fonts.ts';
@@ -299,6 +299,8 @@ export class LampRoadPiece implements StagePiece {
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, x1 = v.x + v.w, y1 = v.y + v.h; if (inEmber()) emberDots(ctx.getTransform().a);
+    const stones = inEmber() ? (this.row.stones ?? []).filter((q) => q.x < Math.min(x1 + 20, this.shownEnd + 40)) : [];
+    const seen = stones.filter((q) => this.dusk === null || q.x + q.w > this.dusk - 40); // (in the full dark behind him no table is seen, and none cuts a coal in two)
     if (layer === 'world') {
       const last = this.lastLit();
       if (inEmber()) { ctx.fillStyle = `rgba(16, 6, 14, ${(0.5 - 0.24 * last).toFixed(3)})`; ctx.fillRect(v.x - 20, v.y - 20, v.w + 40, v.h + 40); } // (the night lies over the wood and the road; the lamps take it off again, and the last one most of it)
@@ -310,11 +312,11 @@ export class LampRoadPiece implements StagePiece {
         s.lamps.forEach((l, k) => { if (l.x > this.shownEnd + (l.by ? 130 : 70)) return; this.lamp(ctx, l, s, i, k, host.t); if (l.petal && this.burn(i, k) < 1) drawLoosePetal(ctx, l.x, s.floor - l.up - 9, host.t); });
       });
       // (the stones: before the posts of the lamps, behind the small ones by the way)
-      if (inEmber()) for (const q of this.row.stones ?? []) if (q.x < Math.min(x1 + 20, this.shownEnd + 40) && q.x + q.w > v.x - 20) drawStone(ctx, q);
+      for (const q of stones) if (q.x + q.w > v.x - 20) drawStone(ctx, q);
       this.row.meets?.forEach((m, i) => { if (m.lamp.x < v.x - 160 || m.lamp.x > Math.min(x1 + 60, this.shownEnd + 70)) return; const a = this.meetLit[i], u = a < 0 ? 0 : Math.min(1, (this.t - a) / ROAD.burns); this.lampAt(ctx, m.lamp, m.floor, u, 0, i, 0, 1, host.t); if (u < 0.5) drawLoosePetal(ctx, m.lamp.x, m.floor - m.lamp.up - 9, host.t); });
       this.row.wayside?.forEach((q, i) => { if (q.x > v.x - 160 && q.x < Math.min(x1 + 60, this.shownEnd - 30)) this.lampAt(ctx, { x: q.x, up: 58, wick: 0 }, q.floor, 1, 0, i, 0, 2, host.t); }); // (never seen cold before the light has come: it is none of those he has to light)
       if (this.row.mat) this.mat(ctx, this.row.mat, last);
-      this.fires.drawUnder(ctx, host);
+      behindLegs(ctx, seen, v, () => this.fires.drawUnder(ctx, host));
       return;
     }
     const e = this.shownEnd;
@@ -333,6 +335,12 @@ export class LampRoadPiece implements StagePiece {
     }
     // (they do what he did: a light rests in the dark and does it with him; and what he did hangs there, low or high, till it comes)
     const n = this.now;
+    behindLegs(ctx, seen, v, () => this.inTheDark(ctx, host, n));
+    for (const q of this.petals) if (q.t >= 0) drawLoosePetal(ctx, q.x, q.y, host.t);
+    behindLegs(ctx, seen, v, () => this.fires.drawOver(ctx, host));
+  }
+  /** the light that rests in the dark, what waits there to be thrown, and who throws it */
+  private inTheDark(ctx: CanvasRenderingContext2D, host: PieceHost, n: LampRoadPiece['now']) {
     if (n?.s.copies && isAt(n.s, n.r, host.player) && litAt(n.s, n.r) < 0) {
       const coming = n.r.queue.length > 0, q = coming ? n.r.queue : n.r.acts, last = n.r.acts.at(-1), asks = askedOf(n.r, this.t), one = alone(n.s, n.r), echo = one ? ROAD.answer : ROAD.echo, u = asks ? asks.u : last && !coming ? (this.t - last.t - echo) / ROAD.hop : 9, on = (u >= 0 && u < 1 ? Math.sin(u * Math.PI) : 0) * (asks?.big ?? (one ? ROAD.big : 1)), hop = asks ? asks.kind === 'low' : last?.kind === 'low', x = this.end + 40, cold = n.s.lamps.flatMap((l, k) => (!l.petal && n.r.lit[k] < 0 ? [k] : [])), step = Math.min(30, 92 / Math.max(1, n.s.lamps.length - 1));
       // (each on the side it will come from)
@@ -353,9 +361,6 @@ export class LampRoadPiece implements StagePiece {
       if (!glad && litAt(n.s, n.r) < 0) seq.forEach((kind, k) => { if (q.phase === 'shows' && q.t >= 0 && (this.t - q.t - SHOW.before) / SHOW.each < k + 0.55 && q.i <= k) return; const mine = k < q.i, mx = this.end + 92 + k * 30, my = n.s.floor - 168 - (kind === 'low' ? 0 : 34); drawGlow(ctx, mx, my, mine ? 24 : 13, mine ? 1 : 0.55); drawEmber(ctx, mx, my, mine ? 9 : 5, 0, 0, host.t + k, mine ? 1 : 0.5); });
       ctx.save(); ctx.translate(x, n.s.floor - 30 - up); ctx.scale((1 + flat) * big, (1 - flat) * big); drawGlow(ctx, 0, 0, 36 + 12 * on + (glad ? 10 : 0) - 10 * this.shy, q.phase === 'waits' ? 0.72 + 0.12 * Math.sin(this.t * 7) : 0.72 + 0.28 * Math.max(on, glad ? 1 : 0)); drawEmber(ctx, 0, 0, 11, 0, 0, host.t, 0.6 + 0.4 * on); ctx.restore();
     }
-    for (const q of this.petals) if (q.t >= 0) drawLoosePetal(ctx, q.x, q.y, host.t);
-    this.fires.drawOver(ctx, host);
-    this.legs(ctx, v);
   }
   /** THE GLIMPSE (GLIMPSE): `t` s after the last lamp caught, in the dark past `e` */
   private who(ctx: CanvasRenderingContext2D, e: number, floor: number, t: number, him: number) {
@@ -383,14 +388,6 @@ export class LampRoadPiece implements StagePiece {
    * THE DARK HAS HILLS (the lead, 12-26): in paint it is not quite black high up: what stands far off in the picture there, World 9's own night, shows through, faint, never as light as the road he stands on. Low, where the
    * coals come from and what waits for him stands, it is black. `floor`: the road he is on
    */
-  /** the near legs of the tables, over the coal that rolls through; as dark as the night is where they stand */
-  private legs(ctx: CanvasRenderingContext2D, v: PieceHost['view']) {
-    if (!inEmber()) return; const a0 = ctx.globalAlpha;
-    for (const q of this.row.stones ?? []) {
-      if (!q.open || q.x > v.x + v.w + 20 || q.x + q.w < v.x - 20) continue; const x = q.x + q.w / 2, past = Math.max(this.now || this.shownEnd < this.row.end ? x - this.shownEnd : -1, this.dusk !== null ? this.dusk - x : -1), k = Math.max(0, Math.min(1, 1 - past / 150)); if (k <= 0) continue;
-      ctx.globalAlpha = a0 * k; drawStone(ctx, q, true); ctx.globalAlpha = a0;
-    }
-  }
   private night(ctx: CanvasRenderingContext2D, e: number, v: PieceHost['view'], floor: number, posts = true) {
     const y0 = v.y - 20, y1 = v.y + v.h + 20, low = floor - HILLS.low, high = low - HILLS.fades, m = ctx.getTransform(), x = (Math.round(m.a * (e - 30 + DEEPENS) + m.e) - m.e) / m.a /* on a dot of the screen: no hairline where the two meet */, across = x - e + 30, w = v.x + v.w + 20 - x;
     this.soft ??= softEdge();

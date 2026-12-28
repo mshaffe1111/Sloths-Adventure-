@@ -286,6 +286,18 @@ test("THE STONES HE HOPS ON are seen: World 9's own rock lies just over every sm
     assert.match(roadFaults(row, [...floors, { x0: 700, x1: 760, y: S94.floor - 60 }]).join(), /through the rock at x 700/);
   }
 });
+test("A TABLE'S NEAR LEG IS SOLID: a coal is drawn with a hole just where the leg stands, whole beside it and under the cap; every table has its two legs' outlines, and room for a coal between them; planted: with no table there is no hole", async () => {
+  const { behindLegs, stoneLegs } = await import('./roadStones.ts'), { FIRE } = await import('./fireLine.ts'), T = level94PaintLayout('normal').beats[0].lampRoad!.stones!.filter((q) => q.open); assert.equal(T.length, 4);
+  for (const q of T) {
+    const legs = stoneLegs(q.w), subs: number[][][] = [], v = { x: q.x - 200, y: q.floor - 300, w: 500, h: 400 }; let drew = 0, inside = false, rule = '';
+    const g = { save() {}, restore() { inside = false; }, beginPath() {}, rect: (x: number, y: number, w: number, h: number) => subs.push([[x, y], [x + w, y], [x + w, y + h], [x, y + h]]), moveTo: (x: number, y: number) => subs.push([[x, y]]), lineTo: (x: number, y: number) => subs.at(-1)!.push([x, y]), closePath() {}, clip: (r: string) => { rule = r; inside = true; } } as unknown as CanvasRenderingContext2D;
+    behindLegs(g, T, v, () => { drew++; assert.ok(inside); }); assert.equal(drew, 1); assert.equal(rule, 'evenodd'); assert.equal(subs.length, 1 + 2 * T.filter((o) => o.x < v.x + v.w + 20 && o.x + o.w > v.x - 20).length);
+    const seen = (x: number, y: number) => subs.reduce((n, p) => { let c = false; for (let a = 0, b = p.length - 1; a < p.length; b = a++) if (p[a][1] > y !== p[b][1] > y && x < ((p[b][0] - p[a][0]) * (y - p[a][1])) / (p[b][1] - p[a][1]) + p[a][0]) c = !c; return n + (c ? 1 : 0); }, 0) % 2 === 1, y = q.floor - FIRE.r;
+    assert.equal(legs.length, 2); for (const leg of legs) { const xs = leg.map((p) => p[0]); assert.ok(!seen(q.x + (Math.min(...xs) + Math.max(...xs)) / 2, y)); assert.ok(Math.min(...xs) >= -2 && Math.max(...xs) <= q.w + 2); }
+    assert.ok(seen(q.x + q.w / 2, y) && seen(q.x - 12, y) && seen(q.x + q.w + 12, y)); assert.ok(Math.min(...legs[1].map((p) => p[0])) - Math.max(...legs[0].map((p) => p[0])) >= 2 * FIRE.r);
+    behindLegs(g, [{ ...q, open: undefined }], v, () => { drew++; assert.ok(!inside, 'a whole stone cuts nothing'); }); assert.equal(drew, 2);
+  }
+});
 test('nobody is held for ever: he only stands there, or only begins, and every coal has him; after two (three where a touch costs nothing) the next one leaps over him, and his lamp is lit; helped so at two stands running, after one; and who does the next by himself is as well trusted as ever', () => {
   const lasts = (o: ReturnType<typeof road>, k: number, s: LampStand) => { let n = 0; while (!o.R.runs[k].done && n++ < 30 * 70) { if (n % 40 === 0) begins(o, k); else o.r.frame({ left: o.r.p.x > s.x0 + 140, right: o.r.p.x < s.x0 + 50 }); } return o.R.fires.log.filter((q) => q.what === 'touch').length; };
   for (const set of SETS) for (const [k, s] of ROADS[set].entries()) if (!s.on && !s.shows && !s.rounds) { // (where it is behind him nothing plays itself: the test below)
