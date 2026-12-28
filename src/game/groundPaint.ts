@@ -20,6 +20,8 @@ import { lookHash } from './artRoll.ts';
 import { canvasLost } from './canvasLost.ts';
 import { cropToBox } from './drawThrift.ts';
 import { isLean } from './lean.ts';
+import { COLUMN_SIDE } from './columnSideData.ts';
+import { openRock, type HangSide } from './openRock.ts';
 
 type C = CanvasRenderingContext2D;
 
@@ -46,12 +48,19 @@ export function groundUrl(w: number): string {
 /** start a world's ground sheet loading; true once it is in */
 export function warmGround(w: number): boolean {
   if (!hasGround(w)) return false;
+  const whole = w !== 9 || warmSide() || !openRock(); // (World 9's open rock is not drawn, nor baked, before its sides' columns are in)
   if (!imgs.has(w) && typeof Image !== 'undefined') {
     const im = new Image();
     imgs.set(w, im);
     trackAtlas(im, groundUrl(w), () => { ready.add(w); }, () => { imgs.delete(w); }, () => { imgs.delete(w); ready.delete(w); cleanFills.delete(w); for (const k of [...cleanLips.keys()]) if (k.startsWith(`${w}:`)) cleanLips.delete(k); });
   }
-  return ready.has(w);
+  return whole && ready.has(w);
+}
+/** the columns down the side of World 9's hanging rock (columnSideData.ts), a small sheet of their own; true once they are in, or would not come twice (the stone alone is drawn then) */
+let side: HTMLImageElement | null = null, sideIn = false, sideLost = 0;
+function warmSide(): boolean {
+  if (!side && typeof Image !== 'undefined' && sideLost < 2) { const im = new Image(); side = im; trackAtlas(im, new URL('../assets/ground/w9side.webp', import.meta.url).href, () => { sideIn = true; }, () => { side = null; sideLost++; }, () => { side = null; sideIn = false; }); }
+  return sideIn || sideLost > 1;
 }
 function sheet(w: number): { img: HTMLImageElement; g: GroundSheet } | null {
   if (!warmGround(w)) return null;
@@ -301,6 +310,13 @@ export function shadeSoil(ctx: C, w: number, x0: number, x1: number, top: number
   return true;
 }
 
+/** the columns down the side of a rock that hangs (openRock.ts hangSide; the caller clips to the rock): cut from the ground's own fills */
+export function drawHangSide(ctx: C, w: number, q: HangSide): void {
+  if (w !== 9 || !side || !sideIn) return; const im = side, k = COLUMN_SIDE.scale, W = COLUMN_SIDE.w;
+  ctx.save(); ctx.translate(q.x, 0); ctx.scale(q.d, 1);
+  for (const o of q.pics) if (!offSquare(q.x - W * k, o.y, q.x + W * k, o.y + o.sh * k)) ctx.drawImage(im, o.sx, o.sy, W, o.sh, 0, o.y, W * k, o.sh * k + 0.4);
+  ctx.restore();
+}
 /** the large soft darkening's blobs over x0..x1 by top..bottom (world units), anchored to the world: shadeSoil, and the end pieces and
  *  lips that take the soil's darkening (shadeLip, shadeEnd) */
 function drawBlobs(ctx: C, x0: number, x1: number, top: number, bottom: number) {

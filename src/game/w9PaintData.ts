@@ -32,6 +32,7 @@ export const W9_PAINT = {
   'jag-snug': ['sleeper', 790, 388, 120, 132],
   'jag-eye': ['sleeper', 914, 388, 78, 72],
   'jag-shade': ['sleeper', 0, 776, 786, 42],
+  'jag-oof': ['sleeper', 800, 532, 226, 384],
   // (reference/art/w9-pepper/ember.py)
   'coal': ['sleeper', 996, 388, 120, 138],
   'coal-hot': ['sleeper', 1120, 388, 120, 138],

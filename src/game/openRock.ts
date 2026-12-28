@@ -5,6 +5,8 @@
  *   the painted hills ended over a deep place in a flat brown band: they go down as far as the lowest ground in sight (hillsFoot; scenery.ts letBackdropDown)
  * A level has them by being World 9's and laid (stage.direct): it need not know of them. The shipped levels of the old generator are not laid, so nothing of theirs moves (openRock.test.ts).
  */
+import { COLUMN_SIDE } from './columnSideData.ts';
+
 export const isOpenRock = (world: number, stage: { direct?: true }): boolean => world === 9 && !!stage.direct;
 
 let open = false;
@@ -42,6 +44,20 @@ export function brokenColumns(x0: number, x1: number, edge: (x: number) => numbe
     a = b; last = y;
   }
   return { line, seams };
+}
+
+/** THE SIDE of a rock that hangs over the way, in columns too, each standing its own way out (ART-W6, 12-28: it was a smooth wave cut through the stone). From `top` to `foot`; `d`: 1 for its left side at x, -1 for its
+ *  right one. `line`: the rock's edge from the top down and round the foot of the last column, to where the underside goes on; `pics`: what of the ground's sheet stands there, from the top down (rows of the sheet) */
+export interface HangSide { x: number; d: 1 | -1; line: Array<[number, number]>; to: number; pics: Array<{ sx: number; sy: number; sh: number; y: number }> }
+/** a rock from this height on (px) has them: a ledge's side is its painted end */
+export const HANGS = 420;
+export function hangSide(x: number, d: 1 | -1, top: number, foot: number, which: number): HangSide {
+  const S = COLUMN_SIDE, k = S.scale, f = S.feet[which % S.feet.length], y1 = foot - 8 - 20 * (which % 2), y0 = y1 - f.h * k, H = S.strip.h, line: Array<[number, number]> = [], pics: HangSide['pics'] = [{ sx: f.x, sy: f.y, sh: f.h, y: y0 }];
+  // (up from the foot, the strip's rows over `phase` first, then whole ones)
+  for (let y = y0, upto: number = f.phase; y > top; ) { const h = Math.min(upto, Math.ceil((y - top) / k)); y -= h * k; if (h) pics.unshift({ sx: S.strip.x, sy: S.strip.y + upto - h, sh: h, y }); upto = H; if (h) line.unshift(...S.strip.edge.filter(([, v]) => v >= pics[0].sy - S.strip.y && v < pics[0].sy - S.strip.y + h).map(([u, v]): [number, number] => [x + d * u * k, y + (v - (pics[0].sy - S.strip.y)) * k])); }
+  line.push(...f.edge.map(([u, v]): [number, number] => [x + d * u * k, y0 + v * k]));
+  const a = f.in, b = f.in + f.wide; line.push([x + d * (a + f.wide * 0.45) * k, y1 - 5 * k], [x + d * (b - 17) * k, y1 - k], [x + d * b * k, y1 - 15 * k]);
+  return { x, d, line, to: x + d * b * k, pics };
 }
 
 /** so much higher (px) the view stands at x, sideways, in a level that says so (direct/lay.ts landUp): eased in and out over 200 px at both ends of each stretch, and never so much that he himself goes out below (LAND_FEET: how far down the view his feet may stand) */

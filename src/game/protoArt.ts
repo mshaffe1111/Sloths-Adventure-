@@ -5,7 +5,7 @@
  * The log, the rock, the golden seed, the leaf curtain, the branches (whole, creaking, snapped), the perch, the earth banks, the moss
  * floor and the root wall. Every draw returns false until the atlas has loaded, and the caller then draws the old shapes.
  */
-import { brokenColumns, openRock } from './openRock.ts'; // (ENG-W6LEAF)
+import { brokenColumns, HANGS, hangSide, openRock, type HangSide } from './openRock.ts'; // (ENG-W6LEAF)
 import { climbLook, loadClimb, stoneColumn } from './climbStone.ts';
 import { drawShortSlab, loadShortSlabs, slabsIn } from './shortSlab.ts';
 import { w6Deck } from './w6Deck.ts';
@@ -40,7 +40,7 @@ import { frameFoot } from './art/inventory.ts';
 import { assignRockLooks, isPaintedRock, KIT_BOULDER, rockFramesOf, rockSheet, ROCK_SEAT, type RockLook } from './rockLooks.ts';
 import { PROTO2_FRAMES } from './proto2AtlasData.ts';
 import { PROTO3_FRAMES } from './proto3AtlasData.ts';
-import { DEPTH_DARK, DEPTH_STRIP, END_TURF, lipShadeRows, endPieceIn, drawEnd, drawLip, drawSoil, drawUnderside as drawHungUnderside, shadeLip, endFace, warmGround, soilTopAt, SOIL_TUCK, offSquare, setPaintBox, type DepthAt, warmEnd, earthBack } from './groundPaint.ts';
+import { DEPTH_DARK, DEPTH_STRIP, END_TURF, lipShadeRows, endPieceIn, drawEnd, drawLip, drawHangSide, drawSoil, shadeSoil, drawUnderside as drawHungUnderside, shadeLip, endFace, warmGround, soilTopAt, SOIL_TUCK, offSquare, setPaintBox, type DepthAt, warmEnd, earthBack } from './groundPaint.ts';
 import { drawLipShelf } from './lipShelf.ts';
 import { GROUND_FRAMES } from './groundAtlasData.ts';
 import { canvasLost } from './canvasLost.ts';
@@ -1462,6 +1462,8 @@ export function soilOutline(w: number, p: Platform, open: BankOpen, viewBottom: 
   pts: Array<[number, number]>; x0: number; x1: number; bottom: number;
   /** (World 9) that line in broken columns: openRock.ts */
   stone?: ReturnType<typeof brokenColumns>;
+  /** ... and its open sides, in columns as well */
+  sides?: HangSide[];
   /** with `open.underside`: where the underside runs, and its line */
   under?: { xl: number; xr: number; edge: (x: number) => number };
   /** a hung root (rootTip): where it begins to grow thin */
@@ -1551,6 +1553,11 @@ export function soilOutline(w: number, p: Platform, open: BankOpen, viewBottom: 
     return { pts: all, x0: Math.min(...all.map((q) => q[0])), x1: Math.max(...all.map((q) => q[0])), bottom: low, under: { xl, xr, edge: point }, thin: foot - tip };
   }
   // (World 9's open rock ends in broken columns: openRock.ts)
+  if (openRock() && !slim && p.height >= HANGS && open.left && open.right) {
+    const way = Math.floor(p.x / 10) & 1, sides = [hangSide(p.x, 1, soilTop, foot, way), hangSide(p.x + p.width, -1, soilTop, foot, way + 1)], [a, b] = sides;
+    const stone = brokenColumns(a.to, b.to, (x) => underY(x, foot)), line = [...a.line, ...stone.line, ...b.line.slice().reverse()];
+    return { pts: [...b.line, ...stone.line.slice().reverse(), ...a.line.slice().reverse()], x0: p.x, x1: p.x + p.width, bottom, under: { xl: a.to, xr: b.to, edge: (x) => underY(x, foot) }, stone: { line, seams: stone.seams }, sides };
+  }
   if (openRock() && !slim) {
     // (the columns end where the two sides are a little over them, and each side goes straight down to its last column: they ended at the block's full width, and where a side had drawn in, the corner stood out as a spur)
     const near = (side: ReadonlyArray<[number, number]>, x: number) => side.filter((q) => q[1] < edge(x) - 44), Ln = near(L, xl), Rn = near(R, xr), x0 = Ln.length > 1 ? Ln[Ln.length - 1][0] : xl, x1 = Rn.length > 1 ? Rn[Rn.length - 1][0] : xr;
@@ -1670,7 +1677,9 @@ export function drawBankArt(
   // (`shadeFrom`: a hollow's hurt floor darkens from its lower lip's top, as its banks' soil does: from its own top it stood as a lighter
   // block under the thorns, the lead 11-12)
   const sy = open.shadeFrom ?? p.y;
-  drawSoil(ctx, w, x0, x1, soilTop, bottom + 2, sy + DEPTH_BELOW * depthView, sy - DEPTH_ABOVE * depthView, true, groundDepth ?? undefined);
+  drawSoil(ctx, w, x0, x1, soilTop, bottom + 2, sy + DEPTH_BELOW * depthView, sy - DEPTH_ABOVE * depthView, !outline.sides, groundDepth ?? undefined);
+  // (its sides' columns stand before the stone, and take its shade with it)
+  if (outline.sides) { for (const q of outline.sides) drawHangSide(ctx, w, q); shadeSoil(ctx, w, x0, x1, soilTop, bottom + 2, sy + DEPTH_BELOW * depthView, sy - DEPTH_ABOVE * depthView, groundDepth ?? undefined); }
   // (World 7, inside the soil's outline: a bank other than a high ledge with Matt's painted roots and statues set into its soil,
   // w7FaceArt.ts)
   if (w === 7 && view && high === undefined) drawW7Face(ctx, p, bottom, view);

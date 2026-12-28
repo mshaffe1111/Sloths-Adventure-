@@ -155,10 +155,16 @@ const SOFT: Readonly<Record<string, SkyHour['pool']>> = { w9dawn: { col: '#ffeee
 let soft: SkyHour['pool'] | null = null;
 export const softLight = (): SkyHour['pool'] | null => (isLean() ? soft : null);
 
+/** UPRIGHT the view shows less than half of a far painting. One with a landmark stands there by itself: `from`, how far into the painting (0 to 1 of its width) the view begins; `far`, the share of his way it goes. World 9's rose
+ *  dawn: its volcano is in the picture from the first step to the last; it came into sight after 85 s (READ-1, 12-28). Sideways it goes as everywhere */
+const UPRIGHT: Readonly<Record<string, { far: number; from: number }>> = { w9rose: { far: 0.0095, from: 0.55 } };
+let tall: { far: number; from: number } | null = null;
+export const uprightFar = (): { far: number; from: number } | null => (isLean() ? tall : null); // (as softLight: the shipped levels keep theirs)
+
 let now: { stem: string; hour: SkyHour } | null = null;
 let byPlace: ((x: number, coarse?: boolean, y?: number) => SkyHour) | null = null, shown: SkyHour | null = null;
 /** as a stage starts: the set of strips it plays in, or null */
-export function setSkyHour(stem: string | null): void { byPlace = shown = null; soft = (stem !== null && SOFT[stem]) || null; now = stem !== null && SKY_HOURS[stem] ? { stem, hour: SKY_HOURS[stem] } : null; }
+export function setSkyHour(stem: string | null): void { byPlace = shown = null; soft = (stem !== null && SOFT[stem]) || null; tall = (stem !== null && UPRIGHT[stem]) || null; now = stem !== null && SKY_HOURS[stem] ? { stem, hour: SKY_HOURS[stem] } : null; }
 export const skyHour = (): SkyHour | null => now?.hour ?? null;
 /** its name, for what keeps a baked picture ('' : none) */
 export const skyHourKey = (): string => now?.stem ?? '';
