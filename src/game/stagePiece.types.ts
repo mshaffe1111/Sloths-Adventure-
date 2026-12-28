@@ -123,6 +123,10 @@ export interface PieceHost {
   help?(text: string, o: { key: string; at?: { x: number; y: number }; /** what it is about, by any name: `helped` takes it back */ about?: string; /** before any aside: it does not wait out the time between two lines, and a story card that has been read makes way (a child stuck at the first new thing) */ now?: true }): void;
   /** he has got there: the help about this is done, on the screen or still waiting its turn (late is worse than lost; DIRECT-65). Unset: no guide */
   helped?(about: string): void;
+  /** [ENG-W9FIRE] a finger lies on the glass whose tap or swipe over or under a branch may yet come */
+  readonly pressing?: boolean;
+  /** [ENG-W9FIRE] he is going round a branch a tap flips him on, from the very press on: no fire has him till he is there */
+  readonly turning?: boolean;
   /** shake the view (0..1 added to the camera's trauma, which dies away by itself; the player's shake setting scales it) */
   shake(n: number): void;
   /**

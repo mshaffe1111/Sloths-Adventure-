@@ -1,0 +1,37 @@
+/**
+ * A HAND ON THE GLASS (ENG-W9FIRE, 12-28): what a thumb of fireHands.ts wants, done as people do it, finger by finger through the real recogniser (touchGestures.ts) into the real input. Our hands tapped perfectly, 0.07 s, and none
+ * of them could feel what Matt felt in his first minute on 9-3: "it's not reactive enough". `quick`: that tap. `slow`: 0.12 to 0.2 s on the glass, his thumb lifted from the run first. `swipe`: the running thumb goes down to get under and up to
+ * get over, and never lifts
+ */
+import type { InputEngine } from '../../src/game/inputEngine.ts';
+import { TouchGestures } from '../../src/game/touchGestures.ts';
+import type { FirePad } from './fireHands.ts';
+export type Style = 'quick' | 'slow' | 'swipe';
+export const STYLES: readonly Style[] = ['quick', 'slow', 'swipe'];
+/** how long the n-th tap of a style lies on the glass (ms) */
+export const tapMs = (how: Style, n: number): number => (how === 'slow' ? 120 + ((n * 37) % 81) : 70);
+export class GlassHand {
+  readonly G: TouchGestures; private on = false; private x = 0; private y = 0; private way = ''; private lift = 0; private n = 0; private back = 0; private slides = 0;
+  constructor(private readonly inp: InputEngine, private readonly how: Style, private readonly w = 390, private readonly h = 844) {
+    this.G = new TouchGestures({ move: (d) => inp.triggerTouchMove(d), duck: (q) => inp.triggerTouchDuck(q), jumpPress: (l, s) => inp.triggerTouchUp(l ?? 0, undefined, s ?? 0), jumpRelease: () => inp.releaseTouchUp(), punch: (q) => inp.triggerTouchPunch(q), punchCancel: () => inp.triggerTouchPunchCancel(), kick: (d) => inp.triggerTouchKick(d ?? 0), mega: () => inp.triggerTouchMega(), climb: (d) => inp.triggerTouchClimb(d), feedback() {}, branch: (q) => inp.triggerBranch(q) },
+      () => w, { assist: () => true, air: () => inp.airJumpReady, refined: () => true, kickNear: () => inp.kickNear, onVine: () => inp.onVine, onRope: () => inp.onRope, branch: () => inp.branchSide });
+    inp.source = 'gesture'; inp.pressing = () => this.G.presses(this.now);
+  }
+  private now = 0;
+  private down(t: number) { this.on = true; this.x = this.w * 0.3; this.y = this.h * 0.6; this.way = ''; this.G.down(1, this.x, this.y, t); }
+  private up(t: number) { if (this.on) this.G.up(1, this.x, this.y, t); this.on = false; this.way = ''; }
+  private go(dx: number, dy: number, t: number, ms: number) { for (let i = 1; i <= 3; i++) this.G.move(1, this.x + (dx * i) / 3, this.y + (dy * i) / 3, t + (ms * i) / 3); this.x += dx; this.y += dy; }
+  /** one step of the game: from `t` (ms) on */
+  step(pad: FirePad, t: number, under: boolean) {
+    this.now = t; this.G.tick(t); if (this.lift) { if (t < this.lift) return; this.up(this.lift); this.lift = 0; this.now = t; }
+    if (this.slides) { this.go(0, this.slides, t, 25); this.slides = 0; return; }
+    if (this.back && t >= this.back) { this.back = 0; if (this.on) this.go(0, 58, t, 20); }
+    if (pad.punch) {
+      if (this.how === 'swipe') { if (!this.on) this.down(t); this.slides = under ? -24 : 24; this.go(0, this.slides, t + 2, 25); return; }
+      this.up(t); this.down(t + 8); this.lift = t + 8 + tapMs(this.how, this.n++); return;
+    }
+    if (pad.press) { if (!this.on) this.down(t); this.go(0, -58, t + 2, 28); this.back = t + 150; return; }
+    const way = pad.down ? 'down' : pad.left ? 'left' : pad.right ? 'right' : ''; if (way === this.way) return; if (!way) { this.up(t); return; } if (way === 'down' || this.way === 'down') this.up(t); if (!this.on) this.down(t);
+    if (way === 'down') this.go(0, 66, t + 2, 28); else { if (this.x < 60 || this.x > this.w * 0.8 || Math.abs(this.y - this.h * 0.6) > 160) { this.up(t); this.down(t + 2); } this.go(way === 'left' ? -60 : 60, 0, t + 4, 26); } this.way = way;
+  }
+}

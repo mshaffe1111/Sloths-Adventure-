@@ -13,6 +13,8 @@ export const CLAW = {
   press: 0.2,
   /** round to the underside, and back on top (s) */
   roll: 0.34,
+  /** [ENG-W9FIRE] ... on a branch a tap flips him on: quicker, and quickest as it begins (Matt, 12-28: "it's not reactive enough") */
+  flip: 0.17,
   /** round a round end (s) */
   round: 0.46,
   /** how fast he creeps under it (px/s), unless the row says */
@@ -29,7 +31,7 @@ export const CLAW = {
   past: ROPE_GRAB,
   /** [ENG-W9FIRE] UP BY A TAP where he cannot stand (a stump stands there, or the bark is gone): on the nearest place he can, up to so far off (px), going over to it at least this fast (px/s). Nothing so near: he bumps his head, so long, so high (s, px). A tap is never
    *  dead (READ-2 and the lead, 12-28: five taps under a stump, none did anything; and up through a hole he came down in the same fire) */
-  beside: 118, goes: 300, bump: 0.24, bumps: 11,
+  beside: 118, goes: 620, bump: 0.24, bumps: 11,
   /** after a hop off, this long before he may take hold of the same root again (s). After a drop he chose: not until he has stood, or held something else */
   again: 0.4,
 } as const;
@@ -254,9 +256,9 @@ export const roundsAt = (r: ClawRoot, end: -1 | 1): boolean => r.round === 'both
 export const clawSpan = (r: ClawRoot): readonly [number, number] => [r.x0 + (roundsAt(r, -1) ? 0 : CLAW.tip), r.x1 - (roundsAt(r, 1) ? 0 : CLAW.tip)];
 
 /** where his feet are, `u` of the way from the top (0) to the underside (1) of `r`: straight round at `x`, or round an `end` */
-export function clawPlace(r: ClawRoot, mode: ClawState['mode'], u: number, x: number, end: -1 | 1): { x: number; y: number } {
+export function clawPlace(r: ClawRoot, mode: ClawState['mode'], u: number, x: number, end: -1 | 1, to: -1 | 1 = 1): { x: number; y: number } {
   if (mode === 'under') return { x, y: underY(r) };
-  const k = ease(Math.max(0, Math.min(1, u)));
+  const v = Math.max(0, Math.min(1, u)), k = r.tap && mode === 'roll' ? (to > 0 ? 1 - (1 - v) ** 2.2 : v ** 2.2) : ease(v);
   const y = r.y + (underY(r) - r.y) * k;
   if (mode === 'roll') return { x, y };
   return { x: (end < 0 ? r.x0 : r.x1) + end * CLAW.out * Math.sin(k * Math.PI), y };
@@ -293,9 +295,9 @@ export function clawBeside(r: ClawRoot, x: number, dir: -1 | 0 | 1, room: (x: nu
 export function clawStep(r: ClawRoot, s: ClawState, pad: ClawPad, dt: number, room: (x: number) => boolean = () => true): ClawPlace {
   if (!pad.down) s.fresh = true;
   if (s.bump !== undefined && (s.mode !== 'under' || (s.bump += dt) >= CLAW.bump)) s.bump = undefined;
-  const place = (event: ClawEvent, vx = 0, hop: -1 | 0 | 1 = 0): ClawPlace => { const q = clawPlace(r, s.mode, s.u, s.x, s.end); return { x: q.x, y: q.y - (s.bump === undefined ? 0 : CLAW.bumps * Math.sin((Math.PI * s.bump) / CLAW.bump)), vx, event, hop }; };
+  const place = (event: ClawEvent, vx = 0, hop: -1 | 0 | 1 = 0): ClawPlace => { const q = clawPlace(r, s.mode, s.u, s.x, s.end, s.to); return { x: q.x, y: q.y - (s.bump === undefined ? 0 : CLAW.bumps * Math.sin((Math.PI * s.bump) / CLAW.bump)), vx, event, hop }; };
   if (s.mode !== 'under') {
-    s.u += (s.to * dt) / (s.aside?.s ?? (s.mode === 'roll' ? CLAW.roll : CLAW.round));
+    s.u += (s.to * dt) / (s.aside?.s ?? (s.mode === 'roll' ? (r.tap ? CLAW.flip : CLAW.roll) : CLAW.round));
     // (beside it first, then up: he comes round where he will stand)
     if (s.aside) { s.x = s.aside.from + (s.aside.to - s.aside.from) * ease(Math.min(1, (1 - s.u) * 1.5)); if (s.u <= 0) { s.x = s.aside.to; s.aside = undefined; } }
     if (s.to > 0 && s.u >= 1) {
@@ -315,7 +317,8 @@ export function clawStep(r: ClawRoot, s: ClawState, pad: ClawPad, dt: number, ro
     const x = Math.max(r.x0, Math.min(r.x1, s.x));
     if (r.tap) {
       const on = clawBeside(r, x, pad.dir, room); if (on === null) { s.bump = 0; return place('bump'); }
-      Object.assign(s, { mode: 'roll', to: -1, u: 1, x, aside: Math.abs(on - x) < 3 ? undefined : { from: x, to: on, s: Math.max(CLAW.roll, Math.abs(on - x) / CLAW.goes) } }); if (!s.aside) s.x = on;
+      Object.assign(s, { mode: 'roll', to: -1, u: 1, x, aside: Math.abs(on - x) < 3 ? undefined : { from: x, to: on, s: Math.max(CLAW.flip, Math.abs(on - x) / CLAW.goes) } }); if (!s.aside) s.x = on;
+      s.u -= dt / (s.aside ? (s as { aside: { s: number } }).aside.s : CLAW.flip); if (s.aside) s.x = (s as { aside: { from: number; to: number } }).aside.from; // (it begins with the press, not a step after it)
     } else if (room(x)) Object.assign(s, { mode: 'roll', to: -1, u: 1, x });
     return place(null);
   }

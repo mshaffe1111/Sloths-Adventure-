@@ -1,6 +1,7 @@
 import { KEY_THUMB, type FourWay, type FourWayDir, type ThumbReader } from './thumbs.ts';
 import { vibrate } from './haptics.ts';
 import type { InputState } from './types.ts';
+import type { BranchSide, BranchWay } from './branchThumb.ts'; // [ENG-W9FIRE]
 import { isEasy } from './difficulty.ts';
 import { FORGIVE } from './physics.ts';
 import { parseTouchVector } from './rules.ts';
@@ -68,6 +69,25 @@ export class InputEngine {
   public onDug = false;
   /** the engine says he stands inside a bush (or fern) a watcher's stretch hides him in: there a slide down hides him even mid-run */
   public inCover = false;
+  /** [ENG-W9FIRE] the engine says, every step: he is on a branch a tap flips him on (clawRoot.ts `tap`), on this side or going to it; null: on none. A thumb's word turns it at once, so the next one reads it true */
+  public branchSide: BranchSide | null = null;
+  /** ... and what a thumb has asked there since the engine last looked: over it, or under it; or never mind, he stays on the side he is on */
+  private branchAsk: BranchSide | 'stay' | null = null;
+  /** the recogniser: a finger lies on the glass whose tap or swipe may yet come */
+  public pressing: (() => boolean) | null = null;
+  public triggerBranch(way: BranchWay) {
+    if (!this.branchSide) return;
+    this.fresh();
+    const other: BranchSide = this.branchSide === 'top' ? 'under' : 'top', want: BranchSide = way === 'over' ? 'top' : way === 'under' ? 'under' : other;
+    this.branchAsk = way === 'back' ? 'stay' : want;
+    this.branchSide = want;
+  }
+  /** the engine takes it, once */
+  public takeBranch(): BranchSide | 'stay' | null { const q = this.branchAsk; this.branchAsk = null; return q; }
+  /** ... has a thumb asked him to turn, and the engine has not looked yet? (what steps before he does, a fire, counts it as begun) */
+  public branchTurns(): boolean { return this.branchAsk !== null && this.branchAsk !== 'stay'; }
+  /** a press is on its way: a finger that may yet be one, or one the engine has not taken */
+  public branchPress(): boolean { return this.branchAsk !== null || !!this.pressing?.(); }
   /** the engine says, every frame: a mega punch can start (it is not cooling down), so a held thumb only announces one that will happen */
   public megaReady = true;
   /** who owns the thumbs (thumbs.ts), or null: the touch layer gives every finger to it and says nothing itself */
@@ -367,6 +387,8 @@ export class InputEngine {
     this.state.punchPressed = false;
     this.state.punchCancel = false;
     this.state.punchHold = 0;
+    this.branchSide = null;
+    this.branchAsk = null;
     this.state.kickPressed = false;
     this.state.kickDir = 0;
     this.state.megaPunchPressed = false;

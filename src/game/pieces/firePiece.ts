@@ -5,7 +5,7 @@
 import { sound } from '../audio.ts';
 import { inCanopy, paintWarn } from '../canopyPaint.ts';
 import { drawEmber, drawEmberShadow, drawGlow, Sparks } from '../emberArt.ts';
-import { FIRE, fireAsks, fireGlow, newFire, stepFire, type Fire, type FireHim, type FireRow, type FireThrow } from '../fireLine.ts';
+import { FIRE, fireAsks, fireTouches, fireGlow, newFire, stepFire, type Fire, type FireHim, type FireRow, type FireThrow } from '../fireLine.ts';
 import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 
 export type FireEvent = 'glow' | 'out' | 'touch' | 'past' | 'end';
@@ -47,7 +47,14 @@ export class Fires {
     // (spared: he blinks, and they go through where he is)
     this.calm = Math.max(0, this.calm - dt); if (this.calm > 0) p.invincibleTimer = Math.max(p.invincibleTimer, this.calm);
     for (const q of this.list) {
-      const ev = stepFire(q, dt, this.calm > 0 ? { ...him, y: Infinity } : him, host.easy);
+      // (he is going round his branch: none has him till he is there. And one that reaches him while his press is on its way waits for it a moment)
+      const near = q.phase === 'fly' && !q.hit && !q.past && !q.spec.leaps && this.calm <= 0, turns = !!host.turning;
+      if (near && q.late === undefined && !turns && host.pressing && p.clawStill !== undefined === (q.spec.side < 0) && fireTouches(q.x + q.vx * dt, q.y, him, q.spec)) q.late = 0;
+      else if (q.late !== undefined && q.late < Infinity) q.late = turns ? Infinity : q.late + dt;
+      const waits = q.late !== undefined && (q.late === Infinity || q.late < FIRE.late[host.easy ? 'easy' : 'normal']), over = !waits && q.late !== undefined && !q.hit;
+      let ev = stepFire(q, dt, this.calm > 0 || turns || waits ? { ...him, y: Infinity } : him, host.easy);
+      if (ev === 'past' && waits && q.late! < Infinity) { q.past = false; ev = null; } // (not decided yet)
+      if (over && this.calm <= 0 && ev !== 'touch') { q.hit = true; q.phase = 'gone'; ev = 'touch'; } // (it did not come: it had him)
       if (!ev) continue;
       if (ev === 'out') this.say('out', () => sound.playWhoosh());
       else if (ev === 'end') this.sparks.burst(q.x, q.y, 8, 120);

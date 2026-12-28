@@ -44,13 +44,15 @@ export const FIRE = {
   /** ONE THAT LEAPS OVER HIM (help) IS SEEN TO BE HELP (the lead, 12-27): from so near on (px) it goes up, this high over the ground he stood on (px), well over the top of his highest hop (his feet 98 up, his head 78 over them),
    *  and never nearer over his head, wherever he is, than this (px); so fast up and down (px/s). Till it is that high it does not come in over him: nothing ever flies through him */
   leapNear: 250, leapTop: 236, leapOver: 24, leapUp: 1000,
+  /** THE PRESS WINS (Matt, 12-28): a finger already on the glass as one is at him, whose tap or swipe over or under the branch is not yet known, has so much longer (s); if it comes, that one goes by him */
+  late: { normal: 0.1, easy: 0.15 },
   /** a bump: back from it and up (px/s) */
   bumpX: 170, bumpY: 280,
 } as const;
 
 /** his body as fire sees it: middle, feet */
 export interface FireHim { x: number; y: number; vx: number; grounded: boolean; ducking?: boolean; hanging?: boolean }
-export interface Fire { spec: FireThrow; phase: 'glow' | 'fly' | 'gone'; t: number; x: number; y: number; vx: number; /** it has touched him, or gone by him (he let it) */ hit: boolean; past: boolean }
+export interface Fire { spec: FireThrow; phase: 'glow' | 'fly' | 'gone'; t: number; x: number; y: number; vx: number; /** it has touched him, or gone by him (he let it) */ hit: boolean; past: boolean; /** it was at him with a press on its way: so long ago (s); Infinity: the press came */ late?: number }
 
 /** the middle's height of one on this line */
 export const fireY = (s: Pick<FireThrow, 'kind' | 'y' | 'side'>): number => s.y - s.side * (s.kind === 'low' ? FIRE.r : FIRE.high);

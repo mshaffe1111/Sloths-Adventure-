@@ -1,5 +1,5 @@
 /**
- * WORLD 9'S FIRE ON THE BUILT PAGE, BY ONE FINGER (ENG-W9FIRE): node tools/testlink/fireplay.mjs <toy> <out dir> [who=late,child,never] [ways=upright,sideways] [easy] [way=<its switch's name>] [stills=<every s>] [secs=<most s>] [sharp: stills twice as fine] [times=<n>: each play so often] [log: when each piece did what]
+ * WORLD 9'S FIRE ON THE BUILT PAGE, BY ONE FINGER (ENG-W9FIRE): node tools/testlink/fireplay.mjs <toy> <out dir> [who=late,child,never,matt] [style=quick,slow,swipe] [ways=upright,sideways] [easy] [way=<its switch's name>] [stills=<every s>] [secs=<most s>] [sharp: stills twice as fine] [times=<n>: each play so often] [log: when each piece did what]
  * The page is build.py --toy <toy>. Real touches go through the browser; the thumb (tools/difficulty/fireHands.ts) looks at the running game and says what it wants; nothing in the game is set. It prints how each play ended, its
  * seconds, hearts, the longest the finger lay still or off (s) and any page error, and exits 1 if one did not get there.
  */
@@ -19,7 +19,8 @@ await new Promise((r) => srv.listen(0, '127.0.0.1', r));
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
 
 /** in the page: after each step of the game the thumb says its pad, and this makes it one finger */
-const play = ([who]) => {
+const play = ([who, style]) => {
+  let taps = 0; const long = () => (style === 'slow' ? 0.12 + ((taps++ * 37) % 81) / 1000 : 0.07); // (how his thumb asks for over or under: tools/difficulty/glassHand.ts)
   const e = window.__toy.engine(), W = innerWidth, H = innerHeight, pad0 = window.__hands.handFor(who), f = { on: false, x: 0, y: 0, way: '', until: 0, up: 0 }, home = { x: W * 0.3, y: H * 0.7 }, _ = (window.__f = f), R = window.__run = { t0: e.gameTime, still: 0, most: 0, at: 0, hearts: e.player.hp, log: [] };
   const send = (type) => { if (type !== 'touchEnd') { f.moved = true; } window.__finger(type, Math.round(f.x), Math.round(f.y)); };
   // (now and then the browser swallows the last move of a finger put down and slid at once: then the page's thumb is not where this one is. What the page has seen is looked at, and the move sent again)
@@ -33,8 +34,9 @@ const play = ([who]) => {
     // (a tap: down, and up again a moment later)
     if (f.lift && t >= f.lift) { f.lift = 0; up(); }
     if (f.lift) return;
+    if (pad.punch && style === 'swipe' && e.pieces.some((q) => q.kind === 'emberBranch')) { if (!f.on) down(); const dy = e.player.hanging ? -48 : 48; slide(0, dy / 2); slide(0, dy / 2); return; }
     if (pad.punch) { up(); f.next = t + 0.07; return; }
-    if (f.next) { if (t < f.next) return; f.next = 0; down(); f.lift = t + 0.07; return; }
+    if (f.next) { if (t < f.next) return; f.next = 0; down(); f.lift = t + long(); return; }
     // (a jump: a flick up. A flick thumb lifts after 0.1 to 0.25 s; one that steers slides up and down again)
     if (pad.press) { if (!f.on) down(); slide(0, -58); if (f.way === 'left' || f.way === 'right') { f.back = t + 0.14; } else f.lift = t + 0.16; return; }
     if (f.back && t >= f.back) { f.back = 0; if (f.on) slide(0, 58); }
@@ -74,7 +76,7 @@ await Promise.all(jobs.map(async ([who, name]) => {
   await page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 60000 });
   if (easy || way) { await page.tap('.ft-chip'); if (way) await page.locator('.ft-pick > button', { hasText: way }).tap(); if (easy) { if (way) await page.tap('.ft-chip'); await page.locator('.ft-row button').first().tap(); } await page.waitForTimeout(300); await page.waitForFunction(() => window.__toy.engine().player.grounded); }
   await page.addScriptTag({ content: hand });
-  await page.evaluate(play, [who]);
+  await page.evaluate(play, [who, arg('style', 'quick')]);
   const t0 = Date.now(); let k = 0, end = null;
   while (Date.now() - t0 < most * 1000) {
     const q = await page.evaluate(() => { const e = window.__toy.engine(), R = window.__run; return { won: window.__hands.won(e) || !!document.querySelector('.ft-again'), t: e.gameTime - R.t0, x: Math.round(e.player.x), hp: e.player.hp, h0: R.hearts, most: R.most, at: Math.round(R.at), vw: Math.round(e.camera.viewportWidth), out: R.out ?? 0, again: R.again ?? 0, lost: R.log.join(', '), outs: [...(R.outs ?? [])].join(', '), cry: window.__cry }; });

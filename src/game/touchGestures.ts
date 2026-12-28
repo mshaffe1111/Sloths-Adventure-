@@ -27,6 +27,7 @@
  * Pure logic: times are passed in, outputs go to a sink. The unit tests drive it with scripted fingers.
  */
 
+import { BranchThumb, type BranchSide, type BranchWay } from './branchThumb.ts'; // [ENG-W9FIRE]
 import type { ThumbReader } from './thumbs.ts';
 
 export interface GestureSink {
@@ -46,6 +47,8 @@ export interface GestureSink {
   mega(): void;
   /** hold climbing up (-1), down (1) or stop (0) on a vine or trunk, with no jump and no duck (refined controls) */
   climb?(dir: -1 | 0 | 1): void;
+  /** [ENG-W9FIRE] over a branch, or under it (branchThumb.ts) */
+  branch?(way: BranchWay): void;
   /** what a touch just did, and where the finger is (the mark on screen, touchMarks.ts; and a buzz where the phone gives one) */
   feedback(kind: 'jump' | 'duck' | 'punch' | 'kick' | 'mega', x?: number, y?: number): void;
 }
@@ -352,6 +355,8 @@ export interface GestureEnv {
    * flick up and over still lets go, as off a trunk
    */
   onNet?(): boolean;
+  /** [ENG-W9FIRE] he is on a branch a tap flips him on: on which side, or going to which (branchThumb.ts); null: on none */
+  branch?(): BranchSide | null;
   /** he holds a wall of a hall he dug (dugHall.ts): the way on lies round its foot and along its roof as often as up it, so a plain push sideways counts (sidePush) */
   onDug?(): boolean;
   /** who owns the thumbs now (thumbs.ts), or null: while somebody does, every finger is its and nothing here is said */
@@ -546,7 +551,15 @@ export class TouchGestures {
   }
   /** a straight flick on a vine or trunk climbs until this time (ms; Infinity while its finger is down): CT-5 */
   private flickClimbUntil = NaN;
+  /** [ENG-W9FIRE] */
+  private readonly bt = new BranchThumb();
+  private side(): BranchSide | null { return this.env?.branch?.() ?? null; }
+  private says(way: BranchWay | null): boolean { if (way) this.sink.branch?.(way); return !!way; }
+  /** a finger lies on the glass whose tap or swipe may yet come (a fire that is at him then waits a moment: firePiece.ts) */
+  presses(t: number): boolean { return this.bt.presses(t); }
   private fireJump(f: Finger, air: boolean, lean: -1 | 0 | 1 = 0) {
+    // [ENG-W9FIRE] (under a branch any flick up is over it, however it leans: never a hop off into the fire)
+    if (this.side() === 'under' || this.bt.spent(f.id)) { if (!this.bt.spent(f.id)) this.says('over'); f.jumped = f.role === 'mover' ? f.jumped : true; f.consumed = f.role !== 'mover' || f.consumed; f.ay = f.lowY = f.y; f.riseT0 = NaN; return; }
     // on a vine or a trunk, straight up always climbs, whichever thumb flicks it (Matt, 2026-10-29, polish report CT-5): a second thumb's
     // straight flick let go and leapt. It climbs while the finger is down and `vineFlickClimbMs` after; leaning 20 degrees or more leaps
     if (this.vine() && lean === 0 && !f.flickClimb) {
@@ -618,6 +631,7 @@ export class TouchGestures {
     for (const o of this.fingers.values()) if (this.grips(o, t)) this.hold(o);
     this.pickRole(f, x, y);
     this.fingers.set(id, f);
+    const side = this.side(), way = this.bt.down(id, x, y, t, f.role === 'action', side); if (side && f.role === 'action') { f.jabT = -1e9; this.says(way); return; } // [ENG-W9FIRE]
     // the action finger punches as it lands (CT-17); a flick or swipe takes it back within the jab's wind-up (jabMoved)
     if (f.role === 'action') {
       f.jabT = t;
@@ -707,6 +721,9 @@ export class TouchGestures {
     if (f.role === 'mover' && f.jumped && !f.curl && t > b4.t && t - f.fe < TUNING.creepMs) this.bendsHome(f, b4, t);
     while (f.trail.length > 2 && t - f.trail[0].t > TUNING.duckTrailMs) f.trail.shift();
     f.deep = Math.max(f.deep, Math.min(x, this.width() - x));
+    // [ENG-W9FIRE] (its stroke has been answered over or under: it still steers, and nothing else comes of it)
+    this.says(this.bt.move(id, x, y, t, this.side()));
+    if (this.bt.spent(id)) { f.ay = f.lowY = f.y; f.lowX = f.x; f.riseT0 = NaN; f.hist = [{ t, y, x }]; f.trail = [{ t, x, y }]; if (f.role === 'pending' && !this.mover()) { f.role = 'mover'; f.ax = f.x; } if (f.role !== 'mover') { f.consumed = true; return; } }
     if (f.role === 'mover') this.steer(f);
     else if (f.grip) this.wakes(f, t);
     else if (this.takesOver(f, t)) return;
@@ -750,6 +767,7 @@ export class TouchGestures {
     if (this.owned.delete(id)) { this.owner()?.up(id, t); return; }
     const f = this.fingers.get(id);
     if (!f) return;
+    const spent = this.bt.spent(id); this.says(this.bt.up(id, x, y, t, this.side())); if (spent) { f.ay = f.lowY = y; f.riseT0 = NaN; f.hist = [{ t, y, x }]; f.y0 = y; f.x0 = x; f.jabT = -1e9; } // [ENG-W9FIRE]
     if (f.flickClimb) {
       f.x = x;
       f.y = y;
@@ -904,6 +922,7 @@ export class TouchGestures {
 
   /** a tap: always a punch (the fight turns one in the air into a jump kick) */
   private tapAct(f: Finger) {
+    if (this.side()) return; // [ENG-W9FIRE] (it has turned him)
     this.sink.feedback('punch', f.x, f.y);
     this.sink.punch();
   }
@@ -913,6 +932,7 @@ export class TouchGestures {
     if (this.owned.delete(id)) { this.owner()?.up(id, t); return; }
     const f = this.fingers.get(id);
     if (!f) return;
+    this.bt.gone(id); // [ENG-W9FIRE]
     if (f.flickClimb) this.flickClimbUntil = t + TUNING.vineFlickClimbMs;
     if (f.role === 'mover') this.setClimb(0);
     this.fingers.delete(id);
@@ -968,6 +988,7 @@ export class TouchGestures {
       if (f.jumped) this.sink.jumpRelease();
     }
     this.fingers.clear();
+    this.bt.clear(); // [ENG-W9FIRE]
     this.setDir('none');
     this.duckOn = false;
     this.sink.duck(false);

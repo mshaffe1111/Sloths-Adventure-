@@ -488,3 +488,43 @@ Bots 9 of 9 on each, one seed. Draw check, painted: 9-4 PASS, most 6.66 screens 
 **The whole test list** on a1a8516ae: part 1 of 3, 3,520 pass, no red; part 2 stopped at its time limit with 578 pass and no red so far; part 3 never ran.
 **Rough, seen and not cured:** at the edge of the light a table's near legs are half see-through, so for a frame or two a coal shows through a leg. Cure: a black shape of the leg under it.
 **Not checked:** 9-4 on Easy and 9-3 late on Normal by touch on this hash; a cold reader; a real phone; sounds by ear; the whole test list.
+
+# 9-3 answers the thumb at once (Mon 12-28, 2:35 PM ET), on 7f2af748e
+Matt on his phone: "it's not reactive enough... when I try to get under the branch when it's on top, it doesn't allow me to get down there in time. And vice versa."
+**He was right, and it was measured.** A swipe down on top did nothing at all (6 of 6), nor did a tap that slid 25 px, nor a tap just after steering. A tap of 0.12 s left him in the fire's reach until 0.34 to 0.38 s after it began: the turn only began as the thumb rose, took 0.4 s, and he counted as on the old side to its end.
+
+**Now** (branches that turn on a tap only; World 6's live claw as it was):
+- a swipe down on top is under, a swipe up from under is on top: after a dozen px, no hold, and from a steering thumb without lifting it, which goes on steering;
+- the turn takes 0.17 s, quickest at its start; from its first step no fire touches him, and a press on the glass counts already;
+- a press up to 0.1 s after the ember wins (Easy 0.15);
+- a second thumb turns him as it lands; if it goes on into a flick, the flick's way is the one that counts;
+- a press during a turn is kept, one that slides up to 30 px is a tap, one just after a steering thumb rose is a tap.
+
+Middle of six real touches on the built page, ms from the thumb's landing to "the fire cannot touch him"; range over top, under, upright and sideways. From the first frame he moves he is also safe now; before, 0.17 to 0.2 s lay between.
+
+| the thumb | before | now |
+|---|---|---|
+| tap 0.07 s | 299 to 326 | 117 to 136 |
+| tap 0.12 s | 337 to 380 | 163 to 173 |
+| tap 0.2 s | 416 to 463 | 255 to 260 |
+| tap 0.12 s that slides 25 px | nothing | 109 to 176 |
+| swipe down, on top | nothing | 49 to 50 |
+| swipe up, from under | 382 | 65 |
+| swipe by the steering thumb | nothing (top), 382 to 395 (under) | 84 to 99 |
+| second thumb while the first steers | 341 to 357 | 47 to 57 |
+| tap 30 ms after steering | nothing | 149 to 157 |
+
+The goal was 50 ms after the gesture is known. It stands 42 to 66 ms after; 24 to 49 of those are this machine handing the touch to the page. Every line, before and after: `93-touch-before.txt`, `93-touch-after.txt` (`node tools/testlink/branchtime.mjs w93p n=6`). The swing, step by step: 93-29.
+
+**Hands for good** (`tools/difficulty/glassHand.ts`, `fireHands.ts`): each goes through the game's own reading of a finger, as a quick tap (0.12 s), a slow one (0.2 s) or a swipe. New: `matt`, who starts 0.35 s after he sees the ember in the picture and never by its glow.
+
+| Built page, by touch, Normal | upright | sideways |
+|---|---|---|
+| matt, swiping | 121.7 s, no heart | 121.9 s, no heart |
+| matt, slow taps | 132.8 s, one heart (x 13,541: it came out 0.6 s before it was at him) | 128.0 s, no heart |
+| child | 125.3 s, no heart | 124.9 s, no heart |
+
+Without a page: matt, child and late, each quick, slow and swiping, Normal and Easy: all at the door, no heart. The same matt on the old engine: four hearts by x 4,398.
+**Does it still ask something?** A sure hand loses nothing. A child who misses one tap in five loses 3.3 hearts over the level, one in three 7.5; tapping blindly is hit about as often as before. The embers stay as they are.
+**Checks:** 307 tests, no red (touch, input, swing, claw, fire, levels, new branchThumb.test.ts with 8); fire bots 9 of 9, one seed; tsc 0; generalitycheck PASS.  Page w93p GREEN.
+**Not checked:** a real phone; Easy by touch on this hash; the whole test list; the draw check (nothing new is drawn).
