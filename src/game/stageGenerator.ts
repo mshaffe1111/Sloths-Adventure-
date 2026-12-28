@@ -241,6 +241,9 @@ export interface GeneratedStage {
   climbStones?: import('./climbStones.ts').ClimbLaid[];
   /** the noses that sneeze (sneeze.ts, ENG-W6LEAF; pieces/sneezePiece.ts) */
   noses?: import('./sneeze.ts').NoseLaid[];
+  /** hot ground, and what is cool on it (heatGround.ts, ENG-W9HEAT; pieces/heatPiece.ts) */
+  hotGround?: import('./heatGround.ts').HotRow[];
+  coolPlaces?: import('./heatGround.ts').CoolRow[];
   /** the floors a miss costs a heart on (missFall.ts, ENG-W6LEAF; pieces/missFallPiece.ts) */
   missFloors?: import('./missFall.ts').MissFloorRow[];
   /** the small stone birds, each asleep on its petal (stoneBird.ts, ENG-W6LEAF; pieces/stoneBirdPiece.ts) */
@@ -336,6 +339,16 @@ export interface GeneratedStage {
   chairWalls?: import('./pieces/chairWallPiece.ts').ChairWallLaid[];
   /** the ceilings that stop his head (ceilingStone.ts; direct/lay.ts Beat.ceilings; pieces/ceilingPiece.ts) (ENG-W6LIGHTS) */
   ceilings?: import('./pieces/ceilingPiece.ts').CeilingLaid[];
+  /** [ENG-W9FIRE] the slow coals he taps back (tapCoal.ts; direct/lay.ts Beat.tapCoals; pieces/tapCoalPiece.ts) */
+  tapCoals?: import('./tapCoal.ts').TapCoalRow[];
+  /** [ENG-W9FIRE] fire along a line (fireLine.ts; Beat.fires; pieces/firePiece.ts) */
+  fires?: import('./fireLine.ts').FireRow[];
+  /** [ENG-W9FIRE] marked branches that are stick insects (stickInsect.ts) */
+  sticks?: import('./stickInsect.ts').StickRow[];
+  /** [ENG-W9FIRE] the lamps he lights by letting the fire past him (lampRoad.ts) */
+  lampRoad?: import('./lampRoad.ts').LampRoadRow;
+  /** [ENG-W9FIRE] branches over the fire (emberBranch.ts) */
+  emberBranch?: import('./emberBranch.ts').EmberRow;
   /** the plain beams that stop his head (beam.ts; direct/lay.ts Beat.beams; pieces/beamPiece.ts) (ENG-W6LIGHTS) */
   beams?: import('./pieces/beamPiece.ts').BeamLaid[];
   /** (ENG-W6MUD) oldHouse.ts */

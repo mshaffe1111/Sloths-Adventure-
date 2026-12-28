@@ -218,6 +218,8 @@ export interface PieceHost {
   // [/ENG-W6TIDE]
   /** both his thumbs are this reader's from now on (thumbs.ts, inputEngine.ts takeThumbs), or given back (null) (ENG-W6LEAF) */
   thumbs?(reader: import('./thumbs.ts').ThumbReader | null): void;
+  /** (ENG-W9HEAT) hot ground and shade that another piece brings, moves or takes away, and how hot he is (heatGround.ts HeatDoor). Null: this stage has no heat; unset: a test's host */
+  heat?(): import('./heatGround.ts').HeatDoor | null;
   // [ENG-W6HERD: pieces/neighboursPiece.ts]
   /** where the neighbour of this name is now, and whether he stands on her; null: none of that name */
   neighbourAt?(id: string): { x: number; carries: boolean } | null;
@@ -291,6 +293,8 @@ export interface StagePiece {
   ducksHim?(): boolean;
   /** (ENG-W7HEAD) he rides on it, or is in a hop that ends on it again: no vine he passes is taken */
   carries?(): boolean;
+  /** (ENG-W9HEAT) the share (0..1) of his pace this piece leaves him while his feet are on the ground; his jump and his way through the air are his own (pieces/heatPiece.ts) */
+  footPace?(): number;
   /** (ENG-W7SENTRY) a short moment of this piece's: his thumb does nothing while it lasts, and he stands (they hold the door for him, and he looks back) */
   stops?(): boolean;
   /** [ENG-W5F] somebody of this piece is saying something, or is about to: a flag's "CHECKPOINT!" waits till it is said (never over a line; READ-1 on 8-5) */
@@ -303,6 +307,8 @@ export interface StagePiece {
   hourBy?(): { set: string; k: number; near: boolean; /** a light laid into the first one's paint as it is made ready, 'r, g, b, a' (scenery.ts LIT) */ lit?: string } | null;
   /** one fixed step (dt s) */
   step(dt: number, host: PieceHost): void;
+  /** (ENG-W9FIRE) he has gone down in it, and is not to be seen any more: it is a fall out of the world, here and now, with the price it has on this stage */
+  swallows?(): boolean;
   /** it has him on his back: his thumb does nothing for this step, and what he holds is his again after (pieces/copyHandPiece.ts) */
   readonly limp?: boolean;
   /** (ENG-W6LEAF) IT PAINTS WHAT STANDS BEHIND HIM OVER THE PICTURE: a wall, a hall, a house, a great tree, a storm sky; and in which of its layers. What he must see is then drawn after that layer,

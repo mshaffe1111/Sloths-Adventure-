@@ -149,9 +149,10 @@ import { swimHeadY } from './heroSwim.ts';
 import { WADE, WATER_SHAKE } from './openWater.ts'; // (ENG-SWIM)
 import { DUG, dugCatch, dugGrab, dugStep, dugTurnTo, holdsOn, roofLeadsUp, type DugHall, type DugHold } from './dugHall.ts'; // (ENG-W6LIGHTS)
 import { oneScreenView } from './oneScreen.ts'; // (ENG-W6LIGHTS)
-import { CLAW, clawCatch, clawStep, clawUnder, isTop, type ClawRoot, type ClawState } from './clawRoot.ts'; // (ENG-W6CLAW)
+import { CLAW, clawCatch, clawStep, clawTap, clawUnder, isTop, type ClawRoot, type ClawState } from './clawRoot.ts'; // (ENG-W6CLAW)
 import type { DreamPiece } from './pieces/dreamPiece.ts'; // (DIRECT-65)
 import type { OpenWaterPiece } from './pieces/openWaterPiece.ts'; // (ENG-SWIM)
+import type { HeatPiece } from './pieces/heatPiece.ts'; // (ENG-W9HEAT)
 import { sayLook, startTravel, stepTravel, travelEye, type Travel, type TravelRow } from './lookAlong.ts'; // [ENG-W6TIDE]
 import { carry as carrySettle } from './vineFeel.ts'; // (ENG-SWIM)
 import { depthAt } from './swim.ts'; // (ENG-SWIM)
@@ -679,6 +680,18 @@ export class GameEngine {
   private dugOff = 0;
   private claw: ClawState | null = null;
   private clawHeld = 0;
+  /** [ENG-W9FIRE] a tap that waits till he is round (clawRoot.ts `tap`) */
+  private clawTapped = false;
+  /** ... and when a tap that may yet be taken back is certain (game time; -1: none): a finger put down to flick throws one as it lands (updateAttack, CT-17) */
+  private clawTapAt = -1;
+  private branchTap(): boolean {
+    const inp = this.input.state;
+    if (inp.punchPressed) { inp.punchPressed = false; this.clawTapAt = this.gameTime + (inp.punchHold ?? 0); inp.punchHold = 0; }
+    if (inp.punchCancel) this.clawTapAt = -1;
+    if (this.clawTapAt < 0 || this.gameTime < this.clawTapAt) return false;
+    this.clawTapAt = -1;
+    return true;
+  }
   private clawOff = { root: -1, t: 0 };
   /** the height of the footing he last left (clawMove) */
   private clawStood = -Infinity;
@@ -1145,6 +1158,7 @@ export class GameEngine {
     had: (name) => e.moments.includes(name),
     dreamer: () => (e.pieces.find((q) => q.kind === 'dream') as DreamPiece | undefined) ?? null, // (DIRECT-65)
     openWater: () => e.openW,
+    heat: () => e.heatP, // (ENG-W9HEAT)
     headGiver: () => (e.pieces.find((q) => 'takeHead' in q) as unknown as import('./twoBodies.ts').HeadGiver | undefined) ?? null,
     flag: () => e.checkpoint ?? { x: e.currentStage.spawnX, y: e.currentStage.spawnY },
     flagAt: (x, y) => { e.checkpoint = { x, y }; },
@@ -3031,6 +3045,7 @@ export class GameEngine {
     if (this.dugP?.holds) this.dragSpeed *= this.dugP.still(this.input.state, p); // (ENG-W6LIGHTS: the hall is falling: he stands and looks)
     // [ENG-W6BASKET] (in a basket he shuffles, and a flick is him getting out of it)
     if (this.basket) this.dragSpeed *= this.basket.steer(this.input.state, this.pieceHost);
+    if (p.grounded) for (const q of this.pieces) if (q.footPace) this.dragSpeed *= q.footPace(); // (ENG-W9HEAT: hot ground)
     // [/ENG-W6BASKET]
     this.drowsyShow += (this.drowsy - this.drowsyShow) * Math.min(1, dt * 4);
     if (this.drowsy > 0) {
@@ -4149,7 +4164,7 @@ export class GameEngine {
           this.addFloatingText('SPLASH!', p.x, waterY - 40, '#7dd3fc');
         }
         if (!this.pricedFall('water')) this.loseLife('water');
-      } else if (p.y > this.currentStage.config.levelHeight + 120 && !this.isGameOver) {
+      } else if ((p.y > this.currentStage.config.levelHeight + 120 || this.pieces.some((q) => q.swallows?.())) && !this.isGameOver) { // ([ENG-W9FIRE] or a piece has him, for good: the lava, emberBranchPiece.ts)
         if (!this.pricedFall('pit') && !this.heartFall() && !this.softFall('loss')) {
           sound.playPlayerHurt();
           this.loseLife('pit');
@@ -6048,9 +6063,11 @@ export class GameEngine {
 
   /** the stage's runtime pieces from its own data (pieces/index.ts): every registered kind is asked; a kind it lays none of starts none */
   private startPieces() {
+    this.heatP = null;
     this.pieces = startPieces(this.currentStage, this.pieceHost);
     this.stroke = (this.pieces.find((q) => q.kind === 'stroke') as import('./pieces/strokePiece.ts').StrokePiece | undefined) ?? null; // (ENG-W6STROKE)
     this.openW = (this.pieces.find((q) => q.kind === 'openWater') as OpenWaterPiece | undefined) ?? null; // (ENG-SWIM)
+    this.heatP = (this.pieces.find((q) => q.kind === 'heat') as HeatPiece | undefined) ?? null; // (ENG-W9HEAT)
     for (const q of this.pieces) if (q.placed) { q.placed(this.pieceHost); this.openW?.respawn(); } // (ENG-W6LIGHTS: a stage's first picture has its lights as they are)
     this.basket = (this.pieces.find((q) => q.kind === 'basket') as BasketPiece | undefined) ?? null; // (ENG-W6BASKET)
     this.dugAll = this.pieces.filter((q) => q.kind === 'dugHall') as DugHallPiece[];
@@ -7297,10 +7314,15 @@ export class GameEngine {
       if (p.hanging || p.climbing || p.isVineSwinging || p.swim || this.kit?.holding || this.knocked > 0 || this.isGameOver) { this.clawHeld = 0; return false; }
       const on = p.grounded ? this.clawRoots.find((r) => isTop(r, this.standingOnId)) : undefined;
       this.clawHeld = on && inp.down && !this.inputGrace ? this.clawHeld + dt : 0;
-      if (on) this.claw = clawUnder(on, p.x, this.clawHeld);
+      // [ENG-W9FIRE] (a branch a tap flips him on: the tap is its own there, never a punch)
+      const tapped = !!on?.tap && !this.inputGrace && this.branchTap();
+      if (!on?.tap) this.clawTapAt = -1;
+      if (on) this.claw = tapped ? clawTap(on, p.x) : clawUnder(on, p.x, this.clawHeld);
       else if (!p.grounded && from && Math.abs(p.x - from.x) < 60 && Math.abs(p.y - from.y) < 60) {
         const pad = { dir: ((inp.right ? 1 : 0) - (inp.left ? 1 : 0)) as -1 | 0 | 1, down: inp.down };
-        for (const r of this.clawRoots) if ((r.id !== this.clawOff.root || this.clawOff.t <= 0) && (this.claw = clawCatch(r, from, p, pad))) break;
+        // [ENG-W9FIRE] (he ran out past a branch's end with another branch right under him: he comes down on that one, his claws do not take him back)
+        const lands = (r: ClawRoot) => !!r.tap && (p.x > r.x1 || p.x < r.x0) && this.clawRoots.some((q) => q.tap && q.y > r.y + 60 && q.y < r.y + 220 && p.x > q.x0 && p.x < q.x1);
+        for (const r of this.clawRoots) if (!r.off /* [ENG-W9FIRE] (it is hidden, or on its way: no claws in what is not there) */ && (r.id !== this.clawOff.root || this.clawOff.t <= 0) && !lands(r) && (this.claw = clawCatch(r, from, p, pad))) break;
         // (Dot's line about it goes as he does it: hanging, he never stands past its spot)
         if (this.claw) this.waterDid(this.clawOff.t === Infinity ? 'claw-next' : 'claw-catch');
         const held = this.claw && this.clawRoots.find((r) => r.id === this.claw!.root);
@@ -7320,11 +7342,18 @@ export class GameEngine {
       sound.playVineGrab();
     }
     const root = this.clawRoots.find((r) => r.id === this.claw!.root)!;
+    // [ENG-W9FIRE] (it moves, and he with it, stickInsect.ts)
+    this.claw.x += root.x0 - (this.claw.at ?? root.x0);
+    this.claw.at = root.x0;
+    // [ENG-W9FIRE] (from below too; one that comes while he is still going round waits till he is there)
+    if (root.tap && this.branchTap()) this.clawTapped = true;
+    const flips = root.tap && this.clawTapped && this.claw.mode === 'under';
+    if (flips) this.clawTapped = false;
     this.ropeGrace = Math.max(0, this.ropeGrace - dt);
     if (this.ropeGrace > 0) inp.jumpPressed = false;
     const dir = ((inp.right ? 1 : 0) - (inp.left ? 1 : 0)) as -1 | 0 | 1;
     const was = this.claw.mode;
-    const q = clawStep(root, this.claw, { dir, down: inp.down, jump: inp.jumpPressed, lean: inp.jumpPressed ? (((this.input.source === 'keys' ? dir : inp.jumpSlant) || 0) as -1 | 0 | 1) : 0 }, dt, (x) => !this.platforms.some((b) => !isTop(root, b.id) && !b.broken && b.type === 'solid' && x + 19 > b.x && x - 19 < b.x + b.width && b.y < root.y && b.y + b.height > root.y - 60));
+    const q = clawStep(root, this.claw, { dir, down: inp.down, jump: inp.jumpPressed || !!flips, lean: inp.jumpPressed ? (((this.input.source === 'keys' ? dir : inp.jumpSlant) || 0) as -1 | 0 | 1) : 0 }, dt, (x) => !this.platforms.some((b) => !isTop(root, b.id) && !b.broken && b.type === 'solid' && x + 19 > b.x && x - 19 < b.x + b.width && b.y < root.y && b.y + b.height > root.y - 60));
     inp.jumpPressed = false;
     if (dir !== 0) p.facing = dir as -1 | 1;
     p.walkCycle += Math.abs(q.vx) * dt * 0.08;
@@ -7335,6 +7364,7 @@ export class GameEngine {
     if (was !== 'under' && this.claw.mode === 'under') this.waterDid('claw-under');
     if (q.event === 'top') this.waterDid(was === 'round' ? 'claw-round' : 'claw-up');
     if (!q.event) return true;
+    this.clawTapped = false; // [ENG-W9FIRE]
     p.clawStill = p.clawTurn = undefined;
     this.claw = null;
     p.hanging = false;
@@ -7498,7 +7528,8 @@ export class GameEngine {
     p.invincibleTimer = 1.2; // 1.2s invulnerability
     p.squashX = 1.3;
     p.squashY = 0.7; // hurt flinch
-    this.letGoOfRope(0.6);
+    // [ENG-W9FIRE] (halfway round a branch a tap turns him on: he keeps his claws in it and goes on round. Hanging still, they have it again at once; let go halfway, he fell in the fire: a life for one ember)
+    if (!(this.claw && this.claw.mode !== 'under' && this.clawRoots.find((r) => r.id === this.claw!.root)?.tap)) this.letGoOfRope(0.6);
     // (on the moss: no knock-back, the slide slows, MOSS.hurtKeep; the lead's ruling, 12-15)
     if (this.mossRide) this.mossRide.v *= MOSS.hurtKeep;
     else {
@@ -10057,6 +10088,7 @@ export class GameEngine {
   private get nightPiece(): boolean { return this.pieces.some((q) => q.veilLook?.fireflies === false); }
   /** ENG-SWIM: the stage's open water (openWater.ts, its running piece), or none */
   private openW: OpenWaterPiece | null = null;
+  private heatP: HeatPiece | null = null; // (ENG-W9HEAT)
   /** a liana the ink's own piece draws (pieces/strokePiece.ts) */
   private ownLiana(v: Vine): boolean { return !!this.currentStage.stroke && v.vineType === 'swing_liana' && !v.line; }
   private stroke: import('./pieces/strokePiece.ts').StrokePiece | null = null; // (ENG-W6STROKE)
