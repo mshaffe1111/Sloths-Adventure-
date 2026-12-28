@@ -3,7 +3,7 @@
 In <dir>: cat-*.png of stuck.py, face-*.png of face.py, crust-*.png of crust.py, air.py and more.py, wall-*.png and seam-*.png of wall.py"""
 import sys, os, glob, numpy as np, cv2
 from PIL import Image
-src, repo = sys.argv[1:3]; ims = []; LATER = ('cat-all', 'all-crust', 'air-all', 'prints', 'ring', 'square', 'egg', 'sausage', 'plume', 'treetops', 'balcony', 'step-low', 'step-high', 'pillar', 'ledge', 'nest-back')   # (not wanted in the sheet)
+src, repo = sys.argv[1:3]; ims = []; LATER = ('cat-all', 'all-crust', 'air-all', 'prints', 'ring', 'square', 'egg', 'sausage', 'plume', 'treetops', 'balcony', 'pillar', 'ledge', 'nest-back')   # (not wanted in the sheet)
 POINT = {'cat': (124, 134), 'face': (58, 66)}   # (px, in the uncut picture; all the others: their left upper corner)
 for f in sorted(glob.glob(src + '/cat-*.png') + glob.glob(src + '/face-*.png') + glob.glob(src + '/crust-*.png') + glob.glob(src + '/smoke-*.png')):
     n = os.path.basename(f)[:-4].replace('crust-', '')

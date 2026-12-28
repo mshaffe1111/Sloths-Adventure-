@@ -15,16 +15,6 @@ def breathe():
         q = curve([(a, T + y0 + 1), (a + 8, T + y0 - .3), (b - 6, T + y0 - .2), (b, T + y0 + 3.2), (b - 1.6, T + y0 + h * .55), (b - 7, T + y0 + h * .86), (a + 6, T + y0 + h), (a - 2, T + y0 + h * .8), (a - 2, T + y0 + 3)], 46); m = P.poly(q); d = (nd.distance_transform_edt(m > .5) - nd.distance_transform_edt(m <= .5)) / P.Z; P.lay(INKB, A(d + 1.5)); f = np.clip((P.y - T) / 20, 0, 1); P.lay(np.clip(np.array((168, 134, 122.))[None, None] * (1.12 - .42 * f + .06 * nn)[..., None], 0, 255), A(d)); P.on((250, 232, 214), np.exp(-((P.y - T - y0 - 1.6) / 1.) ** 2) * A(d) * .8)
         r = np.clip((P.x - (b - 15)) / 14, 0, 1) * A(d); P.on((255, 150, 70), np.exp(-((d - .4) / 2.4) ** 2) * r * .95); P.on((255, 228, 160), np.exp(-((d - .5) / .8) ** 2) * r); c = P.line([(a + 9, T + y0 + 5), (a + 15, T + y0 + 9), (a + 22, T + y0 + 6.4)], 1.5) * A(d - 1); P.on((122, 52, 30), c); P.on((255, 164, 84), P.line([(a + 9, T + y0 + 5), (a + 15, T + y0 + 9), (a + 22, T + y0 + 6.4)], .7) * A(d - 1))
     return P
-def fire():
-    """108 wide of 120, 240 high, follows on itself upward"""
-    P = Pic(120, 240); per = 2 * math.pi / 240; e = np.minimum(P.x - 9 - 3 * np.sin(P.y * per * 3) - 2 * np.sin(P.y * per * 7 + 1), 111 - P.x - 3 * np.sin(P.y * per * 4 + 2) - 2 * np.sin(P.y * per * 6)); P.lay((176, 34, 24), A(e, 1.6) * .96); r = np.random.default_rng(3); L = []
-    for row in range(10): L += [(16 + 22 * i + (11 if row % 2 else 0) + r.uniform(-4, 4), row * 24 + r.uniform(-5, 5), r.uniform(26, 38), r.uniform(62, 104), r.choice((-1, 1)) * r.uniform(.4, 1.1), row) for i in range(4 if row % 2 else 5)]
-    for x, y, w, h, l, _ in sorted(L, key=lambda q: q[1]): tongue(P, x, y, w, h, l, wrap=240)
-    P.o[..., 3] *= np.clip(np.minimum(P.x - 1, 119 - P.x) / 3, 0, 1); return P
-def foot():
-    P = Pic(120, 100)
-    for x, w, h, l in ((24, 30, 62, -.7), (96, 30, 66, .7), (44, 32, 82, .5), (78, 34, 88, -.4), (12, 22, 40, -.6), (108, 22, 42, .6), (60, 36, 70, .3), (32, 26, 46, .4), (88, 26, 48, -.3)): tongue(P, x, 96, w, h, l)
-    P.o[..., 3] *= np.clip((97 - P.y) / 3, 0, 1); return P
 def ledge():
     """134 wide: at its right it lies in the wall, its left end, out over the landing, is broken off; flat on top"""
     P = solid(17, 134, light=1.12); y = P.y; x = P.x; e = 5 + 3.2 * np.interp(((y - T + 60) / 9.) % 1, (0, .5, 1), (-1, 1, -1)) + 1.4 * np.sin(y * .9) + .34 * np.maximum(0, y - T - 6) * (y < 60); d = x - e; P.o[..., 3] *= np.clip(d * 3 + .5, 0, 1); P.on(INKB, np.exp(-((d - .7) / .8) ** 2) * (P.o[..., 3] > .1)); P.on((158, 152, 166), np.exp(-((d - 2.6) / .8) ** 2) * (P.o[..., 3] > .1) * .5); return P
@@ -88,7 +78,7 @@ def treetops():
     for cx, cy, q, k in ((46, 58, 38, .92), (104, 44, 44, 1.), (166, 58, 38, .95), (228, 46, 42, 1.02)):
         [P.lay(c, P.line([(cx, cy + 10), (cx + 2, 104)], w)) for c, w in (((74, 66, 66), 9), ((128, 104, 92), 6))]; L = [(cx + q * a, cy + q * b, q * s) for a, b, s in ((-.55, .12, .50), (.55, .12, .50), (-.24, -.22, .56), (.28, -.24, .54), (0, .18, .60))]; D = np.stack([rr - np.hypot(P.x - x, (P.y - y) * 1.12) + .7 * np.sin(np.arctan2(P.y - y, P.x - x) * 11 + x) for x, y, rr in L]); d = D.max(0); i = D.argmax(0); ly = np.array([l[1] for l in L])[i]; lr = np.array([l[2] for l in L])[i]; P.lay((66, 86, 78), A(d + 1.6)); P.lay(np.array((134, 164, 124.)) * k * (1.02 - .24 * np.clip((P.y - ly) / lr, -1, 1))[..., None], A(d)); s2 = np.sort(D, 0); P.on((92, 120, 98), np.exp(-((s2[-1] - s2[-2]) / 1.2) ** 2) * A(d) * .7 * (s2[-2] > -2))
     fade = np.clip((98 - P.y) / 22, 0, 1); P.o[..., 3] *= fade; P.on((214, 196, 190), np.ones(P.x.shape) * .22); return P
-MAKE = {'breathe': breathe, 'fire': fire, 'fire-foot': foot, 'ledge': ledge, 'prints': prints, 'plume': plume, **{'chick-' + k: (lambda k=k: chick(k)) for k in ('calls', 'rush', 'flap-0', 'flap-1')}, **{'nest-' + k: (lambda k=k: nest(k)) for k in ('calls', 'home', 'back')}, 'lowwall': lowwall, 'balcony': lambda: stone(296, 60, 5), 'step-low': lambda: stone(60, 45, 7), 'step-high': lambda: stone(140, 90, 9), 'pillar': lambda: stone(60, 760, 11, .86), 'treetops': treetops}
+MAKE = {'breathe': breathe, 'ledge': ledge, 'prints': prints, 'plume': plume, **{'chick-' + k: (lambda k=k: chick(k)) for k in ('calls', 'rush', 'flap-0', 'flap-1')}, **{'nest-' + k: (lambda k=k: nest(k)) for k in ('calls', 'home', 'back')}, 'lowwall': lowwall, 'balcony': lambda: stone(296, 60, 5), 'step-low': lambda: stone(60, 45, 7), 'step-high': lambda: stone(140, 90, 9), 'pillar': lambda: stone(60, 760, 11, .86), 'treetops': treetops}
 if __name__ == '__main__':
     only = _a[3].split(',') if len(_a) > 3 else None; L = Image.new('RGB', (1900, 2400), (86, 80, 98)); x = y = row = 0
     for n, f in MAKE.items():

@@ -12,14 +12,14 @@ Branch `t-art-w6` only. Everything $0. Each picture goes to its level's helper a
 - Makers: stick.py, branch.py, roof.py, pot.py, then pack.py (its sheet is 1524 x 3487; it stops over 4096. I lost the insect's shins once to a canvas too small).
 
 ## 9-2: painted whole
-**Newest: `ac5ec6eac76823a8251b6866710ec45867d16f0e`** on ENG-W5G's `0fd7f49ec` (the lead's A to E: soft light, paw, first moment, balcony), on top of the second piece.
+**Newest: `972ae565fae45f3e29b4c917d93e52c1aadcf031`** (Mon 12-28, 2:01 PM: the tall flame; nothing on the balcony floats) on `ac5ec6eac` (the lead's A to E) on ENG-W5G's `0fd7f49ec`. The fire: flame.py, its own picture w9-rise-fire.webp; pictures the-fire-in-play.webp, the-balcony.webp. Easy not played on it.
 First piece `5d9accd5a2dc50eae33104503445ac4a5e0c441c` (ocelot, wall; the lead: yes to all of it). Second piece: `3065731114d5365124bf15a9510e5d6a772a1bc0` on ENG-W5G's `98686cd21` (the first is in it). Page w92p, stage 9-92. Pictures: `reference/art/w9-rise/piece-1-*.webp`, `piece-2-*.webp`.
-- Makers in `reference/art/w9-rise`, all into one folder (mine: scratch `ri`), then `pack.py <folder> <tree>`: face.py, stuck.py (needs enemies/ocelot-atlas.webp and face.py's pictures), wall.py (needs the FIRST w9-rise-back.webp, kept as `first-back.webp` beside it), light.py (after stuck.py: his shadow is cut from the loaf), smoke.py, fire.py, crust.py, air.py, more.py (chick, nest, breathing crust, low wall; slow, one name at a time). noon.py makes the backdrop's four strips; then `node tools/perf/stripink.mjs`. cat.py and room.py are only history.
+- Makers in `reference/art/w9-rise`, all into one folder (mine: scratch `ri`), then `pack.py <folder> <tree>`: face.py, stuck.py (needs enemies/ocelot-atlas.webp and face.py's pictures), wall.py (needs the FIRST w9-rise-back.webp, kept as `first-back.webp` beside it), light.py (after stuck.py: his shadow is cut from the loaf), smoke.py, crust.py, air.py, more.py (chick, nest, breathing crust, low wall; slow, one name at a time). noon.py makes the backdrop's four strips; then `node tools/perf/stripink.mjs`. cat.py and room.py are only history.
 - Everything goes by FLOOR, never by y (ENG-W5G). The wall changes where the first roof with a hidden thin place begins, and over the rest: `stretches` in riseArt.ts. Windows: `windows` in the RiseRow (riseHarness.ts).
 - New in the engine: an hour whose country SINKS as he climbs (skyHours.ts `sinks`, `setSunk`; scenery.ts takes it for the three strips) and `deep`, what the near strip goes down into without water (the same lines as in 9-3's paint).
 - Beams: warm, broad and soft under his own holes; the thin place in a roof stays narrow, cool, with a clear edge. In a line that blows the beam is nearly out, the heat is the stronger.
 - Where the next floor is low the ocelot lies like a loaf (92 high); sitting he is 126 and would stand in it.
-- `tools/engine/riseBoot.ts`: the draw check with holes open, heat and ocelot. The fixture w92 is gray: for the check set it to risePaintLayout('level') for the moment.
+- `tools/engine/riseBoot.ts`: the draw check with holes open, heat and ocelot. In the last chimney it lights the fire. The fixture w92 is gray: for the check set it to risePaintLayout('level') for the moment.
 - Clouds stand where ENG-W5G's gray treetops were (the ring sits down on one). If the lead wants trees: more.py `treetops` was never run.
 
 ## 12-26, handed over
@@ -38,7 +38,7 @@ First piece `5d9accd5a2dc50eae33104503445ac4a5e0c441c` (ocelot, wall; the lead: 
 
 ## After 9-2, in this order (ask the lead first)
 1. (9-2 is above.)
-2. **9-1, the line with brown streaks:** FOUND by ENG-W6LEAF, mine to cure. Upright, on the LAST FLIGHT, the backdrop's painted ground ends in a straight edge about 40 px over the pool's rim, brown streaks under it (x 15,150 to 15,700 in 9ba2df9be, his feet 150 to 500 px over the pool). Still: t-read-1 8763090b8, reference/qa-reports/READ-1/cold-9-1-painted-9ba2df9be/4-teapot-streaks-and-shadow.jpg. In 8-9 the same fault was cured in the picture: the near strip melts into its own last row (reference/art/w8-pit/across.py, last line).
+2. **9-1, the line with brown streaks: GONE, nothing to paint.** ENG-W6LEAF cured it in the engine (openRock.ts hillsFoot: the hills go down with the ground). I looked on 5054edd07, 14 places on the last flight and at the pool (x 15,790 to 18,330), both ways up. `reference/art/looks/c91.mjs` takes such stills.
 3. **9-7's own hour:** the list comes from ENG-STEPFOOT once DIRECT-54's read is through.
 4. (9-3 is done, above.)
 5. **2-10's crocodile (DIRECT-64):** not out of a slice of him, but painted new it can be done at $0 (reference/art/w2-ferry/ferry-trial.webp, a first try, too much like a wall). Only after 2-10 is said yes to in gray.
