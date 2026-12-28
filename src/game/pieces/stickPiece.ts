@@ -7,12 +7,11 @@ import { inW9, wearW9 } from '../w9Paint.ts';
 import { sound } from '../audio.ts';
 import { PHYS } from '../physics.ts';
 import { speedFor } from '../sneeze.ts';
-import { BELLY, ENOUGH, ENOUGH2, JOINS, NESTLE, gaspOf, FRIEND, FULL, HEAD, SHADE, ROLLS, STICK, airOf, riseOf, bellyRise, bodyOf, friendAt, newStick, shareOf, stepStick, HOME, homeAt, homeLong, wayHome, type HomeHop, type StickLaid, type StickRun } from '../stick.ts';
+import { BELLY, ENOUGH, ENOUGH2, TREE, JOINS, NESTLE, gaspOf, FRIEND, FULL, HEAD, SHADE, ROLLS, STICK, airOf, riseOf, bellyRise, bodyOf, friendAt, newStick, shareOf, stepStick, HOME, homeAt, homeLong, wayHome, type HomeHop, type StickLaid, type StickRun } from '../stick.ts';
 import { drawBasin, drawBasinFront, drawBellyTurned, drawCarried, drawEarth, drawOnStick, drawShade, drawSprout, drawStanding, drawTree, pegUp, stampChip, stampPuff, warmStick } from '../stickArt.ts';
 import { askLookback } from '../heatArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 
-/** a tree: how long it grows (s); how tall and wide from a stump and from a whole stick (px); he takes a stick this near (off a tree: anywhere under its crown), this soon after it stands */
 /** she sees him so far off (px); a breath each so many seconds; shifts about so far (px), so often */
 const SEEK = { sees: 430, pants: 0.9, shifts: 3, often: 1.7 };
 /** pushing at a wall, a stick in his hands, so long (s) */
@@ -21,7 +20,7 @@ const SHOWS = 2.5;
 const BATH = 4.4;
 /** how fast he goes in the pool (px a second) */
 const WADES = 95;
-export const TREE = { /** a stick pushed in deep on its crown makes a small tree shoot up a bit (px), never over a tall one: who keeps at it gets there, who brings a fresh stick is there sooner */ shoots: 8, /** pushed in deep on its crown it springs with him, so much more (px): from a full-grown one the wall's edge was 24 px under the top of his flight, and a late hand came down beside it again and again */ springs: 36, /** ... and at its foot he is thrown so far over its crown (px) */ roots: 34, grows: 0.55, low: 98, high: 172, narrow: 130, wide: 236, reach: 60, snaps: 0.22, snapsNew: 0.12, crown: 22 } as const;
+export { TREE } from '../stick.ts';
 /** the basin is wider than a bounce is long: nobody bounces over it, and the last belly's throw ends in it */
 /** his own hop, thumb left there (px) */
 const HOP = 104;

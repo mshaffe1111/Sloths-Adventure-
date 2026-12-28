@@ -216,6 +216,8 @@ export function bodyOf(q: BellyRow, hot: readonly Strip[]): { x: number; width: 
 /** `spares`: ledges that are not there yet, for the crowns */
 export interface StickLaid extends StickRow { spares: readonly number[]; /** the bellies' own ledges, in their order */ bellyIds: readonly number[] }
 export const STICK_SPARES = 16;
+/** a tree: how long it grows (s); how tall and wide from a stump and from a whole stick (px); he takes a stick this near (off a tree: anywhere under its crown), this soon after it stands */
+export const TREE = { /** a stick pushed in deep on its crown makes a small tree shoot up a bit (px), never over a tall one: who keeps at it gets there, who brings a fresh stick is there sooner */ shoots: 8, /** pushed in deep on its crown it springs with him, so much more (px): from a full-grown one the wall's edge was 24 px under the top of his flight, and a late hand came down beside it again and again */ springs: 36, /** ... and at its foot he is thrown so far over its crown (px) */ roots: 34, grows: 0.55, low: 98, high: 172, narrow: 130, wide: 236, reach: 60, snaps: 0.22, snapsNew: 0.12, crown: 22 } as const;
 
 /**
  * WHO HAS NO STICK ANY MORE GOES BACK FOR ONE BY HIMSELF (the lead, 12-28: sitting with the leaf looked like a rest, and then he was put back). He looks round, and trots there over the floors

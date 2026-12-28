@@ -97,6 +97,7 @@ import { asIfThere } from './comesAndGoes.ts'; // (ENG-W5H)
 import { hallView } from './hallView.ts';
 import { climbView, throwReach } from './climbView.ts'; // (ENG-W6LEAF)
 import { WOOD } from './woodVoice.ts';
+import { stickLinks, stickTakes } from './stickReach.ts'; // (ENG-W6LEAF)
 import { sleeperView, sleeperWalls } from './sleeperView.ts'; // (ENG-W6HERD)
 import { wallOpeners, type Opener } from './wallOpeners.ts'; // (ENG-W6HERD)
 
@@ -1544,6 +1545,8 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
 
     // (the throw off a leaf that folds, 8-1: sunLeaves.ts; ENG-W5T)
     if (stage.sun) { const { row, ids } = stage.sun; for (const q of sunThrows(row)) { const to = plats.find((p) => Math.abs(p.y - q.y) < 2 && p.x <= q.x && p.x + p.width >= q.x); if (to) link(`p${ids[q.from]}`, pid(to)); } }
+    // (the stick he bounces on, who lies there and the trees he grows: stickReach.ts; ENG-W6LEAF)
+    if (stage.stick) for (const [a, b] of stickLinks(stage, plats, isEasy())) link(pid(a), pid(b));
     // (in the feet of the offended moth, 8-5: mothReach.ts; ENG-W5F)
     if (stage.moths) for (const r of mothRides(stage.moths, stage.greatMoth)) { const a = floorOf(ground, r.from), b = floorOf(ground, r.to); if (a && b) link(pid(a), pid(b)); }
     // (the moth who carries him home, 8-9: woodVoice.ts `lift`. She comes to his call, sits down beside him and flies him to where she sleeps: from every floor she hears him on and has room on; ENG-W6BASKET)
@@ -1748,6 +1751,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
       if (mossPickup(m, x, y)) return true;
     }
     for (const n of heldNets) if (netTouches(n, x, y)) return true;
+    if (stage.stick && stickTakes(stage, x, y, isEasy())) return true;
     // up the warm air he rode
     for (let i = 0; i < drafts.length; i++) {
       const u = drafts[i];
