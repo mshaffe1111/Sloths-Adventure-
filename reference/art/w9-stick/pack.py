@@ -2,7 +2,7 @@
 import sys, os, json, glob, numpy as np, cv2
 from PIL import Image
 src, repo = sys.argv[1:3]; ims = []; at = {}
-WRAP = {'roof-mass': (3, 3), 'roof-low': (3, 0), 'roof-bough': (3, 0), 'roof-side': (0, 3), 'branch-trunk': (0, 3)}   # (what follows on itself has a rim of what comes next, so that no line stands where two meet)
+WRAP = {'roof-mass': (3, 3), 'roof-low': (3, 0), 'roof-bough': (3, 0), 'roof-stick': (3, 0), 'roof-side': (0, 3), 'branch-trunk': (0, 3)}   # (what follows on itself has a rim of what comes next, so that no line stands where two meet)
 for d, pre, js in (('o', '', 'parts'), ('b', 'branch-', 'branch'), ('r', '', 'roof'), ('p', '', 'pot')):
     J = json.load(open(f'{src}/{d}/{js}.json'))
     for n, p in J.items():
