@@ -301,7 +301,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
     stages: {
       2: dot('start', 'It\'s hot. I\'m a small bird in a large oven. Somebody should write that down.'),
       3: pokey('half', 'It\'s so hot Dot has stopped glowing and started sweating. I didn\'t know birds could do that.'),
-      4: dot('start', 'When he says "Visitor," don\'t answer. When he says "Intruder," really don\'t answer.'),
+      // (4: none. 9-4 is hand-made, direct/level94.ts: nobody there says "Visitor" now, and Dot speaks only to who is lost, WORDS_94)
       // (she mothers him, and catches herself: the confession at the foot of the mountain explains it)
       5: dot('start', 'Leaf up, I didn\'t raise you to wobble. I didn\'t raise you.'),
       6: dot('half', 'I\'m not touching the pouch. Look. Hands off. Wings off. I\'m a bird.'),

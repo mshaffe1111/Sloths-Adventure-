@@ -8,7 +8,7 @@
  *   sides     11 the slow coal: a real throw into a real lamp; and who it was     12 a small spark comes with him, and lies down on the doormat
  * Easy: the stair, the light's tunes and the five as they were before the second pass (the lead, 12-26 and 12-27)
  */
-import type { Beat, DirectLayout, Floor, Setting } from './lay.ts';
+import type { Beat, DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
 import type { Lamp, LampStand, Meet } from '../lampRoad.ts';
 import { TAP_MOMENTS } from '../pieces/tapCoalPiece.ts';
 import { coalRow } from './coalHarness.ts';
@@ -75,3 +75,5 @@ export function level94Layout(s: Setting): DirectLayout {
 }
 /** ... in World 9's paint, at night (emberPaint.ts): the lamps are the only light */
 export const level94PaintLayout = (s: Setting): DirectLayout => { const { gray: _gray, ...l } = level94Layout(s); const stone = (f: Floor) => STONES_94.some((q) => q.x === f.x0 && q.x + q.w === f.x1); /* (its stones are pictures of their own: roadStones.ts) */ return { ...l, lean: true as const, clearNight: true as const, beats: l.beats.map((b) => ({ ...b, floors: b.floors?.map((f) => (stone(f) ? { ...f, kit: true as const } : f)) })) }; };
+/** 9-4 in its place (world9.ts): the painted one */
+export const LEVEL_94_REAL: DirectLevel = { id: '9-4', layouts: [{ normal: level94PaintLayout('normal'), easy: level94PaintLayout('easy') }] };
