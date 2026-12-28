@@ -430,3 +430,41 @@ The five catches: two in the dead end under the hop (small), two at the end of t
 
 **Not done:** no real thumb on a real phone; the sounds were not listened to; the whole test list is running and is reported after.
 
+
+## 12-27, evening: 9-8 after READ-2 and the lead's play (written 7:51 PM ET)
+Pictures and plays: w98-1227b/.
+
+**The last room** (READ-2 was caught nine times there and never found that he must hold on):
+- What follows him wants to come to him there, from the first moment: small and soft, slower the nearer it is, and it can do him nothing. If he does not hold, it sits down before him and waits. Quiet sound.
+- He holds, and at once something grows: the thread between them fills with gold from him to it, and the ring sinks. He lets go, and it goes back.
+- After the second letting go a small light flies to the ring and stays there, and one line is said: "Hold on. Let it come." Again after 20 s.
+- **Pokey says it, not Dot.** Dot is away for all of 9-8 and the engine lets no line of hers through there; the level's only other line ("It does what I did.") is his own thought too.
+- Tested on both settings: who flees twice is told once, and is through within 15 s. On the page 3.7 s after the line.
+
+**The root, the first ring:** the moment he takes hold, the spark shrinks to half, goes dim, throws off its sparks and drags, and the thread glows; he lets go, and it flares up and runs. After two catches the small light shows him that ring too.
+
+**The three wicks upright, late hand, seed 7:** played again on this code: 2:16 upright, 2:16 sideways, no catch.
+- Most of the lead's five catches were, I believe, my tool (not measured on that code again). A play drawn twice as sharp paints so long upright on these machines that the finger is felt 0.1 to 0.25 s late, as on no phone. A play without pictures is now drawn once as sharp, and both ways up are the same.
+- But looking for it I found real tight spots, and cured them in the level: the step to the dead end, its lantern and its seesaw left a late thumb a few px; in the flower room he came down with the spark 0.16 s behind him (READ-2's five catches there). One hop now wakes the second flower. The light he has just lit does nothing to him while the spark stands in it.
+- Without a picture, ten seeds each of late, child and small, both settings, with 0 to 0.13 s of lag on top of the hand's own: every one gets to the door.
+
+**The climb is felt** (threadClimb.ts; no new picture, all from the sheets that are there): low down the mountain's fire behind the stone, in cracks and holes; the middle quiet, with its windows; at the top the holes show the night, moonlight falls in, and a wind moves loose threads and the vines. Sideways on the right the wall's blocks reach raggedly into the rock, and the rock has the same three hours. Every lantern he has lit burns on below him. Not so: the flowers, for an open one is a step, and it is shut; and the gates below stay shut. The search fern does not move in the wind.
+
+**Found by the whole list and cured:** two petals lay inside the stone steps of the run (moved); the level check knew nothing of gates that open, seesaws and flowers, so it saw no way up (behindView.ts, tested); a font on 9-9's sign.
+
+**On the built painted page, by one finger, both ways up at once:**
+| hand | upright | sideways | catches |
+|---|---|---|---|
+| late 7, normal | 2:16 | 2:16 | 0, 0 |
+| late 3, normal | 2:16 | 2:16 | 0, 0 |
+| child 3, normal | 2:27 | 2:25 | 0, 0 |
+| small 2, normal | 3:04 | 3:00 | 4, 3 |
+| child 2, easy | 2:22 | 2:26 | 0, 0 |
+| small 5, easy | 2:43 | 2:46 | 2, 2 |
+| flees 5, normal | 2:23 | 2:24 | 0, 0 |
+
+After these plays only the hand was changed (it goes back for its thread), not the level.
+
+**Draw check** 9-8: PASS both ways up. **thingsee:** 35 petals and the album seen, both ways up, both settings; RED only for the way out, which the cloth hides on purpose.
+
+**Not done:** no real thumb, no real phone, the sounds not listened to; the whole list runs now.

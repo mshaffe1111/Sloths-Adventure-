@@ -1,0 +1,14 @@
+sideways normal late 7: AT THE DOOR 135.7 s, {"zings":0,"lit":20,"passed":27,"hops":53,"throws":2}; view 1212 by 560, it is out of
+upright normal late 7: AT THE DOOR 136.1 s, {"zings":0,"lit":20,"passed":27,"hops":54,"throws":2}; view 560 by 1212, it is out of 
+upright normal late 3: AT THE DOOR 135.5 s, {"zings":0,"lit":20,"passed":27,"hops":53,"throws":2}; view 560 by 1212, it is out of 
+sideways normal late 3: AT THE DOOR 136.3 s, {"zings":0,"lit":20,"passed":27,"hops":53,"throws":2}; view 1212 by 560, it is out of
+sideways normal child 3: AT THE DOOR 145.3 s, {"zings":0,"lit":20,"passed":27,"hops":55,"throws":2}; view 1212 by 560, it is out o
+upright normal child 3: AT THE DOOR 146.9 s, {"zings":0,"lit":20,"passed":27,"hops":55,"throws":2}; view 560 by 1212, it is out of
+sideways normal small 2: AT THE DOOR 179.6 s, {"zings":3,"lit":24,"passed":38,"hops":76,"throws":2}; view 1212 by 560, it is out o
+upright normal small 2: AT THE DOOR 184.4 s, {"zings":4,"lit":24,"passed":37,"hops":75,"throws":2}; view 560 by 1212, it is out of
+upright easy child 2: AT THE DOOR 142.4 s, {"zings":0,"lit":20,"passed":27,"hops":56,"throws":2}; view 560 by 1212, it is out of t
+sideways easy child 2: AT THE DOOR 146.0 s, {"zings":0,"lit":20,"passed":28,"hops":59,"throws":2}; view 1212 by 560, it is out of 
+upright easy small 5: AT THE DOOR 163.2 s, {"zings":2,"lit":23,"passed":35,"hops":72,"throws":2}; view 560 by 1212, it is out of t
+sideways easy small 5: AT THE DOOR 166.4 s, {"zings":2,"lit":22,"passed":38,"hops":78,"throws":2}; view 1212 by 560, it is out of 
+upright normal flees 5: AT THE DOOR 143.3 s, {"zings":0,"lit":20,"passed":27,"hops":55,"throws":2}; view 560 by 1212, it is out of
+sideways normal flees 5: AT THE DOOR 143.9 s, {"zings":0,"lit":20,"passed":27,"hops":56,"throws":2}; view 1212 by 560, it is out o
