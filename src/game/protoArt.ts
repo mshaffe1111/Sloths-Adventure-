@@ -1711,7 +1711,7 @@ export function drawBankArt(
     ctx.beginPath();
     ctx.rect(la, p.y - 120, lb - la, 260);
     ctx.clip();
-    drawLip(ctx, w, la, lb, p.y, view);
+    drawLip(ctx, w, la, lb, p.y, view, openRock() && !open.bare ? { left: !!open.left, right: !!open.right } : undefined);
     // (its band takes the soil's darkening, so the band's straight bottom does not stand lighter than the soil under it: shadeLip)
     shadeLip(ctx, w, view ? Math.max(la, view.x0 - 20) : la, view ? Math.min(lb, view.x1 + 20) : lb, p.y, sy + DEPTH_BELOW * depthView, sy - DEPTH_ABOVE * depthView, groundDepth ?? undefined);
     ctx.restore();
