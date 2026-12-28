@@ -10,7 +10,7 @@ import type { Platform } from './types.ts';
 
 export interface Eye { x: number; y: number }
 /** the picture's way: the middle of the picture goes through `path`, `go` s there, `hold` s on its end, `back` s home */
-export interface TravelRow { /** (ENG-W5G) a jump made while it runs is kept, the newest one, and done the moment it is home; and home is `quick` s off (TRAVEL.quick) */ keeps?: true; quick?: number; path: ReadonlyArray<readonly [number, number]>; go: number; hold: number; back: number; /** so long no press ends it (s; unset: any press does) */ stays?: number; /** from the way's end, after `stay` s, on to a second place in `on` s: `hold` is then on that one */ then?: { at: readonly [number, number]; stay: number; on: number }; /** the water goes on running while the rest is held (a wheel's) */ runs?: true; /** a line goes with it: its card stays up (SAY_LOOK) */ said?: true }
+export interface TravelRow { /** (ENG-W5G) whatever he presses while it runs, a step or a jump, is done at once, on the next frame; the picture alone takes `quick` s home (TRAVEL.quick), engine.ts homeCamera */ keeps?: true; quick?: number; path: ReadonlyArray<readonly [number, number]>; go: number; hold: number; back: number; /** so long no press ends it (s; unset: any press does) */ stays?: number; /** from the way's end, after `stay` s, on to a second place in `on` s: `hold` is then on that one */ then?: { at: readonly [number, number]; stay: number; on: number }; /** the water goes on running while the rest is held (a wheel's) */ runs?: true; /** a line goes with it: its card stays up (SAY_LOOK) */ said?: true }
 export interface Travel extends TravelRow {
   /** (ENG-W5G) the jump it keeps */
   flick?: { lean: -1 | 0 | 1; slant: -1 | 0 | 1 };

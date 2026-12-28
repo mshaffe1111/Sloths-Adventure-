@@ -270,7 +270,7 @@ export class RisePiece implements StagePiece {
     // (NOBODY IS EVER SHUT BETWEEN TWO FLOORS, in no room, whatever shut it: with no hole and no gap where he stands, there is a weak place. A third hole in his line shut the lowest, the roof was
     //  solid, he sank back on to it, and there he was for good: READ-2, 12-27)
     const f = this.at, sec = sectionOf(this.row, f), cells = this.row.floors[f - 1]?.cells ?? '';
-    if (p.grounded && f > sec.base && f < sec.roof && this.run.holes[f] < 0 && this.run.weak[f] < 0 && !/[ob]/.test(cells)) this.run.weak[f] = [...cells].reduce((a, k, i) => (k === 't' && (a < 0 || Math.abs(this.midX(i) - p.x) < Math.abs(this.midX(a) - p.x)) ? i : a), -1);
+    if (p.grounded && f > sec.base && f < sec.roof && this.run.holes[f] < 0 && this.run.weak[f] < 0 && !cells.includes('o')) this.run.weak[f] = [...cells].reduce((a, k, i) => (k === 't' && (a < 0 || Math.abs(this.midX(i) - p.x) < Math.abs(this.midX(a) - p.x)) ? i : a), -1);
     const c = this.run.weak[f] ?? -1;
     this.tread = healsAt(this.row, f) && p.grounded && c >= 0 && this.run.holes[f] < 0 && Math.abs(p.y - this.ys[f]) < 4 && Math.abs(p.x - this.midX(c)) < RISE.hole / 2 - 8 ? this.tread + dt + (this.rest < dt * 1.5 ? HEAL.bears : 0) : 0;
     // (every way shut up here: it gives by itself. A thumb that waited for something to happen stood there for eight minutes)
@@ -279,7 +279,7 @@ export class RisePiece implements StagePiece {
     this.alone = in2 ? this.alone + dt : 0;
     if (this.tread < HEAL.bears && (this.alone < HEAL.alone || !p.grounded)) return;
     if (this.tread < HEAL.bears && f === roof - 2) { const to = this.goal(roof); if (to >= 0 && this.run.holes[f + 1] === to && to !== c) { this.tread = this.alone = 0; this.say(host, 'gives', f, to); this.helping = true; this.open(host, f, to); this.helping = false; return; } }
-    this.tread = this.alone = 0; this.run.shuts = this.run.shuts.filter((q) => q.f !== f || q.c !== c); this.say(host, 'gives', f, c); this.open(host, f, c);
+    this.tread = this.alone = 0; this.run.shuts = this.run.shuts.filter((q) => q.f !== f || q.c !== c); this.say(host, 'gives', f, c); this.open(host, f, c); this.run.let = f;
   }
   /** where a line for this roof belongs now: the little one first */
   private goal(roof: number) { return this.chick && this.chick.phase !== 'home' && this.row.chick!.f === roof - 1 ? this.row.chick!.c : lineFor(this.row, roof, this.run.holes[roof - 2]); }
@@ -371,7 +371,7 @@ export class RisePiece implements StagePiece {
   /** held sideways he does not see a whole chimney: as he first stands under a high roof the picture goes up to it once, and comes back */
   private lookUp(dt: number, host: PieceHost) {
     const p = host.player, v = host.view, { base, roof } = sectionOf(this.row, this.at);
-    this.calm = p.grounded && this.at === base && !this.watches && this.cheers > GIFT.cheer + 0.4 && Math.abs(p.vx) < 200 ? this.calm + dt : 0;
+    this.calm = p.grounded && this.at === base && !this.watches && this.cheers > GIFT.cheer + 0.4 && Math.abs(p.vx) < 200 && !(host.steer ?? 0) ? this.calm + dt : 0; /* (never while his thumb is on its way: he stood there with it down, and the step was lost) */
     if (this.calm < 0.2 || this.looked.has(base) || this.at >= this.ys.length - 1) return;
     this.looked.add(base);
     if (v.y < this.ys[roof] - 6) return;

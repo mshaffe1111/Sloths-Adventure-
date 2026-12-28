@@ -89,8 +89,8 @@ export const WALL_W = 20;
 /** each floor's y; [0] the ground */
 export const riseYs = (r: RiseRow): number[] => r.floors.reduce<number[]>((a, f) => [...a, a[a.length - 1] - f.up], [r.y]);
 
-export interface RiseRun { holes: number[]; /** the column of a line that has knocked him on solid rock: its heat is spent, till a new hole is made; -1 */ cold: number; /** how much of its time the heat needs here (BRISK) */ brisk: number; /** and so much longer (s; COPY.waits) */ slow: number; /** so much longer his holes stay open (s; HEAL.more) */ grace: number; /** the floor whose hole somebody up there makes, 0: none; it has no heat of its own */ above: number; /** the nest is out of its place */ free: boolean; /** how long each floor's hole has been open (s), and the column where one grew shut, -1 */ age: number[]; weak: number[]; /** old holes crusting over */ shuts: Array<{ f: number; c: number; t: number; /** it bears him already, it only looks new */ solid?: true }>; /** since the last hole was made (s), and its column */ since: number; last: number }
-export const newRise = (floors: number): RiseRun => ({ holes: Array(floors + 1).fill(-1), cold: -1, brisk: 1, slow: 0, grace: 0, above: 0, free: false, age: Array(floors + 1).fill(0), weak: Array(floors + 1).fill(-1), shuts: [], since: Infinity, last: -1 });
+export interface RiseRun { holes: number[]; /** the column of a line that has knocked him on solid rock: its heat is spent, till a new hole is made; -1 */ cold: number; /** how much of its time the heat needs here (BRISK) */ brisk: number; /** and so much longer (s; COPY.waits) */ slow: number; /** so much longer his holes stay open (s; HEAL.more) */ grace: number; /** the floor whose hole somebody up there makes, 0: none; it has no heat of its own */ above: number; /** the nest is out of its place */ free: boolean; /** the floor that has given way to let him down, 0: none: that one stays open over his line's third hole too (noThree), or it shut again at once, and he stood there for good */ let: number; /** how long each floor's hole has been open (s), and the column where one grew shut, -1 */ age: number[]; weak: number[]; /** old holes crusting over */ shuts: Array<{ f: number; c: number; t: number; /** it bears him already, it only looks new */ solid?: true }>; /** since the last hole was made (s), and its column */ since: number; last: number }
+export const newRise = (floors: number): RiseRun => ({ holes: Array(floors + 1).fill(-1), cold: -1, brisk: 1, slow: 0, grace: 0, above: 0, free: false, let: 0, age: Array(floors + 1).fill(0), weak: Array(floors + 1).fill(-1), shuts: [], since: Infinity, last: -1 });
 /** is there a hole in floor f at column c (one crusting over is one still) */
 export const openAt = (r: RiseRun, f: number, c: number): boolean => r.holes[f] === c || r.shuts.some((q) => q.f === f && q.c === c && !q.solid);
 /** he has broken floor f's crust at column c */
@@ -144,7 +144,9 @@ export function warmAgain(r: RiseRun, at: number): void {
 }
 /** three in one line: the lowest shuts as soon as he is over it, and bears him: he falls two floors, never three; and there it is weak, and gives after a while (HEAL.alone), or he is shut in on it. While he is still under it, it is his way up, and stays */
 export function noThree(r: RiseRun, ys: readonly number[], y: number): void {
-  for (let f = 1; f + 2 < r.holes.length; f++) { const c = r.holes[f]; if (c >= 0 && f + 2 !== r.above && r.holes[f + 1] === c && r.holes[f + 2] === c && y <= ys[f]) { r.shuts.push({ f, c, t: 0, solid: true }); r.holes[f] = -1; r.weak[f] = c; } }
+  // (he is down through the one that let him: from now on it is a hole like any)
+  if (r.let && y > ys[r.let] + 1) r.let = 0;
+  for (let f = 1; f + 2 < r.holes.length; f++) { const c = r.holes[f]; if (c >= 0 && f !== r.let && f + 2 !== r.above && r.holes[f + 1] === c && r.holes[f + 2] === c && y <= ys[f]) { r.shuts.push({ f, c, t: 0, solid: true }); r.holes[f] = -1; r.weak[f] = c; } }
 }
 /** one step; `inIt`: he is in that hole now, so it waits for him. The holes that have just crusted over */
 export function stepRise(r: RiseRun, dt: number, inIt: (f: number, c: number) => boolean): Array<{ f: number; c: number }> {

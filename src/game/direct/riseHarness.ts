@@ -7,7 +7,7 @@ import type { DirectLayout, Floor, Setting } from './lay.ts';
 
 export const RISE_TOY = '9-92';
 /** the shaft stands free, a chimney in the sky: how thick its two walls are, how far they go up over its last floor (px); sideways the view is so tall (ENG-W5D's room.land) */
-const X = 700, WALL = 44, RIM = 236, FOOT = 400, LAND = 430;
+const X = 700, WALL = 44, SILL = 90, RIM = 236, FOOT = 400, LAND = 430;
 /** the shafts: each floor from the lowest up */
 const L = (cells = 'ttt') => ({ up: RISE.low, cells }), H = (cells = 'ttt') => ({ up: RISE.high, cells });
 export const RISE_CATS: Readonly<Record<string, readonly number[]>> = { all: [8, 11], level: [8] };
@@ -58,8 +58,8 @@ export function riseLayout(way = 'all', _s: Setting = 'normal'): DirectLayout {
     beats: [{
       name: 'the shaft', x0: 0, x1: width,
       floors: [slab(0, width, G), slab(right, right + WALL, top - RIM, G - top + RIM), ...(rest === undefined ? [slab(X - WALL, X, top - RIM, G - top + RIM)]
-        // (the wall open over the landing, a sill, and open again over it; out there a balcony, two stairs, a flag, and a tree so tall that nobody goes past it)
-        : [slab(X - WALL, X, top - RIM, ys[rest + 2] + RISE.thick - top + RIM), slab(X - WALL, X, ys[rest + 1], RISE.thick), slab(X - WALL, X, ys[rest], G - ys[rest]), slab(X - 340, X - WALL, ys[rest], 60), slab(X - 200, X - 140, ys[rest] - 45, 45), slab(X - 340, X - 200, ys[rest] - 90, 90), slab(X - 400, X - 340, ys[rest] - 700, 760)])],
+        // (the wall open over the landing, a sill that reaches out over it (any flick off the top step, going, gets in: before, only from the last third of it), and open again over it; out there a balcony, two stairs, a flag, and a tree so tall that nobody goes past it)
+        : [slab(X - WALL, X, top - RIM, ys[rest + 2] + RISE.thick - top + RIM), slab(X - WALL - SILL, X, ys[rest + 1], RISE.thick), slab(X - WALL, X, ys[rest], G - ys[rest]), slab(X - 340, X - WALL, ys[rest], 60), slab(X - 200, X - 140, ys[rest] - 45, 45), slab(X - 340, X - 200, ys[rest] - 90, 90), slab(X - 400, X - 340, ys[rest] - 700, 760)])],
       ...(rest === undefined ? {} : { flags: [{ x: X - 92, floor: ys[rest] }] }),
       rises: [row],
     }],

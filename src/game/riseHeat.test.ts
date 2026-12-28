@@ -164,7 +164,7 @@ test('held sideways he is shown each high roof once, as he first stands under it
   }
   assert.deepEqual(said, [0, 3, 6, 9], 'once each');
 });
-test('A FLICK IS NEVER LOST: made while the picture is up at the roof it brings it home at once and is done then, the newest one, whole, the way it leaned; at the first answer and at the end it is done at once, and he is free', () => {
+test('A FLICK IS NEVER LOST: made while the picture is up at the roof it is done on the next frame, whole, the way it leaned, and the picture hurries home behind him; at the first answer and at the end it is done at once, and he is free', () => {
   type Eng = { travelLook: { t: number } | null };
   const flick = (r: RealPlay, inp: ReturnType<RealPlay['useRealInput']>, lean: -1 | 0 | 1) => { inp.triggerTouchUp(lean, undefined, lean); r.frame({}); inp.releaseTouchUp(); };
   const rise = (r: RealPlay, floor: number, s: number) => { let up = 0, v = r.p.vy; const x0 = r.p.x; for (let i = 0; i < s / DT; i++) { r.frame({}); up = Math.max(up, floor - r.p.y); v = Math.min(v, r.p.vy); } return { up, v, dx: r.p.x - x0 }; };
@@ -173,9 +173,9 @@ test('A FLICK IS NEVER LOST: made while the picture is up at the roof it brings 
     // (the second chimney's floor: his first answer is long past)
     const a = play('all', 'normal', false), b = play('all'); const got = [a, b].map(({ r, R, mid }, k) => {
       const inp = r.useRealInput(), e = r.e as unknown as Eng; inp.source = 'gesture'; R.first = { t: 99, x: 0, y: 0, at: 0, floor: 0 }; r.stand(mid(1), R.ys[3]);
-      if (k === 0) { assert.ok(until(r, 1, () => !!e.travelLook)); while (e.travelLook && e.travelLook.t < at) r.frame({}); if (at < 1) { flick(r, inp, (lean === 1 ? -1 : 1)); if (at < 0.5) r.frame({}); } }
+      if (k === 0) { assert.ok(until(r, 1, () => !!e.travelLook)); while (e.travelLook && e.travelLook.t < at) r.frame({}); }
       else wait(r, 0.4);
-      flick(r, inp, lean); let n = 1; for (; k === 0 && e.travelLook; n++) r.frame({}); assert.ok(n * DT < 0.25, `home in ${(n * DT).toFixed(2)} s`);
+      flick(r, inp, lean); let n = 1; for (; k === 0 && e.travelLook; n++) r.frame({}); assert.ok(n <= 2, `his on frame ${n}`);
       return rise(r, R.ys[3], 0.35);
     });
     assert.ok(got[0].up > 10 && Math.abs(got[0].up - got[1].up) < 6 && Math.abs(got[0].v - got[1].v) < 60 && Math.abs(got[0].dx - got[1].dx) < 8 && (!lean || got[0].dx * lean > 8) && (lean || Math.abs(got[0].dx) < 2), `at ${at} s, leaning ${lean}: ${JSON.stringify(got)}`);
@@ -301,6 +301,26 @@ test('EVERY WAY SHUT on the floor he is on: the weak place shivers and gives by 
   for (const set of ['normal', 'easy'] as const) for (const f of [1, 2]) {
     const { r, R, mid } = play('grows', set); breakAt(R.run, 1, 2); breakAt(R.run, 2, 2); r.stand(mid(0), R.ys[f]); wait(r, (set === 'easy' ? HEAL.openEasy : HEAL.open) + 0.6); assert.equal(R.run.holes[f], -1); assert.ok(r.p.grounded);
     assert.ok(!until(r, 1.5, () => R.run.holes[f] >= 0)); assert.ok(until(r, HEAL.alone, () => R.run.holes[f] === 2), `${set}, floor ${f}`);
+  }
+});
+test('A STEP IS NEVER LOST: made while the picture is up at the roof he walks from the next frame on, as far as without it, and the picture is home in 0.2 s; with his thumb already on its way it does not go up at all', () => {
+  type Eng = { travelLook: { t: number } | null; camera: { x: number; y: number } };
+  for (const at of [0.1, 0.7, 1.2, 1.6]) for (const d of ['left', 'right'] as const) for (const s of [0.15, 0.4]) {
+    const got = [false, true].map((shown) => {
+      const { r, R, mid } = play('all', 'normal', shown), inp = r.useRealInput(), e = r.e as unknown as Eng; delete (r.e as unknown as { updateCamera?: unknown }).updateCamera; inp.source = 'gesture'; R.first = { t: 99, x: 0, y: 0, at: 0, floor: 0 }; r.stand(mid(1), R.ys[3]);
+      if (!shown) { assert.ok(until(r, 1, () => !!e.travelLook)); while (e.travelLook!.t < at) r.frame({}); } else wait(r, 0.4);
+      const x0 = r.p.x, up = e.camera.y; wait(r, s, { [d]: true }); wait(r, 0.2); assert.ok(!(e as unknown as { lookHome: unknown }).lookHome); wait(r, 1.8); return { dx: r.p.x - x0, up, y: e.camera.y };
+    });
+    assert.ok(Math.abs(got[0].dx) > 15 && Math.abs(got[0].dx - got[1].dx) < 12, `at ${at} s, ${d} ${s} s: ${JSON.stringify(got)}`); assert.ok(Math.abs(got[0].y - got[1].y) < 8, `the picture is home: ${JSON.stringify(got)}`);
+  }
+  const { r, R } = play('all', 'normal', false), e = r.e as unknown as Eng; R.first = { t: 99, x: 0, y: 0, at: 0, floor: 0 }; r.stand(R.laid.row.x + 24, R.ys[3]); for (let i = 0; i < 40; i++) { r.frame({ left: true }); assert.ok(!e.travelLook, 'not under his thumb, pushing at the wall'); } assert.ok(until(r, 0.5, () => !!e.travelLook), 'as he lets go');
+});
+test('IN AGAIN FROM THE BALCONY: off the top step, from anywhere on it, a finger\'s flick as he walks or a double hop gets him in', () => {
+  const { r, R } = play('rest'), X = R.laid.row.x, inp = r.useRealInput(); inp.source = 'gesture';
+  for (const two of [false, true]) for (let x = X - 330; x < X - 204; x += 9) {
+    r.stand(x, R.ys[3] - 90); wait(r, 0.15); if (!two) wait(r, 0.12, { right: true });
+    for (let i = 0; i < 60 && !(r.p.grounded && i > 8); i++) { if (i === 0 || (two && i === 9)) inp.triggerTouchUp(1, undefined, 0); if (i === 4 || i === 13) inp.releaseTouchUp(); r.frame({ right: i > 4 }); }
+    assert.ok(Math.abs(r.p.y - R.ys[4]) < 3, `${two ? 'double' : 'flick'} from ${X - x} px out: ${Math.round(R.ys[4] - r.p.y)}`);
   }
 });
 test('NEVER SHUT IN, in no room: three holes in one line under a solid roof shut the lowest; he sinks back on to it, and whoever only stands there gets down to the ground in time (READ-2, 12-27)', () => {
