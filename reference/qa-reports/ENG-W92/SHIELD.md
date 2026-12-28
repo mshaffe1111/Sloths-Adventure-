@@ -15,10 +15,10 @@ swallows and every heart a test reads written down; once with the shield off for
 
 ## 1. The one that hides something: `directLevel56.test.ts:220`, "a ride IS the way"
 It says: with the trolley away, his best double jump from the lip never lands on the far bank. With the shield off, on Normal, at the second ride (x 15768 to 16488) it does, in 11 of the 48 leaps tried: something hits him in the
-air (x 16110, y 1014), the knock throws him on, and he stands on the far bank at x 16482, one heart poorer. The first ride on Normal: never, in 48. Easy: not settled (the test stops at its first fault; the one leap I looked at there did not get over). **For whoever has 5-6; not touched.** (What hits him I did not look up.)
+air (x 16110, y 1014), the knock throws him on, and he stands on the far bank at x 16482, one heart poorer. The first ride on Normal: never, in 48. Easy: not settled (the test stops at its first fault; the one leap I looked at there did not get over). **On the list for after 0.10.29 (the lead); not touched.** (What hits him I did not look up.)
 
 ## 2. A heart count that does not exist
-`copyHand.test.ts:88, 100` · `w5ChairsHard.test.ts:18` (used at 24, 38, 98, 112) · `w5ChairsReal.test.ts:24, 82, 87`. Cure: read `r.p.hp`, and set `r.safe = false`.
+`copyHand.test.ts:88, 100` · `w5ChairsHard.test.ts:18` (used at 24, 38, 98, 112) · `w5ChairsReal.test.ts:24, 82, 87`. **Cured, on the lead's word (8:20 PM), in one commit of tests only:** they read `hp` and `died`, off the shield. All 65 tests of the three files green; with one hit planted in every play, 6 red.
 
 ## 3. Lives
 Headless, `loseLife` only sets `died`; `e.lives` never moves (nine hits, shield off: hp 0, lives still 3). These compare `lives` and do not look at `died` anywhere:
