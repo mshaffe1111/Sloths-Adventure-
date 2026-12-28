@@ -216,3 +216,45 @@ export function bodyOf(q: BellyRow, hot: readonly Strip[]): { x: number; width: 
 /** `spares`: ledges that are not there yet, for the crowns */
 export interface StickLaid extends StickRow { spares: readonly number[]; /** the bellies' own ledges, in their order */ bellyIds: readonly number[] }
 export const STICK_SPARES = 16;
+
+/**
+ * WHO HAS NO STICK ANY MORE GOES BACK FOR ONE BY HIMSELF (the lead, 12-28: sitting with the leaf looked like a rest, and then he was put back). He looks round, and trots there over the floors
+ * between: up and down what a hop takes him over (`hop`), across a gap no wider than `leap`. Where something higher stands in the way he trots off and the picture closes on him (`cut` s later).
+ */
+export const HOME = { pace: 330, /** and never longer than this on his way (s) */ most: 1.9, hop: 135, leap: 300, over: 34, cut: 0.6, least: 50, bare: 2 } as const;
+export interface HomeHop { x0: number; y0: number; x1: number; y1: number; /** a hop: so high over the higher of its two ends; 0: he runs */ up: number }
+/** his way from (x, y) to (tx, ty) over `tops` (the floors, left to right or not); null: something is in the way */
+export function wayHome(x: number, y: number, tx: number, ty: number, tops: ReadonlyArray<{ x0: number; x1: number; y: number }>): HomeHop[] | null {
+  const way = Math.sign(tx - x) || 1, out: HomeHop[] = [], under = (at: number, from: number): number => { let y1 = Infinity; for (const f of tops) if (at >= f.x0 && at <= f.x1 && f.y > from - 420 && f.y < y1) y1 = f.y; return y1; };
+  let ax = x, ay = under(x, y); if (Math.abs(ay - y) > 14) return null;
+  const run = (to: number, y1: number) => { if ((to - ax) * way > 0) out.push({ x0: ax, y0: ay, x1: to, y1, up: 0 }); };
+  for (let at = x; (tx - at) * way > 0; ) {
+    const next = (tx - at) * way < 6 ? tx : at + 6 * way, h = under(next, ay);
+    if (Math.abs(h - ay) < 2) { at = next; continue; }
+    // (the edge: over a gap to its other side, if there is one near; else down it, or up)
+    let to = next + 40 * way, y1 = under(to, ay);
+    if (h > ay + 2) for (let d = 12; d <= HOME.leap; d += 6) { const q = under(at + d * way, ay); if (q < ay + 40) { to = at + (d + 24) * way; y1 = q; break; } }
+    if (!(y1 < Infinity) || ay - y1 > HOME.hop) return null;
+    if ((to - tx) * way > 0) to = tx;
+    const lip = at - (y1 < ay - 2 ? 60 : 14) * way, from = (lip - ax) * way > 0 ? lip : ax;
+    run(from, ay); out.push({ x0: from, y0: ay, x1: to, y1, up: HOME.over }); ax = at = to; ay = y1;
+  }
+  run(tx, ay);
+  return Math.abs(ay - ty) < 14 ? out : null;
+}
+/** where he is on it, `gone` px along: feet, and whether they are off the ground */
+export function homeAt(path: readonly HomeHop[], gone: number): { x: number; y: number; air: boolean; done: boolean } {
+  let left = gone;
+  for (const q of path) {
+    const l = Math.abs(q.x1 - q.x0);
+    if (left > l) { left -= l; continue; }
+    const u = l ? left / l : 1, x = q.x0 + (q.x1 - q.x0) * u;
+    if (!q.up) return { x, y: q.y0, air: false, done: false };
+    // (one throw through both ends and a top over the higher one)
+    const top = Math.min(q.y0, q.y1) - q.up, a = Math.sqrt(q.y0 - top), b = Math.sqrt(q.y1 - top), v = u * (a + b) - a;
+    return { x, y: top + v * v, air: u > 0 && u < 1, done: false };
+  }
+  const e = path[path.length - 1];
+  return { x: e.x1, y: e.y1, air: false, done: true };
+}
+export const homeLong = (path: readonly HomeHop[]): number => path.reduce((n, q) => n + Math.abs(q.x1 - q.x0), 0);

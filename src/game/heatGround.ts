@@ -56,6 +56,8 @@ export interface HeatDoor {
   /** he is this much hotter (0 to 1), at once: once for one landing. Everywhere a hop is the way over hot ground, but where a level's own piece says otherwise (the lead, 12-25: 9-1, where only the
    *  stick is). Lost when something cool has him, or he sits */
   warmHim(by: number): void;
+  /** (ENG-W6LEAF) at the top he does not rest here: no leaf, no sitting; he stands bent over his knees, then looks round this way, and whoever says it takes him there (stickPiece.ts) */
+  turns(way: -1 | 1): void;
   /** is the ground at (x, y) hot now: laid or said, and nothing cool on it? (a stick's foot, a thing put down) */
   isHot(x: number, y: number): boolean;
   /** how hot he is, 0 to 1; he sits and fans himself */

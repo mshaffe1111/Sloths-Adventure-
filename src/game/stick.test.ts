@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import './headlessDom.ts';
-import { BELLY, NESTLE, GlassWatch, airOf, REACH, STICK, bellyRise, newStick, riseOf, stepStick, stickFaults, type Hands, type StickEvent, type Under } from './stick.ts';
+import { BELLY, HOME, homeAt, homeLong, wayHome, NESTLE, GlassWatch, airOf, REACH, STICK, bellyRise, newStick, riseOf, stepStick, stickFaults, type Hands, type StickEvent, type Under } from './stick.ts';
 import { childPepper, pepperToy, playPepper } from '../../tools/difficulty/pepperHand.ts';
 import { PEPPER as T } from './direct/stickHarness.ts';
 import { TREE } from './pieces/stickPiece.ts';
@@ -77,11 +77,11 @@ for (const s of ['normal', 'easy'] as const) {
     for (const kind of ['child', 'lifts'] as const) for (const seed of [1, 2, 3, 4]) { const r = childPepper(s, seed, kind, 320); assert.ok(r.won, `${kind} ${seed}: x ${r.x}`); assert.ok(r.trees.length > 0); }
   });
 }
-test('bare feet get nowhere on hot ground: red, and back where he last took a stick; three times, and an old root sprouts in the next earth by itself', () => {
+test('bare feet get nowhere on hot ground: red, and back where he last took a stick; twice at one place, and an old root sprouts in the next earth by itself', () => {
   const { sim, k } = pepperToy('normal'), reds = () => k.log.filter((l) => l.what === 'red').length;
   (k.row as { stands?: unknown }).stands = undefined; // (none to be had on his way)
   sim.frame({}); sim.frame({});
-  for (let i = 0; i < 3; i++) { sim.stand(T.hot3[0] + 10, T.y); for (let j = 0; j < 400 && reds() <= i; j++) { k.run.has = false; sim.frame({}); } assert.equal(reds(), i + 1); assert.ok(sim.p.x < T.hot3[0]); }
+  for (let i = 0; i < 2; i++) { sim.stand(T.hot3[0] + 10, T.y); for (let j = 0; j < 400 && reds() <= i; j++) { k.run.has = false; sim.frame({}); } assert.equal(reds(), i + 1); for (let j = 0; j < 90 && k.holdsHim(); j++) sim.frame({}); assert.ok(sim.p.x < T.hot3[0]); }
   assert.equal(k.trees.length, 1);
   assert.ok(k.trees[0].x > T.beds[0][0] && k.trees[0].x < T.beds[0][1]);
 });
@@ -319,4 +319,30 @@ test('the one word: five seconds, twenty apart, three times at a place at the mo
   for (let t = 0; t < 200; t += 0.1) { q.now = t; k.asked(1500); if (k.asks && !was) shown++; was = k.asks; }
   assert.equal(shown, 3); assert.ok(k.said.every((s, i) => !i || s.t - k.said[i - 1].t >= 20));
   q.now = 300; k.asked(3000); assert.ok(k.asks); q.well = 301; q.now = 301.1; assert.ok(!k.asks, 'he did it: gone'); q.now = 315; k.asked(5000); assert.ok(!k.asks, 'he has just done it'); q.now = 330; k.asked(5000); assert.ok(k.asks);
+});
+
+test('without a stick he does not sit and fan himself: he looks round and trots back to the last ones by himself, over the gap too, takes one, and it costs no heart; where a wall is in his way the picture closes on him', () => {
+  const go = (x: number, y: number, home: number, hy: number) => {
+    const { sim, k } = pepperToy('normal'), heat = (sim.e as unknown as { pieces: Array<{ kind: string; sits: boolean }> }).pieces.find((q) => q.kind === 'heat')!;
+    sim.frame({}); sim.frame({}); sim.stand(x, y); k.cool = { x: home, y: hy };
+    let sat = 0, trots = 0, back = 0, jump = 0, was = x;
+    for (let i = 0; i < 300 && !(trots && !k.holdsHim()); i++) { if (!trots) k.run.has = false; sim.frame({ right: heat.sits || k.holdsHim() }); if (heat.sits) { sat++; if (sat > 30) back += sim.p.facing < 0 ? 0 : 1; } if (k.holdsHim()) { trots++; jump = Math.max(jump, Math.abs(sim.p.x - was)); } was = sim.p.x; }
+    const end = sim.p.x; for (let i = 0; i < 45 && !k.run.has; i++) sim.frame({});
+    return { sat, trots, back, jump, end, has: k.run.has, hp: sim.p.hp };
+  };
+  // out of the gorge on his stairs, over its lip, along hot ground: to the sticks
+  const a = go(T.two.gorge[0] + 75, T.y - T.two.up + T.two.deep, T.two.stand, T.y - T.two.up);
+  assert.ok(a.sat > 30 && a.back === 0, 'he looks the way he will go');
+  assert.ok(a.trots > 20 && a.trots <= (HOME.most + 0.3) * 30 && a.jump < 25, `${a.trots} steps, the longest ${a.jump}`);
+  assert.ok(Math.abs(a.end - T.two.stand) < 20 && a.has && a.hp === 5, JSON.stringify(a));
+  // (the rock he took his last ones on is too high for him)
+  const b = go(T.hotP[1] - 480, T.y, T.standB, T.y - T.restB[2]);
+  assert.ok(b.trots > 0 && b.trots <= HOME.cut * 30 + 2 && Math.abs(b.end - T.standB) < 20 && b.has, JSON.stringify(b));
+});
+test('his way home: runs on the flat, leaps a gap, hops up what he can; nothing higher', () => {
+  const f = [{ x0: 0, x1: 500, y: 100 }, { x0: 500, x1: 740, y: 220 }, { x0: 740, x1: 1200, y: 100 }, { x0: 1200, x1: 1500, y: -40 }], w = wayHome(1000, 100, 100, 100, f)!;
+  assert.deepEqual(w.map((q) => q.up > 0), [false, true, false]);
+  const n = homeLong(w); assert.equal(n, 900);
+  for (let i = 0; i <= 900; i += 10) { const q = homeAt(w, i); assert.equal(Math.round(q.x), 1000 - i); assert.ok(q.y <= 100.01 && q.y >= 100 - HOME.over - 0.01); }
+  assert.ok(wayHome(600, 220, 100, 100, f)); assert.equal(wayHome(1000, 100, 1300, -40, f), null);
 });

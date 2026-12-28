@@ -194,7 +194,7 @@ export function hotFoot(heat: number, t: number): { up: number; foot: 0 | 1; tip
   return { up: Math.sin(u * Math.PI) * (6 + 4 * heat), foot, tip: (foot ? 0.09 : -0.09) * Math.sin(u * Math.PI) };
 }
 /** him while he is hot: on hot ground he hops, at the top he sits and fans himself, and he is pink whatever he does. False: he is drawn as ever */
-export function drawHotHim(ctx: G, p: PlayerState, r: HeatRun, onHot: boolean, t: number): boolean {
+export function drawHotHim(ctx: G, p: PlayerState, r: HeatRun, onHot: boolean, t: number, /** he does not sit: bent over his knees, then he looks round (HeatDoor.turns) */ turns = false): boolean {
   const pink = pinkOf(r), sits = r.sits > 0 && p.grounded;
   if (pink <= 0) return false;
   const c = own(), g = c.getContext('2d')!, dances = onHot && !sits && p.grounded && r.heat >= HEAT.hops, stands = Math.abs(p.vx) < HEAT.runs;
@@ -205,7 +205,7 @@ export function drawHotHim(ctx: G, p: PlayerState, r: HeatRun, onHot: boolean, t
   g.setTransform(OWN.k, 0, 0, OWN.k, OWN.x * OWN.k, OWN.y * OWN.k);
   let drew = false;
   if (sits && story) {
-    const f = STORY_FRAMES.slump, k = POKEY_K, u = Math.min(1, (HEAT.sit - r.sits) / 0.16), sq = 1 - 0.12 * Math.sin(u * Math.PI);
+    const late = r.sits < HEAT.sit * 0.55, f = !turns ? STORY_FRAMES.slump : late ? STORY_FRAMES.look_a : STORY_FRAMES.tired, k = POKEY_K, u = Math.min(1, (HEAT.sit - r.sits) / 0.16), sq = 1 - 0.12 * Math.sin(u * Math.PI);
     g.save(); g.scale(p.facing / sq, sq * (1 + 0.02 * Math.sin(t * 11))); g.imageSmoothingQuality = 'high';
     g.drawImage(heroCoatSheet(story), f.x, f.y, f.w, f.h, -f.ax * k, -f.ay * k, f.w * k, f.h * k); g.restore();
     drew = true;
@@ -218,7 +218,7 @@ export function drawHotHim(ctx: G, p: PlayerState, r: HeatRun, onHot: boolean, t
   g.setTransform(OWN.k, 0, 0, OWN.k, OWN.x * OWN.k, OWN.y * OWN.k);
   g.globalCompositeOperation = 'source-atop';
   // (a blush, from the head down: his face first and most, then as far down him as he is hot; under it his own paint stays to be seen. The lead, 12-25: never his whole body one tint)
-  const top = sits ? -74 : p.ducking ? -66 : -92, down = 34 + 46 * pink, k = sits ? 0.7 : 1, wash = g.createLinearGradient(0, top, 0, top + down), a = 0.46 * pink * k;
+  const low = sits && !turns, top = low ? -74 : p.ducking ? -66 : -92, down = 34 + 46 * pink, k = sits ? 0.7 : 1, wash = g.createLinearGradient(0, top, 0, top + down), a = 0.46 * pink * k;
   wash.addColorStop(0, `rgba(240,62,58,${a.toFixed(3)})`); wash.addColorStop(0.5, `rgba(242,78,66,${(a * 0.62).toFixed(3)})`); wash.addColorStop(1, 'rgba(244,96,74,0)');
   g.fillStyle = wash; g.fillRect(-OWN.x, top - 20, OWN.w, down + 20);
   const cx = p.facing * (sits ? 6 : 8), cy = top + 30, cheek = g.createRadialGradient(cx, cy, 2, cx, cy, 27), c0 = Math.min(0.5, 0.56 * pink) * k;
@@ -228,7 +228,7 @@ export function drawHotHim(ctx: G, p: PlayerState, r: HeatRun, onHot: boolean, t
   const x = p.x + (p.grounded ? p.drawDx ?? 0 : 0), up = hop?.up ?? 0;
   if (p.grounded && !p.noShadow) { ctx.save(); ctx.translate(x, p.y); drawFootDisc(ctx, p, 22 * 1.05 * HERO_SPRITE_SCALE * (1 - up / 60)); ctx.restore(); }
   ctx.drawImage(c, x - OWN.x, p.y - OWN.y - up, OWN.w, OWN.h);
-  if (sits) {
+  if (sits && !turns) {
     // the leaf goes to and fro before his face, five times a second
     const f = p.facing, swing = Math.sin(t * 16) * 0.42;
     ctx.save(); ctx.translate(x + f * 30, p.y - 30); ctx.scale(f, 1); ctx.rotate(-0.5 + swing); ctx.drawImage(fan(), -6, -40, 58, 52); ctx.restore();
@@ -247,10 +247,10 @@ export function drawFootSteam(ctx: G, p: PlayerState, r: HeatRun, onHot: boolean
   ctx.globalAlpha = a;
 }
 /** his sweat, and the puff as he is cooled; over him */
-export function drawSteam(ctx: G, p: PlayerState, r: HeatRun, t: number): void {
+export function drawSteam(ctx: G, p: PlayerState, r: HeatRun, t: number, stands = false): void {
   const a = ctx.globalAlpha, pf = puff();
   if (r.heat >= HEAT.slow || r.sits > 0) for (let k = 0; k < 2; k++) {
-    const u = (t * 1.7 + k / 2) % 1, w = k ? 1 : -1, low = r.sits > 0 ? 62 : 86;
+    const u = (t * 1.7 + k / 2) % 1, w = k ? 1 : -1, low = r.sits > 0 && !stands ? 62 : 86;
     ctx.globalAlpha = a * (1 - u);
     ctx.drawImage(drop(), p.x + w * (16 + 20 * u) - 4, p.y - low - 16 * Math.sin(u * Math.PI) + 16 * u * u, 8, 11);
   }

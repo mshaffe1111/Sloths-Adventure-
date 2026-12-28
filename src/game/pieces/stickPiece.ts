@@ -7,7 +7,7 @@ import { inW9, wearW9 } from '../w9Paint.ts';
 import { sound } from '../audio.ts';
 import { PHYS } from '../physics.ts';
 import { speedFor } from '../sneeze.ts';
-import { BELLY, ENOUGH, ENOUGH2, JOINS, NESTLE, gaspOf, FRIEND, FULL, HEAD, SHADE, ROLLS, STICK, airOf, riseOf, bellyRise, bodyOf, friendAt, newStick, shareOf, stepStick, type StickLaid, type StickRun } from '../stick.ts';
+import { BELLY, ENOUGH, ENOUGH2, JOINS, NESTLE, gaspOf, FRIEND, FULL, HEAD, SHADE, ROLLS, STICK, airOf, riseOf, bellyRise, bodyOf, friendAt, newStick, shareOf, stepStick, HOME, homeAt, homeLong, wayHome, type HomeHop, type StickLaid, type StickRun } from '../stick.ts';
 import { drawBasin, drawBasinFront, drawBellyTurned, drawCarried, drawEarth, drawOnStick, drawShade, drawSprout, drawStanding, drawTree, pegUp, stampChip, stampPuff, warmStick } from '../stickArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 
@@ -34,7 +34,7 @@ export interface Tree { x: number; y: number; share: number; t: number; h: numbe
  * BARE FEET ON THIS LEVEL'S HOT GROUND. The heat itself is heatGround.ts's: he goes red, sits, fans himself. Here two things more, or the stick would be for nothing (hopping barefoot is as quick): it
  * burns more, each landing (`lands`, a share of all he can bear) and each second he stands on it; and who has no stick any more and had to sit is back where he took his last one. A heart never
  */
-export const FEET = { lands: 0.26, stands: 0.75, helpAfter: 3 } as const;
+export const FEET = { lands: 0.26, stands: 0.75, helpAfter: 2, /** (px) red again no further than this from the last time: the same place; and his last sticks further back than `far`: too far to send him */ place: 500, far: 900 } as const;
 interface Puff { x: number; y: number; vx: number; vy: number; r: number; t: number; for: number; dark: boolean }
 
 export class StickPiece implements StagePiece {
@@ -68,8 +68,9 @@ export class StickPiece implements StagePiece {
   /** the look ahead comes in so long (s; 0: none waits): never over a jaguar on his way into the shade */
   private lookIn = 0;
   private stood = true;
-  private cool: { x: number; y: number } | null = null;
+  cool: { x: number; y: number } | null = null;
   misses = 0;
+  private redX = NaN;
   /** when each belly was last landed on; when he got into the basin; a leaf that shows on the stick as it stands in soft earth */
   private readonly oof: number[] = [];
   splash = -1;
@@ -445,7 +446,13 @@ export class StickPiece implements StagePiece {
   }
   /** a stick in his hands and he only pushes against a wall: after a while he hops onto it by himself, and so sees how */
   private pushed = 0;
+  /** nothing in his hands, and he pushes against a wall (sticks up there, none down here): so long (s), and he goes back for one himself. On cool stone nothing else ever took him from there */
+  private bare = 0;
+  private bareX = NaN;
   private shows(dt: number, host: PieceHost) {
+    const q = host.player;
+    if (this.run.has || this.sits || this.home || this.splash >= 0 || !this.cool || !(Math.abs(q.x - this.bareX) <= 40)) { this.bare = 0; this.bareX = q.x; } else if (host.steer) this.bare += dt; // (hops on the spot in between count on)
+    if (this.bare > HOME.bare && this.cool && q.grounded && Math.abs(q.x - this.cool.x) > 200) { this.bare = 0; this.goesHome(this.cool, host); return; }
     const p = host.player, pushes = p.grounded && this.run.has && !this.run.on && !this.sits && !host.oldPush?.() && !!host.steer && Math.abs(p.vx) < 20;
     this.pushed = pushes ? this.pushed + dt : 0;
     if (this.pushed > SHOWS) { this.pushed = 0; host.toss?.(speedFor(HOP, PHYS.gravUp, dt)); this.was = true; }
@@ -460,10 +467,14 @@ export class StickPiece implements StagePiece {
     if (b && this.splash < 0 && p.grounded && Math.abs(p.x - b.x) < BASIN / 2 && Math.abs(p.y - b.y) < 14) { this.splash = host.t; sound.playSplash(2); this.burst(b.x, b.y - 8, 9, false); this.log.push({ t: host.t, what: 'hiss', x: p.x, y: p.y }); if (this.run.has) { p.vx = 0; this.run.on = this.run.has = false; this.last = { x: b.x + 236, y: b.y }; sound.playLog(); } }
     // (in the water he wades: so he is still there when somebody comes in after him)
     if (b && this.splash >= 0 && p.grounded && Math.abs(p.x - b.x) < BASIN / 2 + 10 && Math.abs(p.y - b.y) < 20) p.vx = Math.max(-WADES, Math.min(WADES, p.vx));
-    if (this.run.on) door?.coolHim();
+    if (this.run.on || this.home) door?.coolHim();
+    if ((!this.run.has || this.sat > 0) && this.cool) door?.turns(this.cool.x < p.x ? -1 : 1);
+    if (this.home) { this.sits = false; return; }
     this.pawed(host);
     const hot = p.grounded && !this.run.on && this.hotAt(host, p.x, p.y), lands = hot && !this.stood;
     this.stood = p.grounded;
+    // (who comes back to a flag where no sticks stand before the next hot ground has one in his hands: the game shut and opened again, on this phone or the next)
+    if (!this.cool && p.grounded && !this.run.has && this.row.stands?.some((q) => q.x < p.x - 200)) { const h = this.hot.reduce((n, q) => (q.x1 > p.x ? Math.min(n, q.x0) : n), Infinity); if (!this.row.stands.some((q) => q.x > p.x - 200 && q.x < Math.max(h, p.x) && Math.abs(q.y - p.y) < 20)) { this.run.has = true; this.run.left = this.hots; } }
     this.cool ??= p.grounded ? { x: p.x, y: p.y } : null;
     if (hot) door?.warmHim((lands ? FEET.lands : 0) + dt * FEET.stands);
     const sat = this.sits; this.sits = !!door?.sits;
@@ -478,15 +489,46 @@ export class StickPiece implements StagePiece {
     if (sat && !this.sits) this.sat++;
     if (!sat || this.sits || (this.run.has && this.sat < 2) || !this.cool || !hot || this.shadeAt(p.x, p.y) || !p.grounded) return; // (whoever sits on one of them, or has come to cool ground, is safe: he was put back 0.16 s after he had his own color again; READ-1)
     this.sat = 0;
-    this.misses++;
+    this.misses = Math.abs(p.x - this.redX) < FEET.place ? this.misses + 1 : 1; this.redX = p.x;
     this.log.push({ t: host.t, what: 'red', x: p.x, y: p.y, n: this.misses });
-    // (three times: an old root in the next soft earth sprouts by itself)
-    const c = this.cool, bed = this.misses >= FEET.helpAfter && this.row.soft.find((q) => q.x1 > c.x && !this.trees.some((t) => t.x > q.x0 - 10 && t.x < q.x1 + 10));
-    if (bed) { this.misses = 0; this.grow((bed.x0 + bed.x1) / 2, bed.y, 0.5); }
-    host.setBack(c.x, c.y, 'loss');
+    // (twice at one place: an old root in the next soft earth sprouts by itself. And who ran by soft earth with a stump in his hands, his last sticks far behind: the root is in the earth he passed, and he
+    //  goes back no further than there. So he learns what it was for; the lead, 12-28)
+    let c = this.cool;
+    const bare = (q: { x0: number; x1: number }) => !this.trees.some((t) => t.x > q.x0 - 10 && t.x < q.x1 + 10), passed = Math.abs(p.x - c.x) > FEET.far ? this.row.soft.filter((q) => q.x0 > c.x && q.x0 < p.x && bare(q)).sort((q, w) => w.x0 - q.x0)[0] : undefined;
+    const bed = passed ?? (this.misses >= FEET.helpAfter ? this.row.soft.find((q) => q.x1 > c.x && q.x0 < p.x + FEET.far && bare(q)) : undefined);
+    if (bed) { this.misses = 0; this.redX = NaN; this.grow((bed.x0 + bed.x1) / 2, bed.y, 0.5); }
+    if (passed) c = { x: (passed.x0 + passed.x1) / 2, y: passed.y };
     this.run.on = false; this.up = 0;
+    this.goesHome(c, host);
   }
-  respawn() { this.run.on = false; this.run.touch = 0; this.run.pull = false; this.was = false; }
+  /** without a stick he goes back for one himself (stick.ts HOME) */
+  private home: { path: HomeHop[]; pace: number; t: number; /** something stands in the way: the picture closes on him then (s) */ cut: number; y: number; to: { x: number; y: number } } | null = null;
+  private goesHome(c: { x: number; y: number }, host: PieceHost) {
+    const p = host.player, floors = host.platforms.filter((o) => o.height > 100 && !o.broken).map((o) => ({ x0: o.x, x1: o.x + o.width, y: o.y })), all = wayHome(p.x, p.y, c.x, c.y, floors);
+    if (Math.abs(c.x - p.x) < HOME.least && all) return;
+    // (as far as the wall in his way, or a short run toward it)
+    let to = p.x; const way = Math.sign(c.x - p.x) || 1; if (!all) for (let d = 20; d <= HOME.pace * HOME.cut; d += 20) if (!wayHome(p.x, p.y, p.x + d * way, p.y, floors)) break; else to = p.x + d * way;
+    if (!all && to === p.x) { host.setBack(c.x, c.y, 'loss'); return; }
+    const path = all ?? [{ x0: p.x, y0: p.y, x1: to, y1: p.y, up: 0 }];
+    this.home = { path, pace: all ? Math.max(HOME.pace, homeLong(path) / HOME.most) : HOME.pace, t: host.t, cut: all ? Infinity : homeLong(path) / HOME.pace, y: p.y, to: c };
+    if (all) host.fell?.();
+  }
+  holdsHim(): boolean { return !!this.home; }
+  /** he is on his way there: it places him, step by step */
+  places(host: PieceHost): boolean {
+    const h = this.home; if (!h) return false;
+    const p = host.player, t = host.t - h.t, q = homeAt(h.path, h.pace * Math.max(0, t - 0.12 * (1 - Math.exp(-t / 0.12))));
+    if (t >= h.cut) { this.home = null; host.setBack(h.to.x, h.to.y, 'loss'); return false; }
+    const way: 1 | -1 = h.to.x < p.x ? -1 : 1;
+    if (!q.done) p.facing = way;
+    if (p.grounded && q.air) sound.playJump();
+    // (his legs go as fast as he does, and in a hop he looks where he goes: up, then down)
+    if (!q.air) p.walkCycle += Math.abs(q.x - p.x) * 0.08;
+    p.vx = q.done ? 0 : h.pace * way; p.vy = q.air ? (q.y - h.y) * 30 : 0; h.y = q.y; p.x = q.x; p.y = q.y; p.grounded = !q.air;
+    if (q.done) { this.home = null; this.stood = true; this.log.push({ t: host.t, what: 'back', x: p.x, y: p.y }); }
+    return !q.done;
+  }
+  respawn() { this.home = null; this.run.on = false; this.run.touch = 0; this.run.pull = false; this.was = false; }
   /** who stands or lies in the pool, and how wide each is at the water's line */
   private wet(host: PieceHost): Array<readonly [number, number]> { const b = this.row.basin!, p = host.player, f = this.friend, out: Array<readonly [number, number]> = []; if (f?.in) out.push([f.x + 4, 250]); if (Math.abs(p.x - b.x) < BASIN / 2 && Math.abs(p.y - b.y) < 8) out.push([p.x, 52]); return out; }
   /** him, on it: */
