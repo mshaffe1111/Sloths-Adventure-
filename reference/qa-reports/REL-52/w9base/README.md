@@ -27,6 +27,17 @@
 
 **My fault, cured 12-28:** from the first join till this commit no toy page could be built on this base. My script that takes a double toy out cut one row in the middle (vite.testlink.config.ts); tsc does not read that file, and I had not run tools/testlink/build.test.ts on the joined tree, which goes red on it. Found by ENG-W6LEAF. Now: that test is in w9done.sh, no join is committed without it; the script is gone; rows.mts compares every toy's row with every lane's (all the same but w91p, filled on purpose); a page is built on the base after each join.
 
+## The next joins, done dry (12-28, 4:07 PM ET)
+
+`w9next.bundle`, name w9next3, d8ac39b0f7bf6efa7abbf39e4b66c98ef5091079: this base with 9-2 in its place (72cf36ba89), 9-4's quick duck and 9-3's quicker branch (9edd1be42b), 9-8's newest (1a3af17041). None of the three is final; each final hash then brings only what is new since. To look at it:
+
+    git fetch -q origin release-0.10.20 t-eng-w5g t-eng-w9fire t-eng-w5d && git show origin/release-0.10.20:reference/qa-reports/REL-52/w9base/w9next.bundle > /tmp/w9next && git fetch /tmp/w9next w9next3
+
+- **Hot ground has two feels, on purpose** (the lead, 12-28): 9-2 keeps the numbers it was played with (riseHeat.ts RISE_HEAT), 9-1's gentler ones stay everybody else's. riseHeat.test.ts 49 caught it.
+- 9-2's toy is 9-52 (9-92 is 9-1's). HEAT_PIECE had come in twice again.
+- **World 6's claw levels to the pixel:** 9-3 and 9-4 changed clawRoot.ts, engine.ts and the touch layer. `samePlay.mts` plays a level with thumbs from a seed and writes every step's place, speed and hearts; the same thumbs on both trees: 4-1, 6-1, 6-2, 6-6, 6-7, 6-8, 6-9, 112 runs, 10,080 s of play, not one step different; he hung on a root in all six of World 6's (39 to 3,204 of 10,800 steps a level). It drives the engine, not the glass: the touch layer itself has its own tests.
+- Red, known, cured with the levels' last join: dressLoad 3 (9-4's recorded file list is still the old 9-4's: record 9-4, 9-2, 9-1 and 9-3 anew with recordfiles.mjs), dressUse 2 (9-1's and 9-3's skies are nobody's till they stand).
+
 ## What each level owes before it can stand in its place
 
 Asked on trial copies with the levels in their places: 80 test files with all four, 13 again with only 9-4 and 9-8 (a red 9-1 hides what stands behind it).

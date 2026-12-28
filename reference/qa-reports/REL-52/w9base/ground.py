@@ -1,4 +1,4 @@
-# ground.py <H> <R> <main> <files...>: joins each file on its OWN common ground: the newest version of that file that stands in both histories (lanes that took each other's shared parts); else main's.
+# ground.py <H> <R> <main> <files...>: joins each file on its OWN common ground: the main's version; for a file main does not have, the newest version that stands in both histories (lanes that took each other's shared parts).
 import subprocess,sys,os,tempfile
 g=lambda *a:subprocess.run(['git',*a],capture_output=True).stdout
 H,R,M=sys.argv[1:4]
@@ -13,7 +13,7 @@ def hist(r,f):
 for f in sys.argv[4:]:
     a,b=hist(H,f),hist(R,f); c=[x for x in a if x in set(b)]
     d=tempfile.mkdtemp(); ps=[]
-    base=c[0] if c else None; mb=g('rev-parse','-q','--verify',f'{M}:{f}').decode().strip()
+    mb=g('rev-parse','-q','--verify',f'{M}:{f}').decode().strip(); base=mb or (c[0] if c else None) # (a file main has: main's version, for both sides hold main; one it has not: the newest both have)
     for n,x in(('ours',a[0]),('base',base),('theirs',b[0])):
         p=os.path.join(d,n); open(p,'wb').write(g('cat-file','blob',x) if x else b''); ps.append(p)
     r=subprocess.run(['git','merge-file','-p','--diff3','-L','ours','-L','base','-L','theirs',*ps],capture_output=True)
