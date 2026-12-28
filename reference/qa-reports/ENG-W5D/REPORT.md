@@ -521,3 +521,19 @@ A play with pictures looked at whole, both ways up: dust, flowers, thorns are th
 **Draw check** PASS both ways up: 4.87 and 3.47 screens a frame (limit 7.5), 360 and 275 pictures drawn (limit 400).
 
 **Not done:** no real thumb on a real phone; the sounds not listened to; the whole list not run on this one.
+
+
+## 12-28: the vine change in the four live levels, by touch (written 2:06 PM ET)
+Before = c730e43e0400bff73a5c5ecae9d3c4092b49e033, now = d94d12a7be121016fcfc496f5604b18275d14023. He is stood between two vines and a real finger flicks up; facing left and right, upright and sideways; every step written down (vines-1228/plays.txt, 80 flicks: 40 before, 40 now).
+| level | before | now |
+|---|---|---|
+| 1-4, x 448, facing left | the vine at 490, behind his back | the vine at 410, before him |
+| 1-4, x 256, facing right | the vine at 214, behind his back | the vine at 294, before him |
+| 1-4, facing the other way | the one he faces | the same |
+| 1-10 | the vine at 780 | the same. The level's edge holds him at x 774, and the other one (720) is out of his reach from there |
+| 3-7, x 506 and 536 | the vine at 500, after a small hop off the top of the one that ends there | the same vine, at once |
+| 3-7, x 542 | the vine at 584, after such a hop | the same vine, at once when he faces it |
+| 10-2, x 512 to 545 | the vine at 540, after such a hop | the same vine, at once at x 525 and 545 (at 525 when he faces it) |
+
+So he takes another vine in one live level, 1-4, and there it is the one he faces. In its live stage there are 42 such pairs, all of vines 80 px apart, so the two played stand for all; and nowhere does he take one that is behind him and farther off.
+My table of 12-27 was wrong for 1-10, 3-7 and 10-2: it read the stage as the generator lists it, and there he was at the top of a vine or could not stand.
