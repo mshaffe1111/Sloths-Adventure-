@@ -1,0 +1,134 @@
+== floor (room 'It hangs behind me', low ceiling: 63 px is his head against it)
+floor {"n": "tap 0.12 s, right", "up": null, "down": null, "duck": null, "air": null, "rose": 0, "sank": 0, "dx": 0, "from": "floor", "end": "floor"}
+floor {"n": "swipe up 24 px in 0.12 s, right, lifted", "up": null, "down": null, "duck": null, "air": null, "rose": 0, "sank": 0, "dx": 0, "from": "floor", "end": "floor"}
+floor {"n": "swipe up 40 px in 0.12 s, right, lifted", "up": 170, "down": null, "duck": null, "air": 170, "rose": 63, "sank": 0, "dx": 0, "from": "floor", "end": "air"}
+floor {"n": "slow swipe up 60 px in 0.5 s, right", "up": null, "down": null, "duck": null, "air": null, "rose": 0, "sank": 0, "dx": 0, "from": "floor", "end": "floor"}
+floor {"n": "tap 0.12 s, left", "up": null, "down": null, "duck": null, "air": null, "rose": 0, "sank": 0, "dx": 0, "from": "floor", "end": "floor"}
+floor {"n": "swipe up 24 px in 0.12 s, left, lifted", "up": null, "down": null, "duck": null, "air": null, "rose": 0, "sank": 0, "dx": 0, "from": "floor", "end": "floor"}
+floor {"n": "swipe up 40 px in 0.12 s, left, lifted", "up": 170, "down": null, "duck": null, "air": 170, "rose": 63, "sank": 0, "dx": 0, "from": "floor", "end": "air"}
+floor {"n": "slow swipe up 60 px in 0.5 s, left", "up": null, "down": null, "duck": null, "air": null, "rose": 0, "sank": 0, "dx": 0, "from": "floor", "end": "floor"}
+floor {"n": "swipe up 50 px leaning 15 deg to the right", "up": 136, "down": null, "duck": null, "air": 136, "rose": 63, "sank": 0, "dx": 0, "from": "floor", "end": "floor"}
+floor {"n": "swipe up 50 px leaning 25 deg to the right", "up": 272, "down": null, "duck": null, "air": 272, "rose": 63, "sank": 0, "dx": 0, "from": "floor", "end": "floor"}
+floor {"n": "swipe up 50 px leaning 35 deg to the right", "up": 221, "down": null, "duck": null, "air": 221, "rose": 63, "sank": 0, "dx": 69, "from": "floor", "end": "floor"}
+floor {"n": "swipe up 50 px leaning 45 deg to the right", "up": 272, "down": null, "duck": null, "air": 272, "rose": 63, "sank": 0, "dx": 69, "from": "floor", "end": "floor"}
+floor {"n": "rested 0.6 s, then pulls up 40 px in 0.12 s", "up": 165, "down": null, "duck": null, "air": 165, "rose": 63, "sank": 0, "dx": 0, "from": "floor", "end": "floor"}
+floor {"n": "rested 0.6 s, then pulls up 60 px in 0.12 s", "up": 131, "down": null, "duck": null, "air": 131, "rose": 63, "sank": 0, "dx": 0, "from": "floor", "end": "floor"}
+floor {"n": "first steers, second swipes up 40 px", "up": 176, "down": 533, "duck": null, "air": 176, "rose": 63, "sank": 88, "dx": 253, "from": "floor", "end": "floor"}
+floor {"n": "the steering thumb itself swipes up 40 px", "up": 142, "down": 567, "duck": null, "air": 142, "rose": 63, "sank": 88, "dx": 258, "from": "floor", "end": "floor"}
+floor {"n": "swipe down 24 px in 0.12 s, right, lifted", "up": null, "down": null, "duck": null, "air": null, "rose": 0, "sank": 0, "dx": 0, "from": "floor", "end": "floor"}
+floor {"n": "swipe down 40 px in 0.12 s, right, lifted", "up": null, "down": null, "duck": null, "air": null, "rose": 0, "sank": 0, "dx": 0, "from": "floor", "end": "floor"}
+floor {"n": "slow swipe down 60 px in 0.5 s, right", "up": null, "down": null, "duck": 425, "air": null, "rose": 0, "sank": 0, "dx": 0, "from": "floor", "end": "floor"}
+floor {"n": "swipe down 24 px in 0.12 s, left, lifted", "up": null, "down": null, "duck": null, "air": null, "rose": 0, "sank": 0, "dx": 0, "from": "floor", "end": "floor"}
+floor {"n": "swipe down 40 px in 0.12 s, left, lifted", "up": null, "down": null, "duck": null, "air": null, "rose": 0, "sank": 0, "dx": 0, "from": "floor", "end": "floor"}
+floor {"n": "slow swipe down 60 px in 0.5 s, left", "up": null, "down": null, "duck": 408, "air": null, "rose": 0, "sank": 0, "dx": 0, "from": "floor", "end": "floor"}
+floor {"n": "swipe down 50 px leaning 15 deg to the right", "up": null, "down": null, "duck": 255, "air": null, "rose": 0, "sank": 0, "dx": 0, "from": "floor", "end": "floor"}
+floor {"n": "swipe down 50 px leaning 25 deg to the right", "up": null, "down": null, "duck": null, "air": null, "rose": 0, "sank": 0, "dx": 23, "from": "floor", "end": "floor"}
+floor {"n": "swipe down 50 px leaning 35 deg to the right", "up": null, "down": null, "duck": null, "air": null, "rose": 0, "sank": 0, "dx": 11, "from": "floor", "end": "floor"}
+floor {"n": "swipe down 50 px leaning 45 deg to the right", "up": null, "down": null, "duck": null, "air": null, "rose": 0, "sank": 0, "dx": 23, "from": "floor", "end": "floor"}
+floor {"n": "rested 0.6 s, then pulls down 40 px in 0.12 s", "up": null, "down": null, "duck": null, "air": null, "rose": 0, "sank": 0, "dx": 0, "from": "floor", "end": "floor"}
+floor {"n": "rested 0.6 s, then pulls down 60 px in 0.12 s", "up": null, "down": null, "duck": 131, "air": null, "rose": 0, "sank": 0, "dx": 0, "from": "floor", "end": "floor"}
+floor {"n": "first steers, second swipes down 40 px", "up": null, "down": null, "duck": null, "air": null, "rose": 0, "sank": 0, "dx": 177, "from": "floor", "end": "floor"}
+floor {"n": "the steering thumb itself swipes down 40 px", "up": null, "down": 465, "duck": null, "air": 465, "rose": 0, "sank": 88, "dx": 195, "from": "floor", "end": "floor"}
+== vine, upright
+shaft {"n": "tap 0.12 s, right", "up": null, "down": null, "duck": null, "air": null, "rose": 0, "sank": 0, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "swipe up 24 px in 0.12 s, right, lifted", "up": 119, "down": null, "duck": null, "air": null, "rose": 7, "sank": 0, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "swipe up 40 px in 0.12 s, right, lifted", "up": 85, "down": null, "duck": null, "air": null, "rose": 15, "sank": 0, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "slow swipe up 60 px in 0.5 s, right", "up": 187, "down": null, "duck": null, "air": null, "rose": 95, "sank": 0, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "tap 0.12 s, left", "up": null, "down": null, "duck": null, "air": null, "rose": 0, "sank": 0, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "swipe up 24 px in 0.12 s, left, lifted", "up": 136, "down": null, "duck": null, "air": null, "rose": 7, "sank": 0, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "swipe up 40 px in 0.12 s, left, lifted", "up": 102, "down": null, "duck": null, "air": null, "rose": 15, "sank": 0, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "slow swipe up 60 px in 0.5 s, left", "up": 187, "down": null, "duck": null, "air": null, "rose": 95, "sank": 0, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "swipe up 50 px leaning 15 deg to the right", "up": 102, "down": null, "duck": null, "air": null, "rose": 51, "sank": 0, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "swipe up 50 px leaning 25 deg to the right", "up": 85, "down": null, "duck": null, "air": null, "rose": 51, "sank": 0, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "swipe up 50 px leaning 35 deg to the right", "up": 85, "down": null, "duck": null, "air": null, "rose": 51, "sank": 0, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "swipe up 50 px leaning 45 deg to the right", "up": 136, "down": null, "duck": null, "air": null, "rose": 44, "sank": 0, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "rested 0.6 s, then pulls up 40 px in 0.12 s", "up": 97, "down": null, "duck": null, "air": null, "rose": 51, "sank": 0, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "rested 0.6 s, then pulls up 60 px in 0.12 s", "up": 63, "down": null, "duck": null, "air": null, "rose": 59, "sank": 0, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "first steers, second swipes up 40 px", "up": 176, "down": null, "duck": null, "air": null, "rose": 59, "sank": 0, "dx": 88, "from": "vine", "end": "vine"}
+shaft {"n": "the steering thumb itself swipes up 40 px", "up": 91, "down": null, "duck": null, "air": null, "rose": 117, "sank": 0, "dx": 44, "from": "vine", "end": "vine"}
+shaft {"n": "swipe down 24 px in 0.12 s, right, lifted", "up": null, "down": 136, "duck": null, "air": null, "rose": 0, "sank": 15, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "swipe down 40 px in 0.12 s, right, lifted", "up": null, "down": 102, "duck": null, "air": null, "rose": 0, "sank": 29, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "slow swipe down 60 px in 0.5 s, right", "up": null, "down": 187, "duck": 527, "air": 425, "rose": 0, "sank": 125, "dx": 0, "from": "vine", "end": "floor"}
+shaft {"n": "swipe down 24 px in 0.12 s, left, lifted", "up": null, "down": 136, "duck": null, "air": null, "rose": 0, "sank": 15, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "swipe down 40 px in 0.12 s, left, lifted", "up": null, "down": 102, "duck": null, "air": null, "rose": 0, "sank": 29, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "slow swipe down 60 px in 0.5 s, left", "up": null, "down": 187, "duck": 527, "air": 425, "rose": 0, "sank": 125, "dx": 0, "from": "vine", "end": "floor"}
+shaft {"n": "swipe down 50 px leaning 15 deg to the right", "up": null, "down": 102, "duck": null, "air": null, "rose": 0, "sank": 103, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "swipe down 50 px leaning 25 deg to the right", "up": null, "down": 102, "duck": null, "air": null, "rose": 0, "sank": 103, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "swipe down 50 px leaning 35 deg to the right", "up": null, "down": 85, "duck": null, "air": null, "rose": 0, "sank": 103, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "swipe down 50 px leaning 45 deg to the right", "up": null, "down": 136, "duck": null, "air": null, "rose": 0, "sank": 88, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "rested 0.6 s, then pulls down 40 px in 0.12 s", "up": null, "down": 97, "duck": null, "air": null, "rose": 0, "sank": 88, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "rested 0.6 s, then pulls down 60 px in 0.12 s", "up": null, "down": 63, "duck": null, "air": null, "rose": 0, "sank": 103, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "first steers, second swipes down 40 px", "up": null, "down": null, "duck": null, "air": null, "rose": 0, "sank": 0, "dx": 88, "from": "vine", "end": "vine"}
+shaft {"n": "the steering thumb itself swipes down 40 px", "up": null, "down": 91, "duck": null, "air": null, "rose": 0, "sank": 37, "dx": 44, "from": "vine", "end": "vine"}
+== vine, sideways
+shaft {"n": "tap 0.12 s, right", "up": null, "down": null, "duck": null, "air": null, "rose": 0, "sank": 0, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "swipe up 24 px in 0.12 s, right, lifted", "up": 119, "down": null, "duck": null, "air": null, "rose": 7, "sank": 0, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "swipe up 40 px in 0.12 s, right, lifted", "up": 85, "down": null, "duck": null, "air": null, "rose": 15, "sank": 0, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "slow swipe up 60 px in 0.5 s, right", "up": 187, "down": null, "duck": null, "air": null, "rose": 95, "sank": 0, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "tap 0.12 s, left", "up": null, "down": null, "duck": null, "air": null, "rose": 0, "sank": 0, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "swipe up 24 px in 0.12 s, left, lifted", "up": 136, "down": null, "duck": null, "air": null, "rose": 7, "sank": 0, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "swipe up 40 px in 0.12 s, left, lifted", "up": 102, "down": null, "duck": null, "air": null, "rose": 15, "sank": 0, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "slow swipe up 60 px in 0.5 s, left", "up": 187, "down": null, "duck": null, "air": null, "rose": 95, "sank": 0, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "swipe up 50 px leaning 15 deg to the right", "up": 102, "down": null, "duck": null, "air": null, "rose": 51, "sank": 0, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "swipe up 50 px leaning 25 deg to the right", "up": 85, "down": null, "duck": null, "air": null, "rose": 51, "sank": 0, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "swipe up 50 px leaning 35 deg to the right", "up": 85, "down": null, "duck": null, "air": null, "rose": 51, "sank": 0, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "swipe up 50 px leaning 45 deg to the right", "up": 136, "down": null, "duck": null, "air": null, "rose": 44, "sank": 0, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "rested 0.6 s, then pulls up 40 px in 0.12 s", "up": 97, "down": null, "duck": null, "air": null, "rose": 51, "sank": 0, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "rested 0.6 s, then pulls up 60 px in 0.12 s", "up": 63, "down": null, "duck": null, "air": null, "rose": 59, "sank": 0, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "first steers, second swipes up 40 px", "up": 176, "down": null, "duck": null, "air": null, "rose": 59, "sank": 0, "dx": 88, "from": "vine", "end": "vine"}
+shaft {"n": "the steering thumb itself swipes up 40 px", "up": 91, "down": null, "duck": null, "air": null, "rose": 117, "sank": 0, "dx": 44, "from": "vine", "end": "vine"}
+shaft {"n": "swipe down 24 px in 0.12 s, right, lifted", "up": null, "down": 136, "duck": null, "air": null, "rose": 0, "sank": 15, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "swipe down 40 px in 0.12 s, right, lifted", "up": null, "down": 102, "duck": null, "air": null, "rose": 0, "sank": 29, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "slow swipe down 60 px in 0.5 s, right", "up": null, "down": 187, "duck": 527, "air": 425, "rose": 0, "sank": 125, "dx": 0, "from": "vine", "end": "floor"}
+shaft {"n": "swipe down 24 px in 0.12 s, left, lifted", "up": null, "down": 136, "duck": null, "air": null, "rose": 0, "sank": 15, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "swipe down 40 px in 0.12 s, left, lifted", "up": null, "down": 102, "duck": null, "air": null, "rose": 0, "sank": 29, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "slow swipe down 60 px in 0.5 s, left", "up": null, "down": 187, "duck": 527, "air": 425, "rose": 0, "sank": 125, "dx": 0, "from": "vine", "end": "floor"}
+shaft {"n": "swipe down 50 px leaning 15 deg to the right", "up": null, "down": 102, "duck": null, "air": null, "rose": 0, "sank": 103, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "swipe down 50 px leaning 25 deg to the right", "up": null, "down": 102, "duck": null, "air": null, "rose": 0, "sank": 103, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "swipe down 50 px leaning 35 deg to the right", "up": null, "down": 85, "duck": null, "air": null, "rose": 0, "sank": 103, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "swipe down 50 px leaning 45 deg to the right", "up": null, "down": 136, "duck": null, "air": null, "rose": 0, "sank": 88, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "rested 0.6 s, then pulls down 40 px in 0.12 s", "up": null, "down": 97, "duck": null, "air": null, "rose": 0, "sank": 88, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "rested 0.6 s, then pulls down 60 px in 0.12 s", "up": null, "down": 63, "duck": null, "air": null, "rose": 0, "sank": 103, "dx": 0, "from": "vine", "end": "vine"}
+shaft {"n": "first steers, second swipes down 40 px", "up": null, "down": null, "duck": null, "air": null, "rose": 0, "sank": 0, "dx": 88, "from": "vine", "end": "vine"}
+shaft {"n": "the steering thumb itself swipes down 40 px", "up": null, "down": 91, "duck": null, "air": null, "rose": 0, "sank": 37, "dx": 44, "from": "vine", "end": "vine"}
+== quick or held flick under the upper flower and in the dead end
+-- stair: quick flick lifted under the upper bud
+{'x': 1340, 'y': 2160, 'z': 0, 'it': None, 'lit': None} {"n":"swipe up 40 px in 0.12 s, right, lifted","up":170,"down":null,"duck":null,"air":170,"rose":97,"sank":0,"dx":2,"from":"floor","end":"air"}
+{'x': 1210, 'y': 2255, 'z': 1, 'it': [1204, 2255], 'lit': None} 
+{'x': 1140, 'y': 2255, 'z': 1, 'it': None, 'lit': None} 
+{'x': 1140, 'y': 2255, 'z': 1, 'it': None, 'lit': None} 
+-- stair: flick held 0.25
+{'x': 1371, 'y': 2211, 'z': 0, 'it': None, 'lit': None} 
+{'x': 1235, 'y': 2255, 'z': 1, 'it': [1231, 2255], 'lit': None} 
+{'x': 1140, 'y': 2255, 'z': 1, 'it': None, 'lit': None} 
+{'x': 1140, 'y': 2255, 'z': 1, 'it': None, 'lit': None} 
+-- stair: quick 60 px flick held .1
+{'x': 1366, 'y': 2172, 'z': 0, 'it': None, 'lit': None} 
+{'x': 1222, 'y': 2255, 'z': 1, 'it': [1213, 2255], 'lit': None} 
+{'x': 1140, 'y': 2255, 'z': 1, 'it': None, 'lit': None} 
+{'x': 1140, 'y': 2255, 'z': 1, 'it': None, 'lit': None} 
+-- dead end: quick flick lifted
+{'x': 1234, 'y': 2450, 'z': 0, 'it': [1077, 2537], 'lit': None} {"n":"swipe up 40 px in 0.12 s, right, lifted","up":153,"down":null,"duck":null,"air":153,"rose":97,"sank":0,"dx":1,"from":"floor","end":"air"}
+{'x': 1298, 'y': 2545, 'z': 0, 'it': [1155, 2545], 'lit': None} 
+{'x': 1298, 'y': 2545, 'z': 1, 'it': [1280, 2541], 'lit': '15'} 
+{'x': 1110, 'y': 2721, 'z': 1, 'it': None, 'lit': None} 
+-- dead end: held 0.25
+{'x': 1315, 'y': 2501, 'z': 0, 'it': [1082, 2531], 'lit': None} 
+{'x': 1339, 'y': 2545, 'z': 0, 'it': [1157, 2545], 'lit': None} 
+{'x': 1110, 'y': 2721, 'z': 1, 'it': None, 'lit': None} 
+{'x': 1110, 'y': 2721, 'z': 1, 'it': None, 'lit': None} 
+== hop over what comes: how near it was (px) as he flicked; z 1 = caught
+200 'x': 1311 'z': 0 'it': [1176, 2255] 'x': 1124 'z': 0 'it': [1311, 2255] 
+160 'x': 1311 'z': 0 'it': [1176, 2255] 'x': 1124 'z': 0 'it': [1311, 2255] 
+130 'x': 1311 'z': 0 'it': [1185, 2255] 'x': 1124 'z': 0 'it': [1311, 2255] 
+110 'x': 1311 'z': 0 'it': [1204, 2255] 'x': 1118 'z': 0 'it': [1311, 2255] 
+90 'x': 1311 'z': 0 'it': [1222, 2255] 'x': 1124 'z': 0 'it': [1311, 2255] 
+70 'x': 1311 'z': 0 'it': [1249, 2255] 'x': 1140 'z': 1 
+50 'x': 1311 'z': 0 'it': [1268, 2255] 'x': 1140 'z': 1 
+200 'x': 1311 'z': 0 'it': [1176, 2255] 'x': 1124 'z': 0 'it': [1311, 2255] 
+160 'x': 1311 'z': 0 'it': [1176, 2255] 'x': 1124 'z': 0 'it': [1311, 2255] 
+130 'x': 1311 'z': 0 'it': [1185, 2255] 'x': 1124 'z': 0 'it': [1311, 2255] 
+110 'x': 1311 'z': 0 'it': [1204, 2255] 'x': 1118 'z': 0 'it': [1311, 2255] 
+90 'x': 1311 'z': 0 'it': [1222, 2255] 'x': 1124 'z': 0 'it': [1311, 2255] 
+70 'x': 1311 'z': 0 'it': [1249, 2255] 'x': 1140 'z': 1 
+50 'x': 1311 'z': 0 'it': [1268, 2255] 'x': 1140 'z': 1 
