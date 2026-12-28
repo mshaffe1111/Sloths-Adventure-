@@ -85,6 +85,7 @@ export const DIRECT_LEVELS: Record<string, DirectLevel> = {
   ...Object.fromEntries(WORLD_7.map((l) => [l.id, l])),
   ...Object.fromEntries(WORLD_9.map((l) => [l.id, l])),
   ...Object.fromEntries(WORLD_8.map((l) => [l.id, l])),
+  ...Object.fromEntries(WORLD_9.map((l) => [l.id, l])),
 };
 
 /** a direct level's stage for this setting, or undefined when the id is not a direct level (a world's secret stage never is) */

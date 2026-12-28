@@ -10,6 +10,7 @@ import { drawFootDisc, drawHeroSprite, heroCoatSheet, heroStill, HERO_SPRITE_SCA
 import { STORY_FRAMES } from './heroStoryData.ts';
 import { POKEY_K } from './heroStory.ts';
 import { holdSheet, type HeldSheet } from './heldSheet.ts';
+import { drawHotW9, drawShadeW9, drawTrembleW9, inW9 } from './w9Paint.ts';
 import { HEAT, coolX, type CoolKind, type CoolRow, type HeatRun, type HotRow } from './heatGround.ts';
 
 type G = CanvasRenderingContext2D;
@@ -61,10 +62,19 @@ const puff = () => bake('puff', 40, 40, (g) => {
 });
 const drop = () => bake('drop', 10, 14, (g) => { g.fillStyle = '#8fd0f0'; g.strokeStyle = '#4c93bd'; g.lineWidth = 1; g.beginPath(); g.moveTo(5, 1); g.quadraticCurveTo(10, 8, 5, 13); g.quadraticCurveTo(0, 8, 5, 1); g.fill(); g.stroke(); });
 /** the leaf he fans himself with: its stalk's end at (6, 40) */
-const fan = () => bake('fan', 58, 52, (g) => {
-  g.strokeStyle = '#3f6b36'; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(6, 40); g.lineTo(20, 28); g.stroke();
-  g.fillStyle = '#6fae55'; g.lineWidth = 2; g.beginPath(); g.moveTo(16, 32); g.bezierCurveTo(12, 6, 38, 0, 55, 4); g.bezierCurveTo(56, 26, 40, 42, 16, 32); g.fill(); g.stroke();
-  g.beginPath(); g.moveTo(18, 30); g.lineTo(48, 9); g.moveTo(28, 22); g.lineTo(28, 11); g.moveTo(34, 19); g.lineTo(45, 21); g.stroke();
+/** (painted as the wood's own leaves are: an ink line, a lit half and a shaded one, pale veins. ART-W6, 12-25) */
+const fan = () => bake('fan', 116, 104, (g) => {
+  g.scale(2, 2); g.lineCap = g.lineJoin = 'round';
+  const line = (w: number, c: string, f: () => void) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); f(); g.stroke(); }, rib = () => { g.moveTo(17, 31); g.quadraticCurveTo(33, 22, 52, 6.5); };
+  const leaf = () => { g.beginPath(); g.moveTo(16, 32); g.bezierCurveTo(10, 20, 17, 9, 27, 6); g.lineTo(28.5, 9.5); g.bezierCurveTo(36, 2, 47, 3, 55, 4); g.bezierCurveTo(56, 15, 53, 24, 46, 29); g.lineTo(42.5, 27); g.bezierCurveTo(37, 36, 25, 37, 16, 32); g.closePath(); };
+  line(5, '#1f2a1c', () => { g.moveTo(6, 40); g.quadraticCurveTo(12, 37, 18, 30); }); line(2.4, '#7d9a4c', () => { g.moveTo(6.4, 39.6); g.quadraticCurveTo(12, 36.6, 18, 30); });
+  const lit = g.createLinearGradient(20, 6, 46, 32); lit.addColorStop(0, '#a4cf68'); lit.addColorStop(0.55, '#6faa50'); lit.addColorStop(1, '#4c8a47'); leaf(); g.fillStyle = lit; g.fill();
+  g.save(); leaf(); g.clip();
+  g.fillStyle = 'rgba(28,72,52,0.42)'; g.beginPath(); rib(); g.lineTo(60, 40); g.lineTo(14, 44); g.fill();
+  line(1.1, 'rgba(222,240,170,0.85)', () => { for (const [x, y, u, v] of [[25, 26.6, 21, 13], [33, 21.6, 32, 9], [41, 15.6, 42, 6]]) { g.moveTo(x, y); g.quadraticCurveTo(x - 1, (y + v) / 2, u, v); } });
+  line(1, 'rgba(170,210,130,0.6)', () => { for (const [x, y, u, v] of [[27, 25.4, 37, 31], [35, 20.2, 46, 24], [43, 14, 53, 15]]) { g.moveTo(x, y); g.quadraticCurveTo((x + u) / 2, y + 1, u, v); } });
+  line(1.6, '#dcefb0', rib); g.restore();
+  leaf(); g.strokeStyle = '#1f2a1c'; g.lineWidth = 1.9; g.stroke();
 });
 
 /** a cool thing, whole: its light on the ground, the pale blue under it, and itself */
@@ -122,10 +132,11 @@ const own = (): HTMLCanvasElement => { if (!ownCanvas) { ownCanvas = document.cr
 
 /** the hot ground of a view; no heat goes up where something cool lies on it */
 export function drawHot(ctx: G, h: HotRow, t: number, x0: number, x1: number, cools: readonly CoolRow[], said: readonly HotRow[] = []): void {
+  const paint = inW9('ground'); if (paint) drawHotW9(ctx, h.x0, h.x1, h.y, x0, x1); // (in paint, ART-W6: baked plates; they do not glow, so nobody takes them for lava)
   const pic = hotTile(), tall = TILE.over + TILE.under, a = ctx.globalAlpha;
   ctx.globalAlpha = a * (0.8 + 0.2 * Math.sin(t * 2.2));
   // (the cracks lie where they lie in the ground: a hot stretch that moves uncovers them, and never drags them along)
-  for (let q = Math.floor(h.x0 / TILE.w) * TILE.w; q < h.x1; q += TILE.w) {
+  if (!paint) for (let q = Math.floor(h.x0 / TILE.w) * TILE.w; q < h.x1; q += TILE.w) {
     const x = Math.max(q, h.x0), w = Math.min(q + TILE.w, h.x1) - x;
     if (w <= 0 || x > x1 || x + w < x0) continue;
     ctx.drawImage(pic, (x - q) * K, 0, w * K, tall * K, x, h.y - TILE.over, w, tall);
@@ -135,6 +146,7 @@ export function drawHot(ctx: G, h: HotRow, t: number, x0: number, x1: number, co
     const x = i * 92 + 9;
     if (x > x1 || x + 74 < x0 || cools.some((c) => Math.abs(c.y - h.y) < 1 && Math.abs(coolX(c, t) - x - 37) < c.w / 2 + 30) || said.some((c) => Math.abs(c.y - h.y) < 1 && x + 67 > c.x0 && x + 7 < c.x1)) continue;
     const u = (((t * 0.55 + i * 0.37) % 1) + 1) % 1;
+    if (paint) { ctx.globalAlpha = a; drawTrembleW9(ctx, x + 37, h.y, u, t); continue; }
     ctx.globalAlpha = a * Math.sin(u * Math.PI);
     ctx.drawImage(wv, x + 4 * Math.sin(t * 3 + i), h.y - 62 - u * 34, 74, 58);
   }
@@ -144,6 +156,7 @@ export function drawHot(ctx: G, h: HotRow, t: number, x0: number, x1: number, co
 export function drawPatch(ctx: G, h: HotRow): void {
   const w = h.x1 - h.x0, e = Math.min(22, w / 2);
   if (w < 4) return;
+  if (inW9('ground')) { drawShadeW9(ctx, (h.x0 + h.x1) / 2, h.y, w); return; }
   ctx.fillStyle = '#5b93c4'; ctx.beginPath(); ctx.moveTo(h.x0, h.y); ctx.lineTo(h.x1, h.y); ctx.quadraticCurveTo(h.x1 - e * 0.27, h.y + 14, h.x1 - e, h.y + 15); ctx.lineTo(h.x0 + e, h.y + 15); ctx.quadraticCurveTo(h.x0 + e * 0.27, h.y + 14, h.x0, h.y); ctx.fill();
   ctx.fillStyle = '#a9d3ee'; ctx.fillRect(h.x0, h.y, w, 4);
 }
@@ -204,9 +217,13 @@ export function drawHotHim(ctx: G, p: PlayerState, r: HeatRun, onHot: boolean, t
   if (!drew) return false;
   g.setTransform(OWN.k, 0, 0, OWN.k, OWN.x * OWN.k, OWN.y * OWN.k);
   g.globalCompositeOperation = 'source-atop';
-  const head = sits ? -74 : p.ducking ? -66 : -92, wash = g.createLinearGradient(0, head, 0, head + 84), a = Math.min(0.62, 0.68 * pink);
-  wash.addColorStop(0, `rgba(238,44,44,${a.toFixed(3)})`); wash.addColorStop(0.45, `rgba(240,64,52,${(a * 0.8).toFixed(3)})`); wash.addColorStop(1, `rgba(244,96,64,${(a * 0.22).toFixed(3)})`);
-  g.fillStyle = wash; g.fillRect(-OWN.x, -OWN.y, OWN.w, OWN.h);
+  // (a blush, from the head down: his face first and most, then as far down him as he is hot; under it his own paint stays to be seen. The lead, 12-25: never his whole body one tint)
+  const top = sits ? -74 : p.ducking ? -66 : -92, down = 34 + 46 * pink, k = sits ? 0.7 : 1, wash = g.createLinearGradient(0, top, 0, top + down), a = 0.46 * pink * k;
+  wash.addColorStop(0, `rgba(240,62,58,${a.toFixed(3)})`); wash.addColorStop(0.5, `rgba(242,78,66,${(a * 0.62).toFixed(3)})`); wash.addColorStop(1, 'rgba(244,96,74,0)');
+  g.fillStyle = wash; g.fillRect(-OWN.x, top - 20, OWN.w, down + 20);
+  const cx = p.facing * (sits ? 6 : 8), cy = top + 30, cheek = g.createRadialGradient(cx, cy, 2, cx, cy, 27), c0 = Math.min(0.5, 0.56 * pink) * k;
+  cheek.addColorStop(0, `rgba(255,84,84,${c0.toFixed(3)})`); cheek.addColorStop(0.55, `rgba(255,84,84,${(c0 * 0.5).toFixed(3)})`); cheek.addColorStop(1, 'rgba(255,84,84,0)');
+  g.fillStyle = cheek; g.fillRect(cx - 27, cy - 27, 54, 54);
   g.globalCompositeOperation = 'source-over';
   const x = p.x + (p.grounded ? p.drawDx ?? 0 : 0), up = hop?.up ?? 0;
   if (p.grounded && !p.noShadow) { ctx.save(); ctx.translate(x, p.y); drawFootDisc(ctx, p, 22 * 1.05 * HERO_SPRITE_SCALE * (1 - up / 60)); ctx.restore(); }
@@ -218,14 +235,20 @@ export function drawHotHim(ctx: G, p: PlayerState, r: HeatRun, onHot: boolean, t
   }
   return true;
 }
-/** the steam at his feet, his sweat, and the puff as he is cooled; over him */
-export function drawSteam(ctx: G, p: PlayerState, r: HeatRun, onHot: boolean, t: number): void {
+/** the steam at his feet: BEHIND him, it never lies over his paws (the lead, 12-25) */
+export function drawFootSteam(ctx: G, p: PlayerState, r: HeatRun, onHot: boolean, t: number): void {
+  if (!onHot || r.heat <= 0.06) return;
   const a = ctx.globalAlpha, pf = puff();
-  if (onHot && r.heat > 0.06) for (let k = 0; k < 3; k++) {
-    const u = (t * 1.5 + k / 3) % 1, s = 10 + 18 * u;
+  for (let k = 0; k < 4; k++) {
+    const u = (t * 1.5 + k / 4) % 1, s = 12 + 20 * u, w = k % 2 ? 1 : -1;
     ctx.globalAlpha = a * (1 - u) * Math.min(1, 0.35 + r.heat);
-    ctx.drawImage(pf, p.x + (k - 1) * 17 + 4 * Math.sin(t * 5 + k * 2) - s / 2, p.y - 4 - u * 30 - s / 2, s, s);
+    ctx.drawImage(pf, p.x + w * (16 + (k > 1 ? 9 : 0) + 14 * u) - s / 2, p.y - 5 - u * 34 - s / 2, s, s);
   }
+  ctx.globalAlpha = a;
+}
+/** his sweat, and the puff as he is cooled; over him */
+export function drawSteam(ctx: G, p: PlayerState, r: HeatRun, t: number): void {
+  const a = ctx.globalAlpha, pf = puff();
   if (r.heat >= HEAT.slow || r.sits > 0) for (let k = 0; k < 2; k++) {
     const u = (t * 1.7 + k / 2) % 1, w = k ? 1 : -1, low = r.sits > 0 ? 62 : 86;
     ctx.globalAlpha = a * (1 - u);

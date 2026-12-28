@@ -25,7 +25,7 @@ import { warmFloraArt, sceneryFlowers, paintShrub } from './paintedScenery.ts';
 import { isRich } from './rainforest.ts';
 import { drawHigh, dropHigh, highCover, highOf, highTop, highReady, type Climb } from './highBackdrop.ts';
 import { backdropStage, shownStem, canopyFor, paintedFor, peekPainted, onPaintedReady, hasPainted, keepOnly, onSetGone, setFailed, setIn, fetchSets, setNamed, showNamed, lateStem, FADE_IN_MS, type PaintedSet } from './paintedBackdrops.ts';
-import { hourShown, SKY_HOURS, skyHour } from './skyHours.ts'; // (ENG-W6A)
+import { hourShown, softLight, SKY_HOURS, skyHour } from './skyHours.ts'; // (ENG-W6A)
 import { isLean } from './lean.ts'; // (ENG-LIGHT)
 import { w5Mood, type W5Mood } from './w5Backdrop.ts';
 import { hourPart } from './hourRow.ts';
@@ -1464,6 +1464,8 @@ export function poolFor(look: Look, world: number): { col: string; a: number } {
   // (a stage in an hour of its own: the hour's, skyHours.ts)
   const hour = hourShown();
   if (hour) return hour.pool;
+  const soft = softLight();
+  if (soft) return soft;
   let p = poolCache.get(look);
   if (p) return p;
   const cfg = POOL[world] ?? POOL[1];
@@ -1853,6 +1855,11 @@ export function stripTop(part: keyof typeof STRIP_FIT, vh: number, s: number, yO
 export function stripsFoot(world: number, camY: number, vh: number, stripVh = vh): number {
   const ps = Math.min(vh, stripVh) / H, { top, dh } = stripTop('near', vh, grown(world, 'near', ps), stripSlide(camY) * ps);
   return top + dh;
+}
+/** (ENG-W6LEAF) where the nearest strip's paint ends in the view, as it lies by itself: under it its last rows are only drawn on down */
+export function stripsInkFoot(world: number, camY: number, vh: number, stripVh = vh): number {
+  const ps = Math.min(vh, stripVh) / H, was = letDown; letDown = 0; const { top, dh } = stripTop('near', vh, grown(world, 'near', ps), stripSlide(camY) * ps); letDown = was;
+  return top + dh * inkFoot(ensure(world).near);
 }
 /** (ENG-W6LEAF) the painted strips let down (px of the view): in a flight over open air no ground covers the band under them. The far one no further than its sky has paint over the view */
 let letDown = 0, letFar = 0;

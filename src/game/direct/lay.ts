@@ -100,7 +100,7 @@ import { tapCoalFaults } from '../tapCoal.ts'; // (ENG-W9FIRE)
 import { fireFaults } from '../fireLine.ts'; // (ENG-W9FIRE)
 import { roadFaults } from '../lampRoad.ts'; // (ENG-W9FIRE)
 import { emberFaults } from '../emberBranch.ts'; // (ENG-W9FIRE)
-import { stickFaults } from '../stickInsect.ts'; // (ENG-W9FIRE)
+import { stickFaults as insectFaults } from '../stickInsect.ts'; // (ENG-W9FIRE)
 import { STICK_MOMENTS } from '../pieces/stickInsectPiece.ts'; // (ENG-W9FIRE)
 import { BRANCH_MOMENTS } from '../pieces/emberBranchPiece.ts'; // (ENG-W9FIRE)
 import { ROAD_MOMENTS } from '../pieces/lampRoadPiece.ts'; // (ENG-W9FIRE)
@@ -184,6 +184,7 @@ import { greatBirdFaults, type GreatBirdRow } from '../greatBird.ts'; // (ENG-W6
 import { giftAt } from '../sleepwalk.ts'; // (ENG-W6HERD)
 import { birdFaults, petalAt, newBirdRun, type BirdLaid, type BirdRow } from '../stoneBird.ts'; // (ENG-W6LEAF)
 import { missFaults, type MissFloorRow } from '../missFall.ts'; // (ENG-W6LEAF)
+import { BELLY, STICK_SPARES, bodyOf, stickFaults } from '../stick.ts'; // (ENG-W6LEAF)
 import { NOSE, noseFaults, type NoseLaid, type NoseRow } from '../sneeze.ts'; // (ENG-W6LEAF)
 import { HEAT_MOMENTS, heatFaults, type CoolRow, type HotRow } from '../heatGround.ts'; // (ENG-W9HEAT)
 import { STONE, climbFaults, ledgeAt, stoneMoments, type ClimbLaid, type ClimbRow } from '../climbStones.ts'; // (ENG-W6LEAF)
@@ -1023,6 +1024,8 @@ export function arriveFaults(st: Pick<GeneratedStage, 'platforms' | 'enemies' | 
 }
 
 export interface DirectLayout {
+  /** (ENG-W6LEAF) THE STICK HE BOUNCES ON (stick.ts): where the earth is soft, where the ground is hot, and the stand he takes it from */
+  stick?: import('../stick.ts').StickRow;
   /** (ENG-W6MUD) every teaching line here says when he has done its thing (`unless` or `does`) and where the thing is, or the level is refused (teachLines.ts) */
   deeds?: true;
   /** (ENG-LIGHT) THE LIGHT BY HIS X (World 5; w5LightRow.ts, lightFaults): the first stop at 0; at a stop's x the light is its mood, and it
@@ -1115,6 +1118,10 @@ export interface DirectLayout {
   view?: { land: number; port: number };
   /** (ENG-W5T) how far the country behind travels with him: a level that is a journey (scenery.ts Travel: the shares of his way the far, the middle and the near strip go; 0.05, 0.2, 0.42 unset) */
   travel?: { far: number; mid: number; near: number };
+  /** (ENG-W6LEAF) upright his feet stand so far down the view (a share of it; the usual is cameraFollow.ts FRAME.feetAt, 0.55): less ground under him, more sky and way over him */
+  uprightFeet?: number;
+  /** (ENG-W6LEAF) sideways, before a high wall: from x0 to x1 the view stands `up` px higher than it would, eased in and out over its ends, so that the way up is in it and not only rock (openRock.ts landUpAt) */
+  landUp?: ReadonlyArray<{ x0: number; x1: number; up: number }>;
   /** a GRAY TOY: drawn flat with none of the world's paint (pieces/grayPiece.ts). Never a level */
   gray?: true | 'night';
   /** THE OFFENDED MOTH (moth.ts, 8-5; ENG-W5F): where each waits, her line, and where she turns back */
@@ -1388,10 +1395,13 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const horns: number[] = [];
   let great: GreatBirdRow | undefined; // (ENG-W6LEAF)
   const fists: FistVineLaid[] = [], wallWater: WallWaterRow[] = [], climbStones: ClimbLaid[] = [], noses: NoseLaid[] = []; // (ENG-W6LEAF)
+  const bellyIds: number[] = [], spareIds: number[] = []; // (ENG-W6LEAF: the ledges a planted stick's crown takes; not there till then)
   // (ENG-W9HEAT: hot ground and what is cool, checked over the whole level: a shade of one beat may be the one in sight from another)
   const hotGround: HotRow[] = L.beats.flatMap((b) => b.hot ?? []), coolPlaces: CoolRow[] = L.beats.flatMap((b) => b.cools ?? []);
   if (hotGround.length || coolPlaces.length) {
-    const bad = heatFaults(hotGround, coolPlaces, L.beats.flatMap((b) => b.floors ?? []), [{ x: L.spawn.x, y: L.spawn.floor }, ...L.beats.flatMap((b) => b.flags ?? []).map((f) => ({ x: f.x, y: f.floor }))]);
+    const bad = heatFaults(hotGround, coolPlaces, L.beats.flatMap((b) => b.floors ?? []), [{ x: L.spawn.x, y: L.spawn.floor }, ...L.beats.flatMap((b) => b.flags ?? []).map((f) => ({ x: f.x, y: f.floor }))])
+      // (ENG-W6LEAF; the lead, 12-25: with a stick in his hands the next cool place need not be in sight: a half worn stick has to reach it)
+      .filter((q) => !L.stick || !q.includes('nothing cool is in an upright view')).concat(L.stick ? stickFaults(L.stick, hotGround, setting === 'easy') : []);
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
   }
   const gorge: GorgeRow = { faces: [], lips: [], mists: [] };
@@ -1436,6 +1446,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const faultsH = [...(L.hours ? hourFaults(L.hours, stageBackdropStem(config.id), L.width) : []), ...(L.hourOut ? outFaults(L.hourOut, stageBackdropStem(config.id), L.height) : []), ...(L.hours && L.hourOut ? ['hours and hourOut both'] : [])];
   if (faultsH.length) throw new Error(`direct level ${config.id}: hours: ${faultsH.join('; ')}`);
   let pid = 1, cid = 1, lid = 1, eid = 500;
+  if (L.stick) for (let i = 0; i < STICK_SPARES; i++) { spareIds.push(pid); platforms.push({ id: pid++, x: -4000, y: L.height, width: 100, height: 22, type: 'solid', art: 'kit', broken: true } as Platform); }
+  for (const q of L.stick?.bellies ?? []) { bellyIds.push(pid); platforms.push({ id: pid++, ...bodyOf(q, hotGround), y: q.y - BELLY.h * (q.size ?? 1), height: 20, type: 'solid', art: 'kit' } as Platform); } // (ENG-W6LEAF)
   const stumps: FindStump[] = [];
   const trolleys: Trolley[] = [];
   const props: Array<HopProp & { id: number }> = [];
@@ -1635,7 +1647,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       nightTree = layNightTree(b.nightTree, (p) => { platforms.push({ id: pid++, type: 'solid', art: 'kit', ...p } as Platform); return pid - 1; }, (x, y) => { pick({ type: 'flower', botanicalVariant: 'orchid', x, y, arc: true }); const q = collectibles[collectibles.length - 1]; q.hidden = true; return q.id; });
     }
     // [ENG-W9FIRE]
-    { const all = L.beats.flatMap((q) => q.floors ?? []), bad = [...(b.emberBranch ? emberFaults(b.emberBranch, L.beats.flatMap((q) => q.clawRoots ?? []).map((r) => ({ thick: CLAW_THICK, ...r }))) : []), ...(b.lampRoad ? roadFaults(b.lampRoad, all) : []), ...(b.sticks?.length ? stickFaults(L.beats.flatMap((q) => q.sticks ?? []), L.beats.flatMap((q) => q.clawRoots ?? []), all) : [])]; if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`); }
+    { const all = L.beats.flatMap((q) => q.floors ?? []), bad = [...(b.emberBranch ? emberFaults(b.emberBranch, L.beats.flatMap((q) => q.clawRoots ?? []).map((r) => ({ thick: CLAW_THICK, ...r }))) : []), ...(b.lampRoad ? roadFaults(b.lampRoad, all) : []), ...(b.sticks?.length ? insectFaults(L.beats.flatMap((q) => q.sticks ?? []), L.beats.flatMap((q) => q.clawRoots ?? []), all) : [])]; if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`); }
     for (const r of b.fires ?? []) { const bad = fireFaults(r); if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`); }
     for (const r of b.tapCoals ?? []) { const bad = tapCoalFaults(r, L.beats.flatMap((q) => q.floors ?? [])); if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`); }
     // [/ENG-W9FIRE]
@@ -2575,6 +2587,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(L.hourOut ? { hourOut: L.hourOut } : {}), // (SCOUT-W6)
     ...(L.dotAway ? { dotAway: true as const } : {}), // (ENG-W6LIGHTS)
     ...(L.lean ? { lean: true as const } : {}), // (ENG-LIGHT)
+    ...(L.uprightFeet ? { uprightFeet: L.uprightFeet } : {}), // (ENG-W6LEAF)
+    ...(L.landUp ? { landUp: L.landUp } : {}), // (ENG-W6LEAF)
     ...(L.clearNight ? { clearNight: true as const } : {}), // [ENG-W5F]
     ...(L.doorSays ? { doorSays: L.doorSays } : {}), ...(L.grows ? { grows: L.grows } : {}), // (ENG-W6BASKET)
     ...(L.beats.some((b) => b.lessonsWait) ? { lessonsWait: L.beats.filter((b) => b.lessonsWait).map((b) => ({ x0: b.x0, x1: b.x1 })) } : {}), // (ENG-W6A)
@@ -2586,7 +2600,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(clawRoots.length ? { clawRoots } : {}), ...(stiltRoots.length ? { stiltRoots } : {}), // (ENG-W6CLAW)
     ...(digs.length ? { softMud: digs } : {}), ...(dotRows.length ? { dotPlaces: dotRows } : {}), ...(jacks.length ? { jackfruit: jacks } : {}), ...(bells.length ? { bells } : {}), ...(prints.length ? { footprints: prints } : {}), // (ENG-W6MUD)
     ...(tides.length ? { tides } : {}), ...(wheels.length ? { wheels } : {}), ...(buckets.length ? { buckets } : {}), ...(tanks.length ? { tanks } : {}), ...(troughs.length ? { troughs: { rows: troughs, posts: troughs.flatMap((t) => troughPosts(t, platforms, L.height)) } } : {}), ...(boardOwn.length ? { boards: layBoards(boardOwn, platforms, L.height) } : {}), ...(hullOwn.length ? { hulls: hullsOf(hullOwn, platforms, [...tides.map((t) => ({ x0: t.x0, x1: t.x1, y: topMark(t) })), ...water.filter((w) => w.kind === 'clear').map((w) => ({ x0: w.x0, x1: w.x1, y: w.y }))]) } : {}), ...(lookAlong.length ? { lookAlong } : {}), ...(thorns.length ? { thorns } : {}), // [ENG-W6TIDE]
-    ...(fists.length ? { fists } : {}), ...(wallWater.length ? { wallWater } : {}), ...(climbStones.length ? { climbStones } : {}), ...(noses.length ? { noses } : {}), // (ENG-W6LEAF)
+    ...(fists.length ? { fists } : {}), ...(wallWater.length ? { wallWater } : {}), ...(climbStones.length ? { climbStones } : {}), ...(noses.length ? { noses } : {}), ...(L.stick ? { stick: { ...L.stick, spares: spareIds, bellyIds } } : {}), // (ENG-W6LEAF)
     ...(L.beats.some((b) => b.hot) ? { hotGround, coolPlaces } : {}), // (ENG-W9HEAT)
     ...(L.beats.some((b) => b.missFloors?.length) ? { missFloors: L.beats.flatMap((b) => b.missFloors ?? []) } : {}), ...(birds.length ? { birds } : {}), ...(great ? { greatBird: great } : {}), ...(L.quietDoor || great ? { quietDoor: true as const } : {}), // (ENG-W6LEAF)
     ...(swoop ? { quietDoor: true as const, noDoorCall: true as const } : {}), // (ENG-SWIM: nobody says a word at its door, and the door does not call)

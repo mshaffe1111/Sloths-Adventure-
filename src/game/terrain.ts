@@ -13,6 +13,7 @@ import {
 import { lookFor, type Look } from './scenery.ts';
 import { getSoil, capTransform } from './soil.ts';
 import { isRich } from './rainforest.ts';
+import { isBarren } from './groundPaint.ts';
 import { paintDecorAt } from './envKit.ts';
 import { isClearNight } from './clearNight.ts'; // [ENG-W5F]
 import { growsNow } from './grows.ts';
@@ -414,6 +415,7 @@ function topDecor(ctx: CanvasRenderingContext2D, p: Platform, look: Look, r: RNG
 
 function topItem(ctx: CanvasRenderingContext2D, p: Platform, look: Look, r: RNG, px: number, capT: Tone) {
   {
+    if (isBarren(px, p.y)) return; // (nothing grows on hot ground, World 9)
     if (isClearNight()) return; // [ENG-W5F]
     if (paintDecorAt(ctx, curWorld, look, px, p.y, r, p) || growsNow()) return; // (a level that names what grows grows nothing else)
     const roll = r();

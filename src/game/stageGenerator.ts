@@ -186,6 +186,10 @@ export interface GeneratedStage {
   dug?: import('./dugHall.ts').DugHall[];
   /** drawn lean (direct/lay.ts DirectLayout.lean, lean.ts; ENG-LIGHT) */
   lean?: true;
+  /** (ENG-W6LEAF) upright his feet stand so far down the view (direct/lay.ts) */
+  uprightFeet?: number;
+  /** (ENG-W6LEAF) direct/lay.ts landUp */
+  landUp?: ReadonlyArray<{ x0: number; x1: number; up: number }>;
   /** none of the world's lit dressing (direct/lay.ts DirectLayout.clearNight, clearNight.ts) [ENG-W5F] */
   clearNight?: true;
   /** Dot is away for the whole level (direct/lay.ts DirectLayout.dotAway; ENG-W6LIGHTS): the engine says none of its own lines */
@@ -241,6 +245,8 @@ export interface GeneratedStage {
   climbStones?: import('./climbStones.ts').ClimbLaid[];
   /** the noses that sneeze (sneeze.ts, ENG-W6LEAF; pieces/sneezePiece.ts) */
   noses?: import('./sneeze.ts').NoseLaid[];
+  /** the stick he bounces on, its soft earth and hot ground (stick.ts, ENG-W6LEAF; pieces/stickPiece.ts) */
+  stick?: import('./stick.ts').StickLaid;
   /** hot ground, and what is cool on it (heatGround.ts, ENG-W9HEAT; pieces/heatPiece.ts) */
   hotGround?: import('./heatGround.ts').HotRow[];
   coolPlaces?: import('./heatGround.ts').CoolRow[];
