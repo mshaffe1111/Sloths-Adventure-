@@ -337,7 +337,7 @@ export class StickPiece implements StagePiece {
     if (p.grounded) { this.top = p.y; if (i < 0) this.thrown = false; }
     if (i < 0 || (this.friend && i === this.row.bellyIds.length - 1)) return;
     this.oof[i] = host.t; if (this.big[i].t < 0 && !this.big[i].snug) this.big[i].eye = 0.6;
-    const size = this.row.bellies?.[i]?.size ?? 1, joins = !!this.row.bellies?.[i]?.breath?.joins && ((this.same.i === i && this.same.n >= JOINS) || (Math.abs(this.stay.x - this.big[i].x) < 340 && this.stay.n >= ENOUGH2)), mid = joins || Math.abs(p.x - this.big[i].x) <= (BELLY.w / 2) * size + 12;
+    const size = this.row.bellies?.[i]?.size ?? 1, joins = !!this.row.bellies?.[i]?.breath?.joins && ((this.same.i === i && this.same.n >= JOINS) || (Math.abs(this.stay.x - this.big[i].x) < 340 && this.stay.n >= ENOUGH2)), mid = joins || /* (after the deep breath all of her throws) */ gaspOf(host.t - (this.gasp[i] ?? -9)) >= FULL.throws || Math.abs(p.x - this.big[i].x) <= (BELLY.w / 2) * size + 12;
     if (joins) { this.air[i] = 1; this.step2[i] = host.t; }
     const full = mid && this.air[i] >= FULL.throws, own = this.row.bellies?.[i], rise = full ? bellyRise(fall, size, own?.breath ? own.breath.gives ?? BELLY.breathes : BELLY.gives) : BELLY.small * size;
     this.enough(i, full, host);
