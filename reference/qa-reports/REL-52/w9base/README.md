@@ -15,7 +15,7 @@
 
 | Level | Newest seen (6:07 PM) | Word |
 |---|---|---|
-| 9-8 | 8a56887096180c0e7a3865eee06b144f1dc4c4e3 | not yet. Its older 11198b2472 was withdrawn (the light can freeze for good at the third room's gate), and what is in the base now has the same fault: it MUST be replaced |
+| 9-8 | ab142facf16c4c2c4a23092482b125bc499d0d31, the newest without the touch change | not yet: a touch-free hash with the last cure comes. **Before it is joined: `git merge-base --is-ancestor c660bb5d2f <hash>` must say no** (the lead). What is in the base now can freeze for good at the third room's gate: it MUST be replaced |
 | 9-3, 9-4 | 939e872487dc69a300a66e8a333df930ee39f8e2 | not yet; 9-4's goal line has to lose its "!" |
 | 9-2 | 5147b9134552719db03297692e4cf0e4f17fcb51 | not yet |
 | 9-1 | ac3cefe145d3480166a99ba560c7a821d49f89d5 | not yet |
@@ -38,15 +38,16 @@
 
 **My fault, cured 12-28:** from the first join till this commit no toy page could be built on this base. My script that takes a double toy out cut one row in the middle (vite.testlink.config.ts); tsc does not read that file, and I had not run tools/testlink/build.test.ts on the joined tree, which goes red on it. Found by ENG-W6LEAF. Now: that test is in w9done.sh, no join is committed without it; the script is gone; rows.mts compares every toy's row with every lane's (all the same but w91p, filled on purpose); a page is built on the base after each join.
 
-## All five on one tree, dry (12-28, 6:07 PM ET)
+## All five on one tree, dry (12-28, 6:10 PM ET)
 
-`w9next7.bundle`, name w9next7, 71804a7bee896164862b4f25875cfb264533d5cb: the base with the five hashes above, every one in its real place, types clean; 187 test files are running on it. It is a trial, never merged: a final hash joins the base by the same steps, one at a time. To look at it:
+`w9next8.bundle`, name w9next8, ae8b6df28f9412a8930e9dade0f6dfc6344a2d34: the base with the hashes above, every level in its real place, types clean; 186 test files are running on it. (The tree before it, w9next7, held the touch change: its results are of another game and were thrown away.) It is a trial, never merged: a final hash joins the base by the same steps, one at a time. To look at it:
 
-    git fetch -q origin release-0.10.20 t-eng-w5g t-eng-w9fire t-eng-w5d t-eng-w6leaf && git show origin/release-0.10.20:reference/qa-reports/REL-52/w9base/w9next7.bundle > /tmp/w9next && git fetch /tmp/w9next w9next7
+    git fetch -q origin release-0.10.20 t-eng-w5g t-eng-w9fire t-eng-w5d t-eng-w6leaf && git show origin/release-0.10.20:reference/qa-reports/REL-52/w9base/w9next8.bundle > /tmp/w9next && git fetch /tmp/w9next w9next8
 
-The scripts that settle what clashes, each run after `w9join.sh <hash>`: place93.py (9-3, 9-4), place91.py and plan91.py (9-1: world9.ts, the toys' list, its map word with the icon of a stick, its zone, its sky; and two new functions that git wove into one in heatArt.ts), fix98.py (9-8: zones, wayside, helpVoice, and the second thumb's flick in touchGestures.ts, which 9-4 changed too).
+The scripts that settle what clashes, each run after `w9join.sh <hash>`: place93.py (9-3, 9-4), place91.py and plan91.py (9-1: world9.ts, the toys' list, its map word with the icon of a stick, its zone, its sky; and two new functions that git wove into one in heatArt.ts), fix98.py (9-8: zones, wayside, helpVoice; and, for the release after, the second thumb's flick in touchGestures.ts, which 9-4 changed too).
 - **w9dawn's own middle strip and sky go to `backdrops/waiting`** once 9-1 stands: it wears w9rose, which borrows only w9dawn's far country and near bank. dressUse.test.ts knows what is borrowed.
-- **9-8 brings a change to the touch controls of the WHOLE GAME** (ENG-W5D's Touch 1 to 4, on READ-2's and the lead's finds): a resting thumb that pulls up and over lets go of a vine; a flick at a vine's foot takes hold though it leans; a slow swipe up there climbs; the second thumb's slow flick jumps. It belongs in the release text. Read by me, and one case measured that their table does not ask, 200 strokes each, before and now: he climbs with short QUICK strokes (20 to 45 px, 80 to 160 ms) that lean 20 to 25 degrees: 21 let go before, 38 now; 25 to 30 degrees: 18 and 44; the same at 160 to 280 ms: none before, 6 and 8 now. Straighter or slower ones: as before. Long quick ones let go three times in four already.
+- **The touch change for the WHOLE GAME (ENG-W5D's Touch 1 to 4: c660bb5d2f, 7e0f66fd21, 0b57af46ba, 8a56887096) is NOT in 0.10.30** (the lead, 12-28, 6:07 PM): it comes in the release after. None of the four is in w9next8, by ancestry and by name. My count that decided it, 200 strokes each, before and with it: he climbs with short quick strokes (20 to 45 px, 80 to 160 ms) that lean 20 to 25 degrees: 21 let go, then 38; 25 to 30 degrees: 18, then 44; together 39 and 82 of 400. The lead does not accept that; ENG-W5D brings it to 39 or under first.
+- **9-3 and 9-4 change the touch layer too** (a tap turns him over a branch, a pull down ducks): of 6,200 strokes of 31 kinds on an ordinary level (ENG-W5D's table), the base and this tree answer every kind alike, in number and in time.
 
 ## The first dry joins (12-28, 4:07 PM ET; replaced by the tree above)
 
