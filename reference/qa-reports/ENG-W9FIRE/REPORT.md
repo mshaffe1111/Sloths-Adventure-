@@ -407,3 +407,7 @@ The card counts the five flowers that lie on the ground, never the lanterns' sev
 **The paint list for ART-W6:** `reference/design/v2/w9-3-paint.md`.
 **The whole test list** on da4b355d7 (before 9-3's changes) did NOT end: stopped at its two hours, after 4705 ok and two not ok: the doormat's font (mended in e4643455e) and R-165.312 (known, marked TODO).
 **Not checked:** a cold reader; a real phone; sounds by ear; drawcheck (gray); the whole test list and ciTests on this hash.
+
+# 9-3: the draw check (Sun 12-27, 8:01 PM ET)
+PASS, in gray, q0, 12 places each way: 3.56 screens upright, 3.93 sideways (limit 7.5); 69 / 124 pictures (400), 611 / 517 fills and strokes (1800), no gradient, shadow, readback or clip.
+My first run passed too and said little: the check pins him in the air, and the insects waited for him, no rain, no leaf, no ember on any ride. `tools/engine/canopyboot.ts` sets the insect to its step and lets it rain; I looked at the counted pictures. Painted, it has to be run again.

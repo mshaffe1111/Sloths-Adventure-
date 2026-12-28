@@ -71,7 +71,7 @@ The pot: 50 x 26 px (0.56 x 0.3 H), open on top, with water in it. **9-1's pot i
 - The insect's wood and the branch's wood are the same; what tells them apart is legs, joints, and what it does. A cold reader is asked: "What is this?" before it moves, and again after.
 - An ember on top and one below must be told apart by where they are, at phone size, upright: keep 60 px over the branch and 60 below it calm.
 - No hands, arrows or rings (the sketch's rule).
-- Weight: 9-4 runs at 6.66 of the 7.5 screens the draw check allows. 9-3 has a roof AND lava in every picture, so the roof's mass wants one flat color behind its painted underside. The draw check has not been run on 9-3 yet.
+- Weight: 9-4 runs at 6.66 of the 7.5 screens the draw check allows. 9-3 has a roof AND lava in every picture, so the roof's mass wants one flat color behind its painted underside. In gray 9-3 is at 3.56 (upright) and 3.93 (sideways), with the rain, the leaf, embers and marks all there: so sky, lava, roof and ground in paint have about 3.5 screens between them. `PERF_SPOT_AT=$(npx tsx tools/engine/canopyspots.ts) PERF_BOOT=/tools/engine/canopyboot.ts DRAWCHECK_SCENARIOS=9-53 node tools/perf/drawcheck.mjs`
 
 ## 5. In this order
 A in one picture, with faces 1, 2, 3 and 6, beside Pokey and a piece of the pale branch: for the lead and a cold eye. **The lead has ordered this first (12-27); nothing else before it is seen.** **If it does not make one smile, nothing else here helps.** Then C, B, D, the roof, and the rest.
