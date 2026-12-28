@@ -45,7 +45,7 @@ export const RISE = {
 /** WHAT RIDES IN A CHIMNEY THAT GOES THROUGH ITS ROOF, once for each: so many petals, the last so far under the roof, and he has one this near (px); over the roof he cheers so long (s) */
 export const GIFT = { n: 7, roof: 70, near: 46, cheer: 0.8 } as const;
 /** THE FIRST ANSWER (s from his first hole; he stands and looks up): his puff is gone over the picture; theirs comes; it lies before his feet; he is free; and it melts */
-export const FIRST = { off: 102, gone: 0.95, comes: 1.25, lands: 2.05, free: 2.5, melts: 6 } as const;
+export const FIRST = { off: 102, gone: 0.75, comes: 0.95, lands: 1.6, free: 1.95, melts: 6 } as const;
 /** WHERE? ASK UP THERE (s from the hole that asks): a roof whose thin place (h) looks like all the rest. His puff goes up; the answer comes down through that very place, falls under it to the floor he is on, and
  *  leaves its mark there and on the roof till his line stands there; then it fades so long */
 export const ASK = { comes: 1.0, lands: 1.9, fades: 2 } as const;
@@ -73,7 +73,7 @@ export function breathAt(t: number, easy: boolean): { open: boolean; left: numbe
  *  Only in the middle do they meet */
 export const COPY = { after: 0.7, /** after so many tries his line waits so much longer before it blows (s): he sees first where the roof has opened */ tries: 2, waits: 1 } as const;
 /** WHO NEEDS IT FIRST? (RiseRow.chick): a line blows under the little one, and so long after it hops in it flies (s), so fast (px/s); and so long is the nest on its way out of the thin place (s) */
-export const CHICK = { waits: 0.5, flies: 620, off: 1.1 } as const;
+export const CHICK = { waits: 0.5, /** once he has been helped there: with him, in the same rush */ along: 0.1, flies: 620, off: 1.1 } as const;
 /** m, n: see COPY, CHICK (n thin, with the nest in it); q the last floor's, and looks plain. f too thick for him; somebody who is popped at it goes through (RiseRow.friend). t thin crust, p plain rock (never breaks), k the last floor's: too thick; h thin, and looks plain (a high roof's); o none at all, from the first: an old gap, no hole of his, and no heat in it */
 export type RiseCell = 't' | 'p' | 'k' | 'h' | 'o' | 'f' | 'm' | 'n' | 'q' | 'b';
 /** a floor of solid rock from wall to wall: nothing goes through it; the way on is outside (RiseRow.rest) */

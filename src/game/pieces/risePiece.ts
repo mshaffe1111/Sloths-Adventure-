@@ -115,6 +115,8 @@ export class RisePiece implements StagePiece {
   private solid(f: number, c: number) { const k = this.row.floors[f - 1]?.cells[c]; return k === 'p' || ((k === 'f' || k === 'm') && !openAt(this.run, f, c)) || (k === 'n' && !this.run.free); }
   /** the little one, and its nest */
   chick: { phase: 'sits' | 'in' | 'flies' | 'home'; t: number; x: number; y: number } | null = null;
+  /** help has come in its room: from now on it hops in with him. (He took each line himself, the one that was opened for him too, bumped, and it was cold before the little one had its turn: 27 times over) */
+  private along = false;
   private little(dt: number, host: PieceHost) {
     const q = this.chick, k = this.row.chick;
     if (!q || !k) return;
@@ -131,8 +133,8 @@ export class RisePiece implements StagePiece {
     const open = this.run.holes[k.f] === k.c, line = open && this.run.holes[k.f - 1] === k.c && fullOf(this.run, host.easy) >= 1 && this.run.cold !== k.c, to = open && !line ? m + (k.c < this.mids[0].length / 2 ? 84 : -84) : m;
     q.x += (to - q.x) * Math.min(1, dt * 8); q.y = Y - Math.min(20, Math.abs(to - q.x) * 0.6);
     if (!line) { q.phase = 'sits'; return; }
-    if (q.phase === 'sits') { if (Math.abs(q.x - m) < 12) { q.phase = 'in'; q.t = 0; } return; }
-    if (q.t >= CHICK.waits) { q.phase = 'flies'; q.t = 0; sound.playWhoosh(); }
+    if (q.phase === 'sits') { if (this.along) q.x = m; if (Math.abs(q.x - m) < 12) { q.phase = 'in'; q.t = 0; } return; }
+    if (q.t >= (this.along ? CHICK.along : CHICK.waits)) { q.phase = 'flies'; q.t = 0; sound.playWhoosh(); }
   }
   private get nestC() { return this.row.floors[this.row.chick!.f].cells.indexOf('n'); }
   /** HE COPIES ME: what he will make up there, and when */
@@ -303,7 +305,7 @@ export class RisePiece implements StagePiece {
       return;
     }
     // (where he stands too: he had stood in that very column a minute, butting, and nothing came. It opens under him, and he rides)
-    this.short = 0; this.helping = true; this.say(host, 'kind', roof, c);
+    this.short = 0; this.helping = true; this.say(host, 'kind', roof, c); if (this.chick && this.row.chick!.f === roof - 1) this.along = true;
     if (this.run.holes[a] !== c) this.open(host, a, c);
     if (this.run.holes[a + 1] !== c) this.open(host, a + 1, c);
     this.helping = false;

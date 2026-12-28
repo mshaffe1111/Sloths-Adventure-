@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { DT, type RealPlay } from './realPlay.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { RISE_TOY, RISE_WAYS, riseLayout } from './direct/riseHarness.ts';
-import { ASK, COPY, fullOf, BREATH, breathAt, FLARE, noMiddle, SLIP, HEAL, hiddenIn, WALL_W, breakAt, breaks, linesOf, lineFor, newRise, noThree, openAt, overIt, RISE, riseFaults, riseYs, sectionOf, stepRise, type RiseRow } from './riseHeat.ts';
+import { ASK, COPY, FIRST, fullOf, BREATH, breathAt, FLARE, noMiddle, SLIP, HEAL, hiddenIn, WALL_W, breakAt, breaks, linesOf, lineFor, newRise, noThree, openAt, overIt, RISE, riseFaults, riseYs, sectionOf, stepRise, type RiseRow } from './riseHeat.ts';
 import type { RisePiece } from './pieces/risePiece.ts';
 
 type Set = 'normal' | 'easy';
@@ -126,13 +126,13 @@ test('the last floor: thrown at it he only cracks it; the ring lies down on it, 
   assert.ok(until(r, 12, () => R.out, { left: r.p.x > mid(0) + 10 }), JSON.stringify(R.end));
   assert.ok(until(r, 4, () => r.p.grounded) && Math.abs(r.p.y - R.ys[top]) < 2, 'on top of it all');
 });
-test('THE FIRST ANSWER: after his first hole he stands and looks, never longer than 2.6 s; theirs lies down before his feet, in the shaft, wherever he knocked and whichever way he looked; the heat comes after; and never again', () => {
+test('THE FIRST ANSWER: after his first hole he stands and looks, never longer than 2.05 s; theirs lies down before his feet, in the shaft, wherever he knocked and whichever way he looked; the heat comes after; and never again', () => {
   for (const c of [0, 1, 2]) for (const d of [1, -1] as const) {
     const { r, R, X, mid } = play('one'); r.stand(mid(c), R.ys[0]); wait(r, 0.3); r.p.facing = d; r.frame({ press: true, jump: true });
     assert.ok(until(r, 1.5, () => !!R.first && R.first.t > 0), 'down again, he looks'); const x = r.p.x; let held = 0;
-    for (; R.stops() && held < 5; held += DT) { r.frame({ right: true }); if (R.first!.t < 1.2) assert.equal(R.run.since, 0, 'one thing at a time'); }
+    for (; R.stops() && held < 5; held += DT) { r.frame({ right: true }); if (R.first!.t < FIRST.comes - 0.05) assert.equal(R.run.since, 0, 'one thing at a time'); }
     const q = R.first!, far = (q.at - r.p.x) * r.p.facing;
-    assert.ok(held > 2 && held <= 2.6, `held ${held.toFixed(2)} s`); assert.ok(Math.abs(q.at - x) > 40 && Math.abs(q.at - x) < 110 && far > 95, `column ${c}, looking ${d}: ${Math.round(far)} before him`);
+    assert.ok(held > 1.6 && held <= 2.05, `held ${held.toFixed(2)} s`); assert.ok(Math.abs(q.at - x) > 40 && Math.abs(q.at - x) < 110 && far > 95, `column ${c}, looking ${d}: ${Math.round(far)} before him`);
     assert.ok(q.at > X + 78 && q.at < X + 342 && R.log.filter((k) => k.what === 'answer').length === 1);
     const t = q.t; breakAt(R.run, 2, 1); r.stand(mid(1), R.ys[1]); wait(r, 1); assert.ok(R.first === q && q.t > t && !R.stops(), 'once');
   }
@@ -281,6 +281,13 @@ test('WHO NEEDS IT FIRST? with the nest in the thin place nobody gets through, a
     r.stand(mid(1), R.ys[1]); breakAt(R.run, 2, q.c); wait(r, 2); assert.equal(R.chick!.phase, 'sits', 'one hole is not enough'); assert.ok(Math.abs(R.chick!.x - mid(q.c)) > 60, 'aside');
     breakAt(R.run, 1, q.c); breakAt(R.run, 2, q.c); assert.ok(until(r, 6, () => R.chick!.phase === 'home')); assert.ok(until(r, 2, () => R.run.free));
     breakAt(R.run, 1, nest); breakAt(R.run, 2, nest); R.run.since = 9; r.stand(mid(nest), R.ys[1] - 2); assert.ok(until(r, 3, () => r.p.grounded && Math.abs(r.p.y - R.ys[3]) < 2)); assert.ok(R.log.filter((k) => k.what === 'petal').length >= 3);
+  }
+});
+test('WHO NEEDS IT FIRST? for who never sees it: he takes every line himself; the first that is opened for him takes the little one along, though he stands in it; not before help has come', () => {
+  for (const set of ['normal', 'easy'] as const) {
+    const { r, R, mid } = play('chick', set), c = R.laid.row.chick!.c, k = R as unknown as { short: number; open(h: unknown, f: number, c: number): void }, h = (r.e as unknown as { pieceHost: unknown }).pieceHost;
+    r.stand(mid(c), R.ys[0]); wait(r, 0.2); k.open(h, 1, c); k.open(h, 2, c); assert.ok(until(r, 4, () => R.log.some((q) => q.what === 'bump'))); wait(r, 1); assert.equal(R.chick!.phase, 'sits', 'his own ride does nothing for it');
+    r.stand(mid(c), R.ys[0]); R.run.holes.fill(-1); R.run.cold = -1; k.short = 3; assert.ok(until(r, 1, () => R.log.some((q) => q.what === 'kind'))); assert.ok(until(r, 3, () => R.chick!.phase === 'flies'), `${set}: along with him`); assert.ok(R.log.filter((q) => q.what === 'thrown').length >= 2, 'and he rode it too'); assert.ok(until(r, 5, () => R.run.free));
   }
 });
 test('THE REST: solid rock over the landing; out by the left, up a step or in two hops, and in again over it; nobody gets past the tree, falls off, or walks through the wall anywhere else', () => {

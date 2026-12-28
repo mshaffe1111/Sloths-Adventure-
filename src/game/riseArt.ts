@@ -9,7 +9,7 @@ type G = CanvasRenderingContext2D;
 const C = { rock: '#55555f', rockTop: '#77777f', under: '#3a3a43', thin: '#a9a9b2', thinTop: '#c9c9d0', thinUnder: '#7d7d87', crack: '#6a6a74', joint: '#2c2c33', new: '#26262b', grown: '#8d7468', warm: '#ffc58f', last: '#8b8b95', back: '#43434c', back2: '#4b4b55', heat: '#fff6dc' } as const;
 const DEEP = 12;
 /** the treetops the ring sits down on: how far beside the shaft's middle, how far over its last floor (px) */
-export const TREES = { x: 120, up: 226 } as const;
+export const TREES = { /* (beside the door, not over it) */ x: -40, up: 226 } as const;
 /** a bit that flies as a crust breaks */
 export interface Bit { x: number; y: number; vx: number; vy: number; s: number; t: number }
 export function drawCrusts(ctx: G, row: RiseRow, ys: readonly number[], run: RiseRun, bump: ReadonlyMap<string, number>, y0: number, y1: number): void {
