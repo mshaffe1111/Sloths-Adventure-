@@ -19,6 +19,8 @@ export interface Step98 { x: number; y: number; from?: number; knot?: number; ga
 const style = 'moss_stone' as const;
 /** a low step: just high enough to be a wall from the side (engine.ts WALL_H; at 44 he walked into its stone) */
 const LOW = 50;
+/** a lantern that hangs 172 over the floor: his one hop (95 px) brings his head to its foot */
+const HEAD = 60;
 /** a vine's end under its ledge: more than the 12 px it is still taken from above it, less than he is swung up over (vineTop.ts) */
 export const TOP = 14;
 /** the tower's inside is 500 wide: all of it is seen upright. A storey is 176 high with a step half way up, 290 with a vine, 345 where he is carried up */
@@ -40,15 +42,15 @@ const KNOTS = [
 const FROM: Record<Way98, number> = { whole: 0, turn: 1, hop: 2, cords: 3, row: 4, throw: 5, shaft: 7, slide: 8, round: 10, under: 11, stair: 12, run: 13, all: 15, last: 16 };
 /** its lanterns, by name: a gate says which it wants */
 const LAMPS = {
-  /* (the first gates are lessons: what lights their lamps stays by them, and he has two seconds) */ way: { x: 80, y: FIRST - 60, keeps: true as const, looks: 0.9 }, behind: { x: 358, y: TURN - 40, /* (who waited under it sees his gate go up, and has time to go) */ looks: 1.8 }, high: { x: 84, y: HOP - 172, near: 52, looks: 0.7 },
+  /* (the first gates are lessons: what lights their lamps stays by them, and he has two seconds) */ way: { x: 80, y: FIRST - 60, keeps: true as const, looks: 0.9 }, behind: { x: 358, y: TURN - 40, /* (who waited under it sees his gate go up, and has time to go) */ looks: 1.8 }, /* (one hop puts his head into it, and that counts: reach) */ high: { x: 84, y: HOP - 172, near: 52, reach: HEAD, looks: 0.7 },
   pull: { x: 392, y: CORDS - 128, near: 54, cord: 46 }, low1: { x: 232, y: CORDS - 18, near: 14, cord: 20 }, low2: { x: 156, y: CORDS - 18, near: 14, cord: 20 },
-  one: { x: 170, y: ROW - 172, near: 52 }, other: { x: 336, y: ROW - 172, near: 52 },
+  one: { x: 170, y: ROW - 172, near: 52, reach: HEAD }, other: { x: 336, y: ROW - 172, near: 52, reach: HEAD },
   climb1: { x: 104, y: SHAFT - 150, near: 72, burns: 12 }, climb2: { x: 396, y: SHAFT - 252, near: 72, burns: 12 }, climb3: { x: 104, y: SHAFT - 354, near: 72, burns: 12 }, climb4: { x: 396, y: SHAFT - 456, near: 72, burns: 12 }, climb5: { x: 104, y: SHAFT - 558, near: 72, burns: 12 },
   rides: { x: 262, y: SLIDE - 134, near: 54, rides: { x1: 412 }, burns: 5, looks: 0.5 },
   wicks: { x: 260, y: ROUND - 160, near: 34, wicks: 3, burns: 5 }, dead: { x: 300, y: DEEP - 150, near: 56, burns: 5 },
-  low: { x: 340, y: STAIR - 96, near: 46, bud: 88, burns: 6 }, /* (one hop under it wakes it: with two he came down with the light a step behind him, and had to go back over it at once) */ up: { x: 438, y: STAIR - 220, near: 50, reach: 112, bud: 88, burns: 6, looks: 0.7 },
+  low: { x: 318, y: STAIR - 96, near: 46, bud: 88, burns: 6 }, /* (one hop under it wakes it: with two he came down with the light a step behind him, and had to go back over it at once) */ up: { x: 408, y: STAIR - 220, near: 44, reach: 112, bud: 88, burns: 6, looks: 0.7 },
   run1: { x: 140, y: RUN - 40, burns: 9 }, run2: { x: 300, y: RUN2 - 120, near: 40, burns: 9 }, run3: { x: 130, y: RUN3 - 40, burns: 9 }, run4: { x: 455, y: RUN4 - UP - 40, burns: 9 }, run5: { x: 190, y: RUN5 - 120, near: 40, burns: 9 }, run6: { x: 330, y: RUN6 - 40, burns: 9 },
-  first: { x: 236, y: ALL - 172, near: 52, burns: 5 }, flown: { x: 62, y: LAST + 92, near: 54, burns: 5 },
+  first: { x: 236, y: ALL - 172, near: 52, reach: HEAD, burns: 5 }, flown: { x: 62, y: LAST + 92, near: 54, burns: 5 },
 };
 const NAMES = Object.keys(LAMPS) as Array<keyof typeof LAMPS>;
 /** lanterns by name: their places in the list */
@@ -94,7 +96,7 @@ export function level98(_s: Setting, way: Way98 = 'whole'): DirectLayout {
         // (two buds, and no other way up)
         vineR(STAIR, 462),
         // (three storeys at a run: every lamp he passes burns behind him, and the gate over them wants them all; a knot, and three more. All six in one go cost a child too much for one catch)
-        storey(0, 386, RUN), left(RUN), storey(120, 500, RUN2), solid(282, 318, RUN2 - 56, 56), right(RUN2), storey(0, 380, RUN3), solid(262, 298, RUN3 - 56, 56), solid(178, 214, RUN3 - 56, 56), left(RUN3), storey(120, 500, RUN4), right(RUN4),
+        /* (its end a little back from over the upper flower: a lean to the left met it from below; READ-2, 12-28) */ storey(0, 346, RUN), left(RUN), storey(120, 500, RUN2), solid(282, 318, RUN2 - 56, 56), right(RUN2), storey(0, 380, RUN3), solid(262, 298, RUN3 - 56, 56), solid(178, 214, RUN3 - 56, 56), left(RUN3), storey(120, 500, RUN4), right(RUN4),
         storey(0, 380, RUN5), solid(172, 208, RUN5 - 56, 56), left(RUN5), storey(120, 500, RUN6), solid(456, 500, RUN6 - UP, UP),
         // (its end well clear of the step under it, or he is in the stone as he jumps, and through it, by the shut gate)
         storey(0, 410, ALL),
@@ -151,7 +153,7 @@ const ROUTE: readonly Step98[] = ([
   { x: 380, y: ROUND, knot: 10 }, { x: 136, y: ROUND - LOW }, { x: 260, y: ROUND - 120, from: 150 }, { x: 380, y: ROUND, again: { gate: G.wicks, back: 2 } }, { x: 136, y: ROUND - LOW, near: 26 }, { x: 38, y: ROUND }, { x: 38, y: UNDER - LOW, climb: true },
   { x: 150, y: UNDER, knot: 11 }, { x: 92, y: UNDER - LOW }, { x: 80, y: UNDER - 2 * LOW }, { x: 156, y: DEEP, from: 84 }, { x: 194, y: DEEP, leap: 1 },
   { x: 88, y: UNDER - 2 * LOW, off: DEEP }, { x: 358, y: UNDER, gate: G.dead, near: 24 }, { x: 462, y: UNDER }, { x: 462, y: STAIR, climb: true },
-  { x: 180, y: STAIR, knot: 12 }, { x: 340, y: STAIR, high: 'low' }, { x: 438, y: STAIR, high: 'low' }, { x: 340, y: STAIR - 96, from: 120, lit: NAMES.indexOf('up') }, { x: 438, y: STAIR - 220, twice: true }, { x: 340, y: RUN, twice: true },
+  { x: 180, y: STAIR, knot: 12 }, { x: 318, y: STAIR, high: 'low' }, { x: 408, y: STAIR, high: 'low' }, { x: 318, y: STAIR - 96, from: 120, lit: NAMES.indexOf('up') }, { x: 400, y: STAIR - 220, twice: true }, { x: 318, y: RUN, twice: true },
   { x: 300, y: RUN, knot: 13 }, { x: 110, y: RUN }, { x: 40, y: RUN - UP, from: 105 }, { x: 145, y: RUN2, from: 76 }, { x: 300, y: RUN2 - 56 }, { x: 390, y: RUN2 }, { x: 456, y: RUN2 - UP, from: 105 }, { x: 360, y: RUN3, from: 76 },
   { x: 280, y: RUN3 - 56 }, { x: 196, y: RUN3 - 56 }, { x: 110, y: RUN3 }, { x: 40, y: RUN3 - UP, from: 105 }, { x: 145, y: RUN4, from: 76 }, { x: 228, y: RUN4, gate: G.half, near: 24 }, { x: 340, y: RUN4, knot: 14 }, { x: 390, y: RUN4 }, { x: 456, y: RUN4 - UP, from: 105 }, { x: 360, y: RUN5, from: 76 },
   { x: 190, y: RUN5 - 56 }, { x: 110, y: RUN5 }, { x: 40, y: RUN5 - UP, from: 105 }, { x: 145, y: RUN6, from: 76 }, { x: 390, y: RUN6 }, { x: 472, y: RUN6 - UP, from: 105 }, { x: 382, y: ALL, from: 105, gate: G.run, near: 24 },

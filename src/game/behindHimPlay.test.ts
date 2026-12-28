@@ -88,6 +88,16 @@ test('NOBODY STANDS FOUR SECONDS WITHOUT AN ANSWER (READ-2 and the lead, 12-28: 
     go(110); go(340); if (!q.it.it) go(110); const t = q.it.t; let i = 0; for (; i < 30 * 8 && q.up[gate] < 1 && !q.it.count.zings; i++) r.frame({});
     assert.ok(q.up[gate] >= 1 && q.it.t - t < 6, `${set}: the gate after ${(q.it.t - t).toFixed(1)} s, ${q.told.slice(n0).map((e) => e.what).join(' ')}`);
   }
+  // (and it sits before him, he looks at it for 6 s or for 18 before he hops over it and goes to the lantern: what he thought about it for is no part of his way; it repeated that, 14 s later)
+  for (const set of ['normal', 'easy'] as const) for (const looks of [2, 6, 18]) {
+    const { r, q } = open('turn', set), gate = q.row.gates.findIndex((g) => g.floor === S98.turn);
+    for (let i = 0; i < 90 && Math.abs(r.p.x - X - 110) > 12; i++) r.frame({ left: true });
+    for (let i = 0; i < 90 && q.it.shyT < 0; i++) r.frame({}); assert.ok(q.it.shyT >= 0, 'it sits before him');
+    for (let i = 0; i < 30 * looks; i++) r.frame({});
+    for (let i = 0; i < 60 && r.p.x < X + 330; i++) { const z = q.it.it!, by = z.x - r.p.x; r.frame({ right: true, press: r.p.grounded && by > 0 && by < 90, jump: true }); }
+    assert.equal(q.it.count.zings, 0, `${set}, ${looks} s: over it`); const t = q.it.t; let i = 0; for (; i < 30 * 8 && q.up[gate] < 1 && !q.it.count.zings; i++) r.frame({});
+    assert.ok(q.up[gate] >= 1 && q.it.t - t < 4, `${set}, he looked for ${looks} s: the gate ${(q.it.t - t).toFixed(1)} s after he was at the lantern`);
+  }
 });
 
 test('WHO FALLS BACK GETS UP AGAIN, below every knot, at every hole of its floor, whether he had come by the knot up there or not (the lead, 12-28: he had not, what follows him waited up there, and he hopped under dead buds for good)', () => {
@@ -121,7 +131,7 @@ test('he stands still on every storey: a breath, and he is at the last knot agai
   for (const [way, at] of [['turn', S98.turn], ['hop', S98.hop], ['cords', S98.cords], ['row', S98.row], ['throw', S98.throw], ['shaft', S98.shaft], ['slide', S98.slide], ['round', S98.round], ['under', S98.under], ['stair', S98.stair], ['run', S98.run], ['all', S98.all]] as const) {
     const { r, q } = open(way, 'normal'), K = { ...q.it.home }, hearts = heartsOf(r);
     assert.equal(K.floor, at);
-    for (let k = 0; k < 9; k++) r.frame({ [way === 'all' || way === 'shaft' || way === 'round' /* (at their right the way he came up by lies open) */ ? 'left' : 'right']: true });
+    for (let k = 0; k < 9; k++) r.frame({ [way === 'all' || way === 'run' || way === 'shaft' || way === 'round' /* (at their right the way he came up by lies open) */ ? 'left' : 'right']: true });
     let n = 0;
     for (; n < 90 && !q.it.count.zings; n++) r.frame({});
     // (beside a knot that teaches him it is out in time too, and sits before him: it does him nothing till he runs into it)

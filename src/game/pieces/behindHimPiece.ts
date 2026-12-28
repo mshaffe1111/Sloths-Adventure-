@@ -16,6 +16,8 @@ import { drawSight, SIGHT } from './threadSights.ts';
 
 /** he says it to himself (Dot is away all through this level, and the engine lets none of hers through) in the last room, when he has let go again and again (dotLinesData.ts say.9-8.hold) */
 export const HOLD_SAYS = 'Hold on. Let it come.';
+/** and what he thinks in the first room, the moment it first hops where he hopped (the lead, 12-28: it stood on the test page only) */
+export const DOES_SAYS = 'It does what I did.';
 const C = { stone: '#8b8b98', dark: '#2a2a31', edge: '#c3c3cf', thread: '#e9e4d6', iron: '#17171c', cold: '#4b4b56', warm: '#ffcf7a', hot: '#fff6dc' };
 /**
  * HE HOLDS ON, in his own sheet's pose (climb_6: one foot braced, both paws before him, the one over the other). Where the middle between his paws is in it, from his feet, facing right, and how
@@ -59,6 +61,8 @@ export class BehindHimPiece implements StagePiece {
   private thrown = 0;
   /** what sits before him has stirred (s left) */
   private stirT = 0;
+  /** he has thought of it: it does what he did */
+  private thought = false;
   private plats: Platform[] = [];
   /** the cloth his way is sewn on */
   readonly cloth: ThreadCloth | null;
@@ -111,7 +115,7 @@ export class BehindHimPiece implements StagePiece {
       if (e.what === 'ties') { if (e.knot === 0 && this.row.lies && this.winds < 0 && this.wound > this.row.lies.x0) { this.winds = 0; p.x = it.home.x; } sound.playPuzzle('knot'); const K = it.home; host.respawnAt(K.x, K.floor); }
       else if (e.what === 'comes') sound.playPuzzle(it.soft ? 'hum' : 'pop');
       else if (e.what === 'tells') host.says?.(HOLD_SAYS, 'Pokey');
-      else if (e.what === 'hops') sound.playStep();
+      else if (e.what === 'hops') { sound.playStep(); if (!this.thought && it.knot === 0) { this.thought = true; host.says?.(DOES_SAYS, 'Pokey'); } }
       else if (e.what === 'passes') { this.swing[e.lantern] = 1; if (it.lit[e.lantern] <= 0) sound.playPuzzle('press'); }
       // (it answers, but it was too soon, or he has no thread: stone on iron, and a wisp)
       else if (e.what === 'dull') { this.swing[e.lantern] = 0.7; sound.playStoneClick(); const l = this.hung(e.lantern); this.wisps.push({ x: l.x, y: l.y - 8, t: 0.9 }); }

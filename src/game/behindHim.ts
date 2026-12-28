@@ -346,6 +346,13 @@ export class Behind {
     if (rests && !this.rests) out.push({ what: 'rests' });
     this.rests = rests;
     if (rests) return out;
+    // (IT SITS BEFORE HIM and he looks at it: that is no part of his way, or it would stand there as long itself, later; READ-2, 12-28)
+    if (this.shyT >= 0 && stands && this.it && Math.abs(him.x - this.it.x) > this.half + B.r) {
+      this.stillT += dt; this.shyT += dt; this.boards.forEach((b) => b.step(dt, b.on(him.x, him.y), 0));
+      if (this.shyT > B.waits || ((this.lampAt > 0 || this.byDark(him, B.beside)) && this.shyT > B.gets && this.stillT > B.still)) this.shyT = -1;
+      else if (Math.floor(this.shyT / B.stirs) !== Math.floor((this.shyT - dt) / B.stirs)) out.push({ what: 'stirs' });
+      return out;
+    }
     if (Math.abs(him.x - this.stoodX) > B.shifts || Number.isNaN(this.stoodX)) { this.stoodX = him.x; this.stillT = 0; } else this.stillT += dt;
     this.way += dt;
     this.path.add({ t: this.way, x: him.x, y: him.y, f: him.facing, air: !him.grounded && !him.climbing, climb: him.climbing });
