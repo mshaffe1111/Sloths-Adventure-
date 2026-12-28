@@ -2,6 +2,7 @@
  * pieces/risePiece — EVERY HOLE LETS THE HEAT IN on the piece hook (9-2; ENG-W5G; riseHeat.ts has the rule, riseArt.ts the look, direct/lay.ts Beat.rises lays it). It stops his head at each crust, breaks it,
  * floats him and throws him. His paws on a hole's edge are ceilingStone.ts's own. It never hurts him, and names no stage. `log`: what happened and when, for the tests.
  */
+import { HUD_BAND } from '../cameraFollow.ts';
 import { inRise, paintSide, paintStand, wearRise } from '../risePaint.ts';
 import { sound } from '../audio.ts';
 import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
@@ -28,9 +29,14 @@ export type RiseWhat = 'hole' | 'bump' | 'floats' | 'thrown' | 'shut' | 'blows' 
 const GAP: CeilingStone = { kind: 'c', phase: 'open', t: 0, bump: -1, blink: 0 };
 const OPEN: CeilingStone = { kind: 'o', phase: 'open', t: 0, bump: -1, blink: 0 }, SHUT: CeilingStone = { kind: 'p', phase: 'shut', t: 0, bump: -1, blink: 0 };
 
+/** how much of the picture's top lies behind the hearts and the bar (world px) */
+const hudOf = (v: PieceHost['view']): number => (v.w > v.h ? HUD_BAND.land : HUD_BAND.port) / v.zoom;
+
 export class RisePiece implements StagePiece {
   readonly kind = 'rise';
   readonly layers: readonly PieceLayer[] = ['world', 'front'];
+  /** (its back wall: the note, the flag and the rest are drawn over it) */
+  readonly paintsOver = 'world' as const;
   readonly run: RiseRun;
   readonly ys: number[];
   readonly log: Array<{ t: number; what: RiseWhat; f: number; c: number; n?: number }> = [];
@@ -124,8 +130,8 @@ export class RisePiece implements StagePiece {
     const Y = this.ys[F];
     if (q.phase === 'lid') {
       const sat = q.y >= Y + 26; q.y = Math.min(Y + 26, q.y + SEAT.drops * dt); if (!sat && q.y >= Y + 26) { sound.playLand(0.6); host.shake(0.1); }
-      // (held sideways he is out of the picture: the first time it goes up to him and comes back; a press ends it. From then on his shadow says it)
-      if (sat && !this.shownSeat && q.t > 0.3 && host.player.grounded && !(host.steer ?? 0)) { this.shownSeat = true; const v = host.view; if (v.y > Y - 40) host.travel?.({ path: [[v.x + v.w / 2, Y + v.h / 2 - 110]], go: 0.4, hold: 0.55, back: 0.35, keeps: true, quick: 0.15 }); }
+      // (held sideways he is out of the picture, and upright his face is behind the hearts: the first time it goes up to him and comes back; a press ends it. From then on his shadow says it)
+      if (sat && !this.shownSeat && q.t > 0.3 && host.player.grounded && !(host.steer ?? 0)) { this.shownSeat = true; const v = host.view, top = hudOf(v), face = Y - SEAT.face; if (v.y + top > face) host.travel?.({ path: [[v.x + v.w / 2, face - top + v.h / 2]], go: 0.4, hold: 0.55, back: 0.35, keeps: true, quick: 0.15 }); }
       this.blownOn = sat && r.holes[F - 1] === q.c && r.holes[F - 2] === q.c && r.cold !== q.c && fullOf(r, host.easy) >= 1 ? this.blownOn + dt : 0;
       if (this.blownOn >= SEAT.under) { Object.assign(q, { phase: 'flies', t: 0, vy: -RISE.pops }); this.kept = true; this.pops(host, F); }
       return true;
@@ -408,14 +414,15 @@ export class RisePiece implements StagePiece {
     if (!g) return;
     if (Math.abs(p.x - this.midX(g.c)) < RISE.half + 10) g.at.forEach((q, k) => { if (!q.had && Math.abs(p.y - 46 - q.y) < GIFT.near) { q.had = true; this.gave.add(g.roof); host.petal?.(this.midX(g.c), q.y, k + 1); this.say(host, 'petal', g.roof, k); } });
   }
-  /** held sideways he does not see a whole chimney: as he first stands under a high roof the picture goes up to it once, and comes back */
+  /** held sideways he does not see a whole chimney, and upright the roof of a tall one is behind the hearts and the bar: as he first stands under it the picture goes up to it once, and comes back */
   private lookUp(dt: number, host: PieceHost) {
     const p = host.player, v = host.view, { base, roof } = sectionOf(this.row, this.at);
     this.calm = p.grounded && this.at === base && !this.watches && this.cheers > GIFT.cheer + 0.4 && Math.abs(p.vx) < 200 && !(host.steer ?? 0) ? this.calm + dt : 0; /* (never while his thumb is on its way: he stood there with it down, and the step was lost) */
     if (this.calm < 0.2 || this.looked.has(base) || this.at >= this.ys.length - 1) return;
     this.looked.add(base);
-    if (v.y < this.ys[roof] - 6) return;
-    host.travel?.({ path: [[v.x + v.w / 2, this.ys[roof] + v.h / 2 - 60]], go: 0.75, hold: 0.55, back: 0.5, keeps: true, quick: 0.15 });
+    const top = hudOf(v);
+    if (v.y + top < this.ys[roof] - 6) return;
+    host.travel?.({ path: [[v.x + v.w / 2, this.ys[roof] + v.h / 2 - top - 30]], go: 0.75, hold: 0.55, back: 0.5, keeps: true, quick: 0.15 });
   }
   /** the floor round a hole that blows */
   private warm(dt: number, host: PieceHost) {

@@ -77,7 +77,7 @@ export const CHICK = { waits: 0.5, /** once he has been helped there: with him, 
 /** HE COPIES ME, AND THE OCELOT SITS DOWN IN IT (RiseRow.seat). Whoever copies him makes the first hole in the roof, mirrored; the ocelot drops into it from above, glad, and sits: while he does it stays the only one, whatever is
  *  broken below. So the FIRST hole says where he sits, and it has to be the one that looks wrong. A line under him, so long (s), and up he goes, and the roof is open there for good. A line beside him knocks on rock: that
  *  startles him, he gets up, the hole shuts, and one may try again. `drops`, `leaves` px/s */
-export const SEAT = { under: 0.7, drops: 900, leaves: 620, shuts: 0.2, /** four steps, one after the other: here his holes stay open so much longer from the start (s) */ longer: 4 } as const;
+export const SEAT = { /** the top of his head over the roof he sits in (px) */ face: 240, under: 0.7, drops: 900, leaves: 620, shuts: 0.2, /** four steps, one after the other: here his holes stay open so much longer from the start (s) */ longer: 4 } as const;
 /** m, n: see COPY, CHICK (n thin, with the nest in it); q the last floor's, and looks plain. f too thick for him; somebody who is popped at it goes through (RiseRow.friend). t thin crust, p plain rock (never breaks), k the last floor's: too thick; h thin, and looks plain (a high roof's); o none at all, from the first: an old gap, no hole of his, and no heat in it */
 export type RiseCell = 't' | 'p' | 'k' | 'h' | 'o' | 'f' | 'm' | 'n' | 'q' | 'b';
 /** a floor of solid rock from wall to wall: nothing goes through it; the way on is outside (RiseRow.rest) */

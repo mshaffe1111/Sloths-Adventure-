@@ -10,15 +10,15 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { riseHand, riseState } from '../engine/risePilot.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const here = path.dirname(fileURLToPath(import.meta.url)), argv = process.argv.slice(2), dist = path.join(here, argv.includes('--paint') ? 'dist-toy-w92p' : 'dist-toy-w92'), hand = argv.includes('--hand') ? argv[argv.indexOf('--hand') + 1] : 'sure';
+const here = path.dirname(fileURLToPath(import.meta.url)), argv = process.argv.slice(2), game = argv.includes('--game') ? argv[argv.indexOf('--game') + 1] : null /* the game itself, built (BASE_PATH=/Sloths-Adventure-/ npx vite build --outDir <it>): 9-2 in its place, by Continue on the title */, BASE = game ? '/Sloths-Adventure-/' : '/', dist = game ? path.resolve(game) : path.join(here, argv.includes('--paint') ? 'dist-toy-w92p' : 'dist-toy-w92'), hand = argv.includes('--hand') ? argv[argv.indexOf('--hand') + 1] : 'sure';
 const way = argv.includes('--way') ? argv[argv.indexOf('--way') + 1] : null;
-const out = argv.find((a, i) => !a.startsWith('--') && !['--hand', '--way', '--cap'].includes(argv[i - 1])) ?? path.join(here, 'riseplay-out');
+const out = argv.find((a, i) => !a.startsWith('--') && !['--hand', '--way', '--cap', '--game'].includes(argv[i - 1])) ?? path.join(here, 'riseplay-out');
 if (!fs.existsSync(path.join(dist, 'index.html'))) { console.log('no page: python3 tools/testlink/build.py --toy w92'); process.exit(1); }
 fs.mkdirSync(out, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2' };
 const srv = http.createServer((q, r) => {
-  const f = path.join(dist, decodeURIComponent(q.url.split('?')[0]).replace(/^\/$/, '/index.html'));
-  if (!f.startsWith(dist) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
+  const f = path.join(dist, decodeURIComponent(q.url.split('?')[0]).replace(BASE, '/').replace(/^\/$/, '/index.html'));
+  if (!f.startsWith(dist) || !fs.existsSync(f) || (game && /^(sw|registerSW|workbox)/.test(path.basename(f)))) { r.writeHead(404); return r.end(); }
   r.writeHead(200, { 'content-type': TYPES[path.extname(f)] ?? 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
 });
 await new Promise((r) => srv.listen(0, '127.0.0.1', r));
@@ -39,11 +39,24 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
   const wait = (ms) => page.waitForTimeout(ms);
   let split = () => {};
   try {
-    await page.goto(`http://127.0.0.1:${srv.address().port}/`);
+    if (game) {
+      // (a save that stands before 9-2; then its engine, as the page keeps it, is what a toy's page hands out)
+      await page.addInitScript((set) => { const L = localStorage; L.setItem('sloth_howto_seen', '1'); L.setItem('sloth_coach_done', '1'); L.setItem('sloth_difficulty', set); for (let w = 1; w <= 10; w++) { for (let m = 1; m <= 10; m++) if (w < 9 || (w === 9 && m < 2)) L.setItem(`sloth_lvl_${w}-${m}`, JSON.stringify({ completed: true, stars: 3, highScore: 3000, bestTime: 130 })); L.setItem(`sloth_story_w${w}`, '1'); } for (const x of ['4-D', '5-M']) L.setItem(`sloth_lvl_${x}`, JSON.stringify({ completed: true, stars: 3, highScore: 3000, bestTime: 130 })); addEventListener('sloth-stage-live', () => { window.__live = 1; }); }, argv.includes('--easy') ? 'easy' : 'normal');
+      await page.goto(`http://127.0.0.1:${srv.address().port}${BASE}?lessons=off`); await page.waitForSelector('.ttl-play'); await wait(2500); await page.locator('.ttl-play').tap(); await wait(2500); await shot('card');
+      for (let i = 0; i < 60 && !(await page.evaluate(() => !!window.__live)); i++) { if (i > 2 && i % 2) { const go = page.locator('[data-start="true"]:visible, button:has-text("Skip"):visible, button:has-text("Continue"):visible').first(); if (await go.count()) await go.tap().catch(() => {}); } await wait(500); }
+      const id = await page.evaluate(() => { const c = document.querySelector('canvas'), k = Object.keys(c).find((q) => q.startsWith('__reactFiber')); for (let f = c[k]; f; f = f.return) for (let h = f.memoizedState; h && typeof h === 'object' && 'next' in h; h = h.next) { const e = h.memoizedState?.current; if (e && e.currentStage && e.callbacks) { window.__toy = { engine: () => e }; return e.currentStage.config.id; } } return null; });
+      if (id !== '9-2') throw new Error(`he stands in ${id}`);
+    } else await page.goto(`http://127.0.0.1:${srv.address().port}/`);
     if (way) { await page.getByRole('button', { name: 'Switch' }).click(); await page.getByRole('button', { name: { one: 'One chimney', two: 'Which two?', ask: 'Where? Ask up there', quick: 'Quick!', down: 'Down to go up', friend: 'Who can?', copy: 'He copies me', rest: 'The rest', chick: 'Who first?', last: 'The last one', mirror: 'And no middle', seat: 'He keeps it open' }[way] }).click(); await page.waitForTimeout(200); }
-    if (argv.includes('--easy')) { await page.getByRole('button', { name: 'Switch' }).click(); await page.getByRole('button', { name: 'Normal', exact: true }).click(); await page.waitForTimeout(200); if (await page.getByText('Normal', { exact: true }).count()) await page.getByRole('button', { name: 'Switch' }).click(); }
+    if (argv.includes('--easy') && !game) { await page.getByRole('button', { name: 'Switch' }).click(); await page.getByRole('button', { name: 'Normal', exact: true }).click(); await page.waitForTimeout(200); if (await page.getByText('Normal', { exact: true }).count()) await page.getByRole('button', { name: 'Switch' }).click(); }
     let q; for (const end = Date.now() + 60000; !(q = await S()) || !q.g || q.t < 0.4; await wait(20)) if (Date.now() > end) throw new Error('it never starts');
     const t0 = q.t, hp = q.hp; await shot('start');
+    if (argv.includes('--lines')) {
+      // (what is said, and the note: he stands still at the start; is set down on the balcony, and stands; is set down over the hole of floor 36, and walks to the bell)
+      const says = async (s, what) => { const words = page.getByText(what).first(), from = Date.now(); let a = 0, b = 0; while (Date.now() - from < s * 1000) { if (await words.isVisible().catch(() => false)) { if (!a) { a = Date.now(); await wait(350); await shot(what.replace(/\W+/g, '-').slice(0, 24)); } b = Date.now(); } await wait(80); } console.log(`  ${name}: "${what}" ${a ? `up from ${((a - from) / 1000).toFixed(1)} s, for ${((b - a) / 1000).toFixed(1)} s` : `NEVER SAID in ${s} s`}`); if (!a) bad++; };
+      const put = (f, x) => page.evaluate(([f, x]) => { const e = window.__toy.engine(), R = e.pieces.find((k) => k.kind === 'rise'); Object.assign(e.player, { x: R.laid.row.x + x, y: R.ys[f] - 2, vx: 0, vy: 0, grounded: false }); }, [f, x]), left = () => page.evaluate(() => window.__toy.engine().collectibles.some((c) => c.findId === 'w9_note' && !c.collected));
+      await says(9, 'Every hole lets the heat in!'); await put(23, -110); await says(12, 'That was a large oven'); await put(36, 60); await wait(1500); await shot('bell-far'); await slide(1); for (let i = 0; i < 60 && (await left()); i++) await wait(100); await wait(250); await lift(); await shot('bell-had'); if (await left()) { bad++; console.log(`  ${name}: he has not got the note`); } return;
+    }
     const cap = argv.includes('--cap') ? Number(argv[argv.indexOf('--cap') + 1]) : 240, pilot = riseHand(q, { lift, slide, flick, wait, S, once, now: Date.now }, { hand, eager: argv.includes('--eager'), own: argv.includes('--own') }), { top, ends, section, eager } = pilot;
     // (each question by itself: when he first stood on its floor, and how much of what happened till then)
     const marks = [{ t: t0, n: q.log.length, f: 0 }]; let hpWas = q.hp;

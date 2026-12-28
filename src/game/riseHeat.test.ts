@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DT, type RealPlay } from './realPlay.ts';
 import { chairToy } from './direct/chairsToy.ts';
+import { HUD_BAND } from './cameraFollow.ts';
 import { RISE_TOY, RISE_WAYS, riseLayout } from './direct/riseHarness.ts';
 import { ASK, COPY, FIRST, fullOf, BREATH, breathAt, FLARE, noMiddle, SLIP, HEAL, hiddenIn, WALL_W, breakAt, breaks, linesOf, lineFor, newRise, noThree, openAt, overIt, RISE, riseFaults, riseYs, sectionOf, stepRise, type RiseRow } from './riseHeat.ts';
 import { drawGlow, drawHeat } from './riseArt.ts';
@@ -165,7 +166,7 @@ test('held sideways he is shown each high roof once, as he first stands under it
   const said: number[] = [];
   for (const f of [...R.ys.keys(), 0, 3]) {
     r.stand(mid(1), R.ys[f]); let held = 0, seen = false; const roof = sectionOf(R.laid.row, Math.min(f, R.ys.length - 2)).roof;
-    for (let i = 0; i < 4 / DT; i++) { r.frame({}); if (looks()) { held += DT; seen ||= cam().y < R.ys[roof] - 6; } }
+    for (let i = 0; i < 4 / DT; i++) { r.frame({}); if (looks()) { held += DT; seen ||= cam().y + HUD_BAND.land / (r.e as unknown as { zoom: number }).zoom < R.ys[roof] - 6; /* (clear of the hearts and the bar) */ } }
     if (held > 0) { said.push(f); assert.ok(held < 2 && seen, `floor ${f}: ${held.toFixed(2)} s, seen ${seen}`); }
     assert.ok(r.p.y > cam().y + 40 && r.p.y <= cam().y + cam().viewportHeight, `floor ${f}: he is in the picture again: ${Math.round(r.p.y - cam().y)} of ${Math.round(cam().viewportHeight)}`);
   }

@@ -11,12 +11,14 @@ import { DOT_LINES } from './dotLinesData.ts';
 import { DOT_HINTS } from './finds.ts';
 import { setDifficulty } from './difficulty.ts';
 import { validateStage } from './levelCheck.ts';
+import { seenAfter } from './pieces/index.ts';
 import type { RisePiece } from './pieces/risePiece.ts';
 import { levelConfig, RealPlay } from './realPlay.ts';
 import { riseYs, type RiseRow } from './riseHeat.ts';
 import { riseRides } from './riseReach.ts';
 import { stageBackdropStem } from './stageBackdrops.ts';
 import { generateStage } from './stageGenerator.ts';
+import type { StagePiece } from './stagePiece.types.ts';
 import { stageLine } from './wayside.ts';
 
 const ID = '9-2', SETS = ['normal', 'easy'] as const, words = (s: string) => s.split(/[\s\u00a0]+/).length;
@@ -42,7 +44,7 @@ test("her line about the oven belongs to the balcony: every floor out there lies
 const open = (s: 'normal' | 'easy', f: number, x: number) => { setDifficulty(s); const r = new RealPlay(ID, 1), R = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'rise') as unknown as RisePiece; for (let k = 0; k < 10; k++) r.frame({}); Object.assign(r.p, { x, y: R.ys[f], vx: 0, vy: 0, grounded: true }); for (let k = 0; k < 6; k++) r.frame({}); return { r, R, got: () => !(r.e as unknown as { collectibles: Array<{ findId?: string; collected?: boolean }> }).collectibles.some((q) => q.findId === 'w9_note' && !q.collected) }; };
 test("World 9's note lies under the ocelot's window: he walks to it on the floor there and has it by touching it, no heart lost, and may stand by it as long as he likes and still gets on", () => {
   for (const s of SETS) {
-    const row = rowOf(s), F = row.seat! - 1, note = LEVEL_92.layouts[0][s].beats[0].finds![0]; assert.equal(note.floor, riseYs(row)[F]); assert.ok(/^tp+$/.test(row.floors[F - 1].cells), 'the only way through that floor is at its left end, and the note at its right');
+    const row = rowOf(s), F = row.seat! - 1, note = LEVEL_92.layouts[0][s].beats[0].finds![0]; assert.equal(note.floor, riseYs(row)[F]); assert.equal(seenAfter((new RealPlay(ID, 1).e as unknown as { pieces: StagePiece[] }).pieces), 'world', 'and is drawn over the wall behind it'); assert.ok(/^tp+$/.test(row.floors[F - 1].cells), 'the only way through that floor is at its left end, and the note at its right');
     const { r, R, got } = open(s, F, row.x + 70), hp = r.p.hp; assert.ok(!got(), 'from where he comes up he has to walk to it');
     for (let k = 0; k < 30 * 5 && !got(); k++) r.frame({ right: true }); assert.ok(got(), s); assert.equal(R.at, F);
     for (let k = 0; k < 30 * 20; k++) r.frame({}); assert.equal(r.p.hp, hp); assert.ok(R.at === F || R.at === F - 1, `after 20 s by it he is on floor ${R.at}`);
@@ -55,7 +57,10 @@ test('it is off the shortest way: a sure hand goes from the start to the door, b
   for (const s of SETS) { let has = false; const q = handRun(ID, s, 'quick', 1, (r) => { has ||= !(r.e as unknown as { collectibles: Array<{ findId?: string; collected?: boolean }> }).collectibles.some((c) => c.findId === 'w9_note' && !c.collected); }); assert.ok(q.out, q.at); assert.equal(q.hearts, 0); assert.equal(has, false); }
   assert.match(DOT_HINTS.w9_note, /^Rising Heat\. .*window/); setDifficulty('normal');
 });
-test("Dot's line is there from the first step, and goes with his first hole", () => {
+test("Dot's line is said to whoever stands where he came in, both settings, once he has arrived; and not to one who has made his hole first (it was laid, and never said: the toy page has a line of its own)", () => {
+  type Said = { proto: { hints: Array<{ text: string; shown?: boolean }> }; arriving: unknown; pieceHost: { moment(n: string): void } };
+  for (const s of SETS) for (const first of [false, true]) { setDifficulty(s); const r = new RealPlay(ID, 1), e = r.e as unknown as Said, line = e.proto.hints.find((q) => q.text === WORDS_92.dot)!; if (first) e.pieceHost.moment('rise:hole'); for (let k = 0; k < 300 && (e.arriving || k < 30); k++) r.frame({}); assert.equal(!!line.shown, !first, `${s}, ${first ? 'his hole first' : 'he stands'}`); }
+  setDifficulty('normal');
   const say = layout92('normal').beats[0].says![0]; assert.equal(say.text, WORDS_92.dot); assert.equal(say.unless, 'rise:hole'); assert.ok(say.x <= LEVEL_92.layouts[0].normal.spawn.x);
 });
 test('planted: the way up is the row\'s: a floor of plain rock, or a high roof with no line under it, leads nowhere, and the level check says so', () => {

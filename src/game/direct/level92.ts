@@ -18,6 +18,6 @@ export function layout92(s: Setting): DirectLayout {
   return { ...l, beats: [{ ...b,
     finds: [{ id: 'w9_note', x: right - IN, floor: ys[row.seat! - 1] }],
     // (it goes with his first hole: he is to look up, and nothing lies over what comes down)
-    says: [{ x: l.spawn.x, text: WORDS_92.dot, teach: true, unless: RISE_MOMENTS.hole, band: [ys[1], ys[0]] }] }] };
+    says: [{ x: l.spawn.x, text: WORDS_92.dot, teach: true, unless: RISE_MOMENTS.hole, band: [ys[0] - 10, ys[0] + 120] /* (a line's band is asked of his box's foot, a body lower than where he stands) */ }] }] };
 }
 export const LEVEL_92: DirectLevel = { id: '9-2', layouts: [{ normal: layout92('normal'), easy: layout92('easy') }] };
