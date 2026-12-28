@@ -15,7 +15,7 @@
  *   the peak, and down   belly to belly, each fall longer; a rock in the middle of it that only a full throw gets him over; the cub he helped lies there by its mother; into the pool. The last stick stays beside it, small and burnt, with one green leaf (9-9)
  */
 import { BELLY, type BellyRow } from '../stick.ts';
-import type { DirectLayout, Floor, Setting } from './lay.ts';
+import type { DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
 
 /** the ground, deep enough under the peak. (No rock that stands up out of lower ground is narrower than 270 px: a wall's picture is 230 wide and stands out behind a narrower one, protoArt.ts drawWallArt) */
 const G = 2820;
@@ -60,7 +60,7 @@ export function pepperLayout(set: Setting): DirectLayout {
   ];
   bellies.push({ x: T.cub, y: G - T.steps[2][2], size: 0.5, helped: bellies.findIndex((q) => q.x === T.cubHot) }, ...T.steps.slice(-1).map((q) => ({ x: q[3], y: G - q[2] })));
   return {
-    width: W, height: G + 300, spawn: { x: T.spawn, floor: G }, exit: { x: T.exit, floor: G - T.low[2] }, gray: true, uprightFeet: 0.7,
+    width: W, height: G + 300, spawn: { x: T.spawn, floor: G }, exit: { x: T.exit, floor: G - T.low[2] }, gray: true, uprightFeet: 0.7, doorSays: 'Cool feet at last.',
     // (sideways, at the foot of each wall the picture looks up, as far as he stays whole in it: bare rock filled half of it, and nothing said how far up it goes; READ-2 and the stranger)
     landUp: [T.step[0], T.rest[0], T.restB[0], T.restS[0], T.block[0], T.top[0], T.restU[0], T.one.hot[1], T.four.rest[0], T.four.shelf[0], T.peak[0], T.rock[0]].map((x) => ({ x0: x - 640, x1: x + 60, up: 170 })),
     stick: {
@@ -87,3 +87,9 @@ export function pepperLayout(set: Setting): DirectLayout {
     ],
   };
 }
+/** a rock he flies under goes on up out of the picture, so far (px): its top in sight, with flowers on it, it hung in the air (a rock does not float: Matt's rule) */
+const SKYWARD = 900;
+/** ... and in World 9's paint: the pink dawn, its black columns, ART-W6's stick, trees and hot plates (w9Paint.ts) */
+export const pepperPaintLayout = (s: Setting): DirectLayout => { const { gray: _gray, ...l } = pepperLayout(s); return { ...l, lean: true as const, beats: l.beats.map((b) => ({ ...b, floors: b.floors?.map((q) => (q.roof ? { ...q, y: q.y - SKYWARD, thin: q.thin! + SKYWARD } : q)) })) }; };
+/** 9-1 in its place (world9.ts): the painted one */
+export const LEVEL_91: DirectLevel = { id: '9-1', layouts: [{ normal: pepperPaintLayout('normal'), easy: pepperPaintLayout('easy') }] };

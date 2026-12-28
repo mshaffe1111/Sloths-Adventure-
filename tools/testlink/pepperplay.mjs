@@ -15,7 +15,7 @@ await new Promise((r) => srv.listen(0, '127.0.0.1', r));
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] }); let bad = 0;
 const G = T.y, HIGH = [...T.steps.map((q) => q[3]), T.basin], g = T.two.gorge;
 /** a place that wants a tree: its soft earth, the ground there, the ground he must get up to, and from where on he is over (level91.ts) */
-const EASY = !!arg('easy', ''), CLIMBS = [[T.gapLow, T.wall - T.gapDeep, T.wall, T.gap[1]], ...(EASY ? [] : [[T.gapULow, T.wall - T.gapDeep, T.wall, T.gapU[1]]]), [T.beds[3], 0, T.wall, T.top[0]], [T.two.low, T.two.up - T.two.deep, T.pillar.up, g[1]], [T.two.bed, T.two.up, T.pillar.up, g[0]], [T.bed2.low, T.bed2.up - T.bed2.deep, T.three.up, T.bed2.gorge[1]], [T.four.bed, T.four.up, T.four.wall, T.four.shelf[0]]];
+const EASY = !!arg('easy', ''), CLIMBS = [...(EASY ? [[T.gapLow, T.wall - T.gapDeep, T.wall, T.gap[1]]] : [[T.bedR, T.wall, T.wall, T.gap[0] - 90], [T.gapULow, T.wall - T.gapDeep, T.wall, T.gapU[1]]]), [T.beds[3], 0, T.wall, T.top[0]], [T.two.low, T.two.up - T.two.deep, T.pillar.up, g[1]], [T.two.bed, T.two.up, T.pillar.up, g[0]], [T.bed2.low, T.bed2.up - T.bed2.deep, T.three.up, T.bed2.gorge[1]], [T.four.bed, T.four.up, T.four.wall, T.four.shelf[0]]];
 for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 390]].filter((q) => !arg('only', '') || q[0] === arg('only', ''))) for (const who of arg('who', 'late,child,steady,holds').split(',')) {
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), page = await ctx.newPage(), errs = [];
   page.on('pageerror', (e) => errs.push(e.message.slice(0, 160)));

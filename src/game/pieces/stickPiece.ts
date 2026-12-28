@@ -9,6 +9,7 @@ import { PHYS } from '../physics.ts';
 import { speedFor } from '../sneeze.ts';
 import { BELLY, ENOUGH, ENOUGH2, JOINS, NESTLE, gaspOf, FRIEND, FULL, HEAD, SHADE, ROLLS, STICK, airOf, riseOf, bellyRise, bodyOf, friendAt, newStick, shareOf, stepStick, HOME, homeAt, homeLong, wayHome, type HomeHop, type StickLaid, type StickRun } from '../stick.ts';
 import { drawBasin, drawBasinFront, drawBellyTurned, drawCarried, drawEarth, drawOnStick, drawShade, drawSprout, drawStanding, drawTree, pegUp, stampChip, stampPuff, warmStick } from '../stickArt.ts';
+import { askLookback } from '../heatArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 
 /** a tree: how long it grows (s); how tall and wide from a stump and from a whole stick (px); he takes a stick this near (off a tree: anywhere under its crown), this soon after it stands */
@@ -129,7 +130,7 @@ export class StickPiece implements StagePiece {
     this.air = (row.bellies ?? []).map((q) => (q.breath ? airOf(q.breath, 0) : 1));
     this.heads = (row.bellies ?? []).map((q, i) => { if (q.seeks !== undefined) return q.seeks < q.x ? -1 : 1; const h = hot.find((o) => q.x > o.x0 && q.x < o.x1 && Math.abs(o.y - q.y) < 12); return h && h.x1 - q.x < 125 ? -1 : h && q.x - h.x0 < 125 ? 1 : i % 2 ? -1 : 1; });
   }
-  settle() { warmStick(); }
+  settle() { warmStick(); askLookback(); }
   inHands() { return this.run.has || this.thrown; }
   offGround() { return this.run.on; }
   get share() { return shareOf(this.run, this.hots); }

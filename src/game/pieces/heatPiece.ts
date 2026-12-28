@@ -6,7 +6,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import { inW9, wearW9 } from '../w9Paint.ts';
 import { sound } from '../audio.ts';
 import { HEAT, HEAT_MOMENTS, coolFloors, coolX, inCool, nextCool, type HeatDoor, newHeatRun, onHot, paceOf, stepHeat, type CoolRow, type HeatEvent, type HeatRun, type HotRow } from '../heatGround.ts';
-import { askHeat, drawCool, drawHot, drawHotHim, drawFootSteam, drawPatch, drawShimmer, drawSteam, hotFoot, warmHeat } from '../heatArt.ts';
+import { TURNS, askHeat, drawCool, drawHot, drawHotHim, drawFootSteam, drawPatch, drawShimmer, drawSteam, hotFoot, warmHeat } from '../heatArt.ts';
 
 /** stretches said for one step: the rows are kept and used again, nothing is made in play */
 class Said {
@@ -72,7 +72,8 @@ export class HeatPiece implements StagePiece, HeatDoor {
     if (ev === 'sits') { p.vx = 0; this.fans = 0; sound.playLand(0.5); host.moment?.(HEAT_MOMENTS.sat); }
     // (the leaf is heard three times while he fans)
     if (r.sits > 0 && p.vy < 0) p.vy = 0;
-    if (r.sits > 0 && this.turned && r.sits < HEAT.sit * 0.55) p.facing = this.turned;
+    // (his back to where he looks)
+    if (r.sits > 0 && this.turned && r.sits < HEAT.sit * TURNS) p.facing = this.turned > 0 ? -1 : 1;
     if (r.sits > 0 && !this.turned) { const n = Math.floor(((HEAT.sit - r.sits) / HEAT.sit) * 4); if (n > this.fans) { this.fans = n; sound.playGlide(1); } }
     // (each foot that comes down on it, a small hiss)
     if (burns && r.heat >= HEAT.hops && r.sits <= 0) { const f = hotFoot(r.heat, host.t).foot; if (f !== this.foot && this.foot >= 0) sound.playHiss(0); this.foot = f; } else this.foot = -1;
@@ -87,7 +88,7 @@ export class HeatPiece implements StagePiece, HeatDoor {
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, x0 = v.x - 40, x1 = v.x + v.w + 40;
     if (layer === 'front' && this.show) drawShimmer(ctx, this.show.at, (host.t - this.show.t) / HEAT.shimmer);
-    if (layer === 'front') { drawSteam(ctx, host.player, this.run, host.t, !!this.turned); return; }
+    if (layer === 'front') { drawSteam(ctx, host.player, this.run, host.t); return; }
     for (const h of this.hots) if (h.x1 > x0 && h.x0 < x1 && h.y > v.y - 60 && h.y < v.y + v.h + 120) drawHot(ctx, h, host.t, x0, x1, this.cools, this.coolNows.rows);
     for (const h of this.hotNows.rows) if (h.x1 > x0 && h.x0 < x1) drawHot(ctx, h, host.t, x0, x1, this.cools, this.coolNows.rows);
     for (const c of this.coolNows.rows) if (c.x1 > x0 && c.x0 < x1) drawPatch(ctx, c);

@@ -260,7 +260,7 @@ test('she sleeps in a small tree\'s shade on the earth before the wall, and he o
 test('he who lies on the earth before the wall: a tree near him and he goes there; or he has had enough of who jumps on him', () => {
   for (const way of ['tree', 'jumps'] as const) {
     const q = pepperToy('normal'), i = q.k.row.bellies!.findIndex((b) => b.yields !== undefined), o = q.k.big[i];
-    if (way === 'tree') bed(q, 2); else { q.sim.frame({}); q.sim.stand(T.inWay, T.y - 60); }
+    if (way === 'tree') bed(q, 2); else { q.sim.frame({}); q.sim.stand(T.inWay, T.y - 60); q.k.cool = { x: T.standF, y: T.y }; }
     for (let j = 0; j < 420; j++) q.sim.frame({});
     assert.ok(o.x < T.beds[3][0] + 1, `${way}: ${o.x}`); assert.equal(o.snug, way === 'tree');
   }
@@ -326,13 +326,13 @@ test('without a stick he does not sit and fan himself: he looks round and trots 
     const { sim, k } = pepperToy('normal'), heat = (sim.e as unknown as { pieces: Array<{ kind: string; sits: boolean }> }).pieces.find((q) => q.kind === 'heat')!;
     sim.frame({}); sim.frame({}); sim.stand(x, y); k.cool = { x: home, y: hy };
     let sat = 0, trots = 0, back = 0, jump = 0, was = x;
-    for (let i = 0; i < 300 && !(trots && !k.holdsHim()); i++) { if (!trots) k.run.has = false; sim.frame({ right: heat.sits || k.holdsHim() }); if (heat.sits) { sat++; if (sat > 30) back += sim.p.facing < 0 ? 0 : 1; } if (k.holdsHim()) { trots++; jump = Math.max(jump, Math.abs(sim.p.x - was)); } was = sim.p.x; }
+    for (let i = 0; i < 300 && !(trots && !k.holdsHim()); i++) { if (!trots) k.run.has = false; sim.frame({ right: heat.sits || k.holdsHim() }); if (heat.sits) { sat++; if (sat > 30) back += sim.p.facing > 0 ? 0 : 1; } if (k.holdsHim()) { trots++; jump = Math.max(jump, Math.abs(sim.p.x - was)); } was = sim.p.x; }
     const end = sim.p.x; for (let i = 0; i < 45 && !k.run.has; i++) sim.frame({});
     return { sat, trots, back, jump, end, has: k.run.has, hp: sim.p.hp };
   };
   // out of the gorge on his stairs, over its lip, along hot ground: to the sticks
   const a = go(T.two.gorge[0] + 75, T.y - T.two.up + T.two.deep, T.two.stand, T.y - T.two.up);
-  assert.ok(a.sat > 30 && a.back === 0, 'he looks the way he will go');
+  assert.ok(a.sat > 30 && a.back === 0, 'he looks over his shoulder the way he will go: his back is to it');
   assert.ok(a.trots > 20 && a.trots <= (HOME.most + 0.3) * 30 && a.jump < 25, `${a.trots} steps, the longest ${a.jump}`);
   assert.ok(Math.abs(a.end - T.two.stand) < 20 && a.has && a.hp === 5, JSON.stringify(a));
   // (the rock he took his last ones on is too high for him)
@@ -345,4 +345,25 @@ test('his way home: runs on the flat, leaps a gap, hops up what he can; nothing 
   const n = homeLong(w); assert.equal(n, 900);
   for (let i = 0; i <= 900; i += 10) { const q = homeAt(w, i); assert.equal(Math.round(q.x), 1000 - i); assert.ok(q.y <= 100.01 && q.y >= 100 - HOME.over - 0.01); }
   assert.ok(wayHome(600, 220, 100, 100, f)); assert.equal(wayHome(1000, 100, 1300, -40, f), null);
+});
+
+test('on Normal one place asks him to think ahead: after the low roof soft earth, no sticks; who passes it with nothing left comes back to it, a tree there; on Easy sticks stand there and the hot table has a cool foot', () => {
+  const n = pepperToy('normal'), e = pepperToy('easy'), near = (q: typeof n) => q.k.row.stands!.some((s) => Math.abs(s.x - T.standR) < 200);
+  assert.ok(!near(n) && near(e));
+  const hot = (q: typeof n) => q.sim.stage.hotGround!.some((h) => h.y === T.y && h.x0 <= T.standF && h.x1 >= T.standF);
+  assert.ok(hot(n) && !hot(e) && n.k.row.stands!.some((s) => s.x === T.standF));
+  // (past the gap, his last ones far behind: the earth he ran by)
+  n.sim.frame({}); n.sim.frame({}); n.sim.stand(T.hotU[0] + 700, T.y - T.wall); n.k.cool = { x: T.stand5, y: T.y - T.wall };
+  let was = 0; for (let i = 0; i < 400 && !n.k.run.has; i++) { n.sim.frame({}); if (n.k.holdsHim()) was = i; }
+  assert.ok(was > 0 && n.k.run.has && n.k.trees.length === 1 && Math.abs(n.sim.p.x - n.k.trees[0].x) < 110 && n.k.trees[0].x > T.bedR[0] && n.k.trees[0].x < T.bedR[1], `${n.sim.p.x}`);
+});
+test('the game shut at a flag where no sticks stand, and opened again: he has one in his hands', () => {
+  const { sim, k } = pepperToy('normal'); sim.stand(T.bedR[0] - 28, T.y - T.wall); k.cool = null; k.run.has = false;
+  sim.frame({}); sim.frame({}); assert.ok(k.run.has);
+  const b = pepperToy('normal'); b.sim.frame({}); b.sim.frame({}); assert.ok(!b.k.run.has, 'not at the start');
+});
+test('nothing in his hands, sticks only up on the wall, and he pushes at it from cool stone: he goes back for one himself', () => {
+  const { sim, k } = pepperToy('normal'); sim.frame({}); sim.frame({}); sim.stand(T.one.hot[1] - 20, T.y - T.one.up); k.cool = { x: T.standV, y: T.y - T.wall }; k.run.has = false;
+  for (let i = 0; i < 260 && !k.run.has; i++) sim.frame({ right: true });
+  assert.ok(k.run.has && Math.abs(sim.p.x - T.standV) < 120, `${sim.p.x}`);
 });
