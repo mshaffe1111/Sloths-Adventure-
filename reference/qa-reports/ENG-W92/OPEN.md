@@ -1,4 +1,4 @@
-# 9-2 Rising Heat: where it stands and what is open (ENG-W5G, Sun 12-27, 9:55 PM ET)
+# 9-2 Rising Heat: where it stands and what is open (ENG-W5G, Sun 12-27, 9:52 PM ET)
 
 The gray level is through: the lead sent it to paint at 8:26 PM. ART-W6's first paint (50f46e6a5) is laid under it, page `--toy w92p`; pictures in `paint-1/`. **Nothing of this goes to Matt yet:** the look is not right (the lead, 9:10 PM), and ART-W6 paints it whole now.
 
@@ -20,7 +20,7 @@ Shut in for good on a whole floor (READ-2); beside his line the floor gave and s
 Checks that hold it: `src/game/riseRooms.test.ts` (every room, every set of holes, every place he can stand: a way on or back; nobody in a room waits for him).
 
 ## Open, in this order
-1. **Light shafts** (the lead, 9:25 PM): each hole he breaks throws noon light down the wall to the next whole floor, longer as the next one breaks. NOT begun. What is needed is there already: `run.holes`, `openAt`; the foot is the next floor that is whole in that column. One soft picture stretched, nothing built per frame. ART-W6 wants to draw it (9:58 PM). Care: in the rooms where the light through the roof IS the answer (floors 13 to 16, 16 to 23, 37 to 41) his own beams must look different from `drawDay`, or they say "there".
+1. **Light shafts** (the lead, 9:25 PM): each hole he breaks throws noon light down the wall to the next whole floor, longer as the next one breaks. NOT begun. What is needed is there already: `run.holes`, `openAt`; the foot is the next floor that is whole in that column. One soft picture stretched, nothing built per frame. ART-W6 wants to draw it. Care: in the rooms where the light through the roof IS the answer (floors 13 to 16, 16 to 23, 37 to 41) his own beams must look different from `drawDay`, or they say "there".
 2. **The wall's two heights:** my proposal: floor 13 (y 5760) and floor 24 (y 3720, right over the flag at the rest).
 3. **Windows,** 120 high, left side, all in high storeys, out of reach, where his line stands on the right: y 7130 to 7250 (between floors 5 and 6), 5815 to 5935 (12 and 13), 2460 to 2580 (30 and 31), 1280 to 1400 (36 and 37). By the data, not tried in a picture. Not between 13 and 23: there every light is a hint; and none near floor 23 and 24 on the left, where the real way out is.
 4. **The ocelot's new measure** (belly 140, forepaw 88 to the right, 126 over the floor, 135 under it): NOT checked in play. By the data: he is stuck on floor 8 in whichever column Pokey makes the line, so also in the right one, where the wall is 70 from his middle: turn him round there. The same for the friend on floor 36 (right column). Pokey stands beside him on floor 7, no nearer than 81 px to his middle. To check: that he gets by, and that the legs hide no edge or petal.

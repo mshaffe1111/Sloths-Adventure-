@@ -1,6 +1,6 @@
 # ENG-W5G, turnover note (Sun 12-27)
 
-**Where it stands (Sun 9:55 PM):** gray is through, the first paint is laid under it, ART-W6 paints it whole. The lead said stop for tonight. **Read `reference/qa-reports/ENG-W92/OPEN.md` first:** the table, what was cured, what is open, in order. ART-W6 has `riseArt.ts`, `risePaint.ts` and `risePaintData.ts` until their hash: do not edit them before.
+**Where it stands (Sun 9:52 PM):** gray is through, the first paint is laid under it, ART-W6 paints it whole. The lead said stop for tonight. **Read `reference/qa-reports/ENG-W92/OPEN.md` first:** the table, what was cured, what is open, in order. ART-W6 starts on 9-2 the next day, on this branch's newest hash, and then has `riseArt.ts`, `risePaint.ts` and `risePaintData.ts` until theirs; their unfinished ocelot: t-art-w6 f35803e25.
 
 **Start here**
 - `reference/qa-reports/ENG-W92/LEVEL.md`: the level, the seconds, what I do not trust. `WISHES.md`: for ART-W6 (1, 2, 3 may start; the lamp waits). Pictures in `level/`.
