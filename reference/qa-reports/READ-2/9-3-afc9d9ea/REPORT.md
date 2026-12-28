@@ -30,3 +30,8 @@ Version afc9d9ea0 (t-eng-w9fire, toy w93). Sunday 12/27, 6:59 PM ET.
 - The pairs of fire, low first and later high first: a good step up, and fair. The glow always showed in time.
 
 The logs of the plays are in plays/.
+
+## Added 7:05 PM: two cures checked at e72dc8902 (only these two, not the whole level; set down by script, Normal)
+- **Point 1, the knots: cured.** Knot at x 4450: 12 of 12 walks to the right held and 7 of 7 to the left. Knot at x 1500: held on each crossing (three to the right, one to the left).
+- **The fallen crust at the knot: cured.** The last piece of bark beside the knot no longer burns, so he always has something to come up on (still 14). Tap, then walk right, and he is over.
+- Points 2 (the last coal) and 3 (Easy rides) are not touched in this version, so the verdict stays **NOT YET**.
