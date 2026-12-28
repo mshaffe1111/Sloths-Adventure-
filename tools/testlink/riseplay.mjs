@@ -88,6 +88,8 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
     const outs = []; let looks = 0, outside = 0, worst = 0, lastX = q.x, lastY = q.y, lastT = q.t, longest = 0, where = '', was = q.log.length, secs = [];
     for (const end = Date.now() + cap * 1000; ; await wait(16)) {
       q = await S();
+      // (he has walked on to the note: it lies open over the picture, and he closes it)
+      if (game && !got.has('note') && !(await page.evaluate(() => window.__toy.engine().collectibles.some((c) => c.findId === 'w9_note' && !c.collected)))) { const x = page.locator('button:has-text("Close"):visible').first(); if (await x.count()) { await lift(); await wait(600); await once('note'); await x.tap(); await wait(400); console.log(`  ${name}: he found the note, floor ${q.at}`); continue; } }
       if (q.g && Math.abs(q.y - q.ys[top]) < 4) break;
       if (Date.now() > end) throw new Error(`${name}: ${cap} s and still at ${JSON.stringify({ ...q, log: q.log.slice(-12) })}`);
       if (q.hp < hpWas) { console.log(`  ${name}: a heart at ${(q.t - t0).toFixed(1)} s, floor ${q.at}, x ${Math.round(q.x)}, after ${q.log.slice(-4).join(' ')}`); await once(`heart-${q.at}`); } hpWas = q.hp;
