@@ -201,9 +201,17 @@ export const TUNING = {
    */
   vineFlickMs: 480,
   /** … rising at least this far (px) … */
-  vineFlickRise: 30,
+  vineFlickRise: 18,
   /** … at no less than this speed over the whole touch (px per ms) */
-  vineFlickSpeed: 0.4,
+  vineFlickSpeed: 0.3,
+  /** a finger lies still while it stays within this (px) for so long (ms); a thumb trembles a px or two as it lies (the lead, 12-28: a resting thumb pulled up and over let go of a vine one time in two) */
+  laidPx: 5,
+  laidMs: 90,
+  /** ... and on a liana it has pumped once it has gone this far to and fro (px): its rests are the turns of the swing */
+  pumpedPx: 40,
+  /** ... and one that goes far over to the side there must rise as far (px), and go as quick (px per ms), as ever */
+  sweepRise: 30,
+  sweepSpeed: 0.4,
   /** a second jump that has just fired locks the next for this long (the engine needs a frame to know it was used) */
   airLockMs: 160,
   /**
@@ -301,7 +309,7 @@ export const TUNING = {
 export const SENSITIVITY = { min: 0.75, max: 1.35 };
 const DISTANCES = [
   'moveDead', 'reanchor', 'jumpDy', 'duckDy', 'flickPx', 'dragPx', 'tapPx', 'holdPx', 'jabCancelPx', 'nudgeTapPx', 'edgeMovePx', 'slideUpPx',
-  'airUpPx', 'airJumpDy', 'pumpDown', 'pumpUp', 'vineClimbedPx', 'vineFlickRise', 'earlyDragPx', 'liftFlickPx', 'tapRisePx', 'groundJumpPx',
+  'airUpPx', 'airJumpDy', 'pumpDown', 'pumpUp', 'vineClimbedPx', 'vineFlickRise', 'sweepRise', 'laidPx', 'pumpedPx', 'earlyDragPx', 'liftFlickPx', 'tapRisePx', 'groundJumpPx',
   'trunkSidePx', 'sideGoPx', 'overPx', 'ownPx', 'takePx', 'takeFromPx', 'takeDuckPx', 'restPx',
 ] as const;
 const AT_ONE = Object.fromEntries(DISTANCES.map((k) => [k, TUNING[k]])) as Record<(typeof DISTANCES)[number], number>;
@@ -420,6 +428,11 @@ interface Finger {
   /** its flick is over: till it has rested once, its arc is that flick's, and no push */
   arc?: boolean;
   /** where it last rested, or its climb began or ended: on a climb a push sideways is told by its way from there (sidePush) */
+  /** (ENG-W5D) where and when it last LAY STILL (`laidPx` in `laidMs`), and all its sideways travel by then: a quick stroke is timed from there, not from when the thumb was put down */
+  lx: number;
+  ly: number;
+  lt: number;
+  lsx: number;
   rx: number;
   ry: number;
   /** since when it has been a push from there (NaN: it is none) */
@@ -607,7 +620,7 @@ export class TouchGestures {
     if (this.fingers.has(id)) return;
     this.takesHold();
     if (this.fingers.size) this.roseFirst();
-    const f: Finger = { id, role: 'pending', x0: x, y0: y, x, y, t0: t, ax: x, ay: y, consumed: false, jumped: false, ducked: false, hist: [{ t, y, x }], trail: [{ t, x, y }], tapT0: t, pk: y, tr: y, early: false, megaDone: false, lowY: y, lowX: x, riseT0: NaN, sx: 0, airDown: this.canAir(), trX: x, jx: x, fe: NaN, upTo: NaN, ox: NaN, drag: 0, bx: x, tx: x, tv: 0, lvT: NaN, lvX: x, px: x, py: y, rx: x, ry: y, sideT: NaN, deep: Math.min(x, this.width() - x) };
+    const f: Finger = { id, role: 'pending', x0: x, y0: y, x, y, t0: t, lx: x, ly: y, lt: t, lsx: 0, ax: x, ay: y, consumed: false, jumped: false, ducked: false, hist: [{ t, y, x }], trail: [{ t, x, y }], tapT0: t, pk: y, tr: y, early: false, megaDone: false, lowY: y, lowX: x, riseT0: NaN, sx: 0, airDown: this.canAir(), trX: x, jx: x, fe: NaN, upTo: NaN, ox: NaN, drag: 0, bx: x, tx: x, tv: 0, lvT: NaN, lvX: x, px: x, py: y, rx: x, ry: y, sideT: NaN, deep: Math.min(x, this.width() - x) };
     // at a side edge: nothing until it moves (CT-16)
     if (x < TUNING.edgePx || x > this.width() - TUNING.edgePx) {
       f.role = 'ignored';
@@ -696,6 +709,8 @@ export class TouchGestures {
       f.lowX = x;
       f.riseT0 = NaN;
     }
+    // (nothing reported so long: it lay where it was. A browser keeps a finger's first 15 px to itself, and then hands them over in one)
+    if (t - lastT >= TUNING.laidMs) { f.lx = f.x; f.ly = f.y; f.lt = t - 34; f.lsx = f.sx; }
     f.sx += Math.abs(x - f.x);
     f.x = x;
     f.y = y;
@@ -704,6 +719,7 @@ export class TouchGestures {
     const b4 = f.trail[f.trail.length - 1];
     if (f.jumped && t > b4.t && t - f.fe < TUNING.overMs && (b4.y - y) / (t - b4.t) >= TUNING.riseSpeed) { f.fe = t; f.ox = NaN; }
     f.trail.push({ t, x, y });
+    if (this.liesNow(f)) { f.lx = x; f.ly = y; f.lt = t; f.lsx = f.sx; }
     if (f.role === 'mover' && f.jumped && !f.curl && t > b4.t && t - f.fe < TUNING.creepMs) this.bendsHome(f, b4, t);
     while (f.trail.length > 2 && t - f.trail[0].t > TUNING.duckTrailMs) f.trail.shift();
     f.deep = Math.max(f.deep, Math.min(x, this.width() - x));
@@ -840,13 +856,19 @@ export class TouchGestures {
    *    second, control test 2026-10-26) did nothing, or punched.
    */
   private moverFlickOnLift(f: Finger, t: number) {
-    const dx = f.x - f.x0;
-    const rise = f.y0 - f.y;
-    const el = Math.max(1, t - f.t0);
-    if (this.vine()) {
+    // (on a vine the stroke begins where the thumb last lay still: it may have rested there as long as it liked)
+    // (on a liana only of a thumb that has not pumped yet: one that rests at the turn of its swing, sweeps on and lifts, steers still)
+    const onVine = this.vine();
+    const lay = onVine && !(this.env?.onSwing?.() && f.lsx > TUNING.pumpedPx);
+    const dx = f.x - (lay ? f.lx : f.x0);
+    const rise = (lay ? f.ly : f.y0) - f.y;
+    const el = Math.max(1, onVine ? this.endsAt(f, t) - (lay ? f.lt : f.t0) : t - f.t0);
+    if (onVine) {
+      // (far over to the side on a liana, it may be one sweep of the swing that bows up)
+      const sweeps = !!this.env?.onSwing?.() && Math.abs(dx) > rise * TUNING.vineLeapMaxSlant;
       if (
-        el <= TUNING.vineFlickMs && rise >= TUNING.vineFlickRise && Math.abs(dx) >= rise * TUNING.leanSlant &&
-        f.sx <= Math.abs(dx) * 1.3 && Math.hypot(dx, rise) / el >= TUNING.vineFlickSpeed &&
+        el <= TUNING.vineFlickMs && rise >= (sweeps ? TUNING.sweepRise : TUNING.vineFlickRise) && Math.abs(dx) >= rise * TUNING.leanSlant &&
+        f.sx - (lay ? f.lsx : 0) <= Math.abs(dx) * 1.3 && Math.hypot(dx, rise) / el >= (sweeps ? TUNING.sweepSpeed : TUNING.vineFlickSpeed) &&
         // (and under 45 degrees over, where climbing strokes lean, the same test as a flick while the finger is down: a short climbing stroke
         // that lifted is a climb, CT-3)
         (Math.abs(dx) >= rise || this.vineLeans(dx, rise, Math.hypot(dx, rise) / el, rise / el))
@@ -1489,6 +1511,23 @@ export class TouchGestures {
     const tr = f.trail;
     for (let k = tr.length - 1; k > 0 && this.now - tr[k].t <= TUNING.restMs; k--) d += Math.hypot(tr[k].x - tr[k - 1].x, tr[k].y - tr[k - 1].y);
     return d < TUNING.restPx;
+  }
+
+  /** when its last stroke was over: it has only trembled since (laidPx). A thumb that stays on the glass a moment before it lifts was no slower for it */
+  private endsAt(f: Finger, t: number): number {
+    const tr = f.trail;
+    let k = tr.length - 1;
+    while (k > 0 && Math.abs(tr[k].x - f.x) <= TUNING.laidPx && Math.abs(tr[k].y - f.y) <= TUNING.laidPx) k--;
+    return k + 1 < tr.length ? tr[k + 1].t : t;
+  }
+  /** it has lain within laidPx for the last laidMs, however it trembled */
+  private liesNow(f: Finger): boolean {
+    const tr = f.trail;
+    for (let k = tr.length - 1; k >= 0; k--) {
+      if (Math.abs(tr[k].x - f.x) > TUNING.laidPx || Math.abs(tr[k].y - f.y) > TUNING.laidPx) return false;
+      if (this.now - tr[k].t >= TUNING.laidMs) return true;
+    }
+    return false;
   }
 
   /** the touch was quick and rose: not a tap (CT-9: an 18 px flick used to punch) */
