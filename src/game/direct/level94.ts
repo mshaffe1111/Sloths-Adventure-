@@ -50,21 +50,23 @@ export function level94Layout(s: Setting): DirectLayout {
   const rock = (x0: number, x1: number, y: number, thin?: number): Floor => ({ x0, x1, y, style: 'moss_stone', ...(thin ? { thin } : {}) });
   const beat = (name: string, x0: number, x1: number, b: Omit<Beat, 'name' | 'x0' | 'x1'>): Beat => ({ name, x0, x1, ...b }) as Beat;
   const flag = (x: number, floor: number) => ({ x, floor });
+  // (a stone on the way from one stand to the next, no two as wide: never a long walk with nothing in it; handMadePace.test.ts. The lead, 12-27)
+  const hop = (x: number, y: number, w: number) => rock(x, x + w, y - S94.stone, S94.stone);
   return {
     width: S94.width, height: F + 400, spawn: { x: S94.spawn, floor: F }, exit: { x: S94.door, floor: F }, gray: 'night', fall: 'heart',
     beats: [
       beat('1 low', 0, 920, {
-        floors: [rock(0, 960, F)], lampRoad: { stands: stands94(s), meets: MEETS_94, wayside: WAYSIDE_94, end: S94.width, back: 10262, mat: { x: 10200, floor: F } }, petals: [{ x: 1015, floor: F - 60, n: 1 }],
+        floors: [rock(0, 960, F), rock(960, 1070, F + 50)], lampRoad: { stands: stands94(s), meets: MEETS_94, wayside: WAYSIDE_94, end: S94.width, back: 10262, mat: { x: 10200, floor: F } }, petals: [{ x: 1015, floor: F - 60, n: 1 }],
       }),
       beat('2 high', 920, 1660, { floors: [rock(1070, 1660, F)], flags: [flag(1130, F)] }),
       beat('3 where I stand', 1660, 2320, { floors: [rock(1660, 2320, U), rock(2000, 2110, U - S94.stone, S94.stone)] }),
       beat('4 which of the two', 2320, 3180, { floors: [rock(2320, 3180, F), rock(2730, 2840, F - S94.stone, S94.stone)], flags: [flag(2400, F)], petals: [{ x: 3060, floor: F, n: 1 }, { x: 3220, floor: F - 30, n: 1 }] }),
-      beat('5 what I did', 3180, 3900, { floors: [rock(3180, RUN_94.x0, D)], flags: [flag(3290, D)] }),
-      beat('6 it is behind me', 3900, 4500, { flags: [flag(3980, D)] }),
-      beat('7 on the run', 4500, 7260, { floors: [rock(RUN_94.x0, RUN_94.x1, D - RUN_94.up), rock(RUN_94.x1, 7900, D)], flags: [flag(4560, D), flag(6620, D)] }),
+      beat('5 what I did', 3180, 3900, { floors: [rock(3180, RUN_94.x0, D), hop(3820, D, 140)], flags: [flag(3290, D)], petals: [{ x: 3890, floor: D - S94.stone, n: 1 }] }),
+      beat('6 it is behind me', 3900, 4500, { floors: [hop(4455, D, 80)], flags: [flag(3980, D)], petals: [{ x: 4495, floor: D - S94.stone, n: 1 }] }),
+      beat('7 on the run', 4500, 7260, { floors: [rock(RUN_94.x0, RUN_94.x1, D - RUN_94.up), rock(RUN_94.x1, 7900, D)], flags: [flag(4560, D), flag(6620, D)], petals: [{ x: 5385, floor: D - RUN_94.up, n: 1 }, { x: 6750, floor: D, n: 1 }] }),
       beat('8 the stair', 7260, 7900, { floors: [rock(7480, 7580, D - 60, 14), rock(7585, 7695, D - 120, 14)], flags: [flag(7280, D)], petals: [{ x: 7840, floor: D, n: 1 }] }),
-      beat('9 it goes first', 7900, 8520, { floors: [rock(7900, 8590, F)], flags: [flag(7930, F)] }),
-      beat('10 five, and they are mine', 8520, 9260, { floors: [rock(8590, 9260, U)], flags: [flag(8550, F)] }),
+      beat('9 it goes first', 7900, 8520, { floors: [rock(7900, 8590, F), hop(8350, F, 44)], flags: [flag(7930, F)] }),
+      beat('10 five, and they are mine', 8520, 9260, { floors: [rock(8590, 9260, U), hop(9070, U, 110)], flags: [flag(8550, F)] }),
       beat('11 the slow coal', 9260, S94.width, { floors: [rock(9260, S94.width, F)], flags: [flag(9320, F)], tapCoals: [coalRow(9580, F, { mat: 10200, tells: WORDS_94.tap })], petals: [{ x: 9290, floor: F - 40, n: 1 }] }),
     ],
   };
