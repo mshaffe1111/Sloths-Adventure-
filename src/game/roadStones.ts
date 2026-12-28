@@ -41,6 +41,8 @@ export function behindLegs(g: CanvasRenderingContext2D, tables: readonly RoadSto
   for (const q of near) for (const leg of LEGS[q.w]) { leg.forEach(([x, up], i) => (i ? g.lineTo(q.x + x, q.floor - up) : g.moveTo(q.x + x, q.floor - up))); g.closePath(); }
   g.clip('evenodd'); draw(); g.restore();
 }
+/** ONE THAT LEAPS sets out beside a table, never from under it: it would come up through the stone (READ-2, 12-28). From `from`, to the left, past the light's end: the nearest place on this side of every table on its way up */
+export const besideTables = (tables: readonly RoadStone[], end: number, from: number): number => tables.reduce((x, q) => (q.open && q.x + q.w > end && q.x < x + 20 ? Math.min(x, q.x - 26) : x), from);
 /** (a test) every picture's place */
 export const stonePlaces = (): Array<readonly [number, number, number, number]> => Object.values(AT);
 /** (a test) the near legs of a table so wide */

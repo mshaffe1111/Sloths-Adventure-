@@ -33,7 +33,7 @@ const minds = () => {
 (globalThis as { Path2D?: unknown }).Path2D ??= class { constructor() { return minds().ctx as unknown as object; } };
 // (nor any picture: one that is there at once, so that 9-4 is drawn in its paint)
 (globalThis as { Image?: unknown }).Image = class { onload: (() => void) | null = null; width = 1024; height = 512; set src(_: string) { this.onload?.(); } };
-const MINE = ['lampRoad', 'tapCoal', 'fire', 'emberBranch', 'stick'];
+const MINE = ['lampRoad', 'tapCoal', 'fire', 'emberBranch', 'stickInsect'];
 const draw = (e: { pieces: unknown; pieceHost?: unknown }) => {
   const host = (e as unknown as { pieceHost: PieceHost }).pieceHost, m = minds(), mine = (e.pieces as StagePiece[]).filter((q) => MINE.includes(q.kind));
   for (const q of mine) for (const l of q.layers) { q.draw!(m.ctx, l, host); assert.equal(m.seen.depth, 0, `${q.kind} ${l}: saved and not put back`); }

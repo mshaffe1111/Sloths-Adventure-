@@ -196,7 +196,7 @@ test('HE SAYS WHAT COMES: a hop brings a low one, and it gets into the small lan
 });
 test('IT IS BEHIND HIM: his lamps go out one by one, up to his back; he is held on both sides; it leaps over him; one from behind lights a lamp before him, one from before him a lamp behind; two are at him together wherever he stands; all burning, his lamps burn again', () => {
   for (const set of SETS) {
-    const s = ROADS[set][RING], o = road(set); at(o, RING, s.x0 - 60); for (let i = 0; i < 90; i++) o.r.frame({}); const q = o.R as unknown as { dusk: number | null; ready: boolean; over: { back: boolean } }; let n = 0; const hp = o.r.p.hp;
+    const s = ROADS[set][RING], o = road(set); at(o, RING, s.x0 - 60); (o.R as unknown as { shownEnd: number }).shownEnd = s.edge; /* (the light has long been here. He does not stand still before it: that begins it, NOBODY WAITS FOR NOTHING) */ const q = o.R as unknown as { dusk: number | null; ready: boolean; over: { back: boolean } }; let n = 0; const hp = o.r.p.hp;
     while ((q.dusk === null || !q.ready) && n++ < 90) { o.r.frame({ right: o.r.p.x < s.x0 + 100 }); if (q.dusk !== null) assert.ok(q.dusk <= s.behind! && q.dusk < o.r.p.x, 'it never comes over him'); assert.equal(o.R.fires.log.length, 0, 'nothing comes before it is dark behind him'); }
     assert.ok(q.ready && q.dusk === s.behind && q.over.back, `${set}: after ${n} steps`); assert.equal(o.R.heard.filter((e) => e === 'puff').length, 3, `${o.R.heard}`);
     for (let i = 0; i < 40; i++) o.r.frame({ left: true }); assert.ok(o.r.p.x >= s.behind!, `held on the left as well: ${o.r.p.x}`); const x = o.r.p.x;
@@ -297,6 +297,24 @@ test("A TABLE'S NEAR LEG IS SOLID: a coal is drawn with a hole just where the le
     assert.ok(seen(q.x + q.w / 2, y) && seen(q.x - 12, y) && seen(q.x + q.w + 12, y)); assert.ok(Math.min(...legs[1].map((p) => p[0])) - Math.max(...legs[0].map((p) => p[0])) >= 2 * FIRE.r);
     behindLegs(g, [{ ...q, open: undefined }], v, () => { drew++; assert.ok(!inside, 'a whole stone cuts nothing'); }); assert.equal(drew, 2);
   }
+});
+test('NOBODY WAITS FOR NOTHING: at every lamp of the road, both settings, whoever stops left of it, beside it or right of it, before the stand begins or in it, has something come, or ask him, within three seconds; and doing what is asked he lights them all from there, or a step on; who runs by before it begins nothing early; planted: not called, he stands there for ever', () => {
+  const R0 = ROAD as { stood: number }, first = (o: ReturnType<typeof road>, k: number, most: number) => { let n = 0; while (n++ < most * 30) { o.r.frame({}); if (o.R.fires.list.length || o.R.runs[k].asked || o.R.runs[k].play.t >= 0) return n / 30; } return Infinity; };
+  for (const set of SETS) for (const [k, s] of ROADS[set].entries()) if (!s.on) {
+    const floors = level94Layout(set).beats.flatMap((b) => b.floors ?? []), spots = [...s.lamps.filter((l) => !l.by).filter((_, i, a) => !i || i === a.length - 1).flatMap((l) => [-80, 0, 39].map((d) => l.x + d)), s.x0 - 1, s.x0 + 5, ...(s.behind === undefined ? [] : [s.behind + 1, s.behind + 30, s.behind + 45])].filter((x) => floors.some((f) => f.y === s.floor && x > f.x0 + 20 && x < f.x1 - 20) && !floors.some((f) => f.y < s.floor && f.y > s.floor - 90 && x > f.x0 - 20 && x < f.x1 + 20));
+    assert.ok(spots.length > 3, `${spots}`); for (const x of spots) {
+      const o = road(set); o.r.safe = true; at(o, k, x); (o.R as unknown as { shownEnd: number }).shownEnd = o.R.end; const t = first(o, k, 5); assert.ok(t <= (s.copies ? 3.4 : 3), `${set}, stand ${k + 1}, stopped at ${Math.round(x)} (its lamps ${s.lamps.map((l) => l.x)}, it begins at ${s.x0}): ${t} s`);
+    }
+  }
+  // (and from the wrong side of the lamp too it ends well: it flares, he is asked again, and is never held there)
+  for (const set of SETS) for (const [k, s] of ROADS[set].entries()) if (!s.on && !s.copies && !s.shows && s.behind === undefined && !s.lamps.some((l) => l.wick > 0)) { const o = road(set); o.r.safe = true; at(o, k, s.lamps[0].x - 80); (o.R as unknown as { shownEnd: number }).shownEnd = o.R.end; let n = 0; while (!o.R.runs[k].done && n++ < 30 * 40) answers(o); assert.ok(o.R.runs[k].done, `${set}, stand ${k + 1}`); assert.ok(o.R.log.some((q) => q.what === 'flares' && q.stand === k)); }
+  // (who runs on: it begins where it always did)
+  { const o = road('normal'), s = ROADS.normal[1]; o.r.safe = true; at(o, 1, s.x0 - 170); (o.R as unknown as { shownEnd: number }).shownEnd = s.edge; let n = 0; while (o.r.p.x < s.x0 - 8) { assert.ok(n++ < 60); o.r.frame({ right: true }); assert.equal(o.R.fires.list.length, 0); assert.ok(!o.R.runs[1].called); } }
+  const was = R0.stood; R0.stood = Infinity; try { const o = road('normal'); at(o, 1, 1259); assert.equal(first(o, 1, 14), Infinity); } finally { R0.stood = was; }
+});
+test('ONE MISTAKE COSTS ONE HEART on the stair: hit once, none has him again for a second and a half and more, though he only stands there; he blinks as long; and of the row the next sets off when he is on his feet', () => {
+  const k = STANDS_94.findIndex((q) => q.stream), o = road('normal'), s = ROADS.normal[k]; at(o, k, s.x0 + 60); const hits: number[] = []; let hp = o.r.p.hp, n = 0; while (hits.length < 3 && n++ < 900) { o.r.frame({}); if (o.r.p.hp < hp) hits.push(o.r.t); hp = o.r.p.hp; if (hits.length && o.r.t - hits.at(-1)! < ROAD.calm - 0.1) assert.ok(o.r.p.invincibleTimer > 0, 'he blinks'); }
+  assert.ok(hits.length >= 2, `${hits}`); for (let i = 1; i < hits.length; i++) assert.ok(hits[i] - hits[i - 1] > 2, `${(hits[i] - hits[i - 1]).toFixed(2)} s apart`); const out = o.R.fires.log.filter((q) => q.what === 'glow').map((q) => q.t).find((t) => t > hits[0])!; assert.ok(out - hits[0] >= ROAD.again - 0.05, `${(out - hits[0]).toFixed(2)}`);
 });
 test('nobody is held for ever: he only stands there, or only begins, and every coal has him; after two (three where a touch costs nothing) the next one leaps over him, and his lamp is lit; helped so at two stands running, after one; and who does the next by himself is as well trusted as ever', () => {
   const lasts = (o: ReturnType<typeof road>, k: number, s: LampStand) => { let n = 0; while (!o.R.runs[k].done && n++ < 30 * 70) { if (n % 40 === 0) begins(o, k); else o.r.frame({ left: o.r.p.x > s.x0 + 140, right: o.r.p.x < s.x0 + 50 }); } return o.R.fires.log.filter((q) => q.what === 'touch').length; };

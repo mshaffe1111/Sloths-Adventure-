@@ -46,9 +46,9 @@ export const RUN_94 = { x0: 5360, x1: 6480, up: 60 } as const;
 /** ... where he is as each sets off, low or high, on the road or on the step, and where its lantern stands: a little before the place where they meet. Two of them have the next one close behind */
 export const MEETS_94: Meet[] = ([[4600, 'low', 0, 4870], [5160, 'high', RUN_94.up, 5435], [5580, 'low', RUN_94.up, 5850], [5810, 'high', RUN_94.up, 6080], [6225, 'low', 0, 6560], [6680, 'high', 0, 6950], [6910, 'low', 0, 7180]] as const).map(([at, kind, up, x]) => ({ at, kind, floor: D - up, lamp: { x, up: kind === 'low' ? 46 : 108, wick: 0 } }));
 /** small lanterns by the way, where the dark is to come up behind him */
-const WAYSIDE_94 = [[3770, D], [3890, D - S94.stone], [4010, D], [8450, F], [8520, F], [8614, U]].map(([x, floor]) => ({ x, floor }));
-/** the stones: two he stands on under a wick, and four on the ways between the stands, no two of these as wide: never a long walk with nothing in it (handMadePace.test.ts; the lead, 12-27). These four are tables: low coals roll through under them */
-export const STONES_94: RoadStone[] = [...[[2000, 110, U], [2730, 110, F]].map(([x, w, floor]) => ({ x, w, floor })), ...[[3820, 140, D], [4455, 80, D], [8350, 64, F], [9070, 110, U]].map(([x, w, floor]) => ({ x, w, floor, open: true as const }))];
+const WAYSIDE_94 = [[3770, D], [3890, D - S94.stone], [4010, D], [8412, F], [8540, F], [8614, U]].map(([x, floor]) => ({ x, floor }));
+/** the stones: two he stands on under a wick, and four on the ways between the stands, no two of these as wide, and none where the light stands that shows him or answers him: never a long walk with nothing in it (handMadePace.test.ts; the lead, 12-27). These four are tables: low coals roll through under them */
+export const STONES_94: RoadStone[] = [...[[2000, 110, U], [2730, 110, F]].map(([x, w, floor]) => ({ x, w, floor })), ...[[3820, 140, D], [4455, 80, D], [8440, 64, F], [9148, 110, U]].map(([x, w, floor]) => ({ x, w, floor, open: true as const }))];
 export function level94Layout(s: Setting): DirectLayout {
   const rock = (x0: number, x1: number, y: number, thin?: number): Floor => ({ x0, x1, y, style: 'moss_stone', ...(thin ? { thin } : {}) });
   const beat = (name: string, x0: number, x1: number, b: Omit<Beat, 'name' | 'x0' | 'x1'>): Beat => ({ name, x0, x1, ...b }) as Beat;
