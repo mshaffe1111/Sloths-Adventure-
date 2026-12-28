@@ -18,3 +18,5 @@ s=s[:i]+"""test('9-8: he comes to every knot of it; and with nothing for it to l
   }
 });
 """+s[j:]; wr(p,s)
+p='src/game/touchGestures.ts'; s=rd(p)
+s,n=re.subn(r"<<<<<<< [^\n]*\n(.*?)\|\|\|\|\|\|\| [^\n]*\n.*?=======\n(.*?)>>>>>>> [^\n]*\n",lambda m:m[2].replace("(q.rise >= TUNING.groundJumpPx && q.speed >= TUNING.riseSpeed)","(q.rise >= this.jumpPx() && q.speed >= this.upSpeed())"),s,flags=re.S); assert n<=1 and 'this.jumpPx() && q.speed >= this.upSpeed()' in s; wr(p,s)

@@ -13,12 +13,12 @@
 
 **THE LEAD'S RULE since 12-28, afternoon: a level's final hash goes into the base only after the lead's own word "played", not on the lane's word alone. One at a time.**
 
-| Level | Newest seen | Word |
+| Level | Newest seen (6:10 PM) | Word |
 |---|---|---|
-| 9-8 | 11198b24724c316f5f58a6090b5d178b5f0e5acd | **NOT to be taken** (the light can freeze for good at the third room's gate; 1a3af17041 most likely too). What is in the base now has it as well and MUST be replaced |
-| 9-3, 9-4 | 29f0e7bcc69eef66e8259ecf1697d769e69795fd | one more small hash to come (a creeping thumb in 9-4; its goal line loses its "!") |
-| 9-2 | 78a345bfd018a8bfdc21c643b1d90fd680d1aa62 | not final |
-| 9-1 | d5d4596198ed976fed60b611c2c31071913722d5 | not final |
+| 9-8 | 8a56887096180c0e7a3865eee06b144f1dc4c4e3 | not yet. Its older 11198b2472 was withdrawn (the light can freeze for good at the third room's gate), and what is in the base now has the same fault: it MUST be replaced |
+| 9-3, 9-4 | 939e872487dc69a300a66e8a333df930ee39f8e2 | not yet; 9-4's goal line has to lose its "!" |
+| 9-2 | 5147b9134552719db03297692e4cf0e4f17fcb51 | not yet |
+| 9-1 | ac3cefe145d3480166a99ba560c7a821d49f89d5 | not yet |
 
 **Cured in the base 12-28, 4:57 PM (812cf2c4a9dff395cef8de65d80bfbf845394dfd):** Dot's "Lift your thumb. Then push again." is no longer taken down when he is only thrown up where he stands. liftAgain.test.ts was red on 9-4: at its first flag a coal that only bumps him hit him every 1.4 s, and the line blinked. It is in the engine, so it holds for every level: more often up, never less.
 
@@ -38,11 +38,19 @@
 
 **My fault, cured 12-28:** from the first join till this commit no toy page could be built on this base. My script that takes a double toy out cut one row in the middle (vite.testlink.config.ts); tsc does not read that file, and I had not run tools/testlink/build.test.ts on the joined tree, which goes red on it. Found by ENG-W6LEAF. Now: that test is in w9done.sh, no join is committed without it; the script is gone; rows.mts compares every toy's row with every lane's (all the same but w91p, filled on purpose); a page is built on the base after each join.
 
-## The next joins, done dry (12-28, 4:07 PM ET)
+## All five on one tree, dry (12-28, 6:10 PM ET)
 
-`w9next.bundle`, name w9next3, d8ac39b0f7bf6efa7abbf39e4b66c98ef5091079: this base with 9-2 in its place (72cf36ba89), 9-4's quick duck and 9-3's quicker branch (9edd1be42b), 9-8's newest (1a3af17041). None of the three is final; each final hash then brings only what is new since. To look at it:
+`w9next7.bundle`, name w9next7, 71804a7bee896164862b4f25875cfb264533d5cb: the base with the five hashes above, every one in its real place, types clean; 187 test files are running on it. It is a trial, never merged: a final hash joins the base by the same steps, one at a time. To look at it:
 
-    git fetch -q origin release-0.10.20 t-eng-w5g t-eng-w9fire t-eng-w5d && git show origin/release-0.10.20:reference/qa-reports/REL-52/w9base/w9next.bundle > /tmp/w9next && git fetch /tmp/w9next w9next3
+    git fetch -q origin release-0.10.20 t-eng-w5g t-eng-w9fire t-eng-w5d t-eng-w6leaf && git show origin/release-0.10.20:reference/qa-reports/REL-52/w9base/w9next7.bundle > /tmp/w9next && git fetch /tmp/w9next w9next7
+
+The scripts that settle what clashes, each run after `w9join.sh <hash>`: place93.py (9-3, 9-4), place91.py and plan91.py (9-1: world9.ts, the toys' list, its map word with the icon of a stick, its zone, its sky; and two new functions that git wove into one in heatArt.ts), fix98.py (9-8: zones, wayside, helpVoice, and the second thumb's flick in touchGestures.ts, which 9-4 changed too).
+- **w9dawn's own middle strip and sky go to `backdrops/waiting`** once 9-1 stands: it wears w9rose, which borrows only w9dawn's far country and near bank. dressUse.test.ts knows what is borrowed.
+- **9-8 brings a change to the touch controls of the WHOLE GAME** (ENG-W5D's Touch 1 to 4, on READ-2's and the lead's finds): a resting thumb that pulls up and over lets go of a vine; a flick at a vine's foot takes hold though it leans; a slow swipe up there climbs; the second thumb's slow flick jumps. It belongs in the release text. Read by me, and one case measured that their table does not ask, 200 strokes each, before and now: he climbs with short QUICK strokes (20 to 45 px, 80 to 160 ms) that lean 20 to 25 degrees: 21 let go before, 38 now; 25 to 30 degrees: 18 and 44; the same at 160 to 280 ms: none before, 6 and 8 now. Straighter or slower ones: as before. Long quick ones let go three times in four already.
+
+## The first dry joins (12-28, 4:07 PM ET; replaced by the tree above)
+
+Name w9next3: this base with 9-2 in its place (72cf36ba89), 9-4's quick duck and 9-3's quicker branch (9edd1be42b), 9-8's newest (1a3af17041). None of the three is final; each final hash then brings only what is new since.
 
 - **Hot ground has two feels, on purpose** (the lead, 12-28): 9-2 keeps the numbers it was played with (riseHeat.ts RISE_HEAT), 9-1's gentler ones stay everybody else's. riseHeat.test.ts 49 caught it.
 - 9-2's toy is 9-52 (9-92 is 9-1's). HEAT_PIECE had come in twice again.
@@ -51,7 +59,7 @@
 
 ### 9-3 and 9-4 dry in their places (5:08 PM)
 
-`w9next4.bundle`, name w9next4: w9next2 with 29f0e7bcc6 and the lane's own `reference/qa-reports/ENG-W9FIRE/w9-join.patch` on it. How it is made again with their last hash: `w9tree.sh <hash>`, `w9done.sh`, `git apply -3` that patch, `place93.py` (it settles the eight files that clash), then two lists of mine: levels.test.ts names the vine levels past World 4 one by one (4-4, 6-7, 8-3, 8-5, 10-6: old 9-3 and 9-4 were two of them), stageBackdrops.test.ts has 'w9leaf' among the far strips. Green on it: zones, helpVoice, mapWord, wayside, directLevel94, stageClue, levels, stageBackdrops, liftAgain; types clean. Red and the lane's: storyStyle (9-4's goal line has "!").
+Name w9next4: w9next2 with 29f0e7bcc6 and the lane's own `reference/qa-reports/ENG-W9FIRE/w9-join.patch` on it. How it is made again with their last hash: `w9tree.sh <hash>`, `w9done.sh`, `git apply -3` that patch, `place93.py` (it settles the eight files that clash), then two lists of mine: levels.test.ts names the vine levels past World 4 one by one (4-4, 6-7, 8-3, 8-5, 10-6: old 9-3 and 9-4 were two of them), stageBackdrops.test.ts has 'w9leaf' among the far strips. Green on it: zones, helpVoice, mapWord, wayside, directLevel94, stageClue, levels, stageBackdrops, liftAgain; types clean. Red and the lane's: storyStyle (9-4's goal line has "!").
 For 9-8 the same: `fix98.py` settles wayside, zones and helpVoice.
 After 9-8's and 9-4's joins their file lists are recorded anew (`RECORD=1 BASE_PATH=/Sloths-Adventure-/ npx vite build --outDir /tmp/dist-rec --emptyOutDir; node tools/perf/recordfiles.mjs /tmp/dist-rec --only 9-4,9-8`): dressLoad 3 and fxLoad 1 went green with it.
 
