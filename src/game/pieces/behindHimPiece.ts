@@ -18,6 +18,8 @@ import { drawSight, SIGHT } from './threadSights.ts';
 export const HOLD_SAYS = 'Hold on. Let it come.';
 /** and what he thinks in the first room, the moment it first hops where he hopped (the lead, 12-28: it stood on the test page only) */
 export const DOES_SAYS = 'It does what I did.';
+/** a shut gate he stands at calls its dark lamps every so often (s) */
+const ASKS = 5;
 const C = { stone: '#8b8b98', dark: '#2a2a31', edge: '#c3c3cf', thread: '#e9e4d6', iron: '#17171c', cold: '#4b4b56', warm: '#ffcf7a', hot: '#fff6dc' };
 /**
  * HE HOLDS ON, in his own sheet's pose (climb_6: one foot braced, both paws before him, the one over the other). Where the middle between his paws is in it, from his feet, facing right, and how
@@ -68,6 +70,8 @@ export class BehindHimPiece implements StagePiece {
   readonly cloth: ThreadCloth | null;
   /** he stands at this shut gate: its light has run back to its lamps */
   private asked = -1;
+  /** how long ago that gate last called its lamps (s) */
+  private askT = 0;
   private back: boolean[] = [];
   /** he holds a ring: how small and slow it has become (0..1, and in the last room it always is); how far the ring has sunk; it swells as he lets go (s) */
   private tame = 0;
@@ -96,7 +100,7 @@ export class BehindHimPiece implements StagePiece {
   step(dt: number, host: PieceHost) {
     const p = host.player, it = this.it;
     if (!this.plats.length || !host.platforms.includes(this.plats[0])) this.plats = this.ids.map((id) => host.platforms.find((q) => q.id === id)!);
-    for (let k = 0; k < this.swing.length; k++) { this.swing[k] = Math.max(0, this.swing[k] - dt * 0.7); this.since[k] += dt; this.glint[k] += dt; }
+    for (let k = 0; k < this.swing.length; k++) { this.swing[k] = Math.max(0, this.swing[k] - dt * 0.7); this.since[k] += dt; const g0 = this.glint[k]; this.glint[k] += dt; /* (the gate's call has come to it: it sways) */ if (this.back[k] && g0 < BEHIND.glint && this.glint[k] >= BEHIND.glint && this.it.lit[k] <= 0) this.swing[k] = 0.8; }
     for (const b of this.bits) { b.t -= dt; b.x += b.vx * dt; b.y += b.vy * dt; b.vy += 260 * dt; }
     if (this.bits.length) this.bits = this.bits.filter((b) => b.t > 0);
     for (const w of this.wisps) { w.t -= dt; w.y -= 26 * dt; } while (this.wisps.length && this.wisps[0].t <= 0) this.wisps.shift();
@@ -169,14 +173,21 @@ export class BehindHimPiece implements StagePiece {
     this.row.gates.forEach((g, k) => {
       const q = this.plats[k], open = this.it.open(k), under = Math.abs(p.x - g.x) < BEHIND.gate / 2 + 26 && p.y > g.top && p.y < g.floor + 8, was = this.up[k];
       this.up[k] = open ? Math.min(1, was + dt / BEHIND.moves) : under ? was : Math.max(0, was - dt / BEHIND.moves);
-      // (at a shut one: a light runs from it back to the lamps it waits for. From there)
-      if (!open && was === 0 && this.asked !== k && p.grounded && Math.abs(p.x - g.x) < 42 && Math.abs(p.y - g.floor) < 60) { this.asked = k; for (const n of g.by) if (this.it.lit[n] <= 0) { this.glint[n] = 0; this.back[n] = true; } }
-      if (this.asked === k && Math.abs(p.x - g.x) > 150) this.asked = -1;
-      if (open && was === 0) { sound.playPuzzle('gate'); this.told.push({ t: this.it.t, what: 'opens', n: k }); }
-      if (!open && was > 0 && this.up[k] === 0) { sound.playKnock(); this.told.push({ t: this.it.t, what: 'shuts', n: k }); }
-      q.broken = this.up[k] >= 1;
-      q.height = Math.max(1, (g.floor - g.top) * (1 - this.up[k]));
+      // (at a shut one: a light runs from it back to the lamps it waits for. From there. And again and again, as long as he stands there: with every second stir of what sits before him; the lead, 12-28: a level that
+      // has stopped says nothing, and it called them once)
+      const here = !open && was === 0 && g.by.length > 0 && p.grounded && Math.abs(p.x - g.x) < 42 && Math.abs(p.y - g.floor) < 60;
+      if (this.asked === k && !here) this.asked = -1;
+      if (!here) return void this.moves(k, g, q, open, was);
+      this.askT = this.asked === k ? this.askT + dt : Infinity; this.asked = k;
+      if (this.askT >= ASKS + 1 || (this.askT >= ASKS - 0.1 && this.stirT > 0.45)) { this.askT = 0; const dark = g.by.filter((n) => this.it.lit[n] <= 0); for (const n of dark) { this.glint[n] = 0; this.back[n] = true; } if (dark.length) this.told.push({ t: this.it.t, what: 'asks', n: k }); }
+      this.moves(k, g, q, open, was);
     });
+  }
+  private moves(k: number, g: BehindRow['gates'][number], q: Platform, open: boolean, was: number) {
+    if (open && was === 0) { sound.playPuzzle('gate'); this.told.push({ t: this.it.t, what: 'opens', n: k }); }
+    if (!open && was > 0 && this.up[k] === 0) { sound.playKnock(); this.told.push({ t: this.it.t, what: 'shuts', n: k }); }
+    q.broken = this.up[k] >= 1;
+    q.height = Math.max(1, (g.floor - g.top) * (1 - this.up[k]));
   }
   tap(): boolean { return !!this.cloth?.tap(); }
   exit(host: PieceHost) { if (!this.it.stays) return; this.out = 0; this.outAt = { x: host.player.x, fx: this.friend.x, fy: this.friend.y }; }
@@ -275,20 +286,24 @@ export class BehindHimPiece implements StagePiece {
     R.gates.forEach((g) => { for (const n of [...g.by, ...(g.falls ?? [])]) {
       // (a cord by the floor runs along it, and up at its gate)
       const l = this.hung(n), y = l.cord && l.cord < 30 ? g.floor - 3 : Math.min(g.top, l.y - 74), way = [[l.x, l.cord && l.cord < 30 ? y : l.y - (l.bud ? 0 : l.cord ? 46 : l.near ? 33 : 22)], [l.x, y], [g.x + (l.cord && l.cord < 30 ? 13 : 0), y], [g.x + (l.cord && l.cord < 30 ? 13 : 0), g.top]] as const, on = it.lit[n] > 0;
-      if (l.cord) { if (!on) { ctx.lineWidth = 4.5; ctx.strokeStyle = C.iron; ctx.beginPath(); way.forEach(([a, b], i) => (i ? ctx.lineTo(a, b) : ctx.moveTo(a, b))); ctx.stroke(); ctx.lineWidth = 2.4; ctx.strokeStyle = C.thread; ctx.stroke(); } continue; }
-      const all = way.slice(1).reduce((a, q, i) => a + Math.hypot(q[0] - way[i][0], q[1] - way[i][1]), 0), far = on ? Math.min(all, this.since[n] * 1800) : 0;
+      const all = way.slice(1).reduce((a, q, i) => a + Math.hypot(q[0] - way[i][0], q[1] - way[i][1]), 0);
+      // (its glint: one bright bit runs down the cord to the gate, so he sees they belong together; and back from a shut gate to a dark lamp)
+      const glints = () => {
+        const u = this.glint[n] / BEHIND.glint;
+        if (!on && u < 1) {
+          let left = (this.back[n] ? 1 - u : u) * all, i = 0;
+          while (i < 2 && left > Math.hypot(way[i + 1][0] - way[i][0], way[i + 1][1] - way[i][1])) { left -= Math.hypot(way[i + 1][0] - way[i][0], way[i + 1][1] - way[i][1]); i++; }
+          const [a, b] = [way[i], way[i + 1]], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, x = a[0] + ((b[0] - a[0]) * left) / d, yy = a[1] + ((b[1] - a[1]) * left) / d;
+          this.glow(ctx, x, yy, 20, 0.9);
+          ctx.fillStyle = C.hot; ctx.beginPath(); ctx.arc(x, yy, 4, 0, 7); ctx.fill();
+        }
+      };
+      if (l.cord) { if (!on) { ctx.lineWidth = 4.5; ctx.strokeStyle = C.iron; ctx.beginPath(); way.forEach(([a, b], i) => (i ? ctx.lineTo(a, b) : ctx.moveTo(a, b))); ctx.stroke(); ctx.lineWidth = 2.4; ctx.strokeStyle = C.thread; ctx.stroke(); } glints(); continue; }
+      const far = on ? Math.min(all, this.since[n] * 1800) : 0;
       ctx.lineWidth = paint ? 5 : 4; ctx.strokeStyle = C.iron;
       ctx.beginPath(); way.forEach(([a, b], i) => (i ? ctx.lineTo(a, b) : ctx.moveTo(a, b))); ctx.stroke(); if (paint) { ctx.lineWidth = 2.2; ctx.strokeStyle = '#565d78'; ctx.stroke(); }
       if (far > 0) { ctx.lineWidth = 3; ctx.strokeStyle = C.warm; ctx.setLineDash([far, all + 9]); ctx.stroke(); ctx.setLineDash([]); }
-      // (its glint: one bright bit runs down the cord to the gate, once, so he sees they belong together)
-      const u = this.glint[n] / BEHIND.glint;
-      if (!on && u < 1) {
-        let left = (this.back[n] ? 1 - u : u) * all, i = 0;
-        while (i < 2 && left > Math.hypot(way[i + 1][0] - way[i][0], way[i + 1][1] - way[i][1])) { left -= Math.hypot(way[i + 1][0] - way[i][0], way[i + 1][1] - way[i][1]); i++; }
-        const [a, b] = [way[i], way[i + 1]], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, x = a[0] + ((b[0] - a[0]) * left) / d, yy = a[1] + ((b[1] - a[1]) * left) / d;
-        this.glow(ctx, x, yy, 20, 0.9);
-        ctx.fillStyle = C.hot; ctx.beginPath(); ctx.arc(x, yy, 4, 0, 7); ctx.fill();
-      }
+      glints();
     } });
     R.gates.forEach((g, k) => {
       const h = (g.floor - g.top) * (1 - this.up[k]), w = BEHIND.gate;
