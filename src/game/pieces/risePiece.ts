@@ -37,6 +37,8 @@ export class RisePiece implements StagePiece {
   readonly layers: readonly PieceLayer[] = ['world', 'front'];
   /** (its back wall: the note, the flag and the rest are drawn over it) */
   readonly paintsOver = 'world' as const;
+  /** (the last chimney's fire, all that costs a heart here, is never lit on Easy: `light`; riseHeat.test.ts THE LAST CHIMNEY) */
+  readonly neverOnEasy = true as const;
   readonly run: RiseRun;
   readonly ys: number[];
   readonly log: Array<{ t: number; what: RiseWhat; f: number; c: number; n?: number }> = [];
