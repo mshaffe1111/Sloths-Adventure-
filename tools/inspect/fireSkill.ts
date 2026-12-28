@@ -76,10 +76,10 @@ function onBranch(bot: Bot, B: EmberBranchPiece, m: Mind): { pad: Pad; wait: boo
   const p = bot.sim.p, t = bot.sim.t, f = B.row.flame, under = !!p.hanging, late = bot.who.thumb[0];
   if (f && p.grounded && !B.drip.done && Math.abs(p.y - f.floor) < 8 && p.x > f.x - 24) return { pad: p.x > f.x + 24 ? { left: true } : {}, wait: true };
   const r = B.roots.find((q) => p.x >= q.x0 - 4 && p.x <= q.x1 + 4 && Math.abs((under ? p.y - q.thick - 86 : p.y) - q.y) < 6);
-  { const K = (bot.sim.e.pieces as ReadonlyArray<{ kind: string }>).find((q) => q.kind === 'stick') as unknown as StickInsectPiece | undefined; if (!r && p.grounded && K?.comesTo(p.x)) return { pad: {}, wait: true }; }
+  { const K = (bot.sim.e.pieces as ReadonlyArray<{ kind: string }>).find((q) => q.kind === 'stickInsect') as unknown as StickInsectPiece | undefined; if (!r && p.grounded && K?.comesTo(p.x)) return { pad: {}, wait: true }; }
   if (!r) return null;
   // (on one that is somebody he stays till it is across; and where one lets itself down for him, he waits)
-  const K = (bot.sim.e.pieces as ReadonlyArray<{ kind: string }>).find((q) => q.kind === 'stick') as unknown as StickInsectPiece | undefined, ride = K && K.roots.indexOf(r) >= 0 && K.runs[K.roots.indexOf(r)].phase !== 'home';
+  const K = (bot.sim.e.pieces as ReadonlyArray<{ kind: string }>).find((q) => q.kind === 'stickInsect') as unknown as StickInsectPiece | undefined, ride = K && K.roots.indexOf(r) >= 0 && K.runs[K.roots.indexOf(r)].phase !== 'home';
   const mine = FIRE_SKILL.reads && [...B.fires.list, ...(K?.fires.list ?? [])].some((q) => q.phase === 'fly' && !q.past && (q.spec.side < 0) === under && Math.abs(q.spec.y - (under ? r.y + r.thick : r.y)) < 2 && q.x > p.x - 10 && q.x - p.x < 190 + 480 * late);
   const stump = r.stumps?.find((q) => p.x > q.x0 - 64 && p.x < q.x1 + 24), spark = FIRE_SKILL.reads && B.fires.list.some((q) => q.phase === 'fly' && q.spec.side < 0 && q.x > p.x - 50 && q.x - p.x < 330), ready = t - m.tap > 0.45;
   const tap = () => { m.tap = t; return { pad: { punch: true, right: true }, wait: false }; };

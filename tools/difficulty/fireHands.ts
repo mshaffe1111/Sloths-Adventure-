@@ -94,7 +94,7 @@ export function branchPad(e: Game, who: Who, s: Mind): FirePad {
   if (f && p.x > f.x - 20 && !B.drip.done && p.grounded && Math.abs(p.y - f.floor) < 8) return {};
   const burnt = B.fires.log.filter((q) => q.what === 'touch').length, sees = who === 'late' ? 170 + 25 * Math.min(4, burnt) : who === 'child' ? 270 - 20 * Math.min(4, burnt) : 200;
   // (a branch that is somebody, over the fire: he stays on it, off its ends, till it is across)
-  const K = pieceOf<StickInsectPiece>(e, 'stick'), list = [...B.fires.list, ...(K?.fires.list ?? [])];
+  const K = pieceOf<StickInsectPiece>(e, 'stickInsect'), list = [...B.fires.list, ...(K?.fires.list ?? [])];
   const mine = list.some((q) => q.phase === 'fly' && !q.past && q.x > p.x - 10 && q.x - p.x < sees && Math.abs(q.y - (under ? p.y - 71 : p.y - 15)) < 24), root = B.roots.find((r) => p.x >= r.x0 - 4 && p.x <= r.x1 + 4 && Math.abs((under ? p.y - 124 : p.y) - r.y) < 6);
   const tap = (): FirePad => { s.tapped = t; return { punch: true, right: true }; };
   // (a stump across the top: under it, but not into a spark that comes there; and under it he does not try to come up)

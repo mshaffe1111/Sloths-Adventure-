@@ -27,7 +27,7 @@ const BODY = '#6b5a45', LIT = '#8b7759', DARK = '#33291f', LEAF = '#7fa06a';
 const OFF: ReadonlySet<Stick['phase']> = new Set(['climbs', 'up', 'down', 'creeps', 'over']);
 
 export class StickInsectPiece implements StagePiece {
-  readonly kind = 'stick';
+  readonly kind = 'stickInsect';
   readonly neverOnEasy = true as const;
   readonly layers: readonly PieceLayer[] = ['world', 'front'];
   readonly runs: Stick[];
@@ -312,4 +312,4 @@ private boughs(ctx: CanvasRenderingContext2D, host: PieceHost) {
     }
   }
 }
-export const STICK_INSECT_PIECE: PieceKind = { id: 'stick', start: (stage, host) => (stage.sticks?.length ? wearCanopy(!stage.gray) : 0, stage.sticks?.length ? new StickInsectPiece(stage.sticks, stage.sticks.map((q) => stage.clawRoots![q.branch]), host.platforms, host.easy, stage.clawRoots ?? []) : null) };
+export const STICK_INSECT_PIECE: PieceKind = { id: 'stickInsect', start: (stage, host) => (stage.sticks?.length ? wearCanopy(!stage.gray) : 0, stage.sticks?.length ? new StickInsectPiece(stage.sticks, stage.sticks.map((q) => stage.clawRoots![q.branch]), host.platforms, host.easy, stage.clawRoots ?? []) : null) };

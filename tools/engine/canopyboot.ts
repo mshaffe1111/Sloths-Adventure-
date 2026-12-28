@@ -11,7 +11,7 @@ const w = window as unknown as { __perf?: { engine(): { player: { x: number }; p
 const home = new Map<Run, number>();
 let at = -9999, ride = -1;
 const set = () => {
-  const e = w.__perf?.engine?.(), K = e?.pieces?.find((q) => q.kind === 'stick'), B = e?.pieces?.find((q) => q.kind === 'emberBranch');
+  const e = w.__perf?.engine?.(), K = e?.pieces?.find((q) => q.kind === 'stickInsect'), B = e?.pieces?.find((q) => q.kind === 'emberBranch');
   if (e && K && B && Math.abs(e.player.x - at) > 100) {
     at = e.player.x; ride = -1;
     K.runs.forEach((s, i) => {

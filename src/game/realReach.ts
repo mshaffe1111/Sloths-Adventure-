@@ -1710,7 +1710,7 @@ export class RealReach {
       if (on) { this.add(this.standAnchor(on, sim.p.x), a.key); changed = true; }
     }
     // (a branch that is somebody: from where he has got on it he rides it across, out of the way of each ember by a tap; where it is then he can get off. One that lets itself down is there from then on)
-    const sticks = all.find((q) => q.kind === 'stick') as unknown as StickInsectPiece | undefined;
+    const sticks = all.find((q) => q.kind === 'stickInsect') as unknown as StickInsectPiece | undefined;
     sticks?.runs.forEach((s, i) => {
       const r = sticks.roots[i], id = r.tops![0].id, pl = sim.platforms.find((q) => q.id === id)!, a = [...this.reached.values()].findLast((q) => q.kind === 'p' && q.id === id && q.a! < r.x1 && q.b! > r.x0), next = sticks.rows[i].next;
       // (it was afraid, and he has gone first: on the ground over there he waits, and it comes and lies down as his way on)

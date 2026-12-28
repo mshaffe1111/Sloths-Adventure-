@@ -15,7 +15,7 @@ import { fireRun } from '../../tools/inspect/fireBots.ts';
 import { FIRE_SKILL } from '../../tools/inspect/fireSkill.ts';
 
 const SETS = ['normal', 'easy'] as const;
-const on = (set: (typeof SETS)[number] = 'normal') => { const r = chairToy(LEVEL_93, level93Layout, set), P = (k: string) => (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === k); r.safe = false; return { r, K: P('stick') as unknown as StickInsectPiece, B: P('emberBranch') as unknown as EmberBranchPiece }; };
+const on = (set: (typeof SETS)[number] = 'normal') => { const r = chairToy(LEVEL_93, level93Layout, set), P = (k: string) => (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === k); r.safe = false; return { r, K: P('stickInsect') as unknown as StickInsectPiece, B: P('emberBranch') as unknown as EmberBranchPiece }; };
 /** he rides insect `i` to its `home`, on the right side each time and under its leaf when it rains (or, `wrong`, never moving); and what the step he goes with it is: where he is on it stays the same */
 const ride = (o: ReturnType<typeof on>, i: number, wrong = false, most = 2600) => {
   const root = o.K.roots[i], s = o.K.runs[i]; let n = 0, wait = 0, slip = 0; const hung: boolean[] = [];
