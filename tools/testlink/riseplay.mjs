@@ -1,7 +1,7 @@
 /**
  * EVERY HOLE LETS THE HEAT IN PLAYED ON THE BUILT PAGE WITH ONE FINGER (9-2; ENG-W5G; direct/riseHarness.ts), upright and sideways side by side, to the way out. Real touches, real time; a flick's thumb lifts
  * after 0.1 to 0.25 s. It reads where he is and where the holes are, so it proves a thumb can do it, not that a child will: `never` reads nothing but its clock (to and fro, a flick now and then).
- *   python3 tools/testlink/build.py --toy w92 && node tools/testlink/riseplay.mjs [out dir] [--upright | --sideways] [--two] (pictures at 2 px a point) [--easy] [--split] (question by question) [--log] (all that happened) [--eager] (flicks into every stop) [--way one | two | ask | quick | down | friend | copy | rest | chick | last | mirror] (none: the whole level) [--hand sure | late | child | never]
+ *   python3 tools/testlink/build.py --toy w92 && node tools/testlink/riseplay.mjs [out dir] [--upright | --sideways] [--two] (pictures at 2 px a point) [--easy] [--split] (question by question) [--log] (all that happened) [--eager] (flicks into every stop) [--way one | two | ask | quick | down | friend | copy | rest | chick | last | mirror] (none: the whole level) [--hand sure | slow | late | child | never] (slow and late: 0.3 to 1 s behind at every step, the thumb on its way meanwhile)
  */
 import fs from 'node:fs';
 import http from 'node:http';
@@ -47,7 +47,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
     if (argv.includes('--easy')) { await page.getByRole('button', { name: 'Switch' }).click(); await page.getByRole('button', { name: 'Normal', exact: true }).click(); await page.waitForTimeout(200); if (await page.getByText('Normal', { exact: true }).count()) await page.getByRole('button', { name: 'Switch' }).click(); }
     let q; for (const end = Date.now() + 60000; !(q = await S()) || !q.g || q.t < 0.4; await wait(20)) if (Date.now() > end) throw new Error('it never starts');
     const t0 = q.t, hp = q.hp; await shot('start');
-    const top = q.ys.length - 1, W = q.cells[0].length * 140, n = q.cells[0].length, shots = new Set(), slow = hand === 'late' ? 700 : hand === 'child' ? 260 : 0, cap = argv.includes('--cap') ? Number(argv[argv.indexOf('--cap') + 1]) : 240;
+    const top = q.ys.length - 1, W = q.cells[0].length * 140, n = q.cells[0].length, shots = new Set(), slow = hand === 'late' || hand === 'slow' ? 700 : hand === 'child' ? 260 : 0, cap = argv.includes('--cap') ? Number(argv[argv.indexOf('--cap') + 1]) : 240;
     const ends = (f) => q.ups[f - 1] >= 300 || /^p+$/.test(q.cells[f - 1]), section = (f) => { let roof = f + 1, base = f; while (roof < top && !ends(roof)) roof++; while (base > 0 && !ends(base)) base--; return { base, roof }; };
     // (each question by itself: when he first stood on its floor, and how much of what happened till then)
     const marks = [{ t: t0, n: q.log.length, f: 0 }]; let hpWas = q.hp, own = 0; const eager = new Map(), told = new Map();
@@ -105,6 +105,8 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
       // (crust that breathes on his way: he waits till it bears. A child looks once and goes; a sure hand sees that it has just come)
       const period = q.easy ? [3.2, 0.9] : [1.9, 1.2], into = q.beat % (period[0] + period[1]);
       const go = async (x, near = 20) => {
+        // (`slow`: as late as `late`, but he flicks as soon as he is under the right slab, which breaks all along; `late` only within 24 px of its middle, and past it he has run before he looks again)
+        if (hand === 'slow' && near >= 14) near = 52;
         if (q.gap && q.at === q.gap.f && q.g && (q.x - (q.gap.c + 0.5) * 140) * (x - (q.gap.c + 0.5) * 140) < 0 && Math.abs(q.x - (q.gap.c + 0.5) * 140) < 130 && Math.abs(q.x - (q.gap.c + 0.5) * 140) > 70 && (q.gap.open || (hand === 'sure' && into > period[0] - 0.9))) { await lift(); return false; } const d = x - q.x; await slide(Math.abs(d) > near ? Math.sign(d) : 0); return Math.abs(d) <= near; };
       // (no place looks thin: he has made a puff, and waits for what comes down; and a wall on his way: over it, and on, and down he goes)
       if (hid && q.ask && !told.has(roof) && q.g) { await lift(); continue; }
