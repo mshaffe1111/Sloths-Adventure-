@@ -69,8 +69,10 @@ test('planted: the way up is the row\'s: a floor of plain rock, or a high roof w
   const but = (f: number, cells: string): RiseRow => ({ ...laid.row, floors: laid.row.floors.map((q, i) => (i === f - 1 ? { ...q, cells } : q)) });
   assert.ok(!has(up(but(2, 'ppp')), 3), 'no line, no throw'); assert.ok(validateStage({ ...st, rises: [{ ...laid, row: but(2, 'ppp') }] } as typeof st).errors.some((q) => /exit/.test(q)), 'and the door is out of reach');
 });
-test('its petals: a sure hand meets one in every chimney the row promises them in, and never two chimneys apart', () => {
+test('its petals: a sure hand meets one in every chimney the row promises them in', () => {
   for (const s of SETS) { const had = new Set<number>(); handRun(ID, s, 'quick', 1, (r) => { for (const q of (r.e as unknown as { pieces: Array<{ kind: string; log?: Array<{ what: string; f: number }> }> }).pieces.find((k) => k.kind === 'rise')!.log!.slice(-9)) if (q.what === 'petal') had.add(q.f); });
-    assert.deepEqual([...had].sort((a, b) => a - b), [...new Set(risePetals(rowOf(s)).map((q) => q.roof))], s); }
+    const row = rowOf(s), sure = new Set(risePetals(row).map((q) => q.roof)); assert.equal(sure.size, 12, s); assert.deepEqual([...sure].filter((f) => !had.has(f)), [], `${s}: promised and not met`);
+    // (one more there may be: under the friend's roof, if his line still stands as the friend goes through it. Nobody can count on that, so the row does not promise it)
+    assert.deepEqual([...had].filter((f) => !sure.has(f) && f !== row.friend!.f + 1), [], `${s}: met, and no word of it`); }
   setDifficulty('normal');
 });
