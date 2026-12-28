@@ -91,7 +91,7 @@ export function level93Layout(s: Setting): DirectLayout {
       beat('6 it has knees', 6176, 7680, { petals: petals(7650), floors: [rock(...T.r1), rock(...T.r2), leaves(6560, 7412, T.y)], flags: [flag(6290, T.y), flag(7542, T.y)], clawRoots: [alive(T.sA)], sticks: [{ branch: 6, alone: true, tells: WORDS_93.description, steps: ['under', 'over', 'under', 'over', 'under'] /* (one tap for each: two on one side come on the second ride. Here his thumb lay still for 4.3 s over them, 12-28) */ }] }),
       // (the one with the leaf, from here to the door: it shares its leaf with him; it is afraid of the burning branch, and dares since he went first; it carries him on)
       beat('7 it shares its leaf', 7680, 10008, {
-        petals: petals(9700, 9900),
+        petals: petals(9700, 9900), hearts: [{ x: 9960, floor: T.y }],
         floors: [rock(...T.r3), leaves(7832, 8000, T.y), leaves(8000, 9732, T.y, T.rains)], flags: [flag(9760, T.y)], clawRoots: [alive(T.sB)],
         sticks: [{ branch: 7, leaf: true, tells: WORDS_93.description, steps: ['under', 'over', 'hat', 'under', 'both', 'under', 'under', 'both', 'under', 'over', 'under', 'over', 'under'], next: { dares: T.b5[0] + 200, lands: T.r4, x: T.sB2, steps: ['under', 'both', 'under', 'tail', 'under', 'over', 'both', 'under', 'tail', 'under'] } }],
       }),

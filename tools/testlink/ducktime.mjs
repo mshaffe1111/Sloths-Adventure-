@@ -13,8 +13,10 @@ const HOW = [
   ['left 26 px in 0.12 s, lifted', 26, 120, 0, 0.25], ['left 40 px in 0.12 s, lifted', 40, 120, 0, 0.25], ['left 40 px, held 0.2 s', 40, 120, 200, 0.25], ['left 60 px in 0.12 s, lifted', 60, 120, 0, 0.25],
   ['lay 0.7 s, then 44 px in 0.03 s', 44, 30, 0, 0.75, 'rest'], ['lay 0.7 s, then 44 px in 0.35 s', 44, 350, 0, 0.75, 'rest'], ['left, lay 0.7 s, 44 px in 0.03 s', 44, 30, 0, 0.25, 'rest'],
   ['second thumb 26 px, first steers', 26, 120, 0, 0.78, 'with'], ['second thumb 40 px, first steers', 40, 120, 0, 0.78, 'with'], ['second thumb 60 px, first steers', 60, 120, 0, 0.78, 'with'], ['second thumb 90 px, first steers', 90, 120, 0, 0.78, 'with'], ['steering thumb itself 40 px', 40, 120, 200, 0.3, 'self'],
-  ['hop: right 40 px up in 0.12 s', -40, 120, 0, 0.75], ['hop: second thumb 40 px up', -40, 120, 0, 0.78, 'with'],
+  ['hop: right 24 px up in 0.12 s', -24, 120, 0, 0.75], ['hop: left 24 px up in 0.12 s', -24, 120, 0, 0.25], ['hop: right 40 px up in 0.12 s', -40, 120, 0, 0.75], ['hop: second thumb 40 px up', -40, 120, 0, 0.78, 'with'],
 ].filter((q) => q[0].includes(only));
+/** and what is no pull: nothing comes, and he must stay up: px down, in so many ms, after it has lain 0.7 s; or it runs him meanwhile */
+const CREEP = [['creep: rests, sinks 16 px in 1 s', 16, 1000], ['creep: rests, sinks 20 px in 0.6 s', 20, 600], ['creep: rests, sinks 30 px in 1 s', 30, 1000], ['creep: slips 14 px as it lands', 14, 30], ['creep: runs, sinks 20 px in 0.5 s', 20, 500, 'self']].filter((q) => q[0].includes(only));
 for (const way of arg('ways', 'upright,sideways').split(',')) {
   const [W, H] = way === 'upright' ? [390, 844] : [844, 390], c = await b.newContext({ viewport: { width: W, height: H }, isMobile: true, hasTouch: true }), p = await c.newPage(), d = await c.newCDPSession(p); await p.goto(`http://127.0.0.1:${srv.address().port}/`); await p.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 60000 }); await p.waitForTimeout(1500);
   if (easy) { await p.tap('.ft-chip'); await p.locator('.ft-row button').first().tap(); await p.waitForTimeout(300); await p.waitForFunction(() => window.__toy.engine().player.grounded); await p.waitForTimeout(1200); }
@@ -48,6 +50,14 @@ for (const way of arg('ways', 'upright,sideways').split(',')) {
       cells.push(`${lead}:${ok === N ? 'ok ' : ok ? `${ok}/${N}` : 'HIT'}`); if (lead >= 200 && ok < N) worst++; }
     const mid = (l) => (l.length ? Math.round([...l].sort((x, y) => x - y)[l.length >> 1]) : '-'), top = (l) => (l.length ? Math.round(Math.max(...l)) : '-'), red = worst > 0 || !as.length || (px > 0 && mid(as) - (mid(ks) === '-' ? 0 : mid(ks)) > 100); if (red) bad++;
     console.log(`${way.padEnd(9)}${easy ? 'Easy ' : ''}${name.padEnd(36)} ${cells.join('  ')}   14 px at ${String(mid(ks)).padStart(3)}  answers ${String(mid(as)).padStart(4)} / ${String(top(as)).padStart(4)}   up again ${String(mid(ups)).padStart(4)}${as.length < N * LEADS.length ? `   no answer ${N * LEADS.length - as.length} of ${N * LEADS.length}` : ''}${red ? '   RED' : ''}`);
+  }
+  for (const [name, px, ms, more] of CREEP) for (const k of [0.25, 0.75]) {
+    if (more && k > 0.5) continue; let ducks = 0; for (let i = 0; i < 3; i++) {
+      await p.evaluate(() => { window.__hook(); const e = window.__toy.engine(); Object.assign(e.player, { x: 260, y: 1000, vx: 0, vy: 0, grounded: true, hp: 5, ducking: false }); const M = window.__m; for (const k of Object.keys(M)) delete M[k]; M.on = false; }); await p.waitForTimeout(400);
+      const f = { id: 1, x: X(k), y: Y }, send = (type) => d.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ ...f }] }); send('touchStart'); if (more) { f.x += 60; await p.waitForTimeout(30); send('touchMove'); await p.waitForTimeout(250); } else if (ms > 100) await p.waitForTimeout(700);
+      await p.evaluate(() => { window.__d = 0; const e = window.__toy.engine(); clearInterval(window.__i); window.__i = setInterval(() => { if (e.player.ducking) window.__d++; }, 12); }); const n = Math.round(ms / 16), t0 = Date.now(); for (let j = 1; j <= n; j++) { const w = t0 + j * 16 - Date.now(); if (w > 0) await new Promise((z) => setTimeout(z, w)); f.y = Y + (px * j) / n; send('touchMove'); }
+      await p.waitForTimeout(ms > 100 ? 200 : 800); await send('touchEnd'); await p.waitForTimeout(400); if (await p.evaluate(() => { clearInterval(window.__i); return window.__d > 0; })) ducks++; }
+    if (ducks) bad++; console.log(`${way.padEnd(9)}${easy ? 'Easy ' : ''}${name.padEnd(36)} ${k < 0.5 ? 'left ' : 'right'}   ducked ${ducks} of 3${ducks ? '   RED' : ''}`);
   }
   await c.close();
 }

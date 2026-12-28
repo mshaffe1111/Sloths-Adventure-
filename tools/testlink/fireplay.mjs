@@ -18,6 +18,11 @@ const srv = http.createServer((q, r) => { const f = path.join(dist, decodeURICom
 await new Promise((r) => srv.listen(0, '127.0.0.1', r));
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
 
+/** the largest black area that hangs together in a picture (px): a square of ground that is not there is pure black, and the darkest night of 9-4 is not (the lead saw one once, 12-28). Read in a page of its own */
+const eye = await (await browser.newContext()).newPage();
+const black = (shot) => eye.evaluate(async (s) => { const im = await createImageBitmap(await (await fetch(`data:image/jpeg;base64,${s}`)).blob()), c = new OffscreenCanvas(im.width, im.height).getContext('2d'), G = 6; c.drawImage(im, 0, 0); const d = c.getImageData(0, 0, im.width, im.height).data, w = Math.floor(im.width / G), h = Math.floor(im.height / G), on = new Uint8Array(w * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const o = (y * G * im.width + x * G) * 4; on[y * w + x] = d[o] < 4 && d[o + 1] < 4 && d[o + 2] < 4 ? 1 : 0; }
+  let most = 0; for (let i = 0; i < on.length; i++) if (on[i]) { let n = 0; const q = [i]; on[i] = 0; while (q.length) { const k = q.pop(), x = k % w; n++; for (const [j, ok] of [[k - 1, x > 0], [k + 1, x < w - 1], [k - w, k >= w], [k + w, k < on.length - w]]) if (ok && on[j]) { on[j] = 0; q.push(j); } } most = Math.max(most, n); } return most * G * G; }, shot.toString('base64')).catch(() => 0);
+
 /** in the page: after each step of the game the thumb says its pad, and this makes it one finger */
 const play = ([who, style]) => {
   let taps = 0; const long = () => (style === 'slow' ? 0.12 + ((taps++ * 37) % 81) / 1000 : 0.07); // (how his thumb asks for over or under: tools/difficulty/glassHand.ts)
@@ -83,13 +88,13 @@ await Promise.all(jobs.map(async ([who, name]) => {
   if (easy || way) { await page.tap('.ft-chip'); if (way) await page.locator('.ft-pick > button', { hasText: way }).tap(); if (easy) { if (way) await page.tap('.ft-chip'); await page.locator('.ft-row button').first().tap(); } await page.waitForTimeout(300); await page.waitForFunction(() => window.__toy.engine().player.grounded); }
   await page.addScriptTag({ content: hand });
   await page.evaluate(play, [who, arg('style', 'quick')]);
-  const t0 = Date.now(); let k = 0, end = null;
+  const t0 = Date.now(); let k = 0, end = null, blackWas = Infinity;
   while (Date.now() - t0 < most * 1000) {
     const q = await page.evaluate(() => { const e = window.__toy.engine(), R = window.__run; return { won: window.__hands.won(e) || !!document.querySelector('.ft-again'), t: e.gameTime - R.t0, x: Math.round(e.player.x), hp: e.player.hp, h0: R.hearts, most: R.most, at: Math.round(R.at), vw: Math.round(e.camera.viewportWidth), out: R.out ?? 0, pulls: R.pulls ?? 0, again: R.again ?? 0, whichs: Object.entries((R.whichs ?? []).reduce((m, q) => ((m[q] = (m[q] ?? 0) + 1), m), {})).map(([k, n]) => `${n} x ${k}`).join('; '), lost: R.log.join(', '), outs: [...(R.outs ?? [])].join(', '), cry: window.__cry }; });
     if (q.cry) errors.push(q.cry);
     end = q;
     if (q.won || q.cry) break;
-    if (every && Date.now() - t0 > k * every * 1000) { if (process.argv.includes('view')) console.log(`${who} ${name} still ${k}: t ${q.t.toFixed(1)} x ${q.x} view ${q.vw}`); await page.screenshot({ path: path.join(out, `${who}-${name}-${String(k).padStart(2, '0')}.jpg`), type: 'jpeg', quality: 80 }); k++; }
+    if (every && Date.now() - t0 > k * every * 1000) { if (process.argv.includes('view')) console.log(`${who} ${name} still ${k}: t ${q.t.toFixed(1)} x ${q.x} view ${q.vw}`); const file = path.join(out, `${who}-${name}-${String(k).padStart(2, '0')}.jpg`), shot = await page.screenshot({ path: file, type: 'jpeg', quality: 80 }), b = await black(shot); if (b > 10000 && blackWas <= 10000) { fs.copyFileSync(file, path.join(out, `BLACK-${who}-${name}-${k}.jpg`)); console.log(`${who} ${name}: BLACK, ${Math.round(b)} px at once in still ${k}, at ${q.t.toFixed(1)} s, x ${q.x}, view ${q.vw}: kept`); } blackWas = b; k++; }
     await page.waitForTimeout(every && every < 0.3 ? 20 : 60);
   }
   await page.screenshot({ path: path.join(out, `${who}-${name}-end.jpg`), type: 'jpeg', quality: 85 });

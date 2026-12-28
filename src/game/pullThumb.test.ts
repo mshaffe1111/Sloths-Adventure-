@@ -31,6 +31,18 @@ test('FROM REST: the glass reports nothing while a thumb lies still; however lon
   for (const x of [90, 300]) for (const lay of [200, 700, 3000]) { const quick = glass(true); quick.G.down(1, x, 400, 0); for (let t = 16; t < lay; t += 16) quick.G.tick(t); quick.G.move(1, x, 444, lay + 30); quick.G.up(1, x, 444, lay + 34); assert.ok(quick.said.includes('pull'), `${x}, ${lay}: ${quick.said}`);
     const slow = glass(true); slow.G.down(1, x, 400, 0); for (const [t, px, y] of stroke(x, 400, 0, 44, 350, lay)) slow.G.move(1, px, y, t); assert.ok(slow.said.includes('pull'), `slow ${x}, ${lay}: ${slow.said}`); }
 });
+test('A CREEP IS NO PULL, though the glass hands over its first 15 px in one jump: a resting thumb that sinks 16 to 30 px in 0.6 to 1 s, or slipped 14 px as it landed and lifts later; and after all that a real pull is one', () => {
+  /** as a browser gives it: nothing till it has gone 15 px, then every 16 ms */
+  const held = (o: ReturnType<typeof glass>, pts: Pt[], t0: number) => { const [, , y0] = pts[0]; let open = false; for (const [t, x, y] of pts) if ((open ||= Math.abs(y - y0) > 15)) o.G.move(1, x, y, t0 + t); };
+  for (const x of [90, 300]) for (const far of [16, 20, 30]) for (const ms of [600, 1000]) { const o = glass(true); o.G.down(1, x, 400, 0); const n = Math.ceil(ms / 16); held(o, Array.from({ length: n + 1 }, (_, i): Pt => [i * 16, x, 400 + (far * i) / n]), 700); assert.ok(!o.said.includes('pull'), `${x}: ${far} px in ${ms} ms: ${o.said}`); assert.ok(!o.G.pullHeld());
+    const y = 400 + far; for (const [t, px, py] of stroke(x, y, 0, 40, 120, 700 + ms + 500)) o.G.move(1, px, py, t); assert.ok(o.said.includes('pull'), 'then a real one'); }
+  for (const x of [90, 300]) { const o = glass(true); o.G.down(1, x, 400, 0); o.G.tick(800); o.G.up(1, x, 414, 800); assert.ok(!o.said.includes('pull'), `slipped, ${x}: ${o.said}`); }
+  for (const x of [90, 300]) { const o = glass(true); o.G.down(1, x, 400, 0); held(o, Array.from({ length: 9 }, (_, i): Pt => [i * 14, x, 400 + 26 * (i / 8)]), 700); assert.ok(o.said.includes('pull'), `26 px in 0.12 s from rest: ${o.said}`); }
+});
+test('A SHORT QUICK FLICK UP hops, where a pull is quick: 24 px in 0.12 s, any thumb; elsewhere it never did', () => {
+  for (const x of [90, 300]) { const o = glass(true); o.go(1, 0, stroke(x, 400, 0, -24, 120)); assert.ok(o.said.includes('jump'), `${x}: ${o.said}`); const p = glass(false); p.go(1, 0, stroke(x, 400, 0, -24, 120)); assert.ok(!p.said.includes('jump')); }
+  const o = glass(true); o.go(1, 0, stroke(90, 500, 60, 0, 60), false); o.go(2, 400, stroke(300, 400, 0, -24, 120)); assert.ok(o.said.includes('jump')); const tap = glass(true); tap.go(1, 0, stroke(300, 400, 3, -9, 90)); assert.ok(!tap.said.includes('jump') && tap.said.includes('punch'));
+});
 test('AGAIN by a thumb that never left the glass: it lay still a moment, or came up a little, and pulls once more', () => {
   for (const back of [0, 15, 40]) { const o = glass(true); o.go(1, 0, stroke(300, 300, 0, 40, 100), false); for (const [t, x, y] of stroke(300, 340, 0, -back, 40, 300)) o.G.move(1, x, y, t); for (const [t, x, y] of stroke(300, 340 - back, 0, 30, 100, 600)) o.G.move(1, x, y, t); assert.equal(o.said.filter((q) => q === 'pull').length, 2, `${back}: ${o.said}`); }
 });

@@ -91,7 +91,7 @@ index d2414ab1f..b82a7f20b 100644
  
 diff --git a/src/game/directLevel94.test.ts b/src/game/directLevel94.test.ts
 new file mode 100644
-index 000000000..c773abe42
+index 000000000..0b4ef354b
 --- /dev/null
 +++ b/src/game/directLevel94.test.ts
 @@ -0,0 +1,32 @@
@@ -113,7 +113,7 @@ index 000000000..c773abe42
 +const ID = '9-4', SETS = ['normal', 'easy'] as const;
 +for (const s of SETS) test(`${s}: the level is the painted one, whole, with no gray left and nobody of the old level in it; the level check has nothing against it`, () => {
 +  const st = generateStage(levelConfig(ID), s); assert.equal(st.gray, undefined); assert.ok(st.lampRoad && st.tapCoals?.length); assert.equal(st.enemies.length, 0); assert.equal(st.vines.length, 0); assert.deepEqual(validateStage(st).errors, []);
-+  assert.deepEqual([...new Set(st.collectibles.map((q) => q.type))].sort(), ['exit_totem', 'flower']);
++  assert.deepEqual([...new Set(st.collectibles.map((q) => q.type))].sort(), ['exit_totem', 'flower', 'heart']);
 +  assert.deepEqual(JSON.parse(JSON.stringify(LEVEL_94_REAL.layouts[0][s])), JSON.parse(JSON.stringify(level94PaintLayout(s))));
 +});
 +test('the door is open and nothing is counted; no clock; its card says what he is here for, the map its word, and the night is its sky', () => {
@@ -143,6 +143,19 @@ index 32d21ac8b..009ebb339 100644
    ["way.9-5", "9-5", "wayside", "story", "Leaf up, I didn't raise you to wobble. I didn't raise you.", "Leaf up, I didn't raise you to wobble. I didn't raise you.", null, null, null],
    ["way.9-6", "9-6", "wayside", "story", "I'm not touching the pouch. Look. Hands off. Wings off. I'm a bird.", "Not touching the pouch. Look. Hands off. Wings off. I'm a bird.", null, null, null],
    ["way.9-7", "9-7", "wayside", "story", "It's boiling out, and I'd still wear Meeca's scarf. All of it. Right now.", "It's boiling, and I'd still wear Meeca's scarf. All of it.", null, null, null],
+diff --git a/src/game/finds.ts b/src/game/finds.ts
+index ae1f77cdf..f7d0e832f 100644
+--- a/src/game/finds.ts
++++ b/src/game/finds.ts
+@@ -468,7 +468,7 @@ export const DOT_HINTS: Record<string, string> = {
+   w9_keepsake: 'Vent Riding. Every fern counts, so crouch by them all.',
+   w9_book: "Pell's Thread. Follow it, and check the ledges too.",
+   w9_pocket: "Ash Fields. My envelope corner's out there. Don't read it!",
+-  w9_snail: 'Ember Canopy. He stays on the ground. Hot feet!',
++  w9_snail: 'Ember Canopy. He took the low branch. Hot feet!',
+   w10_note: 'The Thousand Steps. Often down by the bottom step.',
+   w10_keepsake: 'Halfway Up. Usually on a ledge near the middle. Look up.',
+   w10_book: 'The Last Steps. Look on the ledges as you climb.',
 diff --git a/src/game/helpVoice.test.ts b/src/game/helpVoice.test.ts
 index 4b7b39e3c..02f4238cd 100644
 --- a/src/game/helpVoice.test.ts
@@ -316,16 +329,3 @@ index f588c7e73..51acd54c9 100644
  test("World 8's night counts where he can come to it, and nothing else does: each level laid by hand by its own kind, which nothing but the thing itself in the BUILT stage gives; that taken out, empty, or lifted out of his reach, it has none", () => {
    const OWN: Readonly<Record<string, string>> = { '8-1': 'sun leaves', '8-2': 'dream flowers', '8-3': 'catch', '8-4': 'home flowers', '8-5': 'moth rides', '8-6': 'flight', '8-7': 'sleepwalkers', '8-8': 'night tree', '8-9': 'great moths' }, up = 30000;
    const mine = levels.filter((q) => q.worldIndex === 8 && DIRECT_LEVELS[q.id] && !['ascent', 'boss_lair'].includes(q.objectiveType) && !q.secret); assert.deepEqual(mine.map((l) => l.id), Object.keys(OWN), 'every such level is asked by name');
-diff --git a/src/game/finds.ts b/src/game/finds.ts
-index ae1f77cdf..f7d0e832f 100644
---- a/src/game/finds.ts
-+++ b/src/game/finds.ts
-@@ -468,7 +468,7 @@ export const DOT_HINTS: Record<string, string> = {
-   w9_keepsake: 'Vent Riding. Every fern counts, so crouch by them all.',
-   w9_book: "Pell's Thread. Follow it, and check the ledges too.",
-   w9_pocket: "Ash Fields. My envelope corner's out there. Don't read it!",
--  w9_snail: 'Ember Canopy. He stays on the ground. Hot feet!',
-+  w9_snail: 'Ember Canopy. He took the low branch. Hot feet!',
-   w10_note: 'The Thousand Steps. Often down by the bottom step.',
-   w10_keepsake: 'Halfway Up. Usually on a ledge near the middle. Look up.',
-   w10_book: 'The Last Steps. Look on the ledges as you climb.',

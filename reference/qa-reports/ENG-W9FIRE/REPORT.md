@@ -623,3 +623,41 @@ With one coming he has to turn anyway.
 **For the lead's eye:** wayside, Dot on the rock after his first ride: "That branch blinked. I'm a bird. I know branches." The snail's hint: "Ember Canopy. He took the low branch. Hot feet!" (it said he stays on the ground).
 **The end of 9-3 was empty** in one run of eight (5.4 s): he waited up to 2.4 s for a drop. Now it falls half a second after his pot is up.
 **Not checked:** a real phone; Easy by touch in 9-3 on this hash; the whole test list, the lock and the draw check (next).
+
+# 9-3 and 9-4, the lead's four points and READ-2's two small ones (Mon 12-28, 5:30 PM ET), on 29f0e7bcc
+
+**1. Upright, the ember itself in the picture 0.7 s and more, everywhere.** Before, 18 throwers came short upright (0.50 to 0.67 s): x 860, 2430, 2650, 3260 (two), 4130, 4410, 5340, 5510, 5850, 5950, 6100, 6102, 8998 (hers), 10912, 11380, 11936, 11960 and 12100. The view was moved, not the throwers: upright the picture now holds 400 px before him and 50 behind him on the branches (it was 30 on either side, plus what the phone's width gave), so Pokey is about 18 % smaller there, and 150 px before her head on the insect (was 120). Now the least is 0.70 s: three phone sizes, four hands, quick and slow taps, both settings. emberSeen.test.ts holds 0.68 s.
+
+**2. The stubborn slow hand upright in 9-3, Normal.** His six hearts fell at x 8596, 8932, 11381, 13120, 13128 and 13688: at most two at one place, but nothing between them to get one back. Two cures: she holds up her leaf after he has been hit twice at one step (was three), and a heart lies at x 9960, between the two rides.
+
+| Built page, by touch, Normal | upright | sideways |
+|---|---|---|
+| stubborn, slow taps | 127.3 s, four hearts (x 8596, 8932, 11381, 12896), no life; he hopped past the new heart | 124.9 s, four hearts (8596, 11381, 12896, 13120), one got back, no life |
+| matt, slow taps | 131.5 s, no heart | 131.5 s, no heart |
+| child, Easy | 139.1 s, no heart | 138.9 s, no heart; longest still thumb 3.9 s (x 8868) |
+
+**3. Hearts in 9-4.** There was none at all, from start to door. Now four: x 3775 (after the place that does what he did), 4390 (a step beside where he stands with it behind him: up to five hearts fell there), 4760 (after it) and 7868 (after the stair). The longest stretch without one is the first, 160 to 3775; then 4760 to 7868. They wait: who is whole leaves them lying.
+A child who misses one answer in three, eight runs each:
+
+| | Normal | Easy |
+|---|---|---|
+| 9-4, before | one or two lives | none |
+| 9-4, now | no life in four, one in four, never two (5 to 12 hearts) | no heart |
+| 9-3, now | no life in four, one in four (4 to 7 hearts) | no heart |
+
+**4. The black bar: caught.** The player reads every still it takes and keeps one with a black area over 100 x 100 the one before did not have. `93-black-at-start.jpg`: 9-3 upright, 0.3 s in, four pages at once: two squares of the ground (x 0 to 352, y 704 to 748 of 390 x 844) are pure black in the moment the painted sheets take the place of the plain stand-in; half a second later they are painted. The toy page starts without waiting for its pictures; the game gets a stage's pictures first (stagePreload.ts). Whether World 9's sheets are all in that list, I did not check. Nothing changed for it. In the plays after that one, none.
+
+**5. A creep is no pull.** To count, a thumb must be going down now at 80 px a second or more, over 3 px or more. A browser keeps a finger's first 15 px and hands them over at once: after a rest that jump alone says nothing. Built page, three tries each, both ways up: a thumb that rests and sinks 16 px in a second or slower, one that slips as it lands, one that runs and sinks 20 px: before, ducked 3 of 3; now 0 of 3. All the pulls of the table above still save him at 500, 200 and 100 ms, but for one: it lay still 0.7 s, then 44 px in 0.35 s, at 100 ms.
+
+**6. 24 px up, quick, is a hop,** in a lamp road only: 21 px at 160 px a second or more. Both thumbs, both ways up, at 500, 200 and 100 ms. Elsewhere 26 px as ever.
+
+| 9-4, built page, by touch, Normal | upright | sideways |
+|---|---|---|
+| child, quick | 141.9 s, one heart (the stair, x 7660) | 141.5 s, no heart |
+| late, slow (final build) | 150.9 s, no heart | 155.7 s, one heart (the stair, x 7665) |
+
+**What I saw myself:** 9-3 upright as a row of stills over the whole level with the wider view, and 9-4 upright at the four hearts and the stair. 3775 was moved a last 45 px after those stills.
+**For the lead's eye:** the stair still takes a heart from one play in two: he hops to the next step as a high one comes, 0.6 s after it is out. The heart at 7868 gives it back.
+**Checks:** 227 tests of touch, thumbs, fire, embers, stick and lamps, no red; tsc 0; generalitycheck PASS; both pages GREEN. Draw check 9-58 PASS and 9-55 PASS (9-55 before two of the hearts, now at 3775 and 4390, stood where they stand now: to be run again with the whole list).
+**In their real places** (`w9-join.patch`, renewed; its directLevel94 test now names hearts among what lies there): safeStart, heldUp, petals, finds, handMadePace, wayside, mapWord, stageClue, helpVoice, directLevel94, levels: no red but the ones that are REL-52's: zones (two), the count of vine levels; and the sky w9leaf (stageBackdrops, not run again since).
+**Not checked:** a real phone; the whole test list and the lock (next, on this hash).

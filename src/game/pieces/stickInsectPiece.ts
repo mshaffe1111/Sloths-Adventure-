@@ -148,7 +148,7 @@ export class StickInsectPiece implements StagePiece {
       this.winces[i] += dt; this.shakes[i] += dt; for (const q of this.marks[i]) q.t += dt; if (this.shakes[i] < STICK.shakes) { this.fades[i] = this.shakes[i] / STICK.shakes; if (this.shakes[i] + dt >= STICK.shakes) { this.marks[i].length = 0; this.fades[i] = 0; } }
       // (the picture goes with them, both in it and the fire under them, and never opens or closes on the way)
       // (and what is before her head is in it, wherever on her he stands, till he is off her: upright one waited 11 s for a ride that was over, READ-1 12-28)
-      if (on) { const high = stepsOf(w, s).some(rains) && this.up((r.x0 + r.x1) / 2, r.y) > 150, tall = host.view.h > host.view.w; host.frame({ x0: r.x0 - (tall ? 0 : 24), x1: r.x1 + (tall ? 120 : 150), y0: r.y - (high ? 270 : 100), y1: r.y + (high ? 250 : 330), wide: tall ? 1.55 : 1.25 }); }
+      if (on) { const high = stepsOf(w, s).some(rains) && this.up((r.x0 + r.x1) / 2, r.y) > 150, tall = host.view.h > host.view.w; host.frame({ x0: r.x0 - (tall ? 0 : 24), x1: r.x1 + 150, y0: r.y - (high ? 270 : 100), y1: r.y + (high ? 250 : 330), wide: tall ? 1.62 : 1.25 }); }
       // (he gets off, and it is afraid: the picture holds its face and all of the ground he runs over)
       else if (w.next && !s.part && (s.phase === 'home' || s.phase === 'afraid') && p.x < r.x1 + 372) host.frame({ x0: r.x1 - 74, x1: r.x1 + 386, y0: r.y - 130, y1: r.y + 330, still: 'both', wide: 1.3, rate: 6 });
       // (he goes with it: standing, by his place; hanging, the engine keeps him where his claws hold it, clawMove)

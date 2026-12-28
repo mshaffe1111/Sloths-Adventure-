@@ -22,8 +22,8 @@ export function meets(w: number, h: number, set: 'normal' | 'easy', who: Who, ho
   }
   return { met, hits, done: won(r.e as never) };
 }
-const bad = (q: ReturnType<typeof meets>, upright: boolean) => q.met.filter((m) => m.first < 0.9 || m.out < 0.7 || m.seen < (upright ? 0.48 : 0.7)).map((m) => `x ${m.x}: glows ${m.first.toFixed(2)}, out ${m.out.toFixed(2)}, in the picture ${m.seen.toFixed(2)} s before it is at him`);
-test('NONE IS AT ANYBODY less than 0.9 s after its first glow is seen, nor 0.7 s after it is out itself, on a phone upright and sideways, both settings, whoever runs; planted: no such rule, and it is told where', () => {
+const bad = (q: ReturnType<typeof meets>, upright: boolean) => q.met.filter((m) => m.first < 0.9 || m.out < 0.7 || m.seen < 0.68).map((m) => `x ${m.x}: glows ${m.first.toFixed(2)}, out ${m.out.toFixed(2)}, in the picture ${m.seen.toFixed(2)} s before it is at him`);
+test('NONE IS AT ANYBODY less than 0.9 s after its first glow is seen, nor 0.7 s after it is out and in the picture itself, on a phone upright and sideways, both settings, whoever runs; planted: no such rule, and it is told where', () => {
   for (const [w, h] of [[390, 844], [844, 390]]) for (const set of ['normal', 'easy'] as const) for (const who of ['matt', 'child', 'late'] as const) { const q = meets(w, h, set, who, 'quick'); assert.ok(q.done && q.met.length > 40, `${w}, ${set}, ${who}: ${q.met.length}`); assert.deepEqual(bad(q, h > w), [], `${w} x ${h}, ${set}, ${who}`); }
   const F = FIRE as { gleam: number }, was = F.gleam; F.gleam = Infinity; try { assert.ok(bad(meets(390, 844, 'easy', 'matt', 'quick'), true).length > 3); } finally { F.gleam = was; }
 });

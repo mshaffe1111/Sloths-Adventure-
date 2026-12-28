@@ -28,7 +28,7 @@
  */
 
 import { BranchThumb, type BranchSide, type BranchWay } from './branchThumb.ts'; // [ENG-W9FIRE]
-import { PullThumb } from './pullThumb.ts'; // [ENG-W9FIRE]
+import { PULL, PullThumb } from './pullThumb.ts'; // [ENG-W9FIRE]
 import type { ThumbReader } from './thumbs.ts';
 
 export interface GestureSink {
@@ -565,6 +565,9 @@ export class TouchGestures {
   /** a finger lies on the glass whose tap or swipe may yet come (a fire that is at him then waits a moment: firePiece.ts) */
   presses(t: number): boolean { return this.bt.presses(t); }
   private readonly pt = new PullThumb();
+  /** so far up is a flick (px); where a pull down is quick, a short quick one up is one too */
+  private jumpPx(): number { return this.env?.pulls?.() ? Math.min(PULL.hop, TUNING.groundJumpPx) : TUNING.groundJumpPx; }
+  private upSpeed(): number { return this.env?.pulls?.() ? Math.min(PULL.upSpeed, TUNING.riseSpeed) : TUNING.riseSpeed; }
   /** a finger lies where it pulled him down to (pullThumb.ts) */
   pullHeld(): boolean { return this.pt.holds(); }
   /** ... or one is on its way down that may yet be a pull */
@@ -1168,7 +1171,7 @@ export class TouchGestures {
     if (this.vine() || this.rope() || this.mover()) return;
     for (const f of this.fingers.values()) {
       const rise = f.lowY - f.y;
-      if (f.role !== 'pending' || f.consumed || !(rise >= TUNING.groundJumpPx) || rise < Math.abs(f.x - f.lowX) * TUNING.riseSlant || rise / Math.max(1, f.trail[f.trail.length - 1].t - f.riseT0) < TUNING.riseSpeed) continue;
+      if (f.role !== 'pending' || f.consumed || !(rise >= this.jumpPx()) || rise < Math.abs(f.x - f.lowX) * TUNING.riseSlant || rise / Math.max(1, f.trail[f.trail.length - 1].t - f.riseT0) < TUNING.riseSpeed) continue;
       f.consumed = true;
       this.fireJump(f, this.canAir(), this.leanOf(f.x - f.lowX, rise));
     }
@@ -1260,7 +1263,7 @@ export class TouchGestures {
   /** this very point makes its rise a jump (steer's `quick`): it holds the run's way as the ones after it do, or he was told to stop, and to jump, in one breath */
   private leaps(f: Finger): boolean {
     const q = this.riseFrom(f);
-    return !this.duckOn && q.rise >= TUNING.groundJumpPx && q.speed >= TUNING.riseSpeed && q.rise >= Math.abs(q.across) * TUNING.riseSlant;
+    return !this.duckOn && q.rise >= this.jumpPx() && q.speed >= this.upSpeed() && q.rise >= Math.abs(q.across) * TUNING.riseSlant;
   }
   /** the lock is over: an arc is forgiven, the anchor stays where it came along to; a slide back past overPx counts whole, from where the anchor was. The new `dx` */
   private settles(f: Finger, dx: number): number {
@@ -1411,7 +1414,7 @@ export class TouchGestures {
     // and its flick up then never got back above where it was planted, so the jump was eaten, QA v200 at 5-3's steps)
     const q = this.riseFrom(f);
     const pulls = this.duckOn && !!this.env?.pulls?.(); // [ENG-W9FIRE] (up from a duck as quick as down)
-    const quick = !f.jumped && (!this.duckOn || pulls) && q.rise >= (air ? jdy : TUNING.groundJumpPx) && q.speed >= TUNING.riseSpeed && q.rise >= Math.abs(q.across) * TUNING.riseSlant && ropeUp;
+    const quick = !f.jumped && (!this.duckOn || pulls) && q.rise >= (air ? jdy : this.jumpPx()) && q.speed >= this.upSpeed() && q.rise >= Math.abs(q.across) * TUNING.riseSlant && ropeUp;
     if (dyJ < -jdy && !f.jumped && (vUp >= 0.15 || dyJ < -jdy * 2) && ropeUp) {
       // (with the lean of its rise, as the quick flick below: a hop off a rope or a let-go goes the way it leaned, CT-21)
       this.fireJump(f, air, q.rise > 0 ? this.leanOf(q.across, q.rise) : 0);
@@ -1622,7 +1625,7 @@ export class TouchGestures {
     if (el <= window) {
       const sp = lifting ? TUNING.flickLiftSpeed : TUNING.flickSpeed;
       const upish = dy < 0 && ay >= ax * 0.85;
-      if (ay >= (upish ? TUNING.groundJumpPx : TUNING.flickPx * 0.9) && (upish || (dy > 0 && ay >= ax)) && ay / el >= sp * 0.75) {
+      if (ay >= (upish ? this.jumpPx() : TUNING.flickPx * 0.9) && (upish || (dy > 0 && ay >= ax)) && ay / el >= sp * 0.75) {
         f.consumed = true;
         if (dy < 0) {
           this.fireJump(f, this.canAir(), this.leanOf(dx, -dy));
@@ -1686,7 +1689,7 @@ export class TouchGestures {
     // (and a lone one, that nobody can tell yet from one about to steer: it does both. It was waited for, and one that went over at once ran and never jumped, READ-1; clearly up only: a slanted one is `due`. With something near enough to kick nothing is: a kick's stroke rises too, as it begins)
     if (!lifting && !this.env?.air() && !this.vine() && !this.rope()) {
       const q = this.riseFrom(f), lone = f.role === 'pending' && !this.mover();
-      const up = q.rise >= TUNING.groundJumpPx && q.speed >= TUNING.riseSpeed, over = Math.abs(q.across);
+      const up = q.rise >= this.jumpPx() && q.speed >= this.upSpeed(), over = Math.abs(q.across);
       if (up && q.rise >= over * (lone ? TUNING.loneSlant : TUNING.riseSlant)) {
         this.fireJump(f, false, this.leanOf(q.across, q.rise));
         return true;

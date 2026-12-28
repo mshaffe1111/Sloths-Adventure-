@@ -75,7 +75,7 @@ export class EmberBranchPiece implements StagePiece {
     });
     // (the fire under him stays in the picture: upright there is room; sideways the view opens a little for it. On one that is somebody its own piece frames them both, stickInsectPiece.ts)
     if (p.x > (this.roots[0]?.x0 ?? 0) - 200 && p.y < this.row.lava + 160 && !this.roots.some((r) => r.alive && p.x > r.x0 - 60 && p.x < r.x1 + 40)) {
-      if (host.view.h > host.view.w) host.focus({ x0: p.x - 30, x1: p.x + 30, y0: p.y - 200, y1: Math.min(this.row.lava + 36, p.y + 380) });
+      if (host.view.h > host.view.w) host.frame({ x0: p.x - BRANCH.view.behind, x1: p.x + BRANCH.view.ahead, y0: p.y - 200, y1: Math.min(this.row.lava + 36, p.y + 380), wide: 1.3 }); // (and what comes at him itself, 0.7 s and more before it is at him: with the usual view it was 0.5; the lead, 12-28)
       else host.frame({ x0: p.x - 120, x1: p.x + 420, y0: Math.min(p.y, this.high(p.x)) - 96, y1: this.row.lava + 12, wide: 1.25 });
     }
     this.fires.step(dt, host);

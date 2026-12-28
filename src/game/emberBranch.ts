@@ -20,6 +20,8 @@ export interface EmberRow {
   flame?: { x: number; floor: number; up: number; /** the ground ends here: he stops at the brink by himself while there is no way on, and the pot comes out wherever he stands from a little before the flame to there; the flame leans over to him */ edge?: number };
 }
 export const BRANCH = {
+  /** upright the picture holds so much behind him and so much before him (px) */
+  view: { behind: 50, ahead: 400 },
   /** an ember's pace (px/s) */
   speed: 235,
   /** its top is laid in pieces about so wide (px): what turns black and falls off, one at a time */
