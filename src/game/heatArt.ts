@@ -189,16 +189,16 @@ export function drawShimmer(ctx: G, c: HotRow, u: number): void {
 /** how pink he is, 0..1 */
 export const pinkOf = (r: HeatRun): number => (r.since < 0.4 ? r.was * (1 - r.since / 0.4) : r.heat < 0.08 ? 0 : r.heat);
 /** his hop from foot to foot at t: how high (px), which foot (0, 1), how far he tips */
-export function hotFoot(heat: number, t: number): { up: number; foot: 0 | 1; tip: number } {
-  const beats = t * (4.2 + 1.6 * (heat > HEAT.slow ? 1 : 0)), n = Math.floor(beats), u = beats - n, foot = (n & 1) as 0 | 1;
+export function hotFoot(heat: number, t: number, slow: number = HEAT.slow): { up: number; foot: 0 | 1; tip: number } {
+  const beats = t * (4.2 + 1.6 * (heat > slow ? 1 : 0)), n = Math.floor(beats), u = beats - n, foot = (n & 1) as 0 | 1;
   return { up: Math.sin(u * Math.PI) * (6 + 4 * heat), foot, tip: (foot ? 0.09 : -0.09) * Math.sin(u * Math.PI) };
 }
 /** him while he is hot: on hot ground he hops, at the top he sits and fans himself, and he is pink whatever he does. False: he is drawn as ever */
 export function drawHotHim(ctx: G, p: PlayerState, r: HeatRun, onHot: boolean, t: number): boolean {
   const pink = pinkOf(r), sits = r.sits > 0 && p.grounded;
   if (pink <= 0) return false;
-  const c = own(), g = c.getContext('2d')!, dances = onHot && !sits && p.grounded && r.heat >= HEAT.hops, stands = Math.abs(p.vx) < HEAT.runs;
-  const hop = dances ? hotFoot(r.heat, t) : null;
+  const c = own(), g = c.getContext('2d')!, dances = onHot && !sits && p.grounded && r.heat >= (r.feel ?? HEAT).hops, stands = Math.abs(p.vx) < HEAT.runs;
+  const hop = dances ? hotFoot(r.heat, t, (r.feel ?? HEAT).slow) : null;
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
   g.clearRect(0, 0, c.width, c.height);
@@ -257,7 +257,7 @@ export function drawFootSteam(ctx: G, p: PlayerState, r: HeatRun, onHot: boolean
 /** his sweat, and the puff as he is cooled; over him */
 export function drawSteam(ctx: G, p: PlayerState, r: HeatRun, t: number): void {
   const a = ctx.globalAlpha, pf = puff();
-  if (r.heat >= HEAT.slow || r.sits > 0) for (let k = 0; k < 2; k++) {
+  if (r.heat >= (r.feel ?? HEAT).slow || r.sits > 0) for (let k = 0; k < 2; k++) {
     const u = (t * 1.7 + k / 2) % 1, w = k ? 1 : -1, low = r.sits > 0 ? 62 : 86;
     ctx.globalAlpha = a * (1 - u);
     ctx.drawImage(drop(), p.x + w * (16 + 20 * u) - 4, p.y - low - 16 * Math.sin(u * Math.PI) + 16 * u * u, 8, 11);
