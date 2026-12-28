@@ -38,7 +38,6 @@ export function childPepper(s: Setting, seed: number, kind: 'child' | 'never' | 
 const CLIMBS = [
   { bed: LAST, up: 0, to: T.wall, past: T.top[0] },
   { bed: T.two.bed, up: T.two.up, to: T.pillar.up, past: T.two.gorge[1] },
-  { bed: T.pillar.bed, up: T.pillar.up, to: T.bed2.up, past: T.pillar.gorge[1] },
   { bed: T.four.bed, up: T.four.up, to: T.four.wall, past: T.four.shelf[0] },
 ] as const;
 /** plays from the start to the door, or `cap` s; `beds`: the beds of the wide field it means to plant in (0 to 2). `slow`: it stands so long (s) at every flag, as one who looks */
@@ -80,6 +79,12 @@ export function playPepper(s: Setting, beds: readonly number[] = [0, 1, 2], cap 
     // the gap behind it (on Normal), and the step on the last rock: pushed in, as at the gap and the rock in the field
     if (s !== 'easy' && x > T.gapU[0] - 110 && x < T.gapU[0] && up > T.wall - 20 && up < T.wall + 60) { frame({ jump: true, right: true, down: falls }); continue; }
     if (s !== 'easy' && x > T.crest[0] - 200 && x < T.crest[0] && up > T.rock[2] - 20 && up < T.crest[2]) { frame({ jump: true, down: falls, right: x < T.crest[0] - 60 || up > T.crest[2] - 6 || p.vy < -200 }); continue; }
+    // the pillar: a push at its lip, for the distance; who fell into the gap pushes himself up at its wall
+    if (x > T.pillar.top[0] - 20 && x < T.pillar.gorge[1] && up < T.bed2.up && up > T.pillar.up - T.pillar.deep - 20) {
+      if (x < T.pillar.gorge[0]) frame({ jump: true, right: true, down: falls && x > T.pillar.gorge[0] - 90 });
+      else frame({ jump: true, down: falls, right: x < T.pillar.gorge[1] - 45 || up > T.bed2.up - 6 || p.vy < -200 });
+      continue;
+    }
     // under the rock: on from an empty one, up and down over him while he is full
     if (x > T.hotU[0] - 40 && x < T.restU[0] && up > T.wall - 20 && up < T.restU[2]) {
       const c = T.sleepersU[2][0], end = k.log.at(-1);
@@ -102,7 +107,7 @@ export function playPepper(s: Setting, beds: readonly number[] = [0, 1, 2], cap 
     const bed = T.beds.findIndex((b) => x > b[0] + 10 && x < b[1] - 24);
     if (bed >= 0 && bed < T.beds.length - 1 && beds.includes(bed) && !done.has(bed) && falls) { frame({ jump: true, down: true }); if (!k.run.on) done.add(bed); continue; }
     // down in the gorge: a tree there too, and from its crown up the far side
-    const pit = [{ g: T.gap, up: T.wall, deep: T.gapDeep, to: T.wall }, { g: s === 'easy' ? [0, 0] : T.gapU, up: T.wall, deep: T.gapDeep, to: T.wall }, { g: T.two.gorge, up: T.two.up, deep: T.two.deep, to: T.pillar.up }, { g: T.pillar.gorge, up: T.pillar.up, deep: T.pillar.deep, to: T.bed2.up }, { g: T.bed2.gorge, up: T.bed2.up, deep: T.bed2.deep, to: T.three.up }].find((q) => x > q.g[0] && x < q.g[1]);
+    const pit = [{ g: T.gap, up: T.wall, deep: T.gapDeep, to: T.wall }, { g: s === 'easy' ? [0, 0] : T.gapU, up: T.wall, deep: T.gapDeep, to: T.wall }, { g: T.two.gorge, up: T.two.up, deep: T.two.deep, to: T.pillar.up }, { g: T.bed2.gorge, up: T.bed2.up, deep: T.bed2.deep, to: T.three.up }].find((q) => x > q.g[0] && x < q.g[1]);
     const gt = pit && k.trees.find((q) => q.plat !== null && q.x > pit.g[0] && q.x < pit.g[1]);
     if (pit && up < pit.to && (gt || up < pit.up)) {
       if (!gt) frame({ ...to((pit.g[0] + pit.g[1]) / 2, 40), down: falls });

@@ -24,6 +24,7 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
   for (const [ms, px] of [[60, 40], [400, 40], [200, 22]]) await row(`rides: thumb there, slides ${px} px right in ${ms} ms`, async () => { await rides(); await move(px, 0, ms); }, [['path', 'm']]);
   await row('rides: lifts, down again 150 ms later to the right', async () => { await rides(); await up(); await wait(150); await clear(); await down(); await move(40, 0, 80); }, [['path', 'm']]);
   for (const [ms, px] of [[55, 44], [150, 44], [250, 44], [400, 44], [400, 70]]) await row(`rides: pulls down ${px} px in ${ms} ms`, async () => { await rides(); await move(0, px, ms); }, [['pull', 'm']]);
+  await row('stands: pulls down 44 px in 150 ms, thumb new', async () => { await stand(); await down(); await wait(60); await move(0, 44, 150); }, [['hop', 'm', 'goes up']]);
   await ctx.close();
 }
 await browser.close(); srv.close(); process.exit(0);

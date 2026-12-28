@@ -6,7 +6,7 @@ export const pepperLine = (pieces: ReadonlyArray<{ kind: string }>, x: number): 
   const k = pieces.find((q) => q.kind === 'stick') as StickPiece | undefined;
   if (!k?.row.stands) return null;
   // (till he is over the step: a pull by accident before it does not end it; how long, how often and how far apart is the piece's: WORD)
-  if (x > PEPPER.step[0] - 260 && x < PEPPER.step[0] && !k.log.some((l) => l.x > PEPPER.step[0])) k.asked(x);
+  if (x > PEPPER.step[0] - 260 && x < PEPPER.step[0] && !k.log.some((l) => l.x > PEPPER.step[0])) k.asked(x, true);
   if (k.asks) return 'Pull down. Higher!';
   const took = k.log.find((l) => l.what === 'takes');
   // (once, for six seconds, on the first ground only: never on the walls behind it and never at the door; the lead, 12-25)

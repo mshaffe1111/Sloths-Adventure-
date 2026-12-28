@@ -7,7 +7,7 @@ import { inW9, wearW9 } from '../w9Paint.ts';
 import { sound } from '../audio.ts';
 import { PHYS } from '../physics.ts';
 import { speedFor } from '../sneeze.ts';
-import { BELLY, ENOUGH, ENOUGH2, JOINS, NESTLE, gaspOf, FRIEND, FULL, HEAD, SHADE, ROLLS, STICK, airOf, bellyRise, bodyOf, friendAt, newStick, shareOf, stepStick, type StickLaid, type StickRun } from '../stick.ts';
+import { BELLY, ENOUGH, ENOUGH2, JOINS, NESTLE, gaspOf, FRIEND, FULL, HEAD, SHADE, ROLLS, STICK, airOf, riseOf, bellyRise, bodyOf, friendAt, newStick, shareOf, stepStick, type StickLaid, type StickRun } from '../stick.ts';
 import { drawBasin, drawBasinFront, drawBellyTurned, drawCarried, drawEarth, drawOnStick, drawShade, drawSprout, drawStanding, drawTree, pegUp, stampChip, stampPuff, warmStick } from '../stickArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 
@@ -24,8 +24,8 @@ export const TREE = { /** a stick pushed in deep on its crown makes a small tree
 /** the basin is wider than a bounce is long: nobody bounces over it, and the last belly's throw ends in it */
 /** his own hop, thumb left there (px) */
 const HOP = 104;
-/** the one word: it stays so long (s), comes again no sooner than this, and no more than so often within so many px (the lead, 12-28: it stood in eight of a child's 45 pictures) */
-const WORD = { stays: 5, apart: 20, often: 3, place: 400 } as const;
+/** the one word: it stays so long (s), comes again there no sooner than this (at the step where he learns it: `lesson`), and no more than so often within so many px (the lead, 12-28: it stood in eight of a child's 45 pictures) */
+const WORD = { stays: 5, apart: 20, lesson: 9, often: 3, place: 400 } as const;
 /** so much of a rock's top at its broken-off side (px) bears nothing: no earth, no shade, no root stands out over the air; and a trunk stands so much further in */
 const EDGE = 20, ROOTS = 14;
 const BASIN = 330, BOX = { x0: 0, x1: 0, y0: 0, y1: 0, /** (no further than he is 45 px high on a phone: the lead, 12-25) */ wide: 1.55 };
@@ -83,18 +83,25 @@ export class StickPiece implements StagePiece {
   private spotY = 0;
   private spotWay = 1;
   private spots = 0;
-  /** he has pushed it in himself so often; and, on Normal, who knows how and only holds on before a step is told again, not shown (the lead, 12-27): since when */
-  private pulls = 0;
+  /** the push he is in was his own thumb's, not shown to him (Easy) */
   private own = false;
+  /** he took the last pull, then */
+  private gathers = -9;
   /** "Pull down. Higher!": when it was said and where (WORD): at the high step till he is over it, and to who knows how and only holds on */
   readonly said: Array<{ t: number; x: number }> = [];
   /** he last went up out of a push of his own */
   private well = -99;
   get asks(): boolean { return !!this.said.length && this.now - this.said[this.said.length - 1].t < WORD.stays && this.well < this.said[this.said.length - 1].t; }
-  /** it is wanted here: said, unless he has just done it by himself, it was just said, or it has been said here often enough */
-  asked(x: number) {
-    if (this.now - this.well < WORD.apart || (this.said.length && this.now - this.said[this.said.length - 1].t < WORD.apart) || this.said.filter((q) => Math.abs(q.x - x) < WORD.place).length >= WORD.often) return;
+  /** it is wanted here: said, unless he has just done it by himself, or it was said here just now or often enough; never without a stick worth it. `lesson`: at the step where he learns it, till he does */
+  asked(x: number, lesson = false) {
+    const near = this.said.filter((q) => Math.abs(q.x - x) < WORD.place), last = near[near.length - 1];
+    if (!this.run.has || this.run.left <= 2 || this.now - this.well < WORD.apart || (last && this.now - last.t < (lesson ? WORD.lesson : WORD.apart)) || (!lesson && near.length >= WORD.often)) return;
     this.said.push({ t: this.now, x });
+  }
+  /** a step right before him that a push gets him up on and a plain bounce does not; and no soft earth under him, where a push plants */
+  private pushHelps(host: PieceHost): boolean {
+    const p = host.player, way = p.facing; if (this.row.soft.some((q) => p.x > q.x0 - 30 && p.x < q.x1 + 30 && Math.abs(p.y - q.y) < 40)) return false;
+    return host.platforms.some((o) => { const up = p.y - o.y, edge = way > 0 ? o.x : o.x + o.width; return o.height > 100 && up > STICK.high && up < riseOf(shareOf(this.run, this.hots), true) - 8 && (edge - p.x) * way > 0 && (edge - p.x) * way < 60; });
   }
   /** (who goes back a little and comes again is still stuck there; on past it, far from it, or up on something, he is not) */
   private count(steer: number, deep: boolean, x: number, y: number) {
@@ -165,11 +172,11 @@ export class StickPiece implements StagePiece {
     if (hands.pull && !this.softAt(p.x, p.y) && (this.row.roofs ?? []).some((q) => p.x + 19 > q.x0 && p.x - 19 < q.x1 && p.y > q.y)) hands.pull = false;
     // (stuck: he shows himself, coming down)
     let shows = false;
-    if (r.on && this.spots >= STICK.stuck && Math.abs(p.x - this.spotX) < 40 && r.touch <= 0 && p.vy > 0 && !r.pull) { this.spots = 0; if (this.easy || this.pulls < STICK.learned) hands.pull = shows = true; else this.asked(p.x); }
+    if (r.on && this.spots >= STICK.stuck && Math.abs(p.x - this.spotX) < 40 && r.touch <= 0 && p.vy > 0 && !r.pull) { this.spots = 0; if (this.easy) hands.pull = shows = true; }
     for (const ev of stepStick(r, dt, hands, { grounded: p.grounded, rises, hot: this.hotAt(host, p.x, p.y), soft: this.softAt(p.x, p.y) }, p.vx, this.hots)) {
       this.log.push({ t: host.t, what: ev.what === 'throws' && ev.deep ? 'deep' : ev.what, x: p.x, y: p.y, n: r.left });
-      if (ev.what === 'pull') { sound.playWhoosh(); this.own = !shows; if (!shows) this.pulls++; }
-      else if (ev.what === 'lands') { this.count(host.steer ?? 0, !!ev.deep, p.x, p.y); this.waits(host); this.between(p.x, p.y); if (ev.deep) this.shoots(host); if (ev.hot && !ev.soft) { this.burst(p.x + p.facing * 13, p.y, ev.deep ? 5 : 3, true); this.chip(p.x + p.facing * 13, p.y - 8, p.facing * -70, -190); if (ev.deep) this.chip(p.x + p.facing * 13, p.y - 8, p.facing * 55, -150); if (r.left === 1) { sound.playLog(); this.burst(p.x + p.facing * 13, p.y - 20, 6, true); } } if (ev.soft) { this.bud = 0.55; sound.playLeafPickup(); } }
+      if (ev.what === 'pull') { sound.playWhoosh(); this.gathers = host.t; this.own = !shows; }
+      else if (ev.what === 'lands') { this.count(host.steer ?? 0, !!ev.deep, p.x, p.y); if (this.spots >= 1 && this.pushHelps(host)) this.asked(p.x); this.waits(host); this.between(p.x, p.y); if (ev.deep) this.shoots(host); if (ev.hot && !ev.soft) { this.burst(p.x + p.facing * 13, p.y, ev.deep ? 5 : 3, true); this.chip(p.x + p.facing * 13, p.y - 8, p.facing * -70, -190); if (ev.deep) this.chip(p.x + p.facing * 13, p.y - 8, p.facing * 55, -150); if (r.left === 1) { sound.playLog(); this.burst(p.x + p.facing * 13, p.y - 20, 6, true); } } if (ev.soft) { this.bud = 0.55; sound.playLeafPickup(); } }
       else if (ev.what === 'throws') {
         // (at the foot of a tree the roots spring too: up through its leaves in one)
         const foot = ev.deep ? undefined : this.trees.find((q) => q.plat !== null && Math.abs(q.y - p.y) < 14 && Math.abs(q.x - p.x) < q.w * 0.5);
@@ -360,7 +367,8 @@ export class StickPiece implements StagePiece {
     this.oof[i] = host.t; if (this.big[i].t < 0 && !this.big[i].snug) this.big[i].eye = 0.6;
     const size = this.row.bellies?.[i]?.size ?? 1, joins = !!this.row.bellies?.[i]?.breath?.joins && ((this.same.i === i && this.same.n >= JOINS) || (Math.abs(this.stay.x - this.big[i].x) < NESTLE.pair && this.stay.n >= ENOUGH2)), tight = !!this.row.bellies?.[i]?.rolls && this.big[i].snug, mid = joins || tight || /* (after the deep breath all of her throws) */ gaspOf(host.t - (this.gasp[i] ?? -9)) >= FULL.throws || Math.abs(p.x - this.big[i].x) <= (BELLY.w / 2) * size + 12;
     if (joins) { this.air[i] = 1; this.step2[i] = host.t; }
-    const full = mid && this.air[i] >= FULL.throws, own = this.row.bellies?.[i], rise = tight ? BELLY.tight : full ? bellyRise(fall, size, own?.breath ? own.breath.gives ?? BELLY.breathes : BELLY.gives) : BELLY.small * size;
+    const full = mid && this.air[i] >= FULL.throws, own = this.row.bellies?.[i], pushed = r.on && r.pull ? BELLY.pulled : 0, rise = pushed + (tight ? BELLY.tight : full ? bellyRise(fall, size, own?.breath ? own.breath.gives ?? BELLY.breathes : BELLY.gives) : BELLY.small * size);
+    if (pushed && this.own) this.well = host.t;
     this.enough(i, full, host);
     if (own?.breath?.again && (!full || host.t - (this.gasp[i] ?? -9) < 3)) /* (and they keep to it as long as he bounces) */ this.row.bellies!.forEach((q, k) => { if (q.breath?.again && q.y === own.y && Math.abs(this.big[k].x - this.big[i].x) < NESTLE.pair) this.gasp[k] = host.t; });
     host.toss?.(speedFor(rise, PHYS.gravUp, dt));
@@ -438,7 +446,7 @@ export class StickPiece implements StagePiece {
   /** a stick in his hands and he only pushes against a wall: after a while he hops onto it by himself, and so sees how */
   private pushed = 0;
   private shows(dt: number, host: PieceHost) {
-    const p = host.player, pushes = p.grounded && this.run.has && !this.run.on && !this.sits && !!host.steer && Math.abs(p.vx) < 20;
+    const p = host.player, pushes = p.grounded && this.run.has && !this.run.on && !this.sits && !host.oldPush?.() && !!host.steer && Math.abs(p.vx) < 20;
     this.pushed = pushes ? this.pushed + dt : 0;
     if (this.pushed > SHOWS) { this.pushed = 0; host.toss?.(speedFor(HOP, PHYS.gravUp, dt)); this.was = true; }
   }
@@ -462,11 +470,13 @@ export class StickPiece implements StagePiece {
     // (a thumb that stayed on the glass while he fanned himself counts as soon as he is up: he hops onto his stick)
     this.shows(dt, host);
     this.up = sat && !this.sits ? 0.12 : this.sits ? 0 : this.up - dt;
+    // (put back, with the old thumb still down: he stands, and is told to lift it. He hopped on the spot at the canes for 51 s, for no push counted, and as he moved the word never came; READ-1)
+    if (host.oldPush?.()) this.up = 0;
     if (this.up > 0 && this.run.has && !this.run.on && this.held && p.grounded) { this.up = 0; host.toss?.(speedFor(HOP, PHYS.gravUp, dt)); this.was = true; return; }
     // (with a stick in his hands he gets up and goes on; but who sits down a second time and nothing cooled him between is put back as well)
     if (p.grounded && !hot) this.sat = 0;
     if (sat && !this.sits) this.sat++;
-    if (!sat || this.sits || (this.run.has && this.sat < 2) || !this.cool || this.shadeAt(p.x, p.y) || !p.grounded) return;
+    if (!sat || this.sits || (this.run.has && this.sat < 2) || !this.cool || !hot || this.shadeAt(p.x, p.y) || !p.grounded) return; // (whoever sits on one of them, or has come to cool ground, is safe: he was put back 0.16 s after he had his own color again; READ-1)
     this.sat = 0;
     this.misses++;
     this.log.push({ t: host.t, what: 'red', x: p.x, y: p.y, n: this.misses });
@@ -474,7 +484,7 @@ export class StickPiece implements StagePiece {
     const c = this.cool, bed = this.misses >= FEET.helpAfter && this.row.soft.find((q) => q.x1 > c.x && !this.trees.some((t) => t.x > q.x0 - 10 && t.x < q.x1 + 10));
     if (bed) { this.misses = 0; this.grow((bed.x0 + bed.x1) / 2, bed.y, 0.5); }
     host.setBack(c.x, c.y, 'loss');
-    this.run.on = false;
+    this.run.on = false; this.up = 0;
   }
   respawn() { this.run.on = false; this.run.touch = 0; this.run.pull = false; this.was = false; }
   /** who stands or lies in the pool, and how wide each is at the water's line */
@@ -484,7 +494,9 @@ export class StickPiece implements StagePiece {
     const r = this.run;
     if (!r.on) return false;
     const full = r.pull ? STICK.deep : STICK.touch, down = r.touch > 0 ? (r.pull ? Math.sin(Math.min(1, (full - r.touch) / full + 0.25) * Math.PI * 0.5) : 0.35) : 0;
-    return drawOnStick(ctx, host.player, this.share, down, this.lean, r.pull, this.bud, r.left <= 1);
+    // (the answer to a pull, at once: he drops his weight, a little too far, and stays gathered till it is spent)
+    const g = r.pull ? Math.max(0, host.t - this.gathers) : 0;
+    return drawOnStick(ctx, host.player, this.share, down, this.lean, r.pull ? Math.min(1, g / 0.05) * (1 + 0.45 * Math.exp(-g * 11) * Math.sin(Math.min(Math.PI, g * 26))) : 0, this.bud, r.left <= 1);
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, a = v.x - 40, b = v.x + v.w + 40, p = host.player;

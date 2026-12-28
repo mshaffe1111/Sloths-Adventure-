@@ -44,7 +44,8 @@ export function brokenColumns(x0: number, x1: number, edge: (x: number) => numbe
   return { line, seams };
 }
 
-/** so much higher (px) the view stands at x, sideways, in a level that says so (direct/lay.ts landUp): eased in and out over 200 px at both ends of each stretch */
+/** so much higher (px) the view stands at x, sideways, in a level that says so (direct/lay.ts landUp): eased in and out over 200 px at both ends of each stretch, and never so much that he himself goes out below (LAND_FEET: how far down the view his feet may stand) */
+export const LAND_FEET = 0.84;
 export function landUpAt(rows: ReadonlyArray<{ x0: number; x1: number; up: number }>, x: number): number {
   let up = 0; for (const q of rows) up = Math.max(up, q.up * ease(Math.min(x - q.x0, q.x1 - x) / 200)); return up;
 }

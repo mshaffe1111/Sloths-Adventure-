@@ -235,7 +235,7 @@ import { SILK } from './w5Pads.ts'; // (ENG-W5E)
 import { newQuiet, stepQuiet, type QuietState } from './quietPlace.ts';
 import { DotRun } from './dotFlightRun.ts';
 import { SlideRun } from './w7SlideRun.ts';
-import { hillsFoot, isOpenRock, landUpAt, openRock, setOpenRock } from './openRock.ts'; // (ENG-W6LEAF)
+import { hillsFoot, isOpenRock, LAND_FEET, landUpAt, openRock, setOpenRock } from './openRock.ts'; // (ENG-W6LEAF)
 import { isLean, leanFilter, setLean } from './lean.ts'; // (ENG-LIGHT)
 import { setClearNight } from './clearNight.ts'; // [ENG-W5F]
 import { MeecaPlay, MEECA_REACH, type MeecaControls } from './meecaPlay.ts';
@@ -1183,11 +1183,12 @@ export class GameEngine {
     },
     shownBefore: (what) => { const was = e.shown.has(what); e.shown.add(what); return was; },
     wins: (points = 0) => { if (!this.fightWon) this.runScore += points; this.fightWon = true; }, // (DIRECT-65: a boss's level won by a piece)
+    oldPush: () => e.oldThumb.holds(), // (ENG-W6LEAF)
     hands: (mine) => { // (ENG-W6LEAF)
-      const s = e.input.state, down = s.down, flick = s.jumpPressed, sank = (e.input.glass?.takePull() ?? false) || (down && !e.handsDown), pulled = sank || flick;
+      const s = e.input.state, down = s.down, flick = s.jumpPressed, took = e.input.glass?.takePull() ?? false, sank = !!took || (down && !e.handsDown), pulled = sank || flick;
       e.handsDown = down;
       if (mine) s.down = s.jumpPressed = false;
-      return { held: s.jumpHeld || (e.input.glass?.on ?? 0) > 0, pull: pulled, hop: flick && !sank && !e.input.glass?.sank, sank };
+      return { held: s.jumpHeld || (e.input.glass?.on ?? 0) > 0, pull: pulled, hop: flick && !sank && !e.input.glass?.sank, sank, slow: took === 'slow' && !flick };
     },
     toss: (up, vx) => {
       e.player.vy = -up;
@@ -9103,7 +9104,7 @@ export class GameEngine {
     if (this.tide?.on && !revealing) this.camera.targetY = Math.max(this.camera.targetY, this.tide.y - vh * 0.86);
     // (ENG-W6LEAF: a stage that says how far down the view his feet stand, upright: less ground, more sky)
     if (this.currentStage.uprightFeet && this.viewCssH > this.viewCssW && Number.isFinite(this.camAnchorY)) this.camera.targetY = Math.min(this.camera.targetY, this.camAnchorY - vh * this.currentStage.uprightFeet);
-    if (this.currentStage.landUp && this.viewCssW > this.viewCssH) this.camera.targetY = Math.max(0, this.camera.targetY - landUpAt(this.currentStage.landUp, p.x)); // (ENG-W6LEAF)
+    if (this.currentStage.landUp && this.viewCssW > this.viewCssH) { const up = landUpAt(this.currentStage.landUp, p.x); if (up > 0) this.camera.targetY = Math.max(0, p.y - vh * LAND_FEET, this.camera.targetY - up); } // (ENG-W6LEAF)
 
     // over a leg laid under another (groundStack.ts), on the upper leg's earth: the view's foot stays in that earth, above its underside's
     // band (protoArt.ts stackViewFloor). Upright on 2-7's raised out leg it framed past the soil's end: the stand-in underside's column

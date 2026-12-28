@@ -38,7 +38,10 @@ thick = 2.6 * np.clip(np.minimum(xs - X0, X1 - xs) / 60, 0.25, 1) * (0.75 + 0.25
 ink = np.clip(thick[None, :] / 2 + 0.6 - np.abs(yy - edge[None, :]), 0, 1) * 0.72
 part[:] = part * (1 - ink[..., None]) + np.array([70, 58, 66.0]) * ink[..., None]
 sky[:, X0:X1, :3] = part
-sky[JOIN:, X0:X1, 3] = 0  # (there the far strip's own paint is whole: the smoke's line, the rose)
+# (there the far strip's own paint is whole: the smoke's line, the rose. The sky goes on over it for 40 rows in that same paint, thinning out: cut off hard at the join, both pictures' soft edges met there
+#  and a thin gray line lay across the rose, cloud to cloud; the stranger and READ-1, 12-28)
+sky[JOIN:, X0:X1, :3] = far[:OV, X0:X1, :3]
+sky[JOIN:, X0:X1, 3] = (255 * np.clip(1 - np.arange(OV) / 40, 0, 1))[:, None]
 Image.fromarray(sky.round().clip(0, 255).astype('uint8')).save(D + 'w9rose-sky.webp', quality=88, method=6)
 print('written')
 if len(sys.argv) > 1:

@@ -15,14 +15,12 @@ export const STICK = {
   sinks: 0.13, softRise: 84,
   /** a pull counts from this long after the flick that got him up on it: a thumb falls back by itself. (From bounce to bounce nobody flicks: there every pull counts, a late one goes deep at the next landing; ENG-BOTS2) */
   settle: 0.16,
-  /** pushing on, and still on the same spot (px) for so many landings: the next time he pushes it in by himself, and so sees how */
-  stuck: 4, spot: 16, /** ... but not, on Normal, who has pushed it in himself so often: he is told again */ learned: 3,
-  /** a pull so long before the flick that gets him up on it (s) counts as one after it: both orders are the same thing to a thumb (the lead, 12-27) */
-  early: 0.8,
+  /** (on Easy) pushing on, and still on the same spot (px) for so many landings: the next time he pushes it in by himself, and so sees how */
+  stuck: 4, spot: 16,
 } as const;
 
 /** what his hands say this step */
-export interface Hands { /** a thumb is on the glass (or jump held) */ held: boolean; /** pulled down, or flicked again, just now */ pull: boolean; /** it was only a flick of a thumb put down anew: he goes as deep, but it burns no more than any landing (who hops everywhere is not made to pay for it) */ hop?: boolean; /** ... and this was a thumb pulled down, no flick */ sank?: boolean }
+export interface Hands { /** a thumb is on the glass (or jump held) */ held: boolean; /** pulled down, or flicked again, just now */ pull: boolean; /** it was only a flick of a thumb put down anew: he goes as deep, but it burns no more than any landing (who hops everywhere is not made to pay for it) */ hop?: boolean; /** ... and this was a thumb pulled down, no flick */ sank?: boolean; /** ... slowly */ slow?: boolean }
 export interface StickRun {
   has: boolean;
   /** he is on it, in the air or for the moment it touches */
@@ -35,8 +33,6 @@ export interface StickRun {
   pull: boolean;
   /** ... by a flick (Hands.hop) */
   hop?: boolean;
-  /** he pulled down while he still stood: so long it still counts (s) */
-  early?: number;
   /** it touches the ground now, this long still (s); 0: it does not */
   touch: number;
   /** since he last left the ground on it (s) */
@@ -69,11 +65,14 @@ export function stepStick(r: StickRun, dt: number, hands: Hands, u: Under, vx: n
   const out: StickEvent[] = [];
   if (!r.has) return out;
   if (!r.on) {
-    if (hands.sank && u.grounded) r.early = STICK.early; else if (r.early) r.early = Math.max(0, r.early - dt);
-    if (!u.rises) return out;
-    r.on = r.flicked = true; r.air = 0; r.pull = !!r.early; r.hop = false; r.touch = 0;
-    out.push({ what: 'on' }); if (r.early) { r.early = 0; out.push({ what: 'pull' }); }
-    return out;
+    // (he stands, and pulls: he pushes it in where he stands, and up he goes. It was nothing at all, 9 of 9; READ-1, 12-28)
+    if (hands.sank && u.grounded) { r.on = r.pull = true; r.flicked = r.hop = false; r.air = r.touch = 0; out.push({ what: 'on' }, { what: 'pull' }); }
+    else {
+      if (!u.rises) return out;
+      r.on = r.flicked = true; r.air = 0; r.pull = r.hop = false; r.touch = 0;
+      out.push({ what: 'on' });
+      return out;
+    }
   }
   if (r.touch > 0) {
     if (hands.pull && !r.pull) { r.pull = true; out.push({ what: 'pull' }); }
@@ -86,7 +85,8 @@ export function stepStick(r: StickRun, dt: number, hands: Hands, u: Under, vx: n
     return out;
   }
   r.air += dt;
-  if (hands.pull && !r.pull && (!r.flicked || r.air >= STICK.settle)) { r.pull = true; r.hop = hands.hop; out.push({ what: 'pull' }); }
+  // (a thumb that flicked him up sinks back by itself, slowly: till he has landed once only a quick pull is one)
+  if (hands.pull && !r.pull && (!r.flicked || (r.air >= STICK.settle && !hands.slow))) { r.pull = true; r.hop = hands.hop; out.push({ what: 'pull' }); }
   if (!u.grounded) return out;
   // (in soft earth a stick pushed in stays, and so does one he gets off: it stands there by itself)
   if (u.soft && (r.pull || !hands.held)) { r.on = false; r.has = false; r.pull = false; out.push({ what: 'plants' }); return out; }
@@ -103,10 +103,10 @@ export function stepStick(r: StickRun, dt: number, hands: Hands, u: Under, vx: n
  * THE GLASS, WATCHED: how many fingers are on it, and has one just been pulled down. It takes nothing from the touch layer (touchGestures.ts reads the same fingers as ever);
  * TouchController.tsx tells it each finger. A pull is quick and mostly down, from wherever the thumb is: after a flick up it is nowhere near where it was put
  */
-export const PULL = { px: 26, ms: 170, slant: 1.2, /** a flick so long after the thumb sank (ms) still ends that pull */ after: 700 } as const;
+export const PULL = { px: 26, ms: 170, slant: 1.2, /** a slow one: so far within so long. (44 px in 0.35 s were no pull at all, 12 of 12 lost; 12-28) */ slowPx: 34, slowMs: 650, /** a glass says nothing while a thumb rests: so long without a word it rested, and what it said last holds up to shortly before the next word (`back`; ms). Taken at its age, a thumb that rested and then pulled down quickly had come from nowhere: 12 of 12 lost */ rests: 120, back: 16, /** a flick so long after the thumb sank (ms) still ends that pull */ after: 700 } as const;
 export class GlassWatch {
   private readonly f = new Map<number, Array<{ t: number; x: number; y: number }>>();
-  private pulled = false;
+  private pulled: false | 'quick' | 'slow' = false;
   /** how high this finger has been since it came down, and when it last sank from there, slowly or quick */
   private readonly high = new Map<number, number>();
   private sankAt = -1e9;
@@ -122,16 +122,17 @@ export class GlassWatch {
     const hi = Math.min(y, this.high.get(id) ?? y);
     this.high.set(id, hi);
     if (y - hi >= PULL.px) { this.sankAt = t; this.high.set(id, y - PULL.px); }
+    const z = h[h.length - 1]; if (t - z.t > PULL.rests) { h.length = 0; h.push({ t: t - PULL.back, x: z.x, y: z.y }); }
     // (from its highest place in the last moments)
-    while (h.length > 1 && (t - h[0].t > PULL.ms || h[0].y >= h[1].y)) h.shift();
+    while (h.length > 1 && t - h[0].t > PULL.slowMs) h.shift();
     h.push({ t, x, y });
-    let top = h[0];
-    for (const q of h) if (q.y < top.y) top = q;
-    if (y - top.y >= PULL.px && y - top.y >= PULL.slant * Math.abs(x - top.x) && t - top.t <= PULL.ms) { this.pulled = true; h.length = 0; h.push({ t, x, y }); }
+    const from = (ms: number, px: number) => { let top: { x: number; y: number } | null = null; for (const q of h) if (t - q.t <= ms && (!top || q.y < top.y)) top = q; return !!top && y - top.y >= px && y - top.y >= PULL.slant * Math.abs(x - top.x); };
+    const how = from(PULL.ms, PULL.px) ? 'quick' : from(PULL.slowMs, PULL.slowPx) ? 'slow' : false;
+    if (how) { if (this.pulled !== 'quick') this.pulled = how; h.length = 0; h.push({ t, x, y }); }
   }
   up(id: number) { this.f.delete(id); this.high.delete(id); }
   keepOnly(ids: readonly number[]) { for (const id of [...this.f.keys()]) if (!ids.includes(id)) this.f.delete(id); }
-  takePull(): boolean { const q = this.pulled; this.pulled = false; return q; }
+  takePull(): false | 'quick' | 'slow' { const q = this.pulled; this.pulled = false; return q; }
 }
 
 /**
@@ -159,7 +160,7 @@ export function airOf(b: { s: number; at: number }, t: number): number {
   return u < FULL.in ? soft(u / FULL.in) : u < FULL.in + FULL.holds ? 1 : u < FULL.in + FULL.holds + FULL.out ? 1 - soft((u - FULL.in - FULL.holds) / FULL.out) : 0;
 }
 export interface Strip { x0: number; x1: number; y: number }
-export const BELLY = { w: 118, h: 46, /** all of him, head to hind paws, carries (px): off the belly it is only a small bounce, this high */ body: 224, small: 130, /** he goes up this far (px) at the least, this share of a longer fall, and never further than */ rise: 300, gives: 0.84, /** rolled hard against a wall (BellyRow.rolls) he lies as tight as a drum, and throws at least this high, wherever on him one comes down: at 300 a hand that steers came up a third of a second late and hit the rock 26 px under its edge, for good (the late hand stood there 48 s) */ tight: 400, /** who breathes gives more than he got: full after full he goes higher each time */ breathes: 1.25, most: 640 } as const;
+export const BELLY = { w: 118, h: 46, /** all of him, head to hind paws, carries (px): off the belly it is only a small bounce, this high */ body: 224, small: 130, /** he goes up this far (px) at the least, this share of a longer fall, and never further than */ rise: 300, gives: 0.84, /** pushed in on her he goes so much higher (px): it was lost there */ pulled: 60, /** rolled hard against a wall (BellyRow.rolls) he lies as tight as a drum, and throws at least this high, wherever on him one comes down: at 300 a hand that steers came up a third of a second late and hit the rock 26 px under its edge, for good (the late hand stood there 48 s) */ tight: 400, /** who breathes gives more than he got: full after full he goes higher each time */ breathes: 1.25, most: 640 } as const;
 /** how high a belly throws who fell `fall` px onto it: the long fall gives the long bounce */
 export const bellyRise = (fall: number, size = 1, gives: number = BELLY.gives): number => (size < 1 ? BELLY.rise * size : Math.max(BELLY.rise, Math.min(BELLY.most, fall * gives)));
 /** so many times on the same one: he has had enough and rolls off (BellyRow.yields), or, one who breathes, he falls in step with him who jumps */

@@ -2,10 +2,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import './headlessDom.ts';
-import { BELLY, NESTLE, GlassWatch, airOf, REACH, STICK, bellyRise, newStick, riseOf, stepStick, stickFaults, type StickEvent, type Under } from './stick.ts';
+import { BELLY, NESTLE, GlassWatch, airOf, REACH, STICK, bellyRise, newStick, riseOf, stepStick, stickFaults, type Hands, type StickEvent, type Under } from './stick.ts';
 import { childPepper, pepperToy, playPepper } from '../../tools/difficulty/pepperHand.ts';
 import { PEPPER as T } from './direct/stickHarness.ts';
 import { TREE } from './pieces/stickPiece.ts';
+import { landUpAt } from './openRock.ts';
 
 const DT = 1 / 30, H = STICK.hots, air: Under = { grounded: false, rises: false, hot: false, soft: false };
 const up = () => { const r = newStick(H); stepStick(r, DT, { held: true, pull: false }, { ...air, rises: true }, 0, H); return r; };
@@ -50,8 +51,8 @@ test('a pull right after the flick that threw him is the thumb falling back, and
 test('the glass: a quick stroke down is one pull; a slow slide, a slide across and a flick up are none; a lifted finger is off it', () => {
   const go = (dx: number, dy: number, ms: number) => { const g = new GlassWatch(); g.down(1, 200, 600, 0); for (let i = 1; i <= 8; i++) g.move(1, 200 + (dx * i) / 8, 600 + (dy * i) / 8, (ms * i) / 8); return g; };
   const g = go(4, 40, 80);
-  assert.equal(g.takePull(), true); assert.equal(g.takePull(), false);
-  assert.equal(go(0, 40, 700).takePull(), false);
+  assert.equal(g.takePull(), 'quick'); assert.equal(g.takePull(), false);
+  assert.equal(go(0, 40, 700).takePull(), 'slow'); assert.equal(go(0, 28, 700).takePull(), false);
   assert.equal(go(60, 30, 80).takePull(), false);
   assert.equal(go(0, -60, 80).takePull(), false);
   assert.equal(g.on, 1); g.up(1); assert.equal(g.on, 0);
@@ -67,8 +68,10 @@ for (const s of ['normal', 'easy'] as const) {
   test(`${s}: a hand that knows gets to the basin, planting in every bed, or leaving one out, and loses no heart`, () => {
     for (const beds of [[0, 1, 2], [0, 2], [1, 2]]) { const r = playPepper(s, beds, 140); assert.ok(r.won, `beds ${beds}: x ${Math.round(r.sim.p.x)}`); assert.ok(r.k.splash > 0); assert.equal(r.sim.p.hp, r.sim.p.maxHp); }
   });
-  test(`${s}: a thumb that only ever holds on, to the right, and never pulls: he shows it himself where he is stuck, and gets there`, () => {
-    const r = childPepper(s, 1, 'never', 600); assert.ok(r.won, `x ${r.x}`); assert.ok(r.trees.length > 0);
+  // (the lead, 12-28: a held right thumb ran 40 s over four walls and the lesson without ever pulling. On Normal the first step does not let it through: it costs nothing there, and he is told again and again)
+  test(`${s}: a thumb that only ever holds on, to the right, and never pulls: ${s === 'easy' ? 'he shows it himself where he is stuck, and gets there' : 'it comes no further than the step where he learns it, whole, and is told till he does'}`, () => {
+    const r = childPepper(s, 1, 'never', s === 'easy' ? 600 : 60); if (s === 'easy') { assert.ok(r.won, `x ${r.x}`); assert.ok(r.trees.length > 0); }
+    else { assert.ok(!r.won && r.x < T.step[0], `x ${r.x}`); assert.equal(r.reds, 0); assert.ok(r.k.run.left === STICK.hots); }
   });
   test(`${s}: children who are told nothing of the earth find the tree by themselves, and get there`, () => {
     for (const kind of ['child', 'lifts'] as const) for (const seed of [1, 2, 3, 4]) { const r = childPepper(s, seed, kind, 320); assert.ok(r.won, `${kind} ${seed}: x ${r.x}`); assert.ok(r.trees.length > 0); }
@@ -78,7 +81,7 @@ test('bare feet get nowhere on hot ground: red, and back where he last took a st
   const { sim, k } = pepperToy('normal'), reds = () => k.log.filter((l) => l.what === 'red').length;
   (k.row as { stands?: unknown }).stands = undefined; // (none to be had on his way)
   sim.frame({}); sim.frame({});
-  for (let i = 0; i < 3; i++) { sim.stand(T.hot3[0] + 10, T.y); for (let j = 0; j < 400 && reds() <= i; j++) { k.run.has = false; sim.frame({ right: true, press: j % 25 === 0, jump: true }); } assert.equal(reds(), i + 1); assert.ok(sim.p.x < T.hot3[0]); }
+  for (let i = 0; i < 3; i++) { sim.stand(T.hot3[0] + 10, T.y); for (let j = 0; j < 400 && reds() <= i; j++) { k.run.has = false; sim.frame({}); } assert.equal(reds(), i + 1); assert.ok(sim.p.x < T.hot3[0]); }
   assert.equal(k.trees.length, 1);
   assert.ok(k.trees[0].x > T.beds[0][0] && k.trees[0].x < T.beds[0][1]);
 });
@@ -276,31 +279,34 @@ test('under a low rock a pull does nothing: it would only knock his head', () =>
 });
 /** `s`: a thumb that only holds on to the right, from (x, up), by one who has pushed a stick in before */
 const holdsOn = (s: 'normal' | 'easy', x: number, up: number, to: number, wait: number) => {
-  const { sim, k } = pepperToy(s); (k as unknown as { pulls: number }).pulls = STICK.learned; for (let i = 0; i < wait; i++) sim.frame({});
+  const { sim, k } = pepperToy(s); for (let i = 0; i < wait; i++) sim.frame({});
   sim.stand(x, T.y - up); k.run.has = true; k.run.left = s === 'easy' ? STICK.easyHots : STICK.hots; sim.frame({}); sim.frame({ press: true, jump: true, right: true });
   let asked = false; for (let i = 0; i < 40 * 30 && sim.p.x < to; i++) { sim.frame({ jump: true, right: true }); asked ||= k.asks; }
   return { x: sim.p.x, asked };
 };
 test('the stretch under the rock and the last ride each ask for one thing on Normal that a thumb held to the right does not get (the lead, 12-27); on Easy it gets both', () => {
   for (const wait of [10, 36, 62]) for (const [x, up, stop, to] of [[T.restQ[0] + 30, T.wall, T.gapU[1], T.gapU[1] + 60], [T.stand6, T.peak[2], T.crest[0], T.basin - 200]] as const) {
-    const n = holdsOn('normal', x, up, to, wait); assert.ok(n.x < stop, `Normal, to ${Math.round(n.x)}`); assert.ok(n.asked, 'and he is told again');
+    const n = holdsOn('normal', x, up, to, wait); assert.ok(n.x < stop, `Normal, to ${Math.round(n.x)}`); if (stop === T.crest[0]) assert.ok(n.asked, 'and he is told again'); else assert.ok(!n.asked, 'on earth a push only plants: no word');
     assert.ok(holdsOn('easy', x, up, to, wait).x >= to, 'Easy');
   }
 });
-test('a pull a moment before the hop is as good as one after it; a longer while before, or a flick alone, is none', () => {
-  const at = (pullAt: number | null, how: 'sank' | 'flick' = 'sank') => {
-    const r = newStick(8), out: string[] = [], dt = 1 / 30;
-    for (let i = 0; i < 40; i++) out.push(...stepStick(r, dt, { held: true, pull: i === pullAt, sank: i === pullAt && how === 'sank' }, { grounded: i < 20 || i > 34, rises: i === 20, hot: true, soft: false }, 0, 8).map((e) => (e.what === 'lands' ? `lands ${e.deep}` : e.what)));
-    return out;
-  };
-  assert.ok(at(16).includes('lands true')); assert.ok(at(9).includes('lands true')); assert.ok(at(5).includes('lands false')); assert.ok(at(16, 'flick').includes('lands false')); assert.ok(at(null).includes('lands false'));
+test('no pull is lost: from a thumb that rested, quick or slow; standing still he pushes it in where he stands; on one of them it carries him higher', () => {
+  // (a glass says nothing while a thumb rests: down, a second of nothing, and then two words of a quick pull)
+  for (const steps of [[22, 44], [14, 28, 44], [44]]) { const g = new GlassWatch(); g.down(1, 200, 600, 0); steps.forEach((d, i) => g.move(1, 200, 600 + d, 1000 + 14 * i)); assert.equal(g.takePull(), 'quick', steps.join()); }
+  { const g = new GlassWatch(); g.down(1, 200, 600, 0); for (let i = 1; i <= 8; i++) g.move(1, 200, 600 + (44 * i) / 8, 1000 + 44 * i); assert.equal(g.takePull(), 'slow'); }
+  { const g = new GlassWatch(); g.down(1, 200, 600, 0); for (let i = 1; i <= 60; i++) g.move(1, 200 + i, 600 + i * 0.5, 1000 + 40 * i); assert.equal(g.takePull(), false, 'a thumb that creeps'); }
+  const run = (at: number, hands: Partial<Hands>, u: Partial<Under> = {}) => { const r = newStick(8), out: string[] = []; for (let i = 0; i < 14; i++) out.push(...stepStick(r, 1 / 30, { held: true, pull: false, ...(i === at ? { pull: true, sank: true, ...hands } : {}) }, { grounded: i < at + 6, rises: false, hot: true, soft: false, ...u }, 0, 8).map((e) => (e.what === 'lands' ? `lands ${e.deep}` : e.what))); return out; };
+  assert.deepEqual(run(3, {}).slice(0, 4), ['on', 'pull', 'lands true', 'throws']); assert.deepEqual(run(3, {}, { soft: true }), ['on', 'pull', 'plants']); assert.deepEqual(run(3, { sank: false }), []);
+  const got = (pull: boolean) => { const { sim, k } = pepperToy('normal'); sim.stand(T.bellies[1], T.y - 200); k.run.has = k.run.on = true; k.run.pull = pull; const hit = () => k.log.find((l) => l.what === 'belly'); for (let i = 0; i < 60 && !hit(); i++) { k.run.on = true; k.run.pull = pull; sim.frame({ jump: true }); } return hit()!.n!; };
+  assert.ok(Math.abs(got(true) - got(false) - BELLY.pulled) < 16, `${got(true)} ${got(false)}`);
 });
-test('who falls between the two on the stairs a second time sees the first roll up to the second, and no further; once is nothing', () => {
-  const { sim, k } = pepperToy('normal'), up = T.three.up, [a, b] = T.three.pair.map(([x]) => k.row.bellies!.findIndex((q) => q.x === x)), mid = (T.three.pair[0][0] + T.three.pair[1][0]) / 2;
-  const falls = () => (k as unknown as { between(x: number, y: number): void }).between(mid, T.y - up);
-  falls(); assert.equal(k.big[a].t, -1); falls(); assert.ok(k.big[a].t >= 0, 'he rolls');
-  sim.stand(T.three.stand, T.y - up); for (let i = 0; i < 90; i++) sim.frame({});
-  assert.equal(k.big[b].x - k.big[a].x, NESTLE.near); assert.equal(k.big[b].x, T.three.pair[1][0]);
+test('whoever sits on one of them is safe, and nobody loses his stick waiting at her wall', () => {
+  const { sim, k } = pepperToy('normal'), i = k.row.bellies!.findIndex((q) => q.rolls); sim.frame({});
+  sim.stand(T.one.cool + 60, T.y - T.one.up); k.run.has = true; k.run.left = 3; let least = 3; for (let j = 0; j < 30 * 12 && sim.p.x < T.one.hot[1]; j++) { sim.frame({ jump: true, press: j === 0, right: true }); least = Math.min(least, k.run.left); } assert.equal(least, 3, 'no landing burned his stick');
+  assert.ok(k.big[i].x > T.one.cool && sim.p.x >= T.one.hot[1], 'she comes, and up he goes');
+});
+test('sideways, at the foot of each wall the picture looks up, but he stays whole in it', () => {
+  for (const [x, up] of [[T.four.bed[0] + 60, T.four.up], [T.one.cool + 40, T.one.up], [T.foot + 20, 0]] as const) assert.ok(landUpAt(pepperToy('normal').sim.stage.landUp!, x) > 100, `${x} ${up}`);
 });
 test('no dust from her fur, a tree\'s crown or the pool; from the ground beside them, yes', () => {
   const { k } = pepperToy('normal'), x = T.bellies[1]; (k as unknown as { grow(x: number, y: number, share: number): void }).grow(T.beds[0][0] + 60, T.y, 1);
@@ -309,7 +315,7 @@ test('no dust from her fur, a tree\'s crown or the pool; from the ground beside 
   for (const [a, b] of [[x, T.y], [x + 160, T.y - BELLY.h], [t.x, t.y], [T.exit, pool], [T.stand, T.y]]) assert.ok(!k.dustless(a, b), `${a}, ${b}`);
 });
 test('the one word: five seconds, twenty apart, three times at a place at the most, and never to who has just pushed it in himself', () => {
-  const { k } = pepperToy('normal'), q = k as unknown as { now: number; well: number }; let shown = 0, was = false;
+  const { k } = pepperToy('normal'), q = k as unknown as { now: number; well: number }; k.run.has = true; k.run.left = 8; let shown = 0, was = false;
   for (let t = 0; t < 200; t += 0.1) { q.now = t; k.asked(1500); if (k.asks && !was) shown++; was = k.asks; }
   assert.equal(shown, 3); assert.ok(k.said.every((s, i) => !i || s.t - k.said[i - 1].t >= 20));
   q.now = 300; k.asked(3000); assert.ok(k.asks); q.well = 301; q.now = 301.1; assert.ok(!k.asks, 'he did it: gone'); q.now = 315; k.asked(5000); assert.ok(!k.asks, 'he has just done it'); q.now = 330; k.asked(5000); assert.ok(k.asks);

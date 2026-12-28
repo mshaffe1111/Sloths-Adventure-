@@ -240,6 +240,8 @@ export interface PieceHost {
   // [/ENG-W6HERD]
   /** (ENG-W6LEAF, stick.ts) what his hands say of a thing he holds, read once a step: a thumb on the glass (or jump held), and pulled down or flicked again just now. `mine`: he is on it, and the flick and the pull are the thing's (no second jump, no duck) */
   hands?(mine: boolean): import('./stick.ts').Hands;
+  /** (ENG-W6LEAF) he has been put back and the thumb that is down is still the old one: it does nothing till it lifts (freshThumb.ts), here neither */
+  oldPush?(): boolean;
   /** the view: its left and top AND ITS SIZE in world px (never divide it by the zoom again), and the zoom (a 'screen' piece maps world to screen by it) */
   readonly view: { readonly x: number; readonly y: number; readonly w: number; readonly h: number; readonly zoom: number };
 }
