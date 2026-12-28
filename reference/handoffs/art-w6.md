@@ -39,6 +39,7 @@ First piece `5d9accd5a2dc50eae33104503445ac4a5e0c441c` (ocelot, wall; the lead: 
 ## After 9-2, in this order (ask the lead first)
 1. (9-2 is above.)
 2. **9-1, the line with brown streaks: GONE, nothing to paint.** ENG-W6LEAF cured it in the engine (openRock.ts hillsFoot: the hills go down with the ground). I looked on 5054edd07, 14 places on the last flight and at the pool (x 15,790 to 18,330), both ways up. `reference/art/looks/c91.mjs` takes such stills.
+   **9-1 gone through at phone size (the lead's order, 2:00 PM): `c5ca536307f1d2c9793062b814d8897d9c0d2717`** on ENG-W6LEAF's `ba3a0ff9b` (Mon 12-28, 2:34 PM): new crowns (w9-pepper/trees.py, about 3 minutes; puts both trees into w9-pepper.webp), the two hanging rocks 900 px taller, no spur at a hanging rock's corner (protoArt.ts), the lava trickle's stone (trickle.py: ONCE, on the sheet of 277ca1ce1). Picture: w9-pepper/trees-and-rocks.webp. Not checked: Easy, paintcheck, the other World 9 levels by eye. Keep out of stickPiece.ts, stick.ts, level91.ts (theirs).
 3. **9-7's own hour:** the list comes from ENG-STEPFOOT once DIRECT-54's read is through.
 4. (9-3 is done, above.)
 5. **2-10's crocodile (DIRECT-64):** not out of a slice of him, but painted new it can be done at $0 (reference/art/w2-ferry/ferry-trial.webp, a first try, too much like a wall). Only after 2-10 is said yes to in gray.
