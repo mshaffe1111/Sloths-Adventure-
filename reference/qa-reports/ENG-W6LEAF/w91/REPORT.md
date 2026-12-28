@@ -2,7 +2,7 @@
 
 **Toy:** `w91p` (painted), `w91` (gray): `python3 tools/testlink/build.py --toy w91p`. Not in `direct/world9.ts`, no pull request. Main e99c7d561 is in.
 
-## Last state of Sunday (10:45 PM): the wall, the pair, her back, the pull
+## Last state of Sunday (10:42 PM): the wall, the pair, her back, the pull
 **Read this first tomorrow. OPEN:**
 1. **The one to be fetched (x 10940 to 11705):** the late hand stood 40 s and 48 s there in 2 of 8 whole plays (12 at most in the others). The second of them, sideways, had not reached the door after 200 s (x 18354). Cause not looked for.
 2. **`dressUse.test.ts` is red on this branch, rightly:** w9rose ships and no level stands in it yet. It turns green when 9-1 is laid in `direct/world9.ts` under w9rose. Do not touch the test. Whoever takes the shared commits before that gets the same red.
@@ -22,7 +22,7 @@
 
 ---
 
-## After READ-2 (Sunday, 8:11 to 9:00 PM): the lead's seven points of 8:02 PM
+## After READ-2 (Sunday, 8:11 to 8:53 PM): the lead's seven points of 8:02 PM
 1. **The loose eye** turns with her now (stickArt.ts drawBellyTurned): it was drawn where it is when she lies still.
 2. **The far landscape** ends exactly at the lowest ground in sight, in every frame. It followed him with a lag, and that lag was the smeared strip.
 3. **The big cloud** has an edge. The cut was in the painting: `w9rose` has a sky of its own (tools/art/w9/wholesky.py).
@@ -39,7 +39,7 @@ Shared drawing: `2cf1ac0ce` after `4a2a29152`, both on main alone. Live levels a
 
 Pictures: 16 upright and 17 sideways from the top of the rides, 18 READ-2's stills before and after, 19 the two new places.
 
-## The shared drawing and the belly (Sunday, 7:20 to 8:15 PM)
+## The shared drawing and the belly (Sunday, 7:20 to 8:10 PM)
 **`4a2a29152` is one commit on main alone**: any World 9 branch takes it with `git cherry-pick 4a2a29152`. Tried on ENG-W9FIRE's 88bd5f34a and ENG-W5D's 7bd9cd4f1: goes in without a conflict.
 - In every World 9 level that is laid, without the level knowing: both sides of a rock are torn (no pale strip, no wall's picture 14 px out), a low place has no gray box, the hills go down to the lowest ground in sight. `openRock.ts`; `lit: true` and my piece's own hills are gone.
 - `w9rose`: World 9's dawn with a middle strip whose rock and trees are whole to their tops. 9-1's page has it. A level asks for it by name; w9dawn stays as it is because the shipped 9-1 and 9-3 show it.

@@ -201,7 +201,7 @@ The draw check sets him down where every lamp before him is cold and counts a bl
 ## Learned
 A picture may be drawn before the first step: no number a piece draws with may start as none. And look at what a check measured before believing its PASS: 0.02 screens a frame was the whole story.
 
-# 9-3 whole, in gray (Sat 12-26, 4:10 PM ET)
+# 9-3 whole, in gray (Sat 12-26, 4:01 PM ET)
 Page: `--toy w93`. Pictures 93-9 to 93-12. The two things only it can do (the lead's yes, 3:07 PM):
 
 | Beat | What happens |
