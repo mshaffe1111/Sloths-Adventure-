@@ -122,12 +122,13 @@ export function drawDay(ctx: G, row: RiseRow, ys: readonly number[], run: RiseRu
   });
 }
 /** the heat in every line of holes, behind him */
-export function drawHeat(ctx: G, row: RiseRow, ys: readonly number[], run: RiseRun, easy: boolean, t: number, cork: 'comes' | 'stuck' | null = null): void {
+export function drawHeat(ctx: G, row: RiseRow, ys: readonly number[], run: RiseRun, easy: boolean, t: number, cork: 'comes' | 'stuck' | null = null, /** the picture, top and bottom: a line above it or under it is not drawn (every room he has done keeps its line: at the top eight were painted, seven of them out of sight) */ y0 = -Infinity, y1 = Infinity): void {
   const full = cork === 'comes' ? 0 : fullOf(run, easy), a0 = ctx.globalAlpha;
   for (const q of linesOf(run)) {
     if (q.c === run.cold) continue;
     const x = row.x + (q.c + 0.5) * RISE.w, foot = heatFoot(ys, q), roof = ys[q.top + 1], high = roof === undefined || ys[q.top] - roof >= RISE.high;
     const head = cork && q.n > 1 ? ys[q.top] + 40 : q.n > 1 ? (roof === undefined ? ys[q.top] - 420 : roof + RISE.thick) : high ? ys[q.top] - RISE.hang - 70 : roof + RISE.thick;
+    if (foot < y0 || head > y1) continue;
     if (inRise()) { if (full < 1) paintHeat(ctx, x, foot, foot - (foot - ys[q.top] + 6) * full, false, t, 1, 0); else paintHeat(ctx, x, foot, head, q.n > 1, t, q.n > 1 ? 1 : 0, roof === undefined ? 0 : q.n > 1 || !high ? 0.5 : 0); continue; }
     if (full < 1) {
       // (on its way: a glow that climbs into the hole)
@@ -154,11 +155,11 @@ export function drawBits(ctx: G, bits: readonly Bit[]): void {
   for (const b of bits) { ctx.save(); ctx.globalAlpha *= Math.max(0, 1 - b.t / 0.7); ctx.translate(b.x, b.y); ctx.rotate(b.t * 9 + b.s); if (inRise()) { paintBit(ctx, b.s); ctx.restore(); continue; } ctx.fillStyle = C.thin; ctx.fillRect(-b.s / 2, -b.s / 2, b.s, b.s * 0.7); ctx.restore(); }
 }
 /** the floor round a hole that blows: it glows, further and further out */
-export function drawGlow(ctx: G, row: RiseRow, ys: readonly number[], run: RiseRun, reach: number, t: number): void {
+export function drawGlow(ctx: G, row: RiseRow, ys: readonly number[], run: RiseRun, reach: number, t: number, y0 = -Infinity, y1 = Infinity): void {
   if (reach <= 0) return;
   for (let f = 1; f < ys.length; f++) {
     const c = run.holes[f];
-    if (c < 0 || c === run.cold) continue;
+    if (c < 0 || c === run.cold || ys[f] < y0 - 20 || ys[f] > y1 + 90) continue;
     const m = row.x + (c + 0.5) * RISE.w, [a, b] = warmed(row, f, c, reach), Y = ys[f];
     for (const [x0, x1] of [[a, m - RISE.hole / 2], [m + RISE.hole / 2, b]]) {
       if (x1 <= x0) continue;

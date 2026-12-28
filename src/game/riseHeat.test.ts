@@ -6,6 +6,7 @@ import { DT, type RealPlay } from './realPlay.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { RISE_TOY, RISE_WAYS, riseLayout } from './direct/riseHarness.ts';
 import { ASK, COPY, FIRST, fullOf, BREATH, breathAt, FLARE, noMiddle, SLIP, HEAL, hiddenIn, WALL_W, breakAt, breaks, linesOf, lineFor, newRise, noThree, openAt, overIt, RISE, riseFaults, riseYs, sectionOf, stepRise, type RiseRow } from './riseHeat.ts';
+import { drawGlow, drawHeat } from './riseArt.ts';
 import type { RisePiece } from './pieces/risePiece.ts';
 
 type Set = 'normal' | 'easy';
@@ -359,6 +360,11 @@ test('THE RUSH TAKES HIM TO ITS MIDDLE: whoever walks into his line with the thu
     const { r, R, mid } = play('copy', set); breakAt(R.run, 1, 1); breakAt(R.run, 2, 1); R.run.holes[3] = 1; R.run.above = 3; R.run.since = 9; r.stand(mid(1) + side * d, R.ys[from]);
     assert.ok(until(r, 4, () => R.log.some((q) => q.what === 'cheer' || q.what === 'bump'), { left: side > 0, right: side < 0 })); assert.ok(!R.log.some((q) => q.what === 'bump'), `${set}: from floor ${from}, ${side * d} px off: his head`);
   }
+});
+test('WHAT IS OUT OF THE PICTURE IS NOT DRAWN: every room he has done keeps its line, and at the top a frame costs no more than with the one line that is in it', () => {
+  const { R } = play('level'), row = R.laid.row, ys = R.ys, ops = (run: ReturnType<typeof newRise>, f: number) => { let n = 0; const g = new Proxy({} as Record<string, unknown>, { get: (_, k) => (k === 'globalAlpha' ? 1 : k === 'createLinearGradient' ? () => ({ addColorStop: () => {} }) : () => { n++; }), set: () => true }) as unknown as CanvasRenderingContext2D; drawHeat(g, row, ys, run, false, 3, null, ys[f] - 700, ys[f] + 300); drawGlow(g, row, ys, run, 90, 3, ys[f] - 700, ys[f] + 300); return n; };
+  const all = newRise(row.floors.length), one = newRise(row.floors.length); all.since = one.since = 9; for (let f = 2; f < row.floors.length; f++) if (row.floors[f].up === RISE.high && row.floors[f - 1].up === RISE.low && row.floors[f - 2].up === RISE.low) { all.holes[f] = all.holes[f - 1] = 0; if (f === 33 || f === 36) one.holes[f] = one.holes[f - 1] = 0; }
+  assert.ok(all.holes.filter((c) => c === 0).length > 18); assert.ok(ops(one, 34) > 0); assert.equal(ops(all, 34), ops(one, 34));
 });
 test('ONE ROOF A THROW, though somebody else had opened it: he lands on it, with his cheer, and no crust over it is touched', () => {
   for (const set of ['normal', 'easy'] as const) for (const pad of [{}, { jump: true }, { right: true }]) {
