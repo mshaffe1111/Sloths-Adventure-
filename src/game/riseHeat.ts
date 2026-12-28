@@ -48,11 +48,11 @@ export const GIFT = { n: 7, roof: 70, near: 46, cheer: 0.8 } as const;
 export const FIRST = { off: 102, gone: 0.75, comes: 0.95, lands: 1.6, free: 1.95, melts: 6 } as const;
 /** WHERE? ASK UP THERE (s from the hole that asks): a roof whose thin place (h) looks like all the rest. His puff goes up; the answer comes down through that very place, falls under it to the floor he is on, and
  *  leaves its mark there and on the roof till his line stands there; then it fades so long */
-export const ASK = { comes: 1.0, lands: 1.9, fades: 2 } as const;
+export const ASK = { comes: 0.8, lands: 1.55, fades: 2 } as const;
 /** QUICK! where crust grows back (RiseRow.heals): so long a hole stays open, Normal and Easy (s); a new one in line with it gives both their time again. What has grown back bears him this long (s), no more, and no hop onto it at all: he
  *  always gets down again to where he can begin, and nobody is shut in */
 export const HEAL = { open: 5, openEasy: 7, bears: 0.35, /** the line that is opened for him stays so much longer (s) */ helped: 12, /** with every hole shut on the floor he is on, the weak place gives by itself after this long (s), and shivers before */ alone: 3, /** each hole that has grown shut on him in this room keeps the next ones open so much longer, up to so much (s): a slow thumb had twenty of them close */ more: 1, most: 6 } as const;
-/** JUST BESIDE HIS OWN HOLE: his head comes up at the next crust no further than this from the hole's cell (px): he slides along under it and into his hole (px/s), feet so far over the floor (px). It cost him the
+/** JUST BESIDE HIS OWN HOLE (once; the second time he means the next slab): his head comes up at the next crust no further than this from the hole's cell (px): he slides along under it and into his hole (px/s), feet so far over the floor (px). It cost him the
  *  hole: a child's thumb ran past it, broke the next crust, and began again, thirty times over */
 export const SLIP = { near: 36, goes: 520, in: 34, over: 10 } as const;
 /** HELP COUNTS TRIES (the lead, 12-27: in every room, whatever he tries, where he stands): a lift that falls short 1, a crust he has broken and walks away from 1 in the room that copies him and `left` elsewhere,

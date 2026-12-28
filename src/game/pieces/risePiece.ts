@@ -125,7 +125,7 @@ export class RisePiece implements StagePiece {
     if (q.phase === 'lid') {
       const sat = q.y >= Y + 26; q.y = Math.min(Y + 26, q.y + SEAT.drops * dt); if (!sat && q.y >= Y + 26) { sound.playLand(0.6); host.shake(0.1); }
       // (held sideways he is out of the picture: the first time it goes up to him and comes back; a press ends it. From then on his shadow says it)
-      if (sat && !this.shownSeat && q.t > 0.3 && host.player.grounded && !(host.steer ?? 0)) { this.shownSeat = true; const v = host.view; if (v.y > Y - 40) host.travel?.({ path: [[v.x + v.w / 2, Y + v.h / 2 - 110]], go: 0.5, hold: 0.7, back: 0.4, keeps: true, quick: 0.15 }); }
+      if (sat && !this.shownSeat && q.t > 0.3 && host.player.grounded && !(host.steer ?? 0)) { this.shownSeat = true; const v = host.view; if (v.y > Y - 40) host.travel?.({ path: [[v.x + v.w / 2, Y + v.h / 2 - 110]], go: 0.4, hold: 0.55, back: 0.35, keeps: true, quick: 0.15 }); }
       this.blownOn = sat && r.holes[F - 1] === q.c && r.holes[F - 2] === q.c && r.cold !== q.c && fullOf(r, host.easy) >= 1 ? this.blownOn + dt : 0;
       if (this.blownOn >= SEAT.under) { Object.assign(q, { phase: 'flies', t: 0, vy: -RISE.pops }); this.kept = true; this.pops(host, F); }
       return true;
@@ -212,6 +212,7 @@ export class RisePiece implements StagePiece {
     }
     if (p.grounded) {
       const f = this.ys.findIndex((y) => Math.abs(p.y - y) < 4);
+      if (f >= this.slid) this.slid = 0;
       if (f >= 0 && p.x > this.row.x - 30 && p.x < this.row.x + this.mids[0].length * RISE.w + 30) { if (f < this.at) this.say(host, 'fell', f, this.at - f); this.at = f; this.best = Math.max(this.best, f); }
       this.hop();
       // (not under the mirror with no middle: there his line has to stand, cold, while he goes down for the last hole)
@@ -249,6 +250,8 @@ export class RisePiece implements StagePiece {
   }
   /** he slides into his own hole, beside which he has knocked */
   private slip: { f: number; c: number; x: number } | null = null;
+  /** the floor whose hole he was slid into last, till he has stood on it: who comes down again and knocks there once more means the next slab. (A slow thumb was slid back into his old hole for a minute) */
+  private slid = 0;
   private slides(host: PieceHost) {
     const q = this.slip, p = host.player;
     if (!q) return false;
@@ -552,7 +555,7 @@ export class RisePiece implements StagePiece {
   private open(host: PieceHost, f: number, c: number) {
     // (a crust he has broken and walks away from: a try)
     if (this.run.holes[f] >= 0 && this.run.holes[f] !== c && !this.helping) this.miss(this.row.floors[sectionOf(this.row, Math.min(this.at, this.row.floors.length - 1)).roof - 1].cells[0] === 'm' ? 1 : TRIES.left);
-    breakAt(this.run, f, c);
+    breakAt(this.run, f, c); if (f === this.slid) this.slid = 0;
     this.say(host, 'hole', f, c, linesOf(this.run).find((q) => q.c === c && q.top === f)?.n);
     const x = this.midX(c), y = this.ys[f];
     for (let i = 0; i < 10; i++) this.bits.push({ x: x - 50 + i * 11, y: y + 14, vx: (i - 4.5) * 46, vy: -260 - ((i * 53) % 190), s: 9 + ((i * 7) % 9), t: 0 });
@@ -579,8 +582,12 @@ export class RisePiece implements StagePiece {
   private edges(host: PieceHost) {
     if (this.slides(host)) return;
     const p = host.player, far = !this.was || Math.hypot(p.x - this.was.x, p.y - this.was.y) > 80, was = far ? { x: p.x, y: p.y } : this.was!, n = this.mids[0].length;
+    // (the balcony's doorway: whoever comes in a head's breadth too high ducks in under its lintel. He was pushed at the end of the floor over it, 200 px out)
+    if (this.row.rest !== undefined) { const lintel = this.ys[this.row.rest + 2] + RISE.thick, over = lintel - (p.y - CEIL.tall); if (p.x > this.row.x - 44 - CEIL.half && p.x < this.row.x + CEIL.half + 12 && over > 0 && over < 64) { p.y += Math.min(over, 18); p.vy = Math.max(0, p.vy); } }
     if (p.climbing || p.hanging || p.x < this.row.x - 40 || p.x > this.row.x + n * RISE.w + 40) return;
     for (let f = 1; f < this.ys.length; f++) {
+      // (in the doorway to the balcony he is in the wall's own keeping: a floor goes no further than the shaft. Its end was drawn out 200 px here, and whoever hopped in was flung out over the steps in one frame)
+      if (p.x < this.row.x && !this.sides[f][0]) continue;
       const Y = this.ys[f], row = { x: this.row.x, y: Y, stones: this.row.floors[f - 1].cells }, st = this.stones(f);
       // (only an edge he is near: one he had hung on a while ago pulled him back down to it from two floors over it)
       if (p.y < Y - 24) this.paws[f] = newPaws();
@@ -593,8 +600,8 @@ export class RisePiece implements StagePiece {
       if (!q) continue;
       const c = q.knocked;
       const own = this.run.holes[f];
-      if (c >= 0 && !this.thrown && own >= 0 && Math.abs(own - c) === 1 && !this.corked(f, own) && Math.abs(p.x - this.midX(own)) < RISE.w / 2 + SLIP.near) {
-        this.slip = { f, c: own, x: this.midX(own) + Math.sign(p.x - this.midX(own)) * SLIP.in };
+      if (c >= 0 && !this.thrown && own >= 0 && Math.abs(own - c) === 1 && this.slid !== f && !this.corked(f, own) && Math.abs(p.x - this.midX(own)) < RISE.w / 2 + SLIP.near) {
+        this.slid = f; this.slip = { f, c: own, x: this.midX(own) + Math.sign(p.x - this.midX(own)) * SLIP.in };
       } else if (c >= 0 && this.can(f, c, this.thrown)) {
         this.open(host, f, c);
         // (thrown: through it, and out over the new floor)

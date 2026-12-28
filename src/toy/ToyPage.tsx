@@ -55,9 +55,13 @@ export function ToyPage({ toy }: { toy: Toy }) {
     } as unknown as ConstructorParameters<typeof GameEngine>[3]);
     // (every picture first, as the game's title card waits for them: without it a painted toy began on its gray stand-ins, on a phone for as long as the pictures took. A gray toy has none to wait for)
     const made = engine.current, stem = stageBackdropStem(toy.id), late = new Promise<void>((ok) => setTimeout(ok, WAITS));
-    void Promise.race([Promise.all([whenSheetsReady(pendingSheets(), WAITS), stem ? setsReady([stem]) : null]), late]).then(() => {
+    void Promise.race([Promise.all([whenSheetsReady(pendingSheets(), WAITS), stem ? setsReady([stem]) : null]), late]).then(async () => {
       if (engine.current !== made) return;
-      made.settlePieces(); bootDone(); startLoaded(made, false);
+      made.settlePieces();
+      // (and its first pictures drawn behind the curtain, as the game does under its title card, stageReady.ts: the ground asks for its sheet as it is first drawn, and its squares are painted a few a picture: for
+      //  half a second a player saw another world's earth, then black, then the stone; the lead on 9-2, 12-28)
+      for (let i = 0; i < 16; i++) { made.render(); if (i < 3 && pendingSheets().length) await Promise.race([whenSheetsReady(pendingSheets(), WAITS), late]); else await new Promise((ok) => setTimeout(ok, 0)); if (engine.current !== made) return; }
+      bootDone(); startLoaded(made, false);
     });
   }, [input, toy]);
 

@@ -311,6 +311,10 @@ test('JUST BESIDE HIS OWN HOLE a hop costs him nothing: he slides into it and is
     if (off < 70 + SLIP.near) { assert.equal(R.run.holes[1], own, `${own}, ${off * d}: his hole is his still`); assert.ok(up > 135, `${own}, ${off * d}: and he is up through it: ${Math.round(up)}`); } else assert.equal(R.run.holes[1], own + d, `${own}, ${off * d}: the next one`);
   }
 });
+test('JUST BESIDE HIS OWN HOLE, the second time: he has come down again and knocks there once more, so he means the next slab, and it breaks; once he has stood on that floor he is helped anew', () => {
+  for (const set of ['normal', 'easy'] as const) { const { r, R, mid } = play('one', set), x = mid(1) + 90, knock = () => { r.stand(x, R.ys[0]); wait(r, 0.2); r.frame({ press: true, jump: true }); for (let i = 0; i < 20; i++) r.frame({ jump: i < 8 }); };
+    breakAt(R.run, 1, 1); knock(); assert.equal(R.run.holes[1], 1, 'helped'); knock(); assert.equal(R.run.holes[1], 2, 'he means it'); const again = () => { R.run.holes.fill(-1); R.run.shuts = []; breakAt(R.run, 1, 1); }; again(); knock(); assert.equal(R.run.holes[1], 1, 'a new hole, helped again'); again(); r.stand(mid(2), R.ys[1]); wait(r, 0.2); knock(); assert.equal(R.run.holes[1], 1, 'and again once he was up there'); }
+});
 test('EVERY WAY SHUT on the floor he is on: the weak place shivers and gives by itself, so whoever only waits gets down too', () => {
   for (const set of ['normal', 'easy'] as const) for (const f of [1, 2]) {
     const { r, R, mid } = play('grows', set); breakAt(R.run, 1, 2); breakAt(R.run, 2, 2); r.stand(mid(0), R.ys[f]); wait(r, (set === 'easy' ? HEAL.openEasy : HEAL.open) + 0.6); assert.equal(R.run.holes[f], -1); assert.ok(r.p.grounded);
@@ -328,6 +332,10 @@ test('A STEP IS NEVER LOST: made while the picture is up at the roof he walks fr
     assert.ok(Math.abs(got[0].dx) > 15 && Math.abs(got[0].dx - got[1].dx) < 12, `at ${at} s, ${d} ${s} s: ${JSON.stringify(got)}`); assert.ok(Math.abs(got[0].y - got[1].y) < 8, `the picture is home: ${JSON.stringify(got)}`);
   }
   const { r, R } = play('all', 'normal', false), e = r.e as unknown as Eng; R.first = { t: 99, x: 0, y: 0, at: 0, floor: 0 }; r.stand(R.laid.row.x + 24, R.ys[3]); for (let i = 0; i < 40; i++) { r.frame({ left: true }); assert.ok(!e.travelLook, 'not under his thumb, pushing at the wall'); } assert.ok(until(r, 0.5, () => !!e.travelLook), 'as he lets go');
+});
+test('NOBODY IS FLUNG: hopping in and out of the balcony\'s doorway, any way, from anywhere, he never goes further in one frame than he can run or fly', () => {
+  for (const set of ['normal', 'easy'] as const) { const { r, R } = play('rest', set), X = R.laid.row.x, F = R.laid.row.rest!; let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let n = 0; n < 260; n++) { r.stand(X - 330 + rnd() * 420, R.ys[F] - (n % 3) * 45 - 1); r.frame({}); let x = r.p.x, y = r.p.y, d = 1; for (let i = 0; i < 60; i++) { if (rnd() < 0.08) d = rnd() < 0.7 ? 1 : -1; r.frame({ right: d > 0, left: d < 0, press: i % 9 === 0, jump: i % 9 < 5 }); assert.ok(Math.abs(r.p.x - x) < 32 && Math.abs(r.p.y - y) < 70, `${set}: from ${Math.round(x - X)}, ${Math.round(R.ys[F] - y)} to ${Math.round(r.p.x - X)}, ${Math.round(R.ys[F] - r.p.y)}`); x = r.p.x; y = r.p.y; } } }
 });
 test('IN AGAIN FROM THE BALCONY: off the top step, from anywhere on it, a finger\'s flick as he walks or a double hop gets him in', () => {
   const { r, R } = play('rest'), X = R.laid.row.x, inp = r.useRealInput(); inp.source = 'gesture';
