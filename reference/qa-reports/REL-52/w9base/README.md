@@ -40,12 +40,13 @@
 
 ## All five on one tree, dry (12-28, 6:10 PM ET)
 
-`w9next8.bundle`, name w9next8, ae8b6df28f9412a8930e9dade0f6dfc6344a2d34: the base with the hashes above, every level in its real place, types clean; 186 test files are running on it. (The tree before it, w9next7, held the touch change: its results are of another game and were thrown away.) It is a trial, never merged: a final hash joins the base by the same steps, one at a time. To look at it:
+`w9next8.bundle`, name w9next8, 9f06931f94bde53689694749e780f5c102086c3c: the base with the hashes above, every level in its real place, types clean; 186 test files are running on it. (The tree before it, w9next7, held the touch change: its results are of another game and were thrown away.) It is a trial, never merged: a final hash joins the base by the same steps, one at a time. To look at it:
 
     git fetch -q origin release-0.10.20 t-eng-w5g t-eng-w9fire t-eng-w5d t-eng-w6leaf && git show origin/release-0.10.20:reference/qa-reports/REL-52/w9base/w9next8.bundle > /tmp/w9next && git fetch /tmp/w9next w9next8
 
 The scripts that settle what clashes, each run after `w9join.sh <hash>`: place93.py (9-3, 9-4), place91.py and plan91.py (9-1: world9.ts, the toys' list, its map word with the icon of a stick, its zone, its sky; and two new functions that git wove into one in heatArt.ts), fix98.py (9-8: zones, wayside, helpVoice; and, for the release after, the second thumb's flick in touchGestures.ts, which 9-4 changed too).
-- **w9dawn's own middle strip and sky go to `backdrops/waiting`** once 9-1 stands: it wears w9rose, which borrows only w9dawn's far country and near bank. dressUse.test.ts knows what is borrowed.
+- **Three of w9dawn's four strips go to `backdrops/waiting`** once 9-1 stands: it wears w9rose, which has its own far, middle and sky since ac3cefe145 and borrows only w9dawn's near bank. dressUse.test.ts knows what is borrowed. (place91.py still says it the older way: take stageBackdrops.test.ts, artCutin.test.ts and dressUse.test.ts from w9next8.)
+- **The live levels against main's:** 97 of 102 unchanged, 4 layouts each, both settings; the five others are 9-1, 9-2, 9-3, 9-4 and 9-8, as meant (6:10 PM).
 - **The touch change for the WHOLE GAME (ENG-W5D's Touch 1 to 4: c660bb5d2f, 7e0f66fd21, 0b57af46ba, 8a56887096) is NOT in 0.10.30** (the lead, 12-28, 6:07 PM): it comes in the release after. None of the four is in w9next8, by ancestry and by name. My count that decided it, 200 strokes each, before and with it: he climbs with short quick strokes (20 to 45 px, 80 to 160 ms) that lean 20 to 25 degrees: 21 let go, then 38; 25 to 30 degrees: 18, then 44; together 39 and 82 of 400. The lead does not accept that; ENG-W5D brings it to 39 or under first.
 - **9-3 and 9-4 change the touch layer too** (a tap turns him over a branch, a pull down ducks): of 6,200 strokes of 31 kinds on an ordinary level (ENG-W5D's table), the base and this tree answer every kind alike, in number and in time.
 
@@ -65,7 +66,7 @@ For 9-8 the same: `fix98.py` settles wayside, zones and helpVoice.
 After 9-8's and 9-4's joins their file lists are recorded anew (`RECORD=1 BASE_PATH=/Sloths-Adventure-/ npx vite build --outDir /tmp/dist-rec --emptyOutDir; node tools/perf/recordfiles.mjs /tmp/dist-rec --only 9-4,9-8`): dressLoad 3 and fxLoad 1 went green with it.
 
 **The same thumbs on 100 other live levels, this base and the release (samePlay.mts):** only 1-4 differs, by the vine change, as meant.
-**Every test file on the base (1,248, at 6b4b74ee80), 1,074 answered at 5:08 PM:** red are 9-8's old state (handMade 5, handMadePace 2, stageQuality), 9-4's old file list (dressLoad 3, fxLoad 1), skies that are nobody's yet (dressUse 2), 9-4's goal line (storyStyle), and two cured since (clearNight, liftAgain). Nothing else.
+**Every test file on the base (1,248, at 6b4b74ee80), all answered at 6:31 PM, 9 files red:** 9-8's old state (handMade 5, handMadePace 2, stageQuality), 9-4's old file list (dressLoad 3, fxLoad 1), skies that are nobody's yet (dressUse 2), 9-4's goal line (storyStyle), and two cured since (clearNight, liftAgain). Nothing else.
 
 ### Does a level wait for every picture it draws? (the lead, 12-28 5:36 PM; answered 6:01 PM)
 

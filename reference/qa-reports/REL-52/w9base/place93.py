@@ -24,3 +24,11 @@ s=rd('src/game/wayside.ts'); i=s.index("      3: pokey('half', 'It\\'s so hot Do
 p='src/game/zones.test.ts'
 sub(p,"  lampRoad: { kind: 'lamp road', at:","  // (9-3: the branches a tap flips him on, and he comes up on each)\n  clawRoots: { kind: 'burning branch', at: (r: ReadonlyArray<{ x0: number; x1: number; y: number; tap?: unknown }>) => r.filter((q) => q.tap).map((q) => ({ x0: q.x0, x1: q.x1, top: q.y, bottom: q.y })) },\n  lampRoad: { kind: 'lamp road', at:")
 sub(p,"    '9-4': { row: 'lampRoad', none:","    '9-3': { row: 'clawRoots', none: (w: Array<object>) => w.map((q) => ({ ...q, tap: undefined })), away: (w: Array<{ y: number }>) => w.map((q) => ({ ...q, y: q.y - up })) },\n    '9-4': { row: 'lampRoad', none:")
+
+# (9-4 has hearts since 939e872487, and 9-3 is a clear night as painted: level93.ts; no lit thing of its world stands in its green morning)
+p='src/game/directLevel94.test.ts'; t=open(p).read(); a="['exit_totem', 'flower']);"
+if t.count(a)==1: open(p,'w').write(t.replace(a,"['exit_totem', 'flower', 'heart']);"))
+p='src/game/clearNight.test.ts'; t=open(p).read()
+if "'9-3', '9-4'" not in t:
+    assert t.count("'8-5', '9-4']")==1 and t.count("and 9-4, whose only light is the fire they throw'")==1
+    t=t.replace("'8-5', '9-4']","'8-5', '9-3', '9-4']").replace("and 9-4, whose only light is the fire they throw'","9-4, whose only light is the fire they throw, and 9-3, where nothing of its world is lit but the branches'"); open(p,'w').write(t)
