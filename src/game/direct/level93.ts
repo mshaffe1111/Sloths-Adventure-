@@ -95,3 +95,6 @@ export function level93Layout(s: Setting): DirectLayout {
     ],
   };
 }
+/** 9-3 IN ITS PAINT (ART-W6; canopyPaint.ts): the same level, the morning deep under the leaves; its roof and the stub of a branch are drawn by their piece */
+export const LEVEL_93_PAINT = '9-58';
+export const level93PaintLayout = (s: Setting): DirectLayout => { const { gray: _gray, ...l } = level93Layout(s); return { ...l, lean: true as const, bareAir: true as const, clearNight: true as const, beats: l.beats.map((b) => ({ ...b, floors: b.floors?.map((f) => (f.roof || f.thin === 26 ? { ...f, kit: true as const } : f)) })) }; };

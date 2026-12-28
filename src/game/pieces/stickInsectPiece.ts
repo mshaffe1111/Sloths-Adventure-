@@ -10,6 +10,7 @@ import { FIRE, type Fire } from '../fireLine.ts';
 import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { atOnce, bestAt, costs, dry, leafOf, longer, newStick, rainOver, rains, sideOf, STICK, stepsOf, stepStick, type Stick, type StickHim, type StickRow, type Side, wrongTap } from '../stickInsect.ts';
 import { type LegPose, POSE, stickPose, type StickFace, type StickLook } from '../stickPose.ts';
+import { inCanopy, paintBough, paintBrolly, paintStick, wearCanopy } from '../canopyPaint.ts'; // (in paint: ART-W6)
 import type { Platform } from '../types.ts';
 import { Fires, type FireEvent } from './firePiece.ts';
 
@@ -229,6 +230,11 @@ export class StickInsectPiece implements StagePiece {
       ctx.save(); ctx.beginPath(); if (off) { ctx.rect(r.x0 - 200, home - s.up + STICK.hides, L + 400, 900); ctx.clip(); } ctx.translate(q.shake, 0); // (what is up in the leaves is not seen; and it shivers)
       ctx.lineCap = 'round'; ctx.lineJoin = 'round';
       if (q.turned < 0) { ctx.translate(across, 0); ctx.scale(-1, 1); } // (one that comes for him: all of it the other way round)
+      if (inCanopy()) {
+        paintStick(ctx, q, t); for (const m of q.marks) this.burnt(ctx, r.x0 + m.at, m.side > 0 ? y : y + r.thick, m.side, m.t, q.marked);
+        if (w.leaf && q.open > 0.02) this.hat(ctx, q.head[0], q.head[1], r.y, q.open, t, false, q.leaf === 'tail');
+        ctx.restore(); return;
+      }
       for (const l of q.legs) if (l.far) this.leg(ctx, l);
       // its body: a branch, in five joints
       ctx.fillStyle = DARK; ctx.beginPath(); ctx.roundRect(r.x0 - 4, y - 2, L + 8, r.thick + 4 + 6 * no, 14); ctx.fill();
@@ -267,6 +273,7 @@ export class StickInsectPiece implements StagePiece {
   readonly hangs: Array<{ x0: number; x1: number; y: number; y1: number }>;
 private boughs(ctx: CanvasRenderingContext2D, host: PieceHost) {
     const v = host.view, h = POSE.bough.thick; ctx.lineCap = 'butt';
+    if (inCanopy()) { for (const q of this.hangs) if (q.y !== q.y1 && q.x1 > v.x - 20 && q.x0 < v.x + v.w + 20) paintBough(ctx, q.x0, q.y, q.x1, q.y1); return; } // (the level ones lie in the roof's own picture)
     for (const q of this.hangs) { if (q.x1 < v.x - 20 || q.x0 > v.x + v.w + 20) continue; const at = (x: number) => q.y + ((q.y1 - q.y) * (x - q.x0)) / (q.x1 - q.x0), a = Math.max(q.x0, v.x - 20), b = Math.min(q.x1, v.x + v.w + 20); for (const [c, w, up] of [['#2a231d', h, 0], ['#4a3d30', h * 0.45, 3]] as const) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(a, at(a) - up); ctx.lineTo(b, at(b) - up); ctx.stroke(); } }
   }
   /** one leg: thigh, knee, shin, and its toes closed round the bough; the far ones darker */
@@ -279,14 +286,15 @@ private boughs(ctx: CanvasRenderingContext2D, host: PieceHost) {
   }
   /** a small burnt mark at (x, y) on its back (`side` 1) or its belly: red a moment, then black, and a thin smoke goes up from it. `k`: how much of it is there yet */
   private burnt(ctx: CanvasRenderingContext2D, x: number, y: number, side: 1 | -1, t: number, k: number) {
-    ctx.save(); ctx.globalAlpha *= k; ctx.fillStyle = '#1b1512'; ctx.beginPath(); ctx.ellipse(x, y + 4 * side, 11, 6.5, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.ellipse(x - 7, y + 6 * side, 5, 4, 0, 0, 7); ctx.fill();
-    const hot = Math.max(0, 1 - t / 1.1); if (hot > 0) { ctx.fillStyle = EMBER.crack; ctx.globalAlpha *= hot; ctx.beginPath(); ctx.ellipse(x + 1, y + 4 * side, 6, 3.4, 0, 0, 7); ctx.fill(); ctx.globalAlpha = k; }
+    ctx.save(); ctx.globalAlpha *= k; if (!inCanopy()) { ctx.fillStyle = '#1b1512'; ctx.beginPath(); ctx.ellipse(x, y + 4 * side, 11, 6.5, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.ellipse(x - 7, y + 6 * side, 5, 4, 0, 0, 7); ctx.fill();
+    const hot = Math.max(0, 1 - t / 1.1); if (hot > 0) { ctx.fillStyle = EMBER.crack; ctx.globalAlpha *= hot; ctx.beginPath(); ctx.ellipse(x + 1, y + 4 * side, 6, 3.4, 0, 0, 7); ctx.fill(); ctx.globalAlpha = k; } }
     const S = STICK.marks.smokes; if (t < S) for (let q = 0; q < 3; q++) { const u = (t * 0.55 + q / 3) % 1, a = (1 - u) * Math.min(1, u * 5) * Math.min(1, (S - t) / 0.8); ctx.fillStyle = `rgba(190, 188, 196, ${(0.5 * a * k).toFixed(3)})`; ctx.beginPath(); ctx.arc(x + Math.sin(u * 5 + x) * 6, (side > 0 ? y - 4 : y + 6) - 40 * u, 3 + 6 * u, 0, 7); ctx.fill(); }
     ctx.restore();
   }
   /** its leaf: a small hat on its head; open, on its long stalk, a roof: over its own face first, and then back over him beside it; `tail`: it reaches back with it, over its tail end. Afraid, it is pulled down over its eyes */
   private hat(ctx: CanvasRenderingContext2D, hx: number, hy: number, y: number, open: number, t: number, afraid: boolean, tail: boolean) {
     const H = leafOf(tail ? 'tail' : 'hat'), x1 = hx - 16, first = Math.min(1, open / 0.4), then = Math.max(0, (open - 0.4) / 0.6), R = tail ? hx + 20 + (x1 + H.front - hx - 20) * open : hx + 20 + (x1 + H.front - hx - 20) * first, L = tail ? hx - 20 + (x1 - H.back - hx + 20) * open : hx - 20 - 18 * first + (x1 - H.back - hx + 38) * then, cx = (L + R) / 2 - 4 * (1 - open), cy = afraid ? hy - 12 : hy - 30 + open * (y - H_UP + 8 - (hy - 30)), half = (R - L) / 2, thick = 8 + open * 7, a = afraid ? 0.12 : (1 - open) * (-0.35 + 0.06 * Math.sin(t * 2));
+    if (inCanopy()) { paintBrolly(ctx, hx, hy, cx, cy, half, open, tail); return; }
     if (open > 0.02) { ctx.strokeStyle = '#5b7a49'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(hx - 6, hy - 16); if (tail) ctx.quadraticCurveTo(hx - 30, cy - 34 * open, R - 12, cy); else ctx.quadraticCurveTo(hx + 16 * open, (hy + cy) / 2, cx + half * 0.5, cy); ctx.stroke(); }
     ctx.save(); ctx.translate(cx, cy); ctx.rotate(a);
     ctx.fillStyle = '#3c5231'; ctx.beginPath(); ctx.moveTo(-half - 3, 6 * open); ctx.quadraticCurveTo(0, -thick * 2.6 - 3, half + 3, 6 * open); ctx.quadraticCurveTo(0, thick * 1.1 + 4, -half - 3, 6 * open); ctx.fill();
@@ -304,4 +312,4 @@ private boughs(ctx: CanvasRenderingContext2D, host: PieceHost) {
     }
   }
 }
-export const STICK_INSECT_PIECE: PieceKind = { id: 'stick', start: (stage, host) => (stage.sticks?.length ? new StickInsectPiece(stage.sticks, stage.sticks.map((q) => stage.clawRoots![q.branch]), host.platforms, host.easy, stage.clawRoots ?? []) : null) };
+export const STICK_INSECT_PIECE: PieceKind = { id: 'stick', start: (stage, host) => (stage.sticks?.length ? wearCanopy(!stage.gray) : 0, stage.sticks?.length ? new StickInsectPiece(stage.sticks, stage.sticks.map((q) => stage.clawRoots![q.branch]), host.platforms, host.easy, stage.clawRoots ?? []) : null) };

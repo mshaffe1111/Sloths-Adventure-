@@ -3,7 +3,7 @@
  * nothing but what a thumb could do: when the bark goes, the floor under him is gone, and the branch catches him by its own rule. It names no stage.
  */
 import { sound } from '../audio.ts';
-import type { ClawRoot } from '../clawRoot.ts';
+import type { ClawRoot, StiltRoot } from '../clawRoot.ts';
 import { barkOf, BRANCH, emberFire, newDrip, stepBark, stepDrip, thickEnd, type Bark, type EmberRow } from '../emberBranch.ts';
 import { branchLeaves, drawEmber, drawGlow, EMBER, Sparks } from '../emberArt.ts';
 import { drawHeroSprite } from '../heroSprite.ts';
@@ -11,12 +11,15 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import type { Fire } from '../fireLine.ts';
 import type { Platform } from '../types.ts';
 import { Fires } from './firePiece.ts';
+import { inCanopy, paintBits, paintBranch, paintDeep, paintPotUp, paintRoof, paintStub, paintSwing, paintTrunk, wearCanopy, type RoofSeen } from '../canopyPaint.ts'; // (in paint: ART-W6)
+import { wearEmber } from '../emberPaint.ts';
+import { drawLavaW9, inW9, wearW9 } from '../w9Paint.ts';
 
 export const BRANCH_MOMENTS = { ember: 'branch:ember', falls: 'branch:falls', hiss: 'branch:hiss' } as const;
 export class EmberBranchPiece implements StagePiece {
   readonly kind = 'emberBranch';
   readonly neverOnEasy = true as const;
-  readonly layers: readonly PieceLayer[] = ['world', 'front'];
+  readonly layers: readonly PieceLayer[] = ['back', 'world', 'front'];
   /** how many in a row have had him */
   private hits = 0;
   readonly fires = new Fires((q, what) => { if (what === 'past' && this.fires.calm > 0) return; /* (it was spared him: he has not let it by) */ if (what === 'touch') this.hits++; else if (what === 'past') this.hits = 0; const i = this.asks.get(q); if (i === undefined) return; if (what === 'touch') this.near[i] = false; else if (what === 'past') this.let.add(i); }, BRANCH.calm);
@@ -36,7 +39,15 @@ export class EmberBranchPiece implements StagePiece {
   private since = -1;
   /** Dot has said what helps */
   private told = false;
-  constructor(readonly row: EmberRow, readonly roots: readonly ClawRoot[], platforms: readonly Platform[]) {
+  /** (for the paint) the roof, stretch by stretch, the high ones first; the stub of a branch; and the trunks */
+  private readonly roof: RoofSeen[];
+  private readonly stubs: Platform[];
+  private readonly close: Array<Array<{ x: number; rock: boolean }>>;
+  constructor(readonly row: EmberRow, readonly roots: readonly ClawRoot[], platforms: readonly Platform[], private readonly trunks: readonly StiltRoot[] = [], /** where an insect hangs from the roof (x0, x1) */ rides: ReadonlyArray<readonly [number, number]> = []) {
+    this.roof = platforms.filter((q) => q.roof && q.art === 'kit').map((q) => ({ x0: q.x, x1: q.x + q.width, y: q.y + q.height, wood: rides.some(([a, b]) => a < q.x + q.width && b > q.x) })).sort((a, b) => a.y - b.y);
+    // (what lies level with a branch, end to end with it: the next one, or a rock; two branches meet half way)
+    this.close = roots.map((r) => [...roots.filter((q) => q !== r && !q.alive && Math.abs(q.y - r.y) < 6).flatMap((q) => [{ x: (q.x1 + r.x0) / 2, rock: false }, { x: (q.x0 + r.x1) / 2, rock: false }]), ...platforms.filter((q) => q.art !== 'kit' && Math.abs(q.y - r.y) < 6 && q.height > 100).flatMap((q) => [{ x: q.x, rock: true }, { x: q.x + q.width, rock: true }])]);
+    this.stubs = platforms.filter((q) => q.art === 'kit' && !q.roof && q.style === 'moss_stone' && q.height < 40);
     this.bark = roots.map(barkOf);
     this.near = row.embers.map(() => false);
     const ids = new Set(this.bark.flat().map((b) => b.id));
@@ -111,6 +122,7 @@ export class EmberBranchPiece implements StagePiece {
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
     if (this.drip.pot <= 0) return false;
     const p = host.player, k = this.drip.pot;
+    if (inCanopy()) { paintPotUp(ctx, p.x, p.y, k, (this.since >= 0 && this.since < 0.6) || (this.drip.falls && this.row.flame !== undefined && this.drip.y > (this.row.flame.up - BRANCH.pot) * 0.55)); return true; }
     drawHeroSprite(ctx, { ...p, vx: 0 }, host.t);
     const y = p.y - 56 - (BRANCH.pot - 56) * k;
     ctx.strokeStyle = '#8a5a34'; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.beginPath(); for (const d of [-1, 1]) { ctx.moveTo(p.x + d * 15, p.y - 48); ctx.lineTo(p.x + d * 15, y + 12); } ctx.stroke();
@@ -119,14 +131,23 @@ export class EmberBranchPiece implements StagePiece {
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, x0 = v.x - 40, x1 = v.x + v.w + 40, t = host.t;
+    if (layer === 'back') { // (in paint: the trunks, the fire under it all, the roof; before them the rocks stand)
+      if (!inCanopy()) return; const y0 = v.y - 40, y1 = v.y + v.h + 40; for (const q of this.trunks) if (q.x > x0 - 60 && q.x < x1 + 60) paintTrunk(ctx, q, y0, Math.min(y1, this.row.lava + 10));
+      if (this.row.lava < y1) { ctx.fillStyle = '#7a161a'; ctx.fillRect(x0, this.row.lava + 122, x1 - x0, Math.max(0, y1 - this.row.lava - 122)); /* (the picture's own last row, that goes on) */ if (inW9('ground')) { drawLavaW9(ctx, x0, x1, this.row.lava, y1 - this.row.lava, t); paintDeep(ctx, x0, x1, this.row.lava + 128, y1, t); } }
+      paintRoof(ctx, this.roof, { x0, x1, y0, y1 }); for (const q of this.stubs) if (q.x < x1 && q.x + q.width > x0) paintStub(ctx, q.x, q.x + q.width + (this.trunks.some((k) => Math.abs(k.x - k.w / 2 - q.x - q.width) < 24) ? 4 : 30), q.y); return;
+    }
     if (layer === 'front') {
       this.fires.drawOver(ctx, host); this.sparks.draw(ctx);
       const f = this.row.flame;
       if (f && f.x > x0 && f.x < x1) {
-        if (!this.drip.done) { const y = f.floor - f.up; const fx = f.x + 0.45 * this.lean; drawGlow(ctx, fx, y, 60, 0.8); drawEmber(ctx, fx, y, 15 - 4 * Math.min(1, this.drip.falls ? 1 : 0), 0, 0, t, 1); if (this.drip.falls) drawEmber(ctx, fx + 0.55 * this.lean * Math.min(1, this.drip.y / (f.up - BRANCH.pot)), y + this.drip.y, 8, 0, 300, t, 0.9); }
+        if (!this.drip.done) { const y = f.floor - f.up; const fx = f.x + 0.45 * this.lean; if (inCanopy()) paintSwing(ctx, f.x + 84, f.floor - 176 - 100, fx + 2, y - 12); drawGlow(ctx, fx, y, 60, 0.8); drawEmber(ctx, fx, y, 15 - 4 * Math.min(1, this.drip.falls ? 1 : 0), 0, 0, t, 1); if (this.drip.falls) drawEmber(ctx, fx + 0.55 * this.lean * Math.min(1, this.drip.y / (f.up - BRANCH.pot)), y + this.drip.y, 8, 0, 300, t, 0.9); }
         else if (this.since < 2.4) { const u = this.since / 2.4, r = 9 + 15 * u; ctx.fillStyle = `rgba(205, 203, 210, ${(0.75 * (1 - u)).toFixed(2)})`; for (const [dx, dy, k] of [[0, 0, 1], [13, 5, 0.7], [-12, 4, 0.75]] as const) { ctx.beginPath(); ctx.arc(f.x + this.lean + 34 + dx * (0.6 + u), f.floor - f.up + 20 - 34 * u + dy, r * k, 0, Math.PI * 2); ctx.fill(); } }
       }
       return;
+    }
+    if (inCanopy()) {
+      for (let k = 0; k < this.roots.length; k++) { const r = this.roots[k]; if (r.alive || r.x1 < x0 - 140 || r.x0 > x1 + 140) continue; paintBranch(ctx, r, this.bark[k], host.easy ? BRANCH.holds.easy : BRANCH.holds.normal, x0, x1, t, this.fires.list.some((q) => Math.abs(q.spec.y - (q.spec.side > 0 ? r.y : r.y + r.thick)) < 1 && q.spec.from > r.x0 - 200 && q.spec.from < r.x1 + 400), this.close[k], this.trunks.map((q) => q.x)); }
+      for (const c of this.crumbs) paintBits(ctx, c.x, c.y, c.w); this.fires.drawUnder(ctx, host); return;
     }
     // the lava, told by its movement: a bright band with humps that run
     const L = this.row.lava;
@@ -153,4 +174,9 @@ export class EmberBranchPiece implements StagePiece {
     this.fires.drawUnder(ctx, host);
   }
 }
-export const EMBER_BRANCH_PIECE: PieceKind = { id: 'emberBranch', start: (stage, host) => (stage.emberBranch ? new EmberBranchPiece(stage.emberBranch, stage.clawRoots ?? [], host.platforms) : null) };
+export const EMBER_BRANCH_PIECE: PieceKind = { id: 'emberBranch', start: (stage, host) => {
+  if (!stage.emberBranch) return null; const paint = !stage.gray, roots = stage.clawRoots ?? []; wearCanopy(paint); wearEmber(paint); wearW9(paint);
+  // (an insect hangs over all of its way, and over what comes `next`)
+  const rides = (stage.sticks ?? []).map((q) => { const r = roots[q.branch], step = q.stride ?? 112, long = r.x1 - r.x0; return [r.x0, q.next ? q.next.x + long + q.next.steps.length * step : r.x1 + q.steps.length * step] as const; });
+  return new EmberBranchPiece(stage.emberBranch, roots, host.platforms, stage.stiltRoots ?? [], rides);
+} };
