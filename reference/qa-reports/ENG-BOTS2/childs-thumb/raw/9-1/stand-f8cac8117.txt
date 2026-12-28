@@ -1,0 +1,20 @@
+9-1 normal, child: through 24/24, 167 s (130 to 213)
+   three: the pair on the stairs          from x 13455: gets no further 17.5 s on average (middle 10.5, most 69); there in all 21.6 s
+   who lies before the wall, and the wall from x 7050: gets no further 14.1 s on average (middle 11.7, most 33); there in all 17.5 s
+   the first pair against each other      from x 4330: gets no further 9.0 s on average (middle 6.1, most 36); there in all 13.7 s
+   the rock in the field                  from x 6690: gets no further 7.9 s on average (middle 0.3, most 39); there in all 9.9 s
+   four                                   from x 14325: gets no further 6.4 s on average (middle 6.2, most 11); there in all 11.4 s
+   one: who is fetched to the wall        from x 10605: gets no further 5.8 s on average (middle 5.0, most 27); there in all 10.7 s
+   the hot pillar, its sleeper            from x 12935: gets no further 5.3 s on average (middle 5.0, most 9); there in all 8.1 s
+   the pillar                             from x 12415: gets no further 3.8 s on average (middle 3.4, most 12); there in all 6.7 s
+   two: the gorge                         from x 11705: gets no further 3.4 s on average (middle 3.8, most 10); there in all 6.8 s
+9-1 normal, child, 0.4 s late: through 23/24, 188 s (153 to 500), stopped at 18665
+   three: the pair on the stairs          from x 13455: gets no further 20.4 s on average (middle 11.9, most 94); there in all 24.5 s
+   the rock in the field                  from x 6690: gets no further 14.7 s on average (middle 16.5, most 47); there in all 17.0 s
+   the last ride                          from x 17050: gets no further 14.3 s on average (middle 0.0, most 342); there in all 20.1 s
+   who lies before the wall, and the wall from x 7050: gets no further 12.5 s on average (middle 10.9, most 30); there in all 15.9 s
+   one: who is fetched to the wall        from x 10605: gets no further 11.0 s on average (middle 10.6, most 32); there in all 15.9 s
+   four                                   from x 14325: gets no further 10.2 s on average (middle 6.8, most 64); there in all 15.3 s
+   the hot pillar, its sleeper            from x 12935: gets no further 7.4 s on average (middle 7.7, most 14); there in all 10.2 s
+   the first pair against each other      from x 4330: gets no further 5.8 s on average (middle 5.0, most 19); there in all 10.7 s
+   the high step                          from x 1230: gets no further 4.0 s on average (middle 3.5, most 22); there in all 8.4 s
