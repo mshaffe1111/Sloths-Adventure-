@@ -6,7 +6,7 @@
  * One self-contained function: it is sent into the page as text.
  */
 export function hand98(e, route, who, seed) {
-  let n = 0, s = seed * 9301 + 7, wait = 0, idle = 1.5, last = null, tries = 0, back = 1, pressT = 0, hop = false, held = 0, lastX = 0, steps = 0, high = 0, high1 = 0, ph = 0, two = false, sent = -9, slow = 0, asks = false, flees = 0, fled = 0, stood = 0;
+  let n = 0, s = seed * 9301 + 7, wait = 0, idle = 1.5, last = null, tries = 0, back = 1, pressT = 0, hop = false, held = 0, lastX = 0, steps = 0, high = 0, high1 = 0, ph = 0, two = false, sent = -9, slow = 0, asks = false, flees = 0, fled = 0, stood = 0, came = -1;
   const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
   const piece = () => e.pieces.find((q) => q.kind === 'behindHim'), lag = { late: 0.25, child: 0.3, never: 0.1, sure: 0.15, small: 0.5, flees: 0.25 }[who], kid = who === 'child' || who === 'small', queue = [];
   const see = () => { const p = e.player, q = piece(); return { t: e.gameTime, x: p.x + p.vx * slow, y: p.y, g: p.grounded, c: !!p.climbing, vy: p.vy, it: q.it.it && { ...q.it.it }, knot: q.it.knot, up: [...q.up], lit: [...q.it.lit], shy: q.it.shyT >= 0, burn: q.burn }; };
@@ -29,7 +29,7 @@ export function hand98(e, route, who, seed) {
     // (put back to the knot: from the first step of the way after it)
     if (q.it.count.zings > tries) { tries = q.it.count.zings; }
     if (now.burn > 0) { last = 'burn'; return out; }
-    if (last === 'burn') { last = null; high = high1 = ph = 0; n = starts; look = true; wait = 0.5 + (kid ? rnd() : 0); idle = 0.8 + rnd() * 2.5; }
+    if (last === 'burn') { last = null; came = q.it.t; high = high1 = ph = 0; n = starts; look = true; wait = 0.5 + (kid ? rnd() : 0); idle = 0.8 + rnd() * 2.5; }
     // (he looks; what comes near him ends that)
     if (wait > 0) { wait -= 1 / 30; if (!old.it || (who !== 'never' && Math.hypot(old.it.x - now.x, old.it.y - now.y) > 190)) return out; wait = 0; }
     // (he fell short of where he was going: from the step before)
@@ -46,6 +46,8 @@ export function hand98(e, route, who, seed) {
       const K = route[starts - 1];
       for (let a = starts; a < route.length && route[a].knot === undefined; a++) if ((route[a].gate !== undefined && !route[a].again && now.up[route[a].gate] >= 1 && K && route[a].y === K.y) || (route[a].lit !== undefined && now.lit[route[a].lit] > 0)) { n = a; break; }
     }
+    // (the gate he stands at has shut again before him; the bright bit runs from it to its dark lantern a second time, and he sees it: back he goes, and does it)
+    if (now.g && n > starts) { const c = q.told.filter((m) => m.what === 'asks' && m.t > came), k = c.at(-1)?.n; if (c.length > 1 && c.at(-2).n === k && now.up[k] <= 0 && Math.abs(now.x - q.row.gates[k].x) < 42 && Math.abs(now.y - q.row.gates[k].floor) < 6 && q.row.gates[k].by.every((l) => now.lit[l] <= 0)) { n = starts; high = high1 = ph = 0; came = q.it.t; } }
     const w = route[n];
     if (!w) return out;
     // (a light hangs still in the air right where he would hop: he lets it go on first; but at a knot it waits for him, so after a second he goes)

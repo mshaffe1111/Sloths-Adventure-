@@ -188,6 +188,20 @@ test('THE LAW, at every gate and every knot: he does the room as he should, or o
 });
 const seedOf = (n: number) => n % 2 === 0;
 
+test('A SHUT GATE CALLS ITS DARK LANTERN, as long as he stands there: a bright bit runs to it as he comes, and again every five or six seconds, on the first visit and on every one after a catch; at every gate that waits for a lantern', () => {
+  const rooms = { turn: 1, hop: 2, cords: 3, row: 5, slide: 7, round: 8, under: 9 } as const, X = S98.x0;
+  for (const [way, gate] of Object.entries(rooms) as Array<[Way98, number]>) for (const visits of [1, 2]) {
+    const { r, q } = open(way, 'normal'), g = q.row.gates[gate], asks = () => q.told.filter((e) => e.what === 'asks' && e.n === gate);
+    for (let v = 1; v <= visits; v++) {
+      if (v > 1) { q.it.back(); r.stand(q.it.home.x, q.it.home.floor); for (let k = 0; k < 6; k++) r.frame({}); }
+      const n0 = asks().length, side = Math.sign(q.it.home.x - g.x); r.stand(g.x + side * 30, g.floor); const t0 = q.it.t;
+      for (let k = 0; k < 30 * 17; k++) { /* (what follows him is kept in its knot: here it is asked what the gate does) */ if (k % 15 === 0) q.it.back(); r.frame({}); }
+      const t = asks().slice(n0).map((e) => e.t - t0), gaps = t.slice(1).map((u, k) => u - t[k]);
+      assert.ok(t.length >= 3 && t[0] < 0.3 && gaps.every((d) => d > 4.5 && d < 6.3), `${way}, visit ${v}, tower ${Math.round(g.x - X)}: it calls after ${t.map((u) => u.toFixed(1)).join(', ')} s`);
+    }
+  }
+});
+
 test('ON A KNOT nothing has him, for as long as he likes: it comes, goes his way to its end, lights what it is to light, and lies down before him; and as he goes on it lets him get ahead first', () => {
   const { r, q } = open('hop', 'normal'), h = hand98(r.e, behindRoute('hop'), 'child', 11), X = S98.x0, told = (w: string) => q.told.filter((e) => e.what === w);
   // (the play it was found in: under the lantern, back over what sat there, and to the gate; there he stops a little short, by the knot)
