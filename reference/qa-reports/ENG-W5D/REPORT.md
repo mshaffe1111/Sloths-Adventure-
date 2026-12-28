@@ -468,3 +468,24 @@ After these plays only the hand was changed (it goes back for its thread), not t
 **Draw check** 9-8: PASS both ways up. **thingsee:** 35 petals and the album seen, both ways up, both settings; RED only for the way out, which the cloth hides on purpose.
 
 **Not done:** no real thumb, no real phone, the sounds not listened to; the whole list runs now.
+
+
+## 12-27, night: the whole test list, and the draw check of 9-8 (written 11:46 PM ET)
+**The whole list ran through:** 1,367 files in 23 parts, on 3d10761480583be454778160d6d06f524fdb3e4b, finished 11:45 PM. **8 reds, all 9-8's, all mine.** (One more "not ok", R-165.312, the flag placer, is marked as a known to-do and does not count.) None is cured yet. Not found by it: anything wrong in another level, or from the vine change.
+It was cut off once, at 9:59 PM, by the two-hour limit on a command here; part 10 was begun again from its start, the rest went on. After that commit only 9-8's painting (threadClimb.ts, threadPaint.ts) and the play tool changed; the 73 tests in the files that touch 9-8, and those of seen order and fonts, are green on 349bf723c90c10de9f1987433f47fc94fb769009. The whole list was not run on that one.
+
+| # | test | what it says of 9-8 | root |
+|---|---|---|---|
+| 1 | handMade.test.ts:86 | 11 of its 13 climbing vines top out in a bough, on both settings | A real fault of the level: the vines at the left and right wall (34, 38, 462, 466) and the one at 250 end inside the width of the ledge they lead to. The rule is 26 px beside its end. Vines or ledges must move, and then the level is played again. |
+| 2, 3 | handMadePace.test.ts:27, normal and easy | the quick player is lifted on 17 to 21 times, "nothing can be read" | The bot does not know what follows him. 9-8 has no hand of its own in tools/inspect/wayHands.ts, as 8-1 to 8-8 have. Mine is written, but only lives in my own tests and the page tool. |
+| 4 | stageQuality.test.ts:125 | typical and quick: no time | The same missing hand. |
+| 5 | stageQuality.test.ts:211 | a stage that cannot be timed | The same missing hand. |
+| 6 | helpVoice.test.ts:30 | 9-8 has goal words of its own | "follow the thread up" is new and right; the test's list of such levels ends at 8-8. 9-8 is to be added, with its card's words asked for as the others' are. |
+| 7 | wayside.test.ts:119 | 9-8 has no wayside line | I took the line out on 12-26, for nobody speaks in 9-8. But it was the plant "a thread dropped where he will find it". **The lead's to decide:** does the level itself now carry it (the thread is the whole way), or does another level say the line? |
+| 8 | zones.test.ts:200 | lays nothing of World 9's kind (geyser) | The test has no ruling yet for World 9 by hand; it still asks for the old generator's geyser. **The lead's to rule:** what follows him as a kind of World 9, as was done for Worlds 6, 7 and 8. The test then has to see it built and reachable. |
+
+With the hand put in (2 to 5) the times are asked for the first time by these tests; I expect them to pass from my own plays (late 2:16), but the quick one is NOT measured against the 120 s.
+
+**Draw check** of 9-8 on 349bf723c90c10de9f1987433f47fc94fb769009, with the new painting: PASS both ways up. Screens painted a frame 4.70 upright, 3.43 sideways (limit 7.5); pictures drawn 354 upright, 259 sideways (limit 400: upright is the nearest to its limit).
+
+**The engine's vine change** (3d10761480: between two vines the nearer one; within about 24 px of alike, the one he pushes to or faces; it was whichever was laid first) is NOT yet played in 1-4, 1-10, 3-7 and 10-2.
