@@ -231,7 +231,7 @@ export class BehindHimPiece implements StagePiece {
     if (way) host.frame({ x0: p.x - 60, x1: p.x + 60, y0: way.floor - 260, y1: way.floor + 20, foot: 0.8, rate: 1.2 });
     return !!way;
   }
-  /** sideways a lamp may hang over the picture while he waits at its gate: then the view holds both */
+  /** sideways a lamp may hang over the picture while he waits at its gate, and what is to light it may be under it still (thrown up by a seesaw, he is there first: the lead, 12-28): then the view holds them all */
   private look(host: PieceHost) {
     const p = host.player, v = host.view;
     if (this.outlook(host)) return;
@@ -240,7 +240,8 @@ export class BehindHimPiece implements StagePiece {
       if (g.out || this.up[k] > 0.9 || Math.abs(p.x - g.x) > 110 || Math.abs(p.y - g.floor) > 12) return;
       let y0 = p.y - 100, x0 = Math.min(p.x, g.x) - 40, x1 = Math.max(p.x, g.x) + 40;
       for (const n of g.by) { const l = this.hung(n); y0 = Math.min(y0, l.y - 34); x0 = Math.min(x0, l.x - 30); x1 = Math.max(x1, l.x + 30); }
-      if (y0 < p.y - 230) host.frame({ x0, x1, y0, y1: p.y + 24, wide: 1.32 });
+      const z = this.it.it, under = z && z.y > p.y + 140 && z.y < p.y + 480 ? z.y + 26 : 0;
+      if (y0 < p.y - 230 || under) host.frame({ x0, x1, y0, y1: Math.max(p.y + 24, under), wide: 1.32 });
     });
   }
   respawn() { this.burn = 0; if (!this.it.stays) this.it.back(); }
