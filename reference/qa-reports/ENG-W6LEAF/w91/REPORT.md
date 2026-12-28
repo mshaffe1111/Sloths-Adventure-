@@ -1,3 +1,41 @@
+# 9-1 Pepper Air, finished for the first look (ENG-W6LEAF, Sun 12-27)
+
+**Toy:** `w91p` (painted), `w91` (gray): `python3 tools/testlink/build.py --toy w91p`. Not in `direct/world9.ts`, no pull request. Main e99c7d561 is in.
+
+## The way, and what each place asks
+bare feet · up a step: pull down · three bellies, the last a step short of the rock: come back to him · one who breathes before a rock: he must be full · two who breathe against each other: in step he goes higher each time · the field: a cub looks for shade; a rock that a worn stick does not get over, a tree does · somebody lies on the earth before the wall: give him shade somewhere else · the low roof: a worn stick fits · a gap: a pull for the distance · two under a rock: go while they are EMPTY, the third must be full again · one who has to be fetched to the wall · the gorge and a pillar: his own bridge · the two against each other again, three in step · a tree, then one who breathes, then the peak · three bellies down, a rock that only a full throw gets him over, three more · the pool, and who comes in after him.
+**Whoever he helps answers:** the cub sleeps in his shade and later lies by its mother on the way down; the one in the way rolls over to his tree; who waits long at a wall has the big one come to him.
+
+## CHECKED, painted page, real touches, every play out
+| s | late (0.35 s behind) | child | quick, never stops |
+|---|---|---|---|
+| upright, Normal | 148 | 145 | 121 |
+| sideways, Normal | 164 | 149 | 108 |
+| sideways, Easy | 163 | 131 | 116 |
+| upright, the phone turned every 30 s | 147 | 135 | |
+
+Set-backs 0 or 1 a play, no heart lost (heat costs time here, never a heart). The quick thumb over the day: 108 to 147, the middle 124. In the engine 24 random children on both settings all out. The longest stay at one place 20 s.
+**A still thumb to the right** stops somewhere after 1 to 5 s from every stand; longer than 4: the field to its rock (4.6), the last three bellies (4.6), the low roof (6, he is knocking his head there).
+40 stick tests, tsc, generality, artcheck PASS. Draw check 9-91 and 9-92 PASS at 29ba7679a, before the last drawing changes: @@DRAW. Full suite: @@SUITE.
+
+## The lead's five points of 5:32 PM
+1. **The late hand:** a place, not the hand. The two who breathe against each other held it 40 s. Now they fall in step with him after five or six landings, wherever on them he lands. 229 s became 148 upright. The hand itself still loses about 15 s to being late.
+2. **The first touch:** the REAL game is right. Played on the dev page, stage 1-2: a thumb put down while the title card is up, as it opens, or after, counts each time. Only one put down before the level is chosen does not, and that finger belongs to the map. The toy page misses it because its glass comes a moment after its picture.
+3. **The hard line over the haze and the smudged box:** a pit's shade between two rocks (protoArt.ts pitsOf). World 9's floors can say `lit` now and get none; 9-1's all do.
+4. **The flat maroon under the picture:** the painted hills ended there. In a level with `uprightFeet` they go down as far as the lowest ground in sight (stickPiece.ts `lower`).
+   3 and 4 are in shared drawing. Every World 9 level with rocks or deep places will have them: `lit: true` on its floors, and the hills need a home outside my piece.
+5. **The pale strip at the left edge of a tall rock is NOT cured.** Shared drawing: protoArt.ts drawWallArt (1935) hangs the wall's picture 14 px out to the left of the rock and starts it lower than the rock's lip, and the rock's own left end is cut straight. The right ends have a cliff of their own. Also there: that picture is 230 px wide and stands out behind a narrower rock, so 9-1 has none under 270.
+
+## NOT CHECKED
+A real child, a phone, sounds by ear, the live levels' lock. Whether it is harder than World 8's middle: I have no number for that.
+## What I do not trust
+- The quick thumb once needed only 108 s.
+- Upright on the way down a soft seam shows in the sky where the clouds' picture ends (w9dawn, ART-W6's).
+
+Pictures: 9 before and after, 10 upright with the ground lower.
+
+---
+
 # 9-1 Pepper Air, the full level (ENG-W6LEAF, Sat 12-26)
 
 **Pages:** gray `python3 tools/testlink/build.py --toy w91`, painted `--toy w91p`. Places: `src/game/direct/level91.ts`. Still a toy page: not in `direct/world9.ts`, no pull request.

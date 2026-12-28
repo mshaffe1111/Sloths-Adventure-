@@ -237,7 +237,7 @@ test('who breathe against each other: full after full he goes higher each time; 
   let to = 0; const got: number[] = []; let n = k.log.length;
   for (let j = 0; j < 220 && got.length < 4; j++) { const x = at[to][0]; sim.frame({ right: x - sim.p.x > 20, left: x - sim.p.x < -20 }); if (k.log.length > n) { n = k.log.length; const l = k.log.at(-1)!; if (l.what === 'belly') { got.push(l.n!); to = 1 - to; } } }
   assert.ok(got.length === 4 && got.every((q, j) => !j || q > got[j - 1] + 40), got.join());
-  assert.ok(got[2] + 53 > T.three.wall, `over the wall with the third: ${got[2]}`);
+  assert.ok(got[2] + 53 < T.three.wall && got[3] + 53 > T.three.wall, `over the wall with the fourth: ${got}`);
   const b = pepperToy('normal'); b.sim.frame({}); b.sim.stand(at[1][0], T.y - up - 60); for (let j = 0; j < 900; j++) b.sim.frame({ right: at[1][0] - b.sim.p.x > 12, left: at[1][0] - b.sim.p.x < -12 });
   assert.ok(Math.max(...b.k.log.filter((l) => l.what === 'belly').map((l) => l.n!)) > 460);
 });
