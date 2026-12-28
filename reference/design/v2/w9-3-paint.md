@@ -13,7 +13,7 @@ Three of them lie in the level (the second and third are the same one, with the 
 | Body | 350, 380 or 424 px long, 38 thick (4 to 4.8 H long, 0.43 H) | Five joints. The same wood as our pale branch, so one drawn length with a middle that repeats. **Flat on top, flat below:** he stands on one and hangs from the other |
 | Head | 54 x 46 px (0.6 x 0.5 H) | at the front end, in line with the body. Turned round for the one that comes for him |
 | Two feelers | about 60 px (0.7 H) | they move by themselves: apart from the head |
-| Six legs | from the body up into the leaves: 112 px (1.3 H), and 250 px (2.8 H) under the high leaves | **apart from the body, in two pieces each (thigh, shin) with a knee:** they swing one after the other as it steps, fold as it is afraid. Two toes round a twig: it hangs by its own hold, nobody hung it |
+| Six legs | from the body up into the leaves: 112 px (1.3 H), and 250 px (2.8 H) under the high leaves | **apart from the body, in two pieces each (thigh, shin) with a knee:** they swing one after the other as it steps, fold as it is afraid. Two toes closed round the bough over it (see the roof, part 2): it hangs by its own hold, nobody hung it |
 
 **Its faces** (eyes 16 x 17 px each, the largest thing on the head; Dot's size of look, not a real insect's). The first six are asked for by the story, and each has to read at phone size:
 1. asleep, or stiff with fright: eyes shut tight, and it could be a branch
@@ -52,7 +52,7 @@ The pot: 50 x 26 px (0.56 x 0.3 H), open on top, with water in it. **9-1's pot i
 ## 2. New, but simple
 | What | Size | Notes |
 |---|---|---|
-| The roof of leaves | 168 to 2884 px long (2 to 32 H), 420 deep (4.7 H); its underside 112 px (1.3 H) or 250 px (2.8 H) over the branch | One underside that repeats, two ends, the mass over it dark and calm. The insects hold on to it, sparks fall out of it, so twigs must hang from its underside. 9-1's tree crowns show the green; burnt a little at the rim here |
+| The roof of leaves | 168 to 2884 px long (2 to 32 H), 420 deep (4.7 H); its underside 112 px (1.3 H) or 250 px (2.8 H) over the branch | One underside that repeats, two ends, the mass over it dark and calm. Sparks fall out of it. **Over the rides (the lead, 12-27): never a plain slab. One long bough, or roots, runs along the underside there, about 20 px thick (0.2 H), and every foot of an insect is closed round it: it must be plain that it HANGS by its own claws, from wood and not from a wall.** That bough must not look like a hold for Pokey: he is 112 px or more under it, so keep it up among the leaves, thin and dark. 9-1's tree crowns show the green; burnt a little at the rim here |
 | The stump across the top | 56 x 190 px (0.63 x 2.1 H), twice | broken branch, grown out of the pale one; an ember comes out of its foot, so a glowing knot there |
 | The stub, half way up in the fork | 72 x 26 px (0.8 x 0.3 H), once | reads as a step |
 | A spark out of the leaves | 5 px, a tail of 22; a glow before it, 26 | the smallest of the embers |
