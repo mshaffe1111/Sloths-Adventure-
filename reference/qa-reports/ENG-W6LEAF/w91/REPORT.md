@@ -3,23 +3,24 @@
 **Toy:** `w91p` (painted), `w91` (gray): `python3 tools/testlink/build.py --toy w91p`. Not in `direct/world9.ts`, no pull request. Main e99c7d561 is in.
 
 ## The way, and what each place asks
-bare feet · up a step: pull down · three bellies, the last a step short of the rock: come back to him · one who breathes before a rock: he must be full · two who breathe against each other: in step he goes higher each time · the field: a cub looks for shade; a rock that a worn stick does not get over, a tree does · somebody lies on the earth before the wall: give him shade somewhere else · the low roof: a worn stick fits · a gap: a pull for the distance · two under a rock: go while they are EMPTY, the third must be full again · one who has to be fetched to the wall · the gorge and a pillar: his own bridge · the two against each other again, three in step · a tree, then one who breathes, then the peak · three bellies down, a rock that only a full throw gets him over, three more · the pool, and who comes in after him.
+bare feet · up a step: pull down · three bellies, the last a step short of the rock: come back to him · one who breathes before a rock: he must be full · two who breathe against each other: in step he goes higher each time · the field: a cub looks for shade; a rock that a worn stick does not get over, a tree does · somebody lies on the earth before the wall: give him shade somewhere else · the low roof: a worn stick fits · a gap: a pull for the distance · two under a rock: go while they are EMPTY, the third must be full again · one who has to be fetched to the wall · the gorge and a pillar: his own bridge, and on the next pillar one who must be full · the two against each other again, four in step · a tree, then one who breathes, then the peak · three bellies down, a rock that only a full throw gets him over, three more · the pool, and who comes in after him.
 **Whoever he helps answers:** the cub sleeps in his shade and later lies by its mother on the way down; the one in the way rolls over to his tree; who waits long at a wall has the big one come to him.
 
 ## CHECKED, painted page, real touches, every play out
-| s | late (0.35 s behind) | child | quick, never stops |
+All at 66257dd7e.
+| s | late (0.3 s behind) | child | quick, never stops |
 |---|---|---|---|
-| upright, Normal | 148 | 145 | 121 |
-| sideways, Normal | 164 | 149 | 108 |
-| sideways, Easy | 163 | 131 | 116 |
-| upright, the phone turned every 30 s | 147 | 135 | |
+| upright, Normal | 187 | 165 | 132 |
+| sideways, Normal | 157 | 153 | 115 |
+| sideways, Easy | 172 | 159 | 143 |
+| upright, the phone turned every 30 s | 184 | 129 | |
 
-Set-backs 0 or 1 a play, no heart lost (heat costs time here, never a heart). The quick thumb over the day: 108 to 147, the middle 124. In the engine 24 random children on both settings all out. The longest stay at one place 20 s.
-**A still thumb to the right** stops somewhere after 1 to 5 s from every stand; longer than 4: the field to its rock (4.6), the last three bellies (4.6), the low roof (6, he is knocking his head there).
-40 stick tests, tsc, generality, artcheck PASS. Draw check 9-91 and 9-92 PASS at 29ba7679a, before the last drawing changes: @@DRAW. Full suite: @@SUITE.
+Set-backs 0 or 1 a play, no heart lost (heat costs time here, never a heart). In the engine 24 random children on both settings all out.
+**A still thumb to the right**, measured before the last pillar came: it stops after 1 to 5 s from most stands. Longer than 4: the field to its rock (4.6), the last three bellies (4.6), the low roof (6, he is knocking his head there); from the first stand 4.1.
+40 stick tests, tsc, generality, artcheck PASS. Draw check 9-91 and 9-92 PASS at 66257dd7e. Full suite at 66257dd7e: @@SUITE
 
 ## The lead's five points of 5:32 PM
-1. **The late hand:** a place, not the hand. The two who breathe against each other held it 40 s. Now they fall in step with him after five or six landings, wherever on them he lands. 229 s became 148 upright. The hand itself still loses about 15 s to being late.
+1. **The late hand:** a place, not the hand. The two who breathe against each other held it 40 s. Now they fall in step with him after five or six landings, wherever on them he lands. That place went from about 45 s to 14 to 28. The level has a pillar more since then, so the whole late play is 157 to 187 s: over your 2:40 in three of four.
 2. **The first touch:** the REAL game is right. Played on the dev page, stage 1-2: a thumb put down while the title card is up, as it opens, or after, counts each time. Only one put down before the level is chosen does not, and that finger belongs to the map. The toy page misses it because its glass comes a moment after its picture.
 3. **The hard line over the haze and the smudged box:** a pit's shade between two rocks (protoArt.ts pitsOf). World 9's floors can say `lit` now and get none; 9-1's all do.
 4. **The flat maroon under the picture:** the painted hills ended there. In a level with `uprightFeet` they go down as far as the lowest ground in sight (stickPiece.ts `lower`).
@@ -29,10 +30,10 @@ Set-backs 0 or 1 a play, no heart lost (heat costs time here, never a heart). Th
 ## NOT CHECKED
 A real child, a phone, sounds by ear, the live levels' lock. Whether it is harder than World 8's middle: I have no number for that.
 ## What I do not trust
-- The quick thumb once needed only 108 s.
+- The quick thumb needs 115 to 143 s: once under 2:00 on this state.
 - Upright on the way down a soft seam shows in the sky where the clouds' picture ends (w9dawn, ART-W6's).
 
-Pictures: 9 before and after, 10 upright with the ground lower.
+Pictures: 9 before and after, 10 upright with the ground lower, 11 his own bridge.
 
 ---
 
