@@ -2,6 +2,21 @@
 
 **Toy:** `w91p` (painted), `w91` (gray): `python3 tools/testlink/build.py --toy w91p`. Not in `direct/world9.ts`, no pull request. Main e99c7d561 is in.
 
+## Monday 12-28, 2:10 PM: where the late hand stood, and the page with all its pictures
+**One cause in three places: 24 to 26 px of air over an edge.** Who steers instead of only holding comes to the wall a third of a second late, and hits the rock just under its edge, each time the same.
+- **The one to be fetched** (40, 48 s): what the player sees: she lies at the wall, his head is over the edge already, he aims back at the middle of her as he falls, pushes to the wall again, and hits it 26 px too low. Set up: 34 bounces in a row. Tight against the wall she throws 400 now, not 300, and all of her throws. 16 late plays there: 8 to 13 s.
+- **The wall in the field**, from a full-grown crown (44 s once, on Easy): 24 px. A crown pushed in deep springs 36 px with him. 16 late plays: 8 to 24 s.
+- **The pair on the stairs** (53 s once). I wrote on Sunday that this was my test hand. THAT WAS WRONG. The count of "waits at the wall" added up over the whole level, so the second one rolled off to the wall at his first touch; then the two lay 380 px apart, and every help for a pair ended at 340. Each wall counts for itself now, the helps reach 420, and once they breathe with him they keep to it while he bounces. Set up on purpose: 33 to 51 s before, 6 to 10 after (16 plays); as he comes: 6 to 12.
+
+**The built page lacked four pictures** (touch-fx, flowers, plants, faces810); READ-2 and all of Sunday's looks were without them. They are in, `toyblank` asks for none. With them two faults came to light, both cured: sand dust on her fur and in the middle of the pool; and, my own of Sunday, **one who does not breathe had no belly for the moment he landed on her** (w9Belly.test.ts holds it).
+
+**Whole plays, painted page, real touches.** Last code: upright late 164, 164; sideways late 201 (under the rock 26), child 156; on Easy sideways late 160, 159. One line older (without the crown's spring): 12 late plays on Normal, 153 to 185 s, longest place 24; child 136, 149, 195; Easy upright child 137, late 181 (the 44 s above). All out.
+Can a sure hand pass the stairs without the pair? No: the wall is 560, the highest push from the ground 232, one full throw 300. It takes two full throws.
+
+Pictures: 23 upright, 24 sideways, whole, with every picture in.
+
+---
+
 ## Last state of Sunday (10:45 PM): the wall, the pair, her back, the pull
 **Read this first tomorrow. OPEN:**
 1. **The one to be fetched (x 10940 to 11705):** the late hand stood 40 s and 48 s there in 2 of 8 whole plays (12 at most in the others). The second of them, sideways, had not reached the door after 200 s (x 18354). Cause not looked for.

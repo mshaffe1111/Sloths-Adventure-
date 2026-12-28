@@ -302,3 +302,9 @@ test('who falls between the two on the stairs a second time sees the first roll 
   sim.stand(T.three.stand, T.y - up); for (let i = 0; i < 90; i++) sim.frame({});
   assert.equal(k.big[b].x - k.big[a].x, NESTLE.near); assert.equal(k.big[b].x, T.three.pair[1][0]);
 });
+test('no dust from her fur, a tree\'s crown or the pool; from the ground beside them, yes', () => {
+  const { k } = pepperToy('normal'), x = T.bellies[1]; (k as unknown as { grow(x: number, y: number, share: number): void }).grow(T.beds[0][0] + 60, T.y, 1);
+  const t = k.trees[0], pool = T.y - T.low[2];
+  for (const [a, b] of [[x, T.y - BELLY.h], [x + 100, T.y - 30], [t.x, t.y - t.h], [T.basin, pool], [T.basin + 150, pool + 20]]) assert.ok(k.dustless(a, b), `${a}, ${b}`);
+  for (const [a, b] of [[x, T.y], [x + 160, T.y - BELLY.h], [t.x, t.y], [T.exit, pool], [T.stand, T.y]]) assert.ok(!k.dustless(a, b), `${a}, ${b}`);
+});

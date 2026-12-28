@@ -75,8 +75,9 @@ function belly(g: G, m: Belly, to: Belly, u: number, f: number, dent: number, /*
   if (!softPic) { softPic = document.createElement('canvas'); softPic.width = W * K; softPic.height = up * K; }
   const c = softPic.getContext('2d')!; c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, W * K, up * K); c.imageSmoothingQuality = 'high';
   const give = (q: number) => (dent < 0.6 ? 1 : 1 - (dent * Math.exp(-((q / 27) ** 2)) - dent * 0.3 * Math.exp(-(((Math.abs(q) - 50) / 15) ** 2))) / 60);
-  for (const o of u > 0 && u < 1 ? [m, to] : [u > 0 ? to : m]) {
-    if (o === to) c.globalAlpha = u * u * (3 - 2 * u);
+  const two = u > 0 && u < 1;
+  for (const o of two ? [m, to] : [u > 0 ? to : m]) {
+    if (two && o === to) c.globalAlpha = u * u * (3 - 2 * u);
     const high = (i: number) => (f * give(from + i * step - MX) * (LINE[m][i] + (LINE[to][i] - LINE[m][i]) * u)) / LINE[o][i];
     // (each slice leans as the line does there, so that its edge meets the next one's)
     for (let i = rolls ? 3 : 0; i < W / step; i++) { const a = i * step, f0 = high(i), f1 = high(i + 1), l0 = LINE[o][i]; c.setTransform(K, (-l0 * K * (f1 - f0)) / step, 0, K, a * K, up * K); stampW9(c as unknown as G, o, 0, -GR * f0, step, GR * f0, from + a, step, GR); }

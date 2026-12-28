@@ -159,7 +159,7 @@ export function airOf(b: { s: number; at: number }, t: number): number {
   return u < FULL.in ? soft(u / FULL.in) : u < FULL.in + FULL.holds ? 1 : u < FULL.in + FULL.holds + FULL.out ? 1 - soft((u - FULL.in - FULL.holds) / FULL.out) : 0;
 }
 export interface Strip { x0: number; x1: number; y: number }
-export const BELLY = { w: 118, h: 46, /** all of him, head to hind paws, carries (px): off the belly it is only a small bounce, this high */ body: 224, small: 130, /** he goes up this far (px) at the least, this share of a longer fall, and never further than */ rise: 300, gives: 0.84, /** who breathes gives more than he got: full after full he goes higher each time */ breathes: 1.25, most: 640 } as const;
+export const BELLY = { w: 118, h: 46, /** all of him, head to hind paws, carries (px): off the belly it is only a small bounce, this high */ body: 224, small: 130, /** he goes up this far (px) at the least, this share of a longer fall, and never further than */ rise: 300, gives: 0.84, /** rolled hard against a wall (BellyRow.rolls) he lies as tight as a drum, and throws at least this high, wherever on him one comes down: at 300 a hand that steers came up a third of a second late and hit the rock 26 px under its edge, for good (the late hand stood there 48 s) */ tight: 400, /** who breathes gives more than he got: full after full he goes higher each time */ breathes: 1.25, most: 640 } as const;
 /** how high a belly throws who fell `fall` px onto it: the long fall gives the long bounce */
 export const bellyRise = (fall: number, size = 1, gives: number = BELLY.gives): number => (size < 1 ? BELLY.rise * size : Math.max(BELLY.rise, Math.min(BELLY.most, fall * gives)));
 /** so many times on the same one: he has had enough and rolls off (BellyRow.yields), or, one who breathes, he falls in step with him who jumps */
@@ -172,7 +172,7 @@ export const ENOUGH2 = 6;
 export const GASP = { in: 0.55, holds: 1.75, out: 0.4 } as const;
 export const gaspOf = (t: number): number => { const e = (u: number) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u)); return t < 0 ? 0 : t < GASP.in ? e(t / GASP.in) : e(1 - (t - GASP.in - GASP.holds) / GASP.out); };
 /** two who breathe, beside each other: who has come down in the gap between them so often sees the first roll up to the second, so near that nobody falls between (px, middle to middle) */
-export const NESTLE = { misses: 2, near: 230 } as const;
+export const NESTLE = { misses: 2, near: 230, /** so far from each other they are still a pair: the second may have rolled up to the wall in the meantime (BellyRow.comes) */ pair: 420 } as const;
 /** so far with each landing (px); who has come down so often at the wall without him sees him come */
 export const ROLLS = { step: 135, comes: 6 } as const;
 /**

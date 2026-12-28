@@ -20,7 +20,7 @@ const SHOWS = 2.5;
 const BATH = 4.4;
 /** how fast he goes in the pool (px a second) */
 const WADES = 95;
-export const TREE = { /** a stick pushed in deep on its crown makes a small tree shoot up a bit (px), never over a tall one: who keeps at it gets there, who brings a fresh stick is there sooner */ shoots: 8, /** ... and at its foot he is thrown so far over its crown (px) */ roots: 34, grows: 0.55, low: 98, high: 172, narrow: 130, wide: 236, reach: 60, snaps: 0.22, snapsNew: 0.12, crown: 22 } as const;
+export const TREE = { /** a stick pushed in deep on its crown makes a small tree shoot up a bit (px), never over a tall one: who keeps at it gets there, who brings a fresh stick is there sooner */ shoots: 8, /** pushed in deep on its crown it springs with him, so much more (px): from a full-grown one the wall's edge was 24 px under the top of his flight, and a late hand came down beside it again and again */ springs: 36, /** ... and at its foot he is thrown so far over its crown (px) */ roots: 34, grows: 0.55, low: 98, high: 172, narrow: 130, wide: 236, reach: 60, snaps: 0.22, snapsNew: 0.12, crown: 22 } as const;
 /** the basin is wider than a bounce is long: nobody bounces over it, and the last belly's throw ends in it */
 /** his own hop, thumb left there (px) */
 const HOP = 104;
@@ -127,6 +127,13 @@ export class StickPiece implements StagePiece {
   private hotAt(host: PieceHost, x: number, y: number): boolean { return !!host.heat?.()?.isHot(x, y); }
   softAt(x: number, y: number): boolean { return this.row.soft.some((q) => x > q.x0 - 10 && x < q.x1 + 10 && Math.abs(y - q.y) < 12) && !this.trees.some((q) => Math.abs(q.x - x) < q.w / 2 + 8 && Math.abs(y - q.y) < 30); }
 
+  /** no sand comes up from fur, from leaves or from water (the painted page showed three clods of dust on her belly and in the middle of the pool, 12-28) */
+  dustless(x: number, y: number): boolean {
+    const w = this.row.basin;
+    return (!!w && Math.abs(x - w.x) < 205 && Math.abs(y - w.y) < 70) || this.trees.some((q) => Math.abs(x - q.x) < q.w / 2 + 12 && Math.abs(y - (q.y - q.h)) < 16)
+      || !!this.row.bellies?.some((q, i) => Math.abs(x - this.big[i].x) < (BELLY.body / 2) * (q.size ?? 1) + 14 && y < q.y - 8 && y > q.y - 110);
+  }
+
   /** the level's time as it last stepped */
   now = 0;
   step(dt: number, host: PieceHost) {
@@ -153,7 +160,8 @@ export class StickPiece implements StagePiece {
       else if (ev.what === 'throws') {
         // (at the foot of a tree the roots spring too: up through its leaves in one)
         const foot = ev.deep ? undefined : this.trees.find((q) => q.plat !== null && Math.abs(q.y - p.y) < 14 && Math.abs(q.x - p.x) < q.w * 0.5);
-        host.toss?.(speedFor(foot ? Math.max(ev.rise, foot.h + TREE.roots) : ev.rise, PHYS.gravUp, dt), r.vx);
+        const crown = ev.deep && this.trees.some((q) => q.plat !== null && Math.abs(q.y - q.h - p.y) < 14 && Math.abs(q.x - p.x) < q.w / 2 + 12);
+        host.toss?.(speedFor(foot ? Math.max(ev.rise, foot.h + TREE.roots) : ev.rise + (crown ? TREE.springs : 0), PHYS.gravUp, dt), r.vx);
         this.was = false;
         sound.playBounce();
         this.burst(p.x + p.facing * 13, p.y, ev.deep ? 4 : 2, false);
@@ -337,11 +345,11 @@ export class StickPiece implements StagePiece {
     if (p.grounded) { this.top = p.y; if (i < 0) this.thrown = false; }
     if (i < 0 || (this.friend && i === this.row.bellyIds.length - 1)) return;
     this.oof[i] = host.t; if (this.big[i].t < 0 && !this.big[i].snug) this.big[i].eye = 0.6;
-    const size = this.row.bellies?.[i]?.size ?? 1, joins = !!this.row.bellies?.[i]?.breath?.joins && ((this.same.i === i && this.same.n >= JOINS) || (Math.abs(this.stay.x - this.big[i].x) < 340 && this.stay.n >= ENOUGH2)), mid = joins || /* (after the deep breath all of her throws) */ gaspOf(host.t - (this.gasp[i] ?? -9)) >= FULL.throws || Math.abs(p.x - this.big[i].x) <= (BELLY.w / 2) * size + 12;
+    const size = this.row.bellies?.[i]?.size ?? 1, joins = !!this.row.bellies?.[i]?.breath?.joins && ((this.same.i === i && this.same.n >= JOINS) || (Math.abs(this.stay.x - this.big[i].x) < NESTLE.pair && this.stay.n >= ENOUGH2)), tight = !!this.row.bellies?.[i]?.rolls && this.big[i].snug, mid = joins || tight || /* (after the deep breath all of her throws) */ gaspOf(host.t - (this.gasp[i] ?? -9)) >= FULL.throws || Math.abs(p.x - this.big[i].x) <= (BELLY.w / 2) * size + 12;
     if (joins) { this.air[i] = 1; this.step2[i] = host.t; }
-    const full = mid && this.air[i] >= FULL.throws, own = this.row.bellies?.[i], rise = full ? bellyRise(fall, size, own?.breath ? own.breath.gives ?? BELLY.breathes : BELLY.gives) : BELLY.small * size;
+    const full = mid && this.air[i] >= FULL.throws, own = this.row.bellies?.[i], rise = tight ? BELLY.tight : full ? bellyRise(fall, size, own?.breath ? own.breath.gives ?? BELLY.breathes : BELLY.gives) : BELLY.small * size;
     this.enough(i, full, host);
-    if (own?.breath?.again && !full) this.row.bellies!.forEach((q, k) => { if (q.breath?.again && q.y === own.y && Math.abs(this.big[k].x - this.big[i].x) < 340) this.gasp[k] = host.t; });
+    if (own?.breath?.again && (!full || host.t - (this.gasp[i] ?? -9) < 3)) /* (and they keep to it as long as he bounces) */ this.row.bellies!.forEach((q, k) => { if (q.breath?.again && q.y === own.y && Math.abs(this.big[k].x - this.big[i].x) < NESTLE.pair) this.gasp[k] = host.t; });
     host.toss?.(speedFor(rise, PHYS.gravUp, dt));
     r.touch = 0; r.pull = false; r.air = 0;
     sound.playBounce(); host.shake(0.16 + 0.2 * Math.max(0, rise - BELLY.rise) / (BELLY.most - BELLY.rise));
@@ -354,13 +362,14 @@ export class StickPiece implements StagePiece {
   private thrown = false;
   /** ... who breathes with him since then */
   private readonly step2: number[] = [];
-  private atWall = 0;
+  /** (each wall for itself: added up over the level, the one on the stairs rolled off at his first touch, and he fell between the two for 50 s; 12-28) */
+  private atWall = { i: -1, n: 0 };
   private fellBetween = 0;
   /** somebody came down on him empty (stick.ts GASP): when */
   private readonly gasp: number[] = [];
   /** in the gap between two who breathe, for the second time: the first rolls up to the second (stick.ts NESTLE; the late hand stood half a minute at the pair on the stairs, 12-27) */
   private between(x: number, y: number) {
-    const rows = this.row.bellies ?? [], i = rows.findIndex((q, k) => q.breath?.joins && rows[k + 1]?.breath?.joins && Math.abs(q.y - y) < 12 && rows[k + 1].y === q.y && x > this.big[k].x && x < this.big[k + 1].x && this.big[k + 1].x - this.big[k].x < 340);
+    const rows = this.row.bellies ?? [], i = rows.findIndex((q, k) => q.breath?.joins && rows[k + 1]?.breath?.joins && Math.abs(q.y - y) < 12 && rows[k + 1].y === q.y && x > this.big[k].x && x < this.big[k + 1].x && this.big[k + 1].x - this.big[k].x < NESTLE.pair);
     if (i < 0 || this.big[i].t >= 0 || this.big[i + 1].x - this.big[i].x <= NESTLE.near + 4 || ++this.fellBetween < NESTLE.misses) return;
     this.fellBetween = 0; this.go(this.big[i], this.big[i + 1].x - NESTLE.near);
   }
@@ -369,14 +378,15 @@ export class StickPiece implements StagePiece {
   private waits(host: PieceHost) {
     const p = host.player, to = (q: StickLaid['bellies'] extends ReadonlyArray<infer B> | undefined ? B : never) => q.rolls?.[1] ?? q.comes, i = this.row.bellies?.findIndex((q) => { const x = to(q); return x !== undefined && Math.abs(q.y - p.y) < 60 && p.x > x - 100 && p.x < x + 140; }) ?? -1, o = this.big[i], x = i < 0 ? 0 : to(this.row.bellies![i])!;
     if (!o || o.snug || o.t >= 0 || Math.abs(o.x - x) < 2 || p.x < o.x + 72) return;
-    if (++this.atWall >= ROLLS.comes) { this.atWall = 0; this.go(o, x); }
+    if (this.atWall.i !== i) this.atWall = { i, n: 0 };
+    if (++this.atWall.n >= ROLLS.comes) { this.atWall.n = 0; this.go(o, x); }
   }
   private enough(i: number, full: boolean, host: PieceHost) {
     this.waits(host);
     const way = this.row.bellies![i].rolls, him = this.big[i];
     if (way) { if (full && him.t < 0 && !him.snug) this.go(him, Math.min(way[1], him.x + ROLLS.step)); return; }
     this.same = this.same.i === i ? { i, n: this.same.n + 1 } : { i, n: 1 };
-    this.stay = Math.abs(this.stay.x - this.big[i].x) < 340 ? { x: this.stay.x, n: this.stay.n + 1 } : { x: this.big[i].x, n: 1 };
+    this.stay = Math.abs(this.stay.x - this.big[i].x) < NESTLE.pair ? { x: this.stay.x, n: this.stay.n + 1 } : { x: this.big[i].x, n: 1 };
     this.thrown = true;
     const q = this.row.bellies![i], o = this.big[i];
     if (q.yields === undefined || this.same.n < ENOUGH || (o.t >= 0 && !o.snug)) return;
