@@ -4,7 +4,7 @@
  */
 import { CEIL } from './ceilingStone.ts';
 import { ASK, CHICK, FIRST, FLARE, HEAL, healsAt, RISE, fullOf, heatFoot, linesOf, openAt, warmed, type RiseRow, type RiseRun } from './riseHeat.ts';
-import { inRise, paintBack, paintBit, paintCat, paintCrusts, paintGrown, paintHeat, paintSmoke, paintWarm } from './risePaint.ts';
+import { inRise, knowShaft, paintBack, paintBit, paintBreath, paintCat, paintChick, paintCloud, paintCrusts, paintDay, paintFire, paintGrown, paintHeat, paintLowWall, paintNest, paintNoon, paintPlume, paintSmoke, paintWarm } from './risePaint.ts';
 type G = CanvasRenderingContext2D;
 const C = { rock: '#55555f', rockTop: '#77777f', under: '#3a3a43', thin: '#a9a9b2', thinTop: '#c9c9d0', thinUnder: '#7d7d87', crack: '#6a6a74', joint: '#2c2c33', new: '#26262b', grown: '#8d7468', warm: '#ffc58f', last: '#8b8b95', back: '#43434c', back2: '#4b4b55', heat: '#fff6dc' } as const;
 const DEEP = 12;
@@ -46,6 +46,7 @@ export function drawCrusts(ctx: G, row: RiseRow, ys: readonly number[], run: Ris
 /** crust that breathes: thin and warm, in two halves; it shivers, then both draw back into the rock and it is gone; and they come again */
 export function drawBreath(ctx: G, x: number, Y: number, open: boolean, b: { left: number; warns: number }, t: number): void {
   const out = open ? Math.max(0.16, 1 - Math.min(1, b.left / 0.35)) : 1, shake = b.warns > 0 ? 2.5 * Math.sin(t * 46) * b.warns : 0, w = (RISE.w / 2) * out;
+  if (inRise()) { paintBreath(ctx, x, Y + shake, out); return; }
   ctx.save(); ctx.translate(0, shake); ctx.strokeStyle = C.warm; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
   for (const d of [-1, 1]) {
     const a = d < 0 ? x : x + RISE.w, e = a - d * w;
@@ -57,6 +58,7 @@ export function drawBreath(ctx: G, x: number, Y: number, open: boolean, b: { lef
 /** THE LAST CHIMNEY catches fire: first tongues at its foot and a red glow that climbs; then flames all the way up, pointed and quick. Steam is pale and has streaks: this has tongues */
 export function drawFlare(ctx: G, q: { t: number; burns: boolean }, x: number, foot: number, head: number, t: number): void {
   const u = q.burns ? 1 : Math.min(1, q.t / FLARE.warns), fade = q.burns ? Math.min(1, (FLARE.burns - q.t) * 5) : 0.35 + 0.35 * u, tall = foot - head, top = q.burns ? head : foot - tall * (0.15 + 0.5 * u), W = RISE.half;
+  if (inRise()) { paintFire(ctx, x, foot, head, q.burns, u, q.burns ? Math.max(0, fade) : 0.5 + 0.5 * u, t); return; }
   ctx.save(); ctx.globalAlpha *= Math.max(0, fade);
   const g = ctx.createLinearGradient(0, foot, 0, top); g.addColorStop(0, q.burns ? '#ff7a2e' : 'rgba(255,122,46,.8)'); g.addColorStop(1, q.burns ? '#ffb24a' : 'rgba(255,122,46,0)'); ctx.fillStyle = g; ctx.fillRect(x - W, top, W * 2, foot - top);
   ctx.globalAlpha = Math.max(0, q.burns ? fade : u);
@@ -92,6 +94,7 @@ function broken(ctx: G, x: number, Y: number): void {
 export function drawWalls(ctx: G, row: RiseRow, ys: readonly number[], w: number): void {
   for (const q of row.walls ?? []) {
     const x = row.x + q.c * RISE.w, Y = ys[q.f], F = ys[q.f - 1], gap = row.floors[q.f - 1].cells.indexOf('o', q.c), m = row.x + (gap + 0.5) * RISE.w;
+    if (inRise()) { paintLowWall(ctx, x, Y, F, m); continue; }
     const g = ctx.createLinearGradient(0, F, 0, Y - 90); g.addColorStop(0, 'rgba(238,240,250,.3)'); g.addColorStop(0.55, 'rgba(238,240,250,.16)'); g.addColorStop(1, 'rgba(238,240,250,0)');
     ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(m - 52, F); ctx.lineTo(m + 52, F); ctx.lineTo(m + 74, Y - 90); ctx.lineTo(m - 74, Y - 90); ctx.closePath(); ctx.fill();
     // (the shaft's own walls' gray, whole and smooth: with joints across it, it was a ladder)
@@ -106,20 +109,21 @@ function stretches(row: RiseRow, ys: readonly number[]): [number, number] {
 /** the shaft's own back wall: dark, so that the heat, which is light, is what he sees */
 export function drawBack(ctx: G, row: RiseRow, ys: readonly number[]): void {
   const w = row.floors[0].cells.length * RISE.w, top = ys[ys.length - 1];
-  if (paintBack(ctx, row.x, w, top + 4, ys[0], stretches(row, ys))) return;
+  knowShaft(row, ys); if (paintBack(ctx, row.x, w, top + 4, ys[0], stretches(row, ys))) return;
   ctx.fillStyle = C.back; ctx.fillRect(row.x, top + 4, w, ys[0] - top - 4);
   ctx.fillStyle = C.back2; for (let c = 1; c < row.floors[0].cells.length; c++) ctx.fillRect(row.x + c * RISE.w - 1, top + RISE.thick, 2, ys[0] - top - RISE.thick);
 }
 /** A THIN PLACE LETS THE DAY IN: where a high roof is thin in one or two places only, a little light falls from there down through the cracks, and lies on every floor under it. So held sideways, with the roof out
  *  of the picture, he still sees where (SCOUT-W7 flew up and saw it too late). Dust sinks in it; heat climbs. A place that is hidden (h) lets none through */
 export function drawDay(ctx: G, row: RiseRow, ys: readonly number[], run: RiseRun, base: number, roof: number, t: number, /** the column somebody sits in: riseSeat.ts draws the light past him, and his shadow */ lid = -1): void {
+  if (inRise()) paintNoon(ctx, row, ys, run, lid < 0 ? undefined : { f: roof, c: lid });
   const f = row.floors[roof - 1];
   if (!f || f.up !== RISE.high || !/[pm]/.test(f.cells)) return;
   [...f.cells].forEach((k, c) => {
     if (k !== 't' && k !== 'k' && k !== 'f' && !(k === 'm' && c !== lid && openAt(run, roof, c)) && !(k === 'n' && run.free)) return;
     const m = row.x + (c + 0.5) * RISE.w, Y = ys[roof] + RISE.thick, F = ys[base], g = ctx.createLinearGradient(0, Y, 0, F);
     g.addColorStop(0, 'rgba(238,240,250,.34)'); g.addColorStop(1, 'rgba(238,240,250,.15)'); ctx.fillStyle = g;
-    ctx.beginPath(); ctx.moveTo(m - 20, Y); ctx.lineTo(m + 20, Y); ctx.lineTo(m + 38, F); ctx.lineTo(m - 38, F); ctx.closePath(); ctx.fill();
+    if (inRise()) paintDay(ctx, m, Y, F); else { ctx.beginPath(); ctx.moveTo(m - 20, Y); ctx.lineTo(m + 20, Y); ctx.lineTo(m + 38, F); ctx.lineTo(m - 38, F); ctx.closePath(); ctx.fill(); }
     ctx.save(); ctx.fillStyle = '#eef0fa';
     for (let i = 0; i < 9; i++) { const u = (t * 0.05 + i / 9) % 1; ctx.globalAlpha = 0.5 * Math.min(1, u * 8, (1 - u) * 8); ctx.beginPath(); ctx.arc(m + (((i * 41) % 60) - 30) + 5 * Math.sin(t + i), Y + (F - Y) * u, 2.2, 0, Math.PI * 2); ctx.fill(); }
     for (let i = base; i < roof; i++) { if (i && (openAt(run, i, c) || row.floors[i - 1].cells[c] === 'o')) continue; ctx.globalAlpha = 0.55; ctx.beginPath(); ctx.ellipse(m, ys[i] - 3, 36, 4.5, 0, 0, Math.PI * 2); ctx.fill(); }
@@ -134,7 +138,7 @@ export function drawHeat(ctx: G, row: RiseRow, ys: readonly number[], run: RiseR
     const x = row.x + (q.c + 0.5) * RISE.w, foot = heatFoot(ys, q), roof = ys[q.top + 1], high = roof === undefined || ys[q.top] - roof >= RISE.high;
     const head = cork && q.n > 1 ? ys[q.top] + 40 : q.n > 1 ? (roof === undefined ? ys[q.top] - 420 : roof + RISE.thick) : high ? ys[q.top] - RISE.hang - 70 : roof + RISE.thick;
     if (foot < y0 || head > y1) continue;
-    if (inRise()) { if (full < 1) paintHeat(ctx, x, foot, foot - (foot - ys[q.top] + 6) * full, false, t, 1, 0); else paintHeat(ctx, x, foot, head, q.n > 1, t, q.n > 1 ? 1 : 0, roof === undefined ? 0 : q.n > 1 || !high ? 0.5 : 0); continue; }
+    if (inRise()) { if (full < 1) paintHeat(ctx, x, foot, foot - (foot - ys[q.top] + 6) * full, false, t, q.n > 1 ? 1 : 0, 0); else paintHeat(ctx, x, foot, head, q.n > 1, t, q.n > 1 ? 1 : 0, roof === undefined ? 0 : q.n > 1 || !high ? 0.5 : 0); continue; }
     if (full < 1) {
       // (on its way: a glow that climbs into the hole)
       const h = (foot - ys[q.top] + 6) * full;
@@ -202,6 +206,7 @@ export function drawCat(ctx: G, q: { phase: string; t: number; x: number; y: num
 }
 /** what still blows out of the last hole, over to where he stands; `shut` (s): since somebody sits in it, -1 not yet: it is cut off, and a last little breath goes out at either side of him */
 export function drawPlume(ctx: G, x: number, Y: number, shut: number, d: number, t: number): void {
+  if (inRise()) { paintPlume(ctx, x, Y, shut, d, t); return; }
   ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = C.heat; ctx.fillStyle = '#26262b'; ctx.fillRect(x - 58, Y - 1, 116, 32);
   if (shut < 0) {
     ctx.fillStyle = '#beb096'; ctx.fillRect(x - 54, Y - 1, 108, 32);
@@ -220,25 +225,28 @@ export function drawChick(ctx: G, q: { phase: string; t: number; x: number; y: n
     ctx.fillStyle = '#8b8b95'; for (const d of [-1, 1]) { ctx.beginPath(); ctx.moveTo(look * r * 0.8, -r * 0.1); ctx.lineTo(look * r * 1.65, -r * 0.35 + d * r * 0.34 * call); ctx.lineTo(look * r * 0.85, r * 0.2); ctx.closePath(); ctx.fill(); ctx.stroke(); }
     ctx.restore();
   };
+  const paint = inRise();
   if (!free) {
     const off = q.phase === 'home' ? Math.min(1, q.t / CHICK.off) : 0, sway = 4 * Math.sin(t * 1.6);
     ctx.save(); ctx.beginPath(); ctx.rect(nx - 400, roof - 30, 800, 600); ctx.clip(); ctx.translate(nx, roof - 190 * off * off); ctx.rotate((sway * Math.PI) / 360);
+    if (paint) { paintNest(ctx, Math.sign(q.x - nx) || 1, q.phase === 'home'); ctx.restore(); } else {
     ctx.strokeStyle = '#6f6a5c'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(0, -30); ctx.lineTo(0, 26); ctx.stroke();
     ctx.fillStyle = '#a49c86'; ctx.strokeStyle = '#26262b'; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(-14, 22); ctx.quadraticCurveTo(-58, 84, -40, 122); ctx.quadraticCurveTo(0, 152, 40, 122); ctx.quadraticCurveTo(58, 84, 14, 22); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.lineWidth = 2; ctx.strokeStyle = '#6f6a5c'; for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.moveTo(-34 + k * 4, 60 + k * 20); ctx.quadraticCurveTo(0, 72 + k * 20, 34 - k * 4, 60 + k * 20); ctx.stroke(); }
     ctx.fillStyle = '#26262b'; ctx.beginPath(); ctx.ellipse(0, 84, 27, 24, 0, 0, Math.PI * 2); ctx.fill();
     const look = Math.sign(q.x - nx) || 1; body(0, 84, 19, look, q.phase === 'home' ? 0 : Math.max(0, Math.sin(t * 5))); if (q.phase === 'home') body(-16 * look, 96, 11, look, 0);
-    ctx.restore();
+    ctx.restore(); }
   }
   if (q.phase === 'home') return;
   const call = Math.max(0, Math.sin(t * 7)), hop = q.phase === 'sits' ? Math.abs(Math.sin(t * 5)) * 4 : 0, near = Math.abs(him.x - q.x) < 110 && Math.abs(him.y - q.y) < 60;
+  if (paint) { const look = near ? Math.sign(him.x - q.x) || 1 : Math.sign(nx - q.x) || 1; ctx.save(); ctx.translate(q.x, q.y - 17 - hop); ctx.rotate(q.phase === 'flies' ? 0.12 * Math.sin(t * 9) : near ? 0 : -0.2 * look); paintChick(ctx, 0, 0, look, q.phase === 'flies', q.phase === 'in', t); ctx.restore(); return; }
   ctx.save(); ctx.translate(q.x, q.y - 17 - hop); if (q.phase !== 'flies') ctx.rotate(near ? 0 : -0.35 * (Math.sign(nx - q.x) || 1)); ctx.translate(-q.x, -q.y);
   if (q.phase === 'flies') { ctx.fillStyle = '#e9e4d2'; ctx.strokeStyle = '#26262b'; ctx.lineWidth = 3; for (const d of [-1, 1]) { ctx.beginPath(); ctx.ellipse(q.x + d * 20, q.y - 4 + 6 * Math.sin(t * 30), 13, 6, d * (0.5 + 0.6 * Math.sin(t * 30)), 0, Math.PI * 2); ctx.fill(); ctx.stroke(); } }
   body(q.x, q.y, 17, near ? Math.sign(him.x - q.x) || 1 : Math.sign(nx - q.x) || 1, call); ctx.restore();
 }
 /** THE REST: the treetops far off, over his head, never before him, and on them what somebody has practiced: a sausage, a square, an egg, and one that is nearly round */
 export function drawPractice(ctx: G, x: number, Y: number, t: number): void {
-  ctx.save(); ctx.globalAlpha *= 0.9; ctx.fillStyle = '#b4b4bd'; for (const [dx, dy, r] of [[0, 4, 34], [58, -10, 42], [124, 4, 36], [186, -6, 40]]) { ctx.beginPath(); ctx.arc(x + dx, Y + dy, r, 0, Math.PI * 2); ctx.fill(); }
+  ctx.save(); if (inRise()) { paintCloud(ctx, x + 30, Y + 14, false); paintCloud(ctx, x + 160, Y + 4, false); } else { ctx.globalAlpha *= 0.9; ctx.fillStyle = '#b4b4bd'; for (const [dx, dy, r] of [[0, 4, 34], [58, -10, 42], [124, 4, 36], [186, -6, 40]]) { ctx.beginPath(); ctx.arc(x + dx, Y + dy, r, 0, Math.PI * 2); ctx.fill(); } }
   for (const [k, dx, dy, a] of [['sausage', 0, -36, 0.2], ['square', 60, -64, -0.25], ['egg', 124, -40, 0.1], ['ring', 186, -52, 0.12]] as const) { ctx.save(); ctx.translate(x + dx, Y + dy + 2 * Math.sin(t * 1.5 + dx)); ctx.rotate(a); ctx.scale(0.44, 0.44); smoke(ctx, k, 1); ctx.restore(); }
   ctx.restore();
 }
@@ -286,11 +294,11 @@ export function drawThick(ctx: G, row: RiseRow, ys: readonly number[], q: { c: n
   if (!/[kq]/.test(row.floors[row.floors.length - 1].cells)) return;
   // (the treetops it will sit down on, over the rim)
   const m = row.x + 0.5 * row.floors[0].cells.length * RISE.w + TREES.x;
-  ctx.fillStyle = '#b4b4bd'; for (const [dx, r] of [[-62, 46], [0, 62], [64, 48]]) { ctx.beginPath(); ctx.arc(m + dx, Y - TREES.up, r, 0, Math.PI * 2); ctx.fill(); }
+  if (inRise()) paintCloud(ctx, m, Y - TREES.up + 6, false); else { ctx.fillStyle = '#b4b4bd'; for (const [dx, r] of [[-62, 46], [0, 62], [64, 48]]) { ctx.beginPath(); ctx.arc(m + dx, Y - TREES.up, r, 0, Math.PI * 2); ctx.fill(); } }
   if (!q) return;
   const x = row.x + (q.c + 0.5) * RISE.w;
   if (q.phase === 'crack' || q.phase === 'lies') { ctx.save(); ctx.strokeStyle = C.heat; ctx.globalAlpha *= q.phase === 'lies' ? 1 : 0.5 + 0.3 * Math.sin(t * 9); ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x - 58, Y + 6); ctx.lineTo(x - 50, Y + RISE.thick); ctx.moveTo(x + 58, Y + 6); ctx.lineTo(x + 50, Y + RISE.thick); ctx.moveTo(x - 20, Y + RISE.thick); ctx.lineTo(x - 6, Y + 12); ctx.lineTo(x + 14, Y + 20); ctx.stroke(); ctx.restore(); }
-  if (q.phase === 'lifts') { ctx.save(); ctx.globalAlpha *= 0.5; ctx.fillStyle = C.heat; ctx.fillRect(x - RISE.half, Y - RISE.out, RISE.half * 2, ys[ys.length - 2] - Y + RISE.out); ctx.restore(); }
+  if (q.phase === 'lifts' && inRise()) paintHeat(ctx, x, ys[ys.length - 2], Y - RISE.out, true, t, 1, 0); else if (q.phase === 'lifts') { ctx.save(); ctx.globalAlpha *= 0.5; ctx.fillStyle = C.heat; ctx.fillRect(x - RISE.half, Y - RISE.out, RISE.half * 2, ys[ys.length - 2] - Y + RISE.out); ctx.restore(); }
   const u = Math.min(1, q.t / RISE.ring), at = q.phase === 'crack' ? [x + 26 * Math.sin((1 - u) * 5), Y - 8 - 330 * (1 - u) ** 1.4] : q.phase === 'lies' ? [x, Y - 8] : q.phase === 'lifts' ? [x, Math.min(Y - 8, him.y - 40)] : null;
   if (at) { ctx.save(); ctx.translate(at[0], at[1]); smoke(ctx, 'ring', 1); ctx.restore(); return; }
   // (off it goes, very proud, and sits down on the treetops)
@@ -299,6 +307,6 @@ export function drawThick(ctx: G, row: RiseRow, ys: readonly number[], q: { c: n
 }
 /** the round puff that goes up out of a new hole */
 export function drawPuffs(ctx: G, puffs: ReadonlyArray<{ x: number; y: number; t: number; down?: true }>): void {
-  for (const q of puffs) { const u = q.t / 1.3; ctx.save(); ctx.globalAlpha *= 0.8 * (1 - u); ctx.strokeStyle = C.heat; ctx.lineWidth = 9 * (1 - u * 0.5); ctx.beginPath(); ctx.ellipse(q.x, q.y + (q.down ? 230 : -130) * u, 24 + 30 * u, 13 + 14 * u, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); }
+  for (const q of puffs) { const u = q.t / 1.3; if (inRise()) { const k = (24 + 30 * u) / 58; ctx.save(); ctx.globalAlpha *= 0.85 * (1 - u); ctx.translate(q.x, q.y + (q.down ? 230 : -130) * u); smoke(ctx, 'ring', k); ctx.restore(); continue; } ctx.save(); ctx.globalAlpha *= 0.8 * (1 - u); ctx.strokeStyle = C.heat; ctx.lineWidth = 9 * (1 - u * 0.5); ctx.beginPath(); ctx.ellipse(q.x, q.y + (q.down ? 230 : -130) * u, 24 + 30 * u, 13 + 14 * u, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); }
 }
 export const TALL = CEIL.tall;

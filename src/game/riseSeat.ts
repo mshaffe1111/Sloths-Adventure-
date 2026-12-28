@@ -2,6 +2,7 @@
  * riseSeat — WHERE THE OCELOT SITS IN THE ROOF, seen from below (9-2; ENG-W5G, 12-28; riseHeat.ts SEAT). Held sideways the roof is out of the picture, and where he sits is the whole question. So the noon falls past him on both
  * sides, and on every floor under him lies his shadow: round, two ears, and a tail that wags. It says it in the world, by its shape, both ways up.
  */
+import { inRise, paintShade } from './risePaint.ts'; // (in paint: ART-W6)
 import { RISE, openAt, type RiseRow, type RiseRun } from './riseHeat.ts';
 type G = CanvasRenderingContext2D;
 /** `in_`: how far he has sat down (0 to 1) */
@@ -12,6 +13,7 @@ export function drawSeatLight(g: G, row: RiseRow, ys: readonly number[], run: Ri
   for (const d of [-1, 1]) { g.fillStyle = 'rgba(255,246,214,.2)'; g.beginPath(); g.moveTo(m + d * 40, top); g.lineTo(m + d * 52, top); g.lineTo(m + d * w(foot), foot); g.lineTo(m + d * 46, foot); g.closePath(); g.fill(); }
   for (let f = base; f < roof; f++) {
     const Y = ys[f]; if (Y < y0 - 20 || Y > y1 + 40 || (f > base && openAt(run, f, c))) continue;
+    if (inRise()) { paintShade(g, m, Y, t); continue; }
     const r = w(Y);
     g.fillStyle = 'rgba(255,246,214,.5)'; g.beginPath(); g.ellipse(m, Y + 1, r, 9, 0, 0, Math.PI * 2); g.fill();
     // (his shadow stands up a little against the wall behind, so that its ears are seen)
