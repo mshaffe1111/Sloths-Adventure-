@@ -9,6 +9,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { setDifficulty } from './difficulty.ts';
 import { RealPlay } from './realPlay.ts';
+import { CLIMB_CLEAR } from './vineTop.ts';
 import { HOLD_SAYS, type BehindHimPiece } from './pieces/behindHimPiece.ts';
 import { hand98 } from '../../tools/testlink/w98hand.mjs';
 
@@ -32,7 +33,7 @@ test("World 9's album lies on the floor with the window, before its knot: he com
   assert.equal(at.id, 'w9_book');
   assert.ok(at.floor === S98.look && at.x > vine.x + 50 && at.x < knot.x - 60, 'between the vine and the knot, and it hides neither');
   for (let k = 0; k < 10; k++) r.frame({});
-  r.p.x = vine.x + 20; r.p.y = at.floor; r.p.vx = r.p.vy = 0;
+  r.p.x = vine.x + CLIMB_CLEAR + 20; r.p.y = at.floor; r.p.vx = r.p.vy = 0;
   const book = () => (r.e as unknown as { collectibles: Array<{ findId?: string; collected?: boolean }> }).collectibles.find((c) => c.findId === 'w9_book')!;
   assert.ok(book(), 'it is in the level');
   for (let k = 0; k < 60 && r.p.x < at.x - 6; k++) r.frame({ right: true });

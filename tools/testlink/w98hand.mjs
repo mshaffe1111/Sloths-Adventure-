@@ -2,13 +2,13 @@
  * A HAND FOR 9-8's GRAY TOY (ENG-W5D): looks at the running game after each of its steps and says what the thumb wants. `route`: where he goes, in order: { x, y (the floor he is to stand on), from?
  * (he takes off this near, px), wait?: 'gate' n (he stands there till gate n is open), hold?: s }. Whatever comes at him on his own way he hops, if there is room over him.
  * `board`: a seesaw; `again`: round once more till that gate is open; `lit`: he waits there for that lantern.
- * who: 'late' (0.25 s behind what he sees; before a gate he keeps his thumb pushed), 'child' (0.3 s behind, stops to look now and then, hops for nothing), 'small' (the same, and half a second behind), 'flees' (as late, and in the last room he lets go twice and runs), 'never' (never stands still, not even before a gate: he goes to and fro).
+ * who: 'sure' (0.15 s behind, knows the way and never stops to look), 'late' (0.25 s behind what he sees; before a gate he keeps his thumb pushed), 'child' (0.3 s behind, stops to look now and then, hops for nothing), 'small' (the same, and half a second behind), 'flees' (as late, and in the last room he lets go twice and runs), 'never' (never stands still, not even before a gate: he goes to and fro).
  * One self-contained function: it is sent into the page as text.
  */
 export function hand98(e, route, who, seed) {
-  let n = 0, s = seed * 9301 + 7, wait = 0, idle = 1.5, last = null, tries = 0, back = 1, pressT = 0, hop = false, held = 0, lastX = 0, steps = 0, high = 0, high1 = 0, ph = 0, two = false, sent = -9, slow = 0, asks = false, flees = 0, fled = 0;
+  let n = 0, s = seed * 9301 + 7, wait = 0, idle = 1.5, last = null, tries = 0, back = 1, pressT = 0, hop = false, held = 0, lastX = 0, steps = 0, high = 0, high1 = 0, ph = 0, two = false, sent = -9, slow = 0, asks = false, flees = 0, fled = 0, stood = 0;
   const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
-  const piece = () => e.pieces.find((q) => q.kind === 'behindHim'), lag = { late: 0.25, child: 0.3, never: 0.1, small: 0.5, flees: 0.25 }[who], kid = who === 'child' || who === 'small', queue = [];
+  const piece = () => e.pieces.find((q) => q.kind === 'behindHim'), lag = { late: 0.25, child: 0.3, never: 0.1, sure: 0.15, small: 0.5, flees: 0.25 }[who], kid = who === 'child' || who === 'small', queue = [];
   const see = () => { const p = e.player, q = piece(); return { t: e.gameTime, x: p.x + p.vx * slow, y: p.y, g: p.grounded, c: !!p.climbing, vy: p.vy, it: q.it.it && { ...q.it.it }, knot: q.it.knot, up: [...q.up], lit: [...q.it.lit], shy: q.it.shyT >= 0, burn: q.burn }; };
   /** @type {any} */
   const at = { get n() { return n; }, get tries() { return tries; }, get slow() { return slow; } };
@@ -38,11 +38,11 @@ export function hand98(e, route, who, seed) {
     for (let a = n - 1; a >= Math.max(starts, n - 2); a--) { const g = route[a]?.again; if (g && now.g && old.up[g.gate] <= 0 && now.up[g.gate] <= 0 && Math.abs(now.y - route[a + 1].y) < 50) { n = a - g.back; high = high1 = 0; break; } }
     const w = route[n];
     if (!w) return out;
-    // (a light hangs still in the air right where he would hop: he lets it go on first)
-    if (old.it && now.it && now.g && !old.shy && now.it.x === old.it.x && now.it.y === old.it.y && now.y - now.it.y > 40 && (now.it.x - now.x) * (now.it.x - w.x) <= 0 && w.y < now.y - 20 && Math.abs(now.it.x - now.x) < 200) return out;
+    // (a light hangs still in the air right where he would hop: he lets it go on first; but at a knot it waits for him, so after a second he goes)
+    if (old.it && now.it && now.g && !old.shy && now.it.x === old.it.x && now.it.y === old.it.y && now.y - now.it.y > 40 && (now.it.x - now.x) * (now.it.x - w.x) <= 0 && w.y < now.y - 20 && Math.abs(now.it.x - now.x) < 200) { if (++stood < 30) return out; } else if (!now.g || Math.abs(now.x - lastX) > 1) stood = 0;
     // (at a knot he may look as long as he likes: till that lamp has come to its far end)
     if (w.till && now.knot >= w.knot && Math.abs(now.x - w.x) < 30 && now.g) { const far = q.it.where(w.till.lamp, -lag); if (Math.abs(far - w.till.x) > 14 || Math.abs(q.it.where(w.till.lamp, -lag - 0.1) - w.till.x) < 14) { if (q.it.where(w.till.lamp, 0) !== q.it.where(w.till.lamp, 0.8) || q.it.where(w.till.lamp, 0) !== q.it.where(w.till.lamp, 1.6)) return out; } }
-    if (w.knot !== undefined && now.knot >= w.knot && !q.it.afar && Math.abs(now.x - w.x) < 30 && now.g) { starts = ++n; wait = w.till ? 0 : who === 'never' ? 0.1 : 0.4 + rnd() * 0.6; return out; }
+    if (w.knot !== undefined && now.knot >= w.knot && !q.it.afar && Math.abs(now.x - w.x) < 30 && now.g) { starts = ++n; wait = w.till ? 0 : who === 'never' || who === 'sure' ? 0.1 : 0.4 + rnd() * 0.6; return out; }
     // (a seesaw: onto its near end, over to the far one, and there he stands; thrown, he steers in over the edge)
     if (w.board !== undefined) {
       const b = q.it.boards[w.board], side = w.x > b.row.x ? 1 : -1, far = b.seat(side), near = b.seat(-side);
@@ -72,7 +72,8 @@ export function hand98(e, route, who, seed) {
       if (now.y > w.y + 4) { out.up = true; return out; }
       n++; return at.pad();
     }
-    // (up a vine: straight up till he stands at its top)
+    // (up a vine: straight up; at its top it swings him in onto the ledge beside it, and there he stands)
+    if (w.climb && now.y < w.y + 6 && Math.abs(now.x - w.x) < 120) { if (!now.g) return out; if (now.y > w.y - 6) { n++; return at.pad(); } }
     if (w.climb && now.y > w.y + 6 && Math.abs(now.x - w.x) < (now.c ? 40 : 12)) { out.up = true; return out; }
     if (w.off && now.y > w.off + 30) { n++; return at.pad(); }
     const there = Math.abs(now.x - w.x) < (w.near ?? 14) && Math.abs(now.y - w.y) < 6 && now.g;
