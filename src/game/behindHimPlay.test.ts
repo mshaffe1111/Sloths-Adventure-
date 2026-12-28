@@ -55,7 +55,7 @@ test('he stands still on every storey: a breath, and he is at the last knot agai
   for (const [way, at] of [['turn', S98.turn], ['hop', S98.hop], ['cords', S98.cords], ['row', S98.row], ['throw', S98.throw], ['shaft', S98.shaft], ['slide', S98.slide], ['round', S98.round], ['under', S98.under], ['stair', S98.stair], ['run', S98.run], ['all', S98.all]] as const) {
     const { r, q } = open(way, 'normal'), K = { ...q.it.home }, hearts = heartsOf(r);
     assert.equal(K.floor, at);
-    for (let k = 0; k < 9; k++) r.frame({ [way === 'all' ? 'left' : 'right']: true });
+    for (let k = 0; k < 9; k++) r.frame({ [way === 'all' || way === 'shaft' || way === 'round' /* (at their right the way he came up by lies open) */ ? 'left' : 'right']: true });
     let n = 0;
     for (; n < 90 && !q.it.count.zings; n++) r.frame({});
     // (beside a knot that teaches him, or one whose light follows him closer, nothing comes out at his heels at all)
@@ -351,7 +351,7 @@ test('ROUND AND ROUND: after the second catch in a row a small light goes the wa
 
 test('THE KNOT CALLS: he goes about on a new storey and has not come by its knot, so nothing follows him: a small light goes from him to it, again and again; who only stands there is left alone', () => {
   const { r, q } = open('under', 'normal'), K = q.row.knots.findIndex((k) => k.floor === S98.stair), lights = (pad: (k: number) => object, secs: number) => { let n = 0, was = false, end = 0; for (let k = 0; k < secs * 30; k++) { r.frame(pad(k)); const g = q.it.guide; if (g && !was) n++; if (g) end = g.x; was = !!g; } return { n, end }; };
-  r.stand(S98.x0 + 462, S98.stair);
+  r.stand(S98.x0 + 425, S98.stair); // (on the ledge beside its vine)
   assert.equal(lights(() => ({}), 6).n, 0);
   assert.equal(q.it.knot, K);
   assert.equal(q.it.afar, true);

@@ -102,7 +102,7 @@ export function level98(_s: Setting, way: Way98 = 'whole'): DirectLayout {
       // (on his way, behind the gates he has opened, up the vines; never by a lamp that hangs high: his hop there has no other reason, and that is the question)
       petals: [
         { x: 380, floor: F, n: 3, apart: 180 },
-        ...([[320, BACK], [170, BACK], [230, FIRST], [300, TURN], [190, REST], [360, REST], [250, LOOK], [400, LOOK], [330, OVER], [390, OVER], [420, UNDER], [230, RUN], [200, RUN2], [368, RUN2], [330, RUN5], [130, RUN5], [190, RUN6], [440, RUN6], [560, LAST], [640, LAST]] as const).map(([x, floor]) => ({ x: X0 + x, floor, n: 1 })),
+        ...([[320, BACK], [170, BACK], [230, FIRST], [300, TURN], [190, REST], [360, REST], [250, LOOK], [400, LOOK], [330, OVER], [390, OVER], [420, UNDER], [230, RUN], [200, RUN2], [368, RUN2], [340, RUN3], [238, RUN3], [190, RUN4], [390, RUN4], [330, RUN5], [130, RUN5], [190, RUN6], [440, RUN6], [560, LAST], [640, LAST]] as const).map(([x, floor]) => ({ x: X0 + x, floor, n: 1 })),
         ...([[34, HOP + 60], [466, CORDS + 130], [34, ROW + 130], [462, THROW + 130], [466, SHAFT + 130], [466, SLIDE + 130], [34, LOOK + 130], [466, ROUND + 130], [38, UNDER + 130], [462, STAIR + 130]] as const).map(([x, floor]) => ({ x: X0 + x, floor, n: 1 })),
         { x: X0 + 40, floor: REST + 170, n: 1 }, { x: X0 + 57, floor: LAST + 250, n: 1 },
       ],
