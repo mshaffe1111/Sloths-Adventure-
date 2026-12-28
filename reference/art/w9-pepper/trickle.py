@@ -1,0 +1,6 @@
+"""World 9's lava trickle in the rock (props/faces810.webp, the fourth round of the first row): its stone was lighter and bluer than the ground it stands in and showed as a panel (ART-W6, 12-28), $0. Its stone gets the ground's own tone; the
+lava stays.   python3 trickle.py <repo>   (once: it reads the sheet as it is in 277ca1ce1)"""
+import sys, numpy as np, cv2; from PIL import Image
+repo = sys.argv[1]; p = repo + '/src/assets/props/faces810.webp'; o = Image.open(p).convert('RGBA'); B = (1160, 0, 1530, 385); a = np.asarray(o.crop(B)).astype(np.float32); c = a[..., :3]; g = np.asarray(Image.open(repo + '/src/assets/ground/w9.webp').convert('RGB').crop((0, 0, 2048, 2040))).astype(np.float32)
+hot = np.clip((c[..., 0] - c[..., 2] - 40) / 40, 0, 1); hot = cv2.GaussianBlur(cv2.dilate(hot, np.ones((5, 5))), (0, 0), 1.6)[..., None]; w = (a[..., 3] > 200) & (hot[..., 0] < .02); L = c.mean(-1); m, s = L[w].mean(), L[w].std(); G = g.mean(-1); print('stone', c[w].mean(0).round(1), s.round(1), 'ground', g.reshape(-1, 3).mean(0).round(1), G.std().round(1))
+tint = g.reshape(-1, 3).mean(0) / G.mean(); q = np.clip((L - m) * min(1, G.std() / s) + G.mean(), 4, 255)[..., None] * tint; a[..., :3] = c * hot + q * (1 - hot); o.paste(Image.fromarray(np.clip(a, 0, 255).round().astype(np.uint8), 'RGBA'), B[:2]); o.save(p, quality=92, method=6)

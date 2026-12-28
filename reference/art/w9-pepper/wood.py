@@ -34,7 +34,7 @@ def leafy(P, x, y, l, w, turn, light=1., vein=True):
     P.lay(np.array((104, 164, 70.)) * light, m); P.on(np.array((150, 200, 96.)) * light, hi * m * .75); P.lay((38, 62, 34), P.line(up + dn[::-1] + up[:1], 1.25)); P.on((58, 104, 48), .8 * P.line(mid[2:-3], .7)) if vein else None
 CLUMPS = {'a': ((52, 46, 21, 3.0, 6.0), (96, 40, 24, 3.3, 6.2), (146, 45, 26, 3.2, 6.1), (196, 42, 22, 3.3, 6.5), (74, 62, 19, 3.4, 5.9), (122, 63, 20, 3.4, 6.0), (174, 62, 20, 3.3, 5.9), (216, 58, 14, 3.4, 5.9)),
           'b': ((44, 40, 25, 3.2, 6.2), (112, 38, 30, 3.25, 6.1), (178, 44, 24, 3.2, 6.2), (218, 42, 17, 3.4, 6.5), (74, 60, 23, 3.4, 5.9), (146, 62, 25, 3.4, 5.9), (200, 62, 18, 3.3, 5.8), (30, 58, 14, 3.4, 5.9))}
-def tree(var):
+def tree(var, crown=True):
     # THE TREE, 256 x 196: its foot at 128, 184; the top of its crown (the step) at y 12, level over the middle 184
     P = Pic(256, 196); B_ = var == 'b'
     B = dict(scale=1.1, grain=2.1)
@@ -45,6 +45,7 @@ def tree(var):
     limb(P, [(147, 150, 3.2), (138, 151, 3.6), (128, 152, 3.6)], dv=300, seed=4, **B); P.lay(INK, np.clip((1 - np.hypot((P.x - 147.4) / 2.6, (P.y - 150) / 4.2)) * 8, 0, 1)); P.lay((222, 178, 130), np.clip((1 - np.hypot((P.x - 147.4) / 1.6, (P.y - 150) / 3)) * 8, 0, 1))
     limb(P, [(128, 190, 13.5), (127, 176, 10), (125.6, 156, 8.2), (127.6, 136, 7.8), (128.6, 118, 6.6), (130, 96, 5), (125, 74, 3.8), (128, 52, 2.8)], dv=40, seed=1, open_=True, scale=.9, grain=2.1)
     P.o[..., 3] *= np.clip((189 + 1.2 * np.sin(P.x / 3) - P.y) / 1.5, 0, 1)
+    if not crown: return P   # (since 12-28 its crown is trees.py's)
     # its crown, off the backdrop: cut out, level on top (it is a step), its outline drawn new at this size
     C = FAR[440:700, 20:372]; gm = (C[..., 1] > C[..., 0] * 1.02) & (C[..., 1] > C[..., 2] * 1.12); lb, n = nd.label(gm); s = np.bincount(lb.ravel()); s[0] = 0; gm = nd.binary_fill_holes(nd.binary_dilation(lb == s.argmax(), iterations=2)); gm = nd.binary_opening(gm, iterations=5); yy, xx = np.where(gm); C, gm = C[yy.min():yy.max() + 1, xx.min():xx.max() + 1], gm[yy.min():yy.max() + 1, xx.min():xx.max() + 1].astype(np.float32); ch, cw = gm.shape; sky = ~((C[..., 1] > C[..., 0] * 1.0) & (C[..., 1] > C[..., 2] * 1.05)) | (C.min(-1) > 150); sky = nd.binary_dilation(nd.binary_opening(sky, iterations=1), iterations=5); C = cv2.inpaint(C.astype(np.uint8), sky.astype(np.uint8), 9, cv2.INPAINT_TELEA).astype(np.float32)   # (no sky looks through it)
     t0 = nd.gaussian_filter1d(np.array([np.argmax(gm[:, i] > 0) if gm[:, i].any() else ch / 2 for i in range(cw)], float), 7); b0 = nd.gaussian_filter1d(np.array([ch - np.argmax(gm[::-1, i] > 0) if gm[:, i].any() else ch / 2 for i in range(cw)], float), 3)
