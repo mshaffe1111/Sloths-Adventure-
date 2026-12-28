@@ -10,7 +10,8 @@
  *                  point and runs out along two hanging threads to the climb at a set speed, so he arrives before the light and waits;
  *                  an eye pair far back at the top that opens as he comes and slides away when he is near.
  */
-import { MONARCH_THREE, MONARCH_TOY, MONARCH_TWO, monarchLayout, monarchThreeLayout, monarchTwoLayout } from './direct/monarchHarness.ts'; // (DIRECT-65)
+import { MOTH_PAINT_TOY, mothPaintLayout } from './direct/mothHarness.ts'; // (ART-W6)
+import { MONARCH_THREE, MONARCH_TOY, MONARCH_TWO, monarchLayout, monarchPainted, monarchThreeLayout, monarchTwoLayout } from './direct/monarchHarness.ts'; // (DIRECT-65)
 import { DREAM_TOY, dreamLayout } from './direct/dreamHarness.ts';
 import { WANT_BAT_TOY, WANT_CUB_TOY, batToyLayout, cubToyLayout } from './direct/wantHarness.ts';
 import { FRIENDS_TOY, friendsToyLayout } from './direct/friendsHarness.ts';
@@ -105,6 +106,7 @@ import { HEAD_TOY, HEADS_HARD, HEADS_TOY, headsHardLayout, headsToyLayout, headT
 import { SLAB_TOY, slabToyLayout } from './direct/slabHarness.ts'; // ENG-W7SENTRY
 import { ALONG_TOY, alongToyLayout } from './direct/alongHarness.ts'; // ENG-W7SENTRY
 import { HALL75_TOY, hall75Layout } from './direct/hall75Harness.ts'; // DIRECT-63
+import { WOOD_ALL_TOY, WOOD_FULL_TOY, WOOD_LAST_TOY, WOOD_LONG_TOY, WOOD_SLEEP_TOY, woodAllLayout, woodFullLayout, woodLastLayout, woodLongLayout, WOOD_PAINT_TOY, woodPaintLayout, woodSleepLayout } from './direct/woodVoiceHarness.ts'; // ENG-W6BASKET
 import { VOICE_TOY, voiceToyLayout } from './direct/voiceHarness.ts'; // ENG-W5T
 import * as CH from './direct/chairsHarness.ts'; // ENG-W5C
 import { RUDE_TOYS } from './direct/rudeHarness.ts'; // ENG-W5G
@@ -366,6 +368,7 @@ export function threadFixtureLevel(id: string = THREAD_FIXTURE_ID): LevelConfig 
 /** World 3's toy rows by the page's `?fixture=` word and by stage id */
 const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; lures?: () => LurePost[]; /** the toy's own kit rooms, laid on its floors (a room no direct row lays: the lift toy's) */ rooms?: (platforms: readonly Platform[]) => RoomSpec[]; /** the toy's own patience spots, after its rows (lay.ts DirectLevel.patience) */ patience?: (platforms: readonly Platform[], firstId: number) => ToyPatience; /** the toy's own World 4 pieces no row lays (the falls toy's falls and thief) */ w4?: (platforms: readonly Platform[], firstId: number, firstCid: number, firstVid: number) => ToyW4; /** the toy's own World 4 extras where no direct row lays them (a capuchin, a curtain of water: w4Play.ts W4Extras), after its rows' and its World 4 pieces' */ w4Extras?: () => Partial<W4Extras>; /** the toy's own goal, where it is not 3-2's; `asides: false` no wayside asides (wayside.ts waysideApplies) */ cfg?: Partial<LevelConfig> & { asides?: false }; /** the stage whose config the toy plays on (its world's look; default 3-2) */ from?: string ; /** the test link's build opens it too (ENG-SWIM) */ qa?: true }> = {
   thread: { id: THREAD_FIXTURE_ID, layout: threadToyLayout },
+  'moth-paint': { id: MOTH_PAINT_TOY, layout: (s) => mothPaintLayout('whole', s), from: '8-5', cfg: { asides: false, miniIndex: 5, objectiveType: 'sprint' } }, // (ART-W6: 8-5 in its paint)
   frogs: { id: FROG_FIXTURE_ID, layout: frogToyLayout },
   hum: { id: HUM_FIXTURE_ID, layout: humToyLayout },
   grotto: { id: GROTTO_FIXTURE_ID, layout: grottoToyLayout },
@@ -601,11 +604,17 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   whoawake: { id: HALL75_TOY, layout: hall75Layout, from: '7-1', cfg: { travel: 'right', asides: false } }, // (DIRECT-63: 7-5 in gray, without its heart)
   slab: { id: SLAB_TOY, layout: slabToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
   along: { id: ALONG_TOY, layout: alongToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
+  woodall: { id: WOOD_ALL_TOY, layout: woodAllLayout, from: '7-1', cfg: { travel: 'right', asides: false } }, // (ENG-W6BASKET: 8-9, whoever speaks, everybody comes)
+  woodsleep: { id: WOOD_SLEEP_TOY, layout: woodSleepLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
+  woodfull: { id: WOOD_FULL_TOY, layout: woodFullLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
+  woodlong: { id: WOOD_LONG_TOY, layout: woodLongLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
+  woodpaint: { id: WOOD_PAINT_TOY, layout: woodPaintLayout, from: '8-9', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'right', asides: false } },
+  woodlast: { id: WOOD_LAST_TOY, layout: woodLastLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
   faces: { id: FACE_TOY, layout: faceToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
   dream: { id: DREAM_TOY, layout: (s) => dreamLayout(s), from: '8-2', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } }, // (DIRECT-59: 8-2 in gray)
-  monarch: { id: MONARCH_TOY, layout: monarchLayout, from: '8-10', cfg: { asides: false } }, // (DIRECT-65: 8-10 in gray)
-  monarch3: { id: MONARCH_THREE, layout: monarchThreeLayout, from: '8-10', cfg: { asides: false } },
-  monarch2: { id: MONARCH_TWO, layout: monarchTwoLayout, from: '8-10', cfg: { asides: false } },
+  monarch: { id: MONARCH_TOY, layout: (s) => monarchPainted(monarchLayout(s)), from: '8-10', cfg: { asides: false } }, // (8-10, painted: DIRECT-62; the gray one is the toy page w810)
+  monarch3: { id: MONARCH_THREE, layout: (s) => monarchPainted(monarchThreeLayout(s)), from: '8-10', cfg: { asides: false } },
+  monarch2: { id: MONARCH_TWO, layout: (s) => monarchPainted(monarchTwoLayout(s)), from: '8-10', cfg: { asides: false } },
   hall3: { id: HALL3_TOY, layout: hall3ToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
   hall6: { id: HALL6_TOY, layout: hall6ToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
   brow: { id: BROW_TOY, layout: browToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },

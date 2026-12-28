@@ -21,6 +21,8 @@
  * a creature's story; every Journal page; Pause over a live stage (with a planted 26 px button that must be caught); on the fresh save
  * Dot's first tip with its Skip button over 1-3, and the testers' link (?ctest=1): its front page, the "I'm
  * done" badge, the end questions and the sent screen, with a planted 26 px button that must be caught every run. Every scroll box on a screen is also judged scrolled to the bottom.
+ * On the old save every level's end card (and at a second phone size each way up), on the finished one every guardian's ending, page by page: the levels, and what each can put on its card, are read out of the game
+ * (clipseed.ts), so a new level or a new world is asked with no word added here; a planted long clue and a planted screenful of words must be caught every run (12-27, REL-52).
  * Phone insets are set through Chrome's own safe-area override (upright: 48 px top, 24 px bottom; sideways: 48 px each side, 21 px
  * bottom), so env(safe-area-inset-*) in the CSS gets real numbers.
  *
@@ -938,6 +940,78 @@ async function walk(browser, base, save, size, devBase) {
       if (!caught.length) missed.push("cards: the planted real clear (the bot's matchMedia) was NOT caught: the real-clear step is broken");
     }
     fit = '';
+  });
+
+  // EVERY LEVEL'S END CARD AND EVERY GUARDIAN'S ENDING (12-26, REL-52 and the lead: until then this check opened the cards of 1-2 and 4-2 only, and no World 8 stage at all). The levels, which of them are guardians, who says
+  // something else to two stars, and what a level's own piece says over the numbers come out of the game (clipseed.ts), so a new level or a whole new world is asked here with no word added. Both ways up; the cards on the old save's walk, the endings
+  // on the finished one's: on GitHub those two end 4 and 3 minutes before the fresh one (run 52021024355), so the check hardly takes longer for them.
+  // Motion is turned down, so a card stands at its end at once and a line is whole at a tap: one card is a few frames, not a second and a half; whatever is found is then judged again as every other screen is, settled and shot.
+  if (save !== 'fresh' && devBase) await tryStep(save === 'old' ? "every level's end card" : "every guardian's ending", async () => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(`${devBase}/?lessons=off`);
+    await seed(page, save);
+    await page.goto(`${devBase}/?lessons=off`);
+    await until('the game loaded (window.__story, __win)', () => typeof window.__story === 'function' && typeof window.__win === 'function');
+    // (drawn, its pictures there, and nothing that ends still moving)
+    const drawn = () => until('drawn', () => [...document.images].every((i) => i.complete) && document.fonts.status === 'loaded' && !document.getAnimations().some((a) => a.playState === 'running' && a.effect?.getComputedTiming().iterations !== Infinity), null, 2);
+    const began = Date.now();
+    let looked = 0;
+    const look = async (name) => {
+      looked++;
+      await drawn();
+      if (SHOTS || (await page.evaluate(audit, { minTap: MIN_TAP, insets: extra?.insets ?? size.insets, scope, fit })).length) await judge(name);
+    };
+    const at = async (ex) => { extra = ex; await page.setViewportSize((ex ?? size).viewport); await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: (ex ?? size).insets }); await settle(); };
+    const two = IDS.badges.slice(0, 2), cards = IDS.levels.flatMap(({ id, less, found, orchids, deed }) => [{ id, stars: 3, more: { found, orchids } }, ...(less ? [{ id, stars: 2, more: { found, orchids } }] : []), ...(deed ? [{ id, stars: 3, more: { found, orchids, deed } }] : [])]);
+    let up = '';
+    const card = async (c) => {
+      // (the same level's other card: the one before it away first, or it would stand for this one)
+      if (up === c.id) { await page.evaluate(() => window.__story('1-1', 'boss_defeat')); await until('no card', () => !document.querySelector('.clr-card')); }
+      up = c.id;
+      await page.evaluate(({ c, two }) => window.__win(c.id, c.stars, two, undefined, { found: undefined, ...c.more }), { c, two });
+      await until(`the card of ${c.id}`, (id) => document.querySelector('.clr-card.clr-won .clr-stage')?.textContent.includes(`Stage ${id} `) && !!document.querySelector('.clr-medals.in'), c.id);
+    };
+    if (save === 'old') for (const ex of [null, ...(FIT_SIZES[size.id] ?? [])]) {
+      await at(ex);
+      up = '';
+      fit = '.clr-card.clr-won';
+      for (const c of cards) { await card(c); await look(`end card: ${c.id}${c.stars < 3 ? ', two stars' : ''}${c.more.deed ? `, "${c.more.deed.title}"` : ''}${ex ? ` at ${ex.viewport.width}x${ex.viewport.height}` : ''}`); }
+      if (!ex) {
+        // (planted, every run: the last card with its clue six times as long must be caught, or this step sees nothing)
+        await page.evaluate(() => { const e = [...document.querySelectorAll('.clr-clue *')].filter((q) => !q.children.length && q.textContent.trim()).at(-1); e.textContent = `${e.textContent} `.repeat(12); }); await drawn();
+        const caught = (await page.evaluate(audit, { minTap: MIN_TAP, insets: size.insets, fit })).length;
+        console.log(`  planted (${save} ${size.id}): a clue twelve times as long on the last end card: ${caught} breach(es) caught`);
+        if (!caught) missed.push('end cards: the planted long clue was NOT caught: this step is broken');
+      }
+    }
+    fit = '';
+    if (extra) await at(null);
+    // each guardian's ending, page by page to its last. A tap ends the line, the next one turns the page: which of the two a tap is, is asked in the same breath as the tap, so no page goes by unseen. The words' box
+    // stays clear of the chapter and the Skip button over it, at every page
+    const words = () => page.evaluate(() => { const t = document.querySelector('.sp-text'), n = document.querySelector('.sp-next'); return t && n ? { text: t.textContent, whole: ![...t.querySelectorAll('.opacity-0')].some((e) => e.textContent), last: /Onward/.test(n.textContent) } : null; });
+    const tap = (whole) => page.evaluate((whole) => { const t = document.querySelector('.sp-text'), n = document.querySelector('.sp-next'); if (t && n && whole === ![...t.querySelectorAll('.opacity-0')].some((e) => e.textContent)) n.click(); }, whole);
+    const under = () => page.evaluate(() => { const b = document.querySelector('.sp-box')?.getBoundingClientRect(), t = [...document.querySelectorAll('.sp-top > *')].map((e) => e.getBoundingClientRect().bottom); return !b || !t.length ? 'there is no box of words' : b.top < Math.max(...t) + 4 ? `the words' box begins at ${Math.round(b.top)}, the top row ends at ${Math.round(Math.max(...t))}` : ''; });
+    const seen = [];
+    if (save === 'done') for (const { id } of IDS.levels.filter((l) => l.boss)) {
+      await page.evaluate(() => window.__win('1-1', 3)); await until('no story', () => !document.querySelector('.sp-next'));
+      await page.evaluate((id) => window.__story(id, 'boss_defeat'), id);
+      for (let n = 1, before = ''; ; n++) {
+        await until(`${id}, page ${n}`, (before) => { const t = document.querySelector('.sp-text'); return !!t && !!document.querySelector('.sp-next') && t.textContent !== before; }, before, 2);
+        await tap(false); await until(`${id}, page ${n}, its whole line`, () => { const t = document.querySelector('.sp-text'); return !!t && ![...t.querySelectorAll('.opacity-0')].some((e) => e.textContent); }, null, 2);
+        await look(`ending: ${id}, page ${n}`); const o = await under(); if (o) missed.push(`ending: ${id}, page ${n}: ${o}`);
+        const at1 = await words(); if (at1.last) { seen.push(n); break; }
+        if (n >= 60) throw new Error(`the ending of ${id} has no last page in 60`);
+        before = at1.text; await tap(true);
+      }
+    }
+    if (save === 'done') {
+      // (planted, every run: words for a whole screen in the last box must be caught too; a fixed length, for the last line itself may be three words: forty of those still fitted sideways)
+      await page.evaluate(() => { document.querySelector('.sp-text').textContent = 'much too long '.repeat(200); }); await drawn();
+      const caught = await under(); console.log(`  planted (${save} ${size.id}): words for a whole screen on the last ending: ${caught || 'NOT caught'}`);
+      if (!caught) missed.push('endings: the planted long line was NOT caught: this step is broken');
+    }
+    console.log(`  ${save === 'old' ? `end cards of ${IDS.levels.length} levels` : `endings of ${IDS.levels.filter((l) => l.boss).length} guardians, ${seen.join(' ')} pages`} (${save} ${size.id}): ${looked} looked at in ${Math.round((Date.now() - began) / 1000)} s`);
+    await page.emulateMedia({ reducedMotion: null });
   });
 
   // the testers' link (?ctest=1, as #ctest): the front page, the "I'm done" badge over the level, the end questions (blank, and with
