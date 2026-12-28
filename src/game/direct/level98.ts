@@ -88,7 +88,7 @@ export function level98(_s: Setting, way: Way98 = 'whole'): DirectLayout {
         // (a stone he runs round: under it, up the step, over it, down)
         vineR(ROUND), solid(180, 340, ROUND - 120, 22), solid(110, 162, ROUND - LOW, LOW),
         // (a lantern in a dead end: what follows him comes in as he lands. He hops through and turns: it is in the air as he was, and he runs out under it)
-        vineL(UNDER, 38), /* (the step he comes up onto stands before the way he came by: who hops short of the shelf over it lands on the step, and any hop from there gets him up) */ solid(38 + C, 110, UNDER - LOW, LOW), solid(0, 80, UNDER - 2 * LOW, 14), storey(110, 410, DEEP), solid(398, 410, STAIR + T, DEEP - STAIR - T),
+        vineL(UNDER, 38), /* (the step he comes up onto stands before the way he came by, and the shelf is straight over it: he hops up through it, well clear of the vine, or his flick would take hold of that) */ solid(38 + C, 116, UNDER - LOW, LOW), solid(58, 100, UNDER - 2 * LOW, 14), storey(124, 410, DEEP), solid(398, 410, STAIR + T, DEEP - STAIR - T),
         // (two buds, and no other way up)
         vineR(STAIR, 462),
         // (three storeys at a run: every lamp he passes burns behind him, and the gate over them wants them all; a knot, and three more. All six in one go cost a child too much for one catch)
@@ -147,8 +147,8 @@ const ROUTE: readonly Step98[] = ([
   { x: 315, y: SLIDE, knot: 8, till: { lamp: 'rides', x: 412 } }, { x: 266, y: SLIDE, high: 'low' }, { x: 128, y: SLIDE, gate: G.slide, near: 24 }, { x: 34, y: SLIDE }, { x: 34, y: LOOK, climb: true },
   { x: 185, y: LOOK, knot: 9 }, { x: 466, y: LOOK }, { x: 466, y: ROUND, climb: true },
   { x: 380, y: ROUND, knot: 10 }, { x: 136, y: ROUND - LOW }, { x: 260, y: ROUND - 120, from: 150 }, { x: 380, y: ROUND, again: { gate: G.wicks, back: 2 } }, { x: 136, y: ROUND - LOW, near: 26 }, { x: 38, y: ROUND }, { x: 38, y: UNDER - LOW, climb: true },
-  { x: 150, y: UNDER, knot: 11 }, { x: 88, y: UNDER - LOW }, { x: 60, y: UNDER - 2 * LOW }, { x: 145, y: DEEP, from: 76 }, { x: 194, y: DEEP, leap: 1 },
-  { x: 86, y: UNDER - LOW, off: DEEP }, { x: 358, y: UNDER, gate: G.dead, near: 24 }, { x: 462, y: UNDER }, { x: 462, y: STAIR, climb: true },
+  { x: 150, y: UNDER, knot: 11 }, { x: 92, y: UNDER - LOW }, { x: 80, y: UNDER - 2 * LOW }, { x: 152, y: DEEP, from: 80 }, { x: 194, y: DEEP, leap: 1 },
+  { x: 88, y: UNDER - 2 * LOW, off: DEEP }, { x: 358, y: UNDER, gate: G.dead, near: 24 }, { x: 462, y: UNDER }, { x: 462, y: STAIR, climb: true },
   { x: 180, y: STAIR, knot: 12 }, { x: 340, y: STAIR, high: 'low' }, { x: 438, y: STAIR, high: 'low' }, { x: 340, y: STAIR - 96, from: 120, lit: NAMES.indexOf('up') }, { x: 438, y: STAIR - 220, twice: true }, { x: 340, y: RUN, twice: true },
   { x: 300, y: RUN, knot: 13 }, { x: 110, y: RUN }, { x: 40, y: RUN - UP, from: 105 }, { x: 145, y: RUN2, from: 76 }, { x: 300, y: RUN2 - 56 }, { x: 390, y: RUN2 }, { x: 456, y: RUN2 - UP, from: 105 }, { x: 360, y: RUN3, from: 76 },
   { x: 280, y: RUN3 - 56 }, { x: 196, y: RUN3 - 56 }, { x: 110, y: RUN3 }, { x: 40, y: RUN3 - UP, from: 105 }, { x: 145, y: RUN4, from: 76 }, { x: 228, y: RUN4, gate: G.half, near: 24 }, { x: 340, y: RUN4, knot: 14 }, { x: 390, y: RUN4 }, { x: 456, y: RUN4 - UP, from: 105 }, { x: 360, y: RUN5, from: 76 },
