@@ -1,7 +1,12 @@
 # ART-W6: turnover, Sat 12-26, 4:06 PM ET
 
-**PAUSED by the lead (3:53 PM): no new work until the lead writes "go on". One exception: a picture ENG-W5F (8-5), ENG-W89 (8-9) or DIRECT-62 (8-10) needs because their level is held up.**
+**Sun 12-27, 7:56 PM: on again for ONE test picture (9-3's insect), then wait for the lead's word; 9-2 only when the lead says so (they still lack: the breathing crust, the fire in the last chimney, what the mirror room leaves behind; ENG-W5G writes the list).** Before that: PAUSED by the lead (3:53 PM): no new work until the lead writes "go on". One exception: a picture ENG-W5F (8-5), ENG-W89 (8-9) or DIRECT-62 (8-10) needs because their level is held up.**
 Branch `t-art-w6` only. Everything $0. Each picture goes to its level's helper as ONE commit on their newest hash; my branch only carries it (take the hash, never the carrier).
+
+## 9-3's insect, the test picture (Sun 12-27)
+`reference/art/w9-stick/the-insect-test.webp` (phone size, both ways up, and a close look), `phone-upright.webp` (at a phone's own dots). A picture put together, not the game. `stick.py` paints the parts, `scene.py` puts them together (it needs `src/assets/w9/w9-ground.webp` of da01cf536 as `ground9.webp` in the parts' folder). About 80 s each; list and sizes: t-eng-w9fire, reference/design/v2/w9-3-paint.md.
+What the first try taught: legs that cross and claws that close to a ring make a plank on ropes of it. Now hips are knots on the body, a thick thigh goes out to a knee, a thin shin with thorns up, three toes over the bough. No two legs cross.
+Off the list's sizes: the head is about 62 x 55 (54 x 46 asked); hips stand at 84, 196, 322 of 380 in pairs (the engine has six at even steps).
 
 ## Where the ocelot stands (9-2)
 `50f46e6a5ee7262d12b114d59952dc3fd5650023` on ENG-W5G's 9be0c6b15 (t-eng-w5g). **ENG-W5G has not been told: they are paused too; tell them first when the lead says go on.** Page: `python3 tools/testlink/build.py --toy w92p`. Look first: `reference/art/w9-rise/in-the-level.webp`, `the-ocelot.webp`.
