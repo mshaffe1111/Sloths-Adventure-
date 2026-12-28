@@ -2,6 +2,40 @@
 
 **Toy:** `w91p` (painted), `w91` (gray): `python3 tools/testlink/build.py --toy w91p`. Not in `direct/world9.ts`, no pull request. Main e99c7d561 is in.
 
+## Monday 12-28, 3:55 PM: the lead's thirteen, after the stranger (ENG-W5T) and READ-1
+| # | What | Now |
+|---|---|---|
+| 1 | the cliff where she has to be fetched cost him the stick | the stone from x 11,545 to the wall is cool: no landing burns there; she comes after six |
+| 2, 11 | pulls that were lost | none is, see the table; standing still he pushes the stick in where he stands; on one of them a pull carries 60 px higher; his body drops at once and stays gathered till the push is spent |
+| 3, 7 | "Pull down. Higher!" | only where a push helps: right before a step it gets him over, never over soft earth, never without a stick worth it (2 landings or less), at the second landing before the step (0.7 s). Whole plays: 1 time each |
+| 4 | a stump under a wall | the hot table (x 6,780) has a cool foot with fresh sticks; each other wall has sticks, earth or one of them at its foot |
+| 5, 10 | out of the picture | 0.0 s in all ten whole plays, measured each frame; sideways the picture looks up 170 px at the foot of twelve walls, never so far that his feet pass 84 % of its height |
+| 6 | sitting with the leaf | next hash: no fanning, he looks back and trots to the sticks himself |
+| 7 | a wall that wants a pull | on Normal the first step (x 1,910) is one: nobody shows it to him any more, it costs nothing there. A held right thumb comes no further. On Easy he is shown, as before |
+| 8 | set back though he sat on her | who has reached something cool when the sitting ends is safe |
+| 9 | dead thumb after a set-back, 51 s | he hopped on the spot at the sticks, and by that the word took him for moved. He stands now, so "Lift your thumb. Then push again." comes |
+| 12 | earth, tree, wall four times | the second pillar has no earth: sticks, and a push at its lip over a shallow gap; whoever falls in finds sticks there |
+| 13 | gray line in the sky | gone; my sky picture ended hard at the join (wholesky.py). The end words: 6 px from the edge by the engine's rule for all such words; not changed |
+
+**The thumb, built page, real touches, 6 each and both ways up (thumbtime.mjs; whole table: thumb-after.txt).** Seconds from the first move.
+| pull in the air | before (ba3a0ff9b) | now |
+|---|---|---|
+| 44 px in 0.03 s, after a rest | lost 12 of 12 | 0.06 |
+| 44 px in 0.13 s | 0.13 | 0.11 |
+| 44 px in 0.22 s | 0.19 | 0.17 |
+| 44 px in 0.35 s | lost 12 of 12 | 0.33 |
+| 70 px in 0.35 s | 0.17 | 0.14 |
+| standing, 44 px | nothing (READ-1: 9 of 9) | up after 0.15 |
+Off the ground by a swipe up: 0.13 to 0.34 from the touch, as before. Not answered, as before: a tap (a punch in the whole game), 25 px up, 22 px aside.
+On a hot plate, while he sits and fans himself, a press waits until he is up (up to 1.4 s); it is not lost.
+
+**Whole plays, painted page:** Normal upright late 160, 155, 165, child 155; sideways late 156, 162, 165, child 148; Easy upright late 138, child 131. All out, no stick burnt up, no set-back, longest place 20 s.
+168 tests of what I touched, tsc, generality, artcheck, greencheck, knowncheck, draw check 9-91 and 9-92 PASS. Lock on 277ca1ce1: 102 of 102 live stages unmoved; not run again since.
+ART-W6's c5ca53630 is in. 9-3 and 9-4 looked at with its rock (REL-52's base, before and after): no harm. 9-2 not: its branch has no shared rock yet.
+**Open:** in the soft earth of the gap (x 10,100) a held thumb gets no word: a push only plants there, so ours would be wrong; lifting the thumb is enough.
+
+---
+
 ## Monday 12-28, 2:10 PM: where the late hand stood, and the page with all its pictures
 **One cause in three places: 24 to 26 px of air over an edge.** Who steers instead of only holding comes to the wall a third of a second late, and hits the rock just under its edge, each time the same.
 - **The one to be fetched** (40, 48 s): what the player sees: she lies at the wall, his head is over the edge already, he aims back at the middle of her as he falls, pushes to the wall again, and hits it 26 px too low. Set up: 34 bounces in a row. Tight against the wall she throws 400 now, not 300, and all of her throws. 16 late plays there: 8 to 13 s.
