@@ -1,7 +1,22 @@
 # 9-2 Rising Heat: wishes for ART-W6 (ENG-W5G, Sat 12-26)
 **See it move:** `python3 tools/testlink/build.py --toy w92`. Every moment as a still: `level/all-upright.webp`, `level/all-sideways.webp`. All of it is code-drawn gray in `src/game/riseArt.ts`; each line below names its function.
+## What is still missing in paint (Sun 12-27; laid against your page w92p, 50f46e6a5)
+Yours that I lay on as it is: the ocelot with all its faces, thin and solid crust, the last floor, the hole's rims, the stumps, the teeth, crust that has grown back, the four smokes, both heats, the glow, the shaft's back, side and cap, the chips.
+**The lamp is gone** (no picture needed). **New, or not there yet, the first three first:**
+
+| | What | Size (wide x high) | How it moves | It must say |
+|---|---|---|---|---|
+| **A** | **Crust that breathes** (`drawBreath`), the middle place of floors 25 and 38 | two halves, each 70 x 19 (thin: solid is 30). Drawn back, a stub of 11 is left at each rim | bears 1.9 s (Easy 3.2), shivers for the last 0.9 of them, is gone 1.2 s (Easy 0.9), and slides shut in 0.35. After he has fallen through it twice it stays shut and still | "I hold you, but not for long." Of the family of crust that has grown back (cracked, thin, warm), never flat black. But it is alive: it goes and comes by itself. 1 half (I mirror it) and its stub |
+| **B** | **The fire in the last chimney** (`drawFlare`), Normal only | a column 108 wide, 560 high | first it growls, 1.3 s: tongues at its foot, 26 to 86 high, and a red glow that climbs to 364. Then it burns, 0.9 s, all the way up | "Out of here!" The one thing in this level that costs a heart, so it may be told from the white heat at a glance, by shape too: pointed tongues, no streaks. 1 texture that runs upward without a seam (108 x 240), and 1 row of tongues for its foot (108 x 90) |
+| **C** | **The ledge back into the shaft** at the rest (new today) | 134 x 30: 90 out over the landing, 44 through the wall | still. He passes up through it from below | "this way in again". Its outer end may be broken off, its top must be flat |
+| **D** | **The mirror's roof** (cells `m`, floors 19 and 23, 3 tiles of 140 x 30) | as your solid tile | somebody up there breaks a round hole in it: 120 wide, your solid rims fit. It moves to the other side as he makes his next one | that it is solid from below, and that somebody walks on it. If one tile more is no trouble: footprints or a dusting of soot along the top. If not, your solid one is right |
+| **E** | **The floor that lets him down** (new today) | your `grown`, as it is | cracked at once, shivers for its last 1.2 s, gives after 3 | nothing to paint: it can now lie in every room, not only from floor 25 up. I see to that |
+
+Then from the old list, still gray: **6** the steam at the end (108 x 190), **7** the chick (34 across, 4 pictures), **8** the nest (96 x 130, 3 pictures), **10** the low wall (20 x 135, no joints), **11** the rest (balcony 296 x 60; stairs 60 x 45 and 140 x 90; trunk 60 x 760; treetops). 5, the daylight, stays code.
+
+# The first list (Sat 12-26)
 **Sizes** are the game's px. **Pokey standing is 89 high.** Upright a px is 0.75 of the screen's, sideways 0.91: judge at that size. Painted at 2x.
-**Nothing is ruled yet:** the level is still being read cold, so sizes may move. The lead: **1, 2 and 3 may start now;** the lamp in 10 waits for DIRECT-59.
+The lead: **1, 2 and 3 may start now;** the lamp in 10 waits for DIRECT-59.
 
 ## First: without these three nobody understands the level
 | | What | Size (wide x high) | It must say | Pictures |
