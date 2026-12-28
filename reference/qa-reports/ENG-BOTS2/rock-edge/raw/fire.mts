@@ -1,0 +1,4 @@
+const W = process.argv[2], B = `/tmp/claude-0/s/827842345022/scratchpad/${W}`; await import(`${B}/src/game/headlessDom.ts`); const { GameEngine } = await import(`${B}/src/game/engine.ts`), { runTier } = await import(`${B}/tools/inspect/tierBots.ts`), fs = await import('node:fs');
+const P = GameEngine.prototype as any, up = P.update; let rows: string[] = [];
+P.update = function (dt: number) { const r = up.call(this, dt); const p = this.player; rows.push(`${this.gameTime.toFixed(3)} x ${p.x.toFixed(2)} y ${p.y.toFixed(1)} vx ${p.vx.toFixed(0)} vy ${p.vy.toFixed(0)} ${p.grounded ? 'g' : '-'} slip ${this.slipId ?? ''}`); return r; };
+for (const [t, s, v] of JSON.parse(process.argv[3])) { rows = []; runTier(t, s, v); fs.writeFileSync(`/tmp/claude-0/s/827842345022/scratchpad/fire-${W}-${t}-${s}-${v}.txt`, rows.join('\n')); }

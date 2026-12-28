@@ -1,0 +1,10 @@
+ok 1 - child easy: every mapped number is its profile field
+ok 2 - child normal: every mapped number is its profile field
+ok 3 - middle easy: every mapped number is its profile field
+ok 4 - middle normal: every mapped number is its profile field
+ok 5 - expert normal: every mapped number is its profile field
+ok 6 - the committed calibration runs, judged again, give the committed table
+ok 7 - every tier and setting in the table has its variants committed, once each: 40, and 160 for the expert on Normal (recordLayouts)
+# Subtest: the replay check (planted, R-165.317): one moved run among them all, outside the first three variants, is named, and every run is replayed
+ok 8 - the replay check (planted, R-165.317): one moved run among them all, outside the first three variants, is named, and every run is replayed
+ok 9 - every committed run (all 320) replays exactly as committed

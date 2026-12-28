@@ -1,0 +1,22 @@
+    +   'child normal variant 17: finishSeconds 384.1 -> 380.3, putbacks 0 -> 1, secondPressMs [467,300,300,500,333,333,367,300,333,400,333,
+    +   'child normal variant 19: finishSeconds 428.8 -> 424.1, secondPressMs [367,333,333,333,333,500,333,400,567,433,300,400,333,300,300,3
+    +   'expert normal variant 49: finishSeconds 171.4 -> 167.8, secondPressMs [533,567,600,500,667,500,367,300,267,533,267,300,500,433,400,
+    +   'expert normal variant 59: finishSeconds 176 -> 179.7, secondPressMs [433,633,600,467,667,433,433,533,433,333,367,467,467,433,600,53
+    +   'middle easy variant 10: finishSeconds 196.3 -> 196.1, secondPressMs [467,467,400,433,400,467,233,400,367,400,367,400,467,233,600,36
+    +   'middle easy variant 33: finishSeconds 186.7 -> 191, secondPressMs [400,467,467,400,367,333,400,433,433,433,400,267,467,533,467,433,
+    +   'middle normal variant 16: finishSeconds 220.9 -> 211, putbacks 0 -> 1, secondPressMs [433,333,433,467,433,433,400,433,267,567,367,5
+    0: 'child normal variant 17: finishSeconds 384.1 -> 380.3, putbacks 0 -> 1, secondPressMs [467,300,300,500,333,333,367,300,333,400,333,3
+    1: 'child normal variant 19: finishSeconds 428.8 -> 424.1, secondPressMs [367,333,333,333,333,500,333,400,567,433,300,400,333,300,300,33
+    2: 'middle easy variant 10: finishSeconds 196.3 -> 196.1, secondPressMs [467,467,400,433,400,467,233,400,367,400,367,400,467,233,600,367
+    3: 'middle easy variant 33: finishSeconds 186.7 -> 191, secondPressMs [400,467,467,400,367,333,400,433,433,433,400,267,467,533,467,433,4
+    4: 'middle normal variant 16: finishSeconds 220.9 -> 211, putbacks 0 -> 1, secondPressMs [433,333,433,467,433,433,400,433,267,567,367,53
+    5: 'expert normal variant 49: finishSeconds 171.4 -> 167.8, secondPressMs [533,567,600,500,667,500,367,300,267,533,267,300,500,433,400,5
+    6: 'expert normal variant 59: finishSeconds 176 -> 179.7, secondPressMs [433,633,600,467,667,433,433,533,433,333,367,467,467,433,600,533
+    child normal variant 17: finishSeconds 384.1 -> 380.3, putbacks 0 -> 1, secondPressMs [467,300,300,500,333,333,367,300,333,400,333,367,4
+    child normal variant 19: finishSeconds 428.8 -> 424.1, secondPressMs [367,333,333,333,333,500,333,400,567,433,300,400,333,300,300,333,33
+    expert normal variant 49: finishSeconds 171.4 -> 167.8, secondPressMs [533,567,600,500,667,500,367,300,267,533,267,300,500,433,400,533,5
+    expert normal variant 59: finishSeconds 176 -> 179.7, secondPressMs [433,633,600,467,667,433,433,533,433,333,367,467,467,433,600,533,633
+    middle easy variant 10: finishSeconds 196.3 -> 196.1, secondPressMs [467,467,400,433,400,467,233,400,367,400,367,400,467,233,600,367,467
+    middle easy variant 33: finishSeconds 186.7 -> 191, secondPressMs [400,467,467,400,367,333,400,433,433,433,400,267,467,533,467,433,400,4
+    middle normal variant 16: finishSeconds 220.9 -> 211, putbacks 0 -> 1, secondPressMs [433,333,433,467,433,433,400,433,267,567,367,533,40
+not ok 1 - every committed run (all 320) replays exactly as committed
