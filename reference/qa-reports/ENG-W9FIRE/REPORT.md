@@ -411,3 +411,12 @@ The card counts the five flowers that lie on the ground, never the lanterns' sev
 # 9-3: the draw check (Sun 12-27, 8:01 PM ET)
 PASS, in gray, q0, 12 places each way: 3.56 screens upright, 3.93 sideways (limit 7.5); 69 / 124 pictures (400), 611 / 517 fills and strokes (1800), no gradient, shadow, readback or clip.
 My first run passed too and said little: the check pins him in the air, and the insects waited for him, no rain, no leaf, no ember on any ride. `tools/engine/canopyboot.ts` sets the insect to its step and lets it rain; I looked at the counted pictures. Painted, it has to be run again.
+
+# 9-3: the insect in the shape of its test picture (Sun 12-27, 8:19 PM ET)
+The lead on ART-W6's test picture (94bab4257): head 62 x 55, three pairs of legs, in fear it sinks and draws its head back; what Pokey stands on stays where it is.
+- `src/game/stickPose.ts`: one table with ART-W6's own numbers (hips, knees, feet, calm and in fear); it says where thigh, shin, foot and head are at any moment. The gray is drawn from it, and the paint can stamp its parts in the same places.
+- It walks three feet at a time; a foot that has hold does not slide, to the pixel, and three at least always have hold. Creeping, climbing over the stump and over his head too.
+- Fear: 13 px lower (a third of its thickness), knees folded, head 8 px back and 8 down. It is up again before he is on it: under 2 px as he steps on, 0 while he rides, hanging too. Tested in the real engine, both settings.
+- Nothing he can stand on, no time and no rule changed. Built page, child, Normal: upright 129.2 s, sideways 129.5 s, no heart. stickPose 3, stickInsect 18 pass; tsc 0. Pictures 93-21, 93-22.
+- **For the paint:** under the high leaves (250 px) a shin is about twice as long as in the test picture: two ends and a middle that repeats. Its knees go up with the leaves (`POSE.share`).
+- Not checked again: late and Easy by touch, the bots, the draw check (a few lines more a leg).
