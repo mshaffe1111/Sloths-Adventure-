@@ -1440,6 +1440,9 @@ export class GameEngine {
   /** the floor he last stood on (platform id, -1 none) and its carryVx then: once he has left it, its lip hoist never takes him back while
    *  he goes on away from it (the solid ground blocks' lipL / lipR; ENG-LIP) */
   private leftFloorId = -1;
+  /** falling fast he has come past this rock's top a few px over its end (-1 its left, 1 its right), neither on it nor outside it: pressing in, its side holds him (rockEdge.test.ts) */
+  private slipId = -1;
+  private slipSide = 0;
   private leftFloorVx = 0;
   /** each drifting log's clock reading last step (by platform id), for its knock as it slides out from under its bank (river.ts logKnocks) */
   private logClocks = new Map<number, number>();
@@ -3820,8 +3823,15 @@ export class GameEngine {
           const shut = plat.mud?.over !== undefined && p.y > plat.mud.over && p.y - p.height < plat.y + plat.height;
           if (!shut && !blockBeside(p.y, p.height, plat)) continue;
           if (p.x + half <= plat.x || p.x - half >= plat.x + plat.width) continue;
-          const fromLeft = prevX + half <= plat.x + 2;
-          const fromRight = prevX - half >= plat.x + plat.width - 2;
+          // (falling at full speed his feet go from over the top to under the hoist's reach in one step. A few px over the end he is not on
+          //  the top, and he was not wholly outside the step before either: he went in, down through the rock, and lost a life. ENG-BOTS2, 12-27.
+          //  From there on the end he came down over is outside; whoever does not press in falls on as ever)
+          const over = p.x < plat.x + plat.width / 2 ? -1 : 1, inBy = over < 0 ? p.x + half - plat.x : plat.x + plat.width - (p.x - half);
+          const slip = this.slipId === plat.id && this.slipSide === over && inBy <= LIP_IN && (!this.stepHelp || p.y > plat.y + this.forgive.mantle) && (p.x - prevX) * over < 0;
+          // (told only now, for the next step: in this one the landing help, below, may still set him on the top, as it always did)
+          if (!shut && p.vy > 0 && p.y - p.vy * dt <= plat.y + 6 && inBy <= LIP_IN) { this.slipId = plat.id; this.slipSide = over; }
+          const fromLeft = prevX + half <= plat.x + 2 || (slip && over < 0);
+          const fromRight = prevX - half >= plat.x + plat.width - 2 || (slip && over > 0);
           // World 5: a body a little way over the edge already (he came over the corner in the air, a foot short of standing) with his
           // feet just under the top is at the lip too. He used to slide down inside the face to the foot of it
           // (never the floor he has just left by that end while he goes on away from it: walked or hopped off its end, his feet are just
@@ -3878,7 +3888,7 @@ export class GameEngine {
           // in the air below the lip: he cannot hold on, so he is drawn a little off the face (wallOff), not with a paw on it
           if (!p.grounded) { wallSide = fromLeft ? 1 : -1; wallTop = plat; }
         }
-      } else this.leftFloorId = -1; // (a climb, a hang or a swing: he has not just left a floor)
+      } else this.leftFloorId = this.slipId = -1; // (a climb, a hang or a swing: he has not just left a floor)
       // THE ROCK UNDER A RUN (mossBody.ts): what a run draws as rock is rock to him from the side and from below, as a wall is
       if (this.mossFaceList.length) this.mossBodyHold(p.y - p.vy * dt);
       if (this.pieces.length) for (const q of this.pieces) q.rock?.(this.pieceHost); // (ENG-W6LIGHTS: a ceiling that stops his head)
@@ -3912,6 +3922,7 @@ export class GameEngine {
 
       // --- Platform Collisions (with generous edge forgiveness) ---
       // (the floor he stood on until now, and its carry: once he leaves it, its lip never takes him back while he goes on away, above)
+      if (p.grounded) this.slipId = -1;
       if (p.grounded && this.standingOnId >= 0) { this.leftFloorId = this.standingOnId; this.leftFloorVx = this.carryVx; }
       const wasDown = p.grounded;
       p.grounded = false;
@@ -10299,7 +10310,13 @@ export class GameEngine {
       const keep = Math.min(was, ov);
       if (keep > 0) grace = { face: i, ov: keep };
       if (ov > keep) {
-        p.x += f.out * (ov - keep);
+        // (out of the run, but never into a rock beside it: in the gap between the two, too narrow for him, it set him 40 px into the rock and he fell down through it, 4-7. ENG-BOTS2, 12-27)
+        let to = p.x + f.out * (ov - keep);
+        for (const q of this.platforms) if (q.type === 'solid' && !q.broken && q.height >= WALL_H && blockBeside(p.y, p.height, q)) {
+          if (f.out > 0 && p.x + half <= q.x + 2 && to + half > q.x) to = Math.max(p.x, q.x - half);
+          else if (f.out < 0 && p.x - half >= q.x + q.width - 2 && to - half < q.x + q.width) to = Math.min(p.x, q.x + q.width + half);
+        }
+        p.x = to;
         if (p.vx * f.out < 0) p.vx = 0;
       }
     }
@@ -13488,7 +13505,7 @@ export class GameEngine {
     this.launched = false;
     this.airRide = 0;
     this.standingOnId = -1;
-    this.leftFloorId = -1;
+    this.leftFloorId = this.slipId = -1;
     this.setDownThumb('way');
     this.inputGrace = ROOM_GRACE;
     this.graceMoves = this.input.moves;
