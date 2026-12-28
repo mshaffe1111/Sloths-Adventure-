@@ -69,6 +69,11 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
       // (and the last words, at the door)
       await at(q.ys.length - 1, 0); await wait(900); await slide(1); for (let i = 0; i < 80 && !(await page.evaluate(() => window.__toy.engine().exitOn)); i++) await wait(50); await lift(); await wait(500); await shot('door'); return;
     }
+    if (argv.includes('--hot')) {
+      // (he stands on hot ground beside a hole that blows, till he sits down, fans himself, and is up again)
+      await page.evaluate(() => { const e = window.__toy.engine(), R = e.pieces.find((k) => k.kind === 'rise'); R.ys.forEach((_, i) => R.looked.add(i)); R.first = { t: 99, x: 0, y: 0, at: 0, floor: 0, cut: true }; Object.assign(e.player, { x: R.laid.row.x + 168, y: R.ys[4] - 2, vx: 0, vy: 0, grounded: false }); R.run.holes[4] = 0; R.run.since = 9; R.run.last = 0; });
+      for (const ms of [1200, 1200, 900, 700, 900, 1500]) { await wait(ms); const h = await page.evaluate(() => { const R = window.__toy.engine().pieces.find((k) => k.kind === 'rise'); return [R.hot, +R.heat.heat.toFixed(2), +R.heat.sits.toFixed(2)]; }); await shot(`hot-${h.join('_')}`); } return;
+    }
     if (argv.includes('--heights')) {
       // (the land outside, floor by floor: does it sink as he climbs? He is set down on each and stands)
       for (const f of [0, 6, 12, 18, 23, 28, 34, 40, q.ys.length - 1]) { await page.evaluate((f) => { const e = window.__toy.engine(), R = e.pieces.find((k) => k.kind === 'rise'); R.ys.forEach((_, i) => R.looked.add(i)); R.first ??= { t: 99, x: 0, y: 0, at: 0, floor: 0, cut: true }; Object.assign(e.player, { x: R.laid.row.x + (f === R.laid.row.rest ? -110 : 210), y: R.ys[f] - 2, vx: 0, vy: 0, grounded: false }); }, f); await wait(1400); await shot(`h${f}`); }
