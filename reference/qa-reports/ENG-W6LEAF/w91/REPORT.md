@@ -2,6 +2,19 @@
 
 **Toy:** `w91p` (painted), `w91` (gray): `python3 tools/testlink/build.py --toy w91p`. Not in `direct/world9.ts`, no pull request. Main e99c7d561 is in.
 
+## The shared drawing and the belly (Sunday, 7:20 to 8:15 PM)
+**`4a2a29152` is one commit on main alone**: any World 9 branch takes it with `git cherry-pick 4a2a29152`. Tried on ENG-W9FIRE's 88bd5f34a and ENG-W5D's 7bd9cd4f1: goes in without a conflict.
+- In every World 9 level that is laid, without the level knowing: both sides of a rock are torn (no pale strip, no wall's picture 14 px out), a low place has no gray box, the hills go down to the lowest ground in sight. `openRock.ts`; `lit: true` and my piece's own hills are gone.
+- `w9rose`: World 9's dawn with a middle strip whose rock and trees are whole to their tops. 9-1's page has it. A level asks for it by name; w9dawn stays as it is because the shipped 9-1 and 9-3 show it.
+- **No live pixel moves:** every changed line is behind one question, "World 9 and laid?" `openRock.test.ts` builds every stage of the game on both settings: none is, today. No picture a shipped level uses was touched.
+- **9-1's bellies** are drawn as one picture now (w9Paint.ts `belly`). The comb of white lines is gone. So is a second fault I found beside it: half full, two bellies stood in each other like glass. They now change within one outline.
+- The second level: 9-8's tower and 9-4's night have no torn rock in the open, so there is nothing to see in them but that nothing broke (15).
+
+Played again on the painted page: upright late 171 s, child 147; sideways late 177, child 153; all out. 84 tests of what I touched, tsc, generality, artcheck, stripink PASS; draw check 9-91 and 9-92 PASS.
+Seen on the way, not mine: w9ash and w9night fade out at their rock's top just as w9dawn does.
+
+Pictures: 12 sideways, 13 upright (before above, after below), 14 one belly at seven breaths, 15 the tower.
+
 ## The way, and what each place asks
 bare feet · up a step: pull down · three bellies, the last a step short of the rock: come back to him · one who breathes before a rock: he must be full · two who breathe against each other: in step he goes higher each time · the field: a cub looks for shade; a rock that a worn stick does not get over, a tree does · somebody lies on the earth before the wall: give him shade somewhere else · the low roof: a worn stick fits · a gap: a pull for the distance · two under a rock: go while they are EMPTY, the third must be full again · one who has to be fetched to the wall · the gorge and a pillar: his own bridge, and on the next pillar one who must be full · the two against each other again, four in step · a tree, then one who breathes, then the peak · three bellies down, a rock that only a full throw gets him over, three more · the pool, and who comes in after him.
 **Whoever he helps answers:** the cub sleeps in his shade and later lies by its mother on the way down; the one in the way rolls over to his tree; who waits long at a wall has the big one come to him.
@@ -17,7 +30,7 @@ All at 66257dd7e.
 
 Set-backs 0 or 1 a play, no heart lost (heat costs time here, never a heart). In the engine 24 random children on both settings all out.
 **A still thumb to the right**, measured before the last pillar came: it stops after 1 to 5 s from most stands. Longer than 4: the field to its rock (4.6), the last three bellies (4.6), the low roof (6, he is knocking his head there); from the first stand 4.1.
-40 stick tests, tsc, generality, artcheck PASS. Draw check 9-91 and 9-92 PASS at 66257dd7e. Full suite at 66257dd7e: @@SUITE
+40 stick tests, tsc, generality, artcheck PASS. Draw check 9-91 and 9-92 PASS at 66257dd7e. Full suite at 66257dd7e: still running at 8:15 PM, 3619 passed, none failed so far. It has NOT finished.
 
 ## The lead's five points of 5:32 PM
 1. **The late hand:** a place, not the hand. The two who breathe against each other held it 40 s. Now they fall in step with him after five or six landings, wherever on them he lands. That place went from about 45 s to 14 to 28. The level has a pillar more since then, so the whole late play is 157 to 187 s: over your 2:40 in three of four.
@@ -25,7 +38,7 @@ Set-backs 0 or 1 a play, no heart lost (heat costs time here, never a heart). In
 3. **The hard line over the haze and the smudged box:** a pit's shade between two rocks (protoArt.ts pitsOf). World 9's floors can say `lit` now and get none; 9-1's all do.
 4. **The flat maroon under the picture:** the painted hills ended there. In a level with `uprightFeet` they go down as far as the lowest ground in sight (stickPiece.ts `lower`).
    3 and 4 are in shared drawing. Every World 9 level with rocks or deep places will have them: `lit: true` on its floors, and the hills need a home outside my piece.
-5. **The pale strip at the left edge of a tall rock is NOT cured.** Shared drawing: protoArt.ts drawWallArt (1935) hangs the wall's picture 14 px out to the left of the rock and starts it lower than the rock's lip, and the rock's own left end is cut straight. The right ends have a cliff of their own. Also there: that picture is 230 px wide and stands out behind a narrower rock, so 9-1 has none under 270.
+5. **The pale strip at the left edge of a tall rock** (cured since, see above). Shared drawing: protoArt.ts drawWallArt (1935) hangs the wall's picture 14 px out to the left of the rock and starts it lower than the rock's lip, and the rock's own left end is cut straight. The right ends have a cliff of their own. Also there: that picture is 230 px wide and stands out behind a narrower rock, so 9-1 has none under 270.
 
 ## NOT CHECKED
 A real child, a phone, sounds by ear, the live levels' lock. Whether it is harder than World 8's middle: I have no number for that.

@@ -18,10 +18,6 @@ const SEEK = { sees: 430, pants: 0.9, shifts: 3, often: 1.7 };
 const SHOWS = 2.5;
 /** from his splash on, so long (s): he looks, rolls, falls in (1.4 s), the picture goes back to them, and they lie there */
 const BATH = 4.4;
-/** the painted hills' foot covers the ground down to here in the view (a share of its height); let down all the way it covers so much more */
-const HILLS = { from: 0.7, /** sideways */ wide: 0.8, over: 0.15, /** ... and how fast they follow */ pace: 3 };
-/** what is thicker than this (px) is ground: no roof, no ledge, no belly */
-const ROCK = 340;
 /** how fast he goes in the pool (px a second) */
 const WADES = 95;
 export const TREE = { /** a stick pushed in deep on its crown makes a small tree shoot up a bit (px), never over a tall one: who keeps at it gets there, who brings a fresh stick is there sooner */ shoots: 8, /** ... and at its foot he is thrown so far over its crown (px) */ roots: 34, grows: 0.55, low: 98, high: 172, narrow: 130, wide: 236, reach: 60, snaps: 0.22, snapsNew: 0.12, crown: 22 } as const;
@@ -105,16 +101,6 @@ export class StickPiece implements StagePiece {
     this.heads = (row.bellies ?? []).map((q, i) => { if (q.seeks !== undefined) return q.seeks < q.x ? -1 : 1; const h = hot.find((o) => q.x > o.x0 && q.x < o.x1 && Math.abs(o.y - q.y) < 12); return h && h.x1 - q.x < 125 ? -1 : h && q.x - h.x0 < 125 ? 1 : i % 2 ? -1 : 1; });
   }
   settle() { warmStick(); }
-  /** upright the ground stands low in the view, and lower as he is thrown: the painted hills go down with it (0: where they always are), or their foot is a line over the ground. No further than that: their sky has an end, too */
-  private hills = 0;
-  backdropLow(): number { return this.hills; }
-  private lower(dt: number, host: PieceHost) {
-    const v = host.view, foot = v.y + v.h; let low = 0;
-    // (the lowest ground in sight; where it lies under the view, the hills go on to its foot)
-    for (const q of host.platforms) if (q.height > ROCK && !q.broken && q.x < v.x + v.w && q.x + q.width > v.x) low = Math.max(low, Math.min(q.y, foot));
-    const want = Math.max(0, Math.min(1, ((low - v.y) / v.h - (v.w > v.h ? HILLS.wide : HILLS.from)) / HILLS.over));
-    this.hills += (want - this.hills) * Math.min(1, dt * HILLS.pace);
-  }
   inHands() { return this.run.has || this.thrown; }
   offGround() { return this.run.on; }
   get share() { return shareOf(this.run, this.hots); }
@@ -131,7 +117,6 @@ export class StickPiece implements StagePiece {
   step(dt: number, host: PieceHost) {
     this.now = host.t;
     this.breathe(host);
-    this.lower(dt, host);
     this.belly(dt, host);
     this.feet(dt, host);
     this.comes(dt, host);

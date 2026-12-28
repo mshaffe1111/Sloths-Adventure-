@@ -62,16 +62,35 @@ export function drawCrustW9(g: G, x: number, y: number, w: number, state: 'whole
   if (state !== 'broken') { stampW9(g, state === 'whole' ? 'crust' : 'crust-cracked', x, y - up, w, (state === 'whole' ? 28.3 : 23.7) * k); return true; }
   for (const s of [-1, 1] as const) { g.save(); g.translate(x + w / 2 + s * (w / 4 + 7 * u), y - up + 14 * k + 26 * u * u); g.rotate(s * 0.34 * u); stampW9(g, s < 0 ? 'crust-broken-l' : 'crust-broken-r', -27 * k, -14 * k, (s < 0 ? 54 : 56) * k, 29 * k); g.restore(); } return true;
 }
+type Belly = 'jag-belly' | 'jag-full' | 'jag-flat';
+/** the belly's line as each of its three pictures was painted: its height over the ground, a point each `step` px from `from` on (measured from the sheets) */
+const LINE = { from: 54, step: 6, 'jag-flat': [18, 18, 33.7, 40, 45, 49.3, 51.3, 47.7, 42.3, 37.3, 35.3, 36.3, 35.7, 36.7, 38.3, 42, 47, 50.3, 51, 48.3, 43, 35.7, 26.3, 26.3], 'jag-belly': [18, 18, 33, 40, 45.3, 50.7, 54.7, 57.3, 59.3, 60.3, 60.7, 61.3, 59.7, 59.3, 59.3, 57.3, 57, 55.3, 51, 47, 41.7, 35.3, 26.7, 26.7], 'jag-full': [27.7, 27.7, 41.7, 50.3, 57, 63, 68.3, 71.7, 74.7, 77.3, 78, 79.3, 79.3, 78, 76, 74.3, 71.7, 68.7, 64.7, 59, 52, 44.3, 34.3, 34.3] } as const;
+const SOFT = { w: 138, up: 110, k: 2 } as const;
+let softPic: HTMLCanvasElement | null = null;
+/** the belly as it is now: one picture of it, or two that go over into each other (`to`, so far as `u` says) WITHIN ONE LINE, which lies between their two: laid each at its own height, the one stood over the other like
+ *  a glass bell. `f`: a little higher or lower as a whole; `dent`: it gives where he lands and swells beside it. Laid slice by slice into a picture of its own, each slice from one whole pixel of it to another, and
+ *  shown as ONE picture: laid straight on the screen the slices' edges fell between its pixels and stood there as a comb of pale lines (the lead, 12-27) */
+function belly(g: G, m: Belly, to: Belly, u: number, f: number, dent: number): void {
+  const { w: W, up, k: K } = SOFT, MX = 124, GR = 122, { from, step } = LINE;
+  if (!softPic) { softPic = document.createElement('canvas'); softPic.width = W * K; softPic.height = up * K; }
+  const c = softPic.getContext('2d')!; c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, W * K, up * K); c.imageSmoothingQuality = 'high';
+  const give = (q: number) => (dent < 0.6 ? 1 : 1 - (dent * Math.exp(-((q / 27) ** 2)) - dent * 0.3 * Math.exp(-(((Math.abs(q) - 50) / 15) ** 2))) / 60);
+  for (const o of u > 0 && u < 1 ? [m, to] : [u > 0 ? to : m]) {
+    if (o === to) c.globalAlpha = u * u * (3 - 2 * u);
+    const high = (i: number) => (f * give(from + i * step - MX) * (LINE[m][i] + (LINE[to][i] - LINE[m][i]) * u)) / LINE[o][i];
+    // (each slice leans as the line does there, so that its edge meets the next one's)
+    for (let i = 0; i < W / step; i++) { const a = i * step, f0 = high(i), f1 = high(i + 1), l0 = LINE[o][i]; c.setTransform(K, (-l0 * K * (f1 - f0)) / step, 0, K, a * K, up * K); stampW9(c as unknown as G, o, 0, -GR * f0, step, GR * f0, from + a, step, GR); }
+  }
+  g.drawImage(softPic, from - MX, -up, W, up);
+}
 /** one of the big ones, flat on his back, his belly's middle at x, on the ground at y; `way` 1: his head to the right. `k`: how full his belly is now (1: as he lies, he breathes a little), `dent`: how far it gives
  *  in its middle under him who lands on it (px). His back, then the belly alone, then his near legs before it: three pictures, one place */
 export function drawJaguarBack(g: G, x: number, y: number, way: 1 | -1, k: number, dent: number, /** how full of air he is, 0 to 1 (one who breathes: 9-1's sleepers); undefined: he only lies there */ air?: number, snug = false, /** he rolls: his shadow stays on the ground */ rolls = false): void {
   const W = 262, MX = 124, GR = 122, S = inW9('sleeper'); g.save(); g.translate(x, y); g.scale(way, 1); if (S && !rolls) stampW9(g, 'jag-shade', -MX, -7); stampW9(g, S ? 'jag-bare' : 'jag-back', -MX, -GR);
-  // (full to bursting, or sunk in between his haunch and his ribs: two pictures of the same belly, and the plain one between them; each only a little higher or lower than it is painted. They go over into each other as he breathes)
-  const n = (m: 'jag-belly' | 'jag-full' | 'jag-flat', f: number, a = 1) => { if (a <= 0) return; const was = g.globalAlpha; g.globalAlpha = was * a; if (dent < 0.6) stampW9(g, m, -MX, -GR * f, W, GR * f, 0, W, GR); else slices(m, f); g.globalAlpha = was; };
-  // (it gives where he lands and swells beside it; each slice leans as the line does there, so that its edge meets the next one's)
-  const slices = (m: 'jag-belly' | 'jag-full' | 'jag-flat', f: number) => { const top = (q: number) => 1 - (dent * Math.exp(-((q / 27) ** 2)) - dent * 0.3 * Math.exp(-(((Math.abs(q) - 50) / 15) ** 2))) / 60; for (let i = 0, N = 44, w = W / N; i < N; i++) { const a = i * w, f0 = top(a - MX) * f, f1 = top(a + w - MX) * f; g.save(); g.transform(1, (-60 * (f1 - f0)) / w, 0, 1, a - MX, 0); stampW9(g, m, 0, -GR * f0, w + 0.6, GR * f0, a, w, GR); g.restore(); } };
-  if (!S || air === undefined) n('jag-belly', k);
-  else { const u = air < 0.5 ? air * 2 : air * 2 - 1, soft = u * u * (3 - 2 * u); if (air < 0.5) { n('jag-flat', 1 + 0.18 * u); n('jag-belly', 0.8 + 0.2 * u, soft); } else { n('jag-belly', 1 + 0.08 * u); n('jag-full', 0.93 + 0.07 * u + 0.012 * Math.sin(performance.now() / 90) * (air > 0.98 ? 1 : 0), soft); } }
+  // (full to bursting, or sunk in between his haunch and his ribs: two pictures of the same belly, and the plain one between them. They go over into each other as he breathes)
+  if (!S || air === undefined) { if (dent < 0.6) stampW9(g, 'jag-belly', -MX, -GR * k, W, GR * k, 0, W, GR); else belly(g, 'jag-belly', 'jag-belly', 0, k, dent); }
+  else if (air < 0.5) belly(g, 'jag-flat', 'jag-belly', air * 2, 1, dent);
+  else belly(g, 'jag-belly', 'jag-full', air * 2 - 1, 1 + 0.012 * Math.sin(performance.now() / 90) * (air > 0.98 ? 1 : 0), dent);
   stampW9(g, 'jag-legs', -MX, -GR + dent * 0.12); if (S && snug) stampW9(g, 'jag-snug', EYE.x - 26, EYE.y - 26); g.restore();
 }
 /** where his eye is in those pictures (px from the middle of his belly, and the ground) */
