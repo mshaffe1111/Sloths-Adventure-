@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import './headlessDom.ts';
-import { BELLY, HOME, LOW, homeAt, homeLong, wayHome, NESTLE, GlassWatch, airOf, REACH, STICK, bellyRise, newStick, riseOf, stepStick, stickFaults, type Hands, type StickEvent, type Under } from './stick.ts';
+import { BELLY, HOME, LOW, SAYS, homeAt, homeLong, wayHome, NESTLE, GlassWatch, airOf, REACH, STICK, bellyRise, newStick, riseOf, stepStick, stickFaults, type Hands, type StickEvent, type Under } from './stick.ts';
 import { blindPepper, childPepper, pepperToy, playPepper } from '../../tools/difficulty/pepperHand.ts';
 import { PEPPER as T } from './direct/stickHarness.ts';
 import { FEET, TREE } from './pieces/stickPiece.ts';
@@ -413,4 +413,15 @@ test('a gap with a tree in its middle holds nobody: a thumb that only holds on, 
     let t = 0; for (; t < 30 * 15 && !(sim.p.x > g[1] + 10 || (g === T.two.gorge && T.y - sim.p.y > up)); t++) sim.frame({ right: true, jump: true });
     assert.ok(t < 30 * 12, `${s}, from ${g[0]}, a stick of ${share}: still there after ${(t / 30).toFixed(0)} s, x ${Math.round(sim.p.x)}`);
   }
+});
+test('set back, the thumb still down: a pull of it gets him nowhere, he stands till it lifts', () => {
+  const { sim, k } = pepperToy('normal'), h = (sim.e as unknown as { pieceHost: { oldPush?(): boolean } }).pieceHost, real = h.oldPush; sim.frame({}); sim.frame({}); sim.stand(T.pillar.stand, T.y - T.pillar.up); k.run.has = true; k.run.left = STICK.hots; k.log.length = 0;
+  h.oldPush = () => true; for (let i = 0; i < 90; i++) sim.frame({ jump: true, down: i % 20 === 10 }); assert.ok(!k.run.on && !k.log.some((l) => l.what === 'on') && sim.p.grounded);
+  h.oldPush = real; for (let i = 0; i < 40; i++) sim.frame({ right: true, jump: true, press: i === 0 }); assert.ok(k.log.some((l) => l.what === 'on') && sim.p.x > T.pillar.stand + 60);
+});
+test('what he is told goes when its moment is over, said or still waiting: under the low rock nobody is told to pull', () => {
+  const { sim, k } = pepperToy('normal'), said: string[] = [], up = new Set<string>(), h = (sim.e as unknown as { pieceHost: { say?(t: string): void; passTip?(t: string): void } }).pieceHost;
+  h.say = (t) => { said.push(t); up.add(t); }; h.passTip = (t) => { up.delete(t); }; const run = (n: number) => { for (let i = 0; i < n; i++) sim.frame({}); };
+  run(2); k.run.has = true; k.run.left = STICK.hots; sim.stand(T.step[0] - 120, T.y); run(20); assert.deepEqual([...up], [SAYS.pull]);
+  sim.stand(T.lesson.rock[0] - 60, T.y); run(20); assert.deepEqual([...up], [SAYS.low]); run(30 * 6); assert.equal(up.size, 0); assert.deepEqual(said, [SAYS.pull, SAYS.low]);
 });

@@ -104,6 +104,8 @@ export class StickPiece implements StagePiece {
     // (once, for six seconds, on the first ground only: never on the walls behind it and never at the door; the lead, 12-25)
     const took = this.log.find((l) => l.what === 'takes'), since = took ? this.now - took.t : 0;
     this.line = this.now - this.lowAt < WORD.stays ? SAYS.low : this.asks ? SAYS.pull : took && x < T.x1 && since > 6 && since < 12 && !this.log.some((l) => l.what === 'throws' || l.what === 'deep') ? SAYS.thumb : null;
+    // (its moment is over: gone, on the screen or still waiting its turn. Late, "Pull down. Higher!" stood under the low rock)
+    if (was && this.line !== was) host.passTip?.(was);
     if (this.line && this.line !== was) host.say?.(this.line);
   }
   /** he last went up out of a push of his own */
@@ -186,6 +188,8 @@ export class StickPiece implements StagePiece {
     const p = host.player, r = this.run, held = p.climbing || p.hanging || p.isVineSwinging, rises = this.was && !p.grounded && p.vy < -120 && !held;
     if (held && r.on) r.on = false;
     const hands = host.hands?.(r.on || (rises && r.has)) ?? { held: false, pull: false };
+    // (set back, the thumb still down: it is the old one, and a pull of it is no more than its push. It got him up on his stick, and he hopped on the spot at the canes for good, for it steered nothing; 12-28)
+    if (host.oldPush?.()) hands.held = hands.pull = hands.sank = false;
     this.was = p.grounded; this.held = hands.held; if (p.grounded) this.floorY = p.y;
     // (under a low roof there is no higher: a pull there only knocks his head, and burns two; ENG-BOTS2)
     // (... in the heat. Where a pull knocks him off for good, on Normal, it is his own: he has seen it, and looks up before he pulls; the lead, 12-28)
