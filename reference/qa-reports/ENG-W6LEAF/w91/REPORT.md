@@ -2,7 +2,7 @@
 
 **Toy:** `w91p` (painted), `w91` (gray): `python3 tools/testlink/build.py --toy w91p`. Not in `direct/world9.ts`, no pull request. Main e99c7d561 is in.
 
-## Monday 12-28, 3:55 PM: the lead's thirteen, after the stranger (ENG-W5T) and READ-1
+## Monday 12-28, 3:35 PM: the lead's thirteen, after the stranger (ENG-W5T) and READ-1
 | # | What | Now |
 |---|---|---|
 | 1 | the cliff where she has to be fetched cost him the stick | the stone from x 11,545 to the wall is cool: no landing burns there; she comes after six |
