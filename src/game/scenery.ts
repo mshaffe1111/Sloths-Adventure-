@@ -1919,7 +1919,7 @@ const grown = (world: number, part: keyof typeof STRIP_FIT, s: number) => s * (S
  * (ENG-W5T) HOW FAR THE COUNTRY TRAVELS: the share of his way each strip goes, for a level that is a journey (GeneratedStage.travel): the far painting's 0.05 leaves one rock behind him from end to end. Set each
  * frame by the engine before the scenery and taken back after it, as the backdrop's stop row is; a menu never sets it.
  */
-export interface Travel { far: number; mid: number; near: number }
+export interface Travel { far: number; mid: number; near: number; /** upright, where the view shows less than half of the far painting: its own share there, and how far into the painting (0 to 1 of its width) the view begins, so that its landmark stands in the picture from first to last */ up?: { far: number; from: number } }
 export const TRAVEL: Travel = { far: 0.05, mid: 0.2, near: 0.42 };
 let travel: Travel = TRAVEL;
 export function setBackdropTravel(t: Travel | null | undefined): void { travel = t ?? TRAVEL; }
@@ -1938,6 +1938,7 @@ function drawStrip(ctx: CanvasRenderingContext2D, img: Layer, part: keyof typeof
   const iw = layerWpx(img);
   const ih = layerH(img);
   const pitch = tileW(img) * s * STRIP_FIT[part].k;
+  if (part === 'far' && travel.up && vh > vw) { camX = camX * travel.up.far + travel.up.from * pitch; par = 1; }
   const k = devScale(ctx);
   const top = snapDev(pl.top, k);
   if (stripMode === 'plan' && !(img instanceof HTMLImageElement)) return;

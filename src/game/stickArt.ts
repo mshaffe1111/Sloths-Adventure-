@@ -71,7 +71,7 @@ const belly = () => pic('belly', 130, 66, (c) => { c.fillStyle = '#8e8e97'; c.st
 export function drawBelly(ctx: CanvasRenderingContext2D, x: number, y: number, t: number, hit: number, f: 1 | -1 = 1, size = 1, snug = false, air?: number, rolls = 0) {
   if (size !== 1) { ctx.save(); ctx.translate(x, y); ctx.scale(size, size); drawBelly(ctx, 0, 0, t, hit, f, 1, snug, air, rolls); ctx.restore(); return; }
   const a = t - hit, k = a < 0.5 ? 1 - 0.5 * Math.cos(a * 22) * Math.exp(-a * 7) : air !== undefined ? FULL.low + (FULL.high - FULL.low) * air : snug ? 1.03 + 0.07 * Math.sin(t * 1.25) : 1 + 0.05 * Math.sin(t * 2.2 + x);
-  if (inW9('pepper')) { const hit_ = a < 0.6 ? Math.cos(a * 20) * Math.exp(-a * 6.5) : 0; drawJaguarBack(ctx, x, y, f, a < 0.6 ? 1 - 0.10 * hit_ : air !== undefined ? FULL.low + (FULL.high - FULL.low) * air : snug ? 1.03 + 0.055 * Math.sin(t * 1.25) : 1 + 0.03 * Math.sin(t * 2.2 + x), Math.max(0, 24 * hit_), a < 0.6 && air !== undefined ? Math.max(air, 0.25) : air, snug, rolls); return; }
+  if (inW9('pepper')) { const hit_ = a < 0.6 ? Math.cos(a * 20) * Math.exp(-a * 6.5) : 0; drawJaguarBack(ctx, x, y, f, a < 0.6 ? 1 - 0.10 * hit_ : air !== undefined ? FULL.low + (FULL.high - FULL.low) * air : snug ? 1.03 + 0.055 * Math.sin(t * 1.25) : 1 + 0.03 * Math.sin(t * 2.2 + x), Math.max(0, 24 * hit_), a < 0.6 && air !== undefined ? Math.max(air, 0.25) : air, snug, rolls, a >= 0 && a < LAUGHS); return; }
   ctx.save(); ctx.translate(x, y - 36); ctx.scale(f, 1); ctx.drawImage(flop(), -110, 0, 220, 40); ctx.restore();
   const h = 54 * k, w = 124 * (2 - k); ctx.drawImage(belly(), x - w / 2, y - h, w, h + 2);
 }
@@ -87,8 +87,10 @@ export function stampChip(ctx: CanvasRenderingContext2D, x: number, y: number, a
   if (inW9('sleeper')) { ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, a * 2.6)); ctx.translate(x, y); ctx.rotate((1 - a) * (n % 2 ? -8 : 7) + n * 1.3); stampW9(ctx, CHIPS[n % 3], -12, -7); ctx.restore(); return; }
   ctx.globalAlpha = Math.max(0, a); ctx.drawImage(burnt(), x - 13, y - 7, 26, 14); ctx.globalAlpha = 1; }
 /** ... as he rolls: turned about the middle of him */
+/** so long (s) a sleeper laughs, the eye pressed shut, when somebody lands on her; then she opens it and looks */
+const LAUGHS = 0.45;
 export function drawBellyTurned(ctx: CanvasRenderingContext2D, x: number, y: number, turn: number, t: number, f: 1 | -1, hit = -9, size = 1, snug = false, air?: number, /** he has an eye open: it turns with him */ eye = false) {
-  if (!turn) { drawBelly(ctx, x, y, t, hit, f, size, snug, air); if (eye) drawEye(ctx, x, y, f, size); return; }
+  if (!turn) { drawBelly(ctx, x, y, t, hit, f, size, snug, air); if (eye && t - hit >= LAUGHS) drawEye(ctx, x, y, f, size); return; }
   ctx.save(); ctx.translate(x, y - (38 + 60 * Math.abs(Math.sin(turn))) * size); /* (he is longer than he is high: no head in the rock) */ ctx.rotate(turn); drawBelly(ctx, 0, 38 * size, t, -9, f, size, snug, air, Math.max(0.05, Math.min(1, 2.5 * Math.abs(Math.sin(turn))))); if (eye) drawEye(ctx, 0, 38 * size, f, size); ctx.restore(); /* (a cub is a cub in the air, too) */
 }
 const bowl = () => pic('bowl', 220, 60, (c) => { c.fillStyle = '#c9d6db'; c.fillRect(20, 6, 180, 44); c.fillStyle = '#5d5d66'; c.strokeStyle = INK; c.lineWidth = 3; for (const x of [2, 194]) { c.beginPath(); c.rect(x, 0, 24, 56); c.fill(); c.stroke(); } });
