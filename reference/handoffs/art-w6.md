@@ -12,10 +12,9 @@ Branch `t-art-w6` only. Everything $0. Each picture goes to its level's helper a
 - Makers: stick.py, branch.py, roof.py, pot.py, then pack.py (its sheet is 1524 x 3487; it stops over 4096. I lost the insect's shins once to a canvas too small).
 
 ## 9-1: newest `bf8e054ea34b11e850a73479d1072fcf3b78ecbd` on ENG-W6LEAF's `d5d459619` (Mon 12-28, 5:10 PM)
-- **Newest: `fecc15092506f15d441c5f5702b6006c189f74b9`** on it (5:41 PM): a sleeper who rolls keeps her head out of the ground (one number, stickArt.ts). bf8e054ea: the lead said yes to its pictures, 5:21 PM.
+- **bf8e054ea is in ENG-W6LEAF's work, the shade line hooked in (their word, 5:45 PM).** `fecc15092` (a rolling sleeper's head out of the ground) is NOT taken: they had cured it themselves in the same line. Nothing is open between us for 9-1; they run the whole suite on their own last hash.
 - Suite on bf8e054ea: the first run was CUT OFF by my time limit after about 400 of 1,079 files (no "# tests" line at its end: always look for it); the rest runs since 5:42 PM. Red so far, none mine (stick.test.ts 10, the same on d5d459619; 3 want files an unpacked copy lacks; 4 red on d5d459619 as well: stageFiles.json's old list for 9-1, handMadePace 9-1). Played with the final shade, Normal and Easy, both ways up: no set-back. Not checked: paintcheck, a phone.
 - In it: the hanging rocks' sides in whole columns (columnside.py -> `ground/w9side.webp`, `columnSideData.ts`; drawn by openRock.ts hangSide, protoArt.ts, groundPaint.ts drawHangSide), the shade under a low rock (stickArt.ts drawLowShade), the volcano upright from the first step (skyHours.ts UPRIGHT, by the painting's name), the open dawn (tools/art/w9/wholesky.py), the laugh (oof.py: run ONCE on the sleepers' sheet). It has 11c3cde59 in it, which the lead saw on the built page: yes.
-- **stickPiece.ts must call drawLowShade (one line, told ENG-W6LEAF 4:52 PM); without it there is no shade.**
 - Pictures: `reference/art/w9-pepper/low-rock-after.jpg`, `rose-dawn-after.jpg`, `laugh-after.jpg`.
 - The ground's sheet `ground/w9.webp` stays as it is: packing it anew moves pixels of the live levels.
 - Red before me: dressUse.test.ts on 6baf387b6 (w9rose stood in no level); on d5d459619 it is right again.
