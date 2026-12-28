@@ -41,6 +41,24 @@ test('three hands, both settings, three ways each: all of them hold the last rin
   }
 });
 
+test('THE SHAFT LETS NOBODY FALL FROM ITS TOP (the lead, 12-28: nine catches there): a vine that ends in the air ends the climb, however long he pushes up; the middle one swings him out to the right, whatever side he faced; and out there a step keeps him from walking back in', () => {
+  const { r, q } = open('shaft', 'normal'), X = S98.x0, V = (r.e as unknown as { vines: Array<{ x: number; topY: number; ends?: true }> }).vines, roof = S98.over + 24;
+  const up = (x: number, face: 1 | -1, pad: object, secs: number) => { q.it.back(); r.stand(X + x, S98.shaft); r.p.facing = face; for (let k = 0; k < 4; k++) r.frame({}); for (let k = 0; k < 30 * secs; k++) { q.it.back(); r.frame({ up: true, ...pad }); } };
+  for (const x of [162, 338]) {
+    const v = V.find((w) => w.x === X + x)!; assert.ok(v.ends);
+    up(x, 1, {}, 6);
+    assert.ok(r.p.climbing && r.p.x === v.x && Math.abs(r.p.y - v.topY) < 14, `he hangs at the top of the vine at ${x}: ${Math.round(r.p.x - X)}, ${Math.round(r.p.y - v.topY)}`);
+    assert.ok(r.p.y - 70 > roof, 'and his head is clear of the floor over it');
+  }
+  for (const face of [1, -1] as const) {
+    up(250, face, {}, 6);
+    for (let k = 0; k < 30; k++) { q.it.back(); r.frame({}); }
+    assert.ok(r.p.grounded && r.p.x > X + 262 && r.p.y <= S98.over && r.p.y >= S98.over - 60, `facing ${face} he stands out there: ${Math.round(r.p.x - X)}, ${Math.round(r.p.y - S98.over)}`);
+  }
+  r.stand(X + 380, S98.over); for (let k = 0; k < 60; k++) { q.it.back(); r.frame({ left: true }); }
+  assert.ok(r.p.grounded && r.p.y === S98.over && r.p.x > X + 300, `he runs back and stands before the step: ${Math.round(r.p.x - X)}`);
+});
+
 test('WHO FALLS BACK GETS UP AGAIN, below every knot, at every hole of its floor, whether he had come by the knot up there or not (the lead, 12-28: he had not, what follows him waited up there, and he hopped under dead buds for good)', () => {
   const S = level98('normal').beats[0].floors!, X = S98.x0, knots = open('whole', 'normal').q.row.knots; let asked = 0;
   for (const set of ['normal', 'easy'] as const) for (const by of [false, true]) for (let k = 1; k < knots.length; k++) for (const x of [36, 60, 100, 404, 440, 464]) {

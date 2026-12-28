@@ -27,7 +27,7 @@ const X0 = 960, X1 = X0 + 500, F = 6800, H = 176, UP = 88, T = 24, HIGH = 290, T
 const LAND = 560;
 /** past the last gate the tower ends, and he walks out under the sky: so far to the door, about a second and a half of it, with what followed him at his side */
 const WIDE = X1 + 640, DOOR = X1 + 376;
-const BACK = F - H, FIRST = BACK - H, TURN = FIRST - H, HOP = TURN - H, CORDS = HOP - HIGH, ROW = CORDS - HIGH, THROW = ROW - HIGH, REST = THROW - TOSS, SHAFT = REST - HIGH, OVER = SHAFT - 700, SLIDE = OVER - HIGH, LOOK = SLIDE - HIGH, ROUND = LOOK - HIGH, UNDER = ROUND - HIGH, DEEP = UNDER - H, STAIR = DEEP - HIGH;
+const BACK = F - H, FIRST = BACK - H, TURN = FIRST - H, HOP = TURN - H, CORDS = HOP - HIGH, ROW = CORDS - HIGH, THROW = ROW - HIGH, REST = THROW - TOSS, SHAFT = REST - HIGH, OVER = SHAFT - 710, SLIDE = OVER - HIGH, LOOK = SLIDE - HIGH, ROUND = LOOK - HIGH, UNDER = ROUND - HIGH, DEEP = UNDER - H, STAIR = DEEP - HIGH;
 const RUN = STAIR - TOSS, RUN2 = RUN - H, RUN3 = RUN2 - H, RUN4 = RUN3 - H, RUN5 = RUN4 - H, RUN6 = RUN5 - H, ALL = RUN6 - H, LAST = ALL - TOSS;
 export const S98 = { x0: X0, plain: F, back: BACK, first: FIRST, turn: TURN, hop: HOP, cords: CORDS, row: ROW, throw: THROW, rest: REST, shaft: SHAFT, over: OVER, slide: SLIDE, look: LOOK, round: ROUND, under: UNDER, deep: DEEP, stair: STAIR, run: RUN, all: ALL, last: LAST } as const;
 /** everything inside is told by how far it is from the tower's left wall */
