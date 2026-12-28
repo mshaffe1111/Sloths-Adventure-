@@ -357,3 +357,8 @@ Both tested; planted: the last piece may turn black: caught. Child's thumb, buil
 The bots read black bark since b14cc7397; with point 3 (e6f70f268) only the thumbs did: my omission.
 
 (The times of day in the headings above were guesses of mine, up to half an hour ahead; set right from the commits.)
+
+# 9-4: the end card with the star's line, seen (Sun 12-27, 7:04 PM ET)
+In the game itself (dev server, the painted 9-4 by its toy's number, the card's text and `untimed` put in for the look only, not committed), the engine's own win, he was put at the door by script: all seven lanterns lit: three stars and "A Doormat"; one dark: the third star dark and "Seven Lanterns: Seven lanterns by the road, a flower in each. It flies to whoever lights it." Upright (390 x 844) and sideways (844 x 390) looked at, picture 94-21: nothing is cut off, no button is pushed out. At 667 x 375 only the text was read, not the picture.
+The card counts the five flowers that lie on the ground, never the lanterns' seven.
+**For the join:** besides the list above, `untimed` (else the third star is for the clock) and the second text on '9-4' in stageClue.ts; stageClue.test.ts names the levels that have one (8-1, 8-6) and wants 9-4 beside them.
