@@ -72,7 +72,7 @@ export function paintCat(g: G, q: { phase: string; t: number; x: number; y: numb
   const big = 1 + 0.14 * u * u, shake = u > 0.3 ? Math.sin(t * 60) * 3 * u : 0, glad = face === 'face-glad' && !held, hop = glad && q.phase === 'sits' ? Math.abs(Math.sin(t * 3)) * 3 : 0, breath = flies ? 0 : 0.012 * Math.sin(t * 2.1), left = q.x > shaft.x + shaft.w / 2 + 10 ? -1 : 1, [hx, hy, ha] = HEAD[b];
   g.save(); if (!flies) { g.beginPath(); g.rect(shaft.x, floor - 400, shaft.w, 800); g.clip(); }
   g.translate(q.x + shake, (flies ? q.y - 44 : floor) - hop); g.rotate(flies ? q.t * 7 : q.phase === 'comes' ? 0.05 * Math.sin(t * 5) : 0); g.scale(left * big * (flies ? 0.88 : 1 - breath), big * (flies ? 0.88 : 1 + breath));
-  if (b === 'plug') { g.save(); g.translate(59, -48); g.rotate(-0.06 + 0.2 * Math.sin(t * 7)); /* (high, over the head of whoever stands beside him: the lead, 12-28) */ stamp(g, 'cat-arm', 0, 0); g.restore(); }
+  if (b === 'plug') { g.save(); g.translate(43, -36); g.rotate(-0.06 + 0.2 * Math.sin(t * 7)); /* (high, over the head of whoever stands beside him: the lead, 12-28; its foot behind his shoulder, or the paw floats) */ stamp(g, 'cat-arm', 0, 0); g.restore(); }
   stamp(g, `cat-${b}`, 0, 0); const down = looks ? 1 : 0; g.translate(hx + down * (b === 'loaf' ? 14 : 22), hy + down * (b === 'loaf' ? 8 : 18) + (flies ? 0 : 0.8 * Math.sin(t * 2.1 + 0.6))); g.rotate(ha + down * 0.24 + (flies ? 0 : 0.025 * Math.sin(t * 1.3) + (glad ? 0.03 * Math.sin(t * 3) : 0))); stamp(g, face, 0, 0); g.restore();
 }
 /** one shape of smoke about (0, 0), `k` as large as it is painted */
