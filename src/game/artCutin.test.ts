@@ -134,7 +134,7 @@ test("each world stands its own carved water's-edge sign, still and rattled; the
 test('the art made ready for the worlds being built: every file the manifest names is there, none over the asset limit', () => {
   const dir = new URL('../assets/w6to10/', import.meta.url);
   const m = JSON.parse(readFileSync(new URL('manifest.json', dir), 'utf8')) as { files: Record<string, number>; bosses: Record<string, { sheets: string[]; moves: Record<string, number> }> };
-  assert.deepEqual(Object.keys(m.bosses).sort(), ['drake', 'golem', 'ironclaw', 'monarch', 'reaver', 'thornbark']);
+  assert.deepEqual(Object.keys(m.bosses).sort(), ['drake', 'golem', 'ironclaw', 'reaver', 'thornbark']);
   for (const [f, bytes] of Object.entries(m.files)) {
     const size = statSync(new URL(f, dir)).size;
     assert.equal(size, bytes, f);

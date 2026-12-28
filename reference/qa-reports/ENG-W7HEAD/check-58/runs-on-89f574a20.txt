@@ -1,0 +1,12 @@
+normal sure       from the meeting to the open landing: middle 54.9 s, mean 54.9 +- 0.01, the slowest tenth over 55.1
+normal sureleaves from the meeting to the open landing: middle 59.1 s, mean 59.1 +- 0.00, the slowest tenth over 59.2
+normal ordinary   from the meeting to the open landing: middle 56.7 s, mean 56.8 +- 0.60, the slowest tenth over 74.1
+normal leaves     from the meeting to the open landing: middle 59.1 s, mean 57.2 +- 0.56, the slowest tenth over 72.1
+easy sure       from the meeting to the open landing: middle 55.9 s, mean 55.9 +- 0.01, the slowest tenth over 56.1
+easy sureleaves from the meeting to the open landing: middle 61.1 s, mean 61.1 +- 0.00, the slowest tenth over 61.2
+easy ordinary   from the meeting to the open landing: middle 58.7 s, mean 59.0 +- 0.65, the slowest tenth over 77.9
+easy leaves     from the meeting to the open landing: middle 60.3 s, mean 58.9 +- 0.60, the slowest tenth over 75.0
+any hand, 1 to 1000: 1000 of 1000 have both down after it (the longest took 64 s)
+
+any hand, 1001 to 2000: 1000 of 1000 have both down after it (the longest took 76 s)
+

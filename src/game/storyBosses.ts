@@ -152,7 +152,7 @@ export const BOSS_STORIES: Record<number, BossStory> = {
   },
   8: {
     intro: [
-      { speaker: 'Night-Wing Monarch', text: 'Good evening, little climber. They say you have met seven of us. I hoped you would take the long way, through the dreams.', boss: 'calm' },
+      { speaker: 'Night-Wing Monarch', text: 'Good evening, little climber. They say you have met seven of us. You took the long way, through the dreams. I hoped you would.', boss: 'calm' },
       { speaker: 'Pokey', text: 'I\'m going to get Meeca back.', pokey: 'determined' },
       { speaker: 'Night-Wing Monarch', text: 'I am told to stop you. I will try to do it softly. You talk in your sleep, you know. I was on the branch above you, writing it down. Then the bird woke you in the middle, and I have been wondering since where the petal was going.', boss: 'calm' },
       { speaker: 'Pokey', text: 'I hope I said something nice.', sting: 'laugh' },
@@ -164,7 +164,10 @@ export const BOSS_STORIES: Record<number, BossStory> = {
       { speaker: 'Pokey', text: 'It ends with me getting there.', pokey: 'determined' },
       { speaker: 'Night-Wing Monarch', text: 'Ah. A good ending. The Drake is next. He is bad at visitors. Be patient with the fire.', boss: 'calm' },
     ],
-    tip: 'The Monarch swoops in the dark. Listen for the screech, dodge, then punch as she turns.',
+    // (nobody beats her either; the words are the lead's yes, 12-26)
+    won: 'GOOD NIGHT',
+    scene: { title: 'How the Dream Ends', hint: 'Meet the guardian of World 8.' },
+    tip: 'Three nights, three pages. She only wants to stay awake.',
   },
   9: {
     intro: [
@@ -238,7 +241,8 @@ export function bossPanels(world: number, kind: 'intro' | 'defeat', bossName: st
     const angry = kind === 'intro' && bossTalks && line.boss !== 'calm' || line.boss === 'angry';
     const pokey = line.pokey ?? (line.speaker === 'Pokey' ? (kind === 'defeat' ? 'happy' : 'talk') : 'idle');
     const dot = (DOT_WITH.has(world) ? ' D@.44^.38*.85' : '') + (FLICKER_WITH.has(world) ? ' FL@.325^.44*.8>' : '');
-    const boss = `B${world}${angry ? '!' : ''}${kind === 'defeat' ? '#' : ''}@.72<`;
+    // (the Monarch: before 8-10 he has only ever seen her shadow; after it nobody was beaten, she stands there as she is)
+    const boss = world === 8 ? `B8${kind === 'intro' ? '~' : ''}@.6*.8<` : `B${world}${angry ? '!' : ''}${kind === 'defeat' ? '#' : ''}@.72<`;
     // (nobody has broken the Golem: after his fight he sits there, big and whole, behind Pokey, and looks at who speaks; 7-10, DIRECT-65)
     const giant = world === 7 && kind === 'defeat' ? `GI:${!bossTalks ? 'listens' : line.cue === 'reveal' ? 'shows' : line.boss === 'calm' ? 'happy' : 'talks'}@.54 ` : '';
     const b: Beat = { s: line.speaker, t: line.text, c: giant ? `${giant}P:${pokey}@.23 FL@.4^.5*.8>` : `P:${pokey}@.24${dot} ${boss}` };
@@ -273,7 +277,7 @@ export function thornbarkPanels(kind: 'intro' | 'defeat'): StoryPanel[] {
     { speaker: 'Thornbark', text: 'A sloth. They sent a sloth? No. Nobody sent you.' },
     { speaker: 'Pokey', text: 'I didn\'t beat them. I just kept coming back until they got tired of me.' },
     { speaker: 'Pokey', text: 'You were right, you know. Not to kneel.' },
-    { speaker: 'Thornbark', text: 'I have not heard that since the Pact. The keeper before her sat in my roots through the long afternoons, humming. Your Meeca hums the same song. Tell her an old tree is listening.' },
+    { speaker: 'Thornbark', text: 'I have not heard that since the Pact. The keeper before her sat beside me through the long afternoons, humming. We sat so still that the roots grew over my feet. Your Meeca hums the same song. Tell her an old sloth is listening.' },
     { speaker: 'Thornbark', text: 'Take this Thorn Heart. Go and bring your Meeca home.' },
   ];
   const lines = kind === 'intro' ? intro : defeat;
