@@ -28,7 +28,7 @@ for (let seed = from; seed < from + N; seed++) {
 for (const o of out) console.log(JSON.stringify(o));
 const s = out.map((o) => o.s).sort((a, b) => a - b); console.log(way, set, 'up', out.filter((o) => o.top).length, 'of', N, 'median', s[N >> 1], 'worst', s[N - 1], 'worst fall', Math.max(...out.map((o) => o.most)));
 
-const ends=[0,3,6,9,13,16,19,23,24,28,31,34,37,41], names=['1 line','2 there','3 cork','4 which two','5 ask','A copies','A2 no middle','6 rest','7 quick','8 down','B chick','9 who can','10 all'];
-if (way==='level') for(let i=0;i<13;i++){ const v=secs.map(a=>{const f=(k:number)=>{for(let j=k;j<=41;j++) if(a[j]!==undefined) return a[j]; return NaN;}; return f(ends[i+1])-f(ends[i]);}).filter(x=>x===x).sort((a,b)=>a-b); console.log(names[i].padEnd(12),'median',v[v.length>>1]?.toFixed(0),'p90',v[Math.floor(v.length*.9)]?.toFixed(0),'worst',v.at(-1)?.toFixed(0)); }
+const ends=[0,3,6,9,13,16,19,23,24,28,31,34,37,40,44], names=['1 line','2 there','3 cork','4 which two','5 ask','A copies','A2 no middle','6 rest','7 quick','8 down','B chick','C keeps it','9 who can','10 all'];
+if (way==='level') for(let i=0;i<14;i++){ const v=secs.map(a=>{const f=(k:number)=>{for(let j=k;j<=44;j++) if(a[j]!==undefined) return a[j]; return NaN;}; return f(ends[i+1])-f(ends[i]);}).filter(x=>x===x).sort((a,b)=>a-b); console.log(names[i].padEnd(12),'median',v[v.length>>1]?.toFixed(0),'p90',v[Math.floor(v.length*.9)]?.toFixed(0),'worst',v.at(-1)?.toFixed(0)); }
 
 console.log('hearts lost: none', out.filter((o) => o.hurt === 0).length, 'one', out.filter((o) => o.hurt === 1).length, 'more', out.filter((o) => o.hurt > 1).length, 'most', Math.max(...out.map((o) => o.hurt)));

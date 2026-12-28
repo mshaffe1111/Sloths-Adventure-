@@ -14,7 +14,7 @@ const X = 700, WALL = 44, SILL = 90, RIM = 236, FOOT = 400, LAND = 430;
 const L = (cells = 'ttt') => ({ up: RISE.low, cells }), H = (cells = 'ttt') => ({ up: RISE.high, cells });
 export const RISE_CATS: Readonly<Record<string, readonly number[]>> = { all: [8, 11], level: [8] };
 /** the walls; and the ways in which his first answer is behind him */
-const WALLS: Readonly<Record<string, RiseRow['walls']>> = { down: [{ f: 1, c: 1 }], level: [{ f: 29, c: 1 }] }, LATER = ['ask', 'down', 'two', 'quick', 'friend', 'copy', 'chick', 'rest', 'last', 'grows', 'mirror'], MORE: Readonly<Record<string, Partial<RiseRow>>> = { quick: { heals: 1 }, grows: { heals: 1 }, friend: { friend: { f: 2, c: 2 } }, last: { heals: 1, fire: true as const }, chick: { chick: { f: 2, c: 2 } }, rest: { rest: 3 }, level: { heals: 25, rest: 23, chick: { f: 33, c: 2 }, friend: { f: 36, c: 2 }, fire: true as const } };
+const WALLS: Readonly<Record<string, RiseRow['walls']>> = { down: [{ f: 1, c: 1 }], level: [{ f: 29, c: 1 }] }, LATER = ['ask', 'down', 'two', 'quick', 'friend', 'copy', 'chick', 'rest', 'last', 'grows', 'mirror', 'seat'], MORE: Readonly<Record<string, Partial<RiseRow>>> = { quick: { heals: 1 }, grows: { heals: 1 }, friend: { friend: { f: 2, c: 2 } }, last: { heals: 1, fire: true as const }, chick: { chick: { f: 2, c: 2 } }, rest: { rest: 3 }, level: { heals: 25, rest: 23, chick: { f: 33, c: 2 }, seat: 37, friend: { f: 39, c: 2 }, fire: true as const }, seat: { heals: 1, seat: 3 } };
 export const RISE_WAYS: Readonly<Record<string, RiseRow['floors']>> = {
   // the whole of it, four chimneys, and each asks one new thing (the lead, 12-25): make a line; make it THERE (the roof is thin in one place); somebody sits in it; and the last, both at once, under a floor too thick
   all: [L(), L(), H(), L(), L(), H('ppt'), L(), L(), H(), L(), L(), H('kpp')],
@@ -24,7 +24,7 @@ export const RISE_WAYS: Readonly<Record<string, RiseRow['floors']>> = {
     L('tpp'), L('ptt'), L(), H('ppt'), /* 4 which two */ L(), L(), H('hpp'), /* 5 where? ask */ L(), L(), H('mmm'), /* A he copies me, the wrong way round */
     L(), L('tpp'), L('tpp'), H('mmm'), /* A2 and no middle: his line at one side, and the floor left over makes the one up there open it */
     L('ppp'), /* 6 the rest: out, and in again over it; from here crust grows back */ L('pbt'), L('ttp'), L(), H('tpp'), /* 7 quick: crust grows back, and one place in the middle breathes */ L('tot'), L(), H('ppt'), /* 8 down to go up */
-    L(), L(), H('npp'), /* B who needs it first */ L(), L(), H('ppf'), /* 9 who can */ L('pbt'), L('ttp'), L(), H('qpp'), /* 10 all of it, and out */
+    L(), L(), H('npp'), /* B who needs it first */ L(), L('tpp'), H('mmm'), /* C he keeps it open: he copies me, and the ocelot sits down in it */ L(), L(), H('ppf'), /* 9 who can */ L('pbt'), L('ttp'), L(), H('qpp'), /* 10 all of it, and out */
   ],
   // stretch 10, by itself: all of it, and at stake
   last: [L('pbt'), L('ttp'), L(), H('qpp')],
@@ -32,6 +32,8 @@ export const RISE_WAYS: Readonly<Record<string, RiseRow['floors']>> = {
   copy: [L(), L(), H('mmm')],
   // A2, by itself: the mirror with no middle
   mirror: [L(), L('tpp'), L('tpp'), H('mmm')],
+  // C, by itself: he copies me, and the ocelot sits down in it and keeps it open
+  seat: [L(), L('tpp'), H('mmm')],
   // B, by itself: who needs it first
   chick: [L(), L(), H('npp')],
   // stretch 6, by itself, with a chimney before and after

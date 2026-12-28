@@ -300,7 +300,7 @@ test('THE REST: solid rock over the landing; out by the left, up a step or in tw
 });
 test('THE WHOLE LEVEL: each stretch ends in its own roof, each new thing once and in its order; the door is at the top', () => {
   const row = riseLayout('level').beats[0].rises![0], roofs: string[] = []; for (let f = 0; f < row.floors.length; f = sectionOf(row, f).roof) roofs.push(row.floors[sectionOf(row, f).roof - 1].cells);
-  assert.deepEqual(roofs, ['ttt', 'ppt', 'ttt', 'ppt', 'hpp', 'mmm', 'mmm', 'ppp', 'tpp', 'ppt', 'npp', 'ppf', 'qpp']); assert.equal(row.heals, row.rest! + 2);
+  assert.deepEqual(roofs, ['ttt', 'ppt', 'ttt', 'ppt', 'hpp', 'mmm', 'mmm', 'ppp', 'tpp', 'ppt', 'npp', 'mmm', 'ppf', 'qpp']); assert.equal(row.heals, row.rest! + 2);
   assert.equal(riseLayout('level').exit.floor, riseYs(row).at(-1));
 });
 test('JUST BESIDE HIS OWN HOLE a hop costs him nothing: he slides into it and is up; a hop further off breaks the next crust, as he means to; thrown, never', () => {
@@ -363,8 +363,29 @@ test('THE RUSH TAKES HIM TO ITS MIDDLE: whoever walks into his line with the thu
 });
 test('WHAT IS OUT OF THE PICTURE IS NOT DRAWN: every room he has done keeps its line, and at the top a frame costs no more than with the one line that is in it', () => {
   const { R } = play('level'), row = R.laid.row, ys = R.ys, ops = (run: ReturnType<typeof newRise>, f: number) => { let n = 0; const g = new Proxy({} as Record<string, unknown>, { get: (_, k) => (k === 'globalAlpha' ? 1 : k === 'createLinearGradient' ? () => ({ addColorStop: () => {} }) : () => { n++; }), set: () => true }) as unknown as CanvasRenderingContext2D; drawHeat(g, row, ys, run, false, 3, null, ys[f] - 700, ys[f] + 300); drawGlow(g, row, ys, run, 90, 3, ys[f] - 700, ys[f] + 300); return n; };
-  const all = newRise(row.floors.length), one = newRise(row.floors.length); all.since = one.since = 9; for (let f = 2; f < row.floors.length; f++) if (row.floors[f].up === RISE.high && row.floors[f - 1].up === RISE.low && row.floors[f - 2].up === RISE.low) { all.holes[f] = all.holes[f - 1] = 0; if (f === 33 || f === 36) one.holes[f] = one.holes[f - 1] = 0; }
+  const all = newRise(row.floors.length), one = newRise(row.floors.length); all.since = one.since = 9; for (let f = 2; f < row.floors.length; f++) if (row.floors[f].up === RISE.high && row.floors[f - 1].up === RISE.low && row.floors[f - 2].up === RISE.low) { all.holes[f] = all.holes[f - 1] = 0; if (f === 33 || f === 36 || f === 39) one.holes[f] = one.holes[f - 1] = 0; }
   assert.ok(all.holes.filter((c) => c === 0).length > 18); assert.ok(ops(one, 34) > 0); assert.equal(ops(all, 34), ops(one, 34));
+});
+test('HE KEEPS IT OPEN: the ocelot sits down in the first hole that is copied, however quick the second comes, and there it stays; a line under him, and up he goes, and Pokey after him; that hole never shuts again', () => {
+  type K = { open(h: unknown, f: number, c: number): void; seated: boolean };
+  for (const set of ['normal', 'easy'] as const) for (const gap of [0.1, 0.5, 1.6]) {
+    const { r, R, mid } = play('seat', set), k = R as unknown as K, h = (r.e as unknown as { pieceHost: unknown }).pieceHost, grace = () => { R.run.grace = 9; };
+    r.stand(mid(1), R.ys[0]); wait(r, 0.2); grace(); k.open(h, 1, 2); wait(r, gap); r.stand(mid(1), R.ys[1]); k.open(h, 2, 0); wait(r, 1.4); assert.deepEqual([R.cat.phase, R.cat.c, R.run.holes[3]], ['lid', 0, 0], `${set}, ${gap} s: mirrored`);
+    for (const c of [1, 0]) { r.stand(mid(1) + 40, R.ys[0]); k.open(h, 1, c); wait(r, 0.9); assert.ok(R.cat.c === 0 && R.run.holes[3] === 0 && !openAt(R.run, 3, 2 - c) || c === 1 && openAt(R.run, 3, 0), 'he keeps it'); }
+    assert.ok(until(r, 3, () => R.log.some((q) => q.what === 'pop'))); wait(r, 1); assert.equal(R.run.holes[3], 0); k.open(h, 1, 1); wait(r, 1.2); assert.equal(R.run.holes[3], 0, 'open for good');
+    k.open(h, 1, 0); r.stand(mid(1), R.ys[0]); wait(r, 0.3); assert.ok(until(r, 6, () => r.p.grounded && Math.abs(r.p.y - R.ys[3]) < 2, { left: r.p.x > mid(0) }), `${set}: through`);
+  }
+});
+test('HE KEEPS IT OPEN, and beside him it is rock: the line knocks, he gets up, the hole shuts, and the next first hole seats him anew; help moves him over to the line, and a hand that only stands in it is up', () => {
+  type K = { open(h: unknown, f: number, c: number): void; seated: boolean; short: number };
+  for (const set of ['normal', 'easy'] as const) for (const first of [0, 1]) {
+    const { r, R, mid } = play('seat', set), k = R as unknown as K, h = (r.e as unknown as { pieceHost: unknown }).pieceHost;
+    r.stand(mid(1), R.ys[0]); wait(r, 0.2); R.run.grace = 9; k.open(h, 1, first); wait(r, 1.4); assert.equal(R.cat.c, 2 - first); k.open(h, 2, 0); if (first) k.open(h, 1, 0); r.stand(mid(1), R.ys[0]);
+    assert.ok(until(r, 6, () => R.log.some((q) => q.what === 'wakes'), { left: r.p.x > mid(0) }), `${set}, first ${first}`); wait(r, 1.5); assert.deepEqual([k.seated, R.run.holes[3]], [false, -1]);
+    r.stand(mid(1), R.ys[0]); k.open(h, 1, 2); wait(r, 1.4); assert.deepEqual([R.cat.phase, R.cat.c], ['lid', 0], 'anew');
+    const b = play('seat', set), q = b.R as unknown as K; b.r.stand(b.mid(0), b.R.ys[0]); wait(b.r, 0.2); q.open((b.r.e as unknown as { pieceHost: unknown }).pieceHost, 1, 0); wait(b.r, 1.4); assert.equal(b.R.cat.c, 2); (b.R as unknown as { signed: boolean }).signed = true; q.short = 3;
+    assert.ok(until(b.r, 12, () => b.r.p.grounded && Math.abs(b.r.p.y - b.R.ys[3]) < 2), `${set}: helped up, ${b.R.log.map((e) => e.what).join(' ')}`);
+  }
 });
 test('ONE ROOF A THROW, though somebody else had opened it: he lands on it, with his cheer, and no crust over it is touched', () => {
   for (const set of ['normal', 'easy'] as const) for (const pad of [{}, { jump: true }, { right: true }]) {

@@ -1,7 +1,7 @@
 /**
  * EVERY HOLE LETS THE HEAT IN PLAYED ON THE BUILT PAGE WITH ONE FINGER (9-2; ENG-W5G; direct/riseHarness.ts), upright and sideways side by side, to the way out. Real touches, real time; a flick's thumb lifts
  * after 0.1 to 0.25 s. It reads where he is and where the holes are, so it proves a thumb can do it, not that a child will: `never` reads nothing but its clock (to and fro, a flick now and then).
- *   python3 tools/testlink/build.py --toy w92 && node tools/testlink/riseplay.mjs [out dir] [--upright | --sideways] [--two] (pictures at 2 px a point) [--paint] (the page in paint, --toy w92p) [--easy] [--split] (question by question) [--log] (all that happened) [--eager] (flicks into every stop) [--way one | two | ask | quick | down | friend | copy | rest | chick | last | mirror] (none: the whole level) [--hand sure | slow | late | child | never] (slow and late: 0.3 to 1 s behind at every step, the thumb on its way meanwhile)
+ *   python3 tools/testlink/build.py --toy w92 && node tools/testlink/riseplay.mjs [out dir] [--upright | --sideways] [--two] (pictures at 2 px a point) [--paint] (the page in paint, --toy w92p) [--easy] [--split] (question by question) [--log] (all that happened) [--eager] (flicks into every stop) [--way one | two | ask | quick | down | friend | copy | rest | chick | last | mirror | seat] (none: the whole level) [--hand sure | slow | late | child | never] (slow and late: 0.3 to 1 s behind at every step, the thumb on its way meanwhile)
  */
 import fs from 'node:fs';
 import http from 'node:http';
@@ -29,7 +29,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
   const S = () => page.evaluate(() => {
     const e = window.__toy?.engine?.(), h = e?.pieces?.find((q) => q.kind === 'rise'); if (!h) return null;
     const p = e.player, v = e.pieceHost.view;
-    return { X0: h.laid.row.x, gap: h.breath?.map((k) => ({ f: k.f, c: k.c, open: !!k.open })).sort((x, y) => Math.abs(x.f - h.at) - Math.abs(y.f - h.at))[0], beat: h.beat, flare: h.flare && { ...h.flare }, rest: h.laid.row.rest ?? -1, chick: h.chick?.phase, chickRow: h.laid.row.chick, age: Math.max(...h.run.age.filter((_, i) => h.run.holes[i] >= 0 && h.laid.row.heals), 0), ask: h.ask && { ...h.ask }, walls: h.laid.row.walls ?? [], cheers: h.cheers, easy: e.pieceHost.easy, t: e.gameTime, x: p.x - h.laid.row.x, y: p.y, g: p.grounded, vy: p.vy, hp: p.hp, ys: h.ys, at: h.at, holes: h.run.holes, steer: e.pieceHost.steer ?? 0, vx: Math.round(p.vx), stops: h.stops(), since: h.run.since, cold: h.run.cold, thrown: h.thrown, cat: h.cat.phase, catX: h.cat.x - h.laid.row.x, end: h.end && { ...h.end }, sits: h.heat.sits > 0, watches: h.stops() && !(h.heat.sits > 0), first: h.first ? h.first.t : -1, petals: h.log.filter((k) => k.what === 'petal').length, travels: !!e.travelLook, pink: h.heat.heat, smoke: h.smokes.map((k) => k.kind), kind: h.log.filter((k) => k.what === 'kind').length, cells: h.laid.row.floors.map((f) => f.cells), ups: h.laid.row.floors.map((f) => f.up), log: h.log.map((q) => q.what), view: { x: v.x, y: v.y, w: v.w, h: v.h, zoom: v.zoom } };
+    return { X0: h.laid.row.x, gap: h.breath?.map((k) => ({ f: k.f, c: k.c, open: !!k.open })).sort((x, y) => Math.abs(x.f - h.at) - Math.abs(y.f - h.at))[0], beat: h.beat, flare: h.flare && { ...h.flare }, rest: h.laid.row.rest ?? -1, chick: h.chick?.phase, chickRow: h.laid.row.chick, age: Math.max(...h.run.age.filter((_, i) => h.run.holes[i] >= 0 && h.laid.row.heals), 0), ask: h.ask && { ...h.ask }, walls: h.laid.row.walls ?? [], cheers: h.cheers, easy: e.pieceHost.easy, t: e.gameTime, x: p.x - h.laid.row.x, y: p.y, g: p.grounded, vy: p.vy, hp: p.hp, ys: h.ys, at: h.at, holes: h.run.holes, steer: e.pieceHost.steer ?? 0, vx: Math.round(p.vx), stops: h.stops(), since: h.run.since, cold: h.run.cold, seat: h.seated && h.cat.phase === 'lid' ? h.cat.c : h.seated ? -2 : -1, kept: !!h.kept, comes: !!h.copies, weak: h.run.weak, thrown: h.thrown, cat: h.cat.phase, catX: h.cat.x - h.laid.row.x, end: h.end && { ...h.end }, sits: h.heat.sits > 0, watches: h.stops() && !(h.heat.sits > 0), first: h.first ? h.first.t : -1, petals: h.log.filter((k) => k.what === 'petal').length, travels: !!e.travelLook, pink: h.heat.heat, smoke: h.smokes.map((k) => k.kind), kind: h.log.filter((k) => k.what === 'kind').length, cells: h.laid.row.floors.map((f) => f.cells), ups: h.laid.row.floors.map((f) => f.up), log: h.log.map((q) => q.what), view: { x: v.x, y: v.y, w: v.w, h: v.h, zoom: v.zoom } };
   });
   const cdp = await ctx.newCDPSession(page), tx = width * 0.4, ty = height * 0.8;
   let on = 0, n = 0;
@@ -43,7 +43,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
   let split = () => {};
   try {
     await page.goto(`http://127.0.0.1:${srv.address().port}/`);
-    if (way) { await page.getByRole('button', { name: 'Switch' }).click(); await page.getByRole('button', { name: { one: 'One chimney', two: 'Which two?', ask: 'Where? Ask up there', quick: 'Quick!', down: 'Down to go up', friend: 'Who can?', copy: 'He copies me', rest: 'The rest', chick: 'Who first?', last: 'The last one', mirror: 'And no middle' }[way] }).click(); await page.waitForTimeout(200); }
+    if (way) { await page.getByRole('button', { name: 'Switch' }).click(); await page.getByRole('button', { name: { one: 'One chimney', two: 'Which two?', ask: 'Where? Ask up there', quick: 'Quick!', down: 'Down to go up', friend: 'Who can?', copy: 'He copies me', rest: 'The rest', chick: 'Who first?', last: 'The last one', mirror: 'And no middle', seat: 'He keeps it open' }[way] }).click(); await page.waitForTimeout(200); }
     if (argv.includes('--easy')) { await page.getByRole('button', { name: 'Switch' }).click(); await page.getByRole('button', { name: 'Normal', exact: true }).click(); await page.waitForTimeout(200); if (await page.getByText('Normal', { exact: true }).count()) await page.getByRole('button', { name: 'Switch' }).click(); }
     let q; for (const end = Date.now() + 60000; !(q = await S()) || !q.g || q.t < 0.4; await wait(20)) if (Date.now() > end) throw new Error('it never starts');
     const t0 = q.t, hp = q.hp; await shot('start');
@@ -59,6 +59,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
       if (q.g && Math.abs(q.y - q.ys[top]) < 4) break;
       if (Date.now() > end) throw new Error(`${name}: ${cap} s and still at ${JSON.stringify({ ...q, log: q.log.slice(-12) })}`);
       if (q.hp < hpWas) { console.log(`  ${name}: a heart at ${(q.t - t0).toFixed(1)} s, floor ${q.at}, x ${Math.round(q.x)}, after ${q.log.slice(-4).join(' ')}`); await once(`heart-${q.at}`); } hpWas = q.hp;
+      if (q.seat >= 0) await once(`seat-${q.seat}`); if (q.log.at(-1) === 'wakes') await once('wakes');
       if (q.g && q.at > marks.at(-1).f && (q.at === top || ends(q.at))) marks.push({ t: q.t, n: q.log.length, f: q.at });
       // (how long nothing about him changed)
       if (Math.abs(q.x - lastX) > 6 || Math.abs(q.y - lastY) > 6) { lastX = q.x; lastY = q.y; lastT = q.t; } else if (q.t - lastT > longest) { longest = q.t - lastT; where = `floor ${q.at}, x ${Math.round(q.x)}, ${q.cat === 'none' ? '' : `cat ${q.cat}, `}chick ${q.chick}, ${q.sits ? 'sits, ' : ''}after ${q.log.slice(-4).join(' ')}`; }
@@ -114,6 +115,22 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
       if (argv.includes('--own') && hid && f === base && h1 >= 0 && h1 !== L && !own) { if (h2 !== h1) { if (await go(mid(h1), 14)) { await lift(); await flick(); await wait(500); } } else { own = 1; await lift(); await wait(1500); } continue; }
       // (fire: away from it, at once; a child a little later)
       if (q.flare && Math.abs(q.x - mid(q.flare.c)) < 74) { if (slow) await wait(slow * 0.6); await slide(q.flare.c === 0 ? 1 : q.flare.c === n - 1 ? -1 : q.x < mid(q.flare.c) ? -1 : 1); continue; }
+      // (he keeps it open: his first hole says where the ocelot sits down, and it must be the one on the right; then the line at the left. A child and a slow hand first do what the picture asks: left)
+      if (q.cells[roof - 1][0] === 'm' && q.cells[roof - 2][1] !== 't' && roof - sec.base === 3) {
+        const g = sec.base, low = q.holes[g + 1], up = q.holes[g + 2], W = (hand === 'child' || hand === 'slow') && !q.log.includes('wakes') ? 0 : 2;
+        if (!q.g) { if (q.thrown) await slide(q.vy > -650 && q.y < q.ys[roof] + 40 ? 1 : 0); continue; }
+        if (slow) await wait(slow * (0.4 + Math.random()));
+        if (q.comes || q.seat === -2) { await lift(); continue; }
+        const built = up === 0 && low === 0, sits = q.kept || q.seat >= 0, down = q.holes[f] >= 0 ? q.holes[f] : q.weak[f] >= 0 ? q.weak[f] : 0;
+        if (f === g) {
+          if (!sits) { if (await go(mid(W), 24)) { await lift(); await flick(); await wait(300); } continue; }
+          if (built) { await go(mid(0), 8); continue; }
+          if (up === 0 || low < 0) { if (await go(mid(up === 0 ? 0 : 2), 24)) { await lift(); await flick(); await wait(300); } continue; }
+          if (await go(mid(low), 16)) { await lift(); await flick(); await wait(70); await flick(low ? -1 : 1); await slide(low ? -1 : 1); await wait(330); } continue;
+        }
+        if (f === g + 1 && sits && up !== 0) { if (await go(mid(0), 24)) { await lift(); await flick(); await wait(300); } continue; }
+        await go(mid(down), 6); continue;
+      }
       // (the mirror with no middle: the line stands at the left; then down to the floor that is left over, and a hole in it at the right: the roof opens over the line; up again, and in)
       if (q.cells[roof - 1][0] === 'm' && q.cells[roof - 2][1] !== 't' && q.g) {
         const g = sec.base, low = q.holes[g + 1], made = q.holes[g + 2] === 0 && q.holes[g + 3] === 0, ready = made && q.holes[roof] === 0; await once(ready ? 'mirror-open' : made ? 'mirror-made' : 'mirror');

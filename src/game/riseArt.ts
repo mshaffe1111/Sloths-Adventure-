@@ -107,11 +107,11 @@ export function drawBack(ctx: G, row: RiseRow, ys: readonly number[]): void {
 }
 /** A THIN PLACE LETS THE DAY IN: where a high roof is thin in one or two places only, a little light falls from there down through the cracks, and lies on every floor under it. So held sideways, with the roof out
  *  of the picture, he still sees where (SCOUT-W7 flew up and saw it too late). Dust sinks in it; heat climbs. A place that is hidden (h) lets none through */
-export function drawDay(ctx: G, row: RiseRow, ys: readonly number[], run: RiseRun, base: number, roof: number, t: number): void {
+export function drawDay(ctx: G, row: RiseRow, ys: readonly number[], run: RiseRun, base: number, roof: number, t: number, /** the column somebody sits in: no light goes by him */ lid = -1): void {
   const f = row.floors[roof - 1];
   if (!f || f.up !== RISE.high || !/[pm]/.test(f.cells)) return;
   [...f.cells].forEach((k, c) => {
-    if (k !== 't' && k !== 'k' && k !== 'f' && !(k === 'm' && openAt(run, roof, c)) && !(k === 'n' && run.free)) return;
+    if (k !== 't' && k !== 'k' && k !== 'f' && !(k === 'm' && c !== lid && openAt(run, roof, c)) && !(k === 'n' && run.free)) return;
     const m = row.x + (c + 0.5) * RISE.w, Y = ys[roof] + RISE.thick, F = ys[base], g = ctx.createLinearGradient(0, Y, 0, F);
     g.addColorStop(0, 'rgba(238,240,250,.34)'); g.addColorStop(1, 'rgba(238,240,250,.15)'); ctx.fillStyle = g;
     ctx.beginPath(); ctx.moveTo(m - 20, Y); ctx.lineTo(m + 20, Y); ctx.lineTo(m + 38, F); ctx.lineTo(m - 38, F); ctx.closePath(); ctx.fill();

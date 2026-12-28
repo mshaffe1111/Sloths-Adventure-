@@ -19,7 +19,7 @@ const open = (set: 'normal' | 'easy') => { const r = chairToy(RISE_TOY, (s) => r
 /** the room as it is with these holes, and nothing tried in it yet: help is not what lets him out */
 function lay(r: RealPlay, R: RisePiece, base: number, holes: readonly number[], cold: number, at: number, c: number) {
   const k = R as unknown as Inside, q = R.run; q.holes.fill(-1); q.weak.fill(-1); q.age.fill(0); q.shuts = []; q.above = 0; q.free = false; q.let = 0; q.since = 9; q.last = -1; q.grace = 0; holes.forEach((h, i) => (q.holes[base + 1 + i] = h)); q.cold = cold;
-  Object.assign(k, { base, short: 0, tries: 0, hops: 0, alone: 0, tread: 0, hung: 0, net: null, under: -1, signed: false }); R.first = { t: 99, x: 0, y: 0, at: 0, floor: 0, cut: true }; R.ask = null; R.copies = null; R.thrown = false; R.flare = null; R.end = null; R.at = R.best = at; R.heat.heat = 0; R.heat.sits = 0; R.log.length = 0;
+  Object.assign(k, { base, short: 0, tries: 0, hops: 0, alone: 0, tread: 0, hung: 0, net: null, under: -1, signed: false }); R.first = { t: 99, x: 0, y: 0, at: 0, floor: 0, cut: true }; R.ask = null; R.copies = null; (R as unknown as { seated: boolean; kept: boolean }).seated = (R as unknown as { kept: boolean }).kept = false; R.thrown = false; R.flare = null; R.end = null; R.at = R.best = at; R.heat.heat = 0; R.heat.sits = 0; R.log.length = 0;
   for (const b of (R as unknown as { breath: Array<{ falls?: number }> }).breath) b.falls = 0;
   // (whoever sits in this room, where he sits as it begins)
   const row = R.laid.row, roof = sectionOf(row, base).roof, his = row.friend && row.friend.f === roof - 1; Object.assign(R.cat, { phase: 'none', t: 0, over: false, home: undefined }); (R as unknown as { nth: number }).nth = his ? row.cats?.length ?? 0 : (row.cats ?? []).findIndex((k) => k === roof - 1); if (his) (R as unknown as { befriend(): void }).befriend();
@@ -71,7 +71,7 @@ for (const set of ['normal', 'easy'] as const) test(`${set}: NOBODY WAITS FOR HI
       const been = new Map<string, number>(), so = (what: string, on: boolean) => { const t = on ? (been.get(what) ?? 0) + DT : 0; been.set(what, t); if (on) met.set(what, Math.max(met.get(what) ?? 0, t)); most = Math.max(most, t); if (t > WAITS && !bad.has(what)) bad.set(what, `floors ${base}-${roof}, line at ${c}, he on ${f} at ${x} px`); };
       for (let t = 0, busy = 0; t < 9 && t - busy < 1.2; t += DT) {
         r.frame({}); const line = (g: number, k: number) => R.run.holes[g] === k && R.run.holes[g - 1] === k && R.run.cold !== k;
-        for (const p of ['comes', 'stuck', 'lid', 'flies'] as const) so(`the ocelot ${p}`, R.cat.phase === p);
+        for (const p of ['comes', 'stuck', 'lid', 'flies'] as const) so(`the ocelot ${p}`, R.cat.phase === p && !(p === 'lid' && roof === row.seat && !line(roof - 1, R.cat.c))); /* (in the hole somebody made him he may sit as long as he likes: he waits for nobody, till a line stands under him) */ so('he gets up', roof === row.seat && R.cat.phase === 'waits');
         so('the ocelot over his line', R.cat.phase === 'friend' && line(row.friend!.f, row.friend!.c)); so('the little one over its line', R.chick?.phase === 'sits' && line(row.chick!.f, row.chick!.c)); so('the little one in it', R.chick?.phase === 'in' || R.chick?.phase === 'flies');
         so('he who copies', !!R.copies); so('the answer on its way', !!R.ask && !R.log.some((q) => q.what === 'shows')); so('the ring on its way', R.end?.phase === 'crack' || R.end?.phase === 'lies'); if ([...been.values()].some((q) => q > 0)) busy = t;
       }

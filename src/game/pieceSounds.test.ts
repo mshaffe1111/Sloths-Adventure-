@@ -75,7 +75,7 @@ const SAYS: ReadonlyArray<readonly [piece: string, word: Word, n: number, why: s
   ['twoBodiesPiece', 'Knock', 1, 'it sits (was a landing rock)'],
   ['waysPiece', 'Knock', 3, 'a stone is out, it is shut, the door (were a landing rock)'],
   // World 9 (ENG-W5G, 12-25: gray sketch, chosen by what they say; no ear has judged them on the page yet)
-  ['risePiece', 'Knock', 4, 'his head at a crust, each time; it breaks, with its own crumble; the ocelot sticks fast; and bumps his head on the last floor'],
+  ['risePiece', 'Knock', 5, 'his head at a crust, each time; it breaks, with its own crumble; the ocelot sticks fast; and bumps his head on the last floor; and whoever copies him knocks on a roof the ocelot sits in, and nothing gives'],
   ['risePiece', 'RockWarn', 2, 'the last floor cracks and holds: the grit; and the last chimney growls before it catches fire: a warning, as the recording says'],
   ['risePiece', 'Bounce', 2, 'pop: the ocelot leaves his hole; and he catches Pokey, who falls on him, and throws him up: soft and round'],
   // World 8 (8-4's gray level, DIRECT-68: chosen by what this list says of each recording, NOT by ear yet)
