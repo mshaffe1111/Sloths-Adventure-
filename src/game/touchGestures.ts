@@ -229,6 +229,8 @@ export const TUNING = {
    * speed (px per ms) or more, that goes up at least this far for each px across (0.6: up to about 59 degrees over), within this long
    */
   riseSpeed: 0.35,
+  /** … or, risen as far as jumpDy, at this speed over its last moments: any thumb's */
+  slowRise: 0.15,
   riseSlant: 0.6,
   riseMs: 220,
   /** with nothing to kick, a quick flick that rises at least this far for each px across is a jump (0.4: up to about 68 degrees over) */
@@ -1414,7 +1416,7 @@ export class TouchGestures {
     // and its flick up then never got back above where it was planted, so the jump was eaten, QA v200 at 5-3's steps)
     const q = this.riseFrom(f);
     const quick = !f.jumped && !this.duckOn && q.rise >= (air ? jdy : TUNING.groundJumpPx) && q.speed >= TUNING.riseSpeed && q.rise >= Math.abs(q.across) * TUNING.riseSlant && ropeUp;
-    if (dyJ < -jdy && !f.jumped && (vUp >= 0.15 || dyJ < -jdy * 2) && ropeUp) {
+    if (dyJ < -jdy && !f.jumped && (vUp >= TUNING.slowRise || dyJ < -jdy * 2) && ropeUp) {
       // (with the lean of its rise, as the quick flick below: a hop off a rope or a let-go goes the way it leaned, CT-21)
       this.fireJump(f, air, q.rise > 0 ? this.leanOf(q.across, q.rise) : 0);
     } else if (quick) {
@@ -1712,7 +1714,9 @@ export class TouchGestures {
     // (and a lone one, that nobody can tell yet from one about to steer: it does both. It was waited for, and one that went over at once ran and never jumped, READ-1; clearly up only: a slanted one is `due`. With something near enough to kick nothing is: a kick's stroke rises too, as it begins)
     if (!lifting && !this.env?.air() && !this.vine() && !this.rope()) {
       const q = this.riseFrom(f), lone = f.role === 'pending' && !this.mover();
-      const up = q.rise >= TUNING.groundJumpPx && q.speed >= TUNING.riseSpeed, over = Math.abs(q.across);
+      // (the other thumb of one that steers: as high, and as slow, as that one's own flick may be; steer's jumpDy. READ-2 and the lead, 12-28: it was asked for twice the haste, and four flicks in ten were lost)
+      const high = !lone && q.rise >= TUNING.jumpDy && this.recent(f).my / this.recent(f).ms <= -TUNING.slowRise;
+      const up = high || (q.rise >= TUNING.groundJumpPx && q.speed >= TUNING.riseSpeed), over = Math.abs(q.across);
       if (up && q.rise >= over * (lone ? TUNING.loneSlant : TUNING.riseSlant)) {
         this.fireJump(f, false, this.leanOf(q.across, q.rise));
         return true;
