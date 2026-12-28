@@ -170,6 +170,8 @@ import { stageClock, type StageClock } from './clock.ts';
 import { moveRide } from './ridePlay.ts';
 /** how far inside a bank's end the water drawn over him stays (its painted face leans up to about this far) */
 const ZONE_INSET = 14;
+/** he stands before a vine when he is no further beside it than half his width (px): the touch of a lean is no leap away from it there (ENG-W5D, 12-28) */
+const BEFORE_VINE = 22;
 /** a glowworm laid awake (the cave mouth's) is drawn as one awake this long (s): past its first wave, hanging lit */
 const GLOW_AWAKE_AGE = 60;
 import { drawLadder, drawLily, drawLogComing, drawRiverFoam, drawRiverLog, drawRiverTailEnd, TAIL_END, drawReedClump, drawRiverWater, drawSafeRiverOver, safeLogLine, riverWaterOutline, drawW2Cage, drawW2Decor, drawW2Lift, riverArtReady, RIVER_UNDER_BANK, w2Sheet, deepFillFoot, riverPaintFoot } from './riverArt.ts';
@@ -2723,6 +2725,7 @@ export class GameEngine {
       this.input.onRope = !!p.hanging && !ownRoof;
       this.input.onNet = p.netId !== undefined;
       this.input.onDug = !!p.dugHold;
+      { const v = this.nearTreeVine; this.input.atVine = !!v && p.grounded && !p.climbing && !v.straight && p.y > v.topY + 14 && Math.abs(v.x - p.x) < BEFORE_VINE; } // (ENG-W5D)
     }
     // (in a spire door's mouth Up goes in, never jumps: the vine rule, spire/spireDoor.ts; read by the touch layer, the keys and the stick)
     if (this.spire?.doors?.length) {
@@ -3229,7 +3232,9 @@ export class GameEngine {
       const st = this.input.state;
       const steer = st.left ? -1 : st.right ? 1 : 0;
       const lean = this.upIntent > 0 ? (st.jumpLean ?? 0) : 0;
-      const aimedAway = toward !== 0 && (lean === -toward || steer === -toward);
+      // (he stands before it, to any eye: a flick that leans away a little is a thumb's, and one that leans well over is a leap; READ-2 and the lead, 12-28: one flick in seven at a vine's foot was a hop)
+      const before = p.grounded && Math.abs(nearTreeVine.x - p.x) < BEFORE_VINE && !st.jumpSlant;
+      const aimedAway = toward !== 0 && ((lean === -toward && !before) || steer === -toward);
       const movingToward = toward !== 0 && p.vx * toward > 20;
       wantGrab = p.grounded ? !aimedAway : movingToward || !aimedAway;
       // (one beside a place he jumps about in: only straight up, READ-1 on 7-4)

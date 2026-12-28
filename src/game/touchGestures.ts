@@ -362,6 +362,11 @@ export interface GestureEnv {
   onNet?(): boolean;
   /** he holds a wall of a hall he dug (dugHall.ts): the way on lies round its foot and along its roof as often as up it, so a plain push sideways counts (sidePush) */
   onDug?(): boolean;
+  /**
+   * he stands on the ground before a vine he could climb, no further beside it than half his width. A stroke that goes more up than across is no run there
+   * (READ-2 and the lead, 12-28: a slanted flick was read as a step away from it)
+   */
+  atVine?(): boolean;
   /** who owns the thumbs now (thumbs.ts), or null: while somebody does, every finger is its and nothing here is said */
   thumbs?(): ThumbReader | null;
   /**
@@ -488,6 +493,10 @@ export class TouchGestures {
   /** refined controls are on and he is on a vine or trunk: vertical slides climb */
   private vine(): boolean {
     return !!this.env?.refined?.() && !!this.env.onVine?.();
+  }
+  /** refined controls are on and he stands before a vine (GestureEnv.atVine) */
+  private before(): boolean {
+    return !!this.env?.refined?.() && !!this.env.atVine?.();
   }
   /** refined controls are on and he holds a climbable net */
   private net(): boolean {
@@ -1319,6 +1328,9 @@ export class TouchGestures {
       else dx = this.settles(f, dx);
     }
     if (f.curl) f.curl = this.curls(f, this.now);
+    // (before a vine: more up than across is no run)
+    const foot = this.heldDir === 'none' && !this.vine() && !this.duckOn && this.before() ? this.rises(f) : 0;
+    if (foot) dx = Math.max(-TUNING.moveDead, Math.min(TUNING.moveDead, dx));
     if (f.curl) this.setDir('none');
     else if (this.heldDir === 'none') this.setDir(dx > TUNING.moveDead ? 'right' : dx < -TUNING.moveDead ? 'left' : 'none');
     else if (this.heldDir === 'right') this.setDir(dx < stop ? (dx < -TUNING.moveDead ? 'left' : 'none') : 'right');
@@ -1421,6 +1433,11 @@ export class TouchGestures {
         f.tr = f.y;
       } else if (f.y > f.tr) f.tr = f.y;
     }
+  }
+  /** its stroke since it last lay still goes more up than across (1) */
+  private rises(f: Finger): 0 | 1 {
+    const rise = f.ly - f.y;
+    return rise < 6 || rise < Math.abs(f.x - f.lx) ? 0 : 1;
   }
   private duckOn = false;
   private wasStill = false;

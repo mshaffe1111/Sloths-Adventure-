@@ -11,6 +11,8 @@ const LOST: Record<string, number> = {
   'he runs: a swipe': 0,
   'he jumps: a sloppy flick up': 4,
   'he jumps: a resting thumb pulls up': 0,
+  'he takes the vine he stands at: a sloppy flick up': 2,
+  'he runs from a vine he stands at: a slanted swipe': 4,
   'he lets go: a quick flick up and over': 14,
   'he lets go: a resting thumb pulls up and over': 6,
   'he lets go of a liana: a quick flick up and over': 34,
