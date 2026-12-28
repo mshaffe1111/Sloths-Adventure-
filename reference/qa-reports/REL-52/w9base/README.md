@@ -30,9 +30,11 @@ In your own checkout, on your own branch, everything committed; the word at the 
 
 | | types | live levels against main (102, 4 layouts, Normal and Easy) | tests | its painted toy page |
 |---|---|---|---|---|
-| 9-1 | yes | 102 the same | see the last lines | w91p green |
+| 9-1 | yes | 102 the same | 78 files, none red | w91p green |
 | 9-2 | yes | 102 the same | 81 files, none red, levels.test.ts whole among them | w92p green |
-| 9-8 | yes | see the last lines | see the last lines | w98p green |
+| 9-8 | yes | 101 the same; the other is 9-8 itself, in its real place now | 91 files, three red, and the same three are red on the lane's own 349bf723c9 | w98p green |
+
+**9-8's three reds, the lane's own** (9-8 took its real place): helpVoice.test.ts 3 (its list of levels whose card says their own end lacks 9-8), wayside.test.ts 6 (a plant or payoff on 9-8's old signs), zones.test.ts 7 (9-8 lays no geyser: World 9's own kind).
 
 Tests: every test file that main or the lane changed since 0.10.28, and levels.test.ts, stripInk, dressLoad, stageBackdrops. They ran on the joins before the last commit of each, which changes only the toy page's list (its own tests, 18, green after). The command was tried on each lane's newest push at 10:24 PM ET, 12-27, types clean after it.
 NOT RUN: the whole suite, draw check, clip check, paint check.
