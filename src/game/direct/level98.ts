@@ -40,7 +40,7 @@ const KNOTS = [
 const FROM: Record<Way98, number> = { whole: 0, turn: 1, hop: 2, cords: 3, row: 4, throw: 5, shaft: 7, slide: 8, round: 10, under: 11, stair: 12, run: 13, all: 15, last: 16 };
 /** its lanterns, by name: a gate says which it wants */
 const LAMPS = {
-  /* (the first gates are lessons: what lights their lamps stays by them, and he has two seconds) */ way: { x: 80, y: FIRST - 60, keeps: true as const, looks: 0.9 }, behind: { x: 358, y: TURN - 40, looks: 0.9 }, high: { x: 84, y: HOP - 172, near: 52, looks: 0.7 },
+  /* (the first gates are lessons: what lights their lamps stays by them, and he has two seconds) */ way: { x: 80, y: FIRST - 60, keeps: true as const, looks: 0.9 }, behind: { x: 358, y: TURN - 40, /* (who waited under it sees his gate go up, and has time to go) */ looks: 1.8 }, high: { x: 84, y: HOP - 172, near: 52, looks: 0.7 },
   pull: { x: 392, y: CORDS - 128, near: 54, cord: 46 }, low1: { x: 232, y: CORDS - 18, near: 14, cord: 20 }, low2: { x: 156, y: CORDS - 18, near: 14, cord: 20 },
   one: { x: 170, y: ROW - 172, near: 52 }, other: { x: 336, y: ROW - 172, near: 52 },
   climb1: { x: 104, y: SHAFT - 150, near: 72, burns: 12 }, climb2: { x: 396, y: SHAFT - 252, near: 72, burns: 12 }, climb3: { x: 104, y: SHAFT - 354, near: 72, burns: 12 }, climb4: { x: 396, y: SHAFT - 456, near: 72, burns: 12 }, climb5: { x: 104, y: SHAFT - 558, near: 72, burns: 12 },

@@ -112,11 +112,13 @@ test('IT LOOKS INTO THE LAMP: once it has had him on this storey, it stays by th
 });
 
 test('A SHY KNOT: what comes out of it sits down there, however long he takes; he goes over it, and it goes on; caught there, it is shy again; gone over once, never again from that knot', () => {
-  const shy: BehindRow = { ...ROW, knots: [{ x: 600, floor: F, shy: true }, { x: 1900, floor: F }], gates: [] };
+  // (no lantern on his way: one he had been by, it would come along to light)
+  const shy: BehindRow = { ...ROW, knots: [{ x: 600, floor: F, shy: true }, { x: 1900, floor: F }], lanterns: [{ x: 1200, y: F - 40 }], gates: [] };
   const p = play(shy), left = () => { for (let x = 600; x > 330; x -= 9.3) p.go(him(x, F, { facing: -1 })); }, over = (from: number, to: number) => { const n = Math.round(0.7 / DT); for (let k = 1; k <= n; k++) p.go(him(from + ((to - from) * k) / n, F - Math.sin((Math.PI * k) / n) * 110, { grounded: k === n, facing: 1 })); };
   const go = () => { p.stand(600, 0.2); left(); p.stand(330, 0.3); for (let k = 0; k < 60 && p.b.shyT < 0; k++) p.go(him(330)); };
   go(); assert.equal(saw(p.all, 'waits'), 1); const at = p.b.it!.x;
   p.stand(330, 9); assert.ok(p.b.it!.x === at && Math.abs(at - 600) < 45, 'it sits there, beside its knot');
+  assert.ok(saw(p.all, 'stirs') >= 3, 'and stirs now and then');
   // (he runs into it: caught, and next time it sits there again)
   p.walk(330, at + 2); assert.ok(saw(p.all, 'zing') > 0); p.b.back();
   go(); assert.equal(saw(p.all, 'waits'), 2); const z = saw(p.all, 'zing');
@@ -134,9 +136,9 @@ test('A SHY KNOT lets nothing out in his face: he comes running back at it just 
   const row: BehindRow = { ...ROW, knots: [{ x: 600, floor: F, shy: true }, { x: 1900, floor: F }], gates: [] }, p = play(row);
   p.stand(600, 0.2); p.walk(600, 760); p.stand(760, 0.7); p.walk(760, 420); p.stand(420, 0.6);
   assert.equal(saw(p.all, 'zing'), 0); assert.equal(saw(p.all, 'comes'), 1);
-  // (he stands near it: nothing; he steps back: it is out, and sits)
-  const q = play(row); q.stand(600, 0.2); q.walk(600, 700); q.stand(700, 6); assert.equal(saw(q.all, 'comes'), 0);
-  q.walk(700, 860); q.stand(860, 1); assert.equal(saw(q.all, 'waits'), 1); assert.equal(saw(q.all, 'zing'), 0);
+  // (he only runs about near it: nothing yet. He stands there, near as he is: it is out in two seconds, and sits before him. It kept him waiting for as long as he liked till 12-28)
+  const q = play(row); q.stand(600, 0.2); for (let k = 0; k < 6; k++) { q.walk(k ? 660 : 600, 730); q.walk(730, 660); } assert.equal(saw(q.all, 'comes'), 0);
+  q.stand(700, 2); assert.equal(saw(q.all, 'comes'), 1); assert.equal(saw(q.all, 'waits'), 1); q.stand(700, 6); assert.equal(saw(q.all, 'zing'), 0);
 });
 
 test('WHILE IT STANDS IN THE LANTERN IT HAS LIT it does nothing to him: he may run through there; as it goes on, it is what it was', () => {

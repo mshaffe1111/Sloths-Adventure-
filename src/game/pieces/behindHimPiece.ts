@@ -57,6 +57,8 @@ export class BehindHimPiece implements StagePiece {
   private seed = 1;
   /** a seesaw has thrown him: so long no end holds him (s) */
   private thrown = 0;
+  /** what sits before him has stirred (s left) */
+  private stirT = 0;
   private plats: Platform[] = [];
   /** the cloth his way is sewn on */
   readonly cloth: ThreadCloth | null;
@@ -114,6 +116,8 @@ export class BehindHimPiece implements StagePiece {
       // (it answers, but it was too soon, or he has no thread: stone on iron, and a wisp)
       else if (e.what === 'dull') { this.swing[e.lantern] = 0.7; sound.playStoneClick(); const l = this.hung(e.lantern); this.wisps.push({ x: l.x, y: l.y - 8, t: 0.9 }); }
       else if (e.what === 'waits') sound.playPuzzle('hum');
+      // (it still sits there before him: it stirs, he is not forgotten)
+      else if (e.what === 'stirs') { this.stirT = 0.5; sound.playPuzzle('hum'); const z = it.it!; for (let k = 0; k < 5; k++) this.spray(z.x, z.y - 9, 70); }
       else if (e.what === 'lights') { this.once[e.lantern] = true; this.swing[e.lantern] = 1; this.since[e.lantern] = 0; sound.playPuzzle('chime'); }
       else if (e.what === 'glints') { this.glint[e.lantern] = 0; this.back[e.lantern] = false; }
       else if (e.what === 'holds') { sound.playPuzzle('knot'); if (it.it) { for (let k = 0; k < 7; k++) this.spray(it.it.x, it.it.y - BEHIND.up, 90); } }
@@ -131,6 +135,9 @@ export class BehindHimPiece implements StagePiece {
         return;
       }
     }
+    this.stirT = Math.max(0, this.stirT - dt);
+    // (at once as he leaves the knot it kindles there, and throws sparks till it is out: it is coming)
+    if (it.coming > 0 && !it.rests && Math.floor(it.t * 7) !== Math.floor((it.t - dt) * 7)) this.spray(it.home.x, it.home.floor - BEHIND.up, 40 + 50 * it.coming);
     this.thrown = Math.max(0, this.thrown - dt);
     this.seats(host, this.thrown <= 0);
     if (this.winds >= 0 && this.winds < WINDS) { this.winds += dt; p.vx = 0; }
@@ -478,7 +485,7 @@ export class BehindHimPiece implements StagePiece {
       ctx.fillStyle = C.hot; ctx.beginPath(); ctx.arc(q.x, yy, BEHIND.r * z, 0, 7); ctx.fill(); return;
     }
     // (it has stopped before him: low on the floor, small, and it looks up at him)
-    if (it.shyT >= 0) { const low = q.y - 9 - 2 * Math.abs(Math.sin(host.t * 7)); this.glow(ctx, q.x, low, 24 + 3 * Math.sin(host.t * 9), 0.85); if (this.painted) { this.fire(ctx, q.x, low, 0.72, host.t); return; } ctx.fillStyle = C.hot; ctx.beginPath(); ctx.arc(q.x, low, BEHIND.r * 0.75, 0, 7); ctx.fill(); return; }
+    if (it.shyT >= 0) { const low = q.y - 9 - 2 * Math.abs(Math.sin(host.t * 7)) - 12 * Math.sin(Math.PI * this.stirT * 2); this.glow(ctx, q.x, low, 24 + 3 * Math.sin(host.t * 9) + 26 * this.stirT, 0.85); if (this.painted) { this.fire(ctx, q.x, low, 0.72, host.t); return; } ctx.fillStyle = C.hot; ctx.beginPath(); ctx.arc(q.x, low, BEHIND.r * 0.75, 0, 7); ctx.fill(); return; }
     // (it waits while he rests: small, and it breathes)
     if (it.rests) this.glow(ctx, q.x, y, 24 + 5 * Math.sin(host.t * 3), 0.7); else this.glow(ctx, q.x, y, 34 + 4 * Math.sin(host.t * 31) + 60 * this.swells, 0.95);
     const big = 1 + 1.5 * this.swells;

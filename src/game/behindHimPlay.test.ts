@@ -59,6 +59,37 @@ test('THE SHAFT LETS NOBODY FALL FROM ITS TOP (the lead, 12-28: nine catches the
   assert.ok(r.p.grounded && r.p.y === S98.over && r.p.x > X + 300, `he runs back and stands before the step: ${Math.round(r.p.x - X)}`);
 });
 
+test('NOBODY STANDS FOUR SECONDS WITHOUT AN ANSWER (READ-2 and the lead, 12-28: he waited under the lantern, the right thing, and nothing came for 50 s): at every knot, from every spot of its floor he can walk to and stand on, it is out within three seconds, and after that something happens every four till it has him; and under a dark lantern it comes and lights it', () => {
+  const X = S98.x0, knots = open('whole', 'normal').q.row.knots, asked = knots.map(() => 0); let longest = 0;
+  for (const set of ['normal', 'easy'] as const) for (let k = 0; k < knots.length; k++) for (let x = 24; x <= 476; x += k === 1 ? 10 : 28) {
+    const { r, q } = open('whole', set), K = knots[k], here = () => Math.abs(r.p.y - K.floor) < 90;
+    if (Math.abs(X + x - K.x) < 40) continue;
+    q.it.knot = k; q.it.back(); q.it.afar = false; r.stand(K.x, K.floor); for (let i = 0; i < 6; i++) r.frame({});
+    const n0 = q.told.length, since = () => q.told.slice(n0);
+    // (the last knot stands between a gate and a stone: over that he hops)
+    if (k === knots.length - 1 && x > 380 && x < 440) r.stand(X + x, K.floor);
+    for (let i = 0; i < 60 && Math.abs(r.p.x - X - x) > 14 && here(); i++) r.frame({ [X + x > K.x ? 'right' : 'left']: true });
+    if (Math.abs(r.p.x - X - x) > 16 || !here()) continue;
+    asked[k]++;
+    const lamp = q.row.lanterns.findIndex((l) => !l.wicks && !l.rides && !l.bud && !l.cord && l.y > K.floor - 60 && l.y < K.floor && Math.abs(l.x - r.p.x) < 42), from = q.it.t;
+    let last = from, silent = 0;
+    for (let i = 0; i < 30 * 14 && !q.it.count.zings; i++) { r.frame({}); const t = since().at(-1)?.t ?? from; if (t > last) last = t; silent = Math.max(silent, q.it.soft && q.it.it ? 0 : q.it.t - last); }
+    const out = (since().find((e) => e.what === 'comes')?.t ?? 99) - from, at = `${set}, knot ${k}, he stands at ${x}`;
+    assert.ok(out < 3, `${at}: it is out after ${out.toFixed(1)} s`); assert.ok(silent < 4, `${at}: nothing for ${silent.toFixed(1)} s`);
+    if (lamp >= 0) { const lit = (since().find((e) => e.what === 'lights' && e.n === lamp)?.t ?? 99) - from; assert.ok(lit < 4, `${at}, under lantern ${lamp}: lit after ${lit.toFixed(1)} s`); }
+    longest = Math.max(longest, out, silent);
+  }
+  assert.ok(asked.every((n) => n >= 2), `spots asked, knot by knot: ${asked}`);
+  // (READ-2's other one: to the gate, to the lantern, back to the gate, and there he waits: it goes his way, by the lantern, and the gate goes up)
+  for (const set of ['normal', 'easy'] as const) {
+    const { r, q } = open('turn', set), go = (x: number) => { for (let i = 0; i < 90 && Math.abs(r.p.x - X - x) > 12; i++) r.frame({ [X + x > r.p.x ? 'right' : 'left']: true }); };
+    go(210); for (let i = 0; i < 10; i++) r.frame({});
+    const gate = q.row.gates.findIndex((g) => g.floor === S98.turn), n0 = q.told.length;
+    go(110); go(340); if (!q.it.it) go(110); const t = q.it.t; let i = 0; for (; i < 30 * 8 && q.up[gate] < 1 && !q.it.count.zings; i++) r.frame({});
+    assert.ok(q.up[gate] >= 1 && q.it.t - t < 6, `${set}: the gate after ${(q.it.t - t).toFixed(1)} s, ${q.told.slice(n0).map((e) => e.what).join(' ')}`);
+  }
+});
+
 test('WHO FALLS BACK GETS UP AGAIN, below every knot, at every hole of its floor, whether he had come by the knot up there or not (the lead, 12-28: he had not, what follows him waited up there, and he hopped under dead buds for good)', () => {
   const S = level98('normal').beats[0].floors!, X = S98.x0, knots = open('whole', 'normal').q.row.knots; let asked = 0;
   for (const set of ['normal', 'easy'] as const) for (const by of [false, true]) for (let k = 1; k < knots.length; k++) for (const x of [36, 60, 100, 404, 440, 464]) {
@@ -93,9 +124,10 @@ test('he stands still on every storey: a breath, and he is at the last knot agai
     for (let k = 0; k < 9; k++) r.frame({ [way === 'all' || way === 'shaft' || way === 'round' /* (at their right the way he came up by lies open) */ ? 'left' : 'right']: true });
     let n = 0;
     for (; n < 90 && !q.it.count.zings; n++) r.frame({});
-    // (beside a knot that teaches him, or one whose light follows him closer, nothing comes out at his heels at all)
-    if (q.row.knots[q.it.knot].shy || q.row.knots[q.it.knot].nearer) { assert.equal(q.it.count.zings, 0, way); assert.equal(q.it.it, null, way); continue; }
-    assert.ok(n / 30 > 1 && n / 30 < 1.6, `${way}: it had him after ${(n / 30).toFixed(2)} s`);
+    // (beside a knot that teaches him it is out in time too, and sits before him: it does him nothing till he runs into it)
+    if (q.row.knots[q.it.knot].shy) { assert.equal(q.it.count.zings, 0, way); assert.ok(q.it.it && q.it.shyT >= 0, `${way}: it sits there`); continue; }
+    // (nor does one whose light follows him closer come out at his heels: it lets him go first, for a second and a half)
+    assert.ok(n / 30 > 1 && n / 30 < (q.row.knots[q.it.knot].nearer ? 2.2 : 1.6), `${way}: it had him after ${(n / 30).toFixed(2)} s`);
     for (let k = 0; k < 40; k++) r.frame({});
     assert.ok(Math.abs(r.p.x - K.x) < 3 && Math.abs(r.p.y - K.floor) < 3, `${way}: at (${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)}), the knot at (${K.x}, ${K.floor})`);
     assert.ok(hearts > 0); assert.equal(heartsOf(r), hearts);
