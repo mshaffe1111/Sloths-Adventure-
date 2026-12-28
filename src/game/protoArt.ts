@@ -1552,10 +1552,10 @@ export function soilOutline(w: number, p: Platform, open: BankOpen, viewBottom: 
   }
   // (World 9's open rock ends in broken columns: openRock.ts)
   if (openRock() && !slim) {
-    const stone = brokenColumns(xl, xr, edge), yL = stone.line[0][1], yR = stone.line[stone.line.length - 1][1];
-    // (each side down to its own last column's corner, no further: it left a thin spur there)
-    const all: Array<[number, number]> = [L[0], ...R.filter((q) => q[1] < yR), ...stone.line.slice().reverse()];
-    for (let i = L.length - 1; i >= 0; i--) if (L[i][1] < yL) all.push(L[i]);
+    // (the columns end where the two sides are a little over them, and each side goes straight down to its last column: they ended at the block's full width, and where a side had drawn in, the corner stood out as a spur)
+    const near = (side: ReadonlyArray<[number, number]>, x: number) => side.filter((q) => q[1] < edge(x) - 44), Ln = near(L, xl), Rn = near(R, xr), x0 = Ln.length > 1 ? Ln[Ln.length - 1][0] : xl, x1 = Rn.length > 1 ? Rn[Rn.length - 1][0] : xr;
+    const stone = brokenColumns(x0, x1, edge), all: Array<[number, number]> = [L[0], ...(Rn.length > 1 ? Rn : R.filter((q) => q[1] < stone.line[stone.line.length - 1][1])), ...stone.line.slice().reverse()], left = Ln.length > 1 ? Ln : L.filter((q) => q[1] < stone.line[0][1]);
+    for (let i = left.length - 1; i >= 0; i--) all.push(left[i]);
     return { pts: all, x0: Math.min(...L.map((q) => q[0])), x1: Math.max(...R.map((q) => q[0])), bottom, under: { xl, xr, edge }, stone };
   }
   const under: Array<[number, number]> = [];
