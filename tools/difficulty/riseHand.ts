@@ -13,7 +13,7 @@ import type { Pad, RealPlay } from '../../src/game/realPlay.ts';
 import { riseHand, riseState } from '../engine/risePilot.mjs';
 
 export type Who92 = 'sure' | 'child' | 'slow' | 'never';
-export interface Play92 { out: boolean; at: string; seconds: number; hearts: number; /** the longest he stood where he was (s), and where */ still: number; stillAt: string; /** each room: the floor it begins on, and its seconds */ rooms: Array<[number, number]> }
+export interface Play92 { out: boolean; at: string; seconds: number; hearts: number; /** flicks in an open shaft that did not lift him: none may there be */ flat: string[]; /** the longest he stood where he was (s), and where */ still: number; stillAt: string; /** each room: the floor it begins on, and its seconds */ rooms: Array<[number, number]> }
 export function play92(s: Setting, who: Who92 = 'sure', seed = 1, cap = 420, onFrame?: (r: RealPlay) => void): Play92 {
   const r = chairToy(RISE_TOY, (q) => riseLayout('level', q), s), e = r.e as unknown as { statHeartsLost: number; gameTime: number };
   let z = (seed * 7919) | 0; const rnd = () => { z = (z + 0x6d2b79f5) | 0; let t = Math.imul(z ^ (z >>> 15), 1 | z); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -32,13 +32,14 @@ export function play92(s: Setting, who: Who92 = 'sure', seed = 1, cap = 420, onF
     const g = hand.look(q); for (let v = g.next(); !v.done; ) v = g.next(v.value);
   }
   rooms.push([base, Math.round((frames - from) / 3) / 10]);
-  return { out: there(), at: `floor ${q.at}, x ${Math.round(q.x)}`, seconds: frames / 30, hearts: e.statHeartsLost, still: longest, stillAt, rooms };
+  return { out: there(), at: `floor ${q.at}, x ${Math.round(q.x)}`, seconds: frames / 30, hearts: e.statHeartsLost, flat: hand.flat, still: longest, stillAt, rooms };
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; }, n = Number(arg('--runs') ?? 8);
   for (const w of (arg('--who') ? [arg('--who')] : ['sure', 'child', 'slow']) as Who92[]) for (const s of (arg('--setting') ? [arg('--setting')] : ['normal', 'easy']) as Setting[]) {
     const all = Array.from({ length: n }, (_, i) => play92(s, w, i + 1)), t = all.map((q) => q.seconds).sort((a, b) => a - b), last = [...all].sort((a, b) => b.still - a.still)[0];
     console.log(`${w} ${s}: out ${all.filter((q) => q.out).length} of ${n}, ${t[0].toFixed(0)} to ${t[n - 1].toFixed(0)} s, the middle one ${t[n >> 1].toFixed(0)}; hearts ${all.reduce((a, q) => a + q.hearts, 0)}; stood longest ${last.still.toFixed(1)} s (${last.stillAt})`);
+    for (const q of all) for (const k of q.flat) console.log(`  A FLICK THAT DID NOT LIFT: ${k}`);
     for (const q of all) if (!q.out) console.log(`  NOT out: ${q.at}`);
     console.log('  rooms, the middle one: ' + all[0].rooms.map(([f], k) => `${f}: ${all.map((q) => q.rooms[k]?.[1] ?? NaN).sort((a, b) => a - b)[n >> 1]}`).join(', '));
   }

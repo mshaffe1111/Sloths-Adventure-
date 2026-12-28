@@ -14,7 +14,7 @@ export const LATE = { sure: 0, never: 0, child: 260, slow: 700, late: 700 };
 export function riseHand(q0, io, { hand = 'sure', eager: isEager = false, own: isOwn = false, rnd = Math.random } = {}) {
   const top = q0.ys.length - 1, W = q0.cells[0].length * 140, n = q0.cells[0].length, slow = LATE[hand] ?? 0;
   const ends = (f) => q0.ups[f - 1] >= 300 || /^p+$/.test(q0.cells[f - 1]), section = (f) => { let roof = f + 1, base = f; while (roof < top && !ends(roof)) roof++; while (base > 0 && !ends(base)) base--; return { base, roof }; };
-  let own = 0, dir = 1, outs = 0; const eager = new Map(), told = new Map();
+  let own = 0, dir = 1, outs = 0; const flat = []; const eager = new Map(), told = new Map();
   const mid = (c) => (c + 0.5) * 140;
   function* look(q) {
     if (q.ask?.t > 1.85) told.set(q.ask.roof, q.ask.c);
@@ -99,6 +99,8 @@ export function riseHand(q0, io, { hand = 'sure', eager: isEager = false, own: i
       // (the first hole, where the roof over it all is thin; and up through it)
       if (!(yield* go(mid(B), 24))) return;
       yield io.lift(); if (hB !== B && f === 0) yield io.once('sees'); yield io.flick();
+      // (a shaft stands open over him and blows: ONE flick, and he waits for it. All hands flicked twice there, 0.07 s apart, and so none ever met the shaft that one no longer lifted him in: READ-1, 12-28. `flat`: how many did not)
+      if (hB === B && q.holes[f + 2] === B && q.cold !== B && q.since >= 1.15 && !['comes', 'stuck', 'lid'].includes(q.cat)) { const was = `floor ${f}, x ${Math.round(q.x)}, holes ${q.holes.slice(f + 1, roof + 1).join('/')}`; for (let i = 0, up = false; i < 30; i++) { yield io.wait(33); const k = yield io.S(); if (k.thrown || k.at !== f) return; up ||= !k.g; if (up && k.g) break; } flat.push(was); return; }
       if (hB === B) { yield io.wait(70); yield io.flick(side); yield io.slide(side); yield io.wait(330); } else yield io.wait(240);
       return;
     }
@@ -118,5 +120,5 @@ export function riseHand(q0, io, { hand = 'sure', eager: isEager = false, own: i
     if (f === base + 2 && h2 >= 0 && h1 !== h2) { yield* go(mid(h2), 6); return; }
     yield* go(mid(at), 6);
   }
-  return { look, top, ends, section, eager };
+  return { look, top, ends, section, eager, flat };
 }

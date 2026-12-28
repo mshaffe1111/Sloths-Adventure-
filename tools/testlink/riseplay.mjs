@@ -51,6 +51,16 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
     if (argv.includes('--easy') && !game) { await page.getByRole('button', { name: 'Switch' }).click(); await page.getByRole('button', { name: 'Normal', exact: true }).click(); await page.waitForTimeout(200); if (await page.getByText('Normal', { exact: true }).count()) await page.getByRole('button', { name: 'Switch' }).click(); }
     let q; for (const end = Date.now() + 60000; !(q = await S()) || !q.g || q.t < 0.4; await wait(20)) if (Date.now() > end) throw new Error('it never starts');
     const t0 = q.t, hp = q.hp; await shot('start');
+    if (argv.includes('--shafts')) {
+      // (ONE FLICK IN EVERY OPEN SHAFT, by a real finger: every room, every column a line can stand in, its roof whole and open, the steam 1 s and 6 s old; he stands, flicks once, and the finger is off the glass. READ-1, 12-28)
+      const all = await page.evaluate(() => { const R = window.__toy.engine().pieces.find((k) => k.kind === 'rise'), F = R.laid.row.floors, out = []; for (let base = 0; base < F.length; ) { let roof = base + 1; while (roof < F.length && F[roof - 1].up < 300 && !/^p+$/.test(F[roof - 1].cells)) roof++; if (roof - base > 2) for (let c = 0; c < 3; c++) if (F[roof - 2].cells[c] === 't' && F[roof - 3].cells[c] === 't') for (const open of F[roof - 1].cells[c] === 'p' ? [false] : [false, true]) for (const age of [1, 6]) out.push({ base, roof, c, open, age }); base = roof; } return out; });
+      let lifted = 0; const px = [-40, 0, 40];
+      for (const [i, k] of all.entries()) {
+        await page.evaluate(([k, dx]) => { const e = window.__toy.engine(), R = e.pieces.find((q) => q.kind === 'rise'), q = R.run; q.holes.fill(-1); q.weak.fill(-1); q.age.fill(0); q.shuts = []; q.above = 0; q.let = 0; q.cold = -1; q.grace = 99; q.since = 9 + k.age; q.holes[k.roof - 1] = q.holes[k.roof - 2] = k.c; if (k.open) q.holes[k.roof] = k.c; R.ys.forEach((_, f) => R.looked.add(f)); R.first = { t: 99, x: 0, y: 0, at: 0, floor: 0, cut: true }; R.cat.phase = 'none'; R.nth = 99; R.hung = 0; Object.assign(R, { base: k.base, short: 0, tries: 0, hops: 0, alone: 0, tread: 0, lets: null }); /* (three lifts under solid rock, and help opens the right line instead: each shaft here is asked alone) */ R.thrown = false; R.ask = R.copies = R.end = R.flare = null; R.seated = false; const at = k.roof - 3; Object.assign(e.player, { x: R.laid.row.x + (k.c + 0.5) * 140 + dx, y: R.ys[at], vx: 0, vy: 0, grounded: true }); R.at = at; }, [k, px[i % 3]]);
+        let up = 0; const see = async (n) => { for (let j = 0; j < n; j++) { await wait(25); const s = await S(); up = Math.max(up, s.ys[k.roof - 3] - s.y); } }; /* (a shaft that begins on his floor takes him as he stands; under solid rock he bumps, and it is spent: that counts, he was up there) */ await see(6); await flick(); await see(30); if (up > 300) lifted++; else { bad++; console.log(`  ${name}: ONE FLICK DID NOT LIFT HIM: ${JSON.stringify(k)}, ${px[i % 3]} px off its middle: ${Math.round(up)} px up`); await shot(`flat-${k.base}`); }
+      }
+      console.log(`  ${name}${q.easy ? ', Easy' : ''}: one flick lifted him in ${lifted} of ${all.length} open shafts`); return;
+    }
     if (argv.includes('--lines')) {
       // (what is said, and the note: he stands still at the start; is set down on the balcony, and stands; is set down over the hole of floor 36, and walks to the bell)
       const says = async (s, what) => { const words = page.getByText(what).first(), from = Date.now(); let a = 0, b = 0; while (Date.now() - from < s * 1000) { if (await words.isVisible().catch(() => false)) { if (!a) { a = Date.now(); await wait(350); await shot(what.replace(/\W+/g, '-').slice(0, 24)); } b = Date.now(); } await wait(80); } console.log(`  ${name}: "${what}" ${a ? `up from ${((a - from) / 1000).toFixed(1)} s, for ${((b - a) / 1000).toFixed(1)} s` : `NEVER SAID in ${s} s`}`); if (!a) bad++; };
@@ -91,7 +101,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
       if (!q.travels) { looks++; const X0 = q.view.x - q.X0; if (q.y - 80 < q.view.y || q.y > q.view.y + q.view.h || q.x - 24 < X0 || q.x + 24 > X0 + q.view.w) { outside++; worst = Math.max(worst, q.view.y - q.y + 80, q.y - q.view.y - q.view.h, X0 - q.x + 24, q.x + 24 - X0 - q.view.w); } }
       { const g = pilot.look(q); for (let r = g.next(); !r.done; ) r = g.next(await r.value); }
     }
-    await lift(); await wait(60); await shot('up');
+    await lift(); await wait(60); await shot('up'); for (const k of pilot.flat) { bad++; console.log(`  ${name}: A FLICK THAT DID NOT LIFT: ${k}`); }
     if (!way) for (let i = 0; i < 60 && (q = await S()).cat !== 'home'; i++) await wait(20);
     if (!way) { await wait(180); await shot('comes-up'); }
     if (!way) for (let i = 0; i < 100 && (q = await S()).cat !== 'waves'; i++) await wait(30);

@@ -165,10 +165,10 @@ export function stepRise(r: RiseRun, dt: number, inIt: (f: number, c: number) =>
   if (done.length) r.shuts = r.shuts.filter((q) => !done.includes(q));
   return done;
 }
-/** the lines of holes: column, the highest floor of it, how many (1, 2). A hole somebody up there has made is none of his: it only lets him through */
+/** the lines of holes: column, the highest floor of it, and how many, ALL of them: with the roof open too they are three, and counted as the upper two the heat began a floor over his head (READ-1, 12-28). A hole somebody up there has made is none of his: it only lets him through */
 export function linesOf(r: RiseRun): Array<{ c: number; top: number; n: number }> {
   const out: Array<{ c: number; top: number; n: number }> = [];
-  for (let f = 1; f < r.holes.length; f++) { const c = r.holes[f]; if (c >= 0 && f !== r.above && (r.holes[f + 1] !== c || f + 1 === r.above)) out.push({ c, top: f, n: r.holes[f - 1] === c && f > 1 ? 2 : 1 }); }
+  for (let f = 1; f < r.holes.length; f++) { const c = r.holes[f]; if (c < 0 || f === r.above || (r.holes[f + 1] === c && f + 1 !== r.above)) continue; let n = 1; while (f - n > 0 && r.holes[f - n] === c) n++; out.push({ c, top: f, n }); }
   return out;
 }
 /** the floor that gets hot round floor f's hole at column c, from x to x: no further than the floor goes (a gap ends it) */

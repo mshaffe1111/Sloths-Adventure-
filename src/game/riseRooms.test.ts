@@ -19,7 +19,7 @@ const open = (set: 'normal' | 'easy') => { const r = chairToy(RISE_TOY, (s) => r
 /** the room as it is with these holes, and nothing tried in it yet: help is not what lets him out */
 function lay(r: RealPlay, R: RisePiece, base: number, holes: readonly number[], cold: number, at: number, c: number) {
   const k = R as unknown as Inside, q = R.run; q.holes.fill(-1); q.weak.fill(-1); q.age.fill(0); q.shuts = []; q.above = 0; q.free = false; q.let = 0; q.since = 9; q.last = -1; q.grace = 0; holes.forEach((h, i) => (q.holes[base + 1 + i] = h)); q.cold = cold;
-  Object.assign(k, { base, short: 0, tries: 0, hops: 0, alone: 0, tread: 0, hung: 0, net: null, under: -1, signed: false }); R.first = { t: 99, x: 0, y: 0, at: 0, floor: 0, cut: true }; R.ask = null; R.copies = null; (R as unknown as { seated: boolean; kept: boolean }).seated = (R as unknown as { kept: boolean }).kept = false; R.thrown = false; R.flare = null; R.end = null; R.at = R.best = at; R.heat.heat = 0; R.heat.sits = 0; R.log.length = 0;
+  Object.assign(k, { base, short: 0, tries: 0, hops: 0, alone: 0, tread: 0, hung: 0, net: null, under: -1, signed: false, lets: null }); R.first = { t: 99, x: 0, y: 0, at: 0, floor: 0, cut: true }; R.ask = null; R.copies = null; (R as unknown as { seated: boolean; kept: boolean }).seated = (R as unknown as { kept: boolean }).kept = false; R.thrown = false; R.flare = null; R.end = null; R.at = R.best = at; R.heat.heat = 0; R.heat.sits = 0; R.log.length = 0;
   for (const b of (R as unknown as { breath: Array<{ falls?: number }> }).breath) b.falls = 0;
   // (whoever sits in this room, where he sits as it begins)
   const row = R.laid.row, roof = sectionOf(row, base).roof, his = row.friend && row.friend.f === roof - 1; Object.assign(R.cat, { phase: 'none', t: 0, over: false, home: undefined }); (R as unknown as { nth: number }).nth = his ? row.cats?.length ?? 0 : (row.cats ?? []).findIndex((k) => k === roof - 1); if (his) (R as unknown as { befriend(): void }).befriend();
@@ -81,4 +81,25 @@ for (const set of ['normal', 'easy'] as const) test(`${set}: NOBODY WAITS FOR HI
   // (and it has seen them all at it)
   for (const w of ['the ocelot comes', 'the ocelot stuck', 'the ocelot flies', 'the ocelot lid', 'the little one in it', 'he who copies', 'the answer on its way']) assert.ok(met.has(w), `never met: ${w}`);
   console.log(`${set}: ${n} places, the longest ${most.toFixed(1)} s: ${[...met].map(([k, v]) => `${k} ${v.toFixed(1)}`).join(', ')}`);
+});
+/**
+ * ONE FLICK IN AN OPEN SHAFT ALWAYS LIFTS HIM (the lead, 12-28, after READ-1 stood 16 and 25 s in two of them: once the roof was open too, the heat was counted from the upper two of its three holes, so it began a
+ * floor over his head; one flick took him 97 px up and he came down again). Every shaft of the level: every room, every column a line can stand in, its roof whole or open, the steam young and old, from the floor
+ * it begins on and from every floor in it that bears him, over the whole width of the steam: he stands, flicks ONCE, and does nothing more.
+ */
+for (const set of ['normal', 'easy'] as const) test(`${set}: ONE FLICK, every open shaft, from every spot in its steam, at any age of it: up he goes`, () => {
+  const { r, R } = open(set), bad: string[] = [], row = R.laid.row; let n = 0;
+  for (const { base, roof } of rooms(R)) if (!solidFloor(row, roof) && roof - base > 2) for (let c = 0; c < row.floors[0].cells.length; c++) {
+    const thin = (f: number) => row.floors[f - 1].cells[c] === 't'; if (!thin(roof - 1) || !thin(roof - 2)) continue;
+    let low = roof - 2; while (low - 1 > base && thin(low - 1)) low--;
+    for (const roofOpen of [false, true]) for (let from = low; from <= roof - 2; from++) for (const age of [0.1, 3, 20]) for (const dx of [-48, -30, 0, 30, 48]) {
+      const holes = Array.from({ length: roof - base - 1 }, (_, i) => (base + 1 + i >= from ? c : -1));
+      lay(r, R, base, holes, -1, from - 1, c); if (roofOpen) R.run.holes[roof] = c; r.p.x += dx; Object.assign(R.cat, { phase: 'none' }); R.run.since = age + 2;
+      // (nobody else's doing, and no crust growing shut under the question)
+      const k = R as unknown as { nth: number; run: { grace: number } }; k.nth = 99; k.run.grace = 99;
+      const y0 = r.p.y; let top = y0; for (let i = 0; i < 4; i++) { r.frame({}); top = Math.min(top, r.p.y); } r.frame({ press: true, jump: true }); for (let i = 0; i < 45; i++) { r.frame({ jump: i < 3 }); top = Math.min(top, r.p.y); }
+      n++; if (top > R.ys[roof - 1] - 40) bad.push(`floors ${base}-${roof} at ${c}, holes from ${from}${roofOpen ? ', the roof open' : ''}, ${age} s old, ${dx} px off its middle: ${Math.round(y0 - top)} px up of ${y0 - R.ys[roof - 1]}`);
+    }
+  }
+  assert.ok(n > 500, `${n} asked`); assert.deepEqual(bad.slice(0, 12), [], `${bad.length} of ${n}`); console.log(`${set}: ${n} flicks`);
 });

@@ -1,4 +1,4 @@
-# 9-2 Rising Heat, the whole level in ten lines (ENG-W5G, Sat 12-26). A PLAN: nothing new in it is built or played
+# 9-2 Rising Heat, the whole level in ten lines (ENG-W5G, Sat 12-26). THE PLAN it was built from; where it stands now: OPEN.md
 "Every hole lets the heat in!" One shaft, each stretch one new question. Seconds are for a sure thumb: 1, 2, 3 and 10 from the sketch's plays, the rest a guess.
 
 1. **Can I make a line?** (10 s, built) Two holes in one line throw him through a roof he can't knock. His puff goes up; a sausage lands at his feet.
