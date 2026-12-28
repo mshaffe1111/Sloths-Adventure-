@@ -51,3 +51,8 @@ test('flicked: the time since a flick of his made a jump; a walk, a wait and a f
   r.frame({}); r.frame({ press: true, jump: true }); assert.ok(s() <= 2 * DT, 'the hop in the air counts too');
   const at = s(); r.p.jumpsLeft = 0; for (let k = 0; k < 4; k++) r.frame({}); r.frame({ press: true, jump: true }); assert.ok(s() > at + 3 * DT, 'no jump was left: no flick that counts');
 });
+test('he stands while he is held, and flicks every 0.4 s: from the pause on each flick counts, though the engine has made a jump of every one before (ENG-W6HERD)', () => {
+  const t = { t: 10, flicked: 0.05, easy: false }, h = t as unknown as PieceHost, s = new SecondFlick(); s.took(h); const soon: boolean[] = [];
+  for (let k = 1; k <= 4; k++) { t.t = 10 + 0.4 * k; t.flicked = 0; soon.push(s.tooSoon(h)); }
+  assert.deepEqual(soon, [true, false, false, false]);
+});

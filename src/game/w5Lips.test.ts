@@ -13,7 +13,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { rolledSample } from './rolledSample.ts';
+import { rolledOf } from './rolledSample.ts';
 import { RealPlay } from './realPlay.ts';
 import { TIMED } from './physics.ts';
 import { STEP_UP } from './engine.ts';
@@ -162,7 +162,8 @@ function lipsOf(sim: RealPlay): Array<{ q: Platform; floor: number }> {
 }
 
 // (World 5's level of banks and boughs, and a rolled stage with soft pits: World 5's own soft pits went with its old kit, 12-23)
-for (const id of ['5-2', rolledSample('8-9', '8-5', '8-1')]) {
+// (8-9 was the last rolled one whose lips are all built for one plain jump: laid by hand 12-26, and none is rolled now. The old rolls the kits can still build, 8-1, 8-3 and 8-5, have lips of 118 px and more)
+for (const id of ['5-2', ...rolledOf(['8-9', '8-1'])]) {
   test(`${id} in the real engine: every lip in the stage (its soft pits' steps and banks, its stumps) is climbed by a flick leaning either way`, () => {
     const bad: string[] = [];
     let n = 0;

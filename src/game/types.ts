@@ -76,7 +76,7 @@ export interface WorldInfo {
   bossTitle: string;
   bossQuote: string;
   /** its guardian's level, where nobody is to be fought: what it asks, on its card and on the map */
-  lair?: { goalWords: string; description: string };
+  lair?: { goalWords: string; description: string; /** no clock behind it either (LevelConfig.untimed) */ untimed?: true };
   ambientType: 'gentle_breeze' | 'river_flow' | 'deep_cave' | 'waterfall' | 'tropical_birds' | 'swamp_croaks' | 'ancient_echo' | 'twilight_crickets' | 'volcanic_hum' | 'thunderstorm';
 }
 
@@ -731,6 +731,8 @@ export interface Collectible {
   hidden?: boolean;
   /** [ENG-W6LIGHTS] a find that lies in plain sight, as itself (plainFindArt.ts), where nobody could crouch: in the water, say. Taken at a touch. With `hidden` too: buried in the rock of a hall till he digs it up (dugHall.ts DugFalls.prize): not drawn, not taken */
   plain?: true;
+  /** [ENG-W5F] a find's word ("FOUND: ...") rises this much higher (px): where he sits in its ferns it stood across him */
+  wordUp?: number;
   /** how far the search has got, 0..1 (hidden finds) */
   search?: number;
   /** a Hush Fern: he is walking by it now, and how many times he has walked past it (Dot's "Hmm, that fern...", DOT-14) */

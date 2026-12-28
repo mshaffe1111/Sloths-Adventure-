@@ -20,6 +20,17 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.29',
+    date: '2026-12-27',
+    title: 'Almost morning',
+    items: [
+      'All of World 8 is new now! And 8-1\'s climbs are kinder on Easy.',
+      '8-5: grab on, push off! A moth carries me from light to light. Sorry! ...SORRY!',
+      '8-9: I call three little cubs home. The moths hear me too! Shh, Dot\'s asleep.',
+      '8-10: the Night-Wing Monarch! It\'s not a fight. She only wants to stay awake.',
+    ],
+  },
+  {
     version: '0.10.28',
     date: '2026-12-26',
     title: 'Up past bedtime',

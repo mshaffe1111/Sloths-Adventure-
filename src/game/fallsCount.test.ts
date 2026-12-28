@@ -90,7 +90,7 @@ test('one run is counted once through a Game Over and a Continue, and a run held
 });
 
 const RUN: StageStats = { win: true, stars: 3, livesLost: 0, heartsLost: 0, floraTotal: 10, floraCollected: 10, timeSec: 90, timeLimit: 0, maxStompChain: 2, maxCombo: 4, stomps: 3, kills: { snake: 2 }, seen: ['snake'], id: '6-3', difficulty: 'normal', quiet: true, punches: 4 };
-test('NOTHING ELSE MOVES: put back sixty times, every other number, every medal, the stage\'s record and its praise are what they were', () => {
+test('NOTHING ELSE MOVES: put back sixty times, every other number, every medal, the stage\'s record but for its own line of them, and its praise are what they were', () => {
   for (const base of [RUN, { ...RUN, livesLost: 2, heartsLost: 5 }, { ...RUN, win: false }, { ...RUN, id: '10-10' }]) {
     const low = { ...base, falls: base.livesLost + base.heartsLost }, high = { ...base, falls: 60 + base.livesLost + base.heartsLost };
     const a = recordStage(emptyStore(), low), b = recordStage(emptyStore(), high);
@@ -100,7 +100,9 @@ test('NOTHING ELSE MOVES: put back sixty times, every other number, every medal,
     assert.deepEqual(evaluate({ ...ctx, store: b, stage: high }), evaluate({ ...ctx, store: a, stage: low }));
     assert.deepEqual(award(b, { ...ctx, stage: high }, 1).fresh.map((q) => q.id), award(a, { ...ctx, stage: low }, 1).fresh.map((q) => q.id));
     const kept = { finds: [], medals: [], now: 0 };
-    assert.deepEqual(withRun(null, high, kept), withRun(null, low, kept)); assert.deepEqual(praiseFor(high, 3), praiseFor(low, 3));
+    // (but for one line of the record, since 0.10.29: the falls that cost neither a heart nor a life, `ff`, for "Not one fall" in the journal; a run without one has no such line, whatever its other falls cost)
+    const h = withRun(null, high, kept), l = withRun(null, low, kept); assert.equal(l.first?.ff, undefined, 'every fall cost something: no line'); assert.equal(h.first?.ff, l.first ? 60 : undefined, 'the sixty, and only they');
+    if (h.first) delete h.first.ff; assert.deepEqual(h, l); assert.deepEqual(praiseFor(high, 3), praiseFor(low, 3));
   }
 });
 
