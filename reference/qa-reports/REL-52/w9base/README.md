@@ -58,6 +58,14 @@ After 9-8's and 9-4's joins their file lists are recorded anew (`RECORD=1 BASE_P
 **The same thumbs on 100 other live levels, this base and the release (samePlay.mts):** only 1-4 differs, by the vine change, as meant.
 **Every test file on the base (1,248, at 6b4b74ee80), 1,074 answered at 5:08 PM:** red are 9-8's old state (handMade 5, handMadePace 2, stageQuality), 9-4's old file list (dressLoad 3, fxLoad 1), skies that are nobody's yet (dressUse 2), 9-4's goal line (storyStyle), and two cured since (clearNight, liftAgain). Nothing else.
 
+### Does a level wait for every picture it draws? (the lead, 12-28 5:36 PM; answered 6:01 PM)
+
+ENG-W9FIRE saw two black squares of ground in the first half second of 9-3's TEST PAGE (t-eng-w9fire 939e872487, 93-black-at-start.jpg). A toy page waits for nothing; the real game's title card waits for every picture asked for by its opening frame.
+- **New test, `src/game/waitedFor.test.ts` with `tools/inspect/waitedFor.ts`:** opens a level as the game does, closes the list where the card goes, stands him on every floor of it both ways up, plays a minute of thumbs and the level's own played hand, and names every picture that is asked for, or drawn, only after that. It asks every hand-made level of World 9, both settings, by itself: a new one is asked the moment it stands.
+- **All five, on the trial copy with all of them in their places: nothing late.** 9-1 42 pictures waited for, 9-2 40, 9-3 40, 9-4 38, 9-8 39. Seen red: with the coals' sheet asked for only when first drawn, 9-3 names it at 440,760.
+- **On the page, on a slow line** (each picture 0.2 to 3 s late, cold cache, both ways up, `blackstart.mjs`): the first 1.6 s of 9-1, 9-2, 9-3, 9-4 and 9-8 hold no black block; the same judge finds 39 in ENG-W9FIRE's picture. (9-1 and 9-2 were asked with the first, coarser judge.)
+- **For later, live levels, seen with the same tool, none of it new:** a picture asked for only on the way: 3-9 (the fruit bat's flight), 5-2 (w5-tabletop), 7-2 (post), 7-8 (ways-sun, ways-room), 8-2 (dot-atlas, idle-yawn), 8-3 (pokey-jar), 8-8 (dot-atlas, and its end picture). Whether each is on purpose (asked for in good time before he is there) is not yet looked at.
+
 ## What each level owes before it can stand in its place
 
 Asked on trial copies with the levels in their places: 80 test files with all four, 13 again with only 9-4 and 9-8 (a red 9-1 hides what stands behind it).
