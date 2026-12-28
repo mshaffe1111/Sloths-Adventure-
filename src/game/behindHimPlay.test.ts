@@ -41,6 +41,23 @@ test('three hands, both settings, three ways each: all of them hold the last rin
   }
 });
 
+test('WHO FALLS BACK GETS UP AGAIN, below every knot, at every hole of its floor, whether he had come by the knot up there or not (the lead, 12-28: he had not, what follows him waited up there, and he hopped under dead buds for good)', () => {
+  const S = level98('normal').beats[0].floors!, X = S98.x0, knots = open('whole', 'normal').q.row.knots; let asked = 0;
+  for (const set of ['normal', 'easy'] as const) for (const by of [false, true]) for (let k = 1; k < knots.length; k++) for (const x of [36, 60, 100, 404, 440, 464]) {
+    const K = knots[k], under = (y: number, x0: number) => S.filter((f) => f.y > y && f.x0 <= x0 && f.x1 >= x0).map((f) => f.y), { r, q } = open('whole', set);
+    if (S.some((f) => f.y === K.floor && f.x0 - 8 <= X + x && f.x1 + 8 >= X + x)) continue;
+    // (a gate that has shut behind him stands between him and that hole: he never comes to it)
+    if (q.row.gates.some((g) => g.floor === K.floor && (K.x - g.x) * (X + x - g.x) < 0)) continue;
+    q.it.knot = k; q.it.back(); q.it.afar = true;
+    if (by) { r.stand(K.x, K.floor); for (let i = 0; i < 8; i++) r.frame({}); assert.ok(!q.it.afar); }
+    r.stand(X + x, Math.min(...under(K.floor, X + x))); asked++;
+    const h = hand98(r.e, behindRoute('whole'), 'late', 1); h.to(k);
+    let i = 0; for (; i < 30 * 45 && !(i > 10 && q.it.knot === k && !q.it.afar && r.p.grounded && Math.abs(r.p.y - K.floor) < 4); i++) r.frame(h.pad());
+    assert.ok(i < 30 * 45, `${set}, ${by ? 'he had' : 'he had not'} come by knot ${k}, and fell at ${x}: he stands at ${Math.round(r.p.x - X)}, ${Math.round(r.p.y - K.floor)} below it`);
+  }
+  assert.ok(asked > 60, `${asked} falls`);
+});
+
 test('NOBODY IS KEPT: the smallest hand, half a second behind all it sees, goes up too, both settings, and no floor has it more than a few times (12-26: one gate kept it for good)', () => {
   for (const set of ['normal', 'easy'] as const) for (let seed = 1; seed <= 4; seed++) {
     const { r, q, end } = open('whole', set), h = hand98(r.e, behindRoute('whole'), 'small', seed), at: Record<number, number> = {};

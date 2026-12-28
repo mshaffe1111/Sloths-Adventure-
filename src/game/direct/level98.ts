@@ -32,7 +32,7 @@ export const S98 = { x0: X0, plain: F, back: BACK, first: FIRST, turn: TURN, hop
 const at = <Q extends { x: number }>(q: Q): Q => ({ ...q, x: q.x + X0 });
 const KNOTS = [
   { x: 50, floor: F }, { x: 210, floor: TURN, shy: true as const }, { x: 345, floor: HOP, shy: true as const }, { x: 296, floor: CORDS }, { x: 105, floor: ROW }, { x: 365, floor: THROW }, { x: 210, floor: REST }, { x: 384, floor: SHAFT }, { x: 315, floor: SLIDE }, { x: 185, floor: LOOK }, { x: 380, floor: ROUND },
-  { x: 150, floor: UNDER, nearer: 0.3, eases: 3 }, { x: 180, floor: STAIR, eases: 3 }, { x: 300, floor: RUN, eases: 3 }, { x: 340, floor: RUN4, eases: 3 }, { x: 300, floor: ALL, eases: 3 }, { x: 304, floor: LAST },
+  { x: 150, floor: UNDER, nearer: 0.3 }, { x: 180, floor: STAIR }, { x: 300, floor: RUN }, { x: 340, floor: RUN4 }, { x: 300, floor: ALL }, { x: 304, floor: LAST },
 ].map(at);
 /** (which knot a storey begins at) */
 const FROM: Record<Way98, number> = { whole: 0, turn: 1, hop: 2, cords: 3, row: 4, throw: 5, shaft: 7, slide: 8, round: 10, under: 11, stair: 12, run: 13, all: 15, last: 16 };

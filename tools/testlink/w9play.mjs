@@ -1,7 +1,7 @@
 /**
  * WORLD 9's GRAY TOYS BY ONE FINGER on the BUILT page (ENG-W5D): python3 tools/testlink/build.py --toy w98 (or w99), then
  *   node tools/testlink/w9play.mjs <w98|w98p|w99> <out dir> [way: whole|turn|hop|row|slide|under|last (w98p, w98: the same level in paint, and gray); w99: two] [normal|easy] [hand: w98 late|child|small|flees|never, w99 sure|late|child|greedy] [seed] [every: a still each so many s] [shots]
- * both ways up at once, real touch events from outside the page; it sets nothing in the game. It stops after 260 s (SECS=100: after that long): the slow hands need three minutes. Ends 1 if he is not at the end, or the page cried out.
+ * both ways up at once, real touch events from outside the page; it sets nothing in the game. It stops after 260 s (SECS=100: after that long; LAG=100: his finger is felt 0.1 s later; STALLS=5: unevenly, and the page stands still now and then): the slow hands need three minutes. Ends 1 if he is not at the end, or the page cried out.
  */
 import fs from 'node:fs';
 import http from 'node:http';
@@ -18,6 +18,10 @@ const srv = http.createServer((q, r) => { const f = path.join(dist, decodeURICom
 await new Promise((r) => srv.listen(0, '127.0.0.1', r));
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
 let bad = 0;
+/** his finger is felt so much later (ms): LAG=100, an old phone, or a machine that is busy (the lead's play of 12-28: 0.13 s) */
+const LAG = Number(process.env.LAG ?? 0);
+/** STALLS=5: and unevenly so, from nothing to twice LAG, and about every 5 s the page stands still for 0.1 to 0.45 s, as a phone does that is busy (always the same ones for a seed) */
+const STALLS = Number(process.env.STALLS ?? 0); let lagSeed = Number(seed) * 131 + 17, lagNow = LAG; const lagRnd = () => (lagSeed = (lagSeed * 16807) % 2147483647) / 2147483647;
 const play = ([who, seed]) => {
   const e = window.__toy.engine(), W = innerWidth, H = innerHeight, h = window.__hand9(e, window.__route9(), who, seed), f = { on: false, x: 0, y: 0, way: '', held: false }, home = { x: W * 0.32, y: H * 0.7 };
   window.__h = h;
@@ -59,12 +63,13 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
   page.on('pageerror', (q) => { bad++; console.log(`${name}: ${q.message.slice(0, 200)}`); });
   const cdp = await ctx.newCDPSession(page);
   let line = Promise.resolve();
-  await page.exposeFunction('__finger', (type, x, y) => { line = line.then(() => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y, id: 1 }] })).catch(() => {}); });
+  await page.exposeFunction('__finger', (type, x, y) => { if (STALLS) lagNow += (lagRnd() * 2 * LAG - lagNow) * 0.35; const at = Date.now() + lagNow; line = line.then(() => LAG && new Promise((r) => setTimeout(r, Math.max(0, at - Date.now())))).then(() => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y, id: 1 }] })).catch(() => {}); });
   await page.goto(`http://127.0.0.1:${srv.address().port}/`);
   await page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 60000 });
   const pick = async (text) => { await page.tap('.ft-chip'); await page.getByRole('button', { name: text, exact: true }).tap(); await page.waitForTimeout(300); await page.waitForFunction(() => window.__toy.engine().player.grounded); };
   if (set === 'easy') { await page.tap('.ft-chip'); await page.getByRole('button', { name: 'Normal', exact: true }).tap(); await page.waitForTimeout(400); }
-  if (way !== first) await pick({ turn: 'The first turn', hop: 'A hop for nothing', row: 'Two, and a ring', slide: 'It rides away, and a window', under: 'Under it', two: toy === 'w99' ? 'Which two?' : 'Two lanterns', last: 'The last ring', one: 'One thing at a time', shaft: 'Down the shaft', three: 'All three', door: 'The door' }[way]);
+  if (way !== first) await pick({ turn: 'The first turn', hop: 'A hop for nothing', row: 'Two, and a ring', slide: 'It rides away, and a window', under: 'Under it', two: toy === 'w99' ? 'Which two?' : 'Two lanterns', last: 'The last ring', climb: 'It climbs too', stair: 'My stair', run: 'At a run', one: 'One thing at a time', shaft: 'Down the shaft', three: 'All three', door: 'The door' }[way]);
+  if (STALLS) await page.evaluate(([every, s]) => { const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, next = () => setTimeout(() => { const t = performance.now() + 100 + 350 * rnd(); while (performance.now() < t); next(); }, every * 1000 * (0.4 + 1.2 * rnd())); next(); }, [STALLS, Number(seed) * 71 + 3]);
   await page.waitForTimeout(700);
   await page.evaluate(`window.__hand9 = ${hand.toString()}`);
   const shot = (n) => page.screenshot({ path: path.join(out, `${way}-${name}-${n}.jpg`), type: 'jpeg', quality: 85 });
