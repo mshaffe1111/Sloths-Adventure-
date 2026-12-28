@@ -575,6 +575,8 @@ export interface TreeStructure {
 }
 
 export interface Vine {
+  /** it ends in the air, with nothing at its top to land on: the climb stops there, he is never thrown off over it (ENG-W5D) */
+  ends?: true;
   /** [ENG-W6HERD] a leap off it toward a ledge beside him is a step on to that ledge, never a flight over it (vineTop.ts stepOff) */
   step?: boolean;
   /** phased to a runner's arrival (1-8 NEW 4; the `s` letter's dial phase: runner): its swing is eased to meet him at a full run off its

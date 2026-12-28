@@ -19,13 +19,15 @@ export interface Step98 { x: number; y: number; from?: number; knot?: number; ga
 const style = 'moss_stone' as const;
 /** a low step: just high enough to be a wall from the side (engine.ts WALL_H; at 44 he walked into its stone) */
 const LOW = 50;
+/** a vine's end under its ledge: more than the 12 px it is still taken from above it, less than he is swung up over (vineTop.ts) */
+export const TOP = 14;
 /** the tower's inside is 500 wide: all of it is seen upright. A storey is 176 high with a step half way up, 290 with a vine, 345 where he is carried up */
 const X0 = 960, X1 = X0 + 500, F = 6800, H = 176, UP = 88, T = 24, HIGH = 290, TOSS = 345;
 /** sideways the view is this tall: what it shows of the tower, and of what follows him */
 const LAND = 560;
 /** past the last gate the tower ends, and he walks out under the sky: so far to the door, about a second and a half of it, with what followed him at his side */
 const WIDE = X1 + 640, DOOR = X1 + 376;
-const BACK = F - H, FIRST = BACK - H, TURN = FIRST - H, HOP = TURN - H, CORDS = HOP - HIGH, ROW = CORDS - HIGH, THROW = ROW - HIGH, REST = THROW - TOSS, SHAFT = REST - HIGH, OVER = SHAFT - 670, SLIDE = OVER - HIGH, LOOK = SLIDE - HIGH, ROUND = LOOK - HIGH, UNDER = ROUND - HIGH, DEEP = UNDER - H, STAIR = DEEP - HIGH;
+const BACK = F - H, FIRST = BACK - H, TURN = FIRST - H, HOP = TURN - H, CORDS = HOP - HIGH, ROW = CORDS - HIGH, THROW = ROW - HIGH, REST = THROW - TOSS, SHAFT = REST - HIGH, OVER = SHAFT - 700, SLIDE = OVER - HIGH, LOOK = SLIDE - HIGH, ROUND = LOOK - HIGH, UNDER = ROUND - HIGH, DEEP = UNDER - H, STAIR = DEEP - HIGH;
 const RUN = STAIR - TOSS, RUN2 = RUN - H, RUN3 = RUN2 - H, RUN4 = RUN3 - H, RUN5 = RUN4 - H, RUN6 = RUN5 - H, ALL = RUN6 - H, LAST = ALL - TOSS;
 export const S98 = { x0: X0, plain: F, back: BACK, first: FIRST, turn: TURN, hop: HOP, cords: CORDS, row: ROW, throw: THROW, rest: REST, shaft: SHAFT, over: OVER, slide: SLIDE, look: LOOK, round: ROUND, under: UNDER, deep: DEEP, stair: STAIR, run: RUN, all: ALL, last: LAST } as const;
 /** everything inside is told by how far it is from the tower's left wall */
@@ -57,7 +59,7 @@ export function level98(_s: Setting, way: Way98 = 'whole'): DirectLayout {
   /** a storey: stone from below too. And one a vine comes up by, at its left or its right: it ends CLIMB_CLEAR beside the vine at `v`, the way up is open, and he vaults onto it */
   const storey = (x0: number, x1: number, y: number): Floor => ({ ...solid(x0, x1, y, T), roof: true });
   const vineL = (y: number, v = 34): Floor => storey(v + C, 500, y), vineR = (y: number, v = 466): Floor => storey(0, v - C, y);
-  const right = (y: number) => solid(410, 500, y - UP, UP), left = (y: number) => solid(0, 90, y - UP, UP), vine = (x: number, top: number, bottom: number) => at({ x, top, bottom });
+  const right = (y: number) => solid(410, 500, y - UP, UP), left = (y: number) => solid(0, 90, y - UP, UP), /** up to the ledge at `ledge`: it ends a little under it, so that who stands up there and flicks for a hop never takes hold of it again */ vine = (x: number, ledge: number, bottom: number) => at({ x, top: ledge + TOP, bottom });
   return {
     flagsMet: true, width: WIDE, height: F + 200, spawn: way === 'whole' ? { x: 110, floor: F } : { x: k.x, floor: k.floor }, exit: { x: DOOR, floor: LAST }, gray: 'night',
     room: { x0: X0, x1: X1, land: LAND, in: { to: X0 + 30, floor: F, x0: 0, over: 420 }, out: { from: X0 + 464, floor: LAST, x1: DOOR + 134 } },
@@ -65,7 +67,7 @@ export function level98(_s: Setting, way: Way98 = 'whole'): DirectLayout {
       name: 'the thread', x0: 0, x1: WIDE,
       // (World 9's album, on the floor with the window, before its knot: nothing follows him up here till he has come by that, so he may look as long as he likes)
       finds: [at({ x: 112, floor: LOOK, id: 'w9_book' })],
-      climbs: [vine(34, HOP, TURN), vine(466, CORDS, HOP), vine(34, ROW, CORDS), vine(462, THROW, ROW), vine(466, SHAFT, REST), ...[[162, SHAFT - 630], [250, OVER], [338, SHAFT - 630]].map(([x, y]) => ({ ...vine(x, y, SHAFT), field: { again: 0.24 } })), vine(466, SLIDE, OVER), vine(34, LOOK, SLIDE), vine(466, ROUND, LOOK), vine(38, UNDER - LOW, ROUND), vine(462, STAIR, UNDER)],
+      climbs: [vine(34, HOP, TURN), vine(466, CORDS, HOP), vine(34, ROW, CORDS), vine(462, THROW, ROW), vine(466, SHAFT, REST), /* (the two at the sides end under the floor over them, his head just clear of it, and the climb with them) */ ...[162, 250, 338].map((x) => ({ ...(x === 250 ? vine(x, OVER - LOW, SHAFT) : { ...vine(x, SHAFT - 604 - TOP, SHAFT), ends: true as const }), field: { again: 0.24 } })), vine(466, SLIDE, OVER), vine(34, LOOK, SLIDE), vine(466, ROUND, LOOK), vine(38, UNDER - LOW, ROUND), vine(462, STAIR, UNDER)],
       floors: [
         // (a way in at its foot; at its right the mountain)
         { x0: 0, x1: WIDE, y: F, style }, solid(-60, 0, top, F - 170 - top), { x0: X1, x1: WIDE, y: LAST, style, thin: F - LAST },
@@ -82,13 +84,13 @@ export function level98(_s: Setting, way: Way98 = 'whole'): DirectLayout {
         vineR(THROW, 462),
         storey(120, 430, REST), solid(430, 500, REST, 14),
         // (a shaft, three vines side by side, a lamp by the left one, the right one, and so on, five of them: it climbs after him)
-        vineR(SHAFT), storey(0, 250 - C, OVER), storey(250 + C, 430, OVER), solid(430, 500, OVER, 14),
+        vineR(SHAFT), /* (out of the shaft to the right only, onto a step that keeps him from walking back into it) */ storey(0, 190, OVER), storey(250 + C, 430, OVER), solid(250 + C, 316, OVER - LOW, LOW), solid(430, 500, OVER, 14),
         // (a lamp that rides to and fro; then a window, and nothing to do)
         vineR(SLIDE), vineL(LOOK),
         // (a stone he runs round: under it, up the step, over it, down)
         vineR(ROUND), solid(180, 340, ROUND - 120, 22), solid(110, 162, ROUND - LOW, LOW),
         // (a lantern in a dead end: what follows him comes in as he lands. He hops through and turns: it is in the air as he was, and he runs out under it)
-        vineL(UNDER, 38), /* (the step he comes up onto stands before the way he came by, and the shelf is straight over it: he hops up through it, well clear of the vine, or his flick would take hold of that) */ solid(38 + C, 116, UNDER - LOW, LOW), solid(58, 100, UNDER - 2 * LOW, 14), storey(130, 410, DEEP), solid(398, 410, STAIR + T, DEEP - STAIR - T),
+        vineL(UNDER, 38), /* (the step he comes up onto stands before the way he came by, and the shelf is straight over it: he hops up through it, well clear of the vine, or his flick would take hold of that) */ solid(38 + C, 116, UNDER - LOW, LOW), solid(36, 100, UNDER - 2 * LOW, 14), storey(130, 410, DEEP), solid(398, 410, STAIR + T, DEEP - STAIR - T),
         // (two buds, and no other way up)
         vineR(STAIR, 462),
         // (three storeys at a run: every lamp he passes burns behind him, and the gate over them wants them all; a knot, and three more. All six in one go cost a child too much for one catch)
@@ -143,7 +145,7 @@ const ROUTE: readonly Step98[] = ([
   { x: 296, y: CORDS, knot: 3 }, { x: 386, y: CORDS, high: 'low' }, { x: 262, y: CORDS, leap: -1, once: true }, { x: 122, y: CORDS, gate: G.cords, near: 14 }, { x: 34, y: CORDS }, { x: 34, y: ROW, climb: true },
   { x: 105, y: ROW, knot: 4 }, { x: 170, y: ROW, high: true }, { x: 336, y: ROW, high: true }, { x: 376, y: ROW, gate: 5, near: 14 }, { x: 462, y: ROW }, { x: 462, y: THROW, climb: true },
   { x: 365, y: THROW, knot: 5 }, { x: 58, y: REST, board: 0 }, { x: 210, y: REST, knot: 6 }, { x: 466, y: REST }, { x: 466, y: SHAFT, climb: true },
-  { x: 384, y: SHAFT, knot: 7 }, { x: 162, y: SHAFT - 160, on: true }, { x: 338, y: SHAFT - 262, on: true }, { x: 162, y: SHAFT - 364, on: true }, { x: 338, y: SHAFT - 466, on: true }, { x: 162, y: SHAFT - 568, on: true }, { x: 250, y: SHAFT - 586, on: true }, { x: 250, y: OVER, climb: true }, { x: 390, y: OVER, gate: G.shaft, near: 24 }, { x: 466, y: OVER }, { x: 466, y: SLIDE, climb: true },
+  { x: 384, y: SHAFT, knot: 7 }, { x: 162, y: SHAFT - 160, on: true }, { x: 338, y: SHAFT - 262, on: true }, { x: 162, y: SHAFT - 364, on: true }, { x: 338, y: SHAFT - 466, on: true }, { x: 162, y: SHAFT - 568, on: true }, { x: 250, y: SHAFT - 586, on: true }, { x: 250, y: OVER - LOW, climb: true }, { x: 390, y: OVER, gate: G.shaft, near: 24 }, { x: 466, y: OVER }, { x: 466, y: SLIDE, climb: true },
   { x: 315, y: SLIDE, knot: 8, till: { lamp: 'rides', x: 412 } }, { x: 266, y: SLIDE, high: 'low' }, { x: 128, y: SLIDE, gate: G.slide, near: 24 }, { x: 34, y: SLIDE }, { x: 34, y: LOOK, climb: true },
   { x: 185, y: LOOK, knot: 9 }, { x: 466, y: LOOK }, { x: 466, y: ROUND, climb: true },
   { x: 380, y: ROUND, knot: 10 }, { x: 136, y: ROUND - LOW }, { x: 260, y: ROUND - 120, from: 150 }, { x: 380, y: ROUND, again: { gate: G.wicks, back: 2 } }, { x: 136, y: ROUND - LOW, near: 26 }, { x: 38, y: ROUND }, { x: 38, y: UNDER - LOW, climb: true },

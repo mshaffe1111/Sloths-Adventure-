@@ -12,7 +12,7 @@ export function hand98(e, route, who, seed) {
   const see = () => { const p = e.player, q = piece(); return { t: e.gameTime, x: p.x + p.vx * slow, y: p.y, g: p.grounded, c: !!p.climbing, vy: p.vy, it: q.it.it && { ...q.it.it }, knot: q.it.knot, up: [...q.up], lit: [...q.it.lit], shy: q.it.shyT >= 0, burn: q.burn }; };
   /** @type {any} */
   const at = { get n() { return n; }, get tries() { return tries; }, get slow() { return slow; }, /** he is on his way to knot k (a test puts him there) */ to(k) { n = route.findIndex((a) => a.knot === k); starts = Math.max(0, route.findIndex((a) => a.knot === k - 1)); } };
-  let had = -1;
+  let had = -1, look = false;
   let starts = 0;
   /** a flick is held as long as he means it to be, however late the page hears of it: not let go because he has not left the ground yet */
   const holds = (now) => pressT > 0 && ((now.vy < 0 && !now.g) || (now.g && now.t - sent < 0.2));
@@ -29,17 +29,23 @@ export function hand98(e, route, who, seed) {
     // (put back to the knot: from the first step of the way after it)
     if (q.it.count.zings > tries) { tries = q.it.count.zings; }
     if (now.burn > 0) { last = 'burn'; return out; }
-    if (last === 'burn') { last = null; high = high1 = ph = 0; n = starts; wait = 0.5 + (kid ? rnd() : 0); idle = 0.8 + rnd() * 2.5; }
+    if (last === 'burn') { last = null; high = high1 = ph = 0; n = starts; look = true; wait = 0.5 + (kid ? rnd() : 0); idle = 0.8 + rnd() * 2.5; }
     // (he looks; what comes near him ends that)
     if (wait > 0) { wait -= 1 / 30; if (!old.it || (who !== 'never' && Math.hypot(old.it.x - now.x, old.it.y - now.y) > 190)) return out; wait = 0; }
     // (he fell short of where he was going: from the step before)
-    while (now.g && n > 0 && (n > starts || now.y > route[n - 1].y + 150) && route[n].board === undefined && (route[n].y <= route[n - 1].y || route[n - 1].climb) && now.y > route[n - 1].y + 20 && !route[n].climb) n--;
+    while (now.g && n > 0 && (n > starts || now.y > route[n - 1].y + 150) && route[n].board === undefined && (route[n].y <= route[n - 1].y || route[n - 1].climb) && now.y > Math.max(route[n].y, route[n - 1].y) + 20 && !route[n].climb) n--;
     // (he has run on without his thread, and a small light goes to its knot: back to it)
     if (q.it.afar && q.it.guide && now.g && route[n]?.knot !== now.knot) { const k = route.findIndex((a) => a.knot === now.knot); if (k >= 0 && k < n && Math.abs(now.y - route[k].y) < 60) { n = k; high = high1 = ph = 0; } }
     // (he goes round, and sees the gate open: he leaves the round there and then, if what follows him is not in between)
     for (let a = n; a <= n + 2; a++) { const g = route[a]?.again; if (g && old.up[g.gate] >= 1 && now.up[g.gate] >= 1) { const to = route[a + 1].x; if (!old.it || (old.it.x - now.x) * (old.it.x - to) > 0) { n = Math.abs(now.x - route[a + 2].x) < Math.abs(to - route[a + 2].x) + 24 ? a + 2 : a + 1; high = high1 = 0; } break; } }
     // (and it has shut again before him: round once more)
     for (let a = n - 1; a >= Math.max(starts, n - 2); a--) { const g = route[a]?.again; if (g && now.g && old.up[g.gate] <= 0 && now.up[g.gate] <= 0 && Math.abs(now.y - route[a + 1].y) < 50) { n = a - g.back; high = high1 = 0; break; } }
+    // (put back, and what he lit still burns: the gate of this storey stands open, or the steps he lit: he goes straight there, as anybody does who sees it)
+    if (look && now.g) {
+      look = false;
+      const K = route[starts - 1];
+      for (let a = starts; a < route.length && route[a].knot === undefined; a++) if ((route[a].gate !== undefined && !route[a].again && now.up[route[a].gate] >= 1 && K && route[a].y === K.y) || (route[a].lit !== undefined && now.lit[route[a].lit] > 0)) { n = a; break; }
+    }
     const w = route[n];
     if (!w) return out;
     // (a light hangs still in the air right where he would hop: he lets it go on first; but at a knot it waits for him, so after a second he goes)

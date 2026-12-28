@@ -4,7 +4,7 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { LEVEL_98, level98, route98, S98 } from './direct/level98.ts';
+import { LEVEL_98, level98, route98, S98, TOP } from './direct/level98.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { setDifficulty } from './difficulty.ts';
@@ -29,7 +29,7 @@ test('the game plays it under its own number, both settings, to its end, no hear
 });
 
 test("World 9's album lies on the floor with the window, before its knot: he comes up, nothing follows him yet, and he may look as long as he likes", () => {
-  const { r, q } = open(), at = LEVEL_98.layouts[0].normal.beats[0].finds![0], knot = q.row.knots.find((k) => k.floor === S98.look)!, vine = LEVEL_98.layouts[0].normal.beats[0].climbs!.find((v) => v.top === S98.look)!;
+  const { r, q } = open(), at = LEVEL_98.layouts[0].normal.beats[0].finds![0], knot = q.row.knots.find((k) => k.floor === S98.look)!, vine = LEVEL_98.layouts[0].normal.beats[0].climbs!.find((v) => v.top === S98.look + TOP)!;
   assert.equal(at.id, 'w9_book');
   assert.ok(at.floor === S98.look && at.x > vine.x + 50 && at.x < knot.x - 60, 'between the vine and the knot, and it hides neither');
   for (let k = 0; k < 10; k++) r.frame({});
