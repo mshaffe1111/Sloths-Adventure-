@@ -2,8 +2,8 @@
  * stickInsect — THE BRANCH HAS KNEES (ENG-W9FIRE; World 9, 9-3's second half). A marked branch (clawRoot.ts `tap`, `alive`) over the lava that is held up by nothing: it is a stick insect as long as a
  * tree, hanging by its long legs from the leaves above. IT IS AFRAID, AND FOR ITSELF, and he sees why before he ever steps on it (`alone`; the lead, 12-27): a spark falls on its back, it jumps, a small burnt mark stays and smokes; it draws in its
  * legs and hides its face. Embers come along it, over or under, as along every branch; he gets out of their way as he has learned to. ONE THAT RUNS PAST HIM leaves its mark on IT, where he was not; it winces, and takes a step, with him on it. One that has him goes out on him: no giggle, no step, and no heart: the step is what it costs. So he crosses by playing well. It is never burnt, and it opens its eyes a little wider with every step.
- * ON NORMAL ITS HELP COSTS (the lead, 12-27): the first that has him at a step only bumps him, the second in a row costs a heart, and then it takes that one step by itself, frightened, not laughing; the next step asks him again. A tap that
- * does not get him out of the way (`wrongTap`) it answers at once: it flinches. On Easy nothing costs a heart, and it takes no step for him: it waits, the next one glows longer, and it asks him again.
+ * IT TAKES NO STEP FOR HIM, on Normal or Easy (the lead, 12-27): it waits, the next one glows longer, and it asks him again. On Normal the first that has him at a step only bumps him, one more in a row costs a heart; two hearts lost on one
+ * ride, and no more: from then on they only bump him there (`costs`), so that nobody loses a life for not understanding it. On Easy none costs a heart. A tap that does not get him out of the way (`wrongTap`) it answers at once: it flinches.
  * Whoever gets off too soon is fetched: it walks back for him. One may `come` later, let itself down out of the leaves where there is no way on, and be the way: nothing to do, nothing to lose. It is one he has ridden: that one
  * climbs into its leaves behind him first, so there are never two of it.
  * SPARKS RAIN out of the high leaves (`hat`; `both`: and an ember from below as well): it holds its leaf over its own face first, and then over him beside it, and there he is dry. `tail`: later it is braver: it reaches back and holds the
@@ -25,6 +25,8 @@ export interface StickRow {
   next?: { dares: number; lands: readonly [number, number]; x: number; steps: Side[] };
   /** how far one step goes (px) */
   stride?: number;
+  /** he has missed one step STICK.slow times in a row, and it was an ember: Dot says this, once */
+  tells?: string;
   /** he comes upon it alone: a spark falls on its back before he is there */
   alone?: true;
   /** a leaf on its head: he knows it again */
@@ -40,8 +42,8 @@ export const STICK = {
   ahead: 112, speed: 262,
   /** it giggles so long, then it steps so long (s); the next one sets off as it steps, and where it runs on the same side as the last, at once, with no glow: nobody waits, and he is out of its way already */
   giggles: 0.15, step: 0.5,
-  /** hit once: the next one glows so much longer (s); twice: none comes, it goes by itself */
-  kind: 1, wait: 0.7, lets: 2, /** on Easy, hit twice or oftener: the next one glows so much longer (s); it never goes by itself there */ waits: 1.3, /** a tap that does him no good: it flinches so long (s) */ flinch: 0.3,
+  /** hit once at a step: the next one glows so much longer (s); so often or oftener: so much longer (s) */
+  kind: 1, wait: 0.7, slow: 2, waits: 1.3, /** no more hearts than this on one ride */ most: 2, /** a tap that does him no good: it flinches so long (s) */ flinch: 0.3,
   /** ALONE: he is so near its tail (px), and the spark begins to glow over a place so far from its tail (px); it jumps so high, so long (px, s); he is on it, and it holds still so long before the first one comes (s) */
   alone: { near: 440, at: 128, jump: 26, jumps: 0.42, still: 0.9 },
   /** the marks on it: never nearer to each other on one side (px), no more than so many; each smokes so long (s); the rain over, or across: it shakes itself so long, and they are gone (s) */
@@ -64,17 +66,19 @@ export const STICK = {
   leaves: 112, hides: 98, past: 90, climb: 0.8, down: 1,
 } as const;
 export interface Stick { k: number; phase: 'waits' | 'ember' | 'giggles' | 'steps' | 'back' | 'home' | 'afraid' | 'creeps' | 'over' | 'climbs' | 'up' | 'down'; t: number; hits: number; /** px it has gone from where it was laid */ dx: number; from: number; /** px it hangs over its place */ lift: number; /** he has been off it so long (s) */ off: number;
-  /** on Easy nothing costs a heart, and no step is given; this step is help, not his */ easy: boolean; helped: boolean;
+  /** on Easy nothing costs a heart; what each of its two rides has cost him */ easy: boolean; lost: [number, number];
   /** which of its two ways it is on; the furthest step he has had there; where it began there (px from where it was laid); how high it must be to be out of sight */ part: 0 | 1; won: number; base: number; up: number }
-export const newStick = (r: StickRow, up: number = STICK.leaves + STICK.hides, easy = true): Stick => ({ easy, helped: false, k: 0, phase: r.comes ? 'up' : r.steps.length ? 'waits' : 'home', t: 0, hits: 0, dx: 0, from: 0, lift: r.comes ? up : 0, off: 9, part: 0, won: 0, base: 0, up });
+export const newStick = (r: StickRow, up: number = STICK.leaves + STICK.hides, easy = true): Stick => ({ easy, lost: [0, 0], k: 0, phase: r.comes ? 'up' : r.steps.length ? 'waits' : 'home', t: 0, hits: 0, dx: 0, from: 0, lift: r.comes ? up : 0, off: 9, part: 0, won: 0, base: 0, up });
 /** the steps it is taking now */
 export const stepsOf = (r: StickRow, s: Pick<Stick, 'part'>): readonly Side[] => (s.part && r.next ? r.next.steps : r.steps);
 const smooth = (u: number) => { const v = Math.max(0, Math.min(1, u)); return v * v * (3 - 2 * v); };
-/** does what has him now cost a heart: not on Easy, and not the first at a step */
-export const costs = (s: Pick<Stick, 'hits' | 'easy'>): boolean => !s.easy && s.hits > 0;
+/** does what has him now cost a heart: not on Easy, not the first at a step, and never more than STICK.most on one ride */
+export const costs = (s: Pick<Stick, 'hits' | 'easy' | 'lost' | 'part'>): boolean => !s.easy && s.hits > 0 && s.lost[s.part] < STICK.most;
+/** he has missed this step so often: the next one glows so much longer (s) */
+export const longer = (s: Pick<Stick, 'hits'>): number => (s.hits >= STICK.slow ? STICK.waits : s.hits >= STICK.kind ? STICK.wait : 0);
 /** HE HAS TAPPED, and is on his way to side `to` (1: on top): does that leave him in the way of the one that is coming, or was nothing coming at all? `next`: the side of the next that has yet to go by him, `rain`: sparks come (his place under its leaf is what counts then) */
 export const wrongTap = (to: 1 | -1, next: 1 | -1 | null, rain: boolean): boolean => (next === null ? !rain : next === to);
-export type StickEvent = 'send' | 'giggles' | 'helps' | 'step' | 'home' | 'afraid' | 'dares' | 'over' | 'climbs' | 'comes' | 'down' | 'back';
+export type StickEvent = 'send' | 'giggles' | 'step' | 'home' | 'afraid' | 'dares' | 'over' | 'climbs' | 'comes' | 'down' | 'back';
 /** where he is, for one that is afraid or brave: his x, does he stand on ground, and its own two ends where it was laid */
 export interface StickHim { x: number; stands: boolean; /** he hangs under his branch: one is coming on top */ hangs: boolean; x0: number; x1: number; /** something stands across the branch where it is, so high (px) */ over?: number }
 /** one step in time. `on`: he is on it, or hangs from it; `behind`: he is on the side it came from, off it; `ember`: what became of the one it sent: gone by him ('past'), gone out on him ('touch'); `come`: its moment is here; `go`: he is past it, and it is wanted elsewhere */
@@ -108,11 +112,10 @@ export function stepStick(s: Stick, r: StickRow, dt: number, on: boolean, behind
       if (!on) { if (!s.k) s.t = 0; /* (what comes first waits till he has been on it a while) */ if (behind && s.k > 0 && s.t > STICK.fetch) { s.k--; s.from = s.dx; go('back'); return 'back'; } if (!behind) s.t = Math.min(s.t, STICK.fetch); return null; }
       if (s.k < s.won && s.t >= 0.15) { s.hits = 0; s.from = s.dx; go('steps'); return 'step'; }
       if (s.t < (s.k || s.hits ? STICK.rest : r.alone ? STICK.alone.still : STICK.first)) return null;
-      if (!s.easy && s.hits >= STICK.lets) { s.hits = 0; s.helped = true; go('giggles'); return 'helps'; }
       go('ember'); return 'send';
     case 'ember':
-      if (ember === 'touch') { s.hits++; go('waits'); return null; }
-      if (ember === 'past' && s.off <= STICK.gone) { s.helped = false; s.hits = 0; go('giggles'); return 'giggles'; }
+      if (ember === 'touch') { if (costs(s)) s.lost[s.part]++; s.hits++; go('waits'); return null; }
+      if (ember === 'past' && s.off <= STICK.gone) { s.hits = 0; go('giggles'); return 'giggles'; }
       // (he has got off: one that goes by him there tickles nobody, and nothing waits for it. A hop is not off)
       if (s.off > STICK.gone || s.t > 6) go('waits');
       return null;

@@ -8,7 +8,7 @@ import { isTop } from '../clawRoot.ts';
 import { branchLeaves, drawGlow, EMBER, Sparks } from '../emberArt.ts';
 import { FIRE, type Fire } from '../fireLine.ts';
 import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
-import { atOnce, bestAt, costs, dry, leafOf, newStick, rainOver, rains, sideOf, STICK, stepsOf, stepStick, type Stick, type StickHim, type StickRow, type Side, wrongTap } from '../stickInsect.ts';
+import { atOnce, bestAt, costs, dry, leafOf, longer, newStick, rainOver, rains, sideOf, STICK, stepsOf, stepStick, type Stick, type StickHim, type StickRow, type Side, wrongTap } from '../stickInsect.ts';
 import type { Platform } from '../types.ts';
 import { Fires, type FireEvent } from './firePiece.ts';
 
@@ -31,7 +31,9 @@ export class StickInsectPiece implements StagePiece {
   readonly runs: Stick[];
   readonly fires: Fires;
   readonly sparks = new Sparks();
-  readonly log: Array<{ t: number; what: 'giggles' | 'helps' | 'no' | 'step' | 'home' | 'afraid' | 'dares' | 'over' | 'climbs' | 'down' | 'back' | 'rain' | 'wet' | 'spark' | 'singed' | 'marked' | 'shakes'; row: number; k: number }> = [];
+  /** Dot has said what helps here, by insect */
+  private readonly spoke = new Set<number>();
+  readonly log: Array<{ t: number; what: 'giggles' | 'told' | 'no' | 'step' | 'home' | 'afraid' | 'dares' | 'over' | 'climbs' | 'down' | 'back' | 'rain' | 'wet' | 'spark' | 'singed' | 'marked' | 'shakes'; row: number; k: number }> = [];
   readonly heard: string[] = [];
   private readonly mine = new Map<Fire, number>();
   /** what rains on each now; and how far each has its leaf open (0..1) */
@@ -127,9 +129,9 @@ export class StickInsectPiece implements StagePiece {
       const s = this.runs[i], r = this.roots[i], on = this.has(i, host), x0 = s.dx;
       const ev = stepStick(s, w, dt, !!on, !on && p.x < (r.x0 + r.x1) / 2, this.fate[i], !!w.comes && !!host.had?.(w.comes.on) && !['home', 'climbs'].includes(this.runs[w.comes.was].phase) && this.runs[w.comes.was].part === (this.rows[w.comes.was].next ? 1 : 0), !on && p.x > r.x1 + STICK.past && this.rows.some((q) => q.comes?.was === i) && (!w.next || s.part === 1), Object.assign(this.him, { x: p.x, stands: p.grounded, hangs: !!p.hanging, x0: this.home[i].x0, x1: this.home[i].x1, over: this.stumps.reduce((m, q) => (r.x0 - 40 < q.x1 && r.x1 + 60 > q.x0 ? Math.max(m, q.up + 18) : m), 0) }));
       if (s.phase !== 'steps' && s.phase !== 'giggles') this.fate[i] = null;
+      if (w.tells && s.hits >= STICK.slow && !this.spoke.has(i) && !rains(stepsOf(w, s)[s.k])) { this.spoke.add(i); this.log.push({ t: host.t, what: 'told', row: i, k: s.k }); this.say('told', () => host.help?.(w.tells!, { key: `stick:tells:${i}`, now: true })); }
       if (ev === 'send') this.send(i, s.k, host);
-      else if (ev === 'helps' && !s.easy) { this.log.push({ t: host.t, what: 'helps', row: i, k: s.k }); this.say('helps', () => sound.playRoadStep(1)); }
-      else if (ev === 'giggles' || ev === 'helps') { this.log.push({ t: host.t, what: 'giggles', row: i, k: s.k }); this.say('giggles', () => sound.playRoadStep(14 + 2 * s.k)); host.moment?.(STICK_MOMENTS.giggles); }
+      else if (ev === 'giggles') { this.log.push({ t: host.t, what: 'giggles', row: i, k: s.k }); this.say('giggles', () => sound.playRoadStep(14 + 2 * s.k)); host.moment?.(STICK_MOMENTS.giggles); }
       else if (ev === 'step' || ev === 'back' || ev === 'climbs' || ev === 'over') { this.log.push({ t: host.t, what: ev, row: i, k: s.k }); this.say('step', () => sound.playPuzzle('land')); if (ev === 'step') { this.fate[i] = null; if (s.k + 1 < stepsOf(w, s).length && s.k + 1 >= s.won) this.send(i, s.k + 1, host); } }
       else if (ev === 'home' || ev === 'down') { if (ev === 'home') this.shake(i, host); this.log.push({ t: host.t, what: ev, row: i, k: s.k }); this.say(ev, () => sound.playRoadStep(19)); host.moment?.(ev === 'home' ? STICK_MOMENTS.home : STICK_MOMENTS.down); }
       else if (ev === 'afraid' || ev === 'dares') { this.log.push({ t: host.t, what: ev, row: i, k: s.k }); this.say(ev, () => sound.playRoadStep(ev === 'afraid' ? 2 : 14)); host.moment?.(ev === 'afraid' ? STICK_MOMENTS.afraid : STICK_MOMENTS.dares); }
@@ -152,15 +154,13 @@ export class StickInsectPiece implements StagePiece {
   private send(i: number, k: number, host: PieceHost) {
     const s = this.runs[i], r = this.roots[i], w = this.rows[i], steps = stepsOf(w, s), what = steps[k], side = sideOf(steps, k), on = s.phase === 'steps' ? w.stride ?? STICK.stride : 0;
     Object.assign(this.due[i], { ember: what !== 'hat', rain: rains(what), hit: false }); this.rain[i] = []; if (rains(what)) this.over[i] = what;
-    if (rains(what)) { this.rain[i] = rainOver(r.x0 + on, r.x1 + on).map((q) => ({ x: q.x, y: r.y - this.up(q.x, r.y), wait: q.wait + this.longer(s), phase: 'glow', t: 0 })); this.log.push({ t: host.t, what: 'rain', row: i, k }); this.say('rain', () => sound.playRoadStep(6)); }
+    if (rains(what)) { this.rain[i] = rainOver(r.x0 + on, r.x1 + on).map((q) => ({ x: q.x, y: r.y - this.up(q.x, r.y), wait: q.wait + longer(s), phase: 'glow', t: 0 })); this.log.push({ t: host.t, what: 'rain', row: i, k }); this.say('rain', () => sound.playRoadStep(6)); }
     if (what === 'hat') return;
     // (with rain: it comes under him as the first sparks are down)
-    const q = this.fires.send({ kind: 'low', side, y: side > 0 ? r.y : r.y + r.thick, from: r.x1 + on + STICK.ahead, to: r.x0 - 30, speed: STICK.speed, ...(costs(s) ? {} : { teach: true as const }), ...(this.longer(s) || (rains(what) && STICK.wait) ? { wait: Math.max(this.longer(s), rains(what) ? STICK.wait : 0) } : {}) }, host);
+    const q = this.fires.send({ kind: 'low', side, y: side > 0 ? r.y : r.y + r.thick, from: r.x1 + on + STICK.ahead, to: r.x0 - 30, speed: STICK.speed, ...(costs(s) ? {} : { teach: true as const }), ...(longer(s) || (rains(what) && STICK.wait) ? { wait: Math.max(longer(s), rains(what) ? STICK.wait : 0) } : {}) }, host);
     if (s.phase === 'steps' && atOnce(steps, k)) { q.phase = 'fly'; q.t = 0; }
     this.mine.set(q, i);
   }
-  /** he has missed this step: the next one glows so much longer (s) */
-  private longer(s: Stick): number { return s.easy && s.hits >= STICK.lets ? STICK.waits : s.hits >= STICK.kind ? STICK.wait : 0; }
   /** its sparks fall: on its leaf, where it holds it; on him, where he is not under it; else on its back, and are out */
   private rains(i: number, dt: number, on: 'on' | 'under' | null, host: PieceHost) {
     const r = this.roots[i], p = host.player, list = this.rain[i], open = list.length > 0;
@@ -239,7 +239,7 @@ export class StickInsectPiece implements StagePiece {
       for (const q of this.marks[i]) this.burnt(ctx, r.x0 + q.at, q.side > 0 ? y : y + r.thick, q.side, q.t, 1 - this.fades[i]);
       // its head, its feelers, its eyes: shut tight, and wider with every step
       // (one that comes for him comes face first: its head is at his side)
-      const turned = w.comes ? -1 : 1, hx = r.x1 + 16 - 20 * hides, hy = mid - 2 + 11 * hides, e = (jump > 2 ? 1 : this.eyes[i] * (1 - (hides > 0 ? (still ? 0.3 : 0.97) * hides : 0))) * (1 - 0.95 * Math.max(no, wince)) * (this.raining(i) && this.over[i] === 'tail' ? 0.12 : 1) * (s.helped && !s.easy && (s.phase === 'giggles' || s.phase === 'steps') ? 0.1 : 1), look = turned * Math.max(-1, Math.min(1, (host.player.x - (w.comes ? r.x0 - 16 : hx)) / 200));
+      const turned = w.comes ? -1 : 1, hx = r.x1 + 16 - 20 * hides, hy = mid - 2 + 11 * hides, e = (jump > 2 ? 1 : this.eyes[i] * (1 - (hides > 0 ? (still ? 0.3 : 0.97) * hides : 0))) * (1 - 0.95 * Math.max(no, wince)) * (this.raining(i) && this.over[i] === 'tail' ? 0.12 : 1), look = turned * Math.max(-1, Math.min(1, (host.player.x - (w.comes ? r.x0 - 16 : hx)) / 200));
       if (turned < 0) { ctx.translate(r.x0 + r.x1, 0); ctx.scale(-1, 1); }
       ctx.strokeStyle = DARK; ctx.lineWidth = 3; for (const d of [-1, 1]) { ctx.beginPath(); ctx.moveTo(hx + 10, hy - 8); ctx.quadraticCurveTo(hx + 34, hy - 30 + 8 * d, hx + 58 + 5 * Math.sin(t * 3 + d), hy - 34 + 16 * d); ctx.stroke(); }
       ctx.fillStyle = DARK; ctx.beginPath(); ctx.ellipse(hx, hy, 27, 23, 0, 0, 7); ctx.fill(); ctx.fillStyle = BODY; ctx.beginPath(); ctx.ellipse(hx, hy, 24, 20, 0, 0, 7); ctx.fill();

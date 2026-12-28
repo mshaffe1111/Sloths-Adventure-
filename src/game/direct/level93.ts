@@ -80,11 +80,11 @@ export function level93Layout(s: Setting): DirectLayout {
       beat('3 the fork', 2640, 3500, { floors: [leaves(2860, 3260, T.high), { x0: T.stub[0], x1: T.stub[1], y: T.stub[2], thin: 26, style: 'moss_stone' }], clawRoots: [branch(T.hi, T.high), branch(T.lo, T.low)], petals: [{ x: 2980, floor: T.high, n: 1 }, { x: 3060, floor: T.high, n: 1 }, { x: 2980, floor: T.low, n: 1 }, { x: 3060, floor: T.low, n: 1 }] }),
       beat('4 the stump', 3500, 4480, { floors: [leaves(3680, 4110, T.y)], clawRoots: [{ ...branch(T.b3, T.y), stumps: [{ x0: T.stump[0], x1: T.stump[1], up: 190 }] }] }),
       beat('5 over, under, over, over, under', 4480, 6176, { floors: [leaves(4666, 6046, T.y)], clawRoots: [branch(T.b4, T.y)] }),
-      beat('6 it has knees', 6176, 7680, { floors: [rock(...T.r1), rock(...T.r2), leaves(6560, 7412, T.y)], flags: [flag(6290, T.y), flag(7542, T.y)], clawRoots: [alive(T.sA)], sticks: [{ branch: 6, alone: true, steps: ['under', 'over', 'over', 'under', 'over'] }] }),
+      beat('6 it has knees', 6176, 7680, { floors: [rock(...T.r1), rock(...T.r2), leaves(6560, 7412, T.y)], flags: [flag(6290, T.y), flag(7542, T.y)], clawRoots: [alive(T.sA)], sticks: [{ branch: 6, alone: true, tells: WORDS_93.description, steps: ['under', 'over', 'over', 'under', 'over'] }] }),
       // (the one with the leaf, from here to the door: it shares its leaf with him; it is afraid of the burning branch, and dares since he went first; it carries him on)
       beat('7 it shares its leaf', 7680, 10008, {
         floors: [rock(...T.r3), leaves(7832, 8000, T.y), leaves(8000, 9732, T.y, T.rains)], flags: [flag(9748, T.y)], clawRoots: [alive(T.sB)],
-        sticks: [{ branch: 7, leaf: true, steps: ['under', 'over', 'hat', 'under', 'both', 'under', 'under', 'both', 'under', 'over', 'under', 'over', 'under'], next: { dares: T.b5[0] + 200, lands: T.r4, x: T.sB2, steps: ['under', 'both', 'under', 'tail', 'under', 'over', 'both', 'under', 'tail', 'under'] } }],
+        sticks: [{ branch: 7, leaf: true, tells: WORDS_93.description, steps: ['under', 'over', 'hat', 'under', 'both', 'under', 'under', 'both', 'under', 'over', 'under', 'over', 'under'], next: { dares: T.b5[0] + 200, lands: T.r4, x: T.sB2, steps: ['under', 'both', 'under', 'tail', 'under', 'over', 'both', 'under', 'tail', 'under'] } }],
       }),
       beat('8 he goes first', 10008, 11978, { floors: [leaves(10208, 11100, T.y), leaves(11100, 13984, T.y, T.rains)], clawRoots: [{ ...branch(T.b5, T.y), stumps: [{ x0: T.stump5[0], x1: T.stump5[1], up: 190 }] }] }),
       beat('9 it dares', 11978, 13934, { floors: [rock(...T.r4)], flags: [flag(12078, T.y)] }),

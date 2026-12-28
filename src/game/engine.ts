@@ -7495,7 +7495,8 @@ export class GameEngine {
     p.invincibleTimer = 1.2; // 1.2s invulnerability
     p.squashX = 1.3;
     p.squashY = 0.7; // hurt flinch
-    this.letGoOfRope(0.6);
+    // [ENG-W9FIRE] (halfway round a branch a tap turns him on: he keeps his claws in it and goes on round. Hanging still, they have it again at once; let go halfway, he fell in the fire: a life for one ember)
+    if (!(this.claw && this.claw.mode !== 'under' && this.clawRoots.find((r) => r.id === this.claw!.root)?.tap)) this.letGoOfRope(0.6);
     // (on the moss: no knock-back, the slide slows, MOSS.hurtKeep; the lead's ruling, 12-15)
     if (this.mossRide) this.mossRide.v *= MOSS.hurtKeep;
     else {
