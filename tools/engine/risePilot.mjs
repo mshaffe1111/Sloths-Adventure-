@@ -1,7 +1,8 @@
 /**
  * THE HAND THAT PLAYS 9-2 (ENG-W5G; Rising Heat, riseHeat.ts): what a thumb does at each look, and nothing of how. The built page is played by it with real touches (tools/testlink/riseplay.mjs), and the bare engine,
  * without a page (tools/difficulty/riseHand.ts, for wayPace.ts): one hand, so the two never tell different stories. Hands: `sure` knows every answer; `child` 0.26 s late and strays now and then; `slow` 0.3 to 1 s behind at every
- * step; `late` as slow, and flicks only in the middle of a slab; `never` sees nothing. In the room where the ocelot keeps a hole open child and slow first do what the picture asks, which is wrong.
+ * step; `late` as slow, and flicks only in the middle of a slab; `never` sees nothing. In the room where the ocelot keeps a hole open child, slow and steps first do what the picture asks, which is wrong.
+ * TWO SLOW HANDS, equally late: `slow` runs on till it looks again, `steps` judges the distance, slides for so long and lifts. Say which one played (the lead, 12-28; reference/qa-reports/ENG-W92/logs/room16-1228.txt).
  */
 /** what it sees; written so that a page can be handed it as it stands (no name from outside) */
 export const riseState = (e) => {
