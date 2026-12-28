@@ -181,11 +181,13 @@ export interface GeneratedStage {
   /** THE RUNE ONLY HE CAN BREAK (golemFight.ts; pieces/golemPiece.ts; direct/lay.ts Beat.fight; DIRECT-65), beside `copies` */
   fight?: import('./golemFight.ts').FightRow;
   /** the stage is one room: the view never leaves it sideways (cameraFollow.ts roomXRange; direct/lay.ts DirectLayout.room) */
-  room?: { x0: number; x1: number; /** sideways the view is this tall (px; unset: the usual): a narrow tower fills more of it (ENG-W5D) */ land?: number; /** the picture may go so much further to the left (a balcony: ENG-W5G) */ far?: number };
+  room?: { x0: number; x1: number; /** sideways the view is this tall (px; unset: the usual): a narrow tower fills more of it (ENG-W5D) */ land?: number; /** the picture may go so much further to the left (a balcony: ENG-W5G) */ far?: number; roams?: true };
   /** THE HALLS HE DUG (dugHall.ts; pieces/dugHallPiece.ts; direct/lay.ts Beat.dug; ENG-W6LIGHTS): he holds any side of any square of it */
   dug?: import('./dugHall.ts').DugHall[];
   /** drawn lean (direct/lay.ts DirectLayout.lean, lean.ts; ENG-LIGHT) */
   lean?: true;
+  /** none of the world's lit dressing (direct/lay.ts DirectLayout.clearNight, clearNight.ts) [ENG-W5F] */
+  clearNight?: true;
   /** Dot is away for the whole level (direct/lay.ts DirectLayout.dotAway; ENG-W6LIGHTS): the engine says none of its own lines */
   dotAway?: true;
   /** the hour turns as he goes (hourRow.ts, ENG-LIGHT) */
@@ -319,7 +321,7 @@ export interface GeneratedStage {
   /** two worlds on one tree (dream.ts; direct/lay.ts Beat.dreams, run by pieces/dreamPiece.ts) */
   dream?: import('./dream.ts').DreamLaid;
   /** the wood of the Night-Wing Monarch (monarch.ts; direct/lay.ts Beat.monarch, run by pieces/monarchPiece.ts; DIRECT-65) */
-  monarch?: import('./monarch.ts').MonarchRow;
+  monarch?: ReadonlyArray<import('./monarch.ts').MonarchRow>;
   /** the level check's alone (hallView.ts): the shut doors of those halls */
   hallDoors?: import('./puzzleCheck.ts').KitWall[];
   /** the laid cracked tiles (crackTile.ts; direct/lay.ts Beat.cracks, run by pieces/crackPiece.ts) */
@@ -367,6 +369,8 @@ export interface GeneratedStage {
   stonePrints?: import('./stonePrints.ts').StonePrints[];
   /** stones in the floor with a letter in them (slabRow.ts; direct/lay.ts Beat.slabs, run by pieces/slabPiece.ts) */
   slabs?: import('./slabRow.ts').SlabRow[];
+  /** the little ones who do what his voice says, and the moths (woodVoice.ts; direct/lay.ts Beat.woodVoice, run by pieces/woodVoicePiece.ts; ENG-W6BASKET) */
+  woodVoice?: import('./woodVoice.ts').WoodRow;
   /** a slab that comes out of the wall over a hole he keeps falling into (helpSlab.ts; direct/lay.ts Beat.helps, run by pieces/helpSlabPiece.ts) */
   helps?: import('./helpSlab.ts').HelpLaid[];
   /** the rolling head he rides (headRoll.ts; direct/lay.ts Beat.heads, run by pieces/headPiece.ts; ENG-W7HEAD) */
@@ -383,6 +387,11 @@ export interface GeneratedStage {
   travel?: import('./scenery.ts').Travel;
   /** a gray toy: drawn flat, with no paint (pieces/grayPiece.ts) */
   gray?: true | 'night';
+  /** THE OFFENDED MOTH (moth.ts; pieces/mothPiece.ts runs and draws it; ENG-W5F) */
+  moths?: readonly import('./moth.ts').MothRow[];
+  greatMoth?: import('./moth.ts').GreatMoth;
+  /** what stands over him as he steps into its door, instead of its world's line (engine.ts SHRINE_LINE): at most eight words, in cream */
+  doorSays?: string;
   /** nothing of its world's own hangs, drifts or shades before the picture (direct/lay.ts DirectLayout.bareAir) (DIRECT-68) */
   bareAir?: true;
   /** what may grow along its floors (grows.ts): [] nothing; not said: all its world has */

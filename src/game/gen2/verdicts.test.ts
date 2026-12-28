@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
-import { rolledOf } from '../rolledSample.ts';
+import { rolledOf, rolledSample } from '../rolledSample.ts';
 import '../headlessDom.ts';
 import { ALL_VERDICTS, ARC_VERDICTS, firstRunVerdicts, judgeRoll, NOT_JUDGED_ALL, type Judged11 } from './verdicts.ts';
 import { APEX, BANDS, BODY_H, FLOWN_ARCS, gapEnvelope, lesserArcs, linkArcs, riseEnvelope } from './reach.ts';
@@ -249,6 +249,7 @@ const MAIN: Record<string, [string, string]> = {
   '8-9 normal': ['46ecdf4e18c219a0', 'a97275007139cd89'], '8-9 easy': ['45240bc37d4e2934', '306344b0463c2c18'],
 };
 const h = (x: unknown) => createHash('sha256').update(JSON.stringify(x)).digest('hex').slice(0, 16);
+rolledSample('8-5'); // (laid by hand since 12-26: its old roll, as long as there is a roller)
 assert.ok(rolledOf(['8-5', '8-9']).length > 0, 'a rolled stage outside the boundary to read against main');
 for (const id of rolledOf(['8-5', '8-9'])) {
   test(`${id} (outside THE BOUNDARY) builds as on main and carries every verdict as notJudged, with its drops`, () => {

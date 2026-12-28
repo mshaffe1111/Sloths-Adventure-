@@ -189,37 +189,6 @@
     "tail": "w6t-thornbark-tail-s3"
    },
    "data": "bosses/thornbark.json"
-  },
-  "monarch": {
-   "sheets": [
-    "monarch-anim.webp"
-   ],
-   "moves": {
-    "roost": 25,
-    "screech": 25,
-    "glide": 25,
-    "fall": 25,
-    "hurt": 25,
-    "dive": 25,
-    "landing": 25,
-    "descent": 25,
-    "hover": 25,
-    "fly": 25
-   },
-   "up": 1.25,
-   "source": {
-    "roost": "w6t-monarch-roost-s11",
-    "screech": "w6t-monarch-screech-s11",
-    "glide": "w6t-monarch-glide-s11",
-    "fall": "w6t-monarch-fall-s11",
-    "hurt": "w6t-monarch-hurt-s11",
-    "dive": "w6t-monarch-dive-s11",
-    "landing": "w6t-monarch-landing-s11",
-    "descent": "w6t-monarch-descent-s11",
-    "hover": "w6t-monarch-hover3-s11",
-    "fly": "w6t-monarch-fly3-s11"
-   },
-   "data": "bosses/monarch.json"
   }
  },
  "files": {
@@ -232,15 +201,12 @@
   "bosses/thornbark-anim-1.webp": 2532590,
   "bosses/thornbark-anim-2.webp": 2269086,
   "bosses/thornbark-anim-3.webp": 155088,
-  "bosses/monarch-anim.webp": 1424894,
   "lairs/lair-queen-calm.webp": 120398,
   "lairs/lair-queen-rage.webp": 118032,
   "lairs/lair-reaver-calm.webp": 134506,
   "lairs/lair-reaver-rage.webp": 126344,
   "lairs/lair-golem-calm.webp": 106418,
   "lairs/lair-golem-rage.webp": 116664,
-  "lairs/lair-monarch-calm.webp": 109246,
-  "lairs/lair-monarch-rage.webp": 101134,
   "lairs/lair-drake-calm.webp": 143204,
   "lairs/lair-drake-rage.webp": 142300,
   "lairs/lair-general-calm.webp": 121420,
@@ -248,7 +214,6 @@
   "lairs/lairplates-queen.webp": 1054552,
   "lairs/lairplates-reaver.webp": 1072270,
   "lairs/lairplates-golem.webp": 808046,
-  "lairs/lairplates-monarch.webp": 784836,
   "lairs/lairplates-drake.webp": 1215156,
   "lairs/lairplates-general.webp": 865198,
   "props/collar.webp": 118298,
