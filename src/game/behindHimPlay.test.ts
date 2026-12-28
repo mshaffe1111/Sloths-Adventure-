@@ -58,8 +58,8 @@ test('he stands still on every storey: a breath, and he is at the last knot agai
     for (let k = 0; k < 9; k++) r.frame({ [way === 'all' ? 'left' : 'right']: true });
     let n = 0;
     for (; n < 90 && !q.it.count.zings; n++) r.frame({});
-    // (beside a knot that teaches him, nothing comes at him at all)
-    if (q.row.knots[q.it.knot].shy) { assert.equal(q.it.count.zings, 0, way); assert.equal(q.it.it, null, way); continue; }
+    // (beside a knot that teaches him, or one whose light follows him closer, nothing comes out at his heels at all)
+    if (q.row.knots[q.it.knot].shy || q.row.knots[q.it.knot].nearer) { assert.equal(q.it.count.zings, 0, way); assert.equal(q.it.it, null, way); continue; }
     assert.ok(n / 30 > 1 && n / 30 < 1.6, `${way}: it had him after ${(n / 30).toFixed(2)} s`);
     for (let k = 0; k < 40; k++) r.frame({});
     assert.ok(Math.abs(r.p.x - K.x) < 3 && Math.abs(r.p.y - K.floor) < 3, `${way}: at (${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)}), the knot at (${K.x}, ${K.floor})`);
@@ -134,16 +134,25 @@ test('the first lamp stays lit once it has burned: a catch does not shut its gat
   assert.equal(q.it.open(0), true);
 });
 
-test('he lets go of the last ring before it has stopped, and it comes on and has him; he holds, and he may stand for good', () => {
-  const run = (holds: number) => {
-    const { r, q, end } = open('last', 'normal'), h = hand98(r.e, behindRoute('last'), 'never', 1);
-    let held = 0, n = 0;
-    for (; n < 1400 && !q.it.count.zings && !end.won; n++) { if (q.it.held) held++; r.frame(held > holds ? {} : h.pad()); }
-    return { q, end };
-  };
-  assert.equal(run(8).q.it.count.zings, 1);
-  const on = run(999);
-  assert.ok(on.end.won && on.q.it.count.zings === 0);
+test('THE LAST ROOM costs him nothing: who flees twice is told, once, and is through within fifteen seconds; who holds may stand for good (the lead, 12-27: READ-2 was caught nine times there and never found it)', () => {
+  for (const set of ['normal', 'easy'] as const) {
+    const { r, q, end } = open('last', set), h = hand98(r.e, behindRoute('last'), 'never', 1), told98 = (r.e as unknown as { callbacks: { onGuide?: (t: string) => void } }).callbacks, said: string[] = [];
+    // (what reaches the screen, on a level where Dot is away)
+    (r.e as unknown as { currentStage: { dotAway?: true } }).currentStage.dotAway = true; told98.onGuide = (t) => { if (t) said.push(t); };
+    let lets = 0, was1 = false, flees = 0, told = -1, through = -1;
+    for (let k = 0; k < 30 * 60 && !end.won; k++) {
+      if (was1 && !q.it.held && !q.it.stays) lets++;
+      was1 = q.it.held;
+      // (he holds till it comes near, and runs; twice)
+      if (lets < 2 && q.it.held && q.it.it && Math.abs(q.it.it.x - r.p.x) < 92) flees = 26;
+      if (said.length && told < 0) told = k;
+      if (q.it.stays && through < 0) through = k;
+      if (flees > 0) { flees--; r.frame({ left: true }); } else r.frame(h.pad());
+    }
+    assert.ok(end.won, set); assert.equal(q.it.count.zings, 0); assert.equal(lets, 2);
+    assert.deepEqual(said, ['Hold on. Let it come.']);
+    assert.ok(told > 0 && (through - told) / 30 < 15, `${set}: through ${((through - told) / 30).toFixed(1)} s after`);
+  }
 });
 
 test('OUT WITH HIM: from the open gate about a second and a half of walk to the cloth, all of it at his side; HIS WAY IS SEWN; the cloth comes down, and at the door he is in first and it goes in after him', () => {

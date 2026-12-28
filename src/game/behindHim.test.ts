@@ -134,6 +134,57 @@ test('A SHY KNOT lets nothing out in his face: he comes running back at it just 
   q.walk(700, 860); q.stand(860, 1); assert.equal(saw(q.all, 'waits'), 1); assert.equal(saw(q.all, 'zing'), 0);
 });
 
+test('WHILE IT STANDS IN THE LANTERN IT HAS LIT it does nothing to him: he may run through there; as it goes on, it is what it was', () => {
+  const row: BehindRow = { knots: [{ x: 100, floor: F }, { x: 1900, floor: F }], lanterns: [{ x: 500, y: F - 40, looks: 1.2 }], gates: [] }, p = play(row);
+  p.stand(100, 0.2); p.walk(100, 760);
+  for (let k = 0; k < 90 && !saw(p.all, 'lights'); k++) p.go(him(760)); assert.equal(saw(p.all, 'lights'), 1);
+  p.go(him(p.b.it!.x)); p.go(him(p.b.it!.x)); assert.equal(saw(p.all, 'zing'), 0, 'it looks at its lantern');
+  p.stand(760, 1.3); p.go(him(p.b.it!.x)); assert.equal(saw(p.all, 'zing'), 1, 'and on it goes');
+});
+
+test('CLOSER from a knot that says so: it comes so much sooner, every time from there, and from the next one as ever', () => {
+  const comes = (nearer?: number) => { const p = play({ ...ROW, knots: [{ x: 100, floor: F, nearer }, { x: 1900, floor: F }], gates: [] }), out: number[] = []; for (let n = 0; n < 2; n++) { p.stand(100, 0.2); const t = p.b.t, had = saw(p.all, 'comes'); p.walk(100, 900); p.stand(900, 0.5); assert.equal(saw(p.all, 'comes'), had + 1); out.push(p.all.filter((e) => e.what === 'comes').at(-1)!.t - t); p.b.back(); } return out; };
+  const [a, b] = comes(), [c, d] = comes(0.3);
+  assert.ok(Math.abs(a - c - 0.3) < 0.05 && Math.abs(b - d - 0.3) < 0.05, `${a.toFixed(2)} ${c.toFixed(2)}, ${b.toFixed(2)} ${d.toFixed(2)}`);
+});
+
+// (a knot, and on its storey the last ring: 9-8's last room)
+const LAST_ROOM: BehindRow = { knots: [{ x: 100, floor: F }, { x: 900, floor: F - 600 }], lanterns: [], gates: [{ x: 460, top: F - 200, floor: F, by: [], out: true }], rings: [{ x: 420, floor: F, side: 1, last: true }] };
+const holds = (x = 420) => him(x, F, { steer: 1 });
+
+test('THE LAST ROOM: it wants to come to him. It sits down before him while he does not hold, however long; he runs into it, and nothing happens to him', () => {
+  const p = play(LAST_ROOM); p.stand(100, 0.2); p.walk(100, 420); p.stand(420, 12);
+  assert.equal(saw(p.all, 'zing'), 0); assert.equal(p.b.stays, false);
+  const d = 420 - p.b.it!.x; assert.ok(d > 80 && d < 100, `it sits ${d.toFixed(0)} px before him`); assert.ok(p.b.sits, 'low, and waits');
+  p.walk(420, 200); p.stand(p.b.it!.x, 1); p.walk(p.b.it!.x, 420); p.stand(420, 2);
+  assert.equal(saw(p.all, 'zing'), 0); assert.ok(p.b.it!.x < 420 - 70);
+});
+
+test('... he holds, and at once something grows, and it comes, slower the nearer it is; he lets go, and what grew goes back; he holds on, and in less than four seconds it is beside him, however long he ran about before', () => {
+  const p = play(LAST_ROOM); p.stand(100, 0.2); p.walk(100, 420); for (let n = 0; n < 4; n++) { p.stand(420, 1.5); p.walk(420, 150); p.walk(150, 420); }
+  const g: number[] = [], v: number[] = []; let x = p.b.it!.x;
+  for (let k = 0; k < 18; k++) { p.go(holds()); g.push(p.b.grows); v.push(p.b.it!.x - x); x = p.b.it!.x; }
+  assert.ok(g[2] > 0.03 && g.every((q, i) => !i || q > g[i - 1]), 'it grows from the first moment'); assert.ok(v[2] > v[17] && v[17] > 0, 'it slows as it comes near');
+  p.stand(420, 1.2); assert.ok(p.b.grows < 0.05); assert.ok(p.b.it!.x < 420 - 70, 'and it goes back to where it sat');
+  let n = 0; for (; n < 200 && !p.b.stays; n++) p.go(holds()); assert.ok(p.b.stays && n / 30 > 1.2 && n / 30 < 4, `${(n / 30).toFixed(1)} s`);
+});
+
+test('... twice let go, and he is told, once; twenty seconds later again; and a small light goes to the ring and stays there till he holds', () => {
+  const p = play(LAST_ROOM); p.stand(100, 0.2); p.walk(100, 420); p.stand(420, 1.6);
+  const tries = () => { for (let k = 0; k < 12; k++) p.go(holds()); p.stand(400, 0.5); };
+  tries(); assert.equal(saw(p.all, 'tells'), 0); assert.equal(p.b.guide, null);
+  tries(); assert.equal(saw(p.all, 'tells'), 1); p.stand(400, 2); const G = p.b.guide!; assert.ok(G && Math.abs(G.x - 450) < 8, 'the light is at the ring');
+  p.stand(400, 6); assert.ok(p.b.guide); assert.equal(saw(p.all, 'tells'), 1); p.stand(400, 13); assert.equal(saw(p.all, 'tells'), 2);
+  p.go(holds()); p.go(holds()); assert.equal(p.b.guide, null);
+});
+
+test('A RING on the way that he does not find: after the second catch a small light goes to it and stays there till he holds it', () => {
+  const p = play({ ...ROW, gates: [], rings: [{ x: 500, floor: F, side: 1 }] });
+  for (let n = 0; n < 2; n++) { p.stand(100, 0.2); p.walk(100, 440); assert.equal(p.b.guide, null); for (let k = 0; k < 90 && saw(p.all, 'zing') <= n; k++) p.go(him(440)); p.b.back(); }
+  p.stand(100, 0.2); p.walk(100, 440); p.stand(440, 1.1); assert.ok(p.b.guide && Math.abs(p.b.guide.x - 530) < 8);
+  p.go(him(500, F, { steer: 1 })); p.go(him(500, F, { steer: 1 })); assert.equal(p.b.guide, null);
+});
+
 test('TOO SOON IS SAID: a lantern he touches before he has the thread clinks and does nothing, and the light goes at once to the knot; two passes under the wicks in one breath are one, a loop each, and the second clinks', () => {
   const b = new Behind({ knots: [{ x: 100, floor: F }, { x: 900, floor: F - 400 }], lanterns: [{ x: 600, y: F - 440 }], gates: [] }, BEHIND.late, BEHIND.burns), all: BehindEvent[] = [], go = (x: number, y: number) => all.push(...b.step(DT, { ...him(x, y), grounded: true }));
   go(100, F); for (let x = 500; x <= 600; x += 9) go(x, F - 400);
