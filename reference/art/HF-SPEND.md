@@ -278,3 +278,6 @@ Decided by the lead (2:05 PM ET): the parked 12-12 take hf41/cut/gorge-face-b.we
 both edges (cuts down the dark cracks, never a fade). This replaces Next item 5's planned HF run for the moss rock's second take.
 No sandbox, no job: $0. File: hf41/cut/gorge-face-b2.webp (README.md there). Balance unchanged: ~$52.66 (ESTIMATED).
 
+
+## 2026-12-28, 11:59 AM ET: TRUE BALANCE (Matt)
+"there's $31.25 left on Hugging Face"; the log said about $48, "because I used it for another project". Count from $31.25; $10 stays in reserve.
