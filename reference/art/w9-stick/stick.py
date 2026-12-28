@@ -117,6 +117,14 @@ def hood():
     P.lay((40, 24, 22), nd.gaussian_filter(np.roll(A(d), int(3 * P.Z), 0), .8 * P.Z) * A(blob(P, [(hx + a, hy + b) for a, b in HEAD])) * .5); P.lay((30, 60, 32), A(d + 2.3)); l = -.3 * (P.x - hx) / 34 - .9 * (P.y - hy + 6) / 26; P.lay(np.clip(GREEN * (1.02 + .36 * l)[..., None], 0, 255), A(d)); rib = curve([(hx - 32, hy - 12), (hx - 13, hy - 22), (hx + 9, hy - 18), (hx + 25, hy - 1), (hx + 33, hy + 25)], 40); P.on((206, 238, 140), P.line(rib, 2.1) * A(d - .8) * .9)
     for t, s_ in ((.16, 1), (.34, 1), (.52, 1), (.70, 1), (.24, -1), (.44, -1), (.64, -1)): i = int(t * 39); a, b = rib[i]; ta = math.atan2(rib[i + 1][1] - b, rib[i + 1][0] - a) - .85 * s_; P.on((206, 238, 140), P.line([(a, b), (a + 7 * math.cos(ta), b + 7 * math.sin(ta)), (a + 14 * math.cos(ta + .25 * s_), b + 14 * math.sin(ta + .25 * s_))], 1.2) * A(d - 1.4) * .7)
     P.on((240, 255, 196), np.exp(-((d - 2.4) / 1.) ** 2) * np.clip(l * 1.6 - .2, 0, 1) * .7); stem(P, [(hx - 32, hy - 12, 2.4), (hx - 39, hy - 14, 2.1), (hx - 44, hy - 22, 1.7)], base=(126, 158, 76), ink=1.5, grain=.4, seed=2); return P
+def leafopen():
+    """the same leaf, open: a roof on its long stalk, 186 px from tip to tip, its edge at y 50 of the picture; the same bite out of its rim. Seen a little from below: under its near edge its dark inside"""
+    P = Pic(206, 72); q = [(10, 52), (22, 36), (48, 21), (82, 12.5), (118, 11), (152, 18), (180, 33), (196, 51), (176, 49.5), (152, 46.5), (126, 48), (102, 45.5), (78, 48), (52, 46.5), (30, 50)]; d = np.minimum(blob(P, q), -ell(P, 41, 21.5, 7.4, 7.4)); P.lay((30, 60, 32), A(d + 2.3)); l = np.clip((34 - P.y) / 22, -1, 1); P.lay(np.clip(GREEN * (1.02 + .34 * l)[..., None], 0, 255), A(d)); rib = curve([(12, 51), (44, 35), (92, 26.5), (140, 29), (176, 40), (194, 50)], 60)
+    lip = curve([(12, 51.5), (40, 43), (76, 39), (104, 37.5), (134, 39.5), (168, 44), (194, 50.5)], 50); P.on((64, 122, 54), P.poly(lip + [(196, 66), (10, 66)]) * A(d) * .9); P.on((44, 92, 44), P.line(lip, 1.1) * A(d) * .7)
+    P.on((206, 238, 140), P.line(rib, 2.3) * A(d - .8) * .9)
+    for i in range(7, 56, 7):
+        a, b = rib[i]; P.on((206, 238, 140), P.line(curve([(a, b), (a - 5 - (i > 32) * -10, b - 6.5), (a - 6 + (i > 32) * 12, b - 15)], 12), 1.4) * A(d - 1.6) * .75); P.on((150, 206, 100), P.line(curve([(a, b), (a - 3 + (i > 32) * 6, b + 5), (a - 7 + (i > 32) * 14, b + 11)], 12), 1.1) * A(d - 1.6) * .6)
+    P.on((240, 255, 196), np.exp(-((d - 2.6) / 1.1) ** 2) * np.clip(l * 1.6 - .1, 0, 1) * .75); P.lay((30, 60, 32), A(ell(P, 146, 45, 5.4, 4.) + 1.3)); P.lay((126, 158, 76), A(ell(P, 146, 45, 5.4, 4.))); return P
 def sprig(k):
     """two small leaves on its back, their foot at 20, 28: apart from the wood, for they lie over in the breath before an ember comes"""
     P = Pic(40, 32); [bud(P, 20, 27.5, t, l) for t, l in (((-1.95, 14), (-1.12, 18)), ((-1.78, 17), (-.9, 12)))[k]]; return P
@@ -126,7 +134,7 @@ def mark(hot):
     else: P.lay((52, 34, 28), nd.gaussian_filter(np.clip(e + 2.4, 0, 1), 6) * .6); P.lay((26, 18, 17), np.clip(e * 2 + .5, 0, 1)); P.on((78, 62, 60), np.exp(-(np.abs(n + X / 9 - .5) / .16) ** 2) * np.clip(e - 1, 0, 1) * .8)
     return P
 def parts():
-    D = {'body': (lambda: body(), OX, TOP), 'head': (lambda: head(), HX, HY), 'eyes-wide': (lambda: wide(), HX, HY), 'hood': (lambda: hood(), HX, HY), 'hat': (lambda: hat(), 46, 32), 'feeler-up': (lambda : feeler('up'), 6, 34), 'feeler-flat': (lambda : feeler('flat'), 6, 34), 'pupil': (lambda : pupil(5.2, 6.), 12, 13), 'pupil-small': (lambda : pupil(3.4, 3.8), 12, 13), 'pupil-glad': (lambda : pupil(6.4, 7.4), 12, 13), 'mark': (lambda : mark(0), 20, 13), 'mark-hot': (lambda : mark(1), 20, 13), 'sprig-0': (lambda : sprig(0), 20, 28), 'sprig-1': (lambda : sprig(1), 20, 28)}
+    D = {'body': (lambda: body(), OX, TOP), 'head': (lambda: head(), HX, HY), 'eyes-wide': (lambda: wide(), HX, HY), 'hood': (lambda: hood(), HX, HY), 'hat': (lambda: hat(), 46, 32), 'leaf': (lambda: leafopen(), 103, 50), 'feeler-up': (lambda : feeler('up'), 6, 34), 'feeler-flat': (lambda : feeler('flat'), 6, 34), 'pupil': (lambda : pupil(5.2, 6.), 12, 13), 'pupil-small': (lambda : pupil(3.4, 3.8), 12, 13), 'pupil-glad': (lambda : pupil(6.4, 7.4), 12, 13), 'mark': (lambda : mark(0), 20, 13), 'mark-hot': (lambda : mark(1), 20, 13), 'sprig-0': (lambda : sprig(0), 20, 28), 'sprig-1': (lambda : sprig(1), 20, 28)}
     for k in ('shut', 'peep', 'open1', 'open2', 'open3', 'open4', 'wide', 'glad', 'wince'): D['lids-' + k] = (lambda k=k: lids(k), HX, HY)
     for k in ('glad', 'o', 'smile', 'grit', 'wavy'): D['mouth-' + k] = (lambda k=k: mouth(k), HX, HY)
     for far in (0, 1):
