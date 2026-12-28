@@ -345,6 +345,16 @@ export interface GeneratedStage {
   chairWalls?: import('./pieces/chairWallPiece.ts').ChairWallLaid[];
   /** the ceilings that stop his head (ceilingStone.ts; direct/lay.ts Beat.ceilings; pieces/ceilingPiece.ts) (ENG-W6LIGHTS) */
   ceilings?: import('./pieces/ceilingPiece.ts').CeilingLaid[];
+  /** [ENG-W9FIRE] the slow coals he taps back (tapCoal.ts; direct/lay.ts Beat.tapCoals; pieces/tapCoalPiece.ts) */
+  tapCoals?: import('./tapCoal.ts').TapCoalRow[];
+  /** [ENG-W9FIRE] fire along a line (fireLine.ts; Beat.fires; pieces/firePiece.ts) */
+  fires?: import('./fireLine.ts').FireRow[];
+  /** [ENG-W9FIRE] marked branches that are stick insects (stickInsect.ts) */
+  sticks?: import('./stickInsect.ts').StickRow[];
+  /** [ENG-W9FIRE] the lamps he lights by letting the fire past him (lampRoad.ts) */
+  lampRoad?: import('./lampRoad.ts').LampRoadRow;
+  /** [ENG-W9FIRE] branches over the fire (emberBranch.ts) */
+  emberBranch?: import('./emberBranch.ts').EmberRow;
   /** the plain beams that stop his head (beam.ts; direct/lay.ts Beat.beams; pieces/beamPiece.ts) (ENG-W6LIGHTS) */
   beams?: import('./pieces/beamPiece.ts').BeamLaid[];
   /** (ENG-W6MUD) oldHouse.ts */

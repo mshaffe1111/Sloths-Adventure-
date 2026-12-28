@@ -37,6 +37,7 @@ const MIND = new WeakMap<object, { leap?: { id: number; dir: -1 | 1; /** he let 
 export function clawBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
   const b = bot as Bot, roots = b.sim.stage.clawRoots;
   if (!CLAW_SKILL.on || !roots?.length) return null;
+  if (roots.every((r) => r.tap)) return null; // [ENG-W9FIRE] (branches a tap flips him on have their own skill: fireSkill.ts)
   const p = b.sim.p, m = MIND.get(b) ?? { since: b.t };
   MIND.set(b, m);
   // (hanging, he goes on the way he was going: a next step that lies on top of the very root he hangs from is no reason to turn round)
