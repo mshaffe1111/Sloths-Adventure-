@@ -75,7 +75,8 @@ export function paintCat(g: G, q: { phase: string; t: number; x: number; y: numb
   stamp(g, `cat-${b}`, 0, 0); const down = looks ? 1 : 0; g.translate(hx + down * (b === 'loaf' ? 14 : 22), hy + down * (b === 'loaf' ? 8 : 18) + (flies ? 0 : 0.8 * Math.sin(t * 2.1 + 0.6))); g.rotate(ha + down * 0.24 + (flies ? 0 : 0.025 * Math.sin(t * 1.3) + (glad ? 0.03 * Math.sin(t * 3) : 0))); stamp(g, face, 0, 0); g.restore();
 }
 /** one shape of smoke about (0, 0), `k` as large as it is painted */
-export const paintSmoke = (g: G, kind: 'ring' | 'sausage' | 'square' | 'egg', k: number): void => stamp(g, `smoke-${kind}`, 0, 0, k, k);
+const SMOKE = { ring: 'smoke-ring', sausage: 'smoke-sausage', square: 'smoke-square', egg: 'smoke-egg' } as const; // (whole names: put together, artUse took World 9's unused smoke-crack for drawn)
+export const paintSmoke = (g: G, kind: keyof typeof SMOKE, k: number): void => stamp(g, SMOKE[kind], 0, 0, k, k);
 /** what of the world is on the canvas, from top to bottom (y): nothing is laid that nobody sees */
 function seen(g: G): [number, number] { const m = g.getTransform?.(); return m && m.d > 0 && g.canvas ? [-m.f / m.d - 4, (g.canvas.height - m.f) / m.d + 4] : [-Infinity, Infinity]; }
 /** THE WALL BEHIND HIM, from y0 down to y1, in three stretches that part at `at` (the upper y first): stone the sun has bleached, an old sea floor, and the mountain's black columns with fire in their joints. Each lies over the one under it with a
