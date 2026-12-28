@@ -1,4 +1,4 @@
-# REL-52, the release lane: turnover note (12-27, 10:43 PM ET)
+# REL-52, the release lane: turnover note (12-28, 1:51 PM ET)
 
 ## Where things stand
 - **0.10.27, "Everybody to bed (8-7 and 8-8)"**, PR #104, merged 12-26 4:47 PM, main `b0cafde91458c9e906c05f05bcfc17f74ac251ad` (its tree is the tested `59f8dc8d1`). APK `sloths-adventure-0.10.27-72.apk` out 4:52 PM, checked. Website: publish run 52013451198 green, gh-pages `af55e195a` 5:55 PM holds 0.10.27 and every file its stage list names; the last step, "pages build and deployment", success 6:17 PM: LIVE. Text: `next/PR-0.10.27.md`.
@@ -7,9 +7,8 @@
 - Before it: 0.10.26 PR #103 (`b1670be5fa1bc4610ffd698127ad79426233b890`), 0.10.25 PR #102, both 12-25.
 - For later, seen on 0.10.27 and 0.10.28: 8-8 fetches four sunrise pictures it never shows (417 KB); the clip check opens no World 8 stage by itself: 12-26 I put its judge on the end cards of 8-1, 8-2, 8-3, 8-4 and 8-6 on `7f130bdda`, no breach (`tools/release/cards.sh`; the same for 8-5, 8-9, 8-10 in 0.10.29); the lives sign's leaf stands slightly off the left edge upright at 390 px where a goal bar hangs (old).
 
-## NEXT STEP (12-27, 10:43 PM ET; the lead: stop for today)
-1. **First thing in the morning: World 9 on 0.10.29** (`w9base/README.md`): hand the one command to the lanes of 9-1, 9-2 and 9-8 (9-3 and 9-4 joined main themselves). Everything the lead asked to be proved is proved. Then, on the lead's word, the second step: one World 9 tree of all four, and ENG-BOTS2's rock-edge cure.
-   The rock's edge (ENG-BOTS2, 12-27 11:47 PM; not taken in yet): `git show 68f004b68f6cd289b28630294b0a38c0661e21b5:reference/qa-reports/ENG-BOTS2/rock-edge/rock-edge.patch`, one commit on 3c11ff9bd. REPORTED: 0 of 5,884 rock ends let him in, 320 plays the same, 1,323 test files without a red. Still to run: 18 slow gen2 files (`rock-edge/raw/tests-not-finished.txt` there), lockall, draw and clip check, the page, a phone. It touches engine.ts, as World 9's lanes do.
+## NEXT STEP (12-28, 1:51 PM ET)
+1. **The base of 0.10.30 is this branch** (`w9base/README.md`: what is in it, what each level owes, what is out on purpose). Next: join 9-1, 9-3 (with 9-4's newest) and 9-8 each at the hash the LEAD names, not at every push: `w9base/w9tree.sh <ref>` in a spare worktree, then `w9lost.sh`, by hand what is left, `w9done.sh`. Then the level's place, its tests, the live levels against main (`w9lock.sh`). Release only on Matt's "push"; no pull request before the lead says so.
 2. After the release (the lead): which steps of the gates job need the whole history, and a short download for the rest; `candidate.yml` and `build-apk.yml` have no limit on theirs; World 8's old generator with its seven pictures and its tests; 8-10's leftover door, its floor and the tune with it.
 
 ## Before every push that starts a run (agreed with ENG-W6A, 12-26)

@@ -1,49 +1,17 @@
-# World 9 on the release 0.10.29
+# The base of 0.10.30: World 9's one tree (12-28, 1:51 PM ET)
 
-Main is 4b212821e69bde67614bc859b47349aa5072edbd (0.10.29, World 8 whole), and the toy build refuses a branch without it. Each lane's newest work, already settled with main:
+**It is this branch, release-0.10.20.** In it: main 4b212821e69bde67614bc859b47349aa5072edbd (0.10.29), the rock's edge (ENG-BOTS2), 9-4 and 9-8 in their real places, 9-1 and 9-3 as toys till they are handed over. A lane that wants to try itself on it: `git fetch origin release-0.10.20 && git merge -m "World 9's one tree [skip ci]" FETCH_HEAD`; nobody has to, REL-52 joins.
 
-    git fetch -q origin release-0.10.20 && git show FETCH_HEAD:reference/qa-reports/REL-52/w9base/get.sh | bash -s -- 9-1
-
-In your own checkout, on your own branch, everything committed; the word at the end is your lane. What you did since stays; nothing of another lane comes in; nothing is pushed.
-
-| Lane | Branch | Its work inside | The join |
+| Level | Lane | Inside | State |
 |---|---|---|---|
-| 9-1 | t-eng-w6leaf | f8cac81171e5226f5c3a815d8cabb4a60a42ee01 | f35f6cd53afe13a958c9743e8a0783753119f93d |
-| 9-2 | t-eng-w5g | 5f345daa0847b065505bceff8374cdb1d82615cc | d62ecc8303446c01b6b7dc9f3b120def02a64df6 |
-| 9-8 (with 9-9's hand) | t-eng-w5d | 349bf723c90c10de9f1987433f47fc94fb769009 | c1801b87b99f635fd2098dea475109a51df72cb4 |
-| 9-3, 9-4 | t-eng-w9fire | they joined main themselves, 4faaa6e21d | nothing to do; my own join of the same two came out the same, but for the place of two import lines |
-| paint | t-art-w6 | its head is a carrier nobody may take | start a branch from t-eng-w9fire, which holds 19b9da60f |
+| 9-1 | t-eng-w6leaf | 5054edd07c3ef5495d664df9b6bede0067ef0c89 | toy; what it owes is below |
+| 9-3 | t-eng-w9fire | 3594f9e271ec278eae117f978fc694d95fb8a5a8 | toy; what it owes is below |
+| 9-4 | t-eng-w9fire | the same, with their join patch | in its place; its newest comes with 9-3's last hash |
+| 9-8 | t-eng-w5d | 54336bcc9cc922f70073945b969f3237205aefa4 | in its place; its layout is being changed, taken again at the lead's hash |
 
-## What was settled, please look at your own line
+**Out on purpose:** ENG-W5D's vine change (3d1076148, between two vines the nearer one, for the whole game), taken out by one revert, till 1-4, 1-10, 3-7 and 10-2 have been played by touch and the lead says yes. Back in: revert that revert. Without it 9-8 passes every test of its own but the change's; READ-2's find (facing right he took the vine behind him) is then open again.
 
-- **9-8: `host.flick` is `host.upHeld` now.** 0.10.29 brought a `flick` of its own (he flicked this frame, and which way: -1, 0, 1); yours meant "his thumb is still up". One use, in twoHandsPiece.ts.
-- 9-8: src/game/stageFiles.json was joined by the pictures' names, not its numbers: 9-8's row is yours, 8-5, 8-9 and 8-10 are main's.
-- 9-8: a level with `quietDoor` says no "CHECKPOINT!" (yours), and main's word waits till no piece speaks: both hold.
-- 9-2 and 9-8: a room may have `land`, `far`, `out`, `in` (yours) and `roams` (8-10's).
-- 9-1: ToyPage's second line gets where he stands (yours) beside main's `line` as a function and `lasts`.
-- `setClearNight` and `isClearNight` came from both sides; they stand once.
-- **The painted toys w91p, w92p and w98p carry the pictures every level draws** (dust and splash, faces, flowers; w98p World 7's vine and thorns). 0.10.29's toyblank.mjs opens the built page and names what is swapped for an empty pixel; the older check, blanks.mjs, was blind till now, because the empty pixels had lost their names.
-
-**A GRAY toy ends red now** till its pictures are written down in tools/testlink/toyblank.json (gray on purpose, with the reason) and nothing swapped is drawn on the screen itself: seen on w94, w93, coal, w9heat and w99. For 9-9 (w99) that is for its lane to decide: 19 pictures, the tall living post, the leaves and World 7's vines among them.
-
-## Checked
-
-| | types | live levels against main (102, 4 layouts, Normal and Easy) | tests | its painted toy page |
-|---|---|---|---|---|
-| 9-1 | yes | 102 the same | 78 files, none red | w91p green |
-| 9-2 | yes | 102 the same | 81 files, none red, levels.test.ts whole among them | w92p green |
-| 9-8 | yes | 101 the same; the other is 9-8 itself, in its real place now | 91 files, three red, and the same three are red on the lane's own 349bf723c9 | w98p green |
-
-**9-8's three reds, the lane's own** (9-8 took its real place): helpVoice.test.ts 3 (its list of levels whose card says their own end lacks 9-8), wayside.test.ts 6 (a plant or payoff on 9-8's old signs), zones.test.ts 7 (9-8 lays no geyser: World 9's own kind).
-
-Tests: every test file that main or the lane changed since 0.10.28, and levels.test.ts, stripInk, dressLoad, stageBackdrops. They ran on the joins before the last commit of each, which changes only the toy page's list (its own tests, 18, green after). The command was tried on each lane's newest push at 10:24 PM ET, 12-27, types clean after it.
-NOT RUN: the whole suite, draw check, clip check, paint check.
-
-## Second step: THE ONE WORLD 9 TREE, a dry join (12-28, 1:03 PM ET)
-
-`w9one.bundle`, name w9one, 002c310c91cc3689c28d6b68203737d43acbd8fc: main 4b212821e, the rock's edge (ENG-BOTS2's patch), 9-3 and 9-4 (3594f9e271), 9-1 (5054edd07c), 9-8 with 9-9's hand (54336bcc9c). 9-8 stands in its real place, the others are toys still. To look at it:
-
-    git fetch -q origin release-0.10.20 t-eng-w9fire t-eng-w6leaf t-eng-w5d && git show origin/release-0.10.20:reference/qa-reports/REL-52/w9base/w9one.bundle > /tmp/w9one && git fetch /tmp/w9one w9one
+## What met, and the cure
 
 | # | Where | What met | The cure, in the tree |
 |---|---|---|---|
@@ -57,6 +25,23 @@ NOT RUN: the whole suite, draw check, clip check, paint check.
 | 8 | stageFiles.json, stripInkData.ts | numbers and rows written by tools | joined by name; written anew |
 | 9 | stageBackdrops.ts, threadFixtureStage.ts, ToyPage.tsx, the toys' list | lines side by side; w9heat stood twice; w91p lacks dust, splash, faces, flowers | all kept, once; w91p's list filled |
 
-Live levels against main, 4 layouts, Normal and Easy: 101 of 102 the same, the other is 9-8. Tests: 34 files the lanes and the rock's edge brought, green after the cures. **9-8's vine change in engine.ts (between two vines the nearer one) is a change of PLAY in live levels**, the lock cannot see it: 1-4, 1-10, 3-7, 10-2, ENG-W5D's own list.
+## What each level owes before it can stand in its place
 
-Tools here: w9tree.sh with ground.py (joins a lane on a plain common ground, each file on the newest version both lanes share), w9lost.sh, w9done.sh, w9lane.sh (a lane's tip with main, word by word), both.sh (is the result exactly both sides' changes?), sfmerge.py, toycheck.py, duimp.py, w9lock.sh.
+Asked on trial copies with the levels in their places: 80 test files with all four, 13 again with only 9-4 and 9-8 (a red 9-1 hides what stands behind it).
+
+| Level | Owes |
+|---|---|
+| 9-1 | the level check does not know the stick's bounce, so no way to the door (levels, zones, flowerReach); flag gaps 3,260 and 2,310 px; petals in rows and clumps, two stretches without; a played hand and a pace row (stageQuality); its words |
+| 9-3 | layout 2 has no way to the door for the level check; three branches hang on air; the ground ends at 610; hides no find; 12,128 px without a petal; its words |
+| 9-4 | nothing |
+| 9-8 | its map word; World 9's kind for it (zones); the line about the thread (wayside); the vines beside their ledges and a played hand, ENG-W5D has both |
+| REL-52 | w9leaf and w9rose are no level's sky till 9-1 and 9-3 stand (dressUse), and then w9dawn is nobody's till 9-2 comes; the rolled swing levels are five without old 9-3, their test asks for more than five; World 9's kinds in zones.test.ts |
+
+The old computer-made versions of the four have no code of their own: a level's row in direct/world9.ts replaces its old version outright. What still speaks of the old ones are words (clue, journal, wayside, plan) and lists in tests, all above.
+
+## The rock's edge
+
+ENG-BOTS2's patch (68f004b68f6cd289b28630294b0a38c0661e21b5), alone on main as f96c84a30: draw check PASS (58 of 58 scenes, 1:03 PM), clip check PASS (46 known, none new, 1:23 PM), its 7 tests green. On the page, by finger, six rocks (3-1, 4-1, 4-6, 5-1, 5-3, 6-1), both ways up: he comes down fast a few px over the end and presses in. Live version: inside the rock 30 of 312. Cured: 0 of 312. Counter-test, he comes down on or close to the end and does not press: on the top 162 of 168 on both. Scripts and picture: `../rock-edge/`.
+STILL TO RUN: the 18 slow gen2 files, in GitHub's full run on the joined head.
+
+Tools here (kept for the next join): w9tree.sh with ground.py (joins a lane on a plain common ground, each file on the newest version both lanes share), w9lost.sh, w9done.sh, w9lane.sh (a lane's tip with main, word by word), both.sh (is the result exactly both sides' changes?), sfmerge.py, toycheck.py, duimp.py, w9lock.sh.
