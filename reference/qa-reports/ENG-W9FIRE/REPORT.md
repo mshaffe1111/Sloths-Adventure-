@@ -233,7 +233,7 @@ Set back, he keeps every step he has had with it: it takes them again by itself,
 ## Learned
 Helping only after a fail does not shorten a level for who fails half the time by luck: count misses, not failed steps. And a creature that follows him has to be followed by the picture upright: 120 px behind him it was simply not there.
 
-# 9-4, second pass and READ-2's finds (Sun 12-27, 5:50 PM ET): 718291048, `--toy w94p`
+# 9-4, second pass and READ-2's finds (Sun 12-27, 5:45 PM ET): 718291048, `--toy w94p`
 Main's last release (World 8, e99c7d561) is merged in. Newer than Matt's page (959360f3a). The beats: `reference/design/v2/w9-4-beats.md`. Pictures 94-16 to 94-20.
 
 | Asked | What a player meets |
@@ -272,7 +272,7 @@ Still thumb over 4 s: 4.4 s at the door (doors wait for a touch since World 8's 
 ## Learned
 Help that is never counted back to none is an autoplay: every "nobody is held for ever" rule wants a test with a thumb that does nothing. And help that leaps over him has to know where he is, not where he stood.
 
-# 9-4: the first one only bumps (Sun 12-27, 5:52 PM ET): da4b355d7
+# 9-4: the first one only bumps (Sun 12-27, 5:48 PM ET): da4b355d7
 Till a lamp burns at the three copying lamps, a fire there bumps him and takes no heart; after that it does, as everywhere on Normal (tested both ways). Child's thumb, built page, sideways, Normal: 139.2 s, no heart. The twelve plays above are of 718291048; nothing else differs.
 
 # 9-4 READY FOR WORLD 9'S LIST: for the lead's yes, NOT JOINED (Sun 12-27)
@@ -302,7 +302,7 @@ Headless, on da4b355d7 (9-3 is as at fa474f8d0). Bots on Normal, one run each: k
 Tapping blindly, whatever comes, on Normal: over the first insect in 14 to 18 s (a child's thumb that reads: 11 s), over the one with the leaf in 32 to 37 s (22 s), never a heart. A thumb that does nothing: near its tail it is bumped back to the rock; further up its back it WAS carried across for nothing (this line first said it never was; stickInsect.test.ts had known better).
 The embers of beats 5 and 8 come 220 to 280 px apart from first to last: about one a second, never two close together. `level93Layout` does not read its setting: Normal is laid as Easy is.
 
-# 9-3 on Normal: the lead's 5, 1 and 2, in gray (Sun 12-27, 6:25 PM ET): 6b8067ff1, `--toy w93`
+# 9-3 on Normal: the lead's 5, 1 and 2, in gray (Sun 12-27, 6:21 PM ET): 6b8067ff1, `--toy w93`
 | | Normal | Easy |
 |---|---|---|
 | The stick insects | the first miss at a step only bumps him; the second in a row costs a heart, and it takes that ONE step, eyes shut, not laughing; the next step asks him again | as before: nothing costs a heart, who misses often is helped sooner |
@@ -322,7 +322,7 @@ Built page, by touch, Normal: child 123.1 s upright, 120.8 sideways; late 120.9 
 ## Learned
 A number I give must say where it was measured from: "is not carried" was true 90 px up its back and false at 150.
 
-# 9-3: the mercy, and point 3 (Sun 12-27, 7:10 PM ET)
+# 9-3: the mercy, and point 3 (Sun 12-27, 6:38 PM ET)
 **afc9d9ea0, what READ-2 reads:** on Normal no ember stays away; with two hearts left each glows half a second longer. Easy as it was. Child's thumb, built page, Normal: 120.7 s upright, 121.0 sideways, no heart. The careless hand's hearts there (20 tries, 11.1 in all): first ember 0.3, below too 1.3, fork 0.6, stump 0.3, twos 1.9, first insect 0.8, the leaf 1.6, he goes first 2.6, its second ride 1.6.
 
 **Point 3, held back from the reader, on its own commit after it: WHERE DO I WAIT** (picture 93-15). After the insect's second ride, a branch with a stump half way. One ember comes out of the stump and burns out before it is at him: near the stump the bark is black, further back it is pale. Then from below two, out of one place, one second apart. He has to let both by before he can go under the stump: about 2.5 s; black bark holds 0.7, and its three pieces 2.1. So he waits on the pale bark. Beyond the stump, over and at once under. On Easy one comes from below, and the last two come apart.
@@ -337,7 +337,7 @@ A number I give must say where it was measured from: "is not carried" was true 9
 
 **Seen, not mended:** upright the stump is out of the picture while he waits on the pale bark; the glow stands at the picture's edge.
 
-# 9-4 after READ-2's READY: two cures and the star (Sun 12-27, 7:15 PM ET): 88bd5f34a, `--toy w94p`
+# 9-4 after READ-2's READY: two cures and the star (Sun 12-27, 6:46 PM ET): 88bd5f34a, `--toy w94p`
 | | What it is now | Test |
 |---|---|---|
 | No bump puts him out of a stand | once begun, a stand reaches 460 px back from where it begins, and 130 down off its step; the dark does not lift. A hop counts as his from 0.2 s after a bump (was 0.5: a child who hopped again at once was not answered) | bumped again and again from every place, 24 px apart, at each stand where he is free to stand anywhere (not the block, the cords, the stair; the turn holds him on both sides), both settings: never 3 s without an answer, and the lamps burn |
@@ -347,3 +347,13 @@ A number I give must say where it was measured from: "is not carried" was true 9
 The star does nothing till 9-4 is joined. The card after the level when a star is missing (`WORDS_94.less`, for `stageClue.ts`): "Seven Lanterns": "Seven lanterns by the road, a flower in each. It flies to whoever lights it." It is shown also when only hearts cost him the star, so it says nothing that would not be true then.
 
 Child's thumb, built page, Normal: 142.1 s upright (one heart, at the stair), 139.8 s sideways (one, in the turn). fireLine 37, tapCoal + fireDraw + fonts 16 pass; tsc 0; generalitycheck PASS. Looked at both cured places, both ways up, set down by script.
+
+# 9-3: he sank through whole wood, and could hang at an end for ever (Sun 12-27, 7:05 PM ET)
+**For READ-2: e72dc8902** (`--toy w93`): afc9d9ea0 with these two cures and nothing else. Point 3 stays held back; the tip of the branch has it, with the same cures.
+1. **READ-2's find:** at x 1500 and 4460 two branches stood 46 px apart inside one trunk that is drawn whole. Every join is 20 px or less now, rock to branch too: he walks, runs and stops on it, both ways, both settings. The fork stays open: there the branches part, and it is seen.
+2. **Found by a bot on the way:** where a branch ends at rock and its last piece had turned black and fallen, he came up on nothing and could hang there for ever (beats 5 and 8, in afc9d9ea0 too). The last piece, where the branch grows into its trunk, never turns black now.
+**No live level has it:** the ember branch (emberBranch.ts) and the lengths of the branches (level93.ts) are 9-3's alone.
+Both tested; planted: the last piece may turn black: caught. Child's thumb, built page, Normal, on e72dc8902: 122.8 s upright, 122.4 sideways, no heart. The search player tries a stump up to five times now, each time at another moment: on Easy it always met the same ember.
+The bots read black bark since b14cc7397; with point 3 (e6f70f268) only the thumbs did: my omission.
+
+(The times of day in the headings above were guesses of mine, up to half an hour ahead; set right from the commits.)
