@@ -7,6 +7,8 @@ export const pepperLine = (pieces: ReadonlyArray<{ kind: string }>, x: number): 
   if (!k?.row.stands) return null;
   // (till he is over the wall: a pull by accident before it does not end them)
   if (x > PEPPER.step[0] - 260 && x < PEPPER.step[0] && !k.log.some((l) => l.x > PEPPER.step[0])) return 'Pull down. Higher!';
+  // (he knows how, and only holds on before a step or in a gap: told again)
+  if (k.asks) return 'Pull down. Higher!';
   const took = k.log.find((l) => l.what === 'takes');
   // (once, for six seconds, on the first ground only: never on the walls behind it and never at the door; the lead, 12-25)
   const since = took ? k.now - took.t : 0;

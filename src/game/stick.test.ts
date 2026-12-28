@@ -261,3 +261,24 @@ test('under a low rock a pull does nothing: it would only knock his head', () =>
   const { sim, k } = pepperToy('normal'); sim.frame({}); sim.stand((T.roof[0] + T.roof[1]) / 2, T.y - T.wall); k.run.has = true; k.run.left = 5; sim.frame({ press: true, jump: true });
   for (let j = 0; j < 60; j++) sim.frame({ jump: true, down: j % 10 === 9 }); assert.ok(!k.log.some((l) => l.what === 'pull' || l.what === 'deep'));
 });
+/** `s`: a thumb that only holds on to the right, from (x, up), by one who has pushed a stick in before */
+const holdsOn = (s: 'normal' | 'easy', x: number, up: number, to: number, wait: number) => {
+  const { sim, k } = pepperToy(s); (k as unknown as { pulls: number }).pulls = STICK.learned; for (let i = 0; i < wait; i++) sim.frame({});
+  sim.stand(x, T.y - up); k.run.has = true; k.run.left = s === 'easy' ? STICK.easyHots : STICK.hots; sim.frame({}); sim.frame({ press: true, jump: true, right: true });
+  let asked = false; for (let i = 0; i < 40 * 30 && sim.p.x < to; i++) { sim.frame({ jump: true, right: true }); asked ||= k.asks; }
+  return { x: sim.p.x, asked };
+};
+test('the stretch under the rock and the last ride each ask for one thing on Normal that a thumb held to the right does not get (the lead, 12-27); on Easy it gets both', () => {
+  for (const wait of [10, 36, 62]) for (const [x, up, stop, to] of [[T.restQ[0] + 30, T.wall, T.gapU[1], T.gapU[1] + 60], [T.stand6, T.peak[2], T.crest[0], T.basin - 200]] as const) {
+    const n = holdsOn('normal', x, up, to, wait); assert.ok(n.x < stop, `Normal, to ${Math.round(n.x)}`); assert.ok(n.asked, 'and he is told again');
+    assert.ok(holdsOn('easy', x, up, to, wait).x >= to, 'Easy');
+  }
+});
+test('a pull a moment before the hop is as good as one after it; a longer while before, or a flick alone, is none', () => {
+  const at = (pullAt: number | null, how: 'sank' | 'flick' = 'sank') => {
+    const r = newStick(8), out: string[] = [], dt = 1 / 30;
+    for (let i = 0; i < 40; i++) out.push(...stepStick(r, dt, { held: true, pull: i === pullAt, sank: i === pullAt && how === 'sank' }, { grounded: i < 20 || i > 34, rises: i === 20, hot: true, soft: false }, 0, 8).map((e) => (e.what === 'lands' ? `lands ${e.deep}` : e.what)));
+    return out;
+  };
+  assert.ok(at(16).includes('lands true')); assert.ok(at(9).includes('lands true')); assert.ok(at(5).includes('lands false')); assert.ok(at(16, 'flick').includes('lands false')); assert.ok(at(null).includes('lands false'));
+});

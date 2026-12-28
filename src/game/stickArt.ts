@@ -87,9 +87,9 @@ export function stampChip(ctx: CanvasRenderingContext2D, x: number, y: number, a
   if (inW9('sleeper')) { ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, a * 2.6)); ctx.translate(x, y); ctx.rotate((1 - a) * (n % 2 ? -8 : 7) + n * 1.3); stampW9(ctx, CHIPS[n % 3], -12, -7); ctx.restore(); return; }
   ctx.globalAlpha = Math.max(0, a); ctx.drawImage(burnt(), x - 13, y - 7, 26, 14); ctx.globalAlpha = 1; }
 /** ... as he rolls: turned about the middle of him */
-export function drawBellyTurned(ctx: CanvasRenderingContext2D, x: number, y: number, turn: number, t: number, f: 1 | -1, hit = -9, size = 1, snug = false, air?: number) {
-  if (!turn) { drawBelly(ctx, x, y, t, hit, f, size, snug, air); return; }
-  ctx.save(); ctx.translate(x, y - (38 + 60 * Math.abs(Math.sin(turn))) * size); /* (he is longer than he is high: no head in the rock) */ ctx.rotate(turn); drawBelly(ctx, 0, 38 * size, t, -9, f, size, snug, air, true); ctx.restore(); /* (a cub is a cub in the air, too) */
+export function drawBellyTurned(ctx: CanvasRenderingContext2D, x: number, y: number, turn: number, t: number, f: 1 | -1, hit = -9, size = 1, snug = false, air?: number, /** he has an eye open: it turns with him */ eye = false) {
+  if (!turn) { drawBelly(ctx, x, y, t, hit, f, size, snug, air); if (eye) drawEye(ctx, x, y, f, size); return; }
+  ctx.save(); ctx.translate(x, y - (38 + 60 * Math.abs(Math.sin(turn))) * size); /* (he is longer than he is high: no head in the rock) */ ctx.rotate(turn); drawBelly(ctx, 0, 38 * size, t, -9, f, size, snug, air, true); if (eye) drawEye(ctx, 0, 38 * size, f, size); ctx.restore(); /* (a cub is a cub in the air, too) */
 }
 const bowl = () => pic('bowl', 220, 60, (c) => { c.fillStyle = '#c9d6db'; c.fillRect(20, 6, 180, 44); c.fillStyle = '#5d5d66'; c.strokeStyle = INK; c.lineWidth = 3; for (const x of [2, 194]) { c.beginPath(); c.rect(x, 0, 24, 56); c.fill(); c.stroke(); } });
 const pot = () => pic('pot', 50, 46, (c) => { c.fillStyle = '#a5a5ae'; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.moveTo(8, 14); c.quadraticCurveTo(0, 44, 25, 44); c.quadraticCurveTo(50, 44, 42, 14); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.moveTo(4, 13); c.lineTo(46, 13); c.stroke(); });

@@ -2,6 +2,23 @@
 
 **Toy:** `w91p` (painted), `w91` (gray): `python3 tools/testlink/build.py --toy w91p`. Not in `direct/world9.ts`, no pull request. Main e99c7d561 is in.
 
+## After READ-2 (Sunday, 8:11 to 9:00 PM): the lead's seven points of 8:02 PM
+1. **The loose eye** turns with her now (stickArt.ts drawBellyTurned): it was drawn where it is when she lies still.
+2. **The far landscape** ends exactly at the lowest ground in sight, in every frame. It followed him with a lag, and that lag was the smeared strip.
+3. **The big cloud** has an edge. The cut was in the painting: `w9rose` has a sky of its own (tools/art/w9/wholesky.py).
+4. Bellies, pale strips, rock tops: see below, in since db67e0d02.
+5. **The hanging rock** breaks off in stone columns. **The tree at an edge:** its shade, its roots and the earth itself stay on the rock.
+6. **A pull up to 0.4 s before the hop** counts like one after it. A flick alone does not.
+7. **On Normal a held thumb stops at two places now**, on Easy it goes through as before (6 of 6 tries each, engine): a gap behind the rock (as wide as the one before it, soft earth in it), and a step on the last rock (as high as the one in the field, fresh sticks right before it). No heart, no heat, nothing new to learn. For that one help is gone on Normal: he pushed the stick in by himself after four landings on the same spot. Who has done it three times himself is told again instead: "Pull down. Higher!"
+
+Shared drawing: `2cf1ac0ce` after `4a2a29152`, both on main alone. Live levels as before: the test over every stage finds none that has it.
+
+**CHECKED, painted page, real touches, all out:** upright late 196 s, child 160; sideways late 181, child 151; sideways late on Easy 166. The level is 640 px longer. Pictures from the top of every ride, both ways up (16, 17). 145 tests of what I touched, tsc, generality, artcheck, stripink PASS, draw check 9-91 and 9-92 PASS. greencheck was red over the two leaves on his stick: real paint, named in greenknown.json.
+**What I do not trust:** the late hand stood 32 and 33 s at the pair on the stairs in two of its plays (28 at most before). Sideways at the two high walls bare rock still fills half the picture (READ-2's still 07): not touched.
+**NOT CHECKED:** a real child, a phone, the turned phone on this state, the whole suite on this state.
+
+Pictures: 16 upright and 17 sideways from the top of the rides, 18 READ-2's stills before and after, 19 the two new places.
+
 ## The shared drawing and the belly (Sunday, 7:20 to 8:15 PM)
 **`4a2a29152` is one commit on main alone**: any World 9 branch takes it with `git cherry-pick 4a2a29152`. Tried on ENG-W9FIRE's 88bd5f34a and ENG-W5D's 7bd9cd4f1: goes in without a conflict.
 - In every World 9 level that is laid, without the level knowing: both sides of a rock are torn (no pale strip, no wall's picture 14 px out), a low place has no gray box, the hills go down to the lowest ground in sight. `openRock.ts`; `lit: true` and my piece's own hills are gone.

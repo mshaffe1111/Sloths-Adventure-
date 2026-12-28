@@ -16,11 +16,13 @@ export const STICK = {
   /** a pull counts from this long after the flick that got him up on it: a thumb falls back by itself. (From bounce to bounce nobody flicks: there every pull counts, a late one goes deep at the next landing; ENG-BOTS2) */
   settle: 0.16,
   /** pushing on, and still on the same spot (px) for so many landings: the next time he pushes it in by himself, and so sees how */
-  stuck: 4, spot: 16,
+  stuck: 4, spot: 16, /** ... but not, on Normal, who has pushed it in himself so often: he is told again */ learned: 3,
+  /** a pull so long before the flick that gets him up on it (s) counts as one after it: both orders are the same thing to a thumb (the lead, 12-27) */
+  early: 0.4,
 } as const;
 
 /** what his hands say this step */
-export interface Hands { /** a thumb is on the glass (or jump held) */ held: boolean; /** pulled down, or flicked again, just now */ pull: boolean; /** it was only a flick of a thumb put down anew: he goes as deep, but it burns no more than any landing (who hops everywhere is not made to pay for it) */ hop?: boolean }
+export interface Hands { /** a thumb is on the glass (or jump held) */ held: boolean; /** pulled down, or flicked again, just now */ pull: boolean; /** it was only a flick of a thumb put down anew: he goes as deep, but it burns no more than any landing (who hops everywhere is not made to pay for it) */ hop?: boolean; /** ... and this was a thumb pulled down, no flick */ sank?: boolean }
 export interface StickRun {
   has: boolean;
   /** he is on it, in the air or for the moment it touches */
@@ -33,6 +35,8 @@ export interface StickRun {
   pull: boolean;
   /** ... by a flick (Hands.hop) */
   hop?: boolean;
+  /** he pulled down while he still stood: so long it still counts (s) */
+  early?: number;
   /** it touches the ground now, this long still (s); 0: it does not */
   touch: number;
   /** since he last left the ground on it (s) */
@@ -65,9 +69,10 @@ export function stepStick(r: StickRun, dt: number, hands: Hands, u: Under, vx: n
   const out: StickEvent[] = [];
   if (!r.has) return out;
   if (!r.on) {
+    if (hands.sank && u.grounded) r.early = STICK.early; else if (r.early) r.early = Math.max(0, r.early - dt);
     if (!u.rises) return out;
-    r.on = r.flicked = true; r.air = 0; r.pull = false; r.touch = 0;
-    out.push({ what: 'on' });
+    r.on = r.flicked = true; r.air = 0; r.pull = !!r.early; r.hop = false; r.touch = 0;
+    out.push({ what: 'on' }); if (r.early) { r.early = 0; out.push({ what: 'pull' }); }
     return out;
   }
   if (r.touch > 0) {
