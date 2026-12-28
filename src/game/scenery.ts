@@ -436,7 +436,7 @@ const nowMs = (): number => (typeof performance !== 'undefined' ? performance.no
 const skies = new Map<string, HTMLCanvasElement>();
 /** its colours, top and foot: the world's own sky; but where a set shows another hour than its world's look, that set's own (read off its far strip): World 8's look runs down to rose, and its night stood in pink */
 export const standInSky = (look: Pick<Look, 'sky'>, stem: string): readonly [string, string] => SET_SKY[stem] ?? [look.sky[0], look.sky[look.sky.length - 1]];
-const SET_SKY: Readonly<Record<string, readonly [string, string]>> = { w8night: ['#0b1238', '#235f96'] };
+const SET_SKY: Readonly<Record<string, readonly [string, string]>> = { w8night: ['#0b1238', '#235f96'], w8gray: ['#424f6f', '#a3abb8'], w8stars: ['#050b21', '#174167'], w8deep: ['#0a192d', '#294361'], w8glide: ['#090d2d', '#1862a8'], w8rise: ['#132a38', '#507266'] };
 function waitingSky(look: Look, world: number): HTMLCanvasElement {
   const [top, foot] = standInSky(look, shownStem(world)), key = top + foot, hit = skies.get(key);
   if (hit) return hit;

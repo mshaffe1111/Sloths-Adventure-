@@ -411,8 +411,9 @@ test('random layouts are not stuck in "safe mode": vine-swing stages really have
     setLayoutVariant(777);
     const stage = generateStage(l);
     // (the old generator's swing chunks, or a gen2 stage's lianas: World 6's swing stages; or a DIRECT level's lianas, its hanging lines:
-    //  4-4 'Both Hands', DIRECT-44, found by the property, never by its id)
-    if ((stage.meta?.chunks ?? []).some((c) => c.startsWith('swing')) || ((isGen2Stage(l) || stage.direct) && stage.vines.some((v) => v.vineType === 'swing_liana'))
+    //  4-4 'Both Hands', DIRECT-44, found by the property, never by its id;
+    //  or a moth's feet, which he hangs from and swings and lets go of: 8-5; ENG-W5F)
+    if (stage.moths?.length || (stage.meta?.chunks ?? []).some((c) => c.startsWith('swing')) || ((isGen2Stage(l) || stage.direct) && stage.vines.some((v) => v.vineType === 'swing_liana'))
       // (or a direct level whose night monkeys swing him from hand to hand and throw him on, troop.ts: their arms are its lianas; the lead's ruling, 12-26)
       || (stage.direct && (stage.troop?.monkeys ?? []).some((m) => !m.sits && !m.asleep && !m.back))) withSwing++;
   }

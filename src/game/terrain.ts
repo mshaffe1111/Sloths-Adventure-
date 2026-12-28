@@ -13,8 +13,8 @@ import {
 import { lookFor, type Look } from './scenery.ts';
 import { getSoil, capTransform } from './soil.ts';
 import { isRich } from './rainforest.ts';
-import { isClearNight } from './clearNight.ts'; // [ENG-W5F]
 import { paintDecorAt } from './envKit.ts';
+import { isClearNight } from './clearNight.ts'; // [ENG-W5F]
 import { growsNow } from './grows.ts';
 import { drawGroundFlora, groundFlora } from './paintedScenery.ts';
 import { polishEnabled, polishTier, rigFor, type Rig } from './polish.ts';
