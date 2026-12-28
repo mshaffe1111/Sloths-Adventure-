@@ -4,7 +4,7 @@
  */
 import { CEIL } from './ceilingStone.ts';
 import { ASK, CHICK, FIRST, FLARE, HEAL, healsAt, RISE, fullOf, heatFoot, linesOf, openAt, warmed, type RiseRow, type RiseRun } from './riseHeat.ts';
-import { inRise, knowShaft, paintBack, paintBit, paintBreath, paintCat, paintChick, paintCloud, paintCrusts, paintDay, paintFire, paintGrown, paintHeat, paintLowWall, paintNest, paintNoon, paintPlume, paintSmoke, paintWarm } from './risePaint.ts';
+import { inRise, knowShaft, paintBack, paintBit, paintBreath, paintCat, paintChick, paintCloud, paintCrusts, paintDay, paintDayOn, paintFire, paintGrown, paintHeat, paintLowWall, paintNest, paintNoon, paintPlume, paintSmoke, paintWarm } from './risePaint.ts';
 type G = CanvasRenderingContext2D;
 const C = { rock: '#55555f', rockTop: '#77777f', under: '#3a3a43', thin: '#a9a9b2', thinTop: '#c9c9d0', thinUnder: '#7d7d87', crack: '#6a6a74', joint: '#2c2c33', new: '#26262b', grown: '#8d7468', warm: '#ffc58f', last: '#8b8b95', back: '#43434c', back2: '#4b4b55', heat: '#fff6dc' } as const;
 const DEEP = 12;
@@ -125,8 +125,8 @@ export function drawDay(ctx: G, row: RiseRow, ys: readonly number[], run: RiseRu
     g.addColorStop(0, 'rgba(238,240,250,.34)'); g.addColorStop(1, 'rgba(238,240,250,.15)'); ctx.fillStyle = g;
     if (inRise()) paintDay(ctx, m, Y, F); else { ctx.beginPath(); ctx.moveTo(m - 20, Y); ctx.lineTo(m + 20, Y); ctx.lineTo(m + 38, F); ctx.lineTo(m - 38, F); ctx.closePath(); ctx.fill(); }
     ctx.save(); ctx.fillStyle = '#eef0fa';
-    for (let i = 0; i < 9; i++) { const u = (t * 0.05 + i / 9) % 1; ctx.globalAlpha = 0.5 * Math.min(1, u * 8, (1 - u) * 8); ctx.beginPath(); ctx.arc(m + (((i * 41) % 60) - 30) + 5 * Math.sin(t + i), Y + (F - Y) * u, 2.2, 0, Math.PI * 2); ctx.fill(); }
-    for (let i = base; i < roof; i++) { if (i && (openAt(run, i, c) || row.floors[i - 1].cells[c] === 'o')) continue; ctx.globalAlpha = 0.55; ctx.beginPath(); ctx.ellipse(m, ys[i] - 3, 36, 4.5, 0, 0, Math.PI * 2); ctx.fill(); }
+    for (let i = 0; i < 9; i++) { const u = (t * 0.05 + i / 9) % 1; ctx.globalAlpha = 0.5 * Math.min(1, u * 8, (1 - u) * 8); ctx.beginPath(); ctx.arc(m + (((i * 41) % 60) - 30) * (inRise() ? 0.62 : 1) + 5 * Math.sin(t + i), Y + (F - Y) * u, inRise() ? 1.3 : 2.2, 0, Math.PI * 2); ctx.fill(); }
+    for (let i = base; i < roof; i++) { if (i && (openAt(run, i, c) || row.floors[i - 1].cells[c] === 'o')) continue; if (inRise()) { ctx.globalAlpha = 1; paintDayOn(ctx, m, ys[i]); continue; } ctx.globalAlpha = 0.55; ctx.beginPath(); ctx.ellipse(m, ys[i] - 3, 36, 4.5, 0, 0, Math.PI * 2); ctx.fill(); }
     ctx.restore();
   });
 }
@@ -246,7 +246,7 @@ export function drawChick(ctx: G, q: { phase: string; t: number; x: number; y: n
 }
 /** THE REST: the treetops far off, over his head, never before him, and on them what somebody has practiced: a sausage, a square, an egg, and one that is nearly round */
 export function drawPractice(ctx: G, x: number, Y: number, t: number): void {
-  ctx.save(); if (inRise()) { paintCloud(ctx, x + 30, Y + 14, false); paintCloud(ctx, x + 160, Y + 4, false); } else { ctx.globalAlpha *= 0.9; ctx.fillStyle = '#b4b4bd'; for (const [dx, dy, r] of [[0, 4, 34], [58, -10, 42], [124, 4, 36], [186, -6, 40]]) { ctx.beginPath(); ctx.arc(x + dx, Y + dy, r, 0, Math.PI * 2); ctx.fill(); } }
+  ctx.save(); if (inRise()) { paintCloud(ctx, x + 24, Y + 14, false); paintCloud(ctx, x + 176, Y + 2, true); } else { ctx.globalAlpha *= 0.9; ctx.fillStyle = '#b4b4bd'; for (const [dx, dy, r] of [[0, 4, 34], [58, -10, 42], [124, 4, 36], [186, -6, 40]]) { ctx.beginPath(); ctx.arc(x + dx, Y + dy, r, 0, Math.PI * 2); ctx.fill(); } }
   for (const [k, dx, dy, a] of [['sausage', 0, -36, 0.2], ['square', 60, -64, -0.25], ['egg', 124, -40, 0.1], ['ring', 186, -52, 0.12]] as const) { ctx.save(); ctx.translate(x + dx, Y + dy + 2 * Math.sin(t * 1.5 + dx)); ctx.rotate(a); ctx.scale(0.44, 0.44); smoke(ctx, k, 1); ctx.restore(); }
   ctx.restore();
 }
