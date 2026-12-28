@@ -388,3 +388,22 @@ The card counts the five flowers that lie on the ground, never the lanterns' sev
 **Bots**, all five, one seed: 9 of 9, 128 to 204 s. **Search player:** both settings, no trap. emberBranch 15, stickInsect + clawRoot 28 pass; tsc 0; generalitycheck PASS.
 **Still so on Normal:** ride one goes across hands off, for two or three hearts (the paid help, as ruled for point 5).
 **Not checked:** a cold reader; a real phone; sounds by ear; drawcheck (gray); late and Easy by eye (their numbers only); the whole test list on this hash; ciTests (it needs the full tree).
+
+# 9-3: ride one asks him on Normal too (Sun 12-27, 7:51 PM ET): ec4c6b8c9, `--toy w93`
+| The lead, 7:35 PM | What a player meets |
+|---|---|
+| No ride anywhere plays itself | the insect takes no step for him, on either setting. Hands off, standing or hanging, all three rides, both settings: 0 or 1 step, however long he stands there |
+| Two hearts lost on one ride, then only bumps | Normal, one step: the first miss a bump, the second and third a heart each, then bumps only. It waits, the next one glows 0.7 s longer, then 1.3 s, and it asks again. Counted for each of the three rides by itself |
+| (mine) Dot says it once | two misses at one step, and it was an ember: "Tap! Over it, or under it!", the level's own words. Not in the rain, where no tap helps. Picture 93-20 |
+
+**Found on the way, mended, in the engine:** an ember that costs a heart and has him HALFWAY ROUND a branch made him let go. Mostly his claws had it again at once; near the end of a branch with his thumb pushing on he fell in the lava: a life for one ember. Now he comes round to where his tap was taking him. Only on branches a tap turns him on: 9-3 has the only ones. Tested at every moment of a turn, up and down, on branch and insect, thumb on and off; without the cure the test fails.
+
+| Built page, by touch | Normal, upright / sideways | Easy, upright / sideways |
+|---|---|---|
+| child | 130.6 / 129.6 s, no heart | 136.7 / 136.0 s, none |
+| late | 128.1 / 128.0 s, no heart | 134.8 / 134.2 s, none |
+
+**Careless hand** (one in three wrong, 14 tries, hearts given back): Normal 9.1 hearts, no ride over two; Easy none; 14 of 14 on both. **Bots** 9 of 9, one seed. **Search player** both settings, no trap. stickInsect 18, and emberBranch, clawRoot, fireLine, tapCoal, fireDraw, fonts 106 pass; tsc 0; generalitycheck PASS.
+**The paint list for ART-W6:** `reference/design/v2/w9-3-paint.md`.
+**The whole test list** on da4b355d7 (before 9-3's changes) did NOT end: stopped at its two hours, after 4705 ok and two not ok: the doormat's font (mended in e4643455e) and R-165.312 (known, marked TODO).
+**Not checked:** a cold reader; a real phone; sounds by ear; drawcheck (gray); the whole test list and ciTests on this hash.
