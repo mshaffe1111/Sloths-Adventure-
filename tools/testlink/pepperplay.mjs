@@ -2,7 +2,8 @@
  * PEPPER AIR'S PAGE, PLAYED ON THE BUILT PAGE by one thumb of real touch events in real time (ENG-W6LEAF; direct/stickHarness.ts), both ways up:
  *   npx tsx tools/testlink/pepperplay.mjs <out dir> [--only upright] [--who late,child,steady,holds] [--shots 1] [--easy 1] [--turn 20, the phone turned every so many seconds] [--page w91p, the painted one]
  * late: knows the way, sees everything 0.3 s late. child: holds on, lifts its flicks, pulls now and then where it gets no further. holds: once on it, it only holds on to the right, and never pulls. flicks: a flick every half second. steady: never stops: right all the way, up and down again and again.
- * Red if one of them does not get out, or the page throws.
+ * blind2, blind3, blind4: held to the right, a pull every 2, 3, 4 s, never looking: they must NOT get out on Normal.
+ * Red if one of them does not get out (a blind one: if it does), or the page throws.
  */
 import fs from 'node:fs'; import http from 'node:http'; import path from 'node:path'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url';
 import { PEPPER as T } from '../../src/game/direct/level91.ts';
@@ -53,6 +54,12 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
     if (who === 'holds') { if (s.g && !s.on && !now.on && s.has) { await up(); await wait(40); await steer(1); await flick(); await wait(250); } else await steer(1); await wait(16); continue; }
     // (flicks: right all the way, and a flick about every half second, whatever is under him: the hands of a child who hops everywhere, READ-1)
     if (who === 'flicks') { await steer(1); if (Date.now() - beat > 520) { beat = Date.now(); await up(); await wait(30); await flick(); await steer(1); } await wait(16); continue; }
+    // (blind2, blind3, blind4: right held, a pull every so many seconds, and it never looks; READ-1, 12-28. On Normal it may not get out. Where he stands still a second it lifts and flicks again)
+    if (who.startsWith('blind')) {
+      if (Math.abs(now.x - still) > 1 || !now.g || now.on) { still = now.x; stillAt = Date.now(); }
+      if (Date.now() - stillAt > 1000) { stillAt = Date.now(); await up(); await wait(200); await flick(); }
+      await steer(1); if (Date.now() - beat > 1000 * +who.slice(5)) { beat = Date.now(); await pull(); } await wait(16); continue;
+    }
     if (who === 'steady') {
       // (put back, he is told "lift your thumb, then push again", liftAgain.ts)
       if (now.last === 'red' || (stuck && Math.abs(now.x - still) < 1 && Date.now() - stillAt > 3000)) { stillAt = Date.now(); await up(); await wait(250); }
@@ -129,7 +136,7 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
   console.log(`   out of the picture: ${await page.evaluate(() => { const O = window.__out, all = Object.values(O).reduce((a, b) => a + b, 0); return `${all.toFixed(1)} s${all ? ` (${Object.entries(O).filter(([, v]) => v > 0.15).map(([k, v]) => `${k}: ${v.toFixed(1)}`).join(', ')})` : ''}`; })}`);
   console.log(`   the word came ${await page.evaluate(() => { const k = window.__toy.engine().pieces.find((q) => q.kind === 'stick'); return `${k.said.length} times: ${k.said.map((q) => `${Math.round(q.x)} at ${q.t.toFixed(0)} s`).join(', ')}`; })}`);
   if (arg('log', '')) console.log(await page.evaluate((all) => window.__toy.engine().pieces.find((q) => q.kind === 'stick').log.filter((l, i, a) => l.what !== 'throws' && l.what !== 'deep' && (all || i > a.length - 60 || ['red', 'gone', 'plants'].includes(l.what))).map((l) => `${l.t.toFixed(1)}${l.what}@${Math.round(l.x)},${Math.round(l.y)}:${l.n ?? ''}`).join(' '), arg('log', '') === 'all'));
-  if (errs.length || !(s.won || s.x >= till || (await look()).won)) bad++;
+  { const got = s.won || s.x >= till || (await look()).won; if (errs.length || (who.startsWith('blind') && !EASY ? got : !got)) bad++; }
   await ctx.close();
 }
 await browser.close(); srv.close(); process.exit(bad ? 1 : 0);

@@ -9,7 +9,7 @@ import { PHYS } from '../physics.ts';
 import { speedFor } from '../sneeze.ts';
 import { BELLY, ENOUGH, ENOUGH2, TREE, JOINS, NESTLE, gaspOf, FRIEND, FULL, HEAD, SHADE, ROLLS, STICK, airOf, riseOf, bellyRise, bodyOf, friendAt, newStick, shareOf, stepStick, LOW, SAYS, HOME, homeAt, homeLong, wayHome, type HomeHop, type StickLaid, type StickRun } from '../stick.ts';
 import { drawBasin, drawBasinFront, drawBellyTurned, drawCarried, drawEarth, drawOnStick, drawShade, drawSprout, drawStanding, drawTree, pegUp, stampChip, stampPuff, warmStick } from '../stickArt.ts';
-import { askLookback } from '../heatArt.ts';
+import { askLookback, drawSits } from '../heatArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 
 /** she sees him so far off (px); a breath each so many seconds; shifts about so far (px), so often */
@@ -394,6 +394,8 @@ export class StickPiece implements StagePiece {
     // (off the stone he comes down a little way back, never up on the ledge he was after)
     if (!p.grounded) { const back = this.rockOver(p.x + 30, p.y); if (host.t - this.bonk < 0.3 && back) p.x = Math.min(p.x, Math.max(p.x - 130 * dt, back.x1 - 16)); return; }
     if (!d.t) sound.playLand(0.5);
+    // (his back to the way he will go: he looks over his shoulder)
+    if (d.sends && this.cool) p.facing = this.cool.x < p.x ? 1 : -1;
     d.t += dt;
     if (d.t < (d.sends ? KNOCK.sits : KNOCK.mild)) return;
     this.daze = null; if (d.sends && this.cool) { this.rollsBack(p.x); this.goesHome(this.cool, host); }
@@ -604,7 +606,8 @@ export class StickPiece implements StagePiece {
   private wet(host: PieceHost): Array<readonly [number, number]> { const b = this.row.basin!, p = host.player, f = this.friend, out: Array<readonly [number, number]> = []; if (f?.in) out.push([f.x + 4, 250]); if (Math.abs(p.x - b.x) < BASIN / 2 && Math.abs(p.y - b.y) < 8) out.push([p.x, 52]); return out; }
   /** him, on it: */
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
-    const r = this.run;
+    const r = this.run, d = this.daze;
+    if (d && host.player.grounded && d.t > 0) return drawSits(ctx, host.player, d.t, d.sends && d.t > KNOCK.sits * 0.4);
     if (!r.on) return false;
     const full = r.pull ? STICK.deep : STICK.touch, down = r.touch > 0 ? (r.pull ? Math.sin(Math.min(1, (full - r.touch) / full + 0.25) * Math.PI * 0.5) : 0.35) : 0;
     // (the answer to a pull, at once: he drops his weight, a little too far, and stays gathered till it is spent)
@@ -622,7 +625,7 @@ export class StickPiece implements StagePiece {
     if (fr && fr.x + 200 > a && fr.x - 200 < b) drawBellyTurned(ctx, fr.x, fr.y + (fr.in ? 1.6 * Math.sin(host.t * 2.4) : 0), fr.turn, host.t, this.heads[last], -9, 1, fr.in);
     for (const s of this.row.stands ?? []) if (s.x > a - 40 && s.x < b + 40) for (const [i, d] of [-22, 0, 20].entries()) drawStanding(ctx, s.x + d, s.y, 1, (i - 1) * 0.12);
     if (this.last) drawStanding(ctx, this.last.x, this.last.y, 0.1, 0.1);
-    if (this.run.has && !this.run.on) drawCarried(ctx, p, this.share);
+    if (this.run.has && !this.run.on && !this.daze) drawCarried(ctx, p, this.share);
     for (const q of this.chips) stampChip(ctx, q.x, q.y, 1 - q.t / 0.7, q.n);
     for (const q of this.puffs) { const u = q.t / q.for; stampPuff(ctx, q.x, q.y, q.r * (0.7 + 0.8 * u), 1 - u, q.dark); }
   }

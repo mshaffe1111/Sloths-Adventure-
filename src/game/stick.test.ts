@@ -379,11 +379,11 @@ test('without a stick he does not sit and fan himself: he looks round and trots 
   assert.ok(b.trots > 0 && b.trots <= HOME.cut * 30 + 2 && Math.abs(b.end - T.standB) < 20 && b.has, JSON.stringify(b));
 });
 test('his way home: runs on the flat, leaps a gap, hops up what he can; nothing higher', () => {
-  const f = [{ x0: 0, x1: 500, y: 100 }, { x0: 500, x1: 740, y: 220 }, { x0: 740, x1: 1200, y: 100 }, { x0: 1200, x1: 1500, y: -40 }], w = wayHome(1000, 100, 100, 100, f)!;
+  const f = [{ x0: 0, x1: 500, y: 100 }, { x0: 500, x1: 740, y: 220 }, { x0: 740, x1: 1200, y: 100 }, { x0: 1200, x1: 1500, y: -100 }], w = wayHome(1000, 100, 100, 100, f)!;
   assert.deepEqual(w.map((q) => q.up > 0), [false, true, false]);
   const n = homeLong(w); assert.equal(n, 900);
   for (let i = 0; i <= 900; i += 10) { const q = homeAt(w, i); assert.equal(Math.round(q.x), 1000 - i); assert.ok(q.y <= 100.01 && q.y >= 100 - HOME.over - 0.01); }
-  assert.ok(wayHome(600, 220, 100, 100, f)); assert.equal(wayHome(1000, 100, 1300, -40, f), null);
+  assert.ok(wayHome(600, 220, 100, 100, f)); assert.equal(wayHome(1000, 100, 1300, -100, f), null);
 });
 
 test('the hot table: sticks at its foot on both settings, the stone there cool on Easy only; and who has lost his stick far from the last ones, soft earth behind him, goes back no further than that: a tree has grown there', () => {

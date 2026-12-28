@@ -222,7 +222,8 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     { ...S('stealth', "Monarch's Wood", "Through the Monarch's wood. Don't wake Dot."), end: "don't wake\u00a0Dot", untimed: true, travel: 'right', asides: false },
   ] as StageSpec[]).map((q, i): StageSpec => ({ ...q, ...(q.end ? { map: W8_MAP[i] } : {}) })),
   9: [
-    S('sprint', 'Pepper Air', 'Run through the hot, peppery air of the volcanic jungle.'),
+    // (a direct level, direct/level91.ts; its words the lead's, 12-28. No clock: one of its lessons is to wait)
+    { ...S('sprint', 'Pepper Air', 'The ground burns. Bounce from shade to shade.'), end: 'bounce to the\u00a0pool', untimed: true, travel: 'right', asides: false, map: { word: 'Pepper Air', icon: 'leaf' } },
     S('ascent', 'Rising Heat', 'Climb the warm ledges up the volcano.'),
     S('vine_runner', 'Ember Canopy', 'Swing over the glowing rock.'),
     S('stealth', "The Drake's Doorstep", 'First he says, "Visitor." Then he says, "Intruder." Stay out of sight.'),

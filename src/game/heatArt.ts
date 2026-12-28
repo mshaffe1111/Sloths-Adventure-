@@ -244,6 +244,14 @@ export function drawHotHim(ctx: G, p: PlayerState, r: HeatRun, onHot: boolean, t
   }
   return true;
 }
+/** he sits there in his own color (he has knocked his head: stickPiece.ts), `since` s, and `looks` back over his shoulder. False: the picture is not there yet */
+export function drawSits(ctx: G, p: PlayerState, since: number, looks: boolean): boolean {
+  const pic = looks ? lookback ?? story : story; if (!pic) return false;
+  const f = STORY_FRAMES.slump, k = POKEY_K, own = pic === lookback, sq = 1 - 0.14 * Math.sin(Math.min(1, since / 0.18) * Math.PI);
+  ctx.save(); ctx.translate(p.x, p.y); drawFootDisc(ctx, p, 22 * 1.05 * HERO_SPRITE_SCALE); ctx.scale(p.facing / sq, sq); ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(heroCoatSheet(pic), own ? 0 : f.x, own ? 0 : f.y, f.w, f.h, -f.ax * k, -f.ay * k, f.w * k, f.h * k); ctx.restore();
+  return true;
+}
 /** the steam at his feet: BEHIND him, it never lies over his paws (the lead, 12-25) */
 export function drawFootSteam(ctx: G, p: PlayerState, r: HeatRun, onHot: boolean, t: number): void {
   if (!onHot || r.heat <= 0.06) return;
