@@ -48,9 +48,10 @@ export class Fires {
     this.calm = Math.max(0, this.calm - dt); if (this.calm > 0) p.invincibleTimer = Math.max(p.invincibleTimer, this.calm);
     for (const q of this.list) {
       // (he is going round his branch: none has him till he is there. And one that reaches him while his press is on its way waits for it a moment)
-      const near = q.phase === 'fly' && !q.hit && !q.past && !q.spec.leaps && this.calm <= 0, turns = !!host.turning;
-      if (near && q.late === undefined && !turns && host.pressing && p.clawStill !== undefined === (q.spec.side < 0) && fireTouches(q.x + q.vx * dt, q.y, him, q.spec)) q.late = 0;
-      else if (q.late !== undefined && q.late < Infinity) q.late = turns ? Infinity : q.late + dt;
+      const near = q.phase === 'fly' && !q.hit && !q.past && !q.spec.leaps && this.calm <= 0, turns = !!host.turning, high = q.spec.kind === 'high' && p.grounded;
+      // (and so a pull down waits for its duck, where down is a pull: pullThumb.ts)
+      if (near && q.late === undefined && !turns && ((host.pressing && p.clawStill !== undefined === (q.spec.side < 0)) || (high && !!host.pulling && !him.ducking)) && fireTouches(q.x + q.vx * dt, q.y, him, q.spec)) q.late = 0;
+      else if (q.late !== undefined && q.late < Infinity) q.late = turns || (high && him.ducking) ? Infinity : q.late + dt;
       const waits = q.late !== undefined && (q.late === Infinity || q.late < FIRE.late[host.easy ? 'easy' : 'normal']), over = !waits && q.late !== undefined && !q.hit;
       let ev = stepFire(q, dt, this.calm > 0 || turns || waits ? { ...him, y: Infinity } : him, host.easy);
       if (ev === 'past' && waits && q.late! < Infinity) { q.past = false; ev = null; } // (not decided yet)
@@ -69,8 +70,9 @@ export class Fires {
       }
       this.note(q, ev, host);
     }
-    const ask = p.grounded && (p.ducking || this.down) && !host.steer ? fireAsks(this.list, { ...him, ducking: false }, FIRE.stays) : null;
-    this.down = ask?.act === 'duck' || (this.down && !host.steer && this.list.some((q) => q.phase === 'fly' && q.spec.kind === 'high' && !q.past && Math.abs(q.x - p.x) < 60));
+    // (a thumb that PULLED him down has said it all: he stays for one that only glows yet, and though the other thumb steers)
+    const pulled = !!host.pulled, stays = !host.steer || pulled, ask = p.grounded && (p.ducking || this.down) && stays ? fireAsks(this.list, { ...him, vx: pulled ? 0 : him.vx, ducking: false }, pulled ? FIRE.pulled : FIRE.stays, pulled ? host.easy : undefined) : null;
+    this.down = ask?.act === 'duck' || (this.down && stays && this.list.some((q) => q.phase === 'fly' && q.spec.kind === 'high' && !q.past && Math.abs(q.x - p.x) < 60));
     if (this.list.some((q) => q.phase === 'gone')) this.list = this.list.filter((q) => q.phase !== 'gone');
   }
   hurts(): PieceHurt | null { return this.hurt; }

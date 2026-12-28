@@ -1,0 +1,63 @@
+/**
+ * pullThumb: A THUMB PULLED DOWN, WHERE DOWN HAS TO BE AS QUICK AS UP (ENG-W9FIRE, 12-28; on a lamp road only, lampRoad.ts). READ-2 pulled about 270 times in 9-4: a quick pull on the right half never ducked him (touchGestures.ts judges it as the
+ * thumb LIFTS, and says duck and no duck in one breath), nor did 40 px with either thumb, nor a second thumb's 60 px. Here a pull is one as soon as it is clearly one, from any finger, and it is a whole answer: he goes down, and gets up by
+ * himself (stepPull). A finger that lies on where it pulled to keeps him down. Pure: times and places in, "a pull" out
+ */
+export const PULL = {
+  /** so many px down is a pull; of a thumb that is running him a few more, for it rolls as it goes */
+  far: 14, steers: 18,
+  /** a finger that landed so lately (ms), or has come so many px down, may yet be one (a coal that is at his head waits a moment for it: firePiece.ts, FIRE.late). The landing has to do: a browser keeps a finger's first 15 px to itself */
+  lands: 150, begins: 4,
+  /** ... at least so many times as far as across */
+  steep: 1.2, steepSteers: 2,
+  /** ... within so long (ms) */
+  within: 170,
+  /** come back up so far (px), or so far aside, it holds him down no more */
+  turns: 10, aside: 26,
+  /** a thumb that lay still so long (ms) begins a new stroke */
+  rests: 90,
+  /** asked in the air, he goes down as he lands, so long after at the most (s) */
+  keeps: 0.3,
+  /** he is down so long at the least (s), whatever comes or does not */
+  least: 0.35,
+} as const;
+interface Thumb { trail: Array<{ x: number; y: number; t: number }>; /** it has pulled: the lowest it came in that stroke */ low: number | null; /** ... and it lies there still: where */ lies: { x: number; y: number } | null; x: number; y: number; t: number; /** where it landed, and when */ x0: number; y0: number; t0: number }
+export class PullThumb {
+  private readonly on = new Map<number, Thumb>();
+  down(id: number, x: number, y: number, t: number) { this.on.set(id, { trail: [{ x, y, t }], low: null, lies: null, x, y, t, x0: x, y0: y, t0: t }); }
+  /** it moved: is that a pull, now? `asks`: he is where one counts; `runs`: this thumb is running him */
+  move(id: number, x: number, y: number, t: number, asks: boolean, runs: boolean): boolean {
+    const f = this.on.get(id); if (!f) return false; const lay = { x: f.x, y: f.y, t: t - 17 }, rested = t - f.t > PULL.rests; f.x = x; f.y = y; f.t = t;
+    if (f.lies) { f.lies.y = Math.max(f.lies.y, y); if (f.lies.y - y >= PULL.turns || Math.abs(x - f.lies.x) > PULL.aside) f.lies = null; }
+    if (rested) { f.low = null; f.trail = [lay]; }
+    if (f.low !== null) { f.low = Math.max(f.low, y); if (f.low - y < PULL.turns) return false; f.low = null; f.trail = []; }
+    f.trail.push({ x, y, t }); while (f.trail.length > 1 && t - f.trail[0].t > PULL.within) f.trail.shift();
+    if (!asks) return false;
+    for (const q of f.trail) if (y - q.y >= (runs ? PULL.steers : PULL.far) && y - q.y >= Math.abs(x - q.x) * (runs ? PULL.steepSteers : PULL.steep)) { f.low = y; f.lies = runs ? null : { x, y }; return true; }
+    return false;
+  }
+  gone(id: number) { this.on.delete(id); }
+  clear() { this.on.clear(); }
+  /** a finger is on its way down that may yet be a pull */
+  begins(t: number): boolean { for (const f of this.on.values()) if (f.low === null && ((t - f.t0 <= PULL.lands && Math.hypot(f.x - f.x0, f.y - f.y0) < PULL.far) || (t - f.t < PULL.rests && f.trail.some((q) => f.y - q.y >= PULL.begins && f.y - q.y >= Math.abs(f.x - q.x))))) return true; return false; }
+  /** its stroke down has been answered, and goes on */
+  pulls(id: number): boolean { return (this.on.get(id)?.low ?? null) !== null; }
+  /** this one lies where it pulled him down to */
+  lies(id: number): boolean { return !!this.on.get(id)?.lies; }
+  /** a finger does */
+  holds(): boolean { for (const f of this.on.values()) if (f.lies) return true; return false; }
+}
+
+/** HIS DUCK, once a thumb has pulled: `t` how long he is down (s), -1: he is not; `asked`: a pull waits for his feet, so long yet (s) */
+export interface PullDuck { t: number; asked: number }
+export const newPullDuck = (): PullDuck => ({ t: -1, asked: 0 });
+/** one step: is he down? `pull`: a thumb has just pulled; `hop`: he hops, which always gets him up; `held`: the finger lies there still; `comes`: one that goes over his ducked head is on its way */
+export function stepPull(s: PullDuck, dt: number, now: { pull: boolean; hop: boolean; grounded: boolean; held: boolean; comes: boolean }): boolean {
+  s.asked = now.pull ? PULL.keeps : Math.max(0, s.asked - dt);
+  if (now.hop) { s.asked = 0; s.t = -1; return false; }
+  if (!now.grounded) { s.t = -1; return false; }
+  if (s.asked > 0) { s.asked = 0; if (s.t < 0 || now.pull) s.t = 0; return true; }
+  if (s.t < 0) return false;
+  s.t += dt; if (s.t >= PULL.least && !now.held && !now.comes) s.t = -1;
+  return s.t >= 0;
+}

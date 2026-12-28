@@ -34,6 +34,10 @@ const play = ([who, style]) => {
     // (a tap: down, and up again a moment later)
     if (f.lift && t >= f.lift) { f.lift = 0; up(); }
     if (f.lift) return;
+    // (on a lamp road down is a pull, never a held thumb: 28 px and off, slow 40 px in 0.2 s and off, or 34 px by the thumb that runs him, which goes on; glassHand.ts)
+    if (f.pull) { slide(0, f.pull.shift()); if (!f.pull.length) { f.pull = null; if (style !== 'swipe' || !f.way) f.lift = t + 0.02; } return; }
+    if (pad.down && e.input.pulls && !f.back) { if (f.pulled) return; f.pulled = true; R.pulls = (R.pulls ?? 0) + 1; if (style !== 'swipe') { up(); f.on = true; f.x = W * 0.75; f.y = home.y; send('touchStart'); f.pull = style === 'slow' ? [7, 7, 7, 7, 6, 6] : [10, 10, 8]; } else { if (!f.on) down(); f.pull = [12, 12, 10]; } return; }
+    if (!pad.down) f.pulled = false;
     if (pad.punch && style === 'swipe' && e.pieces.some((q) => q.kind === 'emberBranch')) { if (!f.on) down(); const dy = e.player.hanging ? -48 : 48; slide(0, dy / 2); slide(0, dy / 2); return; }
     if (pad.punch) { up(); f.next = t + 0.07; return; }
     if (f.next) { if (t < f.next) return; f.next = 0; down(); f.lift = t + long(); return; }
@@ -79,7 +83,7 @@ await Promise.all(jobs.map(async ([who, name]) => {
   await page.evaluate(play, [who, arg('style', 'quick')]);
   const t0 = Date.now(); let k = 0, end = null;
   while (Date.now() - t0 < most * 1000) {
-    const q = await page.evaluate(() => { const e = window.__toy.engine(), R = window.__run; return { won: window.__hands.won(e) || !!document.querySelector('.ft-again'), t: e.gameTime - R.t0, x: Math.round(e.player.x), hp: e.player.hp, h0: R.hearts, most: R.most, at: Math.round(R.at), vw: Math.round(e.camera.viewportWidth), out: R.out ?? 0, again: R.again ?? 0, lost: R.log.join(', '), outs: [...(R.outs ?? [])].join(', '), cry: window.__cry }; });
+    const q = await page.evaluate(() => { const e = window.__toy.engine(), R = window.__run; return { won: window.__hands.won(e) || !!document.querySelector('.ft-again'), t: e.gameTime - R.t0, x: Math.round(e.player.x), hp: e.player.hp, h0: R.hearts, most: R.most, at: Math.round(R.at), vw: Math.round(e.camera.viewportWidth), out: R.out ?? 0, pulls: R.pulls ?? 0, again: R.again ?? 0, lost: R.log.join(', '), outs: [...(R.outs ?? [])].join(', '), cry: window.__cry }; });
     if (q.cry) errors.push(q.cry);
     end = q;
     if (q.won || q.cry) break;
@@ -90,7 +94,7 @@ await Promise.all(jobs.map(async ([who, name]) => {
   if (!end.won) { const why = await page.evaluate(() => { const e = window.__toy.engine(), of = (k) => e.pieces.find((q) => q.kind === k), R = of('lampRoad'), H = of('heat'), p = e.player; return JSON.stringify({ p: { x: p.x, y: p.y, vx: p.vx, vy: p.vy, g: p.grounded, duck: p.ducking }, held: { ...e.input.state }, road: R && { t: R.t, stood: R.stood, now: R.now?.i, run: R.now?.r, air: R.fires.list.map((q) => ({ ...q })), last: R.fires.log.slice(-4) }, heat: H?.run, finger: window.__f }); }); fs.writeFileSync(path.join(out, `${who}-${name}-why.json`), why); console.log(why.slice(0, 1500)); }
   if (!end.won || errors.length) bad++;
   if (process.argv.includes('log')) console.log(await page.evaluate(() => { const e = window.__toy.engine(); return e.pieces.filter((q) => Array.isArray(q.log)).map((q) => `${q.kind}: ${q.log.map((k) => `${(k.t - window.__run.t0).toFixed(0)}${k.what}${k.row ?? k.stand ?? ''}${k.k === undefined ? '' : `.${k.k}`}`).join(' ')}`).join('\n'); }));
-  console.log(`${who} ${name}${easy ? ' easy' : ''}: ${end.won ? 'WON' : 'NOT WON'} in ${end.t.toFixed(1)} s, x ${end.x}, hearts ${end.h0} -> ${end.hp}, thumb still at most ${end.most.toFixed(1)} s (at x ${end.at}), the slow coal out of the picture ${end.out.toFixed(1)} s${end.outs ? ` (${end.outs})` : ''}${end.lost ? `; a heart at ${end.lost}` : ''}${end.again ? `; ${end.again} lost moves sent again` : ''}${errors.length ? ` ERRORS ${errors.slice(0, 3).join(' | ')}` : ''}`);
+  console.log(`${who} ${name}${easy ? ' easy' : ''}: ${end.won ? 'WON' : 'NOT WON'} in ${end.t.toFixed(1)} s, x ${end.x}, hearts ${end.h0} -> ${end.hp}, thumb still at most ${end.most.toFixed(1)} s (at x ${end.at}), the slow coal out of the picture ${end.out.toFixed(1)} s${end.outs ? ` (${end.outs})` : ''}${end.lost ? `; a heart at ${end.lost}` : ''}${end.pulls ? `; ${end.pulls} pulls` : ''}${end.again ? `; ${end.again} lost moves sent again` : ''}${errors.length ? ` ERRORS ${errors.slice(0, 3).join(' | ')}` : ''}`);
   await ctx.close();
 }));
 await browser.close(); srv.close();

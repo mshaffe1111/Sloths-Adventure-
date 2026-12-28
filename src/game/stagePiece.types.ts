@@ -127,6 +127,10 @@ export interface PieceHost {
   readonly pressing?: boolean;
   /** [ENG-W9FIRE] he is going round a branch a tap flips him on, from the very press on: no fire has him till he is there */
   readonly turning?: boolean;
+  /** [ENG-W9FIRE] a thumb has pulled him down (pullThumb.ts): he is ducked, or just going to be */
+  readonly pulled?: boolean;
+  /** [ENG-W9FIRE] ... or a finger is on its way down that may yet pull him */
+  readonly pulling?: boolean;
   /** shake the view (0..1 added to the camera's trauma, which dies away by itself; the player's shake setting scales it) */
   shake(n: number): void;
   /**
@@ -295,6 +299,8 @@ export interface StagePiece {
   ducks?(): boolean;
   /** he ducks now by himself, thumb or none (7-4's first hanging club: so he has seen how) */
   ducksHim?(): boolean;
+  /** [ENG-W9FIRE] a pull down is as quick here as a flick up (pullThumb.ts) */
+  quickDown?(): boolean;
   /** (ENG-W7HEAD) he rides on it, or is in a hop that ends on it again: no vine he passes is taken */
   carries?(): boolean;
   /** (ENG-W9HEAT) the share (0..1) of his pace this piece leaves him while his feet are on the ground; his jump and his way through the air are his own (pieces/heatPiece.ts) */

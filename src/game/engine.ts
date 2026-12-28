@@ -149,6 +149,7 @@ import { swimHeadY } from './heroSwim.ts';
 import { WADE, WATER_SHAKE } from './openWater.ts'; // (ENG-SWIM)
 import { DUG, dugCatch, dugGrab, dugStep, dugTurnTo, holdsOn, roofLeadsUp, type DugHall, type DugHold } from './dugHall.ts'; // (ENG-W6LIGHTS)
 import { oneScreenView } from './oneScreen.ts'; // (ENG-W6LIGHTS)
+import { newPullDuck, stepPull } from './pullThumb.ts'; // [ENG-W9FIRE]
 import { CLAW, clawCatch, clawStep, clawTap, clawUnder, isTop, type ClawRoot, type ClawState } from './clawRoot.ts'; // (ENG-W6CLAW)
 import type { DreamPiece } from './pieces/dreamPiece.ts'; // (DIRECT-65)
 import type { OpenWaterPiece } from './pieces/openWaterPiece.ts'; // (ENG-SWIM)
@@ -1188,6 +1189,8 @@ export class GameEngine {
     get swings() { return e.swingId; },
     get turning() { const q = e.input; return !!e.player.clawSafe || (!!q.branchSide && (!!q.branchTurns?.() || (q.state.punchPressed && !q.state.punchHold))); }, // [ENG-W9FIRE]
     get pressing() { return !!e.input.branchSide && !!e.input.branchPress?.(); }, // [ENG-W9FIRE]
+    get pulled() { return e.pullDuck.t >= 0; }, // [ENG-W9FIRE]
+    get pulling() { return e.input.pulls && !!e.input.pullBegins?.(); }, // [ENG-W9FIRE]
     setDown: (x, y, facing) => {
       Object.assign(e.player, { x, y, facing, vx: 0, vy: 0, grounded: true });
       e.setDownThumb('way');
@@ -1515,6 +1518,8 @@ export class GameEngine {
   private flickWas = false;
   private flickSeen = 0;
   private pulled = false;
+  /** [ENG-W9FIRE] he is down because a thumb pulled (pullThumb.ts) */
+  private readonly pullDuck = newPullDuck();
   /** off a climb's top to its one ledge (vaultDir): the bare side, while what his thumb kept from the climb is no push that way: a side held
    *  since before the top (`held`) does not steer him, in the air or on the ledge, until it is let go or pressed anew, and a lean is no run
    *  (InputEngine.onBareTop). Anything else he does ends it: a jump, a climb, a vine, a hit, a respawn, a door (offTopStep). ENG-VAULT */
@@ -2829,6 +2834,9 @@ export class GameEngine {
     this.stepHeard();
     this.stepWords();
     if (this.pieces.length) {
+      // [ENG-W9FIRE] (before anything flies: a pull counts from this very step on)
+      { const ask = this.pieces.some((q) => q.quickDown?.()) /* (the one condition: take it away, and down is as quick everywhere he stands or falls) */, on = ask && !p.climbing && !p.isVineSwinging && !p.hanging && !p.swim && this.inputGrace <= 0, pull = !!this.input.takePull?.(); this.input.pulls = on;
+        if (stepPull(this.pullDuck, dt, { pull: on && pull, hop: !on || !!this.input.state.jumpPressed, grounded: p.grounded, held: !!this.input.pullHeld?.(), comes: this.pieces.some((q) => q.ducksHim?.()) })) p.ducking = true; }
       stepPieces(this.pieces, dt, this.pieceHost);
       // (ENG-SWIM: he shakes himself dry: a moment a line may wait on, Dot's, who is beside him)
       if (this.openW && this.openW.shakeT >= 0 && !this.moments.includes(WATER_SHAKE)) this.moments.push(WATER_SHAKE);
@@ -3661,7 +3669,7 @@ export class GameEngine {
         if (this.mossRide) this.mossFrame(dt);
         else {
         // --- Standard Ground / Aerial Movement ---
-        if (this.input.state.down && p.grounded && !this.w5?.rude?.ownDuck) {
+        if ((this.input.state.down || this.pullDuck.t >= 0) && p.grounded && !this.w5?.rude?.ownDuck) {
           p.ducking = true;
           if (Math.abs(p.vx) <= PHYS.groundDec * dt) p.vx = 0;
           else p.vx -= Math.sign(p.vx) * PHYS.groundDec * dt;

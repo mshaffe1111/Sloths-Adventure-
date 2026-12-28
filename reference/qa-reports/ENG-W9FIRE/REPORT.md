@@ -528,3 +528,41 @@ Without a page: matt, child and late, each quick, slow and swiping, Normal and E
 **Does it still ask something?** A sure hand loses nothing. A child who misses one tap in five loses 3.3 hearts over the level, one in three 7.5; tapping blindly is hit about as often as before. The embers stay as they are.
 **Checks:** 307 tests, no red (touch, input, swing, claw, fire, levels, new branchThumb.test.ts with 8); fire bots 9 of 9, one seed; tsc 0; generalitycheck PASS.  Page w93p GREEN.
 **Not checked:** a real phone; Easy by touch on this hash; the whole test list; the draw check (nothing new is drawn).
+
+# 9-4: down is as quick as up, and the stair no longer lights itself (Mon 12-28, 3:23 PM ET), on ca736faa8
+READ-2 pressed in time and was hit; the lead: "cure it before he does".
+**The root, in touchGestures.ts:** a pull on the right half is judged only as the thumb LIFTS, and there it says "duck" and "no duck" in one breath: no step of the game ever saw him down. The left half and a steering thumb want 42 and 61 px. And who had ducked and let go was held down only if he did not steer.
+**Now** (`src/game/pullThumb.ts`; only where a lamp road is): 14 px down is a pull, from any finger, on either half, also from a thumb that has long lain still; 18 px from one that runs him. A pull is a whole answer: he goes down in that very step, stays till the coal is over him (from its first glow on, up to 2.4 s before), gets up by himself, or by a hop at once, also with the same thumb. Who runs, runs on. A thumb that lies where it pulled keeps him down as before. A coal at his head waits up to 0.1 s (Easy 0.15) for a finger that has just landed or is on its way down: the same rule as in 9-3.
+**For the whole game:** one condition, `ask` in engine.ts step (`quickDown` of a piece). Take it away and it counts wherever he stands or falls. Not on vines, ropes, branches and in water: they read down their own way, and their part is still to be done.
+
+Real touches on the built page, a high coal at his head so many ms after the thumb lands: does it save him? Normal, two tries each, both ways up. Before: `94-duck-before.txt`; after, Easy too: `94-duck-after.txt` (`node tools/testlink/ducktime.mjs w94p`).
+
+| the pull | before | now | he is down after (ms, middle, upright and sideways) |
+|---|---|---|---|
+| right, 26, 30 or 40 px, lifted at once | never | at 500, 300, 200, 150 and 100 ms | 40 px 81 and 114, 26 px 112 and 142 |
+| right, 40 px, held 0.4 s | never | all | 79 and 113 |
+| right, 60 px, lifted at once | never | all | 80 |
+| right, 60 px in 0.3 s / in 0.5 s | from 300 / from 500 ms | all | 115 and 146 / 181 |
+| left, 26 or 40 px | never | all | 40 px 105 to 114, 26 px 146 |
+| left, 60 px, lifted at once | from 200 ms | all | 81 and 90 |
+| second thumb, 26, 40 or 60 px, the first steers | never | all | 83 to 113 |
+| second thumb, 90 px, lifted at once | never (up again too soon) | all | 77 and 79 |
+| the steering thumb itself, 40 px | never | all | 101 and 94 |
+| it lay still 0.7 s, then 44 px in 0.03 s | not measured | all | right 44 and 45, left 77 and 79 |
+| it lay still 0.7 s, then 44 px in 0.35 s | not measured | at 500, 300, 200; not at 150 and 100 | 176 and 179 |
+
+"Within 0.1 s": 14 px into a quick pull it takes 40 to 60 ms more, some 30 to 50 of them this machine's. The first 15 px the browser keeps to itself. So a quick pull of 26 px shows 0.11 to 0.15 s after the thumb lands, one of 40 px 0.08 to 0.11, not always 0.1; the coal waits for it.
+**Easy, one try each:** the same but for two slow ones: 60 px in 0.5 s was hit once at 200 ms, 44 px in 0.35 s from a resting thumb at 150 and 100.
+**The hop is untouched** (ms): saves from 150 to 200 on, not at 100. It is now the less forgiving of the two.
+
+**The stair on Normal:** after two hits EVERY coal leapt over him and lit a lamp, and the count never began again; and a coal that went through him while he blinked lit one too. Now help is one that leaps, for one lamp, and then it counts from none; one that goes through him only makes the bowl flare. Who only stands there has a lamp for each two hearts, as at every other place.
+
+| Built page, by touch, only pulls of 28 to 40 px | upright | sideways |
+|---|---|---|
+| late, slow pulls, Normal | 153.7 s, no heart | 154.9 s, no heart |
+| child, pulling with the running thumb, Normal | 137.9 s, no heart | 138.8 s, no heart |
+| child, quick pulls, Easy | 141.9 s, no heart | 142.8 s, no heart; longest still thumb 4.0 s (x 4333) |
+
+**Still asks something:** a child who misses one answer in three loses 11 hearts. Before the cure, one who only pulls and lets go never got to the door.
+**Checks:** 356 tests, no red (touch, input, thumbs, swing, claw, fire, coal, sticks, sounds, help) and pullThumb.test.ts with 10; tsc 0; generalitycheck PASS; page w94p GREEN. **The page check found one:** his leaf, when he glides, was missing on w94p; it is on the list now.
+**Not checked:** a real phone; how often a real thumb pulls without meaning to (no recorded fingers here); the whole test list; the draw check (nothing new is drawn).

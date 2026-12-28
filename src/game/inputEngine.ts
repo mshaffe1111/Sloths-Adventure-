@@ -75,6 +75,15 @@ export class InputEngine {
   private branchAsk: BranchSide | 'stay' | null = null;
   /** the recogniser: a finger lies on the glass whose tap or swipe may yet come */
   public pressing: (() => boolean) | null = null;
+  /** [ENG-W9FIRE] the engine says, every step: he is where a pull down is as quick as a flick up (pullThumb.ts) */
+  public pulls = false;
+  private pullAsk = false;
+  /** the recogniser: a finger lies where it pulled him down to */
+  public pullHeld: (() => boolean) | null = null;
+  /** ... one is on its way down that may yet be a pull */
+  public pullBegins: (() => boolean) | null = null;
+  public triggerPull() { if (!this.pulls) return; this.fresh(); this.pullAsk = true; }
+  public takePull(): boolean { const q = this.pullAsk; this.pullAsk = false; return q; }
   public triggerBranch(way: BranchWay) {
     if (!this.branchSide) return;
     this.fresh();
@@ -389,6 +398,7 @@ export class InputEngine {
     this.state.punchHold = 0;
     this.branchSide = null;
     this.branchAsk = null;
+    this.pulls = this.pullAsk = false;
     this.state.kickPressed = false;
     this.state.kickDir = 0;
     this.state.megaPunchPressed = false;

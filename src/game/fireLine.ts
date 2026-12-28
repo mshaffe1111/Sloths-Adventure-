@@ -41,6 +41,8 @@ export const FIRE = {
   lowHit: 0.62, tuck: 13,
   /** he has ducked for one: he stays down till it is over him, though his thumb has lifted, if it is there within this (s) */
   stays: 1.1,
+  /** ... and when a thumb has pulled him down (pullThumb.ts), from the first glow of it on, his thumb steering or not (s) */
+  pulled: 2.4,
   /** ONE THAT LEAPS OVER HIM (help) IS SEEN TO BE HELP (the lead, 12-27): from so near on (px) it goes up, this high over the ground he stood on (px), well over the top of his highest hop (his feet 98 up, his head 78 over them),
    *  and never nearer over his head, wherever he is, than this (px); so fast up and down (px/s). Till it is that high it does not come in over him: nothing ever flies through him */
   leapNear: 250, leapTop: 236, leapOver: 24, leapUp: 1000,
@@ -99,12 +101,12 @@ export function stepFire(q: Fire, dt: number, him: FireHim, easy: boolean): 'out
  * WHAT IT ASKS OF HIM, by its own rule (the bots' and the search player's reading, and a line's): a coal in the air that would touch him where he stands within `soon` s: 'hop' for one a hop clears, 'duck' for one that goes
  * over his ducked head, 'round' when it runs on his side of a branch and he hangs under it; null: nothing. `inS`: when it is at him
  */
-export function fireAsks(list: readonly Fire[], him: FireHim, soon = 0.6): { act: 'hop' | 'duck' | 'round'; inS: number; fire: Fire } | null {
+export function fireAsks(list: readonly Fire[], him: FireHim, soon = 0.6, /** those that only glow yet are asked too: is it Easy? */ glows?: boolean): { act: 'hop' | 'duck' | 'round'; inS: number; fire: Fire } | null {
   let best: { act: 'hop' | 'duck' | 'round'; inS: number; fire: Fire } | null = null;
   for (const q of list) {
-    if (q.phase !== 'fly' || q.hit || q.past || q.spec.leaps) continue;
-    const close = (q.vx - him.vx) * Math.sign(him.x - q.x), gap = Math.abs(him.x - q.x) - FIRE.r - FIRE.half + FIRE.forgive;
-    const inS = gap <= 0 ? 0 : close > 0 ? gap / close : Infinity;
+    if ((q.phase !== 'fly' && (q.phase !== 'glow' || glows === undefined)) || q.hit || q.past || q.spec.leaps) continue;
+    const waits = q.phase === 'glow' ? Math.max(0, fireGlow(!!glows, q.spec) - q.t) : 0, close = (q.vx - him.vx) * Math.sign(him.x - q.x), gap = Math.abs(him.x - q.x) - FIRE.r - FIRE.half + FIRE.forgive;
+    const inS = waits + (gap <= 0 ? 0 : close > 0 ? gap / close : Infinity);
     if (inS > soon || (best && best.inS <= inS)) continue;
     if (!fireTouches(him.x, q.y, { ...him, grounded: true, ducking: false }, q.spec)) continue;
     best = { act: him.hanging ? 'round' : fireTouches(him.x, q.y, { ...him, grounded: true, ducking: true }, q.spec) ? 'hop' : 'duck', inS, fire: q };

@@ -241,6 +241,10 @@ test('UNDER FIRE, on Normal: on the stair they do not wait for him, one every so
   const beats = (set: Set) => { const o = road(set); o.r.safe = true; at(o, STAIR); const g: number[] = []; let most = 0; for (let i = 0; i < 300 && !o.R.runs[STAIR].done; i++) { answers(o); most = Math.max(most, o.R.fires.list.length); } for (const e of o.R.fires.log) if (e.what === 'glow') g.push(e.t); return { gaps: g.slice(1).map((t, i) => t - g[i]), kinds: new Set(o.R.fires.log.map((e) => e.kind)), most }; };
   const n = beats('normal'), e = beats('easy'), s = ROADS.normal[STAIR].stream!; assert.ok(n.gaps.length >= 5 && n.gaps.every((g) => Math.abs(g - s) < 0.06), n.gaps.map((g) => g.toFixed(2)).join()); assert.equal(n.kinds.size, 2); assert.ok(n.most >= 2); assert.equal(e.most, 1); assert.deepEqual([...e.kinds], ['high']);
 });
+test('THE STAIR NEVER LIGHTS ITSELF, on Normal: who stands still on its ground has a lamp for each two hearts, as at every other place, and never the three for two', () => {
+  const o = road('normal'); at(o, STAIR, 7470); const p = o.r.p, lit: number[] = []; let hits = 0, hp = p.hp, n = 0, was = 0; while (lit.length < 3 && n++ < 30 * 60) { o.r.frame({}); if (p.hp < hp) hits++; hp = p.hp = 5; o.r.died = false; const k = o.R.runs[STAIR].lit.filter((t) => t >= 0).length; if (k > was) { lit.push(hits); was = k; } }
+  assert.equal(lit.length, 3, 'nobody is held for ever'); lit.forEach((h, i) => assert.ok(h >= 2 * (i + 1), `lamp ${i + 1} after ${h} hearts: ${lit}`));
+});
 test('THE LIGHT GOES FIRST: he does it after it, along with it or later, and it is glad and lights his lamp; the wrong thing, and it shows him again, bigger; twice wrong, and whatever he does then is right; who does nothing is shown it for ever, and the lamp waits for him; nothing ever has him', () => {
   const s = STANDS_94[SHOWS];
   for (const set of SETS) for (const how of ['after', 'late', 'nothing', 'wrong first', 'always wrong'] as const) {
