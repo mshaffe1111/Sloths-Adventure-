@@ -1,0 +1,93 @@
+UPRIGHT
+0 far left   stands at x 342 (starts 560) -> NOTHING in 6 s [] 
+0 left       stands at x 452 (starts 560) -> after 0.75 s ['glow:940,985'] called
+0 beside     stands at x 512 (starts 560) -> after 0.25 s ['glow:940,985'] called
+0 just short stands at x 562 (starts 560) -> after 0.25 s ['glow:940,985'] called
+0 right      stands at x 592 (starts 560) -> after 0.25 s ['glow:940,985'] called
+1 far left   stands at x 1042 (starts 1260) -> NOTHING in 6 s [] 
+1 left       stands at x 1163 (starts 1260) -> after 0.75 s ['glow:1640,916'] called
+1 beside     stands at x 1223 (starts 1260) -> after 0.25 s ['glow:1640,916'] called
+1 just short stands at x 1251 (starts 1260) -> after 0.25 s ['glow:1640,916'] called
+1 right      stands at x 1303 (starts 1260) -> after 0.25 s ['glow:1640,916'] called
+2 far left   stands at x 1582 (starts 1800) -> NOTHING in 6 s [] 
+2 left       stands at x 1692 (starts 1800) -> after 0.75 s ['glow:2080,852'] called
+2 beside     stands at x 1752 (starts 1800) -> after 0.25 s ['glow:2080,852'] called
+2 just short stands at x 1802 (starts 1800) -> after 0.25 s ['glow:2080,852'] called
+2 right      stands at x 1832 (starts 1800) -> after 0.25 s ['glow:2080,852'] called
+3 far left   stands at x 1832 (starts 2600) -> NOTHING in 6 s [] 
+3 left       stands at x 2449 (starts 2600) -> after 0.75 s ['glow:3000,916'] called
+3 beside     stands at x 2569 (starts 2600) -> after 0.25 s ['glow:3000,916'] called
+3 just short stands at x 2591 (starts 2600) -> after 0.25 s ['glow:3000,916'] called
+3 right      stands at x 2643 (starts 2600) -> after 0.25 s ['glow:3000,916'] called
+4 far left   stands at x 2643 (starts 3480) -> NOTHING in 6 s [] 
+4 left       stands at x 3294 (starts 3480) -> after 0.5 s [] called
+4 beside     stands at x 3434 (starts 3480) -> after 0.25 s [] called
+4 just short stands at x 3471 (starts 3480) -> after 0.25 s [] called
+4 right      stands at x 3523 (starts 3480) -> after 0.25 s [] called
+5 far left   stands at x 3890 (starts 4180) -> NOTHING in 6 s [] 
+5 left       stands at x 4000 (starts 4180) -> after 1.5 s ['glow:4050,1045'] called
+5 beside     stands at x 4116 (starts 4180) -> after 0.5 s ['glow:4050,1045'] called
+5 just short stands at x 4171 (starts 4180) -> after 0.5 s ['glow:4050,1045'] called
+5 right      stands at x 4223 (starts 4180) -> after 0.5 s ['glow:4050,1045'] called
+6 far left   stands at x 7158 (starts 7420) -> NOTHING in 6 s [] 
+6 left       stands at x 7279 (starts 7420) -> after 0.75 s ['glow:7840,976'] called
+6 beside     stands at x 7397 (starts 7420) -> after 0.25 s ['glow:7840,976'] called
+6 just short stands at x 7411 (starts 7420) -> after 0.25 s ['glow:7840,976'] called
+6 right      stands at x 7463 (starts 7420) -> after 0.25 s ['glow:7840,976'] called
+7 far left   stands at x 7796 (starts 8060) -> NOTHING in 6 s [] 
+7 left       stands at x 7881 (starts 8060) -> NOTHING in 6 s [] 
+7 beside     stands at x 8011 (starts 8060) -> after 0.25 s [] called
+7 just short stands at x 8051 (starts 8060) -> after 0.25 s [] called
+7 right      stands at x 8092 (starts 8060) -> after 0.25 s [] called
+8 far left   stands at x 8501 (starts 8780) -> NOTHING in 6 s [] 
+8 left       stands at x 8571 (starts 8780) -> NOTHING in 6 s [] 
+8 beside     stands at x 8727 (starts 8780) -> after 0.25 s [] called
+8 just short stands at x 8771 (starts 8780) -> after 0.25 s [] called
+8 right      stands at x 8812 (starts 8780) -> after 0.25 s [] called
+
+SIDEWAYS
+0 far left   stands at x 353 (starts 560) -> NOTHING in 6 s [] 
+0 left       stands at x 452 (starts 560) -> after 0.75 s ['glow:1160,985'] called
+0 beside     stands at x 512 (starts 560) -> after 0.25 s ['glow:1160,985'] called
+0 just short stands at x 551 (starts 560) -> after 0.25 s ['glow:1160,985'] called
+0 right      stands at x 603 (starts 560) -> after 0.25 s ['glow:1160,985'] called
+1 far left   stands at x 1042 (starts 1260) -> NOTHING in 6 s [] 
+1 left       stands at x 1152 (starts 1260) -> after 0.75 s ['glow:1860,916'] called
+1 beside     stands at x 1212 (starts 1260) -> after 0.25 s ['glow:1860,916'] called
+1 just short stands at x 1251 (starts 1260) -> after 0.25 s ['glow:1860,916'] called
+1 right      stands at x 1292 (starts 1260) -> after 0.25 s ['glow:1860,916'] called
+2 far left   stands at x 1582 (starts 1800) -> NOTHING in 6 s [] 
+2 left       stands at x 1692 (starts 1800) -> after 0.75 s ['glow:2300,852'] called
+2 beside     stands at x 1752 (starts 1800) -> after 0.25 s ['glow:2300,852'] called
+2 just short stands at x 1791 (starts 1800) -> after 0.25 s ['glow:2300,852'] called
+2 right      stands at x 1843 (starts 1800) -> after 0.25 s ['glow:2300,852'] called
+3 far left   stands at x 1843 (starts 2600) -> NOTHING in 6 s [] 
+3 left       stands at x 2438 (starts 2600) -> after 0.75 s ['glow:3220,916'] called
+3 beside     stands at x 2558 (starts 2600) -> after 0.25 s ['glow:3220,916'] called
+3 just short stands at x 2602 (starts 2600) -> after 0.25 s ['glow:3220,916'] called
+3 right      stands at x 2632 (starts 2600) -> after 0.25 s ['glow:3220,916'] called
+4 far left   stands at x 2632 (starts 3480) -> NOTHING in 6 s [] 
+4 left       stands at x 3294 (starts 3480) -> after 0.5 s [] called
+4 beside     stands at x 3445 (starts 3480) -> after 0.25 s [] called
+4 just short stands at x 3463 (starts 3480) -> after 0.25 s [] called
+4 right      stands at x 3512 (starts 3480) -> after 0.25 s [] called
+5 far left   stands at x 3890 (starts 4180) -> NOTHING in 6 s [] 
+5 left       stands at x 4000 (starts 4180) -> after 1.75 s ['glow:3830,1045'] called
+5 beside     stands at x 4116 (starts 4180) -> after 1.0 s ['glow:3830,1045'] called
+5 just short stands at x 4182 (starts 4180) -> after 0.75 s ['glow:3830,1045'] called
+5 right      stands at x 4223 (starts 4180) -> after 0.75 s ['glow:3830,1045'] called
+6 far left   stands at x 7169 (starts 7420) -> NOTHING in 6 s [] 
+6 left       stands at x 7268 (starts 7420) -> after 0.75 s ['glow:8060,976'] called
+6 beside     stands at x 7386 (starts 7420) -> after 0.25 s ['glow:8060,976'] called
+6 just short stands at x 7411 (starts 7420) -> after 0.25 s ['glow:8060,976'] called
+6 right      stands at x 7452 (starts 7420) -> after 0.25 s ['glow:8060,976'] called
+7 far left   stands at x 7796 (starts 8060) -> NOTHING in 6 s [] 
+7 left       stands at x 7881 (starts 8060) -> NOTHING in 6 s [] 
+7 beside     stands at x 8018 (starts 8060) -> after 0.25 s [] called
+7 just short stands at x 8051 (starts 8060) -> after 0.25 s [] called
+7 right      stands at x 8085 (starts 8060) -> after 0.25 s [] called
+8 far left   stands at x 8490 (starts 8780) -> NOTHING in 6 s [] 
+8 left       stands at x 8571 (starts 8780) -> NOTHING in 6 s [] 
+8 beside     stands at x 8716 (starts 8780) -> after 0.25 s [] called
+8 just short stands at x 8771 (starts 8780) -> after 0.25 s [] called
+8 right      stands at x 8812 (starts 8780) -> after 0.25 s [] called
