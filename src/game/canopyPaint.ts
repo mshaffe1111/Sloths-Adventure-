@@ -24,7 +24,7 @@ function stamp(g: G, n: Name, x: number, y: number, kx = 1, ky = 1): void { cons
 /** ... turned (radians) about that point */
 function turned(g: G, n: Name, x: number, y: number, a: number, kx = 1, ky = 1): void { g.save(); g.translate(x, y); g.rotate(a); stamp(g, n, 0, 0, kx, ky); g.restore(); }
 /** only a part of a picture: from `u` px on, `du` wide, and from `v` px down, `dv` high; its left upper corner at x, y, drawn `w` wide */
-function cut(g: G, n: Name, x: number, y: number, u: number, du: number, v: number, dv: number, w = du): void { const [sx, sy] = CANOPY_ART[n], k = n === 'roof-mass' ? 1 : 2; g.drawImage(im!, sx + u * k, sy + v * k, du * k, dv * k, x, y, w, dv); }
+function cut(g: G, n: Name, x: number, y: number, u: number, du: number, v: number, dv: number, w = du): void { const [sx, sy] = CANOPY_ART[n], k = n === 'roof-mass' || n === 'deep-0' || n === 'deep-1' ? 1 : 2; g.drawImage(im!, sx + u * k, sy + v * k, du * k, dv * k, x, y, w, dv); }
 
 // ───────────── the walking stick ─────────────
 /** a thigh and a shin are painted this long, for the low leaves and for the high ones (px); their ends, this far in, keep their shape, and only what lies between is drawn out */
@@ -85,7 +85,7 @@ export function paintBrolly(g: G, hx: number, hy: number, cx: number, cy: number
 const UNIT = 92, STRIP = 736, SPROUTS = 124;
 /** what holds a branch, a great trunk behind it, from the top of the view down to the fire */
 export function paintTrunk(g: G, s: Pick<StiltRoot, 'x' | 'w'>, y0: number, y1: number): void { const [, , , h] = CANOPY_ART['branch-trunk'], L = h / 2, k = s.w / 60; for (let y = Math.floor(y0 / L) * L; y < y1; y += L) { const b = Math.min(L, y1 - y); cut(g, 'branch-trunk', s.x - 40 * k, y, 0, 80, 0, b, 80 * k); } }
-/** one branch: whole bark, black where an ember has rolled, open and glowing where he stands on it, and torn where a piece fell; `wind`: the breath before an ember comes. `hold`: the pale leaves on it */
+/** one branch: whole bark, black where an ember has rolled, open and glowing where he stands on it, and a hole where a piece fell; `wind`: the breath before an ember comes. `hold`: the pale leaves on it */
 export function paintBranch(g: G, r: ClawRoot, bark: readonly Bark[], holds: number, x0: number, x1: number, t: number, wind: boolean, /** where other wood or a rock begins or ends, level with it */ close: ReadonlyArray<{ x: number; rock: boolean }>, /** the trunks (x) */ through: readonly number[]): void {
   const n = Math.max(1, Math.round((r.x1 - r.x0) / UNIT)), k = (r.x1 - r.x0) / n / UNIT, gone = bark.filter((b) => b.gone);
   // (the whole wood between its scars: from a scar's end to the next one's beginning)
@@ -97,17 +97,22 @@ export function paintBranch(g: G, r: ClawRoot, bark: readonly Bark[], holds: num
     from = Math.max(from, b.x1);
   }
   // (on a rock its torn end lies on the rock's shoulder)
-  if (!m || m.rock) stamp(g, 'branch-cap', b0, r.y); if (!l || l.rock) { g.save(); g.translate(a0, r.y); g.scale(-1, 1); stamp(g, 'branch-cap', 0, 0); g.restore(); }
+  if (!m || m.rock) stamp(g, 'branch-cap', b0 - 0.7, r.y); if (!l || l.rock) { g.save(); g.translate(a0 + 0.7, r.y); g.scale(-1, 1); stamp(g, 'branch-cap', 0, 0); g.restore(); }
   for (const x of through) if (x > a0 - 8 && x < b0 + 8 && x > x0 - 30 && x < x1 + 30) stamp(g, 'branch-wrap', Math.max(a0 + 4, Math.min(b0 - 4, x)), r.y); // (its trunk has grown over it there)
   bark.forEach((b, i) => {
     if (b.x1 < x0 || b.x0 > x1) return; const kx = (b.x1 - b.x0) / UNIT, v = i % 3;
-    if (b.gone) { stamp(g, `branch-scar-${i % 2}` as Name, b.x0, r.y, kx); return; } if (!b.black) return;
+    if (b.gone) { // (a hole: the land shows through; at either end the wood burnt off, and along the belly the one thin fibre that still holds a hand)
+      const [sx, sy, , sh, px, py] = CANOPY_ART[`branch-strand-${i % 2}` as Name]; g.drawImage(im!, sx + px * 2, sy, UNIT * 2, sh, b.x0, r.y - py, b.x1 - b.x0, sh / 2); return;
+    } if (!b.black) return;
     const u = Math.min(1, b.stood / holds), j = u > 0 ? Math.sin(t * 60 + i) * 1.1 : 0; stamp(g, `branch-black-${v}` as Name, b.x0 + j, r.y, kx);
     if (u > 0) { const a = g.globalAlpha; g.globalAlpha = a * (0.45 + 0.55 * u); stamp(g, `branch-glow-${v}` as Name, b.x0 + j, r.y, kx); g.globalAlpha = a; }
   });
+  for (const b of gone) { if (!gone.some((q) => Math.abs(q.x1 - b.x0) < 2)) stamp(g, 'branch-char', b.x0 - 0.7, r.y); if (!gone.some((q) => Math.abs(q.x0 - b.x1) < 2)) { g.save(); g.translate(b.x1 + 0.7, r.y); g.scale(-1, 1); stamp(g, 'branch-char', 0, 0); g.restore(); } }
   for (const q of r.stumps ?? []) if (q.x1 > x0 - 70 && q.x0 < x1 + 70) stamp(g, 'branch-stump', q.x0, r.y, (q.x1 - q.x0) / 56, 1);
   let i = 0; for (let x = r.x0 + 60; x < r.x1 - 20; x += SPROUTS, i++) { if (x < x0 || x > x1 || gone.some((b) => x > b.x0 - 4 && x < b.x1 + 4) || (r.stumps ?? []).some((q) => x > q.x0 - 60 && x < q.x1 + 60)) continue; turned(g, `branch-sprout-${i % 2}` as Name, x, r.y + 2, wind ? -1.02 + 0.13 * Math.sin(t * 26 + x) : 0.1 * Math.sin(t * 1.7 + x)); }
 }
+/** the breath before an ember comes, where it will come out: `k` 0 to about 1 as the moment nears. The ember's own orange with a dark line about it, for a light alone was lost on the pale sky (READ-2, 12-27) */
+export function paintWarn(g: G, x: number, y: number, k: number, t: number): void { const u = Math.max(0, Math.min(1.1, k)), z = (0.34 + 0.62 * u) * (1 + 0.07 * Math.sin(t * 21)); turned(g, Math.floor(t * 9) % 2 ? 'branch-warn-1' : 'branch-warn-0', x, y, 0.12 * Math.sin(t * 13), z, z); }
 /** a piece of its bark on its way down */
 export function paintBits(g: G, x: number, y: number, w: number): void { const k = w / UNIT; stamp(g, 'branch-bit-0', x, y, k, 1); stamp(g, 'branch-bit-1', x + w * 0.52, y + 9, k, 1); }
 /** the stub of a branch from x0, its top at y, that comes out of what stands at its right: out of there at `root` */
@@ -125,24 +130,26 @@ export function paintRoof(g: G, roofs: readonly RoofSeen[], v: { x0: number; x1:
     if (r.x1 < v.x0 - OUT || r.x0 > v.x1 + OUT || r.y + 50 < v.y0) continue;
     const beside = (e: -1 | 1) => { const q = roofs.find((o) => o !== r && Math.abs((e < 0 ? o.x1 : o.x0) - (e < 0 ? r.x0 : r.x1)) < 5); return q ? q.y : -Infinity; }, a = Math.max(r.x0, v.x0), b = Math.min(r.x1, v.x1), low = r.y - EDGE + 62;
     for (let y = Math.floor(v.y0 / MASS) * MASS; y < low; y += MASS) for (let x = Math.floor(a / MASS) * MASS; x < b; x += MASS) { const p = Math.max(a, x), q = Math.min(b, x + MASS), c = Math.max(v.y0, y), d = Math.min(low, y + MASS); if (q > p && d > c) { const [mx, my] = CANOPY_ART['roof-mass'], w = q - p, h = d - c; g.drawImage(im!, mx + p - x, my + c - y, w, h, p, c, w + 0.7, h + 0.7); } }
-    const n: Name = r.wood ? 'roof-bough' : 'roof-low', ends = [-1, 1].map((e) => beside(e as -1 | 1) < r.y - 8) as [boolean, boolean], l = Math.max(a, r.x0 + (ends[0] ? 60 : 0)), m = Math.min(b, r.x1 - (ends[1] ? 60 : 0));
+    const n: Name = r.wood ? 'roof-bough' : 'roof-low', ends = [-1, 1].map((e) => beside(e as -1 | 1) < r.y - 8) as [boolean, boolean], l = Math.max(a, r.x0 + (ends[0] ? 96 : 0)), m = Math.min(b, r.x1 - (ends[1] ? 96 : 0));
     for (let x = Math.floor(l / RUN) * RUN; x < m; x += RUN) { const p = Math.max(l, x), q = Math.min(m, x + RUN); if (q > p) cut(g, n, p, r.y - EDGE, p - x, q - p, 0, UNDER, q - p + 0.5); }
     for (const e of [-1, 1] as const) {
-      const at = e < 0 ? r.x0 : r.x1, top = Math.max(v.y0 - 4, beside(e) - 40); if (!ends[e < 0 ? 0 : 1] || at < v.x0 - 110 || at > v.x1 + 110) continue;
-      g.save(); g.translate(at, 0); g.scale(-e, 1); // (painted for its left end)
+      const at = e < 0 ? r.x0 : r.x1, top = Math.max(v.y0 - 4, beside(e) - 40); if (!ends[e < 0 ? 0 : 1] || at < v.x0 - 180 || at > v.x1 + 180) continue;
+      // (no ruler cut it: bunches of leaves stand out of its end, each by its own place, and thin boughs look out; one bunch lies over every joint)
+      const own = (n: number) => { const q = Math.sin(at * 0.137 + n * 74.7) * 43758.5; return q - Math.floor(q); }, joint = r.y - EDGE + 6; g.save(); g.translate(at, 0); g.scale(-e, 1); // (painted for its left end)
+      for (let i = 0, y = joint - 176 - 60 * own(9); y > top + 70; i++, y -= 270 + 120 * own(i + 20)) if (y < v.y1 + 60) stamp(g, i % 2 ? 'roof-spray-1' : 'roof-spray-0', 6, y);
       for (let y = Math.floor(top / MASS) * MASS; y < r.y - EDGE + 14; y += MASS) { const c = Math.max(top, y), d = Math.min(r.y - EDGE + 14, y + MASS); if (d > c) cut(g, 'roof-side', -OUT, c, 0, 110, c - y, d - c); }
-      stamp(g, 'roof-corner', 0, r.y); if (r.wood) stamp(g, 'roof-wood', 14, r.y); g.restore(); // (an insect's bough looks out there)
+      stamp(g, 'roof-corner', 0, r.y);
+      for (let i = 0, y = joint; y > top - 60; i++, y -= 104 + 58 * own(i + 1)) if (y < v.y1 + 90) stamp(g, own(i + 40) < 0.5 ? 'roof-clump-0' : 'roof-clump-1', 12 - (i % 2 ? 26 : 6) * (0.5 + own(i + 60)), y, 0.78 + 0.34 * own(i + 80));
+      if (beside(e) > -Infinity) stamp(g, 'roof-clump-1', 16, beside(e) - 34, 1.1, 0.9);
+      if (r.wood) stamp(g, 'roof-wood', 14, r.y); g.restore(); // (an insect's bough looks out there)
     }
   }
 }
 
-/** deep in the fire, where a view that looks far down saw one flat red: long slow swells, hardly lighter than it, from y down to y1 */
+/** deep in the fire, from y down to y1: its layers go on, each darker, with slabs of crust that glow at their rims; they slide slowly, and the light over them a little faster, the other way */
 export function paintDeep(g: G, x0: number, x1: number, y: number, y1: number, t: number): void {
-  if (y1 <= y) return; const CELL = 96; g.lineCap = 'round';
-  // (each swell by its own place: no two alike, none in line with the next)
-  for (let row = 0; y + 14 + row * 27 < y1 + 10 && row < 14; row++) { const slip = t * (7 - row * 0.4) * (row % 2 ? 1 : 0.6); for (let c = Math.floor((x0 - slip) / CELL) - 1; c * CELL + slip < x1; c++) {
-    const h = (n: number) => { const q = Math.sin(c * 127.1 + row * 311.7 + n * 74.7) * 43758.5; return q - Math.floor(q); }; if (h(1) < 0.42) continue;
-    const x = (c + 0.6 * h(2)) * CELL + slip, at = y + 14 + row * 27 + 16 * (h(3) - 0.5), l = 34 + 88 * h(4), up = 3 + 6 * h(5); g.strokeStyle = h(6) < 0.45 ? 'rgba(178, 40, 28, 0.42)' : 'rgba(84, 10, 18, 0.5)'; g.lineWidth = 2.5 + 5 * h(7); g.beginPath(); g.moveTo(x, at); g.quadraticCurveTo(x + l * 0.3, at - up, x + l * 0.58, at); g.quadraticCurveTo(x + l * 0.8, at + up * 0.7, x + l, at); g.stroke(); } }
+  const [, , w, h] = CANOPY_ART['deep-0'], high = Math.min(h, y1 - y); if (high <= 0) return; if (y1 > y + h) { g.fillStyle = '#420b14'; g.fillRect(x0, y + h - 1, x1 - x0, y1 - y - h + 1); }
+  for (const [n, slip] of [['deep-0', t * 5], ['deep-1', -t * 9]] as const) for (let x = Math.floor((x0 - slip) / w) * w + slip; x < x1; x += w) { const p = Math.max(x0, x), q = Math.min(x1, x + w); if (q > p) cut(g, n, p, y, p - x, q - p, 0, high, q - p + 0.5); }
 }
 
 /** a bare bough from one roof to the next, where an insect goes between them: its middle from (x0, y0) to (x1, y1) */
