@@ -8,6 +8,7 @@ import { PHYS } from '../physics.ts';
 import { glowCopies, glowScaleNow, pickGlow } from '../glow.ts';
 import { drawHeroSprite, heroStill } from '../heroSprite.ts';
 import { inThread, mends, onStone, paintFlame, paintFloors, paintGate, paintPlank, paintRail, paintTower, paintVine, paintWayOut, thing, wearThread, type Mend } from '../threadPaint.ts';
+import { marks, moonAt, paintBeside, paintHours, paintWind, type Mark } from '../threadClimb.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
 import { ThreadCloth } from './threadCloth.ts';
@@ -39,6 +40,8 @@ export class BehindHimPiece implements StagePiece {
   /** how far up each gate is (0..1) */
   readonly up: number[];
   /** each lantern's swing (how strong it still is) and since when it burns (s) */
+  /** it has burned, once */
+  private readonly once: boolean[] = [];
   private readonly swing: number[];
   private readonly since: number[];
   /** since its glint began (s) */
@@ -111,7 +114,7 @@ export class BehindHimPiece implements StagePiece {
       // (it answers, but it was too soon, or he has no thread: stone on iron, and a wisp)
       else if (e.what === 'dull') { this.swing[e.lantern] = 0.7; sound.playStoneClick(); const l = this.hung(e.lantern); this.wisps.push({ x: l.x, y: l.y - 8, t: 0.9 }); }
       else if (e.what === 'waits') sound.playPuzzle('hum');
-      else if (e.what === 'lights') { this.swing[e.lantern] = 1; this.since[e.lantern] = 0; sound.playPuzzle('chime'); }
+      else if (e.what === 'lights') { this.once[e.lantern] = true; this.swing[e.lantern] = 1; this.since[e.lantern] = 0; sound.playPuzzle('chime'); }
       else if (e.what === 'glints') { this.glint[e.lantern] = 0; this.back[e.lantern] = false; }
       else if (e.what === 'holds') { sound.playPuzzle('knot'); if (it.it) { for (let k = 0; k < 7; k++) this.spray(it.it.x, it.it.y - BEHIND.up, 90); } }
       else if (e.what === 'letsGo') { if (it.it && !it.soft && !it.stays) { this.swells = 0.4; sound.playPuzzle('pop'); } }
@@ -182,6 +185,8 @@ export class BehindHimPiece implements StagePiece {
     F.y = A.fy + (y - A.fy) * k - Math.sin(Math.PI * u) * 30;
     if (was < D.waits && this.out >= D.waits) { this.told.push({ t: this.it.t, what: 'follows' }); sound.playPuzzle('hum'); }
   }
+  /** in paint: what he has lit goes on burning below him, all the way down (the lead, 12-27). Only a picture: its gate has long shut behind him, and a bud, which is a step, shows what it is */
+  still(k: number): boolean { return this.painted && this.once[k] && this.it.lit[k] <= 0 && !this.row.lanterns[k].cord && this.row.lanterns[k].y > this.it.home.floor + 30; }
   /** the ring he has in his paws now, or null: and where he stands to it, drawn (a step from where he is at the most: he pushes on the stone it hangs on) */
   get grips(): { x: number; y: number; stands: number; side: 1 | -1 } | null {
     const it = this.it;
@@ -320,15 +325,15 @@ export class BehindHimPiece implements StagePiece {
       if (l.bud) { this.bud(ctx, l, k, host.t); return; }
       if (l.cord) { this.cord(ctx, l, k, host.t); return; }
       if (l.wicks) { this.wicks(ctx, l, k, host.t); return; }
-      const on = it.lit[k] > 0, a = this.swing[k] * 0.4 * Math.sin(host.t * 9);
+      const still = this.still(k), on = it.lit[k] > 0 || still, left = still ? 0.55 : it.left(k), a = this.swing[k] * 0.4 * Math.sin(host.t * 9);
       ctx.save();
       // (one that hangs high is a big one: it is touched from further off)
       const big = l.near ? 1.5 : 1;
       ctx.translate(l.x, l.y - 22 * big); ctx.rotate(a); ctx.scale(big, big);
       // (it flutters before it goes out)
-      const low = on && !l.keeps && it.lit[k] < 1.1 ? 0.55 + 0.45 * Math.sin(host.t * 34) : 1;
-      if (on) this.glow(ctx, 0, 22, (95 + 10 * Math.sin(host.t * 13)) * (0.7 + 0.3 * low), (0.55 + 0.35 * it.left(k)) * low);
-      if (paint) { thing(ctx, on ? 'lamp-lit' : 'lamp', 0, 0); if (on) paintFlame(ctx, 0, 37, (8 + 18 * it.left(k)) * (0.6 + 0.4 * low), host.t + k); ctx.restore(); return; }
+      const low = on && !still && !l.keeps && it.lit[k] < 1.1 ? 0.55 + 0.45 * Math.sin(host.t * 34) : 1;
+      if (on) this.glow(ctx, 0, 22, (95 + 10 * Math.sin(host.t * 13)) * (0.7 + 0.3 * low), (still ? 0.6 : 0.55 + 0.35 * left) * low);
+      if (paint) { thing(ctx, on ? 'lamp-lit' : 'lamp', 0, 0); if (on) paintFlame(ctx, 0, 37, (8 + 18 * left) * (0.6 + 0.4 * low), host.t + k); ctx.restore(); return; }
       ctx.fillStyle = C.iron; ctx.fillRect(-13, 2, 26, 5); ctx.fillRect(-13, 37, 26, 5); ctx.fillRect(-13, 2, 3, 38); ctx.fillRect(10, 2, 3, 38);
       ctx.fillStyle = on ? '#7a5b2c' : C.cold; ctx.fillRect(-10, 7, 20, 30);
       // (its flame goes down as it burns: how long it still burns is seen)
@@ -380,11 +385,11 @@ export class BehindHimPiece implements StagePiece {
   }
   /** a lamp with several wicks: a bowl, and on it a little flame for each time it came by */
   private wicks(ctx: CanvasRenderingContext2D, l: BehindRow['lanterns'][number], k: number, t: number) {
-    const it = this.it, n = l.wicks!, on = it.lit[k] > 0, F = it.flames[k], gap = 21;
+    const it = this.it, n = l.wicks!, still = this.still(k), on = it.lit[k] > 0 || still, whole = still ? 0.55 : it.left(k), F = it.flames[k], gap = 21;
     // (his own rounds: a loop of his thread on each wick he has earned, before it burns)
     const loops = () => { if (!on) for (let i = F.length; i < Math.min(n, it.loops[k].length); i++) { const x = l.x + (i - (n - 1) / 2) * gap, y = l.y - 9; for (const [c, w] of [[C.iron, 5.5], [C.thread, 2.8]] as const) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.ellipse(x, y, 6.5, 3.6, 0, 0, 7); ctx.moveTo(x + 5, y + 2); ctx.lineTo(x + 10, y + 10); ctx.stroke(); } } };
-    if (on) this.glow(ctx, l.x, l.y - 14, 110 + 8 * Math.sin(t * 13), 0.55 + 0.35 * it.left(k));
-    if (this.painted) { thing(ctx, on ? 'bowl-lit' : 'bowl', l.x, l.y); for (let i = 0; i < n; i++) { const left = on ? it.left(k) : i < F.length ? Math.min(1, F[i] / 9) : 0, x = l.x + (i - (n - 1) / 2) * gap; if (left <= 0) continue; if (!on) this.glow(ctx, x, l.y - 14, 30, 0.7); paintFlame(ctx, x, l.y - 5, 9 + 15 * left, t + i); } loops(); return; }
+    if (on) this.glow(ctx, l.x, l.y - 14, 110 + 8 * Math.sin(t * 13), 0.55 + 0.35 * whole);
+    if (this.painted) { thing(ctx, on ? 'bowl-lit' : 'bowl', l.x, l.y); for (let i = 0; i < n; i++) { const left = on ? whole : i < F.length ? Math.min(1, F[i] / 9) : 0, x = l.x + (i - (n - 1) / 2) * gap; if (left <= 0) continue; if (!on) this.glow(ctx, x, l.y - 14, 30, 0.7); paintFlame(ctx, x, l.y - 5, 9 + 15 * left, t + i); } loops(); return; }
     ctx.fillStyle = C.iron; ctx.beginPath(); ctx.roundRect(l.x - (n * gap) / 2 - 7, l.y - 4, n * gap + 14, 19, 8); ctx.fill();
     ctx.fillStyle = on ? '#7a5b2c' : C.cold; ctx.beginPath(); ctx.roundRect(l.x - (n * gap) / 2 - 4, l.y - 1, n * gap + 8, 13, 6); ctx.fill();
     for (let i = 0; i < n; i++) {
@@ -416,14 +421,23 @@ export class BehindHimPiece implements StagePiece {
   private tower(ctx: CanvasRenderingContext2D, host: PieceHost) {
     const T = this.row.painted!, v = host.view, V = { x: v.x - 6, y: v.y - 6, w: v.w + 12, h: v.h + 12 }, floors = host.platforms, no = (q: (typeof floors)[number]) => !!q.broken || this.plats.includes(q);
     paintTower(ctx, V, T, floors, no);
-    this.mended ??= mends(T, floors.filter((q) => !no(q)), [...this.row.lanterns, ...this.row.knots.map((k) => ({ x: k.x, y: k.floor - 20 })), ...this.row.gates.flatMap((q) => Array.from({ length: Math.ceil((q.floor - q.top) / 90) }, (_, i) => ({ x: q.x, y: q.top + i * 90 }))), ...this.vines.flatMap((q) => Array.from({ length: Math.ceil((q.bottomY - q.topY) / 90) }, (_, i) => ({ x: q.x, y: q.topY + i * 90 }))), ...(this.row.sights ?? []).flatMap(({ x, floor }) => [{ x, y: floor - SIGHT.sill - 80 }, { x: x - 50, y: floor - SIGHT.sill - 20 }, { x: x + 50, y: floor - SIGHT.sill - 20 }, { x: x - 60, y: floor - SIGHT.sill - 165 }, { x: x + 60, y: floor - SIGHT.sill - 165 }])]);
+    this.hangs ??= [...this.row.lanterns, ...this.row.knots.map((k) => ({ x: k.x, y: k.floor - 20 })), ...this.row.gates.flatMap((q) => Array.from({ length: Math.ceil((q.floor - q.top) / 90) }, (_, i) => ({ x: q.x, y: q.top + i * 90 }))), ...this.vines.flatMap((q) => Array.from({ length: Math.ceil((q.bottomY - q.topY) / 90) }, (_, i) => ({ x: q.x, y: q.topY + i * 90 }))), ...(this.row.sights ?? []).flatMap(({ x, floor }) => [{ x, y: floor - SIGHT.sill - 80 }, { x: x - 50, y: floor - SIGHT.sill - 20 }, { x: x + 50, y: floor - SIGHT.sill - 20 }, { x: x - 60, y: floor - SIGHT.sill - 165 }, { x: x + 60, y: floor - SIGHT.sill - 165 }])];
+    this.mended ??= mends(T, floors.filter((q) => !no(q)), this.hangs);
+    const rock = floors.find((q) => q.x >= T.x1 - 2 && q.width > 300 && q.height > 400), glow = (x: number, y: number, r: number, a: number) => this.glow(ctx, x, y, r, a);
+    this.marked ??= marks(T, floors.filter((q) => !no(q)), [...this.hangs, ...this.mended], rock);
+    paintHours(ctx, V, T, this.marked, host.t, glow);
     for (const m of this.mended) if (m.y > V.y - 60 && m.y < V.y + V.h + 80) thing(ctx, m.n, m.x, m.y, m.flip, 1, 0.8);
     for (const w of this.row.sights ?? []) drawSight(ctx, w, host.t, Math.max(0, this.sewnTo), true);
     if (this.row.cloth) paintWayOut(ctx, V, this.door, this.row.cloth.floor, this.door + 264);
     paintFloors(ctx, V, T, floors, no);
-    for (const q of this.vines) paintVine(ctx, V, q.x, q.topY, q.bottomY);
+    if (rock) paintBeside(ctx, V, T, rock, this.marked, host.t, glow);
+    paintWind(ctx, V, T, floors.filter((q) => !no(q)), this.hangs, host.t);
+    for (const q of this.vines) paintVine(ctx, V, q.x, q.topY, q.bottomY, (y) => 0.3 * moonAt(T, y) * Math.sin(host.t * 2.1 + y * 0.03 + q.x));
   }
   private mended: Mend[] | null = null;
+  /** the holes and cracks the light comes through; and where something hangs already */
+  private marked: Mark[] | null = null;
+  private hangs: Array<{ x: number; y: number }> | null = null;
   private glow(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, a: number) {
     if (this.painted) { const im = pickGlow(glowCopies('#ff9238', 'orb', 256), r * 2.6 * glowScaleNow(ctx)); onStone(ctx, () => { ctx.globalAlpha = Math.min(1, a) * 0.72; ctx.drawImage(im, x - r * 1.3, y - r * 1.3, r * 2.6, r * 2.6); }); ctx.globalAlpha = 1; return; }
     ctx.globalAlpha = Math.min(1, a);

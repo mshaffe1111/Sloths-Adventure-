@@ -80,8 +80,8 @@ export const BEHIND = {
 
 /** what a level lays: its knots in the order he comes to them, its lanterns (the flame's middle), its gates (x its middle; `by` which lanterns, by their place in the list) */
 export interface BehindRow {
-  knots: ReadonlyArray<{ x: number; floor: number; /** after so many catches from here it comes slower, once */ eases?: number; /** what follows him from here is so much closer behind him (s) */ nearer?: number; /** the first time, it sits down as it comes out, till he has gone over it (BEHIND.waits) */ shy?: true }>;
-  lanterns: ReadonlyArray<{ x: number; y: number; /** burns so long (s) */ burns?: number; /** touched this near, across (px): one that hangs high is wider, for a hop is not aimed */ near?: number; /** once it has burned it stays lit, a catch or not */ keeps?: true; /** it burns when it has been passed so often */ wicks?: number; /** what lights it stays by it so much longer (s): the way to its gate is short */ looks?: number; /** it RIDES to and fro on a rail, from `x` to here, and is back after twice its breath: it hangs, when what follows him comes by, where it did not hang as he did. */ rides?: { x1: number }; /** a CORD across his way, not a lamp: what follows him burns it through, once and for good; touched only this near its middle, up or down (px). He hops over one, and so does it */ cord?: number; /** a bud: while it burns it is open and carries him, so wide (px), its top at `y` */ bud?: number }>;
+  knots: ReadonlyArray<{ x: number; floor: number; /** after so many catches from here it comes slower, once */ eases?: number; /** what follows him from here is so much closer behind him (s); it never comes out at his heels */ nearer?: number; /** the first time, it sits down as it comes out, till he has gone over it (BEHIND.waits) */ shy?: true }>;
+  lanterns: ReadonlyArray<{ x: number; y: number; /** burns so long (s) */ burns?: number; /** touched this near, across (px): one that hangs high is wider, for a hop is not aimed */ near?: number; /** and this near, up or down: one that a single hop beneath it is to reach */ reach?: number; /** once it has burned it stays lit, a catch or not */ keeps?: true; /** it burns when it has been passed so often */ wicks?: number; /** what lights it stays by it so much longer (s): the way to its gate is short */ looks?: number; /** it RIDES to and fro on a rail, from `x` to here, and is back after twice its breath: it hangs, when what follows him comes by, where it did not hang as he did. */ rides?: { x1: number }; /** a CORD across his way, not a lamp: what follows him burns it through, once and for good; touched only this near its middle, up or down (px). He hops over one, and so does it */ cord?: number; /** a bud: while it burns it is open and carries him, so wide (px), its top at `y` */ bud?: number }>;
   /** seesaws: the middle, the floor, from the middle to each end's own middle (px), and how high it throws him over that end as it lies (px) */
   boards?: ReadonlyArray<{ x: number; floor: number; half: number; throws: number }>;
   gates: ReadonlyArray<{ x: number; top: number; floor: number; by: readonly number[]; /** the way out: it opens once it stands beside him */ out?: true; /** it hangs open on cords, by their place in the list, and falls for good when one is burnt through */ falls?: readonly number[] }>;
@@ -240,7 +240,7 @@ export class Behind {
   /** he touches a lantern before he has the thread: it answers, dully, and the light goes at once from it to the knot */
   private early(him: BehindHim, out: BehindEvent[]) {
     this.row.lanterns.forEach((l, k) => {
-      const by = this.lit[k] <= 0 && Math.abs(him.x - this.where(k)) < (l.near ?? BEHIND.near) && Math.abs(him.y - 28 - l.y) < (l.cord ?? BEHIND.tall);
+      const by = this.lit[k] <= 0 && Math.abs(him.x - this.where(k)) < (l.near ?? BEHIND.near) && Math.abs(him.y - 28 - l.y) < (l.reach ?? l.cord ?? BEHIND.tall);
       if (by && !this.by[k]) { out.push({ what: 'dull', lantern: k }); this.calls = BEHIND.call; }
       this.by[k] = by;
     });
@@ -332,7 +332,7 @@ export class Behind {
     { const l = this.bit[this.bit.length - 1] ?? this.whole[this.whole.length - 1]; if (!l || Math.hypot(l.x - him.x, l.y - him.y) >= 12) this.bit.push({ x: him.x, y: him.y }); }
     // (a lantern he passes himself: nothing, but it swings)
     R.lanterns.forEach((l, k) => {
-      const by = Math.abs(him.x - this.where(k)) < (l.near ?? B.near) && Math.abs(him.y - 28 - l.y) < (l.cord ?? B.tall);
+      const by = Math.abs(him.x - this.where(k)) < (l.near ?? B.near) && Math.abs(him.y - 28 - l.y) < (l.reach ?? l.cord ?? B.tall);
       if (by && !this.by[k]) {
         // (at one with wicks: a loop on the next, as what follows him will light it; too soon after the last it does nothing, for either of them)
         const soon = !!l.wicks && this.lit[k] <= 0 && this.way - this.looped[k] < B.wick;
@@ -364,15 +364,15 @@ export class Behind {
     if (at < this.since - 1e-6) { this.boards.forEach((b) => b.step(dt, him.grounded ? b.on(him.x, him.y) : 0, 0)); return out; }
     const was = this.it, it = this.path.at(at + 1e-6);
     // (a shy knot: he stands before it, the way it is about to go? One he has passed again already has nothing to teach him. And it lets nothing out in his face, or at his heels)
-    const first = !was && !!K.shy && !this.wasShy, off = him.x - it.x, shy = first && off * (this.path.at(at + 0.3).x - it.x) > 0;
-    if (first && Math.abs(off) < (shy ? B.room : B.room / 2) && this.kept < B.waits) { this.kept += dt; this.more += dt * (held ? B.slows : 1); this.boards.forEach((b) => b.step(dt, him.grounded ? b.on(him.x, him.y) : 0, 0)); return out; }
+    const first = !was && ((!!K.shy && !this.wasShy) || !!K.nearer), off = him.x - it.x, shy = first && !!K.shy && off * (this.path.at(at + 0.3).x - it.x) > 0;
+    if (first && Math.hypot(off, him.y - it.y) < (shy ? B.room : B.room / 2) && this.kept < B.waits) { this.kept += dt; this.more += dt * (held ? B.slows : 1); this.boards.forEach((b) => b.step(dt, him.grounded ? b.on(him.x, him.y) : 0, 0)); return out; }
     this.it = it;
     this.boards.forEach((b, k) => { const e = b.step(dt, him.grounded ? b.on(him.x, him.y) : 0, its(b)); if (e) { if (e === 'throws') this.count.throws++; out.push({ what: e, board: k }); } });
     if (!was) out.push({ what: 'comes' });
     if (shy) { this.shyT = 0; this.shySide = Math.sign(him.x - it.x); out.push({ what: 'waits' }); }
     if (it.air && !was?.air) { this.count.hops++; out.push({ what: 'hops' }); }
     R.lanterns.forEach((l, k) => {
-      const by = Math.abs(it.x - this.where(k)) < (l.near ?? B.near) && Math.abs(it.y - B.up - l.y) < (l.cord ?? B.tall), comes = by && !this.near[k];
+      const by = Math.abs(it.x - this.where(k)) < (l.near ?? B.near) && Math.abs(it.y - B.up - l.y) < (l.reach ?? l.cord ?? B.tall), comes = by && !this.near[k];
       this.near[k] = by;
       if (!by) return;
       if (l.wicks && this.lit[k] <= 0) {

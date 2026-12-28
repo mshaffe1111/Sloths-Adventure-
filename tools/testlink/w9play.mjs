@@ -34,7 +34,7 @@ const play = ([who, seed]) => {
     const want = pad.up ? 'up' : pad.down ? 'down' : pad.left ? 'left' : pad.right ? 'right' : '';
     // (up and down begin with a finger freshly put down)
     if (want !== f.way && (want === 'up' || f.way === 'up' || want === 'down' || f.way === 'down')) { up(); if (!want) return; slide(...V[want]); f.way = want; return; }
-    if (pad.press) { if (!want && f.way) { up(); down(); } /* (the second hop: lifted, and flicked again) */ if (f.held) { const w = f.way; up(); down(); if (w) slide(...V[w]); f.way = w; } else if (!f.on) down(); slide(0, -58); f.held = true; if (want && f.way !== want) slide(...V[want]); f.way = want; return; }
+    if (pad.press) { if (!want && f.way) { up(); down(); } /* (the second hop: lifted, and flicked again) */ if (f.held) { const w = f.way; up(); down(); if (w) slide(...V[w]); f.way = w; } else if (!f.on) down(); /* (in one report: each waits till the page has answered the last, and upright a flick in two was felt 0.1 s late) */ slide(0, -58, 1); f.held = true; if (want && f.way !== want) slide(...V[want]); f.way = want; return; }
     if (f.held && !pad.jump) { f.held = false; if (want && f.on) slide(0, 58); else up(); }
     if (want === f.way) return;
     if (!want) { if (!pad.jump) up(); return; }
@@ -50,7 +50,9 @@ const play = ([who, seed]) => {
     const Q = e.pieces.find((k) => k.kind === 'behindHim'), seen = (a, b) => a > c.x && a < c.x + c.viewportWidth && b > c.y && b < c.y + c.viewportHeight;
     while (V98.lights < Q.told.length) { const w = Q.told[V98.lights++]; if (w.what === 'lights') { const l = Q.row.lanterns[w.n]; if (!seen(z.x, y) || !seen(l.x, l.y)) V98.dark.push(`${w.t.toFixed(1)} s lantern ${w.n}: it ${seen(z.x, y) ? 'seen' : 'NOT SEEN'}, the lantern ${seen(l.x, l.y) ? 'seen' : 'NOT SEEN'} (${Math.round(l.y - c.y)} of ${Math.round(c.viewportHeight)})`); } }
     if (y < c.y || y > c.y + c.viewportHeight || z.x < c.x || z.x > c.x + c.viewportWidth) { V98.out++; V98.worst = Math.max(V98.worst, ++V98.run); } else V98.run = 0; };
-  e.update = (dt) => { was(dt); look(); if (!document.querySelector('.ft-over')) { try { act(h.pad()); } catch (q) { window.__cry = String(q?.stack ?? q).slice(0, 500); e.update = was; } } };
+  // (how the page kept up: steps, the longest wait between two, and how long his finger took to be felt)
+  const PC = window.__pace = { n: 0, late: 0, worst: 0, last: performance.now(), t0: performance.now(), slows: [], dt: {} };
+  e.update = (dt) => { const T = performance.now(), gap = T - PC.last; PC.last = T; PC.n++; if (gap > 60) PC.late++; PC.worst = Math.max(PC.worst, gap); PC.dt[dt.toFixed(3)] = (PC.dt[dt.toFixed(3)] ?? 0) + 1; if (PC.n % 30 === 0 && h.slow !== undefined) PC.slows.push(+h.slow.toFixed(3)); was(dt); look(); if (!document.querySelector('.ft-over')) { try { act(h.pad()); } catch (q) { window.__cry = String(q?.stack ?? q).slice(0, 500); e.update = was; } } };
 };
 await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([name, width, height]) => {
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), page = await ctx.newPage();
@@ -71,6 +73,8 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
   const S = () => page.evaluate(() => { const e = window.__toy.engine(), q = e.pieces.find((k) => k.kind === 'behindHim' || k.kind === 'twoHands'); return { t: e.gameTime, x: Math.round(e.player.x), y: Math.round(e.player.y), n: window.__h.n, count: JSON.stringify(q.it.count), told: q.told, view: { ...window.__view, w: Math.round(e.camera.viewportWidth), h: Math.round(e.camera.viewportHeight) }, done: !!document.querySelector('.ft-over'), cry: window.__cry }; });
   const t0 = Date.now(); let q, next = 0;
   for (;;) { q = await S(); if (q.done || q.cry || Date.now() - t0 > 1000 * Number(process.env.SECS ?? 150)) break; if (Number(every) && q.t >= next) { await shot(q.t.toFixed(1).padStart(4, '0')); next = q.t + Number(every); } await page.waitForTimeout(Number(every) ? 15 : 60); }
+  const pace = await page.evaluate(() => { const W = window.__pace, s = [...W.slows].sort((a, b) => a - b); return `${W.n} steps in ${((performance.now() - W.t0) / 1000).toFixed(0)} s, ${W.late} came over 60 ms after the last (worst ${W.worst.toFixed(0)}), his finger felt after ${s[s.length >> 1]} s more (worst ${s.at(-1)}); ${JSON.stringify(W.dt)}`; });
+  console.log(`  ${name}: ${pace}`);
   if (q.cry || !q.done) bad++;
   console.log(`${name} ${set} ${who} ${seed}: ${q.done ? 'AT THE DOOR' : `NOT THERE (step ${q.n}, ${q.x}, ${q.y}) ${q.cry ?? ''}`} ${q.t.toFixed(1)} s, ${q.count}; view ${q.view.w} by ${q.view.h}${q.view.n ? `, it is out of the picture ${((100 * q.view.out) / q.view.n).toFixed(1)}% of the time, at most ${q.view.worst} steps on end; it lights something out of the picture: ${q.view.dark.length ? q.view.dark.join('; ') : 'never'}; at a shut gate, steps without its lamps in the picture: ${Object.entries(q.view.blind).map(([k, [n, b]]) => `gate ${k}: ${b} of ${n}`).join(', ')}` : ''}\n  ${q.told.map((w) => `${w.t.toFixed(1)} ${w.what}${w.n ?? ''}${w.x ? ` (${w.x},${w.y})` : ''}`).join(', ')}`);
 }));

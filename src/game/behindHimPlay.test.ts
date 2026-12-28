@@ -58,8 +58,8 @@ test('he stands still on every storey: a breath, and he is at the last knot agai
     for (let k = 0; k < 9; k++) r.frame({ [way === 'all' ? 'left' : 'right']: true });
     let n = 0;
     for (; n < 90 && !q.it.count.zings; n++) r.frame({});
-    // (beside a knot that teaches him, nothing comes at him at all)
-    if (q.row.knots[q.it.knot].shy) { assert.equal(q.it.count.zings, 0, way); assert.equal(q.it.it, null, way); continue; }
+    // (beside a knot that teaches him, or one whose light follows him closer, nothing comes out at his heels at all)
+    if (q.row.knots[q.it.knot].shy || q.row.knots[q.it.knot].nearer) { assert.equal(q.it.count.zings, 0, way); assert.equal(q.it.it, null, way); continue; }
     assert.ok(n / 30 > 1 && n / 30 < 1.6, `${way}: it had him after ${(n / 30).toFixed(2)} s`);
     for (let k = 0; k < 40; k++) r.frame({});
     assert.ok(Math.abs(r.p.x - K.x) < 3 && Math.abs(r.p.y - K.floor) < 3, `${way}: at (${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)}), the knot at (${K.x}, ${K.floor})`);

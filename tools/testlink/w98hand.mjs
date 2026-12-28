@@ -11,7 +11,7 @@ export function hand98(e, route, who, seed) {
   const piece = () => e.pieces.find((q) => q.kind === 'behindHim'), lag = { late: 0.25, child: 0.3, never: 0.1, small: 0.5, flees: 0.25 }[who], kid = who === 'child' || who === 'small', queue = [];
   const see = () => { const p = e.player, q = piece(); return { t: e.gameTime, x: p.x + p.vx * slow, y: p.y, g: p.grounded, c: !!p.climbing, vy: p.vy, it: q.it.it && { ...q.it.it }, knot: q.it.knot, up: [...q.up], lit: [...q.it.lit], shy: q.it.shyT >= 0, burn: q.burn }; };
   /** @type {any} */
-  const at = { get n() { return n; }, get tries() { return tries; } };
+  const at = { get n() { return n; }, get tries() { return tries; }, get slow() { return slow; } };
   let starts = 0;
   /** a flick is held as long as he means it to be, however late the page hears of it: not let go because he has not left the ground yet */
   const holds = (now) => pressT > 0 && ((now.vy < 0 && !now.g) || (now.g && now.t - sent < 0.2));

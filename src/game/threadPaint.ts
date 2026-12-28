@@ -60,6 +60,8 @@ const SKY = new URL('../assets/w9/w9quiet-far.webp', import.meta.url).href;
 const VOLCANO = 0.737;
 let sky: HTMLImageElement | null = null, skyIn = false, worn = false;
 const loadSky = () => { if (!sky && typeof Image !== 'undefined') { const im = (sky = new Image()); trackAtlas(im, SKY, () => { skyIn = true; }, () => { sky = null; }, () => { sky = null; skyIn = false; }); } return skyIn; };
+/** the night picture, once it is in */
+export const nightNow = (): HTMLImageElement | null => (skyIn ? sky : null);
 /** a level begins: in its paint, or gray */
 export const wearThread = (paint: boolean): void => { worn = paint; if (paint) inThread(); };
 /** in paint, and all of it is there */
@@ -67,7 +69,7 @@ export function inThread(): boolean { if (!worn) return false; const a = STONES.
 export const thing = (g: G, n: Thing, x: number, y: number, flip = false, s = 1, a = 1): void => THINGS.put(g, n, x, y, flip, s, a);
 
 /** `n` again and again over a rectangle, from its own places in the world: it never swims as the rectangle moves */
-function tiles(g: G, n: keyof typeof STONE_AT, v: View, x0: number, y0: number, x1: number, y1: number, ox = 0, oy = 0) {
+export function tiles(g: G, n: keyof typeof STONE_AT, v: View, x0: number, y0: number, x1: number, y1: number, ox = 0, oy = 0) {
   const p = STONES.part(n); if (!p) return; const a = Math.max(x0, v.x - 2), b = Math.min(x1, v.x + v.w + 2), c = Math.max(y0, v.y - 2), d = Math.min(y1, v.y + v.h + 2), k = p.c.width / p.w; if (b <= a || d <= c) return;
   for (let ty = oy + Math.floor((c - oy) / p.h) * p.h; ty < d; ty += p.h) for (let tx = ox + Math.floor((a - ox) / p.w) * p.w; tx < b; tx += p.w) {
     const u0 = Math.max(tx, a), u1 = Math.min(tx + p.w, b), w0 = Math.max(ty, c), w1 = Math.min(ty + p.h, d);
@@ -139,10 +141,10 @@ export function mends(T: TowerIn, floors: readonly Rect[], keep: ReadonlyArray<{
 }
 /** a vine he climbs, from `top` to `bottom`: green, the one green thing in there */
 const LEAF = ['green_A01_3', 'green_A02_3'] as const;
-export function paintVine(g: G, v: View, x: number, top: number, bottom: number): void {
+export function paintVine(g: G, v: View, x: number, top: number, bottom: number, /** how much the wind moves its leaves at this height, now */ sways: (y: number) => number = () => 0): void {
   if (x < v.x - 40 || x > v.x + v.w + 40 || top > v.y + v.h + 20 || bottom < v.y - 20) return; const p = THINGS.part('vine'); if (!p) return; const k = p.c.height / p.h, a = Math.max(top, v.y - 4), b = Math.min(bottom, v.y + v.h + 4);
   for (let y = top + Math.floor((a - top) / p.h) * p.h; y < b; y += p.h) { const u0 = Math.max(y, a), u1 = Math.min(y + p.h, b); g.drawImage(p.c, 0, (u0 - y) * k, p.c.width, (u1 - u0) * k, x + p.x, u0, p.w, u1 - u0 + 0.5); }
-  for (let y = top + 12, i = 0; y < bottom - 8; y += 25, i++) { if (y < v.y - 30 || y > v.y + v.h + 30) continue; const s = i % 2 ? 1 : -1; drawLeafPiece(g, LEAF[i % 2], x + s * 12, y, 25 - (i % 3) * 2, 0, { rot: -s * (0.7 + (i % 3) * 0.12) }); }
+  for (let y = top + 12, i = 0; y < bottom - 8; y += 25, i++) { if (y < v.y - 30 || y > v.y + v.h + 30) continue; const s = i % 2 ? 1 : -1; drawLeafPiece(g, LEAF[i % 2], x + s * 12, y, 25 - (i % 3) * 2, 0, { rot: -s * (0.7 + (i % 3) * 0.12) + sways(y) }); }
 }
 /** light on stone: added, so that the blocks are seen in it */
 export function onStone(g: G, make: () => void): void { const was = g.globalCompositeOperation; g.globalCompositeOperation = 'lighter'; make(); g.globalCompositeOperation = was; }
