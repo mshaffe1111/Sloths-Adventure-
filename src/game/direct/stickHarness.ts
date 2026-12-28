@@ -24,5 +24,7 @@ export function bounceToyLayout(_s: Setting): DirectLayout {
   };
 }
 
+/** a rock he flies under goes on up out of the picture, so far (px): its top in sight, with flowers on it, it hung in the air (a rock does not float: Matt's rule) */
+const SKYWARD = 900;
 /** ... and in World 9's paint: the pink dawn, its black columns, ART-W6's stick, trees and hot plates (w9Paint.ts) */
-export const pepperPaintLayout = (s: Setting): DirectLayout => { const { gray: _gray, ...l } = pepperLayout(s); return { ...l, lean: true as const }; };
+export const pepperPaintLayout = (s: Setting): DirectLayout => { const { gray: _gray, ...l } = pepperLayout(s); return { ...l, lean: true as const, beats: l.beats.map((b) => ({ ...b, floors: b.floors?.map((q) => (q.roof ? { ...q, y: q.y - SKYWARD, thin: q.thin! + SKYWARD } : q)) })) }; };
