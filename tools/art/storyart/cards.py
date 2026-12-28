@@ -194,8 +194,7 @@ CARDS = {
                      'a big marsh creature sitting on a mangrove root by a path at noon eating his lunch from a leaf, half of it left beside him, fireflies, clean still water'),
     'stone-golem': ('ruins', [(lambda: sprite(E + 'golem-atlas.webp', 'golemAtlasData.ts', 'idle'), .5, .36, False)],
                     'a mossy stone golem speaking slowly at a council in the ancient ruins, every stone chair in the ring taken by forest guardians listening patiently, sun through the trees'),
-    'night-wing-monarch': (8, [(lambda: sprite(E + 'monarch-atlas.webp', 'monarchAtlasData.ts', 'perched'), .6, .34, True), (lambda: hd('pokey', 'talk_b'), .4, .44, False)],
-                           'a huge night butterfly monarch perched on a branch under the moon writing in a little book, a young sloth beside her telling her how a dream ended, fireflies'),
+    # (night-wing-monarch: tools/art/w8/monarch_story.py)
     'magma-drake': (9, [(lambda: sprite(E + 'drake-atlas.webp', 'drakeAtlasData.ts', 'idle'), .62, .42, True), (lambda: cel('db.side_by_side'), .38, .44, False)],
                     'a red dragon at a tidy little table by the volcano with two used teacups, two young sloths visiting him, a girl sloth in a pink headband and a boy sloth with a satchel, his cave swept neat and tidy, warm glow'),
     'general': (2, [(lambda: cel('gv.reach_a'), .46, .46, False)],
@@ -221,8 +220,7 @@ CARDS.update({
                    'a big crocodile with a crooked little crown swimming gently across the calm blue river like a ferry, three small villagers clearly riding on his back, a little sloth, a sloth mail carrier and an old marmoset, the tree village on the far bank, sunny'),
     'magma-drake': (9, [(lambda: sprite(E + 'drake-atlas.webp', 'drakeAtlasData.ts', 'idle'), .64, .42, True), (lambda: cel('db.side_by_side'), .36, .44, False), (lambda: cups(), .5, .2, False, .99)],
                     'a red dragon by the volcano with two young sloths visiting, a girl sloth in a pink headband and a boy sloth with a satchel, in the front two used teacups on saucers with a ring of tea in each and steam rising, his cave swept tidy, warm glow'),
-    'night-wing-monarch': (8, [(lambda: sprite(E + 'monarch-atlas.webp', 'monarchAtlasData.ts', 'perched'), .6, .3, True, .84, None, .22), (lambda: hd('pokey', 'talk_b'), .4, .44, False)],
-                           'a huge night butterfly monarch resting on a mossy branch under the moon writing in a little book, a young sloth beside her telling her how a dream ended, fireflies'),
+    # (night-wing-monarch: tools/art/w8/monarch_story.py)
     'squirrels': (1, [(lambda: sign(), .64, .4, False), (lambda: squirrel('laughing'), .4, .3, False), (lambda: squirrel('kids'), .5, .18, False)],
                   'a family of red squirrels under the old vine proudly pointing at their new hand-made wooden sign on a post, the sign painted with rough hand lettering, little kids cheering, sunny rainforest'),
     'flicker': ('cookhouse', [(lambda: flicker('glow_00'), .5, .2, False, .5)],

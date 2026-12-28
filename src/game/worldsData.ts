@@ -183,6 +183,7 @@ export const WORLDS_DATA: WorldInfo[] = [
     subtitle: 'A mystical purple dusk where glowing fireflies illuminate branches',
     theme: 'twilight_treetops',
     bossName: 'Night-Wing Monarch',
+    lair: { goalWords: 'let her read to\u00a0you', description: 'Let her read to you.', untimed: true }, // (the lead, 12-26)
     bossTitle: 'Giant Spectral Bat',
     bossQuote: 'I am told to stop you. I will try to do it softly.',
     ambientType: 'twilight_crickets',
@@ -357,7 +358,8 @@ export function generateAllLevels(): LevelConfig[] {
       // (a count the stage's design sets, StageSpec.count: the goal is that, and gen2 lays its own animals, no top-up; LevelConfig.countSet)
       if (spec?.count !== undefined) targetCount = spec.count;
       // (no clock behind it: StageSpec.untimed)
-      if (spec?.untimed) timeLimit = 0;
+      const untimed = objType === 'boss_lair' ? world.lair?.untimed : spec?.untimed;
+      if (untimed) timeLimit = 0;
 
       // Check persisted progress
       let unlocked = world.id === 1 && miniIndex === 1;
@@ -399,7 +401,7 @@ export function generateAllLevels(): LevelConfig[] {
         ...(travel ? { travel } : {}),
         ...(spec?.asides === false ? { asides: false as const } : {}),
         ...(spec?.noTrail ? { noTrail: true as const } : {}),
-        ...(spec?.map ? { map: spec.map } : {}), ...(spec?.untimed ? { untimed: true as const } : {}),
+        ...(spec?.map ? { map: spec.map } : {}), ...(untimed ? { untimed: true as const } : {}),
         ...(objType === 'boss_lair' && world.lair ? { goalWords: world.lair.goalWords } : {}),
       });
     });

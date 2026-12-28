@@ -12,7 +12,7 @@ import { LEVEL_83 } from './level83.ts'; // (ENG-W5E)
 
 import { LEVEL_84 } from './level84.ts';
 
-// (8-5's import, ENG-W5F)
+import { LEVEL_85 } from './level85.ts'; // (ENG-W5F)
 
 import { LEVEL_86 } from './level86.ts'; // (ENG-SWIM)
 
@@ -20,9 +20,9 @@ import { LEVEL_87 } from './level87.ts';
 
 import { LEVEL_88 } from './level88.ts';
 
-// (8-9's import, ENG-W6BASKET)
+import { LEVEL_89 } from './level89.ts';
 
-// (8-10's import, DIRECT-65)
+import { LEVEL_810 } from './level810.ts'; // (DIRECT-65; DIRECT-62)
 
 export const WORLD_8: readonly DirectLevel[] = [
   LEVEL_81,
@@ -33,7 +33,7 @@ export const WORLD_8: readonly DirectLevel[] = [
 
   LEVEL_84,
 
-  // (8-5: LEVEL_85, here)
+  LEVEL_85,
 
   LEVEL_86,
 
@@ -41,9 +41,9 @@ export const WORLD_8: readonly DirectLevel[] = [
 
   LEVEL_88,
 
-  // (8-9: LEVEL_89, here)
+  LEVEL_89,
 
-  // (8-10: LEVEL_810, here)
+  LEVEL_810,
 
 ];
 // (ENG-LIGHT, the lead 12-25) every level of this world is drawn lean (lean.ts), as World 7's are: 8-2 and 8-4 were over the measure upright without it, 1.4 and 1.25 of 4-3, and are 0.75 and 0.85 with it.

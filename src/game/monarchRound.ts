@@ -3,6 +3,7 @@
  * perch, always the same. Awake he only hears her pass. Eyes shut he sees the round, and where she is on it. So he does not go to her: he goes where she is GOING TO BE, hangs himself up there, and
  * shuts his eyes. For two rounds he shut them to stop her; now he shuts them so that she will come.
  *   Shut (half is enough) as she comes: she hangs herself up beside him and reads. Open: she takes him. From the moment his thumb lifts she may not.
+ *   A PAGE AT A PLACE: where she has read to him she comes no more: three pages, three trees. With one tree left she flies out from it and comes back, once and again. So for every page he has to go (the lead, 12-26: a cold player had all three from one bough, only waiting).
  *   DOT'S FOUR BEATS count her last seconds, and only when it is HIS perch she is coming to: so they tell him too that he chose right. At white: two pages, as ever.
  * Pure. pieces/monarchPiece.ts runs and draws it.
  */
@@ -19,21 +20,19 @@ export const ROUND = {
   keeps: 0.5,
   /** she lands without him: so near he was going for her (px), or she lands so many times running and he hangs nowhere: "Be there first."; and again, if that goes on, every so many */
   miss: 380, misses: 3, again: 7,
-  /** WHERE SHE LAST READ to him she passes by, but every so many times (2: every second time): who only stays there waits twice as long, who goes to the next does not. 0 would be never: then the best perch is always the one he has just come from, and the round teaches him to stay put (the lead, 12-24) */
-  skips: 2,
   /** the first of all sets out after (s) */
   begins: 1.6,
   /** let go of a perch, he does not take hold again for (s) */
   free: 0.6,
+  /** with one tree left: so far out she flies from it before she comes back (px) */
+  out: 420,
   /** twice round without a page: her light is seen, eyes open too */
   shows: 2,
 } as const;
 
 export class MonarchRound extends Monarch {
-  /** ROUND.skips, for the tests too */
-  skips: number = ROUND.skips;
-  /** where she last read to him, and how often she has come by there since */
-  private readAt = -1; private by = 0;
+  /** the stops where she has read to him */
+  private readAt: number[] = [];
   /** which stop of her round she is at, or on her way to */
   k = 0;
   /** the stop he hangs at */
@@ -47,8 +46,8 @@ export class MonarchRound extends Monarch {
   held = 0;
   /** Dot has to say it, once: he goes to where she is */
   tells = false; private lands = 0; private told = false;
-  /** times she has read by him; and this time a second page sticks out of her book, which she will put back: he shut them early */
-  visits = 0; teases = false;
+  /** times she has read by him */
+  visits = 0;
   /** HOW ONE GETS TWO, once: after his first single page, whenever he next sleeps long enough, till he has seen it to its end (a quick one runs on: W8-PITCH-1), a flight he watches has himself in it at her ring, who shuts his eyes just before she is there, and two pages */
   how: 'no' | 'on' | 'done' = 'no'; howAt = 0; /** since she was there (s) */ howT = 0;
   private lifted = Infinity;
@@ -80,11 +79,18 @@ export class MonarchRound extends Monarch {
     return null;
   }
   private missed() { if (!this.told) this.told = this.tells = true; }
-  /** the stop after `k`: not the one where she last read to him, if it is its turn to be passed by. Whether he hangs there or not: what he sees asleep stays true whatever he does */
-  after(k: number) { const n = this.stops.length, a = (k + 1) % n; return this.passes(a) ? (a + 1) % n : a; }
-  passes(a: number) { return this.skips > 1 && a === this.readAt && (this.by + 1) % this.skips !== 0; }
+  /** the stop after `k`: none where she has read to him. Whether he hangs there or not: what he sees asleep stays true whatever he does */
+  after(k: number) { const n = this.stops.length; for (let i = 1; i < n; i++) if (!this.passes((k + i) % n)) return (k + i) % n; return k; }
+  passes(a: number) { return this.readAt.includes(a) && this.readAt.length < this.stops.length; }
+  /** her way from one place to another, `u` of it flown: a shallow arc; from the last tree back to it, out over the wood and home */
+  way(a: { x: number; y: number }, b: { x: number; y: number }, u: number) {
+    if (Math.abs(a.x - b.x) > 1) return { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u - 50 * Math.sin(Math.PI * u) };
+    const out = Math.sign((this.row.x0 + this.row.x1) / 2 - b.x) || 1; return { x: b.x + out * ROUND.out * (1 - Math.cos(2 * Math.PI * u)) / 2, y: b.y + 45 * Math.sin(2 * Math.PI * u) };
+  }
+  /** the way she looks as she flies */
+  get faces(): 1 | -1 { const q = this.stop(this.k), u = Math.min(1, this.t / this.flies); if (this.mode !== 'comes') return q.x < this.x ? -1 : 1; return this.way(this.from, q, Math.min(1, u + 0.02)).x < this.way(this.from, q, Math.max(0, u - 0.02)).x ? -1 : 1; }
   get then() { return this.after(this.k); }
-  private sails() { const to = this.then; if ((this.k + 1) % this.stops.length === this.readAt) this.by++; if (to <= this.k) this.rounds++; this.k = to; this.fly(); }
+  private sails() { const to = this.then; if (to <= this.k) this.rounds++; this.k = to; this.fly(); }
   private fly() { this.from = { x: this.x, y: this.y }; this.up = 0; this.count.comes++; this.go('comes'); }
 
   override step(dt: number, him: Him, thumb: boolean, _facing: 1 | -1, _dream?: Dreams): MonarchEvent[] {
@@ -103,12 +109,12 @@ export class MonarchRound extends Monarch {
       case 'waits': if (this.t >= (this.count.comes ? 0 : ROUND.begins)) { this.fly(); out.push('comes'); } break;
       case 'comes': {
         const q = this.stop(this.k), u = Math.min(1, this.t / this.flies);
-        this.x = this.from.x + (q.x - this.from.x) * u; this.y = this.from.y + (q.y - this.from.y) * u - 50 * Math.sin(Math.PI * u);
+        ({ x: this.x, y: this.y } = this.way(this.from, q, u));
         if (this.tohim) { const n = ROUND.beats.filter((b) => this.eta <= b).length; if (n > this.up) { this.up = n; out.push('feather'); } }
         if (u < 1) break;
         this.x = q.x; this.y = q.y; this.perch = q;
         if (this.hold !== this.k) { if (this.hold === null && ++this.lands % ROUND.again === ROUND.misses) this.tells = this.told = true; else if (this.near(him) < ROUND.miss) this.missed(); this.go('hangs'); out.push('hangs'); break; }
-        if (this.half) { this.gives = this.lifted <= ROUND.dare ? Math.min(2, this.rest) : 1; if (this.gives > 1) this.count.dared++; this.misses = 0; this.rounds = 0; this.readAt = this.k; this.by = 0; this.teases = this.gives === 1 && this.rest > 1 && (++this.visits > 1 || this.easy); this.go('reads'); out.push('beside'); break; }
+        if (this.half) { this.gives = this.lifted <= ROUND.dare ? Math.min(2, this.rest) : 1; if (this.gives > 1) this.count.dared++; this.misses = 0; this.rounds = 0; this.readAt.push(this.k); this.visits++; this.go('reads'); out.push('beside'); break; }
         // (his thumb is off, his eyes not yet half shut: she hovers there, and may not take him)
         if (this.off > 0) { this.t = this.flies; break; }
         if (this.held < ROUND.late) { this.missed(); this.go('hangs'); out.push('hangs'); break; }
@@ -122,7 +128,7 @@ export class MonarchRound extends Monarch {
       case 'reads':
         if (this.t < MONARCH.reads) break;
         this.pages++; out.push('page');
-        if (this.pages >= this.need) { this.go('won'); out.push('won'); } else if (--this.gives > 0) { this.teases = false; this.go('reads'); out.push('beside'); } else { this.drops(); out.push('leaves'); this.sails(); }
+        if (this.pages >= this.need) { this.go('won'); out.push('won'); } else if (--this.gives > 0) { this.go('reads'); out.push('beside'); } else { this.drops(); out.push('leaves'); this.sails(); }
         break;
       case 'carries': if (this.t >= MONARCH.carries) { out.push('down'); this.sails(); } break;
     }

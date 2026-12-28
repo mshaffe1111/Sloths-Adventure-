@@ -111,7 +111,7 @@ export class TwoHandsPiece implements StagePiece {
     const p = host.player, H = host.heat?.() ?? null, ev = this.ev, T = this.tools;
     ev.length = 0;
     this.hopT += dt; this.clangT += dt;
-    const does = T.step(dt, { x: p.x, y: p.y, vx: p.vx, vy: p.vy, facing: p.facing, grounded: p.grounded, climbing: !!p.climbing, steer: host.steer ?? 0, flick: !!host.flick }, !!H?.isHot(p.x, p.y), ev);
+    const does = T.step(dt, { x: p.x, y: p.y, vx: p.vx, vy: p.vy, facing: p.facing, grounded: p.grounded, climbing: !!p.climbing, steer: host.steer ?? 0, flick: !!host.upHeld }, !!H?.isHot(p.x, p.y), ev);
     if (T.worn || T.sits > 0 || T.trots) H?.coolHim();
     this.limp0 = !!does.limp;
     if (does.vy !== undefined) { if (does.vy < p.vy) host.toss?.(-does.vy, does.vx); else p.vy = does.vy; } else if (does.vx !== undefined) p.vx = does.vx;

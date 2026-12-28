@@ -23,6 +23,8 @@ const MOON = 0.336;
 /** THE STARS THAT ARE OUT, by where they stand in that picture (px; moonrise.py measured the open sky). The first is the one 8-1 ends with: it stands alone by the moon as he comes, and `MORE` come out each time he wakes */
 const STARS: ReadonlyArray<readonly [number, number]> = [[880, 178], [1040, 47], [313, 120], [518, 59], [1932, 12], [695, 70], [479, 277], [129, 266], [110, 13], [621, 131], [279, 335], [2058, 113], [2024, 305], [974, 126], [18, 290], [209, 57], [544, 190], [797, 107], [20, 53], [338, 11], [411, 121], [879, 92], [343, 213], [1161, 21], [111, 110], [836, 13], [393, 323], [434, 9], [87, 197], [941, 19], [493, 133], [437, 201], [2019, 36], [610, 25], [2126, 220], [187, 323], [2100, 316], [755, 8], [1258, 7]], MORE = 4;
 const FAR = new URL('../../assets/backdrops/w8rise-far.webp', import.meta.url).href, MID = new URL('../../assets/backdrops/w8rise-mid.webp', import.meta.url).href;
+/** 8-10's sky: the night of World 8 itself, long after that moonrise (`bare`, dream.ts) */
+const NIGHT_FAR = new URL('../../assets/backdrops/w8night-far.webp', import.meta.url).href, NIGHT_MID = new URL('../../assets/backdrops/w8night-mid.webp', import.meta.url).href;
 const pics = new Map<string, { im: HTMLImageElement; ok: boolean }>();
 const pic = (url: string): HTMLImageElement | null => {
   if (typeof Image === 'undefined') return null;
@@ -32,7 +34,8 @@ const pic = (url: string): HTMLImageElement | null => {
 };
 const S = DREAM_SHEET, mod = (a: number, b: number) => ((a % b) + b) % b;
 /** is it all in? */
-export const painted = (): boolean => { const a = S.load(), b = pic(FAR), c = pic(MID), d = HIM_SHEET.load(), e = MOUNTAIN.load(); return a && d && e && !!b && !!c; };
+/** (all of them for 8-10 too: Dot and his eye are drawn from his two sheets) */
+export const painted = (bare = false): boolean => { const a = S.load(), b = pic(bare ? NIGHT_FAR : FAR), c = pic(bare ? NIGHT_MID : MID), d = HIM_SHEET.load(), e = MOUNTAIN.load(); return a && d && e && !!b && !!c; };
 
 /** FROM ONE COLOUR DOWN INTO ANOTHER, made once and stretched: no gradient is made in a frame (tools/perf/limits.json: two at the most) */
 const ramps = new Map<string, HTMLCanvasElement>();
@@ -44,12 +47,14 @@ function ramp(c: G, from: string, to: string, x: number, y: number, w: number, h
 /** a column that meets itself, from `top` on, `w` wide: only what is seen of it */
 /** a repeated picture without its outermost rows: they are half see-through, and showed as a gray line across the bark wherever it begins again (dots) */
 const RIM = 3;
-function run(c: G, n: Part, v: View, x: number, w: number, top: number, low: number) {
+function run(c: G, n: Part, v: View, x: number, w: number, top: number, low: number, /** see-through: its pieces meet on whole px of the glass, and none lies over the next, or their seam is a line */ thin = false) {
   const p = S.part(n); if (!p) return;
   const h = (p.h * w) / p.w, y0 = Math.max(top, v.y - 50), y1 = Math.min(low, v.y + v.h + 50);
   if (y1 <= y0) return;
+  const m = thin && c.getTransform ? c.getTransform() : null, whole = (q: number) => (m && m.d ? (Math.round(q * m.d + m.f) - m.f) / m.d : q);
   for (let y = top + Math.floor((y0 - top) / h) * h; y < y1; y += h) {
     const a = Math.max(y, top), b = Math.min(y + h, low), k = (p.c.height - 2 * RIM) / h;
+    if (thin) { const A = whole(a), B = whole(b); c.drawImage(p.c, 0, RIM + (a - y) * k, p.c.width, (b - a) * k, x, A, w, B - A); continue; }
     c.drawImage(p.c, 0, RIM + (a - y) * k, p.c.width, (b - a) * k, x, a, w, b - a + 0.6);
   }
 }
@@ -71,7 +76,7 @@ function bank(c: G, v: View, n: Part, x0: number, y: number, near: string) {
   ramp(c, `rgba(${near}, 0)`, `rgb(${near})`, v.x - 40, at, v.w + 80, p.h * 0.28); const foot = v.y + v.h + 40 - y - p.h; if (foot > 0) { c.fillStyle = `rgb(${near})`; c.fillRect(v.x - 40, y + p.h - 0.5, v.w + 80, foot + 0.5); }
 }
 /** behind everything. `ground`: where the forest's floor is, so that the wood sinks away as he climbs */
-export function sky(c: G, v: View, t: number, side: Side, ground: number, /** how often he has woken, and how long ago the last time (s) */ woken = 0, since = 9) {
+export function sky(c: G, v: View, t: number, side: Side, ground: number, /** how often he has woken, and how long ago the last time (s) */ woken = 0, since = 9, bare = false) {
   if (side === 'dream') {
     ramp(c, '#5c4aa0', '#b08ed6', v.x - 40, v.y - 40, v.w + 80, v.h + 80);
     for (let k = 0; k < 8; k++) S.put(c, 'star', v.x + mod(k * 0.37 * v.w + 90 - v.x * 0.1 + t * 3, v.w + 120) - 60, v.y + mod(50 + k * 137 + k * k * 29 - v.y * 0.08, v.h * 0.62), false, 0.42 + 0.2 * (k % 3) + 0.05 * Math.sin(t * 0.9 + k * 1.7), 0.66 + 0.24 * Math.sin(t * 0.7 + k * 2.1));
@@ -79,7 +84,8 @@ export function sky(c: G, v: View, t: number, side: Side, ground: number, /** ho
     bank(c, v, 'cloud1', v.x * 0.72 - 900 + t * 5, v.y + v.h * 0.68, '208, 190, 244');
     return;
   }
-  const f = pic(FAR), m = pic(MID); if (!f || !m) return;
+  const f = pic(bare ? NIGHT_FAR : FAR), m = pic(bare ? NIGHT_MID : MID); if (!f || !m) return;
+  if (bare) { const k = Math.max((v.h * 1.06) / f.height, 0.55), w = f.width * k; for (let x = v.x - 40 - mod(v.x * 0.08 + w * 0.2, w); x < v.x + v.w + 40; x += w) c.drawImage(f, x, v.y - 20, w + 1, f.height * k); } else {
   // (so wide that there is never a second moon in the picture; and as the level begins the one there is stands before him, both ways up: ART-W6)
   const k = Math.max((v.h * 1.06) / f.height, v.w / 0.84 / f.width), w = f.width * k; for (let x = v.x - 40 - mod(v.x * 0.06 + w * MOON - v.w * 0.6 - 40, w); x < v.x + v.w + 40; x += w) {
     c.drawImage(f, x, v.y - 20, w + 1, f.height * k);
@@ -89,13 +95,14 @@ export function sky(c: G, v: View, t: number, side: Side, ground: number, /** ho
       const own = i > (woken - 1) * MORE && i > 0 ? Math.max(0, Math.min(1, (since - 0.5 - ((i - 1) % MORE) * 0.35) / 0.5)) : 1; if (own <= 0) continue;
       const big = i ? 0.3 + 0.13 * ((i * 7) % 3) : 0.8; S.put(c, 'star', X, v.y - 20 + STARS[i][1] * k, false, big * (own + 0.5 * Math.sin(own * Math.PI)) * (1 + 0.07 * Math.sin(t * 1.3 + i * 2.1)), (i ? 0.72 + 0.2 * Math.sin(t * 0.8 + i * 1.9) : 1) * own);
     }
-  }
+  } }
   // (the wood in between sinks away as he climbs)
   const j = Math.min(0.62, (v.h * 0.85) / m.height), mw = m.width * j, mh = m.height * j, y = v.y + v.h - mh + 30 + Math.max(0, ground - v.y - v.h) * 0.16;
   if (y < v.y + v.h) for (let x = v.x - 40 - mod(v.x * 0.2, mw); x < v.x + v.w + 40; x += mw) c.drawImage(m, 0, 4, m.width, m.height - 4, x, y, mw + 1, mh);
 }
 /** the tree, behind; asleep it goes down into a cloud */
-export function tree(c: G, v: View, q: readonly [number, number, number, number], side: Side) {
+export function tree(c: G, v: View, q: readonly [number, number, number, number], side: Side, /** far behind, so that what he stands on stands out before it */ far = false) {
+  if (far && side === 'dream') { const was = c.globalAlpha; c.globalAlpha = was * 0.42; if (q[0] < v.x + v.w + 40 && q[0] + q[2] > v.x - 40) run(c, 'treeD', v, q[0], q[2], q[1], q[1] + q[3], true); c.globalAlpha = was; return; }
   if (q[0] < v.x + v.w + 40 && q[0] + q[2] > v.x - 40) run(c, side === 'dream' ? 'treeD' : 'treeA', v, q[0], q[2], q[1], q[1] + q[3]);
 }
 export const cloudBefore = (c: G, v: View, t: number) => bank(c, v, 'cloud2', v.x * 0.5 + 500 - t * 7, v.y + v.h * 0.79, '250, 236, 255');
@@ -146,8 +153,9 @@ function flank(c: G, n: 'left' | 'right', v: View, q: Bough, x: number, top: num
   c.drawImage(k, x, at, 158, h);
 }
 /** whatever is thick: a stump, a trunk, or an old giant, its moon side lit and the rest gone into the dark */
-export function thick(c: G, v: View, q: Bough, all: readonly Bough[], side: Side) {
+export function thick(c: G, v: View, q: Bough, all: readonly Bough[], side: Side, clear = false) {
   const [x, y, w] = q, h = q[3]!, low = y + h, D = side === 'dream';
+  if (h < 40) { slices(c, D ? 'boughD' : 'boughA', x, y, w, D && clear); return; } // (a bough one cannot hop up through is a bough: 8-10's second round)
   if (w <= 330) run(c, D ? 'stumpD' : 'stumpA', v, x - 4, w + 8, y, low);
   else {
     const [l, r] = seenSides(q, all);
@@ -158,8 +166,17 @@ export function thick(c: G, v: View, q: Bough, all: readonly Bough[], side: Side
   strip(c, D ? 'mossD' : 'mossA', v, x - 4, w + 8, y);
   if (low < v.y + v.h + 40) { const n = D ? '60, 44, 120' : '4, 7, 22'; ramp(c, `rgba(${n}, 0)`, `rgba(${n}, ${D ? 0.5 : 0.75})`, x + 1, low - 130, w - 2, 130); strip(c, D ? 'mossD' : 'mossA', v, x - 4, w + 8, low - 12, true); }
 }
-function slices(c: G, n: Part, x: number, y: number, w: number) {
-  const p = S.part(n); if (!p) return;
+let clearBough: { of: HTMLCanvasElement; c: HTMLCanvasElement } | null = null;
+/** the dream's bough, its top as bright as snow in the moon and its foot in shade (made once): over a pale tree the edge he stands on is the first thing seen (the lead, 12-25) */
+function lit(p: { c: HTMLCanvasElement }): HTMLCanvasElement {
+  if (clearBough?.of === p.c) return clearBough.c;
+  const q = document.createElement('canvas'); q.width = p.c.width; q.height = p.c.height; const g = q.getContext('2d'); if (!g) return p.c;
+  g.drawImage(p.c, 0, 0); g.globalCompositeOperation = 'source-atop'; const f = g.createLinearGradient(0, 0, 0, q.height);
+  for (const [at, rgba] of [[0, 'rgba(255,250,255,0.35)'], [0.3, 'rgba(255,252,255,0.8)'], [0.41, 'rgba(255,250,255,0.55)'], [0.44, 'rgba(52,34,110,0.42)'], [0.72, 'rgba(44,26,98,0.7)'], [1, 'rgba(44,26,98,0.55)']] as const) f.addColorStop(at, rgba);
+  g.fillStyle = f; g.fillRect(0, 0, q.width, q.height); clearBough = { of: p.c, c: q }; return q;
+}
+function slices(c: G, n: Part, x: number, y: number, w: number, clear = false) {
+  const p0 = S.part(n); if (!p0) return; const p = clear ? { ...p0, c: lit(p0) } : p0;
   const E = 0.24, W = w + 18, X = x - 9, e = Math.min(p.w * E, W * 0.46), sw = p.c.width, sh = p.c.height;
   c.drawImage(p.c, 0, 0, sw * E, sh, X, y + p.y, e, p.h); 
   // (its middle as often as it takes: a long bough is a longer bough, and not one pulled long. Every other one is turned about, so its ends meet: a straight cut showed at each join, READ-2, 12-26)
@@ -168,10 +185,10 @@ function slices(c: G, n: Part, x: number, y: number, w: number) {
   c.drawImage(p.c, sw * (1 - E), 0, sw * E, sh, X + W - e, y + p.y, e, p.h);
 }
 /** a bough, and its shade on the tree behind it */
-export function bough(c: G, q: Bough, trees: ReadonlyArray<readonly [number, number, number, number]>, side: Side) {
+export function bough(c: G, q: Bough, trees: ReadonlyArray<readonly [number, number, number, number]>, side: Side, clear = false) {
   const D = side === 'dream', s = S.part(D ? 'shadeD' : 'shadeA');
   if (s) for (const o of trees) { const a = Math.max(q[0] - 30, o[0]), b = Math.min(q[0] + q[2] + 30, o[0] + o[2]); if (b > a && q[1] > o[1] && q[1] < o[1] + o[3]) { const k = s.c.width / (q[2] + 60); c.drawImage(s.c, (a - q[0] + 30) * k, 0, (b - a) * k, s.c.height, a, q[1] + 10, b - a, 84); } }
-  slices(c, D ? 'boughD' : 'boughA', q[0], q[1], q[2]);
+  slices(c, D ? 'boughD' : 'boughA', q[0], q[1], q[2], D && clear);
 }
 /** NOT YET: the next one of the other side that he can reach, a breath of it, its own painted outline */
 export function faint(c: G, q: Bough, seenFrom: Side, a: number) {
@@ -195,9 +212,16 @@ export function stem(c: G, x: number, y: number, bx: number, side: Side, top: nu
   c.globalAlpha = was;
 }
 /** `o`: how wide it stands, 0 a bud; `big`: he hangs in it */
-export function flower(c: G, x: number, y: number, o: number, big: boolean, warm: number, t: number) {
+let paleBud: { of: HTMLCanvasElement; c: HTMLCanvasElement } | null = null;
+/** a bud in the moon: a shade lighter than the trees behind it (made once) */
+function budInMoon(c: G, x: number, y: number) {
+  const p = S.part('bud'); if (!p) return;
+  if (paleBud?.of !== p.c) { const q = document.createElement('canvas'); q.width = p.c.width; q.height = p.c.height; const g = q.getContext('2d'); if (!g) return; g.drawImage(p.c, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(255, 226, 244, 0.5)'; g.fillRect(0, 0, q.width, q.height); paleBud = { of: p.c, c: q }; }
+  c.drawImage(paleBud.c, x + p.x, y + p.y, p.w, p.h);
+}
+export function flower(c: G, x: number, y: number, o: number, big: boolean, warm: number, t: number, moon = false) {
   S.put(c, warm > 0 ? 'warm' : 'halo', x, y + (big ? 60 : 14), false, big ? 1.5 + 0.5 * warm : 0.62 + 0.05 * Math.sin(t * 1.7), big ? 1 : 0.75);
-  if (o <= 0.02) { S.put(c, 'bud', x, y, false, 1); return; }
+  if (o <= 0.02) { if (moon) { S.put(c, 'halo', x, y + 14, false, 0.5, 0.6); budInMoon(c, x, y); } else S.put(c, 'bud', x, y, false, 1); return; }
   c.save(); c.imageSmoothingQuality = 'high'; /* (its fine outline, small: a lean level draws the big soft things with less) */ c.translate(x, y - 40); c.scale(0.36 + 0.64 * o, 0.7 + 0.3 * o); S.put(c, 'open', 0, 40, false, 1); c.restore();
 }
 export const mango = (c: G, x: number, y: number, side: Side, n: number, t: number, top: number) => {

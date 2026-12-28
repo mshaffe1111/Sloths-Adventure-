@@ -18,6 +18,8 @@ export interface FirstClear {
   /** lives lost (falls and knock-outs) and hearts lost */
   ll: number;
   hl: number;
+  /** falls that cost neither (he was set back, and that was all): only when there were any, and only kept since 0.10.29 */
+  ff?: number;
   /** flowers picked, of the stage's total */
   fl: number;
   ft: number;
@@ -71,6 +73,7 @@ export function parsePlayRecord(raw: string | null): PlayRecord | null {
       };
       if (typeof f.kt === 'string' && ID_RE.test(f.kt)) r.first.kt = f.kt;
       if (f.e === 1) r.first.e = 1;
+      if (num(f.ff, 999)) r.first.ff = num(f.ff, 999);
     }
     return r;
   } catch {
@@ -102,6 +105,7 @@ export function withRun(prev: PlayRecord | null, s: StageStats, extra: { finds: 
     };
     if (kt) r.first.kt = kt;
     if (s.difficulty === 'easy') r.first.e = 1;
+    const free = num((s.falls ?? 0) - s.heartsLost - s.livesLost, 999); if (free) r.first.ff = free;
   }
   return r;
 }
