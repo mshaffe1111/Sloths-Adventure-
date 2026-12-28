@@ -36,8 +36,9 @@ Out of the picture: 0.0 s in all of them. Longest place in the last four: 26 s a
 - The game shut at a flag with no canes near, and opened again: he has a stick.
 - I had built the lead's older idea too (no canes after the low roof on Normal, soft earth instead). With the new places it made more than two set backs; it is out again.
 
-**Checks on 01835b411:** tsc, generality, artcheck, greencheck, knowncheck PASS; draw check 9-91 and 9-92 PASS (run before the last two fixes, the old thumb and the gap); lock against main 4b212821e: 101 of 102 stages unmoved, 816 builds, the one that moved is 9-1. The whole list is running on it: one red so far, mapWord.test.ts (World 9 may have map words now, as on the 0.10.30 base), renewed in the commit after it. roadmapcheck cannot run here (shallow clone).
-**Not checked:** a real child, a phone, sounds, paintcheck, 9-1 played from start to door inside the whole game (looked at there: map, card, Dot's three lines, the room, the pool, the door, the results).
+**Checks on 01835b411:** tsc, generality, artcheck, greencheck, knowncheck PASS; draw check 9-91 and 9-92 PASS (run again on this state); paintcheck of 9-1 PASS; lock against main 4b212821e: 101 of 102 stages unmoved, 816 builds, the one that moved is 9-1. The whole list is running on it: one red so far, mapWord.test.ts (World 9 may have map words now, as on the 0.10.30 base), renewed in the commit after it. roadmapcheck cannot run here (shallow clone).
+**Inside the whole game** (the shipping build, from the title): the late hand is at the door after 2:44, upright, no hit, 32 of 67 petals, three stars; map, card, Dot's lines, pool, door and results looked at. There "Low rock. Stay low!" still stood 700 px behind the rock; it goes with the rock now.
+**Not checked:** a real child, a phone, sounds.
 
 Pictures: 27, 28 the rough room; 29 start, lesson and rooms upright, in paint; 30 under the rock, sideways, from the plays.
 

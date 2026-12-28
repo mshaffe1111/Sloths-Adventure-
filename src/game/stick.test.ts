@@ -423,5 +423,5 @@ test('what he is told goes when its moment is over, said or still waiting: under
   const { sim, k } = pepperToy('normal'), said: string[] = [], up = new Set<string>(), h = (sim.e as unknown as { pieceHost: { say?(t: string): void; passTip?(t: string): void } }).pieceHost;
   h.say = (t) => { said.push(t); up.add(t); }; h.passTip = (t) => { up.delete(t); }; const run = (n: number) => { for (let i = 0; i < n; i++) sim.frame({}); };
   run(2); k.run.has = true; k.run.left = STICK.hots; sim.stand(T.step[0] - 120, T.y); run(20); assert.deepEqual([...up], [SAYS.pull]);
-  sim.stand(T.lesson.rock[0] - 60, T.y); run(20); assert.deepEqual([...up], [SAYS.low]); run(30 * 6); assert.equal(up.size, 0); assert.deepEqual(said, [SAYS.pull, SAYS.low]);
+  sim.stand(T.lesson.rock[0] - 60, T.y); run(20); assert.deepEqual([...up], [SAYS.low]); sim.stand(T.hot2[0] - 30, T.y - T.lesson.step[2]); run(3); assert.equal(up.size, 0, 'past the rock it is gone'); run(30 * 6); assert.equal(up.size, 0); assert.deepEqual(said, [SAYS.pull, SAYS.low]);
 });

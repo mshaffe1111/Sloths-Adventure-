@@ -103,7 +103,9 @@ export class StickPiece implements StagePiece {
     if (last && last.t > this.lowAt + WORD.stays && sent.filter((b) => Math.abs(b.x - last.x) < 700).length === 2) this.lowAt = this.now;
     // (once, for six seconds, on the first ground only: never on the walls behind it and never at the door; the lead, 12-25)
     const took = this.log.find((l) => l.what === 'takes'), since = took ? this.now - took.t : 0;
-    this.line = this.now - this.lowAt < WORD.stays ? SAYS.low : this.asks ? SAYS.pull : took && x < T.x1 && since > 6 && since < 12 && !this.log.some((l) => l.what === 'throws' || l.what === 'deep') ? SAYS.thumb : null;
+    // (it goes with the rock: past it nobody has to stay low)
+    const by = !!this.row.roofs?.some((q) => q.x1 > x - 90 && q.x0 < x + 700);
+    this.line = this.now - this.lowAt < WORD.stays && by ? SAYS.low : this.asks ? SAYS.pull : took && x < T.x1 && since > 6 && since < 12 && !this.log.some((l) => l.what === 'throws' || l.what === 'deep') ? SAYS.thumb : null;
     // (its moment is over: gone, on the screen or still waiting its turn. Late, "Pull down. Higher!" stood under the low rock)
     if (was && this.line !== was) host.passTip?.(was);
     if (this.line && this.line !== was) host.say?.(this.line);
