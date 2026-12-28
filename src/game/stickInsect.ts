@@ -45,7 +45,7 @@ export const STICK = {
   /** hit once at a step: the next one glows so much longer (s); so often or oftener: so much longer (s) */
   kind: 1, wait: 0.7, slow: 2, waits: 1.3, /** no more hearts than this on one ride */ most: 2, /** a tap that does him no good: it flinches so long (s) */ flinch: 0.3,
   /** ALONE: he is so near its tail (px), and the spark begins to glow over a place so far from its tail (px); it jumps so high, so long (px, s); he is on it, and it holds still so long before the first one comes (s) */
-  alone: { near: 440, at: 128, jump: 26, jumps: 0.42, still: 0.9 },
+  alone: { near: 500, /** ... and all of it is in the picture, its face too, which reaches so far past its end (px); or he is this near, whatever is in it: from here it lands, and it has jumped and is down again, before he is there, if he runs; and the view is there by then */ face: 78, last: 396, /** the view opens so wide for it, upright and sideways (times the usual) */ wide: [1.9, 1.35], /** ... so fast (1/s) */ rate: 6, at: 128, jump: 26, jumps: 0.42, still: 0.9 },
   /** the marks on it: never nearer to each other on one side (px), no more than so many; each smokes so long (s); the rain over, or across: it shakes itself so long, and they are gone (s) */
   marks: { apart: 26, most: 10, smokes: 2.6 }, shakes: 0.6,
   /** he is off it so long, on the side it came from, before it goes back for him (s), a step in so long */

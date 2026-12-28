@@ -7332,7 +7332,7 @@ export class GameEngine {
     }
     const root = this.clawRoots.find((r) => r.id === this.claw!.root)!;
     // [ENG-W9FIRE] (it moves, and he with it, stickInsect.ts)
-    this.claw.x += root.x0 - (this.claw.at ?? root.x0);
+    { const d = root.x0 - (this.claw.at ?? root.x0), a = this.claw.aside; this.claw.x += d; if (a && d) { a.from += d; a.to += d; } }
     this.claw.at = root.x0;
     // [ENG-W9FIRE] (from below too; one that comes while he is still going round waits till he is there)
     if (root.tap && this.branchTap()) this.clawTapped = true;
@@ -7342,7 +7342,9 @@ export class GameEngine {
     if (this.ropeGrace > 0) inp.jumpPressed = false;
     const dir = ((inp.right ? 1 : 0) - (inp.left ? 1 : 0)) as -1 | 0 | 1;
     const was = this.claw.mode;
-    const q = clawStep(root, this.claw, { dir, down: inp.down, jump: inp.jumpPressed || !!flips, lean: inp.jumpPressed ? (((this.input.source === 'keys' ? dir : inp.jumpSlant) || 0) as -1 | 0 | 1) : 0 }, dt, (x) => !this.platforms.some((b) => !isTop(root, b.id) && !b.broken && b.type === 'solid' && x + 19 > b.x && x - 19 < b.x + b.width && b.y < root.y && b.y + b.height > root.y - 60));
+    const q = clawStep(root, this.claw, { dir, down: inp.down, jump: inp.jumpPressed || !!flips, lean: inp.jumpPressed ? (((this.input.source === 'keys' ? dir : inp.jumpSlant) || 0) as -1 | 0 | 1) : 0 }, dt, (x) => !this.platforms.some((b) => !isTop(root, b.id) && !b.broken && b.type === 'solid' && x + 19 > b.x && x - 19 < b.x + b.width && b.y < root.y && b.y + b.height > root.y - 60)
+      && (!root.tap || [-8, 8].every((d) => this.platforms.some((b) => !b.broken && isTop(root, b.id) && x + d >= b.x && x + d <= b.x + b.width)) /* [ENG-W9FIRE] (and there is wood to stand on: no hole) */));
+    if (q.event === 'bump') { q.event = null; this.camera.trauma = Math.min(1, this.camera.trauma + 0.12); this.spawnJumpDust(p.x, root.y + root.thick); sound.playKnock(); }
     inp.jumpPressed = false;
     if (dir !== 0) p.facing = dir as -1 | 1;
     p.walkCycle += Math.abs(q.vx) * dt * 0.08;

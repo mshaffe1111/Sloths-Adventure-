@@ -8,6 +8,8 @@ import { fireGlow } from './fireLine.ts';
 import { BLACK93, comes93, LEVEL_93, level93Layout, S93 as T, TWO } from './direct/level93.ts';
 import { CLAW } from './clawRoot.ts';
 import { BRANCH, emberFaults } from './emberBranch.ts';
+import { GameEngine } from './engine.ts';
+import { STICK } from './stickInsect.ts';
 import type { EmberBranchPiece } from './pieces/emberBranchPiece.ts';
 import { REACH_FIRE, RealReach } from './realReach.ts';
 import { handFor, WHO, won } from '../../tools/difficulty/fireHands.ts';
@@ -166,4 +168,28 @@ test('the fork: who runs off the end goes on under the higher branch, who lets g
 test('a row that cannot run is refused, by name', () => {
   const root = { x0: 0, x1: 900, y: 700, thick: 38, tap: true as const, roll: true as const, catch: true as const, slice: 90 }, e = { branch: 0, side: 1 as const, from: 900, to: 0, ahead: 470 };
   assert.deepEqual(emberFaults({ lava: 1000, embers: [e] }, [root]), []); assert.match(emberFaults({ lava: 1000, embers: [{ ...e, branch: 3 }] }, [root]).join(), /no marked branch/); assert.match(emberFaults({ lava: 1000, embers: [{ ...e, ahead: 200 }] }, [root]).join(), /second's warning/); assert.match(emberFaults({ lava: 1000, embers: [e] }, [{ ...root, tap: undefined }]).join(), /fall into his claws/);
+});
+test('A TAP IS NEVER DEAD: hanging anywhere under a stump, or under a hole where the bark has gone, one tap and he stands beside it, on wood, never in the wood of the stump, and he stays up; with no wood in reach he bumps his head, is seen to, and hangs on; planted: with no reach (as it was) he hangs there for ever', () => {
+  const X = CLAW as { beside: number }, room = (o: ReturnType<typeof on>, x: number) => o.r.platforms.some((q) => !q.broken && Math.abs(q.y - T.y) < 1 && x >= q.x - 1 && x <= q.x + q.width + 1);
+  const hang = (set: (typeof SETS)[number], k: number, x: number, from: number) => { const o = on(set); o.r.safe = true; o.r.stand(from, T.y); o.r.frame({}); o.r.frame({ punch: true }); for (let i = 0; i < 14; i++) { o.r.frame({}); calm(o); } let n = 0; while (Math.abs(o.r.p.x - x) > 4 && n++ < 120) { o.r.frame({ right: o.r.p.x < x, left: o.r.p.x > x }); calm(o); } o.r.frame({}); assert.ok(o.r.p.hanging && Math.abs(o.r.p.x - x) < 10, `${set}, branch ${k}: he hangs at ${Math.round(o.r.p.x)}, not ${x}`); return o; };
+  const tap = (o: ReturnType<typeof on>, n = 26) => { let high = Infinity; for (let i = 0; i < n; i++) { o.r.frame({ punch: i === 0 }); calm(o); if (o.r.p.hanging) high = Math.min(high, o.r.p.y); } return high; };
+  for (const set of SETS) for (const [k, [x0, x1]] of [[4, T.stump], [8, T.stump5]] as const) for (let x = x0 - 20; x <= x1 + 20; x += 8) {
+    const o = hang(set, k, x, x0 - 120); tap(o); const at = o.r.p.x; assert.ok(o.r.p.grounded && Math.abs(o.r.p.y - T.y) < 1, `${set}, under the stump at ${x}: one tap, and he is up`); assert.ok((at <= x0 - 18 || at >= x1 + 18) && Math.abs(at - x) <= X.beside, `${set}: at ${Math.round(at)}`);
+  }
+  for (const set of SETS) for (const gone of [[4], [4, 5]]) for (const off of [6, 30, 46, 80]) {
+    const o0 = on(set), b = o0.B.bark[5], x = b[4].x0 + off, o = hang(set, 5, x, b[1].x0 + 30); for (const i of gone) { const q = o.B.bark[5][i]; q.black = q.gone = true; o.r.platforms.find((f) => f.id === q.id)!.broken = true; }
+    tap(o, 40); assert.ok(o.r.p.grounded && room(o, o.r.p.x) && Math.abs(o.r.p.y - T.y) < 1, `${set}: ${gone.length} pieces gone, ${off} px in: he stands on bark, at ${Math.round(o.r.p.x - b[4].x0)}`); for (let i = 0; i < 20; i++) { o.r.frame({}); calm(o); } assert.ok(o.r.p.grounded);
+  }
+  // (nothing in reach: his head)
+  const o = hang('normal', 5, 5200, 5000), low = o.r.p.y; for (const q of o.B.bark[5]) { q.black = q.gone = true; o.r.platforms.find((f) => f.id === q.id)!.broken = true; } const high = tap(o); assert.ok(o.r.p.hanging && low - high > 6 && low - high < 14, `he went up ${(low - high).toFixed(1)} px`); assert.ok(Math.abs(o.r.p.y - low) < 0.5);
+  const was = X.beside; X.beside = 0; try { const q = hang('normal', 4, 4178, 4030); for (let i = 0; i < 5; i++) tap(q); assert.ok(q.r.p.hanging); } finally { X.beside = was; }
+});
+test('HER WHOLE FACE IS IN THE PICTURE when the first spark falls on her, upright and sideways, walked, run, or stood still before her; and it falls before he is on her', () => {
+  for (const [w, h] of [[390, 844], [844, 390]]) for (const how of ['runs', 'stops'] as const) {
+    const o = on(), e = o.r.e as unknown as { camera: { x: number; viewportWidth: number }; pieces: Array<{ kind: string; log: Array<{ what: string }> }>; updateCamera(): void; viewCssW: number; viewCssH: number; introT: number; applyZoom(): void }; e.updateCamera = (GameEngine.prototype as unknown as Record<string, () => void>).updateCamera.bind(e); Object.assign(e, { viewCssW: w, viewCssH: h, introT: 99 }); e.applyZoom(); o.r.stand(T.r1[0] - 340, T.y) /* (he comes along the branch before it, as everybody does) */; const S = e.pieces.find((q) => q.kind === 'stick')!; let fell = NaN, n = 0;
+    while (Number.isNaN(fell) && n++ < 400) { o.r.frame({ right: how === 'runs' || o.r.p.x < T.r1[1] - 40 }); calm(o); if (S.log.some((q) => q.what === 'spark')) fell = o.r.p.x; } assert.ok(n < 400, `${w} x ${h}, ${how}: it never fell`);
+    let out = Infinity; n = 0; while (!S.log.some((q) => q.what === 'singed') && n++ < 90) { o.r.frame({ right: how === 'runs' || o.r.p.x < T.r1[1] - 40 }); calm(o); if (n > STICK.glow * 30) out = Math.min(out, e.camera.x + e.camera.viewportWidth); } assert.ok(out >= T.sA[1] + 62 && e.camera.x < o.r.p.x, `${w} x ${h}, ${how}: as it leaves the leaves the picture ends at ${Math.round(out)}, her face at ${T.sA[1] + 62}`); assert.ok(e.camera.x + e.camera.viewportWidth >= T.sA[1] + 62, `${w} x ${h}, ${how}: as it lands the picture ends at ${Math.round(e.camera.x + e.camera.viewportWidth)}`); assert.ok(n < 90 && o.r.p.x < T.sA[0], `${w} x ${h}, ${how}: it began with him at ${Math.round(fell)} and landed with him at ${Math.round(o.r.p.x)}, on her from ${T.sA[0]}`); if (process.env.SAY) console.log(w, how, Math.round(fell), Math.round(o.r.p.x));
+    // (and it has jumped and lies still again before he is there: who runs on runs onto its back, never under it)
+    if (how === 'runs') { n = 0; while (o.r.p.x < T.sA[0] + 60 && n++ < 60) { o.r.frame({ right: true }); calm(o); } assert.ok(o.r.p.grounded && !o.r.p.hanging && Math.abs(o.r.p.y - T.y) < 2, `${w} x ${h}: he is at y ${Math.round(o.r.p.y)}`); }
+  }
 });

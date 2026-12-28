@@ -98,12 +98,13 @@ export class StickInsectPiece implements StagePiece {
   private shake(i: number, host: PieceHost) { if (!this.marks[i].length && !this.rows[i].leaf) return; this.shakes[i] = 0; this.log.push({ t: host.t, what: 'shakes', row: i, k: this.runs[i].k }); this.say('shakes', () => sound.playRoadStep(9)); }
   /** HE COMES UPON IT ALONE (`alone`): a spark out of the leaves falls on its back; it jumps; the mark stays and smokes; and it draws in its legs and hides its face. He need do nothing, and nothing is asked of him */
   private comesUpon(i: number, dt: number, host: PieceHost) {
-    const q = this.scene[i], r = this.roots[i], x = r.x0 + STICK.alone.at, top = r.y - this.up(x, r.y), p = host.player;
-    if (q.t < 0) { if (!this.rows[i].alone || this.runs[i].k || this.runs[i].won || p.x < r.x0 - STICK.alone.near || p.x > r.x1) return; q.t = 0; this.log.push({ t: host.t, what: 'spark', row: i, k: 0 }); this.say('spark', () => sound.playRoadStep(6)); }
+    const q = this.scene[i], r = this.roots[i], x = r.x0 + STICK.alone.at, top = r.y - this.up(x, r.y), p = host.player, A = STICK.alone, v = host.view;
+    if (q.t < 0 && (!this.rows[i].alone || this.runs[i].k || this.runs[i].won)) return;
+    // (from here till he is on it the picture holds them both, him and its whole face; and only then does the spark fall: upright it fell with the face outside, and that is what says why it is afraid. READ-2 and the lead, 12-28)
+    if (p.x < r.x0 + 20 && p.x > r.x0 - A.near) host.frame({ x0: p.x - 36, x1: r.x1 + A.face, y0: this.home[i].y - 140, y1: this.home[i].y + 200, wide: A.wide[v.h > v.w ? 0 : 1], rate: A.rate });
+    if (q.t < 0) { if (p.x < r.x0 - A.near || p.x > r.x1 || (v.x + v.w < r.x1 + A.face - 12 && p.x < r.x0 - A.last)) return; q.t = 0; this.log.push({ t: host.t, what: 'spark', row: i, k: 0 }); this.say('spark', () => sound.playRoadStep(6)); }
     q.t += dt;
     if (!q.lit && q.t >= STICK.glow + (r.y - top) / STICK.falls) { q.lit = true; q.t = 0; this.sparks.burst(x, r.y - 4, 9, 150); this.log.push({ t: host.t, what: 'singed', row: i, k: 0 }); this.mark(i, STICK.alone.at, 1, host); this.say('jumps', () => sound.playPuzzle('land')); }
-    // (till he is on it the picture holds them both)
-    if (p.x < r.x0 + 20 && p.x > r.x0 - STICK.alone.near) host.frame({ x0: p.x - 36, x1: r.x1 + 48, y0: this.home[i].y - 140, y1: this.home[i].y + 200, wide: 1.35 });
   }
   /** how high it has jumped now (px) */
   private jump(i: number): number { const q = this.scene[i]; return q?.lit && q.t < STICK.alone.jumps ? Math.sin((Math.PI * q.t) / STICK.alone.jumps) * STICK.alone.jump : 0; }
