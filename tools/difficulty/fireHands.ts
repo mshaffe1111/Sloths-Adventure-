@@ -91,7 +91,7 @@ function onward(e: Game, s: Mind, _who: Who): FirePad {
 /** the branches over the fire: he runs, and taps when an ember comes on his side (late: nearly too late, and he stays below till he has to come up; never: he taps all the time) */
 export function branchPad(e: Game, who: Who, s: Mind): FirePad {
   const B = pieceOf<EmberBranchPiece>(e, 'emberBranch')!, p = e.player, t = e.gameTime, under = !!p.hanging, f = B.row.flame;
-  if (f && Math.abs(p.x - f.x) < 20 && !B.drip.done && p.grounded) return {};
+  if (f && p.x > f.x - 20 && !B.drip.done && p.grounded && Math.abs(p.y - f.floor) < 8) return {};
   const burnt = B.fires.log.filter((q) => q.what === 'touch').length, sees = who === 'late' ? 170 + 25 * Math.min(4, burnt) : who === 'child' ? 270 - 20 * Math.min(4, burnt) : 200;
   // (a branch that is somebody, over the fire: he stays on it, off its ends, till it is across)
   const K = pieceOf<StickInsectPiece>(e, 'stick'), list = [...B.fires.list, ...(K?.fires.list ?? [])];
@@ -133,5 +133,11 @@ export const won = (e: Game): boolean => (e.pieces.some((q) => q.kind === 'lampR
 /** a thumb, for a whole play */
 export function handFor(who: Who): (e: Game) => FirePad {
   const s: Mind = { tapped: -9, hopped: -9, down: -9, way: 0 };
-  return (e) => (pieceOf(e, 'emberBranch') ? branchPad(e, who, s) : coalPad(e, who, s) ?? roadPad(e, who, s));
+  // (set back after a fall the engine takes no thumb that has lain there since before: as anybody would, it lifts, and comes down again)
+  let still = 0;
+  return (e) => {
+    still = ((e as unknown as { inputGrace?: number }).inputGrace ?? 0) > 0 ? still + 1 : 0;
+    if (still > 24) { if (still > 30) still = 0; return {}; }
+    return pieceOf(e, 'emberBranch') ? branchPad(e, who, s) : coalPad(e, who, s) ?? roadPad(e, who, s);
+  };
 }

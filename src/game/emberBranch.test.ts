@@ -50,9 +50,16 @@ test('where an ember rolled the bark is black: it ticks, holds him so long, and 
     const q = on(set); for (const k of q.B.bark[0]) k.black = true; q.r.stand(T.b1[0] + 110, T.y); for (let i = 0; i < 80; i++) { q.r.frame({ right: true }); calm(q); } assert.equal(q.B.log.filter((e) => e.what === 'falls' && e.x > T.b1[0] + 1).length, 0);
   }
 });
-test('the pot: still under the flame he holds it up, the drop goes hiss and the way is open; walking about under it nothing is caught; he never gets by it before', () => {
-  const o = on(); o.r.stand(T.flame - 100, T.y); for (let i = 0; i < 90; i++) { o.r.frame({ right: true }); assert.ok(o.r.p.x < T.flame + 60); } assert.ok(!o.B.drip.done);
-  o.r.stand(T.flame, T.y); let n = 0; while (!o.B.drip.done && n++ < 200) o.r.frame({}); assert.ok(o.B.drip.done && n < 100, `${n} steps`); for (let i = 0; i < 40; i++) o.r.frame({ right: true }); assert.ok(o.r.p.x > T.flame + 100);
+test('THE POT, and nothing unseen stops him: who only holds right walks to the very brink, stops there by himself, and has the answer within five seconds: the pot, the drop, the hiss, and somebody lies across the fire; it comes out wherever he stands from before the flame to the brink; walking about nothing is caught', () => {
+  const edge = T.r5[1];
+  for (const set of SETS) {
+    const o = on(set); o.r.safe = true; o.r.stand(T.r5[0] + 120, T.y); let n = 0, brink = -1, hiss = -1, way = -1, most = 0; while (n++ < 400 && way < 0) { o.r.frame({ right: true }); if (hiss < 0) most = Math.max(most, o.r.p.x); if (brink < 0 && o.r.p.x > edge - BRANCH.brink - 1) brink = n; if (hiss < 0 && o.B.drip.done) hiss = n; if (o.r.p.x > edge + 60) way = n; }
+    assert.ok(brink > 0 && most <= edge - BRANCH.brink + 8 && most > edge - 30, `${set}: to the very brink: ${Math.round(edge - most)} px before it`); assert.ok(hiss > 0 && (way - brink) / 30 < 5, `${set}: the way is open ${((way - brink) / 30).toFixed(1)} s after he stands there`); assert.ok(o.r.p.y < T.y + 8, 'and it carries him');
+    for (const x of [T.flame - BRANCH.reach + 20, T.flame - 60, T.flame, edge - 40]) { const q = on(set); q.r.stand(x, T.y); let k = 0; while (!q.B.drip.done && k++ < 150) q.r.frame({}); assert.ok(q.B.drip.done, `${set}: he stands ${x - T.flame} from it`); }
+    const w = on(set); w.r.stand(T.flame - 60, T.y); for (let k = 0; k < 200; k++) w.r.frame({ right: k % 24 < 12, left: k % 24 >= 12 }); assert.ok(!w.B.drip.done, `${set}: walking about`);
+    // (he hops off the brink: nobody who is hidden catches him, he is set back and stands)
+    const h = on(set); h.r.safe = true; h.r.stand(edge - 90, T.y); h.B.drip.t = -99; for (let k = 0; k < 90; k++) h.r.frame({ right: true, press: k === 14, jump: k > 13 && k < 30 }); assert.ok(!h.r.p.hanging, `${set}: he hangs in the air at ${Math.round(h.r.p.x)}, ${Math.round(h.r.p.y)}`);
+  }
 });
 test('it is heard: each piece of bark that falls, each tick, the hiss, counted at the speaker', () => {
   const said: string[] = [], s = sound as unknown as Record<string, (...a: unknown[]) => unknown>, names = ['playCrumble', 'playPuzzle', 'playHiss'], was = names.map((k) => s[k]); names.forEach((k, i) => { s[k] = (...a: unknown[]) => { const v = was[i].apply(sound, a); said.push(v === false ? 'no such sound' : k); return v; }; });
@@ -61,13 +68,13 @@ test('it is heard: each piece of bark that falls, each tick, the hiss, counted a
   assert.equal(heard('playCrumble'), 1); assert.equal(heard('playPuzzle'), n('tick')); assert.ok(n('tick') >= 3); assert.equal(heard('playHiss'), n('hiss') + n('floor')); assert.equal(n('hiss'), 1); assert.ok(!said.includes('no such sound')); assert.ok(o.B.sparks.made >= 2);
 });
 test('NONE STAYS AWAY ON NORMAL: with two hearts left every ember comes all the same, and glows half a second longer; on Easy, with two left, none comes; there they cost nothing', () => {
-  const run = (set: (typeof SETS)[number], hp: number) => { const o = on(set), { r, B } = o; r.e.player.hp = hp; let lost = 0; const glows: number[] = []; for (const q of B.row.embers) { const root = B.roots[q.branch], n = B.fires.log.length; B.fires.clear(); r.stand(Math.max(root.x0 + 40, q.from - 420), root.y); for (let i = 0; i < 100; i++) { r.frame({ right: r.p.x < q.from - 60 }); lost += Math.max(0, hp - r.p.hp); r.p.hp = hp; } const log = B.fires.log.slice(n), g = log.find((k) => k.what === 'glow'), out = log.find((k) => k.what === 'out'); if (g && out) glows.push(out.t - g.t); } return { lost, glows, sent: B.fires.log.filter((k) => k.what === 'glow').length }; };
+  const run = (set: (typeof SETS)[number], hp: number) => { const o = on(set), { r, B } = o; r.e.player.hp = hp; let lost = 0; const glows: number[] = []; for (const q of B.row.embers) { const root = B.roots[q.branch], n = B.fires.log.length; B.fires.clear(); r.stand(Math.max(root.x0 + 40, q.from - 420), root.y); for (let i = 0; i < 100; i++) { r.frame({ right: r.p.x < q.from - 60 }); lost += Math.max(0, hp - r.p.hp); r.p.hp = hp; } const log = B.fires.log.slice(n), g = log.find((k) => k.what === 'glow'), out = log.find((k) => k.what === 'out'); if (g && out) glows.push(out.t - g.t); } return { lost, glows, sent: B.fires.log.filter((k) => k.what === 'glow').length, xs: B.fires.log.filter((k) => k.what === 'glow').map((k) => k.x) }; };
   const few = run('normal', BRANCH.spares), well = run('normal', 5), n = on().B.row.embers.length; assert.ok(few.sent >= n, `every one of them comes: ${few.sent} of ${n}`); assert.ok(few.lost >= 6, `${few.lost}`);
   assert.ok(Math.min(...few.glows) >= fireGlow(false) + BRANCH.few - 0.04, `${Math.min(...few.glows)}`); assert.ok(Math.min(...well.glows) < fireGlow(false) + 0.05);
-  const easy = run('easy', BRANCH.spares); assert.equal(easy.sent, 0); assert.equal(run('easy', 5).lost, 0);
+  const easy = run('easy', BRANCH.spares), asks = on('easy').B.row.embers.filter((q) => q.again).length; assert.equal(asks, 1); assert.ok(easy.xs.every((x) => x > T.b5[0]), `on Easy only the one that asks comes then: ${easy.xs.map(Math.round)}`); assert.equal(run('easy', 5).lost, 0);
 });
 test('WHERE THE WOOD IS DRAWN WHOLE IT CARRIES HIM: on every join, branch to branch in one trunk, and rock to branch, he walks over it, runs over it and may stop on it; only at the fork the branches part, and he sees that', () => {
-  const joins: Array<[number, number]> = [[T.r0, T.b1[0]], [T.b1[1], T.b2[0]], [T.b3[1], T.b4[0]], [T.b4[1], T.r1[0]], [T.r3[1], T.b5[0]], [T.b5[1], T.r4[0]], [T.r5[1], T.b6[0]], [T.b6[1], T.r7[0]]];
+  const joins: Array<[number, number]> = [[T.r0, T.b1[0]], [T.b1[1], T.b2[0]], [T.b3[1], T.b4[0]], [T.b4[1], T.r1[0]], [T.r3[1], T.b5[0]], [T.b5[1], T.r4[0]]];
   for (const set of SETS) for (const [a, b] of joins) {
     assert.ok(b - a <= 20, `${a} to ${b}`); for (const way of [1, -1] as const) for (const how of ['runs', 'in steps'] as const) { const o = on(set); o.r.safe = true; o.r.stand(way > 0 ? a - 70 : b + 70, T.y); let n = 0; while ((way > 0 ? o.r.p.x < b + 60 : o.r.p.x > a - 60) && n++ < 260) { const go = how === 'runs' || n % 12 < 4; o.r.frame({ right: go && way > 0, left: go && way < 0 }); calm(o); for (const q of o.B.bark.flat()) q.black = false; assert.ok(!o.r.p.hanging && o.r.p.y < T.y + 8, `${set}, ${how}, at ${Math.round(o.r.p.x)}: he sinks to ${Math.round(o.r.p.y - T.y)}`); } assert.ok(n < 260, `${set}, ${how}: over ${a}`); }
     const o = on(set); o.r.safe = true; o.r.stand((a + b) / 2, T.y); for (let i = 0; i < 30; i++) { o.r.frame({}); calm(o); for (const q of o.B.bark.flat()) q.black = false; } assert.ok(o.r.p.grounded && Math.abs(o.r.p.y - T.y) < 3, `${set}: he stands on the join at ${Math.round((a + b) / 2)}`);
@@ -75,7 +82,7 @@ test('WHERE THE WOOD IS DRAWN WHOLE IT CARRIES HIM: on every join, branch to bra
 });
 test('NOBODY HANGS AT THE END FOR EVER: the last piece of every branch never turns black, whatever has rolled over it; with all the bark that can fall gone, one tap near the end, and he is up and off it', () => {
   for (const set of SETS) { const o = on(set), B = o.B; for (const [k, bark] of B.bark.entries()) if (!B.roots[k].alive) { const r = B.roots[k]; B.fires.clear(); const q = B.fires.send({ kind: 'low', side: 1, y: r.y, from: r.x1 + 60, to: r.x0 - 20, speed: BRANCH.speed }, { t: 0, easy: false } as never); o.r.stand(160, T.y); for (let i = 0; i < 420 && q.phase !== 'gone'; i++) o.r.frame({}); assert.ok(bark.slice(0, -1).every((b) => b.black), `branch ${k + 1}: all of it has been rolled over`); assert.ok(!bark.at(-1)!.black, `branch ${k + 1}: its end`); } }
-  for (const [k, next] of [[0, T.b2[0]], [4, T.b4[0]], [5, T.r1[0]], [8, T.r4[0]], [9, T.r7[0]]] as const) for (const back of [70, 50, 35, 0]) {
+  for (const [k, next] of [[0, T.b2[0]], [4, T.b4[0]], [5, T.r1[0]], [8, T.r4[0]]] as const) for (const back of [70, 50, 35, 0]) {
     const o = on('normal'), root = o.B.roots[k]; o.r.safe = true; o.r.stand(root.x1 - 260, T.y); o.r.frame({}); o.r.frame({ punch: true }); for (let i = 0; i < 14; i++) { o.r.frame({}); calm(o); } for (const b of o.B.bark[k].slice(0, -1)) { b.black = b.gone = true; o.r.platforms.find((q) => q.id === b.id)!.broken = true; }
     let n = 0; while (o.r.p.x < root.x1 - back - 2 && n++ < 90) { o.r.frame({ right: true }); calm(o); } n = 0; while (o.r.p.x < next + 30 && n++ < 90) { o.r.frame({ right: true, punch: n === 1 }); calm(o); } assert.ok(n < 90 && o.r.p.grounded, `branch ${k + 1}, one tap ${back} from its end: he is at ${Math.round(o.r.p.x - root.x1)}`);
   }
@@ -83,20 +90,22 @@ test('NOBODY HANGS AT THE END FOR EVER: the last piece of every branch never tur
 test('IN TWOS, on Normal only: over, and at once under, or the other way round, and last of all three; never before he has had one from each side alone; each finds him on its own branch, with time to turn over between them; a sure hand loses nothing', () => {
   const easy = comes93('easy'), hard = comes93('normal'), gaps = (q: ReadonlyArray<readonly [number, number]>) => q.slice(1).map((a, i) => a[1] - q[i][1]);
   for (const q of [easy.five, easy.alone]) assert.ok(gaps(q).every((g) => g >= 220), 'Easy: one at a time');
-  for (const [q, end] of [[hard.five, T.b4[1]], [hard.alone, T.b5[1]]] as const) {
-    const g = gaps(q), first = g.indexOf(TWO); assert.ok(g.filter((a) => a === TWO).length >= 2); assert.ok(new Set(q.slice(0, first).map((a) => a[0])).size === 2, 'one of each alone, first'); g.forEach((a, i) => { assert.ok(a === TWO || a >= 184); if (a === TWO) assert.notEqual(q[i][0], q[i + 1][0], 'two that come together come on both sides'); });
+  { const met = level93Layout('normal').beats.flatMap((b) => b.emberBranch?.embers ?? []).filter((q) => q.branch < 5); assert.equal(new Set(met.map((q) => q.side)).size, 2, 'he has had one from each side alone, on the branches before'); }
+  for (const [q, end] of [[hard.five, T.b4[1]]] as const) {
+    const g = gaps(q), first = g.indexOf(TWO); assert.ok(g.filter((a) => a === TWO).length >= 2); g.forEach((a, i) => { assert.ok(a === TWO || a >= 184); if (a === TWO) assert.notEqual(q[i][0], q[i + 1][0], 'two that come together come on both sides'); });
     for (const [, at] of q) assert.ok(at + (T.ahead * 215) / (215 + BRANCH.speed) < end - 20, `the one at ${at} finds him past the branch`);
   }
   assert.ok(TWO / 215 >= CLAW.roll + 0.3, `${(TWO / 215).toFixed(2)} s between them`);
   for (const who of ['late', 'child'] as const) { const o = on('normal'), hand = handFor(who); let n = 0; const hp = o.r.p.hp; while (!won(o.r.e as never) && n++ < 30 * 190) o.r.frame(hand(o.r.e as never)); assert.equal(o.B.fires.log.filter((q) => q.what === 'touch').length, 0, who); assert.equal(o.r.p.hp, hp); }
 });
 test('WHERE DO I WAIT: before the second stump the bark is black near it and pale further back; from below two come, one after the other, longer than black holds. By the stump the bark breaks under him, and he drops into their way; nor does it help to go from one black piece to the next: they are too few; on the pale bark both go by; stepping back does not call them again; on Easy it is one', () => {
-  const [S0, S1] = T.stump6, wait = (set: (typeof SETS)[number], how: 'by the stump' | 'pale' | 'black to black') => {
-    const o = on(set), { r, B } = o, hit = () => B.fires.log.filter((q) => q.what === 'touch').length; r.stand(T.b6[0] + 60, T.y); for (let i = 0; i < 100; i++) r.frame({}); const bark = B.bark[9]; assert.ok(bark.some((b) => b.black && b.x1 > S0 - 60) && bark.some((b) => !b.black && b.x1 > S0 - 330 && b.x1 < S0), `${set}: black by it, pale further back, both in sight`); assert.equal(hit(), 0, 'one that burns out half way never gets to him there');
-    const spot = how === 'by the stump' ? S0 - 40 : how === 'pale' ? T.b6[0] + 100 : S0 - 50; let n = 0; while (Math.abs(r.p.x - (S0 - 50)) > 8 && n++ < 120) r.frame({ right: true }); const below = () => B.fires.list.filter((q) => q.spec.side < 0 && q.phase !== 'gone' && !q.past).length; assert.equal(below(), set === 'easy' ? 1 : 2, `${set}`);
+  const [S0, S1] = T.stump5, wait = (set: (typeof SETS)[number], how: 'by the stump' | 'pale' | 'black to black') => {
+    const o = on(set), { r, B } = o; B.row.embers.forEach((q, i) => { if (q.again) (B as unknown as { let: Set<number> }).let.add(i); }); const hit = () => B.fires.log.filter((q) => q.what === 'touch').length; r.stand(S0 - 420, T.y); for (let i = 0; i < 100; i++) r.frame({}); const bark = B.bark[8]; assert.ok(bark.some((b) => b.black && b.x1 > S0 - 60) && bark.some((b) => !b.black && b.x1 > S0 - 330 && b.x1 < S0), `${set}: black by it, pale further back, both in sight`); assert.equal(hit(), 0, 'one that burns out half way never gets to him there');
+    const spot = how === 'by the stump' ? S0 - 40 : how === 'pale' ? S0 - 360 : S0 - 50; let n = 0; while (Math.abs(r.p.x - (S0 - 50)) > 8 && n++ < 120) r.frame({ right: true }); const below = () => B.fires.list.filter((q) => q.spec.side < 0 && q.phase !== 'gone' && !q.past).length; assert.equal(below(), set === 'easy' ? 1 : 2, `${set}`);
     let steps = 0; n = 0; while ((below() || n < 20) && n++ < 260) { const p = r.p, b = bark.find((q) => p.x > q.x0 && p.x < q.x1); let to = spot; if (how === 'black to black' && b && b.stood > 0.4 && bark.some((q) => q.black && !q.gone && q.x1 <= b.x0 + 9)) steps = b.x0 - 34; if (how === 'black to black' && steps) to = steps; r.frame({ left: p.x > to + 6, right: p.x < to - 6 && !p.hanging }); }
     return { hit: hit(), falls: B.log.filter((q) => q.what === 'falls').length, sent: B.fires.log.filter((q) => q.what === 'glow').length, o };
   };
+  // (the insect is not there: it is afraid, and he has come by himself)
   { const w = wait('normal', 'by the stump'); assert.equal(w.falls, 1); assert.ok(w.hit >= 1, 'and what comes below has him'); }
   { const w = wait('normal', 'black to black'); assert.ok(w.falls >= 1 && w.hit >= 1, 'three black pieces hold less long than two take'); }
   for (const set of SETS) {
@@ -105,6 +114,10 @@ test('WHERE DO I WAIT: before the second stump the bark is black near it and pal
     B.respawn(); r.stand(S0 - 230, T.y); for (let i = 0; i < 40; i++) r.frame({}); assert.ok(B.fires.log.filter((q) => q.what === 'glow').length > w.sent, `${set}: put back, they do`);
   }
   assert.ok(BLACK93 > BRANCH.holds.normal, 'longer than black bark holds');
+});
+test('ON EASY THE BURNING BRANCH ASKS: who only holds right does not get by its first ember: it comes again and again, from as far ahead, for nothing; let by once, it comes no more; and he gets off at the far end only by a tap of his own', () => {
+  const o = on('easy'); o.r.stand(T.r3[1] - 40, T.y); const hp = o.r.p.hp; for (let i = 0; i < 30 * 40; i++) o.r.frame({ right: true }); assert.ok(o.r.p.x < T.r4[0], `he is at ${Math.round(o.r.p.x)}`); assert.equal(o.r.p.hp, hp); assert.ok(o.B.fires.log.filter((q) => q.what === 'touch').length >= 3);
+  const q = on('easy'), hand = handFor('child'); q.r.stand(T.r3[1] - 40, T.y); let n = 0; while (q.r.p.x < T.r4[0] + 40 && n++ < 900) q.r.frame(hand(q.r.e as never)); assert.ok(n < 900); assert.equal(q.B.fires.log.filter((k) => k.what === 'touch').length, 0); assert.equal(q.B.fires.log.filter((k) => k.what === 'glow').length, 6, 'each comes once');
 });
 test('three thumbs to the door, both settings; the search player too, with no trap; and the bots; planted: a bot that reads no ember loses far more', () => {
   for (const set of SETS) for (const who of WHO) { if (set === 'normal' && who === 'never') continue; /* (it taps blindly: stickInsect.test.ts) */ const o = on(set), hand = handFor(who); let n = 0; while (!won(o.r.e as never) && n++ < 30 * 190) o.r.frame(hand(o.r.e as never)); assert.ok(won(o.r.e as never), `${set} ${who}: at ${Math.round(o.r.p.x)}`); assert.ok(!o.r.died); }

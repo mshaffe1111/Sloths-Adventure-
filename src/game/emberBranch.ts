@@ -11,11 +11,11 @@ export interface EmberRow {
   /** the lava's top under it all (world y) */
   lava: number;
   /** each ember: which of the level's marked branches, which side, where it comes out and ends, how near he is when it does */
-  embers: Array<{ branch: number; side: 1 | -1; from: number; to: number; ahead: number; /** it glows so much longer before it comes (s): the second of two out of one place */ wait?: number; /** he may step back from it, and it does not set off again as he comes on: once, till he is put back */ once?: true }>;
+  embers: Array<{ branch: number; side: 1 | -1; from: number; to: number; ahead: number; /** it glows so much longer before it comes (s): the second of two out of one place */ wait?: number; /** he may step back from it, and it does not set off again as he comes on: once, till he is put back */ once?: true; /** it asks till he has let it by: as often as it has him it comes again, from as far ahead */ again?: true }>;
   /** this piece of a branch's top falls off by itself, with nobody on it, once it is black and he is so near (px): he has seen it before it can be his */
   falls?: { branch: number; piece: number; near: number };
   /** the flame that drips, high over this place on this floor; and how high */
-  flame?: { x: number; floor: number; up: number };
+  flame?: { x: number; floor: number; up: number; /** the ground ends here: he stops at the brink by himself while there is no way on, and the pot comes out wherever he stands from a little before the flame to there; the flame leans over to him */ edge?: number };
 }
 export const BRANCH = {
   /** an ember's pace (px/s) */
@@ -27,7 +27,7 @@ export const BRANCH = {
   /** the flame drips every so often (s), a drop falls so fast (px/s/s); he stands so near under it (px), still for so long, and the pot is up (s) */
   /** two in a row have had him: the next one glows so much longer (s). With so few hearts left: on Normal each one glows so much longer (s), and none ever stays away (the lead, 12-27: nothing plays itself); on Easy none comes at all, and after three in a row the next one stays away */
   kind: 2, wait: 0.6, lets: 3, spares: 2, few: 0.5,
-  drip: 1.7, drop: 900, under: 34, still: 0.22,
+  drip: 1.7, drop: 900, under: 34, still: 0.22, /** with a brink beyond it: the pot comes out from so far before the flame (px); he stops so far before the brink (px) */ reach: 150, brink: 22,
   /** the pot is this high over his feet (px) */
   pot: 122,
 } as const;
@@ -53,7 +53,7 @@ export const newDrip = (): Drip => ({ t: 0, y: 0, falls: false, still: 0, pot: 0
 /** the flame and the pot. `y` is how far the drop has fallen (px) */
 export function stepDrip(d: Drip, f: NonNullable<EmberRow['flame']>, dt: number, him: { x: number; y: number; vx: number; grounded: boolean }): 'drips' | 'hiss' | 'floor' | null {
   if (d.done) return null;
-  const near = him.grounded && Math.abs(him.x - f.x) < BRANCH.under && Math.abs(him.y - f.floor) < 8;
+  const near = him.grounded && (f.edge ? him.x > f.x - BRANCH.reach && him.x < f.edge : Math.abs(him.x - f.x) < BRANCH.under) && Math.abs(him.y - f.floor) < 8;
   d.still = near && Math.abs(him.vx) < 30 ? d.still + dt : 0;
   d.pot = Math.max(0, Math.min(1, d.pot + (d.still > BRANCH.still ? dt : -dt) * 6));
   d.t += dt;

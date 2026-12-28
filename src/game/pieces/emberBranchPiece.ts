@@ -8,6 +8,7 @@ import { barkOf, BRANCH, emberFire, newDrip, stepBark, stepDrip, thickEnd, type 
 import { branchLeaves, drawEmber, drawGlow, EMBER, Sparks } from '../emberArt.ts';
 import { drawHeroSprite } from '../heroSprite.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+import type { Fire } from '../fireLine.ts';
 import type { Platform } from '../types.ts';
 import { Fires } from './firePiece.ts';
 
@@ -18,7 +19,10 @@ export class EmberBranchPiece implements StagePiece {
   readonly layers: readonly PieceLayer[] = ['world', 'front'];
   /** how many in a row have had him */
   private hits = 0;
-  readonly fires = new Fires((_q, what) => { if (what === 'touch') this.hits++; else if (what === 'past') this.hits = 0; });
+  readonly fires = new Fires((q, what) => { if (what === 'touch') this.hits++; else if (what === 'past') this.hits = 0; const i = this.asks.get(q); if (i === undefined) return; if (what === 'touch') this.near[i] = false; else if (what === 'past') this.let.add(i); });
+  /** the embers that ask till he has let them by: which one each is; and which he has */
+  private readonly asks = new Map<Fire, number>();
+  private readonly let = new Set<number>();
   readonly sparks = new Sparks();
   readonly bark: Bark[][];
   readonly drip = newDrip();
@@ -42,12 +46,12 @@ export class EmberBranchPiece implements StagePiece {
   step(dt: number, host: PieceHost) {
     const p = host.player;
     this.row.embers.forEach((q, i) => {
-      const d = q.from - p.x, near = d > 0 && d <= q.ahead;
+      const mine = !!q.again && !this.let.has(i), r = this.roots[q.branch], from = mine && p.x > r.x0 - 40 && p.x < r.x1 - 200 ? Math.max(q.from, Math.min(p.x + q.ahead - 20, (r.stumps?.find((k) => k.x0 > p.x)?.x0 ?? Infinity) - 20)) : q.from, d = from - p.x, near = d > (mine ? 200 : 0) && d <= q.ahead;
       if (near && !this.near[i]) {
         // (those on their way are counted as hits)
         const few = p.hp - this.fires.list.filter((k) => k.phase !== 'gone' && !k.past).length <= BRANCH.spares, wait = (this.hits >= BRANCH.kind ? BRANCH.wait : 0) + (few ? BRANCH.few : 0) + (q.wait ?? 0);
-        if (host.easy && few) { /* (none for him) */ } else if (host.easy && this.hits >= BRANCH.lets) this.hits = 0;
-        else { this.fires.send({ ...emberFire(q, this.roots[q.branch]), side: q.side, ...(wait ? { wait } : {}) }, host); host.moment?.(BRANCH_MOMENTS.ember); }
+        if (host.easy && few && !mine) { /* (none for him) */ } else if (host.easy && this.hits >= BRANCH.lets && !mine) this.hits = 0;
+        else { const f = this.fires.send({ ...emberFire({ ...q, from }, r), side: q.side, ...(wait ? { wait } : {}) }, host); if (mine) this.asks.set(f, i); host.moment?.(BRANCH_MOMENTS.ember); }
       }
       this.near[i] = near || (!!q.once && this.near[i]);
     });
@@ -72,21 +76,28 @@ export class EmberBranchPiece implements StagePiece {
     }
     for (let i = this.crumbs.length - 1; i >= 0; i--) { const c = this.crumbs[i]; c.v += 1500 * dt; c.y += c.v * dt; if (c.y > this.row.lava) this.crumbs.splice(i, 1); }
     if (this.since >= 0) { this.since += dt; if (this.since > 0.7) this.drip.pot = Math.max(0, this.drip.pot - dt * 5); } // (and he puts the pot away)
-    const f = this.row.flame, ev = f ? stepDrip(this.drip, f, dt, p) : null;
+    const f = this.row.flame, ev = f ? stepDrip(this.drip, f, dt, p) : null; if (f && !this.drip.done) this.lean += ((f.edge && this.drip.pot > 0 ? Math.max(-BRANCH.reach, Math.min(BRANCH.reach, p.x - f.x)) : 0) - this.lean) * Math.min(1, dt * 7);
     if (f && ev) {
       this.note(ev, f.x, host);
-      if (ev === 'hiss') { this.since = 0; this.say('hiss', () => sound.playHiss(1)); this.sparks.burst(f.x, f.floor - BRANCH.pot, 12, 120, true, 1); host.moment?.(BRANCH_MOMENTS.hiss); }
-      else if (ev === 'floor') { this.say('floor', () => sound.playHiss(0)); this.sparks.burst(f.x, f.floor - 4, 6, 110); }
+      if (ev === 'hiss') { this.since = 0; this.say('hiss', () => sound.playHiss(1)); this.sparks.burst(f.x + this.lean, f.floor - BRANCH.pot, 12, 120, true, 1); host.moment?.(BRANCH_MOMENTS.hiss); }
+      else if (ev === 'floor') { this.say('floor', () => sound.playHiss(0)); this.sparks.burst(f.x + this.lean, f.floor - 4, 6, 110); }
     }
   }
   /** the top of the branch he is on or under (px) */
   private high(x: number): number { return this.roots.filter((r) => x > r.x0 - 60 && x < r.x1 + 60).reduce((m, r) => Math.min(m, r.y), Infinity); }
   hurts() { return this.fires.hurts(); }
-  /** the way on is shut by the flame till it is out */
-  rock(host: PieceHost) { const f = this.row.flame, p = host.player; if (f && !this.drip.done && p.x > f.x + 46 && p.x < f.x + 200 && p.y > f.floor - 300) { p.x = f.x + 46; if (p.vx > 0) p.vx = 0; } }
+  /** nothing unseen stops him: he walks to the very brink, and there he stops by himself, as long as there is no way on (with no brink laid: the flame shuts the way) */
+  rock(host: PieceHost) {
+    const f = this.row.flame, p = host.player; if (!f || (!f.edge && this.drip.done) || p.y < f.floor - 300) return;
+    // (as long as nothing lies there to carry him: after the hiss somebody has to come down first)
+    if (f.edge) { const e = f.edge - BRANCH.brink; if (p.x > e && p.x < f.edge + 30 && host.platforms.some((q) => !q.broken && Math.abs(q.y - f.floor) < 6 && q.x > f.edge! - 4 && q.x < f.edge! + 30)) return; if (p.grounded && Math.abs(p.y - f.floor) < 8 && p.x > e && p.x < f.edge + 30) { p.x = e; if (p.vx > 0) p.vx = 0; } }
+    else if (p.x > f.x + 46 && p.x < f.x + 200) { p.x = f.x + 46; if (p.vx > 0) p.vx = 0; }
+  }
+  /** how far the flame leans over to him who stands near it (px) */
+  private lean = 0;
   guideDangers(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) { this.fires.guideDangers(out); }
   /** put back: the bark is whole again (a required piece is whole again), and no ember of before is in the air */
-  respawn() { this.fires.clear(); this.near.fill(false); this.crumbs.length = 0; for (const list of this.bark) for (const b of list) { Object.assign(b, { black: false, stood: 0, gone: false }); const f = this.plats.get(b.id); if (f) f.broken = false; } }
+  respawn() { this.asks.clear(); this.fires.clear(); this.near.fill(false); this.crumbs.length = 0; for (const list of this.bark) for (const b of list) { Object.assign(b, { black: false, stood: 0, gone: false }); const f = this.plats.get(b.id); if (f) f.broken = false; } }
 
   /** still under the flame: the pot up over his head */
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
@@ -104,8 +115,8 @@ export class EmberBranchPiece implements StagePiece {
       this.fires.drawOver(ctx, host); this.sparks.draw(ctx);
       const f = this.row.flame;
       if (f && f.x > x0 && f.x < x1) {
-        if (!this.drip.done) { const y = f.floor - f.up; drawGlow(ctx, f.x, y, 60, 0.8); drawEmber(ctx, f.x, y, 15 - 4 * Math.min(1, this.drip.falls ? 1 : 0), 0, 0, t, 1); if (this.drip.falls) drawEmber(ctx, f.x, y + this.drip.y, 8, 0, 300, t, 0.9); }
-        else if (this.since < 2.4) { const u = this.since / 2.4, r = 9 + 15 * u; ctx.fillStyle = `rgba(205, 203, 210, ${(0.75 * (1 - u)).toFixed(2)})`; for (const [dx, dy, k] of [[0, 0, 1], [13, 5, 0.7], [-12, 4, 0.75]] as const) { ctx.beginPath(); ctx.arc(f.x + 34 + dx * (0.6 + u), f.floor - f.up + 20 - 34 * u + dy, r * k, 0, Math.PI * 2); ctx.fill(); } }
+        if (!this.drip.done) { const y = f.floor - f.up; const fx = f.x + 0.45 * this.lean; drawGlow(ctx, fx, y, 60, 0.8); drawEmber(ctx, fx, y, 15 - 4 * Math.min(1, this.drip.falls ? 1 : 0), 0, 0, t, 1); if (this.drip.falls) drawEmber(ctx, fx + 0.55 * this.lean * Math.min(1, this.drip.y / (f.up - BRANCH.pot)), y + this.drip.y, 8, 0, 300, t, 0.9); }
+        else if (this.since < 2.4) { const u = this.since / 2.4, r = 9 + 15 * u; ctx.fillStyle = `rgba(205, 203, 210, ${(0.75 * (1 - u)).toFixed(2)})`; for (const [dx, dy, k] of [[0, 0, 1], [13, 5, 0.7], [-12, 4, 0.75]] as const) { ctx.beginPath(); ctx.arc(f.x + this.lean + 34 + dx * (0.6 + u), f.floor - f.up + 20 - 34 * u + dy, r * k, 0, Math.PI * 2); ctx.fill(); } }
       }
       return;
     }

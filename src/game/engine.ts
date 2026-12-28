@@ -7289,7 +7289,7 @@ export class GameEngine {
         const pad = { dir: ((inp.right ? 1 : 0) - (inp.left ? 1 : 0)) as -1 | 0 | 1, down: inp.down };
         // [ENG-W9FIRE] (he ran out past a branch's end with another branch right under him: he comes down on that one, his claws do not take him back)
         const lands = (r: ClawRoot) => !!r.tap && (p.x > r.x1 || p.x < r.x0) && this.clawRoots.some((q) => q.tap && q.y > r.y + 60 && q.y < r.y + 220 && p.x > q.x0 && p.x < q.x1);
-        for (const r of this.clawRoots) if ((r.id !== this.clawOff.root || this.clawOff.t <= 0) && !lands(r) && (this.claw = clawCatch(r, from, p, pad))) break;
+        for (const r of this.clawRoots) if (!r.off /* [ENG-W9FIRE] (it is hidden, or on its way: no claws in what is not there) */ && (r.id !== this.clawOff.root || this.clawOff.t <= 0) && !lands(r) && (this.claw = clawCatch(r, from, p, pad))) break;
         // (Dot's line about it goes as he does it: hanging, he never stands past its spot)
         if (this.claw) this.waterDid(this.clawOff.t === Infinity ? 'claw-next' : 'claw-catch');
         const held = this.claw && this.clawRoots.find((r) => r.id === this.claw!.root);

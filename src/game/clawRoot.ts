@@ -62,6 +62,8 @@ export interface ClawRoot {
    *  trunk that goes up out of the picture (solid too: no way past on top). `from` and `trunk` may both be given */
   from?: 'left' | 'right' | 'both';
   trunk?: { x0: number; x1: number };
+  /** [ENG-W9FIRE] now, while he plays: it is hidden, or on its way: nothing to catch (one that is somebody, stickInsect.ts) */
+  off?: boolean;
   /** or, high in a climb, that end GROWS OUT of what stands right beside it: a stilt (StiltRoot), or the side of a big solid root or a bank. Nothing solid is
    *  added over or under it, so it cuts no storey */
   grows?: 'left' | 'right' | 'both';
