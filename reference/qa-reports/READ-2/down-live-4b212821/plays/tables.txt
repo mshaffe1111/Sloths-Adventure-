@@ -1,0 +1,96 @@
+== on the ground, 1-7 (x 300), upright: ms from thumb down to the duck / how long he stays down, 3 tries each
+right 60 px quick, lifted at once          first answer (ms) / lasts (ms): [(None, 0), (None, 0), (None, 0)]
+right 46 px quick, lifted at once          first answer (ms) / lasts (ms): [(None, 0), (None, 0), (None, 0)]
+right 60 px quick, held 0.2 s              first answer (ms) / lasts (ms): [(255, 85), (102, 255), (238, 102)]
+right 40 px, held 0.4 s                    first answer (ms) / lasts (ms): [(None, 0), (None, 0), (None, 0)]
+left 60 px quick, lifted at once           first answer (ms) / lasts (ms): [(119, 34), (102, 68), (119, 34)]
+left 60 px quick, held 0.2 s               first answer (ms) / lasts (ms): [(102, 272), (136, 221), (119, 238)]
+left 40 px, held 0.2 s                     first answer (ms) / lasts (ms): [(None, 0), (None, 0), (None, 0)]
+2nd thumb 60 px, held 0.3 s, 1st steers    first answer (ms) / lasts (ms): [(None, 0), (None, 0), (None, 0)]
+2nd thumb 90 px, held 0.3 s, 1st steers    first answer (ms) / lasts (ms): [(85, 391), (102, 340), (85, 374)]
+clean right 90 px in 0.05 s, held 0.4 s    first answer (ms) / lasts (ms): [(51, 425), (68, 408), (68, 425)]
+
+== rope, 3-5, upright: ms till he has let go, px fallen
+right 60 px quick, lifted at once          goes down after ms, by px: [(None, 0), (None, 0), (None, 0)]
+right 46 px quick, lifted at once          goes down after ms, by px: [(None, 0), (None, 0), (None, 0)]
+right 60 px quick, held 0.2 s              goes down after ms, by px: [(306, 42), (289, 42), (306, 42)]
+right 40 px, held 0.4 s                    goes down after ms, by px: [(None, 0), (None, 0), (None, 0)]
+left 60 px quick, lifted at once           goes down after ms, by px: [(153, 42), (153, 42), (153, 42)]
+left 60 px quick, held 0.2 s               goes down after ms, by px: [(170, 42), (136, 42), (153, 42)]
+left 40 px, held 0.2 s                     goes down after ms, by px: [(None, 0), (None, 0), (None, 0)]
+2nd thumb 60 px, held 0.3 s, 1st steers    goes down after ms, by px: [(None, -11), (None, -11), (None, -11)]
+2nd thumb 90 px, held 0.3 s, 1st steers    goes down after ms, by px: [(153, 42), (136, 42), (136, 42)]
+clean right 90 px in 0.05 s, held 0.4 s    goes down after ms, by px: [(102, 42), (85, 42), (102, 42)]
+
+== rope, 3-5, sideways
+right 60 px quick, lifted at once          goes down after ms, by px: [(None, 0), (None, 0), (None, 0)]
+right 46 px quick, lifted at once          goes down after ms, by px: [(None, 0), (None, 0), (None, 0)]
+right 60 px quick, held 0.2 s              goes down after ms, by px: [(306, 42), (136, 42), (289, 42)]
+right 40 px, held 0.4 s                    goes down after ms, by px: [(None, 0), (None, 0), (None, 0)]
+left 60 px quick, lifted at once           goes down after ms, by px: [(136, 42), (153, 42), (153, 42)]
+left 60 px quick, held 0.2 s               goes down after ms, by px: [(153, 42), (136, 42), (153, 42)]
+left 40 px, held 0.2 s                     goes down after ms, by px: [(None, 0), (None, 0), (None, 0)]
+2nd thumb 60 px, held 0.3 s, 1st steers    goes down after ms, by px: [(None, -11), (None, -11), (None, -11)]
+2nd thumb 90 px, held 0.3 s, 1st steers    goes down after ms, by px: [(136, 42), (136, 42), (119, 42)]
+clean right 90 px in 0.05 s, held 0.4 s    goes down after ms, by px: [(68, 42), (85, 42), (102, 42)]
+
+== hanging across a gap, 8-7, upright
+right 60 px quick, lifted at once          goes down after ms, by px: [(None, 0), (None, 0), (None, 0)]
+right 46 px quick, lifted at once          goes down after ms, by px: [(None, 0), (None, 0), (None, 0)]
+right 60 px quick, held 0.2 s              goes down after ms, by px: [(272, 144), (289, 144), (272, 144)]
+right 40 px, held 0.4 s                    goes down after ms, by px: [(None, 0), (None, 0), (None, 0)]
+left 60 px quick, lifted at once           goes down after ms, by px: [(170, 144), (136, 144), (136, 144)]
+left 60 px quick, held 0.2 s               goes down after ms, by px: [(153, 144), (153, 144), (153, 144)]
+left 40 px, held 0.2 s                     goes down after ms, by px: [(None, 0), (None, 0), (None, 0)]
+2nd thumb 60 px, held 0.3 s, 1st steers    goes down after ms, by px: [(None, -6), (None, -6), (None, -6)]
+2nd thumb 90 px, held 0.3 s, 1st steers    goes down after ms, by px: [(136, 144), (119, 144), (136, 144)]
+clean right 90 px in 0.05 s, held 0.4 s    goes down after ms, by px: [(85, 144), (85, 144), (85, 144)]
+
+== on a vine, 1-4, upright: ms till he slides down, px
+right 60 px quick, lifted at once          goes down after ms, by px: [(68, 22), (34, 29), (51, 22)]
+right 46 px quick, lifted at once          goes down after ms, by px: [(68, 22), (51, 22), (51, 22)]
+right 60 px quick, held 0.2 s              goes down after ms, by px: [(51, 47), (51, 66), (34, 40)]
+right 40 px, held 0.4 s                    goes down after ms, by px: [(68, 81), (68, 81), (51, 81)]
+left 60 px quick, lifted at once           goes down after ms, by px: [(34, 22), (34, 29), (34, 29)]
+left 60 px quick, held 0.2 s               goes down after ms, by px: [(68, 40), (51, 66), (51, 47)]
+left 40 px, held 0.2 s                     goes down after ms, by px: [(68, 59), (68, 47), (68, 66)]
+2nd thumb 60 px, held 0.3 s, 1st steers    goes down after ms, by px: [(102, 40), (119, 50), (663, 95)]
+2nd thumb 90 px, held 0.3 s, 1st steers    goes down after ms, by px: [(102, 57), (119, 50), (85, 57)]
+clean right 90 px in 0.05 s, held 0.4 s    goes down after ms, by px: [(17, 95), (34, 81), (17, 81)]
+
+== in the air, 1-7 (dropped from high), upright: ms till he dives / how long
+air right 60 px quick, lifted at once          [(None, 0), (None, 0), (None, 0)]
+air right 46 px quick, lifted at once          [(None, 0), (None, 0), (None, 0)]
+air right 60 px quick, held 0.2 s              [(238, 102), (255, 85), (221, 119)]
+air right 40 px, held 0.4 s                    [(None, 0), (None, 0), (None, 0)]
+air left 60 px quick, lifted at once           [(85, 68), (85, 68), (85, 68)]
+air left 60 px quick, held 0.2 s               [(102, 238), (85, 255), (102, 238)]
+air left 40 px, held 0.2 s                     [(None, 0), (None, 0), (None, 0)]
+air 2nd thumb 60 px, held 0.3 s, 1st steers    [(None, 0), (None, 0), (None, 0)]
+air 2nd thumb 90 px, held 0.3 s, 1st steers    [(85, 357), (68, 374), (85, 357)]
+air clean right 90 px in 0.05 s, held 0.4 s    [(34, 442), (51, 425), (34, 442)]
+
+== at the cloth he creeps under, 5-6, upright: ms till he is down / how long
+cloth right 60 px quick, lifted at once          [(None, 0), (None, 0), (None, 0)]
+cloth right 46 px quick, lifted at once          [(None, 0), (None, 0), (None, 0)]
+cloth right 60 px quick, held 0.2 s              [(221, 119), (272, 68), (255, 102)]
+cloth right 40 px, held 0.4 s                    [(238, 323), (255, 289), (255, 306)]
+cloth left 60 px quick, lifted at once           [(102, 51), (85, 68), (85, 85)]
+cloth left 60 px quick, held 0.2 s               [(102, 255), (102, 238), (85, 272)]
+cloth left 40 px, held 0.2 s                     [(136, 238), (119, 221), (119, 238)]
+cloth 2nd thumb 60 px, held 0.3 s, 1st steers    [(None, 0), (None, 0), (None, 0)]
+cloth 2nd thumb 90 px, held 0.3 s, 1st steers    [(85, 714), (102, 697), (102, 697)]
+cloth clean right 90 px in 0.05 s, held 0.4 s    [(51, 425), (51, 442), (68, 425)]
+
+== the third club in 7-4, upright: thumb down 0.5 s and 0.3 s before the club, 2 tries each
+no press ['HIT', 'HIT']
+right 60 px quick, lifted at once          {500: ['HIT', 'HIT'], 300: ['HIT', 'HIT']}
+right 46 px quick, lifted at once          {500: ['HIT', 'HIT'], 300: ['HIT', 'HIT']}
+right 60 px quick, held 0.2 s              {500: ['HIT', 'HIT'], 300: ['ok', 'ok']}
+right 40 px, held 0.4 s                    {500: ['ok', 'ok'], 300: ['ok', 'ok']}
+left 60 px quick, lifted at once           {500: ['HIT', 'HIT'], 300: ['HIT', 'HIT']}
+left 60 px quick, held 0.2 s               {500: ['HIT', 'HIT'], 300: ['ok', 'ok']}
+left 40 px, held 0.2 s                     {500: ['HIT', 'HIT'], 300: ['ok', 'ok']}
+2nd thumb 60 px, held 0.3 s, 1st steers    {500: ['HIT', 'HIT'], 300: ['HIT', 'ok']}
+2nd thumb 90 px, held 0.3 s, 1st steers    {500: ['HIT', 'HIT'], 300: ['ok', 'ok']}
+clean right 90 px in 0.05 s, held 0.4 s    {500: ['HIT', 'HIT'], 300: ['ok', 'ok']}
