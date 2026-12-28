@@ -65,11 +65,11 @@ export function drawFlare(ctx: G, q: { t: number; burns: boolean }, x: number, f
 /** QUICK! crust that grows back: thin warm teeth come in from both rims of a hole, further and further, and shiver in its last second; what has grown shut is thin, cracked and warm from inside, and gives
  *  under him. Never flat black: black and flat holds, everywhere in World 9 (the lead, 12-26) */
 export function drawGrown(ctx: G, row: RiseRow, ys: readonly number[], run: RiseRun, easy: boolean, tread: number, at: number, t: number): void {
-  const life = easy ? HEAL.openEasy : HEAL.open;
+  const life = (easy ? HEAL.openEasy : HEAL.open) + run.grace;
   for (let f = 1; f < ys.length; f++) {
-    if (!healsAt(row, f)) continue;
     const c = run.holes[f], w = run.weak[f], Y = ys[f];
     if (c >= 0) {
+      if (!healsAt(row, f)) continue;
       const u = Math.max(0, Math.min(1, run.age[f] / life)), m = row.x + (c + 0.5) * RISE.w, late = run.age[f] > life - 1 ? 2 * Math.sin(t * 40) : 0, len = 6 + 40 * u;
       ctx.fillStyle = C.grown; ctx.strokeStyle = C.warm; ctx.lineWidth = 2;
       for (const d of [-1, 1]) { const a = m + (d * RISE.hole) / 2; ctx.beginPath(); ctx.moveTo(a, Y + 2); ctx.lineTo(a - d * len, Y + 7 + late); ctx.lineTo(a - d * len * 0.55, Y + 13); ctx.lineTo(a - d * len * 0.86, Y + 19 - late); ctx.lineTo(a - d * len * 0.4, Y + 24); ctx.lineTo(a, Y + 28); ctx.closePath(); ctx.fill(); ctx.stroke(); }

@@ -40,6 +40,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
   const shot = async (what) => { await page.screenshot({ path: path.join(out, `${name}-${String(++n).padStart(2, '0')}-${what}.png`) }); };
   const got = new Set(), once = async (what) => { if (!got.has(what)) { got.add(what); await shot(what); } };
   const wait = (ms) => page.waitForTimeout(ms), mid = (c) => (c + 0.5) * 140;
+  let split = () => {};
   try {
     await page.goto(`http://127.0.0.1:${srv.address().port}/`);
     if (way) { await page.getByRole('button', { name: 'Switch' }).click(); await page.getByRole('button', { name: { one: 'One chimney', two: 'Which two?', ask: 'Where? Ask up there', quick: 'Quick!', down: 'Down to go up', friend: 'Who can?', copy: 'He copies me', rest: 'The rest', chick: 'Who first?', last: 'The last one', mirror: 'And no middle' }[way] }).click(); await page.waitForTimeout(200); }
@@ -50,6 +51,8 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
     const ends = (f) => q.ups[f - 1] >= 300 || /^p+$/.test(q.cells[f - 1]), section = (f) => { let roof = f + 1, base = f; while (roof < top && !ends(roof)) roof++; while (base > 0 && !ends(base)) base--; return { base, roof }; };
     // (each question by itself: when he first stood on its floor, and how much of what happened till then)
     const marks = [{ t: t0, n: q.log.length, f: 0 }]; let hpWas = q.hp, own = 0; const eager = new Map(), told = new Map();
+    // (where the seconds go, room by room; also of a play that never got out)
+    split = () => { const ev = (a, b, w) => q.log.slice(a.n, b.n).filter((k) => k === w).length; marks.push({ t: q.t, n: q.log.length, f: q.at }); for (let i = 1; i < marks.length; i++) { const a = marks[i - 1], b = marks[i], roof = section(a.f).roof, r = section(a.f).base === a.f ? roof : b.f; if (b.t - a.t > 0.5) console.log(`  ${name} floors ${a.f}-${r}${b.f < r ? ` (still at ${b.f})` : ''} ${q.cells[r - 1]}: ${(b.t - a.t).toFixed(0)} s, holes ${ev(a, b, 'hole')}, thrown ${ev(a, b, 'thrown')}, bumps ${ev(a, b, 'bump')}, fell ${ev(a, b, 'fell')}, grew shut ${ev(a, b, 'heals')}, sat ${ev(a, b, 'sits')}, helped ${ev(a, b, 'kind')}`); } };
     let looks = 0, outside = 0, worst = 0, dir = 1, still = 0, lastX = q.x, lastY = q.y, lastT = q.t, longest = 0, was = q.log.length, first = NaN, secs = [];
     for (const end = Date.now() + cap * 1000; ; await wait(16)) {
       q = await S();
@@ -163,10 +166,9 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
     if (!way) { await wait(400); await shot('waves'); }
     q = await S();
 console.log(`${name}, hand ${hand}${q.easy ? ', Easy' : ''}: up in ${(q.t - t0).toFixed(1)} s; holes ${q.log.filter((w) => w === 'hole').length}, floated ${q.log.filter((w) => w === 'floats').length}, thrown at ${secs.join(', ')} s, fell ${q.log.filter((w) => w === 'fell').length}, sat in the heat ${q.log.filter((w) => w === 'sits').length}, petals ${q.petals}, helped ${q.kind}, out of the picture ${outside} of ${looks} looks (${Math.round(worst)} px), ${eager.size ? `flicks into a stop, off the ground after: ${[...eager].map((e) => e.join(' ')).join(', ')}; ` : ''}hearts lost ${hp - q.hp}; longest still ${longest.toFixed(1)} s; the view ${Math.round(q.view.w)} x ${Math.round(q.view.h)}`);
-    marks.push({ t: q.t, n: q.log.length, f: top }); const ev = (a, b, w) => q.log.slice(a.n, b.n).filter((k) => k === w).length;
     if (argv.includes('--log')) console.log(`  ${name}: ` + (await page.evaluate(() => window.__toy.engine().pieces.find((q) => q.kind === 'rise').log.filter((q) => q.what !== 'petal').map((q) => `${q.t.toFixed(1)}${q.what}${q.f}.${q.c}`).join(' '))));
-    if (argv.includes('--split')) for (let i = 1; i < marks.length; i++) { const a = marks[i - 1], b = marks[i]; if (b.f > a.f) console.log(`  ${name} floors ${a.f}-${b.f} ${q.cells[b.f - 1]}: ${(b.t - a.t).toFixed(0)} s, holes ${ev(a, b, 'hole')}, thrown ${ev(a, b, 'thrown')}, bumps ${ev(a, b, 'bump')}, fell ${ev(a, b, 'fell')}, grew shut ${ev(a, b, 'heals')}, helped ${ev(a, b, 'kind')}`); }
-  } catch (e) { bad++; console.log(`FAIL ${e.message}`); await shot('fail'); }
+    if (argv.includes('--split')) split();
+  } catch (e) { bad++; console.log(`FAIL ${e.message}`); if (argv.includes('--split')) split(); await shot('fail'); }
   if (errs.length) { bad++; console.log(`${name}: page errors: ${errs.slice(0, 3).join(' | ')}`); }
   await ctx.close();
 }));

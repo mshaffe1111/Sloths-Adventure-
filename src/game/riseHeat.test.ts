@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { DT, type RealPlay } from './realPlay.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { RISE_TOY, RISE_WAYS, riseLayout } from './direct/riseHarness.ts';
-import { ASK, BREATH, breathAt, FLARE, noMiddle, SLIP, HEAL, hiddenIn, WALL_W, breakAt, breaks, linesOf, lineFor, newRise, noThree, openAt, overIt, RISE, riseFaults, riseYs, sectionOf, stepRise, type RiseRow } from './riseHeat.ts';
+import { ASK, COPY, fullOf, BREATH, breathAt, FLARE, noMiddle, SLIP, HEAL, hiddenIn, WALL_W, breakAt, breaks, linesOf, lineFor, newRise, noThree, openAt, overIt, RISE, riseFaults, riseYs, sectionOf, stepRise, type RiseRow } from './riseHeat.ts';
 import type { RisePiece } from './pieces/risePiece.ts';
 
 type Set = 'normal' | 'easy';
@@ -301,6 +301,30 @@ test('EVERY WAY SHUT on the floor he is on: the weak place shivers and gives by 
   for (const set of ['normal', 'easy'] as const) for (const f of [1, 2]) {
     const { r, R, mid } = play('grows', set); breakAt(R.run, 1, 2); breakAt(R.run, 2, 2); r.stand(mid(0), R.ys[f]); wait(r, (set === 'easy' ? HEAL.openEasy : HEAL.open) + 0.6); assert.equal(R.run.holes[f], -1); assert.ok(r.p.grounded);
     assert.ok(!until(r, 1.5, () => R.run.holes[f] >= 0)); assert.ok(until(r, HEAL.alone, () => R.run.holes[f] === 2), `${set}, floor ${f}`);
+  }
+});
+test('NEVER SHUT IN, in no room: three holes in one line under a solid roof shut the lowest; he sinks back on to it, and whoever only stands there gets down to the ground in time (READ-2, 12-27)', () => {
+  for (const set of ['normal', 'easy'] as const) for (const [way, c] of [['mirror', 0], ['two', 1], ['one', 0]] as const) {
+    const { r, R, mid } = play(way, set); breakAt(R.run, 1, c); breakAt(R.run, 2, c); breakAt(R.run, 3, c); r.stand(mid(c), R.ys[1]); r.frame({}); assert.equal(R.run.holes[1], -1, 'the lowest has shut'); assert.equal(R.run.weak[1], c, 'and is weak there');
+    R.run.cold = c; let t = 0; for (; t < 8 && !(r.p.grounded && Math.abs(r.p.y - R.ys[0]) < 2); t += DT) { R.run.cold = c; r.frame({}); } assert.ok(t < HEAL.alone + 2, `${way}, ${set}: down after ${t.toFixed(1)} s`);
+    // (and whatever else shut it)
+    R.run.holes.fill(-1); R.run.weak.fill(-1); R.run.shuts = []; r.stand(mid(1), R.ys[1]); r.frame({}); assert.ok(until(r, HEAL.alone + 0.5, () => R.run.holes[1] >= 0), `${way}: it gives`);
+  }
+});
+test('A SLOW THUMB: each hole that grew shut on him keeps the next open longer; crust that breathes warns 0.9 s and stays after two falls through it; in the mirror his line waits a second longer after two tries; dropped to the landing and back his tries still count', () => {
+  assert.ok(BREATH.warns >= 0.9 && HEAL.more >= 1);
+  for (const set of ['normal', 'easy'] as const) {
+    { const { r, R, mid } = play('grows', set), life = set === 'easy' ? HEAL.openEasy : HEAL.open, open = () => { breakAt(R.run, 1, 2); let t = 0; for (; t < 20 && R.run.holes[1] >= 0; t += DT) { calm(R); r.p.x = mid(0); r.frame({}); } return t; }; r.stand(mid(0), R.ys[0]); wait(r, 0.2);
+      const all = [1, 2, 3, 4, 5, 6, 7].map(open); all.forEach((t, i) => assert.ok(Math.abs(t - life - Math.min(HEAL.most, i * HEAL.more)) < 0.15, `${set}: ${all.map((q) => q.toFixed(1))}`)); }
+    { const { r, R, mid } = play('quick', set), falls = () => R.log.filter((q) => q.what === 'fell').length; for (let k = 0; k < BREATH.stays; k++) { r.stand(mid(1), R.ys[1]); assert.ok(until(r, 6, () => falls() > k), `fall ${k + 1}`); wait(r, 0.3); } r.stand(mid(1), R.ys[1]); wait(r, 9); assert.ok(r.p.grounded && Math.abs(r.p.y - R.ys[1]) < 2, `${set}: it bears him now`); }
+    { const { r, R, mid } = play('copy', set), fill = () => { R.run.since = 0; let t = 0; while (t < 5 && fullOf(R.run, set === 'easy') < 1) { r.frame({}); t += DT; } return t; }; r.stand(mid(1), R.ys[0]); wait(r, 0.2); breakAt(R.run, 1, 1); const before = fill(); (R as unknown as { miss(n: number): void }).miss(COPY.tries); const after = fill(); assert.ok(Math.abs(after - before - COPY.waits) < 0.1, `${before.toFixed(2)} ${after.toFixed(2)}`); }
+    { const { r, R, mid } = play('rest', set), k = R as unknown as { short: number; miss(n: number): void }; r.stand(mid(1), R.ys[4]); wait(r, 0.2); k.miss(1.5); r.stand(mid(1), R.ys[3]); wait(r, 0.3); r.stand(mid(1), R.ys[4]); wait(r, 0.3); assert.ok(k.short >= 1.5, 'not forgotten'); }
+  }
+});
+test('THE RUSH TAKES HIM TO ITS MIDDLE: whoever walks into his line with the thumb held, from either side and either floor, is up through a roof that is open over it, and never knocks on its rim', () => {
+  for (const set of ['normal', 'easy'] as const) for (const from of [0, 1]) for (const side of [-1, 1]) for (let d = 40; d <= 130; d += 10) {
+    const { r, R, mid } = play('copy', set); breakAt(R.run, 1, 1); breakAt(R.run, 2, 1); R.run.holes[3] = 1; R.run.above = 3; R.run.since = 9; r.stand(mid(1) + side * d, R.ys[from]);
+    assert.ok(until(r, 4, () => R.log.some((q) => q.what === 'cheer' || q.what === 'bump'), { left: side > 0, right: side < 0 })); assert.ok(!R.log.some((q) => q.what === 'bump'), `${set}: from floor ${from}, ${side * d} px off: his head`);
   }
 });
 test('ONE ROOF A THROW, though somebody else had opened it: he lands on it, with his cheer, and no crust over it is touched', () => {
