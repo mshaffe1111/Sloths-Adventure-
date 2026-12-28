@@ -300,7 +300,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
   9: {
     stages: {
       // (on the balcony of the climb's rest, both settings, out of the heat: directLevel92.test.ts holds the balcony there)
-      2: { at: { x0: 300, x1: 656, y0: 4355, y1: 4445 }, who: 'Dot', text: 'I\'m a small bird. That was a large oven. Write that down.' },
+      2: { at: { x0: 300, x1: 656, y0: 4415, y1: 4505 }, who: 'Dot', text: 'I\'m a small bird. That was a large oven. Write that down.' },
       3: pokey('half', 'It\'s so hot Dot has stopped glowing and started sweating. I didn\'t know birds could do that.'),
       4: dot('start', 'When he says "Visitor," don\'t answer. When he says "Intruder," really don\'t answer.'),
       // (she mothers him, and catches herself: the confession at the foot of the mountain explains it)

@@ -14,7 +14,7 @@ import { validateStage } from './levelCheck.ts';
 import { seenAfter } from './pieces/index.ts';
 import type { RisePiece } from './pieces/risePiece.ts';
 import { levelConfig, RealPlay } from './realPlay.ts';
-import { riseYs, type RiseRow } from './riseHeat.ts';
+import { RISE, riseYs, type RiseRow } from './riseHeat.ts';
 import { riseRides } from './riseReach.ts';
 import { stageBackdropStem } from './stageBackdrops.ts';
 import { generateStage } from './stageGenerator.ts';
@@ -44,7 +44,7 @@ test("her line about the oven belongs to the balcony: every floor out there lies
 const open = (s: 'normal' | 'easy', f: number, x: number) => { setDifficulty(s); const r = new RealPlay(ID, 1), R = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'rise') as unknown as RisePiece; for (let k = 0; k < 10; k++) r.frame({}); Object.assign(r.p, { x, y: R.ys[f], vx: 0, vy: 0, grounded: true }); for (let k = 0; k < 6; k++) r.frame({}); return { r, R, got: () => !(r.e as unknown as { collectibles: Array<{ findId?: string; collected?: boolean }> }).collectibles.some((q) => q.findId === 'w9_note' && !q.collected) }; };
 test("World 9's note lies under the ocelot's window: he walks to it on the floor there and has it by touching it, no heart lost, and may stand by it as long as he likes and still gets on", () => {
   for (const s of SETS) {
-    const row = rowOf(s), F = row.seat! - 1, note = LEVEL_92.layouts[0][s].beats[0].finds![0]; assert.equal(note.floor, riseYs(row)[F]); assert.equal(seenAfter((new RealPlay(ID, 1).e as unknown as { pieces: StagePiece[] }).pieces), 'world', 'and is drawn over the wall behind it'); assert.ok(/^tp+$/.test(row.floors[F - 1].cells), 'the only way through that floor is at its left end, and the note at its right');
+    const row = rowOf(s), F = row.seat! - 1, note = LEVEL_92.layouts[0][s].beats[0].finds![0]; assert.equal(note.floor, riseYs(row)[F]); assert.equal(seenAfter((new RealPlay(ID, 1).e as unknown as { pieces: StagePiece[] }).pieces), 'world', 'and is drawn over the wall behind it'); assert.ok(/^tp+$/.test(row.floors[F - 1].cells), 'the only way through that floor is at its left end'); assert.ok(note.x > row.x + RISE.w + 60 && note.x < row.x + 2 * RISE.w - 30, 'and the note stands off it, on black rock, clear of where the shadow falls');
     const { r, R, got } = open(s, F, row.x + 70), hp = r.p.hp; assert.ok(!got(), 'from where he comes up he has to walk to it');
     for (let k = 0; k < 30 * 5 && !got(); k++) r.frame({ right: true }); assert.ok(got(), s); assert.equal(R.at, F);
     for (let k = 0; k < 30 * 20; k++) r.frame({}); assert.equal(r.p.hp, hp); assert.ok(R.at === F || R.at === F - 1, `after 20 s by it he is on floor ${R.at}`);

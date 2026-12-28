@@ -61,6 +61,17 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
       }
       console.log(`  ${name}${q.easy ? ', Easy' : ''}: one flick lifted him in ${lifted} of ${all.length} open shafts`); return;
     }
+    if (argv.includes('--signs')) {
+      // (what the ring's stone looks like while he stands under it, in the room that asks and in the mirror with no middle; and the ocelot's one shadow, from the floor he works it out on)
+      const at = (f, c, more) => page.evaluate(([f, c, more]) => { const e = window.__toy.engine(), R = e.pieces.find((k) => k.kind === 'rise'); R.ys.forEach((_, i) => R.looked.add(i)); R.first = { t: 99, x: 0, y: 0, at: 0, floor: 0, cut: true }; Object.assign(e.player, { x: R.laid.row.x + (c + 0.5) * 140, y: R.ys[f] - 2, vx: 0, vy: 0, grounded: false }); if (more) R.ask = { t: 1.6, f, ...more }; }, [f, c, more]);
+      for (const [f, c, roof] of [[13, 2, 16], [19, 0, 23]]) { await at(f, c, { c, roof }); await wait(1100); await shot(`ring-${f}-1`); await wait(1000); await shot(`ring-${f}-2`); await wait(900); await shot(`ring-${f}-3`); await wait(1500); await shot(`ring-${f}-4`); }
+      await at(34, 0); await wait(900); await flick(); for (let i = 0; i < 12; i++) { await wait(250); if (i === 3 || i === 5 || i === 11) await shot(`shadow-${i}`); } return;
+    }
+    if (argv.includes('--heights')) {
+      // (the land outside, floor by floor: does it sink as he climbs? He is set down on each and stands)
+      for (const f of [0, 6, 12, 18, 23, 28, 34, 40, q.ys.length - 1]) { await page.evaluate((f) => { const e = window.__toy.engine(), R = e.pieces.find((k) => k.kind === 'rise'); R.ys.forEach((_, i) => R.looked.add(i)); R.first ??= { t: 99, x: 0, y: 0, at: 0, floor: 0, cut: true }; Object.assign(e.player, { x: R.laid.row.x + (f === R.laid.row.rest ? -110 : 210), y: R.ys[f] - 2, vx: 0, vy: 0, grounded: false }); }, f); await wait(1400); await shot(`h${f}`); }
+      return;
+    }
     if (argv.includes('--lines')) {
       // (what is said, and the note: he stands still at the start; is set down on the balcony, and stands; is set down over the hole of floor 36, and walks to the bell)
       const says = async (s, what) => { const words = page.getByText(what).first(), from = Date.now(); let a = 0, b = 0; while (Date.now() - from < s * 1000) { if (await words.isVisible().catch(() => false)) { if (!a) { a = Date.now(); await wait(350); await shot(what.replace(/\W+/g, '-').slice(0, 24)); } b = Date.now(); } await wait(80); } console.log(`  ${name}: "${what}" ${a ? `up from ${((a - from) / 1000).toFixed(1)} s, for ${((b - a) / 1000).toFixed(1)} s` : `NEVER SAID in ${s} s`}`); if (!a) bad++; };

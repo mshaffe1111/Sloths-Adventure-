@@ -1,3 +1,9 @@
-/** A LEVEL OF RIDDLES: whoever knows them all is through at once, so its two minutes are asked of the typical player, who does not. By name, each by a ruling of the lead's (9-2: 12-28, "a hand that knows every answer may be
- *  under 2:00 in a level of riddles; what counts is wayPace's typical player at 120 s or more"). Nothing else is let off: 4 s with nothing to do is as bad there as anywhere (handMadePace.test.ts, stageQuality.test.ts) */
-export const RIDDLES: readonly string[] = ['9-2'];
+/**
+ * LEVELS OF RIDDLES (the lead, 12-28; Matt is told): a first player has to find the answers, and whoever knows them all is through at once. So there, and only there, the two minutes are asked of the typical player: 120 s or
+ * more in EVERY run; and the quick one, who knows every answer, still needs 90 s. Nothing else is let off: 4 s with nothing to do is as bad there as anywhere. (handMadePace.test.ts, stageQuality.test.ts)
+ * No level gets on this list without the lead's word, and its line says why.
+ */
+export const RIDDLES: Readonly<Record<string, string>> = {
+  '9-2': 'each of its ten rooms asks one question of one rule (where do two holes have to stand?); knowing them all, a sure hand needs 92 s, a first player 157 to 210',
+};
+export const RIDDLE_QUICK = 90;
