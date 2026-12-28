@@ -60,7 +60,7 @@ const W8_MAP: ReadonlyArray<import('./types.ts').MapWord> = [
 ];
 
 /** ... and World 9's, for the levels laid by hand so far, by stage */
-const W9_MAP: Readonly<Record<number, import('./types.ts').MapWord>> = { 4: { word: 'Lamplight', icon: 'sparkle' } };
+const W9_MAP: Readonly<Record<number, import('./types.ts').MapWord>> = { 4: { word: 'Lamplight', icon: 'sparkle' }, 8: { word: 'Loose thread', icon: 'liana' } };
 
 /** stages 1-9 of each world (the tenth is the guardian's lair) */
 export const STAGE_PLAN: Record<number, StageSpec[]> = {

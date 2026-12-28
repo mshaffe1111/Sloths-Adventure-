@@ -134,7 +134,8 @@ test('plants and payoffs are where the story needs them', () => {
   // someone on the iron road is helping, badly: a net tied with a bow, a thread dropped where he will find it, a hole sewn shut
   // (the net hangs in 8-5 since that level is laid by hand, and Dot says it there: the lead, 12-26)
   assert.match(NET_SAYS, /bow/); assert.ok(LEVEL_85.layouts[0].normal.moths!.some((m) => m.quiet?.net)); assert.equal(stageLine(8, 9), undefined);
-  assert.match(stageLine(9, 8)!.text, /thread/);
+  // (the thread lies in 9-8 itself since that level is laid by hand, from where he comes in to the tower's door, and nobody says a word there: the lead, 12-28)
+  const loose = LEVEL_98.layouts[0].normal.beats.flatMap((b) => (b.behind?.lies ? [b.behind.lies] : [])); assert.equal(loose.length, 1); assert.ok(loose[0].x0 < LEVEL_98.layouts[0].normal.spawn.x + 400 && loose[0].x1 - loose[0].x0 > 300, JSON.stringify(loose)); assert.equal(stageLine(9, 8), undefined);
   assert.match(stageLine(10, 8)!.text, /sewn/);
 });
 
@@ -346,6 +347,7 @@ test('where Dot is away, the thought is Pokey\'s own', () => {
 
 import { GUIDE_MAX_MS, guideShowMs } from './wayside.ts';
 import { LEVEL_85 } from './direct/level85.ts';
+import { LEVEL_98 } from './direct/level98.ts';
 import { NET_SAYS } from './pieces/mothQuietPiece.ts';
 import { LEVEL_65 } from './direct/level65.ts';
 
