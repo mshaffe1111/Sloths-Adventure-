@@ -58,7 +58,7 @@ export function drawBreath(ctx: G, x: number, Y: number, open: boolean, b: { lef
 /** THE LAST CHIMNEY catches fire: first tongues at its foot and a red glow that climbs; then flames all the way up, pointed and quick. Steam is pale and has streaks: this has tongues */
 export function drawFlare(ctx: G, q: { t: number; burns: boolean }, x: number, foot: number, head: number, t: number): void {
   const u = q.burns ? 1 : Math.min(1, q.t / FLARE.warns), fade = q.burns ? Math.min(1, (FLARE.burns - q.t) * 5) : 0.35 + 0.35 * u, tall = foot - head, top = q.burns ? head : foot - tall * (0.15 + 0.5 * u), W = RISE.half;
-  if (inRise()) { paintFire(ctx, x, foot, head, q.burns, u, q.burns ? Math.max(0, fade) : 0.5 + 0.5 * u, t); return; }
+  if (inRise()) { paintFire(ctx, x, foot, head, q.burns, q.burns ? Math.min(1, q.t / 0.16) : u, q.burns ? Math.max(0, fade) : Math.min(1, u * 4), t); return; }
   ctx.save(); ctx.globalAlpha *= Math.max(0, fade);
   const g = ctx.createLinearGradient(0, foot, 0, top); g.addColorStop(0, q.burns ? '#ff7a2e' : 'rgba(255,122,46,.8)'); g.addColorStop(1, q.burns ? '#ffb24a' : 'rgba(255,122,46,0)'); ctx.fillStyle = g; ctx.fillRect(x - W, top, W * 2, foot - top);
   ctx.globalAlpha = Math.max(0, q.burns ? fade : u);

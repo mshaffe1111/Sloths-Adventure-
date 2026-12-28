@@ -10,11 +10,12 @@ import { RISE_ART } from './risePaintData.ts';
 
 type G = CanvasRenderingContext2D;
 type Name = keyof typeof RISE_ART;
-let im: HTMLImageElement | null = null, wall: HTMLImageElement | null = null, there = false, painted = false;
+let im: HTMLImageElement | null = null, wall: HTMLImageElement | null = null, fire: HTMLImageElement | null = null, there = false, painted = false;
 function load(): boolean {
   if (typeof Image === 'undefined') return false;
   if (!im) { im = new Image(); trackAtlas(im, new URL('../assets/w9/w9-rise.webp', import.meta.url).href, () => { there = true; }, () => { im = null; }, () => { im = null; there = false; }); }
   if (!wall) { wall = new Image(); trackAtlas(wall, new URL('../assets/w9/w9-rise-wall.webp', import.meta.url).href, () => {}, () => { wall = null; }, () => { wall = null; }); }
+  if (!fire) { fire = new Image(); trackAtlas(fire, new URL('../assets/w9/w9-rise-fire.webp', import.meta.url).href, () => {}, () => { fire = null; }, () => { fire = null; }); }
   return there;
 }
 /** (said by its piece as a stage starts) */
@@ -95,12 +96,19 @@ export function paintBack(g: G, x: number, w: number, y0: number, y1: number, at
 export function paintBreath(g: G, x: number, Y: number, out: number): void {
   g.save(); g.beginPath(); g.rect(x, Y - 10, RISE.w, 44); g.clip(); const in_ = 70 * (1 - out); stamp(g, 'breathe', x - in_, Y - TOP); mirrored(g, 'breathe', x + RISE.w + in_, Y - TOP); g.restore();
 }
-/** THE FIRE in the last chimney: tongues at its foot first, then all the way up from `foot` to `top`; `k` how much of it is there */
+/** what stands on the balcony, of the shaft's own columns with their feet on the slab: its two stairs, and the tall rock at its end that goes up out of the picture */
+export function paintStand(g: G, x: number, w: number, y: number, h: number, v0: number, v1: number): void {
+  if (y + h + 20 < v0 || y - 20 > v1) return;
+  if (h > 200) paintSide(g, x + w - 44, 44, y, y + h + 6, false, true, v0, v1); else if (w > 100) stamp(g, 'step-high', x - 4, y - 5); else stamp(g, 'step-low', x - 4, y - 5, 1, 1.13);
+}
+/** THE FIRE in the last chimney, one tall flame of our own painted fire (reference/art/w9-rise/flame.py): eight pictures, twelve a second, in which the long tongues climb. First it stands low at its foot and grows with `u`, till its tip comes through the hole over it (sideways its foot is under the picture); then it is up to the
+ *  roof in a blink (`u` again) and spreads to both sides under the stone; at its end it sinks as fast (`k`) */
 export function paintFire(g: G, x: number, foot: number, top: number, burns: boolean, u: number, k: number, t: number): void {
-  const a = g.globalAlpha; g.save(); g.globalAlpha = a * k;
-  if (burns) { const [sx, sy, sw] = RISE_ART.fire, H = 240, run = (t * 520) % H; for (let y = foot + run; y > top; y -= H) { const p = Math.max(top, y - H), q = Math.min(foot, y); if (q > p) g.drawImage(im!, sx, sy + (p - y + H) * 2, sw, (q - p) * 2, x - sw / 4, p, sw / 2, q - p + 0.4); } }
-  const h = burns ? 1.15 : 0.3 + 0.7 * u; for (const [d, v] of [[0, 15], [1.7, 19]] as const) { g.save(); g.translate(x, foot); g.scale(d ? -1 : 1, h * (0.86 + 0.14 * Math.sin(t * v + d))); const [, , fw, fh] = RISE_ART['fire-foot']; stamp(g, 'fire-foot', -fw / 4, -fh / 2 + 4); g.restore(); }
-  g.restore();
+  if (!fire?.complete || !fire.naturalWidth) return; const f = Math.floor(t * 12) % 8, a = g.globalAlpha, tall = foot - top, up = Math.min(u, k * 2), h = burns ? tall * up : 150 * (0.35 + 1.1 * u); if (burns) k = 1; if (h < 8) return;
+  g.globalAlpha = a * k * (0.8 + 0.2 * Math.sin(t * 21)); g.drawImage(fire, 1, 1164, 94, 94, x - 200, foot - h - 70, 400, h + 130); g.globalAlpha = a * k;
+  if (!burns || up < 0.99) g.drawImage(fire, f * 225, 936, 225, 225, x - 75, foot - h + 4, 150, h);
+  else { g.drawImage(fire, f * 225, 0, 225, 750, x - 75, top + 60, 150, tall - 60); g.drawImage(fire, (f % 4) * 450, 752 + (f >> 2) * 92, 450, 90, x - 150, top, 300, 60 + 0.4); }
+  g.globalAlpha = a;
 }
 /** the steam out of the last hole, over to where he stands (`d`: right or left); `shut` (s) since somebody sits in it: two last puffs out at his sides */
 export function paintPlume(g: G, x: number, Y: number, shut: number, d: number, t: number): void {
