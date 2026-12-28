@@ -65,7 +65,9 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
       // (what the ring's stone looks like while he stands under it, in the room that asks and in the mirror with no middle; and the ocelot's one shadow, from the floor he works it out on)
       const at = (f, c, more) => page.evaluate(([f, c, more]) => { const e = window.__toy.engine(), R = e.pieces.find((k) => k.kind === 'rise'); R.ys.forEach((_, i) => R.looked.add(i)); R.first = { t: 99, x: 0, y: 0, at: 0, floor: 0, cut: true }; Object.assign(e.player, { x: R.laid.row.x + (c + 0.5) * 140, y: R.ys[f] - 2, vx: 0, vy: 0, grounded: false }); if (more) R.ask = { t: 1.6, f, ...more }; }, [f, c, more]);
       for (const [f, c, roof] of [[13, 2, 16], [19, 0, 23]]) { await at(f, c, { c, roof }); await wait(1100); await shot(`ring-${f}-1`); await wait(1000); await shot(`ring-${f}-2`); await wait(900); await shot(`ring-${f}-3`); await wait(1500); await shot(`ring-${f}-4`); }
-      await at(34, 0); await wait(900); await flick(); for (let i = 0; i < 12; i++) { await wait(250); if (i === 3 || i === 5 || i === 11) await shot(`shadow-${i}`); } return;
+      await at(34, 0); await wait(900); await flick(); for (let i = 0; i < 12; i++) { await wait(250); if (i === 3 || i === 5 || i === 11) await shot(`shadow-${i}`); }
+      // (and the last words, at the door)
+      await at(q.ys.length - 1, 0); await wait(900); await slide(1); for (let i = 0; i < 80 && !(await page.evaluate(() => window.__toy.engine().exitOn)); i++) await wait(50); await lift(); await wait(500); await shot('door'); return;
     }
     if (argv.includes('--heights')) {
       // (the land outside, floor by floor: does it sink as he climbs? He is set down on each and stands)
@@ -83,7 +85,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
     const marks = [{ t: t0, n: q.log.length, f: 0 }]; let hpWas = q.hp;
     // (where the seconds go, room by room; also of a play that never got out)
     split = () => { const ev = (a, b, w) => q.log.slice(a.n, b.n).filter((k) => k === w).length; marks.push({ t: q.t, n: q.log.length, f: q.at }); for (let i = 1; i < marks.length; i++) { const a = marks[i - 1], b = marks[i], roof = section(a.f).roof, r = section(a.f).base === a.f ? roof : b.f; if (b.t - a.t > 0.5) console.log(`  ${name} floors ${a.f}-${r}${b.f < r ? ` (still at ${b.f})` : ''} ${q.cells[r - 1]}: ${(b.t - a.t).toFixed(0)} s, holes ${ev(a, b, 'hole')}, thrown ${ev(a, b, 'thrown')}, bumps ${ev(a, b, 'bump')}, fell ${ev(a, b, 'fell')}, grew shut ${ev(a, b, 'heals')}, sat ${ev(a, b, 'sits')}, helped ${ev(a, b, 'kind')}`); } };
-    let looks = 0, outside = 0, worst = 0, lastX = q.x, lastY = q.y, lastT = q.t, longest = 0, where = '', was = q.log.length, secs = [];
+    const outs = []; let looks = 0, outside = 0, worst = 0, lastX = q.x, lastY = q.y, lastT = q.t, longest = 0, where = '', was = q.log.length, secs = [];
     for (const end = Date.now() + cap * 1000; ; await wait(16)) {
       q = await S();
       if (q.g && Math.abs(q.y - q.ys[top]) < 4) break;
@@ -109,7 +111,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
       { const w = q.walls[0]; if (w && q.at === w.f && q.x < 170) await once('over-the-wall'); if (w && q.at === w.f - 1 && q.x > 170 && q.g) await once('down'); }
       if (q.first > 0.35 && q.first < 0.9) await once('his-puff'); if (q.first > 1.6 && q.first < 2.05) await once('answer-comes'); if (q.first > 2.15 && q.first < 50) await once('answer-lies');
       // (is all of him in the picture?)
-      if (!q.travels) { looks++; const X0 = q.view.x - q.X0; if (q.y - 80 < q.view.y || q.y > q.view.y + q.view.h || q.x - 24 < X0 || q.x + 24 > X0 + q.view.w) { outside++; worst = Math.max(worst, q.view.y - q.y + 80, q.y - q.view.y - q.view.h, X0 - q.x + 24, q.x + 24 - X0 - q.view.w); } }
+      if (!q.travels) { looks++; const X0 = q.view.x - q.X0; if (q.y - 80 < q.view.y || q.y > q.view.y + q.view.h || q.x - 24 < X0 || q.x + 24 > X0 + q.view.w) { outside++; outs.push(`${q.t.toFixed(2)} floor ${q.at} y ${Math.round(q.y - q.view.y)} of ${Math.round(q.view.h)}`); worst = Math.max(worst, q.view.y - q.y + 80, q.y - q.view.y - q.view.h, X0 - q.x + 24, q.x + 24 - X0 - q.view.w); } }
       { const g = pilot.look(q); for (let r = g.next(); !r.done; ) r = g.next(await r.value); }
     }
     await lift(); await wait(60); await shot('up'); for (const k of pilot.flat) { bad++; console.log(`  ${name}: A FLICK THAT DID NOT LIFT: ${k}`); }
@@ -119,6 +121,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
     if (!way) { await wait(400); await shot('waves'); }
     q = await S();
 console.log(`${name}, hand ${hand}${q.easy ? ', Easy' : ''}: up in ${(q.t - t0).toFixed(1)} s; holes ${q.log.filter((w) => w === 'hole').length}, floated ${q.log.filter((w) => w === 'floats').length}, thrown at ${secs.join(', ')} s, fell ${q.log.filter((w) => w === 'fell').length}, sat in the heat ${q.log.filter((w) => w === 'sits').length}, petals ${q.petals}, helped ${q.kind}, out of the picture ${outside} of ${looks} looks (${Math.round(worst)} px), ${eager.size ? `flicks into a stop, off the ground after: ${[...eager].map((e) => e.join(' ')).join(', ')}; ` : ''}hearts lost ${hp - q.hp}; longest still ${longest.toFixed(1)} s (${where}); the view ${Math.round(q.view.w)} x ${Math.round(q.view.h)}`);
+    if (outs.length) console.log(`  ${name}, out of the picture: ${outs.slice(0, 12).join('; ')}`);
     if (argv.includes('--log')) console.log(`  ${name}: ` + (await page.evaluate(() => window.__toy.engine().pieces.find((q) => q.kind === 'rise').log.filter((q) => q.what !== 'petal').map((q) => `${q.t.toFixed(1)}${q.what}${q.f}.${q.c}`).join(' '))));
     if (argv.includes('--split')) split();
   } catch (e) { bad++; console.log(`FAIL ${e.message}`); if (argv.includes('--split')) split(); await shot('fail'); }
