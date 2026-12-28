@@ -39,8 +39,24 @@ In your own checkout, on your own branch, everything committed; the word at the 
 Tests: every test file that main or the lane changed since 0.10.28, and levels.test.ts, stripInk, dressLoad, stageBackdrops. They ran on the joins before the last commit of each, which changes only the toy page's list (its own tests, 18, green after). The command was tried on each lane's newest push at 10:24 PM ET, 12-27, types clean after it.
 NOT RUN: the whole suite, draw check, clip check, paint check.
 
-## Second step, not begun: one World 9 tree of all four
+## Second step: THE ONE WORLD 9 TREE, a dry join (12-28, 1:03 PM ET)
 
-Between the lanes these clash: direct/lay.ts, direct/registry.ts, engine.ts, pieces/index.ts, stageBackdrops.ts, stageGenerator.ts, ToyPage.tsx, vite.testlink.config.ts, and one or two more each. Two toys have the number 9-92 (9-2's sky w9dawn, 9-1's w9rose).
+`w9one.bundle`, name w9one, 002c310c91cc3689c28d6b68203737d43acbd8fc: main 4b212821e, the rock's edge (ENG-BOTS2's patch), 9-3 and 9-4 (3594f9e271), 9-1 (5054edd07c), 9-8 with 9-9's hand (54336bcc9c). 9-8 stands in its real place, the others are toys still. To look at it:
 
-Tools here: w9lane.sh (a lane's tip with main, word by word), both.sh (is the result exactly both sides' changes?), sfmerge.py, toycheck.py, duimp.py, w9lock.sh.
+    git fetch -q origin release-0.10.20 t-eng-w9fire t-eng-w6leaf t-eng-w5d && git show origin/release-0.10.20:reference/qa-reports/REL-52/w9base/w9one.bundle > /tmp/w9one && git fetch /tmp/w9one w9one
+
+| # | Where | What met | The cure, in the tree |
+|---|---|---|---|
+| 1 | pieces/index.ts | 9-1 and 9-4 each enter HEAT_PIECE, in two places: git keeps both, the heat ran twice and slowed him twice (heatGround and stick tests red; green on each lane alone) | entered once, before the ember branch; w5Joined.test.ts asks it of every piece |
+| 2 | stickInsectPiece.ts, stickPiece.ts | both were `kind = 'stick'`: realReach.ts, asked about 9-1, takes 9-1's stick for 9-3's insects | the insects are `'stickInsect'` (8 files of 9-3); the test asks that no two have one name |
+| 3 | direct/lay.ts | two functions `stickFaults` (stick.ts, stickInsect.ts) | the insects' comes in as `insectFaults` |
+| 4 | direct/lay.ts | the check of the hot ground: 9-1's newer one (with a stick the next shade may be out of sight), the old one on 9-4 and 9-8 | 9-1's |
+| 5 | heatArt.ts, heatPiece.ts, w9Paint.ts | 9-1's newer drawing, older copies on 9-4 and 9-8 | 9-1's |
+| 6 | engine.ts, the leaf | 9-1: no leaf while his hands are full (`handsFull`); 9-8: none where a piece says so (`noLeaf`) | both asked |
+| 7 | stagePiece.types.ts, engine.ts, twoHandsPiece.ts | `host.flick`: 0.10.29's flick and 9-8's "thumb still up" | 9-8's is `host.upHeld` |
+| 8 | stageFiles.json, stripInkData.ts | numbers and rows written by tools | joined by name; written anew |
+| 9 | stageBackdrops.ts, threadFixtureStage.ts, ToyPage.tsx, the toys' list | lines side by side; w9heat stood twice; w91p lacks dust, splash, faces, flowers | all kept, once; w91p's list filled |
+
+Live levels against main, 4 layouts, Normal and Easy: 101 of 102 the same, the other is 9-8. Tests: 34 files the lanes and the rock's edge brought, green after the cures. **9-8's vine change in engine.ts (between two vines the nearer one) is a change of PLAY in live levels**, the lock cannot see it: 1-4, 1-10, 3-7, 10-2, ENG-W5D's own list.
+
+Tools here: w9tree.sh with ground.py (joins a lane on a plain common ground, each file on the newest version both lanes share), w9lost.sh, w9done.sh, w9lane.sh (a lane's tip with main, word by word), both.sh (is the result exactly both sides' changes?), sfmerge.py, toycheck.py, duimp.py, w9lock.sh.
