@@ -88,7 +88,7 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
     const br = [[T.sleepers, 0, T.restB[2], T.hotS[1]], [T.pair, 0, T.restS[2], T.hotP[1]], [T.three.pair, T.three.up, T.four.up, T.three.hot[1]]].find((q) => s.x > q[0][0][0] - 130 && s.x < q[3] && over > q[1] - 20);
     if (br) {
       const xs = br[0].map((q) => q[0]);
-      if (s.n !== was) { was = s.n; const near = xs.reduce((a, q, m) => (Math.abs(q - s.x) < Math.abs(xs[a] - s.x) ? m : a), 0); if (s.last === 'belly') goal = br[0] === T.sleepers ? (near ? 9 : 1) : br[2] ? (near === 1 && s.rise + 53 > br[2] - br[1] + 6 ? 9 : 1 - near) : near + 1; else if (s.last === 'paws') goal = near; else if (s.last === 'lands') goal = Math.max(0, xs.findIndex((q) => q > s.x - 40)); }
+      if (s.n !== was) { was = s.n; const near = xs.reduce((a, q, m) => (Math.abs(q - s.x) < Math.abs(xs[a] - s.x) ? m : a), 0); if (s.last === 'belly') goal = br[0] === T.sleepers ? (near ? 9 : 1) : br[2] ? (/* (thrown over the wall, he goes over it, from whichever of them on the stairs) */ (near === 1 || br[0] === T.three.pair) && s.rise + 53 > br[2] - br[1] + 6 ? 9 : 1 - near) : near + 1; else if (s.last === 'paws') goal = near; else if (s.last === 'lands') goal = Math.max(0, xs.findIndex((q) => q > s.x - 40)); }
       const d = goal >= xs.length ? (!br[2] || over > br[2] - 60 ? 99 : 0) : xs[goal] - s.x; await steer(Math.abs(d) > 30 ? Math.sign(d) : 0); await wait(16); continue;
     }
     if (s.x > T.block[0] - 200 && s.x < T.block[0] && over < T.block[2]) { await steer(s.x < T.block[0] - 60 || s.vy < -200 ? 1 : 0); await down(); await wait(16); continue; }

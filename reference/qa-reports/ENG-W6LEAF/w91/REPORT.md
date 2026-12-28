@@ -2,6 +2,26 @@
 
 **Toy:** `w91p` (painted), `w91` (gray): `python3 tools/testlink/build.py --toy w91p`. Not in `direct/world9.ts`, no pull request. Main e99c7d561 is in.
 
+## Last state of Sunday (10:45 PM): the wall, the pair, her back, the pull
+**Read this first tomorrow. OPEN:**
+1. **The one to be fetched (x 10940 to 11705):** the late hand stood 40 s and 48 s there in 2 of 8 whole plays (12 at most in the others). The second of them, sideways, had not reached the door after 200 s (x 18354). Cause not looked for.
+2. **`dressUse.test.ts` is red on this branch, rightly:** w9rose ships and no level stands in it yet. It turns green when 9-1 is laid in `direct/world9.ts` under w9rose. Do not touch the test. Whoever takes the shared commits before that gets the same red.
+3. **The whole suite has not run on this state.** On f8cac8117 I stopped it at 3619 tests: one red, the one above.
+4. The child's hand is over the stairs in 4 s now. That may be too easy for so late a place: `three.gives` 1.8 is the number.
+5. w9ash and w9night with whole rock tops: `python3 tools/art/w9/wholetops.py w9ash2` (or w9night2) makes the picture, together with the level that stands in it; the names are known to paintedBackdrops.ts already.
+6. The game's version is 0.10.29 (main 4b212821e is in). Words, finds, pictures and the two lines in world9.ts are still to do.
+
+**What changed since f8cac8117:**
+- **The wall (x 7610).** Old and rare, neither the kept pull nor the help I took away: with a stick almost burnt up he plants a tiny tree in the middle of the last earth, she lies down in its shade over all the rest, and he only bounces on her. Set up on purpose it held the hand on 66257dd7e just the same. Now after eight landings on her she rolls half her length back and the earth is free. And the bed before it reaches as far as he comes down off the rock (he flew over it).
+  From the rock on, five plays each, seconds: upright late 9, 12, 15, 11, 12; child 15, 15, 15, 15, 17; sideways late 12, 12, 13, 12, 12; child 15, 16, 16, 15, 14. Out of the trap itself, ten plays: 6 to 27.
+- **The pair on the stairs.** Two full throws are enough; who comes down on an empty one has both draw a deep breath, and then all of her throws; who falls between them twice sees the first roll up to the second. Alone: late 10 to 13, child 4. In whole plays 28 to 38 s remained, and that was my test hand: thrown over the wall it steered back. Mended, 15 and 12.
+- **Her back** is closed as she rolls (22). **The pull before the hop** is kept 0.8 s. **The cloud's** small step left of the volcano is gone.
+- **Sideways before the two high walls** the view stands 115 px higher (a level's own data, `landUp`): the flag is in the picture (20).
+
+**Whole plays on the last code, painted page, real touches:** upright late 187 and 183 s, child 153; sideways late 185, and once NOT OUT in 200 (see 1). One line older: sideways child 176, upright late on Easy 150. 148 tests of what I touched, tsc, generality, artcheck, greencheck, stripink PASS; draw check 9-91 and 9-92 PASS (one line older).
+
+---
+
 ## After READ-2 (Sunday, 8:11 to 9:00 PM): the lead's seven points of 8:02 PM
 1. **The loose eye** turns with her now (stickArt.ts drawBellyTurned): it was drawn where it is when she lies still.
 2. **The far landscape** ends exactly at the lowest ground in sight, in every frame. It followed him with a lag, and that lag was the smeared strip.

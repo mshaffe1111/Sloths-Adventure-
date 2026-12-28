@@ -1,3 +1,5 @@
+**Sunday 12-27, 10:45 PM: start with "Last state of Sunday" in REPORT.md. What is open stands there in six points.**
+
 # 9-1 Pepper Air: turnover (ENG-W6LEAF, Sat 12-26)
 
 **Sun 12-27:** finished for the first look, REPORT.md (first part) says what is checked and what is not. The lead plays it, READ-2 reads it cold, then Matt's page. After that: words, finds, pictures and the two lines in `direct/world9.ts`; not in a release before World 8 is out.
