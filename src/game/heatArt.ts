@@ -235,6 +235,14 @@ export function drawHotHim(ctx: G, p: PlayerState, r: HeatRun, onHot: boolean, t
   }
   return true;
 }
+/** (ENG-W5G) one of his story poses (look_up, look_down ...) with his feet at the origin, facing right, off the same small sheet as the fan's; askHeat() asks for it. False: not in yet */
+export function drawStoryPose(ctx: G, name: keyof typeof STORY_FRAMES): boolean {
+  if (!story) return false;
+  const f = STORY_FRAMES[name], k = POKEY_K;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(heroCoatSheet(story), f.x, f.y, f.w, f.h, -f.ax * k, -f.ay * k, f.w * k, f.h * k);
+  return true;
+}
 /** the steam at his feet: BEHIND him, it never lies over his paws (the lead, 12-25) */
 export function drawFootSteam(ctx: G, p: PlayerState, r: HeatRun, onHot: boolean, t: number): void {
   if (!onHot || r.heat <= 0.06) return;

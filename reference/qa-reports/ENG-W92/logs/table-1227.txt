@@ -1,0 +1,208 @@
+=== slow
+sideways, hand slow: up in 176.5 s; holes 60, floated 21, thrown at 8, 16, 24, 38, 46, 55, 60, 83, 86, 89, 95, 127, 134, 141, 149, 150, 159, 170 s, fell 8, sat in the heat 0, petals 79, helped 4, out of the picture 0 of 1182 looks (0 px), hearts lost 0; longest still 3.4 s (floor 0, x 60, chick sits, after hole blows answer); the view 1333 x 616
+  sideways floors 0-3 ttt: 9 s, holes 3, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 3-6 ppt: 8 s, holes 3, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 6-9 ttt: 8 s, holes 3, thrown 1, bumps 1, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 9-13 ppt: 15 s, holes 4, thrown 1, bumps 2, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 13-16 hpp: 21 s, holes 8, thrown 3, bumps 2, fell 0, grew shut 0, sat 0, helped 1
+  sideways floors 16-19 mmm: 26 s, holes 9, thrown 2, bumps 1, fell 0, grew shut 0, sat 0, helped 1
+  sideways floors 19-23 mmm: 10 s, holes 3, thrown 2, bumps 3, fell 2, grew shut 0, sat 0, helped 0
+  sideways floors 23-24 ppp: 3 s, holes 0, thrown 0, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 24-28 tpp: 28 s, holes 10, thrown 1, bumps 3, fell 2, grew shut 4, sat 0, helped 1
+  sideways floors 28-31 ppt: 7 s, holes 3, thrown 1, bumps 0, fell 2, grew shut 1, sat 0, helped 0
+  sideways floors 31-34 npp: 16 s, holes 8, thrown 3, bumps 2, fell 1, grew shut 2, sat 0, helped 1
+  sideways floors 34-37 ppf: 10 s, holes 4, thrown 1, bumps 0, fell 0, grew shut 1, sat 0, helped 0
+  sideways floors 37-41 qpp: 17 s, holes 2, thrown 1, bumps 2, fell 1, grew shut 1, sat 0, helped 0
+upright, hand slow: up in 195.2 s; holes 57, floated 30, thrown at 9, 16, 25, 42, 50, 72, 81, 85, 114, 133, 144, 152, 161, 162, 170, 184, 190 s, fell 9, sat in the heat 1, petals 79, helped 3, out of the picture 0 of 1547 looks (0 px), hearts lost 0; longest still 3.6 s (floor 0, x 60, chick sits, after hole blows answer); the view 524 x 1134
+  upright floors 0-3 ttt: 9 s, holes 3, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 3-6 ppt: 8 s, holes 3, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 6-9 ttt: 8 s, holes 3, thrown 1, bumps 1, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 9-13 ppt: 17 s, holes 4, thrown 1, bumps 3, fell 0, grew shut 0, sat 1, helped 0
+  upright floors 13-16 hpp: 9 s, holes 3, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 16-19 mmm: 31 s, holes 8, thrown 2, bumps 1, fell 2, grew shut 0, sat 0, helped 1
+  upright floors 19-23 mmm: 33 s, holes 4, thrown 2, bumps 10, fell 2, grew shut 0, sat 0, helped 0
+  upright floors 23-24 ppp: 3 s, holes 0, thrown 0, bumps 1, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 24-28 tpp: 17 s, holes 7, thrown 1, bumps 2, fell 1, grew shut 3, sat 0, helped 0
+  upright floors 28-31 ppt: 11 s, holes 5, thrown 1, bumps 0, fell 2, grew shut 1, sat 0, helped 0
+  upright floors 31-34 npp: 18 s, holes 7, thrown 3, bumps 2, fell 1, grew shut 2, sat 0, helped 1
+  upright floors 34-37 ppf: 8 s, holes 4, thrown 1, bumps 0, fell 0, grew shut 1, sat 0, helped 0
+  upright floors 37-41 qpp: 25 s, holes 6, thrown 2, bumps 4, fell 1, grew shut 2, sat 0, helped 1
+GOOD.
+=== sure
+upright, hand sure: up in 105.6 s; holes 45, floated 20, thrown at 6, 11, 18, 25, 32, 36, 41, 47, 57, 65, 70, 76, 83, 91, 98 s, fell 8, sat in the heat 0, petals 79, helped 0, out of the picture 0 of 2150 looks (0 px), hearts lost 0; longest still 3.4 s (floor 0, x 60, chick sits, after hole blows answer); the view 524 x 1134
+  upright floors 0-3 ttt: 7 s, holes 3, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 3-6 ppt: 5 s, holes 3, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 6-9 ttt: 7 s, holes 3, thrown 1, bumps 1, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 9-13 ppt: 7 s, holes 4, thrown 1, bumps 1, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 13-16 hpp: 7 s, holes 4, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 16-19 mmm: 4 s, holes 3, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 19-23 mmm: 10 s, holes 3, thrown 2, bumps 2, fell 2, grew shut 0, sat 0, helped 0
+  upright floors 23-24 ppp: 2 s, holes 0, thrown 0, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 24-28 tpp: 8 s, holes 4, thrown 1, bumps 1, fell 0, grew shut 1, sat 0, helped 0
+  upright floors 28-31 ppt: 8 s, holes 5, thrown 1, bumps 0, fell 2, grew shut 1, sat 0, helped 0
+  upright floors 31-34 npp: 11 s, holes 5, thrown 2, bumps 1, fell 1, grew shut 2, sat 0, helped 0
+  upright floors 34-37 ppf: 6 s, holes 4, thrown 1, bumps 0, fell 0, grew shut 1, sat 0, helped 0
+  upright floors 37-41 qpp: 22 s, holes 4, thrown 2, bumps 4, fell 3, grew shut 1, sat 0, helped 0
+sideways, hand sure: up in 107.9 s; holes 46, floated 21, thrown at 6, 11, 17, 24, 32, 36, 41, 48, 57, 64, 68, 77, 84, 88, 93, 101 s, fell 9, sat in the heat 0, petals 82, helped 2, out of the picture 0 of 2421 looks (0 px), hearts lost 0; longest still 4.8 s (floor 33, x 182, cat friend, chick sits, after heals shut heals heals); the view 1333 x 616
+  sideways floors 0-3 ttt: 6 s, holes 3, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 3-6 ppt: 5 s, holes 3, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 6-9 ttt: 7 s, holes 3, thrown 1, bumps 1, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 9-13 ppt: 7 s, holes 4, thrown 1, bumps 1, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 13-16 hpp: 8 s, holes 4, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 16-19 mmm: 4 s, holes 3, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 19-23 mmm: 12 s, holes 3, thrown 2, bumps 3, fell 3, grew shut 0, sat 0, helped 0
+  sideways floors 23-24 ppp: 2 s, holes 0, thrown 0, bumps 1, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 24-28 tpp: 7 s, holes 4, thrown 1, bumps 1, fell 0, grew shut 1, sat 0, helped 0
+  sideways floors 28-31 ppt: 7 s, holes 5, thrown 1, bumps 0, fell 2, grew shut 1, sat 0, helped 0
+  sideways floors 31-34 npp: 23 s, holes 8, thrown 4, bumps 3, fell 3, grew shut 3, sat 0, helped 2
+  sideways floors 34-37 ppf: 6 s, holes 4, thrown 1, bumps 0, fell 0, grew shut 1, sat 0, helped 0
+  sideways floors 37-41 qpp: 14 s, holes 2, thrown 1, bumps 2, fell 1, grew shut 1, sat 0, helped 0
+GOOD.
+=== child
+upright, hand child: up in 156.8 s; holes 47, floated 18, thrown at 7, 15, 25, 44, 57, 62, 78, 83, 88, 102, 116, 122, 130, 139, 149 s, fell 10, sat in the heat 0, petals 79, helped 1, out of the picture 0 of 968 looks (0 px), hearts lost 0; longest still 3.5 s (floor 0, x 60, chick sits, after hole blows answer); the view 524 x 1135
+  upright floors 0-3 ttt: 8 s, holes 3, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 3-6 ppt: 8 s, holes 3, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 6-9 ttt: 9 s, holes 3, thrown 1, bumps 1, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 9-13 ppt: 19 s, holes 4, thrown 1, bumps 2, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 13-16 hpp: 19 s, holes 7, thrown 2, bumps 1, fell 2, grew shut 0, sat 0, helped 1
+  upright floors 16-19 mmm: 15 s, holes 4, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 19-23 mmm: 10 s, holes 3, thrown 2, bumps 2, fell 3, grew shut 0, sat 0, helped 0
+  upright floors 23-24 ppp: 3 s, holes 0, thrown 0, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 24-28 tpp: 11 s, holes 4, thrown 1, bumps 1, fell 0, grew shut 1, sat 0, helped 0
+  upright floors 28-31 ppt: 14 s, holes 5, thrown 1, bumps 0, fell 3, grew shut 2, sat 0, helped 0
+  upright floors 31-34 npp: 14 s, holes 5, thrown 2, bumps 1, fell 1, grew shut 2, sat 0, helped 0
+  upright floors 34-37 ppf: 9 s, holes 4, thrown 1, bumps 0, fell 0, grew shut 1, sat 0, helped 0
+  upright floors 37-41 qpp: 17 s, holes 2, thrown 1, bumps 2, fell 1, grew shut 1, sat 0, helped 0
+sideways, hand child: up in 166.1 s; holes 53, floated 20, thrown at 7, 15, 27, 38, 47, 57, 65, 75, 80, 86, 100, 110, 116, 125, 137, 145, 157 s, fell 13, sat in the heat 0, petals 81, helped 2, out of the picture 0 of 1095 looks (0 px), hearts lost 0; longest still 3.1 s (floor 0, x 60, chick sits, after hole blows answer); the view 1335 x 617
+  sideways floors 0-3 ttt: 8 s, holes 3, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 3-6 ppt: 9 s, holes 3, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 6-9 ttt: 12 s, holes 4, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 9-13 ppt: 11 s, holes 3, thrown 1, bumps 1, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 13-16 hpp: 10 s, holes 4, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 16-19 mmm: 27 s, holes 8, thrown 3, bumps 2, fell 4, grew shut 0, sat 0, helped 1
+  sideways floors 19-23 mmm: 11 s, holes 3, thrown 2, bumps 2, fell 2, grew shut 0, sat 0, helped 0
+  sideways floors 23-24 ppp: 2 s, holes 0, thrown 0, bumps 1, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 24-28 tpp: 12 s, holes 4, thrown 1, bumps 1, fell 0, grew shut 1, sat 0, helped 0
+  sideways floors 28-31 ppt: 10 s, holes 5, thrown 1, bumps 0, fell 2, grew shut 1, sat 0, helped 0
+  sideways floors 31-34 npp: 27 s, holes 9, thrown 3, bumps 2, fell 4, grew shut 2, sat 0, helped 1
+  sideways floors 34-37 ppf: 8 s, holes 4, thrown 1, bumps 0, fell 0, grew shut 1, sat 0, helped 0
+  sideways floors 37-41 qpp: 20 s, holes 3, thrown 1, bumps 2, fell 1, grew shut 1, sat 0, helped 0
+GOOD.
+=== slow --easy
+upright, hand slow, Easy: up in 181.1 s; holes 56, floated 21, thrown at 9, 17, 25, 50, 61, 73, 88, 91, 94, 100, 116, 128, 137, 144, 153, 154, 163, 174 s, fell 11, sat in the heat 0, petals 77, helped 3, out of the picture 0 of 1132 looks (0 px), hearts lost 0; longest still 3.5 s (floor 0, x 60, chick sits, after hole blows answer); the view 524 x 1134
+  upright floors 0-3 ttt: 9 s, holes 3, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 3-6 ppt: 8 s, holes 3, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 6-9 ttt: 8 s, holes 3, thrown 1, bumps 1, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 9-13 ppt: 25 s, holes 4, thrown 1, bumps 5, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 13-16 hpp: 12 s, holes 4, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 16-19 mmm: 29 s, holes 9, thrown 3, bumps 2, fell 1, grew shut 0, sat 0, helped 1
+  upright floors 19-23 mmm: 10 s, holes 3, thrown 2, bumps 3, fell 3, grew shut 0, sat 0, helped 0
+  upright floors 23-24 ppp: 3 s, holes 0, thrown 0, bumps 1, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 24-28 tpp: 25 s, holes 8, thrown 2, bumps 5, fell 2, grew shut 3, sat 0, helped 1
+  upright floors 28-31 ppt: 9 s, holes 5, thrown 1, bumps 0, fell 2, grew shut 2, sat 0, helped 0
+  upright floors 31-34 npp: 16 s, holes 8, thrown 3, bumps 2, fell 1, grew shut 1, sat 0, helped 1
+  upright floors 34-37 ppf: 10 s, holes 4, thrown 1, bumps 0, fell 0, grew shut 1, sat 0, helped 0
+  upright floors 37-41 qpp: 17 s, holes 2, thrown 1, bumps 2, fell 2, grew shut 1, sat 0, helped 0
+sideways, hand slow, Easy: up in 196.1 s; holes 58, floated 22, thrown at 8, 16, 24, 45, 53, 60, 68, 77, 96, 101, 107, 124, 135, 136, 147, 155, 169, 179, 189 s, fell 13, sat in the heat 0, petals 78, helped 3, out of the picture 1 of 1246 looks (21 px), hearts lost 0; longest still 3.5 s (floor 0, x 60, chick sits, after hole blows answer); the view 1333 x 616
+  sideways floors 0-3 ttt: 9 s, holes 3, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 3-6 ppt: 8 s, holes 3, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 6-9 ttt: 8 s, holes 3, thrown 1, bumps 1, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 9-13 ppt: 21 s, holes 6, thrown 1, bumps 3, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 13-16 hpp: 9 s, holes 3, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 16-19 mmm: 42 s, holes 8, thrown 4, bumps 3, fell 3, grew shut 0, sat 0, helped 1
+  sideways floors 19-23 mmm: 12 s, holes 4, thrown 2, bumps 3, fell 3, grew shut 0, sat 0, helped 0
+  sideways floors 23-24 ppp: 3 s, holes 0, thrown 0, bumps 1, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 24-28 tpp: 26 s, holes 9, thrown 3, bumps 3, fell 2, grew shut 3, sat 0, helped 1
+  sideways floors 28-31 ppt: 11 s, holes 5, thrown 1, bumps 0, fell 2, grew shut 2, sat 0, helped 0
+  sideways floors 31-34 npp: 22 s, holes 8, thrown 2, bumps 1, fell 1, grew shut 2, sat 0, helped 1
+  sideways floors 34-37 ppf: 10 s, holes 4, thrown 1, bumps 0, fell 0, grew shut 1, sat 0, helped 0
+  sideways floors 37-41 qpp: 17 s, holes 2, thrown 1, bumps 2, fell 2, grew shut 1, sat 0, helped 0
+GOOD.
+=== sure --easy
+upright, hand sure, Easy: up in 105.2 s; holes 46, floated 22, thrown at 6, 11, 18, 25, 33, 37, 42, 48, 57, 65, 69, 74, 79, 84, 92, 98 s, fell 10, sat in the heat 0, petals 78, helped 1, out of the picture 0 of 1998 looks (0 px), hearts lost 0; longest still 3.1 s (floor 0, x 60, chick sits, after hole blows answer); the view 524 x 1135
+  upright floors 0-3 ttt: 6 s, holes 3, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 3-6 ppt: 5 s, holes 3, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 6-9 ttt: 7 s, holes 3, thrown 1, bumps 1, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 9-13 ppt: 7 s, holes 4, thrown 1, bumps 1, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 13-16 hpp: 8 s, holes 4, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 16-19 mmm: 4 s, holes 3, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 19-23 mmm: 11 s, holes 3, thrown 2, bumps 3, fell 3, grew shut 0, sat 0, helped 0
+  upright floors 23-24 ppp: 2 s, holes 0, thrown 0, bumps 1, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 24-28 tpp: 7 s, holes 4, thrown 1, bumps 1, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 28-31 ppt: 8 s, holes 5, thrown 1, bumps 0, fell 2, grew shut 2, sat 0, helped 0
+  upright floors 31-34 npp: 13 s, holes 6, thrown 3, bumps 2, fell 2, grew shut 1, sat 0, helped 1
+  upright floors 34-37 ppf: 6 s, holes 4, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 37-41 qpp: 20 s, holes 4, thrown 2, bumps 3, fell 3, grew shut 2, sat 0, helped 0
+sideways, hand sure, Easy: up in 97.7 s; holes 44, floated 19, thrown at 6, 11, 18, 24, 32, 36, 42, 49, 58, 66, 71, 77, 83, 90 s, fell 8, sat in the heat 0, petals 77, helped 0, out of the picture 0 of 1940 looks (0 px), hearts lost 0; longest still 3.0 s (floor 0, x 60, chick sits, after hole blows answer); the view 1333 x 616
+  sideways floors 0-3 ttt: 6 s, holes 3, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 3-6 ppt: 5 s, holes 3, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 6-9 ttt: 6 s, holes 3, thrown 1, bumps 1, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 9-13 ppt: 7 s, holes 4, thrown 1, bumps 1, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 13-16 hpp: 8 s, holes 4, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 16-19 mmm: 4 s, holes 3, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 19-23 mmm: 12 s, holes 3, thrown 2, bumps 3, fell 3, grew shut 0, sat 0, helped 0
+  sideways floors 23-24 ppp: 2 s, holes 0, thrown 0, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 24-28 tpp: 7 s, holes 4, thrown 1, bumps 1, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 28-31 ppt: 8 s, holes 5, thrown 1, bumps 0, fell 2, grew shut 2, sat 0, helped 0
+  sideways floors 31-34 npp: 11 s, holes 5, thrown 2, bumps 1, fell 1, grew shut 1, sat 0, helped 0
+  sideways floors 34-37 ppf: 6 s, holes 4, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 37-41 qpp: 14 s, holes 3, thrown 1, bumps 2, fell 2, grew shut 1, sat 0, helped 0
+GOOD.
+=== child --easy
+upright, hand child, Easy: up in 162.2 s; holes 52, floated 22, thrown at 7, 14, 21, 42, 53, 61, 66, 73, 99, 110, 115, 122, 126, 135, 155 s, fell 13, sat in the heat 0, petals 78, helped 2, out of the picture 0 of 1098 looks (0 px), hearts lost 0; longest still 3.0 s (floor 0, x 60, chick sits, after hole blows answer); the view 524 x 1134
+  upright floors 0-3 ttt: 8 s, holes 3, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 3-6 ppt: 7 s, holes 3, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 6-9 ttt: 7 s, holes 3, thrown 1, bumps 1, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 9-13 ppt: 21 s, holes 4, thrown 1, bumps 2, fell 1, grew shut 0, sat 0, helped 0
+  upright floors 13-16 hpp: 11 s, holes 4, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 16-19 mmm: 8 s, holes 4, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 19-23 mmm: 11 s, holes 3, thrown 2, bumps 3, fell 3, grew shut 0, sat 0, helped 0
+  upright floors 23-24 ppp: 2 s, holes 0, thrown 0, bumps 1, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 24-28 tpp: 24 s, holes 6, thrown 1, bumps 4, fell 0, grew shut 2, sat 0, helped 0
+  upright floors 28-31 ppt: 11 s, holes 5, thrown 1, bumps 0, fell 2, grew shut 2, sat 0, helped 0
+  upright floors 31-34 npp: 15 s, holes 6, thrown 3, bumps 2, fell 3, grew shut 1, sat 0, helped 1
+  upright floors 34-37 ppf: 9 s, holes 4, thrown 1, bumps 0, fell 0, grew shut 1, sat 0, helped 0
+  upright floors 37-41 qpp: 26 s, holes 7, thrown 1, bumps 3, fell 4, grew shut 2, sat 0, helped 1
+sideways, hand child, Easy: up in 186.3 s; holes 50, floated 20, thrown at 7, 17, 28, 61, 71, 83, 88, 94, 109, 127, 133, 141, 151, 179 s, fell 10, sat in the heat 0, petals 77, helped 0, out of the picture 0 of 1118 looks (0 px), hearts lost 0; longest still 3.1 s (floor 0, x 60, chick sits, after hole blows answer); the view 1333 x 616
+  sideways floors 0-3 ttt: 8 s, holes 3, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 3-6 ppt: 10 s, holes 3, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 6-9 ttt: 10 s, holes 3, thrown 1, bumps 1, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 9-13 ppt: 34 s, holes 4, thrown 1, bumps 4, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 13-16 hpp: 10 s, holes 3, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 16-19 mmm: 12 s, holes 5, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 19-23 mmm: 12 s, holes 3, thrown 2, bumps 3, fell 3, grew shut 0, sat 0, helped 0
+  sideways floors 23-24 ppp: 2 s, holes 0, thrown 0, bumps 1, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 24-28 tpp: 12 s, holes 4, thrown 1, bumps 1, fell 0, grew shut 1, sat 0, helped 0
+  sideways floors 28-31 ppt: 18 s, holes 5, thrown 1, bumps 0, fell 3, grew shut 2, sat 0, helped 0
+  sideways floors 31-34 npp: 14 s, holes 6, thrown 2, bumps 1, fell 1, grew shut 1, sat 0, helped 0
+  sideways floors 34-37 ppf: 10 s, holes 4, thrown 1, bumps 0, fell 0, grew shut 1, sat 0, helped 0
+  sideways floors 37-41 qpp: 35 s, holes 7, thrown 1, bumps 3, fell 3, grew shut 3, sat 0, helped 0
+GOOD.
+=== never --cap 420
+upright, hand never: up in 194.6 s; holes 86, floated 32, thrown at 20, 29, 40, 68, 77, 91, 93, 103, 116, 134, 137, 148, 152, 156, 163, 169, 170, 172, 185 s, fell 14, sat in the heat 1, petals 64, helped 12, out of the picture 0 of 166 looks (0 px), hearts lost 0; longest still 1.7 s (floor 28, x 397, cat friend, chick sits, after shut hole kind hole); the view 558 x 1208
+  upright floors 0-3 ttt: 20 s, holes 7, thrown 1, bumps 0, fell 1, grew shut 0, sat 1, helped 2
+  upright floors 3-6 ppt: 21 s, holes 16, thrown 2, bumps 1, fell 1, grew shut 0, sat 0, helped 2
+  upright floors 9-13 ppt: 29 s, holes 6, thrown 1, bumps 12, fell 4, grew shut 0, sat 0, helped 1
+  upright floors 13-16 hpp: 8 s, holes 10, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 1
+  upright floors 16-19 mmm: 13 s, holes 6, thrown 1, bumps 0, fell 1, grew shut 0, sat 0, helped 1
+  upright floors 19-23 mmm: 28 s, holes 6, thrown 3, bumps 9, fell 3, grew shut 0, sat 0, helped 1
+  upright floors 23-24 ppp: 10 s, holes 0, thrown 0, bumps 4, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 24-28 tpp: 5 s, holes 3, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 0
+  upright floors 28-31 ppt: 14 s, holes 5, thrown 2, bumps 1, fell 2, grew shut 3, sat 0, helped 1
+  upright floors 31-34 npp: 15 s, holes 14, thrown 3, bumps 2, fell 1, grew shut 1, sat 0, helped 2
+  upright floors 34-37 ppf: 9 s, holes 7, thrown 3, bumps 3, fell 0, grew shut 1, sat 0, helped 1
+  upright floors 37-41 qpp: 23 s, holes 6, thrown 1, bumps 5, fell 1, grew shut 2, sat 0, helped 0
+sideways, hand never: up in 272.5 s; holes 111, floated 52, thrown at 11, 23, 43, 50, 66, 69, 76, 81, 85, 126, 128, 139, 160, 184, 187, 204, 213, 217, 218, 237, 248, 264 s, fell 26, sat in the heat 2, petals 69, helped 21, out of the picture 0 of 240 looks (0 px), hearts lost 0; longest still 2.6 s (floor 20, x 397, cat friend, chick sits, after kind copy shut blows); the view 1335 x 617
+  sideways floors 0-3 ttt: 11 s, holes 10, thrown 1, bumps 0, fell 0, grew shut 0, sat 0, helped 1
+  sideways floors 3-6 ppt: 12 s, holes 7, thrown 1, bumps 0, fell 1, grew shut 0, sat 0, helped 1
+  sideways floors 6-9 ttt: 20 s, holes 8, thrown 1, bumps 2, fell 2, grew shut 0, sat 0, helped 2
+  sideways floors 9-13 ppt: 23 s, holes 12, thrown 2, bumps 6, fell 2, grew shut 0, sat 0, helped 2
+  sideways floors 13-16 hpp: 11 s, holes 6, thrown 2, bumps 1, fell 1, grew shut 0, sat 0, helped 1
+  sideways floors 16-19 mmm: 53 s, holes 19, thrown 4, bumps 3, fell 4, grew shut 0, sat 0, helped 4
+  sideways floors 19-23 mmm: 30 s, holes 2, thrown 2, bumps 9, fell 6, grew shut 0, sat 2, helped 1
+  sideways floors 23-24 ppp: 5 s, holes 0, thrown 0, bumps 2, fell 0, grew shut 0, sat 0, helped 0
+  sideways floors 24-28 tpp: 20 s, holes 7, thrown 1, bumps 7, fell 1, grew shut 2, sat 0, helped 1
+  sideways floors 28-31 ppt: 19 s, holes 7, thrown 2, bumps 1, fell 4, grew shut 3, sat 0, helped 2
+  sideways floors 31-34 npp: 45 s, holes 28, thrown 5, bumps 3, fell 4, grew shut 3, sat 0, helped 6
+  sideways floors 37-41 qpp: 23 s, holes 5, thrown 1, bumps 4, fell 1, grew shut 3, sat 0, helped 0
+GOOD.
