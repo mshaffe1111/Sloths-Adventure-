@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 const { generateAllLevels } = await import('./worldsData.ts');
 const { generateStage } = await import('./stageGenerator.ts');
 const { DIRECT_LEVELS } = await import('./direct/registry.ts');
-const { hillsDown, hillsWant, isOpenRock, openRock, setOpenRock } = await import('./openRock.ts');
+const { HILLS, hillsFoot, isOpenRock, openRock, setOpenRock } = await import('./openRock.ts');
 const { bankOpen, groundCeilings, pitsOf, setKitWorld } = await import('./protoArt.ts');
 type Platform = import('./types.ts').Platform;
 
@@ -34,10 +34,14 @@ test('open rock has no pit\'s shade in a low place and no wall\'s picture on a r
   assert.deepEqual(look(), { pits: look().pits, wall: true }); assert.ok(look().pits > 0);
 });
 
-test('the hills stay where they are over ground that covers their foot, and go all the way down over a deep place', () => {
-  const at = (y: number, w = 390, h = 844) => hillsWant([P('g', 0, y, 5000, 900)], 0, 0, w, h);
-  assert.equal(at(0.7 * 844), 0); assert.equal(at(0.5 * 844), 0); assert.equal(at(2000), 1); assert.ok(at(0.78 * 844) > 0.4 && at(0.78 * 844) < 0.7);
-  assert.equal(at(0.8 * 390, 844, 390), 0); assert.equal(at(390, 844, 390), 1);
-  assert.equal(hillsWant([P('ledge', 0, 800, 500, 40)], 0, 0, 390, 844), 0, 'a ledge is no ground');
-  let u = 0; for (let i = 0; i < 60; i++) { const n = hillsDown(u, 1, 1 / 30); assert.ok(n >= u && n <= 1); u = n; } assert.ok(u > 0.99);
+test('the hills go down exactly to the lowest ground in sight, and a ground at the side draws them down before it comes in', () => {
+  const W = 390, H = 844, FOOT = 560, at = (rocks: Platform[], x = 0) => hillsFoot(rocks, x, 0, W, H, FOOT), G = (y: number, x = -3000, w = 9000) => P('g', x, y, w, 900);
+  assert.equal(at([G(400)]), FOOT, 'the ground covers their foot: they lie as they always do');
+  assert.equal(at([G(700)]), 700 + HILLS.under); assert.equal(at([G(2000)]), H, 'never under the foot of the view');
+  assert.equal(at([G(400), P('ledge', 0, 800, 200, 40)]), FOOT, 'a ledge is no ground');
+  assert.equal(at([G(400, -3000, 3100), G(400, 300)]), H, 'between two rocks with nothing below: seen through');
+  // walking to a low place no step of them is bigger than a few px a step of his
+  let was = at([G(400, -3000, 4000), G(760, 1000)], 0), top = was;
+  for (let x = 1; x < 1400; x++) { const now = at([G(400, -3000, 4000), G(760, 1000)], x); assert.ok(Math.abs(now - was) < 1.2, `at ${x} it leaps ${now - was}`); was = now; top = Math.max(top, now); }
+  assert.equal(top, 760 + HILLS.under); assert.equal(at([G(400, -3000, 4000), G(760, 1000)], 1000 - W), 760 + HILLS.under, 'there as its edge comes in');
 });
