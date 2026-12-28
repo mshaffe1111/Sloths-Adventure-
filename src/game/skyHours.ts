@@ -36,12 +36,28 @@ export interface SkyHour {
   /** the clear water's surface, its wide band and its narrow one, under the white line */
   top: readonly [Rgba, Rgba];
   gray: readonly [string, string, string];
+  /** what the near strip's foot sinks into, where no water lies under it (scenery.ts sinkInDark; unset: the gray water's foot, with its far lights) */
+  deep?: string;
+  /** THE COUNTRY SINKS under him as he climbs (a shaft in the open, 9-2): how far each strip has gone down when he is at the very top, a share of the view's height; how high he is his piece says (setSunk). Unset: it stays */
+  sinks?: { far: number; mid: number; near: number };
   /** the sand, top to foot, at 0, 0.35, 0.62 (0.75 on the bed) and 1 */
   sand: readonly [string, string, string, string];
   /** what the trees of an earlier hour are dyed with as this one comes over them (hourRow.ts): their paint times this, against its low light */
   dye?: string;
 }
+let sunk = 0;
+/** how high he is on his way up, 0 to 1 (SkyHour.sinks) */
+export function setSunk(u: number): void { sunk = Math.min(1, Math.max(0, u)); }
+/** so far has a strip of the hour that is shown gone down (a share of the view's height) */
+export const sunkBy = (part: 'far' | 'mid' | 'near'): number => (sunk > 0 ? (skyHour()?.sinks?.[part] ?? 0) * sunk : 0);
 export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
+  // (World 9 at noon: 9-2, ART-W6; no water lies in it: its water's colors are World 6's noon, never shown)
+  w9noon: {
+    sun: '#fffbe4', deep: '#12301f', sinks: { far: 0.2, mid: 0.36, near: 0.7 },
+    earth: [120, 112, 78, 0.12], edge: [255, 246, 200, 0.36], wood: [196, 184, 138, 0.18], pool: { col: '#eefbe8', a: 0.1 },
+    clear: ['#c8f4f0', '#86dfe0', '#3ea9bd', '#1f7a96'], top: [[172, 246, 228, 0.55], [220, 255, 242, 0.8]], gray: ['#7f8789', '#676f71', '#4b5254'],
+    sand: ['#fff3c8', '#f3dca0', '#d8ba80', '#ae9262'],
+  },
   w6noon: {
     sun: '#fffbe4',
     earth: [126, 108, 66, 0.16], edge: [255, 244, 190, 0.38], wood: [196, 184, 138, 0.18], pool: { col: '#eefbe8', a: 0.3 },

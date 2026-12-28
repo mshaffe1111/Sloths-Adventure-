@@ -7,14 +7,14 @@ import type { DirectLayout, Floor, Setting } from './lay.ts';
 
 export const RISE_TOY = '9-92';
 /** the same in its paint, as far as it is painted (ART-W6; toy/RisePaintToyApp.tsx) */
-export const risePaintLayout = (way: string, s: Setting): DirectLayout => { const L = riseLayout(way, s); return { ...L, gray: undefined, beats: L.beats.map((b) => ({ ...b, floors: b.floors!.map((q) => (q.thin === 60 ? { ...q, thin: RISE.thick } /* (the balcony hangs: any deeper and it is painted as ground, black all the way down beside the shaft) */ : q.x1 - q.x0 === WALL ? { ...q, kit: true as const } /* (the shaft's own walls: the piece draws them) */ : q)) })) }; };
+export const risePaintLayout = (way: string, s: Setting): DirectLayout => { const L = riseLayout(way, s); return { ...L, gray: undefined, lean: true as const, bareAir: true as const, beats: L.beats.map((b) => ({ ...b, floors: b.floors!.map((q) => (q.thin === 60 ? { ...q, thin: RISE.thick } /* (the balcony hangs: any deeper and it is painted as ground, black all the way down beside the shaft) */ : q.x1 - q.x0 === WALL ? { ...q, kit: true as const } /* (the shaft's own walls: the piece draws them) */ : q)) })) }; };
 /** the shaft stands free, a chimney in the sky: how thick its two walls are, how far they go up over its last floor (px); sideways the view is so tall (ENG-W5D's room.land) */
 const X = 700, WALL = 44, SILL = 90, RIM = 236, FOOT = 400, LAND = 430;
 /** the shafts: each floor from the lowest up */
 const L = (cells = 'ttt') => ({ up: RISE.low, cells }), H = (cells = 'ttt') => ({ up: RISE.high, cells });
 export const RISE_CATS: Readonly<Record<string, readonly number[]>> = { all: [8, 11], level: [8] };
 /** the walls; and the ways in which his first answer is behind him */
-const WALLS: Readonly<Record<string, RiseRow['walls']>> = { down: [{ f: 1, c: 1 }], level: [{ f: 29, c: 1 }] }, LATER = ['ask', 'down', 'two', 'quick', 'friend', 'copy', 'chick', 'rest', 'last', 'grows', 'mirror', 'seat'], MORE: Readonly<Record<string, Partial<RiseRow>>> = { quick: { heals: 1 }, grows: { heals: 1 }, friend: { friend: { f: 2, c: 2 } }, last: { heals: 1, fire: true as const }, chick: { chick: { f: 2, c: 2 } }, rest: { rest: 3 }, level: { heals: 25, rest: 23, chick: { f: 33, c: 2 }, seat: 37, friend: { f: 39, c: 2 }, fire: true as const }, seat: { heals: 1, seat: 3 } };
+const WALLS: Readonly<Record<string, RiseRow['walls']>> = { down: [{ f: 1, c: 1 }], level: [{ f: 29, c: 1 }] }, LATER = ['ask', 'down', 'two', 'quick', 'friend', 'copy', 'chick', 'rest', 'last', 'grows', 'mirror', 'seat'], MORE: Readonly<Record<string, Partial<RiseRow>>> = { quick: { heals: 1 }, grows: { heals: 1 }, friend: { friend: { f: 2, c: 2 } }, last: { heals: 1, fire: true as const }, chick: { chick: { f: 2, c: 2 } }, rest: { rest: 3 }, level: { heals: 25, rest: 23, windows: [6, 13, 31, 40], chick: { f: 33, c: 2 }, seat: 37, friend: { f: 39, c: 2 }, fire: true as const }, seat: { heals: 1, seat: 3 } };
 export const RISE_WAYS: Readonly<Record<string, RiseRow['floors']>> = {
   // the whole of it, four chimneys, and each asks one new thing (the lead, 12-25): make a line; make it THERE (the roof is thin in one place); somebody sits in it; and the last, both at once, under a floor too thick
   all: [L(), L(), H(), L(), L(), H('ppt'), L(), L(), H(), L(), L(), H('kpp')],

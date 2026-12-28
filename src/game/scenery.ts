@@ -25,7 +25,7 @@ import { warmFloraArt, sceneryFlowers, paintShrub } from './paintedScenery.ts';
 import { isRich } from './rainforest.ts';
 import { drawHigh, dropHigh, highCover, highOf, highTop, highReady, type Climb } from './highBackdrop.ts';
 import { backdropStage, shownStem, canopyFor, paintedFor, peekPainted, onPaintedReady, hasPainted, keepOnly, onSetGone, setFailed, setIn, fetchSets, setNamed, showNamed, lateStem, FADE_IN_MS, type PaintedSet } from './paintedBackdrops.ts';
-import { hourShown, SKY_HOURS, skyHour } from './skyHours.ts'; // (ENG-W6A)
+import { hourShown, SKY_HOURS, skyHour, sunkBy } from './skyHours.ts'; // (ENG-W6A)
 import { isLean } from './lean.ts'; // (ENG-LIGHT)
 import { w5Mood, type W5Mood } from './w5Backdrop.ts';
 import { hourPart } from './hourRow.ts';
@@ -1935,7 +1935,7 @@ function drawStrip(ctx: CanvasRenderingContext2D, img: Layer, part: keyof typeof
   const top = snapDev(pl.top, k);
   if (stripMode === 'plan' && !(img instanceof HTMLImageElement)) return;
   if (stripMode !== 'raw' && img instanceof HTMLImageElement) {
-    drawFitted(ctx, img, part, par, camX, vw, vh, s, Math.max(s, fitS), top, dh, pitch, k, above && (top > 0 || climb) ? above : null); // (up a climb its sky comes into view sideways too: one fit for all of it)
+    drawFitted(ctx, img, part, par, camX, vw, vh, s, Math.max(s, fitS), top, dh, pitch, k, above && (top > 0 || climb || (part === 'far' && skyHour()?.sinks)) ? above : null); // (up a climb its sky comes into view sideways too: one fit for all of it)
     return;
   }
   // the sky, when the strip leaves room above it (upright): its rows at the strip's own scale
@@ -2171,7 +2171,7 @@ function carryUp(c: CanvasRenderingContext2D, img: HTMLImageElement, up: StripUp
 /** (ENG-LIGHT) and in an hour's dark water under it lie a few long lights, on toward him (farWater.ts) */
 function layFarLights(ctx: CanvasRenderingContext2D, near: Layer, camX: number, vw: number, vh: number, s: number, yOff: number): void {
   const hour = skyHour(), { top, dh } = stripTop('near', vh, s, yOff), y = top + dh * (1 - FAR_WATER.over);
-  if (!hour || y >= Math.min(vh, backdropStop)) return;
+  if (!hour || hour.deep || y >= Math.min(vh, backdropStop)) return;
   const pitch = tileW(near) * s * STRIP_FIT.near.k;
   drawFarLights(ctx, hour.pool.col, -((camX * travel.near) % pitch), y, vw, Math.min(vh, backdropStop), s);
 }
@@ -2207,7 +2207,7 @@ function sinkInDark(c: CanvasRenderingContext2D, cv: HTMLCanvasElement, bw: numb
   g.drawImage(cv, 0, cv.height - n, bw, n, 0, 0, 1, 1);
   g.drawImage(t, 0, 0, 1, 1, 0, 0, 96, 32);
   const hour = skyHour();
-  g.fillStyle = hour ? hour.gray[2] : 'rgba(8, 5, 12, 0.72)';
+  g.fillStyle = hour ? hour.deep ?? hour.gray[2] : 'rgba(8, 5, 12, 0.72)';
   g.globalAlpha = hour ? 0.8 : 1;
   g.fillRect(0, 0, 96, 32);
   g.globalAlpha = 1;
@@ -2983,7 +2983,7 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
       // (the stand-in sky is a plain gradient: it still fills the whole view, at the view's own scale)
       if (fa < 1) drawStrip(ctx, waitingSky(look, world), 'far', 0.05, camX, vw, vh, s, yo * 0.3);
       ctx.globalAlpha = fa;
-      drawStrip(ctx, set.far, 'far', 0.05, camX, vw, vh, farScale(set.sky, vh, ps, yo * 0.3), yo * 0.3, set.sky ?? null, farScale(set.sky, vh, ps, farMax));
+      drawStrip(ctx, set.far, 'far', 0.05, camX, vw, vh, farScale(set.sky, vh, ps, yo * 0.3), yo * 0.3 + sunkBy('far') * vh, set.sky ?? null, farScale(set.sky, vh, ps, farMax));
       if (rv) {
         ctx.globalAlpha = rk;
         drawStrip(ctx, rv.far, 'far', 0.05, camX, vw, vh, farScale(rv.sky, vh, ps, yo * 0.3), yo * 0.3, rv.sky, farScale(rv.sky, vh, ps, farMax));
@@ -2994,11 +2994,11 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
         // (a lit level's strips that came late, fading in: with their trunks' tops)
         const of = light && light.world === world && bakeScale >= 1 ? [light.pair.a, light.pair.b].find((id) => setNamed(id)?.mid === set.mid) : undefined;
         stripUp = of ? upOf(of, setNamed(of)!) : null;
-        drawStrip(ctx, set.mid, 'mid', 0.2, camX, vw, vh, ps, yo * 0.8);
+        drawStrip(ctx, set.mid, 'mid', 0.2, camX, vw, vh, ps, yo * 0.8 + sunkBy('mid') * vh);
         stripUp = null;
         // (in an hour of its own the near strip goes down into the hour's dark water: high up, its last rows stood under it as a smeared bar, skyHours.ts)
         stripDeep = !!skyHour();
-        if (set.near) drawStrip(ctx, set.near, 'near', 0.42, camX, vw, vh, grown(world, 'near', ps), yo);
+        if (set.near) drawStrip(ctx, set.near, 'near', 0.42, camX, vw, vh, grown(world, 'near', ps), yo + sunkBy('near') * vh);
         if (set.near && stripDeep && stripMode !== 'plan') layFarLights(ctx, set.near, camX, vw, vh, grown(world, 'near', ps), yo);
         stripDeep = false;
         ctx.globalAlpha = 1;
