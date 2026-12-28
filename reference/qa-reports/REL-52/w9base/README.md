@@ -13,7 +13,7 @@
 
 **THE LEAD'S RULE since 12-28, afternoon: a level's final hash goes into the base only after the lead's own word "played", not on the lane's word alone. One at a time.**
 
-| Level | Newest seen (6:10 PM) | Word |
+| Level | Newest seen (6:07 PM) | Word |
 |---|---|---|
 | 9-8 | 8a56887096180c0e7a3865eee06b144f1dc4c4e3 | not yet. Its older 11198b2472 was withdrawn (the light can freeze for good at the third room's gate), and what is in the base now has the same fault: it MUST be replaced |
 | 9-3, 9-4 | 939e872487dc69a300a66e8a333df930ee39f8e2 | not yet; 9-4's goal line has to lose its "!" |
@@ -38,7 +38,7 @@
 
 **My fault, cured 12-28:** from the first join till this commit no toy page could be built on this base. My script that takes a double toy out cut one row in the middle (vite.testlink.config.ts); tsc does not read that file, and I had not run tools/testlink/build.test.ts on the joined tree, which goes red on it. Found by ENG-W6LEAF. Now: that test is in w9done.sh, no join is committed without it; the script is gone; rows.mts compares every toy's row with every lane's (all the same but w91p, filled on purpose); a page is built on the base after each join.
 
-## All five on one tree, dry (12-28, 6:10 PM ET)
+## All five on one tree, dry (12-28, 6:07 PM ET)
 
 `w9next7.bundle`, name w9next7, 71804a7bee896164862b4f25875cfb264533d5cb: the base with the five hashes above, every one in its real place, types clean; 187 test files are running on it. It is a trial, never merged: a final hash joins the base by the same steps, one at a time. To look at it:
 
