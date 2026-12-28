@@ -12,6 +12,7 @@ Branch `t-art-w6` only. Everything $0. Each picture goes to its level's helper a
 - Makers: stick.py, branch.py, roof.py, pot.py, then pack.py (its sheet is 1524 x 3487; it stops over 4096. I lost the insect's shins once to a canvas too small).
 
 ## 9-2: painted whole
+**Newest: `6aaff3926a950ba04c9e38a138c64601dbf408e8`** (soft cool light for "there", he waves over Pokey's head, the toy pages open on finished ground), on top of the second piece.
 First piece `5d9accd5a2dc50eae33104503445ac4a5e0c441c` (ocelot, wall; the lead: yes to all of it). Second piece: `3065731114d5365124bf15a9510e5d6a772a1bc0` on ENG-W5G's `98686cd21` (the first is in it). Page w92p, stage 9-92. Pictures: `reference/art/w9-rise/piece-1-*.webp`, `piece-2-*.webp`.
 - Makers in `reference/art/w9-rise`, all into one folder (mine: scratch `ri`), then `pack.py <folder> <tree>`: face.py, stuck.py (needs enemies/ocelot-atlas.webp and face.py's pictures), wall.py (needs the FIRST w9-rise-back.webp, kept as `first-back.webp` beside it), light.py (after stuck.py: his shadow is cut from the loaf), smoke.py, fire.py, crust.py, air.py, more.py (chick, nest, breathing crust, low wall; slow, one name at a time). noon.py makes the backdrop's four strips; then `node tools/perf/stripink.mjs`. cat.py and room.py are only history.
 - Everything goes by FLOOR, never by y (ENG-W5G). The wall changes where the first roof with a hidden thin place begins, and over the rest: `stretches` in riseArt.ts. Windows: `windows` in the RiseRow (riseHarness.ts).

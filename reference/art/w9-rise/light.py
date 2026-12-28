@@ -1,7 +1,7 @@
 """9-2's LIGHT AND HEAT (ART-W6, 12-28; the lead's yes to the test picture), $0.   python3 light.py <repo> <out>   -> crust-<name>.png, three dots a px, _light.png
  breath, rush  the heat, 120 x 240, it runs upward without a seam: folds that lean on one another, no edge anywhere, sparks and ash in it. White here: risePaint.ts dyes it, amber low and pale high
  noon   what falls through a hole he has made, 200 x 160: warm gold, broad and soft, its middle at 100; pool the light where it lands, 190 x 26
- day    a thin place in a roof lets the day in, 90 x 160: narrow, cool and white, with a clear edge: never to be taken for the other
+ day    a thin place in a roof lets the day in, 110 x 160: narrow and cool, soft at its sides, gone at its foot: beside the warm broad one it stays apart by color and width
  gap    the still light over an old gap, 170 x 170
  window a hole broken in the shaft's side wall, 68 x 156 (the shaft on its right, as crust-side), the light that comes in by it: spill, 150 x 190"""
 import sys, math, numpy as np, cv2; from PIL import Image; from scipy import ndimage as nd
@@ -25,7 +25,7 @@ rgb = np.zeros(X.shape + (3,), np.float32) + (255, 206, 118)
 for _ in range(16): x, y, q = r.normal(100, 26), r.uniform(8, 152), r.uniform(.6, 1.1); m = np.clip((q - np.hypot(X - x, Y - y)) * K + .5, 0, 1) * .9; a = np.maximum(a, m); rgb = rgb * (1 - m[..., None]) + np.array((255, 246, 206), np.float32) * m[..., None]
 save('noon', rgb, a)
 X, Y = grid(190, 26); e = np.exp(-(((X - 95) / 58) ** 2) ** 1.6) * np.exp(-((Y - 11) / 6.5) ** 2); save('pool', (255, 214, 130), e * .85)
-X, Y = grid(90, 160); t = Y / 160; w = 19 + 18 * t; d = w - np.abs(X - 45); a = ss(d / 3.2 + .5) * (.52 - .20 * t) + np.exp(-((d - 1.6) / 1.8) ** 2) * .20; save('day', (232, 242, 255), a)
+X, Y = grid(110, 160); t = Y / 160; w = 21 + 15 * t; d = w - np.abs(X - 55); a = ss(d / (9 + 12 * t) + .30) * (.66 - .30 * t) * ss((1 - t) / .26) * (.93 + .07 * np.sin((X - 55) / w * 7 + .6)); save('day', (226, 238, 255), a); X, Y = grid(150, 24); save('daypool', (222, 236, 255), np.exp(-((X - 75) / 34) ** 2) * np.exp(-((Y - 12) / 5.) ** 2) * .5)   # (the lead, 12-28: no glass column, no lid at its foot)
 # the window: the side wall's own picture with a hole broken through it; the broken edge is lit from outside
 S_ = np.asarray(Image.open(out + '/crust-side.png').convert('RGBA')).astype(np.float32); X, Y = grid(68, 156); s = S_[60 * K:216 * K].copy(); r = np.random.default_rng(8); n = lambda q, sd: (lambda v: v / np.abs(v).max())(nd.gaussian_filter1d(np.random.default_rng(sd).normal(0, 1, q), 3.4 * K))
 top, bot = 20 + 6.5 * n(68 * K, 1) + 5 * np.floor(X[0] / 15 % 2), 138 + 5.5 * n(68 * K, 2) - 6 * np.floor((X[0] + 6) / 15 % 2); d = np.minimum(Y - top[None], bot[None] - Y); hole = np.clip(d * K + .5, 0, 1); lit = np.exp(-((d + 4.2) / 2.6) ** 2) * (d < 0); s[..., :3] = s[..., :3] * (1 - .75 * lit[..., None]) + np.array((214, 222, 226), np.float32) * .75 * lit[..., None]; ink = np.exp(-((d + 1) / 1.2) ** 2); s[..., :3] = s[..., :3] * (1 - .9 * ink[..., None]) + np.array((20, 17, 21), np.float32) * .9 * ink[..., None]; s[..., 3] *= 1 - hole
