@@ -8,6 +8,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { chairToy } from './direct/chairsToy.ts';
 import { CHAIR_TOY } from './direct/chairsHarness.ts';
 import type { DirectLayout, Setting } from './direct/lay.ts';
+import { PIECE_KINDS } from './pieces/index.ts';
 
 const LOW = 1100, HIGH = 880, THIN = 24;
 /** the feast's blocks on a thin upper floor (700..3900) over a lower road */
@@ -139,4 +140,9 @@ for (const s of ['normal', 'easy'] as const) test(`${s}: a drop off the feast's 
   for (let i = 0; i < 30 * 8 && !(i > 40 && sim.p.grounded); i++) sim.frame(i < 30 ? { right: true } : {});
   assert.ok(sim.p.x > 1200 && sim.p.x < 1500 && Math.abs(sim.p.y - 900) < 2, `set down at ${sim.p.x.toFixed(0)}, ${sim.p.y.toFixed(0)}`);
   assert.equal(sim.p.hp, s === 'normal' ? hp - 1 : hp);
+});
+
+test('every piece is on the list of pieces once (two lanes brought World 9\'s hot ground, each its own line: it ran twice, and the heat slowed him twice; REL-52, 12-28)', () => {
+  const twice = PIECE_KINDS.filter((k, i) => PIECE_KINDS.indexOf(k) !== i || PIECE_KINDS.findIndex((q) => q.id === k.id) !== i).map((k) => k.id);
+  assert.deepEqual(twice, []);
 });
