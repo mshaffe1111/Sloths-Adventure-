@@ -59,6 +59,9 @@ const W8_MAP: ReadonlyArray<import('./types.ts').MapWord> = [
   { word: 'Bedtime', icon: 'home' }, { word: 'Lullaby', icon: 'moon' }, { word: 'Quiet walk', icon: 'fern' },
 ];
 
+/** ... and World 9's, for the levels laid by hand so far, by stage */
+const W9_MAP: Readonly<Record<number, import('./types.ts').MapWord>> = { 2: { word: 'Hole by hole', icon: 'ascent' } };
+
 /** stages 1-9 of each world (the tenth is the guardian's lair) */
 export const STAGE_PLAN: Record<number, StageSpec[]> = {
   // ACT I · THE TRAIL
@@ -221,9 +224,10 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     // (8-9 is a direct level, direct/level89.ts: the shrine opens when all three are home; its third star is for Dot's sleep, WoodVoicePiece.star)
     { ...S('stealth', "Monarch's Wood", "Through the Monarch's wood. Don't wake Dot."), end: "don't wake\u00a0Dot", untimed: true, travel: 'right', asides: false },
   ] as StageSpec[]).map((q, i): StageSpec => ({ ...q, ...(q.end ? { map: W8_MAP[i] } : {}) })),
-  9: [
+  9: ([
     S('sprint', 'Pepper Air', 'Run through the hot, peppery air of the volcanic jungle.'),
-    S('ascent', 'Rising Heat', 'Climb the warm ledges up the volcano.'),
+    // (9-2 is a direct level (direct/level92.ts): a climb of its own rules, no rolled ascent; the shrine alone opens its exit. Its words the lead's, 12-28, WORDS_92)
+    { ...S('sprint', 'Rising Heat', 'Break the pale floor, climb through. The heat follows up every\u00a0hole.'), travel: 'up', end: 'up, hole by\u00a0hole' },
     S('vine_runner', 'Ember Canopy', 'Swing over the glowing rock.'),
     S('stealth', "The Drake's Doorstep", 'First he says, "Visitor." Then he says, "Intruder." Stay out of sight.'),
     S('sprint', 'Vent Riding', 'Open your leaf over the vents and ride the hot air.'),
@@ -231,7 +235,7 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     S('ascent', 'Lava Steps', 'Climb the cooled lava steps.'),
     S('relic_hunt', "Pell's Thread", 'The lieutenant keeps dropping bits of his thread. Find {n} of them.', 4),
     S('gauntlet', "The Drake's Hoard", "Fight through the Drake's hoard and reach the shrine."),
-  ],
+  ] as StageSpec[]).map((q, i): StageSpec => ({ ...q, ...(W9_MAP[i + 1] ? { map: W9_MAP[i + 1] } : {}) })),
   10: [
     S('sprint', 'The Door Made for Him', 'Go through the door in the netting. It is exactly your width.'),
     S('ascent', 'The Thousand Steps', 'Climb the thousand steps toward the fortress.'),

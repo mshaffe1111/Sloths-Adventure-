@@ -11,6 +11,7 @@ import { mudDug } from './softMud.ts'; // (ENG-W6MUD)
 import { dugView, dugWalls } from './dugView.ts';
 import { faceView } from './faceView.ts';
 import { floorOf, mothRides } from './mothReach.ts'; // (ENG-W5F)
+import { riseRides } from './riseReach.ts'; // (ENG-W5G)
 import { swoopView } from './swoopView.ts'; // (ENG-SWIM)
 import { troopView } from './troopView.ts'; // (ENG-W5E)
 import { tideCheck } from './tideCheck.ts';
@@ -1546,6 +1547,8 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     if (stage.sun) { const { row, ids } = stage.sun; for (const q of sunThrows(row)) { const to = plats.find((p) => Math.abs(p.y - q.y) < 2 && p.x <= q.x && p.x + p.width >= q.x); if (to) link(`p${ids[q.from]}`, pid(to)); } }
     // (in the feet of the offended moth, 8-5: mothReach.ts; ENG-W5F)
     if (stage.moths) for (const r of mothRides(stage.moths, stage.greatMoth)) { const a = floorOf(ground, r.from), b = floorOf(ground, r.to); if (a && b) link(pid(a), pid(b)); }
+    // (his head and the heat, 9-2: riseReach.ts; ENG-W5G)
+    if (stage.rises) for (const [a, b] of riseRides(stage.rises, ground)) link(`p${a}`, `p${b}`);
     // (the moth who carries him home, 8-9: woodVoice.ts `lift`. She comes to his call, sits down beside him and flies him to where she sleeps: from every floor she hears him on and has room on; ENG-W6BASKET)
     for (const m of stage.woodVoice?.moths ?? []) if (m.lift) { const to = plats.find((p) => Math.abs(p.y - m.floor) < 2 && p.x <= m.x && p.x + p.width >= m.x); if (to) for (const p of plats) if (p !== to && p.y > m.floor && p.width >= 2 * WOOD.moth.beside && Math.hypot(Math.max(p.x + WOOD.moth.beside, Math.min(p.x + p.width - WOOD.moth.beside, m.x)) - m.x, p.y - m.floor) < WOOD.hears.him - 40) link(pid(p), pid(to)); }
     // (ENG-W6CLAW: the marked roots' undersides, clawReach.ts: rolled to, caught, let go of)

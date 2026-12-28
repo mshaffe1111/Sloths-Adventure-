@@ -36,6 +36,7 @@ import { monarchLevel } from '../../src/game/monarchPlays.ts';
 
 import { playGlide } from '../difficulty/glideHand.ts';
 import { playHome } from '../difficulty/homeHand.ts';
+import { play92 } from '../difficulty/riseHand.ts';
 
 export type Pace2 = 'quick' | 'typical';
 /** he is at the door, or where he was when he stopped */
@@ -72,6 +73,7 @@ export const WAY_HANDS: Readonly<Record<string, (setting: Setting, w: Pace2, see
   '8-9': playWood, // (ENG-W6BASKET's hand)
   // (her three rounds, by the hands of the Monarch's own tests: monarchPlays.ts. A bot walks, and nobody walks to her: she carries him from wood to wood)
   '8-10': (s, w, n) => { const q = monarchLevel(s, w, n); return { out: q.won, at: q.at }; },
+  '9-2': (s, w, n) => play92(s, w === 'quick' ? 'sure' : 'child', n), // (ENG-W5G's hand)
 };
 /** the hand's run: at the door or not, the hearts it cost, and the level in play */
 export interface HandRun extends Played { hearts: number; seconds: number }
