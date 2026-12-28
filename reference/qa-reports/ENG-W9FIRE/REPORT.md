@@ -348,7 +348,7 @@ The star does nothing till 9-4 is joined. The card after the level when a star i
 
 Child's thumb, built page, Normal: 142.1 s upright (one heart, at the stair), 139.8 s sideways (one, in the turn). fireLine 37, tapCoal + fireDraw + fonts 16 pass; tsc 0; generalitycheck PASS. Looked at both cured places, both ways up, set down by script.
 
-# 9-3: he sank through whole wood, and could hang at an end for ever (Sun 12-27, 7:05 PM ET)
+# 9-3: he sank through whole wood, and could hang at an end for ever (Sun 12-27, 7:00 PM ET)
 **For READ-2: e72dc8902** (`--toy w93`): afc9d9ea0 with these two cures and nothing else. Point 3 stays held back; the tip of the branch has it, with the same cures.
 1. **READ-2's find:** at x 1500 and 4460 two branches stood 46 px apart inside one trunk that is drawn whole. Every join is 20 px or less now, rock to branch too: he walks, runs and stops on it, both ways, both settings. The fork stays open: there the branches part, and it is seen.
 2. **Found by a bot on the way:** where a branch ends at rock and its last piece had turned black and fallen, he came up on nothing and could hang there for ever (beats 5 and 8, in afc9d9ea0 too). The last piece, where the branch grows into its trunk, never turns black now.
