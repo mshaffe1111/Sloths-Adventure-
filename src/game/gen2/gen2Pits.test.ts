@@ -9,8 +9,9 @@ import assert from 'node:assert/strict';
 import '../headlessDom.ts';
 import { buildGen2Stage } from './pipeline.ts';
 import { GEN2_SEEDS } from './seeds.ts';
-import { rolledOf } from '../rolledSample.ts';
+import { rolledOf, rollAgain } from '../rolledSample.ts';
 import { resolveStage } from '../../../tools/gen2/curate.ts';
+rollAgain(); // (World 8 is laid by hand since 12-26: its old rolls are asked)
 type Stage = ReturnType<typeof buildGen2Stage>;
 
 /** what is wrong with the stage's floors: a solid top at or under the death line, or a floor with a bank beside it that ends well above it */

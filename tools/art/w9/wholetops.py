@@ -1,12 +1,15 @@
 """World 9's middle strips with whole tops (src/assets/backdrops/w9rose-mid, w9ash2-mid, w9night2-mid.webp; paintedBackdrops.ts REST_OF; ENG-W6LEAF 12-27).
 The tallest things of w9dawn, w9ash and w9night, a rock and a few crowns, fade out over the strip's first 90 rows (defringe.py --topfade); the paint under the fade is whole. This takes the fade out again. The
 three themselves stay as they are: shipped levels show them.
-   python3 tools/art/w9/wholetops.py
+   python3 tools/art/w9/wholetops.py w9rose     (or w9ash2, w9night2: only with the level that stands in it, for no set ships that no level uses, dressUse.test.ts; then node tools/perf/stripink.mjs)
 """
+import sys
 import numpy as np
 from PIL import Image
 # (from, to: the rows of the fade; over it only a stray hairline)
 for OF, TO_, FROM, TO in (('w9dawn', 'w9rose', 716, 802), ('w9ash', 'w9ash2', 762, 848), ('w9night', 'w9night2', 562, 640)):
+    if TO_ not in sys.argv[1:]:
+        continue
     im = np.array(Image.open(f'src/assets/backdrops/{OF}-mid.webp').convert('RGBA')).astype(float)
     a = im[..., 3]
     a[:FROM] = 0
