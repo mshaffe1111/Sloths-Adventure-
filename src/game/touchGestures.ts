@@ -377,6 +377,8 @@ export interface GestureEnv {
   calm?(): boolean;
   /** [ENG-W9FIRE] he is where a pull down is as quick as a flick up (pullThumb.ts) */
   pulls?(): boolean;
+  /** ... or (ENG-W5D) as quick as a flick up is anywhere else: wherever he is, but on what he climbs (pullThumb.ts PULL.plain) */
+  downs?(): boolean;
   /** he holds a wall of a hall he dug (dugHall.ts): the way on lies round its foot and along its roof as often as up it, so a plain push sideways counts (sidePush) */
   onDug?(): boolean;
   /**
@@ -601,6 +603,15 @@ export class TouchGestures {
   pullHeld(): boolean { return this.pt.holds(); }
   /** ... or one is on its way down that may yet be a pull */
   pullBegins(t: number): boolean { return !!this.env?.pulls?.() && this.pt.begins(t); }
+  /** where he is, a pull down counts at all; and it is the plain one (PULL.plain) */
+  private downAsks(): boolean { return !!this.env?.pulls?.() || this.plain(); }
+  private plain(): boolean { return !this.env?.pulls?.() && !!this.env?.refined?.() && !!this.env.downs?.(); }
+  /** the finger moved, or lifts: has it pulled? (a thumb that only comes home from its flick up says nothing, but on a lamp road) */
+  private pull(f: Finger, x: number, y: number, t: number): boolean {
+    const plain = this.plain(), q = this.pt.move(f.id, x, y, t, f.role !== 'ignored' && this.downAsks(), f.role === 'mover' && this.heldDir !== 'none', plain);
+    if (!q || (plain && q === 'home')) return false;
+    this.pulled(f, q === 'home'); return true;
+  }
   /** a finger has pulled him down: that is all it said. It is no tap and holds no mega; a lone one may steer from there, and any may flick up */
   private pulled(f: Finger, home: boolean) {
     f.megaDone = true; if (f.jabT !== undefined) { f.jabT = -1e9; this.sink.punchCancel?.(); }
@@ -777,9 +788,9 @@ export class TouchGestures {
     // [ENG-W9FIRE] (its stroke has been answered over or under: it still steers, and nothing else comes of it)
     this.says(this.bt.move(id, x, y, t, this.side()));
     if (this.bt.spent(id)) { f.ay = f.lowY = f.y; f.lowX = f.x; f.riseT0 = NaN; f.hist = [{ t, y, x }]; f.trail = [{ t, x, y }]; if (f.role === 'pending' && !this.mover()) { f.role = 'mover'; f.ax = f.x; } if (f.role !== 'mover') { f.consumed = true; return; } }
-    { const on = f.role !== 'ignored' && !!this.env?.pulls?.(); const q = this.pt.move(id, x, y, t, on, f.role === 'mover' && this.heldDir !== 'none'); if (q) this.pulled(f, q === 'home'); if (on && f.role !== 'mover' && this.pt.pulls(id)) { f.x0 = x; f.y0 = y; f.t0 = t; f.consumed = false; return; }
+    { const on = f.role !== 'ignored' && this.downAsks(); this.pull(f, x, y, t); if (on && f.role !== 'mover' && (this.plain() ? this.pt.pulled(id) : this.pt.pulls(id))) { f.x0 = x; f.y0 = y; f.t0 = t; f.consumed = false; return; }
       // (a thumb that runs him never holds him down, however far it went: he gets up by himself, and runs on)
-      if (on && f.role === 'mover' && this.heldDir !== 'none' && !this.pt.lies(id) && (this.duckOn || this.pt.pulls(id))) f.ay = f.y; } // [ENG-W9FIRE] (what it does next begins where it is)
+      if (on && f.role === 'mover' && this.heldDir !== 'none' && !this.pt.lies(id) && (this.plain() ? this.pt.pulled(id) : this.duckOn || this.pt.pulls(id))) f.ay = f.y; } // [ENG-W9FIRE] (what it does next begins where it is)
     if (f.role === 'mover') this.steer(f);
     else if (f.grip) this.wakes(f, t);
     else if (this.takesOver(f, t)) return;
@@ -823,7 +834,7 @@ export class TouchGestures {
     if (this.owned.delete(id)) { this.owner()?.up(id, t); return; }
     const f = this.fingers.get(id);
     if (!f) return;
-    { const q = this.pt.move(id, x, y, t, f.role !== 'ignored' && !!this.env?.pulls?.(), f.role === 'mover' && this.heldDir !== 'none'); if (q) this.pulled(f, q === 'home'); } this.pt.gone(id); // [ENG-W9FIRE]
+    this.pull(f, x, y, t); this.pt.gone(id); // [ENG-W9FIRE]
     const spent = this.bt.spent(id); this.says(this.bt.up(id, x, y, t, this.side())); if (spent) { f.ay = f.lowY = y; f.riseT0 = NaN; f.hist = [{ t, y, x }]; f.y0 = y; f.x0 = x; f.jabT = -1e9; } // [ENG-W9FIRE]
     if (f.flickClimb) {
       f.x = x;

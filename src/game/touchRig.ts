@@ -90,7 +90,7 @@ export class TouchRig {
     };
     this.g = new TouchGestures(sink, () => this.width, {
       assist: () => jumpHelp() !== 'off', air: () => inp.airJumpReady, megaReady: () => inp.megaReady, refined: refinedControls,
-      kickNear: () => inp.kickNear, onVine: () => inp.onVine, onSwing: () => inp.onSwing, onRope: () => inp.onRope, onNet: () => inp.onNet, onDug: () => inp.onDug, atVine: () => inp.atVine, inCover: () => inp.inCover,
+      kickNear: () => inp.kickNear, onVine: () => inp.onVine, onSwing: () => inp.onSwing, onRope: () => inp.onRope, onNet: () => inp.onNet, onDug: () => inp.onDug, atVine: () => inp.atVine, downs: () => inp.downs, inCover: () => inp.inCover,
     });
     inp.onFocusLost = () => this.g.cancelAll();
     inp.onCleared = () => this.g.restate();
