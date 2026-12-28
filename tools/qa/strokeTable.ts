@@ -4,12 +4,12 @@
  *   npx tsx tools/qa/strokeTable.ts [--n 200] [--only <words>] [--json]
  */
 import { TouchRig, type TouchEv } from '../../src/game/touchRig.ts';
-import type { Platform, Vine } from '../../src/game/types.ts';
+import type { Platform, Rope, Vine } from '../../src/game/types.ts';
 
 import { pathToFileURL } from 'node:url';
 
 const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
-const Y = 2000, VX = 1500, floor = { id: 1, x: 0, y: Y, width: 4000, height: 600, type: 'solid' } as Platform, vine = { id: 1, x: VX, topY: Y - 700, bottomY: Y, swaySpeed: 0, swayPhase: 0, vineType: 'tree_climb' } as unknown as Vine, liana = { id: 2, x: 2600, topY: Y - 700, bottomY: Y - 300, swaySpeed: 1, swayPhase: 0, vineType: 'swing_liana' } as unknown as Vine;
+const Y = 2000, VX = 1500, floor = { id: 1, x: 0, y: Y, width: 4000, height: 600, type: 'solid' } as Platform, vine = { id: 1, x: VX, topY: Y - 700, bottomY: Y, swaySpeed: 0, swayPhase: 0, vineType: 'tree_climb' } as unknown as Vine, liana = { id: 2, x: 2600, topY: Y - 700, bottomY: Y - 300, swaySpeed: 1, swayPhase: 0, vineType: 'swing_liana' } as unknown as Vine, rope: Rope = { id: 3, x0: 2900, x1: 3700, y: Y - 380, g0: Y, g1: Y, required: true };
 const PHONES = [390, 844] as const;
 let s = 1; const rnd = (a: number, b: number) => { s = (s * 16807) % 2147483647; return a + (b - a) * (s / 2147483647); }, sg = () => (rnd(0, 1) < 0.5 ? -1 : 1), deg = Math.PI / 180;
 
@@ -40,7 +40,20 @@ function pumps(id: number, x: number, y: number, most = 6): TouchEv[] {
   }
   out.push({ t: t + rnd(2, 120), k: 'u', id, x: out[out.length - 1].x, y: out[out.length - 1].y }); return out;
 }
-type At = 'floor' | 'foot' | 'beside' | 'vine' | 'liana';
+/** through these places, [ms, x, y] from the last, each stroke eased and trembling */
+function path(id: number, x: number, y: number, legs: Array<[number, number, number]>, t = 0): TouchEv[] {
+  const out: TouchEv[] = [{ t, k: 'd', id, x, y }]; let px = x, py = y;
+  for (const [ms, dx, dy] of legs) { const t0 = t; for (t += rnd(8, 17); t < t0 + ms; t += rnd(8, 17)) { const u = (t - t0) / ms, e = u * u * (3 - 2 * u); out.push({ t, k: 'm', id, x: px + dx * e + rnd(-1, 1), y: py + dy * e + rnd(-1, 1) }); } t = t0 + ms; px += dx; py += dy; }
+  out.push({ t: t + 4, k: 'u', id, x: px, y: py }); return out;
+}
+const drifts = (w: number) => { const o = runs(w).slice(0, 5); let x = w * 0.2 + 44, y = 600; for (let t = 90; t < 2500; t += 16) { x += rnd(-1.6, 1.6); y += rnd(-1.7, 1.6); o.push({ t, k: 'm', id: 1, x, y }); } o.push({ t: 2501, k: 'u', id: 1, x, y }); return o; };
+/** he sets out: the thumb lands, goes down a little and round to the side */
+const hooks = (w: number) => { const d = sg(); return path(1, w * 0.35, 600, [[rnd(50, 120), d * rnd(8, 22), rnd(6, 20)], [rnd(80, 200), d * rnd(35, 70), rnd(-6, 14)], [rnd(300, 900), rnd(-6, 6), rnd(-4, 12)]]); };
+/** to and fro, rolling down the glass as it turns */
+const rolls = (w: number) => { let d = sg(); const legs: Array<[number, number, number]> = [[rnd(80, 160), d * rnd(35, 60), rnd(0, 14)]]; for (let k = 0; k < 4; k++) { legs.push([rnd(150, 500), rnd(-5, 5), rnd(-3, 8)]); d = -d as 1 | -1; legs.push([rnd(100, 260), d * rnd(55, 110), rnd(-18, 30)]); } return path(1, w * 0.35, 560, legs); };
+/** flicks up, one after the other, and home again each time, or a little below */
+const homes = (w: number) => { const legs: Array<[number, number, number]> = []; for (let k = 0; k < 4; k++) { const up = rnd(40, 85), side = rnd(-14, 14); legs.push([rnd(70, 150), side, -up], [rnd(20, 250), 0, 0], [rnd(90, 300), -side, up + rnd(-10, 10)], [rnd(100, 500), 0, 0]); } return path(1, w * 0.35, 640, legs); };
+type At = 'floor' | 'foot' | 'beside' | 'vine' | 'liana' | 'rope';
 interface Row { name: string; at: At; meant: boolean; evs(w: number): TouchEv[]; did(q: Seen): boolean; /** when his stroke itself begins (ms) */ off?: number }
 interface Seen { x: number; ran: number; left: boolean; climbed: boolean; jumped: boolean; ducked: boolean; up: number }
 const X = (w: number) => w * rnd(0.2, 0.42), R = (w: number) => w * rnd(0.6, 0.85), H = 600, quick = () => rnd(80, 160), sloppy = () => rnd(120, 350), slow = () => rnd(350, 600), REST = 600;
@@ -70,6 +83,18 @@ const ROWS: Row[] = [
   { name: 'NOT MEANT, letting go: a thumb lies on the glass and trembles', at: 'vine', meant: false, evs: (w) => finger(1, X(w), H, { rest: 1500, d: rnd(0, 8), lean: rnd(-180, 180), ms: 100, hold: 100 }), did: (q) => q.left },
   { name: 'NOT MEANT, letting go: he pumps the liana', at: 'liana', meant: false, evs: (w) => pumps(1, w * 0.35, H), did: (q) => q.left },
   { name: 'NOT MEANT, letting go: one sweep to the side on the liana', at: 'liana', meant: false, evs: (w) => pumps(1, w * 0.35, H, 1), did: (q) => q.left },
+  { name: 'he ducks: a sloppy pull down', at: 'floor', meant: true, evs: (w) => finger(1, rnd(0, 1) < 0.5 ? X(w) : R(w), H, { d: rnd(38, 90), lean: 180 + rnd(-30, 30), ms: rnd(60, 220), hold: rnd(0, 200) }), did: (q) => q.ducked },
+  { name: 'he ducks: a resting thumb pulls down', at: 'floor', meant: true, evs: (w) => finger(1, rnd(0, 1) < 0.5 ? X(w) : R(w), H, { rest: 400, d: rnd(38, 90), lean: 180 + rnd(-30, 30), ms: rnd(60, 220), hold: rnd(0, 200) }), did: (q) => q.ducked, off: 400 },
+  { name: 'he runs, the second thumb pulls down', at: 'floor', meant: true, evs: (w) => [...runs(w), ...finger(2, R(w), H, { from: 500, d: rnd(38, 90), lean: 180 + rnd(-30, 30), ms: rnd(60, 220), hold: rnd(0, 200) })], did: (q) => q.ducked, off: 500 },
+  { name: 'he lets go of a rope: a sloppy pull down', at: 'rope', meant: true, evs: (w) => finger(1, rnd(0, 1) < 0.5 ? X(w) : R(w), H, { d: rnd(38, 90), lean: 180 + rnd(-30, 30), ms: rnd(60, 220), hold: rnd(0, 200) }), did: (q) => q.left },
+  { name: 'he lets go of a rope: the second thumb pulls down', at: 'rope', meant: true, evs: (w) => [...runs(w), ...finger(2, R(w), H, { from: 500, d: rnd(38, 90), lean: 180 + rnd(-30, 30), ms: rnd(60, 220), hold: rnd(0, 200) })], did: (q) => q.left, off: 500 },
+  { name: 'NOT MEANT, letting go: he goes along the rope, sloppy strokes', at: 'rope', meant: false, evs: (w) => finger(1, X(w), H, { d: rnd(40, 110), lean: 90 * sg() + rnd(-35, 35), ms: rnd(100, 500), hold: rnd(0, 900) }), did: (q) => q.left },
+  { name: 'NOT MEANT, letting go: a thumb takes him along the rope and drifts', at: 'rope', meant: false, evs: (w) => drifts(w), did: (q) => q.left },
+  { name: 'NOT MEANT, letting go: a resting thumb creeps, on the rope', at: 'rope', meant: false, evs: (w) => finger(1, X(w), H, { rest: REST, d: rnd(12, 32), lean: rnd(-180, 180), ms: rnd(600, 1100), hold: rnd(0, 300) }), did: (q) => q.left },
+  { name: 'NOT MEANT, letting go: a thumb slips as it lands, on the rope', at: 'rope', meant: false, evs: (w) => finger(1, X(w), H, { rest: 0, d: rnd(8, 15), lean: rnd(-180, 180), ms: rnd(30, 90), hold: rnd(20, 400) }), did: (q) => q.left },
+  { name: 'NOT MEANT, a duck: he sets out with a stroke that hooks down', at: 'floor', meant: false, evs: (w) => hooks(w), did: (q) => q.ducked },
+  { name: 'NOT MEANT, a duck: he runs, turns and runs, the thumb rolling', at: 'floor', meant: false, evs: (w) => rolls(w), did: (q) => q.ducked },
+  { name: 'NOT MEANT, a duck: he hops and hops, the thumb going home each time', at: 'floor', meant: false, evs: (w) => homes(w), did: (q) => q.ducked },
   // (a creep and a slip, down: the lead, 12-28: they never duck him, and never let go)
   { name: 'NOT MEANT, a duck: a resting thumb sinks', at: 'floor', meant: false, evs: (w) => finger(1, X(w), H, { rest: REST, d: rnd(12, 32), lean: 180 + rnd(-30, 30), ms: rnd(600, 1100), hold: rnd(0, 300) }), did: (q) => q.ducked },
   { name: 'NOT MEANT, a duck: a thumb slips as it lands', at: 'floor', meant: false, evs: (w) => finger(1, X(w), H, { rest: 0, d: rnd(8, 15), lean: 180 + rnd(-60, 60), ms: rnd(30, 90), hold: rnd(20, 400) }), did: (q) => q.ducked || q.jumped },
@@ -88,16 +113,17 @@ export function strokes(n: number, only?: string): Told[] {
     if (only && !new RegExp(only).test(row.name)) continue;
     s = 7; let hit = 0, all = 0; const ms: number[] = [];
     for (const w of PHONES) {
-      const rig = new TouchRig('1-1', 1, w); rig.r.bare([floor], [vine, liana]);
+      const rig = new TouchRig('3-5', 1, w); rig.r.bare([floor], [vine, liana], [rope]);
       for (let i = 0; i < n / 2; i++) {
         const p = rig.p, off = row.at === 'foot' ? rnd(-22, 22) : 0;
         rig.r.stand(row.at === 'floor' ? 600 : row.at === 'beside' ? VX + 30 : VX + off, Y); p.vx = p.vy = 0; p.climbing = false; p.facing = 1; rig.clear(); rig.run(400);
         const e = rig.r.e as unknown as { lastReleasedVineId: number | null; vineCooldownTimer: number }; e.lastReleasedVineId = null; e.vineCooldownTimer = 0;
         if (row.at === 'vine') { p.x = VX; p.y = Y - 350; p.climbing = true; p.grounded = false; p.vx = p.vy = 0; rig.run(100); if (!p.climbing) throw new Error('he does not hold the vine'); }
         if (row.at === 'liana') { rig.r.swing(liana, { angle: 0.1, omega: 0, len: 250 }); rig.run(400); if (!p.isVineSwinging) throw new Error('he does not hold the liana'); }
-        const x0 = p.x, y0 = p.y, q: Seen = { x: x0, ran: 0, left: false, climbed: false, jumped: false, ducked: false, up: 0 }, evs = i % 2 ? held(row.evs(w)) : row.evs(w), t0 = rig.now; let at = NaN;
+        if (row.at === 'rope') { rig.r.hang(rope, 3300, Y - 260); rig.run(500); if (!p.hanging) throw new Error('he does not hang on the rope'); }
+      const x0 = p.x, y0 = p.y, q: Seen = { x: x0, ran: 0, left: false, climbed: false, jumped: false, ducked: false, up: 0 }, evs = i % 2 ? held(row.evs(w)) : row.evs(w), t0 = rig.now; let at = NaN;
         rig.push(evs);
-        rig.run(evs[evs.length - 1].t + 450, () => { q.ran = Math.max(q.ran, Math.abs(p.x - x0)); if (row.at === 'liana') q.left ||= !p.isVineSwinging; else if (row.at !== 'vine') { q.climbed ||= !!p.climbing; q.jumped ||= !p.grounded && !p.climbing && p.vy < 0; q.ducked ||= !!p.ducking; } else q.left ||= !p.climbing; if (Number.isNaN(at) && row.did(q)) at = rig.now - t0 - (row.off ?? 0); });
+        rig.run(evs[evs.length - 1].t + 450, () => { q.ran = Math.max(q.ran, Math.abs(p.x - x0)); if (row.at === 'liana') q.left ||= !p.isVineSwinging; else if (row.at === 'rope') q.left ||= !p.hanging; else if (row.at !== 'vine') { q.climbed ||= !!p.climbing; q.jumped ||= !p.grounded && !p.climbing && p.vy < 0; q.ducked ||= !!p.ducking; } else q.left ||= !p.climbing; if (Number.isNaN(at) && row.did(q)) at = rig.now - t0 - (row.off ?? 0); });
         all++; if (row.did(q)) { hit++; ms.push(at); } void y0;
       }
     }

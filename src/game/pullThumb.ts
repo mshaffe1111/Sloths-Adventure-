@@ -7,7 +7,7 @@ export const PULL = {
   /** so many px down is a pull; of a thumb that is running him a few more, for it rolls as it goes */
   far: 14, steers: 18,
   /** (ENG-W5D) EVERYWHERE ELSE down is as quick as up: as far as a flick up has to go, and of the thumb that runs him so much further, for a thumb that steers rolls down the glass (the lead, 12-28; READ-2: half of all pulls on the ground, on a rope and on a branch did nothing) */
-  plain: { far: 26, steers: 36, /** hanging, swimming or in the air there is nothing to keep him down: he is told so for so long (s); a branch or a rope needs no more than a moment */ free: 0.35, hangs: 0.12 },
+  plain: { far: 26, steers: 36, /** (nothing waits at his head there: a creep may be told more strictly) */ speed: 0.14, /** hanging, swimming or in the air there is nothing to keep him down: he is told so for so long (s); a branch or a rope needs no more than a moment */ free: 0.35, hangs: 0.12 },
   /** A CREEP IS NO PULL (READ-2, 12-28: a thumb that only rests and sinks 16 px in a second ducked him, and kept him down): it has to be going down at least so fast now (px/ms), over so many px. A browser keeps a finger's first 15 px to
    *  itself and hands them over in one jump: after a rest that jump alone says nothing about speed, unless it is longer than this (px) */
   speed: 0.08, over: 3, jump: 22,
@@ -38,13 +38,13 @@ export class PullThumb {
   move(id: number, x: number, y: number, t: number, asks: boolean, runs: boolean, plain = false): false | 'pull' | 'home' {
     const f = this.on.get(id); if (!f) return false;
     if (y >= f.deep.y) f.deep = { y, t }; else if (f.deep.y - y >= PULL.up) { f.lay = f.pulled ? null : { ...f.deep, t }; f.pulled = false; f.deep = { y, t }; } /* (up again from a pull: the next one down is another) */ const lay = { x: f.x, y: f.y, t: t - 17 }, rested = t - f.t > PULL.rests; f.x = x; f.y = y; f.t = t;
-    const quick = y - lay.y > PULL.jump || f.real.some((q) => y - q.y >= PULL.over && y - q.y >= (t - q.t) * PULL.speed); f.real.push({ y, t }); while (f.real.length > 1 && t - f.real[0].t > PULL.within) f.real.shift();
+    const P = plain ? PULL.plain : PULL, quick = y - lay.y > PULL.jump || f.real.some((q) => y - q.y >= PULL.over && y - q.y >= (t - q.t) * (plain ? PULL.plain.speed : PULL.speed)); f.real.push({ y, t }); while (f.real.length > 1 && t - f.real[0].t > PULL.within) f.real.shift();
     if (f.lies) { f.lies.y = Math.max(f.lies.y, y); if (f.lies.y - y >= PULL.turns || Math.abs(x - f.lies.x) > PULL.aside) f.lies = null; }
     if (rested) { f.low = null; f.trail = [lay]; }
     if (f.low !== null) { f.low = Math.max(f.low, y); if (f.low - y < PULL.turns) return false; f.low = null; f.trail = []; }
     f.trail.push({ x, y, t }); while (f.trail.length > 1 && t - f.trail[0].t > PULL.within) f.trail.shift();
-    if (!asks || !quick) return false; const P = plain ? PULL.plain : PULL;
-    for (const q of f.trail) if (y - q.y >= (runs ? P.steers : P.far) && y - q.y >= Math.abs(x - q.x) * (runs ? PULL.steepSteers : PULL.steep)) { f.low = y; f.lies = runs ? null : { x, y }; const home = !!f.lay && t - f.lay.t < PULL.home && y < f.lay.y + PULL.far; f.pulled = !home; return home ? 'home' : 'pull'; }
+    if (!asks || !quick) return false;
+    for (const q of f.trail) if (y - q.y >= (runs ? P.steers : P.far) && y - q.y >= Math.abs(x - q.x) * (runs ? PULL.steepSteers : PULL.steep)) { f.low = y; f.lies = runs ? null : { x, y }; const home = !!f.lay && t - f.lay.t < PULL.home && y < f.lay.y + P.far; f.pulled = !home; return home ? 'home' : 'pull'; }
     return false;
   }
   gone(id: number) { this.on.delete(id); }

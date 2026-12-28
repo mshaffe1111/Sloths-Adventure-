@@ -86,15 +86,20 @@ export class TouchRig {
       kick: (dir) => (say('kick', dir ?? 0), inp.triggerTouchKick(dir ?? 0)),
       mega: () => (say('mega'), inp.triggerTouchMega()),
       climb: (d) => (say('climb', d), inp.triggerTouchClimb(d)),
+      branch: (way) => (say('branch', way), inp.triggerBranch(way)),
+      pull: (home) => (say(home ? 'home' : 'pull'), inp.triggerPull(home)),
       feedback: () => {},
     };
     this.g = new TouchGestures(sink, () => this.width, {
       assist: () => jumpHelp() !== 'off', air: () => inp.airJumpReady, megaReady: () => inp.megaReady, refined: refinedControls,
-      kickNear: () => inp.kickNear, onVine: () => inp.onVine, onSwing: () => inp.onSwing, onRope: () => inp.onRope, onNet: () => inp.onNet, onDug: () => inp.onDug, atVine: () => inp.atVine, downs: () => inp.downs, inCover: () => inp.inCover,
+      branch: () => inp.branchSide, pulls: () => inp.pulls, calm: () => !inp.branchHot, kickNear: () => inp.kickNear, onVine: () => inp.onVine, onSwing: () => inp.onSwing, onRope: () => inp.onRope, onNet: () => inp.onNet, onDug: () => inp.onDug, atVine: () => inp.atVine, downs: () => inp.downs, inCover: () => inp.inCover,
     });
     inp.onFocusLost = () => this.g.cancelAll();
     inp.onCleared = () => this.g.restate();
     inp.onBareTop = (bare) => this.g.bareTop(bare);
+    inp.pressing = () => this.g.presses(clock);
+    inp.pullHeld = () => this.g.pullHeld();
+    inp.pullBegins = () => this.g.pullBegins(clock);
     this.nextFrame = clock + FRAME_MS;
     this.nextTick = clock + TICK_MS;
   }

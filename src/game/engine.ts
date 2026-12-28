@@ -1544,7 +1544,9 @@ export class GameEngine {
     this.pullFree = !plain || hop || p.grounded ? 0 : pull ? (p.hanging ? PULL.plain.hangs : PULL.plain.free) : Math.max(0, this.pullFree - dt);
     // (in the air and in water as long as his finger lies there; off a rope it has said all it had to say)
     if (this.pullFree > 0 && held && !p.hanging && this.pullFree < dt * 1.5) this.pullFree = dt * 2;
-    if (plain || lamp) I.pullDown?.(plain && (ducks || this.pullFree > 0)); else I.pullDown?.(false);
+    // (on a marked root down held for CLAW.press takes him under: a quick pull stays a duck there, as a quick duck always did)
+    const brief = this.standingOnId !== null && this.clawRoots.some((r) => isTop(r, this.standingOnId!)) && !held && this.pullDuck.t > CLAW.press / 2;
+    I.pullDown?.(plain && ((ducks && !brief) || this.pullFree > 0));
   }
   /** off a climb's top to its one ledge (vaultDir): the bare side, while what his thumb kept from the climb is no push that way: a side held
    *  since before the top (`held`) does not steer him, in the air or on the ledge, until it is let go or pressed anew, and a lean is no run
