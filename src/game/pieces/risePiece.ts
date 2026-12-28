@@ -80,7 +80,7 @@ export class RisePiece implements StagePiece {
   constructor(readonly laid: RiseLaid, stage: GeneratedStage) {
     this.ys = riseYs(laid.row); this.paws = this.ys.map(newPaws);
     this.place9 = stage.config;
-    this.run = newRise(laid.row.floors.length); askHeat();
+    this.run = newRise(laid.row.floors.length); askHeat(); if (sectionOf(laid.row, 0).roof === laid.row.seat) this.run.grace = SEAT.longer;
     this.mids = laid.ids.map((f) => f.map((q) => stage.platforms.find((p) => p.id === q.mid) as Platform));
     this.breath = laid.row.floors.flatMap((f, i) => [...f.cells].flatMap((k, c) => (k === 'b' ? [{ f: i + 1, c, ps: [laid.ids[i][c].mid, ...laid.ids[i][c].rims].map((id) => stage.platforms.find((p) => p.id === id) as Platform) }] : [])));
     this.gone = laid.ids.flatMap((f, i) => f.flatMap((q, c) => (laid.row.floors[i].cells[c] === 'o' ? q.rims.map((id) => stage.platforms.find((p) => p.id === id) as Platform) : [])));
@@ -263,7 +263,7 @@ export class RisePiece implements StagePiece {
   private room() {
     const { base } = sectionOf(this.row, Math.min(this.at, this.row.floors.length - 1));
     // (a room higher up; not one he has only dropped out of, to the landing, and comes back to: his tries were forgotten each time)
-    if (base > this.base) { this.base = base; this.hops = 0; this.high = base; this.signed = this.answered = false; this.tries = 0; this.run.grace = 0; }
+    if (base > this.base) { this.base = base; this.hops = 0; this.high = base; this.signed = this.answered = false; this.tries = 0; this.run.grace = sectionOf(this.row, base).roof === this.row.seat ? SEAT.longer : 0; }
     this.run.slow = this.tries >= COPY.tries && this.row.floors[sectionOf(this.row, base).roof - 1].cells[0] === 'm' ? COPY.waits : 0;
     this.run.brisk = base ? BRISK.later : BRISK.first;
   }
