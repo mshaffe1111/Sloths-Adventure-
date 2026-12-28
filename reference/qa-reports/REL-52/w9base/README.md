@@ -1,4 +1,4 @@
-# The base of 0.10.30: World 9's one tree (12-28, 1:51 PM ET)
+# The base of 0.10.30: World 9's one tree (12-28, 5:08 PM ET)
 
 **It is this branch, release-0.10.20.** In it: main 4b212821e69bde67614bc859b47349aa5072edbd (0.10.29), the rock's edge (ENG-BOTS2), 9-4 and 9-8 in their real places, 9-1 and 9-3 as toys till they are handed over. A lane that wants to try itself on it: `git fetch origin release-0.10.20 && git merge -m "World 9's one tree [skip ci]" FETCH_HEAD`; nobody has to, REL-52 joins.
 
@@ -10,6 +10,17 @@
 | 9-8 | t-eng-w5d | 54336bcc9cc922f70073945b969f3237205aefa4 | in its place; its layout is being changed, taken again at the lead's hash |
 
 **The vine change is IN since 12-28, 2:29 PM ET** (ENG-W5D's 3d1076148: between two vines the nearer one, or the one he faces; for the whole game; the lead's yes). Played by touch in 1-4, 1-10, 3-7 and 10-2, before and now, 80 flicks (t-eng-w5d dc26a42756675efae347eab136ac1950f652e1be, REPORT.md 12-28): only 1-4 takes another vine, the one he faces. On this base, with it: 1-1's recorded plays 9 of 9 (all replay), vineFeel, vineField, vinePair, vineSnake, ropeCatch, camRepick, w5Lips, levels, mossSlide and the tower and picture tests, no red. READ-2's find on 9-8 is closed with it.
+
+**THE LEAD'S RULE since 12-28, afternoon: a level's final hash goes into the base only after the lead's own word "played", not on the lane's word alone. One at a time.**
+
+| Level | Newest seen | Word |
+|---|---|---|
+| 9-8 | 11198b24724c316f5f58a6090b5d178b5f0e5acd | **NOT to be taken** (the light can freeze for good at the third room's gate; 1a3af17041 most likely too). What is in the base now has it as well and MUST be replaced |
+| 9-3, 9-4 | 29f0e7bcc69eef66e8259ecf1697d769e69795fd | one more small hash to come (a creeping thumb in 9-4; its goal line loses its "!") |
+| 9-2 | 78a345bfd018a8bfdc21c643b1d90fd680d1aa62 | not final |
+| 9-1 | d5d4596198ed976fed60b611c2c31071913722d5 | not final |
+
+**Cured in the base 12-28, 4:57 PM (812cf2c4a9dff395cef8de65d80bfbf845394dfd):** Dot's "Lift your thumb. Then push again." is no longer taken down when he is only thrown up where he stands. liftAgain.test.ts was red on 9-4: at its first flag a coal that only bumps him hit him every 1.4 s, and the line blinked. It is in the engine, so it holds for every level: more often up, never less.
 
 ## What met, and the cure
 
@@ -38,6 +49,15 @@
 - **World 6's claw levels to the pixel:** 9-3 and 9-4 changed clawRoot.ts, engine.ts and the touch layer. `samePlay.mts` plays a level with thumbs from a seed and writes every step's place, speed and hearts; the same thumbs on both trees: 4-1, 6-1, 6-2, 6-6, 6-7, 6-8, 6-9, 112 runs, 10,080 s of play, not one step different; he hung on a root in all six of World 6's (39 to 3,204 of 10,800 steps a level). It drives the engine, not the glass: the touch layer itself has its own tests.
 - Red, known, cured with the levels' last join: dressLoad 3 (9-4's recorded file list is still the old 9-4's: record 9-4, 9-2, 9-1 and 9-3 anew with recordfiles.mjs), dressUse 2 (9-1's and 9-3's skies are nobody's till they stand).
 
+### 9-3 and 9-4 dry in their places (5:08 PM)
+
+`w9next4.bundle`, name w9next4: w9next2 with 29f0e7bcc6 and the lane's own `reference/qa-reports/ENG-W9FIRE/w9-join.patch` on it. How it is made again with their last hash: `w9tree.sh <hash>`, `w9done.sh`, `git apply -3` that patch, `place93.py` (it settles the eight files that clash), then two lists of mine: levels.test.ts names the vine levels past World 4 one by one (4-4, 6-7, 8-3, 8-5, 10-6: old 9-3 and 9-4 were two of them), stageBackdrops.test.ts has 'w9leaf' among the far strips. Green on it: zones, helpVoice, mapWord, wayside, directLevel94, stageClue, levels, stageBackdrops, liftAgain; types clean. Red and the lane's: storyStyle (9-4's goal line has "!").
+For 9-8 the same: `fix98.py` settles wayside, zones and helpVoice.
+After 9-8's and 9-4's joins their file lists are recorded anew (`RECORD=1 BASE_PATH=/Sloths-Adventure-/ npx vite build --outDir /tmp/dist-rec --emptyOutDir; node tools/perf/recordfiles.mjs /tmp/dist-rec --only 9-4,9-8`): dressLoad 3 and fxLoad 1 went green with it.
+
+**The same thumbs on 100 other live levels, this base and the release (samePlay.mts):** only 1-4 differs, by the vine change, as meant.
+**Every test file on the base (1,248, at 6b4b74ee80), 1,074 answered at 5:08 PM:** red are 9-8's old state (handMade 5, handMadePace 2, stageQuality), 9-4's old file list (dressLoad 3, fxLoad 1), skies that are nobody's yet (dressUse 2), 9-4's goal line (storyStyle), and two cured since (clearNight, liftAgain). Nothing else.
+
 ## What each level owes before it can stand in its place
 
 Asked on trial copies with the levels in their places: 80 test files with all four, 13 again with only 9-4 and 9-8 (a red 9-1 hides what stands behind it).
@@ -59,4 +79,4 @@ The old computer-made versions of the four have no code of their own: a level's 
 ENG-BOTS2's patch (68f004b68f6cd289b28630294b0a38c0661e21b5), alone on main as f96c84a30: draw check PASS (58 of 58 scenes, 1:03 PM), clip check PASS (46 known, none new, 1:23 PM), its 7 tests green. On the page, by finger, six rocks (3-1, 4-1, 4-6, 5-1, 5-3, 6-1), both ways up: he comes down fast a few px over the end and presses in. Live version: inside the rock 30 of 312. Cured: 0 of 312. Counter-test, he comes down on or close to the end and does not press: on the top 162 of 168 on both. Scripts and picture: `../rock-edge/`.
 STILL TO RUN: the 18 slow gen2 files, in GitHub's full run on the joined head.
 
-Tools here (kept for the next join): w9tree.sh with ground.py (joins a lane on a plain common ground, each file on the newest version both lanes share), w9lost.sh, w9done.sh, w9lane.sh (a lane's tip with main, word by word), both.sh (is the result exactly both sides' changes?), sfmerge.py, toycheck.py, duimp.py, w9lock.sh.
+Tools here (kept for the next join): w9tree.sh with ground.py (joins a lane on a plain common ground, each file on the newest version both lanes share), w9lost.sh, w9done.sh, w9lane.sh (a lane's tip with main, word by word), both.sh (is the result exactly both sides' changes?), sfmerge.py, toycheck.py, duimp.py, w9lock2.sh (the live levels against main's), place93.py and fix98.py (the clashes of 9-3 and 9-8), see.mjs (pictures of a level in the real app).
