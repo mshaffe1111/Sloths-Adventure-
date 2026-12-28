@@ -45,10 +45,12 @@ export function marks(T: TowerIn, floors: readonly Rect[], keep: ReadonlyArray<{
 }
 
 /* made once, at twice its size, when the pictures are in */
-let made: { crack: HTMLCanvasElement[]; fire: HTMLCanvasElement[]; stars: HTMLCanvasElement[]; warm: HTMLCanvasElement; cool: HTMLCanvasElement; beam: HTMLCanvasElement; edge: HTMLCanvasElement } | null = null;
+let made: { crack: HTMLCanvasElement[]; fire: HTMLCanvasElement[]; stars: HTMLCanvasElement[]; warm: HTMLCanvasElement; cool: HTMLCanvasElement; beam: HTMLCanvasElement; edge: HTMLCanvasElement; crown: HTMLCanvasElement } | null = null;
 const canvas = (w: number, h: number, draw: (g: G) => void, k = 2) => { const c = document.createElement('canvas'); c.width = w * k; c.height = h * k; const g = c.getContext('2d'); if (g) { g.scale(k, k); draw(g); } return c; };
 /** how far the wall's blocks reach into the rock, and how high the piece is that is laid again and again (as high as the wall's own) */
 const EDGE = { w: 112, h: 480 } as const;
+/** what is left of the wall over its top: so high at the most, from over its left wall to its right */
+const CROWN = { h: 74, left: 60 } as const;
 function make(T: TowerIn): typeof made {
   if (made) return made; const sky = nightNow(); if (!sky || typeof document === 'undefined') return null;
   const run = (g: G, q: ReadonlyArray<readonly [number, number]>) => { g.beginPath(); q.forEach(([a, b], i) => (i ? g.lineTo(a, b) : g.moveTo(a, b))); };
@@ -65,6 +67,11 @@ function make(T: TowerIn): typeof made {
     stars: [hole(0, [620, 60, 200, 160], '#9fb2e6'), hole(1, [330, 120, 200, 160], '#9fb2e6')],
     warm: fade('206, 74, 30', 0.2), cool: fade('128, 156, 226', 0.17),
     beam: canvas(256, 256, (g) => { const f = g.createLinearGradient(0, 0, 0, 256); f.addColorStop(0, 'rgba(168, 190, 246, 0.5)'); f.addColorStop(1, 'rgba(168, 190, 246, 0)'); g.fillStyle = f; for (const [a, b] of [[150, 96], [176, 60], [206, 30]] as const) { g.beginPath(); g.moveTo(a, 0); g.lineTo(a + b * 0.42, 0); g.lineTo(a + b * 0.42 - 110, 256); g.lineTo(a - 134, 256); g.closePath(); g.fill(); } }, 1),
+    // (the tower broke off up there: here a block still stands on the wall, there two, there none)
+    crown: canvas(T.x1 - T.x0 + CROWN.left, CROWN.h + 4, (g) => {
+      const x0 = T.x0 - CROWN.left, W = T.x1 - x0, block = (x: number, y: number, w: number, h: number) => { g.save(); g.beginPath(); g.moveTo(x + 2, y + h); g.lineTo(x, y + 5); g.lineTo(x + 6, y); g.lineTo(x + w - 9, y + 2); g.lineTo(x + w, y + 9); g.lineTo(x + w - 1, y + h); g.closePath(); g.save(); g.clip(); g.translate(-x0, -(T.top - CROWN.h)); tiles(g, 'wall', { x: x0 - 2, y: T.top - CROWN.h - 2, w: W + 4, h: CROWN.h + 8 }, x0, T.top - CROWN.h, T.x1, T.top + 4, T.x0 - 14, T.foot - 26); g.fillStyle = 'rgba(128, 156, 226, 0.2)'; g.fillRect(x0 - 2, T.top - CROWN.h - 2, W + 4, CROWN.h + 8); g.restore(); g.strokeStyle = DARK; g.lineWidth = 2.6; g.lineJoin = 'round'; g.stroke(); g.strokeStyle = 'rgba(176, 190, 232, 0.34)'; g.lineWidth = 2; g.beginPath(); g.moveTo(x + 6, y + 2.6); g.lineTo(x + w - 9, y + 4.4); g.stroke(); g.restore(); };
+      for (let x = 0, i = 0; x < W; i++) { const w = Math.min(W - x, 40 + ((i * 31) % 34)), one = [30, 24, 0, 27, 0, 0, 26, 33, 22, 0][i % 10]; if (one && w > 20) { if (i % 10 === 0 || i % 10 === 7) block(x + 7, CROWN.h - one - 25, w * 0.66, 27); block(x, CROWN.h - one, w, one + 3); } x += w; }
+    }),
     // (block by block, some long, some short, each with its dark line and the dark it throws on the rock)
     edge: canvas(EDGE.w, EDGE.h, (g) => {
       const rows: Array<[number, number, number]> = []; for (let y = 0, i = 0; y < EDGE.h; i++) { const h = Math.min(EDGE.h - y, 34 + ((i * 29) % 34)), w = [58, 20, 84, 38, 9, 66, 30, 96, 48, 14][i % 10]; rows.push([y, EDGE.h - y - h < 24 ? EDGE.h - y : h, w]); y += rows[rows.length - 1][1]; }
@@ -93,6 +100,7 @@ export function paintHours(g: G, v: View, T: TowerIn, all: readonly Mark[], t: n
   if (!make(T)) return; const H = T.foot - T.top;
   wash(g, made!.warm, v, T.x0, T.x1, T.foot - H * 0.46, T.foot, false); wash(g, made!.cool, v, T.x0, T.x1, T.top, T.foot - H * 0.58, true);
   for (const m of all) if (m.x < T.x1) put(g, m, T, v, t, glow);
+  if (v.y < T.top + 4) g.drawImage(made!.crown, T.x0 - CROWN.left, T.top - CROWN.h, T.x1 - T.x0 + CROWN.left, CROWN.h + 4);
   // (moonlight, in over the wall: broad bands, one after the other, breathing)
   for (let y = T.top - 40, i = 0; y < T.foot - H * 0.6; y += 470, i++) { const a = moonAt(T, y + 200); if (a < 0.05 || y > v.y + v.h || y + 440 < v.y) continue; g.save(); g.beginPath(); g.rect(T.x0, T.top, T.x1 - T.x0, H); g.clip(); onStone(g, () => { g.globalAlpha = a * (0.4 + 0.08 * Math.sin(t * 0.5 + i)); g.drawImage(made!.beam, T.x0 + (i % 2) * 60, y, T.x1 - T.x0 - 60, 440); }); g.restore(); }
 }
