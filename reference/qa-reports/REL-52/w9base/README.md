@@ -25,6 +25,8 @@
 | 8 | stageFiles.json, stripInkData.ts | numbers and rows written by tools | joined by name; written anew |
 | 9 | stageBackdrops.ts, threadFixtureStage.ts, ToyPage.tsx, the toys' list | lines side by side; w9heat stood twice; w91p lacks dust, splash, faces, flowers | all kept, once; w91p's list filled |
 
+**My fault, cured 12-28:** from the first join till this commit no toy page could be built on this base. My script that takes a double toy out cut one row in the middle (vite.testlink.config.ts); tsc does not read that file, and I had not run tools/testlink/build.test.ts on the joined tree, which goes red on it. Found by ENG-W6LEAF. Now: that test is in w9done.sh, no join is committed without it; the script is gone; rows.mts compares every toy's row with every lane's (all the same but w91p, filled on purpose); a page is built on the base after each join.
+
 ## What each level owes before it can stand in its place
 
 Asked on trial copies with the levels in their places: 80 test files with all four, 13 again with only 9-4 and 9-8 (a red 9-1 hides what stands behind it).
