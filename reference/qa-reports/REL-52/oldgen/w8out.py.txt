@@ -1,0 +1,43 @@
+import re
+def rd(p): return open(p).read()
+def wr(p,s): open(p,'w').write(s)
+def sub(p,a,b,n=1):
+    s=rd(p); assert s.count(a)==n,(p,a[:100],s.count(a)); wr(p,s.replace(a,b))
+def cut(p,rx,b='',n=1,fl=re.S):
+    s=rd(p); s2,k=re.subn(rx,lambda m:b,s,flags=fl); assert k==n,(p,rx[:90],k); wr(p,s2)
+g='src/game/gen2/game.ts'
+sub(g,"import { w8Finish } from './worlds/w8.ts';\n",""); sub(g,"import { W8_GAME_STAGES, w8GameKit } from './worlds/w8Game.ts';\n","")
+cut(g,r"/\*\* World 8's stages \(w8Game\.ts\).*?\n\}\);\n\n")
+sub(g,"  ...W8_GAME_STAGES.map((id) => [id, w8Entry(Number(id.split('-')[1]))] as const),\n","")
+s=rd('src/game/gen2/seeds.ts')
+for k in ('8-1','8-2','8-3','8-5','8-6','8-8','8-9'):
+    i=s.index(f'  "{k}": {{\n'); j=s.index('\n  },\n',i)+len('\n  },\n'); s=s[:i]+s[j:]
+wr('src/game/gen2/seeds.ts',s)
+t='src/game/stageSheets.ts'
+sub(t,"import { W8_ROOM_STAGES } from './gen2/worlds/w8Rooms.ts';\n",""); sub(t,"[...W6_ROOM_STAGES, ...W8_ROOM_STAGES]","W6_ROOM_STAGES")
+cut(t,r"  // \(World 8's fungus steps and knot perches[^\n]*\n[^\n]*'w8-fungus'\);\n"); cut(t,r"  // \(World 8's generated stages: their set dressing[^\n]*\n[^\n]*'w8-decor'\);\n")
+q='src/game/stagePreload.ts'
+sub(q,"import { w8FungusReady } from './w8FungusArt.ts';\nimport { W8_FUNGUS_URL } from './w8FungusData.ts';\nimport { loadW8Decor } from './w8DecorArt.ts';\nimport { W8B_URL, W8C_A_URL, W8C_B_URL, W8GLOW_URL, W8VAR_URL } from './w8DecorData.ts';\n","")
+cut(q,r"    \} else if \(k === 'w8-fungus'\) \{.*?W8GLOW_URL\);\n")
+b='src/game/bounceArt.ts'
+sub(b,"import { drawW8BounceLeaf, w8LeafBox } from './w8DecorArt.ts';\n","")
+sub(b,"  if (world === 8 && p.id % 2 === 1) {\n    const leaf = w8LeafBox(p);\n    if (leaf) return leaf;\n  }\n","")
+sub(b,"  // (World 8: every other moon flower is the bouncy leaf of Matt's w8b sheet, w8DecorArt.ts)\n  const leaf = world === 8 && p.id % 2 === 1 && drawW8BounceLeaf(ctx, p, time, part, bottomY);\n  if (!leaf && cf && sf","  if (cf && sf")
+z='src/game/puzzlePlay.ts'
+sub(z,"import { drawW8Hammock, drawW8Piece, loadW8RoomArt } from './w8RoomArt.ts';\n","")
+sub(z,"    // (World 8: Matt's W8 sheet for its lever stump, glow pads and bark doors)\n    if (w === 8) loadW8RoomArt();\n","")
+sub(z,"        // (World 7: Matt's carved stone plate, w7PuzzleArt.ts; World 8: the glow-mushroom pad of Matt's W8 sheet: held down, it sinks into\n        // the bark and its glow dims, so it never reads as a bounce pad)\n","        // (World 7: Matt's carved stone plate, w7PuzzleArt.ts)\n")
+cut(z,r"          : this\.look\.world === 8 && drawW8Piece\(ctx, pl\.show[^\n]*\n          \? true\n")
+cut(z,r"        // \(World 8: the branch-lever stump[^\n]*\n[^\n]*drawW8Piece\(ctx, l\.show[^\n]*\n")
+sub(z,"w7PuzzleArt.ts; World 8: the bark door of Matt's W8 sheet, in its own piece of trunk)","w7PuzzleArt.ts)")
+cut(z,r"      : lw === 8 && drawW8Piece\(ctx, g\.show[^\n]*\n      \? true\n")
+sub(z,"World 4's is the plank of Matt's rope lift, World 8's a leaf hammock, every other","World 4's is the plank of Matt's rope lift, every other")
+cut(z,r"    // \(World 8: the leaf hammock[^\n]*\n[^\n]*drawW8Hammock[^\n]*\n")
+e='src/game/engine.ts'
+sub(e,"import { drawW8Decor, type W8DecorSet } from './w8DecorArt.ts';\n",""); sub(e,"import { drawBatSweep, drawDozeZ, drawRoost, drawW8Hide } from './batArt.ts';","import { drawBatSweep, drawDozeZ } from './batArt.ts';")
+cut(e,r"    // World 8's set dressing, behind the boughs[^\n]*\n[^\n]*w8set = [^\n]*\n    if \(w8set\)[^\n]*\n")
+cut(e,r"  /\*\*\n   \* World 8's bat roosts \(batArt\.ts\).*?drawRoost\(ctx, r\.x, r\.y, waking, this\.gameTime\);\n  \}\n\n")
+cut(e,r"[^\n]*const w8Hides = [^\n]*\n"); cut(e,r"      // \(World 8's roost hides[^\n]*\n[^\n]*w8look = [^\n]*\n[^\n]*drawW8Hide[^\n]*\n")
+r='src/game/protoArt.ts'
+sub(r,"import { drawW8Fungus } from './w8FungusArt.ts';\n",""); sub(r,"import { drawRoostBough } from './batArt.ts';\n","")
+sub(r,"    // (World 8's fungus steps and knot perches: the painted brackets, w8FungusArt.ts)\n",""); sub(r,"    if (p.style === 'fungus_shelf' && drawW8Fungus(ctx, p)) continue;\n    if (p.style === 'roost_branch' && drawRoostBough(ctx, p)) continue;\n","")

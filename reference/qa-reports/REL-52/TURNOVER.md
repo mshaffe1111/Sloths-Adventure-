@@ -9,7 +9,7 @@
 
 ## NEXT STEP (12-28, 1:51 PM ET)
 1. **The base of 0.10.30 is this branch** (`w9base/README.md`: what is in it, what each level owes, what is out on purpose). Next: join 9-1, 9-3 (with 9-4's newest) and 9-8 each at the hash the LEAD names, not at every push: `w9base/w9tree.sh <ref>` in a spare worktree, then `w9lost.sh`, by hand what is left, `w9done.sh`. Then the level's place, its tests, the live levels against main (`w9lock.sh`). Release only on Matt's "push"; no pull request before the lead says so.
-2. After the release (the lead): which steps of the gates job need the whole history, and a short download for the rest; `candidate.yml` and `build-apk.yml` have no limit on theirs; World 8's old generator with its seven pictures and its tests; 8-10's leftover door, its floor and the tune with it.
+2. After the release (the lead): which steps of the gates job need the whole history, and a short download for the rest; `candidate.yml` and `build-apk.yml` have no limit on theirs; the old generators of Worlds 6, 7 and 8 together, first thing after 0.10.30 (`oldgen/README.md`); 8-10's leftover door, its floor and the tune with it.
 
 ## Before every push that starts a run (agreed with ENG-W6A, 12-26)
 They push the tree with [skip ci] and send the hash; I run the quick gates on it, about 5 minutes, and only on my word comes the push without [skip ci]: tsc, generality, known lists, **timecheck**, roadmap, artcheck, shardproof, inventory, coverage, the version and list tests, and `filelist.mjs <dist> --walk`.
