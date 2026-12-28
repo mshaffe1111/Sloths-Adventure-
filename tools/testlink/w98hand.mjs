@@ -72,6 +72,8 @@ export function hand98(e, route, who, seed) {
       if (now.y > w.y + 4) { out.up = true; return out; }
       n++; return at.pad();
     }
+    // (he has hold of the vine already, a step early: up it)
+    if (now.c && !w.climb && !w.on && route[n + 1]?.climb && Math.abs(now.x - route[n + 1].x) < 20) { n++; return at.pad(); }
     // (up a vine: straight up; at its top it swings him in onto the ledge beside it, and there he stands)
     if (w.climb && now.y < w.y + 6 && Math.abs(now.x - w.x) < 120) { if (!now.g) return out; if (now.y > w.y - 6) { n++; return at.pad(); } }
     if (w.climb && now.y > w.y + 6 && Math.abs(now.x - w.x) < (now.c ? 40 : 12)) { out.up = true; return out; }
