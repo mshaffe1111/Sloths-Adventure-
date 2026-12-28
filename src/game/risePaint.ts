@@ -13,19 +13,20 @@ let im: HTMLImageElement | null = null, wall: HTMLImageElement | null = null, th
 function load(): boolean {
   if (typeof Image === 'undefined') return false;
   if (!im) { im = new Image(); trackAtlas(im, new URL('../assets/w9/w9-rise.webp', import.meta.url).href, () => { there = true; }, () => { im = null; }, () => { im = null; there = false; }); }
-  if (!wall) { wall = new Image(); trackAtlas(wall, new URL('../assets/w9/w9-rise-back.webp', import.meta.url).href, () => {}, () => { wall = null; }, () => { wall = null; }); }
+  if (!wall) { wall = new Image(); trackAtlas(wall, new URL('../assets/w9/w9-rise-wall.webp', import.meta.url).href, () => {}, () => { wall = null; }, () => { wall = null; }); }
   return there;
 }
 /** (said by its piece as a stage starts) */
 export const wearRise = (paint: boolean): void => { painted = paint; if (paint) load(); };
 export const inRise = (): boolean => painted && load();
 /** a picture with its left upper corner at x, y (two dots a px), so many times as wide and high */
-function stamp(g: G, n: Name, x: number, y: number, kx = 1, ky = 1): void { const [sx, sy, sw, sh] = RISE_ART[n]; g.drawImage(im!, sx, sy, sw, sh, x, y, (sw / 2) * kx, (sh / 2) * ky); }
+function stamp(g: G, n: Name, x: number, y: number, kx = 1, ky = 1): void { const [sx, sy, sw, sh, px, py] = RISE_ART[n]; g.drawImage(im!, sx, sy, sw, sh, x - px * kx, y - py * ky, (sw / 2) * kx, (sh / 2) * ky); }
 function mirrored(g: G, n: Name, x: number, y: number, kx = 1): void { g.save(); g.translate(x, 0); g.scale(-1, 1); stamp(g, n, 0, y, kx); g.restore(); }
 
 /** (a tile's top lies 6 px down in its picture) */
 const TOP = 6, RIM = (RISE.w - RISE.hole) / 2;
 export function paintCrusts(g: G, row: RiseRow, ys: readonly number[], run: RiseRun, bump: ReadonlyMap<string, number>, y0: number, y1: number): void {
+  shaft = { x: row.x, w: row.floors[0].cells.length * RISE.w, ys };
   for (let f = 1; f < ys.length; f++) {
     const Y = ys[f]; if (Y > y1 + 40 || Y < y0 - 60) continue;
     [...row.floors[f - 1].cells].forEach((k, c) => {
@@ -53,20 +54,37 @@ export function paintGrown(g: G, row: RiseRow, ys: readonly number[], run: RiseR
     else if (w >= 0) { const on = f === at ? tread : 0; stamp(g, 'grown', row.x + (w + 0.5) * RISE.w - 62 + (on > 0 ? 1.4 * on * Math.sin(t * 46) : 0), Y - TOP + on * 7); }
   }
 }
-/** the ocelot, his middle 34 over the floor at q.y. Cross as long as he is stuck, and he swells and shakes; popped free he is startled, then glad; at the edge of a hole he looks in; on the roof he waves */
+/** the shaft, as its crusts were last laid: how much room is over a floor, and which way he can look */
+let shaft: { x: number; w: number; ys: readonly number[] } = { x: 0, w: 420, ys: [] };
+const roomOver = (y: number): number => { const f = shaft.ys.findIndex((q) => Math.abs(q - y) < 40), up = shaft.ys[f + 1]; return f < 0 || up === undefined ? Infinity : shaft.ys[f] - up; };
+type Body = 'stuck' | 'plug' | 'sits' | 'loaf' | 'flies';
+/** where his head sits on each body (px from its point), and how far it leans */
+const HEAD: Record<Body, readonly [number, number, number]> = { stuck: [14, -80, 0], plug: [12, -80, -0.05], sits: [12, -80, 0], loaf: [30, -46, 0], flies: [4, -14, 0] };
+/** THE OCELOT. Stuck by the belly he is ashamed, then cross, and he swells and shakes; popped free he flies, startled; then he sits, or lies like a loaf where the next floor is low; he looks into a hole, sits in one as its lid, and waves out of the last.
+ *  In a hole q.y is 26 under the floor's top. He turns to the middle of the shaft, and what of him is wider than that is behind its wall */
 export function paintCat(g: G, q: { phase: string; t: number; x: number; y: number; vy: number }, sticks: number, t: number, edge: boolean): void {
-  const flies = q.phase === 'flies', n: Name = flies || (q.phase === 'sits' && q.t < 0.9) ? 'cat-wow' : q.phase === 'waits' || (edge && q.phase === 'friend') ? 'cat-peek' : q.phase === 'lid' ? 'cat-hole' : q.phase === 'waves' ? 'cat-wave' : q.phase === 'sits' || q.phase === 'home' || q.phase === 'friend' ? 'cat-glad' : 'cat-cross';
-  const u = q.phase === 'stuck' ? Math.min(1, q.t / sticks) : 0, big = 1 + 0.14 * u * u, shake = u > 0.3 ? Math.sin(t * 60) * 3 * u : 0, hop = n === 'cat-glad' && q.phase === 'sits' ? Math.abs(Math.sin(t * 3)) * 3 : 0, breath = flies ? 0 : 0.012 * Math.sin(t * 2.1);
-  g.save(); g.translate(q.x + shake, q.y - 34 - hop); g.rotate(flies ? q.t * 7 : q.phase === 'comes' ? 0.12 * Math.sin(t * 5) : 0); g.scale(big * (1 - breath), big * (flies ? 1.12 : 1 + breath));
-  if (n === 'cat-wave') { g.save(); g.translate(44, -8); g.rotate(-0.05 + 0.42 * Math.sin(t * 7)); stamp(g, 'cat-arm', -14, -52); g.restore(); }
-  stamp(g, n, -75, -74); g.restore();
+  const flies = q.phase === 'flies', held = q.phase === 'stuck' || q.phase === 'comes' || q.phase === 'lid' || q.phase === 'waves', floor = held ? q.y - 26 : q.y, b: Body = flies ? 'flies' : q.phase === 'waves' ? 'plug' : held ? 'stuck' : roomOver(floor) < 200 ? 'loaf' : 'sits';
+  const u = q.phase === 'stuck' ? Math.min(1, q.t / sticks) : 0, looks = q.phase === 'waits' || (edge && q.phase === 'friend'), face: Name = flies || (q.phase === 'sits' && q.t < 0.9) ? 'face-wow' : looks ? 'face-down' : q.phase === 'waves' ? 'face-wave' : q.phase === 'comes' || (q.phase === 'stuck' && u < 0.42) ? 'face-shy' : q.phase === 'stuck' ? 'face-cross' : 'face-glad';
+  const big = 1 + 0.14 * u * u, shake = u > 0.3 ? Math.sin(t * 60) * 3 * u : 0, glad = face === 'face-glad' && !held, hop = glad && q.phase === 'sits' ? Math.abs(Math.sin(t * 3)) * 3 : 0, breath = flies ? 0 : 0.012 * Math.sin(t * 2.1), left = q.x > shaft.x + shaft.w / 2 + 10 ? -1 : 1, [hx, hy, ha] = HEAD[b];
+  g.save(); if (!flies) { g.beginPath(); g.rect(shaft.x, floor - 400, shaft.w, 800); g.clip(); }
+  g.translate(q.x + shake, (flies ? q.y - 44 : floor) - hop); g.rotate(flies ? q.t * 7 : q.phase === 'comes' ? 0.05 * Math.sin(t * 5) : 0); g.scale(left * big * (flies ? 0.88 : 1 - breath), big * (flies ? 0.88 : 1 + breath));
+  if (b === 'plug') { g.save(); g.translate(52, -30); g.rotate(0.36 + 0.34 * Math.sin(t * 7)); stamp(g, 'cat-arm', 0, 0); g.restore(); }
+  stamp(g, `cat-${b}`, 0, 0); const down = looks ? 1 : 0; g.translate(hx + down * (b === 'loaf' ? 14 : 22), hy + down * (b === 'loaf' ? 8 : 18) + (flies ? 0 : 0.8 * Math.sin(t * 2.1 + 0.6))); g.rotate(ha + down * 0.24 + (flies ? 0 : 0.025 * Math.sin(t * 1.3) + (glad ? 0.03 * Math.sin(t * 3) : 0))); stamp(g, face, 0, 0); g.restore();
 }
 /** one shape of smoke about (0, 0), `k` as large as it is painted */
 export const paintSmoke = (g: G, kind: 'ring' | 'sausage' | 'square' | 'egg', k: number): void => stamp(g, kind, -80 * k, -50 * k, k, k);
-/** the shaft's back: the mountain's own rock, dark, from y0 down to y1; false till it is in */
-export function paintBack(g: G, x: number, w: number, y0: number, y1: number): boolean {
-  if (!inRise() || !wall?.complete || !wall.naturalWidth) return false; const H = 1200;
-  for (let a = Math.floor(y0 / H) * H; a < y1; a += H) { const p = Math.max(a, y0), q = Math.min(a + H, y1); g.drawImage(wall, 0, p - a, 420, q - p, x, p, w, q - p); } return true;
+/** what of the world is on the canvas, from top to bottom (y): nothing is laid that nobody sees */
+function seen(g: G): [number, number] { const m = g.getTransform?.(); return m && m.d > 0 && g.canvas ? [-m.f / m.d - 4, (g.canvas.height - m.f) / m.d + 4] : [-Infinity, Infinity]; }
+/** THE WALL BEHIND HIM, from y0 down to y1, in three stretches that part at `at` (the upper y first): stone the sun has bleached, an old sea floor, and the mountain's black columns with fire in their joints. Each lies over the one under it with a
+ *  torn edge. False till it is in */
+export function paintBack(g: G, x: number, w: number, y0: number, y1: number, at: readonly [number, number]): boolean {
+  if (!inRise() || !wall?.complete || !wall.naturalWidth) return false; const H = 1024, Z = 1.5, [v0, v1] = seen(g), ends = [y0, Math.max(y0, Math.min(y1, at[0])), Math.max(y0, Math.min(y1, at[1])), y1];
+  for (const k of [2, 1, 0]) { // (the lowest first)
+    const top = ends[k], end = ends[k + 1], col = (2 - k) * 630; if (end <= top) continue;
+    for (let b = end; b > Math.max(top, v0); b -= H) { const p = Math.max(b - H, top, v0), q = Math.min(b, v1); if (q > p) g.drawImage(wall, col, (p - b + H) * Z, 630, (q - p) * Z, x, p, w, q - p + 0.4); }
+    if (k < 2 && end < y1 && end > v0 - 70 && end < v1) g.drawImage(wall, k === 1 ? 0 : 630, 1536, 630, 105, x, end - 0.4, w, 70);
+  }
+  return true;
 }
 /** a bit that flies as a thin crust breaks, about (0, 0), so large */
 export const paintBit = (g: G, s: number): void => { const k = s / 14; stamp(g, `chip${(Math.round(s * 7) % 3) as 0 | 1 | 2}`, -9 * k, -8 * k, k, k); };
