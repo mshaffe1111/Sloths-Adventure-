@@ -1697,7 +1697,8 @@ export class RealReach {
     }
     // (a stump across the top of a branch a tap flips him on: under it and up again beyond, as he goes on foot. And the flame at the end: he stands still under it with the pot)
     const boughs = this.boughs();
-    for (const r of boughs?.roots ?? []) for (const q of r.stumps ?? []) for (const way of [1, -1] as const) {
+    // (and an ember that sits on its top, `sits`: past it below, the same way, only onward)
+    for (const r of boughs?.roots ?? []) for (const q of [...(r.stumps ?? []), ...boughs!.sitters(r)]) for (const way of 'sits' in q ? [1] as const : [1, -1] as const) {
       const key = `${r.id}:${q.x0}:${way}`, near = way > 0 ? q.x0 - 30 : q.x1 + 30, a = r.tap && REACH_FIRE.flips && !this.stumps.has(key) ? this.standingNear(near - 12, near + 12, r.y, 40) : undefined;
       if (!a) continue;
       sim.stand(near, r.y);
@@ -1705,7 +1706,7 @@ export class RealReach {
       const on = sim.p.grounded && Math.abs(sim.p.y - r.y) < 2 && (sim.p.x - q.x0) * way > 0 ? sim.platforms.find((k) => k.id === sim.standingOn) : undefined;
       // (an ember may have had him there: he tries it again, five times)
       { const n = (this.stumpTries.get(key) ?? 0) + 1; this.stumpTries.set(key, n); if (on || n >= 5) this.stumps.add(key); else changed = true; }
-      this.notes.push(`the stump at ${Math.round(q.x0)}, ${way > 0 ? 'on' : 'back'}: ${on ? 'under it' : 'no way'}`);
+      this.notes.push(`the ${'sits' in q ? 'ember that sits' : 'stump'} at ${Math.round(q.x0)}, ${way > 0 ? 'on' : 'back'}: ${on ? 'under it' : 'no way'}`);
       if (on) { this.add(this.standAnchor(on, sim.p.x), a.key); changed = true; }
     }
     // (a branch that is somebody: from where he has got on it he rides it across, out of the way of each ember by a tap; where it is then he can get off. One that lets itself down is there from then on)

@@ -26,7 +26,8 @@ export const S93 = {
   leaves: 420,
   /** he sees each ember come from this far (px) */
   ahead: 470,
-  /** (where two meet in one trunk he walks on over it, and may stop on it, 14 px apart, as from rock to branch, never over 20: the wood is drawn whole there; READ-2 sank through it, 12-27) */ b1: [624, 1516], b2: [1530, 2640], hi: [2690, 3330], lo: [2600, 3380], /** a stub of a branch, half way up from the lower one */ stub: [3404, 3476, 838], b3: [3520, 4476], stump: [4150, 4206], b4: [4490, 6176], end: 6196,
+  /** (where two meet in one trunk he walks on over it, and may stop on it, 14 px apart, as from rock to branch, never over 20: the wood is drawn whole there; READ-2 sank through it, 12-27) */ /** (and three columns of rock between the branches, each with a flag: no flag stands on a branch, for Down means something else at a flag. The lead, 12-27: no more than 2,300 px between two) */ k1: [1414, 1516], k2: [3520, 3626], k3: [4434, 4546],
+  b1: [624, 1400], b2: [1530, 2640], hi: [2690, 3330], lo: [2600, 3380], /** a stub of a branch, half way up from the lower one */ stub: [3404, 3510, 838], b3: [3640, 4420], stump: [4150, 4206], b4: [4560, 6176], end: 6196,
   /** THE SECOND HALF: rock, a stick insect over the fire, rock, the one with the leaf, rock, the burning branch, rock, the one with the leaf again (`sB2`: its tail), rock with the flame, the fire, rock with the door */
   r1: [6196, 6500], sA: [6518, 6868], r2: [7446, 7772], sB: [7790, 8170], r3: [9644, 10008], b5: [10022, 11968], r4: [11988, 12408], sB2: 12426, r5: [13944, 14508], sC: [14526, 14950], r6: [14968, 15514], flame: 14452, door: 15188, width: 15464,
   /** WHERE DO I WAIT: a stump across the top of the burning branch, half way */ stump5: [11400, 11456],
@@ -49,25 +50,27 @@ export const BLACK93 = 1;
 export function level93Layout(s: Setting): DirectLayout {
   const rock = (x0: number, x1: number, y: number = T.y): Floor => ({ x0, x1, y, style: 'moss_stone' }), leaves = (x0: number, x1: number, y: number, up: number = T.roof): Floor => ({ x0, x1, y: y - up - T.leaves, thin: T.leaves, style: 'moss_stone', roof: true });
   const flag = (x: number, floor: number) => ({ x, floor }), beat = (name: string, x0: number, x1: number, b: Omit<Beat, 'name' | 'x0' | 'x1'>): Beat => ({ name, x0, x1, ...b }) as Beat;
+  // (THREE PLACES ON EASY'S FIRST ROAD THAT ASK, each on a branch of its own: nobody runs by there with his thumb down; the lead, 12-27)
+  const asks = (q: EmberRow['embers'][number]): EmberRow['embers'][number] => (s === 'easy' ? { ...q, again: true, sits: true } : q);
   // (what holds the branches: great trunks behind them, up out of the picture)
-  const trunks = [T.b1[0] - 14, T.b1[1] + 7, T.lo[0] - 14, T.hi[0] - 24, T.hi[1] + 14, T.b3[0] - 26, T.b3[1] + 7, T.b4[1] + 20, T.b5[0] - 14, T.b5[1] + 10].map((x) => ({ x, w: 60 }));
+  const trunks = [T.b1[0] - 14, T.lo[0] - 14, T.hi[0] - 24, T.hi[1] + 14, T.b4[1] + 20, T.b5[0] - 14, T.b5[1] + 10].map((x) => ({ x, w: 60 }));
   return {
     width: T.width, height: 1400, spawn: { x: 160, floor: T.y }, exit: { x: T.door, floor: T.y }, gray: 'night', fall: 'heart',
     beats: [
       beat('1 one ember', 0, 1520, {
-        floors: [rock(0, T.r0, T.y), leaves(900, 1440, T.y)], flags: [flag(420, T.y)], clawRoots: [branch(T.b1, T.y)], stiltRoots: trunks,
+        floors: [rock(0, T.r0, T.y), leaves(900, 1380, T.y), rock(...T.k1)], flags: [flag(420, T.y), flag(1465, T.y)], clawRoots: [branch(T.b1, T.y)], stiltRoots: trunks,
         emberBranch: {
           // (one rolls down to the branch's very end as he comes, and there the first piece of bark turns black, ticks, and falls: he sees what black is before he stands on it)
           falls: { branch: 0, piece: 0, near: 300 },
-          lava: T.lava, flame: { x: T.flame, floor: T.y, up: 236, edge: T.r5[1] },
+          tells: WORDS_93.description, lava: T.lava, flame: { x: T.flame, floor: T.y, up: 236, edge: T.r5[1] },
           embers: [
-            { branch: 0, side: 1, from: 860, to: 640, ahead: 690 }, ember(0, 1, 1010, 760),
-            ember(1, 1, 1640, 1560), ember(1, -1, 1960, 1560), ember(1, 1, 2180, 1560),
+            { branch: 0, side: 1, from: 860, to: 640, ahead: 690 }, asks(ember(0, 1, 910, 760)),
+            asks(ember(1, 1, 1640, 1560)), ember(1, -1, 1960, 1560), ember(1, 1, 2180, 1560),
             // (the fork: over the higher branch they roll on top, along the lower one from below)
             ember(2, 1, 2790, 2700), ember(3, -1, 2790, 2610),
             // (the stump: one out of it along the top; then one from below, there about as long after him as black bark holds)
-            { branch: 4, side: 1, from: T.stump[0] - 20, to: 3530, ahead: 470 }, { branch: 4, side: -1, from: 4410, to: 3530, ahead: 610 },
-            ...comes93(s).five.map(([side, at]) => ember(5, side, at, 4516)),
+            { branch: 4, side: 1, from: T.stump[0] - 20, to: 3660, ahead: 470 }, { branch: 4, side: -1, from: 4410, to: 3660, ahead: 610 },
+            ...comes93(s).five.map(([side, at], i) => (i ? ember(5, side, at, 4580) : asks(ember(5, side, at, 4580)))),
             // (alone: it looks after him)
             // (on Easy the first one asks till he has let it by: nobody crosses this branch with his thumb down)
             ...comes93(s).alone.map(([side, at], i) => ({ ...ember(8, side, at, at < T.stump5[0] ? 10052 : T.stump5[1] + 24), ...(s === 'easy' && !i ? { again: true as const } : {}) })),
@@ -78,16 +81,16 @@ export function level93Layout(s: Setting): DirectLayout {
       }),
       beat('2 below as well', 1520, 2640, { floors: [leaves(1660, 2540, T.y)], clawRoots: [branch(T.b2, T.y)], petals: [] }),
       beat('3 the fork', 2640, 3500, { floors: [leaves(2860, 3260, T.high), { x0: T.stub[0], x1: T.stub[1], y: T.stub[2], thin: 26, style: 'moss_stone' }], clawRoots: [branch(T.hi, T.high), branch(T.lo, T.low)], petals: [{ x: 2980, floor: T.high, n: 1 }, { x: 3060, floor: T.high, n: 1 }, { x: 2980, floor: T.low, n: 1 }, { x: 3060, floor: T.low, n: 1 }] }),
-      beat('4 the stump', 3500, 4480, { floors: [leaves(3680, 4110, T.y)], clawRoots: [{ ...branch(T.b3, T.y), stumps: [{ x0: T.stump[0], x1: T.stump[1], up: 190 }] }] }),
+      beat('4 the stump', 3500, 4480, { flags: [flag(3573, T.y), flag(4490, T.y)], floors: [leaves(3700, 4110, T.y), rock(...T.k2), rock(...T.k3)], clawRoots: [{ ...branch(T.b3, T.y), stumps: [{ x0: T.stump[0], x1: T.stump[1], up: 190 }] }] }),
       beat('5 over, under, over, over, under', 4480, 6176, { floors: [leaves(4666, 6046, T.y)], clawRoots: [branch(T.b4, T.y)] }),
       beat('6 it has knees', 6176, 7680, { floors: [rock(...T.r1), rock(...T.r2), leaves(6560, 7412, T.y)], flags: [flag(6290, T.y), flag(7542, T.y)], clawRoots: [alive(T.sA)], sticks: [{ branch: 6, alone: true, tells: WORDS_93.description, steps: ['under', 'over', 'over', 'under', 'over'] }] }),
       // (the one with the leaf, from here to the door: it shares its leaf with him; it is afraid of the burning branch, and dares since he went first; it carries him on)
       beat('7 it shares its leaf', 7680, 10008, {
-        floors: [rock(...T.r3), leaves(7832, 8000, T.y), leaves(8000, 9732, T.y, T.rains)], flags: [flag(9748, T.y)], clawRoots: [alive(T.sB)],
+        floors: [rock(...T.r3), leaves(7832, 8000, T.y), leaves(8000, 9732, T.y, T.rains)], flags: [flag(9760, T.y)], clawRoots: [alive(T.sB)],
         sticks: [{ branch: 7, leaf: true, tells: WORDS_93.description, steps: ['under', 'over', 'hat', 'under', 'both', 'under', 'under', 'both', 'under', 'over', 'under', 'over', 'under'], next: { dares: T.b5[0] + 200, lands: T.r4, x: T.sB2, steps: ['under', 'both', 'under', 'tail', 'under', 'over', 'both', 'under', 'tail', 'under'] } }],
       }),
       beat('8 he goes first', 10008, 11978, { floors: [leaves(10208, 11100, T.y), leaves(11100, 13984, T.y, T.rains)], clawRoots: [{ ...branch(T.b5, T.y), stumps: [{ x0: T.stump5[0], x1: T.stump5[1], up: 190 }] }] }),
-      beat('9 it dares', 11978, 13934, { floors: [rock(...T.r4)], flags: [flag(12078, T.y)] }),
+      beat('9 it dares', 11978, 13934, { floors: [rock(...T.r4)], flags: [flag(12040, T.y)] }),
       beat('10 the pot, and who comes', 13934, T.width, { floors: [rock(...T.r5), rock(...T.r6), leaves(T.r5[1] + 5, T.r6[0] + 65, T.y)], flags: [flag(T.r5[0] + 110, T.y), flag(T.r6[0] + 86, T.y)], clawRoots: [alive(T.sC)], sticks: [{ branch: 9, steps: [], leaf: true, comes: { on: BRANCH_MOMENTS.hiss, was: 1 } }] }),
     ],
   };

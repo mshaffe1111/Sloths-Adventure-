@@ -21,7 +21,9 @@ export class Fires {
   /** each noise it made, by name (a test counts them) */
   readonly heard: string[] = [];
   /** on: called with what each does (a lamp waits for one at its wick) */
-  constructor(private readonly tells?: (q: Fire, what: FireEvent, host: PieceHost) => void) {}
+  constructor(private readonly tells?: (q: Fire, what: FireEvent, host: PieceHost) => void, /** one has had him: none touches him for so long after (s) */ private readonly spares = 0) {}
+  /** ... so much of it is left (s) */
+  calm = 0;
   private hurt: PieceHurt | null = null;
   private readonly him: FireHim = { x: 0, y: 0, vx: 0, grounded: true };
 
@@ -41,13 +43,15 @@ export class Fires {
     this.hurt = null;
     this.sparks.step(dt);
     const him = this.body(host), p = host.player;
+    // (spared: he blinks, and they go through where he is)
+    this.calm = Math.max(0, this.calm - dt); if (this.calm > 0) p.invincibleTimer = Math.max(p.invincibleTimer, this.calm);
     for (const q of this.list) {
-      const ev = stepFire(q, dt, him, host.easy);
+      const ev = stepFire(q, dt, this.calm > 0 ? { ...him, y: Infinity } : him, host.easy);
       if (!ev) continue;
       if (ev === 'out') this.say('out', () => sound.playWhoosh());
       else if (ev === 'end') this.sparks.burst(q.x, q.y, 8, 120);
       else if (ev === 'touch') {
-        const away = q.x > p.x ? -1 : 1;
+        const away = q.x > p.x ? -1 : 1; this.calm = this.spares;
         this.sparks.burst(q.x, q.y, 14, 220);
         const bump = host.easy || !!q.spec.teach;
         this.say('touch', () => sound.playHitImpact(!bump));
@@ -62,7 +66,7 @@ export class Fires {
     if (this.list.some((q) => q.phase === 'gone')) this.list = this.list.filter((q) => q.phase !== 'gone');
   }
   hurts(): PieceHurt | null { return this.hurt; }
-  clear() { this.list = []; this.hurt = null; this.down = false; }
+  clear() { this.calm = 0; this.list = []; this.hurt = null; this.down = false; }
 
   /** under him: its shadow and its light on the ground before it */
   drawUnder(ctx: CanvasRenderingContext2D, host: PieceHost) {

@@ -420,3 +420,24 @@ The lead on ART-W6's test picture (94bab4257): head 62 x 55, three pairs of legs
 - Nothing he can stand on, no time and no rule changed. Built page, child, Normal: upright 129.2 s, sideways 129.5 s, no heart. stickPose 3, stickInsect 18 pass; tsc 0. Pictures 93-21, 93-22.
 - **For the paint:** under the high leaves (250 px) a shin is about twice as long as in the test picture: two ends and a middle that repeats. Its knees go up with the leaves (`POSE.share`).
 - Not checked again: late and Easy by touch, the bots, the draw check (a few lines more a leg).
+
+# 9-3 after READ-2's READY FOR PAINT: the lead's three, and the insect for ART-W6 (Sun 12-27, 8:52 PM ET)
+| Order (8:18 PM) | What a player meets |
+|---|---|
+| Flags: no more than 2,300 px apart, a lost life about 30 s | Three columns of rock stand between the branches of the first road, each with a flag: x 1465, 3573, 4490. Two of the later flags moved a little (9760, 12040: they were 2,330 apart). Widest gap 2,280. Lost anywhere (16 places, both settings, set back by the engine): he is back there after 16 s at most, 10 or less nearly everywhere |
+| Why no flag on a branch | A flag may not stand on one, a rule of the claw roots: Down at a flag means something else. So the columns |
+| Why the check was not red | It asked only levels that stand in their own place; 9-3 is still a toy. `WHOLE_TOYS` (threadFixtureStage.ts) names the whole levels that wait: levels.test.ts asks them the same now, both settings, and that each flag stands on a floor. **It found 9-4 too: 2,720 px on the run.** 9-4 has a flag at 6620 now; set back on the run he is there again after 4 s |
+| One mistake costs one heart | for 1.5 s after a hit no ember of the branches touches him, he blinks as long, and the black bark under him neither ticks nor falls |
+| Easy's first road asks at three more places | one ember on each of three branches sits where it comes out till he has let it by. Holding right he stops 150 px before it, is bumped for nothing every two and a half seconds, and does not get past; one tap, and he is. After three misses in a row Dot says once "Tap! Over it, or under it!" |
+
+**Found on the way, mended:** put back in the middle of a branch, an ember that had set off long before came at him from 130 px; it counts as gone by now. Jumping short off the upper way of the fork he fell between the step and the new column: the step goes up to it (100 jumps tried, none ends in the lava). My first Easy ember stopped him so near that nobody who waits for it to move got by (8 of 14 careless tries stuck): 150 px, not 46; 14 of 14 now.
+
+**For ART-W6:** `stickPose.ts` has their measures (hips, feet, thigh and shin, head); in fear it sinks 24 px. `StickInsectPiece.look(i, host)` gives all of it for one frame (`StickLook`): body, six feet and knees, head, face, where it looks, fear, leaf and how far open, wind, marks, shiver. `hangs`: the boughs, their middle and both ends; where the leaves leave off (x 9726 to 10214) a bare one slants on, for there it walked on air. The first insect has no leaf and hides its face without one. Gray draws the bough before the legs.
+
+| Built page, by touch | Normal, upright / sideways | Easy, upright / sideways |
+|---|---|---|
+| child | 130.7 / 129.8 s, no heart | 137.4 / 136.0 s, none |
+| late | 128.8 s, none / 129.0 s, one heart | 134.5 s, none / 134.7 s before the last change of Easy |
+
+**Careless hand** (one in three wrong, 14 tries, hearts given back): Normal 9.3 hearts, 14 of 14; Easy none, 14 of 14. **Bots:** Normal kid, adult, child, middle pass; Easy kid, child, middle pass on this hash. **Search player:** both settings, no trap; it knows the ember that sits, and planted without the flip it stays before it. Tests: emberBranch 18, stickInsect 18, stickPose 4, and fireLine, tapCoal, clawRoot, fireDraw, fonts, toyNumbers; tsc 0; generalitycheck PASS.
+**Not checked:** a cold reader on this one; a real phone; sounds by ear; the draw check with the boughs; 9-4's page by touch with its new flag (headless only: 143 to 152 s, all four through).

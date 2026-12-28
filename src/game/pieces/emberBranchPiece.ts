@@ -19,7 +19,7 @@ export class EmberBranchPiece implements StagePiece {
   readonly layers: readonly PieceLayer[] = ['world', 'front'];
   /** how many in a row have had him */
   private hits = 0;
-  readonly fires = new Fires((q, what) => { if (what === 'touch') this.hits++; else if (what === 'past') this.hits = 0; const i = this.asks.get(q); if (i === undefined) return; if (what === 'touch') this.near[i] = false; else if (what === 'past') this.let.add(i); });
+  readonly fires = new Fires((q, what) => { if (what === 'past' && this.fires.calm > 0) return; /* (it was spared him: he has not let it by) */ if (what === 'touch') this.hits++; else if (what === 'past') this.hits = 0; const i = this.asks.get(q); if (i === undefined) return; if (what === 'touch') this.near[i] = false; else if (what === 'past') this.let.add(i); }, BRANCH.calm);
   /** the embers that ask till he has let them by: which one each is; and which he has */
   private readonly asks = new Map<Fire, number>();
   private readonly let = new Set<number>();
@@ -34,6 +34,8 @@ export class EmberBranchPiece implements StagePiece {
   private readonly crumbs: Array<{ x: number; y: number; w: number; v: number }> = [];
   /** seconds since the hiss */
   private since = -1;
+  /** Dot has said what helps */
+  private told = false;
   constructor(readonly row: EmberRow, readonly roots: readonly ClawRoot[], platforms: readonly Platform[]) {
     this.bark = roots.map(barkOf);
     this.near = row.embers.map(() => false);
@@ -45,8 +47,9 @@ export class EmberBranchPiece implements StagePiece {
 
   step(dt: number, host: PieceHost) {
     const p = host.player;
+    if (this.row.tells && this.hits >= BRANCH.lets && !this.told) { this.told = true; this.say('told', () => host.help?.(this.row.tells!, { key: 'branch:tells', now: true })); }
     this.row.embers.forEach((q, i) => {
-      const mine = !!q.again && !this.let.has(i), r = this.roots[q.branch], from = mine && p.x > r.x0 - 40 && p.x < r.x1 - 200 ? Math.max(q.from, Math.min(p.x + q.ahead - 20, (r.stumps?.find((k) => k.x0 > p.x)?.x0 ?? Infinity) - 20)) : q.from, d = from - p.x, near = d > (mine ? 200 : 0) && d <= q.ahead;
+      const mine = !!q.again && !this.let.has(i), r = this.roots[q.branch], from = mine && !q.sits && p.x > r.x0 - 40 && p.x < r.x1 - 200 ? Math.max(q.from, Math.min(p.x + q.ahead - 20, (r.stumps?.find((k) => k.x0 > p.x)?.x0 ?? Infinity) - 20)) : q.from, d = from - p.x, near = d > (mine && !q.sits ? 200 : 0) && d <= q.ahead && !(q.sits && mine && this.fires.calm > 0);
       if (near && !this.near[i]) {
         // (those on their way are counted as hits)
         const few = p.hp - this.fires.list.filter((k) => k.phase !== 'gone' && !k.past).length <= BRANCH.spares, wait = (this.hits >= BRANCH.kind ? BRANCH.wait : 0) + (few ? BRANCH.few : 0) + (q.wait ?? 0);
@@ -62,11 +65,11 @@ export class EmberBranchPiece implements StagePiece {
     }
     this.fires.step(dt, host);
     this.sparks.step(dt);
-    // (what an ember rolls over is black)
-    for (const q of this.fires.list) if (q.phase === 'fly' && q.spec.side > 0) this.roots.forEach((r, k) => { if (Math.abs(r.y - q.spec.y) > 1) return; for (const b of this.bark[k]) if (!b.black && q.x > b.x0 && q.x < b.x1 && !thickEnd(this.bark[k], b)) { b.black = true; this.note('black', b.x0, host); } });
+    // (what an ember rolls over is black; but one that asks leaves the bark before him whole till he has let it by: he is never dropped past it)
+    for (const q of this.fires.list) if (q.phase === 'fly' && q.spec.side > 0 && !(this.asks.has(q) && this.row.embers[this.asks.get(q)!].sits && !this.let.has(this.asks.get(q)!))) this.roots.forEach((r, k) => { if (Math.abs(r.y - q.spec.y) > 1) return; for (const b of this.bark[k]) if (!b.black && q.x > b.x0 && q.x < b.x1 && !thickEnd(this.bark[k], b)) { b.black = true; this.note('black', b.x0, host); } });
     const show = this.row.falls, first = show && Math.abs(p.x - this.bark[show.branch][show.piece].x0) < show.near ? this.bark[show.branch][show.piece] : null;
     for (const list of this.bark) for (const b of list) {
-      const ev = stepBark(b, dt, b === first || (p.grounded && host.standingOnId === b.id), host.easy);
+      const ev = stepBark(b, dt, b === first || (p.grounded && host.standingOnId === b.id && this.fires.calm <= 0), host.easy);
       if (!ev) continue;
       this.note(ev, b.x0, host);
       if (ev === 'tick') { this.say('tick', () => sound.playPuzzle('press')); continue; }
@@ -86,9 +89,14 @@ export class EmberBranchPiece implements StagePiece {
   /** the top of the branch he is on or under (px) */
   private high(x: number): number { return this.roots.filter((r) => x > r.x0 - 60 && x < r.x1 + 60).reduce((m, r) => Math.min(m, r.y), Infinity); }
   hurts() { return this.fires.hurts(); }
+  /** (for the search player) what sits on this branch's top and has not been let by: as wide as he has to be past it */
+  sitters(r: ClawRoot): Array<{ x0: number; x1: number; sits: true }> { return this.row.embers.flatMap((q, i) => (q.sits && !this.let.has(i) && this.roots[q.branch].id === r.id ? [{ x0: q.from + 30 - BRANCH.stops, x1: q.from + 24, sits: true as const }] : [])); }
   /** nothing unseen stops him: he walks to the very brink, and there he stops by himself, as long as there is no way on (with no brink laid: the flame shuts the way) */
   rock(host: PieceHost) {
-    const f = this.row.flame, p = host.player; if (!f || (!f.edge && this.drip.done) || p.y < f.floor - 300) return;
+    const f = this.row.flame, p = host.player;
+    // (one that sits: he does not walk into it)
+    this.row.embers.forEach((q, i) => { if (!q.sits || this.let.has(i) || p.hanging) return; const r = this.roots[q.branch], e = q.from - BRANCH.stops; if (p.x > e && p.x < q.from && p.y > r.y - 120 && p.y < r.y + 24) { p.x = e; if (p.vx > 0) p.vx = 0; } });
+    if (!f || (!f.edge && this.drip.done) || p.y < f.floor - 300) return;
     // (as long as nothing lies there to carry him: after the hiss somebody has to come down first)
     if (f.edge) { const e = f.edge - BRANCH.brink; if (p.x > e && p.x < f.edge + 30 && host.platforms.some((q) => !q.broken && Math.abs(q.y - f.floor) < 6 && q.x > f.edge! - 4 && q.x < f.edge! + 30)) return; if (p.grounded && Math.abs(p.y - f.floor) < 8 && p.x > e && p.x < f.edge + 30) { p.x = e; if (p.vx > 0) p.vx = 0; } }
     else if (p.x > f.x + 46 && p.x < f.x + 200) { p.x = f.x + 46; if (p.vx > 0) p.vx = 0; }
@@ -97,7 +105,7 @@ export class EmberBranchPiece implements StagePiece {
   private lean = 0;
   guideDangers(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) { this.fires.guideDangers(out); }
   /** put back: the bark is whole again (a required piece is whole again), and no ember of before is in the air */
-  respawn() { this.asks.clear(); this.fires.clear(); this.near.fill(false); this.crumbs.length = 0; for (const list of this.bark) for (const b of list) { Object.assign(b, { black: false, stood: 0, gone: false }); const f = this.plats.get(b.id); if (f) f.broken = false; } }
+  respawn(host?: PieceHost) { this.asks.clear(); this.fires.clear(); this.hits = 0; const x = host?.player.x ?? -Infinity; /* (put back in the middle of a branch: what set off before he was there has gone by) */ this.near.forEach((_, i) => { const q = this.row.embers[i]; this.near[i] = x > this.roots[q.branch].x0 && x < q.from && x > q.from - q.ahead + 60; }); this.crumbs.length = 0; for (const list of this.bark) for (const b of list) { Object.assign(b, { black: false, stood: 0, gone: false }); const f = this.plats.get(b.id); if (f) f.broken = false; } }
 
   /** still under the flame: the pot up over his head */
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {

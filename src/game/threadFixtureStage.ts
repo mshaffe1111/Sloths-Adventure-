@@ -649,6 +649,9 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
 /** may this build open this toy: every one in a DEV build, a `qa` one in the test link's build too; none in the shipped game */
 const opens = (t: { qa?: true } | undefined): boolean => !!t && (devBuild() || (!!t.qa && qaBuild()));
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
+/** THE WHOLE LEVELS that are played by a toy's number till they stand in their own place, by the level they will be: the rules every level is held to are asked of them from the first day (levels.test.ts). ENG-W9FIRE, 12-27: 9-3 went two reads with
+ *  no flag for 5,870 px, for the rule was asked only of levels in their place. A builder sets his level's row here with the commit that makes it whole */
+export const WHOLE_TOYS: Readonly<Record<string, string>> = { '9-3': LEVEL_93, '9-4': LEVEL_94_PAINT };
 /** every toy's number (toyNumbers.test.ts: none twice) */
 export const toyNumbers = (): string[] => Object.values(TOYS).map((t) => t.id);
 /** a toy's layout by its id, or null (heldThumb.test.ts plays every one; ENG-W5D) */

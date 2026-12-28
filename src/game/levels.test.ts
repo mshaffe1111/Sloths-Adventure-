@@ -15,6 +15,9 @@ import { builtOnGen2 } from './stageGenerator.ts';
 import { hallRests } from './hallView.ts';
 import { crestsOf, treetopsOf } from './swoop.ts';
 import type { SlideCourse } from './w7Slide.ts';
+import { isTop } from './clawRoot.ts';
+import { onChairToy } from './direct/chairsToy.ts';
+import { threadFixtureLevel, toyLayoutOf, WHOLE_TOYS } from './threadFixtureStage.ts';
 import { PHYS } from './physics.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 import type { RealPlay } from './realPlay.ts';
@@ -198,6 +201,17 @@ test("planted: a flight's places to come back to: two of them 2,300 px apart, a 
   const s = generateStage({ ...levels.find((l) => l.id === '8-6')!, unlocked: true }), row = s.swoop!; assert.deepEqual(flightRests(s), []);
   assert.match(flightRests({ ...s, swoop: { ...row, waves: row.waves.map((w, i) => (i === 5 ? { ...w, air: 2400 } : w)) } }).join(), /px between two places to come back to/);
   assert.match(flightRests({ ...s, swoop: { ...row, foot: { ...row.foot!, y: row.foot!.y + 300 } } }).join(), /no floor is there/);
+});
+test('A LEVEL THAT STANDS ONLY ON ITS TOY YET is held to the same: a flag every 2300 px or nearer, both settings, each on a floor of its own and never on a branch; planted: the flags of one stretch taken out are named', () => {
+  assert.ok(Object.keys(WHOLE_TOYS).length >= 1);
+  for (const [id, toy] of Object.entries(WHOLE_TOYS)) {
+    if (DIRECT_LEVELS[id]) { assert.ok(!DIRECT_LEVELS[toy]); continue; } // (in its place: asked there, below)
+    for (const set of ['normal', 'easy'] as const) {
+      const s = onChairToy(toy, toyLayoutOf(toy)!, set, () => generateStage(threadFixtureLevel(toy), set)), cps = [...(s.checkpoints ?? [])].sort((a, b) => a.x - b.x); assert.deepEqual(flagGaps({ ...s, checkpoints: cps }), [], `${id}, ${set}`);
+      for (const c of cps) assert.ok(s.platforms.some((p) => !p.broken && !(s.clawRoots ?? []).some((r) => isTop(r, p.id)) && c.x >= p.x + 20 && c.x <= p.x + p.width - 20 && Math.abs(p.y - c.y) <= 2), `${id}, ${set}: the flag at ${Math.round(c.x)}`);
+      const far = cps.findIndex((c, i) => i > 0 && i < cps.length - 1 && cps[i + 1].x - cps[i - 1].x >= 2300); assert.ok(far > 0); assert.equal(flagGaps({ ...s, checkpoints: cps.filter((_, i) => i !== far) }).length, 1, `${id}: planted`);
+    }
+  }
 });
 test('every level has a flag every ~1500px (never more than 2300 apart) and a lives-safe spawn', () => {
   for (const l of walked) {

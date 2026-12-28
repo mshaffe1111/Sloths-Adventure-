@@ -61,7 +61,7 @@ export function level94Layout(s: Setting): DirectLayout {
       beat('4 which of the two', 2320, 3180, { floors: [rock(2320, 3180, F), rock(2730, 2840, F - S94.stone, S94.stone)], flags: [flag(2400, F)], petals: [{ x: 3060, floor: F, n: 1 }, { x: 3220, floor: F - 30, n: 1 }] }),
       beat('5 what I did', 3180, 3900, { floors: [rock(3180, RUN_94.x0, D)], flags: [flag(3290, D)] }),
       beat('6 it is behind me', 3900, 4500, { flags: [flag(3980, D)] }),
-      beat('7 on the run', 4500, 7260, { floors: [rock(RUN_94.x0, RUN_94.x1, D - RUN_94.up), rock(RUN_94.x1, 7900, D)], flags: [flag(4560, D)] }),
+      beat('7 on the run', 4500, 7260, { floors: [rock(RUN_94.x0, RUN_94.x1, D - RUN_94.up), rock(RUN_94.x1, 7900, D)], flags: [flag(4560, D), flag(6620, D)] }),
       beat('8 the stair', 7260, 7900, { floors: [rock(7480, 7580, D - 60, 14), rock(7585, 7695, D - 120, 14)], flags: [flag(7280, D)], petals: [{ x: 7840, floor: D, n: 1 }] }),
       beat('9 it goes first', 7900, 8520, { floors: [rock(7900, 8590, F)], flags: [flag(7930, F)] }),
       beat('10 five, and they are mine', 8520, 9260, { floors: [rock(8590, 9260, U)], flags: [flag(8550, F)] }),

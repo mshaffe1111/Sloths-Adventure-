@@ -11,7 +11,9 @@ export interface EmberRow {
   /** the lava's top under it all (world y) */
   lava: number;
   /** each ember: which of the level's marked branches, which side, where it comes out and ends, how near he is when it does */
-  embers: Array<{ branch: number; side: 1 | -1; from: number; to: number; ahead: number; /** it glows so much longer before it comes (s): the second of two out of one place */ wait?: number; /** he may step back from it, and it does not set off again as he comes on: once, till he is put back */ once?: true; /** it asks till he has let it by: as often as it has him it comes again, from as far ahead */ again?: true }>;
+  embers: Array<{ branch: number; side: 1 | -1; from: number; to: number; ahead: number; /** it glows so much longer before it comes (s): the second of two out of one place */ wait?: number; /** he may step back from it, and it does not set off again as he comes on: once, till he is put back */ once?: true; /** it asks till he has let it by: as often as it has him it comes again, from as far ahead */ again?: true; /** ... always out of its own place, and as long as it glows there he does not go past it on its side: he stops before it by himself (Easy: nobody runs by with his thumb down) */ sits?: true }>;
+  /** three in a row have had him: Dot says this, once */
+  tells?: string;
   /** this piece of a branch's top falls off by itself, with nobody on it, once it is black and he is so near (px): he has seen it before it can be his */
   falls?: { branch: number; piece: number; near: number };
   /** the flame that drips, high over this place on this floor; and how high */
@@ -26,6 +28,7 @@ export const BRANCH = {
   holds: { normal: 0.7, easy: 1 }, ticks: 0.18,
   /** the flame drips every so often (s), a drop falls so fast (px/s/s); he stands so near under it (px), still for so long, and the pot is up (s) */
   /** two in a row have had him: the next one glows so much longer (s). With so few hearts left: on Normal each one glows so much longer (s), and none ever stays away (the lead, 12-27: nothing plays itself); on Easy none comes at all, and after three in a row the next one stays away */
+  /** ONE MISTAKE COSTS ONE HEART (the lead, 12-27): when one has had him, no other touches him for so long, and the black bark under him holds (s) */ calm: 1.5, /** he stops so far before one that sits (px): it sets off, and he has half a second and more to be out of its way */ stops: 150,
   kind: 2, wait: 0.6, lets: 3, spares: 2, few: 0.5,
   drip: 1.7, drop: 900, under: 34, still: 0.22, /** with a brink beyond it: the pot comes out from so far before the flame (px); he stops so far before the brink (px) */ reach: 150, brink: 22,
   /** the pot is this high over his feet (px) */
