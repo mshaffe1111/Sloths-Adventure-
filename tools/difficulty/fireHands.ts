@@ -102,7 +102,8 @@ export function branchPad(e: Game, who: Who, s: Mind): FirePad {
   // (and while one is to come, or glows there, he waits on top where the bark is pale: black bark breaks under who waits. It is no further back than he can see)
   const at = root ? B.roots.indexOf(root) : -1, black = (x: number) => at >= 0 && B.bark[at].some((b) => b.black && !b.gone && x > b.x0 - 6 && x < b.x1 + 6);
   const waits = who !== 'never' && !!root?.stumps?.some((q) => p.x < q.x0 - 10 && q.x0 - p.x < 330 && B.fires.list.some((k) => k.phase !== 'gone' && !k.past && k.spec.side < 0 && k.x > p.x - 50 && k.x < q.x1 + 260)) && !B.fires.list.some((k) => k.phase !== 'gone' && !k.past && k.spec.side > 0 && Math.abs(k.spec.y - root!.y) < 8 && k.x > p.x - 40 && k.x - p.x < 480);
-  const pale = at >= 0 && B.bark[at].some((b) => !b.black && !b.gone && b.x0 < p.x && p.x - b.x1 < 330);
+  // (what one is still rolling toward is as good as black: he sees it roll)
+  const rolls = B.fires.list.find((k) => k.phase === 'fly' && k.past && k.spec.side > 0 && !!root && Math.abs(k.spec.y - root.y) < 8), pale = at >= 0 && B.bark[at].some((b) => !b.black && !b.gone && b.x0 < p.x && p.x - b.x1 < 330 && !(rolls && b.x1 > rolls.spec.to && b.x0 < rolls.x));
   if (waits && pale && under) return t - s.tapped > 0.42 ? tap() : {};
   if (waits && pale && p.grounded) return black(p.x) ? { left: true } : {};
   if (root && stump && !under && p.x < stump.x0) { if (B.fires.list.some((q) => q.phase === 'fly' && q.spec.side < 0 && q.x > p.x - 50 && q.x - p.x < 330)) return {}; return t - s.tapped > 0.42 ? tap() : {}; }
@@ -122,7 +123,9 @@ export function branchPad(e: Game, who: Who, s: Mind): FirePad {
   if (root && t - s.tapped > 0.42) {
     if (mine) return tap();
     if (who === 'never' && t - s.tapped > 0.9 && (p.grounded || under)) return tap();
-    if (under && who !== 'never' && t - s.tapped > (who === 'child' ? 0.9 : 2.2)) return tap();
+    // (late, but not blind: he does not come up into one that is just there)
+    const there = B.fires.list.some((q) => q.phase === 'fly' && !q.past && q.spec.side > 0 && Math.abs(q.spec.y - root.y) < 2 && q.x > p.x - 50 && q.x - p.x < 200);
+    if (under && who !== 'never' && !there && t - s.tapped > (who === 'child' ? 0.9 : 2.2)) return tap();
     if (under && p.x > root.x1 - 26) { if (who === 'late' && B.roots.some((r) => r.y > root.y + 60 && r.x0 < p.x && r.x1 > p.x)) return { down: true }; return tap(); }
   }
   return under ? { right: true } : onward(e, s, who);
