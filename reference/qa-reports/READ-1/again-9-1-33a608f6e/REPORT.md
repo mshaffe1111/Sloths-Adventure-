@@ -24,7 +24,7 @@ Second: 17 to 30 s, x 3,171 to 5,391. Two fields of two cats and a wall, and rig
 | Sideways x 14,966, only his head in the picture | **cured**, he and the tree are in it. `3-soft-earth-in-the-picture-14966.jpg` |
 | Hot table x 6,761 unfair, words too late | **cured.** Canes stand before it; the slow child stood there 8 s and got over. `2-hot-table-waits.jpg` |
 | Right alone reaches the table | **cured.** The first wall (x 1,891) held it for a whole minute, and the words are there at once. `1-first-wall-is-a-lesson.jpg` |
-| After a set back a held thumb is dead | **could not bring it about again.** A press while he burns now gets him out, 3 of 3. So I have not seen the old case cured, only avoided |
+| After a set back a held thumb is dead | **could not bring it about again.** A press just before the set back got him out, 3 of 3 (in one of them he may not have been burning yet). So I have not seen the old case cured, only avoided |
 | x 11,686, cooled and thrown back anyway | **cured.** The sleeper comes while he still has his stick; over in 7 s, even without a pull |
 | Thumb off on hot ground | better: about 5.5 s before he is set back |
 | Pull on a sleeper changes nothing | **cured.** 22 landings with a pull: speed 819 to 1,138. 22 without: mostly 672, at best 1,149 |
@@ -40,7 +40,7 @@ Second: 17 to 30 s, x 3,171 to 5,391. Two fields of two cats and a wall, and rig
 
 ## Judged from the pictures
 
-- Upright the brown-gray cloud covers the top third to half of the picture for the first 80 s. It is heavy for a dawn, and the volcano only comes into view at about 85 s. Sideways the volcano is there from the start and it is a finer picture.
+- Upright the brown-gray cloud covers the top third to half of the picture for the first 45 s, and less after that. It is heavy for a dawn, and the volcano only comes into view at about 85 s. Sideways the volcano is there from the start and it is a finer picture.
 - "Through the heat, and on." upright still touches the right edge. `5-end-words-at-the-edge.jpg`
 - The big dead tree near the start still travels along with him for about 18 s upright.
 
