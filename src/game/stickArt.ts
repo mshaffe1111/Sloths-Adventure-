@@ -108,15 +108,15 @@ export function drawBasinFront(ctx: CanvasRenderingContext2D, x: number, y: numb
   for (const [w, at] of [[u, x], [u2, x - 60]] as const) if (w < 1) for (let i = 0; i < 13; i++) { const k = (i * 0.618) % 1, up = (Math.sin(i * 12.9898) * 43758.5453) % 1, v = Math.min(1, w * 1.25 - k * 0.2); if (v > 0) stampPuff(ctx, at + (k - 0.5) * 190 * (0.5 + v * 0.7), y - 20 - 230 * v * (0.45 + 0.55 * Math.abs(up)), 16 + 34 * v, 1 - v, false); }
 }
 /** him on the stick: hugging it, his toes on the peg. `down` 0..1: how deep it is pressed now; `lean`: the tilt (radians) */
-export function drawOnStick(ctx: CanvasRenderingContext2D, p: PlayerState, share: number, down: number, lean: number, /** how far he has gathered himself for a push (0, 1; a little over it as he drops into it) */ pulled: number, bud = 0, last = false): boolean {
+export function drawOnStick(ctx: CanvasRenderingContext2D, p: PlayerState, share: number, down: number, lean: number, /** how far he has gathered himself for a push (0, 1; a little over it as he drops into it) */ pulled: number, bud = 0, last = false, /** so small he makes himself under a low rock (0, 1) */ small = 0): boolean {
   const f = p.facing;
   ctx.save();
   ctx.translate(p.x, p.y);
   ctx.rotate(lean);
   ctx.save(); ctx.translate(f * 17, 0); ctx.rotate(f * 0.05); ctx.scale(1, 1 - down * 0.14); /* (one landing left in it: it trembles, and its foot glows) */ if (last) ctx.translate(1.3 * Math.sin(p.y * 1.7 + p.x), 0); stampStick(ctx, share, true, last); if (last && !inW9('sleeper')) ctx.drawImage(ember(), -13, -17, 26, 26); if (bud > 0) { const u = Math.min(1, bud * 4); if (inW9('pepper')) stampW9(ctx, 'leaf', -26 * u, -stickLen(share) - 30 * u, 52 * u, 36 * u); else ctx.drawImage(leaf(), -26 * u, -stickLen(share) - 30 * u, 52 * u, 36 * u); } ctx.restore();
-  ctx.translate(-f * 3, -pegUp(share) * (1 - down * 0.5) + 9 * pulled);
+  ctx.translate(-f * 3, -pegUp(share) * (1 - down * 0.5) + 9 * pulled + 17 * small);
   // (pulled in: he hangs his weight on it)
-  ctx.scale(f * (1 + down * 0.16) * (1 + 0.1 * pulled), (1 - down * 0.24) * (1 - 0.17 * pulled));
+  ctx.scale(f * (1 + down * 0.16) * (1 + 0.1 * pulled), (1 - down * 0.24) * (1 - 0.17 * pulled) * (1 - 0.13 * small));
   const ok = heroStill(ctx, pulled || down > 0 ? 'climb_2' : p.vy < 0 ? 'climb_0' : 'climb_1', false);
   ctx.restore();
   return ok;

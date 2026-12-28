@@ -25,7 +25,7 @@ const SAYS: ReadonlyArray<readonly [file: string, call: string, n: number, who: 
   ['engine.ts', 'lanternSetBack(x, y, as)', 1, 'PieceHost.setBack hands it on'],
   // by their own hand, past softFall and respawnAtCheckpoint: they say it to his thumb themselves
   ['engine.ts', 'setDownThumb(as)', 2, 'softFall and respawnAtCheckpoint hand it on'],
-  ['engine.ts', "setDownThumb('loss')", 3, 'a splash in a teaching pool; in a teaching river; 8-1\'s sleeping bats scare him back'],
+  ['engine.ts', "setDownThumb('loss')", 4, 'a splash in a teaching pool; in a teaching river; 8-1\'s sleeping bats scare him back; a piece has walked him back itself after a loss (PieceHost.oldThumb: 9-1, on his own feet)'],
   ['engine.ts', "setDownThumb('way')", 2, 'a one-screen room\'s door (World 5); PieceHost.setDown: 7-6\'s hall falls and he stands beside it'],
   ['pieces/basketPiece.ts', "setBack(at.x, at.y, 'loss', !this.easy)", 1, 'an otter caught him: back in his basket'],
   ['pieces/basketPiece.ts', "setBack(x, floorUnder(host.platforms, x, p.y - 160, 400)?.y ?? p.y, 'loss', !this.easy)", 1, 'caught, and he never had a basket: a little way back'],
@@ -39,6 +39,7 @@ const SAYS: ReadonlyArray<readonly [file: string, call: string, n: number, who: 
   ['pieces/homeFlowersPiece.ts', "setBack(b.x, b.floor, 'loss')", 1, '8-4: he fell in the water, or the dark shut on him'],
   ['pieces/homeFlowersPiece.ts', "setBack(q.x, q.floor, 'way')", 1, '8-4: the app was closed on the way home, and opens at his flower: a start, nothing was lost'],
   ['pieces/stickPiece.ts', "setBack(c.x, c.y, 'loss')", 1, 'bare feet on hot ground too long: back where he last took a stick'],
+  ['pieces/stickPiece.ts', "setBack(h.to.x, h.to.y, 'loss')", 1, '9-1: he ran back for a stick, and something too high stood in his way'],
   ['pieces/strokePiece.ts', "setBack(fell.x, fell.y, 'loss')", 1, 'he fell off the paper birds'],
   ['pieces/troopPiece.ts', "setBack(h.at, h.y, 'loss', pays)", 1, 'the night monkeys lost him over the dark: back on his last bough'],
   ['pieces/sunPiece.ts', "setBack(from.x, from.y, 'loss')", 1, 'he fell between two trees of 8-1: back at the last one'],

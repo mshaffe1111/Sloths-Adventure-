@@ -140,7 +140,7 @@ export class GlassWatch {
  * takes one from (none: he has one from the start), the big ones who lie on their backs (`bellies`: the belly's middle and the ground under it; it throws him highest, stick or feet, and burns nothing),
  * the basin at the end (its middle, its water's top), and one look ahead (`look`): once, as he takes a stick on foot between x0 and x1, the picture goes to `to` and comes back
  */
-export interface StickRow { soft: readonly Strip[]; stands?: ReadonlyArray<{ x: number; y: number }>; bellies?: readonly BellyRow[]; basin?: { x: number; y: number }; look?: { x0: number; x1: number; to: readonly [number, number] }; roofs?: readonly Strip[] }
+export interface StickRow { soft: readonly Strip[]; stands?: ReadonlyArray<{ x: number; y: number }>; bellies?: readonly BellyRow[]; basin?: { x: number; y: number }; look?: { x0: number; x1: number; to: readonly [number, number] }; roofs?: ReadonlyArray<Strip & { /** a push under it only sits him down: here he learns it */ mild?: true; /** so low that he makes himself small under it and hops low by himself (LOW) */ low?: true }> }
 /** `size`: a cub, this share of a big one: a small bounce, whatever he fell */
 export interface BellyRow {
   x: number; y: number; size?: number;
@@ -153,6 +153,8 @@ export interface BellyRow {
 }
 /** a low roof over the way: its underside at `y` from x0 to x1. On a whole stick he sits too high for it: he knocks his head and is thrown back; on a worn one he goes under */
 export const HEAD = 78;
+/** UNDER A LOW ROCK (StickRow.roofs low; the lead, 12-28) he makes himself small, hops this high (px) however whole his stick is, and off the little one there this high: he fits. Only a push brings his head to the stone */
+export const LOW = { duck: 30, hop: 84, off: 118 } as const;
 /** how full a breathing one is now, 0 to 1: he fills slowly, holds, and lets it go */
 export const FULL = { in: 0.42, holds: 0.26, out: 0.18, /** from here he throws */ throws: 0.6, /** his belly's height, empty and full, as a share */ low: 0.62, high: 1.16 } as const;
 export function airOf(b: { s: number; at: number }, t: number): number {
@@ -228,9 +230,11 @@ export interface HomeHop { x0: number; y0: number; x1: number; y1: number; /** a
 /** his way from (x, y) to (tx, ty) over `tops` (the floors, left to right or not); null: something is in the way */
 export function wayHome(x: number, y: number, tx: number, ty: number, tops: ReadonlyArray<{ x0: number; x1: number; y: number }>): HomeHop[] | null {
   const way = Math.sign(tx - x) || 1, out: HomeHop[] = [], under = (at: number, from: number): number => { let y1 = Infinity; for (const f of tops) if (at >= f.x0 && at <= f.x1 && f.y > from - 420 && f.y < y1) y1 = f.y; return y1; };
-  let ax = x, ay = under(x, y); if (Math.abs(ay - y) > 14) return null;
+  let ax = x, ay = under(x, y), from0 = x;
+  // (he sits on somebody: a hop down off her first)
+  if (ay - y > 14 && ay - y < 90) { from0 = x + 44 * way; const to = under(from0, ay); if (Math.abs(to - ay) > 2) return null; out.push({ x0: x, y0: y, x1: from0, y1: ay, up: HOME.over }); ax = from0; } else if (Math.abs(ay - y) > 14) return null;
   const run = (to: number, y1: number) => { if ((to - ax) * way > 0) out.push({ x0: ax, y0: ay, x1: to, y1, up: 0 }); };
-  for (let at = x; (tx - at) * way > 0; ) {
+  for (let at = from0; (tx - at) * way > 0; ) {
     const next = (tx - at) * way < 6 ? tx : at + 6 * way, h = under(next, ay);
     if (Math.abs(h - ay) < 2) { at = next; continue; }
     // (the edge: over a gap to its other side, if there is one near; else down it, or up)
