@@ -27,14 +27,6 @@ export function climbReach(v: Pick<Vine, 'pair' | 'wide'>, climbing: boolean): n
   return (climbing ? HOLD_REACH : GRAB_REACH) + (v.pair ? v.pair / 2 : 0) + (v.wide ?? 0);
 }
 
-/** two he could take as easily, so near alike (px): then it is the one he faces */
-export const ALIKE = 24;
-/**
- * WHICH OF TWO in reach he takes (`d` px to its middle, right of him positive; less is sooner): the nearer one; about as near, the one on the side he pushes or faces. It was whichever the stage had laid first
- * (READ-2 on 9-8: between two, facing right, he took the one behind him; ENG-W5D). Holding on to one, only how near it is counts: his own.
- */
-export const vineRank = (d: number, side: number, climbing: boolean): number => Math.abs(d) - (!climbing && side !== 0 && Math.sign(d) === side ? ALIKE / 2 : 0) + (!climbing && side !== 0 && Math.sign(d) === -side ? ALIKE / 2 : 0);
-
 /**
  * A trunk whose top is a FLOOR (a piece's top within 14 px of the trunk's top, the trunk within a grab's reach of it): he can climb DOWN
  * it (hold down at its top: engine.ts downAtTop), and a top flush with a floor reads as a stump. The dark's light at its top (engine.ts):

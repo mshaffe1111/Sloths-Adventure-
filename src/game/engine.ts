@@ -332,7 +332,7 @@ import { drawLianaMoss, drawMossCover, drawPerchedEagle, drawSnag, mossHeight } 
 import { drawEagleRoost } from './w19Art.ts';
 import { shakeOffset } from './screenShake.ts';
 import { POWER_UP_SECS } from './powerUps.ts';
-import { climbReach, climbSpeedOf, floorTopTrunk, rustleGap, vineRank } from './vinePair.ts';
+import { climbReach, climbSpeedOf, floorTopTrunk, rustleGap } from './vinePair.ts';
 import { FeelRoom } from './feelPair.ts';
 import { drawTrunkTop, throughFloor, trunkTopBox } from './w3CapsArt.ts';
 import { clusterAbove, feelOf, floorUnder, handsSpan, handsSpeed, handsX, keepHands, pushClusters, stepHands, type Hands, type VineCluster } from './vineField.ts';
@@ -3193,8 +3193,6 @@ export class GameEngine {
     // the list), which threw him across to its swing
     const own = p.isVineSwinging ? this.vines.find((v) => v.id === p.swingVineId) : undefined;
     const carried = this.pieces.some((q) => q.carries?.()); // (ENG-W7HEAD)
-    let vineBest = Infinity;
-    const vineSide = this.input.state.left ? -1 : this.input.state.right ? 1 : Math.sign(this.input.state.jumpLean ?? 0) || p.facing;
     for (const v of own ? [own] : this.vines) {
       if (own) {
         nearSwingVine = v;
@@ -3217,12 +3215,10 @@ export class GameEngine {
       // after the vault onto the bough, he took the next vine's top and vaulted again, hopping along the bough vine to vine)
       const fromAbove = !!v.field && !p.climbing && !this.input.state.down && p.y < v.topY + 14;
       if (!fromAbove && Math.abs(p.x - v.x) < climbReach(v, p.climbing) && p.y >= v.topY - 12 && p.y <= v.bottomY + 25) {
-          // (two in reach: the nearer, or the one he faces, vinePair.ts vineRank; as near, the first laid, as ever)
-          const rank = vineRank(v.x - p.x, vineSide, p.climbing);
-          if (!nearTreeVine || rank < vineBest) { nearTreeVine = v; vineBest = rank; }
-          continue;
+          nearTreeVine = v;
+          break;
         }
-      } else if (!nearTreeVine) {
+      } else {
         // (the timed swing's catch, physics.ts TIMED.grabX: 60 px, Easy's 76; the stage checks assume it, and it used to be a fixed 48 here)
         // (a liana that is not there now is not caught: Vine.off. protoArt.ts already left an off liana undrawn while it stayed catchable;
         // a startled false liana is the first piece to set it: vineSnakePiece.ts)

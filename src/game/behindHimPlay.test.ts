@@ -373,19 +373,3 @@ test('THE LAND BEFORE HIM: upright, from the cloth to the door shut behind him, 
   assert.ok(end.won && n > 60 && e.viewCssH > e.viewCssW);
   assert.ok(low > 0.7, `the ground at ${(low * 100).toFixed(0)}% of the picture`);
 });
-
-test('BETWEEN TWO VINES he takes the one he is nearer to, and where both are as near, the one he faces (READ-2: facing right, he took the one behind him)', () => {
-  const takes = (x: number, face: 1 | -1, lean = 0) => {
-    const { r } = open('shaft', 'normal'), e = r.e as unknown as { input: { state: { jumpLean?: number } } };
-    Object.assign(r.p, { x: S98.x0 + x, y: S98.shaft, vx: 0, vy: 0, facing: face, grounded: true });
-    r.frame({}); r.p.facing = face; if (lean) e.input.state.jumpLean = lean;
-    for (let k = 0; k < 24 && !r.p.climbing; k++) r.frame({ up: true, press: !k, jump: k < 6 });
-    assert.ok(r.p.climbing, `from ${x} he has one`);
-    for (let k = 0; k < 12; k++) r.frame({ up: true });
-    return Math.round(r.p.x - S98.x0);
-  };
-  // (they hang at 162, 250 and 338)
-  assert.equal(takes(207, 1), 250); assert.equal(takes(205, 1), 250); assert.equal(takes(205, -1), 162); assert.equal(takes(207, -1), 162);
-  // (plainly nearer to one: that one, whichever way he looks)
-  assert.equal(takes(236, -1), 250); assert.equal(takes(176, 1), 162); assert.equal(takes(294, 1), 338); assert.equal(takes(294, -1), 250);
-});
