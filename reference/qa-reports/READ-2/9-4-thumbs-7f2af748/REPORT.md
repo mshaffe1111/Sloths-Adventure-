@@ -58,3 +58,10 @@ That down is as easy as up: a quick pull of about 26 to 40 px, lifted at once, d
 I did not try 9-3 with these thumbs. There over and under is a tap, not a pull.
 
 The whole table is in plays/.
+
+## A thumb that reacts 0.35 s late (worked out, not played)
+Worked out from the level's numbers and the tables above: on Normal the dark glows 0.6 s, then the coal comes at 280 px/s.
+- **Who reacts to the glow** has at least about 0.6 s left, even standing right at the light's end, where the coal reaches him soonest (about 0.95 s after the first glow). That is enough for every thumb in the tables that gets an answer at all.
+- **Who reacts only to the coal itself** has nothing left at the light's end (about 0.35 s of flight there), and about 0.4 s in the middle of the light. In the middle that is enough for every hop that is answered and for most ducks that are answered; not for a duck pulled slowly over 0.5 s.
+
+So being late is forgiven, as long as he looks at the glow. What is not forgiven is the kind of pull (points 1 to 3 above).
