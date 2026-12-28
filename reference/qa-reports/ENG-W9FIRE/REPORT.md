@@ -362,3 +362,29 @@ The bots read black bark since b14cc7397; with point 3 (e6f70f268) only the thum
 In the game itself (dev server, the painted 9-4 by its toy's number, the card's text and `untimed` put in for the look only, not committed), the engine's own win, he was put at the door by script: all seven lanterns lit: three stars and "A Doormat"; one dark: the third star dark and "Seven Lanterns: Seven lanterns by the road, a flower in each. It flies to whoever lights it." Upright (390 x 844) and sideways (844 x 390) looked at, picture 94-21: nothing is cut off, no button is pushed out. At 667 x 375 only the text was read, not the picture.
 The card counts the five flowers that lie on the ground, never the lanterns' seven.
 **For the join:** besides the list above, `untimed` (else the third star is for the clock) and the second text on '9-4' in stageClue.ts; stageClue.test.ts names the levels that have one (8-1, 8-6) and wants 9-4 beside them.
+
+# 9-3 after READ-2's NOT YET: everything the lead ordered, one hash (Sun 12-27, 7:32 PM ET): 6bc160e61, `--toy w93`
+(The game is as at 4b9cb1b46; the two after it teach only the test thumbs and bots.) Pictures 93-16 to 93-19.
+
+| Order | What a player meets |
+|---|---|
+| It is afraid FOR ITSELF, seen before the first ride | he comes upon it alone: a spark falls on its back, it jumps with wide eyes, a small burnt mark stays and smokes, it draws in its legs and hides its face. He steps on: it holds still and peeps. Upright its face is in the picture |
+| On the rides | each fire he lets by leaves the same mark on IT, on that side, and it winces. The leaf opens over its face first, then over him. The rain over, or across, it shakes itself, the marks are gone, it looks at him |
+| Black bark on the second road, with the insect behind him | a stump half way, black near it, pale further back; from below two a second apart (Easy: one, and black holds 1 s, not 0.7). It backs away with him, waits, and climbs over the stump after him |
+| x 4540 to 5700 | Normal: a pair, a pair the other way round, three. Easy as it was |
+| Easy, no ride plays itself | it takes no step for him: it waits, the next one glows longer, it asks again. Hands off, standing or hanging: 0 or 1 step of 5, 13, 10. A child's thumb does 4, 11 and 9 deeds. Its second road: the first ember comes again till he has let it by |
+| Ride three, one new thing | twice the leaf is held over its tail end, for him alone, and it hides its face: he runs over. 10 steps, not 12; three rounds with "under the leaf" where he knows it became two |
+| The last coal | he may walk to the very brink; the pot comes out wherever he stands from 150 px before the flame to there, and the flame leans over to him. Holding right only: from the brink to the way on in under 5 s, and he stays there till somebody lies across |
+| The knots | in e72dc8902 already; READ-2: 12 of 12 and 7 of 7 stay on top |
+
+| Built page, by touch | Normal, upright / sideways | Easy, upright / sideways |
+|---|---|---|
+| child | 131.1 / 132.1 s, no heart | 137.2 / 137.7 s, none |
+| late | 128.2 / 128.2 s, no heart | 135.6 / 136.5 s, none |
+
+(The late thumb lost two hearts each way on Normal at the first try, at the first stump: it walked back to bark an ember was just about to burn. It sees the ember roll now. The level was not changed for it.)
+**Found on the way, mine, mended:** hopping off the brink his claws caught the insect that hides in the leaves, and he hung in the air for good; and at the hiss the brink let him go a second before anything lay there. Both are tested.
+**Careless hand** (one in three wrong, 14 tries, hearts given back): Normal 10.4 in all: he goes first 2.4, the pairs 1.8, the leaf 1.5, its second ride and the first stump 1.1 each, below too 1.0, 0.6 or less elsewhere. Easy none. 14 of 14 on both.
+**Bots**, all five, one seed: 9 of 9, 128 to 204 s. **Search player:** both settings, no trap. emberBranch 15, stickInsect + clawRoot 28 pass; tsc 0; generalitycheck PASS.
+**Still so on Normal:** ride one goes across hands off, for two or three hearts (the paid help, as ruled for point 5).
+**Not checked:** a cold reader; a real phone; sounds by ear; drawcheck (gray); late and Easy by eye (their numbers only); the whole test list on this hash; ciTests (it needs the full tree).
