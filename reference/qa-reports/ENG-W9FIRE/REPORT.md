@@ -441,3 +441,25 @@ The lead on ART-W6's test picture (94bab4257): head 62 x 55, three pairs of legs
 
 **Careless hand** (one in three wrong, 14 tries, hearts given back): Normal 9.3 hearts, 14 of 14; Easy none, 14 of 14. **Bots:** Normal kid, adult, child, middle pass; Easy kid, child, middle pass on this hash. **Search player:** both settings, no trap; it knows the ember that sits, and planted without the flip it stays before it. Tests: emberBranch 18, stickInsect 18, stickPose 4, and fireLine, tapCoal, clawRoot, fireDraw, fonts, toyNumbers; tsc 0; generalitycheck PASS.
 **Not checked:** a cold reader on this one; a real phone; sounds by ear; the draw check with the boughs; 9-4's page by touch with its new flag (headless only: 143 to 152 s, all four through).
+
+# 9-4 against every rule of a level in its place; one hash for Matt's page, and the join as a patch (Sun 12-27, 9:24 PM ET): 36332ea3d, `--toy w94p`
+Laid into World 9's list in a trial copy, 657 of 665 tests passed. The eight reds, each with its root:
+
+| Red | Root | Cure |
+|---|---|---|
+| no flag for 2,720 px | the rule never read levels on a toy (cured in 804b37d36) | a flag at 6620 on the run |
+| over 4 s with nothing to do, Normal and Easy | real: between stands 4 and 5, after 5, before the five and after them, 3.9 to 6.2 s: the last lamp burns, 1.6 s till the way opens, then a plain walk | four stones to hop, each another width (140, 80, 44, 110 px). 8 runs a setting, none over 4 s now |
+| 4,620 px without a petal | the run's petals lie in its lanterns, and are not counted | four more: on two of the stones, on the step up, by the new flag; none where a low coal rolls as he comes |
+| the ground ends inside the first 1,300 px | the first pit, x 960 to 1070 | it is a dip, 50 px deep; the hop and its petal stay (the lead's yes) |
+| the sky | no measure of contrast: a table of which level has which sky | named (in the patch). No two neighbours share one, as it asks |
+| the map word, the zones | tables that knew no hand-laid level of World 9 | World 9 is held to World 8's own rule for map words; the lamp road counts as World 9's kind, built and in reach, planted three ways |
+
+**The join:** `reference/qa-reports/ENG-W9FIRE/9-4-join.patch`, on this hash: `git apply` it. 14 files: the two lines in world9.ts, card, map word, end card, journal, Dot's lines, sky, directLevel94.test.ts and the tables above. **NOT joined:** the lead's word, ART-W6's last pieces, clipcheck and chunkcheck first.
+
+| Built page, by touch | upright | sideways |
+|---|---|---|
+| child, Normal | 136.2 s, no heart | 140.8 s, no heart |
+| late, Normal | 155.4 s, no heart | 152.5 s, no heart |
+
+Longest still thumb 4.0 s, at the door, as the light runs to it. Bots 9 of 9, one seed (150 to 230 s). With the patch: handMadePace, petals, safeStart, fireLine, tapCoal, lampRoadReach, fireDraw, directLevel94 132 pass; levels, zones, stageBackdrops 64 pass (before the stones got their widths). Picture 94-22.
+**Not checked:** Easy by touch on this hash; a cold reader; the draw check with stones and petals; a real phone. **For ART-W6:** the stones are pale against the black rock and hard to see before the red.
