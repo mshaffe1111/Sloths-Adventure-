@@ -202,7 +202,7 @@ export class StickPiece implements StagePiece {
       else if (ev.what === 'lands') { this.count(host.steer ?? 0, !!ev.deep, p.x, p.y); if (this.spots >= 1 && this.pushHelps(host)) this.asked(p.x); this.waits(host); this.between(p.x, p.y); if (ev.deep) this.shoots(host); if (ev.hot && !ev.soft) { this.burst(p.x + p.facing * 13, p.y, ev.deep ? 5 : 3, true); this.chip(p.x + p.facing * 13, p.y - 8, p.facing * -70, -190); if (ev.deep) this.chip(p.x + p.facing * 13, p.y - 8, p.facing * 55, -150); if (r.left === 1) { sound.playLog(); this.burst(p.x + p.facing * 13, p.y - 20, 6, true); } } if (ev.soft) { this.bud = 0.55; sound.playLeafPickup(); } }
       else if (ev.what === 'throws') {
         // (at the foot of a tree the roots spring too: up through its leaves in one)
-        const foot = ev.deep ? undefined : this.trees.find((q) => q.plat !== null && Math.abs(q.y - p.y) < 14 && Math.abs(q.x - p.x) < q.w * 0.5);
+        const foot = ev.deep ? undefined : this.trees.find((q) => q.plat !== null && Math.abs(q.y - p.y) < 14 && Math.abs(q.x - p.x) < q.w * 0.5 + TREE.beside);
         const crown = ev.deep && this.trees.some((q) => q.plat !== null && Math.abs(q.y - q.h - p.y) < 14 && Math.abs(q.x - p.x) < q.w / 2 + 12);
         host.toss?.(speedFor(foot ? Math.max(ev.rise, foot.h + TREE.roots) : ev.deep && !this.easy && rock ? /* (a push ends at the rock, of a stump as well) */ Math.max(ev.rise, p.y - rock.y - HEAD - pegUp(this.share) + 20) : Math.min(!ev.deep && rock?.low ? LOW.hop : Infinity, ev.rise + (crown ? TREE.springs : 0)), PHYS.gravUp, dt), r.vx);
         this.pushedUp = !!ev.deep; this.was = false; if (ev.deep && this.own) this.well = host.t;

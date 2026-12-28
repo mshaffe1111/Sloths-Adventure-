@@ -403,3 +403,14 @@ test('nothing in his hands, sticks only up on the wall, and he pushes at it from
   for (let i = 0; i < 260 && !k.run.has; i++) sim.frame({ right: true });
   assert.ok(k.run.has && Math.abs(sim.p.x - T.standV) < 120, `${sim.p.x}`);
 });
+
+test('a gap with a tree in its middle holds nobody: a thumb that only holds on, to either side, comes up through its leaves and out', () => {
+  for (const s of ['normal', 'easy'] as const) for (const [g, share] of [[T.gap, 0.5], [T.gap, 0], [T.gap, 1], [T.two.gorge, 1]] as const) {
+    if (g === T.two.gorge && share < 1) continue;
+    const up = g === T.gap ? T.wall : T.two.up, { sim, k } = pepperToy(s); sim.frame({}); sim.frame({}); const mid = (g[0] + g[1]) / 2;
+    (k as unknown as { grow(x: number, y: number, share: number): void }).grow(mid, T.y - up + T.gapDeep, share); for (let j = 0; j < 30; j++) sim.frame({});
+    sim.stand(mid, T.y - up + T.gapDeep); k.cool = { x: mid, y: T.y - up + T.gapDeep }; k.run.has = true; k.run.left = k.easy ? STICK.easyHots : STICK.hots; sim.frame({}); sim.frame({ press: true, jump: true, right: true });
+    let t = 0; for (; t < 30 * 15 && !(sim.p.x > g[1] + 10 || (g === T.two.gorge && T.y - sim.p.y > up)); t++) sim.frame({ right: true, jump: true });
+    assert.ok(t < 30 * 12, `${s}, from ${g[0]}, a stick of ${share}: still there after ${(t / 30).toFixed(0)} s, x ${Math.round(sim.p.x)}`);
+  }
+});
