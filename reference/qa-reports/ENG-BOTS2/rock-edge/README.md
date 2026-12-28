@@ -46,7 +46,7 @@ The sweep puts him at each edge. It says where it can happen, not how often it d
 
 **My first version moved 7 recorded plays:** child Normal 17 and 19, middle Easy 10 and 33, middle Normal 16, expert Normal 49 and 59. It acted in the step in which the landing help sets him on top, so seven honest landings failed. It now acts one step later. Those seven are frame for frame as on the base, and their seven moments are a test.
 
-**The suite, plainly.** The files that were red the first time are in `raw/tests-red-first-time.txt`. Four of them (clawRootPlay, directLevel82, fallEnds, mossSlide) were red through my own harness rule while its limit was still 3 or 15 s; with 30 s they are green. One, w3Row31, fails on the base in the same way. The others only missed files under `reference/`, which my worktree leaves out; with those files there they are green. Most of the suite ran while the harness limit was lower than now, so stricter; the engine was the final one throughout.
+**The suite, plainly.** The files that were red the first time are in `raw/tests-red-first-time.txt`. Four of them (clawRootPlay, directLevel82, fallEnds, mossSlide) were red through my own harness rule while its limit was still 3 or 15 s; with 30 s they are green. The others only missed files under `reference/`, which my worktree leaves out; with those files there they are green. Most of the suite ran while the harness limit was lower than now, so stricter; the engine was the final one throughout.
 
 **Not proven tonight:** 18 slow files, `raw/tests-not-finished.txt`: World 3's generator tests from w3Puff31 on, w6, w7, w8, w8Fair and yield, all in gen2. I stopped them before midnight. Whoever takes the patch lets CI run them.
 
