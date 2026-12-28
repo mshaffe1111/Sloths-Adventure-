@@ -24,6 +24,8 @@ export const TREE = { /** a stick pushed in deep on its crown makes a small tree
 /** the basin is wider than a bounce is long: nobody bounces over it, and the last belly's throw ends in it */
 /** his own hop, thumb left there (px) */
 const HOP = 104;
+/** the one word: it stays so long (s), comes again no sooner than this, and no more than so often within so many px (the lead, 12-28: it stood in eight of a child's 45 pictures) */
+const WORD = { stays: 5, apart: 20, often: 3, place: 400 } as const;
 /** so much of a rock's top at its broken-off side (px) bears nothing: no earth, no shade, no root stands out over the air; and a trunk stands so much further in */
 const EDGE = 20, ROOTS = 14;
 const BASIN = 330, BOX = { x0: 0, x1: 0, y0: 0, y1: 0, /** (no further than he is 45 px high on a phone: the lead, 12-25) */ wide: 1.55 };
@@ -37,6 +39,8 @@ interface Puff { x: number; y: number; vx: number; vy: number; r: number; t: num
 
 export class StickPiece implements StagePiece {
   readonly kind = 'stick';
+  /** no leaf strands before the picture: here they hung out of the open sky, from nothing (the lead, 12-28) */
+  readonly noStrands = true;
   readonly layers: readonly PieceLayer[] = ['world', 'front'];
   run: StickRun;
   trees: Tree[] = [];
@@ -81,8 +85,17 @@ export class StickPiece implements StagePiece {
   private spots = 0;
   /** he has pushed it in himself so often; and, on Normal, who knows how and only holds on before a step is told again, not shown (the lead, 12-27): since when */
   private pulls = 0;
-  private told = -99;
-  get asks(): boolean { return this.now - this.told < 5; }
+  private own = false;
+  /** "Pull down. Higher!": when it was said and where (WORD): at the high step till he is over it, and to who knows how and only holds on */
+  readonly said: Array<{ t: number; x: number }> = [];
+  /** he last went up out of a push of his own */
+  private well = -99;
+  get asks(): boolean { return !!this.said.length && this.now - this.said[this.said.length - 1].t < WORD.stays && this.well < this.said[this.said.length - 1].t; }
+  /** it is wanted here: said, unless he has just done it by himself, it was just said, or it has been said here often enough */
+  asked(x: number) {
+    if (this.now - this.well < WORD.apart || (this.said.length && this.now - this.said[this.said.length - 1].t < WORD.apart) || this.said.filter((q) => Math.abs(q.x - x) < WORD.place).length >= WORD.often) return;
+    this.said.push({ t: this.now, x });
+  }
   /** (who goes back a little and comes again is still stuck there; on past it, far from it, or up on something, he is not) */
   private count(steer: number, deep: boolean, x: number, y: number) {
     const d = (x - this.spotX) * this.spotWay, anew = deep || !(Math.abs(d) < 400) || d > STICK.spot || Math.abs(y - this.spotY) > 30;
@@ -152,17 +165,17 @@ export class StickPiece implements StagePiece {
     if (hands.pull && !this.softAt(p.x, p.y) && (this.row.roofs ?? []).some((q) => p.x + 19 > q.x0 && p.x - 19 < q.x1 && p.y > q.y)) hands.pull = false;
     // (stuck: he shows himself, coming down)
     let shows = false;
-    if (r.on && this.spots >= STICK.stuck && Math.abs(p.x - this.spotX) < 40 && r.touch <= 0 && p.vy > 0 && !r.pull) { this.spots = 0; if (this.easy || this.pulls < STICK.learned) hands.pull = shows = true; else this.told = host.t; }
+    if (r.on && this.spots >= STICK.stuck && Math.abs(p.x - this.spotX) < 40 && r.touch <= 0 && p.vy > 0 && !r.pull) { this.spots = 0; if (this.easy || this.pulls < STICK.learned) hands.pull = shows = true; else this.asked(p.x); }
     for (const ev of stepStick(r, dt, hands, { grounded: p.grounded, rises, hot: this.hotAt(host, p.x, p.y), soft: this.softAt(p.x, p.y) }, p.vx, this.hots)) {
       this.log.push({ t: host.t, what: ev.what === 'throws' && ev.deep ? 'deep' : ev.what, x: p.x, y: p.y, n: r.left });
-      if (ev.what === 'pull') { sound.playWhoosh(); if (!shows) this.pulls++; }
+      if (ev.what === 'pull') { sound.playWhoosh(); this.own = !shows; if (!shows) this.pulls++; }
       else if (ev.what === 'lands') { this.count(host.steer ?? 0, !!ev.deep, p.x, p.y); this.waits(host); this.between(p.x, p.y); if (ev.deep) this.shoots(host); if (ev.hot && !ev.soft) { this.burst(p.x + p.facing * 13, p.y, ev.deep ? 5 : 3, true); this.chip(p.x + p.facing * 13, p.y - 8, p.facing * -70, -190); if (ev.deep) this.chip(p.x + p.facing * 13, p.y - 8, p.facing * 55, -150); if (r.left === 1) { sound.playLog(); this.burst(p.x + p.facing * 13, p.y - 20, 6, true); } } if (ev.soft) { this.bud = 0.55; sound.playLeafPickup(); } }
       else if (ev.what === 'throws') {
         // (at the foot of a tree the roots spring too: up through its leaves in one)
         const foot = ev.deep ? undefined : this.trees.find((q) => q.plat !== null && Math.abs(q.y - p.y) < 14 && Math.abs(q.x - p.x) < q.w * 0.5);
         const crown = ev.deep && this.trees.some((q) => q.plat !== null && Math.abs(q.y - q.h - p.y) < 14 && Math.abs(q.x - p.x) < q.w / 2 + 12);
         host.toss?.(speedFor(foot ? Math.max(ev.rise, foot.h + TREE.roots) : ev.rise + (crown ? TREE.springs : 0), PHYS.gravUp, dt), r.vx);
-        this.was = false;
+        this.was = false; if (ev.deep && this.own) this.well = host.t;
         sound.playBounce();
         this.burst(p.x + p.facing * 13, p.y, ev.deep ? 4 : 2, false);
         if (ev.deep) host.shake(0.1);

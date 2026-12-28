@@ -308,3 +308,9 @@ test('no dust from her fur, a tree\'s crown or the pool; from the ground beside 
   for (const [a, b] of [[x, T.y - BELLY.h], [x + 100, T.y - 30], [t.x, t.y - t.h], [T.basin, pool], [T.basin + 150, pool + 20]]) assert.ok(k.dustless(a, b), `${a}, ${b}`);
   for (const [a, b] of [[x, T.y], [x + 160, T.y - BELLY.h], [t.x, t.y], [T.exit, pool], [T.stand, T.y]]) assert.ok(!k.dustless(a, b), `${a}, ${b}`);
 });
+test('the one word: five seconds, twenty apart, three times at a place at the most, and never to who has just pushed it in himself', () => {
+  const { k } = pepperToy('normal'), q = k as unknown as { now: number; well: number }; let shown = 0, was = false;
+  for (let t = 0; t < 200; t += 0.1) { q.now = t; k.asked(1500); if (k.asks && !was) shown++; was = k.asks; }
+  assert.equal(shown, 3); assert.ok(k.said.every((s, i) => !i || s.t - k.said[i - 1].t >= 20));
+  q.now = 300; k.asked(3000); assert.ok(k.asks); q.well = 301; q.now = 301.1; assert.ok(!k.asks, 'he did it: gone'); q.now = 315; k.asked(5000); assert.ok(!k.asks, 'he has just done it'); q.now = 330; k.asked(5000); assert.ok(k.asks);
+});
