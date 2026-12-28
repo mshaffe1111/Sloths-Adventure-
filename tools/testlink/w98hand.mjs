@@ -11,7 +11,8 @@ export function hand98(e, route, who, seed) {
   const piece = () => e.pieces.find((q) => q.kind === 'behindHim'), lag = { late: 0.25, child: 0.3, never: 0.1, sure: 0.15, small: 0.5, flees: 0.25 }[who], kid = who === 'child' || who === 'small', queue = [];
   const see = () => { const p = e.player, q = piece(); return { t: e.gameTime, x: p.x + p.vx * slow, y: p.y, g: p.grounded, c: !!p.climbing, vy: p.vy, it: q.it.it && { ...q.it.it }, knot: q.it.knot, up: [...q.up], lit: [...q.it.lit], shy: q.it.shyT >= 0, burn: q.burn }; };
   /** @type {any} */
-  const at = { get n() { return n; }, get tries() { return tries; }, get slow() { return slow; } };
+  const at = { get n() { return n; }, get tries() { return tries; }, get slow() { return slow; }, /** he is on his way to knot k (a test puts him there) */ to(k) { n = route.findIndex((a) => a.knot === k); starts = Math.max(0, route.findIndex((a) => a.knot === k - 1)); } };
+  let had = -1;
   let starts = 0;
   /** a flick is held as long as he means it to be, however late the page hears of it: not let go because he has not left the ground yet */
   const holds = (now) => pressT > 0 && ((now.vy < 0 && !now.g) || (now.g && now.t - sent < 0.2));
@@ -19,6 +20,9 @@ export function hand98(e, route, who, seed) {
     // (how long his thumb takes to be felt, by its last hops: he reckons with it, as anybody does on his own phone, and sees himself where he will be)
     if (asks && !e.player.grounded && e.player.vy < 0) { asks = false; slow += (Math.min(0.3, Math.max(0, e.gameTime - sent - 0.034)) - slow) * 0.5; } else if (asks && e.gameTime - sent > 0.5) asks = false;
     const now = see(), out = {};
+    // (he fell back before he had come by the knot up there: the storey under it is his again, and its knot)
+    if (now.knot < had) { const k = route.findIndex((a) => a.knot === now.knot); if (k >= 0) { n = starts = k; high = high1 = ph = 0; } }
+    had = now.knot;
     queue.push(now);
     while (queue.length > 1 && queue[1].t <= now.t - lag) queue.shift();
     const old = queue[0], q = piece();
@@ -29,7 +33,7 @@ export function hand98(e, route, who, seed) {
     // (he looks; what comes near him ends that)
     if (wait > 0) { wait -= 1 / 30; if (!old.it || (who !== 'never' && Math.hypot(old.it.x - now.x, old.it.y - now.y) > 190)) return out; wait = 0; }
     // (he fell short of where he was going: from the step before)
-    while (now.g && n > starts && route[n].board === undefined && route[n].y <= route[n - 1].y && now.y > route[n - 1].y + 20 && !route[n].climb) n--;
+    while (now.g && n > 0 && (n > starts || now.y > route[n - 1].y + 150) && route[n].board === undefined && (route[n].y <= route[n - 1].y || route[n - 1].climb) && now.y > route[n - 1].y + 20 && !route[n].climb) n--;
     // (he has run on without his thread, and a small light goes to its knot: back to it)
     if (q.it.afar && q.it.guide && now.g && route[n]?.knot !== now.knot) { const k = route.findIndex((a) => a.knot === now.knot); if (k >= 0 && k < n && Math.abs(now.y - route[k].y) < 60) { n = k; high = high1 = ph = 0; } }
     // (he goes round, and sees the gate open: he leaves the round there and then, if what follows him is not in between)

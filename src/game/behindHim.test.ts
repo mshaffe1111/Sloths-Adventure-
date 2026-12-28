@@ -83,25 +83,30 @@ test('HE RESTS on a knot, an old one too: it waits where it is, however long; he
   assert.ok(saw(p.all, 'zing') > 0, 'off the knot it is a breath behind him, and has him');
 });
 
-test('A KIND KNOT: three catches, and the next time it comes half as fast, once; its lanterns burn twice as long', () => {
-  const p = play({ ...ROW, knots: [{ x: 100, floor: F, eases: 3 }] });
-  const caught = () => { const n = saw(p.all, 'zing'); p.stand(100, 0.2); const t = p.b.t; p.walk(100, 400); while (saw(p.all, 'zing') === n) p.go(him(400)); p.b.back(); return p.b.t - t; };
-  const s = [caught(), caught(), caught()];
+test('NO MORE THAN THREE WITHOUT HELP, at any knot (the lead, 12-28): from the third catch on it comes half as fast, what he has lit stays lit through every other catch, and both till he ties the next knot; never the cord that lets a gate fall', () => {
+  const p = play({ knots: [{ x: 100, floor: F }, { x: 900, floor: F }], lanterns: [{ x: 250, y: F - 40 }, { x: 330, y: F - 18, cord: 20 }], gates: [{ x: 60, top: F - 200, floor: F, by: [], falls: [1] }] });
+  const caught = () => { const n = saw(p.all, 'zing'); p.stand(100, 0.2); const t = p.b.t; p.walk(100, 400); while (saw(p.all, 'zing') === n) p.go(him(400)); const lit = p.b.lit.map((l) => l > 0); p.b.back(); return { s: p.b.t - t, lit, after: p.b.lit.map((l) => l > 0) }; };
+  const c = [caught(), caught(), caught()];
+  assert.ok(c.every((q) => q.lit[0] && q.lit[1]), 'it lit both on its way to him, each time');
+  assert.deepEqual(c.map((q) => q.after), [[false, false], [false, false], [true, false]], 'out after the first and the second; the third time the lamp stays, the cord does not');
   assert.equal(p.b.slow, true);
-  const slow = caught();
-  assert.ok(slow > s[0] + 0.75, `${slow.toFixed(1)} s, not ${s[0].toFixed(1)}`);
-  assert.equal(p.b.slow, false, 'once');
-  assert.ok(Math.abs(caught() - s[0]) < 0.1);
+  const slow = [caught(), caught()];
+  for (const q of slow) assert.ok(q.s > c[0].s + 0.75, `${q.s.toFixed(1)} s, not ${c[0].s.toFixed(1)}`);
+  assert.ok(slow.every((q) => q.after[0]) && p.b.slow, 'and it stays so');
+  p.stand(100, 30);
+  assert.ok(p.b.lit[0] > 0, 'nor does it burn down');
+  p.walk(100, 900); p.stand(900, 0.2);
+  assert.ok(p.b.knot === 1 && !p.b.slow && p.b.lit.every((l) => l === 0), 'the next knot, and all is as ever');
 });
 
 test('IT LOOKS INTO THE LAMP: once it has had him on this storey, it stays by the lamp that opens his gate, so the way is his for longer; never on his first try, nor by a lamp that opens nothing', () => {
   // (from the lamp to the gate is a short way: he stands before it, and what lit it is soon there)
   const near: BehindRow = { knots: [{ x: 500, floor: F }, { x: 1900, floor: F }], lanterns: [{ x: 300, y: F - 40 }, { x: 420, y: F - 40 }], gates: [{ x: 160, top: F - 200, floor: F, by: [0] }] };
   const p = play(near), once = (): number => { const n = p.all.length; p.stand(500, 0.3); p.walk(500, 190); for (let k = 0; k < 200 && !p.all.slice(n).some((q) => q.what === 'zing'); k++) p.go(him(190)); const e = p.all.slice(n), open = e.find((q) => q.what === 'lights' && q.lantern === 0)!, has = e.find((q) => q.what === 'zing')!; p.b.back(); return has.t - open.t; };
-  const first = once(), second = once(), third = once(), fourth = once();
+  const first = once(), second = once(), third = once();
   assert.ok(first < 0.6, `at first ${first.toFixed(2)} s`);
   assert.ok(Math.abs(second - first - BEHIND.looks) < 0.07 && Math.abs(third - first - 2 * BEHIND.looks) < 0.07, `then ${second.toFixed(2)} s, then ${third.toFixed(2)} s`);
-  assert.ok(Math.abs(fourth - third) < 0.07, 'and no longer than that');
+  p.stand(500, 20); assert.ok(p.b.open(0), 'and after the third catch the lamp stays lit, and his gate open');
   // (the next storey begins anew)
   p.stand(1900, 0.2); assert.equal(p.b.misses, 0);
 });
@@ -210,7 +215,7 @@ test('A LAMP THAT RIDES rides home and stays there once it has had him three tim
   caught(); for (let k = 0; k < 120; k++) { p.go(him(700)); at.push({ t: p.b.t, x: p.b.where(0) }); }
   assert.ok(far(0) === 300 && p.b.where(0) === 300, 'home, for good');
   assert.ok(far(1) > 470, 'the one on another storey rides on');
-  p.walk(700, 200); p.stand(200, 1.45); assert.ok(p.b.open(0), 'and the plain way under it lights it');
+  p.walk(700, 200); let w = 0; const n = saw(p.all, 'zing'); while (w < 150 && !p.b.open(0)) { p.go(him(200)); w++; } assert.ok(p.b.open(0) && saw(p.all, 'zing') === n, 'and the plain way under it lights it, before it has him');
   let jump = 0; for (let k = 1; k < at.length; k++) if (at[k].t - at[k - 1].t < DT * 1.5) jump = Math.max(jump, Math.abs(at[k].x - at[k - 1].x)); assert.ok(jump < 16, `${jump}`);
 });
 
