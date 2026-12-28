@@ -116,7 +116,7 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
     if (s.x > T.one.hot[0] - 20 && s.x < T.two.rest[0] && over > T.one.up - 20 && over < T.two.up + 300) { const there = s.him.x > T.one.to - 4, aim = s.him.t >= 0 ? s.him.to : s.him.x, d = there && !falls ? 99 : aim - s.x; await steer(Math.abs(d) > 24 ? Math.sign(d) : 0); await wait(16); continue; }
     const c = CLIMBS.find((q) => s.x > q[0][0] - 10 && s.x < q[3] && over > q[1] - 20 && over < q[2] + 260);
     if (c) {
-      const foot = G - c[1], tree = s.trees.find((q) => Math.abs(q.y - foot) < 30 && q.x > c[0][0] - 40 && q.x < c[0][1] + 40 && q.h + 232 > c[2] - c[1] - 40), mid = (c[0][0] + c[0][1]) / 2;
+      const foot = G - c[1], /* (of two the one he is at: it steered back to the first for good) */ tree = s.trees.filter((q) => Math.abs(q.y - foot) < 30 && q.x > c[0][0] - 40 && q.x < c[0][1] + 40 && q.h + 232 > c[2] - c[1] - 40).sort((u, v) => Math.abs(u.x - s.x) - Math.abs(v.x - s.x))[0], mid = (c[0][0] + c[0][1]) / 2;
       if (!tree && ((c[0] === T.two.low && over > T.two.up))) { await steer(1); await wait(16); continue; }
       if (!tree) { const d = mid - s.x; await steer(Math.abs(d) > 70 ? Math.sign(d) : 0); if (s.x > c[0][0] + 16 && s.x < c[0][1] - 16) await down(); await wait(16); continue; }
       const out = over > c[2] - 4, above = s.y < foot - tree.h + 6, d = Math.min(tree.x + (s.y < foot - tree.h - 6 ? tree.w / 2 - 24 : 16), c[3] - 24) - s.x;

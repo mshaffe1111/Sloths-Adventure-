@@ -1,6 +1,47 @@
 # 9-1 Pepper Air, finished for the first look (ENG-W6LEAF, Sun 12-27)
 
-**Toy:** `w91p` (painted), `w91` (gray): `python3 tools/testlink/build.py --toy w91p`. Not in `direct/world9.ts`, no pull request. Main e99c7d561 is in.
+**Toy:** `w91p` (painted), `w91` (gray): `python3 tools/testlink/build.py --toy w91p`. In its place in `direct/world9.ts` since Monday evening, no pull request.
+
+## Monday 12-28, 5:56 PM: the second answer, DON'T PULL (the lead, after READ-1's third reading)
+**What it was:** a hand that held right and pulled every three seconds, never looking, was at the door in 134.5 s. Every wall wanted a pull, and a wrong one cost nothing.
+
+**What it is now.** A LOW ROCK hangs over cool ground. Under it he makes himself small and hops low by himself. The wall there is 112 px high: too high for that hop and for a flick. A pull brings his head to the stone: a knock, he is off his stick, sits, looks back over his shoulder and trots to the canes, on his own feet, no heart; the old thumb is dead until it lifts. The way over is the little one who lies in the rock's shade: each landing on her rolls her nearer to the wall (three landings), and off her he gets over it, low. Who only waits at the wall sees her come after six hops. After a bump she lies in her old place again: left at the wall, she let the blind hand through.
+| Where (Normal x) | What |
+|---|---|
+| 2,500 to 2,856 | the lesson, right after the first wall that wants a pull. A pull there only sits him down; he keeps his stick. Dot, once: "Low rock. Stay low!" |
+| 5,460 | a step on the second rock that right alone does not take (READ-1's second dull place) |
+| 13,475 to 15,040 | the dullest twenty seconds: one earth, tree, wall stays before it; then low (the rock), low (the little one), HIGH (a big one, and a push on him) |
+| 18,385 to 19,740 | the other way round: the push up on the crest, and at once under a rock |
+On Easy a pull under a rock does nothing.
+
+**Proof.** Held right, a pull every so many seconds, never looking; where it stands still for a second it lifts and flicks again.
+| Hand | Where | Out |
+|---|---|---|
+| blind, 2, 2.5, 3, 3.5, 4 s, four starts each, 300 s | engine, Normal | 0 of 20; furthest x 14,377, the wall under the new rock |
+| blind, the same | engine, Easy | 20 of 20, 111 to 142 s |
+| blind, 3 s, 230 s, real touches | built page, Normal, upright and sideways | 0 of 2; at the new rock (x 14,205 and 13,946) when time was up, 21 and 22 knocks |
+| child that looks, two kinds, 32 plays | engine, Normal | 32 of 32, 141 to 239 s; set back 0 times in 11, once in 16, twice in 5 |
+| late, 0.3 s, real touches | built page, Normal | upright 184 s, sideways 165; no set back |
+| child, real touches | built page, Normal | upright 178 s (one knock), sideways 166 (none) |
+| late; blind 3 s | built page, Easy, upright (one state older) | 160 s; 138 s, out |
+
+Out of the picture: 0.0 s in all of them. Longest place in the last four: 26 s at the wall in the field, once. That was my test hand (of two trees it steered back to the first for good); mended, eleven plays of that stretch: 8 to 22 s.
+**Three faults found on the way, all cured, each with a test:** a pull of the old thumb got him up on his stick after a set back, and he hopped on the spot for good (READ-1's dead thumb, one way more); a tree in the middle of a gap held a thumb that only holds on, 9 px outside its roots; Dot's "Pull down. Higher!" could still stand when he was under the low rock, in the real game only.
+
+**Also in this state**
+- **No stick any more:** he sits without a leaf, looks back (ART-W6's picture) and trots to the last canes himself; where something higher than his two jumps is in the way he starts off and the picture closes. Twice at one place, or far from the last canes with soft earth behind him: a tree has grown there. Who pushes at a wall with nothing in his hands goes back for a stick after two seconds (four engine hands had stood under her wall for good).
+- **The hot table** burns at its foot on Normal, its canes stand there; cool on Easy only.
+- **In its place:** `direct/world9.ts`, LEVEL_91, under w9rose. The level check knows the stick, who lies there, the trees and the low rocks (`stickReach.ts`, with counter-tests). Flags, petals, the map word, the goal line, a played hand (`wayHands.ts`) and the pace meter (`wayMovers.ts`): 127 and 129 s for the sure hand, 162 and 182 for the ordinary one, never over 4 s with nothing to do.
+- The end words are its own: "Cool feet at last.", about 48 px of air upright.
+- The game shut at a flag with no canes near, and opened again: he has a stick.
+- I had built the lead's older idea too (no canes after the low roof on Normal, soft earth instead). With the new places it made more than two set backs; it is out again.
+
+**Checks on 01835b411:** tsc, generality, artcheck, greencheck, knowncheck PASS; draw check 9-91 and 9-92 PASS (run before the last two fixes, the old thumb and the gap); lock against main 4b212821e: 101 of 102 stages unmoved, 816 builds, the one that moved is 9-1. The whole list is running on it: one red so far, mapWord.test.ts (World 9 may have map words now, as on the 0.10.30 base), renewed in the commit after it. roadmapcheck cannot run here (shallow clone).
+**Not checked:** a real child, a phone, sounds, paintcheck, 9-1 played from start to door inside the whole game (looked at there: map, card, Dot's three lines, the room, the pool, the door, the results).
+
+Pictures: 27, 28 the rough room; 29 start, lesson and rooms upright, in paint; 30 under the rock, sideways, from the plays.
+
+---
 
 ## Monday 12-28, 3:35 PM: the lead's thirteen, after the stranger (ENG-W5T) and READ-1
 | # | What | Now |

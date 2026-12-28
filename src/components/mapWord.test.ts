@@ -23,7 +23,7 @@ test('World 8: a word of its own for every level laid by hand, and for no other:
   assert.equal(new Set(mine.map((l) => l.map!.word)).size, mine.length);
 });
 test('every other world says the word of its kind, and the map asks the stage first, in all three places', () => {
-  for (const l of levels) if (l.worldIndex !== 8) assert.equal(l.map, undefined, l.id);
+  for (const l of levels) if (l.worldIndex !== 8 && l.worldIndex !== 9) assert.equal(l.map, undefined, l.id);
   assert.equal(STAGE_TYPES.sprint.label, 'Sprint');
   const src = readFileSync(new URL('./WorldMap.tsx', import.meta.url), 'utf8'); assert.equal(src.match(/map\?\.word \?\?/g)?.length, 2); assert.equal(src.match(/map\?\.icon as PaintedName \| undefined\) \?\?/g)?.length, 1); assert.equal(src.match(/stageTypeInfo\([^)]*\)\.label/g)?.length, 1);
 });
