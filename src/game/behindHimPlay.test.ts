@@ -145,13 +145,62 @@ test('he stands still on every storey: a breath, and he is at the last knot agai
   }
 });
 
-test('HE GOES BACK to a knot he has left and stands there: it waits, for as long as he likes', () => {
-  const { r, q } = open('hop', 'normal');
-  for (let k = 0; k < 14; k++) r.frame({ right: true });
-  for (let k = 0; k < 90 && r.p.x > q.it.home.x + 12; k++) r.frame({ left: true });
-  for (let k = 0; k < 30 * 15; k++) r.frame({});
+/**
+ * IT NEVER LIES STILL FOR GOOD (the law, the lead, 12-28: he stood at the third room's gate, 23 px from its knot, and the light lay under the dark lantern for four minutes): whatever he does and wherever he stands,
+ * it rests no longer than three seconds while there is way of his left that it has not gone (the thread between it and him, the last of it beside him left out). The one thing it may wait for is he himself, the
+ * first time it sits down before him (a shy knot): he has been by no lantern yet, and it stirs. In the last room it comes to him, and not along his way
+ */
+const LIES = 3;
+const watch = (r: RealPlay, q: BehindHimPiece) => {
+  let at = '', still = 0;
+  return () => {
+    const b = q.it, now = b.it ? `${Math.round(b.it.x)},${Math.round(b.it.y)}` : 'in the knot', lesson = b.shyT >= 0 && !((b as unknown as { lampAt: number }).lampAt > 0);
+    const left = !b.stays && !b.soft && !lesson && !b.afar && b.thread.some((w) => (Math.abs(w.x - r.p.x) > 60 || Math.abs(w.y - r.p.y) > 165));
+    still = left && now === at ? still + 1 / 30 : 0; at = now;
+    assert.ok(still <= LIES, `it has lain ${still.toFixed(1)} s at ${now} (tower ${b.it ? Math.round(b.it.x - S98.x0) : '-'}), he at ${Math.round(r.p.x - S98.x0)}, ${Math.round(r.p.y)}, knot ${b.knot}; the last of it: ${q.told.slice(-6).map((e) => `${e.t.toFixed(1)} ${e.what}${e.n ?? ''}`).join(', ')}`);
+  };
+};
+
+test('THE LAW, walked at random: in every room, both settings, he goes, hops, climbs and stops as it comes, and stands now and then half a minute', () => {
+  for (const set of ['normal', 'easy'] as const) for (const way of ['whole', 'turn', 'hop', 'cords', 'row', 'throw', 'shaft', 'slide', 'round', 'under', 'stair', 'run', 'all'] as const) for (let seed = 1; seed <= 6; seed++) {
+    const { r, q } = open(way, set), sees = watch(r, q); let s = seed * 7919 + way.length * 101; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    for (let k = 0; k < 30 * 100 && !q.it.stays;) {
+      const u = rnd(), n = Math.round(30 * (u < 0.55 ? 0.15 + rnd() * 1.1 : u < 0.9 ? 0.2 + rnd() * 2 : 5 + rnd() * 25)), side = rnd() < 0.5 ? 'left' : 'right', go = u < 0.55, up = rnd() < 0.35, hop = go && rnd() < 0.5;
+      for (let i = 0; i < n; i++, k++) { r.frame({ ...(go ? { [side]: true } : {}), ...(go && up ? { up: true } : {}), press: hop && r.p.grounded && i % 12 === 0, jump: hop }); try { sees(); } catch (e) { throw new Error(`${set}, ${way}, walk ${seed}, ${(k / 30).toFixed(1)} s: ${(e as Error).message}`); } }
+    }
+  }
+});
+
+test('THE LAW, at every gate and every knot: he does the room as he should, or only a part of it, in any order, and then stands half a minute at the gate, on the knot, or between them', () => {
+  for (const way of ['turn', 'hop', 'cords', 'row', 'throw', 'shaft', 'slide', 'round', 'under', 'stair', 'run', 'all'] as const) {
+    const n0 = open(way, 'normal').q.it.knot, knots = open(way, 'normal').q.row.knots, K = knots[n0], gates = open(way, 'normal').q.row.gates.filter((g) => g.floor <= K.floor + 4 && g.floor > (knots[n0 + 1]?.floor ?? -Infinity) - 4 && !g.out);
+    for (const who of ['late', 'child', 'small'] as const) for (const stop of [1, 2, 3, 4, 5, 6, 8, 10, 12]) for (const place of ['here', 'gate', 'knot', 'by the knot'] as const) {
+      const { r, q } = open(way, 'normal'), h = hand98(r.e, behindRoute(way), who, 11), sees = watch(r, q), say = (e: unknown) => new Error(`${way}, ${who}, ${stop} s of it, then ${place}: ${(e as Error).message}`);
+      try {
+        for (let k = 0; k < 30 * stop && q.it.knot === n0; k++) { r.frame(h.pad()); sees(); }
+        const g = gates.find((w) => Math.abs(w.floor - r.p.y) < 60), H = q.it.home, to = place === 'here' ? r.p.x : place === 'gate' ? (g ? g.x + Math.sign(r.p.x - g.x) * 30 : NaN) : place === 'knot' ? H.x : H.x + (seedOf(stop) ? 22 : -22);
+        if (Number.isNaN(to)) continue;
+        for (let k = 0; k < 150 && Math.abs(r.p.x - to) > 6; k++) { const it = q.it.it, near = !!it && Math.abs(it.y - r.p.y) < 40 && (it.x - r.p.x) * (to - r.p.x) > 0 && Math.abs(it.x - r.p.x) < 95; r.frame({ [r.p.x < to ? 'right' : 'left']: true, press: near && r.p.grounded, jump: true }); sees(); }
+        for (let k = 0; k < 30 * 30; k++) { r.frame({}); sees(); }
+      } catch (e) { throw say(e); }
+    }
+  }
+});
+const seedOf = (n: number) => n % 2 === 0;
+
+test('ON A KNOT nothing has him, for as long as he likes: it comes, goes his way to its end, lights what it is to light, and lies down before him; and as he goes on it lets him get ahead first', () => {
+  const { r, q } = open('hop', 'normal'), h = hand98(r.e, behindRoute('hop'), 'child', 11), X = S98.x0, told = (w: string) => q.told.filter((e) => e.what === w);
+  // (the play it was found in: under the lantern, back over what sat there, and to the gate; there he stops a little short, by the knot)
+  for (let k = 0, over = false; k < 900 && !(over && r.p.grounded && r.p.x >= X + 340); k++) { r.frame(h.pad()); over ||= !!q.it.it && told('passes').length > 0 && r.p.x > q.it.it.x + 20; }
+  for (let k = 0; k < 40 && Math.abs(r.p.x - X - 364) > 6; k++) r.frame({ [r.p.x < X + 364 ? 'right' : 'left']: true });
+  const t0 = q.it.t; assert.ok(Math.abs(r.p.x - q.it.home.x) < BEHIND.ties, `he stands by the knot: ${Math.round(r.p.x - X)}`);
+  for (let k = 0; k < 30 * 40; k++) r.frame({});
   assert.equal(q.it.count.zings, 0);
-  assert.equal(q.it.rests, true);
+  assert.ok(told('lights').length === 1 && told('lights')[0].t - t0 < 4, `it lit the lantern after ${((told('lights')[0]?.t ?? Infinity) - t0).toFixed(1)} s`);
+  const d = Math.hypot(q.it.it!.x - r.p.x, q.it.it!.y - r.p.y); assert.ok(d > 34 && d < 75, `it lies before him: ${Math.round(d)}`);
+  // (off he goes, away from it: it lets him have his second first; the gate is shut again by now, and further he cannot go)
+  const away = q.it.it!.x < r.p.x ? 'right' : 'left'; for (let k = 0; k < 30; k++) r.frame({ [away]: true });
+  assert.equal(q.it.count.zings, 0);
 });
 
 test('he walks through under a lantern that hangs high, and nothing lights: only the hop does it', () => {

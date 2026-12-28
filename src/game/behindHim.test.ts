@@ -69,13 +69,12 @@ test('the next knot lets go what is behind it: it goes out, and he may stand', (
   assert.ok(!p.b.it);
 });
 
-test('HE RESTS on a knot, an old one too: it waits where it is, however long; he goes, and it is a breath behind him again, no more', () => {
+test('HE RESTS on a knot, an old one too: nothing has him, however long; it goes his way to its end and lies down before him (the lead, 12-28: it lay where it was, for good); he goes, and it is a breath behind him again, no more', () => {
   const p = play({ ...ROW, knots: [{ x: 100, floor: F }, { x: 500, floor: F }] });
   p.stand(100, 0.2); p.walk(100, 500); p.stand(500, 0.3); p.walk(500, 105);
-  const at = (p.b.it as Was | null)?.x;
   p.stand(105, 20);
   assert.equal(saw(p.all, 'zing'), 0);
-  assert.equal((p.b.it as Was | null)?.x, at, 'it waits');
+  const by = (p.b.it as Was | null)!.x - 105; assert.ok(by > 34 && by < 70, `it lies before him: ${by.toFixed(0)}`);
   p.walk(105, 60, 90);
   const n = saw(p.all, 'zing');
   assert.equal(n, 0);
@@ -136,8 +135,10 @@ test('A SHY KNOT lets nothing out in his face: he comes running back at it just 
   const row: BehindRow = { ...ROW, knots: [{ x: 600, floor: F, shy: true }, { x: 1900, floor: F }], gates: [] }, p = play(row);
   p.stand(600, 0.2); p.walk(600, 760); p.stand(760, 0.7); p.walk(760, 420); p.stand(420, 0.6);
   assert.equal(saw(p.all, 'zing'), 0); assert.equal(saw(p.all, 'comes'), 1);
-  // (he only runs about near it: nothing yet. He stands there, near as he is: it is out in two seconds, and sits before him. It kept him waiting for as long as he liked till 12-28)
-  const q = play(row); q.stand(600, 0.2); for (let k = 0; k < 6; k++) { q.walk(k ? 660 : 600, 730); q.walk(730, 660); } assert.equal(saw(q.all, 'comes'), 0);
+  // (he runs about near it: it is out within three seconds all the same (the lead's law, 12-28), sits before him, and does not have him.
+  const n = play(row); n.stand(600, 0.2); n.walk(600, 730); for (let k = 0; k < 9; k++) { n.walk(730, 670); n.walk(670, 730); } assert.equal(saw(n.all, 'comes'), 1); assert.equal(saw(n.all, 'waits'), 1); assert.equal(saw(n.all, 'zing'), 0);
+  // He stands there, near as he is: it is out in two seconds, and sits before him. It kept him waiting for as long as he liked till 12-28)
+  const q = play(row); q.stand(600, 0.2); q.walk(600, 700);
   q.stand(700, 2); assert.equal(saw(q.all, 'comes'), 1); assert.equal(saw(q.all, 'waits'), 1); q.stand(700, 6); assert.equal(saw(q.all, 'zing'), 0);
 });
 
