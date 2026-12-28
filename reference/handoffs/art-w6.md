@@ -1,6 +1,6 @@
-# ART-W6: turnover, Sun 12-27, 9:51 PM ET
+# ART-W6: turnover, Mon 12-28, 1:20 PM ET
 
-**STOPPED by the lead, Sun 12-27, 9:50 PM ET, for the night. Tomorrow: 9-2, whole, with the lead's four remarks.** Before a picture: ReadNotifications.
+**On again since Mon 12-28, 12:36 PM: 9-2, whole.**
 Branch `t-art-w6` only. Everything $0. Each picture goes to its level's helper as ONE commit on their newest hash; my branch only carries it (take the hash, never the carrier).
 
 ## 9-3: painted whole, handed over
@@ -11,21 +11,15 @@ Branch `t-art-w6` only. Everything $0. Each picture goes to its level's helper a
 - The black fibre along a hole's belly stays (the lead: right): the rule still holds his hands there.
 - Makers: stick.py, branch.py, roof.py, pot.py, then pack.py (its sheet is 1524 x 3487; it stops over 4096. I lost the insect's shins once to a canvas too small).
 
-## 9-2: where it stands
-The lead said YES to `reference/art/w9-rise/the-room-test.webp` (room.py) with four remarks:
-1. His face: rounder cheeks, bigger eyes, one smiles before anything happens; then startled, cross, waving, flying, happy at the end. **Painted: `the-ocelot-faces.webp` (face.py), `the-ocelot-moods.webp` (stuck.py: three bodies, one arm). The lead has not judged them.** I still see: sitting, his forelegs reach about 10 px under the floor; the joint of the waving arm is ragged; the flying one's limbs show a frayed root. The heads and bodies are apart, so the game can tilt a head.
-2. Roots at the top: flat on the wall, short, broken, grown into the stone, none hanging free (a child would climb them). Not done.
-3. Windows upright: three or four holes broken in the shaft's side wall, where nothing happens. ENG-W5G has given the places, below.
-4. Pale cracked floor breaks, black floor holds: neither sunlight nor the fire in the joints may blur that. Not looked at yet.
-Next, in this order: the three faults of the ocelot; the wall's three stretches as sheets (the drawing is in room.py `wall`); heat with soft edges, amber low and pale high (room.py `heat`); a beam of noon through each open hole; noon.py's strips as a sky hour `w9noon` (as w9leaf was laid in on 9-3: skyHours, stageBackdrops, scenery, stripInkData). noon.py is not finished: `noon-far.webp` still has thin old cloud lines, the bare tree's tips and one crown at the right are cut off, the smoke ends in a square edge.
-Then more.py: chick (4), nest (3) and plume are painted and seen in the room picture (the plume not); breathing crust painted, never looked at; fire, ledge, prints, low wall, balcony, steps, pillar, treetops are written and have never been run (slow: give it one name at a time).
-**ENG-W5G has answered (Sun 9:52 PM). Base: t-eng-w5g `495d2c2bc02d5b8b73ebefe57322f239bd5bef04`** (my scratch tree g92 is one commit older). riseArt.ts, risePaint.ts, risePaintData.ts and the w9-rise pictures are mine until my hash.
-- Draw only what is in sight: drawHeat and drawGlow now take y0, y1; my beams must do the same.
-- Windows, 120 high, all LEFT (from the data, not tried in a picture): y 7130-7250 (floors 5-6), 5815-5935 (12-13), 2460-2580 (30-31), 1280-1400 (36-37). None between floors 13 and 23, none near 23 and 24.
-- The ocelot: in the right column the wall is 70 from his middle, so turn him round there (stuck on floor 8, the friend on 36); at the end he sits in the left column of floor 41. Pokey never stands under him, he is no nearer than 81.
-- Beams under his own holes are good, but must look clearly different from drawDay ("there") on floors 13-16, 16-23, 37-41; in 13-16 and 37-41 no light from the roof before the answer has shown where. In a line that blows the heat stays the stronger one.
-- The wall changes at floor 13 (y 5760) and floor 24 (y 3720): their proposal, the lead has it.
-stuck.py needs enemies/ocelot-atlas.webp as its second argument and face.py's pictures in its output folder. room.py needs, in one folder: back.webp (the first w9-rise-back.webp), stuck.png, and crust.py's and more.py's pictures.
+## 9-2: painted whole
+First piece `5d9accd5a2dc50eae33104503445ac4a5e0c441c` (ocelot, wall; the lead: yes to all of it). Second piece: `3065731114d5365124bf15a9510e5d6a772a1bc0` on ENG-W5G's `98686cd21` (the first is in it). Page w92p, stage 9-92. Pictures: `reference/art/w9-rise/piece-1-*.webp`, `piece-2-*.webp`.
+- Makers in `reference/art/w9-rise`, all into one folder (mine: scratch `ri`), then `pack.py <folder> <tree>`: face.py, stuck.py (needs enemies/ocelot-atlas.webp and face.py's pictures), wall.py (needs the FIRST w9-rise-back.webp, kept as `first-back.webp` beside it), light.py (after stuck.py: his shadow is cut from the loaf), smoke.py, fire.py, crust.py, air.py, more.py (chick, nest, breathing crust, low wall; slow, one name at a time). noon.py makes the backdrop's four strips; then `node tools/perf/stripink.mjs`. cat.py and room.py are only history.
+- Everything goes by FLOOR, never by y (ENG-W5G). The wall changes where the first roof with a hidden thin place begins, and over the rest: `stretches` in riseArt.ts. Windows: `windows` in the RiseRow (riseHarness.ts).
+- New in the engine: an hour whose country SINKS as he climbs (skyHours.ts `sinks`, `setSunk`; scenery.ts takes it for the three strips) and `deep`, what the near strip goes down into without water (the same lines as in 9-3's paint).
+- Beams: warm, broad and soft under his own holes; the thin place in a roof stays narrow, cool, with a clear edge. In a line that blows the beam is nearly out, the heat is the stronger.
+- Where the next floor is low the ocelot lies like a loaf (92 high); sitting he is 126 and would stand in it.
+- `tools/engine/riseBoot.ts`: the draw check with holes open, heat and ocelot. The fixture w92 is gray: for the check set it to risePaintLayout('level') for the moment.
+- Clouds stand where ENG-W5G's gray treetops were (the ring sits down on one). If the lead wants trees: more.py `treetops` was never run.
 
 ## 12-26, handed over
 | Level | Hash | Joined? | Not checked by me |
@@ -41,7 +35,7 @@ stuck.py needs enemies/ocelot-atlas.webp as its second argument and face.py's pi
 | 8-5 the way in | 5949b551d + 2696be446 | yes (707929fe5) | |
 8-10's lids are DIRECT-62's own; my strip (reference/art/w8-lids) was never wired.
 
-## After 9-2, in this order
+## After 9-2, in this order (ask the lead first)
 1. (9-2 is above.)
 2. **9-1, the line with brown streaks:** FOUND by ENG-W6LEAF, mine to cure. Upright, on the LAST FLIGHT, the backdrop's painted ground ends in a straight edge about 40 px over the pool's rim, brown streaks under it (x 15,150 to 15,700 in 9ba2df9be, his feet 150 to 500 px over the pool). Still: t-read-1 8763090b8, reference/qa-reports/READ-1/cold-9-1-painted-9ba2df9be/4-teapot-streaks-and-shadow.jpg. In 8-9 the same fault was cured in the picture: the near strip melts into its own last row (reference/art/w8-pit/across.py, last line).
 3. **9-7's own hour:** the list comes from ENG-STEPFOOT once DIRECT-54's read is through.

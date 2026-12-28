@@ -3,12 +3,12 @@
 In <dir>: cat-*.png of stuck.py, face-*.png of face.py, crust-*.png of crust.py, air.py and more.py, wall-*.png and seam-*.png of wall.py"""
 import sys, os, glob, numpy as np, cv2
 from PIL import Image
-src, repo = sys.argv[1:3]; ims = []; LATER = ('cat-all', 'all-crust', 'air-all', 'prints')   # (not wanted in the sheet)
+src, repo = sys.argv[1:3]; ims = []; LATER = ('cat-all', 'all-crust', 'air-all', 'prints', 'ring', 'square', 'egg', 'sausage', 'plume', 'treetops', 'balcony', 'step-low', 'step-high', 'pillar', 'ledge', 'nest-back')   # (not wanted in the sheet)
 POINT = {'cat': (124, 134), 'face': (58, 66)}   # (px, in the uncut picture; all the others: their left upper corner)
-for f in sorted(glob.glob(src + '/cat-*.png') + glob.glob(src + '/face-*.png') + glob.glob(src + '/crust-*.png')):
+for f in sorted(glob.glob(src + '/cat-*.png') + glob.glob(src + '/face-*.png') + glob.glob(src + '/crust-*.png') + glob.glob(src + '/smoke-*.png')):
     n = os.path.basename(f)[:-4].replace('crust-', '')
     if n in LATER: continue
-    a = np.asarray(Image.open(f).convert('RGBA')).astype(np.float32); a[..., :3] *= a[..., 3:] / 255; h, w = a.shape[:2]; a = cv2.resize(a, (round(w * 2 / 3), round(h * 2 / 3)), interpolation=cv2.INTER_AREA); a[..., :3] /= np.maximum(a[..., 3:] / 255, 1e-3); px, py = POINT.get(n.split('-')[0], (0, 0))
+    a = np.asarray(Image.open(f).convert('RGBA')).astype(np.float32); a[..., :3] *= a[..., 3:] / 255; h, w = a.shape[:2]; a = cv2.resize(a, (round(w * 2 / 3), round(h * 2 / 3)), interpolation=cv2.INTER_AREA); a[..., :3] /= np.maximum(a[..., 3:] / 255, 1e-3); px, py = (66, 206) if n == 'smoke-plume' else (a.shape[1] / 4, a.shape[0] / 4) if n[:5] == 'smoke' else POINT.get(n.split('-')[0], (0, 0))
     if n.split('-')[0] in POINT: ys, xs = np.where(a[..., 3] > 3); y0, x0 = max(0, ys.min() - 1), max(0, xs.min() - 1); a = a[y0:ys.max() + 2, x0:xs.max() + 2]; px, py = px - x0 / 2, py - y0 / 2
     ims.append((n, Image.fromarray(np.clip(a, 0, 255).round().astype(np.uint8), 'RGBA'), px, py))
 W = 1500; x = y = row = 0; o = Image.new('RGBA', (W, 4096)); rows = []

@@ -13,10 +13,13 @@ def stroke(m, p, w):
 def low():
     a = np.asarray(Image.open(back).convert('RGB')).astype(np.float32); m = nd.gaussian_filter1d(a.mean((0, 2)), 18, mode='wrap'); a = a * (m.max() / m)[None, :, None]; a = cv2.resize(a, (W * Z, H * Z), interpolation=cv2.INTER_CUBIC); a = a + 1.1 * (a - np.dstack([blur(a[..., k], 1.) for k in range(3)])); a = a * np.array((1.02, .90, .98), np.float32) * 1.06; g = a.mean(-1); n = noise(30, 1)
     j = ss((blur(g, 7) - g - 3.) / 7) * ss((n - .1) / .9); a = a + j[..., None] * np.array((206, 72, 20), np.float32) * .78 + blur(j, 7)[..., None] * np.array((120, 34, 10), np.float32) * .5; return a
-def fossils(C, L):
-    """drawn into the stone: a dark line, and a lit one under it"""
-    D, U = pen(), pen()
-    def line(p, w): p = np.array(p, float); stroke(D, p, w); stroke(U, p + (0, w * .9), w * .7)
+def fossils(C, L, pale=()):
+    """drawn into the stone: a dark line, and a lit one under it; those in `pale` are bone, lighter than their stone, so that upright too somebody finds them"""
+    D, U, P_, now = pen(), pen(), pen(), [0]
+    def line(p, w):
+        p = np.array(p, float)
+        if now[0] in pale: stroke(P_, p, w * 1.25); stroke(D, p + (0, w * 1.1), w * .7)
+        else: stroke(D, p, w); stroke(U, p + (0, w * .9), w * .7)
     def snail(x, y, r, t0):
         t = np.linspace(0, 15.4, 150); q = r * np.exp((t - 15.4) * .155); line(np.c_[x + q * np.cos(t + t0), y + q * np.sin(t + t0)], 2.)
         for a in np.arange(9.4, 15.3, .42): r0, r1 = r * math.exp((a - 6.283 - 15.4) * .155) * 1.12, r * math.exp((a - 15.4) * .155) * .94; line([(x + r0 * math.cos(a + t0), y + r0 * math.sin(a + t0)), (x + r1 * math.cos(a + t0 + .1), y + r1 * math.sin(a + t0 + .1))], 1.2)
@@ -26,12 +29,12 @@ def fossils(C, L):
     def fish(x, y, l, f):
         t = np.linspace(0, 1, 30); b = .20 * l * np.sin(math.pi * t ** .8) ** .9; line(np.r_[np.c_[x + f * l * t, y - b], np.c_[x + f * l * t, y + b][::-1]], 1.6); line([(x + f * l * .22, y), (x + f * l, y)], 1.4); line([(x + f * l, y), (x + f * l * 1.22, y - l * .17), (x + f * l * 1.14, y), (x + f * l * 1.22, y + l * .17), (x + f * l, y)], 1.6); [line([(x + f * l * k, y - .85 * np.interp(k, t, b)), (x + f * l * (k + .035), y), (x + f * l * k, y + .85 * np.interp(k, t, b))], 1.) for k in np.linspace(.34, .9, 8)]; line([(x + f * l * .1 + 2.4 * math.cos(a), y - 3 + 2.4 * math.sin(a)) for a in np.linspace(0, 6.3, 12)], 1.2)
     def star(x, y, r, t0): q = [(x + (r if i % 2 == 0 else r * .36) * math.cos(t0 + i * math.pi / 5), y + (r if i % 2 == 0 else r * .36) * math.sin(t0 + i * math.pi / 5)) for i in range(11)]; line(q, 1.8); [line([(x, y), (x + r * .72 * math.cos(t0 + i * 2 * math.pi / 5), y + r * .72 * math.sin(t0 + i * 2 * math.pi / 5))], 1.1) for i in range(5)]
-    for f, *a in L: {'snail': snail, 'fern': fern, 'fish': fish, 'star': star}[f](*a)
-    d, l = (D / 255.)[..., None], (U / 255.)[..., None]; C = C * (1 - .30 * l) + np.minimum(C * 1.45 + 22, 255) * .30 * l; return C * (1 - .50 * d) + C * .40 * .50 * d
+    for now[0], (f, *a) in enumerate(L): {'snail': snail, 'fern': fern, 'fish': fish, 'star': star}[f](*a)
+    d, l = (D / 255.)[..., None], (U / 255.)[..., None]; C = C * (1 - .30 * l) + np.minimum(C * 1.45 + 22, 255) * .30 * l; C = C * (1 - .50 * d) + C * .40 * .50 * d; b = (P_ / 255.)[..., None] * .74; return C * (1 - b) + np.array((186, 166, 136.)) * b
 def mid():
     l = ground(2, 300).mean(-1); l = l - blur(l, 26); n1, n2 = noise(30, 4), noise(5, 5); band = (Y + 7 * np.sin(X / 90 + 1) + 5 * n1) % H; E = np.array((34, 92, 128, 196, 262, 300, 372, 418, 470, 548, 604, 640, 706, 772, 812, 880, 936, 978)); r = np.random.default_rng(4); i = np.searchsorted(E, band) % len(E); tone = r.uniform(.84, 1.13, 30); hue = np.where(np.arange(30) % 3 == 1, 1.6, np.where(np.arange(30) % 3 == 2, -1.1, .2)) + .3 * r.uniform(-1, 1, 30); D = np.min(np.stack([np.minimum(np.abs(band - e), H - np.abs(band - e)) for e in E]), 0); below = np.min(np.stack([np.abs((band - e - 3) % H) for e in E]), 0)
     a = np.stack([106 + 12 * hue[i], 91 + 5 * hue[i], 88 - 7 * hue[i]], -1) * (tone[i] * (1 + .03 * n2))[..., None] + l[..., None] * np.array((1.2, 1.1, 1.)); a = a * (1 - .42 * np.exp(-(D / 1.5) ** 2))[..., None] + 13 * np.exp(-(below / 1.5) ** 2)[..., None]
-    return fossils(a, [('snail', 330, 60, 22, .6), ('fern', 60, 170, 80, .5), ('fish', 250, 232, 62, 1), ('star', 130, 336, 15, .3), ('snail', 356, 398, 13, 2.), ('fern', 300, 510, 84, 2.5), ('snail', 82, 578, 28, 3.), ('fish', 216, 672, 58, -1), ('star', 352, 742, 19, 1.1), ('fern', 96, 850, 76, -.4), ('snail', 262, 908, 17, 1.), ('fish', 330, 1000, 44, 1)])
+    return fossils(a, [('snail', 330, 60, 22, .6), ('fern', 60, 170, 80, .5), ('fish', 250, 232, 62, 1), ('star', 130, 336, 15, .3), ('snail', 356, 398, 13, 2.), ('fern', 300, 510, 84, 2.5), ('snail', 82, 578, 28, 3.), ('fish', 216, 672, 58, -1), ('star', 352, 742, 19, 1.1), ('fern', 96, 850, 76, -.4), ('snail', 262, 908, 17, 1.), ('fish', 330, 1000, 44, 1)], pale=(2, 6, 9))
 def roots(C):
     """in the stone, not on it: short, broken off, both ends gone into the rock; the light runs along their upper side only"""
     r = np.random.default_rng(12); cover = np.zeros((H * Z, W * Z), np.float32); n = noise(9, 21)
