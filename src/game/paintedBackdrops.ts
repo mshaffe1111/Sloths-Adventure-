@@ -64,8 +64,8 @@ const PARTS: Part[] = ['far', 'mid', 'near', 'sky', 'midup'];
 /** (ENG-LIGHT) sets with a far country and a sky of their own, and the trees and near strip of these: a climb's (w5LightRow.ts RISE), 5-6's tea hour, and 8-1's night with no star yet, and 8-4's still water under a sleeping wood */
 export const TREES_OF: Partial<Record<string, string>> = { w5high1: 'w5twi1', w5high2: 'w5night', w5tea: 'w5dusk2', w8first: 'w8night', w8deep: 'w6night', w8rise: 'w8night' };
 
-/** (ENG-W6LEAF) a set with one strip of its own and the rest of another's: World 9's dawn for the levels laid new. Its middle strip's rock and trees are whole to their tops: in w9dawn's they fade out (that one stays, the shipped 9-1 and 9-3 show it). tools/art/w9/wholetops.py */
-export const REST_OF: Partial<Record<string, string>> = { w9rose: 'w9dawn' };
+/** (ENG-W6LEAF) a set with one strip of its own and the rest of another's: World 9's dawn, ash and night for the levels laid new. Their middle strip's rock and trees are whole to their tops: in w9dawn's, w9ash's and w9night's they fade out (those stay, shipped levels show them). tools/art/w9/wholetops.py */
+export const REST_OF: Partial<Record<string, string>> = { w9rose: 'w9dawn', w9ash2: 'w9ash', w9night2: 'w9night' };
 
 /** one place, later (hourRow.ts): the trees and near bank of `trees`, under the far strip and sky of `sky` */
 export const lateStem = (trees: string, sky: string): string => `${trees}>${sky}`;

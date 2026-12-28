@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 const { generateAllLevels } = await import('./worldsData.ts');
 const { generateStage } = await import('./stageGenerator.ts');
 const { DIRECT_LEVELS } = await import('./direct/registry.ts');
-const { HILLS, hillsFoot, isOpenRock, openRock, setOpenRock } = await import('./openRock.ts');
+const { HILLS, hillsFoot, isOpenRock, landUpAt, openRock, setOpenRock } = await import('./openRock.ts');
 const { bankOpen, groundCeilings, pitsOf, setKitWorld } = await import('./protoArt.ts');
 type Platform = import('./types.ts').Platform;
 
@@ -44,4 +44,9 @@ test('the hills go down exactly to the lowest ground in sight, and a ground at t
   let was = at([G(400, -3000, 4000), G(760, 1000)], 0), top = was;
   for (let x = 1; x < 1400; x++) { const now = at([G(400, -3000, 4000), G(760, 1000)], x); assert.ok(Math.abs(now - was) < 1.2, `at ${x} it leaps ${now - was}`); was = now; top = Math.max(top, now); }
   assert.equal(top, 760 + HILLS.under); assert.equal(at([G(400, -3000, 4000), G(760, 1000)], 1000 - W), 760 + HILLS.under, 'there as its edge comes in');
+});
+
+test('before a high wall the view goes up and comes back in small steps, and stands as ever everywhere else', () => {
+  const rows = [{ x0: 1000, x1: 1800, up: 115 }]; assert.equal(landUpAt(rows, 1000), 0); assert.equal(landUpAt(rows, 1400), 115); assert.equal(landUpAt(rows, 1800), 0); assert.equal(landUpAt([], 1400), 0);
+  for (let x = 900; x < 1900; x++) assert.ok(Math.abs(landUpAt(rows, x + 1) - landUpAt(rows, x)) < 1);
 });

@@ -18,7 +18,7 @@ export const STICK = {
   /** pushing on, and still on the same spot (px) for so many landings: the next time he pushes it in by himself, and so sees how */
   stuck: 4, spot: 16, /** ... but not, on Normal, who has pushed it in himself so often: he is told again */ learned: 3,
   /** a pull so long before the flick that gets him up on it (s) counts as one after it: both orders are the same thing to a thumb (the lead, 12-27) */
-  early: 0.4,
+  early: 0.8,
 } as const;
 
 /** what his hands say this step */
@@ -143,7 +143,7 @@ export interface StickRow { soft: readonly Strip[]; stands?: ReadonlyArray<{ x: 
 /** `size`: a cub, this share of a big one: a small bounce, whatever he fell */
 export interface BellyRow {
   x: number; y: number; size?: number;
-  /** he sleeps and breathes: a breath in and out takes `s`; `at`: so far on as the level starts (s). Full he throws far, empty he only gives a little. `joins`: who has jumped about there long enough (ENOUGH) has him breathe in step with him */ breath?: { s: number; at: number; joins?: boolean };
+  /** he sleeps and breathes: a breath in and out takes `s`; `at`: so far on as the level starts (s). Full he throws far, empty he only gives a little. `joins`: who has jumped about there long enough (ENOUGH) has him breathe in step with him */ breath?: { s: number; at: number; joins?: boolean; /** full he gives so much of the fall back (BELLY.breathes unset) */ gives?: number; /** who comes down on him empty has him, and the one beside him, draw a deep breath at once: full again as he comes down (GASP) */ again?: boolean };
   /** she looks for shade: as he comes near she rolls to here (x), the edge of the soft earth, looks at it, pants, and shifts about till a tree stands there */ seeks?: number;
   /** he lies in the way, on the cool earth: a tree near him, and he goes into its shade; or whoever jumps on him long enough has him roll off to here (x) */ yields?: number;
   /** a step short of a rock he throws up onto: who waits long at the rock has him come there by himself (x) */ comes?: number;
@@ -168,6 +168,11 @@ export const ENOUGH = 8;
 export const JOINS = 5;
 /** ... or on this one and his neighbor together so often */
 export const ENOUGH2 = 6;
+/** the deep breath after somebody came down on him empty: in, held, and out again (s). In is shorter than the small bounce off an empty one is long (0.7); held over that landing and the full throw after it (1.2 more) */
+export const GASP = { in: 0.55, holds: 1.75, out: 0.4 } as const;
+export const gaspOf = (t: number): number => { const e = (u: number) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u)); return t < 0 ? 0 : t < GASP.in ? e(t / GASP.in) : e(1 - (t - GASP.in - GASP.holds) / GASP.out); };
+/** two who breathe, beside each other: who has come down in the gap between them so often sees the first roll up to the second, so near that nobody falls between (px, middle to middle) */
+export const NESTLE = { misses: 2, near: 230 } as const;
 /** so far with each landing (px); who has come down so often at the wall without him sees him come */
 export const ROLLS = { step: 135, comes: 6 } as const;
 /**

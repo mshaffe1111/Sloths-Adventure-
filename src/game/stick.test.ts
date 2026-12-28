@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import './headlessDom.ts';
-import { BELLY, GlassWatch, airOf, REACH, STICK, bellyRise, newStick, riseOf, stepStick, stickFaults, type StickEvent, type Under } from './stick.ts';
+import { BELLY, NESTLE, GlassWatch, airOf, REACH, STICK, bellyRise, newStick, riseOf, stepStick, stickFaults, type StickEvent, type Under } from './stick.ts';
 import { childPepper, pepperToy, playPepper } from '../../tools/difficulty/pepperHand.ts';
 import { PEPPER as T } from './direct/stickHarness.ts';
 import { TREE } from './pieces/stickPiece.ts';
@@ -230,16 +230,29 @@ test('who runs straight on from the pool still sees who comes in: the card waits
   const { k } = pepperToy('normal'); k.exit(); assert.equal(k.exitHolds(), false);
   k.splash = 5; k.now = 6; assert.equal(k.exitHolds(), true); k.skip(); assert.equal(k.exitHolds(), false); k.exit(); k.now = 10; assert.equal(k.exitHolds(), false);
 });
-test('who breathe against each other: full after full he goes higher each time; who stays on one long enough has it breathe with him', () => {
-  const { sim, k } = pepperToy('normal'); sim.frame({}); const at = T.three.pair, up = T.three.up, i0 = k.row.bellies!.findIndex((b) => b.x === at[0][0]);
-  assert.ok([0, 0.4, 0.8, 1.2, 1.6, 2].every((t) => airOf({ s: T.beat, at: at[0][1] }, t) < 1 || airOf({ s: T.beat, at: at[1][1] }, t) < 1), 'never both full');
-  for (let j = 0; j < 200 && k.air[i0] < 1; j++) sim.frame({}); sim.stand(at[0][0], T.y - up - 120);
-  let to = 0; const got: number[] = []; let n = k.log.length;
-  for (let j = 0; j < 220 && got.length < 4; j++) { const x = at[to][0]; sim.frame({ right: x - sim.p.x > 20, left: x - sim.p.x < -20 }); if (k.log.length > n) { n = k.log.length; const l = k.log.at(-1)!; if (l.what === 'belly') { got.push(l.n!); to = 1 - to; } } }
-  assert.ok(got.length === 4 && got.every((q, j) => !j || q > got[j - 1] + 40), got.join());
-  assert.ok(got[2] + 53 < T.three.wall && got[3] + 53 > T.three.wall, `over the wall with the fourth: ${got}`);
-  const b = pepperToy('normal'); b.sim.frame({}); b.sim.stand(at[1][0], T.y - up - 60); for (let j = 0; j < 900; j++) b.sim.frame({ right: at[1][0] - b.sim.p.x > 12, left: at[1][0] - b.sim.p.x < -12 });
+test('who breathe against each other: full after full he goes higher each time; who stays on one long enough has it breathe with him; on the stairs the second full one is enough for the wall, and after an empty one the next is full', () => {
+  const to_ = (row: readonly (readonly number[])[], up: number, count: number, wait: 'full' | 'empty') => {
+    const { sim, k } = pepperToy('normal'); sim.frame({}); const i0 = k.row.bellies!.findIndex((b) => b.x === row[0][0]);
+    for (let j = 0; j < 200 && (wait === 'full' ? k.air[i0] < 1 : k.air[i0] > 0 || k.air[i0 + 1] > 0.2); j++) sim.frame({});
+    sim.stand(row[0][0], T.y - up - (wait === 'full' ? 120 : 60)); let to = 0, n = k.log.length; const got: Array<{ what: string; n: number }> = [];
+    for (let j = 0; j < 260 && got.length < count; j++) { const x = row[to][0]; sim.frame({ right: x - sim.p.x > 20, left: x - sim.p.x < -20 }); if (k.log.length > n) { n = k.log.length; const l = k.log.at(-1)!; if (l.what === 'belly' || l.what === 'paws') { got.push({ what: l.what, n: l.n! }); if (wait === 'full') to = 1 - to; } } }
+    return got;
+  };
+  for (const [at, s] of [[T.three.pair, T.beat], [T.pair, T.beat]] as const) assert.ok([0, 0.4, 0.8, 1.2, 1.6, 2].every((t) => airOf({ s, at: at[0][1] }, t) < 1 || airOf({ s, at: at[1][1] }, t) < 1), 'never both full');
+  const first = to_(T.pair, 0, 3, 'full').map((q) => q.n); assert.ok(first.length === 3 && first.every((q, j) => !j || q > first[j - 1] + 40), first.join());
+  const stairs = to_(T.three.pair, T.three.up, 2, 'full').map((q) => q.n); assert.ok(stairs[0] + 53 < T.three.wall && stairs[1] + 28 > T.three.wall, `over the wall with the second: ${stairs}`);
+  const miss = to_(T.three.pair, T.three.up, 3, 'empty'); assert.deepEqual(miss.map((q) => q.what), ['paws', 'belly', 'belly'], 'one miss, no second'); assert.ok(miss[2].n + 28 > T.three.wall);
+  const up = T.three.up, at = T.three.pair, b = pepperToy('normal'); b.sim.frame({}); b.sim.stand(at[1][0], T.y - up - 60); for (let j = 0; j < 900; j++) b.sim.frame({ right: at[1][0] - b.sim.p.x > 12, left: at[1][0] - b.sim.p.x < -12 });
   assert.ok(Math.max(...b.k.log.filter((l) => l.what === 'belly').map((l) => l.n!)) > 460);
+});
+test('she sleeps in a small tree\'s shade on the earth before the wall, and he only bounces on her: she rolls half her length back, and the earth is free (the lead\'s late hand stood there 165 s)', () => {
+  const { sim, k } = pepperToy('normal'), i = k.row.bellies!.findIndex((q) => q.yields !== undefined); sim.frame({});
+  (k as unknown as { grow(x: number, y: number, share: number): void }).grow(7540, T.y, 0); sim.stand(T.beds[2][0] - 200, T.y); for (let j = 0; j < 150; j++) sim.frame({});
+  assert.ok(k.big[i].snug); const was = k.big[i].x; k.log.length = 0;
+  // (on what of her is not under the crown)
+  const at = was + 66; sim.stand(at, T.y - 120); let t = 0; for (; t < 20 && k.big[i].snug; t += 1 / 30) sim.frame({ right: at - sim.p.x > 12, left: at - sim.p.x < -12 });
+  assert.ok(t < 14, `${t.toFixed(1)} s`); for (let j = 0; j < 60; j++) sim.frame({});
+  assert.ok(k.big[i].x < was - 100); let free = 0; for (let x = k.big[i].x + 112; x < T.beds[3][1]; x += 5) if (k.softAt(x, T.y)) free += 5; assert.ok(free > 90, `${free} px of earth`);
 });
 test('he who lies on the earth before the wall: a tree near him and he goes there; or he has had enough of who jumps on him', () => {
   for (const way of ['tree', 'jumps'] as const) {
@@ -281,4 +294,11 @@ test('a pull a moment before the hop is as good as one after it; a longer while 
     return out;
   };
   assert.ok(at(16).includes('lands true')); assert.ok(at(9).includes('lands true')); assert.ok(at(5).includes('lands false')); assert.ok(at(16, 'flick').includes('lands false')); assert.ok(at(null).includes('lands false'));
+});
+test('who falls between the two on the stairs a second time sees the first roll up to the second, and no further; once is nothing', () => {
+  const { sim, k } = pepperToy('normal'), up = T.three.up, [a, b] = T.three.pair.map(([x]) => k.row.bellies!.findIndex((q) => q.x === x)), mid = (T.three.pair[0][0] + T.three.pair[1][0]) / 2;
+  const falls = () => (k as unknown as { between(x: number, y: number): void }).between(mid, T.y - up);
+  falls(); assert.equal(k.big[a].t, -1); falls(); assert.ok(k.big[a].t >= 0, 'he rolls');
+  sim.stand(T.three.stand, T.y - up); for (let i = 0; i < 90; i++) sim.frame({});
+  assert.equal(k.big[b].x - k.big[a].x, NESTLE.near); assert.equal(k.big[b].x, T.three.pair[1][0]);
 });

@@ -188,6 +188,8 @@ export interface GeneratedStage {
   lean?: true;
   /** (ENG-W6LEAF) upright his feet stand so far down the view (direct/lay.ts) */
   uprightFeet?: number;
+  /** (ENG-W6LEAF) direct/lay.ts landUp */
+  landUp?: ReadonlyArray<{ x0: number; x1: number; up: number }>;
   /** Dot is away for the whole level (direct/lay.ts DirectLayout.dotAway; ENG-W6LIGHTS): the engine says none of its own lines */
   dotAway?: true;
   /** the hour turns as he goes (hourRow.ts, ENG-LIGHT) */

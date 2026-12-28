@@ -27,6 +27,10 @@ near = np.zeros((H, W)); xx = np.arange(W)
 for at in (X0 + 4, X1 - 2): near = np.maximum(near, np.clip(1.5 - np.abs(xx - at) / 50, 0, 1)[None] * np.clip((np.arange(H) - (JOIN - 150)) / 70, 0, 1)[:, None])
 line = np.interp(xx, xs, edge, left=JOIN - 30, right=JOIN + 0.0); near *= (np.arange(H)[:, None] < line[None])
 sky[:, :, :3] = sky[:, :, :3] * (1 - near[..., None]) + soft * near[..., None]
+# (the cloud's lit underside stopped in a short upright step where its old paint ended: it runs out over the first belly)
+run = np.clip((xx - X0) / 150, 0, 1); run = (run * run * (3 - 2 * run))[None, :, None]; rows = (np.clip((np.arange(H) - (JOIN - 130)) / 60, 0, 1) * (np.arange(H) < JOIN - 1))[:, None, None]
+lit = np.array(Image.fromarray(sky[:, :, :3].astype('uint8')).filter(ImageFilter.GaussianBlur(5))).astype(float)[:, X0 - 14:X0 - 13]; on = (xx >= X0 - 6)[None, :, None]
+sky[:, :, :3] = np.where(on, sky[:, :, :3] * (1 - (1 - run) * rows) + lit * (1 - run) * rows, sky[:, :, :3])
 part = sky[:, X0:X1, :3]
 part[:] = part * (1 - under[..., None]) + rose[None] * under[..., None]
 # (the ink: as thick as the cloud's own, thinner to both ends)

@@ -1093,6 +1093,8 @@ export interface DirectLayout {
   travel?: { far: number; mid: number; near: number };
   /** (ENG-W6LEAF) upright his feet stand so far down the view (a share of it; the usual is cameraFollow.ts FRAME.feetAt, 0.55): less ground under him, more sky and way over him */
   uprightFeet?: number;
+  /** (ENG-W6LEAF) sideways, before a high wall: from x0 to x1 the view stands `up` px higher than it would, eased in and out over its ends, so that the way up is in it and not only rock (openRock.ts landUpAt) */
+  landUp?: ReadonlyArray<{ x0: number; x1: number; up: number }>;
   /** a GRAY TOY: drawn flat with none of the world's paint (pieces/grayPiece.ts). Never a level */
   gray?: true | 'night';
   /** none of its world's hanging vines, leaves, drifting lights or shade before the picture: its own piece says what shines there (8-4: nothing may glow but his flowers, his jar and Flicker; DIRECT-68) */
@@ -2547,6 +2549,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(L.lean ? { lean: true as const } : {}), // (ENG-LIGHT)
     ...(L.grows ? { grows: L.grows } : {}), // (ENG-W6BASKET)
     ...(L.uprightFeet ? { uprightFeet: L.uprightFeet } : {}), // (ENG-W6LEAF)
+    ...(L.landUp ? { landUp: L.landUp } : {}), // (ENG-W6LEAF)
     ...(L.beats.some((b) => b.lessonsWait) ? { lessonsWait: L.beats.filter((b) => b.lessonsWait).map((b) => ({ x0: b.x0, x1: b.x1 })) } : {}), // (ENG-W6A)
     ...(L.shrineQuiet ? { shrineQuiet: true as const } : {}), // (ENG-W6A)
     ...(L.quietDoor || great ? { quietDoor: true as const } : {}),
