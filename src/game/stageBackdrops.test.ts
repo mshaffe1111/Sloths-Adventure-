@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { FAR_BY_STAGE, FAR_ONLY, stageBackdropStem } from './stageBackdrops.ts';
-import { backdropStem, REST_OF } from './paintedBackdrops.ts';
+import { backdropStem } from './paintedBackdrops.ts';
 
 // ───────────────────────────── backdrops ─────────────────────────────
 
@@ -37,8 +37,7 @@ test('backdrops: every world alternates three or four painted sets, its early li
 test('backdrops: each new far strip is there at the far layers\' height (1302, native resolution: X-16; seamless: VI-4), well under the size limit; and the sinkhole is Matt\'s redo', () => {
   assert.deepEqual([...FAR_ONLY].sort(), ['w10dusk', 'w10gale', 'w10storm', 'w1b', 'w1kapok', 'w1rain', 'w1sun2', 'w1sunrise', 'w2evening', 'w2mist', 'w2rapids', 'w3cavern', 'w3crystal', 'w3sinkhole', 'w4mist', 'w4storm', 'w4terraces', 'w6copper', 'w6gold', 'w6honey', 'w6night', 'w6noon', 'w6plum', 'w6predawn', 'w6roof', 'w6white', 'w7blue', 'w7court', 'w7dawn', 'w7dusk', 'w7dust', 'w7long', 'w7noon', 'w7rain', 'w8dawn', 'w8deep', 'w8glide', 'w8gray', 'w8night', 'w8rise', 'w8stars', 'w8sunset', 'w9ash', 'w9dawn', 'w9night', 'w9rose']);
   for (const stem of FAR_ONLY) {
-    // (a set with the rest of another's has that one's far strip: 9-1's w9rose; ENG-W6LEAF)
-    const f = new URL(`../assets/backdrops/${REST_OF[stem] ?? stem}-far.webp`, import.meta.url);
+    const f = new URL(`../assets/backdrops/${stem}-far.webp`, import.meta.url);
     const buf = fs.readFileSync(f);
     assert.ok(buf.length < 400 * 1024, `${stem}: ${buf.length}`);
     // the WebP's own size (VP8 lossy: 14 bits each, after the frame tag)

@@ -8,7 +8,7 @@ import { sound } from '../audio.ts';
 import { PHYS } from '../physics.ts';
 import { speedFor } from '../sneeze.ts';
 import { BELLY, ENOUGH, ENOUGH2, TREE, JOINS, NESTLE, gaspOf, FRIEND, FULL, HEAD, SHADE, ROLLS, STICK, airOf, riseOf, bellyRise, bodyOf, friendAt, newStick, shareOf, stepStick, LOW, SAYS, HOME, homeAt, homeLong, wayHome, type HomeHop, type StickLaid, type StickRun } from '../stick.ts';
-import { drawBasin, drawBasinFront, drawBellyTurned, drawCarried, drawEarth, drawOnStick, drawShade, drawSprout, drawStanding, drawTree, pegUp, stampChip, stampPuff, warmStick } from '../stickArt.ts';
+import { drawBasin, drawBasinFront, drawBellyTurned, drawCarried, drawEarth, drawLowShade, drawOnStick, drawShade, drawSprout, drawStanding, drawTree, pegUp, stampChip, stampPuff, warmStick } from '../stickArt.ts';
 import { askLookback, drawSits } from '../heatArt.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 
@@ -618,6 +618,7 @@ export class StickPiece implements StagePiece {
     const v = host.view, a = v.x - 40, b = v.x + v.w + 40, p = host.player;
     if (layer === 'front') { const w = this.row.basin; if (w && w.x + 200 > a && w.x - 200 < b) drawBasinFront(ctx, w.x, w.y, this.splash < 0 ? 1 : Math.min(1, (host.t - this.splash) / 1.3), this.hiss2 < 0 ? 1 : Math.min(1, (host.t - this.hiss2) / 1.3), this.wet(host)); return; }
     for (const [n, q] of this.row.soft.entries()) if (q.x1 > a && q.x0 < b) { const [e0, e1] = (this.beds[n] ??= this.hot.some((o) => o.x0 < q.x1 && o.x1 > q.x0 && Math.abs(o.y - q.y) < 12) ? [q.x0, q.x1] : this.groundAt((q.x0 + q.x1) / 2, q.y, host)); /* (in hot ground its plates have an end of their own there) */ drawEarth(ctx, Math.max(q.x0, e0), Math.min(q.x1, e1), q.y); for (const [k, x] of [q.x0 + (q.x1 - q.x0) * 0.24, q.x0 + (q.x1 - q.x0) * 0.72].entries()) if (!this.trees.some((t) => Math.abs(t.x - x) < t.w / 2)) drawSprout(ctx, x, q.y, k); }
+    for (const q of this.row.roofs ?? []) if (q.low && q.x1 > a && q.x0 < b) drawLowShade(ctx, q.x0, q.x1, q.y);
     for (const q of this.trees) if (q.x + q.w > a && q.x - q.w < b) { const u = Math.min(1, q.t / TREE.grows), s = 1 - (1 - u) * (1 - u) * (1 - u); const [x0, x1] = this.shadeOf(q); drawShade(ctx, x0, x1, q.y); drawTree(ctx, q.x, q.y, q.h, q.w, s); }
     const fr = this.friend, last = (this.row.bellies?.length ?? 0) - 1;
     this.row.bellies?.forEach((q, i) => { if (!(fr && i === last) && (q.helped === undefined || this.big[q.helped].snug)) { const o = this.big[i]; if (o.x + 140 > a && o.x - 140 < b) { drawBellyTurned(ctx, o.x, q.y, this.turnOf(o), host.t, this.heads[i], this.oof[i] ?? -9, q.size, o.snug || q.helped !== undefined, q.breath ? this.air[i] : undefined, o.eye > 0); } } });
