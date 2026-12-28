@@ -1,0 +1,24 @@
+--- a/src/game/pieces/firePiece.ts
++++ b/src/game/pieces/firePiece.ts
+@@ -3,6 +3,7 @@
+  * any other piece that throws one (pieces/lampRoadPiece.ts). A touch puts the coal out: a heart, on Easy a bump; and he is never bumped into anything. It names no stage.
+  */
+ import { sound } from '../audio.ts';
++import { inCanopy, paintWarn } from '../canopyPaint.ts';
+ import { drawEmber, drawEmberShadow, drawGlow, Sparks } from '../emberArt.ts';
+ import { FIRE, fireAsks, fireGlow, newFire, stepFire, type Fire, type FireHim, type FireRow, type FireThrow } from '../fireLine.ts';
+ import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+@@ -84,10 +85,10 @@
+   drawOver(ctx: CanvasRenderingContext2D, host: PieceHost) {
+     const v = host.view;
+     for (const q of this.list) {
+-      if (q.phase === 'glow') { drawGlow(ctx, Math.max(v.x + 26, Math.min(v.x + v.w - 26, q.x)), q.y, 66, 0.35 + (q.t / fireGlow(host.easy, q.spec)) * 0.75); continue; }
++      if (q.phase === 'glow') { const gx = Math.max(v.x + 26, Math.min(v.x + v.w - 26, q.x)), gk = q.t / fireGlow(host.easy, q.spec); drawGlow(ctx, gx, q.y, 66, 0.35 + gk * 0.75); if (inCanopy()) paintWarn(ctx, gx, q.y, gk, host.t); continue; }
+       if (q.x > v.x - 90 && q.x < v.x + v.w + 90) drawEmber(ctx, q.x, q.y, FIRE.r, q.vx * 1.5, 0, host.t, 0.8);
+-      else if (q.x > v.x + v.w && q.vx < 0) drawGlow(ctx, v.x + v.w - 26, q.y, 66, 1);
+-      else if (q.x < v.x && q.vx > 0) drawGlow(ctx, v.x + 26, q.y, 66, 1);
++      else if (q.x > v.x + v.w && q.vx < 0) { drawGlow(ctx, v.x + v.w - 26, q.y, 66, 1); if (inCanopy()) paintWarn(ctx, v.x + v.w - 26, q.y, 1, host.t); }
++      else if (q.x < v.x && q.vx > 0) { drawGlow(ctx, v.x + 26, q.y, 66, 1); if (inCanopy()) paintWarn(ctx, v.x + 26, q.y, 1, host.t); }
+     }
+     this.sparks.draw(ctx);
+   }
