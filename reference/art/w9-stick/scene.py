@@ -4,7 +4,7 @@ import sys, math, numpy as np, cv2
 from PIL import Image, ImageFilter
 from scipy import ndimage as nd
 sys.path.insert(0, __file__.rsplit('/', 1)[0] + '/../w9-pepper'); repo, src, dest = sys.argv[1:4]; sys.argv[2] = src; from wood import *
-K3 = 3; I = lambda n: Image.open(f'{src}/{n}.png').convert('RGBA'); N = {n: I(n) for n in 'body head-peep head-wide head-hide head-glad hat down claw0l claw0r claw1l claw1r'.split() + [f'leg-{a}{b}{t}' for a in ('hind', 'mid', 'fore') for b in (0, 1) for t in ('', 't')]}
+import json; K3 = 3; AT = json.load(open(src + '/parts.json')); N = {n: Image.open(f'{src}/{n}.png').convert('RGBA') for n in AT}
 def lum(n): a = np.asarray(Image.open(f'{repo}/src/assets/backdrops/{n}.webp').convert('RGBA')).astype(np.float32); return a
 RAMP = ((0, 70, 120, 165, 205, 255), ((14, 24, 24), (30, 48, 40), (62, 88, 58), (124, 146, 82), (206, 204, 128), (252, 240, 184))); ramp = lambda l: np.stack([np.interp(l, RAMP[0], [c[k] for c in RAMP[1]]) for k in range(3)], -1)
 def back(w, h, y0):
@@ -48,41 +48,65 @@ def roof(S_, seed):
 def bough(S_):
     w = S_.im.width / K3; P = Pic(round(w) + 20, 40); x = np.linspace(-4, w + 24, 14); limb(P, [(a, 20 + 2.6 * math.sin(a / 63.) + 1.2 * math.sin(a / 23.), 8.4 + 1.1 * math.sin(a / 37.)) for a in x], base=(74, 62, 50), ink=1.9, grain=1.0, open_=True, seed=2) if False else None
     X, Y = P.x, P.y; m = 20 + 2.6 * np.sin((X + S_.x0) / 63.) + 1.2 * np.sin((X + S_.x0) / 23.); u = (Y - m) / (8.6 + 1. * np.sin((X + S_.x0) / 37.)); g = cv2.remap(BARK, ((np.clip(u, -1, 1) * .5 + .5) * 158).astype(np.float32), np.mod((X + S_.x0 + 5000) * 3.4, len(BARK) - 1).astype(np.float32), cv2.INTER_LINEAR); d = (1 - np.abs(u)) * 8.6; P.lay((20, 17, 16), np.clip(d * 3 + 5.2, 0, 1)); P.lay(np.clip(np.array((84, 70, 56.)) * (1.0 - .34 * u)[..., None] + g * .9, 0, 255), np.clip(d * 3 + .5, 0, 1)); put(S_, P.small(), S_.x0, -118, at=(0, 60))
-LEGS = {'hind0': -40, 'hind1': -12, 'mid0': -34, 'mid1': 36, 'fore0': 12, 'fore1': 42, 'hind0t': -22, 'hind1t': -4, 'mid0t': -20, 'mid1t': 22, 'fore0t': 8, 'fore1t': 34}   # (hip to foot, px: stick.py LEGS)
-HIPS = {'hind': 84, 'mid': 196, 'fore': 322}
-def insect(S_, face, leafy_, tuck=0., dy=0., mark=False):
-    t = 't' if tuck else ''
-    def side(b):
-        for n, x in HIPS.items(): k = f'{n}{b}{t}'; x += 15 if b else 0; put(S_, N['leg-' + k], x, 14 + dy, at=(85 * 3, 168 * 3)); put(S_, N[f"claw{b}{'l' if LEGS[k] < 0 else 'r'}"], x + LEGS[k], -108 + dy, at=(90, 118))
-    side(1); put(S_, N['body'], 0, dy, at=(30, 70))
-    if mark: burnt(S_, 262, dy)
-    side(0); a = {'peep': 8, 'hide': 12, 'wide': -7, 'glad': -6}[face]; hx, hy = 398 - 8 * tuck, 15 + 8 * tuck + dy; put(S_, N['head-' + face], hx, hy, k=1.12, turn=a, at=(46 * 3, 58 * 3))
-    if leafy_ == 'hat': put(S_, N['hat'], hx + 1, hy - 25, k=.98, turn=-10 + a, at=(46 * 3, 32 * 3))
-    elif leafy_ == 'flies': put(S_, N['hat'], hx + 4, hy - 50, k=.98, turn=-26, at=(46 * 3, 32 * 3))
-    elif leafy_ == 'down': put(S_, N['down'], hx + 6, hy - 9, k=.86, turn=-7, at=(41 * 3, 40 * 3))
+HIPS = (84, 196, 322); L = 380; SHORT, LONG = (78, 82), (128, 144)   # (stick.py)
+# near side and far side: hip, where its foot holds the bough from there (px), and the way its knee looks
+LEGS = ((1, 84, -24, -1), (1, 200, 34, 1), (1, 320, 36, 1), (0, 104, -2, -1), (0, 188, -20, -1), (0, 304, 8, 1))
+def at(S_, n, x, y, **kw): put(S_, N[n], x, y, at=(AT[n][0] * K3, AT[n][1] * K3), **kw)
+def part(S_, n, x, y, turn, down):
+    """a thigh or a shin laid from its joint along `turn` (degrees); its lit side always up"""
+    im, (ox, oy) = N[n], AT[n]
+    if down: im = im.transpose(Image.FLIP_TOP_BOTTOM); oy = im.height / K3 - oy
+    put(S_, im, x, y, turn=turn, at=(ox * K3, oy * K3))
+def legs(S_, far, y, bough, hips=0., bend=0.):
+    """each foot holds the bough where it is; the knee is where two lengths meet"""
+    for near, hx, fx, way in LEGS:
+        if near == far: continue
+        n = 's' if bough < 160 else 'l'; a, b = SHORT if n == 's' else LONG; f = 0 if near else 0; X0, Y0 = hx + hips, y + (15 if not far else 10); X1, Y1 = hx + fx, -bough + 22; dx, dy = X1 - X0, Y1 - Y0; d = min(math.hypot(dx, dy), a + b - .5); u = (dx / d, dy / d); al = (d * d + a * a - b * b) / 2 / d; o = math.sqrt(max(0, a * a - al * al)); nx, ny = -u[1], u[0]
+        if nx * way < 0: nx, ny = -nx, -ny
+        kx, ky = X0 + u[0] * al + nx * o, Y0 + u[1] * al + ny * o; q = 1 if far else 0; at(S_, f'foot-{q}', X1, Y1); t2 = math.degrees(math.atan2(Y1 - ky, X1 - kx)); t1 = math.degrees(math.atan2(ky - Y0, kx - X0)); part(S_, f'shin-{n}{q}', kx, ky, t2, way < 0); part(S_, f'thigh-{n}{q}', X0, Y0, t1, way < 0)
+# a face: whites, pupils, how far they look (px, right and down), lids, mouth, its leaf, its feelers; its head: forward, down (px), turned (degrees)
+FACES = {'shut': (0, 0, 0, 0, 'shut', 'wavy', 'hat', 'flat', -13, 7, 9), 'wide': ('eyes-wide', 'pupil-small', -3.4, -2.6, 'wide', 'o', 'flies', 'up', 3, -5, -9), 'hide': (0, 'pupil', -2.6, 1.2, 'peep', 'wavy', 'hood', 'flat', -25, 11, 13), 'hides': (0, 'pupil', -2.6, 1.2, 'peep', 'wavy', '', 'flat', -25, 11, 13), 'wince': (0, 0, 0, 0, 'wince', 'grit', 'hat', 'up', -7, 3, 5),
+         'brave1': (0, 'pupil', -1.5, 1.2, 'open1', 'wavy', 'hat', 'up', -4, 2, 4), 'brave2': (0, 'pupil', -1, .5, 'open2', 'wavy', 'hat', 'up', -2, 1, 2), 'brave3': (0, 'pupil', 1.5, 0, 'open3', 'smile', 'hat', 'up', 0, 0, 0), 'open': (0, 'pupil', 2.6, 0, 'open4', 'smile', 'hat', 'up', 0, 0, -2), 'glad': (0, 'pupil-glad', -2.6, -1.4, 'glad', 'glad', 'hat', 'up', 1, -1, -7)}
+def headof(face, look=None):
+    """its head as the engine lays it: whites, pupils, lids, mouth, leaf, each in the head's own picture"""
+    w, p, lx, ly, lid, mo, lf, fe, *_ = FACES[face]; lx, ly = look or (lx, ly); C = Image.new('RGBA', (200 * K3, 160 * K3)); S2 = Scene(); S2.im, S2.x0, S2.y0 = C, -100, -90; f = lambda n, x=0, y=0, **k: at(S2, n, x, y, **k)
+    if fe == 'up': f('feeler-up', 6, -18, turn=-12); f('feeler-up', 16, -14, turn=14)
+    f('head'); f(w) if w else None; [f(p, x + lx, y + ly) for x, y in ((-6.5, -3.5), (15, -3.8))] if p else None; f('lids-' + lid); f('mouth-' + mo)
+    if fe == 'flat':
+        for x, y, t in ((-2, -23, 10), (8, -24, 3)): im = N['feeler-flat'].transpose(Image.FLIP_LEFT_RIGHT); put(S2, im, x, y, turn=t, at=(im.width - AT['feeler-flat'][0] * K3, AT['feeler-flat'][1] * K3))
+    if lf == 'hood': f('hood')
+    if lf in ('hat', 'flies'): f('hat', 1 if lf == 'hat' else 6, -24 if lf == 'hat' else -46, turn=-9 if lf == 'hat' else -24)
+    return C
+def insect(S_, face, sink=0., mark=False, bough=118, shift=0.):
+    """`sink`: so far down it lies for fear (px)"""
+    y = sink; legs(S_, 1, y, bough); put(S_, N['body'], 0, y, at=(AT['body'][0] * K3, AT['body'][1] * K3)); [at(S_, f'sprig-{k}', x, y + 2.5, turn=t) for k, x, t in ((0, 152, 0), (1, 288, 4), (1, 62, -10))]
+    if mark: burnt(S_, 214, y)
+    legs(S_, 0, y, bough); q = FACES[face]; put(S_, headof(face), L + 21 + q[8], y + 20 + q[9], turn=q[10], at=(100 * K3, 90 * K3))
 def burnt(S_, x, y):
-    P = Pic(60, 70); X, Y = P.x - 30, P.y - 56; n = nd.gaussian_filter(np.random.default_rng(3).normal(0, 1, X.shape), 9); n /= n.std(); e = (1 - np.hypot(X / 12.5, (Y - 4) / 7)) * 7 + n * .9; P.lay((26, 18, 17), np.clip(e * 2 + .5, 0, 1)); P.on((196, 74, 30), np.exp(-(np.abs(n + X / 9) / .28) ** 2) * np.clip(e - 1.6, 0, 1) * .9)
+    P = Pic(60, 70); X, Y = P.x - 30, P.y - 56; at(S_, 'mark', x, y + 5); at(S_, 'mark-hot', x, y + 5)
     for q in range(3): v = q / 3 + .16; P.lay((206, 206, 210), np.clip(1 - np.hypot((X - 5 * math.sin(v * 6)) / (3 + 6 * v), (Y + 6 + 40 * v) / (3 + 7 * v)), 0, 1) ** .7 * .5 * (1 - v))
     put(S_, P.small(), x, y, at=(90, 168))
 def spark(S_, x, y): glow(S_, x, y - 6, 44, (255, 158, 62), .85); P = Pic(60, 60); X, Y = P.x - 30, P.y - 46; t = np.clip((-Y) / 30, 0, 1); P.lay((255, 150, 50), np.exp(-((X - 1.5 * np.sin(Y / 5)) / (5.4 * (1 - t) + .3)) ** 2) * (Y < 1) * (Y > -30)); P.lay((255, 226, 130), np.clip((7.2 - np.hypot(X, Y)) * 2, 0, 1)); P.lay((255, 252, 226), np.clip((4.2 - np.hypot(X, Y + .6)) * 2, 0, 1)); [P.lay((255, 196, 90), P.line([(30 + a * 11, 46 - b * 11), (30 + a * 21, 46 - b * 19)], 2.2)) for a, b in ((-1, .35), (1, .4), (-.6, 1.), (.7, 1.))]; put(S_, P.small(), x, y - 4, at=(90, 138))
 def pokey(S_, x, y, flip=False, turn=0.): k = 89 * K3 / 209; e = Image.new('RGBA', (150, 40)); q = np.zeros((40, 150, 4), np.uint8); yy, xx = np.mgrid[0:40, 0:150]; q[..., 3] = np.clip((1 - np.hypot((xx - 75) / 72, (yy - 20) / 15)) * 220, 0, 105); q[..., :3] = (18, 20, 26); paste(S_.im, Image.fromarray(q, 'RGBA'), round((x - S_.x0) * K3) - 75, round((y - S_.y0) * K3) - 18); put(S_, HERO, x, y + 1, k=k, turn=turn, flip=flip, at=(66, 209))
 LAVA = Image.open(src + '/ground9.webp').convert('RGBA').crop((0, 0, 480, 260)).resize((720, 390), Image.LANCZOS)
-def scene(x0, y0, w, h, face, lf, him, seed, spark_=False, mark=False, tuck=0., flip=False):
+def scene(x0, y0, w, h, face, him, seed, spark_=False, mark=False, sink=0., flip=False):
     S_ = Scene(); S_.x0, S_.y0 = x0, y0; S_.im = back(w * K3, h * K3, y0)
     if y0 + h > 316: glow(S_, x0 + w / 2, 350, w * .7, (255, 120, 44), .42); [paste(S_.im, LAVA, x, round((314 - y0) * K3)) for x in range(-200, w * K3, 720)]
-    roof(S_, seed); bough(S_); rock(S_, -14); insect(S_, face, lf, tuck, mark=mark)
-    if spark_: spark(S_, 186, 0)
+    roof(S_, seed); bough(S_); rock(S_, -14); insect(S_, face, sink, mark=mark)
+    if spark_: spark(S_, 128, 0)
     pokey(S_, *him, flip=flip)
     r = np.random.default_rng(seed + 9)   # (a few leaves hang before the bough: it is up among them, no hold for him)
-    for x in np.arange(x0 - 20, x0 + w + 20, 58): put(S_, LV[0], x + r.uniform(-16, 16), -134 + r.uniform(-6, 4), k=r.uniform(.7, .95), turn=r.uniform(60, 120), at=(15, 51))
+    for x in np.arange(x0 - 20, x0 + w + 20, 31): x += r.uniform(-9, 9); (put(S_, LV[0], x, -137 + r.uniform(-4, 3), k=r.uniform(.5, .66), turn=r.uniform(50, 130), at=(15, 51)) if min(abs(x - a - b) for _, a, b, _ in LEGS) > 27 else None)   # (never at a foot: bare wood there)
     glow(S_, x0 + w * .62, 40, 300, (255, 232, 150), .10); return S_.im.convert('RGB')
 if __name__ == '__main__':
-    FACES = (('wide', 'flies', (-92, 0), dict(spark_=True)), ('hide', 'down', (-92, 0), dict(mark=True, tuck=1.)), ('peep', 'hat', (-64, 0), dict(mark=True, tuck=1.)), ('glad', 'hat', (236, 2), dict(mark=True)))
-    up = [scene(-160, -330, 620, 800, f, l, him, 3 + i, **kw).resize((780, 1006), Image.LANCZOS) for i, (f, l, him, kw) in enumerate(FACES)]
-    sd = [scene(-420, -250, 1080, 499, f, l, him, 13 + i, **kw).resize((1688, 780), Image.LANCZOS) for i, (f, l, him, kw) in enumerate((FACES[0], FACES[3]))]
+    SHOW = (('wide', (-92, 0), dict(spark_=True)), ('hide', (-92, 0), dict(mark=True, sink=30)), ('brave1', (-64, 0), dict(mark=True)), ('glad', (236, 2), dict(mark=True)))
+    if len(sys.argv) > 4:   # (one look, quick: its face, how far it lies down)
+        Image.fromarray(np.concatenate([np.asarray(scene(-160, -230, 620, 400, f, (-92, 0) if f != 'glad' else (150, 2), 3 + i, mark=f != 'wide', sink=float(k)).resize((930, 600), Image.LANCZOS)) for i, (f, k) in enumerate(q.split(':') for q in sys.argv[4].split(','))], 0)).save(dest); sys.exit()
+    up = [scene(-160, -330, 620, 800, f, him, 3 + i, **kw).resize((780, 1006), Image.LANCZOS) for i, (f, him, kw) in enumerate(SHOW)]
+    sd = [scene(-420, -250, 1080, 499, f, him, 13 + i, **kw).resize((1688, 780), Image.LANCZOS) for i, (f, him, kw) in enumerate((SHOW[1], SHOW[3]))]
     for i, q in enumerate(up): q.save(f'{src}/up-{i}.png')
     for i, q in enumerate(sd): q.save(f'{src}/side-{i}.png')
     W = 1688; O = Image.new('RGB', (W, 503 + 8 + 390 + 8 + 620), (16, 18, 18))
     for i, q in enumerate(up): O.paste(q.resize((416, 537), Image.LANCZOS).crop((0, 17, 416, 520)), (i * 424, 0))
     for i, q in enumerate(sd): O.paste(q.resize((840, 388), Image.LANCZOS), (i * 848, 511))
-    big = scene(-130, -150, 640, 235, 'glad', 'hat', (214, 2), 21, mark=True); O.paste(big.resize((W, 620), Image.LANCZOS), (0, 909)); O.save(dest, quality=88); O.save(src + '/sheet.png')
+    big = scene(-130, -150, 640, 235, 'glad', (214, 2), 21, mark=True); O.paste(big.resize((W, 620), Image.LANCZOS), (0, 909)); O.save(dest, quality=88); O.save(src + '/_sheet.png')
