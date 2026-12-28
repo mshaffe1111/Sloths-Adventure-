@@ -55,7 +55,7 @@ const play = ([who, seed]) => {
   e.update = (dt) => { const T = performance.now(), gap = T - PC.last; PC.last = T; PC.n++; if (gap > 60) PC.late++; PC.worst = Math.max(PC.worst, gap); PC.dt[dt.toFixed(3)] = (PC.dt[dt.toFixed(3)] ?? 0) + 1; if (PC.n % 30 === 0 && h.slow !== undefined) PC.slows.push(+h.slow.toFixed(3)); was(dt); look(); if (!document.querySelector('.ft-over')) { try { act(h.pad()); } catch (q) { window.__cry = String(q?.stack ?? q).slice(0, 500); e.update = was; } } };
 };
 await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([name, width, height]) => {
-  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), page = await ctx.newPage();
+  const ctx = await browser.newContext({ viewport: { width, height }, /* (a play with no pictures is drawn once as sharp: twice as sharp, upright, this machine paints so long that his finger is felt 0.1 to 0.25 s late, as on no phone) */ deviceScaleFactor: Number(every) || shots ? 2 : 1, isMobile: true, hasTouch: true }), page = await ctx.newPage();
   page.on('pageerror', (q) => { bad++; console.log(`${name}: ${q.message.slice(0, 200)}`); });
   const cdp = await ctx.newCDPSession(page);
   let line = Promise.resolve();

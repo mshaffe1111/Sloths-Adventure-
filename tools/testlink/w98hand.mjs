@@ -30,6 +30,8 @@ export function hand98(e, route, who, seed) {
     if (wait > 0) { wait -= 1 / 30; if (!old.it || (who !== 'never' && Math.hypot(old.it.x - now.x, old.it.y - now.y) > 190)) return out; wait = 0; }
     // (he fell short of where he was going: from the step before)
     while (now.g && n > starts && route[n].board === undefined && route[n].y <= route[n - 1].y && now.y > route[n - 1].y + 20 && !route[n].climb) n--;
+    // (he has run on without his thread, and a small light goes to its knot: back to it)
+    if (q.it.afar && q.it.guide && now.g && route[n]?.knot !== now.knot) { const k = route.findIndex((a) => a.knot === now.knot); if (k >= 0 && k < n && Math.abs(now.y - route[k].y) < 60) { n = k; high = high1 = ph = 0; } }
     // (he goes round, and sees the gate open: he leaves the round there and then, if what follows him is not in between)
     for (let a = n; a <= n + 2; a++) { const g = route[a]?.again; if (g && old.up[g.gate] >= 1 && now.up[g.gate] >= 1) { const to = route[a + 1].x; if (!old.it || (old.it.x - now.x) * (old.it.x - to) > 0) { n = Math.abs(now.x - route[a + 2].x) < Math.abs(to - route[a + 2].x) + 24 ? a + 2 : a + 1; high = high1 = 0; } break; } }
     // (and it has shut again before him: round once more)
@@ -40,7 +42,7 @@ export function hand98(e, route, who, seed) {
     if (old.it && now.it && now.g && !old.shy && now.it.x === old.it.x && now.it.y === old.it.y && now.y - now.it.y > 40 && (now.it.x - now.x) * (now.it.x - w.x) <= 0 && w.y < now.y - 20 && Math.abs(now.it.x - now.x) < 200) return out;
     // (at a knot he may look as long as he likes: till that lamp has come to its far end)
     if (w.till && now.knot >= w.knot && Math.abs(now.x - w.x) < 30 && now.g) { const far = q.it.where(w.till.lamp, -lag); if (Math.abs(far - w.till.x) > 14 || Math.abs(q.it.where(w.till.lamp, -lag - 0.1) - w.till.x) < 14) { if (q.it.where(w.till.lamp, 0) !== q.it.where(w.till.lamp, 0.8) || q.it.where(w.till.lamp, 0) !== q.it.where(w.till.lamp, 1.6)) return out; } }
-    if (w.knot !== undefined && now.knot >= w.knot && Math.abs(now.x - w.x) < (q.it.afar ? 24 : 30) && now.g) { starts = ++n; wait = w.till ? 0 : who === 'never' ? 0.1 : 0.4 + rnd() * 0.6; return out; }
+    if (w.knot !== undefined && now.knot >= w.knot && !q.it.afar && Math.abs(now.x - w.x) < 30 && now.g) { starts = ++n; wait = w.till ? 0 : who === 'never' ? 0.1 : 0.4 + rnd() * 0.6; return out; }
     // (a seesaw: onto its near end, over to the far one, and there he stands; thrown, he steers in over the edge)
     if (w.board !== undefined) {
       const b = q.it.boards[w.board], side = w.x > b.row.x ? 1 : -1, far = b.seat(side), near = b.seat(-side);
