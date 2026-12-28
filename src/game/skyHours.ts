@@ -151,7 +151,7 @@ export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
 
 /** the soft light behind him in a sky that has no hour of its own yet: World 9's pink dawn (its dark pool, scenery.ts POOL, was a brown smudge on the rose; ART-W6, 12-25). Drawn on the levels laid
  *  new (lean.ts) only; the shipped ones keep theirs */
-const SOFT: Readonly<Record<string, SkyHour['pool']>> = { w9dawn: { col: '#ffeee4', a: 0.4 } };
+const SOFT: Readonly<Record<string, SkyHour['pool']>> = { w9dawn: { col: '#ffeee4', a: 0.4 }, w9rose: { col: '#ffeee4', a: 0.4 } };
 let soft: SkyHour['pool'] | null = null;
 export const softLight = (): SkyHour['pool'] | null => (isLean() ? soft : null);
 

@@ -234,6 +234,7 @@ import { SILK } from './w5Pads.ts'; // (ENG-W5E)
 import { newQuiet, stepQuiet, type QuietState } from './quietPlace.ts';
 import { DotRun } from './dotFlightRun.ts';
 import { SlideRun } from './w7SlideRun.ts';
+import { hillsDown, hillsWant, isOpenRock, openRock, setOpenRock } from './openRock.ts'; // (ENG-W6LEAF)
 import { isLean, leanFilter, setLean } from './lean.ts'; // (ENG-LIGHT)
 import { MeecaPlay, MEECA_REACH, type MeecaControls } from './meecaPlay.ts';
 import { meecaFaceShift } from './meecaFaceDraw.ts';
@@ -1291,6 +1292,8 @@ export class GameEngine {
   private readonly spireCtx = new SpireCtx();
   /** Meeca's thought cloud: her box and the way ahead of her it keeps off (the law, D10), reused every frame; and where it was drawn last (for the tests) */
   private mcLaw = { body: { x0: 0, y0: 0, x1: 0, y1: 0 }, ahead: { x0: 0, y0: 0, x1: 0, y1: 0 }, facing: 1 as 1 | -1 };
+  /** (ENG-W6LEAF, openRock.ts) how far the painted hills are let down now, World 9's laid levels only */
+  private hills = 0;
   /** (ENG-W6LEAF, stick.ts) he has a thing in his hands; and was down held as they were last read */
   private handsFull = false;
   handsDown = false;
@@ -1850,6 +1853,8 @@ export class GameEngine {
       : this.platforms;
     // Matt's painted World 1 kit: always in the hand-built 1-6, and in the rest of World 1 when switched on (off by default)
     setKitWorld(config.worldIndex);
+    setOpenRock(isOpenRock(config.worldIndex, this.currentStage)); // (ENG-W6LEAF: before anything of the ground is baked)
+    this.hills = 0;
     // (each painted rock's look, from the kit world's rock pictures: never the same beside, rockLooks.ts R-165.338)
     setRockLooks(this.platforms);
     // (the ground's look from the stage's world data: The Long Branch's bough, ENG-LOOK2; what its banks join: every solid, its chase's too)
@@ -4954,6 +4959,7 @@ export class GameEngine {
       }
     }
     this.updateCamera(dt);
+    if (openRock()) this.hills = hillsDown(this.hills, hillsWant(this.platforms, this.camera.x, this.camera.y, this.camera.viewportWidth, this.camera.viewportHeight), dt); // (ENG-W6LEAF)
     if (this.heroCarried) for (const q of this.pieces) q.layView?.(this.pieceHost, this.camera); // (ENG-W6LEAF: a played ending lays its own picture)
     if (this.mc) {
       this.mc.camera(this.camera, dt);
@@ -10685,7 +10691,7 @@ export class GameEngine {
       setBackdropHidden(still ? this.behindTrunk(wallView, dpr * this.zoom) : null);
       setBackdropTravel(this.currentStage.travel);
       setHeroPoolOff(this.pieces.some((q) => q.ownAir));
-      if (this.heroCarried || this.currentStage.uprightFeet) letBackdropDown(this.pieces.reduce((k, q) => Math.max(k, q.backdropLow?.(this.pieceHost) ?? 0), 0), world.id, this.camera.y, vh, stripVh); // (ENG-W6LEAF: open air under a flight)
+      if (this.heroCarried || this.hills > 0.004) letBackdropDown(this.pieces.reduce((k, q) => Math.max(k, this.heroCarried ? q.backdropLow?.(this.pieceHost) ?? 0 : 0), this.hills), world.id, this.camera.y, vh, stripVh); // (ENG-W6LEAF: open air under a flight)
       renderScenery(ctx, world.id, this.camera.x - shakeX, this.camera.y - shakeY, vw, vh, this.gameTime, this.quality > 0, stripVh, true);
       letBackdropDown(0);
       setBackdropTravel(null);
