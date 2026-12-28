@@ -44,7 +44,7 @@ The one thing by which he knows it again, so no other leaf in the level may look
 
 ### D. Pokey holds the pot up
 The last fire. He stands with both arms over his head, the pot 122 px over the ground (1.4 H). Gray draws him from below and two lines for arms: **one new picture of him, arms up and full of the pot, looking up**; if it can be had, the same with his eyes shut as it hisses.
-The pot: 50 x 26 px (0.56 x 0.3 H), open on top, with water in it. **9-1's pot is a teapot with its lid on: a drop cannot fall into it.** The same teapot with the lid off would do, and is the better joke; the lid may lie on his head. The lead's word on that.
+The pot: 50 x 26 px (0.56 x 0.3 H), open on top, with water in it. **9-1's pot is a teapot with its lid on: a drop cannot fall into it.** **So: the same teapot, its lid off, and the lid on his head (the lead, 12-27).**
 
 ### E. The small flame over his way
 15 px (it hangs 236 px up, 2.6 H), drips 8 px drops, and goes out in smoke. The flame of 9-4's sheet will do for it, the drop too; what is new is that it **hangs from a twig** and does not float. The twig swings up to 68 px to either side.
@@ -64,7 +64,7 @@ The pot: 50 x 26 px (0.56 x 0.3 H), open on top, with water in it. **9-1's pot i
 | The lava, its running light, bubbles | 9-1 (`drawLavaW9`, `w9Paint.ts`, 4e1006ea5) | 320 px under the branch (3.6 H), the whole level. Gray has a flat band |
 | World 9's ground, its columns, the shell | 9-4 and 9-5 | seven rocks, 304 to 610 px long |
 | The lizard who is bright when hot and black when cool | shipped World 9 | not in the level. If a corner wants life, he says the same as the bark |
-| Sky | `w9dawn` 9-1, `w9night` 9-4, noon 9-5 | **which hour 9-3 has, is the lead's.** I would take the time between: morning, a hot yellow-green light under leaves. Fire has to be the brightest thing in every picture, so never noon |
+| Sky | `w9dawn` 9-1, `w9night` 9-4, noon 9-5 | **morning, deep under the leaves (the lead, 12-27).** The embers and the insect's leaf are the brightest things in every picture |
 
 ## 4. What the paint must not do
 - **Nothing that floats, falls or swings may look like a hold** he does not have.
@@ -74,4 +74,4 @@ The pot: 50 x 26 px (0.56 x 0.3 H), open on top, with water in it. **9-1's pot i
 - Weight: 9-4 runs at 6.66 of the 7.5 screens the draw check allows. 9-3 has a roof AND lava in every picture, so the roof's mass wants one flat color behind its painted underside. The draw check has not been run on 9-3 yet.
 
 ## 5. In this order
-A in one picture, with faces 1, 2, 3 and 6, beside Pokey and a piece of the pale branch: for the lead and a cold eye. **If it does not make one smile, nothing else here helps.** Then C, B, D, the roof, and the rest.
+A in one picture, with faces 1, 2, 3 and 6, beside Pokey and a piece of the pale branch: for the lead and a cold eye. **The lead has ordered this first (12-27); nothing else before it is seen.** **If it does not make one smile, nothing else here helps.** Then C, B, D, the roof, and the rest.
