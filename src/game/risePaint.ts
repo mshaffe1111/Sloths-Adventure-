@@ -157,7 +157,7 @@ export function paintNoon(g: G, row: RiseRow, ys: readonly number[], run: RiseRu
   if (any) g.restore();
 }
 /** HIS SHADOW on a floor under the hole he sits in: his own outline, ears and tail, in a round of the light that comes by him (riseSeat.ts); `m` its middle, Y the floor */
-export function paintShade(g: G, m: number, Y: number, t: number): void { g.save(); g.globalCompositeOperation = 'lighter'; stamp(g, 'halo', m - 95, Y - 104); stamp(g, 'pool', m - 95, Y - 11); g.restore(); g.save(); g.translate(m, Y); g.scale(0.74, 0.7 + 0.02 * Math.sin(t * 2.1)); stamp(g, 'shade', -118, -108); g.restore(); }
+export function paintShade(g: G, m: number, Y: number, t: number): void { g.save(); g.globalCompositeOperation = 'lighter'; for (let k = 0; k < 2; k++) { stamp(g, 'halo', m - 95, Y - 104); stamp(g, 'pool', m - 95, Y - 11); } g.restore(); g.save(); g.translate(m, Y); g.scale(0.74, 0.7 + 0.02 * Math.sin(t * 2.1)); for (let k = 0; k < 2; k++) stamp(g, 'shade', -118, -108); g.restore(); } // (once was a breath on that light wall, and it is the one sign this room lives by, held sideways: dark, as a shadow at noon is)
 /** THERE: a thin place in a high roof lets the day in, narrow, cool and white, with a clear edge, from the roof's underside down to the lowest floor; `m` its middle */
 export const paintDay = (g: G, m: number, Y: number, F: number): void => stamp(g, 'day', m - 45, Y, 1, (F - Y) / 160);
 /** the floor beside a hole that blows: it glows from x0 to x1, its top at y */
