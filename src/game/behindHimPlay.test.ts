@@ -282,7 +282,7 @@ test('STONE IS STONE: he stands nowhere on a step with his head in the end of th
 test('THE SHAFT\'S LAST GATE holds him: shut, no jump from the step under it gets him by', () => {
   const { r, q } = open('whole', 'normal'), X = S98.x0, foot = S98.all + 88; let n = 0;
   for (let x = 462; x <= 494; x += 8) for (let lean = 0; lean <= 20; lean += 4) for (const two of [-1, 10, 18, 26]) for (const held of [false, true]) {
-    q.it.back(); q.it.knot = 13; r.stand(X + x, foot); for (let k = 0; k < 3; k++) r.frame({}); let up = false;
+    q.it.back(); q.it.knot = 14; r.stand(X + x, foot); for (let k = 0; k < 3; k++) r.frame({}); let up = false;
     for (let k = 0; k < 60; k++) { r.frame({ press: k === 0 || k === two, jump: k < 12 || (two > 0 && k >= two && k < two + 14), left: k >= lean && (held || k < lean + 14) }); if (r.p.grounded && Math.abs(r.p.y - S98.all) < 2) up = true; assert.ok(!(r.p.y <= S98.all + 1 && r.p.x < X + 356), `from ${x}, lean ${lean}, second ${two}: at ${(r.p.x - X).toFixed(0)}`); }
     if (up) n++;
   }
