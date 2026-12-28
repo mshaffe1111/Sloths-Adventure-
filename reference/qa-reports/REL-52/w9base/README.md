@@ -34,8 +34,10 @@ Asked on trial copies with the levels in their places: 80 test files with all fo
 | 9-1 | the level check does not know the stick's bounce, so no way to the door (levels, zones, flowerReach); flag gaps 3,260 and 2,310 px; petals in rows and clumps, two stretches without; a played hand and a pace row (stageQuality); its words |
 | 9-3 | layout 2 has no way to the door for the level check; three branches hang on air; the ground ends at 610; hides no find; 12,128 px without a petal; its words |
 | 9-4 | nothing |
-| 9-8 | its map word; World 9's kind for it (zones); the line about the thread (wayside); the vines beside their ledges and a played hand, ENG-W5D has both |
+| 9-8 | the vines beside their ledges and a played hand, ENG-W5D has both; and READ-2's vine find: it does not go out with that open |
 | REL-52 | w9leaf and w9rose are no level's sky till 9-1 and 9-3 stand (dressUse), and then w9dawn is nobody's till 9-2 comes; the rolled swing levels are five without old 9-3, their test asks for more than five; World 9's kinds in zones.test.ts |
+
+**Ruled by the lead (12-28), and where it goes:** World 9's kinds are the hot ground (9-1), the burning branch (9-3), the lamp road (9-4), who follows him (9-8), the rising heat (9-2, when it comes): zones.test.ts, FIRE_ROWS and OWN; 9-3's and 9-2's rows go in with the level. Map words: 9-1 "Pepper Air", 9-3 "Over or under", 9-8 "Loose thread" (in), an icon each, none twice in World 9 (taken: sparkle, liana). Goal lines: 9-1 "The ground burns. Bounce from shade to shade."; 9-3 "The branches glow from inside. Tap over the fire, or under it." 9-3 keeps the 1,300 px rule and lays one find on the fork's lower way; it comes later than the others, and its swing touches clawRoot.ts and the touch layer: at that join World 6's claw levels are asked to the pixel.
 
 The old computer-made versions of the four have no code of their own: a level's row in direct/world9.ts replaces its old version outright. What still speaks of the old ones are words (clue, journal, wayside, plan) and lists in tests, all above.
 
