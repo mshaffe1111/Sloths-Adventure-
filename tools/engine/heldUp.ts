@@ -20,7 +20,9 @@ type Row = Record<string, unknown>;
 /** World 6's claw root as the stage has it (clawRoot.ts, ENG-W6A): `trunk` goes up out of the picture; `feet` says where an end arches down to, a floor or the water (`wet`) */
 interface ClawRootRow { x0: number; x1: number; y: number; trunk?: { x0: number; x1: number }; feet?: ReadonlyArray<{ x: number; y: number; wet?: boolean }>;
   /** (ENG-W6CLAW) the ends that grow out of a stilt or a wall beside them, as the engine worked them out: looked for here again */
-  grown?: ReadonlyArray<{ x: number; on: string }> }
+  grown?: ReadonlyArray<{ x: number; on: string }>;
+  /** (ENG-W9FIRE) it is a stick insect (stickInsect.ts): it hangs by its own long legs from the leaves over it. So there have to be leaves: solid, over most of it, no further up than its legs reach; or it is up in them, where he does not see it yet */
+  alive?: boolean }
 /** a great upright root behind him: up out of the picture or into a floor, or `bare` */
 interface StiltRow { x: number; w: number; top: number; foot: number; bare?: boolean }
 export interface HeldStage {
@@ -31,6 +33,8 @@ export interface HeldStage {
 
 /** a floor's end touches what it grows from when it is this near (px); a foot stands on a top this near; a body this deep is a bank, not another shelf */
 const TOUCH = 12, FOOT = 6, BANK = 60;
+/** how far up a stick insect's legs reach (px): its highest leaves in the game are 250 over it */
+const LEGS = 270;
 /** World 5's rows (proto.w5), each with what stands there and which of its numbers is its foot. Rows that are no thing in the world, or draw what holds them, say so */
 const STANDS: Record<string, readonly [string, 'y' | 'floor']> = { stumps: ['a stump', 'y'], beds: ['a moss bed', 'y'], shy: ['a shy orchid', 'y'], lights: ['a light', 'y'], tables: ['a table', 'y'], moons: ['a moonflower', 'y'], followers: ['a follower', 'y'],
   props: ['a thing set down', 'y'], blooms: ['a bloom', 'y'], cushions: ['a cushion', 'y'], figures: ['a figure', 'y'], dining: ['a table or chair', 'y'] };
@@ -80,7 +84,8 @@ export function heldUp(st: HeldStage): { all: Held[]; unknown: string[] } {
     const down = r.feet?.find((f) => f.wet || P.some((p) => f.x >= p.x - TOUCH && f.x <= p.x + p.width + TOUCH && f.y >= p.y - TOUCH && f.y <= p.y + p.height));
     const grown = r.grown?.find((g) => (g.on === 'wall' ? P.some((p) => p.type === 'solid' && p.height >= BANK && Math.min(Math.abs(p.x - g.x), Math.abs(p.x + p.width - g.x)) <= 1 && p.y <= r.y + TOUCH && p.y + p.height >= r.y)
       : st.stiltRoots?.some((s) => Math.abs(s.x - g.x) <= 1 && !s.bare && s.top <= r.y && s.foot >= r.y)));
-    all.push({ kind: 'skinny', what: "a claw's root", x: Math.round(r.x0), y: Math.round(r.y), by: r.trunk ? 'its trunk, up out of the picture' : down ? (down.wet ? 'its foot in the water' : 'its foot on a floor') : grown ? (grown.on === 'wall' ? 'the wall it grows out of' : 'the stilt it grows out of') : null });
+    const over = r.alive ? P.filter((p) => p.type === 'solid' && p.y < r.y - 60 && p.y + p.height >= r.y - LEGS).reduce((n, p) => n + Math.max(0, Math.min(p.x + p.width, r.x1) - Math.max(p.x, r.x0)), 0) : 0;
+    all.push({ kind: 'skinny', what: "a claw's root", x: Math.round(r.x0), y: Math.round(r.y), by: r.trunk ? 'its trunk, up out of the picture' : down ? (down.wet ? 'its foot in the water' : 'its foot on a floor') : grown ? (grown.on === 'wall' ? 'the wall it grows out of' : 'the stilt it grows out of') : over > (r.x1 - r.x0) * 0.6 ? 'its own legs, in the leaves over it' : null });
   }
   for (const s of st.stiltRoots ?? []) all.push({ kind: 'skinny', what: 'a stilt', x: Math.round(s.x), y: Math.round(s.top), by: s.bare ? null : 'its top, out of the picture or in a floor' });
   const stands = (what: string, x: number, y: number) => { const p = P.find((q) => x >= q.x - TOUCH && x <= q.x + q.width + TOUCH && Math.abs(q.y - y) <= FOOT); all.push({ kind: 'grounded', what, x: Math.round(x), y: Math.round(y), by: p ? 'the floor under it' : null }); };
