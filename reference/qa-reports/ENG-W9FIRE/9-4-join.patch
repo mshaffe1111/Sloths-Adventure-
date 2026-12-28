@@ -62,7 +62,7 @@ index 08aa3f969..cf8b6a6a8 100644
    '9-6': C('A Lantern Stake', 'An old lantern stake in the ash. The soldiers camped here weeks ago.'),
    '9-7': C('Cooled Steps', 'The lava cooled into steps here, as if it wanted to help.'),
 diff --git a/src/game/direct/level94.ts b/src/game/direct/level94.ts
-index 0ac214ff9..44ec0c544 100644
+index 8fbb987ce..830a1a51d 100644
 --- a/src/game/direct/level94.ts
 +++ b/src/game/direct/level94.ts
 @@ -8,7 +8,7 @@
@@ -74,7 +74,7 @@ index 0ac214ff9..44ec0c544 100644
  import type { Lamp, LampStand, Meet } from '../lampRoad.ts';
  import { TAP_MOMENTS } from '../pieces/tapCoalPiece.ts';
  import { coalRow } from './coalHarness.ts';
-@@ -73,3 +73,5 @@ export function level94Layout(s: Setting): DirectLayout {
+@@ -75,3 +75,5 @@ export function level94Layout(s: Setting): DirectLayout {
  }
  /** ... in World 9's paint, at night (emberPaint.ts): the lamps are the only light */
  export const level94PaintLayout = (s: Setting): DirectLayout => { const { gray: _gray, ...l } = level94Layout(s); return { ...l, lean: true as const, clearNight: true as const }; };
@@ -194,7 +194,7 @@ index 313b59de7..65f2e457f 100644
    };
    for (const [id, stem] of Object.entries(want)) assert.equal(stageBackdropStem(id), stem, id);
 diff --git a/src/game/stageBackdrops.ts b/src/game/stageBackdrops.ts
-index 1ee90c265..6afb8f495 100644
+index 95ea64ef2..59047f3c1 100644
 --- a/src/game/stageBackdrops.ts
 +++ b/src/game/stageBackdrops.ts
 @@ -36,7 +36,7 @@ export const FAR_BY_STAGE: Record<number, Record<number, string>> = {

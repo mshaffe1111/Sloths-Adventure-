@@ -463,3 +463,28 @@ Laid into World 9's list in a trial copy, 657 of 665 tests passed. The eight red
 
 Longest still thumb 4.0 s, at the door, as the light runs to it. Bots 9 of 9, one seed (150 to 230 s). With the patch: handMadePace, petals, safeStart, fireLine, tapCoal, lampRoadReach, fireDraw, directLevel94 132 pass; levels, zones, stageBackdrops 64 pass (before the stones got their widths). Picture 94-22.
 **Not checked:** Easy by touch on this hash; a cold reader; the draw check with stones and petals; a real phone. **For ART-W6:** the stones are pale against the black rock and hard to see before the red.
+
+# The last hash of the day: 9-4's hollow stones, 9-3 in its second paint, on release 0.10.29 (Sun 12-27, 10:29 PM ET): 4faaa6e21, with the toy pages' pictures d1f32c53f
+**9-4.** The four stones on the ways are tables of black rock (140, 80, 64, 110 px; the 44 px one was too narrow for an opening). A low coal rolls through between the far legs and the near ones and is seen all the way (94-24, 94-25). The two stones by the wicks, where none passes, are whole.
+- The rule, by numbers: `coalWays` (lampRoad.ts) is every stretch a low coal can take, from every stand, from both sides, and on the run; no way goes through a whole stone or any other rock. Planted: the four whole again, each is named; a rock at x 700, named.
+- The same, as played (lampRoadReach.test.ts): the bots play the level, both settings, and no low coal the light shows is ever inside a rock. It found one stretch my list had missed (stand 8, over lower ground; no rock there); the list has it now.
+- In the full dark past the light, at stand 7, a coal starts inside the step at x 7900. Neither rock nor coal can be seen there but for the glow.
+- No time changed. The end is shorter: longest still thumb 3.8 s, was 4.0; I aimed at 3.5 and did not get there.
+
+**9-3.** ART-W6's c4bd72050 and their three lines for the warning (firePiece.ts). In 763286f23 before it, mine: into the lava with a splash; a hole wherever an ember comes out; no flag at the door; no oval under embers below (93-26).
+
+**Merged with main, 4b212821e:** it came while I worked and the page builder refuses a tree without it. Five files where both sides had added a line, both kept; the strips' first rows measured again by their own tool.
+**Found by main's new page check:** both painted pages had empty pixels for the shells in the banks and the burst (the lead's page of 36332ea3d too: made from the same list). On the list now; the check passes on both pages.
+
+| Built page, by touch | upright | sideways |
+|---|---|---|
+| 9-4 child, Normal | 141.0 s, no heart | 141.7 s, one heart (x 7657, a high one while in the air: as before) |
+| 9-4 late, Normal | 152.9 s, no heart | 153.6 s, no heart |
+| 9-3 child, Normal | 130.4 s, no heart | 130.5 s, no heart |
+| 9-3 late, Easy | 135.5 s, no heart | 135.1 s, no heart |
+
+Bots 9 of 9 on each, one seed. Draw check, painted: 9-4 PASS, most 6.66 screens of 7.5; 9-3 PASS. Tests: fireLine, tapCoal, fireDraw, lampRoadReach, emberBranch, stickInsect, stickPose, clawRootPlay, heatGround, stripInk, levels, stageBackdrops, safeStart, monarch and ciTests, no red (ciTests was red once: my working copy had no .github; run again with it, 5 pass). tsc 0, generalitycheck and artcheck PASS.
+**The joined tree on 6a97c5c77** (9-4 in World 9's list, trial copy): 206 tests, vite build, chunkcheck, artcheck, clipcheck PASS (46 known).
+**The whole test list** on a1a8516ae: part 1 of 3, 3,520 pass, no red; part 2 stopped at its time limit with 578 pass and no red so far; part 3 never ran.
+**Rough, seen and not cured:** at the edge of the light a table's near legs are half see-through, so for a frame or two a coal shows through a leg. Cure: a black shape of the leg under it.
+**Not checked:** 9-4 on Easy and 9-3 late on Normal by touch on this hash; a cold reader; a real phone; sounds by ear; the whole test list.
