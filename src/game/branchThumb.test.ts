@@ -15,12 +15,12 @@ import { GlassHand, STYLES, type Style } from '../../tools/difficulty/glassHand.
 import { TouchGestures } from './touchGestures.ts';
 
 /** the recogniser with him on `side`; what it says: branch words, runs, jumps, ducks, punches. The side turns as he is told, as the input keeps it */
-function glass(side: BranchSide | null) {
+function glass(side: BranchSide | null, hot = false) {
   const said: string[] = [], o = { side }; const other = () => (o.side === 'top' ? 'under' : 'top') as BranchSide;
-  const G = new TouchGestures({ move: (d) => { said.push(d); }, duck: (on) => { if (on) said.push('duck'); }, jumpPress: () => { said.push('jump'); }, jumpRelease() {}, punch() { said.push('punch'); }, punchCancel() { said.push('taken back'); }, kick() { said.push('kick'); }, mega() { said.push('mega'); }, climb() {}, feedback() {}, branch: (w: BranchWay) => { said.push(w); o.side = w === 'over' ? 'top' : w === 'under' ? 'under' : other(); } }, () => 390, { assist: () => true, air: () => false, refined: () => true, kickNear: () => false, branch: () => o.side });
+  const G = new TouchGestures({ move: (d) => { said.push(d); }, duck: (on) => { if (on) said.push('duck'); }, jumpPress: () => { said.push('jump'); }, jumpRelease() {}, punch() { said.push('punch'); }, punchCancel() { said.push('taken back'); }, kick() { said.push('kick'); }, mega() { said.push('mega'); }, climb() {}, feedback() {}, branch: (w: BranchWay) => { said.push(w); if (w !== 'drop') o.side = w === 'over' ? 'top' : w === 'under' ? 'under' : other(); } }, () => 390, { assist: () => true, air: () => false, refined: () => true, kickNear: () => false, branch: () => o.side, calm: () => !hot });
   /** a finger's way: [ms, x, y] from its landing to its lift */
   const go = (id: number, t0: number, pts: Array<[number, number, number]>, lift = true) => { let at = -1; pts.forEach(([t, x, y], i) => { const n = said.length; if (!i) G.down(id, x, y, t0 + t); else if (i === pts.length - 1 && lift) G.up(id, x, y, t0 + t); else G.move(id, x, y, t0 + t); if (at < 0 && said.slice(n).some((q) => ['turn', 'over', 'under'].includes(q))) at = t; }); return at; };
-  return { G, said, go, branch: () => said.filter((q) => ['turn', 'over', 'under', 'back'].includes(q)), side: () => o.side };
+  return { G, said, go, branch: () => said.filter((q) => ['turn', 'over', 'under', 'back', 'drop'].includes(q)), side: () => o.side };
 }
 /** a stroke of `far` px (down is +), `ms` long, a point every 8 ms */
 const stroke = (x: number, y: number, dx: number, dy: number, ms: number, from = 0): Array<[number, number, number]> => { const n = Math.ceil(ms / 8); return Array.from({ length: n + 1 }, (_, i) => [from + i * 8, x + (dx * i) / n, y + (dy * i) / n]); };
@@ -41,16 +41,39 @@ test('A THUMB THAT STEERS swipes without lifting, and goes on steering: down, he
   const roll = glass('top'); roll.go(1, 0, stroke(90, 500, 60, 0, 60), false); for (let t = 70; t < 2070; t += 16) roll.G.move(1, 150, 500 + (t - 70) * 0.05, t); assert.deepEqual(roll.branch(), [], '100 px down in 2 s');
   const turns = glass('top'); turns.go(1, 0, stroke(150, 500, 60, 0, 60), false); for (const [t, x, y] of stroke(210, 500, -110, 40, 120, 300)) turns.G.move(1, x, y, t); assert.deepEqual(turns.branch(), []); assert.equal(turns.said.at(-1), 'left');
 });
-test('A TAP turns him as it lifts: short, long, or sliding 30 px, on either half; however soon after a steering thumb lifted; every one of a quick row; a held or a far one does not', () => {
+test('A TAP turns him as it lifts: short, long, or sliding 30 px, on either half; however soon after a steering thumb lifted; every one of a quick row; one that lay a second or more too; a far one does not', () => {
   for (const from of ['top', 'under'] as const) for (const x of [90, 300]) {
     for (const ms of [40, 70, 120, 200, 350]) { const o = glass(from); assert.equal(o.go(1, 1000, [[0, x, 500], [ms, x + 2, 501]]), ms); assert.deepEqual(o.branch(), ['turn']); assert.ok(!o.said.includes('punch')); }
     for (const [dx, dy] of [[28, 6], [-24, 10], [20, 11], [10, from === 'top' ? -11 : 11]]) { const o = glass(from); o.go(1, 1000, stroke(x, 500, dx, dy, 120)); assert.deepEqual(o.branch(), ['turn'], `${from} slid ${dx}, ${dy}`); }
     for (const gap of [5, 20, 45, 80]) { const o = glass(from); o.go(1, 0, [...stroke(90, 500, 60, 0, 60), [600, 150, 500]]); o.go(2, 600 + gap, [[0, 150, 505], [90, 151, 505]]); assert.deepEqual(o.branch(), ['turn'], `${gap} ms after`); }
     const row = glass(from); for (let i = 0; i < 6; i++) row.go(i, 1000 + i * 110, [[0, x, 500], [60, x, 500]]); assert.equal(row.branch().length, 6);
-    const held = glass(from); held.go(1, 1000, [[0, x, 500], [480, x, 500]]); assert.deepEqual(held.branch(), []);
+    const held = glass(from); held.go(1, 1000, [[0, x, 500], [1200, x, 500]]); assert.deepEqual(held.branch(), ['turn']); const rests = glass(from); rests.go(1, 1000, [[0, x, 500], [2500, x, 500]]); assert.deepEqual(rests.branch(), [], 'a thumb that rested');
   }
   // (and off such a branch all is as it ever was)
   const plain = glass(null); plain.go(1, 1000, [[0, 90, 500], [80, 90, 500]]); assert.deepEqual(plain.said, ['punch']);
+});
+test('PRESSED AND HELD, as one comes at him: 0.2 s on the glass and he turns, once, never waiting for the lift, which is nothing more; where nothing comes it may be about to steer, and it waits; and a thumb that has slid by then steers', () => {
+  const lie = (o: ReturnType<typeof glass>, x: number, to: number, from = 1000) => { let at = -1; o.G.down(1, x, 500, from); for (let t = 16; t <= to; t += 16) { const n = o.branch().length; o.G.tick(from + t); if (at < 0 && o.branch().length > n) at = t; } return at; };
+  for (const from of ['top', 'under'] as const) for (const x of [90, 300]) {
+    const o = glass(from, true), at = lie(o, x, 900); assert.ok(at >= 200 && at <= 220, `${at}`); o.G.up(1, x, 500, 1910); assert.deepEqual(o.branch(), ['turn']); assert.ok(!o.said.some((q) => ['punch', 'mega'].includes(q)), o.said.join());
+    const calm = glass(from); assert.equal(lie(calm, x, 900), -1); calm.G.up(1, x, 500, 1910); assert.deepEqual(calm.branch(), ['turn'], 'as it lifts');
+    const steers = glass(from, true); steers.go(1, 1000, stroke(x, 500, 60, 2, 120, 0), false); for (let t = 140; t < 900; t += 16) steers.G.tick(1000 + t); assert.deepEqual([steers.branch(), steers.said.includes('right')], [[], true]);
+  }
+});
+test('A PULL DOWN UNDER A BRANCH lets go, from any thumb, 26 px on: said once; a tap that slips 20 px down is a tap', () => {
+  for (const x of [90, 300]) for (const far of [40, 90]) { const o = glass('under'); o.go(1, 1000, stroke(x, 500, 0, far, 120)); assert.deepEqual(o.branch(), ['drop'], `${far}: ${o.said}`); } const o = glass('under'); o.go(1, 1000, stroke(300, 500, 2, 20, 120)); assert.deepEqual(o.branch(), ['turn']);
+  const steers = glass('under'); steers.go(1, 0, stroke(90, 500, 60, 0, 60), false); for (const [t, px, y] of stroke(150, 500, 0, 50, 100, 400)) steers.G.move(1, px, y, t); assert.deepEqual(steers.branch(), ['drop']);
+});
+test('THE FORK, both roads by one plain stroke each: hanging at its end he pulls down, or only goes on, and stands on the lower branch; running on top, right alone has him on the higher; and nowhere over the fire does a pull let him go', () => {
+  for (const set of ['normal', 'easy'] as const) for (const how of ['pull', 'on'] as const) {
+    const r = chairToy(LEVEL_93, level93Layout, set), B = r.e.pieces.find((q: { kind: string }) => q.kind === 'emberBranch') as unknown as EmberBranchPiece, inp = r.useRealInput(undefined, true); r.safe = false; const f = (n: number) => { for (let i = 0; i < n; i++) { r.frame({}); B.fires.clear(); } };
+    r.stand(T.b2[1] - 60, T.y); f(4); inp.triggerBranch('turn'); f(12); assert.ok(r.p.hanging); inp.triggerTouchMove('right'); if (how === 'pull') { f(3); inp.triggerTouchMove('none'); while (r.p.x < T.lo[0] + 12) { inp.triggerTouchMove('right'); f(1); } inp.triggerTouchMove('none'); f(2); inp.triggerBranch('drop'); f(20); } else f(40); assert.ok(r.p.grounded && Math.abs(r.p.y - T.low) < 2, `${set}, ${how}: ${Math.round(r.p.x)}, ${Math.round(r.p.y)}`); assert.equal(r.p.hp, 5);
+    inp.triggerTouchMove('none'); r.stand(T.b2[1] - 60, T.y); f(4); inp.triggerTouchMove('right'); f(40); assert.ok(r.p.hanging && r.p.x > T.hi[0], `on top: ${Math.round(r.p.x)}, ${Math.round(r.p.y)}`); inp.triggerTouchMove('none');
+    r.stand(5200, T.y); f(4); inp.triggerBranch('turn'); f(12); inp.triggerBranch('drop'); f(20); assert.ok(r.p.hanging, 'over the fire'); inp.triggerTouchDuck(true); f(20); assert.ok(r.p.hanging, 'nor by a long pull'); inp.triggerTouchDuck(false);
+  }
+});
+test('THE STEP BEFORE THE PILLAR: a tap is a hop up it, wherever on it he stands', () => {
+  for (const x of [T.stub[0] + 20, T.stub[1] - 10]) { const r = chairToy(LEVEL_93, level93Layout, 'normal'), inp = r.useRealInput(undefined, true); r.safe = false; r.stand(x, T.stub[2]); for (let i = 0; i < 4; i++) r.frame({}); inp.triggerTouchPunch(x > T.stub[0] + 20 ? 100 : 0 /* (a second thumb's, that may yet be a flick) */); for (let i = 0; i < 40; i++) r.frame({}); assert.ok(r.p.grounded && Math.abs(r.p.y - T.y) < 2 && r.p.hp === 5, `${x}: ${Math.round(r.p.x)}, ${Math.round(r.p.y)}`); }
 });
 test("THE SECOND THUMB turns him as it lands; if it turns out a flick, the flick's way decides: up from the top is a jump after all, down stays under; from under it up stays over, and down leaves him where he was", () => {
   for (const [from, dy, want, jumps] of [['top', 0, 'under', false], ['top', -60, 'top', true], ['top', 60, 'under', false], ['under', 0, 'top', false], ['under', -60, 'top', false], ['under', 60, 'under', false]] as const) {
@@ -78,10 +101,12 @@ test('SAFE FROM THE START OF THE SWING, and it is quick at its start: one on the
     assert.ok(n <= 6 && half <= 2, `there after ${n} steps, half way after ${half}`); for (let i = 0; i < 12; i++) r.frame({}); assert.equal(r.p.hp < hp, at === 'goes', `${from}, ${at}`);
   }
 });
-test('THE PRESS WINS: a finger on the glass as one reaches him, its tap lifted within a tenth of a second (0.15 s on Easy): it goes by him; later, or no tap at all, and it has him; planted: no such grace, and it has him', () => {
-  const L = FIRE.late as { normal: number }, hit = (lifts: number, on = true) => {
+test('THE PRESS WINS: a finger on the glass as one reaches him, and it is a tap yet: it waits for that thumb, a quarter of a second at the most, and goes by him; later, or no tap at all, and it has him; planted: no such grace, and it has him', () => {
+  const L = FIRE.late as { normal: number; lies: number }, hit = (lifts: number, on = true) => {
     const r = chairToy(LEVEL_93, level93Layout, 'normal'), B = r.e.pieces.find((q: { kind: string }) => q.kind === 'emberBranch') as unknown as EmberBranchPiece, inp = r.useRealInput(undefined, true); r.safe = false; r.stand(1000, T.y); for (let i = 0; i < 5; i++) { r.frame({}); B.fires.clear(); } const hp = r.p.hp, q = B.fires.send({ kind: 'low', side: 1, y: T.y, from: 1000 + 60, to: 700, speed: BRANCH.speed }, { t: 0, easy: false } as never); q.phase = 'fly'; let n = 0, down = on, reached = 0; inp.pressing = () => down;
     while (n++ < 24) { if (q.x - 1000 < 24) reached ||= n; if (reached && (n - reached) / 30 >= lifts - 0.001 && down) { down = false; inp.triggerBranch('turn'); } r.frame({}); } return r.p.hp < hp;
   };
-  assert.equal(hit(0), false); assert.equal(hit(0.067), false); assert.equal(hit(0.4), true); assert.equal(hit(9), true); assert.equal(hit(9, false), true); const was = L.normal; L.normal = 0; try { assert.equal(hit(0.067), true); } finally { L.normal = was; }
+  assert.equal(hit(0), false); assert.equal(hit(0.067), false); assert.equal(hit(0.2), false, 'a slow tap'); assert.equal(hit(0.4), true); assert.equal(hit(9), true); assert.equal(hit(9, false), true); const was = { ...L }; L.normal = L.lies = 0; try { assert.equal(hit(0.067), true); } finally { Object.assign(L, was); }
+  // (and what the glass says of it: only a finger that landed so lately, and lies there; never one that rests or steers)
+  const o = glass('top'); o.G.down(1, 300, 500, 0); assert.ok(o.G.presses(200)); assert.ok(!o.G.presses(300), 'it rests'); const s = glass('top'); s.go(1, 0, stroke(90, 500, 60, 0, 60), false); assert.ok(!s.G.presses(100), 'it steers');
 });

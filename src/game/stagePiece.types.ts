@@ -299,6 +299,12 @@ export interface StagePiece {
   ducks?(): boolean;
   /** he ducks now by himself, thumb or none (7-4's first hanging club: so he has seen how) */
   ducksHim?(): boolean;
+  /** [ENG-W9FIRE] he stands before a step of this piece's: a tap here is a hop */
+  tapHops?(p: { x: number; y: number }): boolean;
+  /** [ENG-W9FIRE] one comes at him, on the side of his branch he is on */
+  comesAt?(host: PieceHost): boolean;
+  /** [ENG-W9FIRE] one comes at his head, or will as he lands */
+  wantsDuck?(host: PieceHost): boolean;
   /** [ENG-W9FIRE] a pull down is as quick here as a flick up (pullThumb.ts) */
   quickDown?(): boolean;
   /** (ENG-W7HEAD) he rides on it, or is in a hop that ends on it again: no vine he passes is taken */

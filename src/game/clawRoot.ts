@@ -34,6 +34,8 @@ export const CLAW = {
   beside: 118, goes: 620, bump: 0.24, bumps: 11,
   /** after a hop off, this long before he may take hold of the same root again (s). After a drop he chose: not until he has stood, or held something else */
   again: 0.4,
+  /** [ENG-W9FIRE] he lets go of a branch onto what lies no further under his feet than this (px); walking on at its end over another branch he does so after this (s) */
+  lets: 240, ends: 0.12,
 } as const;
 
 /** what a line may teach of it (Say.does): under it, back up on top, round its end, taken from the air (`claw-below`: and he had hopped up to it, from footing lower than its underside), let go of one to the next */

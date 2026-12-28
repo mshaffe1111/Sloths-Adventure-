@@ -60,7 +60,8 @@ test('each ember is in sight a second or more before it can have him, wherever o
   for (const set of SETS) for (const place of [40, 300]) {
     const o = on(set); o.r.stand(o.K.roots[0].x0 + place, T.y); let n = 0; while (!o.K.fires.log.some((q) => q.what === 'touch') && n++ < 300) o.r.frame({}); const log = o.K.fires.log, hit = log.find((q) => q.what === 'touch')!; assert.ok(hit.t - log.find((q) => q.what === 'glow')!.t >= FIRE.seen, `${set} at ${place}: ${(hit.t - log[0].t).toFixed(2)} s`);
   }
-  const o = on('normal'); o.r.stand(o.K.roots[0].x0 + 150, T.y); ride(o, 0); assert.deepEqual([0, 1, 2].map((k) => sideOf(o.K.rows[0].steps, k)), [1, -1, -1]); const g = o.K.fires.log.filter((q) => q.what === 'glow').map((q) => q.t), out = o.K.fires.log.filter((q) => q.what === 'out').length; assert.equal(g.length, 5); assert.equal(out, 4, 'the third had no glow of its own'); assert.ok(g[2] - g[1] < g[1] - g[0]);
+  // (the first ride asks one thing after the other; the second has two on one side)
+  const o = on('normal'), S = o.K.rows[1].steps, k = S.findIndex((q, i) => i > 0 && q === S[i - 1] && !rains(q)); assert.ok(o.K.rows[0].steps.every((q, i, all) => !i || q !== all[i - 1]) && k > 0); o.r.stand(o.K.roots[1].x0 + 150, T.y); ride(o, 1); assert.equal(sideOf(S, k), sideOf(S, k - 1)); const n = S.filter((q) => q !== 'hat').length, g = o.K.fires.log.filter((q) => q.what === 'glow').map((q) => q.t), out = o.K.fires.log.filter((q) => q.what === 'out').length, at = S.slice(0, k).filter((q) => q !== 'hat').length; assert.equal(g.length, n); assert.equal(out, n - 1, 'the second of the two had no glow of its own'); assert.ok(g[at] - g[at - 1] < g[1] - g[0]);
 });
 test('who gets off it too soon is fetched: it walks back for him, step by step; put back to his flag, it is at its own side again; played again, it begins there', () => {
   const o = on(), r = o.K.roots[0], x0 = r.x0; o.r.stand(x0 + 150, T.y); let n = 0; while (o.K.runs[0].k < 1 && n++ < 600) { const p = o.r.p, q = o.K.fires.list.find((f) => f.phase === 'fly' && !f.past && f.x - p.x < 190); o.r.frame({ punch: !!q && (q.spec.side < 0) === !!p.hanging && n % 3 === 0 }); } assert.equal(o.K.runs[0].k, 1); assert.ok(r.x0 > x0 + 100);
@@ -139,4 +140,23 @@ test('a row that cannot be is refused, by name', () => {
   const root = { x0: 100, x1: 450, y: 700, tap: true as const, roll: true as const, catch: true as const, alive: true as const }, floors = [{ x0: 0, x1: 85, y: 700 }, { x0: 800, x1: 1200, y: 700 }], w = { branch: 0, steps: ['under', 'over', 'over'] as Array<'under' | 'over'> };
   const leaf = { ...w, leaf: true as const }, comes = { branch: 0, steps: [], leaf: true as const, comes: { on: 'x', was: 0 } }; assert.ok(!stickFaults([leaf, comes], [root], floors).join().includes('ridden')); assert.match(stickFaults([w, comes], [root], floors).join(), /ridden/);
   assert.deepEqual(stickFaults([w], [root], floors), []); assert.match(stickFaults([{ ...w, steps: ['under'] }], [root], floors).join(), /far side/); assert.match(stickFaults([w], [{ ...root, alive: undefined }], floors).join(), /alive/); assert.match(stickFaults([w], [root], [floors[1]]).join(), /its tail/);
+});
+
+test('IT IS A WAY ON to the check that asks where he can get to: every flag, the petal over its back and the door are in reach, both settings, painted; planted: it stays where it was laid, and all past it is out of reach', async () => {
+  const { STICK_VIEW } = await import('./stickInsect.ts'), { validateStage } = await import('./levelCheck.ts'), { layDirect } = await import('./direct/lay.ts'), { LEVEL_93_REAL } = await import('./direct/level93.ts'), { generateAllLevels } = await import('./worldsData.ts');
+  const config = generateAllLevels().find((q) => q.id === '9-2')!; for (const set of ['normal', 'easy'] as const) {
+    const stage = layDirect({ ...config, id: '9-3' }, LEVEL_93_REAL.layouts[0][set], set); assert.deepEqual(validateStage(stage).errors, [], set);
+    STICK_VIEW.rides = false; try { const e = validateStage(stage).errors.join('; '); assert.match(e, /exit platform \d+ is not reachable/); assert.match(e, /checkpoint at x=7542/); } finally { STICK_VIEW.rides = true; }
+  }
+});
+test('HER HEAD STOPS HIM, as every branch did (READ-1: seven falls with the thumb held right): he stands at it while she walks, at her tail too, and at the edge of the rock till she lies there; he walks off only onto something; a flick still takes him off; planted: no such stop, and he is in the fire', () => {
+  for (const set of SETS) {
+    const o = on(set), r = o.K.roots[0]; o.r.stand(r.x0 + 200, T.y); let low = 0, past = -99; for (let i = 0; i < 120; i++) { o.r.frame({ right: true }); o.r.p.hp = 5; low = Math.max(low, o.r.p.y - T.y); past = Math.max(past, o.r.p.x - r.x1); } assert.ok(low < 4 && past < 0 && past > -24, `${set}, head: ${Math.round(low)} under it, ${Math.round(past)}`);
+    const e = on(set); e.r.stand(T.r4[0] + 100, T.y); for (let i = 0; i < 90; i++) e.r.frame({ right: true }); assert.ok(e.r.p.grounded && T.r4[1] - e.r.p.x < 24 && T.r4[1] - e.r.p.x > 0, `${set}, the rock's edge: ${Math.round(e.r.p.x - T.r4[1])}`);
+  }
+  const f = on(), r = f.K.roots[0]; f.r.stand(r.x1 - 30, T.y); f.r.frame({}); for (let i = 0; i < 40; i++) f.r.frame({ right: true, press: i === 2, jump: i >= 2 && i < 12 }); assert.ok(f.r.p.x > r.x1 + 30, 'a flick');
+  const K = STICK as { brink: number }, was = K.brink; K.brink = -400; try { const p = on(), q = p.K.roots[0]; p.r.stand(q.x1 - 60, T.y); for (let i = 0; i < 40; i++) p.r.frame({ right: true }); assert.ok(p.r.p.y > T.y + 60, 'planted'); } finally { K.brink = was; }
+});
+test('A THUMB THAT NEVER LETS GO OF RIGHT, the other one tapping as a child does: at the door, both settings, never once in the fire; wet three times at one step, and she holds her leaf where he is', () => {
+  for (const set of SETS) { const o = on(set), hand = handFor('stubborn'); let n = 0, lost = 0, hp = o.r.p.hp; while (!won(o.r.e as never) && n++ < 30 * 200) { o.r.frame(hand(o.r.e as never)); lost += Math.max(0, hp - o.r.p.hp); hp = o.r.p.hp; } const B = o.r.e.pieces.find((q: { kind: string }) => q.kind === 'emberBranch') as unknown as { log: Array<{ what: string }> }; assert.ok(won(o.r.e as never) && !o.r.died, `${set}: at ${Math.round(o.r.p.x)}`); assert.equal(B.log.filter((q) => q.what === 'sinks').length, 0); assert.ok(lost <= 4, `${set}: ${lost}`); }
 });

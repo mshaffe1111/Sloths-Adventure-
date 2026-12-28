@@ -72,29 +72,33 @@ export class InputEngine {
   /** [ENG-W9FIRE] the engine says, every step: he is on a branch a tap flips him on (clawRoot.ts `tap`), on this side or going to it; null: on none. A thumb's word turns it at once, so the next one reads it true */
   public branchSide: BranchSide | null = null;
   /** ... and what a thumb has asked there since the engine last looked: over it, or under it; or never mind, he stays on the side he is on */
-  private branchAsk: BranchSide | 'stay' | null = null;
+  private branchAsk: BranchSide | 'stay' | 'drop' | null = null;
+  /** the engine says, every step: something comes at him on the side he is on */
+  public branchHot = false;
   /** the recogniser: a finger lies on the glass whose tap or swipe may yet come */
   public pressing: (() => boolean) | null = null;
   /** [ENG-W9FIRE] the engine says, every step: he is where a pull down is as quick as a flick up (pullThumb.ts) */
   public pulls = false;
-  private pullAsk = false;
+  private pullAsk: false | 'pull' | 'home' = false;
   /** the recogniser: a finger lies where it pulled him down to */
   public pullHeld: (() => boolean) | null = null;
   /** ... one is on its way down that may yet be a pull */
   public pullBegins: (() => boolean) | null = null;
-  public triggerPull() { if (!this.pulls) return; this.fresh(); this.pullAsk = true; }
-  public takePull(): boolean { const q = this.pullAsk; this.pullAsk = false; return q; }
+  public triggerPull(home = false) { if (!this.pulls) return; this.fresh(); this.pullAsk = home ? 'home' : 'pull'; }
+  /** `home`: it may only be a thumb that comes back from its own flick up */
+  public takePull(): false | 'pull' | 'home' { const q = this.pullAsk; this.pullAsk = false; return q; }
   public triggerBranch(way: BranchWay) {
     if (!this.branchSide) return;
     this.fresh();
     const other: BranchSide = this.branchSide === 'top' ? 'under' : 'top', want: BranchSide = way === 'over' ? 'top' : way === 'under' ? 'under' : other;
+    if (way === 'drop') { this.branchAsk = 'drop'; return; }
     this.branchAsk = way === 'back' ? 'stay' : want;
     this.branchSide = want;
   }
   /** the engine takes it, once */
-  public takeBranch(): BranchSide | 'stay' | null { const q = this.branchAsk; this.branchAsk = null; return q; }
+  public takeBranch(): BranchSide | 'stay' | 'drop' | null { const q = this.branchAsk; this.branchAsk = null; return q; }
   /** ... has a thumb asked him to turn, and the engine has not looked yet? (what steps before he does, a fire, counts it as begun) */
-  public branchTurns(): boolean { return this.branchAsk !== null && this.branchAsk !== 'stay'; }
+  public branchTurns(): boolean { return this.branchAsk !== null && this.branchAsk !== 'stay' && this.branchAsk !== 'drop'; }
   /** a press is on its way: a finger that may yet be one, or one the engine has not taken */
   public branchPress(): boolean { return this.branchAsk !== null || !!this.pressing?.(); }
   /** the engine says, every frame: a mega punch can start (it is not cooling down), so a held thumb only announces one that will happen */

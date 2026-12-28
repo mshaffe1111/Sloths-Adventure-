@@ -54,7 +54,7 @@ export const TouchController: React.FC<TouchControllerProps> = ({ inputEngine, w
         kick: (dir) => { recorder.intent('kick', dir ?? 0); inputEngine.triggerTouchKick(dir ?? 0); },
         mega: () => { recorder.intent('mega'); inputEngine.triggerTouchMega(); },
         branch: (way) => { recorder.intent('branch', way); inputEngine.triggerBranch(way); }, // [ENG-W9FIRE]
-        pull: () => { recorder.intent('pull'); inputEngine.triggerPull(); }, // [ENG-W9FIRE]
+        pull: (home) => { recorder.intent('pull'); inputEngine.triggerPull(home); }, // [ENG-W9FIRE]
         climb: (d) => { recorder.intent('climb', d); inputEngine.triggerTouchClimb(d); },
         feedback: (kind, x, y) => {
           if (x !== undefined && y !== undefined) marks.current.add(kind, x, y, performance.now());
@@ -64,7 +64,7 @@ export const TouchController: React.FC<TouchControllerProps> = ({ inputEngine, w
       },
       () => window.innerWidth,
       // jump help (game/jumpHelp.ts): the recogniser asks whether it is on, and whether he is in the air with a second jump to spare
-      { branch: () => inputEngine.branchSide /* [ENG-W9FIRE] */, pulls: () => inputEngine.pulls /* [ENG-W9FIRE] */, steerHand, assist: () => jumpHelp() !== 'off', air: () => inputEngine.airJumpReady, megaReady: () => inputEngine.megaReady, refined: refinedControls, kickNear: () => inputEngine.kickNear, thumbs: () => inputEngine.thumbs, onVine: () => inputEngine.onVine, onSwing: () => inputEngine.onSwing, onRope: () => inputEngine.onRope, onNet: () => inputEngine.onNet, onDug: () => inputEngine.onDug, inCover: () => inputEngine.inCover },
+      { branch: () => inputEngine.branchSide /* [ENG-W9FIRE] */, pulls: () => inputEngine.pulls /* [ENG-W9FIRE] */, calm: () => !inputEngine.branchHot, steerHand, assist: () => jumpHelp() !== 'off', air: () => inputEngine.airJumpReady, megaReady: () => inputEngine.megaReady, refined: refinedControls, kickNear: () => inputEngine.kickNear, thumbs: () => inputEngine.thumbs, onVine: () => inputEngine.onVine, onSwing: () => inputEngine.onSwing, onRope: () => inputEngine.onRope, onNet: () => inputEngine.onNet, onDug: () => inputEngine.onDug, inCover: () => inputEngine.inCover },
     );
   }
   const G = gestures.current;

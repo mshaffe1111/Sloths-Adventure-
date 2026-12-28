@@ -11,7 +11,8 @@ import type { LampRoadPiece } from '../../src/game/pieces/lampRoadPiece.ts';
 import type { TapCoalPiece } from '../../src/game/pieces/tapCoalPiece.ts';
 
 /** `matt`: he sees one come into the picture, and 0.35 s later, no sooner, his thumb begins */
-export type Who = 'late' | 'child' | 'never' | 'matt';
+/** `stubborn`: his thumb never lets go of right (READ-1, 12-28); the other one taps as a child's does, and taps when he has got no further for a while. He never flicks */
+export type Who = 'late' | 'child' | 'never' | 'matt' | 'stubborn';
 export const WHO: readonly Who[] = ['late', 'child', 'never'];
 export interface FirePad { left?: boolean; right?: boolean; down?: boolean; press?: boolean; jump?: boolean; punch?: boolean }
 interface Game { pieces: ReadonlyArray<{ kind: string }>; player: { x: number; y: number; grounded: boolean; vx: number; ducking?: boolean; hanging?: boolean; hp: number }; platforms: ReadonlyArray<{ x: number; y: number; width: number; height: number; broken?: boolean }>; gameTime: number; camera?: { x: number; viewportWidth: number }; exitOn?: boolean; exitTotemReached?: boolean }
@@ -139,10 +140,11 @@ export const won = (e: Game): boolean => (e.pieces.some((q) => q.kind === 'lampR
 export function handFor(who: Who): (e: Game) => FirePad {
   const s: Mind = { seen: new WeakMap(), tapped: -9, hopped: -9, down: -9, way: 0 };
   // (set back after a fall the engine takes no thumb that has lain there since before: as anybody would, it lifts, and comes down again)
-  let still = 0;
+  let still = 0, stuck = 0, lastX = 0;
   return (e) => {
     still = ((e as unknown as { inputGrace?: number }).inputGrace ?? 0) > 0 ? still + 1 : 0;
     if (still > 24) { if (still > 30) still = 0; return {}; }
+    if (who === 'stubborn' && pieceOf(e, 'emberBranch')) { const q = branchPad(e, 'child', s), x = e.player.x; stuck = Math.abs(x - lastX) < 1 ? stuck + 1 : 0; lastX = x; if (stuck > 24) { stuck = 0; return { right: true, punch: true }; } return { right: true, punch: !!q.punch }; }
     return pieceOf(e, 'emberBranch') ? branchPad(e, who, s) : coalPad(e, who, s) ?? roadPad(e, who, s);
   };
 }

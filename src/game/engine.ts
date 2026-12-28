@@ -150,7 +150,7 @@ import { WADE, WATER_SHAKE } from './openWater.ts'; // (ENG-SWIM)
 import { DUG, dugCatch, dugGrab, dugStep, dugTurnTo, holdsOn, roofLeadsUp, type DugHall, type DugHold } from './dugHall.ts'; // (ENG-W6LIGHTS)
 import { oneScreenView } from './oneScreen.ts'; // (ENG-W6LIGHTS)
 import { newPullDuck, stepPull } from './pullThumb.ts'; // [ENG-W9FIRE]
-import { CLAW, clawCatch, clawStep, clawTap, clawUnder, isTop, type ClawRoot, type ClawState } from './clawRoot.ts'; // (ENG-W6CLAW)
+import { CLAW, clawCatch, clawSpan, clawStep, clawTap, clawUnder, isTop, type ClawRoot, type ClawState } from './clawRoot.ts'; // (ENG-W6CLAW)
 import type { DreamPiece } from './pieces/dreamPiece.ts'; // (DIRECT-65)
 import type { OpenWaterPiece } from './pieces/openWaterPiece.ts'; // (ENG-SWIM)
 import type { HeatPiece } from './pieces/heatPiece.ts'; // (ENG-W9HEAT)
@@ -698,6 +698,8 @@ export class GameEngine {
   private clawBack = false;
   /** he stands on it with no Down held: the next is a new one, and takes him under at once */
   private clawFresh = false;
+  /** hanging at its end over another branch, and his thumb says on: so long (s) */
+  private clawEnd = 0;
   private clawOff = { root: -1, t: 0 };
   /** the height of the footing he last left (clawMove) */
   private clawStood = -Infinity;
@@ -2835,9 +2837,9 @@ export class GameEngine {
     this.stepWords();
     if (this.pieces.length) {
       // [ENG-W9FIRE] (before anything flies: a pull counts from this very step on)
-      { const ask = this.pieces.some((q) => q.quickDown?.()) /* (the one condition: take it away, and down is as quick everywhere he stands or falls) */, on = ask && !p.climbing && !p.isVineSwinging && !p.hanging && !p.swim && this.inputGrace <= 0, pull = !!this.input.takePull?.(); this.input.pulls = on;
+      { const ask = this.pieces.some((q) => q.quickDown?.()) /* (the one condition: take it away, and down is as quick everywhere he stands or falls) */, on = ask && !p.climbing && !p.isVineSwinging && !p.hanging && !p.swim && this.inputGrace <= 0, took = this.input.takePull?.(), pull = took === 'home' ? this.pieces.some((q) => q.wantsDuck?.(this.pieceHost)) : !!took; this.input.pulls = on;
         if (stepPull(this.pullDuck, dt, { pull: on && pull, hop: !on || !!this.input.state.jumpPressed, grounded: p.grounded, held: !!this.input.pullHeld?.(), comes: this.pieces.some((q) => q.ducksHim?.()) })) p.ducking = true; }
-      stepPieces(this.pieces, dt, this.pieceHost);
+      stepPieces(this.pieces, dt, this.pieceHost); this.input.branchHot = !!this.input.branchSide && this.pieces.some((q) => q.comesAt?.(this.pieceHost)); // [ENG-W9FIRE]
       // (ENG-SWIM: he shakes himself dry: a moment a line may wait on, Dot's, who is beside him)
       if (this.openW && this.openW.shakeT >= 0 && !this.moments.includes(WATER_SHAKE)) this.moments.push(WATER_SHAKE);
       this.humStep();
@@ -6668,7 +6670,7 @@ export class GameEngine {
       if (own && this.pieces.some((q) => q.saysDoor)) return;
       this.addFloatingText(own ?? SHRINE_LINE[this.currentStage.config.worldIndex] ?? 'Onward.', p.x, p.y - 60, own ? '#fffbe8' : '#fff1c2', LAST_WORDS.life);
       // (beside the door, never over it or over him in it: drawPopups)
-      { const ft = this.floatingTexts[this.floatingTexts.length - 1], half = gateWidth(this.currentStage.config.worldIndex) / 2 + 8; if (ft) ft.scale = LAST_WORDS.scale; if (ft) ft.off = { x0: this.currentStage.exitTotemX - half, x1: this.currentStage.exitTotemX + half, top: p.y - GATE_H }; }
+      { const ft = this.floatingTexts[this.floatingTexts.length - 1], half = gateWidth(this.currentStage.config.worldIndex) / 2 + 8; if (ft) ft.scale = LAST_WORDS.scale; if (ft) ft.off = { x0: Math.min(this.currentStage.exitTotemX - half, ...this.clawRoots.filter((r) => r.alive && !r.off && r.x1 < this.currentStage.exitTotemX && r.x1 > this.currentStage.exitTotemX - 420).map((r) => r.x0)) /* [ENG-W9FIRE] (nor over somebody who lies before it, 9-3) */, x1: this.currentStage.exitTotemX + half, top: p.y - GATE_H }; }
     }
   }
 
@@ -7322,10 +7324,12 @@ export class GameEngine {
       if (p.hanging || p.climbing || p.isVineSwinging || p.swim || this.kit?.holding || this.knocked > 0 || this.isGameOver) { this.clawHeld = 0; return false; }
       const on = p.grounded ? this.clawRoots.find((r) => isTop(r, this.standingOnId)) : undefined;
       this.clawHeld = on && inp.down && !this.inputGrace ? this.clawHeld + dt : 0;
+      // [ENG-W9FIRE] (a step between two branches: the tap that was the answer all along is a hop up it)
+      const step = !on && p.grounded && !this.inputGrace && this.pieces.some((q) => q.tapHops?.(p)); if (step && this.branchTap()) { const way = inp.left ? -1 : 1; Object.assign(p, { grounded: false, facing: way, vx: way * 230, vy: -PHYS.jumpV * 0.9, squashX: 0.8, squashY: 1.25 }); this.standingOnId = -1; this.launched = true; this.airDrive = { drive: way, lean: true }; sound.playJump(); return false; }
       // [ENG-W9FIRE] (a branch a tap flips him on: the tap is its own there, never a punch)
       const tapped = !!on?.tap && !this.inputGrace && (this.branchTap() || ask === 'under' || this.clawNext === 'under');
       this.clawNext = null; if (on?.tap && !this.inputGrace) this.input.branchSide = 'top';
-      if (!on?.tap) this.clawTapAt = -1;
+      if (!on?.tap && !step) this.clawTapAt = -1;
       const fresh = this.clawFresh;
       this.clawFresh = !!on && !inp.down; // (a Down that he brought along, letting go of the branch above, is no new one)
       if (on) this.claw = tapped ? clawTap(on, p.x) : clawUnder(on, p.x, on.tap && this.clawHeld > 0 && fresh ? CLAW.press : this.clawHeld);
@@ -7362,8 +7366,12 @@ export class GameEngine {
       // (never mind: it was a flick. Hardly begun, he is where he was, and the flick's jump is his; else he goes back the way he came)
       if (ask === 'stay') { if (this.claw.mode === 'roll' && !this.claw.aside) { if (this.claw.to > 0 && this.claw.u < 0.75) { this.claw.u = 0; this.claw.to = -1; this.clawBack = true; } else this.claw.to = this.claw.to > 0 ? -1 : 1; } this.clawNext = null; this.clawTapped = false; }
       // (one that comes while he goes round is kept till he is there)
-      else this.clawNext = ask;
+      else if (ask !== 'drop') this.clawNext = ask;
     }
+    // (HE LETS GO, by one pull down, or walking on at its end over another branch: only onto something, never into the fire. The fork, 9-3: READ-1 never got down in 7 tries)
+    const foot = !!root.tap && this.claw.mode === 'under' && this.platforms.some((q) => !q.broken && !isTop(root, q.id) && q.y > p.y - 4 && q.y < p.y + CLAW.lets && p.x > q.x + 4 && p.x < q.x + q.width - 4);
+    { const [lo, hi] = clawSpan(root), way = inp.right ? 1 : inp.left ? -1 : 0, ends = way > 0 ? p.x >= hi - 1 : way < 0 && p.x <= lo + 1; this.clawEnd = foot && ends && this.clawRoots.some((q) => q !== root && q.tap && q.y > p.y - 4 && q.y < p.y + CLAW.lets && p.x > q.x0 && p.x < q.x1) ? this.clawEnd + dt : 0; }
+    const lets = foot && (ask === 'drop' || this.clawEnd >= CLAW.ends); if (lets) { this.claw.fresh = true; this.clawEnd = 0; }
     if (this.clawNext && this.clawNext === (this.claw.mode === 'under' || this.claw.to > 0 ? 'under' : 'top')) this.clawNext = null;
     const flips = root.tap && (this.clawTapped || this.clawNext === 'top') && this.claw.mode === 'under';
     if (flips) { this.clawTapped = false; this.clawNext = null; }
@@ -7371,7 +7379,7 @@ export class GameEngine {
     if (this.ropeGrace > 0 && !this.clawBack) inp.jumpPressed = false;
     const dir = ((inp.right ? 1 : 0) - (inp.left ? 1 : 0)) as -1 | 0 | 1;
     const was = this.claw.mode;
-    const q = clawStep(root, this.claw, { dir, down: inp.down, jump: inp.jumpPressed || !!flips, lean: inp.jumpPressed && !flips ? (((this.input.source === 'keys' ? dir : inp.jumpSlant) || 0) as -1 | 0 | 1) : 0 }, dt, (x) => !this.platforms.some((b) => !isTop(root, b.id) && !b.broken && b.type === 'solid' && x + 19 > b.x && x - 19 < b.x + b.width && b.y < root.y && b.y + b.height > root.y - 60)
+    const q = clawStep(root, this.claw, { dir, down: root.tap ? foot && (inp.down || lets) : inp.down, jump: inp.jumpPressed || !!flips, lean: inp.jumpPressed && !flips ? (((this.input.source === 'keys' ? dir : inp.jumpSlant) || 0) as -1 | 0 | 1) : 0 }, dt, (x) => !this.platforms.some((b) => !isTop(root, b.id) && !b.broken && b.type === 'solid' && x + 19 > b.x && x - 19 < b.x + b.width && b.y < root.y && b.y + b.height > root.y - 60)
       && (!root.tap || [-8, 8].every((d) => this.platforms.some((b) => !b.broken && isTop(root, b.id) && x + d >= b.x && x + d <= b.x + b.width)) /* [ENG-W9FIRE] (and there is wood to stand on: no hole) */));
     if (q.event === 'bump') { q.event = null; this.camera.trauma = Math.min(1, this.camera.trauma + 0.12); this.spawnJumpDust(p.x, root.y + root.thick); sound.playKnock(); }
     if (!this.clawBack) inp.jumpPressed = false;

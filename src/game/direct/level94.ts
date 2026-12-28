@@ -8,7 +8,7 @@
  *   sides     11 the slow coal: a real throw into a real lamp; and who it was     12 a small spark comes with him, and lies down on the doormat
  * Easy: the stair, the light's tunes and the five as they were before the second pass (the lead, 12-26 and 12-27)
  */
-import type { Beat, DirectLayout, Floor, Setting } from './lay.ts';
+import type { Beat, DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
 import type { Lamp, LampStand, Meet } from '../lampRoad.ts';
 import { TAP_MOMENTS } from '../pieces/tapCoalPiece.ts';
 import { coalRow } from './coalHarness.ts';
@@ -35,7 +35,7 @@ export const stands94 = (s: Setting): LampStand[] => { const easy = s === 'easy'
   // (low from behind; high from before; low from both; and at last a low one and, as he comes down, a high one from the other side)
   stand(4180, D, { throws: [], behind: 4160, lamps: ring(4160, 4430, easy ? 4 : 6, 0), rounds: [[{ kind: 'low' }], [{ kind: 'high' }], [{ kind: 'low' }, { kind: 'low' }], ...(easy ? [] : [[{ kind: 'low' as const }, { kind: 'high' as const, after: 0.95 }]])] }, 4430),
   stand(7420, D, { throws: easy ? ['high'] : ['high', 'high', 'low'], ...(easy ? {} : { stream: 1.2 }), lamps: [{ x: 7394, up: 108, wick: 0 }, { x: 7366, up: 180, wick: 130 }, { x: 7336, up: 262, wick: 192 }] }, 7730),
-  stand(8060, F, { throws: [], shows: easy ? [['low'], ['high', 'low'], ['low', 'high']] : [['low', 'high'], ['high', 'low', 'low'], ['low', 'high', 'high']], lamps: [0, 1, 2].map((k) => ({ x: 8026 - k * 26, up: 170 + k * 25, wick: 0 })) }),
+  stand(8060, F, { throws: [], shows: easy ? [['low'], ['high', 'low'], ['low', 'high']] : [['low', 'high'], ['high', 'low', 'low'], ['low', 'high', 'high']], lamps: [0, 1, 2].map((k) => ({ x: 8026 - k * 26, up: 170 + k * 25, wick: 0 })) }, 8296),
   easy ? stand(8780, U, { throws: [], copies: true, brisk: true, edges: [0, 1, 2, 3, 4].map((k) => 9030 + 16 * k), lamps: [0, 1, 2, 3, 4].map((k) => ({ x: 8750 - k * 24, up: 150 + k * 25, wick: 0 })) }, 9094)
     : stand(8780, U, { throws: [], copies: true, brisk: true, behind: 8760, apart: 0.54, lamps: ring(8760, 9040, 5, 1) }, 9040),
   { x0: 9420, edge: 9800, floor: F, lamps: [], throws: [], every: 1, on: TAP_MOMENTS.lit },
@@ -46,9 +46,9 @@ export const RUN_94 = { x0: 5360, x1: 6480, up: 60 } as const;
 /** ... where he is as each sets off, low or high, on the road or on the step, and where its lantern stands: a little before the place where they meet. Two of them have the next one close behind */
 export const MEETS_94: Meet[] = ([[4600, 'low', 0, 4870], [5160, 'high', RUN_94.up, 5435], [5580, 'low', RUN_94.up, 5850], [5810, 'high', RUN_94.up, 6080], [6225, 'low', 0, 6560], [6680, 'high', 0, 6950], [6910, 'low', 0, 7180]] as const).map(([at, kind, up, x]) => ({ at, kind, floor: D - up, lamp: { x, up: kind === 'low' ? 46 : 108, wick: 0 } }));
 /** small lanterns by the way, where the dark is to come up behind him */
-const WAYSIDE_94 = [[3770, D], [3890, D - S94.stone], [4010, D], [8412, F], [8540, F], [8614, U]].map(([x, floor]) => ({ x, floor }));
+const WAYSIDE_94 = [[3770, D], [3890, D - S94.stone], [4010, D], [8466, F], [8502, F], [8614, U]].map(([x, floor]) => ({ x, floor }));
 /** the stones: two he stands on under a wick, and four on the ways between the stands, no two of these as wide, and none where the light stands that shows him or answers him: never a long walk with nothing in it (handMadePace.test.ts; the lead, 12-27). These four are tables: low coals roll through under them */
-export const STONES_94: RoadStone[] = [...[[2000, 110, U], [2730, 110, F]].map(([x, w, floor]) => ({ x, w, floor })), ...[[3820, 140, D], [4455, 80, D], [8440, 64, F], [9148, 110, U]].map(([x, w, floor]) => ({ x, w, floor, open: true as const }))];
+export const STONES_94: RoadStone[] = [...[[2000, 110, U], [2730, 110, F]].map(([x, w, floor]) => ({ x, w, floor })), ...[[3820, 140, D], [4455, 80, D], [8372, 64, F], [9148, 110, U]].map(([x, w, floor]) => ({ x, w, floor, open: true as const }))];
 export function level94Layout(s: Setting): DirectLayout {
   const rock = (x0: number, x1: number, y: number, thin?: number): Floor => ({ x0, x1, y, style: 'moss_stone', ...(thin ? { thin } : {}) });
   const beat = (name: string, x0: number, x1: number, b: Omit<Beat, 'name' | 'x0' | 'x1'>): Beat => ({ name, x0, x1, ...b }) as Beat;
@@ -75,3 +75,5 @@ export function level94Layout(s: Setting): DirectLayout {
 }
 /** ... in World 9's paint, at night (emberPaint.ts): the lamps are the only light */
 export const level94PaintLayout = (s: Setting): DirectLayout => { const { gray: _gray, ...l } = level94Layout(s); const stone = (f: Floor) => STONES_94.some((q) => q.x === f.x0 && q.x + q.w === f.x1); /* (its stones are pictures of their own: roadStones.ts) */ return { ...l, lean: true as const, clearNight: true as const, beats: l.beats.map((b) => ({ ...b, floors: b.floors?.map((f) => (stone(f) ? { ...f, kit: true as const } : f)) })) }; };
+/** 9-4 in its place (world9.ts): the painted one */
+export const LEVEL_94_REAL: DirectLevel = { id: '9-4', layouts: [{ normal: level94PaintLayout('normal'), easy: level94PaintLayout('easy') }] };

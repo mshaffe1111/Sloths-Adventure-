@@ -30,7 +30,7 @@ export const BRANCH = {
   /** two in a row have had him: the next one glows so much longer (s). With so few hearts left: on Normal each one glows so much longer (s), and none ever stays away (the lead, 12-27: nothing plays itself); on Easy none comes at all, and after three in a row the next one stays away */
   /** ONE MISTAKE COSTS ONE HEART (the lead, 12-27): when one has had him, no other touches him for so long, and the black bark under him holds (s) */ calm: 1.5, /** he stops so far before one that sits (px): it sets off, and he has half a second and more to be out of its way */ stops: 150,
   kind: 2, wait: 0.6, lets: 3, spares: 2, few: 0.5,
-  drip: 1.7, drop: 900, under: 34, still: 0.22, /** with a brink beyond it: the pot comes out from so far before the flame (px); he stops so far before the brink (px) */ reach: 150, brink: 22,
+  drip: 1.7, /** ... and once his pot is up, so long after the last one at the most: he stood there up to 2.4 s for it */ soon: 0.5, drop: 900, under: 34, still: 0.22, /** with a brink beyond it: the pot comes out from so far before the flame (px); he stops so far before the brink (px) */ reach: 150, brink: 22,
   /** fallen into the lava he goes down so fast (px/s), and is gone after so long (s) */
   sinks: { speed: 130, s: 0.6 },
   /** the pot is this high over his feet (px) */
@@ -62,7 +62,7 @@ export function stepDrip(d: Drip, f: NonNullable<EmberRow['flame']>, dt: number,
   d.still = near && Math.abs(him.vx) < 30 ? d.still + dt : 0;
   d.pot = Math.max(0, Math.min(1, d.pot + (d.still > BRANCH.still ? dt : -dt) * 6));
   d.t += dt;
-  if (!d.falls) { if (d.t < BRANCH.drip || Math.abs(him.x - f.x) > 500) return null; d.falls = true; d.t = 0; d.y = 0; return 'drips'; }
+  if (!d.falls) { if (d.t < (d.pot >= 1 ? BRANCH.soon : BRANCH.drip) || Math.abs(him.x - f.x) > 500) return null; d.falls = true; d.t = 0; d.y = 0; return 'drips'; }
   d.y = 0.5 * BRANCH.drop * d.t * d.t;
   if (d.pot >= 1 && d.y >= f.up - BRANCH.pot) { d.done = true; return 'hiss'; }
   if (d.y >= f.up) { d.falls = false; d.t = 0; return 'floor'; }

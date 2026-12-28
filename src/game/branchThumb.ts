@@ -4,8 +4,8 @@
  * tap as it LANDS, and should it turn out to be a flick, the flick's own way decides. touchGestures.ts asks this first while he is on such a branch; steering stays its own. Pure: times and places in, what he wants out
  */
 export type BranchSide = 'top' | 'under';
-/** what a thumb wants: the other side, whichever it is; over it; under it; or, taken back, the side he was on */
-export type BranchWay = 'turn' | 'over' | 'under' | 'back';
+/** what a thumb wants: the other side, whichever it is; over it; under it; taken back, the side he was on; or, hanging under it, to let go (only where there is something to come down on: engine.ts clawMove) */
+export type BranchWay = 'turn' | 'over' | 'under' | 'back' | 'drop';
 export const THUMB = {
   /** a swipe is one after so many px up or down; of a thumb that steers a little more, for it rolls as it goes */
   swipe: 12, steers: 14,
@@ -15,6 +15,10 @@ export const THUMB = {
   within: 170,
   /** a tap: down no longer than this (ms), and no further from where it landed than this (px); a quick one may slide further */
   tapMs: 400, tapPx: 22, quickMs: 260, quickPx: 30,
+  /** pulled down so far under it (px): he lets go. A tap that slips goes no further than that */
+  drops: 26,
+  /** PRESSED AND HELD (READ-1, 12-28: "a frightened child who presses and holds gets no answer and is hit"): it lies still so long (ms), and it is a tap, now, once. Its lift is nothing more */
+  holds: 200, still: 10, /** (where nothing comes it may as well be about to steer: then it is one as it lifts, though it lay so long, ms) */ longMs: 1500, /** ... a finger that landed so lately (ms) may yet be a tap: one that is at him waits for it */ waits: 250,
   /** a second thumb that landed so lately (ms) may yet be a flick */
   flickMs: 220,
   /** its stroke is spent till it turns round (px) or rests (ms) */
@@ -48,17 +52,23 @@ export class BranchThumb {
     f.t = t; f.trail.push({ x, y, t }); while (f.trail.length > 1 && t - f.trail[0].t > THUMB.within) f.trail.shift();
     if (!side) return null;
     const steers = t - f.t0 > 260 || Math.abs(x - f.x0) > THUMB.tapPx, far = steers ? THUMB.steers : THUMB.swipe, dir = side === 'top' ? 1 : -1, steep = dir < 0 ? THUMB.leans : steers ? THUMB.steepSteers : THUMB.steep;
+    if (dir < 0) for (const q of f.trail) if (y - q.y >= THUMB.drops && y - q.y >= Math.abs(x - q.x) * THUMB.steepSteers) { f.spent = 1; f.used = true; f.far = { x, y }; return 'drop'; }
     for (const q of f.trail) if ((y - q.y) * dir >= far && Math.abs(y - q.y) >= Math.abs(x - q.x) * steep) { f.spent = dir as 1 | -1; f.used = true; f.far = { x, y }; return dir > 0 ? 'under' : 'over'; }
     return null;
   }
   up(id: number, x: number, y: number, t: number, side: BranchSide | null): BranchWay | null {
     const w = this.move(id, x, y, t, side), f = this.on.get(id); this.on.delete(id); if (!f || !side || w) return w; if (f.used || f.second) return null;
-    const far = Math.hypot(x - f.x0, y - f.y0), long = t - f.t0; return (long <= THUMB.tapMs && far <= THUMB.tapPx) || (long <= THUMB.quickMs && far <= THUMB.quickPx) ? 'turn' : null;
+    const far = Math.hypot(x - f.x0, y - f.y0), long = t - f.t0; return (long <= THUMB.tapMs && far <= THUMB.tapPx) || (long <= THUMB.longMs && far <= THUMB.still) || (long <= THUMB.quickMs && far <= THUMB.quickPx) ? 'turn' : null;
+  }
+  /** time passes, and they lie there: one that has lain still so long since it landed is a tap */
+  tick(t: number, side: BranchSide | null): BranchWay | null {
+    if (!side) return null; for (const f of this.on.values()) if (!f.used && !f.second && !f.spent && t - f.t0 >= THUMB.holds && t - f.t0 <= THUMB.tapMs && Math.hypot(f.x - f.x0, f.y - f.y0) <= THUMB.still) { f.used = true; f.trail = [{ x: f.x, y: f.y, t }]; return 'turn'; }
+    return null;
   }
   gone(id: number) { this.on.delete(id); }
   clear() { this.on.clear(); }
   /** this finger's stroke has been answered: no jump, no duck comes of it */
   spent(id: number): boolean { return !!this.on.get(id)?.spent; }
   /** a finger lies on the glass that may yet be a tap or a swipe */
-  presses(t: number): boolean { for (const f of this.on.values()) if (!f.used && !f.second && t - f.t0 <= THUMB.tapMs && Math.hypot(f.x - f.x0, f.y - f.y0) <= THUMB.quickPx) return true; return false; }
+  presses(t: number): boolean { for (const f of this.on.values()) if (!f.used && !f.second && t - f.t0 <= THUMB.waits && Math.hypot(f.x - f.x0, f.y - f.y0) <= THUMB.quickPx) return true; return false; }
 }

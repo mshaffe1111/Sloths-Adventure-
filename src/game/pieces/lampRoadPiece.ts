@@ -315,6 +315,7 @@ export class LampRoadPiece implements StagePiece {
   ducksHim(): boolean { return this.fires.down; }
   /** down is as quick as up, all along it */
   quickDown(): boolean { return true; }
+  wantsDuck(host: PieceHost): boolean { return this.fires.wantsDuck(host); }
   hurts() { return this.fires.hurts(); }
   guideDangers(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) { this.fires.guideDangers(out); }
   respawn() { this.fires.clear(); this.spared = []; this.met.clear(); this.meetLit.forEach((a, i) => { this.sent[i] = a >= 0; }); this.up = true; this.stood = NaN; this.dusk = null; this.puffs = 0; const n = this.now; if (n) { this.keeps = null; n.r.asked = 0; Object.assign(n.r.play, { i: 0, phase: 'shows', t: -1, thrown: false }); n.r.since = -1; n.r.called = n.r.been = false; this.waitsHere = 0; n.r.acts.length = n.r.queue.length = 0; } }

@@ -51,7 +51,7 @@ export interface GestureSink {
   /** [ENG-W9FIRE] over a branch, or under it (branchThumb.ts) */
   branch?(way: BranchWay): void;
   /** [ENG-W9FIRE] a thumb pulled down where down is as quick as up (pullThumb.ts): he ducks, and gets up by himself */
-  pull?(): void;
+  pull?(home?: boolean): void;
   /** what a touch just did, and where the finger is (the mark on screen, touchMarks.ts; and a buzz where the phone gives one) */
   feedback(kind: 'jump' | 'duck' | 'punch' | 'kick' | 'mega', x?: number, y?: number): void;
 }
@@ -360,6 +360,8 @@ export interface GestureEnv {
   onNet?(): boolean;
   /** [ENG-W9FIRE] he is on a branch a tap flips him on: on which side, or going to which (branchThumb.ts); null: on none */
   branch?(): BranchSide | null;
+  /** [ENG-W9FIRE] nothing comes at him on that side: a thumb that only lies there may be about to steer, and turns him no sooner than it lifts */
+  calm?(): boolean;
   /** [ENG-W9FIRE] he is where a pull down is as quick as a flick up (pullThumb.ts) */
   pulls?(): boolean;
   /** he holds a wall of a hall he dug (dugHall.ts): the way on lies round its foot and along its roof as often as up it, so a plain push sideways counts (sidePush) */
@@ -568,10 +570,10 @@ export class TouchGestures {
   /** ... or one is on its way down that may yet be a pull */
   pullBegins(t: number): boolean { return !!this.env?.pulls?.() && this.pt.begins(t); }
   /** a finger has pulled him down: that is all it said. It is no tap and holds no mega; a lone one may steer from there, and any may flick up */
-  private pulled(f: Finger) {
+  private pulled(f: Finger, home: boolean) {
     f.megaDone = true; if (f.jabT !== undefined) { f.jabT = -1e9; this.sink.punchCancel?.(); }
     if (f.role === 'pending' && !this.mover()) { f.role = 'mover'; f.ax = f.x; f.ay = f.y0; }
-    this.sink.feedback('duck', f.x, f.y); this.sink.pull?.();
+    if (!home) this.sink.feedback('duck', f.x, f.y); this.sink.pull?.(home);
   }
   private fireJump(f: Finger, air: boolean, lean: -1 | 0 | 1 = 0) {
     // [ENG-W9FIRE] (under a branch any flick up is over it, however it leans: never a hop off into the fire)
@@ -740,7 +742,7 @@ export class TouchGestures {
     // [ENG-W9FIRE] (its stroke has been answered over or under: it still steers, and nothing else comes of it)
     this.says(this.bt.move(id, x, y, t, this.side()));
     if (this.bt.spent(id)) { f.ay = f.lowY = f.y; f.lowX = f.x; f.riseT0 = NaN; f.hist = [{ t, y, x }]; f.trail = [{ t, x, y }]; if (f.role === 'pending' && !this.mover()) { f.role = 'mover'; f.ax = f.x; } if (f.role !== 'mover') { f.consumed = true; return; } }
-    { const on = f.role !== 'ignored' && !!this.env?.pulls?.(); if (this.pt.move(id, x, y, t, on, f.role === 'mover' && this.heldDir !== 'none')) this.pulled(f); if (on && f.role !== 'mover' && this.pt.pulls(id)) { f.x0 = x; f.y0 = y; f.t0 = t; f.consumed = false; return; }
+    { const on = f.role !== 'ignored' && !!this.env?.pulls?.(); const q = this.pt.move(id, x, y, t, on, f.role === 'mover' && this.heldDir !== 'none'); if (q) this.pulled(f, q === 'home'); if (on && f.role !== 'mover' && this.pt.pulls(id)) { f.x0 = x; f.y0 = y; f.t0 = t; f.consumed = false; return; }
       // (a thumb that runs him never holds him down, however far it went: he gets up by himself, and runs on)
       if (on && f.role === 'mover' && this.heldDir !== 'none' && !this.pt.lies(id) && (this.duckOn || this.pt.pulls(id))) f.ay = f.y; } // [ENG-W9FIRE] (what it does next begins where it is)
     if (f.role === 'mover') this.steer(f);
@@ -786,7 +788,7 @@ export class TouchGestures {
     if (this.owned.delete(id)) { this.owner()?.up(id, t); return; }
     const f = this.fingers.get(id);
     if (!f) return;
-    if (this.pt.move(id, x, y, t, f.role !== 'ignored' && !!this.env?.pulls?.(), f.role === 'mover' && this.heldDir !== 'none')) this.pulled(f); this.pt.gone(id); // [ENG-W9FIRE]
+    { const q = this.pt.move(id, x, y, t, f.role !== 'ignored' && !!this.env?.pulls?.(), f.role === 'mover' && this.heldDir !== 'none'); if (q) this.pulled(f, q === 'home'); } this.pt.gone(id); // [ENG-W9FIRE]
     const spent = this.bt.spent(id); this.says(this.bt.up(id, x, y, t, this.side())); if (spent) { f.ay = f.lowY = y; f.riseT0 = NaN; f.hist = [{ t, y, x }]; f.y0 = y; f.x0 = x; f.jabT = -1e9; } // [ENG-W9FIRE]
     if (f.flickClimb) {
       f.x = x;
@@ -1018,6 +1020,7 @@ export class TouchGestures {
   /** call a few times a second while any finger is down: drives holds and undecided fingers that stopped moving */
   tick(t: number) {
     this.now = t;
+    if (!this.env?.calm?.()) this.says(this.bt.tick(t, this.side())); // [ENG-W9FIRE]
     this.takesHold();
     const o = this.owner();
     if (o?.wantsOld && this.fingers.size) { const lie = [...this.fingers.values()]; this.fingers.clear(); this.restate(); for (const f of lie) { this.owned.add(f.id); o.down(f.id, f.x, f.y, t, true); } }
@@ -1719,7 +1722,7 @@ export class TouchGestures {
     // a still finger held down: mega (but not while the last one is still cooling down: the thumb waits, and it goes off the moment it can)
     // (nor by a second finger of the hand that holds the phone, at the same edge)
     if (!f.megaDone && !f.nearThumb && el >= TUNING.holdMs && !(f.deep <= TUNING.gripPx && [...this.fingers.values()].some((o) => o.grip && o.x0 < this.width() / 2 === f.x0 < this.width() / 2)) && Math.hypot(dx, dy) <= TUNING.holdPx && this.stillNow(f)) {
-      if (this.env?.megaReady && !this.env.megaReady()) return false;
+      if ((this.env?.megaReady && !this.env.megaReady()) || this.side() /* [ENG-W9FIRE] (there it is a tap that lasts) */) return false;
       f.megaDone = true;
       // the mega never uses the finger up: a thumb that was only resting can still steer if it slides, and still jump if it flicks (a
       // second thumb used to be spent until lifted, so the flick after a rest did nothing: CT-7)

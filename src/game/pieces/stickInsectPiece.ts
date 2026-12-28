@@ -86,7 +86,7 @@ export class StickInsectPiece implements StagePiece {
   /** the leaves over x: so high over a branch at y (px) */
   private up(x: number, y: number): number { const b = this.hangs?.find((q) => q.y !== q.y1 && x > q.x0 && x < q.x1); if (b) return y - (b.y + ((b.y1 - b.y) * (x - b.x0)) / (b.x1 - b.x0)) - POSE.bough.in; let best: number = STICK.leaves, d = 60; for (const q of this.roofs) { const off = Math.max(q.x0 - x, x - q.x1, 0); if (off < d && y - q.y > 60 && y - q.y < 420) { d = off; best = y - q.y; } } return best; }
   private say(name: string, play: () => void) { this.heard.push(name); play(); }
-  private told(q: Fire, what: FireEvent, host: PieceHost) { const i = this.mine.get(q); if (i !== undefined && (what === 'past' || what === 'touch')) { this.due[i].ember = false; if (what === 'touch') this.due[i].hit = true; else this.mark(i, host.player.x - this.roots[i].x0, q.spec.side, host); this.tally(i); if (what === 'touch') this.mine.delete(q); } }
+  private told(q: Fire, what: FireEvent, host: PieceHost) { const i = this.mine.get(q); if (what === 'touch') this.threw = host.t; if (i !== undefined && (what === 'past' || what === 'touch')) { this.due[i].ember = false; if (what === 'touch') this.due[i].hit = true; else this.mark(i, host.player.x - this.roots[i].x0, q.spec.side, host); this.tally(i); if (what === 'touch') this.mine.delete(q); } }
   /** WHERE HE WAS NOT IT HAS IT: a small burnt mark, that smokes a while. Never one on another */
   private mark(i: number, at: number, side: 1 | -1, host: PieceHost) {
     const M = STICK.marks, L = this.roots[i].x1 - this.roots[i].x0, list = this.marks[i], free = (x: number) => x > 16 && x < L - 16 && !list.some((q) => q.side === side && Math.abs(q.at - x) < M.apart); let x = Math.max(18, Math.min(L - 18, at)); for (let k = 1; k < 24 && !free(x); k++) x = at + (k % 2 ? 1 : -1) * ((k + 1) >> 1) * M.apart;
@@ -147,9 +147,10 @@ export class StickInsectPiece implements StagePiece {
       this.lay(i); this.rains(i, dt, on, host); this.comesUpon(i, dt, host);
       this.winces[i] += dt; this.shakes[i] += dt; for (const q of this.marks[i]) q.t += dt; if (this.shakes[i] < STICK.shakes) { this.fades[i] = this.shakes[i] / STICK.shakes; if (this.shakes[i] + dt >= STICK.shakes) { this.marks[i].length = 0; this.fades[i] = 0; } }
       // (the picture goes with them, both in it and the fire under them, and never opens or closes on the way)
-      if (on && s.phase !== 'home') { const high = stepsOf(w, s).some(rains) && this.up((r.x0 + r.x1) / 2, r.y) > 150; host.frame({ x0: r.x0 - 24, x1: r.x1 + 70, y0: r.y - (high ? 270 : 100), y1: r.y + (high ? 250 : 330), wide: 1.25 }); }
+      // (and what is before her head is in it, wherever on her he stands, till he is off her: upright one waited 11 s for a ride that was over, READ-1 12-28)
+      if (on) { const high = stepsOf(w, s).some(rains) && this.up((r.x0 + r.x1) / 2, r.y) > 150, tall = host.view.h > host.view.w; host.frame({ x0: r.x0 - (tall ? 0 : 24), x1: r.x1 + (tall ? 120 : 150), y0: r.y - (high ? 270 : 100), y1: r.y + (high ? 250 : 330), wide: tall ? 1.55 : 1.25 }); }
       // (he gets off, and it is afraid: the picture holds its face and all of the ground he runs over)
-      if (w.next && !s.part && (s.phase === 'home' || s.phase === 'afraid') && p.x < r.x1 + 372) host.frame({ x0: r.x1 - 74, x1: r.x1 + 386, y0: r.y - 130, y1: r.y + 330, still: 'both', wide: 1.3, rate: 6 });
+      else if (w.next && !s.part && (s.phase === 'home' || s.phase === 'afraid') && p.x < r.x1 + 372) host.frame({ x0: r.x1 - 74, x1: r.x1 + 386, y0: r.y - 130, y1: r.y + 330, still: 'both', wide: 1.3, rate: 6 });
       // (he goes with it: standing, by his place; hanging, the engine keeps him where his claws hold it, clawMove)
       if (on === 'on') p.x += s.dx - x0;
       const open = s.phase === 'down' || s.phase === 'home' || s.phase === 'climbs' || s.phase === 'over' ? 1 : s.phase === 'afraid' ? 0 : s.phase === 'creeps' ? 0.45 : s.phase === 'giggles' ? 0.9 : s.part ? 0.9 : Math.min(0.7, (this.scene[i].lit ? 0.22 : 0) + 0.16 * s.k);
@@ -163,11 +164,11 @@ export class StickInsectPiece implements StagePiece {
   /** the ember, and the rain, for its step `k` */
   private send(i: number, k: number, host: PieceHost) {
     const s = this.runs[i], r = this.roots[i], w = this.rows[i], steps = stepsOf(w, s), what = steps[k], side = sideOf(steps, k), on = s.phase === 'steps' ? w.stride ?? STICK.stride : 0;
-    Object.assign(this.due[i], { ember: what !== 'hat', rain: rains(what), hit: false }); this.rain[i] = []; if (rains(what)) this.over[i] = what;
+    Object.assign(this.due[i], { ember: what !== 'hat', rain: rains(what), hit: false }); this.rain[i] = []; if (rains(what)) this.over[i] = what; /* (wet at this step so often, and his thumb still says on: she brings the leaf to him. Who only stands there is asked again) */ if (rains(what) && s.hits >= STICK.brings && host.steer) this.over[i] = host.player.x > (r.x0 + r.x1) / 2 ? 'hat' : 'tail';
     if (rains(what)) { this.rain[i] = rainOver(r.x0 + on, r.x1 + on).map((q) => ({ x: q.x, y: r.y - this.up(q.x, r.y), wait: q.wait + longer(s), phase: 'glow', t: 0 })); this.log.push({ t: host.t, what: 'rain', row: i, k }); this.say('rain', () => sound.playRoadStep(6)); }
     if (what === 'hat') return;
     // (with rain: it comes under him as the first sparks are down)
-    const q = this.fires.send({ kind: 'low', side, y: side > 0 ? r.y : r.y + r.thick, from: r.x1 + on + STICK.ahead, to: r.x0 - 30, speed: STICK.speed, ...(costs(s) ? {} : { teach: true as const }), ...(longer(s) || (rains(what) && STICK.wait) ? { wait: Math.max(longer(s), rains(what) ? STICK.wait : 0) } : {}) }, host);
+    const q = this.fires.send({ kind: 'low', side, y: side > 0 ? r.y : r.y + r.thick, from: r.x1 + on + STICK.ahead, to: r.x0 - 30, speed: STICK.speed, ...(costs(s) ? {} : { teach: true as const }), wait: Math.max(longer(s), rains(what) ? STICK.wait : 0) - STICK.sooner }, host);
     if (s.phase === 'steps' && atOnce(steps, k)) { q.phase = 'fly'; q.t = 0; }
     this.mine.set(q, i);
   }
@@ -188,9 +189,19 @@ export class StickInsectPiece implements StagePiece {
     }
     this.rain[i] = list.filter((q) => q.t < 99);
     if (!this.rain[i].length) this.shake(i, host);
-    if (hit) { this.log.push({ t: host.t, what: 'wet', row: i, k: this.runs[i].k }); this.say('wet', () => sound.playHitImpact(false)); if (costs(this.runs[i])) this.ow = { amount: 1, fromX: p.x, hold: true }; else host.toss?.(FIRE.bumpY * 0.6, 0); this.due[i].hit = true; this.tally(i); }
+    if (hit) { this.threw = host.t; this.log.push({ t: host.t, what: 'wet', row: i, k: this.runs[i].k }); this.say('wet', () => sound.playHitImpact(false)); if (costs(this.runs[i])) this.ow = { amount: 1, fromX: p.x, hold: true }; else host.toss?.(FIRE.bumpY * 0.6, 0); this.due[i].hit = true; this.tally(i); }
     else if (!this.rain[i].length && this.due[i].rain) { this.due[i].rain = false; this.tally(i); }
   }
+  /** HER HEAD STOPS HIM, as every branch's end has before (READ-1, 12-28: seven falls off it with the thumb held right), and her tail; and the edge of a rock she comes to stops him till she lies there: he walks on only where something is under his next step. A flick takes him off, as ever */
+  rock(host: PieceHost) {
+    const p = host.player; if (p.grounded || p.hanging) { this.on = p.grounded ? host.standingOnId : -1; if (host.t - this.threw > 0.1) this.threw = -9; } if (!p.grounded && (p.hanging || host.t - this.threw > 0.7)) return; // (what had him may have him off his feet: his thumb still says right, and it carries him no further than on them)
+    const under = (a: number, b: number, y: number) => host.platforms.some((q) => !q.broken && q.type !== 'bouncy' && Math.abs(q.y - y) < 30 && q.x < b && q.x + q.width > a), stops = (edge: number, way: 1 | -1, y: number) => { const at = edge - way * STICK.brink, past = (p.x - at) * way; if (past > 0 && past < 60 && !under(way > 0 ? edge + 2 : edge - STICK.gap - 6, way > 0 ? edge + STICK.gap + 6 : edge - 2, y)) { p.x = at; if (p.vx * way > 0) p.vx = 0; } };
+    this.rows.forEach((w, i) => { const r = this.roots[i]; if (!r.off && isTop(r, this.on)) { stops(r.x1, 1, r.y); stops(r.x0, -1, r.y); } else if (w.next && Math.abs(p.y - this.home[i].y) < 6 && p.x > w.next.lands[0] && p.x < w.next.lands[1] + 30) stops(w.next.lands[1], 1, this.home[i].y); });
+  }
+  /** what he stood on last; and when something had him there (s) */
+  private on = -1;
+  private threw = -9;
+  comesAt(host: PieceHost): boolean { return this.fires.hot(host); }
   hurts() { return this.fires.hurts() ?? this.ow; }
   /** he taps, and turns over: at once it knows whether that does him any good. If not it flinches, with a low note: never only silence */
   private taps(dt: number, host: PieceHost) {
@@ -265,9 +276,11 @@ export class StickInsectPiece implements StagePiece {
   look(i: number, host: PieceHost): StickLook | null {
     const s = this.runs[i], r = this.roots[i], w = this.rows[i]; if (s.phase === 'up') return null;
     const no = this.flinch[i] < STICK.flinch ? Math.sin((Math.PI * this.flinch[i]) / STICK.flinch) : 0, wince = this.winces[i] < 0.35 ? Math.sin((Math.PI * this.winces[i]) / 0.35) : 0, wob = this.shakes[i] < STICK.shakes ? Math.sin(this.shakes[i] * 52) * 4.5 * (1 - this.shakes[i] / STICK.shakes) : 0, tuck = this.tucked(i), on = this.has(i, host) !== null;
-    const y = r.y + Math.sin(wince * 9) * 1.5 - 6 * no + POSE.sinks * this.fear[i], home = this.home[i].y, turned = w.comes ? -1 : 1, across = r.x0 + r.x1, pose = stickPose(r.x0, r.x1, y, (x) => home - this.up(turned < 0 ? across - x : x, home) - POSE.bough.in, s.dx - s.base, w.stride ?? STICK.stride, this.fear[i]), rainy = this.brolly[i] > 0.02, u = this.brolly[i];
-    const shy = this.scene[i].lit || s.k > 0 || s.won > 0 || s.part > 0 || !w.steps.length, face: StickFace = this.scene[i].lit && this.scene[i].t < STICK.alone.jumps ? 'wide' : s.phase === 'afraid' || (!on && this.scene[i].lit && !s.k && !s.won && s.phase === 'waits') || (this.raining(i) && this.over[i] === 'tail') ? 'hides' : Math.max(no, wince) > 0.3 ? 'winces' : s.phase === 'home' || (this.shakes[i] < 1.4 && !this.raining(i)) ? 'glad' : shy ? 'brave' : 'asleep';
-    return { ...pose, x0: r.x0, x1: r.x1, y, thick: r.thick, turned, face, brave: this.eyes[i] * (1 - 0.3 * tuck), looks: turned * Math.max(-1, Math.min(1, (host.player.x - (w.comes ? r.x0 - 16 : pose.head[0])) / 200)), hides: this.fear[i], leaf: !w.leaf ? 'none' : s.phase === 'afraid' ? 'down' : rainy ? (this.over[i] === 'tail' ? 'tail' : 'over') : 'hat', open: u * u * (3 - 2 * u),
+    // (before he has met her she lies as straight and brown as the branches: now and then an eye opens and a foot shifts, READ-1 12-28)
+    const lies = !!w.alone && !this.scene[i].lit && s.phase === 'waits' && !s.k && !s.won && !s.part, v = (host.t % STICK.stirs.every) / STICK.stirs.s, stirs = lies && v < 1 ? Math.sin(Math.PI * v) : 0;
+    const y = r.y + Math.sin(wince * 9) * 1.5 - 6 * no + POSE.sinks * this.fear[i], home = this.home[i].y, turned = w.comes ? -1 : 1, across = r.x0 + r.x1, pose = stickPose(r.x0, r.x1, y, (x) => home - this.up(turned < 0 ? across - x : x, home) - POSE.bough.in, s.dx - s.base + STICK.stirs.foot * stirs, w.stride ?? STICK.stride, this.fear[i]), rainy = this.brolly[i] > 0.02, u = this.brolly[i];
+    const shy = this.scene[i].lit || s.k > 0 || s.won > 0 || s.part > 0 || !w.steps.length, face: StickFace = this.scene[i].lit && this.scene[i].t < STICK.alone.jumps ? 'wide' : s.phase === 'afraid' || (!on && this.scene[i].lit && !s.k && !s.won && s.phase === 'waits') || (this.raining(i) && this.over[i] === 'tail') ? 'hides' : Math.max(no, wince) > 0.3 ? 'winces' : s.phase === 'home' || (this.shakes[i] < 1.4 && !this.raining(i)) ? 'glad' : shy || stirs > 0.15 ? 'brave' : 'asleep';
+    return { ...pose, x0: r.x0, x1: r.x1, y, thick: r.thick, turned, face, brave: Math.max(this.eyes[i] * (1 - 0.3 * tuck), 0.8 * stirs), looks: turned * Math.max(-1, Math.min(1, (host.player.x - (w.comes ? r.x0 - 16 : pose.head[0])) / 200)), hides: this.fear[i], leaf: !w.leaf ? 'none' : s.phase === 'afraid' ? 'down' : rainy ? (this.over[i] === 'tail' ? 'tail' : 'over') : 'hat', open: u * u * (3 - 2 * u),
       wind: this.fires.list.some((q) => this.mine.get(q) === i), flinch: Math.max(no, wince), marks: this.marks[i], marked: 1 - this.fades[i], shake: (s.phase === 'afraid' || (tuck > 0 && !on) ? Math.sin(host.t * 47) * 1.6 : 0) + wob };
   }
   /** the boughs they hang from, along the underside of the leaves wherever one of them comes by: from x0 to x1, its middle at y there and at y1 here (a slanting one has no leaves on it) */

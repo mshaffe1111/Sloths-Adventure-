@@ -5,7 +5,7 @@
 import { sound } from '../audio.ts';
 import { inCanopy, paintWarn } from '../canopyPaint.ts';
 import { drawEmber, drawEmberShadow, drawGlow, Sparks } from '../emberArt.ts';
-import { FIRE, fireAsks, fireTouches, fireGlow, newFire, stepFire, type Fire, type FireHim, type FireRow, type FireThrow } from '../fireLine.ts';
+import { FIRE, fireAsks, fireTouches, fireGlow, fireY, newFire, stepFire, type Fire, type FireHim, type FireRow, type FireThrow } from '../fireLine.ts';
 import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 
 export type FireEvent = 'glow' | 'out' | 'touch' | 'past' | 'end';
@@ -22,7 +22,7 @@ export class Fires {
   /** each noise it made, by name (a test counts them) */
   readonly heard: string[] = [];
   /** on: called with what each does (a lamp waits for one at its wick) */
-  constructor(private readonly tells?: (q: Fire, what: FireEvent, host: PieceHost) => void, /** one has had him: none touches him for so long after (s) */ private readonly spares = 0) {}
+  constructor(private readonly tells?: (q: Fire, what: FireEvent, host: PieceHost) => void, /** one has had him: none touches him for so long after (s) */ private readonly spares = 0, /** he runs to meet them: each is out itself so long before it can be at him (s; FIRE.clear) */ private readonly early = 0) {}
   /** ... so much of it is left (s) */
   calm = 0;
   private hurt: PieceHurt | null = null;
@@ -48,11 +48,12 @@ export class Fires {
     this.calm = Math.max(0, this.calm - dt); if (this.calm > 0) p.invincibleTimer = Math.max(p.invincibleTimer, this.calm);
     for (const q of this.list) {
       // (he is going round his branch: none has him till he is there. And one that reaches him while his press is on its way waits for it a moment)
-      const near = q.phase === 'fly' && !q.hit && !q.past && !q.spec.leaps && this.calm <= 0, turns = !!host.turning, high = q.spec.kind === 'high' && p.grounded;
-      // (and so a pull down waits for its duck, where down is a pull: pullThumb.ts)
-      if (near && q.late === undefined && !turns && ((host.pressing && p.clawStill !== undefined === (q.spec.side < 0)) || (high && !!host.pulling && !him.ducking)) && fireTouches(q.x + q.vx * dt, q.y, him, q.spec)) q.late = 0;
-      else if (q.late !== undefined && q.late < Infinity) q.late = turns || (high && him.ducking) ? Infinity : q.late + dt;
-      const waits = q.late !== undefined && (q.late === Infinity || q.late < FIRE.late[host.easy ? 'easy' : 'normal']), over = !waits && q.late !== undefined && !q.hit;
+      const near = q.phase === 'fly' && !q.hit && !q.past && !q.spec.leaps && this.calm <= 0, turns = !!host.turning, pulls = p.clawStill === undefined && !!host.pulling, saved = turns || (!!q.pulls && (q.spec.kind === 'high' ? !!him.ducking : !p.grounded && p.vy < 0));
+      // (and so where down is a pull (pullThumb.ts): a pull waits for its duck, and a flick for its hop)
+      if (near && q.late === undefined && !turns && ((host.pressing && p.clawStill !== undefined === (q.spec.side < 0)) || (pulls && p.grounded && !him.ducking)) && fireTouches(q.x + q.vx * dt, q.y, him, q.spec)) { q.late = 0; q.pulls = pulls; }
+      else if (q.late !== undefined && q.late < Infinity) q.late = saved ? Infinity : q.late + dt;
+      const waits = q.late !== undefined && (q.late === Infinity || q.late < FIRE.late[host.easy ? 'easy' : 'normal'] || (!!host.pressing && q.late < FIRE.late.lies)), over = !waits && q.late !== undefined && !q.hit;
+      if (this.early && q.phase === 'glow' && q.t >= FIRE.gleam && !q.spec.leaps) { const way = Math.sign(p.x - q.x), inS = (Math.abs(p.x - q.x) - FIRE.r - FIRE.half) / Math.max(1, (q.vx - p.vx) * way); if (p.vx * way < -60 && inS <= this.early && inS > this.early - FIRE.near) q.t = Infinity; }
       let ev = stepFire(q, dt, this.calm > 0 || turns || waits ? { ...him, y: Infinity } : him, host.easy);
       if (ev === 'past' && waits && q.late! < Infinity) { q.past = false; ev = null; } // (not decided yet)
       if (over && this.calm <= 0 && ev !== 'touch') { q.hit = true; q.phase = 'gone'; ev = 'touch'; } // (it did not come: it had him)
@@ -76,6 +77,10 @@ export class Fires {
     if (this.list.some((q) => q.phase === 'gone')) this.list = this.list.filter((q) => q.phase !== 'gone');
   }
   hurts(): PieceHurt | null { return this.hurt; }
+  /** the next one that comes at him where he stands, or would were he down again, is a high one */
+  wantsDuck(host: PieceHost): boolean { const p = host.player; return fireAsks(this.list, { ...this.body(host), y: p.grounded ? p.y : host.platforms.reduce((m, f) => (!f.broken && p.x > f.x && p.x < f.x + f.width && f.y >= p.y - 4 ? Math.min(m, f.y) : m), Infinity), vx: 0, grounded: true, ducking: false }, 1.4, host.easy)?.act === 'duck'; }
+  /** one glows or comes along the side of the branch he is on, and would be at him within FIRE.hot s */
+  hot(host: PieceHost): boolean { const p = host.player; return this.list.some((q) => { if (q.phase === 'gone' || q.past || q.hit || q.spec.leaps || (q.spec.side < 0) !== !!p.hanging) return false; const way = Math.sign(p.x - q.x), d = Math.abs(p.x - q.x) - FIRE.r - FIRE.half; return way === Math.sign(q.vx) && Math.abs(fireY(q.spec) - (p.hanging ? p.y - 71 : p.y - FIRE.r)) < 30 && d / Math.max(1, (q.vx - p.vx) * way) + (q.phase === 'glow' ? Math.max(0, fireGlow(host.easy, q.spec) - q.t) : 0) < FIRE.hot; }); }
   clear() { this.calm = 0; this.list = []; this.hurt = null; this.down = false; }
 
   /** under him: its shadow and its light on the ground before it */

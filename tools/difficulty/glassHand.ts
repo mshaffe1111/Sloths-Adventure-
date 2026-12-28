@@ -12,9 +12,9 @@ export const STYLES: readonly Style[] = ['quick', 'slow', 'swipe'];
 export const tapMs = (how: Style, n: number): number => (how === 'slow' ? 120 + ((n * 37) % 81) : 70);
 export class GlassHand {
   readonly G: TouchGestures; private on = false; private x = 0; private y = 0; private way = ''; private lift = 0; private n = 0; private back = 0; private slides = 0; private pull: Array<[number, number]> | null = null; private pulled = false;
-  constructor(private readonly inp: InputEngine, private readonly how: Style, private readonly w = 390, private readonly h = 844) {
-    this.G = new TouchGestures({ move: (d) => inp.triggerTouchMove(d), duck: (q) => inp.triggerTouchDuck(q), pull: () => inp.triggerPull(), jumpPress: (l, s) => inp.triggerTouchUp(l ?? 0, undefined, s ?? 0), jumpRelease: () => inp.releaseTouchUp(), punch: (q) => inp.triggerTouchPunch(q), punchCancel: () => inp.triggerTouchPunchCancel(), kick: (d) => inp.triggerTouchKick(d ?? 0), mega: () => inp.triggerTouchMega(), climb: (d) => inp.triggerTouchClimb(d), feedback() {}, branch: (q) => inp.triggerBranch(q) },
-      () => w, { assist: () => true, air: () => inp.airJumpReady, refined: () => true, kickNear: () => inp.kickNear, onVine: () => inp.onVine, onRope: () => inp.onRope, branch: () => inp.branchSide, pulls: () => inp.pulls });
+  constructor(private readonly inp: InputEngine, private readonly how: Style, private readonly w = 390, private readonly h = 844, /** he holds right for ever, and taps with the other thumb (fireHands.ts `stubborn`) */ private readonly held = false) {
+    this.G = new TouchGestures({ move: (d) => inp.triggerTouchMove(d), duck: (q) => inp.triggerTouchDuck(q), pull: (home) => inp.triggerPull(home), jumpPress: (l, s) => inp.triggerTouchUp(l ?? 0, undefined, s ?? 0), jumpRelease: () => inp.releaseTouchUp(), punch: (q) => inp.triggerTouchPunch(q), punchCancel: () => inp.triggerTouchPunchCancel(), kick: (d) => inp.triggerTouchKick(d ?? 0), mega: () => inp.triggerTouchMega(), climb: (d) => inp.triggerTouchClimb(d), feedback() {}, branch: (q) => inp.triggerBranch(q) },
+      () => w, { assist: () => true, air: () => inp.airJumpReady, refined: () => true, kickNear: () => inp.kickNear, onVine: () => inp.onVine, onRope: () => inp.onRope, branch: () => inp.branchSide, pulls: () => inp.pulls, calm: () => !inp.branchHot });
     inp.source = 'gesture'; inp.pressing = () => this.G.presses(this.now); inp.pullHeld = () => this.G.pullHeld(); inp.pullBegins = () => this.G.pullBegins(this.now);
   }
   private now = 0;
@@ -30,6 +30,8 @@ export class GlassHand {
     if (pad.down && this.inp.pulls && !this.back) { if (this.pulled) return; this.pulled = true; const [far, ms] = this.how === 'quick' ? [28, 90] : this.how === 'slow' ? [40, 200] : [34, 100]; if (this.how !== 'swipe' || !this.on) { this.up(t); this.down(t + 4, this.how === 'swipe' ? 0.3 : 0.75); } this.pull = Array.from({ length: 7 }, (_, i) => [t + 6 + (ms * (i + 1)) / 7, far / 7]); return; }
     if (!pad.down) this.pulled = false;
     if (this.back && t >= this.back) { this.back = 0; if (this.on) this.go(0, 58, t, 20); }
+    // (a thumb that never lets go: the other one taps)
+    if (pad.punch && pad.right && this.how === 'quick' && this.held) { this.G.down(2, this.w * 0.78, this.h * 0.6, t + 4); this.G.up(2, this.w * 0.78, this.h * 0.6, t + 4 + tapMs(this.how, this.n++)); return; }
     if (pad.punch) {
       if (this.how === 'swipe' && this.inp.branchSide) { if (!this.on) this.down(t); this.slides = under ? -24 : 24; this.go(0, this.slides, t + 2, 25); return; }
       this.up(t); this.down(t + 8); this.lift = t + 8 + tapMs(this.how, this.n++); return;

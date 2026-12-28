@@ -1,12 +1,11 @@
-# ENG-W9FIRE: turnover (Sun 12-27, 10:29 PM ET)
-Branch t-eng-w9fire, on release 0.10.29. The hash for both levels is d1f32c53f (`--toy w94p`, `--toy w93p`). The end of REPORT.md beside this says what was checked on it.
+# ENG-W9FIRE: turnover (Mon 12-28, 4:36 PM ET)
+Branch t-eng-w9fire. The newest commit holds both levels (`--toy w94p`, `--toy w93p`). The end of REPORT.md beside this says what was checked on it.
 
 **Open, in this order:**
-1. 9-3: READ-2 on this hash (their NOT YET was on 19b9da60f). The rock under the first flag is its own mirror image (w9Paint.ts, ENG-W6LEAF's).
-2. 9-4: a table's near legs are half see-through at the edge of the light (`legs()` in lampRoadPiece.ts): a black shape of the leg under them. The end: 3.8 s of still thumb, wanted 3.5.
-3. The toy page's check: main has a new one (toyblank.mjs, blanks.mjs); not looked at yet whether it watches a whole play, and names every missing picture. Then tell the lead, for ENG-W5D, ENG-W6LEAF, ENG-W5G.
-4. 9-4's join, only on the lead's word: `9-4-join.patch` lies on 6a97c5c77. On this hash five files clash (level94.ts, helpVoice.test.ts, stageBackdrops.ts and its test, stagePlan.ts): lay it again by hand. On 6a97c5c77 the joined tree passed build, chunkcheck, artcheck, clipcheck. ART-W6's last pieces for 9-4 first.
-5. The whole test list to its end: three parts, each its own two hours.
+1. The whole test list to its end, the lock, the draw checks (9-55 with lampsboot, 9-58 with canopyboot) on the newest hash.
+2. The join: `w9-join.patch` lies on it. REL-52 has the sky list, the zones' kind and the count of vine levels.
+3. The quick pull down for the whole game is ENG-W5D's; they build on `quickDown` (pullThumb.ts, engine.ts).
+4. 9-4: a table's near legs are half see-through at the edge of the light. The black bar in the first second was never caught.
 
 **Paint for 9-3:** the list is `reference/design/v2/w9-3-paint.md`. **Paint wanted for 9-4 (ART-W6):** the Drake's eyes and claw, the lanterns by the way, the black claws in the sky at the start, the cut smoke.
 **Tools:** `fireplay.mjs` says what cost each heart, and with `log` when each piece did what; the draw check on 9-4 needs `PERF_BOOT=/tools/engine/lampsboot.ts`.
