@@ -9,7 +9,7 @@ export const riseState = (e) => {
   const p = e.player, v = e.pieceHost.view;
   return { X0: h.laid.row.x, gap: h.breath?.map((k) => ({ f: k.f, c: k.c, open: !!k.open })).sort((x, y) => Math.abs(x.f - h.at) - Math.abs(y.f - h.at))[0], beat: h.beat, flare: h.flare && { ...h.flare }, rest: h.laid.row.rest ?? -1, chick: h.chick?.phase, chickRow: h.laid.row.chick, age: Math.max(...h.run.age.filter((_, i) => h.run.holes[i] >= 0 && h.laid.row.heals), 0), ask: h.ask && { ...h.ask }, walls: h.laid.row.walls ?? [], cheers: h.cheers, easy: e.pieceHost.easy, t: e.gameTime, x: p.x - h.laid.row.x, y: p.y, g: p.grounded, vy: p.vy, hp: p.hp, ys: h.ys, at: h.at, holes: h.run.holes, steer: e.pieceHost.steer ?? 0, vx: Math.round(p.vx), stops: h.stops(), since: h.run.since, cold: h.run.cold, seat: h.seated && h.cat.phase === 'lid' ? h.cat.c : h.seated ? -2 : -1, kept: !!h.kept, comes: !!h.copies, weak: h.run.weak, thrown: h.thrown, cat: h.cat.phase, catX: h.cat.x - h.laid.row.x, end: h.end && { ...h.end }, sits: h.heat.sits > 0, watches: h.stops() && !(h.heat.sits > 0), first: h.first ? h.first.t : -1, petals: h.log.filter((k) => k.what === 'petal').length, travels: !!e.travelLook, pink: h.heat.heat, smoke: h.smokes.map((k) => k.kind), kind: h.log.filter((k) => k.what === 'kind').length, cells: h.laid.row.floors.map((f) => f.cells), ups: h.laid.row.floors.map((f) => f.up), log: h.log.map((q) => q.what), view: { x: v.x, y: v.y, w: v.w, h: v.h, zoom: v.zoom } };
 };
-export const LATE = { sure: 0, never: 0, child: 260, slow: 700, late: 700 };
+export const LATE = { sure: 0, never: 0, child: 260, slow: 700, late: 700, steps: 700 };
 /** one hand for one play. `q0`: the first look; `io`: lift(), slide(-1|0|1), flick(lean), wait(ms), S() another look, now() (ms), once(name) a picture; whatever it yields is awaited by who drives it */
 export function riseHand(q0, io, { hand = 'sure', eager: isEager = false, own: isOwn = false, rnd = Math.random } = {}) {
   const top = q0.ys.length - 1, W = q0.cells[0].length * 140, n = q0.cells[0].length, slow = LATE[hand] ?? 0;
@@ -45,8 +45,11 @@ export function riseHand(q0, io, { hand = 'sure', eager: isEager = false, own: i
     const period = q.easy ? [3.2, 0.9] : [1.9, 1.2], into = q.beat % (period[0] + period[1]);
     const go = function* (x, near = 20) {
       // (`slow`: as late as `late`, but he flicks as soon as he is under the right slab, which breaks all along; `late` only within 24 px of its middle, and past it he has run before he looks again)
-      if (hand === 'slow' && near >= 14) near = 52;
-      if (q.gap && q.at === q.gap.f && q.g && (q.x - (q.gap.c + 0.5) * 140) * (x - (q.gap.c + 0.5) * 140) < 0 && Math.abs(q.x - (q.gap.c + 0.5) * 140) < 130 && Math.abs(q.x - (q.gap.c + 0.5) * 140) > 70 && (q.gap.open || (hand === 'sure' && into > period[0] - 0.9))) { yield io.lift(); return false; } const d = x - q.x; yield io.slide(Math.abs(d) > near ? Math.sign(d) : 0); return Math.abs(d) <= near; };
+      if ((hand === 'slow' || hand === 'steps') && near >= 14) near = 52;
+      if (q.gap && q.at === q.gap.f && q.g && (q.x - (q.gap.c + 0.5) * 140) * (x - (q.gap.c + 0.5) * 140) < 0 && Math.abs(q.x - (q.gap.c + 0.5) * 140) < 130 && Math.abs(q.x - (q.gap.c + 0.5) * 140) > 70 && (q.gap.open || (hand === 'sure' && into > period[0] - 0.9))) { yield io.lift(); return false; } const d = x - q.x;
+      // (`steps`: as late as `slow`, but he judges how far it is and slides for so long, 30% too short or too long, and lifts; `slow` holds on till he looks again, 0.3 to 1 s later, and runs past a slab in the middle)
+      if (hand === 'steps' && Math.abs(d) > near && q.g) { yield io.slide(Math.sign(d)); yield io.wait((Math.abs(d) / 275) * 1000 * (0.7 + 0.6 * rnd())); yield io.lift(); return false; }
+      yield io.slide(Math.abs(d) > near ? Math.sign(d) : 0); return Math.abs(d) <= near; };
     // (no place looks thin: he has made a puff, and waits for what comes down; and a wall on his way: over it, and on, and down he goes)
     if (hid && q.ask && !told.has(roof) && q.g) { yield io.lift(); return; }
     // (--own: SCOUT-W7's way: he stood in his own draft and it blew: up, a bump, down again, and over to the mark)
@@ -55,7 +58,7 @@ export function riseHand(q0, io, { hand = 'sure', eager: isEager = false, own: i
     if (q.flare && Math.abs(q.x - mid(q.flare.c)) < 74) { if (slow) yield io.wait(slow * 0.6); yield io.slide(q.flare.c === 0 ? 1 : q.flare.c === n - 1 ? -1 : q.x < mid(q.flare.c) ? -1 : 1); return; }
     // (he keeps it open: his first hole says where the ocelot sits down, and it must be the one on the right; then the line at the left. A child and a slow hand first do what the picture asks: left)
     if (q.cells[roof - 1][0] === 'm' && q.cells[roof - 2][1] !== 't' && roof - sec.base === 3) {
-      const g = sec.base, low = q.holes[g + 1], up = q.holes[g + 2], W = (hand === 'child' || hand === 'slow') && !q.log.includes('wakes') ? 0 : 2;
+      const g = sec.base, low = q.holes[g + 1], up = q.holes[g + 2], W = (hand === 'child' || hand === 'slow' || hand === 'steps') && !q.log.includes('wakes') ? 0 : 2;
       if (!q.g) { if (q.thrown) yield io.slide(q.vy > -650 && q.y < q.ys[roof] + 40 ? 1 : 0); return; }
       if (slow) yield io.wait(slow * (0.4 + rnd()));
       if (q.comes || q.seat === -2) { yield io.lift(); return; }
