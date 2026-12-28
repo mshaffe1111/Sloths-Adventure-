@@ -3,7 +3,8 @@ import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { onChairToy } from './direct/chairsToy.ts';
-import { LEVEL_94, level94Layout } from './direct/level94.ts';
+import { LEVEL_94, level94Layout, level94PaintLayout } from './direct/level94.ts';
+import { LampRoadPiece } from './pieces/lampRoadPiece.ts';
 import { ROAD } from './lampRoad.ts';
 import { REACH_FIRE, RealReach } from './realReach.ts';
 import { fireRun } from '../../tools/inspect/fireBots.ts';
@@ -26,4 +27,16 @@ test('planted: it taps no coal, or a wick nobody can reach: the door is never re
 test('the bots play it to the door with no rescue, a child\'s thumb and a middling one; planted: one that reads no coal, or taps none, does not', () => {
   for (const [bot, set] of [['child', 'easy'], ['middle', 'normal']] as const) assert.ok(fireRun(bot, set, 1).pass, `${bot} ${set}`);
   for (const what of ['reads', 'taps'] as const) { FIRE_SKILL[what] = false; try { assert.equal(strict(() => fireRun('middle', 'normal', 1)).pass, false, `without '${what}'`); } finally { FIRE_SKILL[what] = true; } }
+});
+test('no low coal burns in the middle of a rock: played, both settings, every one that flies where the light shows the rock (tables are open under their capstone: roadStones.ts); planted: those tables whole again, and it goes through them', () => {
+  const P = LampRoadPiece.prototype, was = P.step;
+  for (const [bot, set] of [['child', 'easy'], ['middle', 'normal']] as const) {
+    const L = level94PaintLayout(set), floors = L.beats.flatMap((b) => b.floors ?? []), open = new Set(L.beats[0].lampRoad!.stones!.filter((q) => q.open).map((q) => q.x)), rocks = new Set<number>(); let seen = 0;
+    P.step = function (this: LampRoadPiece, ...a: Parameters<typeof was>) {
+      was.apply(this, a); const { shownEnd, dusk } = this as unknown as { shownEnd: number; dusk: number | null };
+      for (const q of this.fires.list) if (q.phase === 'fly' && q.spec.kind === 'low' && !q.spec.leaps && q.x < shownEnd + 130 && (dusk === null || q.x > dusk - 130)) { seen++; for (const f of floors) if (q.x > f.x0 && q.x < f.x1 && q.y > f.y && q.y < f.y + (f.thin ?? 999)) rocks.add(f.x0); }
+    };
+    try { assert.ok(fireRun(bot, set, 1).pass); } finally { P.step = was; }
+    assert.ok(seen > 300, `${seen}`); assert.deepEqual([...rocks].filter((x) => !open.has(x)), [], set); assert.ok(rocks.size >= 3, `the tables, whole again: ${[...rocks].join()}`);
+  }
 });

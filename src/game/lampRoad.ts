@@ -10,7 +10,7 @@
  * Pure rules (no canvas, no engine, no stage): run by pieces/lampRoadPiece.ts, laid by direct/lay.ts Beat.lampRoad.
  */
 import { FIRE, fireY, type FireKind, type FireThrow } from './fireLine.ts';
-import { type RoadStone, stoneFaults } from './roadStones.ts';
+import { type CoalWay, type RoadStone, stoneFaults } from './roadStones.ts';
 
 export interface Lamp { x: number; /** its bowl, over the floor (px) */ up: number; /** its wick hangs down to here over the floor (px): 0, to the ground */ wick: number; /** this one opens nothing: a petal lies in its bowl, and is his when it burns */ petal?: true; /** it stands before him, past the light's end: only one that comes from behind him gets to it */ by?: 'behind' }
 export interface LampStand {
@@ -47,6 +47,17 @@ export interface LampStand {
 /** ON THE RUN: a coal that comes to meet him where nothing holds him. It sets off as he is at `at`; let by, it lights the lantern there, and the petal in its bowl flies after him */
 export interface Meet { at: number; kind: FireKind; floor: number; lamp: Lamp }
 export interface LampRoadRow { stands: LampStand[]; meets?: Meet[]; /** the light goes on to here at last */ end: number; /** past here, all of them lit, he looks back once */ back?: number; /** small lanterns by the way: they burn as soon as the light has come to them, and go out one by one as the dark comes up behind him */ wayside?: Array<{ x: number; floor: number }>; /** the doormat */ mat?: { x: number; floor: number }; /** the stones he hops on (roadStones.ts) */ stones?: RoadStone[] }
+
+/** THE WAYS LOW COALS GO, along the road, from either side, wherever one may be thrown (a stand that copies him or shows it may throw any): from the dark to the furthest lamp that catches it (where one hangs too high for it: 200 px past that,
+ *  pieces/lampRoadPiece.ts), as far as the light shows it */
+export function coalWays(w: LampRoadRow): CoalWay[] {
+  const past = 130;
+  return [...w.stands.flatMap((s) => {
+    if (!(s.copies || s.throws.includes('low') || s.shows?.flat().includes('low') || s.rounds?.flat().some((q) => q.kind === 'low'))) return [];
+    const end = Math.max(s.edge, ...(s.edges ?? [])), goes = (l: Lamp) => (s.shows ? 360 /* (it may come where he has gone back before the lamps) */ : catches(l, s.floor, { kind: 'low', y: s.floor, side: 1 }) ? 40 : 200), first = Math.min(...s.lamps.filter((l) => !l.by).map((l) => l.x - goes(l))), back = s.lamps.filter((l) => l.by);
+    return [{ x0: s.behind === undefined ? first : Math.max(first, s.behind - past), x1: end + past, floor: s.floor }, ...(s.behind !== undefined && back.length ? [{ x0: s.behind - past, x1: Math.max(...back.map((l) => l.x + goes(l))), floor: s.floor }] : [])];
+  }), ...(w.meets ?? []).filter((m) => m.kind === 'low').map((m) => ({ x0: m.lamp.x - 40, x1: m.at + ROAD.ahead, floor: m.floor }))];
+}
 
 export const ROAD = {
   /** a coal's pace (px/s), and how far past the light's end it comes out (px) */
@@ -214,7 +225,7 @@ export function wantOf(s: LampStand, r: StandRun): FireKind | null {
 }
 
 /** what is wrong with a road, in words */
-export function roadFaults(w: LampRoadRow, floors: ReadonlyArray<{ x0: number; x1: number; y: number }>): string[] {
+export function roadFaults(w: LampRoadRow, floors: ReadonlyArray<{ x0: number; x1: number; y: number; thin?: number }>): string[] {
   const out: string[] = [];
   w.stands.forEach((s, i) => {
     const say = (m: string) => out.push(`the lamp road, stand ${i + 1} at x ${Math.round(s.x0)}: ${m}`), on = floors.filter((q) => q.y === s.floor && q.x1 > s.x0 && q.x0 < s.edge + 1);
@@ -250,7 +261,9 @@ export function roadFaults(w: LampRoadRow, floors: ReadonlyArray<{ x0: number; x
     if (w.meets![i + 1] && w.meets![i + 1].at - m.at < 220) say('the next one is 220 px or more after it');
   }
   for (const q of w.wayside ?? []) if (!floors.some((f) => f.y === q.floor && f.x0 <= q.x - 20 && f.x1 >= q.x + 20)) out.push(`the lamp road: a lantern by the way at x ${Math.round(q.x)}: no floor under it`);
-  out.push(...stoneFaults(w.stones ?? [], floors).map((q) => `the lamp road: ${q}`));
+  const ways = coalWays(w); out.push(...stoneFaults(w.stones ?? [], floors, ways).map((q) => `the lamp road: ${q}`));
+  // (nor through any other rock that stands up out of the road; under a thin ledge it may)
+  for (const k of ways) for (const f of floors) if (f.y < k.floor && f.y + (f.thin ?? 999) > fireY({ kind: 'low', y: k.floor, side: 1 }) - FIRE.r && f.x0 < k.x1 && f.x1 > k.x0 && !w.stones?.some((q) => q.x === f.x0 && q.x + q.w === f.x1)) out.push(`the lamp road: a low coal goes through the rock at x ${Math.round(f.x0)}`);
   if (w.stands.length && w.end < w.stands[w.stands.length - 1].edge) out.push('the lamp road: its light ends before its last stand');
   return out;
 }

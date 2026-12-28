@@ -355,6 +355,7 @@ export class LampRoadPiece implements StagePiece {
     }
     for (const q of this.petals) if (q.t >= 0) drawLoosePetal(ctx, q.x, q.y, host.t);
     this.fires.drawOver(ctx, host);
+    this.legs(ctx, v);
   }
   /** THE GLIMPSE (GLIMPSE): `t` s after the last lamp caught, in the dark past `e` */
   private who(ctx: CanvasRenderingContext2D, e: number, floor: number, t: number, him: number) {
@@ -382,6 +383,14 @@ export class LampRoadPiece implements StagePiece {
    * THE DARK HAS HILLS (the lead, 12-26): in paint it is not quite black high up: what stands far off in the picture there, World 9's own night, shows through, faint, never as light as the road he stands on. Low, where the
    * coals come from and what waits for him stands, it is black. `floor`: the road he is on
    */
+  /** the near legs of the tables, over the coal that rolls through; as dark as the night is where they stand */
+  private legs(ctx: CanvasRenderingContext2D, v: PieceHost['view']) {
+    if (!inEmber()) return; const a0 = ctx.globalAlpha;
+    for (const q of this.row.stones ?? []) {
+      if (!q.open || q.x > v.x + v.w + 20 || q.x + q.w < v.x - 20) continue; const x = q.x + q.w / 2, past = Math.max(this.now || this.shownEnd < this.row.end ? x - this.shownEnd : -1, this.dusk !== null ? this.dusk - x : -1), k = Math.max(0, Math.min(1, 1 - past / 150)); if (k <= 0) continue;
+      ctx.globalAlpha = a0 * k; drawStone(ctx, q, true); ctx.globalAlpha = a0;
+    }
+  }
   private night(ctx: CanvasRenderingContext2D, e: number, v: PieceHost['view'], floor: number, posts = true) {
     const y0 = v.y - 20, y1 = v.y + v.h + 20, low = floor - HILLS.low, high = low - HILLS.fades, m = ctx.getTransform(), x = (Math.round(m.a * (e - 30 + DEEPENS) + m.e) - m.e) / m.a /* on a dot of the screen: no hairline where the two meet */, across = x - e + 30, w = v.x + v.w + 20 - x;
     this.soft ??= softEdge();
