@@ -382,6 +382,7 @@ test('HE KEEPS IT OPEN, and beside him it is rock: the line knocks, he gets up, 
     const { r, R, mid } = play('seat', set), k = R as unknown as K, h = (r.e as unknown as { pieceHost: unknown }).pieceHost;
     r.stand(mid(1), R.ys[0]); wait(r, 0.2); R.run.grace = 9; k.open(h, 1, first); wait(r, 1.4); assert.equal(R.cat.c, 2 - first); k.open(h, 2, 0); if (first) k.open(h, 1, 0); r.stand(mid(1), R.ys[0]);
     assert.ok(until(r, 6, () => R.log.some((q) => q.what === 'wakes'), { left: r.p.x > mid(0) }), `${set}, first ${first}`); wait(r, 1.5); assert.deepEqual([k.seated, R.run.holes[3]], [false, -1]);
+    { R.run.grace = 0; R.run.holes[1] = -1; R.run.weak[1] = 0; r.stand(mid(0), R.ys[1]); assert.ok(until(r, 4, () => R.run.holes[1] === 0), 'it gives under him'); wait(r, 1.4); assert.ok(!k.seated && R.run.holes[3] < 0, 'and nobody copies that: it was not his'); }
     r.stand(mid(1), R.ys[0]); k.open(h, 1, 2); wait(r, 1.4); assert.deepEqual([R.cat.phase, R.cat.c], ['lid', 0], 'anew');
     const b = play('seat', set), q = b.R as unknown as K; b.r.stand(b.mid(0), b.R.ys[0]); wait(b.r, 0.2); q.open((b.r.e as unknown as { pieceHost: unknown }).pieceHost, 1, 0); wait(b.r, 1.4); assert.equal(b.R.cat.c, 2); (b.R as unknown as { signed: boolean }).signed = true; q.short = 3;
     assert.ok(until(b.r, 12, () => b.r.p.grounded && Math.abs(b.r.p.y - b.R.ys[3]) < 2), `${set}: helped up, ${b.R.log.map((e) => e.what).join(' ')}`);
