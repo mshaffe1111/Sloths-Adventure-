@@ -392,7 +392,7 @@ export class StickPiece implements StagePiece {
     const d = this.daze, p = host.player; if (!d) return;
     host.heat?.()?.coolHim(); p.vx = 0;
     // (off the stone he comes down a little way back, never up on the ledge he was after)
-    if (!p.grounded) { if (host.t - this.bonk < 0.3) p.x -= p.facing * 95 * dt; return; }
+    if (!p.grounded) { const back = this.rockOver(p.x + 30, p.y); if (host.t - this.bonk < 0.3 && back) p.x = Math.min(p.x, Math.max(p.x - 130 * dt, back.x1 - 16)); return; }
     if (!d.t) sound.playLand(0.5);
     d.t += dt;
     if (d.t < (d.sends ? KNOCK.sits : KNOCK.mild)) return;
@@ -420,7 +420,7 @@ export class StickPiece implements StagePiece {
       else if (p.vy < 0) { p.vy = 140; this.bonkV = -170 * (Math.sign(p.x - was) || p.facing); }
       else continue;
       this.wasX = p.x;
-      if (this.pushedUp && !out && !this.easy) { this.bonk = host.t; sound.playKnock(); this.burst(p.x, q.y + 4, 7, false); p.vx = 0; this.bonkV = 0; this.pushedUp = false; this.knocked(host, !q.mild); return; }
+      if (this.pushedUp && !out && !this.easy) { this.bonk = host.t; sound.playKnock(); this.burst(p.x, q.y + 4, 7, false); p.vx = 0; p.vy = 170; p.x = this.wasX = Math.min(p.x, q.x1 - 4); /* (clear of the ledge beside it: its edge caught him) */ this.bonkV = 0; this.pushedUp = false; this.knocked(host, !q.mild); return; }
       if (hit) { this.bonk = host.t; sound.playKnock(); host.shake(0.12); this.burst(p.x, q.y + 4, 4, false); this.log.push({ t: host.t, what: 'bonk', x: p.x, y: p.y, n: this.run.left }); }
     }
   }

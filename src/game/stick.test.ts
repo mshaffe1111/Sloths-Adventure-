@@ -283,6 +283,8 @@ test('DON\'T PULL: under a low rock he hops low by himself and fits; a pull ther
     assert.ok(y - high > 60 && y - high < LOW.hop + 12, `${n}: ${y - high}`); assert.ok(!a.k.log.some((l) => l.what === 'bonk' || l.what === 'knocked'));
     for (let j = 0; j < 40 && !a.k.bumps.length; j++) a.sim.frame({ jump: true, down: true });
     assert.equal(a.k.bumps.length, 1); assert.ok(a.k.bumps[0].sends && a.k.holdsHim());
+    // (hard by the wall too he comes down at its foot, never up on it, and goes all the way on his feet)
+    { const w = under('normal', n); w.sim.stand(w.r.q.wall[0] - 24, y); for (let j = 0; j < 90 && !w.k.bumps.length; j++) w.sim.frame({ right: true, jump: true, down: j > 4 }); assert.equal(w.k.bumps.length, 1); let was = w.sim.p.x; for (let j = 0; j < 180 && w.k.holdsHim(); j++) { w.sim.frame({ right: true, jump: true }); assert.ok(w.sim.p.x < w.r.q.wall[0] - 12 && Math.abs(w.sim.p.x - was) < 26, `${n}: ${was} to ${w.sim.p.x}`); was = w.sim.p.x; } }
     let back = 0; for (; back < 30 * 6 && a.k.holdsHim(); back++) a.sim.frame({ right: true, jump: true });
     assert.ok(back / 30 < 4.5, `${n}: back in ${(back / 30).toFixed(1)} s`); assert.ok(Math.abs(a.sim.p.x - a.r.canes) < 30, `${n}: ${a.sim.p.x}`); assert.equal(a.sim.p.hp, 5);
     const e = under('easy', n); for (let j = 0; j < 90; j++) e.sim.frame({ jump: true, down: j % 12 === 11 });

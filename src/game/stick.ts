@@ -227,7 +227,7 @@ export const TREE = { /** a stick pushed in deep on its crown makes a small tree
  * WHO HAS NO STICK ANY MORE GOES BACK FOR ONE BY HIMSELF (the lead, 12-28: sitting with the leaf looked like a rest, and then he was put back). He looks round, and trots there over the floors
  * between: up and down what a hop takes him over (`hop`), across a gap no wider than `leap`. Where something higher stands in the way he trots off and the picture closes on him (`cut` s later).
  */
-export const HOME = { pace: 330, /** and never longer than this on his way (s) */ most: 1.9, hop: 135, leap: 300, over: 34, cut: 0.6, least: 50, bare: 2 } as const;
+export const HOME = { pace: 330, /** and never longer than this on his way (s) */ most: 1.9, /** (his two jumps, one on the other, take him 185) */ hop: 176, leap: 300, over: 34, cut: 0.6, least: 50, bare: 2 } as const;
 export interface HomeHop { x0: number; y0: number; x1: number; y1: number; /** a hop: so high over the higher of its two ends; 0: he runs */ up: number }
 /** his way from (x, y) to (tx, ty) over `tops` (the floors, left to right or not); null: something is in the way */
 export function wayHome(x: number, y: number, tx: number, ty: number, tops: ReadonlyArray<{ x0: number; x1: number; y: number }>): HomeHop[] | null {
