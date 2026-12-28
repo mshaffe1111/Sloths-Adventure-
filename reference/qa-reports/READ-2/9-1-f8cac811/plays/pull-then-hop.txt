@@ -1,0 +1,17 @@
+Height over the ground of the first three rises, in px, after a pull with the thumb and then a hop. Stick in hand, set down by script at x 1880.
+"held" = how long the thumb stays down before the hop. A rise of 233 is the high one; 132 is the plain one.
+plain hop                          97  132  132
+left thumb, held 60, hop 60 later   98  233  132
+left thumb, held 150               98  233  132
+left thumb, held 250               97  233  132
+left thumb, held 300               98  233  132
+left thumb, held 350               98  132  132
+left thumb, held 400               98  132  132
+right thumb, held 60, hop 60 later  98  233  132
+right thumb, held 60, hop 150 later 97  233  132
+right thumb, held 60, hop 280 later 97  132  132
+right thumb, held 60, hop 500 later 97  132  132
+right thumb, held 200              97  233  132
+right thumb, held 300              98  233  132
+one thumb, down 50 and up again, never off the glass:   no hop
+one thumb, down 300 and up again, never off the glass:  no hop
