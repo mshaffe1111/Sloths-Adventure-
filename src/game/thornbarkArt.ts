@@ -74,13 +74,23 @@ function him(c: Ctx, H: ThornbarkRoom, red: number, host: PieceHost) {
   c.save(); if (H.round < 2 && !H.fallen) { const e = H.row.hedge.x + H.row.hedge.deep * H.row.hedge.bite[0]; c.beginPath(); c.rect(e - 200, y - 500, 900, 404); c.rect(e, y - 97, 700, 110); c.clip(); } c.translate(x + out0, y + 2); c.rotate(H.end >= 0 ? -0.03 - 0.03 * H.hand.shut : 0); c.scale(1, 1 + 0.007 * Math.sin(t * 1.3)); put(c, happy ? 'gladArm' : open ? (out ? 'wakesArm' : 'wakes') : out ? 'sleepsArm' : 'sleeps');
   if (open && !happy) {
     const ex = -92.9, ey = -229.1, T = H.hand, R = H.row.hedge, to = H.looksAtThorn ? { x: T.x, y: T.y } : peeks && t % 2.6 > 1.1 ? { x: R.x + 10, y: y - 60 } : { x: p.x, y: p.y - 44 }, w = Math.atan2(to.y - y - ey, to.x - x - out0 - ex), blink = t % 3.7 < 0.12, ix = ex + Math.cos(w) * 2.4 - 0.6, iy = ey + Math.sin(w) * 1.7 + 0.6;
-    if (blink) { c.fillStyle = '#4a3335'; oval(c, ex, ey, 7.4, 6, 0.4); c.fill(); }
-    else { c.fillStyle = '#34281a'; oval(c, ix, iy, 5.2, 5.1); c.fill(); c.fillStyle = '#8a7440'; oval(c, ix, iy + 0.4, 4.3, 4.2); c.fill(); c.fillStyle = C.ink; oval(c, ix, iy + 0.2, 2.7, 2.9); c.fill(); c.fillStyle = '#fffdf4'; oval(c, ix - 1.3, iy - 1.3, 1.3, 1.2); c.fill(); }
+    if (blink) { c.fillStyle = '#4a3335'; oval(c, ex, ey, 7.4, 6, 0.4); c.fill(); } else iris(c, ix, iy);
   }
-  if (red > 0) { const ex = -88, ey = -242.6; glow(c, ex, ey, 17, '255, 70, 44', 0.7 * red); c.globalAlpha = red; c.fillStyle = C.red; oval(c, ex, ey, 6.4, 4.4, 0.35); c.fill(); c.fillStyle = '#ffe0b0'; oval(c, ex - 1, ey, 2.4, 1.9, 0.35); c.fill(); }
+  if (red > 0) redEye(c, red);
   c.restore();
-  const free = H.fallen; if (free < 1) { c.save(); c.translate(out0, 0); c.globalAlpha = 1 - free; c.translate(-60 * free, 30 * free); vine(c, bent([x - 74, y - 6], [x + 6, y - 178], [x + 118, y - 60], 16), 14); vine(c, bent([x - 66, y - 128], [x + 26, y - 74], [x + 96, y - 176], 16), 13); c.restore(); }
+  const free = H.fallen; if (free < 1) { c.save(); c.globalAlpha = 1 - free; c.translate(x + out0 - 60 * free, y + 30 * free); bonds(c); c.restore(); }
   if (red > 0.4 && (H.round === 0 ? H.it : H.way).mood === 'red') says(c, 'Run.', x - 30, y - 322, 30);
+}
+/** what holds him: two of the thorns, across him */
+const bonds = (c: Ctx) => { vine(c, bent([-74, -6], [6, -178], [118, -60], 16), 14); vine(c, bent([-66, -128], [26, -74], [96, -176], 16), 13); };
+const redEye = (c: Ctx, red: number) => { const ex = -88, ey = -242.6; glow(c, ex, ey, 17, '255, 70, 44', 0.7 * red); c.globalAlpha = red; c.fillStyle = C.red; oval(c, ex, ey, 6.4, 4.4, 0.35); c.fill(); c.fillStyle = '#ffe0b0'; oval(c, ex - 1, ey, 2.4, 1.9, 0.35); c.fill(); };
+const iris = (c: Ctx, x: number, y: number) => { c.fillStyle = '#34281a'; oval(c, x, y, 5.2, 5.1); c.fill(); c.fillStyle = '#8a7440'; oval(c, x, y + 0.4, 4.3, 4.2); c.fill(); c.fillStyle = C.ink; oval(c, x, y + 0.2, 2.7, 2.9); c.fill(); c.fillStyle = '#fffdf4'; oval(c, x - 1.3, y - 1.3, 1.3, 1.2); c.fill(); };
+/** THE SCENE BEFORE HIS LEVEL (storyArt.ts): the same old sloth in the same thorns, sitting with his feet at 0, 0 and looking right; the thorns speak out of him (red), or he does. False: his sheet is not in yet */
+export function boundThornbark(c: Ctx, thorns: boolean): boolean {
+  if (!thornbarkReady()) return false; const k = 0.25 / K; c.save(); c.scale(-k, k); c.translate(21, 0); put(c, thorns ? 'sleeps' : 'wakes'); if (!thorns) iris(c, -95.4, -228);
+  // (the story's veil lies over him: a little lighter than he is painted, as he is when he is free)
+  c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha *= 0.4; put(c, thorns ? 'sleeps' : 'wakes'); c.restore(); if (!thorns) iris(c, -95.4, -228);
+  c.save(); if (thorns) redEye(c, 1); c.restore(); bonds(c); c.restore(); return true;
 }
 /** a line of points bent from a to c past b */
 const bent = (a: readonly [number, number], b: readonly [number, number], e: readonly [number, number], n = 12) => Array.from({ length: n + 1 }, (_, i) => { const u = i / n, v = 1 - u; return [v * v * a[0] + 2 * u * v * b[0] + u * u * e[0], v * v * a[1] + 2 * u * v * b[1] + u * u * e[1]] as [number, number]; });

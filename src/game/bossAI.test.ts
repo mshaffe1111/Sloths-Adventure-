@@ -238,7 +238,6 @@ test('hazards that leave the arena or run out are removed', () => {
 // The secret boss
 // ---------------------------------------------------------------------------
 
-import { THORNBARK_DEF, bossDefForLevel } from './bossDefs.ts';
 import { THORNBARK_LEVEL, SECRET_GATE_LEVEL, maxHearts } from './secret.ts';
 import { generateStage } from './stageGenerator.ts';
 import { validateStage } from './levelCheck.ts';
@@ -246,22 +245,9 @@ import { generateAllLevels } from './worldsData.ts';
 
 const getLevelConfig = (id: string) => generateAllLevels().find((l) => l.id === id)!;
 
-test('Thornbark has his own tougher move set, and the secret level picks him', () => {
-  assert.equal(bossDefForLevel(THORNBARK_LEVEL), THORNBARK_DEF);
-  assert.notEqual(bossDefForLevel(getLevelConfig('7-10')), THORNBARK_DEF);
-  const names = Object.keys(THORNBARK_DEF.moves);
-  assert.ok(names.length >= 6);
-  for (const n of names) assert.ok(THORNBARK_DEF.moves[n].tell >= 0.45, `${n} warns first`);
-  for (const phase of [1, 2, 3]) assert.ok(names.some((n) => (THORNBARK_DEF.moves[n].phase ?? 1) <= phase && THORNBARK_DEF.moves[n].min === undefined));
-  assert.ok((THORNBARK_DEF.hp ?? 0) > bossMaxHp(10));
-});
-
-test('the secret level builds an arena fight with Thornbark and no Daisy', () => {
-  const stage = generateStage(THORNBARK_LEVEL);
-  assert.ok(stage.boss);
-  assert.equal(stage.boss!.maxHp, THORNBARK_DEF.hp);
-  assert.ok(stage.arena);
-  assert.equal(stage.daisyX, undefined);
+test('the secret level is his room on the guardians\' base, on both settings: no boss with hearts, no arena, no Daisy; and his old fight is gone', () => {
+  for (const d of ['normal', 'easy'] as const) { const stage = generateStage(THORNBARK_LEVEL, d); assert.ok(!stage.boss); assert.ok(!stage.arena); assert.equal(stage.daisyX, undefined); assert.equal(stage.guardian?.cast, 'thornbark');  const c = validateStage(stage); assert.ok(c.ok, c.errors.join('; ')); }
+  assert.ok(!Object.values(BOSS_DEFS).some((q) => q.name === 'Thornbark'));
 });
 
 test('stage 7-7 hides a reachable Thorn Gate on both settings, and no other stage does', () => {
