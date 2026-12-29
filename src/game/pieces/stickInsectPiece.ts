@@ -144,7 +144,7 @@ export class StickInsectPiece implements StagePiece {
       if (s.phase !== 'steps' && s.phase !== 'giggles') this.fate[i] = null;
       if (w.tells && s.hits >= STICK.slow && !this.spoke.has(i) && !rains(stepsOf(w, s)[s.k])) { this.spoke.add(i); this.log.push({ t: host.t, what: 'told', row: i, k: s.k }); this.say('told', () => host.help?.(w.tells!, { key: `stick:tells:${i}`, now: true })); }
       // (A ROW IS BY: she laughs and shakes herself; and who let every one of it by, and has lost a heart, has one from her, out from under her leaf. A thumb that does not look never lets a whole row by)
-      if (ev === 'giggles' && this.due[i].row) { this.shake(i, host); if (this.due[i].clean && p.hp < p.maxHp) { this.gift = { t: 0, x: r.x1 - 6, y: r.y - 26 }; this.log.push({ t: host.t, what: 'gift', row: i, k: s.k }); } }
+      if (ev === 'giggles' && this.due[i].row) { this.shake(i, host); if (this.due[i].clean && p.hp < p.maxHp) { this.gift = { t: 0, i }; this.log.push({ t: host.t, what: 'gift', row: i, k: s.k }); } }
       if (ev === 'send') this.send(i, s.k, host);
       else if (ev === 'giggles') { this.log.push({ t: host.t, what: 'giggles', row: i, k: s.k }); this.say('giggles', () => sound.playRoadStep(14 + 2 * s.k)); host.moment?.(STICK_MOMENTS.giggles); }
       else if (ev === 'step' || ev === 'back' || ev === 'climbs' || ev === 'over') { this.log.push({ t: host.t, what: ev, row: i, k: s.k }); this.say('step', () => sound.playPuzzle('land')); if (ev === 'step') { this.fate[i] = null; if (s.k + 1 < stepsOf(w, s).length && s.k + 1 >= s.won) this.send(i, s.k + 1, host); } }
@@ -166,10 +166,16 @@ export class StickInsectPiece implements StagePiece {
       this.eyes[i] += (open - this.eyes[i]) * Math.min(1, dt * 6);
     });
     for (const q of [...this.mine.keys()]) if (q.phase === 'gone') this.mine.delete(q);
-    if (this.gift && (this.gift.t += dt) >= STICK.gift) { this.gift = null; host.heart?.(p.x, p.y - 50); }
+    if (this.gift && (this.gift.t += dt) >= STICK.gift.after + STICK.gift.stays + STICK.gift.flies) { this.gift = null; host.heart?.(p.x, p.y - 50); }
   }
-  /** a heart from her on its way to him: how long (s), and from where */
-  private gift: { t: number; x: number; y: number } | null = null;
+  /** a heart from her: how long since the row was by (s), and whose it is */
+  private gift: { t: number; i: number } | null = null;
+  /** where it is now, and how big: before her face, then on its way to him; null: none is to be seen */
+  giftAt(host: PieceHost): { x: number; y: number; size: number; flies: boolean } | null {
+    const g = this.gift, q = g && this.look(g.i, host), G = STICK.gift; if (!g || !q || g.t < G.after) return null;
+    const p = host.player, x = q.head[0] + q.turned * (POSE.head.rx + G.off), y = q.head[1] - 10, grows = Math.min(1, (g.t - G.after) / 0.2), u = smoothTo((g.t - G.after - G.stays) / G.flies);
+    return { x: x + (p.x - x) * u, y: y + (p.y - 50 - y) * u - 80 * Math.sin(Math.PI * u), size: grows * (1.25 - 0.25 * u) + 0.2 * Math.sin(Math.PI * grows), flies: u > 0 };
+  }
   private readonly him: StickHim = { x: 0, stands: false, hangs: false, x0: 0, x1: 0 };
   /** the ember, and the rain, for its step `k` */
   private send(i: number, k: number, host: PieceHost) {
@@ -254,7 +260,7 @@ export class StickInsectPiece implements StagePiece {
     const v = host.view, t = host.t;
     if (layer === 'front') {
       this.drops(ctx, t); this.fires.drawOver(ctx, host); this.sparks.draw(ctx);
-      if (this.gift) { const g = this.gift, u = smoothTo(g.t / STICK.gift), p = host.player; ctx.save(); ctx.translate(g.x + (p.x - g.x) * u, g.y + (p.y - 50 - g.y) * u - 70 * Math.sin(Math.PI * u)); const k = 0.4 + 0.6 * Math.min(1, u * 3); ctx.scale(k, k); drawPickupArt(ctx, 'heart', t, 0); ctx.restore(); }
+      const g = this.giftAt(host); if (g) { ctx.save(); ctx.translate(g.x, g.y); ctx.scale(g.size, g.size); drawPickupArt(ctx, 'heart', t, 0); ctx.restore(); }
       return;
     }
     this.boughs(ctx, host);
