@@ -100,7 +100,7 @@ export class LampRoadPiece implements StagePiece {
     if (!n || this.met.has(q)) return;
     if (what === 'end') n.r.wasted++;
     if (what === 'touch') {
-      if (q.vx > 0) this.struck = this.t; if (n.s.rounds) n.r.taught = true;
+      if (q.vx > 0) { this.struck = this.t; this.fromBehind(n, q, host); } if (n.s.rounds) n.r.taught = true;
       n.r.hits++; if (!q.spec.teach) n.r.sore++; this.bumped = this.t;
       // (it cost him a heart: he gets to his feet before the next can)
       if (!host.easy && !q.spec.teach) { this.fires.calm = ROAD.calm; this.spared = this.fires.list.filter((f) => f !== q && f.phase !== 'gone'); /* (those in the air with it are the same mistake) */ if (n.s.stream) n.r.next = Math.max(n.r.next, this.t + ROAD.again); }
@@ -111,6 +111,15 @@ export class LampRoadPiece implements StagePiece {
     if (what === 'past' && n.s.stream && this.fires.calm > 0 && fireTouches(host.player.x, q.y, this.fires.body(host), q.spec)) this.through.add(q);
   }
   private readonly through = new WeakSet<Fire>();
+  /** those that fly on off him, to their lamp */
+  private readonly goesOn = new WeakSet<Fire>();
+  /** ONE FROM BEHIND HAS HAD HIM (ROAD.backs) */
+  private fromBehind(n: { s: LampStand; r: StandRun; i: number }, q: Fire, host: PieceHost) {
+    const B = ROAD.backs, k = ++n.r.backs; if (n.s.behind === undefined || k < B.hits) return;
+    if (n.s.warns && k % B.hits === 0 && k / B.hits <= B.says) { this.say('warns', () => host.help?.(n.s.warns!, { key: `road:behind:${n.i}:${k}`, now: true })); this.log.push({ t: host.t, what: 'told', stand: n.i }); }
+    const l = n.s.lamps.map((l, i) => ({ l, i })).filter((a) => !!a.l.by && n.r.lit[a.i] < 0 && a.l.x > host.player.x).sort((a, b) => a.l.x - b.l.x)[0]; if (!l) return;
+    const f = this.fires.send({ kind: q.spec.kind, y: q.spec.y, side: 1, from: q.x, to: l.l.x + 60, speed: ROAD.speed * B.on, leaps: true }, host); f.phase = 'fly'; f.t = 0; this.goesOn.add(f);
+  }
   /** has it come to a wick */
   private wicks(host: PieceHost) {
     const n = this.now;
@@ -125,8 +134,8 @@ export class LampRoadPiece implements StagePiece {
       if (!catches(l, n.s.floor, q.spec) && !q.spec.leaps) { if (!(this.sway.get(key)! > 0)) { this.sway.set(key, 1.1); n.r.under = true; if (!n.s.stream) n.r.next = Math.max(n.r.next, this.t + ROAD.climb); this.log.push({ t: host.t, what: 'under', stand: n.i }); } continue; }
       if (this.through.has(q)) { q.phase = 'gone'; this.flares.set(key, this.t); this.fires.sparks.burst(l.x, q.y, 6, 100, true); this.say('flares', () => sound.playRoadStep(0)); this.log.push({ t: host.t, what: 'flares', stand: n.i }); break; }
       // (help, where nothing plays itself: the bowl flares up, and is out again: he has seen how, and it asks him again)
-      if (q.spec.leaps && !helpLights(n.s, n.r, host.easy)) { q.phase = 'gone'; n.r.wasted = 0; this.flares.set(key, this.t); this.fires.sparks.burst(l.x, n.s.floor - l.up, 9, 120, true); this.say('flares', () => sound.playRoadStep(0)); this.log.push({ t: host.t, what: 'flares', stand: n.i }); break; }
-      if (n.s.rounds) { n.r.byHelp = !!q.spec.leaps; if (!q.spec.leaps) n.r.hits = 0; }
+      if (q.spec.leaps && !this.goesOn.has(q) && !helpLights(n.s, n.r, host.easy)) { q.phase = 'gone'; n.r.wasted = 0; this.flares.set(key, this.t); this.fires.sparks.burst(l.x, n.s.floor - l.up, 9, 120, true); this.say('flares', () => sound.playRoadStep(0)); this.log.push({ t: host.t, what: 'flares', stand: n.i }); break; }
+      if (n.s.rounds) { n.r.byHelp = !!q.spec.leaps && !this.goesOn.has(q); if (!n.r.byHelp) n.r.hits = 0; }
       n.r.lit[k] = this.t; n.r.wasted = q.spec.leaps && !n.s.shows && !n.s.stream ? ROAD.idle - 1 : 0; q.phase = 'gone'; // (helped to one lamp of a stand: to its next after one less)
       const lit = this.runs.reduce((m, r) => m + r.lit.filter((a) => a >= 0).length, 0);
       this.fires.sparks.burst(l.x, q.y, 9, 150);
