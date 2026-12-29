@@ -38,9 +38,9 @@ Not tried: Easy, rounds two and three (the buttons are in the menu; I left them 
 
 Upright once whole, cold, then single rounds several times; sideways once, up to just before the very last hit. Normal, by touch, no page errors, no heart lost anywhere. The clock is stepped by me: nothing about how the jokes sit in time, no sound. After my cold play I read the rule of round three in the code, because I couldn't explain my own play (`drakeTurn.ts`).
 
-**Yes, I still like him, more than before. Rounds one and two carry it. In round three I stood there for more than half a minute without knowing what he wants, and nobody told me.**
+**Yes, I still like him, more than before. Rounds one and two carry it. In round three I stood there for almost a minute without knowing what he wants, and nobody told me.**
 
-![Oh.; is it for me?; no, of course not; he copies me, wrong; now me; laughing](r123.jpg)
+![The wall is too low to hide; is it for me?; no, of course not; he copies me, wrong; now me; laughing](r123.jpg)
 
 ## Where did I laugh?
 - "You came. And I did not tidy." and, when the wall is too low, **"Oh."** That's the last beat round one was missing. Exactly right.
