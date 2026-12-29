@@ -1,0 +1,62 @@
+== high coal, pulls down, sideways
+right 40 px in 0.12 s, lifted              370:ok(85) 170:ok(102) 104:ok(102) 70:ok(102) 37:ok(102)
+right 24 px in 0.12 s, lifted              370:ok(119) 170:ok(136) 104:ok(119) 70:ok(136) 37:ok(136)
+left 40 px in 0.12 s, lifted               370:ok(85) 170:ok(102) 104:ok(85) 70:ok(102) 37:ok(102)
+left 24 px in 0.12 s, lifted               370:ok(119) 170:ok(136) 104:ok(119) 70:ok(136) 37:ok(136)
+right 60 px in 0.12 s, lifted              370:ok(85) 170:ok(68) 104:ok(85) 70:ok(68) 37:ok(68)
+right 40 px, held 0.4 s                    370:ok(85) 170:ok(102) 104:ok(85) 70:ok(102) 37:ok(102)
+right 60 px in 0.5 s, lifted               370:ok(170) 170:ok(170) 104:ok(187) 70:ok(187) 37:HIT@153(None)
+right 40 px, bent 10 px, leaning 25 deg    370:ok(17) 170:ok(136) 104:ok(153) 70:ok(136) 37:HIT@85(None)
+right 45 px, leaning 38 deg                370:ok(85) 170:ok(102) 104:ok(85) 70:ok(102) 37:ok(102)
+rested 0.6 s, pulls 40 px                  337:ok(114) 170:ok(114) 104:ok(131) 70:ok(114) 37:ok(114)
+second thumb 24 px, first steers           170:ok(142) 71:ok(125) 38:ok(125) 21:ok(125) -11:ok(142)
+second thumb 40 px, first steers           170:ok(108) 71:ok(91) 38:ok(91) 21:ok(91) 5:ok(91)
+second thumb 60 px, first steers           170:ok(91) 71:ok(74) 38:ok(74) 21:ok(74) 5:ok(74)
+steering thumb itself 40 px                170:ok(125) 71:ok(108) 38:ok(108) 21:ok(108) 5:ok(108)
+steering thumb, 40 px leaning 25 deg       159:ok(108) 71:ok(125) 38:ok(108) 21:ok(108) 5:ok(125)
+== low coal, hops, upright
+hop: right 40 px in 0.12 s                 385:ok(None) 285:ok(None) 218:ok(None) 185:ok(None) 118:ok(None) 118:ok(None) 85:ok(None) 51:ok(None)
+hop: right 24 px in 0.12 s                 385:ok(None) 285:ok(None) 218:ok(None) 185:ok(None) 118:HIT@170(None) 118:HIT@170(None) 85:ok(None) 51:ok(None)
+hop: right 60 px in 0.5 s                  385:ok(None) 285:ok(None) 218:ok(None) 185:ok(None) 118:ok(None) 118:ok(None) 85:HIT@238(None) 51:HIT@204(None)
+hop: second thumb 40 px, first steers      177:ok(None) 127:ok(None) 94:ok(None) 78:ok(None) 45:ok(None) 45:ok(None) 28:ok(None) 12:ok(None)
+== not meant, upright, no coal
+F runs, sags 30 px in 1 s                          {'held': 0, 'rose': 0, 'sank': 0, 'dx': 408, 'end': 'floor'}
+F runs, sags 20 px in 0.3 s                        {'held': 0, 'rose': 0, 'sank': 0, 'dx': 319, 'end': 'floor'}
+F runs, rolls 16 px in 0.12 s                      {'held': 0, 'rose': 0, 'sank': 0, 'dx': 319, 'end': 'floor'}
+F runs, rolls 22 px in 0.12 s                      {'duck': 142, 'held': 374, 'rose': 0, 'sank': 0, 'dx': 224, 'end': 'floor'}
+F turns round right to left, sags 20               {'held': 0, 'rose': 0, 'sank': 0, 'dx': -63, 'end': 'floor'}
+F turns round right to left, sags 40               {'held': 0, 'rose': 0, 'sank': 0, 'dx': -86, 'end': 'floor'}
+F turns round slowly 60 px, sags 30, 0.3 s         {'held': 0, 'rose': 0, 'sank': 0, 'dx': -8, 'end': 'floor'}
+F lands, comes to rest, slides 10 px in 0.1 s      {'held': 0, 'rose': 0, 'sank': 0, 'dx': 0, 'end': 'floor'}
+F lands, comes to rest, slides 14 px in 0.1 s      {'held': 0, 'rose': 0, 'sank': 0, 'dx': 0, 'end': 'floor'}
+F lands, comes to rest, slides 18 px in 0.1 s      {'duck': 119, 'held': 799, 'rose': 0, 'sank': 0, 'dx': 0, 'end': 'floor'}
+F rests, sinks 20 px in 0.6 s                      {'held': 0, 'rose': 0, 'sank': 0, 'dx': 0, 'end': 'floor'}
+F starts to run: 40 across, 20 down, 0.1 s         {'held': 0, 'rose': 0, 'sank': 0, 'dx': 226, 'end': 'floor'}
+F starts to run: 40 across, 35 down, 0.1 s         {'held': 0, 'rose': 0, 'sank': 0, 'dx': 226, 'end': 'floor'}
+F starts to run: 30 across, 40 down, 0.1 s         {'duck': 102, 'held': 833, 'rose': 0, 'sank': 0, 'dx': 0, 'end': 'floor'}
+F flicks up 50, thumb comes back 50 at once        {'up': 102, 'held': 0, 'air': 102, 'rose': 97, 'sank': 0, 'dx': 0, 'end': 'floor'}
+F flicks up 50, comes back 50 after 0.3 s          {'up': 102, 'held': 0, 'air': 102, 'rose': 98, 'sank': 0, 'dx': 0, 'end': 'floor'}
+F runs, 2nd flicks up 50 and comes back 40         {'up': 91, 'held': 0, 'air': 91, 'rose': 98, 'sank': 0, 'dx': 342, 'end': 'floor'}
+F runs, the thumb flicks up 50 and comes back 50   {'up': 91, 'held': 0, 'air': 91, 'rose': 97, 'sank': 0, 'dx': 355, 'end': 'floor'}
+F runs, 2nd taps, slides 12 px down                {'held': 0, 'rose': 0, 'sank': 0, 'dx': 235, 'end': 'floor'}
+F rests, sinks 12 px in 1 s, lies on, lifts        {'held': 0, 'rose': 0, 'sank': 0, 'dx': 0, 'end': 'floor'}
+F rests, sinks 16 px in 1 s, lies on, lifts        {'held': 0, 'rose': 0, 'sank': 0, 'dx': 0, 'end': 'floor'}
+F rests, sinks 20 px in 1 s, lies on, lifts        {'held': 0, 'rose': 0, 'sank': 0, 'dx': 0, 'end': 'floor'}
+F rests, sinks 30 px in 1 s, lies on, lifts        {'held': 0, 'rose': 0, 'sank': 0, 'dx': 0, 'end': 'floor'}
+F lands, slips 12 px at once, lifts after 0.5 s    {'held': 0, 'rose': 0, 'sank': 0, 'dx': 0, 'end': 'floor'}
+F lands, slips 16 px at once, lifts after 0.5 s    {'duck': 102, 'held': 493, 'rose': 0, 'sank': 0, 'dx': 0, 'end': 'floor'}
+F runs, rolls 18 px in 0.2 s                       {'held': 0, 'rose': 0, 'sank': 0, 'dx': 319, 'end': 'floor'}
+F runs, rolls 20 px in 0.2 s                       {'held': 0, 'rose': 0, 'sank': 0, 'dx': 319, 'end': 'floor'}
+F runs, rolls 25 px in 0.2 s                       {'duck': 193, 'held': 374, 'rose': 0, 'sank': 0, 'dx': 213, 'end': 'floor'}
+F runs, rolls 30 px in 0.2 s                       {'duck': 193, 'held': 374, 'rose': 0, 'sank': 0, 'dx': 213, 'end': 'floor'}
+F runs, rolls 25 px down and 15 across in 0.15 s   {'held': 0, 'rose': 0, 'sank': 0, 'dx': 319, 'end': 'floor'}
+F lifts from running with a flick 20 px down, 0.05 s {'duck': 78, 'held': 357, 'rose': 0, 'sank': 0, 'dx': 145, 'end': 'floor'}
+F steers left and right 3 times, 80 px, sags 12 each {'held': 0, 'rose': 0, 'sank': 0, 'dx': 18, 'end': 'floor'}
+sunk 20, the other thumb flicks up 50              {'up': 86, 'held': 0, 'air': 86, 'rose': 97, 'sank': 0, 'dx': 0, 'end': 'floor'}
+sunk 20, the same thumb flicks up 50               {'up': 86, 'held': 0, 'air': 86, 'rose': 98, 'sank': 0, 'dx': 0, 'end': 'floor'}
+sunk 20, then he wants to run right 60             {'held': 0, 'rose': 0, 'sank': 0, 'dx': 200, 'end': 'floor'}
+no press                                           {'held': 0, 'rose': 0, 'sank': 0, 'dx': 0, 'end': 'floor'}
+hop: right 40 px in 0.12 s                         {'up': 119, 'held': 0, 'air': 119, 'rose': 97, 'sank': 0, 'dx': 0, 'end': 'air'}
+hop: right 24 px in 0.12 s                         {'up': 170, 'held': 0, 'air': 170, 'rose': 97, 'sank': 0, 'dx': 0, 'end': 'air'}
+hop: right 60 px in 0.5 s                          {'up': 255, 'held': 0, 'air': 255, 'rose': 97, 'sank': 0, 'dx': 0, 'end': 'floor'}
+hop: second thumb 40 px, first steers              {'up': 125, 'held': 0, 'air': 125, 'rose': 97, 'sank': 0, 'dx': 398, 'end': 'floor'}

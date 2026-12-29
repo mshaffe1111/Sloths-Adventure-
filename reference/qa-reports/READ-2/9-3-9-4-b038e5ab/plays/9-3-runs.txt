@@ -1,0 +1,72 @@
+The runner, upright, each on a fresh page. seenA/B pressC: ember A px off when it first shows, edge of the screen B px off, ember C px off as he presses; T on top, U under. The first ember after a set-down (x 3935, 4855) shows late, for the camera is still catching up: the rig, not the game.
+== one thumb, 0.45 s, tap 0.2
+0->1387 presses 1 hits 0 ['seen312/377 press74T']
+1540->2617 presses 2 hits 0 ['seen390/397 press168T', 'seen383/752 press173U']
+3650->4131 presses 2 hits 0 ['seen289/391 press51T', 'seen427/408 press232U']
+4570->6152 presses 6 hits 0 ['seen299/393 press78T', 'seen277/410 press103U', 'seen390/398 press169T', 'seen382/407 press172U', 'seen387/400 press175T', 'seen418/407 press208U']
+10030->11381 presses 5 hits 0 ['seen360/393 press138T', 'seen409/406 press199U', 'seen385/398 press147T', 'seen382/407 press172U', 'seen382/407 press172U']
+TOTAL 16 presses 0 hits
+== one thumb, 0.45 s, tap 0.35
+0->1387 presses 1 hits 0 ['seen312/377 press74T']
+1540->2617 presses 2 hits 0 ['seen390/397 press168T', 'seen383/752 press173U']
+3650->4131 presses 2 hits 0 ['seen289/391 press51T', 'seen434/408 press246U']
+4570->6157 presses 6 hits 0 ['seen299/395 press61T', 'seen261/413 press101U', 'seen395/397 press174T', 'seen385/407 press175U', 'seen390/400 press180T', 'seen406/407 press196U']
+10030->11381 presses 5 hits 0 ['seen360/394 press121T', 'seen408/406 press198U', 'seen392/398 press153T', 'seen382/407 press172U', 'seen382/407 press172U']
+TOTAL 16 presses 0 hits
+== other thumb, 0.55 s, tap 0.2
+0->1390 presses 1 hits 0 ['seen312/382 pressgoneT']
+1540->2611 presses 2 hits 0 ['seen390/398 press117T', 'seen384/753 press144U']
+3650->4131 presses 2 hits 1 ['HIT x3935', 'seen289/394 pressgoneT', 'seen415/407 press175U']
+   trace [(102, 3667, 'T', 0, ''), (306, 3723, 'T', 0, 'fT392'), (510, 3787, 'T', 0, 'fT272'), (714, 3833, 'T', 0, 'fT187 gU577'), (918, 3898, 'T', 0, 'fT68 gU512'), (1122, 3935, 'U', 1, 'gU475')]
+4570->6152 presses 7 hits 1 ['HIT x4855', 'seen299/396 pressgoneT', 'seen279/408 press60U', 'seen393/398 press121T', 'seen405/407 press150U', 'seen380/398 press118T', 'seen419/420 press157U', 'seen413/407 press158U']
+   trace [(102, 4597, 'T', 0, 'gT463'), (306, 4652, 'T', 0, 'fT384'), (510, 4707, 'T', 0, 'fT282'), (714, 4763, 'T', 0, 'fT180 gU449'), (918, 4818, 'T', 0, 'fT78 fU355'), (1122, 4855, 'U', 1, 'fU271 gU655')]
+10030->11384 presses 3 hits 0 ['seen360/394 press70T', 'seen396/406 press156U', 'seen390/397 press100T']
+TOTAL 15 presses 2 hits
+== one thumb, 0.65 s, tap 0.2
+0->1390 presses 1 hits 0 ['seen312/387 pressgoneT']
+1540->2611 presses 2 hits 0 ['seen390/397 press65T', 'seen385/754 press85U']
+3650->4130 presses 2 hits 1 ['HIT x3935', 'seen289/414 pressgoneT', 'seen400/408 press150U']
+   trace [(102, 3677, 'T', 0, 'gT453'), (306, 3732, 'T', 0, 'fT374'), (510, 3787, 'T', 0, 'fT272'), (714, 3843, 'T', 0, 'fT170 gU567'), (918, 3898, 'T', 0, 'fT68 gU512'), (1122, 3938, 'T', 0, 'gU472')]
+4570->6158 presses 6 hits 1 ['HIT x4855', 'seen299/415 pressgoneT', 'seen180/408 pressgoneU', 'seen386/397 press45T', 'seen409/407 press124U', 'seen433/398 press120T', 'seen430/407 press151U']
+   trace [(102, 4597, 'T', 0, 'gT463'), (306, 4652, 'T', 0, 'fT384'), (510, 4707, 'T', 0, 'fT282'), (714, 4763, 'T', 0, 'fT180 gU449'), (918, 4818, 'T', 0, 'fT78 fU355'), (1122, 4858, 'T', 0, 'fU260')]
+10030->11384 presses 3 hits 1 ['seen360/395 press19T', 'HIT x10476', 'seen379/407 press114U', 'seen387/398 press46T']
+   trace [(714, 10223, 'T', 0, 'gT455'), (918, 10278, 'T', 0, 'fT377'), (1122, 10333, 'T', 0, 'fT274'), (1326, 10388, 'T', 0, 'fT172'), (1530, 10444, 'T', 0, 'fT70 gU468'), (1734, 10472, 'T', 0, 'fU417')]
+TOTAL 14 presses 3 hits
+
+== SIDEWAYS, on pages used before
+== other thumb, 0.55 s, tap 0.2
+who2 react550 tap200 0->5066 0s presses 0 hits 0 []
+who2 react550 tap200 1540->2616 4.7s presses 2 hits 0 ['seen424/860 press134T', 'seen386/964 press131U']
+who2 react550 tap200 3650->4131 2.4s presses 2 hits 0 ['seen426/879 press136T', 'seen506/872 press251U']
+who2 react550 tap200 4570->6153 7.6s presses 6 hits 0 ['seen436/860 press163T', 'seen433/868 press213U', 'seen437/860 press147T', 'seen382/868 press127U', 'seen404/861 press125T', 'seen394/869 press190U']
+who2 react550 tap200 6525->6847 1.2s presses 0 hits 0 []
+who2 react550 tap200 7800->8148 1.4s presses 0 hits 0 []
+who2 react550 tap200 10030->11380 5.5s presses 2 hits 0 ['seen428/860 press138T', 'seen419/868 press179U']
+TOTAL 12 presses 0 hits
+== other thumb, 0.65 s, tap 0.2
+who2 react650 tap200 0->11381 0s presses 0 hits 0 []
+who2 react650 tap200 1540->2619 4.8s presses 1 hits 0 ['seen383/964 press98U']
+who2 react650 tap200 3650->4131 2.5s presses 1 hits 0 ['seen476/871 press191U']
+who2 react650 tap200 4570->6156 7.8s presses 6 hits 2 ['seen386/868 press86U', 'HIT x5295', 'seen229/867 pressgoneU', 'seen245/861 pressgoneT', 'seen412/868 press127U', 'seen363/857 press43T', 'HIT x6011', 'seen265/868 pressgoneU']
+who2 react650 tap200 6525->6847 0.4s presses 0 hits 0 []
+who2 react650 tap200 7800->8145 0.9s presses 0 hits 0 []
+who2 react650 tap200 10030->11381 5.8s presses 1 hits 0 ['seen381/868 press81U']
+TOTAL 9 presses 2 hits
+== one thumb, 0.45 s, tap 0.35
+who1 react450 tap350 0->4900 0s presses 0 hits 0 []
+who1 react450 tap350 1540->2613 5.3s presses 2 hits 0 ['seen424/860 press185T', 'seen386/965 press176U']
+who1 react450 tap350 3650->4131 3s presses 2 hits 0 ['seen426/883 press187T', 'seen570/875 press383U']
+who1 react450 tap350 4570->6153 9.6s presses 6 hits 0 ['seen436/860 press214T', 'seen460/870 press287U', 'seen434/860 press212T', 'seen387/868 press177U', 'seen407/863 press206T', 'seen486/868 press276U']
+who1 react450 tap350 6525->6847 1.2s presses 0 hits 0 []
+who1 react450 tap350 7800->8148 1.4s presses 0 hits 0 []
+who1 react450 tap350 10030->11381 6.3s presses 2 hits 0 ['seen428/860 press206T', 'seen384/868 press174U']
+TOTAL 12 presses 0 hits
+== one thumb, 0.35 s, held 1 s
+who1 react350 tap1000 0->11381 0s presses 0 hits 0 []
+who1 react350 tap1000 1540->2617 7.2s presses 2 hits 0 ['seen424/860 press236T', 'seen384/965 press234U']
+who1 react350 tap1000 3650->4136 4.3s presses 2 hits 1 ['seen426/885 press238T', 'seen597/900 press510U', 'HIT x3921']
+who1 react350 tap1000 4570->6154 14.6s presses 7 hits 2 ['seen436/860 press248T', 'seen479/893 press400U', 'HIT x4784', 'seen382/868 press232U', 'seen447/893 press369T', 'seen381/868 press231U', 'seen438/893 press352T', 'seen384/868 press234U', 'HIT x5942']
+who1 react350 tap1000 6525->6846 0.7s presses 0 hits 0 []
+who1 react350 tap1000 7800->8140 1.3s presses 0 hits 0 []
+who1 react350 tap1000 10030->11381 8.4s presses 2 hits 0 ['seen428/860 press258T', 'seen384/868 press234U']
+TOTAL 13 presses 3 hits
