@@ -123,6 +123,11 @@ test('the way down is shown to who stands over the table he is wanted on and has
 });
 test('THE HOOK (GuardianCast.unstruck, PieceHurt.hold "stands"): a cup that breaks across the room takes the heart, and he runs on, and jumps, as if nothing had touched him', () => {
   const run = (hearts: boolean) => { const q = free('normal', 1); let n = 0; for (let i = 0; i < 30 * 60 && n < 1; i++) { q.f({ jump: i % 60 === 0 } as object); q.sim.stand(292, F); n = q.r().broke; } for (let i = 0; i < 30 * 60; i++) { const c = q.r().cups.find((k) => k.phase === 'falls'); q.f({ jump: i % 60 === 0 } as object); if (i > 60 && c && c.y > F - 60) break; q.sim.stand(292, F); } q.sim.stand(100, F); if (!hearts) q.p.invincibleTimer = 9; const xs: number[] = []; for (let i = 0; i < 24; i++) { q.f(i === 14 ? { right: true, jump: true, press: true } : { right: true, ...(i > 14 && i < 20 ? { jump: true } : {}) }); xs.push(Math.round(q.p.x), Math.round(q.p.y)); } return { xs, hp: q.p.hp }; };
-  const hurt = run(true), whole = run(false); assert.equal(hurt.hp, 4); assert.equal(whole.hp, 5); assert.deepEqual(hurt.xs, whole.xs);
+  const hurt = run(true), whole = run(false); assert.equal(hurt.hp, whole.hp - 1); assert.deepEqual(hurt.xs, whole.xs);
 });
 test('when it is over the last picture stays: her true smile, his cup', () => { const r = play('normal', GUARD_HANDS['knows it']); assert.equal(r.q.g.part, 'over'); assert.equal(faceOf(r.q.g), 'true'); });
+test('who breaks cups gets more time for the next, till he catches them again: a child late by three quarters of a second is home on Normal without losing a life; for a good hand nothing changes; a lost life keeps what it learned', () => {
+  for (let seed = 1; seed <= 6; seed++) { const r = play('normal', { ...GUARD_HANDS.child, late: 0.75, seed }); assert.ok(r.won, `${seed}`); assert.equal(r.rounds.reduce((n, c) => n + c.lives, 0), 0, `${seed}: a life`); }
+  play('normal', GUARD_HANDS['knows it'], { watch: (_: unknown, q: { g: { round: unknown } }) => { if (q.g.round instanceof Pours) assert.equal(q.g.round.ease, 0); } });
+  const z = new Pours(POURS.normal[1], false, true); z.ease = 0.7; assert.ok(z.teeters > CUP.teeters + 0.4); z.again(); assert.equal(z.ease, 0.7);
+});
